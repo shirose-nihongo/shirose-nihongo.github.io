@@ -356,7 +356,8 @@ body.pick-mode .lvl-pill-group{visibility:hidden;}
   @media (min-width:400px){ #btn-auth{max-width:150px;} }
   .topbar .th-wrap{display:contents;}
   .topbar .th-wrap > #mb-btn{order:5;}
-  .topbar .th-wrap > .th-btn:not(#mb-btn){display:none;}   /* tema/font/simpan: dibuka lewat tombol ⚙ Pengaturan */
+  .topbar .th-wrap > .th-btn:not(#mb-btn):not(#th-btn){display:none;}
+  .topbar .th-wrap > #th-btn{order:5;padding:6px 10px;min-height:34px;font-size:13px;}   /* tema/font/simpan: dibuka lewat tombol ⚙ Pengaturan */
   .topbar .th-wrap > #mb-btn{padding:6px 9px; min-height:34px;}
   #saran-btn,#teman-btn{display:none;}   /* di HP: lewat ⚙ Pengaturan */
   .topbar-right .chip{display:none;}   /* bintang/koin/streak: sudah ada di kartu profil, disembunyikan di HP */
@@ -1566,7 +1567,7 @@ html{overflow-x:hidden;}
 <script src="./js/landing-config.js"></script>
 <script src="./js/demo.js?v=20261128a"></script>
 <script src="./js/membership.js"></script>
-<script src="./js/mobile-bar.js?v=20261128b"></script>
+<script src="./js/mobile-bar.js?v=20261128e"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
 <div class="levelup-overlay" id="levelup">

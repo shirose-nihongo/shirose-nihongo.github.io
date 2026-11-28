@@ -3,7 +3,7 @@
    dan tombol di panel ini meneruskan klik ke tombol aslinya, sehingga menu tema/font/simpan tetap sama. */
 (function () {
   "use strict";
-  var ITEMS = [["th-btn", "🎨 Ganti tema"], ["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__fitur", "✨ Fitur"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"]];
+  var ITEMS = [["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__fitur", "✨ Fitur"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"]];
   // Teman belajar (karakter siswa): tampil / sembunyi dari pengaturan
   function temanOff() { try { return !!(window.Chibi && window.Chibi.chibiOff()); } catch (e) { return false; } }
   function temanLabel() { return temanOff() ? "🙂 Munculkan teman belajar" : "🙈 Sembunyikan teman belajar"; }
@@ -102,5 +102,7 @@
     }
     return true;
   }
+  function tema() { var t = document.getElementById("th-btn"); if (t && window.matchMedia("(max-width:560px)").matches) { t.textContent = "Tema"; t.setAttribute("aria-label", "Ganti tema"); t.title = "Ganti tema"; } }
+  tema(); setTimeout(tema, 800); setTimeout(tema, 2500);
   var n = 0, iv = setInterval(function () { if (build() || ++n > 40) clearInterval(iv); }, 150);
 })();
