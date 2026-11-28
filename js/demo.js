@@ -62,7 +62,7 @@
     m.id = "demo-lock-modal";
     m.innerHTML = `<div class="demo-lock-box"><div class="demo-lock-ico">🔒</div>` +
       `<h3>Fitur terkunci di akun Demo</h3>` +
-      `<p>${esc(extra || "Ketuk Berlangganan sekarang untuk melihat daftar paket dan harganya.")}</p>` +
+      (extra ? `<p>${esc(extra)}</p>` : "") +
       ctaHtml() + `<button class="btn ghost" data-x>Tutup</button></div>`;
     m.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-open-pricing]")) m.remove(); if (e.target === m || (e.target.closest && e.target.closest("[data-x]"))) m.remove(); });
     document.body.appendChild(m);
@@ -71,7 +71,7 @@
 
   /** Banner kecil di atas daftar materi: "Demo: tampil X dari Y". */
   const note = (shown, total, what) => !on() ? "" :
-    `<div class="demo-note">🎁 <b>Akun Demo</b> — ${esc(what || "materi")}: ${shown} dari ${total} dibuka (10%). Sisanya terkunci.<br><small>Mau akses penuh? Pilih paket lalu chat admin.</small>${ctaHtml()}</div>`;
+    `<div class="demo-note">${ctaHtml()}</div>`;
 
   /** Panel "terkunci" untuk halaman penuh. */
   const lockedPanel = (title, backRoute, extra) =>
