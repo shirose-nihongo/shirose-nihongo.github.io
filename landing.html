@@ -336,6 +336,23 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 .ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 28px;margin-top:34px}
 .ft{margin:0}.ft img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .ft figcaption{margin-top:12px;display:flex;flex-direction:column;gap:2px}.ft figcaption b{font-size:20px}.ft figcaption span{font-size:15px;color:var(--gray)}
+
+/* Promo penutup di bawah landing */
+.promo-end{padding:70px 0 130px;text-align:center}
+.pe-line{font-weight:800;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.pe-1{font-size:clamp(30px,7.2vw,54px)}.pe-2{font-size:clamp(24px,5.6vw,40px);color:#fff}.pe-3{font-size:clamp(20px,4.6vw,32px);color:var(--pink-light)}
+.pe-line s{color:#ff8f8f;text-decoration-thickness:3px;font-size:.62em;margin-right:6px}.pe-line b{color:var(--pink-light)}
+.pe-1 b{background:linear-gradient(135deg,#ffb36b,#ef6a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv.dr{transform:translateY(-110px);transition:opacity .7s ease-out,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.rv.dr.in{transform:none}
+.pe-install{margin-top:22px;min-height:58px;font-size:18px;padding:14px 34px}
+.pe-hint{margin-top:10px;font-size:13px;color:var(--muted,#a9a4c8);min-height:18px}
+.pe-mini{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.pe-mini button{position:relative;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.pe-mini button:hover{border-color:var(--pink);background:rgba(239,106,154,.14)}.pe-mini button:active{transform:scale(.96)}
+.pe-mini button small{display:block;font-weight:600;font-size:11.5px;color:var(--pink-light)}
+.pe-mini .pe-best{border-color:#ffd700;background:rgba(255,215,0,.1)}
+.pe-mini .pe-best em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#ffd700;color:#3a2a00;font-style:normal;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap;letter-spacing:.04em}
 .hero-promo{margin-top:14px;font-size:15px;line-height:1.7}
 .hero-promo s{color:#ff8f8f;text-decoration-thickness:2px}.hero-promo b{color:var(--pink-light);font-size:19px}
 .hero-promo .hp-off{background:#e11d48;color:#fff;font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:6px;margin-right:6px;letter-spacing:.04em}
@@ -459,7 +476,6 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
         <a class="btn primary" href="./index.html#login">🎁 Join Akun Demo 7 Hari</a>
       </div>
       <div class="cta-sub">Join grup WhatsApp <b>Shirose Nihongo</b> → dapat akun demo, coba semua fitur.</div>
-      <div class="hero-promo">Berlangganan mulai <s>Rp100.000</s> <b>Rp20.000</b>/bulan · <a href="#harga">lihat harga →</a></div>
       <div class="chips"><span class="chip">JLPT N5–N1</span><span class="chip">Flashcard</span><span class="chip">Kanji</span><span class="chip">JFT-Basic</span><span class="chip">SSW 特定技能</span><span class="chip">面接</span></div>
     </div>
     <div class="art">
@@ -786,6 +802,21 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
   </div>
 </section>
 
+<section class="promo-end" id="promo-bawah">
+  <div class="wrap">
+    <p class="pe-line pe-1 rv dr">Berlangganan mulai <s>Rp100.000</s> <b>Rp20.000</b>/bulan</p>
+    <p class="pe-line pe-2 rv dr" style="transition-delay:.18s">Ribuan soal, kanji, audio &amp; wawancara kerja</p>
+    <p class="pe-line pe-3 rv dr" style="transition-delay:.36s">Harga promo, bisa naik sewaktu-waktu</p>
+    <button type="button" class="btn primary big pe-install rv dr" id="pe-install" style="transition-delay:.54s">📲 Install Aplikasi Shirose Sekarang</button>
+    <div class="pe-hint" id="pe-hint"></div>
+    <div class="pe-mini rv">
+      <button type="button" class="pe-best" data-open-pricing="1"><em>🏆 BEST SELLER</em>JFT-Basic<small>mulai Rp50.000/bulan</small></button>
+      <button type="button" data-open-pricing="0">JLPT N5 · N4 · N3<small>mulai Rp20.000/bulan</small></button>
+      <button type="button" data-open-pricing="2">SSW 特定技能<small>mulai Rp30.000/bulan</small></button>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="jp">日本語を学び、未来を広げよう。</div>
@@ -796,6 +827,14 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 
 <div class="wa-float"><button type="button" class="btn primary" data-open-pricing>💳 Berlangganan · mulai Rp20.000</button></div>
 
+<script>(function(){var dp=null,b=document.getElementById("pe-install"),h=document.getElementById("pe-hint");if(!b)return;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;});
+window.addEventListener("appinstalled",function(){h.textContent="Aplikasi sudah terpasang. Selamat belajar!";});
+b.addEventListener("click",function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;}).catch(function(){});return;}
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  h.textContent=ios?"Di iPhone: ketuk tombol Bagikan, lalu pilih \u201cTambah ke Layar Utama\u201d.":"Buka menu browser (\u22ee), lalu pilih \u201cInstall aplikasi\u201d / \u201cTambahkan ke layar utama\u201d.";
+});})();</script>
 <script src="./js/landing-config.js"></script>
 <script src="./js/membership.js"></script>
 <script src="./js/landing-stats.js"></script>
