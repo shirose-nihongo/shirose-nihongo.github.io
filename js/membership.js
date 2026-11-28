@@ -230,9 +230,9 @@
       if (key === "bab" && c[4]) ul2.insertBefore(el("li", null, c[4].bab + " bab, " + c[4].sub + " subbab."), ul2.firstChild);
       if (key === "mensetsu") ul2.insertBefore(el("li", null, c[1] + " pertanyaan wawancara kerja."), ul2.firstChild);
       box.appendChild(ul2);
-      if ((key === "kosa" || key === "kanji" || key === "bunpou") && /Starter A1/.test(st.T)) {
-        var per = el("ul", "mb-sl"); st.lines.forEach(function (l) { var mm = /^(Starter A1|Shokyuu \d): ([\d.]+) kosakata · ([\d.]+) kanji · ([\d.]+) pola bunpou/.exec(l); if (mm) { var li = el("li"); li.appendChild(el("span", null, mm[1])); li.appendChild(el("b", null, key === "kosa" ? mm[2] : key === "kanji" ? mm[3] : mm[4])); per.appendChild(li); } });
-        box.appendChild(el("div", "mb-pan-s", "Per level Irodori")); box.appendChild(per);
+      if ((key === "kosa" || key === "kanji" || key === "bunpou") && /Nyuumon/.test(st.T)) {
+        var per = el("ul", "mb-sl"); st.lines.forEach(function (l) { var mm = /^(Nyuumon|Shokyuu \d): ([\d.]+) kosakata · ([\d.]+) kanji · ([\d.]+) pola bunpou/.exec(l); if (mm) { var li = el("li"); li.appendChild(el("span", null, mm[1])); li.appendChild(el("b", null, key === "kosa" ? mm[2] : key === "kanji" ? mm[3] : mm[4])); per.appendChild(li); } });
+        box.appendChild(el("div", "mb-pan-s", "Per level")); box.appendChild(per);
       }
     }
     return box;
@@ -344,7 +344,7 @@
   var N = M.catatan || {};
   var TABS = [
     ["JLPT N5–N1", function () { return pamflet("PAMFLET HARGA", "JLPT N5–N1", "Pilih level atau paket bundling: 1 bulan, 3 bulan, atau lifetime.", M.jlpt, "", N.jlpt); }],
-    ["JFT-Basic", function () { return pamflet("PAMFLET HARGA", "JFT-Basic", "Satu membership untuk seluruh materi Irodori.", M.jft, "", N.jft); }],
+    ["JFT-Basic", function () { return pamflet("PAMFLET HARGA", "JFT-Basic", "Satu membership untuk seluruh materi JFT-Basic.", M.jft, "", N.jft); }],
     ["SSW 特定技能", function () { return pamfletSsw("PAMFLET HARGA", "SSW 特定技能", "Pilih kelompok, lalu bidangmu. Sudah termasuk bonus latihan Mensetsu.", M.ssw, "SSW – ", N.ssw); }]
   ];
 

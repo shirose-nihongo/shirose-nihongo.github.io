@@ -35,11 +35,11 @@ const KG = K.filter(emoOf);
 const usedW = new Set();
 const fresh = (arr) => { for (let t = 0; t < 400; t++) { const w = arr[Math.floor(rnd() * arr.length)]; if (!usedW.has(w.kata)) { usedW.add(w.kata); return w; } } return arr[Math.floor(rnd() * arr.length)]; };
 function vocabQ(tipe) {
-  if (tipe === "gambar") { const w = fresh(KG), e = emoOf(w); const lain = pick(KG.filter((x) => emoOf(x) !== e), 3); return mk("vocab", "Gambar ini disebut apa dalam bahasa Jepang?", w.kata, lain.map((x) => x.kata), `${e} = ${w.kata}（${w.kana}）`, "Irodori (Kotoba)", { emo: e }); }
-  if (tipe === "gambar2") { const w = fresh(KG), e = emoOf(w); const lain = pick(KG.filter((x) => emoOf(x) !== e), 3); return mk("vocab", `「${w.kata}」 yang mana?`, `pic:${e}`, lain.map((x) => `pic:${emoOf(x)}`), `${w.kata} = ${e}`, "Irodori (Kotoba)"); }
-  if (tipe === "arti") { const w = fresh(K); const salah = pick(serupa(w, K).filter((x) => pendek(x.arti) !== pendek(w.arti)), 3); return mk("vocab", `「${w.kata}」 artinya…`, pendek(w.arti), salah.map((x) => pendek(x.arti)), `${w.kata}（${w.kana}）= ${pendek(w.arti)}`, "Irodori (Kotoba)"); }
-  if (tipe === "baca") { const w = fresh(KJ); const salah = pick(KJ.filter((x) => x.kana !== w.kana), 3); return mk("vocab", `「${w.kata}」 cara bacanya…`, w.kana, salah.map((x) => x.kana), `${w.kata} dibaca ${w.kana}`, "Irodori (Kanji)"); }
-  const w = fresh(KJ); const salah = pick(KJ.filter((x) => x.kata !== w.kata), 3); return mk("vocab", `「${w.kana}」 ditulis dengan kanji…`, w.kata, salah.map((x) => x.kata), `${w.kana} = ${w.kata}`, "Irodori (Kanji)");
+  if (tipe === "gambar") { const w = fresh(KG), e = emoOf(w); const lain = pick(KG.filter((x) => emoOf(x) !== e), 3); return mk("vocab", "Gambar ini disebut apa dalam bahasa Jepang?", w.kata, lain.map((x) => x.kata), `${e} = ${w.kata}（${w.kana}）`, "JFT (Kotoba)", { emo: e }); }
+  if (tipe === "gambar2") { const w = fresh(KG), e = emoOf(w); const lain = pick(KG.filter((x) => emoOf(x) !== e), 3); return mk("vocab", `「${w.kata}」 yang mana?`, `pic:${e}`, lain.map((x) => `pic:${emoOf(x)}`), `${w.kata} = ${e}`, "JFT (Kotoba)"); }
+  if (tipe === "arti") { const w = fresh(K); const salah = pick(serupa(w, K).filter((x) => pendek(x.arti) !== pendek(w.arti)), 3); return mk("vocab", `「${w.kata}」 artinya…`, pendek(w.arti), salah.map((x) => pendek(x.arti)), `${w.kata}（${w.kana}）= ${pendek(w.arti)}`, "JFT (Kotoba)"); }
+  if (tipe === "baca") { const w = fresh(KJ); const salah = pick(KJ.filter((x) => x.kana !== w.kana), 3); return mk("vocab", `「${w.kata}」 cara bacanya…`, w.kana, salah.map((x) => x.kana), `${w.kata} dibaca ${w.kana}`, "JFT (Kanji)"); }
+  const w = fresh(KJ); const salah = pick(KJ.filter((x) => x.kata !== w.kata), 3); return mk("vocab", `「${w.kana}」 ditulis dengan kanji…`, w.kata, salah.map((x) => x.kata), `${w.kana} = ${w.kata}`, "JFT (Kanji)");
 }
 /* ---- 2) 会話と表現 ---- */
 const poolConvA = CONV_OK.map((x) => ({ k: "c:" + norm(x[0]), mk: () => mk("conv", x[0], x[1], [x[2], x[3], x[4]], x[5], "Shirose (orisinal)") }));
@@ -48,8 +48,8 @@ const bunOk = bun.filter((b) => b.contoh && b.arti_contoh && b.pola);
 const poolConvC = [];
 bunOk.forEach((b) => {
   const lain = bunOk.filter((x) => x.arti_contoh && x.arti_contoh !== b.arti_contoh);
-  poolConvC.push({ k: "b:" + norm(b.contoh), mk: () => mk("conv", b.contoh, b.arti_contoh, pick(lain, 3).map((x) => x.arti_contoh), `${strip(b.contoh)} = ${b.arti_contoh} (pola ${strip(b.pola)})`, `Irodori Bunpou ${b.lv}`, { pre: "Arti kalimat ini…", emo: "💬" }) });
-  poolConvC.push({ k: "b:" + norm(b.contoh), mk: () => mk("conv", b.contoh, b.pola, pick(bunOk.filter((x) => x.pola !== b.pola), 3).map((x) => x.pola), `${strip(b.pola)}: ${b.penjelasan || b.arti}`, `Irodori Bunpou ${b.lv}`, { pre: "Pola yang dipakai kalimat ini…", emo: "💬" }) });
+  poolConvC.push({ k: "b:" + norm(b.contoh), mk: () => mk("conv", b.contoh, b.arti_contoh, pick(lain, 3).map((x) => x.arti_contoh), `${strip(b.contoh)} = ${b.arti_contoh} (pola ${strip(b.pola)})`, `Bunpou JFT ${b.lv}`, { pre: "Arti kalimat ini…", emo: "💬" }) });
+  poolConvC.push({ k: "b:" + norm(b.contoh), mk: () => mk("conv", b.contoh, b.pola, pick(bunOk.filter((x) => x.pola !== b.pola), 3).map((x) => x.pola), `${strip(b.pola)}: ${b.penjelasan || b.arti}`, `Bunpou JFT ${b.lv}`, { pre: "Pola yang dipakai kalimat ini…", emo: "💬" }) });
 });
 /* ---- 3) 聴解 ---- */
 const rapi = (t) => String(t).replace(/^（アナウンス）(男|女)：/, "（アナウンス）");
@@ -64,7 +64,7 @@ const poolReadA = READ.map(([fl, ...qs]) => ({ k: "r:" + norm(fl.j + fl.s), mk: 
 const poolReadB = bank.read.map((t, i) => ({ k: "r:" + norm(t.fl.j + t.fl.s), mk: () => t.qs.map((x) => mk("reading", x.q, x.o[x.a], x.o.filter((_, j) => j !== x.a), x.n, "Shirose · bank reading", { fl: t.fl })) }));
 const babRead = Object.values(bank.bab).flatMap((bl) => bl.flatMap((b) => b));
 const seenR = new Set(); const poolReadC = [];
-babRead.forEach((t) => { const k = "r:" + norm(t.fl.j + t.fl.s + JSON.stringify(t.fl.r)); if (seenR.has(k)) return; seenR.add(k); poolReadC.push({ k, mk: () => t.qs.map((x) => mk("reading", x.q, x.o[x.a], x.o.filter((_, j) => j !== x.a), x.n, "Irodori (Dokkai)", { fl: t.fl })) }); });
+babRead.forEach((t) => { const k = "r:" + norm(t.fl.j + t.fl.s + JSON.stringify(t.fl.r)); if (seenR.has(k)) return; seenR.add(k); poolReadC.push({ k, mk: () => t.qs.map((x) => mk("reading", x.q, x.o[x.a], x.o.filter((_, j) => j !== x.a), x.n, "JFT (Dokkai)", { fl: t.fl })) }); });
 
 /* ---- pembagian ke paket: tiap sumber punya kuota; urutan diacak, putar lagi bila habis ---- */
 function dealer(pool) { let arr = shuffle(pool), i = 0; return (n, taken) => { const out = []; let guard = 0; while (out.length < n && guard++ < pool.length * 3) { if (i >= arr.length) { arr = shuffle(pool); i = 0; } const it = arr[i++]; if (taken.has(it.k)) continue; taken.add(it.k); out.push(it); } return out; }; }

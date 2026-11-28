@@ -12,7 +12,7 @@ const rb = (s) => esc(s).replace(/([一-鿿々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2
 const plain = (s) => String(s ?? "").replace(/\[[^\]]*\]/g, "");
 const LS = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const LV = {
-  ir0: { jp: "入門", ke: "A1", nama: "Starter · A1", file: "いろどり入門", url: "starter-5", dir: "2024/08" },
+  ir0: { jp: "入門", ke: "A1", nama: "Nyuumon · A1", file: "いろどり入門", url: "starter-5", dir: "2024/08" },
   ir1: { jp: "初級1", ke: "A2", nama: "Shokyuu 1 · A2", file: "いろどり初級1", url: "elementary-1-8", dir: "" },
   ir2: { jp: "初級2", ke: "A2", nama: "Shokyuu 2 · A2", file: "いろどり初級2", url: "", dir: "" },
 };
@@ -37,23 +37,23 @@ async function renderList(lvIn) {
   }).join("");
   const L = LV[lv];
   const idx = await dat("./data/jft/ppt/index.json");
-  const pptPanel = idx.length ? `<div class="panel"><h3>📽️ PPT resmi Irodori (interaktif, ketuk ikon 🔊)</h3><div class="jfs-grid">${idx.filter(x => x.lv === lv).map(x => `<button class="jfs-bab" onclick="route('jft-ppt/${x.id}')"><b>${esc(x.judul)}</b><small>PPT resmi</small></button>`).join("") || '<small style="color:var(--gray)">Belum ada PPT resmi untuk level ini.</small>'}</div></div>` : "";
+  const pptPanel = idx.length ? `<div class="panel"><h3>📽️ PPT resmi Japan Foundation (interaktif, ketuk ikon 🔊)</h3><div class="jfs-grid">${idx.filter(x => x.lv === lv).map(x => `<button class="jfs-bab" onclick="route('jft-ppt/${x.id}')"><b>${esc(x.judul)}</b><small>PPT resmi</small></button>`).join("") || '<small style="color:var(--gray)">Belum ada PPT resmi untuk level ini.</small>'}</div></div>` : "";
   const resmiTautan = `<div class="jfs-resmi">
-      <h3>PPT resmi Irodori (Japan Foundation)</h3>
+      <h3>PPT resmi Japan Foundation</h3>
       <p>PPT kelas resmi (dengan audio tertanam) dibagikan Japan Foundation. Unduh langsung dari situs resmi, atau dari halaman Yangon:</p>
       <div class="jfs-links">
         <a class="btn ghost sm" target="_blank" rel="noopener" href="https://yg.jpf.go.jp/irodori/starter-5/">⬇ A1 入門 (L01–L18)</a>
         <a class="btn ghost sm" target="_blank" rel="noopener" href="https://yg.jpf.go.jp/irodori/elementary-1-2/">⬇ A2 初級1 (L07–L18)</a>
         <a class="btn ghost sm" target="_blank" rel="noopener" href="https://yg.jpf.go.jp/ja/irodori/elementary-1-8/">⬇ A2 初級1 (L01–L17)</a>
-        <a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.irodori.jpf.go.jp/">🌐 Situs Irodori</a>
+        <a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.irodori.jpf.go.jp/">🌐 Situs sumber resmi</a>
       </div>
-      <small>Hak cipta PPT resmi ada pada The Japan Foundation. Slide “Shirose” di bawah dibuat sendiri dari materi bunpou &amp; kosakata Irodori kita.</small>
+      <small>Hak cipta PPT resmi ada pada The Japan Foundation. Slide “Shirose” di bawah dibuat sendiri dari materi bunpou &amp; kosakata kita. Sumber PPT resmi: “Irodori”, © The Japan Foundation.</small>
     </div>`;
   return `
   <div class="jfs-wrap">
-    <div class="jft-crumb"><a href="#jft">JFT-Basic</a> › Slide Irodori</div>
+    <div class="jft-crumb"><a href="#jft">JFT-Basic</a> › Slide Bunpou</div>
     <div class="panel">
-      <h2>🎞️ Slide Irodori — ${L.nama}</h2>
+      <h2>🎞️ Slide Bunpou — ${L.nama}</h2>
       <div class="jfs-tabs">${tabs}</div>
       <p style="color:var(--gray);font-size:14px;margin:8px 0">Slide per bab: pola bunpou → contoh. Ketuk 🔊 untuk audio, panah/geser untuk pindah slide.</p>
       <div class="jfs-grid">${kartu}</div>
@@ -192,7 +192,7 @@ async function renderDengar(lv) {
   if (!S().user) { setTimeout(() => route("login"), 0); return '<div class="loading">Memuat…</div>'; }
   const idx = (await dat("./data/jft/ppt/index.json")).filter(x => x.lv === lv);
   const tabs = Object.keys(LV).map(k => `<button class="btn ${k === lv ? "gold" : "ghost"} sm" onclick="route('jft-dengar/${k}')">${esc(LV[k].jp)} ${esc(LV[k].ke)}</button>`).join(" ");
-  return `<div class="panel"><h2>🎧 Latihan Dengar (audio Irodori)</h2>
+  return `<div class="panel"><h2>🎧 Latihan Dengar</h2>
     <p style="color:var(--gray);font-size:13px">Cuma audio. Tanpa naskah, soal, atau jawaban. Ketuk ▶ untuk memutar, ketuk lagi untuk berhenti.</p>
     <div style="margin:8px 0">${tabs}</div>
     ${idx.map(x => `<details class="jfs-dg" ontoggle="if(this.open)JFTS.dgBuka('${x.id}',this)"><summary><b>${esc(x.judul)}</b></summary><div class="jfs-dgbox">Memuat…</div></details>`).join("") || "<small>Belum ada audio.</small>"}

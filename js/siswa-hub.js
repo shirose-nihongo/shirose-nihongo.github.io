@@ -16,7 +16,7 @@ let C = null;   // { FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLeve
 export function initHub(ctx) { C = ctx; try { initSswCore(ctx.FB); } catch (e) {} }   // jaga-jaga bila versi modul ssw-core beda dengan ssw.js
 
 const LVS = ["n5", "n4", "n3", "n2", "n1"];
-const JFT_LV = { ir0: { nama: "Starter · A1", jp: "入門" }, ir1: { nama: "Shokyuu 1 · A2.1", jp: "初級1" }, ir2: { nama: "Shokyuu 2 · A2.2", jp: "初級2" } };
+const JFT_LV = { ir0: { nama: "Nyuumon · A1", jp: "入門" }, ir1: { nama: "Shokyuu 1 · A2.1", jp: "初級1" }, ir2: { nama: "Shokyuu 2 · A2.2", jp: "初級2" } };
 const BLOK = [[1, 6], [7, 12], [13, 18]];
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } } };
 const uid = () => C.state.user?.uid || "guest";

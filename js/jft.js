@@ -26,7 +26,7 @@ const BEST_KEY = () => `shirose-jft-best:${uid()}`;
 const REV_KEY = (t) => `shirose-jft-rev:${uid()}:${t}`;
 const SESI_KEY = () => `shirose-jft-sesi:${uid()}`;
 
-const LV = { ir0: { nama: "Starter · A1", jp: "入門", ke: "A1" }, ir1: { nama: "Shokyuu 1 · A2.1", jp: "初級1", ke: "A2.1" }, ir2: { nama: "Shokyuu 2 · A2.2", jp: "初級2", ke: "A2.2" } };
+const LV = { ir0: { nama: "Nyuumon · A1", jp: "入門", ke: "A1" }, ir1: { nama: "Shokyuu 1 · A2.1", jp: "初級1", ke: "A2.1" }, ir2: { nama: "Shokyuu 2 · A2.2", jp: "初級2", ke: "A2.2" } };
 const BLOK = [[1, 6], [7, 12], [13, 18]];
 const SEK = {
   vocab:     { nama: "Script & Vocabulary", jp: "文字・語彙", n: 12 },
@@ -431,16 +431,16 @@ async function renderHub() {
     </div>`).join("");
   return `
   <div class="jlpt-pick">
-    <div class="head"><div class="jp">JFT-Basic · いろどり</div><h1>JFT-Basic A2</h1>
-      <p>Pilih level Irodori untuk belajar kosakata, kanji, bunpou &amp; hafalan — atau masuk ke ujian CBT tiap level.</p></div>
+    <div class="head"><div class="jp">JFT-Basic</div><h1>JFT-Basic A2</h1>
+      <p>Pilih level (Nyuumon, Shokyuu 1, Shokyuu 2) untuk belajar kosakata, kanji, bunpou &amp; hafalan — atau masuk ke ujian CBT tiap level.</p></div>
     <div class="jlpt-grid">${kartu}
       <div class="jlpt-card jft jft-tryoutcard" data-kanji="試" role="button" tabindex="0" onclick="route('jft-tryout')">
         <span class="lv">TRYOUT</span><span class="jpname">模擬試験</span>
         <span class="desc">Simulasi ujian penuh JFT-Basic: 50 soal · 60 menit · 4 bagian, tanpa kembali ke bagian sebelumnya.<br><small>${(await tryoutD()).paket.length} paket orisinal</small></span>
         <span class="st">Mulai tryout →</span>
       </div></div>
-    <div style="text-align:center;margin:14px 0"><button class="btn gold" onclick="route('jft-slide')">🎞️ Slide Bunpou Irodori (A1 · A2) — dengan audio</button> <button class="btn ghost" onclick="route('jft-rangkuman')">📒 Rangkuman JFT</button> <button class="btn gold" onclick="route('jft-dengar/ir0')">🎧 Latihan Dengar (audio saja)</button></div>
-    <div class="foot"><small style="color:var(--gray-dim)">Kosakata bersumber dari buku Irodori — The Japan Foundation (pemakaian edukasi non-komersial). Skor di sini hanya perkiraan latihan, bukan skor resmi JFT-Basic.</small></div>
+    <div style="text-align:center;margin:14px 0"><button class="btn gold" onclick="route('jft-slide')">🎞️ Slide Bunpou (A1 · A2) — dengan audio</button> <button class="btn ghost" onclick="route('jft-rangkuman')">📒 Rangkuman JFT</button> <button class="btn gold" onclick="route('jft-dengar/ir0')">🎧 Latihan Dengar (audio saja)</button></div>
+    <div class="foot"><small style="color:var(--gray-dim)">Sebagian materi JFT mengacu pada “Irodori: Japanese for Life in Japan” — © The Japan Foundation. Skor di sini hanya perkiraan latihan, bukan skor resmi JFT-Basic.</small></div>
   </div>`;
 }
 
@@ -448,7 +448,7 @@ async function renderUjian() {
   const st = S();
   if (!st.user) { setTimeout(() => route("login"), 0); return '<div class="loading">Memuat…</div>'; }
   const lv = st.level;
-  if (!LV[lv]) return `<div class="panel"><h2>📝 Ujian JFT-Basic</h2><p style="color:var(--gray)">Pilih level Irodori dulu:</p><div class="jft-latihan">${Object.keys(LV).map(l => `<button class="btn" onclick="JFT.keUjian('${l}')">${LV[l].jp} ${LV[l].nama}</button>`).join("")}</div></div>`;
+  if (!LV[lv]) return `<div class="panel"><h2>📝 Ujian JFT-Basic</h2><p style="color:var(--gray)">Pilih level dulu:</p><div class="jft-latihan">${Object.keys(LV).map(l => `<button class="btn" onclick="JFT.keUjian('${l}')">${LV[l].jp} ${LV[l].nama}</button>`).join("")}</div></div>`;
   const sesi = pulihSesi();
   const DM = !!(window.DEMO && window.DEMO.on());
   const blok = BLOK.map((r, b) => `
@@ -547,7 +547,7 @@ function renderTes() {
 
 const SARAN = {
   vocab: ["文字・語彙", "Ulangi Kotoba dan Kanji tiap bab (menu materi JFT), lalu kerjakan Latihan cepat 文字・語彙."],
-  conv: ["会話・表現", "Pelajari ulang Bunpou & ungkapan sehari-hari lewat Slide Bunpou Irodori, lalu Latihan cepat 会話・表現."],
+  conv: ["会話・表現", "Pelajari ulang Bunpou & ungkapan sehari-hari lewat Slide Bunpou, lalu Latihan cepat 会話・表現."],
   listening: ["聴解", "Perbanyak mendengar: Latihan cepat 聴解, dengarkan audio Kotoba, dan tirukan (shadowing) dialognya."],
   reading: ["読解", "Biasakan membaca pengumuman, jadwal, dan pesan pendek; cari kata kunci (tanggal, jam, tempat, harga) lebih dulu."],
 };
@@ -610,7 +610,7 @@ function renderHasil(params) {
   </div>`;
 }
 
-import { JFTS_ROUTES } from "./jft-slide.js?v=20261119f";
+import { JFTS_ROUTES } from "./jft-slide.js?v=20261129b";
 export const JFT_ROUTES = {
   ...JFTS_ROUTES,
   jft: () => renderHub(),

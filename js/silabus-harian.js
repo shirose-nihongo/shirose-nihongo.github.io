@@ -26,7 +26,7 @@ const polos = (s) => String(s ?? "").replace(/\[[^\]]*\]/g, "").replace(/\s+/g, 
 const toast = (m) => (window.toast ? window.toast(m) : console.log(m));
 const ABCD = "ABCD";
 const LV_JLPT = ["n5", "n4", "n3", "n2", "n1"];
-const NAMA = { n5: "JLPT N5", n4: "JLPT N4", n3: "JLPT N3", n2: "JLPT N2", n1: "JLPT N1", jft: "JFT-Basic (Irodori A1–A2)" };
+const NAMA = { n5: "JLPT N5", n4: "JLPT N4", n3: "JLPT N3", n2: "JLPT N2", n1: "JLPT N1", jft: "JFT-Basic (A1–A2)" };
 const KAT = ["kosakata", "kanji", "bunpo"];
 const KAT_NAMA = { kosakata: "Kosakata", kanji: "Kanji", bunpo: "Bunpo", dokkai: "Dokkai" };
 const BLOK = 6;
