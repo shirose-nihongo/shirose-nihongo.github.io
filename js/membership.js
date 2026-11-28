@@ -60,6 +60,16 @@
       ".mb-pam-k{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.8}",
       ".mb-pam-t{font-family:'Shippori Mincho B1',serif;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.15;margin-top:2px}",
       ".mb-pam-s{font-size:14px;margin-top:6px;font-weight:600}",
+      ".mb-wrap.ssw .mb-promo,.mb-wrap.ssw .mb-lead,.mb-wrap.ssw .mb-pam-s{display:none}",
+      ".mb-wrap.ssw .mb-pam-h{padding:14px 18px}",
+      ".mb-sec{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}",
+      ".mb-sec button{flex:1 1 auto;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f1eefa;border-radius:999px;padding:8px 12px;font:inherit;font-weight:800;font-size:13.5px;min-height:40px;cursor:pointer}",
+      ".mb-sec button[aria-pressed=true]{background:linear-gradient(135deg,var(--pink,#ef6a9a),var(--pink-light,#f9a8c9));border-color:transparent;color:#2a1022}",
+      ".mb-bd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}",
+      ".mb-bd button{border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1eefa;border-radius:12px;padding:8px 10px;font:inherit;font-weight:700;font-size:13.5px;line-height:1.2;min-height:48px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px}",
+      ".mb-bd button small{font-weight:600;opacity:.7;font-size:11.5px}",
+      ".mb-bd button[aria-pressed=true]{border-color:var(--ac,#ffb7c5);box-shadow:0 0 0 2px var(--ac,#ffb7c5) inset;background:rgba(255,255,255,.12)}",
+      "@media(min-width:700px){.mb-bd{grid-template-columns:repeat(3,minmax(0,1fr))}}",
       ".mb-grp{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-light,#ffb7c5);margin:20px 4px 10px}",
       ".mb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}",
       ".mb-k{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,rgba(42,50,112,.45),rgba(31,38,80,.5));border:1.5px solid var(--ac,var(--pink-light,#ffb7c5));border-radius:18px;padding:20px;transition:transform .2s}",
@@ -291,11 +301,51 @@
     }
     return box;
   }
+  var SEKTOR = [
+    ["🏗️ Konstruksi & Kebersihan", ["building", "construction"]],
+    ["🌾 Pangan & Alam", ["factory", "restaurant", "farm", "fishery", "forestry"]],
+    ["🏭 Industri", ["machine", "electronic", "plating", "wood", "ship", "recycling", "linen"]],
+    ["🚆 Transportasi", ["truck", "automobile", "railway", "aviation", "logistics"]],
+    ["🏨 Jasa & Perawatan", ["kaigo", "hotel"]]
+  ];
+  function pamfletSsw(kicker, title, sub, list, prefix, notes) {
+    var box = el("div"), h = el("div", "mb-pam-h");
+    h.appendChild(el("div", "mb-pam-k", kicker)); h.appendChild(el("div", "mb-pam-t", title)); h.appendChild(el("div", "mb-pam-s", sub));
+    box.appendChild(h);
+    var grp = SEKTOR.map(function (s) { return { n: s[0], l: (list || []).filter(function (p) { return s[1].indexOf(p.tema) >= 0; }) }; });
+    var rest = (list || []).filter(function (p) { return !SEKTOR.some(function (s) { return s[1].indexOf(p.tema) >= 0; }); });
+    if (rest.length) grp.push({ n: "Lainnya", l: rest });
+    grp = grp.filter(function (g) { return g.l.length; });
+    var sec = el("div", "mb-sec"), bd = el("div", "mb-bd"), slot = el("div");
+    var si = 0, bi = 0;
+    function lbl(p) { return p.nama.replace(/ \+ Mensetsu$/, "").replace(/ – /g, " · "); }
+    function draw() {
+      [].forEach.call(sec.children, function (b, k) { b.setAttribute("aria-pressed", String(k === si)); });
+      bd.textContent = ""; slot.textContent = "";
+      var g = grp[si];
+      g.l.forEach(function (p, k) {
+        var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(k === bi));
+        if (p.warna) b.style.setProperty("--ac", p.warna);
+        b.appendChild(el("span", null, lbl(p))); if (p.jp) b.appendChild(el("small", null, p.jp));
+        b.onclick = function () { bi = k; draw(); try { slot.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} };
+        bd.appendChild(b);
+      });
+      var cards = el("div", "mb-cards"); cards.appendChild(kotak(g.l[bi], prefix)); slot.appendChild(cards);
+    }
+    grp.forEach(function (g, i) { var b = el("button", null, g.n); b.type = "button"; b.onclick = function () { si = i; bi = 0; draw(); }; sec.appendChild(b); });
+    box.appendChild(sec); box.appendChild(bd); box.appendChild(slot);
+    if (notes && notes.length) {
+      var n = el("div", "mb-note"); n.appendChild(el("b", null, "Ketentuan"));
+      var ul = el("ul"); notes.forEach(function (t) { ul.appendChild(el("li", null, t)); }); n.appendChild(ul); box.appendChild(n);
+    }
+    draw();
+    return box;
+  }
   var N = M.catatan || {};
   var TABS = [
     ["JLPT N5–N1", function () { return pamflet("PAMFLET HARGA", "JLPT N5–N1", "Pilih level atau paket bundling: 1 bulan, 3 bulan, atau lifetime.", M.jlpt, "", N.jlpt); }],
     ["JFT-Basic", function () { return pamflet("PAMFLET HARGA", "JFT-Basic", "Satu membership untuk seluruh materi Irodori.", M.jft, "", N.jft); }],
-    ["SSW 特定技能", function () { return pamflet("PAMFLET HARGA", "SSW 特定技能", "Tiap bidang dijual terpisah, sudah termasuk bonus latihan Mensetsu.", M.ssw, "SSW – ", N.ssw); }]
+    ["SSW 特定技能", function () { return pamfletSsw("PAMFLET HARGA", "SSW 特定技能", "Pilih kelompok, lalu bidangmu. Sudah termasuk bonus latihan Mensetsu.", M.ssw, "SSW – ", N.ssw); }]
   ];
 
   function build() {
@@ -312,7 +362,7 @@
     var body = el("div"); body.id = "mb-body";
     function show(i) {
       [].forEach.call(tabs.children, function (b, k) { b.setAttribute("aria-selected", String(k === i)); });
-      body.textContent = ""; body.appendChild(TABS[i][1]()); root.scrollTop = 0;
+      wrap.classList.toggle("ssw", i === 2); body.textContent = ""; body.appendChild(TABS[i][1]()); root.scrollTop = 0;
     }
     TABS.forEach(function (t, i) { var b = el("button", "mb-tab", t[0]); b.type = "button"; b.setAttribute("role", "tab"); b.onclick = function () { show(i); }; tabs.appendChild(b); });
     wrap.appendChild(tabs); wrap.appendChild(body);
