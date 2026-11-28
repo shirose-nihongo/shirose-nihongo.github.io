@@ -9,6 +9,8 @@
 //   - Akun Auth TANPA profil siswa/{uid} = BELUM TERDAFTAR → tidak bisa baca
 //     data apa pun. Profil hanya dibuat guru/moderator (pendaftaran ditutup).
 //   - siswa/{uid}.status = "nonaktif" → semua akses ditolak.
+//   - siswa/{uid}.memberSampai (epoch ms) lewat → semua akses ditolak (membership habis);
+//     siswa daftar sendiri / aktif lagi dengan kode unik kode/{KODE} yang dibuat guru.
 //   - siswa/{uid}.aksesLevel.{n5..n1} = true → boleh baca soal & choukai
 //     level tersebut. Siswa TIDAK bisa mengubah role/akses/status sendiri.
 // =====================================================================
@@ -27,7 +29,60 @@ service cloud.firestore {
       let t = profil().get('demoSejak', null);
       return t == null || !(t is number) || request.time.toMillis() < t + 604800000;
     }
-    function aktif()      { return adaProfil() && profil().get('status', 'aktif') != 'nonaktif' && demoMasihAktif(); }
+    // Membership siswa: memberSampai (epoch ms) lewat → semua akses ditolak (akun & progres tetap; aktif lagi dengan kode / diperpanjang guru).
+    function memberMasihAktif(){
+      let t = profil().get('memberSampai', null);
+      return t == null || !(t is number) || request.time.toMillis() < t;
+    }
+    function aktif()      { return adaProfil() && profil().get('status', 'aktif') != 'nonaktif' && demoMasihAktif() && memberMasihAktif(); }
+    // ----- Kode unik membership (koleksi kode/{KODE}, dibuat guru, sekali pakai) -----
+    function kodePath(k)  { return /databases/$(database)/documents/kode/$(k); }
+    function hariPaket(p) { return p == '1' ? 30 : (p == '3' ? 90 : 0); }
+    function sampaiSesuai(d, p, dasar) {
+      return p == 'permanen' ? d.get('memberSampai', null) == null
+        : (d.get('memberSampai', null) is number
+           && d.memberSampai >= math.max(request.time.toMillis(), dasar) + hariPaket(p) * 86400000 - 3600000
+           && d.memberSampai <= math.max(request.time.toMillis(), dasar) + hariPaket(p) * 86400000 + 3600000);
+    }
+    function aksesSamaKode(d, k) {
+      return d.get('aksesLevel', {}) == k.get('aksesLevel', {})
+        && d.get('aksesJft', false) == k.get('aksesJft', false)
+        && d.get('aksesSsw', false) == k.get('aksesSsw', false)
+        && d.get('aksesSswBidang', {}) == k.get('aksesSswBidang', {});
+    }
+    function kodeDipakaiSaya(kd) {
+      return kd is string && kd.size() >= 8 && kd.size() <= 24
+        && get(kodePath(kd)).data.terpakai == false
+        && getAfter(kodePath(kd)).data.terpakai == true && getAfter(kodePath(kd)).data.olehUid == me();
+    }
+    // Siswa membuat profilnya sendiri dengan kode (daftar mandiri).
+    function daftarKode(sid) {
+      let d = request.resource.data;
+      let kd = d.get('kodeDaftar', '');
+      return signedIn() && me() == sid && kodeDipakaiSaya(kd)
+        && d.get('email', '') == request.auth.token.email
+        && d.get('role', 'student') == 'student' && d.get('status', 'aktif') == 'aktif'
+        && !d.keys().hasAny(['permissions', 'demoSejak'])
+        && d.get('memberPaket', '') == get(kodePath(kd)).data.paket
+        && sampaiSesuai(d, get(kodePath(kd)).data.paket, 0)
+        && aksesSamaKode(d, get(kodePath(kd)).data)
+        && teksAman(d.get('nama', ''), 60) && teksAman(d.get('kelas', ''), 60);
+    }
+    // Siswa mengaktifkan / memperpanjang membership dengan kode baru (boleh walau membership sudah habis).
+    function perpanjangKode(sid) {
+      let d = request.resource.data;
+      let kd = d.get('kodeTerakhir', '');
+      return signedIn() && me() == sid && adaProfil() && resource.data.get('role', 'student') == 'student'
+        && diubah().hasOnly(['memberPaket', 'memberSampai', 'kelas', 'status', 'kodeTerakhir', 'aksesLevel', 'aksesJft', 'aksesSsw', 'aksesSswBidang'])
+        && kodeDipakaiSaya(kd)
+        // akun yang dinonaktifkan guru tidak bisa membuka sendiri; hanya yang membership-nya memang sudah habis
+        && (resource.data.get('status', 'aktif') != 'nonaktif' || (resource.data.get('memberSampai', null) is number && resource.data.memberSampai < request.time.toMillis()))
+        && d.get('status', 'aktif') == 'aktif'
+        && d.get('memberPaket', '') == get(kodePath(kd)).data.paket
+        && sampaiSesuai(d, get(kodePath(kd)).data.paket, resource.data.get('memberSampai', 0))
+        && aksesSamaKode(d, get(kodePath(kd)).data)
+        && teksAman(d.get('kelas', ''), 60);
+    }
     // Klaim demo mandiri: siswa membuat profilnya sendiri, hanya dengan bentuk ini.
     function demoBaru(sid) {
       let d = request.resource.data;
@@ -134,14 +189,18 @@ service cloud.firestore {
                     || (isAdmin() && request.resource.data.get('role', 'student') in ['student', 'guru'])
                     || (me() == sid && ownerEmail())
                     // Klaim akun demo 7 hari (lihat demoBaru).
-                    || demoBaru(sid);
+                    || demoBaru(sid)
+                    // Daftar mandiri dengan kode unik membership (lihat daftarKode).
+                    || daftarKode(sid);
 
       allow update: if
           // Siswa: profil ringan saja (nama, karakter, aktif), tidak boleh ubah hak akses.
           (me() == sid && aktif()
-             && !diubah().hasAny(['role', 'aksesLevel', 'aksesSsw', 'aksesJft', 'aksesJftLevel', 'aksesSswBidang', 'aksesHafalan', 'kelas', 'status', 'email', 'permissions', 'dibuatOleh', 'demoSejak'])
+             && !diubah().hasAny(['role', 'aksesLevel', 'aksesSsw', 'aksesJft', 'aksesJftLevel', 'aksesSswBidang', 'aksesHafalan', 'kelas', 'status', 'email', 'permissions', 'dibuatOleh', 'demoSejak', 'memberPaket', 'memberSampai', 'kodeDaftar', 'kodeTerakhir'])
              && (!diubah().hasAny(['nama']) || teksAman(request.resource.data.nama, 60))
              && (!diubah().hasAny(['karakter']) || karakterOk()))
+          // Siswa: aktifkan / perpanjang membership dengan kode baru.
+          || perpanjangKode(sid)
           // Moderator boleh memperbaiki profilnya sendiri.
           || (me() == sid && ownerEmail())
           // Guru: atur akses/kelas/status/nama siswa (bukan role, bukan akun guru lain).
@@ -186,6 +245,19 @@ service cloud.firestore {
     // ---------- Ujian ----------
     // Daftar kategori boleh dilihat siswa terdaftar (UI menandai yang terkunci);
     // ISI SOAL hanya bisa dibaca bila level kategori dibuka untuk siswa itu.
+    // ---------- /kode/{kode} : kode unik membership ----------
+    match /kode/{k} {
+      allow get: if signedIn();                       // kode panjang & acak: tidak bisa ditebak; daftar kode hanya guru
+      allow list: if isGuru();
+      allow create: if isGuru() && request.resource.data.paket in ['1', '3', 'permanen']
+                    && request.resource.data.get('terpakai', true) == false;
+      // Siswa menandai kode terpakai (sekali) bersamaan dengan membuat/memperpanjang profilnya.
+      allow update: if isGuru() || (signedIn() && resource.data.terpakai == false
+                    && request.resource.data.terpakai == true && request.resource.data.olehUid == me()
+                    && diubah().hasOnly(['terpakai', 'olehUid', 'terpakaiPada']) && existsAfter(profilPath(me())));
+      allow delete: if isGuru();
+    }
+
     match /kategori_ujian/{id} {
       allow read: if terdaftar();
       allow write: if isGuru();

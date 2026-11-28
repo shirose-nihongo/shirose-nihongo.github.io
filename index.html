@@ -1589,7 +1589,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261119i";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261128h";
+import * as FB from "./js/firebase-sync.js?v=20261128i";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261125c";
 import SV from "./js/voice.js?v=20261109c";
 import { initSaveData } from "./js/save-data.js?v=20261118a";
@@ -1986,11 +1986,13 @@ function friendlyAuthError(e){
 function renderLogin(){
   // Pendaftaran mandiri & mode tamu ditutup — akun dibuat guru/moderator.
   state.authMode = "login";
-  const isDaftar = false;
   const denied = FB.getLastAuthDenied ? FB.getLastAuthDenied() : null;
+  if (denied === "member_expired") state.akMode = "aktifkan";
+  const akMode = state.akMode || "masuk";          // masuk | daftar (pakai kode) | aktifkan (kode baru)
+  const isDaftar = akMode === "daftar", perlukode = akMode !== "masuk";
   const deniedMsg = denied === "not_registered"
     ? "Akun ini belum terdaftar sebagai siswa. Minta guru/moderator mendaftarkan akunmu."
-    : denied === "disabled" ? "Akun ini sedang dinonaktifkan. Hubungi guru/moderator." : denied === "demo_expired" ? "Masa akun demo (7 hari) sudah habis dan akun telah dihapus. Hubungi guru untuk akun baru." : "";
+    : denied === "disabled" ? "Akun ini sedang dinonaktifkan. Hubungi guru/moderator." : denied === "member_expired" ? "Membership kamu sudah berakhir. Akun dan progresmu aman: isi email, password, dan kode membership baru di bawah untuk mengaktifkan lagi." : denied === "demo_expired" ? "Masa akun demo (7 hari) sudah habis dan akun telah dihapus. Hubungi guru untuk akun baru." : "";
   return `
     <div class="auth-page">
       <div class="auth-card">
@@ -2004,10 +2006,11 @@ function renderLogin(){
               <path class="r-line" d="M24 12c6 0 9 5 6 9s-10 2-10-3c0-4 6-4 7-1"/>
               <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
             </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>
-        <h2 id="auth-page-title">${isDaftar ? "Buat akun baru" : "Masuk ke akunmu"}</h2>
+        <h2 id="auth-page-title">${isDaftar ? "Buat akun baru" : akMode === "aktifkan" ? "Aktifkan membership" : "Masuk ke akunmu"}</h2>
         <p class="sub" id="auth-page-sub">${isDaftar
-          ? "Daftar sekali, progres belajar kamu tersimpan otomatis."
-          : "Masuk dengan akun yang diberikan guru. Progres tersimpan & tersinkron di semua perangkat."}</p>
+          ? "Pakai email dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
+          : akMode === "aktifkan" ? "Masukkan email &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
+          : "Masuk dengan akunmu. Progres tersimpan & tersinkron di semua perangkat."}</p>
 
         <div class="form-group" id="auth-page-nama-grp" style="display:${isDaftar ? "block" : "none"};">
           <label>Nama</label>
@@ -2021,10 +2024,15 @@ function renderLogin(){
           <label>Password</label>
           <input type="password" id="auth-page-pwd" placeholder="Minimal 6 karakter" autocomplete="${isDaftar ? "new-password" : "current-password"}" onkeydown="if(event.key==='Enter') submitAuthPage()"/>
         </div>
+        <div class="form-group" id="auth-page-kode-grp" style="display:${perlukode ? "block" : "none"};">
+          <label>Kode unik membership</label>
+          <input type="text" id="auth-page-kode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px" onkeydown="if(event.key==='Enter') submitAuthPage()"/>
+          <div style="font-size:12px;color:var(--gray);margin-top:4px;">Belum punya kode? Beli membership lewat tombol Berlangganan di beranda, kode dikirim admin.</div>
+        </div>
 
-        <button class="btn" id="auth-page-submit" onclick="submitAuthPage()">${isDaftar ? "Daftar Sekarang" : "Masuk"}</button>
+        <button class="btn" id="auth-page-submit" onclick="submitAuthPage()">${isDaftar ? "Daftar Sekarang" : akMode === "aktifkan" ? "Aktifkan Membership" : "Masuk"}</button>
         <button class="btn ghost" onclick="kirimResetPassword()" style="font-size:12px;">Lupa password?</button>
-        <p style="font-size:13px; color:var(--gray); margin:10px 0 0; text-align:center;">Belum punya akun? Akun siswa dibuat oleh guru/moderator.</p>
+        <div class="seg" style="justify-content:center;margin:10px 0 0">${[["masuk","Masuk"],["daftar","Daftar dengan kode"],["aktifkan","Aktifkan lagi"]].map(m => `<button type="button" class="chip btn-chip ${akMode === m[0] ? "on" : ""}" onclick="setAkMode('${m[0]}')">${m[1]}</button>`).join("")}</div>
         <div id="auth-page-err" class="auth-err">${deniedMsg}</div>
 
         <div style="margin-top:16px; padding:14px; border:1px dashed var(--pink); border-radius:12px; text-align:left;">
@@ -2157,6 +2165,7 @@ window.toggleAuthPageMode = () => {
   route("login");
 };
 
+window.setAkMode = (m) => { state.akMode = m; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
 window.submitAuthPage = async () => {
   const email = (document.getElementById("auth-page-email")?.value || "").trim();
   const pwd = document.getElementById("auth-page-pwd")?.value || "";
@@ -2174,9 +2183,15 @@ window.submitAuthPage = async () => {
   const btn = document.getElementById("auth-page-submit");
   if (btn){ btn.disabled = true; btn.textContent = "Memproses…"; }
   try {
-    if (state.authMode === "daftar") {
-      await FB.daftar(email, pwd, nama || email.split("@")[0]);
+    const kodeIn = (document.getElementById("auth-page-kode")?.value || "").trim();
+    if (state.akMode === "daftar") {
+      if (!kodeIn) throw new Error("Isi kode unik membership.");
+      await FB.daftarDenganKode({ email, password: pwd, nama, kode: kodeIn });
       toast("Akun dibuat! 🎉");
+    } else if (state.akMode === "aktifkan") {
+      if (!kodeIn) throw new Error("Isi kode membership baru.");
+      await FB.perpanjangDenganKode({ email, password: pwd, kode: kodeIn });
+      toast("Membership aktif lagi! 🎉");
     } else {
       await FB.login(email, pwd);
       toast("Selamat datang! 👋");
@@ -2201,7 +2216,7 @@ window.submitAuthPage = async () => {
     } else {
       if (err) err.textContent = friendlyAuthError(e);
     }
-    if (btn){ btn.disabled = false; btn.textContent = state.authMode === "daftar" ? "Daftar Sekarang" : "Masuk"; }
+    if (btn){ btn.disabled = false; btn.textContent = state.akMode === "daftar" ? "Daftar Sekarang" : state.akMode === "aktifkan" ? "Aktifkan Membership" : "Masuk"; }
   }
 };
 
