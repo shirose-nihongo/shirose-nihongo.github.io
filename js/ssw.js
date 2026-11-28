@@ -375,7 +375,7 @@ async function renderBaca([slug, subId, mode, lang]) {
 
 /* ============================== BUKU INTERAKTIF ============================== */
 const BOOK = { zoom: 1 };
-window.addEventListener("hashchange", () => setTimeout(() => { if (document.body.classList.contains("bk-focus") && !document.querySelector(".sw-book")) window.SSW.bookFocus(false); }, 400));
+window.addEventListener("hashchange", () => { if (document.body.classList.contains("bk-focus") && !/ssw-buku/.test(location.hash)) window.SSW.bookFocus(false); });
 const bookMode = () => { try { return localStorage.getItem("shirose-ssw-bookmode") === "page" ? "page" : "scroll"; } catch (e) { return "scroll"; } };
 async function renderBuku([slug, lang, page]) {
   const g = await gate(slug); if (g.err) return g.err;
