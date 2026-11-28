@@ -348,7 +348,8 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 .pe-1 b{background:linear-gradient(135deg,#ffb36b,#ef6a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rv.dr{transform:translateY(-110px);transition:opacity .7s ease-out,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .rv.dr.in{transform:none}
-.pe-install{margin-top:22px;min-height:58px;font-size:18px;padding:14px 34px}
+.pe-sub{margin-top:22px;min-height:58px;font-size:18px;padding:14px 34px;min-width:min(100%,380px);justify-content:center}
+.pe-install{margin-top:12px;min-height:58px;font-size:18px;padding:14px 34px;min-width:min(100%,380px);justify-content:center}
 .pe-hint{margin-top:10px;font-size:13px;color:var(--muted,#a9a4c8);min-height:18px}
 .pe-more{display:inline-block;margin-top:20px;color:var(--pink-light);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
 .pe-mini{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
@@ -512,7 +513,8 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     <p class="pe-line pe-1 rv dr">Berlangganan mulai <s>Rp100.000</s> <b>Rp20.000</b>/bulan</p>
     <p class="pe-line pe-2 rv dr" style="transition-delay:.18s">Ribuan soal, kanji, audio &amp; wawancara kerja</p>
     <p class="pe-line pe-3 rv dr" style="transition-delay:.36s">Harga promo, bisa naik sewaktu-waktu</p>
-    <button type="button" class="btn primary big pe-install rv dr" id="pe-install" style="transition-delay:.54s">📲 Install Aplikasi Shirose Sekarang</button>
+    <button type="button" class="btn big hero-sub pe-sub rv dr" data-open-pricing style="transition-delay:.54s">💳 Berlangganan Sekarang</button><br>
+    <button type="button" class="btn primary big pe-install rv dr" id="pe-install" style="transition-delay:.66s">📲 Install Aplikasi Shirose Sekarang</button>
     <div class="pe-hint" id="pe-hint"></div>
     <a class="pe-more rv" href="#" data-open-pricing="0">Lihat paket lainnya →</a>
     <div class="pe-mini rv">
