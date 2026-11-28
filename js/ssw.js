@@ -489,9 +489,11 @@ async function renderHafal([slug, pre]) {
   const okBab = new Set(chs.map(c => c.id));
   HF = { slug, vocab: dv(pack, pack.vocab.filter(v => okBab.has(v.bab))), P, f: "semua", sel: [], n: 0, mode: "flashcard" };
   const cnt = (sid) => HF.vocab.filter(w => (w.src || []).includes(sid)).length;
+  const fullAll = pack.vocab.filter(v => okBab.has(v.bab));
+  const cntFull = (sid) => fullAll.filter(w => (w.src || []).includes(sid)).length;   // tampilan penuh seperti akun berbayar; yang terkunci demo ditandai 🔒
   const st = cardStats(P, HF.vocab);
   const groups = chs.map(c => `<div class="sw-panel hf-g"><label class="hf-bab"><input type="checkbox" ${(!pre || pre === c.id) ? "checked" : ""} onchange="SSW.hafalBab('${c.id}',this.checked)"> <b>BAB ${c.no} — ${esc(plain(L(c.title, "id")))}</b></label>
-    <div class="hf-subs">${c.subs.map(s => `<label class="hf-sub ${cnt(s.id) ? "" : "off"}"><input type="checkbox" data-sub="${s.id}" data-bab="${c.id}" ${(!pre || pre === c.id) && cnt(s.id) ? "checked" : ""} ${cnt(s.id) ? "" : "disabled"} onchange="SSW.hafalCount()"><span>${c.no}.${s.no} ${esc(plain(L(s.title, "id")))}</span><small>${cnt(s.id)} kata</small></label>`).join("")}</div></div>`).join("");
+    <div class="hf-subs">${c.subs.map(s => { const lk = _dm() && cntFull(s.id) > 0 && !cnt(s.id); return `<label class="hf-sub ${cnt(s.id) ? "" : "off"}${lk ? " demo-lock" : ""}"${lk ? ' onclick="event.preventDefault();DEMO.lockToast()"' : ""}><input type="checkbox" data-sub="${s.id}" data-bab="${c.id}" ${(!pre || pre === c.id) && cnt(s.id) ? "checked" : ""} ${cnt(s.id) ? "" : "disabled"} onchange="SSW.hafalCount()"><span>${c.no}.${s.no} ${esc(plain(L(s.title, "id")))}</span><small>${lk ? "🔒 " : ""}${_dm() ? cntFull(s.id) : cnt(s.id)} kata</small></label>`; }.join("")}</div></div>`).join("");
   const adaAlat = !!pack.idx.alat;
   setTimeout(() => { SSW.hafalCount(); SSW.pickRender(slug); if (adaAlat) SSW.alatInit(slug); }, 0);
   return wrap(`${crumbs([{ t: "SSW", go: "route('ssw')" }, { t: esc(b.nama), go: `route('ssw-peta/${slug}')` }, { t: "Hafalan kosakata" }])}
