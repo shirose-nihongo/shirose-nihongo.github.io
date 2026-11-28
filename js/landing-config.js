@@ -85,7 +85,8 @@ window.LANDING_CONFIG = {
      Contoh: instagram: "https://instagram.com/akunkamu" */
   social: [
     { id: "instagram", label: "Instagram", url: "https://www.instagram.com/shirose.nihongo" },
-    { id: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@shirose.nihongo" }
+    { id: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@shirose.nihongo" },
+    { id: "youtube",   label: "YouTube",   url: "https://www.youtube.com/@shirosenihongo" }
   ],
 
   /* Pembaruan platform. Array kosong = section "What's New" disembunyikan.
