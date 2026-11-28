@@ -59,7 +59,7 @@ h2{font-family:var(--font-jp);font-size:clamp(26px,4vw,38px);line-height:1.25;ma
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* nav */
-nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--navy-4) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+nav.top{position:sticky;position:-webkit-sticky;top:0;z-index:50;background:rgba(14,10,8,.92);background:color-mix(in srgb,var(--navy-4) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
 nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-jp);font-weight:800;letter-spacing:.04em;font-size:18px}
 .brand img{height:48px;width:auto;display:block}
