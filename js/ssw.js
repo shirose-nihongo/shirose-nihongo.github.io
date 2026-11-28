@@ -375,6 +375,7 @@ async function renderBaca([slug, subId, mode, lang]) {
 
 /* ============================== BUKU INTERAKTIF ============================== */
 const BOOK = { zoom: 1 };
+window.addEventListener("hashchange", () => setTimeout(() => { if (document.body.classList.contains("bk-focus") && !document.querySelector(".sw-book")) window.SSW.bookFocus(false); }, 400));
 const bookMode = () => { try { return localStorage.getItem("shirose-ssw-bookmode") === "page" ? "page" : "scroll"; } catch (e) { return "scroll"; } };
 async function renderBuku([slug, lang, page]) {
   const g = await gate(slug); if (g.err) return g.err;
@@ -394,6 +395,7 @@ async function renderBuku([slug, lang, page]) {
       <button class="sw-back" onclick="goBack()">← Kembali</button>
       <div class="sw-seg sm"><button class="${lang === "jp" ? "on" : ""}" onclick="SSW.bookLang('jp')">日本語</button><button class="${lang === "id" ? "on" : ""}" onclick="SSW.bookLang('id')">ID</button></div>
       <div class="sw-seg sm" title="Cara membaca buku"><button class="${mode === "page" ? "on" : ""}" onclick="SSW.bookMode('page')">📖 Geser</button><button class="${mode === "scroll" ? "on" : ""}" onclick="SSW.bookMode('scroll')">📜 Scroll</button></div>
+      <button type="button" class="sw-focus-btn" onclick="SSW.bookFocus()" title="Sembunyikan bar atas, Aa, zoom &amp; tombol melayang" aria-label="Mode fokus baca">⛶ Fokus</button>
       <span class="sw-pg">Hal. <b id="bk-n">${pg}</b> / ${total - 1}</span>
     </div>
     <div class="sw-book-chips">${chips}</div>
@@ -1089,6 +1091,13 @@ const SSW = window.SSW = {
     if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return false;
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return false;
     e.preventDefault(); BOOK.pan((e.key === "ArrowRight" ? 1 : -1) * Math.round(innerWidth * 0.2), 0); return true;
+  },
+  bookFocus(on) {   // mode fokus: sembunyikan bar atas, Aa, zoom & tombol melayang; ketuk ⛶ kecil untuk kembali
+    const b = document.body, v = typeof on === "boolean" ? on : !b.classList.contains("bk-focus");
+    b.classList.toggle("bk-focus", v);
+    let r = document.getElementById("bk-focus-restore");
+    if (v && !r) { r = document.createElement("button"); r.id = "bk-focus-restore"; r.type = "button"; r.textContent = "⛶"; r.setAttribute("aria-label", "Tampilkan bar kembali"); r.onclick = () => window.SSW.bookFocus(false); document.body.appendChild(r); }
+    if (r) r.hidden = !v;
   },
   bookApply() { const i = document.getElementById("bk-img"); if (i) { i.style.width = (BOOK.zoom * 100) + "%"; } },
   bookZoom() { const i = document.getElementById("bk-img"); if (i) SSW.zoomPage(i.src); },

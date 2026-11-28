@@ -428,3 +428,9 @@ body.sw-figopen{padding-bottom:62vh;}
 #bk-img[style*="aspect-ratio"]{height:auto;}
 @media (hover:hover) and (pointer:fine){ #bk-scroll.bk-zoomed,#bk-stage.bk-zoomed{cursor:grab !important;} #bk-scroll.bk-zoomed *,#bk-stage.bk-zoomed *{cursor:inherit !important;} }
 #bk-scroll.bk-drag,#bk-stage.bk-drag{cursor:grabbing !important; user-select:none;}
+
+/* Mode fokus baca buku: sembunyikan bar atas, Aa, zoom & tombol melayang */
+.sw-focus-btn{border:1px solid var(--border,#333);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+body.bk-focus .topbar,body.bk-focus #sw-aa,body.bk-focus .bk-zbar,body.bk-focus .guru-link,body.bk-focus .fab,body.bk-focus #sw-langfloat{display:none!important}
+body.bk-focus .sw-book-top{top:0!important}
+#bk-focus-restore{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:950;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,19,48,.75);color:#fff;font-size:18px;opacity:.7;cursor:pointer}
