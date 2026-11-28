@@ -84,9 +84,8 @@ window.LANDING_CONFIG = {
   /* Isi URL asli akun kamu. Kosong ("") = tombol tampil nonaktif "Segera hadir".
      Contoh: instagram: "https://instagram.com/akunkamu" */
   social: [
-    { id: "instagram", label: "Instagram", url: "" },
-    { id: "tiktok",    label: "TikTok",    url: "" },
-    { id: "youtube",   label: "YouTube",   url: "" }   // opsional; hapus baris jika tidak dipakai
+    { id: "instagram", label: "Instagram", url: "https://www.instagram.com/shirose.nihongo" },
+    { id: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@shirose.nihongo" }
   ],
 
   /* Pembaruan platform. Array kosong = section "What's New" disembunyikan.
