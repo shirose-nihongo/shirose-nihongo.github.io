@@ -1564,9 +1564,9 @@ html{overflow-x:hidden;}
 <div class="toast-wrap" id="toasts"></div>
 <script src="./js/themes.js?v=20261122b"></script>
 <script src="./js/landing-config.js"></script>
-<script src="./js/demo.js?v=20261122c"></script>
+<script src="./js/demo.js?v=20261128a"></script>
 <script src="./js/membership.js"></script>
-<script src="./js/mobile-bar.js?v=20261128a"></script>
+<script src="./js/mobile-bar.js?v=20261128b"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
 <div class="levelup-overlay" id="levelup">
@@ -2562,7 +2562,7 @@ function _autoChibi(name){
 function _renderRoute(name, rest){
   const fn = routes[name] || renderHome;
   // Panduan menu/program: hanya untuk akun yang sudah login.
-  try { panduanRute(name || "home", { uid: state.user?.uid, level: state.level }); } catch(e){ console.warn("panduan", e); }
+  window.__rute = name || "home"; window.__level = String(state.level || ""); /* popup otomatis dipindah ke menu Fitur */
   const app = document.getElementById("app");
   app.classList.remove("has-sidepanel");
   app.innerHTML = '<div class="loading">Memuat…</div>';
@@ -2816,11 +2816,11 @@ function renderPilihLevel(){
     const cur = sudah && state.level === l;
     return `
       <button class="jlpt-card ${l} ${buka ? "" : "locked"} ${cur ? "current" : ""}" data-kanji="${info.kanji}"
-              ${buka ? `onclick="pilihLevel('${l}')"` : `aria-disabled="true" onclick="toast('🔒 JLPT ${l.toUpperCase()} dikunci guru. Hubungi guru untuk membuka akses.')"`}>
+              ${buka ? `onclick="pilihLevel('${l}')"` : `aria-disabled="true" onclick="openPricing(0)"`}>
         <span class="lv">${l.toUpperCase()}</span>
         <span class="jpname">${info.jp} · ${info.nama}</span>
         <span class="desc">${info.desc}</span>
-        <span class="st">${buka ? (cur ? "✓ Sedang dipelajari" : "Terbuka") : "🔒 Dikunci guru"}</span>
+        <span class="st">${buka ? (cur ? "✓ Sedang dipelajari" : "Terbuka") : "🔒 Berlangganan →"}</span>
       </button>`;
   }).join("");
   const adaYangBuka = ["n5","n4","n3","n2","n1"].some(l => canAccessLevel(l));
@@ -2835,11 +2835,11 @@ function renderPilihLevel(){
   // JFT: bila tidak ada akses sama sekali → kartu gelap & terkunci sejak awal (tidak bisa dibuka). SSW tetap bisa dimasuki (siswa bisa melihat pulau-pulaunya).
   const jftBuka = state.siswa?.aksesJft !== false && ["ir0","ir1","ir2"].some(l => state.siswa?.aksesJftLevel?.[l] !== false);
   const kartuJft = !jftBuka ? `
-      <button class="jlpt-card jft locked" data-kanji="日" aria-disabled="true" onclick="toast('🔒 JFT dikunci guru. Hubungi guru untuk membuka akses.')">
+      <button class="jlpt-card jft locked" data-kanji="日" aria-disabled="true" onclick="openPricing(1)">
         <span class="lv">JFT</span>
         <span class="jpname">JFT-Basic A2 · いろどり</span>
         <span class="desc">Irodori Starter A1, Shokyuu 1 &amp; 2: kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
-        <span class="st">🔒 Dikunci guru</span>
+        <span class="st">🔒 Berlangganan →</span>
       </button>` : `
       <button class="jlpt-card jft" data-kanji="日" onclick="route('jft')">
         <span class="lv">JFT</span>
@@ -2896,7 +2896,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${cards}${kartuJft}${kartuKana}${kartuSsw}${kartuMensetsu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="pilihPanduan()">❓ Panduan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }

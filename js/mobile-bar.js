@@ -3,38 +3,62 @@
    dan tombol di panel ini meneruskan klik ke tombol aslinya, sehingga menu tema/font/simpan tetap sama. */
 (function () {
   "use strict";
-  var ITEMS = [["th-btn", "🎨 Ganti tema"], ["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"]];
+  var ITEMS = [["th-btn", "🎨 Ganti tema"], ["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__fitur", "✨ Fitur"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"]];
   // Teman belajar (karakter siswa): tampil / sembunyi dari pengaturan
   function temanOff() { try { return !!(window.Chibi && window.Chibi.chibiOff()); } catch (e) { return false; } }
   function temanLabel() { return temanOff() ? "🙂 Munculkan teman belajar" : "🙈 Sembunyikan teman belajar"; }
   function temanToggle() { try { if (window.Chibi) window.Chibi.chibiToggle(); } catch (e) {} var t = document.getElementById("teman-btn"); if (t) t.textContent = temanOff() ? "🙂 Teman" : "🙈 Teman"; }
 
-  /* Note: penjelasan fitur (bergambar) di atas menu Pengaturan HP. Tidak buka otomatis; hanya saat bulatan "Note" diketuk. */
-  var FITUR = [["silabus","Silabus harian","Jadwal belajar otomatis, per hari."],["flashcard","Flashcard","Hafal kosakata, kartu demi kartu."],["buku","Buku interaktif","Buku scan asli + ringkasan + kuis."],["soal","Soal & ujian","Soal per subbab, ujian penuh tiap level."],["bahasa","Dua bahasa","Indonesia ⇄ Jepang, ketuk kata untuk artinya."],["choukai","Choukai","Dengar audionya, jawab soalnya."],["kanji","Kanji","Lihat urutan goresan, lalu tulis."]];
+  /* Fitur: penjelasan fitur (bergambar), 3 bagian JLPT / JFT / SSW. Tidak buka otomatis; hanya saat menu "Fitur" diketuk. */
+  var FJ = [["silabus","Silabus harian","Jadwal belajar otomatis, per hari."],["flashcard","Flashcard (Hafalan)","Hafal kosakata dengan sistem ulang pintar (SRS)."],["buku","Materi interaktif","Buku scan asli + ringkasan + kuis per bab."],["soal","Soal & ujian","Soal per subbab, ujian penuh tiap level (JLPT Center)."],["bahasa","Dua bahasa","Indonesia ⇄ Jepang, ketuk kata untuk artinya."],["choukai","Choukai","Dengar audionya, jawab soalnya."],["kanji","Kanji","Lihat urutan goresan, lalu tulis."],["rangkuman","Rangkuman","Ringkasan belajar dan progresmu."],["kalender","Kalender","Pantau hari belajar dan target."],["peringkat","Peringkat","Bersaing sehat dengan siswa lain."],["shop","Shop","Beli item dan hiasan dengan poin."]];
+  var FF = [["silabus","Silabus harian","Jadwal belajar JFT per hari, ikut materi Irodori."],["buku","Slide Irodori per bab","入門・初級1・初級2: materi disajikan per bab."],["flashcard","Hafalan","Kosakata tiap bab dengan SRS."],["soal","Ujian per blok bab","Latihan soal per bab dengan pembahasan."],["jft-tryout","Tryout & simulasi","50 soal, 60 menit, 4 bagian termasuk listening. Skor tampil sebagai estimasi."],["rangkuman","Rangkuman","Progres dan nilai tryoutmu."],["kalender","Kalender","Pantau hari belajar."],["peringkat","Peringkat","Bandingkan skor dengan siswa lain."],["shop","Shop","Tukar poin dengan item."]];
+  var FS = [["ssw-pulau","Pulau per bidang kerja","Pilih bidang (Kaigo, Pertanian, Konstruksi, dst), masuk gedung per bab."],["buku","Materi lengkap","Materi + ringkasan Jepang/Indonesia per bab."],["flashcard","Flashcard kosakata","Kosakata bidang kerja dengan audio."],["soal","Kuis & ujian simulasi","Kuis per bab dan ujian simulasi tokutei ginou."],["ssw-mensetsu","Mensetsu & Rirekisho","Latihan wawancara kerja + format riwayat hidup Jepang."],["rangkuman","Rangkuman","Ringkasan progres per bidang."],["kalender","Kalender","Pantau hari belajar."],["peringkat","Peringkat","Bersaing sehat dengan siswa lain."],["shop","Shop","Tukar poin dengan item."]];
+  var PROG = [["jlpt","JLPT","N5–N1",FJ,"Belajar JLPT N5–N1: materi, hafalan, ujian, choukai, kanji."],["jft","JFT-Basic","Irodori",FF,"Persiapan JFT-Basic dengan materi Irodori dan tryout."],["ssw","SSW","Tokutei Ginou",FS,"Belajar per bidang kerja Tokutei Ginou. Tidak perlu memilih level JLPT."]];
+  function curProg() {
+    var r = String(window.__rute || "") + " " + String(location.hash || "");
+    if (/ssw/i.test(r)) return "ssw"; if (/jft/i.test(r)) return "jft";
+    try { var lv = (window.__level || ""); if (/^ir/.test(lv)) return "jft"; } catch (e) {}
+    return "jlpt";
+  }
   function noteCss() {
     if (document.getElementById("fnote-css")) return;
     var st = document.createElement("style"); st.id = "fnote-css";
-    st.textContent = ".mset-note-row{padding:4px 6px 8px}.mset-panel button.mset-note{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:54px;height:54px;padding:0;border-radius:50%;background:linear-gradient(135deg,#f9a8d4,#ef6a9a);color:#fff;font-size:20px;line-height:1;box-shadow:0 3px 10px rgba(239,106,154,.45)}.mset-panel button.mset-note small{font-size:10.5px;font-weight:800;letter-spacing:.3px;margin-top:1px}"
-    + "#fnote{position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,20,.72);display:flex;align-items:center;justify-content:center;padding:14px}"
+    st.textContent = "#fnote{position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,20,.72);display:flex;align-items:center;justify-content:center;padding:14px}"
     + "#fnote .fn-wrap{position:relative;width:min(440px,100%);max-height:92vh}"
     + "#fnote .fn-back{position:absolute;inset:6px -6px -6px 6px;background:#f3e7c2;border-radius:6px;transform:rotate(2.6deg);box-shadow:0 8px 24px rgba(0,0,0,.4)}"
     + "#fnote .fn-paper{position:relative;max-height:92vh;overflow:auto;background:#fffbea repeating-linear-gradient(transparent 0 27px,rgba(80,120,200,.13) 27px 28px);color:#2b2a33;border-radius:6px;padding:16px 16px 20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.45);border-left:3px solid rgba(239,106,154,.55);-webkit-overflow-scrolling:touch}"
-    + "#fnote h3{margin:0 30px 12px 0;font-size:18px;color:#b4235d}#fnote .fn-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.08);font-size:18px;cursor:pointer;color:#333;z-index:2}"
+    + "#fnote h3{margin:0 30px 10px 0;font-size:18px;color:#b4235d}#fnote .fn-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.08);font-size:18px;cursor:pointer;color:#333;z-index:2}"
+    + "#fnote .fn-tabs{display:flex;gap:6px;margin:0 0 12px}#fnote .fn-tab{flex:1;min-height:54px;border:2px solid rgba(180,35,93,.25);border-radius:12px;background:#fff;color:#2b2a33;font:inherit;font-weight:800;font-size:14px;line-height:1.15;cursor:pointer;padding:6px 4px}#fnote .fn-tab small{display:block;font-weight:600;font-size:11px;opacity:.7}#fnote .fn-tab.on{background:linear-gradient(135deg,#f9a8d4,#ef6a9a);color:#fff;border-color:#ef6a9a}"
+    + "#fnote .fn-sum{margin:0 0 14px;font-size:14px;line-height:1.4}"
     + "#fnote figure{margin:0 0 16px}#fnote img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid rgba(0,0,0,.12);background:#fff}#fnote figcaption{margin-top:6px;font-size:14px;line-height:1.35}#fnote figcaption b{display:block;font-size:15px}";
     document.head.appendChild(st);
   }
-  function openNote() {
-    noteCss(); if (document.getElementById("fnote")) return;
-    var o = document.createElement("div"); o.id = "fnote"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Note fitur");
-    var h = '<div class="fn-wrap"><div class="fn-back"></div><div class="fn-paper"><button type="button" class="fn-x" aria-label="Tutup">✕</button><h3>📝 Note · Fitur Shirose Nihongo</h3>';
-    FITUR.forEach(function (f) { h += '<figure><img src="./assets/landing/fitur-' + f[0] + '.webp" alt="' + f[1] + '" loading="lazy"/><figcaption><b>' + f[1] + '</b>' + f[2] + '</figcaption></figure>'; });
-    o.innerHTML = h + "</div></div>";
+  function openNote(tab) {
+    noteCss(); var old = document.getElementById("fnote"); if (old) old.remove();
+    var cur = tab || curProg();
+    var o = document.createElement("div"); o.id = "fnote"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Fitur");
+    o.innerHTML = '<div class="fn-wrap"><div class="fn-back"></div><div class="fn-paper"><button type="button" class="fn-x" aria-label="Tutup">✕</button><h3>✨ Fitur Shirose Nihongo</h3><div class="fn-tabs"></div><div class="fn-body"></div></div></div>';
+    var tabs = o.querySelector(".fn-tabs"), body = o.querySelector(".fn-body"), paper = o.querySelector(".fn-paper");
+    function show(k) {
+      cur = k;
+      Array.prototype.forEach.call(tabs.children, function (t) { t.classList.toggle("on", t.dataset.k === k); });
+      var P = PROG.filter(function (x) { return x[0] === k; })[0];
+      var h = '<p class="fn-sum">' + P[4] + '</p>';
+      P[3].forEach(function (f) { h += '<figure><img src="./assets/landing/fitur-' + f[0] + '.webp" alt="' + f[1] + '" loading="lazy"/><figcaption><b>' + f[1] + '</b>' + f[2] + '</figcaption></figure>'; });
+      body.innerHTML = h; paper.scrollTop = 0;
+    }
+    PROG.forEach(function (P) {
+      var t = document.createElement("button"); t.type = "button"; t.className = "fn-tab"; t.dataset.k = P[0]; t.innerHTML = P[1] + "<small>" + P[2] + "</small>";
+      t.addEventListener("click", function () { show(P[0]); }); tabs.appendChild(t);
+    });
+    show(cur);
     function shut() { o.remove(); document.removeEventListener("keydown", esc); }
     function esc(e) { if (e.key === "Escape") shut(); }
     o.addEventListener("click", function (e) { if (e.target === o || e.target.classList.contains("fn-x")) shut(); });
     document.addEventListener("keydown", esc);
     document.body.appendChild(o);
   }
+  window.bukaFitur = openNote;
   function build() {
     var tr = document.querySelector(".topbar-right");
     if (!tr || document.getElementById("mset-btn")) return !!document.getElementById("mset-btn");
@@ -44,14 +68,11 @@
     btn.appendChild(document.createTextNode("⚙ ")); var tx = document.createElement("span"); tx.className = "mset-txt"; tx.textContent = "Pengaturan"; btn.appendChild(tx);
     var panel = document.createElement("div"); panel.className = "mset-panel"; panel.id = "mset-panel"; panel.setAttribute("role", "menu");
     noteCss();
-    var nrow = document.createElement("div"); nrow.className = "mset-note-row";
-    var nb = document.createElement("button"); nb.type = "button"; nb.className = "mset-note"; nb.setAttribute("role", "menuitem"); nb.setAttribute("aria-label", "Note: penjelasan fitur"); nb.innerHTML = '📝<small>Note</small>';
-    nb.addEventListener("click", function (e) { e.stopPropagation(); close(); openNote(); });
-    nrow.appendChild(nb); panel.appendChild(nrow);
     ITEMS.forEach(function (it) {
       var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem"); b.textContent = it[1]; b.dataset.t = it[0];
       b.addEventListener("click", function (e) {
         e.stopPropagation(); close();
+        if (it[0] === "__fitur") { openNote(); return; }
         if (it[0] === "__saran") { if (window.bukaSaran) window.bukaSaran(); return; }
         if (it[0] === "__teman") { temanToggle(); return; }
         var real = document.getElementById(it[0]); if (real) real.click();
@@ -62,7 +83,7 @@
     btn.addEventListener("click", function () {
       // tidak stopPropagation: klik ini ikut menutup menu tema/font yang sedang terbuka
       var open = !panel.classList.contains("open");
-      ITEMS.forEach(function (it) { var b = panel.querySelector('[data-t="' + it[0] + '"]'); if (b) b.hidden = (it[0] === "__saran" || it[0] === "__teman") ? false : !document.getElementById(it[0]); if (b && it[0] === "__teman") b.textContent = temanLabel(); });
+      ITEMS.forEach(function (it) { var b = panel.querySelector('[data-t="' + it[0] + '"]'); if (b) b.hidden = (it[0] === "__fitur" || it[0] === "__saran" || it[0] === "__teman") ? false : !document.getElementById(it[0]); if (b && it[0] === "__teman") b.textContent = temanLabel(); });
       panel.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
     document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });

@@ -37,10 +37,9 @@
     const t = (C.langganan && C.langganan.teks) || "Halo admin Shirose Nihongo, saya mau tanya harga paket berlangganan.";
     return u + (u.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(t + " (dari akun Demo)");
   };
+  const progIdx = () => { const h = (location.hash || "") + " " + (window.__rute || ""); return /ssw/i.test(h) ? 2 : /jft|^ir|irodori/i.test(h) ? 1 : 0; };
   const ctaHtml = () =>
-    `<div class="demo-cta">` +
-      paketList().map((p) => `<a class="btn gold" href="${esc(waUrl(p.teks))}" target="_blank" rel="noopener noreferrer">${esc(p.label)}</a>`).join("") +
-      `<a class="btn ghost" href="${esc(hargaUrl())}" data-open-pricing target="_blank" rel="noopener noreferrer">💰 Lihat harga akses</a></div>`;
+    `<div class="demo-cta"><a class="btn gold" href="#" data-open-pricing="${progIdx()}" style="font-size:16px;padding:12px 20px">💳 Berlangganan sekarang</a></div>`;
   /** Dipanggil saat tombol/kartu terkunci ditekan: popup ajakan beli akses. */
   const lockToast = (extra) => {
     const old = document.getElementById("demo-lock-modal"); if (old) old.remove();
@@ -48,9 +47,9 @@
     m.id = "demo-lock-modal";
     m.innerHTML = `<div class="demo-lock-box"><div class="demo-lock-ico">🔒</div>` +
       `<h3>Fitur terkunci di akun Demo</h3>` +
-      `<p>${esc(extra || "Pilih paket di bawah untuk membeli akses penuh lewat chat admin, atau lihat harga akses.")}</p>` +
+      `<p>${esc(extra || "Ketuk Berlangganan sekarang untuk melihat daftar paket dan harganya.")}</p>` +
       ctaHtml() + `<button class="btn ghost" data-x>Tutup</button></div>`;
-    m.addEventListener("click", (e) => { if (e.target === m || (e.target.closest && e.target.closest("[data-x]"))) m.remove(); });
+    m.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-open-pricing]")) m.remove(); if (e.target === m || (e.target.closest && e.target.closest("[data-x]"))) m.remove(); });
     document.body.appendChild(m);
   };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -74,7 +73,7 @@
       const app = document.getElementById("app");
       if (app && app.parentNode) app.parentNode.insertBefore(el, app); else document.body.prepend(el);
     }
-    el.innerHTML = `🎁 <b>MODE DEMO</b> · semua materi dibuka sebatas 10% — <span>hubungi admin untuk membeli akses penuh · <a href="${esc(hargaUrl())}" data-open-pricing target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">lihat harga</a></span>`;
+    el.innerHTML = `🎁 <b>MODE DEMO</b> · semua materi dibuka sebatas 10% — <span>hubungi admin untuk membeli akses penuh · <a href="#" data-open-pricing="${progIdx()}" rel="noopener" style="color:#fff;text-decoration:underline">lihat harga</a></span>`;
   }
 
   // Gaya (disuntik sekali; tidak perlu mengubah file CSS lain).
