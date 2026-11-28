@@ -333,6 +333,8 @@ footer{border-top:1px solid var(--border);padding:34px 0 calc(34px + env(safe-ar
 footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bottom:6px}
 
 /* sticky WA (mobile) */
+.ft.flash img{animation:ftflash 1.6s ease-out}@keyframes ftflash{0%,60%{box-shadow:0 0 0 4px #ffd700,0 0 30px rgba(255,215,0,.6)}100%{box-shadow:none}}
+.ft{scroll-margin-top:90px}
 .ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 28px;margin-top:34px}
 .ft{margin:0}.ft img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .ft figcaption{margin-top:12px;display:flex;flex-direction:column;gap:2px}.ft figcaption b{font-size:20px}.ft figcaption span{font-size:15px;color:var(--gray)}
@@ -543,81 +545,18 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     </div>
     <div class="ft-grid">
       <figure class="ft rv" id="silabus"><img src="./assets/landing/fitur-silabus.webp" alt="Silabus harian" loading="lazy" width="1000"/><figcaption><b>Silabus harian</b><span>Jadwal belajar otomatis, per hari.</span></figcaption></figure>
-      <figure class="ft rv"><img src="./assets/landing/fitur-flashcard.webp" alt="Flashcard" loading="lazy" width="1000"/><figcaption><b>Flashcard</b><span>Hafal kosakata, kartu demi kartu.</span></figcaption></figure>
-      <figure class="ft rv"><img src="./assets/landing/fitur-buku.webp" alt="Buku interaktif" loading="lazy" width="1000"/><figcaption><b>Buku interaktif</b><span>Buku scan asli + ringkasan + kuis.</span></figcaption></figure>
-      <figure class="ft rv"><img src="./assets/landing/fitur-soal.webp" alt="Soal &amp; ujian" loading="lazy" width="1000"/><figcaption><b>Soal &amp; ujian</b><span>Soal per subbab, ujian penuh tiap level.</span></figcaption></figure>
+      <figure class="ft rv" id="hafalan"><img src="./assets/landing/fitur-flashcard.webp" alt="Flashcard" loading="lazy" width="1000"/><figcaption><b>Flashcard</b><span>Hafal kosakata, kartu demi kartu.</span></figcaption></figure>
+      <figure class="ft rv" id="materi"><img src="./assets/landing/fitur-buku.webp" alt="Buku interaktif" loading="lazy" width="1000"/><figcaption><b>Buku interaktif</b><span>Buku scan asli + ringkasan + kuis.</span></figcaption></figure>
+      <figure class="ft rv" id="ujian"><img src="./assets/landing/fitur-soal.webp" alt="Soal &amp; ujian" loading="lazy" width="1000"/><figcaption><b>Soal &amp; ujian</b><span>Soal per subbab, ujian penuh tiap level.</span></figcaption></figure>
       <figure class="ft rv"><img src="./assets/landing/fitur-bahasa.webp" alt="Dua bahasa" loading="lazy" width="1000"/><figcaption><b>Dua bahasa</b><span>Indonesia ⇄ Jepang, ketuk kata untuk artinya.</span></figcaption></figure>
-      <figure class="ft rv"><img src="./assets/landing/fitur-choukai.webp" alt="Choukai" loading="lazy" width="1000"/><figcaption><b>Choukai</b><span>Dengar audionya, jawab soalnya.</span></figcaption></figure>
-      <figure class="ft rv"><img src="./assets/landing/fitur-kanji.webp" alt="Kanji" loading="lazy" width="1000"/><figcaption><b>Kanji</b><span>Lihat urutan goresan, lalu tulis.</span></figcaption></figure>
+      <figure class="ft rv" id="choukai"><img src="./assets/landing/fitur-choukai.webp" alt="Choukai" loading="lazy" width="1000"/><figcaption><b>Choukai</b><span>Dengar audionya, jawab soalnya.</span></figcaption></figure>
+      <figure class="ft rv" id="kanji"><img src="./assets/landing/fitur-kanji.webp" alt="Kanji" loading="lazy" width="1000"/><figcaption><b>Kanji</b><span>Lihat urutan goresan, lalu tulis.</span></figcaption></figure>
+      <figure class="ft rv" id="rangkuman"><img src="./assets/landing/fitur-rangkuman.webp" alt="Rangkuman" loading="lazy" width="1000"/><figcaption><b>Rangkuman</b><span>Simpan kata penting, hafalkan lagi nanti.</span></figcaption></figure>
+      <figure class="ft rv" id="kalender"><img src="./assets/landing/fitur-kalender.webp" alt="Kalender belajar" loading="lazy" width="1000"/><figcaption><b>Kalender</b><span>Lihat hari-hari belajar dan streak-mu.</span></figcaption></figure>
+      <figure class="ft rv" id="leaderboard"><img src="./assets/landing/fitur-peringkat.webp" alt="Peringkat" loading="lazy" width="1000"/><figcaption><b>Peringkat</b><span>Bersaing sehat dengan teman sekelas.</span></figcaption></figure>
+      <figure class="ft rv" id="shop"><img src="./assets/landing/fitur-shop.webp" alt="Shop" loading="lazy" width="1000"/><figcaption><b>Shop</b><span>Tukar koin belajar dengan item karakter.</span></figcaption></figure>
     </div>
 
-    <!-- RANGKUMAN -->
-    <div class="show flip rv" id="rangkuman-demo">
-      <div class="txt">
-        <span class="badge">記録 · Rangkuman</span>
-        <h3>Simpan kata penting, hafalkan lagi nanti</h3>
-        <p>Ketuk ➕ di kata yang mau kamu ingat, lalu hafalkan dari Rangkuman.</p>
-      </div>
-      <div class="demo">
-        <div class="rk-kal" id="rk-kal"></div>
-        <div class="rk-h"><b>📒 Rangkumanku</b><span id="rk-n">0 kata</span></div>
-        <div class="rk-list" id="rk-list"><p class="rk-kosong">Belum ada kata. Ketuk ➕ di atas.</p></div>
-        <div class="fc rk-fc" id="rk-fc" hidden></div>
-        <div class="qz-bar"><button class="btn primary sm" id="rk-haf" type="button" disabled>🃏 Hafalkan</button><button class="btn sm" id="rk-reset" type="button">Kosongkan</button></div>
-      </div>
-    </div>
-
-    <!-- KALENDER -->
-    <div class="show rv" id="kalender-demo">
-      <div class="txt">
-        <span class="badge">暦 · Kalender</span>
-        <h3>Lihat hari-hari belajarmu</h3>
-        <p>Ketuk tanggal untuk melihat apa saja yang kamu pelajari hari itu.</p>
-      </div>
-      <div class="demo">
-        <div class="kl-h"><b id="kl-bln"></b><span>🔥 streak <b id="kl-st"></b> hari</span></div>
-        <div class="kl-grid" id="kl-grid"></div>
-        <div class="kl-det" id="kl-det">Ketuk tanggal yang berwarna.</div>
-      </div>
-    </div>
-
-    <!-- PERINGKAT -->
-    <div class="show flip rv" id="peringkat-demo">
-      <div class="txt">
-        <span class="badge">順位 · Peringkat</span>
-        <h3>Bersaing sehat dengan teman sekelas</h3>
-        <p>Ketuk nama untuk melihat level dan pencapaiannya.</p>
-      </div>
-      <div class="demo">
-        <div class="demo-h"><div class="seg" id="pr-tab" role="group" aria-label="Lingkup"></div><span class="lbl">Contoh ↓</span></div>
-        <ol class="pr-list" id="pr-list"></ol>
-        <div class="kl-det" id="pr-det">Ketuk salah satu nama.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="choukai">
-  <div class="wrap">
-    <div class="center rv">
-      <div class="eyebrow">聴解 · Choukai</div>
-      <h2>Latihan mendengar dengan <span class="grad">suara anime yang lucu</span></h2>
-      <p class="lead">Soal choukai dibacakan karakter-karakter berbeda: narator, guru, ibu, bapak, sampai siswa. Dengarkan contohnya, lalu pilih jawabannya.</p>
-    </div>
-    <div class="studio ck2 rv">
-      <div class="demo">
-        <div class="demo-h"><span class="badge">N5 · Choukai</span><span class="lbl">Dengarkan, lalu jawab ↓</span></div>
-        <div class="qz-q" id="ck-scene">教室で先生と学生が話しています。学生は明日何を持ってきますか。</div>
-        <button class="btn wa sm" id="ck-play" type="button">▶ Putar audio</button>
-        <div class="qz-opts" id="ck-opts" style="margin-top:12px"></div>
-        <div class="qz-ex" id="ck-ex"></div>
-      </div>
-      <div class="demo">
-        <div class="demo-h"><span class="badge">Suara karakter · VOICEVOX</span><span class="lbl">Ketuk untuk dengar ↓</span></div>
-        <div class="ck-voices" id="ck-voices"></div>
-        <p style="font-size:13px;color:var(--gray-dim);margin-top:12px">Tiap soal memakai karakter yang cocok dengan situasinya, jadi telingamu terbiasa dengan banyak gaya bicara.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -866,6 +805,9 @@ var igx=document.getElementById("ig-x"),ig=document.getElementById("ios-guide");
 var ti=document.getElementById("top-install"),sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
 if(ti&&!sa){setTimeout(function(){ti.hidden=false;setTimeout(function(){ti.classList.add("out");setTimeout(function(){ti.hidden=true;},600);},10000);},1500);}
 })();</script>
+<script>(function(){var MAP={materi:"materi",hafalan:"hafalan",ujian:"ujian",choukai:"choukai",sylabus:"silabus",rangkuman:"rangkuman",shop:"shop",kalender:"kalender",leaderboard:"leaderboard"};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".app-node");if(!b)return;var t=document.getElementById(MAP[b.dataset.menu]);if(!t)return;
+t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash");},1800);});})();</script>
 <script src="./js/landing-config.js"></script>
 <script src="./js/membership.js"></script>
 <script src="./js/landing-stats.js"></script>
