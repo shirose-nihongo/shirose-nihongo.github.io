@@ -751,5 +751,189 @@
 "arti_contoh": "Bulan depan diputuskan saya akan menikah.",
 "bab": 18,
 "kk": []
+},
+{
+"no": 55,
+"pola": "～の中で～がいちばん～",
+"kata": "～の中で～がいちばん～",
+"kana": "～の中で～がいちばん～",
+"arti": "Di antara ..., ... yang paling ...",
+"penjelasan": "Dipakai untuk menyebut yang nomor satu dari satu kelompok. Untuk membandingkan dua saja, pakai どちら／どっち.",
+"rumus": [
+"KB(kelompok) の中で + KB が いちばん + KSい／KSな",
+"例: 果物の中で りんごがいちばん好きです"
+],
+"note": "",
+"contoh": "季節の中で、秋がいちばん好きです。",
+"arti_contoh": "Di antara musim, saya paling suka musim gugur.",
+"bab": 3,
+"kk": []
+},
+{
+"no": 56,
+"pola": "～や～など",
+"kata": "～や～など",
+"kana": "～や～など",
+"arti": "... dan ... dan lain-lain",
+"penjelasan": "Menyebut beberapa contoh saja; masih ada yang lain. Berbeda dengan と yang menyebut semuanya.",
+"rumus": [
+"KB や KB など",
+"例: パンや たまごなど"
+],
+"note": "",
+"contoh": "休みの日は、そうじや せんたくなどをします。",
+"arti_contoh": "Di hari libur saya bersih-bersih, mencuci, dan lain-lain.",
+"bab": 3,
+"kk": []
+},
+{
+"no": 57,
+"pola": "～とか～とか",
+"kata": "～とか～とか",
+"kana": "～とか～とか",
+"arti": "... atau ... misalnya",
+"penjelasan": "Memberi contoh dengan gaya lisan. Lebih santai daripada や～など.",
+"rumus": [
+"KB とか KB とか",
+"KK bentuk kamus + とか + KK bentuk kamus + とか"
+],
+"note": "",
+"contoh": "ひまな時は、映画を見るとか、散歩するとかしています。",
+"arti_contoh": "Kalau senggang, misalnya nonton film atau jalan-jalan.",
+"bab": 3,
+"kk": [
+"jisho"
+]
+},
+{
+"no": 58,
+"pola": "～よね",
+"kata": "～よね",
+"kana": "～よね",
+"arti": "..., kan?",
+"penjelasan": "Dipakai saat pembicara cukup yakin dan minta lawan bicara membenarkan.",
+"rumus": [
+"Bentuk biasa／sopan + よね",
+"例: 寒いですよね"
+],
+"note": "",
+"contoh": "会議は3時からですよね。",
+"arti_contoh": "Rapatnya mulai jam 3, kan?",
+"bab": 4,
+"kk": []
+},
+{
+"no": 59,
+"pola": "～前に",
+"kata": "～前に",
+"kana": "～前に",
+"arti": "Sebelum ...",
+"penjelasan": "Kata kerja sebelum 前に selalu bentuk kamus, walaupun kejadiannya sudah lewat.",
+"rumus": [
+"KK bentuk kamus + 前に",
+"KB + の + 前に"
+],
+"note": "",
+"contoh": "寝る前に、薬を飲みました。",
+"arti_contoh": "Sebelum tidur, saya minum obat.",
+"bab": 8,
+"kk": [
+"jisho"
+]
+},
+{
+"no": 60,
+"pola": "～あとで",
+"kata": "～あとで",
+"kana": "～あとで",
+"arti": "Setelah ...",
+"penjelasan": "Menyatakan kegiatan dilakukan sesudah kegiatan lain. Kata kerjanya bentuk た.",
+"rumus": [
+"KK bentuk た + あとで",
+"KB + の + あとで"
+],
+"note": "",
+"contoh": "仕事のあとで、いっしょに食事しませんか。",
+"arti_contoh": "Setelah kerja, mau makan bersama?",
+"bab": 8,
+"kk": [
+"ta"
+]
+},
+{
+"no": 61,
+"pola": "～方（かた）",
+"kata": "～方（かた）",
+"kana": "～方（かた）",
+"arti": "Cara ...",
+"penjelasan": "Mengubah kata kerja menjadi kata benda yang berarti cara melakukannya.",
+"rumus": [
+"KK bentuk ます dicoret + 方",
+"例: 読みます → 読み方"
+],
+"note": "",
+"contoh": "この機械の使い方を教えてください。",
+"arti_contoh": "Tolong ajari cara memakai mesin ini.",
+"bab": 9,
+"kk": [
+"masu"
+]
+},
+{
+"no": 62,
+"pola": "～とき",
+"kata": "～とき",
+"kana": "～とき",
+"arti": "Saat / ketika ...",
+"penjelasan": "Bentuk kamus: sebelum atau saat kejadian terjadi. Bentuk た: sesudah kejadian selesai.",
+"rumus": [
+"KK bentuk kamus／bentuk た／bentuk ない + とき",
+"KSい + とき / KSな + な + とき / KB + の + とき"
+],
+"note": "",
+"contoh": "日本へ来るとき、このかばんを買いました。",
+"arti_contoh": "Saya membeli tas ini saat akan datang ke Jepang (belum tiba).",
+"bab": 10,
+"kk": [
+"jisho",
+"ta",
+"nai"
+]
+},
+{
+"no": 63,
+"pola": "～ましょうか",
+"kata": "～ましょうか",
+"kana": "～ましょうか",
+"arti": "Boleh saya ... ?",
+"penjelasan": "Menawarkan bantuan. Berbeda dengan ませんか yang mengajak.",
+"rumus": [
+"KK bentuk ます dicoret + ましょうか",
+"例: 持ちましょうか"
+],
+"note": "",
+"contoh": "重そうですね。持ちましょうか。",
+"arti_contoh": "Kelihatannya berat. Boleh saya bawakan?",
+"bab": 10,
+"kk": [
+"masu"
+]
+},
+{
+"no": 64,
+"pola": "～と～とどちらが～",
+"kata": "～と～とどちらが～",
+"kana": "～と～とどちらが～",
+"arti": "Antara ... dan ..., mana yang ... ?",
+"penjelasan": "Pertanyaan perbandingan dua pilihan. Dijawab dengan ～のほうが. Lisan santai: どっち.",
+"rumus": [
+"KB と KB と どちらが + KSい／KSな",
+"Jawab: KB のほうが ～"
+],
+"note": "",
+"contoh": "バスと電車と、どちらが安いですか。",
+"arti_contoh": "Bus dan kereta, mana yang lebih murah?",
+"bab": 11,
+"kk": []
 }
 ]

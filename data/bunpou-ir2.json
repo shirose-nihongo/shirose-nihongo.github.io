@@ -766,5 +766,315 @@
 "arti_contoh": "Tahun depan saya berniat bekerja di Jepang.",
 "bab": 18,
 "kk": []
+},
+{
+"no": 55,
+"pola": "～という意味です",
+"kata": "～という意味です",
+"kana": "～という意味です",
+"arti": "Artinya ...",
+"penjelasan": "Dipakai untuk menjelaskan atau menanyakan arti kata dan tanda.",
+"rumus": [
+"KB は ～という意味です",
+"Tanya: ～は どういう意味ですか"
+],
+"note": "",
+"contoh": "「立入禁止」は、入ってはいけないという意味です。",
+"arti_contoh": "\"立入禁止\" artinya tidak boleh masuk.",
+"bab": 1,
+"kk": []
+},
+{
+"no": 56,
+"pola": "～なら",
+"kata": "～なら",
+"kana": "～なら",
+"arti": "Kalau soal ...",
+"penjelasan": "Menanggapi topik yang disebut lawan bicara lalu memberi saran.",
+"rumus": [
+"KB + なら",
+"KK bentuk kamus + なら"
+],
+"note": "",
+"contoh": "安い靴なら、駅前の店がいいですよ。",
+"arti_contoh": "Kalau sepatu murah, toko depan stasiun bagus.",
+"bab": 4,
+"kk": [
+"jisho"
+]
+},
+{
+"no": 57,
+"pola": "～といいですよ",
+"kata": "～といいですよ",
+"kana": "～といいですよ",
+"arti": "Sebaiknya ...",
+"penjelasan": "Saran ringan yang bermanfaat. Lebih lembut daripada たほうがいい.",
+"rumus": [
+"KK bentuk kamus + といいですよ"
+],
+"note": "",
+"contoh": "分からないときは、受付で聞くといいですよ。",
+"arti_contoh": "Kalau tidak paham, sebaiknya tanya di resepsionis.",
+"bab": 4,
+"kk": [
+"jisho"
+]
+},
+{
+"no": 58,
+"pola": "～ないほうがいいです",
+"kata": "～ないほうがいいです",
+"kana": "～ないほうがいいです",
+"arti": "Sebaiknya jangan ...",
+"penjelasan": "Nasihat untuk tidak melakukan sesuatu. Bentuk positifnya memakai bentuk た.",
+"rumus": [
+"KK bentuk ない + ほうがいいです"
+],
+"note": "",
+"contoh": "熱があるときは、おふろに入らないほうがいいです。",
+"arti_contoh": "Saat demam sebaiknya jangan berendam.",
+"bab": 4,
+"kk": [
+"nai"
+]
+},
+{
+"no": 59,
+"pola": "～なくてもいいです",
+"kata": "～なくてもいいです",
+"kana": "～なくてもいいです",
+"arti": "Tidak perlu ...",
+"penjelasan": "Menyatakan sesuatu tidak wajib. Lawan dari なければなりません.",
+"rumus": [
+"KK bentuk ない (い → くてもいい)",
+"例: 行かなくてもいいです"
+],
+"note": "",
+"contoh": "あしたは制服を着なくてもいいです。",
+"arti_contoh": "Besok tidak perlu memakai seragam.",
+"bab": 4,
+"kk": [
+"nai"
+]
+},
+{
+"no": 60,
+"pola": "～ちゃだめ／じゃだめ",
+"kata": "～ちゃだめ／じゃだめ",
+"kana": "～ちゃだめ／じゃだめ",
+"arti": "Tidak boleh ... (lisan)",
+"penjelasan": "Bentuk santai dari てはいけない, dipakai kepada teman atau keluarga.",
+"rumus": [
+"KK bentuk て (て → ちゃ、で → じゃ) + だめ"
+],
+"note": "",
+"contoh": "ここに車を止めちゃだめだよ。",
+"arti_contoh": "Tidak boleh parkir mobil di sini.",
+"bab": 5,
+"kk": [
+"chadame",
+"te"
+]
+},
+{
+"no": 61,
+"pola": "～しか～ない",
+"kata": "～しか～ない",
+"kana": "～しか～ない",
+"arti": "Hanya ...",
+"penjelasan": "Menekankan jumlah atau pilihan yang terasa sedikit. Kata kerjanya selalu negatif.",
+"rumus": [
+"KB／jumlah + しか + KK bentuk ない"
+],
+"note": "",
+"contoh": "財布に100円しかありません。",
+"arti_contoh": "Di dompet cuma ada 100 yen.",
+"bab": 9,
+"kk": [
+"nai"
+]
+},
+{
+"no": 62,
+"pola": "～ながら",
+"kata": "～ながら",
+"kana": "～ながら",
+"arti": "Sambil ...",
+"penjelasan": "Dua kegiatan bersamaan oleh orang yang sama. Kegiatan utama di belakang.",
+"rumus": [
+"KK bentuk ます dicoret + ながら + KK"
+],
+"note": "",
+"contoh": "音楽を聞きながら、料理を作ります。",
+"arti_contoh": "Saya memasak sambil mendengarkan musik.",
+"bab": 9,
+"kk": [
+"masu"
+]
+},
+{
+"no": 63,
+"pola": "～によって",
+"kata": "～によって",
+"kana": "～によって",
+"arti": "Berbeda-beda tergantung ...",
+"penjelasan": "Menyatakan hasil atau keadaan berubah menurut sesuatu.",
+"rumus": [
+"KB + によって + 違います"
+],
+"note": "",
+"contoh": "ごみの出し方は、町によって違います。",
+"arti_contoh": "Cara membuang sampah berbeda tergantung kota.",
+"bab": 9,
+"kk": []
+},
+{
+"no": 64,
+"pola": "～のを忘れる",
+"kata": "～のを忘れる",
+"kana": "～のを忘れる",
+"arti": "Lupa ...",
+"penjelasan": "Lupa melakukan sesuatu. の mengubah kalimat kerja menjadi benda.",
+"rumus": [
+"KK bentuk kamus + のを忘れました"
+],
+"note": "",
+"contoh": "電気を消すのを忘れました。",
+"arti_contoh": "Saya lupa mematikan lampu.",
+"bab": 11,
+"kk": [
+"jisho"
+]
+},
+{
+"no": 65,
+"pola": "～やすい／～にくい",
+"kata": "～やすい／～にくい",
+"kana": "～やすい／～にくい",
+"arti": "Mudah ... / sulit ...",
+"penjelasan": "Menilai gampang atau susahnya suatu tindakan. Hasilnya berubah seperti KSい.",
+"rumus": [
+"KK bentuk ます dicoret + やすい／にくい"
+],
+"note": "",
+"contoh": "この地図は字が大きくて、見やすいです。",
+"arti_contoh": "Peta ini hurufnya besar, mudah dilihat.",
+"bab": 12,
+"kk": [
+"masu"
+]
+},
+{
+"no": 66,
+"pola": "～ても／～でも",
+"kata": "～ても／～でも",
+"kana": "～ても／～でも",
+"arti": "Walaupun ...",
+"penjelasan": "Hasil tetap terjadi meskipun ada kondisi tersebut.",
+"rumus": [
+"KK bentuk て + も",
+"KSい → くても / KSな・KB + でも"
+],
+"note": "",
+"contoh": "雨が降っても、仕事は休みになりません。",
+"arti_contoh": "Walaupun hujan, kerja tidak diliburkan.",
+"bab": 13,
+"kk": [
+"te"
+]
+},
+{
+"no": 67,
+"pola": "～まま",
+"kata": "～まま",
+"kana": "～まま",
+"arti": "Tetap dalam keadaan ...",
+"penjelasan": "Keadaan dibiarkan tidak berubah saat melakukan hal lain, sering bernada kurang baik.",
+"rumus": [
+"KK bentuk た + まま",
+"KB + の + まま"
+],
+"note": "",
+"contoh": "窓を開けたまま、出かけてしまいました。",
+"arti_contoh": "Saya pergi dengan jendela masih terbuka.",
+"bab": 15,
+"kk": [
+"ta"
+]
+},
+{
+"no": 68,
+"pola": "～のに便利です",
+"kata": "～のに便利です",
+"kana": "～のに便利です",
+"arti": "Praktis untuk ...",
+"penjelasan": "のに menyatakan kegunaan jika diikuti いい, 便利, 使う, atau 役に立つ.",
+"rumus": [
+"KK bentuk kamus + のに + 便利です／使います",
+"KB + に + 便利です"
+],
+"note": "",
+"contoh": "このアプリは、電車の時間を調べるのに便利です。",
+"arti_contoh": "Aplikasi ini praktis untuk mencari jadwal kereta.",
+"bab": 15,
+"kk": [
+"jisho"
+]
+},
+{
+"no": 69,
+"pola": "命令形（しろ・行け）",
+"kata": "命令形（しろ・行け）",
+"kana": "命令形（しろ・行け）",
+"arti": "Perintah tegas",
+"penjelasan": "Dipakai di rambu, keadaan darurat, atau kutipan. Kasar jika diucapkan langsung ke orang biasa.",
+"rumus": [
+"Golongan 1: bunyi い → え (行きます → 行け)",
+"Golongan 2: ます → ろ / します → しろ / 来ます → こい"
+],
+"note": "",
+"contoh": "地震だ！机の下に入れ！",
+"arti_contoh": "Gempa! Masuk ke bawah meja!",
+"bab": 16,
+"kk": [
+"meirei"
+]
+},
+{
+"no": 70,
+"pola": "禁止形（～な）",
+"kata": "禁止形（～な）",
+"kana": "禁止形（～な）",
+"arti": "Jangan ... ! (tegas)",
+"penjelasan": "Larangan tegas, umum di rambu dan peringatan.",
+"rumus": [
+"KK bentuk kamus + な"
+],
+"note": "",
+"contoh": "危ないから、ここに入るな。",
+"arti_contoh": "Berbahaya, jangan masuk ke sini.",
+"bab": 16,
+"kk": [
+"kinshi",
+"jisho"
+]
+},
+{
+"no": 71,
+"pola": "～かどうか",
+"kata": "～かどうか",
+"kana": "～かどうか",
+"arti": "Apakah ... atau tidak",
+"penjelasan": "Memasukkan pertanyaan ya/tidak ke dalam kalimat lain.",
+"rumus": [
+"Bentuk biasa + かどうか + 分かりません／確認します",
+"KSな・KB: tanpa だ"
+],
+"note": "",
+"contoh": "この電車がさくら駅に止まるかどうか、確認してください。",
+"arti_contoh": "Tolong pastikan apakah kereta ini berhenti di Stasiun Sakura atau tidak.",
+"bab": 16,
+"kk": []
 }
 ]
