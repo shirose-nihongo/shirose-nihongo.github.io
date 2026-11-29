@@ -45,7 +45,11 @@ service cloud.firestore {
            && d.memberSampai <= math.max(request.time.toMillis(), dasar) + hariPaket(p) * 86400000 + 3600000);
     }
     function aksesSamaKode(d, k) {
-      return d.get('aksesLevel', {}) == k.get('aksesLevel', {})
+      return d.get('aksesLevel', {}).get('n5', false) == k.get('aksesLevel', {}).get('n5', false)
+        && d.get('aksesLevel', {}).get('n4', false) == k.get('aksesLevel', {}).get('n4', false)
+        && d.get('aksesLevel', {}).get('n3', false) == k.get('aksesLevel', {}).get('n3', false)
+        && d.get('aksesLevel', {}).get('n2', false) == k.get('aksesLevel', {}).get('n2', false)
+        && d.get('aksesLevel', {}).get('n1', false) == k.get('aksesLevel', {}).get('n1', false)
         && d.get('aksesJft', false) == k.get('aksesJft', false)
         && d.get('aksesSsw', false) == k.get('aksesSsw', false)
         && d.get('aksesSswBidang', {}) == k.get('aksesSswBidang', {});
