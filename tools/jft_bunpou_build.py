@@ -8,6 +8,13 @@ kana = lambda t: RB.sub(r'\2', t)
 KK = [('jisho', 'bentuk kamus'), ('masu', 'bentuk ます'), ('te', 'bentuk て'), ('ta', 'bentuk た'), ('nai', 'bentuk ない'),
       ('kanou', 'potensial'), ('ukemi', 'pasif'), ('ba', 'ば（'), ('ikou', 'volisional'), ('meirei', '命令形'), ('kinshi', '禁止'),
       ('chadame', 'ちゃだめ'), ('chatta', 'てしまいました')]
+# bentuk kata kerja yang tidak tertulis eksplisit di rumus (kunci = potongan nama pola)
+TAMBAH = {'ir0': {'V-ません／V-ないです': 'masu', 'あまり V-ません': 'masu', 'ごろV-ます': 'masu', '/ごろV-ます': 'masu', 'で／V-ます': 'masu', '】でV-ます': 'masu',
+                  'V-ました／V-ませんでした': 'masu', '何も／どこにも': 'masu', 'どこかV-ます': 'masu'},
+          'ir1': {'】でV-ます': 'masu', 'もうV-ました': 'masu', 'V-ましょうか': 'masu', '＋N①': 'jisho nai', '＋N②': 'jisho ta', 'と言っていました': 'jisho ta nai', 'と思います': 'jisho ta nai'},
+          'ir2': {'可能形①': 'kanou', '可能形③': 'kanou', '受身①': 'ukemi', 'って聞きました': 'jisho ta nai', '～たら、～': 'ta', 'まだV-ます': 'masu', 'もうV-ました': 'masu te',
+                  'うと思います': 'ikou', 'かどうか': 'jisho ta nai'}}
+URUT_KK = [k for k, _ in KK]
 # no mulai 101 supaya kartu hafalan/komentar lama tidak menempel ke pola yang salah
 for lv in ('ir0', 'ir1', 'ir2'):
     out, bab, cur = [], None, None
@@ -29,6 +36,8 @@ for lv in ('ir0', 'ir1', 'ir2'):
         d = {'no': 101 + i, 'pola': e['@'], 'kata': plain(e['@']), 'kana': kana(e['@']), 'arti': e['A'], 'asal': e['O'],
              'penjelasan': e['F'], 'rumus': rumus, 'note': '', 'contoh': jp, 'arti_contoh': idn, 'bab': e['bab'],
              'kk': [key for key, w in KK if w in hay]}
+        for kunci, bentuk in TAMBAH[lv].items():
+            if kunci in d['kata']: d['kk'] = sorted(set(d['kk']) | set(bentuk.split()), key=URUT_KK.index)
         if 'H' in e: d['nanti'] = e['H']
         data.append(d)
     assert [d['bab'] for d in data] == sorted(d['bab'] for d in data)

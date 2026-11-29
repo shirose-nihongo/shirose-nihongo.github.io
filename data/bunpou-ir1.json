@@ -83,9 +83,9 @@
   "penjelasan": "Menjelaskan isi hobi atau pekerjaan.",
   "rumus": [
    "KB + は + KK bentuk kamus + ことです",
-   "Cara membuat bentuk kamus: Kelompok 1: bunyi い sebelum ます → bunyi う（書[か]きます → 書[か]く）",
-   "Kelompok 2: ます → る（食[た]べます → 食[た]べる）",
-   "Kelompok 3: します → する / 来[き]ます → 来[く]る"
+   "Cara membuat bentuk kamus: Golongan 1: bunyi い sebelum ます → bunyi う（書[か]きます → 書[か]く）",
+   "Golongan 2: ます → る（食[た]べます → 食[た]べる）",
+   "Golongan 3: します → する / 来[き]ます → 来[く]る"
   ],
   "note": "",
   "contoh": "私[わたし]の趣味[しゅみ]は写真[しゃしん]を撮[と]ることです。",
@@ -129,7 +129,9 @@
   "contoh": "週末[しゅうまつ]は、同僚[どうりょう]と体育館[たいいくかん]でテニスをします。",
   "arti_contoh": "Akhir pekan saya main tenis dengan rekan di GOR.",
   "bab": 2,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 108,
@@ -559,7 +561,9 @@
   "contoh": "昼[ひる]ご飯[はん]は、もう食[た]べましたか。",
   "arti_contoh": "Sudah makan siang?",
   "bab": 8,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 132,
@@ -779,7 +783,9 @@
   "contoh": "荷物[にもつ]を持[も]ちましょうか。",
   "arti_contoh": "Mau saya bawakan barangnya?",
   "bab": 10,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 144,
@@ -1176,9 +1182,9 @@
   "penjelasan": "Kewajiban. Lisan: ～なくちゃ, ～なきゃ.",
   "rumus": [
    "KK bentuk ない（い → ければなりません）",
-   "Cara membuat bentuk ない: Kelompok 1: bunyi い sebelum ます → bunyi あ（書[か]きます → 書[か]かない; い → わ）",
-   "Kelompok 2: ます → ない",
-   "Kelompok 3: しない / 来[こ]ない"
+   "Cara membuat bentuk ない: Golongan 1: bunyi い sebelum ます → bunyi あ（書[か]きます → 書[か]かない; い → わ）",
+   "Golongan 2: ます → ない",
+   "Golongan 3: しない / 来[こ]ない"
   ],
   "note": "",
   "contoh": "9時[じ]までに会社[かいしゃ]に行[い]かなければなりません。",
@@ -1257,7 +1263,10 @@
   "contoh": "これは熱[ねつ]を下[さ]げる薬[くすり]です。",
   "arti_contoh": "Ini obat yang menurunkan demam.",
   "bab": 15,
-  "kk": []
+  "kk": [
+   "jisho",
+   "nai"
+  ]
  },
  {
   "no": 170,
@@ -1389,7 +1398,10 @@
   "contoh": "これは母[はは]が作[つく]ったお菓子[かし]です。",
   "arti_contoh": "Ini kue buatan ibu saya.",
   "bab": 17,
-  "kk": []
+  "kk": [
+   "jisho",
+   "ta"
+  ]
  },
  {
   "no": 177,
@@ -1475,7 +1487,11 @@
   "contoh": "田中[たなか]さんは、あしたは来[こ]られないと言[い]っていました。",
   "arti_contoh": "Pak Tanaka bilang besok tidak bisa datang.",
   "bab": 18,
-  "kk": []
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ]
  },
  {
   "no": 182,
@@ -1492,6 +1508,10 @@
   "contoh": "花[はな]より、使[つか]えるもののほうがいいと思[おも]います。",
   "arti_contoh": "Menurut saya barang yang bisa dipakai lebih baik daripada bunga.",
   "bab": 18,
-  "kk": []
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ]
  }
 ]

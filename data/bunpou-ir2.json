@@ -313,18 +313,20 @@
   "kata": "V-（られ）ます：可能形①",
   "kana": "V-（られ）ます：かのうけい①",
   "arti": "bisa …",
-  "asal": "Bentuk potensial meringkas \"bisa\". Kelompok 1 berubah bunyi ke え (読[よ]む → 読[よ]める). Kelompok 2 memakai られる. Hasilnya menjadi kata kerja Kelompok 2. Maknanya sama dengan ～ことができます, hanya lebih ringkas dan lisan.",
+  "asal": "Bentuk potensial meringkas \"bisa\". Golongan 1 berubah bunyi ke え (読[よ]む → 読[よ]める). Golongan 2 memakai られる. Hasilnya menjadi kata kerja Golongan 2. Maknanya sama dengan ～ことができます, hanya lebih ringkas dan lisan.",
   "penjelasan": "Menyatakan yang bisa dilakukan. Objek sering ditandai が.",
   "rumus": [
-   "Kelompok 1: bunyi う → え + る（行[い]く → 行[い]ける）",
-   "Kelompok 2: る → られる（食[た]べる → 食[た]べられる）",
-   "Kelompok 3: できる / 来[こ]られる"
+   "Golongan 1: bunyi う → え + る（行[い]く → 行[い]ける）",
+   "Golongan 2: る → られる（食[た]べる → 食[た]べられる）",
+   "Golongan 3: できる / 来[こ]られる"
   ],
   "note": "",
   "contoh": "この町[まち]では、おいしい魚[さかな]が食[た]べられます。",
   "arti_contoh": "Di kota ini bisa makan ikan enak.",
   "bab": 5,
-  "kk": []
+  "kk": [
+   "kanou"
+  ]
  },
  {
   "no": 119,
@@ -358,7 +360,11 @@
   "contoh": "あの映画[えいが]、おもしろいって聞[き]きました。",
   "arti_contoh": "Saya dengar film itu seru.",
   "bab": 5,
-  "kk": []
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ]
  },
  {
   "no": 121,
@@ -512,7 +518,9 @@
   "contoh": "仕事[しごと]が早[はや]く終[お]わったら、祭[まつ]りに行[い]きましょう。",
   "arti_contoh": "Kalau kerja cepat selesai, ayo ke festival.",
   "bab": 7,
-  "kk": []
+  "kk": [
+   "ta"
+  ]
  },
  {
   "no": 129,
@@ -520,18 +528,20 @@
   "kata": "V-（ら）れます：受身①（pengumuman）",
   "kana": "V-（ら）れます：うけみ①（pengumuman）",
   "arti": "di-… (acara diadakan)",
-  "asal": "Bentuk pasif berasal dari akhiran lama る・らる. Kelompok 1: bunyi あ + れる.",
+  "asal": "Bentuk pasif berasal dari akhiran lama る・らる. Golongan 1: bunyi あ + れる.",
   "penjelasan": "Di pengumuman, yang penting adalah acaranya, bukan penyelenggaranya.",
   "rumus": [
-   "Kelompok 1: bunyi あ + れる（行[おこな]う → 行[おこな]われる）",
-   "Kelompok 2: る → られる",
-   "Kelompok 3: される / 来[こ]られる"
+   "Golongan 1: bunyi あ + れる（行[おこな]う → 行[おこな]われる）",
+   "Golongan 2: る → られる",
+   "Golongan 3: される / 来[こ]られる"
   ],
   "note": "",
   "contoh": "来月[らいげつ]、公園[こうえん]で花火[はなび]大会[たいかい]が開[ひら]かれます。",
   "arti_contoh": "Bulan depan pesta kembang api diadakan di taman.",
   "bab": 7,
-  "kk": []
+  "kk": [
+   "ukemi"
+  ]
  },
  {
   "no": 130,
@@ -569,6 +579,7 @@
   "arti_contoh": "Saya belum mendaftar.",
   "bab": 8,
   "kk": [
+   "masu",
    "te"
   ]
  },
@@ -587,7 +598,9 @@
   "contoh": "受付[うけつけ]は、まだやっていますか。",
   "arti_contoh": "Pendaftaran masih buka?",
   "bab": 8,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 133,
@@ -702,7 +715,7 @@
   "kata": "V-れます：可能形③（ら抜き）",
   "kana": "V-れます：かのうけい③（らぬき）",
   "arti": "bisa … (lisan)",
-  "asal": "Dalam lisan, ら pada られる Kelompok 2 dan 来[く]る sering dibuang. Ini juga membedakannya dari bentuk pasif.",
+  "asal": "Dalam lisan, ら pada られる Golongan 2 dan 来[く]る sering dibuang. Ini juga membedakannya dari bentuk pasif.",
   "penjelasan": "Dengar dan pahami. Di tulisan resmi dan ujian, bentuk lengkap lebih aman.",
   "rumus": [
    "見[み]られる → 見[み]れる",
@@ -713,7 +726,9 @@
   "contoh": "駅[えき]から花火[はなび]が見[み]れましたよ。",
   "arti_contoh": "Dari stasiun bisa lihat kembang api.",
   "bab": 9,
-  "kk": []
+  "kk": [
+   "kanou"
+  ]
  },
  {
   "no": 140,
@@ -778,9 +793,9 @@
   "asal": "ば adalah pengandaian: bunyi う diubah ke え + ば.",
   "penjelasan": "Sama fungsinya dengan ～たらいいですか (Bab 5).",
   "rumus": [
-   "Kelompok 1: bunyi う → え + ば（行[い]く → 行[い]けば）",
-   "Kelompok 2: る → れば",
-   "Kelompok 3: すれば / 来[く]れば"
+   "Golongan 1: bunyi う → え + ば（行[い]く → 行[い]けば）",
+   "Golongan 2: る → れば",
+   "Golongan 3: すれば / 来[く]れば"
   ],
   "note": "",
   "contoh": "お祝[いわ]いは、何[なに]を持[も]って行[い]けばいいですか。",
@@ -1244,9 +1259,9 @@
   "asal": "Perintah langsung tanpa kesopanan. Larangan: bentuk kamus + な.",
   "penjelasan": "Dipakai dalam keadaan darurat, di papan tanda, atau saat menyemangati. Di sehari-hari terdengar kasar.",
   "rumus": [
-   "Kelompok 1: bunyi う → え（行[い]く → 行[い]け）",
-   "Kelompok 2: る → ろ（逃[に]げる → 逃[に]げろ）",
-   "Kelompok 3: しろ / 来[こ]い",
+   "Golongan 1: bunyi う → え（行[い]く → 行[い]け）",
+   "Golongan 2: る → ろ（逃[に]げる → 逃[に]げろ）",
+   "Golongan 3: しろ / 来[こ]い",
    "Larangan: KK bentuk kamus + な"
   ],
   "note": "",
@@ -1334,7 +1349,11 @@
   "contoh": "電車[でんしゃ]が動[うご]いているかどうか、調[しら]べます。",
   "arti_contoh": "Saya cek keretanya jalan atau tidak.",
   "bab": 16,
-  "kk": []
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ]
  },
  {
   "no": 173,
@@ -1365,15 +1384,17 @@
   "asal": "Bentuk volisional (行[い]こう) berasal dari akhiran lama む yang menjadi う. と menandai isi pikiran.",
   "penjelasan": "思[おも]います: keputusan yang baru muncul; 思[おも]っています: niat yang sudah lama dipikirkan.",
   "rumus": [
-   "Kelompok 1: bunyi う → お + う（行[い]く → 行[い]こう）",
-   "Kelompok 2: る → よう",
-   "Kelompok 3: しよう / 来[こ]よう"
+   "Golongan 1: bunyi う → お + う（行[い]く → 行[い]こう）",
+   "Golongan 2: る → よう",
+   "Golongan 3: しよう / 来[こ]よう"
   ],
   "note": "",
   "contoh": "来年[らいねん]、試験[しけん]を受[う]けようと思[おも]っています。",
   "arti_contoh": "Tahun depan saya bermaksud ikut ujian.",
   "bab": 18,
-  "kk": []
+  "kk": [
+   "ikou"
+  ]
  },
  {
   "no": 175,

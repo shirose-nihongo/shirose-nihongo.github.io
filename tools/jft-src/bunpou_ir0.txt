@@ -98,7 +98,7 @@ O Satu kata kerja punya bentuk kamus (飲[の]む) dan bentuk ます (飲[の]�
 F Tanya sopan memakai ～ますか. Ke teman cukup bentuk kamus dengan nada naik.
 R KK bentuk ます + か（sopan） ;; KK bentuk kamus + ？（akrab） ;; 例: 食[た]べますか / 食[た]べる？
 C コーヒー、飲[の]みますか。 ;; Mau minum kopi?
-H Cukup kenali pasangan seperti 飲[の]みます／飲[の]む. Pembagian kelompok kata kerja dan cara mengubahnya belum perlu sekarang; bentuk kamus baru dipakai serius di Shokyuu 1 Bab 2.
+H Cukup kenali pasangan seperti 飲[の]みます／飲[の]む. Pembagian golongan kata kerja dan cara mengubahnya belum perlu sekarang; bentuk kamus baru dipakai serius di Shokyuu 1 Bab 2.
 @ NをV-ます
 A meng-… N
 O を (dibaca お) menandai objek, yaitu benda yang dikenai kata kerja.
@@ -229,7 +229,7 @@ C 私[わたし]は日曜日[にちようび]がいいです。 ;; Saya maunya h
 A tolong … (sopan ／ akrab)
 O Bentuk て dulunya batang ます + て. Supaya mudah diucapkan, bunyinya berubah: 書[か]きて → 書[か]いて, 読[よ]みて → 読[よ]んで, 待[ま]ちて → 待[ま]って. Itulah sebabnya ada aturan て yang berbeda-beda. くれる = memberi (kepada saya).
 F Memberi instruksi atau minta tolong. ～てください sopan, ～てくれる？ akrab, ～て paling santai.
-R KK bentuk て + ください ;; Kelompok 1: う・つ・る → って / む・ぶ・ぬ → んで / く → いて / ぐ → いで / す → して（行[い]く → 行[い]って） ;; Kelompok 2: buang る + て ;; Kelompok 3: する → して / 来[く]る → 来[き]て
+R KK bentuk て + ください ;; Golongan 1: う・つ・る → って / む・ぶ・ぬ → んで / く → いて / ぐ → いで / す → して（行[い]く → 行[い]って） ;; Golongan 2: buang る + て ;; Golongan 3: する → して / 来[く]る → 来[き]て
 C このいすを会議室[かいぎしつ]に運[はこ]んでください。 ;; Tolong pindahkan kursi ini ke ruang rapat.
 @ Nですね（konfirmasi）
 A N, ya

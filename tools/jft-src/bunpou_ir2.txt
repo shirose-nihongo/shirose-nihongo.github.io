@@ -107,9 +107,9 @@ C このホテルは古[ふる]いですが、とてもきれいです。 ;; Hot
 ## 5
 @ V-（られ）ます：可能形[かのうけい]①
 A bisa …
-O Bentuk potensial meringkas "bisa". Kelompok 1 berubah bunyi ke え (読[よ]む → 読[よ]める). Kelompok 2 memakai られる. Hasilnya menjadi kata kerja Kelompok 2. Maknanya sama dengan ～ことができます, hanya lebih ringkas dan lisan.
+O Bentuk potensial meringkas "bisa". Golongan 1 berubah bunyi ke え (読[よ]む → 読[よ]める). Golongan 2 memakai られる. Hasilnya menjadi kata kerja Golongan 2. Maknanya sama dengan ～ことができます, hanya lebih ringkas dan lisan.
 F Menyatakan yang bisa dilakukan. Objek sering ditandai が.
-R Kelompok 1: bunyi う → え + る（行[い]く → 行[い]ける） ;; Kelompok 2: る → られる（食[た]べる → 食[た]べられる） ;; Kelompok 3: できる / 来[こ]られる
+R Golongan 1: bunyi う → え + る（行[い]く → 行[い]ける） ;; Golongan 2: る → られる（食[た]べる → 食[た]べられる） ;; Golongan 3: できる / 来[こ]られる
 C この町[まち]では、おいしい魚[さかな]が食[た]べられます。 ;; Di kota ini bisa makan ikan enak.
 @ ～ところ
 A tempat yang …
@@ -175,9 +175,9 @@ R bentuk lampau biasa + ら ;; 例: 降[ふ]ったら / 暑[あつ]かったら 
 C 仕事[しごと]が早[はや]く終[お]わったら、祭[まつ]りに行[い]きましょう。 ;; Kalau kerja cepat selesai, ayo ke festival.
 @ V-（ら）れます：受身[うけみ]①（pengumuman）
 A di-… (acara diadakan)
-O Bentuk pasif berasal dari akhiran lama る・らる. Kelompok 1: bunyi あ + れる.
+O Bentuk pasif berasal dari akhiran lama る・らる. Golongan 1: bunyi あ + れる.
 F Di pengumuman, yang penting adalah acaranya, bukan penyelenggaranya.
-R Kelompok 1: bunyi あ + れる（行[おこな]う → 行[おこな]われる） ;; Kelompok 2: る → られる ;; Kelompok 3: される / 来[こ]られる
+R Golongan 1: bunyi あ + れる（行[おこな]う → 行[おこな]われる） ;; Golongan 2: る → られる ;; Golongan 3: される / 来[こ]られる
 C 来月[らいげつ]、公園[こうえん]で花火[はなび]大会[たいかい]が開[ひら]かれます。 ;; Bulan depan pesta kembang api diadakan di taman.
 @ V-（られ）ます：可能形[かのうけい]②
 A bisa …
@@ -237,7 +237,7 @@ R KK bentuk ない（ない → なくちゃならない）
 C 年末[ねんまつ]は部屋[へや]を掃除[そうじ]しなくちゃならないんです。 ;; Akhir tahun harus bersih-bersih kamar.
 @ V-れます：可能形[かのうけい]③（ら抜[ぬ]き）
 A bisa … (lisan)
-O Dalam lisan, ら pada られる Kelompok 2 dan 来[く]る sering dibuang. Ini juga membedakannya dari bentuk pasif.
+O Dalam lisan, ら pada られる Golongan 2 dan 来[く]る sering dibuang. Ini juga membedakannya dari bentuk pasif.
 F Dengar dan pahami. Di tulisan resmi dan ujian, bentuk lengkap lebih aman.
 R 見[み]られる → 見[み]れる ;; 食[た]べられる → 食[た]べれる ;; 来[こ]られる → 来[こ]れる
 C 駅[えき]から花火[はなび]が見[み]れましたよ。 ;; Dari stasiun bisa lihat kembang api.
@@ -264,7 +264,7 @@ C あいさつの仕方[しかた]は、国[くに]によって違[ちが]いま
 A sebaiknya … bagaimana?
 O ば adalah pengandaian: bunyi う diubah ke え + ば.
 F Sama fungsinya dengan ～たらいいですか (Bab 5).
-R Kelompok 1: bunyi う → え + ば（行[い]く → 行[い]けば） ;; Kelompok 2: る → れば ;; Kelompok 3: すれば / 来[く]れば
+R Golongan 1: bunyi う → え + ば（行[い]く → 行[い]けば） ;; Golongan 2: る → れば ;; Golongan 3: すれば / 来[く]れば
 C お祝[いわ]いは、何[なに]を持[も]って行[い]けばいいですか。 ;; Untuk selamatan sebaiknya bawa apa?
 @ V-てはいけません／ちゃだめです
 A dilarang …
@@ -420,7 +420,7 @@ C この箱[はこ]は、書類[しょるい]を分[わ]けるのにいいです
 A lakukan! ／ jangan!
 O Perintah langsung tanpa kesopanan. Larangan: bentuk kamus + な.
 F Dipakai dalam keadaan darurat, di papan tanda, atau saat menyemangati. Di sehari-hari terdengar kasar.
-R Kelompok 1: bunyi う → え（行[い]く → 行[い]け） ;; Kelompok 2: る → ろ（逃[に]げる → 逃[に]げろ） ;; Kelompok 3: しろ / 来[こ]い ;; Larangan: KK bentuk kamus + な
+R Golongan 1: bunyi う → え（行[い]く → 行[い]け） ;; Golongan 2: る → ろ（逃[に]げる → 逃[に]げろ） ;; Golongan 3: しろ / 来[こ]い ;; Larangan: KK bentuk kamus + な
 C 火事[かじ]だ！早[はや]く逃[に]げろ！エレベーターは使[つか]うな！ ;; Kebakaran! Cepat lari! Jangan pakai lift!
 H Yang penting paham saat mendengar atau membaca. Tidak perlu dipakai bicara.
 @ V-ないようにしてください
@@ -459,7 +459,7 @@ C 日本語[にほんご]で電話[でんわ]できるようになりました�
 A saya bermaksud …
 O Bentuk volisional (行[い]こう) berasal dari akhiran lama む yang menjadi う. と menandai isi pikiran.
 F 思[おも]います: keputusan yang baru muncul; 思[おも]っています: niat yang sudah lama dipikirkan.
-R Kelompok 1: bunyi う → お + う（行[い]く → 行[い]こう） ;; Kelompok 2: る → よう ;; Kelompok 3: しよう / 来[こ]よう
+R Golongan 1: bunyi う → お + う（行[い]く → 行[い]こう） ;; Golongan 2: る → よう ;; Golongan 3: しよう / 来[こ]よう
 C 来年[らいねん]、試験[しけん]を受[う]けようと思[おも]っています。 ;; Tahun depan saya bermaksud ikut ujian.
 @ V-るために、～
 A untuk …

@@ -277,7 +277,7 @@
    "jisho",
    "masu"
   ],
-  "nanti": "Cukup kenali pasangan seperti 飲[の]みます／飲[の]む. Pembagian kelompok kata kerja dan cara mengubahnya belum perlu sekarang; bentuk kamus baru dipakai serius di Shokyuu 1 Bab 2."
+  "nanti": "Cukup kenali pasangan seperti 飲[の]みます／飲[の]む. Pembagian golongan kata kerja dan cara mengubahnya belum perlu sekarang; bentuk kamus baru dipakai serius di Shokyuu 1 Bab 2."
  },
  {
   "no": 116,
@@ -315,6 +315,7 @@
   "arti_contoh": "Malam hari saya tidak banyak makan.",
   "bab": 5,
   "kk": [
+   "masu",
    "nai"
   ],
   "nanti": "Pakai ～ません saja dulu. Cara membuat bentuk ない belum perlu sekarang; dibahas di Shokyuu 1."
@@ -335,7 +336,9 @@
   "contoh": "朝[あさ]はよくパンを食[た]べます。",
   "arti_contoh": "Pagi saya sering makan roti.",
   "bab": 5,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 119,
@@ -598,7 +601,9 @@
   "contoh": "毎朝[まいあさ]、6時[じ]に起[お]きます。",
   "arti_contoh": "Tiap pagi saya bangun pukul 6.",
   "bab": 9,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 134,
@@ -644,9 +649,9 @@
   "penjelasan": "Memberi instruksi atau minta tolong. ～てください sopan, ～てくれる？ akrab, ～て paling santai.",
   "rumus": [
    "KK bentuk て + ください",
-   "Kelompok 1: う・つ・る → って / む・ぶ・ぬ → んで / く → いて / ぐ → いで / す → して（行[い]く → 行[い]って）",
-   "Kelompok 2: buang る + て",
-   "Kelompok 3: する → して / 来[く]る → 来[き]て"
+   "Golongan 1: う・つ・る → って / む・ぶ・ぬ → んで / く → いて / ぐ → いで / す → して（行[い]く → 行[い]って）",
+   "Golongan 2: buang る + て",
+   "Golongan 3: する → して / 来[く]る → 来[き]て"
   ],
   "note": "",
   "contoh": "このいすを会議室[かいぎしつ]に運[はこ]んでください。",
@@ -778,7 +783,9 @@
   "contoh": "友[とも]だちと公園[こうえん]でサッカーをします。",
   "arti_contoh": "Saya main bola dengan teman di taman.",
   "bab": 11,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 144,
@@ -1131,7 +1138,9 @@
   "contoh": "きのうは映画[えいが]を見[み]ました。",
   "arti_contoh": "Kemarin saya menonton film.",
   "bab": 17,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 164,
@@ -1149,7 +1158,9 @@
   "contoh": "日曜日[にちようび]は何[なに]もしませんでした。",
   "arti_contoh": "Hari Minggu saya tidak melakukan apa-apa.",
   "bab": 17,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 165,
@@ -1239,7 +1250,9 @@
   "contoh": "休[やす]みに、どこか行[い]きたいです。",
   "arti_contoh": "Saat libur saya ingin pergi ke suatu tempat.",
   "bab": 18,
-  "kk": []
+  "kk": [
+   "masu"
+  ]
  },
  {
   "no": 170,

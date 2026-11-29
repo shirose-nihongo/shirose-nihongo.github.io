@@ -29,7 +29,7 @@ C 今[いま]、工場[こうじょう]で働[はたら]いています。 ;; Se
 A (hobi saya) adalah …
 O こと berarti "hal". Ia mengubah kata kerja menjadi kata benda. Kata kerjanya harus bentuk kamus, karena kata yang menerangkan kata benda memakai bentuk biasa. Inilah alasan pertama bentuk kamus wajib dikuasai.
 F Menjelaskan isi hobi atau pekerjaan.
-R KB + は + KK bentuk kamus + ことです ;; Cara membuat bentuk kamus: Kelompok 1: bunyi い sebelum ます → bunyi う（書[か]きます → 書[か]く） ;; Kelompok 2: ます → る（食[た]べます → 食[た]べる） ;; Kelompok 3: します → する / 来[き]ます → 来[く]る
+R KB + は + KK bentuk kamus + ことです ;; Cara membuat bentuk kamus: Golongan 1: bunyi い sebelum ます → bunyi う（書[か]きます → 書[か]く） ;; Golongan 2: ます → る（食[た]べます → 食[た]べる） ;; Golongan 3: します → する / 来[き]ます → 来[く]る
 C 私[わたし]の趣味[しゅみ]は写真[しゃしん]を撮[と]ることです。 ;; Hobi saya memotret.
 @ V-るのが好[す]きです
 A suka …
@@ -403,7 +403,7 @@ C あした、休[やす]みを取[と]ってもいいでしょうか。 ;; Apak
 A harus …
 O Secara harfiah "kalau tidak …, tidak akan jadi": ない → なければ (kalau tidak) + ならない. Dua kali negatif menjadi "harus". Itulah kenapa bentuk ない dipelajari.
 F Kewajiban. Lisan: ～なくちゃ, ～なきゃ.
-R KK bentuk ない（い → ければなりません） ;; Cara membuat bentuk ない: Kelompok 1: bunyi い sebelum ます → bunyi あ（書[か]きます → 書[か]かない; い → わ） ;; Kelompok 2: ます → ない ;; Kelompok 3: しない / 来[こ]ない
+R KK bentuk ない（い → ければなりません） ;; Cara membuat bentuk ない: Golongan 1: bunyi い sebelum ます → bunyi あ（書[か]きます → 書[か]かない; い → わ） ;; Golongan 2: ます → ない ;; Golongan 3: しない / 来[こ]ない
 C 9時[じ]までに会社[かいしゃ]に行[い]かなければなりません。 ;; Saya harus ke kantor paling lambat pukul 9.
 @ ～んです①（menjelaskan keadaan）
 A soalnya …
