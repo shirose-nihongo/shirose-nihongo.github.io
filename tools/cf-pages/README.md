@@ -31,5 +31,16 @@ Output directory semua proyek: `dist`.
 4. Cek lokal sebelum PR: `python3 tools/cf-pages/build.py <proyek>` lalu lihat ringkasan jumlah file.
 5. Jangan commit `.env`, kunci API, atau file `service-account*.json`.
 
-Paket gratis hanya menjalankan 1 build sekaligus; build lain masuk antrean, jadi deploy
-penuh setelah merge bisa makan 10–20 menit.
+## Hemat build (jatah gratis 500 build/bulan)
+
+- **Build watch paths** aktif di semua proyek: tiap proyek hanya build ulang kalau folder
+  miliknya (kolom `paths` di `projects.json`) berubah. Update soal SSW saja = 1 build
+  (shirose-ssw-soal-1), bukan 7. Web build ulang untuk perubahan di luar folder soal/audio.
+  Perubahan file `.md` tidak memicu build apa pun.
+- Mengubah `tools/cf-pages/build.py` atau `projects.json` memicu ketujuh proyek — lakukan jarang.
+- **Kalau menambah folder ke `paths`, minta pemilik akun menyamakan Build watch paths proyek
+  itu (dan Exclude paths proyek web) di dashboard Cloudflare.** Kalau tidak, folder baru tidak
+  ikut memicu build.
+- Preview deployment dimatikan: push ke branch selain `main` tidak membangun apa pun.
+- Gabungkan beberapa perubahan dalam satu PR; satu PR yang menyentuh SSW + JLPT = 2–4 build.
+- Hanya 1 build berjalan sekaligus; sisanya antre.
