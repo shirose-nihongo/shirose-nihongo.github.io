@@ -7,10 +7,11 @@
  * Data: ./data/{kosakata,kanji,bunpou}-ir{0,1,2}.json, ./data/jft/bank.json
  * Kosakata bersumber dari buku "Irodori: Japanese for Life in Japan" (The Japan Foundation),
  * dipakai untuk pembelajaran non-komersial; penjelasan bunpou ditulis ulang oleh Shirose Nihongo.
- * TRYOUT (模擬試験): paket tetap orisinal di data/jft/tryout.json (50 soal · 60 menit · 4 bagian). Latihan: soal isian dari data/jft/isi.json + tombol Cek jawaban.
+ * TRYOUT (模擬試験): paket tetap orisinal di data/jft/tryout.json (50 soal · 60 menit · 4 bagian). Latihan: soal isian dari data/jft/isi.json. Kunci & pembahasan baru tampil setelah dikumpulkan; istilahnya bisa diketuk (jft-istilah.js).
  * Route: #jft, #jft-ujian, #jft-tryout, #jft-paket/{b0p0|sim0|try0}, #jft-tes, #jft-hasil
  * ===================================================================== */
-import { adegan } from "./jft-adegan.js?v=20261129f";
+import { adegan } from "./jft-adegan.js?v=20261129g";
+import { tautkanIstilah } from "./jft-istilah.js?v=20261129g";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -369,7 +370,7 @@ async function mulaiLatihan(sek) {
   let qs = await soalSek(sek, SEK[sek].n, [S().level && LV[S().level] ? S().level : "ir0"]);
   const isi = pick(((await isiD())[sek]) || [], 4).map(x => ({ ...x }));
   if (isi.length) qs = [...qs.slice(0, Math.max(0, qs.length - isi.length)), ...isi];
-  J = { mode: "latihan", kode: "latihan-" + sek, lv: S().level, judul: "Latihan " + SEK[sek].nama, daftar: [sek], flat: false, qs, ans: {}, cek: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: 0, menit: 0, selesai: false, konfirm: false };
+  J = { mode: "latihan", kode: "latihan-" + sek, lv: S().level, judul: "Latihan " + SEK[sek].nama, daftar: [sek], flat: false, qs, ans: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: 0, menit: 0, selesai: false, konfirm: false };
 }
 
 function startTick() {
@@ -409,20 +410,15 @@ function renderSoal() {
       <button class="btn" id="jft-play" ${main >= maxPlay ? "disabled" : ""} onclick="JFT.play()">▶ Putar audio ${sim ? `(${main}/${maxPlay})` : ""}</button>
       <span id="jft-src" class="jft-hint" style="margin-left:8px">${_srcLbl[J.idx] || ""}</span>
       <div class="jft-hint">${sim ? "Audio hanya bisa diputar 2 kali. Soal tidak bisa kembali." : "Latihan: audio bisa diputar berulang."} Teks audio tidak ditampilkan saat ujian.</div></div>` : "";
-  const isi = q.tipe === "isi"; const latih = J.mode === "latihan"; const sudahCek = latih && J.cek && J.cek[J.idx];
+  const isi = q.tipe === "isi";
   const picO = !isi && isPicOpts(q.o);
-  const opsiMc = isi ? "" : q.o.map((o, i) => `<button class="jft-opt ${J.ans[J.idx] === i ? "on" : ""} ${picO ? "pic" : ""}" onclick="JFT.jawab(${i})" ${sudahCek ? "disabled" : ""}><b>${"ABCD"[i]}</b> ${fmtOpt(o)}</button>`).join("");
-  const opsi = isi ? `<div class="jft-isi"><input type="text" id="jft-isi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik jawabanmu di sini" value="${esc(J.ans[J.idx] ?? "")}" ${sudahCek ? "disabled" : ""} oninput="JFT.isi(this.value)" onkeydown="if(event.key==='Enter'){JFT.cek();}"></div>` : opsiMc;
-  const kunciBox = sudahCek ? (() => { const u = J.ans[J.idx]; const ok = bener(q, u);
-    return `<div class="jft-cek ${ok ? "ok" : "ng"}"><div class="h">${ok ? "✅ Benar" : "❌ Salah"}</div>
-      <div>Jawabanmu: <b>${tampilJwb(q, u)}</b></div>${ok ? "" : `<div>Jawaban benar: <b>${tampilKunci(q)}</b></div>`}
-      ${q.n ? `<div class="n">💡 ${esc(q.n)}</div>` : ""}${penjelasanHtml(q)}${q.ref ? `<div class="r">📚 Referensi: ${esc(q.ref)}</div>` : ""}</div>`; })() : "";
-  const tombolCek = latih && !sudahCek ? `<div class="jft-cekbar"><button class="btn gold" ${adaJawab(q, J.ans[J.idx]) ? "" : "disabled"} onclick="JFT.cek()">✔ Kirim &amp; cek jawaban</button></div>` : "";
+  const opsiMc = isi ? "" : q.o.map((o, i) => `<button class="jft-opt ${J.ans[J.idx] === i ? "on" : ""} ${picO ? "pic" : ""}" onclick="JFT.jawab(${i})"><b>${"ABCD"[i]}</b> ${fmtOpt(o)}</button>`).join("");
+  const opsi = isi ? `<div class="jft-isi"><input type="text" id="jft-isi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik jawabanmu di sini" value="${esc(J.ans[J.idx] ?? "")}" oninput="JFT.isi(this.value)"></div>` : opsiMc;
   const adaNext = posSek < idxSek.length - 1;
   const bagianAkhir = J.flat || J.daftar.indexOf(sek) === J.daftar.length - 1;
   const nav = `<div class="jft-nav">
       ${(!terkunciMaju && posSek > 0) ? `<button class="btn ghost" onclick="JFT.ke(${idxSek[posSek - 1]})">← Sebelumnya</button>` : "<span></span>"}
-      ${adaNext ? `<button class="btn" onclick="JFT.ke(${idxSek[posSek + 1]})">Berikutnya →</button>` :
+      ${adaNext && !(J.konfirm && !timed) ? `<button class="btn" onclick="JFT.ke(${idxSek[posSek + 1]})">Berikutnya →</button>` :
         (J.konfirm ? `<button class="btn danger" onclick="JFT.lanjutBagian()">${bagianAkhir ? "Ya, kumpulkan" : "Ya, lanjut (tidak bisa kembali)"}</button>`
           : `<button class="btn" onclick="JFT.minta()">${bagianAkhir ? "Selesai & kumpulkan ✓" : "Selesai bagian ini ▶"}</button>`)}
     </div>`;
@@ -437,7 +433,7 @@ function renderSoal() {
       ${timed ? `<div class="jft-timer" id="jft-timer">${mmss(sisaDetik())}</div>` : `<button class="btn ghost" onclick="JFT.minta()">Selesai</button>`}
     </div>
     <div class="jft-nomor">${nomor}</div>
-    <div class="panel jft-q">${teks}${audio}${q.g ? adegan(q.g, q.q, q.pre) : ""}${q.pre ? `<div class="jft-pre">${esc(q.pre)}</div>` : ""}${q.emo ? `<div class="jft-bigemo">${q.emo}</div>` : ""}<div class="jft-qtext">${rb(q.q)}</div><div class="jft-opts ${picO ? "pics" : ""}">${opsi}</div>${tombolCek}${kunciBox}</div>
+    <div class="panel jft-q">${teks}${audio}${q.g ? adegan(q.g, q.q, q.pre) : ""}${q.pre ? `<div class="jft-pre">${esc(q.pre)}</div>` : ""}${q.emo ? `<div class="jft-bigemo">${q.emo}</div>` : ""}<div class="jft-qtext">${rb(q.q)}</div><div class="jft-opts ${picO ? "pics" : ""}">${opsi}</div></div>
     ${peringatan}${nav}
   </div>`;
 }
@@ -475,7 +471,6 @@ window.JFT = {
   lanjutSesi() { const s = pulihSesi(); if (!s) return; J = s; history.replaceState(null, "", "#jft-tes"); startTick(); draw(); },
   jawab(i) { J.ans[J.idx] = i; J.konfirm = false; simpanSesi(); draw(); },
   isi(v) { J.ans[J.idx] = v; J.konfirm = false; simpanSesi(); const b = document.querySelector(".jft-cekbar .btn"); if (b) b.disabled = !adaJawab(J.qs[J.idx], v); const no = document.querySelector(".jft-nomor .no.aktif"); if (no) no.classList.toggle("terjawab", adaJawab(J.qs[J.idx], v)); },
-  cek() { if (!J || J.mode !== "latihan" || !adaJawab(J.qs[J.idx], J.ans[J.idx])) return; (J.cek = J.cek || {})[J.idx] = true; draw(); try { window.Chibi && window.Chibi.react(!!bener(J.qs[J.idx], J.ans[J.idx])); } catch (e) {} },
   ke(i) { J.idx = i; J.konfirm = false; simpanSesi(); draw(); },
   play() {
     const sim = J.mode === "sim"; const n = (J.plays[J.idx] || 0);
@@ -501,7 +496,7 @@ window.JFT = {
   async keUjian(lv) { if (S().level !== lv) await window.pilihLevel(lv); route("jft-ujian"); },
   ulangi(kode) { route("jft-paket/" + kode); },   // buka halaman paket (ada tombol Mulai), bukan langsung mengulang
   hapusRiwayat() { LS.del(HIS_KEY()); LS.del(BEST_KEY()); route("jft-ujian"); },
-  tampilReview() { const el = $("jft-review"); if (el) el.hidden = false; },
+  tampilReview() { const el = $("jft-review"); if (el) { el.hidden = false; tautkanIstilah(el).catch(e => console.warn("istilah:", e && e.message)); } },
   pilihBab(n, btn) { LS.set("shirose-jft-bab:" + S().level, n); document.querySelectorAll(".jft-babpilih button").forEach(b => b.classList.remove("on")); btn.classList.add("on"); const el = $("jft-babtes"); if (el) el.innerHTML = window.__jftTombolBab(n); },
   waktu(m, btn) { document.querySelectorAll(".jft-wk button").forEach(b => b.classList.remove("on")); btn.classList.add("on"); window.__jftMenit = m; },
   waktuCustom() { const v = parseInt(prompt("Durasi (menit, 5–90):", "25"), 10); if (v >= 5 && v <= 90) { window.__jftMenit = v; document.querySelectorAll(".jft-wk button").forEach(b => b.classList.remove("on")); document.getElementById("jft-wk-c").classList.add("on"); document.getElementById("jft-wk-c").textContent = `★ ${v} menit`; } },
@@ -645,7 +640,7 @@ async function renderPaket(params) {
       ${lalu.length > 1 ? `<div class="jft-sub">Percobaan lain: ${lalu.slice(1, 5).map(x => `<a style="cursor:pointer;text-decoration:underline" onclick="route('jft-hasil/${x.t}')">${x.skor ?? Math.round(x.pct * 100) + "%"}</a>`).join(" · ")}</div>` : ""}
       <div class="jft-aksi" style="margin-top:8px"><button class="btn" onclick="route('jft-hasil/${h0.t}')">📖 Lihat hasil &amp; review</button> <button class="btn ghost" onclick="route('jft-riwayat')">📊 Semua riwayat</button></div>
       <div class="jft-sub">Mau coba lagi? Tekan <b>Mulai</b> di bawah. Nilai lama tetap tersimpan.</div></div>` : "";
-  const panelWaktu = latihanPk ? `<h3>📝 Mode latihan</h3><ul class="jft-ul"><li>Tiap soal bisa langsung dicek beserta penjelasannya.</li><li>Nilai latihan tidak masuk riwayat ujian.</li></ul>`
+  const panelWaktu = latihanPk ? `<h3>📝 Mode latihan</h3><ul class="jft-ul"><li>Kunci &amp; pembahasan baru muncul setelah semua soal dikumpulkan.</li><li>Nilai latihan tidak masuk riwayat ujian.</li></ul>`
     : `${waktu}<ul class="jft-ul"><li>Timer tetap berjalan walau halaman di-refresh atau ditutup.</li><li>Jawaban tersimpan otomatis di perangkat ini.</li><li>Jika waktu habis, ujian dikumpulkan otomatis.</li><li>Kunci jawaban tampil setelah ujian dikumpulkan.</li>${aturan}</ul>`;
   return `
   <div class="jft-wrap">
@@ -722,12 +717,12 @@ function renderHasil(params) {
       <div class="jft-sub" style="margin-top:14px"><b>Selanjutnya?</b> Pilih salah satu:</div>
       <div class="jft-aksi">
         ${r.review ? `<button class="btn" onclick="JFT.tampilReview();this.remove()">📋 Lihat kunci &amp; pembahasan</button>` : `<span class="jft-sub">Pembahasan ujian lama tidak tersimpan, hanya nilainya.</span>`}
-        ${r.mode !== "latihan" && r.kode ? `<button class="btn gold" onclick="JFT.ulangi('${esc(r.kode)}')">🔄 Ulangi ujian sekali lagi</button>` : ""}
+        ${r.kode && (r.mode !== "latihan" || /^try/.test(r.kode)) ? `<button class="btn gold" onclick="JFT.ulangi('${esc(r.kode)}')">🔄 Ulangi ujian sekali lagi</button>` : ""}
         <button class="btn ghost" onclick="route('jft-riwayat')">📊 Riwayat nilai sebelumnya</button>
         <button class="btn ghost" onclick="route('${r.lv === "tryout" ? "jft-tryout" : "jft-ujian"}')">↩ ${r.lv === "tryout" ? "Daftar tryout" : "Daftar ujian"}</button>
       </div>
     </div>
-    <div id="jft-review" hidden>${rv}</div>
+    <div id="jft-review" hidden><div class="jft-sub" style="margin:8px 0">💡 Ketuk kata bergaris titik-titik untuk melihat rangkumannya.</div>${rv}</div>
   </div>`;
 }
 

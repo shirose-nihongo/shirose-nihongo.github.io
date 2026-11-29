@@ -17,7 +17,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v556";
+const CACHE = "shirose-nihongo-v557";
 const AUDIO = "shirose-audio-v1";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
@@ -60,7 +60,8 @@ const CORE = [
   "./data/kana-strokes.json",
   "./js/ssw.js",
   "./js/jft.js",
-  "./js/jft-adegan.js?v=20261129f",
+  "./js/jft-adegan.js?v=20261129g",
+  "./js/jft-istilah.js?v=20261129g",
   "./js/login-reward.js",
   "./js/character-pet.js", "./js/character-set.js",
   "./cloudflare/gacha-core.js",
