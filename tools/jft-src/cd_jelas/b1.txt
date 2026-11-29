@@ -1,0 +1,72 @@
+1|mesin di sana|Perempuan: あそこの きかいで かえます.|loket;Tidak disebut.|kantin;Tidak disebut.|di dalam bus;Tidak disebut.
+2|jam 6|きょうは ６じに なります.|jam 7;Tidak disebut.|jam 5;Jam biasa, bukan hari ini.|jam 4;Tidak disebut.
+3|2000 yen|いま セールで ２０００えん.|5000 yen;Tidak disebut.|3000 yen;Harga sebelum diskon.|1000 yen;Selisih harga, bukan harga sekarang.
+4|lusa|あさっては だいじょうぶです.|besok;Besok dia kerja.|hari ini;Tidak dibicarakan.|minggu depan;Tidak disebut.
+5|menunggu di belakang garis kuning|きいろい せんの うしろに さがって おまちください.|membeli tiket;Tidak diumumkan.|naik kereta;Kereta baru akan datang.|naik jalur 2;Jalur 2 hanya tempat kereta datang.
+6|lantai 3 sebelah kiri|３かいです…ひだりです.|lantai 3 kanan;Arahnya kiri.|lantai 1;Lantainya 3.|lantai 2 kiri;Lantainya 3.
+7|sakit kepala|きのうから あたまが いたいです.|batuk;Tidak disebut.|demam;Tidak disebut.|sakit perut;Tidak disebut.
+8|Senin dan Kamis|もえる ごみは げつようびと もくようび.|Selasa dan Jumat;Tidak disebut.|setiap hari;Hanya dua hari.|Sabtu;Tidak disebut.
+9|karena masuk angin|きょうは かぜで やすみたいです.|karena tidak ada perusahaan;Tidak disebut.|karena pergi;Tidak disebut.|karena hujan;かぜ di sini flu, bukan cuaca hujan.
+10|barang tanpa nama|なまえが ないものは いいですよ.|barang bernama;Itu milik orang lain.|semuanya;Hanya yang tanpa nama.|tidak ada;Ada yang boleh.
+11|Jumat minggu depan|らいしゅうの きんようびまで.|Jumat minggu ini;Minggunya minggu depan.|Senin minggu depan;Harinya Jumat.|besok;Tidak disebut.
+12|sampai jam 8 malam|ごご ８じまで えいぎょう.|jam 3 sore;3 adalah lantai.|jam 8 pagi;Disebut ごご.|jam 6 sore;Tidak disebut.
+13|Rabu kedua|もえない ごみ=第２水曜日.|Senin & Kamis;Itu sampah terbakar.|setiap hari;Tidak tertulis.|Sabtu;Tidak tertulis.
+14|kotak sampah lantai 1|ばしょ=１かいの ごみばこ.|pintu depan;Tidak tertulis.|kamar;Tidak tertulis.|tangga;Tidak tertulis.
+15|5 Oktober|もうしこみ=１０月５日まで.|20 Oktober;Tanggal wisata.|1 Oktober;Tidak tertulis.|5 November;Bulannya Oktober.
+16|bekal dan minuman|もちもの=おべんとう、のみもの.|uang saja;Tidak tertulis.|paspor;Tidak tertulis.|tidak perlu apa-apa;Ada barang bawaan.
+17|depan kantor|あつまる ばしょ=会社の まえ.|halte;Tidak tertulis.|stasiun;Tidak tertulis.|taman;Tidak tertulis.
+18|jam 3|２じ…３じからに かわりました.|jam 2;Jadwal lama.|jam 4;Tidak tertulis.|jam 1;Tidak tertulis.
+19|ruang rapat lantai 2|ばしょは ２かいの かいぎしつ.|lantai 3;3 adalah jam.|tidak ada ruang rapat;Ruangnya disebut.|lobi lantai 1;Tidak tertulis.
+20|Senin|やすみ=毎週月曜日.|Rabu;Tidak tertulis.|Minggu;Tidak tertulis.|Sabtu;Tidak tertulis.
+21|400 yen|おとな ４００円.|200 yen;Harga anak.|gratis;Ada tarif.|600 yen;Itu jumlah dewasa dan anak.
+22|handuk, baju renang, topi|もちもの=タオル、水着、ぼうし.|sepatu;Tidak tertulis.|bekal;Tidak tertulis.|payung;Tidak tertulis.
+23|tutup|日・しゅくじつ=やすみ.|malam juga buka;Minggu libur.|hanya pagi;Itu hari Sabtu.|buka;Minggu libur.
+24|kartu asuransi|はじめての 方は ほけんしょうを もって きて ください.|surat;Tidak tertulis.|sepeda;Tidak tertulis.|bekal;Tidak tertulis.
+25|belok kanan di lampu merah kedua|２つ目の しんごうを みぎ.|belakang;Tidak disebut.|lurus saja;Setelah lurus masih belok.|kiri di lampu pertama;Arah dan lampunya salah.
+26|sashimi|さしみです.|daging;Tidak disebut.|sayur;Tidak disebut.|kue;Tidak disebut.
+27|jam 7|じゃあ ７じに えきで あいましょう.|jam 8;Tidak disebut.|jam 6;Tidak disebut.|jam 7.30;Itu jam mulai film.
+28|karena ada kecelakaan|じこの ため おくれて います.|karena penuh;Tidak disebut.|karena rusak;Tidak disebut.|karena hujan;Tidak disebut.
+29|pagi dan malam, sesudah makan|あさと ばん、しょくごに.|hanya sebelum tidur;Tidak disebut.|hanya siang;Siang tidak disebut.|sebelum makan;Disebut sesudah makan.
+30|pagi cerah, siang hujan|ごぜんは はれ、ごごから あめ.|pagi hujan;Terbalik.|seharian cerah;Siang hujan.|seharian hujan;Pagi cerah.
+31|ukuran L|Lなら あります.|tidak ada apa-apa;L ada.|ukuran S;Tidak disebut.|ukuran M;M sedang tidak ada.
+32|di luar|そとで たべましょう.|kantin;Besok kantin libur.|ruang rapat;Tidak disebut.|rumah;Tidak disebut.
+33|bus nomor 5|５ばんの バスに のって ください.|bus nomor 3;Tidak berhenti di stasiun.|kereta;Tidak disarankan.|taksi;Tidak disebut.
+34|ruang rapat B|かいぎしつ Bです.|kantin;Tidak disebut.|lobi;Tidak disebut.|ruang rapat A;Yang disebut B.
+35|2 hari|かようびから ２日かん.|1 hari;Disebut 2 hari.|3 hari;Tidak disebut.|5 hari;Tidak disebut.
+36|jalur 4|つぎの でんしゃ…４ばんせん.|jalur 3;Tidak disebut.|jalur 1;Tidak disebut.|kereta yang baru datang;Jawabannya いいえ.
+37|08.00|土日=８:００／９:００.|09.00;Bukan yang paling pagi.|07.30;Jadwal hari kerja.|07.00;Jadwal hari kerja.
+38|15 menit|かかる 時間=１５分.|1 jam;Tidak tertulis.|30 menit;Tidak tertulis.|5 menit;Tidak tertulis.
+39|berbelanja|いっしょに かいものに いきませんか.|film;Tidak tertulis.|belajar;Tidak tertulis.|kerja;Tidak tertulis.
+40|jam 10|１０時に えきで あいましょう.|jam 12;Tidak tertulis.|jam 11;Tidak tertulis.|jam 9;Tidak tertulis.
+41|10 Agustus|日にち=８月１０日.|20 Agustus;Tanggalnya 10.|10 Juli;Bulannya Agustus.|10 September;Bulannya Agustus.
+42|gratis|りょうきん=むりょう.|500 yen;Tidak berbayar.|1000 yen;Tidak berbayar.|200 yen;Tidak berbayar.
+43|buang di tempat sampah|ごみ ばこに すてて ください.|taruh di mana saja;Melanggar aturan.|dibawa pulang;Tidak diminta.|buang ke sungai;Tidak boleh.
+44|3 yen per lembar|ふくろ=１まい３円.|10 yen;Tidak tertulis.|100 yen;Itu untuk 1 poin.|gratis;Berbayar.
+45|1 Januari|やすみ=１月１日だけ.|15 Agustus;Tidak tertulis.|tiap Senin;Hanya 1 Januari.|hari Minggu;Hanya 1 Januari.
+46|Selasa dan Kamis|曜日=火・木.|Senin dan Rabu;Tidak tertulis.|Sabtu;Tidak tertulis.|setiap hari;Hanya dua hari.
+47|100 yen|１かい １００円.|1000 yen;Salah jumlah.|500 yen;Tidak tertulis.|gratis;Berbayar.
+48|di resepsionis|もうしこみ=うけつけで.|surel;Tidak tertulis.|kelas B;Itu tempat belajar.|telepon;Tidak tertulis.
+49|Rabu|もえない ごみは すいようび.|setiap hari;Hanya Rabu.|Senin;Tidak disebut.|Jumat;Tidak disebut.
+50|besok siang/sore|あしたの ごご つきます.|hari ini;Tidak disebut.|lusa pagi;Tidak disebut.|minggu depan;Tidak disebut.
+51|65.000 yen|６まん ５せん円.|56.000 yen;Angka terbalik.|6.500 yen;Satuannya まん.|600.000 yen;Salah satuan.
+52|mengungsi lewat tangga|かいだんで ひなん して ください.|menunggu di luar;Tidak diumumkan.|tetap di kamar;Diminta mengungsi.|turun pakai lift;Lift dilarang.
+53|sayur|スーパーで やさいを かいましょう.|ikan;Tidak disebut.|minuman;Tidak disebut.|camilan;Tidak disebut.
+54|tempat parkir|あちらの ちゅうしゃじょうに とめて ください.|di sini;Dilarang parkir.|depan stasiun;Tidak disebut.|pinggir jalan;Tidak disebut.
+55|menelepon pengelola|かんりにんに でんわして みましょう.|ke polisi;Tidak disebut.|ke rumah teman;Tidak disebut.|membeli kunci;Kunci dibuatkan besok.
+56|dipilah per jenis|わけないと もっていって もらえません.|disimpan di rumah;Tidak disebut.|dibuang malam;Tidak disebut.|dibuang campur;Tidak akan diangkut.
+57|jam 9|あしたの あさ ９じから.|jam 8;Tidak disebut.|jam 3;Jam selesai kerja hari ini.|jam 10;Tidak disebut.
+58|memeriksa nomor|ばんごうを たしかめて….|membeli telepon;Tidak disebut.|menunggu;Tidak disebut.|pulang;Tidak disebut.
+59|"jangan disentuh"|さわらないで ください.|tolong lihat;Tidak diucapkan.|tolong bereskan;Tidak diucapkan.|tolong bawakan;Tidak diucapkan.
+60|jam 5|５じに なるかも しれません.|jam 4;Jadwal rencana, bukan paling lambat.|jam 3;Tidak disebut.|jam 6;Tidak disebut.
+61|harus tenang|１０時から朝７時まで しずかに.|berpesta;Berlawanan dengan aturan.|mendengar musik;Tidak tertulis.|tidak boleh menelepon;Tidak tertulis.
+62|tidak boleh memelihara|ペット=かっては いけません.|hanya anjing boleh;Tidak ada pengecualian.|boleh;Dilarang.|boleh dengan izin;Tidak tertulis.
+63|karena kereta terlambat|でんしゃが おくれて います.|karena bangun kesiangan;Tidak tertulis.|karena ada kerjaan;Tidak tertulis.|karena sakit;Tidak tertulis.
+64|20 menit|２０分ぐらい おくれます.|5 menit;Tidak tertulis.|10 menit;10 adalah jam rapat.|1 jam;Tidak tertulis.
+65|jam 10 pagi|時間=午前１０:００.|jam 1 siang;Tidak tertulis.|jam 8 pagi;Tidak tertulis.|jam 7 malam;Tidak tertulis.
+66|dipinjam dari kantor|ヘルメット（かいしゃで かします）.|ditinggal di rumah;Helm diperlukan.|tidak dibawa;Termasuk perlengkapan.|beli sendiri;Dipinjamkan.
+67|surat tidak di tempat masuk kotak pos|ふざいひょうを ポストに いれます.|langsung dikembalikan;Disimpan 7 hari dulu.|tidak terjadi apa-apa;Ada pemberitahuan.|paket dibuang;Tidak tertulis.
+68|minta lewat telepon atau aplikasi|再配達=電話か アプリ.|menunggu saja;Harus meminta.|hanya surel;Tidak tertulis.|ke stasiun;Tidak tertulis.
+69|7 hari|保管=７日かん.|3 hari;Tidak tertulis.|14 hari;Tidak tertulis.|1 hari;Tidak tertulis.
+70|8 Oktober|日にち=１０月８日.|3 Oktober;Tanggalnya 8.|8 November;Bulannya Oktober.|8 September;Bulannya Oktober.
+71|berada di kamar|へやに いて ください.|hanya membuka jendela;Tidak tertulis.|keluar;Diminta ada di kamar.|tidak melakukan apa pun;Ada permintaan.
+72|jam 16|１３:００〜１６:００.|jam 13;Jam mulai.|jam 20;Tidak tertulis.|jam 12;Tidak tertulis.
