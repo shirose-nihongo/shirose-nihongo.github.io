@@ -1,0 +1,144 @@
+1|jam 6|六時に 起きます.|jam 5;Tidak disebut.|jam 7;Tidak disebut.|jam 8;Tidak disebut.
+2|Vietnam|ベトナムです.|Indonesia;Tidak disebut.|Filipina;Tidak disebut.|Thailand;Tidak disebut.
+3|empat orang|父と母と私と妹.|satu;Salah hitung.|dua;Salah hitung.|tiga;Belum menghitung semua.
+4|20 tahun|二十歳に なった 人.|18;Tidak disebut.|25;Tidak disebut.|30;Tidak disebut.
+5|samping lift|エレベーターの よこ.|di luar;Tidak disebut.|belakang tangga;Tidak disebut.|depan pintu masuk;Tidak disebut.
+6|Senin|げつようびは おやすみ.|Selasa;Tidak disebut.|Minggu;Tidak disebut.|Sabtu;Tidak disebut.
+7|bawah tangga|階段の 下.|atas tangga;Disebut 下.|di dalam dapur;Tidak disebut.|luar pintu depan;Tidak disebut.
+8|membawa kartu|明日 持って 来て ください.|libur;Tidak disebut.|meminjam buku;Dia mau mengembalikan.|membeli buku;Tidak disebut.
+9|25 tahun|二十五歳です.|20;Tidak disebut.|30;Tidak disebut.|35;Tidak disebut.
+10|200 yen|バスなら ２００えん.|20 yen;Tidak disebut.|1000 yen;Ongkos taksi.|1200 yen;Tidak disebut.
+11|minum obat|この 薬を 飲んで.|ke rumah sakit;Tidak disarankan.|bekerja;Disuruh istirahat.|tidak tidur;Kebalikan.
+12|murah dan porsinya banyak|安くて 量も 多い.|mahal tapi enak;Disebut murah.|toko yang jauh;Di belakang stasiun.|toko lama;Disebut baru.
+13|memfotokopi|10まい コピー.|menelepon;Tidak tertulis.|menulis dokumen;Hanya menyalin.|tidak ikut rapat;Tidak tertulis.
+14|meja Bu/Pak Yamada|わたしのつくえ, penulisnya やまだ.|meja Lee;わたし adalah penulis memo.|tempat sampah;Tidak tertulis.|ruang rapat;Tidak tertulis.
+15|9.00|日曜日=9:00.|11.00;Bukan yang pertama.|7.00;Hari kerja.|8.00;Hari Sabtu.
+16|3 kali|土曜日=8:00/9:00/10:00.|2 kali;Itu hari Minggu.|4 kali;Tidak sesuai.|5 kali;Tidak sesuai.
+17|pintu belakang|かえりは うらぐちから.|atas;Tidak tertulis.|depan;Untuk masuk lewat telepon.|tangga;Tidak tertulis.
+18|lantai 1|うけつけ=1かい.|lantai 2;Tidak tertulis.|lantai 3;Tidak tertulis.|bawah tanah;Tidak tertulis.
+19|belok kanan|病院の角を右.|berhenti;Tidak tertulis.|lurus;Itu dari halte.|belok kiri;Disebut kanan.
+20|sebelah bank|銀行の隣に郵便局.|di taman;Tidak tertulis.|depan stasiun;Tidak tertulis.|depan rumah sakit;Di sudut RS hanya belok.
+21|8.10|8:10=急行.|8.20;Kereta lokal.|8.30;Tidak tertulis.|8.00;Kereta lokal.
+22|jalur 3|3番線.|jalur 4;Tidak tertulis.|jalur 1;Tidak tertulis.|jalur 2;Tidak tertulis.
+23|gratis|子ども無料.|1000 yen;Anak gratis.|200 yen;Anak gratis.|500 yen;Harga dewasa.
+24|500 yen|大人500円.|300 yen;Tidak tertulis.|gratis;Itu anak.|700 yen;Tidak tertulis.
+25|tanggal 15 bulan depan|来月…15日.|tanggal 1 bulan depan;Tanggalnya 15.|minggu depan;Disebut bulan depan.|tanggal 15 bulan ini;Disebut bulan depan.
+26|saputangan|ハンカチ…それに します.|buku;Tidak disebut.|sepatu;Tidak disebut.|tas;Tidak disebut.
+27|tarik uang di ATM|ATMで おろして きます.|pinjam ke teman;Tidak disebut.|bayar dengan kartu;Hanya terima tunai.|pulang;Tidak disebut.
+28|memasak|料理です.|sepak bola;Tidak disebut.|gim;Tidak disebut.|film;Tidak disebut.
+29|belum makan|いいえ、まだです.|sudah makan;Dijawab belum.|makan dua kali;Tidak disebut.|tidak akan makan;Dia akan makan.
+30|minta diperbaiki|直して もらえませんか.|beli baru;Tidak disebut.|meminjam;Tidak disebut.|menjual;Tidak disebut.
+31|menjenguk|お見舞いに 行く.|belanja;Tidak disebut.|film;Tidak disebut.|kantor;Tidak disebut.
+32|minum obat|くすりを のんで ください.|makan;Dilarang makan hari ini.|olahraga;Tidak disebut.|ke kantor;Tidak disebut.
+33|di sini|打ち合わせは ここで.|kantin;Tidak disebut.|di luar;Tidak disebut.|lantai 2;二時 itu jam.
+34|membuka buku|本を 開けてください.|menulis nama;Tidak disuruh.|keluar;Tidak disuruh.|mendengar lagi;Tidak disuruh.
+35|jalur 2|二番線です.|jalur 1;Tidak disebut.|jalur 3;Tidak disebut.|jalur 4;Tidak disebut.
+36|Minggu pagi|まいしゅう にちようびの あさ.|Sabtu malam;Tidak disebut.|Senin pagi;Tidak disebut.|setiap hari;Hanya tiap Minggu.
+37|gratis|6:00〜10:00 はむりょう.|300 yen;Jam 7 gratis.|100 yen;Jam 7 gratis.|500 yen;Jam 7 gratis.
+38|sampai 24.00|よる=18:00〜24:00.|18.00;Akhir sesi siang.|10.00;Akhir sesi pagi.|22.00;Tidak tertulis.
+39|makanan|ひとり1つ たべものを.|minuman;Tidak tertulis.|alas duduk;Tidak tertulis.|uang;Tidak tertulis.
+40|dibatalkan|雨=ちゅうし.|diadakan di rumah;Tidak tertulis.|hari berikutnya;Tidak tertulis.|bawa payung;Acaranya batal.
+41|udon|うどん=500円, termurah.|set ikan bakar;780 yen.|set tonkatsu;850 yen.|kari;650 yen.
+42|gratis|ごはん おかわり=無料.|50 yen;Gratis.|100 yen;Gratis.|200 yen;Gratis.
+43|210 yen|東京=210円.|170 yen;Ke Shibuya.|420 yen;Tidak tertulis.|330 yen;Ke Yokohama.
+44|330 yen|横浜=330円.|450 yen;Tidak tertulis.|170 yen;Ke Shibuya.|210 yen;Ke Tokyo.
+45|350 yen|ハンバーガー=350円.|180 yen;Kopi.|150 yen;Jus.|200 yen;Kentang.
+46|jus|ジュース=150円.|kopi;180 yen.|hamburger;350 yen.|kentang;200 yen.
+47|festival musim panas|7月=夏まつり.|olahraga;Tidak tertulis.|membuat mochi;Bulan 12.|melihat sakura;Bulan 4.
+48|siapa saja|だれでも 参加できます.|warga saja;Siapa saja.|anggota saja;Siapa saja.|anak saja;Siapa saja.
+49|kecap asin|しょうゆを とって ください.|garam;Tidak disebut.|teh;Tidak disebut.|gula;Tidak disebut.
+50|dua orang|子ども二人.|satu;Tidak sesuai.|tiga;Itu istri dan dua anak.|empat;Itu seluruh keluarga.
+51|Hokkaido|北海道に 行って、雪を.|Okinawa;Tidak disebut.|Nagano;Tidak disebut.|Osaka;Tidak disebut.
+52|9.30|九時半ごろ.|8.30;Tidak disebut.|9.00;Disebut 九時半.|10.00;Tidak disebut.
+53|naik bus|遠いので バスで.|jalan kaki;Terlalu jauh.|kereta;Tidak disebut.|mobil;Tidak disebut.
+54|hujan|午後は 雨.|berawan;Tidak disebut.|salju;Tidak disebut.|cerah;Itu pagi.
+55|Sabtu minggu depan|来週の 土曜日.|Minggu depan hari Minggu;Harinya Sabtu.|Sabtu minggu ini;Disebut 来週.|Sabtu bulan depan;Disebut 来週.
+56|reservasi|よやくが ひつようです.|paspor;Tidak disebut.|uang;Gratis.|foto;Tidak disebut.
+57|tanggal 15 bulan depan|来月…15日.|tanggal 15 bulan ini;Disebut 来月.|tanggal 1 bulan depan;Tanggalnya 15.|minggu depan;Disebut 来月.
+58|set ikan bakar|やきざかなの ていしょくに しましょう.|ramen;Tidak disebut.|set daging;Dia ingin ikan.|kari;Tidak disebut.
+59|1.980 yen|千九百八十円.|1.098 yen;Angka tertukar.|1.890 yen;Angka tertukar.|9.810 yen;Angka tertukar.
+60|minuman|私は 飲み物を.|masakan;Itu bagian Yamada.|kue;Tidak disebut.|hadiah;Tidak disebut.
+61|gratis|こども むりょう.|500 yen;Harga dewasa.|300 yen;Tidak tertulis.|1.000 yen;Tidak tertulis.
+62|15.30|おわり=午後3:30.|14.00;Jam mulai.|16.00;Tidak tertulis.|15.00;Tidak tertulis.
+63|2 lembar foto|もちもの=しゃしん2まい.|pena;Tidak tertulis.|uang saja;Barang bawaan yang ditulis foto.|payung;Tidak tertulis.
+64|08.30|うけつけ 午前8:30.|09.00;Jam kursus mulai.|13.00;Tidak tertulis.|11.00;Jam kursus selesai.
+65|3 kali|あさ・ひる・よる.|1 kali;Ada tiga waktu.|4 kali;Hanya tiga.|2 kali;Ada tiga.
+66|menyetir|くるまの うんてんは しない.|makan;Tidak dilarang.|tidur;Tidak dilarang.|berjalan;Tidak dilarang.
+67|moshi moshi|1=「もしもし」と言う.|selamat tidur;Bukan salam telepon.|itadakimasu;Sebelum makan.|selamat tinggal;Bukan pembuka.
+68|catatan|メモを とる.|nasi;Tidak tertulis.|uang;Tidak tertulis.|foto;Tidak tertulis.
+69|tolong sekali lagi|「もう一度 お願いします」.|selamat tidur;Tidak cocok.|selamat pagi;Salam.|itadakimasu;Sebelum makan.
+70|membuka buku|1=本を開ける.|berlari;Tidak tertulis.|bernyanyi;Tidak tertulis.|tidur;Tidak tertulis.
+71|wasabi|わさび=×.|ikan;Suka.|sushi;Sangat suka.|daging;Biasa saja (△).
+72|sushi|すし=◎ だいすき.|daging;Biasa.|wasabi;Tidak suka.|ikan;Suka, bukan sangat suka.
+73|kopi es|アイスを お願いします.|air;Tidak dipesan.|kopi panas;Memilih es.|teh;Tidak dipesan.
+74|30 menit lagi|三十分ぐらいで 動くそうです.|segera;Masih 30 menit.|1 jam lagi;Disebut 30 menit.|hari ini tidak jalan;Tidak disebut.
+75|kereta|電車に します.|bus;Lambat.|sepeda;Tidak disebut.|jalan kaki;Tidak disebut.
+76|Tan|タンです.|Taan;Bunyinya tidak panjang.|Dan;Huruf awalnya T.|Ran;Huruf awalnya T.
+77|kembali ke rumah|ひきかえしましょう.|tidak berbuat apa-apa;Dia mau balik.|membeli kunci;Kunci belum dikunci, bukan hilang.|ke kantor;Dia putar balik.
+78|tanpa daun bawang|ねぎは 抜いて ください.|tanpa wasabi;Tidak disebut.|tanpa daging;Tidak disebut.|tanpa telur;Tidak disebut.
+79|struk|レシートを どうぞ.|kantong;Dia menolak.|bungkus;Tidak disebut.|kartu;Tidak disebut.
+80|berkunjung ke rumah|ごめんください。田中さんの 家ですか.|menelepon;Dia di pintu.|belanja;Tidak disebut.|makan;Tidak disebut.
+81|tas besar|大きい ほうに します.|tas kecil;Barangnya banyak.|pouch;Tidak disebut.|tas kerja;Tidak disebut.
+82|menunggu kereta berikutnya|つぎの でんしゃが とまります.|naik bus;Tidak disebut.|naik kereta ini;Tidak berhenti di Tokyo.|pulang;Tidak disebut.
+83|pintu utara|駅の 北口.|pintu selatan;Disebut utara.|depan minimarket;Tidak disebut.|depan sekolah;Tidak disebut.
+84|obat flu|かぜの 薬は.|camilan;Tidak disebut.|deterjen;Tidak disebut.|sikat gigi;Tidak disebut.
+85|680 yen|480＋200.|480 yen;Belum termasuk minuman.|720 yen;Itu kue cokelat plus minuman.|200 yen;Hanya tambahan.
+86|kopi atau teh|コーヒー・こうちゃ.|bir;Tidak tertulis.|air;Tidak tertulis.|jus;Tidak tertulis.
+87|1.500 yen|ねこ=1日1,500円.|100 yen;Itu potongan harga.|3.000 yen;Tidak sesuai 1 hari.|2.000 yen;Harga anjing.
+88|pemilik sendiri|えさ=ご自分で.|teman;Tidak tertulis.|hotel;Pemilik yang menyiapkan.|toko;Tidak tertulis.
+89|berlindung di bawah meja|まず机の下に入る.|keluar;Setelah guncangan berhenti.|naik lift;Dilarang.|menelepon;Tidak tertulis.
+90|tidak dipakai|エレベーターは使わない.|dipakai;Dilarang.|segera naik;Dilarang.|hanya lantai 1;Dilarang.
+91|yang akan berusia 20|20歳になる人.|anak-anak;Bukan sasaran.|usia 18;Tidak tertulis.|usia 30;Tidak tertulis.
+92|balai warga|場所=市民会館.|taman;Tidak tertulis.|sekolah;Tidak tertulis.|stasiun;Tidak tertulis.
+93|08.30|Datang 8:10, bus berikutnya 8:30.|09.00;Bukan yang terdekat.|09.30;Tidak tertulis.|08.00;Sudah lewat.
+94|20 menit|所要時間20分.|10 menit;Tidak tertulis.|40 menit;Tidak tertulis.|30 menit;Tidak tertulis.
+95|berhenti|1時間止まります.|jadi cepat;Tidak tertulis.|tidak berubah;Berhenti.|bertambah;Tidak tertulis.
+96|bus|バスを使ってください.|mobil;Tidak tertulis.|kapal;Tidak tertulis.|sepeda;Tidak tertulis.
+97|menyerahkan kartu di resepsionis|先に 受付で カードを 出して.|langsung periksa;Setelah serahkan kartu.|ambil obat;Tidak disebut.|pulang;Tidak disebut.
+98|payung|傘は ありますか.|tas;Tidak disebut.|sepatu;Tidak disebut.|topi;Tidak disebut.
+99|lulus|ごうかくしました.|tidak lulus;Kebalikan.|tidak ikut;Dia ikut dan lulus.|belum tahu;Hasil sudah ada.
+100|telur dan susu|卵と 牛乳が 特別価格.|roti;Tidak diumumkan.|daging;Tidak diumumkan.|buah;Tidak diumumkan.
+101|sampai jam 6|日曜日は 6時まで.|jam 9;Hari biasa.|jam 8;Tidak disebut.|libur;Tetap buka.
+102|sesudah makan|しょくごに.|sebelum tidur;Tidak disebut.|sebelum makan;Disebut sesudah.|pagi saja;Tidak disebut.
+103|makan masakan dan menonton tari|料理を 食べたり、ダンスを 見たり.|belanja saja;Tidak disebut.|film saja;Tidak disebut.|berenang;Tidak disebut.
+104|tidak perlu dikembalikan|かえさなくても いい.|segera dikembalikan;Tidak perlu.|harus membeli;Tidak disebut.|dikembalikan besok;Tidak perlu.
+105|tas|新しい かばんが ほしい.|buku;Tidak disebut.|jam;Tidak disebut.|sepatu;Tidak disebut.
+106|membaca dan memasak|本を 読んだり、料理を したり.|film dan belanja;Tidak disebut.|olahraga dan nyanyi;Tidak disebut.|hanya tidur;Tidak disebut.
+107|jam 5|九時から 五時まで.|jam 3;Tidak disebut.|jam 6;Tidak disebut.|jam 9;Jam mulai.
+108|meminjam pena|ペンを 貸して ください.|membaca buku;Tidak disebut.|makan;Tidak disebut.|pulang;Tidak disebut.
+109|daging ayam|とりにく300g.|daging sapi;Tidak tertulis.|daging babi;Tidak tertulis.|tidak beli;Daging dibeli.
+110|jam 5|5時までにかえる.|jam 6;Tidak tertulis.|jam 7;Tidak tertulis.|jam 4;Tidak tertulis.
+111|10 yen|1まい10円.|100 yen;Tidak tertulis.|1 yen;Tidak tertulis.|50 yen;Tidak tertulis.
+112|makan|ごはんはだめ.|memakai;Boleh.|mencetak;Boleh dan berbayar.|duduk;Boleh.
+113|dokumen identitas|ほんにんかくにんしょがひつよう.|uang;Tidak tertulis.|foto;Tidak tertulis.|kartu asuransi;Tidak disebut.
+114|membuat reservasi|ごぜんの よやく.|pulang;Tidak tertulis.|antre;Tidak tertulis.|tidak menelepon;Tidak tertulis.
+115|Minggu|日時=日曜日.|Jumat;Tidak tertulis.|Sabtu;Tidak tertulis.|Senin;Tidak tertulis.
+116|aula|場所=ホール.|taman;Tidak tertulis.|sekolah;Tidak tertulis.|stasiun;Tidak tertulis.
+117|3 potong|1人3点まで.|2;Batasnya 3.|5;Melebihi batas.|1;Batasnya 3.
+118|memberi tahu pegawai|着る前に店員に言う.|keluar;Tidak tertulis.|membayar;Belum.|memotret;Tidak tertulis.
+119|penyakit dalam|内科=熱・せき.|bedah;Untuk luka.|mata;Tidak tertulis.|gigi;Untuk gigi.
+120|kartu asuransi|保険証を持って来て.|paspor saja;Yang diminta kartu asuransi.|buku;Tidak tertulis.|payung;Tidak tertulis.
+121|sebelah gedung tinggi|たかい ビルの となり.|di dalam stasiun;Tidak disebut.|atas toserba;Tidak disebut.|depan taman;Tidak disebut.
+122|baju merah, rambut panjang|赤い シャツ…髪が 長い.|baju biru rambut pendek;Salah warna dan rambut.|baju hitam;Warnanya merah.|baju putih;Warnanya merah.
+123|lantai 2 sebelah kanan|階段を 上がって、右.|bawah tangga;Harus naik.|lantai 1 kiri;Harus naik, lalu kanan.|di luar;Tidak disebut.
+124|Tanaka|田中さんに 手伝って もらいました.|Yamada;Tidak disebut.|guru;Tidak disebut.|teman;Yang disebut Tanaka.
+125|memakai mantel|コートを きて いったほうが いい.|bawa payung;Tidak disebut.|pakai topi;Tidak disebut.|beli sepatu;Tidak disebut.
+126|komputer tidak jalan|パソコンが 動かない.|tidak bisa mencetak;Tidak disebut.|telepon tidak tersambung;Tidak disebut.|listrik mati;Hanya komputernya belum dinyalakan.
+127|sebelah kantor pos|郵便局の 隣.|depan stasiun;Itu letak kantor posnya.|depan sekolah;Tidak disebut.|dalam minimarket;Tidak disebut.
+128|mundur ke belakang garis|黄色い線の 後ろに 下がって.|beli tiket;Tidak diumumkan.|naik kereta;Kereta baru akan datang.|kereta terlambat;Tidak diumumkan.
+129|5.000 yen|2,500円 × 2枚.|2.500 yen;Harga satu.|2.000 yen;Salah hitung.|3.500 yen;Salah hitung.
+130|di atas meja|つくえの うえに.|samping pintu;Tidak disebut.|bawah meja;Disebut atas.|atas kursi;Tidak disebut.
+131|toilet|トイレに あったと 思います…ありましたよ.|di kereta;Tidak disebut.|toko;Tidak disebut.|halte;Tidak disebut.
+132|Kamis|木曜日なら 大丈夫.|Rabu;Dia bekerja.|Jumat;Tidak disebut.|Sabtu;Tidak disebut.
+133|4.500 yen|9,000円 ÷ 2.|3.000 yen;Salah hitung.|9.000 yen;Harga satu kamar.|6.000 yen;Harga single.
+134|1.000 yen|あさごはん=1,000円.|500 yen;Tidak tertulis.|9.000 yen;Kamar twin.|6.000 yen;Kamar single.
+135|yang enak untuk berlari|はしりやすいもの.|apa saja;Ada syarat.|jas;Tidak cocok untuk berlari.|gaun;Tidak cocok.
+136|di dalam balai|かいかんのなかで.|dibatalkan;Tetap diadakan.|taman;Saat hujan di dalam.|rumah;Tidak tertulis.
+137|jam 10 pagi|時間=午前10:00.|jam 9;Tidak tertulis.|jam 3 sore;Jam selesai.|jam 1 siang;Tidak tertulis.
+138|membawa makan siang sendiri|昼ごはんは出ません.|membayar;Gratis.|mendaftar;Penonton tidak perlu.|menelepon;Nomor itu untuk pertanyaan.
+139|gudang|仕事=倉庫.|menyetir;Tidak tertulis.|akuntansi;Tidak tertulis.|memasak;Tidak tertulis.
+140|"akan berusaha sungguh-sungguh"|一生懸命がんばります.|selamat tidur;Tidak tertulis.|selamat tinggal;Tidak tertulis.|itadakimasu;Tidak tertulis.
+141|Jumat|今週金曜日.|Minggu;Tidak tertulis.|Senin;Tidak tertulis.|Rabu;Tidak tertulis.
+142|dokumen dan pena|持ち物=資料・ペン.|payung;Tidak tertulis.|bekal;Tidak tertulis.|tidak perlu apa-apa;Ada bawaan.
+143|18.30|時間=18:30から.|19.30;Tidak tertulis.|16.30;Tidak tertulis.|20.30;Tidak tertulis.
+144|gratis|入場=無料.|500 yen;Gratis.|1000 yen;Gratis.|2000 yen;Gratis.
