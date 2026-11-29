@@ -1,0 +1,45 @@
+# Rumah & lingkungan
+G|引っ越して から、まだ 荷物が 片づいて（　）。|いません~belum~まだ～ていない = belum.|ありません~tidak ada~片づいてありません salah.|しません~tidak melakukan~Tidak ada bentuk ini.|おきません~tidak menyiapkan~おく butuh objek を.
+G|お客さんが 来るので、部屋を きれい（　）しました。|に~menjadikan~なAdj + に + する.|で~dengan~きれいでしました salah.|な~(bentuk penerang benda)~な harus diikuti kata benda.|く~(untuk kata sifat い)~きれい adalah な-adjective.
+G|この へやは 日が よく 入るので、せんたく物が かわき（　）です。|やすい~mudah~Cepat kering karena banyak sinar.|にくい~sulit~Berlawanan dengan alasan.|たい~ingin~Cucian tidak punya keinginan.|かた~cara~かわきかたです tidak menyatakan kemudahan.
+G|寝る 前に、ストーブを 消した（　）確かめます。|かどうか~apakah sudah~～かどうか = apakah atau tidak.|ように~agar~消したように確かめる salah makna.|ながら~sambil~Bentuk た tidak bisa.|ために~demi~Tidak membentuk pertanyaan tidak langsung.
+G|かぎを どこに 置いた（　）忘れました。|か~(pertanyaan tidak langsung)~Kata tanya + ～か.|と~bahwa~と tidak dipakai setelah どこに～ untuk 忘れる.|を~objek~置いたを salah.|かどうか~apakah atau tidak~かどうか tidak dipakai bersama kata tanya どこ.
+G|雨が 入らないように、まどを しめて（　）出かけます。|から~sesudah~～てから = tutup dulu baru pergi.|まで~sampai~Tidak menyatakan urutan.|しか~hanya~Tidak cocok.|ながら~sambil~てながら salah.
+G|となりの 人は いつも 親切に して（　）。|くれます~(dia) melakukan untuk saya~Orang lain berbuat baik kepada saya: てくれる.|あげます~saya beri~Subjek tetangga, penerima saya: bukan てあげる.|もらいます~saya menerima~Dengan となりの人は sebagai pelaku tidak bisa もらう.|おきます~menyiapkan~Tidak sesuai.
+E|友だちを 家に 呼びたいです。何と 言いますか。|今度、うちに 遊びに 来ませんか。~Kapan-kapan main ke rumah, yuk.~Mengundang.|今度、うちへ 帰りませんか。~Kapan-kapan pulang ke rumah saya?~帰る tidak dipakai untuk tamu.|うちに 来ては いけません。~Jangan datang ke rumah.~Berlawanan.
+E|お客さんに お茶を 出します。何と 言いますか。|どうぞ、めしあがって ください。~Silakan diminum.~Bahasa hormat kepada tamu.|いただきます。~Saya terima.~Diucapkan oleh tamu.|ごちそうさまでした。~Terima kasih hidangannya.~Diucapkan tamu sesudahnya.
+E|となりの 家の 前に 自分の 荷物を 少し 置きたいです。何と 言いますか。|すみません、少しの 間、ここに 置かせて いただけませんか。~Bolehkah saya taruh di sini sebentar?~Minta izin dengan sopan.|ここに 置いて あげましょうか。~Mau saya taruhkan?~Nada menawarkan.|ここに 置かないで ください。~Jangan taruh di sini.~Justru melarang.
+E|ゴミ置き場で、日を まちがえた 人を 見ました。やさしく 何と 言いますか。|あのう、その ごみは 今日じゃなくて、あしたですよ。~Anu, sampah itu jadwalnya besok.~Memberi tahu dengan halus.|何を して いるんですか。帰って ください。~Anda ngapain? Pulang sana.~Kasar.|今日 出して くれて ありがとう。~Terima kasih sudah buang hari ini.~Harinya salah.
+E|家族が 出かけます。家に いる あなたは 何と 言いますか。|いってらっしゃい。~Hati-hati di jalan.~Untuk orang yang berangkat.|いってきます。~Saya berangkat.~Diucapkan yang pergi.|おかえりなさい。~Selamat datang.~Saat pulang.
+E|修理の 人が 来る 時間を 知りたいです。電話で 何と 聞きますか。|何時ごろ 来て いただけますか。~Kira-kira jam berapa bisa datang?~Menanyakan waktu kedatangan.|何時ごろ 帰りましたか。~Jam berapa tadi pulang?~Menanyakan lampau.|何時間 直しませんか。~Berapa jam tidak memperbaiki?~Tidak bermakna.
+E|大家さんに お世話に なって、引っ越します。何と 言いますか。|今まで 大変 お世話に なりました。~Terima kasih banyak atas semuanya.~Salam perpisahan.|これから お世話に なります。~Mulai sekarang mohon bantuannya.~Untuk awal tinggal.|お待たせしました。~Maaf menunggu.~Tidak sesuai.
+L|家で女の人が男の人にたのんでいます。|女：ごはんを作っているから、おふろの準備してくれる？ / 男：いいよ。お湯を入れればいい？ / 女：その前に洗ってね。|男の人は まず 何を しますか。|おふろを 洗う~mencuci bak~その前に洗って.|お湯を 入れる~mengisi air~Sesudah dicuci.|ごはんを 作る~memasak~Itu si perempuan.|テーブルを ふく~mengelap meja~Tidak disebut.
+L|アパートの人が話しています。|男：来週の月曜日、ベランダの工事があります。朝9時までに、ベランダの物を部屋の中に入れてください。|住人は 何を しますか。|ベランダの 物を 中に 入れる~memasukkan barang balkon~9時までに中へ.|ベランダを 掃除する~membersihkan balkon~Tidak diminta.|9時に 出かける~pergi jam 9~Tidak diminta.|まどを 開けて おく~membiarkan jendela terbuka~Tidak diminta.
+L|電気の店で話しています。|女：せんたく機を探しているんですが。 / 男：こちらは安いですが音が大きいです。あちらは少し高いですが、静かです。 / 女：夜に使うので、静かなほうがいいです。|女の人は どうして その せんたく機を 選びましたか。|夜に 使うから~dipakai malam~夜に使うので.|安いから~murah~Yang dipilih lebih mahal.|大きいから~besar~Tidak dibahas.|色が いいから~warnanya bagus~Tidak dibahas.
+L|友だちが部屋の話をしています。|男：新しい部屋はどう？ / 女：駅から少し遠いけど、窓から山が見えて気に入ってる。|女の人は 部屋の 何が 気に入って いますか。|窓から 山が 見える こと~pemandangan gunung~山が見えて気に入ってる.|駅から 近い こと~dekat stasiun~Justru agak jauh.|家賃が 安い こと~sewa murah~Tidak disebut.|広い こと~luas~Tidak disebut.
+L|市の人が引っ越して来た人に説明しています。|女：引っ越してから14日以内に、市役所で住所の手続きをしてください。在留カードを持って来てください。|いつまでに 手続きを しますか。|引っ越して 14日以内~dalam 14 hari~14日以内に.|引っ越す 前~sebelum pindah~Sesudah pindah.|1か月以内~dalam sebulan~Tidak disebut.|いつでも いい~kapan saja~Ada batas.
+L|夫が妻に電話しています。|男：今、スーパーにいるんだけど、せんざいは台所用？せんたく用？ / 女：せんたく用をお願い。台所のはまだあるから。|男の人は どの せんざいを 買いますか。|せんたく用~detergen cuci baju~せんたく用をお願い.|台所用~sabun cuci piring~Masih ada.|両方~keduanya~Hanya satu.|おふろ用~pembersih kamar mandi~Tidak disebut.
+L|隣の人が話しに来ました。|女：すみません、となりの者ですが、郵便がまちがってうちに入っていました。 / 男：あ、ご親切にありがとうございます。|女の人は どうして 来ましたか。|郵便を わたしに 来た~mengantar surat nyasar~郵便がまちがって.|うるさいと 言いに 来た~mengeluh bising~Tidak disebut.|引っ越しの あいさつに 来た~salam pindahan~Tidak disebut.|物を 借りに 来た~meminjam~Tidak disebut.
+L|家で親が子どもに話しています。|男：遊びに行く前に宿題をしなさい。 / 女：宿題はもうしたよ。 / 男：じゃあ、部屋を片づけてから行きなさい。|子どもは 出かける 前に 何を しますか。|部屋を 片づける~merapikan kamar~片づけてから行きなさい.|宿題を する~mengerjakan PR~Sudah selesai.|皿を 洗う~mencuci piring~Tidak disebut.|買い物する~belanja~Tidak disebut.
+L|管理会社の留守番電話です。|女：ただいまの時間は営業しておりません。水もれなど急ぎの場合は、次の番号におかけください。|水が もれた ときは どうしますか。|言われた 別の 番号に かける~menelepon nomor darurat~次の番号に.|あしたまで 待つ~menunggu besok~Urusan mendesak punya nomor sendiri.|メールを する~mengirim surel~Tidak disebut.|会社へ 行く~datang ke kantor~Sedang tutup.
+L|二人が掃除の分担を決めています。|男：ぼくはトイレとおふろをやるよ。 / 女：じゃあ、私は台所とげんかんね。|女の人は どこを 掃除しますか。|台所と げんかん~dapur dan pintu masuk~私は台所とげんかん.|トイレと おふろ~toilet dan kamar mandi~Bagian laki-laki.|台所と おふろ~dapur dan kamar mandi~Kamar mandi bagian laki-laki.|げんかんと トイレ~pintu masuk dan toilet~Toilet bagian laki-laki.
+L|町内会の人が話しています。|女：町内会に入ると、町のそうじやまつりに参加できます。会費は1か月300円で、まとめて半年分払います。|一回に いくら 払いますか。|1,800円~1.800 yen~300×6.|300円~300 yen~Iuran per bulan.|3,600円~3.600 yen~Itu setahun.|600円~600 yen~Tidak sesuai.
+L|友だちが暑さの話をしています。|男：部屋が暑いのに、エアコンをつけないの？ / 女：さっきから窓を開けて、いい風が入るから、今は大丈夫。|女の人は どうして エアコンを つけませんか。|風が 入って すずしいから~ada angin masuk~いい風が入る.|エアコンが こわれたから~AC rusak~Tidak disebut.|寒いから~dingin~Tidak disebut.|電気代が ないから~tidak ada uang listrik~Tidak disebut.
+F|notice|🚿|断水の お知らせ|みどりハイツ|日=9月 12日;時間=13:00 〜 16:00;理由=水の タンクの 掃除;注意=終わった あと、水が 白く なる ことが あります|少し 水を 流してから 使って ください。
+Q|どうして 水が 止まりますか。|タンクを 掃除するから~pembersihan tangki~理由 yang tertulis.|地震が あったから~gempa~Tidak tertulis.|料金を 払わないから~belum bayar~Tidak tertulis.
+Q|4時すぎに 水が 白かったら、どう しますか。|少し 流してから 使う~alirkan dulu~少し水を流してから.|すぐ 飲む~langsung diminum~Disuruh alirkan dulu.|4時間 待つ~tunggu 4 jam~Tidak tertulis.
+F|rules|🐶|ペットの ルール|さくら公園|できる こと=犬の さんぽ;必要=ひもを つける・ふんを 持って 帰る;できない 場所=子どもの 遊び場;時間=いつでも|ほえる 犬は 口輪を して ください。
+Q|公園で して いけない ことは 何ですか。|ひもを 外して 遊ばせる こと~melepas tali~ひもをつける wajib.|朝 早く さんぽする こと~jalan pagi~Jam bebas.|ふんを 持って 帰る こと~membawa pulang kotoran~Itu kewajiban.
+Q|犬と いっしょに 入れないのは どこですか。|子どもの 遊び場~area bermain anak~できない場所.|さんぽの 道~jalan setapak~Tidak dilarang.|公園の 入口~pintu taman~Tidak dilarang.
+F|memo|📝|留守番 メモ|ジョコさんへ ／ 大家より|荷物=あずかって います;場所=大家の 家（101号室）;受け取れる 時間=今日 18:00 〜 21:00;持ち物=いりません|だめな ときは ドアに メモを はって ください。
+Q|荷物は 今 どこに ありますか。|大家さんの 部屋~di unit pemilik~101号室.|郵便局~kantor pos~Tidak tertulis.|ジョコさんの ドアの 前~depan pintu Joko~Dititipkan.
+Q|今日の 夜 取りに 行けません。どう しますか。|ドアに メモを はる~tempel catatan di pintu~だめなときは.|何も しない~diam~Diminta memberi tahu.|郵便局に 電話する~telepon kantor pos~Tidak tertulis.
+F|ad|🏠|入居者 募集|ひだまり アパート|部屋=1K・25㎡;家賃=48,000円;ほかに=管理費 3,000円（毎月）;いい 点=ネット 無料・南向き|ペットは かえません。
+Q|毎月 全部で いくら 払いますか。|51,000円~51.000 yen~48.000＋3.000.|48,000円~48.000 yen~Belum biaya pengelolaan.|45,000円~45.000 yen~Biaya ditambah, bukan dikurangi.
+Q|この アパートで できない ことは 何ですか。|ねこを かう こと~memelihara kucing~ペットはかえません.|インターネットを 使う こと~pakai internet~Gratis.|日に 当たる こと~kena sinar matahari~Menghadap selatan.
+F|schedule|🧹|当番の 表|2階の みなさん|4月=201号室;5月=202号室;6月=203号室;仕事=ろうかの そうじ（週1回）;道具=階段の 下|できない ときは 次の 部屋の 人に 言って ください。
+Q|6月の そうじは どの 部屋ですか。|203号室~kamar 203~6月=203号室.|201号室~kamar 201~April.|202号室~kamar 202~Mei.
+Q|そうじの 道具は どこに ありますか。|階段の 下~di bawah tangga~道具=階段の下.|ろうかの 奥~ujung lorong~Tidak tertulis.|201号室~kamar 201~Tidak tertulis.
+F|mail|✉️|件名：ゆうべの 音の こと|下の 部屋の 林より|時間=夜 12時ごろ;音=せんたく機の 音;お願い=夜 10時すぎは 使わないで ほしいです;理由=朝 5時に 起きる 仕事です|よろしく お願いします。
+Q|林さんは どうして こまって いますか。|夜の せんたく機の 音の ため~suara mesin cuci malam~音=せんたく機.|テレビの 音の ため~suara TV~Tidak tertulis.|朝の 足音の ため~suara langkah pagi~Tidak tertulis.
+Q|林さんの お願いは 何ですか。|10時を すぎたら 使わない こと~tidak memakai sesudah jam 22~Sesuai surel.|5時に 起こす こと~dibangunkan jam 5~Itu alasan.|部屋を かわる こと~pindah kamar~Tidak diminta.

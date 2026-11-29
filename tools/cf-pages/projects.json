@@ -7,7 +7,7 @@
     },
     "jft-soal": {
       "base": "https://shirose-jft-soal-1.pages.dev",
-      "paths": ["data/jft/ppt/", "data/jft/slide/"]
+      "paths": ["data/jft/ppt/"]
     },
     "jlpt-audio": {
       "base": "https://shirose-jlpt-audio-1.pages.dev",

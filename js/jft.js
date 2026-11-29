@@ -364,6 +364,21 @@ const judulKode = (lv, k) => k.jenis === "tes" ? `${LV[lv].nama} · Tes ${TES_NA
 
 /** Akun demo: hanya paket b0p0 & b0p1 (Bab 1–6, Paket 1–2) yang terbuka. */
 const demoOk = (kode) => !(window.DEMO && window.DEMO.on()) || kode === "b0p0" || kode === "b0p1";
+/* Tiap percobaan: urutan soal (di dalam bagiannya) dan urutan pilihan diacak. Soal yang satu bacaan tetap berurutan. */
+export function acakSesi(qs) {
+  const acak = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const bagian = new Map();
+  qs.forEach((q, i) => {
+    const g = bagian.get(q.sec) || bagian.set(q.sec, new Map()).get(q.sec);
+    const k = q.fl || q.p ? JSON.stringify([q.pid ?? "", q.fl || "", q.p || ""]) : "#" + i;
+    (g.get(k) || g.set(k, []).get(k)).push(q);
+  });
+  return [...bagian.values()].flatMap(g => acak([...g.values()]).flatMap(acak)).map(q => {
+    if ((q.tipe && q.tipe !== "mc") || !(q.o?.length > 1) || !Number.isInteger(q.a)) return q;
+    const u = acak(q.o.map((_, i) => i)), P = q.penjelasan;
+    return { ...q, o: u.map(i => q.o[i]), a: u.indexOf(q.a), penjelasan: P?.opsi?.length === q.o.length ? { ...P, opsi: u.map(i => P.opsi[i]) } : P };
+  });
+}
 async function mulaiPaket(kode, menit) {
   if (!demoOk(kode)) { window.DEMO.lockToast(); return false; }
   const k = parseKode(kode); const lv = k && k.jenis === "try" ? "tryout" : S().level;
@@ -373,6 +388,7 @@ async function mulaiPaket(kode, menit) {
   else if (k.jenis === "tes") { qs = await paketTes(lv, k.bab, k.j); if (!qs.length) return false; daftar = TES_JENIS[k.j].filter(s => qs.some(q => q.sec === s)); flat = true; mode = "bab"; menit = menit || menitTes(qs.length); }
   else if (k.jenis === "bab") { qs = await paketBab(lv, k.blok, k.p); daftar = ["kotoba", "kanji", "bunpou", "choukai", "reading"]; flat = true; mode = "bab"; menit = menit || 25; }
   else { qs = await paketSim(k.p); daftar = URUT; flat = false; mode = "sim"; menit = 60; }
+  qs = acakSesi(qs);
   J = { mode, kode, lv, judul: judulT || judulKode(lv, k), daftar, flat, qs, ans: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: Date.now() + menit * 60000, menit, selesai: false, konfirm: false };
   simpanSesi(); return true;
 }
@@ -547,7 +563,6 @@ async function renderHub() {
         <span class="desc">Simulasi ujian penuh JFT-Basic: 50 soal · 60 menit · 4 bagian, tanpa kembali ke bagian sebelumnya.<br><small>${(await tryoutD()).paket.length} paket orisinal</small></span>
         <span class="st">Mulai tryout →</span>
       </div></div>
-    <div style="text-align:center;margin:14px 0"><button class="btn gold" onclick="route('jft-slide')">🎞️ Slide Bunpou (A1 · A2) — dengan audio</button> <button class="btn ghost" onclick="route('jft-rangkuman')">📒 Rangkuman JFT</button> <button class="btn gold" onclick="route('jft-dengar/ir0')">🎧 Latihan Dengar (audio saja)</button></div>
     <div class="foot"><small style="color:var(--gray-dim)">Sebagian materi JFT mengacu pada “Irodori: Japanese for Life in Japan” — © The Japan Foundation. Skor di sini hanya perkiraan latihan, bukan skor resmi JFT-Basic.</small></div>
   </div>`;
 }
@@ -746,7 +761,7 @@ function renderHasil(params) {
   </div>`;
 }
 
-import { JFTS_ROUTES } from "./jft-slide.js?v=20261129b";
+import { JFTS_ROUTES } from "./jft-slide.js?v=20261129i";
 export const JFT_ROUTES = {
   ...JFTS_ROUTES,
   jft: () => renderHub(),
