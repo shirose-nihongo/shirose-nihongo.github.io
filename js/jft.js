@@ -48,6 +48,10 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 const pick = (a, n) => shuffle(a).slice(0, n);
 const hasKanji = (s) => /[一-鿿]/.test(s);
 const pendek = (a) => { let t = String(a).replace(/^\d+\.\s*/, "").split(/[;；(（]/)[0].trim(); if (t.length > 40) t = t.slice(0, 40) + "…"; return t; };
+function penjelasanHtml(x) {
+  const p = x.penjelasan; if (!p) return "";
+  return `<div class="jft-jelas" style="margin-top:8px;text-align:left">${(p.opsi || []).map((o, i) => `<div style="margin-top:6px"><b>${i === x.a ? "✅" : "✖"} ${"ABCD"[i]}. ${rb(o.teks)}</b><br><small>Arti: ${esc(o.arti)}<br>Pemakaian: ${esc(o.pakai)}<br>${esc(o.kenapa)}</small></div>`).join("")}${p.terjemahan ? `<div style="margin-top:8px"><b>Terjemahan:</b> ${nl(p.terjemahan)}</div>` : ""}</div>`;
+}
 function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => i)); return { ...extra, q, o: idx.map(i => opts[i]), a: idx.indexOf(ans) }; }
 
 /* ---------- data ---------- */
@@ -316,7 +320,7 @@ function renderSoal() {
   const kunciBox = sudahCek ? (() => { const u = J.ans[J.idx]; const ok = bener(q, u);
     return `<div class="jft-cek ${ok ? "ok" : "ng"}"><div class="h">${ok ? "✅ Benar" : "❌ Salah"}</div>
       <div>Jawabanmu: <b>${tampilJwb(q, u)}</b></div>${ok ? "" : `<div>Jawaban benar: <b>${tampilKunci(q)}</b></div>`}
-      ${q.n ? `<div class="n">💡 ${esc(q.n)}</div>` : ""}${q.ref ? `<div class="r">📚 Referensi: ${esc(q.ref)}</div>` : ""}</div>`; })() : "";
+      ${q.n ? `<div class="n">💡 ${esc(q.n)}</div>` : ""}${penjelasanHtml(q)}${q.ref ? `<div class="r">📚 Referensi: ${esc(q.ref)}</div>` : ""}</div>`; })() : "";
   const tombolCek = latih && !sudahCek ? `<div class="jft-cekbar"><button class="btn gold" ${adaJawab(q, J.ans[J.idx]) ? "" : "disabled"} onclick="JFT.cek()">✔ Kirim &amp; cek jawaban</button></div>` : "";
   const adaNext = posSek < idxSek.length - 1;
   const bagianAkhir = J.flat || J.daftar.indexOf(sek) === J.daftar.length - 1;
@@ -350,7 +354,7 @@ function selesaiSesi() {
   const benar = Object.values(per).reduce((a, x) => a + x.benar, 0), total = J.qs.length;
   const pct = total ? benar / total : 0;
   const rec = { t: Date.now(), mode: J.mode, kode: J.kode, lv: J.lv, judul: J.judul, per, benar, total, pct, skor: J.mode === "sim" ? skalaJft(pct) : null, detik: Math.round((Date.now() - J.mulai) / 1000) };
-  rec.review = J.qs.map((q, i) => ({ sec: q.sec, tipe: q.tipe || "mc", alt: q.alt || [], ref: q.ref || "", q: q.q, o: q.o || [], a: q.a, u: J.ans[i] ?? null, n: q.n || "", p: q.p || "", fl: q.fl || null, emo: q.emo || "", say: q.say || "", pre: q.pre || "" }));
+  rec.review = J.qs.map((q, i) => ({ sec: q.sec, tipe: q.tipe || "mc", alt: q.alt || [], ref: q.ref || "", q: q.q, o: q.o || [], a: q.a, u: J.ans[i] ?? null, n: q.n || "", p: q.p || "", fl: q.fl || null, emo: q.emo || "", say: q.say || "", pre: q.pre || "", penjelasan: q.penjelasan || null }));
   if (J.mode !== "latihan") {
     const his = LS.get(HIS_KEY(), []); his.unshift({ ...rec, review: undefined }); LS.set(HIS_KEY(), his.slice(0, 40));
     // Simpan kunci & pembahasan 30 ujian terakhir supaya bisa dibuka lagi dari Riwayat. Kalau memori HP penuh,
@@ -581,7 +585,7 @@ function renderHasil(params) {
       ${x.fl ? renderFlyer(x.fl) : x.p ? `<div class="jft-passage">${nl(x.p)}</div>` : ""}${x.say ? `<div class="jft-passage">🎧 ${nl(x.say)}</div>` : ""}${x.emo ? `<div class="jft-bigemo">${x.emo}</div>` : ""}
       ${x.pre ? `<div class="jft-pre">${esc(x.pre)}</div>` : ""}<div class="q">${rb(x.q)}</div>
       <div class="a">Jawabanmu: ${tampilJwb(x, x.u)}${ok ? "" : `<br>Benar: <b>${tampilKunci(x)}</b>`}</div>
-      ${x.n ? `<div class="n">💡 ${esc(x.n)}</div>` : ""}${x.ref ? `<div class="n">📚 Referensi: ${esc(x.ref)}</div>` : ""}</div>`;
+      ${x.n ? `<div class="n">💡 ${esc(x.n)}</div>` : ""}${penjelasanHtml(x)}${x.ref ? `<div class="n">📚 Referensi: ${esc(x.ref)}</div>` : ""}</div>`;
   }).join("");
   return `
   <div class="jft-wrap">
