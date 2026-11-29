@@ -1,0 +1,45 @@
+# Rumah & lingkungan
+G|出かける ときは、まどを しめて（　）ください。|おいて~lakukan dulu (sebagai persiapan)~しめておく = tutup lebih dulu demi keamanan.|みて~coba~しめてみて = coba tutup.|しまって~terlanjur~てしまってください tidak dipakai untuk permintaan begini.|いて~sedang~しめていてください berarti "teruslah menutup".
+G|げんかんに 大きい かがみが 置いて（　）。|あります~sudah dipasang~Benda + が + bentuk て + ある = hasil perbuatan orang.|います~sedang~かけています dipakai untuk orang yang sedang memasang, partikelnya を.|おきます~memasang dulu~～ておく butuh partikel を.|みます~mencoba~Tidak cocok dengan が.
+G|この アパートは 駅から 近い（　）、静かです。|し~lagi pula~し menderetkan kelebihan.|のに~padahal~Dua hal ini sama-sama kelebihan, bukan pertentangan.|まで~sampai~Tidak menyambung dua kalimat.|より~daripada~Untuk perbandingan.
+G|引っ越し（　）、家の かぎを 返します。|の とき~saat~Kata benda + の + とき.|ながら~sambil~ながら menempel pada kata kerja.|ても~walaupun~Kata benda memakai でも, bukan ても.|たら~kalau~Kata benda memakai だったら.
+G|ここに ごみを 捨てる（　）。「はい、気を つけます。」|な~jangan~Bentuk kamus + な = larangan, dijawab dengan "baik, saya perhatikan".|よ~lho~Berarti menyuruh membuang, jawabannya tidak cocok.|ね~ya~Hanya memastikan, bukan melarang.|の~apakah~Pertanyaan, jawabannya tidak cocok.
+G|となりの 部屋から ピアノの 音が（　）。|聞こえます~terdengar~Suara + が + 聞こえる.|聞きます~mendengarkan~聞く memakai を.|聞けます~bisa mendengarkan~Menyatakan kesempatan, bukan suara yang masuk begitu saja.|聞いて います~sedang mendengarkan~Butuh を.
+G|電気を つけた（　）寝て しまいました。|まま~dalam keadaan~～たまま = masih menyala saat tidur.|ばかり~baru saja~たばかり寝て tidak tersambung.|ところ~saat baru~Tidak menerangkan keadaan lampu.|ため~karena/demi~Menyalakan lampu bukan alasan tidur.
+E|となりに 引っ越して きました。あいさつで 何と 言いますか。|となりに 引っ越して きた アリです。よろしく お願いします。~Saya Ari, baru pindah ke sebelah. Salam kenal.~Perkenalan kepada tetangga baru.|長い 間 お世話に なりました。~Terima kasih atas bantuannya selama ini.~Ucapan saat akan pergi.|どうぞ お上がり ください。~Silakan masuk.~Ucapan tuan rumah kepada tamu.
+E|友だちの 家に 入る とき、何と 言いますか。|おじゃまします。~Permisi, saya bertamu.~Ucapan tamu saat masuk.|いらっしゃい。~Selamat datang.~Ucapan tuan rumah.|いってらっしゃい。~Hati-hati di jalan.~Untuk orang yang berangkat.
+E|夜、となりの 音楽が とても 大きいです。何と 言いますか。|すみません、もう 少し 音を 小さく して いただけませんか。~Maaf, bisakah suaranya dikecilkan?~Meminta dengan sopan.|すみません、もう 少し 音を 大きく して ください。~Tolong keraskan sedikit.~Kebalikan keinginan.|いい 音楽ですね。もっと 聞きたいです。~Musiknya bagus, saya ingin dengar lagi.~Tidak menyampaikan keberatan.
+E|ごみの 出し方が 分かりません。大家さんに 何と 聞きますか。|ごみは いつ、どこに 出せば いいですか。~Sampah dibuang kapan dan di mana?~Menanyakan cara membuang.|ごみは だれが 出しましたか。~Siapa yang membuang sampah?~Menanyakan pelaku.|ごみを 出して くれませんか。~Maukah membuangkan sampah saya?~Menyuruh pemilik rumah.
+E|宅配の 人が 荷物を 持って 来ました。受け取った あと、何と 言いますか。|ごくろうさまです。~Terima kasih atas kerjanya.~Ucapan kepada pengantar.|おまたせしました。~Maaf menunggu.~Diucapkan orang yang membuat menunggu, bukan setelah menerima.|ごめんください。~Permisi (di depan rumah).~Diucapkan orang yang datang.
+E|エアコンが こわれました。管理会社に 電話で 何と 言いますか。|エアコンが 動かないので、見に 来て いただけませんか。~AC mati, bisakah datang memeriksa?~Menjelaskan masalah dan meminta tolong.|エアコンを つけても いいですか。~Boleh menyalakan AC?~AC-nya rusak.|エアコンを 買いませんか。~Tidak mau beli AC?~Menawarkan pembelian.
+E|友だちの 家から 帰る とき、何と 言いますか。|そろそろ 失礼します。~Saya pamit dulu.~Ucapan saat akan pulang dari rumah orang.|ただいま 帰りました。~Saya sudah pulang.~Dipakai saat tiba di rumah sendiri.|ようこそ。~Selamat datang.~Ucapan menyambut.
+L|アパートで大家さんが話しています。|女：来週から、燃えないごみの日が水曜日から金曜日に変わります。燃えるごみは今までと同じ火曜日です。|来週から、燃えない ごみは いつ 出しますか。|金曜日~Jumat~水曜日から金曜日に変わります.|水曜日~Rabu~Jadwal lama.|火曜日~Selasa~Sampah terbakar.|月曜日~Senin~Tidak disebut.
+L|家で男の人と女の人が話しています。|男：掃除、手伝うよ。 / 女：ありがとう。部屋はもう終わったから、おふろをお願い。|男の人は どこを 掃除しますか。|おふろ~kamar mandi~おふろをお願い.|部屋~kamar~Sudah selesai.|台所~dapur~Tidak disebut.|トイレ~toilet~Tidak disebut.
+L|不動産屋で話しています。|女：こちらの部屋は駅から5分ですが、6万円です。あちらは歩いて15分で、4万5千円です。 / 男：毎日歩くのは大丈夫なので、安いほうにします。|男の人が 選んだ 部屋は どれですか。|駅から 15分の 部屋~kamar 15 menit dari stasiun~Dia memilih yang murah.|駅から 5分の 部屋~kamar 5 menit dari stasiun~Lebih mahal.|6万円の 部屋~kamar 60.000 yen~Lebih mahal.|駅の 中の 部屋~kamar di dalam stasiun~Tidak ada.
+L|女の人が男の人にたのんでいます。|女：旅行の間、花に水をやってもらえませんか。 / 男：いいですよ。毎日ですか。 / 女：いいえ、2日に1回で大丈夫です。|男の人は どのぐらい 水を やりますか。|2日に 1回~dua hari sekali~2日に1回で大丈夫.|毎日~tiap hari~Dijawab いいえ.|1週間に 1回~seminggu sekali~Tidak disebut.|1日に 2回~sehari dua kali~Angkanya terbalik.
+L|町の放送です。|女：こちらは市役所です。今夜から明日の朝にかけて強い風が吹きます。外にある物は家の中に入れてください。|何を するように 言って いますか。|外の 物を 中に 入れる~memasukkan barang di luar~家の中に入れてください.|まどを 開ける~membuka jendela~Tidak disebut.|早く 学校へ 行く~cepat ke sekolah~Tidak disebut.|避難所へ 行く~ke tempat pengungsian~Tidak diumumkan.
+L|夫婦が出かける前に話しています。|女：かぎ、持った？ / 男：うん、持った。あ、エアコンは？ / 女：さっき消したよ。でも、台所の電気がついてる。消してくれる？|男の人は これから 何を しますか。|台所の 電気を 消す~mematikan lampu dapur~消してくれる？|エアコンを 消す~mematikan AC~Sudah dimatikan.|かぎを さがす~mencari kunci~Sudah dibawa.|まどを しめる~menutup jendela~Tidak disebut.
+L|男の人が友だちに道を教えています。|男：うちは、公園の前の白いマンションです。入口は公園と反対のほうにあります。部屋は302です。|入口は どこに ありますか。|公園の 反対側~sisi yang berlawanan dengan taman~公園と反対のほう.|公園の 前の 側~sisi yang menghadap taman~Kebalikan.|公園の 中~di dalam taman~Gedungnya di depan taman.|2階~lantai 2~Tidak disebut.
+L|女の人と男の人が音について話しています。|女：このマンションは夜10時を過ぎたら、洗濯機を使わないことになっているんです。 / 男：じゃあ、朝洗うことにします。|男の人は いつ 洗濯しますか。|朝~pagi~朝洗うことにします.|夜 10時の あと~lewat jam 10 malam~Dilarang.|夜 10時~jam 10 malam~Dia memilih pagi.|昼~siang~Tidak disebut.
+L|電話で話しています。|男：お荷物のお届けですが、今日の夕方はいかがですか。 / 女：夕方は出かけるんです。明日の午前中にしてもらえますか。 / 男：かしこまりました。|荷物は いつ 来ますか。|あしたの 午前~besok pagi~明日の午前中, lalu disanggupi.|きょうの 夕方~sore ini~Dia akan pergi.|あしたの 夕方~besok sore~Tidak diminta.|きょうの 午前~pagi ini~Tidak diminta.
+L|地域のそうじの話です。|女：日曜日のそうじ、出られますか。 / 男：すみません、仕事なんです。 / 女：そうですか。次は来月ありますから、そのときはぜひ。|男の人は どうして 日曜日の そうじに 出られませんか。|仕事が あるから~karena bekerja~仕事なんです.|旅行する から~karena bepergian~Tidak disebut.|病気だから~karena sakit~Tidak disebut.|場所が 分からないから~tidak tahu tempatnya~Tidak disebut.
+L|家具の店で話しています。|女：このつくえ、部屋に入るでしょうか。 / 男：横が120センチです。 / 女：うちは100センチしか場所がないんです。 / 男：では、こちらの90センチはいかがですか。 / 女：それにします。|女の人は 何センチの つくえを 買いますか。|90センチ~90 cm~それにします merujuk 90 cm.|120センチ~120 cm~Terlalu lebar.|100センチ~100 cm~Itu lebar ruang yang ada.|110センチ~110 cm~Tidak disebut.
+L|管理人が住人に知らせています。|男：あしたの午前10時から12時まで、水が止まります。必要な人は、今夜のうちに水をためておいてください。|何を して おきますか。|水を ためる~menampung air~今夜のうちに水をためておいて.|電気を 消す~mematikan listrik~Yang dihentikan air.|午前中に 洗濯する~mencuci di pagi besok~Airnya mati.|出かける~pergi~Tidak diminta.
+F|notice|🔧|エレベーター 点検|さくらハイツ|日にち=3月 18日;時間=午後 1:00 〜 3:00;使えない 物=エレベーター;使える 物=階段|重い 荷物は 午前中に 運んで ください。
+Q|重い 荷物は いつ 運んだ ほうが いいですか。|18日の 午前中~pagi tanggal 18~午前中に運んでください.|18日の 午後 2時~tanggal 18 jam 14~Lift sedang tidak bisa dipakai.|18日の 午後 1時~tanggal 18 jam 13~Pemeriksaan mulai.
+Q|午後 2時に 3階へ 行く とき、どうしますか。|階段を 使う~memakai tangga~Tangga bisa dipakai.|エレベーターを 使う~memakai lift~Sedang diperiksa.|3時まで 行けない~tidak bisa naik sampai jam 3~Masih bisa lewat tangga.
+F|rules|♻️|資源ごみの 出し方|ひがし町|新聞・雑誌=ひもで しばる;ペットボトル=ふたと ラベルを とる;服=ぬれないように ふくろに 入れる;出す 日=第2・第4 土曜日|雨の 日は 服を 出さないで ください。
+Q|雨の 日に 出しては いけない ものは どれですか。|服~pakaian~雨の日は服を出さないで.|新聞~koran~Larangan hanya untuk pakaian.|ペットボトル~botol plastik~Tidak dilarang.
+Q|資源ごみは 月に 何回 出せますか。|2回~2 kali~第2・第4土曜日.|1回~1 kali~Ada dua tanggal.|4回~4 kali~Hanya Sabtu ke-2 dan ke-4.
+F|memo|📝|ルームメイトの メモ|ミンより|夕食=冷蔵庫に カレーが あります;食べる 前=レンジで 温めて ください;お願い=食べたら なべを 洗って ください;帰り=夜 11時ごろ|先に 寝ていて ください。
+Q|カレーは どこに ありますか。|冷蔵庫の 中~di dalam kulkas~冷蔵庫にカレー.|レンジの 中~di dalam microwave~Microwave untuk memanaskan.|テーブルの 上~di atas meja~Tidak tertulis.
+Q|食べた あと、何を しますか。|なべを 洗う~mencuci panci~食べたらなべを洗って.|ミンさんを 待つ~menunggu Min~先に寝ていてください.|カレーを 温める~memanaskan kari~Itu sebelum makan.
+F|ad|🛋️|ゆずります|地域の 掲示板|品物=2人用の テーブルと いす;値段=無料;条件=自分で 取りに 来る 人;期限=今月の 25日まで|ほしい 人は メールを ください。
+Q|テーブルを もらいたい 人は、何を しなければ なりませんか。|自分で 取りに 行く~mengambil sendiri~自分で取りに来る人.|お金を 払う~membayar~Gratis.|送るお金を 用意する~menyiapkan ongkos kirim~Tidak dikirim.
+Q|ほしい とき、どう しますか。|メールする~mengirim surel~メールをください.|電話する~menelepon~Tidak tertulis.|25日の あとに 行く~datang setelah tanggal 25~Batasnya sampai 25.
+F|event|🌷|花を 植える 日|みどり町 自治会|日にち=4月 6日（日）;時間=9:00 〜 11:00;場所=川の そばの 道;持ち物=手ぶくろ・タオル|花と 道具は 自治会が 用意します。終わったら お茶が あります。
+Q|参加する 人が 持って 行く ものは 何ですか。|手ぶくろと タオル~sarung tangan dan handuk~持ち物 yang tertulis.|花と 道具~bunga dan alat~Disediakan panitia.|お茶~teh~Disediakan sesudah acara.
+Q|花は どこに 植えますか。|川の 近くの 道~jalan di tepi sungai~場所=川のそばの道.|公園~taman~Tidak tertulis.|学校~sekolah~Tidak tertulis.
+F|mail|✉️|件名：家賃の 払い方|大家の 山本より|これまで=毎月 現金;来月から=銀行に 振り込み;期限=毎月 27日まで;手数料=自分で 払って ください|口座の 番号は 紙に 書いて 郵便受けに 入れました。
+Q|来月から 家賃は どう 払いますか。|銀行に 振り込む~transfer bank~来月から銀行に振り込み.|現金で わたす~bayar tunai langsung~Itu cara lama.|郵便受けに 入れる~memasukkan ke kotak surat~Di sana kertas nomor rekening.
+Q|口座の 番号は どこで 分かりますか。|郵便受けの 紙~kertas di kotak surat~紙に書いて郵便受けに入れました.|メールの 件名~judul surel~Nomor tidak ditulis di sana.|銀行の 人~petugas bank~Tidak tertulis.

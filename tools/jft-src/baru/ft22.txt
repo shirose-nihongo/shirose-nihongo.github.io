@@ -1,0 +1,45 @@
+# Kesehatan & rumah sakit
+G|きのうから のどが 痛くて、声が 出（　）なりました。|なく~jadi tidak~出なくなる = jadi tidak keluar.|ない~tidak~出ないなりました salah sambung.|ず~tanpa~出ずなりました tidak dipakai begini.|ません~tidak (sopan)~ません tidak bisa disambung なる.
+G|熱が ある ときは、おふろに 入ら（　）ほうが いいです。|ない~tidak~～ないほうがいい = sebaiknya tidak.|た~lampau~入らた bukan bentuk yang ada.|ず~tanpa~入らずほうが tidak dipakai.|なくて~tidak dan~なくてほうが salah sambung.
+G|この 薬は 食事の あとで 飲まなければ（　）。|なりません~harus~なければなりません = harus.|いいです~boleh~なければいいです berarti hal lain.|いけます~bisa pergi~Pasangan yang benar いけません, bukan いけます.|ありません~tidak ada~Bukan pasangan なければ.
+G|かぜを ひいた（　）、早く 寝ます。|ので~karena~Alasan untuk tidur cepat.|のに~padahal~Tidur cepat tidak bertentangan dengan pilek.|まで~sampai~Tidak menyatakan alasan.|ながら~sambil~ながら menempel pada bentuk ます.
+G|毎日 歩く（　）して います。|ように~berusaha agar~～ようにしている = membiasakan.|ために~demi~ためにしている tidak berarti kebiasaan.|そうに~kelihatannya~歩くそうに salah bentuk.|みたいに~seperti~みたいにしている berarti pura-pura mirip.
+G|たくさん 寝たら、気分が よく（　）。|なりました~menjadi~いA: よく + なる.|しました~membuat~よくしました berarti memperbaiki sesuatu dengan sengaja.|ありました~ada~気分がよくありました salah.|いました~berada~よくいました tidak cocok.
+G|おなかが 痛いんです。トイレに 行って（　）いいですか。|きても~pergi lalu kembali, boleh~行ってきてもいいですか = izin pergi sebentar.|きては~bentuk larangan~てはいいですか bukan bentuk izin.|くると~kalau datang~くるといいですか artinya lain.|きたら~setelah datang~きたらいいですか menanyakan saran, kalimatnya jadi janggal.
+E|病院の 受付で、はじめて 来た ことを 伝えます。何と 言いますか。|はじめてなんですが、お願いします。~Saya baru pertama kali, mohon dibantu.~Memberi tahu pasien baru.|ひさしぶりですね。~Lama tidak bertemu.~Dipakai untuk orang yang sudah kenal.|また 来ましたよ。~Saya datang lagi.~Berarti sudah pernah datang.
+E|具合が 悪そうな 友だちに 何と 言いますか。|大丈夫ですか。顔色が 悪いですよ。~Tidak apa-apa? Wajahmu pucat.~Menunjukkan perhatian.|元気そうで よかったです。~Syukurlah kelihatan sehat.~Kebalikan keadaannya.|いっしょに 走りませんか。~Mau lari bersama?~Tidak pantas untuk orang sakit.
+E|病気で 休む 友だちから 電話が ありました。最後に 何と 言いますか。|お大事に。~Semoga lekas sembuh.~Ucapan untuk orang sakit.|おめでとう。~Selamat.~Untuk kabar gembira.|ごちそうさま。~Terima kasih atas makanannya.~Setelah makan.
+E|薬の 飲み方が 分かりません。薬局の 人に 何と 聞きますか。|この 薬は いつ 飲めば いいですか。~Obat ini sebaiknya diminum kapan?~Menanyakan cara minum.|この 薬は どこで 作りましたか。~Obat ini dibuat di mana?~Tidak menanyakan cara minum.|この 薬を いつ 飲みましたか。~Kapan Anda minum obat ini?~Menanyakan pengalaman lawan bicara.
+E|医者に「どう しましたか」と 聞かれました。何と 答えますか。|けさから 頭が 痛いんです。~Sejak pagi kepala saya sakit.~Menjelaskan keluhan.|電車で 来ました。~Saya datang naik kereta.~Yang ditanya keluhan, bukan cara datang.|はい、そうしましょう。~Ya, mari begitu.~Tidak menjawab pertanyaan.
+E|診察の 予約を 変えたいです。電話で 何と 言いますか。|予約の 日を 変えて いただきたいんですが。~Saya ingin mengubah hari janji.~Meminta perubahan dengan sopan.|予約の 日を 教えて あげます。~Saya beri tahu hari janjinya.~Nada memberi, bukan meminta.|予約は しなくても いいですよ。~Tidak usah pakai janji.~Bukan ucapan pasien.
+E|熱が あるので、仕事を 休みたいです。上司に 何と 言いますか。|熱が あるので、休ませて いただけませんか。~Saya demam, boleh saya libur?~Minta izin dengan sopan.|熱が あるので、休んで いただけませんか。~Saya demam, maukah Anda libur?~Ini meminta atasan yang libur.|熱が あるそうなので、お大事に。~Katanya demam, lekas sembuh.~Ini ucapan untuk orang lain.
+L|病院で看護師が男の人に話しています。|女：次はリーさんの番です。その前に、そこで熱を測ってください。測ったら、2番の部屋に入ってください。 / 男：はい、分かりました。|男の人は まず 何を しますか。|熱を 測る~mengukur suhu~そこで熱を測ってください.|2番の 部屋に 入る~masuk ruang 2~Itu sesudah mengukur.|薬を もらう~mengambil obat~Tidak disebut.|お金を 払う~membayar~Tidak disebut.
+L|薬局で女の人が薬の説明をしています。|女：この白い薬は1日3回、ご飯のあとに飲んでください。赤い薬は熱が高いときだけです。 / 男：はい。|赤い 薬は いつ 飲みますか。|熱が 高い とき~saat demam tinggi~熱が高いときだけ.|毎日 3回~tiga kali sehari~Itu obat putih.|ご飯の 前~sebelum makan~Tidak disebut.|寝る 前~sebelum tidur~Tidak disebut.
+L|会社で男の人と女の人が話しています。|男：あれ、足、どうしたんですか。 / 女：きのう、駅の階段で転んでしまったんです。 / 男：それは大変でしたね。|女の人は どこで けがを しましたか。|駅の 階段~tangga stasiun~駅の階段で転んで.|会社の 階段~tangga kantor~Tempatnya stasiun.|家の おふろ~kamar mandi rumah~Tidak disebut.|道~jalan~Tidak disebut.
+L|歯医者に電話しています。|男：すみません、あしたの午前は空いていますか。 / 女：午前はいっぱいですが、午後3時なら大丈夫です。 / 男：じゃあ、3時でお願いします。|男の人は いつ 歯医者へ 行きますか。|あしたの 午後 3時~besok jam 15~午後3時なら大丈夫, lalu disetujui.|あしたの 午前~besok pagi~Sudah penuh.|きょうの 3時~hari ini jam 15~Yang dibahas besok.|あさっての 3時~lusa jam 15~Tidak disebut.
+L|男の人と女の人が健康について話しています。|女：いつも元気ですね。何かしているんですか。 / 男：運動はあまりしていませんが、毎晩11時までに寝るようにしています。|男の人は 健康の ために 何を して いますか。|早く 寝る~tidur lebih awal~11時までに寝るようにしています.|運動する~olahraga~Dia jarang olahraga.|野菜を 食べる~makan sayur~Tidak disebut.|お酒を やめる~berhenti minum alkohol~Tidak disebut.
+L|病院の放送です。|女：お知らせします。会計でお待ちの方は、番号が画面に出ましたら、3番の窓口へお越しください。|番号が 出たら どう しますか。|3番の 窓口へ 行く~ke loket 3~3番の窓口へお越しください.|画面を さわる~menyentuh layar~Tidak diminta.|薬局へ 行く~ke apotek~Tidak diumumkan.|いすで 待つ~menunggu di kursi~Sudah dipanggil, jadi ke loket.
+L|友だち同士が話しています。|男：かぜ、よくなりましたか。 / 女：熱は下がりましたが、せきがまだ出るんです。|女の人は 今、どんな 具合ですか。|せきが 出る~masih batuk~せきがまだ出る.|熱が ある~demam~Demamnya sudah turun.|頭が 痛い~sakit kepala~Tidak disebut.|すっかり 元気~sudah sehat total~Masih batuk.
+L|学校で先生が学生に話しています。|女：あしたは健康診断です。朝ご飯は食べないで来てください。水は飲んでもいいですよ。|あしたの 朝、して いい ことは 何ですか。|水を 飲む~minum air~水は飲んでもいい.|ご飯を 食べる~sarapan~食べないで来てください.|パンを 食べる~makan roti~Termasuk sarapan, tidak boleh.|学校を 休む~tidak masuk~Tidak disebut.
+L|男の人と女の人が病院の場所について話しています。|男：この辺に目の病院はありますか。 / 女：駅の向こうにありますよ。本屋の上の2階です。|目の 病院は どこに ありますか。|本屋の 上の 階~lantai atas toko buku~本屋の上の2階.|本屋の 地下~bawah tanah toko buku~Posisinya di atas.|駅の 中~dalam stasiun~Letaknya di seberang stasiun.|スーパーの 2階~lantai 2 supermarket~Patokannya toko buku.
+L|病院の受付で話しています。|女：保険証をお願いします。 / 男：あ、すみません。家に忘れました。 / 女：では、今日は全部払ってください。今月中に持って来れば、お金を返します。|男の人は いつまでに 保険証を 持って 来れば いいですか。|今月の 終わりまで~sampai akhir bulan ini~今月中に持って来れば.|あした まで~sampai besok~Tidak disebut.|来週まで~sampai minggu depan~Tidak disebut.|来月まで~sampai bulan depan~Batasnya bulan ini.
+L|職場で男の人が女の人に話しています。|男：顔が赤いですよ。 / 女：ちょっと暑くて、頭も重いんです。 / 男：少し休んだほうがいいですよ。水も飲んでください。|男の人は 何を すすめて いますか。|休んで 水を 飲む~istirahat dan minum air~休んだほうがいい、水も飲んで.|早く 帰る~pulang cepat~Tidak dikatakan.|薬を 飲む~minum obat~Tidak dikatakan.|病院へ 行く~ke rumah sakit~Tidak dikatakan.
+L|女の人がジムの人に聞いています。|女：料金はいくらですか。 / 男：1か月7,000円です。今月は、はじめの月が半分になります。|はじめの 月は いくらですか。|3,500円~3.500 yen~Setengah dari 7.000.|7,000円~7.000 yen~Harga normal.|1,500円~1.500 yen~Tidak sesuai hitungan.|14,000円~14.000 yen~Itu dua kali lipat.
+F|notice|🏥|休診の お知らせ|みどり内科|休み=8月 13日 〜 16日;次の 診察=8月 17日 9:00から;急な 病気=市の 病院へ;市の 病院=☎ 0120-00-1111|薬が 足りない 人は 12日までに 来て ください。
+Q|いつから また 診てもらえますか。|8月 17日~17 Agustus~次の診察=8月17日.|8月 16日~16 Agustus~Masih libur.|8月 12日~12 Agustus~Itu batas ambil obat.
+Q|薬が 足りない 人は どう しますか。|12日までに 来る~datang paling lambat tanggal 12~12日までに来てください.|市の 病院に 電話する~menelepon rumah sakit kota~Itu untuk sakit mendadak.|17日まで 待つ~menunggu sampai 17~Obatnya keburu habis.
+F|rules|💊|薬の 袋|グエン 様|飲み方=1日 2回（朝・夜）;いつ=食事の あと;量=1回 1じょう;日数=5日分|ねむく なる ことが あります。車の 運転は しないで ください。
+Q|この 薬は 全部で 何じょう ありますか。|10じょう~10 tablet~2 kali × 1 tablet × 5 hari.|5じょう~5 tablet~Itu jumlah harinya.|2じょう~2 tablet~Itu untuk satu hari.
+Q|この 薬を 飲んだら、しないほうが いい ことは 何ですか。|車の 運転~menyetir~車の運転はしないでください.|食事~makan~Diminum sesudah makan.|ねる こと~tidur~Yang dilarang menyetir.
+F|event|🩺|健康診断の ご案内|会社の みなさんへ|日にち=10月 7日;場所=3階 会議室;時間=名前 A〜M は 9時、N〜Z は 11時;持ち物=問診票|前の 日の 夜 9時から 何も 食べないで ください。
+Q|サリ（Sari）さんは 何時に 行きますか。|11時~jam 11~Huruf S masuk N〜Z.|9時~jam 9~Itu untuk A〜M.|夜 9時~jam 9 malam~Itu batas makan.
+Q|何を 持って 行きますか。|問診票~formulir riwayat kesehatan~持ち物=問診票.|お弁当~bekal~Tidak tertulis.|薬~obat~Tidak tertulis.
+F|mail|✉️|件名：きょうの 仕事|ラフマンより|理由=けさから おなかが 痛いです;病院=午前中に 行きます;仕事=午後から 行けると 思います;お願い=10時の 荷物の 受け取りを お願いします|病院の あとで、もう 一度 連絡します。
+Q|ラフマンさんは 今日、仕事を どう しますか。|午後から 行くつもり~berencana masuk mulai siang~午後から行けると思います.|一日 休む~libur seharian~Dia berencana datang siang.|午前だけ 行く~hanya pagi~Pagi ke rumah sakit.
+Q|メールを 読んだ 人に 何を たのんで いますか。|荷物の 受け取り~menerima kiriman~10時の荷物の受け取りをお願いします.|病院の 予約~membuat janji rumah sakit~Tidak diminta.|電話の 返事~membalas telepon~Pengirim yang akan menghubungi lagi.
+F|schedule|🦷|さくら歯科|診察の 時間|月・火・木・金=9:30 〜 18:30;水=9:30 〜 13:00;土=9:30 〜 16:00;日・祝=休み|予約の ない 人は 長く 待つ ことが あります。
+Q|水曜日の 午後は どうですか。|診察が ない~tidak ada praktik~水=sampai 13.00.|18:30まで ある~ada sampai 18.30~Itu Senin, Selasa, Kamis, Jumat.|16:00まで ある~ada sampai 16.00~Itu Sabtu.
+Q|予約を しないで 行くと、どう なる ことが ありますか。|長く 待つ~menunggu lama~長く待つことがあります.|診て もらえない~tidak diperiksa~Tidak tertulis ditolak.|お金が 高く なる~biaya lebih mahal~Tidak tertulis.
+F|ad|🏃|朝の ウォーキングの 会|市の 健康センター|いつ=毎週 土曜日 7:00;集まる 所=中央公園の 時計の 下;お金=無料;持ち物=飲み物・タオル|雨の 日は 休みです。申し込みは いりません。
+Q|参加したい 人は どう すれば いいですか。|土曜日の 7時に 公園へ 行く~datang ke taman Sabtu jam 7~Tidak perlu daftar.|前の 日までに 申し込む~mendaftar sehari sebelumnya~申し込みはいりません.|健康センターで お金を 払う~membayar di pusat kesehatan~Gratis.
+Q|雨の 日は どう なりますか。|ない~ditiadakan~雨の日は休み.|センターの 中で する~pindah ke dalam gedung~Tidak tertulis.|時間が おそく なる~waktunya diundur~Tidak tertulis.

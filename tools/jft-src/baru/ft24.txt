@@ -1,0 +1,45 @@
+# Informasi umum & pengumuman
+G|ニュースに よると、あしたは 雪が 降る（　）。|そうです~katanya~Bentuk biasa + そうです = kabar yang didengar, cocok dengan によると.|ようにします~berusaha~Salju tidak bisa diusahakan.|つもりです~berniat~Cuaca tidak punya niat.|ことが できます~bisa~Tidak menyatakan kabar.
+G|この 図書館は だれ（　）使えます。|でも~siapa pun~だれでも = siapa saja.|も~siapa pun (negatif)~だれも diikuti bentuk negatif.|か~seseorang~だれか berarti "ada yang", maknanya lain.|を~objek~だれを tidak cocok dengan 使える.
+G|雨が 降っ（　）、まつりは あります。|ても~walaupun~～ても = tetap diadakan walaupun hujan.|たら~kalau~"Kalau hujan, festival ada" tidak masuk akal.|てから~sesudah~Tidak menyatakan pertentangan.|たり~antara lain~たり harus berpasangan.
+G|この 駅は 来年 新しく（　）そうです。|なる~menjadi~新しくなる + そうです.|なろう~mari menjadi~なろうそうです salah bentuk.|なって~menjadi dan~なってそう salah bentuk.|なれ~jadilah~Bentuk perintah.
+G|受付は 午後 5時（　）です。|まで~sampai~Batas akhir layanan.|までに~paling lambat~までに diikuti perbuatan, bukan です.|ので~karena~Tidak menempel begini.|だけで~hanya dengan~Tidak menyatakan batas waktu.
+G|大きい 荷物は ここに 置かない（　）ください。|で~jangan~ないでください.|て~bentuk sambung~ないてください salah.|と~kalau~ないとください salah.|に~tanpa~ないにください salah.
+G|詳しい ことは ホームページを ご覧（　）。|ください~silakan~ご覧ください = silakan lihat.|します~saya melakukan~ご覧します bukan bentuk hormat yang benar.|です~adalah~ご覧です berarti "sedang melihat" secara hormat, bukan menyuruh.|いたします~saya (merendah)~ご覧 dipakai untuk perbuatan orang lain.
+E|駅で 乗る 電車が 分かりません。駅員に 何と 聞きますか。|すみません、市役所へ 行くのは どの 電車ですか。~Maaf, kereta mana yang ke balai kota?~Menanyakan kereta yang benar.|すみません、市役所は 何時に 閉まりますか。~Balai kota tutup jam berapa?~Bukan menanyakan kereta.|すみません、市役所へ 行きました。~Maaf, saya sudah ke balai kota.~Bukan pertanyaan.
+E|放送が よく 聞こえませんでした。となりの 人に 何と 聞きますか。|今の 放送、何と 言って いましたか。~Tadi pengumumannya bilang apa?~Menanyakan isi pengumuman.|今の 放送、聞かないで ください。~Jangan dengarkan pengumuman tadi.~Melarang, bukan bertanya.|今の 放送は わたしが しました。~Pengumuman tadi saya yang buat.~Tidak relevan.
+E|市役所で 書類の 書き方が 分かりません。何と 言いますか。|すみません、ここは どう 書けば いいですか。~Maaf, bagian ini ditulis bagaimana?~Meminta petunjuk.|すみません、ここに 書いては いけませんね。~Di sini tidak boleh ditulis, ya.~Memastikan larangan.|すみません、これを 書いて あげます。~Saya tuliskan untuk Anda.~Terbalik.
+E|道で 財布を 拾いました。交番で 何と 言いますか。|道で 財布を 拾ったんですが。~Saya menemukan dompet di jalan.~Melaporkan barang temuan.|道で 財布を 落としたんですが。~Dompet saya jatuh di jalan.~Itu melaporkan kehilangan.|道で 財布を 買ったんですが。~Saya membeli dompet di jalan.~Tidak sesuai keadaan.
+E|バスで 次に 降りたいです。どう しますか。ボタンが ありません。運転手に 何と 言いますか。|すみません、次で 降ります。~Maaf, saya turun di halte berikutnya.~Memberi tahu akan turun.|すみません、次で 乗ります。~Saya naik di halte berikutnya.~Dia sudah di dalam bus.|すみません、次は どこから 来ましたか。~Berikutnya datang dari mana?~Tidak bermakna di situasi ini.
+E|郵便局で 荷物を 早く 送りたいです。何と 言いますか。|いちばん 早い 方法で お願いします。~Tolong pakai cara yang paling cepat.~Sesuai keinginan.|いちばん 安い 方法で お願いします。~Pakai cara paling murah.~Yang diinginkan cepat.|いつ 荷物が 来ましたか。~Kapan barangnya datang?~Bukan mengirim.
+E|イベントの 場所が 分かりません。案内の 人に 何と 聞きますか。|料理の 教室は どこで やって いますか。~Kelas memasak diadakan di mana?~Menanyakan tempat acara.|料理の 教室は 楽しかったです。~Kelas memasaknya menyenangkan.~Kesan, bukan pertanyaan.|料理の 教室を やめて ください。~Tolong hentikan kelas memasak.~Meminta berhenti.
+L|駅の放送です。|男：お客様にお知らせします。大雨のため、青山行きの電車は、次の中町駅で止まります。青山へ行く方は、バスをご利用ください。|青山へ 行く 人は どうしますか。|バスに 乗る~naik bus~バスをご利用ください.|次の 電車を 待つ~menunggu kereta berikutnya~Tidak disarankan.|中町駅で 待つ~menunggu di stasiun Nakamachi~Disuruh pakai bus.|タクシーに 乗る~naik taksi~Tidak disebut.
+L|デパートの放送です。|女：黒いかばんをお忘れのお客様、1階の受付までお越しください。|かばんを 忘れた 人は どこへ 行きますか。|1階の 受付~resepsionis lantai 1~1階の受付まで.|駐車場~tempat parkir~Tidak disebut.|4階の かばん売り場~bagian tas lantai 4~Tidak disebut.|2階の 受付~resepsionis lantai 2~Lantainya 1.
+L|市役所で話しています。|男：すみません、住所が変わったんですが。 / 女：では、3番の窓口でこの紙を出してください。出す前に、ここに名前を書いてください。|男の人は まず 何を しますか。|紙に 名前を 書く~menulis nama~出す前に名前を書いて.|3番に 紙を 出す~menyerahkan ke loket 3~Itu sesudah menulis nama.|お金を 払う~membayar~Tidak disebut.|写真を 撮る~berfoto~Tidak disebut.
+L|天気予報です。|女：今日は一日いい天気ですが、夜から雲が多くなります。あしたは朝から雨になるでしょう。|あしたの 朝の 天気は どうですか。|雨~hujan~あしたは朝から雨.|晴れ~cerah~Itu hari ini.|くもり~berawan~Itu nanti malam.|雪~salju~Tidak disebut.
+L|図書館の人が説明しています。|男：本は一人10冊まで、2週間借りられます。CDは3枚まで、1週間です。|CDは どのぐらい 借りられますか。|1週間~satu minggu~CDは1週間.|2週間~dua minggu~Itu untuk buku.|3週間~tiga minggu~Angka 3 itu jumlah keping.|10日間~sepuluh hari~Angka 10 itu jumlah buku.
+L|友だち同士が祭りの話をしています。|女：土曜日の花火、何時からだっけ。 / 男：7時半から。でも込むから、6時半に駅で会おう。|二人は 何時に 会いますか。|6時半~18.30~6時半に駅で会おう.|7時半~19.30~Itu jam kembang api.|7時~19.00~Tidak disebut.|6時~18.00~Tidak disebut.
+L|郵便局で話しています。|女：この荷物、いつ着きますか。 / 男：普通なら木曜日です。速達なら水曜日に着きます。 / 女：水曜日に必要なので、速達でお願いします。|女の人は どうして 速達に しましたか。|水曜日に 必要だから~karena dibutuhkan hari Rabu~水曜日に必要なので.|安いから~karena murah~Harga tidak dibahas.|荷物が 大きいから~karena besar~Tidak disebut.|木曜日に 必要だから~dibutuhkan Kamis~Harinya Rabu.
+L|映画館の放送です。|男：まもなく上映を始めます。携帯電話の電源はお切りください。写真やビデオをとることはできません。|客は 何を しなければ なりませんか。|電話の 電源を 切る~mematikan ponsel~電源はお切りください.|写真を とる~memotret~Tidak boleh.|飲み物を 買う~membeli minuman~Tidak disebut.|席を 立つ~berdiri~Tidak disebut.
+L|警察の人が自転車の乗り方を話しています。|女：夜はライトをつけてください。それから、自転車に乗りながら電話を使ってはいけません。|してはいけない ことは 何ですか。|乗りながら 電話する~menelepon sambil bersepeda~使ってはいけません.|夜に 乗る~bersepeda malam hari~Boleh asal lampu menyala.|ライトを つける~menyalakan lampu~Justru diwajibkan.|自転車を 止める~memarkir sepeda~Tidak dibahas.
+L|バス停で話しています。|男：次の病院行きのバスは何分ですか。 / 女：10時15分です。今、10時5分ですから、あと少しですね。|あと 何分で バスが 来ますか。|10分~10 menit~Dari 10.05 ke 10.15.|15分~15 menit~15 itu menit jadwal.|5分~5 menit~5 itu menit sekarang.|20分~20 menit~Salah hitung.
+L|日本語教室の案内です。|女：来月からクラスの時間が変わります。火曜日は午後7時からですが、土曜日は午前10時からになります。|来月、土曜日の クラスは 何時からですか。|午前 10時~jam 10 pagi~土曜日は午前10時から.|午後 7時~jam 19~Itu hari Selasa.|午前 7時~jam 7 pagi~Tidak disebut.|午後 10時~jam 22~Waktunya pagi.
+L|男の人がごみの電話をしています。|男：古いたんすを捨てたいんですが。 / 女：大きいごみは予約が必要です。それから、コンビニでシールを買って、はってください。|男の人は シールを どこで 買いますか。|コンビニ~minimarket~コンビニでシールを買って.|市役所~balai kota~Tidak disebut.|郵便局~kantor pos~Tidak disebut.|銀行~bank~Tidak disebut.
+F|notice|📮|郵便局の お知らせ|年末年始|12月31日=午前中だけ;1月1日〜3日=休み;1月4日=いつも通り;ATM=12月31日 17:00まで|荷物は 早めに 出して ください。
+Q|1月 2日に 郵便局の 窓口は 使えますか。|使えない~tidak bisa~1日〜3日は休み.|午前中だけ 使える~hanya pagi~Itu 31 Desember.|いつも通り 使える~seperti biasa~Itu mulai tanggal 4.
+Q|12月 31日の 午後 3時に できる ことは 何ですか。|ATMを 使う こと~memakai ATM~ATM sampai 17.00.|窓口で 荷物を 出す こと~mengirim di loket~Loket hanya pagi.|何も できない~tidak bisa apa-apa~ATM masih bisa.
+F|schedule|🚌|市民バス 時刻表|病院行き|平日=8:10 / 9:10 / 10:10 / 11:10;土曜=9:10 / 11:10;日・祝=運休;料金=大人 200円・子ども 100円|雪の 日は おくれる ことが あります。
+Q|土曜日、10時に 病院に 着きたいです。どの バスに 乗りますか。|9:10~09.10~Satu-satunya bus Sabtu sebelum jam 10.|10:10~10.10~Hari Sabtu tidak ada, dan sudah lewat jam 10.|11:10~11.10~Sesudah jam 10.
+Q|大人 2人と 子ども 1人で いくらですか。|500円~500 yen~200×2＋100.|400円~400 yen~Anak belum dihitung.|600円~600 yen~Anak dihitung harga dewasa.
+F|rules|📚|図書館の ルール|市立図書館|できる こと=勉強・読書;できない こと=食事・通話;飲み物=ふたの ある 物は OK;返す 所=カウンター か 外の ポスト|閉まっている ときは 外の ポストへ 返して ください。
+Q|図書館の 中で して いい ことは どれですか。|ふたの ある 飲み物を 飲む~minum minuman bertutup~ふたのある物はOK.|電話で 話す~menelepon~通話はできない.|パンを 食べる~makan roti~食事はできない.
+Q|図書館が 休みの 日に 本を 返したいです。どう しますか。|外の ポストに 入れる~masukkan ke kotak di luar~閉まっているときは外のポスト.|カウンターに 出す~serahkan di meja layanan~Sedang tutup.|返せない~tidak bisa~Ada kotak pengembalian.
+F|event|🎆|夏まつり|あおば町|日にち=8月 20日（土）;時間=16:00 〜 21:00;花火=19:30から;場所=あおば公園|雨の ときは 次の 日に します。車で 来ないで ください。
+Q|8月 20日が 雨なら、まつりは いつですか。|8月 21日~21 Agustus~次の日にします.|8月 20日の 夜~malam tanggal 20~Diundur ke hari berikutnya.|中止~batal~Hanya diundur.
+Q|まつりに 行く とき、してはいけない ことは 何ですか。|車で 行く こと~datang naik mobil~車で来ないでください.|花火を 見る こと~melihat kembang api~Itu acaranya.|公園に 入る こと~masuk taman~Tempat acara.
+F|mail|✉️|件名：クラスの 予約が できました|市民センターより|クラス=はじめての 料理;日時=11月 12日 13:00;持ち物=エプロン・タオル;お金=800円（当日 払う）|休む ときは 2日前までに 電話して ください。
+Q|お金は いつ 払いますか。|クラスの 日~pada hari kelas~当日払う.|予約した 日~saat memesan~Tidak tertulis.|2日前~dua hari sebelumnya~Itu batas telepon.
+Q|11月 12日に 行けません。いつまでに 電話しますか。|11月 10日~10 November~2日前まで.|11月 11日~11 November~Itu hanya 1 hari sebelumnya.|11月 12日~12 November~Terlambat.
+F|ad|🏊|市民プール 短期教室|夏休み|対象=小学生;期間=7月 25日 〜 29日;定員=20人;申し込み=7月 10日から 受付で|定員に なったら 終わりです。
+Q|この 教室に 入れるのは どんな 人ですか。|小学生~anak SD~対象=小学生.|大人~orang dewasa~Bukan sasaran.|だれでも~siapa saja~Hanya anak SD.
+Q|申し込みは どう なって いますか。|10日から 始まり、20人で 終わる~mulai tanggal 10, ditutup bila 20 orang~定員になったら終わり.|25日から 始まる~mulai tanggal 25~Itu awal kelas.|何人でも 申し込める~tanpa batas~定員20人.

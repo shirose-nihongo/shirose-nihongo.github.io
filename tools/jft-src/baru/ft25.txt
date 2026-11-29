@@ -1,0 +1,45 @@
+# Belanja & makan
+G|この かばんは 高（　）、買えません。|すぎて~terlalu~高すぎて = terlalu mahal sehingga tidak bisa.|そうで~kelihatannya~高そうで hanya dugaan, bukan alasan pasti.|くて すぎ~(susunan salah)~Susunan ini tidak ada.|いすぎて~(sambungan salah)~い harus dibuang sebelum すぎる.
+G|この パンは やわらかくて、食べ（　）です。|やすい~mudah~ます + やすい = mudah dimakan.|にくい~sulit~Roti yang empuk tidak sulit dimakan.|たがる~(orang lain) ingin~Tidak menerangkan sifat roti.|はじめる~mulai~食べはじめるです salah.
+G|コーヒー（　）お茶（　）、どちらが いいですか。|と・と~A dan B, pilih mana~AとBとどちらが untuk membandingkan dua.|や・や~dan antara lain~や dipakai untuk menyebut contoh.|も・も~juga~も～も tidak dipakai dalam pertanyaan pilihan.|で・で~dengan~Tidak menyatakan pilihan.
+G|この 店は 魚料理（　）有名です。|で~karena/dalam hal~～で有名 = terkenal karena.|を~objek~有名 tidak punya objek.|へ~ke~Arah tidak cocok.|まで~sampai~Tidak menyatakan alasan terkenal.
+G|今、さいふに 100円（　）ありません。|しか~hanya~しか + negatif = hanya punya 100 yen.|だけ~saja~だけ tidak berpasangan dengan ありません untuk arti "hanya punya".|ほど~kira-kira~ほどありません biasanya untuk perbandingan, bukan jumlah uang yang dimiliki.|ずつ~masing-masing~Untuk pembagian merata.
+G|ケーキを 作った（　）、ぜひ 食べて ください。|ので~karena~Alasan untuk menawarkan.|のに~padahal~Menawarkan tidak bertentangan.|まま~dalam keadaan~まま tidak memberi alasan.|ほど~sampai-sampai~Tidak cocok.
+G|晩ご飯は 何（　）いいですよ。あなたが 決めて ください。|でも~apa saja~何でもいい = apa saja boleh.|も~apa pun (negatif)~何も meminta bentuk negatif.|か~sesuatu~何かいい artinya "ada sesuatu yang bagus".|を~objek~何をいい tidak gramatikal.
+E|レストランに 入りました。店の 人に「何名様ですか」と 聞かれました。何と 答えますか。|二人です。~Dua orang.~Menjawab jumlah tamu.|二つです。~Dua buah.~Hitungan benda, bukan orang.|二時です。~Jam dua.~Yang ditanya jumlah orang.
+E|店で いちばん 人気の 料理を 知りたいです。何と 聞きますか。|おすすめは 何ですか。~Apa yang direkomendasikan?~Menanyakan menu andalan.|おいしかったですか。~Tadi enak?~Menanyakan sesudah makan.|何を 作りましたか。~Anda membuat apa?~Tidak menanyakan rekomendasi.
+E|注文した 料理が まだ 来ません。何と 言いますか。|すみません、注文した ものが まだ 来て いないんですが。~Maaf, pesanan saya belum datang.~Memberi tahu dengan sopan.|すみません、もう お腹が いっぱいです。~Maaf, saya sudah kenyang.~Tidak menyampaikan masalah.|すみません、料理を 下げて ください。~Tolong angkat makanannya.~Makanan belum ada.
+E|レジで 別々に お金を 払いたいです。何と 言いますか。|別々で お願いします。~Bayar terpisah, ya.~Meminta bayar sendiri-sendiri.|いっしょで お願いします。~Digabung saja.~Kebalikan.|おつりは いりません。~Kembaliannya tidak usah.~Tidak membahas cara bayar.
+E|ふくの サイズが 小さいです。店の 人に 何と 言いますか。|もう 少し 大きいのは ありませんか。~Ada yang sedikit lebih besar?~Meminta ukuran lebih besar.|もう 少し 小さいのは ありませんか。~Ada yang lebih kecil?~Sudah kekecilan.|これは 大きすぎますね。~Ini kebesaran ya.~Tidak sesuai keadaan.
+E|友だちが 作った 料理を 食べる 前に 何と 言いますか。|いただきます。~Selamat makan (saya terima).~Ucapan sebelum makan.|ごちそうさまでした。~Terima kasih atas makanannya.~Sesudah makan.|おかわり ください。~Minta tambah.~Belum makan.
+E|もう お腹が いっぱいですが、「もっと どうですか」と 言われました。何と 言いますか。|ありがとうございます。もう 十分 いただきました。~Terima kasih, saya sudah cukup.~Menolak dengan halus.|はい、たくさん ください。~Ya, minta yang banyak.~Dia sudah kenyang.|いいえ、まずいです。~Tidak, tidak enak.~Tidak sopan.
+L|スーパーで男の人が店員に聞いています。|男：すみません、しょうゆはどこですか。 / 女：5番の棚です。パンの向かいにあります。|しょうゆは どこに ありますか。|パンの 向かい~seberang rak roti~パンの向かい.|パンの 下~di bawah roti~Posisinya berhadapan.|レジの 横~samping kasir~Tidak disebut.|3番の 棚~rak 3~Raknya nomor 5.
+L|パン屋で話しています。|女：このパンを4つください。 / 男：1つ150円ですが、4つなら500円になります。|女の人は いくら 払いますか。|500円~500 yen~4つなら500円.|600円~600 yen~Belum memakai harga paket.|150円~150 yen~Harga satu.|450円~450 yen~Tidak disebut.
+L|レストランで話しています。|男：セットの飲み物は何がいいですか。 / 女：コーヒーを…。あ、やっぱり夜寝られなくなるから、オレンジジュースにします。|女の人は 何を 飲みますか。|オレンジジュース~jus jeruk~やっぱり…オレンジジュースにします.|コーヒー~kopi~Dibatalkan.|お茶~teh~Tidak disebut.|水~air~Tidak disebut.
+L|家で二人が話しています。|男：晩ご飯の材料、何か買ってこようか。 / 女：肉と野菜はあるんだけど、卵がないの。お願い。|男の人は 何を 買いますか。|卵~telur~卵がないの.|肉~daging~Sudah ada.|野菜~sayur~Sudah ada.|米~beras~Tidak disebut.
+L|店の放送です。|女：本日、午後5時から、おべんとうが全部30パーセント引きになります。|いつから べんとうが 安く なりますか。|午後 5時から~mulai jam 17~午後5時から.|午後 3時から~mulai jam 15~30 itu besar diskon.|朝から~sejak pagi~Tidak disebut.|あしたから~mulai besok~Hari ini.
+L|店で服を買っています。|女：この赤いシャツ、いいですね。ほかの色もありますか。 / 男：白と青があります。 / 女：じゃあ、青をください。|女の人は どの 色を 買いますか。|青~biru~青をください.|赤~merah~Hanya yang pertama dilihat.|白~putih~Tidak dipilih.|黒~hitam~Tidak ada.
+L|会社の昼休みに話しています。|男：駅前に新しいラーメン屋ができましたよ。行きましたか。 / 女：行きました。味はよかったんですが、30分も待ちました。|女の人は その 店に ついて どう 言って いますか。|おいしいが 長く 待った~enak tapi lama menunggu~味はよかったんですが、30分も待ちました.|まずくて 高い~tidak enak dan mahal~Rasanya enak.|すぐ 入れた~langsung masuk~Menunggu 30 menit.|まだ 行って いない~belum ke sana~Dia sudah pergi.
+L|電話でピザを注文しています。|男：6時に届けてもらえますか。 / 女：申し訳ありません。今込んでいて、6時40分ごろになります。 / 男：分かりました。お願いします。|ピザは 何時ごろ 来ますか。|6時40分ごろ~sekitar 18.40~6時40分ごろになります.|6時~18.00~Tidak bisa.|7時40分~19.40~Tidak disebut.|5時40分~17.40~Tidak disebut.
+L|食堂で話しています。|女：食券は入口の機械で買ってください。買ったら、カウンターに出してください。|客は まず 何を しますか。|機械で 食券を 買う~beli tiket di mesin~入口の機械で買ってください.|カウンターに 並ぶ~antre di konter~Sesudah beli tiket.|席で 注文する~pesan di meja~Tidak begitu sistemnya.|料理を 取る~mengambil makanan~Belum pesan.
+L|友だちを食事に誘っています。|男：今度の金曜日、焼き肉に行きませんか。 / 女：金曜日はアルバイトなんです。日曜日はどうですか。 / 男：いいですよ。|二人は いつ 食事に 行きますか。|日曜日~Minggu~日曜日はどうですか, disetujui.|金曜日~Jumat~Dia kerja paruh waktu.|土曜日~Sabtu~Tidak disebut.|行かない~tidak jadi~Mereka sepakat hari lain.
+L|店で支払いをしています。|男：お支払いは？ / 女：カードで。 / 男：すみません、カードは1,000円からなんです。 / 女：じゃあ、現金で払います。|女の人は どうして 現金で 払いますか。|カードが 使える 金額より 安いから~belanjanya di bawah batas minimal kartu~カードは1,000円から.|カードを 忘れたから~lupa kartu~Dia menawarkan kartu.|現金の ほうが 安いから~tunai lebih murah~Tidak disebut.|機械が こわれたから~mesin rusak~Tidak disebut.
+L|料理の教室で先生が話しています。|女：最初に野菜を洗ってください。次に小さく切ります。切ったら、肉といっしょに焼きます。|野菜を 洗った あと、何を しますか。|小さく 切る~memotong kecil~次に小さく切ります.|焼く~memanggang~Sesudah dipotong.|肉を 洗う~mencuci daging~Tidak disebut.|味を つける~memberi bumbu~Tidak disebut.
+F|ad|🛒|火曜 とくばい|スーパー あさひ|たまご=1パック 168円（一人 1つ）;米 5キロ=1,980円;牛乳=2本で 350円;時間=10:00 〜 15:00|ポイントは 2倍です。
+Q|たまごは 一人 いくつ 買えますか。|1つ~1 pak~一人1つ.|2つ~2 pak~2 itu syarat susu.|いくつでも~berapa pun~Dibatasi.
+Q|牛乳を 4本 買うと いくらですか。|700円~700 yen~350 × 2.|350円~350 yen~Itu 2 botol.|1,400円~1.400 yen~350 itu harga per 2 botol.
+F|notice|🍜|お店から お知らせ|ラーメン まる|定休日=毎週 水曜日;昼=11:00 〜 14:30;夜=17:00 〜 22:00;今月=15日は 夜だけ 休み|ご迷惑を おかけします。
+Q|今月 15日（月）の 昼は どう ですか。|いつも通り 開いて いる~buka seperti biasa~Yang libur hanya malam.|休み~libur~Hanya malam yang libur.|夜まで 開いて いる~buka sampai malam~Malamnya libur.
+Q|水曜日の 夜 7時に 行くと、どうですか。|休みで 食べられない~tutup~定休日=水曜日.|食べられる~bisa makan~Hari libur tetap.|昼の メニューだけ~hanya menu siang~Tidak tertulis.
+F|rules|🛍️|返品・交換の ルール|ふくの 店 モカ|期間=買ってから 7日以内;必要な 物=レシート;できない 物=くつ下・下着;サイズ交換=できます|レシートが ない ときは できません。
+Q|サイズを かえたい とき、何が 必要ですか。|レシート~struk~必要な物=レシート.|会員カード~kartu anggota~Tidak tertulis.|新しい お金~uang tambahan~Tidak tertulis.
+Q|返品できない ものは どれですか。|くつ下~kaus kaki~できない物=くつ下・下着.|シャツ~kemeja~Tidak termasuk larangan.|コート~mantel~Tidak termasuk larangan.
+F|memo|🧾|買い物 メモ|母より|スーパー=とうふ 2つ・ねぎ;薬局=ティッシュ;お金=テーブルの 上の 2,000円;注意=ねぎは 安い ときだけ 買う|おつりは 返してね。
+Q|ティッシュは どこで 買いますか。|薬局~apotek/toko obat~薬局=ティッシュ.|スーパー~supermarket~Di sana tahu dan daun bawang.|コンビニ~minimarket~Tidak tertulis.
+Q|ねぎが 高い とき、どう しますか。|買わない~tidak beli~安いときだけ買う.|2つ 買う~beli dua~2つ itu tahu.|薬局で 買う~beli di apotek~Tidak tertulis.
+F|event|🍰|ケーキ 食べ放題|ホテル さくら カフェ|日にち=土・日だけ;時間=14:00 〜 16:00（90分まで）;料金=大人 2,500円・子ども 1,200円;予約=前の 日まで|予約が ない 人は 入れません。
+Q|日曜日に 行きたいです。いつまでに 予約しますか。|土曜日~Sabtu~前の日まで.|日曜日の 朝~Minggu pagi~Sudah lewat batas.|いつでも いい~kapan saja~Ada batas.
+Q|店には 何分まで いられますか。|90分~90 menit~90分まで.|120分~120 menit~Itu lebar jam buka.|60分~60 menit~Tidak tertulis.
+F|mail|✉️|件名：ご注文の 品物に ついて|ネットショップ すずらんより|品物=電気ポット;状況=白は 売り切れました;できる こと=黒に かえる か、お金を 返す;返事=3日以内|返事が ない ときは お金を 返します。
+Q|どうして この メールが 来ましたか。|選んだ 色が もう ないから~warna yang dipesan habis~白は売り切れ.|品物が こわれたから~barang rusak~Tidak tertulis.|お金が 足りないから~uang kurang~Tidak tertulis.
+Q|返事を しないと どう なりますか。|お金が 返って くる~uang dikembalikan~返事がないときは返金.|黒が 届く~yang hitam dikirim~Hanya bila dipilih.|白が 届く~yang putih dikirim~Sudah habis.

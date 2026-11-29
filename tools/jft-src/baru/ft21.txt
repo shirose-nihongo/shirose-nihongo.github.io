@@ -1,0 +1,45 @@
+# Kantor & kerja
+G|この 書類は あした（　）出して ください。|までに~paling lambat~までに menyatakan tenggat: paling lambat besok.|まで~sampai~まで untuk kegiatan yang berlangsung terus, 出す hanya sekali.|から~mulai dari~Menyuruh "mulai besok serahkan" tidak cocok untuk satu dokumen.|ので~karena~ので tidak menempel langsung pada kata benda begini.
+G|会議の（　）、資料を コピーして おきます。|前に~sebelum~ておきます = disiapkan lebih dulu, jadi sebelum rapat.|後で~sesudah~の後で berlawanan dengan persiapan.|間~selama~Menyiapkan dilakukan bukan sepanjang rapat.|ながら~sambil~ながら menempel pada kata kerja, bukan の.
+G|この 機械の 使い（　）を 教えて ください。|方~cara~Bentuk ます + 方 = cara.|中~sedang~使い中 tidak berarti cara pakai.|所~tempat~使い所 bukan yang diminta diajarkan.|物~barang~使い物 punya arti lain.
+G|きのうは 熱が あった（　）、会社を 休みました。|ので~karena~Menyatakan alasan.|のに~padahal~のに untuk hal yang berlawanan.|まで~sampai~Tidak menyatakan alasan.|より~daripada~より untuk perbandingan.
+G|電話を し（　）ら、すぐ 行きます。|た~setelah~たら: setelah menelepon, segera datang.|て~bentuk sambung~てら bukan bentuk yang ada.|ます~bentuk sopan~ますら bukan bentuk yang ada.|ない~negatif~しないら salah bentuk.
+G|仕事が 終わって（　）、飲みに 行きませんか。|から~sesudah~てから = sesudah.|まで~sampai~てまで artinya "sampai rela", tidak cocok.|しか~hanya~てしか tidak dipakai begini.|ほど~sebanyak~てほど tidak dipakai.
+G|新しい 人は まだ 仕事に なれて（　）。|いません~belum~まだ ～ていません = belum.|います~sedang~まだ なれています berarti masih terbiasa, bertentangan dengan 新しい人.|ありません~tidak ada~ているの negatif adalah いません.|しません~tidak melakukan~なれてしません bukan bentuk yang ada.
+E|上司の 部屋に 入る とき、何と 言いますか。|失礼します。~Permisi.~Ungkapan saat masuk ruangan orang.|いってきます。~Saya berangkat.~Dipakai saat pergi keluar.|ただいま。~Saya pulang.~Dipakai saat kembali.
+E|仕事を 教えて もらいましたが、よく 分かりません。何と 言いますか。|すみません、もう 一度 お願いします。~Maaf, tolong sekali lagi.~Meminta penjelasan diulang dengan sopan.|はい、よく 分かりました。~Ya, saya paham.~Padahal belum paham.|いいえ、けっこうです。~Tidak usah, terima kasih.~Ini menolak tawaran.
+E|同僚が 重い 箱を 一人で 運んで います。何と 言いますか。|手伝いましょうか。~Mau saya bantu?~Menawarkan bantuan.|手伝って ください。~Tolong bantu saya.~Ini meminta bantuan.|手伝って くれて ありがとう。~Terima kasih sudah membantu.~Belum ada yang membantu.
+E|用事が あって、いつもより 早く 帰りたいです。上司に 何と 言いますか。|今日は 早く 帰っても いいでしょうか。~Hari ini bolehkah saya pulang lebih cepat?~Minta izin dengan sopan.|今日は 早く 帰って ください。~Hari ini silakan pulang cepat.~Menyuruh atasan pulang.|今日は 早く 帰りましたね。~Hari ini Anda pulang cepat ya.~Komentar, bukan minta izin.
+E|お客さんが 会社に 来ました。何と 言いますか。|いらっしゃいませ。~Selamat datang.~Menyambut tamu.|おじゃまします。~Permisi, saya bertamu.~Diucapkan oleh tamunya.|お先に 失礼します。~Saya pamit duluan.~Diucapkan saat pulang.
+E|約束の 時間に 10分 おくれます。電話で 何と 言いますか。|すみません、10分ぐらい おくれます。~Maaf, saya terlambat sekitar 10 menit.~Memberi tahu keterlambatan.|すみません、10分 待ちました。~Maaf, saya sudah menunggu 10 menit.~Yang terlambat justru pembicara.|10分 早く 来て ください。~Tolong datang 10 menit lebih awal.~Menyuruh lawan bicara.
+E|はさみを 借りたいです。となりの 人に 何と 言いますか。|はさみを 借りても いいですか。~Boleh pinjam gunting?~Minta izin meminjam.|はさみを 貸しましょうか。~Mau saya pinjami gunting?~Ini menawarkan.|はさみを 返しても いいですか。~Boleh saya kembalikan gunting?~Belum meminjam.
+L|会社で女の人と男の人が話しています。|女：山田さん、この資料、コピーしてくれませんか。 / 男：はい。何枚ですか。 / 女：会議は8人ですが、予備に2枚多くお願いします。|男の人は 何枚 コピーしますか。|10枚~10 lembar~8人 ditambah 2 lembar cadangan.|8枚~8 lembar~Belum ditambah cadangan.|2枚~2 lembar~Itu cadangannya saja.|6枚~6 lembar~Cadangan ditambah, bukan dikurangi.
+L|工場で男の人が新しい人に説明しています。|男：仕事の前に、まず手を洗ってください。それから帽子をかぶって、最後に手袋をします。 / 女：はい、分かりました。|女の人は 最初に 何を しますか。|手を 洗う~mencuci tangan~まず手を洗ってください.|帽子を かぶる~memakai topi~Itu langkah kedua.|手袋を する~memakai sarung tangan~Itu paling akhir.|掃除を する~bersih-bersih~Tidak disebut.
+L|会社で女の人が電話を受けています。|男：中村さんは いらっしゃいますか。 / 女：すみません、中村は今、会議中です。3時ごろ終わります。 / 男：では、4時にもう一度お電話します。|男の人は 何時に また 電話しますか。|4時~jam 4~4時にもう一度お電話します.|3時~jam 3~Itu perkiraan rapat selesai.|2時~jam 2~Tidak disebut.|5時~jam 5~Tidak disebut.
+L|会社で男の人と女の人が話しています。|男：あしたの会議、場所はここですか。 / 女：いいえ、この部屋は午後から使えないので、2階の会議室になりました。|あしたの 会議は どこで しますか。|2階の 会議室~ruang rapat lantai 2~2階の会議室になりました.|この 部屋~ruangan ini~Tidak bisa dipakai.|食堂~kantin~Tidak disebut.|3階の 事務室~kantor lantai 3~Tidak disebut.
+L|男の人と女の人が仕事のあとで話しています。|女：今日も残業ですか。 / 男：いいえ、今日はまっすぐ帰ります。夜、国の家族とビデオで話すんです。|男の人は どうして 早く 帰りますか。|家族と 話すから~karena mau mengobrol dengan keluarga~夜、国の家族とビデオで話す.|つかれたから~karena lelah~Tidak disebut.|病院へ 行くから~karena ke rumah sakit~Tidak disebut.|買い物を するから~karena belanja~Tidak disebut.
+L|会社で課長が社員に話しています。|男：パクさん、午後、駅へお客さんを迎えに行ってください。電車は2時半に着きます。駅まで歩いて10分ですから、2時15分に出れば大丈夫です。|パクさんは 何時に 会社を 出ますか。|2時15分~14.15~2時15分に出れば大丈夫.|2時半~14.30~Itu jam kereta tiba.|2時~14.00~Tidak disebut.|2時10分~14.10~10分 itu lama jalan kaki.
+L|会社で女の人と男の人が話しています。|女：プリンターの紙がなくなりました。 / 男：紙は倉庫にありますよ。かぎは受付で借りてください。|女の人は まず どこへ 行きますか。|受付~resepsionis~Kunci gudang harus dipinjam dulu di resepsionis.|倉庫~gudang~Perlu kunci lebih dulu.|事務所の 外の 店~toko di luar~Kertas ada di gudang.|会議室~ruang rapat~Tidak disebut.
+L|レストランの仕事の話です。|男：店長、テーブルをふき終わりました。次は何をしましょうか。 / 女：ありがとう。皿は私が洗うから、ごみを外に出してください。|男の人は 次に 何を しますか。|ごみを 出す~membuang sampah ke luar~ごみを外に出してください.|皿を 洗う~mencuci piring~Itu dikerjakan manajer.|テーブルを ふく~mengelap meja~Sudah selesai.|料理を 運ぶ~mengantar makanan~Tidak disebut.
+L|会社で男の人と女の人が話しています。|男：日曜日の研修、行きますか。 / 女：行きたいんですが、その日は引っ越しがあるんです。来月の研修に行くことにしました。|女の人は いつ 研修に 行きますか。|来月~bulan depan~来月の研修に行くことにしました.|日曜日~hari Minggu~Hari itu pindahan.|来週~minggu depan~Tidak disebut.|行かない~tidak ikut~Dia ikut bulan depan.
+L|休憩の時間に二人が話しています。|女：お昼は、いつもお弁当ですか。 / 男：前はそうでしたが、最近は忙しくて作れないので、会社の食堂で食べています。|男の人は 最近、昼ごはんを どう して いますか。|食堂で 食べる~makan di kantin~会社の食堂で食べています.|弁当を 作る~membuat bekal~Itu dulu.|コンビニで 買う~beli di minimarket~Tidak disebut.|食べない~tidak makan~Dia makan di kantin.
+L|会社で女の人が男の人に注意しています。|女：ここは機械が動いていて危ないですから、通るときは黄色い線の内側を歩いてください。走ってはいけませんよ。|してはいけない ことは 何ですか。|走る こと~berlari~走ってはいけません.|歩く こと~berjalan~Berjalan di dalam garis justru diminta.|線の 内側を 通る こと~lewat di dalam garis~Itu yang disuruh.|機械を 見る こと~melihat mesin~Tidak dilarang.
+L|会社の朝の話です。|男：おはようございます。今朝は電車が止まって大変でしたね。 / 女：ええ。私はバスに乗りかえたので、30分おくれてしまいました。|女の人は どうやって 会社に 来ましたか。|途中から バスで~ganti ke bus di tengah jalan~バスに乗りかえた.|ずっと 電車で~kereta terus~Keretanya berhenti.|自転車で~naik sepeda~Tidak disebut.|歩いて~jalan kaki~Tidak disebut.
+F|memo|📝|メモ（アリさんへ）|佐藤より|仕事=あした 来る 荷物の 受け取り;時間=午前 10時ごろ;場所=1階の 入口;注意=箱の 数を 数えて ください|終わったら 私に メールを して ください。
+Q|アリさんは あした 何を しますか。|荷物を 受け取る~menerima kiriman~仕事=荷物の受け取り.|荷物を 送る~mengirim barang~Barangnya datang, bukan dikirim.|入口を 掃除する~membersihkan pintu masuk~Tidak tertulis.
+Q|仕事が 終わったら どう しますか。|佐藤さんに メールする~mengirim surel ke Sato~終わったら私にメール, pengirim memo Sato.|佐藤さんに 電話する~menelepon Sato~Diminta surel.|箱を 開ける~membuka kotak~Hanya diminta menghitung.
+F|notice|🧯|避難訓練の お知らせ|全員 参加|日にち=9月 5日（金）;時間=午後 3時から 30分;集まる 所=駐車場;持ち物=何も いりません|ベルが 鳴ったら、エレベーターを 使わないで ください。
+Q|訓練は 何時ごろ 終わりますか。|午後 3時半~15.30~Mulai jam 3, lamanya 30 menit.|午後 3時~15.00~Itu jam mulai.|午後 4時~16.00~Lamanya hanya 30 menit.
+Q|ベルが 鳴ったら、してはいけない ことは 何ですか。|エレベーターを 使う こと~memakai lift~エレベーターを使わないでください.|駐車場へ 行く こと~ke tempat parkir~Itu tempat berkumpul.|何も 持たない こと~tidak membawa apa pun~Memang tidak perlu membawa apa pun.
+F|schedule|🗓️|今週の シフト|リナさん|月=9:00 〜 18:00;火=休み;水=13:00 〜 22:00;木=9:00 〜 18:00;金=休み|時間を 変えたい 人は 前の 週に 言って ください。
+Q|今週、リナさんが 夜 おそくまで 働くのは 何曜日ですか。|水曜日~Rabu~水=13:00〜22:00.|月曜日~Senin~Selesai jam 18.|木曜日~Kamis~Selesai jam 18.
+Q|時間を 変えたい とき、いつ 言いますか。|前の 週~minggu sebelumnya~前の週に言ってください.|その 日の 朝~pagi hari itu~Terlalu mepet, tidak sesuai tulisan.|次の 週~minggu berikutnya~Kebalikan.
+F|mail|✉️|件名：歓迎会|総務の 田村より|だれの=新しく 入った グエンさん;いつ=金曜日 午後 7時;どこ=駅前の 中華料理の 店;お金=一人 3,000円（グエンさんは 無料）|来られない 人は 水曜日までに 返事を ください。
+Q|この 会は 何の ためですか。|新しい 人を むかえる~menyambut karyawan baru~歓迎会 untuk グエンさん yang baru masuk.|やめる 人を 送る~melepas yang berhenti~Itu 送別会.|誕生日を 祝う~merayakan ulang tahun~Tidak tertulis.
+Q|返事を しなければ ならないのは だれですか。|参加できない 人~yang tidak bisa hadir~来られない人は返事をください.|参加する 人 全員~semua yang hadir~Yang diminta hanya yang tidak bisa datang.|グエンさんだけ~hanya Nguyen~Tidak tertulis.
+F|rules|🚬|休憩室の ルール|みんなで 使います|飲食=できます;たばこ=外の 喫煙所で;冷蔵庫=名前を 書いて 入れる;帰る とき=テーブルを ふく|金曜日に 名前の ない 物は すてます。
+Q|冷蔵庫に 飲み物を 入れる とき、どう しますか。|名前を 書く~menulis nama~名前を書いて入れる.|テーブルを ふく~mengelap meja~Itu saat pulang.|金曜日に 入れる~memasukkan hari Jumat~Jumat hari pembuangan.
+Q|たばこは どこで すいますか。|外の 喫煙所~area merokok di luar~外の喫煙所で.|休憩室~ruang istirahat~Tidak di ruang istirahat.|冷蔵庫の 前~depan kulkas~Tidak tertulis.
+F|ad|🧑‍🍳|アルバイト 募集|べんとうの 工場|仕事=べんとうを 箱に 入れる;時間=朝 6:00 〜 11:00;お金=1時間 1,150円;条件=週 3日以上|日本語が 少し 話せれば だいじょうぶです。
+Q|この 仕事は いつ しますか。|午前中~pagi~朝6:00〜11:00.|午後~siang~Selesai jam 11 pagi.|夜~malam~Tidak tertulis.
+Q|この 仕事が できる 人は どんな 人ですか。|週に 3日以上 働ける 人~bisa kerja minimal 3 hari seminggu~条件=週3日以上.|週に 1日だけ 働ける 人~hanya 1 hari seminggu~Kurang dari syarat.|日本語が ぜんぜん 話せない 人~sama sekali tidak bisa bahasa Jepang~Perlu bisa sedikit.
