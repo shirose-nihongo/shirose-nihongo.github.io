@@ -63,9 +63,28 @@ S2 = [
 ('Bercerita tentang kemajuan: sekarang sudah bisa membaca menu.','A「日本の 生活は どうですか。」\nB「漢字の メニューが 読める（　）。」',[('ようになりました','sekarang jadi bisa','Perubahan kemampuan.'),('ことになりました','diputuskan','Keputusan.'),('ようにしました','saya mengusahakan','Usaha, bukan perubahan kemampuan.')],'A: Hidup di Jepang bagaimana? B: Sekarang bisa baca menu berkanji.'),
 ('Ditanya rencana setelah kontrak selesai; sudah punya niat jelas.','A「この仕事の あとは、どうしますか。」\nB「国で 日本語の 先生に（　）と 思っています。」',[('なろう','ingin/berniat menjadi','Bentuk volisional + と思っている.'),('なれ','jadilah!','Perintah.'),('なるな','jangan jadi!','Larangan.')],'A: Setelah kerja ini? B: Saya berniat jadi guru bahasa Jepang di negara saya.'),
 ]
+def baca(f):
+    out = {}; k = None
+    for line in open(f, encoding='utf-8'):
+        line = line.strip()
+        if line.startswith('## '): k = line[3:]; out[k] = []
+        elif line and not line.startswith('#'):
+            c = [x.strip() for x in line.split(' | ')]
+            assert len(c) == 6, line
+            o = [tuple(x.split('~')) for x in c[3:]]
+            assert all(len(x) == 3 for x in o), line
+            out[k].append((c[0], c[1].replace('/', '\n') if '」/' in c[1] else c[1], o, c[2]))
+    return out
+DASAR = [('hyo-n', 'Nyuumon', 'ir0', N), ('hyo-s1', 'Shokyuu 1', 'ir1', S), ('hyo-s2', 'Shokyuu 2', 'ir2', S2)]
+PAKET = [(i, f'Hyougen {ref} A', lv, L, ref) for i, ref, lv, L in DASAR]
+for V in ('B', 'C'):
+    for i, ref, lv, L in DASAR:
+        PAKET.append((i + '-' + V.lower(), f'Hyougen {ref} {V}', lv, baca(f'tools/jft-src/hyougen_{lv}.txt')[V], ref))
 T = json.load(open('data/jft/tryout.json', encoding='utf-8'))
-for kode, nama, lv, L, ref in (('hyo-n', 'Hyougen Nyuumon · Bab 1–18', 'ir0', N, 'Nyuumon'), ('hyo-s1', 'Hyougen Shokyuu 1 · Bab 1–18', 'ir1', S, 'Shokyuu 1'), ('hyo-s2', 'Hyougen Shokyuu 2 · Bab 1–18', 'ir2', S2, 'Shokyuu 2')):
-    assert len(L) == 18
+T['paket'] = [p for p in T['paket'] if not p['id'].startswith('hyo-')]
+awal = len(T['paket'])
+for urut, (kode, nama, lv, L, ref) in enumerate(PAKET):
+    assert len(L) == 18, (kode, len(L))
     rng = random.Random(kode); pos = [i % 3 for i in range(18)]; rng.shuffle(pos); soal = []
     for bab, (sit, dlg, opsi, tj) in enumerate(L, 1):
         o = opsi[1:]; rng.shuffle(o); a = pos[bab - 1]; o.insert(a, opsi[0])
@@ -74,11 +93,9 @@ for kode, nama, lv, L, ref in (('hyo-n', 'Hyougen Nyuumon · Bab 1–18', 'ir0',
         soal.append({'sec': 'conv', 'lv': lv, 'bab': bab, 'pre': sit, 'q': dlg, 'o': [x[0] for x in o], 'a': a, 'n': opsi[0][2],
                      'ref': f'表現 {ref} · Bab {bab}',
                      'penjelasan': {'benar': opsi[0][2], 'terjemahan': tj, 'opsi': [{'teks': x[0], 'arti': x[1], 'kenapa': why[i]} for i, x in enumerate(o)]}})
-    n = len([p for p in T['paket'] if not p['id'].startswith('hyo-')]) + ['hyo-n', 'hyo-s1', 'hyo-s2'].index(kode) + 1
-    baru = {'id': kode, 'judul': f'Paket {n} · {nama}', 'menit': 20, 'latihan': True, 'soal': soal}
-    i = next((k for k, p in enumerate(T['paket']) if p['id'] == kode), None)
-    if i is None: T['paket'].append(baru)
-    else: T['paket'][i] = baru
-    print(kode, len(soal), collections.Counter(q['a'] for q in soal))
+    T['paket'].append({'id': kode, 'judul': f'Paket {awal + urut + 1} · {nama}', 'menit': 20, 'latihan': True, 'soal': soal})
 json.dump(T, open('data/jft/tryout.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+H = [q for p in T['paket'][awal:] for q in p['soal']]
+kunci = collections.Counter((q['lv'], q['o'][q['a']]) for q in H)
+print('soal hyougen', len(H), 'kembar soal', len(H) - len({q['q'] for q in H}), 'jawaban sama di level sama', [k for k, v in kunci.items() if v > 1])
 print('paket total', len(T['paket']))

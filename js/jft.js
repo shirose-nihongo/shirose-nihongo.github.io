@@ -493,7 +493,7 @@ async function renderTryout() {
     <h2 style="margin:4px 0 12px">🏁 TRYOUT — 模擬試験</h2>
     ${sesi && sesi.lv === "tryout" ? `<div class="panel"><button class="btn" onclick="JFT.lanjutSesi()">▶ Lanjutkan: ${esc(sesi.judul)} (sisa ${mmss(Math.max(0, Math.round((sesi.endAt - Date.now()) / 1000)))})</button></div>` : ""}
     <div class="panel jft-simcard"><h3>Simulasi ujian penuh</h3>
-      <div class="jft-sub">Paket Hyougen = latihan ungkapan 18 soal. Paket lain: <b>50 soal · 60 menit · 4 bagian</b> — 文字と語彙 (Huruf &amp; Kosakata) → 会話と表現 (Percakapan &amp; Ungkapan) → 聴解 (Pendengaran) → 読解 (Bacaan). Berbasis Can-do A1–A2 kehidupan di Jepang.</div>
+      <div class="jft-sub">Paket Hyougen = latihan ungkapan, 18 soal per paket (A, B, C tiap level). Paket lain: <b>50 soal · 60 menit · 4 bagian</b> — 文字と語彙 (Huruf &amp; Kosakata) → 会話と表現 (Percakapan &amp; Ungkapan) → 聴解 (Pendengaran) → 読解 (Bacaan). Berbasis Can-do A1–A2 kehidupan di Jepang.</div>
       <div class="jft-paket">${paket || "<small>Paket tryout belum tersedia.</small>"}</div>
     </div>
     <div class="panel"><h3>Aturan tryout</h3><ul class="jft-ul">
