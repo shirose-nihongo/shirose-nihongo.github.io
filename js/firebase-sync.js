@@ -2046,12 +2046,13 @@ export async function daftarDenganKode({ email, password, nama, kode: kodeRaw })
       b.set(doc(db, "siswa", user.uid), {
         ..._profilBaru(user.uid, email, nm, kelasMembership(), kd.d.aksesLevel || {}, "student", { ...mf, ..._aksesDariKode(kd.d), kodeDaftar: kd.kode }),
         dibuatOleh: user.uid,
+        aksesLevel: kd.d.aksesLevel || {},   // persis sama dengan isi kode (Rules membandingkan peta ini; kode lama bisa tidak lengkap 5 level)
       });
       b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: user.uid, terpakaiPada: Date.now() });
       await b.commit();
     } catch (e) {
       try { await user.delete(); } catch (_) {}
-      throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Pastikan kode benar dan belum dipakai; hubungi admin jika berulang.");
+      throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Pastikan kode benar dan belum dipakai; hubungi admin jika berulang. [paket " + kd.d.paket + " · akses " + JSON.stringify(kd.d.aksesLevel || {}) + " · jft " + !!kd.d.aksesJft + " · ssw " + !!kd.d.aksesSsw + "]");
     }
   } catch (e) {
     if (e.code === "auth/email-already-in-use") throw new Error("Email ini sudah terdaftar. Kalau membership-mu habis, pilih Masuk lalu isi kode baru untuk mengaktifkan lagi.");
