@@ -1,0 +1,94 @@
+1|Selamat pagi.|Terima kasih atas kerja kerasnya.;Dipakai setelah atau saat selesai kerja.|Selamat tidur.;Diucapkan sebelum tidur.
+2|Selamat tidur.|Saya berangkat.;Diucapkan saat keluar rumah.|Saya pulang.;Diucapkan saat tiba di rumah.
+3|Saya berangkat.|Hati-hati di jalan.;Diucapkan orang yang tinggal di rumah.|Selamat datang kembali.;Untuk menyambut orang pulang.
+4|Hati-hati di jalan.|Saya berangkat.;Diucapkan orang yang pergi.|Saya pulang.;Diucapkan orang yang baru tiba.
+5|Saya pulang.|Selamat datang (kembali).;Diucapkan orang yang menyambut.|Saya berangkat.;Untuk saat pergi.
+6|Selamat makan.|Terima kasih atas makanannya.;Diucapkan sesudah makan.|Maaf hidangannya sederhana.;Ucapan tuan rumah sesudah makan.
+7|Terima kasih atas makanannya.|Selamat makan.;Diucapkan sebelum makan.|Tidak usah repot.;Dipakai saat tidak ingin merepotkan tuan rumah.
+8|Salam kenal, mohon bantuannya.|Lama tidak bertemu.;Untuk orang yang sudah dikenal.|Saya permisi duluan.;Untuk pulang lebih dulu.
+9|Lama tidak bertemu. Apa kabar?|Salam kenal.;Gurunya sudah dikenal.|Hati-hati di jalan.;Untuk orang yang berangkat dari rumah.
+10|Selamat.|Semoga lekas sembuh.;Untuk orang sakit.|Permisi (masuk rumah).;Diucapkan saat masuk rumah orang.
+11|Semoga lekas sembuh.|Selamat.;Sakit bukan hal yang diberi selamat.|Selamat makan.;Tidak berhubungan dengan sakit.
+12|Ah, maaf. Anda tidak apa-apa?|Sama-sama.;Balasan untuk terima kasih.|Berkat Anda.;Balasan saat ditanya kabar.
+13|Tidak, sama-sama.|Tidak, terima kasih (menolak).;Dipakai untuk menolak tawaran.|Ya, tolong.;Dipakai saat menerima tawaran.
+14|berkat Anda|maaf menunggu lama;Tidak menjawab pertanyaan kabar kerja.|sudah merepotkan (bertamu);Dipakai saat pamit bertamu.
+15|Maaf ya, sudah membuat menunggu.|Silakan duluan.;Tidak meminta maaf.|Lain kali ya.;Untuk berpisah atau menunda.
+16|Permisi.|Selamat datang (di toko).;Ucapan pegawai toko.|Saya pulang.;Untuk di rumah sendiri.
+17|Dua orang.|Dua buah.;つ untuk benda.|Dua lembar.;枚 untuk benda tipis.
+18|Maaf, mohon tunggu sebentar.|Ya, selamat datang.;Itu ucapan pegawai.|Tidak, tidak usah repot.;Tidak menjawab soal pesanan.
+19|Boleh pakai kartu?|Apakah (saya) memberi kartu?;Maknanya memberikan kartu kepada orang.|Kartunya di mana?;Menanyakan letak.
+20|Boleh saya coba?|Tolong pakai ini.;Menyuruh orang lain memakai.|Tidak dipakai pun boleh?;Bukan minta mencoba.
+21|Maaf, boleh minta waktu sebentar?|Terima kasih atas kerjanya.;Untuk rekan kerja.|Permisi (di pintu rumah).;Dipakai saat datang ke rumah orang.
+22|Maaf, tolong sekali lagi.|Ya, saya mengerti betul.;Padahal tidak mengerti.|Belum, masih jauh.;Untuk merendah saat dipuji.
+23|Tidak, saya masih belajar.|Ya, sama-sama.;Balasan terima kasih.|Tidak, terima kasih.;Untuk menolak tawaran.
+24|Tidak, terima kasih.|Ya, saya terima.;Berarti mau minum.|Terima kasih atas hidangannya.;Diucapkan sesudah makan/minum.
+25|Ya, baik.|Tidak, sama-sama.;Bukan jawaban untuk perintah.|Ya, selamat datang kembali.;Tidak berhubungan.
+26|Terima kasih atas kerja kerasnya.|Selamat tidur.;Bukan salam kantor.|Saya berangkat.;Untuk saat pergi.
+27|Saya demam, bolehkah pulang lebih awal?|Saya demam, tolong cepat pulang.;Menyuruh lawan bicara pulang.|Katanya demam, lekas sembuh.;Itu ucapan kepada orang lain yang sakit.
+28|Maaf, kereta berhenti, saya agak terlambat.|Maaf, saya menghentikan kereta jadi pulang.;止めた berarti saya yang menghentikan.|Kalau kereta terlambat, beri tahu.;Tidak melaporkan keterlambatan.
+29|(Dia) sedang tidak di tempat.|Saya baru kembali.;Tidak menjelaskan orang yang dicari.|Saya antar ke tempat duduk.;Dipakai di restoran/acara.
+30|Suara telepon Anda kurang jelas.|Terima kasih sudah menelepon.;Tidak menyampaikan masalah.|Silakan menelepon.;Mereka sudah tersambung.
+31|Maaf, bisakah jelaskan sekali lagi?|Maaf, mau saya ajari bagian ini?;Arah bantuan terbalik.|Bagian ini tidak usah dijelaskan lagi.;Kebalikan dari yang dibutuhkan.
+32|Mohon maaf. Ke depan saya akan berhati-hati.|Berkat Anda berjalan lancar.;Untuk keberhasilan.|Hati-hati ya.;Menasihati orang lain, bukan minta maaf.
+33|Mau saya bawakan?|Bisakah Anda bawakan?;Meminta, bukan menawarkan.|Untung boleh dibawa ya.;Tidak bermakna menawarkan.
+34|Ada yang bisa saya bantu?|Tolong bantu sesuatu.;Meminta bantuan.|Apa saya tidak usah berbuat apa-apa?;Bukan tawaran yang wajar.
+35|Boleh saya pinjam pena ini?|Mau saya pinjamkan?;Arah pinjam terbalik.|Maukah (dia) meminjam untukku?;Tidak meminta izin pemilik.
+36|Saya baru pertama kali (ke sini).|Lama tidak bertemu.;Berarti pernah bertemu.|Boleh saya pulang?;Tidak menyampaikan kunjungan pertama.
+37|Sejak kemarin perut saya sakit.|Semoga lekas sembuh.;Ucapan kepada pasien.|Minum obat sesudah makan.;Ucapan dokter/apoteker.
+38|Ya, baik.|Ya, silakan Anda minum.;Menyuruh balik petugas.|Tidak, lekas sembuh.;Tidak menjawab petunjuk.
+39|Saya ingin mengirim ini ke Indonesia.|Apakah ini datang dari Indonesia?;Bukan keperluan mengirim.|Boleh saya pergi ke Indonesia?;Tidak berhubungan dengan paket.
+40|Saya mau ke bandara, naik kereta yang mana?|Kapan bandara dibangun?;Tidak menanyakan rute.|Apa yang dilakukan di bandara?;Tidak menanyakan rute.
+41|Apakah bus ini berhenti di Stasiun Sakura?|Apakah Anda menghentikan bus ini?;止めます artinya menghentikan.|Ada berapa bus Stasiun Sakura?;Menanyakan jumlah.
+42|Suara sebelah keras, saya agak terganggu.|Tolong besarkan suara sebelah.;Kebalikan maksud.|Berisik pun tidak apa-apa.;Bukan keluhan.
+43|Saya baru pindah ke sebelah, salam kenal.|Terima kasih atas bantuannya selama ini.;Untuk perpisahan.|Silakan datang lagi.;Untuk melepas tamu.
+44|Terima kasih atas bantuannya selama ini.|Mulai sekarang mohon bantuannya.;Untuk awal hubungan.|Salam kenal.;Untuk pertemuan pertama.
+45|Saya pamit dulu.|Sebentar lagi, selamat datang.;いらっしゃいませ untuk menyambut.|Silakan bersantai.;Ucapan tuan rumah.
+46|Terima kasih, saya cicipi.|Maaf hidangannya sederhana.;Ucapan tuan rumah.|Silakan bersantai.;Ucapan tuan rumah.
+47|Ini sekadar oleh-oleh, silakan.|Boleh saya terima ini?;Pemberinya adalah Anda.|Nanti kembalikan ya.;Oleh-oleh tidak diminta kembali.
+48|Bagus ya|Sayang sekali;Tidak cocok dengan "ingin sekali ikut".|Lekas sembuh;Tidak berhubungan.
+49|ada sedikit urusan|dengan senang hati;Bertentangan dengan すみません (menolak).|selalu senggang;Tidak bisa jadi alasan menolak.
+50|Sayang ya. Ayo berjuang lagi.|Syukurlah, selamat.;Dia gagal, bukan lulus.|Itu menyenangkan ditunggu.;Tidak menghibur.
+51|Semangat ya.|Lekas sembuh.;Dia tidak sakit.|Terima kasih atas kerjanya.;Ujiannya belum dilakukan.
+52|Selamat ya.|Berat juga ya.;Menikah adalah kabar baik.|Merepotkan ya.;Tidak sopan untuk kabar baik.
+53|Wah, itu gawat.|Syukurlah.;Kehilangan dompet bukan kabar baik.|Terima kasih atas hidangannya.;Tidak berhubungan.
+54|ya|tidak;Bertentangan dengan どうぞ.|entahlah;Ragu, tidak cocok dengan どうぞ.
+55|teman saya (akan) datang|ingin Anda duduk;Berarti mengizinkan.|(bentuk salah);どうぞなんです tidak wajar.
+56|Ya, tolong.|Tidak usah.;Bertentangan dengan "agak panas".|Tidak, jangan dibuka.;Bertentangan dengan "agak panas".
+57|Boleh nih? Sangat membantu.|Tidak, sama-sama.;Bukan jawaban untuk tawaran.|Ya, silakan pakai.;Itu ucapan yang meminjamkan.
+58|Bahaya! Tolong mundur!|Berbahaya pun tidak apa-apa.;Tidak memperingatkan.|Lihat lebih dekat.;Justru membahayakan.
+59|Tolong masuk ke bawah meja.|Tolong berdiri dekat jendela.;Dekat jendela berbahaya saat gempa.|Ayo naik lift.;Lift tidak dipakai saat gempa.
+60|Rapatnya mulai jam 3, kan?|Rapatnya sampai jam 3 saja?;Itu usul, bukan memastikan jadwal.|Jadikan rapat jam 3!;Perintah kasar.
+61|Saya ingin minta libur Jumat depan.|Apakah Anda libur Jumat depan?;Menanyakan atasan.|Jumat depan silakan Anda libur.;Menyuruh atasan.
+62|Maaf, bisakah tanggalnya diubah?|Maaf, saya ubahkan untuk Anda.;てあげる tidak sopan dan bukan permintaan.|Lebih baik tanggalnya tetap.;Kebalikan maksud.
+63|Maaf, ini ternyata rusak.|Boleh saya rusakkan ini?;Tidak melaporkan.|Apakah ini tidak mudah rusak?;Itu pertanyaan sebelum membeli.
+64|Saya Ali yang sudah reservasi.|Saya Ali yang menyuruh reservasi.;させる berarti menyuruh.|Tolong reservasi, Pak Ali.;Menyuruh orang bernama Ali.
+65|Maaf, saya tidak memesan ini.|Boleh saya pesan ini?;Tidak memberi tahu kesalahan.|Enak sekali.;Tidak menyampaikan masalah.
+66|Tolong bayar terpisah.|Tolong digabung.;Kebalikan maksud.|Silakan terpisah.;どうぞ untuk mempersilakan orang lain.
+67|Boleh memotret di sini?|Tolong potret di sini.;Meminta orang memotret.|Bagaimana foto di sini?;Bukan minta izin.
+68|Maaf, toiletnya di mana?|Maaf, toiletnya kapan?;いつ menanyakan waktu.|Maaf, silakan toiletnya.;Tidak menanyakan tempat.
+69|Ya, tolong.|Ya, tadi dihangatkan ya.;Tidak menjawab tawaran.|Tidak, sama-sama.;Balasan terima kasih.
+70|Tolong dipendekkan sedikit lagi.|Akan jadi sedikit lebih pendek.;Pernyataan, bukan permintaan.|Saya suka orang pendek.;Tidak berhubungan.
+71|Maaf, tolong ajari cara pakainya.|Maaf, mau saya ajari?;ましょう berarti Anda yang mengajari.|Saya sudah paham caranya.;Padahal belum paham.
+72|Formulir ini diisi bagaimana?|Siapa yang menulis formulir ini?;Tidak menanyakan cara.|Apa Anda suka mengisinya?;Tidak menanyakan cara.
+73|Sampah terbakar dibuang hari apa?|Hari apa Anda buang?;Menanyakan tindakan lampau orang itu.|Maukah membuangkan sampah?;Meminta tolong membuang.
+74|Ini jatuh di depan stasiun.|Tolong jatuhkan di depan stasiun.;Tidak masuk akal.|Boleh ini untuk saya?;Bukan menyerahkan barang temuan.
+75|Ini, terima kasih. Bukunya menarik.|Maukah meminjamkan ini?;Padahal sedang mengembalikan.|Nanti kembalikan ya.;Diucapkan yang meminjamkan.
+76|Silakan dinikmati.|(bentuk hormat salah);いただく merendahkan diri, tidak untuk tamu.|(bentuk hormat salah);まいる merendahkan diri, tidak untuk tamu.
+77|Mohon tunggu sebentar.|Akan saya biarkan menunggu.;Sangat tidak sopan.|(bentuk salah);お待ちいたします berarti saya yang menunggu.
+78|Saya permisi duluan.|Terima kasih kerjanya, silakan.;Tidak menyatakan saya pulang.|Selamat jalan.;Diucapkan kepada orang yang pergi.
+79|sudah sembuh sepenuhnya|saya akan kena nanti;Tidak masuk akal.|semoga lekas sembuh;Diucapkan kepada orang sakit.
+80|Sangat menyenangkan.|Ya, perjalanan.;Tidak menjawab kesan.|Rencananya pergi minggu depan.;Ditanya yang sudah terjadi.
+81|(Hobi saya) memasak.|Masakan sudah jadi.;Tidak menyebut hobi.|Tolong memasak.;Menyuruh lawan bicara.
+82|Sekitar satu tahun.|Mulai jam 1.;Jam mulai, bukan lama belajar.|Minta satu kali.;Tidak menjawab lama.
+83|Karena ingin bekerja di Jepang.|Saya datang naik pesawat.;Menjawab cara, bukan alasan.|Jepang menjadi bersih.;Tidak menjawab.
+84|Rencananya pulang musim semi tahun depan.|Saya pulang musim semi lalu.;Ditanya rencana ke depan.|Negara saya indah di musim semi.;Tidak menjawab kapan.
+85|Terima kasih atas kebaikannya.|Jangan dipikirkan.;Diucapkan oleh yang menolong.|Kami sudah menunggu.;Untuk menyambut tamu.
+86|Hati-hati melangkah.|Tolong jadikan hujan.;Tidak bermakna.|Tolong hilangkan payung.;Tidak masuk akal.
+87|Selamat tahun baru.|Selamat menyambut tahun baru (akhir tahun).;Diucapkan sebelum tahun berganti.|Terima kasih atas kerjanya.;Bukan salam tahun baru.
+88|Selamat menyambut tahun baru.|Selamat tahun baru.;Diucapkan setelah tahun berganti.|Selamat ulang tahun.;Tidak berhubungan.
+89|Panas ya tadi. Silakan minum yang dingin.|Dingin ya tadi, silakan mantel.;Cuacanya panas.|Sepertinya akan hujan.;Tidak menyambut orang itu.
+90|Terima kasih, sangat membantu.|Apakah di sini tidak apa-apa?;Tidak berterima kasih.|Mau saya bawakan?;Barang sudah dibawakan orang lain.
+91|Halo, dengan Perusahaan Sakura.|Halo, siapa saja boleh.;Tidak sopan.|Saya pulang.;Bukan salam telepon.
+92|Boleh saya catat pesannya?|(kalimat janggal);Tidak wajar sebagai tawaran.|Jangan tinggalkan pesan.;Tidak sopan.
+93|Mulai hari ini mohon bantuannya.|Terima kasih atas bantuannya selama ini.;Untuk hari terakhir.|Saya permisi duluan.;Untuk pulang lebih dulu.
+94|Silakan. Lantai berapa?|Silakan. Jam berapa?;Di lift yang ditanya lantai.|Silakan. Berapa harganya?;Tidak berhubungan.
