@@ -1,0 +1,45 @@
+# Kota & transportasi
+G|駅まで バス（　）10分 かかります。|で~dengan~Alat transportasi memakai で.|を~objek~かかる tidak memakai objek を untuk kendaraan.|に~ke/pada~Alat tidak ditandai に.|へ~ke arah~Menunjukkan arah.
+G|この 道を まっすぐ 行く（　）、右に 公園が あります。|と~begitu~と dipakai untuk hasil yang pasti saat petunjuk jalan.|のに~padahal~Tidak ada pertentangan.|ので~karena~Berjalan lurus bukan sebab adanya taman.|まで~sampai~行くまで右に公園があります tidak masuk akal.
+G|電車に 乗る（　）、切符を 買います。|前に~sebelum~Tiket dibeli sebelum naik.|後で~sesudah~乗る後で salah; sesudah memakai bentuk た.|ながら~sambil~乗る harus bentuk ます untuk ながら.|間~selama~Membeli tiket tidak berlangsung selama naik.
+G|道が 込んで いるから、タクシーより 電車の ほうが（　）です。|早い~cepat~Alasan jalan macet cocok dengan kereta lebih cepat.|早くて~cepat dan~Bentuk sambung tidak bisa sebelum です.|早く~dengan cepat~早くです tidak gramatikal.|早かった ら~kalau cepat~Tidak bisa diikuti です.
+G|次の 駅で 乗りかえ（　）なりません。|なければ~harus~乗りかえなければなりません = harus pindah.|なくても~walau tidak~なくてもなりません salah pasangan.|ないで~tanpa~ないでなりません salah.|ては~kalau~ては dipasangkan dengan いけません.
+G|自転車を ここに 止め（　）いけません。|ては~dilarang~～てはいけません = dilarang.|ても~walaupun~てもいけません tidak dipakai sebagai larangan umum.|てから~sesudah~Tidak membentuk larangan.|たり~antara lain~たり harus berpasangan.
+G|歩いて いる とき、急に 雨が 降り（　）。|はじめました~mulai~ます + はじめる = mulai.|おわりました~selesai~Dengan 急に yang cocok adalah mulai.|すぎました~terlalu~Tidak cocok dengan 急に.|かた~cara~降りかた adalah kata benda, tidak bisa diakhiri begitu.
+E|バスに 乗る 前に、行き先を 確かめたいです。運転手に 何と 聞きますか。|このバスは 市役所へ 行きますか。~Bus ini ke balai kota?~Memastikan tujuan.|このバスは どこから 来ましたか。~Bus ini datang dari mana?~Yang ditanya tujuan.|市役所は 休みですか。~Balai kota libur?~Tidak menanyakan bus.
+E|タクシーで、ここで 降りたいです。何と 言いますか。|ここで 止めて ください。~Tolong berhenti di sini.~Meminta berhenti.|ここで 乗って ください。~Silakan naik di sini.~Ucapan yang terbalik.|ここに 住んで ください。~Tinggallah di sini.~Tidak relevan.
+E|道が 分からない 人に 道を 聞かれました。あなたも 分かりません。何と 言いますか。|すみません、私も この辺は よく 分からないんです。~Maaf, saya juga kurang tahu daerah ini.~Jujur dan sopan.|いいえ、けっこうです。~Tidak usah, terima kasih.~Itu menolak tawaran.|はい、どうぞ。~Ya, silakan.~Tidak menjawab pertanyaan.
+E|電車の 中で、お年寄りに 席を ゆずります。何と 言いますか。|どうぞ、座って ください。~Silakan duduk.~Menawarkan kursi.|ここに 座っても いいですか。~Boleh saya duduk di sini?~Meminta duduk sendiri.|座らないで ください。~Jangan duduk.~Kebalikan.
+E|駅で 切符を なくしました。駅員に 何と 言いますか。|すみません、切符を なくして しまったんですが。~Maaf, tiket saya hilang.~Melaporkan masalah.|すみません、切符を 拾ったんですが。~Saya menemukan tiket.~Terbalik.|すみません、切符を あげます。~Saya beri Anda tiket.~Tidak sesuai.
+E|込んだ 電車から 降りたいです。前の 人に 何と 言いますか。|すみません、降ります。~Permisi, saya turun.~Meminta jalan dengan sopan.|すみません、乗ります。~Permisi, saya naik.~Dia mau turun.|お先に どうぞ。~Silakan duluan.~Itu mempersilakan orang lain.
+E|友だちを 駅まで 車で 送って あげたいです。何と 言いますか。|駅まで 送りましょうか。~Mau saya antar ke stasiun?~Menawarkan bantuan.|駅まで 送って くれませんか。~Maukah mengantar saya?~Meminta diantar.|駅まで 送って もらいました。~Saya sudah diantar.~Cerita lampau.
+L|駅で女の人が駅員に聞いています。|女：さくら公園へ行きたいんですが。 / 男：3番線の電車に乗って、二つ目の駅で降りてください。|女の人は どこで 降りますか。|二つ目の 駅~stasiun kedua~二つ目の駅で降りて.|三つ目の 駅~stasiun ketiga~3 itu nomor jalur.|次の 駅~stasiun berikutnya~Bukan yang pertama.|四つ目の 駅~stasiun keempat~Tidak disebut.
+L|男の人が道を聞いています。|男：図書館はどこですか。 / 女：この道をまっすぐ行って、信号を左に曲がると、右側にあります。|信号で どちらに 曲がりますか。|左~kiri~信号を左に曲がる.|右~kanan~右側 itu letak gedung sesudah belok.|曲がらない~tidak belok~Disuruh belok.|後ろ~balik~Tidak disebut.
+L|バスの車内放送です。|女：次は中央病院前です。お降りの方はボタンを押してください。|降りる 人は 何を しますか。|ボタンを 押す~menekan tombol~ボタンを押してください.|手を あげる~mengangkat tangan~Tidak disebut.|運転手に 話す~bicara ke sopir~Tidak diminta.|立って 待つ~berdiri menunggu~Tidak diminta.
+L|二人が空港への行き方を話しています。|男：空港まで、電車とバスとどちらがいいですか。 / 女：電車は早いですが、乗りかえが二回あります。荷物が多いならバスが楽ですよ。 / 男：荷物が多いので、そうします。|男の人は 何で 行きますか。|バス~bus~荷物が多いのでそうします, merujuk bus.|電車~kereta~Harus pindah dua kali.|タクシー~taksi~Tidak disebut.|車~mobil~Tidak disebut.
+L|駅の放送です。|男：2番線の電車は、事故のため、20分ほどおくれています。お急ぎの方は、地下鉄をご利用ください。|急いで いる 人は どうしますか。|地下鉄に 乗る~naik kereta bawah tanah~地下鉄をご利用ください.|20分 待つ~menunggu 20 menit~Itu bagi yang tidak terburu-buru.|2番線で 乗る~naik di jalur 2~Jalur itu terlambat.|バスに 乗る~naik bus~Tidak disebut.
+L|会社の前で話しています。|女：駅まで歩きますか。 / 男：今日は足が痛いので、バスに乗ります。 / 女：じゃあ、私は健康のために歩きます。|女の人は どうして 歩きますか。|健康の ためだから~demi kesehatan~健康のために歩きます.|足が 痛いから~karena kaki sakit~Itu si laki-laki.|バスが ないから~tidak ada bus~Tidak disebut.|駅が 近いから~stasiun dekat~Tidak disebut.
+L|電話で待ち合わせを話しています。|男：今、東口にいます。 / 女：えっ、私は西口です。じゃあ、私がそちらへ行きます。|二人は どこで 会いますか。|東口~pintu timur~そちら merujuk posisi laki-laki.|西口~pintu barat~Perempuan akan pindah dari sana.|北口~pintu utara~Tidak disebut.|ホーム~peron~Tidak disebut.
+L|切符売り場で話しています。|女：大阪まで大人一枚と子ども一枚ください。 / 男：大人は800円、子どもは400円です。|全部で いくらですか。|1,200円~1.200 yen~800＋400.|800円~800 yen~Hanya dewasa.|400円~400 yen~Hanya anak.|1,600円~1.600 yen~Itu dua dewasa.
+L|市の交通の案内です。|女：日曜日はまつりのため、駅前の道は午前11時から午後6時まで車が通れません。|車が 通れないのは 何時から 何時までですか。|11時から 18時まで~11.00 sampai 18.00~午前11時から午後6時まで.|6時から 11時まで~06.00 sampai 11.00~Urutannya terbalik.|一日中~seharian~Ada batas jam.|11時から 16時まで~11.00 sampai 16.00~Jam 6 sore = 18.00.
+L|友だちが自転車の話をしています。|男：自転車、どうしたの。 / 女：駅の前に止めたら、持って行かれたの。市の自転車置き場に取りに行かなくちゃ。|女の人は これから どこへ 行きますか。|市の 自転車 置き場~tempat penampungan sepeda kota~取りに行かなくちゃ.|駅の 前~depan stasiun~Tempat parkir tadi.|自転車の 店~toko sepeda~Tidak disebut.|交番~pos polisi~Tidak disebut.
+L|男の人がバス停で聞いています。|男：このバス、市民病院に行きますか。 / 女：いいえ、行きません。向こう側のバス停から15番に乗ってください。|男の人は どう しますか。|向こう側で 15番に 乗る~naik nomor 15 di halte seberang~向こう側のバス停から15番.|この バスに 乗る~naik bus ini~Tidak ke rumah sakit.|ここで 15番を 待つ~menunggu nomor 15 di sini~Haltenya di seberang.|歩いて 行く~jalan kaki~Tidak disebut.
+L|会社で男の人が女の人に話しています。|男：あしたの出張、新幹線は何時ですか。 / 女：8時20分発です。10分前に改札の前で会いましょう。|二人は 何時に 会いますか。|8時10分~08.10~10 menit sebelum 08.20.|8時20分~08.20~Jam berangkat.|8時30分~08.30~Sesudah kereta berangkat.|7時50分~07.50~Itu 30 menit sebelumnya.
+F|notice|🚧|工事の お知らせ|みなと市 道路課|場所=駅前の 橋;期間=2月 1日 〜 2月 20日;通れない 物=車・バイク;通れる 人=歩く 人・自転車を おして 行く 人|車は 川の 上の 新しい 橋を 使って ください。
+Q|工事の あいだ、車は どうしますか。|新しい 橋を 使う~memakai jembatan baru~車は新しい橋を.|駅前の 橋を 使う~memakai jembatan depan stasiun~Sedang dikerjakan.|橋の 前で 待つ~menunggu di depan jembatan~Tidak tertulis.
+Q|駅前の 橋を 通れる 人は だれですか。|自転車を おして 歩く 人~yang menuntun sepeda~自転車をおして行く人.|自転車に 乗って いる 人~yang mengendarai sepeda~Harus dituntun.|バイクの 人~pengendara motor~Tidak boleh.
+F|schedule|🚄|高速バス 時刻表|青山 → 東京|1便=6:00 発 → 11:00 着;2便=9:30 発 → 14:30 着;夜行便=23:00 発 → 6:00 着;料金=昼 4,000円・夜 5,000円|予約は 前の 日の 夜 8時まで。
+Q|昼の バスは 東京まで 何時間 かかりますか。|5時間~5 jam~6.00→11.00.|4時間~4 jam~Itu angka harga.|7時間~7 jam~Itu bus malam.
+Q|朝 早く 東京に 着きたいです。どの バスが いちばん 早く 着きますか。|夜行便~bus malam~Tiba jam 6 pagi.|1便~bus pertama~Tiba jam 11.|2便~bus kedua~Tiba 14.30.
+F|rules|🚲|駐輪場の ルール|北駅 自転車 置き場|料金=1日 150円;時間=5:00 〜 24:00;支払い=帰る ときに 機械で;長く 置ける 日=7日まで|7日を 過ぎた 自転車は 移動します。
+Q|お金は いつ 払いますか。|帰る とき~saat mengambil pulang~帰るときに機械で.|自転車を 置く とき~saat menaruh~Tidak begitu tertulis.|7日の あと~setelah 7 hari~Itu batas simpan.
+Q|3日間 置くと、いくらですか。|450円~450 yen~150×3.|150円~150 yen~Itu 1 hari.|1,050円~1.050 yen~Itu 7 hari.
+F|memo|📝|メモ（ハンさんへ）|高橋より|用事=お客さんの 出迎え;場所=北駅の 中央改札;時間=午後 2時;持ち物=会社の 名前の 紙|電車が おくれたら、私に 電話して ください。
+Q|ハンさんは どこへ 行きますか。|北駅の 中央改札~gerbang utama Stasiun Kita~場所 yang tertulis.|会社~kantor~Dia menjemput di stasiun.|南駅~Stasiun Minami~Tidak tertulis.
+Q|どんな とき、高橋さんに 電話しますか。|電車が おくれた とき~saat kereta terlambat~電車がおくれたら.|お客さんに 会った とき~saat bertemu tamu~Tidak diminta.|紙を 作る とき~saat membuat papan nama~Tidak diminta.
+F|ad|🚗|自動車 学校 入学 キャンペーン|ひばり 教習所|対象=18歳 以上;割引=3月中の 申し込みで 20,000円 引き;言葉=英語・ベトナム語の テキスト あり;送迎=駅から 無料 バス|見学は 毎週 土曜日です。
+Q|20,000円 安く なるのは どんな 人ですか。|3月中に 申し込む 人~yang mendaftar selama Maret~3月中の申し込み.|土曜日に 見学する 人~yang melihat-lihat hari Sabtu~Itu jadwal kunjungan.|バスを 使う 人~pengguna bus~Bus memang gratis.
+Q|駅から 学校まで、どうやって 行けますか。|無料の バス~bus gratis~駅から無料バス.|有料の タクシー~taksi berbayar~Tidak tertulis.|電車~kereta~Dari stasiun ada bus.
+F|mail|✉️|件名：土曜日の 行き方|友だちの アイさんより|電車=中町駅まで;出口=2番 出口;バス=5番の バスで「緑小学校」下車;歩き=バス停から 3分|駅に 着く 時間を 教えて ください。
+Q|中町駅では 何番の 出口を 出ますか。|2番~nomor 2~出口=2番.|5番~nomor 5~Nomor bus.|3番~nomor 3~3 itu menit jalan kaki.
+Q|アイさんは 何を 知りたいですか。|駅に 着く 時間~jam tiba di stasiun~着く時間を教えて.|乗る バスの 番号~nomor bus~Sudah ia tulis.|帰る 時間~jam pulang~Tidak ditanyakan.
