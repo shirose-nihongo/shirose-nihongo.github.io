@@ -1406,6 +1406,9 @@ html{overflow-x:hidden;}
 .kk-t td{padding:5px 6px; border-top:1px solid rgba(255,255,255,.08);}
 .kk-t td:nth-child(2){font-weight:800; color:var(--gold,#fbbf24);}
 .kk-t td:nth-child(3){font-size:11px; opacity:.65;}
+.bp-tbl .kk-t td, .bp-tbl .kk-t td:nth-child(2), .bp-tbl .kk-t td:nth-child(3){font-size:13px; opacity:1; font-weight:500; color:inherit; vertical-align:top; line-height:1.7; min-width:72px;}
+.bp-tbl .kk-t td:first-child{font-weight:800;} .bp-tbl .kk-t td:last-child{color:var(--gold,#fbbf24); font-weight:700;}
+.bp-tbl rt{font-size:.55em;}
 .kk-note{font-size:12px; line-height:1.55; opacity:.85; margin:3px 0;}
 .kk-lesson-card{display:block; width:100%; text-align:left; margin:8px 0 12px; padding:12px 14px; border-radius:14px; border:1px solid var(--pink,#ec4899); background:linear-gradient(135deg,rgba(236,72,153,.16),rgba(139,92,246,.14)); color:inherit; cursor:pointer;}
 .kk-lesson-card b{display:block; font-size:15px; margin-bottom:3px;}
@@ -1598,7 +1601,7 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
 import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261128m";
-import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261129e";
+import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261129f";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261129b";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261129b";
@@ -3418,6 +3421,7 @@ window.showMateri = async (tipe, idx, vno) => {
         ${it.asal ? `<div class="bp-sec"><div class="bp-h">Asal-usul Bentuk</div><div class="bp-b">${_ruby(it.asal)}</div></div>` : ""}
         <div class="bp-sec"><div class="bp-h">${it.asal ? "Fungsi" : "Penjelasan"}</div><div class="bp-b">${_ruby(penjelasan)}</div></div>
         <div class="bp-sec"><div class="bp-h">Rumus Bunpou</div><ul class="bp-rumus">${rumus.map(r => `<li>${_ruby(r)}</li>`).join("")}</ul>${_kk.length ? `<div class="kk-inline" data-kk="${_kk.join(",")}"></div>` : ""}${_kkBtn}</div>
+        ${_bpTabel(it)}
         <div class="bp-sec"><div class="bp-h">Contoh</div>${contohHtml}</div>` : `
         <div style="font-size:14px; margin:12px 0; line-height:1.6; text-align:left; background:rgba(255,255,255,.04); padding:14px; border-radius:10px; white-space:pre-wrap;">${_ruby(penjelasan)}</div>
         ${_kk.length ? `<div class="bp-sec"><div class="bp-h">Perubahan Kata Kerja</div><div class="kk-inline" data-kk="${_kk.join(",")}"></div>${_kkBtn}</div>` : ""}
@@ -3445,6 +3449,11 @@ window.showMateri = async (tipe, idx, vno) => {
 };
 /* ===== Furigana: teks "漢字[かんじ]" → <ruby> (dipakai bunpou JLPT + Perubahan Kata Kerja) ===== */
 function _ruby(t){ return String(t == null ? "" : t).replace(/([\u3400-\u9fff々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>"); }
+/* Tabel ringkasan bunpou (data it.tabel = [{j, h, r, c?}]), gaya sama dengan tabel Perubahan Kata Kerja. */
+function _bpTabel(it){
+  if (!Array.isArray(it.tabel) || !it.tabel.length) return "";
+  return `<div class="bp-sec"><div class="bp-h">📊 Tabel</div>${it.tabel.map(t => `<div class="kk-inl bp-tbl"><div class="kk-inl-h">${_ruby(t.j)}</div><div style="overflow-x:auto"><table class="kk-t"><thead><tr>${t.h.map(c => `<th>${_ruby(c)}</th>`).join("")}</tr></thead><tbody>${t.r.map(b => `<tr>${b.map(c => `<td>${_ruby(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${t.c ? `<div style="font-size:12px;opacity:.8">${_ruby(t.c)}</div>` : ""}</div>`).join("")}</div>`;
+}
 /* Selipan penjelasan Perubahan Kata Kerja di kartu bunpou: aturan tiap golongan + contoh berkanji/furigana. */
 async function _kkFillInline(){
   const boxes = document.querySelectorAll(".kk-inline[data-kk]:not([data-done])");

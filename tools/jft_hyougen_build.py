@@ -94,6 +94,14 @@ for urut, (kode, nama, lv, L, ref) in enumerate(PAKET):
                      'ref': f'表現 {ref} · Bab {bab}',
                      'penjelasan': {'benar': opsi[0][2], 'terjemahan': tj, 'opsi': [{'teks': x[0], 'arti': x[1], 'kenapa': why[i]} for i, x in enumerate(o)]}})
     T['paket'].append({'id': kode, 'judul': f'Paket {awal + urut + 1} · {nama}', 'menit': 20, 'latihan': True, 'soal': soal})
+G = {}; k = None
+for line in open('tools/jft-src/hyougen_gambar.txt', encoding='utf-8'):
+    line = line.strip()
+    if line.startswith('## '): k = line[3:]; G[k] = []
+    elif line and not line.startswith('#'): G[k].append(line)
+for p in T['paket'][awal:]:
+    assert len(G[p['id']]) == len(p['soal']) == 18, p['id']
+    for q, g in zip(p['soal'], G[p['id']]): q['g'] = g
 json.dump(T, open('data/jft/tryout.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 H = [q for p in T['paket'][awal:] for q in p['soal']]
 kunci = collections.Counter((q['lv'], q['o'][q['a']]) for q in H)

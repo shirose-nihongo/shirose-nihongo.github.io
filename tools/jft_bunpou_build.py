@@ -42,6 +42,10 @@ for lv in ('ir0', 'ir1', 'ir2'):
         data.append(d)
     assert [d['bab'] for d in data] == sorted(d['bab'] for d in data)
     assert set(d['bab'] for d in data) == set(range(1, 19)), lv
+    TABEL = json.load(open('tools/jft-src/tabel_catatan.json', encoding='utf-8'))
+    for e in data:
+        t = TABEL.get(f"{lv}:{e['no']}")
+        if t: e['tabel'] = t
     json.dump(data, open(f'data/bunpou-{lv}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     kanji_polos = [d['no'] for d in data if re.search(r'[㐀-鿿]', re.sub(r'[㐀-鿿々]+\[[^\]]+\]', '', d['contoh']))]
     per = [sum(d['bab'] == b for d in data) for b in range(1, 19)]

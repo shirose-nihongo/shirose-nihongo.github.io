@@ -33,6 +33,28 @@
   "bab": 1,
   "kk": [
    "ta"
+  ],
+  "tabel": [
+   {
+    "j": "たところ と たばかり",
+    "h": [
+     "Pola",
+     "Rentang waktu",
+     "Contoh"
+    ],
+    "r": [
+     [
+      "KK-た ＋ ところです",
+      "barusan sekali（maksimal ±5 menit）",
+      "食[た]べたところです"
+     ],
+     [
+      "KK-た ＋ ばかりです",
+      "baru saja（±30 menit ke atas, tanpa batas selama masih terasa baru）",
+      "日本[にほん]に来[き]たばかりです"
+     ]
+    ]
+   }
   ]
  },
  {
@@ -140,7 +162,44 @@
   "contoh": "あの歌手[かしゅ]は声[こえ]がいいし、ダンスも上手[じょうず]です。",
   "arti_contoh": "Penyanyi itu suaranya bagus, menarinya juga pandai.",
   "bab": 2,
-  "kk": []
+  "kk": [],
+  "tabel": [
+   {
+    "j": "Bentuk sebelum ので・のは・し",
+    "h": [
+     "Jenis",
+     "～ので",
+     "～のは",
+     "～し"
+    ],
+    "r": [
+     [
+      "KK",
+      "普通形（丁寧形 juga bisa）＋ので",
+      "普通形＋のは",
+      "普通形＋し"
+     ],
+     [
+      "KSい",
+      "普通形（丁寧形 juga bisa）＋ので",
+      "普通形＋のは",
+      "普通形＋し"
+     ],
+     [
+      "KSな",
+      "～なので（／ですので）",
+      "～なのは",
+      "～だし"
+     ],
+     [
+      "KB",
+      "～なので（／ですので）",
+      "～なのは",
+      "～だし"
+     ]
+    ]
+   }
+  ]
  },
  {
   "no": 109,
@@ -158,7 +217,44 @@
   "contoh": "このあと仕事[しごと]なので、お酒[さけ]は飲[の]めません。",
   "arti_contoh": "Habis ini saya kerja, jadi tidak bisa minum alkohol.",
   "bab": 3,
-  "kk": []
+  "kk": [],
+  "tabel": [
+   {
+    "j": "Bentuk sebelum ので・のは・し",
+    "h": [
+     "Jenis",
+     "～ので",
+     "～のは",
+     "～し"
+    ],
+    "r": [
+     [
+      "KK",
+      "普通形（丁寧形 juga bisa）＋ので",
+      "普通形＋のは",
+      "普通形＋し"
+     ],
+     [
+      "KSい",
+      "普通形（丁寧形 juga bisa）＋ので",
+      "普通形＋のは",
+      "普通形＋し"
+     ],
+     [
+      "KSな",
+      "～なので（／ですので）",
+      "～なのは",
+      "～だし"
+     ],
+     [
+      "KB",
+      "～なので（／ですので）",
+      "～なのは",
+      "～だし"
+     ]
+    ]
+   }
+  ]
  },
  {
   "no": 110,
@@ -211,6 +307,43 @@
   "bab": 3,
   "kk": [
    "jisho"
+  ],
+  "tabel": [
+   {
+    "j": "Bentuk sebelum ので・のは・し",
+    "h": [
+     "Jenis",
+     "～ので",
+     "～のは",
+     "～し"
+    ],
+    "r": [
+     [
+      "KK",
+      "普通形（丁寧形 juga bisa）＋ので",
+      "普通形＋のは",
+      "普通形＋し"
+     ],
+     [
+      "KSい",
+      "普通形（丁寧形 juga bisa）＋ので",
+      "普通形＋のは",
+      "普通形＋し"
+     ],
+     [
+      "KSな",
+      "～なので（／ですので）",
+      "～なのは",
+      "～だし"
+     ],
+     [
+      "KB",
+      "～なので（／ですので）",
+      "～なのは",
+      "～だし"
+     ]
+    ]
+   }
   ]
  },
  {
@@ -326,6 +459,42 @@
   "bab": 5,
   "kk": [
    "kanou"
+  ],
+  "tabel": [
+   {
+    "j": "可能形[かのうけい] dihitung KK 2: bentuk biasanya",
+    "h": [
+     "ます",
+     "辞書形[じしょけい]",
+     "た",
+     "ない",
+     "なかった"
+    ],
+    "r": [
+     [
+      "できます",
+      "できる",
+      "できた",
+      "できない",
+      "できなかった"
+     ],
+     [
+      "おりられます",
+      "おりられる",
+      "おりられた",
+      "おりられない",
+      "おりられなかった"
+     ],
+     [
+      "およげます",
+      "およげる",
+      "およげた",
+      "およげない",
+      "およげなかった"
+     ]
+    ],
+    "c": "Partikelnya が atau は, kurang tepat memakai を."
+   }
   ]
  },
  {
@@ -520,6 +689,38 @@
   "bab": 7,
   "kk": [
    "ta"
+  ],
+  "tabel": [
+   {
+    "j": "～たら（kalau）",
+    "h": [
+     "Jenis",
+     "Bentuk",
+     "Negatif"
+    ],
+    "r": [
+     [
+      "KK",
+      "KK-た ＋ ら",
+      "KK-なかったら"
+     ],
+     [
+      "KB",
+      "KB ＋ だったら",
+      "KB ＋ じゃなかったら"
+     ],
+     [
+      "KSな",
+      "KSな ＋ だったら",
+      "KSな ＋ じゃなかったら"
+     ],
+     [
+      "KSい",
+      "KSい → かったら",
+      "KSい → くなかったら"
+     ]
+    ]
+   }
   ]
  },
  {
@@ -541,6 +742,48 @@
   "bab": 7,
   "kk": [
    "ukemi"
+  ],
+  "tabel": [
+   {
+    "j": "受身形[うけみけい]: bentuk turunannya",
+    "h": [
+     "ます",
+     "ています",
+     "ている",
+     "た",
+     "ました"
+    ],
+    "r": [
+     [
+      "食[た]べられます",
+      "食[た]べられています",
+      "食[た]べられている",
+      "食[た]べられた",
+      "食[た]べられました"
+     ],
+     [
+      "のまれます",
+      "のまれています",
+      "のまれている",
+      "のまれた",
+      "のまれました"
+     ],
+     [
+      "つけられます",
+      "つけられています",
+      "つけられている",
+      "つけられた",
+      "つけられました"
+     ],
+     [
+      "つかわれます",
+      "つかわれています",
+      "つかわれている",
+      "つかわれた",
+      "つかわれました"
+     ]
+    ]
+   }
   ]
  },
  {
@@ -635,7 +878,55 @@
   "contoh": "お正月[しょうがつ]は、何[なに]をするんですか。",
   "arti_contoh": "Tahun baru biasanya melakukan apa?",
   "bab": 9,
-  "kk": []
+  "kk": [],
+  "tabel": [
+   {
+    "j": "普通形 ＋ んです",
+    "h": [
+     "Jenis",
+     "普通形[ふつうけい]",
+     "＋んです"
+    ],
+    "r": [
+     [
+      "KK kamus",
+      "たべる",
+      "たべるんです"
+     ],
+     [
+      "KK ない",
+      "たべない",
+      "たべないんです"
+     ],
+     [
+      "KK た",
+      "たべた",
+      "たべたんです"
+     ],
+     [
+      "KK なかった",
+      "たべなかった",
+      "たべなかったんです"
+     ],
+     [
+      "KSい",
+      "さむい",
+      "さむいんです"
+     ],
+     [
+      "KSな",
+      "きれいだ",
+      "きれいなんです（だ → な）"
+     ],
+     [
+      "KB",
+      "あめだ",
+      "あめなんです（だ → な）"
+     ]
+    ],
+    "c": "んです tidak mengubah arti, hanya suasana: memastikan, menegaskan alasan, atau keadaan."
+   }
+  ]
  },
  {
   "no": 135,
@@ -1394,6 +1685,39 @@
   "bab": 18,
   "kk": [
    "ikou"
+  ],
+  "tabel": [
+   {
+    "j": "Tingkat rencana",
+    "h": [
+     "Pola",
+     "Rasa",
+     "Kira-kira terwujud"
+    ],
+    "r": [
+     [
+      "KK-ます ＋ たい",
+      "baru angan-angan",
+      "30%"
+     ],
+     [
+      "意向形[いこうけい] ＋ と思[おも]います／思[おも]っています",
+      "bermaksud, belum konkret",
+      "50–60%"
+     ],
+     [
+      "KK kamus ＋ つもりです",
+      "rencana sudah disusun",
+      "70–80%"
+     ],
+     [
+      "KK kamus ＋ 予定[よてい]です",
+      "rencana sudah siap（tidak ada bentuk ない＋予定）",
+      "90–95%"
+     ]
+    ],
+    "c": "Persentase hanya gambaran."
+   }
   ]
  },
  {
@@ -1432,6 +1756,33 @@
   "bab": 18,
   "kk": [
    "te"
+  ],
+  "tabel": [
+   {
+    "j": "～てあげます・～てもらいます・～てくれます（perbuatan）",
+    "h": [
+     "Kata kerja",
+     "Pola partikel",
+     "Arah"
+    ],
+    "r": [
+     [
+      "～てあげます",
+      "pemberi は penerima に KK-て あげます",
+      "memberi bantuan"
+     ],
+     [
+      "～てもらいます",
+      "penerima は pemberi に（から）KK-て もらいます",
+      "menerima bantuan"
+     ],
+     [
+      "～てくれます",
+      "pemberi が（わたしに）KK-て くれます",
+      "orang lain membantu kita / orang dekat kita"
+     ]
+    ]
+   }
   ]
  },
  {
@@ -1451,6 +1802,33 @@
   "bab": 18,
   "kk": [
    "te"
+  ],
+  "tabel": [
+   {
+    "j": "～てあげます・～てもらいます・～てくれます（perbuatan）",
+    "h": [
+     "Kata kerja",
+     "Pola partikel",
+     "Arah"
+    ],
+    "r": [
+     [
+      "～てあげます",
+      "pemberi は penerima に KK-て あげます",
+      "memberi bantuan"
+     ],
+     [
+      "～てもらいます",
+      "penerima は pemberi に（から）KK-て もらいます",
+      "menerima bantuan"
+     ],
+     [
+      "～てくれます",
+      "pemberi が（わたしに）KK-て くれます",
+      "orang lain membantu kita / orang dekat kita"
+     ]
+    ]
+   }
   ]
  },
  {
@@ -1470,6 +1848,33 @@
   "bab": 18,
   "kk": [
    "te"
+  ],
+  "tabel": [
+   {
+    "j": "～てあげます・～てもらいます・～てくれます（perbuatan）",
+    "h": [
+     "Kata kerja",
+     "Pola partikel",
+     "Arah"
+    ],
+    "r": [
+     [
+      "～てあげます",
+      "pemberi は penerima に KK-て あげます",
+      "memberi bantuan"
+     ],
+     [
+      "～てもらいます",
+      "penerima は pemberi に（から）KK-て もらいます",
+      "menerima bantuan"
+     ],
+     [
+      "～てくれます",
+      "pemberi が（わたしに）KK-て くれます",
+      "orang lain membantu kita / orang dekat kita"
+     ]
+    ]
+   }
   ]
  }
 ]
