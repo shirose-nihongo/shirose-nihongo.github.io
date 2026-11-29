@@ -1,0 +1,5118 @@
+[
+{
+"q": "「かいしゃ」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"銀行",
+"会社",
+"学校",
+"病院"
+],
+"benar_lama": "会社",
+"ket": {
+"会社": [
+"perusahaan",
+"Benar. かいしゃ ditulis 会社."
+],
+"銀行": [
+"bank",
+"Salah: 銀行 dibaca ぎんこう."
+],
+"学校": [
+"sekolah",
+"Salah: 学校 dibaca がっこう."
+],
+"病院": [
+"rumah sakit",
+"Salah: 病院 dibaca びょういん."
+]
+},
+"catatan": "かいしゃ ditulis 会社."
+},
+{
+"q": "「あした」と おなじ いみは どれですか。",
+"pre": "",
+"o_lama": [
+"つぎの 日",
+"きょうの 日",
+"まえの 日",
+"きのうの 日"
+],
+"benar_lama": "つぎの 日",
+"ket": {
+"つぎの 日": [
+"hari berikutnya",
+"Benar. あした = besok."
+],
+"きょうの 日": [
+"hari ini",
+"Salah: Itu きょう."
+],
+"まえの 日": [
+"hari sebelumnya",
+"Salah: Itu arti kebalikannya."
+],
+"きのうの 日": [
+"hari kemarin",
+"Salah: Itu きのう."
+]
+},
+"catatan": "あした = besok."
+},
+{
+"q": "「やすみ」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"しごとや がっこうが ない 日",
+"おくれた 人",
+"あたらしい 仕事",
+"いちばん いそがしい 日"
+],
+"benar_lama": "しごとや がっこうが ない 日",
+"ket": {
+"しごとや がっこうが ない 日": [
+"hari tanpa kerja/sekolah",
+"Benar. 休み = libur."
+],
+"おくれた 人": [
+"orang yang terlambat",
+"Salah: Tidak berhubungan."
+],
+"あたらしい 仕事": [
+"pekerjaan baru",
+"Salah: Tidak berhubungan."
+],
+"いちばん いそがしい 日": [
+"hari tersibuk",
+"Salah: Kebalikan dari libur."
+]
+},
+"catatan": "休み = libur."
+},
+{
+"q": "「せまい」の はんたいの ことばは どれですか。",
+"pre": "",
+"o_lama": [
+"たかい",
+"ひろい",
+"ながい",
+"おもい"
+],
+"benar_lama": "ひろい",
+"ket": {
+"ひろい": [
+"luas",
+"Benar. せまい (sempit) lawannya ひろい."
+],
+"たかい": [
+"tinggi/mahal",
+"Salah: Lawannya ひくい/やすい."
+],
+"ながい": [
+"panjang",
+"Salah: Lawannya みじかい."
+],
+"おもい": [
+"berat",
+"Salah: Lawannya かるい."
+]
+},
+"catatan": "せまい (sempit) lawannya ひろい."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「かぜを ひいたので、びょういんで くすりを（　）。」",
+"pre": "",
+"o_lama": [
+"あげました",
+"かりました",
+"おくりました",
+"もらいました"
+],
+"benar_lama": "もらいました",
+"ket": {
+"もらいました": [
+"menerima (obat)",
+"Benar. Di rumah sakit pasien mendapat obat."
+],
+"あげました": [
+"memberi",
+"Salah: Pasien bukan pemberi obat."
+],
+"かりました": [
+"meminjam",
+"Salah: Obat tidak dipinjam."
+],
+"おくりました": [
+"mengirim",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Di rumah sakit pasien mendapat obat."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「でんしゃが こんで いて、すわる（　）が ありませんでした。」",
+"pre": "",
+"o_lama": [
+"もの",
+"こと",
+"ところ",
+"とき"
+],
+"benar_lama": "ところ",
+"ket": {
+"ところ": [
+"tempat",
+"Benar. すわるところ = tempat duduk."
+],
+"もの": [
+"benda",
+"Salah: すわるもの tidak dipakai untuk tempat kosong."
+],
+"こと": [
+"hal",
+"Salah: Tidak berarti tempat."
+],
+"とき": [
+"waktu",
+"Salah: Soalnya kereta penuh, yang kurang tempat."
+]
+},
+"catatan": "すわるところ = tempat duduk."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「にもつが おもいので、（　）もって ください。」",
+"pre": "",
+"o_lama": [
+"いっしょに",
+"もっと",
+"ずっと",
+"やっと"
+],
+"benar_lama": "いっしょに",
+"ket": {
+"いっしょに": [
+"bersama-sama",
+"Benar. Minta dibantu membawa."
+],
+"もっと": [
+"lebih lagi",
+"Salah: Berarti minta bawa lebih banyak."
+],
+"ずっと": [
+"jauh lebih",
+"Salah: Bukan untuk permintaan."
+],
+"やっと": [
+"akhirnya",
+"Salah: Tidak untuk permintaan."
+]
+},
+"catatan": "Minta dibantu membawa."
+},
+{
+"q": "「今日」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"こんじつ",
+"こんにち",
+"きょう",
+"いまひ"
+],
+"benar_lama": "きょう",
+"ket": {
+"きょう": [
+"きょう",
+"Benar. 今日 dibaca khusus きょう."
+],
+"こんじつ": [
+"(bacaan salah)",
+"Salah: Bukan bacaan 今日."
+],
+"いまひ": [
+"(bacaan salah)",
+"Salah: Tidak ada."
+],
+"いまび": [
+"(bacaan salah)",
+"Salah: bukan bacaan 今日."
+]
+},
+"catatan": "今日 dibaca khusus きょう.",
+"ganti": {
+"こんにち": "いまび"
+}
+},
+{
+"q": "「会社」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"かしゃ",
+"かいじゃ",
+"かいしゃ",
+"がいしゃ"
+],
+"benar_lama": "かいしゃ",
+"ket": {
+"かいしゃ": [
+"かいしゃ",
+"Benar. 会社 = かいしゃ."
+],
+"かしゃ": [
+"(salah)",
+"Salah: Kurang い."
+],
+"かいじゃ": [
+"(salah)",
+"Salah: しゃ tidak berubah jadi じゃ di sini."
+],
+"がいしゃ": [
+"(salah)",
+"Salah: かい tanpa dakuten."
+]
+},
+"catatan": "会社 = かいしゃ."
+},
+{
+"q": "「駅」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"やく",
+"えき",
+"いき",
+"えぎ"
+],
+"benar_lama": "えき",
+"ket": {
+"えき": [
+"えき",
+"Benar. 駅 = stasiun."
+],
+"やく": [
+"(salah)",
+"Salah: Bukan bacaan 駅."
+],
+"いき": [
+"(salah)",
+"Salah: いき berarti \"pergi/napas\"."
+],
+"えぎ": [
+"(salah)",
+"Salah: Tanpa dakuten."
+]
+},
+"catatan": "駅 = stasiun."
+},
+{
+"q": "「休む」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"でんしゃに のる",
+"ともだちに あう",
+"ごはんを たべる",
+"しごとや がっこうに いかない"
+],
+"benar_lama": "しごとや がっこうに いかない",
+"ket": {
+"しごとや がっこうに いかない": [
+"tidak pergi kerja/sekolah",
+"Benar. 休む = libur/istirahat."
+],
+"でんしゃに のる": [
+"naik kereta",
+"Salah: Itu 乗る."
+],
+"ともだちに あう": [
+"bertemu teman",
+"Salah: Itu 会う."
+],
+"ごはんを たべる": [
+"makan",
+"Salah: Itu 食べる."
+]
+},
+"catatan": "休む = libur/istirahat."
+},
+{
+"q": "「右」の はんたいの かんじは どれですか。",
+"pre": "",
+"o_lama": [
+"左",
+"中",
+"下",
+"上"
+],
+"benar_lama": "左",
+"ket": {
+"左": [
+"kiri",
+"Benar. 右 (kanan) lawannya 左."
+],
+"中": [
+"tengah",
+"Salah: Bukan lawan kanan."
+],
+"下": [
+"bawah",
+"Salah: Lawan 上."
+],
+"上": [
+"atas",
+"Salah: Lawan 下."
+]
+},
+"catatan": "右 (kanan) lawannya 左."
+},
+{
+"q": "A：おはようございます。　B：（　）。",
+"pre": "",
+"o_lama": [
+"さようなら",
+"いただきます",
+"おやすみなさい",
+"おはようございます"
+],
+"benar_lama": "おはようございます",
+"ket": {
+"おはようございます": [
+"Selamat pagi.",
+"Benar. Salam pagi dibalas sama."
+],
+"さようなら": [
+"Selamat tinggal.",
+"Salah: Untuk berpisah."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Sebelum makan."
+],
+"おやすみなさい": [
+"Selamat tidur.",
+"Salah: Sebelum tidur."
+]
+},
+"catatan": "Salam pagi dibalas sama."
+},
+{
+"q": "かいしゃへ バス（　）いきます。",
+"pre": "",
+"o_lama": [
+"で",
+"に",
+"が",
+"を"
+],
+"benar_lama": "で",
+"ket": {
+"で": [
+"dengan (alat)",
+"Benar. Kendaraan: で."
+],
+"に": [
+"ke",
+"Salah: Bus bukan tujuan."
+],
+"が": [
+"penanda subjek",
+"Salah: Bus bukan pelaku."
+],
+"を": [
+"penanda objek",
+"Salah: Bus bukan objek 行く."
+]
+},
+"catatan": "Kendaraan: で."
+},
+{
+"q": "わたしは まい朝 ６時に（　）。",
+"pre": "",
+"o_lama": [
+"おきて",
+"おきない",
+"おきました",
+"おきます"
+],
+"benar_lama": "おきます",
+"ket": {
+"おきます": [
+"bangun",
+"Benar. Kebiasaan: おきます."
+],
+"おきて": [
+"bangun dan…",
+"Salah: Kalimat belum selesai."
+],
+"おきない": [
+"tidak bangun",
+"Salah: Tidak cocok dengan \"setiap pagi jam 6\" yang sopan."
+],
+"おきました": [
+"sudah bangun",
+"Salah: Lampau tidak cocok dengan \"setiap pagi\"."
+]
+},
+"catatan": "Kebiasaan: おきます."
+},
+{
+"q": "きのうは あめ（　）ふって いました。",
+"pre": "",
+"o_lama": [
+"を",
+"が",
+"に",
+"で"
+],
+"benar_lama": "が",
+"ket": {
+"が": [
+"penanda subjek",
+"Benar. Fenomena alam: あめがふる."
+],
+"を": [
+"penanda objek",
+"Salah: ふる tidak punya objek."
+],
+"に": [
+"ke",
+"Salah: Tidak cocok."
+],
+"で": [
+"di",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Fenomena alam: あめがふる."
+},
+{
+"q": "A：すみません、トイレは どこですか。　B：（　）。",
+"pre": "",
+"o_lama": [
+"そうです",
+"あそこです",
+"いいえ",
+"ありがとう"
+],
+"benar_lama": "あそこです",
+"ket": {
+"あそこです": [
+"Di sana.",
+"Benar. Menjawab lokasi."
+],
+"そうです": [
+"Betul.",
+"Salah: Tidak menjawab \"di mana\"."
+],
+"いいえ": [
+"Tidak.",
+"Salah: Tidak menjawab \"di mana\"."
+],
+"ありがとう": [
+"Terima kasih.",
+"Salah: Tidak menjawab."
+]
+},
+"catatan": "Menjawab lokasi."
+},
+{
+"q": "おさきに（　）。",
+"pre": "",
+"o_lama": [
+"ごちそうさま",
+"しつれいします",
+"いただきます",
+"いってきます"
+],
+"benar_lama": "しつれいします",
+"ket": {
+"しつれいします": [
+"permisi",
+"Benar. おさきに しつれいします = saya duluan."
+],
+"ごちそうさま": [
+"terima kasih makanannya",
+"Salah: Sesudah makan."
+],
+"いただきます": [
+"selamat makan",
+"Salah: Sebelum makan."
+],
+"いってきます": [
+"saya berangkat",
+"Salah: Saat keluar rumah."
+]
+},
+"catatan": "おさきに しつれいします = saya duluan."
+},
+{
+"q": "A：ちょっと てつだって いただけませんか。　B：（　）。",
+"pre": "",
+"o_lama": [
+"はい、いいですよ",
+"ごめんください",
+"はい、そうです",
+"いいえ、けっこうです"
+],
+"benar_lama": "はい、いいですよ",
+"ket": {
+"はい、いいですよ": [
+"Ya, boleh.",
+"Benar. Menerima permintaan tolong."
+],
+"ごめんください": [
+"Permisi (di pintu).",
+"Salah: Untuk bertamu."
+],
+"はい、そうです": [
+"Ya, begitu.",
+"Salah: Tidak menjawab permintaan."
+],
+"いいえ、けっこうです": [
+"Tidak usah.",
+"Salah: Dipakai menolak tawaran, bukan permintaan."
+]
+},
+"catatan": "Menerima permintaan tolong."
+},
+{
+"q": "しごとが おわりました。「（　）」",
+"pre": "",
+"o_lama": [
+"おげんきで",
+"いらっしゃいませ",
+"はじめまして",
+"おつかれさまでした"
+],
+"benar_lama": "おつかれさまでした",
+"ket": {
+"おつかれさまでした": [
+"Terima kasih atas kerjanya.",
+"Benar. Salam selesai kerja."
+],
+"おげんきで": [
+"Jaga diri (berpisah lama).",
+"Salah: Untuk perpisahan panjang."
+],
+"いらっしゃいませ": [
+"Selamat datang.",
+"Salah: Ucapan toko."
+],
+"はじめまして": [
+"Salam kenal.",
+"Salah: Pertemuan pertama."
+]
+},
+"catatan": "Salam selesai kerja."
+},
+{
+"q": "もう すこし ゆっくり（　）ください。",
+"pre": "",
+"o_lama": [
+"はなさない",
+"はなす",
+"はなして",
+"はなした"
+],
+"benar_lama": "はなして",
+"ket": {
+"はなして": [
+"bicara (て)",
+"Benar. ～てください."
+],
+"はなさない": [
+"tidak bicara",
+"Salah: ない langsung + ください tidak benar."
+],
+"はなす": [
+"(kamus)",
+"Salah: Perlu bentuk て."
+],
+"はなした": [
+"(lampau)",
+"Salah: Perlu bentuk て."
+]
+},
+"catatan": "～てください."
+},
+{
+"q": "A：（　）　B：いいえ、まだです。",
+"pre": "",
+"o_lama": [
+"ごはんは もう たべましたか",
+"ごはんを たべます",
+"ごはんを つくりますか",
+"ごはんは おいしいですか"
+],
+"benar_lama": "ごはんは もう たべましたか",
+"ket": {
+"ごはんは もう たべましたか": [
+"Sudah makan?",
+"Benar. Jawaban \"belum\" cocok."
+],
+"ごはんを たべます": [
+"Saya makan.",
+"Salah: Bukan pertanyaan yang cocok."
+],
+"ごはんを つくりますか": [
+"Membuat makanan?",
+"Salah: \"Belum\" tidak menjawab ini."
+],
+"ごはんは おいしいですか": [
+"Enak makanannya?",
+"Salah: Tidak dijawab \"belum\"."
+]
+},
+"catatan": "Jawaban \"belum\" cocok."
+},
+{
+"q": "あした テストが あるので、いま べんきょう（　）います。",
+"pre": "",
+"o_lama": [
+"した",
+"して",
+"する",
+"しない"
+],
+"benar_lama": "して",
+"ket": {
+"して": [
+"(belajar) sedang",
+"Benar. ～しています."
+],
+"した": [
+"sudah",
+"Salah: Perlu bentuk て."
+],
+"する": [
+"(kamus)",
+"Salah: Perlu bentuk て."
+],
+"しない": [
+"tidak",
+"Salah: Perlu bentuk て."
+]
+},
+"catatan": "～しています."
+},
+{
+"q": "この にもつを ここに（　）も いいですか。",
+"pre": "",
+"o_lama": [
+"おいて",
+"おかない",
+"おく",
+"おいた"
+],
+"benar_lama": "おいて",
+"ket": {
+"おいて": [
+"menaruh (て)",
+"Benar. ～てもいいですか."
+],
+"おかない": [
+"tidak menaruh",
+"Salah: Bentuknya tidak cocok."
+],
+"おく": [
+"(kamus)",
+"Salah: Perlu bentuk て."
+],
+"おいた": [
+"(lampau)",
+"Salah: Perlu bentuk て."
+]
+},
+"catatan": "～てもいいですか."
+},
+{
+"q": "A：すみません、もういちど おねがいします。　B：（　）。",
+"pre": "",
+"o_lama": [
+"ごめんなさい",
+"はい、わかりました",
+"ありません",
+"いただきます"
+],
+"benar_lama": "はい、わかりました",
+"ket": {
+"はい、わかりました": [
+"Ya, baik.",
+"Benar. Menyanggupi mengulang."
+],
+"ごめんなさい": [
+"Maaf.",
+"Salah: Tidak menyanggupi."
+],
+"ありません": [
+"Tidak ada.",
+"Salah: Tidak menjawab."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Tidak berhubungan."
+]
+},
+"catatan": "Menyanggupi mengulang."
+},
+{
+"q": "すこし 休み（　）ですか。",
+"pre": "",
+"o_lama": [
+"ので",
+"ない",
+"たい",
+"ます"
+],
+"benar_lama": "たい",
+"ket": {
+"たい": [
+"ingin",
+"Benar. 休みたい = ingin istirahat."
+],
+"ので": [
+"karena",
+"Salah: Tidak bisa diikuti ですか di sini."
+],
+"ない": [
+"tidak ada",
+"Salah: Bentuknya salah."
+],
+"ます": [
+"(ます)",
+"Salah: ますですか salah."
+]
+},
+"catatan": "休みたい = ingin istirahat."
+},
+{
+"q": "「びょういん」で なにを しますか。",
+"pre": "",
+"o_lama": [
+"ふくを かう",
+"おかねを おろす",
+"ほんを かりる",
+"びょうきを みて もらう"
+],
+"benar_lama": "びょうきを みて もらう",
+"ket": {
+"びょうきを みて もらう": [
+"diperiksa penyakitnya",
+"Benar. 病院 = rumah sakit."
+],
+"ふくを かう": [
+"membeli baju",
+"Salah: Di toko baju."
+],
+"おかねを おろす": [
+"menarik uang",
+"Salah: Di bank/ATM."
+],
+"ほんを かりる": [
+"meminjam buku",
+"Salah: Di perpustakaan."
+]
+},
+"catatan": "病院 = rumah sakit."
+},
+{
+"q": "「えんりょ」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"おくる",
+"てつだう",
+"さそう",
+"ことわる / がまんする"
+],
+"benar_lama": "ことわる / がまんする",
+"ket": {
+"ことわる / がまんする": [
+"menolak / menahan diri",
+"Benar. 遠慮 = sungkan, menahan diri."
+],
+"おくる": [
+"mengirim",
+"Salah: Itu 送る."
+],
+"てつだう": [
+"membantu",
+"Salah: Itu 手伝う."
+],
+"さそう": [
+"mengajak",
+"Salah: Itu さそう."
+]
+},
+"catatan": "遠慮 = sungkan, menahan diri."
+},
+{
+"q": "「すてき」な ふくは どんな ふくですか。",
+"pre": "",
+"o_lama": [
+"ちいさい ふく",
+"ふるい ふく",
+"よごれた ふく",
+"きれいで すばらしい ふく"
+],
+"benar_lama": "きれいで すばらしい ふく",
+"ket": {
+"きれいで すばらしい ふく": [
+"baju yang indah",
+"Benar. すてき = bagus, menawan."
+],
+"ちいさい ふく": [
+"baju kecil",
+"Salah: Tidak berhubungan."
+],
+"ふるい ふく": [
+"baju lama",
+"Salah: Tidak berhubungan."
+],
+"よごれた ふく": [
+"baju kotor",
+"Salah: Kebalikan kesan baik."
+]
+},
+"catatan": "すてき = bagus, menawan."
+},
+{
+"q": "「だいじょうぶ」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"あぶない",
+"もんだいが ない",
+"たいへんだ",
+"むずかしい"
+],
+"benar_lama": "もんだいが ない",
+"ket": {
+"もんだいが ない": [
+"tidak ada masalah",
+"Benar. 大丈夫 = aman."
+],
+"あぶない": [
+"berbahaya",
+"Salah: Kebalikan."
+],
+"たいへんだ": [
+"gawat",
+"Salah: Kebalikan."
+],
+"むずかしい": [
+"sulit",
+"Salah: Tidak berhubungan."
+]
+},
+"catatan": "大丈夫 = aman."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「バスの じかんを（　）。」",
+"pre": "",
+"o_lama": [
+"あらいます",
+"しらべます",
+"きります",
+"ならいます"
+],
+"benar_lama": "しらべます",
+"ket": {
+"しらべます": [
+"memeriksa",
+"Benar. 調べる = mencari tahu."
+],
+"あらいます": [
+"mencuci",
+"Salah: Jadwal tidak dicuci."
+],
+"きります": [
+"memotong",
+"Salah: Jadwal tidak dipotong."
+],
+"ならいます": [
+"belajar (dari orang)",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "調べる = mencari tahu."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「くすりは しょくご（　）のんで ください。」",
+"pre": "",
+"o_lama": [
+"に",
+"を",
+"が",
+"は"
+],
+"benar_lama": "に",
+"ket": {
+"に": [
+"sesudah (に)",
+"Benar. 食後に = sesudah makan."
+],
+"を": [
+"penanda objek",
+"Salah: 食後 bukan objek."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak cocok."
+],
+"は": [
+"penanda topik",
+"Salah: Tidak wajar di sini."
+]
+},
+"catatan": "食後に = sesudah makan."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「きょうは とても（　）ので、まどを あけました。」",
+"pre": "",
+"o_lama": [
+"ひろい",
+"はやい",
+"あつい",
+"さむい"
+],
+"benar_lama": "あつい",
+"ket": {
+"あつい": [
+"panas",
+"Benar. Panas → buka jendela."
+],
+"ひろい": [
+"luas",
+"Salah: Bukan alasan."
+],
+"はやい": [
+"cepat",
+"Salah: Bukan alasan."
+],
+"さむい": [
+"dingin",
+"Salah: Kalau dingin jendela ditutup."
+]
+},
+"catatan": "Panas → buka jendela."
+},
+{
+"q": "「町」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"いえ",
+"まち",
+"みち",
+"むら"
+],
+"benar_lama": "まち",
+"ket": {
+"まち": [
+"まち",
+"Benar. 町 = kota kecil."
+],
+"いえ": [
+"rumah",
+"Salah: いえ ditulis 家."
+],
+"みち": [
+"jalan",
+"Salah: みち ditulis 道."
+],
+"むら": [
+"desa",
+"Salah: むら ditulis 村."
+]
+},
+"catatan": "町 = kota kecil."
+},
+{
+"q": "「病院」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"びょういん",
+"ひょういん",
+"びよういん",
+"びょうしつ"
+],
+"benar_lama": "びょういん",
+"ket": {
+"びょういん": [
+"びょういん",
+"Benar. 病院."
+],
+"ひょういん": [
+"(salah)",
+"Salah: Kurang dakuten."
+],
+"びよういん": [
+"salon",
+"Salah: 美容院 (びよういん), よ besar."
+],
+"びょうしつ": [
+"kamar sakit",
+"Salah: 病室."
+]
+},
+"catatan": "病院."
+},
+{
+"q": "「電車」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"てんしゃ",
+"でんくるま",
+"でんしゃ",
+"でんしや"
+],
+"benar_lama": "でんしゃ",
+"ket": {
+"でんしゃ": [
+"でんしゃ",
+"Benar. 電車."
+],
+"てんしゃ": [
+"(salah)",
+"Salah: Kurang dakuten."
+],
+"でんくるま": [
+"(salah)",
+"Salah: 車 di sini dibaca しゃ."
+],
+"でんしや": [
+"(salah)",
+"Salah: や kecil."
+]
+},
+"catatan": "電車."
+},
+{
+"q": "「歩く」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"のる",
+"はしる",
+"あしで いどうする",
+"とぶ"
+],
+"benar_lama": "あしで いどうする",
+"ket": {
+"あしで いどうする": [
+"berpindah dengan kaki",
+"Benar. 歩く = berjalan."
+],
+"のる": [
+"naik",
+"Salah: Itu 乗る."
+],
+"はしる": [
+"berlari",
+"Salah: Itu 走る."
+],
+"とぶ": [
+"terbang/melompat",
+"Salah: Itu 飛ぶ."
+]
+},
+"catatan": "歩く = berjalan."
+},
+{
+"q": "「安い」の はんたいの かんじは どれですか。",
+"pre": "",
+"o_lama": [
+"低い",
+"広い",
+"長い",
+"高い"
+],
+"benar_lama": "高い",
+"ket": {
+"高い": [
+"mahal",
+"Benar. 安い lawannya 高い."
+],
+"低い": [
+"rendah",
+"Salah: Lawan 高い (tinggi)."
+],
+"広い": [
+"luas",
+"Salah: Lawan せまい."
+],
+"長い": [
+"panjang",
+"Salah: Lawan 短い."
+]
+},
+"catatan": "安い lawannya 高い."
+},
+{
+"q": "A：どこ（　）いきますか。　B：スーパーです。",
+"pre": "",
+"o_lama": [
+"と",
+"が",
+"を",
+"へ"
+],
+"benar_lama": "へ",
+"ket": {
+"へ": [
+"ke",
+"Benar. へ = arah."
+],
+"と": [
+"dengan",
+"Salah: と bukan arah."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak cocok."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "へ = arah."
+},
+{
+"q": "あしたは 雨（　）ふるでしょう。",
+"pre": "",
+"o_lama": [
+"も",
+"に",
+"を",
+"が"
+],
+"benar_lama": "が",
+"ket": {
+"が": [
+"penanda subjek",
+"Benar. 雨が降る."
+],
+"も": [
+"juga",
+"Salah: Tidak ada hujan lain yang disebut."
+],
+"に": [
+"pada",
+"Salah: Tidak cocok."
+],
+"を": [
+"penanda objek",
+"Salah: 降る tidak punya objek."
+]
+},
+"catatan": "雨が降る."
+},
+{
+"q": "A：この ふくは おいくらですか。　B：（　）。",
+"pre": "",
+"o_lama": [
+"２つです",
+"２時です",
+"２人です",
+"２０００円です"
+],
+"benar_lama": "２０００円です",
+"ket": {
+"２０００円です": [
+"2000 yen.",
+"Benar. Menjawab harga."
+],
+"２つです": [
+"Dua buah.",
+"Salah: Jumlah."
+],
+"２時です": [
+"Jam 2.",
+"Salah: Waktu."
+],
+"２人です": [
+"Dua orang.",
+"Salah: Jumlah orang."
+]
+},
+"catatan": "Menjawab harga."
+},
+{
+"q": "びょういんへ（　）たいです。",
+"pre": "",
+"o_lama": [
+"いき",
+"いく",
+"いって",
+"いった"
+],
+"benar_lama": "いき",
+"ket": {
+"いき": [
+"pergi (ます dicoret)",
+"Benar. 行きたい."
+],
+"いく": [
+"(kamus)",
+"Salah: たい menempel pada bentuk ます."
+],
+"いって": [
+"(て)",
+"Salah: Tidak bisa."
+],
+"いった": [
+"(lampau)",
+"Salah: Tidak bisa."
+]
+},
+"catatan": "行きたい."
+},
+{
+"q": "あついですから、まどを（　）ください。",
+"pre": "",
+"o_lama": [
+"あけない",
+"あけて",
+"あける",
+"あけた"
+],
+"benar_lama": "あけて",
+"ket": {
+"あけて": [
+"buka (て)",
+"Benar. 開けてください."
+],
+"あけない": [
+"tidak buka",
+"Salah: Bentuk salah."
+],
+"あける": [
+"(kamus)",
+"Salah: Perlu bentuk て."
+],
+"あけた": [
+"(lampau)",
+"Salah: Perlu bentuk て."
+]
+},
+"catatan": "開けてください."
+},
+{
+"q": "A：すみません、えきまで どのくらい かかりますか。　B：（　）。",
+"pre": "",
+"o_lama": [
+"だいじょうぶです",
+"あるいて １０ぷんです",
+"３つです",
+"いくらですか"
+],
+"benar_lama": "あるいて １０ぷんです",
+"ket": {
+"あるいて １０ぷんです": [
+"10 menit jalan kaki.",
+"Benar. Menjawab lama."
+],
+"だいじょうぶです": [
+"Tidak apa-apa.",
+"Salah: Tidak menjawab."
+],
+"３つです": [
+"Tiga buah.",
+"Salah: Tidak menjawab."
+],
+"いくらですか": [
+"Berapa harganya?",
+"Salah: Malah bertanya."
+]
+},
+"catatan": "Menjawab lama."
+},
+{
+"q": "バスに のる（　）、カードを タッチして ください。",
+"pre": "",
+"o_lama": [
+"とき",
+"ほど",
+"ところ",
+"まま"
+],
+"benar_lama": "とき",
+"ket": {
+"とき": [
+"ketika",
+"Benar. 乗るとき = saat naik."
+],
+"ほど": [
+"sekitar",
+"Salah: Tidak cocok."
+],
+"ところ": [
+"tempat/tepat akan",
+"Salah: Tidak menyatakan \"saat naik, lakukan\"."
+],
+"まま": [
+"keadaan tetap",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "乗るとき = saat naik."
+},
+{
+"q": "A：おだいじに。　B：（　）。",
+"pre": "",
+"o_lama": [
+"おじゃまします",
+"いただきます",
+"いってきます",
+"ありがとうございます"
+],
+"benar_lama": "ありがとうございます",
+"ket": {
+"ありがとうございます": [
+"Terima kasih.",
+"Benar. Balasan \"semoga lekas sembuh\"."
+],
+"おじゃまします": [
+"Permisi (bertamu).",
+"Salah: Tidak cocok."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Tidak cocok."
+],
+"いってきます": [
+"Saya berangkat.",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Balasan \"semoga lekas sembuh\"."
+},
+{
+"q": "ここで しゃしんを とっても（　）ですか。",
+"pre": "",
+"o_lama": [
+"いや",
+"いたい",
+"いなか",
+"いい"
+],
+"benar_lama": "いい",
+"ket": {
+"いい": [
+"boleh",
+"Benar. ～てもいいですか."
+],
+"いや": [
+"tidak mau",
+"Salah: いやですか bukan minta izin."
+],
+"いたい": [
+"sakit",
+"Salah: Tidak cocok."
+],
+"いなか": [
+"desa",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "～てもいいですか."
+},
+{
+"q": "きのう ともだちと えいがを（　）。",
+"pre": "",
+"o_lama": [
+"みました",
+"みない",
+"みて",
+"みます"
+],
+"benar_lama": "みました",
+"ket": {
+"みました": [
+"menonton (lampau)",
+"Benar. きのう → みました."
+],
+"みない": [
+"tidak menonton",
+"Salah: Tidak sopan dan bukan lampau."
+],
+"みて": [
+"menonton dan…",
+"Salah: Belum selesai."
+],
+"みます": [
+"menonton (kini)",
+"Salah: きのう harus lampau."
+]
+},
+"catatan": "きのう → みました."
+},
+{
+"q": "この みちを まっすぐ いって、つぎの かどを（　）ください。",
+"pre": "",
+"o_lama": [
+"みぎで まがる",
+"みぎへ まがって",
+"みぎへ まがる",
+"みぎが まがる"
+],
+"benar_lama": "みぎへ まがって",
+"ket": {
+"みぎへ まがって": [
+"belok ke kanan (て)",
+"Benar. 曲がってください."
+],
+"みぎで まがる": [
+"belok di kanan (kamus)",
+"Salah: Perlu て, partikel salah."
+],
+"みぎへ まがる": [
+"belok (kamus)",
+"Salah: Perlu bentuk て."
+],
+"みぎが まがる": [
+"(salah)",
+"Salah: が tidak cocok."
+]
+},
+"catatan": "曲がってください."
+},
+{
+"q": "A：のみものは なにに しますか。　B：（　）、おねがいします。",
+"pre": "",
+"o_lama": [
+"おちゃが ある",
+"おちゃを",
+"おちゃに した",
+"おちゃは ない"
+],
+"benar_lama": "おちゃを",
+"ket": {
+"おちゃを": [
+"teh, (tolong)",
+"Benar. おちゃを おねがいします."
+],
+"おちゃが ある": [
+"ada teh",
+"Salah: Bukan cara memesan."
+],
+"おちゃに した": [
+"dijadikan teh (lampau)",
+"Salah: Susunannya salah."
+],
+"おちゃは ない": [
+"tidak ada teh",
+"Salah: Bukan memesan."
+]
+},
+"catatan": "おちゃを おねがいします."
+},
+{
+"q": "あしたは しごとが（　）ので、うちで やすみます。",
+"pre": "",
+"o_lama": [
+"なく",
+"あった",
+"ない",
+"ある"
+],
+"benar_lama": "ない",
+"ket": {
+"ない": [
+"tidak ada",
+"Benar. 仕事がないので."
+],
+"なく": [
+"tidak dan…",
+"Salah: Tidak bisa sebelum ので."
+],
+"あった": [
+"ada (lampau)",
+"Salah: Bertentangan dengan \"besok\"."
+],
+"ある": [
+"ada",
+"Salah: Kalau ada kerja, tidak istirahat."
+]
+},
+"catatan": "仕事がないので."
+},
+{
+"q": "ここは 禁煙です（　）、たばこは すえません。",
+"pre": "",
+"o_lama": [
+"から",
+"けど",
+"でも",
+"のに"
+],
+"benar_lama": "から",
+"ket": {
+"から": [
+"karena",
+"Benar. Alasan larangan."
+],
+"けど": [
+"tetapi",
+"Salah: Hubungannya sebab-akibat."
+],
+"でも": [
+"tetapi",
+"Salah: Tidak bisa setelah です untuk alasan."
+],
+"のに": [
+"padahal",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Alasan larangan."
+},
+{
+"q": "「ひっこし」は どんな ことですか。",
+"pre": "",
+"o_lama": [
+"べつの いえに うつる",
+"あたらしい ふくを かう",
+"しごとを かえる",
+"りょこうに いく"
+],
+"benar_lama": "べつの いえに うつる",
+"ket": {
+"べつの いえに うつる": [
+"pindah rumah",
+"Benar. 引っ越し."
+],
+"あたらしい ふくを かう": [
+"membeli baju",
+"Salah: Tidak berhubungan."
+],
+"しごとを かえる": [
+"ganti kerja",
+"Salah: Itu 転職."
+],
+"りょこうに いく": [
+"bepergian",
+"Salah: Itu 旅行."
+]
+},
+"catatan": "引っ越し."
+},
+{
+"q": "「ちゅうしゃじょう」は どんな ところですか。",
+"pre": "",
+"o_lama": [
+"くるまを とめる ところ",
+"ごはんを たべる ところ",
+"ほんを かりる ところ",
+"でんしゃに のる ところ"
+],
+"benar_lama": "くるまを とめる ところ",
+"ket": {
+"くるまを とめる ところ": [
+"tempat parkir",
+"Benar. 駐車場."
+],
+"ごはんを たべる ところ": [
+"tempat makan",
+"Salah: 食堂."
+],
+"ほんを かりる ところ": [
+"tempat pinjam buku",
+"Salah: 図書館."
+],
+"でんしゃに のる ところ": [
+"tempat naik kereta",
+"Salah: 乗り場/駅."
+]
+},
+"catatan": "駐車場."
+},
+{
+"q": "「れんらく」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"うんてんする",
+"へやを そうじする",
+"でんわや メールで しらせる",
+"かいものを する"
+],
+"benar_lama": "でんわや メールで しらせる",
+"ket": {
+"でんわや メールで しらせる": [
+"memberi tahu lewat telepon/surel",
+"Benar. 連絡."
+],
+"うんてんする": [
+"menyetir",
+"Salah: 運転."
+],
+"へやを そうじする": [
+"membersihkan kamar",
+"Salah: 掃除."
+],
+"かいものを する": [
+"berbelanja",
+"Salah: 買い物."
+]
+},
+"catatan": "連絡."
+},
+{
+"q": "「ていねい」な ことばづかいは どれですか。",
+"pre": "",
+"o_lama": [
+"たのむ よ",
+"はやく して",
+"しろ",
+"おねがい いたします"
+],
+"benar_lama": "おねがい いたします",
+"ket": {
+"おねがい いたします": [
+"Mohon bantuannya (sangat sopan).",
+"Benar. いたします adalah bentuk merendah."
+],
+"たのむ よ": [
+"Tolong ya (santai).",
+"Salah: Terlalu santai."
+],
+"はやく して": [
+"Cepat lakukan.",
+"Salah: Mendesak."
+],
+"しろ": [
+"Lakukan!",
+"Salah: Kasar."
+]
+},
+"catatan": "いたします adalah bentuk merendah."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「にもつが（　）ので、えきまで とりに いきました。」",
+"pre": "",
+"o_lama": [
+"とどけた",
+"とどく",
+"とどいた",
+"とどかない"
+],
+"benar_lama": "とどかない",
+"ket": {
+"とどかない": [
+"belum sampai",
+"Benar. Karena belum sampai, diambil ke stasiun."
+],
+"とどけた": [
+"sudah diantarkan",
+"Salah: Tidak perlu diambil ke stasiun karena belum datang."
+],
+"とどく": [
+"sampai (kamus)",
+"Salah: Tidak jadi alasan mengambil."
+],
+"とどいた": [
+"sudah sampai",
+"Salah: Tidak cocok dengan が dan alasan ini."
+]
+},
+"catatan": "Karena belum sampai, diambil ke stasiun."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「その しごとは わたしが（　）。」",
+"pre": "",
+"o_lama": [
+"やぶります",
+"やすみます",
+"やります",
+"やめます"
+],
+"benar_lama": "やります",
+"ket": {
+"やります": [
+"saya kerjakan",
+"Benar. その仕事は私がやります."
+],
+"やぶります": [
+"merobek",
+"Salah: Tidak cocok."
+],
+"やすみます": [
+"libur",
+"Salah: 休みます tidak memakai pekerjaan sebagai objek di sini."
+],
+"やめます": [
+"berhenti",
+"Salah: やめます berarti tidak mengerjakan lagi; yang wajar \"saya kerjakan\"."
+]
+},
+"catatan": "その仕事は私がやります."
+},
+{
+"q": "（　）に はいる ことばは どれですか。「かぎを（　）、ドアを しめて ください。」",
+"pre": "",
+"o_lama": [
+"わけて",
+"あけて",
+"けして",
+"かけて"
+],
+"benar_lama": "かけて",
+"ket": {
+"かけて": [
+"mengunci",
+"Benar. 鍵をかける."
+],
+"わけて": [
+"membagi",
+"Salah: Tidak cocok."
+],
+"けして": [
+"mematikan",
+"Salah: Tidak untuk kunci."
+],
+"やいて": [
+"membakar",
+"Salah: kunci tidak dibakar."
+]
+},
+"catatan": "鍵をかける.",
+"ganti": {
+"あけて": "やいて"
+}
+},
+{
+"q": "「家賃」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"やぢん",
+"いえがり",
+"やちん",
+"かちん"
+],
+"benar_lama": "やちん",
+"ket": {
+"やちん": [
+"やちん",
+"Benar. 家賃 = sewa rumah."
+],
+"やぢん": [
+"(salah)",
+"Salah: ちん tanpa dakuten."
+],
+"いえがり": [
+"(salah)",
+"Salah: Bukan bacaan ini."
+],
+"かちん": [
+"(salah)",
+"Salah: 家 di sini dibaca や."
+]
+},
+"catatan": "家賃 = sewa rumah."
+},
+{
+"q": "「地震」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"じしゃく",
+"ちじん",
+"ちしん",
+"じしん"
+],
+"benar_lama": "じしん",
+"ket": {
+"じしん": [
+"じしん",
+"Benar. 地震 = gempa."
+],
+"じしゃく": [
+"magnet",
+"Salah: 磁石."
+],
+"ちじん": [
+"(salah)",
+"Salah: 地 di sini dibaca じ."
+],
+"ちしん": [
+"(salah)",
+"Salah: Dakuten salah tempat."
+]
+},
+"catatan": "地震 = gempa."
+},
+{
+"q": "「危ない」の よみかたは どれですか。",
+"pre": "",
+"o_lama": [
+"あたない",
+"あぶない",
+"ありない",
+"あやない"
+],
+"benar_lama": "あぶない",
+"ket": {
+"あぶない": [
+"あぶない",
+"Benar. 危ない."
+],
+"あたない": [
+"(salah)",
+"Salah: Tidak ada."
+],
+"ありない": [
+"(salah)",
+"Salah: Tidak ada."
+],
+"あやない": [
+"(salah)",
+"Salah: Tidak ada."
+]
+},
+"catatan": "危ない."
+},
+{
+"q": "「出口」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"そとへ でる ところ",
+"なかへ はいる ところ",
+"うけつけ",
+"トイレ"
+],
+"benar_lama": "そとへ でる ところ",
+"ket": {
+"そとへ でる ところ": [
+"tempat keluar",
+"Benar. 出口."
+],
+"なかへ はいる ところ": [
+"tempat masuk",
+"Salah: 入口."
+],
+"うけつけ": [
+"resepsionis",
+"Salah: 受付."
+],
+"トイレ": [
+"toilet",
+"Salah: お手洗い."
+]
+},
+"catatan": "出口."
+},
+{
+"q": "「禁止」の いみは どれですか。",
+"pre": "",
+"o_lama": [
+"しなければ ならない",
+"してはいけない",
+"した ほうが いい",
+"してもいい"
+],
+"benar_lama": "してはいけない",
+"ket": {
+"してはいけない": [
+"tidak boleh",
+"Benar. 禁止 = dilarang."
+],
+"しなければ ならない": [
+"harus",
+"Salah: 義務."
+],
+"した ほうが いい": [
+"sebaiknya",
+"Salah: Saran."
+],
+"してもいい": [
+"boleh",
+"Salah: Izin."
+]
+},
+"catatan": "禁止 = dilarang."
+},
+{
+"q": "A：このへんに コンビニは ありますか。　B：はい、（　）。",
+"pre": "",
+"o_lama": [
+"えきで いません",
+"えきの まえに あります",
+"えきを いきます",
+"えきが あります か"
+],
+"benar_lama": "えきの まえに あります",
+"ket": {
+"えきの まえに あります": [
+"Ada di depan stasiun.",
+"Benar. 駅の前にあります."
+],
+"えきで いません": [
+"(salah)",
+"Salah: 駅でいません tidak benar."
+],
+"えきを いきます": [
+"(salah)",
+"Salah: 駅をいきます tidak menjawab."
+],
+"えきが あります か": [
+"(salah)",
+"Salah: 駅がありますか malah bertanya."
+]
+},
+"catatan": "駅の前にあります."
+},
+{
+"q": "ここに くるまを とめては（　）。",
+"pre": "",
+"o_lama": [
+"いいです",
+"できます",
+"いけません",
+"ありません"
+],
+"benar_lama": "いけません",
+"ket": {
+"いけません": [
+"tidak boleh",
+"Benar. ～てはいけません."
+],
+"いいです": [
+"boleh",
+"Salah: ては diikuti larangan."
+],
+"できます": [
+"bisa",
+"Salah: Tidak cocok."
+],
+"ありません": [
+"tidak ada",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "～てはいけません."
+},
+{
+"q": "あした、ひっこしを（　）ので、てつだって いただけませんか。",
+"pre": "",
+"o_lama": [
+"しない",
+"すれば",
+"する",
+"した"
+],
+"benar_lama": "する",
+"ket": {
+"する": [
+"akan melakukan",
+"Benar. 引っ越しをするので."
+],
+"しない": [
+"tidak",
+"Salah: Kalau tidak pindah tak perlu bantuan."
+],
+"すれば": [
+"kalau",
+"Salah: Tidak bisa sebelum ので."
+],
+"した": [
+"sudah",
+"Salah: Waktunya besok."
+]
+},
+"catatan": "引っ越しをするので."
+},
+{
+"q": "A：もしもし、ぎんこうですか。　B：（　）、ちがいます。",
+"pre": "",
+"o_lama": [
+"はい",
+"そう",
+"いいえ",
+"ええ"
+],
+"benar_lama": "いいえ",
+"ket": {
+"いいえ": [
+"Bukan.",
+"Benar. いいえ、ちがいます."
+],
+"はい": [
+"Ya.",
+"Salah: Bertentangan dengan ちがいます."
+],
+"そう": [
+"Betul.",
+"Salah: Bertentangan."
+],
+"ええ": [
+"Ya.",
+"Salah: Bertentangan."
+]
+},
+"catatan": "いいえ、ちがいます."
+},
+{
+"q": "じしんが おきたら、まず つくえの（　）に かくれて ください。",
+"pre": "",
+"o_lama": [
+"そと",
+"となり",
+"うえ",
+"した"
+],
+"benar_lama": "した",
+"ket": {
+"した": [
+"bawah",
+"Benar. Berlindung di bawah meja."
+],
+"そと": [
+"luar",
+"Salah: Meja tidak punya \"luar\" untuk berlindung."
+],
+"となり": [
+"sebelah",
+"Salah: Tidak melindungi."
+],
+"うえ": [
+"atas",
+"Salah: Berbahaya."
+]
+},
+"catatan": "Berlindung di bawah meja."
+},
+{
+"q": "A：すみません、ここに すわっても いいですか。　B：（　）、どうぞ。",
+"pre": "",
+"o_lama": [
+"ええ",
+"いいえ",
+"だめです",
+"いけません"
+],
+"benar_lama": "ええ",
+"ket": {
+"ええ": [
+"ya",
+"Benar. Mengizinkan."
+],
+"いいえ": [
+"tidak",
+"Salah: Bertentangan dengan どうぞ."
+],
+"だめです": [
+"tidak boleh",
+"Salah: Bertentangan."
+],
+"いけません": [
+"tidak boleh",
+"Salah: Bertentangan."
+]
+},
+"catatan": "Mengizinkan."
+},
+{
+"q": "ちょっと（　）ですが、まどを しめて いただけませんか。",
+"pre": "",
+"o_lama": [
+"さむく",
+"さむさ",
+"さむくて",
+"さむい"
+],
+"benar_lama": "さむい",
+"ket": {
+"さむい": [
+"dingin",
+"Benar. 寒いですが."
+],
+"さむく": [
+"(adverbia)",
+"Salah: Tidak bisa sebelum です."
+],
+"さむさ": [
+"rasa dingin",
+"Salah: Tidak wajar."
+],
+"さむくて": [
+"dingin dan",
+"Salah: Tidak bisa sebelum です."
+]
+},
+"catatan": "寒いですが."
+},
+{
+"q": "やちんは まいつき ５日（　）はらって ください。",
+"pre": "",
+"o_lama": [
+"ぐらい",
+"までも",
+"ほどに",
+"までに"
+],
+"benar_lama": "までに",
+"ket": {
+"までに": [
+"paling lambat",
+"Benar. 5日までに払う."
+],
+"ぐらい": [
+"kira-kira",
+"Salah: Tenggat harus jelas."
+],
+"までも": [
+"sampai pun",
+"Salah: Tidak cocok."
+],
+"ほどに": [
+"sebatas",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "5日までに払う."
+},
+{
+"q": "A：しつれいですが、おなまえは？　B：（　）です。",
+"pre": "",
+"o_lama": [
+"リンを",
+"リンの",
+"リンさん",
+"リン"
+],
+"benar_lama": "リン",
+"ket": {
+"リン": [
+"Lin",
+"Benar. Nama + です."
+],
+"リンを": [
+"(+を)",
+"Salah: Partikel tidak diperlukan."
+],
+"リンの": [
+"(+の)",
+"Salah: Tidak diperlukan."
+],
+"リンさん": [
+"Saudara Lin",
+"Salah: さん tidak dipakai untuk diri sendiri."
+]
+},
+"catatan": "Nama + です."
+},
+{
+"q": "この もんだいは むずかしくて、わたしには（　）。",
+"pre": "",
+"o_lama": [
+"わかった",
+"わかって",
+"わかりません",
+"わかります"
+],
+"benar_lama": "わかりません",
+"ket": {
+"わかりません": [
+"tidak mengerti",
+"Benar. Sulit → tidak paham."
+],
+"わかった": [
+"(lampau paham)",
+"Salah: Bertentangan."
+],
+"わかって": [
+"paham dan…",
+"Salah: Belum selesai."
+],
+"わかります": [
+"paham",
+"Salah: Bertentangan."
+]
+},
+"catatan": "Sulit → tidak paham."
+},
+{
+"q": "さいふを おとして しまいました。（　）に いきます。",
+"pre": "",
+"o_lama": [
+"びょういん",
+"スーパー",
+"ぎんこう",
+"こうばん"
+],
+"benar_lama": "こうばん",
+"ket": {
+"こうばん": [
+"pos polisi",
+"Benar. Dompet hilang → 交番."
+],
+"びょういん": [
+"rumah sakit",
+"Salah: Tidak untuk barang hilang."
+],
+"スーパー": [
+"supermarket",
+"Salah: Tidak untuk melapor."
+],
+"ぎんこう": [
+"bank",
+"Salah: Bukan tempat lapor barang jatuh."
+]
+},
+"catatan": "Dompet hilang → 交番."
+},
+{
+"q": "A：おそく なって すみません。　B：いいえ、（　）。",
+"pre": "",
+"o_lama": [
+"だいじょうぶです",
+"いただきます",
+"おねがいします",
+"ごちそうさま"
+],
+"benar_lama": "だいじょうぶです",
+"ket": {
+"だいじょうぶです": [
+"Tidak apa-apa.",
+"Benar. Membalas permintaan maaf."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Tidak cocok."
+],
+"おねがいします": [
+"Tolong.",
+"Salah: Tidak membalas maaf."
+],
+"ごちそうさま": [
+"Terima kasih makanannya.",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Membalas permintaan maaf."
+},
+{
+"q": "この へやは ２人で（　）ことが できます。",
+"pre": "",
+"o_lama": [
+"すむ",
+"すめば",
+"すんだ",
+"すんで"
+],
+"benar_lama": "すむ",
+"ket": {
+"すむ": [
+"tinggal (kamus)",
+"Benar. ～ことができる."
+],
+"すめば": [
+"kalau tinggal",
+"Salah: Perlu bentuk kamus."
+],
+"すんだ": [
+"(lampau)",
+"Salah: Perlu bentuk kamus."
+],
+"すんで": [
+"tinggal dan",
+"Salah: Perlu bentuk kamus."
+]
+},
+"catatan": "～ことができる."
+},
+{
+"q": "じゅうしょを（　）、ここに かいて ください。",
+"pre": "",
+"o_lama": [
+"おしえた",
+"おしえない",
+"おしえて",
+"おしえる"
+],
+"benar_lama": "おしえて",
+"ket": {
+"おしえて": [
+"beri tahu (て)",
+"Benar. 教えて、ここに書いてください: bentuk sambung."
+],
+"おしえた": [
+"(lampau)",
+"Salah: Tidak bisa menyambung."
+],
+"おしえない": [
+"(ない)",
+"Salah: Tidak cocok."
+],
+"おしえる": [
+"(kamus)",
+"Salah: Tidak bisa menyambung."
+]
+},
+"catatan": "教えて、ここに書いてください: bentuk sambung."
+},
+{
+"q": "でんしゃの なかで でんわを して います。ともだちは なんと いいますか。",
+"pre": "",
+"o_lama": [
+"でんしゃの なかでは ちいさい こえで はなしましょう",
+"でんわを かして ください",
+"あしたも でんしゃに のりましょう",
+"おなかが すきました"
+],
+"benar_lama": "でんしゃの なかでは ちいさい こえで はなしましょう",
+"ket": {
+"でんしゃの なかでは ちいさい こえで はなしましょう": [
+"Di kereta bicaralah pelan.",
+"Benar. Menegur soal telepon di kereta."
+],
+"でんわを かして ください": [
+"Pinjamkan telepon.",
+"Salah: Tidak menegur."
+],
+"あしたも でんしゃに のりましょう": [
+"Besok naik kereta lagi.",
+"Salah: Tidak berhubungan."
+],
+"おなかが すきました": [
+"Saya lapar.",
+"Salah: Tidak berhubungan."
+]
+},
+"catatan": "Menegur soal telepon di kereta."
+},
+{
+"q": "友だちが 荷物を 持って___ 。",
+"pre": "",
+"o_lama": [
+"くれました",
+"あげました",
+"やりました",
+"もらいました"
+],
+"benar_lama": "くれました",
+"ket": {
+"くれました": [
+"(teman) membawakan untuk saya",
+"Benar. 友だちが + てくれる."
+],
+"あげました": [
+"memberi bantuan (saya ke orang)",
+"Salah: Arah terbalik."
+],
+"やりました": [
+"memberi (ke bawah)",
+"Salah: Arah terbalik."
+],
+"もらいました": [
+"saya menerima",
+"Salah: もらう memakai 友だちに."
+]
+},
+"catatan": "友だちが + てくれる."
+},
+{
+"q": "バスの なかで おとしよりに せきを ゆずります。なんと いいますか。",
+"pre": "",
+"o_lama": [
+"どうぞ おすわり ください",
+"ただいま",
+"いただきます",
+"ごめんください"
+],
+"benar_lama": "どうぞ おすわり ください",
+"ket": {
+"どうぞ おすわり ください": [
+"Silakan duduk.",
+"Benar. Menawarkan kursi."
+],
+"ただいま": [
+"Saya pulang.",
+"Salah: Tidak cocok."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Tidak cocok."
+],
+"ごめんください": [
+"Permisi (bertamu).",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Menawarkan kursi."
+},
+{
+"q": "おみせの ひとに さいごに なんと いいますか。",
+"pre": "",
+"o_lama": [
+"いってきます",
+"ありがとうございました",
+"おやすみなさい",
+"ただいま"
+],
+"benar_lama": "ありがとうございました",
+"ket": {
+"ありがとうございました": [
+"Terima kasih.",
+"Benar. Ucapan pelanggan saat selesai."
+],
+"いってきます": [
+"Saya berangkat.",
+"Salah: Untuk di rumah."
+],
+"おやすみなさい": [
+"Selamat tidur.",
+"Salah: Tidak cocok."
+],
+"ただいま": [
+"Saya pulang.",
+"Salah: Untuk di rumah."
+]
+},
+"catatan": "Ucapan pelanggan saat selesai."
+},
+{
+"q": "電車が 遅れた___ 、会社に 遅刻しました。",
+"pre": "",
+"o_lama": [
+"なら",
+"けど",
+"より",
+"ので"
+],
+"benar_lama": "ので",
+"ket": {
+"ので": [
+"karena",
+"Benar. Alasan telat."
+],
+"なら": [
+"kalau",
+"Salah: Bukan pengandaian."
+],
+"けど": [
+"tetapi",
+"Salah: Hubungan sebab-akibat."
+],
+"より": [
+"daripada",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Alasan telat."
+},
+{
+"q": "A「しゃちょうは いらっしゃいますか。」 B「いま かいぎ中で ___。」",
+"pre": "",
+"o_lama": [
+"いらっしゃって",
+"いません でした か",
+"おります か",
+"いません"
+],
+"benar_lama": "いません",
+"ganti": {
+"いません": "おりません",
+"いません でした か": "いらっしゃいません"
+},
+"q_baru": null,
+"ket": {
+"おりません": [
+"tidak ada (merendah)",
+"Benar. Atasan sendiri direndahkan di depan tamu: おりません."
+],
+"いらっしゃって": [
+"datang/ada (hormat), bentuk て",
+"Salah: kalimatnya belum selesai."
+],
+"いらっしゃいません": [
+"tidak ada (hormat)",
+"Salah: bentuk hormat tidak dipakai untuk atasan sendiri saat bicara dengan orang luar."
+],
+"おります か": [
+"apakah ada?",
+"Salah: malah bertanya."
+]
+},
+"catatan": "Atasan sendiri direndahkan di depan tamu: おりません."
+},
+{
+"q": "この 本は おもしろ___ です。",
+"pre": "",
+"o_lama": [
+"い",
+"く",
+"いの",
+"いな"
+],
+"benar_lama": "い",
+"ket": {
+"い": [
+"(い)",
+"Benar. おもしろいです."
+],
+"く": [
+"(adverbia)",
+"Salah: Tidak sebelum です."
+],
+"いの": [
+"(+の)",
+"Salah: Tidak benar."
+],
+"いな": [
+"(salah)",
+"Salah: Tidak ada."
+]
+},
+"catatan": "おもしろいです."
+},
+{
+"q": "この 町は 静か___ 、きれいです。",
+"pre": "",
+"o_lama": [
+"く",
+"で",
+"な",
+"に"
+],
+"benar_lama": "で",
+"ket": {
+"で": [
+"dan (な-adj)",
+"Benar. 静かで、きれい."
+],
+"く": [
+"(く)",
+"Salah: Untuk kata sifat い."
+],
+"な": [
+"(な)",
+"Salah: Untuk di depan benda."
+],
+"に": [
+"(に)",
+"Salah: Menjadi adverbia."
+]
+},
+"catatan": "静かで、きれい."
+},
+{
+"q": "A「すみません、ここに すわっても いいですか。」 B「___。ともだちが きます。」",
+"pre": "",
+"o_lama": [
+"すみません、ちょっと…",
+"どうぞ",
+"いいですよ",
+"もちろん"
+],
+"benar_lama": "すみません、ちょっと…",
+"ket": {
+"すみません、ちょっと…": [
+"Maaf, agak… (menolak halus)",
+"Benar. Ada alasan \"teman akan datang\"."
+],
+"どうぞ": [
+"Silakan.",
+"Salah: Bertentangan dengan alasan."
+],
+"いいですよ": [
+"Boleh.",
+"Salah: Bertentangan."
+],
+"もちろん": [
+"Tentu.",
+"Salah: Bertentangan."
+]
+},
+"catatan": "Ada alasan \"teman akan datang\"."
+},
+{
+"q": "A「あした 6じに おきなければ なりません。」 いまの いみは？",
+"pre": "",
+"o_lama": [
+"6じに おきる ひつようが あります",
+"6じに おきました",
+"6じに おきなくても いいです",
+"6じに おきて は いけません"
+],
+"benar_lama": "6じに おきる ひつようが あります",
+"ket": {
+"6じに おきる ひつようが あります": [
+"Perlu bangun jam 6.",
+"Benar. なければなりません = harus."
+],
+"6じに おきました": [
+"Sudah bangun jam 6.",
+"Salah: Bukan lampau."
+],
+"6じに おきなくても いいです": [
+"Tidak perlu bangun.",
+"Salah: Kebalikan."
+],
+"6じに おきて は いけません": [
+"Tidak boleh bangun.",
+"Salah: Kebalikan."
+]
+},
+"catatan": "なければなりません = harus."
+},
+{
+"q": "病院[びょういん]で 医者[いしゃ]：「今日[きょう]はどうしましたか。」\n患者[かんじゃ]：「（　）」",
+"pre": "",
+"o_lama": [
+"きのうから のどが 痛[いた]いんです。",
+"どうぞ お大事[だいじ]に。",
+"病院[びょういん]は 9時[じ]からです。",
+"いいえ、けっこうです。"
+],
+"benar_lama": "きのうから のどが 痛[いた]いんです。",
+"ket": {
+"きのうから のどが 痛[いた]いんです。": [
+"Sejak kemarin tenggorokan sakit.",
+"Benar. Dokter menanyakan keluhan."
+],
+"どうぞ お大事[だいじ]に。": [
+"Lekas sembuh.",
+"Salah: Ucapan dokter/apoteker."
+],
+"病院[びょういん]は 9時[じ]からです。": [
+"RS buka jam 9.",
+"Salah: Tidak menjawab."
+],
+"いいえ、けっこうです。": [
+"Tidak, terima kasih.",
+"Salah: Tidak menjawab."
+]
+},
+"catatan": "Dokter menanyakan keluhan."
+},
+{
+"q": "日本の 夏は 暑い___ 、冬は 寒いです。",
+"pre": "",
+"o_lama": [
+"が",
+"に",
+"で",
+"を"
+],
+"benar_lama": "が",
+"ket": {
+"が": [
+"tetapi (kontras)",
+"Benar. 暑いが、寒い."
+],
+"に": [
+"pada",
+"Salah: Tidak menyambung kalimat."
+],
+"で": [
+"di",
+"Salah: Tidak menyambung."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak menyambung."
+]
+},
+"catatan": "暑いが、寒い."
+},
+{
+"q": "だいじな ことを わすれないように、メモを ___ おきます。",
+"pre": "",
+"o_lama": [
+"かいた",
+"かく",
+"かかない",
+"かいて"
+],
+"benar_lama": "かいて",
+"ket": {
+"かいて": [
+"menulis (て)",
+"Benar. メモを書いておきます."
+],
+"かいた": [
+"(lampau)",
+"Salah: おく perlu bentuk て."
+],
+"かく": [
+"(kamus)",
+"Salah: Perlu bentuk て."
+],
+"かかない": [
+"tidak menulis",
+"Salah: Perlu bentuk て."
+]
+},
+"catatan": "メモを書いておきます."
+},
+{
+"q": "きのう、ともだち___ えいがを みました。",
+"pre": "",
+"o_lama": [
+"に",
+"が",
+"と",
+"は"
+],
+"benar_lama": "と",
+"ket": {
+"と": [
+"bersama",
+"Benar. 友だちと."
+],
+"に": [
+"ke",
+"Salah: \"Kepada teman menonton\" tidak wajar."
+],
+"が": [
+"penanda subjek",
+"Salah: Pelakunya \"saya bersama teman\"."
+],
+"は": [
+"penanda topik",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "友だちと."
+},
+{
+"q": "駅に 着いたら、電話を___ ください。",
+"pre": "",
+"o_lama": [
+"して",
+"する",
+"した",
+"しない"
+],
+"benar_lama": "して",
+"ket": {
+"して": [
+"(telepon) て",
+"Benar. 電話してください."
+],
+"する": [
+"(kamus)",
+"Salah: Perlu bentuk て."
+],
+"した": [
+"tidak",
+"Salah: Bentuk salah."
+],
+"しない": [
+"(lampau)",
+"Salah: Perlu bentuk て."
+]
+},
+"catatan": "電話してください."
+},
+{
+"q": "やすみの ひは うち___ ほんを よみます。",
+"pre": "",
+"o_lama": [
+"と",
+"を",
+"が",
+"で"
+],
+"benar_lama": "で",
+"ket": {
+"で": [
+"di (tempat kegiatan)",
+"Benar. うちで読みます."
+],
+"と": [
+"dan",
+"Salah: Tidak cocok."
+],
+"を": [
+"penanda objek",
+"Salah: Rumah bukan objek."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "うちで読みます."
+},
+{
+"q": "やくそくの じかんに ___ ように、はやく いえを でました。",
+"pre": "",
+"o_lama": [
+"まにあい",
+"まにあう",
+"まにあった",
+"まにあって"
+],
+"benar_lama": "まにあう",
+"ket": {
+"まにあう": [
+"keburu (kamus)",
+"Benar. 間に合うように."
+],
+"まにあい": [
+"(ます)",
+"Salah: ように perlu bentuk kamus."
+],
+"まにあった": [
+"(lampau)",
+"Salah: Tidak untuk tujuan."
+],
+"まにあって": [
+"(て)",
+"Salah: Tidak bisa."
+]
+},
+"catatan": "間に合うように."
+},
+{
+"q": "(Expresi) 仕事が おわって、先に 帰るとき:",
+"pre": "",
+"o_lama": [
+"いらっしゃいませ",
+"はじめまして",
+"お先に 失礼します",
+"いってきます"
+],
+"benar_lama": "お先に 失礼します",
+"ket": {
+"お先に 失礼します": [
+"Saya permisi duluan.",
+"Benar. Pulang lebih dulu."
+],
+"いらっしゃいませ": [
+"Selamat datang.",
+"Salah: Ucapan toko."
+],
+"はじめまして": [
+"Salam kenal.",
+"Salah: Pertemuan pertama."
+],
+"いってきます": [
+"Saya berangkat.",
+"Salah: Saat keluar rumah."
+]
+},
+"catatan": "Pulang lebih dulu."
+},
+{
+"q": "しごとが おわって、さきに かえる とき、なんと いいますか。",
+"pre": "",
+"o_lama": [
+"はじめまして",
+"おじゃまします",
+"おさきに しつれいします",
+"いただきます"
+],
+"benar_lama": "おさきに しつれいします",
+"ket": {
+"おさきに しつれいします": [
+"Saya permisi duluan.",
+"Benar. Pulang lebih dulu."
+],
+"はじめまして": [
+"Salam kenal.",
+"Salah: Pertemuan pertama."
+],
+"おじゃまします": [
+"Permisi masuk.",
+"Salah: Saat bertamu."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Sebelum makan."
+]
+},
+"catatan": "Pulang lebih dulu."
+},
+{
+"q": "あしたの ごご、てんきは ___ でしょう。",
+"pre": "",
+"o_lama": [
+"はれる",
+"はれて",
+"はれ",
+"はれた"
+],
+"benar_lama": "はれる",
+"ket": {
+"はれる": [
+"cerah (kamus)",
+"Benar. はれるでしょう."
+],
+"はれて": [
+"(て)",
+"Salah: Tidak bisa sebelum でしょう."
+],
+"はれ": [
+"(ます dicoret)",
+"Salah: Tidak bisa."
+],
+"はれた": [
+"(sudah)",
+"Salah: Tidak cocok dengan perkiraan besok."
+]
+},
+"catatan": "はれるでしょう."
+},
+{
+"q": "(Expresi) 相手に もう一度 言って ほしい とき:",
+"pre": "",
+"o_lama": [
+"おだいじに",
+"おめでとう",
+"ありがとうございます",
+"もう一度 お願いします"
+],
+"benar_lama": "もう一度 お願いします",
+"ket": {
+"もう一度 お願いします": [
+"Tolong sekali lagi.",
+"Benar. Minta diulang."
+],
+"おだいじに": [
+"Lekas sembuh.",
+"Salah: Tidak cocok."
+],
+"おめでとう": [
+"Selamat.",
+"Salah: Tidak cocok."
+],
+"ありがとうございます": [
+"Terima kasih.",
+"Salah: Tidak minta diulang."
+]
+},
+"catatan": "Minta diulang."
+},
+{
+"q": "(Expresi) 友だちが 病気です。何と 言いますか。",
+"pre": "",
+"o_lama": [
+"ごめんください",
+"よろしく",
+"おめでとう",
+"おだいじに"
+],
+"benar_lama": "おだいじに",
+"ket": {
+"おだいじに": [
+"Lekas sembuh.",
+"Benar. Untuk orang sakit."
+],
+"ごめんください": [
+"Permisi (bertamu).",
+"Salah: Tidak cocok."
+],
+"よろしく": [
+"Mohon bantuannya.",
+"Salah: Tidak cocok."
+],
+"おめでとう": [
+"Selamat.",
+"Salah: Sakit bukan kabar baik."
+]
+},
+"catatan": "Untuk orang sakit."
+},
+{
+"q": "スーパーの アナウンス：「ただいま、たまごが とくべつ ねだんです」。これは どういう いみですか。",
+"pre": "",
+"o_lama": [
+"たまごを かって ください、むりょうです",
+"いま たまごが やすいです",
+"たまごが たかいです",
+"たまごが ありません"
+],
+"benar_lama": "いま たまごが やすいです",
+"ket": {
+"いま たまごが やすいです": [
+"Telur sedang murah.",
+"Benar. 特別値段 = harga khusus."
+],
+"たまごを かって ください、むりょうです": [
+"Telur gratis, belilah.",
+"Salah: Tidak disebut gratis."
+],
+"たまごが たかいです": [
+"Telur mahal.",
+"Salah: Harga khusus berarti diskon."
+],
+"たまごが ありません": [
+"Telur habis.",
+"Salah: Tidak disebut."
+]
+},
+"catatan": "特別値段 = harga khusus."
+},
+{
+"q": "もう 昼ごはんを 食べました___？",
+"pre": "",
+"o_lama": [
+"よ",
+"か",
+"を",
+"が"
+],
+"benar_lama": "か",
+"ket": {
+"か": [
+"(tanya)",
+"Benar. 食べましたか."
+],
+"よ": [
+"(penegasan)",
+"Salah: Bukan pertanyaan."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak di akhir tanya."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak di akhir tanya."
+]
+},
+"catatan": "食べましたか."
+},
+{
+"q": "A「これは なんですか。」 B「それは ___ です。」",
+"pre": "",
+"o_lama": [
+"さんびゃくえんの",
+"じゅうごふん",
+"あした",
+"にほんの おかし"
+],
+"benar_lama": "にほんの おかし",
+"ket": {
+"にほんの おかし": [
+"kue Jepang",
+"Benar. Menjawab \"benda apa\"."
+],
+"さんびゃくえんの": [
+"yang 300 yen",
+"Salah: Tidak lengkap."
+],
+"じゅうごふん": [
+"15 menit",
+"Salah: Bukan benda."
+],
+"あした": [
+"besok",
+"Salah: Bukan benda."
+]
+},
+"catatan": "Menjawab \"benda apa\"."
+},
+{
+"q": "わたしは まいあさ バス___ かいしゃへ いきます。",
+"pre": "",
+"o_lama": [
+"に",
+"で",
+"を",
+"が"
+],
+"benar_lama": "で",
+"ket": {
+"で": [
+"dengan (alat)",
+"Benar. バスで."
+],
+"に": [
+"ke",
+"Salah: Bus bukan tujuan."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak cocok."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "バスで."
+},
+{
+"q": "来月、国へ 帰る___ です。",
+"pre": "",
+"o_lama": [
+"ところ",
+"より",
+"はず",
+"つもり"
+],
+"benar_lama": "つもり",
+"ket": {
+"つもり": [
+"berniat",
+"Benar. 帰るつもりです."
+],
+"ところ": [
+"tepat akan",
+"Salah: 来月 terlalu jauh untuk ところ."
+],
+"より": [
+"daripada",
+"Salah: Bukan."
+],
+"はず": [
+"seharusnya",
+"Salah: Untuk dugaan, bukan niat sendiri."
+]
+},
+"catatan": "帰るつもりです."
+},
+{
+"q": "A「ごはんを たべながら テレビを みます。」 これは どういう いみですか。",
+"pre": "",
+"o_lama": [
+"ごはんの あとで テレビを みます",
+"ごはんを たべません",
+"ごはんと テレビを おなじ ときに します",
+"テレビを みてから ごはんを たべます"
+],
+"benar_lama": "ごはんと テレビを おなじ ときに します",
+"ket": {
+"ごはんと テレビを おなじ ときに します": [
+"Makan dan menonton bersamaan.",
+"Benar. ながら = sambil."
+],
+"ごはんの あとで テレビを みます": [
+"Menonton sesudah makan.",
+"Salah: Itu てから/あとで."
+],
+"ごはんを たべません": [
+"Tidak makan.",
+"Salah: Salah."
+],
+"テレビを みてから ごはんを たべます": [
+"Makan sesudah menonton.",
+"Salah: Urutan, bukan bersamaan."
+]
+},
+"catatan": "ながら = sambil."
+},
+{
+"q": "頭が 痛い___、薬を 飲みました。",
+"pre": "",
+"o_lama": [
+"ので",
+"のに",
+"けど",
+"から です"
+],
+"benar_lama": "ので",
+"ket": {
+"ので": [
+"karena",
+"Benar. Sakit → minum obat."
+],
+"のに": [
+"padahal",
+"Salah: Tidak ada pertentangan."
+],
+"けど": [
+"tetapi",
+"Salah: Hubungan sebab."
+],
+"から です": [
+"(susunan salah)",
+"Salah: からです tidak bisa di tengah."
+]
+},
+"catatan": "Sakit → minum obat."
+},
+{
+"q": "A「どうしたんですか。」 B「かぜを ひいて、きのうから せきが ___。」",
+"pre": "",
+"o_lama": [
+"でます",
+"かきます",
+"ききます",
+"とります"
+],
+"benar_lama": "でます",
+"ket": {
+"でます": [
+"keluar (batuk)",
+"Benar. せきが出る."
+],
+"かきます": [
+"menulis",
+"Salah: Tidak cocok."
+],
+"ききます": [
+"terdengar/bertanya",
+"Salah: Tidak lazim."
+],
+"とります": [
+"mengambil",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "せきが出る."
+},
+{
+"q": "おくれそうです。かいしゃに でんわで なんと いいますか。",
+"pre": "",
+"o_lama": [
+"いま ごはんを たべます",
+"でんしゃが すきです",
+"でんしゃが おくれて います。10ぷんぐらい おくれます",
+"かいしゃを やすみたいです"
+],
+"benar_lama": "でんしゃが おくれて います。10ぷんぐらい おくれます",
+"ket": {
+"でんしゃが おくれて います。10ぷんぐらい おくれます": [
+"Kereta terlambat, saya telat sekitar 10 menit.",
+"Benar. Melapor alasan dan lama."
+],
+"いま ごはんを たべます": [
+"Saya sedang makan.",
+"Salah: Tidak melapor."
+],
+"でんしゃが すきです": [
+"Saya suka kereta.",
+"Salah: Tidak berhubungan."
+],
+"かいしゃを やすみたいです": [
+"Saya mau libur.",
+"Salah: Bukan soal telat."
+]
+},
+"catatan": "Melapor alasan dan lama."
+},
+{
+"q": "A「この ケーキ、おいしそうですね。」 B「ええ、___ みましょう。」",
+"pre": "",
+"o_lama": [
+"たべて",
+"たべない",
+"たべた",
+"たべる"
+],
+"benar_lama": "たべて",
+"ket": {
+"たべて": [
+"makan (て)",
+"Benar. 食べてみる."
+],
+"たべない": [
+"tidak makan",
+"Salah: Tidak bisa."
+],
+"たべた": [
+"(lampau)",
+"Salah: Perlu て."
+],
+"たべる": [
+"(kamus)",
+"Salah: Perlu て."
+]
+},
+"catatan": "食べてみる."
+},
+{
+"q": "A「その ふくは いくらでしたか。」 B「セールで ___ でした。」",
+"pre": "",
+"o_lama": [
+"三千かい",
+"三千人",
+"三千円",
+"三千さい"
+],
+"benar_lama": "三千円",
+"ket": {
+"三千円": [
+"3000 yen",
+"Benar. Harga."
+],
+"三千かい": [
+"3000 kali",
+"Salah: Bukan harga."
+],
+"三千人": [
+"3000 orang",
+"Salah: Bukan harga."
+],
+"三千さい": [
+"3000 tahun (umur)",
+"Salah: Bukan harga."
+]
+},
+"catatan": "Harga."
+},
+{
+"q": "A「この かばんは いくらですか。」 B「___ えんです。」",
+"pre": "",
+"o_lama": [
+"三月",
+"三つ",
+"三千",
+"三人"
+],
+"benar_lama": "三千",
+"ket": {
+"三千": [
+"3000",
+"Benar. 三千円."
+],
+"三月": [
+"Maret",
+"Salah: 三月 bulan."
+],
+"三つ": [
+"tiga buah",
+"Salah: Bukan harga."
+],
+"三人": [
+"tiga orang",
+"Salah: Bukan harga."
+]
+},
+"catatan": "三千円."
+},
+{
+"q": "わたしは 魚___ 好きです。",
+"pre": "",
+"o_lama": [
+"に",
+"で",
+"を",
+"が"
+],
+"benar_lama": "が",
+"ket": {
+"が": [
+"penanda hal disukai",
+"Benar. ～が好き."
+],
+"に": [
+"pada",
+"Salah: Tidak cocok."
+],
+"で": [
+"di",
+"Salah: Tidak cocok."
+],
+"を": [
+"penanda objek",
+"Salah: 好き memakai が."
+]
+},
+"catatan": "～が好き."
+},
+{
+"q": "明日 雨が 降る___ しれません。",
+"pre": "",
+"o_lama": [
+"だけ",
+"か",
+"かも",
+"でも"
+],
+"benar_lama": "かも",
+"ket": {
+"かも": [
+"mungkin",
+"Benar. かもしれない."
+],
+"だけ": [
+"hanya",
+"Salah: Tidak membentuk pola."
+],
+"か": [
+"(か)",
+"Salah: かしれません tidak dipakai di sini."
+],
+"でも": [
+"pun",
+"Salah: Tidak membentuk pola."
+]
+},
+"catatan": "かもしれない."
+},
+{
+"q": "(Expresi) 人の 家を 訪ねて、玄関で 言う ことば:",
+"pre": "",
+"o_lama": [
+"いらっしゃい",
+"さようなら",
+"ごめんください",
+"おかえりなさい"
+],
+"benar_lama": "ごめんください",
+"ket": {
+"ごめんください": [
+"Permisi (di pintu).",
+"Benar. Memanggil tuan rumah."
+],
+"いらっしゃい": [
+"Selamat datang.",
+"Salah: Ucapan tuan rumah."
+],
+"さようなら": [
+"Selamat tinggal.",
+"Salah: Saat berpisah."
+],
+"おかえりなさい": [
+"Selamat datang kembali.",
+"Salah: Menyambut keluarga."
+]
+},
+"catatan": "Memanggil tuan rumah."
+},
+{
+"q": "きゅうに ともだちが きました。「なにも ありませんが、どうぞ。」 つぎの へんじは？",
+"pre": "",
+"o_lama": [
+"ごめんなさい、いりません",
+"ありがとうございます。いただきます",
+"いくらですか",
+"さようなら"
+],
+"benar_lama": "ありがとうございます。いただきます",
+"ket": {
+"ありがとうございます。いただきます": [
+"Terima kasih, saya cicipi.",
+"Benar. Menerima suguhan."
+],
+"ごめんなさい、いりません": [
+"Maaf, tidak perlu.",
+"Salah: Menolak dengan kaku."
+],
+"いくらですか": [
+"Berapa harganya?",
+"Salah: Tidak sopan."
+],
+"さようなら": [
+"Selamat tinggal.",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Menerima suguhan."
+},
+{
+"q": "A：ここに 座っても___ ですか？　B：はい、どうぞ。",
+"pre": "",
+"o_lama": [
+"ある",
+"よく",
+"ない",
+"いい"
+],
+"benar_lama": "いい",
+"ket": {
+"いい": [
+"boleh",
+"Benar. 座ってもいいですか."
+],
+"ある": [
+"ada",
+"Salah: Tidak cocok."
+],
+"よく": [
+"sering",
+"Salah: Tidak cocok."
+],
+"ない": [
+"tidak ada",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "座ってもいいですか."
+},
+{
+"q": "おかしを たべ___ ぎます。 (たべすぎます) と いう いみは？",
+"pre": "",
+"o_lama": [
+"すこし たべます",
+"たくさん たべます",
+"たべません",
+"まだ たべて いません"
+],
+"benar_lama": "たくさん たべます",
+"ket": {
+"たくさん たべます": [
+"makan banyak sekali",
+"Benar. すぎる = berlebihan."
+],
+"すこし たべます": [
+"makan sedikit",
+"Salah: Kebalikan."
+],
+"たべません": [
+"tidak makan",
+"Salah: Salah."
+],
+"まだ たべて いません": [
+"belum makan",
+"Salah: Salah."
+]
+},
+"catatan": "すぎる = berlebihan."
+},
+{
+"q": "A「この バスは えきまえに とまりますか。」 B「はい、___。」",
+"pre": "",
+"o_lama": [
+"とまります",
+"とまって ください ね",
+"とめます",
+"とまりません でした"
+],
+"benar_lama": "とまります",
+"ket": {
+"とまります": [
+"Berhenti.",
+"Benar. はい、とまります."
+],
+"とまって ください ね": [
+"Tolong berhenti ya.",
+"Salah: Permintaan, bukan jawaban."
+],
+"とめます": [
+"Menghentikan.",
+"Salah: とめる transitif."
+],
+"とまりません でした": [
+"Tadi tidak berhenti.",
+"Salah: Bertentangan dengan はい."
+]
+},
+"catatan": "はい、とまります."
+},
+{
+"q": "エアコンを つけ___ 、窓を 閉めて ください。",
+"pre": "",
+"o_lama": [
+"ながら",
+"ても",
+"たら",
+"ないで"
+],
+"benar_lama": "たら",
+"ket": {
+"たら": [
+"setelah",
+"Benar. つけたら、閉めてください."
+],
+"ながら": [
+"sambil",
+"Salah: ながら perlu つけ, maknanya tidak cocok untuk urutan."
+],
+"ないで": [
+"tanpa",
+"Salah: Tidak bisa setelah つけ."
+],
+"ては": [
+"kalau (hal buruk)",
+"Salah: ては tidak diikuti permintaan seperti ini."
+]
+},
+"catatan": "つけたら、閉めてください.",
+"ganti": {
+"ても": "ては"
+}
+},
+{
+"q": "電車___ 乗ります。",
+"pre": "",
+"o_lama": [
+"に",
+"が",
+"で",
+"を"
+],
+"benar_lama": "に",
+"ket": {
+"に": [
+"(naik) に",
+"Benar. 電車に乗る."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak cocok."
+],
+"で": [
+"dengan",
+"Salah: 乗る memakai に."
+],
+"を": [
+"penanda objek",
+"Salah: 乗る memakai に."
+]
+},
+"catatan": "電車に乗る."
+},
+{
+"q": "A「ちょっと すみません、ペンを かして ___。」",
+"pre": "",
+"o_lama": [
+"くれません です",
+"もらいません か いる",
+"あげませんか",
+"もらえませんか"
+],
+"benar_lama": "もらえませんか",
+"ket": {
+"もらえませんか": [
+"bisakah (saya dipinjami)",
+"Benar. 貸してもらえませんか."
+],
+"くれません です": [
+"(susunan salah)",
+"Salah: くれませんです salah."
+],
+"もらいません か いる": [
+"(susunan salah)",
+"Salah: Tidak benar."
+],
+"あげませんか": [
+"tidak mau memberi?",
+"Salah: Arah terbalik."
+]
+},
+"catatan": "貸してもらえませんか."
+},
+{
+"q": "かいしゃで ともだちの しごとを てつだいました。ともだちは なんと いいますか。",
+"pre": "",
+"o_lama": [
+"たすかりました。ありがとうございます",
+"しつれいしました さようなら",
+"おまたせしました",
+"いただきます"
+],
+"benar_lama": "たすかりました。ありがとうございます",
+"ket": {
+"たすかりました。ありがとうございます": [
+"Sangat terbantu, terima kasih.",
+"Benar. Ucapan setelah dibantu."
+],
+"しつれいしました さようなら": [
+"Permisi, selamat tinggal.",
+"Salah: Tidak berterima kasih."
+],
+"おまたせしました": [
+"Maaf menunggu.",
+"Salah: Tidak cocok."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Ucapan setelah dibantu."
+},
+{
+"q": "A「おなかが いっぱいです。」 B「じゃあ、デザートは ___ ですか。」",
+"pre": "",
+"o_lama": [
+"いかが",
+"どこ",
+"なぜ",
+"どなた"
+],
+"benar_lama": "いかが",
+"ket": {
+"いかが": [
+"bagaimana (mau?)",
+"Benar. いかがですか = tawaran sopan."
+],
+"どこ": [
+"di mana",
+"Salah: Tidak menawarkan."
+],
+"なぜ": [
+"mengapa",
+"Salah: Tidak menawarkan."
+],
+"どなた": [
+"siapa",
+"Salah: Untuk orang."
+]
+},
+"catatan": "いかがですか = tawaran sopan."
+},
+{
+"q": "(Expresi) 道を 聞くとき、最初に 言う ことば:",
+"pre": "",
+"o_lama": [
+"ごちそうさま",
+"おめでとう",
+"すみません",
+"いただきます"
+],
+"benar_lama": "すみません",
+"ket": {
+"すみません": [
+"Maaf/permisi.",
+"Benar. Pembuka bertanya jalan."
+],
+"ごちそうさま": [
+"Terima kasih makanannya.",
+"Salah: Tidak cocok."
+],
+"おめでとう": [
+"Selamat.",
+"Salah: Tidak cocok."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Pembuka bertanya jalan."
+},
+{
+"q": "バスで 学校___ 行きます。",
+"pre": "",
+"o_lama": [
+"と",
+"を",
+"に",
+"が"
+],
+"benar_lama": "に",
+"ket": {
+"に": [
+"ke",
+"Benar. 学校に行く."
+],
+"と": [
+"dan",
+"Salah: Tidak cocok."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak untuk tujuan."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "学校に行く."
+},
+{
+"q": "かいしゃの よていひょうを みます。「かいぎ 10:00〜11:00」 かいぎは なんじかん ですか。",
+"pre": "",
+"o_lama": [
+"10じかん",
+"30ぷん",
+"1じかん",
+"2じかん"
+],
+"benar_lama": "1じかん",
+"ket": {
+"1じかん": [
+"1 jam",
+"Benar. 10:00 sampai 11:00."
+],
+"10じかん": [
+"10 jam",
+"Salah: Salah hitung."
+],
+"30ぷん": [
+"30 menit",
+"Salah: Salah hitung."
+],
+"2じかん": [
+"2 jam",
+"Salah: Salah hitung."
+]
+},
+"catatan": "10:00 sampai 11:00."
+},
+{
+"q": "A「しゅくだいは おわりましたか。」 B「いいえ、___ おわって いません。」",
+"pre": "",
+"o_lama": [
+"ぜんぜん あまり",
+"まだ",
+"もう",
+"よく"
+],
+"benar_lama": "まだ",
+"ket": {
+"まだ": [
+"belum",
+"Benar. まだ～ていません."
+],
+"ぜんぜん あまり": [
+"sama sekali tidak terlalu",
+"Salah: Gabungan salah."
+],
+"もう": [
+"sudah",
+"Salah: もう untuk \"sudah\"."
+],
+"よく": [
+"sering",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "まだ～ていません."
+},
+{
+"q": "こうえんで ゴミを すてて います。ちゅういする ことばは どれですか。",
+"pre": "",
+"o_lama": [
+"ここに ゴミを すてないで ください",
+"ゴミは あしたです",
+"ゴミが おいしいです",
+"ここで ゴミを すてて ください"
+],
+"benar_lama": "ここに ゴミを すてないで ください",
+"ket": {
+"ここに ゴミを すてないで ください": [
+"Jangan buang sampah di sini.",
+"Benar. Menegur."
+],
+"ゴミは あしたです": [
+"Sampahnya besok.",
+"Salah: Tidak menegur."
+],
+"ゴミが おいしいです": [
+"Sampahnya enak.",
+"Salah: Tidak masuk akal."
+],
+"ここで ゴミを すてて ください": [
+"Silakan buang di sini.",
+"Salah: Kebalikan."
+]
+},
+"catatan": "Menegur."
+},
+{
+"q": "にもつを おくりたいです。ゆうびんきょくで なんと いいますか。",
+"pre": "",
+"o_lama": [
+"にもつが ありません",
+"この にもつを インドネシアに おくりたいです",
+"この にもつを たべて ください",
+"この にもつは おいしいです"
+],
+"benar_lama": "この にもつを インドネシアに おくりたいです",
+"ket": {
+"この にもつを インドネシアに おくりたいです": [
+"Saya ingin kirim paket ini ke Indonesia.",
+"Benar. Keperluan di kantor pos."
+],
+"にもつが ありません": [
+"Tidak ada paket.",
+"Salah: Tidak cocok."
+],
+"この にもつを たべて ください": [
+"Makanlah paket ini.",
+"Salah: Tidak masuk akal."
+],
+"この にもつは おいしいです": [
+"Paket ini enak.",
+"Salah: Tidak masuk akal."
+]
+},
+"catatan": "Keperluan di kantor pos."
+},
+{
+"q": "でんしゃの ちかてつの ホームで：「ドアが しまります。ごちゅうい ください」。どう しますか。",
+"pre": "",
+"o_lama": [
+"ドアを おす",
+"でんしゃに のる ところ",
+"ドアを あける",
+"ドアに ちかづかない"
+],
+"benar_lama": "ドアに ちかづかない",
+"ket": {
+"ドアに ちかづかない": [
+"tidak mendekati pintu",
+"Benar. Pintu akan menutup."
+],
+"ドアを おす": [
+"mendorong pintu",
+"Salah: Berbahaya."
+],
+"でんしゃに のる ところ": [
+"tempat naik kereta",
+"Salah: Bukan tindakan."
+],
+"ドアを あける": [
+"membuka pintu",
+"Salah: Berbahaya."
+]
+},
+"catatan": "Pintu akan menutup."
+},
+{
+"q": "レジで：A「ふくろは いりますか。」 B「いいえ、___です。」",
+"pre": "",
+"o_lama": [
+"いただきます",
+"ありがとうございます",
+"だいじょうぶ",
+"おじゃまします"
+],
+"benar_lama": "だいじょうぶ",
+"ket": {
+"だいじょうぶ": [
+"tidak usah",
+"Benar. Menolak kantong dengan halus."
+],
+"いただきます": [
+"selamat makan",
+"Salah: Tidak cocok."
+],
+"ありがとうございます": [
+"terima kasih",
+"Salah: \"いいえ、ありがとうございますです\" tidak benar."
+],
+"おじゃまします": [
+"permisi bertamu",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Menolak kantong dengan halus."
+},
+{
+"q": "きのう、友だちと 買い物___。",
+"pre": "",
+"o_lama": [
+"して",
+"します",
+"しません",
+"しました"
+],
+"benar_lama": "しました",
+"ket": {
+"しました": [
+"berbelanja (lampau)",
+"Benar. きのう → しました."
+],
+"して": [
+"berbelanja dan",
+"Salah: Belum selesai."
+],
+"します": [
+"berbelanja (kini)",
+"Salah: きのう harus lampau."
+],
+"しません": [
+"tidak berbelanja (kini)",
+"Salah: Waktunya tidak cocok."
+]
+},
+"catatan": "きのう → しました."
+},
+{
+"q": "今 食べている___ です。",
+"pre": "",
+"o_lama": [
+"こと",
+"だけ",
+"ほう",
+"ところ"
+],
+"benar_lama": "ところ",
+"ket": {
+"ところ": [
+"sedang",
+"Benar. 食べているところ."
+],
+"こと": [
+"hal",
+"Salah: Tidak menyatakan \"sedang\"."
+],
+"だけ": [
+"hanya",
+"Salah: Tidak cocok."
+],
+"ほう": [
+"lebih",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "食べているところ."
+},
+{
+"q": "(Expresi) 食事の 前に 言う ことば:",
+"pre": "",
+"o_lama": [
+"ただいま",
+"ごちそうさま",
+"いただきます",
+"おかえり"
+],
+"benar_lama": "いただきます",
+"ket": {
+"いただきます": [
+"Selamat makan.",
+"Benar. Sebelum makan."
+],
+"ただいま": [
+"Saya pulang.",
+"Salah: Tiba di rumah."
+],
+"ごちそうさま": [
+"Terima kasih makanannya.",
+"Salah: Sesudah makan."
+],
+"おかえり": [
+"Selamat datang kembali.",
+"Salah: Menyambut."
+]
+},
+"catatan": "Sebelum makan."
+},
+{
+"q": "A「ちょっと てつだって もらえませんか。」 B「ええ、___。」",
+"pre": "",
+"o_lama": [
+"いいですよ",
+"どういたしまして",
+"ごちそうさま",
+"ただいま"
+],
+"benar_lama": "いいですよ",
+"ket": {
+"いいですよ": [
+"Boleh.",
+"Benar. Menerima permintaan."
+],
+"どういたしまして": [
+"Sama-sama.",
+"Salah: Balasan terima kasih."
+],
+"ごちそうさま": [
+"Terima kasih makanannya.",
+"Salah: Tidak cocok."
+],
+"ただいま": [
+"Saya pulang.",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Menerima permintaan."
+},
+{
+"q": "あいてが はなす はやさが はやすぎます。なんと いいますか。",
+"pre": "",
+"o_lama": [
+"もう いちど あした おねがいします",
+"もっと おおきく おねがいします",
+"もう すこし ゆっくり おねがいします",
+"もう すこし はやく おねがいします"
+],
+"benar_lama": "もう すこし ゆっくり おねがいします",
+"ket": {
+"もう すこし ゆっくり おねがいします": [
+"Tolong sedikit lebih pelan.",
+"Benar. Lawan bicara terlalu cepat."
+],
+"もう いちど あした おねがいします": [
+"Tolong sekali lagi besok.",
+"Salah: Tidak soal kecepatan."
+],
+"もっと おおきく おねがいします": [
+"Tolong lebih keras.",
+"Salah: Soal volume."
+],
+"もう すこし はやく おねがいします": [
+"Tolong lebih cepat.",
+"Salah: Kebalikan."
+]
+},
+"catatan": "Lawan bicara terlalu cepat."
+},
+{
+"q": "(Expresi) 人に 会って、久しぶりのとき:",
+"pre": "",
+"o_lama": [
+"行ってきます",
+"おやすみなさい",
+"はじめまして",
+"お久しぶりです"
+],
+"benar_lama": "お久しぶりです",
+"ket": {
+"お久しぶりです": [
+"Lama tidak bertemu.",
+"Benar. Bertemu setelah lama."
+],
+"行ってきます": [
+"Saya berangkat.",
+"Salah: Keluar rumah."
+],
+"おやすみなさい": [
+"Selamat tidur.",
+"Salah: Sebelum tidur."
+],
+"はじめまして": [
+"Salam kenal.",
+"Salah: Pertemuan pertama."
+]
+},
+"catatan": "Bertemu setelah lama."
+},
+{
+"q": "A「らいしゅうの かようびは ひまですか。」 B「かようびは ___ あります。」",
+"pre": "",
+"o_lama": [
+"よてい で",
+"よてい が",
+"よてい を",
+"よてい に"
+],
+"benar_lama": "よてい が",
+"ket": {
+"よてい が": [
+"ada acara",
+"Benar. 予定があります."
+],
+"よてい で": [
+"(で)",
+"Salah: Tidak cocok dengan あります."
+],
+"よてい を": [
+"(を)",
+"Salah: あります tidak punya objek."
+],
+"よてい に": [
+"(に)",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "予定があります."
+},
+{
+"q": "日本へ 来て、もう 3年___ なります。",
+"pre": "",
+"o_lama": [
+"が",
+"を",
+"で",
+"に"
+],
+"benar_lama": "に",
+"ket": {
+"に": [
+"menjadi (に)",
+"Benar. 3年になります."
+],
+"が": [
+"penanda subjek",
+"Salah: Lama waktu + になる."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak cocok."
+],
+"で": [
+"di",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "3年になります."
+},
+{
+"q": "かいぎは 3じからです。さんじ ___ に へやに きて ください。",
+"pre": "",
+"o_lama": [
+"ごふんあと",
+"ごにち",
+"ごふんまえ",
+"ごじ"
+],
+"benar_lama": "ごふんまえ",
+"ket": {
+"ごふんまえ": [
+"5 menit sebelum",
+"Benar. 3時の5分前に."
+],
+"ごふんあと": [
+"5 menit sesudah",
+"Salah: 5分後 berarti setelah rapat mulai."
+],
+"ごにち": [
+"5 hari",
+"Salah: Satuan salah."
+],
+"ごじ": [
+"jam 5",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "3時の5分前に."
+},
+{
+"q": "きょうは あめです。かさを ___ いきましょう。",
+"pre": "",
+"o_lama": [
+"もたない",
+"もった",
+"もつ",
+"もって"
+],
+"benar_lama": "もって",
+"ket": {
+"もって": [
+"membawa (て)",
+"Benar. 持って行く."
+],
+"もたない": [
+"tidak membawa",
+"Salah: Bentuk salah."
+],
+"もった": [
+"(lampau)",
+"Salah: Perlu て."
+],
+"もつ": [
+"(kamus)",
+"Salah: Perlu て."
+]
+},
+"catatan": "持って行く."
+},
+{
+"q": "A「でんわばんごうを おしえて ください。」 B「はい、___ です。」",
+"pre": "",
+"o_lama": [
+"１２３４円",
+"５じ３０ぷん",
+"３がつ２０か",
+"０９０の１２３４の５６７８"
+],
+"benar_lama": "０９０の１２３４の５６７８",
+"ket": {
+"０９０の１２３４の５６７８": [
+"090-1234-5678",
+"Benar. Nomor telepon."
+],
+"１２３４円": [
+"1234 yen",
+"Salah: Harga."
+],
+"５じ３０ぷん": [
+"5:30",
+"Salah: Waktu."
+],
+"３がつ２０か": [
+"20 Maret",
+"Salah: Tanggal."
+]
+},
+"catatan": "Nomor telepon."
+},
+{
+"q": "すみません、トイレ___ どこですか？",
+"pre": "",
+"o_lama": [
+"を",
+"に",
+"で",
+"は"
+],
+"benar_lama": "は",
+"ket": {
+"は": [
+"(topik)",
+"Benar. トイレはどこ."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak cocok."
+],
+"に": [
+"ke",
+"Salah: Tidak cocok."
+],
+"で": [
+"di",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "トイレはどこ."
+},
+{
+"q": "日本語を 勉強する___ 日本へ 来ました。",
+"pre": "",
+"o_lama": [
+"ながら",
+"ために",
+"ほど",
+"まで"
+],
+"benar_lama": "ために",
+"ket": {
+"ために": [
+"untuk",
+"Benar. 勉強するために."
+],
+"ながら": [
+"sambil",
+"Salah: Tidak menyatakan tujuan."
+],
+"ほど": [
+"sampai tingkat",
+"Salah: Tidak cocok."
+],
+"まで": [
+"sampai",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "勉強するために."
+},
+{
+"q": "きのうは 天気が よ___ でした。",
+"pre": "",
+"o_lama": [
+"かった",
+"く",
+"くない",
+"い"
+],
+"benar_lama": "かった",
+"ket": {
+"かった": [
+"(lampau い-adj)",
+"Benar. よかったです."
+],
+"く": [
+"(adverbia)",
+"Salah: Tidak sebelum でした."
+],
+"くない": [
+"(く salah)",
+"Salah: Bukan lampau."
+],
+"い": [
+"baik",
+"Salah: よいでした salah."
+]
+},
+"catatan": "よかったです."
+},
+{
+"q": "A「このへんに ATMは ありますか。」 B「あそこの コンビニの ___ に あります。」",
+"pre": "",
+"o_lama": [
+"あした",
+"よる",
+"ひと",
+"なか"
+],
+"benar_lama": "なか",
+"ket": {
+"なか": [
+"dalam",
+"Benar. コンビニの中にあります."
+],
+"あした": [
+"besok",
+"Salah: Bukan tempat."
+],
+"よる": [
+"malam",
+"Salah: Bukan tempat."
+],
+"ひと": [
+"orang",
+"Salah: Bukan tempat."
+]
+},
+"catatan": "コンビニの中にあります."
+},
+{
+"q": "きっぷを なくしました。えきいんに なんと いいますか。",
+"pre": "",
+"o_lama": [
+"この でんしゃは どこへ いきますか",
+"おなかが いたいです",
+"きっぷを なくしました。どう すれば いいですか",
+"きっぷを かいたいです。いくらですか"
+],
+"benar_lama": "きっぷを なくしました。どう すれば いいですか",
+"ket": {
+"きっぷを なくしました。どう すれば いいですか": [
+"Tiket saya hilang, bagaimana?",
+"Benar. Melapor dan minta petunjuk."
+],
+"この でんしゃは どこへ いきますか": [
+"Kereta ini ke mana?",
+"Salah: Tidak soal tiket."
+],
+"おなかが いたいです": [
+"Perut saya sakit.",
+"Salah: Tidak berhubungan."
+],
+"きっぷを かいたいです。いくらですか": [
+"Mau beli tiket, berapa?",
+"Salah: Tidak melaporkan kehilangan."
+]
+},
+"catatan": "Melapor dan minta petunjuk."
+},
+{
+"q": "ともだちの いえに はいる とき、なんと いいますか。",
+"pre": "",
+"o_lama": [
+"ごちそうさまでした",
+"いってきます",
+"いただきます",
+"おじゃまします"
+],
+"benar_lama": "おじゃまします",
+"ket": {
+"おじゃまします": [
+"Permisi (masuk).",
+"Benar. Saat masuk rumah orang."
+],
+"ごちそうさまでした": [
+"Terima kasih makanannya.",
+"Salah: Sesudah makan."
+],
+"いってきます": [
+"Saya berangkat.",
+"Salah: Keluar rumah."
+],
+"いただきます": [
+"Selamat makan.",
+"Salah: Sebelum makan."
+]
+},
+"catatan": "Saat masuk rumah orang."
+},
+{
+"q": "A「バスていは どこですか。」 B「この みちを まっすぐ いって、2つめの かどを ___。」",
+"pre": "",
+"o_lama": [
+"みぎに まがって ください",
+"みぎを たべて ください",
+"みぎに きます ください",
+"みぎが おいしいです"
+],
+"benar_lama": "みぎに まがって ください",
+"ket": {
+"みぎに まがって ください": [
+"Beloklah ke kanan.",
+"Benar. Petunjuk jalan."
+],
+"みぎを たべて ください": [
+"(kalimat aneh)",
+"Salah: \"Makanlah kanan\"."
+],
+"みぎに きます ください": [
+"(susunan salah)",
+"Salah: Tidak benar."
+],
+"みぎが おいしいです": [
+"(kalimat aneh)",
+"Salah: \"Kanannya enak\"."
+]
+},
+"catatan": "Petunjuk jalan."
+},
+{
+"q": "この 薬は 1日に 3回 飲んだ___ いいです。",
+"pre": "",
+"o_lama": [
+"ために",
+"まま",
+"ながら",
+"ほうが"
+],
+"benar_lama": "ほうが",
+"ket": {
+"ほうが": [
+"sebaiknya",
+"Benar. 飲んだほうがいい."
+],
+"ために": [
+"demi",
+"Salah: Tidak membentuk saran."
+],
+"まま": [
+"keadaan tetap",
+"Salah: Tidak cocok."
+],
+"ながら": [
+"sambil",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "飲んだほうがいい."
+},
+{
+"q": "ここで たばこを すって___ です。",
+"pre": "",
+"o_lama": [
+"は いけません",
+"は いけない",
+"も いけません",
+"を いけません"
+],
+"benar_lama": "は いけません",
+"ganti": {},
+"q_baru": "ここで たばこを すって___。",
+"ket": {
+"は いけません": [
+"tidak boleh",
+"Benar. ～てはいけません = dilarang."
+],
+"は いけない": [
+"tidak boleh (bentuk biasa)",
+"Salah: です/ます di tempat umum memakai いけません."
+],
+"も いけません": [
+"pun tidak boleh",
+"Salah: pola larangan memakai ては."
+],
+"を いけません": [
+"(partikel salah)",
+"Salah: を tidak dipakai setelah bentuk て."
+]
+},
+"catatan": "～てはいけません = dilarang."
+},
+{
+"q": "てんいんに ききます。「この ふくの ___ サイズは ありますか。」",
+"pre": "",
+"o_lama": [
+"ちがわ",
+"ちがう",
+"ちがって",
+"ちがい"
+],
+"benar_lama": "ちがう",
+"ket": {
+"ちがう": [
+"(berbeda) ちがう",
+"Benar. ちがうサイズ."
+],
+"ちがわ": [
+"(salah)",
+"Salah: Bukan bentuk yang menerangkan benda."
+],
+"ちがって": [
+"(て)",
+"Salah: Tidak menerangkan benda."
+],
+"ちがい": [
+"(kata benda)",
+"Salah: Perlu の."
+]
+},
+"catatan": "ちがうサイズ."
+},
+{
+"q": "A「すみません、ここで しゃしんを とっても いいですか。」 B「すみません、___。」",
+"pre": "",
+"o_lama": [
+"ここで とって ください",
+"いつも とって います",
+"ここでは とらないで ください",
+"しゃしんが すきです"
+],
+"benar_lama": "ここでは とらないで ください",
+"ket": {
+"ここでは とらないで ください": [
+"Mohon jangan memotret di sini.",
+"Benar. Menolak dengan sopan."
+],
+"ここで とって ください": [
+"Silakan potret di sini.",
+"Salah: Bertentangan dengan すみません."
+],
+"いつも とって います": [
+"Selalu memotret.",
+"Salah: Tidak menjawab."
+],
+"しゃしんが すきです": [
+"Saya suka foto.",
+"Salah: Tidak menjawab."
+]
+},
+"catatan": "Menolak dengan sopan."
+},
+{
+"q": "母に 手伝って___ 。",
+"pre": "",
+"o_lama": [
+"あげました",
+"もらいました",
+"くれました",
+"いただきました"
+],
+"benar_lama": "もらいました",
+"ket": {
+"もらいました": [
+"saya dibantu",
+"Benar. 母に～てもらう."
+],
+"あげました": [
+"memberi bantuan",
+"Salah: Arah terbalik."
+],
+"くれました": [
+"(ibu) memberi",
+"Salah: くれる memakai 母が."
+],
+"いただきました": [
+"menerima (merendah)",
+"Salah: Berlebihan untuk ibu sendiri."
+]
+},
+"catatan": "母に～てもらう."
+},
+{
+"q": "毎朝 7時___ 起きます。",
+"pre": "",
+"o_lama": [
+"を",
+"が",
+"に",
+"で"
+],
+"benar_lama": "に",
+"ket": {
+"に": [
+"pada (jam)",
+"Benar. 7時に."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak cocok."
+],
+"が": [
+"penanda subjek",
+"Salah: Tidak cocok."
+],
+"で": [
+"di",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "7時に."
+},
+{
+"q": "A「この さらを つかっても いいですか。」 B「はい、___。」",
+"pre": "",
+"o_lama": [
+"どうぞ",
+"ごめんなさい",
+"さようなら",
+"おげんきですか"
+],
+"benar_lama": "どうぞ",
+"ket": {
+"どうぞ": [
+"Silakan.",
+"Benar. Mengizinkan."
+],
+"ごめんなさい": [
+"Maaf.",
+"Salah: Tidak mengizinkan dengan jelas."
+],
+"さようなら": [
+"Selamat tinggal.",
+"Salah: Tidak cocok."
+],
+"おげんきですか": [
+"Apa kabar?",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Mengizinkan."
+},
+{
+"q": "音楽を 聞き___ 運転します。",
+"pre": "",
+"o_lama": [
+"たり",
+"て",
+"から",
+"ながら"
+],
+"benar_lama": "ながら",
+"ket": {
+"ながら": [
+"sambil",
+"Benar. 聞きながら."
+],
+"たり": [
+"antara lain",
+"Salah: Tidak menyatakan bersamaan."
+],
+"て": [
+"(て)",
+"Salah: 聞きて salah."
+],
+"から": [
+"setelah/dari",
+"Salah: 聞きから salah."
+]
+},
+"catatan": "聞きながら."
+},
+{
+"q": "A「おさけは のみますか。」 B「いいえ、ぜんぜん ___。」",
+"pre": "",
+"o_lama": [
+"のみました",
+"のみます",
+"のみません",
+"のんで います"
+],
+"benar_lama": "のみません",
+"ket": {
+"のみません": [
+"tidak minum",
+"Benar. ぜんぜん + negatif."
+],
+"のみました": [
+"sudah minum",
+"Salah: Perlu negatif."
+],
+"のみます": [
+"minum",
+"Salah: Perlu negatif."
+],
+"のんで います": [
+"sedang minum",
+"Salah: Perlu negatif."
+]
+},
+"catatan": "ぜんぜん + negatif."
+},
+{
+"q": "先生に 質問___ ください。",
+"pre": "",
+"o_lama": [
+"するなら",
+"しても",
+"して",
+"しないで"
+],
+"benar_lama": "して",
+"ket": {
+"して": [
+"(bertanya) て",
+"Benar. 質問してください."
+],
+"するなら": [
+"kalau",
+"Salah: Tidak bisa sebelum ください."
+],
+"しても": [
+"walau",
+"Salah: Tidak bisa."
+],
+"しないで": [
+"tanpa",
+"Salah: Berarti jangan bertanya, bentuknya harus しないでください; maknanya tidak wajar."
+]
+},
+"catatan": "質問してください."
+},
+{
+"q": "きのう 雨___ 降りました。",
+"pre": "",
+"o_lama": [
+"で",
+"を",
+"が",
+"に"
+],
+"benar_lama": "が",
+"ket": {
+"が": [
+"penanda subjek",
+"Benar. 雨が降る."
+],
+"で": [
+"di",
+"Salah: Tidak cocok."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak cocok."
+],
+"に": [
+"pada",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "雨が降る."
+},
+{
+"q": "おべんとうを あたためて ほしいです。コンビニの てんいんに なんと いいますか。",
+"pre": "",
+"o_lama": [
+"あたためて いただけますか",
+"いくらですか",
+"あたたかいですね",
+"ふくろは いりません"
+],
+"benar_lama": "あたためて いただけますか",
+"ket": {
+"あたためて いただけますか": [
+"Bisakah tolong dihangatkan?",
+"Benar. Permintaan sopan."
+],
+"いくらですか": [
+"Berapa harganya?",
+"Salah: Tidak meminta."
+],
+"あたたかいですね": [
+"Hangat ya.",
+"Salah: Komentar."
+],
+"ふくろは いりません": [
+"Tidak perlu kantong.",
+"Salah: Tidak berhubungan."
+]
+},
+"catatan": "Permintaan sopan."
+},
+{
+"q": "びょういんの うけつけで：「はじめてですか。」 ただしい こたえは？",
+"pre": "",
+"o_lama": [
+"はい、おいしいです",
+"はい、いくらですか",
+"いいえ、ありがとう",
+"はい、はじめてです"
+],
+"benar_lama": "はい、はじめてです",
+"ket": {
+"はい、はじめてです": [
+"Ya, pertama kali.",
+"Benar. Menjawab pertanyaan."
+],
+"はい、おいしいです": [
+"Ya, enak.",
+"Salah: Tidak menjawab."
+],
+"はい、いくらですか": [
+"Ya, berapa?",
+"Salah: Tidak menjawab."
+],
+"いいえ、ありがとう": [
+"Tidak, terima kasih.",
+"Salah: Tidak menjawab."
+]
+},
+"catatan": "Menjawab pertanyaan."
+},
+{
+"q": "A「おなまえは？」 B「___ と いいます。」",
+"pre": "",
+"o_lama": [
+"さんじ",
+"とうきょう",
+"リナ",
+"にほんご"
+],
+"benar_lama": "リナ",
+"ket": {
+"リナ": [
+"Rina",
+"Benar. ～といいます untuk nama."
+],
+"さんじ": [
+"jam 3",
+"Salah: Bukan nama."
+],
+"とうきょう": [
+"Tokyo",
+"Salah: Nama tempat."
+],
+"にほんご": [
+"bahasa Jepang",
+"Salah: Bukan nama."
+]
+},
+"catatan": "～といいます untuk nama."
+},
+{
+"q": "A：何を しましたか？　B：友だち___ 映画を 見ました。",
+"pre": "",
+"o_lama": [
+"が",
+"を",
+"と",
+"に"
+],
+"benar_lama": "と",
+"ket": {
+"と": [
+"bersama",
+"Benar. 友だちと."
+],
+"が": [
+"penanda subjek",
+"Salah: Pelakunya penanya & teman."
+],
+"を": [
+"penanda objek",
+"Salah: Objeknya film."
+],
+"に": [
+"ke",
+"Salah: Tidak wajar."
+]
+},
+"catatan": "友だちと."
+},
+{
+"q": "びょういんで：「あたまが いたいです。」 いしゃは なんと いいますか。",
+"pre": "",
+"o_lama": [
+"どこに いきますか",
+"なにを たべますか",
+"ねつは ありますか",
+"いくらですか"
+],
+"benar_lama": "ねつは ありますか",
+"ket": {
+"ねつは ありますか": [
+"Apakah demam?",
+"Benar. Dokter menggali gejala."
+],
+"どこに いきますか": [
+"Mau ke mana?",
+"Salah: Tidak soal gejala."
+],
+"なにを たべますか": [
+"Makan apa?",
+"Salah: Tidak langsung soal keluhan."
+],
+"いくらですか": [
+"Berapa harganya?",
+"Salah: Tidak cocok."
+]
+},
+"catatan": "Dokter menggali gejala."
+},
+{
+"q": "会社[かいしゃ]で A：「お先[さき]に失礼[しつれい]します。」\nB：「（　）」",
+"pre": "",
+"o_lama": [
+"いってらっしゃい。",
+"お疲[つか]れさまでした。",
+"お帰[かえ]りなさい。",
+"はじめまして。"
+],
+"benar_lama": "お疲[つか]れさまでした。",
+"ket": {
+"お疲[つか]れさまでした。": [
+"Terima kasih atas kerjanya.",
+"Benar. Balasan untuk yang pulang duluan."
+],
+"いってらっしゃい。": [
+"Hati-hati (dari rumah).",
+"Salah: Untuk keluarga yang berangkat."
+],
+"お帰[かえ]りなさい。": [
+"Selamat datang kembali.",
+"Salah: Menyambut pulang."
+],
+"はじめまして。": [
+"Salam kenal.",
+"Salah: Pertemuan pertama."
+]
+},
+"catatan": "Balasan untuk yang pulang duluan."
+},
+{
+"q": "えきで みちを ききます。「すみません、びょういんは ___ ですか。」",
+"pre": "",
+"o_lama": [
+"いくら",
+"だれ",
+"なに",
+"どこ"
+],
+"benar_lama": "どこ",
+"ket": {
+"どこ": [
+"di mana",
+"Benar. Menanyakan tempat."
+],
+"いくら": [
+"berapa",
+"Salah: Harga."
+],
+"だれ": [
+"siapa",
+"Salah: Orang."
+],
+"なに": [
+"apa",
+"Salah: Benda."
+]
+},
+"catatan": "Menanyakan tempat."
+},
+{
+"q": "A：お名前は？　B：アンです。インドネシア___来ました。",
+"pre": "",
+"o_lama": [
+"から",
+"を",
+"で",
+"に"
+],
+"benar_lama": "から",
+"ket": {
+"から": [
+"dari",
+"Benar. インドネシアから."
+],
+"を": [
+"penanda objek",
+"Salah: Tidak cocok."
+],
+"で": [
+"di",
+"Salah: Tidak cocok."
+],
+"に": [
+"ke",
+"Salah: Berarti tujuan."
+]
+},
+"catatan": "インドネシアから."
+},
+{
+"q": "A「あした いっしょに ごはんを たべませんか。」 B「___。」",
+"pre": "",
+"o_lama": [
+"いいですね。ぜひ",
+"すみません、どうぞ",
+"はい、いただきます",
+"いいえ、たべました"
+],
+"benar_lama": "いいですね。ぜひ",
+"ket": {
+"いいですね。ぜひ": [
+"Bagus, mau.",
+"Benar. Menerima ajakan."
+],
+"すみません、どうぞ": [
+"Maaf, silakan.",
+"Salah: Tidak menjawab."
+],
+"はい、いただきます": [
+"Ya, saya terima.",
+"Salah: Dipakai saat menerima makanan."
+],
+"いいえ、たべました": [
+"Tidak, sudah makan (lampau).",
+"Salah: Bukan jawaban untuk besok."
+]
+},
+"catatan": "Menerima ajakan."
+}
+]
