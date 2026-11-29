@@ -3,67 +3,60 @@
 S=[]
 def Q(sec,lv,q,benar,o,tj="",**x): S.append(dict(sec=sec,lv=lv,q=q,benar=benar,o=o,tj=tj,**x))
 
-# ===== 文字と語彙 (9 ir1 + 3 ir2) =====
-Q('vocab','ir1','あしたは 朝が 早いので、今日は 早く ねる（　）。','ことにする = memutuskan sendiri. Pembicara memutuskan tidur cepat.',[
-('ことにします','memutuskan untuk…','Dipakai untuk keputusan sendiri. 例: 毎日歩くことにします。','Benar: tidur cepat adalah keputusan pembicara.'),
-('ことになります','jadinya…, diputuskan pihak lain','Dipakai untuk keputusan dari luar. 例: 転勤することになります。','Salah: tidak ada pihak lain yang memutuskan.'),
-('ようになります','menjadi bisa/terbiasa','Dipakai untuk perubahan bertahap. 例: 話せるようになります。','Salah: ini keputusan malam ini, bukan perubahan bertahap.'),
-('ことがあります','kadang/pernah','Dipakai untuk kejadian yang sesekali. 例: 遅れることがあります。','Salah: tidak cocok dengan 今日は.')])
-Q('vocab','ir1','この 道を まっすぐ 行って、二つ目の かどを 右に（　）ください。','Berbelok = 曲がる.',[
-('曲がって','berbelok','Untuk arah jalan. 例: 左に曲がってください。','Benar: 右に曲がる = belok kanan.'),
-('止まって','berhenti','Untuk berhenti di titik tertentu. 例: 信号で止まってください。','Salah: berhenti memakai で, bukan 右に.'),
-('渡って','menyeberang','Untuk jalan/jembatan, pakai を. 例: 橋を渡ってください。','Salah: yang diseberangi harus ditandai を.'),
-('乗り換えて','ganti kendaraan','Untuk pindah kereta/bus. 例: 次の駅で乗り換えてください。','Salah: ini petunjuk jalan kaki, bukan ganti kereta.')])
-Q('vocab','ir1','来週の 水曜日は 都合が（　）ので、別の 日に して もらえませんか。','都合が悪い = waktunya tidak cocok.',[
-('悪い','tidak cocok (waktu)','都合が悪い dipakai untuk menolak jadwal dengan halus.','Benar: karena itu minta hari lain.'),
-('いい','cocok, bisa','都合がいい = waktunya pas. 例: 土曜日は都合がいいです。','Salah: kalau cocok tidak perlu minta ganti hari.'),
-('ひまな','senggang','ひま dipakai untuk orang/waktu luang. 例: ひまな時。','Salah: tidak berpasangan dengan 都合が.'),
-('忙しい','sibuk','Untuk orang atau jadwal. 例: 仕事が忙しい。','Salah: ungkapan bakunya bukan 都合が忙しい.')])
-Q('vocab','ir1','熱は ありませんが、のどが（　）、せきも 出ます。','Tenggorokan sakit = のどが痛い, disambung bentuk くて.',[
-('痛くて','sakit','～が痛い untuk nyeri. 例: 頭が痛くて寝られません。','Benar: gejala disambung dengan くて.'),
-('寒くて','dingin (udara/badan)','Untuk rasa dingin. 例: 今日は寒くて外に出たくないです。','Salah: tenggorokan tidak disebut 寒い.'),
-('重くて','berat','Untuk benda atau badan terasa berat. 例: かばんが重いです。','Salah: bukan gejala tenggorokan yang lazim.'),
-('眠くて','mengantuk','Untuk kantuk, bukan bagian tubuh. 例: 眠くて勉強できません。','Salah: tenggorokan tidak mengantuk.')])
-Q('vocab','ir1','「欠勤」の 意味に いちばん 近いのは どれですか。','欠勤 = tidak masuk kerja.',[
-('仕事を 休むこと','tidak masuk kerja','Istilah kantor di jadwal/laporan. 例: 欠勤の連絡。','Benar: 欠 = kurang/absen, 勤 = bekerja.'),
-('仕事に 遅れること','terlambat kerja','Istilahnya 遅刻. 例: 遅刻しました。','Salah: ini arti 遅刻.'),
-('早く 帰ること','pulang lebih awal','Istilahnya 早退. 例: 熱があるので早退します。','Salah: ini arti 早退.'),
-('長く 働くこと','lembur','Istilahnya 残業. 例: 今日は残業です。','Salah: ini arti 残業.')])
-Q('vocab','ir1','電車が 事故で 30分 おくれました。駅で（　）を もらいました。','Bukti keterlambatan dari stasiun = 遅延証明書.',[
-('遅延証明書','surat keterangan kereta terlambat','Diminta di stasiun untuk ditunjukkan ke kantor/sekolah.','Benar: sesuai situasi kereta terlambat.'),
-('領収書','kuitansi','Bukti pembayaran. 例: 領収書をください。','Salah: tidak ada pembayaran.'),
-('保険証','kartu asuransi','Dibawa ke rumah sakit.','Salah: tidak berkaitan dengan kereta.'),
-('申込書','formulir pendaftaran','Untuk mendaftar sesuatu. 例: 申込書を書きます。','Salah: tidak sedang mendaftar.')])
-Q('vocab','ir1','この 薬は 一日 三回、食事の あとで（　）ください。','Minum obat = 薬を飲む.',[
-('飲んで','minum','Obat telan memakai 飲む.','Benar: obat diminum setelah makan.'),
-('食べて','makan','Untuk makanan. 例: 朝ご飯を食べます。','Salah: obat tidak memakai 食べる.'),
-('ぬって','mengoleskan','Untuk salep. 例: この薬をぬってください。','Salah: salep tidak terikat "setelah makan".'),
-('はって','menempelkan','Untuk koyo/plester. 例: シップをはります。','Salah: ini obat minum tiga kali sehari.')])
-Q('vocab','ir1','すみません、この 書類の 書き方が よく 分からないので、（　）いただけませんか。','Minta diajari = 教えていただけませんか.',[
-('教えて','mengajari, memberi tahu','Permintaan sopan: ～ていただけませんか.','Benar: lawan bicara yang mengajari.'),
-('習って','belajar dari orang','Subjeknya yang belajar. 例: 先生に習います。','Salah: berarti meminta lawan bicara belajar.'),
-('覚えて','menghafal','Untuk mengingat. 例: 名前を覚えます。','Salah: bukan bantuan yang diminta.'),
-('調べて','mencari tahu','Untuk menyelidiki. 例: 時間を調べます。','Salah: yang diminta diajari, bukan menyuruh orang menyelidiki.')])
-Q('vocab','ir1','ごみは 決まった 曜日の 朝、決まった 場所に（　）ください。','Membuang sampah ke tempat pengumpulan = ごみを出す.',[
-('出して','mengeluarkan (sampah)','ごみを出す = menaruh sampah di titik angkut.','Benar: ini ungkapan baku aturan sampah.'),
-('置いて行って','menaruh lalu pergi','Untuk meninggalkan barang. 例: 荷物を置いて行きます。','Salah: kurang tepat, bukan istilah aturan sampah.'),
-('落として','menjatuhkan','Untuk barang jatuh/hilang. 例: さいふを落としました。','Salah: artinya menjatuhkan.'),
-('しまって','menyimpan','Untuk memasukkan ke tempat simpan. 例: 服をしまいます。','Salah: sampah tidak disimpan.')])
-Q('vocab','ir2','来月から 新しい 工場で 働く（　）。会社が 決めました。','Keputusan dari perusahaan = ことになる.',[
-('ことになりました','diputuskan bahwa…','Keputusan dari luar diri. 例: 引っ越すことになりました。','Benar: 会社が決めました.'),
-('ことにしました','saya memutuskan…','Keputusan sendiri.','Salah: yang memutuskan perusahaan.'),
-('ようにしています','berusaha rutin','Kebiasaan yang diupayakan. 例: 野菜を食べるようにしています。','Salah: bukan kebiasaan.'),
-('ばかりです','baru saja','Pakai bentuk た. 例: 来たばかりです。','Salah: kejadiannya bulan depan.')])
-Q('vocab','ir2','この 建物の 中では たばこを すうことが（　）されています。','禁止されている = dilarang.',[
-('禁止','larangan','Dipakai di pengumuman resmi.','Benar: merokok di gedung dilarang.'),
-('予約','reservasi','例: 席を予約します。','Salah: tidak masuk akal.'),
-('案内','pemberitahuan/panduan','例: 店を案内します。','Salah: tidak menyatakan larangan.'),
-('利用','pemakaian','例: 図書館を利用します。','Salah: tidak membentuk arti aturan di sini.')])
-Q('vocab','ir2','大雨の ため、川の 近くの 人は 早めに（　）してください。','避難 = mengungsi.',[
-('避難','mengungsi','Dipakai di pengumuman bencana.','Benar: warga dekat sungai diminta mengungsi.'),
-('洗濯','mencuci pakaian','例: 週末に洗濯します。','Salah: tidak ada hubungannya dengan keselamatan.'),
-('帰国','pulang ke negara asal','例: 来年帰国します。','Salah: tidak berkaitan dengan hujan lebat.'),
-('停電','listrik padam','Biasanya 停電します sebagai kejadian.','Salah: bukan tindakan yang bisa diminta.')])
+# ===== 文字と語彙 (9 ir1 + 3 ir2) — 4 tipe resmi JFT-Basic, masing-masing 3 soal, 3 pilihan =====
+def V(lv,q,benar,o): Q('vocab',lv,q,benar,o)
+# --- arti kata
+V('ir1','階段で ころびました。足が 赤くなって、いつもより 大きく なっています。足が（　）います。','腫れる(はれる) = bengkak.',[
+('はれて','bengkak','～がはれる untuk bagian tubuh yang membengkak. 例: のどがはれています。','Benar: merah dan jadi lebih besar = bengkak.'),
+('やせて','menjadi kurus','Untuk badan yang turun berat. 例: 病気でやせました。','Salah: やせる membuat lebih kecil, bukan lebih besar.'),
+('かわいて','kering / haus','例: のどがかわきました。洗濯物がかわきました。','Salah: tidak berhubungan dengan kaki yang membesar.')])
+V('ir1','仕事が 終わりました。使った 道具を もとの 場所に もどして、きれいに します。道具を（　）。','片付ける(かたづける) = membereskan.',[
+('かたづけます','membereskan','Mengembalikan barang ke tempatnya. 例: 机の上をかたづけます。','Benar: mengembalikan alat ke tempat semula.'),
+('とりかえます','menukar, mengganti','Mengganti dengan yang lain. 例: 電池をとりかえます。','Salah: alatnya tidak diganti dengan yang lain.'),
+('あずけます','menitipkan','例: 受付に荷物をあずけます。','Salah: tidak dititipkan ke orang lain.')])
+V('ir2','山田さんは 約束を いつも 守るし、うそも 言いません。みんなが 山田さんを（　）して います。','信用(しんよう) = percaya.',[
+('信用','percaya','人を信用する = percaya pada seseorang.','Benar: menepati janji dan tidak bohong, jadi dipercaya.'),
+('遠慮','sungkan, menahan diri','例: どうぞ遠慮しないでください。','Salah: tidak cocok dengan alasan menepati janji.'),
+('我慢','menahan, bersabar','例: 痛いのを我慢します。','Salah: orang jujur tidak perlu "ditahan".')])
+# --- pemakaian kata
+V('ir1','エアコンが（　）いるので、修理を たのみました。','Mesin rusak = こわれる.',[
+('こわれて','rusak','Untuk mesin dan barang. 例: 洗濯機がこわれました。','Benar: AC rusak sehingga minta diperbaiki.'),
+('やぶれて','sobek','Untuk kertas atau kain. 例: ふくろがやぶれました。','Salah: AC bukan kertas atau kain.'),
+('われて','pecah, retak','Untuk benda seperti gelas atau piring. 例: コップがわれました。','Salah: われる tidak dipakai untuk mesin yang tidak jalan.')])
+V('ir1','電車が おくれたので、9時の 会議に（　）ませんでした。','間に合う = sempat, keburu.',[
+('間に合い','sempat, keburu','～に間に合う = tiba sebelum waktunya. 例: バスに間に合いました。','Benar: kereta telat, jadi tidak keburu.'),
+('気がつき','menyadari','～に気がつく. 例: まちがいに気がつきました。','Salah: polanya sama に, tetapi artinya tidak cocok dengan alasan kereta telat.'),
+('役に立ち','berguna','～に役に立つ. 例: この本は仕事に役に立ちます。','Salah: kalimatnya tentang waktu tiba, bukan kegunaan.')])
+V('ir2','新しい 駅が できてから、店の お客さんが 増えて、前より（　）忙しく なりました。','ずっと = jauh (lebih).',[
+('ずっと','jauh lebih; terus-menerus','前よりずっと～ = jauh lebih ～ daripada sebelumnya.','Benar: dipakai untuk menegaskan perbandingan.'),
+('やっと','akhirnya','Untuk hasil yang lama ditunggu. 例: やっと終わりました。','Salah: sibuk bukan hasil yang ditunggu, dan ada pembanding 前より.'),
+('きっと','pasti (dugaan)','Untuk perkiraan. 例: あしたはきっと晴れます。','Salah: kalimatnya fakta lampau, bukan dugaan.')])
+# --- baca kanji
+V('ir1','この 書類を 事務所に【届けて】ください。\n【　】の 読み方は どれですか。','届ける dibaca とどける.',[
+('とどけて','mengantarkan','届ける = mengantarkan atau menyerahkan. 例: 荷物を届けます。','Benar.'),
+('とおけて','(bukan kata)','Bunyi kedua memakai ど, bukan お.','Salah: bacaan ini tidak ada.'),
+('つづけて','melanjutkan','Kanjinya 続けて. 例: 勉強を続けます。','Salah: ini bacaan kanji 続.')])
+V('ir1','工場の【規則】は 必ず 守って ください。\n【　】の 読み方は どれですか。','規則 dibaca きそく.',[
+('きそく','peraturan','例: 会社の規則を守ります。','Benar.'),
+('きぞく','bangsawan (kanji lain: 貴族)','Bedanya hanya dakuten pada そ.','Salah: 則 di sini dibaca そく.'),
+('ぎそく','kaki palsu (kanji lain: 義足)','Dakuten ada di bunyi pertama.','Salah: 規 dibaca き.')])
+V('ir1','台風の ため、午後の 作業は【中止】に なりました。\n【　】の 読み方は どれですか。','中止 dibaca ちゅうし.',[
+('ちゅうし','dibatalkan, dihentikan','例: 試合は中止です。','Benar: ちゅう bunyi panjang.'),
+('ちゅし','(bukan kata)','Perhatikan bunyi panjang う.','Salah: 中 dibaca ちゅう, bukan ちゅ.'),
+('じゅうし','mementingkan (kanji lain: 重視)','例: 安全を重視します。','Salah: 中 di sini tidak dibaca じゅう.')])
+# --- pemakaian kanji
+V('ir1','今日は とても（　）ですね。まどを 開けましょう。','Suhu udara panas = 暑い.',[
+('暑い','panas (udara)','Untuk cuaca atau suhu ruangan. 例: 夏は暑いです。','Benar: bicara soal udara.'),
+('熱い','panas (benda)','Untuk benda yang disentuh atau diminum. 例: 熱いお茶。','Salah: sama-sama あつい, tetapi untuk benda.'),
+('厚い','tebal','例: 厚い本。','Salah: sama-sama あつい, artinya tebal.')])
+V('ir1','荷物が 多いので、タクシーを（　）ましょう。','Memanggil taksi = タクシーを呼ぶ.',[
+('呼び','memanggil','例: タクシーを呼びます。名前を呼びます。','Benar.'),
+('読み','membaca','Sama bunyinya (よみ / よび mirip). 例: 本を読みます。','Salah: taksi tidak dibaca.'),
+('送り','mengirim, mengantar','例: メールを送ります。','Salah: kita butuh taksi datang, bukan mengirimnya.')])
+V('ir2','作業の 前に、機械の スイッチが 切れて いるか（　）して ください。','Memeriksa memastikan = 確認する.',[
+('確認','memastikan, cek','例: 時間を確認します。','Benar: sebelum kerja dipastikan dulu.'),
+('案内','memandu','例: お客さんを部屋に案内します。','Salah: sakelar tidak dipandu.'),
+('予約','memesan (reservasi)','例: 病院を予約します。','Salah: tidak ada reservasi di sini.')])
 
 # ===== 会話と表現 (3 ir1 + 1 ir2) =====
 Q('conv','ir1','（職場）A「この 荷物、倉庫に 運んで もらえますか。」\nB「すみません、今 ちょっと 手が はなせないんです。（　）」','Menolak sementara, lalu menawarkan waktu lain.',[
