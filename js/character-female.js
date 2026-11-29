@@ -128,27 +128,28 @@ const _EXP = 0.45, _K = 2.28;
 const poniImg = (file, c, pos) => {
   const { x, y, w, h } = pos;
   const href = `assets/poni/${file}.png`;
-  if (!c || c === "#3a2518") return `<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMin meet"/>`;
+  const cid = "pc" + (++_pf), clip = `<clipPath id="${cid}"><ellipse cx="200" cy="152" rx="78" ry="97"/></clipPath>`;   // ikuti lengkung kepala: buang titik sisa PNG di atas ubun-ubun
+  if (!c || c === "#3a2518") return `<defs>${clip}</defs><g clip-path="url(#${cid})"><image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMin meet"/></g>`;
   const n = parseInt((c || "").replace("#", "").padEnd(6, "0"), 16);
   const tr = ((n >> 16) & 255) / 255, tg = ((n >> 8) & 255) / 255, tb = (n & 255) / 255;
   const ar = (_K * tr).toFixed(2), ag = (_K * tg).toFixed(2), ab = (_K * tb).toFixed(2);
   const fid = "pf" + (++_pf);
-  return `<defs><filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" amplitude="${ar}" exponent="${_EXP}" offset="0"/><feFuncG type="gamma" amplitude="${ag}" exponent="${_EXP}" offset="0"/><feFuncB type="gamma" amplitude="${ab}" exponent="${_EXP}" offset="0"/></feComponentTransfer></filter></defs><image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" filter="url(#${fid})" preserveAspectRatio="xMidYMin meet"/>`;
+  return `<defs><filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" amplitude="${ar}" exponent="${_EXP}" offset="0"/><feFuncG type="gamma" amplitude="${ag}" exponent="${_EXP}" offset="0"/><feFuncB type="gamma" amplitude="${ab}" exponent="${_EXP}" offset="0"/></feComponentTransfer></filter>${clip}</defs><g clip-path="url(#${cid})"><image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" filter="url(#${fid})" preserveAspectRatio="xMidYMin meet"/></g>`;
 };
 
-/* Posisi per gaya (koordinat SVG viewBox 0 0 400 500, disesuaikan agar pas di kepala karakter cewek) */
+/* Posisi per gaya (viewBox 0 0 400 500): isi PNG (tanpa area transparan) diskalakan selebar kepala x 139–261, ujung atas di ubun-ubun y 52 */
 const PP = { x: 138, y: 48, w: 124, h: 115 };   // default box
 const PONI = [
-  ["samping",         "Poni Samping Menyapu",  "common",  (c) => poniImg("pn_samping",          c, { x: 138, y: 48, w: 124, h: 130 }), P1000],
-  ["lurus",           "Poni Depan Lurus",       "common",  (c) => poniImg("pn_lurus",            c, { x: 142, y: 52, w: 116, h: 108 }), P1000],
-  ["curtain",         "Poni Curtain Kiri-Kanan","common",  (c) => poniImg("pn_curtain",          c, { x: 138, y: 48, w: 124, h: 118 }), P1000],
-  ["miring",          "Poni Miring Panjang",    "common",  (c) => poniImg("pn_miring",           c, { x: 136, y: 46, w: 128, h: 134 }), P1000],
-  ["curtain_panjang", "Poni Curtain Panjang",   "common",  (c) => poniImg("pn_curtain_panjang",  c, { x: 140, y: 50, w: 120, h: 110 }), P1000],
-  ["tipis",           "Poni Tipis (Wispy)",     "common",  (c) => poniImg("pn_tipis",            c, { x: 140, y: 50, w: 120, h: 118 }), P1000],
-  ["curtain2",        "Poni Curtain Pendek",    "common",  (c) => poniImg("pn_curtain2",         c, { x: 140, y: 50, w: 120, h: 112 }), P1000],
-  ["blunt",           "Poni Rata Tebal (Blunt)","common",  (c) => poniImg("pn_blunt",            c, { x: 140, y: 50, w: 120, h: 118 }), P1000],
-  ["hime",            "Poni Hime + Kepang",     "uncommon",(c) => poniImg("pn_hime",             c, { x: 144, y: 52, w: 112, h: 104 }), P1000],
-  ["pendek",          "Poni Pendek Gerigi",     "common",  (c) => poniImg("pn_pendek",           c, { x: 142, y: 50, w: 116, h: 118 }), P1000],
+  ["samping",         "Poni Samping Menyapu",  "common",  (c) => poniImg("pn_samping", c, { x: 128.7, y: 43.9, w: 132.3, h: 138.2 }), P1000],
+  ["lurus",           "Poni Depan Lurus",       "common",  (c) => poniImg("pn_lurus", c, { x: 139.0, y: 43.8, w: 127.2, h: 142.2 }), P1000],
+  ["curtain",         "Poni Curtain Kiri-Kanan","common",  (c) => poniImg("pn_curtain", c, { x: 127.8, y: 42.4, w: 142.7, h: 151.5 }), P1000],
+  ["miring",          "Poni Miring Panjang",    "common",  (c) => poniImg("pn_miring", c, { x: 131.8, y: 43.2, w: 143.5, h: 149.9 }), P1000],
+  ["curtain_panjang", "Poni Curtain Panjang",   "common",  (c) => poniImg("pn_curtain_panjang", c, { x: 139.0, y: 44.2, w: 126.9, h: 106.5 }), P1000],
+  ["tipis",           "Poni Tipis (Wispy)",     "common",  (c) => poniImg("pn_tipis", c, { x: 129.0, y: 52.0, w: 139.0, h: 142.8 }), P1000],
+  ["curtain2",        "Poni Curtain Pendek",    "common",  (c) => poniImg("pn_curtain2", c, { x: 127.6, y: 52.0, w: 136.4, h: 136.4 }), P1000],
+  ["blunt",           "Poni Rata Tebal (Blunt)","common",  (c) => poniImg("pn_blunt", c, { x: 128.2, y: 48.9, w: 139.0, h: 142.8 }), P1000],
+  ["hime",            "Poni Hime + Kepang",     "uncommon",(c) => poniImg("pn_hime", c, { x: 126.6, y: 50.5, w: 139.0, h: 115.1 }), P1000],
+  ["pendek",          "Poni Pendek Gerigi",     "common",  (c) => poniImg("pn_pendek", c, { x: 125.4, y: 48.8, w: 137.9, h: 151.5 }), P1000],
 ];
 
 /* ---------- ANTING (slot baru) — telinga di x=148 / 252, y=135 ---------- */
