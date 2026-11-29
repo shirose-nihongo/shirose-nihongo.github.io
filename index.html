@@ -1601,7 +1601,7 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
 import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261128m";
-import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261129h";
+import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261129i";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261129b";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261129b";
@@ -2478,7 +2478,9 @@ const _parentOf = (path) => {
   if (n === "ujian-riwayat") return "ujian";
   if (n === "sylabus-ujian" || n === "sylabus-hafal" || n === "sylabus-jadwal" || n === "sylabus-materi" || n === "sylabus-hafalan" || n === "sylabus-peta") return "sylabus";
   if (n === "jft") return "pilih-level";
-  if (n === "jft-ujian" || n === "jft-tryout" || n === "jft-rangkuman") return "jft";
+  if (n === "jft-dengar" || n === "jft-slide" || n === "jft-rangkuman") return "home";
+  if (n === "jft-ppt") return `jft-slide/${slug.slice(0, 3)}`;
+  if (n === "jft-ujian" || n === "jft-tryout") return "jft";
   if (n === "jft-paket" && /^try/.test(slug)) return "jft-tryout";
   if (n.startsWith("jft-")) return "jft-ujian";
   if (n === "kana") return "pilih-level";
@@ -2712,7 +2714,12 @@ function renderCharaOrbital(){
     { icon:"🎰", jp:"抽選",  lbl:"GACHA",     route:"gacha",       deg:0   },
   ].filter(n => GACHA_ON || n.route !== "gacha");
   // Choukai JLPT ditambahkan → 9 node, jarak dihitung ulang supaya orbit tetap simetris.
-  if (String(state.level).startsWith("ir")){ NAV.find(n => n.route === "ujian").route = "jft-ujian"; }
+  if (String(state.level).startsWith("ir")){
+    NAV.find(n => n.route === "ujian").route = "jft-ujian";
+    NAV.find(n => n.route === "rangkuman").route = "jft-rangkuman";
+    NAV.splice(3, 0, { icon:"🎧", jp:"聴解", lbl:"CHOUKAI", route:`jft-dengar/${state.level}` },
+                     { icon:"📽️", jp:"資料", lbl:"SLIDE", route:`jft-slide/${state.level}` });
+  }
   else NAV.splice(3, 0, { icon:"🎧", jp:"聴解", lbl:"CHOUKAI", route:"choukai" });
   // Sesi Hiragana & Katakana (berdiri sendiri) → 10 node, jarak dihitung ulang di bawah.
   NAV.forEach((n, i) => { n.deg = i * 360 / NAV.length; });
