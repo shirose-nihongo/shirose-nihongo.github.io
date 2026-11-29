@@ -928,6 +928,43 @@ function flatten2D(svg) {
     .replace(/\b(fill|stroke)="url\(#([^)]+)\)"/g, (m, a, id) => { const v = col[id]; return v ? `${a}="${v[0]}"${v[1] < 1 ? ` ${a}-opacity="${v[1]}"` : ""}` : `${a}="#888"`; });
 }
 
+/* Rambut cewek: warna & detail mengikuti poni PNG (assets/poni).
+ * Warna bawaan #3a2518 → palet asli PNG poni; warna lain → rumus filter poni (gray×K^γ: gelap≈1.02c, dasar≈1.22c, kilau≈1.52c). */
+let _htx = 0;
+const _HRAW = { dark: "#392622", base: "#503933", mid: "#62463f", hi: "#7f6056" };
+function hairTone(c) {
+  if (!c || c.toLowerCase() === "#3a2518") return _HRAW;
+  const n = parseInt(c.slice(1), 16), ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const k = (f) => "#" + ch.map(v => Math.min(255, Math.round(v * f)).toString(16).padStart(2, "0")).join("");
+  return { dark: k(1.02), base: k(1.22), mid: k(1.36), hi: k(1.52) };
+}
+function hairTex(svg) {
+  const c = (svg.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1]; if (!c) return svg;
+  const T = hairTone(c), id = "htx" + (++_htx), re = new RegExp(`fill="${c}"`, "i");
+  const els = svg.match(/<(path|ellipse|circle|rect)\b[^>]*\/>/g) || [];
+  const rambut = els.filter(e => re.test(e)), lain = els.filter(e => !re.test(e));
+  if (!rambut.length) return svg;
+  const isi = rambut.map(e => e.replace(re, `fill="${T.base}"`)).join("");
+  const clip = rambut.map(e => e.replace(/\sstroke(-[a-z]+)?="[^"]*"/g, "")).join("");
+  let hl = "", gl = "";
+  for (let i = 0; i <= 44; i++) {
+    const t = i / 44 - 0.5, w = (i * 37) % 7;
+    const d = `M${(200 + t * 44).toFixed(1)} 48 Q${(200 + t * 160).toFixed(1)} 96 ${(200 + t * 236).toFixed(1)} 178 T${(200 + t * 226 + (w - 3) * 2).toFixed(1)} 372`;
+    hl += `<path d="${d}"/>`;
+    if (w % 2) gl += `<path d="${d}" transform="translate(${(1.8 + w * .2).toFixed(1)} 1)"/>`;
+  }
+  return `<defs><clipPath id="${id}c">${clip}</clipPath>
+    <radialGradient id="${id}r" cx="200" cy="78" r="230" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="${T.dark}" stop-opacity="0"/><stop offset="1" stop-color="${T.dark}" stop-opacity=".75"/></radialGradient>
+    <linearGradient id="${id}v" x1="0" y1="40" x2="0" y2="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${T.mid}" stop-opacity=".35"/><stop offset=".35" stop-color="${T.mid}" stop-opacity="0"/><stop offset="1" stop-color="${T.dark}" stop-opacity=".5"/></linearGradient></defs>
+    ${isi}<g clip-path="url(#${id}c)">
+    <rect x="80" y="10" width="240" height="380" fill="url(#${id}v)"/><rect x="80" y="10" width="240" height="380" fill="url(#${id}r)"/>
+    <g fill="none" stroke="${T.dark}" stroke-width="1.7" stroke-opacity=".7" stroke-linecap="round">${hl}</g>
+    <g fill="none" stroke="${T.hi}" stroke-width="1.1" stroke-opacity=".55" stroke-linecap="round">${gl}</g>
+    <path d="M146 92 Q200 64 254 92" fill="none" stroke="${T.hi}" stroke-width="7" stroke-opacity=".55" stroke-linecap="round" stroke-dasharray="11 3 6 4 14 3 8 4"/>
+    <path d="M150 99 Q200 74 250 99" fill="none" stroke="${T.mid}" stroke-width="4" stroke-opacity=".5" stroke-linecap="round" stroke-dasharray="5 6 9 5"/>
+    </g>${lain.join("")}`;
+}
+
 export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   const eq = { ...DEFAULT_EQUIPPED, ...equipped };
   if (eq.set && eq.set !== "none" && CATALOG.set[eq.set]) Object.assign(eq, CATALOG.set[eq.set].parts);   // paket kostum menimpa slot bagiannya
@@ -1005,7 +1042,7 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
     if (pakaianOverlay) base = base.replace(/<path [^>]*fill="#ffffff"[^>]*stroke="#c7cde0"[^>]*\/>/g, "").replace(/<path d="M182 196 Q200 214 218 196"[^>]*\/>/, "");   // buang sisa kaos putih bawaan yang mengintip
     base = base.replace(/<g data-slot="mata">[\s\S]*?<\/g>/, "");
     sepatuOverlay = femWarp(sepatuOverlay); celanaOverlay = femWarp(celanaOverlay);
-    base = femWarp(base); pakaianOverlay = femWarp(pakaianOverlay); hairSvg = femWarp(hairSvg); aksesoriSvg = femWarp(aksesoriSvg);
+    base = femWarp(base); pakaianOverlay = femWarp(pakaianOverlay); hairSvg = femWarp(hairSvg); if (hairSvg) hairSvg = hairSvg.replace(/(<g data-slot="rambut">)([\s\S]*)(<\/g>)$/, (m, a1, isi, z) => a1 + hairTex(isi) + z); aksesoriSvg = femWarp(aksesoriSvg);
     poniSvg = femWarp(poniSvg); jepitSvg = femWarp(jepitSvg); antingSvg = femWarp(antingSvg); handheldSvg = femWarp(handheldSvg);
     femFaceSvg = femFace(); femBustSvg = femBust; femUnder = femWarp(femUnder);
   }
