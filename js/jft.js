@@ -50,7 +50,7 @@ const hasKanji = (s) => /[一-鿿]/.test(s);
 const pendek = (a) => { let t = String(a).replace(/^\d+\.\s*/, "").split(/[;；(（]/)[0].trim(); if (t.length > 40) t = t.slice(0, 40) + "…"; return t; };
 function penjelasanHtml(x) {
   const p = x.penjelasan; if (!p) return "";
-  return `<div class="jft-jelas" style="margin-top:8px;text-align:left">${(p.opsi || []).map((o, i) => `<div style="margin-top:6px"><b>${i === x.a ? "✅" : "✖"} ${"ABCD"[i]}. ${rb(o.teks)}</b><br><small>Arti: ${esc(o.arti)}<br>Pemakaian: ${esc(o.pakai)}<br>${esc(o.kenapa)}</small></div>`).join("")}${p.terjemahan ? `<div style="margin-top:8px"><b>Terjemahan:</b> ${nl(p.terjemahan)}</div>` : ""}</div>`;
+  return `<div class="jft-jelas" style="margin-top:8px;text-align:left">${(p.opsi || []).map((o, i) => `<div style="margin-top:6px"><b>${i === x.a ? "✅" : "✖"} ${"ABCD"[i]}. ${rb(o.teks)}</b><br><small>Arti: ${esc(o.arti)}${o.pakai ? `<br>Pemakaian: ${esc(o.pakai)}` : ""}<br>${esc(o.kenapa)}</small></div>`).join("")}${p.terjemahan ? `<div style="margin-top:8px"><b>Terjemahan:</b> ${nl(p.terjemahan)}</div>` : ""}</div>`;
 }
 function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => i)); return { ...extra, q, o: idx.map(i => opts[i]), a: idx.indexOf(ans) }; }
 
@@ -261,7 +261,7 @@ async function mulaiPaket(kode, menit) {
   const k = parseKode(kode); const lv = k && k.jenis === "try" ? "tryout" : S().level;
   if (!k || (k.jenis !== "try" && !LV[lv])) return false;
   let qs, daftar, flat, mode, judulT;
-  if (k.jenis === "try") { const pk = (await tryoutD()).paket[k.p]; if (!pk) return false; qs = pk.soal.map(x => ({ ...x })); daftar = URUT; flat = false; mode = "sim"; menit = pk.menit || 60; judulT = `Tryout JFT-Basic · ${pk.judul}`; }
+  if (k.jenis === "try") { const pk = (await tryoutD()).paket[k.p]; if (!pk) return false; qs = pk.soal.map(x => ({ ...x })); daftar = pk.latihan ? ["conv"] : URUT; flat = !!pk.latihan; mode = pk.latihan ? "latihan" : "sim"; menit = pk.menit || 60; judulT = `Tryout JFT-Basic · ${pk.judul}`; }
   else if (k.jenis === "bab") { qs = await paketBab(lv, k.blok, k.p); daftar = ["kotoba", "kanji", "bunpou", "choukai", "reading"]; flat = true; mode = "bab"; menit = menit || 25; }
   else { qs = await paketSim(k.p); daftar = URUT; flat = false; mode = "sim"; menit = 60; }
   J = { mode, kode, lv, judul: judulT || judulKode(lv, k), daftar, flat, qs, ans: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: Date.now() + menit * 60000, menit, selesai: false, konfirm: false };
@@ -493,7 +493,7 @@ async function renderTryout() {
     <h2 style="margin:4px 0 12px">🏁 TRYOUT — 模擬試験</h2>
     ${sesi && sesi.lv === "tryout" ? `<div class="panel"><button class="btn" onclick="JFT.lanjutSesi()">▶ Lanjutkan: ${esc(sesi.judul)} (sisa ${mmss(Math.max(0, Math.round((sesi.endAt - Date.now()) / 1000)))})</button></div>` : ""}
     <div class="panel jft-simcard"><h3>Simulasi ujian penuh</h3>
-      <div class="jft-sub">Setiap paket: <b>50 soal · 60 menit · 4 bagian</b> — 文字と語彙 (Huruf &amp; Kosakata) → 会話と表現 (Percakapan &amp; Ungkapan) → 聴解 (Pendengaran) → 読解 (Bacaan). Berbasis Can-do A1–A2 kehidupan di Jepang.</div>
+      <div class="jft-sub">Paket Hyougen = latihan ungkapan 18 soal. Paket lain: <b>50 soal · 60 menit · 4 bagian</b> — 文字と語彙 (Huruf &amp; Kosakata) → 会話と表現 (Percakapan &amp; Ungkapan) → 聴解 (Pendengaran) → 読解 (Bacaan). Berbasis Can-do A1–A2 kehidupan di Jepang.</div>
       <div class="jft-paket">${paket || "<small>Paket tryout belum tersedia.</small>"}</div>
     </div>
     <div class="panel"><h3>Aturan tryout</h3><ul class="jft-ul">
@@ -516,6 +516,8 @@ async function renderPaket(params) {
   let isi = "";
   if (k.jenis === "bab") isi = `<li>語彙 Kotoba (8)</li><li>漢字 Kanji (6)</li><li>文法 Bunpou (6)</li><li>聴解 Choukai (5) — suara VOICEVOX</li><li>読解 Dokkai (4) — panflet</li><li>Total <b>29 soal</b> dari bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]}</li>`;
   else isi = URUT.map(s => `<li>${SEK[s].jp} ${SEK[s].nama} (${SEK[s].n})</li>`).join("") + "<li>Total <b>50 soal</b></li>";
+  const pkL = k.jenis === "try" ? (await tryoutD()).paket[k.p] : null; const latihanPk = !!(pkL && pkL.latihan);
+  if (latihanPk) isi = `<li>会話・表現 Ungkapan dalam percakapan</li><li>3 pilihan jawaban</li><li>Total <b>${pkL.soal.length} soal</b></li>`;
   const namaLv = lv === "tryout" ? "Tryout" : LV[lv].nama;
   const waktu = k.jenis === "bab" ? `<h3>⏱ Pengaturan waktu</h3><div class="jft-sub">Rekomendasi: <b>25 menit</b>. Kamu boleh memilih sendiri.</div>
       <div class="jft-wk">${[15, 20, 25, 30].map(m => `<button class="${m === 25 ? "on" : ""}" onclick="JFT.waktu(${m},this)">${m} menit${m === 25 ? " ★" : ""}</button>`).join("")}<button id="jft-wk-c" onclick="JFT.waktuCustom()">Custom</button></div>`
@@ -529,6 +531,8 @@ async function renderPaket(params) {
       ${lalu.length > 1 ? `<div class="jft-sub">Percobaan lain: ${lalu.slice(1, 5).map(x => `<a style="cursor:pointer;text-decoration:underline" onclick="route('jft-hasil/${x.t}')">${x.skor ?? Math.round(x.pct * 100) + "%"}</a>`).join(" · ")}</div>` : ""}
       <div class="jft-aksi" style="margin-top:8px"><button class="btn" onclick="route('jft-hasil/${h0.t}')">📖 Lihat hasil &amp; review</button> <button class="btn ghost" onclick="route('jft-riwayat')">📊 Semua riwayat</button></div>
       <div class="jft-sub">Mau coba lagi? Tekan <b>Mulai</b> di bawah. Nilai lama tetap tersimpan.</div></div>` : "";
+  const panelWaktu = latihanPk ? `<h3>📝 Mode latihan</h3><ul class="jft-ul"><li>Tiap soal bisa langsung dicek beserta penjelasannya.</li><li>Nilai latihan tidak masuk riwayat ujian.</li></ul>`
+    : `${waktu}<ul class="jft-ul"><li>Timer tetap berjalan walau halaman di-refresh atau ditutup.</li><li>Jawaban tersimpan otomatis di perangkat ini.</li><li>Jika waktu habis, ujian dikumpulkan otomatis.</li><li>Kunci jawaban tampil setelah ujian dikumpulkan.</li>${aturan}</ul>`;
   return `
   <div class="jft-wrap">
     <div class="jft-crumb">JFT-Basic › ${namaLv} › ${k.jenis === "bab" ? `Bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]}` : k.jenis === "try" ? "Paket " + (k.p + 1) : "Simulasi"}</div>
@@ -536,9 +540,8 @@ async function renderPaket(params) {
     ${lastBox}
     <div class="jft-grid2">
       <div class="panel"><h3>Isi paket</h3><ul class="jft-ul">${isi}</ul></div>
-      <div class="panel">${waktu}
-        <ul class="jft-ul"><li>Timer tetap berjalan walau halaman di-refresh atau ditutup.</li><li>Jawaban tersimpan otomatis di perangkat ini.</li><li>Jika waktu habis, ujian dikumpulkan otomatis.</li><li>Kunci jawaban tampil setelah ujian dikumpulkan.</li>${aturan}</ul>
-        <button class="btn jft-go" onclick="JFT.mulaiDariIntro('${kode}')">▶ ${h0 ? "Mulai ujian ulang" : "Mulai Ujian"}</button></div>
+      <div class="panel">${panelWaktu}
+        <button class="btn jft-go" onclick="JFT.mulaiDariIntro('${kode}')">▶ ${latihanPk ? "Mulai latihan" : h0 ? "Mulai ujian ulang" : "Mulai Ujian"}</button></div>
     </div>
   </div>`;
 }
