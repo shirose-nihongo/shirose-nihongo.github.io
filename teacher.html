@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net; media-src 'self' blob: data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <title>Teacher Dashboard · SHIROSE NIHONGO</title>
 <meta name="description" content="Teacher Dashboard SHIROSE NIHONGO — kelola kategori ujian, bank soal, import Excel, dan monitoring siswa."/>
 <link rel="manifest" href="./manifest.webmanifest"/>
@@ -220,6 +221,7 @@ tr.stat-row td{padding-top:0; border-top:none;}
   <div class="topbar-right">
     <a href="./index.html" class="btn ghost" style="text-decoration:none;" title="Kembali ke tampilan siswa">← Student App</a>
     <span id="guru-nama" style="font-size:12px; color:var(--gray); margin:0 10px;"></span>
+    <button class="btn ghost" id="btn-muat-ulang" style="display:none;" onclick="guruMuatUlangData()" title="Ambil data terbaru dari server. Tanpa ini, data disimpan di browser 30 menit supaya hemat kuota Firebase.">🔄 Muat ulang</button>
     <button class="btn ghost" id="btn-logout" style="display:none;" onclick="guruLogout()">Keluar</button>
   </div>
 </div>
@@ -250,10 +252,13 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261126a";
+import * as FB from "./js/firebase-sync.js?v=20261128i";
+import { renderMemberTab } from "./js/teacher-member.js?v=20261128a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261117a";
-import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261118s";
+import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261128d";
 import { renderCharacter, DEFAULT_EQUIPPED, setBody, setBentuk, BENTUK_DEFAULT } from "./js/character.js?v=20261122p";
+import { CATALOG as _KATALOG } from "./js/character.js?v=20261122p";
+import { allShopItems as _barangToko } from "./js/shop-seed.js?v=20261119i";
 import { renderBankJlptTab } from "./js/jlpt-bank-teacher.js?v=20261118b";
 import { renderDeckTab } from "./js/deck-teacher.js?v=20261126b";
 import { renderSoalGuruTab } from "./js/soal-guru.js?v=20261126b";
@@ -267,7 +272,7 @@ const state = {
   excelParsed: null,
   level: "n5",
 };
-if (/^#\/?ssw/.test(location.hash)) state.tab = "ssw";
+// (menu SSW dihapus dari dashboard guru)
 
 /* ===== Level JLPT yang sedang dikelola guru (pembatas tegas N5–N1) ===== */
 const LV = ["n5","n4","n3","n2","n1"];
@@ -319,7 +324,15 @@ FB.onAuth(async (user, siswa) => {
   state.user = user;
   document.getElementById("guru-nama").textContent = `👋 ${user.email}`;
   document.getElementById("btn-logout").style.display = "";
+  document.getElementById("btn-muat-ulang").style.display = "";
   renderApp();
+  try { FB.pastikanLeaderboardGabungan && FB.pastikanLeaderboardGabungan(); } catch (e) {}
+  // Daftar harga resmi toko → Firestore (rules menolak pembelian yang harganya diubah)
+  try {
+    const gratis = ["none", "seragam_default", "shoes_default"];
+    for (const items of Object.values(_KATALOG)) for (const [id, it] of Object.entries(items)) if (it && (it.equipped_default || it.harga === 0)) gratis.push(id);
+    FB.pastikanHargaToko && FB.pastikanHargaToko(_barangToko(true), gratis);
+  } catch (e) { console.warn("harga toko:", e.message); }
   // Reveal Admin tab only for admins / developers.
   const navAdmin = document.getElementById("nav-admin");
   if (navAdmin) navAdmin.style.display = FB.userIsAdmin() ? "" : "none";
@@ -349,6 +362,13 @@ window.guruLoginSubmit = async () => {
     document.getElementById("lg-err").textContent = e.message;
   }
 };
+window.guruMuatUlangData = () => {
+  FB.guruMuatUlang();
+  state.siswaStale = true;
+  if (state.jx) state.jx.data = null;
+  try { _mx.data = null; } catch (e) {}
+  renderApp();
+};
 window.guruLogout = async () => {
   await FB.keluar();
   location.reload();
@@ -360,7 +380,7 @@ window.guruLogout = async () => {
 window.state = state;
 window.setPjSub = (t) => { state.pjSub = t; renderTab(); };
 /* ===== Menu bawah (HP) + sheet "Lainnya" ===== */
-const MENU_UTAMA = [["siswa","👥","Siswa"],["kelas","🎓","Kelas"],["ssw","🌏","SSW"],["laporan","📈","Laporan"],["bankjlpt","📚","Bank JLPT"],["deck","🗂️","Pelajaran"],["saran","💬","Saran"]];
+const MENU_UTAMA = [["siswa","👥","Siswa"],["kelas","🎓","Kelas"],["deck","🗂️","Pelajaran"],["member","🎟️","Member"],["saran","💬","Saran"]];
 const MENU_LAIN = [];   // menu lain dihapus dari tampilan (fungsi backend tetap ada)
 function renderBottomNav(){
   const lain = MENU_LAIN.filter(m => m[0] !== "admin" || FB.userIsAdmin());
@@ -385,10 +405,8 @@ function renderApp(){
       <div class="sidebar">
         <div class="nav-item ${state.tab==='siswa'?'active':''}" onclick="setTab('siswa')"><span class="ico">👥</span> Siswa</div>
         <div class="nav-item ${state.tab==='kelas'?'active':''}" onclick="setTab('kelas')"><span class="ico">🎓</span> Kelas</div>
-        <div class="nav-item ${state.tab==='ssw'?'active':''}" onclick="setTab('ssw')"><span class="ico">🌏</span> SSW</div>
-        <div class="nav-item ${state.tab==='laporan'?'active':''}" onclick="setTab('laporan')"><span class="ico">📈</span> Laporan</div>
-        <div class="nav-item ${state.tab==='bankjlpt'?'active':''}" onclick="setTab('bankjlpt')"><span class="ico">📚</span> Bank JLPT</div>
         <div class="nav-item ${state.tab==='deck'?'active':''}" onclick="setTab('deck')"><span class="ico">🗂️</span> Pelajaran</div>
+        <div class="nav-item ${state.tab==='member'?'active':''}" onclick="setTab('member')"><span class="ico">🎟️</span> Membership</div>
         <div class="nav-item ${state.tab==='saran'?'active':''}" onclick="setTab('saran')"><span class="ico">💬</span> Saran</div>
       </div>
       <div class="main" id="main"></div>
@@ -397,7 +415,7 @@ function renderApp(){
   `;
   renderTab();
 }
-const TAB_BOLEH = ["siswa","kelas","ssw","laporan","bankjlpt","deck","saran"];
+const TAB_BOLEH = ["siswa","kelas","deck","member","saran"];   // SSW, Laporan, Bank JLPT dihapus dari menu (kodenya masih ada)
 window.setTab = (t) => { state.tab = TAB_BOLEH.includes(t) ? t : "siswa"; state.siswaStale = true; renderApp(); };
 
 window.renderTab = (...a) => renderTab(...a);
@@ -406,6 +424,7 @@ async function renderTab(){
   mount.innerHTML = '<div style="color:var(--gray);">Memuat…</div>';
   try {
     if (state.tab === "siswa") mount.innerHTML = await renderSiswaTab();
+    else if (state.tab === "member") mount.innerHTML = await renderMemberTab(FB, { toast, rerender: () => renderTab() }, DEFAULT_BIDANG);
     else if (state.tab === "kategori") mount.innerHTML = await renderKategoriTab();
     else if (state.tab === "soal") mount.innerHTML = await renderSoalTab();
     else if (state.tab === "import") mount.innerHTML = await renderImportTab();
@@ -549,7 +568,8 @@ async function renderSiswaTab(){
           <input type="email" id="ba-email" placeholder="Email siswa *" autocomplete="off"/>
           <div style="display:flex; gap:6px;"><input type="text" id="ba-pwd" placeholder="Password awal * (min. 6)" autocomplete="off" style="flex:1; min-width:0;"/><button type="button" class="btn sm ghost" onclick="baBuatPwd()" title="Buat password acak">🎲</button></div>
           <input type="text" id="ba-nama" placeholder="Nama lengkap *"/>
-          <input type="text" id="ba-kelas" list="ba-kelas-list" placeholder="Kelas (pilih / ketik baru)"/>
+          <input type="text" id="ba-kelas" list="ba-kelas-list" placeholder="Kelas (kosong = otomatis Membership bulan ini)"/>
+          <select id="ba-member"><option value="">Membership: tanpa batas waktu</option><option value="1">Membership: 1 bulan</option><option value="3">Membership: 3 bulan</option><option value="permanen">Membership: permanen</option></select>
           <datalist id="ba-kelas-list">${(state.kelasList || []).map(k => `<option value="${escHtml(k.nama || "")}">`).join("")}</datalist>
           ${FB.userIsAdmin() ? `<select id="ba-role"><option value="student">Role: Siswa</option><option value="guru">Role: Guru</option></select>` : ""}
         </div>
@@ -618,7 +638,7 @@ function _tombolLebih(total){
     ? `<div style="text-align:center; margin:8px 0;"><button class="btn sm ghost" onclick="lebihBanyak()">Tampilkan lebih banyak (${tampil} dari ${total})</button></div>` : "";
 }
 window.lebihBanyak = () => { state.siswaMax = (state.siswaMax || 100) + 100; renderTab(); };
-window.refreshSiswa = () => { state.siswaStale = true; renderTab(); };
+window.refreshSiswa = () => { FB.guruMuatUlang(); FB.guruMuatUlangSiswa(); state.siswaStale = true; renderTab(); };
 function renderSiswaDaftarTabel(){
   return `      <div class="table-wrap">
         <table class="cards-m">
@@ -636,7 +656,7 @@ function renderSiswaDaftarTabel(){
                 <td data-label="Status">${bisaUbahStatus && role !== "developer"
                     ? `<span class="chip btn-chip ${nonaktif?'':'on'}" onclick="toggleStatus('${s.uid}', ${nonaktif})">${nonaktif ? "Nonaktif" : "Aktif"}</span>`
                     : (nonaktif ? "Nonaktif" : "Aktif")}</td>
-                <td data-label="Kelas"><input type="text" placeholder="Kelas" value="${s.kelas||""}" onchange="updateKelas('${s.uid}', this.value)" style="width:100px;"/></td>
+                <td data-label="Kelas"><input type="text" placeholder="Kelas" value="${_e(s.kelas||"")}" onchange="updateKelas('${s.uid}', this.value)" style="width:100px;"/></td>
                 <td class="aksi">
                   ${role === "student" ? `${_btnDetail(s.uid)}` : ""}
                   ${_bolehHapus(s) ? `<button class="btn sm danger" onclick="hapusSiswa('${s.uid}')">🗑️ Hapus</button>` : ""}
@@ -780,7 +800,7 @@ window.hapusSiswa = async (uid) => {
   const s = state.siswaList.find(x => x.uid === uid);
   if (!s) return;
   if (!_bolehHapus(s)) return toast("Tidak boleh menghapus akun ini");
-  if (!confirm(`Hapus akun "${s.nama || s.email}" (${s.email})?\n\nSeluruh data belajarnya ikut terhapus (nilai, progres, hafalan, XP). Tidak bisa dibatalkan.`)) return;
+  if (!confirm(`Hapus akun "${s.nama || s.email}" (${_e(s.email)})?\n\nSeluruh data belajarnya ikut terhapus (nilai, progres, hafalan, XP). Tidak bisa dibatalkan.`)) return;
   if ((prompt("Ketik HAPUS (huruf besar) untuk konfirmasi:") || "").trim() !== "HAPUS") return toast("Dibatalkan");
   try {
     await FB.hapusSiswa(uid);
@@ -957,7 +977,7 @@ async function _panelProgres(s){
   }
   const sb = await _sswAktif(s);
   if (sb.length){
-    const core = await import("./js/ssw-core.js?v=20261118s");
+    const core = await import("./js/ssw-core.js?v=20261128d");
     const rows = await Promise.all(sb.map(async b => {
       let P = null; try { P = await FB.loadSswProgres(b.slug, s.uid); } catch(e){}
       let pk = null; try { pk = await _sswPack(b.slug); } catch(e){}
@@ -1120,7 +1140,7 @@ window.buatAkunBaru = async () => {
   }
   btn.disabled = true; msg.style.color = "var(--gray)"; msg.textContent = "Membuat akun…";
   try {
-    const uid = await FB.buatAkunSiswa({ email: v("ba-email"), password: v("ba-pwd"), nama: v("ba-nama"), kelas: v("ba-kelas"), aksesLevel, role });
+    const uid = await FB.buatAkunSiswa({ email: v("ba-email"), password: v("ba-pwd"), nama: v("ba-nama"), kelas: v("ba-kelas"), aksesLevel, role, member: v("ba-member") });
     let peringatan = "";
     if (role === "student" && uid) {
       try {
@@ -2015,8 +2035,8 @@ async function renderKelasTab(){
                   <tbody>
                     ${members.map(s => `
                       <tr>
-                        <td><b>${s.nama||"-"}</b></td>
-                        <td>${s.email}</td>
+                        <td><b>${_e(s.nama||"-")}</b></td>
+                        <td>${_e(s.email)}</td>
                         <td>
                           ${_btnDetail(s.uid)}
                           <button class="btn sm danger" onclick="keluarkanDariKelas('${s.uid}')">Keluarkan</button>
@@ -2051,7 +2071,7 @@ async function renderKelasTab(){
               <thead><tr><th>Nama</th><th>Email</th><th>Aksi</th></tr></thead>
               <tbody>
                 ${unassigned.map(s => `
-                  <tr><td>${s.nama||"-"}</td><td>${s.email}</td>
+                  <tr><td>${_e(s.nama||"-")}</td><td>${_e(s.email)}</td>
                       <td>${_btnDetail(s.uid)}</td></tr>
                   <tr class="stat-row" hidden><td colspan="3"><div class="sg-stats stat-slot" data-uid="${s.uid}" style="display:none;"></div></td></tr>`).join("")}
               </tbody>
@@ -2099,9 +2119,9 @@ window.openAssignSiswaModal = async (kelasId) => {
   const rows = kandidat.map(s => `
     <tr>
       <td><input type="checkbox" class="assign-pick" value="${s.uid}" style="width:20px; height:20px;"/></td>
-      <td><b>${s.nama||"-"}</b></td>
-      <td>${s.email}</td>
-      <td style="color:var(--gray-dim); font-size:13px;">${s.kelas ? `dari: ${s.kelas}` : "belum ada kelas"}</td>
+      <td><b>${_e(s.nama||"-")}</b></td>
+      <td>${_e(s.email)}</td>
+      <td style="color:var(--gray-dim); font-size:13px;">${s.kelas ? `dari: ${_e(s.kelas)}` : "belum ada kelas"}</td>
     </tr>`).join("");
   modal(`
     <h2 style="color:var(--pink);">➕ Tambah siswa ke "${k.nama}"</h2>
@@ -2246,8 +2266,8 @@ window.studentProfile = async (uid) => {
   }).join("") || '<tr><td colspan="4" style="color:var(--gray); text-align:center;">Belum ada ujian</td></tr>';
 
   modal(`
-    <h2 style="color:var(--pink);">📊 Profil: ${siswa.nama||siswa.email}</h2>
-    <p style="color:var(--gray); font-size:12px;">${siswa.email} ${siswa.kelas?`· Kelas ${siswa.kelas}`:""}</p>
+    <h2 style="color:var(--pink);">📊 Profil: ${_e(siswa.nama||siswa.email)}</h2>
+    <p style="color:var(--gray); font-size:12px;">${_e(siswa.email)} ${siswa.kelas?`· Kelas ${_e(siswa.kelas)}`:""}</p>
 
     <h3 style="margin-top:14px;">Aktivitas Ujian</h3>
     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:6px;">
@@ -2323,7 +2343,7 @@ window.studentActivity = async (uid, tab) => {
         <h3 style="margin-top:12px;">Ujian JLPT Center (per level &amp; jenis)</h3><div class="table-wrap"><table><thead><tr><th>Ujian</th><th>Dikerjakan</th><th>Terakhir</th><th>Terbaik</th><th>Tanggal terakhir</th></tr></thead><tbody>${jr}</tbody></table></div>
         <h3 style="margin-top:12px;">Riwayat nilai (15 terakhir)</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Ujian</th><th>Nilai</th><th>Benar</th></tr></thead><tbody>${nr}</tbody></table></div>`;
     } else if (tab === "ssw") {
-      const core = await import("./js/ssw-core.js?v=20261118s");
+      const core = await import("./js/ssw-core.js?v=20261128d");
       const kls = state.kelasList || [];
       const items = await Promise.all(_SSW_8.map(async ([slug, nama]) => {
         const blokTotal = siswa.aksesSsw === false;
@@ -2513,7 +2533,7 @@ async function renderLaporanTab(){
         <table>
           <thead><tr><th>#</th><th>Nama</th><th>Email</th><th>Kelas</th><th>XP Total</th><th>Koin</th><th>Lv Tertinggi</th><th>Streak</th></tr></thead>
           <tbody>
-            ${rows.map((r,i) => `<tr><td>${i+1}</td><td>${r.nama||"-"}</td><td>${r.email}</td><td>${r.kelas||"-"}</td><td>${r.totals.xp}</td><td>${r.totals.koin}</td><td>${r.totals.maxLvl}</td><td>${r.totals.maxStreak}</td></tr>`).join("")}
+            ${rows.map((r,i) => `<tr><td>${i+1}</td><td>${_e(r.nama||"-")}</td><td>${_e(r.email)}</td><td>${_e(r.kelas||"-")}</td><td>${r.totals.xp}</td><td>${r.totals.koin}</td><td>${r.totals.maxLvl}</td><td>${r.totals.maxStreak}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
@@ -2815,7 +2835,7 @@ window.scanAkunHilang = async () => {
         <table>
           <thead><tr><th>#</th><th>Nama</th><th>Email</th><th>Terdaftar</th></tr></thead>
           <tbody>
-            ${siswa.map((s,i) => `<tr><td>${i+1}</td><td>${s.nama||"-"}</td><td>${s.email}</td><td style="font-size:11px;">${s.created?.toDate ? s.created.toDate().toLocaleDateString("id-ID") : "-"}</td></tr>`).join("")}
+            ${siswa.map((s,i) => `<tr><td>${i+1}</td><td>${_e(s.nama||"-")}</td><td>${_e(s.email)}</td><td style="font-size:11px;">${s.created?.toDate ? s.created.toDate().toLocaleDateString("id-ID") : "-"}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>`;
@@ -2843,8 +2863,8 @@ async function renderAdminTab(){
     const unlim = !!(a.permissions?.unlimited_coins);
     return `
       <tr>
-        <td><b>${a.nama||"-"}</b></td>
-        <td>${a.email}</td>
+        <td><b>${_e(a.nama||"-")}</b></td>
+        <td>${_e(a.email)}</td>
         <td>${roleBadge(a.role)}</td>
         <td>
           <select onchange="setAkunRole('${a.uid}', this.value)">

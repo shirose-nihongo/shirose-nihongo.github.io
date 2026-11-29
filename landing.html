@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net; media-src 'self' blob: data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <title>SHIROSE NIHONGO — Belajar bahasa Jepang, buka lebih banyak kesempatan</title>
 <meta name="description" content="Shirose Nihongo: platform belajar bahasa Jepang untuk pelajar Indonesia — JLPT N5–N1, flashcard, kanji, SSW dengan buku interaktif, JFT-Basic dan persiapan MENSETSU. Klaim akun demo 7 hari gratis."/>
 <meta name="theme-color" content="#161b36"/>
@@ -14,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet"/>
-<script>try{var __t=localStorage.getItem("shirose-theme");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
+<script>/* Landing: tema mengikuti musim Jepang otomatis — 春 Mar–Mei semi · 夏 Jun–Agu panas · 秋 Sep–Nov gugur · 冬 Des–Feb salju */
+(function(){var m=new Date().getMonth()+1,t=m>=3&&m<=5?"semi":m>=6&&m<=8?"panas":m>=9&&m<=11?"gugur":"salju";document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-musim",t)})();</script>
 <style>
 :root{
   --navy:#161b36; --navy-2:#1f2650; --navy-3:#2a3270; --navy-4:#0d1024;
@@ -57,7 +59,7 @@ h2{font-family:var(--font-jp);font-size:clamp(26px,4vw,38px);line-height:1.25;ma
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* nav */
-nav.top{position:sticky;top:0;z-index:50;background:rgba(13,16,36,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+nav.top{position:sticky;position:-webkit-sticky;top:0;z-index:50;background:rgba(14,10,8,.92);background:color-mix(in srgb,var(--navy-4) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
 nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-jp);font-weight:800;letter-spacing:.04em;font-size:18px}
 .brand img{height:48px;width:auto;display:block}
@@ -127,8 +129,45 @@ nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .tick{list-style:none;margin-top:14px;display:grid;gap:8px}
 .tick li{display:flex;gap:10px;color:var(--gray);font-size:15px}
 .tick li::before{content:"✓";color:var(--pink-light);font-weight:800}
+.qz-hasil{text-align:center;padding:18px 8px}.qz-skor{font-family:var(--font-jp);font-size:48px;font-weight:800;color:var(--gold);line-height:1.1;margin-bottom:8px}.qz-hasil p{color:var(--gray);margin-bottom:14px}
+.mt-list{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.mt-list button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font:inherit}
+.mt-list button b{font-family:var(--font-jp);font-size:20px}.mt-list button small{font-size:11px;color:var(--gray-dim)}
+.mt-list button[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 0 2px color-mix(in srgb,var(--pink) 35%,transparent)}
+.mt-det{text-align:center;margin-bottom:10px}.mt-kata{font-family:var(--font-jp);font-size:38px;font-weight:800;line-height:1.2}.mt-baca{color:var(--pink-light);font-size:15px}.mt-arti{color:var(--gray);font-size:15px}
+.rk-kal{font-family:var(--font-jp);font-size:19px;line-height:2.2;margin-bottom:12px}
+.rk-w{display:inline-flex;align-items:center;gap:4px;margin:0 2px;padding:0 6px;border-radius:8px;border:1px dashed var(--border);background:none;color:#fff;font:inherit;cursor:pointer}
+.rk-w i{font-style:normal;font-size:12px;color:var(--pink-light);font-family:var(--font-sans)}.rk-w.on{border-style:solid;border-color:var(--green)}.rk-w.on i{color:var(--green)}
+.rk-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:6px}.rk-h span{color:var(--gray-dim);font-size:12.5px}
+.rk-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;min-height:44px}
+.rk-row{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);font-size:14px}.rk-row b{font-family:var(--font-jp)}.rk-row span{color:var(--gray)}
+.rk-kosong{color:var(--gray-dim);font-size:13.5px;text-align:center;margin:8px 0}.rk-fc{min-height:0;height:170px;margin-bottom:10px;cursor:pointer}.rk-fc .fc-w{font-size:30px}
+.kl-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}.kl-h span{color:var(--gray)}
+.kl-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.kl-grid .dw{font-size:11px;color:var(--gray-dim);text-align:center}
+.kl-grid button{aspect-ratio:1;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.04);color:var(--gray-dim);font:inherit;font-size:12.5px;cursor:default}
+.kl-grid button.on{background:color-mix(in srgb,var(--pink) calc(var(--lv,1)*22%),transparent);color:#fff;cursor:pointer}
+.kl-grid button[aria-pressed="true"]{border-color:var(--gold)}
+.kl-det{font-size:14px;color:var(--gray);text-align:center;padding:10px;border-radius:12px;background:rgba(255,255,255,.04)}
+.pr-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.pr-list button{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#fff;font:inherit;cursor:pointer;text-align:left}
+.pr-list button[aria-pressed="true"]{border-color:var(--gold)}.pr-list .rk{width:26px;font-weight:800;color:var(--gold)}.pr-list .nm{flex:1}.pr-list .xp{color:var(--gray);font-size:13px}
+.sil-dur{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sil-day{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:16px}
+.sil-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:15px}
+.sil-top span{font-size:12.5px;color:var(--gray-dim)}
+.sil-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:6px;font-size:15px}
+.sil-row b{color:var(--pink-light);font-size:17px}
+.sil-k{color:var(--gray)}
+.sil-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 10px}
+.sil-steps span{font-size:12px;text-align:center;padding:8px 4px;border-radius:10px;border:1px solid var(--border);color:var(--gray)}
+.sil-steps span.on{border-color:var(--pink);color:#fff;box-shadow:0 0 14px color-mix(in srgb,var(--pink) 40%,transparent)}
+.sil-ujian{font-size:13.5px;color:var(--gray);text-align:center;padding:9px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--pink) 60%,transparent)}
+.sil-ujian b{color:var(--gold)}
+@media(max-width:420px){.sil-steps{grid-template-columns:repeat(2,1fr)}}
 .badge{display:inline-block;font-size:12.5px;padding:4px 12px;border-radius:999px;background:rgba(239,106,154,.14);border:1px solid rgba(239,106,154,.45);color:var(--pink-light);font-weight:700}
 .demo{background:rgba(13,16,36,.6);border:1px solid var(--border);border-radius:24px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.wd-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}.wd-stage{width:46%;aspect-ratio:4/5;background:rgba(255,255,255,.05);border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}.wd-stage svg{width:100%;height:100%}.wd-side{flex:1;display:grid;gap:10px}.wd-eq{font-size:13px;color:var(--gray);line-height:1.4}.wd-cats{margin-bottom:10px;max-height:none}.wd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wd-it{border:1.5px solid var(--navy-3);background:rgba(255,255,255,.04);border-radius:14px;padding:6px 4px 8px;color:#fff;font:inherit;cursor:pointer;text-align:center}.wd-it svg{width:100%;height:92px;display:block}.wd-it b{display:block;font-size:12px;line-height:1.2;margin-top:2px}.wd-it small{display:block;color:#ffd24a;font-weight:800;font-size:12.5px}.wd-it[aria-pressed="true"]{border-color:var(--pink);background:rgba(239,106,154,.16)}
 .demo-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .demo-h .lbl{font-size:12.5px;color:var(--gray-dim);margin-left:auto}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -192,6 +231,12 @@ nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .card h3{font-size:18px;margin-bottom:6px;font-family:var(--font-jp)}
 .card p{color:var(--gray);font-size:15px}
 .card .num{display:inline-block;margin-top:10px;font-size:13px;color:var(--gold);font-weight:700}
+
+button.app-node{font:inherit;color:inherit;cursor:pointer;padding:0}
+button.app-node:hover,button.app-node:focus-visible{border-color:#ffb74d;box-shadow:0 0 0 3px rgba(255,183,77,.35)}
+.orbit:hover .spin,.orbit:hover .node .in,.orbit:focus-within .spin,.orbit:focus-within .node .in{animation-play-state:paused}
+.demo.sorot{border-color:#ffb74d;box-shadow:0 0 0 4px rgba(255,183,77,.35)}
+#program{scroll-margin-top:90px}
 
 /* character studio */
 .studio{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;margin-top:30px}
@@ -289,9 +334,53 @@ footer{border-top:1px solid var(--border);padding:34px 0 calc(34px + env(safe-ar
 footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bottom:6px}
 
 /* sticky WA (mobile) */
-.wa-float{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none}
-.wa-float .btn{width:100%}
-@media(max-width:640px){.wa-float{display:block}body{padding-bottom:76px}}
+.ft.flash img{animation:ftflash 1.6s ease-out}@keyframes ftflash{0%,60%{box-shadow:0 0 0 4px #ffd700,0 0 30px rgba(255,215,0,.6)}100%{box-shadow:none}}
+.ft{scroll-margin-top:90px}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 28px;margin-top:34px}
+.ft{margin:0}.ft img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ft figcaption{margin-top:12px;display:flex;flex-direction:column;gap:2px}.ft figcaption b{font-size:20px}.ft figcaption span{font-size:15px;color:var(--gray)}
+
+/* Promo penutup di bawah landing */
+.promo-end{padding:40px 0 50px;text-align:center}
+.pe-line{font-weight:800;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.pe-1{font-size:clamp(30px,7.2vw,54px)}.pe-2{font-size:clamp(24px,5.6vw,40px);color:#fff}.pe-3{font-size:clamp(20px,4.6vw,32px);color:var(--pink-light)}
+.pe-line s{color:#ff8f8f;text-decoration-thickness:3px;font-size:.62em;margin-right:6px}.pe-line b{color:var(--pink-light)}
+.pe-1 b{background:linear-gradient(135deg,#ffb36b,#ef6a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv.dr{transform:translateY(-110px);transition:opacity .7s ease-out,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.rv.dr.in{transform:none}
+.pe-sub{margin-top:22px;min-height:58px;font-size:18px;padding:14px 34px;min-width:min(100%,380px);justify-content:center}
+.pe-install{margin-top:12px;min-height:58px;font-size:18px;padding:14px 34px;min-width:min(100%,380px);justify-content:center}
+.pe-hint{margin-top:10px;font-size:13px;color:var(--muted,#a9a4c8);min-height:18px}
+.pe-more{display:inline-block;margin-top:20px;color:var(--pink-light);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+.pe-mini{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.pe-mini button{position:relative;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.pe-mini button:hover{border-color:var(--pink);background:rgba(239,106,154,.14)}.pe-mini button:active{transform:scale(.96)}
+.pe-mini button small{display:block;font-weight:600;font-size:11.5px;color:var(--pink-light)}
+.pe-mini .pe-best{border-color:#ffd700;background:rgba(255,215,0,.1)}
+.pe-mini .pe-best em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#ffd700;color:#3a2a00;font-style:normal;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap;letter-spacing:.04em}
+.hero-promo{margin-top:14px;font-size:15px;line-height:1.7}
+.hero-promo s{color:#ff8f8f;text-decoration-thickness:2px}.hero-promo b{color:var(--pink-light);font-size:19px}
+.hero-promo .hp-off{background:#e11d48;color:#fff;font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:6px;margin-right:6px;letter-spacing:.04em}
+.hero-promo a{color:var(--pink-light);font-weight:700}
+.hg-list{list-style:none;padding:0;margin:20px auto 0;max-width:720px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;text-align:left}
+.hg-list li{font-size:15px;line-height:1.5}
+.hg-urg{max-width:720px;margin:22px auto 0;background:linear-gradient(135deg,rgba(225,29,72,.22),rgba(255,179,71,.18));border:1px solid rgba(255,143,143,.55);border-radius:14px;padding:12px 16px;font-size:15px}
+.price-float{position:fixed;z-index:60;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:470px;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:20px;background:rgba(22,14,10,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pf-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;padding:10px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:800;font-size:18px;cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.pf-min{align-self:flex-end;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;cursor:pointer;margin:-2px 0 0}.price-float.min{width:auto!important;left:auto!important;right:12px;padding:6px;gap:0}.price-float.min .pf-row{display:none}.price-float.min .pf-min{margin:0;background:linear-gradient(135deg,#f9a8d4,#ef6a9a);font-size:14px;padding:10px 16px}@media(max-width:640px){body.pf-closed{padding-bottom:70px}}
+.pf-row:hover{border-color:var(--pink);background:rgba(239,106,154,.16)}.pf-row b{color:var(--pink-light);font-size:16px;white-space:nowrap}.pf-row span{white-space:nowrap}
+.pf-jft{background:linear-gradient(135deg,rgba(255,215,0,.16),rgba(239,106,154,.18));border-color:#ffd700}.pf-jft em{font-style:normal;font-size:11.5px;font-weight:900;background:#ffd700;color:#3a2a00;padding:2px 7px;border-radius:999px;margin-left:4px;letter-spacing:.04em;vertical-align:middle}
+@media(max-width:640px){.price-float{left:8px;right:8px;width:auto;padding:8px;gap:7px}.pf-row{min-height:54px;padding:8px 12px;font-size:15.5px}.pf-row b{font-size:14px}body{padding-bottom:210px}}
+@media(min-width:641px){body{padding-bottom:20px}}
+.hero-sub{background:linear-gradient(135deg,#ffd700,#f59e0b);color:#3a2a00;box-shadow:0 8px 26px rgba(245,158,11,.35)}.hero-sub:hover{transform:translateY(-2px)}
+.ios-guide{position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,20,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px 28px}.ios-guide[hidden]{display:none}
+.ig-card{position:relative;width:min(380px,100%);background:#fff;color:#1f1b2e;border-radius:20px;padding:18px 18px 12px;text-align:left;font-size:15.5px;line-height:1.45}.ig-card>b{font-size:18px;color:#b4235d}.ig-card ol{margin:10px 0 4px 20px;padding:0}.ig-card li{margin:7px 0}.ig-ic{display:inline-block;border:1.5px solid #1f6feb;color:#1f6feb;border-radius:6px;padding:0 6px;font-weight:900}
+.ig-x{position:absolute;top:8px;right:10px;border:0;background:rgba(0,0,0,.08);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}.ig-arrow{text-align:center;font-size:34px;color:#ef6a9a;animation:igb 1s ease-in-out infinite}@keyframes igb{50%{transform:translateY(8px)}}
+.top-install{position:fixed;z-index:70;top:74px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);text-align:center;animation:tiIn .5s cubic-bezier(.3,1.4,.5,1)}
+.top-install[hidden]{display:none}.top-install.out{opacity:0;transform:translate(-50%,-20px);transition:opacity .5s,transform .5s}
+.top-install button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:15.5px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f59e0b,#ef6a9a);box-shadow:0 10px 30px rgba(239,106,154,.5)}
+.ti-hint{margin-top:6px;font-size:12.5px;color:#fff;background:rgba(0,0,0,.6);border-radius:10px;padding:4px 10px;display:none}.ti-hint.on{display:inline-block}
+@keyframes tiIn{from{opacity:0;transform:translate(-50%,-40px)}to{opacity:1;transform:translateX(-50%)}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
@@ -303,6 +392,10 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 #sak i.p1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0.3' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd3e6'/%3E%3Cstop offset='1' stop-color='%23f06aa6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 22C5 18 3 10 8 4c1.5-1.5 3-1 4 1 1-2 2.5-2.5 4-1 5 6 3 14-4 18z' fill='url%28%23g%29'/%3E%3Cpath d='M12 21c-.6-5 0-9 .5-12' stroke='%23fff' stroke-opacity='.45' stroke-width='.6' fill='none'/%3E%3C/svg%3E")}
 @keyframes sakfall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(180deg)}100%{transform:translate(-20px,112vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#sak{display:none}}
+#sak i.mj{background:none;font-style:normal;line-height:1}
+#sak i.sj{background:#fff;border-radius:50%;width:.38em;height:.38em;opacity:.8;box-shadow:0 0 6px rgba(255,255,255,.7)}
+#sak i.gl{background:radial-gradient(circle,rgba(255,240,170,.95),rgba(255,210,63,0) 70%);border-radius:50%;width:.7em;height:.7em}
+
 .ck-set{font-size:13px;color:var(--gray-dim);margin-bottom:4px}
 .ck-sc{margin-top:10px;font-size:14px;line-height:1.8;color:var(--gray);background:rgba(255,255,255,.04);border:1px solid var(--navy-3);border-radius:12px;padding:10px 14px}
 .ck-sc b{color:var(--pink-light);margin-right:6px}
@@ -348,16 +441,38 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 .logo-rose-img img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .logo-rose-img .lr-pet{filter:hue-rotate(var(--rose-hue,0deg)) saturate(var(--rose-sat,1)) brightness(var(--rose-br,1))}
 </style>
-<link rel="stylesheet" href="./css/themes.css?v=20261123l"/>
+<link rel="stylesheet" href="./css/themes.css?v=20261128a"/>
 </head>
 <body>
 
+<script>
+/* mawar logo: ikut warna tema (--pink) lewat hue-rotate pada lapisan kelopak */
+(function(){
+  var BASE=337.5,r=document.documentElement;
+  function sync(){
+    try{
+      var c=getComputedStyle(document.body).getPropertyValue("--pink").trim(),R,G,B,m;
+      if((m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c))){var h=m[1];if(h.length===3)h=h.replace(/./g,"$&$&");R=parseInt(h.substr(0,2),16);G=parseInt(h.substr(2,2),16);B=parseInt(h.substr(4,2),16)}
+      else if((m=/rgba?\(([^)]+)\)/.exec(c))){var p=m[1].split(/[ ,\/]+/).map(parseFloat);R=p[0];G=p[1];B=p[2]}
+      else return;
+      R/=255;G/=255;B/=255;var mx=Math.max(R,G,B),mn=Math.min(R,G,B),d=mx-mn,hu=0;
+      if(d){hu=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;hu*=60;if(hu<0)hu+=360}
+      var s=mx?d/mx:0;
+      r.style.setProperty("--rose-hue",(hu-BASE).toFixed(1)+"deg");
+      r.style.setProperty("--rose-sat",Math.max(0,Math.min(1.5,s/0.56)).toFixed(2));
+      r.style.setProperty("--rose-br",Math.max(.35,Math.min(1.25,mx/0.94)).toFixed(2));
+    }catch(e){}
+  }
+  sync();document.addEventListener("DOMContentLoaded",sync);window.addEventListener("load",sync);
+  new MutationObserver(function(){setTimeout(sync,30)}).observe(r,{attributes:true,attributeFilter:["data-theme"]});
+})();
+</script>
 <nav class="top">
   <div class="wrap">
     <a class="brand logo" href="#top" aria-label="Shirose Nihongo"><span class="logo-rose logo-rose-img" aria-hidden="true"><img class="lr-leaf" src="./assets/logo-rose-leaf.png" alt="" width="34" height="37"/><img class="lr-pet" src="./assets/logo-rose-petal.png" alt="" width="34" height="37"/></span>
     <span class="logo-text l2"><span class="l2-jp">シロセ</span><span class="l2-en"><i></i>NIHONGO<i></i></span></span></a>
     <div class="links">
-      <a href="#fitur">Fitur</a><a href="#level">Level JLPT</a><a href="#ssw">SSW</a><a href="#karakter">Karakter</a><a href="#demo">Coba Gratis</a><a href="#mulai">Cara Mulai</a><a href="#faq">FAQ</a>
+      <a href="#fitur">Fitur</a><a href="#silabus">Silabus</a><a href="#level">Level JLPT</a><a href="#ssw">SSW</a><a href="#karakter">Karakter</a><a href="#harga">Harga</a><a href="#demo">Coba Gratis</a><a href="#mulai">Cara Mulai</a><a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
       <button type="button" class="btn primary sm" data-open-pricing>💳 Berlangganan</button>
@@ -377,6 +492,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
         <a class="btn wa big" data-wa href="#demo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.200-3.4-8.300ZM12 21.700c-1.800 0-3.500-.5-5-1.400l-.4-.2-3.800 1 1-3.700-.2-.4a9.800 9.800 0 0 1-1.500-5.200C2.100 6.500 6.600 2 12 2c2.600 0 5.100 1 6.900 2.900a9.700 9.700 0 0 1 2.900 6.900c0 5.400-4.400 9.900-9.800 9.900Zm5.400-7.400c-.3-.1-1.800-.9-2-1-.3-.1-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100-1.700-.8-2.800-1.500-3.900-3.400-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.100c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.1.200 2.200 3.400 5.300 4.700 2 .8 2.700.9 3.700.7.600-.1 1.800-.7 2.100-1.500.3-.7.300-1.300.2-1.500-.1-.1-.3-.2-.6-.3Z"/></svg>Komunitas Shirose Nihongo</a>
         <a class="btn ghost" href="./index.html#login">Login</a>
         <a class="btn primary" href="./index.html#login">🎁 Join Akun Demo 7 Hari</a>
+        <button type="button" class="btn big hero-sub" data-open-pricing>💳 Berlangganan</button>
       </div>
       <div class="cta-sub">Join grup WhatsApp <b>Shirose Nihongo</b> → dapat akun demo, coba semua fitur.</div>
       <div class="chips"><span class="chip">JLPT N5–N1</span><span class="chip">Flashcard</span><span class="chip">Kanji</span><span class="chip">JFT-Basic</span><span class="chip">SSW 特定技能</span><span class="chip">面接</span></div>
@@ -384,13 +500,30 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     <div class="art">
       <div class="jtitle"><div class="jp">日本語への冒険</div><div class="sub">YOUR LEARNING JOURNEY</div></div>
       <div class="herobar" aria-hidden="true"><span>Lv <b>7</b></span><span><b>1.250</b> XP</span><span><b>480</b> 🪙</span><span>🔥 <b>12</b></span></div>
-      <div class="orbit" id="orbit" aria-hidden="true">
-        <div class="glow"></div><div class="ring r2"></div>
-        <div class="hero-char" id="heroChar"><div class="hero-fallback">日</div></div>
+      <div class="orbit" id="orbit">
+        <div class="glow" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+        <div class="hero-char" id="heroChar" aria-hidden="true"><div class="hero-fallback">日</div></div>
       </div>
     </div>
   </div>
 </header>
+
+<section class="promo-end" id="promo-bawah">
+  <div class="wrap">
+    <p class="pe-line pe-1 rv dr">Berlangganan mulai <s>Rp100.000</s> <b>Rp20.000</b>/bulan</p>
+    <p class="pe-line pe-2 rv dr" style="transition-delay:.18s">Ribuan soal, kanji, audio &amp; wawancara kerja</p>
+    <p class="pe-line pe-3 rv dr" style="transition-delay:.36s">Harga promo, bisa naik sewaktu-waktu</p>
+    <button type="button" class="btn big hero-sub pe-sub rv dr" data-open-pricing style="transition-delay:.54s">💳 Berlangganan Sekarang</button><br>
+    <button type="button" class="btn primary big pe-install rv dr" id="pe-install" style="transition-delay:.66s">📲 Install Aplikasi Shirose Sekarang</button>
+    <div class="pe-hint" id="pe-hint"></div>
+    <a class="pe-more rv" href="#" data-open-pricing="0">Lihat paket lainnya →</a>
+    <div class="pe-mini rv">
+      <button type="button" class="pe-best" data-open-pricing="1"><em>🏆 BEST SELLER</em>JFT-Basic<small>mulai Rp50.000/bulan</small></button>
+      <button type="button" data-open-pricing="0">JLPT N5 + N4 + N3<small>paket gabungan Rp50.000/bulan</small></button>
+      <button type="button" data-open-pricing="2">SSW 特定技能<small>mulai Rp30.000/bulan</small></button>
+    </div>
+  </div>
+</section>
 
 <section class="stats">
   <div class="wrap">
@@ -407,170 +540,27 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
   </div>
 </section>
 
+
 <section id="fitur">
   <div class="wrap">
     <div class="center rv">
       <div class="eyebrow">特長</div>
       <h2>Fitur andalan <span class="grad">Shirose Nihongo</span></h2>
-      <p class="lead">Bukan sekadar kumpulan soal. Setiap fitur dirancang supaya kamu benar-benar hafal, paham, dan siap ujian.</p>
+    </div>
+    <div class="ft-grid">
+      <figure class="ft rv" id="silabus"><img src="./assets/landing/fitur-silabus.webp" alt="Silabus harian" loading="lazy" width="1000"/><figcaption><b>Silabus harian</b><span>Jadwal belajar otomatis, per hari.</span></figcaption></figure>
+      <figure class="ft rv" id="hafalan"><img src="./assets/landing/fitur-flashcard.webp" alt="Flashcard" loading="lazy" width="1000"/><figcaption><b>Flashcard</b><span>Hafal kosakata, kartu demi kartu.</span></figcaption></figure>
+      <figure class="ft rv" id="materi"><img src="./assets/landing/fitur-buku.webp" alt="Buku interaktif" loading="lazy" width="1000"/><figcaption><b>Buku interaktif</b><span>Buku scan asli + ringkasan + kuis.</span></figcaption></figure>
+      <figure class="ft rv" id="ujian"><img src="./assets/landing/fitur-soal.webp" alt="Soal &amp; ujian" loading="lazy" width="1000"/><figcaption><b>Soal &amp; ujian</b><span>Soal per subbab, ujian penuh tiap level.</span></figcaption></figure>
+      <figure class="ft rv"><img src="./assets/landing/fitur-bahasa.webp" alt="Dua bahasa" loading="lazy" width="1000"/><figcaption><b>Dua bahasa</b><span>Indonesia ⇄ Jepang, ketuk kata untuk artinya.</span></figcaption></figure>
+      <figure class="ft rv" id="choukai"><img src="./assets/landing/fitur-choukai.webp" alt="Choukai" loading="lazy" width="1000"/><figcaption><b>Choukai</b><span>Dengar audionya, jawab soalnya.</span></figcaption></figure>
+      <figure class="ft rv" id="kanji"><img src="./assets/landing/fitur-kanji.webp" alt="Kanji" loading="lazy" width="1000"/><figcaption><b>Kanji</b><span>Lihat urutan goresan, lalu tulis.</span></figcaption></figure>
+      <figure class="ft rv" id="rangkuman"><img src="./assets/landing/fitur-rangkuman.webp" alt="Rangkuman" loading="lazy" width="1000"/><figcaption><b>Rangkuman</b><span>Simpan kata penting, hafalkan lagi nanti.</span></figcaption></figure>
+      <figure class="ft rv" id="kalender"><img src="./assets/landing/fitur-kalender.webp" alt="Kalender belajar" loading="lazy" width="1000"/><figcaption><b>Kalender</b><span>Lihat hari-hari belajar dan streak-mu.</span></figcaption></figure>
+      <figure class="ft rv" id="leaderboard"><img src="./assets/landing/fitur-peringkat.webp" alt="Peringkat" loading="lazy" width="1000"/><figcaption><b>Peringkat</b><span>Bersaing sehat dengan teman sekelas.</span></figcaption></figure>
+      <figure class="ft rv" id="shop"><div class="demo wd" id="wd" aria-label="Wardrobe & Shop"><div class="wd-top"><div class="wd-stage" id="wd-stage"></div><div class="wd-side"><div class="seg" id="wd-body"></div><div class="wd-eq" id="wd-eq">Ketuk item untuk mencoba baju</div></div></div><div class="seg wd-cats" id="wd-cats"></div><div class="wd-grid" id="wd-grid"></div></div><figcaption><b>Shop</b><span>Tukar koin belajar dengan item karakter.</span></figcaption></figure>
     </div>
 
-    <!-- 1. FLASHCARD -->
-    <div class="show rv">
-      <div class="txt">
-        <span class="badge">Hafalan</span>
-        <h3>Flashcard kosakata yang bikin nempel</h3>
-        <p>Lihat kata, tebak dulu, lalu ketuk untuk membuka cara baca, arti, dan contoh kalimat. Tersedia untuk semua level JLPT dan JFT-Basic.</p>
-        <ul class="tick">
-          <li><span><b data-count="total.kosakataJlpt">6.860</b> kosakata JLPT + <b data-count="total.kosakataJft">1.211</b> kosakata JFT-Basic</span></li>
-          <li>Ulangan terjadwal (spaced repetition) untuk kata yang sering lupa</li>
-          <li>Audio pengucapan dan contoh kalimat berfurigana</li>
-        </ul>
-      </div>
-      <div class="demo" id="demo-fc">
-        <div class="demo-h"><div class="seg" id="fc-lv" role="group" aria-label="Level"></div><span class="lbl">Coba langsung ↓</span></div>
-        <div class="fc" id="fc" role="button" tabindex="0" aria-label="Ketuk untuk membalik kartu"></div>
-        <div class="fc-nav"><button class="btn ghost sm" id="fc-flip">Balik kartu</button><button class="btn primary sm" id="fc-next">Kartu berikutnya →</button></div>
-      </div>
-    </div>
-
-    <!-- 2. SSW BOOK -->
-    <div class="show flip rv">
-      <div class="txt">
-        <span class="badge">SSW 特定技能</span>
-        <h3>Buku scan andalan, jadi interaktif</h3>
-        <p>Buku teks resmi SSW dipindai halaman demi halaman dan dilengkapi ringkasan Indonesia &amp; Jepang, kosakata, dan kuis di tiap subbab. Baca seperti buku asli, belajar seperti aplikasi.</p>
-        <ul class="tick">
-          <li><span><b data-count="total.sswBidang">8</b> bidang · <b data-count="total.sswBab">55</b> bab · <b data-count="total.sswSub">269</b> subbab</span></li>
-          <li><b data-count="total.sswHalamanBuku">2.404</b> halaman buku scan siap dibaca</li>
-          <li>Kuis per bab: <b data-count="total.sswQuiz">5.529</b> soal</li>
-        </ul>
-      </div>
-      <div class="demo">
-        <div class="sswtabs"><span class="on">📖 Buku</span><span>📝 Ringkasan</span><span>🔤 Kosakata</span><span>✅ Kuis</span></div>
-        <div class="book" id="book"><div class="pg"><img alt="Halaman buku SSW kiri" loading="lazy"></div><div class="pg"><img alt="Halaman buku SSW kanan" loading="lazy"></div></div>
-        <div class="book-bar"><button class="btn ghost sm" id="bk-prev" aria-label="Halaman sebelumnya">←</button><div class="pos" id="bk-pos">Kaigo · halaman</div><button class="btn primary sm" id="bk-next" aria-label="Halaman berikutnya">→</button></div>
-      </div>
-    </div>
-
-    <!-- 3. SOAL & UJIAN -->
-    <div class="show rv">
-      <div class="txt">
-        <span class="badge">Latihan &amp; Ujian</span>
-        <h3>Soal per subbab + ujian lengkap di tiap level</h3>
-        <p>Latihan kosakata, kanji, bunpou, dan dokkai dibagi per paket, lalu uji dirimu dengan simulasi ujian penuh. Setiap soal punya pembahasan.</p>
-        <ul class="tick">
-          <li>20 ujian lengkap per level N5–N1</li>
-          <li>Total <b data-count="total.paketJlpt">424</b> paket latihan &amp; ujian</li>
-          <li>Pembahasan dan terjemahan di setiap soal</li>
-        </ul>
-      </div>
-      <div class="demo">
-        <div class="demo-h"><span class="badge">N5 · Kotoba</span><span class="lbl">Jawab soal contoh ↓</span></div>
-        <div class="qz-q" id="qz-q">Memuat soal…</div>
-        <div class="qz-opts" id="qz-opts"></div>
-        <div class="qz-ex" id="qz-ex"></div>
-        <div class="qz-bar"><span class="pos" id="qz-pos"></span><button class="btn primary sm" id="qz-next">Soal lain →</button></div>
-      </div>
-    </div>
-
-
-
-    <!-- SSW: materi ganti bahasa + ketuk kata -> flashcard -->
-    <div class="show flip rv" id="sw-show">
-      <div class="txt">
-        <span class="badge">Materi SSW</span>
-        <h3>Ganti bahasa sekali ketuk, ketuk kata untuk artinya</h3>
-        <p>Materi SSW di aplikasi bisa dibaca dalam bahasa Jepang atau Indonesia. Pindah dengan satu tombol, ketuk kata bergaris bawah untuk melihat arti dan bacaannya, lalu masukkan ke flashcard.</p>
-        <ul class="tick">
-          <li>Ganti 日本語 / Indonesia dengan satu ketukan</li>
-          <li>Ketuk kata: arti, bacaan, romaji, dan contoh kalimat</li>
-          <li>Satu tombol untuk memasukkan kata ke flashcard</li>
-        </ul>
-      </div>
-      <div class="demo" id="sw-demo">
-        <div class="demo-h"><div class="seg" id="sw-lang" role="group" aria-label="Bahasa materi"></div><span class="lbl">Truk · Apa itu KYT</span></div>
-        <div class="sw-body" id="sw-body"></div>
-        <div class="sw-hint" id="sw-hint">Ketuk kata bergaris bawah.</div>
-        <div class="sw-card" id="sw-card" hidden></div>
-        <div class="sw-fl" id="sw-fl"></div>
-      </div>
-    </div>
-
-    <!-- CHOUKAI: suara + soal asli -->
-    <div class="show flip rv" id="ck-show">
-      <div class="txt">
-        <span class="badge">Choukai (聴解)</span>
-        <h3>Dengar rekamannya, jawab soalnya</h3>
-        <p>Contoh soal listening dari paket latihan di aplikasi, lengkap dengan suara rekaman. Putar audionya, pilih jawaban, lalu buka naskahnya untuk mencocokkan.</p>
-        <ul class="tick">
-          <li>Suara rekaman asli dari aplikasi (N5, N4, N3)</li>
-          <li>Pilih jawaban, langsung ketahuan benar atau salah</li>
-          <li>Naskah dan pembahasan bisa dibuka setelah menjawab</li>
-        </ul>
-      </div>
-      <div class="demo" id="ck-demo">
-        <div class="demo-h"><div class="seg" id="ck-lv" role="group" aria-label="Level"></div></div>
-        <div class="ck-set" id="ck-set"></div>
-        <audio id="ck-au" controls preload="none" style="width:100%;margin:8px 0 12px"></audio>
-        <div class="qz-q" id="ck-q"></div>
-        <div class="qz-opts" id="ck-o"></div>
-        <div class="qz-ex" id="ck-res"></div>
-        <div class="qz-bar"><button class="btn sm" id="ck-sc" type="button" hidden>Lihat naskah</button></div>
-        <div class="ck-sc" id="ck-scr" hidden></div>
-      </div>
-    </div>
-
-    <!-- KANJI: goresan + tulis -->
-    <div class="show rv" id="kj-show">
-      <div class="txt">
-        <span class="badge">Kanji</span>
-        <h3>Lihat urutan goresan, lalu tulis sendiri</h3>
-        <p>Pilih kanji, lihat animasi urutan goresannya, lalu coba tulis di kotak dengan jari atau mouse. Contoh kanji bisa ditampilkan sebagai panduan atau disembunyikan supaya latihan lebih menantang.</p>
-        <ul class="tick">
-          <li>Animasi goresan satu per satu, lengkap dengan nomor urutan</li>
-          <li>Kotak tulis untuk jari atau mouse, dengan hitungan goresan</li>
-          <li>Di aplikasi tersedia ribuan kanji N5 sampai N1</li>
-        </ul>
-      </div>
-      <div class="demo" id="kj-demo">
-        <div class="demo-h"><div class="seg" id="kj-pick" role="group" aria-label="Pilih kanji"></div></div>
-        <div class="kj-box" id="kj-box">
-          <svg id="kj-svg" viewBox="0 0 109 109" aria-hidden="true"></svg>
-          <canvas id="kj-cv" width="436" height="436" aria-label="Kotak tulis kanji"></canvas>
-        </div>
-        <div class="kj-info" id="kj-info"></div>
-        <div class="qz-bar" style="flex-wrap:wrap">
-          <button class="btn primary sm" id="kj-anim" type="button">▶ Animasi goresan</button>
-          <button class="btn sm" id="kj-guide" type="button">Sembunyikan panduan</button>
-          <button class="btn sm" id="kj-clear" type="button">Hapus tulisan</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="choukai">
-  <div class="wrap">
-    <div class="center rv">
-      <div class="eyebrow">聴解 · Choukai</div>
-      <h2>Latihan mendengar dengan <span class="grad">suara anime yang lucu</span></h2>
-      <p class="lead">Soal choukai dibacakan karakter-karakter berbeda: narator, guru, ibu, bapak, siswi, siswa, sampai suara anak kecil. Dengarkan contohnya, lalu pilih jawabannya.</p>
-    </div>
-    <div class="studio ck2 rv">
-      <div class="demo">
-        <div class="demo-h"><span class="badge">N5 · Choukai</span><span class="lbl">Dengarkan, lalu jawab ↓</span></div>
-        <div class="qz-q" id="ck-scene">教室で先生と学生が話しています。学生は明日何を持ってきますか。</div>
-        <button class="btn wa sm" id="ck-play" type="button">▶ Putar audio</button>
-        <div class="qz-opts" id="ck-opts" style="margin-top:12px"></div>
-        <div class="qz-ex" id="ck-ex"></div>
-      </div>
-      <div class="demo">
-        <div class="demo-h"><span class="badge">Suara karakter · VOICEVOX</span><span class="lbl">Ketuk untuk dengar ↓</span></div>
-        <div class="ck-voices" id="ck-voices"></div>
-        <p style="font-size:13px;color:var(--gray-dim);margin-top:12px">Tiap soal memakai karakter yang cocok dengan situasinya, jadi telingamu terbiasa dengan banyak gaya bicara.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -597,11 +587,33 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 </section>
 
 
+<section id="harga">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <div class="eyebrow">HARGA PROMO · 価格</div>
+      <h2>Belajar sampai lulus,<br><span class="grad">bayarnya cuma seharga beberapa gorengan.</span></h2>
+      <p>Harga normal paket kami lima kali lipat. Sekarang kamu cukup bayar <b>Rp20.000 per bulan</b>, atau ambil <b>3 bulan</b> supaya per bulannya lebih murah, atau <b>Lifetime</b> sekali bayar.</p>
+      <ul class="hg-list">
+        <li>✅ Ribuan soal latihan &amp; ujian lengkap, format seperti ujian asli</li>
+        <li>✅ Kosakata, kanji (animasi goresan), dan bunpou lengkap contoh</li>
+        <li>✅ Audio choukai dengan banyak suara karakter</li>
+        <li>✅ Buku interaktif SSW + simulasi wawancara kerja (Mensetsu)</li>
+        <li>✅ Progres tersimpan, bisa di HP maupun laptop</li>
+        <li>✅ Coba demo 7 hari gratis dulu sebelum bayar</li>
+      </ul>
+      <div class="hg-urg">🔥 <b>Harga promo, bisa naik sewaktu-waktu.</b> Pilih paketnya sekarang, harga yang kamu bayar hari ini tidak berubah untuk masa langgananmu.</div>
+      <div id="harga-teaser"></div>
+      <button type="button" class="btn primary big" data-open-pricing style="margin-top:22px">💳 Lihat Semua Paket &amp; Harga</button>
+      <div class="cta-note">Belum yakin? <a href="#demo" style="color:var(--pink-light)">Coba akun demo 7 hari gratis</a> dulu.</div>
+    </div>
+  </div>
+</section>
+
 <section id="langganan">
   <div class="wrap">
     <div class="cta-box rv">
       <div class="eyebrow">LANGGANAN · WhatsApp</div>
-      <h2>Mau lanjut belajar setelah demo?<br><span class="grad">Berlangganan lewat WhatsApp.</span></h2>
+      <h2>Siap lanjut belajar?<br><span class="grad">Berlangganan lewat WhatsApp.</span></h2>
       <p>Chat admin Shirose Nihongo lewat WhatsApp, pilih paket yang cocok, lalu akun siswamu diaktifkan.</p>
       <ul class="drules" style="margin-top:18px;text-align:left">
         <li>1️⃣ Klik tombol di bawah. Pesan sudah terisi otomatis, tinggal kirim.</li>
@@ -722,8 +734,9 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
   <div class="wrap">
     <div class="about rv">
       <div class="eyebrow">Created by</div>
-      <div class="big">「Created by SSW00」</div>
-      <p>Shirose Nihongo dikembangkan oleh SSW00 sebagai platform pembelajaran bahasa Jepang yang berfokus pada pengalaman belajar yang interaktif, terstruktur, dan mudah diakses.</p>
+      <div class="big">「Created by KING SSW」</div>
+      <p>Shirose Nihongo dikembangkan oleh KING SSW (nama samaran) sebagai platform pembelajaran bahasa Jepang yang berfokus pada pengalaman belajar yang interaktif, terstruktur, dan mudah diakses.</p>
+      <div class="seg" style="justify-content:center;margin:2px 0 12px"><button type="button" aria-pressed="true" style="cursor:default">🎓 Pemegang JLPT N2</button><button type="button" aria-pressed="true" style="cursor:default">🏝️ Lulus 6 bidang SSW</button></div>
       <p class="vision">“Membantu lebih banyak pelajar Indonesia mempelajari bahasa Jepang dan mempersiapkan diri untuk kesempatan belajar maupun bekerja di Jepang.”</p>
     </div>
   </div>
@@ -766,15 +779,43 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 <footer>
   <div class="wrap">
     <div class="jp">日本語を学び、未来を広げよう。</div>
-    <div>© <span id="yr"></span> SHIROSE NIHONGO · Created by SSW00</div>
+    <div>© <span id="yr"></span> SHIROSE NIHONGO · Created by KING SSW</div>
     <div style="margin-top:6px"><a href="./index.html#login" style="color:var(--pink-light)">Login</a></div>
   </div>
 </footer>
 
-<div class="wa-float"><a class="btn wa" data-wa href="#demo">💬 Komunitas Shirose Nihongo</a></div>
+<div class="price-float" id="price-float">
+  <button type="button" class="pf-min" id="pf-min" aria-label="Tutup sementara" aria-expanded="true">▾ Tutup sementara</button>
+  <button type="button" class="pf-row pf-jft" data-open-pricing="1"><span>🏆 JFT-Basic <em>best seller</em></span><b>mulai Rp50.000/bln</b></button>
+  <button type="button" class="pf-row" data-open-pricing="0"><span>JLPT N5 – N1</span><b>mulai Rp20.000/bln</b></button>
+  <button type="button" class="pf-row" data-open-pricing="2"><span>SSW 特定技能</span><b>mulai Rp30.000/bln</b></button>
+</div>
+<div class="ios-guide" id="ios-guide" hidden><div class="ig-card"><button type="button" class="ig-x" id="ig-x" aria-label="Tutup">✕</button><b>Pasang di iPhone</b><ol><li>Ketuk tombol <span class="ig-ic">⬆︎</span> <b>Bagikan</b> di bawah layar Safari</li><li>Pilih <b>Tambah ke Layar Utama</b></li><li>Ketuk <b>Tambah</b>. Selesai!</li></ol><div class="ig-arrow">⬇</div></div></div>
+<div class="top-install" id="top-install" hidden><button type="button" id="ti-btn">📲 Install Aplikasi Shirose Sekarang</button><div class="ti-hint" id="ti-hint"></div></div>
 
+<script>(function(){var dp=null,hs=[document.getElementById("pe-hint"),document.getElementById("ti-hint")];
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;});
+function say(t){hs.forEach(function(h){if(h){h.textContent=t;h.classList.add("on");}});}
+window.addEventListener("appinstalled",function(){say("Aplikasi sudah terpasang. Selamat belajar!");});
+function inst(){
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;}).catch(function(){});return;}
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios){var g=document.getElementById("ios-guide");if(g)g.hidden=false;
+    try{if(navigator.share)navigator.share({title:"Shirose Nihongo",url:location.origin+"/index.html"}).catch(function(){});}catch(e){}
+    return;}
+  say(ios?"Di iPhone: ketuk tombol Bagikan, lalu pilih \u201cTambah ke Layar Utama\u201d.":"Buka menu browser (\u22ee atau ikon install di kolom alamat), lalu pilih \u201cInstall aplikasi\u201d.");
+}
+var igx=document.getElementById("ig-x"),ig=document.getElementById("ios-guide");if(igx)igx.addEventListener("click",function(){ig.hidden=true;});if(ig)ig.addEventListener("click",function(e){if(e.target===ig)ig.hidden=true;});
+["pe-install","ti-btn"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",inst);});
+/* tombol Install di atas: muncul ~10 detik lalu hilang */
+var ti=document.getElementById("top-install"),sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+if(ti&&!sa){setTimeout(function(){ti.hidden=false;setTimeout(function(){ti.classList.add("out");setTimeout(function(){ti.hidden=true;},600);},10000);},1500);}
+})();</script>
+<script>(function(){var MAP={materi:"materi",hafalan:"hafalan",ujian:"ujian",choukai:"choukai",sylabus:"silabus",rangkuman:"rangkuman",shop:"shop",kalender:"kalender",leaderboard:"leaderboard"};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".app-node");if(!b)return;var t=document.getElementById(MAP[b.dataset.menu]);if(!t)return;
+t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash");setTimeout(function(){t.classList.remove("flash");},1800);});})();</script>
 <script src="./js/landing-config.js"></script>
-<script src="./js/membership.js"></script>
+<script src="./js/membership.js?v=20261128m"></script>
 <script src="./js/landing-stats.js"></script>
 <script>
 (function(){
@@ -814,7 +855,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
       au.onended = stop; au.onerror = function(){ stop(); ex.textContent = "Audio belum bisa diputar. Coba lagi."; };
       au.play().catch(function(){ stop(); }); }
     play.onclick = function(){ go("./audio/choukai/n5/m1_01.mp3"); };
-    [["aoyama","Pak Guru","Narator & instruksi"],["mochiko","Kakak Ceria","Percakapan sehari-hari"],["goki","Ibu Guru","Suara dewasa yang lembut"],["sourin","Kakek","Tokoh senior"],["nana","Siswi","Suara cewek manis"],["kurita","Siswa","Suara cowok santai"],["no7","Si Kecil","Suara anak-anak"]].forEach(function(v){
+    [["aoyama","Pak Guru","Narator & instruksi"],["mochiko","Kakak Ceria","Percakapan sehari-hari"],["goki","Ibu Guru","Suara dewasa yang lembut"],["sourin","Kakek","Tokoh senior"],["kurita","Siswa","Suara cowok santai"]].forEach(function(v){
       var b = el("button"); b.type = "button"; b.appendChild(el("b",null,"🔊 "+v[1])); b.appendChild(el("small",null,v[2]));
       b.onclick = function(){ go("./audio/vv/test/"+v[0]+".mp3", b); }; vb.appendChild(b);
     });
@@ -853,7 +894,8 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     }
     /* 9 node SAMA dengan orbit di aplikasi (renderCharaOrbital): ikon, kanji, label */
     var NAV=[["📚","学習","MATERI"],["🧠","暗記","HAFALAN"],["📝","試験","UJIAN"],["🎧","聴解","CHOUKAI"],["🗺️","目次","SYLABUS"],["📒","記録","RANGKUMAN"],["🛒","商店","SHOP"],["📅","暦","KALENDER"],["🏆","順位","PERINGKAT"]];
-    ring(38,120,false,NAV.map(function(n){var d=el("div","app-node");d.appendChild(el("div","ico",n[0]));d.appendChild(el("div","jp",n[1]));d.appendChild(el("div","lbl",n[2]));return d}));
+    var KEY={MATERI:"materi",HAFALAN:"hafalan",UJIAN:"ujian",CHOUKAI:"choukai",SYLABUS:"sylabus",RANGKUMAN:"rangkuman",SHOP:"shop",KALENDER:"kalender",PERINGKAT:"leaderboard"};
+    ring(38,120,false,NAV.map(function(n){var d=el("button","app-node");d.type="button";d.dataset.menu=KEY[n[2]];d.setAttribute("aria-label","Penjelasan menu "+n[2]);d.appendChild(el("div","ico",n[0]));d.appendChild(el("div","jp",n[1]));d.appendChild(el("div","lbl",n[2]));return d}));
   })();
 })();
 </script>
@@ -873,8 +915,8 @@ import {islandSVG} from "./js/ssw-art.js";
   });
 })();
 var $ = function(s){return document.querySelector(s)};
-var heroEq = {rambut:"hr_emas", pakaian:"seragam_default", aksesori:"ac_halo", sayap:"sy_malaikat", item_tangan:"buku_emas", aura:"au_putih"};
-try { $("#heroChar").innerHTML = renderCharacter(heroEq, "light", {wide:true}); } catch(e){}
+var heroEq = {rambut:"fh_gelombang_cokelat", poni:"pn_tipis", pakaian:"gn_yukata_sakura", sepatu:"hl_balet_pink", jepit:"jp_bunga", anting:"an_bunga", sayap:"sy_malaikat", item_tangan:"buku_emas", aura:"au_putih"};
+try { $("#heroChar").innerHTML = renderCharacter(heroEq, "light", {wide:true, body:"female"}); } catch(e){}
 
 var eq = Object.assign({}, DEFAULT_EQUIPPED, {rambut:"anime_boy", pakaian:"hoodie_pink", sepatu:"sneakers_putih", aksesori:"headband_pink", item_tangan:"buku_emas", aura:"aura_pink"}), skin = "light";
 /* Slot & item diambil langsung dari katalog karakter aplikasi (ikut bertambah saat katalog bertambah). */
@@ -909,6 +951,42 @@ function build(){
   });
 }
 try { draw(); build(); } catch(e){ $("#stage").textContent = ""; }
+/* Wardrobe asli di Fitur > Shop: pratinjau baju langsung pada karakter, item dari katalog aplikasi. */
+(function(){
+  var st=document.getElementById("wd-stage"); if(!st) return;
+  var body="male", cat="pakaian", eqw=Object.assign({}, DEFAULT_EQUIPPED), built=false;
+  var KAT=["pakaian","rambut","sepatu","aksesori","sayap","aura","item_tangan"];
+  var NONE={rambut:null,pakaian:"seragam_default",sepatu:"shoes_default"};
+  function noneOf(k){ return k in NONE ? NONE[k] : "none"; }
+  function ids(k){
+    return Object.keys(CATALOG[k]||{}).filter(function(id){var it=CATALOG[k][id];
+      if(!it||!it.svg||id==="none"||id==="seragam_default"||id==="shoes_default") return false;
+      if(k==="rambut") return body==="female"?it.g==="f":it.g!=="f";
+      return body==="female"||it.g!=="f"; }).slice(0,12);
+  }
+  function stage(){ st.innerHTML=renderCharacter(eqw,"light",{body:body}); var l=[];
+    Object.keys(eqw).forEach(function(k){var v=eqw[k]; if(v&&v!=="none"&&v!=="seragam_default"&&v!=="shoes_default"&&CATALOG[k]&&CATALOG[k][v]) l.push(CATALOG_LABELS[k]+": "+CATALOG[k][v].nama);});
+    document.getElementById("wd-eq").textContent=l.length?l.join(" · "):"Ketuk item untuk mencoba baju"; }
+  function seg(box,list,cur,fn){ box.textContent=""; list.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];b.setAttribute("aria-pressed",String(cur===x[0]));b.onclick=function(){fn(x[0])};box.appendChild(b);}); }
+  function grid(){
+    var g=document.getElementById("wd-grid"); g.textContent="";
+    var list=[null].concat(ids(cat));
+    list.forEach(function(id){
+      var b=document.createElement("button"),isNone=id===null; b.type="button"; b.className="wd-it";
+      var v=isNone?noneOf(cat):id; b.setAttribute("aria-pressed",String((eqw[cat]===v)||(isNone&&!eqw[cat]&&cat==="rambut")));
+      var e2=Object.assign({}, DEFAULT_EQUIPPED); e2[cat]=v;
+      var it=isNone?null:CATALOG[cat][id];
+      b.innerHTML=renderCharacter(e2,"light",{wide:true,body:body})+"<b>"+(isNone?"🚫 Bawaan":it.nama)+"</b><small>"+(isNone?"Gratis":"🪙 "+(it.harga||0))+"</small>";
+      b.onclick=function(){eqw[cat]=v;stage();grid();}; g.appendChild(b);
+    });
+  }
+  function ui(){
+    seg(document.getElementById("wd-body"),[["male","♂ Cowok"],["female","♀ Cewek"]],body,function(v){body=v;eqw=Object.assign({},DEFAULT_EQUIPPED);ui();stage();});
+    seg(document.getElementById("wd-cats"),KAT.map(function(k){return [k,CATALOG_LABELS[k]]}),cat,function(v){cat=v;ui();});
+    grid();
+  }
+  try{ eqw.pakaian="hoodie_pink"; stage(); ui(); }catch(e){ console.warn(e); }
+})();
 </script>
 
 <script>
@@ -930,90 +1008,6 @@ try { draw(); build(); } catch(e){ $("#stage").textContent = ""; }
     c.appendChild(ul); c.appendChild(el("div","ex","🏆 "+d.ujian+" ujian lengkap"));
     g.appendChild(c);
   });
-
-  /* ---- flashcard demo (data asli: data/kosakata-nX.json) ---- */
-  var fcLv = "n5", fcCache = {}, fcCur = null, fcOpen = false;
-  function strip(s){ return String(s||"").replace(/\[[^\]]*\]/g,""); }
-  function fcRender(){
-    var f = $("#fc"); f.textContent = "";
-    if (!fcCur){ f.appendChild(el("div","hint","Memuat kartu…")); return; }
-    f.appendChild(el("div","front",strip(fcCur.kata)));
-    if (fcOpen){
-      f.appendChild(el("div","reading",fcCur.kana||""));
-      f.appendChild(el("div","arti",fcCur.arti||""));
-      if (fcCur.contoh){ var c = el("div","contoh"); c.appendChild(el("div",null,strip(fcCur.contoh))); c.appendChild(el("div",null,fcCur.arti_contoh||"")); f.appendChild(c); }
-    } else f.appendChild(el("div","hint","Ketuk untuk melihat arti"));
-  }
-  function fcPick(){
-    var a = fcCache[fcLv]; if (!a||!a.length) return;
-    fcCur = a[Math.floor(Math.random()*a.length)]; fcOpen = false; fcRender();
-  }
-  function fcLoad(){
-    if (fcCache[fcLv]) return fcPick();
-    fcCur = null; fcRender();
-    fetch("./data/kosakata-"+fcLv+".json").then(function(r){return r.json()}).then(function(d){
-      fcCache[fcLv] = d.filter(function(x){return x&&x.kata&&x.arti}); fcPick();
-    }).catch(function(){ $("#fc").textContent = "Kartu tidak dapat dimuat."; });
-  }
-  var seg = $("#fc-lv");
-  ["n5","n4","n3","n2","n1"].forEach(function(l){
-    var b = el("button",null,l.toUpperCase()); b.setAttribute("aria-pressed", String(l===fcLv));
-    b.onclick = function(){ fcLv = l; seg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}); fcLoad(); };
-    seg.appendChild(b);
-  });
-  function flip(){ if (!fcCur) return; fcOpen = !fcOpen; fcRender(); }
-  $("#fc").addEventListener("click",flip);
-  $("#fc").addEventListener("keydown",function(e){ if (e.key==="Enter"||e.key===" "){e.preventDefault();flip();} });
-  $("#fc-flip").onclick = flip; $("#fc-next").onclick = fcPick;
-  var fcStarted = false;
-  function startFc(){ if (fcStarted) return; fcStarted = true; fcLoad(); }
-
-  /* ---- buku SSW (halaman scan asli assets/ssw/kaigo/id/pNN.webp) ---- */
-  var bk = {slug:"kaigo", from:20, step:2, i:0, total:271};
-  function bkShow(){
-    var imgs = document.querySelectorAll("#book img"), p = bk.from + bk.i*bk.step;
-    imgs.forEach(function(im,k){ im.src = "./assets/ssw/"+bk.slug+"/id/p"+String(p+k).padStart(2,"0")+".webp"; });
-    $("#bk-pos").textContent = "Kaigo · halaman "+p+"–"+(p+1)+" dari "+bk.total;
-  }
-  $("#bk-prev").onclick = function(){ if (bk.i>0){bk.i--;bkShow();} };
-  $("#bk-next").onclick = function(){ if (bk.from+(bk.i+1)*bk.step+1<=bk.total){bk.i++;bkShow();} };
-  var bkStarted = false;
-  function startBk(){ if (bkStarted) return; bkStarted = true; bkShow(); }
-
-  /* ---- kuis demo (soal asli: jlpt/n5/kotoba-01.json) ---- */
-  var qs = [], qi = -1;
-  function qHtml(box,s){ // izinkan hanya <u>…</u>
-    box.textContent = "";
-    String(s).split(/(<u>.*?<\/u>)/g).forEach(function(part){
-      var m = part.match(/^<u>(.*)<\/u>$/);
-      if (m){ box.appendChild(el("u",null,m[1])); } else if (part) box.appendChild(document.createTextNode(part.replace(/<[^>]*>/g,"")));
-    });
-  }
-  function qShow(){
-    if (!qs.length) return;
-    qi = (qi+1)%qs.length; var q = qs[qi];
-    qHtml($("#qz-q"), q.q);
-    var o = $("#qz-opts"); o.textContent = ""; $("#qz-ex").textContent = "";
-    q.opts.forEach(function(t,i){
-      var b = el("button",null,"ABCD"[i]+".  "+t);
-      b.onclick = function(){
-        o.querySelectorAll("button").forEach(function(x,k){ x.disabled = true; if (k===q.ans) x.classList.add("ok"); });
-        if (i!==q.ans) b.classList.add("no");
-        var ex = q.ex || {}; $("#qz-ex").textContent = (i===q.ans?"✅ Benar! ":"❌ Belum tepat. ")+(ex.jawaban?("Jawaban: "+ex.jawaban+". "):"")+(ex.terjemahan||"");
-      };
-      o.appendChild(b);
-    });
-    $("#qz-pos").textContent = "Soal "+(qi+1)+" dari "+qs.length+" (contoh)";
-  }
-  var qzStarted = false;
-  function startQz(){
-    if (qzStarted) return; qzStarted = true;
-    fetch("./jlpt/n5/kotoba-01.json").then(function(r){return r.json()}).then(function(d){
-      d.sections.forEach(function(s){ (s.items||[]).forEach(function(it){ if (it.q && it.opts && typeof it.ans==="number" && qs.length<12) qs.push(it); }); });
-      qShow();
-    }).catch(function(){ $("#qz-q").textContent = "Soal tidak dapat dimuat."; });
-  }
-  $("#qz-next").onclick = qShow;
 
   /* ---- sosial & pembaruan ---- */
   var soc = $("#social-list");
@@ -1045,114 +1039,18 @@ try { draw(); build(); } catch(e){ $("#stage").textContent = ""; }
       es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); e.target.querySelectorAll("[data-count]").forEach(cu); io.unobserve(e.target); } });
     }, {threshold:.12});
     document.querySelectorAll(".rv").forEach(function(e){ io.observe(e); });
-    var lazy = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (!e.isIntersecting) return; var id = e.target.id;
-        if (id==="demo-fc") startFc(); else if (id==="book") startBk(); else if (id==="qz-q") startQz();
-        lazy.unobserve(e.target); });
-    }, {rootMargin:"250px"});
-    ["demo-fc","book","qz-q"].forEach(function(id){ lazy.observe(document.getElementById(id)); });
   } else {
     document.querySelectorAll(".rv").forEach(function(e){ e.classList.add("in"); });
-    startFc(); startBk(); startQz();
   }
-})();
-</script>
-<script>
-/* ---- demo landing: choukai (data & audio asli repo) + kanji goresan/tulis (data KanjiVG dari data/kanji-strokes) ---- */
-(function(){
-  var $=function(s){return document.querySelector(s)};
-  var CK={"n5":{"set":"教室で先生と学生が話しています。","q":"学生は明日何を持ってきますか。","a":0,"o":["えんぴつと 消しゴムと 色えんぴつ","紙と 色えんぴつ","えんぴつと 紙","えんぴつと 消しゴムと 紙"],"au":"audio/choukai/n5/m1_01.mp3","d":[["F","明日は絵をかきますから、えんぴつと消しゴムを持ってきてください。"],["M","先生、紙もいりますか。"],["F","紙は学校にありますから、いりません。"],["M","色えんぴつはどうですか。"],["F","ああ、色えんぴつも持ってきてください。"]],"e":"Kertas tidak perlu (sudah ada di sekolah). Yang dibawa: pensil, penghapus, dan pensil warna."},"n4":{"set":"会社で女の人と男の人が話しています。","q":"男の人はこのあとまず何をしますか。","a":1,"o":["資料を コピーする","部長に 資料を 見せる","会議室の 準備を する","資料を 直す"],"au":"audio/choukai/n4/m1_01.mp3","d":[["F","佐藤さん、午後の会議の資料、もうコピーしましたか。"],["M","いえ、まだです。今からします。"],["F","あ、その前に、部長に資料を見てもらってください。少し直すところがあるかもしれませんから。"],["M","わかりました。そのあとでコピーしますね。"],["F","ええ、お願いします。会議室の準備は私がします。"]],"e":"その前に → sebelum fotokopi, minta direktur memeriksa dulu."},"n3":{"set":"会社で女の人と男の人が話しています。","q":"男の人はこのあとまず何をしなければなりませんか。","a":3,"o":["案内のメールを送る","会場を予約する","説明会の資料を作る","部長に説明会の時間を確認する"],"au":"audio/choukai/n3/m1_01.mp3","d":[["F","木村さん、来週の新製品の説明会のことなんだけど、会場の予約はもう済んでる？"],["M","はい、先週しておきました。"],["F","よかった。じゃあ、お客さんに送る案内のメール、今日中に出してくれる？"],["M","あ、それなんですが、まだ説明会の時間が決まってなくて……。"],["F","そうか、部長に確認しないとね。部長、今日は午後から出かけるって言ってたから、急いだほうがいいよ。"],["M","わかりました。すぐ聞いてきます。"]],"e":"Email belum bisa dikirim karena jam acara belum pasti → tanya direktur dulu."}};
-  var KJ={"日":["M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75","M33.48,26c0.8-0.05,37.67-3.01,40.77-3.25c3.19-0.25,5,1.75,5,4.25c0,4-0.22,40.84-0.23,56c0,3.48,0,5.72,0,6","M34.22,55.25c7.78-0.5,35.9-2.5,44.06-2.75","M34.23,86.5c10.52-0.75,34.15-2.12,43.81-2.25"],"月":["M34.25,16.25c1,1,1.48,2.38,1.5,4c0.38,33.62,2.38,59.38-11,73.25","M36.25,19c4.12-0.62,31.49-4.78,33.25-5c4-0.5,5.5,1.12,5.5,4.75c0,2.76-0.5,49.25-0.5,69.5c0,13-6.25,4-8.75,1.75","M37.25,38c10.25-1.5,27.25-3.75,36.25-4.5","M37,58.25c8.75-1.12,27-3.5,36.25-4"],"火":["M24.25,34c3.27,3.33,8.5,13,9.5,17.75","M83,27.25c0.5,1.38,0.22,2.74-0.5,4.25c-2.38,5-7.5,12.12-12.75,17.25","M52.5,14.25c1,1.25,1.5,3.12,1.5,5C54,69,39.62,80,21,91.5","M52.75,50c12.49,14.06,25.01,28.42,33.62,36.13c2.7,2.42,4.9,4.02,8.38,4.87"],"水":["M52.77,15.08c1.08,1.08,1.67,2.49,1.76,5.52c0.4,14.55-0.26,62.16-0.26,67.12c0,9.78-7.52,0.03-9.02-1.22","M17.5,45.75c1.75,0.62,3.73,0.43,5.25,0C25.88,44.88,36.09,41,38.59,40s4.47,1.24,3.75,3.5C39,54,28.25,69,19,74.75","M81.22,27.5c-0.22,1.25-0.72,2.25-1.52,2.97c-5.64,5.1-12.45,9.78-22.45,13.78","M57,46c8.82,10.73,19.23,21.46,28.42,27.42c2.16,1.4,4.52,3,7.08,3.58"],"木":["M19.5,39.86c2.45,0.57,5.23,0.8,8.04,0.57C40.75,39.38,63,36.5,79.78,36.15c2.8-0.06,4.54,0.1,7.34,0.5","M51.75,10.5c1.19,1.19,2,3,2,5c0,8.65,0,55.15-0.14,74.75c-0.03,4.19-0.07,7.15-0.11,8.25","M50.75,39.5c0,1.12-0.61,2.44-1.42,3.95C41.75,57.5,26.7,73.93,15.75,80.25","M54.5,39c4.62,6,23,25.75,31.76,34.61c2.27,2.29,4.61,4.39,7.49,5.64"],"山":["M52.49,15.5c1.38,1.38,2.26,3.5,2.26,5.75c0,0.75-0.22,58.3-0.25,59.25","M21.49,54.5c0.88,0.88,1.39,2.25,1.26,3.75c-0.58,6.99-1,16-2.5,23c-0.7,3.26,0.11,4,2,3.75c17-2.25,47.12-5.12,65.5-6","M89.24,49c0.94,0.94,1.64,2.38,1.51,4.25c-0.25,3.68-1.83,20.3-2.55,28.77c-0.22,2.64-0.39,4.51-0.45,4.98"],"川":["M27.22,25.68c0.91,1.57,1.18,3.45,1.19,5.37C28.5,43.5,28.5,69,17.39,84.15","M53.75,23.63c0.94,0.94,1.41,2.37,1.41,3.9c0,0.58-0.01,28.48-0.08,41.71c-0.02,3.31-0.04,5.74-0.06,6.63","M85.56,15.63c1.09,1.09,1.76,2.62,1.76,4.25c0,0.74,0.23,46.86,0.09,66.12c-0.03,4.31-0.06,7.61-0.09,8.63"],"人":["M54.5,20c0.37,2.12,0.23,4.03-0.22,6.27C51.68,39.48,38.25,72.25,16.5,87.25","M46,54.25c6.12,6,25.51,22.24,35.52,29.72c3.66,2.73,6.94,4.64,11.48,5.53"],"口":["M22.25,33.25c1.25,1.25,2,2.88,2.26,4.43c1.16,7.03,3.15,23.61,4.68,37.85C29.46,78.09,29.73,80.6,30,83","M25.29,35.67c17.46-2.17,41.59-5.04,55.49-5.93c3.94-0.25,6.33,2.72,5.72,5.14c-2.25,8.87-6.62,26.5-9,38.87","M30.25,77.75c10.5-0.5,30.53-2.3,44.99-3.04c2.05-0.11,3.99-0.18,5.76-0.21"],"学":["M29.5,17.25c3.5,3,6.5,7.25,7.75,9.75","M49,12c1.25,2,4.75,8.25,5.25,11.5","M75,11c0.25,1.75-0.12,2.75-0.75,4.25c-1.29,3.1-4.25,7.38-6.5,9.75","M21.25,33.75c-0.12,4.75-2,12.5-3.75,16.25","M23.5,36.5c17-1.62,42.38-5.5,60-5.75c9.5-0.13,4.12,5.12,0,9","M37.25,46.5c1,0.25,3.75,0.25,5.5-0.25s18.25-4,20-4s2.75,0.75,1,2.25S54.5,53.5,53,54.75","M50.75,55.75c4,8.75,7.18,24.67,1.75,38c-2.75,6.75-7.75,1.25-9.75-2","M15.75,67.75c1.75,1,4.64,1.36,7.5,1c15.88-2,44.43-6.25,61.37-5.5c2.5,0.11,4.72,0.25,6.39,1"]};
-  /* choukai */
-  var lv='n5',done=false,au=$("#ck-au");
-  function ckRender(){
-    var d=CK[lv];done=false;
-    $("#ck-set").textContent=d.set;au.pause();au.src=d.au;
-    $("#ck-q").textContent=d.q;$("#ck-res").textContent="";$("#ck-sc").hidden=true;$("#ck-scr").hidden=true;
-    var o=$("#ck-o");o.innerHTML="";
-    d.o.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.textContent=(i+1)+". "+t;
-      b.onclick=function(){if(done)return;done=true;
-        [].forEach.call(o.children,function(x,j){x.disabled=true;if(j===d.a)x.classList.add("ok")});
-        if(i!==d.a)b.classList.add("no");
-        $("#ck-res").textContent=(i===d.a?"Benar! ":"Kurang tepat. ")+d.e;$("#ck-sc").hidden=false};
-      o.appendChild(b)});
-  }
-  var lvb=$("#ck-lv");
-  ["n5","n4","n3"].forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l.toUpperCase();b.setAttribute("aria-pressed",String(l===lv));
-    b.onclick=function(){lv=l;[].forEach.call(lvb.children,function(x){x.setAttribute("aria-pressed",String(x===b))});ckRender()};lvb.appendChild(b)});
-  $("#ck-sc").onclick=function(){var d=CK[lv],s=$("#ck-scr");
-    s.innerHTML=d.d.map(function(x){return "<div><b>"+(x[0]==="F"?"女":"男")+"</b>"+x[1].replace(/[<>&]/g,"")+"</div>"}).join("");s.hidden=!s.hidden};
-  ckRender();
-  /* kanji */
-  var cur="日",svg=$("#kj-svg"),cv=$("#kj-cv"),cx=cv.getContext("2d"),strokes=0,guide=true,timers=[];
-  function kjDraw(){
-    timers.forEach(clearTimeout);timers=[];
-    var P=KJ[cur];svg.innerHTML='<g class="g">'+P.map(function(d){return '<path d="'+d+'"/>'}).join("")+'</g>';
-    svg.classList.toggle("hide-guide",!guide);clearCv();
-    $("#kj-info").textContent=cur+" · "+P.length+" goresan. Coba tulis di kotak.";
-  }
-  function clearCv(){cx.clearRect(0,0,436,436);strokes=0}
-  function kjAnim(){
-    timers.forEach(clearTimeout);timers=[];svg.classList.remove("hide-guide");
-    var P=KJ[cur];svg.innerHTML="";var g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","g");svg.appendChild(g);
-    var t=0;P.forEach(function(d,i){
-      timers.push(setTimeout(function(){
-        var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.style.stroke="#2a2230";
-        var L=p.getTotalLength?p.getTotalLength():100;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;g.appendChild(p);
-        p.getBoundingClientRect();p.style.transition="stroke-dashoffset .6s linear";p.style.strokeDashoffset=0;
-        var m=/M\s*([\d.\-]+)[ ,]([\d.\-]+)/.exec(d);
-        if(m){var tx=document.createElementNS("http://www.w3.org/2000/svg","text");tx.setAttribute("x",parseFloat(m[1])-4);tx.setAttribute("y",parseFloat(m[2])-1);tx.textContent=i+1;g.appendChild(tx)}
-        $("#kj-info").textContent="Goresan "+(i+1)+" dari "+P.length;
-      },t));t+=800});
-    timers.push(setTimeout(function(){svg.classList.toggle("hide-guide",!guide);if(!guide)kjDraw();else $("#kj-info").textContent="Sekarang coba tulis sendiri di kotak."},t+300));
-  }
-  var pk=$("#kj-pick");
-  Object.keys(KJ).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k;b.setAttribute("aria-pressed",String(k===cur));
-    b.onclick=function(){cur=k;[].forEach.call(pk.children,function(x){x.setAttribute("aria-pressed",String(x===b))});kjDraw()};pk.appendChild(b)});
-  $("#kj-anim").onclick=kjAnim;$("#kj-clear").onclick=function(){clearCv();$("#kj-info").textContent="Tulisan dihapus."};
-  $("#kj-guide").onclick=function(){guide=!guide;this.textContent=guide?"Sembunyikan panduan":"Tampilkan panduan";svg.classList.toggle("hide-guide",!guide)};
-  var down=false,lx=0,ly=0;
-  function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*436/r.width,(e.clientY-r.top)*436/r.height]}
-  cv.addEventListener("pointerdown",function(e){down=true;cv.setPointerCapture(e.pointerId);var p=pos(e);lx=p[0];ly=p[1];strokes++;
-    cx.fillStyle="#2a2230";cx.beginPath();cx.arc(lx,ly,6,0,7);cx.fill();e.preventDefault()});
-  cv.addEventListener("pointermove",function(e){if(!down)return;var p=pos(e);cx.strokeStyle="#2a2230";cx.lineWidth=12;cx.lineCap="round";cx.lineJoin="round";
-    cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();lx=p[0];ly=p[1];e.preventDefault()});
-  function up(){if(!down)return;down=false;var n=KJ[cur].length;
-    $("#kj-info").textContent="Goresan kamu: "+strokes+" / "+n+(strokes===n?" ✓ jumlahnya pas":strokes>n?" (kelebihan, coba hapus lalu ulangi)":"");}
-  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-  kjDraw();
-})();
-</script>
-<script>
-/* ---- demo landing: materi SSW (data asli: data/ssw/auto-transport bab4 b4s1 + vocab.json) ---- */
-(function(){
-  var $=function(s){return document.querySelector(s)};
-  var D={"w":{"tr-101":{"kata":"危険予知","kana":"きけんよち","romaji":"kikenyochi","arti":"prediksi bahaya","contoh":"{危険予知|きけんよち}をします。","arti_contoh":"Memprediksi bahaya."},"tr-102":{"kata":"事故パターン","kana":"じこぱたーん","romaji":"jikopataan","arti":"pola kecelakaan","contoh":"{事故パターン|じこぱたーん}を{考|かんが}えます。","arti_contoh":"Memikirkan pola kecelakaan."},"tr-103":{"kata":"危険要因","kana":"きけんよういん","romaji":"kikenyouin","arti":"faktor bahaya","contoh":"{危険要因|きけんよういん}を{見|み}つけます。","arti_contoh":"Menemukan faktor bahaya."},"tr-104":{"kata":"安全運転","kana":"あんぜんうんてん","romaji":"anzen'unten","arti":"mengemudi aman","contoh":"{安全運転|あんぜんうんてん}をします。","arti_contoh":"Mengemudi dengan aman."},"tr-192":{"kata":"運転方法","kana":"うんてんほうほう","romaji":"untenhouhou","arti":"cara mengemudi","contoh":"","arti_contoh":""},"tr-198":{"kata":"シート","kana":"シート","romaji":"shiito","arti":"terpal penutup muatan","contoh":"","arti_contoh":""},"tr-368":{"kata":"場面","kana":"ばめん","romaji":"bamen","arti":"situasi; adegan","contoh":"","arti_contoh":""},"tr-369":{"kata":"予測","kana":"よそく","romaji":"yosoku","arti":"ramalan; perkiraan","contoh":"","arti_contoh":""},"tr-370":{"kata":"考える","kana":"かんがえる","romaji":"kangaeru","arti":"memikirkan","contoh":"","arti_contoh":""},"tr-433":{"kata":"練習","kana":"れんしゅう","romaji":"renshuu","arti":"latihan","contoh":"","arti_contoh":""},"tr-539":{"kata":"トレーニング","kana":"トレーニング","romaji":"toreeningu","arti":"pelatihan","contoh":"","arti_contoh":""}},"jp":["KYTは、{運転|うんてん}の[tr-368:{場面|ばめん}]の{危険|きけん}を[tr-369:{予測|よそく}]して、{安全|あんぜん}な[tr-192:{運転方法|うんてんほうほう}]を[tr-370:{考|かんが}える][tr-433:{練習|れんしゅう}]です。","「どのような{危険|きけん}がありますか？」と「どのような{運転|うんてん}をすれば{安全|あんぜん}ですか？」を{考|かんが}えます。","KYT[tr-198:シート]には、[tr-102:{事故パターン|じこぱたーん}]と[tr-103:{危険要因|きけんよういん}]と[tr-104:{安全運転|あんぜんうんてん}]の{方法|ほうほう}があります。"],"id":["**危険予知トレーニング (KYT)**: melatih **memprediksi bahaya** pada situasi mengemudi dan memikirkan cara menghindarinya.","Dua pertanyaan dasar: **「どのような危険がありますか?」** dan **「どのような運転をすれば安全ですか?」**.","Setiap lembar KYT dilengkapi **事故パターン**, **危険要因**, dan **安全運転の方法**."]};
-  var lang="jp",picked={},open=null,esc=function(t){return String(t).replace(/[&<>]/g,"")};
-  function ruby(t){return esc(t).replace(/\{([^|}]+)\|([^}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>")}
-  function render(){
-    var h=D[lang].map(function(t){
-      if(lang==="jp"){return "<p>"+ruby(t).replace(/\[(tr-\d+):([^\]]*)\]/g,function(_,id,x){return '<span class="sw-w'+(open===id?" on":"")+'" data-id="'+id+'" role="button" tabindex="0">'+x+"</span>"})+"</p>"}
-      return '<p class="id">'+esc(t).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")+"</p>"}).join("");
-    $("#sw-body").innerHTML=h;$("#sw-hint").style.display=lang==="jp"?"":"none";
-    if(lang!=="jp")$("#sw-card").hidden=true;
-  }
-  function card(id){
-    open=id;var w=D.w[id],on=!!picked[id],c=$("#sw-card");
-    c.innerHTML='<div class="k">'+esc(w.kata)+'</div><div class="m"><b>'+esc(w.arti)+'</b></div><div class="r">Bacaan: <b>'+esc(w.kana)+'</b> · Romaji: <b>'+esc(w.romaji)+"</b></div>"+(w.contoh?'<div class="ex"><span class="jpx">'+ruby(w.contoh)+"</span><br>"+esc(w.arti_contoh)+"</div>":"")+
-      '<button type="button" class="btn '+(on?"":"primary ")+'sm" id="sw-add">'+(on?"✓ Ada di flashcard (ketuk = hapus)":"🃏 Masukkan ke flashcard")+"</button>";
-    c.hidden=false;$("#sw-add").onclick=function(){if(picked[id])delete picked[id];else picked[id]=1;card(id);fl();render()};render();
-  }
-  function fl(){var ks=Object.keys(picked);$("#sw-fl").innerHTML=ks.length?"Flashcard kamu ("+ks.length+"): <b>"+ks.map(function(i){return esc(D.w[i].kata)}).join("</b>, <b>")+"</b>":""}
-  $("#sw-body").addEventListener("click",function(e){var s=e.target.closest(".sw-w");if(s)card(s.dataset.id)});
-  $("#sw-body").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var s=e.target.closest(".sw-w");if(s){e.preventDefault();card(s.dataset.id)}}});
-  var seg=$("#sw-lang");
-  [["jp","日本語"],["id","Indonesia"]].forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l[1];b.setAttribute("aria-pressed",String(l[0]===lang));
-    b.onclick=function(){lang=l[0];[].forEach.call(seg.children,function(x){x.setAttribute("aria-pressed",String(x===b))});render()};seg.appendChild(b)});
-  render();
 })();
 </script>
 <div id="sak" aria-hidden="true"></div>
-<script>(function(){var w=document.getElementById('sak'),h='',i,r=function(a,b){return a+Math.random()*(b-a)};try{if(localStorage.getItem('shirose-anim-theme')==='0')return}catch(e){}for(i=0;i<22;i++)h+='<i class="p'+(i%2)+'" style="left:'+r(0,100).toFixed(1)+'%;font-size:'+r(14,26).toFixed(0)+'px;animation-duration:'+r(8,15).toFixed(1)+'s;animation-delay:-'+r(0,14).toFixed(1)+'s;opacity:.85"></i>';w.innerHTML=h})();</script>
+<script>(function(){var w=document.getElementById('sak'),h='',i,r=function(a,b){return a+Math.random()*(b-a)},t=document.documentElement.getAttribute('data-musim')||'semi';try{if(localStorage.getItem('shirose-anim-theme')==='0')return}catch(e){}
+for(i=0;i<22;i++){var st='left:'+r(0,100).toFixed(1)+'%;font-size:'+r(14,26).toFixed(0)+'px;animation-duration:'+r(8,15).toFixed(1)+'s;animation-delay:-'+r(0,14).toFixed(1)+'s;opacity:.85';
+if(t==='gugur')h+='<i class="mj" style="'+st+'">'+(i%2?'🍂':'🍁')+'</i>';
+else if(t==='salju')h+='<i class="sj" style="'+st+';animation-duration:'+r(7,14).toFixed(1)+'s"></i>';
+else if(t==='panas'){if(i<12)h+='<i class="gl" style="'+st+';animation-duration:'+r(10,18).toFixed(1)+'s"></i>'}
+else h+='<i class="p'+(i%2)+'" style="'+st+'"></i>'}w.innerHTML=h})();</script>
+<script>(function(){var f=document.getElementById("price-float"),m=document.getElementById("pf-min");if(!f||!m)return;m.addEventListener("click",function(){var c=f.classList.toggle("min");document.body.classList.toggle("pf-closed",c);m.textContent=c?"▴ Lihat harga":"▾ Tutup sementara";m.setAttribute("aria-expanded",c?"false":"true")})})();</script>
 </body>
 </html>

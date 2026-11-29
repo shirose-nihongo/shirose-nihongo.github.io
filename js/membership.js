@@ -19,6 +19,13 @@
   }
   function rupiah(n) { return "Rp" + Number(n).toLocaleString("id-ID"); }
   function hasPrice(v) { return typeof v === "number" && v > 0; }
+  /* Harga 3 bulan = tigaBulanKali (default 2,5) x harga bulanan; harga coret = coretKali (default 5) x harga yang ditawarkan.
+     Per paket boleh diisi manual: tiga: <angka> atau tidak ada 3 bulan dengan tiga: 0. */
+  var KALI3 = typeof M.tigaBulanKali === "number" ? M.tigaBulanKali : 2.5;
+  var KALIC = typeof M.coretKali === "number" ? M.coretKali : 5;
+  function tigaOf(p) { if (typeof p.tiga === "number") return p.tiga > 0 ? p.tiga : undefined; return hasPrice(p.bulanan) ? Math.round(p.bulanan * KALI3) : undefined; }
+  function coretOf(h) { return Math.round(h * KALIC / 1000) * 1000; }
+  function hemat(h) { return Math.round((1 - h / coretOf(h)) * 100); }
   function waLink(nama, durasi, harga) {
     var base = waBase(); if (!base) return "";
     var lines = [
@@ -44,14 +51,25 @@
       ".mb-ttl{font-size:18px;font-weight:800}",
       ".mb-wrap{max-width:980px;margin:0 auto;padding:16px 16px 60px}",
       ".mb-lead{color:#ebe9f5;font-size:15px;margin:2px 0 14px}",
-      ".mb-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}",
-      ".mb-tab{border:1px solid color-mix(in srgb,var(--pink-light,#ffb7d5) 35%,transparent);background:rgba(255,255,255,.05);color:#f1eefa;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;min-height:44px}",
+      ".mb-tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(13,16,36,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -8px 24px rgba(0,0,0,.4)}",
+      "#mb-root .mb-wrap{padding-bottom:110px}",
+      ".mb-tab{flex:1 1 0;min-width:0;border:1px solid color-mix(in srgb,var(--pink-light,#ffb7d5) 35%,transparent);background:rgba(255,255,255,.07);color:#f1eefa;border-radius:16px;padding:10px 6px;font:inherit;font-weight:800;font-size:16px;line-height:1.2;cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center}",
       ".mb-tab[aria-selected=true]{background:linear-gradient(135deg,var(--pink,#ef6a9a),var(--pink-light,#f9a8c9));border-color:transparent;color:#2a1022}",
       /* pamflet: header + kotak-kotak */
       ".mb-pam-h{background:linear-gradient(135deg,var(--pink,#ef6a9a),var(--pink-light,#f9a8c9) 70%,#ffd3e4);border-radius:20px;padding:20px 20px 16px;color:#2a1022;margin-bottom:16px}",
       ".mb-pam-k{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.8}",
       ".mb-pam-t{font-family:'Shippori Mincho B1',serif;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.15;margin-top:2px}",
       ".mb-pam-s{font-size:14px;margin-top:6px;font-weight:600}",
+      ".mb-wrap.ssw .mb-promo,.mb-wrap.ssw .mb-lead,.mb-wrap.ssw .mb-pam-s{display:none}",
+      ".mb-wrap.ssw .mb-pam-h{padding:14px 18px}",
+      ".mb-sec{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}",
+      ".mb-sec button{flex:1 1 auto;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f1eefa;border-radius:999px;padding:8px 12px;font:inherit;font-weight:800;font-size:13.5px;min-height:40px;cursor:pointer}",
+      ".mb-sec button[aria-pressed=true]{background:linear-gradient(135deg,var(--pink,#ef6a9a),var(--pink-light,#f9a8c9));border-color:transparent;color:#2a1022}",
+      ".mb-bd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}",
+      ".mb-bd button{border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#f1eefa;border-radius:12px;padding:8px 10px;font:inherit;font-weight:700;font-size:13.5px;line-height:1.2;min-height:48px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px}",
+      ".mb-bd button small{font-weight:600;opacity:.7;font-size:11.5px}",
+      ".mb-bd button[aria-pressed=true]{border-color:var(--ac,#ffb7c5);box-shadow:0 0 0 2px var(--ac,#ffb7c5) inset;background:rgba(255,255,255,.12)}",
+      "@media(min-width:700px){.mb-bd{grid-template-columns:repeat(3,minmax(0,1fr))}}",
       ".mb-grp{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-light,#ffb7c5);margin:20px 4px 10px}",
       ".mb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}",
       ".mb-k{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,rgba(42,50,112,.45),rgba(31,38,80,.5));border:1.5px solid var(--ac,var(--pink-light,#ffb7c5));border-radius:18px;padding:20px;transition:transform .2s}",
@@ -99,6 +117,21 @@
       ".mb-buy{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:999px;padding:9px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;min-height:42px;background:#1faa59;color:#fff}",
       ".mb-buy:hover{filter:brightness(1.08)}",
       ".mb-buy.off{background:#6b5a66;color:#e5d6de;cursor:not-allowed;pointer-events:none}",
+      ".mb-opt{position:relative}.mb-opt.hot{border-color:var(--pink,#ef6a9a);background:rgba(239,106,154,.12)}",
+      ".mb-badge{position:absolute;top:-10px;right:10px;background:linear-gradient(135deg,#ffb347,#ff6b6b);color:#2a1022;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px}",
+      ".mb-prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".mb-coret{font-size:14px;color:#ff8f8f;text-decoration-thickness:2px}",
+      ".mb-hemat{background:#e11d48;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px}",
+      ".mb-per{font-size:12px;color:var(--pink-light,#ffb7c5);font-weight:700}",
+      ".mb-promo{background:linear-gradient(135deg,rgba(225,29,72,.22),rgba(255,179,71,.18));border:1px solid rgba(255,143,143,.55);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.55}",
+      ".mb-promo b{color:#ffd3a0}",
+      /* teaser harga di landing */
+      ".mb-tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1000px;margin:26px auto 0;text-align:left}",
+      ".mb-tz .mb-k{padding:22px}.mb-tz-lb{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--pink-light,#ffb7c5)}",
+      ".mb-tz-t{font-size:26px;font-weight:800;line-height:1.1;font-family:'Shippori Mincho B1',serif}",
+      ".mb-tz .mb-opt{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}",
+      ".mb-tz .mb-price{font-size:19px}",
+      ".mb-tz .mb-badge{top:-9px}",
       ".mb-note{margin:18px 2px 4px;font-size:13px;color:#ebe9f5;background:rgba(255,255,255,.06);border-left:4px solid var(--pink,#ef6a9a);border-radius:10px;padding:12px 14px}",
       ".mb-note b{display:block;margin-bottom:4px;color:var(--pink-light,#ffb7c5)}",
       ".mb-note ul{margin:0;padding-left:18px}",
@@ -113,11 +146,18 @@
   /* ---------- komponen ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  function optCell(nama, durasi, harga) {
+  function optCell(nama, durasi, harga, badge) {
     if (harga === undefined) return el("div", "mb-opt na", durasi + ": tidak tersedia");
-    var c = el("div", "mb-opt"), pr = el("div", "mb-pr");
+    var c = el("div", "mb-opt" + (badge ? " hot" : "")), pr = el("div", "mb-pr");
+    if (badge) c.appendChild(el("div", "mb-badge", badge));
     pr.appendChild(el("div", "mb-dur", durasi));
+    if (hasPrice(harga)) {
+      var row = el("div", "mb-prow");
+      row.appendChild(el("s", "mb-coret", rupiah(coretOf(harga))));
+      pr.appendChild(row);
+    }
     pr.appendChild(el("div", "mb-price" + (hasPrice(harga) ? "" : " none"), hasPrice(harga) ? rupiah(harga) : "Harga belum diisi"));
+    if (durasi === "3 Bulan" && hasPrice(harga)) pr.appendChild(el("div", "mb-per", "≈ " + rupiah(Math.round(harga / 3)) + " per bulan"));
     c.appendChild(pr);
     var href = waLink(nama, durasi, harga);
     var a = el("a", "mb-buy" + (href ? "" : " off"), hasPrice(harga) ? "Berlangganan Sekarang" : "Tanya Harga via WhatsApp");
@@ -237,8 +277,9 @@
       if (sm) k.appendChild(sm);
     }
     var o = el("div", "mb-opts");
-    o.appendChild(optCell(nama, "Bulanan", p.bulanan));
-    o.appendChild(optCell(nama, "Lifetime", p.lifetime));
+    o.appendChild(optCell(nama, "1 Bulan", p.bulanan));
+    o.appendChild(optCell(nama, "3 Bulan", tigaOf(p), tigaOf(p) !== undefined ? "⭐ REKOMENDASI" : ""));
+    o.appendChild(optCell(nama, "Lifetime", p.lifetime, hasPrice(p.lifetime) && !hasPrice(p.bulanan) ? "♾️ SEKALI BAYAR" : ""));
     k.appendChild(o);
     return k;
   }
@@ -260,11 +301,51 @@
     }
     return box;
   }
+  var SEKTOR = [
+    ["🏗️ Konstruksi & Kebersihan", ["building", "construction"]],
+    ["🌾 Pangan & Alam", ["factory", "restaurant", "farm", "fishery", "forestry"]],
+    ["🏭 Industri", ["machine", "electronic", "plating", "wood", "ship", "recycling", "linen"]],
+    ["🚆 Transportasi", ["truck", "automobile", "railway", "aviation", "logistics"]],
+    ["🏨 Jasa & Perawatan", ["kaigo", "hotel"]]
+  ];
+  function pamfletSsw(kicker, title, sub, list, prefix, notes) {
+    var box = el("div"), h = el("div", "mb-pam-h");
+    h.appendChild(el("div", "mb-pam-k", kicker)); h.appendChild(el("div", "mb-pam-t", title)); h.appendChild(el("div", "mb-pam-s", sub));
+    box.appendChild(h);
+    var grp = SEKTOR.map(function (s) { return { n: s[0], l: (list || []).filter(function (p) { return s[1].indexOf(p.tema) >= 0; }) }; });
+    var rest = (list || []).filter(function (p) { return !SEKTOR.some(function (s) { return s[1].indexOf(p.tema) >= 0; }); });
+    if (rest.length) grp.push({ n: "Lainnya", l: rest });
+    grp = grp.filter(function (g) { return g.l.length; });
+    var sec = el("div", "mb-sec"), bd = el("div", "mb-bd"), slot = el("div");
+    var si = 0, bi = 0;
+    function lbl(p) { return p.nama.replace(/ \+ Mensetsu$/, "").replace(/ – /g, " · "); }
+    function draw() {
+      [].forEach.call(sec.children, function (b, k) { b.setAttribute("aria-pressed", String(k === si)); });
+      bd.textContent = ""; slot.textContent = "";
+      var g = grp[si];
+      g.l.forEach(function (p, k) {
+        var b = el("button"); b.type = "button"; b.setAttribute("aria-pressed", String(k === bi));
+        if (p.warna) b.style.setProperty("--ac", p.warna);
+        b.appendChild(el("span", null, lbl(p))); if (p.jp) b.appendChild(el("small", null, p.jp));
+        b.onclick = function () { bi = k; draw(); try { slot.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} };
+        bd.appendChild(b);
+      });
+      var cards = el("div", "mb-cards"); cards.appendChild(kotak(g.l[bi], prefix)); slot.appendChild(cards);
+    }
+    grp.forEach(function (g, i) { var b = el("button", null, g.n); b.type = "button"; b.onclick = function () { si = i; bi = 0; draw(); }; sec.appendChild(b); });
+    box.appendChild(sec); box.appendChild(bd); box.appendChild(slot);
+    if (notes && notes.length) {
+      var n = el("div", "mb-note"); n.appendChild(el("b", null, "Ketentuan"));
+      var ul = el("ul"); notes.forEach(function (t) { ul.appendChild(el("li", null, t)); }); n.appendChild(ul); box.appendChild(n);
+    }
+    draw();
+    return box;
+  }
   var N = M.catatan || {};
   var TABS = [
-    ["JLPT N5–N1", function () { return pamflet("PAMFLET HARGA", "JLPT N5–N1", "Pilih level atau paket bundling, bulanan atau lifetime.", M.jlpt, "", N.jlpt); }],
+    ["JLPT N5–N1", function () { return pamflet("PAMFLET HARGA", "JLPT N5–N1", "Pilih level atau paket bundling: 1 bulan, 3 bulan, atau lifetime.", M.jlpt, "", N.jlpt); }],
     ["JFT-Basic", function () { return pamflet("PAMFLET HARGA", "JFT-Basic", "Satu membership untuk seluruh materi Irodori.", M.jft, "", N.jft); }],
-    ["SSW 特定技能", function () { return pamflet("PAMFLET HARGA", "SSW 特定技能", "Tiap bidang dijual terpisah, sudah termasuk bonus latihan Mensetsu.", M.ssw, "SSW – ", N.ssw); }]
+    ["SSW 特定技能", function () { return pamfletSsw("PAMFLET HARGA", "SSW 特定技能", "Pilih kelompok, lalu bidangmu. Sudah termasuk bonus latihan Mensetsu.", M.ssw, "SSW – ", N.ssw); }]
   ];
 
   function build() {
@@ -274,24 +355,27 @@
     back.onclick = function () { closePricing(); };
     bar.appendChild(back); bar.appendChild(el("div", "mb-ttl", "Berlangganan Shirose Nihongo")); root.appendChild(bar);
     var wrap = el("div", "mb-wrap");
+    var pr = el("div", "mb-promo"); pr.innerHTML = "🔥 <b>Harga promo, jauh di bawah harga normal.</b> Pilih 1 bulan, <b>3 bulan</b> (lebih hemat per bulan), atau <b>Lifetime</b> sekali bayar. Harga promo bisa naik sewaktu-waktu."; wrap.appendChild(pr);
     wrap.appendChild(el("p", "mb-lead", "Pilih kategori, pilih paket dan durasi, lalu ketuk Berlangganan Sekarang. Ketuk angka di tiap paket untuk melihat isinya. Pesanmu terisi otomatis di WhatsApp admin."));
     if (!waBase()) wrap.appendChild(el("div", "mb-off-note", "Nomor WhatsApp admin belum diisi (js/landing-config.js → langganan.url). Tombol berlangganan nonaktif sementara."));
     var tabs = el("div", "mb-tabs"); tabs.setAttribute("role", "tablist");
     var body = el("div"); body.id = "mb-body";
     function show(i) {
       [].forEach.call(tabs.children, function (b, k) { b.setAttribute("aria-selected", String(k === i)); });
-      body.textContent = ""; body.appendChild(TABS[i][1]()); root.scrollTop = 0;
+      wrap.classList.toggle("ssw", i === 2); body.textContent = ""; body.appendChild(TABS[i][1]()); root.scrollTop = 0;
     }
     TABS.forEach(function (t, i) { var b = el("button", "mb-tab", t[0]); b.type = "button"; b.setAttribute("role", "tab"); b.onclick = function () { show(i); }; tabs.appendChild(b); });
     wrap.appendChild(tabs); wrap.appendChild(body);
     wrap.appendChild(el("div", "mb-foot", "Setelah pembayaran dikonfirmasi admin, akses akunmu diaktifkan. Progres belajarmu tetap aman."));
-    root.appendChild(wrap); show(0);
+    root.appendChild(wrap); show(START_TAB);
     return root;
   }
 
   /* ---------- buka / tutup + riwayat browser ---------- */
-  function openPricing() {
+  var START_TAB = 0;
+  function openPricing(i) {
     if (OPEN) return;
+    START_TAB = typeof i === "number" ? i : 0;
     lastFocus = document.activeElement;
     document.body.appendChild(build());
     document.documentElement.style.overflow = "hidden";
@@ -318,7 +402,7 @@
   document.addEventListener("keydown", function (e) { if (OPEN && e.key === "Escape") closePricing(); });
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-open-pricing]");
-    if (t) { e.preventDefault(); e.stopPropagation(); openPricing(); }
+    if (t) { e.preventDefault(); e.stopPropagation(); var ti = parseInt(t.getAttribute("data-open-pricing"), 10); openPricing(isNaN(ti) ? 0 : ti); }
   });
   /* Browser dalam aplikasi (Instagram, TikTok, Facebook, Line, dll.) sering memblokir tab baru ke wa.me.
      Di sana link WhatsApp dibuka di tab yang sama (WhatsApp tetap terbuka lewat link universal). */
@@ -329,6 +413,28 @@
     if (!a) return;
     e.preventDefault(); location.href = a.href;
   }, true);
+
+  /* ---------- teaser harga di landing: <div id="harga-teaser"></div> ---------- */
+  function mountTeaser() {
+    var box = document.getElementById("harga-teaser"); if (!box) return;
+    addStyle(); box.textContent = "";
+    var grid = el("div", "mb-tz");
+    [["JLPT", "Mulai dari N5", (M.jlpt || [])[0], 0, "#f9a8c9"], ["JFT-Basic", "Complete Access", (M.jft || [])[0], 1, "#22d3ee"],
+     ["SSW 特定技能", "Mulai dari Agriculture", (M.ssw || []).filter(function (x) { return /Agriculture/.test(x.nama); })[0], 2, "#10b981"]].forEach(function (c) {
+      var p = c[2]; if (!p) return;
+      var k = el("div", "mb-k"); k.style.setProperty("--ac", c[4]);
+      k.appendChild(el("div", "mb-tz-lb", c[1].toUpperCase())); k.appendChild(el("div", "mb-tz-t", c[0]));
+      var o = el("div", "mb-opts");
+      o.appendChild(optCell(p.nama, "1 Bulan", p.bulanan));
+      o.appendChild(optCell(p.nama, "3 Bulan", tigaOf(p), "⭐ REKOMENDASI"));
+      o.appendChild(optCell(p.nama, "Lifetime", p.lifetime));
+      k.appendChild(o);
+      var more = el("button", "mb-buy", "Lihat semua paket " + c[0]); more.type = "button"; more.style.background = "transparent"; more.style.border = "1.5px solid " + c[4]; more.setAttribute("data-open-pricing", String(c[3]));
+      k.appendChild(more); grid.appendChild(k);
+    });
+    box.appendChild(grid);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountTeaser); else mountTeaser();
   window.openPricing = openPricing; window.closePricing = closePricing;
 
   /* ---------- tombol di topbar aplikasi, tepat di samping tombol Tema ---------- */

@@ -24,3 +24,7 @@ r2-credentials*
 *secret*
 audio-map.local.json
 dist/
+.dev.vars
+.dev.vars.*
+*.pem
+service-account*.json

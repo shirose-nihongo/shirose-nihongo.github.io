@@ -9,6 +9,8 @@
 //   - Akun Auth TANPA profil siswa/{uid} = BELUM TERDAFTAR → tidak bisa baca
 //     data apa pun. Profil hanya dibuat guru/moderator (pendaftaran ditutup).
 //   - siswa/{uid}.status = "nonaktif" → semua akses ditolak.
+//   - siswa/{uid}.memberSampai (epoch ms) lewat → semua akses ditolak (membership habis);
+//     siswa daftar sendiri / aktif lagi dengan kode unik kode/{KODE} yang dibuat guru.
 //   - siswa/{uid}.aksesLevel.{n5..n1} = true → boleh baca soal & choukai
 //     level tersebut. Siswa TIDAK bisa mengubah role/akses/status sendiri.
 // =====================================================================
@@ -27,7 +29,60 @@ service cloud.firestore {
       let t = profil().get('demoSejak', null);
       return t == null || !(t is number) || request.time.toMillis() < t + 604800000;
     }
-    function aktif()      { return adaProfil() && profil().get('status', 'aktif') != 'nonaktif' && demoMasihAktif(); }
+    // Membership siswa: memberSampai (epoch ms) lewat → semua akses ditolak (akun & progres tetap; aktif lagi dengan kode / diperpanjang guru).
+    function memberMasihAktif(){
+      let t = profil().get('memberSampai', null);
+      return t == null || !(t is number) || request.time.toMillis() < t;
+    }
+    function aktif()      { return adaProfil() && profil().get('status', 'aktif') != 'nonaktif' && demoMasihAktif() && memberMasihAktif(); }
+    // ----- Kode unik membership (koleksi kode/{KODE}, dibuat guru, sekali pakai) -----
+    function kodePath(k)  { return /databases/$(database)/documents/kode/$(k); }
+    function hariPaket(p) { return p == '1' ? 30 : (p == '3' ? 90 : 0); }
+    function sampaiSesuai(d, p, dasar) {
+      return p == 'permanen' ? d.get('memberSampai', null) == null
+        : (d.get('memberSampai', null) is number
+           && d.memberSampai >= math.max(request.time.toMillis(), dasar) + hariPaket(p) * 86400000 - 3600000
+           && d.memberSampai <= math.max(request.time.toMillis(), dasar) + hariPaket(p) * 86400000 + 3600000);
+    }
+    function aksesSamaKode(d, k) {
+      return d.get('aksesLevel', {}) == k.get('aksesLevel', {})
+        && d.get('aksesJft', false) == k.get('aksesJft', false)
+        && d.get('aksesSsw', false) == k.get('aksesSsw', false)
+        && d.get('aksesSswBidang', {}) == k.get('aksesSswBidang', {});
+    }
+    function kodeDipakaiSaya(kd) {
+      return kd is string && kd.size() >= 8 && kd.size() <= 24
+        && get(kodePath(kd)).data.terpakai == false
+        && getAfter(kodePath(kd)).data.terpakai == true && getAfter(kodePath(kd)).data.olehUid == me();
+    }
+    // Siswa membuat profilnya sendiri dengan kode (daftar mandiri).
+    function daftarKode(sid) {
+      let d = request.resource.data;
+      let kd = d.get('kodeDaftar', '');
+      return signedIn() && me() == sid && kodeDipakaiSaya(kd)
+        && d.get('email', '') == request.auth.token.email
+        && d.get('role', 'student') == 'student' && d.get('status', 'aktif') == 'aktif'
+        && !d.keys().hasAny(['permissions', 'demoSejak'])
+        && d.get('memberPaket', '') == get(kodePath(kd)).data.paket
+        && sampaiSesuai(d, get(kodePath(kd)).data.paket, 0)
+        && aksesSamaKode(d, get(kodePath(kd)).data)
+        && teksAman(d.get('nama', ''), 60) && teksAman(d.get('kelas', ''), 60);
+    }
+    // Siswa mengaktifkan / memperpanjang membership dengan kode baru (boleh walau membership sudah habis).
+    function perpanjangKode(sid) {
+      let d = request.resource.data;
+      let kd = d.get('kodeTerakhir', '');
+      return signedIn() && me() == sid && adaProfil() && resource.data.get('role', 'student') == 'student'
+        && diubah().hasOnly(['memberPaket', 'memberSampai', 'kelas', 'status', 'kodeTerakhir', 'aksesLevel', 'aksesJft', 'aksesSsw', 'aksesSswBidang'])
+        && kodeDipakaiSaya(kd)
+        // akun yang dinonaktifkan guru tidak bisa membuka sendiri; hanya yang membership-nya memang sudah habis
+        && (resource.data.get('status', 'aktif') != 'nonaktif' || (resource.data.get('memberSampai', null) is number && resource.data.memberSampai < request.time.toMillis()))
+        && d.get('status', 'aktif') == 'aktif'
+        && d.get('memberPaket', '') == get(kodePath(kd)).data.paket
+        && sampaiSesuai(d, get(kodePath(kd)).data.paket, resource.data.get('memberSampai', 0))
+        && aksesSamaKode(d, get(kodePath(kd)).data)
+        && teksAman(d.get('kelas', ''), 60);
+    }
     // Klaim demo mandiri: siswa membuat profilnya sendiri, hanya dengan bentuk ini.
     function demoBaru(sid) {
       let d = request.resource.data;
@@ -52,6 +107,78 @@ service cloud.firestore {
     function diubah()     { return request.resource.data.diff(resource.data).affectedKeys(); }
     function targetSiswa(){ return resource.data.get('role', 'student') == 'student'; }
 
+    // ---------- Anti-curang ----------
+    // Teks yang tampil ke orang lain (nama/kelas) tidak boleh berisi tanda HTML/script.
+    function teksAman(s, n) { return s is string && s.size() <= n && !s.matches('(?s).*[<>"`].*'); }
+    // Hari (WIB) sebagai teks, d = geser hari. Sama dengan hitungan di aplikasi.
+    function hariKe(d)   { return string(math.floor((request.time.toMillis() + 25200000) / 86400000) + d); }
+    function jml3(h)     { return h.get(hariKe(-1), 0) + h.get(hariKe(0), 0) + h.get(hariKe(1), 0); }
+    // Kenaikan field f (koin/XP) wajib tercatat di peta 'harian' (kunci hari ini ±1), tiap hari maks `cap`.
+    // Penurunan (belanja) selalu boleh, tapi tidak boleh di bawah 0.
+    function naikWajar(f, cap) {
+      let lama = resource == null ? {} : resource.data;
+      let baru = request.resource.data;
+      let hl = lama.get('harian', {});
+      let hb = baru.get('harian', {});
+      let naik = baru.get(f, 0) - lama.get(f, 0);
+      return baru.get(f, 0) is number && baru.get(f, 0) >= 0 && hb is map
+        && hb.diff(hl).affectedKeys().hasOnly([hariKe(-1), hariKe(0), hariKe(1)])
+        && hb.get(hariKe(-1), 0) >= hl.get(hariKe(-1), 0) && hb.get(hariKe(-1), 0) <= cap
+        && hb.get(hariKe(0), 0) >= hl.get(hariKe(0), 0) && hb.get(hariKe(0), 0) <= cap
+        && hb.get(hariKe(1), 0) >= hl.get(hariKe(1), 0) && hb.get(hariKe(1), 0) <= cap
+        && (naik <= 0 || jml3(hb) - jml3(hl) >= naik);
+    }
+    function pemilikSub(sid) { return signedIn() && me() == sid && terdaftar(); }
+    // Akun yang memang boleh belanja tanpa koin (sama dengan hasUnlimitedCoins di aplikasi).
+    function bebasKoin() {
+      return ownerEmail() || request.auth.token.email == "arumiganteng@gmail.com"
+        || profil().get('permissions', {}).get('unlimited_coins', false) == true
+        || profil().get('permissions', {}).get('full_access', false) == true
+        || profil().get('kelas', '') == 'demo' || role() == 'developer';
+    }
+    function hariPeti(h) { return h == 14 || h == 15 || h == 28 || h % 5 == 0 || h % 7 == 0; }
+    function lrPath(u)   { return /databases/$(database)/documents/siswa/$(u)/login_reward/main; }
+    function dompetPath(u) { return /databases/$(database)/documents/siswa/$(u)/wallet/main; }
+    // Barang baru di karakter.inventory / karakter.gachaInv hanya boleh dari:
+    //  - beli 1 barang: koin di dompet turun PERSIS sebesar harga resmi (toko/harga) dalam tulis yang sama
+    //  - hadiah peti login: barang harus salah satu pilihan peti di server, dan peti ditutup dalam tulis yang sama
+    //  - barang gratis bawaan / barang yang sudah tercatat sebagai hadiah gacha di akun
+    function karakterOk() {
+      let kl = resource.data.get('karakter', {});
+      let kb = request.resource.data.get('karakter', {});
+      let invB = kb.get('inventory', []);
+      let gB = kb.get('gachaInv', []);
+      let tInv = invB.toSet().difference(kl.get('inventory', []).toSet());
+      let tG = gB.toSet().difference(kl.get('gachaInv', []).toSet());
+      return (tInv.size() == 0 && tG.size() == 0) || bebasKoin() || (gachaBaruOk(tG, gB) && invBaruOk(tInv, invB, gB));
+    }
+    function gachaBaruOk(tG, gB) {
+      return tG.size() == 0 || (tG.size() == 1 && tG.hasOnly([gB[gB.size() - 1]])
+        && get(lrPath(me())).data.get('pending', {}).get('opsi', []).hasAny([gB[gB.size() - 1]])
+        && getAfter(lrPath(me())).data.get('pending', null) == null);
+    }
+    function invBaruOk(tInv, invB, gB) {
+      let toko = get(/databases/$(database)/documents/toko/harga).data;
+      let sisa = tInv.difference(gB.toSet()).difference(toko.get('gratis', []).toSet());
+      return sisa.size() == 0 || (sisa.size() == 1 && sisa.hasOnly([invB[invB.size() - 1]])
+        && toko.h.keys().hasAny([invB[invB.size() - 1]])
+        && get(dompetPath(me())).data.koin - getAfter(dompetPath(me())).data.koin == toko.h[invB[invB.size() - 1]]);
+    }
+    // Hadiah login: maju 1 hari, sekali per hari (WIB). Peti hanya di hari peti; pilihan peti tidak bisa diganti.
+    function lrOk() {
+      let o = resource == null ? {} : resource.data;
+      let n = request.resource.data;
+      let hl = o.get('hari', 0);
+      let hb = n.get('hari', 0);
+      let pn = n.get('pending', null);
+      return bebasKoin() || (hb == hl
+        ? (pn == null || pn == o.get('pending', null))
+        : (hb == (hl >= 30 ? 1 : hl + 1) && n.get('hk', '') == hariKe(0) && o.get('hk', '') != hariKe(0)
+           && (pn == null || (hariPeti(hb) && pn.opsi is list && pn.opsi.size() <= 5 && pn.hari == hb))));
+    }
+    function gamiXp(l)   { return get(/databases/$(database)/documents/siswa/$(me())/gami/$(l)).data.get('xp', 0); }
+    function xpLbOk(l)   { let v = request.resource.data.xp.get(l, 0); return v is number && v >= 0 && (v == 0 || v <= gamiXp(l)); }
+
     // ---------- /siswa/{uid} : profil akun ----------
     match /siswa/{sid} {
       allow read: if signedIn() && (me() == sid || isGuru());
@@ -62,12 +189,18 @@ service cloud.firestore {
                     || (isAdmin() && request.resource.data.get('role', 'student') in ['student', 'guru'])
                     || (me() == sid && ownerEmail())
                     // Klaim akun demo 7 hari (lihat demoBaru).
-                    || demoBaru(sid);
+                    || demoBaru(sid)
+                    // Daftar mandiri dengan kode unik membership (lihat daftarKode).
+                    || daftarKode(sid);
 
       allow update: if
           // Siswa: profil ringan saja (nama, karakter, aktif), tidak boleh ubah hak akses.
           (me() == sid && aktif()
-             && !diubah().hasAny(['role', 'aksesLevel', 'aksesSsw', 'aksesJft', 'aksesJftLevel', 'aksesSswBidang', 'aksesHafalan', 'kelas', 'status', 'email', 'permissions', 'dibuatOleh', 'demoSejak']))
+             && !diubah().hasAny(['role', 'aksesLevel', 'aksesSsw', 'aksesJft', 'aksesJftLevel', 'aksesSswBidang', 'aksesHafalan', 'kelas', 'status', 'email', 'permissions', 'dibuatOleh', 'demoSejak', 'memberPaket', 'memberSampai', 'kodeDaftar', 'kodeTerakhir'])
+             && (!diubah().hasAny(['nama']) || teksAman(request.resource.data.nama, 60))
+             && (!diubah().hasAny(['karakter']) || karakterOk()))
+          // Siswa: aktifkan / perpanjang membership dengan kode baru.
+          || perpanjangKode(sid)
           // Moderator boleh memperbaiki profilnya sendiri.
           || (me() == sid && ownerEmail())
           // Guru: atur akses/kelas/status/nama siswa (bukan role, bukan akun guru lain).
@@ -82,13 +215,49 @@ service cloud.firestore {
       // rangkuman, ujian_rewards, dll.
       match /{sub}/{docId} {
         allow read: if signedIn() && ((me() == sid && terdaftar()) || isGuru());
-        allow write: if signedIn() && ((me() == sid && terdaftar()) || isGuru());
+        allow write: if isGuru()
+          || (pemilikSub(sid) && !(sub in ['wallet', 'gami', 'ujian_rewards', 'login_reward']));
+      }
+      // Dompet koin: koin hanya naik maks 15.000/hari, tidak bisa minus, tidak bisa dihapus siswa.
+      match /wallet/{docId} {
+        allow create, update: if pemilikSub(sid) && docId == 'main'
+          && request.resource.data.get('spentReset', 0) == (resource == null ? 0 : resource.data.get('spentReset', 0))
+          && naikWajar('koin', 15000);
+      }
+      // XP per level: naik maks 10.000/hari per level; koin lama di sini tidak boleh ditambah.
+      match /gami/{lv} {
+        allow create, update: if pemilikSub(sid)
+          && request.resource.data.get('koin', 0) <= (resource == null ? 0 : resource.data.get('koin', 0))
+          && naikWajar('xp', 10000);
+      }
+      // Hadiah lulus ujian: sekali per paket yang benar-benar ada; tidak bisa dihapus/diulang siswa.
+      match /ujian_rewards/{katId} {
+        allow create: if pemilikSub(sid)
+          && exists(/databases/$(database)/documents/kategori_ujian/$(katId));
+      }
+      // Hadiah login: 'main' boleh diperbarui; penanda sekali-pakai (mis. refund) tidak bisa dihapus/diulang.
+      match /login_reward/{docId} {
+        allow create: if pemilikSub(sid) && (docId != 'main' || lrOk());
+        allow update: if pemilikSub(sid) && docId == 'main' && lrOk();
       }
     }
 
     // ---------- Ujian ----------
     // Daftar kategori boleh dilihat siswa terdaftar (UI menandai yang terkunci);
     // ISI SOAL hanya bisa dibaca bila level kategori dibuka untuk siswa itu.
+    // ---------- /kode/{kode} : kode unik membership ----------
+    match /kode/{k} {
+      allow get: if signedIn();                       // kode panjang & acak: tidak bisa ditebak; daftar kode hanya guru
+      allow list: if isGuru();
+      allow create: if isGuru() && request.resource.data.paket in ['1', '3', 'permanen']
+                    && request.resource.data.get('terpakai', true) == false;
+      // Siswa menandai kode terpakai (sekali) bersamaan dengan membuat/memperpanjang profilnya.
+      allow update: if isGuru() || (signedIn() && resource.data.terpakai == false
+                    && request.resource.data.terpakai == true && request.resource.data.olehUid == me()
+                    && diubah().hasOnly(['terpakai', 'olehUid', 'terpakaiPada']) && existsAfter(profilPath(me())));
+      allow delete: if isGuru();
+    }
+
     match /kategori_ujian/{id} {
       allow read: if terdaftar();
       allow write: if isGuru();
@@ -113,37 +282,101 @@ service cloud.firestore {
     }
 
     // Leaderboard SSW: siswa terdaftar membaca; tiap siswa hanya menulis dokumennya sendiri.
+    function sswRankOk(rid) {
+      let d = request.resource.data;
+      return signedIn() && aktif()
+          && d.uid == me()
+          && rid == d.slug + '__' + me()
+          && d.keys().hasOnly(['uid', 'slug', 'nama', 'kelas', 'poin', 'rinci', 'upd'])
+          && teksAman(d.get('nama', ''), 60) && teksAman(d.get('kelas', ''), 40)
+          && d.poin is number && d.poin >= 0 && d.upd == request.time;
+    }
     match /ssw_rank/{rid} {
       allow read: if terdaftar();
-      allow create, update: if signedIn() && aktif()
-          && request.resource.data.uid == me()
-          && rid == request.resource.data.slug + '__' + me()
-          && request.resource.data.keys().hasOnly(['uid', 'slug', 'nama', 'kelas', 'poin', 'rinci', 'upd'])
-          && request.resource.data.poin is number && request.resource.data.poin >= 0 && request.resource.data.poin <= 1000000;
+      // Poin baru maks 20.000; sesudahnya naik maks 3.000 per kirim dan paling cepat tiap 12 jam.
+      allow create: if sswRankOk(rid) && request.resource.data.poin <= 20000;
+      allow update: if sswRankOk(rid)
+          && (request.resource.data.poin <= resource.data.get('poin', 0)
+              || (request.resource.data.poin <= resource.data.get('poin', 0) + 3000
+                  && (!(resource.data.get('upd', null) is timestamp) || request.time > resource.data.upd + duration.value(12, 'h'))));
       allow delete: if isGuru();
     }
 
     // Leaderboard ringkas (level & poin saja): siswa terdaftar membaca; siswa hanya menulis dokumennya sendiri.
     match /lb/{uid} {
       allow read: if terdaftar();
+      // XP di leaderboard tidak boleh melebihi XP asli di gami/{level}; total = jumlah N5–N1.
       allow create, update: if (signedIn() && aktif() && uid == me()
           && request.resource.data.uid == me()
           && request.resource.data.keys().hasOnly(['uid', 'nama', 'kelas', 'xp', 'total', 'lv', 'upd'])
-          && request.resource.data.total is number && request.resource.data.total >= 0 && request.resource.data.total <= 100000000)
+          && teksAman(request.resource.data.get('nama', ''), 60) && teksAman(request.resource.data.get('kelas', ''), 40)
+          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1'])
+          && xpLbOk('n5') && xpLbOk('n4') && xpLbOk('n3') && xpLbOk('n2') && xpLbOk('n1')
+          && request.resource.data.total == request.resource.data.xp.get('n5', 0) + request.resource.data.xp.get('n4', 0)
+             + request.resource.data.xp.get('n3', 0) + request.resource.data.xp.get('n2', 0) + request.resource.data.xp.get('n1', 0)
+          && request.resource.data.lv is number && request.resource.data.lv >= 1 && request.resource.data.lv <= 500)
           || isGuru();
       allow delete: if isGuru();
     }
 
-    // Karakter publik untuk leaderboard (dandanan saja): siswa terdaftar membaca; siswa hanya menulis dokumennya sendiri.
-    match /lbk/{uid} {
+    // Leaderboard GABUNGAN: 1 dokumen = 1 baca. Siswa hanya boleh mengubah barisnya sendiri.
+    // Baris sendiri di leaderboard gabungan harus sama persis dengan lb/{uid} (yang sudah dicek ke XP asli).
+    function barisLbOk() {
+      let r = request.resource.data.rows[me()];
+      let d = get(/databases/$(database)/documents/lb/$(me())).data;
+      return r.keys().hasOnly(['n', 'k', 't', 'x', 'lv'])
+        && teksAman(r.get('n', ''), 60) && teksAman(r.get('k', ''), 40)
+        && r.get('t', 0) == d.total && r.get('x', {}) == d.xp && r.get('lv', 1) == d.lv;
+    }
+    function barisSswOk(slug) {
+      let r = request.resource.data.rows[me()];
+      let d = get(/databases/$(database)/documents/ssw_rank/$(slug + '__' + me())).data;
+      return r.keys().hasOnly(['n', 'k', 'p', 'r'])
+        && teksAman(r.get('n', ''), 60) && teksAman(r.get('k', ''), 40)
+        && r.get('p', 0) == d.poin;
+    }
+    match /lb_agg/{id} {
       allow read: if terdaftar();
-      allow create, update: if (signedIn() && aktif() && uid == me()
-          && request.resource.data.uid == me()
-          && request.resource.data.keys().hasOnly(['uid', 'nama', 'eq', 'sk', 'hc', 'b', 'bt', 'upd'])
-          && request.resource.data.eq is map)
-          || isGuru();
+      allow create: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.keys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.keys().hasOnly([me()]) && barisLbOk());
+      allow update: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.diff(resource.data.rows).affectedKeys().hasOnly([me()]) && barisLbOk());
       allow delete: if isGuru();
     }
+    match /ssw_rank_agg/{slug} {
+      allow read: if terdaftar();
+      allow create: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.keys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.keys().hasOnly([me()]) && barisSswOk(slug));
+      allow update: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.diff(resource.data.rows).affectedKeys().hasOnly([me()]) && barisSswOk(slug));
+      allow delete: if isGuru();
+    }
+
+    // Ujian buatan guru: indeks kategori & paket soal per kategori (1 dokumen) → siswa cukup 1 baca.
+    // Harga resmi toko (ditulis otomatis dari dashboard guru); dipakai rules untuk mengecek pembelian.
+    match /toko/{id} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /kategori_index/{id} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /soal_paket/{katId} {
+      allow read: if isGuru()
+        || bolehLevel(get(/databases/$(database)/documents/kategori_ujian/$(katId)).data.get('level', 'n5'));
+      allow write: if isGuru();
+    }
+
+    // Dashboard guru: SATU kueri untuk hasil baru semua siswa (collection group).
+    match /{path=**}/jlpt_hasil/{id} { allow read: if isGuru(); }
+    match /{path=**}/jft_hasil/{id} { allow read: if isGuru(); }
+    match /{path=**}/mensetsu_hasil/{id} { allow read: if isGuru(); }
+    match /{path=**}/nilai/{id} { allow read: if isGuru(); }
 
     // ---------- Kelas kata kosakata (override guru) ----------
     match /kosakata_pos/{lvl} {
@@ -174,8 +407,8 @@ service cloud.firestore {
       allow write: if isGuru();
     }
 
-    // PELAJARAN › SOAL (pilihan ganda A–D + penjelasan buatan guru).
-    // guru_soal: KHUSUS guru. soal_kelas: _index = metadata (dibaca siswa terdaftar); isi soal hanya terbaca siswa yang kelasnya dipilih (atau semua=true).
+    // PELAJARAN > SOAL (pilihan ganda A-D + penjelasan buatan guru).
+    // guru_soal: KHUSUS guru. soal_kelas: _index = metadata (dibaca siswa terdaftar); isi soal hanya terbaca siswa yang kelasnya dipilih, siswa yang dipilih, atau semua=true.
     // Progres siswa ada di siswa/{uid}/soal_progres/{id} (tercakup aturan sub-koleksi siswa).
     match /guru_soal/{id} {
       allow read, write: if isGuru();
@@ -214,12 +447,21 @@ service cloud.firestore {
     }
     match /komentar/{key}/items/{id} {
       allow read: if terdaftar();
-      allow create: if terdaftar()
-                    && request.resource.data.uid == me()
-                    && request.resource.data.text is string
-                    && request.resource.data.text.size() <= 1000;
-      allow delete: if signedIn() && (resource.data.uid == me() || isGuru());
+      // Fitur komentar sudah dihapus dari aplikasi: tidak ada tulis baru.
+      allow create: if false;
+      allow delete: if isGuru();
       allow update: if false;
+    }
+    // Karakter publik untuk leaderboard (dandanan saja): siswa terdaftar membaca; siswa hanya menulis dokumennya sendiri.
+    match /lbk/{uid} {
+      allow read: if terdaftar();
+      allow create, update: if (signedIn() && aktif() && uid == me()
+          && request.resource.data.uid == me()
+          && request.resource.data.keys().hasOnly(['uid', 'nama', 'eq', 'sk', 'hc', 'b', 'bt', 'upd'])
+          && teksAman(request.resource.data.get('nama', ''), 60)
+          && request.resource.data.eq is map)
+          || isGuru();
+      allow delete: if isGuru();
     }
     // Sengaja TIDAK ada rule catch-all: koleksi yang tidak disebut di atas ditolak.
   }

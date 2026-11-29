@@ -37,10 +37,24 @@
     const t = (C.langganan && C.langganan.teks) || "Halo admin Shirose Nihongo, saya mau tanya harga paket berlangganan.";
     return u + (u.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(t + " (dari akun Demo)");
   };
-  const ctaHtml = () =>
-    `<div class="demo-cta">` +
-      paketList().map((p) => `<a class="btn gold" href="${esc(waUrl(p.teks))}" target="_blank" rel="noopener noreferrer">${esc(p.label)}</a>`).join("") +
-      `<a class="btn ghost" href="${esc(hargaUrl())}" data-open-pricing target="_blank" rel="noopener noreferrer">💰 Lihat harga akses</a></div>`;
+  const progIdx = () => { const h = (location.hash || "") + " " + (window.__rute || ""); return /ssw/i.test(h) ? 2 : /jft|^ir|irodori/i.test(h) ? 1 : 0; };
+  const rp = (n) => "Rp" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const hargaRows = (i) => {
+    const M = (window.LANDING_CONFIG || {}).membership; if (!M) return "";
+    const list = (M[["jlpt", "jft", "ssw"][i]] || []).filter((x) => typeof x.bulanan === "number" && x.bulanan > 0);
+    if (!list.length) return "";
+    let it, mulai = false;
+    if (i === 0) { const lv = String(state().level || "").toUpperCase(); it = list.find((x) => x.nama === "JLPT " + lv) || list[0]; }
+    else if (i === 1) it = list[0];
+    else { it = list.slice().sort((a, b) => a.bulanan - b.bulanan)[0]; mulai = true; }
+    const k3 = M.tigaBulanKali || 2.5, kc = M.coretKali || 5, coret = (h) => Math.round(h * kc / 1000) * 1000;
+    const tiga = typeof it.tiga === "number" && it.tiga > 0 ? it.tiga : it.bulanan * k3;
+    const row = (lbl, h, rek) => `<a class="demo-hg${rek ? " rek" : ""}" href="#" data-open-pricing="${i}"><span>${lbl}</span><b><s>${rp(coret(h))}</s> ${rp(h)}</b></a>`;
+    return `<div class="demo-hgs"><div class="demo-hg-t">${esc(it.nama)}${mulai ? " · mulai dari" : ""}</div>` +
+      row("1 Bulan", it.bulanan) + row("⭐ 3 Bulan (Rekomendasi)", tiga, true) + (it.lifetime ? row("♾️ Lifetime", it.lifetime) : "") + `</div>`;
+  };
+  const ctaHtml = () => { const i = progIdx();
+    return hargaRows(i) + `<div class="demo-cta"><a class="btn gold" href="#" data-open-pricing="${i}" style="font-size:16px;padding:12px 20px">💳 Berlangganan sekarang</a></div>`; };
   /** Dipanggil saat tombol/kartu terkunci ditekan: popup ajakan beli akses. */
   const lockToast = (extra) => {
     const old = document.getElementById("demo-lock-modal"); if (old) old.remove();
@@ -48,16 +62,16 @@
     m.id = "demo-lock-modal";
     m.innerHTML = `<div class="demo-lock-box"><div class="demo-lock-ico">🔒</div>` +
       `<h3>Fitur terkunci di akun Demo</h3>` +
-      `<p>${esc(extra || "Pilih paket di bawah untuk membeli akses penuh lewat chat admin, atau lihat harga akses.")}</p>` +
+      (extra ? `<p>${esc(extra)}</p>` : "") +
       ctaHtml() + `<button class="btn ghost" data-x>Tutup</button></div>`;
-    m.addEventListener("click", (e) => { if (e.target === m || (e.target.closest && e.target.closest("[data-x]"))) m.remove(); });
+    m.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-open-pricing]")) m.remove(); if (e.target === m || (e.target.closest && e.target.closest("[data-x]"))) m.remove(); });
     document.body.appendChild(m);
   };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /** Banner kecil di atas daftar materi: "Demo: tampil X dari Y". */
   const note = (shown, total, what) => !on() ? "" :
-    `<div class="demo-note">🎁 <b>Akun Demo</b> — ${esc(what || "materi")}: ${shown} dari ${total} dibuka (10%). Sisanya terkunci.<br><small>Mau akses penuh? Pilih paket lalu chat admin.</small>${ctaHtml()}</div>`;
+    `<div class="demo-note">${ctaHtml()}</div>`;
 
   /** Panel "terkunci" untuk halaman penuh. */
   const lockedPanel = (title, backRoute, extra) =>
@@ -74,7 +88,7 @@
       const app = document.getElementById("app");
       if (app && app.parentNode) app.parentNode.insertBefore(el, app); else document.body.prepend(el);
     }
-    el.innerHTML = `🎁 <b>MODE DEMO</b> · semua materi dibuka sebatas 10% — <span>hubungi admin untuk membeli akses penuh · <a href="${esc(hargaUrl())}" data-open-pricing target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">lihat harga</a></span>`;
+    el.innerHTML = `🎁 <b>MODE DEMO</b> · semua materi dibuka sebatas 10% — <span>hubungi admin untuk membeli akses penuh · <a href="#" data-open-pricing="${progIdx()}" rel="noopener" style="color:#fff;text-decoration:underline">lihat harga</a></span>`;
   }
 
   // Gaya (disuntik sekali; tidak perlu mengubah file CSS lain).
@@ -87,6 +101,7 @@
       ".demo-note{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}" +
       ".demo-lock{opacity:.5;filter:grayscale(.6);cursor:pointer!important}" +
       ".materi-item.demo-lock{position:relative}.materi-item.demo-lock::after{content:\"🔒\";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px}" +
+      ".demo-hgs{display:grid;gap:6px;margin:10px 0 4px;text-align:left}.demo-hg-t{font-weight:800;font-size:13.5px;text-align:center}.demo-hg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;text-decoration:none;font-weight:700;font-size:14px}.demo-hg b{color:#ffd24a;white-space:nowrap}.demo-hg s{color:var(--gray-dim,#aaa);font-weight:600;font-size:12px;margin-right:2px}.demo-hg.rek{border-color:#f59e0b;background:rgba(245,158,11,.16)}" +
       ".demo-cta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}" +
       ".demo-cta .btn{text-decoration:none}" +
       "#demo-lock-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}" +

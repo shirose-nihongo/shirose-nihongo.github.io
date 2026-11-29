@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net; media-src 'self' blob: data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <script>
 /* Landing page publik: kunjungan pertama tanpa deep-link & tanpa riwayat login -> landing.html.
    Tidak mengubah auth/routing; PWA terpasang & pengguna yang pernah login tetap langsung ke aplikasi. */
@@ -355,7 +356,8 @@ body.pick-mode .lvl-pill-group{visibility:hidden;}
   @media (min-width:400px){ #btn-auth{max-width:150px;} }
   .topbar .th-wrap{display:contents;}
   .topbar .th-wrap > #mb-btn{order:5;}
-  .topbar .th-wrap > .th-btn:not(#mb-btn){display:none;}   /* tema/font/simpan: dibuka lewat tombol ⚙ Pengaturan */
+  .topbar .th-wrap > .th-btn:not(#mb-btn):not(#th-btn){display:none;}
+  .topbar .th-wrap > #th-btn{order:5;padding:6px 10px;min-height:34px;font-size:13px;}   /* tema/font/simpan: dibuka lewat tombol ⚙ Pengaturan */
   .topbar .th-wrap > #mb-btn{padding:6px 9px; min-height:34px;}
   #saran-btn,#teman-btn{display:none;}   /* di HP: lewat ⚙ Pengaturan */
   .topbar-right .chip{display:none;}   /* bintang/koin/streak: sudah ada di kartu profil, disembunyikan di HP */
@@ -1484,12 +1486,12 @@ html{overflow-x:hidden;}
 <link rel="stylesheet" href="./css/shirose-extra.css?v=20261116m"/>
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
-<link rel="stylesheet" href="./css/ssw.css?v=20261128a"/>
+<link rel="stylesheet" href="./css/ssw.css?v=20261128e"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261124h"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261119f"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261126c"/>
 <link rel="stylesheet" href="./css/logo.css?v=20261122c"/>
-<link rel="stylesheet" href="./css/themes.css?v=20261122a"/>
+<link rel="stylesheet" href="./css/themes.css?v=20261128a"/>
 </head>
 <body>
 
@@ -1563,9 +1565,9 @@ html{overflow-x:hidden;}
 <div class="toast-wrap" id="toasts"></div>
 <script src="./js/themes.js?v=20261122b"></script>
 <script src="./js/landing-config.js"></script>
-<script src="./js/demo.js?v=20261122c"></script>
-<script src="./js/membership.js"></script>
-<script src="./js/mobile-bar.js?v=20261125t"></script>
+<script src="./js/demo.js?v=20261128c"></script>
+<script src="./js/membership.js?v=20261128m"></script>
+<script src="./js/mobile-bar.js?v=20261128e"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
 <div class="levelup-overlay" id="levelup">
@@ -1576,6 +1578,8 @@ html{overflow-x:hidden;}
 </div>
 
 <script type="module">
+import { panduanRute, pilihPanduan } from "./js/panduan.js";
+window.pilihPanduan = pilihPanduan;
 import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261122p";
 import Chibi from "./js/chibi.js?v=20261125h";
 window.Chibi = Chibi;
@@ -1585,25 +1589,25 @@ import { allShopItems } from "./js/shop-seed.js?v=20261119i";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261126b";
+import * as FB from "./js/firebase-sync.js?v=20261128i";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261125c";
 import SV from "./js/voice.js?v=20261109c";
 import { initSaveData } from "./js/save-data.js?v=20261118a";
-import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTerakhir } from "./js/jlpt-center.js?v=20261125c";
+import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTerakhir } from "./js/jlpt-center.js?v=20261128d";
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
-import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261125d";
+import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261128a";
+import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261128m";
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261125c";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261126l";
-import { initHub, renderHub } from "./js/siswa-hub.js?v=20261123s";
+import { initHub, renderHub } from "./js/siswa-hub.js?v=20261128d";
 import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261125d";
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261126b";
 window.bukaPelajaran = async () => { if (await bolehPelajaran()) route("pelajaran"); else toast("Menu Pelajaran tidak tersedia untuk akunmu."); };
 window.bukaHafalan = window.bukaPelajaran;
 const GACHA_ON = false;   // gacha DIHAPUS (Nov 2026) — barang langka kini dari Peti Reward Login
-import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261124a";
+import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261128a";
 initJlpt(FB);
 initKana(FB);
 initSsw(FB);
@@ -1631,6 +1635,7 @@ window.state = state;
 // Render a placeholder div + schedule async load. The composite key is
 // baked into the element id so a re-render replaces the right block.
 function _commentsPlaceholder(tipe, lvl, no){
+  return "";   // Fitur komentar di halaman kanji/kosakata dihapus (tidak dipakai, hemat kuota Firestore).
   const id = `cmts-${tipe}-${lvl}-${no}`;
   setTimeout(() => _loadComments(tipe, lvl, no, id), 0);
   return `<div class="comments-block" id="${id}">
@@ -1981,11 +1986,13 @@ function friendlyAuthError(e){
 function renderLogin(){
   // Pendaftaran mandiri & mode tamu ditutup — akun dibuat guru/moderator.
   state.authMode = "login";
-  const isDaftar = false;
   const denied = FB.getLastAuthDenied ? FB.getLastAuthDenied() : null;
+  if (denied === "member_expired") state.akMode = "aktifkan";
+  const akMode = state.akMode || "masuk";          // masuk | daftar (pakai kode) | aktifkan (kode baru)
+  const isDaftar = akMode === "daftar", perlukode = akMode !== "masuk";
   const deniedMsg = denied === "not_registered"
     ? "Akun ini belum terdaftar sebagai siswa. Minta guru/moderator mendaftarkan akunmu."
-    : denied === "disabled" ? "Akun ini sedang dinonaktifkan. Hubungi guru/moderator." : denied === "demo_expired" ? "Masa akun demo (7 hari) sudah habis dan akun telah dihapus. Hubungi guru untuk akun baru." : "";
+    : denied === "disabled" ? "Akun ini sedang dinonaktifkan. Hubungi guru/moderator." : denied === "member_expired" ? "Membership kamu sudah berakhir. Akun dan progresmu aman: isi email, password, dan kode membership baru di bawah untuk mengaktifkan lagi." : denied === "demo_expired" ? "Masa akun demo (7 hari) sudah habis dan akun telah dihapus. Hubungi guru untuk akun baru." : "";
   return `
     <div class="auth-page">
       <div class="auth-card">
@@ -1999,10 +2006,11 @@ function renderLogin(){
               <path class="r-line" d="M24 12c6 0 9 5 6 9s-10 2-10-3c0-4 6-4 7-1"/>
               <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
             </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>
-        <h2 id="auth-page-title">${isDaftar ? "Buat akun baru" : "Masuk ke akunmu"}</h2>
+        <h2 id="auth-page-title">${isDaftar ? "Buat akun baru" : akMode === "aktifkan" ? "Membership berakhir" : "Masuk ke akunmu"}</h2>
         <p class="sub" id="auth-page-sub">${isDaftar
-          ? "Daftar sekali, progres belajar kamu tersimpan otomatis."
-          : "Masuk dengan akun yang diberikan guru. Progres tersimpan & tersinkron di semua perangkat."}</p>
+          ? "Pakai email dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
+          : akMode === "aktifkan" ? "Masukkan email &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
+          : "Masuk dengan akunmu. Progres tersimpan & tersinkron di semua perangkat."}</p>
 
         <div class="form-group" id="auth-page-nama-grp" style="display:${isDaftar ? "block" : "none"};">
           <label>Nama</label>
@@ -2016,10 +2024,15 @@ function renderLogin(){
           <label>Password</label>
           <input type="password" id="auth-page-pwd" placeholder="Minimal 6 karakter" autocomplete="${isDaftar ? "new-password" : "current-password"}" onkeydown="if(event.key==='Enter') submitAuthPage()"/>
         </div>
+        <div class="form-group" id="auth-page-kode-grp" style="display:${perlukode ? "block" : "none"};">
+          <label>${akMode === "aktifkan" ? "Kode membership baru" : "Kode unik membership"}</label>
+          <input type="text" id="auth-page-kode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px" onkeydown="if(event.key==='Enter') submitAuthPage()"/>
+          <div style="font-size:12px;color:var(--gray);margin-top:4px;">Belum punya kode? Beli membership lewat tombol Berlangganan di beranda, kode dikirim admin.</div>
+        </div>
 
-        <button class="btn" id="auth-page-submit" onclick="submitAuthPage()">${isDaftar ? "Daftar Sekarang" : "Masuk"}</button>
+        <button class="btn" id="auth-page-submit" onclick="submitAuthPage()">${isDaftar ? "Daftar Sekarang" : akMode === "aktifkan" ? "Aktifkan Membership" : "Masuk"}</button>
         <button class="btn ghost" onclick="kirimResetPassword()" style="font-size:12px;">Lupa password?</button>
-        <p style="font-size:13px; color:var(--gray); margin:10px 0 0; text-align:center;">Belum punya akun? Akun siswa dibuat oleh guru/moderator.</p>
+        <div class="seg" style="justify-content:center;margin:10px 0 0">${[["masuk","Masuk"],["daftar","Buat akun dengan kode unik"]].map(m => `<button type="button" class="chip btn-chip ${(akMode === m[0] || (m[0] === "masuk" && akMode === "aktifkan")) ? "on" : ""}" onclick="setAkMode('${m[0]}')">${m[1]}</button>`).join("")}</div>
         <div id="auth-page-err" class="auth-err">${deniedMsg}</div>
 
         <div style="margin-top:16px; padding:14px; border:1px dashed var(--pink); border-radius:12px; text-align:left;">
@@ -2152,6 +2165,7 @@ window.toggleAuthPageMode = () => {
   route("login");
 };
 
+window.setAkMode = (m) => { state.akMode = m; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
 window.submitAuthPage = async () => {
   const email = (document.getElementById("auth-page-email")?.value || "").trim();
   const pwd = document.getElementById("auth-page-pwd")?.value || "";
@@ -2169,9 +2183,15 @@ window.submitAuthPage = async () => {
   const btn = document.getElementById("auth-page-submit");
   if (btn){ btn.disabled = true; btn.textContent = "Memproses…"; }
   try {
-    if (state.authMode === "daftar") {
-      await FB.daftar(email, pwd, nama || email.split("@")[0]);
+    const kodeIn = (document.getElementById("auth-page-kode")?.value || "").trim();
+    if (state.akMode === "daftar") {
+      if (!kodeIn) throw new Error("Isi kode unik membership.");
+      await FB.daftarDenganKode({ email, password: pwd, nama, kode: kodeIn });
       toast("Akun dibuat! 🎉");
+    } else if (state.akMode === "aktifkan") {
+      if (!kodeIn) throw new Error("Isi kode membership baru.");
+      await FB.perpanjangDenganKode({ email, password: pwd, kode: kodeIn });
+      toast("Membership aktif lagi! 🎉");
     } else {
       await FB.login(email, pwd);
       toast("Selamat datang! 👋");
@@ -2196,7 +2216,7 @@ window.submitAuthPage = async () => {
     } else {
       if (err) err.textContent = friendlyAuthError(e);
     }
-    if (btn){ btn.disabled = false; btn.textContent = state.authMode === "daftar" ? "Daftar Sekarang" : "Masuk"; }
+    if (btn){ btn.disabled = false; btn.textContent = state.akMode === "daftar" ? "Daftar Sekarang" : state.akMode === "aktifkan" ? "Aktifkan Membership" : "Masuk"; }
   }
 };
 
@@ -2311,6 +2331,8 @@ function updateChips(){
   document.getElementById("chip-streak").textContent = state.gami.streak || 0;
 }
 window.awardXP = awardXP;
+/* Kirim semua XP/koin/misi/aktivitas/hafalan yang terkumpul ke server sekali (akhir kuis/sesi/ujian). */
+window.simpanProgres = () => { try { if (state.user && FB.simpanSekarang) return FB.simpanSekarang(); } catch (e) {} };
 /* Koin dari fitur non-JLPT (SSW / JFT / Mensetsu) → dompet tunggal. */
 window.__koinBaru = (saldo, d) => { state.gami.koin = saldo; updateChips(); toast(`+${d} 🪙`); };
 window.awardKoin = async (d, alasan) => {
@@ -2387,7 +2409,7 @@ const routes = {
   choukai: (params) => _bukanJft(() => renderChoukaiJLPT(params)),
   // JLPT Center: Full Exam + Individual Practice (js/jlpt-center.js)
   jlpt: (params) => _bukanJft(() => renderJlpt(params)),
-  "jlpt-riwayat": () => _bukanJft(() => renderRiwayatJlpt()),
+  "jlpt-riwayat": () => _bukanJft(() => renderJlpt([])),   // halaman Riwayat JLPT dihapus (hemat kuota) → ke JLPT Center
   "jlpt-review": (params) => renderReviewJlpt(params),
   // Hiragana & Katakana (js/kana-center.js): #kana, #kana-tabel, #kana-order, #kana-tulis, #kana-hafalan, #kana-tes, #kana-progres
   ...KANA_ROUTES,
@@ -2555,6 +2577,8 @@ function _autoChibi(name){
 }
 function _renderRoute(name, rest){
   const fn = routes[name] || renderHome;
+  // Panduan menu/program: hanya untuk akun yang sudah login.
+  window.__rute = name || "home"; window.__level = String(state.level || ""); /* popup otomatis dipindah ke menu Fitur */
   const app = document.getElementById("app");
   app.classList.remove("has-sidepanel");
   app.innerHTML = '<div class="loading">Memuat…</div>';
@@ -2705,7 +2729,7 @@ function renderCharaOrbital(){
     <div class="herobar">
       <div class="avatar-mini">${state.user ? "🧑" : "👤"}</div>
       <div class="info">
-        <div class="nama">${state.siswa?.nama || "Tamu"} — ${state.level.toUpperCase()}</div>
+        <div class="nama">${_escapeHtml(state.siswa?.nama || "Tamu")} — ${state.level.toUpperCase()}</div>
         <div class="meta">Lv ${state.gami.level_karakter} · ${state.gami.xp} XP · ${state.gami.koin} 🪙 · 🔥 ${state.gami.streak}</div>
         <div class="xp-bar"><div class="xp-fill" style="width:${(state.gami.xp % 500)/5}%"></div></div>
       </div>
@@ -2738,10 +2762,6 @@ function renderCharaOrbital(){
         </div>` : `        <div class="hub-card jx-home" onclick="route('jlpt')">
           <div class="ico">🏯</div>
           <div class="info"><div class="ttl">JLPT Center</div><div class="sub" id="jx-home-last">Full Exam &amp; latihan Kanji/Kotoba/Bunpou</div></div>
-        </div>
-        <div class="hub-card" onclick="route('jlpt-riwayat')">
-          <div class="ico">📊</div>
-          <div class="info"><div class="ttl">Riwayat JLPT</div><div class="sub">Nilai &amp; grafik perkembangan</div></div>
         </div>`}
         <div class="hub-card" onclick="openLoginReward()">
           <div class="ico">🎁</div>
@@ -2812,11 +2832,11 @@ function renderPilihLevel(){
     const cur = sudah && state.level === l;
     return `
       <button class="jlpt-card ${l} ${buka ? "" : "locked"} ${cur ? "current" : ""}" data-kanji="${info.kanji}"
-              ${buka ? `onclick="pilihLevel('${l}')"` : `aria-disabled="true" onclick="toast('🔒 JLPT ${l.toUpperCase()} dikunci guru. Hubungi guru untuk membuka akses.')"`}>
+              ${buka ? `onclick="pilihLevel('${l}')"` : `aria-disabled="true" onclick="openPricing(0)"`}>
         <span class="lv">${l.toUpperCase()}</span>
         <span class="jpname">${info.jp} · ${info.nama}</span>
         <span class="desc">${info.desc}</span>
-        <span class="st">${buka ? (cur ? "✓ Sedang dipelajari" : "Terbuka") : "🔒 Dikunci guru"}</span>
+        <span class="st">${buka ? (cur ? "✓ Sedang dipelajari" : "Terbuka") : "🔒 Berlangganan →"}</span>
       </button>`;
   }).join("");
   const adaYangBuka = ["n5","n4","n3","n2","n1"].some(l => canAccessLevel(l));
@@ -2831,11 +2851,11 @@ function renderPilihLevel(){
   // JFT: bila tidak ada akses sama sekali → kartu gelap & terkunci sejak awal (tidak bisa dibuka). SSW tetap bisa dimasuki (siswa bisa melihat pulau-pulaunya).
   const jftBuka = state.siswa?.aksesJft !== false && ["ir0","ir1","ir2"].some(l => state.siswa?.aksesJftLevel?.[l] !== false);
   const kartuJft = !jftBuka ? `
-      <button class="jlpt-card jft locked" data-kanji="日" aria-disabled="true" onclick="toast('🔒 JFT dikunci guru. Hubungi guru untuk membuka akses.')">
+      <button class="jlpt-card jft locked" data-kanji="日" aria-disabled="true" onclick="openPricing(1)">
         <span class="lv">JFT</span>
         <span class="jpname">JFT-Basic A2 · いろどり</span>
         <span class="desc">Irodori Starter A1, Shokyuu 1 &amp; 2: kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
-        <span class="st">🔒 Dikunci guru</span>
+        <span class="st">🔒 Berlangganan →</span>
       </button>` : `
       <button class="jlpt-card jft" data-kanji="日" onclick="route('jft')">
         <span class="lv">JFT</span>
@@ -2892,7 +2912,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${cards}${kartuJft}${kartuKana}${kartuSsw}${kartuMensetsu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -5188,7 +5208,7 @@ function renderHafalanDone(){
   const xp = s.xp ?? s.benar * 3 + s.salah, koin = s.koin ?? s.benar;
   if (!s.dibayar && (xp || koin)) {   // hadiah sesi diberikan SEKALI di akhir sesi
     s.dibayar = true;
-    _hafBg = _hafBg.then(() => awardXP(xp, koin)).catch(e => console.warn("hadiah hafalan:", e?.message || e));
+    _hafBg = _hafBg.then(() => awardXP(xp, koin)).then(() => window.simpanProgres()).catch(e => console.warn("hadiah hafalan:", e?.message || e));
   }
   if (_hafSil()) {
     const L = state._silabusLangkah;
@@ -5255,7 +5275,7 @@ async function renderUjianRiwayat(){
       <div style="overflow-x:auto"><table style="width:100%; font-size:13px; border-collapse:collapse;"><thead><tr style="text-align:left; color:var(--gray)"><th>Tanggal</th><th>Ujian</th><th>Nilai</th><th>Benar</th><th>Durasi</th></tr></thead><tbody>${rows}</tbody></table></div>
       `
       : `<div class="empty">Belum ada riwayat. Kerjakan ujian dulu.</div>`}
-    <div style="margin-top:12px;"><button class="btn ghost" onclick="route('ujian')">← Daftar Ujian</button> <button class="btn ghost" onclick="route('jlpt-riwayat')">🏯 Riwayat JLPT Center</button></div></div>`;
+    <div style="margin-top:12px;"><button class="btn ghost" onclick="route('ujian')">← Daftar Ujian</button></div></div>`;
 }
 async function renderUjianList(){
   const kategori = state.user ? await FB.listKategori(state.level) : [];
@@ -5552,6 +5572,7 @@ window.ujianSelesai = async () => {
   await FB.updateMisiProgres("selesai_sesi", 1).catch(()=>{});
   // Heatmap kalender: hitung soal yang dijawab di ujian ini.
   FB.recordActivity("ujian", Math.max(1, benar + salah)).catch(()=>{});
+  window.simpanProgres();
 
   const rewardLine = lulusReward.firstTime
     ? `+${benar*5} XP · <b style="color:var(--gold);">+${lulusReward.rewardKoin.toLocaleString("id-ID")} 🪙 (BONUS LULUS)</b>`
@@ -5941,9 +5962,9 @@ window.beliItem = async (kat, id, harga, unlock) => {
   if (state.gami.level_karakter < unlock) return toast(`Butuh level ${unlock}`);
   try {
     const r = await FB.beliItem(kat, id, harga, state.level);
-    state.gami.koin = r.newKoin;
+    if (typeof r.newKoin === "number") state.gami.koin = r.newKoin;
     updateChips();
-    if (r.unlimited) toast(`✨ ${state.gami.koin.toLocaleString("id-ID")} 🪙 (unlimited — tidak berkurang)`);
+    if (r.unlimited) toast(`✨ Dibeli (unlimited — koin tidak berkurang)`);
     else toast(`💰 Dibeli! +1 hairstyle ke koleksi`);
     // Update local inventory cache
     if (state.siswa?.karakter){
@@ -5951,7 +5972,7 @@ window.beliItem = async (kat, id, harga, unlock) => {
       if (!inv.includes(id)){ inv.push(id); state.siswa.karakter.inventory = inv; }
     }
     renderShop().then(h => document.getElementById("app").innerHTML = h);
-  } catch(e){ toast("❌ " + e.message); }
+  } catch(e){ toast("❌ " + (/permission|insufficient/i.test(e.message || "") ? "Pembelian ditolak server (harga tidak sesuai). Muat ulang halaman lalu coba lagi." : e.message)); }
 };
 window.equipNow = async (kat, id) => {
   if (!state.user) return;
@@ -6578,10 +6599,10 @@ async function renderLeaderboard(){
       <div class="lb-row lb-tap ${isMe?'me':''}" onclick="lbProfil('${u.uid}')" role="button" tabindex="0" title="Lihat karakter">
         <div class="lb-rank" style="color:${rankColor};">#${i+1}</div>
         <div class="lb-user">
-          <div class="lb-name">${u.nama}${isMe?' <span style="color:var(--pink); font-size:11px;">(Kamu)</span>':''}</div>
-          <div class="lb-meta">${u.kelas?`${u.kelas} · `:''}${u.meta||''}</div>
+          <div class="lb-name">${_escapeHtml(u.nama)}${isMe?' <span style="color:var(--pink); font-size:11px;">(Kamu)</span>':''}</div>
+          <div class="lb-meta">${u.kelas?`${_escapeHtml(u.kelas)} · `:''}${_escapeHtml(u.meta||'')}</div>
         </div>
-        <div class="lb-score">${(u.score||0).toLocaleString('id-ID')}<div class="lb-score-lbl">${scoreLabel}</div></div>
+        <div class="lb-score">${(Number(u.score)||0).toLocaleString('id-ID')}<div class="lb-score-lbl">${scoreLabel}</div></div>
       </div>
     `;
   };
@@ -6746,7 +6767,7 @@ FB.onAuth(async (user, siswa) => {
   const btn = document.getElementById("btn-auth");
   if (user) {
     try { localStorage.setItem("shirose-returning","1"); } catch(e){}
-    btn.innerHTML = `👋 ${siswa?.nama || user.email.split("@")[0]}`;
+    btn.textContent = `👋 ${siswa?.nama || user.email.split("@")[0]}`;
     btn.onclick = () => route("profile");
     try { document.getElementById("btn-out").classList.remove("hidden"); } catch (_) {}
     document.getElementById("guru-link").classList.toggle("hidden", !FB.userIsGuru());

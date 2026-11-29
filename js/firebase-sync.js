@@ -25,8 +25,8 @@ import {
   indexedDBLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
-  collection, getDocs, onSnapshot, query, orderBy, limit, addDoc,
+  getFirestore, doc, getDoc, setDoc as _setDoc0, updateDoc as _updateDoc0, deleteDoc as _deleteDoc0,
+  collection, collectionGroup, getDocs, onSnapshot, query, orderBy, limit, addDoc as _addDoc0, Timestamp,
   where, writeBatch, serverTimestamp, FieldPath, deleteField, documentId, runTransaction, increment, arrayUnion
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -38,6 +38,109 @@ const firebaseConfig = {
   messagingSenderId: "601020682073",
   appId: "1:601020682073:web:adb7adb44e79b17d3d4648",
 };
+
+/* ========== CACHE DASHBOARD GURU (hemat kuota baca Firestore) ==========
+ * Data siswa yang dibaca guru disimpan di browser guru (IndexedDB). Pindah tab / buka ulang
+ * dashboard = 0 baca selama 30 menit. Tombol "🔄 Muat ulang" memaksa cek ulang, dan hasil ujian
+ * (JLPT, JFT, Mensetsu, nilai) hanya mengambil yang BARU sejak cek terakhir.
+ * Setiap tulis dari perangkat ini ke data seorang siswa otomatis membuang cache siswa itu. */
+const GURU_TTL = 30 * 60e3;
+let _idbP = null;
+function _idb() {
+  if (!_idbP) _idbP = new Promise((res, rej) => { try { const r = indexedDB.open("shirose-guru-cache", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+  return _idbP;
+}
+async function _kvGet(k) { try { const d = await _idb(); return await new Promise(res => { const t = d.transaction("kv").objectStore("kv").get(k); t.onsuccess = () => res(t.result); t.onerror = () => res(undefined); }); } catch (e) { return undefined; } }
+async function _kvSet(k, v) { try { const d = await _idb(); await new Promise(res => { const t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
+async function _kvHapusAwalan(pre) { try { const d = await _idb(); await new Promise(res => { const t = d.transaction("kv", "readwrite"), st = t.objectStore("kv"), c = st.openCursor(); c.onsuccess = () => { const cur = c.result; if (!cur) return; if (String(cur.key).startsWith(pre)) cur.delete(); cur.continue(); }; t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
+function _paksaGet() { try { return Number(localStorage.getItem("shirose-guru-paksa")) || 0; } catch (e) { return 0; } }
+const _segar = (c) => c && c.cek && Date.now() - c.cek < GURU_TTL && c.cek > _paksaGet();
+/* Timestamp dari cache jadi objek biasa → kembalikan jadi Timestamp (supaya .toDate()/.toMillis() jalan). */
+function _tsFix(o) {
+  if (!o || typeof o !== "object") return o;
+  for (const k of Object.keys(o)) { const v = o[k]; if (v && typeof v === "object" && !(v instanceof Timestamp) && typeof v.seconds === "number" && typeof v.nanoseconds === "number" && Object.keys(v).length === 2) o[k] = new Timestamp(v.seconds, v.nanoseconds); }
+  return o;
+}
+const _msTs = (t) => t && t.toMillis ? t.toMillis() : (t && typeof t.seconds === "number" ? t.seconds * 1000 + Math.floor((t.nanoseconds || 0) / 1e6) : 0);
+/** Guru: tombol "Muat ulang" — data berikutnya diambil dari server (hasil ujian hanya yang baru). */
+export function guruMuatUlang() { try { localStorage.setItem("shirose-guru-paksa", String(Date.now())); } catch (e) {} }
+/** Guru: ambil ulang DAFTAR siswa (tombol "Refresh daftar"). */
+export function guruMuatUlangSiswa() { _memSiswa = null; _kvHapusAwalan("siswa-list"); }
+const _segarSiswa = (c) => c && c.cek && Date.now() - c.cek < 24 * 3600e3;
+/** Guru: kosongkan seluruh cache (kalau ada data yang terasa tidak cocok). */
+export async function guruKosongkanCache() { guruMuatUlang(); await _kvHapusAwalan(""); }
+let _memSiswa = null;
+function _cacheBuangSiswa(uid) { _memSiswa = null; _kvHapusAwalan("siswa-list"); if (uid) { _kvHapusAwalan("gami:" + uid); _kvHapusAwalan("srs:" + uid); } }
+/* Bungkus fungsi tulis: kalau perangkat ini mengubah data siswa, cache guru untuk siswa itu dibuang. */
+function _setelahTulis(ref) { if (!userIsGuru()) return; try { const m = /^siswa\/([^/]+)(?:\/([^/]+))?/.exec(ref && ref.path || ""); if (m) { _cacheBuangSiswa(m[1]); if (m[2]) _kvHapusAwalan(`hasil:${m[2]}:${m[1]}`); } } catch (e) {} }
+/* Hasil milik siswa sendiri (jlpt_hasil, jft_hasil, mensetsu_hasil, nilai) juga disimpan di perangkat.
+ * Saat siswa menyimpan/menghapus hasil, cache ikut diperbarui → membuka riwayat tidak perlu baca ulang. */
+const HASIL_SUBS = new Set(["jlpt_hasil", "jft_hasil", "mensetsu_hasil", "nilai"]);
+function _sayaInfo(path) { const m = /^siswa\/([^/]+)\/([^/]+)(?:\/([^/]+))?$/.exec(path || ""); if (!m || !currentUser || m[1] !== currentUser.uid || !HASIL_SUBS.has(m[2])) return null; return { uid: m[1], sub: m[2], id: m[3] }; }
+function _bersihTs(data) { const o = { ...(data || {}) }; for (const k of Object.keys(o)) { const v = o[k]; if (v && typeof v === "object" && v._methodName === "serverTimestamp") o[k] = Timestamp.now(); } return o; }
+async function _sayaCatat(inf, id, data, merge) {
+  const key = `hasil:${inf.sub}:${inf.uid}`, c = await _kvGet(key); if (!c) return;
+  let items = c.items || []; const i = items.findIndex(x => x.id === id);
+  if (data === null) items = items.filter(x => x.id !== id);
+  else { const row = { id, ..._bersihTs(data) }; if (i >= 0) items[i] = merge ? { ...items[i], ...row } : row; else items = [row, ...items]; c.max = Math.max(c.max || 0, _msTs(row.tgl)); }
+  c.items = items; await _kvSet(key, c);
+}
+const setDoc = (ref, data, o) => { _setelahTulis(ref); const p = _setDoc0(ref, data, o); const inf = _sayaInfo(ref && ref.path); if (inf && inf.id) p.then(() => _sayaCatat(inf, inf.id, data, o && o.merge)).catch(() => {}); return p; };
+const updateDoc = (ref, ...a) => { _setelahTulis(ref); return _updateDoc0(ref, ...a); };
+const deleteDoc = (ref, ...a) => { _setelahTulis(ref); const p = _deleteDoc0(ref, ...a); const inf = _sayaInfo(ref && ref.path); if (inf && inf.id) p.then(() => _sayaCatat(inf, inf.id, null)).catch(() => {}); return p; };
+const addDoc = async (ref, data) => { const r = await _addDoc0(ref, data); const inf = _sayaInfo(ref && ref.path); if (inf) { try { await _sayaCatat(inf, r.id, data, false); } catch (e) {} } return r; };
+/* Hasil ujian per siswa: ambil hanya dokumen yang lebih baru dari cache (kueri kosong = 1 baca). */
+const SAYA_TTL = 24 * 3600e3;
+const _segarSaya = (c) => c && c.cek && Date.now() - c.cek < SAYA_TTL;
+async function _hasilSaya(sub, limitN) { return _hasilGuru(currentUser.uid, sub, limitN, true); }
+async function _hasilGuru(uid, sub, limitN, saya = false) {
+  const key = `hasil:${sub}:${uid}`, c = await _kvGet(key);
+  const cukup = c && c.items && (c.items.length >= limitN || c.habis);
+  if (cukup && (saya ? _segarSaya(c) : _segar(c))) return c.items.slice(0, limitN).map(x => _tsFix({ ...x }));
+  if (cukup && !saya && await _guruSinkronCG(sub)) { const c2 = (await _kvGet(key)) || c; return c2.items.slice(0, limitN).map(x => _tsFix({ ...x })); }
+  const base = collection(db, "siswa", uid, sub);
+  const lama = (c && c.items) || [];
+  const q = c && c.max && (lama.length >= limitN || c.habis)
+    ? query(base, where("tgl", ">", Timestamp.fromMillis(c.max)), orderBy("tgl", "desc"), limit(limitN))
+    : query(base, orderBy("tgl", "desc"), limit(limitN));
+  const baru = (await getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() }));
+  const ids = new Set(baru.map(x => x.id));
+  const items = [...baru, ...lama.filter(x => !ids.has(x.id))].sort((a, b) => _msTs(b.tgl) - _msTs(a.tgl)).slice(0, Math.max(limitN, 300));
+  const max = items.reduce((m, x) => Math.max(m, _msTs(x.tgl)), 0);
+  const habis = (c && c.habis) || (!c || !c.max || lama.length < limitN ? baru.length < limitN : false);
+  await _kvSet(key, { items, max, cek: Date.now(), habis });
+  return items.slice(0, limitN).map(x => _tsFix({ ...x }));
+}
+/* Guru: SATU kueri collection group untuk semua hasil baru semua siswa (bukan 1 kueri per siswa).
+ * Butuh rules {path=**}/<sub> + indeks tgl (collection group). Kalau belum ada → kembali ke cara per siswa. */
+const _cgJalan = {};
+async function _guruSinkronCG(sub) {
+  if (_cgJalan[sub]) return _cgJalan[sub];
+  return (_cgJalan[sub] = (async () => {
+    const k = "cg:" + sub; let st = (await _kvGet(k)) || {};
+    if (st.cek && st.cek > _paksaGet() && Date.now() - st.cek < GURU_TTL) return true;
+    if (!st.max) {   // pertama kali: mulai dari cek per-siswa paling lama yang tersimpan
+      const semua = await _kvSemua(`hasil:${sub}:`); if (!semua.length) return false;
+      st.max = Math.min(...semua.map(([, v]) => v.cek || 0)) - 5 * 60e3;
+    }
+    try {
+      const snap = await getDocs(query(collectionGroup(db, sub), where("tgl", ">", Timestamp.fromMillis(st.max)), orderBy("tgl", "desc"), limit(1000)));
+      const per = {};
+      snap.docs.forEach(d => { const u = d.ref.parent.parent.id; (per[u] = per[u] || []).push({ id: d.id, ...d.data() }); });
+      for (const [u, baru] of Object.entries(per)) {
+        const key = `hasil:${sub}:${u}`, c = await _kvGet(key); if (!c) continue;
+        const ids = new Set(baru.map(x => x.id));
+        c.items = [...baru, ...c.items.filter(x => !ids.has(x.id))].sort((a, b) => _msTs(b.tgl) - _msTs(a.tgl)).slice(0, Math.max(300, c.items.length));
+        c.max = Math.max(c.max || 0, ...baru.map(x => _msTs(x.tgl))); await _kvSet(key, c);
+      }
+      st = { max: Math.max(st.max, ...snap.docs.map(d => _msTs(d.data().tgl))), cek: Date.now() };
+      await _kvSet(k, st); return true;
+    } catch (e) { console.warn(`[hemat] kueri ${sub} gabungan gagal (rules/indeks collection group belum ada), pakai cara per siswa:`, e.message); return false; }
+  })().finally(() => { setTimeout(() => { delete _cgJalan[sub]; }, 0); }));
+}
+async function _kvSemua(pre) { try { const d = await _idb(); return await new Promise(res => { const out = [], t = d.transaction("kv"), c = t.objectStore("kv").openCursor(); c.onsuccess = () => { const cur = c.result; if (!cur) return; if (String(cur.key).startsWith(pre)) out.push([cur.key, cur.value]); cur.continue(); }; t.oncomplete = () => res(out); t.onerror = () => res(out); }); } catch (e) { return []; } }
+const _guruLihatOrangLain = (uid) => userIsGuru() && uid !== currentUser?.uid;
+
 
 const GURU_EMAIL = "randitsmuhamad50@gmail.com";
 // Developer email (Part 6). Defaults to the same account as guru but kept
@@ -187,13 +290,14 @@ export function getLastAuthDenied(){ const r = lastAuthDenied; lastAuthDenied = 
 const _CS = "shirose-siswa-cache-";
 function _bacaCacheSiswa(uid){ try { const j = localStorage.getItem(_CS + uid); return j ? JSON.parse(j) : null; } catch(_) { return null; } }
 function _simpanCacheSiswa(uid, d){ try { const c = { ...d }; delete c.created; delete c.aktif; localStorage.setItem(_CS + uid, JSON.stringify(c)); } catch(_) {} }
-function _siswaDitolak(){ return lastSiswaDocStatus === "not_registered" || lastSiswaDocStatus === "disabled" || lastSiswaDocStatus === "demo_expired"; }
+function _siswaDitolak(){ return lastSiswaDocStatus === "not_registered" || lastSiswaDocStatus === "disabled" || lastSiswaDocStatus === "demo_expired" || lastSiswaDocStatus === "member_expired"; }
 async function _tolakAkun(u){
   lastAuthDenied = lastSiswaDocStatus;
   try { localStorage.removeItem(_CS + u.uid); } catch(_) {}
   currentUser = null; currentSiswaDoc = null;
   try { await signOut(auth); } catch(_) {}
 }
+export function clearAuthDenied() { lastAuthDenied = null; }
 export function onAuth(cb) {
   if (!authListenerSet) {
     authListenerSet = true;
@@ -202,6 +306,7 @@ export function onAuth(cb) {
       // tahan dulu supaya tidak dianggap "belum terdaftar".
       if (_demoCreating) { currentUser = u; return; }
       await _prosesAuthUser(u);
+      if (u) setTimeout(() => simpanSekarang(), 5000);   // kirim sisa antrean dari sesi sebelumnya
     });
   }
   onReadyCallbacks.push(cb);
@@ -244,9 +349,35 @@ export function demoKredensial(namaRaw) {
   if (slug.length < 2) throw new Error("Nama minimal 2 huruf/angka (tanpa spasi atau simbol).");
   return { slug, email: `${slug}demo1234@gmail.com`, password: `${slug}1234` };
 }
+/* ===== Batas 1 akun demo per perangkat =====
+ * Setelah membuat demo, perangkat ditandai di 3 tempat (localStorage, IndexedDB, cookie) supaya
+ * tidak hilang hanya karena satu tempat dibersihkan. Masuk lagi ke akun demo yang SAMA tetap boleh. */
+const DEMO_TANDA = "shirose-demo-perangkat";
+function _idbPerangkat() { return new Promise((res, rej) => { try { const r = indexedDB.open("shirose-perangkat", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
+async function _demoTandaBaca() {
+  let v = null;
+  try { v = JSON.parse(localStorage.getItem(DEMO_TANDA) || "null"); } catch (e) {}
+  if (!v) { try { const m = document.cookie.match(new RegExp("(?:^|; )" + DEMO_TANDA + "=([^;]*)")); if (m) v = JSON.parse(decodeURIComponent(m[1])); } catch (e) {} }
+  if (!v) { try { const d = await _idbPerangkat(); v = await new Promise(res => { const t = d.transaction("kv").objectStore("kv").get(DEMO_TANDA); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); }); } catch (e) {} }
+  return v && v.email ? v : null;
+}
+async function _demoTandaTulis(email) {
+  const v = { email, t: Date.now() }, str = JSON.stringify(v);
+  try { localStorage.setItem(DEMO_TANDA, str); } catch (e) {}
+  try { document.cookie = `${DEMO_TANDA}=${encodeURIComponent(str)}; max-age=${60 * 60 * 24 * 400}; path=/; SameSite=Lax`; } catch (e) {}
+  try { const d = await _idbPerangkat(); await new Promise(res => { const t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, DEMO_TANDA); t.oncomplete = res; t.onerror = res; }); } catch (e) {}
+}
 export async function klaimAkunDemo(namaRaw) {
   const { email, password } = demoKredensial(namaRaw);
   const namaTampil = String(namaRaw).trim().slice(0, 30) || email.split("@")[0];
+  const tanda = await _demoTandaBaca();
+  if (tanda && tanda.email !== email) {
+    await _demoTandaTulis(tanda.email);   // pulihkan tanda di tempat yang mungkin sudah dihapus
+    const namaLama = tanda.email.replace(/demo1234@gmail\.com$/, "");
+    const err = new Error(`HP ini sudah pernah dipakai membuat akun demo (nama: "${namaLama}"). Satu HP hanya boleh 1 akun demo. Ketik nama "${namaLama}" untuk masuk lagi ke akun itu.`);
+    err.code = "demo-perangkat-sudah";
+    throw err;
+  }
   _demoCreating = true;
   let user = null;
   try {
@@ -278,6 +409,7 @@ export async function klaimAkunDemo(namaRaw) {
   } finally {
     _demoCreating = false;
   }
+  await _demoTandaTulis(email);
   await _prosesAuthUser(user);
   return { email, password };
 }
@@ -375,6 +507,9 @@ async function ensureSiswaDoc(u, extra = {}) {
         currentSiswaDoc = null;
         lastSiswaDocStatus = "disabled";
         return;
+      }
+      if (!isOwner && (currentSiswaDoc.role || "student") === "student" && memberKadaluarsa(currentSiswaDoc)) {
+        currentSiswaDoc = null; lastSiswaDocStatus = "member_expired"; return;   // membership habis; aktif lagi dengan kode baru (akun & progres sama)
       }
       if (isDemoKelas(currentSiswaDoc.kelas) && (currentSiswaDoc.role || "student") === "student" && Number(currentSiswaDoc.demoSejak) && demoSisaMs(currentSiswaDoc) <= 0 && !isOwner) {
         // Masa demo 7 hari habis → hapus profil + akun login sendiri (data lain disapu guru).
@@ -490,7 +625,7 @@ async function _daftarLamaTidakDipakai(email, pwd, nama) {
   }
   return cred;
 }
-export async function keluar() { return await signOut(auth); }
+export async function keluar() { try { await simpanSekarang(); } catch (e) {} return await signOut(auth); }
 export async function resetPassword(email) { return await sendPasswordResetEmail(auth, email); }
 
 /**
@@ -522,32 +657,62 @@ export async function updateKarakter(karakter) {
 }
 export async function beliItem(kategori, itemId, harga, level) {
   if (!currentUser) throw new Error("Harus login dulu");
-  const uid = currentUser.uid;
-  const ref = doc(db, "siswa", uid);
-  const siswa = (await getDoc(ref)).data();
-  // Developer / permission-granted accounts bypass coin deduction entirely.
-  const unlimited = isDeveloper(currentUser) || hasFullAccess(currentUser) || !!(siswa?.permissions?.unlimited_coins);
-  const inv0 = siswa.karakter?.inventory || [];
-  if (inv0.includes(itemId)) throw new Error("Sudah dimiliki");
-  const gamiRef = doc(db, "siswa", uid, "gami", level);
-  let gami, saldoW = null;
-  if (!unlimited && !_walletOff) { try { saldoW = await walletTx(-harga, "toko: " + itemId); } catch (e) { if (/tidak cukup/i.test(e.message)) throw e; _walletOff = true; } }
-  if (saldoW !== null) gami = { koin: saldoW };
-  else {
-    const gamiSnap = await getDoc(gamiRef);
-    gami = gamiSnap.exists() ? gamiSnap.data() : { xp:0, koin:0, streak:0, level_karakter:1 };
-    if (!unlimited && (gami.koin || 0) < harga) throw new Error("Koin tidak cukup!");
-    if (!unlimited) gami.koin -= harga;
+  const uid = currentUser.uid, ref = doc(db, "siswa", uid), wref = doc(db, "siswa", uid, "wallet", "main");
+  const unlimited = hasUnlimitedCoins();
+  harga = Math.max(0, Math.round(Number(harga) || 0));
+  if (unlimited || !harga) {
+    await updateDoc(ref, { "karakter.inventory": arrayUnion(itemId) });
+  } else {
+    await _walletBaca();   // pastikan dompet sudah dimigrasi (saldo lama per level ikut)
+    var sisa = await runTransaction(db, async (tx) => {
+      const [ws, ss] = [await tx.get(wref), await tx.get(ref)];
+      const inv = ((ss.data() || {}).karakter || {}).inventory || [];
+      if (inv.includes(itemId)) throw new Error("Sudah dimiliki");
+      const koin = ws.exists() ? (Number(ws.data().koin) || 0) : 0;
+      if (koin < harga) throw new Error("Koin tidak cukup!");
+      // Rules: koin harus turun PERSIS sebesar harga di toko/harga, dan hanya 1 barang yang bertambah.
+      tx.set(wref, { koin: koin - harga, updated: serverTimestamp() }, { merge: true });
+      tx.update(ref, { "karakter.inventory": arrayUnion(itemId) });
+      return koin - harga;
+    });
+    _baseSet(sisa);
+    try { await addDoc(collection(db, "siswa", uid, "wallet_log"), { t: serverTimestamp(), delta: -harga, alasan: "toko: " + itemId, saldo: sisa }); } catch (e) {}
   }
-  // Add to inventory
-  const inv = siswa.karakter?.inventory || [];
-  if (inv.includes(itemId)) throw new Error("Sudah dimiliki");
-  inv.push(itemId);
-  if (saldoW === null) await setDoc(gamiRef, gami, { merge: true });
-  await updateDoc(ref, { "karakter.inventory": inv });
-  currentSiswaDoc.karakter.inventory = inv;
-  return { newKoin: gami.koin, unlimited };
+  currentSiswaDoc.karakter = currentSiswaDoc.karakter || {};
+  currentSiswaDoc.karakter.inventory = Array.from(new Set([...(currentSiswaDoc.karakter.inventory || []), itemId]));
+  const newKoin = unlimited ? null : (typeof sisa === "number" ? Math.max(0, sisa - _gSpent()) + _koinAntrean() : null);
+  return { newKoin, unlimited };
 }
+/* Guru: daftar harga resmi toko (dibaca rules saat siswa membeli). h = {id: harga}, gratis = barang bawaan. */
+export async function pastikanHargaToko(items, gratis) {
+  if (!userIsGuru() || !Array.isArray(items) || !items.length) return;
+  const h = {}; items.forEach(x => { if (x && x.id) h[x.id] = Math.max(0, Math.round(Number(x.harga) || 0)); });
+  const g = Array.from(new Set((gratis || []).filter(x => typeof x === "string")));
+  const v = String(Object.keys(h).length) + ":" + Object.entries(h).sort().reduce((a, [k, n]) => (a * 31 + n + k.length) % 2147483647, 7) + ":" + g.length;
+  const kunci = "shirose-harga-toko-v";
+  try { if (localStorage.getItem(kunci) === v) return; } catch (e) {}
+  try {
+    const cur = await getDoc(doc(db, "toko", "harga"));
+    if (!cur.exists() || cur.data().v !== v) await _setDoc0(doc(db, "toko", "harga"), { h, gratis: g, v, upd: serverTimestamp() });
+    try { localStorage.setItem(kunci, v); } catch (e) {}
+  } catch (e) { console.warn("harga toko gagal (rules toko belum dipasang?):", e.message); }
+}
+/* Ambil 1 hadiah peti login: barang + penutupan peti dalam SATU tulis (rules mencocokkan dengan pilihan peti di server). */
+export async function ambilHadiahPeti(id, rw, isShop) {
+  if (!currentUser) throw new Error("Belum login");
+  const uid = currentUser.uid, b = writeBatch(db);
+  b.update(doc(db, "siswa", uid), isShop ? { "karakter.gachaInv": arrayUnion(id), "karakter.inventory": arrayUnion(id) } : { "karakter.gachaInv": arrayUnion(id) });
+  const lr = { ...rw, pending: null, t: Date.now() };
+  b.set(doc(db, "siswa", uid, "login_reward", "main"), lr);
+  await b.commit();
+  try { localStorage.setItem("shirose-loginrw:" + uid, JSON.stringify(lr)); } catch (e) {}
+  const o = _gLocal(); o.inv = Array.from(new Set([...(o.inv || []), id])); o.t = Date.now(); _gSave(o);
+  const k = currentSiswaDoc.karakter = currentSiswaDoc.karakter || {};
+  k.gachaInv = Array.from(new Set([...(k.gachaInv || []), id]));
+  if (isShop) k.inventory = Array.from(new Set([...(k.inventory || []), id]));
+  return true;
+}
+export function hariKunci() { return _hk(); }
 export async function setBodyType(b) {
   if (!currentUser) return;
   await updateDoc(doc(db, "siswa", currentUser.uid), { "karakter.body": b });
@@ -585,13 +750,23 @@ function _baseSet(k) { try { if (currentUser && typeof k === "number") localStor
 function _koinFallback(levelKoin) { const b = _baseGet(); return Math.max(0, (b !== null ? b : (Number(levelKoin) || 0)) - _gSpent()); }
 const WALLET_LVLS = ["n5","n4","n3","n2","n1","ir0","ir1","ir2"];
 let _walletOff = false, _walletErr = "", _resetTok = 0;
+/* Kunci hari (WIB) untuk batas kenaikan koin/XP harian di rules Firestore: floor((ms + 7 jam) / 1 hari). */
+function _hk() { return String(Math.floor((Date.now() + 25200000) / 86400000)); }
+const _ditolak = (e) => /permission|denied|insufficient/i.test(String((e && (e.code || "")) + " " + (e && e.message || "")));
 export function walletError() { return _walletErr; }
 async function walletTx(delta, alasan, { allowNegative = false } = {}) {
   const uid = currentUser.uid, wref = doc(db, "siswa", uid, "wallet", "main");
   const grefs = WALLET_LVLS.map(l => doc(db, "siswa", uid, "gami", l));
-  const out = await runTransaction(db, async (tx) => {
+  // Belanja (delta < 0): koin hadiah yang masih di antrean ikut dikirim di transaksi yang sama, supaya saldo server cukup.
+  let pk = 0;
+  if (delta < 0) { const q = _q(); pk = Number(q.koin) || 0; if (pk) { q.koin = 0; _qSet(q); } }
+  const _balikPk = () => { if (pk) { const q = _q(); q.koin = (Number(q.koin) || 0) + pk; _qSet(q); pk = 0; } };
+  const delta0 = delta; delta = delta + pk;
+  let out;
+  try { out = await runTransaction(db, async (tx) => {
     const ws = await tx.get(wref);
     const w = ws.exists() ? ws.data() : { koin: 0, migrasi: {} }; w.migrasi = { ...(w.migrasi || {}) }; w.koin = w.koin || 0;
+    const koinAwal = w.koin;
     _resetTok = Number(w.spentReset) || 0;
     // Baca dokumen gami lama HANYA untuk level yang belum dimigrasi (hemat kuota Firestore: 1 baca, bukan 9, untuk akun yang sudah migrasi)
     const sisa = WALLET_LVLS.map((l, i) => [l, grefs[i]]).filter(([l]) => !w.migrasi[l]);
@@ -599,9 +774,12 @@ async function walletTx(delta, alasan, { allowNegative = false } = {}) {
     sisa.forEach(([l], i) => { w.koin += gs[i].exists() ? (gs[i].data().koin || 0) : 0; w.migrasi[l] = true; });
     if (delta < 0 && !allowNegative && w.koin + delta < 0) throw new Error("Koin tidak cukup!");
     w.koin += delta;
-    tx.set(wref, { koin: w.koin, migrasi: w.migrasi, uid, updated: serverTimestamp() }, { merge: true });
+    const naik = Math.max(0, w.koin - koinAwal, delta > 0 ? delta : 0, pk);
+    tx.set(wref, { koin: w.koin, migrasi: w.migrasi, uid, updated: serverTimestamp(), ...(naik ? { harian: { [_hk()]: increment(naik) } } : {}) }, { merge: true });
     return w.koin;
-  });
+  }); } catch (e) { _balikPk(); throw e; }
+  if (pk) { try { await addDoc(collection(db, "siswa", uid, "wallet_log"), { t: serverTimestamp(), delta: pk, alasan: "hadiah belajar", saldo: out - delta0 }); } catch (e) {} }
+  delta = delta0;
   _baseSet(out);
   // Guru mengatur ulang koin (spentReset di dompet) → hapus catatan belanja gacha lama di perangkat ini (sekali per penyetelan)
   { const o = _gLocal(); if (_resetTok > (Number(o.spentSeen) || 0)) { o.spent = 0; o.spentSeen = _resetTok; _gSave(o); } }
@@ -609,15 +787,26 @@ async function walletTx(delta, alasan, { allowNegative = false } = {}) {
   if (delta) { try { await addDoc(collection(db, "siswa", currentUser.uid, "wallet_log"), { t: serverTimestamp(), delta, alasan: String(alasan || ""), saldo: out }); } catch (e) {} }
   return _eff;
 }
+/* Cek saldo = BACA SAJA (1 baca, 0 tulis). Transaksi tulis hanya dipakai sekali untuk akun yang belum dimigrasi ke dompet tunggal. */
+async function _walletBaca() {
+  const ws = await getDoc(doc(db, "siswa", currentUser.uid, "wallet", "main"));
+  const w = ws.exists() ? ws.data() : null;
+  if (!w || WALLET_LVLS.some(l => !(w.migrasi || {})[l])) return walletTx(0, "");
+  const out = Number(w.koin) || 0;
+  _resetTok = Number(w.spentReset) || 0;
+  _baseSet(out);
+  { const o = _gLocal(); if (_resetTok > (Number(o.spentSeen) || 0)) { o.spent = 0; o.spentSeen = _resetTok; _gSave(o); } }
+  return Math.max(0, out - _gSpent());
+}
 export async function getWalletKoin() {
   if (!currentUser) return null;
-  try { const k = await walletTx(0, ""); _walletOff = false; _walletErr = ""; return k; } catch (e) { console.warn("wallet gagal, pakai saldo per level:", e.message); _walletErr = e.code || e.message; _walletOff = true; return null; }
+  try { const k = await _walletBaca(); _walletOff = false; _walletErr = ""; return k + _koinAntrean(); } catch (e) { console.warn("wallet gagal, pakai saldo per level:", e.message); _walletErr = e.code || e.message; _walletOff = true; return null; }
 }
 /* Tambah (atau kurangi, delta<0) koin dari fitur apa pun. Mengembalikan saldo baru atau null. */
 export async function tambahKoin(delta, alasan) {
   if (!currentUser || !delta) return null;
   for (let i = 0; i < 2; i++) {   // coba lagi sekali: error jaringan sesaat tidak boleh mematikan dompet
-    try { const k = await walletTx(delta, alasan); _walletOff = false; _walletErr = ""; return k; }
+    try { const k = await walletTx(delta, alasan); _walletOff = false; _walletErr = ""; return k + _koinAntrean(); }
     catch (e) {
       if (/tidak cukup/i.test(e.message)) throw e;
       console.warn("wallet gagal:", e.message); _walletErr = e.code || e.message; _walletOff = true;
@@ -633,7 +822,7 @@ async function _koinTulisSaja(delta, alasan) {
   const st = window.__SHIROSE_STATE; const sekarang = Number(st && st.gami && st.gami.koin) || 0;
   if (delta < 0 && sekarang + delta < 0) throw new Error("Koin tidak cukup!");
   const wref = doc(db, "siswa", currentUser.uid, "wallet", "main");
-  await setDoc(wref, { koin: increment(delta), uid: currentUser.uid, updated: serverTimestamp() }, { merge: true });
+  await setDoc(wref, { koin: increment(delta), uid: currentUser.uid, updated: serverTimestamp(), ...(delta > 0 ? { harian: { [_hk()]: increment(delta) } } : {}) }, { merge: true });
   const baru = sekarang + delta; if (st && st.gami) st.gami.koin = baru;
   { const b = _baseGet(); if (b !== null) _baseSet(b + delta); }
   try { await addDoc(collection(db, "siswa", currentUser.uid, "wallet_log"), { t: serverTimestamp(), delta, alasan: String(alasan || "") + " (mode tulis)", saldo: baru }); } catch (e) {}
@@ -656,6 +845,7 @@ export async function setRewardFlag(id) {
 export async function getLoginReward() {
   if (!currentUser) return null; const k = "shirose-loginrw:" + currentUser.uid; let loc = null;
   try { loc = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {}
+  if (loc && Date.now() - (Number(loc.t) || 0) < 6 * 3600e3) return loc;   // baru disimpan di perangkat ini → tanpa baca
   let srv = null; try { const sn = await getDoc(doc(db, "siswa", currentUser.uid, "login_reward", "main")); srv = sn.exists() ? sn.data() : null; } catch (e) {}
   const pilih = [srv, loc].filter(Boolean).sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0))[0];
   return pilih || { hari: 0, last: "", siklus: 0, pending: null };
@@ -663,7 +853,7 @@ export async function getLoginReward() {
 export async function saveLoginReward(o) {
   if (!currentUser) return; o = { ...o, t: Date.now() };
   try { localStorage.setItem("shirose-loginrw:" + currentUser.uid, JSON.stringify(o)); } catch (e) {}
-  try { await setDoc(doc(db, "siswa", currentUser.uid, "login_reward", "main"), o); } catch (e) { console.warn("login_reward:", e.message); }
+  try { await setDoc(doc(db, "siswa", currentUser.uid, "login_reward", "main"), o); return true; } catch (e) { console.warn("login_reward:", e.message); if (_ditolak(e)) { try { localStorage.removeItem("shirose-loginrw:" + currentUser.uid); } catch (e2) {} return false; } return true; }
 }
 export async function getGachaState() {
   if (!currentUser) return null;
@@ -720,7 +910,8 @@ export function gachaImportSave(d) {
   const o = _gLocal(), tl = Number(o.t) || 0, tf = Number(d.t) || 0;
   if (tf < tl) return { status: "lebih-lama", tFile: tf, tLokal: tl };
   if (tf === tl && (o.inv || []).length >= d.inv.length) return { status: "sama", tFile: tf, tLokal: tl };
-  o.inv = d.inv.filter(x => typeof x === "string"); o.sinceEpic = Number(d.sinceEpic) || 0; o.sinceLegend = Number(d.sinceLegend) || 0; o.spent = Math.max(0, Number(d.spent) || 0); o.t = tf; _gSave(o);
+  const akun = _milikAkun();
+  o.inv = Array.from(new Set([...(o.inv || []), ...d.inv.filter(x => typeof x === "string" && akun.has(x))])); o.spent = Math.max(Number(o.spent) || 0, Number(d.spent) || 0); o.t = tf; _gSave(o);
   return { status: "dipakai", n: o.inv.length, tFile: tf, tLokal: tl };
 }
 /* Hadiah gacha di perangkat (id barang toko + tema). Dipakai agar hadiah tak hilang dari "dimiliki". */
@@ -731,9 +922,8 @@ export async function syncGachaInventory(isShop) {
   if (!currentUser || !currentSiswaDoc) return 0;
   // Gabungkan daftar hadiah gacha di akun dengan yang di perangkat (dua arah) → hadiah tidak hilang saat ganti HP/browser
   { const remote = (currentSiswaDoc.karakter && currentSiswaDoc.karakter.gachaInv) || [], o = _gLocal(), loc = o.inv || [];
-    const gab = Array.from(new Set([...loc, ...remote]));
-    if (gab.length !== loc.length) { o.inv = gab; _gSave(o); }
-    if (gab.length !== remote.length) await _gachaInvKeAkun(gab); }
+    const gab = Array.from(new Set([...loc.filter(x => remote.includes(x)), ...remote]));   // barang yang cuma ada di perangkat (bisa diedit) tidak dinaikkan ke akun
+    if (gab.length !== loc.length || loc.some(x => !gab.includes(x))) { o.inv = gab; _gSave(o); } }
   const cur = (currentSiswaDoc.karakter && currentSiswaDoc.karakter.inventory) || [];
   const baru = gachaInvLocal().filter(id => isShop(id) && !cur.includes(id));
   if (!baru.length) return 0;
@@ -767,19 +957,24 @@ export async function getGami(level) {
   if (!currentUser) return null;
   try {
     // Baca dokumen gami & dompet PARALEL (dulu berurutan → login/ganti akun terasa ngelag).
+    // Cache perangkat 6 jam: buka web / pindah halaman tidak membaca ulang XP & saldo.
+    const cg = _lcGet(_gamiKey(level)), segar = cg && _baseSegar();
     const [snap, k, lvMax] = await Promise.all([
-      getDoc(doc(db, "siswa", currentUser.uid, "gami", level)),
-      getWalletKoin().catch(() => null),
+      segar ? null : getDoc(doc(db, "siswa", currentUser.uid, "gami", level)),
+      segar ? null : getWalletKoin().catch(() => null),
       _levelAkun(level).catch(() => 0),
     ]);
-    const g = snap.exists() ? snap.data() : { xp:0, koin:0, streak:0, level_karakter:1 };
-    g.koin = k !== null ? k : _koinFallback(g.koin);
+    const g = segar ? { ...cg } : (snap.exists() ? snap.data() : { xp:0, koin:0, streak:0, level_karakter:1 });
+    if (!segar) _lcSet(_gamiKey(level), g);
+    g.koin = k !== null ? k : _koinFallback(g.koin) + _koinAntrean();
+    _gamiServer[level] = { ...g };
     // Level karakter = level TERTINGGI di semua level JLPT/JFT (dulu hanya dokumen level aktif -> tampak "turun" saat pindah level)
     g.level_level_ini = g.level_karakter || 1;
     g.level_karakter = Math.max(g.level_karakter || 1, lvMax || 1);
     _lvSet(g.level_karakter);
+    _terapkanAntreanXP(level, g);   // XP yang belum terkirim ikut ditampilkan
     return g;
-  } catch (e) { console.warn("getGami failed:", e.message); return { xp:0, koin:_koinFallback(0), streak:0, level_karakter:Math.max(1, _lvGet()) }; }
+  } catch (e) { console.warn("getGami failed:", e.message); return { xp:0, koin:_koinFallback(0) + _koinAntrean(), streak:0, level_karakter:Math.max(1, _lvGet()) }; }
 }
 // Level akun: cache 6 jam di perangkat; baca dokumen level lain hanya bila cache kedaluwarsa (hemat kuota Firestore).
 const _lvKey = () => "shirose-lvakun-" + (currentUser?.uid || "x");
@@ -787,7 +982,7 @@ function _lvGet() { try { return (JSON.parse(localStorage.getItem(_lvKey()) || "
 function _lvSet(v) { try { const o = JSON.parse(localStorage.getItem(_lvKey()) || "{}"); localStorage.setItem(_lvKey(), JSON.stringify({ v: Math.max(v || 0, o.v || 0), t: o.t || 0 })); } catch (e) {} }
 async function _levelAkun(aktif) {
   let o = {}; try { o = JSON.parse(localStorage.getItem(_lvKey()) || "{}"); } catch (e) {}
-  if (o.t && Date.now() - o.t < 6 * 3600e3) return o.v || 0;
+  if (o.t && Date.now() - o.t < 24 * 3600e3) return o.v || 0;
   const uid = currentUser.uid, lvls = WALLET_LVLS.filter(l => l !== aktif);
   const snaps = await Promise.all(lvls.map(l => getDoc(doc(db, "siswa", uid, "gami", l)).catch(() => null)));
   let mx = 0; snaps.forEach(sn => { if (sn && sn.exists()) mx = Math.max(mx, sn.data().level_karakter || 1); });
@@ -795,42 +990,171 @@ async function _levelAkun(aktif) {
   try { localStorage.setItem(_lvKey(), JSON.stringify({ v: mx, t: Date.now() })); } catch (e) {}
   return mx;
 }
+/* XP & koin TIDAK langsung ditulis ke Firestore. Masuk antrean, tampilan dihitung di perangkat,
+ * lalu dikirim sekali oleh simpanSekarang() (akhir kuis/sesi, keluar aplikasi, atau sebelum belanja). */
 export async function tambahXP(level, dXP, dKoin = 0) {
   if (!currentUser) return;
   try {
-    const ref = doc(db, "siswa", currentUser.uid, "gami", level);
-    const snap = await getDoc(ref);
-    const cur = snap.exists() ? snap.data() : { xp:0, koin:0, streak:0, level_karakter:1 };
-    cur.xp = (cur.xp || 0) + dXP;
-    cur.level_karakter = Math.floor(Math.sqrt(cur.xp / 50)) + 1;
-    const today = new Date().toISOString().slice(0,10);
-    if (cur.lastDate !== today) {
-      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
-      cur.streak = cur.lastDate === yesterday ? (cur.streak || 0) + 1 : 1;
-      cur.lastDate = today;
-    }
-    let saldo = null;
-    if (dKoin) { try { saldo = await tambahKoin(dKoin, "hadiah belajar"); } catch (e) {} }
-    if (dKoin && saldo === null) cur.koin = (cur.koin || 0) + dKoin;   // fallback lama
-    await setDoc(ref, cur, { merge: true });
-    _lbPush(level, cur.xp, cur.level_karakter);
-    if (saldo !== null) cur.koin = saldo; else { const k = await getWalletKoin(); cur.koin = k !== null ? k : _koinFallback(cur.koin); }
-    cur.level_level_ini = cur.level_karakter; cur.level_karakter = Math.max(cur.level_karakter, _lvGet()); _lvSet(cur.level_karakter);
+    const q = _q(); const g = q.gami[level] || (q.gami[level] = { xp: 0 });
+    g.xp = (Number(g.xp) || 0) + (Number(dXP) || 0);
+    q.koin = (Number(q.koin) || 0) + (Number(dKoin) || 0); _qSet(q);
+    _jadwalSimpan();
+    if (!_gamiServer[level]) await getGami(level);   // sekali per level per sesi
+    const base = _gamiServer[level] || { xp:0, koin:_koinFallback(0), streak:0, level_karakter:1 };
+    const cur = { ...base, koin: _koinFallback(base.koin) + _koinAntrean() };
+    _terapkanAntreanXP(level, cur);
+    if (!cur.level_level_ini) { cur.level_level_ini = cur.level_karakter || 1; cur.level_karakter = Math.max(cur.level_karakter || 1, _lvGet()); }
     return cur;
   } catch (e) { console.warn("tambahXP failed:", e.message); return null; }
 }
+function _hitungStreak(cur) {
+  const today = new Date().toISOString().slice(0,10);
+  if (cur.lastDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    cur.streak = cur.lastDate === yesterday ? (cur.streak || 0) + 1 : 1;
+    cur.lastDate = today;
+  }
+}
+/* Tambahkan XP antrean ke objek gami (untuk tampilan). */
+function _terapkanAntreanXP(level, cur) {
+  const px = Number((_qGet().gami || {})[level]?.xp) || 0;
+  if (!px) return cur;
+  cur.xp = (cur.xp || 0) + px;
+  cur.level_karakter = Math.floor(Math.sqrt(cur.xp / 50)) + 1;
+  _hitungStreak(cur);
+  cur.level_level_ini = cur.level_karakter; cur.level_karakter = Math.max(cur.level_karakter, _lvGet()); _lvSet(cur.level_karakter);
+  return cur;
+}
+
+/* ========== ANTREAN SIMPAN (hemat kuota Firestore) ==========
+ * Dulu: tiap jawaban benar / kartu hafalan langsung menulis XP, koin, log koin, leaderboard,
+ * misi harian, aktivitas & SRS (±3-4 tulis per klik). Sekarang semuanya dikumpulkan di perangkat
+ * (memori + localStorage) dan dikirim SEKALI lewat simpanSekarang():
+ *   - saat kuis / sesi / ujian selesai (dipanggil dari halaman),
+ *   - saat siswa keluar / pindah aplikasi / menutup tab (tab tersembunyi),
+ *   - cadangan tiap 10 menit bila masih ada antrean, dan sebelum belanja koin / klaim misi / logout.
+ * Antrean ada di localStorage → kalau tab mati mendadak, sisanya dikirim saat aplikasi dibuka lagi. */
+const _gamiServer = {};   // level -> data gami terakhir dari server (tanpa antrean)
+/* Cache di perangkat (6 jam) untuk data yang praktis hanya diubah perangkat ini sendiri. */
+const LOKAL_TTL = 6 * 3600e3;
+function _lcGet(k, ttl = LOKAL_TTL) { try { const c = JSON.parse(localStorage.getItem(k) || "null"); return c && (!ttl || Date.now() - c.t < ttl) ? c.d : null; } catch (e) { return null; } }
+function _lcSet(k, d) { try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d })); } catch (e) {} }
+const _gamiKey = (lv) => `shirose-gami:${currentUser?.uid || "x"}:${lv}`;
+const _misiKey = (tgl) => `shirose-misi:${currentUser?.uid || "x"}:${tgl}`;
+const _actKey = (ym) => `shirose-act:${currentUser?.uid || "x"}:${ym}`;
+function _baseSegar() { try { const v = JSON.parse(localStorage.getItem("shirose-walletbase:" + (currentUser && currentUser.uid)) || "null"); return !!(v && typeof v.koin === "number" && Date.now() - (v.t || 0) < LOKAL_TTL); } catch (e) { return false; } }
+const _qKey = () => "shirose-antrean:" + (currentUser?.uid || "x");
+function _qGet() { try { return JSON.parse(localStorage.getItem(_qKey()) || "null") || {}; } catch (e) { return {}; } }
+function _qSet(q) { try { localStorage.setItem(_qKey(), JSON.stringify(q)); } catch (e) {} }
+function _q() { const q = _qGet(); q.gami = q.gami || {}; q.act = q.act || {}; q.misi = q.misi || {}; return q; }
+function _koinAntrean() { return Number(_qGet().koin) || 0; }
+let _simpanT = 0;
+function _jadwalSimpan() { if (!_simpanT) _simpanT = setTimeout(() => { _simpanT = 0; simpanSekarang(); }, 10 * 60e3); }
+let _rantai = Promise.resolve();
+export function simpanSekarang() {
+  clearTimeout(_simpanT); _simpanT = 0;
+  _rantai = _rantai.then(_kirimAntrean).catch(e => console.warn("simpan antrean gagal:", e && e.message));
+  return _rantai;
+}
+async function _kirimAntrean() {
+  if (!currentUser) return;
+  const uid = currentUser.uid, awal = _q();
+  // 1) Koin: satu transaksi dompet untuk semua hadiah yang terkumpul
+  if (awal.koin) {
+    const d = Number(awal.koin) || 0; { const q = _q(); q.koin = (Number(q.koin) || 0) - d; _qSet(q); }
+    let k = null; try { k = await tambahKoin(d, "hadiah belajar"); } catch (e) {}
+    if (k === null && !/permission|denied|insufficient/i.test(_walletErr)) { const q = _q(); q.koin = (Number(q.koin) || 0) + d; _qSet(q); }
+    else if (k === null) console.warn("koin ditolak server (batas harian):", d);
+  }
+  // 2) XP per level: 1 baca + 1 tulis per level (bukan per jawaban)
+  const lbXp = {}; let lbLv = 1;
+  for (const [lv, p] of Object.entries(awal.gami)) {
+    const px = Number(p && p.xp) || 0; if (!px) continue;
+    const ref = doc(db, "siswa", uid, "gami", lv);
+    let cur = _lcGet(_gamiKey(lv));   // data server terakhir yang diketahui → tanpa baca
+    if (!cur) { const snap = await getDoc(ref); cur = snap.exists() ? snap.data() : { xp:0, koin:0, streak:0, level_karakter:1 }; }
+    cur = { ...cur, xp: (cur.xp || 0) + px };
+    cur.level_karakter = Math.floor(Math.sqrt(cur.xp / 50)) + 1;
+    _hitungStreak(cur);
+    try { await setDoc(ref, { xp: increment(px), level_karakter: cur.level_karakter, streak: cur.streak, lastDate: cur.lastDate, harian: { [_hk()]: increment(px) } }, { merge: true }); }
+    catch (e) {
+      if (!_ditolak(e)) throw e;
+      console.warn("XP ditolak server (batas harian):", lv, px);
+      { const q = _q(); delete q.gami[lv]; _qSet(q); }
+      try { localStorage.removeItem(_gamiKey(lv)); } catch (e2) {}
+      continue;
+    }
+    _lcSet(_gamiKey(lv), cur);
+    { const q = _q(); const g = q.gami[lv]; if (g) { g.xp = (Number(g.xp) || 0) - px; if (g.xp <= 0) delete q.gami[lv]; } _qSet(q); }
+    if (_gamiServer[lv]) Object.assign(_gamiServer[lv], { xp: cur.xp, streak: cur.streak, lastDate: cur.lastDate, level_level_ini: cur.level_karakter });
+    lbXp[lv] = cur.xp; lbLv = Math.max(lbLv, cur.level_karakter);
+  }
+  // 3) Catatan aktivitas: increment (tulis saja, tanpa baca)
+  //    Satu dokumen per BULAN (activity/m-YYYYMM) → kalender sebulan = 1 baca.
+  for (const [ymd, m] of Object.entries(awal.act)) {
+    const hari = {}; let ada = false;
+    for (const [t, n] of Object.entries(m || {})) if (n) { hari[t] = increment(n); ada = true; }
+    if (ada) {
+      await setDoc(doc(db, "siswa", uid, "activity", "m-" + ymd.slice(0, 6)), { hari: { [ymd]: hari }, lastTs: serverTimestamp() }, { merge: true });
+      const c = _lcGet(_actKey(ymd.slice(0, 6)), 0);
+      if (c) { const r = c[ymd] = { kanji:0, kosakata:0, latihan:0, ujian:0, sesi:0, ...(c[ymd] || {}) }; for (const [t, n] of Object.entries(m || {})) r[t] = (Number(r[t]) || 0) + (Number(n) || 0); _lcSet(_actKey(ymd.slice(0, 6)), c); }
+    }
+    { const q = _q(); const a = q.act[ymd] || {}; for (const [t, n] of Object.entries(m || {})) { a[t] = (Number(a[t]) || 0) - n; if (a[t] <= 0) delete a[t]; } if (Object.keys(a).length) q.act[ymd] = a; else delete q.act[ymd]; _qSet(q); }
+  }
+  // 4) Misi harian: 1 baca + 1 tulis per hari
+  for (const [tgl, m] of Object.entries(awal.misi)) {
+    const ref = doc(db, "siswa", uid, "misi_harian", tgl);
+    let data = _lcGet(_misiKey(tgl));
+    if (!data) { const snap = await getDoc(ref); data = snap.exists() ? snap.data() : null; }
+    if (data) {
+      let ubah = false;
+      for (const [id, n] of Object.entries(m || {})) {
+        const x = (data.misi || []).find(z => z.id === id);
+        if (x && !(data.claimed || []).includes(id)) { x.progres = Math.min((x.progres || 0) + n, x.target); ubah = true; }
+      }
+      if (ubah) { await setDoc(ref, data); _lcSet(_misiKey(tgl), data); }
+    }
+    { const q = _q(); const a = q.misi[tgl] || {}; for (const [id, n] of Object.entries(m || {})) { a[id] = (Number(a[id]) || 0) - n; if (a[id] <= 0) delete a[id]; } if (Object.keys(a).length) q.misi[tgl] = a; else delete q.misi[tgl]; _qSet(q); }
+  }
+  // 5) SRS yang belum terkirim (termasuk sisa sesi lalu di localStorage)
+  try { const pre = `shirose-srs-pend:${uid}:`; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(pre)) { const lv = k.slice(pre.length); if (!_srsPend[lv]) _srsPend[lv] = { n: 1, kartu: null }; } } } catch (e) {}
+  for (const lv of Object.keys(_srsPend)) await _srsTulis(lv);
+  // 6) Leaderboard: maksimal sekali sehari
+  if (Object.keys(lbXp).length) await _lbPush(lbXp, lbLv);
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => simpanSekarang());
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") simpanSekarang(); });
+}
 
 /* ========== SRS (hafalan) ========== */
-export async function saveSRS(level, kartu) {
+/* Progres hafalan dikirim tiap 100 kartu (atau saat simpanSekarang), bukan tiap kartu.
+ * Salinan terbaru disimpan di localStorage supaya tidak hilang kalau tab tertutup. */
+const _srsPend = {};   // level -> { n: jumlah perubahan belum terkirim, kartu }
+const _srsLsKey = (lv) => `shirose-srs-pend:${currentUser?.uid || "x"}:${lv}`;
+export async function saveSRS(level, kartu, { segera = false } = {}) {
   if (!currentUser) return;
+  const p = _srsPend[level] || (_srsPend[level] = { n: 0, kartu: null });
+  p.kartu = kartu; p.n++;
+  try { localStorage.setItem(_srsLsKey(level), JSON.stringify(kartu)); } catch (e) {}
+  _jadwalSimpan();
+  if (segera || p.n >= 100) await _srsTulis(level);
+}
+async function _srsTulis(level) {
+  const p = _srsPend[level]; if (!p || !p.n || !currentUser) return;
+  let kartu = p.kartu;
+  if (!kartu) { try { kartu = JSON.parse(localStorage.getItem(_srsLsKey(level)) || "null"); } catch (e) {} }
+  if (!kartu) { delete _srsPend[level]; return; }
+  const n = p.n; p.n = 0;
   try {
-    await setDoc(doc(db, "siswa", currentUser.uid, "srs", level), {
-      kartu, updated: serverTimestamp()
-    }, { merge: true });
-  } catch (e) { console.warn("saveSRS failed:", e.message); }
+    await setDoc(doc(db, "siswa", currentUser.uid, "srs", level), { kartu, updated: serverTimestamp() }, { merge: true });
+    if (!p.n) { try { localStorage.removeItem(_srsLsKey(level)); } catch (e) {} }
+  } catch (e) { p.n += n; console.warn("saveSRS failed:", e.message); }
 }
 export async function loadSRS(level) {
   if (!currentUser) return {};
+  if (_srsPend[level] && _srsPend[level].kartu) return _srsPend[level].kartu;   // perubahan terbaru belum terkirim
+  try { const lokal = JSON.parse(localStorage.getItem(_srsLsKey(level)) || "null"); if (lokal) { _srsPend[level] = { n: 1, kartu: lokal }; return lokal; } } catch (e) {}
   try {
     const snap = await getDoc(doc(db, "siswa", currentUser.uid, "srs", level));
     return snap.exists() ? (snap.data().kartu || {}) : {};
@@ -857,12 +1181,14 @@ export async function simpanHasilJLPT(hasil) {
 }
 export async function listHasilJLPT(limitN = 100) {
   if (!currentUser) return [];
+  try { return await _hasilSaya("jlpt_hasil", limitN); } catch (e) { console.warn("cache hasil:", e.message); }
   const q = query(collection(db, "siswa", currentUser.uid, "jlpt_hasil"), orderBy("tgl", "desc"), limit(limitN));
   const snap = await getDocs(q);
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
 }
 export async function listHasilJLPTOf(uid, limitN = 100) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
+  if (_guruLihatOrangLain(uid)) return _hasilGuru(uid, "jlpt_hasil", limitN);
   const q = query(collection(db, "siswa", uid, "jlpt_hasil"), orderBy("tgl", "desc"), limit(limitN));
   const snap = await getDocs(q);
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -878,6 +1204,8 @@ export async function simpanHasilJft(rec) {
 }
 export async function listHasilJftOf(uid, limitN = 300) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
+  if (_guruLihatOrangLain(uid)) return _hasilGuru(uid, "jft_hasil", limitN);
+  if (uid === currentUser?.uid) { try { return await _hasilSaya("jft_hasil", limitN); } catch (e) {} }
   const q = query(collection(db, "siswa", uid, "jft_hasil"), orderBy("tgl", "desc"), limit(limitN));
   const snap = await getDocs(q);
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -976,11 +1304,13 @@ export async function simpanHasilMensetsu(hasil) {
 }
 export async function listHasilMensetsu(limitN = 50) {
   if (!currentUser) return [];
+  try { return await _hasilSaya("mensetsu_hasil", limitN); } catch (e) { console.warn("cache hasil:", e.message); }
   const q = query(collection(db, "siswa", currentUser.uid, "mensetsu_hasil"), orderBy("tgl", "desc"), limit(limitN));
   return (await getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() }));
 }
 export async function listHasilMensetsuOf(uid, limitN = 100) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
+  if (_guruLihatOrangLain(uid)) return _hasilGuru(uid, "mensetsu_hasil", limitN);
   const q = query(collection(db, "siswa", uid, "mensetsu_hasil"), orderBy("tgl", "desc"), limit(limitN));
   return (await getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() }));
 }
@@ -991,6 +1321,7 @@ export async function hapusHasilMensetsu(id) {
 export async function hapusSemuaHasilMensetsu() {
   if (!currentUser) throw new Error("Belum login");
   const docs = (await getDocs(collection(db, "siswa", currentUser.uid, "mensetsu_hasil"))).docs;
+  _kvHapusAwalan(`hasil:mensetsu_hasil:${currentUser.uid}`);
   for (let i = 0; i < docs.length; i += 400) {
     const b = writeBatch(db); docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit();
   }
@@ -1031,26 +1362,37 @@ export async function recordActivity(type, count = 1){
   if (!currentUser) return;
   const allowed = new Set(["kanji","kosakata","latihan","ujian","sesi"]);
   if (!allowed.has(type)) return;
-  try {
-    const ymd = _ymdLocal();
-    const ref = doc(db, "siswa", currentUser.uid, "activity", ymd);
-    const snap = await getDoc(ref);
-    const prev = snap.exists() ? snap.data() : { kanji:0, kosakata:0, latihan:0, ujian:0, sesi:0 };
-    const next = { ...prev, [type]: (prev[type]||0) + count, lastTs: serverTimestamp() };
-    await setDoc(ref, next, { merge: true });
-  } catch (e) { console.warn("recordActivity failed:", e.message); }
+  // Masuk antrean; dikirim sekali (increment, tanpa baca) oleh simpanSekarang().
+  const ymd = _ymdLocal(), q = _q(), a = q.act[ymd] || (q.act[ymd] = {});
+  a[type] = (Number(a[type]) || 0) + (Number(count) || 1); _qSet(q); _jadwalSimpan();
 }
 export async function listActivity(ym /* YYYYMM */){
   if (!currentUser) return {};
   try {
-    // Hanya baca dokumen bulan yang diminta (id = YYYYMMDD), bukan seluruh riwayat.
-    const col = collection(db, "siswa", currentUser.uid, "activity");
-    const q = query(col, where(documentId(), ">=", ym), where(documentId(), "<", ym + "\uf8ff"));
-    const snap = await getDocs(q);
-    const result = {};
-    snap.forEach(d => {
-      if (d.id.startsWith(ym)) result[d.id] = d.data();
-    });
+    // Bulan lalu: cache permanen. Bulan ini: cache 24 jam (+ diperbarui tiap simpan). Server: 1 dokumen per bulan.
+    const bulanIni = _ymdLocal().slice(0, 6);
+    let result = _lcGet(_actKey(ym), ym < bulanIni ? 0 : 24 * 3600e3);
+    if (!result) {
+      const mref = doc(db, "siswa", currentUser.uid, "activity", "m-" + ym);
+      const ms = await getDoc(mref);
+      const md = ms.exists() ? ms.data() : null;
+      result = {};
+      if (!md || !md.lengkap) {
+        // Sekali per bulan: gabungkan dokumen harian lama ke dokumen bulanan.
+        const col = collection(db, "siswa", currentUser.uid, "activity");
+        const snap = await getDocs(query(col, where(documentId(), ">=", ym), where(documentId(), "<", ym + "\uf8ff")));
+        snap.forEach(d => { if (/^\d{8}$/.test(d.id) && d.id.startsWith(ym)) { const { lastTs, ...x } = d.data(); result[d.id] = x; } });
+      }
+      for (const [ymd, x] of Object.entries((md && md.hari) || {})) { const r = result[ymd] = { ...(result[ymd] || {}) }; for (const [t, n] of Object.entries(x || {})) r[t] = (Number(r[t]) || 0) + (Number(n) || 0); }
+      if (!md || !md.lengkap) { try { await setDoc(mref, { hari: result, lengkap: true, lastTs: serverTimestamp() }); } catch (e) {} }
+      _lcSet(_actKey(ym), result);
+    }
+    result = JSON.parse(JSON.stringify(result));
+    // Aktivitas yang masih di antrean ikut ditampilkan
+    for (const [ymd, m] of Object.entries(_q().act)) if (ymd.startsWith(ym)) {
+      const r = result[ymd] = { kanji:0, kosakata:0, latihan:0, ujian:0, sesi:0, ...(result[ymd] || {}) };
+      for (const [t, n] of Object.entries(m || {})) r[t] = (Number(r[t]) || 0) + (Number(n) || 0);
+    }
     return result;
   } catch (e) { console.warn("listActivity failed:", e.message); return {}; }
 }
@@ -1058,14 +1400,26 @@ export async function listActivity(ym /* YYYYMM */){
 /* ========== KOMENTAR (public per-item discussion) ========== */
 // Composite key per detail page (kanji/kosakata/bunpou + level + number).
 function _cmtKey(tipe, lvl, no){ return `${tipe}_${lvl}_${no}`; }
+const _cmtCache = new Map();   // key -> {t, list}  (cache 1 jam per halaman)
 export async function listKomentar(tipe, lvl, no) {
   try {
     const key = _cmtKey(tipe, lvl, no);
+    const lk = "shirose-cmt:" + key;
+    let c = _cmtCache.get(key); if (!c) { try { c = JSON.parse(localStorage.getItem(lk) || "null"); } catch (e) {} }
+    if (c && Date.now() - c.t < 3600e3) return c.list.map(x => _tsFix({ ...x }));
+    const list = await _listKomentarServer(key);
+    const ent = { t: Date.now(), list }; _cmtCache.set(key, ent); try { localStorage.setItem(lk, JSON.stringify(ent)); } catch (e) {}
+    return list;
+  } catch (e) { console.warn("listKomentar failed:", e.message); return []; }
+}
+function _cmtBuang(key) { _cmtCache.delete(key); try { localStorage.removeItem("shirose-cmt:" + key); } catch (e) {} }
+async function _listKomentarServer(key) {
+  try {
     const col = collection(db, "komentar", key, "items");
     const q = query(col, orderBy("created", "desc"), limit(50));
     const snap = await getDocs(q);
     return snap.docs.map(d => { const x = d.data(); return { id: d.id, ...x, nama: _cleanNama(x.nama) }; });
-  } catch (e) { console.warn("listKomentar failed:", e.message); return []; }
+  } catch (e) { throw e; }
 }
 export async function tambahKomentar(tipe, lvl, no, text) {
   if (!currentUser) throw new Error("Harus login dulu");
@@ -1075,6 +1429,7 @@ export async function tambahKomentar(tipe, lvl, no, text) {
   const nama = publicNama(currentUser, currentSiswaDoc);
   const kelas = currentSiswaDoc?.kelas || "";
   const col = collection(db, "komentar", key, "items");
+  _cmtBuang(key);
   return await addDoc(col, {
     uid: currentUser.uid, nama, kelas, text: clean,
     jlpt: lvl, tipe, no, created: serverTimestamp(),
@@ -1086,6 +1441,7 @@ export async function hapusKomentar(tipe, lvl, no, id, ownerUid) {
     throw new Error("Bukan komentarmu");
   }
   const key = _cmtKey(tipe, lvl, no);
+  _cmtBuang(key);
   await deleteDoc(doc(db, "komentar", key, "items", id));
 }
 
@@ -1159,11 +1515,25 @@ export async function listRangkuman(bidang) {
   const merged = new Map();
   Object.entries(local).forEach(([id, v]) => merged.set(id, { id, ...v }));
 
-  // Try to overlay Firestore entries (more authoritative if available)
+  // Sinkron server hemat kuota: ambil yang BERUBAH saja maks. sekali sehari (biasanya 1 baca),
+  // ambil semua seminggu sekali (supaya kata yang dihapus di HP lain ikut hilang).
+  // Perangkat ini menyimpan salinan lengkap di localStorage.
+  const sk = "shirose-rang-sync:" + uid; let sy = {}; try { sy = JSON.parse(localStorage.getItem(sk) || "{}"); } catch (e) {}
+  const penuh = !sy.full || Date.now() - sy.full > 7 * 86400e3;
+  if (!penuh && sy.cek && Date.now() - sy.cek < 86400e3) {
+    let out = Array.from(merged.values()).map(v => ({ ...v, bidang: bidangRangkuman(v) }));
+    if (bidang) out = out.filter(v => v.bidang === bidang);
+    return out.sort((a,b) => (b.updatedMs||0) - (a.updatedMs||0));
+  }
   try {
     const col = collection(db, "siswa", uid, "rangkuman");
-    const snap = await getDocs(col);
-    snap.docs.forEach(d => merged.set(d.id, { id: d.id, ...d.data() }));
+    const snap = await getDocs(penuh ? col : query(col, where("updated", ">", Timestamp.fromMillis(sy.max || 0))));
+    if (penuh) { for (const [id, v] of [...merged]) if (!v._local) merged.delete(id); }
+    let max = sy.max || 0;
+    snap.docs.forEach(d => { const x = d.data(); const { updated, ...rest } = x; const ms = _msTs(updated); if (ms > max) max = ms; merged.set(d.id, { id: d.id, ...rest, updatedMs: rest.updatedMs || ms }); });
+    for (const [id, v] of merged) { const { id: _i, ...rest } = v; local[id] = rest; }
+    for (const id of Object.keys(local)) if (!merged.has(id)) delete local[id];
+    try { localStorage.setItem(sk, JSON.stringify({ cek: Date.now(), full: penuh ? Date.now() : sy.full, max })); } catch (e) {}
 
     // Opportunistic re-upload: if any local entry is marked _local,
     // retry its upload now that Firestore seems reachable.
@@ -1250,6 +1620,7 @@ export function detectNewMastery(card) {
 }
 export async function listNilai(limitN = 50) {
   if (!currentUser) return [];
+  try { return await _hasilSaya("nilai", limitN); } catch (e) { console.warn("cache hasil:", e.message); }
   const q = query(collection(db, "siswa", currentUser.uid, "nilai"),
                   orderBy("tgl","desc"), limit(limitN));
   const snap = await getDocs(q);
@@ -1257,35 +1628,78 @@ export async function listNilai(limitN = 50) {
 }
 
 /* ========== KATEGORI UJIAN (guru CRUD) ========== */
+/* Daftar kategori ujian: siswa membaca SATU dokumen kategori_index/all (cache 6 jam di perangkat).
+ * Guru tetap membaca koleksi asli, dan setiap guru mengubah kategori/soal → indeks & paket soal dibangun ulang. */
+const KAT_TTL = 6 * 3600e3;
+let _katMem = null;
+async function _kategoriIndex() {
+  if (_katMem && Date.now() - _katMem.t < KAT_TTL) return _katMem.items;
+  const key = "shirose-katidx:" + (currentUser?.uid || "x");
+  try { const c = JSON.parse(localStorage.getItem(key) || "null"); if (c && Date.now() - c.t < KAT_TTL) { _katMem = c; return c.items; } } catch (e) {}
+  const snap = await getDoc(doc(db, "kategori_index", "all"));
+  if (!snap.exists()) return null;
+  const items = snap.data().items || [];
+  _katMem = { t: Date.now(), items };
+  try { localStorage.setItem(key, JSON.stringify(_katMem)); } catch (e) {}
+  return items;
+}
+async function _kategoriKoleksi() { const snap = await getDocs(collection(db, "kategori_ujian")); return snap.docs.map(d => ({ id:d.id, ...d.data() })); }
 export async function listKategori(level = null) {
-  const col = collection(db, "kategori_ujian");
-  const snap = await getDocs(col);
-  let arr = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  let arr = null;
+  if (!userIsGuru()) { try { arr = await _kategoriIndex(); } catch (e) { console.warn("kategori_index:", e.message); } }
+  if (!arr) arr = await _kategoriKoleksi();
+  arr = arr.map(k => _tsFix({ ...k }));
   if (level) arr = arr.filter(k => k.level === level);
   return arr;
+}
+/** Guru: bangun ulang indeks kategori (1 dokumen) — dipanggil otomatis setelah kategori/soal berubah. */
+export async function bangunKategoriIndex() {
+  if (!userIsGuru()) return;
+  const items = await _kategoriKoleksi();
+  const paket = {};
+  await Promise.all(items.map(async k => { try { const p = await getDoc(doc(db, "soal_paket", k.id)); if (p.exists()) paket[k.id] = Number(p.data().v) || 0; } catch (e) {} }));
+  await setDoc(doc(db, "kategori_index", "all"), { items: items.map(k => ({ ...k, paketV: paket[k.id] || 0 })), upd: serverTimestamp() });
+}
+/** Guru: gabungkan semua soal satu kategori jadi SATU dokumen soal_paket/{id} (siswa cukup 1 baca). */
+export async function bangunPaketSoal(kategoriId, { indeks = true } = {}) {
+  if (!userIsGuru()) return;
+  const snap = await getDocs(collection(db, "soal", kategoriId, "items"));
+  const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const v = Date.now(), data = { items, v, upd: serverTimestamp() };
+  if (JSON.stringify(data).length > 900000) { console.warn("[hemat] soal kategori", kategoriId, "terlalu besar untuk 1 dokumen; siswa pakai cara lama"); try { await deleteDoc(doc(db, "soal_paket", kategoriId)); } catch (e) {} }
+  else await setDoc(doc(db, "soal_paket", kategoriId), data);
+  if (indeks) await bangunKategoriIndex();
 }
 export async function simpanKategori(data, id = null) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   const col = collection(db, "kategori_ujian");
   if (id) {
     await setDoc(doc(col, id), { ...data, updated: serverTimestamp() }, { merge: true });
+    bangunKategoriIndex().catch(e => console.warn("indeks kategori:", e.message));
     return id;
   } else {
     const ref = await addDoc(col, { ...data, created: serverTimestamp() });
+    bangunKategoriIndex().catch(e => console.warn("indeks kategori:", e.message));
     return ref.id;
   }
 }
 export async function hapusKategori(id) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   await deleteDoc(doc(db, "kategori_ujian", id));
+  try { await deleteDoc(doc(db, "soal_paket", id)); } catch (e) {}
+  bangunKategoriIndex().catch(e => console.warn("indeks kategori:", e.message));
 }
 
 /* ========== KELAS KATA KOSAKATA (override guru) ==========
    kosakata_pos/{lvl} = { map: { "<kata>": ["KK"|"KB"|"KSい"|"KSな", ...] | ["-"] } }
    Data JSON asli tidak diubah; override dipasang di memori saat Materi/Hafalan dimuat. */
 export async function getPosOverride(lvl) {
+  const k = "shirose-kpos:" + lvl;
+  if (!userIsGuru()) { const c = _lcGet(k); if (c) return c; }
   const snap = await getDoc(doc(db, "kosakata_pos", lvl));
-  return snap.exists() ? (snap.data().map || {}) : {};
+  const m = snap.exists() ? (snap.data().map || {}) : {};
+  _lcSet(k, m);
+  return m;
 }
 export async function setPosOverride(lvl, kata, tags) {
   if (!userIsGuru()) throw new Error("Hanya guru");
@@ -1300,10 +1714,20 @@ export async function resetPosOverride(lvl, kata) {
 // Urutan soal harus dipertahankan sesuai input Excel — Firestore tidak
 // menjamin urutan dari getDocs, jadi kita simpan field `urutan` di tiap
 // soal dan sort di client.
+async function _soalPaket(kategoriId) {
+  // Versi paket dari indeks kategori → cache soal di perangkat dipakai selama versinya sama.
+  const idx = await _kategoriIndex(); if (!idx) return null;
+  const k = idx.find(x => x.id === kategoriId); if (!k || !k.paketV) return null;
+  const key = `soal:${currentUser?.uid || "x"}:${kategoriId}`, c = await _kvGet(key);
+  if (c && c.v === k.paketV) return c.items;
+  const p = await getDoc(doc(db, "soal_paket", kategoriId)); if (!p.exists()) return null;
+  const d = p.data(); await _kvSet(key, { v: d.v, items: d.items || [] });
+  return d.items || [];
+}
 export async function listSoal(kategoriId) {
-  const col = collection(db, "soal", kategoriId, "items");
-  const snap = await getDocs(col);
-  const arr = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  let arr = null;
+  if (!userIsGuru()) { try { arr = await _soalPaket(kategoriId); if (arr) arr = arr.map(x => _tsFix({ ...x })); } catch (e) { console.warn("soal_paket:", e.message); } }
+  if (!arr) { const snap = await getDocs(collection(db, "soal", kategoriId, "items")); arr = snap.docs.map(d => ({ id:d.id, ...d.data() })); }
   arr.sort((a, b) => {
     const au = typeof a.urutan === "number" ? a.urutan : Infinity;
     const bu = typeof b.urutan === "number" ? b.urutan : Infinity;
@@ -1349,15 +1773,21 @@ export async function tambahSoalBatch(kategoriId, soalArr) {
     await b.commit();
     total += batch.length;
   }
+  _paketNanti(kategoriId);
   return total;
 }
+/* Guru sering mengedit beberapa soal berturut-turut → paket dibangun ulang 5 detik setelah edit terakhir. */
+const _paketT = {};
+function _paketNanti(kategoriId) { clearTimeout(_paketT[kategoriId]); _paketT[kategoriId] = setTimeout(() => bangunPaketSoal(kategoriId).catch(e => console.warn("paket soal:", e.message)), 5000); }
 export async function hapusSoal(kategoriId, soalId) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   await deleteDoc(doc(db, "soal", kategoriId, "items", soalId));
+  _paketNanti(kategoriId);
 }
 export async function editSoal(kategoriId, soalId, data) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   await updateDoc(doc(db, "soal", kategoriId, "items", soalId), data);
+  _paketNanti(kategoriId);
 }
 
 /* ========== ITEM SHOP (seedable) ========== */
@@ -1404,8 +1834,13 @@ export async function tambahChoukaiBatch(level, soalArr) {
 export async function listSiswa() {
   if (!userIsGuru()) throw new Error("Hanya guru");
   try {
+    if (_memSiswa && _segarSiswa(_memSiswa)) return _memSiswa.items.map(x => _tsFix({ ...x }));
+    const c = await _kvGet("siswa-list");
+    if (_segarSiswa(c)) { _memSiswa = c; return c.items.map(x => _tsFix({ ...x })); }
     const snap = await getDocs(collection(db, "siswa"));
-    return snap.docs.map(d => ({ uid:d.id, ...d.data() }));
+    const items = snap.docs.map(d => ({ uid:d.id, ...d.data() }));
+    _memSiswa = { items, cek: Date.now() }; _kvSet("siswa-list", _memSiswa);
+    return items;
   } catch (e){
     // Firestore most likely rejected the collection read because the guru's
     // siswa doc still has role != "guru" (bootstrap not applied). Give a
@@ -1446,8 +1881,9 @@ export async function diagnosaRules(){
 }
 const LEVELS = ["n5","n4","n3","n2","n1"];
 function _normAkses(a){ const r = {}; LEVELS.forEach(l => r[l] = !!(a && a[l])); return r; }
-function _profilBaru(uid, email, nama, kelas, aksesLevel, role){
+function _profilBaru(uid, email, nama, kelas, aksesLevel, role, extra){
   return {
+    ...(extra || {}),
     nama: (nama || "").trim() || email.split("@")[0],
     email, isTamu: false, kelas: kelas || "",
     ...(isDemoKelas(kelas) ? { demoSejak: Date.now() } : {}),
@@ -1469,7 +1905,7 @@ function _profilBaru(uid, email, nama, kelas, aksesLevel, role){
  * sesi login guru di tab ini tidak tergantikan oleh akun yang baru dibuat.
  * role "guru" hanya boleh dibuat oleh admin/moderator.
  */
-export async function buatAkunSiswa({ email, password, nama, kelas, aksesLevel, role = "student" }) {
+export async function buatAkunSiswa({ email, password, nama, kelas, aksesLevel, role = "student", member = "" }) {
   if (!userIsGuru()) throw new Error("Hanya guru/moderator");
   if (role !== "student" && !userIsAdmin()) throw new Error("Hanya moderator yang bisa membuat akun guru");
   if (!["student","guru"].includes(role)) throw new Error("Role tidak valid");
@@ -1484,7 +1920,8 @@ export async function buatAkunSiswa({ email, password, nama, kelas, aksesLevel, 
     const cred = await createUserWithEmailAndPassword(secAuth, email, password);
     const uid = cred.user.uid;
     try {
-      await setDoc(doc(db, "siswa", uid), _profilBaru(uid, email, nama, kelas, aksesLevel, role));
+      const mx = (role === "student" && member) ? _memberFields(member) : null;
+      await setDoc(doc(db, "siswa", uid), _profilBaru(uid, email, nama, (mx && !String(kelas || "").trim()) ? kelasMembership() : kelas, aksesLevel, role, mx || undefined));
     } catch (e) {
       // Rollback supaya tidak ada akun Auth yatim tanpa profil.
       try { await cred.user.delete(); } catch(_){}
@@ -1539,6 +1976,124 @@ export async function hapusSiswa(uid) {
   await deleteDoc(ref);
   return n + 1;
 }
+/* ======================= MEMBERSHIP & KODE UNIK =======================
+ * siswa/{uid}: memberPaket "1" | "3" | "permanen", memberSampai (epoch ms; kosong = permanen / akun lama).
+ * Rules menolak akses data kalau memberSampai lewat (tanpa read tambahan); akun & progres tetap utuh,
+ * aktif lagi dengan kode baru atau diperpanjang guru. kode/{KODE}: dibuat guru, dipakai sekali. */
+const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+export const kelasMembership = (d) => { d = d || new Date(); return "Membership " + BULAN_ID[d.getMonth()] + " " + d.getFullYear(); };
+export const MEMBER_HARI = { "1": 30, "3": 90 };
+export const memberLabel = (p) => p === "permanen" ? "Permanen" : (p === "3" ? "3 Bulan" : "1 Bulan");
+/** Sisa waktu (ms) membership siswa; null = tidak dibatasi. */
+export const memberSisaMs = (s) => { const t = Number(s && s.memberSampai); return t > 0 ? t - Date.now() : null; };
+export const memberKadaluarsa = (s) => { const x = memberSisaMs(s); return x !== null && x <= 0; };
+function _memberFields(paket, dasar) {
+  if (paket === "permanen") return { memberPaket: "permanen" };
+  const h = MEMBER_HARI[paket]; if (!h) throw new Error("Paket membership tidak valid");
+  return { memberPaket: paket, memberSampai: Math.max(Date.now(), Number(dasar) || 0) + h * 86400000 };
+}
+const _KODE_HURUF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function _kodeBaru() { const r = crypto.getRandomValues(new Uint32Array(12)); let k = ""; r.forEach((n, i) => { k += _KODE_HURUF[n % _KODE_HURUF.length]; if (i === 3 || i === 7) k += "-"; }); return k; }
+const _normKode = (k) => String(k || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+/** Guru: buat n kode unik dengan paket & akses tertentu. akses = { aksesLevel, aksesJft, aksesSsw, aksesSswBidang }. */
+export async function buatKode({ paket, akses, jumlah = 1, catatan = "" }) {
+  if (!userIsGuru()) throw new Error("Hanya guru/moderator");
+  if (!["1", "3", "permanen"].includes(paket)) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau permanen");
+  jumlah = Math.max(1, Math.min(20, Number(jumlah) || 1));
+  const ak = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSsw: !!akses?.aksesSsw };
+  const sb = {}; Object.keys(akses?.aksesSswBidang || {}).forEach(k => { if (akses.aksesSswBidang[k]) sb[k] = true; });
+  if (Object.keys(sb).length) ak.aksesSswBidang = sb;
+  const b = writeBatch(db), out = [];
+  for (let i = 0; i < jumlah; i++) {
+    const kode = _kodeBaru();
+    b.set(doc(db, "kode", kode), { paket, ...ak, terpakai: false, catatan: String(catatan || "").slice(0, 60), dibuat: Date.now(), dibuatOleh: currentUser?.uid || null });
+    out.push(kode);
+  }
+  await b.commit();
+  return out;
+}
+/** Guru: kode yang belum dipakai (1 query, maks 60). */
+export async function daftarKodeBebas() {
+  if (!userIsGuru()) throw new Error("Hanya guru/moderator");
+  const r = await getDocs(query(collection(db, "kode"), where("terpakai", "==", false), limit(60)));
+  return r.docs.map(d => ({ kode: d.id, ...d.data() })).sort((a, b) => (b.dibuat || 0) - (a.dibuat || 0));
+}
+export async function hapusKode(kode) { if (!userIsGuru()) throw new Error("Hanya guru/moderator"); await deleteDoc(doc(db, "kode", kode)); }
+async function _bacaKode(kodeRaw) {
+  const kode = _normKode(kodeRaw);
+  if (kode.length < 8) throw new Error("Kode tidak valid. Kode didapat dari admin saat membeli membership.");
+  let sn; try { sn = await getDoc(doc(db, "kode", kode)); } catch (e) { throw new Error("Kode tidak bisa dicek. Coba lagi."); }
+  if (!sn.exists()) throw new Error("Kode tidak ditemukan. Cek lagi penulisannya.");
+  const d = sn.data(); if (d.terpakai) throw new Error("Kode ini sudah dipakai.");
+  return { kode, d };
+}
+const _aksesDariKode = (d) => ({ aksesLevel: d.aksesLevel || {}, aksesJft: !!d.aksesJft, aksesSsw: !!d.aksesSsw, ...(d.aksesSswBidang ? { aksesSswBidang: d.aksesSswBidang } : {}) });
+/** Siswa: buat akun sendiri (email + password pilihan) dengan kode unik. */
+export async function daftarDenganKode({ email, password, nama, kode: kodeRaw }) {
+  email = String(email || "").trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Email tidak valid");
+  if (!password || password.length < 6) throw new Error("Password minimal 6 karakter");
+  const nm = String(nama || "").trim().replace(/[<>"`]/g, "").slice(0, 40) || email.split("@")[0];
+  _demoCreating = true;
+  let user = null;
+  try {
+    user = (await createUserWithEmailAndPassword(auth, email, password)).user;   // login dulu supaya boleh membaca kode
+    let kd;
+    try { kd = await _bacaKode(kodeRaw); } catch (e) { try { await user.delete(); } catch (_) {} throw e; }
+    const mf = _memberFields(kd.d.paket);
+    try {
+      const b = writeBatch(db);
+      b.set(doc(db, "siswa", user.uid), {
+        ..._profilBaru(user.uid, email, nm, kelasMembership(), kd.d.aksesLevel || {}, "student", { ...mf, ..._aksesDariKode(kd.d), kodeDaftar: kd.kode }),
+        dibuatOleh: user.uid,
+      });
+      b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: user.uid, terpakaiPada: Date.now() });
+      await b.commit();
+    } catch (e) {
+      try { await user.delete(); } catch (_) {}
+      throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Pastikan kode benar dan belum dipakai; hubungi admin jika berulang.");
+    }
+  } catch (e) {
+    if (e.code === "auth/email-already-in-use") throw new Error("Email ini sudah terdaftar. Kalau membership-mu habis, pilih Masuk lalu isi kode baru untuk mengaktifkan lagi.");
+    if (e.code === "auth/weak-password") throw new Error("Password terlalu lemah (min. 6 karakter).");
+    throw e;
+  } finally { _demoCreating = false; }
+  await _prosesAuthUser(user);
+  return true;
+}
+/** Siswa lama (aktif/habis): aktifkan / perpanjang dengan kode baru; akun & progres sama. */
+export async function perpanjangDenganKode({ email, password, kode: kodeRaw }) {
+  _demoCreating = true;   // tahan onAuth supaya akun yang habis tidak langsung dikeluarkan sebelum kode diproses
+  let cred;
+  try { cred = await signInWithEmailAndPassword(auth, String(email || "").trim(), password || ""); } catch (e) { _demoCreating = false; throw e; }
+  const uid = cred.user.uid;
+  try {
+    const ps = await getDoc(doc(db, "siswa", uid)); if (!ps.exists()) throw new Error("Akun ini belum terdaftar. Hubungi admin.");
+    const prof = ps.data(); if ((prof.role || "student") !== "student") throw new Error("Hanya untuk akun siswa.");
+    const kd = await _bacaKode(kodeRaw);
+    const mf = _memberFields(kd.d.paket, prof.memberSampai);
+    const b = writeBatch(db);
+    b.update(doc(db, "siswa", uid), {
+      memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai,
+      kelas: kelasMembership(), status: "aktif", kodeTerakhir: kd.kode, ..._aksesDariKode(kd.d),
+    });
+    b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: uid, terpakaiPada: Date.now() });
+    await b.commit();
+  } catch (e) { _demoCreating = false; try { await signOut(auth); } catch (_) {} throw e; }
+  _demoCreating = false;
+  await _prosesAuthUser(cred.user);
+  return true;
+}
+/** Guru: atur / perpanjang membership siswa (progres tetap), kelas otomatis "Membership <bulan> <tahun>". */
+export async function setMembership(uid, paket) {
+  if (!userIsGuru()) throw new Error("Hanya guru/moderator");
+  const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
+  const mf = _memberFields(paket, sn.data().memberSampai);
+  const upd = { memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField() };
+  await updateDoc(ref, upd);
+  return { ...mf };
+}
+
 /** Aktifkan / nonaktifkan akun (akun nonaktif tidak bisa login & ditolak Rules). */
 export async function setStatusSiswa(uid, aktif) {
   if (!userIsGuru()) throw new Error("Hanya guru/moderator");
@@ -1585,16 +2140,19 @@ export async function assignSiswaKeKelas(uids, namaKelas) {
 }
 export async function getSiswaGami(uid) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
+  const lain = _guruLihatOrangLain(uid), key = "gami:" + uid;
+  if (lain) { const c = await _kvGet(key); if (_segar(c)) return c.data; }
   const result = {};
-  for (const lvl of ["n5","n4","n3","n2","n1"]) {
-    const s = await getDoc(doc(db, "siswa", uid, "gami", lvl));
-    result[lvl] = s.exists() ? s.data() : null;
-  }
+  const lvls = ["n5","n4","n3","n2","n1"];
+  const snaps = await Promise.all(lvls.map(l => getDoc(doc(db, "siswa", uid, "gami", l))));
+  lvls.forEach((l, i) => { result[l] = snaps[i].exists() ? snaps[i].data() : null; });
+  if (lain) _kvSet(key, { data: result, cek: Date.now() });
   return result;
 }
 // Teacher view: all exam records for a specific student (newest first).
 export async function listNilaiOf(uid, limitN = 100) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
+  if (_guruLihatOrangLain(uid)) return _hasilGuru(uid, "nilai", limitN);
   const q = query(collection(db, "siswa", uid, "nilai"), orderBy("tgl","desc"), limit(limitN));
   const snap = await getDocs(q);
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1605,6 +2163,10 @@ export async function listNilaiOf(uid, limitN = 100) {
 // halaman Sylabus siswa.
 export async function getSiswaSrsAll(uid) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
+  if (_guruLihatOrangLain(uid)) { const c = await _kvGet("srs:" + uid); if (_segar(c)) return c.data; const d = await _srsAllServer(uid); _kvSet("srs:" + uid, { data: d, cek: Date.now() }); return d; }
+  return _srsAllServer(uid);
+}
+async function _srsAllServer(uid) {
   const result = {};
   await Promise.all(["n5","n4","n3","n2","n1"].map(async lvl => {
     try {
@@ -1714,18 +2276,27 @@ export async function setAksesSswKelas(kelasId, slug, v) {
 }
 export async function saveSswRank(slug, data) {
   if (!currentUser) return;
-  const d = { uid: currentUser.uid, slug, nama: String(data.nama || "Siswa").slice(0, 60), kelas: String(data.kelas || "").slice(0, 40),
+  const d = { uid: currentUser.uid, slug, nama: _bersih(data.nama || "Siswa", 60) || "Siswa", kelas: _bersih(data.kelas, 40),
     poin: Math.max(0, Math.min(1000000, Math.round(data.poin || 0))), rinci: data.rinci || {}, upd: serverTimestamp() };
   await setDoc(doc(db, "ssw_rank", `${slug}__${currentUser.uid}`), d);
+  await _aggTulis(["ssw_rank_agg", slug], currentUser.uid, { n: d.nama, k: d.kelas, p: d.poin, r: d.rinci });
 }
-export async function loadSswRank(slug) {
+export async function loadSswRank(slug, { paksa = false } = {}) {
+  // Utama: 1 dokumen gabungan per bidang (cache 6 jam). Cadangan: baca semua baris (cara lama).
+  try {
+    const rows = await _aggBaca(["ssw_rank_agg", slug], paksa);
+    if (rows && Object.keys(rows).length) return Object.entries(rows).map(([uid, r]) => ({ uid, slug, nama: r.n || "Siswa", kelas: r.k || "", poin: Number(r.p) || 0, rinci: r.r || {} }));
+  } catch (e) { console.warn("ssw rank gabungan gagal, pakai cara lama:", e.message); }
   const snap = await getDocs(query(collection(db, "ssw_rank"), where("slug", "==", slug)));
   return snap.docs.map(x => x.data());
 }
 export async function resetSswRank(slug) {
   if (!userIsGuru()) throw new Error("Hanya guru");
-  const rows = await loadSswRank(slug);
+  const snap = await getDocs(query(collection(db, "ssw_rank"), where("slug", "==", slug)));
+  const rows = snap.docs.map(x => x.data());
   for (const r of rows) await deleteDoc(doc(db, "ssw_rank", `${slug}__${r.uid}`));
+  try { await deleteDoc(doc(db, "ssw_rank_agg", slug)); } catch (e) {}
+  try { localStorage.removeItem("shirose-agg:ssw_rank_agg/" + slug); } catch (e) {}
   return rows.length;
 }
 
@@ -1772,20 +2343,40 @@ const LVLS = ["n5","n4","n3","n2","n1"];
 let _lbMine = null;                   // cache dokumen lb milik sendiri
 export function clearLeaderboardCache(){ _lbCache.clear(); }
 
-function _lbNama(){ return _isOwnerEmail(currentUser?.email) ? BRAND_NAME : (currentSiswaDoc?.nama || "Anonim"); }
-function _lbBuild(xp, lv){
+const _bersih = (t, n) => String(t == null ? "" : t).replace(/[<>"`]/g, "").slice(0, n);
+function _lbNama(){ return _bersih(_isOwnerEmail(currentUser?.email) ? BRAND_NAME : (currentSiswaDoc?.nama || "Anonim"), 60) || "Anonim"; }
+function _lbBuild(xp0, lv){
+  const xp = {}; LVLS.forEach(l => { const v = Math.max(0, Math.round(Number(xp0 && xp0[l]) || 0)); if (v) xp[l] = v; });
   const total = LVLS.reduce((t,l) => t + (xp[l]||0), 0);
-  return { uid: currentUser.uid, nama: _lbNama(), kelas: currentSiswaDoc?.kelas || "",
+  return { uid: currentUser.uid, nama: _lbNama(), kelas: _bersih(currentSiswaDoc?.kelas, 40),
            xp, total, lv: lv || 1, upd: Date.now() };
 }
-async function _lbPush(level, xpVal, lvVal){
+/* Leaderboard diperbarui MAKSIMAL SEKALI SEHARI per siswa. XP yang masuk setelah itu
+ * disimpan di perangkat dan ikut terkirim pada pembaruan hari berikutnya. */
+const _lbHariKey = () => "shirose-lb-hari:" + (currentUser?.uid || "x");
+function _lbHariGet(){ try { return JSON.parse(localStorage.getItem(_lbHariKey()) || "{}") || {}; } catch(e){ return {}; } }
+function _lbHariSet(o){ try { localStorage.setItem(_lbHariKey(), JSON.stringify(o)); } catch(e){} }
+async function _lbPush(xpMap, lvVal){
   try {
     if (!currentUser || isDemoKelas(currentSiswaDoc?.kelas)) return;   // akun demo tidak masuk leaderboard
+    const o = _lbHariGet();
+    o.xp = { ...(o.xp || {}), ...(xpMap || {}) }; o.lv = Math.max(o.lv || 1, lvVal || 1);
+    if (o.hari === _ymdLocal()) { _lbHariSet(o); return; }   // sudah update hari ini
     if (!_lbMine){ const g = await getDoc(doc(db, "lb", currentUser.uid)); _lbMine = g.exists() ? g.data() : { xp:{}, lv:1 }; }
-    const xp = { ...(_lbMine.xp||{}), [level]: xpVal };
-    const d = _lbBuild(xp, Math.max(_lbMine.lv||1, lvVal||1));
-    await setDoc(doc(db, "lb", currentUser.uid), d);
+    const xp = { ...(_lbMine.xp||{}), ...o.xp };
+    let d = _lbBuild(xp, Math.max(_lbMine.lv||1, o.lv));
+    try { await setDoc(doc(db, "lb", currentUser.uid), d); }
+    catch (e) {
+      if (!_ditolak(e)) throw e;
+      // XP di perangkat beda dengan server → pakai XP asli dari gami/{level}
+      const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", currentUser.uid, "gami", l)).catch(() => null)));
+      const asli = {}; let lv = 1; gs.forEach((g, i) => { if (g && g.exists()) { asli[LVLS[i]] = Number(g.data().xp) || 0; lv = Math.max(lv, Number(g.data().level_karakter) || 1); } });
+      d = _lbBuild(asli, Math.min(500, lv));
+      await setDoc(doc(db, "lb", currentUser.uid), d);
+    }
+    await _aggTulis(["lb_agg", "global"], currentUser.uid, _lbRow(d));
     _lbMine = d; _lbCache.clear();
+    _lbHariSet({ hari: _ymdLocal() });
   } catch(e){ console.warn("lb push failed:", e.message); }
 }
 /* ---- Karakter publik untuk leaderboard: lbk/{uid} = { uid, nama, eq, sk, hc, b, bt, upd } ----
@@ -1810,6 +2401,7 @@ export async function syncMyLeaderboard(){
   publishKarakter();
   if (_lbSynced || !currentUser || isDemoKelas(currentSiswaDoc?.kelas)) return;
   _lbSynced = true;
+  if (_lbHariGet().hari === _ymdLocal()) return;   // leaderboard sudah diperbarui hari ini
   try {
     const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", currentUser.uid, "gami", l)).catch(() => null)));
     const xp = {}; let lv = 1;
@@ -1817,7 +2409,9 @@ export async function syncMyLeaderboard(){
     const d = _lbBuild(xp, lv);
     if (d.total === 0) return;
     await setDoc(doc(db, "lb", currentUser.uid), d);
+    await _aggTulis(["lb_agg", "global"], currentUser.uid, _lbRow(d));
     _lbMine = d; _lbCache.clear();
+    _lbHariSet({ hari: _ymdLocal() });
   } catch(e){ console.warn("lb sync failed:", e.message); _lbSynced = false; }
 }
 // Guru/admin: isi ulang ringkasan untuk SEMUA siswa (sekali jalan, mis. dari console: FB.backfillLeaderboard()).
@@ -1836,7 +2430,53 @@ export async function backfillLeaderboard(){
     n++;
   }));
   _lbCache.clear();
+  try { await bangunLeaderboardGabungan(); } catch (e) { console.warn("agg:", e.message); }
   return n;
+}
+
+/* ========== LEADERBOARD GABUNGAN: 1 dokumen = 1 baca ==========
+ * lb_agg/global        = { rows: { uid: { n, k, t, x:{n5..n1}, lv } }, upd }
+ * ssw_rank_agg/{slug}  = { rows: { uid: { n, k, p, r } }, upd }
+ * Tiap siswa hanya menulis barisnya sendiri (sekali sehari). Membaca leaderboard = 1 baca,
+ * lalu disimpan di perangkat 24 jam. Muat ±5.000 siswa per dokumen (batas 1 MiB). */
+const AGG_TTL = 24 * 3600e3;
+async function _aggTulis(path, uid, row) {
+  try { await setDoc(doc(db, ...path), { rows: { [uid]: row }, upd: serverTimestamp() }, { merge: true }); } catch (e) { console.warn("agg tulis gagal:", e.message); }
+}
+async function _aggBaca(path, paksa) {
+  const key = "shirose-agg:" + path.join("/");
+  if (!paksa) { try { const c = JSON.parse(localStorage.getItem(key) || "null"); if (c && Date.now() - c.t < AGG_TTL) return c.rows; } catch (e) {} }
+  const snap = await getDoc(doc(db, ...path));
+  const rows = snap.exists() ? (snap.data().rows || {}) : null;
+  if (rows) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), rows })); } catch (e) {} }
+  return rows;
+}
+const _lbRow = (d) => ({ n: String(d.nama || "Anonim").slice(0, 60), k: String(d.kelas || "").slice(0, 40), t: Number(d.total) || 0, x: d.xp || {}, lv: Number(d.lv) || 1 });
+/** Guru: isi dokumen gabungan dari data lama (lb/* dan ssw_rank/*). Sekali jalan; aman diulang. */
+export async function bangunLeaderboardGabungan() {
+  if (!userIsGuru()) throw new Error("Hanya guru");
+  const lb = await getDocs(collection(db, "lb"));
+  const rows = {}; lb.docs.forEach(d => { const x = d.data(); if (x && x.uid) rows[x.uid] = _lbRow(x); });
+  await setDoc(doc(db, "lb_agg", "global"), { rows, upd: serverTimestamp() });
+  const sr = await getDocs(collection(db, "ssw_rank"));
+  const per = {}; sr.docs.forEach(d => { const x = d.data(); if (x && x.uid && x.slug) (per[x.slug] = per[x.slug] || {})[x.uid] = { n: x.nama || "Siswa", k: x.kelas || "", p: Number(x.poin) || 0, r: x.rinci || {} }; });
+  for (const [slug, r] of Object.entries(per)) await setDoc(doc(db, "ssw_rank_agg", slug), { rows: r, upd: serverTimestamp() });
+  try { localStorage.setItem("shirose-agg-dibangun", String(Date.now())); } catch (e) {}
+  return { lb: Object.keys(rows).length, ssw: Object.keys(per).length };
+}
+/** Dipanggil dashboard guru: bangun dokumen gabungan bila belum ada (cek maks. sekali sehari). */
+export async function pastikanLeaderboardGabungan() {
+  if (!userIsGuru()) return;
+  try { if (Date.now() - (Number(localStorage.getItem("shirose-agg-cek")) || 0) < 86400e3) return; localStorage.setItem("shirose-agg-cek", String(Date.now())); } catch (e) {}
+  try { const g = await getDoc(doc(db, "lb_agg", "global")); if (!g.exists()) await bangunLeaderboardGabungan(); } catch (e) { console.warn("agg cek gagal (rules lb_agg belum dipasang?):", e.message); }
+  // Paket soal ujian guru + indeks kategori (1 baca untuk siswa)
+  try {
+    const idx = await getDoc(doc(db, "kategori_index", "all"));
+    const ada = idx.exists() ? new Set((idx.data().items || []).filter(k => k.paketV).map(k => k.id)) : new Set();
+    const kat = await _kategoriKoleksi();
+    for (const k of kat) if (!ada.has(k.id)) await bangunPaketSoal(k.id, { indeks: false });
+    if (!idx.exists() || kat.some(k => !ada.has(k.id))) await bangunKategoriIndex();
+  } catch (e) { console.warn("paket soal cek gagal (rules soal_paket/kategori_index belum dipasang?):", e.message); }
 }
 
 // kind: "global" | "jlpt-n5".."jlpt-n1". kelas (opsional) membatasi ke satu kelas.
@@ -1844,6 +2484,24 @@ export async function leaderboardAdvanced(kind = "global", topN = 20, kelas = ""
   const key = kind + "|" + (kelas || "*") + "|" + topN;
   const hit = _lbCache.get(key);
   if (hit && Date.now() - hit.t < LB_TTL) return hit.data;
+  // Utama: dokumen gabungan (1 baca, cache 6 jam). Cadangan: cara lama bila belum tersedia.
+  try {
+    const rows = await _aggBaca(["lb_agg", "global"]);
+    if (rows && Object.keys(rows).length) {
+      const lvl = kind.startsWith("jlpt-") ? kind.slice(5) : "";
+      const me = currentUser?.uid, mine = _lbMine;
+      const all = Object.entries(rows).map(([uid, r]) => ({ uid, ...r }));
+      if (me && mine) { const r = all.find(x => x.uid === me); const m = { uid: me, ..._lbRow(mine) }; if (r) Object.assign(r, { t: Math.max(r.t, m.t), x: { ...r.x, ...m.x } }); }
+      const result = all
+        .filter(r => !kelas || r.k === kelas)
+        .map(r => ({ uid: r.uid, nama: r.n || "Anonim", kelas: r.k || "", score: lvl ? (Number((r.x || {})[lvl]) || 0) : (Number(r.t) || 0), meta: "Lv " + (r.lv || 1) }))
+        .filter(r => r.score > 0 && !isDemoKelas(r.kelas))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, topN);
+      _lbCache.set(key, { t: Date.now(), data: result });
+      return result;
+    }
+  } catch (e) { console.warn("lb gabungan gagal, pakai cara lama:", e.message); }
   try {
     const field = kind.startsWith("jlpt-") ? "xp." + kind.slice(5) : "total";
     const base = collection(db, "lb");
@@ -1866,8 +2524,10 @@ export async function getMisiHariIni() {
   if (!currentUser) return null;
   const tgl = new Date().toISOString().slice(0,10);
   const ref = doc(db, "siswa", currentUser.uid, "misi_harian", tgl);
+  const c = _lcGet(_misiKey(tgl));
+  if (c) return _misiPlusAntrean(tgl, c);
   const snap = await getDoc(ref);
-  if (snap.exists()) return snap.data();
+  if (snap.exists()) { _lcSet(_misiKey(tgl), snap.data()); return _misiPlusAntrean(tgl, snap.data()); }
   // Generate 3 misi baru
   const misiPool = [
     { id: "hafalan_10", nama: "Hafalkan 10 kata", target: 10, reward_xp: 30, reward_koin: 10 },
@@ -1881,25 +2541,24 @@ export async function getMisiHariIni() {
   const misi = shuffled.slice(0, 3).map(m => ({ ...m, progres: 0 }));
   const data = { misi, claimed: [] };
   await setDoc(ref, data);
+  _lcSet(_misiKey(tgl), data);
   return data;
 }
+/* Progres misi masuk antrean; dikirim sekali oleh simpanSekarang() (1 baca + 1 tulis per hari). */
 export async function updateMisiProgres(misiId, delta = 1) {
-  if (!currentUser) return;
-  try {
-    const tgl = new Date().toISOString().slice(0,10);
-    const ref = doc(db, "siswa", currentUser.uid, "misi_harian", tgl);
-    const snap = await getDoc(ref);
-    if (!snap.exists()) return;
-    const data = snap.data();
-    const m = data.misi.find(x => x.id === misiId);
-    if (!m || data.claimed.includes(misiId)) return;
-    m.progres = Math.min((m.progres || 0) + delta, m.target);
-    await setDoc(ref, data);
-    return m;
-  } catch (e) { console.warn("updateMisiProgres failed:", e.message); }
+  if (!currentUser || !delta) return;
+  const tgl = new Date().toISOString().slice(0,10), q = _q(), m = q.misi[tgl] || (q.misi[tgl] = {});
+  m[misiId] = (Number(m[misiId]) || 0) + (Number(delta) || 0); _qSet(q); _jadwalSimpan();
+}
+function _misiPlusAntrean(tgl, data) {
+  const m = _q().misi[tgl]; if (!m || !data || !data.misi) return data;
+  const d = JSON.parse(JSON.stringify(data));
+  for (const [id, n] of Object.entries(m)) { const x = d.misi.find(z => z.id === id); if (x && !(d.claimed || []).includes(id)) x.progres = Math.min((x.progres || 0) + n, x.target); }
+  return d;
 }
 export async function claimMisi(misiId, level = "n5") {
   if (!currentUser) return;
+  await simpanSekarang();   // kirim progres misi yang masih di antrean dulu
   const tgl = new Date().toISOString().slice(0,10);
   const ref = doc(db, "siswa", currentUser.uid, "misi_harian", tgl);
   const snap = await getDoc(ref);
@@ -1909,6 +2568,7 @@ export async function claimMisi(misiId, level = "n5") {
   if (!m || data.claimed.includes(misiId) || m.progres < m.target) return;
   data.claimed.push(misiId);
   await setDoc(ref, data);
+  _lcSet(_misiKey(tgl), data);
   await tambahXP(level, m.reward_xp, m.reward_koin);
   return m;
 }
@@ -2059,10 +2719,11 @@ export async function restoreSaveData(d) {
     if (!WALLET_LVLS.includes(lvl) || !g || typeof g.xp !== "number") continue;
     const ref = doc(db, "siswa", uid, "gami", lvl), cur = await getDoc(ref);
     const curXp = cur.exists() ? (cur.data().xp || 0) : 0;
-    if (g.xp > curXp) { await setDoc(ref, { xp: g.xp, level_karakter: Math.floor(Math.sqrt(g.xp / 50)) + 1 }, { merge: true }); naik++; }
+    if (g.xp > curXp) { try { await setDoc(ref, { xp: g.xp, level_karakter: Math.floor(Math.sqrt(g.xp / 50)) + 1, harian: { [_hk()]: increment(g.xp - curXp) } }, { merge: true }); naik++; } catch (e) { if (!_ditolak(e)) throw e; } }
   }
   const k = d.karakter || {}, sd = currentSiswaDoc || {}, cur = sd.karakter || {};
-  const inv = [...new Set([...(cur.inventory || []), ...(Array.isArray(k.inventory) ? k.inventory : [])])];
+  const akun = new Set(cur.gachaInv || []);
+  const inv = [...new Set([...(cur.inventory || []), ...(Array.isArray(k.inventory) ? k.inventory.filter(x => akun.has(x)) : [])])];
   const upd = { "karakter.inventory": inv };
   if (k.equipped && Object.keys(cur.equipped || {}).length === 0) upd["karakter.equipped"] = k.equipped;
   await updateDoc(doc(db, "siswa", uid), upd);
@@ -2072,12 +2733,12 @@ export async function restoreSaveData(d) {
 }
 
 /* Pulihkan dari file save TANPA Firestore: hadiah gacha → penyimpanan perangkat, level akun → cache perangkat. Hanya menambah. */
+function _milikAkun() { const k = (currentSiswaDoc && currentSiswaDoc.karakter) || {}; return new Set([...(k.gachaInv || []), ...(k.inventory || [])]); }
 export function restoreLokal(o) {
   if (!currentUser || !o) return { gacha: 0 };
-  const g = _gLocal(), lama = g.inv || [], tambahan = Array.isArray(o.gachaInv) ? o.gachaInv.filter(x => typeof x === "string") : [];
+  const akun = _milikAkun();
+  const g = _gLocal(), lama = g.inv || [], tambahan = Array.isArray(o.gachaInv) ? o.gachaInv.filter(x => typeof x === "string" && akun.has(x)) : [];
   const gab = Array.from(new Set([...lama, ...tambahan])); g.inv = gab;
-  if (typeof o.sinceEpic === "number" && !g.sinceEpic) g.sinceEpic = o.sinceEpic;
-  if (typeof o.sinceLegend === "number" && !g.sinceLegend) g.sinceLegend = o.sinceLegend;
   _gSave(g); if (o.levelAkun) _lvSet(o.levelAkun);
   return { gacha: gab.length - lama.length };
 }

@@ -105,10 +105,13 @@ export async function loadBidang(force = false) {
   const _ck = "ssw-bidang-cache";
   try {
     if (FB && FB.loadSswBidang && !isGuest()) {
-      const cached = _lsj(_ck);
-      const fetchP = FB.loadSswBidang().then(r => { _lss(_ck, r); return r; });
-      // Ada cache → pakai langsung, segarkan di latar belakang. Tanpa cache → tunggu maks 4 dtk.
-      remote = cached ? (fetchP.catch(() => {}), cached) : await withTimeout(fetchP, 4000, []);
+      const cached = _lsj(_ck), umur = Date.now() - (Number(_lsj(_ck + "-t")) || 0);
+      // Ada cache < 24 jam → pakai langsung TANPA baca Firestore (hemat kuota). Lebih lama → segarkan di latar belakang.
+      if (cached && umur < 86400e3) remote = cached;
+      else {
+        const fetchP = FB.loadSswBidang().then(r => { _lss(_ck, r); _lss(_ck + "-t", Date.now()); return r; });
+        remote = cached ? (fetchP.catch(() => {}), cached) : await withTimeout(fetchP, 4000, []);
+      }
     }
   } catch (e) { console.warn("ssw: gagal memuat konfigurasi bidang:", e.message || e); }
   const map = new Map(DEFAULT_BIDANG.map(b => [b.slug, { ...b }]));
@@ -168,8 +171,8 @@ export async function loadKelasAkses() {
   let map = {};
   const _kk = "ssw-kelas-" + uidNow() + "-" + d.kelas;
   const _kc = _lsj(_kk);
-  if (_kc) {   // pakai cache dulu, segarkan di latar belakang
-    FB.listKelas().then(l => { const k = l.find(x => x.nama === d.kelas); const m = (k && k.aksesSswBidang) || {}; _lss(_kk, m); if (_kelasAkses) _kelasAkses.map = m; }).catch(() => {});
+  if (_kc) {   // pakai cache dulu; segarkan di latar belakang paling sering tiap 3 jam (akses dari guru tetap cepat terasa)
+    if (Date.now() - (Number(_lsj(_kk + "-t")) || 0) > 3 * 3600e3) FB.listKelas().then(l => { _lss(_kk + "-t", Date.now()); return l; }).then(l => { const k = l.find(x => x.nama === d.kelas); const m = (k && k.aksesSswBidang) || {}; _lss(_kk, m); if (_kelasAkses) _kelasAkses.map = m; }).catch(() => {});
     _kelasAkses = { uid: uidNow(), kelas: d.kelas, map: _kc };
     return _kc;
   }
@@ -206,15 +209,23 @@ const _rankT = {};
 export function syncRank(slug) {
   if (isGuru() || isGuest() || (window.DEMO && window.DEMO.on()) || !(FB && FB.saveSswRank)) return;
   const e = PS[slug]; if (!e) return;
+  // Peringkat SSW dikirim MAKSIMAL SEKALI SEHARI per bidang (hemat kuota Firestore).
+  // Poin milik sendiri tetap tampil terbaru lewat loadRank (dihitung di perangkat).
+  const uidNow = (FB.getUser && FB.getUser() || {}).uid || "x", key = `shirose-sswrank-hari:${slug}:${uidNow}`, hari = new Date().toDateString();
+  try { if (localStorage.getItem(key) === hari) return; } catch (err) {}
   clearTimeout(_rankT[slug]);
   _rankT[slug] = setTimeout(async () => {
     try { const d = (FB.getSiswaDoc && FB.getSiswaDoc()) || {}; const r = points(e.P);
-      await FB.saveSswRank(slug, { nama: d.nama || "Siswa", kelas: d.kelas || "", poin: r.poin, rinci: r.rinci }); } catch (err) { console.warn("ssw: rank gagal:", err.message || err); }
+      await FB.saveSswRank(slug, { nama: d.nama || "Siswa", kelas: d.kelas || "", poin: r.poin, rinci: r.rinci });
+      try { localStorage.setItem(key, hari); } catch (err) {} } catch (err) { console.warn("ssw: rank gagal:", err.message || err); }
   }, 1200);
 }
 export async function loadRank(slug) {
   if (!(FB && FB.loadSswRank) || isGuest()) return [];
   const rows = await FB.loadSswRank(slug);
+  // Baris milik sendiri pakai poin terbaru di perangkat (server hanya diperbarui sekali sehari)
+  const me = (FB.getUser && FB.getUser() || {}).uid, e = PS[slug];
+  if (me && e) { const r = points(e.P), row = rows.find(x => x.uid === me); if (row) { row.poin = Math.max(row.poin || 0, r.poin); row.rinci = r.rinci; } }
   return rows.sort((a, b) => (b.poin || 0) - (a.poin || 0) || String(a.nama).localeCompare(String(b.nama)));
 }
 
@@ -255,7 +266,7 @@ export async function syncCards(P, vocab, force) {
 export function touch(slug) {
   const e = PS[slug]; if (!e) return;
   e.P.u = Date.now(); LS.set(LKEY(slug), e.P); syncRank(slug);
-  clearTimeout(_timers[slug]); _timers[slug] = setTimeout(() => flush(slug), 1500);
+  clearTimeout(_timers[slug]); _timers[slug] = setTimeout(() => flush(slug), 60000);   // tiap 60 dtk; keluar/pindah tab tetap langsung simpan
 }
 export async function flush(slug) {
   const e = PS[slug]; if (!e) return;
