@@ -1,0 +1,45 @@
+# Informasi umum & pengumuman
+G|天気予報では、午後から 晴れる（　）です。|らしい~katanya~Kabar dari sumber lain.|ことができる~bisa~Cuaca tidak punya kemampuan.|つもり~berniat~Cuaca tidak berniat.|ほうがいい~sebaiknya~Cuaca tidak bisa disarankan.
+G|この カードを 持って いる 人は、5％安く（　）。|なります~menjadi~安くなる = jadi lebih murah.|します~membuat~安くします berarti pembicara yang menurunkan, kalimatnya berpola "orang yang punya… jadi".|あります~ada~安くあります salah.|います~berada~Tidak cocok.
+G|申し込みは インターネット（　）も できます。|で~lewat~Cara/alat memakai で.|を~objek~できる tidak memakai を.|が~subjek~インターネットがもできます salah.|まで~sampai~Tidak menyatakan cara.
+G|台風の（　）、あしたの イベントは 中止です。|ため~karena~Kata benda + の + ため = karena.|のに~padahal~Tidak bisa sesudah の.|まま~dalam keadaan~Tidak menyatakan alasan.|ながら~sambil~Tidak cocok.
+G|この 町では 毎年 8月に 大きい まつりが（　）。|行われます~diadakan~Bentuk pasif untuk acara.|行います~mengadakan~Butuh pelaku dan partikel を.|行けます~bisa pergi~Acara tidak "bisa pergi" di sini.|行かせます~menyuruh pergi~Tidak sesuai.
+G|くわしい ことは 受付で お聞き（　）。|ください~silakan~お + ます + ください = permintaan hormat.|します~saya bertanya~Subjeknya pengunjung.|になった~(lampau)~Bukan permintaan.|いたします~(merendah)~Untuk perbuatan sendiri.
+G|ここは 子ども（　）の 図書コーナーです。|向け~ditujukan untuk~子ども向け = untuk anak.|中~sedang~子ども中 tidak ada.|方~cara~Tidak sesuai.|以内~dalam batas~Tidak cocok dengan 子ども.
+E|郵便局で 外国へ 手紙を 送ります。料金を 知りたいです。何と 聞きますか。|これ、いくらで 送れますか。~Ini ongkos kirimnya berapa?~Menanyakan biaya.|これ、いくらで 買いましたか。~Ini dibeli berapa?~Bukan ongkos kirim.|これ、だれに 送りましたか。~Ini dikirim ke siapa?~Tidak menanyakan biaya.
+E|市役所で、番号の 紙の 取り方が 分かりません。何と 言いますか。|すみません、番号の 紙は どこで 取りますか。~Nomor antrean diambil di mana?~Menanyakan cara/lokasi.|すみません、番号を 教えて あげます。~Saya beri tahu nomornya.~Terbalik.|番号の 紙は もう すてました。~Sudah saya buang.~Tidak bertanya.
+E|図書館で 本を 借りたいです。受付の 人に 何と 言いますか。|この 本を 借りたいんですが。~Saya mau meminjam buku ini.~Menyampaikan keperluan.|この 本を 返しに 来ました。~Saya mau mengembalikan.~Terbalik.|この 本を 貸して あげます。~Saya pinjamkan.~Nada memberi.
+E|ATMの 使い方が 分かりません。銀行の 人に 何と 言いますか。|すみません、使い方を 教えて いただけませんか。~Bisa ajari cara memakainya?~Meminta bantuan sopan.|すみません、使い方を 教えましょうか。~Mau saya ajari?~Menawarkan.|ATMを 作って ください。~Tolong buat ATM.~Tidak sesuai.
+E|道に 子どもの ぼうしが 落ちて いました。親らしい 人に 何と 言いますか。|あの、ぼうしが 落ちましたよ。~Maaf, topinya jatuh.~Memberi tahu.|あの、ぼうしを 落として ください。~Tolong jatuhkan topinya.~Tidak masuk akal.|そのぼうし、いくらですか。~Topinya berapa?~Tidak sesuai.
+E|電話で 店の 営業時間を 知りたいです。何と 聞きますか。|何時まで やって いますか。~Buka sampai jam berapa?~Menanyakan jam buka.|何時に 起きましたか。~Bangun jam berapa?~Tidak sesuai.|何時間 かかりましたか。~Makan waktu berapa jam?~Tidak sesuai.
+E|イベントの 申し込みが まだ できるか 知りたいです。何と 聞きますか。|まだ 申し込めますか。~Masih bisa mendaftar?~Menanyakan ketersediaan.|もう 申し込みましたか。~Anda sudah daftar?~Menanyakan lawan bicara.|申し込まないで ください。~Jangan daftar.~Tidak sesuai.
+L|駅の放送です。|女：エレベーターは点検のため、今日の午後2時まで使えません。ご利用の方は、駅員に声をおかけください。|エレベーターを 使いたい 人は どうしますか。|駅員に 話す~bicara ke petugas~駅員に声を.|2時まで 一人で 待つ~menunggu sendiri~Disuruh lapor petugas.|階段を 作る~membuat tangga~Tidak masuk akal.|電話を かける~menelepon~Tidak disebut.
+L|博物館の人が説明しています。|男：写真は一階ではとれますが、二階の部屋ではとれません。かばんはロッカーに入れてください。|写真が とれるのは どこですか。|1階~lantai 1~一階ではとれます.|2階~lantai 2~Dilarang.|どこでも~di mana saja~Ada larangan.|ロッカーの 部屋だけ~hanya ruang loker~Tidak disebut.
+L|市の放送です。|女：明日の午前10時に、防災のサイレンを鳴らすテストをします。本当の災害ではありませんから、ご安心ください。|明日の サイレンは 何ですか。|テスト~uji coba~鳴らすテスト.|地震の お知らせ~peringatan gempa~本当の災害ではない.|火事の お知らせ~peringatan kebakaran~Bukan sungguhan.|まつりの 合図~tanda festival~Tidak disebut.
+L|郵便局で話しています。|男：不在票を持って来ました。 / 女：身分を確認できる物はお持ちですか。 / 男：はい、在留カードがあります。|男の人は 何を 見せますか。|在留カード~kartu izin tinggal~在留カードがあります.|パスポート~paspor~Tidak disebut.|保険証~kartu asuransi~Tidak disebut.|給料の 紙~slip gaji~Tidak disebut.
+L|ラジオのお知らせです。|男：来週から、市立図書館は夜8時まで開きます。ただし、土曜日と日曜日は今までと同じで5時までです。|来週の 日曜日、図書館は 何時までですか。|5時~jam 17~土日は5時まで.|8時~jam 20~Hanya hari biasa.|6時~jam 18~Tidak disebut.|休み~libur~Tetap buka.
+L|二人がニュースの話をしています。|女：駅前の古いデパート、どうなるか知ってる？ / 男：ニュースで見たけど、こわして図書館と公園を作るそうだよ。|デパートの 場所に 何が できますか。|図書館と 公園~perpustakaan dan taman~図書館と公園を作る.|新しい デパート~toserba baru~Tidak disebut.|病院~rumah sakit~Tidak disebut.|駐車場~parkiran~Tidak disebut.
+L|観光案内所で話しています。|女：お城へはどう行けばいいですか。 / 男：歩くと30分です。バスなら10分ですが、1時間に1本しかありません。次は5分後です。 / 女：じゃあ、待ちます。|女の人は どうやって 行きますか。|バスで~naik bus~待ちます, menunggu bus 5 menit.|歩いて~jalan kaki~Dia menunggu.|タクシーで~naik taksi~Tidak disebut.|自転車で~naik sepeda~Tidak disebut.
+L|スーパーの放送です。|女：お客様の中に、白い車、ナンバー12-34の方はいらっしゃいませんか。ライトがついたままです。|どうして 放送して いますか。|車の ライトが ついて いるから~lampu mobil masih menyala~ライトがついたまま.|車が じゃまだから~mobil menghalangi~Tidak disebut.|かぎが 落ちて いたから~kunci jatuh~Tidak disebut.|車が こわれたから~mobil rusak~Tidak disebut.
+L|市役所の人が話しています。|男：マイナンバーカードの受け取りは予約が必要です。平日は仕事で来られない方のために、毎月第2土曜日も受け付けています。|土曜日に 受け取れるのは いつですか。|毎月 2回目の 土曜日~Sabtu kedua tiap bulan~第2土曜日.|毎週 土曜日~tiap Sabtu~Hanya yang kedua.|月に 2回~dua kali sebulan~第2 berarti ke-2, bukan 2 kali.|受け取れない~tidak bisa~Bisa.
+L|日本語の教室で先生が話しています。|女：来週は祝日で教室が休みです。宿題は再来週に出してください。|宿題は いつ 出しますか。|2週間後~dua minggu lagi~再来週に.|来週~minggu depan~Libur.|今日~hari ini~Tidak diminta.|祝日~hari libur~Kelas tutup.
+L|携帯電話の店で話しています。|男：新しい料金プランは月3,000円です。今月中に申し込むと、最初の2か月は2,000円になります。|今月 申し込むと、1か月目は いくらですか。|2,000円~2.000 yen~最初の2か月は2,000円.|3,000円~3.000 yen~Harga normal.|1,000円~1.000 yen~Itu selisihnya.|無料~gratis~Tidak disebut.
+L|バスターミナルの放送です。|女：10時発、海岸行きのバスは、乗り場が3番から6番に変わりました。|10時の バスは 何番から 出ますか。|6番~nomor 6~3番から6番に.|3番~nomor 3~Yang lama.|10番~nomor 10~10 itu jam.|1番~nomor 1~Tidak disebut.
+F|notice|🗳️|公民館 利用停止の お知らせ|ひがし公民館|期間=1月 10日 〜 3月 31日;理由=かべと まどの 工事;使える 所=となりの 小学校の 2階;予約=今まで通り 電話で|4月 1日から いつも通り 使えます。
+Q|工事の あいだ、どこを 使えますか。|小学校の 2階~lantai 2 SD~使える所.|公民館の 2階~lantai 2 balai~Balai ditutup.|市役所~balai kota~Tidak tertulis.
+Q|予約の しかたは どう なりますか。|前と 同じ 電話~tetap lewat telepon~今まで通り.|インターネットに 変わる~jadi daring~Tidak tertulis.|予約は いらない~tidak perlu~Tidak tertulis.
+F|schedule|🏛️|市民まつり ステージ|11月 3日|10:00=子どもの ダンス;11:00=外国の 歌;13:00=たいこ;14:30=抽選会|雨でも 体育館で 行います。
+Q|たいこは 何時からですか。|13時~13.00~13:00=たいこ.|11時~11.00~Lagu mancanegara.|14時30分~14.30~Undian.
+Q|雨の 日は どうなりますか。|体育館で する~di gedung olahraga~体育館で行います.|中止に なる~batal~Tetap diadakan.|次の 週に する~diundur~Tidak tertulis.
+F|rules|🎫|美術館の ご利用|海の 美術館|料金=大人 800円・高校生まで 無料;禁止=飲食・大きい かばん;ペン=えんぴつは OK;荷物=ロッカー（100円は 返ります）|フラッシュ撮影は できません。
+Q|大人 2人と 中学生 1人で いくらですか。|1,600円~1.600 yen~800×2, pelajar gratis.|2,400円~2.400 yen~Anak SMP gratis.|800円~800 yen~Dewasanya dua.
+Q|ロッカーの 100円は どう なりますか。|あとで もどる~dikembalikan~100円は返ります.|もどらない~hangus~Dikembalikan.|入場料に なる~jadi tiket~Tidak tertulis.
+F|event|🗣️|日本語 スピーチ大会|国際交流協会|日にち=2月 15日;テーマ=私の 町;長さ=一人 5分まで;申し込み=1月 20日まで|出た 人 全員に プレゼントが あります。
+Q|スピーチは どのぐらいの 長さですか。|5分まで~maksimal 5 menit~一人5分まで.|15分~15 menit~15 itu tanggal.|20分~20 menit~20 itu tanggal batas.
+Q|プレゼントを もらえるのは だれですか。|参加した 人 みんな~semua peserta~出た人全員に.|1位の 人だけ~hanya juara 1~Semua peserta.|早く 申し込んだ 人~pendaftar awal~Tidak tertulis.
+F|ad|📶|無料 Wi-Fi|市内の バス停と 駅|名前=City-Free;時間=1回 60分まで;回数=1日 3回まで;必要=メールアドレスの 登録|パスワードは ありません。
+Q|1日に 全部で 何分まで 使えますか。|180分~180 menit~60×3.|60分~60 menit~Itu sekali pakai.|90分~90 menit~Tidak sesuai.
+Q|使う とき 何が 必要ですか。|メールアドレス~alamat surel~登録が必要.|パスワード~kata sandi~Tidak ada.|会員カード~kartu anggota~Tidak tertulis.
+F|mail|✉️|件名：本の 返却の お願い|市立図書館より|本=1冊;期限=5月 6日（すぎて います）;次の 予約=ほかの 人が 待って います;返す 方法=カウンターか 返却ポスト|もう 返した ときは、このメールは いりません。
+Q|どうして 早く 返さなければ なりませんか。|次に 待つ 人が いるから~ada yang menunggu~ほかの人が待っています.|お金が かかるから~kena biaya~Tidak tertulis.|図書館が 休みに なるから~perpustakaan tutup~Tidak tertulis.
+Q|本を きのう 返しました。どうしますか。|何も しなくて いい~tidak perlu apa-apa~このメールはいりません.|もう 一度 本を 借りる~pinjam lagi~Tidak diminta.|返却ポストへ 見に 行く~cek kotak~Tidak diminta.

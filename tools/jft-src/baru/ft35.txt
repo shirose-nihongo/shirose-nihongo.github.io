@@ -1,0 +1,45 @@
+# Rumah & lingkungan
+G|部屋の 電気を つけた（　）出かけて しまいました。|まま~dalam keadaan~たまま = masih menyala.|ながら~sambil~Tidak sesudah bentuk た.|ので~karena~Tidak menerangkan keadaan.|ほど~sampai~Tidak sesuai.
+G|このへんは 夜に なると とても しずか（　）なります。|に~menjadi~なAdj + に + なる.|く~(untuk sifat い)~しずか adalah な-adjective.|で~dengan~しずかでなります salah.|な~(penerang benda)~Harus diikuti kata benda.
+G|子どもが 寝て いるから、しずかに（　）ください。|して~lakukan~しずかにする = tenang/jaga suara.|なって~jadilah~しずかになって berarti berubah keadaan, janggal untuk meminta orang.|あって~ada~Tidak sesuai.|いって~pergi~Tidak sesuai.
+G|庭に 花を 植え（　）と 思って います。|よう~ingin/berniat~Bentuk volisional + と思う.|た~lampau~植えたと思う berarti mengira sudah menanam.|て~bentuk sambung~植えてと salah.|れば~kalau~植えればと思う artinya lain.
+G|せんたく物を 外に ほした（　）、急に 雨が 降りました。|とたん~begitu~たとたん = tepat sesudah.|まま~dalam keadaan~Tidak menyatakan waktu kejadian.|ながら~sambil~Tidak sesudah た.|ため~demi~Tidak masuk akal.
+G|この いすは 足が 曲がって いて、今にも こわれ（　）です。|そう~kelihatan akan~ます + そう = kelihatannya mau rusak.|らしく~katanya~らしくです salah.|よう~(butuh bentuk lain)~こわれようです tidak berarti dugaan.|みたく~seperti~Tidak baku.
+G|かぎは げんかんの 箱の 中に 入れて（　）ね。|おいて~taruh (untuk nanti)~入れておく.|いて~sedang~"Teruslah memasukkan" tidak cocok.|あって~sudah ada~Bukan bentuk permintaan.|みえて~terlihat~Tidak sesuai.
+E|引っ越しの 手伝いに 来て くれた 友だちに 何と 言いますか。|今日は 手伝って くれて、本当に 助かったよ。~Makasih sudah bantu, sangat tertolong.~Berterima kasih.|今日は 手伝わせて くれて、ごちそうさま。~Terima kasih makanannya.~Tidak sesuai.|今日は 来ないで ほしかった。~Mestinya kamu tidak datang.~Tidak sopan.
+E|部屋の かぎを なくしました。管理人に 何と 言いますか。|すみません、部屋の かぎを なくして しまいました。~Maaf, kunci kamar saya hilang.~Melapor.|すみません、かぎを 作って あげました。~Saya sudah buatkan kunci.~Tidak sesuai.|かぎは どうぞ 持って いて ください。~Silakan pegang kuncinya.~Kuncinya hilang.
+E|客が 帰ります。家の 人は 何と 言いますか。|また 遊びに 来て くださいね。~Main lagi ya.~Salam tuan rumah.|また 帰って 来ないで ください。~Jangan datang lagi.~Tidak sopan.|おじゃましました。~Terima kasih sudah menerima saya.~Diucapkan tamu.
+E|となりの 人に、自分の 家の 工事で うるさく なる ことを 伝えます。何と 言いますか。|工事で ご迷惑を おかけしますが、よろしく お願いします。~Maaf akan mengganggu karena ada pekerjaan.~Memberi tahu dengan sopan.|工事の 音を 楽しんで ください。~Nikmati suara proyeknya.~Tidak sopan.|工事は あなたが して ください。~Anda saja yang kerjakan.~Tidak sesuai.
+E|家族に、帰りが おそく なると 知らせます。何と 言いますか。|今日は おそく なるから、先に 食べて いてね。~Aku pulang telat, makan duluan saja.~Memberi tahu.|今日は 早く 帰るから、食べないでね。~Aku pulang cepat, jangan makan.~Berlawanan.|きのうは おそく 起きたよ。~Kemarin aku bangun telat.~Tidak sesuai.
+E|宅配の 時間を 変えたいです。電話で 何と 言いますか。|配達の 時間を 夜に 変えて もらえますか。~Bisa ubah jam antar jadi malam?~Meminta perubahan.|配達の 仕事を して みたいです。~Saya ingin kerja kurir.~Tidak sesuai.|荷物を 送るのを やめて あげます。~Saya berhentikan kirimannya untuk Anda.~Tidak sesuai.
+E|シャワーの お湯が 出ません。大家さんに 何と 言いますか。|お湯が 出ないんですが、どうしたら いいでしょうか。~Air panas tidak keluar, bagaimana sebaiknya?~Melapor dan bertanya.|お湯を 出さないで ください。~Jangan keluarkan air panas.~Berlawanan.|お湯は おいしいですか。~Air panasnya enak?~Tidak sesuai.
+L|家で話しています。|女：燃えるごみ、もう出した？ / 男：あ、まだ。 / 女：8時半に車が来るから、今すぐお願い。|男の人は 何を しますか。|すぐ ごみを 出す~segera buang sampah~今すぐお願い.|8時半に 起きる~bangun 08.30~Itu jam truk.|車を 運転する~menyetir~車 itu truk sampah.|あしたまで 待つ~menunggu besok~Harus sekarang.
+L|友だちの家で話しています。|男：スリッパは使ってください。たたみの部屋に入るときは脱いでくださいね。|たたみの 部屋では どうしますか。|スリッパを 脱ぐ~melepas sandal rumah~脱いでください.|スリッパを はく~memakai sandal~Dilarang di tatami.|くつを はく~memakai sepatu~Tidak masuk akal.|くつ下を 脱ぐ~melepas kaus kaki~Tidak disebut.
+L|不動産屋が話しています。|女：契約のとき、最初の月の家賃5万円と、敷金5万円が必要です。礼金はありません。|最初に いくら 必要ですか。|10万円~100.000 yen~5万＋5万.|5万円~50.000 yen~Baru satu.|15万円~150.000 yen~Reikin tidak ada.|20万円~200.000 yen~Salah hitung.
+L|夫婦が家具の場所を話しています。|女：テレビは窓の横がいい？ / 男：そこは日が当たるから、ドアの横にしよう。|テレビは どこに 置きますか。|ドアの 横~samping pintu~ドアの横にしよう.|窓の 横~samping jendela~Kena sinar.|窓の 下~bawah jendela~Tidak disebut.|ベッドの 前~depan ranjang~Tidak disebut.
+L|防災の人が話しています。|男：地震のとき、すぐ外に飛び出すのは危ないです。まず体を守って、ゆれが止まってから動いてください。|ゆれて いる 間、何を しますか。|体を 守る~melindungi tubuh~まず体を守って.|外に 飛び出す~lari keluar~Berbahaya.|電話する~menelepon~Tidak disebut.|エレベーターに 乗る~naik lift~Tidak disebut.
+L|母親が子どもに話しています。|女：雨が降りそうだから、せんたく物を中に入れてくれる？それから窓も閉めて。|子どもが たのまれた ことは 何ですか。|せんたく物を 入れて 窓を 閉める~angkat jemuran dan tutup jendela~Dua permintaan.|せんたくを する~mencuci~Sudah dijemur.|かさを 持って 行く~membawa payung~Tidak disebut.|窓を 開ける~membuka jendela~Terbalik.
+L|アパートの前で話しています。|女：自転車はどこに止めればいいですか。 / 男：建物の裏に置き場があります。登録のシールをはって使ってください。|自転車は どこに 止めますか。|建物の 後ろの 置き場~parkiran belakang gedung~建物の裏に.|げんかんの 前~depan pintu~Tidak boleh begitu.|道~jalan~Tidak disebut.|部屋の 中~dalam kamar~Tidak disebut.
+L|男の人が電気会社に電話しています。|男：引っ越すので、電気を止めたいんです。 / 女：何日ですか。 / 男：30日の予定でしたが、31日にしてください。|電気は いつ 止めますか。|31日~tanggal 31~31日にしてください.|30日~tanggal 30~Rencana lama.|1日~tanggal 1~Tidak disebut.|きょう~hari ini~Tidak disebut.
+L|地域の人が話しています。|男：土曜日の草取り、雨の場合は朝7時に中止の連絡をメールで送ります。メールがなければ、あります。|メールが 来なかったら、どうなりますか。|草取りは ある~kerja bakti tetap ada~メールがなければ、あります.|中止に なる~batal~Batal diberi tahu lewat surel.|日曜日に なる~pindah Minggu~Tidak disebut.|時間が 変わる~jam berubah~Tidak disebut.
+L|二人がエアコンの掃除の話をしています。|女：エアコン、変なにおいがするね。 / 男：フィルターを洗おうか。それでもだめなら、会社に頼もう。|二人は まず 何を しますか。|フィルターを 洗う~mencuci filter~フィルターを洗おうか.|会社に たのむ~memanggil jasa~Kalau masih bau.|エアコンを 買う~beli AC~Tidak disebut.|窓を 閉める~tutup jendela~Tidak disebut.
+L|大家さんが新しい住人に話しています。|女：ここでは、段ボールは第1水曜日だけ出せます。ほかの週は部屋に置いてください。|段ボールは 月に 何回 出せますか。|1回~1 kali~第1水曜日だけ.|2回~2 kali~Tidak sesuai.|4回~4 kali~Bukan tiap Rabu.|毎日~tiap hari~Tidak.
+L|家で子どもが話しています。|男：お母さん、冷蔵庫のプリン食べていい？ / 女：晩ご飯の後ならいいよ。|プリンは いつ 食べられますか。|晩ご飯の あと~sesudah makan malam~後ならいい.|今すぐ~sekarang~Belum boleh.|晩ご飯の 前~sebelum makan malam~Terbalik.|あしたの 朝~besok pagi~Tidak disebut.
+F|notice|🔥|火の 用心|町内会|いつ=11月〜3月;見回り=毎週 金曜日 20:00;集まる 所=公民館の 前;お願い=寝る 前に 火を 確かめる|参加できる 人は 町内会長まで。
+Q|見回りは いつ ありますか。|冬の 間の 毎週 金曜日~tiap Jumat selama 11–3~いつ + 見回り.|一年中 毎日~setiap hari sepanjang tahun~Tidak tertulis.|11月の 1回だけ~sekali di November~Tiap minggu.
+Q|参加したい 人は だれに 言いますか。|町内会長~ketua RT~町内会長まで.|市役所~balai kota~Tidak tertulis.|大家~pemilik rumah~Tidak tertulis.
+F|rules|🧺|コインランドリーの 使い方|あわあわ|洗濯=1回 400円（30分）;かんそう=10分 100円;使えない 物=くつ・ペットの 毛布;お金=100円玉だけ|終わったら すぐ 出して ください。
+Q|洗濯 1回と かんそう 30分で いくらですか。|700円~700 yen~400＋300.|500円~500 yen~Pengeringan baru 10 menit.|400円~400 yen~Hanya cuci.
+Q|ここで 洗えない 物は 何ですか。|くつ~sepatu~使えない物.|シャツ~kemeja~Tidak dilarang.|タオル~handuk~Tidak dilarang.
+F|memo|📝|大家さんからの メモ|201号室の 方へ|用事=ガスの 点検;日=来週の 火曜日;時間=10時〜12時;お願い=部屋に いて ください|都合が 悪い ときは この 番号へ：090-0000-1111
+Q|来週の 火曜日の 午前、何が ありますか。|ガスの 点検~pemeriksaan gas~用事.|水の 工事~pekerjaan air~Tidak tertulis.|家賃の 集金~tagih sewa~Tidak tertulis.
+Q|その 時間に 家に いられません。どうしますか。|書いて ある 番号に 電話する~menelepon nomor tertulis~都合が悪いとき.|ドアを 開けて 出かける~pergi dengan pintu terbuka~Tidak diminta.|何も しない~diam~Harus memberi tahu.
+F|ad|🧽|家の そうじ サービス|ぴかぴか|台所=8,000円;おふろ=7,000円;セット=2か所で 13,000円;予約=1週間前まで|初めての 人は 1,000円 引き。
+Q|初めての 人が 台所と おふろを セットで たのむと いくらですか。|12,000円~12.000 yen~13.000－1.000.|14,000円~14.000 yen~15.000－1.000, tanpa harga paket.|13,000円~13.000 yen~Belum potongan.
+Q|今月 20日に そうじして ほしいです。いつまでに 予約しますか。|13日~tanggal 13~1週間前.|19日~tanggal 19~Hanya sehari sebelumnya.|20日~tanggal 20~Hari H.
+F|schedule|🌻|共同 花だんの 水やり|すみれ荘|月・木=1階;火・金=2階;水・土=3階;日=なし|雨の 日は しなくて いいです。
+Q|2階の 人は いつ 水を やりますか。|火曜日と 金曜日~Selasa dan Jumat~火・金=2階.|月曜日と 木曜日~Senin dan Kamis~Lantai 1.|水曜日と 土曜日~Rabu dan Sabtu~Lantai 3.
+Q|水やりが ない 日は どれですか。|日曜日と 雨の 日~Minggu dan hari hujan~Sesuai jadwal dan catatan.|土曜日だけ~Sabtu saja~Sabtu giliran lantai 3.|晴れの 日~hari cerah~Terbalik.
+F|mail|✉️|件名：停電の お知らせ|管理会社 みらいより|日=10月 3日 13:00〜14:00;影響=エレベーター・共用の 電気・各部屋の 電気;注意=冷蔵庫の ドアは あまり 開けない;理由=設備の 点検|パソコンは 前に 電源を 切って ください。
+Q|停電の 前に する ことは 何ですか。|パソコンの 電源を 切る~mematikan komputer~前に電源を切って.|冷蔵庫の ドアを 開けて おく~membiarkan kulkas terbuka~Berlawanan.|エレベーターに 乗って 待つ~menunggu di lift~Lift mati.
+Q|停電は 何時間ですか。|1時間~1 jam~13–14.|3時間~3 jam~3 itu tanggal.|半日~setengah hari~Tidak sesuai.

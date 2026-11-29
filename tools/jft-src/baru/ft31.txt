@@ -1,0 +1,45 @@
+# Belanja & makan
+G|今年の 冬は 去年（　）寒くないです。|ほど~sebegitu~Aは B ほど～ない = A tidak se-… B.|まで~sampai~Tidak menyatakan perbandingan.|ので~karena~Tidak membandingkan.|しか~hanya~しか tidak membandingkan dua hal.
+G|あまい 物を 食べ（　）、おなかが 痛く なりました。|すぎて~terlalu banyak~ます + すぎる.|ながら~sambil~Tidak menyatakan sebab.|かた~cara~食べかた adalah kata benda.|はじめ~mulai~Kurang menjelaskan sebab sakit.
+G|この パン屋は 朝 早くから 開いて いる（　）、パンも おいしいです。|し~lagi pula~Menambah kelebihan.|のに~padahal~Dua-duanya kelebihan.|まで~sampai~Tidak menyambung.|なら~kalau~Bukan pengandaian.
+G|ご飯を 食べた（　）なのに、もう おなかが すきました。|ばかり~baru saja~たばかり = baru saja.|まま~dalam keadaan~食べたままなのに tidak menyatakan baru saja.|そう~kelihatannya~食べたそう berarti ingin makan.|ため~karena~Tidak cocok dengan なのに.
+G|何か 飲み物を 買って（　）か。「じゃあ、お茶を お願い。」|こよう~bagaimana kalau saya (pergi) beli~買ってこようか = tawaran membelikan.|もらう~menerima~買ってもらうか berarti minta dibelikan.|あった~sudah ada~買ってあったか menanyakan persiapan.|しまう~terlanjur~Bukan tawaran.
+G|料理が さめない（　）、早く 食べて ください。|うちに~selagi belum~ないうちに = sebelum sempat dingin.|まで~sampai~さめないまで salah makna.|ながら~sambil~Tidak cocok.|ように なって~jadi bisa~Tidak menyambung dengan ください begini.
+G|この ジュースは 水を 入れないで、その（　）飲みます。|まま~apa adanya~そのまま = langsung.|ほど~sebanyak~そのほど tidak dipakai.|ため~demi~そのため berarti "karena itu".|ばかり~melulu~Tidak sesuai.
+E|店で 服を 買わないで 出たいです。店の 人に 何と 言いますか。|もう 少し 考えます。~Saya pikir-pikir dulu.~Menolak halus.|これ、ください。~Saya beli ini.~Justru membeli.|いらっしゃいませ。~Selamat datang.~Ucapan pelayan.
+E|買った 物を プレゼント用に 包んで ほしいです。何と 言いますか。|プレゼント用に 包んで もらえますか。~Bisa dibungkus untuk kado?~Meminta dibungkus.|プレゼントを 包んで あげます。~Saya bungkuskan.~Terbalik.|プレゼントは いりません。~Tidak mau hadiah.~Tidak sesuai.
+E|料理に 食べられない 物が 入って いるか 知りたいです。何と 聞きますか。|これには 豚肉が 入って いますか。~Apakah ini mengandung daging babi?~Menanyakan bahan.|豚肉は どこで 買いましたか。~Daging babi beli di mana?~Tidak menanyakan isi.|豚肉を 入れて ください。~Tolong masukkan babi.~Terbalik.
+E|レジで 袋が ほしいです。何と 言いますか。|袋を 一枚 お願いします。~Minta satu kantong.~Meminta kantong.|袋は いりません。~Tidak usah kantong.~Terbalik.|袋を お持ちですか。~Anda punya kantong?~Itu pertanyaan kasir.
+E|友だちに 料理を 作って もらいました。食べた あと、何と 言いますか。|ごちそうさま。とても おいしかったよ。~Terima kasih, enak sekali.~Ucapan sesudah makan.|いただきます。楽しみ。~Selamat makan.~Sebelum makan.|おそまつさまでした。~(balasan tuan rumah)~Diucapkan pihak yang memasak.
+E|買った 物が こわれて いました。店で 何と 言いますか。|これ、きのう 買ったんですが、こわれて いたんです。~Ini saya beli kemarin, ternyata rusak.~Menjelaskan masalah.|これ、こわしても いいですか。~Boleh saya rusak?~Tidak masuk akal.|これと 同じ 物を こわします。~Saya akan rusak yang sama.~Tidak sesuai.
+E|混んで いる 食堂で、空いて いる 席の となりの 人に 何と 聞きますか。|ここ、空いて いますか。~Kursi ini kosong?~Memastikan kursi.|ここ、いくらですか。~Di sini berapa?~Tidak sesuai.|ここで 何を 食べましたか。~Tadi makan apa di sini?~Tidak menanyakan kursi.
+L|ハンバーガーの店で話しています。|女：いらっしゃいませ。こちらでお召し上がりですか。 / 男：いいえ、持ち帰りで。|男の人は どこで 食べますか。|店の 外で~dibawa pulang~持ち帰り.|この 店の 中で~di dalam toko~Dijawab いいえ.|食べない~tidak makan~Dia membeli.|車の 中の 席で 注文する~pesan di mobil~Tidak disebut.
+L|市場で話しています。|男：このりんご、いくら？ / 女：1個120円。5個なら500円だよ。 / 男：じゃあ、5個。|男の人は いくら 払いますか。|500円~500 yen~5個なら500円.|600円~600 yen~Harga satuan ×5.|120円~120 yen~Satu buah.|700円~700 yen~Tidak sesuai.
+L|友だちが店を選んでいます。|女：すし屋と中華、どっちがいい？ / 男：すしは先週食べたから、中華がいいな。|二人は 何を 食べますか。|中華料理~masakan Cina~中華がいい.|すし~sushi~Sudah minggu lalu.|ラーメンだけ~ramen saja~Tidak disebut.|カレー~kari~Tidak disebut.
+L|服の店で話しています。|女：このコート、試着できますか。 / 男：はい。でもMは今ありません。Lかサイズの小さいSならあります。 / 女：じゃあ、Sを着てみます。|女の人は どの サイズを 着ますか。|S~ukuran S~Sを着てみます.|M~ukuran M~Habis.|L~ukuran L~Tidak dipilih.|LL~ukuran LL~Tidak disebut.
+L|レストランで店員が話しています。|男：申し訳ありません、今日は魚定食が終わってしまいました。肉定食か、うどんならできます。 / 女：じゃあ、うどんをお願いします。|女の人は 何を 注文しましたか。|うどん~udon~うどんをお願いします.|魚定食~set ikan~Habis.|肉定食~set daging~Tidak dipilih.|そば~soba~Tidak ditawarkan.
+L|家で話しています。|女：パーティーの飲み物、足りる？ / 男：ジュースはたくさんあるけど、お茶が2本しかない。あと3本買ってくるよ。|お茶は 全部で 何本に なりますか。|5本~5 botol~2＋3.|3本~3 botol~Itu yang dibeli.|2本~2 botol~Itu yang ada.|6本~6 botol~Salah hitung.
+L|コンビニで話しています。|男：このおべんとう、温めますか。 / 女：お願いします。あ、はしは2つください。|女の人は 何を たのみましたか。|温める ことと はし 2つ~dipanaskan dan 2 pasang sumpit~お願いします、はしは2つ.|はし 1つだけ~1 sumpit saja~Minta dua.|スプーン 2つ~2 sendok~Tidak disebut.|温めないで ほしい~jangan dipanaskan~Dia minta dipanaskan.
+L|デパートの放送です。|女：6階の食堂では、午後3時から5時まで、ケーキと飲み物のセットが600円です。|600円の セットは いつ 食べられますか。|3時から 5時まで~15.00–17.00~午後3時から5時まで.|5時から~mulai 17.00~Itu batas akhir.|一日中~seharian~Ada jam.|昼の 12時まで~sampai 12.00~Tidak disebut.
+L|料理の話をしています。|男：このスープ、おいしいですね。何を入れたんですか。 / 女：トマトと卵です。それから、最後に少しだけしょうがを入れました。|最後に 何を 入れましたか。|しょうが~jahe~最後に…しょうが.|トマト~tomat~Disebut lebih dulu.|卵~telur~Disebut lebih dulu.|にんにく~bawang putih~Tidak disebut.
+L|電器の店で話しています。|女：この炊飯器、保証はありますか。 / 男：1年です。500円払うと、3年になります。 / 女：じゃあ、長いほうでお願いします。|保証は 何年に なりますか。|3年~3 tahun~Memilih yang lebih lama.|1年~1 tahun~Tanpa tambahan.|2年~2 tahun~Tidak disebut.|5年~5 tahun~Tidak disebut.
+L|食堂の前で話しています。|男：並んでいますね。どうしますか。 / 女：30分待つのはちょっと…。となりのパン屋で買って、公園で食べませんか。 / 男：いいですね。|二人は どこで 食べますか。|公園~taman~公園で食べませんか → いいですね.|食堂~rumah makan~Antrean panjang.|パン屋の 中~di toko roti~Hanya membeli.|会社~kantor~Tidak disebut.
+L|店で支払いの話をしています。|女：全部で3,200円です。 / 男：この200円引きの券は使えますか。 / 女：はい、使えます。|男の人は いくら 払いますか。|3,000円~3.000 yen~3.200－200.|3,200円~3.200 yen~Belum potongan.|3,400円~3.400 yen~Salah arah.|200円~200 yen~Nilai kupon.
+F|ad|🍱|べんとう 宅配|ほかほか亭|値段=1個 650円;注文=2個から;時間=前の 日の 17時まで に 注文;配達=11:30 〜 13:00|日曜日は 休みです。
+Q|べんとうを 1個だけ 注文できますか。|できない~tidak bisa~2個から.|できる~bisa~Minimal dua.|日曜日なら できる~hanya Minggu~Minggu libur.
+Q|火曜日の 昼に ほしい とき、いつまでに 注文しますか。|月曜日の 17時~Senin 17.00~前の日の17時まで.|火曜日の 11時30分~Selasa 11.30~Terlambat.|日曜日の 13時~Minggu 13.00~Minggu libur dan bukan batasnya.
+F|notice|💳|お支払いの お知らせ|カフェ こもれび|使える 物=現金・電子マネー;使えない 物=クレジットカード;ポイント=200円で 1ポイント;特典=10ポイントで コーヒー 1ぱい|ポイントは 1年間 使えます。
+Q|この店で 使えないのは どれですか。|クレジットカード~kartu kredit~使えない物.|現金~tunai~Bisa.|電子マネー~uang elektronik~Bisa.
+Q|コーヒーを 1ぱい もらうには、いくら 買いますか。|2,000円~2.000 yen~10 poin × 200 yen.|200円~200 yen~Baru 1 poin.|1,000円~1.000 yen~Baru 5 poin.
+F|rules|🍽️|食べ放題の ルール|焼き肉 たいよう|時間=90分;料金=大人 3,000円・小学生 半分;注文=70分まで;残した とき=お金が かかる ことが あります|食べ物の 持ち帰りは できません。
+Q|小学生は いくらですか。|1,500円~1.500 yen~Setengah dari 3.000.|3,000円~3.000 yen~Harga dewasa.|無料~gratis~Tidak tertulis.
+Q|入って 75分です。何が できませんか。|新しい 注文~memesan lagi~注文は70分まで.|食べる こと~makan~Masih ada waktu sampai 90 menit.|お金を 払う こと~membayar~Tidak dibatasi.
+F|memo|🛒|買い物の おねがい|リーさんへ ／ 店長より|買う 物=ラップ 3本・洗剤 1本;店=駅前の ドラッグストア;お金=レジの 下の ふうとう;注意=レシートを もらって ください|2時までに もどって ください。
+Q|お金は どこに ありますか。|レジの 下~di bawah kasir~ふうとう di bawah レジ.|ドラッグストア~toko obat~Tempat belanja.|店長の かばん~tas manajer~Tidak tertulis.
+Q|買い物で 忘れては いけない ことは 何ですか。|レシートを もらう こと~meminta struk~注意.|ポイントを 使う こと~memakai poin~Tidak tertulis.|ふくろを 買う こと~membeli kantong~Tidak tertulis.
+F|schedule|🥬|野菜市の 予定|駅前 広場|第1土曜=野菜;第2土曜=くだもの;第3土曜=パンと 菓子;時間=8:00 〜 11:00（なくなったら 終わり）|自分の 袋を 持って 来て ください。
+Q|くだものを 買いたいです。いつ 行きますか。|2回目の 土曜日~Sabtu kedua~第2土曜=くだもの.|1回目の 土曜日~Sabtu pertama~Sayur.|3回目の 土曜日~Sabtu ketiga~Roti dan kue.
+Q|11時前に 市が 終わる ことは ありますか。|ある。品物が なくなった とき~ada, bila barang habis~なくなったら終わり.|ない~tidak pernah~Ada pengecualian.|ある。雨の とき~bila hujan~Hujan tidak disebut.
+F|mail|✉️|件名：歓迎会の 店|幹事の マイより|店=インド料理「ガンジス」;日時=金曜日 19:00;料理=肉を 食べない 人の メニューも あります;返事=食べられない 物が あれば 水曜日まで|場所の 地図を つけます。
+Q|水曜日までに 知らせるのは 何ですか。|食べられない 物~makanan yang tidak bisa dimakan~返事の isinya.|来る 時間~jam datang~Tidak ditanyakan.|店の 場所~lokasi~Sudah dilampirkan.
+Q|肉を 食べない 人は どうですか。|食べられる 料理が ある~ada menu untuknya~メニューもあります.|参加できない~tidak bisa ikut~Ada menunya.|自分で 料理を 持って 行く~bawa sendiri~Tidak tertulis.
