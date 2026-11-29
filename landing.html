@@ -1500,12 +1500,14 @@ try { draw(); build(); } catch(e){ $("#stage").textContent = ""; }
 })();
 </script>
 <div id="sak" aria-hidden="true"></div>
-<script>(function(){var w=document.getElementById('sak'),h='',i,r=function(a,b){return a+Math.random()*(b-a)},t=document.documentElement.getAttribute('data-musim')||'semi';try{if(localStorage.getItem('shirose-anim-theme')==='0')return}catch(e){}
+<script>(function(){var w=document.getElementById('sak'),H=document.documentElement,r=function(a,b){return a+Math.random()*(b-a)};
+function build(){var h='',i,t=H.getAttribute('data-theme')||H.getAttribute('data-musim')||'semi';w.innerHTML='';if(['gugur','semi','salju','panas'].indexOf(t)<0)return;try{if(localStorage.getItem('shirose-anim-theme')==='0')return}catch(e){}
 for(i=0;i<22;i++){var st='left:'+r(0,100).toFixed(1)+'%;font-size:'+r(14,26).toFixed(0)+'px;animation-duration:'+r(8,15).toFixed(1)+'s;animation-delay:-'+r(0,14).toFixed(1)+'s;opacity:.85';
 if(t==='gugur')h+='<i class="mj" style="'+st+'">'+(i%2?'🍂':'🍁')+'</i>';
 else if(t==='salju')h+='<i class="sj" style="'+st+';animation-duration:'+r(7,14).toFixed(1)+'s"></i>';
 else if(t==='panas'){if(i<12)h+='<i class="gl" style="'+st+';animation-duration:'+r(10,18).toFixed(1)+'s"></i>'}
-else h+='<i class="p'+(i%2)+'" style="'+st+'"></i>'}w.innerHTML=h})();</script>
+else h+='<i class="p'+(i%2)+'" style="'+st+'"></i>'}w.innerHTML=h}
+build();try{new MutationObserver(build).observe(H,{attributes:true,attributeFilter:['data-theme']})}catch(e){}})();</script>
 <script>(function(){var f=document.getElementById("price-float"),m=document.getElementById("pf-min");if(!f||!m)return;m.addEventListener("click",function(){var c=f.classList.toggle("min");document.body.classList.toggle("pf-closed",c);m.textContent=c?"▴ Lihat harga":"▾ Tutup sementara";m.setAttribute("aria-expanded",c?"false":"true")})})();</script>
 </body>
 </html>

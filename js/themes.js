@@ -96,12 +96,17 @@
   function rgba(c){var m=/rgba?\(([^)]+)\)/.exec(c||"");if(!m)return null;var a=m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);return{r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1}}
   function lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
   function ratio(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t}return(x+.05)/(y+.05)}
+  function gradAvg(img){var re=/rgba?\(([^)]+)\)/g,m,R=0,G=0,B=0,k=0;
+    while((m=re.exec(img))){var a=m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);if(a.length>3&&a[3]<.5)continue;R+=a[0];G+=a[1];B+=a[2];k++}
+    return k?{r:R/k,g:G/k,b:B/k,a:1}:null}
   function effBg(el,def){
     for(var n=el;n&&n.nodeType===1;n=n.parentElement){
       var cs=getComputedStyle(n),c=rgba(cs.backgroundColor);
       if(c&&c.a>=.6)return c;
       if(n===document.body||n===document.documentElement)return def;
-      if(cs.backgroundImage&&cs.backgroundImage!=="none")return null; /* gradasi/gambar: lewati */
+      if(cs.backgroundImage&&cs.backgroundImage!=="none"){ /* gradasi: pakai rata-rata warna; gambar: lewati */
+        if(/gradient/i.test(cs.backgroundImage)){var g=gradAvg(cs.backgroundImage);if(g)return g}
+        return null}
     }
     return def;
   }
