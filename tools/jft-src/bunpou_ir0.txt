@@ -1,0 +1,464 @@
+# @ pola | A arti | O asal-usul | F fungsi | R rumus (;; = baris) | C contoh ;; arti | H hafal dulu (belum perlu dipelajari)
+## 1
+@ あいさつ：おはようございます
+A salam (bentuk akrab dan sopan)
+O おはよう berasal dari お早[はや]く (awal sekali). ございます adalah cara sangat sopan untuk "ada/adalah". Jadi salam ini awalnya berarti "Anda awal sekali".
+F Tambahkan ございます untuk atasan atau orang yang belum akrab. Ke teman cukup おはよう.
+R salam + ございます → sopan ;; salam saja → akrab ;; 例: ありがとう → ありがとうございます
+C 先生[せんせい]、おはようございます。 ;; Selamat pagi, Bu Guru.
+H Hafalkan utuh. Tidak perlu membedah tata bahasanya sekarang.
+## 2
+@ ～てください（ungkapan kelas）
+A tolong …
+O て adalah bentuk sambung kata kerja. ください berasal dari くださる (sudi memberi, bentuk hormat). Arti asalnya "sudilah memberi saya perbuatan itu".
+F Meminta orang melakukan sesuatu. Di bab ini dipakai untuk minta diulang, ditulis, atau diperlihatkan.
+R KK bentuk て + ください ;; 例: 言[い]ってください / 書[か]いてください / 見[み]せてください
+C もう一度[いちど]、言[い]ってください。 ;; Tolong katakan sekali lagi.
+H Hafalkan tiga ungkapan ini utuh. Aturan membuat bentuk て belum perlu sekarang; dibahas di Bab 10.
+## 3
+@ Nです／N1はN2です
+A (saya) N ／ N1 adalah N2
+O です adalah penutup sopan untuk kalimat kata benda, pasangan sopan dari だ. だ berkembang dari である. は (dibaca わ) menandai topik: "kalau soal N1, …".
+F Pola paling dasar untuk memperkenalkan atau menjelaskan. Subjek yang sudah jelas, misalnya 私[わたし]は, biasanya dibuang.
+R KB + です ;; KB1 + は + KB2 + です ;; 例: 学生[がくせい]です
+C 私[わたし]はアディです。 ;; Saya Adi.
+@ 【tempat】から来[き]ました
+A saya datang dari …
+O から = "dari" (titik awal). 来[き]ました adalah bentuk lampau sopan dari 来[く]る (datang).
+F Menyebut daerah atau negara asal.
+R KB tempat + から + 来[き]ました ;; 例: バンドンから来[き]ました
+C インドネシアから来[き]ました。 ;; Saya dari Indonesia.
+H Hafalkan 来[き]ました sebagai satu paket. Bentuk lampau kata kerja diajarkan di Bab 17.
+@ Nは？
+A kalau N?
+O Kalimat tanya yang dipotong. お名前[なまえ]は（何[なん]ですか）？ Bagian dalam kurung dibuang.
+F Bertanya singkat dengan intonasi naik. Ke orang yang dihormati, lebih aman ucapkan kalimat lengkapnya.
+R KB + は？（nada naik） ;; 例: お国[くに]は？
+C お名前[なまえ]は？ ;; Namanya siapa?
+@ Sか？
+A …kah?
+O か adalah partikel tanya di akhir kalimat. Fungsinya seperti tanda tanya.
+F Ubah kalimat berita menjadi pertanyaan tanpa mengubah urutan kata.
+R kalimat + か ;; 例: 学生[がくせい]です → 学生[がくせい]ですか
+C 日本[にほん]の方[かた]ですか。 ;; Apakah Anda orang Jepang?
+@ Nも
+A N juga
+O も adalah partikel "juga". Ia menggantikan は, bukan ditambahkan sesudahnya.
+F Menyatakan hal yang sama berlaku untuk N.
+R KB + も ;; 例: 私[わたし]は → 私[わたし]も（✕ 私[わたし]はも）
+C 私[わたし]もインドネシアから来[き]ました。 ;; Saya juga dari Indonesia.
+@ Nじゃないです
+A bukan N
+O Urutannya: で (bentuk sambung dari だ) + は + ない (tidak ada) = ではない. Dalam lisan では melebur jadi じゃ → じゃない. Ditambah です supaya sopan. じゃありません sama artinya: ありません adalah negatif sopan dari あります.
+F Negatif dari kalimat kata benda. Dari paling resmi ke paling santai: ではありません → じゃありません → じゃないです → じゃない. Karena ない berubah seperti KSい, lampaunya じゃなかったです.
+R KB + じゃないです（lisan sopan） ;; KB + じゃありません（lebih rapi） ;; KB + ではありません（tulisan, resmi）
+C 私[わたし]は先生[せんせい]じゃないです。 ;; Saya bukan guru.
+## 4
+@ N1とN2
+A N1 dan N2
+O と menyambung dua kata benda dalam satu daftar yang lengkap.
+F Dipakai bila yang disebut memang hanya itu. Tidak dipakai untuk menyambung kalimat, kata kerja, atau kata sifat.
+R KB1 + と + KB2
+C 父[ちち]と母[はは]です。 ;; Ini ayah dan ibu saya.
+@ 【kata tanya】ですか
+A (apa/siapa/di mana/berapa)?
+O Kata tanya diletakkan di tempat jawaban, lalu ditutup ですか. Urutan kata tidak berubah seperti dalam bahasa Inggris.
+F Menanyakan informasi yang belum diketahui. Jawabannya tinggal mengganti kata tanya.
+R kata tanya + ですか ;; 例: 何歳[なんさい]ですか / だれですか / どこですか
+C おいくつですか。 ;; Usianya berapa?
+@ 【tempat】に住[す]んでいます
+A tinggal di …
+O 住[す]む (menetap) diubah ke bentuk て: 住[す]んで, lalu ditambah います (keadaan yang berlangsung). に menandai tempat keberadaan.
+F "Tinggal" adalah keadaan yang terus berlangsung, jadi memakai ～ています, bukan 住[す]みます.
+R KB tempat + に + 住[す]んでいます
+C 今[いま]、大阪[おおさか]に住[す]んでいます。 ;; Sekarang saya tinggal di Osaka.
+H Hafalkan 住[す]んでいます utuh. Pola ～ています dibahas rinci di Shokyuu 1 Bab 1.
+@ N1のN2
+A N2 milik/tentang N1
+O の menyambung dua kata benda: kata depan menerangkan kata belakang. Urutannya terbalik dari bahasa Indonesia.
+F Kepemilikan, hubungan, atau jenis. 私[わたし]の本[ほん] = buku saya.
+R KB1（penerang） + の + KB2（inti）
+C これは姉[あね]の写真[しゃしん]です。 ;; Ini foto kakak perempuan saya.
+## 5
+@ Nが好[す]きです／Nは好[す]きじゃないです
+A suka N ／ tidak suka N
+O 好[す]き adalah KSな, bukan kata kerja. Karena itu hal yang disukai ditandai が, bukan を. Pada kalimat negatif, は menggantikan が untuk memberi nada kontras.
+F Menyatakan kesukaan.
+R KB + が + 好[す]きです ;; KB + は + 好[す]きじゃないです
+C 魚[さかな]が好[す]きです。 ;; Saya suka ikan.
+@ Nは、ちょっと…
+A N agak… (kurang bisa)
+O ちょっと berarti "sedikit". Sisa kalimatnya, misalnya 苦手[にがて]です, sengaja tidak diucapkan.
+F Menolak dengan halus tanpa mengatakan "tidak suka".
+R KB + は、ちょっと…
+C 生[なま]の魚[さかな]は、ちょっと…。 ;; Kalau ikan mentah, saya agak…
+@ V-ますか？／V-る？
+A mau/apakah …? (sopan ／ akrab)
+O Satu kata kerja punya bentuk kamus (飲[の]む) dan bentuk ます (飲[の]みます). Bentuk kamus adalah bentuk dasar yang tercatat di kamus. ます adalah tambahan untuk bersikap sopan kepada lawan bicara.
+F Tanya sopan memakai ～ますか. Ke teman cukup bentuk kamus dengan nada naik.
+R KK bentuk ます + か（sopan） ;; KK bentuk kamus + ？（akrab） ;; 例: 食[た]べますか / 食[た]べる？
+C コーヒー、飲[の]みますか。 ;; Mau minum kopi?
+H Cukup kenali pasangan seperti 飲[の]みます／飲[の]む. Pembagian kelompok kata kerja dan cara mengubahnya belum perlu sekarang; bentuk kamus baru dipakai serius di Shokyuu 1 Bab 2.
+@ NをV-ます
+A meng-… N
+O を (dibaca お) menandai objek, yaitu benda yang dikenai kata kerja.
+F ～ます bisa berarti kebiasaan atau hal yang akan dilakukan. Jepang tidak membedakan "makan" dan "akan makan" lewat bentuk.
+R KB（objek） + を + KK bentuk ます
+C 毎朝[まいあさ]、パンを食[た]べます。 ;; Tiap pagi saya makan roti.
+@ V-ません／V-ないです
+A tidak …
+O ません adalah negatif dari ます. ないです berasal dari bentuk ない (negatif biasa) + です.
+F Artinya sama. ～ません lebih rapi, ～ないです lebih terasa lisan.
+R KK ます → ません（食[た]べます → 食[た]べません） ;; KK bentuk ない + です（食[た]べないです）
+C 夜[よる]は、あまり食[た]べません。 ;; Malam hari saya tidak banyak makan.
+H Pakai ～ません saja dulu. Cara membuat bentuk ない belum perlu sekarang; dibahas di Shokyuu 1.
+@ いつも／よく V-ます、あまり V-ません
+A selalu/sering … ／ jarang …
+O いつも, よく, dan あまり adalah kata keterangan frekuensi. あまり secara asal berarti "berlebihan"; bila diikuti negatif artinya "tidak begitu".
+F あまり wajib diikuti bentuk negatif.
+R いつも / よく + KK positif ;; あまり + KK negatif
+C 朝[あさ]はよくパンを食[た]べます。 ;; Pagi saya sering makan roti.
+## 6
+@ N、お願[ねが]いします／N、ください
+A minta N
+O お願[ねが]いします berasal dari 願[ねが]う (memohon). ください berasal dari くださる (sudi memberi).
+F Memesan atau meminta barang. ください terasa "berikan benda itu"; お願[ねが]いします lebih luas, bisa untuk jasa.
+R KB + お願[ねが]いします ;; KB +（を）ください
+C すみません、お水[みず]をください。 ;; Permisi, minta air.
+@ Nにします
+A saya pilih N
+O します = "menjadikan". Nにします = "(pesanan saya) saya jadikan N".
+F Menyatakan keputusan setelah memilih.
+R KB + にします
+C 私[わたし]はカレーにします。 ;; Saya pilih kari.
+@ N、【jumlah】お願[ねが]いします
+A minta N sekian
+O Angka hitungan diletakkan setelah benda, tanpa partikel. ひとつ, ふたつ adalah hitungan asli Jepang.
+F Memesan dengan jumlah. つ dipakai untuk 1–10, mulai 11 pakai angka biasa.
+R KB + jumlah + お願[ねが]いします / ください
+C ハンバーガーを二[ふた]つください。 ;; Minta dua hamburger.
+@ N（は）ありますか
+A apakah ada N?
+O あります = ada, untuk benda yang tidak bergerak sendiri.
+F Menanyakan ketersediaan barang atau menu. は sering hilang dalam lisan.
+R KB +（は）+ ありますか
+C はし、ありますか。 ;; Ada sumpit?
+## 7
+@ ここは【tempat】です
+A di sini adalah …
+O ここ termasuk kata tunjuk こそあど: こ dekat pembicara, そ dekat pendengar, あ jauh dari keduanya, ど kata tanya.
+F Mengenalkan ruangan saat tur rumah atau kantor.
+R ここ + は + KB tempat + です
+C ここは台所[だいどころ]です。 ;; Ini dapur.
+@ 【tempat】にNがあります
+A di … ada N
+O に menandai tempat keberadaan. が dipakai karena N adalah informasi baru. Jumlah diletakkan tepat sebelum あります.
+F Menyatakan keberadaan benda mati.
+R KB tempat + に + KB + が + あります ;; KB tempat + に + KB + が + jumlah + あります
+C 2階[かい]にトイレがあります。 ;; Di lantai 2 ada toilet.
+@ （Nは）ありません／ないです
+A tidak ada N
+O ありません adalah negatif dari あります. Bentuk biasa dari "tidak ada" bukan あらない melainkan ない.
+F Kata ない inilah yang dipakai ulang untuk membuat negatif: じゃない, 高[たか]くない.
+R KB + は + ありません / ないです
+C この部屋[へや]にエアコンはありません。 ;; Kamar ini tidak ada AC.
+@ ナAです／イAいです
+A (keadaannya) …
+O Jepang punya dua kata sifat. KSい berakhiran い dan bisa berubah sendiri. KSな perilakunya mirip kata benda; disebut な karena memakai な sebelum kata benda.
+F Menjelaskan sifat. です hanya penambah sopan pada KSい. きれい termasuk KSな walaupun berakhiran い.
+R KSな + です（静[しず]かです） ;; KSい + です（広[ひろ]いです）
+C この部屋[へや]は広[ひろ]いです。 ;; Kamar ini luas.
+@ ナAじゃないです／イAくないです
+A tidak …
+O KSな mengikuti kata benda: ではない → じゃない. KSい: い diganti く, lalu ditempel ない (tidak ada). 広[ひろ]い → 広[ひろ]くない.
+F Negatif kata sifat. いい berubah dari bentuk lamanya よい: よくないです.
+R KSな + じゃないです ;; KSい（い → く） + ないです ;; 例: いい → よくないです
+C 駅[えき]は近[ちか]くないです。 ;; Stasiunnya tidak dekat.
+## 8
+@ 【tempat】でV-ます
+A melakukan … di …
+O で menandai tempat berlangsungnya kegiatan.
+F Bedakan: で untuk tempat beraktivitas, に untuk tempat keberadaan.
+R KB tempat + で + KK bentuk ます
+C 食堂[しょくどう]で昼[ひる]ご飯[はん]を食[た]べます。 ;; Saya makan siang di kantin.
+@ 【orang】は【tempat】にいます
+A (orang) ada di …
+O います (dari いる) = ada, untuk makhluk yang bergerak sendiri.
+F Menyebut keberadaan orang atau hewan.
+R KB orang + は + KB tempat + に + います
+C 田中[たなか]さんは会議室[かいぎしつ]にいます。 ;; Pak Tanaka ada di ruang rapat.
+@ いません／いないです
+A tidak ada (orang)
+O いません negatif sopan dari います; いないです dari bentuk biasa いない + です.
+F Menyatakan seseorang tidak ada di tempat.
+R（KB orang + は）+ いません / いないです
+C リンさんは、今[いま]、いません。 ;; Lin sedang tidak ada.
+@ Nはここ／そこ／あそこにあります
+A N ada di sini/situ/sana
+O Memakai kata tunjuk tempat こそあ. Karena N sudah dibicarakan, ia jadi topik dengan は.
+F Menjawab letak barang.
+R KB + は + ここ / そこ / あそこ + にあります
+C コピー機[き]は、あそこにあります。 ;; Mesin fotokopi ada di sana.
+@ Nの【posisi】にあります
+A ada di (posisi) N
+O 上[うえ], 中[なか], 横[よこ] adalah kata benda, sehingga disambung dengan の: つくえの上[うえ] = "atasnya meja".
+F Menjelaskan letak secara rinci.
+R KB + の + 上[うえ]・下[した]・中[なか]・横[よこ] + にあります
+C かぎは、かばんの中[なか]にあります。 ;; Kunci ada di dalam tas.
+## 9
+@ 【waktu】に／ごろV-ます
+A pada pukul/sekitar … melakukan
+O に menandai satu titik waktu. ごろ berarti "sekitar". に tidak dipakai pada kata seperti 今日[きょう], 毎朝[まいあさ].
+F Menyebut jadwal harian.
+R jam + に + KK ;; jam + ごろ + KK
+C 毎朝[まいあさ]、6時[じ]に起[お]きます。 ;; Tiap pagi saya bangun pukul 6.
+@ 【waktu】から【waktu】まで
+A dari … sampai …
+O から = titik awal, まで = titik akhir.
+F Menyebut rentang jam kerja, istirahat, dan sebagainya. Bisa dipakai salah satu saja.
+R waktu + から + waktu + まで
+C 仕事[しごと]は9時[じ]から5時[じ]までです。 ;; Kerja dari pukul 9 sampai 5.
+@ 【hari/waktu】がいいです
+A (waktu itu) yang cocok
+O いい = baik. が menunjuk pilihan: "waktu inilah yang baik".
+F Menyebut waktu yang diinginkan saat membuat janji.
+R waktu + がいいです
+C 私[わたし]は日曜日[にちようび]がいいです。 ;; Saya maunya hari Minggu.
+## 10
+@ V-てください／V-て／V-てくれる？
+A tolong … (sopan ／ akrab)
+O Bentuk て dulunya batang ます + て. Supaya mudah diucapkan, bunyinya berubah: 書[か]きて → 書[か]いて, 読[よ]みて → 読[よ]んで, 待[ま]ちて → 待[ま]って. Itulah sebabnya ada aturan て yang berbeda-beda. くれる = memberi (kepada saya).
+F Memberi instruksi atau minta tolong. ～てください sopan, ～てくれる？ akrab, ～て paling santai.
+R KK bentuk て + ください ;; Kelompok 1: う・つ・る → って / む・ぶ・ぬ → んで / く → いて / ぐ → いで / す → して（行[い]く → 行[い]って） ;; Kelompok 2: buang る + て ;; Kelompok 3: する → して / 来[く]る → 来[き]て
+C このいすを会議室[かいぎしつ]に運[はこ]んでください。 ;; Tolong pindahkan kursi ini ke ruang rapat.
+@ Nですね（konfirmasi）
+A N, ya
+O ね di akhir kalimat meminta persetujuan atau kepastian.
+F Mengulang angka atau nama penting dari instruksi supaya tidak salah.
+R informasi + ですね
+C 3時[じ]までですね。分[わ]かりました。 ;; Sampai pukul 3, ya. Baik.
+@ N、貸[か]してください／借[か]りてもいいですか／いいですか／ありますか
+A pinjam N
+O 貸[か]す = meminjamkan, 借[か]りる = meminjam. てもいいですか = "walaupun saya …, apakah baik?" yaitu minta izin.
+F Empat cara meminjam: meminta dipinjamkan, minta izin meminjam, versi pendek, atau menanyakan ada tidaknya.
+R KB、貸[か]してください ;; KB、借[か]りてもいいですか ;; KB、いいですか ;; KB、ありますか
+C はさみ、借[か]りてもいいですか。 ;; Boleh pinjam guntingnya?
+## 11
+@ Nは何[なん]ですか
+A N-nya apa?
+O 何[なに] dibaca なん di depan です.
+F Menanyakan isi suatu topik, misalnya hobi atau pekerjaan.
+R KB + は何[なん]ですか
+C 趣味[しゅみ]は何[なん]ですか。 ;; Apa hobi Anda?
+@ どんなN
+A N yang bagaimana
+O どんな termasuk こんな・そんな・あんな・どんな. Selalu menempel di depan kata benda.
+F Menanyakan jenis atau ciri.
+R どんな + KB
+C どんな音楽[おんがく]が好[す]きですか。 ;; Suka musik yang bagaimana?
+@ あまり＋じゃないです／くないです
+A tidak begitu …
+O あまり + negatif = tingkatnya tidak tinggi.
+F Melunakkan penilaian negatif.
+R あまり + KSな + じゃないです ;; あまり + KSい（くないです）
+C 料理[りょうり]は、あまり上手[じょうず]じゃないです。 ;; Saya tidak begitu pandai memasak.
+@ いつも／たいてい／よく／ときどき／あまり／ぜんぜん
+A selalu → sama sekali tidak
+O Kata keterangan frekuensi, berurutan dari paling sering ke paling jarang.
+F あまり dan ぜんぜん dipakai dengan negatif; empat yang lain dengan positif.
+R いつも・たいてい・よく・ときどき + KK positif ;; あまり・ぜんぜん + KK negatif
+C 休[やす]みの日[ひ]は、ときどき料理[りょうり]をします。 ;; Saat libur kadang saya memasak.
+@ 【orang】と／【tempat】でV-ます
+A … bersama (orang) di (tempat)
+O と di sini berarti "bersama", masih satu akar dengan と "dan". で = tempat kegiatan.
+F Menceritakan dengan siapa dan di mana.
+R KB orang + と + KB tempat + で + KK
+C 友[とも]だちと公園[こうえん]でサッカーをします。 ;; Saya main bola dengan teman di taman.
+## 12
+@ 【waktu】に／【tempat】で【acara】があります
+A di … pada … ada acara …
+O Untuk acara, あります berarti "diadakan", sehingga tempatnya ditandai で, bukan に.
+F Bedakan: 公園[こうえん]に木[き]があります (benda ada), 公園[こうえん]で祭[まつ]りがあります (acara berlangsung).
+R waktu + に + tempat + で + acara + があります
+C 来週[らいしゅう]、駅前[えきまえ]で夏祭[なつまつ]りがあります。 ;; Minggu depan ada festival musim panas di depan stasiun.
+@ Nに行[い]きます
+A pergi ke N (acara)
+O に menandai tujuan.
+F Menyatakan akan pergi ke acara atau tempat.
+R KB + に + 行[い]きます
+C 日曜日[にちようび]の祭[まつ]りに行[い]きます。 ;; Saya akan pergi ke festival hari Minggu.
+@ V-ませんか
+A maukah …?
+O Bentuknya pertanyaan negatif: "tidakkah Anda …?". Dengan begitu lawan bicara mudah menolak.
+F Mengajak dengan sopan.
+R KK bentuk ます（ます → ませんか）
+C いっしょに映画[えいが]を見[み]ませんか。 ;; Mau nonton film bareng?
+@ V-ましょう
+A ayo …
+O ましょう adalah bentuk ajakan dari ます (dari bentuk lama ませう).
+F Mengajak atau menyetujui ajakan.
+R KK bentuk ます（ます → ましょう）
+C 3時[じ]に駅[えき]で会[あ]いましょう。 ;; Ayo bertemu di stasiun pukul 3.
+@ V-に行[い]きます
+A pergi untuk …
+O Batang ます (食[た]べ, 見[み]) bisa berfungsi seperti kata benda, lalu diberi に tujuan.
+F Menyatakan maksud kepergian.
+R KK bentuk ます dicoret + に行[い]きます
+C 週末[しゅうまつ]、服[ふく]を買[か]いに行[い]きます。 ;; Akhir pekan saya pergi membeli baju.
+## 13
+@ この【kendaraan】は【tempat】に行[い]きますか
+A apakah … ini ke …?
+O この menempel pada kata benda. これ berdiri sendiri.
+F Memastikan tujuan bus atau kereta.
+R この + KB + は + tempat + に行[い]きますか
+C このバスは市役所[しやくしょ]に行[い]きますか。 ;; Apakah bus ini ke balai kota?
+@ ここは【tempat】ですか
+A apakah ini …?
+O ここ dipakai untuk tempat posisi kita sekarang.
+F Memastikan lokasi, misalnya saat di kendaraan.
+R ここは + tempat + ですか
+C ここは中央[ちゅうおう]駅[えき]ですか。 ;; Apakah ini Stasiun Chuo?
+@ 【kendaraan】で来[き]ます
+A datang naik …
+O で juga menandai alat atau cara. Jalan kaki memakai bentuk て: 歩[ある]いて.
+F Menyebut sarana transportasi.
+R KB kendaraan + で + 行[い]きます / 来[き]ます ;; 歩[ある]いて + 行[い]きます
+C 会社[かいしゃ]へは自転車[じてんしゃ]で来[き]ます。 ;; Ke kantor saya naik sepeda.
+@ Nに乗[の]ります／で降[お]ります／に乗[の]り換[か]えます
+A naik ／ turun di ／ pindah ke
+O に menandai tujuan gerak: kita bergerak MASUK ke kendaraan, jadi バスに乗[の]る. で menandai tempat kegiatan turun dilakukan. 乗[の]り換[か]える = 乗[の]る (naik) + 換[か]える (menukar).
+F Menjelaskan atau memahami rute perjalanan.
+R kendaraan + に + 乗[の]ります ;; tempat + で + 降[お]ります ;; kendaraan tujuan + に + 乗[の]り換[か]えます
+C 次[つぎ]の駅[えき]で降[お]りて、バスに乗[の]り換[か]えます。 ;; Turun di stasiun berikutnya lalu pindah ke bus.
+@ 【lama】かかります
+A makan waktu …
+O かかる berarti "terpakai". Lama waktu tidak diberi に.
+F Menyebut durasi. Kata tanyanya どのぐらい.
+R lama waktu + かかります
+C 駅[えき]まで15分[ふん]かかります。 ;; Ke stasiun 15 menit.
+@ 【tempat】から【tempat】まで
+A dari … sampai …
+O Sama dengan から〜まで untuk waktu (Bab 9), sekarang untuk tempat.
+F Menyebut rentang perjalanan.
+R tempat + から + tempat + まで
+C うちから会社[かいしゃ]まで歩[ある]きます。 ;; Dari rumah ke kantor saya jalan kaki.
+## 14
+@ 【tempat】にNはありますか
+A apakah di … ada N?
+O Pengembangan Bab 7. は menjadikan N sebagai hal yang ditanyakan.
+F Mencari fasilitas.
+R tempat + に + KB + はありますか
+C この近[ちか]くにATMはありますか。 ;; Di dekat sini ada ATM?
+@ Nの【posisi】にいます
+A saya ada di (posisi) N
+O 前[まえ], 後[うし]ろ, 中[なか] disambung dengan の. Orang memakai います.
+F Memberi tahu posisi lewat telepon.
+R KB + の + posisi + にいます
+C 今[いま]、コンビニの前[まえ]にいます。 ;; Sekarang saya di depan minimarket.
+@ ナAなN／イAいN ですね
+A N yang …, ya
+O Sebelum kata benda, KSな memakai な (sisa bentuk lama なる), sedangkan KSい langsung menempel.
+F Mengomentari pemandangan atau tempat.
+R KSな + な + KB ;; KSい + KB
+C きれいな公園[こうえん]ですね。 ;; Tamannya indah, ya.
+## 15
+@ Nがほしいんですが
+A saya ingin N…
+O ほしい adalah KSい "diinginkan", jadi bendanya ditandai が. んです berasal dari のです (memberi latar penjelasan). が di akhir membiarkan kalimat menggantung.
+F Membuka permintaan, misalnya bertanya tempat membeli barang.
+R KB + がほしいんですが
+C 傘[かさ]がほしいんですが、どこで買[か]えますか。 ;; Saya mau beli payung, belinya di mana?
+H Hafalkan ～んですが sebagai pembuka sopan. んです baru dijelaskan di Shokyuu 1 Bab 13–15. 買[か]えます (bisa beli) hafalkan saja; bentuk potensial ada di Shokyuu 2 Bab 5.
+@ ナAですね／イAいですね／ナA！／イAい！
+A …, ya! ／ …!
+O Dengan ですね untuk berbagi kesan. Tanpa です menjadi seruan spontan.
+F Mengomentari barang.
+R KS + ですね（sopan） ;; KS saja（seruan）
+C このかばん、かわいいですね。 ;; Tas ini lucu, ya.
+## 16
+@ これ／それ／あれ（は）いくらですか
+A ini/itu berapa?
+O これ・それ・あれ menunjuk benda dengan jarak こ・そ・あ. いくら = berapa harga.
+F Menanyakan harga.
+R これ / それ / あれ +（は）+ いくらですか
+C すみません、これはいくらですか。 ;; Permisi, ini berapa?
+@ この／その／あのN
+A N ini/itu
+O Seri この harus diikuti kata benda, berbeda dengan これ yang berdiri sendiri.
+F Menunjuk barang tertentu.
+R この / その / あの + KB
+C そのくつを見[み]せてください。 ;; Tolong perlihatkan sepatu itu.
+@ 【jumlah】ずつ
+A masing-masing …
+O ずつ berarti pembagian rata.
+F Memesan beberapa jenis dengan jumlah sama.
+R jumlah + ずつ
+C りんごとみかんを3つずつください。 ;; Minta apel dan jeruk masing-masing tiga.
+## 17
+@ V-ました／V-ませんでした
+A sudah … ／ tidak … (lampau)
+O ます punya empat wujud: ます, ません, ました, ませんでした. Negatif lampau = ません + でした (lampau dari です).
+F Menceritakan kejadian yang sudah lewat.
+R ます → ました ;; ます → ませんでした
+C きのうは映画[えいが]を見[み]ました。 ;; Kemarin saya menonton film.
+@ 何[なに]も／どこにも V-ませんでした
+A tidak … apa pun ／ tidak … ke mana pun
+O Kata tanya + も + negatif = penyangkalan total.
+F どこにも dan どこへも sama-sama dipakai untuk "ke mana pun".
+R 何[なに]も + KK negatif ;; どこにも + KK negatif
+C 日曜日[にちようび]は何[なに]もしませんでした。 ;; Hari Minggu saya tidak melakukan apa-apa.
+@ ナAでした／イAかったです
+A dulu/tadi …
+O KSな ikut kata benda: です → でした. KSい berubah sendiri: い → かった, berasal dari くあった (く + あった).
+F Menyampaikan kesan lampau. Salah: ✕楽[たの]しいでした.
+R KSな + でした ;; KSい（い → かった） + です ;; 例: いい → よかったです
+C 旅行[りょこう]は楽[たの]しかったです。 ;; Perjalanannya menyenangkan.
+@ Nでした
+A dulu/tadi N
+O Lampau dari です.
+F Kalimat kata benda bentuk lampau.
+R KB + でした
+C きのうは雨[あめ]でした。 ;; Kemarin hujan.
+@ Nじゃなかったです／ナAじゃなかったです／イAくなかったです
+A tadinya bukan/tidak …
+O Semua bertumpu pada ない yang berubah seperti KSい: ない → なかった.
+F Negatif lampau. Bentuk rapi: ～じゃありませんでした.
+R KB・KSな + じゃなかったです ;; KSい（い → くなかった） + です
+C テストは難[むずか]しくなかったです。 ;; Ujiannya tidak sulit.
+## 18
+@ V-たいです
+A ingin …
+O たい menempel pada batang ます dan hasilnya berubah seperti KSい: たくないです, たかったです.
+F Keinginan diri sendiri, atau menanyakan keinginan lawan bicara. Hindari menanyai atasan secara langsung dengan ～たいですか.
+R KK bentuk ます dicoret + たいです
+C 日本[にほん]の温泉[おんせん]に入[はい]りたいです。 ;; Saya ingin berendam di onsen.
+@ どこかV-ます
+A … ke suatu tempat
+O Kata tanya + か = "suatu / entah". どこか = suatu tempat, 何[なに]か = sesuatu.
+F Dipakai bila tempatnya belum tentu.
+R どこか + KK
+C 休[やす]みに、どこか行[い]きたいです。 ;; Saat libur saya ingin pergi ke suatu tempat.
+@ S1。あと、S2
+A …. Oh ya, …
+O あと berarti "sesudah/sisanya".
+F Menambah satu hal lagi dalam percakapan santai.
+R kalimat1。あと、kalimat2。
+C 京都[きょうと]へ行[い]きたいです。あと、奈良[なら]も見[み]たいです。 ;; Saya ingin ke Kyoto. Satu lagi, Nara juga.
+@ 【tempat】へ行[い]きます
+A pergi ke …
+O へ (dibaca え) menunjukkan arah. に menekankan titik tiba.
+F Dalam percakapan sehari-hari keduanya hampir sama.
+R tempat + へ + 行[い]きます
+C 来月[らいげつ]、広島[ひろしま]へ行[い]きます。 ;; Bulan depan saya ke Hiroshima.
+@ S1。それから、S2
+A …. Setelah itu, …
+O それ (itu) + から (dari) = "dari situ".
+F Mengurutkan kegiatan.
+R kalimat1。それから、kalimat2。
+C 買[か]い物[もの]をしました。それから、映画[えいが]を見[み]ました。 ;; Saya berbelanja. Setelah itu menonton film.
+@ S1。それに、S2／S1。でも、S2
+A … dan lagi … ／ … tetapi …
+O それに = "kepada itu (ditambah)". でも = "walau begitu".
+F それに menambah poin searah; でも membalik arah.
+R kalimat1。それに、kalimat2。 ;; kalimat1。でも、kalimat2。
+C ホテルは安[やす]かったです。でも、駅[えき]から遠[とお]かったです。 ;; Hotelnya murah. Tapi jauh dari stasiun.

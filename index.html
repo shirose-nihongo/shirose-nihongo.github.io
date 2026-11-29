@@ -3414,7 +3414,9 @@ window.showMateri = async (tipe, idx, vno) => {
         ${kana && kana !== pola ? `<div class="readings"><div class="r">${kana}</div></div>` : ""}
         ${baru ? `
         <div class="bp-sec"><div class="bp-h">Arti</div><div class="bp-b"><b>${_ruby(it.arti || "")}</b></div></div>
-        <div class="bp-sec"><div class="bp-h">Penjelasan</div><div class="bp-b">${_ruby(penjelasan)}</div></div>
+        ${it.nanti ? `<div class="bp-sec"><div class="bp-h">⏳ Belum perlu dipelajari mendalam</div><div class="bp-b">${_ruby(it.nanti)}</div></div>` : ""}
+        ${it.asal ? `<div class="bp-sec"><div class="bp-h">Asal-usul Bentuk</div><div class="bp-b">${_ruby(it.asal)}</div></div>` : ""}
+        <div class="bp-sec"><div class="bp-h">${it.asal ? "Fungsi" : "Penjelasan"}</div><div class="bp-b">${_ruby(penjelasan)}</div></div>
         <div class="bp-sec"><div class="bp-h">Rumus Bunpou</div><ul class="bp-rumus">${rumus.map(r => `<li>${_ruby(r)}</li>`).join("")}</ul>${_kk.length ? `<div class="kk-inline" data-kk="${_kk.join(",")}"></div>` : ""}${_kkBtn}</div>
         <div class="bp-sec"><div class="bp-h">Contoh</div>${contohHtml}</div>` : `
         <div style="font-size:14px; margin:12px 0; line-height:1.6; text-align:left; background:rgba(255,255,255,.04); padding:14px; border-radius:10px; white-space:pre-wrap;">${_ruby(penjelasan)}</div>

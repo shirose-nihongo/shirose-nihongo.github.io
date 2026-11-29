@@ -1,0 +1,487 @@
+## 1
+@ N1というN2
+A N2 yang bernama N1
+O と (kutipan) + いう (disebut): "N2 yang disebut N1".
+F Memperkenalkan nama yang mungkin belum dikenal lawan bicara.
+R KB1（nama） + という + KB2（jenis）
+C 私[わたし]はマランという町[まち]から来[き]ました。 ;; Saya dari kota bernama Malang.
+@ V-たばかりです
+A baru saja …
+O ばかり asalnya "kira-kira / hanya". "Hanya sampai pada selesai melakukan".
+F Terasa baru menurut pembicara, walaupun sudah beberapa minggu. Beda dengan たところ yang benar-benar detik itu.
+R KK bentuk た + ばかりです
+C 先月[せんげつ]、この仕事[しごと]を始[はじ]めたばかりです。 ;; Saya baru mulai pekerjaan ini bulan lalu.
+@ V-ていました
+A dulu …
+O Lampau dari ～ています (Shokyuu 1 Bab 1).
+F Pekerjaan atau kebiasaan di masa lalu yang berlangsung selama suatu periode.
+R KK bentuk て + いました
+C 国[くに]では、レストランで働[はたら]いていました。 ;; Di negara asal saya dulu bekerja di restoran.
+@ それ／そこ（merujuk ucapan）
+A itu / di sana (yang barusan disebut)
+O こそあど juga menunjuk hal di dalam percakapan, bukan hanya benda yang terlihat.
+F Mengacu pada hal yang baru disebut dan belum diketahui bersama. Kalau sama-sama sudah tahu, dipakai あれ／あそこ.
+R sebut dulu hal itu → それ / そこ
+C 駅前[えきまえ]に新[あたら]しい店[みせ]があります。そこはパンがおいしいです。 ;; Di depan stasiun ada toko baru. Di sana rotinya enak.
+## 2
+@ N1はN2が～です②（ciri orang）
+A (orang itu) N2-nya …
+O Pola は・が dari Shokyuu 1 Bab 9, kini untuk ciri fisik.
+F Menggambarkan rambut, tinggi badan, dan sebagainya.
+R orang + は + bagian + が + KS + です
+C 兄[あに]は背[せ]が高[たか]いです。 ;; Kakak saya tinggi.
+@ V-ている＋人[ひと]
+A orang yang sedang/memakai …
+O Kalimat penerang berbentuk biasa diletakkan di depan 人[ひと] (Shokyuu 1 Bab 15).
+F ている bisa berarti sedang berlangsung (本[ほん]を読[よ]んでいる) atau hasil yang masih menempel (めがねをかけている).
+R KK bentuk て + いる + 人[ひと]
+C 窓[まど]の近[ちか]くで電話[でんわ]している人[ひと]が山田[やまだ]さんです。 ;; Orang yang menelepon dekat jendela itu Pak Yamada.
+@ Sよ
+A … lho
+O よ di akhir kalimat menyodorkan informasi kepada pendengar.
+F Untuk hal yang belum diketahui lawan bicara. Bila terlalu sering terdengar mendikte.
+R kalimat + よ
+C 受付[うけつけ]は2階[かい]ですよ。 ;; Resepsionisnya di lantai 2, lho.
+@ Sし、～
+A sudah …, lagi pula …
+O し menyambung alasan atau sifat sambil memberi kesan masih ada yang lain.
+F Menyampaikan penilaian dengan alasan bertumpuk.
+R bentuk biasa/sopan + し、～ ;; KB・KSな + だし
+C あの歌手[かしゅ]は声[こえ]がいいし、ダンスも上手[じょうず]です。 ;; Penyanyi itu suaranya bagus, menarinya juga pandai.
+## 3
+@ S1ので、S2
+A karena …, …
+O の (membendakan) + で (sebab).
+F Alasan yang terdengar objektif dan sopan, cocok untuk menolak. から lebih tegas.
+R bentuk biasa/sopan + ので ;; KB・KSな + なので
+C このあと仕事[しごと]なので、お酒[さけ]は飲[の]めません。 ;; Habis ini saya kerja, jadi tidak bisa minum alkohol.
+@ Sよね
+A …, kan?
+O よ (memberi tahu) + ね (minta setuju).
+F Memastikan hal yang menurut pembicara benar.
+R kalimat + よね
+C この料理[りょうり]、卵[たまご]が入[はい]っていますよね。 ;; Masakan ini ada telurnya, kan?
+@ Nで～（pilihan）
+A (saya) yang N saja
+O で membatasi pilihan: "dengan N".
+F Menjawab saat ditawari beberapa pilihan.
+R KB pilihan + でお願[ねが]いします
+C Ａ：ホットとアイスがございます。Ｂ：アイスでお願[ねが]いします。 ;; A: Ada panas dan dingin. B: Yang dingin saja.
+@ ～のは、Nです
+A yang … adalah N
+O の menggantikan kata benda ("yang"), lalu dijadikan topik.
+F Menonjolkan jawaban di akhir kalimat.
+R KK bentuk kamus・KSい・KSな（な） + のは + KB + です
+C この店[みせ]でいちばん安[やす]いのは、うどんです。 ;; Yang paling murah di sini udon.
+## 4
+@ Nなら、～
+A kalau soal N, …
+O なら dari ならば, bentuk pengandaian lama dari だ.
+F Menanggapi topik lawan bicara lalu memberi saran.
+R KB + なら、～
+C すしなら、駅[えき]の前[まえ]の店[みせ]がいいですよ。 ;; Kalau sushi, toko depan stasiun bagus.
+@ V-て／V-ないで（cara）
+A dengan (tanpa) …
+O Bentuk て menjelaskan cara. ないで adalah versi "tanpa".
+F Menjelaskan cara makan atau memakai.
+R KK bentuk て、～ ;; KK bentuk ない + で、～
+C しょうゆをつけないで、そのまま食[た]べてください。 ;; Makanlah langsung tanpa kecap asin.
+@ V-ちゃだめです
+A tidak boleh …
+O ては melebur dalam lisan menjadi ちゃ; では menjadi じゃ. だめ = tidak boleh.
+F Larangan akrab. Hati-hati memakainya kepada atasan.
+R KK bentuk て（て → ちゃ / で → じゃ） + だめです
+C それ、まだ食[た]べちゃだめですよ。 ;; Itu belum boleh dimakan.
+@ V-てから、～
+A setelah …, baru …
+O て + から (sejak/dari).
+F Menekankan urutan: yang pertama harus selesai dulu.
+R KK bentuk て + から、～
+C 手[て]を洗[あら]ってから、料理[りょうり]を始[はじ]めます。 ;; Setelah cuci tangan, baru mulai memasak.
+@ S1が、S2
+A …, tetapi …
+O が sebagai penyambung dua kalimat yang bertentangan.
+F Versi けど yang lebih resmi.
+R kalimat1 + が、kalimat2
+C このホテルは古[ふる]いですが、とてもきれいです。 ;; Hotel ini tua, tetapi sangat bersih.
+## 5
+@ V-（られ）ます：可能形[かのうけい]①
+A bisa …
+O Bentuk potensial meringkas "bisa". Kelompok 1 berubah bunyi ke え (読[よ]む → 読[よ]める). Kelompok 2 memakai られる. Hasilnya menjadi kata kerja Kelompok 2. Maknanya sama dengan ～ことができます, hanya lebih ringkas dan lisan.
+F Menyatakan yang bisa dilakukan. Objek sering ditandai が.
+R Kelompok 1: bunyi う → え + る（行[い]く → 行[い]ける） ;; Kelompok 2: る → られる（食[た]べる → 食[た]べられる） ;; Kelompok 3: できる / 来[こ]られる
+C この町[まち]では、おいしい魚[さかな]が食[た]べられます。 ;; Di kota ini bisa makan ikan enak.
+@ ～ところ
+A tempat yang …
+O ところ = tempat. Diterangkan oleh kalimat bentuk biasa di depannya.
+F Mencari atau menjelaskan jenis tempat.
+R bentuk biasa + ところ
+C 子[こ]どもが泳[およ]げるところはありますか。 ;; Ada tempat anak-anak bisa berenang?
+@ Sって聞[き]きました／言[い]っていました
+A saya dengar … ／ katanya …
+O って adalah bentuk lisan dari と (kutipan).
+F Menyampaikan kabar atau ucapan orang secara santai.
+R bentuk biasa + って聞[き]きました / 言[い]っていました
+C あの映画[えいが]、おもしろいって聞[き]きました。 ;; Saya dengar film itu seru.
+@ 【kata tanya】V-たらいいですか
+A sebaiknya … bagaimana?
+O たら (kalau sudah) + いい (baik).
+F Minta saran.
+R kata tanya + KK bentuk た + らいいですか
+C 切符[きっぷ]はどこで買[か]ったらいいですか。 ;; Tiketnya sebaiknya beli di mana?
+@ V-た／V-ないほうがいいです
+A sebaiknya (jangan) …
+O ほう (pihak) + いい: pihak itu lebih baik. Saran positif memakai bentuk た, saran negatif bentuk ない.
+F Saran yang cukup kuat.
+R KK bentuk た + ほうがいいです ;; KK bentuk ない + ほうがいいです
+C 週末[しゅうまつ]は混[こ]むので、予約[よやく]したほうがいいですよ。 ;; Akhir pekan ramai, sebaiknya pesan dulu.
+## 6
+@ V-るつもりです
+A berniat …
+O つもり = perkiraan/niat dalam hati.
+F Rencana yang sudah dipikirkan pembicara.
+R KK bentuk kamus / bentuk ない + つもりです
+C 夏休[なつやす]みは、北海道[ほっかいどう]を旅行[りょこう]するつもりです。 ;; Libur musim panas saya berniat keliling Hokkaido.
+@ V-（られ）て、～／V-（られ）なくて、～
+A (bisa) … sehingga … ／ karena tidak bisa …
+O Bentuk potensial (Bab 5) + bentuk て sebab (Shokyuu 1 Bab 14).
+F Diikuti perasaan: よかった, 残念[ざんねん].
+R potensial て + perasaan ;; potensial ない（い → くて） + perasaan
+C みんなに会[あ]えなくて、残念[ざんねん]でした。 ;; Sayang tidak bisa bertemu semuanya.
+@ S1し、S2し、～
+A sudah …, … pula, …
+O し dari Bab 2, kini dipakai berpasangan.
+F Mendaftar alasan.
+R bentuk biasa + し、bentuk biasa + し、kesimpulan
+C 天気[てんき]もよかったし、料理[りょうり]もおいしかったし、最高[さいこう]でした。 ;; Cuacanya bagus, makanannya enak, pokoknya mantap.
+@ V-る／V-ている／V-た＋とき
+A saat akan / sedang / sudah …
+O とき adalah kata benda; kala di depannya menunjukkan urutan terhadap kejadian utama.
+F る: sebelum selesai. ている: sedang. た: setelah selesai.
+R KK bentuk kamus + とき ;; KK ～ている + とき ;; KK bentuk た + とき
+C 京都[きょうと]へ行[い]ったとき、この写真[しゃしん]を撮[と]りました。 ;; Foto ini saya ambil waktu (sudah sampai) di Kyoto.
+@ 【orang】と【jumlah】で
+A bersama …, … orang
+O で menandai jumlah pelaku sebagai satu kelompok.
+F Menyebut rombongan.
+R orang + と + jumlah orang + で
+C 同僚[どうりょう]と3人[にん]で行[い]きました。 ;; Saya pergi bertiga dengan rekan kerja.
+## 7
+@ ～たら、～
+A kalau/setelah …, …
+O Bentuk た + ら (dari ならば lama untuk pengandaian).
+F Pengandaian paling serbaguna; bagian belakang boleh ajakan atau permintaan, berbeda dengan と.
+R bentuk lampau biasa + ら ;; 例: 降[ふ]ったら / 暑[あつ]かったら / 暇[ひま]だったら
+C 仕事[しごと]が早[はや]く終[お]わったら、祭[まつ]りに行[い]きましょう。 ;; Kalau kerja cepat selesai, ayo ke festival.
+@ V-（ら）れます：受身[うけみ]①（pengumuman）
+A di-… (acara diadakan)
+O Bentuk pasif berasal dari akhiran lama る・らる. Kelompok 1: bunyi あ + れる.
+F Di pengumuman, yang penting adalah acaranya, bukan penyelenggaranya.
+R Kelompok 1: bunyi あ + れる（行[おこな]う → 行[おこな]われる） ;; Kelompok 2: る → られる ;; Kelompok 3: される / 来[こ]られる
+C 来月[らいげつ]、公園[こうえん]で花火[はなび]大会[たいかい]が開[ひら]かれます。 ;; Bulan depan pesta kembang api diadakan di taman.
+@ V-（られ）ます：可能形[かのうけい]②
+A bisa …
+O Ulangan bentuk potensial (Bab 5).
+F Dipakai untuk meyakinkan orang bahwa ia bisa ikut.
+R KK bentuk potensial
+C この料理[りょうり]は簡単[かんたん]だから、すぐ作[つく]れますよ。 ;; Masakan ini mudah, langsung bisa dibuat.
+## 8
+@ もうV-ました／まだV-ていません
+A sudah … ／ belum …
+O まだ = masih. "Masih dalam keadaan belum melakukan", karena itu memakai ～ていません, bukan ～ません.
+F Menanyakan perkembangan.
+R もう + KK ました ;; まだ + KK bentuk て + いません
+C 申[もう]し込[こ]みは、まだしていません。 ;; Saya belum mendaftar.
+@ まだV-ます
+A masih …
+O まだ + positif = keadaan berlanjut.
+F Memastikan sesuatu belum berakhir.
+R まだ + KK（ています / ます）
+C 受付[うけつけ]は、まだやっていますか。 ;; Pendaftaran masih buka?
+@ 【kata tanya】＋S（bentuk biasa）か、～
+A (tahu/tidak) apa/kapan …
+O Pertanyaan disisipkan ke dalam kalimat lain; か menandai bagian tanyanya.
+F Untuk "apakah Anda tahu jam berapa …?"
+R kata tanya + bentuk biasa + か、～
+C 会場[かいじょう]がどこか、知[し]っていますか。 ;; Tahu tempat acaranya di mana?
+## 9
+@ ～んですか
+A memangnya …?
+O のですか: meminta penjelasan atas sesuatu yang menarik perhatian.
+F Bertanya dengan rasa ingin tahu. Bisa terdengar menuntut bila nadanya keras.
+R bentuk biasa + んですか ;; KB・KSな + なんですか
+C お正月[しょうがつ]は、何[なに]をするんですか。 ;; Tahun baru biasanya melakukan apa?
+@ Nしか＋negatif
+A hanya N (kurang)
+O しか selalu berpasangan dengan negatif: "selain N, tidak".
+F Bernada merasa kurang.
+R KB / jumlah + しか + KK negatif
+C 休[やす]みは2日[ふつか]しかありません。 ;; Liburnya cuma dua hari.
+@ Nだけ
+A hanya N
+O だけ dari 丈[たけ] "ukuran/batas".
+F Netral, memakai kalimat positif.
+R KB / jumlah + だけ
+C 朝[あさ]はコーヒーだけ飲[の]みます。 ;; Pagi saya hanya minum kopi.
+@ V-たりして、～
+A melakukan semacam …
+O ～たり (Shokyuu 1 Bab 16) + して.
+F Memberi contoh isi kegiatan.
+R KK bentuk た + りして、～
+C 家族[かぞく]とゲームをしたりして、楽[たの]しく過[す]ごしました。 ;; Antara lain main gim dengan keluarga, menyenangkan.
+@ V-なくちゃならない
+A harus …
+O なくては melebur menjadi なくちゃ.
+F Versi lisan dari ～なければならない.
+R KK bentuk ない（ない → なくちゃならない）
+C 年末[ねんまつ]は部屋[へや]を掃除[そうじ]しなくちゃならないんです。 ;; Akhir tahun harus bersih-bersih kamar.
+@ V-れます：可能形[かのうけい]③（ら抜[ぬ]き）
+A bisa … (lisan)
+O Dalam lisan, ら pada られる Kelompok 2 dan 来[く]る sering dibuang. Ini juga membedakannya dari bentuk pasif.
+F Dengar dan pahami. Di tulisan resmi dan ujian, bentuk lengkap lebih aman.
+R 見[み]られる → 見[み]れる ;; 食[た]べられる → 食[た]べれる ;; 来[こ]られる → 来[こ]れる
+C 駅[えき]から花火[はなび]が見[み]れましたよ。 ;; Dari stasiun bisa lihat kembang api.
+@ S＋人[ひと]が～／人[ひと]も～
+A (banyak/ada) orang yang …
+O Kalimat penerang + 人[ひと].
+F Menceritakan kebiasaan sebagian orang.
+R bentuk biasa + 人[ひと]が多[おお]いです ;; bentuk biasa + 人[ひと]もいます
+C 正月[しょうがつ]は、旅行[りょこう]する人[ひと]もいます。 ;; Saat tahun baru ada juga yang berwisata.
+@ V-ながら、～
+A sambil …
+O ながら menempel pada batang ます.
+F Dua kegiatan oleh orang yang sama; yang utama ditaruh di belakang.
+R KK bentuk ます dicoret + ながら
+C 音楽[おんがく]を聞[き]きながら、掃除[そうじ]します。 ;; Saya bersih-bersih sambil mendengar musik.
+@ Nによって
+A tergantung / berbeda menurut N
+O よる (因[よ]る) = bergantung pada.
+F Biasanya diikuti 違[ちが]います.
+R KB + によって
+C あいさつの仕方[しかた]は、国[くに]によって違[ちが]います。 ;; Cara memberi salam berbeda menurut negaranya.
+## 10
+@ 【kata tanya】V-ばいいですか
+A sebaiknya … bagaimana?
+O ば adalah pengandaian: bunyi う diubah ke え + ば.
+F Sama fungsinya dengan ～たらいいですか (Bab 5).
+R Kelompok 1: bunyi う → え + ば（行[い]く → 行[い]けば） ;; Kelompok 2: る → れば ;; Kelompok 3: すれば / 来[く]れば
+C お祝[いわ]いは、何[なに]を持[も]って行[い]けばいいですか。 ;; Untuk selamatan sebaiknya bawa apa?
+@ V-てはいけません／ちゃだめです
+A dilarang …
+O ては (kalau sampai melakukan) + いけない (tidak bisa dibiarkan).
+F てはいけません resmi; ちゃだめ akrab.
+R KK bentuk て + はいけません
+C ここに車[くるま]を止[と]めてはいけません。 ;; Dilarang parkir di sini.
+@ V-なくちゃ
+A harus … nih
+O Potongan dari なくちゃならない (Bab 9).
+F Sering untuk mengingatkan diri sendiri.
+R KK bentuk ない（ない → なくちゃ）
+C もう7時[じ]だ。起[お]きなくちゃ。 ;; Sudah jam 7. Harus bangun.
+@ V-る／V-ないように、～
+A supaya (tidak) …
+O よう (様) + に: "ke arah keadaan itu".
+F Tujuan berupa keadaan yang tidak dikendalikan langsung: bentuk potensial, ない, わかる. Bandingkan ために (Bab 18).
+R KK bentuk kamus / bentuk ない + ように
+C 忘[わす]れないように、メモしておきます。 ;; Saya catat supaya tidak lupa.
+@ V-（ら）れます：受身[うけみ]②（orang menerima tindakan）
+A di-… oleh seseorang
+O Pasif (Bab 7), kini subjeknya orang yang terkena.
+F Pelaku ditandai に.
+R korban は + pelaku に + KK bentuk pasif
+C 私[わたし]は店長[てんちょう]にほめられました。 ;; Saya dipuji manajer toko.
+@ S（bentuk biasa）の？
+A …, ya? (akrab)
+O Versi akrab dari んですか.
+F Meminta penjelasan kepada teman.
+R bentuk biasa + の？ ;; KB・KSな + なの？
+C どうして来[こ]なかったの？ ;; Kenapa tidak datang?
+@ V-なきゃ
+A harus …
+O なければ melebur menjadi なきゃ.
+F Paling santai di antara bentuk "harus".
+R KK bentuk ない（なければ → なきゃ）
+C あした早[はや]いから、もう寝[ね]なきゃ。 ;; Besok pagi-pagi, harus tidur sekarang.
+## 11
+@ V-てみてもいいですか
+A boleh saya coba …?
+O てみる (coba) + てもいい (boleh).
+F Minta izin mencoba di toko.
+R KK bentuk て + みてもいいですか
+C このくつ、はいてみてもいいですか。 ;; Boleh coba sepatu ini?
+@ ナA／イA＋すぎます
+A terlalu …
+O すぎる (Shokyuu 1 Bab 16) pada batang kata sifat.
+F Menyatakan kelebihan yang jadi masalah.
+R KSい（buang い）・KSな + すぎます
+C このズボンは長[なが]すぎます。 ;; Celana ini terlalu panjang.
+@ ナAなの／イAいの（yang …）
+A yang …
+O の menggantikan kata benda yang sudah jelas.
+F Saat mencari barang dengan ciri lain.
+R KSい + の ;; KSな + なの
+C もっと軽[かる]いのはありますか。 ;; Ada yang lebih ringan?
+@ NをV-（ら）れます：受身[うけみ]③（milik terkena）
+A (saya) di-… barangnya
+O Pasif Jepang bisa menyatakan kerugian: orangnya jadi subjek, barangnya tetap を.
+F Dipakai saat kecurian atau barang dirusak. Kalimat 私[わたし]のさいふは盗[ぬす]まれました kurang wajar untuk maksud ini.
+R korban は +（pelaku に）+ barang を + pasif
+C 電車[でんしゃ]で、さいふを盗[ぬす]まれました。 ;; Dompet saya dicopet di kereta.
+@ S（bentuk biasa）かもしれません
+A mungkin …
+O か (entah) + も + しれない (tidak bisa diketahui).
+F Dugaan dengan keyakinan rendah.
+R bentuk biasa + かもしれません（KB・KSな tanpa だ）
+C 電車[でんしゃ]に忘[わす]れたかもしれません。 ;; Mungkin tertinggal di kereta.
+@ V-てしまいました
+A terlanjur …
+O しまう = menyimpan/membereskan; setelah て berarti "sudah tuntas, tak bisa ditarik". Lisan: ちゃった.
+F Penyesalan atau kejadian yang tidak diinginkan.
+R KK bentuk て + しまいました
+C パスワードを忘[わす]れてしまいました。 ;; Saya lupa kata sandinya.
+## 12
+@ V-るまで、～
+A sampai …
+O まで (batas) dengan kata kerja bentuk kamus.
+F Menyatakan lamanya sebelum sesuatu terjadi.
+R KK bentuk kamus + まで
+C 部品[ぶひん]が届[とど]くまで、1週間[しゅうかん]かかりました。 ;; Butuh seminggu sampai suku cadangnya tiba.
+@ V-やすいです／V-にくいです
+A mudah … ／ sulit …
+O やすい (gampang) dan にくい (dari 難[にく]い, sulit) menempel pada batang ます.
+F Menilai kemudahan memakai. Hasilnya berubah seperti KSい.
+R KK bentuk ます dicoret + やすい / にくい
+C このなべは軽[かる]くて、洗[あら]いやすいです。 ;; Panci ini ringan dan mudah dicuci.
+@ N1とN2と、どちらが～か／（N1より）N2のほうが～
+A mana yang lebih …? ／ N2 lebih … daripada N1
+O より = "dari titik pembanding"; ほう = pihak.
+F Membandingkan dua barang.
+R N1 と N2 と、どちらが + KS + ですか ;; N1 より N2 のほうが + KS + です
+C こちらより、あちらのほうが静[しず]かですよ。 ;; Yang sana lebih senyap daripada yang ini.
+## 13
+@ V-（ら）れます：受身[うけみ]④（bangunan, benda）
+A di-… (sejarah benda)
+O Pasif dengan benda sebagai topik.
+F Pelaku tidak penting; yang dibahas bangunan atau karyanya.
+R benda は + KK bentuk pasif
+C このお寺[てら]は、400年[ねん]前[まえ]に建[た]てられました。 ;; Kuil ini dibangun 400 tahun lalu.
+@ V-てあります
+A sudah di-…
+O て + ある (ada): hasil tindakan seseorang masih ada.
+F Dilakukan dengan sengaja untuk suatu tujuan. Bandingkan: ドアが開[あ]いています (terbuka) ↔ ドアが開[あ]けてあります (sengaja dibuka).
+R KB が + KK transitif bentuk て + あります
+C 机[つくえ]の上[うえ]に地図[ちず]が置[お]いてあります。 ;; Di atas meja sudah disediakan peta.
+@ N1だけじゃなくて、N2も～
+A bukan cuma N1, N2 juga …
+O だけ (hanya) + じゃなくて (bukan) + も (juga).
+F Memperluas informasi.
+R KB1 + だけじゃなくて、KB2 + も
+C 体育館[たいいくかん]だけじゃなくて、プールも使[つか]えます。 ;; Bukan cuma GOR, kolam renang juga bisa dipakai.
+@ Nなら、～（syarat）
+A asalkan N, …
+O なら (Bab 4) sebagai syarat.
+F Membatasi cakupan.
+R KB + なら、～
+C 市内[しない]に住[す]んでいる人[ひと]なら、無料[むりょう]です。 ;; Kalau warga kota, gratis.
+@ 【kata tanya】V-ても、～
+A … mana pun/kapan pun, …
+O て + も (walaupun) dengan kata tanya = tanpa kecuali.
+F Menyatakan hasilnya sama saja.
+R kata tanya + KK bentuk て + も
+C この券[けん]は、いつ使[つか]ってもいいです。 ;; Tiket ini boleh dipakai kapan saja.
+## 14
+@ ナAに／イAく＋V
+A … secara …
+O Bentuk keterangan kata sifat (sama dengan ～くなる／になる).
+F Menjelaskan bagaimana tindakan dilakukan.
+R KSい（い → く） + KK ;; KSな + に + KK
+C 前髪[まえがみ]は少[すこ]し短[みじか]くしてください。 ;; Poninya tolong dibuat agak pendek.
+@ Nのために、～
+A demi / untuk N
+O ため (為) = manfaat/tujuan.
+F Menyebut pihak yang diuntungkan.
+R KB + のために
+C 住民[じゅうみん]のために、相談[そうだん]窓口[まどぐち]があります。 ;; Ada loket konsultasi untuk warga.
+## 15
+@ V-たままです
+A tetap dalam keadaan …
+O まま = apa adanya, tanpa diubah.
+F Sering untuk kelalaian: AC masih menyala.
+R KK bentuk た + まま
+C 窓[まど]が開[あ]いたままですよ。 ;; Jendelanya masih terbuka.
+@ V-るのにいいです
+A bagus untuk …
+O の (membendakan) + に (tujuan).
+F Menyebut manfaat suatu benda atau cara.
+R KK bentuk kamus + のにいいです / 便利[べんり]です
+C この箱[はこ]は、書類[しょるい]を分[わ]けるのにいいです。 ;; Kotak ini bagus untuk memilah dokumen.
+## 16
+@ 命令形[めいれいけい]・禁止[きんし]（～な）
+A lakukan! ／ jangan!
+O Perintah langsung tanpa kesopanan. Larangan: bentuk kamus + な.
+F Dipakai dalam keadaan darurat, di papan tanda, atau saat menyemangati. Di sehari-hari terdengar kasar.
+R Kelompok 1: bunyi う → え（行[い]く → 行[い]け） ;; Kelompok 2: る → ろ（逃[に]げる → 逃[に]げろ） ;; Kelompok 3: しろ / 来[こ]い ;; Larangan: KK bentuk kamus + な
+C 火事[かじ]だ！早[はや]く逃[に]げろ！エレベーターは使[つか]うな！ ;; Kebakaran! Cepat lari! Jangan pakai lift!
+H Yang penting paham saat mendengar atau membaca. Tidak perlu dipakai bicara.
+@ V-ないようにしてください
+A usahakan jangan …
+O ように (Bab 10) + してください.
+F Imbauan yang halus.
+R KK bentuk ない + ようにしてください
+C 非常口[ひじょうぐち]の前[まえ]に、物[もの]を置[お]かないようにしてください。 ;; Usahakan jangan menaruh barang di depan pintu darurat.
+@ V-（られ）なくなります
+A jadi tidak bisa …
+O ない → なく + なる (Shokyuu 1 Bab 3).
+F Perubahan menuju keadaan tidak bisa.
+R KK bentuk potensial ない（い → くなります）
+C 停電[ていでん]すると、エレベーターが使[つか]えなくなります。 ;; Kalau listrik padam, lift jadi tidak bisa dipakai.
+@ Sても、～
+A walaupun …, …
+O て + も.
+F Hasil yang berlawanan dengan dugaan.
+R KK bentuk て + も ;; KSい（くても） ;; KB・KSな + でも
+C 雨[あめ]が降[ふ]っても、訓練[くんれん]は行[おこな]います。 ;; Walaupun hujan, latihan tetap diadakan.
+@ V（bentuk biasa）かどうか、～
+A apakah … atau tidak
+O か + どうか (bagaimana).
+F Menyisipkan pertanyaan ya/tidak ke dalam kalimat.
+R bentuk biasa + かどうか（KB・KSな tanpa だ）
+C 電車[でんしゃ]が動[うご]いているかどうか、調[しら]べます。 ;; Saya cek keretanya jalan atau tidak.
+## 17
+@ V-（られ）るようになりました
+A sekarang jadi (bisa) …
+O よう (keadaan) + になる (menjadi). Rangkaian perubahan: KB/KSな＋になる, KSい＋くなる, KK＋ようになる.
+F Perubahan kemampuan atau kebiasaan setelah proses.
+R KK bentuk potensial（bentuk kamus） + ようになりました
+C 日本語[にほんご]で電話[でんわ]できるようになりました。 ;; Sekarang saya sudah bisa menelepon dalam bahasa Jepang.
+## 18
+@ V-（よ）うと思[おも]います／思[おも]っています
+A saya bermaksud …
+O Bentuk volisional (行[い]こう) berasal dari akhiran lama む yang menjadi う. と menandai isi pikiran.
+F 思[おも]います: keputusan yang baru muncul; 思[おも]っています: niat yang sudah lama dipikirkan.
+R Kelompok 1: bunyi う → お + う（行[い]く → 行[い]こう） ;; Kelompok 2: る → よう ;; Kelompok 3: しよう / 来[こ]よう
+C 来年[らいねん]、試験[しけん]を受[う]けようと思[おも]っています。 ;; Tahun depan saya bermaksud ikut ujian.
+@ V-るために、～
+A untuk …
+O ため (tujuan) dengan kata kerja bentuk kamus.
+F Tujuan yang dikendalikan sendiri. Untuk keadaan (bisa, tidak …) pakai ように.
+R KK bentuk kamus + ために
+C 車[くるま]を買[か]うために、貯金[ちょきん]しています。 ;; Saya menabung untuk membeli mobil.
+@ V-てあげます
+A melakukan untuk (orang lain)
+O あげる (memberi) yang diberikan adalah perbuatan.
+F Hati-hati: kepada orang yang dituju langsung bisa terdengar mengungkit jasa.
+R KK bentuk て + あげます
+C 妹[いもうと]に日本語[にほんご]を教[おし]えてあげます。 ;; Saya mengajari adik bahasa Jepang.
+@ V-てもらいます
+A menerima bantuan …
+O もらう (menerima) yang diterima adalah perbuatan.
+F Pelaku ditandai に; nada berterima kasih.
+R pemberi に + KK bentuk て + もらいます
+C 先輩[せんぱい]に仕事[しごと]を手伝[てつだ]ってもらいました。 ;; Saya dibantu senior mengerjakan tugas.
+@ V-てくれます
+A (dia) melakukan untuk saya
+O くれる (memberi ke saya).
+F Subjeknya pemberi bantuan.
+R pemberi が + KK bentuk て + くれます
+C 大家[おおや]さんがごみの出[だ]し方[かた]を教[おし]えてくれました。 ;; Pemilik kontrakan mengajari saya cara membuang sampah.

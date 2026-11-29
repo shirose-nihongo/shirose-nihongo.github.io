@@ -1,939 +1,1497 @@
 [
-{
-"no": 1,
-"pola": "～てから／～ています（lama tinggal）",
-"kata": "～てから／～ています（lama tinggal）",
-"kana": "～てから／～ています（lama tinggal）",
-"arti": "Durasi sejak suatu kejadian: 〜て + から + 〜ぐらい. Menyatakan kondisi berlanjut dengan ～ています.",
-"penjelasan": "Durasi sejak suatu kejadian: 〜て + から + 〜ぐらい. Menyatakan kondisi berlanjut dengan ～ています.",
-"note": "",
-"contoh": "日本[にほん]に来[き]て1年[いちねん]ぐらいです。",
-"arti_contoh": "Sudah sekitar setahun sejak saya datang ke Jepang.",
-"bab": 1,
-"kk": [
-"te"
-]
-},
-{
-"no": 2,
-"pola": "～ことがあります（pengalaman）",
-"kata": "～ことがあります（pengalaman）",
-"kana": "～ことがあります（pengalaman）",
-"arti": "Bentuk た + ことがある: pernah melakukan sesuatu.",
-"penjelasan": "Bentuk た + ことがある: pernah melakukan sesuatu.",
-"note": "",
-"contoh": "富士山[ふじさん]に登[のぼ]ったことがあります。",
-"arti_contoh": "Saya pernah mendaki Gunung Fuji.",
-"bab": 1,
-"kk": []
-},
-{
-"no": 3,
-"pola": "お久[ひさ]しぶりです",
-"kata": "お久[ひさ]しぶりです",
-"kana": "お久しぶりです",
-"arti": "Sapaan saat bertemu lagi setelah lama.",
-"penjelasan": "Sapaan saat bertemu lagi setelah lama.",
-"note": "",
-"contoh": "お久[ひさ]しぶりです。お元気[げんき]ですか？",
-"arti_contoh": "Lama tidak bertemu. Apa kabar?",
-"bab": 1,
-"kk": []
-},
-{
-"no": 4,
-"pola": "趣味[しゅみ]は～ことです",
-"kata": "趣味[しゅみ]は～ことです",
-"kana": "趣味は～ことです",
-"arti": "Kata kerja bentuk kamus + こと mengubah kegiatan jadi kata benda.",
-"penjelasan": "Kata kerja bentuk kamus + こと mengubah kegiatan jadi kata benda.",
-"note": "",
-"contoh": "趣味[しゅみ]は料理[りょうり]をすることです。",
-"arti_contoh": "Hobi saya adalah memasak.",
-"bab": 2,
-"kk": [
-"jisho"
-]
-},
-{
-"no": 5,
-"pola": "～たり～たりします",
-"kata": "～たり～たりします",
-"kana": "～たり～たりします",
-"arti": "Menyebut beberapa kegiatan contoh: V-た + り, V-た + り + する.",
-"penjelasan": "Menyebut beberapa kegiatan contoh: V-た + り, V-た + り + する.",
-"note": "",
-"contoh": "休[やす]みの日[ひ]は、本[ほん]を読[よ]んだり映画[えいが]を見[み]たりします。",
-"arti_contoh": "Di hari libur saya membaca buku atau menonton film.",
-"bab": 2,
-"kk": [
-"ta"
-]
-},
-{
-"no": 6,
-"pola": "～のが好[す]きです／～が上手[じょうず]です",
-"kata": "～のが好[す]きです／～が上手[じょうず]です",
-"kana": "～のが好きです／～が上手です",
-"arti": "Menyatakan suka/mahir melakukan kegiatan: bentuk kamus + の + が好き／上手.",
-"penjelasan": "Menyatakan suka/mahir melakukan kegiatan: bentuk kamus + の + が好き／上手.",
-"note": "",
-"contoh": "歌[うた]うのが好[す]きです。",
-"arti_contoh": "Saya suka bernyanyi.",
-"bab": 2,
-"kk": [
-"jisho"
-]
-},
-{
-"no": 7,
-"pola": "～ます（kejadian alami）",
-"kata": "～ます（kejadian alami）",
-"kana": "～ます（kejadian alami）",
-"arti": "Menjelaskan kejadian musiman/alami: 春[はる]は桜[さくら]の花[はな]が咲[さ]きます.",
-"penjelasan": "Menjelaskan kejadian musiman/alami: 春[はる]は桜[さくら]の花[はな]が咲[さ]きます.",
-"note": "",
-"contoh": "春[はる]は桜[さくら]の花[はな]が咲[さ]きます。",
-"arti_contoh": "Pada musim semi bunga sakura mekar.",
-"bab": 3,
-"kk": []
-},
-{
-"no": 8,
-"pola": "～と、～（bila… maka…）",
-"kata": "～と、～（bila… maka…）",
-"kana": "～と、～（bila… maka…）",
-"arti": "Bentuk kamus + と: kejadian pasti terjadi bila syarat terpenuhi.",
-"penjelasan": "Bentuk kamus + と: kejadian pasti terjadi bila syarat terpenuhi.",
-"note": "",
-"contoh": "春[はる]になると、暖[あたた]かくなります。",
-"arti_contoh": "Bila musim semi tiba, menjadi hangat.",
-"bab": 3,
-"kk": [
-"jisho"
-]
-},
-{
-"no": 9,
-"pola": "～は～より～です／～のほうが～です",
-"kata": "～は～より～です／～のほうが～です",
-"kana": "～は～より～です／～のほうが～です",
-"arti": "Perbandingan: A は B より (adj) / A のほうが (adj) です.",
-"penjelasan": "Perbandingan: A は B より (adj) / A のほうが (adj) です.",
-"note": "",
-"contoh": "夏[なつ]は冬[ふゆ]より暑[あつ]いです。",
-"arti_contoh": "Musim panas lebih panas dari musim dingin.",
-"bab": 3,
-"kk": []
-},
-{
-"no": 10,
-"pola": "～ですね（konfirmasi／basa-basi）",
-"kata": "～ですね（konfirmasi／basa-basi）",
-"kana": "～ですね（konfirmasi／basa-basi）",
-"arti": "Partikel ね minta persetujuan lawan bicara, umum dalam obrolan cuaca.",
-"penjelasan": "Partikel ね minta persetujuan lawan bicara, umum dalam obrolan cuaca.",
-"note": "",
-"contoh": "朝[あさ]から暑[あつ]いですね。",
-"arti_contoh": "Sejak pagi sudah panas ya.",
-"bab": 4,
-"kk": []
-},
-{
-"no": 11,
-"pola": "～でしょう／～ます（ramalan）",
-"kata": "～でしょう／～ます（ramalan）",
-"kana": "～でしょう／～ます（ramalan）",
-"arti": "でしょう menyatakan dugaan/prakiraan, dipakai dalam ramalan cuaca.",
-"penjelasan": "でしょう menyatakan dugaan/prakiraan, dipakai dalam ramalan cuaca.",
-"note": "",
-"contoh": "明日[あした]は晴[は]れるでしょう。",
-"arti_contoh": "Besok mungkin cerah.",
-"bab": 4,
-"kk": []
-},
-{
-"no": 12,
-"pola": "～かもしれません",
-"kata": "～かもしれません",
-"kana": "～かもしれません",
-"arti": "Kemungkinan: mungkin saja ～.",
-"penjelasan": "Kemungkinan: mungkin saja ～.",
-"note": "",
-"contoh": "午後[ごご]は雨[あめ]が降[ふ]るかもしれません。",
-"arti_contoh": "Siang mungkin akan hujan.",
-"bab": 4,
-"kk": []
-},
-{
-"no": 13,
-"pola": "～けど／～が（pertentangan lembut）",
-"kata": "～けど／～が（pertentangan lembut）",
-"kana": "～けど／～が（pertentangan lembut）",
-"arti": "Menghubungkan dua pernyataan yang berlawanan secara halus.",
-"penjelasan": "Menghubungkan dua pernyataan yang berlawanan secara halus.",
-"note": "",
-"contoh": "場所[ばしょ]は不便[ふべん]だけど、きれいです。",
-"arti_contoh": "Tempatnya kurang praktis tapi bersih.",
-"bab": 5,
-"kk": []
-},
-{
-"no": 14,
-"pola": "～し、～し（alasan berderet）",
-"kata": "～し、～し（alasan berderet）",
-"kana": "～し、～し（alasan berderet）",
-"arti": "Menyebut beberapa alasan/ciri sekaligus.",
-"penjelasan": "Menyebut beberapa alasan/ciri sekaligus.",
-"note": "",
-"contoh": "安[やす]いし、おいしいです。",
-"arti_contoh": "Murah dan enak.",
-"bab": 5,
-"kk": []
-},
-{
-"no": 15,
-"pola": "～ので／～から（alasan）",
-"kata": "～ので／～から（alasan）",
-"kana": "～ので／～から（alasan）",
-"arti": "Menjelaskan sebab. ので lebih lembut; から lebih langsung.",
-"penjelasan": "Menjelaskan sebab. ので lebih lembut; から lebih langsung.",
-"note": "",
-"contoh": "便利[べんり]なので、よく行[い]きます。",
-"arti_contoh": "Karena praktis, saya sering ke sana.",
-"bab": 5,
-"kk": []
-},
-{
-"no": 16,
-"pola": "～んですが…（pembuka permintaan）",
-"kata": "～んですが…（pembuka permintaan）",
-"kana": "～んですが…（pembuka permintaan）",
-"arti": "Bentuk ん です + が: memberi latar belakang sebelum bertanya atau meminta.",
-"penjelasan": "Bentuk ん です + が: memberi latar belakang sebelum bertanya atau meminta.",
-"note": "",
-"contoh": "そちらに行[い]きたいんですが…",
-"arti_contoh": "Saya ingin pergi ke sana, tetapi…",
-"bab": 6,
-"kk": []
-},
-{
-"no": 17,
-"pola": "～を曲[ま]がる／～をまっすぐ／～で止[と]まる",
-"kata": "～を曲[ま]がる／～をまっすぐ／～で止[と]まる",
-"kana": "～を曲がる／～をまっすぐ／～で止まる",
-"arti": "Petunjuk arah: belok (を), lurus, berhenti di titik.",
-"penjelasan": "Petunjuk arah: belok (を), lurus, berhenti di titik.",
-"note": "",
-"contoh": "次[つぎ]の角[かど]を右[みぎ]に曲[ま]がってください。",
-"arti_contoh": "Belok kanan di tikungan berikut.",
-"bab": 6,
-"kk": []
-},
-{
-"no": 18,
-"pola": "～があります（ciri tempat）",
-"kata": "～があります（ciri tempat）",
-"kana": "～があります（ciri tempat）",
-"arti": "Menerangkan ciri penanda: 白[しろ]くて大[おお]きな家[いえ]があります.",
-"penjelasan": "Menerangkan ciri penanda: 白[しろ]くて大[おお]きな家[いえ]があります.",
-"note": "",
-"contoh": "この先[さき]に白[しろ]くて大[おお]きな家[いえ]があります。",
-"arti_contoh": "Di depan ada rumah putih yang besar.",
-"bab": 6,
-"kk": []
-},
-{
-"no": 19,
-"pola": "～にします（keputusan）",
-"kata": "～にします（keputusan）",
-"kana": "～にします（keputusan）",
-"arti": "Memilih/menentukan sesuatu: kata benda + にする.",
-"penjelasan": "Memilih/menentukan sesuatu: kata benda + にする.",
-"note": "",
-"contoh": "明日[あした]、3時[さんじ]にします。",
-"arti_contoh": "Besok kita tetapkan jam 3.",
-"bab": 7,
-"kk": []
-},
-{
-"no": 20,
-"pola": "～か～か（pilihan）",
-"kata": "～か～か（pilihan）",
-"kana": "～か～か（pilihan）",
-"arti": "Menyebut dua opsi: A か B.",
-"penjelasan": "Menyebut dua opsi: A か B.",
-"note": "",
-"contoh": "月曜[げつよう]か火曜[かよう]がいいです。",
-"arti_contoh": "Senin atau Selasa lebih baik.",
-"bab": 7,
-"kk": []
-},
-{
-"no": 21,
-"pola": "～てもいいですか？",
-"kata": "～てもいいですか？",
-"kana": "～てもいいですか？",
-"arti": "Meminta izin: bolehkah saya…?",
-"penjelasan": "Meminta izin: bolehkah saya…?",
-"note": "",
-"contoh": "ここで待[ま]ってもいいですか？",
-"arti_contoh": "Bolehkah saya menunggu di sini?",
-"bab": 7,
-"kk": [
-"te"
-]
-},
-{
-"no": 22,
-"pola": "もう～ましたか？／まだです",
-"kata": "もう～ましたか？／まだです",
-"kana": "もう～ましたか？／まだです",
-"arti": "Menanyakan apakah sudah. Jawab: はい、もう～ました／いいえ、まだです.",
-"penjelasan": "Menanyakan apakah sudah. Jawab: はい、もう～ました／いいえ、まだです.",
-"note": "",
-"contoh": "もう昼[ひる]ごはんを食[た]べましたか？",
-"arti_contoh": "Sudah makan siang?",
-"bab": 8,
-"kk": [
-"masu"
-]
-},
-{
-"no": 23,
-"pola": "～たことがあります（pengalaman）",
-"kata": "～たことがあります（pengalaman）",
-"kana": "～たことがあります（pengalaman）",
-"arti": "Pernah melakukan: V-た + ことがあります.",
-"penjelasan": "Pernah melakukan: V-た + ことがあります.",
-"note": "",
-"contoh": "京都[きょうと]に行[い]ったことがあります。",
-"arti_contoh": "Saya pernah ke Kyoto.",
-"bab": 8,
-"kk": [
-"ta"
-]
-},
-{
-"no": 24,
-"pola": "このあと、～ます／～ませんか",
-"kata": "このあと、～ます／～ませんか",
-"kana": "このあと、～ます／～ませんか",
-"arti": "Mengajak: ～ませんか? Menanyakan rencana setelah ini.",
-"penjelasan": "Mengajak: ～ませんか? Menanyakan rencana setelah ini.",
-"note": "",
-"contoh": "このあと、お茶[ちゃ]を飲[の]みませんか？",
-"arti_contoh": "Setelah ini, minum teh yuk?",
-"bab": 8,
-"kk": [
-"masu"
-]
-},
-{
-"no": 25,
-"pola": "～で～を勉強[べんきょう]しました",
-"kata": "～で～を勉強[べんきょう]しました",
-"kana": "～で～を勉強しました",
-"arti": "Menyebut tempat dan materi belajar.",
-"penjelasan": "Menyebut tempat dan materi belajar.",
-"note": "",
-"contoh": "日本語学校[にほんごがっこう]で日本語[にほんご]を勉強[べんきょう]しました。",
-"arti_contoh": "Saya belajar bahasa Jepang di sekolah bahasa.",
-"bab": 9,
-"kk": []
-},
-{
-"no": 26,
-"pola": "～は得意[とくい]です／苦手[にがて]です",
-"kata": "～は得意[とくい]です／苦手[にがて]です",
-"kana": "～は得意です／苦手です",
-"arti": "Menyatakan jago atau kurang menguasai sesuatu.",
-"penjelasan": "Menyatakan jago atau kurang menguasai sesuatu.",
-"note": "",
-"contoh": "会話[かいわ]は得意[とくい]です。",
-"arti_contoh": "Saya jago percakapan.",
-"bab": 9,
-"kk": []
-},
-{
-"no": 27,
-"pola": "～ために（tujuan）",
-"kata": "～ために（tujuan）",
-"kana": "～ために（tujuan）",
-"arti": "Kata kerja kamus + ために: demi/untuk tujuan.",
-"penjelasan": "Kata kerja kamus + ために: demi/untuk tujuan.",
-"note": "",
-"contoh": "仕事[しごと]のために、日本語[にほんご]を勉強[べんきょう]します。",
-"arti_contoh": "Saya belajar bahasa Jepang untuk pekerjaan.",
-"bab": 9,
-"kk": [
-"jisho"
-]
-},
-{
-"no": 28,
-"pola": "～ないでください",
-"kata": "～ないでください",
-"kana": "～ないでください",
-"arti": "Larangan sopan: V-ない + でください.",
-"penjelasan": "Larangan sopan: V-ない + でください.",
-"note": "",
-"contoh": "ここに入[はい]らないでください。",
-"arti_contoh": "Tolong jangan masuk ke sini.",
-"bab": 10,
-"kk": [
-"nai"
-]
-},
-{
-"no": 29,
-"pola": "～なければなりません",
-"kata": "～なければなりません",
-"kana": "～なければなりません",
-"arti": "Kewajiban: harus melakukan.",
-"penjelasan": "Kewajiban: harus melakukan.",
-"note": "",
-"contoh": "靴[くつ]をぬがなければなりません。",
-"arti_contoh": "Harus melepas sepatu.",
-"bab": 10,
-"kk": [
-"nai"
-]
-},
-{
-"no": 30,
-"pola": "～てもいいです／～てはいけません",
-"kata": "～てもいいです／～てはいけません",
-"kana": "～てもいいです／～てはいけません",
-"arti": "Izin dan larangan: boleh ／ tidak boleh.",
-"penjelasan": "Izin dan larangan: boleh ／ tidak boleh.",
-"note": "",
-"contoh": "教室[きょうしつ]で食[た]べてはいけません。",
-"arti_contoh": "Tidak boleh makan di kelas.",
-"bab": 10,
-"kk": [
-"te"
-]
-},
-{
-"no": 31,
-"pola": "～ていきます／～てきます",
-"kata": "～ていきます／～てきます",
-"kana": "～ていきます／～てきます",
-"arti": "Melakukan sesuatu lalu pergi／datang membawa sesuatu.",
-"penjelasan": "Melakukan sesuatu lalu pergi／datang membawa sesuatu.",
-"note": "",
-"contoh": "お弁当[べんとう]を持[も]っていきます。",
-"arti_contoh": "Saya akan membawa bekal.",
-"bab": 11,
-"kk": [
-"te"
-]
-},
-{
-"no": 32,
-"pola": "～ようと思[おも]っています",
-"kata": "～ようと思[おも]っています",
-"kana": "～ようと思っています",
-"arti": "Bentuk volisional + と思う: berencana melakukan.",
-"penjelasan": "Bentuk volisional + と思う: berencana melakukan.",
-"note": "",
-"contoh": "来月[らいげつ]、旅行[りょこう]しようと思[おも]っています。",
-"arti_contoh": "Bulan depan saya berencana bepergian.",
-"bab": 11,
-"kk": [
-"te",
-"ikou"
-]
-},
-{
-"no": 33,
-"pola": "だれが～ますか？",
-"kata": "だれが～ますか？",
-"kana": "だれが～ますか？",
-"arti": "Menanyakan pelaku: だれが + kata kerja.",
-"penjelasan": "Menanyakan pelaku: だれが + kata kerja.",
-"note": "",
-"contoh": "だれが飲[の]み物[もの]を持[も]っていきますか？",
-"arti_contoh": "Siapa yang akan membawa minuman?",
-"bab": 11,
-"kk": []
-},
-{
-"no": 34,
-"pola": "～そうです（kelihatannya）",
-"kata": "～そうです（kelihatannya）",
-"kana": "～そうです（kelihatannya）",
-"arti": "Adj/ V stem + そう: tampaknya. 辛[から]そう = kelihatan pedas.",
-"penjelasan": "Adj/ V stem + そう: tampaknya. 辛[から]そう = kelihatan pedas.",
-"note": "",
-"contoh": "辛[から]そうな料理[りょうり]ですね。",
-"arti_contoh": "Masakannya kelihatan pedas ya.",
-"bab": 12,
-"kk": [
-"masu"
-]
-},
-{
-"no": 35,
-"pola": "～くて／～で（menghubungkan sifat）",
-"kata": "～くて／～で（menghubungkan sifat）",
-"kana": "～くて／～で（menghubungkan sifat）",
-"arti": "Menggabungkan dua sifat: い-adj → くて, な-adj → で.",
-"penjelasan": "Menggabungkan dua sifat: い-adj → くて, な-adj → で.",
-"note": "",
-"contoh": "甘[あま]くておいしいです。",
-"arti_contoh": "Manis dan enak.",
-"bab": 12,
-"kk": []
-},
-{
-"no": 36,
-"pola": "～てみます",
-"kata": "～てみます",
-"kana": "～てみます",
-"arti": "Mencoba melakukan sesuatu.",
-"penjelasan": "Mencoba melakukan sesuatu.",
-"note": "",
-"contoh": "食[た]べてみます。",
-"arti_contoh": "Saya coba makan.",
-"bab": 12,
-"kk": [
-"te"
-]
-},
-{
-"no": 37,
-"pola": "～んですが…（masalah）",
-"kata": "～んですが…（masalah）",
-"kana": "～んですが…（masalah）",
-"arti": "Menjelaskan masalah sebelum minta bantuan.",
-"penjelasan": "Menjelaskan masalah sebelum minta bantuan.",
-"note": "",
-"contoh": "パソコンが動[うご]かないんですが…",
-"arti_contoh": "Komputernya tidak mau jalan…",
-"bab": 13,
-"kk": []
-},
-{
-"no": 38,
-"pola": "～そうです（kemungkinan）",
-"kata": "～そうです（kemungkinan）",
-"kana": "～そうです（kemungkinan）",
-"arti": "Tampaknya akan terjadi: V stem + そう.",
-"penjelasan": "Tampaknya akan terjadi: V stem + そう.",
-"note": "",
-"contoh": "雨[あめ]が降[ふ]りそうです。",
-"arti_contoh": "Sepertinya akan hujan.",
-"bab": 13,
-"kk": [
-"masu"
-]
-},
-{
-"no": 39,
-"pola": "どのぐらいかかりますか？",
-"kata": "どのぐらいかかりますか？",
-"kana": "どのぐらいかかりますか？",
-"arti": "Menanyakan lama waktu/biaya: どのぐらい + かかる.",
-"penjelasan": "Menanyakan lama waktu/biaya: どのぐらい + かかる.",
-"note": "",
-"contoh": "どのぐらいかかりそうですか？",
-"arti_contoh": "Kira-kira berapa lama?",
-"bab": 13,
-"kk": []
-},
-{
-"no": 40,
-"pola": "～ので、～（alasan formal）",
-"kata": "～ので、～（alasan formal）",
-"kana": "～ので、～（alasan formal）",
-"arti": "Alasan sopan: plain form + ので.",
-"penjelasan": "Alasan sopan: plain form + ので.",
-"note": "",
-"contoh": "電車[でんしゃ]が遅[おく]れたので、遅[おそ]くなります。",
-"arti_contoh": "Karena kereta terlambat, saya akan telat.",
-"bab": 14,
-"kk": []
-},
-{
-"no": 41,
-"pola": "～くなります／～になります",
-"kata": "～くなります／～になります",
-"kana": "～くなります／～になります",
-"arti": "Perubahan keadaan: い-adj → くなる, な-adj/benda → になる.",
-"penjelasan": "Perubahan keadaan: い-adj → くなる, な-adj/benda → になる.",
-"note": "",
-"contoh": "少[すこ]し遅[おそ]くなります。",
-"arti_contoh": "Saya akan agak terlambat.",
-"bab": 14,
-"kk": []
-},
-{
-"no": 42,
-"pola": "～てすみません／～てごめん",
-"kata": "～てすみません／～てごめん",
-"kana": "～てすみません／～てごめん",
-"arti": "Minta maaf atas sesuatu yang dilakukan.",
-"penjelasan": "Minta maaf atas sesuatu yang dilakukan.",
-"note": "",
-"contoh": "遅[おく]れてすみません。",
-"arti_contoh": "Maaf saya terlambat.",
-"bab": 14,
-"kk": [
-"te"
-]
-},
-{
-"no": 43,
-"pola": "～がいたいです／～がします",
-"kata": "～がいたいです／～がします",
-"kana": "～がいたいです／～がします",
-"arti": "Menyebut gejala sakit: 頭[あたま]が痛[いた]い, 熱[ねつ]があります.",
-"penjelasan": "Menyebut gejala sakit: 頭[あたま]が痛[いた]い, 熱[ねつ]があります.",
-"note": "",
-"contoh": "頭[あたま]が痛[いた]いです。",
-"arti_contoh": "Kepala saya sakit.",
-"bab": 15,
-"kk": []
-},
-{
-"no": 44,
-"pola": "～てはいけません／～たほうがいいです",
-"kata": "～てはいけません／～たほうがいいです",
-"kana": "～てはいけません／～たほうがいいです",
-"arti": "Larangan dan saran dokter.",
-"penjelasan": "Larangan dan saran dokter.",
-"note": "",
-"contoh": "薬[くすり]を飲[の]んだほうがいいです。",
-"arti_contoh": "Sebaiknya minum obat.",
-"bab": 15,
-"kk": [
-"te",
-"ta"
-]
-},
-{
-"no": 45,
-"pola": "今日[きょう]はどうしましたか？",
-"kata": "今日[きょう]はどうしましたか？",
-"kana": "今日はどうしましたか？",
-"arti": "Pertanyaan umum dokter: ada keluhan apa hari ini?",
-"penjelasan": "Pertanyaan umum dokter: ada keluhan apa hari ini?",
-"note": "",
-"contoh": "今日[きょう]はどうしましたか？",
-"arti_contoh": "Ada keluhan apa hari ini?",
-"bab": 15,
-"kk": []
-},
-{
-"no": 46,
-"pola": "～そうですね（kelihatannya kondisi）",
-"kata": "～そうですね（kelihatannya kondisi）",
-"kana": "～そうですね（kelihatannya kondisi）",
-"arti": "Menyatakan kesan terhadap kondisi orang.",
-"penjelasan": "Menyatakan kesan terhadap kondisi orang.",
-"note": "",
-"contoh": "具合[ぐあい]が悪[わる]そうですね。",
-"arti_contoh": "Kondisi Anda sepertinya tidak baik.",
-"bab": 16,
-"kk": []
-},
-{
-"no": 47,
-"pola": "～すぎます",
-"kata": "～すぎます",
-"kana": "～すぎます",
-"arti": "Berlebihan: V stem / adj + すぎる.",
-"penjelasan": "Berlebihan: V stem / adj + すぎる.",
-"note": "",
-"contoh": "食[た]べすぎました。",
-"arti_contoh": "Saya makan terlalu banyak.",
-"bab": 16,
-"kk": [
-"masu"
-]
-},
-{
-"no": 48,
-"pola": "～てあげます／～てくれます／～てもらいます",
-"kata": "～てあげます／～てくれます／～てもらいます",
-"kana": "～てあげます／～てくれます／～てもらいます",
-"arti": "Pemberian jasa: memberi, menerima bantuan.",
-"penjelasan": "Pemberian jasa: memberi, menerima bantuan.",
-"note": "",
-"contoh": "友[とも]だちが手伝[てつだ]ってくれました。",
-"arti_contoh": "Teman membantu saya.",
-"bab": 16,
-"kk": [
-"te"
-]
-},
-{
-"no": 49,
-"pola": "～をください／ごめんください",
-"kata": "～をください／ごめんください",
-"kana": "～をください／ごめんください",
-"arti": "Salam saat bertamu atau masuk toko/rumah.",
-"penjelasan": "Salam saat bertamu atau masuk toko/rumah.",
-"note": "",
-"contoh": "ごめんください。",
-"arti_contoh": "Permisi (masuk rumah).",
-"bab": 17,
-"kk": []
-},
-{
-"no": 50,
-"pola": "～てもらいます",
-"kata": "～てもらいます",
-"kana": "～てもらいます",
-"arti": "Meminta/menerima tindakan orang lain untuk diri sendiri.",
-"penjelasan": "Meminta/menerima tindakan orang lain untuk diri sendiri.",
-"note": "",
-"contoh": "田中[たなか]さんに教[おし]えてもらいました。",
-"arti_contoh": "Saya diajari oleh Tanaka.",
-"bab": 17,
-"kk": []
-},
-{
-"no": 51,
-"pola": "～てください／～ていただけませんか",
-"kata": "～てください／～ていただけませんか",
-"kana": "～てください／～ていただけませんか",
-"arti": "Permintaan sopan/ sangat sopan.",
-"penjelasan": "Permintaan sopan/ sangat sopan.",
-"note": "",
-"contoh": "もう一度[いちど]言[い]っていただけませんか？",
-"arti_contoh": "Bisakah Anda mengulanginya?",
-"bab": 17,
-"kk": [
-"te",
-"masu"
-]
-},
-{
-"no": 52,
-"pola": "おめでとうございます",
-"kata": "おめでとうございます",
-"kana": "おめでとうございます",
-"arti": "Ucapan selamat. Bisa disertai で、～が: 誕生日[たんじょうび]おめでとう.",
-"penjelasan": "Ucapan selamat. Bisa disertai で、～が: 誕生日[たんじょうび]おめでとう.",
-"note": "",
-"contoh": "お誕生日[たんじょうび]おめでとうございます。",
-"arti_contoh": "Selamat ulang tahun.",
-"bab": 18,
-"kk": []
-},
-{
-"no": 53,
-"pola": "～たら（pengandaian）",
-"kata": "～たら（pengandaian）",
-"kana": "～たら（pengandaian）",
-"arti": "V-た + ら: kalau/setelah… (kondisi dan urutan).",
-"penjelasan": "V-た + ら: kalau/setelah… (kondisi dan urutan).",
-"note": "",
-"contoh": "日本[にほん]に行[い]ったら、寿司[すし]を食[た]べたいです。",
-"arti_contoh": "Kalau pergi ke Jepang, saya ingin makan sushi.",
-"bab": 18,
-"kk": [
-"ta"
-]
-},
-{
-"no": 54,
-"pola": "～ことになりました／～ことにしました",
-"kata": "～ことになりました／～ことにしました",
-"kana": "～ことになりました／～ことにしました",
-"arti": "Keputusan (di luar diri / diri sendiri).",
-"penjelasan": "Keputusan (di luar diri / diri sendiri).",
-"note": "",
-"contoh": "来月[らいげつ]、結婚[けっこん]することになりました。",
-"arti_contoh": "Bulan depan diputuskan saya akan menikah.",
-"bab": 18,
-"kk": []
-},
-{
-"no": 55,
-"pola": "～の中で～がいちばん～",
-"kata": "～の中で～がいちばん～",
-"kana": "～の中で～がいちばん～",
-"arti": "Di antara ..., ... yang paling ...",
-"penjelasan": "Dipakai untuk menyebut yang nomor satu dari satu kelompok. Untuk membandingkan dua saja, pakai どちら／どっち.",
-"rumus": [
-"KB(kelompok) の中で + KB が いちばん + KSい／KSな",
-"例: 果物の中で りんごがいちばん好きです"
-],
-"note": "",
-"contoh": "季節の中で、秋がいちばん好きです。",
-"arti_contoh": "Di antara musim, saya paling suka musim gugur.",
-"bab": 3,
-"kk": []
-},
-{
-"no": 56,
-"pola": "～や～など",
-"kata": "～や～など",
-"kana": "～や～など",
-"arti": "... dan ... dan lain-lain",
-"penjelasan": "Menyebut beberapa contoh saja; masih ada yang lain. Berbeda dengan と yang menyebut semuanya.",
-"rumus": [
-"KB や KB など",
-"例: パンや たまごなど"
-],
-"note": "",
-"contoh": "休みの日は、そうじや せんたくなどをします。",
-"arti_contoh": "Di hari libur saya bersih-bersih, mencuci, dan lain-lain.",
-"bab": 3,
-"kk": []
-},
-{
-"no": 57,
-"pola": "～とか～とか",
-"kata": "～とか～とか",
-"kana": "～とか～とか",
-"arti": "... atau ... misalnya",
-"penjelasan": "Memberi contoh dengan gaya lisan. Lebih santai daripada や～など.",
-"rumus": [
-"KB とか KB とか",
-"KK bentuk kamus + とか + KK bentuk kamus + とか"
-],
-"note": "",
-"contoh": "ひまな時は、映画を見るとか、散歩するとかしています。",
-"arti_contoh": "Kalau senggang, misalnya nonton film atau jalan-jalan.",
-"bab": 3,
-"kk": [
-"jisho"
-]
-},
-{
-"no": 58,
-"pola": "～よね",
-"kata": "～よね",
-"kana": "～よね",
-"arti": "..., kan?",
-"penjelasan": "Dipakai saat pembicara cukup yakin dan minta lawan bicara membenarkan.",
-"rumus": [
-"Bentuk biasa／sopan + よね",
-"例: 寒いですよね"
-],
-"note": "",
-"contoh": "会議は3時からですよね。",
-"arti_contoh": "Rapatnya mulai jam 3, kan?",
-"bab": 4,
-"kk": []
-},
-{
-"no": 59,
-"pola": "～前に",
-"kata": "～前に",
-"kana": "～前に",
-"arti": "Sebelum ...",
-"penjelasan": "Kata kerja sebelum 前に selalu bentuk kamus, walaupun kejadiannya sudah lewat.",
-"rumus": [
-"KK bentuk kamus + 前に",
-"KB + の + 前に"
-],
-"note": "",
-"contoh": "寝る前に、薬を飲みました。",
-"arti_contoh": "Sebelum tidur, saya minum obat.",
-"bab": 8,
-"kk": [
-"jisho"
-]
-},
-{
-"no": 60,
-"pola": "～あとで",
-"kata": "～あとで",
-"kana": "～あとで",
-"arti": "Setelah ...",
-"penjelasan": "Menyatakan kegiatan dilakukan sesudah kegiatan lain. Kata kerjanya bentuk た.",
-"rumus": [
-"KK bentuk た + あとで",
-"KB + の + あとで"
-],
-"note": "",
-"contoh": "仕事のあとで、いっしょに食事しませんか。",
-"arti_contoh": "Setelah kerja, mau makan bersama?",
-"bab": 8,
-"kk": [
-"ta"
-]
-},
-{
-"no": 61,
-"pola": "～方（かた）",
-"kata": "～方（かた）",
-"kana": "～方（かた）",
-"arti": "Cara ...",
-"penjelasan": "Mengubah kata kerja menjadi kata benda yang berarti cara melakukannya.",
-"rumus": [
-"KK bentuk ます dicoret + 方",
-"例: 読みます → 読み方"
-],
-"note": "",
-"contoh": "この機械の使い方を教えてください。",
-"arti_contoh": "Tolong ajari cara memakai mesin ini.",
-"bab": 9,
-"kk": [
-"masu"
-]
-},
-{
-"no": 62,
-"pola": "～とき",
-"kata": "～とき",
-"kana": "～とき",
-"arti": "Saat / ketika ...",
-"penjelasan": "Bentuk kamus: sebelum atau saat kejadian terjadi. Bentuk た: sesudah kejadian selesai.",
-"rumus": [
-"KK bentuk kamus／bentuk た／bentuk ない + とき",
-"KSい + とき / KSな + な + とき / KB + の + とき"
-],
-"note": "",
-"contoh": "日本へ来るとき、このかばんを買いました。",
-"arti_contoh": "Saya membeli tas ini saat akan datang ke Jepang (belum tiba).",
-"bab": 10,
-"kk": [
-"jisho",
-"ta",
-"nai"
-]
-},
-{
-"no": 63,
-"pola": "～ましょうか",
-"kata": "～ましょうか",
-"kana": "～ましょうか",
-"arti": "Boleh saya ... ?",
-"penjelasan": "Menawarkan bantuan. Berbeda dengan ませんか yang mengajak.",
-"rumus": [
-"KK bentuk ます dicoret + ましょうか",
-"例: 持ちましょうか"
-],
-"note": "",
-"contoh": "重そうですね。持ちましょうか。",
-"arti_contoh": "Kelihatannya berat. Boleh saya bawakan?",
-"bab": 10,
-"kk": [
-"masu"
-]
-},
-{
-"no": 64,
-"pola": "～と～とどちらが～",
-"kata": "～と～とどちらが～",
-"kana": "～と～とどちらが～",
-"arti": "Antara ... dan ..., mana yang ... ?",
-"penjelasan": "Pertanyaan perbandingan dua pilihan. Dijawab dengan ～のほうが. Lisan santai: どっち.",
-"rumus": [
-"KB と KB と どちらが + KSい／KSな",
-"Jawab: KB のほうが ～"
-],
-"note": "",
-"contoh": "バスと電車と、どちらが安いですか。",
-"arti_contoh": "Bus dan kereta, mana yang lebih murah?",
-"bab": 11,
-"kk": []
-}
+ {
+  "no": 101,
+  "pola": "丁寧体[ていねいたい]・普通体[ふつうたい]（ragam sopan dan biasa）",
+  "kata": "丁寧体・普通体（ragam sopan dan biasa）",
+  "kana": "ていねいたい・ふつうたい（ragam sopan dan biasa）",
+  "arti": "bahasa sopan dan bahasa akrab",
+  "asal": "Bahasa Jepang menandai hubungan dengan lawan bicara di akhir kalimat. です・ます dipakai untuk menjaga jarak sopan; tanpa itu dipakai antar teman dan keluarga.",
+  "penjelasan": "Isi kalimat sama, yang berubah hanya ujungnya. Pilih sesuai lawan bicara. Bentuk biasa juga jadi bahan banyak pola lanjutan (～と思[おも]います, ～そうです).",
+  "rumus": [
+   "KB / KSな: です → だ（lisan: だ sering hilang）",
+   "KSい: です dibuang",
+   "KK: 行[い]きます → 行[い]く"
+  ],
+  "note": "",
+  "contoh": "元気[げんき]ですか。／元気[げんき]？",
+  "arti_contoh": "Apa kabar? (sopan ／ akrab)",
+  "bab": 1,
+  "kk": [],
+  "nanti": "Sekarang cukup bisa mengenali dua ragam ini. Tabel lengkap bentuk biasa dipelajari bertahap sampai Bab 18."
+ },
+ {
+  "no": 102,
+  "pola": "【lama】になります",
+  "kata": "【lama】になります",
+  "kana": "【lama】になります",
+  "arti": "sudah genap …",
+  "asal": "なる = menjadi. \"Menjadi satu tahun\".",
+  "penjelasan": "Menyebut sudah berapa lama.",
+  "rumus": [
+   "lama waktu + になります"
+  ],
+  "note": "",
+  "contoh": "日本[にほん]に来[き]て、半年[はんとし]になります。",
+  "arti_contoh": "Sudah setengah tahun sejak saya datang ke Jepang.",
+  "bab": 1,
+  "kk": []
+ },
+ {
+  "no": 103,
+  "pola": "【waktu】（に）来[き]ました",
+  "kata": "【waktu】（に）来ました",
+  "kana": "【waktu】（に）きました",
+  "arti": "datang pada …",
+  "asal": "に menandai titik waktu. Kata relatif seperti 去年[きょねん] dan 先月[せんげつ] tidak memakai に.",
+  "penjelasan": "Menyebut kapan tiba.",
+  "rumus": [
+   "waktu angka + に + 来[き]ました",
+   "去年[きょねん] / 先月[せんげつ] + 来[き]ました"
+  ],
+  "note": "",
+  "contoh": "今年[ことし]の4月[がつ]に来[き]ました。",
+  "arti_contoh": "Saya datang April tahun ini.",
+  "bab": 1,
+  "kk": []
+ },
+ {
+  "no": 104,
+  "pola": "V-ています①（kegiatan sekarang / pekerjaan）",
+  "kata": "V-ています①（kegiatan sekarang / pekerjaan）",
+  "kana": "V-ています①（kegiatan sekarang / pekerjaan）",
+  "arti": "sedang/bekerja …",
+  "asal": "て (sambungan) + いる (ada): \"melakukan lalu tetap dalam keadaan itu\".",
+  "penjelasan": "Di sini untuk pekerjaan atau kegiatan yang dijalani belakangan ini.",
+  "rumus": [
+   "KK bentuk て + います"
+  ],
+  "note": "",
+  "contoh": "今[いま]、工場[こうじょう]で働[はたら]いています。",
+  "arti_contoh": "Sekarang saya bekerja di pabrik.",
+  "bab": 1,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 105,
+  "pola": "V-ることです",
+  "kata": "V-ることです",
+  "kana": "V-ることです",
+  "arti": "(hobi saya) adalah …",
+  "asal": "こと berarti \"hal\". Ia mengubah kata kerja menjadi kata benda. Kata kerjanya harus bentuk kamus, karena kata yang menerangkan kata benda memakai bentuk biasa. Inilah alasan pertama bentuk kamus wajib dikuasai.",
+  "penjelasan": "Menjelaskan isi hobi atau pekerjaan.",
+  "rumus": [
+   "KB + は + KK bentuk kamus + ことです",
+   "Cara membuat bentuk kamus: Kelompok 1: bunyi い sebelum ます → bunyi う（書[か]きます → 書[か]く）",
+   "Kelompok 2: ます → る（食[た]べます → 食[た]べる）",
+   "Kelompok 3: します → する / 来[き]ます → 来[く]る"
+  ],
+  "note": "",
+  "contoh": "私[わたし]の趣味[しゅみ]は写真[しゃしん]を撮[と]ることです。",
+  "arti_contoh": "Hobi saya memotret.",
+  "bab": 2,
+  "kk": [
+   "jisho"
+  ]
+ },
+ {
+  "no": 106,
+  "pola": "V-るのが好[す]きです",
+  "kata": "V-るのが好きです",
+  "kana": "V-るのがすきです",
+  "arti": "suka …",
+  "asal": "の juga membendakan kata kerja, lebih terasa pribadi daripada こと. が karena 好[す]き adalah KSな (lihat Nyuumon Bab 5).",
+  "penjelasan": "Menyatakan suka melakukan sesuatu.",
+  "rumus": [
+   "KK bentuk kamus + のが好[す]きです"
+  ],
+  "note": "",
+  "contoh": "料理[りょうり]を作[つく]るのが好[す]きです。",
+  "arti_contoh": "Saya suka memasak.",
+  "bab": 2,
+  "kk": [
+   "jisho"
+  ]
+ },
+ {
+  "no": 107,
+  "pola": "【orang】と／【tempat】でV-ます",
+  "kata": "【orang】と／【tempat】でV-ます",
+  "kana": "【orang】と／【tempat】でV-ます",
+  "arti": "… bersama … di …",
+  "asal": "Ulangan dari Nyuumon Bab 11.",
+  "penjelasan": "Menceritakan kegiatan hobi.",
+  "rumus": [
+   "orang + と + tempat + で + KK"
+  ],
+  "note": "",
+  "contoh": "週末[しゅうまつ]は、同僚[どうりょう]と体育館[たいいくかん]でテニスをします。",
+  "arti_contoh": "Akhir pekan saya main tenis dengan rekan di GOR.",
+  "bab": 2,
+  "kk": []
+ },
+ {
+  "no": 108,
+  "pola": "V1-て、V2",
+  "kata": "V1-て、V2",
+  "kana": "V1-て、V2",
+  "arti": "… lalu …",
+  "asal": "Bentuk て memang berfungsi menyambung. Waktu kalimat ditentukan oleh kata kerja paling akhir.",
+  "penjelasan": "Mengurutkan dua kegiatan atau lebih.",
+  "rumus": [
+   "KK bentuk て、KK"
+  ],
+  "note": "",
+  "contoh": "朝[あさ]は走[はし]って、シャワーを浴[あ]びます。",
+  "arti_contoh": "Pagi saya lari lalu mandi.",
+  "bab": 2,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 109,
+  "pola": "V-ています②（kebiasaan rutin）",
+  "kata": "V-ています②（kebiasaan rutin）",
+  "kana": "V-ています②（kebiasaan rutin）",
+  "arti": "rutin …",
+  "asal": "Keadaan \"melakukan\" yang berulang terus.",
+  "penjelasan": "Untuk les, latihan, atau kebiasaan yang dijalani.",
+  "rumus": [
+   "KK bentuk て + います"
+  ],
+  "note": "",
+  "contoh": "毎週[まいしゅう]、ピアノを習[なら]っています。",
+  "arti_contoh": "Tiap minggu saya les piano.",
+  "bab": 2,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 110,
+  "pola": "Nができます",
+  "kata": "Nができます",
+  "kana": "Nができます",
+  "arti": "bisa N",
+  "asal": "できる adalah bentuk \"bisa\" dari する. Hal yang bisa ditandai が.",
+  "penjelasan": "Menyatakan kemampuan, misalnya bahasa atau olahraga.",
+  "rumus": [
+   "KB + ができます"
+  ],
+  "note": "",
+  "contoh": "私[わたし]は中国語[ちゅうごくご]が少[すこ]しできます。",
+  "arti_contoh": "Saya bisa sedikit bahasa Mandarin.",
+  "bab": 2,
+  "kk": []
+ },
+ {
+  "no": 111,
+  "pola": "Nになります／ナAになります／イAくなります",
+  "kata": "Nになります／ナAになります／イAくなります",
+  "kana": "Nになります／ナAになります／イAくなります",
+  "arti": "menjadi …",
+  "asal": "なる = menjadi. KB dan KSな butuh に; KSい memakai bentuk く, yaitu bentuk keterangan.",
+  "penjelasan": "Menyatakan perubahan keadaan.",
+  "rumus": [
+   "KB + になります",
+   "KSな + になります",
+   "KSい（い → く） + なります"
+  ],
+  "note": "",
+  "contoh": "3月[がつ]になると、だんだん暖[あたた]かくなります。",
+  "arti_contoh": "Masuk Maret, udara makin hangat.",
+  "bab": 3,
+  "kk": []
+ },
+ {
+  "no": 112,
+  "pola": "いちばん～です",
+  "kata": "いちばん～です",
+  "kana": "いちばん～です",
+  "arti": "paling …",
+  "asal": "一番[いちばん] = nomor satu.",
+  "penjelasan": "Menyatakan yang tertinggi di antara pilihan.",
+  "rumus": [
+   "いちばん + KSな / KSい + です"
+  ],
+  "note": "",
+  "contoh": "季節[きせつ]の中[なか]で、秋[あき]がいちばん好[す]きです。",
+  "arti_contoh": "Di antara musim, saya paling suka gugur.",
+  "bab": 3,
+  "kk": []
+ },
+ {
+  "no": 113,
+  "pola": "イAいのが好[す]きです／苦手[にがて]です",
+  "kata": "イAいのが好きです／苦手です",
+  "kana": "イAいのがすきです／にがてです",
+  "arti": "suka/kurang tahan yang …",
+  "asal": "の mengubah kata sifat menjadi \"hal yang …\". 苦手[にがて] = kurang pandai atau kurang tahan.",
+  "penjelasan": "苦手[にがて] lebih halus daripada 嫌[きら]い.",
+  "rumus": [
+   "KSい + のが + 好[す]きです / 苦手[にがて]です"
+  ],
+  "note": "",
+  "contoh": "私[わたし]は寒[さむ]いのが苦手[にがて]です。",
+  "arti_contoh": "Saya tidak tahan dingin.",
+  "bab": 3,
+  "kk": []
+ },
+ {
+  "no": 114,
+  "pola": "～ですから（alasan di akhir）",
+  "kata": "～ですから（alasan di akhir）",
+  "kana": "～ですから（alasan di akhir）",
+  "arti": "soalnya …",
+  "asal": "から = \"dari\": alasan adalah asal munculnya pendapat.",
+  "penjelasan": "Menjawab どうしてですか.",
+  "rumus": [
+   "KSな・KSい + です + から"
+  ],
+  "note": "",
+  "contoh": "夏[なつ]が好[す]きです。海[うみ]で泳[およ]げますから。",
+  "arti_contoh": "Saya suka musim panas, soalnya bisa berenang di laut.",
+  "bab": 3,
+  "kk": []
+ },
+ {
+  "no": 115,
+  "pola": "S1から、S2",
+  "kata": "S1から、S2",
+  "kana": "S1から、S2",
+  "arti": "karena …, …",
+  "asal": "Urutannya terbalik dari bahasa Indonesia: alasan dulu, akibat belakangan.",
+  "penjelasan": "Memberi alasan langsung dari pandangan pembicara.",
+  "rumus": [
+   "alasan + から、akibat"
+  ],
+  "note": "",
+  "contoh": "今日[きょう]は暑[あつ]いですから、水[みず]をたくさん飲[の]んでください。",
+  "arti_contoh": "Hari ini panas, jadi minumlah banyak air.",
+  "bab": 3,
+  "kk": []
+ },
+ {
+  "no": 116,
+  "pola": "N1やN2",
+  "kata": "N1やN2",
+  "kana": "N1やN2",
+  "arti": "N1, N2, dan lain-lain",
+  "asal": "や memberi daftar contoh, berbeda dengan と yang daftarnya lengkap.",
+  "penjelasan": "Sering diakhiri など.",
+  "rumus": [
+   "KB1 + や + KB2（+ など）"
+  ],
+  "note": "",
+  "contoh": "春[はる]は桜[さくら]やチューリップがきれいです。",
+  "arti_contoh": "Di musim semi sakura, tulip, dan lainnya indah.",
+  "bab": 3,
+  "kk": []
+ },
+ {
+  "no": 117,
+  "pola": "N1とか（N2とか）",
+  "kata": "N1とか（N2とか）",
+  "kana": "N1とか（N2とか）",
+  "arti": "misalnya N1, N2",
+  "asal": "と (kutipan) + か (atau).",
+  "penjelasan": "Versi lisan untuk memberi contoh.",
+  "rumus": [
+   "KB + とか + KB + とか"
+  ],
+  "note": "",
+  "contoh": "冬[ふゆ]は、なべとかラーメンとかが食[た]べたくなります。",
+  "arti_contoh": "Musim dingin jadi ingin makan nabe atau ramen.",
+  "bab": 3,
+  "kk": []
+ },
+ {
+  "no": 118,
+  "pola": "～ですね（simpati）",
+  "kata": "～ですね（simpati）",
+  "kana": "～ですね（simpati）",
+  "arti": "…, ya",
+  "asal": "ね mengajak lawan bicara merasakan hal yang sama.",
+  "penjelasan": "Basa-basi cuaca. Balasannya そうですね.",
+  "rumus": [
+   "kalimat + ね"
+  ],
+  "note": "",
+  "contoh": "今日[きょう]は蒸[む]し暑[あつ]いですね。",
+  "arti_contoh": "Hari ini gerah, ya.",
+  "bab": 4,
+  "kk": []
+ },
+ {
+  "no": 119,
+  "pola": "非過去[ひかこ]・過去[かこ]（bukan lampau dan lampau）",
+  "kata": "非過去・過去（bukan lampau dan lampau）",
+  "kana": "ひかこ・かこ（bukan lampau dan lampau）",
+  "arti": "kala kalimat",
+  "asal": "Bahasa Jepang hanya punya dua kala: bukan lampau (sekarang atau akan) dan lampau.",
+  "penjelasan": "Rangkuman dari Nyuumon Bab 17, kini untuk obrolan cuaca.",
+  "rumus": [
+   "KB / KSな: です ↔ でした",
+   "KSい: いです ↔ かったです",
+   "KK: ます ↔ ました"
+  ],
+  "note": "",
+  "contoh": "きのうの台風[たいふう]は、すごかったですね。",
+  "arti_contoh": "Topan kemarin dahsyat, ya.",
+  "bab": 4,
+  "kk": []
+ },
+ {
+  "no": 120,
+  "pola": "V-ています③（kejadian yang sedang berlangsung）",
+  "kata": "V-ています③（kejadian yang sedang berlangsung）",
+  "kana": "V-ています③（kejadian yang sedang berlangsung）",
+  "arti": "sedang …",
+  "asal": "て + いる: kejadian masih berjalan.",
+  "penjelasan": "Untuk hujan, salju, atau angin yang sedang terjadi.",
+  "rumus": [
+   "KK bentuk て + います"
+  ],
+  "note": "",
+  "contoh": "外[そと]は雪[ゆき]が降[ふ]っています。",
+  "arti_contoh": "Di luar sedang turun salju.",
+  "bab": 4,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 121,
+  "pola": "～でしょう",
+  "kata": "～でしょう",
+  "kana": "～でしょう",
+  "arti": "sepertinya akan …",
+  "asal": "でしょう adalah bentuk dugaan dari です.",
+  "penjelasan": "Dipakai di ramalan cuaca dan perkiraan.",
+  "rumus": [
+   "KB・KSな・KSい・KK bentuk kamus + でしょう"
+  ],
+  "note": "",
+  "contoh": "あしたは雨[あめ]になるでしょう。",
+  "arti_contoh": "Besok sepertinya hujan.",
+  "bab": 4,
+  "kk": [
+   "jisho"
+  ]
+ },
+ {
+  "no": 122,
+  "pola": "Nで、／ナAで、／イAくて、",
+  "kata": "Nで、／ナAで、／イAくて、",
+  "kana": "Nで、／ナAで、／イAくて、",
+  "arti": "… dan …",
+  "asal": "Ini bentuk て untuk kata benda dan kata sifat.",
+  "penjelasan": "Menggabung dua sifat yang searah. Jangan campur sifat baik dan buruk.",
+  "rumus": [
+   "KB・KSな + で、",
+   "KSい（い → くて）、",
+   "例: いい → よくて"
+  ],
+  "note": "",
+  "contoh": "この町[まち]は静[しず]かで、緑[みどり]が多[おお]いです。",
+  "arti_contoh": "Kota ini tenang dan hijau.",
+  "bab": 5,
+  "kk": []
+ },
+ {
+  "no": 123,
+  "pola": "～けど、～",
+  "kata": "～けど、～",
+  "kana": "～けど、～",
+  "arti": "…, tapi …",
+  "asal": "けど adalah bentuk pendek けれども.",
+  "penjelasan": "Mempertentangkan atau memberi pengantar. Di depannya boleh bentuk sopan atau biasa.",
+  "rumus": [
+   "KB・KSな + だけど、",
+   "KSい + けど、"
+  ],
+  "note": "",
+  "contoh": "駅[えき]から遠[とお]いけど、住[す]みやすいです。",
+  "arti_contoh": "Jauh dari stasiun, tapi enak ditinggali.",
+  "bab": 5,
+  "kk": []
+ },
+ {
+  "no": 124,
+  "pola": "V-ることができます",
+  "kata": "V-ることができます",
+  "kana": "V-ることができます",
+  "arti": "bisa …",
+  "asal": "こと membendakan kata kerja, lalu できます (Bab 2).",
+  "penjelasan": "Menyatakan hal yang bisa dilakukan di suatu tempat atau kemampuan.",
+  "rumus": [
+   "KK bentuk kamus + ことができます"
+  ],
+  "note": "",
+  "contoh": "この公園[こうえん]では、花見[はなみ]をすることができます。",
+  "arti_contoh": "Di taman ini bisa menikmati sakura.",
+  "bab": 5,
+  "kk": [
+   "jisho"
+  ]
+ },
+ {
+  "no": 125,
+  "pola": "Nに行[い]きたいんですが…",
+  "kata": "Nに行きたいんですが…",
+  "kana": "Nにいきたいんですが…",
+  "arti": "saya ingin ke N…",
+  "asal": "行[い]きたい (ingin pergi) + んです (latar penjelasan) + が (menggantung).",
+  "penjelasan": "Membuka pertanyaan arah.",
+  "rumus": [
+   "KB + に行[い]きたいんですが…"
+  ],
+  "note": "",
+  "contoh": "区役所[くやくしょ]に行[い]きたいんですが…。",
+  "arti_contoh": "Saya mau ke kantor distrik…",
+  "bab": 6,
+  "kk": []
+ },
+ {
+  "no": 126,
+  "pola": "V-て、～（urutan petunjuk jalan）",
+  "kata": "V-て、～（urutan petunjuk jalan）",
+  "kana": "V-て、～（urutan petunjuk jalan）",
+  "arti": "… lalu …",
+  "asal": "Sambungan bentuk て (Bab 2) diakhiri てください.",
+  "penjelasan": "Memberi petunjuk arah bertahap.",
+  "rumus": [
+   "KK bentuk て、KK bentuk て + ください"
+  ],
+  "note": "",
+  "contoh": "あの角[かど]を右[みぎ]に曲[ま]がって、まっすぐ行[い]ってください。",
+  "arti_contoh": "Belok kanan di sudut itu lalu lurus.",
+  "bab": 6,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 127,
+  "pola": "N1じゃなくて、N2",
+  "kata": "N1じゃなくて、N2",
+  "kana": "N1じゃなくて、N2",
+  "arti": "bukan N1, melainkan N2",
+  "asal": "じゃない dalam bentuk て: い → くて.",
+  "penjelasan": "Meluruskan salah paham.",
+  "rumus": [
+   "KB1 + じゃなくて、KB2"
+  ],
+  "note": "",
+  "contoh": "右[みぎ]じゃなくて、左[ひだり]です。",
+  "arti_contoh": "Bukan kanan, tapi kiri.",
+  "bab": 6,
+  "kk": []
+ },
+ {
+  "no": 128,
+  "pola": "Nはどうですか",
+  "kata": "Nはどうですか",
+  "kana": "Nはどうですか",
+  "arti": "bagaimana kalau N?",
+  "asal": "どう = bagaimana.",
+  "penjelasan": "Mengusulkan waktu atau tempat.",
+  "rumus": [
+   "KB + はどうですか"
+  ],
+  "note": "",
+  "contoh": "土曜日[どようび]の午後[ごご]はどうですか。",
+  "arti_contoh": "Bagaimana kalau Sabtu sore?",
+  "bab": 7,
+  "kk": []
+ },
+ {
+  "no": 129,
+  "pola": "Nでもいいですか",
+  "kata": "Nでもいいですか",
+  "kana": "Nでもいいですか",
+  "arti": "kalau N boleh?",
+  "asal": "で + も (walaupun) + いい: \"walaupun N, apakah baik?\".",
+  "penjelasan": "Menawar alternatif.",
+  "rumus": [
+   "KB + でもいいですか"
+  ],
+  "note": "",
+  "contoh": "10分[ぷん]後[ご]でもいいですか。",
+  "arti_contoh": "Kalau 10 menit lagi boleh?",
+  "bab": 7,
+  "kk": []
+ },
+ {
+  "no": 130,
+  "pola": "Nで／V-て（sebab）",
+  "kata": "Nで／V-て（sebab）",
+  "kana": "Nで／V-て（sebab）",
+  "arti": "karena …",
+  "asal": "Bentuk て hanya menyambung; bila bagian belakang adalah akibat, maknanya jadi \"karena\".",
+  "penjelasan": "Untuk alasan keterlambatan. Bagian belakang tidak boleh perintah atau ajakan.",
+  "rumus": [
+   "KB + で、akibat",
+   "KK bentuk て、akibat"
+  ],
+  "note": "",
+  "contoh": "大雨[おおあめ]で、バスが遅[おく]れています。",
+  "arti_contoh": "Karena hujan deras, bus terlambat.",
+  "bab": 7,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 131,
+  "pola": "もうV-ました",
+  "kata": "もうV-ました",
+  "kana": "もうV-ました",
+  "arti": "sudah …",
+  "asal": "もう = sudah.",
+  "penjelasan": "Jawaban \"belum\": まだです.",
+  "rumus": [
+   "もう + KK ました"
+  ],
+  "note": "",
+  "contoh": "昼[ひる]ご飯[はん]は、もう食[た]べましたか。",
+  "arti_contoh": "Sudah makan siang?",
+  "bab": 8,
+  "kk": []
+ },
+ {
+  "no": 132,
+  "pola": "V-たことがあります",
+  "kata": "V-たことがあります",
+  "kana": "V-たことがあります",
+  "arti": "pernah …",
+  "asal": "Bentuk た (lampau biasa) menerangkan こと (hal), lalu ある (ada): \"ada hal pernah melakukan\". Bentuk た dibuat persis seperti bentuk て, hanya て → た. Bunyi た berasal dari てあり → たり.",
+  "penjelasan": "Menyatakan pengalaman, bukan kejadian rutin atau kemarin.",
+  "rumus": [
+   "KK bentuk た + ことがあります"
+  ],
+  "note": "",
+  "contoh": "富士山[ふじさん]に登[のぼ]ったことがあります。",
+  "arti_contoh": "Saya pernah mendaki Fuji.",
+  "bab": 8,
+  "kk": [
+   "ta"
+  ]
+ },
+ {
+  "no": 133,
+  "pola": "V-に行[い]きませんか",
+  "kata": "V-に行きませんか",
+  "kana": "V-にいきませんか",
+  "arti": "mau pergi … bareng?",
+  "asal": "Gabungan tujuan ～に行[い]く (Nyuumon Bab 12) dan ajakan ～ませんか.",
+  "penjelasan": "Mengajak pergi untuk melakukan sesuatu.",
+  "rumus": [
+   "KK bentuk ます dicoret + に行[い]きませんか"
+  ],
+  "note": "",
+  "contoh": "帰[かえ]りにラーメンを食[た]べに行[い]きませんか。",
+  "arti_contoh": "Pulang nanti mau makan ramen?",
+  "bab": 8,
+  "kk": [
+   "masu"
+  ]
+ },
+ {
+  "no": 134,
+  "pola": "Nの前[まえ]に／Nのあとで",
+  "kata": "Nの前に／Nのあとで",
+  "kana": "Nのまえに／Nのあとで",
+  "arti": "sebelum N ／ sesudah N",
+  "asal": "前[まえ] = depan/sebelum, あと = belakang/sesudah. Keduanya kata benda, jadi memakai の.",
+  "penjelasan": "Mengatur urutan jadwal.",
+  "rumus": [
+   "KB + の前[まえ]に",
+   "KB + のあとで"
+  ],
+  "note": "",
+  "contoh": "仕事[しごと]のあとで、会[あ]いましょう。",
+  "arti_contoh": "Kita bertemu sesudah kerja.",
+  "bab": 8,
+  "kk": []
+ },
+ {
+  "no": 135,
+  "pola": "V-たいんですが…",
+  "kata": "V-たいんですが…",
+  "kana": "V-たいんですが…",
+  "arti": "saya ingin …, (bagaimana?)",
+  "asal": "～たい (Nyuumon Bab 18) + んですが.",
+  "penjelasan": "Menyampaikan keinginan sambil berharap dibantu.",
+  "rumus": [
+   "KK bentuk ます dicoret + たいんですが…"
+  ],
+  "note": "",
+  "contoh": "お金[かね]をおろしたいんですが…。",
+  "arti_contoh": "Saya mau tarik uang…",
+  "bab": 8,
+  "kk": [
+   "masu"
+  ]
+ },
+ {
+  "no": 136,
+  "pola": "Nで（cara belajar）",
+  "kata": "Nで（cara belajar）",
+  "kana": "Nで（cara belajar）",
+  "arti": "dengan N",
+  "asal": "で alat atau cara (Nyuumon Bab 13).",
+  "penjelasan": "Menyebut media belajar.",
+  "rumus": [
+   "KB + で"
+  ],
+  "note": "",
+  "contoh": "動画[どうが]で発音[はつおん]を練習[れんしゅう]しています。",
+  "arti_contoh": "Saya latihan pelafalan lewat video.",
+  "bab": 9,
+  "kk": []
+ },
+ {
+  "no": 137,
+  "pola": "N1はN2が～／NはV-るのが～（①）",
+  "kata": "N1はN2が～／NはV-るのが～（①）",
+  "kana": "N1はN2が～／NはV-るのが～（①）",
+  "arti": "kalau N1, (bagian) N2-nya …",
+  "asal": "は memberi topik besar, が menunjuk bagian yang dinilai.",
+  "penjelasan": "Menilai bagian tertentu dari sesuatu.",
+  "rumus": [
+   "KB1 + は + KB2 + が + KS + です",
+   "KB + は + KK bentuk kamus + のが + KS + です"
+  ],
+  "note": "",
+  "contoh": "日本語[にほんご]は漢字[かんじ]が難[むずか]しいです。",
+  "arti_contoh": "Dalam bahasa Jepang, kanjinya yang sulit.",
+  "bab": 9,
+  "kk": [
+   "jisho"
+  ]
+ },
+ {
+  "no": 138,
+  "pola": "N1は～。（でも、）N2は～。（perbandingan）",
+  "kata": "N1は～。（でも、）N2は～。（perbandingan）",
+  "kana": "N1は～。（でも、）N2は～。（perbandingan）",
+  "arti": "N1 …, sedangkan N2 …",
+  "asal": "は juga berfungsi mempertentangkan.",
+  "penjelasan": "Membandingkan dua hal.",
+  "rumus": [
+   "KB1 は ～。でも、KB2 は ～。"
+  ],
+  "note": "",
+  "contoh": "聞[き]くのは得意[とくい]です。でも、話[はな]すのは苦手[にがて]です。",
+  "arti_contoh": "Mendengar saya bisa. Berbicara saya lemah.",
+  "bab": 9,
+  "kk": []
+ },
+ {
+  "no": 139,
+  "pola": "V-てもらえませんか",
+  "kata": "V-てもらえませんか",
+  "kana": "V-てもらえませんか",
+  "arti": "bisakah tolong …?",
+  "asal": "もらう = menerima; もらえる = bisa menerima. \"Tidakkah saya bisa menerima bantuan itu?\"",
+  "penjelasan": "Permintaan yang lebih sopan daripada ～てください.",
+  "rumus": [
+   "KK bentuk て + もらえませんか"
+  ],
+  "note": "",
+  "contoh": "この作文[さくぶん]を直[なお]してもらえませんか。",
+  "arti_contoh": "Bisa tolong koreksi karangan ini?",
+  "bab": 9,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 140,
+  "pola": "V-方[かた]",
+  "kata": "V-方",
+  "kana": "V-かた",
+  "arti": "cara …",
+  "asal": "方[かた] = cara; menempel pada batang ます sehingga menjadi kata benda.",
+  "penjelasan": "Objeknya berubah dari を menjadi の.",
+  "rumus": [
+   "KK bentuk ます dicoret + 方[かた]"
+  ],
+  "note": "",
+  "contoh": "この漢字[かんじ]の読[よ]み方[かた]を教[おし]えてください。",
+  "arti_contoh": "Tolong ajari cara baca kanji ini.",
+  "bab": 9,
+  "kk": [
+   "masu"
+  ]
+ },
+ {
+  "no": 141,
+  "pola": "V-てみたいんですが…",
+  "kata": "V-てみたいんですが…",
+  "kana": "V-てみたいんですが…",
+  "arti": "saya ingin coba …",
+  "asal": "みる (melihat) setelah て berarti \"melakukan lalu melihat hasilnya\".",
+  "penjelasan": "Menyampaikan minat mencoba.",
+  "rumus": [
+   "KK bentuk て + みたいんですが…"
+  ],
+  "note": "",
+  "contoh": "書道[しょどう]を習[なら]ってみたいんですが…。",
+  "arti_contoh": "Saya ingin coba belajar kaligrafi…",
+  "bab": 10,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 142,
+  "pola": "【periode】（に）～回[かい]",
+  "kata": "【periode】（に）～回",
+  "kana": "【periode】（に）～かい",
+  "arti": "sekian kali per …",
+  "asal": "に menandai satuan periode.",
+  "penjelasan": "Menyebut frekuensi.",
+  "rumus": [
+   "periode + に + angka + 回[かい]"
+  ],
+  "note": "",
+  "contoh": "この教室[きょうしつ]は月[つき]に2回[かい]です。",
+  "arti_contoh": "Kelas ini dua kali sebulan.",
+  "bab": 10,
+  "kk": []
+ },
+ {
+  "no": 143,
+  "pola": "V-ましょうか",
+  "kata": "V-ましょうか",
+  "kana": "V-ましょうか",
+  "arti": "mau saya …?",
+  "asal": "ましょう (ajakan) + か (tanya).",
+  "penjelasan": "Menawarkan bantuan.",
+  "rumus": [
+   "KK ます → ましょうか"
+  ],
+  "note": "",
+  "contoh": "荷物[にもつ]を持[も]ちましょうか。",
+  "arti_contoh": "Mau saya bawakan barangnya?",
+  "bab": 10,
+  "kk": []
+ },
+ {
+  "no": 144,
+  "pola": "聞[き]き返[かえ]し（bertanya balik）",
+  "kata": "聞き返し（bertanya balik）",
+  "kana": "ききかえし（bertanya balik）",
+  "arti": "apa maksudnya …?",
+  "asal": "どういう = どう + いう, \"bagaimana disebutnya\".",
+  "penjelasan": "Meminta penjelasan kata yang tidak dipahami.",
+  "rumus": [
+   "「～」はどういう意味[いみ]ですか"
+  ],
+  "note": "",
+  "contoh": "すみません、「先着[せんちゃく]」はどういう意味[いみ]ですか。",
+  "arti_contoh": "Maaf, apa arti \"senchaku\"?",
+  "bab": 10,
+  "kk": [],
+  "nanti": "Hafalkan sebagai ungkapan."
+ },
+ {
+  "no": 145,
+  "pola": "Nのとき／ナAなとき／イAいとき",
+  "kata": "Nのとき／ナAなとき／イAいとき",
+  "kana": "Nのとき／ナAなとき／イAいとき",
+  "arti": "saat …",
+  "asal": "とき = waktu. Ia kata benda, jadi kata di depannya disambung seperti menerangkan kata benda.",
+  "penjelasan": "Menyebut waktu atau keadaan terjadinya sesuatu.",
+  "rumus": [
+   "KB + のとき",
+   "KSな + なとき",
+   "KSい + とき"
+  ],
+  "note": "",
+  "contoh": "子[こ]どものとき、野球[やきゅう]をしていました。",
+  "arti_contoh": "Waktu kecil saya main bisbol.",
+  "bab": 10,
+  "kk": []
+ },
+ {
+  "no": 146,
+  "pola": "V-て行[い]きます／V-て来[き]ます",
+  "kata": "V-て行きます／V-て来ます",
+  "kana": "V-ていきます／V-てきます",
+  "arti": "… lalu pergi ／ … lalu datang",
+  "asal": "て sambungan + arah gerak 行[い]く atau 来[く]る.",
+  "penjelasan": "Membawa atau membeli sesuatu menuju tempat acara.",
+  "rumus": [
+   "KK bentuk て + 行[い]きます / 来[き]ます"
+  ],
+  "note": "",
+  "contoh": "飲[の]み物[もの]は私[わたし]が買[か]って行[い]きます。",
+  "arti_contoh": "Minuman saya yang beli lalu bawa ke sana.",
+  "bab": 11,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 147,
+  "pola": "N1とN2と、どっちがいいですか／どれがいいですか",
+  "kata": "N1とN2と、どっちがいいですか／どれがいいですか",
+  "kana": "N1とN2と、どっちがいいですか／どれがいいですか",
+  "arti": "N1 atau N2? ／ yang mana?",
+  "asal": "どっち (lisan dari どちら) untuk dua pilihan; どれ untuk tiga atau lebih.",
+  "penjelasan": "Menanyakan preferensi.",
+  "rumus": [
+   "KB1 と KB2 と、どっちが～か",
+   "～。どれが～か"
+  ],
+  "note": "",
+  "contoh": "お茶[ちゃ]とジュースと、どっちがいいですか。",
+  "arti_contoh": "Teh atau jus, pilih mana?",
+  "bab": 11,
+  "kk": []
+ },
+ {
+  "no": 148,
+  "pola": "Nのほうがいいです",
+  "kata": "Nのほうがいいです",
+  "kana": "Nのほうがいいです",
+  "arti": "lebih baik N",
+  "asal": "方[ほう] = pihak/arah: \"pihak N yang baik\".",
+  "penjelasan": "Menjawab pertanyaan どっち.",
+  "rumus": [
+   "KB + のほうがいいです"
+  ],
+  "note": "",
+  "contoh": "私[わたし]はお茶[ちゃ]のほうがいいです。",
+  "arti_contoh": "Saya lebih pilih teh.",
+  "bab": 11,
+  "kk": []
+ },
+ {
+  "no": 149,
+  "pola": "【kata tanya】でもいいです",
+  "kata": "【kata tanya】でもいいです",
+  "kana": "【kata tanya】でもいいです",
+  "arti": "… apa pun boleh",
+  "asal": "Kata tanya + でも = semua tanpa kecuali.",
+  "penjelasan": "Menyatakan tidak ada preferensi.",
+  "rumus": [
+   "何[なん]でも / いつでも / どこでも + いいです"
+  ],
+  "note": "",
+  "contoh": "時間[じかん]はいつでもいいです。",
+  "arti_contoh": "Jamnya kapan saja boleh.",
+  "bab": 11,
+  "kk": []
+ },
+ {
+  "no": 150,
+  "pola": "ナA／イA＋そうです（kelihatannya）",
+  "kata": "ナA／イA＋そうです（kelihatannya）",
+  "kana": "ナA／イA＋そうです（kelihatannya）",
+  "arti": "kelihatannya …",
+  "asal": "そう dari 様[さま] \"rupa/kesan\". Menempel pada batang kata sifat: い dibuang.",
+  "penjelasan": "Kesan dari apa yang dilihat, belum dibuktikan. Beda dengan そうです \"katanya\" (Bab 18). いい menjadi よさそう.",
+  "rumus": [
+   "KSい（buang い） + そうです",
+   "KSな + そうです"
+  ],
+  "note": "",
+  "contoh": "このケーキ、おいしそうですね。",
+  "arti_contoh": "Kue ini kelihatannya enak.",
+  "bab": 12,
+  "kk": []
+ },
+ {
+  "no": 151,
+  "pola": "ナA／イA＋そうなN",
+  "kata": "ナA／イA＋そうなN",
+  "kana": "ナA／イA＋そうなN",
+  "arti": "N yang kelihatannya …",
+  "asal": "そうだ berperilaku seperti KSな, jadi sebelum kata benda memakai な.",
+  "penjelasan": "Menyebut benda berdasarkan kesan.",
+  "rumus": [
+   "KSい（buang い）・KSな + そうな + KB"
+  ],
+  "note": "",
+  "contoh": "甘[あま]そうなお菓子[かし]ですね。",
+  "arti_contoh": "Camilan yang kelihatannya manis.",
+  "bab": 12,
+  "kk": []
+ },
+ {
+  "no": 152,
+  "pola": "イAくて／イAくなくて",
+  "kata": "イAくて／イAくなくて",
+  "kana": "イAくて／イAくなくて",
+  "arti": "… dan ／ tidak … sehingga",
+  "asal": "Bentuk て dari KSい dan dari negatifnya.",
+  "penjelasan": "Memberi sifat sekaligus akibat atau sifat lanjutan.",
+  "rumus": [
+   "KSい（い → くて）",
+   "KSい（い → くなくて）"
+  ],
+  "note": "",
+  "contoh": "このカレーは辛[から]くなくて、食[た]べやすいです。",
+  "arti_contoh": "Kari ini tidak pedas, jadi mudah dimakan.",
+  "bab": 12,
+  "kk": []
+ },
+ {
+  "no": 153,
+  "pola": "V-てみます",
+  "kata": "V-てみます",
+  "kana": "V-てみます",
+  "arti": "coba …",
+  "asal": "て + みる (melihat).",
+  "penjelasan": "Melakukan sesuatu untuk tahu rasanya atau hasilnya.",
+  "rumus": [
+   "KK bentuk て + みます"
+  ],
+  "note": "",
+  "contoh": "一[ひと]つ食[た]べてみます。",
+  "arti_contoh": "Saya coba makan satu.",
+  "bab": 12,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 154,
+  "pola": "自動詞[じどうし]・他動詞[たどうし]",
+  "kata": "自動詞・他動詞",
+  "kana": "じどうし・たどうし",
+  "arti": "kata kerja intransitif dan transitif",
+  "asal": "Banyak kata kerja Jepang berpasangan: satu menceritakan benda berubah sendiri (入[はい]る), satu menceritakan seseorang melakukannya (入[い]れる).",
+  "penjelasan": "Intransitif memakai が dan fokus pada keadaan. Transitif memakai を dan fokus pada pelaku.",
+  "rumus": [
+   "KB + が + intransitif（ドアが開[あ]く）",
+   "KB + を + transitif（ドアを開[あ]ける）"
+  ],
+  "note": "",
+  "contoh": "スープに卵[たまご]が入[はい]っています。／卵[たまご]を入[い]れます。",
+  "arti_contoh": "Ada telur di dalam sup. ／ Saya memasukkan telur.",
+  "bab": 12,
+  "kk": [],
+  "nanti": "Hafalkan per pasangan saat bertemu. Tidak perlu menghafal semua pasangan sekarang."
+ },
+ {
+  "no": 155,
+  "pola": "イAくないですか",
+  "kata": "イAくないですか",
+  "kana": "イAくないですか",
+  "arti": "apakah tidak (terlalu) …?",
+  "asal": "Negatif KSい dijadikan pertanyaan.",
+  "penjelasan": "Memastikan dengan nada khawatir.",
+  "rumus": [
+   "KSい（い → くないですか）"
+  ],
+  "note": "",
+  "contoh": "そのかばん、重[おも]くないですか。",
+  "arti_contoh": "Tas itu tidak berat?",
+  "bab": 12,
+  "kk": []
+ },
+ {
+  "no": 156,
+  "pola": "～んですが…（melaporkan masalah）",
+  "kata": "～んですが…（melaporkan masalah）",
+  "kana": "～んですが…（melaporkan masalah）",
+  "arti": "begini, …",
+  "asal": "んです = のです: の membungkus fakta menjadi \"penjelasan keadaan\", lalu です.",
+  "penjelasan": "Membuka laporan masalah agar lawan bicara bersiap membantu.",
+  "rumus": [
+   "KK/KSい bentuk biasa + んですが",
+   "KB・KSな + なんですが"
+  ],
+  "note": "",
+  "contoh": "エアコンがつかないんですが…。",
+  "arti_contoh": "Begini, AC-nya tidak menyala…",
+  "bab": 13,
+  "kk": []
+ },
+ {
+  "no": 157,
+  "pola": "V-そうです（hampir / akan terjadi）",
+  "kata": "V-そうです（hampir / akan terjadi）",
+  "kana": "V-そうです（hampir / akan terjadi）",
+  "arti": "kelihatannya akan …",
+  "asal": "Sama dengan そう \"kesan\" di Bab 12, kini menempel pada batang ます.",
+  "penjelasan": "Perkiraan dari keadaan yang terlihat.",
+  "rumus": [
+   "KK bentuk ます dicoret + そうです"
+  ],
+  "note": "",
+  "contoh": "紙[かみ]がなくなりそうです。",
+  "arti_contoh": "Kertasnya sebentar lagi habis.",
+  "bab": 13,
+  "kk": [
+   "masu"
+  ]
+ },
+ {
+  "no": 158,
+  "pola": "V-たいとき、～",
+  "kata": "V-たいとき、～",
+  "kana": "V-たいとき、～",
+  "arti": "kalau ingin …",
+  "asal": "～たい berperilaku seperti KSい, jadi langsung menempel pada とき.",
+  "penjelasan": "Menanyakan atau menjelaskan cara.",
+  "rumus": [
+   "KK bentuk ます dicoret + たいとき"
+  ],
+  "note": "",
+  "contoh": "音[おと]を小[ちい]さくしたいときは、このボタンを押[お]します。",
+  "arti_contoh": "Kalau ingin mengecilkan suara, tekan tombol ini.",
+  "bab": 13,
+  "kk": [
+   "masu"
+  ]
+ },
+ {
+  "no": 159,
+  "pola": "V-ると、～",
+  "kata": "V-ると、～",
+  "kana": "V-ると、～",
+  "arti": "begitu/kalau …, pasti …",
+  "asal": "と di sini menandai \"bersamaan dengan itu\".",
+  "penjelasan": "Akibat yang otomatis, cocok untuk cara kerja mesin. Bagian belakang tidak boleh permintaan atau niat.",
+  "rumus": [
+   "KK bentuk kamus + と、akibat"
+  ],
+  "note": "",
+  "contoh": "このレバーを引[ひ]くと、お湯[ゆ]が出[で]ます。",
+  "arti_contoh": "Kalau tuas ini ditarik, air panas keluar.",
+  "bab": 13,
+  "kk": [
+   "jisho"
+  ]
+ },
+ {
+  "no": 160,
+  "pola": "はい／いいえ pada pertanyaan negatif",
+  "kata": "はい／いいえ pada pertanyaan negatif",
+  "kana": "はい／いいえ pada pertanyaan negatif",
+  "arti": "cara menjawab pertanyaan \"tidak …?\"",
+  "asal": "はい berarti \"perkataan Anda benar\", bukan \"ya, saya melakukan\".",
+  "penjelasan": "Untuk ～ないですか: はい = benar tidak; いいえ = salah, sebenarnya ya.",
+  "rumus": [
+   "はい、+ kalimat negatif",
+   "いいえ、+ kalimat positif"
+  ],
+  "note": "",
+  "contoh": "Ａ：まだ食[た]べていないですか。Ｂ：はい、まだです。",
+  "arti_contoh": "A: Belum makan? B: Iya, belum.",
+  "bab": 13,
+  "kk": []
+ },
+ {
+  "no": 161,
+  "pola": "Nで／ナAで／イAくて／V-て（sebab）",
+  "kata": "Nで／ナAで／イAくて／V-て（sebab）",
+  "kana": "Nで／ナAで／イAくて／V-て（sebab）",
+  "arti": "karena …",
+  "asal": "Perluasan Bab 7: semua bentuk て bisa menyatakan sebab.",
+  "penjelasan": "Akibatnya biasanya keadaan atau perasaan, bukan perintah.",
+  "rumus": [
+   "KB・KSな + で",
+   "KSい（い → くて）",
+   "KK bentuk て"
+  ],
+  "note": "",
+  "contoh": "頭[あたま]が痛[いた]くて、起[お]きられません。",
+  "arti_contoh": "Kepala saya sakit sehingga tidak bisa bangun.",
+  "bab": 14,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 162,
+  "pola": "S1。それで、S2",
+  "kata": "S1。それで、S2",
+  "kana": "S1。それで、S2",
+  "arti": "…. Karena itu, …",
+  "asal": "それ (itu) + で (sebab).",
+  "penjelasan": "Menjelaskan alasan dulu, lalu dampaknya.",
+  "rumus": [
+   "kalimat1。それで、kalimat2。"
+  ],
+  "note": "",
+  "contoh": "子[こ]どもが熱[ねつ]を出[だ]しました。それで、今日[きょう]は休[やす]みます。",
+  "arti_contoh": "Anak saya demam. Karena itu hari ini saya libur.",
+  "bab": 14,
+  "kk": []
+ },
+ {
+  "no": 163,
+  "pola": "V-てもいいですか",
+  "kata": "V-てもいいですか",
+  "kana": "V-てもいいですか",
+  "arti": "boleh …?",
+  "asal": "て + も (walaupun) + いい (baik).",
+  "penjelasan": "Minta izin.",
+  "rumus": [
+   "KK bentuk て + もいいですか"
+  ],
+  "note": "",
+  "contoh": "少[すこ]し早[はや]く帰[かえ]ってもいいですか。",
+  "arti_contoh": "Boleh saya pulang agak cepat?",
+  "bab": 14,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 164,
+  "pola": "V-てもいいでしょうか",
+  "kata": "V-てもいいでしょうか",
+  "kana": "V-てもいいでしょうか",
+  "arti": "apakah kiranya boleh …?",
+  "asal": "でしょうか lebih lembut daripada ですか.",
+  "penjelasan": "Minta izin ke atasan untuk hal yang agak berat.",
+  "rumus": [
+   "KK bentuk て + もいいでしょうか"
+  ],
+  "note": "",
+  "contoh": "あした、休[やす]みを取[と]ってもいいでしょうか。",
+  "arti_contoh": "Apakah besok saya boleh ambil cuti?",
+  "bab": 14,
+  "kk": [
+   "te"
+  ]
+ },
+ {
+  "no": 165,
+  "pola": "V-なければなりません",
+  "kata": "V-なければなりません",
+  "kana": "V-なければなりません",
+  "arti": "harus …",
+  "asal": "Secara harfiah \"kalau tidak …, tidak akan jadi\": ない → なければ (kalau tidak) + ならない. Dua kali negatif menjadi \"harus\". Itulah kenapa bentuk ない dipelajari.",
+  "penjelasan": "Kewajiban. Lisan: ～なくちゃ, ～なきゃ.",
+  "rumus": [
+   "KK bentuk ない（い → ければなりません）",
+   "Cara membuat bentuk ない: Kelompok 1: bunyi い sebelum ます → bunyi あ（書[か]きます → 書[か]かない; い → わ）",
+   "Kelompok 2: ます → ない",
+   "Kelompok 3: しない / 来[こ]ない"
+  ],
+  "note": "",
+  "contoh": "9時[じ]までに会社[かいしゃ]に行[い]かなければなりません。",
+  "arti_contoh": "Saya harus ke kantor paling lambat pukul 9.",
+  "bab": 14,
+  "kk": [
+   "nai"
+  ]
+ },
+ {
+  "no": 166,
+  "pola": "～んです①（menjelaskan keadaan）",
+  "kata": "～んです①（menjelaskan keadaan）",
+  "kana": "～んです①（menjelaskan keadaan）",
+  "arti": "soalnya …",
+  "asal": "のです yang diringkas.",
+  "penjelasan": "Memberi latar, misalnya saat minta izin.",
+  "rumus": [
+   "bentuk biasa + んです",
+   "KB・KSな + なんです"
+  ],
+  "note": "",
+  "contoh": "実[じつ]は、あした引[ひ]っ越[こ]しをするんです。",
+  "arti_contoh": "Sebenarnya besok saya pindahan.",
+  "bab": 14,
+  "kk": []
+ },
+ {
+  "no": 167,
+  "pola": "～んです②（menjelaskan gejala）",
+  "kata": "～んです②（menjelaskan gejala）",
+  "kana": "～んです②（menjelaskan gejala）",
+  "arti": "(keluhannya) …",
+  "asal": "Sama seperti Bab 14: kalimat penjelasan.",
+  "penjelasan": "Menceritakan gejala ke dokter.",
+  "rumus": [
+   "bentuk biasa + んです"
+  ],
+  "note": "",
+  "contoh": "きのうから、のどが痛[いた]いんです。",
+  "arti_contoh": "Sejak kemarin tenggorokan saya sakit.",
+  "bab": 15,
+  "kk": []
+ },
+ {
+  "no": 168,
+  "pola": "V-ないでください",
+  "kata": "V-ないでください",
+  "kana": "V-ないでください",
+  "arti": "tolong jangan …",
+  "asal": "Bentuk ない + で (sambungan) + ください.",
+  "penjelasan": "Melarang dengan sopan.",
+  "rumus": [
+   "KK bentuk ない + でください"
+  ],
+  "note": "",
+  "contoh": "今日[きょう]は、おふろに入[はい]らないでください。",
+  "arti_contoh": "Hari ini jangan berendam.",
+  "bab": 15,
+  "kk": [
+   "nai"
+  ]
+ },
+ {
+  "no": 169,
+  "pola": "V（bentuk biasa）＋N①",
+  "kata": "V（bentuk biasa）＋N①",
+  "kana": "V（bentuk biasa）＋N①",
+  "arti": "N yang …",
+  "asal": "Bahasa Jepang tidak punya kata \"yang\". Kalimat penerang langsung diletakkan di depan kata benda, memakai bentuk biasa.",
+  "penjelasan": "Menjelaskan fungsi obat atau benda.",
+  "rumus": [
+   "KK bentuk biasa + KB"
+  ],
+  "note": "",
+  "contoh": "これは熱[ねつ]を下[さ]げる薬[くすり]です。",
+  "arti_contoh": "Ini obat yang menurunkan demam.",
+  "bab": 15,
+  "kk": []
+ },
+ {
+  "no": 170,
+  "pola": "V-る前[まえ]に／V-たあと",
+  "kata": "V-る前に／V-たあと",
+  "kana": "V-るまえに／V-たあと",
+  "arti": "sebelum … ／ sesudah …",
+  "asal": "Sebelum 前[まえ] selalu bentuk kamus (belum terjadi); sebelum あと selalu bentuk た (sudah selesai), apa pun kala kalimatnya.",
+  "penjelasan": "Aturan minum obat dan urutan tindakan.",
+  "rumus": [
+   "KK bentuk kamus + 前[まえ]に",
+   "KK bentuk た + あと"
+  ],
+  "note": "",
+  "contoh": "ご飯[はん]を食[た]べたあと、この薬[くすり]を飲[の]んでください。",
+  "arti_contoh": "Sesudah makan, minum obat ini.",
+  "bab": 15,
+  "kk": [
+   "jisho",
+   "ta"
+  ]
+ },
+ {
+  "no": 171,
+  "pola": "～とき（に）",
+  "kata": "～とき（に）",
+  "kana": "～とき（に）",
+  "arti": "saat …",
+  "asal": "Perluasan Bab 10 ke kalimat berkata kerja.",
+  "penjelasan": "Menyebut kapan suatu tindakan dilakukan.",
+  "rumus": [
+   "bentuk biasa + とき（に）"
+  ],
+  "note": "",
+  "contoh": "熱[ねつ]が出[で]たときは、早[はや]く寝[ね]てください。",
+  "arti_contoh": "Saat demam, cepatlah tidur.",
+  "bab": 15,
+  "kk": []
+ },
+ {
+  "no": 172,
+  "pola": "V-るといいです（よ）",
+  "kata": "V-るといいです（よ）",
+  "kana": "V-るといいです（よ）",
+  "arti": "sebaiknya …",
+  "asal": "と (kalau) + いい (baik): \"kalau melakukan, bagus\".",
+  "penjelasan": "Saran yang lembut.",
+  "rumus": [
+   "KK bentuk kamus + といいですよ"
+  ],
+  "note": "",
+  "contoh": "寝[ね]る前[まえ]にストレッチをするといいですよ。",
+  "arti_contoh": "Bagus kalau peregangan sebelum tidur.",
+  "bab": 16,
+  "kk": [
+   "jisho"
+  ]
+ },
+ {
+  "no": 173,
+  "pola": "V-すぎます",
+  "kata": "V-すぎます",
+  "kana": "V-すぎます",
+  "arti": "terlalu …",
+  "asal": "過[す]ぎる = melewati batas, ditempel pada batang ます.",
+  "penjelasan": "Biasanya bermakna negatif.",
+  "rumus": [
+   "KK bentuk ます dicoret + すぎます"
+  ],
+  "note": "",
+  "contoh": "ゆうべは食[た]べすぎました。",
+  "arti_contoh": "Semalam saya kebanyakan makan.",
+  "bab": 16,
+  "kk": [
+   "masu"
+  ]
+ },
+ {
+  "no": 174,
+  "pola": "V1-たり、V2-たりします",
+  "kata": "V1-たり、V2-たりします",
+  "kana": "V1-たり、V2-たりします",
+  "arti": "antara lain … dan …",
+  "asal": "Bentuk た + り. り berasal dari あり.",
+  "penjelasan": "Memberi contoh beberapa kegiatan tanpa urutan.",
+  "rumus": [
+   "KK bentuk た + り、KK bentuk た + りします"
+  ],
+  "note": "",
+  "contoh": "休[やす]みの日[ひ]は、泳[およ]いだり、歩[ある]いたりしています。",
+  "arti_contoh": "Saat libur saya antara lain berenang dan jalan kaki.",
+  "bab": 16,
+  "kk": [
+   "ta"
+  ]
+ },
+ {
+  "no": 175,
+  "pola": "V-る／V-ないようにしています",
+  "kata": "V-る／V-ないようにしています",
+  "kana": "V-る／V-ないようにしています",
+  "arti": "saya membiasakan (tidak) …",
+  "asal": "よう (様) = keadaan; にする = menjadikan: \"saya menjadikan keadaannya begitu\".",
+  "penjelasan": "Kebiasaan yang sengaja diusahakan.",
+  "rumus": [
+   "KK bentuk kamus / bentuk ない + ようにしています"
+  ],
+  "note": "",
+  "contoh": "夜[よる]遅[おそ]くは食[た]べないようにしています。",
+  "arti_contoh": "Saya usahakan tidak makan larut malam.",
+  "bab": 16,
+  "kk": [
+   "jisho",
+   "nai"
+  ]
+ },
+ {
+  "no": 176,
+  "pola": "V（bentuk biasa）＋N②",
+  "kata": "V（bentuk biasa）＋N②",
+  "kana": "V（bentuk biasa）＋N②",
+  "arti": "N yang (sudah) …",
+  "asal": "Sama dengan Bab 15, kini dengan bentuk lampau.",
+  "penjelasan": "Menceritakan asal benda.",
+  "rumus": [
+   "KK bentuk biasa（た） + KB"
+  ],
+  "note": "",
+  "contoh": "これは母[はは]が作[つく]ったお菓子[かし]です。",
+  "arti_contoh": "Ini kue buatan ibu saya.",
+  "bab": 17,
+  "kk": []
+ },
+ {
+  "no": 177,
+  "pola": "【orang】に【benda】をもらいます",
+  "kata": "【orang】に【benda】をもらいます",
+  "kana": "【orang】に【benda】をもらいます",
+  "arti": "menerima … dari …",
+  "asal": "もらう dilihat dari pihak penerima. に menandai sumber.",
+  "penjelasan": "から juga bisa dipakai untuk sumber.",
+  "rumus": [
+   "penerima は + pemberi に + benda を + もらいます"
+  ],
+  "note": "",
+  "contoh": "先輩[せんぱい]に手袋[てぶくろ]をもらいました。",
+  "arti_contoh": "Saya mendapat sarung tangan dari senior.",
+  "bab": 17,
+  "kk": []
+ },
+ {
+  "no": 178,
+  "pola": "【orang】が【benda】をくれます",
+  "kata": "【orang】が【benda】をくれます",
+  "kana": "【orang】が【benda】をくれます",
+  "arti": "… memberi saya …",
+  "asal": "くれる = memberi ke arah saya atau keluarga saya.",
+  "penjelasan": "Subjeknya pemberi.",
+  "rumus": [
+   "pemberi が + (私に) + benda を + くれます"
+  ],
+  "note": "",
+  "contoh": "友[とも]だちがお土産[みやげ]をくれました。",
+  "arti_contoh": "Teman memberi saya oleh-oleh.",
+  "bab": 17,
+  "kk": []
+ },
+ {
+  "no": 179,
+  "pola": "S（bentuk biasa）そうです（katanya）",
+  "kata": "S（bentuk biasa）そうです（katanya）",
+  "kana": "S（bentuk biasa）そうです（katanya）",
+  "arti": "katanya …",
+  "asal": "そう di sini \"demikian\": meneruskan kabar apa adanya. Menempel pada kalimat bentuk biasa lengkap, berbeda dengan そう \"kesan\" yang membuang い/ます.",
+  "penjelasan": "Menyampaikan kabar dari orang lain. Bandingkan: 雨[あめ]が降[ふ]るそうです (katanya) ↔ 雨[あめ]が降[ふ]りそうです (kelihatannya).",
+  "rumus": [
+   "KK・KSい bentuk biasa + そうです",
+   "KB・KSな + だそうです"
+  ],
+  "note": "",
+  "contoh": "リーさんは結婚[けっこん]するそうです。",
+  "arti_contoh": "Katanya Lee akan menikah.",
+  "bab": 18,
+  "kk": []
+ },
+ {
+  "no": 180,
+  "pola": "【orang】に【benda】をあげます",
+  "kata": "【orang】に【benda】をあげます",
+  "kana": "【orang】に【benda】をあげます",
+  "arti": "memberi … kepada …",
+  "asal": "あげる asal artinya \"menaikkan\". Arahnya dari saya ke orang lain, atau antar orang lain.",
+  "penjelasan": "Tidak boleh dipakai bila penerimanya saya (pakai くれる).",
+  "rumus": [
+   "pemberi は + penerima に + benda を + あげます"
+  ],
+  "note": "",
+  "contoh": "後輩[こうはい]に辞書[じしょ]をあげました。",
+  "arti_contoh": "Saya memberi kamus kepada junior.",
+  "bab": 18,
+  "kk": []
+ },
+ {
+  "no": 181,
+  "pola": "S（bentuk biasa）と言[い]っていました",
+  "kata": "S（bentuk biasa）と言っていました",
+  "kana": "S（bentuk biasa）といっていました",
+  "arti": "(dia) bilang …",
+  "asal": "と menandai kutipan.",
+  "penjelasan": "Menyampaikan ucapan orang ketiga.",
+  "rumus": [
+   "kalimat bentuk biasa + と言[い]っていました"
+  ],
+  "note": "",
+  "contoh": "田中[たなか]さんは、あしたは来[こ]られないと言[い]っていました。",
+  "arti_contoh": "Pak Tanaka bilang besok tidak bisa datang.",
+  "bab": 18,
+  "kk": []
+ },
+ {
+  "no": 182,
+  "pola": "S（bentuk biasa）と思[おも]います",
+  "kata": "S（bentuk biasa）と思います",
+  "kana": "S（bentuk biasa）とおもいます",
+  "arti": "menurut saya …",
+  "asal": "と menandai isi pikiran.",
+  "penjelasan": "Pendapat atau dugaan pribadi. KB dan KSな butuh だ.",
+  "rumus": [
+   "kalimat bentuk biasa + と思[おも]います"
+  ],
+  "note": "",
+  "contoh": "花[はな]より、使[つか]えるもののほうがいいと思[おも]います。",
+  "arti_contoh": "Menurut saya barang yang bisa dipakai lebih baik daripada bunga.",
+  "bab": 18,
+  "kk": []
+ }
 ]

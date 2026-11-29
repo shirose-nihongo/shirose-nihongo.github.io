@@ -6,7 +6,7 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAMA = {'ir0': 'いろどり 入門 · A1', 'ir1': 'いろどり 初級1 · A2', 'ir2': 'いろどり 初級2 · A2'}
+NAMA = {'ir0': 'Nyuumon 入門 · A1', 'ir1': 'Shokyuu 1 初級1 · A2', 'ir2': 'Shokyuu 2 初級2 · A2'}
 FONT = 'Meiryo'
 def plain(s): return re.sub(r'\[[^\]]*\]', '', s or '')
 def reading(s): return re.sub(r'([^\s\[\]]+?)\[([^\]]+)\]', r'\2', s or '')
