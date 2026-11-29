@@ -2,7 +2,7 @@
  * JFT-Basic (A2) — Irodori Starter A1 / Shokyuu 1 / Shokyuu 2
  * Ujian gaya CBT Shirose (intro paket → timer → nomor soal → kunci setelah kumpul).
  *  - Per level: 3 blok bab (1–6, 7–12, 13–18) × 3 paket (kotoba + kanji + bunpou dari bab itu).
- *  - Shokyuu 2 (A2.2): tambahan Simulasi Penuh format JFT-Basic (5 paket, paket 5 = ulangan paket 1).
+ *  - Tes per bab, per 6 bab, dan bab 1–18 (Kotoba/Kanji/Bunpou/Hyougen/Full) + Simulasi Penuh format JFT-Basic di semua level (5 paket, paket 5 = ulangan paket 1).
  * Skor 10–250 pada simulasi adalah ESTIMASI latihan (bukan skor resmi Japan Foundation).
  * Data: ./data/{kosakata,kanji,bunpou}-ir{0,1,2}.json, ./data/jft/bank.json
  * Kosakata bersumber dari buku "Irodori: Japanese for Life in Japan" (The Japan Foundation),
@@ -10,8 +10,8 @@
  * TRYOUT (模擬試験): paket tetap orisinal di data/jft/tryout.json (50 soal · 60 menit · 4 bagian). Latihan: soal isian dari data/jft/isi.json. Kunci & pembahasan baru tampil setelah dikumpulkan; istilahnya bisa diketuk (jft-istilah.js).
  * Route: #jft, #jft-ujian, #jft-tryout, #jft-paket/{b0p0|sim0|try0}, #jft-tes, #jft-hasil
  * ===================================================================== */
-import { adegan } from "./jft-adegan.js?v=20261129g";
-import { tautkanIstilah } from "./jft-istilah.js?v=20261129g";
+import { adegan } from "./jft-adegan.js?v=20261129h";
+import { tautkanIstilah } from "./jft-istilah.js?v=20261129h";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -106,11 +106,19 @@ function soalPolaArti(b, semua) {
 }
 
 /* ---------- pembuat soal: tes per bab & full (kotoba / kanji / bunpou / hyougen / full) ----------
- * kode u{bab}-{jenis}; bab 0 = full bab 1–18. Jenis: k kotoba, j kanji, b bunpou, h hyougen, f full. */
+ * kode u{bab}-{jenis} (bab 0 = full bab 1–18) dan r{blok}-{jenis} (blok 0..2 = bab 1–6, 7–12, 13–18). Jenis: k kotoba, j kanji, b bunpou, h hyougen, f full. */
 const TES_JENIS = { k: ["kotoba"], j: ["kanji"], b: ["bunpou"], h: ["hyougen"], f: ["kotoba", "kanji", "bunpou", "hyougen"] };
 const TES_NAMA = { k: "Kotoba", j: "Kanji", b: "Bunpou", h: "Hyougen", f: "Full" };
-const jumlahTes = (bab, jenis, sek) => jenis === "f" ? (bab ? { kotoba: 8, kanji: 6, bunpou: 6, hyougen: 3 } : { kotoba: 15, kanji: 10, bunpou: 15, hyougen: 10 })[sek]
-  : (bab ? { kotoba: 15, kanji: 15, bunpou: 12, hyougen: 3 } : { kotoba: 30, kanji: 25, bunpou: 30, hyougen: 18 })[sek];
+/* cakupan "bab": angka 1–18 = satu bab, 0 = bab 1–18, "r0".."r2" = blok 6 bab */
+const satuBab = (c) => typeof c === "number" && c > 0;
+const rentangTes = (c) => satuBab(c) ? [c, c] : c === 0 ? [1, 18] : BLOK[+String(c)[1]];
+const labelTes = (c) => { const [a, b] = rentangTes(c); return a === b ? `Bab ${a}` : `Bab ${a}–${b}`; };
+const diCakupan = (arr, c) => { const [a, b] = rentangTes(c); return arr.filter(x => x.bab >= a && x.bab <= b); };
+const JUMLAH = {   // [satu bab, blok 6 bab, bab 1–18]
+  satu: { kotoba: [15, 20, 30], kanji: [15, 20, 25], bunpou: [12, 20, 30], hyougen: [3, 18, 18] },
+  full: { kotoba: [8, 12, 15], kanji: [6, 10, 10], bunpou: [6, 10, 15], hyougen: [3, 6, 10] },
+};
+const jumlahTes = (c, jenis, sek) => JUMLAH[jenis === "f" ? "full" : "satu"][sek][satuBab(c) ? 0 : c === 0 ? 2 : 1];
 /** ambil n item bergiliran antar kelompok (merata per bab / per tipe soal) */
 function giliran(kelompok, n) {
   const g = kelompok.map(a => shuffle(a)).filter(a => a.length), out = [];
@@ -120,8 +128,8 @@ function giliran(kelompok, n) {
 const perBab = (arr) => Object.values(arr.reduce((m, x) => ((m[x.bab] = m[x.bab] || []).push(x), m), {}));
 async function tesKotoba(lv, bab, n) {
   const semua = (await kosOf(lv)).filter(katabersih);
-  const dlm = bab ? semua.filter(w => w.bab === bab) : semua;
-  const kata = giliran(bab ? [dlm] : shuffle(perBab(dlm)), n);
+  const dlm = diCakupan(semua, bab);
+  const kata = giliran(satuBab(bab) ? [dlm] : shuffle(perBab(dlm)), n);
   const salah = (w, kunci, f, syarat = () => true) => { let s = pengecoh(dlm.filter(x => x.kata !== w.kata && x.kana !== w.kana && pendek(x.arti) !== pendek(w.arti) && syarat(x)), kunci, f); if (s.length < 3) s = pengecoh(semua.filter(x => x.kana !== w.kana && pendek(x.arti) !== pendek(w.arti) && syarat(x)), kunci, f); return s; };
   return kata.map((w, i) => {
     const cat = { sec: "kotoba", bab: w.bab, n: `${w.kata}（${w.kana}）= ${pendek(w.arti)}` };
@@ -133,28 +141,30 @@ async function tesKotoba(lv, bab, n) {
 }
 async function tesKanji(lv, bab, n) {
   const semua = await kanjiOf(lv), G = await gambarD();
-  const dlm = bab ? semua.filter(k => k.bab === bab) : semua;
-  const pilihK = bab ? dlm : giliran(shuffle(perBab(dlm)), n);
+  const dlm = diCakupan(semua, bab);
+  const longgar = !satuBab(bab) && dlm.length >= n * 1.5;   // kanji cukup banyak: tiap jenis soal bisa pakai kanji berbeda
+  const pilihK = !longgar ? dlm : giliran(shuffle(perBab(dlm)), n);
   const arti = [], baca = [], tulis = [], pernah = new Set();
   pilihK.forEach(k => {
     const info = `${k.k}: ${pendek(k.a)} (On: ${k.on || "-"}; Kun: ${k.kun || "-"})`;
     const beda = semua.filter(x => x.k !== k.k && pendek(x.a) !== pendek(k.a));
     arti.push(withOpts(`Kanji 「${k.k}」 artinya…`, [pendek(k.a), ...pengecoh(beda, pendek(k.a), x => pendek(x.a))], 0, { sec: "kanji", bab: k.bab, emo: G.k[k.k] || "", n: info }));
     if (!pernah.has("a:" + pendek(k.a))) pernah.add("a:" + pendek(k.a)), tulis.push(withOpts(`Kanji yang artinya “${pendek(k.a)}” adalah…`, [k.k, ...pengecoh(beda, k.k, x => x.k)], 0, { sec: "kanji", bab: k.bab, n: info }));
-    (k.c || []).filter(c => c.c && c.r && hasKanji(c.c) && !pernah.has(c.c)).slice(0, bab ? 3 : 1).forEach(c => {
+    (k.c || []).filter(c => c.c && c.r && hasKanji(c.c) && !pernah.has(c.c)).slice(0, longgar ? 1 : 3).forEach(c => {
       pernah.add(c.c); const r = c.r.replace(/\s/g, "");
       const lain = semua.flatMap(x => x.c || []).filter(y => y.r && y.c !== c.c);
       baca.push(withOpts(`「${c.c}」 cara bacanya…`, [r, ...pengecoh(lain, r, y => y.r.replace(/\s/g, ""))], 0, { sec: "kanji", bab: k.bab, n: `${c.c} = ${c.r} (${pendek(c.a)})` }));
     });
   });
   // soal "artinya" dan "kanji yang artinya" untuk kanji yang sama saling membocorkan: untuk tes besar pakai kanji berbeda
-  if (!bab) return giliran([arti.filter((_, i) => i % 2 === 0), baca, tulis.filter((_, i) => i % 2 === 1)], n);
+  if (longgar) return giliran([arti.filter((_, i) => i % 2 === 0), baca, tulis.filter((_, i) => i % 2 === 1)], n);
   return giliran([baca, arti, tulis], n);
 }
 async function tesBunpou(lv, bab, n) {
   const semua = await bunOf(lv);
-  const dlm = bab ? semua.filter(b => b.bab === bab) : semua;
-  const pilihB = bab ? dlm : giliran(shuffle(perBab(dlm)), n);
+  const dlm = diCakupan(semua, bab);
+  const longgar = !satuBab(bab) && dlm.length >= n * 1.5;
+  const pilihB = !longgar ? dlm : giliran(shuffle(perBab(dlm)), n);
   const kalimat = (b, c, a) => withOpts(c, [a, ...pengecoh(semua.filter(x => x !== b), a, x => x.arti_contoh)], 0, { sec: "bunpou", bab: b.bab, pre: "Arti kalimat ini…", n: `${polos(c)} = ${a} (pola ${polos(b.pola)}: ${b.arti})` });
   const A = [], B = [], C = [];
   pilihB.forEach(b => {
@@ -162,19 +172,20 @@ async function tesBunpou(lv, bab, n) {
     B.push({ ...soalPolaArti(b, semua), bab: b.bab });
     (b.contoh_lain || []).forEach(x => { const c = x.jp || x.contoh, a = x.id || x.arti || x.arti_contoh; if (c && a) C.push(kalimat(b, c, a)); });
   });
-  if (!bab) return giliran([A.filter((_, i) => i % 2 === 0), B.filter((_, i) => i % 2 === 1)], n);
+  if (longgar) return giliran([A.filter((_, i) => i % 2 === 0), B.filter((_, i) => i % 2 === 1)], n);
   return giliran([A, B, C], n);
 }
 async function tesHyougen(lv, bab, n) {
-  const qs = (await tryoutD()).paket.filter(p => String(p.id).startsWith("hyo-")).flatMap(p => p.soal).filter(q => q.lv === lv && (!bab || q.bab === bab));
-  return giliran(bab ? [qs] : shuffle(perBab(qs)), n).map(q => {
+  const qs = (await tryoutD()).paket.filter(p => String(p.id).startsWith("hyo-")).flatMap(p => p.soal).filter(q => q.lv === lv);
+  const dlm = diCakupan(qs, bab);
+  return giliran(satuBab(bab) ? [dlm] : shuffle(perBab(dlm)), n).map(q => {
     const urut = shuffle(q.o.map((_, i) => i));
     return { ...q, sec: "hyougen", o: urut.map(i => q.o[i]), a: urut.indexOf(q.a), penjelasan: q.penjelasan ? { ...q.penjelasan, opsi: urut.map(i => q.penjelasan.opsi[i]) } : null };
   });
 }
 const _tesCache = {};
 export async function paketTes(lv, bab, jenis) {
-  const kunci = `${lv}|u${bab}|${jenis}`;
+  const kunci = `${lv}|${typeof bab === "number" ? "u" + bab : bab}|${jenis}`;
   if (!_tesCache[kunci]) {
     const buat = { kotoba: tesKotoba, kanji: tesKanji, bunpou: tesBunpou, hyougen: tesHyougen };
     await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), tryoutD()]);   // muat dulu supaya acakan berbenih tidak terputus
@@ -346,9 +357,10 @@ function parseKode(kode) {
   const s = /^sim([0-4])$/.exec(kode || ""); if (s) return { jenis: "sim", p: +s[1] };
   const t = /^try([0-9]+)$/.exec(kode || ""); if (t) return { jenis: "try", p: +t[1] };
   const u = /^u([0-9]|1[0-8])-([kjbhf])$/.exec(kode || ""); if (u) return { jenis: "tes", bab: +u[1], j: u[2] };
+  const r = /^r([0-2])-([kjbhf])$/.exec(kode || ""); if (r) return { jenis: "tes", bab: "r" + r[1], j: r[2] };
   return null;
 }
-const judulKode = (lv, k) => k.jenis === "tes" ? `${LV[lv].nama} · Tes ${TES_NAMA[k.j]} · ${k.bab ? "Bab " + k.bab : "Bab 1–18"}` : k.jenis === "try" ? `Tryout JFT-Basic · Paket ${k.p + 1}` : k.jenis === "bab" ? `${LV[lv].nama} · Bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]} · Paket ${k.p + 1}` : `Simulasi JFT-Basic · Paket ${k.p + 1}${k.p === 4 ? " (ulangan Paket 1)" : ""}`;
+const judulKode = (lv, k) => k.jenis === "tes" ? `${LV[lv].nama} · Tes ${TES_NAMA[k.j]} · ${labelTes(k.bab)}` : k.jenis === "try" ? `Tryout JFT-Basic · Paket ${k.p + 1}` : k.jenis === "bab" ? `${LV[lv].nama} · Bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]} · Paket ${k.p + 1}` : `Simulasi JFT-Basic · Paket ${k.p + 1}${k.p === 4 ? " (ulangan Paket 1)" : ""}`;
 
 /** Akun demo: hanya paket b0p0 & b0p1 (Bab 1–6, Paket 1–2) yang terbuka. */
 const demoOk = (kode) => !(window.DEMO && window.DEMO.on()) || kode === "b0p0" || kode === "b0p1";
@@ -541,15 +553,17 @@ async function renderHub() {
 }
 
 function panelTes(lv, DM) {
-  if (DM) return "";   // akun demo: hanya paket b0p0 & b0p1
+  if (DM) return { bab: "", full: "" };   // akun demo: hanya paket b0p0 & b0p1
   const bab = Math.min(18, Math.max(1, +LS.get("shirose-jft-bab:" + lv, 1) || 1));
   const tombol = (b) => Object.keys(TES_NAMA).map(j => `<button class="jft-pk" data-tes="${j}" onclick="route('jft-paket/u${b}-${j}')"><b>${TES_NAMA[j]}</b>${lencana(lv, `u${b}-${j}`)}</button>`).join("");
   window.__jftTombolBab = tombol;
-  return `<div class="panel jft-blok" id="jft-tes-bab"><h3>📚 Tes per Bab</h3><div class="jft-sub">Pilih bab, lalu pilih jenis tes.</div>
+  const tombolBlok = (n) => Object.keys(TES_NAMA).map(j => `<button class="jft-pk" onclick="route('jft-paket/r${n}-${j}')"><b>${TES_NAMA[j]}</b>${lencana(lv, `r${n}-${j}`)}</button>`).join("");
+  window.__jftTombolBlok = tombolBlok;
+  return { bab: `<div class="panel jft-blok" id="jft-tes-bab"><h3>📚 Tes per Bab</h3><div class="jft-sub">Pilih bab, lalu pilih jenis tes.</div>
       <div class="jft-wk jft-babpilih">${Array.from({ length: 18 }, (_, i) => `<button class="${i + 1 === bab ? "on" : ""}" onclick="JFT.pilihBab(${i + 1},this)">Bab ${i + 1}</button>`).join("")}</div>
-      <div class="jft-paket" id="jft-babtes">${tombol(bab)}</div></div>
+      <div class="jft-paket" id="jft-babtes">${tombol(bab)}</div></div>`, full: `
     <div class="panel jft-blok"><h3>🎯 Tes Full (Bab 1–18)</h3><div class="jft-sub">Soal diambil merata dari semua bab ${LV[lv].nama}. “Full” = Kotoba + Kanji + Bunpou + Hyougen (50 soal).</div>
-      <div class="jft-paket">${tombol(0)}</div></div>`;
+      <div class="jft-paket">${tombol(0)}</div></div>` };
 }
 async function renderUjian() {
   const st = S();
@@ -558,18 +572,22 @@ async function renderUjian() {
   if (!LV[lv]) return `<div class="panel"><h2>📝 Ujian JFT-Basic</h2><p style="color:var(--gray)">Pilih level dulu:</p><div class="jft-latihan">${Object.keys(LV).map(l => `<button class="btn" onclick="JFT.keUjian('${l}')">${LV[l].jp} ${LV[l].nama}</button>`).join("")}</div></div>`;
   const sesi = pulihSesi();
   const DM = !!(window.DEMO && window.DEMO.on());
-  const blok = BLOK.map((r, b) => `
-    <div class="panel jft-blok"><h3>Bab ${r[0]}–${r[1]}</h3>
-      <div class="jft-sub">Kotoba · Kanji · Bunpou dari bab ${r[0]}–${r[1]} (23 soal per paket)</div>
-      <div class="jft-paket">${[0, 1, 2].map(p => (DM && !demoOk(`b${b}p${p}`))
-        ? `<button class="jft-pk demo-lock" onclick="DEMO.lockToast()"><b>Paket ${p + 1}</b><small>🔒 Demo</small></button>`
-        : `<button class="jft-pk" onclick="route('jft-paket/b${b}p${p}')"><b>Paket ${p + 1}</b>${lencana(lv, `b${b}p${p}`)}</button>`).join("")}</div>
+  const lama = (b) => [0, 1, 2].map(p => (DM && !demoOk(`b${b}p${p}`))
+    ? `<button class="jft-pk demo-lock" onclick="DEMO.lockToast()"><b>Paket ${p + 1}</b><small>🔒 Demo</small></button>`
+    : `<button class="jft-pk" onclick="route('jft-paket/b${b}p${p}')"><b>Paket ${p + 1}</b>${lencana(lv, `b${b}p${p}`)}</button>`).join("");
+  const panel6 = () => BLOK.map((r, b) => `
+    <div class="panel jft-blok" data-blok="${b}"><h3>Bab ${r[0]}–${r[1]}</h3>
+      ${DM ? "" : `<div class="jft-sub">Soal dari bab ${r[0]}–${r[1]}.</div><div class="jft-paket">${window.__jftTombolBlok(b)}</div>`}
+      <details style="margin-top:12px" ${DM ? "open" : ""}><summary style="cursor:pointer">Paket campuran (ada Choukai &amp; Dokkai)</summary><div class="jft-paket">${lama(b)}</div></details>
     </div>`).join("");
-  const sim = lv === "ir2" ? `
-    <div class="panel jft-blok jft-simcard"><h3>🏁 Simulasi Penuh JFT-Basic</h3>
-      <div class="jft-sub">Format asli: 50 soal · 60 menit · 4 bagian (Script &amp; Vocabulary → Conversation &amp; Expression → Listening → Reading). Skor estimasi 10–250, lulus A2 ≥ 200.</div>
-      <div class="jft-paket">${[0, 1, 2, 3, 4].map(p => `<button class="jft-pk" onclick="route('jft-paket/sim${p}')"><b>Paket ${p + 1}</b>${p === 4 ? "<small>ulangan Paket 1</small>" : ""}${lencana(lv, `sim${p}`, true)}</button>`).join("")}</div>
-    </div>` : `<div class="panel"><div class="jft-sub">🔒 Simulasi penuh JFT-Basic (50 soal) tersedia di level <b>Shokyuu 2 · A2.2</b>.</div></div>`;
+  const atas = panelTes(lv, DM);   // juga menyiapkan tombol blok
+  const sim = `
+    <div class="panel jft-blok jft-simcard"><h3>🏁 Simulasi Penuh JFT-Basic（format asli）</h3>
+      <div class="jft-sub">50 soal · 60 menit · 4 bagian (Script &amp; Vocabulary → Conversation &amp; Expression → Listening → Reading). Soalnya gabungan level A1–A2, sama di semua level. Skor estimasi 10–250, lulus A2 ≥ 200.</div>
+      <div class="jft-paket">${[0, 1, 2, 3, 4].map(p => (DM && !demoOk(`sim${p}`))
+        ? `<button class="jft-pk demo-lock" onclick="DEMO.lockToast()"><b>Paket ${p + 1}</b><small>🔒 Demo</small></button>`
+        : `<button class="jft-pk" onclick="route('jft-paket/sim${p}')"><b>Paket ${p + 1}</b>${p === 4 ? "<small>ulangan Paket 1</small>" : ""}${lencana(lv, `sim${p}`, true)}</button>`).join("")}</div>
+    </div>`;
   const his = LS.get(HIS_KEY(), []).filter(h => h.lv === lv).slice(0, 6);
   const riw = his.length ? `<div class="panel" style="margin-top:12px"><h3>Riwayat terakhir</h3>${his.map(h => `<div class="jft-his"><span>${new Date(h.t).toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</span><b>${h.skor ?? Math.round(h.pct * 100) + "%"}</b><small>${esc(h.judul)}</small></div>`).join("")}<button class="btn ghost" style="margin-top:8px" onclick="if(confirm('Hapus riwayat ujian?'))JFT.hapusRiwayat()">Hapus riwayat</button></div>` : "";
   return `
@@ -578,8 +596,10 @@ async function renderUjian() {
     <h2 style="margin:4px 0 12px">📝 Ujian ${LV[lv].jp} · ${LV[lv].nama}</h2>
     ${DM ? window.DEMO.note(2, 14, "paket ujian") : ""}
     ${sesi ? `<div class="panel"><button class="btn" onclick="JFT.lanjutSesi()">▶ Lanjutkan ujian: ${esc(sesi.judul)} (sisa ${mmss(Math.max(0, Math.round((sesi.endAt - Date.now()) / 1000)))})</button></div>` : ""}
-    ${panelTes(lv, DM)}
-    ${blok}${sim}
+    ${atas.bab}
+    <h3 style="margin:16px 0 6px">📦 Tes per 6 Bab</h3>
+    ${panel6()}
+    ${atas.full}${sim}
     <div class="panel" style="margin-top:12px"><h3>Latihan cepat per bagian JFT</h3><div class="jft-latihan">${URUT.map(s => `<button class="btn ghost" onclick="JFT.latihan('${s}')">${SEK[s].jp} ${SEK[s].nama.split(" ")[0]} (${SEK[s].n})</button>`).join("")}</div></div>
     ${riw}
   </div>`;
@@ -617,11 +637,11 @@ async function renderPaket(params) {
   if (k.jenis === "try" && !(await tryoutD()).paket[k.p]) { setTimeout(() => route("jft-tryout"), 0); return '<div class="loading">Memuat…</div>'; }
   if (!demoOk(kode)) return window.DEMO.lockedPanel("Paket JFT terkunci (Demo)", "jft-ujian", "Akun Demo hanya membuka 2 paket ujian JFT (Bab 1–6, Paket 1 & 2).");
   const qTes = k.jenis === "tes" ? await paketTes(lv, k.bab, k.j) : null;
-  if (qTes && !qTes.length) return `<div class="jft-wrap"><div class="panel"><h3>Belum ada soal</h3><div class="jft-sub">${k.bab ? "Bab " + k.bab : "Level ini"} belum punya data ${TES_NAMA[k.j]}.</div><button class="btn" onclick="route('jft-ujian')">← Daftar ujian</button></div></div>`;
+  if (qTes && !qTes.length) return `<div class="jft-wrap"><div class="panel"><h3>Belum ada soal</h3><div class="jft-sub">${labelTes(k.bab)} belum punya data ${TES_NAMA[k.j]}.</div><button class="btn" onclick="route('jft-ujian')">← Daftar ujian</button></div></div>`;
   const rekom = qTes ? menitTes(qTes.length) : 25;
   window.__jftMenit = rekom;
   let isi = "";
-  if (qTes) isi = TES_JENIS[k.j].map(s => `<li>${SEK[s].jp} ${SEK[s].nama} (${qTes.filter(q => q.sec === s).length})</li>`).join("") + `<li>Total <b>${qTes.length} soal</b> · ${k.bab ? "bab " + k.bab : "bab 1–18"}</li>`;
+  if (qTes) isi = TES_JENIS[k.j].map(s => `<li>${SEK[s].jp} ${SEK[s].nama} (${qTes.filter(q => q.sec === s).length})</li>`).join("") + `<li>Total <b>${qTes.length} soal</b> · ${labelTes(k.bab).toLowerCase()}</li>`;
   else if (k.jenis === "bab") isi = `<li>語彙 Kotoba (8)</li><li>漢字 Kanji (6)</li><li>文法 Bunpou (6)</li><li>聴解 Choukai (5) — suara VOICEVOX</li><li>読解 Dokkai (4) — panflet</li><li>Total <b>29 soal</b> dari bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]}</li>`;
   else isi = URUT.map(s => `<li>${SEK[s].jp} ${SEK[s].nama} (${SEK[s].n})</li>`).join("") + "<li>Total <b>50 soal</b></li>";
   const pkL = k.jenis === "try" ? (await tryoutD()).paket[k.p] : null; const latihanPk = !!(pkL && pkL.latihan);
@@ -644,7 +664,7 @@ async function renderPaket(params) {
     : `${waktu}<ul class="jft-ul"><li>Timer tetap berjalan walau halaman di-refresh atau ditutup.</li><li>Jawaban tersimpan otomatis di perangkat ini.</li><li>Jika waktu habis, ujian dikumpulkan otomatis.</li><li>Kunci jawaban tampil setelah ujian dikumpulkan.</li>${aturan}</ul>`;
   return `
   <div class="jft-wrap">
-    <div class="jft-crumb">JFT-Basic › ${namaLv} › ${k.jenis === "tes" ? `${k.bab ? "Bab " + k.bab : "Bab 1–18"} › ${TES_NAMA[k.j]}` : k.jenis === "bab" ? `Bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]}` : k.jenis === "try" ? "Paket " + (k.p + 1) : "Simulasi"}</div>
+    <div class="jft-crumb">JFT-Basic › ${namaLv} › ${k.jenis === "tes" ? `${labelTes(k.bab)} › ${TES_NAMA[k.j]}` : k.jenis === "bab" ? `Bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]}` : k.jenis === "try" ? "Paket " + (k.p + 1) : "Simulasi"}</div>
     <h2 style="margin:4px 0 12px">${esc(k.jenis === "try" ? judulKode(lv, k) + " — " + (await tryoutD()).paket[k.p].judul.replace(/^Paket \d+ · /, "") : judulKode(lv, k))}</h2>
     ${lastBox}
     <div class="jft-grid2">
