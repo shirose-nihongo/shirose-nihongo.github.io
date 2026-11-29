@@ -1,0 +1,94 @@
+1|dari|sampai;まで menunjuk batas akhir, bukan asal.|penanda objek;来る tidak punya objek.|di (tempat kegiatan);Asal tidak ditandai で.
+2|penghubung benda (milik/jenis)|penanda objek;を tidak menyambung dua kata benda.|ke/pada;に tidak menerangkan kata benda secara langsung.|dengan/di;で bukan penghubung kata benda.
+3|tidak dingin|dingin;あまり meminta bentuk negatif.|dingin dan…;Bentuk sambung tidak bisa sebelum です.|tadi dingin;Positif, tidak cocok dengan あまり.
+4|libur (lampau)|libur (sekarang);きのう harus lampau.|(bentuk salah);休み di sini kata benda, tidak pakai ます langsung.|(bentuk salah);Ajakan tidak cocok untuk fakta kemarin.
+5|ada (benda mati)|ada (orang/hewan);Bank benda mati.|melakukan;Tidak menyatakan keberadaan.|menjadi;Tidak menyatakan keberadaan.
+6|ada (orang)|ada (benda mati);Tanaka adalah orang.|melakukan;Tidak menyatakan keberadaan.|perlu;Artinya butuh, bukan berada.
+7|penanda objek|ke/pada;Roti adalah yang dimakan, bukan tujuan.|dengan/di;で bukan penanda objek.|ke arah;へ untuk arah.
+8|di (tempat kegiatan)|di (keberadaan);に dipakai dengan います/あります.|penanda objek;Perpustakaan bukan yang dipelajari.|penanda subjek;Perpustakaan bukan pelaku.
+9|pada (jam)|di/dengan;Jam tertentu tidak memakai で.|penanda objek;Jam bukan objek bangun.|dan/dengan;と bukan penanda waktu.
+10|mau main …?|apakah tadi main?;Bertanya hal lampau, bukan mengajak.|apakah sedang main?;Bertanya keadaan sekarang.|apakah tidak main (lampau)?;Lampau, bukan ajakan.
+11|ingin minum|(bentuk て);Tidak bisa diikuti です.|minum (bentuk ます);Perlu tambahan たい.|minum (bentuk kamus);Tidak bisa langsung diikuti です di sini.
+12|bicara (bentuk て)|(bentuk ます);ください butuh bentuk て.|(bentuk kamus);ください butuh bentuk て.|(bentuk lampau);ください butuh bentuk て.
+13|walau memotret (bolehkah)|kalau memotret (larangan);ては dipakai dengan いけません.|memotretnya (subjek);Polanya bukan のが いいです untuk izin.|sambil memotret;Tidak menyatakan izin.
+14|jangan masuk|tidak masuk dan…;なくて tidak diikuti ください.|kalau tidak masuk;Pengandaian, bukan larangan.|tanpa masuk;ず tidak diikuti ください.
+15|sedang melakukan (て)|(bentuk ます);います di sini butuh bentuk て.|(bentuk kamus);います butuh bentuk て.|(bentuk lampau);います butuh bentuk て.
+16|pernah membaca|(bentuk て);ことがあります tidak memakai bentuk て.|(bentuk ます);Tidak bisa sebelum こと.|ayo membaca;Bentuk ajakan tidak menyatakan pengalaman.
+17|(melakukan) antara lain|melakukan lalu;Pasangannya harus たり…たり.|kalau sudah;Menjadi pengandaian.|bila;Menjadi syarat, bukan daftar contoh.
+18|memotret (bentuk kamus)|(bentuk て);Sebelum こと pakai bentuk kamus.|(bentuk ます);Sebelum こと pakai bentuk kamus.|(bentuk lampau);Hobi tidak memakai lampau.
+19|yang mana (dari dua)|di mana;Menanyakan tempat.|berapa (harga);Menanyakan harga.|kapan;Menanyakan waktu.
+20|daripada|sampai;Bukan perbandingan.|se…(tidak);ほど untuk perbandingan butuh bentuk negatif.|hanya;Tidak membandingkan.
+21|begitu/kalau (pasti)|padahal;Tidak ada pertentangan.|sambil;Pelakunya tidak melakukan dua hal bersamaan.|supaya/untuk;Bukan tujuan.
+22|mungkin (かもしれない)|(bukan pola);かはしれません bukan pola "mungkin".|walaupun;ともしれません bukan pola yang dipakai di sini.|padahal;のにしれません tidak ada.
+23|tetapi|karena;"Sempit" bukan alasan "dekat stasiun".|daripada;Tidak menyambung dua kalimat sifat di sini.|kalau/dan;Hubungannya pertentangan.
+24|karena|padahal;Sakit kepala justru alasan pulang cepat.|daripada;Tidak menyatakan alasan.|sambil;ながら tidak dipakai begini setelah kata sifat い untuk alasan.
+25|lagi pula (daftar alasan)|padahal;Murah dan enak sama-sama kelebihan.|sampai;Tidak menyambung dua penilaian.|semakin/sebatas;Tidak cocok di sini.
+26|…, begini… (membuka masalah)|(sambungan benda);こと tidak cocok untuk membuka laporan.|adalah hal;Terdengar tidak wajar untuk melapor.|untuk;Tidak menyatakan masalah.
+27|memutuskan (にする)|penanda objek;コーヒーをします bukan cara memesan.|dengan;Pilihan ditandai に.|penanda subjek;Tidak menyatakan keputusan.
+28|tidak pergi (行くか行かないか)|tidak pergi dan…;Sebelum か pakai bentuk biasa.|tidak pergi (sopan);Dalam klausa dipakai bentuk biasa.|tanpa pergi;Tidak bisa sebelum か di pola ini.
+29|belum melakukan|tidak melakukan (lampau);"Belum" memakai ～ていません.|(bentuk salah);しないでした bukan bentuk baku.|mau melakukan?;Ajakan, bukan jawaban.
+30|hal (menjadikan kata kerja benda)|saat;Tidak membendakan kegiatan memakai sumpit.|benda;Bukan pembendaan kata kerja di sini.|demi;Tidak bisa diikuti が じょうず.
+31|untuk (tujuan disengaja)|supaya;ように dipakai dengan bentuk potensial/ない.|padahal;Menyimpang dari makna tujuan.|sambil;Menabung bukan sambil mengambil SIM.
+32|harus (なりません)|bolehkah;Setelah なければ tidak dipakai いけますか.|baik;なければいいです bukan "harus".|tidak ada;Bukan pola kewajiban.
+33|tidak bangun pun (boleh)|tanpa bangun;Tidak diikuti いいです seperti ini.|harus bangun (awal pola);Pasangannya いけません.|kalau tidak bangun;と tidak cocok dengan いいです untuk izin.
+34|tidak boleh|sudah menjadi;Tidak menyatakan larangan.|bagus ya;てはいいですね tidak wajar.|tidak apa-apa;Izin memakai てもかまいません.
+35|(berubah) sampai sekarang|(persiapan);～ておく untuk persiapan.|memberi;～てあげる untuk bantuan.|(hasil tindakan);～てある tidak dipakai untuk hujan.
+36|akan bekerja (volisional)|bekerja dan;Tidak bisa sebelum と思っています.|(bentuk ます);Tidak bisa sebelum と.|bekerjalah (perintah);Perintah bukan niat sendiri.
+37|kelihatannya akan turun|(bentuk て);そう tidak menempel pada bentuk て.|turunlah (perintah);Tidak bisa sebelum そうです.|sudah turun;Tidak cocok dengan langit yang baru gelap.
+38|katanya cerah (bentuk biasa)|cerah (kata benda);Kabar memakai bentuk biasa はれる/はれだ.|(bentuk て);Tidak bisa sebelum そうです.|bentuk ajakan;Tidak bisa sebelum そうです.
+39|coba pakai (て)|(bentuk ます);みる butuh bentuk て.|(bentuk kamus);みる butuh bentuk て.|(lampau);みる butuh bentuk て.
+40|baru dan (くて)|(bentuk salah);Kata sifat い tidak memakai で.|kalau baru;と memberi makna syarat.|dengan baru (adverbia);Tidak menyambung dua sifat.
+41|memakan waktu|memakai (transitif);かける butuh objek.|menjadi;Lama tempuh memakai かかる.|diperlukan (barang);Lama perjalanan lazimnya かかる.
+42|(dibeli) dulu sebagai persiapan|(hasil sudah ada);てある tidak dipakai untuk "saya akan".|sedang;買っています tidak menunjukkan persiapan; bentuk いります salah.|menjadi;てなります tidak dipakai di sini.
+43|terbuka (intransitif)|membuka (transitif);Dengan まどが dipakai 開いて.|terbuka (kamus);います butuh bentuk て.|membuka (lampau);Bukan bentuk て.
+44|(sudah dipasang)|sedang;かけています berarti seseorang sedang melakukan.|(persiapan);Tidak menyatakan keadaan benda.|mencoba;Tidak cocok.
+45|terlanjur|(persiapan);Lupa bukan persiapan.|(hasil disengaja);忘れてあります tidak wajar.|mencoba;Lupa tidak dicoba.
+46|beliau berkenan (untuk saya)|saya memberi (merendah);Arah bantuan terbalik.|saya menerima;Pemberinya ditandai に, bukan が.|memberi (ke bawah);Tidak untuk guru.
+47|saya dipinjami|(dia) memberi;くれる memakai 友だちが.|beliau memberi;Memakai が dan untuk orang dihormati.|memberi (kini);Partikel に tidak cocok dan waktunya janggal.
+48|saya melakukan untuk dia|dia melakukan untuk saya;Penerima ditandai 弟に jadi saya yang membantu.|akan menerima;Waktu dan arah tidak cocok.|tolong;Permintaan tidak cocok dengan cerita.
+49|menjadi bisa|jadi diputuskan;ことになる untuk keputusan.|untuk;Tidak diikuti なりました.|padahal;Tidak diikuti なりました.
+50|supaya|kelihatannya;Tidak menyatakan tujuan.|hal;Tidak menyatakan tujuan di sini.|padahal;Tidak menyatakan tujuan.
+51|berusaha (ようにする)|demi;使わないためにする bukan pola kebiasaan.|(hal);ことがしています tidak benar.|kelihatannya;Tidak menyatakan usaha.
+52|diputuskan (ことになる)|menjadi bisa;Ini keputusan perusahaan.|untuk;Tidak diikuti なりました.|kelihatannya;Ini sudah keputusan.
+53|baru akan|baru saja selesai;ばかり memakai bentuk た.|dalam keadaan;まま bukan "akan".|selama;Tidak menyatakan "akan".
+54|baru saja|(setelah lampau, tak dipakai);ところでなので tidak benar.|sebelum;まえ memakai bentuk kamus.|hal;Tidak menyatakan "baru".
+55|mudah|sulit;Kalau sulit tidak cocok "sering dibuat".|terlalu;Tidak masuk akal di sini.|ingin (orang lain);Tidak untuk sifat masakan.
+56|sulit|mudah;Huruf kecil membuat sulit.|mulai;Tidak bisa diikuti です begitu.|ingin;Tidak sesuai alasan.
+57|terlalu banyak|mudah;Bukan penyebab sakit kepala.|sambil;Minum dan pagi tidak bersamaan.|sulit;Sulit minum tidak menyebabkan sakit kepala.
+58|mendengar (bentuk ます)|(bentuk て);ながら menempel pada bentuk ます.|(kamus);ながら menempel pada bentuk ます.|(lampau);ながら menempel pada bentuk ます.
+59|menyala (た)|(bentuk て);まま memakai bentuk た.|(bentuk ます);まま memakai bentuk た.|ayo nyalakan;Tidak bisa sebelum まま.
+60|kalau ada|(bentuk ます);Tidak bisa sebelum ば.|(kamus);ば mengubah akhiran: あれば.|(bentuk て);Tidak bisa sebelum ば.
+61|setelah|kalau (rencana);なら tidak menempel pada 着い.|antara lain;Tidak menyatakan urutan.|kalau (hal buruk);Tidak diikuti permintaan seperti ini.
+62|walaupun|sambil;Tidak menempel pada 降っ.|kalau (hal buruk);降っては…あります tidak wajar.|(bentuk salah);降っば tidak ada.
+63|kalau (soal rencana itu)|(bentuk salah);行くたら salah; harus 行ったら.|padahal;Tidak cocok untuk memberi saran.|(bentuk salah);Harus 行っても.
+64|dimarahi (pasif)|memarahi;母に menunjukkan pelaku yang memarahi adik.|membuat memarahi;Kausatif tidak cocok.|kalau memarahi;Tidak menjelaskan sebab menangis.
+65|terinjak oleh (merugikan)|menginjak;Berarti saya yang menginjak.|menyuruh menginjak;Tidak masuk akal.|menginjakkan untuk saya;Berarti hal baik.
+66|bisa membaca|membaca;漢字が memerlukan bentuk potensial.|menyuruh baca;Perlu orang yang disuruh.|dibaca;Subjeknya bukan saya.
+67|sebaiknya|hal;Bukan pola saran.|benda;Bukan pola saran.|demi;Bukan pola saran.
+68|seharusnya|keadaan tetap;まま bukan dugaan.|(bentuk salah);ところのです tidak benar.|sambil;Tidak bisa diikuti です.
+69|tahu (知っています)|(bentuk ます);います butuh bentuk て.|(kamus);Butuh bentuk て.|kalau tahu;Tidak bisa diikuti います.
+70|padahal|karena;Minum obat bukan sebab demam bertahan.|kalau;Bukan pengandaian.|demi;Bukan tujuan.
+71|setelah (てから)|sampai;Mengubah makna menjadi batas.|daripada;Tidak menyatakan urutan.|hanya;Tidak menyatakan urutan.
+72|sampai|paling lambat;までに untuk tindakan selesai sekali.|sekitar;Jawabannya batas akhir.|(susunan salah);Urutannya harus から…まで.
+73|paling lambat|sampai (terus-menerus);出す terjadi sekali, jadi までに.|selama;Tidak menyatakan batas waktu.|sampai kira-kira;Tidak menunjukkan tenggat.
+74|tanya (untuk ば)|(bentuk ます);Tidak bisa sebelum ば.|(kamus);Bentuk ば: 聞けば.|(bentuk て);Tidak bisa sebelum ば.
+75|bisa menulis|(susunan salah);Tidak bisa sebelum ように seperti ini setelah が.|(bentuk て);Tidak bisa sebelum ように.|ayo menulis;Tidak bisa sebelum ように.
+76|sudah pulang (hormat)|menyuruh pulang;Kausatif, bukan hormat.|bisa pulang;Potensial, bukan hormat.|memberi dengan pulang;てあげる tidak sopan untuk atasan.
+77|membiarkan/menyuruh baca|dibaca;Pasif tidak cocok.|bisa membaca;子どもに…を読めます tidak cocok.|bacalah;Perintah tidak memakai 子どもに.
+78|bangunlah (ます dicoret + なさい)|(bentuk て);なさい tidak menempel pada て.|(kamus);Harus bentuk ます dicoret.|(lampau);Harus bentuk ます dicoret.
+79|selagi masih|setelah;Panasnya akan hilang, bukan "setelah panas".|demi;Bukan tujuan.|supaya;Bukan tujuan.
+80|selama|(partikel salah);うちを帰ります berarti lain.|tingkat;Tidak menyatakan masa.|keadaan tetap;Tidak menyatakan masa.
+81|hanya|hanya (dengan negatif);しか butuh bentuk negatif.|pun;Bertentangan dengan "hari lain buka".|sekitar/sebanyak;Tidak menyatakan "hanya".
+82|hanya (しか…ない)|hanya;だけありません tidak menyatakan "cuma punya".|sampai;Tidak menyatakan "cuma".|pun;Mengubah makna dan tidak wajar.
+83|sebanyak apa pun walau|setelah dipikir;いくら berpasangan dengan ても.|kalau dipikir;Tidak berpasangan dengan いくら.|bila dipikir;Tidak berpasangan dengan いくら.
+84|(tanda pertanyaan tersisip)|kutipan;と tidak menyisipkan pertanyaan "jam berapa".|(susunan salah);のを perlu bentuk lain.|apakah atau tidak;かどうか tidak dipakai bersama kata tanya.
+85|apakah … atau tidak|hal apakah;Tidak menyatakan ya/tidak.|supaya;Bukan pertanyaan.|untuk;Bukan pertanyaan.
+86|dikatakan (kepada saya)|menyuruh mengatakan;Kausatif terbalik.|bisa mengatakan;先生に tidak cocok sebagai pelaku.|memberi dengan berkata;Arah bantuan salah.
+87|masih bisa dipakai|memakai dan…;Kalimat belum selesai.|menyuruh memakai;Tidak ada orang yang disuruh.|pakailah;Perintah tidak cocok dengan keadaan benda.
+88|menyuruh|(pasif);Berarti ibu "dikenai" lagi, tidak cocok dengan わたしに.|bisa;Tidak berarti menyuruh.|(bentuk salah);してもらわれました tidak wajar.
+89|karena|padahal;Mahal justru alasan tidak beli.|tetapi;Hubungannya sebab-akibat.|sambil;Tidak menyatakan alasan.
+90|duduk (bentuk ない)|(bentuk ます);Tidak bisa sebelum ないで.|(bentuk て tanpa て);Tidak bisa sebelum ないで.|(kamus);Tidak bisa sebelum ないで.
+91|tidak ada (lampau)|(bentuk salah);ありませんでしょう bukan lampau.|ada;Bertentangan dengan が.|mari ada;Tidak ada bentuk ini untuk keadaan.
+92|bisa pergi (行けそうもない)|pergi (kamus);そうもない "tidak mungkin" memakai potensial ます dicoret.|(bentuk て);Tidak bisa sebelum そう.|kalau pergi;Tidak bisa sebelum そう.
+93|dibaca (bentuk biasa)|(bentuk ます);んです memakai bentuk biasa.|(tanpa て);Tidak bisa sebelum んです.|ayo baca;Tidak untuk bertanya cara baca.
+94|terus-menerus|hanya;てだけにいて tidak benar.|hanya (negatif);しか butuh negatif.|sebatas;てほどいて tidak benar.
