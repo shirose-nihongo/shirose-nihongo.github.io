@@ -1,0 +1,45 @@
+# FT10 Kesehatan & rumah sakit
+V|arti|「きょうは 体調が すぐれません」と 同じ 意味は どれですか。|体の 具合が あまり よくないです。~Kurang enak badan.~体調がすぐれない.|体の 具合が とても いいです。~Sangat sehat.~Kebalikannya.|体重が 少し ふえました。~Berat badan naik.~Tidak sesuai.|運動が じょうずでは ありません。~Tidak jago olahraga.~Tidak sesuai.
+@|klinik 🤒|jft-c10
+V|arti|「この 病院は 予約制です」と 同じ 意味は どれですか。|先に 時間を 決めてから 行きます。~Harus reservasi dulu.~予約制.|いつ 行っても すぐに 診て もらえます。~Kapan saja langsung.~Bertentangan.|お金を 先に 払います。~Bayar di muka.~Itu 前払い.|紹介の 手紙が なくても いいです。~Tanpa rujukan.~Tidak dibahas.
+@|klinik 📅|jft-c09
+V|arti|「無理を しないで ください」と 同じ 意味は どれですか。|がんばりすぎないで ください。~Jangan memaksakan diri.~無理する = memaksa diri.|もっと がんばって ください。~Berusahalah lebih keras.~Kebalikannya.|うそを つかないで ください。~Jangan berbohong.~Tidak sesuai.|すぐに あきらめて ください。~Menyerahlah.~Tidak sesuai.
+V|pakai|薬を 飲んだら、熱が（　）ました。|下がり~turun~熱が下がる.|下げ~menurunkan~Transitif.|降り~turun (kendaraan/hujan)~Tidak untuk demam.|落ち~jatuh~Tidak lazim untuk demam.
+@|rumah 🌡️|jft-k08
+V|pakai|のどが 痛いので、うがいを（　）ください。|して~lakukan~うがいをする = berkumur.|飲んで~minum~Tidak untuk うがい.|ひいて~terkena~Untuk 風邪をひく.|かけて~memasang~Tidak sesuai.
+V|pakai|転んで 足を けがしたので、包帯を（　）もらいました。|巻いて~membalutkan~包帯を巻く.|着て~memakai baju~Untuk pakaian atas.|結んで~mengikat tali~Untuk tali.|はいて~memakai bawahan~Untuk celana/sepatu.
+@|klinik 🩹|jft-c10
+V|baca|「毎年【健康】診断を 受けます。」【健康】の 読み方は どれですか。|けんこう~kesehatan~健 = けん, 康 = こう.|けんこ~bacaan keliru~康 dibaca panjang.|けんごう~bacaan keliru~康 tidak bersuara ご.|げんき~sehat/bersemangat~Itu 元気.
+@|klinik 📋
+V|baca|「【薬局】は 病院の となりです。」【薬局】の 読み方は どれですか。|やっきょく~apotek~薬局 = やっきょく.|くすりきょく~bacaan keliru~Dibaca やっきょく.|やくきょく~bacaan keliru~Menjadi っ.|ゆうびんきょく~kantor pos~Itu 郵便局.
+@|toko 💊 staf|jft-c11
+V|baca|「【症状】を くわしく 話して ください。」【症状】の 読み方は どれですか。|しょうじょう~gejala~症 = しょう, 状 = じょう.|しょうしょう~sedikit~Itu 少々.|しょうじょ~anak perempuan~Itu 少女.|せいじょう~normal~Itu 正常.
+@|klinik 🩺|jft-c10
+V|tulis|「朝から【あたま】が 痛いです。」【あたま】を 漢字で 書くと どれですか。|頭~kepala~頭 = あたま.|顔~wajah~Dibaca かお.|首~leher~Dibaca くび.|題~judul~Dibaca だい.
+@|rumah 🤕
+V|tulis|「この 薬は 一日 三回【のみます】。」【のみます】を 漢字で 書くと どれですか。|飲みます~minum~飲む.|飯みます~tulisan keliru~飯 = nasi.|食みます~tulisan keliru~食 = makan.|欲みます~tulisan keliru~欲 = ingin.
+V|tulis|「今晩は 早く【ねて】ください。」【ねて】を 漢字で 書くと どれですか。|寝て~tidur~寝る.|起て~tulisan keliru~起 = bangun.|眠て~tulisan keliru~眠 dibaca ねむ.|宿て~tulisan keliru~宿 = penginapan.
+L|病院の受付で話しています。|男：初めてなんですが。 / 女：保険証はお持ちですか。 / 男：はい、これです。 / 女：では、この紙にきょうの症状を書いてください。書き終わったら、熱を測っていただきます。 / 男：熱はさっき家で測りました。38度でした。 / 女：病院でもう一度測る決まりなんです。体温計は紙を出すときにお渡しします。|男の人は このあと 最初に 何を しますか。|紙に 症状を 書く~menulis gejala~Urutan pertama.|熱を 測る~mengukur suhu~Setelah menulis.|保険証を 取りに 帰る~mengambil kartu~Sudah diserahkan.|先生の 部屋に 入る~masuk ruang dokter~Belum.
+@|klinik 📝
+L|医者が女の人に話しています。|男：ただの風邪ですね。熱が下がれば、仕事に行ってもいいですよ。 / 女：お風呂は入ってもいいですか。 / 男：熱があるうちはシャワーも控えてください。体は温かいタオルでふくといいです。 / 女：食事はどうですか。 / 男：食べられる物でいいので、水分をしっかりとってください。|熱が ある 間、女の人は どう しますか。|温かい タオルで 体を ふく~mengelap dengan handuk hangat~Disarankan dokter.|シャワーを 浴びる~mandi shower~Ditahan dulu.|お風呂に 入る~berendam~Tidak boleh.|仕事に 行く~pergi kerja~Setelah demam turun.
+@|klinik 🛁|jft-c10
+L|薬局で薬の説明を聞いています。|女：こちらの白い薬は朝と夜の食後に、粉の薬は寝る前に飲んでください。 / 男：熱がないときも飲みますか。 / 女：この二つは続けて飲んでください。それから、赤い袋の薬は熱が高いときだけです。 / 男：一日に何回まで飲めますか。 / 女：2回までで、6時間以上あけてください。|寝る 前に 飲むのは どの 薬ですか。|粉の 薬~obat bubuk~Sesuai penjelasan.|白い 薬~obat putih~Pagi dan malam setelah makan.|赤い 袋の 薬~kantong merah~Hanya saat demam tinggi.|全部の 薬~semua obat~Tidak.
+@|toko 💊 staf|jft-c11
+L|歯医者に電話しています。|男：あすの10時に予約している者ですが、急に仕事が入ってしまって。 / 女：かしこまりました。あすの夕方は空きがありません。金曜の6時か、土曜の10時はいかがですか。 / 男：金曜は7時まで仕事なので、土曜にします。 / 女：では、土曜日の10時にお待ちしております。|新しい 予約は いつですか。|土曜日の 10時~Sabtu jam 10~Dipilih.|金曜日の 6時~Jumat jam 18~Masih kerja.|あすの 10時~besok~Dibatalkan.|あすの 夕方~besok sore~Penuh.
+@|telepon 🦷|jft-c03
+L|家で夫と妻が話しています。|男：ちょっと寒気がする。 / 女：熱は？ / 男：まだ測ってない。薬を飲もうかな。 / 女：飲む前に、まず熱を測って。それから、何か少し食べたほうがいいわ。 / 男：体温計はどこだっけ。 / 女：テレビの横の引き出し。|男の人は このあと 最初に 何を しますか。|熱を 測る~mengukur suhu~Disarankan pertama.|薬を 飲む~minum obat~Setelah ukur dan makan.|何か 食べる~makan~Setelah ukur.|病院へ 行く~ke rumah sakit~Tidak disebut.
+@|rumah 🌡️|jft-c24
+L|会社で社員が上司に話しています。|女：課長、きのうから腰が痛くて。 / 男：大丈夫？重い物を運んだからかな。病院には行った？ / 女：まだです。きょうの午後、行ってもいいでしょうか。 / 男：もちろん。午前中は座ってできる仕事にして。荷物は佐藤さんに頼むから。 / 女：ありがとうございます。|女の人は 午前中、何を しますか。|座って できる 仕事を する~kerja sambil duduk~Sesuai arahan.|病院へ 行く~ke rumah sakit~Sore hari.|重い 荷物を 運ぶ~angkat barang berat~Diserahkan ke Sato.|家で 休む~istirahat di rumah~Tidak disebut.
+@|kantor 💢 bos
+L|病院の中の放送です。|女：ご来院の皆様にお願いいたします。病院内では、携帯電話はマナーモードにしてください。通話は、1階の入口の横にある決められた場所でお願いいたします。待合室での食事はご遠慮ください。飲み物はふたの付いた物に限り、お飲みいただけます。|病院の 中で して いい ことは どれですか。|ふたの ある 飲み物を 飲む~minum yang bertutup~Diperbolehkan.|待合室で 弁当を 食べる~makan bekal~Tidak boleh.|待合室で 電話で 話す~menelepon~Hanya di tempat khusus.|携帯の 音を 出す~bunyi ponsel~Harus mode senyap.
+@|klinik 📢|jft-c30
+L|健康診断の会場で話しています。|女：次は目の検査です。めがねはかけたままで結構です。 / 男：コンタクトをしているんですが。 / 女：それも付けたままで大丈夫です。目の検査の前に、あちらで血圧を測っていないようですね。 / 男：あ、飛ばしてしまいました。 / 女：では、先にそちらをお願いします。|男の人は このあと 何を しますか。|血圧を 測る~mengukur tekanan darah~Terlewat tadi.|目の 検査を 受ける~tes mata~Setelah tensi.|コンタクトを 取る~melepas lensa~Tidak perlu.|めがねを 買う~beli kacamata~Tidak disebut.
+@|klinik 👁️
+L|公園で友だち二人が話しています。|男：最近、元気そうだね。 / 女：毎朝歩くようにしてるの。 / 男：走ったほうがやせるんじゃない？ / 女：前に走ったら、ひざを痛めちゃって。それに、やせるより、よく眠れるようになりたかったから。 / 男：効果はあった？ / 女：うん、すごく。|女の人が 歩いて いる 一番の 目的は 何ですか。|よく 眠れるように なる こと~agar tidur nyenyak~Tujuan yang ia sebut.|早く やせる こと~cepat kurus~Bukan tujuan utama.|ひざを 強くする こと~menguatkan lutut~Tidak disebut.|大会で 走る こと~ikut lomba~Tidak disebut.
+@|taman 🚶|jft-c22
+L|病院で看護師が男の人に説明しています。|女：あしたの朝9時に血の検査があります。今夜9時から後は、食事をしないでください。 / 男：水もだめですか。 / 女：水は飲んでもかまいません。いつも飲んでいる薬は、あしたの朝は飲まずに持って来てください。 / 男：検査の後で飲むんですね。 / 女：はい。|あしたの 朝、薬は どう しますか。|飲まないで 持って 行く~dibawa tanpa diminum~Diminum setelah tes.|家で 飲んでから 行く~minum di rumah~Tidak boleh.|今夜 まとめて 飲む~minum malam ini~Tidak disebut.|薬は もう やめる~berhenti minum obat~Hanya ditunda.
+@|klinik 💉
+L|ドラッグストアで客が店員に聞いています。|男：目がかゆいんですが、いい目薬はありますか。 / 女：花粉が原因でしたら、こちらがよく売れています。コンタクトは使っていますか。 / 男：はい、毎日。 / 女：それは付けたままでは使えないので、こちらの青い箱の方がいいですね。少し高いですが。 / 男：じゃあ、それをください。|男の人は どうして 青い 箱の 目薬を 買いますか。|コンタクトを 使って いても 大丈夫だから~aman saat pakai lensa~Alasan yang dijelaskan.|いちばん 安いから~paling murah~Justru lebih mahal.|いちばん よく 売れて いるから~paling laris~Itu yang satunya.|大きいから~besar~Tidak disebut.
+@|toko 👁️ staf|jft-c11
+L|学校で先生が学生に話しています。|女：来週、インフルエンザの予防の注射があります。受けたい人は、金曜日までに紙を出してください。受けない人は、出さなくてもかまいません。当日、熱がある人は受けられません。お金は、当日、会場で払います。|注射を 受けたい 人は まず 何を しますか。|金曜日までに 紙を 出す~menyerahkan formulir sebelum Jumat~Langkah pertama.|先生に お金を 払う~bayar ke guru~Dibayar di tempat hari H.|当日 熱を 下げる~menurunkan demam~Tidak sesuai.|受けない 紙を 出す~kirim formulir tidak ikut~Tidak perlu.
+@|kelas 💉|jft-c29

@@ -1,0 +1,44 @@
+# FT24 Informasi umum & pengumuman
+V|arti|「年中無休です」と 同じ 意味は どれですか。|一年中 休みが ありません。~Buka sepanjang tahun.~年中無休.|一年に 一回 休みます。~Libur setahun sekali.~Tidak sesuai.|年の 中ごろ 休みます。~Libur tengah tahun.~Tidak sesuai.|休みの 日が 決まって いません。~Hari libur tak tentu.~Itu 不定休.
+@|toko 🏪
+V|arti|「予約は 不要です」と 同じ 意味は どれですか。|予約しなくても いいです。~Tidak perlu reservasi.~不要.|予約しなければ なりません。~Wajib reservasi.~Kebalikannya.|予約しては いけません。~Dilarang reservasi.~Terlalu kuat.|予約は もう できません。~Sudah tidak bisa.~Tidak sesuai.
+V|arti|「本日は 満席と なって おります」と 同じ 意味は どれですか。|あいて いる 席が ありません。~Tidak ada kursi kosong.~満席.|席が たくさん 空いて います。~Banyak kursi kosong.~Kebalikannya.|席を 予約できます。~Bisa pesan kursi.~Tidak sesuai.|席を かえて ください。~Pindah kursi.~Tidak sesuai.
+@|loket 💺 staf
+V|pakai|パスポートは 来月で 期限が（　）ので、新しく 作ります。|切れる~habis~期限が切れる.|切る~memotong~Transitif.|折れる~patah~Tidak sesuai.|曲がる~membelok~Tidak sesuai.
+V|pakai|大切な お知らせは、メールでも（　）します。|配信~kirim siaran~メールで配信する.|配達~antar barang~Untuk paket.|心配~khawatir~Tidak sesuai.|支配~menguasai~Tidak sesuai.
+@|telepon ✉️|jft-k39
+V|pakai|この 券は 一人 一回（　）使えます。|だけ~hanya~一回だけ.|しか~hanya~Harus dengan bentuk negatif.|まで~sampai~Tidak sesuai.|ほど~sekitar~Tidak sesuai.
+V|baca|「【身分証明書】を お持ちください。」【身分証明書】の 読み方は どれですか。|みぶんしょうめいしょ~kartu identitas~身分 = みぶん.|しんぶんしょうめいしょ~bacaan keliru~身分 = みぶん.|みぶんしょうみょうしょ~bacaan keliru~明 = めい.|みぶんしょめいしょ~bacaan keliru~証 = しょう.
+@|loket 🪪 staf
+V|baca|「会場は【禁煙】です。」【禁煙】の 読み方は どれですか。|きんえん~dilarang merokok~禁 = きん, 煙 = えん.|きんし~larangan~Itu 禁止.|きんけむり~bacaan keliru~煙 di sini えん.|げんえん~mengurangi garam~Itu 減塩.
+@|loket 🚭
+V|baca|「申し込みの【期間】は 一週間です。」【期間】の 読み方は どれですか。|きかん~jangka waktu~期 = き, 間 = かん.|きげん~batas waktu~Itu 期限.|きあいだ~bacaan keliru~間 di sini かん.|じかん~waktu/jam~Itu 時間.
+V|tulis|「この 道は 夜は【くらい】です。」【くらい】を 漢字で 書くと どれですか。|暗い~gelap~暗い.|黒い~hitam~Dibaca くろい.|音い~tulisan keliru~音 = suara.|闇い~tulisan keliru~闇 dibaca やみ.
+@|malam 🌃
+V|tulis|「くわしい 時間は 後で【つたえます】。」【つたえます】を 漢字で 書くと どれですか。|伝えます~menyampaikan~伝える.|転えます~tulisan keliru~転 = berguling.|云えます~tulisan keliru~云 = berkata.|任えます~tulisan keliru~任 = tugas.
+V|tulis|「雨で【しあい】が 中止に なりました。」【しあい】を 漢字で 書くと どれですか。|試合~pertandingan~試合 = しあい.|式合~tulisan keliru~式 = upacara.|話合~tulisan keliru~話し合い = diskusi.|試会~tulisan keliru~Pakai 合.
+@|taman ⚾
+L|遊園地の放送です。|女：お客様にお知らせいたします。強い風のため、大きな観覧車は運転を中止しております。そのほかの乗り物は通常どおりご利用いただけます。観覧車の券をお持ちの方は、ほかの乗り物にもお使いになれます。|観覧車の 券を 持って いる 人は どう できますか。|ほかの 乗り物に 使える~bisa dipakai di wahana lain~Sesuai.|観覧車に 乗れる~naik bianglala~Dihentikan.|お金が 2倍に なる~uang dobel~Tidak.|券は 使えない~tidak berlaku~Masih berlaku.
+@|festival 🎡|jft-c30
+L|市役所で男の人が聞いています。|男：結婚の届けは、土曜日でも出せますか。 / 女：土曜と日曜は、裏の入口の受付でお預かりします。ただ、書き方の確認は平日になります。間違いがあると、後で来ていただくことになります。 / 男：心配なので、金曜日の昼休みに来ます。|男の人は いつ 来ますか。|金曜日の 昼休み~Jumat istirahat siang~Agar langsung dicek.|土曜日~Sabtu~Tidak jadi.|日曜日~Minggu~Tidak.|月曜日の 朝~Senin pagi~Tidak.
+@|loket 💍 staf|jft-c25
+L|電車の中の放送です。|男：お客様にお願いいたします。車内が混み合ってまいりました。大きなお荷物は、前に抱えるか、上の棚に置いてください。また、優先席の近くでは、混雑時は携帯電話の電源をお切りください。|大きい 荷物は どう しますか。|前に 持つか、上の たなに 置く~dibawa di depan atau di rak atas~Sesuai.|背中に しょう~digendong di belakang~Tidak.|優先席に 置く~di kursi prioritas~Tidak.|足の 間に 置く~di antara kaki~Tidak disebut.
+@|stasiun 🎒|jft-c30
+L|大学の図書館の係の人が説明しています。|女：学外の方も、受付で名前を書けばご利用いただけます。ただし、本の貸し出しは、市内に住んでいる方で、利用カードを作った方だけです。 / 男：私は隣の町に住んでいます。 / 女：では、中でお読みください。|男の人は 図書館で 何が できますか。|中で 本を 読む~membaca di tempat~Tidak bisa meminjam.|本を 借りる~meminjam~Hanya warga kota.|利用カードを 作って 借りる~buat kartu~Bukan warga kota.|何も できない~tidak bisa apa pun~Bisa membaca.
+@|loket 📚 staf|jft-c28
+L|イベント会場で係の人と話しています。|男：この券で、出てから、また入れますか。 / 女：はい。出るときに手にスタンプを押します。入るときは、スタンプと券の両方を見せてください。|もう一度 入る とき、何を 見せますか。|スタンプと 券の 両方~cap dan tiket~Keduanya.|スタンプだけ~cap saja~Kurang.|券だけ~tiket saja~Kurang.|身分証明書~identitas~Tidak disebut.
+@|festival 🎫 staf
+L|町の防災放送の点検です。|女：こちらは、こうほうみどりまちです。ただいまから、放送の試験を行います。今の放送は試験です。実際の災害ではありません。|この 放送は 何ですか。|放送の 試験~uji coba siaran~Bukan bencana nyata.|地震の お知らせ~info gempa~Tidak.|避難の お願い~minta mengungsi~Tidak.|工事の お知らせ~info proyek~Tidak.
+@|jalan 📢
+L|ホテルのフロントで話しています。|男：チェックアウトの後、荷物を預かってもらえますか。 / 女：はい、当日の夜8時までお預かりできます。無料でございます。 / 男：飛行機が夜10時なんですが、7時に取りに来ます。 / 女：かしこまりました。こちらの札をお持ちください。|男の人は 何時に 荷物を 取りに 来ますか。|7時~jam 19~Yang ia sebut.|8時~jam 20~Batas.|10時~jam 22~Jam pesawat.|チェックアウトの とき~saat checkout~Dititipkan.
+@|loket 🧳 staf
+L|外国人のための相談会の案内を聞いています。|女：相談は無料で、秘密は守ります。予約をした方が優先ですが、予約がなくても受け付けます。通訳が必要な言葉がある方は、三日前までに必ずお知らせください。|通訳が ほしい 人は どう しますか。|三日前までに 知らせる~beri tahu 3 hari sebelumnya~Wajib.|当日 受付で 言う~di hari H~Terlambat.|お金を 払う~bayar~Gratis.|自分で 通訳を 連れて 行く~bawa sendiri~Tidak diminta.
+@|loket 🗣️ staf|jft-c25
+L|映画館の放送です。|男：お待たせいたしました。3番の部屋、午後2時15分からの回は、ただいまからご入場いただけます。飲み物は、館内でお買いになった物に限り、お持ち込みいただけます。|中に 持って 入れる ものは どれですか。|映画館で 買った 飲み物~minuman dari bioskop~Sesuai.|家から 持って 来た お茶~teh dari rumah~Tidak.|コンビニの 弁当~bekal konbini~Tidak.|どんな 飲み物でも~apa saja~Tidak.
+@|loket 🍿|jft-c30
+L|スポーツ大会の受付で話しています。|女：走る方は、この番号の布を胸につけてください。荷物は右のテントでお預かりします。貴重品は預かれませんので、ご自分でお持ちください。 / 男：さいふは持って走るんですね。|男の人の さいふは どう なりますか。|自分で 持つ~dibawa sendiri~Barang berharga.|テントに 預ける~titip tenda~Tidak diterima.|受付に 置く~di meja~Tidak.|番号の 布に つける~ditempel~Tidak.
+@|taman 🏃 staf
+L|郵便局の人が電話しています。|女：お荷物に住所の部屋番号が書かれていなかったので、確認のお電話をしました。 / 男：305号室です。 / 女：ありがとうございます。本日の午後にお届けします。|郵便局の 人は どうして 電話しましたか。|部屋の 番号が 書いて なかったから~nomor kamar tidak tertulis~Alasannya.|荷物が こわれたから~rusak~Tidak.|お金が 足りないから~uang kurang~Tidak.|だれも いなかったから~tidak ada orang~Tidak.
+@|telepon 📮|jft-c03
+L|バスの営業所の人が説明しています。|女：一日乗車券は、バスの中で運転手から買えます。市内のバスは一日何回でも乗れますが、空港へ行くバスは使えません。 / 男：空港へは別に払うんですね。|一日乗車券が 使えないのは どれですか。|空港へ 行く バス~bus bandara~Dikecualikan.|市内の バス~bus dalam kota~Bisa.|2回目に 乗る バス~naik kedua kali~Bisa.|駅前を 通る 市内の バス~bus kota lewat stasiun~Bisa.
+@|bus 🎫 staf

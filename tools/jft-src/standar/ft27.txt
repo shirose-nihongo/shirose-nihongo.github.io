@@ -1,0 +1,46 @@
+# FT27 Kantor & kerja
+V|arti|「作業は 順調に 進んで います」と 同じ 意味は どれですか。|仕事は 問題なく 予定どおりです。~Pekerjaan lancar.~順調.|仕事は とても 遅れて います。~Sangat terlambat.~Kebalikannya.|仕事は 順番に します。~Dikerjakan bergiliran.~Tidak sesuai.|仕事は まだ 始まって いません。~Belum mulai.~Tidak sesuai.
+@|pabrik ✅|jft-c04
+V|arti|「ご都合の よい 日を 教えて ください」と 同じ 意味は どれですか。|いつなら 大丈夫か 教えて ください。~Beri tahu hari yang bisa.~都合がよい.|天気の いい 日を 教えて ください。~Hari cerah.~Tidak sesuai.|好きな 場所を 教えて ください。~Tempat favorit.~Tidak sesuai.|休みの 理由を 教えて ください。~Alasan libur.~Tidak sesuai.
+@|telepon 🗓️|jft-k01
+V|arti|「この 仕事は 人手が 足りません」と 同じ 意味は どれですか。|働く 人が 少なすぎます。~Kekurangan tenaga.~人手が足りない.|手を 使わない 仕事です。~Tanpa tangan.~Tidak harfiah.|働く 人が 多すぎます。~Kelebihan orang.~Kebalikannya.|道具が 足りません。~Kurang alat.~Itu 道具.
+@|pabrik 👥
+V|pakai|あしたの 会議の 時間を、みんなに（　）おいて ください。|知らせて~beri tahu~知らせておく.|知って~tahu~Subjeknya penerima.|調べて~periksa~Tidak sesuai arah.|並べて~jajarkan~Tidak sesuai.
+@|kantor 📣|jft-c02
+V|pakai|機械から 変な 音が したら、すぐに（　）ください。|止めて~hentikan~機械を止める.|止まって~berhenti~Intransitif.|閉めて~tutup~Untuk pintu.|辞めて~berhenti kerja~Tidak sesuai.
+@|pabrik 🛑|jft-h19
+V|pakai|仕事の やり方を 忘れないように、（　）を 取ります。|メモ~catatan~メモを取る.|コピー~salinan~Untuk menggandakan dokumen.|サイン~tanda tangan~Tidak sesuai.|チェック~cek~Tidak memakai を取る.
+@|kantor 📝|jft-c01
+V|baca|「【休憩】は 12時からです。」【休憩】の 読み方は どれですか。|きゅうけい~istirahat~休 = きゅう, 憩 = けい.|きゅうげい~bacaan keliru~憩 = けい.|きゅうか~cuti~Itu 休暇.|やすけい~bacaan keliru~休 di sini きゅう.
+@|kantor 🍵
+V|baca|「安全の ために【手袋】を します。」【手袋】の 読み方は どれですか。|てぶくろ~sarung tangan~手袋 = てぶくろ.|てふくろ~bacaan keliru~Menjadi ぶ.|しゅたい~bacaan keliru~Dibaca kun-yomi.|あしぶくろ~bacaan keliru~手 = て.
+@|pabrik 🧤|jft-k29
+V|baca|「来月から【勤務】の 時間が 変わります。」【勤務】の 読み方は どれですか。|きんむ~jam/tugas kerja~勤 = きん, 務 = む.|ごんむ~bacaan keliru~勤 = きん.|きんぶ~bacaan keliru~務 = む.|じむ~administrasi~Itu 事務.
+V|tulis|「新しい 仕事を【おぼえます】。」【おぼえます】を 漢字で 書くと どれですか。|覚えます~menghafal~覚える.|学えます~tulisan keliru~学ぶ dibaca まなぶ.|賞えます~tulisan keliru~賞 = hadiah.|党えます~tulisan keliru~党 = partai.
+V|tulis|「会社の 前で 車を【とめます】。」【とめます】を 漢字で 書くと どれですか。|止めます~menghentikan~止める.|正めます~tulisan keliru~正 = benar.|足めます~tulisan keliru~足 = kaki.|歩めます~berjalan~Dibaca あゆめます.
+V|tulis|「この 書類に はんこを【おして】ください。」【おして】を 漢字で 書くと どれですか。|押して~menekan/mencap~押す.|引して~tulisan keliru~引く dibaca ひく.|抽して~tulisan keliru~抽 = undi.|挿して~menyisipkan~Dibaca さして, arti lain.
+@|kantor 🔖
+L|会社で課長が社員に話しています。|女：リーさん、来週の研修、場所が変わったの。本社じゃなくて、駅前のビルになったから。 / 男：時間は同じですか。 / 女：ええ。でも駅前は初めてでしょう。地図をメールで送るね。 / 男：ありがとうございます。持ち物は？ / 女：前に言ったとおりよ。|何が 変わりましたか。|研修の 場所~tempat pelatihan~Pindah ke gedung depan stasiun.|研修の 時間~jam~Sama.|持ち物~bawaan~Sama.|研修の 日~tanggal~Tidak disebut.
+@|kantor 🏢 bos|jft-c01
+L|工場で昼休みの前に話しています。|男：この機械、昼休みの間も動かしておきますか。 / 女：いいえ、止めて。でも電源は切らないで。切ると、また温めるのに30分かかるから。 / 男：では、停止のボタンだけ押します。 / 女：お願い。|男の人は 何を しますか。|停止の ボタンを 押す~tekan tombol stop~Listrik tetap on.|電源を 切る~matikan listrik~Dilarang.|機械を 動かして おく~biarkan jalan~Tidak.|機械を 30分 温める~panaskan~Tidak.
+@|pabrik 🔘
+L|レストランで先輩が新人に教えています。|女：お客さんが帰ったら、まずお皿を下げて、それからテーブルをふいてね。 / 男：いすも直しますか。 / 女：うん、最後に。あ、忘れ物がないかは、一番最初に見て。 / 男：はい。|男の人は 一番 最初に 何を しますか。|忘れ物が ないか 見る~cek barang tertinggal~Paling awal.|お皿を 下げる~angkat piring~Sesudah cek.|テーブルを ふく~lap meja~Sesudahnya.|いすを 直す~rapikan kursi~Terakhir.
+@|makan 🍽️|jft-c07
+L|会社に取引先の人が来ました。|男：2時にお約束している、北村商事の林です。少し早く着いてしまいました。 / 女：林様、お待ちしておりました。佐藤はただいま電話中でございます。こちらでおかけになってお待ちください。お飲み物は何がよろしいですか。 / 男：どうぞおかまいなく。|林さんは このあと どう しますか。|座って 佐藤さんを 待つ~duduk menunggu~Sesuai arahan.|2時まで 外で 待つ~tunggu di luar~Tidak.|佐藤さんに 電話する~telepon~Ia sedang menelepon.|飲み物を 買いに 行く~beli minum~Tidak.
+@|loket ☕ staf|jft-c03
+L|事務所で二人が話しています。|男：このアンケート、100人分を表にまとめるんですか。大変ですね。 / 女：半分は私がやるわ。ただ、先に田中さんに頼まれた仕事があるの。 / 男：じゃあ、僕は先に50人分を始めておきます。 / 女：お願いね。3時から一緒にやりましょう。|男の人は 今から 何を しますか。|50人分の 表を 作り始める~mulai mengolah 50~Sesuai.|100人分 全部 する~semua 100~Dibagi.|田中さんの 仕事を する~tugas Tanaka~Tugas wanita.|3時まで 待つ~menunggu~Tidak.
+@|kantor 📊|jft-c01
+L|建設の現場で朝の話です。|女：きょうは午後、市の人が検査に来ます。午前中に通り道の材料を片付けてください。片付ける場所は、いつもの所ではなく、トラックの後ろです。いつもの所は検査で使います。|材料は どこに 片付けますか。|トラックの 後ろ~belakang truk~Sesuai.|いつもの 場所~tempat biasa~Dipakai inspeksi.|通り道~jalur~Harus dikosongkan.|市役所~kantor kota~Tidak.
+@|pabrik 🚧
+L|会社の人事の人が説明しています。|女：残業をする場合は、前もって上司の許可が必要です。当日の5時までにシステムで申し込んでください。急な場合は、口で伝えて、次の日に入力してもかまいません。|急に 残業する ときは どう しますか。|上司に 口で 伝えて、次の 日に 入力する~lapor lisan, input besok~Sesuai.|何も しなくて いい~tidak perlu~Salah.|5時までに 必ず 入力する~wajib sebelum jam 17~Ada pengecualian.|次の 日に 許可を もらう~izin besoknya~Izin tetap di muka.
+@|kantor ⏰ staf
+L|食品工場の放送です。|男：作業者の皆さんにお知らせします。2番の手洗い場は水が出ないため、使えません。1番か3番を使ってください。3番は混みやすいので、時間に余裕を持って来てください。|使えないのは どれですか。|2番の 手洗い場~tempat cuci tangan 2~Air mati.|1番の 手洗い場~nomor 1~Bisa.|3番の 手洗い場~nomor 3~Bisa, hanya ramai.|全部~semua~Tidak.
+@|pabrik 🚰|jft-c30
+L|仕事の帰りに話しています。|女：今日の説明、全部わかった？ / 男：実は、半分ぐらいしか。速くて。 / 女：課長に言えば、ゆっくり話してくれるわよ。 / 男：忙しそうだから、言いにくくて。 / 女：じゃあ、紙を見せながら、私がもう一度説明してあげる。 / 男：助かります。|男の人は どう する ことに なりましたか。|女の人に もう一度 説明して もらう~minta wanita menjelaskan lagi~Tawaran diterima.|課長に 聞き直す~tanya ulang atasan~Sungkan.|一人で 紙を 読む~baca sendiri~Tidak.|説明会に もう一度 出る~ikut lagi~Tidak.
+@|jalan 💬|jft-c18
+L|オフィスで電話を取りました。|女：すみません、鈴木は今、会議中です。 / 男：何時ごろ終わりますか。 / 女：3時の予定です。 / 男：では、3時半ごろまたお電話します。|男の人は いつ また 電話しますか。|3時半ごろ~sekitar 15.30~Ucapannya.|3時ちょうど~jam 15~Itu selesai rapat.|あした~besok~Tidak.|電話しない~tidak~Ia akan telepon.
+@|telepon ☎️|jft-c03
+L|会社で男の人がパソコンの係の人に相談しています。|男：パスワードを何回も間違えたら、入れなくなってしまいました。 / 女：5回間違えると止まるんです。30分待つと、また入れられます。急ぐなら、私がすぐ直しますが、書類を書いてもらいます。 / 男：10分後にお客様に資料を送るので、直してください。|男の人は 何を しますか。|書類を 書いて、直して もらう~isi form agar diperbaiki~Mendesak.|30分 待つ~menunggu~Tidak sempat.|もう一度 パスワードを 入れる~coba lagi~Terkunci.|お客様に 電話で 断る~batalkan~Tidak.
+@|kantor 💻|jft-c01
+L|アルバイトの帰りに店長と話しています。|女：来月の希望の休み、まだ出していないでしょう。 / 男：あ、いつまででしたっけ。 / 女：あさってまで。出さないと、こちらで決めることになるわよ。 / 男：学校の予定を確認して、あした出します。|男の人は いつ 希望の 休みを 出しますか。|あした~besok~Setelah cek jadwal.|あさって~lusa~Itu batas.|今日~hari ini~Belum cek.|来月~bulan depan~Terlambat.
+@|toko 🗓️ bos

@@ -1,0 +1,46 @@
+# FT28 Kesehatan & rumah sakit
+V|arti|「この 病院は 日曜も 診察して います」と 同じ 意味は どれですか。|日曜日でも 医者に 診て もらえます。~Minggu tetap bisa periksa.~診察.|日曜日は 病院が 休みです。~Minggu libur.~Kebalikannya.|日曜日は 薬だけ もらえます。~Hanya obat.~Tidak sesuai.|日曜日に お見舞いが できます。~Bisa jenguk.~Itu お見舞い.
+@|klinik 📅|jft-c09
+V|arti|「すぐに 横に なって ください」と 同じ 意味は どれですか。|すぐに 寝る 姿勢に なって ください。~Segera berbaring.~横になる.|すぐに となりに 来て ください。~Datang ke samping.~Tidak harfiah.|すぐに 横を 向いて ください。~Menoleh.~Tidak sesuai.|すぐに 立って ください。~Berdiri.~Kebalikannya.
+@|klinik 🛏️|jft-c10
+V|arti|「たばこは 体に 害が あります」と 同じ 意味は どれですか。|たばこは 体に よくないです。~Rokok merugikan tubuh.~害がある.|たばこは 体に いいです。~Baik.~Kebalikannya.|たばこは 値段が 高いです。~Mahal.~Tidak sesuai.|たばこは 体と 関係が ありません。~Tidak berhubungan.~Tidak sesuai.
+V|pakai|食事の あとは、必ず 歯を（　）ます。|磨き~menggosok~歯を磨く.|洗い~mencuci~Untuk tangan/piring.|掃き~menyapu~Untuk lantai.|拭き~mengelap~Tidak untuk gigi.
+@|rumah 🪥
+V|pakai|熱が 高い ときは、冷たい タオルで 頭を（　）ください。|冷やして~dinginkan~頭を冷やす.|冷えて~menjadi dingin~Intransitif.|冷たくて~dingin~Tidak bisa diikuti ください.|凍って~membeku~Tidak sesuai.
+@|rumah 🧊|jft-k08
+V|pakai|予約の 時間に 遅れる ときは、必ず（　）ください。|連絡して~hubungi~連絡する.|相談して~berdiskusi~Kurang tepat.|連続して~berturut-turut~Tidak sesuai.|確認書して~tidak lazim~Bukan kata kerja.
+@|telepon 📞|jft-k01
+V|baca|「この 薬は【副作用】が 少ないです。」【副作用】の 読み方は どれですか。|ふくさよう~efek samping~副 = ふく, 作用 = さよう.|ふくさくよう~bacaan keliru~作 di sini さ.|ふくざよう~bacaan keliru~作 = さ.|ふくしゅう~ulangan~Itu 復習.
+@|toko 💊 staf|jft-c11
+V|baca|「【歯医者】の 予約を しました。」【歯医者】の 読み方は どれですか。|はいしゃ~dokter gigi~歯 = は, 医者 = いしゃ.|しいしゃ~bacaan keliru~歯 di sini は.|はいしゃく~meminjam (merendah)~Itu 拝借.|めいしゃ~dokter mata~Itu 目医者.
+@|klinik 🦷
+V|baca|「かぜの 原因は【疲労】かも しれません。」【疲労】の 読み方は どれですか。|ひろう~kelelahan~疲 = ひ, 労 = ろう.|ひろ~bacaan keliru~労 dibaca panjang.|つかろう~bacaan keliru~疲 di sini ひ.|ひよう~biaya~Itu 費用.
+V|tulis|「毎朝、体の 重さを【はかります】。」【はかります】を 漢字で 書くと どれですか。|量ります~menimbang~重さは「量る」.|料ります~tulisan keliru~料 = bahan/tarif.|科ります~tulisan keliru~科 = bidang.|斗ります~tulisan keliru~斗 = takaran lama.
+@|rumah ⚖️|jft-k38
+V|tulis|「少し【あたま】が 重いです。」【あたま】を 漢字で 書くと どれですか。|頭~kepala~頭.|願~berharap~Dibaca ねがい.|顔~wajah~Dibaca かお.|額~dahi~Dibaca ひたい.
+V|tulis|「医者に【そうだん】しました。」【そうだん】を 漢字で 書くと どれですか。|相談~konsultasi~相談 = そうだん.|想談~tulisan keliru~想 = pikiran.|相淡~tulisan keliru~淡 = tipis.|相段~tulisan keliru~段 = tingkat.
+@|klinik 💬|jft-c10
+L|病院の受付で話しています。|男：2時に予約した、タンです。 / 女：タン様、申し訳ございません。先生の診察が長引いておりまして、40分ほどお待ちいただきます。外に出ていただいても大丈夫ですが、2時半までにはお戻りください。 / 男：薬局に前の薬をもらいに行ってきます。|男の人は 何時までに 戻りますか。|2時半~14.30~Diminta resepsionis.|2時40分~14.40~Perkiraan giliran.|2時~14.00~Jam janji.|3時~15.00~Terlambat.
+@|klinik 🕑
+L|医者と患者が話しています。|男：胃の具合はどうですか。 / 女：薬を飲んで、だいぶよくなりました。 / 男：それはよかったです。じゃあ、薬は今日からやめましょう。でも、辛い物とお酒はもう少し控えてください。 / 女：コーヒーはいいですか。 / 男：一日一杯ならいいですよ。|女の人が してもいいのは どれですか。|コーヒーを 一日 一杯 飲む~1 cangkir kopi~Diizinkan.|お酒を 飲む~minum alkohol~Ditahan.|辛い 物を 食べる~makan pedas~Ditahan.|同じ 薬を 続ける~lanjut obat~Dihentikan.
+@|klinik 🍽️|jft-c10
+L|薬局で話しています。|男：この塗り薬は、一日2回、おふろの後と朝に塗ってください。 / 女：多めに塗ったほうが早く治りますか。 / 男：いいえ、薄くで大丈夫です。一週間たってもよくならなければ、もう一度病院へ行ってください。|薬は どう 塗りますか。|一日 2回、うすく 塗る~2x sehari tipis~Sesuai.|一日 2回、たくさん 塗る~tebal~Tidak perlu.|かゆい ときだけ 塗る~saat gatal~Tidak.|一週間に 2回 塗る~2x seminggu~Salah.
+@|toko 🧴 staf
+L|会社の健康診断の会場です。|男：採血が終わりましたら、この場所を5分間強く押さえてください。もまないでください。その後、次はレントゲンですから、金属の付いた服は脱いで、こちらの服に着替えてください。|血を とった 後、まず 何を しますか。|5分 強く 押さえる~tekan kuat 5 menit~Pertama.|よく もむ~dipijat~Dilarang.|すぐ 服を 着替える~ganti baju~Setelah menekan.|レントゲンを とる~rontgen~Setelahnya.
+@|klinik 💉
+L|家で話しています。|女：お父さん、病院はどうだった？ / 男：血圧はよくなってるって。 / 女：えっ、本当？よかったじゃない。 / 男：毎日歩いたおかげかな。ただ、体重はもう3キロ減らすように言われたよ。 / 女：じゃあ、夜のお菓子をやめないとね。|医者は 何を する ように 言いましたか。|体重を 3キロ 減らす~turunkan 3 kg~Pesan dokter.|もっと 血圧を 上げる~naikkan tensi~Salah.|歩くのを やめる~berhenti jalan~Tidak.|薬を 増やす~tambah obat~Tidak disebut.
+@|rumah 🍩|jft-c24
+L|救急の電話です。|女：火事ですか、救急ですか。 / 男：救急です。同僚が階段から落ちて、足がとても痛いと言っています。 / 女：意識はありますか。 / 男：はい、話せます。 / 女：では、場所を教えてください。それから、無理に立たせないでください。|男の人は 何を しては いけませんか。|同僚を むりに 立たせる~memaksa berdiri~Dilarang.|場所を 教える~memberi tahu lokasi~Diminta.|同僚と 話す~bicara~Tidak dilarang.|電話を 続ける~tetap di telepon~Tidak dilarang.
+@|telepon 🚑
+L|歯医者で話しています。|女：虫歯は小さいので、今日で終わります。 / 男：よかった。何回も通うのかと思いました。 / 女：ただ、ほかの歯の周りが少し汚れているので、次はそうじをしたほうがいいですね。一か月以内にいらしてください。 / 男：わかりました。|男の人は 次に 何の ために 来ますか。|歯の そうじ~pembersihan gigi~Disarankan.|虫歯の 治療~tambal~Selesai hari ini.|歯を 抜く~cabut gigi~Tidak.|薬を もらう~ambil obat~Tidak.
+@|klinik 🦷
+L|スポーツジムで二人が話しています。|女：あれ、今日は走らないんですか。 / 男：ひざが少し変な感じで。 / 女：無理しないほうがいいですよ。泳ぐのはどうですか。ひざに楽ですよ。 / 男：水着がないんです。 / 女：じゃあ、あの自転車の機械なら大丈夫じゃないですか。 / 男：そうします。|男の人は 何を しますか。|自転車の 機械を 使う~sepeda statis~Pilihannya.|走る~lari~Lutut bermasalah.|泳ぐ~berenang~Tidak bawa baju renang.|帰る~pulang~Tidak.
+@|toko 🚴
+L|内科の受付の放送です。|女：熱やせきのある方は、受付でお知らせください。ほかの患者様とは別の部屋でお待ちいただきます。マスクをお持ちでない方には、受付でお渡しします。|せきが ある 人は どう しますか。|受付で 言う~lapor di resepsionis~Sesuai.|いつもの 待合室で 待つ~ruang tunggu biasa~Dipisah.|帰る~pulang~Tidak.|別の 病院へ 行く~ke RS lain~Tidak.
+@|klinik 😷|jft-c30
+L|友だちと電話で話しています。|男：今日の勉強会、来られる？ / 女：ごめん、朝から熱があって。 / 男：えっ、大丈夫？何か持って行こうか。 / 女：食べ物はあるんだけど、スポーツドリンクがなくて。 / 男：わかった。買って玄関の前に置いておくよ。 / 女：ありがとう、助かる。|男の人は 何を しますか。|飲み物を 買って、玄関の 前に 置く~beli minuman dan taruh di depan pintu~Sesuai.|食べ物を 持って 行く~bawa makanan~Sudah ada.|部屋で 看病する~merawat~Tidak.|病院へ 連れて 行く~ke RS~Tidak.
+@|telepon 🤒
+L|健康の相談の電話です。|女：夜中に子どもが熱を出した場合は、この番号に電話すると、看護師が相談を受けます。呼んでも起きない、苦しそうに息をしている場合は、相談せずに、すぐ救急車を呼んでください。|すぐ 救急車を 呼ぶのは どんな ときですか。|呼んでも 起きない とき~tidak bangun saat dipanggil~Darurat.|少し 熱が ある とき~demam ringan~Konsultasi dulu.|夜中に 起きた とき~terbangun~Tidak darurat.|薬が ない とき~tidak ada obat~Tidak.
+@|telepon ☎️
+L|会社で同僚が話しています。|女：山田さん、せきが長いですね。 / 男：もう二週間ぐらい続いているんです。熱はないんですが。 / 女：二週間も？それは病院へ行ったほうがいいですよ。 / 男：そうですね。今日の帰りに行ってみます。|男の人は 今日 どう しますか。|帰りに 病院へ 行く~ke RS sepulang kerja~Keputusan.|薬を 買って 帰る~beli obat saja~Tidak.|二週間 待つ~menunggu~Tidak.|会社を 休む~cuti~Tidak.
+@|kantor 😷|jft-c01

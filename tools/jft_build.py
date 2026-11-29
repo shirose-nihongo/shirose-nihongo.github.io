@@ -51,12 +51,12 @@ def build(pk):
             if s not in voices: errs.append(f"{where}: suara {s}")
         item = {"id": iid, "no": idx + 1, "set": it.get("S", ""), "scene": "", "dialog": dialog, "opts": opts,
                 "qs": [{"q": q, "ans": ans}], "printed": True,
-                "audio": f"audio/choukai/jft/{lv}/{iid}.mp3", "script": script,
+                "audio": f"audio/choukai/jft/{lv}/{iid}-c2.mp3", "script": script,
                 "voices": {s: voices[s] for s in used if s in voices}, "exp": it.get("E", ""),
                 "lv": lv, "blok": blok, "p": k % 3}
         out_items.append(item)
     secs.append({"mondai": 1, "type": "kadai", "jp": "課題理解", "romaji": "JFT Listening", "desc": "JFT-Basic Listening",
-                 "instr": INSTR, "instrVoice": "aoyama", "instrAudio": "audio/choukai/jft/instr.mp3", "items": out_items})
+                 "instr": INSTR, "instrVoice": "aoyama", "instrAudio": "audio/choukai/jft/instr-c2.mp3", "items": out_items})
     data = {"level": "n5", "paket": pk, "jft": lv, "title": f"JFT {lv} (Irodori) · Choukai", "karakter": "JFT-Basic Listening", "sections": secs}
     return data, errs
 

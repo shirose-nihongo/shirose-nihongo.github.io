@@ -1,0 +1,45 @@
+# FT18 Informasi umum & pengumuman
+V|arti|「本日の 受付は 終了しました」と 同じ 意味は どれですか。|きょうは もう 申し込めません。~Pendaftaran hari ini ditutup.~終了 = selesai.|きょうの 受付は これから 始まります。~Baru akan mulai.~Kebalikannya.|きょうは 一日中 申し込めます。~Bisa seharian.~Bertentangan.|受付の 人が 帰って きました。~Petugas kembali.~Tidak sesuai.
+@|loket 🔚 staf
+V|arti|「定員に なり次第、締め切ります」と 同じ 意味は どれですか。|人数が いっぱいに なったら、すぐ 終わりに します。~Ditutup begitu kuota penuh.~次第 = begitu.|人数が 少なくても、続けて 集めます。~Tetap dibuka.~Tidak sesuai.|決まった 日まで 必ず 受け付けます。~Pasti buka sampai tanggal.~Tidak terjamin.|全員が 来てから 始めます。~Mulai setelah semua datang.~Tidak sesuai.
+V|arti|「当日は 公共交通機関を ご利用ください」と 同じ 意味は どれですか。|電車や バスで 来て ください。~Datanglah naik transportasi umum.~公共交通機関.|自分の 車で 来て ください。~Naik mobil sendiri.~Kebalikannya.|タクシーを 呼んで ください。~Panggil taksi.~Terlalu sempit.|歩いて 来ては いけません。~Dilarang jalan kaki.~Tidak sesuai.
+@|jalan 🚌|jft-k19
+V|pakai|くわしくは、受付に お（　）ください。|問い合わせ~tanyakan~お問い合わせください.|打ち合わせ~rapat~Untuk rapat.|待ち合わせ~janjian~Untuk bertemu.|組み合わせ~kombinasi~Tidak sesuai.
+@|loket ❓ staf
+V|pakai|この カードは 来年の 3月まで（　）です。|有効~berlaku~有効 = masih berlaku.|有名~terkenal~Arti lain.|有料~berbayar~Tidak cocok dengan batas waktu.|自由~bebas~Tidak sesuai.
+V|pakai|地震が 起きたら、まず 自分の 身を（　）ください。|守って~lindungi~身を守る.|待って~tunggu~Tidak sesuai.|残して~sisakan~Tidak sesuai.|落として~jatuhkan~Tidak sesuai.
+@|bencana ⚠️|jft-k25
+V|baca|「この お知らせは【全員】が 読んで ください。」【全員】の 読み方は どれですか。|ぜんいん~semua orang~全 = ぜん, 員 = いん.|ぜんにん~bacaan keliru~員 = いん.|ぜんぶ~seluruhnya~Itu 全部.|まんいん~penuh sesak~Itu 満員.
+@|kantor 📋
+V|baca|「イベントは【中央】公園で 行います。」【中央】の 読み方は どれですか。|ちゅうおう~pusat~中 = ちゅう, 央 = おう.|ちゅうえい~bacaan keliru~央 = おう.|なかおう~bacaan keliru~中 = ちゅう.|ちゅうおん~bacaan keliru~央 = おう.
+@|taman 🎪
+V|baca|「ごみは【各自】で 持ち帰って ください。」【各自】の 読み方は どれですか。|かくじ~masing-masing~各 = かく, 自 = じ.|かくし~menyembunyikan~Itu 隠し.|かっじ~bacaan keliru~Dibaca かくじ.|めいめい~bacaan keliru~Tulisannya lain.
+V|tulis|「工事の ため、この 道は【とおれません】。」【とおれません】を 漢字で 書くと どれですか。|通れません~tidak bisa lewat~通る.|週れません~tulisan keliru~週 = minggu.|痛れません~tulisan keliru~痛 = sakit.|道れません~tulisan keliru~道 = jalan.
+@|jalan 🚧|jft-k02
+V|tulis|「あしたの 予定を【しらせます】。」【しらせます】を 漢字で 書くと どれですか。|知らせます~memberi tahu~知らせる.|和らせます~tulisan keliru~和 = damai.|短らせます~tulisan keliru~短 = pendek.|矢らせます~tulisan keliru~矢 = panah.
+V|tulis|「ここで 5分【やすみます】。」【やすみます】を 漢字で 書くと どれですか。|休みます~beristirahat~休む.|体みます~tulisan keliru~体 = tubuh.|伏みます~tulisan keliru~伏 = tiarap.|住みます~tinggal~Dibaca すみます.
+@|taman 🪑
+L|市民プールの放送です。|女：ご利用中のお客様にお知らせします。雷が近づいています。安全のため、全員プールから上がって、建物の中でお待ちください。再開できるかどうかは、30分後に放送でお知らせします。帰る方には券を差し上げます。|今 利用者は まず 何を しなければ なりませんか。|プールから 出て、建物の 中に 入る~keluar kolam dan masuk gedung~Demi keselamatan.|30分 泳いで 待つ~terus berenang~Bahaya.|すぐに 家へ 帰る~pulang~Tidak wajib.|受付で お金を 払う~bayar~Tidak.
+@|toko ⛈️|jft-c30
+L|区役所の人が説明しています。|男：こんにちは。証明書がほしいんですが。 / 女：コンビニの機械でも取れますよ。そちらのほうが100円安いです。ただ、マイナンバーカードが必要です。 / 男：まだ作っていないんです。 / 女：では、こちらの窓口でお出ししますので、この紙にご記入ください。|男の人は 証明書を どこで もらいますか。|区役所の 窓口~loket kantor distrik~Belum punya kartu.|コンビニの 機械~mesin konbini~Butuh kartu.|郵便局~kantor pos~Tidak disebut.|会社~kantor~Tidak.
+@|loket 📄 staf|jft-c25
+L|駅の案内の放送です。|男：お客様に落とし物のお知らせです。先ほど、3番ホームで、赤いリボンの付いた紙袋をお拾いしました。お心当たりのお客様は、改札横の駅事務室までお越しください。|落とし物は どこで 受け取れますか。|改札の 横の 駅の 事務室~kantor stasiun samping gerbang~Sesuai.|3番 ホーム~peron 3~Tempat ditemukan.|電車の 中~di kereta~Tidak.|駅の 外の 交番~pos polisi~Tidak disebut.
+@|stasiun 🛍️|jft-c30
+L|日本語学校で先生が話しています。|女：来週の見学は、朝8時半に学校の前に集まってください。バスは9時に出ます。お弁当は要りません。向こうで食堂に行きます。ただし、お茶などの飲み物は自分で用意してください。|学生は 何を 持って 行きますか。|飲み物~minuman~Disiapkan sendiri.|弁当~bekal~Tidak perlu.|食堂の 券~tiket kantin~Tidak disebut.|何も 持たない~tanpa apa pun~Minuman perlu.
+@|kelas 🚌|jft-c29
+L|スマートフォンに市の放送が流れています。|女：こちらは防災メールです。今夜から明日の朝にかけて、強い雨が降る見込みです。低い土地にお住まいの方は、暗くなる前に、安全な場所へ移動する準備をしてください。|低い 土地の 人は いつまでに 準備しますか。|暗く なる 前~sebelum gelap~Sesuai pesan.|明日の 朝~besok pagi~Terlambat.|雨が 降った 後~setelah hujan~Terlambat.|夜中~tengah malam~Berbahaya.
+@|bencana 🌧️|jft-k23
+L|図書館の入口で係の人が話しています。|女：本日は2階で勉強会があります。参加の方は名札をおつけください。一般の利用の方は、2階の席はお使いになれませんので、1階か3階をご利用ください。本の貸し出しはどの階でもできます。|勉強会に 出ない 人は どう しますか。|1階か 3階の 席を 使う~pakai kursi lantai 1 atau 3~Lantai 2 khusus.|2階の 席を 使う~lantai 2~Tidak bisa.|本を 借りないで 帰る~pulang~Bisa meminjam.|名札を つける~pakai tanda nama~Untuk peserta.
+@|loket 📚 staf|jft-c28
+L|テレビの天気予報です。|男：あすの天気です。午前中はよく晴れますが、午後は次第に雲が広がり、夕方からは雨になるところが多いでしょう。気温はきょうより3度低くなります。夕方以降に外出する方は、傘をお忘れなく。|あすの 天気は どう なりますか。|朝は 晴れて、夕方から 雨~cerah pagi, hujan sore~Sesuai ramalan.|一日中 晴れ~cerah seharian~Sore hujan.|朝から 雨~hujan sejak pagi~Pagi cerah.|きょうより 暑い~lebih panas~Lebih dingin.
+@|rumah 📺
+L|ショッピングセンターで客が係の人に聞いています。|男：駐車場の無料サービスはありますか。 / 女：2000円以上お買い物をされますと、2時間無料になります。 / 男：映画を見たんですが。 / 女：映画の券があれば、3時間無料です。両方でも、足して5時間にはなりません。長いほうになります。 / 男：買い物もしたけど、じゃあ3時間ですね。|無料に なるのは 何時間ですか。|3時間~3 jam~Diambil yang terpanjang.|5時間~5 jam~Tidak dijumlahkan.|2時間~2 jam~Lebih pendek.|無料に ならない~tidak gratis~Gratis 3 jam.
+@|loket 🅿️ staf
+L|ボランティアの説明会で話しています。|女：海の掃除に参加される方は、汚れてもいい服で来てください。手袋とごみ袋はこちらで配ります。サンダルは危ないので、必ず靴でお願いします。雨でも行いますが、強い風の場合は中止です。|中止に なるのは どんな ときですか。|風が 強い とき~angin kencang~Sesuai.|雨の とき~saat hujan~Tetap jalan.|参加者が 少ない とき~peserta sedikit~Tidak disebut.|暑い とき~panas~Tidak disebut.
+@|taman 🏖️
+L|銀行の機械の前で係の人と話しています。|男：現金で10万円より多く送りたいんですが、この機械でできますか。 / 女：申し訳ありません、現金では10万円までなんです。窓口なら、本人確認の書類があればできます。 / 男：在留カードでいいですか。 / 女：はい、大丈夫です。番号札を取ってお待ちください。|男の人は このあと 何を しますか。|番号の 札を 取って 窓口を 待つ~ambil nomor antrean~Sesuai arahan.|機械で お金を 送る~kirim lewat mesin~Melebihi batas.|在留カードを 取りに 帰る~pulang~Sudah punya.|何回かに 分けて 送る~dipecah~Tidak disarankan.
+@|loket 🏦 staf|jft-c27
+L|コンサート会場の放送です。|女：まもなく開演いたします。会場内での写真と動画の撮影はお断りしております。携帯電話は電源をお切りください。途中で席を立つ場合は、曲と曲の間にお願いいたします。|席を 立ちたい 人は いつ 立ちますか。|曲と 曲の 間~di sela lagu~Sesuai pengumuman.|いつでも~kapan saja~Dibatasi.|曲の 途中~saat lagu~Tidak boleh.|終わるまで 立てない~tidak boleh sama sekali~Boleh di sela.
+@|festival 🎤|jft-c30
+L|交番で警察の人と話しています。|男：さいふをなくしたんです。 / 女：いつ、どこでなくしましたか。 / 男：1時間ぐらい前に、駅からここまでの間だと思います。 / 女：では、この紙に、中に入っていた物を書いてください。カードがあれば、先にカードの会社に電話したほうがいいですよ。 / 男：そうします。|男の人は まず 何を しますか。|カードの 会社に 電話する~telepon perusahaan kartu~Disarankan lebih dulu.|紙に 中の 物を 書く~tulis isi~Setelahnya.|駅まで 探しに 行く~cari~Tidak.|銀行へ 行く~ke bank~Tidak.
+@|loket 👮

@@ -1,0 +1,47 @@
+# FT05 Rumah & lingkungan
+V|arti|「このアパートは ペット不可です」と 同じ 意味は どれですか。|ペットを 飼っては いけません。~Dilarang memelihara hewan.~不可 = tidak boleh.|ペットを 飼っても いいです。~Boleh.~Kebalikannya.|ペットを 飼わなくても いいです。~Tidak perlu memelihara.~Ini larangan.|ペットは 貸す ことが できません。~Hewan tidak bisa dipinjamkan.~Tidak sesuai.
+@|rumah 🏢|jft-c23
+V|arti|「ここは 日当たりが いいです」と 同じ 意味は どれですか。|太陽の 光が よく 入ります。~Banyak sinar matahari.~日当たり = kena matahari.|毎日 いい ことが あります。~Setiap hari ada hal baik.~Tidak sesuai.|一日の 家賃が 安いです。~Sewa harian murah.~Bukan soal uang.|駅から 近くて 便利です。~Dekat stasiun.~Tidak soal jarak.
+@|rumah ☀️|jft-c24
+V|arti|「ごみは 分別して 出して ください」と 同じ 意味は どれですか。|ごみを 種類ごとに 分けて 出して ください。~Pisahkan menurut jenis.~分別 = memilah.|ごみを 全部 一つの 袋に 入れて ください。~Satukan semua.~Kebalikannya.|ごみを できるだけ 少なく して ください。~Kurangi sampah.~Bukan soal jumlah.|ごみを 別の 日に 出し直して ください。~Buang ulang hari lain.~Tidak sesuai.
+@|rumah 🗑️|jft-k13
+V|pakai|出かける とき、エアコンを（　）のを 忘れないで ください。|消す~mematikan~エアコンを消す.|閉まる~tertutup~Kata kerja intransitif.|止まる~berhenti~Intransitif, perlu 止める.|下ろす~menurunkan~Tidak sesuai.
+@|rumah ❄️
+V|pakai|水道の 水が 止まらないので、大家さんに 電話して（　）もらいました。|直して~memperbaiki~直す = memperbaiki.|治して~menyembuhkan~Untuk penyakit.|壊して~merusak~Berlawanan.|汚して~mengotori~Tidak sesuai.
+@|rumah 🚰
+V|pakai|引っ越しの 荷物が 多いので、友だちに（　）もらいました。|手伝って~membantu~手伝ってもらう = dibantu.|手に入れて~memperoleh~Tidak sesuai.|手を振って~melambaikan tangan~Tidak sesuai.|手紙を書いて~menulis surat~Tidak sesuai.
+@|rumah 📦|jft-k14
+V|baca|「毎月の【家賃】は 5万円です。」【家賃】の 読み方は どれですか。|やちん~sewa rumah~家 = や, 賃 = ちん.|かちん~bacaan keliru~家 di sini dibaca や.|いえだい~bacaan keliru~Tidak lazim.|でんきだい~biaya listrik~Itu 電気代.
+V|baca|「土曜日に 部屋を【掃除】します。」【掃除】の 読み方は どれですか。|そうじ~bersih-bersih~掃 = そう, 除 = じ.|そうじょ~bacaan keliru~除 di sini dibaca じ.|せんたく~mencuci pakaian~Itu 洗濯.|そうり~perdana menteri~Itu 総理.
+@|rumah 🧹|jft-k09
+V|baca|「天気が いいので、【洗濯】を しました。」【洗濯】の 読み方は どれですか。|せんたく~cucian~洗 = せん, 濯 = たく.|せんだく~bacaan keliru~濯 tidak bersuara だく.|せんめん~cuci muka~Itu 洗面.|せんざい~deterjen~Itu 洗剤.
+@|rumah 👕|jft-k11
+V|tulis|「古い いすを【すてます】。」【すてます】を 漢字で 書くと どれですか。|捨てます~membuang~捨てる = membuang.|拾てます~tulisan keliru~拾う = memungut.|持てます~bisa membawa~Itu もてます.|拝てます~tulisan keliru~拝 = menyembah.
+V|tulis|「となりの 部屋の【おと】が 大きいです。」【おと】を 漢字で 書くと どれですか。|音~suara/bunyi~音 = おと.|昔~dahulu~Dibaca むかし.|暗~gelap~Dibaca くらい.|意~maksud~Dibaca い.
+@|rumah 🔊|jft-h34
+V|tulis|「来月から この 部屋を【かります】。」【かります】を 漢字で 書くと どれですか。|借ります~menyewa/meminjam~借りる = menyewa.|貸します~menyewakan~Dibaca かします.|惜ります~tulisan keliru~惜 = sayang.|措ります~tulisan keliru~措 dipakai di 措置.
+@|rumah 📝
+L|アパートで大家さんと男の人が話しています。|女：引っ越しの日ですが、今週の日曜日でしたね。 / 男：それが、会社の都合で土曜日になったんです。 / 女：土曜は建物の水道の工事があって、午前中は前の道に車が止められないのよ。 / 男：トラックは何時にしたらいいですか。 / 女：工事は12時までの予定だけど、遅れることもあるから、2時からなら安心ね。 / 男：では、そうします。|トラックは いつ 来る ことに なりましたか。|土曜日の 午後2時~Sabtu jam 14.00~Sesuai saran.|日曜日の 午後2時~Minggu~Hari pindah sudah berubah.|土曜日の 午前中~Sabtu pagi~Ada pekerjaan konstruksi.|土曜日の 12時~Sabtu jam 12~Pekerjaan bisa molor.
+@|rumah 🚚 bos|jft-c23
+L|不動産屋で男の人と店の人が話しています。|女：こちらの部屋は駅から5分で、家賃は6万円です。 / 男：いいですね。ただ、予算は5万5千円までなんです。 / 女：では、こちらはいかがですか。5万3千円で、駅から15分です。 / 男：うーん、お風呂とトイレは別ですか。 / 女：いいえ、一緒です。別がよろしければ、駅から20分で5万5千円の部屋がございます。 / 男：毎日のことだから、歩く時間が長くても、別のほうがいいな。その部屋を見せてください。|男の人は どの 部屋を 見ますか。|駅から 20分で 5万5千円の 部屋~20 menit, 55.000 yen~Kamar mandi dan toilet terpisah.|駅から 5分で 6万円の 部屋~5 menit, 60.000~Di atas anggaran.|駅から 15分で 5万3千円の 部屋~15 menit, 53.000~Kamar mandi menyatu.|駅から 5分で 5万3千円の 部屋~5 menit, 53.000~Tidak ada.
+@|loket 🏘️ staf|jft-c25
+L|家で夫と妻が話しています。|女：お客さん、6時に来るのよね。掃除は終わった？ / 男：部屋は終わったよ。これから風呂を掃除しようか。 / 女：お風呂はお客さんは使わないからいいわ。それより、飲み物が足りないの。 / 男：じゃあ、買ってくる。 / 女：あ、その前にベランダの洗濯物を入れて。雨が降りそうだから。 / 男：わかった。|男の人は このあと 最初に 何を しますか。|洗濯物を 入れる~memasukkan jemuran~「その前に」.|飲み物を 買いに 行く~membeli minuman~Setelah jemuran.|お風呂を 掃除する~membersihkan kamar mandi~Tidak perlu.|部屋を 掃除する~membersihkan kamar~Sudah selesai.
+@|rumah 🌧️|jft-c24
+L|市役所の人が外国人の男の人に説明しています。|女：古いテレビは、ごみの日には出せません。 / 男：じゃあ、どうすればいいですか。 / 女：買った店に頼むか、新しいテレビを買う店に引き取ってもらってください。どちらもお金がかかります。 / 男：買った店は遠いんです。新しいのも買う予定はありません。 / 女：その場合は、市が指定している業者に電話で申し込んでください。番号はこの紙にあります。|男の人は このあと どう しますか。|市が 決めた 業者に 電話する~menelepon pengelola yang ditunjuk kota~Dua cara lain tidak cocok.|ごみの 日に テレビを 出す~membuang di hari sampah~Tidak boleh.|テレビを 買った 店へ 持って 行く~ke toko pembelian~Jauh.|新しい テレビを 買って 引き取って もらう~beli TV baru~Tidak berencana membeli.
+@|loket 📺 staf|jft-c25
+L|アパートの前で二人が話しています。|女：すみません、ゆうべ遅くまで、にぎやかだったでしょう。 / 男：ああ、何か聞こえましたけど、すぐ寝たので大丈夫でしたよ。 / 女：国から友だちが来ていて。次からは気をつけます。 / 男：気にしないでください。それより、自転車が階段の前にあると通りにくいので、そちらをお願いできますか。 / 女：あ、すみません。すぐ動かします。|女の人は このあと 何を しますか。|自転車を 別の 所に 動かす~memindahkan sepeda~Itu permintaan tetangga.|友だちに 帰って もらう~menyuruh teman pulang~Tidak diminta.|階段を 掃除する~membersihkan tangga~Tidak disebut.|男の人の 部屋へ 謝りに 行く~datang minta maaf~Sudah minta maaf.
+@|rumah 🚲|jft-c23
+L|管理会社に電話をしています。|男：203号室のグエンです。エアコンが動かないんですが。 / 女：リモコンの電池は交換されましたか。 / 男：はい、新しいのを入れました。コンセントも確認しました。 / 女：では、修理の者を伺わせます。あすの午前か、あさっての午後はいかがでしょうか。 / 男：あすは仕事で、あさっては休みです。ただ、午後は2時まで出かけています。 / 女：では、3時ごろに伺います。|修理の 人は いつ 来ますか。|あさっての 3時ごろ~lusa sekitar jam 15~Setelah ia pulang.|あすの 午前~besok pagi~Ia bekerja.|あさっての 午前~lusa pagi~Tidak ditawarkan.|あすの 3時ごろ~besok jam 15~Ia bekerja.
+@|telepon ❄️|jft-c03
+L|会社の寮で男の人が先輩に聞いています。|男：先輩、洗濯機は夜も使っていいんですか。 / 女：夜10時までならいいのよ。ただ、水曜日は掃除があるから、朝は使えないの。 / 男：きょうは水曜ですね。今、夜の8時です。 / 女：じゃあ大丈夫。でも洗濯が終わったら、すぐに出してね。待っている人がいるかもしれないから。 / 男：はい、気をつけます。|男の人は 今 洗濯機を 使っても いいですか。|使っても いいが、終わったら すぐ 出す~boleh, segera angkat setelah selesai~Masih sebelum jam 10.|水曜日だから 使えない~tidak boleh karena Rabu~Hanya pagi.|10時を 過ぎたら 使える~boleh setelah jam 10~Kebalikannya.|先輩が 出した 後で なければ 使えない~menunggu senior~Tidak disebut.
+@|rumah 🧺 bos|jft-c24
+L|町の放送が流れています。|女：町内会からお知らせします。今度の日曜日に予定していた公園の清掃は、台風の接近が予想されるため、次の週の日曜日に延期します。時間と集合場所は変わりません。軍手はこちらで用意しますが、飲み物は各自でお持ちください。参加できなくなった方の連絡は不要です。|この 放送と 合って いるのは どれですか。|掃除は 一週間 後の 日曜日に する~kerja bakti ditunda seminggu~Sesuai pengumuman.|掃除は 中止に なった~dibatalkan~Hanya ditunda.|集まる 場所が 変わる~tempat berubah~Tidak berubah.|参加できない 人は 電話する~yang absen harus menelepon~Tidak perlu.
+@|taman 📢|jft-c22
+L|二人が引っ越した部屋について話しています。|女：新しい部屋はどう？ 前より広いんでしょう。 / 男：広さは同じくらいだよ。 / 女：じゃあ、駅に近くなったの？ / 男：駅は少し遠くなった。でも、前の部屋は朝早くから工場の音がしてね。今は静かで、夜勤の後でもよく眠れるんだ。 / 女：それは大きいね。|男の人が 新しい 部屋が いいと 思う 理由は 何ですか。|静かで、よく 眠れるから~tenang dan bisa tidur nyenyak~Dulu bising pabrik.|前より 広いから~lebih luas~Luasnya sama.|駅に 近いから~dekat stasiun~Justru lebih jauh.|工場に 近いから~dekat pabrik~Tidak sesuai.
+@|rumah 🛏️|jft-c24
+L|家で話しています。|男：かぎはどこ？ / 女：テレビの前にない？ / 男：ないよ。 / 女：じゃあ、玄関の箱の中。 / 男：あ、あった。|かぎは どこに ありましたか。|玄関の 箱の 中~di kotak pintu masuk~Ketemu di sana.|テレビの 前~depan TV~Tidak ada.|テレビの 中~dalam TV~Tidak sesuai.|玄関の ドア~di pintu~Di dalam kotak.
+@|rumah 🔑|jft-c24
+L|アパートの前で話しています。|女：燃えるごみの日はいつですか。 / 男：月曜日と木曜日です。朝8時までに出してください。|燃える ごみは いつ 出しますか。|月曜日と 木曜日の 朝~pagi Senin dan Kamis~Sampai jam 8.|月曜日と 木曜日の 夜~malam~Harus pagi.|火曜日の 朝~Selasa~Tidak disebut.|毎日 8時まで~tiap hari~Hanya dua hari.
+@|rumah 🗑️|jft-c23
+L|アパートで隣の人どうしが話しています。|男：すみません、あしたから一週間、国に帰るんです。 / 女：そうですか。何か手伝いましょうか。 / 男：荷物が届く予定だったんですが、受け取る日は帰ってきた後に変えました。ただ、ベランダの花が心配で。 / 女：お水なら、部屋に入らないといけませんね。 / 男：玄関の前に出しておくので、二日に一回お願いできますか。 / 女：いいですよ。|女の人は 何を する ことに なりましたか。|玄関の 前の 花に 水を やる~menyiram bunga di depan pintu~Itu yang diminta.|荷物を 受け取る~menerima paket~Jadwalnya sudah diubah.|部屋に 入って 花に 水を やる~masuk kamar untuk menyiram~Pot diletakkan di luar.|毎日 ベランダを 掃除する~membersihkan balkon~Tidak diminta.
+@|rumah 🌷|jft-c23
