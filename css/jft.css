@@ -157,3 +157,48 @@
 #jft-ist-pop .m{color:var(--gold,#ffd700);margin:4px 0}
 #jft-ist-pop ul{padding-left:18px;margin:6px 0}
 #jft-ist-pop .aksi{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ===== Layar ujian CBT hijau-putih (Tryout). Warna tetap di tema apa pun. ===== */
+.cbt{--hijau:#00704a;--hijau2:#2e9e5b;--muda:#e7f4ec;--biru:#dff1fa;--tinta:#16211c;--garis:#c9d6ce;max-width:1100px;margin:0 auto;background:#fff;color:var(--tinta);border:1px solid var(--garis);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif}
+.cbt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--hijau);color:#fff}
+.cbt-head b{display:block;font-size:14px}.cbt-head small{display:block;font-size:11px;opacity:.85}
+.cbt-waktu{font-size:11px;text-align:right;white-space:nowrap}
+.cbt .cbt-waktu .jft-timer{display:block;font-size:20px;font-weight:700;background:#fff;color:var(--hijau);border:0;border-radius:3px;padding:0 8px}
+.cbt .cbt-waktu .jft-timer.warn{color:#c62828}
+.cbt-bagian{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:#fff;border-bottom:2px solid var(--hijau)}
+.cbt-bagian span{padding:6px 2px;text-align:center;font-size:11px;line-height:1.25;background:#eef1ef;color:#6b7a71}
+.cbt-bagian span.lewat{background:var(--muda);color:var(--hijau)}
+.cbt-bagian span.aktif{background:var(--hijau2);color:#fff;font-weight:700}
+.cbt-isi{display:flex;align-items:stretch;min-height:65vh}
+.cbt .cbt-no{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px;flex:0 0 46px;padding:8px 6px;margin:0;background:#f2f5f3;border-right:1px solid var(--garis);overflow:visible}
+.cbt .cbt-no .no{position:relative;flex:0 0 auto;width:32px;height:32px;min-width:0;padding:0;border-radius:2px;border:1px solid #a9b8af;background:#d9dfdb;color:#33423a;font-weight:700;font-size:13px;opacity:1}
+.cbt .cbt-no .no.terjawab{background:var(--hijau2);border-color:var(--hijau);color:#fff}
+.cbt .cbt-no .no.aktif{background:var(--hijau);border-color:var(--hijau);color:#fff;box-shadow:none}
+.cbt .cbt-no .no.aktif::after{content:"";position:absolute;left:100%;top:2px;border:13px solid transparent;border-left:9px solid var(--hijau)}
+.cbt-utama{flex:1;min-width:0;display:flex;flex-direction:column}
+.cbt-petunjuk{background:var(--biru);border-bottom:1px solid #b5d9ea;padding:8px 12px 8px 14px;font-size:13px;line-height:1.5}
+.cbt-petunjuk i{float:right;font-style:normal;color:#4d6a78;margin-left:8px}
+.cbt-soal{flex:1;padding:16px 12px 12px 14px;min-width:0}
+.cbt .jft-qtext{color:var(--tinta);line-height:1.9;margin-bottom:12px}
+.cbt .jft-pre,.cbt .jft-hint{color:#4b5b52}
+.cbt .jft-passage{background:#fff;color:var(--tinta);border:1.5px solid #55665c;border-radius:2px}
+.cbt .jft-opt{background:#fff;color:var(--tinta);border:1.5px solid #8a9b91;border-radius:4px}
+.cbt .jft-opt b{background:var(--muda);color:var(--hijau);border-radius:3px}
+.cbt .jft-opt.on{background:var(--muda);border:2.5px solid var(--hijau)}
+.cbt .jft-opt.on b{background:var(--hijau);color:#fff}
+.cbt .jft-audio{background:#f4f8f5;border:1px solid var(--garis);border-radius:4px;padding:10px;margin-bottom:12px}
+.cbt .btn{background:var(--hijau);color:#fff;border:1px solid var(--hijau);border-radius:4px;box-shadow:none}
+.cbt .btn.ghost{background:#fff;color:var(--hijau)}
+.cbt .btn.danger{background:#c62828;border-color:#c62828}
+.cbt .btn:disabled{opacity:.45}
+.cbt .jft-nav{margin:0;padding:10px 12px;border-top:1px solid var(--garis);background:#f2f5f3}
+.cbt .jft-warn{margin:0 12px 10px;background:#fff4d6;color:#5c4200;border:1px solid #e6c15a}
+.cbt .jft-isi input{background:#fff;color:var(--tinta);border:1.5px solid #8a9b91}
+@media(min-width:820px){.cbt-soal.dua{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}}
+.cbt .jft-flyer{box-shadow:none;border-radius:4px}
+.cbt .jft-flyer .fl-row{padding:6px 0;gap:8px}
+.cbt .jft-flyer .fl-row .k{flex:0 0 5.2em;min-width:0}
+.cbt .jft-flyer .fl-row .v{font-size:13.5px;line-height:1.75;min-width:0}
+.cbt .jft-bigemo{font-size:72px;line-height:1.2;text-align:center;background:#f4f8f5;border:1.5px solid #c9d6ce;border-radius:6px;padding:10px;margin-bottom:12px}
+.cbt .jft-adegan{border:1.5px solid #8a9b91!important;border-radius:6px!important}
+.jft-foto{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px;border-radius:6px;border:1.5px solid #8a9b91}

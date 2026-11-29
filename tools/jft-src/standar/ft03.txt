@@ -1,0 +1,46 @@
+# FT03 Kantor & kerja
+V|arti|「今日は 定時で 上がります」と 同じ 意味は どれですか。|決まった 時間に 仕事を 終わります。~Pulang tepat jam kerja.~定時で上がる = selesai sesuai jadwal.|いつもより 遅くまで 働きます。~Kerja lebih lama.~Itu 残業.|決まった 時間に 仕事を 始めます。~Mulai tepat waktu.~上がる di sini berarti selesai.|今日は 仕事を 休みます。~Libur.~Tidak sesuai.
+@|kantor 🕔|jft-h07
+V|arti|「手が 空いたら、手伝って ください」と 同じ 意味は どれですか。|今の 仕事が 終わって 時間が できたら、手伝って ください。~Kalau sudah senggang, bantu.~手が空く = senggang.|手を 洗ったら、手伝って ください。~Setelah cuci tangan.~Tidak soal mencuci.|何も 持って いなくても、手伝って ください。~Walau tangan kosong.~Ungkapan ini soal waktu.|今すぐ 仕事を やめて、手伝って ください。~Tinggalkan kerjaan sekarang.~Berlawanan dengan nuansa menunggu senggang.
+@|kantor 📦|jft-h12
+V|arti|「この 件は 後で 折り返します」と 同じ 意味は どれですか。|後で こちらから もう一度 連絡します。~Nanti kami hubungi balik.~折り返す = menghubungi kembali.|後で もう一度 電話して ください。~Silakan Anda telepon lagi.~Yang menghubungi adalah pembicara.|この 書類を 後で 折って ください。~Lipat dokumen ini.~Bukan melipat.|この 仕事は やめる ことに します。~Dibatalkan.~Tidak sesuai.
+@|kantor 📞|jft-h14
+V|pakai|会議の 前に、資料を 10部（　）おいて ください。|コピーして~memfotokopi~コピーしておく = siapkan salinan.|チェックインして~check-in~Tidak sesuai.|ログインして~masuk sistem~Tidak untuk 10部.|キャンセルして~membatalkan~Tidak sesuai.
+V|pakai|すみません、急に 熱が 出たので、きょうは 欠勤の（　）を させて ください。|連絡~pemberitahuan~欠勤の連絡 = mengabari tidak masuk.|招待~undangan~Tidak sesuai.|紹介~perkenalan~Tidak sesuai.|見学~kunjungan~Tidak sesuai.
+@|rumah 🤒|jft-k08
+V|pakai|仕事で わからない ことは、そのままに しないで すぐに（　）ください。|確認して~pastikan~確認する = memastikan.|我慢して~tahan~Berlawanan.|遠慮して~sungkan~Berlawanan.|省略して~lewati~Berbahaya, tidak sesuai.
+@|kantor ❓|jft-h19
+V|baca|「明日の 打ち合わせは【中止】に なりました。」【中止】の 読み方は どれですか。|ちゅうし~dibatalkan~中 = ちゅう, 止 = し.|ちゅうしょく~makan siang~Itu 昼食.|なかどめ~bacaan keliru~Dibaca onyomi.|ちゅうい~perhatian~Itu 注意.
+V|baca|「毎朝、機械の【点検】を します。」【点検】の 読み方は どれですか。|てんけん~pemeriksaan~点 = てん, 検 = けん.|てんげん~bacaan keliru~検 tidak bersuara げん.|けんさ~pemeriksaan (検査)~Kata lain.|てんきん~pindah tugas~Itu 転勤.
+@|kantor ⚙️|jft-c04
+V|baca|「来月から 大阪の 支店に【転勤】します。」【転勤】の 読み方は どれですか。|てんきん~pindah tugas~転 = てん, 勤 = きん.|てんしょく~ganti pekerjaan~Itu 転職.|しゅっきん~masuk kerja~Itu 出勤.|てんきょ~pindah rumah~Itu 転居.
+V|tulis|「この 書類を 部長に【わたして】ください。」【わたして】を 漢字で 書くと どれですか。|渡して~menyerahkan~渡す = menyerahkan.|度して~tulisan keliru~度 = kali/derajat.|返して~mengembalikan~Dibaca かえして.|配して~tulisan keliru~配る = くばる.
+@|kantor 📄|jft-h13
+V|tulis|「出張の 予定が【かわりました】。」【かわりました】を 漢字で 書くと どれですか。|変わりました~berubah~変わる = berubah.|代わりました~menggantikan~代わる untuk menggantikan orang.|返りました~kembali~Itu かえりました.|恋わりました~tulisan keliru~恋 = cinta.
+@|kantor 📅|jft-k04
+V|tulis|「ここに 日付と 名前を【きにゅう】して ください。」【きにゅう】を 漢字で 書くと どれですか。|記入~mengisi~記入 = mengisi formulir.|記入り~tulisan keliru~Tanpa り.|紀入~tulisan keliru~紀 dipakai di 世紀.|気入~tulisan keliru~気 bukan menulis.
+@|loket 📝|jft-k15
+L|会社で男の人と女の人が話しています。|男：課長、見積書ができました。お客様にメールで送ってもいいですか。 / 女：金額は経理の人に見てもらった？ / 男：はい、さっき確認してもらいました。 / 女：じゃあ、送る前に私にも見せて。あ、でも今から会議なの。2時に戻るから、それから。待ってる間に、会議室の予約を取っておいてくれる？ / 男：わかりました。|男の人は このあと 最初に 何を しますか。|会議室を 予約する~memesan ruang rapat~Dikerjakan sambil menunggu.|見積書を お客様に 送る~mengirim penawaran~Harus dilihat atasan dulu.|経理の 人に 金額を 確認して もらう~minta bagian keuangan~Sudah dilakukan.|課長に 見積書を 見せる~menunjukkan ke atasan~Baru setelah jam 2.
+@|kantor 📄|jft-c01
+L|工場で男の人と女の人が話しています。|女：ワンさん、午後の仕事の変更です。きのうまで箱に詰める仕事でしたが、きょうは検査の人が一人休みなので、そちらを手伝ってください。 / 男：検査は初めてなんですが。 / 女：山本さんが教えてくれます。ただ、山本さんは3時まで研修なんです。 / 男：では、3時まで何をすればいいですか。 / 女：いつもの箱詰めをしていてください。|男の人は 午後1時に 何を しますか。|箱に 詰める 仕事~mengemas ke kotak~Sampai jam 3 tetap pengemasan.|検査の 仕事~inspeksi~Baru setelah Yamamoto selesai.|研修を 受ける~ikut pelatihan~Yang pelatihan Yamamoto.|仕事を 休む~libur~Yang libur petugas lain.
+@|kantor 📦 bos
+L|会社で二人が出張の相談をしています。|男：来週の名古屋出張、新幹線は何時のにしましょうか。 / 女：打ち合わせは1時からよね。11時に着けばいいんじゃない？ / 男：打ち合わせの前に、名古屋支店にも寄るように部長に言われたんです。 / 女：じゃあ、10時には着きたいわね。8時発は9時40分着、8時半発は10時10分着よ。 / 男：支店は駅の前ですが、少し余裕がほしいですね。 / 女：じゃあ、早いほうで取りましょう。|二人は 何時の 新幹線に 乗りますか。|8時~pukul 8.00~Mereka memilih yang lebih awal.|8時半~pukul 8.30~Tiba lewat jam 10.|9時40分~pukul 9.40~Itu jam tiba.|11時~pukul 11.00~Itu usul awal untuk jam tiba.
+@|kantor 🚄|jft-c02
+L|店の事務所で店長とアルバイトの女の人が話しています。|女：店長、来月のシフトのことなんですが、火曜日の夜に日本語の授業が始まるので、火曜は入れなくなります。 / 男：そうか。火曜は人が足りないんだよな。昼だけでも無理？ / 女：昼なら大丈夫です。授業は6時からなので、4時まででしたら。 / 男：助かるよ。じゃあ、その分、夜は木曜に入れる？ / 女：木曜は学校があって……。土曜の夜なら入れます。 / 男：わかった。それで頼むよ。|女の人は 来月、いつ 働きますか。|火曜日の 昼と 土曜日の 夜~Selasa siang dan Sabtu malam~Itu yang disepakati.|火曜日の 夜と 土曜日の 夜~Selasa malam~Ada kelas.|火曜日の 昼と 木曜日の 夜~Kamis malam~Ada sekolah.|土曜日の 昼と 夜~Sabtu siang malam~Tidak disebut.
+@|kantor 🗓️ bos|jft-c05
+L|会社で男の人が女の人に仕事のやり方を聞いています。|男：先輩、この荷物の伝票は、どう書けばいいですか。 / 女：まず、パソコンの中の住所録で相手の住所を調べて。名刺は古いことがあるから。 / 男：それから手で書くんですか。 / 女：ううん、住所録から印刷できるの。印刷したら、中身の欄だけ手で書いて。 / 男：中身ですね。 / 女：そう。最後に私が見るから、出す前に持ってきてね。|男の人は 手で 何を 書きますか。|荷物の 中身~isi paket~Hanya kolom isi yang ditulis tangan.|相手の 住所~alamat penerima~Dicetak dari daftar alamat.|名刺の 住所~alamat di kartu nama~Kartu nama bisa usang.|伝票の 全部~seluruh label~Tidak semua.
+@|kantor 📮|jft-c01
+L|建設会社で朝、リーダーが話しています。|男：きょうの作業の注意です。午後から風が強くなる予報なので、高い所の作業は午前中に終わらせてください。午後は一階の中の片付けをします。それから、きのう道具の置き忘れがありました。昼休みの前と帰る前の二回、道具の数を確認して、表にチェックを入れてください。|午後は 何を しますか。|一階の 中の 片付け~beres-beres di lantai satu~Sesuai instruksi.|高い 所の 作業~kerja di ketinggian~Harus selesai pagi.|道具を 買いに 行く~membeli alat~Tidak disebut.|仕事を 休む~libur~Tidak sesuai.
+@|jalan 🦺 bos|jft-c06
+L|会社の中で放送が流れています。|女：社員の皆様にお知らせします。本日午後3時から4時まで、システムの点検を行います。この間、社内のメールと共有フォルダは使えません。外部との電話は通常どおりご利用いただけます。急ぎの書類は、3時までにご自分のパソコンに保存しておいてください。|3時半に できる ことは どれですか。|お客さんに 電話を する~menelepon pelanggan~Telepon tetap bisa.|社内の メールを 送る~mengirim email internal~Tidak bisa.|共有フォルダの 書類を 開く~membuka folder bersama~Tidak bisa.|共有フォルダに 書類を 保存する~menyimpan ke folder bersama~Tidak bisa.
+@|kantor 📢|jft-c30
+L|取引先の会社の受付で話しています。|男：さくら工業のアンと申します。営業部の木村様と10時にお約束しております。 / 女：アン様、お待ちしておりました。申し訳ございません。木村は前の会議が長引いておりまして、15分ほどお待ちいただくことになりそうです。2階の応接室でお待ちいただけますでしょうか。そちらの階段を上がって、右手の部屋でございます。 / 男：承知しました。|男の人は このあと どう しますか。|2階の 応接室で 待つ~menunggu di ruang tamu lantai 2~Sesuai permintaan.|1階の 受付の 前で 待つ~menunggu di resepsionis~Diminta ke lantai 2.|会議の 部屋に 入る~masuk ruang rapat~Tidak diminta.|15分後に もう一度 来る~datang lagi nanti~Diminta menunggu.
+@|loket 🕙 staf|jft-c03
+L|二人が仕事を変えた理由について話しています。|女：前の会社をやめたそうですね。給料がよくなかったんですか。 / 男：給料は前のほうが少し高かったです。 / 女：じゃあ、仕事が大変だったとか。 / 男：仕事はおもしろかったですよ。でも、資格を取るための勉強をする時間がなくて。今の会社は残業がほとんどないので、夜、学校に通えるんです。|男の人が 会社を 変えた 一番の 理由は 何ですか。|勉強する 時間が ほしかったから~ingin waktu belajar~Untuk mengambil sertifikat.|給料が 安かったから~gaji rendah~Gaji lama lebih tinggi.|仕事が つまらなかったから~kerja membosankan~Pekerjaannya menarik.|会社が 学校を 作ったから~perusahaan membuat sekolah~Tidak sesuai.
+@|makan 💼|jft-c17
+L|会社で話しています。|女：コピー機はどこですか。 / 男：この部屋にはありません。廊下の一番奥です。エレベーターの前じゃなくて、トイレの隣です。|コピー機は どこに ありますか。|廊下の 奥の トイレの 隣~di ujung lorong sebelah toilet~Sesuai penjelasan.|この 部屋の 中~di ruangan ini~Tidak ada.|エレベーターの 前~depan lift~Dibantah.|トイレの 中~di dalam toilet~Di sebelahnya.
+@|kantor 🖨️|jft-c01
+L|仕事の後で二人が話しています。|男：あした、何時に来ますか。 / 女：いつもは9時ですが、あしたは会議があるので、30分早く来ます。|女の人は あした 何時に 来ますか。|8時30分~pukul 8.30~30 menit lebih awal dari jam 9.|9時~pukul 9.00~Itu jam biasa.|9時30分~pukul 9.30~Lebih lambat.|8時~pukul 8.00~Terlalu awal.
+@|kantor 🕘|jft-c01
+L|会社で男の人と女の人が歓迎会の話をしています。|男：新しい人の歓迎会、来週の水曜でいいですか。 / 女：水曜は営業の人たちが出張でいないのよ。 / 男：じゃあ、金曜はどうでしょう。 / 女：金曜は月末で、経理がいちばん忙しい日。 / 男：木曜なら皆さんいますが、いつもの店が休みなんです。 / 女：店はほかを探せばいいわ。全員が来られることのほうが大事だから。 / 男：わかりました。|歓迎会は いつに なりますか。|来週の 木曜日~Kamis depan~Semua bisa hadir.|来週の 水曜日~Rabu~Tim sales dinas luar.|来週の 金曜日~Jumat~Bagian keuangan sibuk.|月末の あとの 週~minggu sesudahnya~Tidak disebut.
+@|kantor 🍻|jft-c01

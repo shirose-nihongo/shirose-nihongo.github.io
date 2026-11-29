@@ -1,0 +1,45 @@
+# FT17 Rumah & lingkungan
+V|arti|「この 建物は 築20年です」と 同じ 意味は どれですか。|建ててから 20年 たって います。~Dibangun 20 tahun lalu.~築 = usia bangunan.|あと 20年で こわします。~Dibongkar 20 tahun lagi.~Tidak sesuai.|20階まで あります。~20 lantai.~Itu 20階建て.|家賃は 20年 同じです。~Sewa tetap.~Tidak sesuai.
+V|arti|「ここに 住んで 半年に なります」と 同じ 意味は どれですか。|6か月前から ここに 住んで います。~Sudah 6 bulan tinggal.~半年 = 6 bulan.|あと 6か月で 引っ越します。~Pindah 6 bulan lagi.~Tidak sesuai.|1年の 半分は ここに いません。~Setengah tahun tidak di sini.~Tidak sesuai.|6年前から 住んで います。~Sejak 6 tahun lalu.~Salah satuan.
+@|rumah 🗓️
+V|arti|「留守の 間に 荷物が 来ました」と 同じ 意味は どれですか。|家に いない ときに 荷物が 届きました。~Paket datang saat tidak di rumah.~留守 = tidak di rumah.|寝て いる ときに 荷物が 届きました。~Saat tidur.~Tidak sesuai.|荷物が 来る 前に 出かけました。~Pergi sebelum paket.~Fokus beda.|荷物を 家に 置いて 出かけました。~Meninggalkan barang.~Tidak sesuai.
+@|rumah 📦|jft-h34
+V|pakai|冬は 朝晩 とても（　）ので、窓を 閉めて 寝ます。|冷える~menjadi dingin~冷える untuk suhu.|冷やす~mendinginkan~Transitif.|冷たい~dingin (benda)~Tidak untuk udara.|凍らせる~membekukan~Transitif.
+@|rumah ❄️|jft-k06
+V|pakai|食べた あと、お皿を（　）、たなに しまいます。|洗って~mencuci~お皿を洗う.|洗濯して~mencuci pakaian~Untuk baju.|掃いて~menyapu~Untuk lantai.|磨いて~menggosok~Biasanya untuk gigi/sepatu.
+@|rumah 🍽️|jft-k10
+V|pakai|今日は 天気が いいから、ふとんを（　）ましょう。|干し~menjemur~ふとんを干す.|乾き~kering~Intransitif.|晴れ~cerah~Tidak sesuai.|焼き~memanggang~Tidak sesuai.
+@|rumah ☀️|jft-k11
+V|baca|「この アパートは【駅前】に あります。」【駅前】の 読み方は どれですか。|えきまえ~depan stasiun~駅 = えき, 前 = まえ.|えきぜん~bacaan keliru~前 di sini まえ.|えきうら~belakang stasiun~Itu 駅裏.|やくまえ~bacaan keliru~駅 = えき.
+@|jalan 🏘️
+V|baca|「【冷蔵庫】に 牛乳が あります。」【冷蔵庫】の 読み方は どれですか。|れいぞうこ~kulkas~冷 = れい, 蔵 = ぞう, 庫 = こ.|れいとうこ~freezer~Itu 冷凍庫.|れいそうこ~bacaan keliru~蔵 = ぞう.|れいぼうき~AC~Itu 冷房機.
+@|rumah 🧊
+V|baca|「【階段】で 3階まで 上がります。」【階段】の 読み方は どれですか。|かいだん~tangga~階 = かい, 段 = だん.|かいたん~bacaan keliru~段 = だん.|かいさつ~gerbang tiket~Itu 改札.|だんかい~tahap~Itu 段階.
+V|tulis|「くつは げんかんで【ぬいで】ください。」【ぬいで】を 漢字で 書くと どれですか。|脱いで~melepas~脱ぐ.|説いで~tulisan keliru~説 = menjelaskan.|悦いで~tulisan keliru~悦 = senang.|税いで~tulisan keliru~税 = pajak.
+@|genkan 👞|jft-h37
+V|tulis|「この 部屋は【あかるい】ですね。」【あかるい】を 漢字で 書くと どれですか。|明るい~terang~明るい.|赤るい~tulisan keliru~赤 = merah.|朝るい~tulisan keliru~朝 = pagi.|暗い~gelap~Dibaca くらい.
+V|tulis|「電気代が【たかく】なりました。」【たかく】を 漢字で 書くと どれですか。|高く~mahal~高い.|安く~murah~Dibaca やすく.|商く~tulisan keliru~商 = dagang.|喬く~tulisan keliru~Tidak dipakai.
+L|アパートで隣の人が話しています。|女：あの、すみません。ベランダの水が、うちのほうに流れてくるんですが。 / 男：えっ、本当ですか。花に水をやりすぎたかもしれません。 / 女：洗濯物がぬれてしまって。 / 男：それは申し訳ありません。これからは、下に皿を置いて、少しずつやります。|男の人は これから どう しますか。|皿を 置いて、水を 少しずつ やる~pakai alas dan siram sedikit-sedikit~Janjinya.|花を 全部 捨てる~buang bunga~Tidak.|洗濯物を 洗い直す~mencuci ulang~Tidak disebut.|ベランダを 使わない~tidak pakai balkon~Tidak.
+@|rumah 🌷
+L|電気の会社に電話しています。|男：引っ越すので、電気を止めたいんです。 / 女：ご利用を止める日はいつでしょうか。 / 男：25日に荷物を出して、26日の朝、部屋のかぎを返します。 / 女：では、26日まで使えるようにいたしますか。 / 男：はい、最後に掃除をするので、そうしてください。|電気は いつまで 使えますか。|26日まで~sampai tanggal 26~Untuk bersih-bersih.|25日まで~sampai tanggal 25~Ia masih perlu.|24日まで~tanggal 24~Tidak disebut.|今日まで~hari ini~Tidak.
+@|telepon 💡|jft-c03
+L|家で夫婦が話しています。|男：このソファー、もう古いから捨てようか。 / 女：まだ座れるわよ。 / 男：でも、新しいのが来週届くんだろう？置く場所がないよ。 / 女：そうだった。じゃあ、弟がほしいって言っていたから、聞いてみる。いらなければ、市に引き取ってもらいましょう。 / 男：わかった。|女の人は まず 何を しますか。|弟に ほしいか どうか 聞く~tanya adik dulu~Langkah pertama.|市に 電話する~hubungi kota~Kalau tidak mau.|ソファーを 捨てる~buang~Belum.|新しい ソファーを 断る~batalkan pesanan~Tidak.
+@|rumah 🛋️|jft-c24
+L|管理会社の人が説明しています。|女：お部屋のかぎは2本お渡しします。なくした場合は、かぎを全部交換することになり、お金がかかります。合いかぎを自分で作るのはご遠慮ください。もう1本必要なときは、こちらにご相談ください。|かぎが もう 1本 ほしい とき、どう しますか。|管理会社に 相談する~konsultasi ke pengelola~Sesuai arahan.|自分で 合いかぎを 作る~gandakan sendiri~Dilarang.|全部の かぎを 交換する~ganti semua~Jika hilang.|大家さんの かぎを 借りる~pinjam~Tidak disebut.
+@|loket 🔑 staf
+L|マンションの入口で二人が話しています。|男：あれ、エレベーター、動いていませんね。 / 女：点検は3時までって書いてありますよ。 / 男：今2時半か。荷物が重いんですよ。 / 女：私の部屋は1階なので、よかったら、うちで待ちますか。 / 男：いいんですか。助かります。|男の人は どう しますか。|女の人の 部屋で 待つ~menunggu di kamar wanita~Menerima tawaran.|階段で 荷物を 運ぶ~naik tangga~Tidak.|外で 3時まで 待つ~di luar~Tidak.|荷物を 1階に 置いて 出かける~pergi~Tidak.
+@|rumah 🛗
+L|町内会の人が新しい住人に話しています。|女：町内会の会費は、一年で3000円です。 / 男：毎月払うんですか。 / 女：4月にまとめて払うんですが、途中から入った方は、残りの月の分だけです。一か月250円ですね。 / 男：今は10月なので、10月から3月までの6か月ですか。 / 女：はい、そうです。|男の人は いくら 払いますか。|1500円~1.500 yen~6 bulan x 250.|3000円~3.000 yen~Setahun penuh.|250円~250 yen~Satu bulan.|2000円~2.000 yen~Salah hitung.
+@|genkan 📋
+L|不動産屋で話しています。|男：この二つの部屋、どちらがいいか迷います。 / 女：南向きの部屋は日当たりがいいですが、大きい道の前なので少し音がします。 / 男：北向きは静かなんですね。 / 女：はい。 / 男：昼はほとんど仕事でいないし、夜はよく寝たいので、静かなほうにします。|男の人は どうして 北向きの 部屋に しましたか。|静かな 部屋で よく 寝たいから~ingin tidur tenang~Alasannya.|日当たりが いいから~kena matahari~Itu yang selatan.|昼、部屋に いるから~di rumah siang~Justru tidak.|家賃が 安いから~lebih murah~Tidak disebut.
+@|loket 🏘️ staf|jft-c25
+L|家で姉と弟が話しています。|女：お母さん、何時に帰るって？ / 男：7時だって。ご飯を炊いておいてって言ってたよ。 / 女：私、これから塾なの。お願いできる？ / 男：いいよ。でも、おふろの掃除は姉さんがやってね。 / 女：帰ったらやる。|男の人は このあと 何を しますか。|ご飯を 炊く~menanak nasi~Diminta kakak.|おふろを 掃除する~bersihkan kamar mandi~Tugas kakak.|塾へ 行く~les~Itu kakak.|料理を 全部 作る~masak semua~Tidak disebut.
+@|rumah 🍚|jft-c24
+L|ごみの収集の放送です。|女：こちらは清掃センターです。年末年始のごみの収集についてお知らせします。燃えるごみは、12月31日から1月3日まで集めません。1月4日から、いつもの曜日に集めます。休みの間、ごみは家で保管してください。|正月の 休みの 間、ごみは どう しますか。|家に 置いて おく~simpan di rumah~Sesuai pengumuman.|清掃センターへ 持って 行く~bawa ke pusat~Tidak diminta.|いつもの 場所に 出して おく~taruh di tempat biasa~Tidak.|燃やす~dibakar~Tidak.
+@|rumah 📢
+L|大家さんと住人が話しています。|女：来週、この階段の工事があるの。 / 男：使えなくなるんですか。 / 女：月曜と火曜の昼間はね。その二日は、裏の階段を使ってください。 / 男：夜は表の階段を使ってもいいんですか。 / 女：ええ、5時以降は大丈夫よ。|月曜日の 昼は どう しますか。|裏の 階段を 使う~pakai tangga belakang~Sesuai arahan.|表の 階段を 使う~tangga depan~Sedang diperbaiki.|エレベーターを 使う~lift~Tidak disebut.|外に 出ない~tidak keluar~Tidak.
+@|rumah 🚧|jft-c23
+L|友だちと部屋で話しています。|男：わあ、きれいな部屋だね。広く見えるし。 / 女：ありがとう。実は、引っ越してから大きいたなを捨てたの。 / 男：物はどこに入れてるの？ / 女：ベッドの下に箱を置いて、そこに。 / 男：なるほど、いい考えだね。|女の人は 物を どこに 入れて いますか。|ベッドの 下の 箱~kotak di bawah tempat tidur~Jawabannya.|大きい たな~rak besar~Sudah dibuang.|押し入れ~lemari dinding~Tidak disebut.|机の 引き出し~laci meja~Tidak disebut.
+@|rumah 📦|jft-c24
+L|アパートの前で話しています。|男：この自転車、あなたのですか。 / 女：いいえ。一か月ぐらいここに置いてありますよね。 / 男：通る時に邪魔なんです。 / 女：大家さんに言えば、持ち主を調べてくれると思いますよ。 / 男：じゃあ、電話してみます。|男の人は このあと 何を しますか。|大家さんに 電話する~telepon pemilik kos~Keputusannya.|自転車を 捨てる~buang sepeda~Tidak.|自転車を 使う~pakai~Tidak.|警察に 持って 行く~ke polisi~Tidak disebut.
+@|rumah 🚲|jft-c23

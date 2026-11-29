@@ -1,5 +1,7 @@
 {
   "voices": {
+    "kurono": {"name": "玄野武宏", "style": "ノーマル", "label": "Kurono Takehiro — pria dewasa (JFT)", "speed": 1.0, "pitch": 0.0, "intonation": 1.0, "volume": 1.0},
+    "sora": {"name": "九州そら", "style": "ノーマル", "label": "Kyushu Sora — perempuan dewasa (JFT)", "speed": 1.0, "pitch": 0.0, "intonation": 1.0, "volume": 1.0},
     "aoyama": {
       "name": "青山龍星",
       "style": "ノーマル",

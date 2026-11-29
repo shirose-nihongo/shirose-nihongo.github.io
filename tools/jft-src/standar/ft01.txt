@@ -1,0 +1,46 @@
+# FT01 Belanja & makan
+V|arti|「この 商品は 売り切れです」と 同じ 意味は どれですか。|全部 売れて、もう ありません。~Sudah habis terjual.~売り切れ = habis terjual.|今、安く 売って います。~Sedang dijual murah.~Itu 値下げ・特売.|まだ たくさん 残って います。~Masih banyak tersisa.~Kebalikannya.|これから 売り始めます。~Baru akan mulai dijual.~Itu 発売前.
+@|toko 🈳 staf
+V|arti|「お会計は 別々に お願いします」と 同じ 意味は どれですか。|一人ずつ 自分の 分を 払います。~Masing-masing bayar sendiri.~別々 = terpisah.|一人が 全部 まとめて 払います。~Satu orang bayar semuanya.~Itu 一緒に・まとめて.|後で もう一度 注文します。~Nanti pesan lagi.~Tidak soal memesan.|料理を 別の 皿に 分けます。~Membagi makanan ke piring lain.~Yang dipisah adalah pembayaran.
+@|makan 💴 staf
+V|arti|「この 店は 予約が 要りません」と 同じ 意味は どれですか。|予約を しなくても 入れます。~Bisa masuk tanpa reservasi.~要りません = tidak perlu.|予約を しないと 入れません。~Harus reservasi.~Kebalikannya.|予約は できません。~Tidak bisa reservasi.~Tidak perlu berbeda dengan tidak bisa.|予約を 取り消さなければ なりません。~Harus membatalkan.~Tidak sesuai.
+V|pakai|サイズが 合わなかったので、店で 大きいのに（　）もらいました。|取り替えて~ditukarkan~取り替える = menukar barang.|乗り換えて~ganti kendaraan~Untuk kendaraan.|片付けて~membereskan~Tidak sesuai.|引き受けて~menerima tugas~Tidak sesuai.
+@|toko 👕 staf|jft-h01
+V|pakai|財布を 忘れたので、友だちに お金を（　）もらいました。|貸して~meminjamkan~Teman meminjamkan kepada saya.|借りて~meminjam~友だちに借りてもらう berarti teman yang meminjam.|返して~mengembalikan~Konteksnya saya tidak bawa uang.|払い戻して~refund~Dipakai untuk pengembalian uang oleh penjual.
+V|pakai|この 牛乳は 賞味期限が（　）いるので、飲まない ほうが いいです。|切れて~sudah lewat~期限が切れる = kedaluwarsa.|消えて~padam/hilang~Tidak dipakai untuk 期限.|壊れて~rusak~Untuk benda/mesin.|割れて~pecah~Untuk kaca, piring.
+@|rumah 🥛
+V|baca|「レジで【割引】の 券を 出しました。」【割引】の 読み方は どれですか。|わりびき~diskon~割 = わり, 引 = びき.|わりいん~bacaan keliru~引 tidak dibaca いん.|かっぴき~bacaan keliru~割 di sini dibaca わり.|ねびき~potongan harga~Itu 値引き.
+@|toko 🎫 staf|jft-c13
+V|baca|「この パンは【税込み】で 200円です。」【税込み】の 読み方は どれですか。|ぜいこみ~sudah termasuk pajak~税 = ぜい, 込 = こみ.|ぜいごめ~bacaan keliru~込み dibaca こみ.|ぜいぬき~belum termasuk pajak~Itu 税抜き.|せいこみ~bacaan keliru~税 dibaca ぜい.
+V|baca|「食事の【注文】は タッチパネルで お願いします。」【注文】の 読み方は どれですか。|ちゅうもん~pesanan~注 = ちゅう, 文 = もん.|ちゅうぶん~bacaan keliru~Di kata ini 文 dibaca もん.|じゅうもん~bacaan keliru~注 dibaca ちゅう.|ちゅうい~perhatian~Itu 注意.
+@|makan 📱 staf|jft-c16
+V|tulis|「この 席は【あいて】いますか。」【あいて】を 漢字で 書くと どれですか。|空いて~kosong~席が空く = kursi kosong.|開いて~terbuka~Untuk pintu/toko.|明いて~tulisan keliru~Tidak dipakai untuk kursi.|会いて~bertemu~Itu 会う.
+@|makan 🪑|jft-c17
+V|tulis|「お金が 少し【たりません】。」【たりません】を 漢字で 書くと どれですか。|足りません~tidak cukup~足りる = cukup.|定りません~tulisan keliru~定 = ditetapkan.|走りません~tidak berlari~Itu はしりません.|促りません~tulisan keliru~促 = mendesak.
+@|toko 👛 staf
+V|tulis|「レシートを【すてないで】ください。」【すてないで】を 漢字で 書くと どれですか。|捨てないで~jangan dibuang~捨てる = membuang.|拾てないで~tulisan keliru~拾 = memungut.|持てないで~tidak bisa membawa~Itu 持つ.|招てないで~tulisan keliru~招 = mengundang.
+@|toko 🧾 staf
+L|スーパーで男の人と店員が話しています。|男：すみません、広告に出ていた卵はどこですか。 / 女：申し訳ありません、特売の卵は午前中で売り切れてしまいまして。普通の卵なら奥の棚にございます。 / 男：じゃあ、特売のは次いつですか。 / 女：明日はありませんが、あさっての朝10時からまた出ます。 / 男：今日の夕飯で使うんです。でも、うちにまだ二つ残ってるから、今日はそれで足りるな。あさってまた来ます。|男の人は 卵を どう しますか。|今日は 買わないで、あさって 特売の 卵を 買いに 来る~tidak beli hari ini, datang lusa~Di rumah masih ada dua butir.|今日 普通の 卵を 買う~beli telur biasa hari ini~Telur di rumah cukup untuk hari ini.|明日の 朝 特売の 卵を 買う~beli besok pagi~Besok tidak ada obral.|今日の 午後 もう一度 来る~datang lagi sore ini~Obral hari ini sudah habis.
+@|toko 🛒 staf|jft-c12
+L|レストランで女の人が注文しています。|女：Aセットをお願いします。 / 男：Aセットは、パンかご飯が選べます。 / 女：パンで。飲み物はコーヒーで…。あ、このスープは付きますか。 / 男：スープはBセットだけなんです。Aセットに足すと200円で、Bセットは300円高くなりますが、デザートも付きます。 / 女：甘いものは今日はやめておきます。じゃあ、足してください。|女の人は 何を 注文しましたか。|Aセットに スープを 足した もの~Set A ditambah sup~Ia tidak mau makanan manis, jadi menambah sup ke Set A.|Bセット~Set B~Ia tidak mau dessert.|スープの 付かない Aセット~Set A tanpa sup~Ia minta supnya ditambahkan.|Aセットと デザート~Set A dan dessert~Dessert ditolak.
+@|makan 🍽️ staf|jft-c16
+L|電気屋で男の人と店員が話しています。|男：この掃除機、いいですね。 / 女：軽くて人気ですよ。ただ、音が少し大きいんです。こちらの新しいのは静かですが、1万円高いです。 / 男：アパートで、夜使うことが多いんですよ。 / 女：それでしたら静かなほうが安心ですね。 / 男：予算より高いけど……近所に迷惑をかけたくないから、そっちにします。|男の人が その 掃除機を 選んだ 理由は 何ですか。|夜 使っても 音が 気に ならないから~suaranya tidak mengganggu walau dipakai malam~Ia tidak ingin mengganggu tetangga.|軽くて 人気が あるから~ringan dan populer~Itu ciri model pertama.|値段が 安いから~murah~Yang dipilih justru lebih mahal.|店員が 新しいのを 使って いるから~karena dipakai pegawai~Tidak disebut.
+@|toko 🔌 staf
+L|会社で女の人と男の人が話しています。|女：金曜の食事会の店、決まった？ / 男：駅前の焼き肉の店を予約しようと思ってたんですが、リンさんは肉を食べないそうで。 / 女：じゃあ、魚の店は？ / 男：港の近くの店はおいしいけど、駅から遠いんです。駅ビルの和食の店なら、野菜と魚の料理が多いですよ。 / 女：そこ、金曜は込むんじゃない？ / 男：さっき電話したら、7時からなら空いてるって。6時半は無理でした。 / 女：じゃあ、7時で取っておいて。|男の人は このあと どう しますか。|駅ビルの 和食の 店を 7時で 予約する~memesan restoran Jepang di gedung stasiun jam 7~Disetujui di akhir.|駅前の 焼き肉の 店を 予約する~memesan yakiniku~Rin tidak makan daging.|港の 近くの 魚の 店を 予約する~memesan restoran ikan dekat pelabuhan~Jauh dari stasiun.|駅ビルの 店を 6時半で 予約する~memesan jam 6.30~Jam itu penuh.
+@|kantor 🍱|jft-c01
+L|服の店で女の人と店員が話しています。|女：すみません、このセーター、先週ここで買ったんですが、家で見たら穴があいていて。 / 男：大変申し訳ございません。レシートはお持ちですか。 / 女：はい。 / 男：同じ色の新しい物と交換できますが、今、この色はサイズがMしかありません。ほかの色ならLもございます。お金をお返しすることもできます。 / 女：私はLなんです。この色が気に入って買ったので、ほかの色はちょっと……。取り寄せはできますか。 / 男：はい、一週間ほどかかりますが。 / 女：待ちます。|女の人は どう することに しましたか。|同じ 色の Lサイズが 届くのを 待つ~menunggu ukuran L warna sama~Ia memilih menunggu pesanan.|同じ 色の Mサイズと 交換する~tukar dengan M~Ukurannya L.|違う 色の Lサイズと 交換する~tukar warna lain~Ia suka warna ini.|お金を 返して もらう~minta uang kembali~Ditawarkan, tetapi tidak dipilih.
+@|toko 👚 staf
+L|弁当屋で店長がアルバイトの男の人に話しています。|女：アリさん、今日は雨でお客さんが少なそうね。いつもは11時にから揚げを全部揚げるけど、今日は半分だけにして。 / 男：はい。じゃあ、残りの半分は昼過ぎに揚げますか。 / 女：お客さんの様子を見て、私が言うから。それまでに、サラダの野菜を切っておいてくれる？ あ、でもその前に、入り口の床がぬれて危ないから、ふいてきて。 / 男：わかりました。|男の人は このあと 最初に 何を しますか。|入り口の 床を ふく~mengepel lantai pintu masuk~「その前に」 jadi ini dulu.|サラダの 野菜を 切る~memotong sayur~Dilakukan setelah mengepel.|から揚げを 半分 揚げる~menggoreng setengah~Bukan hal pertama yang diminta.|残りの から揚げを 揚げる~menggoreng sisanya~Menunggu aba-aba.
+@|toko 🍱 bos
+L|男の人と女の人が料理の本を見ながら話しています。|男：今度の日曜日、友だちが来るから、何か作りたいんだ。 / 女：てんぷらは？ / 男：おいしそうだけど、油の掃除が大変そうだな。 / 女：じゃあ、カレー。前の日に作っておけるよ。 / 男：それは楽だね。でも一人、辛い物がだめな人がいるんだ。 / 女：手巻きずしなら、みんな好きな物を選んで作れるよ。 / 男：生の魚は大丈夫かな。 / 女：卵や野菜も入れれば平気だよ。 / 男：そうだね、それに決めた。|男の人は 何を 作ることに しましたか。|手巻きずし~sushi gulung sendiri~Bisa memilih isi sendiri.|てんぷら~tempura~Bersih-bersih minyaknya repot.|カレー~kari~Ada tamu yang tidak bisa pedas.|卵と 野菜の 料理~masakan telur dan sayur~Itu hanya isi sushi.
+@|rumah 📖|jft-c24
+L|デパートで放送が流れています。|女：本日はご来店ありがとうございます。地下の食品売り場では、午後5時から、パンと弁当を2割引きでご提供いたします。ただし、お一人様、弁当は二つまでとさせていただきます。パンの数に制限はございません。なお、ケーキは割引の対象ではございませんので、ご了承ください。|午後6時です。この 放送の 内容と 合って いるのは どれですか。|パンは いくつでも 2割引きで 買える~roti boleh berapa saja dengan diskon~Jumlah roti tidak dibatasi.|弁当は いくつでも 2割引きで 買える~bento tanpa batas~Maksimal dua.|ケーキも 2割引きに なる~kue ikut diskon~Kue tidak termasuk.|割引は 5時で 終わった~diskon berakhir jam 5~Diskon mulai jam 5.
+@|toko 📢 staf|jft-c30
+L|店に電話がかかってきました。|女：はい、レストランみなとでございます。 / 男：今夜7時に4人で予約している山田ですが、一人増えて5人になりそうなんです。 / 女：かしこまりました。ただ、ご予約の窓の近くのお席は4名様用でして。5名様ですと、奥のお部屋になりますが、8時からしかご用意できません。7時ですと、入り口の近くの大きいテーブルがございます。 / 男：時間は変えられないんです。景色は今回はいいので。 / 女：では、そのように承ります。|山田さんの 予約は どう なりましたか。|7時に 入り口の 近くの テーブル~jam 7 meja dekat pintu~Waktunya tidak bisa diubah.|8時に 奥の 部屋~jam 8 ruang dalam~Waktu tidak bisa diubah.|7時に 窓の 近くの 席~jam 7 dekat jendela~Hanya untuk 4 orang.|7時に 奥の 部屋~jam 7 ruang dalam~Ruang itu baru tersedia jam 8.
+@|telepon 🍽️|jft-c03
+L|女の人と男の人が、よく行くスーパーについて話しています。|女：最近、あっちの新しいスーパーに行ってるんだって？ 安いから？ / 男：値段は前の店とあまり変わらないよ。 / 女：じゃあ、品物が多いの？ / 男：それは前の店のほうが多いかな。新しい店は、野菜が少ない量でも買えるんだ。一人だと、大きい袋で買っても使いきれないで捨てちゃうから。 / 女：なるほどね。|男の人が 新しい スーパーに 行く 一番の 理由は 何ですか。|野菜を 少しだけ 買えるから~bisa beli sayur sedikit~Ia tinggal sendiri dan tidak mau membuang.|値段が とても 安いから~sangat murah~Harganya hampir sama.|品物の 種類が 多いから~barang lebih banyak~Toko lama lebih banyak.|家から 近いから~dekat rumah~Tidak disebut.
+@|toko 🥬|jft-c12
+L|パン屋で話しています。|男：これ、3つで500円ですか。 / 女：はい。一つだと200円です。 / 男：じゃあ、4つください。 / 女：3つで500円と、もう一つで200円になります。|全部で いくらですか。|700円~700 yen~500 ditambah 200.|800円~800 yen~Empat dihitung satuan.|500円~500 yen~Hanya tiga.|1000円~1000 yen~Dua paket, berarti enam.
+@|toko 🍞 staf
+L|喫茶店で話しています。|女：飲み物は何がいいですか。 / 男：紅茶をお願いします。あ、冷たいのはありますか。 / 女：すみません、冷たいのはジュースとコーヒーだけです。 / 男：じゃあ、ジュースをください。|男の人は 何を 飲みますか。|ジュース~jus~Akhirnya pesan jus.|冷たい 紅茶~teh dingin~Tidak ada.|温かい 紅茶~teh panas~Ia ingin yang dingin.|冷たい コーヒー~kopi dingin~Tidak dipilih.
+@|makan 🥤 staf|jft-c17

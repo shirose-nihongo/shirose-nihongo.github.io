@@ -5,7 +5,9 @@ Sesudahnya jalankan tools/jft_vocab_jelas.py (pengecoh & penjelasan kosakata).
 Format: baris pertama '# tema'. Tiap pilihan 'teks~arti~alasan', pilihan pertama = benar.
  G|soal|4 pilihan      E|soal|3 pilihan      L|pengantar|dialog ( / )|soal|4 pilihan
  F|jenis|emoji|judul|subjudul|k=v;k=v|catatan      lalu 2 baris Q|soal|3 pilihan
-Choukai di sini belum punya mp3: app membacakannya dengan suara browser."""
+STANDAR (wajib untuk paket yang judulnya "# tema | level"): kosakata ditulis tangan, full bahasa Jepang,
+ V|jenis|soal|4 pilihan   jenis: arti, pakai, baca, tulis (masing-masing 3 soal, meniru 4 kategori JFT-Basic).
+Choukai belum punya mp3 sampai tools/jft_paket_audio.py dijalankan."""
 import json, os, re, random, glob, unicodedata
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 T = json.load(open('data/jft/tryout.json', encoding='utf-8'))
@@ -65,17 +67,27 @@ baru_paket = []
 for f in files:
     pid = os.path.basename(f)[:-4]; no = pid[2:]; rs = random.Random(pid)
     baris = [l for l in open(f, encoding='utf-8').read().splitlines() if l]
-    tema = baris[0].lstrip('# ').strip()
+    tema, _, level = (t.strip() for t in baris[0].lstrip('# ').partition('|'))
+    assert level in ('', 'standar'), level
+    tangan = []
     def posisi(n, m):
         p = [i % m for i in range(n)]; rs.shuffle(p); return p
     pos = {'G': posisi(7, 4), 'E': posisi(7, 3), 'L': posisi(12, 4), 'Q': posisi(12, 3)}
     soal = {s: [] for s in ('vocab', 'conv', 'listening', 'reading')}
-    for t, a in zip(['arti', 'baca', 'tulis'] * 4, posisi(12, 4)): soal['vocab'].append(vocab(t, a))
-    rv.shuffle(soal['vocab'])
-    fl = None; pid_teks = -1; per = []
+    if level:
+        pos['V'] = posisi(12, 4)
+    else:                      # format lama (FT21-35): kosakata otomatis
+        for t, a in zip(['arti', 'baca', 'tulis'] * 4, posisi(12, 4)): soal['vocab'].append(vocab(t, a))
+        rv.shuffle(soal['vocab'])
+    fl = None; pid_teks = -1; per = []; akhir_soal = None
     for l in baris[1:]:
         c = l.split('|'); t = c[0]
-        if t in 'GE':
+        if t == 'V':
+            assert level and len(c) == 7 and c[1] in ('arti', 'pakai', 'baca', 'tulis'), l
+            assert not re.search(r'[A-Za-z]{3}', c[2] + ''.join(x.split('~')[0] for x in c[3:])), ('soal kosakata harus bahasa Jepang', l)
+            tangan.append(c[1])
+            soal['vocab'].append({'sec': 'vocab', 'q': c[2], **pilihan(c[3:], pos['V'].pop()), 'ref': 'Shirose (orisinal)'})
+        elif t in ('G', 'E'):
             assert len(c) == 2 + (4 if t == 'G' else 3), l
             soal['conv'].append({'sec': 'conv', 'q': c[1], **pilihan(c[2:], pos[t].pop()), 'ref': 'Shirose (orisinal)'})
         elif t == 'L':
@@ -90,15 +102,23 @@ for f in files:
         elif t == 'Q':
             assert len(c) == 5, l
             soal['reading'].append({'sec': 'reading', 'q': c[1], **pilihan(c[2:], pos['Q'].pop()), 'ref': 'Shirose (orisinal)', 'fl': fl, 'pid': pid_teks}); per[-1] += 1
+        elif t == '@':             # gambar situasi untuk soal tepat di atasnya: @|tempat benda [orang]
+            assert len(c) in (2, 3) and akhir_soal is not None, l
+            akhir_soal['g'] = c[1]
+            if len(c) == 3: akhir_soal['pic'] = c[2]
         else: raise SystemExit('baris tak dikenal: ' + l)
+        if t in ('V', 'G', 'E', 'L', 'Q'): akhir_soal = soal[{'V': 'vocab', 'G': 'conv', 'E': 'conv', 'L': 'listening', 'Q': 'reading'}[t]][-1]
     jml = {s: len(v) for s, v in soal.items()}
     assert jml == {'vocab': 12, 'conv': 14, 'listening': 12, 'reading': 12} and per == [2] * 6, (pid, jml, per)
+    if level:
+        assert sorted(tangan) == sorted(['arti', 'pakai', 'baca', 'tulis'] * 3), (pid, tangan)
+        rs.shuffle(soal['vocab'])
     c = soal['conv']; rs.shuffle(c)
     semua = [x for s in soal.values() for x in s]
     for x in semua:
-        if x['sec'] != 'vocab':
+        if x['sec'] != 'vocab' or level:
             k = sidik(x); assert k not in ada, (pid, 'kembar', x['q'], x.get('say')); ada.add(k)
-    baru_paket.append({'id': pid, 'no': 'Full Test ' + no, 'judul': f'Full Test {no} · {tema}', 'menit': 60, 'soal': semua})
+    baru_paket.append({'id': pid, 'no': 'Full Test ' + no, 'judul': f'Full Test {no} · {tema}', 'menit': 60, 'soal': semua, **({'level': level} if level else {})})
 
 # paket baru yang sudah ada tetap di tempatnya; yang belum ada ditambah di akhir
 peta = {p['id']: p for p in baru_paket}

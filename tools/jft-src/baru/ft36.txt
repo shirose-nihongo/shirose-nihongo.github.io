@@ -1,0 +1,84 @@
+# Kerja & kehidupan: rencana berubah | standar
+V|arti|「会議が 延期に なりました」と 同じ 意味は どれですか。|会議を する 日が 後に なりました。~Rapat diundur.~延期 = mengundur jadwal.|会議を する 日が 早く なりました。~Rapat dimajukan.~Itu 前倒し.|会議は しない ことに なりました。~Rapat dibatalkan.~Itu 中止.|会議の 時間が 長く なりました。~Rapat jadi lebih lama.~Itu 延長.
+@|kantor 📅
+V|arti|「ここは 立ち入り禁止です」と 同じ 意味は どれですか。|ここに 入っては いけません。~Dilarang masuk.~立ち入り禁止 = dilarang masuk.|ここで 立っては いけません。~Dilarang berdiri.~立ち入り bukan sekadar berdiri.|ここに 入っても いいです。~Boleh masuk.~Kebalikannya.|ここから 出ては いけません。~Dilarang keluar.~Soal masuk, bukan keluar.
+@|jalan 🚧
+V|arti|「きょうは 都合が 悪いんです」と 同じ 意味は どれですか。|きょうは 用事が あって できません。~Hari ini ada urusan, tidak bisa.~都合が悪い = waktunya tidak pas.|きょうは 体の 具合が よくないです。~Hari ini kurang sehat.~Itu 具合が悪い.|きょうは 天気が よくないです。~Hari ini cuaca jelek.~Tidak soal cuaca.|きょうは 気分が いいです。~Hari ini suasana hati enak.~Tidak sesuai.
+@|telepon 📅
+V|pakai|電車が 止まったので、バスに（　）。|乗り換えました~ganti naik~乗り換える = pindah kendaraan.|取り替えました~menukar barang~Dipakai untuk benda.|引っ越しました~pindah rumah~Tidak sesuai.|着替えました~ganti baju~Untuk pakaian.
+@|stasiun 🚌
+V|pakai|熱が あるので、きょうは 早く 帰らせて（　）ませんか。|いただけ~bolehkah saya menerima izin~帰らせていただけませんか = minta izin sopan.|さしあげ~memberi (merendah)~帰らせてさしあげる salah arah.|おり~sedang (merendah)~帰らせておりませんか tidak bermakna izin.|まいり~pergi/datang (merendah)~Tidak sesuai.
+@|kantor 🤒 bos|jft-h10
+V|pakai|この 書類は 大切ですから、なくさないように（　）ください。|気をつけて~hati-hati~ように気をつける = berhati-hati agar.|気に入って~menyukai~Tidak sesuai.|気にしないで~jangan dipikirkan~Berlawanan maksud.|気がついて~menyadari~Tidak dipakai untuk permintaan ini.
+@|kantor 📄|jft-h13
+V|baca|「来週の【予定】を 教えて ください。」【予定】の 読み方は どれですか。|よてい~rencana~予 = よ, 定 = てい.|ようてい~bacaan keliru~予 dibaca pendek.|よやく~reservasi~Itu 予約.|やくそく~janji~Itu 約束.
+V|baca|「駅まで 友だちを【迎え】に 行きます。」【迎え】の 読み方は どれですか。|むかえ~menjemput~迎える = むかえる.|むこう~seberang~Itu 向こう.|でむかい~bacaan keliru~Tidak ada で.|おくり~mengantar~Itu 送り.
+@|stasiun 🧳
+V|baca|「この 仕事は【経験】が なくても できます。」【経験】の 読み方は どれですか。|けいけん~pengalaman~経 = けい, 験 = けん.|けいげん~pengurangan~Itu 軽減.|しけん~ujian~Itu 試験.|けんがく~studi lapangan~Itu 見学.
+V|tulis|「荷物が まだ【とどきません】。」【とどきません】を 漢字で 書くと どれですか。|届きません~belum sampai~届く = sampai (kiriman).|送きません~tulisan keliru~送 dibaca おく.|着きません~tidak tiba (つきません)~Dibaca つきません.|通きません~tulisan keliru~通 dibaca とお/かよ.
+V|tulis|「出かける 前に、窓を【しめて】ください。」【しめて】を 漢字で 書くと どれですか。|閉めて~menutup~閉める = menutup.|開めて~tulisan keliru~開 = membuka.|問めて~tulisan keliru~問 = bertanya.|聞めて~tulisan keliru~聞 = mendengar.
+@|rumah 🪟
+V|tulis|「ここに 住所を【きにゅう】して ください。」【きにゅう】を 漢字で 書くと どれですか。|記入~mengisi (formulir)~記入 = mengisi.|気入~tulisan keliru~気 bukan menulis.|記人~tulisan keliru~人 bukan 入.|紀入~tulisan keliru~紀 dipakai di 世紀.
+G|雨が やむ（　）、ここで 待ちましょう。|まで~sampai~やむまで = sampai hujan berhenti.|までに~paling lambat~までに untuk batas waktu satu tindakan.|あいだに~selagi~やむ間に tidak wajar.|ために~demi~Tidak sesuai.
+G|部長は もう お帰り（　）なりました。|に~(keigo)~お+ます+になる.|で~dengan~Bukan pola keigo.|を~penanda objek~お帰りをなる salah.|と~menjadi (hasil)~お帰りとなる bukan bentuk hormat baku.
+G|日本に 来た ばかりの ころは、漢字が ぜんぜん 読め（　）。|なかった~tidak bisa (lampau)~ぜんぜん + negatif, kejadian lampau.|ていた~sedang bisa~Bertentangan dengan ぜんぜん.|ないでしょう~mungkin tidak akan~Konteksnya masa lalu.|ました~bisa~ぜんぜん perlu negatif di sini.
+G|この 薬は、食事を して（　）飲んで ください。|から~setelah~てから = sesudah.|まで~sampai~してまで artinya "sampai rela".|ので~karena~Tidak bisa sesudah bentuk て.|のに~padahal~Tidak bisa sesudah bentuk て.
+G|説明書を 読んだ（　）、使い方が わかりませんでした。|のに~meskipun~Hasil berlawanan dengan harapan.|ので~karena~Sebab-akibatnya tidak nyambung.|なら~kalau~Tidak cocok untuk kejadian lampau.|ために~demi~Tidak sesuai.
+G|田中さんは 来月、大阪の 会社に うつる（　）です。|そう~katanya~Bentuk biasa + そうです = kabar dari orang.|よていに~tidak lengkap~予定にです salah.|ながら~sambil~Tidak bisa sebelum です di sini.|ように~supaya~うつるようにです salah.
+G|子どもの とき、野菜が きらいでしたが、母に 毎日 野菜を（　）。|食べさせられました~dipaksa makan~Kausatif-pasif.|食べさせました~menyuruh makan~Artinya saya yang menyuruh ibu.|食べてあげました~memakankan untuk~母に〜てあげる berarti saya berbuat untuk ibu.|食べられました~bisa makan / dimakan~母に食べられた = dimakan ibu.
+E|仕事中に、気分が 悪く なりました。上司に 何と 言いますか。|すみません、少し 休ませて いただいても よろしいでしょうか。~Maaf, bolehkah saya istirahat sebentar?~Minta izin sopan.|すみません、少し 休んで いただけませんか。~Maaf, bisakah Anda istirahat?~Itu menyuruh atasan istirahat.|少し 休んだほうが いいですよ。~Sebaiknya Anda istirahat.~Itu saran untuk lawan bicara.
+@|kantor 🤒 bos|jft-h10
+E|取引先から 電話が ありましたが、担当の 山本は 休みです。何と 言いますか。|あいにく 山本は 本日 休みを いただいて おります。~Mohon maaf, Yamamoto hari ini libur.~Merendahkan pihak sendiri.|山本さんは 本日 お休みに なって いらっしゃいます。~Bapak Yamamoto sedang beristirahat (hormat).~Rekan sendiri tidak dihormati begitu ke pihak luar.|山本は きょう 来ないと 思う。~Kayaknya Yamamoto nggak datang.~Terlalu santai.
+@|kantor 📞|jft-h14
+E|店で、サイズが 合わない くつを 取り替えて ほしいです。何と 言いますか。|これ、もう一つ 大きい サイズに 取り替えて いただけますか。~Bisa tukar ke ukuran lebih besar?~Meminta penukaran.|これ、大きい サイズに 取り替えて さしあげます。~Saya tukarkan untuk Anda.~Itu ucapan pemberi jasa.|大きい くつは はかないで ください。~Jangan pakai sepatu besar.~Tidak sesuai.
+@|toko 👞 staf|jft-h01
+E|先に 帰ります。まだ 仕事を して いる 人に 何と 言いますか。|お先に 失礼します。~Saya pamit duluan.~Salam baku saat pulang duluan.|お待たせしました。~Maaf menunggu.~Dipakai setelah membuat orang menunggu.|お帰りなさい。~Selamat datang kembali.~Untuk orang yang baru pulang.
+@|kantor 🕕|jft-h07
+E|説明が 早くて、よく わかりませんでした。何と 言いますか。|すみません、もう 一度 ゆっくり 説明して いただけませんか。~Bisa dijelaskan sekali lagi pelan-pelan?~Permintaan sopan.|説明は もう けっこうです。~Penjelasannya sudah cukup.~Menolak penjelasan.|ゆっくり 説明して あげましょうか。~Mau saya jelaskan pelan?~Terbalik.
+@|kelas ❓|jft-h18
+E|友だちが 試験に 合格しました。何と 言いますか。|合格おめでとう。がんばった かいが あったね。~Selamat, usahamu terbayar.~Memberi selamat.|残念だったね。また 次が あるよ。~Sayang ya, masih ada lain kali.~Untuk yang gagal.|おかげさまで 合格できました。~Berkat Anda saya lulus.~Diucapkan oleh yang lulus.
+@|jalan 🈴
+E|会議の 時間に おくれそうです。電話で 何と 言いますか。|申し訳ありません、電車が おくれて いて、10分ほど 遅れそうです。~Maaf, kereta telat, saya terlambat kira-kira 10 menit.~Alasan dan perkiraan jelas.|10分 おくれて くださいませんか。~Maukah Anda telat 10 menit?~Tidak masuk akal.|電車は 時間どおりに 来ました。~Keretanya tepat waktu.~Tidak menyampaikan keterlambatan.
+@|telepon 🚃|jft-h15
+L|会社で女の人と男の人が話しています。|女：山田さん、午後の会議の準備、手伝ってもらえる？ / 男：はい。資料のコピーですか。 / 女：コピーはもう終わったの。いすを並べてほしいんだけど、その部屋、今ほかの人が使っていて、3時まで入れないのよ。 / 男：じゃあ、先にお茶を買いに行きましょうか。 / 女：お茶は届けてもらうから大丈夫。それより、お客さんの名前の札、まだ作ってないの。 / 男：わかりました。すぐ取りかかります。|男の人は このあと 最初に 何を しますか。|名前の 札を 作る~membuat papan nama tamu~それより menunjuk tugas yang mendesak, dijawab すぐ取りかかります.|資料を コピーする~memfotokopi materi~Sudah selesai.|いすを 並べる~menata kursi~Ruangan baru bisa dipakai jam 3.|お茶を 買いに 行く~pergi beli teh~Tehnya akan diantar.
+@|kantor 💼|jft-c01
+L|薬局で薬の説明をしています。|女：お薬は3種類です。白いのは朝と夜、食事の後で飲んでください。黄色いのは熱が高いときだけです。ピンクのは寝る前ですが、次の日の朝まで眠くなりやすいので、飲んだら朝は運転しないでください。 / 男：熱はもう下がりました。ただ、明日の朝早く、車で友だちを送るんです。 / 女：それなら、ピンクのは今日はやめておいてください。|男の人は 今日、夕食の 後と 寝る 前に どの 薬を 飲みますか。|夕食の 後に 白い 薬だけ~hanya obat putih setelah makan malam~Demam sudah turun dan besok pagi menyetir.|夕食の 後に 白い 薬、寝る 前に ピンクの 薬~putih lalu merah muda~Merah muda dilarang hari ini.|夕食の 後に 白と 黄色の 薬~putih dan kuning~Kuning hanya saat demam tinggi.|寝る 前に ピンクの 薬だけ~hanya merah muda~Merah muda dilarang, putih tetap diminum.
+@|klinik 💊|jft-c11
+L|二人が日曜日の約束をしています。|女：日曜日の映画、駅の改札の前で10時半でいい？ / 男：映画は11時からだよね。ぼく、その前に駅の北口の銀行に寄りたいんだ。 / 女：じゃあ、銀行の前で会う？ / 男：日曜日は人が多いから、映画館の入口のほうがわかりやすいと思う。 / 女：いいよ。でも、チケットを買うのに並ぶかもしれないから、10分早くしない？ / 男：チケットはもうネットで買ってあるから、時間はそのままで大丈夫だよ。|二人は どこで 何時に 会いますか。|映画館の 入口で 10時半~pintu bioskop 10.30~Tempat diganti, jam tetap.|駅の 改札の 前で 10時半~depan gerbang tiket 10.30~Usul awal.|銀行の 前で 10時半~depan bank 10.30~Ditolak karena ramai.|映画館の 入口で 10時20分~pintu bioskop 10.20~Usul lebih awal ditolak.
+@|makan 📅|jft-c17
+L|アパートで大家さんが話しています。|女：パクさん、きのうの朝、ペットボトルを出しましたよね。 / 男：はい。水曜日でしたから。 / 女：曜日は合っているんです。ただ、ふたとラベルが付いたままだったんですよ。 / 男：すみません。中は洗ったんですが。 / 女：ええ、きれいでした。次からは両方取って、プラスチックのごみのほうに入れてくださいね。|パクさんは 何が よくなかったですか。|ふたと ラベルを 取らなかった こと~tidak melepas tutup dan label~付いたままだった.|違う 曜日に 出した こと~salah hari~Harinya benar.|中を 洗わなかった こと~tidak mencuci bagian dalam~Sudah bersih.|プラスチックの ごみを 出し忘れた こと~lupa membuang sampah plastik~Tidak disebut sebagai kesalahan.
+@|rumah 🏠|jft-c23
+L|服の店で男の人と店員が話しています。|男：すみません、きのうこのシャツを買ったんですが、少し小さかったので。 / 女：申し訳ありません。この青のLは売り切れてしまいまして。白ならLがございます。 / 男：青がいいんです。 / 女：駅前の店には青のLがございます。こちらに取り寄せることもできますが、土曜日になります。 / 男：金曜日からの旅行に着て行きたいんです。仕事の帰りに駅は通るので…。 / 女：では、駅前の店に電話をしておきます。 / 男：お願いします。|男の人は このあと どう しますか。|駅前の 店で 青の Lに 換える~tukar biru L di toko depan stasiun~Staf akan menelepon toko itu.|この 店で 白の Lに 換える~tukar putih L di sini~Ia ingin biru.|土曜日に この 店で 青の Lを 受け取る~ambil Sabtu di sini~Terlambat untuk perjalanan Jumat.|お金を 返して もらう~minta uang kembali~Tidak dibicarakan.
+@|toko 👕 staf|jft-c14
+L|店で男の人が店長と話しています。|男：店長、来週の木曜日、休ませていただけませんか。ビザの手続きがあって。 / 女：木曜は人が少ないのよ。火曜日じゃだめ？ / 男：火曜日はまだ書類がそろわないんです。水曜の夜にはそろうんですが。 / 女：じゃあ、金曜日の午後は？ / 男：金曜日は午前中しか受け付けていないそうです。金曜の午前は、大事な仕入れがありますよね。 / 女：そうだった。しかたないわね。リンさんに代わってもらえるか聞いてみて。 / 男：はい、聞いてみます。ありがとうございます。|男の人は いつ 手続きに 行く つもりですか。|木曜日~Kamis~Hari lain gugur, tinggal minta digantikan hari Kamis.|火曜日~Selasa~Dokumen belum lengkap.|金曜日の 午前~Jumat pagi~Ada penerimaan barang penting.|金曜日の 午後~Jumat sore~Loket hanya buka pagi.
+@|toko 💬 bos
+L|道で男の人が女の人に聞いています。|男：すみません、市民病院へ行きたいんですが、このバスでいいですか。 / 女：2番のバスも行きますけど、遠回りだから40分ぐらいかかりますよ。 / 男：予約の時間まで、あと30分なんです。 / 女：5番に乗って市役所の前で降りて歩けば、20分ぐらいです。あ、でも5番は今出たばかりで、次は25分後ね。 / 男：じゃあ、タクシーは？ / 女：この時間は道が込んでいるから…。そうだ、電車なら一駅ですよ。南駅で降りて歩いて5分。電車はすぐ来るし、乗っている時間は3分です。 / 男：じゃあ、そうします。|男の人は どうやって 病院へ 行きますか。|電車で 南駅まで 行って 歩く~kereta ke Stasiun Minami lalu jalan~そうします merujuk usul kereta.|2番の バスに 乗る~bus nomor 2~40 menit, terlalu lama.|5番の バスで 市役所の 前まで 行って 歩く~bus 5 lalu jalan~Harus menunggu 25 menit.|タクシーに 乗る~taksi~Jalan macet.
+@|jalan 🗺️|jft-c21
+L|ビルで放送が流れています。|女：お客様にお知らせいたします。本日は点検のため、東側のエレベーターは午後2時からご利用いただけません。西側のエレベーターは通常どおり動いておりますが、地下の駐車場には止まりません。お車のお客様は、1階で降りて階段をご利用ください。階段のご利用が難しいお客様は、1階の案内所までお申し出ください。係の者がご案内いたします。|午後3時です。車で 来た 人で、階段が 使えない 人は どう すれば いいですか。|1階の 案内所の 人に 言う~lapor ke meja informasi lantai 1~案内所までお申し出ください.|東側の エレベーターで 地下へ 行く~lift timur ke basement~Mati sejak jam 2.|西側の エレベーターで 地下へ 行く~lift barat ke basement~Tidak berhenti di basement.|点検が 終わるまで 駐車場で 待つ~menunggu di parkiran~Tidak diminta.
+@|kantor 📢|jft-c30
+L|会社に電話がかかってきました。|女：はい、さくら工業でございます。 / 男：みどり商事の佐藤と申しますが、田中課長はいらっしゃいますか。 / 女：申し訳ございません。田中はただいま外出しておりまして、4時ごろ戻る予定でございます。 / 男：そうですか。明日の打ち合わせの時間を変えていただきたいんですが、私は3時半から会議で、しばらく電話に出られないんです。 / 女：では、戻りましたら、メールをお送りするように申し伝えましょうか。 / 男：そうしていただけると助かります。ご都合のいい時間を、いくつか教えていただきたいとお伝えください。|田中課長は 戻ったら 何を しますか。|都合の いい 時間を メールで 知らせる~mengirim pilihan waktu lewat email~Sesuai pesan Sato.|すぐに 佐藤さんに 電話する~langsung menelepon~Sato tidak bisa menerima telepon.|佐藤さんの 会議が 終わってから 電話する~menelepon setelah rapat Sato~Disepakati lewat email.|みどり商事へ 打ち合わせに 行く~datang ke kantor Sato~Rapatnya besok dan jamnya mau diubah.
+@|telepon 📞|jft-c03
+L|二人が引っ越し先について話しています。|女：引っ越し先、決まった？ / 男：二つまでは絞ったんだけどね。駅の近くのほうは便利なんだけど、線路のすぐそばで。 / 女：音が気になるんじゃない？ / 男：見に行ったときは、思ったほどじゃなかったんだ。ただ、夜勤があるから、昼間に寝ることも多くてさ。昼は電車の本数も多いし。 / 女：もう一つは？ / 男：駅から歩いて20分。周りは静かで、家賃も少し安い。自転車なら7分だって。 / 女：で、どっちにするの？ / 男：安いのもありがたいけど、それより、ちゃんと寝られないと体がもたないからね。遠いほうにするよ。|男の人が その 部屋に 決めた 一番の 理由は 何ですか。|静かで よく 寝られそうだから~tenang sehingga bisa tidur~それより menandai alasan utama.|家賃が 安いから~sewanya murah~Disebut, tapi bukan yang utama.|駅に 近くて 便利だから~dekat stasiun~Itu kamar yang tidak dipilih.|自転車で 駅まで 行けるから~bisa naik sepeda ke stasiun~Bukan alasan memilih.
+@|rumah 🛋️|jft-c01
+L|パンの店で話しています。|男：すみません、このパンはいくらですか。 / 女：一つ150円です。三つだと400円です。 / 男：じゃあ、三つください。それから、この牛乳も。 / 女：牛乳は120円です。 / 男：あ、やっぱりパンは二つにします。|全部で いくらですか。|420円~420 yen~150×2＋120.|520円~520 yen~Masih pakai harga tiga roti.|570円~570 yen~Tiga roti harga satuan tambah susu.|400円~400 yen~Hanya harga paket roti.
+@|toko 🍞 staf
+L|家で二人が話しています。|女：すみません、はさみはどこですか。 / 男：机の引き出しの中にありませんか。 / 女：ありません。 / 男：じゃあ、本棚の上の箱は？ / 女：箱の中はペンだけです。 / 男：あ、さっき台所で使いました。冷蔵庫の横のかごに入れましたよ。|はさみは どこに ありますか。|冷蔵庫の 横の かごの 中~keranjang samping kulkas~Tempat terakhir disimpan.|机の 引き出しの 中~laci meja~Tidak ada.|本棚の 上の 箱の 中~kotak di atas rak~Isinya hanya pena.|冷蔵庫の 上~di atas kulkas~Tidak disebut.
+@|rumah 🔎|jft-c24
+F|mail|✉️|件名：研修の 日時 変更|総務部 より|経緯=講師の都合により、研修の実施日時と会場を変更することになりました。;はじめの 予定=10月8日（火）9:30〜12:00 会議室A;変更後=10月10日（木）13:00〜15:30 会議室C;持ち物=社員証・筆記用具（テキストは 当日 配ります）;出られない人=10月7日までに 課長へ 連絡;注意事項=遅刻する場合は、必ず事前に担当者へ連絡してください。研修に関する資料は、社内の共有システムでも確認できます。|10日に 出られない 人は、11月の 研修に 参加して ください。
+Q|研修に 出る 人は、何を 持って 行きますか。|社員証と 筆記用具~kartu karyawan dan alat tulis~Teks dibagikan di tempat.|社員証と テキスト~kartu karyawan dan buku~Buku dibagikan hari itu.|テキストと 筆記用具~buku dan alat tulis~Buku tidak perlu, kartu perlu.
+Q|10日の 午後に 休めない 仕事が ある 人は どうしますか。|7日までに 課長に 連絡して、11月の 研修に 出る~lapor ke kepala seksi lalu ikut November~Gabungan dua aturan.|8日の 研修に 出る~ikut tanggal 8~Jadwal lama sudah diganti.|当日、会議室Cで テキストだけ もらう~hanya ambil buku~Tidak tertulis.
+F|rules|♻️|大きい ごみの 出し方|みなみ市|対象=家庭で不要になった一辺30cm以上の物（事業活動で発生した物は対象外）;申し込み=電話か インターネット（出す日の 5日前まで）;料金=いす 300円・つくえ 600円・自転車 900円;払い方=コンビニで シールを 買って はる;出す 時間=出す日の 朝8時まで;注意事項=指定された収集場所へ置いてください。当日の立ち会いは不要です。大量に処分する場合は、早めに相談してください。|シールが ない ごみは 持って 行きません。
+Q|いす 2つと つくえ 1つを 出します。料金は いくらですか。|1,200円~1.200 yen~300×2＋600.|900円~900 yen~Baru satu kursi.|1,500円~1.500 yen~Memakai harga sepeda.
+Q|20日に ごみを 出したいです。いつまでに 申し込みますか。|15日~tanggal 15~5 hari sebelumnya.|19日~tanggal 19~Hanya 1 hari sebelumnya.|20日の 朝8時~tanggal 20 jam 8~Itu batas menaruh sampah.
+F|schedule|🏥|あおぞら クリニック 診療時間|内科・皮膚科|受診の方へ=初診の方は健康保険証を必ず提示してください。発熱などの症状がある方は、来院前に電話で相談してください。;内科=月〜金 9:00〜12:00／15:00〜18:00;皮膚科=火・木の 午前だけ;土曜日=内科の 午前だけ;受付=終わる 時間の 30分前まで;臨時休診=医師の研修等により、臨時に休診する場合があります。最新の情報は院内の掲示で確認してください。|日曜日と 祝日は 休みです。
+Q|木曜日の 午後、診て もらえるのは どれですか。|内科だけ~hanya penyakit dalam~Kulit hanya pagi.|内科と 皮膚科~keduanya~Kulit tidak buka sore.|皮膚科だけ~hanya kulit~Terbalik.
+Q|土曜日に 行く 場合、何時までに 受付を しますか。|11時30分~pukul 11.30~Pagi selesai 12.00 dikurangi 30 menit.|12時~pukul 12.00~Itu jam selesai.|17時30分~pukul 17.30~Sabtu tidak ada sore.
+F|ad|🏊|市民プール 水泳教室|生徒 募集|対象=健康状態に問題がない16歳以上の方;クラス=A 初めての人（水 19:00）・B 25m 泳げる人（金 19:00）;料金=月 4,000円（市内に 住むか 働く 人は 3,000円）;申し込み=窓口で。写真 1枚が 必要;見学=いつでも 無料;注意事項=一度支払った料金は、原則として返金できません。悪天候や設備点検の場合は、中止することがあります。|定員 いっぱいの クラスは 来月まで 待ちます。
+Q|市の 外に 住み、市内の 会社で 働く 人は、月 いくら 払いますか。|3,000円~3.000 yen~Bekerja di kota sudah cukup.|4,000円~4.000 yen~Itu untuk yang tidak tinggal maupun bekerja di kota.|7,000円~7.000 yen~Dua tarif dijumlah, salah.
+Q|泳げない 人が 入れる クラスは いつ ありますか。|水曜日の 夜~Rabu malam~Kelas A untuk pemula.|金曜日の 夜~Jumat malam~Untuk yang bisa 25 m.|水曜日と 金曜日の 夜~keduanya~Kelas B butuh bisa berenang.
+F|memo|📝|キムさんへ|青木より（10:40）|用件=取引先から連絡がありました。詳細は次のとおりです。;電話=ABC運輸の 森さん;内容=きょう 2時の 荷物が 4時ごろに 遅れる;お願い=受け取れない 場合は 5時まで 森さんに 電話;私の 予定=3時から 外出、直帰します;補足=届く荷物は、来週の展示会で使用する重要な部品です。数量と破損の有無を確認してから、受領書に署名してください。|倉庫の 鍵は 机の 上に 置きました。
+Q|キムさんが 4時に 会社に いない 場合は、どうしますか。|5時までに 森さんに 電話する~telepon Mori sebelum jam 5~受け取れない場合の petunjuk.|青木さんに 荷物を 受け取って もらう~minta Aoki menerima~Aoki keluar sejak jam 3.|何も しないで 次の 日を 待つ~menunggu besok~Diminta menelepon.
+Q|青木さんは 外出した 後、どう しますか。|会社に 戻らないで 家に 帰る~langsung pulang~直帰.|4時に 戻って 荷物を 受け取る~kembali jam 4~Tidak kembali.|ABC運輸へ 荷物を 取りに 行く~ambil barang ke ekspedisi~Tidak tertulis.
+F|notice|🚉|ひかり駅 工事の お知らせ|駅長|理由=駅設備の老朽化に伴い、改良工事を実施いたします。;期間=11月1日〜30日;閉まる 所=北口の 階段（エレベーターは 使えます）;時間=毎日 22:00〜翌朝5:00 は 北口 全部が 閉まります;ほか=南口は いつもどおり;お願い=工事期間中は通路が狭くなり、混雑が予想されます。時間に余裕をもって行動してください。ご迷惑をおかけしますが、ご理解とご協力をお願いいたします。|大きい 荷物が ない 方は、南口を ご利用ください。
+Q|11月の 午後3時、北口を 使いたい 人は どうしますか。|エレベーターを 使う~memakai lift~Siang hanya tangga yang ditutup.|階段を 使う~memakai tangga~Tangga ditutup.|北口は 使えないので 南口へ 行くしか ない~hanya bisa lewat pintu selatan~Pintu utara ditutup total hanya malam.
+Q|夜11時に 駅を 出る 人は どこから 出ますか。|南口~pintu selatan~Pintu utara tutup total 22.00–05.00.|北口の 階段~tangga utara~Ditutup.|北口の エレベーター~lift utara~Seluruh pintu utara tutup malam.

@@ -1,0 +1,47 @@
+# FT12 Informasi umum & pengumuman
+V|arti|「雨の 場合は 中止です」と 同じ 意味は どれですか。|雨が 降ったら、やりません。~Kalau hujan, tidak diadakan.~中止 = dibatalkan.|雨が 降っても、やります。~Tetap diadakan.~Kebalikannya.|雨が 降ったら、別の 日に やります。~Dipindah hari.~Itu 延期.|雨が 降るまで 続けます。~Dilanjutkan sampai hujan.~Tidak sesuai.
+@|taman ☔
+V|arti|「参加は 自由です」と 同じ 意味は どれですか。|行っても 行かなくても いいです。~Ikut atau tidak, bebas.~自由参加.|必ず 行かなければ なりません。~Wajib ikut.~Kebalikannya.|お金は 払わなくても いいです。~Tidak usah bayar.~自由 di sini bukan 無料.|いつ 帰っても いけません。~Tidak boleh pulang.~Tidak sesuai.
+V|arti|「関係者以外は 入れません」と 同じ 意味は どれですか。|関係が ある 人だけ 入れます。~Hanya yang berkepentingan.~以外 = selain.|関係者は 入っては いけません。~Yang berkepentingan dilarang.~Kebalikannya.|だれでも 入る ことが できます。~Siapa saja boleh.~Bertentangan.|一人では 入れません。~Tidak boleh sendirian.~Tidak sesuai.
+@|jalan 🚫
+V|pakai|この 用紙に 名前と 電話番号を（　）ください。|記入して~isi/tulis~記入する = mengisi formulir.|入力して~ketik ke komputer~Untuk komputer; ini kertas.|輸入して~mengimpor~Tidak sesuai.|収入して~tidak lazim~収入 = pendapatan.
+@|loket 📝 staf
+V|pakai|台風が 近づいて いるので、外出は できるだけ（　）ください。|控えて~tahan/kurangi~外出を控える.|向かえて~menghadapkan~Bukan kata yang tepat.|数えて~menghitung~Tidak sesuai.|支えて~menopang~Tidak sesuai.
+@|bencana 🌀|jft-k23
+V|pakai|ここは 図書館ですから、大きい 声で 話すのは（　）ください。|遠慮して~mohon tidak~ご遠慮ください / 遠慮してください.|心配して~khawatir~Tidak sesuai.|用意して~menyiapkan~Tidak sesuai.|案内して~memandu~Tidak sesuai.
+@|loket 🤫|jft-c28
+V|baca|「【受付】は 9時から 始まります。」【受付】の 読み方は どれですか。|うけつけ~pendaftaran/resepsionis~受付 = うけつけ.|うけづけ~bacaan keliru~付 tetap つけ.|じゅふ~bacaan keliru~Dibaca kun-yomi.|もうしこみ~permohonan~Itu 申込.
+@|loket 🕘 staf
+V|baca|「この 公園は【利用】できません。」【利用】の 読み方は どれですか。|りよう~pemakaian~利 = り, 用 = よう.|りょう~asrama/biaya~Itu 寮 atau 料.|りいよう~bacaan keliru~利 pendek.|しよう~penggunaan~Itu 使用.
+@|taman 🚧
+V|baca|「お【祭り】は 来週の 土曜日です。」【祭り】の 読み方は どれですか。|まつり~festival~祭り = まつり.|さいり~bacaan keliru~Dibaca kun-yomi.|まちり~bacaan keliru~Bukan ち.|おどり~tarian~Itu 踊り.
+@|festival 🏮
+V|tulis|「会場の 中で 写真を【とらないで】ください。」【とらないで】を 漢字で 書くと どれですか。|撮らないで~jangan memotret~写真を撮る.|最らないで~tulisan keliru~最 = paling.|持らないで~tulisan keliru~持 = membawa.|描らないで~tulisan keliru~描 = menggambar.
+@|loket 📷
+V|tulis|「出口は あちらですから、列に【ならんで】ください。」【ならんで】を 漢字で 書くと どれですか。|並んで~berbaris~並ぶ.|普んで~tulisan keliru~普 = umum.|業んで~tulisan keliru~業 = usaha.|晋んで~tulisan keliru~Tidak dipakai.
+@|loket 🧍
+V|tulis|「くわしくは ポスターを【みて】ください。」【みて】を 漢字で 書くと どれですか。|見て~melihat~見る.|目て~tulisan keliru~目 = mata.|貝て~tulisan keliru~貝 = kerang.|具て~tulisan keliru~具 = alat.
+L|スポーツセンターの放送です。|女：ご利用の皆様にお知らせいたします。本日、プールは機械の故障のため、午後はお使いいただけません。すでに午後の券をお買いになった方には、受付でお金をお返しします。体育館は通常どおりご利用いただけます。|午後の プールの 券を 買った 人は どう しますか。|受付で お金を 返して もらう~minta refund di resepsionis~Sesuai pengumuman.|体育館で 泳ぐ~berenang di gym~Tidak mungkin.|機械が 直るまで 待つ~menunggu~Sore tidak bisa.|券を 捨てる~membuang tiket~Bisa direfund.
+@|toko 🏊|jft-c30
+L|市役所で係の人が女の人に説明しています。|男：マイナンバーカードの受け取りですね。予約はされていますか。 / 女：していないんですが。 / 男：きょうは予約の方がいらっしゃらない11時台なら、お待ちいただけばできます。 / 女：今10時ですね。どこかで待ってもいいですか。 / 男：はい。11時にこの番号札を持って、2番の窓口へお越しください。|女の人は 11時に 何を しますか。|番号の 札を 持って 2番の 窓口へ 行く~ke loket 2 dengan nomor antrean~Sesuai arahan.|予約の 電話を する~telepon reservasi~Tidak perlu.|家に カードを 取りに 帰る~pulang~Tidak disebut.|この 窓口で もう一度 札を もらう~ambil nomor lagi~Sudah diberi.
+@|loket 🪪 staf
+L|駅の前で係の人が話しています。|男：花火大会にお越しの皆様、会場の近くは大変混雑しています。帰りは、西駅ではなく、少し遠い南駅のご利用にご協力ください。南駅までは案内の係が立っています。|帰りは どう する ように 言って いますか。|南駅を 使う~pakai stasiun selatan~Menghindari kepadatan.|西駅を 使う~pakai stasiun barat~Diminta tidak.|会場の 近くで 待つ~menunggu di lokasi~Tidak disebut.|タクシーに 乗る~naik taksi~Tidak disebut.
+@|festival 🎆
+L|学校の事務の人が学生に話しています。|女：奨学金の説明会は、金曜の3時に予定していましたが、先生の都合で4時からになりました。場所も101教室から図書室に変わります。 / 男：申し込んでいないんですが、行ってもいいですか。 / 女：いいですが、資料が足りないかもしれないので、今、名前を書いてください。|説明会は どこで 何時からですか。|図書室で 4時から~perpustakaan jam 16~Jadwal baru.|101教室で 3時から~ruang 101 jam 15~Jadwal lama.|図書室で 3時から~perpustakaan jam 15~Jam berubah.|101教室で 4時から~ruang 101 jam 16~Tempat berubah.
+@|kelas 📋|jft-c29
+L|携帯電話の店の人が説明しています。|女：こちらのプランは、月に2000円で、インターネットが3ギガまで使えます。電話は5分以内なら何回でも無料です。5分を超えると料金がかかります。 / 男：国への電話も無料ですか。 / 女：いいえ、日本の中の電話だけです。|無料に なる 電話は どれですか。|日本の 中で 5分 以内の 電話~telepon domestik maks 5 menit~Sesuai paket.|国へ かける 5分の 電話~telepon ke negara asal~Hanya dalam Jepang.|日本の 中の 10分の 電話~10 menit domestik~Lebih dari 5 menit berbayar.|すべての 電話~semua telepon~Tidak.
+@|toko 📱 staf
+L|博物館の入口で話しています。|男：大人2枚と子ども1枚お願いします。 / 女：本日は5歳以下のお子様は無料ですが、おいくつですか。 / 男：6歳です。 / 女：では、子ども料金になります。それから、リュックは前に持つか、ロッカーにお預けください。 / 男：じゃあ、ロッカーに入れます。|男の人は リュックを どう しますか。|ロッカーに 預ける~titip di loker~Pilihannya.|前に 持って 入る~dibawa di depan~Tidak dipilih.|背中に しょって 入る~digendong di belakang~Tidak boleh.|車に 置いて くる~tinggal di mobil~Tidak disebut.
+@|loket 🎒 staf
+L|町の放送です。|男：こちらは防災放送です。ただいま、大雨の注意報が出ています。川の近くの道は大変危険ですので、近づかないでください。避難所は中央小学校に開きました。避難する方は、早めに行動してください。|この 放送で 言って いる ことは どれですか。|川の そばへ 行かないように する~jangan dekati sungai~Berbahaya.|全員 すぐ 学校へ 行く~semua wajib mengungsi~Hanya yang akan mengungsi.|川の 道を 通って 避難する~lewat jalan sungai~Dilarang.|避難所は 市役所に ある~di kantor kota~Di SD.
+@|bencana 🌊
+L|宅配の会社の自動案内です。|女：ご不在でお受け取りできなかったお荷物の再配達を受け付けます。まず、紙に書かれた12けたの番号を入力して、最後にシャープを押してください。次に、ご希望の日を4けたの数字で入力してください。|最初に 入力するのは 何ですか。|紙に ある 12けたの 番号~nomor 12 digit~Langkah pertama.|希望の 日~tanggal yang diinginkan~Langkah berikutnya.|電話番号~nomor telepon~Tidak disebut.|シャープだけ~hanya pagar~Setelah nomor.
+@|telepon 📞|jft-c03
+L|公民館で二人が掲示板を見ています。|女：料理教室があるんだって。 / 男：材料は自分で持って行くの？ / 女：ううん、材料代は500円で、当日払う。持って行くのはエプロンと、頭を包む布だけ。 / 男：予約は要る？ / 女：電話じゃなくて、受付で申し込むみたい。今、行こうか。|二人は このあと 何を しますか。|受付で 申し込む~mendaftar di resepsionis~Sesuai papan.|電話で 予約する~reservasi lewat telepon~Bukan telepon.|材料を 買いに 行く~beli bahan~Disediakan.|500円を 家に 取りに 帰る~ambil uang~Dibayar hari H.
+@|loket 🍳
+L|歯の健康についてのイベントの受付で話しています。|男：こんにちは。歯の健康の会に来ました。 / 女：はい。参加は無料です。こちらに名前を書いたら、2階へどうぞ。歯ブラシは会場でお渡しします。 / 男：何か持って来るものはありましたか。 / 女：いいえ、何も要りません。|男の人は まず 何を しますか。|名前を 書く~menulis nama~Sebelum naik.|2階へ 行く~naik ke lantai 2~Setelah menulis.|歯ブラシを 買う~beli sikat gigi~Dibagikan.|お金を 払う~membayar~Gratis.
+@|loket 🪥 staf
+L|デパートの放送です。|女：お客様のお呼び出しを申し上げます。青いかばんをお持ちの、5歳くらいの男の子のお母様。お子様がお待ちです。1階の案内所までお越しください。|だれを 呼んで いますか。|男の子の お母さん~ibu anak laki-laki~Isi panggilan.|青い かばんを 持った お母さん~ibu bertas biru~Tas biru milik anak.|5歳の 男の子~anak itu~Anak sedang menunggu.|案内所の 人~petugas~Tidak.
+@|toko 📢|jft-c30
+L|会社の人が見学の人たちに話しています。|男：これから工場を見学していただきます。中では帽子をかぶってください。写真は入口の展示室だけ撮れます。機械にはさわらないようにお願いします。お手洗いは出発の前に済ませてください。|写真を 撮っても いい 場所は どこですか。|入口の 展示室~ruang pamer di pintu masuk~Hanya di sana.|工場の 中~dalam pabrik~Tidak boleh.|機械の 前~depan mesin~Tidak boleh.|どこでも~di mana saja~Tidak.
+@|pabrik 📷

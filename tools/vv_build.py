@@ -13,6 +13,7 @@ Pemakaian (jalankan dari folder root repo):
 
 File yang sudah ada dilewati, jadi aman dijalankan ulang kalau terhenti.
 """
+import re
 import json, os, sys, io, wave, struct, subprocess, urllib.request, urllib.parse, hashlib, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,13 +47,62 @@ def style_id(vkey):
             return sp["styles"][0]["id"]
     raise SystemExit(f"Karakter {v['name']} tidak ditemukan di VOICEVOX. Pastikan sudah terpasang.")
 
-def synth(text, vkey, speed=1.0):
+# JFT: semua suara tempo cepat yang SAMA (~8,5 mora/detik) dan jeda dipendekkan.
+JFT_SPEED = {"aoyama": 1.02, "mochiko": 1.17, "goki": 1.31, "sora": 1.38, "kurono": 0.97, "sourin": 1.01}   # tanpa suara anak/remaja
+
+JFT_TEMPO = 0.8   # permintaan pemilik: 80% dari tempo cepat
+# intonasi diperbesar supaya tidak datar; narator lebih tenang daripada tokoh
+JFT_INTONASI = {"aoyama": 1.15, "mochiko": 1.3, "goki": 1.35, "sora": 1.35, "kurono": 1.35, "sourin": 1.3}
+# 方 yang berarti "orang" harus dibaca かた (mesin membacanya ほう)
+POLA_KATA = re.compile(r"(?<![夕両地味仕りい出使し方い])方(?=は|で|も|に|、|と|だけ|です)")
+def ucap(t):
+    """Khusus mesin suara JFT: kalimat tanya dibuat naik nadanya (kecuali tanggapan seperti そうですか)."""
+    t = POLA_KATA.sub("かた", t).replace("表の階段", "おもての階段")
+    t = re.sub(r"か。", "か？", t)
+    return re.sub(r"((?:そう(?:です|なん(?:です)?)?|わかりました|そう)か)？", r"\1。", t)
+
+# ---- ekspresi JFT: tiap kalimat diberi emosi dari isinya (VOICEVOX tidak berakting sendiri) ----
+GAYA_SENANG = {"aoyama": 83, "mochiko": 79, "kurono": 39}   # id style 喜び; suara lain memakai nada & intonasi saja
+EMOSI = [  # (nama, pola)  dicek berurutan
+    ("kaget", r"^(えっ|ええっ|えー|え、|あれ[、。？]|あれっ|まあ[、。]|あっ|本当|ほんとう|うそ)|そうなんですか|知らなかった|びっくり|大変！"),
+    ("sesal", r"申し訳|ごめん|残念|困った|困りました|すみません、(?!.*(か[。？]|ください|が、))|しまったんです|なくして"),
+    ("senang", r"よかった|助か|うれし|ありがとう|いいですね|いいね|楽しみ|おめでと|もちろん|喜んで|いいですよ|いいわよ|大丈夫ですよ|安心|それはいい"),
+]
+#            tempo  nada   intonasi(kali)
+ATUR = {"kaget": (1.04, 0.05, 1.22), "senang": (1.02, 0.03, 1.15), "sesal": (0.93, -0.025, 0.9), "tanya": (1.0, 0.01, 1.18), "biasa": (1.0, 0.0, 1.0)}
+
+def emosi(k):
+    for nama, pola in EMOSI:
+        if re.search(pola, k): return nama
+    return "tanya" if re.search(r"(か[。？]|？)$", k) else "biasa"
+
+def kalimat_jft(text):
+    return [k for k in re.split(r"(?<=[。？！?!])", text) if k.strip()]
+
+def synth_jft(text, vkey):
+    """Satu giliran bicara: disintesis per kalimat, tiap kalimat dengan emosinya."""
+    out = b""
+    for i, k in enumerate(kalimat_jft(text)):
+        e = "biasa" if vkey == "aoyama" else emosi(k)
+        if vkey == "aoyama" and re.search(r"か[。？]$", k): e = "tanya"
+        if e in ("kaget", "senang"): k = re.sub(r"。$", "！", k) if not re.search(r"(か。|です。|ます。)$", k) else k
+        if i: out += silence(0.22)
+        out += synth(k, vkey, 1.0, True, e)
+    return out
+
+def synth(text, vkey, speed=1.0, jft=False, rasa="biasa"):
     """Kembalikan sampel int16 mono 24 kHz (bytes)."""
-    v = VOICES[vkey]; sid = style_id(vkey)
+    v = VOICES[vkey]; sid = GAYA_SENANG[vkey] if jft and rasa == "senang" and vkey in GAYA_SENANG else style_id(vkey)
+    if jft: text = ucap(text)
     q = json.loads(_req(f"/audio_query?speaker={sid}&text=" + urllib.parse.quote(text)))
     q["speedScale"] = round(v.get("speed", 1.0) * speed, 3)
     q["pitchScale"] = v.get("pitch", 0.0)
     q["intonationScale"] = v.get("intonation", 1.0)
+    if jft:
+        tempo, nada, kali = ATUR[rasa]
+        if rasa == "senang" and vkey in GAYA_SENANG: nada, kali = 0.0, 1.0   # style 喜び sudah ekspresif
+        q["speedScale"] = round(JFT_SPEED[vkey] * JFT_TEMPO * tempo, 3); q["pauseLengthScale"] = 0.8
+        q["pitchScale"] = nada; q["intonationScale"] = round(JFT_INTONASI[vkey] * kali, 3)
     q["volumeScale"] = v.get("volume", 1.0)
     q["prePhonemeLength"] = 0.05; q["postPhonemeLength"] = 0.08
     q["outputSamplingRate"] = RATE; q["outputStereo"] = False
@@ -96,21 +146,27 @@ def cmd_choukai(levels):
             print(f"== {lvl.upper()} paket {pk}", flush=True)
             _choukai_file(lvl, json.load(open(f, encoding="utf-8")))
 
+# Spasi di teks Jepang (untuk tampilan) dibaca mesin suara sebagai jeda: buang sebelum sintesis.
+_J = "[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef0-9]"
+def rapat(t):
+    return re.sub(f"(?<={_J})[ \u3000]+(?={_J})", "", t)
+
 def _choukai_file(lvl, d):
         sp = LEVEL_SPEED[lvl]
         for sec in d["sections"]:
             out = os.path.join(ROOT, sec["instrAudio"])
             if not os.path.exists(out):
-                to_mp3(silence(.2) + synth(sec["instr"], sec.get("instrVoice", "aoyama"), sp) + silence(.4), out)
+                to_mp3(silence(.2) + synth(rapat(sec["instr"]) if "/jft/" in sec["instrAudio"] else sec["instr"], sec.get("instrVoice", "aoyama"), sp, "/jft/" in sec["instrAudio"]) + silence(.4), out)
             for it in sec["items"]:
                 out = os.path.join(ROOT, it["audio"])
                 if os.path.exists(out): continue
                 try:
+                    jft = it["audio"].startswith("audio/choukai/jft/")   # JFT: tempo cepat, jeda pendek
                     pcm = silence(.3)
                     for i, l in enumerate(it["script"]):
-                        pcm += synth(l["t"], it["voices"][l["s"]], sp)
+                        pcm += synth_jft(rapat(l["t"]), it["voices"][l["s"]]) if jft else synth(rapat(l["t"]), it["voices"][l["s"]], sp)
                         nxt = it["script"][i + 1]["s"] if i + 1 < len(it["script"]) else None
-                        pcm += silence(1.0 if l["s"] == "N" or nxt == "N" else 0.45)
+                        pcm += silence((0.65 if jft else 1.0) if l["s"] == "N" or nxt == "N" else (0.4 if jft else 0.45))
                 except Exception as e:   # satu soal gagal jangan membuang audio soal lain
                     log("GAGAL", it["id"], type(e).__name__, e); continue
                 to_mp3(pcm, out)

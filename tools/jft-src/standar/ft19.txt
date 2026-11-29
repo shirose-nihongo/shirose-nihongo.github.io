@@ -1,0 +1,48 @@
+# FT19 Belanja & makan
+V|arti|「この 店は 値引きは して いません」と 同じ 意味は どれですか。|安く して くれません。~Tidak memberi potongan.~値引き = potongan harga.|値段は いつも 同じでは ありません。~Harga berubah-ubah.~Tidak sesuai.|安い 物しか 売って いません。~Hanya barang murah.~Tidak sesuai.|値段を 書いて いません。~Tidak mencantumkan harga.~Tidak sesuai.
+@|toko 🏷️ staf
+V|arti|「味見しても いいですか」と 同じ 意味は どれですか。|少し 食べて みても いいですか。~Boleh cicip?~味見 = mencicipi.|料理を 見ても いいですか。~Boleh lihat?~Itu hanya melihat.|全部 食べても いいですか。~Boleh habiskan?~Tidak sesuai.|味を 変えても いいですか。~Boleh ubah rasa?~Tidak sesuai.
+@|makan 🥄|jft-k37
+V|arti|「ただいま 品切れです」と 同じ 意味は どれですか。|今は 商品が ありません。~Stok kosong.~品切れ.|今、商品を 切って います。~Sedang memotong barang.~Tidak harfiah.|今は 安く 売って います。~Sedang diskon.~Tidak sesuai.|新しい 商品が 入りました。~Barang baru masuk.~Kebalikannya.
+@|toko 📭 staf|jft-c12
+V|pakai|このレシピの とおりに 作ったら、とても おいしく（　）。|できました~jadi~おいしくできる.|しまいました~terlanjur~Tidak sesuai.|おきました~menyiapkan~Tidak sesuai.|みました~mencoba~Tidak sesuai bentuk.
+@|rumah 🍳|jft-k12
+V|pakai|財布に お金が 足りないので、銀行で（　）きます。|下ろして~tarik uang~お金を下ろす.|落として~menjatuhkan~Tidak sesuai.|降りて~turun~Intransitif.|下げて~menurunkan~Tidak untuk tarik uang.
+@|loket 🏧|jft-k17
+V|pakai|この カメラは 高いので、もう 少し（　）から 買います。|考えて~pikirkan~考えてから.|数えて~menghitung~Tidak sesuai.|伝えて~menyampaikan~Tidak sesuai.|覚えて~menghafal~Tidak sesuai.
+@|toko 📷 staf
+V|baca|「この 弁当は【半額】です。」【半額】の 読み方は どれですか。|はんがく~setengah harga~半 = はん, 額 = がく.|はんかく~setengah lebar~Itu 半角.|ぜんがく~jumlah penuh~Itu 全額.|はんぶん~setengah~Itu 半分.
+@|toko 🍱|jft-k35
+V|baca|「ご【予約】の お客様は こちらへ どうぞ。」【予約】の 読み方は どれですか。|よやく~reservasi~予 = よ, 約 = やく.|ようやく~akhirnya~Itu 漸く.|よてい~rencana~Itu 予定.|よやっく~bacaan keliru~Tidak ada っ.
+@|makan 📖|jft-c16
+V|baca|「【野菜】を たくさん 食べて ください。」【野菜】の 読み方は どれですか。|やさい~sayur~野 = や, 菜 = さい.|のさい~bacaan keliru~野 di sini や.|やざい~bacaan keliru~菜 tidak bersuara ざい.|やくさい~tanaman obat~Tidak lazim.
+@|makan 🥗
+V|tulis|「この ぎゅうにゅうは【ふるい】です。」【ふるい】を 漢字で 書くと どれですか。|古い~lama~古い.|苦い~pahit~Dibaca にがい.|吉い~tulisan keliru~吉 = untung.|舌い~tulisan keliru~舌 = lidah.
+V|tulis|「レジで もらった おつりが【すくなかった】です。」【すくなかった】を 漢字で 書くと どれですか。|少なかった~sedikit~少ない.|小なかった~tulisan keliru~小 = kecil.|省なかった~tulisan keliru~省 = menghemat.|歩なかった~tulisan keliru~歩 = jalan.
+@|toko 💴 staf|jft-c13
+V|tulis|「夕食の 材料を【かいに】行きます。」【かいに】を 漢字で 書くと どれですか。|買いに~untuk membeli~買う.|売いに~tulisan keliru~売る dibaca うる.|貝いに~tulisan keliru~貝 = kerang.|員いに~tulisan keliru~員 = anggota.
+@|toko 🛒|jft-c12
+L|電器の店で客が店の人に聞いています。|男：このすいはん器、保証はどのくらいですか。 / 女：一年間でございます。500円足していただくと、五年になります。 / 男：えっ、500円で五年？じゃあ、お願いします。 / 女：ありがとうございます。こちらにお名前をお願いします。|男の人は どう しますか。|500円 払って、保証を 五年に する~tambah 500 yen untuk garansi 5 tahun~Keputusannya.|一年の 保証だけに する~garansi 1 tahun~Ia memilih tambah.|何も 買わない~tidak beli~Ia beli.|五年後に 500円 払う~bayar nanti~Tidak.
+@|toko 🍚 staf
+L|ハンバーガーの店で話しています。|男：チキンバーガーのセットをください。 / 女：お飲み物は何になさいますか。 / 男：コーラで。 / 女：今、ポテトを大きいサイズに無料でできますが。 / 男：本当ですか。でも、ダイエット中なので、普通でいいです。代わりにサラダにできますか。 / 女：はい、50円足していただければ。 / 男：じゃあ、それで。|男の人の セットは どう なりましたか。|ポテトの 代わりに サラダに した~kentang diganti salad~Pilihan akhir.|大きい ポテトに した~kentang besar~Ditolak.|普通の ポテトに した~kentang biasa~Diganti salad.|飲み物を やめた~tanpa minum~Pesan cola.
+@|makan 🥗 staf
+L|スーパーの放送です。|女：お客様にお知らせします。ただいま、お米の特売を行っておりますが、数に限りがございます。ご希望の方は、入口で配っている整理券をお持ちのうえ、お米売り場にお並びください。券のない方はお買い求めいただけません。|お米を 買いたい 人は まず 何を しますか。|入口で 整理券を もらう~ambil nomor di pintu masuk~Syarat beli.|米の 売り場に 並ぶ~antre~Setelah dapat nomor.|レジで お金を 払う~bayar~Belakangan.|店員に 電話する~telepon~Tidak.
+@|toko 🌾|jft-c30
+L|会社で二人が差し入れの話をしています。|女：部長からお菓子代をもらったんだけど、何がいいと思う？ / 男：ケーキはどうですか。 / 女：外に出ている人もいるから、すぐ食べなくてもいい物がいいのよ。 / 男：じゃあ、一つずつ包んであるクッキーは？ / 女：いいわね。それにする。|二人は 何を 買う ことに しましたか。|一つずつ 包んだ クッキー~kue kering terbungkus satu-satu~Tahan lama.|ケーキ~kue basah~Harus segera dimakan.|アイスクリーム~es krim~Tidak disebut.|くだもの~buah~Tidak disebut.
+@|kantor 🍪|jft-c01
+L|服の店で女の人が店の人と話しています。|女：このコート、ほかの色はありますか。 / 男：黒と茶色がございます。茶色は今、このサイズだけなくて、取り寄せになります。 / 女：どのくらいかかりますか。 / 男：一週間ほどです。 / 女：土曜日の旅行で着たいんです。きょうは水曜日だから、間に合いませんね。黒をください。|女の人は どうして 黒を 買いますか。|茶色は 旅行までに 届かないから~cokelat tidak sempat~Alasannya.|黒の ほうが 好きだから~lebih suka hitam~Tidak disebut.|黒の ほうが 安いから~lebih murah~Tidak disebut.|茶色は もう 作って いないから~tidak diproduksi~Bisa dipesan.
+@|toko 🧥 staf
+L|喫茶店で友だちが話しています。|男：ここ、チーズケーキが有名なんだって。 / 女：食べたい！でも、さっきお昼をたくさん食べたばかりで。 / 男：じゃあ、一つ頼んで半分ずつにしない？ / 女：それならいいね。飲み物はそれぞれ頼もう。|二人は 何を 注文しますか。|ケーキ 1つと 飲み物 2つ~1 kue, 2 minuman~Sesuai.|ケーキ 2つと 飲み物 2つ~2 kue~Kue dibagi.|ケーキ 1つと 飲み物 1つ~1 minuman~Minum masing-masing.|飲み物だけ~minuman saja~Kue tetap dipesan.
+@|makan 🍰|jft-c17
+L|宅配の食事の会社に電話しています。|男：来週の夕食の注文を変えたいんですが。 / 女：はい。変更は二日前までにお願いしております。 / 男：水曜日の分を休みたいんです。きょうは日曜日ですが、大丈夫ですか。 / 女：はい、間に合います。木曜日はいつもどおりでよろしいですか。 / 男：はい。|注文は どう なりますか。|水曜日だけ 休みに する~hanya Rabu dibatalkan~Sesuai permintaan.|木曜日を 休みに する~Kamis~Tetap jalan.|来週 全部 休む~seminggu~Tidak.|何も 変えない~tidak berubah~Diubah.
+@|telepon 🍱|jft-c03
+L|家で夫婦が夕食の話をしています。|男：今晩は外で食べない？ / 女：いいけど、冷蔵庫の魚、きょうまでなのよ。 / 男：じゃあ、魚は焼いて、ほかの物は買って来ようか。 / 女：野菜もご飯もあるから、何も買わなくて大丈夫。 / 男：わかった。じゃあ、僕が魚を焼くよ。|今晩は どう しますか。|家で 食べて、男の人が 魚を 焼く~makan di rumah, suami panggang ikan~Keputusan.|外で 食べる~makan di luar~Batal.|おかずを 買って くる~beli lauk~Tidak perlu.|魚を 捨てる~buang ikan~Tidak.
+@|rumah 🐟|jft-c24
+L|パーティーの料理を注文しています。|女：20人分で、予算は4万円なんですが。 / 男：お一人2000円のコースがございます。飲み物は別で、お一人500円です。 / 女：飲み物は自分たちで持って行ってもいいですか。 / 男：はい、かまいません。 / 女：では、料理だけでお願いします。|全部で いくら 店に 払いますか。|4万円~40.000 yen~20 x 2000.|5万円~50.000 yen~Minuman dibawa sendiri.|1万円~10.000 yen~Hanya minuman.|2000円~2.000 yen~Satu orang.
+@|loket 🎉 staf
+L|パン屋で閉店前に話しています。|男：このパン、まだ値段のシールが貼ってないんですが。 / 女：あ、それはきょうの最後の分で、三つで300円にしているんです。 / 男：一つだけだといくらですか。 / 女：150円です。 / 男：じゃあ、三つのほうがお得ですね。あしたの朝にも食べるので、三つください。|男の人は いくら 払いますか。|300円~300 yen~Paket 3.|150円~150 yen~Satu saja.|450円~450 yen~Harga satuan x3.|100円~100 yen~Tidak dijual satuan 100.
+@|toko 🥖 staf
+L|通信販売の会社に電話しています。|女：先週注文した靴が届いたんですが、サイズが違っていました。 / 男：大変申し訳ございません。正しいサイズをすぐお送りします。 / 女：こちらの靴はどうすればいいですか。 / 男：新しい靴が届いたら、同じ箱に入れて、届けに来た人に渡してください。お金はかかりません。|女の人は 違う 靴を どう しますか。|新しい 靴が 届いた ときに、配達の 人に 渡す~serahkan ke kurir saat yang baru datang~Sesuai.|今 郵便局から 送る~kirim sekarang~Tidak perlu.|店へ 持って 行く~bawa ke toko~Tidak.|捨てる~buang~Tidak.
+@|telepon 👟|jft-c03
+L|レストランの会計で話しています。|男：お会計は3600円でございます。 / 女：この券は使えますか。 / 男：はい、500円引きになります。ただ、昼の時間は使えないんです。 / 女：今は夜の7時ですよね。 / 男：失礼いたしました。では、3100円です。|女の人は いくら 払いますか。|3100円~3.100 yen~Kupon berlaku malam.|3600円~3.600 yen~Belum dipotong.|3000円~3.000 yen~Salah hitung.|500円~500 yen~Itu potongan.
+@|makan 🧾 staf|jft-c16

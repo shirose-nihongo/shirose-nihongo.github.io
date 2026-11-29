@@ -1,0 +1,44 @@
+# FT30 Informasi umum & pengumuman
+V|arti|「詳しくは ホームページを ご覧ください」と 同じ 意味は どれですか。|くわしい ことは インターネットの ページで 見て ください。~Lihat detail di situs.~ご覧ください.|ホームページを 作って ください。~Buat situs.~Tidak sesuai.|くわしい ことは 電話で 聞いて ください。~Tanya telepon.~Tidak sesuai.|くわしい ことは ありません。~Tidak ada detail.~Tidak sesuai.
+V|arti|「雨天決行です」と 同じ 意味は どれですか。|雨でも やります。~Tetap jalan meski hujan.~決行.|雨なら やめます。~Batal kalau hujan.~Itu 雨天中止.|雨なら 別の 日に します。~Diundur.~Itu 延期.|雨が 降るまで 待ちます。~Menunggu hujan.~Tidak sesuai.
+@|taman ☂️
+V|arti|「お一人様 一点限りです」と 同じ 意味は どれですか。|一人 一つしか 買えません。~Satu per orang.~一点限り.|一人で 来なければ なりません。~Harus datang sendiri.~Tidak sesuai.|一つ 買うと 一つ もらえます。~Beli 1 dapat 1.~Tidak sesuai.|一人に 一つ あげます。~Gratis satu.~Tidak disebut gratis.
+@|toko 1️⃣ staf
+V|pakai|参加したい 人は、金曜日までに（　）ください。|申し込んで~mendaftar~申し込む.|申し上げて~mengatakan (merendah)~Tidak sesuai.|取り消して~batalkan~Berlawanan.|思い出して~mengingat~Tidak sesuai.
+@|loket ✍️|jft-k15
+V|pakai|電車の 中では、携帯電話を マナーモードに（　）ください。|して~jadikan~マナーモードにする.|なって~menjadi~Subjek berbeda.|おいて~letakkan~Perlu しておいて.|かけて~memasang~Tidak sesuai.
+@|stasiun 📵|jft-h28
+V|pakai|火事を 見つけたら、大きい 声で まわりに（　）ください。|知らせて~beri tahu~まわりに知らせる.|調べて~periksa~Tidak sesuai.|比べて~bandingkan~Tidak sesuai.|並べて~jajarkan~Tidak sesuai.
+V|baca|「次の【説明会】は 来月です。」【説明会】の 読み方は どれですか。|せつめいかい~sesi penjelasan~説明 = せつめい, 会 = かい.|せつみょうかい~bacaan keliru~明 = めい.|せっめいかい~bacaan keliru~Dibaca せつ.|はっぴょうかい~acara presentasi~Itu 発表会.
+@|kantor 🗣️|jft-k28
+V|baca|「このバスは【無料】で 乗れます。」【無料】の 読み方は どれですか。|むりょう~gratis~無 = む, 料 = りょう.|ぶりょう~bacaan keliru~無 di sini む.|むりょ~bacaan keliru~料 panjang.|ゆうりょう~berbayar~Itu 有料.
+@|bus 🆓
+V|baca|「【変更】が ある 場合は お知らせします。」【変更】の 読み方は どれですか。|へんこう~perubahan~変 = へん, 更 = こう.|へんごう~bacaan keliru~更 = こう.|へんか~perubahan (alami)~Itu 変化.|へんじ~jawaban~Itu 返事.
+V|tulis|「ここに 名前を【かいて】ください。」【かいて】を 漢字で 書くと どれですか。|書いて~menulis~書く.|画いて~melukis garis~Tidak lazim untuk nama.|昼いて~tulisan keliru~昼 = siang.|筆いて~tulisan keliru~筆 = kuas.
+@|loket ✏️
+V|tulis|「受付は 3時に【おわります】。」【おわります】を 漢字で 書くと どれですか。|終わります~selesai~終わる.|冬わります~tulisan keliru~冬 = musim dingin.|絡わります~tulisan keliru~絡 = terkait.|紙わります~tulisan keliru~紙 = kertas.
+V|tulis|「次の 説明会は【らいげつ】です。」【らいげつ】を 漢字で 書くと どれですか。|来月~bulan depan~来月.|来週~minggu depan~Dibaca らいしゅう.|米月~tulisan keliru~米 = beras.|未月~tulisan keliru~未 = belum.
+L|市の体育館の放送です。|女：ご利用の皆様にお知らせします。第二駐車場は、今日の夕方5時で閉まります。第二駐車場にお車を止めている方で、5時以降もご利用の方は、第一駐車場に移動をお願いいたします。|5時の 後も 体育館に いる 人で、第二に 車が ある 人は どう しますか。|第一駐車場に 車を 動かす~pindahkan mobil ke parkir 1~Sesuai.|そのまま にする~biarkan~Akan ditutup.|すぐ 帰る~pulang~Tidak wajib.|体育館の 前に 止める~parkir depan~Tidak.
+@|taman 🅿️|jft-c30
+L|区役所の人が説明しています。|男：この証明書は一枚300円です。二枚必要なら600円です。 / 女：会社に出すのと、学校に出すのが必要なんですが、学校はコピーでもいいと言われました。 / 男：では、一枚だけで大丈夫ですね。|女の人は いくら 払いますか。|300円~300 yen~Cukup 1.|600円~600 yen~Tidak perlu 2.|900円~900 yen~Salah.|0円~gratis~Salah.
+@|loket 📄 staf
+L|テレビのニュースです。|女：今日の午後、緑町の商店街で、新しい図書館が開きました。以前の図書館より広く、飲み物を飲みながら本が読める場所もあります。初日の今日は、多くの人が訪れました。|新しい 図書館で できる ことは 何ですか。|飲みながら 本を 読む~membaca sambil minum~Disebut berita.|料理を する~memasak~Tidak.|本を 買う~membeli buku~Tidak.|泊まる~menginap~Tidak.
+@|rumah 📺
+L|駅の窓口で話しています。|男：定期券を落としてしまったんです。 / 女：お名前の登録がある定期券なら、新しく作れます。本人とわかる物と、手数料が1000円必要です。お渡しは明日以降になります。 / 男：今日帰る分は？ / 女：申し訳ありませんが、切符をお買いください。|男の人は 今日 どうやって 帰りますか。|切符を 買って 帰る~beli tiket~Teiki baru besok.|新しい 定期券で 帰る~pakai teiki baru~Belum jadi.|無料で 帰る~gratis~Tidak.|歩いて 帰る~jalan~Tidak.
+@|stasiun 🎫 staf
+L|学校の放送です。|男：学生の皆さんにお知らせします。午後の授業は、先生方の会議のため、30分遅れて始まります。終わる時間も30分遅くなります。アルバイトがある人は、担任の先生に相談してください。|アルバイトが ある 学生は どう しますか。|担任の 先生に 相談する~konsultasi wali kelas~Sesuai.|授業を 休んで いい~boleh bolos~Tidak.|30分 早く 帰る~pulang cepat~Tidak.|会議に 出る~ikut rapat~Tidak.
+@|kelas 🔔|jft-c30
+L|旅行の説明会で話しています。|女：当日は朝7時に駅前に集合です。バスは時間どおりに出ますので、遅れた方を待つことはできません。雨でも行きますが、台風で中止の場合は、朝6時までにメールします。|中止の 場合は どう やって わかりますか。|朝6時までに 来る メール~email sebelum jam 6~Sesuai.|7時に 駅で 聞く~tanya di stasiun~Terlambat.|電話を かける~menelepon~Tidak.|テレビを 見る~TV~Tidak.
+@|loket 🧳 staf
+L|図書館の放送です。|女：まもなく閉館の時間です。本の貸し出しは、あと10分で終了いたします。借りる方はお早めに受付へお越しください。返却は、閉館の後も入口の横の箱で受け付けます。|閉まった 後でも できる ことは どれですか。|本を 返す こと~mengembalikan buku~Lewat kotak.|本を 借りる こと~meminjam~Hanya sebelum tutup.|本を 読む こと~membaca~Tutup.|カードを 作る こと~buat kartu~Tidak disebut.
+@|loket 📚|jft-c30
+L|イベントの係の人と話しています。|男：料理の体験に申し込みたいんですが。 / 女：午前の回はもういっぱいです。午後は2人空いています。 / 男：友だちと3人なんです。 / 女：でしたら、来週の午前はいかがでしょう。まだ誰も申し込んでいません。 / 男：じゃあ、それでお願いします。|三人は いつ 参加しますか。|来週の 午前~minggu depan pagi~Cukup untuk 3.|今日の 午前~pagi ini~Penuh.|今日の 午後~sore ini~Hanya 2 kursi.|参加しない~tidak~Salah.
+@|loket 🍳 staf
+L|町の放送です。|男：こちらは防災みどりまちです。迷い人のお知らせをいたします。80歳の女性が、昼ごろから家に戻っていません。白い帽子をかぶり、赤いかばんを持っています。見かけた方は、警察までご連絡ください。|見かけた 人は どこに 連絡しますか。|警察~polisi~Sesuai.|市役所~kantor kota~Tidak.|その 人の 家~rumahnya~Tidak.|病院~RS~Tidak.
+@|jalan 📢
+L|会社の健康保険の案内の電話です。|女：保険証が新しくなりました。会社の事務で受け取れます。古い保険証は、その時に返してください。受け取りは今月の末までです。|新しい 保険証を もらう とき、何を しますか。|古い 保険証を 返す~kembalikan kartu lama~Sesuai.|お金を 払う~bayar~Tidak.|病院へ 行く~ke RS~Tidak.|写真を 出す~serahkan foto~Tidak.
+@|telepon 🪪|jft-c03
+L|公園の管理の人と話しています。|女：ここでバーベキューをしてもいいですか。 / 男：火を使えるのは、川のそばの決められた場所だけです。使う前に、この紙に名前を書いてください。ごみは持ち帰りです。 / 女：予約は要りますか。 / 男：要りません。|バーベキューを する 前に 何を しますか。|紙に 名前を 書く~tulis nama di formulir~Syarat.|予約の 電話を する~reservasi~Tidak perlu.|ごみ箱を 買う~beli tong~Tidak.|お金を 払う~bayar~Tidak disebut.
+@|taman 🍖 staf
+L|駅前でアンケートを頼まれました。|男：すみません、町のバスについて、少し質問してもいいですか。3分ぐらいです。 / 女：ごめんなさい、電車の時間があるので。 / 男：では、この紙の番号を読み取ると、後で携帯から答えられます。 / 女：じゃあ、紙だけもらいます。|女の人は どう しますか。|紙を もらって、後で 答える かもしれない~ambil kertas, jawab nanti~Sesuai.|今 3分 質問に 答える~jawab sekarang~Buru-buru.|何も もらわない~tidak ambil~Ia ambil.|バスに 乗る~naik bus~Tidak.
+@|stasiun 📋|jft-c18
