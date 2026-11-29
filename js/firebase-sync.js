@@ -26,7 +26,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc as _setDoc0, updateDoc as _updateDoc0, deleteDoc as _deleteDoc0,
-  collection, collectionGroup, getDocs, onSnapshot, query, orderBy, limit, addDoc as _addDoc0, Timestamp,
+  collection, collectionGroup, getDocs, getDocFromServer, onSnapshot, query, orderBy, limit, addDoc as _addDoc0, Timestamp,
   where, writeBatch, serverTimestamp, FieldPath, deleteField, documentId, runTransaction, increment, arrayUnion
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -2022,9 +2022,9 @@ export async function hapusKode(kode) { if (!userIsGuru()) throw new Error("Hany
 async function _bacaKode(kodeRaw) {
   const kode = _normKode(kodeRaw);
   if (kode.length < 8) throw new Error("Kode tidak valid. Kode didapat dari admin saat membeli membership.");
-  let sn; try { sn = await getDoc(doc(db, "kode", kode)); } catch (e) { throw new Error("Kode tidak bisa dicek. Coba lagi."); }
+  let sn; try { sn = await getDocFromServer(doc(db, "kode", kode)); } catch (e) { try { sn = await getDoc(doc(db, "kode", kode)); } catch (e2) { throw new Error("Kode tidak bisa dicek. Coba lagi."); } }   // baca dari server: cache lokal tidak boleh menahan status lama
   if (!sn.exists()) throw new Error("Kode tidak ditemukan. Cek lagi penulisannya.");
-  const d = sn.data(); if (d.terpakai) throw new Error("Kode ini sudah dipakai.");
+  const d = sn.data(); if (d.terpakai) { const t = Number(d.terpakaiPada); throw new Error("Kode ini sudah dipakai" + (t ? " (" + new Date(t).toLocaleString("id-ID") + ")" : "") + (d.olehUid ? " oleh akun …" + String(d.olehUid).slice(-6) : "") + "."); }
   return { kode, d };
 }
 const _aksesDariKode = (d) => ({ aksesLevel: d.aksesLevel || {}, aksesJft: !!d.aksesJft, aksesSsw: !!d.aksesSsw, ...(d.aksesSswBidang ? { aksesSswBidang: d.aksesSswBidang } : {}) });
