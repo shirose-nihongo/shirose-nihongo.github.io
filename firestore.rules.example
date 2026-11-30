@@ -162,11 +162,12 @@ service cloud.firestore {
         && getAfter(lrPath(me())).data.get('pending', null) == null);
     }
     function invBaruOk(tInv, invB, gB) {
-      let toko = get(/databases/$(database)/documents/toko/harga).data;
+      // toko/harga belum ada (guru belum pernah membuka toko) → jangan error: hadiah peti (gacha) tetap boleh, pembelian toko belum.
+      let toko = exists(/databases/$(database)/documents/toko/harga) ? get(/databases/$(database)/documents/toko/harga).data : {};
       let sisa = tInv.difference(gB.toSet()).difference(toko.get('gratis', []).toSet());
       return sisa.size() == 0 || (sisa.size() == 1 && sisa.hasOnly([invB[invB.size() - 1]])
-        && toko.h.keys().hasAny([invB[invB.size() - 1]])
-        && get(dompetPath(me())).data.koin - getAfter(dompetPath(me())).data.koin == toko.h[invB[invB.size() - 1]]);
+        && toko.get('h', {}).keys().hasAny([invB[invB.size() - 1]])
+        && get(dompetPath(me())).data.koin - getAfter(dompetPath(me())).data.koin == toko.get('h', {})[invB[invB.size() - 1]]);
     }
     // Hadiah login: maju 1 hari, sekali per hari (WIB). Peti hanya di hari peti; pilihan peti tidak bisa diganti.
     function lrOk() {
