@@ -1,0 +1,371 @@
+; Paket 23 (istilah & alat) - dibuat oleh gen_istilah.py, jangan edit manual
+@PG bab3
+Q Alat mana yang sesuai dengan keterangan ini? “Penyedot yang dapat menyedot air dan kotoran basah.”
+QJ {次|つぎ}の{説明|せつめい}に{合|あ}う{道具|どうぐ}はどれですか。「Penyedot yang dapat menyedot air dan kotoran basah.」
++ ウェットバキューム ~ ウェットバキューム
+- ハンディバキューム ~ ハンディバキューム
+- 真空掃除機（アップライト型） ~ {真空掃除機|しんくうそうじき}（アップライト{型|がた}）
+- 真空掃除機（ポッド型） ~ {真空掃除機|しんくうそうじき}（ポッド{型|がた}）
+E ウェットバキューム = Penyedot Debu Tipe Wet. Penyedot yang dapat menyedot air dan kotoran basah.
+EJ ウェットバキュームです。
+@PG bab3
+Q Alat mana yang sesuai dengan keterangan ini? “Penyedot debu bentuk tabung untuk menyedot debu di lantai.”
+QJ {次|つぎ}の{説明|せつめい}に{合|あ}う{道具|どうぐ}はどれですか。「Penyedot debu bentuk tabung untuk menyedot debu di lantai.」
++ 真空掃除機（ポッド型） ~ {真空掃除機|しんくうそうじき}（ポッド{型|がた}）
+- 真空掃除機（アップライト型） ~ {真空掃除機|しんくうそうじき}（アップライト{型|がた}）
+- ウェットバキューム ~ ウェットバキューム
+- ハンディバキューム ~ ハンディバキューム
+E 真空掃除機（ポッド型） = Penyedot Debu (Tipe Pod). Penyedot debu bentuk tabung untuk menyedot debu di lantai.
+EJ {真空掃除機|しんくうそうじき}（ポッド{型|がた}）です。
+@PG bab3
+Q Alat mana yang sesuai dengan keterangan ini? “Wadah penampung untuk mengambil air kotor.”
+QJ {次|つぎ}の{説明|せつめい}に{合|あ}う{道具|どうぐ}はどれですか。「Wadah penampung untuk mengambil air kotor.」
++ 汚水取り ~ {汚水取り|おすいとり}
+- 文化ちり取り ~ {文化ちり取り|ぶんかちりとり}
+- 静電気ほこり取り ~ {静電気ほこり取り|せいでんきほこりとり}
+- モップ絞り器 ~ {モップ絞り器|モップしぼりき}
+E 汚水取り = Pengki untuk Air. Wadah penampung untuk mengambil air kotor.
+EJ {汚水取り|おすいとり}です。
+@PG bab3
+Q Alat mana yang sesuai dengan keterangan ini? “Sapu bergagang panjang untuk menyapu lantai dalam ruangan.”
+QJ {次|つぎ}の{説明|せつめい}に{合|あ}う{道具|どうぐ}はどれですか。「Sapu bergagang panjang untuk menyapu lantai dalam ruangan.」
++ 自在ぼうき ~ {自在ぼうき|じざいぼうき}
+- シダぼうき ~ シダぼうき
+- 毛かき ~ {毛かき|けかき}
+- 自動床洗浄機 ~ {自動床洗浄機|じどうゆかせんじょうき}
+E 自在ぼうき = Sapu Ruangan. Sapu bergagang panjang untuk menyapu lantai dalam ruangan.
+EJ {自在ぼうき|じざいぼうき}です。
+@PG bab1
+Q Istilah Jepang mana yang artinya “persiapan”?
+QJ 「persiapan」という{意味|いみ}の{言葉|ことば}はどれですか。
++ 準備 ~ {準備|じゅんび}
+- 出勤 ~ {出勤|しゅっきん}
+- 点検 ~ {点検|てんけん}
+- 紛失 ~ {紛失|ふんしつ}
+E 準備 (じゅんび) = persiapan.
+EJ {準備|じゅんび}です。
+@PG bab3
+Q Istilah Jepang mana yang artinya “window washer (alat oles sabun kaca)”?
+QJ 「window washer (alat oles sabun kaca)」という{意味|いみ}の{言葉|ことば}はどれですか。
++ シャンパー ~ シャンパー
+- ポリッシャー ~ ポリッシャー
+- ハンドル ~ ハンドル
+- スタンド ~ スタンド
+E シャンパー = window washer (alat oles sabun kaca).
+EJ シャンパーです。
+@PG bab3
+Q Istilah Jepang mana yang artinya “gugus hidrofilik”?
+QJ 「gugus hidrofilik」という{意味|いみ}の{言葉|ことば}はどれですか。
++ 親水基 ~ {親水基|しんすいき}
+- 水性 ~ {水性|すいせい}
+- 水平 ~ {水平|すいへい}
+- 基本 ~ {基本|きほん}
+E 親水基 (しんすいき) = gugus hidrofilik.
+EJ {親水基|しんすいき}です。
+@PG bab3
+Q Istilah Jepang mana yang artinya “penyedot basah (wet vacuum)”?
+QJ 「penyedot basah (wet vacuum)」という{意味|いみ}の{言葉|ことば}はどれですか。
++ ウエットバキューム ~ ウエットバキューム
+- エクストラクター ~ エクストラクター
+- マイナスドライバー ~ マイナスドライバー
+- トイレクリーナー ~ トイレクリーナー
+E ウエットバキューム = penyedot basah (wet vacuum).
+EJ ウエットバキュームです。
+@PG bab2
+Q Istilah Jepang mana yang artinya “kerja sama”?
+QJ 「kerja sama」という{意味|いみ}の{言葉|ことば}はどれですか。
++ 共同作業 ~ {共同作業|きょうどうさぎょう}
+- 作業開始 ~ {作業開始|さぎょうかいし}
+- 公共施設 ~ {公共施設|こうきょうしせつ}
+- 動作確認 ~ {動作確認|どうさかくにん}
+E 共同作業 (きょうどうさぎょう) = kerja sama.
+EJ {共同作業|きょうどうさぎょう}です。
+@PG bab2
+Q Istilah Jepang mana yang artinya “kebocoran listrik”?
+QJ 「kebocoran listrik」という{意味|いみ}の{言葉|ことば}はどれですか。
++ 漏電 ~ {漏電|ろうでん}
+- 電話 ~ {電話|でんわ}
+- 過電流防止装置 ~ {過電流防止装置|かでんりゅうぼうしそうち}
+- 断線 ~ {断線|だんせん}
+E 漏電 (ろうでん) = kebocoran listrik.
+EJ {漏電|ろうでん}です。
+@PG bab1
+Q Istilah Jepang mana yang artinya “mempertahankan”?
+QJ 「mempertahankan」という{意味|いみ}の{言葉|ことば}はどれですか。
++ 維持 ~ {維持|いじ}
+- 気持 ~ {気持|きも}
+- 長持ち ~ {長持|ながも}ち
+- 超極細繊維 ~ {超極細繊維|ちょうごくさいせんい}
+E 維持 (いじ) = mempertahankan.
+EJ {維持|いじ}です。
+@PG bab2
+Q Istilah Jepang mana yang artinya “ember”?
+QJ 「ember」という{意味|いみ}の{言葉|ことば}はどれですか。
++ バケツ ~ バケツ
+- モップ ~ モップ
+- タオル ~ タオル
+- ブラシ ~ ブラシ
+E バケツ = ember.
+EJ バケツです。
+@PG bab1
+Q Istilah Jepang mana yang artinya “lancar (smooth)”?
+QJ 「lancar (smooth)」という{意味|いみ}の{言葉|ことば}はどれですか。
++ スムーズ ~ スムーズ
+- テキスト ~ テキスト
+- ルール ~ ルール
+- マナー ~ マナー
+E スムーズ = lancar (smooth).
+EJ スムーズです。
+@PG bab1
+Q Apa arti istilah 「承知」?
+QJ 「{承知|しょうち}」の{意味|いみ}はどれですか。
++ mengerti (sopan) ~ mengerti (sopan)
+- pengetahuan ~ pengetahuan
+- pendaftaran gubernur ~ pendaftaran gubernur
+- pelatihan prediksi bahaya ~ pelatihan prediksi bahaya
+E 承知 (しょうち) = mengerti (sopan).
+EJ {承知|しょうち}の{意味|いみ}です。
+@PG bab3
+Q Apa arti istilah 「ハンドル」?
+QJ 「ハンドル」の{意味|いみ}はどれですか。
++ pegangan (handle) ~ pegangan (handle)
+- penyangga (stand) ~ penyangga (stand)
+- pad ~ pad
+- window washer (alat oles sabun kaca) ~ window washer (alat oles sabun kaca)
+E ハンドル = pegangan (handle).
+EJ ハンドルの{意味|いみ}です。
+@PG bab1
+Q Apa arti istilah 「アクセサリー」?
+QJ 「アクセサリー」の{意味|いみ}はどれですか。
++ aksesoris ~ aksesoris
+- pembersihan gedung (Building Cleaning) ~ pembersihan gedung (Building Cleaning)
+- urusan pribadi (private) ~ urusan pribadi (private)
+- jadwal ~ jadwal
+E アクセサリー = aksesoris.
+EJ アクセサリーの{意味|いみ}です。
+@PG bab2
+Q Apa arti istilah 「吸引」?
+QJ 「{吸引|きゅういん}」の{意味|いみ}はどれですか。
++ menyedot ~ menyedot
+- tarikan menyamping ~ tarikan menyamping
+- titik berat ~ titik berat
+- air mengalir ~ air mengalir
+E 吸引 (きゅういん) = menyedot.
+EJ {吸引|きゅういん}の{意味|いみ}です。
+@PG bab1
+Q Apa arti istilah 「公共施設」?
+QJ 「{公共施設|こうきょうしせつ}」の{意味|いみ}はどれですか。
++ fasilitas umum ~ fasilitas umum
+- dipakai bersama ~ dipakai bersama
+- organisasi penyelenggara ~ organisasi penyelenggara
+- pendirian ~ pendirian
+E 公共施設 (こうきょうしせつ) = fasilitas umum.
+EJ {公共施設|こうきょうしせつ}の{意味|いみ}です。
+@PG bab2
+Q Apa arti istilah 「過電流防止装置」?
+QJ 「{過電流防止装置|かでんりゅうぼうしそうち}」の{意味|いみ}はどれですか。
++ alat pemutus arus berlebih ~ alat pemutus arus berlebih
+- pencegahan kecelakaan ~ pencegahan kecelakaan
+- dilarang dicampur ~ dilarang dicampur
+- air mengalir ~ air mengalir
+E 過電流防止装置 (かでんりゅうぼうしそうち) = alat pemutus arus berlebih.
+EJ {過電流防止装置|かでんりゅうぼうしそうち}の{意味|いみ}です。
+@PG bab3
+Q Apa arti istilah 「床面清掃」?
+QJ 「{床面清掃|ゆかめんせいそう}」の{意味|いみ}はどれですか。
++ pembersihan permukaan lantai ~ pembersihan permukaan lantai
+- penyedot debu vakum ~ penyedot debu vakum
+- surfaktan ~ surfaktan
+- seluruh wastafel ~ seluruh wastafel
+E 床面清掃 (ゆかめんせいそう) = pembersihan permukaan lantai.
+EJ {床面清掃|ゆかめんせいそう}の{意味|いみ}です。
+@PG bab1
+Q Apa arti istilah 「クレーム」?
+QJ 「クレーム」の{意味|いみ}はどれですか。
++ komplain; teguran dari tamu ~ komplain; teguran dari tamu
+- rapat ~ rapat
+- HOUkoku・RENraku・SOUdan (lapor, komunikasi, konsultasi) ~ HOUkoku・RENraku・SOUdan (lapor, komunikasi, konsultasi)
+- bingkai (frame) ~ bingkai (frame)
+E クレーム = komplain; teguran dari tamu.
+EJ クレームの{意味|いみ}です。
+@PG bab2
+Q Bagaimana cara membaca 「両端」 (kedua ujung)?
+QJ 「両端」の{読|よ}み{方|かた}はどれですか。
++ りょうはし ~ りょうはし
+- ひょうはく ~ ひょうはく
+- ひょうし ~ ひょうし
+- かんりょう ~ かんりょう
+E 両端 (りょうはし) = kedua ujung.
+EJ {両端|りょうはし}です。
+@PG bab2
+Q Bagaimana cara membaca 「最後」 (terakhir)?
+QJ 「最後」の{読|よ}み{方|かた}はどれですか。
++ さいご ~ さいご
+- さぎょうご ~ さぎょうご
+- さいしょ ~ さいしょ
+- ぜんご ~ ぜんご
+E 最後 (さいご) = terakhir.
+EJ {最後|さいご}です。
+@PG bab2
+Q Bagaimana cara membaca 「幅木」 (plint dinding)?
+QJ 「幅木」の{読|よ}み{方|かた}はどれですか。
++ はばき ~ はばき
+- かたはば ~ かたはば
+- もくしつ ~ もくしつ
+- はいきぶつ ~ はいきぶつ
+E 幅木 (はばき) = plint dinding.
+EJ {幅木|はばき}です。
+@PG bab1
+Q Bagaimana cara membaca 「連絡」 (komunikasi; menghubungi)?
+QJ 「連絡」の{読|よ}み{方|かた}はどれですか。
++ れんらく ~ れんらく
+- てんらく ~ てんらく
+- げんそく ~ げんそく
+- せんぱい ~ せんぱい
+E 連絡 (れんらく) = komunikasi; menghubungi.
+EJ {連絡|れんらく}です。
+@PG bab3
+Q Bagaimana cara membaca 「日焼け」 (terbakar matahari)?
+QJ 「日焼け」の{読|よ}み{方|かた}はどれですか。
++ ひやけ ~ ひやけ
+- ひび ~ ひび
+- にほん ~ にほん
+- ひっす ~ ひっす
+E 日焼け (ひやけ) = terbakar matahari.
+EJ {日焼|ひや}けです。
+@PG bab1
+Q Bagaimana cara membaca 「状態」 (keadaan)?
+QJ 「状態」の{読|よ}み{方|かた}はどれですか。
++ じょうたい ~ じょうたい
+- たいど ~ たいど
+- じょうきょう ~ じょうきょう
+- きょうかい ~ きょうかい
+E 状態 (じょうたい) = keadaan.
+EJ {状態|じょうたい}です。
+@PG bab2
+Q Bagaimana cara membaca 「外周」 (sekeliling luar)?
+QJ 「外周」の{読|よ}み{方|かた}はどれですか。
++ がいしゅう ~ がいしゅう
+- びょういんいがい ~ びょういんいがい
+- がいこくじんざい ~ がいこくじんざい
+- かいしゅう ~ かいしゅう
+E 外周 (がいしゅう) = sekeliling luar.
+EJ {外周|がいしゅう}です。
+@PG bab1
+Q Bagaimana cara membaca 「効率」 (efisiensi)?
+QJ 「効率」の{読|よ}み{方|かた}はどれですか。
++ こうりつ ~ こうりつ
+- こうか ~ こうか
+- こうつう ~ こうつう
+- せつりつ ~ せつりつ
+E 効率 (こうりつ) = efisiensi.
+EJ {効率|こうりつ}です。
+@PG bab1
+Q Bagaimana cara membaca 「私用」 (urusan pribadi)?
+QJ 「私用」の{読|よ}み{方|かた}はどれですか。
++ しよう ~ しよう
+- ようご ~ ようご
+- しようず ~ しようず
+- さいよう ~ さいよう
+E 私用 (しよう) = urusan pribadi.
+EJ {私用|しよう}です。
+@MB bab1 B
+Q Istilah 「責任者」 artinya “penanggung jawab (PIC); atasan”.
+QJ 「{責任者|せきにんしゃ}」は「penanggung jawab (PIC); atasan」という{意味|いみ}である。
+E Benar. 責任者 (せきにんしゃ) = penanggung jawab (PIC); atasan.
+EJ ○。{責任者|せきにんしゃ}の{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab2 B
+Q Istilah 「フロアサイン」 artinya “floor sign (papan tanda lantai)”.
+QJ 「フロアサイン」は「floor sign (papan tanda lantai)」という{意味|いみ}である。
+E Benar. フロアサイン = floor sign (papan tanda lantai).
+EJ ○。フロアサインの{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab3 S
+Q Istilah 「ウレタン」 artinya “ban; roda”.
+QJ 「ウレタン」は「ban; roda」という{意味|いみ}である。
+E Salah. ウレタン = urethane (pelapis). Arti “ban; roda” milik タイヤ.
+EJ ×。ウレタンの{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab1 S
+Q Istilah 「ページ」 artinya “aturan (rule)”.
+QJ 「ページ」は「aturan (rule)」という{意味|いみ}である。
+E Salah. ページ = halaman. Arti “aturan (rule)” milik ルール.
+EJ ×。ページの{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab2 S
+Q Istilah 「回転」 artinya “jatuh tergelincir”.
+QJ 「{回転|かいてん}」は「jatuh tergelincir」という{意味|いみ}である。
+E Salah. 回転 (かいてん) = putaran. Arti “jatuh tergelincir” milik 転落.
+EJ ×。{回転|かいてん}の{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab2 B
+Q Istilah 「エントランス」 artinya “pintu masuk (entrance)”.
+QJ 「エントランス」は「pintu masuk (entrance)」という{意味|いみ}である。
+E Benar. エントランス = pintu masuk (entrance).
+EJ ○。エントランスの{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab1 S
+Q Istilah 「毎日」 artinya “Jepang”.
+QJ 「{毎日|まいにち}」は「Jepang」という{意味|いみ}である。
+E Salah. 毎日 (まいにち) = tiap hari. Arti “Jepang” milik 日本.
+EJ ×。{毎日|まいにち}の{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab2 B
+Q Istilah 「中指」 artinya “jari tengah”.
+QJ 「{中指|なかゆび}」は「jari tengah」という{意味|いみ}である。
+E Benar. 中指 (なかゆび) = jari tengah.
+EJ ○。{中指|なかゆび}の{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab3 S
+Q Istilah 「アルカリ」 artinya “akrilik”.
+QJ 「アルカリ」は「akrilik」という{意味|いみ}である。
+E Salah. アルカリ = alkali. Arti “akrilik” milik アクリル.
+EJ ×。アルカリの{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab2 S
+Q Istilah 「漂白」 artinya “disinfeksi”.
+QJ 「{漂白|ひょうはく}」は「disinfeksi」という{意味|いみ}である。
+E Salah. 漂白 (ひょうはく) = pemutih. Arti “disinfeksi” milik 消毒.
+EJ ×。{漂白|ひょうはく}の{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab1 B
+Q Istilah 「出社時間」 artinya “jam masuk kerja”.
+QJ 「{出社時間|しゅっしゃじかん}」は「jam masuk kerja」という{意味|いみ}である。
+E Benar. 出社時間 (しゅっしゃじかん) = jam masuk kerja.
+EJ ○。{出社時間|しゅっしゃじかん}の{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab2 S
+Q Istilah 「秒以上」 artinya “selain rumah sakit”.
+QJ 「{秒以上|びょういじょう}」は「selain rumah sakit」という{意味|いみ}である。
+E Salah. 秒以上 (びょういじょう) = lebih dari ... detik. Arti “selain rumah sakit” milik 病院以外.
+EJ ×。{秒以上|びょういじょう}の{意味|いみ}を{確認|かくにん}しましょう。
+@MB bab1 B
+Q 「確認」 (pengecekan) dibaca “かくにん”.
+QJ 「確認」の{読|よ}み{方|かた}は「かくにん」である。
+E Benar. 確認 (かくにん) = pengecekan.
+EJ ○。{確認|かくにん}と{読|よ}みます。
+@MB bab2 S
+Q 「文化」 (kebudayaan) dibaca “にゅうかせい”.
+QJ 「文化」の{読|よ}み{方|かた}は「にゅうかせい」である。
+E Salah. 文化 (ぶんか) = kebudayaan.
+EJ ×。{文化|ぶんか}と{読|よ}みます。
+@MB bab1 B
+Q 「完了」 (selesai) dibaca “かんりょう”.
+QJ 「完了」の{読|よ}み{方|かた}は「かんりょう」である。
+E Benar. 完了 (かんりょう) = selesai.
+EJ ○。{完了|かんりょう}と{読|よ}みます。
+@MB bab3 B
+Q 「浴室用洗剤」 (deterjen kamar mandi) dibaca “よくしつようせんざい”.
+QJ 「浴室用洗剤」の{読|よ}み{方|かた}は「よくしつようせんざい」である。
+E Benar. 浴室用洗剤 (よくしつようせんざい) = deterjen kamar mandi.
+EJ ○。{浴室用洗剤|よくしつようせんざい}と{読|よ}みます。
+@MB bab2 S
+Q 「内部」 (bagian dalam) dibaca “いちぶ”.
+QJ 「内部」の{読|よ}み{方|かた}は「いちぶ」である。
+E Salah. 内部 (ないぶ) = bagian dalam.
+EJ ×。{内部|ないぶ}と{読|よ}みます。
+@MB bab1 B
+Q 「最初」 (pertama; awal) dibaca “さいしょ”.
+QJ 「最初」の{読|よ}み{方|かた}は「さいしょ」である。
+E Benar. 最初 (さいしょ) = pertama; awal.
+EJ ○。{最初|さいしょ}と{読|よ}みます。
+@MB bab3 S
+Q 「床材」 (material lantai) dibaca “きざい”.
+QJ 「床材」の{読|よ}み{方|かた}は「きざい」である。
+E Salah. 床材 (ゆかざい) = material lantai.
+EJ ×。{床材|ゆかざい}と{読|よ}みます。
+@MB bab2 S
+Q 「小便器清掃」 (pembersihan urinoir) dibaca “べんきようてぶくろ”.
+QJ 「小便器清掃」の{読|よ}み{方|かた}は「べんきようてぶくろ」である。
+E Salah. 小便器清掃 (しょうべんきせいそう) = pembersihan urinoir.
+EJ ×。{小便器清掃|しょうべんきせいそう}と{読|よ}みます。

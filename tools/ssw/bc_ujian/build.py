@@ -28,6 +28,6 @@ for f in sorted(glob.glob(os.path.join(H, "p*.txt"))):
     mb = [i for i in items if i.get("mb")]
     assert len(items) == 50 and len(mb) == 20, (no, len(items), len(mb))
     print(no, "bab", dict(collections.Counter(i["bab"] for i in items)), "kunci ○×", collections.Counter(i["a"] for i in mb), "PG", sorted(collections.Counter(i["a"] for i in items if not i.get("mb")).items()))
-    out.append({"id": f"full-q{no}", "title": {"id": f"Ujian Penuh {no} (Sulit)", "jp": f"総合テスト {no}（むずかしい）"}, "items": items})
+    out.append({"id": f"full-q{no}", "title": {"id": f"Ujian Penuh {no} (Sulit)" if no < 21 else f"Ujian Penuh {no} (Istilah & Alat)", "jp": f"総合テスト {no}（むずかしい）" if no < 21 else f"総合テスト {no}（{{用語|ようご}}と{{道具|どうぐ}}）"}, "items": items})
 quiz["ujian"] = out
 json.dump(quiz, open(Q, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
