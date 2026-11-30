@@ -845,8 +845,12 @@ export async function setRewardFlag(id) {
 export async function getLoginReward() {
   if (!currentUser) return null; const k = "shirose-loginrw:" + currentUser.uid; let loc = null;
   try { loc = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {}
-  if (loc && Date.now() - (Number(loc.t) || 0) < 6 * 3600e3) return loc;   // baru disimpan di perangkat ini → tanpa baca
-  let srv = null; try { const sn = await getDoc(doc(db, "siswa", currentUser.uid, "login_reward", "main")); srv = sn.exists() ? sn.data() : null; } catch (e) {}
+  const ref = doc(db, "siswa", currentUser.uid, "login_reward", "main");
+  let srv = null, ok = false;
+  try { const sn = await getDocFromServer(ref); srv = sn.exists() ? sn.data() : null; ok = true; } catch (e) {
+    try { const sn = await getDoc(ref); srv = sn.exists() ? sn.data() : null; } catch (e2) {}
+  }
+  if (ok) { try { if (srv) localStorage.setItem(k, JSON.stringify(srv)); else localStorage.removeItem(k); } catch (e) {} return srv || { hari: 0, last: "", siklus: 0, pending: null }; }   // server = sumber kebenaran (cache lokal basi bikin klaim ditolak Rules)
   const pilih = [srv, loc].filter(Boolean).sort((a, b) => (Number(b.t) || 0) - (Number(a.t) || 0))[0];
   return pilih || { hari: 0, last: "", siklus: 0, pending: null };
 }

@@ -95,7 +95,7 @@ const LR = window.LR = {
     const baru = { hari: h, last: ymd(), hk: FB.hariKunci ? FB.hariKunci() : "", pending: null };
     if (d.peti) baru.pending = { hari: h, peti: d.peti, opsi: pilihAcak(PETI[d.peti].bobot, await punya()) };
     const ok = await FB.saveLoginReward(baru);   // simpan DULU (anti klaim ganda / anti reroll)
-    if (ok === false) { try { window.toast && window.toast("⚠️ Klaim ditolak server. Cek jam HP lalu coba lagi nanti."); } catch (e) {} return; }
+    if (ok === false) { try { window.toast && window.toast("⚠️ Klaim ditolak server. Cek jam HP lalu coba lagi nanti. [server hari " + (rw.hari || 0) + " · hk " + (rw.hk || "-") + " · kirim hari " + h + " · hk " + baru.hk + "]"); } catch (e) {} return; }
     try { window.awardXP && window.awardXP(d.xp, 0); } catch (e) {}
     try { window.awardKoin && await window.awardKoin(d.koin, "Reward login hari " + h); } catch (e) {}
     try { window.toast && window.toast(`🎁 Hari ${h}: +${d.koin} 🪙 +${d.xp} XP`); } catch (e) {}
