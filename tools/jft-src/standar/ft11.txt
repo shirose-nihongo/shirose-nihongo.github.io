@@ -1,48 +1,48 @@
 # FT11 Rumah & lingkungan
-V|arti|「この 部屋は 空いて います」と 同じ 意味は どれですか。|今は だれも 住んで いません。~Kamar sedang kosong.~空く = kosong.|今は 窓が 開いて います。~Jendela terbuka.~Itu 開いて (ひらいて/あいて) untuk jendela.|おなかが すいて います。~Lapar.~Tidak sesuai.|今は 人が たくさん います。~Banyak orang.~Kebalikannya.
+V|arti|「この へやには だれも 住んで いません」と 同じ 意味は どれですか。|この へやは あいて います。~Kamar ini kosong.~だれも 住んで いない = kosong.|この へやに 人が 住んで います。~Ada penghuni.~Artinya kebalikan.|この へやは 広いです。~Kamarnya luas.~Bukan soal luas.|この へやは 古いです。~Kamarnya tua.~Bukan soal umur.
 @|rumah 🚪
-V|arti|「家に いるか どうか わかりません」と 同じ 意味は どれですか。|家に いるかも しれないし、いないかも しれません。~Entah ada di rumah atau tidak.~かどうか = apakah atau tidak.|きっと 家に います。~Pasti di rumah.~Tidak pasti.|家に いない はずです。~Seharusnya tidak di rumah.~Tidak pasti.|家に いては いけません。~Tidak boleh di rumah.~Tidak sesuai.
-V|arti|「ここは 静かに して ほしいそうです」と 同じ 意味は どれですか。|音を 立てないように たのまれて います。~Diminta tidak berisik.~てほしいそうです = katanya diharapkan.|ここは いつも とても 静かです。~Di sini selalu tenang.~Ini permintaan.|音楽を 聞いて ほしいそうです。~Diminta mendengarkan musik.~Tidak sesuai.|もっと 大きい 声で 話して ください。~Bicara lebih keras.~Kebalikannya.
+V|arti|「田中さんは 家に いるかもしれません」と 同じ 意味は どれですか。|田中さんは 家に いるか、いないか わかりません。~Belum tahu ada atau tidak.~かもしれません = mungkin.|田中さんは 家に います。~Pasti ada.~Belum pasti.|田中さんは 家に いません。~Pasti tidak ada.~Belum pasti.|田中さんは 家に 帰りません。~Tidak pulang.~Tidak sesuai.
+V|arti|「ここでは しずかに して ください」と 同じ 意味は どれですか。|大きい 音を 出さないで ください。~Jangan bersuara keras.~しずか = tenang.|大きい 声で 話して ください。~Bicaralah keras.~Artinya kebalikan.|ここに 立たないで ください。~Jangan berdiri.~Bukan soal berdiri.|早く 帰って ください。~Cepat pulang.~Tidak sesuai.
 @|rumah 🤫|jft-h33
-V|pakai|寝る 前に、玄関の かぎを（　）のを 忘れないで ください。|かける~mengunci~かぎをかける.|しめる~menutup pintu~Pakai ドアをしめる, bukan かぎ.|つける~menyalakan~Untuk lampu.|おろす~menurunkan~Tidak sesuai.
+V|pakai|出かける 前に、まどを（　）ください。|しめて~tutup~まどを しめる = menutup jendela.|けして~matikan~けす untuk lampu atau listrik.|おりて~turun~Tidak cocok.|あびて~mandi~Untuk シャワー.
 @|rumah 🔑
-V|pakai|部屋の 電気が（　）いますよ。だれか いるんですか。|ついて~menyala~電気がつく.|つけて~menyalakan~Transitif.|あいて~terbuka~Untuk pintu.|出して~mengeluarkan~Tidak sesuai.
+V|pakai|へやの 電気が（　）いますよ。だれか いるんですか。|ついて~menyala~電気が つく = lampu menyala.|きえて~mati~Kalau mati, tidak ada tanda orang.|あいて~terbuka~Untuk pintu atau jendela.|しまって~tertutup~Untuk pintu atau toko.
 @|rumah 💡
-V|pakai|ふろの お湯を（　）ままに して、出かけて しまいました。|出した~mengalirkan~出したまま = dibiarkan mengalir.|出て~keluar~Bentuk てまま salah.|出る~keluar~Perlu bentuk た.|出し~akar kata~Perlu bentuk た.
+V|pakai|水を（　）まま、出かけて しまいました。|出した~mengalir~V-た まま = dibiarkan begitu.|とめた~dimatikan~Kalau dimatikan tidak jadi masalah.|のんだ~diminum~Tidak cocok.|かった~dibeli~Tidak cocok.
 @|rumah 🚿
-V|baca|「毎週 火曜日に【台所】を きれいに します。」【台所】の 読み方は どれですか。|だいどころ~dapur~台所 = だいどころ.|たいしょ~bacaan keliru~Dibaca だいどころ.|だいしょ~bacaan keliru~Tidak lazim.|げんかん~pintu masuk~Itu 玄関.
+V|baca|「朝、【台所】で 料理します。」【台所】の 読み方は どれですか。|だいどころ~dapur~台所 = だいどころ.|だいところ~bacaan keliru~Bunyinya ど.|たいしょ~bacaan keliru~Bukan bacaan kata ini.|ばしょ~tempat~Itu 場所.
 @|rumah 🍳
-V|baca|「この アパートは【家具】が 付いて います。」【家具】の 読み方は どれですか。|かぐ~perabot~家 = か, 具 = ぐ.|いえぐ~bacaan keliru~家 di sini か.|かく~bacaan keliru~具 bersuara ぐ.|どうぐ~peralatan~Itu 道具.
+V|baca|「あの【家】は 新しいです。」【家】の 読み方は どれですか。|いえ~rumah~家 = いえ.|いけ~kolam~Itu 池.|うえ~atas~Itu 上.|まえ~depan~Itu 前.
 @|rumah 🛋️
-V|baca|「【近所】の 人に あいさつを しました。」【近所】の 読み方は どれですか。|きんじょ~tetangga/sekitar~近 = きん, 所 = じょ.|きんしょ~bacaan keliru~所 menjadi じょ.|ちかしょ~bacaan keliru~近 di sini きん.|じゅうしょ~alamat~Itu 住所.
+V|baca|「【近所】の 人に あいさつを しました。」【近所】の 読み方は どれですか。|きんじょ~tetangga/sekitar~近所 = きんじょ.|ちかしょ~bacaan keliru~近 di sini dibaca きん.|きんしょ~bacaan keliru~Bunyinya じょ.|じゅうしょ~alamat~Itu 住所.
 @|rumah 🙇|jft-c23
-V|tulis|「毎朝、ごみを【だして】から 会社へ 行きます。」【だして】を 漢字で 書くと どれですか。|出して~mengeluarkan~出す.|山して~tulisan keliru~山 = gunung.|入して~tulisan keliru~入 = masuk.|田して~tulisan keliru~田 = sawah.
+V|tulis|「毎朝、ごみを【だして】から 会社へ 行きます。」【だして】を 漢字で 書くと どれですか。|出して~membuang/mengeluarkan~出す = mengeluarkan.|入して~tulisan keliru~入 artinya masuk.|山して~tulisan keliru~山 artinya gunung.|売して~tulisan keliru~売 artinya menjual.
 @|rumah 🗑️|jft-k13
-V|tulis|「へやが【せまい】ので、ベッドを 置けません。」【せまい】を 漢字で 書くと どれですか。|狭い~sempit~狭い = せまい.|広い~luas~Dibaca ひろい.|挟い~tulisan keliru~挟 = menjepit.|独い~tulisan keliru~独 = sendiri.
+V|tulis|「この へやは【ひろい】です。」【ひろい】を 漢字で 書くと どれですか。|広い~luas~広い = luas.|店い~tulisan keliru~店 artinya toko.|古い~tua~Itu dibaca ふるい.|白い~putih~Itu dibaca しろい.
 @|rumah 🛏️
-V|tulis|「でんしレンジの 使い方を【しらべます】。」【しらべます】を 漢字で 書くと どれですか。|調べます~memeriksa/mencari tahu~調べる.|周べます~tulisan keliru~周 = keliling.|訓べます~tulisan keliru~訓 = latihan.|詞べます~tulisan keliru~詞 = kata.
+V|tulis|「となりの 人に 会って【はなします】。」【はなします】を 漢字で 書くと どれですか。|話します~berbicara~話す = bicara.|読します~tulisan keliru~読 artinya membaca.|語します~tulisan keliru~語 artinya bahasa.|言します~tulisan keliru~言 dibaca いう.
 @|rumah 🔍
-L|アパートで大家さんが男の人に話しています。|女：あしたの午前中、火災報知機の点検があるんだけど、部屋にいる？ / 男：午前は学校なんです。 / 女：じゃあ、私がかぎを開けて立ち会ってもいい？ / 男：いいですけど、自分もいたほうが安心なので、午後に変えてもらうことはできますか。 / 女：午後は業者さんが来られないの。土曜の午前ならできるそうよ。 / 男：じゃあ、土曜でお願いします。|点検は いつに なりましたか。|土曜日の 午前~Sabtu pagi~Ia bisa hadir.|あしたの 午前~besok pagi~Ia sekolah.|あしたの 午後~besok sore~Teknisi tidak bisa.|土曜日の 午後~Sabtu sore~Tidak ditawarkan.
+L|アパートで大家さんが男の人に話しています。|女：あしたの 午前中、へやの けんさが あります。へやに いますか。 / 男：学校が あります。午後は どうですか。 / 女：午後は だめです。土曜日の 午前なら いいですよ。 / 男：じゃあ、土曜日に おねがいします。|てんけんは いつに なりましたか。|土曜日の 午前~Sabtu pagi~Sore tidak bisa, jadi disepakati Sabtu pagi.|あしたの 午前~besok pagi~Ia sekolah.|あしたの 午後~besok sore~Petugas tidak bisa sore.|土曜日の 午後~Sabtu sore~Yang ditawarkan Sabtu pagi.
 @|rumah 🧯|jft-c23
-L|家で妻と夫が話しています。|女：洗濯機から変な音がするの。 / 男：中に何か入ってるんじゃない？ / 女：見たけど何もなかった。 / 男：じゃあ、下が傾いていないか確かめてみるよ。 / 女：それもさっき直した。説明書には、それでもだめなら電話してって書いてある。 / 男：じゃあ、修理を頼もう。番号を調べて。|このあと 何を しますか。|修理の 電話番号を 調べる~mencari nomor servis~Cara lain sudah dicoba.|洗濯機の 中を 見る~memeriksa isi~Sudah.|洗濯機の 傾きを 直す~meluruskan mesin~Sudah.|新しい 洗濯機を 買う~beli baru~Tidak disebut.
+L|家でつまとおっとが話しています。|女：せんたくきから へんな 音が します。中には 何も ありません。 / 男：せつめいの 本には 何と 書いて ありますか。 / 女：電話して くださいと 書いて あります。 / 男：じゃあ、電話ばんごうを しらべて ください。|このあと 何を しますか。|電話ばんごうを しらべる~mencari nomor telepon~Itu yang diminta untuk perbaikan.|せんたくきの 中を 見る~melihat bagian dalam~Sudah dilihat.|せつめいの 本を すてる~membuang buku petunjuk~Tidak disebut.|新しい せんたくきを 買う~beli mesin baru~Tidak dibicarakan.
 @|rumah 🧺|jft-c24
-L|町の掃除の日に二人が話しています。|男：私は何をすればいいですか。 / 女：男の人たちには川のそばの草を取ってもらっていますが、足は大丈夫ですか。 / 男：実は、ひざを少し痛めていて。 / 女：じゃあ、無理しないで。集めたごみを分ける仕事をお願いできますか。座ってできますから。 / 男：はい、やります。|男の人は 何を しますか。|ごみを 分ける~memilah sampah~Bisa sambil duduk.|川の そばの 草を 取る~mencabut rumput~Lututnya sakit.|道を はく~menyapu jalan~Tidak disebut.|家に 帰って 休む~pulang istirahat~Tidak disuruh.
+L|町のそうじの日に二人が話しています。|男：私は 何を しますか。 / 女：川の 近くの くさを とって くれませんか。 / 男：すみません、足が 少し いたいです。 / 女：じゃあ、すわって ごみを 分けて ください。|男の人は 何を しますか。|ごみを 分ける~memilah sampah~Bisa dikerjakan sambil duduk.|川の 近くの くさを とる~mencabut rumput dekat sungai~Kakinya sakit.|道を そうじする~menyapu jalan~Tidak dibicarakan.|家に 帰って 休む~pulang istirahat~Ia tetap ikut.
 @|taman 🧤|jft-c22
-L|不動産屋に電話をしています。|男：来月、部屋を出るんですが、いつまでに連絡すればいいですか。 / 女：契約では、出る日の1か月前までとなっております。 / 男：来月の末に出るなら、今月の末までですね。 / 女：はい、さようでございます。お電話だけではなく、書類も必要ですので、郵便でお送りいたします。 / 男：わかりました。|男の人は このあと どう しますか。|送られて くる 書類を 待って 出す~menunggu dan mengirim dokumen~Telepon saja tidak cukup.|電話だけで 手続きを 終える~cukup lewat telepon~Perlu dokumen.|来月の 末に 連絡する~hubungi akhir bulan depan~Terlambat.|不動産屋へ 今 行く~datang sekarang~Dokumen dikirim pos.
+L|不動産屋に電話をしています。|男：来月の おわりに ひっこします。電話だけで いいですか。 / 女：いいえ。紙も 書いて ください。紙は こちらから 送ります。 / 男：わかりました。|男の人は このあと どう しますか。|送られた 紙を 書いて 出す~mengisi kertas yang dikirim~Telepon saja tidak cukup.|電話だけで おわる~cukup telepon~Kertas juga perlu.|来月の おわりに もう一度 電話する~telepon lagi akhir bulan depan~Tidak diminta.|今、店へ 行く~pergi sekarang~Kertasnya akan dikirim.
 @|telepon 📄|jft-c03
-L|アパートの階段で二人が話しています。|女：あの、203号室の方ですか。これ、うちの郵便受けに入っていたんですが。 / 男：あ、私あての手紙です。ありがとうございます。 / 女：番号が似ていると、ときどき間違うんですよね。 / 男：本当ですね。私も気をつけて見るようにします。|女の人は 何を して くれましたか。|間違って 届いた 手紙を 持って 来た~mengantarkan surat salah alamat~Sesuai percakapan.|手紙を 郵便局へ 返した~mengembalikan ke kantor pos~Diberikan langsung.|郵便受けの 番号を 直した~memperbaiki nomor~Tidak disebut.|手紙の 内容を 説明した~menjelaskan isi~Tidak.
+L|アパートのかいだんで二人が話しています。|女：203の 方ですか。この 手紙が 私の ところに ありました。 / 男：あ、私の 手紙です。ありがとうございます。 / 女：ばんごうが にて いますからね。|女の人は 何を して くれましたか。|まちがって 来た 手紙を 持って 来た~mengantarkan surat salah alamat~Surat laki-laki masuk ke kotaknya.|手紙を ゆうびんきょくへ かえした~mengembalikan ke kantor pos~Ia mengantar langsung.|ばんごうを なおした~memperbaiki nomor~Tidak dibicarakan.|手紙を 読んで 説明した~membaca dan menjelaskan~Tidak dibicarakan.
 @|rumah ✉️
-L|家具の店で男の人が店の人に相談しています。|男：机を探しているんですが、部屋が狭くて。 / 女：こちらは小さいですが、引き出しがありません。こちらは引き出し付きで、少し大きくなります。 / 男：置ける場所は幅80センチなんです。 / 女：引き出し付きは90センチですね。小さいほうは75センチです。 / 男：引き出しは欲しいけど、入らないと困るから、小さいほうにします。|男の人は どうして 小さい 机を 選びましたか。|大きい 方は 部屋の 場所に 入らないから~yang besar tidak muat~Alasan utama.|引き出しが 要らないから~tidak perlu laci~Sebenarnya ingin.|小さい 方が 安いから~lebih murah~Tidak disebut.|大きい 方は 売り切れだから~habis~Tidak disebut.
+L|かぐの店で男の人が店の人にそうだんしています。|女：大きい つくえは はこが ついて いて、90センチです。小さいのは 75センチです。 / 男：へやの 場所は 80センチです。 / 男：はこは ほしいですが、小さいのに します。|男の人は どうして 小さい つくえを えらびましたか。|大きいのは へやの 場所に 入らないから~yang besar tidak muat~90 cm lebih lebar daripada tempat 80 cm.|はこが いらないから~tidak butuh laci~Ia bilang sebenarnya ingin.|小さいのが 安いから~lebih murah~Harga tidak dibicarakan.|大きいのが ないから~yang besar habis~Masih ada.
 @|toko 🪑 staf
-L|管理人が住人に話しています。|男：今週から、自転車置き場を使う人はシールを貼ることになりました。 / 女：シールはどこでもらえるんですか。 / 男：管理人室です。部屋の番号と自転車の色を書いてもらいます。お金はかかりません。 / 女：今、自転車を持っていない人も要りますか。 / 男：いいえ、使う人だけです。|シールは どんな 人が もらいますか。|自転車置き場を 使う 人~pemakai parkiran sepeda~Sesuai penjelasan.|アパートに 住む 全員~semua penghuni~Hanya pemakai.|お金を 払った 人~yang membayar~Gratis.|自転車の 色が 赤い 人~sepeda merah~Tidak sesuai.
+L|管理人が住人に話しています。|男：自転車を おく 人は、シールを はって ください。お金は いりません。 / 女：自転車が ない 人も いりますか。 / 男：いいえ。使う 人だけです。|シールは どんな 人が もらいますか。|自転車を おく 人~yang memakai parkir sepeda~Hanya pemakai yang perlu.|アパートの みんな~semua penghuni~Yang tidak punya sepeda tidak perlu.|お金を はらった 人~yang membayar~Gratis.|赤い 自転車の 人~pemilik sepeda merah~Warna tidak menentukan.
 @|rumah 🚲
-L|マンションの放送です。|女：住人の皆様にお知らせします。来週の水曜日、午前10時から正午まで、屋上の水のタンクを掃除します。この間は水が使えますが、水の勢いが弱くなることがあります。洗濯はできれば時間をずらしてください。|水曜日の 午前中は どうなりますか。|水は 出るが、弱く なるかも しれない~air tetap keluar tapi mungkin lemah~Sesuai pengumuman.|水が 全く 出ない~air mati~Masih bisa dipakai.|お湯だけ 出ない~air panas mati~Tidak disebut.|屋上に 洗濯物を 干せる~menjemur di atap~Tidak disebut.
+L|マンションのほうそうです。|女：お知らせします。水曜日の 午前10時から 12時まで、水の そうじを します。水は 出ますが、少ないかもしれません。|水曜日の 午前中は どうなりますか。|水は 出るが、少ないかもしれない~air keluar tetapi mungkin sedikit~Sesuai pengumuman.|水が ぜんぜん 出ない~air mati total~Air tetap keluar.|おゆだけ 出ない~air panas saja mati~Tidak disebut.|水が 多く 出る~air lebih deras~Kebalikannya.
 @|rumah 📢|jft-c30
-L|友だちと引っ越しの話をしています。|女：引っ越し、手伝いに行こうか。何時から？ / 男：ありがとう。荷物を運ぶのは業者に頼んだんだ。 / 女：じゃあ、手伝うことはないの？ / 男：運んだ後の片付けが大変だと思うから、午後に来てくれると助かる。 / 女：いいよ。お昼を食べてから行くね。|女の人は いつ 何を しに 行きますか。|午後、片付けを 手伝いに 行く~sore membantu beres-beres~Sesuai permintaan.|朝、荷物を 運びに 行く~pagi angkut barang~Sudah ada jasa.|午後、業者を 呼びに 行く~memanggil jasa~Tidak.|お昼を いっしょに 作りに 行く~memasak~Ia makan dulu.
+L|友だちとひっこしの話をしています。|女：ひっこし、てつだいましょうか。 / 男：にもつは 会社の 人が はこびます。午後、へやを かたづけて ください。 / 女：いいですよ。昼ご飯の あとで 行きます。|女の人は いつ 何を しに 行きますか。|午後、かたづけを てつだいに 行く~sore membantu beres-beres~Itu yang diminta dan disanggupi.|朝、にもつを はこびに 行く~pagi mengangkut barang~Sudah ada perusahaan.|午後、会社の 人を よびに 行く~memanggil petugas~Tidak diminta.|昼ご飯を 作りに 行く~memasak makan siang~Tidak diminta.
 @|taman 📦|jft-c17
-L|大家さんと電話で話しています。|男：すみません、部屋のかぎをなくしてしまったんです。 / 女：まあ。今、部屋の外？ / 男：はい。仕事から帰ってきたところです。 / 女：私は今出かけていて、1時間後に戻るの。合いかぎを持って行くから、待っていてくれる？ / 男：わかりました。近くのコンビニで待っています。|男の人は このあと どう しますか。|近くの コンビニで 大家さんを 待つ~menunggu di konbini~Sesuai kesepakatan.|かぎの 店を 呼ぶ~memanggil tukang kunci~Tidak perlu.|大家さんの 所へ かぎを 取りに 行く~menjemput kunci~Pemilik yang datang.|部屋の 前で 窓を 開ける~membuka jendela~Tidak disebut.
+L|大家さんと電話で話しています。|男：へやの かぎを なくしました。 / 女：私は 1時間後に 帰ります。かぎを 持って 行きますから、待って いて ください。 / 男：じゃあ、近くの コンビニに います。|男の人は このあと どう しますか。|近くの コンビニで 待つ~menunggu di minimarket dekat~Ia bilang akan menunggu di sana.|かぎの 店を よぶ~memanggil tukang kunci~Pemilik membawa kunci cadangan.|大家さんの ところへ 行く~mendatangi pemilik~Pemilik yang datang.|まどから 入る~masuk lewat jendela~Tidak dibicarakan.
 @|telepon 🔑
-L|市役所の窓口で話しています。|男：引っ越して来たので、手続きをしたいんですが。 / 女：在留カードはお持ちですか。 / 男：はい。 / 女：では、こちらの用紙に新しい住所を書いて、3番の窓口に出してください。ごみの出し方の本は、手続きの後でここでお渡しします。|男の人は まず 何を しますか。|用紙に 新しい 住所を 書く~menulis alamat baru~Langkah pertama.|ごみの 本を もらう~mengambil buku sampah~Setelah proses.|3番の 窓口で カードを 作る~membuat kartu~Menyerahkan formulir setelah diisi.|在留カードを 取りに 帰る~pulang ambil kartu~Sudah dibawa.
+L|しやくしょのまどぐちで話しています。|男：ひっこして 来ました。 / 女：まず、この 紙に 新しい 住所を 書いて ください。それから、3ばんに 出して ください。 / 男：わかりました。|男の人は まず 何を しますか。|紙に 新しい 住所を 書く~menulis alamat baru~Ada kata まず, jadi ini dulu.|ごみの 本を もらう~menerima buku sampah~Setelah urusan selesai.|3ばんに 紙を 出す~menyerahkan di loket 3~Setelah ditulis.|家に カードを とりに 帰る~pulang mengambil kartu~Tidak diminta.
 @|loket 🏢 staf|jft-c25
-L|家で子どものいる夫婦が話しています。|女：今夜は私が料理するから、あなたは何してくれる？ / 男：皿洗いをするよ。 / 女：皿はきのうもやってもらったから、きょうはお風呂の掃除をお願い。 / 男：わかった。ご飯の前に？ / 女：うん、今のうちに。|男の人は このあと 何を しますか。|お風呂を 掃除する~membersihkan kamar mandi~Sebelum makan.|皿を 洗う~cuci piring~Diganti.|料理を する~memasak~Tugas istri.|ご飯を 食べる~makan~Setelah bersih-bersih.
+L|家で子どものいるふうふが話しています。|女：今夜は 私が 料理します。 / 男：じゃあ、私は おさらを あらいます。 / 女：おさらは いいです。ご飯の 前に、おふろを そうじして ください。 / 男：わかりました。|男の人は このあと 何を しますか。|おふろを そうじする~membersihkan kamar mandi~Itu permintaan istri.|おさらを あらう~mencuci piring~Ditolak.|料理を する~memasak~Istri yang memasak.|ご飯を 食べる~makan~Bersih-bersih dulu.
 @|rumah 🛁|jft-c24

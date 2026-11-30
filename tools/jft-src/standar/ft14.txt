@@ -1,49 +1,49 @@
 # FT14 Kota & transportasi
-V|arti|「この 電車は 各駅停車です」と 同じ 意味は どれですか。|全部の 駅に 止まります。~Berhenti di semua stasiun.~各駅停車.|大きい 駅にしか 止まりません。~Hanya stasiun besar.~Itu 急行・特急.|どの 駅にも 止まりません。~Tidak berhenti.~Itu 回送/通過.|この 駅で 終わりです。~Berakhir di sini.~Itu 当駅止まり.
+V|arti|「この 電車は ぜんぶの 駅に 止まります」と 同じ 意味は どれですか。|どの 駅でも おりられます。~Bisa turun di stasiun mana pun.~ぜんぶの 駅 = semua stasiun.|大きい 駅だけに 止まります。~Hanya stasiun besar.~Artinya kebalikan.|どの 駅にも 止まりません。~Tidak berhenti.~Artinya kebalikan.|この 駅が さいごです。~Stasiun terakhir.~Tidak sesuai.
 @|stasiun 🚃|jft-c18
-V|arti|「道に 迷いました」と 同じ 意味は どれですか。|行き方が わからなく なりました。~Tersesat.~道に迷う.|道で 何かを なくしました。~Kehilangan barang di jalan.~Itu 落とし物.|どの 道を 行くか もう 決めました。~Sudah memutuskan jalan.~Kebalikannya.|道が とても 込んで います。~Jalan macet.~Tidak sesuai.
+V|arti|「道が わからなく なりました」と 同じ 意味は どれですか。|どう 行けば いいか わかりません。~Tidak tahu jalan.~わからなく なる = jadi tidak tahu.|道が よく わかります。~Tahu jalan.~Artinya kebalikan.|道が こんで います。~Jalan macet.~Bukan soal macet.|道を そうじします。~Menyapu jalan.~Tidak sesuai.
 @|jalan 😵|jft-c21
-V|arti|「バスは 15分おきに 来ます」と 同じ 意味は どれですか。|15分に 1本 バスが 来ます。~Datang tiap 15 menit.~おきに = tiap selang.|バスは あと 15分で 来ます。~Datang 15 menit lagi.~Itu 15分後.|バスは 15分 遅れて います。~Terlambat 15 menit.~Tidak sesuai.|バスで 15分 かかります。~Perjalanan 15 menit.~Tidak sesuai.
+V|arti|「バスは 15分に 一回 来ます」と 同じ 意味は どれですか。|15分 待てば、つぎの バスが 来ます。~Bus datang tiap 15 menit.~15分に 一回 = tiap 15 menit.|バスは 一日に 15回 来ます。~15 kali sehari.~Bukan jumlah per hari.|バスは 15分 おくれます。~Terlambat 15 menit.~Bukan soal terlambat.|バスで 15分 かかります。~Perjalanan 15 menit.~Itu lama perjalanan.
 @|bus ⏱️|jft-c20
-V|pakai|次の 駅で 地下鉄に（　）ください。|乗り換えて~ganti naik~乗り換える.|着替えて~ganti baju~Untuk pakaian.|取り替えて~menukar barang~Untuk benda.|書き換えて~menulis ulang~Tidak sesuai.
+V|pakai|この 道を まっすぐ 行くと、右に こうえんが（　）。|あります~ada~Benda/tempat memakai あります.|います~ada (makhluk hidup)~こうえん bukan makhluk hidup.|します~melakukan~Tidak cocok.|行きます~pergi~Taman tidak pergi.
 @|stasiun 🚇
-V|pakai|この 道を まっすぐ 行くと、右に 公園が（　）。|見えます~terlihat~見える.|見ます~melihat~Subjeknya orang.|見せます~memperlihatkan~Tidak sesuai.|見られました~dilihat~Tidak sesuai.
+V|pakai|駅の 前で 友だちと（　）ことに しました。|会う~bertemu~友だちと 会う = bertemu teman.|おりる~turun~Tidak cocok dengan 友だちと.|かかる~memakan waktu~Tidak cocok.|しまる~tertutup~Tidak cocok.
 @|jalan 🌳|jft-c21
-V|pakai|友だちと 駅の 改札の 前で（　）ことに しました。|待ち合わせる~janji bertemu~待ち合わせる = janjian di suatu tempat.|打ち合わせる~rapat koordinasi~Untuk urusan kerja.|問い合わせる~bertanya (informasi)~Untuk mencari informasi.|組み合わせる~mengombinasikan~Untuk benda.
+V|pakai|駅まで 歩いて 10分（　）。|かかります~memakan waktu~時間が かかる.|かります~meminjam~Itu 借ります.|かえります~pulang~Tidak cocok dengan lama waktu.|あります~ada~Untuk lama perjalanan memakai かかります.
 @|stasiun 🤝|jft-c18
-V|baca|「【信号】の 手前で 止まって ください。」【信号】の 読み方は どれですか。|しんごう~lampu lalu lintas~信 = しん, 号 = ごう.|しんこう~bacaan keliru~号 = ごう.|ばんごう~nomor~Itu 番号.|あんごう~sandi~Itu 暗号.
+V|baca|「この【地図】を 見て ください。」【地図】の 読み方は どれですか。|ちず~peta~地図 = ちず.|じず~bacaan keliru~地 di sini dibaca ち.|ちと~bacaan keliru~図 di sini dibaca ず.|ちかてつ~subway~Itu 地下鉄.
 @|jalan 🚥|jft-c21
-V|baca|「次の 電車は 3番線から【発車】します。」【発車】の 読み方は どれですか。|はっしゃ~berangkat~発 = はっ, 車 = しゃ.|はつくるま~bacaan keliru~Dibaca はっしゃ.|はつしゃ~bacaan keliru~Menjadi っ.|ていしゃ~berhenti~Itu 停車.
+V|baca|「【銀行】は 駅の となりです。」【銀行】の 読み方は どれですか。|ぎんこう~bank~銀行 = ぎんこう.|きんこう~bacaan keliru~銀 dibaca ぎん.|ぎんぎょう~bacaan keliru~行 di sini dibaca こう.|りょこう~perjalanan~Itu 旅行.
 @|stasiun 🔔|jft-c18
-V|baca|「ここは【駐車場】では ありません。」【駐車場】の 読み方は どれですか。|ちゅうしゃじょう~tempat parkir~駐 = ちゅう, 車 = しゃ, 場 = じょう.|ちゅうしゃば~bacaan keliru~場 di sini じょう.|じゅうしゃじょう~bacaan keliru~駐 = ちゅう.|ていしゃじょう~bacaan keliru~Itu 停車.
+V|baca|「車は【右】に まがります。」【右】の 読み方は どれですか。|みぎ~kanan~右 = みぎ.|ひだり~kiri~Itu 左.|きた~utara~Itu 北.|にし~barat~Itu 西.
 @|jalan 🅿️
-V|tulis|「車に【ちゅうい】して ください。」【ちゅうい】を 漢字で 書くと どれですか。|注意~hati-hati~注意.|住意~tulisan keliru~住 = tinggal.|注音~tulisan keliru~Pakai 意.|柱意~tulisan keliru~柱 = tiang.
+V|tulis|「車に【ちゅうい】して ください。」【ちゅうい】を 漢字で 書くと どれですか。|注意~hati-hati~注意 = waspada.|住意~tulisan keliru~住 artinya tinggal.|主意~tulisan keliru~主 artinya utama.|注音~tulisan keliru~音 artinya suara.
 @|jalan ⚠️
-V|tulis|「銀行は 駅の【ちかく】に あります。」【ちかく】を 漢字で 書くと どれですか。|近く~dekat~近い.|遠く~jauh~Dibaca とおく.|返く~tulisan keliru~返 = kembali.|辺く~tulisan keliru~辺 = sekitar.
+V|tulis|「銀行は 駅の【ちかく】に あります。」【ちかく】を 漢字で 書くと どれですか。|近く~dekat~近い = dekat.|遠く~jauh~Itu dibaca とおく.|送く~tulisan keliru~送 artinya mengirim.|週く~tulisan keliru~週 artinya minggu.
 @|jalan 🏦|jft-c21
-V|tulis|「バスを 30分【まちました】。」【まちました】を 漢字で 書くと どれですか。|待ちました~menunggu~待つ.|持ちました~membawa~Dibaca もちました.|特ちました~tulisan keliru~特 = khusus.|時ちました~tulisan keliru~時 = waktu.
+V|tulis|「バスを 30分【まちました】。」【まちました】を 漢字で 書くと どれですか。|待ちました~menunggu~待つ = menunggu.|持ちました~membawa~Itu dibaca もちました.|特ちました~tulisan keliru~特 artinya khusus.|時ちました~tulisan keliru~時 artinya waktu.
 @|bus 🕒|jft-c20
-L|駅で女の人と駅員が話しています。|女：すみません、電車の中に傘を忘れたんです。 / 男：何時ごろの、どちら行きの電車ですか。 / 女：9時15分に着いた、青山行きです。前から2両目に乗っていました。 / 男：その電車は今、終点に向かっています。終点の駅で確認しますので、30分ほどしてから、もう一度こちらに来てください。お急ぎなら電話でもかまいません。 / 女：近くで用事があるので、後で来ます。|女の人は このあと どう しますか。|用事を して、30分ぐらい 後で また 来る~urusan dulu lalu kembali~Pilihannya.|終点の 駅へ 取りに 行く~ke stasiun akhir~Tidak diminta.|ここで 30分 待つ~menunggu di sini~Ada urusan.|家に 帰って 電話する~pulang lalu telepon~Ia akan datang.
+L|駅で女の人と駅員が話しています。|女：すみません、電車の 中に かさを わすれました。 / 男：今から しらべます。30分ぐらい あとで、また ここに 来て ください。 / 女：近くに 用事が あるので、そのあとで 来ます。|女の人は このあと どう しますか。|用事を して、30分ぐらい あとで また 来る~mengurus keperluan lalu datang lagi~Ia punya urusan di dekat situ lalu kembali.|電車の さいごの 駅へ とりに 行く~ke stasiun terakhir~Petugas yang akan mengecek.|ここで 30分 待つ~menunggu di sini~Ia pergi mengurus keperluan dulu.|家に 帰って 電話する~pulang lalu menelepon~Tidak dibicarakan.
 @|stasiun ☂️ staf
-L|道で警察の人が自転車の男の人に話しています。|女：ちょっとすみません。この道は、自転車は降りて歩いてください。 / 男：あ、そうなんですか。看板に気がつきませんでした。 / 女：朝と夕方は人が多いので、7時から9時と、5時から7時は乗れないんです。 / 男：今8時ですね。どこまで歩けばいいですか。 / 女：あの郵便局の角までです。|男の人は どう しますか。|郵便局の 角まで 自転車を 押して 歩く~menuntun sepeda sampai kantor pos~Sesuai aturan.|9時まで ここで 待つ~menunggu jam 9~Boleh berjalan.|そのまま 自転車に 乗って 行く~terus naik~Dilarang.|郵便局に 自転車を 置く~parkir di kantor pos~Tidak disebut.
+L|道でけいさつの人が自転車の男の人に話しています。|女：朝は 人が 多いので、9時まで 自転車に 乗らないで ください。 / 男：今 8時ですね。どこまで 歩きますか。 / 女：あの ゆうびんきょくの かどまで、おねがいします。|男の人は どう しますか。|ゆうびんきょくの かどまで 歩く~menuntun sepeda sampai sudut kantor pos~Itu petunjuk polisi.|9時まで ここで 待つ~menunggu sampai jam 9~Cukup berjalan.|自転車に 乗って 行く~tetap mengendarai~Tidak boleh.|ゆうびんきょくに 自転車を おく~menaruh sepeda di kantor pos~Tidak diminta.
 @|jalan 🚲 staf
-L|バスの中の放送です。|男：次は、市役所前、市役所前です。お降りの方はボタンを押してお知らせください。なお、市役所へおいでの方は、この先の工事のため、停留所がいつもより50メートルほど手前になっております。|市役所前の バス停は どう なって いますか。|いつもより 少し 手前に ある~sedikit sebelum posisi biasa~Sesuai pengumuman.|いつもより 先に ある~lebih jauh~Justru sebelumnya.|きょうは 止まらない~tidak berhenti~Tetap berhenti.|市役所の 中に ある~di dalam gedung~Tidak.
+L|バスの中のほうそうです。|男：つぎは 市やくしょ前です。今、この 先で 工事を して います。バス停は、いつもより 少し 前に あります。おりる 人は ボタンを おして ください。|しやくしょ前の バス停は どう なって いますか。|いつもより 少し 前に ある~sedikit sebelum tempat biasa~Karena ada pekerjaan jalan.|いつもより ずっと 先に ある~jauh melewati~Justru sebelum tempat biasa.|今日は 止まらない~tidak berhenti~Tetap berhenti.|市やくしょの 中に ある~di dalam balai kota~Tidak disebut.
 @|bus 📢
-L|会社で二人が出かける相談をしています。|女：お客さんの所へ、タクシーで行く？ / 男：この時間は道が混んでいるから、地下鉄のほうが確実だと思います。 / 女：でも、見本の箱が三つあるのよ。 / 男：あ、そうでした。じゃあ、少し早く出て、タクシーにしましょう。|二人は どうして タクシーに しますか。|荷物が 多いから~barang banyak~Tiga kotak sampel.|道が すいて いるから~jalan lancar~Justru macet.|地下鉄が 止まって いるから~subway berhenti~Tidak disebut.|タクシーの 方が 安いから~lebih murah~Tidak disebut.
+L|会社で二人が出かけるそうだんをしています。|女：タクシーで 行きますか。 / 男：道が こむから、地下鉄の ほうが いいですよ。 / 女：でも、大きい はこが 三つ ありますよ。 / 男：じゃあ、早く 出て、タクシーに しましょう。|二人は どうして タクシーに しますか。|にもつが 多いから~barangnya banyak~Ada tiga kotak besar.|道が すいて いるから~jalan lengang~Justru jalan padat.|地下鉄が 止まって いるから~subway berhenti~Tidak disebut.|タクシーの ほうが 安いから~taksi lebih murah~Harga tidak dibicarakan.
 @|kantor 🚕|jft-c01
-L|駅の放送です。|男：お客様にご案内いたします。信号の故障のため、東西線は上り下りとも運転を見合わせております。再開は1時間後の見込みです。お急ぎの方は、地下鉄をご利用ください。地下鉄の改札で、お持ちの切符をお見せいただければ、そのままご乗車になれます。|急ぐ 人は どう しますか。|地下鉄の 改札で 切符を 見せて 乗る~tunjukkan tiket di gerbang subway~Tanpa bayar lagi.|新しい 切符を 買って 地下鉄に 乗る~beli tiket baru~Tidak perlu.|1時間 待って 東西線に 乗る~menunggu~Untuk yang tidak buru-buru.|駅で お金を 返して もらう~minta refund~Tidak disebut.
+L|駅のほうそうです。|男：東西線は 今、止まって います。1時間ぐらい かかります。急いで いる 人は、地下鉄に 乗って ください。今の きっぷを 見せれば、乗れます。|急ぐ 人は どう しますか。|地下鉄で、今の きっぷを 見せて 乗る~naik subway dengan menunjukkan tiket sekarang~Sesuai pengumuman.|新しい きっぷを 買って 地下鉄に 乗る~beli tiket baru~Tidak perlu beli.|1時間 待って 東西線に 乗る~menunggu 1 jam~Itu bukan untuk yang buru-buru.|駅で お金を かえして もらう~minta uang kembali~Tidak disebut.
 @|stasiun ⚠️|jft-c30
-L|観光案内所で男の人が聞いています。|男：お城まで歩いて行けますか。 / 女：歩くと40分ぐらいです。バスなら15分ですが、次は30分後です。 / 男：自転車は借りられますか。 / 女：はい、ここで一日500円で借りられます。お城まで20分ですよ。 / 男：天気もいいし、それにします。|男の人は どうやって お城へ 行きますか。|自転車を 借りて 行く~menyewa sepeda~Pilihannya.|歩いて 行く~jalan kaki~Terlalu lama.|バスで 行く~naik bus~Harus menunggu.|タクシーで 行く~taksi~Tidak disebut.
+L|かんこうあんない所で男の人が聞いています。|女：おしろまで 歩くと 40分です。バスは 30分 あとに 来ます。自転車は 20分で、ここで 借りられます。 / 男：天気が いいから、自転車に します。|男の人は どうやって お城へ 行きますか。|自転車を 借りて 行く~pinjam sepeda~Ia memilih sepeda.|歩いて 行く~jalan kaki~40 menit, tidak dipilih.|バスで 行く~naik bus~Harus menunggu.|タクシーで 行く~naik taksi~Tidak dibicarakan.
 @|loket 🏯 staf
-L|車の中で夫と妻が話しています。|女：この先、渋滞で1時間かかるって出てるわ。 / 男：高速を降りて、下の道を行こうか。 / 女：下の道も同じぐらい混んでるみたい。次の休憩所で昼ご飯を食べて、時間をずらさない？ / 男：そうだね。おなかもすいたし。|二人は このあと どう しますか。|休憩所で 昼ご飯を 食べる~makan di rest area~Menunggu macet reda.|高速を 降りる~keluar tol~Sama macetnya.|このまま 1時間 走る~tetap jalan~Tidak dipilih.|家に 帰る~pulang~Tidak.
+L|車の中でおっとと つまが話しています。|女：この 先は 車が 多くて、1時間 かかるそうです。 / 男：べつの 道に しましょうか。 / 女：べつの 道も 同じです。つぎの 休む ところで、昼ご飯を 食べませんか。 / 男：そうしましょう。|二人は このあと どう しますか。|休む ところで 昼ご飯を 食べる~makan siang di tempat istirahat~Mereka sepakat.|べつの 道を 行く~lewat jalan lain~Sama padatnya.|このまま 1時間 走る~terus jalan~Mereka berhenti dulu.|家に 帰る~pulang~Tidak dibicarakan.
 @|jalan 🚗
-L|駅で友だちと待ち合わせの電話をしています。|男：今、駅に着いたよ。大きい時計の下にいる。 / 女：時計？ こっちには花屋があるけど。 / 男：それは西口だと思う。ぼくは東口なんだ。 / 女：じゃあ、私がそっちに行くね。 / 男：中を通ると遠いから、ぼくがそっちへ行くよ。外の道ならすぐだから。そこで待ってて。|女の人は このあと どう しますか。|花屋の ある 所で 待つ~menunggu dekat toko bunga~Pria yang datang.|東口へ 行く~ke pintu timur~Tidak jadi.|時計の 下へ 行く~ke bawah jam~Tidak jadi.|駅の 中を 通る~lewat dalam~Tidak.
+L|駅で友だちと待ち合わせの電話をしています。|男：今、東口の とけいの 下に います。 / 女：私は 西口です。そちらへ 行きますね。 / 男：いいえ、私が 行きます。そこで 待って いて ください。|女の人は このあと どう しますか。|今の 場所で 待つ~menunggu di tempatnya sekarang~Laki-laki yang akan datang.|東口へ 行く~ke pintu timur~Diubah, laki-laki yang datang.|とけいの 下へ 行く~ke bawah jam~Itu posisi laki-laki.|駅の 中を 通る~lewat dalam stasiun~Tidak perlu pindah.
 @|telepon 💐
-L|タクシー会社の人が電話で話しています。|女：お忘れ物の件ですね。黒いさいふは、こちらでお預かりしています。 / 男：よかった。取りに行きます。何が必要ですか。 / 女：ご本人と確認できる物をお持ちください。受付は夜7時までです。 / 男：仕事が6時に終わるので、きょう行きます。|男の人は 何を 持って 行きますか。|本人だと わかる もの~identitas diri~Syarat pengambilan.|黒い さいふ~dompet hitam~Itu yang diambil.|タクシーの 料金~ongkos taksi~Tidak disebut.|会社の 書類~dokumen kantor~Tidak disebut.
+L|タクシー会社の人が電話で話しています。|女：黒い さいふは ここに あります。あなたの 名前が わかる ものを 持って 来て ください。夜7時までです。 / 男：わかりました。仕事の あとで 行きます。|男の人は 何を 持って 行きますか。|自分の 名前が わかる もの~kartu identitas~Itu yang diminta.|黒い さいふ~dompet hitam~Dompetnya sudah ada di sana.|タクシーの お金~ongkos taksi~Tidak diminta.|会社の しょるい~dokumen kantor~Tidak diminta.
 @|telepon 👛|jft-c03
-L|バス停で男の人が女の人に聞いています。|男：このバスの料金は、いつ払うんですか。 / 女：後ろのドアから乗って、降りるときに前で払います。 / 男：おつりは出ますか。 / 女：出ないので、乗っている間に前の機械で小さいお金にするといいですよ。ただ、止まっているときにね。|お金は いつ 払いますか。|降りる とき~saat turun~Di pintu depan.|乗る とき~saat naik~Bayar saat turun.|機械で 両替する とき~saat tukar uang~Itu hanya menukar.|バス停で 待つ とき~di halte~Tidak.
+L|バス停で男の人が女の人に聞いています。|男：この バスは、いつ お金を はらいますか。 / 女：うしろから 乗って、おりる ときに はらいます。 / 男：わかりました。ありがとうございます。|お金は いつ はらいますか。|おりる とき~saat turun~Itu penjelasannya.|乗る とき~saat naik~Bayarnya saat turun.|乗る 前~sebelum naik~Tidak sesuai.|バス停で 待つ とき~saat menunggu~Tidak sesuai.
 @|bus 💴|jft-c20
-L|空港の放送です。|女：お客様にご案内いたします。大阪行き302便は、出発の搭乗口が12番から5番に変更になりました。出発の時刻に変更はございません。ご利用のお客様は、5番搭乗口へお越しください。|何が 変わりましたか。|乗り場の 番号~nomor gerbang~Dari 12 ke 5.|出発の 時間~jam berangkat~Tidak berubah.|行き先~tujuan~Tidak berubah.|飛行機の 番号~nomor penerbangan~Tidak berubah.
+L|くうこうのほうそうです。|女：大阪へ 行く おきゃくさまに お知らせします。乗り場は 12ばんから 5ばんに かわりました。出る 時間は 同じです。5ばんに 来て ください。|何が かわりましたか。|乗り場の ばんごう~nomor gerbang~Dari 12 menjadi 5.|出る 時間~jam berangkat~Tetap sama.|行く ところ~tujuan~Tidak berubah.|ひこうきの ばんごう~nomor penerbangan~Tidak disebut berubah.
 @|stasiun ✈️|jft-c30
-L|道を聞いています。|男：この近くにコンビニはありますか。 / 女：この道を渡って、右へ少し歩くとありますよ。橋の手前です。|コンビニは どこに ありますか。|橋の 手前~sebelum jembatan~Sesuai petunjuk.|橋の 向こう~seberang jembatan~Sebelum jembatan.|道を 渡らないで 右~tanpa menyeberang~Harus menyeberang.|道の 左の ほう~sebelah kiri~Ke kanan.
+L|道を聞いています。|男：この 近くに コンビニは ありますか。 / 女：この 道を わたって、右へ 少し 歩いて ください。はしの 前に あります。 / 男：ありがとうございます。|コンビニは どこに ありますか。|はしの 前~sebelum jembatan~Itu yang disebut.|はしの むこう~seberang jembatan~Letaknya sebelum jembatan.|道を わたらないで 右~kanan tanpa menyeberang~Harus menyeberang.|道の 左の ほう~sebelah kiri~Disebut kanan.
 @|jalan 🏪|jft-c21
