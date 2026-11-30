@@ -7,7 +7,7 @@ V|arti|「完全に よく なるまで 休んで ください」と 同じ 意�
 V|pakai|指を 切ったので、ばんそうこうを（　）。|はりました~menempel~ばんそうこうを貼る.|ぬりました~mengoles~Untuk salep.|まきました~membalut~Untuk perban.|さしました~menusuk/menetes~Untuk obat tetes.
 @|rumah 🩹
 V|pakai|朝から 鼻水が 出て、せきも（　）。|出ます~keluar~せきが出る.|します~tidak lazim di sini~せきをする perlu を.|なります~menjadi~Tidak sesuai.|あります~ada~Tidak lazim.
-@|rumah 🤧|jft-k08
+@|rumah 🤧|jft-k76
 V|pakai|健康の ために、エレベーターを 使わないで 階段を 使う ように（　）います。|して~berusaha~ようにしている = membiasakan.|なって~menjadi~ようになる = perubahan alami.|あって~ada~Tidak sesuai.|できて~bisa~Tidak sesuai.
 @|rumah 🪜|jft-k38
 V|baca|「もうすぐ 病院を【退院】します。」【退院】の 読み方は どれですか。|たいいん~keluar RS~退 = たい, 院 = いん.|にゅういん~masuk RS~Itu 入院.|たいん~bacaan keliru~Dua い.|つういん~rawat jalan~Itu 通院.

@@ -1,0 +1,77 @@
+# Belajar & kelas | standar
+V|arti|「宿題の 提出は 今週いっぱいです」と 同じ 意味は どれですか。|今週の 終わりまでに 宿題を 出します。~PR dikumpulkan paling lambat akhir minggu.~今週いっぱい = sampai akhir minggu.|今週は 宿題が たくさん あります。~PR minggu ini banyak.~いっぱい di sini bukan "banyak".|今週は 宿題を 出さなくても いいです。~Tidak perlu mengumpulkan.~Berlawanan.|来週から 宿題が 始まります。~PR mulai minggu depan.~Tidak sesuai.
+@|kelas 📘 staf|jft-c29
+V|arti|「あの 先生の 説明は 分かりやすいと 評判です」と 同じ 意味は どれですか。|多くの 人が、説明が 分かりやすいと 言って います。~Banyak yang bilang penjelasannya mudah.~評判 = kata orang banyak.|先生が 自分で、説明が 上手だと 言って います。~Guru memuji diri.~Tidak sesuai.|説明が 分かりやすいか、だれも 知りません。~Tidak ada yang tahu.~Berlawanan.|説明が むずかしいと 言われて います。~Dibilang sulit.~Berlawanan.
+@|kelas 👩‍🏫 staf
+V|arti|「この 本は 持ち出し禁止です」と 同じ 意味は どれですか。|この 本は ここから 外へ 持って 行けません。~Buku tidak boleh dibawa keluar.~持ち出し禁止.|この 本は 読んでは いけません。~Tidak boleh dibaca.~Hanya tidak boleh dibawa keluar.|この 本は 持って 来なければ なりません。~Wajib dibawa.~Tidak sesuai.|この 本は 一週間 借りられます。~Boleh dipinjam seminggu.~Berlawanan.
+@|loket 📕 staf
+V|pakai|言葉の 意味が 分からないときは、辞書を（　）ください。|引いて~membuka kamus~辞書を引く.|押して~menekan~Tidak dipakai untuk kamus.|読み上げて~membacakan keras~Tidak sesuai.|通って~melewati~Tidak sesuai.
+@|kelas 📖
+V|pakai|試験の 前の 日は、早く 寝て 体の 調子を（　）ましょう。|整え~menyiapkan, menata~体調を整える.|片付け~merapikan barang~Untuk benda.|数え~menghitung~Tidak sesuai.|集め~mengumpulkan~Tidak sesuai.
+V|pakai|毎日 30分ずつ 続けたので、漢字が だんだん 身に（　）きました。|ついて~melekat, dikuasai~身につく.|して~mengenakan~身にする tidak bermakna menguasai.|あって~ada~Tidak sesuai.|のって~naik~Tidak sesuai.
+V|baca|「来週、日本語の【試験】が あります。」【試験】の 読み方は どれですか。|しけん~ujian~試 = し, 験 = けん.|じけん~peristiwa~Itu 事件.|しげん~sumber daya~Itu 資源.|じっけん~eksperimen~Itu 実験.
+@|kelas 📝|jft-h13
+V|baca|「ノートは 授業の 後で【復習】します。」【復習】の 読み方は どれですか。|ふくしゅう~mengulang pelajaran~復習.|よしゅう~persiapan pelajaran~Itu 予習.|ふくしゅ~bacaan keliru~習 panjang.|れんしゅう~latihan~Itu 練習.
+V|baca|「【漢字】を 十回 書いて 覚えます。」【漢字】の 読み方は どれですか。|かんじ~kanji~漢字 = かんじ.|かんし~bacaan keliru~字 = じ.|がんじ~bacaan keliru~漢 = かん.|もじ~huruf~Itu 文字.
+@|rumah ✍️
+V|tulis|「先生の 話を よく【きいて】ください。」【きいて】を 漢字で 書くと どれですか。|聞いて~mendengar~聞く.|問いて~tulisan keliru~問 = bertanya.|開いて~membuka~Dibaca あいて/ひらいて.|間いて~tulisan keliru~間 = antara.
+@|kelas 👂 staf
+V|tulis|「分からない ところは 友だちに【おしえて】もらいます。」【おしえて】を 漢字で 書くと どれですか。|教えて~mengajari~教える.|数えて~menghitung~Dibaca かぞえて.|考えて~berpikir~Dibaca かんがえて.|散えて~tulisan keliru~散 = berserakan.
+@|kelas 🤝
+V|tulis|「こたえを【くろい】ペンで 書いてください。」【くろい】を 漢字で 書くと どれですか。|黒い~hitam~黒い.|里い~tulisan keliru~里 = desa.|墨い~tulisan keliru~墨 = tinta.|白い~putih~Dibaca しろい.
+G|テストが 始まる（　）、トイレに 行って おいたほうが いいですよ。|前に~sebelum~始まる前に.|後で~sesudah~Tidak masuk akal sesudah mulai.|ながら~sambil~Subjek berbeda tidak bisa.|ところ~tempat/saat~Tidak lengkap.
+G|漢字は 難しいですが、覚えれば 覚える（　）おもしろく なります。|ほど~makin~ば〜ほど.|まで~sampai~Bukan pola ini.|ぐらい~kira-kira~Bukan pola ini.|だけ~sebanyak~覚えれば覚えるだけ jarang dan tidak baku di sini.
+G|先生に 作文を 直して（　）。|いただきました~menerima bantuan (merendah)~先生に直していただく.|くださいました~memberi bantuan~Perlu 先生が.|あげました~memberi bantuan~Arahnya terbalik.|さしあげました~memberi (merendah)~Arahnya terbalik.
+G|この 教室は、使った 後で 電気を 消す（　）なって います。|ことに~sudah menjadi aturan~ことになっている.|ように~agar~ようになる = jadi bisa/terbiasa.|ために~demi~Tidak sesuai.|ばかりに~gara-gara~Tidak sesuai.
+G|きのうは 勉強する つもりでしたが、テレビを 見て（　）いました。|ばかり~terus-terusan~てばかりいる.|まで~sampai~Bukan pola ini.|しか~hanya~しか perlu bentuk negatif.|ほど~sekitar~Bukan pola ini.
+G|もっと 早く 申し込めば（　）。|よかったです~seharusnya~ばよかった = menyesal.|いいです~boleh~Sudah lewat, perlu bentuk lampau.|なりません~harus~Tidak sesuai.|かまいません~tidak apa~Tidak sesuai.
+G|母国語で 書かないで、日本語（　）書いて ください。|で~dengan (alat/bahasa)~日本語で書く.|を~objek~Berarti "menulis bahasa Jepang", tidak sejajar dengan 母国語で.|に~ke~Tidak sesuai.|と~dengan (orang)~Tidak sesuai.
+E|授業中に 先生の 声が 聞こえません。何と 言いますか。|先生、すみません。もう 少し 大きい 声で お願いできますか。~Bisa agak keras, Bu/Pak?~Permintaan sopan.|先生、もっと 大きく 話しなさい。~Bicara lebih keras!~Memerintah guru.|先生は 声が 小さいですね。~Suara Ibu kecil ya.~Mengomentari, tidak sopan.
+E|宿題を 家に 忘れました。先生に 何と 言いますか。|すみません、宿題を 家に 忘れて しまいました。あした 持って 来ても よろしいでしょうか。~Maaf PR tertinggal, boleh besok?~Minta maaf dan memberi jalan keluar.|宿題は 家に あるから、大丈夫です。~PR ada di rumah, aman.~Tidak minta maaf.|宿題を 忘れて くださいませんか。~Maukah Anda lupakan PR?~Tidak masuk akal.
+E|となりの 学生に ペンを 借りたいです。何と 言いますか。|ごめん、ペン、ちょっと 借りても いい？~Boleh pinjam pulpen sebentar?~Minta izin ke teman.|ペン、貸して あげようか。~Mau kupinjami?~Terbalik.|ペンを 返して ください。~Kembalikan pulpen.~Belum meminjamkan.
+E|休んだ 日の プリントが ほしいです。先生に 何と 言いますか。|きのう 休んだので、プリントを いただけますか。~Kemarin saya absen, boleh minta lembarannya?~Alasan dan permintaan.|きのうの プリントを さしあげます。~Saya berikan lembaran kemarin.~Terbalik.|プリントは 休みましたか。~Apakah lembarannya libur?~Tidak masuk akal.
+E|発表が 終わった 友だちに 何と 言いますか。|お疲れさま。分かりやすくて、よかったよ。~Selamat, presentasimu jelas.~Memuji dan menghargai.|お大事に。~Semoga cepat sembuh.~Untuk orang sakit.|行って らっしゃい。~Selamat jalan.~Untuk yang berangkat.
+E|クラスに 新しい 学生が 来ました。何と 言いますか。|はじめまして。分からないことが あったら、何でも 聞いて ください。~Kalau ada yang bingung tanya saja.~Menyambut.|お先に 失礼します。~Saya duluan.~Salam pulang.|お世話に なりました。~Terima kasih atas bantuannya selama ini.~Salam perpisahan.
+E|先生に 相談したい ことが あります。時間を もらうとき、何と 言いますか。|先生、進路の ことで ご相談したいのですが、お時間 いただけますか。~Sensei, boleh minta waktu untuk konsultasi?~Permintaan waktu yang sopan.|先生、今から 相談を 聞きなさい。~Dengar konsultasiku sekarang.~Memerintah.|先生の 相談に のって あげます。~Saya bantu masalah Anda.~Terbalik.
+L|学校の事務の窓口で話しています。|男：学生証をなくしてしまったんですが。 / 女：新しく作るには、申込書と写真が一枚必要です。お金は800円です。 / 男：写真は今持っていません。 / 女：では、きょうは申込書だけ書いて、写真は今週中に持って来てください。お金は受け取るときで結構です。|男の人は きょう 何を しますか。|申込書を 書く~mengisi formulir~Sesuai.|800円 払う~bayar 800 yen~Saat mengambil kartu.|写真を 出す~serahkan foto~Belum punya.|学生証を 受け取る~ambil kartu~Belum jadi.
+@|loket 🎓 staf
+L|教室で先生が話しています。|女：あしたの漢字テストは中止にします。代わりに、先週の作文を返して、直し方を説明します。作文の紙を家に持って帰った人は、いませんね。新しい紙と辞書を持って来てください。|学生は あした 何を 持って 来ますか。|新しい 紙と 辞書~kertas baru dan kamus~Sesuai.|漢字テストの 紙~lembar tes~Tes batal.|先週の 作文~karangan minggu lalu~Ada pada guru.|教科書だけ~hanya buku~Tidak disebut.
+@|kelas 📄 staf
+L|友だちと勉強の予定を話しています。|女：土曜日、図書館で勉強しない？ / 男：土曜は午前中アルバイトなんだ。2時からなら行ける。 / 女：図書館は土曜は4時で閉まるから、短いね。駅前のカフェは？ / 男：あそこは長くいると悪いよ。市民センターの学習室なら夜まで使える。 / 女：じゃあ、そこに2時ね。|二人は どこで 勉強しますか。|市民センターの 学習室~ruang belajar pusat warga~Sesuai.|図書館~perpustakaan~Tutup jam 4.|駅前の カフェ~kafe~Tidak enak lama-lama.|男の人の アルバイトの 店~tempat kerja~Tidak.
+@|taman 📚|jft-c22
+L|日本語教室の受付で話しています。|男：夜のクラスに入りたいんですが。 / 女：初めに短いテストがあります。テストは毎週水曜の6時からです。クラスは次の月から始まります。 / 男：きょうは木曜ですよね。 / 女：ええ。ですから、一番早くて来週の水曜になります。|男の人は いつ テストを 受けられますか。|来週の 水曜日~Rabu depan~Sesuai.|きょう~hari ini~Hari Kamis.|次の 月の 初め~awal bulan depan~Itu mulai kelas.|毎週 木曜日~tiap Kamis~Tes hari Rabu.
+@|loket 📝 staf
+L|図書館で本を借りています。|女：この三冊をお願いします。 / 男：お一人10冊までで、2週間です。ただ、この雑誌は新しい号なので、館内で読んでいただくことになっています。 / 女：じゃあ、本の二冊だけ借ります。|女の人は 何を 借りますか。|本を 2冊~2 buku~Sesuai.|本を 2冊と 雑誌~2 buku dan majalah~Majalah baca di tempat.|雑誌だけ~hanya majalah~Tidak bisa.|10冊~10 buku~Itu batas.
+@|loket 📚 staf
+L|授業の後で先生と話しています。|男：先生、話す練習がもっとしたいんですが。 / 女：金曜の放課後に会話のクラブがありますよ。 / 男：金曜はアルバイトがあって。 / 女：それなら、昼休みに私の部屋に来れば、少し相手ができます。火曜と木曜はいます。|男の人は いつ 先生と 練習できますか。|火曜と 木曜の 昼休み~istirahat siang Selasa Kamis~Sesuai.|金曜の 放課後~Jumat sepulang~Ada kerja.|毎日の 朝~tiap pagi~Tidak.|アルバイトの 後~sesudah kerja~Tidak.
+@|kelas 💬|jft-c29
+L|学校の放送です。|女：自転車で通っている学生の皆さんにお知らせします。あしたから校舎の前の自転車置き場が工事になります。工事の間は、体育館の裏に止めてください。校舎の前に止めた自転車は、別の場所に移します。|あした 自転車は どこに 止めますか。|体育館の 裏~belakang gedung olahraga~Sesuai.|校舎の 前~depan gedung sekolah~Sedang direnovasi.|駅の 前~depan stasiun~Tidak.|どこでも いい~bebas~Tidak.
+@|kelas 🚲|jft-c30
+L|友だちとテストについて話しています。|男：きのうのテスト、どうだった？ / 女：聞く問題は思ったよりできた。でも、読むほうは時間が足りなくて、最後の二つは書けなかった。 / 男：漢字は？ / 女：毎日やってたから、全然問題なかった。|女の人は 何が よく できませんでしたか。|読む 問題~soal membaca~Sesuai.|聞く 問題~menyimak~Cukup bisa.|漢字~kanji~Tidak masalah.|全部の 問題~semua~Tidak.
+@|kantor 🗨️|jft-c18
+L|学生がアルバイトの先輩に勉強の相談をしています。|女：試験まで一か月なんですけど、何から始めたらいいですか。 / 男：まず、前の年の問題を一回やってみて、弱いところを見つけるのがいいよ。参考書を全部読むのはその後。 / 女：わかりました。|女の人は まず 何を しますか。|前の 年の 問題を やる~kerjakan soal tahun lalu~Sesuai.|参考書を 全部 読む~baca semua buku~Sesudahnya.|漢字だけ 覚える~hafal kanji saja~Tidak.|試験の 申し込みを する~daftar~Tidak disebut.
+@|makan 📒|jft-c17
+L|先生が教室で説明しています。|男：スピーチは一人3分です。原稿を見てもいいですが、ずっと下を向かないでください。順番は名前の順ではなく、きょうくじで決めます。原稿は発表の前の日までに私に出してください。|学生は きょう 何を しますか。|くじで 順番を 決める~undi urutan~Sesuai.|3分の スピーチを する~berpidato~Belum.|原稿を 先生に 出す~serahkan naskah~Paling lambat sehari sebelum tampil.|名前の 順に 並ぶ~berurutan nama~Tidak.
+@|kelas 🎤 staf
+L|電話で学校に連絡しています。|女：夜クラスのリンです。今、仕事が長くなっていて、授業に30分ぐらい遅れます。 / 男：わかりました。きょうは初めに小テストがありますが、遅れた人は授業の後で受けられます。 / 女：じゃあ、後で受けます。|女の人は 小テストを いつ 受けますか。|授業の 後~sesudah pelajaran~Sesuai.|授業の 初め~awal pelajaran~Ia terlambat.|来週~minggu depan~Tidak.|受けない~tidak ikut~Salah.
+@|telepon ⏰|jft-c03
+L|本屋で話しています。|男：この問題集の新しいのはありますか。 / 女：新しい版は来週入ります。今あるのは去年の版です。中はあまり変わりませんが、聞く問題の音は新しい版だけ携帯で聞けます。 / 男：音が大事なので、予約します。|男の人は どう しますか。|新しい 版を 予約する~pesan edisi baru~Sesuai.|去年の 版を 買う~beli edisi lama~Audio penting.|別の 本を 買う~beli buku lain~Tidak.|図書館で 借りる~pinjam~Tidak.
+@|toko 📗 staf
+F|notice|🏫|冬の 特別クラス|さくら日本語学院|対象=本学院に在籍している学生および卒業生（卒業後一年以内に限ります）;期間=12月25日〜28日 午前9時〜12時;内容=A 会話（25日・26日） B 漢字（27日・28日）;費用=一つの クラスに つき 3,000円（教材費を含みます）;申し込み=12月10日までに事務室の窓口で手続きしてください;注意事項=定員に達した場合は、期限の前でも受付を終了します。納入された費用は返金いたしません。|欠席しても、ほかの 日に 変える ことは できません。
+Q|会話と 漢字の 両方に 出ると、いくら 払いますか。|6,000円~6.000 yen~3.000 × 2 kelas.|3,000円~3.000 yen~Hanya satu kelas.|12,000円~12.000 yen~Dihitung per hari, salah.
+Q|27日に 用事が ある 人は、漢字クラスの その日を どう できますか。|ほかの 日に 変えられない~tidak bisa dipindah~Tertulis di catatan.|25日に 受けられる~ikut tanggal 25~Tidak bisa diganti.|お金を 返して もらえる~uang kembali~Tidak dikembalikan.
+F|rules|📚|学習室の 利用について|みどり市民センター|利用時間=午前9時〜午後8時（日曜日は午後5時まで）;利用できる人=市内在住・在勤・在学の方;受付=一階の窓口で利用カードを提示し、席の番号札を受け取ってください;飲食=ふたの付いた飲み物のみ持ち込めます;退席=30分以上席を離れる場合は、荷物を持って番号札を返却してください;注意事項=会話や通話は御遠慮ください。長時間の無断離席があった場合、荷物を事務室で保管することがあります。|試験の 前の 時期は 一人 4時間までです。
+Q|学習室に 持って 入れるのは どれですか。|ふたの ある 飲み物~minuman bertutup~Hanya itu yang boleh.|おにぎり~onigiri~Makanan tidak boleh.|ふたの ない コーヒー~kopi tanpa tutup~Harus bertutup.
+Q|昼ご飯の ために 1時間 外へ 出る 人は、どうしますか。|荷物を 持って、番号札を 返す~bawa barang dan kembalikan nomor~Lebih dari 30 menit.|荷物を 置いて、そのまま 出る~tinggalkan barang~Dilarang.|番号札を 持ったまま 出る~bawa nomor keluar~Harus dikembalikan.
+F|schedule|🗓️|10月の 予定表|日本語クラス 夜の部|授業=月・水・金 18:30〜20:30;漢字テスト=毎週金曜日の 授業の 初め;休み=10月14日（祝日）・31日（教室の 点検）;発表会=10月25日（金）17:00〜（この日は授業開始時刻が通常と異なります）;面談=希望者は10月18日までに担当教員へ申し出てください;注意事項=欠席の連絡は当日の午後5時までにお願いします。連絡がない場合は、欠席扱いとなり、出席率に影響することがあります。|教室は 3階です。
+Q|10月25日は 何時から 始まりますか。|17時~pukul 17.00~Hari presentasi berbeda.|18時30分~pukul 18.30~Jadwal biasa.|20時30分~pukul 20.30~Jam selesai.
+Q|面談を したい 人は どうしますか。|18日までに 担当の 先生に 言う~bilang ke guru paling lambat 18~Sesuai teks.|25日の 発表会で 紙を 出す~serahkan saat acara~Tidak tertulis.|当日の 5時までに 電話する~telepon hari itu~Itu untuk absen.
+F|mail|✉️|件名：教科書の 受け取り|事務室 より|内容=注文していた教科書が到着しましたので、お知らせします;受け取り=平日の 12:00〜13:00 と 17:00〜18:00 に 事務室で;持ち物=学生証と 代金 2,400円（おつりの ないように お願いします）;期限=今月の 25日まで;代理=本人が来られない場合は、委任の手紙と本人の学生証の写しを持った人が受け取れます;注意事項=期限を過ぎた場合は、注文を取り消すことがあります。支払いは現金のみです。|電子マネーは 使えません。
+Q|教科書を 受け取れるのは いつですか。|平日の 12時半~hari kerja 12.30~Masuk jam 12–13.|平日の 15時~hari kerja 15.00~Di luar jam.|土曜日の 12時半~Sabtu~Hanya hari kerja.
+Q|本人が 行けない とき、代わりの 人は 何が 必要ですか。|委任の 手紙と 本人の 学生証の コピー~surat kuasa dan salinan kartu~Sesuai teks.|代わりの 人の 学生証だけ~hanya kartu wakil~Tidak cukup.|お金だけ~hanya uang~Tidak cukup.
+F|memo|📝|アンさんへ|同じクラスの ワンより|用件=先生からの伝言を預かりました;内容=あしたの作文は、手書きではなくパソコンで打ったものを提出すること;長さ=600字から800字まで;提出=授業が始まる前に先生の机の上へ;その他=パソコンがない人は、図書室のものを朝8時半から使えるそうです。印刷は一枚10円かかります。;補足=名前と学生番号を一番上に書くのを忘れないように、とのことです。|私は あした 少し 遅れます。
+Q|アンさんは 作文を どう 出しますか。|パソコンで 打って、授業の 前に 机に 置く~ketik, taruh di meja sebelum kelas~Sesuai.|手で 書いて、授業の 後で 出す~tulis tangan~Harus diketik.|ワンさんに わたす~serahkan ke Wang~Tidak.
+Q|アンさんが パソコンを 持って いない 場合、どうしますか。|図書室の パソコンを 8時半から 使う~pakai komputer perpustakaan~Sesuai.|手書きで 出して もいい~boleh tulis tangan~Tidak.|先生の パソコンを 借りる~pinjam milik guru~Tidak tertulis.
+F|ad|🎌|日本の 文化 体験|国際交流会館|内容=書道・茶道・着物の着付けの中から一つを選びます;日時=11月3日（祝日）13:00〜16:00;参加費=500円（着付けを選ぶ方は1,000円）;対象=市内に住む、または市内の学校に通う外国出身の方;申し込み=ホームページの申し込みフォームから。10月20日締め切り;注意事項=希望者が多い場合は抽選となります。結果は当選者のみに電子メールでお知らせします。汚れてもよい服装でお越しください。|通訳が 必要な 方は 申し込みの ときに 書いて ください。
+Q|着物の 着付けを 選ぶ 人は いくら 払いますか。|1,000円~1.000 yen~Tarif khusus.|500円~500 yen~Untuk dua pilihan lain.|1,500円~1.500 yen~Tidak dijumlah.
+Q|申し込みが 多かった 場合、どうなりますか。|抽選で 決まり、当たった 人だけに メールが 来る~diundi, hanya pemenang dikirimi email~Sesuai.|早く 申し込んだ 順に 決まる~siapa cepat~Diundi.|全員に 結果の 手紙が 来る~semua dikirimi surat~Hanya yang terpilih.

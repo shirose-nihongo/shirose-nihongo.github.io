@@ -1,0 +1,88 @@
+# Bencana & cuaca | standar
+V|arti|「午後は 大雨の おそれが あります」と 同じ 意味は どれですか。|午後は 雨が たくさん 降るかも しれません。~Sore berpotensi hujan lebat.~おそれがある = dikhawatirkan.|午後は 雨が まったく 降りません。~Tidak hujan.~Berlawanan.|午後の 雨は もう やみました。~Hujan sudah reda.~Tidak sesuai.|午後は 雨の 中を 出かけなければ なりません。~Harus keluar saat hujan.~Tidak sesuai.
+@|jalan 🌧️
+V|arti|「電車は 運転を 見合わせて います」と 同じ 意味は どれですか。|電車は 今、止まって います。~Kereta sedang dihentikan.~見合わせる = menunda.|電車は いつも通り 走って います。~Berjalan normal.~Berlawanan.|電車の 運転手を さがして います。~Mencari masinis.~Tidak sesuai.|電車は 少し 早く 着きます。~Tiba lebih cepat.~Tidak sesuai.
+@|stasiun 🚆|jft-k05
+V|arti|「すぐに 避難して ください」と 同じ 意味は どれですか。|今すぐ 安全な 場所へ にげて ください。~Segera mengungsi.~避難 = mengungsi.|今すぐ 家に もどって 寝て ください。~Pulang dan tidur.~Tidak sesuai.|今すぐ 火を つけて ください。~Nyalakan api.~Tidak sesuai.|今すぐ 窓を 開けて 外を 見て ください。~Lihat keluar.~Tidak sesuai.
+@|bencana 🚨
+V|pakai|地震の ときに 家具が（　）ないように、とめて おきます。|倒れ~roboh~家具が倒れる.|倒し~merobohkan~Transitif.|壊し~merusak~Transitif.|落とし~menjatuhkan~Transitif.
+@|rumah 🪑
+V|pakai|台風が 来る 前に、水と 食べ物を（　）して おきます。|準備~persiapan~準備しておく.|整理~merapikan~Maknanya lain.|修理~memperbaiki~Tidak sesuai.|返事~balasan~Tidak sesuai.
+@|toko 🥫|jft-k70
+V|pakai|きのうの 地震は かなり（　）ました。|揺れ~berguncang~地震で揺れる.|晴れ~cerah~Untuk cuaca.|慣れ~terbiasa~Tidak sesuai.|別れ~berpisah~Tidak sesuai.
+@|bencana 🏚️
+V|baca|「【台風】が 近づいて います。」【台風】の 読み方は どれですか。|たいふう~topan~台風 = たいふう.|だいふう~dakuten keliru~た tanpa dakuten.|たいかぜ~bacaan keliru~風 di sini ふう.|たいふ~bunyi pendek~ふう panjang.
+@|jalan 🌀
+V|baca|「【地震】が 起きた ときの 練習を します。」【地震】の 読み方は どれですか。|じしん~gempa~地震 = じしん.|ちしん~bacaan keliru~地 di sini じ.|じじん~dakuten keliru~震 = しん.|かじ~kebakaran~Itu 火事.
+@|bencana ⛑️
+V|baca|「【非常口】は 廊下の 奥です。」【非常口】の 読み方は どれですか。|ひじょうぐち~pintu darurat~非常口 = ひじょうぐち.|ひじょうこう~bacaan keliru~口 di sini ぐち.|ひじょぐち~bunyi pendek~じょう panjang.|ひじゅうぐち~bacaan keliru~常 = じょう.
+@|kantor 🚪
+V|tulis|「【かぜ】が 強いので、気を つけて ください。」【かぜ】を 漢字で 書くと どれですか。|風~angin~風 = かぜ.|凪~laut tenang~Maknanya berlawanan.|嵐~badai~Dibaca あらし.|雲~awan~Dibaca くも.
+@|jalan 🍃
+V|tulis|「安全な 場所へ【にげて】ください。」【にげて】を 漢字で 書くと どれですか。|逃げて~melarikan diri~逃げる.|迷げて~tulisan keliru~迷 = tersesat.|追げて~tulisan keliru~追 = mengejar.|送げて~tulisan keliru~送 = mengirim.
+@|bencana 🏃
+V|tulis|「雨で 川の 水が【ふえて】います。」【ふえて】を 漢字で 書くと どれですか。|増えて~bertambah~増える.|憎えて~tulisan keliru~憎 = benci.|層えて~tulisan keliru~層 = lapisan.|贈えて~tulisan keliru~贈 = memberi hadiah.
+@|jalan 🌊
+G|天気予報に よると、今夜は 雪に なる（　）です。|そう~katanya~Bentuk biasa + そうだ = kabar.|よう に~agar~Tidak sesuai.|ばかり~baru saja~Tidak sesuai.|つもり~niat~Cuaca tidak punya niat.
+G|雨が ひどく なる（　）うちに、帰りましょう。|前の~tidak lazim~Tidak sesuai.|ない~selagi belum~ならないうちに.|まで~sampai~Tidak sesuai.|ながら~sambil~Tidak sesuai.
+G|地震が 起きた 場合（　）、どこに 集まるか 決めて おきます。|に~saat~場合に.|を~objek~Tidak sesuai.|が~subjek~Tidak sesuai.|と~dan~Tidak sesuai.
+G|風が 強くて、かさを さして（　）役に 立ちません。|も~sekalipun~ても.|は~bila~さしては tidak bermakna di sini.|から~sesudah~Tidak sesuai.|ほしい~ingin~Tidak sesuai.
+G|台風の せい（　）、飛行機が 飛びませんでした。|で~gara-gara~せいで.|に~kepada~Tidak sesuai.|を~objek~Tidak sesuai.|と~dan~Tidak sesuai.
+G|急に 空が 暗く なって（　）。雨が 降るかも しれません。|きました~mulai berubah~てきた.|いきました~berlanjut ke depan~Perubahan yang dirasakan kini memakai くる.|おきました~disiapkan~Tidak sesuai.|あげました~memberi~Tidak sesuai.
+G|停電に なっても 困らない（　）、電池を 買って おきました。|ように~agar~ないように.|そうに~tampak~Tidak sesuai.|ことに~diputuskan~Tidak sesuai.|のに~padahal~Tidak sesuai.
+E|地震で ゆれました。まわりの 人に 何と 言いますか。|危ないですから、机の 下に 入って ください。~Berbahaya, masuk ke bawah meja.~Instruksi keselamatan.|危ないですから、窓の 近くに 行って ください。~Dekati jendela.~Berbahaya.|ゆれて いるので、走って 遊びましょう。~Ayo lari-larian.~Tidak pantas.
+@|bencana 🪑
+E|大雨の あと、友だちが 無事か 聞きます。何と 言いますか。|雨、すごかったね。そっちは 大丈夫だった？~Hujannya parah. Kamu aman?~Menanyakan keadaan.|雨を 降らせて くれて ありがとう。~Terima kasih sudah menurunkan hujan.~Tidak masuk akal.|大丈夫に しなさい。~Jadilah baik-baik.~Tidak wajar.
+@|telepon 🌧️
+E|台風で 仕事に 行けるか わかりません。上司に 何と 言いますか。|電車が 止まって いるんですが、どうしたら よろしいでしょうか。~Kereta berhenti, sebaiknya bagaimana?~Melapor dan minta arahan.|台風だから、きょうは 勝手に 休みます。~Saya libur sendiri.~Tidak melapor dengan benar.|電車を 止めても よろしいでしょうか。~Boleh saya hentikan kereta?~Tidak masuk akal.
+@|telepon 🌀
+E|避難する 場所が わかりません。近所の 人に 何と 言いますか。|すみません、避難する 場所は どこか 教えて いただけますか。~Di mana tempat evakuasi?~Bertanya dengan sopan.|避難する 場所は ここに して ください。~Jadikan di sini.~Tidak sesuai.|避難する 場所を 教えて あげます。~Saya beri tahu Anda.~Terbalik.
+@|jalan 🗺️|jft-h76
+E|道で 人が 倒れて います。通りかかった 人に 何と 言いますか。|すみません、救急車を 呼んで いただけませんか。~Tolong panggilkan ambulans.~Meminta bantuan.|救急車は 呼ばないで ください。~Jangan panggil.~Berbahaya.|救急車に 乗っても いいですか、散歩で。~Boleh naik ambulans untuk jalan-jalan.~Tidak masuk akal.
+@|jalan 🚑|jft-h75
+E|雨が 降って いますが、かさが ない 人が います。何と 言いますか。|よかったら、この かさ、使って ください。~Silakan pakai payung ini.~Menawarkan.|かさを 貸して あげないで ください。~Jangan pinjamkan.~Tidak sesuai.|かさが ないのは あなたが 悪いです。~Salah Anda sendiri.~Menyalahkan.
+@|jalan ☂️|jft-h50
+E|とても 暑い 日に、仕事の 仲間の 顔色が 悪いです。何と 言いますか。|大丈夫ですか。涼しい 所で 少し 休んで ください。~Istirahat di tempat sejuk.~Peduli dan memberi saran.|暑いから もっと 走りましょう。~Ayo lari lebih banyak.~Berbahaya.|顔が 悪いですね。~Wajahmu jelek ya.~Menghina, bukan soal warna muka.
+@|pabrik 🥵
+L|天気予報を聞いています。|男：あしたの東京は、午前中は晴れますが、午後から雲が多くなり、夕方には雨になるでしょう。夜遅くには雨はやむ見込みです。|かさが いちばん 必要なのは いつですか。|夕方~sore menjelang malam~Saat hujan.|朝~pagi~Cerah.|昼前~menjelang siang~Cerah.|一日中 要らない~tidak perlu~Akan hujan.
+@|rumah 📺
+L|アパートで二人が話しています。|女：台風の前に何をすればいいですか。 / 男：ベランダの物を部屋の中に入れてください。飛ぶと危ないですから。窓にテープをはる人もいますが、まずベランダです。|女の人は まず 何を しますか。|ベランダの 物を 中に 入れる~masukkan barang balkon~Yang pertama.|窓に テープを はる~tempel selotip~Bukan prioritas.|水を 買いに 行く~beli air~Tidak disebut.|避難する~mengungsi~Tidak disebut.
+@|rumah 🪴|jft-k47
+L|駅のアナウンスを聞いています。|男：大雪の影響で、北線は運転を見合わせています。お急ぎの方は、駅前から出る臨時バスを御利用ください。バスの料金はいただきません。|急いで いる 人は どうすれば いいですか。|駅前で バスに 乗る~naik bus di depan stasiun~Sesuai.|北線を 待つ~tunggu jalur utara~Berhenti.|バスの 切符を 買う~beli tiket bus~Gratis.|歩いて 隣の 駅へ 行く~jalan ke stasiun sebelah~Tidak disebut.
+@|stasiun ❄️|jft-h81
+L|会社で防災の話をしています。|女：地震のときは、ゆれが止まるまで机の下にいてください。止まったら、この階の非常階段で下りて、駐車場に集まります。エレベーターは使いません。|ゆれが 止まった 後、どうしますか。|非常階段で 下りて 駐車場へ 行く~turun lewat tangga darurat~Sesuai.|エレベーターで 下りる~naik lift~Dilarang.|机の 下で 待ち続ける~tetap di bawah meja~Sesudah berhenti harus turun.|家に 帰る~pulang~Tidak disebut.
+@|kantor 🚨|jft-c02
+L|友だちが二人で話しています。|男：非常用のかばん、準備した？ / 女：水とライトは入れたけど、薬がまだ。 / 男：携帯の充電器は？ / 女：あ、それも忘れてた。 / 男：食べ物は？ / 女：それは昨日入れたよ。|女の人は これから 何を 入れますか。|薬と 充電器~obat dan pengisi daya~Yang belum.|水と ライト~air dan senter~Sudah.|食べ物と 薬~makanan dan obat~Makanan sudah.|充電器だけ~hanya pengisi daya~Obat juga.
+@|rumah 🎒|jft-c24
+L|学校の先生が学生に話しています。|女：朝7時に大雨の警報が出ている場合、授業は休みです。9時までに警報がなくなれば、午後の授業はあります。学校のメールを確認してください。|朝7時に 警報が 出て、8時半に なくなりました。どうなりますか。|午後の 授業は ある~kelas sore ada~Hilang sebelum jam 9.|一日中 休み~libur seharian~Sore tetap ada.|朝から 授業が ある~ada sejak pagi~Pagi libur.|あしたに 変わる~pindah besok~Tidak disebut.
+@|kelas ⛈️|jft-c29
+L|近所の人が話しています。|男：避難所は小学校ですよね。 / 女：普通はそうですが、川の水が増えたときは小学校は危ないので、坂の上の中学校に行きます。 / 男：知りませんでした。|川の 水が 増えたら、どこへ 行きますか。|坂の 上の 中学校~SMP di atas tanjakan~Sesuai.|小学校~SD~Berbahaya saat air naik.|川の 近くの 公園~taman dekat sungai~Tidak disebut.|市役所~balai kota~Tidak disebut.
+@|jalan 🏫|jft-c23
+L|職場で熱中症の話をしています。|男：きょうは暑くなります。のどがかわく前に水を飲んでください。30分に一回は必ず。塩のあめも休憩室に置きました。|水は どのように 飲みますか。|のどが かわく 前に、30分に 1回~sebelum haus, tiap 30 menit~Sesuai.|のどが かわいたら 飲む~saat haus~Terlambat.|休憩の ときだけ たくさん~banyak saat istirahat saja~Tidak sesuai.|昼に 一回~sekali siang~Terlalu jarang.
+@|pabrik 🧂|jft-c04
+L|電話で話しています。|女：雪で道がこんでいて、バスが全然来ないんです。 / 男：無理しないでください。電車は動いていますか。 / 女：はい。歩いて駅まで行けば、30分ぐらい遅れて着くと思います。 / 男：わかりました。転ばないように。|女の人は どうやって 会社へ 行きますか。|駅まで 歩いて 電車で 行く~jalan ke stasiun lalu kereta~Sesuai.|バスを 待つ~tunggu bus~Tidak datang.|タクシーで 行く~naik taksi~Tidak disebut.|きょうは 休む~libur~Ia tetap berangkat.
+@|telepon ❄️
+L|市の放送を聞いています。|男：こちらは市役所です。大雨で水道の工事が必要になりました。今夜10時から朝5時まで、東町では水が使えません。必要な水は、前もって用意してください。|東町の 人は 何を した ほうが いいですか。|10時より 前に 水を ためる~tampung air sebelum jam 10~Sesuai.|朝5時まで 避難する~mengungsi~Tidak diminta.|電気を 消して おく~matikan listrik~Ini soal air.|10時より 後で 水を ためる~tampung setelahnya~Air sudah mati.
+@|jalan 📢|jft-c30
+L|二人が地震の後で話しています。|女：ガスが出ないんです。 / 男：大きいゆれの後は、安全のために自動で止まるんですよ。においがしなければ、外の機械の赤いボタンを押してください。においがするときは、さわらずに会社に電話します。|ガスの においが する とき、どうしますか。|ガス会社に 電話する~telepon perusahaan gas~Sesuai.|赤い ボタンを 押す~tekan tombol merah~Hanya bila tak berbau.|台所の 火を つけて みる~coba nyalakan kompor~Sangat berbahaya.|何分か 待って 使う~tunggu lalu pakai~Tidak disebut.
+@|rumah 🔥|jft-c23
+L|先輩が後輩に話しています。|男：夏の自転車は暑いですよ。 / 女：帽子はかぶっています。 / 男：それはいいですね。でも、昼の暑い時間は電車にしたほうがいいですよ。朝は自転車で大丈夫だと思います。 / 女：そうします。|女の人は 昼の 暑い 時間は どうしますか。|電車に 乗る~naik kereta~Sesuai saran.|自転車に 乗る~naik sepeda~Disarankan tidak.|歩く~jalan kaki~Tidak disebut.|帽子を かぶらない~tanpa topi~Tidak disebut.
+@|jalan 🚲|jft-c22
+F|notice|🧯|地域防災訓練の お知らせ|緑町自治会|日時=9月1日（日）9:00〜11:30（雨天の場合は集会所で講習のみ）;集合=各班の公園に8:50;内容=避難経路の確認・消火器の体験・非常食の試食;持ち物=帽子・飲み物（非常食は自治会で用意します）;申込=不要です。当日直接お越しください;注意事項=歩きやすい靴で御参加ください。サンダルは危険です。|外国語の 案内も あります。
+Q|雨の 日は 何が ありますか。|集会所で 話を 聞く 会だけ~hanya penyuluhan di balai~Tertulis.|公園で 全部 行う~semua di taman~Tidak saat hujan.|何も ない~tidak ada~Ada penyuluhan.
+Q|参加する 人は、何を 持って 行きますか。|飲み物と 帽子~minuman dan topi~Tertulis.|非常食~makanan darurat~Disediakan.|消火器~pemadam~Tidak diminta.
+F|rules|🏚️|地震の ときの 行動|アパート管理会社|揺れている間=丈夫な机の下に入り、頭を守る;揺れの後=火を消し、玄関のドアを開けて出口を確保する;避難するとき=ブレーカーを落とし、エレベーターは使わない;安否確認=電話がつながりにくい場合は災害用伝言ダイヤル171を利用;注意事項=余震の恐れがあるため、壊れた建物には近づかないでください。|避難所は 第一小学校です。
+Q|ゆれが 終わった 後、すぐに する ことは どれですか。|火を 消して ドアを 開ける~matikan api, buka pintu~Tertulis.|机の 下に 入る~masuk bawah meja~Itu saat berguncang.|エレベーターで 下りる~naik lift~Dilarang.
+Q|電話が つながらない とき、何を 使いますか。|171の サービス~layanan 171~Tertulis.|エレベーターの 電話~telepon lift~Tidak tertulis.|管理会社の ポスト~kotak pos pengelola~Tidak tertulis.
+F|mail|✉️|件名：台風接近に伴う 対応|総務部|勤務=明日は午前を自宅待機とします;判断=午前10時の時点で電車が動いていれば、午後1時から出勤してください;動いていない場合=終日休みとします;在宅勤務=パソコンを持ち帰った人は通常どおり自宅で勤務してください;注意事項=無理な出勤は避け、状況は必ず上司に報告してください。|返信は 不要です。
+Q|パソコンが ない 人は、10時に 電車が 動いて いたら どうしますか。|午後1時から 会社へ 行く~masuk jam 13~Tertulis.|朝から 会社へ 行く~masuk pagi~Pagi siaga di rumah.|一日 休む~libur seharian~Hanya bila kereta berhenti.
+Q|パソコンを 持ち帰った 人は どうしますか。|家で いつもの ように 働く~kerja dari rumah~Tertulis.|台風でも 朝 出勤する~berangkat pagi~Tidak.|10時まで 寝て 待つ~tidur sampai jam 10~Kerja seperti biasa.
+F|schedule|🌤️|週間天気|ひかり市の 予報|月=晴れ（最高28度・降水確率10%）;火=曇り時々雨（最高24度・60%）;水=大雨（最高22度・90%）;木=曇り（最高25度・30%）;金=晴れ（最高31度・熱中症に厳重警戒）;注意事項=水曜日は河川の増水に注意し、不要な外出は控えてください。|土日の 予報は 木曜に 出ます。
+Q|洗濯物を 外に 干すのに いちばん いいのは 何曜日ですか。|月曜日~Senin~Cerah, peluang 10%.|水曜日~Rabu~Hujan lebat.|火曜日~Selasa~Kadang hujan.
+Q|金曜日は 何に 気を つけますか。|暑さで 体が 悪く なる こと~penyakit akibat panas~熱中症.|川の 水が 増える こと~air sungai naik~Itu Rabu.|寒さ~dingin~31 derajat.
+F|poster|🔦|非常持ち出し品 チェック|市危機管理課|飲料水=一人一日3リットル（3日分）;食料=調理しないで食べられる物を3日分;衛生=常用薬・マスク・携帯トイレ;情報=携帯充電器・手回しラジオ;見直し=半年に一回、期限と電池を確認する;注意事項=重すぎると避難の妨げになります。背負って歩ける重さにしてください。|くわしくは 市の ホームページで。
+Q|二人の 家族の 水は、全部で 何リットル 必要ですか。|18リットル~18 liter~3 × 3 hari × 2 orang.|9リットル~9 liter~Satu orang.|6リットル~6 liter~Satu hari.
+Q|かばんの 中の 物は、どのぐらいの 間に 確かめますか。|6か月に 1回~tiap 6 bulan~半年.|1年に 1回~setahun~Tidak sesuai.|3日に 1回~tiap 3 hari~Itu jumlah persediaan.
+F|memo|📝|寮の 皆さんへ|寮の 管理人より|停電=明日9:00〜12:00、電気設備の点検で停電します;使えない物=エレベーター・部屋の照明・共用の洗濯機・インターネット;水=水道は使えますが、5階以上は水が出ません;冷蔵庫=ドアの開け閉めをできるだけ控えてください;注意事項=停電の前にパソコンなどの電源を切っておいてください。|雨でも 点検は 行います。
+Q|6階の 人は、停電の 間、水が 使えますか。|使えない~tidak bisa~Lantai 5 ke atas.|使える~bisa~Hanya di bawah lantai 5.|お湯だけ 使える~hanya air panas~Tidak tertulis.
+Q|停電の 前に 何を して おきますか。|パソコンの 電源を 切る~matikan komputer~Tertulis.|冷蔵庫を 開けて おく~biarkan kulkas terbuka~Justru dikurangi.|洗濯を 始める~mulai mencuci~Mesin akan mati.

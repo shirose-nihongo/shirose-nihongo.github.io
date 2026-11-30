@@ -70,6 +70,9 @@ const adaJawab = (q, u) => q.tipe === "isi" ? normIsi(u) !== "" : u != null;
 const bener = (q, u) => q.tipe === "isi" ? (normIsi(u) !== "" && [q.a, ...(q.alt || [])].some(k => normIsi(k) === normIsi(u))) : u === q.a;
 const tampilKunci = (q) => q.tipe === "isi" ? esc(q.a) : `${"ABCD"[q.a]}. ${fmtOpt(q.o[q.a])}`;
 const tampilJwb = (q, u) => !adaJawab(q, u) ? "—" : q.tipe === "isi" ? esc(u) : `${"ABCD"[u]}. ${fmtOpt(q.o[u])}`;
+/* foto kosakata untuk soal Renshuu (peta kata → file di data/jft/gambar/) */
+const fotoD = async () => { const m = await dat("./data/jft/gambar_kata.json"); return Array.isArray(m) ? {} : m; };
+const denganFoto = (q, F, w) => F[w.kata] ? { ...q, emo: "", img: `data/jft/gambar/${F[w.kata]}.webp` } : q;
 const gambarD = async () => { const g = await dat("./data/jft/gambar.json"); return Array.isArray(g) ? { w: {}, k: {} } : g; };
 const choukaiPool = async (pk) => { const d = await dat(`./choukai/paket/n5-p${pk}.json`); return (d && d.sections && d.sections[0] && d.sections[0].items) || []; };
 const CK_PK = { ir0: 901, ir1: 902, ir2: 903, sim: 904 };
@@ -135,14 +138,15 @@ async function tesKotoba(lv, bab, n) {
   const semua = (await kosOf(lv)).filter(katabersih);
   const dlm = diCakupan(semua, bab);
   const kata = giliran(satuBab(bab) ? [dlm] : shuffle(perBab(dlm)), n);
+  const F = await fotoD();
   const salah = (w, kunci, f, syarat = () => true) => { let s = pengecoh(dlm.filter(x => x.kata !== w.kata && x.kana !== w.kana && pendek(x.arti) !== pendek(w.arti) && syarat(x)), kunci, f); if (s.length < 3) s = pengecoh(semua.filter(x => x.kana !== w.kana && pendek(x.arti) !== pendek(w.arti) && syarat(x)), kunci, f); return s; };
-  return kata.map((w, i) => {
+  return kata.map((w, i) => denganFoto((() => {
     const cat = { sec: "kotoba", bab: w.bab, n: `${w.kata}（${w.kana}）= ${pendek(w.arti)}` };
     const t = i % 3;
     if (t === 1) return withOpts(`Bahasa Jepangnya “${pendek(w.arti)}” adalah…`, [w.kata, ...salah(w, w.kata, x => x.kata)], 0, cat);
     if (t === 2 && hasKanji(w.kata)) return withOpts(`「${w.kata}」 cara bacanya…`, [w.kana, ...salah(w, w.kana, x => x.kana, x => hasKanji(x.kata))], 0, cat);
     return withOpts(`「${w.kata}」 artinya…`, [pendek(w.arti), ...salah(w, pendek(w.arti), x => pendek(x.arti))], 0, cat);
-  });
+  })(), F, w));
 }
 async function tesKanji(lv, bab, n) {
   const semua = await kanjiOf(lv), G = await gambarD();
@@ -207,7 +211,7 @@ export async function paketPenuh(lv, jenis, ke) {
   if (!_penuhCache[kunci]) {
     const sek = TES_JENIS[jenis][0];
     const buat = { kotoba: tesKotoba, kanji: tesKanji, bunpou: tesBunpou, hyougen: tesHyougen };
-    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), tryoutD()]);
+    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), tryoutD(), fotoD()]);
     setSeed(`penuh|${kunci}`);
     const semua = await buat[sek](lv, 0, N_PENUH * 3 + (sek === "hyougen" ? 12 : 8));
     unseed();
@@ -222,7 +226,7 @@ export async function paketTes(lv, bab, jenis) {
   if (jenis === "c" || jenis === "d") return satuBab(bab) || bab === 0 ? [] : (jenis === "c" ? tesChoukai : tesDokkai)(lv, bab);
   if (!_tesCache[kunci]) {
     const buat = { kotoba: tesKotoba, kanji: tesKanji, bunpou: tesBunpou, hyougen: tesHyougen };
-    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), tryoutD()]);   // muat dulu supaya acakan berbenih tidak terputus
+    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), tryoutD(), fotoD()]);   // muat dulu supaya acakan berbenih tidak terputus
     const out = [];
     for (const sek of TES_JENIS[jenis]) { setSeed(`${kunci}|${sek}`); out.push(...await buat[sek](lv, bab, jumlahTes(bab, jenis, sek))); }
     unseed(); _tesCache[kunci] = out;
@@ -248,23 +252,24 @@ async function paketBab(lv, blok, p) {
   const kosKj = kosPool.filter(w => hasKanji(w.kata)), kosAll = semua.filter(w => hasKanji(w.kata));
   const dipakai = new Set();
   const ambil = (arr) => { const w = arr.find(x => !dipakai.has(x.kata)); if (w) dipakai.add(w.kata); return w; };
-  const G = await gambarD();
+  const G = await gambarD(), F = await fotoD();
   const adaG = (w) => G.w[w.kata] || G.w[w.kata.replace(/^お/, "")];
   const gAll = semua.filter(adaG);
   const gPool = kosPool.filter(adaG);
+  const foto = (q, w) => denganFoto(q, F, w);
   const tipeKos = ["gA", "gB", "gA", "gB", "gA", "gB", "gA", "kanji"];
   tipeKos.forEach(t => {
     if (t === "gA" || t === "gB") {
       const w = ambil(gPool.length ? gPool : gAll.filter(x => !dipakai.has(x.kata)).slice(0, 40)) || ambil(gAll); if (!w) return;
       const e = adaG(w);
       const lain = pick(gAll.filter(x => adaG(x) !== e), 3);
-      if (t === "gA") out.push(withOpts("Gambar ini disebut apa dalam bahasa Jepang?", [w.kata, ...lain.map(x => x.kata)], 0, { sec: "kotoba", emo: e, n: `${e} = ${w.kata}（${w.kana}）${pendek(w.arti)}` }));
+      if (t === "gA") out.push(denganFoto(withOpts("Gambar ini disebut apa dalam bahasa Jepang?", [w.kata, ...lain.map(x => x.kata)], 0, { sec: "kotoba", emo: e, n: `${e} = ${w.kata}（${w.kana}）${pendek(w.arti)}` }), F, w));
       else out.push(withOpts(`「${w.kata}」 yang mana?`, [emoPic(e), ...lain.map(x => emoPic(adaG(x)))], 0, { sec: "kotoba", n: `${w.kata}（${w.kana}）= ${e} ${pendek(w.arti)}` }));
       return;
     }
-    if (t === "arti") { const w = ambil(kosPool); if (!w) return; const salah = pick(semua.filter(x => pendek(x.arti) !== pendek(w.arti)), 3); out.push(withOpts(`「${w.kata}」 artinya…`, [pendek(w.arti), ...salah.map(x => pendek(x.arti))], 0, { sec: "kotoba", n: `${w.kata}（${w.kana}）= ${pendek(w.arti)}` })); }
-    else if (t === "baca") { const w = ambil(kosKj) || ambil(kosPool); if (!w) return; const base = kosAll.length > 6 ? kosAll : semua; const salah = pick(base.filter(x => x.kana !== w.kana), 3); out.push(withOpts(`「${w.kata}」 cara bacanya…`, [w.kana, ...salah.map(x => x.kana)], 0, { sec: "kotoba", n: `${w.kata} dibaca ${w.kana} (${pendek(w.arti)})` })); }
-    else { const w = ambil(kosKj) || ambil(kosPool); if (!w) return; const base = kosAll.length > 6 ? kosAll : semua; const salah = pick(base.filter(x => x.kata !== w.kata), 3); out.push(withOpts(`「${w.kana}」 ditulis dengan…`, [w.kata, ...salah.map(x => x.kata)], 0, { sec: "kotoba", n: `${w.kana} = ${w.kata} (${pendek(w.arti)})` })); }
+    if (t === "arti") { const w = ambil(kosPool); if (!w) return; const salah = pick(semua.filter(x => pendek(x.arti) !== pendek(w.arti)), 3); out.push(foto(withOpts(`「${w.kata}」 artinya…`, [pendek(w.arti), ...salah.map(x => pendek(x.arti))], 0, { sec: "kotoba", n: `${w.kata}（${w.kana}）= ${pendek(w.arti)}` }), w)); }
+    else if (t === "baca") { const w = ambil(kosKj) || ambil(kosPool); if (!w) return; const base = kosAll.length > 6 ? kosAll : semua; const salah = pick(base.filter(x => x.kana !== w.kana), 3); out.push(foto(withOpts(`「${w.kata}」 cara bacanya…`, [w.kana, ...salah.map(x => x.kana)], 0, { sec: "kotoba", n: `${w.kata} dibaca ${w.kana} (${pendek(w.arti)})` }), w)); }
+    else { const w = ambil(kosKj) || ambil(kosPool); if (!w) return; const base = kosAll.length > 6 ? kosAll : semua; const salah = pick(base.filter(x => x.kata !== w.kata), 3); out.push(foto(withOpts(`「${w.kana}」 ditulis dengan…`, [w.kata, ...salah.map(x => x.kata)], 0, { sec: "kotoba", n: `${w.kana} = ${w.kata} (${pendek(w.arti)})` }), w)); }
   });
   // kanji (6): arti & baca kata gabungan
   const kjG = kjAll.filter(x => G.k[x.k]);
@@ -411,7 +416,7 @@ function daftarTryout(T) {
     x.nama = g === "latihan" ? `Hyougen ${out.latihan.length + 1}` : ft ? `Full Test ${+ft[1]}` : p.id === "sulit01" ? "Tes Sulit" : `Paket Awal ${i + 1}`;
     out[g].push(x);
   });
-  for (let p = 0; p < nSim; p++) out.lama.push({ kode: `sim${p}`, nama: `Simulasi ${p + 1}`, ket: p === 4 ? "Soal acak (ulangan Simulasi 1)" : "Soal acak dari bank", audioKurang: false });
+  // Simulasi acak 1–5 tidak ditampilkan lagi (diganti Full Test 41–45); rute sim{n} lama tetap bisa dibuka.
   out.lama.sort((a, b) => urutLama(b) - urutLama(a));   // yang paling baru dulu
   return out;
 }

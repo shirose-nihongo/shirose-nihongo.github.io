@@ -9,7 +9,7 @@ V|pakai|うるさいので、テレビの 音を（　）くれませんか。|�
 V|pakai|雨が 降りそうなので、洗濯物を（　）ください。|取り込んで~masukkan jemuran~洗濯物を取り込む.|取り替えて~tukar~Tidak sesuai.|取り出して~keluarkan~Dari dalam wadah.|受け取って~terima~Tidak sesuai.
 @|rumah 🌧️|jft-k11
 V|pakai|このシャワーは お湯が 出るまで 少し 時間が（　）。|かかります~memakan waktu~時間がかかる.|とまります~berhenti~Tidak sesuai.|のびます~memanjang~Tidak sesuai.|すぎます~berlalu~Perlu が konteks lain.
-@|rumah 🚿|jft-h36
+@|rumah 🚿
 V|baca|「【玄関】で くつを ぬいで ください。」【玄関】の 読み方は どれですか。|げんかん~pintu masuk~玄 = げん, 関 = かん.|けんかん~bacaan keliru~玄 = げん.|げんがん~bacaan keliru~関 = かん.|げんきん~uang tunai~Itu 現金.
 @|genkan 🚪|jft-h37
 V|baca|「毎月の【光熱費】は どのくらいですか。」【光熱費】の 読み方は どれですか。|こうねつひ~biaya listrik dan gas~光熱費 = こうねつひ.|こうねつび~bacaan keliru~費 = ひ.|ひかりねつひ~bacaan keliru~光 di sini こう.|こうつうひ~biaya transport~Itu 交通費.
@@ -41,6 +41,6 @@ L|市の水道の人が電話で説明しています。|男：水もれの修�
 L|姉と弟が話しています。|男：お母さんの誕生日、プレゼント何にする？ / 女：エプロンは？ / 男：去年あげたよ。 / 女：あ、そうか。じゃあ、部屋に置く花は？ / 男：いいね。それにしよう。|プレゼントは 何に しましたか。|花~bunga~Disepakati.|エプロン~celemek~Sudah tahun lalu.|かばん~tas~Tidak disebut.|服~baju~Tidak disebut.
 @|rumah 💐|jft-c24
 L|ごみ置き場で話しています。|男：これは燃えるごみですか。 / 女：ペットボトルは違いますよ。ふたを取って、水曜日に出してください。|ペットボトルは どう しますか。|ふたを 取って、水曜日に 出す~lepas tutup, buang Rabu~Sesuai.|燃える ごみの 日に 出す~hari sampah bakar~Salah.|ふたを つけたまま 出す~dengan tutup~Salah.|いつでも 出せる~kapan saja~Salah.
-@|rumah ♻️|jft-h35
+@|rumah ♻️
 L|町内会の人が話しています。|女：来月の防災訓練は、第一日曜日の10時からです。小学校の校庭で行います。参加できる人は、軍手と飲み物を持って来てください。雨の場合は体育館に変わります。|雨の 日は どこで しますか。|体育館~gedung olahraga~Sesuai.|校庭~lapangan sekolah~Bila tidak hujan.|公園~taman~Tidak.|中止~batal~Tidak batal.
 @|taman 🧯

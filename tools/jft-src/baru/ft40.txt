@@ -1,0 +1,86 @@
+# Pos, bank & urusan administrasi | standar
+V|arti|「この 書類は 本日中に 提出して ください」と 同じ 意味は どれですか。|この 書類は きょうの うちに 出して ください。~Serahkan hari ini juga.~本日中 = selama hari ini.|この 書類は あした 受け取って ください。~Ambil besok.~Tidak sesuai.|この 書類は 本の 中に 入れて ください。~Masukkan ke dalam buku.~本日 bukan buku.|この 書類は 今週中に 直して ください。~Perbaiki minggu ini.~Waktunya beda.
+@|loket 📄 staf|jft-k03
+V|arti|「手数料は かかりません」と 同じ 意味は どれですか。|お金を 払わなくても いいです。~Tidak perlu bayar.~かからない = tidak dikenai.|お金を 先に 払います。~Bayar dulu.~Berlawanan.|時間が あまり かかりません。~Tidak makan waktu.~Ini soal biaya, bukan waktu.|手で 数えなくても いいです。~Tak perlu dihitung tangan.~手数料 = biaya layanan.
+@|loket 💴 staf
+V|arti|「ご本人以外は 受け取れません」と 同じ 意味は どれですか。|その 人 自身しか もらえません。~Hanya orangnya sendiri yang bisa menerima.~以外は〜ない = hanya.|家族なら だれでも もらえます。~Keluarga siapa pun bisa.~Berlawanan.|本は 受け取る ことが できません。~Buku tidak bisa diterima.~本人 bukan buku.|本人は もらう ことが できません。~Orangnya tidak bisa.~Terbalik.
+V|pakai|銀行の 機械で お金を 友だちに（　）ます。|振り込み~mentransfer~お金を振り込む.|払い戻し~pengembalian uang~Arah uangnya kembali ke kita.|両替し~menukar pecahan~Tidak memakai 友だちに.|引き出し~menarik uang~Uang diambil, bukan dikirim.
+@|loket 🏧|jft-h73
+V|pakai|引っ越したので、市役所で 住所の 変更の（　）を します。|手続き~prosedur~手続きをする.|手伝い~bantuan~Tidak sesuai.|手紙~surat~Tidak memakai 変更の.|手首~pergelangan tangan~Tidak sesuai.
+@|loket 🏠 staf
+V|pakai|この 紙の 太い 線の 中に、名前と 住所を（　）ください。|記入して~mengisi~記入する = menulis di formulir.|輸入して~mengimpor~Tidak sesuai.|入学して~masuk sekolah~Tidak sesuai.|収入して~tidak lazim~収入 tidak dipakai sebagai kata kerja.
+@|loket ✍️ staf
+V|baca|「【郵便局】で 荷物を 送ります。」【郵便局】の 読み方は どれですか。|ゆうびんきょく~kantor pos~郵便局 = ゆうびんきょく.|ゆびんきょく~bunyi pendek~ゆう panjang.|ゆうびんきく~bacaan keliru~局 = きょく.|ゆうそうきょく~bacaan keliru~郵送 = pengiriman pos.
+@|loket 📮 staf|jft-h72
+V|baca|「【身分証】を 見せて ください。」【身分証】の 読み方は どれですか。|みぶんしょう~tanda pengenal~身分証 = みぶんしょう.|しんぶんしょう~bacaan keliru~身 di sini み.|みぶんしょ~bunyi pendek~証 = しょう.|みわけしょう~bacaan keliru~分 di sini ぶん.
+@|loket 🪪 staf
+V|baca|「毎月 25日に【給料】が 入ります。」【給料】の 読み方は どれですか。|きゅうりょう~gaji~給料 = きゅうりょう.|きゅうりょ~bunyi pendek~料 = りょう.|きゅうしょく~makan siang sekolah~Itu 給食.|きゅうけい~istirahat~Itu 休憩.
+V|tulis|「ここに 名前を【かいて】ください。」【かいて】を 漢字で 書くと どれですか。|書いて~menulis~書く.|画いて~tidak lazim~画く jarang dipakai untuk nama.|聞いて~mendengar~聞 = dengar.|描いて~menggambar~描く untuk gambar.
+@|loket 🖊️ staf
+V|tulis|「この 荷物を【おくりたい】です。」【おくりたい】を 漢字で 書くと どれですか。|送りたい~ingin mengirim~送る.|迭りたい~tulisan keliru~迭 bentuknya mirip.|返りたい~tulisan keliru~返 = kembali.|逆りたい~tulisan keliru~逆 = terbalik.
+@|loket 📦 staf|jft-h72
+V|tulis|「銀行の【こうざ】を 作ります。」【こうざ】を 漢字で 書くと どれですか。|口座~rekening~口座.|講座~kursus~Bunyinya sama, artinya kuliah/kursus.|口坐~tulisan keliru~Memakai 座.|工座~tulisan keliru~工 = pekerjaan.
+@|loket 🏦 staf|jft-h73
+G|この 書類は ボールペンで 書く（　）なって います。|ことに~aturannya~ことになっている = sudah jadi aturan.|ように~agar~ようになっている untuk fungsi, bukan aturan ini.|ために~demi~Tidak sesuai.|そうに~tampak~Tidak sesuai.
+G|はんこを 忘れた（　）、また 市役所へ 行かなければ なりませんでした。|ので~karena~Alasan.|のに~padahal~Hubungannya bukan pertentangan.|ながら~sambil~Tidak sesuai.|まま~dalam keadaan~Tidak memberi alasan.
+G|番号が 呼ばれる（　）、この いすで お待ち ください。|まで~sampai~呼ばれるまで = sampai dipanggil.|までに~paling lambat~までに untuk batas waktu satu tindakan.|あとで~sesudah~Harus bentuk た.|ながら~sambil~Tidak sesuai.
+G|銀行は 3時に 閉まるので、早く 行った（　）いいですよ。|ほうが~lebih baik~たほうがいい.|ことが~pernah~ことがいい tidak lazim.|ままで~tetap~Tidak sesuai.|とおり~sesuai~Tidak sesuai.
+G|見本の（　）書けば、まちがいません。|とおりに~sesuai contoh~見本のとおりに.|ために~demi~Tidak sesuai.|あいだに~selama~Tidak sesuai.|かわりに~sebagai ganti~Maknanya tidak cocok.
+G|通帳を なくして（　）。どうしたら いいですか。|しまいました~terlanjur~てしまう untuk hal yang disesalkan.|おきました~sudah disiapkan~ておく untuk persiapan.|みました~mencoba~てみる untuk mencoba.|ありました~sudah ada~Tidak dipakai di sini.
+G|カードを 作るには、写真が（　）なりません。|なければ~harus ada~なければならない.|なくても~tidak ada pun~Tidak membentuk keharusan.|ないで~tanpa~Tidak sesuai.|ないのに~padahal tidak ada~Tidak sesuai.
+E|郵便局で、荷物が いつ 着くか 知りたいです。何と 言いますか。|これは いつごろ 届きますか。~Kira-kira kapan sampai?~Menanyakan waktu tiba.|これは いつ 届けましたか。~Kapan Anda mengantarnya?~Barang belum dikirim.|いつでも 届けて あげます。~Saya antar kapan saja.~Itu ucapan pengirim.
+@|loket 📦 staf|jft-h72
+E|銀行の 機械の 使い方が わかりません。係の 人に 何と 言いますか。|すみません、使い方を 教えて いただけますか。~Bisa ajari cara pakainya?~Minta tolong dengan sopan.|この 機械は 使い方が 悪いですね。~Mesin ini jelek ya.~Mengeluh.|使い方を 教えて あげましょうか。~Mau saya ajari?~Menawarkan, bukan meminta.
+@|loket 🏧 staf|jft-h73
+E|窓口で 番号を 呼ばれましたが、聞こえませんでした。何と 言いますか。|すみません、今の 番号を もう一度 お願いします。~Tolong ulangi nomornya.~Minta diulang.|番号を 呼ばないで ください。~Jangan panggil.~Tidak sesuai.|もう一度 呼んで あげます。~Saya panggilkan lagi.~Terbalik.
+@|loket 🔢 staf
+E|宅配の 人が 荷物を 持って 来ました。サインを した あと、何と 言いますか。|ありがとうございました。ご苦労さまです。~Terima kasih, sudah repot-repot.~Berterima kasih pada pengantar.|お待たせして いただきます。~Tidak bermakna.~Salah bentuk.|いらっしゃいませ。~Selamat datang (toko).~Ucapan pelayan toko.
+@|genkan 📦 staf|jft-h34
+E|書類の 書き方を まちがえました。新しい 紙が ほしいです。何と 言いますか。|まちがえて しまったので、もう 一枚 いただけますか。~Saya salah, boleh minta satu lagi?~Alasan + permintaan sopan.|紙を もう 一枚 あげますか。~Mau memberi selembar lagi?~Arahnya salah.|この 紙は まちがって いますよ。~Kertas ini salah lho.~Menyalahkan petugas.
+@|loket 📝 staf
+E|身分証を 見せるように 言われましたが、家に 忘れました。何と 言いますか。|すみません、家に 忘れて しまいました。あした 持って 来ても いいですか。~Ketinggalan, boleh saya bawa besok?~Jujur dan minta izin.|身分証は 見なくても いいですよ。~Tidak usah dilihat.~Tidak pantas.|あした 忘れて 来ます。~Besok akan saya lupakan.~Tidak masuk akal.
+@|loket 🪪 staf
+E|混んでいる 窓口で、列の 最後が どこか 聞きます。何と 言いますか。|すみません、ここが 列の 最後ですか。~Apakah ini ujung antrean?~Memastikan ujung antrean.|列の 最後に して ください。~Jadikan saya terakhir.~Bukan pertanyaan.|最後まで 並びましょうか。~Mau antre sampai akhir?~Tidak sesuai.
+@|loket 🚶|jft-k67
+L|郵便局の窓口で話しています。|女：この箱を大阪まで送りたいんですが。 / 男：普通なら800円で、あさって着きます。速達なら1,200円で、あした着きます。 / 女：誕生日があさってなので、普通で大丈夫です。|女の人は いくら 払いますか。|800円~800 yen~Memilih biasa.|1,200円~1.200 yen~Itu kilat.|2,000円~2.000 yen~Tidak dijumlahkan.|400円~400 yen~Itu hanya selisih.
+@|loket 📦 staf|jft-h72
+L|銀行で話しています。|男：口座を作りたいんですが、何が要りますか。 / 女：在留カードとはんこをお願いします。サインでも作れますので、はんこはなくても結構です。携帯電話の番号も必要です。 / 男：在留カードと電話はあります。|男の人は きょう どう なりますか。|口座を 作る ことが できる~bisa membuka rekening~Tanda tangan boleh, cap tidak wajib.|はんこが ないので 作れない~tidak bisa karena tak ada cap~Cap tidak wajib.|電話番号が ないので 作れない~tidak ada nomor~Ia punya.|在留カードを 取りに 帰る~pulang ambil kartu~Ia membawanya.
+@|loket 🏦 staf|jft-h73
+L|市役所の受付で話しています。|女：引っ越しの届けはどこですか。 / 男：2階の3番窓口です。先に、あの台の上の紙に記入してから行ってください。番号の札は2階で取ってください。 / 女：わかりました。|女の人は まず 何を しますか。|台の ところで 紙に 書く~mengisi formulir di meja~Sesuai urutan.|2階で 番号の 札を 取る~ambil nomor di lantai 2~Sesudah mengisi.|3番窓口に 並ぶ~antre di loket 3~Belakangan.|はんこを 買いに 行く~beli cap~Tidak disebut.
+@|loket 🏠 staf|jft-c25
+L|会社で二人が話しています。|男：銀行に行くんだけど、何か用事ある？ / 女：じゃあ、この封筒を出してもらえますか。切手はもう貼ってあります。銀行のとなりにポストがありますから。 / 男：いいよ。|男の人は 女の人の ために 何を しますか。|封筒を ポストに 入れる~memasukkan amplop ke kotak pos~Sesuai.|切手を 買って 貼る~beli dan tempel perangko~Sudah ditempel.|銀行で お金を おろす~tarik uang~Tidak diminta.|郵便局の 窓口で 払う~bayar di loket~Tidak perlu.
+@|kantor ✉️|jft-c01
+L|電話で宅配の会社の人と話しています。|女：きょうの荷物ですが、夕方まで留守なんです。 / 男：夜の6時から8時、またはあしたの午前中にお届けできます。 / 女：今夜は8時過ぎに帰るので、あしたの朝、お願いします。|荷物は いつ 届きますか。|あしたの 午前~besok pagi~Sesuai.|今夜 6時から 8時~malam ini~Ia belum pulang.|きょうの 夕方~sore ini~Sedang tidak di rumah.|あしたの 夜~besok malam~Tidak disebut.
+@|telepon 📦
+L|アパートの前で話しています。|男：郵便受けにこんな紙が入っていたんですが。 / 女：ああ、不在票ですね。留守の間に荷物が来たんです。そこの番号に電話するか、下のコードを使えば、もう一度届けてもらえますよ。|男の人は どうすれば 荷物を もらえますか。|もう一度 届けるように 頼む~minta diantar ulang~Sesuai.|紙を 郵便受けに 戻す~kembalikan kertas~Tidak membantu.|市役所へ 行く~ke balai kota~Tidak disebut.|となりの 人から もらう~ambil dari tetangga~Tidak disebut.
+@|rumah 📬
+L|銀行の機械の前で話しています。|女：すみません、お金が出てこないんです。 / 男：画面を見せてください。ああ、暗証番号を2回まちがえていますね。もう1回まちがえるとカードが使えなくなりますから、番号を確かめてからにしてください。|女の人は このあと 何を した ほうが いいですか。|番号を よく 確かめる~memastikan PIN dulu~Sesuai.|すぐ もう 一度 押す~tekan lagi segera~Berisiko terblokir.|新しい カードを 作る~buat kartu baru~Belum terblokir.|別の 銀行へ 行く~ke bank lain~Tidak disebut.
+@|loket 🏧 staf
+L|市役所でアナウンスをしています。|男：お知らせします。昼の12時から1時まで、2番の税金の窓口はお休みです。住所の届けの1番窓口は、昼もあいています。税金の相談の方は1時以降にお願いします。|12時半に できる ことは どれですか。|住所の 届けを 出す~lapor alamat~Loket 1 buka.|税金の 相談を する~konsultasi pajak~Loket 2 tutup.|どの 窓口も 使えない~semua tutup~Loket 1 buka.|2番窓口で お金を 払う~bayar di loket 2~Tutup.
+@|loket 📢|jft-c30
+L|郵便局で話しています。|男：この手紙、外国まで何日ぐらいかかりますか。 / 女：航空便なら1週間ぐらい、船便なら2か月ぐらいです。 / 男：船は安いんですよね。でも来月の初めには届いてほしいな。きょうは20日だから、飛行機にします。|男の人は どうして 航空便に しましたか。|早く 届いて ほしいから~ingin cepat sampai~Sesuai.|航空便の ほうが 安いから~lebih murah~Yang murah kapal.|船便が ないから~tidak ada kapal~Ada.|重い 荷物だから~barang berat~Ini surat.
+@|loket ✈️ staf|jft-c26
+L|会社の人が新しい社員に説明しています。|女：給料の口座の紙は、金曜日までに事務の山本さんに出してください。通帳のコピーも付けてください。通帳の原本は要りません。|何を 出しますか。|口座の 紙と 通帳の コピー~formulir dan fotokopi buku tabungan~Sesuai.|口座の 紙と 通帳の 本物~formulir dan buku asli~Asli tidak perlu.|通帳の コピーだけ~hanya fotokopi~Formulir juga.|銀行の カード~kartu bank~Tidak disebut.
+@|kantor 📄|jft-c01
+L|コンビニで話しています。|男：電気代を払いたいんですが、このカードは使えますか。 / 女：申し訳ありません。公共料金は現金だけなんです。 / 男：じゃあ、そこの機械でお金をおろして来ます。|男の人は このあと 何を しますか。|機械で 現金を おろす~tarik tunai di mesin~Sesuai.|カードで 払う~bayar dengan kartu~Tidak bisa.|銀行の 窓口へ 行く~ke loket bank~Tidak disebut.|払うのを やめて 帰る~pulang tanpa bayar~Ia akan kembali.
+@|toko 💴 staf|jft-c13
+L|友だちが二人で話しています。|女：国にお金を送りたいんだけど、銀行は手数料が高くて。 / 男：僕はスマホのサービスを使ってる。安いけど、最初の登録に3日ぐらいかかるよ。 / 女：急がないから、それにする。登録の仕方、教えて。|女の人は どう やって お金を 送りますか。|スマホの サービスを 使う~memakai layanan ponsel~Sesuai.|銀行の 窓口で 送る~lewat loket bank~Biayanya mahal.|友だちに 持って 行って もらう~titip teman~Tidak disebut.|郵便で 現金を 送る~kirim tunai via pos~Tidak disebut.
+@|rumah 📱|jft-c24
+F|notice|🏦|年末年始の 営業について|みどり銀行 駅前支店|窓口=12月31日から1月3日まで休業します;ATM=1月1日は終日停止し、ほかの日は8:00〜19:00に利用できます;手数料=12月31日と1月2日・3日は一回220円かかります;振込=休業中の振込の手続きは、1月4日の扱いになります;注意事項=混雑が予想されますので、お早めに御利用ください。|駐車場は 年末年始も 利用できます。
+Q|ATMが 一日中 使えないのは いつですか。|1月1日~1 Januari~Tertulis dihentikan.|12月31日~31 Desember~Bisa, ada biaya.|1月4日~4 Januari~Sudah buka.
+Q|1月2日に 振り込みの 手続きを すると、どう なりますか。|4日の 扱いに なる~diproses tanggal 4~Sesuai.|2日に すぐ 届く~sampai hari itu~Tidak.|手続きが できなく なる~tidak bisa~Hanya diproses belakangan.
+F|rules|📮|荷物を 送る前に|青葉郵便局|重さ=一つ25kgまで;大きさ=縦・横・高さの合計が170cmまで;送れない物=現金・生き物・火薬類。スプレー缶は航空便では送れません;伝票=送り先と差出人の電話番号を必ず記入してください;注意事項=内容品の表示が不正確な場合は、引受けをお断りすることがあります。|切手は 窓口の 横で 売って います。
+Q|送る ことが できる 荷物は どれですか。|20kgで 合計150cmの 服の 箱~pakaian 20 kg, total 150 cm~Dalam batas.|28kgの 本の 箱~buku 28 kg~Melebihi 25 kg.|現金を 入れた 小さい 箱~uang tunai~Dilarang.
+Q|伝票に 必ず 書くのは 何ですか。|両方の 電話番号~nomor telepon keduanya~Sesuai.|荷物を 買った 店~toko asal~Tidak tertulis.|自分の 誕生日~tanggal lahir~Tidak tertulis.
+F|schedule|🏛️|窓口の 受付時間|ひかり市役所|平日=8:30〜17:15;水曜日=住民の届けと証明書の窓口のみ19:00まで延長;第2土曜日=9:00〜12:00（証明書の発行のみ）;日曜・祝日=閉庁;注意事項=延長時間中は、税金及び保険の相談は受け付けておりません。|食堂は 地下1階に あります。
+Q|水曜日の 午後6時に できる ことは どれですか。|住所の 届けを 出す~lapor alamat~Loket warga diperpanjang.|税金の 相談を する~konsultasi pajak~Tidak dilayani.|保険の 相談を する~konsultasi asuransi~Tidak dilayani.
+Q|第2土曜日に できる ことは 何ですか。|証明書を もらう~mengambil surat keterangan~Sesuai.|引っ越しの 届けを 出す~lapor pindah~Hanya penerbitan surat.|午後に 相談する~konsultasi sore~Hanya sampai 12.
+F|mail|✉️|件名：荷物の お届けに ついて|はやぶさ便|内容=ご注文の荷物をお届けしましたが、ご不在でした;保管=営業所で今月18日まで保管します;再配達=17日の18時までに申し込めば、18日中にお届けします;受け取り=営業所で受け取る場合は身分証をお持ちください;注意事項=保管期限を過ぎた荷物は、差出人に返送いたします。|このメールに 返信しないで ください。
+Q|営業所で 荷物を もらう とき、何が 必要ですか。|身分証~tanda pengenal~Tertulis.|現金 220円~uang 220 yen~Tidak tertulis.|差出人の 手紙~surat pengirim~Tidak tertulis.
+Q|19日に なっても 受け取らない 場合、荷物は どう なりますか。|送った 人に 戻される~dikembalikan ke pengirim~Lewat batas simpan.|もう一度 届けられる~diantar ulang~Tidak otomatis.|営業所で ずっと 保管される~disimpan terus~Hanya sampai 18.
+F|memo|📝|グエンさんへ|事務の 山本より|用件=通勤手当の書類についてお知らせします;提出物=記入した申請書と、電車の定期券のコピー;期限=今月20日（金）の17時まで;提出先=私の机の上の青い箱（留守でも入れてください）;注意事項=期限に遅れた場合、手当の支給は翌々月からになります。|書き方の 見本は 掲示板に あります。
+Q|何を 出しますか。|申請書と 定期券の コピー~formulir dan fotokopi tiket langganan~Sesuai.|申請書と 通帳の コピー~fotokopi buku tabungan~Tidak tertulis.|定期券の 本物だけ~tiket asli saja~Yang diminta fotokopi.
+Q|山本さんが 席に いない とき、どうしますか。|青い 箱に 入れる~masukkan ke kotak biru~Tertulis.|帰って くるまで 待つ~tunggu~Tidak perlu.|となりの 人に 渡す~titip ke sebelah~Tidak tertulis.
+F|poster|⚠️|そのメール、ほんとうですか|ひかり警察署|例=「荷物を預かっています」「口座が止まります」などの文で、知らないページを開かせます;守ること=メールのリンクは開かない・暗証番号やカードの番号を入力しない;確認=心配なときは、会社の公式の電話番号に自分で問い合わせてください;入力してしまった場合=すぐにカードの会社か銀行に連絡してください;注意事項=警察や銀行の職員が暗証番号を尋ねることは決してありません。|相談は 無料です。
+Q|「口座が 止まります」という メールが 来たら、どうしますか。|リンクを 開かず、公式の 番号で 確かめる~jangan buka tautan, cek ke nomor resmi~Sesuai.|リンクを 開いて 番号を 入れる~buka dan isi PIN~Dilarang.|メールの 番号に すぐ 電話する~telepon nomor di email~Harus nomor resmi.
+Q|番号を 入力して しまった 場合、まず 何を しますか。|銀行か カードの 会社に 連絡する~hubungi bank atau perusahaan kartu~Tertulis.|一週間 様子を 見る~tunggu seminggu~Harus segera.|もう一度 入力し直す~isi ulang~Berbahaya.

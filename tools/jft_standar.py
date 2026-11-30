@@ -63,7 +63,7 @@ def baca(f, pid):
         elif c[0] == '@':
             assert akhir and len(c) in (2, 3), l
             akhir['g'] = c[1]
-            if len(c) == 3: assert re.fullmatch(r'jft-[chk]\d\d', c[2]), l; akhir['pic'] = c[2]
+            if len(c) == 3: assert re.fullmatch(r'jft-[chkpgb]\d\d', c[2]), l; akhir['pic'] = c[2]
         else: raise SystemExit('baris tak dikenal: ' + l)
     assert len(V) == 12 and len(L) == 12 and sorted(jenis) == sorted(['arti', 'pakai', 'baca', 'tulis'] * 3), (pid, len(V), len(L), jenis)
     assert sum('g' in q for q in V) >= 7 and all('g' in q for q in L), (pid, 'gambar kurang')
@@ -116,6 +116,15 @@ for p in T['paket']:
         elif q['sec'] == 'conv' and ungkapan(q):
             for r, k in SITUASI:
                 if re.search(r, q['q']): q['pic'] = 'jft-' + k; break
+# ---- 4b. pasangan foto yang dipilih manual per soal kosakata & ungkapan (semua paket, termasuk Paket 1-3 & Hyougen) ----
+PETA = json.load(open('tools/jft_gambar_peta.json', encoding='utf-8'))
+for p in T['paket']:
+    for q in p['soal']:
+        kunci = q.get('say') if q['sec'] == 'listening' else q['q']     # choukai: dikunci per naskah
+        if q['sec'] in ('vocab', 'conv', 'listening') and not q.get('pic') and kunci in PETA:
+            v = PETA[kunci]
+            if v.startswith('g:'): q.setdefault('g', v[2:])     # belum ada foto: adegan SVG buatan sendiri
+            else: q['pic'] = v
 for p in T['paket']:
     for q in p['soal']:
         q.pop('img', None)

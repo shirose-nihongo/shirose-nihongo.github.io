@@ -1,0 +1,87 @@
+# Perjalanan & penginapan | standar
+V|arti|「この 部屋は 満室です」と 同じ 意味は どれですか。|あいて いる 部屋が ありません。~Kamar penuh.~満室 = penuh.|あいて いる 部屋が たくさん あります。~Banyak kamar kosong.~Berlawanan.|この 部屋は とても 広いです。~Kamar luas.~Tidak sesuai.|この 部屋は そうじが まだです。~Belum dibersihkan.~Tidak disebut.
+@|loket 🏨 staf|jft-h71
+V|arti|「料金は 前払いです」と 同じ 意味は どれですか。|お金は 先に 払う ことに なって います。~Bayar di muka.~前払い = bayar dulu.|お金は 帰る ときに 払います。~Bayar saat pulang.~Itu 後払い.|お金は 払わなくて いいです。~Gratis.~Berlawanan.|お金は 前の 人が 払いました。~Orang sebelumnya yang bayar.~前 di sini soal waktu.
+@|loket 💴 staf
+V|arti|「出発まで まだ 余裕が あります」と 同じ 意味は どれですか。|出発の 時間まで 十分な 時間が あります。~Waktu masih longgar.~余裕 = kelonggaran.|もう すぐ 出発の 時間に なります。~Sebentar lagi berangkat.~Berlawanan.|出発は もう 終わりました。~Sudah berangkat.~Tidak sesuai.|出発の 時間は まだ 決まって いません。~Belum ditentukan.~Tidak sesuai.
+@|stasiun ⌚
+V|pakai|旅行の 前に、インターネットで ホテルを（　）しました。|予約~memesan~ホテルを予約する.|予習~belajar sebelum kelas~Untuk pelajaran.|予報~prakiraan~Untuk cuaca.|予定~rencana~Tidak dipakai untuk memesan.
+@|rumah 💻
+V|pakai|大きい 荷物は、フロントに（　）ことが できます。|預ける~menitipkan~荷物を預ける.|預かる~dititipi~Dilakukan pihak hotel.|預金する~menabung~Untuk uang di bank.|任せる~menyerahkan urusan~Tidak lazim untuk titip barang.
+@|loket 🧳 staf|jft-h71
+V|pakai|電車を まちがえたので、次の 駅で（　）ました。|乗り換え~pindah kereta~乗り換える.|乗り遅れ~tertinggal~Bukan tindakan yang disengaja.|着替え~ganti baju~Untuk pakaian.|書き換え~menulis ulang~Untuk tulisan.
+@|stasiun 🔁|jft-k58
+V|baca|「京都まで【往復】の 切符を 買います。」【往復】の 読み方は どれですか。|おうふく~pulang pergi~往復 = おうふく.|おふく~bunyi pendek~往 = おう.|じゅうふく~bacaan lain~Itu 重複.|かいふく~pulih~Itu 回復.
+@|stasiun 🎫|jft-k56
+V|baca|「【宿泊】は 一泊 8,000円です。」【宿泊】の 読み方は どれですか。|しゅくはく~menginap~宿泊 = しゅくはく.|しゅくぱく~handakuten keliru~泊 = はく di sini.|やどとまり~bacaan keliru~Dibaca on.|しゅうはく~bunyi panjang keliru~宿 = しゅく.
+@|loket 🛏️ staf
+V|baca|「【観光】の 案内所は 駅の 中です。」【観光】の 読み方は どれですか。|かんこう~wisata~観光 = かんこう.|けんがく~peninjauan~Itu 見学.|かんこ~bunyi pendek~光 = こう.|かんひかり~bacaan keliru~光 di sini こう.
+@|stasiun ℹ️
+V|tulis|「新幹線の 席を【よやく】しました。」【よやく】を 漢字で 書くと どれですか。|予約~pemesanan~予約.|予訳~tulisan keliru~訳 = terjemahan.|予役~tulisan keliru~役 = peran.|序約~tulisan keliru~序 = urutan awal.
+V|tulis|「駅から ホテルまで【あるきます】。」【あるきます】を 漢字で 書くと どれですか。|歩きます~berjalan~歩く.|走きます~tulisan keliru~走 = lari.|足きます~tulisan keliru~足 = kaki.|渡きます~tulisan keliru~渡 = menyeberang.
+@|jalan 🚶
+V|tulis|「朝 七時に ホテルを【でます】。」【でます】を 漢字で 書くと どれですか。|出ます~keluar~出る.|山ます~tulisan keliru~山 = gunung.|入ます~tulisan keliru~入 = masuk.|去ます~tulisan keliru~去 dibaca さる.
+@|genkan 🧳
+G|京都へ 行く（　）、どの バスが 便利ですか。|には~untuk~行くには.|のは~hal~Tidak sesuai.|まで~sampai~Tidak sesuai.|ほど~semakin~Tidak sesuai.
+G|この 切符が あれば、一日 何回（　）バスに 乗れます。|でも~berapa pun~何回でも.|しか~hanya~Perlu negatif.|だけ~hanya~Tidak mengikuti 何回 begini.|ほど~sekitar~Tidak sesuai.
+G|旅館に 着いた（　）、すぐ 温泉に 入りました。|あと~sesudah~着いたあと.|まえ~sebelum~Perlu bentuk kamus.|ながら~sambil~Tidak sesuai.|まま~tetap~Maknanya tidak cocok.
+G|有名な 店は こんで いる（　）しれないから、予約しましょう。|かも~mungkin~かもしれない.|とも~juga~Tidak membentuk pola.|にも~bagi~Tidak sesuai.|でも~bahkan~Tidak sesuai.
+G|道に 迷わない（　）、地図を 印刷して 行きます。|ように~agar~ないように.|ことに~diputuskan~Tidak sesuai.|そうに~tampak~Tidak sesuai.|ばかり~hanya~Tidak sesuai.
+G|北海道へは まだ 一度も 行った（　）が ありません。|こと~pengalaman~たことがない.|もの~benda~Tidak membentuk pola pengalaman.|ところ~tempat~Tidak sesuai.|はず~mestinya~Tidak sesuai.
+G|写真を 見ると、また 行き（　）なります。|たく~jadi ingin~行きたくなる.|そうに~tampak~Maknanya lain.|ように~agar~Tidak sesuai.|ながら~sambil~Tidak sesuai.
+E|ホテルの 受付で、泊まりに 来た ことを 伝えます。何と 言いますか。|予約した サリです。チェックインを お願いします。~Saya Sari, sudah pesan, mau check-in.~Menyampaikan dengan jelas.|チェックアウトを して あげます。~Saya check-out-kan.~Tidak sesuai.|いらっしゃいませ。お泊まりですか。~Selamat datang.~Ucapan petugas.
+@|loket 🛎️ staf|jft-h71
+E|チェックインの 前に、荷物だけ 置きたいです。何と 言いますか。|荷物を 先に 預かって いただけますか。~Boleh titip barang dulu?~Meminta dengan sopan.|荷物を 先に 預けて いただけますか。~Maukah Anda menitipkan barang?~Arahnya terbalik.|荷物は 置かないで ください。~Jangan taruh barang.~Tidak sesuai.
+@|loket 🧳 staf
+E|観光地で、知らない 人に 写真を 頼みます。何と 言いますか。|すみません、写真を 撮って いただけませんか。~Bisa tolong fotokan?~Permintaan sopan.|すみません、写真を 撮っても いいですよ。~Boleh kok foto.~Memberi izin.|写真を 撮らせて あげます。~Saya izinkan Anda memotret.~Merendahkan.
+@|taman 📸
+E|行きたい 場所への 行き方を 駅員に 聞きます。何と 言いますか。|すみません、美術館へは どう 行けば いいですか。~Bagaimana cara ke museum seni?~Menanyakan cara.|美術館へ 行っては いけませんか。~Dilarangkah ke museum?~Tidak sesuai.|美術館へ 行かせて あげてください。~Biarkan dia ke museum.~Tidak sesuai.
+@|stasiun 🗺️|jft-c19
+E|部屋の エアコンが 動きません。フロントに 何と 言いますか。|すみません、部屋の エアコンが つかないんですが。~AC kamar tidak menyala.~Melapor masalah.|部屋の エアコンを こわして ください。~Rusakkan AC.~Tidak masuk akal.|エアコンは つけない ほうが いいですよ。~Sebaiknya jangan nyalakan.~Bukan melapor.
+@|telepon ❄️
+E|新幹線で 自分の 席を 後ろに 倒したいです。後ろの 人に 何と 言いますか。|すみません、席を 少し 倒しても いいですか。~Boleh sandaran saya rebahkan sedikit?~Minta izin.|席を 倒して ください、私が。~Tolong rebahkan.~Salah.|後ろの 席は 倒れますか、あなたが。~Apakah Anda bisa rebah?~Tidak sesuai.
+@|stasiun 💺
+E|旅行の お土産を 会社の 人に 渡します。何と 言いますか。|これ、旅行の お土産です。皆さんで どうぞ。~Oleh-oleh, silakan dinikmati bersama.~Ungkapan memberi oleh-oleh.|これ、お土産を ください。~Minta oleh-oleh.~Terbalik.|お土産は 自分で 買って ください。~Beli sendiri.~Tidak sopan.
+@|kantor 🍘|jft-c01
+L|旅行の前に二人が相談しています。|男：京都まで、新幹線と夜のバス、どっちにする？ / 女：新幹線は速いけど高いね。 / 男：バスは半分の値段だよ。 / 女：でも着いてすぐ歩くから、よく寝たい。新幹線にしよう。|二人は どうして 新幹線に しましたか。|よく 寝て、元気に 歩きたいから~ingin cukup tidur~Sesuai alasan.|安いから~murah~Yang murah bus.|バスが ないから~tak ada bus~Ada.|夜に 着きたいから~ingin tiba malam~Tidak disebut.
+@|rumah 🚄|jft-c24
+L|ホテルのフロントで話しています。|男：朝ご飯は何時からですか。 / 女：7時から9時半までです。会場は二階です。こちらの券を会場の入口で出してください。 / 男：わかりました。|男の人は 朝ご飯の とき、何を しますか。|二階の 入口で 券を 出す~serahkan kupon di pintu lantai 2~Sesuai.|フロントで お金を 払う~bayar di front desk~Tidak disebut.|一階へ 行く~ke lantai 1~Lantai 2.|10時に 行く~datang jam 10~Sudah tutup.
+@|loket 🍳 staf|jft-h71
+L|観光案内所で話しています。|女：お城へはどう行くのが早いですか。 / 男：普通はバスで15分ですが、今は道がこんでいて40分ぐらいかかります。歩くと25分です。自転車も借りられますが、きょうは全部出ています。|女の人に とって いちばん 早いのは どれですか。|歩く こと~jalan kaki~25 menit.|バスに 乗る こと~naik bus~Sekarang 40 menit.|自転車を 借りる こと~pinjam sepeda~Habis.|15分 待つ こと~menunggu~Tidak disebut.
+@|loket 🏯 staf
+L|空港でアナウンスをしています。|女：福岡行き205便は、出発の入口が12番から18番に変わりました。出発時刻に変更はありません。|何が 変わりましたか。|乗る 入口~gerbang keberangkatan~12 ke 18.|出発の 時間~jam berangkat~Tidak berubah.|行き先~tujuan~Tetap.|飛行機の 番号~nomor penerbangan~Tetap.
+@|loket ✈️|jft-c30
+L|旅館の人が客に説明しています。|男：大きいお風呂は夜11時までと、朝6時からご利用いただけます。男性と女性の場所は朝に入れ替わります。部屋のタオルをお持ちください。|お風呂へ 行く とき、何を 持って 行きますか。|部屋の タオル~handuk dari kamar~Sesuai.|何も 持たない~tidak bawa apa pun~Harus bawa handuk.|受付の 券~kupon~Tidak disebut.|自分の 石けん~sabun sendiri~Tidak disebut.
+@|loket ♨️ staf
+L|駅の窓口で話しています。|男：大阪まで、次の新幹線の指定席を一枚。 / 女：次の10時の指定席はいっぱいです。10時20分なら空いています。自由席なら10時のに乗れます。 / 男：荷物が多いので、座りたいです。指定席でお願いします。|男の人は 何時の 新幹線に 乗りますか。|10時20分~10.20~Kursi pesanan tersedia.|10時~jam 10~Kursi pesanan penuh.|10時40分~10.40~Tidak disebut.|9時40分~09.40~Tidak disebut.
+@|loket 🚄 staf
+L|友だちが旅行の話をしています。|女：沖縄はどうだった？ / 男：海はきれいだったよ。ただ、二日目は雨で泳げなかった。 / 女：じゃあ何をしたの？ / 男：水族館へ行った。それが思ったよりずっとよかったんだ。|二日目に 男の人は 何を しましたか。|水族館へ 行った~ke akuarium~Karena hujan.|海で 泳いだ~berenang~Tidak bisa.|ホテルで 寝た~tidur~Tidak disebut.|買い物を した~belanja~Tidak disebut.
+@|taman 🐠|jft-h82
+L|バスの中でガイドが話しています。|女：このあと、お寺の前で降ります。見学は40分です。2時10分に同じ場所に戻ってください。今は1時半です。トイレはお寺の入口の横にあります。|何時までに 戻りますか。|2時10分~14.10~Sesuai.|1時40分~13.40~Tidak sesuai.|2時40分~14.40~Terlambat.|1時30分~13.30~Itu waktu sekarang.
+@|bus 🚌
+L|ホテルに電話しています。|男：今日予約している者ですが、飛行機が遅れて、着くのが夜11時ごろになりそうです。 / 女：承知しました。10時を過ぎると正面の入口が閉まりますので、横の入口のボタンを押してください。|男の人は 着いたら どうしますか。|横の 入口で ボタンを 押す~tekan tombol di pintu samping~Sesuai.|正面の 入口から 入る~masuk pintu depan~Sudah tutup.|朝まで 外で 待つ~tunggu sampai pagi~Tidak perlu.|もう一度 予約する~pesan lagi~Tidak perlu.
+@|telepon 🌙
+L|土産の店で話しています。|女：このお菓子はどのぐらいもちますか。 / 男：そちらは3日です。こちらの箱は一か月大丈夫です。 / 女：国の家族に送るので、長くもつほうをください。二箱お願いします。|女の人は 何を 買いますか。|一か月 もつ 箱を 二つ~dua kotak yang tahan sebulan~Sesuai.|3日 もつ お菓子を 二つ~yang tahan 3 hari~Terlalu singkat.|一か月 もつ 箱を 一つ~satu kotak~Ia minta dua.|両方を 一つずつ~masing-masing satu~Tidak.
+@|toko 🍡 staf
+L|旅行会社の人が説明しています。|男：当日は駅の南口に8時半に集合です。旅行代金は支払い済みですが、昼食代は含まれていませんので、各自でお願いします。|当日 自分で 払う お金は どれですか。|昼ご飯の お金~uang makan siang~Tidak termasuk.|旅行の 代金~biaya tur~Sudah dibayar.|駅の 入場料~tiket peron~Tidak disebut.|何も 払わない~tidak ada~Makan siang bayar sendiri.
+@|kantor 🧳 staf
+L|電車の中で二人が話しています。|女：次の駅で降りるんだよね。 / 男：いや、次は急行が止まるだけで、お寺は二つ先。次で普通の電車に乗り換えるんだ。 / 女：わかった。|次の 駅で 二人は 何を しますか。|普通の 電車に 乗り換える~pindah ke kereta lokal~Sesuai.|降りて お寺へ 歩く~turun dan jalan ke kuil~Masih dua stasiun.|急行に 乗り続ける~tetap di ekspres~Harus pindah.|駅で 食事する~makan di stasiun~Tidak disebut.
+@|stasiun 🚉|jft-c18
+F|notice|🏨|ご宿泊の お客様へ|海風ホテル|チェックイン=15:00から（それ以前は荷物のみお預かりします）;チェックアウト=10:00まで（延長は1時間1,000円）;大浴場=6:00〜9:00、16:00〜24:00;朝食=7:00〜9:30 一階レストラン;注意事項=客室内は全面禁煙です。違反した場合は清掃料を頂戴します。|駐車場は 無料です。
+Q|11時に 部屋を 出る 場合、いくら 追加で 払いますか。|1,000円~1.000 yen~Lewat 1 jam.|2,000円~2.000 yen~Hanya 1 jam.|払わない~tidak bayar~Lewat jam 10.
+Q|朝 8時に できない ことは どれですか。|チェックインする こと~check-in~Mulai jam 15.|大浴場に 入る こと~mandi~Buka sampai 9.|朝食を 食べる こと~sarapan~Sedang buka.
+F|schedule|🚌|空港連絡バス|青空交通|空港行き=駅前発 6:00・7:00・8:30・10:00・12:00;所要時間=約50分（渋滞時は70分程度）;料金=大人1,100円・子ども550円;支払い=乗車前に券売機で購入してください;注意事項=大型の手荷物は一人二個まで無料、三個目からは一個300円です。|車内で 飲食は できません。
+Q|空港に 9時までに 着きたいです。渋滞しても 間に合う いちばん 遅い バスは 何時ですか。|7時~07.00~07.00 + 70 menit = 08.10.|8時30分~08.30~Tiba 09.20 atau lebih.|10時~jam 10~Terlambat.
+Q|大人 一人が 大きい 荷物を 三個 持って 乗ると、全部で いくらですか。|1,400円~1.400 yen~1.100 + 300.|1,100円~1.100 yen~Bagasi ketiga bayar.|2,000円~2.000 yen~Hanya satu yang bayar.
+F|rules|♨️|入浴の マナー|山の宿|入る前=体を洗ってから浴槽に入ってください;タオル=浴槽の中に入れないでください;髪=長い髪は結んでください;飲食=浴室内への飲み物の持ち込みは禁止です;注意事項=入れ墨のある方の利用は、事前に御相談ください。|石けんは 用意して あります。
+Q|お風呂で しては いけない ことは どれですか。|タオルを お湯の 中に 入れる こと~memasukkan handuk ke air~Dilarang.|入る 前に 体を 洗う こと~membasuh badan~Dianjurkan.|長い 髪を 結ぶ こと~mengikat rambut~Dianjurkan.
+Q|浴室に 持って 入っては いけない ものは どれですか。|ジュース~jus~Minuman dilarang.|体を 洗う タオル~handuk basuh~Tidak dilarang dibawa.|髪を 結ぶ ひも~ikat rambut~Diperlukan.
+F|mail|✉️|件名：ご予約の 確認|旅館 松の屋|宿泊日=11月3日（日）から1泊・2名様;料金=お一人9,000円（夕食・朝食付き）;夕食=18:00または19:30からお選びください（前日までに御返信ください）;取消料=7日前から30%、前日50%、当日100%;注意事項=到着が18時を過ぎる場合は必ずお電話ください。|送迎バスは 駅から 出ます。
+Q|二人分の 料金は いくらですか。|18,000円~18.000 yen~9.000 × 2.|9,000円~9.000 yen~Satu orang.|27,000円~27.000 yen~Salah hitung.
+Q|11月2日に 取り消すと、料金の どれだけを 払いますか。|半分~separuh~Sehari sebelumnya 50%.|全部~seluruhnya~Hanya di hari-H.|30%~30%~Itu 7 hari sebelumnya.
+F|memo|📝|同行の 皆さんへ|旅行係の 中村より|明日の予定=朝食は7時から。8:15にロビーに集合してください;荷物=大きい荷物は8時までに部屋の前に出せば、次の宿へ送ります;持参=雨具と飲み物。山道を歩くので革靴は避けてください;体調=具合の悪い人は7時半までに中村の部屋へ;注意事項=部屋の鍵は各自でフロントに返却してください。|写真は 後で 共有します。
+Q|大きい 荷物を 送って もらうには、どうしますか。|8時までに 部屋の 前に 出す~taruh di depan kamar sebelum jam 8~Sesuai.|8時15分に ロビーへ 持って 行く~bawa ke lobi~Terlambat dan bukan caranya.|中村さんの 部屋へ 持って 行く~bawa ke kamar Nakamura~Itu untuk yang sakit.
+Q|部屋の かぎは どうしますか。|自分で フロントに 返す~kembalikan sendiri~Tertulis.|中村さんに 渡す~serahkan ke Nakamura~Tidak tertulis.|部屋の 前に 置く~taruh di depan kamar~Tidak tertulis.
+F|poster|🎒|手荷物の 御案内|はと航空|機内持ち込み=一人一個（10kgまで）と小さい身の回り品一個;預ける荷物=一個23kgまで無料。超える場合は追加料金;液体=国際線は100ml以下の容器に限ります;電池=予備の携帯充電器は預けられません。必ず機内にお持ちください;注意事項=刃物は機内に持ち込めません。|カウンターは 出発の 30分前に 閉まります。
+Q|予備の 携帯充電器は どう しますか。|自分で 持って 飛行機に 乗る~bawa ke kabin~Tidak boleh bagasi.|大きい かばんに 入れて 預ける~masukkan bagasi~Dilarang.|空港で 捨てなければ ならない~harus dibuang~Boleh di kabin.
+Q|追加の お金が 必要なのは どれですか。|25kgの 荷物を 一個 預ける~bagasi 25 kg~Melebihi 23 kg.|20kgの 荷物を 一個 預ける~20 kg~Gratis.|8kgの かばんを 機内に 持つ~8 kg di kabin~Dalam batas.

@@ -2,7 +2,7 @@
 V|arti|「次の 電車は 当駅を 通過します」と 同じ 意味は どれですか。|この 駅には 止まりません。~Tidak berhenti di sini.~通過 = melewati.|この 駅で 長く 止まります。~Berhenti lama.~Kebalikannya.|この 駅が 終点です。~Stasiun akhir.~Tidak sesuai.|この 駅から 出発します。~Berangkat dari sini.~Tidak sesuai.
 @|stasiun 🚄|jft-c18
 V|arti|「終電に 間に合いました」と 同じ 意味は どれですか。|最後の 電車に 乗れました。~Sempat naik kereta terakhir.~終電.|最初の 電車に 乗れました。~Kereta pertama.~Itu 始発.|最後の 電車に 乗れませんでした。~Ketinggalan.~Kebalikannya.|電車が 終わるまで 待ちました。~Menunggu.~Tidak sesuai.
-@|stasiun 🌙|jft-k22
+@|stasiun 🌙
 V|arti|「この 先、通行止めです」と 同じ 意味は どれですか。|ここから 先は 通れません。~Jalan ditutup.~通行止め.|ここから 先は 一方通行です。~Satu arah.~Itu 一方通行.|ここに 車を 止めても いいです。~Boleh parkir.~Tidak sesuai.|ここから 先は 混んで います。~Macet.~Tidak sesuai.
 @|jalan ⛔|jft-k02
 V|pakai|道が わからないので、地図で 場所を（　）ます。|確かめ~memastikan~場所を確かめる.|片付け~membereskan~Tidak sesuai.|見かけ~sekilas melihat~Tidak sesuai.|出かけ~pergi~Intransitif.

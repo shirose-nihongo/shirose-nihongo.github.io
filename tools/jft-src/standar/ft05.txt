@@ -18,7 +18,7 @@ V|baca|「天気が いいので、【洗濯】を しました。」【洗濯�
 @|rumah 👕|jft-k11
 V|tulis|「古い いすを【すてます】。」【すてます】を 漢字で 書くと どれですか。|捨てます~membuang~捨てる = membuang.|拾てます~tulisan keliru~拾う = memungut.|持てます~bisa membawa~Itu もてます.|拝てます~tulisan keliru~拝 = menyembah.
 V|tulis|「となりの 部屋の【おと】が 大きいです。」【おと】を 漢字で 書くと どれですか。|音~suara/bunyi~音 = おと.|昔~dahulu~Dibaca むかし.|暗~gelap~Dibaca くらい.|意~maksud~Dibaca い.
-@|rumah 🔊|jft-h34
+@|rumah 🔊|jft-h33
 V|tulis|「来月から この 部屋を【かります】。」【かります】を 漢字で 書くと どれですか。|借ります~menyewa/meminjam~借りる = menyewa.|貸します~menyewakan~Dibaca かします.|惜ります~tulisan keliru~惜 = sayang.|措ります~tulisan keliru~措 dipakai di 措置.
 @|rumah 📝
 L|アパートで大家さんと男の人が話しています。|女：引っ越しの日ですが、今週の日曜日でしたね。 / 男：それが、会社の都合で土曜日になったんです。 / 女：土曜は建物の水道の工事があって、午前中は前の道に車が止められないのよ。 / 男：トラックは何時にしたらいいですか。 / 女：工事は12時までの予定だけど、遅れることもあるから、2時からなら安心ね。 / 男：では、そうします。|トラックは いつ 来る ことに なりましたか。|土曜日の 午後2時~Sabtu jam 14.00~Sesuai saran.|日曜日の 午後2時~Minggu~Hari pindah sudah berubah.|土曜日の 午前中~Sabtu pagi~Ada pekerjaan konstruksi.|土曜日の 12時~Sabtu jam 12~Pekerjaan bisa molor.

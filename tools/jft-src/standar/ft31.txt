@@ -1,0 +1,47 @@
+# FT31 Belanja & makan
+V|arti|「こちらは 本日限りの お値段です」と 同じ 意味は どれですか。|この 値段で 買えるのは きょうだけです。~Harga ini hanya hari ini.~本日限り = hanya hari ini.|この 値段は きょうから 始まります。~Harga ini mulai hari ini.~限り bukan "mulai".|きょうは 値段が 高く なります。~Hari ini harganya naik.~Tidak sesuai.|きょうは この 品物は 売りません。~Hari ini tidak dijual.~Berlawanan.
+@|toko 🏷️ staf
+V|arti|「ご飯の おかわりは 自由です」と 同じ 意味は どれですか。|ご飯は 何回 もらっても いいです。~Nasi boleh tambah sepuasnya.~おかわり自由.|ご飯は 持って 帰っても いいです。~Nasi boleh dibawa pulang.~Itu 持ち帰り.|ご飯は 食べなくても いいです。~Nasi boleh tidak dimakan.~Tidak sesuai.|ご飯は 自分で 作らなければ なりません。~Harus masak sendiri.~Tidak sesuai.
+@|makan 🍚 staf
+V|arti|「あいにく、その 色は 切らして おります」と 同じ 意味は どれですか。|今は その 色の 品物が 店に ありません。~Warna itu sedang kosong.~切らしている = stok habis.|その 色の 品物は 切って あります。~Barang warna itu sudah dipotong.~切らす di sini bukan memotong.|その 色の 品物は たくさん あります。~Stok warna itu banyak.~Berlawanan.|その 色は 安く なって います。~Warna itu sedang murah.~Tidak sesuai.
+@|toko 🎨 staf
+V|pakai|サイズが 合わなかったので、レシートを 持って 行って、（　）もらいました。|交換して~menukarkan~交換 = tukar barang.|交代して~bergantian~Untuk orang atau giliran.|交通して~tulisan lalu lintas~Tidak dipakai sebagai kerja.|相談して~berunding~Tidak sesuai dengan もらう di sini.
+@|toko 👕 staf|jft-h01
+V|pakai|この 牛乳は あしたで 期限が（　）から、早く 飲んで ください。|切れます~habis masa berlaku~期限が切れる.|割れます~pecah~Untuk benda keras.|折れます~patah~Untuk batang.|晴れます~cerah~Untuk cuaca.
+@|rumah 🥛
+V|pakai|店が 込んで いたので、名前を 書いて、順番を（　）。|待ちました~menunggu~順番を待つ.|守りました~mematuhi~順番を守る = tertib antre, tidak cocok sesudah menulis nama.|持ちました~membawa~Tidak sesuai.|決めました~memutuskan~Giliran tidak ditentukan sendiri.
+@|makan 📝|jft-k21
+V|baca|「この 店は【営業中】です。」【営業中】の 読み方は どれですか。|えいぎょうちゅう~sedang buka~営 = えい, 業 = ぎょう.|えいぎょちゅう~bacaan keliru~ぎょう harus panjang.|えいごうちゅう~bacaan keliru~業 di sini ぎょう.|じゅんびちゅう~sedang persiapan~Itu 準備中.
+V|baca|「【材料】は 全部 日本の ものです。」【材料】の 読み方は どれですか。|ざいりょう~bahan~材 = ざい, 料 = りょう.|さいりょう~bacaan keliru~材 = ざい.|ざいりょ~bacaan keliru~料 panjang.|しょくりょう~bahan pangan~Itu 食料.
+@|makan 🥬|jft-k37
+V|baca|「ここに【番号】を 書いて ください。」【番号】の 読み方は どれですか。|ばんごう~nomor~番 = ばん, 号 = ごう.|ばんこう~bacaan keliru~号 = ごう.|はんごう~bacaan keliru~番 = ばん.|ばんち~nomor rumah~Itu 番地.
+@|loket 🔢|jft-k15
+V|tulis|「この 料理は【からい】ですか。」【からい】を 漢字で 書くと どれですか。|辛い~pedas~辛い = からい.|幸い~untung~幸 = しあわせ/さいわい.|苦い~pahit~Dibaca にがい.|甘い~manis~Dibaca あまい.
+@|makan 🌶️
+V|tulis|「おつりを【かえして】もらいました。」【かえして】を 漢字で 書くと どれですか。|返して~mengembalikan~返す = mengembalikan barang atau uang.|帰して~menyuruh pulang~Untuk orang.|変して~tulisan keliru~変 = berubah, bentuknya 変えて.|買して~tulisan keliru~買 = membeli.
+@|toko 💴 staf|jft-h04
+V|tulis|「この 店は 夜 9時に【しまります】。」【しまります】を 漢字で 書くと どれですか。|閉まります~tutup~閉まる.|開まります~tulisan keliru~開 = buka.|間まります~tulisan keliru~間 = antara.|聞まります~tulisan keliru~聞 = mendengar.
+L|パン屋で話しています。|女：すみません、この食パンは今日焼いたものですか。 / 男：そちらは朝焼きました。焼きたてがいいなら、あと20分ぐらいで次のが出ます。 / 女：じゃあ、先にほかの買い物をして、また来ます。|女の人は このあと どうしますか。|ほかの 買い物を してから パンを 買う~belanja lain dulu lalu beli roti~Sesuai.|今 朝の パンを 買う~beli roti pagi sekarang~Ia menunggu yang baru.|20分 店の 中で 待つ~menunggu di toko~Ia pergi belanja dulu.|パンを 買わないで 帰る~pulang tanpa beli~Ia akan kembali.
+@|toko 🍞 staf|jft-c15
+L|スーパーのレジで話しています。|男：袋はどうしますか。一枚5円です。 / 女：かばんを持って来たんですが、これだと小さいですね。一枚お願いします。 / 男：大きいのは10円になりますが。 / 女：小さいのでは入りませんよね。じゃあ、大きいのをください。|女の人は 袋の お金を いくら 払いますか。|10円~10 yen~Ambil yang besar.|5円~5 yen~Itu yang kecil.|15円~15 yen~Hanya satu kantong.|払わない~tidak bayar~Ia membeli.
+@|toko 🛍️ staf|jft-c13
+L|レストランで注文しています。|女：Aセットをお願いします。パンかご飯を選べるんですよね。 / 男：はい。ただ、本日はパンが終わってしまいまして。 / 女：そうですか。じゃあ、ご飯で。あ、少なめにできますか。 / 男：はい、できます。|女の人は 何を 食べますか。|少ない ご飯~nasi sedikit~Sesuai.|多い ご飯~nasi banyak~Berlawanan.|パン~roti~Sudah habis.|ご飯も パンも 食べない~tidak keduanya~Ia pilih nasi.
+@|makan 🍽️ staf|jft-c16
+L|服の店で話しています。|男：このズボン、少し長いですね。 / 女：すそは無料で直せます。今日お預かりすれば、あさってにはできます。 / 男：あしたの旅行ではきたいんです。 / 女：500円いただければ、一時間でできるサービスもございます。 / 男：では、そちらで。|男の人は どう しますか。|500円 払って 一時間で 直して もらう~bayar 500 yen, jadi 1 jam~Sesuai.|無料で あさってまで 待つ~gratis lusa~Dipakai besok.|直さないで はく~pakai tanpa diperbaiki~Ia memilih diperbaiki.|ほかの ズボンを 買う~beli celana lain~Tidak.
+@|toko 👖 staf|jft-c14
+L|コンビニで話しています。|女：この荷物を送りたいんですが。 / 男：冷たいまま送る荷物は、こちらではお受けできないんです。 / 女：中はお菓子と服です。 / 男：それなら大丈夫です。この紙に住所を書いてください。|女の人は このあと 何を しますか。|紙に 住所を 書く~tulis alamat~Bisa dikirim.|ほかの 店へ 行く~ke toko lain~Isinya bisa diterima.|荷物を 冷やす~mendinginkan~Tidak perlu.|お菓子を 食べる~makan kue~Tidak.
+@|toko 📦 staf|jft-c13
+L|ケーキの店に電話しています。|男：土曜日のケーキを予約している田中です。受け取りを日曜日に変えられますか。 / 女：はい。時間は何時になさいますか。 / 男：土曜日と同じ3時で。 / 女：日曜日は2時で閉まるんです。 / 男：じゃあ、1時にお願いします。|男の人は いつ ケーキを 受け取りますか。|日曜日の 1時~Minggu jam 1~Sesuai.|日曜日の 3時~Minggu jam 3~Toko sudah tutup.|土曜日の 3時~Sabtu jam 3~Sudah diubah.|土曜日の 1時~Sabtu jam 1~Harinya diubah.
+@|telepon 🎂|jft-c03
+L|会社の昼休みに話しています。|男：駅前の新しいそば屋、行きました？ / 女：行きました。おいしかったけど、12時すぎは30分ぐらい並びますよ。 / 男：昼休みは1時間だから、ちょっと厳しいですね。 / 女：11時半に開くから、早く休める日なら大丈夫だと思います。|女の人は どうすれば いいと 言って いますか。|早く 休める 日に 行く~pergi saat bisa istirahat lebih awal~Sesuai.|12時すぎに 行く~datang lewat jam 12~Antre panjang.|昼休みを 長く する~memperpanjang istirahat~Tidak disebut.|行かない ほうが いい~sebaiknya tidak~Ia memberi cara.
+@|kantor 🍜|jft-c01
+L|家で料理について話しています。|女：今晩はカレーにしようと思うんだけど。 / 男：昼にカレーを食べちゃったんだ。 / 女：じゃあ、肉と野菜はあるから、スープはどう？ / 男：いいね。ぼくが野菜を切るよ。|二人は 今晩 何を 作りますか。|スープ~sup~Sesuai.|カレー~kari~Sudah dimakan siang.|サラダ~salad~Tidak disebut.|何も 作らない~tidak masak~Salah.
+@|rumah 🍲|jft-c24
+L|スーパーの放送です。|男：本日もご来店ありがとうございます。ただいまから夕方の特売を始めます。お弁当とおかずに半額のシールをはります。お一人様二つまでです。パンは特売ではありません。|半額で 買えるのは 何ですか。|弁当と おかず~bento dan lauk~Sesuai.|パン~roti~Tidak diskon.|店の 全部の 品物~semua barang~Hanya dua jenis.|飲み物~minuman~Tidak disebut.
+@|toko 📢|jft-c30
+L|喫茶店で話しています。|男：すみません、コーヒーを頼んだんですが、これは紅茶みたいです。 / 女：申し訳ありません。すぐお取り替えします。 / 男：あ、時間がないので、このままでいいです。 / 女：では、お会計はコーヒーより安い紅茶の値段にいたします。|男の人は どう しますか。|紅茶を そのまま 飲む~minum teh itu saja~Sesuai.|コーヒーに 取り替えて もらう~ditukar kopi~Tidak ada waktu.|何も 飲まないで 帰る~pulang tanpa minum~Ia terima tehnya.|コーヒーの 値段を 払う~bayar harga kopi~Dihitung harga teh.
+@|makan ☕ staf|jft-c17
+L|電気の店で話しています。|女：このすいはんき、旅行で国へ持って帰っても使えますか。 / 男：こちらは日本専用です。海外で使えるのは、あちらの棚の物です。 / 女：値段はだいぶ違いますか。 / 男：5000円ぐらい高いです。 / 女：それでも、あちらを見せてください。|女の人は どう しますか。|海外で 使える ものを 見る~lihat yang bisa dipakai di luar negeri~Sesuai.|日本専用の ものを 買う~beli khusus Jepang~Tidak bisa dipakai di negaranya.|高いので 買うのを やめる~batal karena mahal~Ia tetap melihat.|5000円 安く して もらう~minta diskon~Tidak.
+@|toko 🍚 staf
+L|弁当の店で話しています。|男：からあげ弁当を三つお願いします。 / 女：三つですと、10分ほどお時間をいただきます。のり弁当ならすぐお渡しできます。 / 男：みんなからあげがいいと言っているので、待ちます。|男の人は 何を しますか。|からあげ弁当が できるのを 待つ~menunggu bento karaage~Sesuai.|のり弁当を 三つ 買う~beli 3 nori bento~Teman ingin karaage.|10分後に 注文する~pesan 10 menit lagi~Sudah pesan.|別の 店へ 行く~ke toko lain~Tidak.
+@|toko 🍱 staf

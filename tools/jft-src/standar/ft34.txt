@@ -1,0 +1,45 @@
+# FT34 Kesehatan & rumah sakit
+V|arti|「本日の 診察は 受付を 終了しました」と 同じ 意味は どれですか。|きょうは もう 医者に 診て もらう 申し込みが できません。~Pendaftaran periksa hari ini sudah ditutup.~受付終了.|きょうの 診察は これから 始まります。~Pemeriksaan baru mulai.~Berlawanan.|きょうは 受付の 人が いません。~Petugas tidak ada.~Tidak sesuai.|きょうの 診察は お金が かかりません。~Gratis.~Tidak sesuai.
+@|klinik 🕔 staf
+V|arti|「この 薬は 市販の ものです」と 同じ 意味は どれですか。|この 薬は 薬の 店で ふつうに 買えます。~Obat ini dijual bebas.~市販 = dijual di pasaran.|この 薬は 病院でしか もらえません。~Hanya dari rumah sakit.~Berlawanan.|この 薬は まだ 売って いません。~Belum dijual.~Tidak sesuai.|この 薬は 自分で 作ります。~Dibuat sendiri.~Tidak sesuai.
+@|toko 💊 staf
+V|arti|「熱は だいぶ 下がりました」と 同じ 意味は どれですか。|前より ずっと 熱が ひくく なりました。~Demam sudah jauh turun.~だいぶ = cukup banyak.|熱が 少しも 変わりません。~Demam tidak berubah.~Berlawanan.|熱が また 高く なりました。~Demam naik lagi.~Berlawanan.|熱を 一度も 測って いません。~Belum diukur.~Tidak sesuai.
+@|klinik 🌡️|jft-k08
+V|pakai|せきが 出る ときは、まわりの 人の ために マスクを（　）ください。|して~pakai~マスクをする.|着て~memakai baju~Untuk pakaian atas.|はいて~memakai bawahan~Untuk celana atau sepatu.|かぶって~memakai di kepala~Untuk topi.
+V|pakai|重い 物を 持った とき、こしを（　）しまいました。|痛めて~mencederai~こしを痛める.|折れて~patah~Memakai が.|治して~menyembuhkan~Berlawanan.|冷えて~menjadi dingin~Memakai が.
+V|pakai|検査の 前の 日は、夜 9時から 何も（　）で ください。|食べない~tidak makan~食べないでください.|食べ~bentuk ます~Menjadi 食べで, salah bentuk.|食べて~bentuk て~Tidak bisa disambung で.|食べなく~bentuk なく~Tidak bisa disambung で.
+@|klinik 🚫 staf
+V|baca|「【診察券】を 出して ください。」【診察券】の 読み方は どれですか。|しんさつけん~kartu pasien~診 = しん, 察 = さつ, 券 = けん.|しんさつかん~bacaan keliru~券 = けん.|けんさつけん~bacaan keliru~診 = しん.|しんさつしつ~ruang periksa~Itu 診察室.
+@|klinik 🪪 staf
+V|baca|「この 薬は【食後】に 飲みます。」【食後】の 読み方は どれですか。|しょくご~sesudah makan~食後 = しょくご.|しょくあと~bacaan keliru~後 di sini ご.|しょくぜん~sebelum makan~Itu 食前.|しょっこう~bacaan keliru~Tidak ada っ.
+@|makan 💊
+V|baca|「【手術】は 来週の 水曜日です。」【手術】の 読み方は どれですか。|しゅじゅつ~operasi~手術 = しゅじゅつ.|てじゅつ~bacaan keliru~手 di sini しゅ.|しゅうじゅつ~bacaan keliru~しゅ pendek.|しゅじつ~bacaan keliru~術 = じゅつ.
+V|tulis|「けがを した ところが【はれて】います。」【はれて】を 漢字で 書くと どれですか。|腫れて~bengkak~腫れる.|晴れて~cerah~Untuk cuaca.|張れて~tulisan keliru~張る = menegang, bentuk lain.|脹て~tulisan keliru~Okurigana salah.
+@|klinik 🩹
+V|tulis|「朝から 気分が【わるい】です。」【わるい】を 漢字で 書くと どれですか。|悪い~tidak enak~悪い.|思い~tulisan keliru~思 = berpikir.|暑い~panas~Dibaca あつい.|弱い~lemah~Dibaca よわい.
+V|tulis|「大きく 【いき】を すって ください。」【いき】を 漢字で 書くと どれですか。|息~napas~息を吸う.|行き~pergi~Tidak sesuai dengan すう.|生き~hidup~Tidak sesuai.|意気~semangat~Tidak dipakai dengan すう.
+@|klinik 😮‍💨 staf|jft-c10
+L|病院の受付で話しています。|女：初めてなんですが。 / 男：では、保険証を出して、この紙に今の体の具合を書いてください。熱は、そこの体温計で測って、紙に書いてください。 / 女：保険証は、きょう忘れてしまいました。 / 男：きょうは全部のお金を払っていただいて、後で持って来ればお返しします。|女の人は きょう お金を どうしますか。|一度 全部 払う~bayar penuh dulu~Sesuai.|払わないで 帰る~pulang tanpa bayar~Tidak.|保険の 分だけ 払う~bayar porsi asuransi~Perlu kartu.|あした 払う~bayar besok~Dibayar hari ini.
+@|klinik 🪪 staf
+L|病院で医者と話しています。|男：のどがだいぶ赤いですね。薬を5日分出します。熱が下がっても、こちらの白い薬は最後まで飲んでください。赤いほうは熱があるときだけでいいです。 / 女：わかりました。|熱が 下がったら どうしますか。|白い 薬は 続けて 飲む~obat putih tetap diminum~Sesuai.|両方の 薬を やめる~hentikan keduanya~Putih harus habis.|赤い 薬を 続けて 飲む~lanjut obat merah~Hanya saat demam.|薬を 全部 2倍 飲む~dosis ganda~Tidak.
+@|klinik 🩺 staf|jft-c10
+L|薬局で話しています。|女：この薬は眠くなることがありますから、飲んだ後は運転しないでください。 / 男：仕事で車を使うんです。 / 女：では、眠くなりにくい薬に変えられるか、病院に電話で聞いてみます。少しお待ちください。|女の人は このあと 何を しますか。|病院に 電話で 聞く~menelepon rumah sakit~Sesuai.|同じ 薬を わたす~serahkan obat sama~Ia mau tanya dulu.|運転しないように 会社に 電話する~telepon kantor~Tidak.|薬を わたさないで 帰って もらう~suruh pulang~Tidak.
+@|toko 💊 staf|jft-c11
+L|会社で話しています。|男：顔色が悪いですよ。大丈夫ですか。 / 女：朝から頭が痛くて。薬は飲んだんですけど。 / 男：午後の打ち合わせは私が出ますから、もう帰ったほうがいいですよ。課長には自分で言えますか。 / 女：はい。じゃあ、そうします。|女の人は このあと 何を しますか。|課長に 話して 帰る~lapor kepala seksi lalu pulang~Sesuai.|打ち合わせに 出る~ikut rapat~Digantikan.|男の人に 課長へ 伝えて もらう~minta pria menyampaikan~Ia sendiri.|薬を 買いに 行く~beli obat~Sudah minum.
+@|kantor 🤕|jft-c01
+L|歯医者に電話しています。|男：きょうの4時に予約している山本です。仕事で5時になりそうなんですが。 / 女：5時は別の方が入っています。6時なら空いています。それか、あしたの4時もご案内できます。 / 男：きょうのうちに診てもらいたいので、6時でお願いします。|男の人は いつ 歯医者へ 行きますか。|きょうの 6時~hari ini jam 6~Sesuai.|きょうの 5時~jam 5~Terisi.|あしたの 4時~besok jam 4~Ia mau hari ini.|きょうの 4時~jam 4~Tidak bisa.
+@|telepon 🦷|jft-c03
+L|健康診断の会場で係の人が説明しています。|女：まず受付で名前を言って、番号の札をもらってください。それから服を着替えて、身長と体重を測ります。血を取るのは、そのあとです。|着替えの すぐ 後に 何を しますか。|身長と 体重を 測る~ukur tinggi dan berat~Sesuai.|血を 取る~ambil darah~Sesudah itu.|受付で 名前を 言う~lapor nama~Paling awal.|番号の 札を もらう~ambil nomor~Sebelum ganti.
+@|klinik 📏 staf
+L|病院の放送です。|男：ご来院の皆様にお願いします。院内では、携帯電話は決められた場所でご利用ください。通話ができるのは、一階の入り口の横と、各階の電話コーナーだけです。待合室ではメールはできますが、通話はご遠慮ください。|待合室で できる ことは どれですか。|メールを する こと~mengirim pesan~Sesuai.|電話で 話す こと~bertelepon~Dilarang.|どちらも できない~tidak keduanya~Mail boleh.|大きい 音で 動画を 見る こと~menonton keras~Tidak disebut.
+@|klinik 📱|jft-c30
+L|お見舞いに行く前に話しています。|女：田中さんのお見舞い、花を持って行こうか。 / 男：あの病院、花は持って入れないらしいよ。 / 女：じゃあ、果物は？ / 男：今は食べ物に気をつけているそうだから、本にしない？ / 女：そうだね。|二人は 何を 持って 行きますか。|本~buku~Sesuai.|花~bunga~Dilarang.|果物~buah~Makanan dibatasi.|何も 持って 行かない~tidak bawa~Salah.
+@|rumah 🎁|jft-c24
+L|病院で看護師と話しています。|男：薬は食事の30分後に飲むんですよね。 / 女：今回の薬は違います。食事の前に飲んでください。もし忘れたら、食事の後でもかまいませんが、一度に二回分は飲まないでください。|飲むのを 忘れた とき、してはいけない ことは どれですか。|一度に 2回分 飲む こと~minum dua dosis sekaligus~Dilarang.|食事の 後に 飲む こと~minum sesudah makan~Boleh bila lupa.|食事の 前に 飲む こと~minum sebelum makan~Itu aturannya.|水で 飲む こと~dengan air~Tidak dilarang.
+@|klinik 💊 staf
+L|スポーツクラブで話しています。|女：先週、ひざを痛めたんですが、運動しても大丈夫でしょうか。 / 男：走るのはまだやめたほうがいいですね。プールで歩くのは、ひざにあまり負担がかかりません。痛くなったらすぐやめてください。|女の人は 何を すると 思いますか。|プールで 歩く~berjalan di kolam~Sesuai saran.|外で 走る~lari di luar~Disarankan jangan.|何も 運動しない~tidak olahraga sama sekali~Ada pilihan aman.|重い 物を 持つ 運動~angkat beban~Tidak disebut.
+@|kelas 🏊 staf
+L|町の放送です。|男：保健センターからお知らせします。今月20日の日曜日、市民会館で無料の健康相談を行います。時間は午前10時から午後3時までです。予約はいりませんが、血の検査を受けたい方だけ、前の週の金曜日までに申し込んでください。|予約が 必要なのは どんな 人ですか。|血の 検査を 受けたい 人~yang mau tes darah~Sesuai.|相談だけ したい 人~hanya konsultasi~Tidak perlu.|午後に 来る 人~datang sore~Tidak.|全部の 人~semua~Tidak.
+@|jalan 📢|jft-c30
+L|病院の会計で話しています。|女：お会計は3200円です。 / 男：カードは使えますか。 / 女：申し訳ありません、カードは入院のお支払いだけなんです。 / 男：現金が足りないので、近くで下ろして来ます。 / 女：ATMは一階の売店の横にございます。|男の人は このあと どうしますか。|一階の ATMで お金を 下ろす~tarik uang di ATM lantai 1~Sesuai.|カードで 払う~bayar kartu~Hanya untuk rawat inap.|あした 払う~bayar besok~Tidak.|銀行へ 行って 帰る~ke bank lalu pulang~Ada ATM di gedung.
+@|loket 💳 staf

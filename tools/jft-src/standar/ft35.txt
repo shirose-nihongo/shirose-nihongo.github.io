@@ -1,0 +1,46 @@
+# FT35 Rumah & lingkungan
+V|arti|「契約の 更新は 2年ごとです」と 同じ 意味は どれですか。|2年に 一回、契約を 新しく します。~Kontrak diperbarui tiap 2 tahun.~2年ごと.|契約は 2年で 必ず 終わります。~Pasti berakhir 2 tahun.~更新 = diperpanjang.|2年の 間、何も しては いけません。~Tidak boleh apa-apa 2 tahun.~Tidak sesuai.|2年前に 契約を 新しく しました。~Diperbarui 2 tahun lalu.~Tidak sesuai.
+@|loket 📄 staf
+V|arti|「ここは 日当たりが よくないです」と 同じ 意味は どれですか。|太陽の 光が あまり 入りません。~Kurang kena sinar matahari.~日当たりが悪い.|毎日 雨が 降ります。~Hujan tiap hari.~Tidak sesuai.|夜は とても 明るいです。~Malam sangat terang.~Tidak sesuai.|道が わかりにくいです。~Jalannya membingungkan.~Tidak sesuai.
+@|rumah 🌥️
+V|arti|「不用品は 有料で 引き取ります」と 同じ 意味は どれですか。|いらなく なった 物は、お金を 払えば 持って 行って もらえます。~Barang tak terpakai diambil dengan biaya.~有料で引き取る.|いらない 物は、お金を もらって 売れます。~Dijual dan dapat uang.~有料 = kita yang bayar.|いらない 物は、ただで 持って 行って もらえます。~Diambil gratis.~Itu 無料.|必要な 物は 借りる ことが できます。~Bisa menyewa.~Tidak sesuai.
+@|rumah 🚚|jft-k14
+V|pakai|空が 暗く なって きたので、ベランダの 洗濯物を（　）ください。|取り込んで~masukkan jemuran~洗濯物を取り込む.|取り消して~batalkan~Tidak sesuai.|取り出して~keluarkan~Untuk mengeluarkan dari dalam.|引っ越して~pindah rumah~Tidak sesuai.
+@|rumah 🌧️|jft-k11
+V|pakai|出かける 前に、ガスの 火が（　）いるか 確認します。|消えて~sudah padam~火が消えている.|消して~memadamkan~Memakai を.|切れて~terputus~Tidak dipakai untuk api kompor.|止めて~menghentikan~Memakai を.
+@|rumah 🔥
+V|pakai|水道の 水が 止まらないので、管理会社に 修理を（　）。|頼みました~meminta~修理を頼む.|習いました~belajar~Tidak sesuai.|断りました~menolak~Berlawanan.|似合いました~cocok dipakai~Tidak sesuai.
+@|telepon 🚰|jft-h36
+V|baca|「この 部屋の【契約】は 3月までです。」【契約】の 読み方は どれですか。|けいやく~kontrak~契 = けい, 約 = やく.|けいよく~bacaan keliru~約 = やく.|けやく~bacaan keliru~けい panjang.|よやく~reservasi~Itu 予約.
+V|baca|「【燃える】ごみは 火曜日と 金曜日です。」【燃える】の 読み方は どれですか。|もえる~terbakar~燃える = もえる.|もやる~bacaan keliru~Okurigana える.|はえる~tumbuh~Itu 生える.|ひえる~menjadi dingin~Itu 冷える.
+@|rumah 🗑️|jft-k13
+V|baca|「【大家】さんに 家賃を 払います。」【大家】の 読み方は どれですか。|おおや~pemilik rumah sewa~大家 = おおや.|たいか~tokoh ahli~Bacaan lain, arti lain.|だいや~bacaan keliru~大 di sini おお.|おおいえ~bacaan keliru~家 di sini や.
+V|tulis|「ぬれた タオルを 外に【ほして】ください。」【ほして】を 漢字で 書くと どれですか。|干して~menjemur~干す.|千して~tulisan keliru~千 = seribu.|午して~tulisan keliru~午 = siang.|欲して~menginginkan~Dibaca ほっして.
+@|rumah ☀️|jft-k11
+V|tulis|「この 部屋は 駅から 近くて【べんり】です。」【べんり】を 漢字で 書くと どれですか。|便利~praktis~便利.|便理~tulisan keliru~利, bukan 理.|使利~tulisan keliru~使 = memakai.|弁利~tulisan keliru~便, bukan 弁.
+V|tulis|「友だちに かさを【かりました】。」【かりました】を 漢字で 書くと どれですか。|借りました~meminjam~借りる.|貸りました~tulisan keliru~貸 dibaca かす.|昔りました~tulisan keliru~昔 = dahulu.|惜りました~tulisan keliru~惜 = menyayangkan.
+L|大家さんと話しています。|女：来月から家賃の払い方が変わります。今までは持って来てもらっていましたが、銀行から払ってください。この紙に番号が書いてあります。手数料はこちらが持ちます。 / 男：今月分は？ / 女：今月はいつもどおりで。|男の人は 今月の 家賃を どう 払いますか。|今までと 同じように 持って 行く~diantar seperti biasa~Sesuai.|銀行から 払う~lewat bank~Mulai bulan depan.|手数料も いっしょに 払う~plus biaya~Ditanggung pemilik.|払わなくて いい~tidak perlu~Salah.
+@|rumah 🏦|jft-c23
+L|部屋を探す店で話しています。|男：駅に近い部屋がいいんですが。 / 女：こちらは駅から3分ですが、線路の横で電車の音がします。こちらは歩いて12分で、静かで家賃も同じです。 / 男：夜勤があって、昼に寝るんです。 / 女：それでしたら、後のほうがよろしいかと。 / 男：そうします。|男の人は どんな 部屋を 選びますか。|駅から 12分の 静かな 部屋~kamar tenang 12 menit~Sesuai.|駅から 3分の 部屋~kamar 3 menit~Bising kereta.|家賃が 安い ほうの 部屋~yang lebih murah~Harganya sama.|駅の 中の 部屋~di dalam stasiun~Tidak ada.
+@|loket 🏠 staf
+L|アパートの前で近所の人と話しています。|女：あの、きょうはペットボトルの日じゃないですよ。 / 男：えっ、水曜日だと思っていました。 / 女：先月から木曜日に変わったんです。それはあしたの朝に出してください。 / 男：知りませんでした。一度持って帰ります。|男の人は ペットボトルを いつ 出しますか。|木曜日の 朝~Kamis pagi~Sesuai, besok.|きょう 水曜日~hari ini~Sudah berubah.|今晩~malam ini~Diminta besok pagi.|来月~bulan depan~Tidak.
+@|jalan 🍾|jft-c24
+L|宅配の会社に電話しています。|男：不在の紙が入っていたんですが。 / 女：きょうの再配達は、夜7時から9時が最後です。受け付けは6時で終わりましたので、きょうは営業所に取りに来ていただくか、あしたの配達になります。 / 男：きょう必要なので、取りに行きます。|男の人は どうしますか。|営業所へ 取りに 行く~ambil ke kantor cabang~Sesuai.|7時に 家で 待つ~tunggu jam 7~Pendaftaran sudah tutup.|あした 届けて もらう~diantar besok~Butuh hari ini.|もう 一度 注文する~pesan ulang~Tidak.
+@|telepon 📦|jft-c03
+L|家でそうじについて話しています。|女：日曜日のそうじ、分けてやろう。わたしは台所とトイレをやる。 / 男：じゃあ、ぼくはおふろと部屋の床。 / 女：あ、おふろは昨日わたしがやったから、いいよ。代わりに窓をお願い。 / 男：わかった。|男の人は 何を そうじしますか。|床と 窓~lantai dan jendela~Sesuai.|おふろと 床~kamar mandi dan lantai~Kamar mandi sudah.|台所と トイレ~dapur dan toilet~Tugas wanita.|おふろと 窓~kamar mandi dan jendela~Kamar mandi tidak perlu.
+@|rumah 🧹|jft-c24
+L|アパートの放送です。|男：住んでいる皆様にお知らせします。あさっての午後1時から3時まで、建物の水が止まります。水が必要な方は、前もってためておいてください。工事の後、少しの間、水が白くなることがありますが、しばらく流せば大丈夫です。|工事の 後、水が 白かったら どうしますか。|しばらく 水を 流す~alirkan sebentar~Sesuai.|管理会社に 電話する~telepon pengelola~Tidak perlu.|その 水を ためて おく~tampung air itu~Tidak.|一日 水を 使わない~tidak pakai sehari~Tidak.
+@|rumah 🚰|jft-c30
+L|市役所で話しています。|女：先週引っ越して来ました。住所の手続きをしたいんですが。 / 男：前の町でもらった紙と、本人とわかる物はありますか。 / 女：本人の物はありますが、紙は家です。 / 男：その紙がないと手続きができないんです。 / 女：じゃあ、あした持って来ます。|女の人は このあと どうしますか。|あした 紙を 持って また 来る~besok datang lagi bawa surat~Sesuai.|きょう 手続きを する~urus hari ini~Surat tidak ada.|前の 町へ 行く~ke kota lama~Suratnya sudah ada di rumah.|紙を 郵便で 送る~kirim lewat pos~Tidak.
+@|loket 🏛️ staf
+L|となりの人と話しています。|男：夜、うちの洗濯機の音、うるさくなかったですか。仕事の帰りが遅くて。 / 女：少し聞こえました。11時を過ぎると、子どもが起きてしまうことがあって。 / 男：すみません。これからは朝に回すようにします。|男の人は これから どうしますか。|朝に 洗濯する~mencuci di pagi hari~Sesuai.|11時に 洗濯する~mencuci jam 11~Mengganggu.|洗濯機を 買い替える~ganti mesin cuci~Tidak.|仕事を 早く 終える~pulang lebih awal~Tidak disebut.
+@|jalan 🧺
+L|電気の会社の人と電話で話しています。|女：引っ越すので、電気を止めたいんです。 / 男：お引っ越しの日はいつですか。 / 女：25日です。でも、24日の夜は友だちの家に泊まるので、使うのは24日の朝までです。 / 男：掃除などで25日も使うことはありませんか。 / 女：25日の昼に掃除に来ます。じゃあ、25日の夕方に止めてください。|電気は いつ 止まりますか。|25日の 夕方~tanggal 25 sore~Sesuai.|24日の 朝~tanggal 24 pagi~Masih perlu untuk bersih-bersih.|24日の 夜~24 malam~Tidak.|25日の 朝~25 pagi~Bersih-bersih siang.
+@|telepon 💡|jft-c03
+L|ホームセンターで話しています。|男：この棚を買いたいんですが、車がなくて。 / 女：配達は1000円です。ご自分で運ぶ方には、小さいトラックを90分まで無料でお貸ししています。運転免許が必要です。 / 男：免許は持っていないんです。 / 女：では、配達をご利用ください。 / 男：お願いします。|男の人は どうしますか。|1000円で 配達して もらう~diantar bayar 1000 yen~Sesuai.|トラックを 無料で 借りる~pinjam truk gratis~Tidak punya SIM.|棚を 買わない~batal beli~Tidak.|手で 持って 帰る~bawa sendiri~Tidak.
+@|toko 🪚 staf
+L|家で話しています。|女：エアコン、冷たい風が出ないね。 / 男：中の掃除をした？ / 女：先週した。 / 男：じゃあ、故障かもしれない。この部屋のは最初から付いていた物だから、自分で修理を頼まないで、まず管理会社に連絡したほうがいいよ。|女の人は まず 何を しますか。|管理会社に 連絡する~hubungi pengelola~Sesuai.|修理の 店に 頼む~panggil bengkel sendiri~Disarankan jangan.|中を 掃除する~bersihkan~Sudah.|新しい エアコンを 買う~beli baru~Tidak.
+@|rumah ❄️|jft-c24
+
+L|友だちの家で話しています。|男：このアパート、ペットはだめだったよね。 / 女：犬やねこはだめ。でも、この間大家さんに聞いたら、小さい魚はいいって。 / 男：鳥は？ / 女：鳴き声がするから、だめだって。|この アパートで 飼えるのは どれですか。|小さい 魚~ikan kecil~Sesuai.|鳥~burung~Dilarang karena suara.|犬~anjing~Dilarang.|ねこ~kucing~Dilarang.
+@|rumah 🐠|jft-c24

@@ -1,0 +1,85 @@
+# Perpustakaan & fasilitas umum | standar
+V|arti|「本の 返却は 二週間以内です」と 同じ 意味は どれですか。|二週間の うちに 本を 返して ください。~Kembalikan dalam dua minggu.~以内 = dalam batas.|二週間 たってから 本を 返して ください。~Kembalikan setelah dua minggu.~Terbalik.|二週間に 一回 本を 借りて ください。~Pinjam dua minggu sekali.~Tidak sesuai.|二週間 以上 本を 借りられます。~Bisa pinjam lebih dari dua minggu.~Berlawanan.
+@|loket 📚 staf|jft-c28
+V|arti|「館内での 飲食は 御遠慮ください」と 同じ 意味は どれですか。|建物の 中で 食べたり 飲んだり しないで ください。~Dilarang makan minum di dalam gedung.~御遠慮ください = mohon jangan.|建物の 中で 自由に 食べて ください。~Silakan makan bebas.~Berlawanan.|食堂は 建物の 中に ありません。~Tidak ada kantin.~Soal larangan, bukan lokasi.|飲み物は 建物の 中で 買って ください。~Beli minuman di dalam.~Tidak sesuai.
+@|loket 🚫 staf
+V|arti|「この 席は 予約が 必要です」と 同じ 意味は どれですか。|前もって 申し込まないと、この 席は 使えません。~Harus pesan dulu.~予約 = pesan di muka.|だれでも すぐに この 席に 座れます。~Siapa pun bisa langsung duduk.~Berlawanan.|この 席は もう 使えなく なりました。~Kursi ini sudah tidak dipakai.~Tidak sesuai.|この 席は 一人では 使えません。~Tidak bisa dipakai sendiri.~Tidak disebut.
+V|pakai|図書館で 本を 借りる ために、利用者カードを（　）ました。|作り~membuat~カードを作る.|建て~membangun~Untuk gedung.|育て~membesarkan~Tidak sesuai.|焼き~membakar~Tidak sesuai.
+@|loket 💳 staf|jft-c28
+V|pakai|この 体育館は だれでも 無料で（　）できます。|利用~memakai~利用できる.|用意~menyiapkan~Tidak sesuai.|用事~urusan~Bukan kata kerja.|便利~praktis~Bukan kata kerja.
+@|taman 🏀
+V|pakai|返す 日を 過ぎたので、期限を（　）もらえるか 聞きました。|延ばして~memperpanjang~期限を延ばす.|伸びて~memanjang sendiri~Intransitif.|並べて~menjajarkan~Tidak sesuai.|比べて~membandingkan~Tidak sesuai.
+V|baca|「【図書館】は 駅の 北に あります。」【図書館】の 読み方は どれですか。|としょかん~perpustakaan~図書館 = としょかん.|ずしょかん~bacaan keliru~図 di sini と.|としょうかん~bunyi panjang keliru~書 = しょ.|どしょかん~dakuten keliru~と tanpa dakuten.
+@|jalan 🏛️|jft-c28
+V|baca|「プールの【利用料金】は 300円です。」【利用料金】の 読み方は どれですか。|りようりょうきん~tarif pemakaian~利用料金 = りようりょうきん.|りょうようりょうきん~bacaan keliru~利 = り.|りようりょうがね~bacaan keliru~金 di sini きん.|しようりょうきん~bacaan 使用~利 bukan し.
+@|loket 🏊 staf
+V|baca|「【休館日】は 毎週 月曜日です。」【休館日】の 読み方は どれですか。|きゅうかんび~hari tutup~休館日 = きゅうかんび.|きゅうかんにち~bacaan keliru~日 di sini び.|やすみかんび~bacaan keliru~休 di sini きゅう.|きゅうがくび~bacaan keliru~館 = かん.
+@|loket 📅 staf
+V|tulis|「本を 三さつ【かります】。」【かります】を 漢字で 書くと どれですか。|借ります~meminjam~借りる.|貸ります~tulisan keliru~貸 = meminjamkan (かします).|返ります~tulisan keliru~返 = kembali.|買ります~tulisan keliru~買 dibaca かい.
+@|loket 📖|jft-h69
+V|tulis|「ここでは【しずかに】して ください。」【しずかに】を 漢字で 書くと どれですか。|静かに~dengan tenang~静か.|青かに~tulisan keliru~Kurang bagian 争.|清かに~tulisan keliru~清 = bersih.|晴かに~tulisan keliru~晴 = cerah.
+@|loket 🤫 staf
+V|tulis|「受付で 名前を【よばれる】まで 待ちます。」【よばれる】を 漢字で 書くと どれですか。|呼ばれる~dipanggil~呼ぶ.|吸ばれる~tulisan keliru~吸 = menghisap.|叫ばれる~tulisan keliru~叫 = berteriak (さけぶ).|召ばれる~tulisan keliru~召 dibaca めす.
+G|この 図書館では 一人 十冊（　）借りる ことが できます。|まで~sampai~十冊まで = maksimal sepuluh.|までに~paling lambat~Untuk batas waktu.|ほど~kira-kira~Tidak menyatakan batas maksimal.|しか~hanya~しか harus dengan bentuk negatif.
+G|本を 返す（　）、ついでに 新しい 本も 借りました。|とき~ketika~返すとき.|まま~dalam keadaan~Harus bentuk た.|ほど~semakin~Tidak sesuai.|はず~mestinya~Tidak sesuai.
+G|雨の 日は 公園が 使えない（　）、体育館へ 行きます。|ので~karena~Alasan.|のに~padahal~Bukan pertentangan.|まで~sampai~Tidak sesuai.|ように~agar~Tidak sesuai.
+G|この 部屋は 予約を すれば、だれでも 使える（　）なって います。|ように~jadi bisa~使えるようになっている.|そうに~tampak~Tidak sesuai.|ままに~dibiarkan~Tidak sesuai.|ばかりに~gara-gara~Tidak sesuai.
+G|ここに かばんを 置いた（　）、席を はなれないで ください。|まま~dalam keadaan~置いたまま.|ながら~sambil~Dengan bentuk ます.|ために~demi~Tidak sesuai.|ところ~saat~Tidak sesuai.
+G|新しい 体育館は、前の 体育館（　）ずっと 広いです。|より~daripada~Perbandingan.|ほど~sebanding~Dipakai dengan negatif.|まで~sampai~Tidak sesuai.|しか~hanya~Tidak sesuai.
+G|予約を 取り消す 場合は、前の 日までに 連絡し（　）。|なければ なりません~harus~Kewajiban.|ては いけません~dilarang~Bentuknya しては.|ても いいです~boleh~Bentuknya しても.|たがって います~ingin~Untuk keinginan orang lain.
+E|借りたい 本が たなに ありません。図書館の 人に 何と 言いますか。|すみません、この 本を さがして いるんですが。~Saya mencari buku ini.~Minta bantuan dengan sopan.|この 本は どこにも 置きません。~Buku ini tak ditaruh di mana pun.~Tidak sesuai.|本を さがして あげましょうか。~Mau saya carikan?~Menawarkan, terbalik.
+@|loket 🔎 staf|jft-c28
+E|図書館で となりの 人の 声が 大きいです。何と 言いますか。|すみません、もう少し 小さい 声で お願いできますか。~Bisa pelankan suara?~Permintaan sopan.|うるさい、外へ 出ろ。~Berisik, keluar!~Kasar.|もっと 大きい 声で どうぞ。~Silakan lebih keras.~Terbalik.
+@|kelas 🤫
+E|借りた 本の ページが 破れて しまいました。何と 言いますか。|申し訳ありません。本の ページを 破って しまいました。~Maaf, halamannya sobek oleh saya.~Mengaku dan minta maaf.|この 本は 破れて いても いいですね。~Tak apa ya sobek.~Tidak pantas.|ページを 破っても いいですか。~Boleh saya sobek?~Sudah terjadi.
+@|loket 📕 staf|jft-c28
+E|体育館を 予約したいです。受付で 何と 言いますか。|来週の 土曜日に 体育館を 予約したいんですが。~Saya mau pesan gedung olahraga Sabtu depan.~Menyatakan maksud.|土曜日に 体育館を 予約して あげます。~Saya pesankan untuk Anda.~Terbalik.|体育館は 予約しないで ください。~Jangan dipesan.~Tidak sesuai.
+@|loket 🏀 staf
+E|コピー機の 使い方が わかりません。何と 言いますか。|コピーの しかたを 教えて もらえませんか。~Bisa ajari cara fotokopi?~Minta tolong.|コピーの しかたは 知らなくて いいです。~Tak perlu tahu.~Tidak sesuai.|コピーを して いただき ありがとうございました。~Terima kasih sudah memfotokopi.~Belum terjadi.
+@|kantor 🖨️|jft-h61
+E|席に だれかの かばんが あります。座りたいとき、近くの 人に 何と 言いますか。|すみません、この 席は 空いて いますか。~Apakah kursi ini kosong?~Memastikan dulu.|この かばんは 捨てますね。~Tas ini saya buang ya.~Tidak pantas.|席を 空けて あげましょうか。~Mau saya kosongkan?~Tidak sesuai.
+@|stasiun 👜|jft-h80
+E|閉館の 時間ですが、あと 少しで コピーが 終わります。係の 人に 何と 言いますか。|すみません、あと 2分ほど よろしいでしょうか。~Boleh sekitar 2 menit lagi?~Minta izin dengan sopan.|まだ 帰りませんから、待ちなさい。~Tunggu, saya belum pulang.~Memerintah.|閉館の 時間に して ください。~Jadikan jam tutup.~Tidak sesuai.
+@|loket ⏰ staf
+L|図書館の受付で話しています。|男：この本、五冊借りたいんです。 / 女：カードを見せてください。今、二冊借りていますね。一人七冊までですから、あと五冊借りられます。 / 男：よかった。じゃ、全部お願いします。|男の人は きょう 何冊 借りますか。|5冊~5 buku~7 − 2 = 5, ia mengambil semuanya.|2冊~2 buku~Itu yang sudah dipinjam.|7冊~7 buku~Itu batas total.|3冊~3 buku~Tidak sesuai.
+@|loket 📚 staf|jft-c28
+L|市のプールの前で話しています。|女：きょうは何時まで泳げますか。 / 男：普通は夜9時までですが、きょうは掃除があるので8時までです。入場は終わりの30分前までです。|きょうは 何時までに 入らなければ なりませんか。|7時半~19.30~30 menit sebelum jam 8.|8時~jam 8~Itu jam tutup.|8時半~20.30~Jam biasa.|9時~jam 9~Hari ini tidak.
+@|loket 🏊 staf
+L|公民館で話しています。|男：料理教室の部屋はどこですか。 / 女：二階の予定でしたが、きょうは一階の調理室に変わりました。この廊下をまっすぐ行って、トイレの手前です。|料理教室は どこで ありますか。|一階の トイレの 手前の 部屋~ruang di lantai 1 sebelum toilet~Sesuai perubahan.|二階の 部屋~lantai 2~Sudah berubah.|一階の トイレの 先の 部屋~sesudah toilet~Letaknya sebelum toilet.|廊下の 入口の 受付~resepsionis~Tidak disebut.
+@|loket 🍳 staf
+L|図書館でアナウンスをしています。|女：お知らせします。あと15分で閉館です。本の貸し出しは5分前で終わります。コピー機はもう使えません。|今から できる ことは どれですか。|本を 借りる~meminjam buku~Peminjaman masih sampai 5 menit sebelum tutup.|コピーを する~memfotokopi~Sudah tidak bisa.|1時間 勉強する~belajar 1 jam~Tinggal 15 menit.|閉館の 後で 借りる~pinjam sesudah tutup~Tidak bisa.
+@|loket 📢|jft-c30
+L|友だちが二人で話しています。|女：土曜日、体育館でバドミントンしない？ / 男：いいけど、ラケットを持ってないんだ。 / 女：体育館で借りられるよ。でも、室内の靴は自分で持って来てね。 / 男：わかった。|男の人は 何を 持って 行きますか。|室内で はく 靴~sepatu dalam ruangan~Harus bawa sendiri.|ラケット~raket~Bisa dipinjam.|ラケットと 靴~raket dan sepatu~Raket tidak perlu.|何も 持って 行かない~tidak bawa apa pun~Sepatu perlu.
+@|taman 🏸|jft-c22
+L|図書館の人に聞いています。|男：読みたい本が貸し出し中なんですが。 / 女：予約できますよ。本が戻ったら、メールでお知らせします。知らせてから一週間以内に取りに来てください。|本が 戻ったら、男の人は どうしますか。|一週間の うちに 取りに 来る~ambil dalam seminggu~Sesuai.|図書館に メールを 送る~kirim email~Perpustakaan yang mengirim.|もう一度 予約する~pesan lagi~Tidak perlu.|一週間 後に 取りに 来る~ambil setelah seminggu~Batasnya dalam seminggu.
+@|loket ✉️ staf|jft-c28
+L|公園の管理の人と話しています。|女：ここで友だちとバーベキューをしてもいいですか。 / 男：この公園では火は使えないんです。川の横の広場ならできますが、前の日までに申し込みが必要です。|バーベキューを したい 場合、どうしますか。|川の 横の 広場を 前の 日までに 申し込む~daftar lapangan tepi sungai paling lambat sehari sebelumnya~Sesuai.|この 公園で 当日 申し込む~daftar di taman ini~Api dilarang.|川の 横へ 行って すぐ 始める~langsung mulai~Harus daftar.|あきらめて 帰る しか ない~tak ada cara~Ada lapangan lain.
+@|taman 🔥|jft-c22
+L|自転車置き場で話しています。|男：すみません、ここは何時間でも止めていいんですか。 / 女：最初の2時間は無料で、そのあとは1時間ごとに100円です。 / 男：3時間ぐらい止めると思います。|男の人は いくら ぐらい 払いますか。|100円~100 yen~2 jam gratis, 1 jam berbayar.|300円~300 yen~2 jam pertama gratis.|200円~200 yen~Hanya 1 jam berbayar.|無料~gratis~Lewat 2 jam.
+@|jalan 🚲|jft-k61
+L|市の施設に電話をしています。|女：会議室を予約したいんですが、電話でもいいですか。 / 男：初めての方は、一度受付で利用者の登録をお願いしています。登録の後は、インターネットで予約できます。|女の人は まず 何を しますか。|受付へ 行って 登録する~daftar di resepsionis~Sesuai.|インターネットで 予約する~pesan online~Sesudah daftar.|電話で 予約する~pesan lewat telepon~Belum bisa.|会議室を 見に 行く~lihat ruangan~Tidak disebut.
+@|telepon 📞
+L|体育館の入口で話しています。|男：ロッカーを使いたいんですが。 / 女：百円玉を一枚入れてかぎをかけてください。百円はかぎを開けると戻って来ます。お札は使えません。|ロッカーを 使うのに、何が 必要ですか。|百円玉 一枚~satu koin 100 yen~Sesuai.|千円札 一枚~uang kertas~Tidak bisa.|利用者カード~kartu anggota~Tidak disebut.|自分の かぎ~kunci sendiri~Tidak disebut.
+@|loket 🔑 staf
+L|子ども向けの会について話しています。|女：絵本を読む会は毎週ありますか。 / 男：いいえ、第一と第三の水曜日だけです。時間は午後3時からです。今月は第三水曜日が祝日なので、一回だけです。|今月、会は 何回 ありますか。|1回~sekali~Rabu ketiga libur.|2回~2 kali~Biasanya, tapi bulan ini tidak.|4回~4 kali~Bukan tiap minggu.|0回~tidak ada~Rabu pertama ada.
+@|loket 🧸 staf|jft-c28
+L|学生が図書館の勉強室について聞いています。|男：勉強室でパソコンを使ってもいいですか。 / 女：使えますが、キーボードの音が大きいので、3番の部屋だけにしてください。1番と2番は静かに本を読む部屋です。|男の人は どこで パソコンを 使いますか。|3番の 部屋~ruang 3~Sesuai.|1番の 部屋~ruang 1~Ruang baca.|2番の 部屋~ruang 2~Ruang baca.|どの 部屋でも いい~ruang mana saja~Hanya ruang 3.
+@|kelas 💻 staf
+F|notice|📚|図書整理の ため 休館します|さくら市立図書館|休館期間=3月10日（月）〜3月14日（金）;本の返却=玄関横の返却ポストを利用してください;返せない物=CD・DVD・他の図書館から借りた本は開館後に窓口へ;貸出期限=休館中に期限が来る本は3月18日まで延長します;注意事項=返却ポストに傘や飲み物を入れないでください。破損の原因になります。|駐車場は 通常どおり 利用できます。
+Q|休館中に CDを 返したい 場合、どうしますか。|開館してから 窓口に 返す~kembalikan di loket setelah buka~CD tidak boleh ke kotak.|返却ポストに 入れる~masukkan kotak~Dilarang untuk CD.|休館中に 窓口へ 持って 行く~bawa ke loket saat tutup~Tutup.
+Q|3月12日が 期限の 本は、いつまでに 返せば いいですか。|3月18日~18 Maret~Diperpanjang.|3月12日~12 Maret~Diperpanjang.|3月14日~14 Maret~Hari terakhir tutup.
+F|rules|🏊|プールを 利用する 皆様へ|市民体育センター|持ち物=水着・水泳帽・タオル;年齢=小学三年生以下は大人と一緒に入場してください;休憩=毎時50分から10分間は全員プールから上がります;持ち込み禁止=ガラスの容器・浮き輪（幼児用を除く）;注意事項=飲酒した方や体調が悪い方の利用は固くお断りします。|ロッカーは 無料です。
+Q|2時55分には どう しますか。|プールから 上がって 休む~naik dan istirahat~Jam :50–:00 istirahat.|そのまま 泳ぐ~terus berenang~Semua harus naik.|子どもだけ 泳ぐ~hanya anak~Semua naik.
+Q|利用できる 人は だれですか。|母親と 来た 小学二年生~siswa kelas 2 bersama ibu~Ada orang dewasa.|一人で 来た 小学二年生~kelas 2 sendirian~Harus didampingi.|お酒を 飲んだ 大人~dewasa yang minum alkohol~Ditolak.
+F|schedule|🏫|市民講座の ご案内|中央公民館|日本語=毎週火曜 19:00〜20:30（無料・教材費500円）;料理=第2土曜 10:00〜13:00（参加費1,000円）;パソコン=毎週木曜 14:00〜15:30（参加費800円・定員10名）;申込=希望日の一週間前までに窓口か電話で;注意事項=定員に達した講座は締め切ります。欠席の場合は必ず御連絡ください。|託児サービスは ありません。
+Q|平日の 昼は 仕事で、夜は あいて います。どの 講座に 出られますか。|日本語~bahasa Jepang~Selasa malam.|パソコン~komputer~Kamis siang.|どれも 出られない~tidak ada~Ada kelas malam.
+Q|パソコンの 講座に 出たい 人は、何に 気を つけますか。|10人に なると 申し込めない~ditutup bila 10 orang~Ada kuota.|教材費が 500円 かかる~biaya buku 500~Itu kelas bahasa Jepang.|当日 申し込む~daftar di hari-H~Seminggu sebelumnya.
+F|mail|✉️|件名：予約資料が 届きました|ひがし図書館|内容=予約された本が用意できました;受取期限=今月15日（金）まで;受取場所=2階カウンター;持ち物=利用者カード（代理の方は本人のカードを持参してください）;注意事項=期限を過ぎると予約は自動的に取り消されます。|このメールは 送信専用です。
+Q|家族が 代わりに 受け取る 場合、何を 持って 行きますか。|予約した 本人の カード~kartu milik pemesan~Tertulis.|家族の 写真~foto keluarga~Tidak tertulis.|何も 要らない~tidak perlu~Kartu wajib.
+Q|16日に 行くと、どう なりますか。|予約は なくなって いる~pesanan sudah batal~Lewat batas.|本を 受け取れる~bisa ambil~Batas tanggal 15.|本が 家に 届く~dikirim ke rumah~Tidak tertulis.
+F|memo|📝|町内の 皆さんへ|公園管理事務所|工事=中央公園の遊具の取り替え工事を行います;期間=5月7日〜5月20日（雨の場合は延期）;利用できない場所=遊具広場と西側の入口;利用できる場所=グラウンドとトイレ（東側の入口から入ってください）;注意事項=工事車両が出入りしますので、周辺では十分に注意してください。|工事は 平日のみ 行います。
+Q|工事の 間、グラウンドへは どこから 入りますか。|東側の 入口~pintu timur~Tertulis.|西側の 入口~pintu barat~Ditutup.|遊具の 広場~area bermain~Tidak bisa dipakai.
+Q|工事の 期間中に できる ことは どれですか。|グラウンドで 走る~lari di lapangan~Lapangan bisa dipakai.|遊具で 子どもを 遊ばせる~main wahana~Sedang diganti.|西の 入口に 自転車を 置く~parkir di pintu barat~Tidak bisa dipakai.
+F|poster|♻️|フードドライブ 実施中|市役所 環境課|集める物=米・缶詰・レトルト食品・調味料;条件=未開封で、賞味期限が2か月以上残っているもの;受付=市役所1階ロビー（平日9:00〜17:00）;使い道=地域の子ども食堂や支援団体へ届けます;注意事項=生鮮食品、冷凍食品及び酒類は受け付けておりません。|一つからでも 歓迎します。
+Q|持って 行ける 物は どれですか。|開けて いない 缶詰（期限まで 半年）~kaleng belum dibuka, sisa 6 bulan~Memenuhi syarat.|開けた 米の 袋~beras sudah dibuka~Harus belum dibuka.|冷凍の 肉~daging beku~Ditolak.
+Q|いつ 持って 行けば いいですか。|金曜日の 午後3時~Jumat jam 3~Hari kerja 9–17.|日曜日の 午前10時~Minggu pagi~Bukan hari kerja.|平日の 午後7時~malam hari~Sudah tutup.

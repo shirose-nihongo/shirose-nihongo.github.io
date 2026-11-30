@@ -1,0 +1,76 @@
+# Merawat lansia | standar
+V|arti|「足元が ふらついて います」と 同じ 意味は どれですか。|まっすぐ しっかり 立てないで、ゆれて います。~Langkahnya goyah.~ふらつく.|足が とても 冷たいです。~Kakinya dingin.~Tidak sesuai.|足を きれいに 洗って います。~Sedang mencuci kaki.~Tidak sesuai.|歩くのが とても 速いです。~Jalannya cepat.~Tidak sesuai.
+@|rumah 🚶 staf|jft-k31
+V|arti|「食事は 残さず 召し上がりました」と 同じ 意味は どれですか。|食べ物を 全部 食べました。~Makanan habis.~残さず = tanpa sisa.|食べ物を 全部 残しました。~Tidak dimakan sama sekali.~Berlawanan.|食べ物を 少し だけ 食べました。~Makan sedikit.~Tidak sesuai.|食事を 作って くれました。~Memasakkan.~Tidak sesuai.
+@|makan 🍱 staf
+V|arti|「今朝は 少し 元気が ないようです」と 同じ 意味は どれですか。|けさは いつもより 元気では ないように 見えます。~Pagi ini tampak kurang bersemangat.~ようです = tampaknya.|けさは とても 元気だと 聞きました。~Katanya sangat sehat.~Berlawanan.|けさは 元気に なるでしょう。~Akan jadi sehat.~Tidak sesuai.|けさは まったく 会って いません。~Belum bertemu.~Tidak sesuai.
+V|pakai|お年寄りが 立つときは、そばで 体を（　）ください。|支えて~menopang~体を支える.|数えて~menghitung~Tidak sesuai.|覚えて~mengingat~Tidak sesuai.|迎えて~menyambut~Tidak memakai 体を.
+@|rumah 🤝 staf|jft-k31
+V|pakai|ずっと 同じ 部屋に いたので、窓を 開けて 空気を（　）ましょう。|入れ替え~mengganti udara~空気を入れ替える.|乗り換え~ganti kendaraan~Untuk transportasi.|着替え~ganti baju~Untuk pakaian.|言い換え~mengganti kata~Untuk ucapan.
+@|rumah 🪟|jft-k06
+V|pakai|食事の 前に、テーブルを ぬれた タオルで（　）ください。|ふいて~mengelap~テーブルをふく.|はいて~menyapu~Untuk lantai memakai ほうき.|ほして~menjemur~Tidak sesuai.|あらい流して~membilas~Meja tidak dibilas.
+V|baca|「毎朝【体温】を 測ります。」【体温】の 読み方は どれですか。|たいおん~suhu tubuh~体温 = たいおん.|からだおん~bacaan keliru~体 di sini たい.|たいおう~tanggapan~Itu 対応.|きおん~suhu udara~Itu 気温.
+@|klinik 🌡️ staf
+V|baca|「午後は お風呂の【介助】を します。」【介助】の 読み方は どれですか。|かいじょ~bantuan merawat~介助 = かいじょ.|かいご~perawatan lansia~Itu 介護.|かいじょう~tempat acara~Itu 会場.|えんじょ~bantuan dana atau dukungan~Itu 援助.
+V|baca|「この 方は【車いす】を 使って います。」【車いす】の 読み方は どれですか。|くるまいす~kursi roda~車 = くるま.|しゃいす~bacaan keliru~Dibaca くるま.|くるまのいす~tidak lazim~Tidak ada の.|じてんしゃ~sepeda~Itu 自転車.
+@|rumah ♿
+V|tulis|「お湯が【ぬるい】か、手で 確認します。」【ぬるい】の 反対に 近い 言葉「あつい」を、お湯に 使う 漢字で 書くと どれですか。|熱い~panas (benda)~Air panas = 熱い.|暑い~panas (cuaca)~Untuk suhu udara.|厚い~tebal~Untuk ketebalan.|温い~tulisan tidak sesuai~温 untuk hangat.
+@|rumah ♨️
+V|tulis|「薬を 飲んだか どうか【きろく】します。」【きろく】を 漢字で 書くと どれですか。|記録~catatan~記録.|紀録~tulisan keliru~紀 = zaman.|記緑~tulisan keliru~緑 = hijau.|起録~tulisan keliru~起 = bangun.
+V|tulis|「ゆっくり【あるいて】ください。」【あるいて】を 漢字で 書くと どれですか。|歩いて~berjalan~歩く.|走いて~tulisan keliru~走 = lari.|止いて~tulisan keliru~止 = berhenti.|足いて~tulisan keliru~足 = kaki.
+G|山田さんは、朝は あまり 食べたがり（　）。|ません~tidak tampak ingin~たがる untuk orang lain, bentuk negatif.|たいです~ingin~Tidak bisa sesudah たがり.|ようです~tampaknya~たがりようです salah.|そうに~tampak~Kalimat tidak selesai.
+G|お風呂に 入る（　）、必ず お湯の 温度を 確認して ください。|前に~sebelum~Cek suhu sebelum mandi.|後で~sesudah~Terlambat.|うちに~selagi~Tidak wajar dengan kata kerja ini.|とたん~begitu~Harus bentuk た.
+G|佐藤さんは 一人で 立てる（　）なりました。|ように~jadi bisa~ようになる.|ことに~diputuskan~ことになる untuk keputusan.|ために~demi~Tidak sesuai.|そうに~tampak~Tidak sesuai.
+G|転ばない（　）、床の 物を 片付けて おきます。|ように~agar tidak~ないように.|ために~demi~ないために kurang wajar untuk hal di luar kendali.|のに~padahal~Tidak sesuai.|まで~sampai~Tidak sesuai.
+G|熱が ある ときは、お風呂に 入らない（　）いいです。|ほうが~lebih baik~ないほうがいい.|ことが~hal~Tidak sesuai.|までが~sampai~Tidak sesuai.|だけが~hanya~Tidak sesuai.
+G|田中さんは さっき 薬を 飲んだ（　）です。|ばかり~baru saja~たばかり.|ところに~saat~ところにです salah.|ながら~sambil~Tidak sesuai.|つもりに~niat~Salah bentuk.
+G|何か あったら、すぐ 看護師を 呼ぶ（　）言われました。|ように~disuruh~ように言われる.|そうに~tampak~Tidak sesuai.|ことを~hal~ことを言われる tidak bermakna perintah di sini.|ためと~demi~Tidak sesuai.
+E|利用者さんに お風呂の 時間を 知らせます。何と 言いますか。|山田さん、そろそろ お風呂の 時間ですが、いかがですか。~Sudah waktunya mandi, bagaimana?~Mengajak dengan hormat.|山田さん、早く お風呂に 入れ。~Cepat mandi!~Memerintah kasar.|山田さん、お風呂に 入って あげます。~Saya yang akan mandi untuk Anda.~Tidak masuk akal.
+E|利用者さんが 立とうと して います。何と 言いますか。|お手伝いしますので、ゆっくり 立ちましょう。~Saya bantu, berdiri pelan-pelan.~Menawarkan bantuan.|立たなくても いいと 思わないんですか。~Tidak merasa tak perlu berdiri?~Menyalahkan.|早く 立って いただきます。~Anda harus segera berdiri.~Memaksa.
+E|利用者さんが 食事を あまり 食べません。何と 言いますか。|あまり 食べたく ありませんか。具合は いかがですか。~Kurang selera? Bagaimana kondisinya?~Menanyakan keadaan.|残したら だめですよ。全部 食べなさい。~Harus habis!~Memaksa.|私が 食べても いいですね。~Boleh saya makan ya.~Tidak pantas.
+E|利用者さんから「ありがとう」と 言われました。何と 言いますか。|いいえ、とんでもないです。また いつでも 言って ください。~Sama-sama, bilang saja kapan pun.~Balasan yang rendah hati.|どういたしまして と 言いなさい。~Bilang sama-sama.~Tidak sesuai.|ご苦労さま。~Kerja bagus (atasan).~Tidak pantas ke lansia.
+E|夜の 担当の 人に、山田さんの 熱を 伝えます。何と 言いますか。|山田さんは 夕方 37度8分の 熱が ありました。様子を 見て ください。~Sore 37,8 derajat, tolong dipantau.~Informasi jelas.|山田さんは 熱いです。~Yamada panas.~Tidak jelas.|山田さんの 熱を あげます。~Saya beri demam.~Tidak masuk akal.
+E|利用者さんの 家族が 来ました。何と 言いますか。|こんにちは。どうぞ お入りください。お部屋に ご案内します。~Silakan masuk, saya antar ke kamar.~Menyambut tamu.|また 来たんですか。~Datang lagi?~Tidak sopan.|おじゃまします。~Permisi bertamu.~Diucapkan tamu.
+E|仕事の やり方が 合って いるか、先輩に 聞きます。何と 言いますか。|この やり方で よろしいでしょうか。見て いただけますか。~Apakah cara ini sudah benar?~Meminta pemeriksaan.|この やり方で いいに 決まって います。~Pasti benar.~Tidak bertanya.|先輩の やり方は よろしいですよ。~Cara senior boleh juga.~Menilai atasan.
+L|介護の施設で朝の打ち合わせをしています。|女：鈴木さんはきのうの夜あまり眠れなかったそうです。午前の体操は無理に誘わないで、部屋で休んでもらってください。お昼は食堂で食べられるか、11時ごろに聞いてみて。 / 男：わかりました。|男の人は 11時ごろ 何を しますか。|お昼を 食堂で 食べられるか 聞く~tanya bisa makan siang di ruang makan~Sesuai.|体操に 連れて 行く~ajak senam~Jangan dipaksa.|昼ご飯を 部屋に 運ぶ~antar makanan~Belum diputuskan.|起こして おふろに 入れる~bangunkan untuk mandi~Tidak.
+@|rumah 🛏️ staf|jft-c08
+L|施設の食堂で話しています。|男：田中さん、お茶のおかわりはいかがですか。 / 女：ありがとう。でも熱いのは苦手なの。 / 男：では、少し冷ましてからお持ちしますね。 / 女：ええ。それと、湯のみは大きいと重いから。 / 男：小さいのにします。|男の人は どんな お茶を 持って 行きますか。|少し 冷ました お茶を 小さい 湯のみで~teh agak dingin, cangkir kecil~Sesuai.|熱い お茶を 小さい 湯のみで~teh panas~Tidak suka panas.|冷たい お茶を 大きい 湯のみで~cangkir besar~Berat.|何も 持って 行かない~tidak~Salah.
+@|makan 🍵 staf|jft-c08
+L|先輩が車いすの使い方を教えています。|女：止まっているときは、必ずブレーキをかけてね。乗り降りの前は、足を置く台も上げて。台を上げるのは、ブレーキの後。 / 男：降りてもらうときも同じですか。 / 女：同じです。|乗り降りの 前に まず 何を しますか。|ブレーキを かける~pasang rem~Sesuai.|足の 台を 上げる~angkat pijakan~Sesudah rem.|車いすを 押す~dorong~Tidak.|利用者を 立たせる~bangunkan~Belum aman.
+@|rumah ♿ staf|jft-c08
+L|施設の職員が二人で話しています。|男：午後の散歩、雨が降りそうですね。 / 女：天気予報だと3時ごろから。散歩を早くしてもいいけど、2時は入浴の人が多いし。 / 男：じゃあ、きょうは外をやめて、廊下を歩く運動にしましょうか。 / 女：そうしよう。|きょうの 午後は 何を しますか。|廊下を 歩く 運動~latihan jalan di koridor~Sesuai.|外の 散歩を 2時に する~jalan jam 2~Banyak yang mandi.|3時に 外を 歩く~jalan jam 3~Hujan.|何も しない~tidak ada~Salah.
+@|rumah 🌧️|jft-c36
+L|利用者の家族が受付で話しています。|女：母に果物を持って来たんですが。 / 男：ありがとうございます。食べ物は一度こちらでお預かりして、看護師が確認してからお渡しすることになっています。お母様には、先に会っていただいて大丈夫です。|女の人は まず 何を しますか。|果物を 受付に あずける~titip buah di resepsionis~Sesuai.|果物を 母に わたす~serahkan ke ibu~Harus diperiksa.|看護師を 待つ~tunggu perawat~Boleh bertemu dulu.|果物を 持って 帰る~bawa pulang~Tidak.
+@|loket 🍎 staf
+L|施設の中で電話が鳴りました。|男：すみません、今、佐藤さんのトイレの手伝いをしていて、手が離せません。電話をお願いできますか。 / 女：はい。かけてきた人には何と？ / 男：私あてだったら、30分後にかけ直すと伝えてください。|男の人あての 電話なら、女の人は 何と 言いますか。|30分後に こちらから かけ直すと 言う~bilang akan ditelepon balik 30 menit lagi~Sesuai.|30分後に もう 一度 かけて もらう~minta penelepon menelepon lagi~Pria yang menelepon balik.|今 かわると 言う~sambungkan sekarang~Ia sibuk.|きょうは いないと 言う~bilang tidak ada~Tidak benar.
+@|telepon 📞|jft-c36
+L|看護師が介護の職員に説明しています。|女：山田さんの薬は、朝と夜の二回だったんですが、きょうから昼も一回増えます。昼の薬は食事の後すぐに。忘れないように、食事の表に丸を書いてください。|きょうから 何が 変わりますか。|昼にも 薬を 飲むように なる~sekarang juga minum siang~Sesuai.|朝の 薬が なくなる~obat pagi dihapus~Tidak.|薬を 食事の 前に 飲む~sebelum makan~Sesudah makan.|薬が 一日 一回に なる~sekali sehari~Tidak.
+@|klinik 💊 staf
+L|利用者と職員が話しています。|男：きょうは何曜日だったかな。 / 女：木曜日ですよ。午後はお楽しみの歌の会があります。 / 男：歌かあ。のどの調子がよくないんだ。 / 女：聞くだけでも大丈夫ですよ。 / 男：じゃあ、後ろの席で聞くよ。|男の人は 午後 どうしますか。|後ろの 席で 歌を 聞く~mendengarkan dari belakang~Sesuai.|前で 歌う~menyanyi di depan~Tenggorokan sakit.|部屋で 寝る~tidur~Tidak.|病院へ 行く~ke rumah sakit~Tidak.
+@|rumah 🎵|jft-c08
+L|職員の勉強会のお知らせをしています。|男：来週の勉強会は、手の洗い方と感染を防ぐ方法についてです。同じ内容を火曜と金曜の二回行うので、どちらか一回出てください。夜勤の人は金曜の朝が出やすいと思います。|職員は 勉強会に どう 参加しますか。|火曜か 金曜の どちらか 1回 出る~hadir salah satu~Sesuai.|2回とも 出る~keduanya~Cukup sekali.|夜勤の 人は 出ない~shift malam tidak~Tidak.|金曜だけ 全員 出る~semua hari Jumat~Tidak.
+@|kantor 🧼 staf
+L|施設の玄関で話しています。|女：これから山田さんと庭に出ます。 / 男：きょうは日が強いから、帽子と飲み物を忘れないでください。上着は要らないと思います。 / 女：帽子はかぶってもらいました。飲み物を取って来ます。|女の人は このあと 何を 取りに 行きますか。|飲み物~minuman~Sesuai.|帽子~topi~Sudah dipakai.|上着~jaket~Tidak perlu.|車いす~kursi roda~Tidak disebut.
+@|rumah 🌞|jft-c08
+L|昼の仕事の引き継ぎをしています。|男：伊藤さんは昼ご飯を半分残されました。水分はコップ2杯とれています。午後3時のおやつは、ご本人の希望でゼリーに変えてください。熱はありません。|午後の 人は 何を しますか。|おやつを ゼリーに 変える~ganti camilan jadi jeli~Sesuai.|昼ご飯を もう 一度 出す~sajikan ulang makan siang~Tidak.|熱を 下げる 薬を 出す~beri obat demam~Tidak demam.|水を 飲ませない~jangan beri air~Berlawanan.
+@|rumah 📋 staf
+L|新しい職員が先輩に聞いています。|女：利用者さんの写真を撮って、家族に送ってもいいですか。 / 男：自分の携帯で撮るのはだめです。施設のカメラを使って、送る前に主任に見せることになっています。|写真を 撮った 後、まず 何を しますか。|主任に 見せる~tunjukkan ke kepala~Sesuai.|家族に すぐ 送る~langsung kirim~Harus diperlihatkan.|自分の 携帯に 入れる~simpan di ponsel pribadi~Dilarang.|消す~hapus~Tidak.
+@|kantor 📷 staf|jft-c36
+F|schedule|📅|一日の 流れ|ひまわり苑 二階|朝食=7:30〜8:30;体操=10:00〜10:30（体調の悪い方は見学できます）;昼食=12:00〜13:00;入浴=14:00〜16:00（月・木は男性、火・金は女性）;おやつ=15:00〜15:30;注意事項=入浴前には必ず血圧と体温を測定し、異常がある場合は看護師の判断を受けてください。|水曜日の 午後は レクリエーションです。
+Q|火曜日の 午後、お風呂に 入れるのは どんな 人ですか。|女性~perempuan~Selasa dan Jumat.|男性~laki-laki~Senin dan Kamis.|だれでも~siapa saja~Dibagi.
+Q|お風呂の 前に 熱が あった 場合、どうしますか。|看護師に 決めて もらう~minta keputusan perawat~Sesuai catatan.|そのまま 入って もらう~tetap mandi~Dilarang.|体操を して もらう~senam~Tidak tertulis.
+F|memo|📝|夜勤の 方へ|日勤の 高橋より|用件=三号室の加藤様について引き継ぎます;内容=夕食後に少しせきが出ていました。熱は36度9分です;対応=夜9時にもう一度体温を測って、37度5分以上なら看護師の林さんに電話してください。;その他=加湿器の水が少なくなっていたら足してください。;補足=ご家族から、あすの午前10時に面会に来るとの連絡がありました。|林さんの 電話番号は 事務室の かべに あります。
+Q|9時の 体温が 37度の 場合、林さんに 電話しますか。|しない。37度5分に ならないからです。~tidak, belum 37,5~Sesuai.|する。熱が 上がったからです。~ya~Batasnya 37,5.|する。せきが あるからです。~ya karena batuk~Syaratnya suhu.
+Q|あしたの 午前、何が ありますか。|家族が 会いに 来る~keluarga berkunjung~Sesuai.|看護師の 診察が ある~pemeriksaan~Tidak tertulis.|加湿器の 交換が ある~ganti humidifier~Tidak.
+F|rules|🧼|手洗いと 消毒の ルール|感染対策委員会|必ず洗う時=出勤した時・食事の介助の前後・トイレの介助の後・外から戻った時;方法=石けんで30秒以上洗い、清潔な紙で拭いてから消毒液を使う;手袋=使い捨ての手袋は一人の利用者ごとに交換する;つめ=短く切り、指輪や腕時計は外す;注意事項=手袋を着用していても、手洗いを省略することはできません。体調不良の場合は出勤前に必ず報告してください。|消毒液が なくなったら 事務室に 知らせて ください。
+Q|手袋を して いた 場合、手洗いは どう なりますか。|それでも 洗わなければ ならない~tetap wajib~Tertulis.|洗わなくて いい~tidak perlu~Dilarang dilewati.|消毒だけで いい~cukup disinfektan~Tidak tertulis.
+Q|二人の 利用者の 手伝いを する とき、手袋は どうしますか。|一人ずつ 新しいのに 取り替える~ganti tiap orang~Sesuai.|同じ 手袋を 洗って 使う~cuci dan pakai lagi~Sekali pakai.|二人分 重ねて 使う~dipakai dobel~Tidak tertulis.
+F|notice|🎋|七夕まつりの お知らせ|ひまわり苑|日時=7月7日（日）14:00〜16:00;場所=一階の食堂（雨でも行います）;内容=願いごとを書いた紙を飾り、地域の小学生の歌を聞きます;家族の参加=7月1日までに受付へ人数をお知らせください;費用=ご家族は一人300円（おやつ代）。利用者の方は不要です;注意事項=駐車場の台数に限りがあるため、公共の交通機関の利用に御協力ください。|写真を 撮られたくない 方は お知らせください。
+Q|利用者 一人と 家族 二人で 参加すると、いくらですか。|600円~600 yen~Hanya keluarga yang bayar.|900円~900 yen~Penghuni gratis.|300円~300 yen~Dua anggota keluarga.
+Q|家族が 参加したい 場合、何を しますか。|1日までに 受付に 人数を 伝える~beri tahu jumlah~Sesuai.|当日 食堂で 申し込む~daftar di tempat~Ada tenggat.|車の 番号を 電話で 伝える~lapor nomor mobil~Tidak.
+F|mail|✉️|件名：シフトの 希望|主任 より|内容=来月の勤務表を作成するため、休みの希望を集めます;提出=用紙に記入し、15日までに主任の机の上の箱へ;日数=希望の休みは一か月に3日まで;急ぎの場合=15日を過ぎてからの変更は、代わりの人を自分で探してから相談してください;結果=勤務表は25日に掲示します;注意事項=希望が重なった場合は調整することがあります。あらかじめ御了承ください。|メールでの 提出は できません。
+Q|休みの 希望は どう 出しますか。|紙に 書いて 15日までに 箱に 入れる~tulis dan masukkan kotak~Sesuai.|25日までに メールする~email~Tidak bisa.|主任に 電話する~telepon~Tidak.
+Q|20日に 休みの 日を 変えたい 人は、まず どうしますか。|代わりの 人を 自分で さがす~cari pengganti sendiri~Lewat tenggat.|主任に 新しい 用紙を もらう~minta formulir~Tidak tertulis.|25日の 表を 自分で 書き直す~ubah jadwal sendiri~Tidak boleh.
+F|poster|🚰|水分を とりましょう|看護室|目標=利用者の方は一日1,200ml以上を目安にします（医師の指示がある方はそれに従う）;タイミング=起床後・食事の時・入浴の前後・寝る前;記録=飲んだ量は水分記録表に記入してください;工夫=飲みにくい方には、とろみをつけたりゼリーにしたりします;注意事項=むせる様子がある場合は直ちに中止し、看護師に報告してください。|コップ 一杯は 約150mlです。
+Q|飲むときに 何回も むせた 場合、どうしますか。|すぐ やめて 看護師に 言う~hentikan dan lapor~Sesuai.|早く 全部 飲んで もらう~habiskan cepat~Berbahaya.|記録だけ する~catat saja~Tidak cukup.
+Q|医者から 水の 量を 少なく するように 言われている 人は どうしますか。|医者の 指示の とおりに する~ikuti instruksi dokter~Tertulis.|必ず 1,200ml 飲んで もらう~wajib 1.200~Ada pengecualian.|何も 飲まないで もらう~tidak minum~Salah.

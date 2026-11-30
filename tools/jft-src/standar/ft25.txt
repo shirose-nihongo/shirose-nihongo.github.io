@@ -4,7 +4,7 @@ V|arti|「こちらは 数に 限りが あります」と 同じ 意味は ど�
 V|arti|「お口に 合うと いいのですが」と 同じ 意味は どれですか。|おいしいと 思って もらえたら うれしいです。~Semoga cocok di lidah.~口に合う.|口に ぴったり 入ると いいです。~Muat di mulut.~Tidak harfiah.|たくさん 話して ください。~Banyak bicara.~Tidak sesuai.|まずいので 食べないで ください。~Jangan dimakan.~Tidak sesuai.
 @|rumah 🍲|jft-h38
 V|arti|「ここは 食べ放題の 店です」と 同じ 意味は どれですか。|決まった お金で いくらでも 食べられます。~All you can eat.~食べ放題.|食べ物を 捨てても いい 店です。~Boleh buang makanan.~Tidak sesuai.|お金を 払わなくても いい 店です。~Gratis.~Tidak sesuai.|食べ物を 持って 帰れる 店です。~Bisa bawa pulang.~Itu 持ち帰り.
-@|makan 🍖|jft-k36
+@|makan 🍖
 V|pakai|レジは こんで いますから、こちらに（　）ください。|並んで~antre~並ぶ.|集めて~kumpulkan~Transitif.|比べて~bandingkan~Tidak sesuai.|揃えて~rapikan~Tidak sesuai.
 @|toko 🧍|jft-k21
 V|pakai|この スープは 味が（　）ですから、少し 塩を 入れましょう。|うすい~hambar~味が薄い.|ひくい~rendah~Tidak untuk rasa.|ほそい~kurus/tipis bentuk~Untuk bentuk.|かるい~ringan~Tidak lazim di sini.

@@ -6,7 +6,7 @@ V|arti|「本日は 満席と なって おります」と 同じ 意味は ど�
 @|loket 💺 staf
 V|pakai|パスポートは 来月で 期限が（　）ので、新しく 作ります。|切れる~habis~期限が切れる.|切る~memotong~Transitif.|折れる~patah~Tidak sesuai.|曲がる~membelok~Tidak sesuai.
 V|pakai|大切な お知らせは、メールでも（　）します。|配信~kirim siaran~メールで配信する.|配達~antar barang~Untuk paket.|心配~khawatir~Tidak sesuai.|支配~menguasai~Tidak sesuai.
-@|telepon ✉️|jft-k39
+@|telepon ✉️
 V|pakai|この 券は 一人 一回（　）使えます。|だけ~hanya~一回だけ.|しか~hanya~Harus dengan bentuk negatif.|まで~sampai~Tidak sesuai.|ほど~sekitar~Tidak sesuai.
 V|baca|「【身分証明書】を お持ちください。」【身分証明書】の 読み方は どれですか。|みぶんしょうめいしょ~kartu identitas~身分 = みぶん.|しんぶんしょうめいしょ~bacaan keliru~身分 = みぶん.|みぶんしょうみょうしょ~bacaan keliru~明 = めい.|みぶんしょめいしょ~bacaan keliru~証 = しょう.
 @|loket 🪪 staf

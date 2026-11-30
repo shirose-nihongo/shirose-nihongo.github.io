@@ -1,0 +1,87 @@
+# Janji & kabar dengan teman | standar
+V|arti|「あしたは 都合が 悪いです」と 同じ 意味は どれですか。|あしたは 用事などが あって、会えません。~Besok tidak bisa.~都合が悪い = tidak memungkinkan.|あしたは 気分が とても いいです。~Besok suasana hati bagus.~Tidak sesuai.|あしたは 天気が よく ありません。~Besok cuaca buruk.~Bukan soal cuaca.|あしたは 一日中 ひまです。~Besok luang.~Berlawanan.
+@|telepon 📅
+V|arti|「待ち合わせは 改札の 前に しましょう」と 同じ 意味は どれですか。|改札の 前で 会う ことに しましょう。~Kita bertemu di depan gerbang tiket.~待ち合わせ = janji bertemu.|改札の 前で 別れる ことに しましょう。~Berpisah di sana.~Tidak sesuai.|改札の 前で 切符を 売りましょう。~Menjual tiket.~Tidak sesuai.|改札の 前は 通らない ことに しましょう。~Jangan lewat.~Tidak sesuai.
+@|stasiun 🤝|jft-k07
+V|arti|「少し 遅れそうです」と 同じ 意味は どれですか。|約束の 時間より あとに なると 思います。~Sepertinya terlambat.~そう = tampaknya akan.|約束の 時間より 早く 着きました。~Sudah tiba lebih awal.~Berlawanan.|約束の 時間を まだ 決めて いません。~Belum menentukan waktu.~Tidak sesuai.|約束の 日を まちがえました。~Salah hari.~Tidak sesuai.
+@|jalan 🏃|jft-h15
+V|pakai|急な 仕事が 入ったので、食事の 約束を（　）ことに しました。|断る~menolak/membatalkan~約束を断る.|割る~memecahkan~Untuk benda.|折る~melipat/mematahkan~Tidak sesuai.|切る~memotong~Tidak dipakai untuk janji.
+@|kantor 📱|jft-k01
+V|pakai|友だちを 家に（　）、いっしょに 料理を しました。|招いて~mengundang~友だちを招く.|拾って~memungut~Tidak sesuai.|払って~membayar~Tidak sesuai.|届いて~sampai~Intransitif.
+@|rumah 🍳|jft-h38
+V|pakai|会えなく なったら、早めに（　）ください。|知らせて~memberi tahu~知らせる.|調べて~menyelidiki~Tidak sesuai.|比べて~membandingkan~Tidak sesuai.|並べて~menjajarkan~Tidak sesuai.
+@|telepon 💬
+V|baca|「【予定】が 変わりました。」【予定】の 読み方は どれですか。|よてい~rencana~予定 = よてい.|よやく~pesanan~Itu 予約.|ようてい~bunyi panjang keliru~予 = よ.|よてん~bacaan keliru~定 = てい.
+@|kantor 🗓️|jft-k04
+V|baca|「【都合】の いい 日を 教えて ください。」【都合】の 読み方は どれですか。|つごう~kecocokan waktu~都合 = つごう.|とごう~bacaan keliru~都 di sini つ.|つあい~bacaan keliru~合 di sini ごう.|とかい~kota besar~Itu 都会.
+V|baca|「駅の【南口】で 会いましょう。」【南口】の 読み方は どれですか。|みなみぐち~pintu selatan~南口 = みなみぐち.|きたぐち~pintu utara~Itu 北口.|にしぐち~pintu barat~Itu 西口.|ひがしぐち~pintu timur~Itu 東口.
+@|stasiun 🚪|jft-c19
+V|tulis|「十分 前に【つきます】。」【つきます】を 漢字で 書くと どれですか。|着きます~tiba~着く.|看きます~tulisan keliru~看 = menjaga/merawat.|差きます~tulisan keliru~差 = selisih.|養きます~tulisan keliru~養 = memelihara.
+@|stasiun ⏱️|jft-c18
+V|tulis|「また 今度【あそび】に 来て ください。」【あそび】を 漢字で 書くと どれですか。|遊び~main~遊ぶ.|游び~tulisan keliru~游 = berenang (tidak lazim).|送び~tulisan keliru~送 = mengirim.|道び~tulisan keliru~道 = jalan.
+@|genkan 👋|jft-h39
+V|tulis|「六時に【むかえ】に 行きます。」【むかえ】を 漢字で 書くと どれですか。|迎え~menjemput~迎える.|仰え~tulisan keliru~仰 = menengadah.|返え~tulisan keliru~返 = kembali.|逆え~tulisan keliru~逆 = terbalik.
+@|jalan 🚗
+G|映画が 始まる（　）、飲み物を 買って おきましょう。|前に~sebelum~Bentuk kamus + 前に.|後で~sesudah~Harus bentuk た.|うちで~tidak lazim~Salah partikel.|たびに~setiap~Maknanya tidak cocok.
+G|田中さんは 少し 遅れる（　）言って いました。|と~kutipan~と言う.|を~objek~Tidak untuk kutipan kalimat.|に~kepada~Tidak sesuai.|で~dengan~Tidak sesuai.
+G|雨が 降ったら、花見は 来週に する（　）しましょう。|ことに~memutuskan~ことにする.|ように~agar~ようにする untuk kebiasaan.|ほうに~tidak lazim~Tidak sesuai.|ために~demi~Tidak sesuai.
+G|パーティーに 行ける（　）どうか、まだ わかりません。|か~apakah~かどうか.|と~dan~Tidak membentuk pola.|も~juga~Tidak sesuai.|の~milik~Tidak sesuai.
+G|駅に 着いた（　）、電話して ください。|ら~setelah~たら.|り~antara lain~Tidak sesuai.|て~lalu~着いたて salah.|ば~kalau~Bentuknya 着けば.
+G|何度も 電話した（　）、だれも 出ませんでした。|のに~padahal~Hasil di luar harapan.|ので~karena~Hubungannya bertentangan.|なら~kalau~Tidak sesuai.|まま~dalam keadaan~Tidak sesuai.
+G|友だちに 駅まで 送って（　）。たすかりました。|もらいました~menerima bantuan~てもらう.|あげました~memberi bantuan~Terbalik.|くれました~diberi~Subjeknya harus teman dengan が.|やりました~memberi (ke bawah)~Terbalik.
+E|友だちを 映画に 誘います。何と 言いますか。|今度の 日曜日、いっしょに 映画を 見に 行きませんか。~Mau nonton film bersama Minggu ini?~Ajakan dengan ませんか.|日曜日、映画を 見に 行って しまいました。~Terlanjur nonton.~Bukan ajakan.|映画は 一人で 見なければ なりません。~Harus nonton sendirian.~Tidak sesuai.
+@|taman 🎬|jft-h45
+E|誘われましたが、その 日は 仕事です。何と 言いますか。|ごめん、その 日は 仕事が あるんだ。また 今度 誘ってね。~Maaf, hari itu kerja. Ajak lagi ya.~Menolak dengan halus.|いやだ。絶対に 行かない。~Tidak mau sama sekali.~Kasar.|いいね、仕事の 日に 行こう。~Ayo pergi hari kerja itu.~Bertentangan.
+@|taman 🙏|jft-h46
+E|待ち合わせに 10分 遅れて 着きました。何と 言いますか。|遅れて ごめんね。だいぶ 待った？~Maaf telat. Lama menunggu?~Minta maaf dan peduli.|待って くれなくても よかったのに、どうして いるの。~Kenapa masih di sini.~Tidak pantas.|10分 早かったね。~Kamu kecepatan 10 menit.~Tidak sesuai.
+@|stasiun ⌚
+E|友だちが 約束の 場所に 来ません。電話で 何と 言いますか。|もしもし、今 どの あたりに いる？~Halo, sekarang di sekitar mana?~Menanyakan posisi.|もしもし、どちら様ですか。~Halo, ini siapa?~Kita yang menelepon.|もしもし、いま 行きなさい。~Pergi sekarang.~Memerintah.
+@|stasiun 📱|jft-h15
+E|友だちが 合格しました。何と 言いますか。|合格 おめでとう。本当に よかったね。~Selamat lulus.~Memberi selamat.|それは 大変だったね。お大事に。~Semoga lekas sembuh.~Untuk orang sakit.|ご苦労さま。もう いいよ。~Sudah cukup.~Tidak sesuai.
+@|rumah 🎉|jft-h42
+E|入院して いる 友だちの 見舞いに 行って、帰る ときに 何と 言いますか。|じゃあ、そろそろ 帰るね。お大事に。~Aku pulang ya, cepat sembuh.~Pamit kepada orang sakit.|じゃあ、いってらっしゃい。~Selamat jalan.~Untuk yang akan pergi.|おめでとう。また 入院してね。~Selamat.~Sangat tidak pantas.
+@|klinik 🌷|jft-h43
+E|友だちから プレゼントを もらいました。何と 言いますか。|わあ、ありがとう。開けて みても いい？~Terima kasih, boleh dibuka?~Berterima kasih.|これ、つまらない 物だけど。~Ini barang sederhana.~Ucapan pemberi.|どういたしまして。~Sama-sama.~Ucapan balasan terima kasih.
+@|rumah 🎁|jft-h41
+L|友だちが電話で話しています。|男：土曜日の映画、何時にする？ / 女：2時の回は混むから、4時の回にしない？ / 男：いいよ。じゃ、始まる30分前に映画館の前で。 / 女：わかった。|二人は 何時に 会いますか。|3時30分~15.30~30 menit sebelum jam 4.|4時~jam 4~Itu jam film mulai.|1時30分~13.30~Itu untuk film jam 2.|2時~jam 2~Tidak dipilih.
+@|telepon 🎬
+L|駅の前で話しています。|女：店はこの道をまっすぐ？ / 男：うん、でも工事で通れないんだって。銀行の角を右に曲がって、公園の横を通ろう。 / 女：遠くなる？ / 男：5分ぐらいだよ。|二人は どの 道を 行きますか。|銀行の 角を 曲がって 公園の 横を 通る~belok di bank lalu lewat samping taman~Sesuai.|まっすぐ 行く~lurus~Ada pekerjaan jalan.|銀行の 中を 通る~lewat dalam bank~Tidak disebut.|公園の 前で 左に 曲がる~belok kiri di taman~Tidak disebut.
+@|jalan 🚧|jft-k02
+L|女の人の留守番電話にメッセージがあります。|男：もしもし、田中です。あしたの食事ですが、店が休みだとわかりました。場所を駅ビルの中の店に変えたいと思います。時間は同じです。これを聞いたら、返事をメールでください。|女の人は これを 聞いた後、何を しますか。|メールで 返事を する~membalas lewat email~Sesuai permintaan.|店に 電話する~telepon restoran~Tidak diminta.|電話を かけ直す~menelepon balik~Diminta email.|時間を 変える~ganti waktu~Waktu tetap.
+@|rumah 📞
+L|二人がプレゼントについて相談しています。|男：リーさんの誕生日、何をあげようか。 / 女：花はどう？ / 男：来週引っ越すから、花は困るかも。コップは？ / 女：荷物になるよ。おいしいお菓子にしよう。食べればなくなるから。 / 男：そうだね。|二人は 何を あげますか。|お菓子~kue~Sesuai keputusan.|花~bunga~Repot karena akan pindah.|コップ~gelas~Menambah barang.|何も あげない~tidak~Mereka memberi kue.
+@|toko 🎁|jft-c15
+L|公園で話しています。|女：ごめん、待った？ / 男：ううん、僕も今来たところ。それより、ケンさんは少し遅れるって。先に店に入って席を取っておいてほしいそうだよ。 / 女：じゃあ、行こう。|二人は このあと どうしますか。|先に 店に 入る~masuk ke toko dulu~Diminta mengambil tempat duduk.|公園で ケンさんを 待つ~menunggu di taman~Tidak diminta.|ケンさんを 迎えに 行く~menjemput~Tidak disebut.|家に 帰る~pulang~Tidak.
+@|taman 🤝|jft-c22
+L|会社の帰りに二人が話しています。|男：今晩、みんなでラーメンを食べに行くんだけど、どう？ / 女：行きたいけど、7時に荷物が届くんです。 / 男：店は駅のすぐ前だよ。6時半には終わると思う。 / 女：それなら間に合います。少しだけ行きます。|女の人は どうしますか。|食事に 行ってから 帰る~ikut makan lalu pulang~Masih sempat.|行かないで すぐ 帰る~langsung pulang~Ia memutuskan ikut.|荷物を 受け取ってから 行く~terima paket dulu~Tidak disebut.|9時まで 店に いる~sampai jam 9~Ada paket jam 7.
+@|kantor 🍜|jft-h70
+L|友だちが二人で話しています。|女：この前借りたかさ、返すの忘れてた。 / 男：いつでもいいよ。 / 女：木曜日の授業に持って行こうか。 / 男：木曜は荷物が多いから、金曜日にしてくれる？|女の人は いつ かさを 返しますか。|金曜日~Jumat~Permintaan pria.|木曜日~Kamis~Ia membawa banyak barang.|きょう~hari ini~Tidak disebut.|来週の 月曜日~Senin depan~Tidak disebut.
+@|kelas ☂️
+L|電話で話しています。|男：今、駅に着いたんだけど、出口が多くてわからないよ。 / 女：大きい時計がある出口、見える？ / 男：時計はないな。目の前はバス乗り場。 / 女：じゃ、反対側だよ。階段を下りて、反対の出口へ行って。|男の人は このあと どうしますか。|反対側の 出口へ 行く~ke pintu keluar seberang~Sesuai.|バスに 乗る~naik bus~Tidak diminta.|その 場所で 待つ~tunggu di tempat~Diminta pindah.|電車に 乗り直す~naik kereta lagi~Tidak perlu.
+@|stasiun 🕐|jft-c18
+L|女の人が友だちを家に招いています。|女：日曜日、うちに来ない？ / 男：行く行く。何か持って行こうか。 / 女：料理は私が作るから、飲み物をお願い。甘くないのがいいな。 / 男：じゃあ、お茶を買って行くよ。|男の人は 何を 持って 行きますか。|お茶~teh~Minuman tidak manis.|料理~masakan~Wanita yang memasak.|ジュース~jus~Manis.|ケーキ~kue~Bukan minuman.
+@|rumah 🍵|jft-c24
+L|二人が写真を見ながら話しています。|男：この写真、いつの？ / 女：去年の夏。友だちと海へ行ったの。 / 男：楽しそうだね。 / 女：うん。でも、帰りに雨が降って大変だった。 / 男：今年も行くの？ / 女：今年は山にするつもり。|女の人は 今年 どこへ 行くつもりですか。|山~gunung~Rencana tahun ini.|海~laut~Itu tahun lalu.|川~sungai~Tidak disebut.|どこへも 行かない~tidak ke mana-mana~Ia berencana ke gunung.
+@|rumah 📷|jft-h82
+L|約束の日を決めています。|男：来週なら、月曜か水曜の夜があいてるよ。 / 女：月曜は日本語の教室があるの。水曜は大丈夫。 / 男：じゃ、水曜の7時はどう？ / 女：仕事が7時までだから、7時半にして。|二人は いつ 会いますか。|水曜日の 7時半~Rabu 19.30~Sesuai.|水曜日の 7時~Rabu 19.00~Ia masih kerja.|月曜日の 7時半~Senin~Ada kelas.|月曜日の 7時~Senin 19.00~Ada kelas.
+@|telepon 📆
+L|料理教室の前で話しています。|男：来月の料理教室、いっしょに申し込まない？ / 女：いいね。何を作るの？ / 男：第一週はパン、第二週はすし。一回だけでもいいんだって。 / 女：パンは家で作れるから、私はすしの回だけにする。|女の人は 何に 参加しますか。|第二週の すしの 回~kelas sushi minggu kedua~Sesuai.|第一週の パンの 回~kelas roti~Ia bisa buat di rumah.|両方の 回~keduanya~Hanya satu.|参加しない~tidak ikut~Ia ikut.
+@|kelas 🍣|jft-c29
+F|mail|✉️|件名：花見の お知らせ|グエン より|日時=4月6日（日）11:00から;場所=川沿い公園の大きい橋の下;雨の場合=4月13日（日）に延期します（当日の朝8時にメールします）;持ち物=自分の飲み物と敷物。弁当はこちらで注文します（一人800円）;返事=3月30日までに参加するかどうかを御返信ください;注意事項=公園内は火気の使用が禁止されています。|友だちを 連れて 来ても いいです。
+Q|参加する 人は、何を 持って 行きますか。|飲み物と 敷物~minuman dan alas~Tertulis.|弁当と 飲み物~bekal dan minuman~Bekal dipesankan.|火を 使う 道具~alat masak~Api dilarang.
+Q|6日の 朝に 雨だった 場合、花見は どうなりますか。|13日に なる~ditunda tanggal 13~Sesuai.|中止に なる~batal~Hanya ditunda.|店の 中で する~di dalam toko~Tidak tertulis.
+F|memo|📝|ルームメイトの アリさんへ|ミナより|用件=きょうの宅配と夕食について;宅配=夕方6時ごろに私あての荷物が届きます。受け取ってサインをしてください;夕食=冷蔵庫のカレーを温めて食べてください。ご飯は炊いてあります;帰宅=私は残業で10時ごろになります;お願い=洗濯物が外に干してあるので、暗くなる前に取り込んでください。|牛乳は 買わなくて いいです。
+Q|アリさんが 暗く なる 前に する ことは どれですか。|洗濯物を 中に 入れる~memasukkan jemuran~Tertulis.|洗濯物を 干す~menjemur~Sudah dijemur.|ご飯を 炊く~menanak nasi~Sudah dimasak.
+Q|6時ごろ、アリさんは 何を しますか。|ミナさんの 荷物を 受け取る~menerima paket Mina~Sesuai.|会社へ 荷物を 持って 行く~antar paket~Tidak tertulis.|ミナさんと 夕食を 食べる~makan bersama~Mina lembur.
+F|notice|🎤|交流パーティー|国際交流会|日時=12月14日（土）18:00〜20:30;場所=市民会館3階ホール;会費=大人1,500円・学生800円（当日受付で支払い）;申込=12月7日までに申込フォームで;内容=各国の料理と音楽の発表。発表を希望する人は申込のときに記入してください;注意事項=申込後に欠席する場合は、前日の正午までに連絡がないと会費を頂きます。|写真は 後で 送ります。
+Q|学生 二人と 大人 一人では、会費は いくらですか。|3,100円~3.100 yen~800×2 + 1.500.|2,400円~2.400 yen~Salah hitung.|4,500円~4.500 yen~Harga dewasa semua.
+Q|お金を 払わないで 欠席するには、どうしますか。|13日の 昼12時までに 連絡する~hubungi sebelum jam 12 tanggal 13~Sesuai.|14日の 夕方に 連絡する~hubungi di hari-H~Terlambat.|何も しなくても いい~tak perlu~Akan ditagih.
+F|schedule|🚌|日帰り バス旅行|友の会 旅行係|集合=8:20 駅の北口（8:30出発・遅れた人は待ちません）;午前=花の公園を見学（10:00〜11:30）;昼食=海の見える食堂で定食;午後=温泉（希望者のみ・別料金600円）または海岸の散歩;解散=18:00ごろ駅の北口;注意事項=交通状況により帰着時刻が遅くなることがあります。|席は 当日 決めます。
+Q|バスに 乗る 人は、何時までに 行けば いいですか。|8時20分~08.20~Waktu berkumpul.|8時40分~08.40~Bus sudah berangkat.|10時~jam 10~Sudah di taman.
+Q|温泉に 入りたくない 人は、午後 どうしますか。|海の 近くを 歩く~jalan di pantai~Pilihan lain.|600円 払う~bayar 600~Hanya untuk onsen.|先に 帰らなければ ならない~harus pulang~Tidak tertulis.
+F|rules|📱|グループ連絡の ルール|サッカーチーム|返事=練習の出欠は前の日の夜9時までに入力してください;時間=夜10時以降と朝7時前の投稿は控えてください;個人の話=個人への用事はグループではなく直接送ってください;写真=人が写っている写真は本人の許可を得てから載せてください;注意事項=緊急の中止連絡は監督が行います。必ず当日の朝も確認してください。|練習は 毎週 土曜日です。
+Q|土曜日の 練習に 行くか どうか、いつまでに 知らせますか。|金曜日の 夜9時~Jumat jam 21~Sehari sebelumnya.|土曜日の 朝7時~Sabtu pagi~Terlambat.|金曜日の 夜11時~Jumat 23~Lewat batas.
+Q|友だちが 写って いる 写真を 載せたい とき、まず どうしますか。|その 友だちに 聞く~minta izin teman itu~Sesuai.|監督に 送る~kirim ke pelatih~Tidak tertulis.|夜10時まで 待つ~tunggu jam 22~Tidak terkait.
+F|poster|🎂|サプライズ会の 相談|ケンより（本人には ないしょ）|だれの=来週誕生日のマリアさん;日時=20日（金）19:00（本人は19:15に来ます）;場所=駅前のレストラン「まど」2階;お金=一人3,000円（プレゼント代を含む）。18日までに僕に渡してください;当日=18:50までに席に着いてください;注意事項=本人の前でこの会の話をしないように気をつけてください。|ケーキは 店に 頼みました。
+Q|参加する 人は、何時までに 店の 席に いなければ なりませんか。|18時50分~18.50~Tertulis.|19時15分~19.15~Waktu Maria datang.|19時30分~19.30~Terlambat.
+Q|お金は どうしますか。|18日までに ケンさんに わたす~serahkan ke Ken paling lambat tgl 18~Sesuai.|当日 店で 払う~bayar di toko~Tidak tertulis.|マリアさんに わたす~serahkan ke Maria~Rahasia.
