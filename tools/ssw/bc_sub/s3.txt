@@ -1,0 +1,626 @@
+== b2s7-q
+@PG
+Q Air kotor tumpah dan harus disedot. Tipe penyedot yang tepat…
+QJ こぼれた{汚水|おすい}を{吸|す}う。{適切|てきせつ}な{掃除機|そうじき}は？
++ Tipe Wet (basah) ~ ウェットバキューム
+- Tipe Pod (kering) ~ ポッド{型|がた}（{乾式|かんしき}）
+- Tipe Upright ~ アップライト{型|がた}
+- Tipe Handy kering ~ ハンディバキューム
+E Air kotor: tipe Wet.
+EJ ウェットです。
+@PG
+Q Colokan penyedot debu dihubungkan ke stop kontak yang…
+QJ {掃除機|そうじき}のプラグを{差|さ}すコンセントは？
++ Memiliki pengaman kebocoran arus dan arus lebih ~ {漏電|ろうでん}・{過電流|かでんりゅう}{防止|ぼうし}{装置|そうち}があるもの
+- Paling dekat, tanpa perlu memperhatikan pengaman ~ {一番|いちばん}{近|ちか}ければ{何|なん}でもよい
+- Sedang dipakai banyak alat lain sekaligus ~ {他|ほか}の{機械|きかい}を{多|おお}くつないでいるもの
+- Berada di lantai yang basah agar mudah dijangkau ~ ぬれた{床|ゆか}の{近|ちか}くのもの
+E Pakai pengaman kebocoran/arus lebih.
+EJ {防止|ぼうし}{装置|そうち}があるものです。
+@PG
+Q Posisi nosel tipe Pod saat didorong dan ditarik…
+QJ ポッド{型|がた}のノズルは、{押|お}す{時|とき}と{引|ひ}く{時|とき}どうするか。
++ Dorong: ujung depan diangkat sedikit; tarik: ujung belakang diangkat sedikit ~ {押|お}す：{前|まえ}を{少|すこ}し{浮|う}かす／{引|ひ}く：{後|うし}ろを{少|すこ}し{浮|う}かす
+- Dorong: ujung belakang diangkat; tarik: ujung depan diangkat, dikerjakan bergantian ~ {押|お}す：{後|うし}ろを{浮|う}かす／{引|ひ}く：{前|まえ}を{浮|う}かす
+- Dorong dan tarik: seluruh nosel diangkat tinggi ~ どちらもノズル{全体|ぜんたい}を{高|たか}く{上|あ}げる
+- Dorong dan tarik: ujung depan terus ditekan kuat ~ どちらも{前|まえ}を{強|つよ}く{押|お}し{付|つ}ける
+E Arah maju angkat depan; mundur angkat belakang.
+EJ {進|すす}む{側|がわ}を{少|すこ}し{浮|う}かします。
+@PG
+Q Patokan kecepatan satu kali maju-mundur…
+QJ {一往復|いちおうふく}の{速|はや}さの{目安|めやす}は？
++ Sekitar 2 detik ~ {約|やく}2{秒|びょう}
+- Sekitar setengah detik ~ {約|やく}0.5{秒|びょう}
+- Sekitar 8 detik ~ {約|やく}8{秒|びょう}
+- Sekitar 20 detik ~ {約|やく}20{秒|びょう}
+E Sekitar 2 detik.
+EJ {約|やく}2{秒|びょう}です。
+@PG
+Q Kamu perlu memindahkan body tipe Pod ke sisi lain ruangan. Cara yang benar…
+QJ ポッド{型|がた}の{本体|ほんたい}を{移動|いどう}する{正|ただ}しい{方法|ほうほう}は？
++ Memegang dan memindahkan body dengan tangan ~ {本体|ほんたい}を{手|て}で{持|も}って{運|はこ}ぶ
+- Menarik selang sampai body mengikuti ~ ホースを{引|ひ}っ{張|ぱ}る
+- Menarik kabel dari jauh ~ コードを{引|ひ}っ{張|ぱ}る
+- Mendorong body dengan kaki ~ {足|あし}で{押|お}して{動|うご}かす
+E Jangan tarik selang atau kabel.
+EJ {手|て}で{運|はこ}びます。
+@PG
+Q Selesai bekerja, cara mencabut colokan yang benar…
+QJ プラグの{正|ただ}しい{抜|ぬ}き{方|かた}は？
++ Pegang stekernya lalu cabut ~ プラグを{持|も}って{抜|ぬ}く
+- Pegang kabelnya lalu sentakkan ~ コードを{持|も}って{強|つよ}く{引|ひ}く
+- Tarik dari body sambil berjalan menjauh ~ {本体|ほんたい}を{引|ひ}いて{歩|ある}きながら{抜|ぬ}く
+- Tarik selang sampai steker lepas ~ ホースを{引|ひ}いて{抜|ぬ}く
+E Jangan tarik kabel.
+EJ プラグを{持|も}ちます。
+@PG
+Q Kantung sampah penyedot debu sebaiknya diganti ketika…
+QJ ごみ{袋|ぶくろ}を{交換|こうかん}する{目安|めやす}は？
++ Sudah penuh sekitar 2/3 ~ {約|やく}3{分|ぶん}の2たまった{時|とき}
+- Sudah benar-benar penuh sampai tidak muat ~ {満杯|まんぱい}で{入|はい}らなくなった{時|とき}
+- Baru terisi sekitar 1/10 ~ {約|やく}10{分|ぶん}の1の{時|とき}
+- Hanya saat mesin sudah tidak menyala ~ {機械|きかい}が{動|うご}かなくなった{時|とき}
+E Ganti pada 2/3, tutup lubang dengan selotip, buang.
+EJ 3{分|ぶん}の2です。
+@PG
+Q Saat pemeriksaan, body mengeluarkan bunyi aneh dan panas tidak wajar. Tindakan…
+QJ {本体|ほんたい}から{異音|いおん}がして{異常|いじょう}に{熱|あつ}い。どうする？
++ Segera melapor ke PIC ~ すぐに{担当者|たんとうしゃ}に{報告|ほうこく}する
+- Tetap dipakai sampai pekerjaan selesai ~ {作業|さぎょう}が{終|お}わるまで{使|つか}う
+- Membongkar mesinnya sendiri ~ {自分|じぶん}で{分解|ぶんかい}する
+- Menyimpannya diam-diam untuk shift berikutnya ~ {黙|だま}ってしまい、{次|つぎ}の{人|ひと}に{任|まか}せる
+E Kerusakan segera dilaporkan.
+EJ {報告|ほうこく}します。
+@PG
+Q Urutan merapikan kabel setelah dipakai…
+QJ {使用後|しようご}のコードの{片付|かたづ}け{方|かた}は？
++ Luruskan → lap dari pangkal → gulung tanpa terbelit → steker di sisi luar ~ まっすぐ{伸|の}ばす→{根元|ねもと}から{拭|ふ}く→ねじらず{巻|ま}く→プラグは{外側|そとがわ}
+- Gulung → lap dari steker → luruskan → steker di dalam ~ {巻|ま}く→プラグから{拭|ふ}く→{伸|の}ばす→プラグは{内側|うちがわ}
+- Luruskan → gulung sambil dipelintir → lap → steker di dalam gulungan kabelnya ~ {伸|の}ばす→ねじって{巻|ま}く→{拭|ふ}く→プラグは{内側|うちがわ}
+- Lap bagian yang terlihat → tarik cepat → simpan terurai ~ {見|み}える{所|ところ}を{拭|ふ}く→{速|はや}く{引|ひ}く→ほどいたまま{置|お}く
+E Kabel terbelit bisa putus sambungan.
+EJ {伸|の}ばして、{拭|ふ}いて、{巻|ま}きます。
+@PG
+Q Arah kerja terhadap stop kontak ketika menyedot…
+QJ コンセントに{対|たい}する{作業|さぎょう}の{向|む}きは？
++ Bekerja sambil menjauhi stop kontak ~ コンセントから{離|はな}れる{方向|ほうこう}に{進|すす}む
+- Bekerja sambil mendekati stop kontak ~ コンセントに{近|ちか}づく{方向|ほうこう}に{進|すす}む
+- Berputar mengelilingi stop kontak ~ コンセントの{周|まわ}りを{回|まわ}る
+- Diam di tempat dengan kabel diinjak ~ コードを{踏|ふ}んで{同|おな}じ{場所|ばしょ}にいる
+E Penyedot debu menjauhi; polisher bagian tengah mundur mendekati.
+EJ {離|はな}れる{方向|ほうこう}です。
+@MB S
+Q Tipe Handy terutama dipilih untuk area karpet yang sangat luas.
+QJ ハンディ{型|がた}は、{広|ひろ}いカーペット{用|よう}である。
+E Salah. Untuk tempat sempit atau tanpa stop kontak.
+EJ ×。{狭|せま}い{場所|ばしょ}{用|よう}です。
+@MB B
+Q Sebelum memasukkan colokan, kabel diurai terlebih dahulu.
+QJ プラグを{差|さ}す{前|まえ}に、コードをほどく。
+E Benar.
+EJ ○。
+== b2s7-q2
+@PG img 22
+Q Lihat foto. Alat tipe ini terutama dipakai untuk…
+QJ {写真|しゃしん}の{型|かた}の{掃除機|そうじき}は{主|おも}に{何|なに}に{使|つか}うか。
++ Lantai keras (penyedot kering) ~ {硬|かた}い{床|ゆか}の{乾|かわ}いたごみ
+- Menyedot genangan air kotor ~ {汚水|おすい}の{吸引|きゅういん}
+- Mencuci lantai dengan deterjen ~ {洗剤|せんざい}で{床|ゆか}を{洗|あら}う
+- Meniup lantai sampai kering ~ {風|かぜ}で{床|ゆか}を{乾|かわ}かす
+E Tipe Pod kering untuk lantai keras.
+EJ ポッド{型|がた}です。
+@PG
+Q Pasangan tipe dan kegunaan yang SALAH…
+QJ {型|かた}と{用途|ようと}で{間違|まちが}っているのは？
++ Tipe Wet → tempat sempit tanpa stop kontak ~ ウェット→コンセントがない{狭|せま}い{場所|ばしょ}
+- Tipe Pod → lantai keras ~ ポッド→{硬|かた}い{床|ゆか}
+- Tipe Upright → karpet ~ アップライト→カーペット
+- Tipe Handy → tempat sempit atau tanpa stop kontak listrik ~ ハンディ→{狭|せま}い{場所|ばしょ}
+E Wet untuk air kotor.
+EJ ウェットは{汚水|おすい}です。
+@PG
+Q Manakah yang BUKAN bagian yang disebut pada penyedot debu tipe Pod?
+QJ ポッド{型|がた}の{部分|ぶぶん}でないものは？
++ Floor Pad ~ フロアパッド
+- Nosel ~ ノズル
+- Wand (tongkat) ~ {延長管|えんちょうかん}
+- Selang ~ ホース
+E Floor Pad dipakai pada polisher.
+EJ フロアパッドはポリッシャー{用|よう}です。
+@PG
+Q Saat mengganti kantung sampah yang sudah waktunya, yang benar…
+QJ ごみ{袋|ぶくろ}{交換|こうかん}の{正|ただ}しい{方法|ほうほう}は？
++ Tutup lubang kantung dengan selotip, buang, lap bagian dalam bila kotor ~ {口|くち}をテープでふさいで{捨|す}て、{中|なか}が{汚|よご}れていれば{拭|ふ}く
+- Tuang isinya ke lantai lalu kantung dipakai lagi ~ {中身|なかみ}を{床|ゆか}に{出|だ}して{袋|ふくろ}を{再使用|さいしよう}する
+- Buang dengan lubang terbuka agar cepat ~ {口|くち}を{開|あ}けたまま{捨|す}てる
+- Padatkan isi dengan tangan agar muat lebih banyak sebelum dibuang ke tempat sampah ~ {手|て}で{押|お}して{多|おお}く{入|い}れる
+E Lubang ditutup supaya debu tidak keluar.
+EJ テープでふさぎます。
+@PG
+Q Pemeriksaan yang cocok untuk bagian SELANG dan NOSEL…
+QJ ホースとノズルの{点検|てんけん}は？
++ Selang: ada sobekan atau tidak; nosel: ada sumbatan atau kerusakan ~ ホース：{破|やぶ}れ／ノズル：{詰|つ}まり・{破損|はそん}
+- Selang: warnanya masih cerah; nosel: baunya harum ~ ホース：{色|いろ}／ノズル：{香|かお}り
+- Selang: beratnya bertambah; nosel: suhunya dingin ~ ホース：{重|おも}さ／ノズル：{冷|つめ}たさ
+- Keduanya tidak perlu diperiksa kalau mesin menyala dengan normal seperti biasa ~ {動|うご}けば{点検|てんけん}しない
+E Sobek, sumbatan, kerusakan.
+EJ {破|やぶ}れと{詰|つ}まりです。
+@PG
+Q Cara melanjutkan lintasan agar area tidak terlewat setelah satu kali maju-mundur…
+QJ {一往復|いちおうふく}の{後|あと}、{吸|す}い{残|のこ}しを{防|ふせ}ぐには？
++ Geser posisi horizontal dengan lebar kepala nosel bertumpuk ~ ヘッド{幅|はば}を{重|かさ}ねて{横|よこ}にずらす
+- Loncat sejauh dua kali lebar kepala nosel ~ ヘッド{二|ふた}つ{分|ぶん}{離|はな}して{進|すす}む
+- Putar kepala nosel di satu titik ~ {一点|いってん}でヘッドを{回|まわ}す
+- Pindah acak ke tempat yang tampak kotor saja oleh mata saat itu juga ~ {汚|よご}れた{所|ところ}だけに{自由|じゆう}に{移|うつ}る
+E Tumpuk lebar kepala.
+EJ {重|かさ}ねます。
+@MB B
+Q Saat bekerja, hati-hati agar kabel tidak tersangkut di sudut ruangan atau perabot.
+QJ コードが{角|かど}や{家具|かぐ}に{引|ひ}っかからないように{注意|ちゅうい}する。
+E Benar.
+EJ ○。
+@MB S
+Q Nosel boleh ditabrakkan pelan ke plint dinding untuk memastikan tepinya tersedot.
+QJ {壁|かべ}ぎわを{吸|す}うために、ノズルを{幅木|はばき}に{当|あ}ててよい。
+E Salah. Jangan sampai menabrak plint.
+EJ ×。{当|あ}てません。
+@MB S
+Q Kabel yang masih terbelit boleh langsung digulung karena tidak akan merusak sambungan listrik.
+QJ ねじれたコードをそのまま{巻|ま}いても{断線|だんせん}の{心配|しんぱい}はない。
+E Salah. Kabel terbelit bisa putus.
+EJ ×。{断線|だんせん}の{原因|げんいん}になります。
+@MB B
+Q Saat menyimpan gulungan kabel, steker diatur berada di sisi luar gulungan.
+QJ {巻|ま}いたコードのプラグは{外側|そとがわ}にする。
+E Benar.
+EJ ○。
+== b2s8-q
+@PG
+Q Cara kerja penyedot debu tipe Upright…
+QJ アップライト{型|がた}の{仕組|しく}みは？
++ Sikat di dalam nosel memukul pile karpet, kotoran terangkat lalu disedot ke kantung kertas ~ ノズル{内|ない}のブラシでパイルを{叩|たた}き、{浮|う}いたごみを{紙袋|かみぶくろ}へ{吸|す}う
+- Pad berputar mencuci karpet dengan deterjen lalu airnya dikumpulkan kembali dengan ember ~ パッドが{回|まわ}って{洗剤|せんざい}で{洗|あら}い、{水|みず}を{集|あつ}める
+- Udara panas ditiupkan sampai kotoran keluar dari karpet ~ {熱風|ねっぷう}でごみを{吹|ふ}き{出|だ}す
+- Kain listrik statis menempelkan debu tanpa penyedotan ~ {静電気|せいでんき}の{布|ぬの}で{吸引|きゅういん}せずに{取|と}る
+E Brush memukul, kipas mengirim ke kantung kertas.
+EJ ブラシで{叩|たた}いて{吸|す}います。
+@PG
+Q Menurut buku, cara menggerakkan Upright…
+QJ アップライト{型|がた}の{動|うご}かし{方|かた}は？
++ Saat menarik lurus, saat maju dimiringkan ~ {引|ひ}くときはまっすぐ、{進|すす}むときは{斜|なな}め
+- Saat menarik miring, saat maju lurus ~ {引|ひ}くときは{斜|なな}め、{進|すす}むときはまっすぐ
+- Saat menarik dan maju sama-sama berputar ~ どちらも{回|まわ}しながら{動|うご}かす
+- Hanya didorong maju, tidak pernah ditarik ~ {前|まえ}に{押|お}すだけで{引|ひ}かない
+E Tarik: lurus. Maju: miring.
+EJ {引|ひ}くときがまっすぐです。
+@PG
+Q Karpet kantor akan dibersihkan. Bagian yang paling perlu diprioritaskan…
+QJ カーペットで{重点的|じゅうてんてき}に{清掃|せいそう}する{所|ところ}は？
++ Jalur lalu lalang, terutama bagian tengahnya ~ {歩行動線|ほこうどうせん}の{中央|ちゅうおう}
+- Sudut yang tidak pernah dilalui ~ {誰|だれ}も{通|とお}らない{角|かど}
+- Area di bawah meja yang jarang diinjak ~ あまり{踏|ふ}まない{机|つくえ}の{下|した}
+- Garis tepat di sepanjang plint ~ {幅木|はばき}に{沿|そ}った{線|せん}だけ
+E Kotoran karpet menumpuk di jalur lalu lalang. (Bandingkan: debu keramik di sudut.)
+EJ {歩行動線|ほこうどうせん}です。
+@PG img 23
+Q Lihat foto. Jenis lantai yang paling cocok untuk alat ini…
+QJ {写真|しゃしん}の{掃除機|そうじき}に{最|もっと}も{合|あ}う{床|ゆか}は？
++ Karpet ~ カーペット
+- Lantai batu basah ~ ぬれた{石|いし}の{床|ゆか}
+- Lantai toilet tergenang ~ {水|みず}のたまったトイレの{床|ゆか}
+- Kaca jendela ~ {窓|まど}ガラス
+E Upright untuk karpet.
+EJ カーペットです。
+@PG
+Q Dua hal lain yang diperhatikan saat menyedot dengan Upright…
+QJ アップライト{型|がた}で{他|ほか}に{注意|ちゅうい}する{二|ふた}つは？
++ Lebar nosel ditumpuk dan kabel dipegang di tangan ~ ノズル{幅|はば}を{重|かさ}ね、コードを{持|も}つ
+- Lebar nosel diberi jarak dan kabel diinjak ~ ノズル{幅|はば}を{空|あ}け、コードを{踏|ふ}む
+- Nosel diangkat tinggi dan kabel dibiarkan melintang ~ ノズルを{高|たか}く{上|あ}げ、コードを{横|よこ}に{置|お}く
+- Nosel diputar di tempat dan kabel dililit di badan ~ ノズルをその{場|ば}で{回|まわ}し、コードを{体|からだ}に{巻|ま}く
+E Tumpuk dan pegang kabel.
+EJ {重|かさ}ねて、{持|も}ちます。
+@PG
+Q Bedanya Upright dengan Pod yang ditekankan subbab ini ada pada…
+QJ ポッド{型|がた}との{主|おも}な{違|ちが}いは？
++ Adanya sikat dalam nosel yang memukul karpet ~ ノズル{内|ない}にパイルを{叩|たた}くブラシがある
+- Tidak memakai listrik sama sekali ~ {電気|でんき}を{使|つか}わない
+- Bisa menyedot genangan air ~ {水|みず}たまりを{吸|す}える
+- Tidak memiliki tempat menampung sampah ~ ごみをためる{所|ところ}がない
+E Sikatlah yang mengangkat kotoran.
+EJ ブラシです。
+@MB B
+Q Kotoran yang terangkat dari karpet dikirim ke kantung kertas oleh kipas.
+QJ {浮|う}いたごみはファンで{紙袋|かみぶくろ}へ{送|おく}られる。
+E Benar.
+EJ ○。
+@MB S
+Q Pada karpet, perhatian utama diarahkan ke pinggir ruangan karena di sana kotoran paling banyak.
+QJ カーペットは{汚|よご}れが{多|おお}い{端|はし}を{重点的|じゅうてんてき}にする。
+E Salah. Pusatkan di jalur lalu lalang.
+EJ ×。{歩行動線|ほこうどうせん}です。
+@MB S
+Q Saat maju dengan Upright, nosel harus dijaga selalu lurus.
+QJ {進|すす}むときは、{必|かなら}ずまっすぐ{清掃|せいそう}する。
+E Salah. Saat maju miring; saat menarik lurus.
+EJ ×。{進|すす}むときは{斜|なな}めです。
+@MB B
+Q Menumpuk lebar nosel membantu mencegah bagian karpet terlewat.
+QJ ノズル{幅|はば}を{重|かさ}ねると、{吸|す}い{残|のこ}しを{防|ふせ}げる。
+E Benar.
+EJ ○。
+== b2s8-q2
+@PG
+Q Rekan menyedot karpet dengan penyedot debu tipe Wet. Saran yang tepat…
+QJ {同僚|どうりょう}がカーペットのごみをウェット{型|がた}で{吸|す}っている。よい{助言|じょげん}は？
++ Ganti ke Upright karena sikatnya mengangkat kotoran karpet ~ ブラシでごみを{浮|う}かせるアップライト{型|がた}に{替|か}える
+- Teruskan karena Wet paling baik untuk karpet kering yang bulunya tebal ~ {乾|かわ}いたカーペットはウェットが{一番|いちばん}よい
+- Ganti ke Deck Brush supaya pile berdiri ~ デッキブラシに{替|か}える
+- Ganti ke pel basah supaya debu menempel ~ ぬれたモップに{替|か}える
+E Karpet: Upright.
+EJ アップライトです。
+@PG
+Q Urutan proses yang benar di dalam Upright…
+QJ アップライト{型|がた}の{中|なか}の{正|ただ}しい{流|なが}れは？
++ Pile dipukul → kotoran terangkat → tersedot → masuk kantung kertas ~ パイルを{叩|たた}く→ごみが{浮|う}く→{吸|す}う→{紙袋|かみぶくろ}へ
+- Masuk kantung → pile dipukul → kotoran terangkat → tersedot ~ {紙袋|かみぶくろ}へ→{叩|たた}く→{浮|う}く→{吸|す}う
+- Tersedot → pile dipukul → masuk kantung → kotoran terangkat ~ {吸|す}う→{叩|たた}く→{紙袋|かみぶくろ}へ→{浮|う}く
+- Kotoran terangkat → disiram air → pile dipukul → dibuang ~ {浮|う}く→{水|みず}をかける→{叩|たた}く→{捨|す}てる
+E Pukul dulu, baru sedot.
+EJ {叩|たた}いてから{吸|す}います。
+@PG
+Q Koridor berkarpet panjang, waktumu terbatas. Penentuan fokus yang sesuai buku…
+QJ {時間|じかん}が{少|すく}ない。{長|なが}いカーペット{廊下|ろうか}の{重点|じゅうてん}は？
++ Bagian tengah yang dilalui orang ~ {人|ひと}が{歩|ある}く{中央|ちゅうおう}
+- Kedua tepi yang menempel dinding ~ {壁|かべ}に{接|せっ}する{両|りょう}はし
+- Ujung koridor yang buntu ~ {行|い}き{止|ど}まりの{奥|おく}
+- Dipilih acak agar adil ~ {順不同|じゅんふどう}に{選|えら}ぶ
+E Kotoran menumpuk di jalur lalu lalang.
+EJ {中央|ちゅうおう}です。
+@PG
+Q Pasangan “lantai → tempat kotoran menumpuk” yang sesuai materi…
+QJ 「{床|ゆか}→{汚|よご}れがたまる{所|ところ}」で{正|ただ}しいのは？
++ Karpet → jalur lalu lalang; debu di keramik → sudut ruangan ~ カーペット→{歩行動線|ほこうどうせん}／タイルのほこり→{部屋|へや}のすみ
+- Karpet → sudut ruangan; debu di keramik → jalur lalu lalang ~ カーペット→すみ／タイルのほこり→{歩行動線|ほこうどうせん}
+- Karpet → dekat jendela; debu di keramik → dekat jendela ~ どちらも{窓|まど}の{近|ちか}く
+- Karpet → di bawah lampu; debu di keramik → di bawah lampu ~ どちらも{照明|しょうめい}の{下|した}
+E Dua hal ini sering tertukar.
+EJ {混同|こんどう}しないようにします。
+@PG
+Q Yang TIDAK sesuai cara memakai Upright…
+QJ アップライト{型|がた}の{使|つか}い{方|かた}で{合|あ}わないのは？
++ Membiarkan kabel tergeletak di depan nosel ~ ノズルの{前|まえ}にコードを{置|お}いたままにする
+- Memegang kabel dengan tangan saat bekerja ~ コードを{手|て}で{持|も}つ
+- Menumpuk lebar nosel ~ ノズル{幅|はば}を{重|かさ}ねる
+- Menarik dengan posisi lurus ~ まっすぐ{引|ひ}く
+E Kabel dipegang agar tidak terlindas.
+EJ コードは{持|も}ちます。
+@PG
+Q Istilah untuk bulu/serat karpet yang dipukul oleh sikat adalah…
+QJ ブラシで{叩|たた}くカーペットの{毛|け}を{何|なん}というか。
++ Pile (パイル) ~ パイル
+- Wand (ワンド) ~ ワンド
+- Pad (パッド) ~ パッド
+- Plint (幅木) ~ {幅木|はばき}
+E パイル = bulu karpet.
+EJ パイルです。
+@MB B
+Q Penyedot debu tipe Upright digunakan untuk pembersihan karpet.
+QJ カーペットの{清掃|せいそう}にはアップライト{型|がた}を{使|つか}う。
+E Benar.
+EJ ○。
+@MB S
+Q Pada Upright, kotoran hanya disedot tanpa dibantu sikat sama sekali.
+QJ アップライト{型|がた}はブラシを{使|つか}わず、{吸|す}うだけである。
+E Salah. Sikat memukul pile.
+EJ ×。ブラシがあります。
+@MB B
+Q Gerakan menarik pada Upright dilakukan dengan posisi lurus.
+QJ アップライト{型|がた}を{引|ひ}くときはまっすぐにする。
+E Benar.
+EJ ○。
+@MB S
+Q Agar cepat selesai, tiap lintasan nosel sebaiknya diberi celah, bukan ditumpuk.
+QJ {早|はや}く{終|お}えるために、ノズルの{通|とお}り{道|みち}は{間|あいだ}を{空|あ}ける。
+E Salah. Lebar nosel ditumpuk.
+EJ ×。{重|かさ}ねます。
+== b2s9-q
+@PG
+Q Lap meja terjatuh dan lantai di dekatnya kotor. Pernyataan yang benar…
+QJ {机|つくえ}{用|よう}タオルと{床|ゆか}の{掃除|そうじ}について{正|ただ}しいのは？
++ Lap meja tidak dipakai untuk lantai ~ {机|つくえ}{用|よう}タオルは{床|ゆか}に{使|つか}わない
+- Lap meja boleh untuk lantai asal sesudahnya dibalik ~ {裏返|うらがえ}せば{床|ゆか}にも{使|つか}える
+- Lap meja boleh untuk lantai asal sesudahnya dibilas ~ {後|あと}で{洗|あら}えば{床|ゆか}にも{使|つか}える
+- Lap meja boleh untuk lantai kalau nodanya sedikit ~ {少|すこ}しなら{床|ゆか}にも{使|つか}える
+E Lap meja dan lap lantai berbeda.
+EJ {床|ゆか}には{使|つか}いません。
+@PG
+Q Lap dilipat sampai menjadi…
+QJ タオルは{何|なん}{面|めん}になるように{折|お}るか。
++ 8 lipatan (lipat 2, lipat 4, lipat 8) ~ 8つ{折|お}り（2つ→4つ→8つ）
+- 3 lipatan (lipat 3 sekali saja) ~ 3つ{折|お}り
+- 6 lipatan (lipat 3, lalu lipat 6) ~ 6つ{折|お}り
+- 32 lipatan sampai sekecil telapak jari ~ 32つ{折|お}り
+E 2 → 4 → 8.
+EJ 8つ{折|お}りです。
+@PG
+Q Saat mengelap, jempol menahan lap di bagian…
+QJ {拭|ふ}く{時|とき}、{親指|おやゆび}で{押|お}さえる{所|ところ}は？
++ Sisi ujung lipatan yang terbuka (bagian yang berantakan) ~ {折|お}り{目|め}が{開|ひら}いている{端|はし}の{側|がわ}
+- Sisi lipatan yang tertutup dan paling rapi ~ {閉|と}じたきれいな{折|お}り{目|め}の{側|がわ}
+- Tepat di tengah permukaan yang menyentuh meja ~ {机|つくえ}に{触|ふ}れる{面|めん}の{真|ま}ん{中|なか}
+- Salah satu sudut sambil sisanya dibiarkan terurai ~ {一|ひと}つの{角|かど}だけで、{残|のこ}りは{広|ひろ}げる
+E Ditahan agar tidak terbuka.
+EJ {開|ひら}いた{側|がわ}を{押|お}さえます。
+@PG
+Q Urutan mengelap permukaan meja…
+QJ {机|つくえ}を{拭|ふ}く{順番|じゅんばん}は？
++ Tepi dan sudut dulu, baru bagian tengah ~ {先|さき}に{端|はし}と{角|かど}、{次|つぎ}に{中央|ちゅうおう}
+- Bagian tengah dulu, baru tepi dan sudut ~ {先|さき}に{中央|ちゅうおう}、{次|つぎ}に{端|はし}と{角|かど}
+- Berputar dari tengah membesar ke luar ~ {中央|ちゅうおう}から{円|えん}を{描|えが}いて{広|ひろ}げる
+- Bagian yang paling kotor saja, sisanya dilewati ~ {汚|よご}れた{所|ところ}だけ{拭|ふ}く
+E Tepi → tengah.
+EJ {端|はし}からです。
+@PG
+Q Cara memeras lap yang benar…
+QJ タオルの{正|ただ}しい{絞|しぼ}り{方|かた}は？
++ Lipat 16, peras sambil melebarkan siku, tidak dalam posisi horizontal ~ 16に{折|お}り、ひじを{広|ひろ}げて{絞|しぼ}る。{横|よこ}にして{絞|しぼ}らない
+- Lipat 2, peras dalam posisi horizontal dengan siku dirapatkan saat memerasnya ~ 2つに{折|お}り、{横|よこ}にしてひじを{閉|と}じて{絞|しぼ}る
+- Digulung bulat lalu ditekan dengan satu telapak tangan ~ {丸|まる}めて{片手|かたて}で{押|お}す
+- Tidak dilipat, dipelintir sambil dikibaskan di atas meja ~ {折|お}らずに{机|つくえ}の{上|うえ}で{振|ふ}りながらねじる
+E Lipat 16, siku dilebarkan.
+EJ ひじを{広|ひろ}げます。
+@PG
+Q Saat mencuci lap di dalam ember, kondisi yang benar…
+QJ バケツでタオルを{洗|あら}う{正|ただ}しい{方法|ほうほう}は？
++ Dilipat 4, pegang sisi panjang, ember di atas curing mat ~ 4つ{折|お}りで{長|なが}い{辺|へん}を{持|も}ち、バケツは{養生|ようじょう}マットの{上|うえ}
+- Dilipat 16, pegang satu sudut, ember langsung di lantai ~ 16つ{折|お}りで{角|かど}を{持|も}ち、バケツは{床|ゆか}に{直接|ちょくせつ}{置|お}く
+- Dibuka lebar, dibiarkan mengapung, ember di atas meja ~ {広|ひろ}げて{浮|う}かせ、バケツは{机|つくえ}の{上|うえ}
+- Digulung, pegang sisi pendek, ember dipangku ~ {丸|まる}めて{短|みじか}い{辺|へん}を{持|も}ち、バケツを{抱|かか}える
+E Lipat 4, sisi panjang, curing mat.
+EJ {養生|ようじょう}マットの{上|うえ}です。
+@MB B
+Q Warna lap dibedakan karena fungsi pemakaiannya berbeda.
+QJ タオルは{色|いろ}で{用途|ようと}が{違|ちが}うので、{使|つか}い{分|わ}ける。
+E Benar.
+EJ ○。
+@MB S
+Q Setelah mengelap bagian ①, sisi lap yang sama dipakai terus untuk bagian ② dan ③ agar hemat.
+QJ ①の{後|あと}、{同|おな}じ{面|めん}のまま②③を{拭|ふ}く。
+E Salah. Lipat ke sisi bersih.
+EJ ×。きれいな{面|めん}に{折|お}り{返|かえ}します。
+@MB B
+Q Jika lantai menjadi basah atau kotor setelah pekerjaan lap, lantainya dibersihkan dengan kain lap.
+QJ {作業後|さぎょうご}に{床|ゆか}が{汚|よご}れたら、{床|ゆか}も{拭|ふ}く。
+E Benar. Lantai tetap diperiksa.
+EJ ○。
+@MB S
+Q Tangan yang basah setelah memeras tidak perlu dilap.
+QJ {絞|しぼ}った{後|あと}、ぬれた{手|て}は{拭|ふ}かなくてよい。
+E Salah. Terakhir lap tangan yang basah.
+EJ ×。{手|て}を{拭|ふ}きます。
+== b2s9-q2
+@PG
+Q Pilihan yang urutannya benar dari menyiapkan lap sampai mengelap meja…
+QJ タオル{準備|じゅんび}から{机拭|つくえふ}きまでの{正|ただ}しい{流|なが}れは？
++ Lipat 8 → tahan sisi terbuka dengan jempol → lap tepi → lap tengah ~ 8つ{折|お}り→{開|ひら}く{側|がわ}を{親指|おやゆび}で{押|お}さえる→{端|はし}→{中央|ちゅうおう}
+- Buka lebar → pegang satu sudut → lap tengah → lap tepi meja sampai selesai ~ {広|ひろ}げる→{角|かど}を{持|も}つ→{中央|ちゅうおう}→{端|はし}
+- Lipat 8 → tahan sisi tertutup → lap tengah → lap tepi ~ 8つ{折|お}り→{閉|と}じた{側|がわ}を{持|も}つ→{中央|ちゅうおう}→{端|はし}
+- Gulung → genggam → lap memutar → lap tepi ~ {丸|まる}める→{握|にぎ}る→{回|まわ}して{拭|ふ}く→{端|はし}
+E Lipat 8, tahan, tepi lalu tengah.
+EJ {順番|じゅんばん}どおりです。
+@PG
+Q Mengapa lap dilipat dan dibalik ke bagian bersih selama bekerja?
+QJ きれいな{面|めん}に{折|お}り{返|かえ}す{理由|りゆう}は？
++ Agar selalu mengelap dengan bagian bersih ~ いつもきれいな{面|めん}で{拭|ふ}くため
+- Agar lap cepat kering dan ringan ~ {早|はや}く{乾|かわ}かすため
+- Agar warna lap tidak terlihat tamu ~ {色|いろ}を{見|み}せないため
+- Agar lap tidak perlu dicuci sama sekali ~ {一度|いちど}も{洗|あら}わないため
+E Kotoran tidak dipindahkan lagi.
+EJ {汚|よご}れを{広|ひろ}げないためです。
+@PG img 16
+Q Lihat foto. Saat memakai benda ini untuk meja, aturan yang tepat…
+QJ {写真|しゃしん}の{物|もの}で{机|つくえ}を{拭|ふ}く{時|とき}の{決|き}まりは？
++ Bedakan sesuai warna dan jangan campur dengan lap lantai ~ {色|いろ}で{使|つか}い{分|わ}け、{床|ゆか}{用|よう}と{混|ま}ぜない
+- Satu helai dipakai untuk meja, lantai, dan toilet ~ {一枚|いちまい}で{机|つくえ}・{床|ゆか}・トイレを{拭|ふ}く
+- Selalu dipakai dalam keadaan terbuka penuh ~ いつも{全部|ぜんぶ}{広|ひろ}げて{使|つか}う
+- Warna dipilih bebas sesuai selera ~ {色|いろ}は{好|この}みで{選|えら}ぶ
+E Itu lap (タオル).
+EJ タオルです。
+@PG
+Q Yang termasuk warna lap yang disebut dalam materi…
+QJ {教材|きょうざい}に{出|で}てくるタオルの{色|いろ}の{組|く}み{合|あ}わせは？
++ Biru, hijau, putih, kuning, pink/merah ~ {青|あお}・{緑|みどり}・{白|しろ}・{黄|き}・ピンク（{赤|あか}）
+- Hitam, cokelat, ungu, abu-abu, emas ~ {黒|くろ}・{茶|ちゃ}・{紫|むらさき}・{灰|はい}・{金|きん}
+- Hanya putih dan merah ~ {白|しろ}と{赤|あか}だけ
+- Hanya biru dan hitam ~ {青|あお}と{黒|くろ}だけ
+E Lima warna. (Pel: putih dan merah.)
+EJ {五|いつ}つの{色|いろ}です。
+@PG
+Q Angka yang benar: lipatan saat mencuci → saat memeras → saat mengelap…
+QJ {洗|あら}う→{絞|しぼ}る→{拭|ふ}く{時|とき}の{折|お}り{数|すう}は？
++ 4 → 16 → 8 ~ 4→16→8
+- 8 → 4 → 16 ~ 8→4→16
+- 16 → 8 → 4 ~ 16→8→4
+- 4 → 8 → 16 ~ 4→8→16
+E Cuci 4, peras 16, lap 8.
+EJ 4・16・8です。
+@PG
+Q Setelah memeras lap, lantai di sekitar ember tampak basah. Tindakan yang tepat…
+QJ {絞|しぼ}った{後|あと}、バケツの{周|まわ}りの{床|ゆか}がぬれた。どうする？
++ Lap lantai dengan kain lap untuk lantai ~ {床|ゆか}を{拭|ふ}く
+- Biarkan kering sendiri tanpa dicek ~ {確認|かくにん}せず{自然|しぜん}に{乾|かわ}かす
+- Tutup dengan curing mat lalu ditinggal ~ マットで{隠|かく}して{離|はな}れる
+- Ratakan airnya dengan kaki ~ {足|あし}で{水|みず}を{広|ひろ}げる
+E Lantai kotor/basah dibersihkan.
+EJ {床|ゆか}も{拭|ふ}きます。
+@MB B
+Q Lap untuk permukaan datar seperti meja berbeda dengan lap untuk lantai.
+QJ {机|つくえ}などの{水平面|すいへいめん}{用|よう}と{床|ゆか}{用|よう}のタオルは{違|ちが}う。
+E Benar.
+EJ ○。
+@MB S
+Q Memeras lap sebaiknya dilakukan dalam posisi horizontal.
+QJ タオルは{横向|よこむ}きにして{絞|しぼ}るのがよい。
+E Salah. Jangan posisi horizontal.
+EJ ×。{横|よこ}にして{絞|しぼ}りません。
+@MB S
+Q Bagian tengah meja harus selalu dikerjakan sebelum sudut-sudutnya.
+QJ {机|つくえ}は{必|かなら}ず{中央|ちゅうおう}を{角|かど}より{先|さき}に{拭|ふ}く。
+E Salah. Sudut/tepi dulu.
+EJ ×。{端|はし}が{先|さき}です。
+@MB B
+Q Alas ember saat mencuci lap menggunakan curing mat.
+QJ バケツの{下|した}には{養生|ようじょう}マットを{敷|し}く。
+E Benar.
+EJ ○。
+== b2s10-q
+@PG
+Q Peralatan yang disiapkan untuk membersihkan kaca dengan lap…
+QJ タオルでガラスを{拭|ふ}く{時|とき}の{道具|どうぐ}は？
++ Handuk basah diperas, handuk kering, pembersih kaca semprot ~ {絞|しぼ}ったぬれタオル・{乾|かわ}いたタオル・ガラス{用|よう}{洗剤|せんざい}（スプレー）
+- Handuk basah menetes, Deck Brush, deterjen lantai yang biasa dipakai harian ~ ぬれたままのタオル・デッキブラシ・{床|ゆか}{用|よう}{洗剤|せんざい}
+- Handuk lantai, pemutih klorin, sikat dek ~ {床|ゆか}{用|よう}タオル・{塩素系|えんそけい}{漂白剤|ひょうはくざい}・デッキブラシ
+- Dust Cloth, wax resin, polisher ~ ダストクロス・{樹脂|じゅし}ワックス・ポリッシャー
+E Basah diperas, kering, semprot kaca.
+EJ {三|みっ}つです。
+@PG
+Q Pada kondisi biasa, pembersih kaca disemprotkan…
+QJ ふつうは、ガラス{用|よう}{洗剤|せんざい}をどこにスプレーするか。
++ Ke kain lap dulu, baru kaca dilap ~ {先|さき}にタオルへ
+- Langsung ke seluruh kaca sebanyak mungkin ~ ガラス{全体|ぜんたい}にたくさん
+- Ke bingkai jendela saja ~ {窓枠|まどわく}だけに
+- Ke lantai di bawah jendela ~ {窓|まど}の{下|した}の{床|ゆか}に
+E Biasanya ke lap. Kotoran banyak: langsung ke kaca.
+EJ タオルにします。
+@PG
+Q Kaca sangat kotor. Cara yang sesuai…
+QJ ガラスの{汚|よご}れがひどい。どうする？
++ Semprot langsung ke kaca lalu dilap ~ ガラスに{直接|ちょくせつ}スプレーして{拭|ふ}く
+- Gosok kuat memutar dengan lap kering ~ {乾|かわ}いたタオルで{強|つよ}く{回|まわ}してこする
+- Kerik semua dengan sikat dek ~ デッキブラシで{全部|ぜんぶ}こする
+- Tunggu sampai noda hilang sendiri ~ {自然|しぜん}に{取|と}れるのを{待|ま}つ
+E Pengecualian untuk kotoran banyak.
+EJ {直接|ちょくせつ}スプレーします。
+@PG
+Q Pola lap pertama pada seluruh permukaan kaca…
+QJ ガラス{全面|ぜんめん}の{最初|さいしょ}の{拭|ふ}き{方|かた}は？
++ Dari atas ke bawah, zig-zag seperti satu tarikan ~ {上|うえ}から{下|した}へ、ジグザグに{一筆書|ひとふでが}きで
+- Dari bawah ke atas dengan gerakan melingkar kecil ~ {下|した}から{上|うえ}へ{小|ちい}さく{丸|まる}く
+- Berputar dari tengah ke arah luar ~ {中央|ちゅうおう}から{外|そと}へ{回|まわ}して
+- Empat sudut saja, tengahnya dibiarkan ~ {四隅|よすみ}だけで{中央|ちゅうおう}は{拭|ふ}かない
+E Zig-zag; jangan diputar.
+EJ ジグザグです。
+@PG
+Q Setelah lap pertama pada seluruh permukaan, langkah berikutnya…
+QJ {全面|ぜんめん}を{拭|ふ}いた{次|つぎ}は？
++ Lipat ke bagian bersih lalu lap keempat sudut kaca ~ きれいな{面|めん}にして{四隅|よすみ}を{拭|ふ}く
+- Dengan sisi yang sama lap lantai di bawahnya ~ {同|おな}じ{面|めん}で{下|した}の{床|ゆか}を{拭|ふ}く
+- Semprot lagi seluruh kaca lalu ditinggal ~ もう{一度|いちど}スプレーして{離|はな}れる
+- Putar-putar lap di tengah sampai mengilap ~ {中央|ちゅうおう}を{回|まわ}して{磨|みが}く
+E Sisi bersih untuk 4 sudut.
+EJ {四隅|よすみ}です。
+@PG
+Q Untuk sudut bingkai jendela, jari yang dipakai dan alasannya…
+QJ {窓枠|まどわく}の{角|かど}に{使|つか}う{指|ゆび}と{理由|りゆう}は？
++ Jari tengah, karena tenaganya lebih kuat ~ {中指|なかゆび}。{力|ちから}が{強|つよ}いから
+- Kelingking, karena paling kecil ~ {小指|こゆび}。{一番|いちばん}{小|ちい}さいから
+- Ibu jari, karena paling panjang ~ {親指|おやゆび}。{一番|いちばん}{長|なが}いから
+- Jari manis, karena paling jarang kotor ~ {薬指|くすりゆび}。{汚|よご}れにくいから
+E Kotoran mudah menumpuk di sudut.
+EJ {中指|なかゆび}です。
+@MB S
+Q Mengelap kaca dengan gerakan memutar dianjurkan agar hasilnya rata.
+QJ ガラスは{回|まわ}すように{拭|ふ}くとむらがない。
+E Salah. Jangan diputar-putar.
+EJ ×。{回|まわ}して{拭|ふ}きません。
+@MB B
+Q Tanpa spray, kaca dilap dengan air lalu diakhiri dengan lap kering.
+QJ スプレーを{使|つか}わない{時|とき}は、{水拭|みずぶ}きの{後|あと}に{乾拭|からぶ}きする。
+E Benar.
+EJ ○。
+@MB B
+Q Pemeriksaan akhir dilakukan dengan melihat apakah masih ada sisa kotoran.
+QJ {最後|さいご}に、{汚|よご}れが{残|のこ}っていないか{目|め}で{確認|かくにん}する。
+E Benar.
+EJ ○。
+@MB S
+Q Debu dan sebum tidak termasuk kotoran yang umum ditemukan pada pemeriksaan kaca.
+QJ ほこりや{皮脂|ひし}は、ガラスのよくある{汚|よご}れではない。
+E Salah. Kerak, sebum, debu termasuk.
+EJ ×。よくある{汚|よご}れです。
+== b2s10-q2
+@PG
+Q Urutan tanpa spray yang benar…
+QJ スプレーなしの{正|ただ}しい{順番|じゅんばん}は？
++ Lap basah → lap kering → periksa ~ {水拭|みずぶ}き→{乾拭|からぶ}き→{確認|かくにん}
+- Lap kering → lap basah → selesai ~ {乾拭|からぶ}き→{水拭|みずぶ}き→{終|お}わり
+- Lap basah → semprot air → ditinggal ~ {水拭|みずぶ}き→{水|みず}をかける→{放置|ほうち}
+- Periksa → lap memutar → lap basah ~ {確認|かくにん}→{回|まわ}して{拭|ふ}く→{水拭|みずぶ}き
+E Basah dulu, kering kemudian.
+EJ {水拭|みずぶ}きが{先|さき}です。
+@PG
+Q Pilihan yang SEMUANYA benar saat mengelap kaca…
+QJ すべて{正|ただ}しい{組|く}み{合|あ}わせは？
++ Zig-zag dari atas, tidak memutar, sudut bingkai dengan jari tengah ~ {上|うえ}からジグザグ・{回|まわ}さない・{角|かど}は{中指|なかゆび}
+- Zig-zag dari atas, tidak memutar, sudut bingkai dengan kelingking ~ {上|うえ}からジグザグ・{回|まわ}さない・{角|かど}は{小指|こゆび}
+- Zig-zag dari atas, lalu memutar, sudut bingkai dengan jari tengah ~ {上|うえ}からジグザグ・{後|あと}で{回|まわ}す・{角|かど}は{中指|なかゆび}
+- Melingkar dari bawah, tidak diulang, sudut dengan jari tengah ~ {下|した}から{丸|まる}く・{一回|いっかい}だけ・{角|かど}は{中指|なかゆび}
+E Tiga poin benar sekaligus.
+EJ {三|みっ}つとも{正|ただ}しいです。
+@PG
+Q Dari kotoran berikut, yang disebut sebagai kotoran umum pada kaca…
+QJ ガラスのよくある{汚|よご}れは？
++ Kerak, sebum (minyak), debu ~ {水|みず}あか・{皮脂|ひし}・ほこり
+- Karat besi, cat, lumpur tebal ~ {鉄|てつ}さび・ペンキ・{厚|あつ}い{泥|どろ}
+- Bekas terbakar matahari, jamur karpet, kutu ~ {日焼|ひや}け・カーペットのカビ・ダニ
+- Isi staples, clip, rambut ~ ホチキスの{針|はり}・クリップ・{髪|かみ}の{毛|け}
+E Kerak, sebum, debu.
+EJ {三|みっ}つです。
+@PG
+Q Sudut bingkai perlu perhatian khusus karena…
+QJ {窓枠|まどわく}の{角|かど}に{特|とく}に{注意|ちゅうい}する{理由|りゆう}は？
++ Kotoran mudah menumpuk di sana ~ {汚|よご}れがたまりやすいから
+- Di sana tidak pernah ada kotoran ~ {汚|よご}れが{全|まった}くないから
+- Kacanya paling mudah pecah di sana ~ {一番|いちばん}{割|わ}れやすいから
+- Spray tidak boleh mengenai sudut ~ {洗剤|せんざい}を{付|つ}けてはいけないから
+E Sudut tempat kotoran menumpuk.
+EJ たまりやすいからです。
+@PG
+Q Rekan menyemprot pembersih sangat banyak ke kaca yang hanya sedikit kotor. Saran yang sesuai…
+QJ {汚|よご}れが{少|すく}ないのに、ガラスに{直接|ちょくせつ}たくさんスプレーする{人|ひと}への{助言|じょげん}は？
++ Biasanya cukup disemprot ke lap, lalu kaca dilap ~ ふつうはタオルにスプレーして{拭|ふ}く
+- Semakin banyak disemprot semakin baik hasil kacanya ~ {多|おお}いほどよい
+- Semprot juga ke lantai agar seimbang ~ {床|ゆか}にもかける
+- Biarkan menetes sampai kering sendiri ~ {垂|た}れたまま{乾|かわ}かす
+E Langsung ke kaca hanya bila kotorannya banyak.
+EJ タオルにします。
+@PG
+Q Kegiatan terakhir setelah selesai mengelap kaca…
+QJ ガラス{拭|ふ}きの{最後|さいご}にすることは？
++ Cek dengan mata ada tidaknya sisa kotoran ~ {汚|よご}れの{残|のこ}りを{目|め}で{確認|かくにん}する
+- Mengoleskan wax pada kaca ~ ガラスにワックスを{塗|ぬ}る
+- Menyemprot ulang tanpa dilap ~ もう{一度|いちど}スプレーして{拭|ふ}かない
+- Mengelap kaca memutar sekali lagi ~ もう{一度|いちど}{回|まわ}して{拭|ふ}く
+E Periksa dengan mata.
+EJ {目|め}で{確認|かくにん}します。
+@MB B
+Q Jika kaca punya bingkai jendela, sudut bingkainya ikut dibersihkan.
+QJ {窓枠|まどわく}がある{時|とき}は、その{角|かど}も{掃除|そうじ}する。
+E Benar.
+EJ ○。
+@MB S
+Q Handuk basah dipakai tanpa diperas supaya kaca cukup air.
+QJ ぬれタオルは{絞|しぼ}らずに{使|つか}う。
+E Salah. Handuk basah yang sudah diperas.
+EJ ×。{絞|しぼ}ります。
+@MB S
+Q Walau kotoran kaca banyak, pembersih sama sekali tidak boleh disemprot langsung ke kaca.
+QJ {汚|よご}れが{多|おお}くても、ガラスに{直接|ちょくせつ}スプレーしてはいけない。
+E Salah. Kalau banyak, boleh langsung.
+EJ ×。{直接|ちょくせつ}してよいです。
+@MB B
+Q Setelah mengelap seluruh permukaan, sisi handuk diganti ke yang bersih sebelum mengerjakan sudut.
+QJ {四隅|よすみ}の{前|まえ}に、タオルをきれいな{面|めん}にする。
+E Benar.
+EJ ○。

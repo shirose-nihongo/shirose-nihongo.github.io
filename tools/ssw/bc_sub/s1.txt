@@ -1,0 +1,450 @@
+== b2s1-q
+@PG
+Q Kamu dijadwalkan membersihkan pintu masuk. Banyak tamu akan datang masuk kerja pukul 9. Rencana yang paling tepat…
+QJ {出入口|でいりぐち}を{掃除|そうじ}する。9{時|じ}に{多|おお}くのお{客様|きゃくさま}が{出勤|しゅっきん}する。{一番|いちばん}よい{計画|けいかく}は？
++ Atur agar tidak bertepatan dengan jam masuk tamu ~ お{客様|きゃくさま}の{出勤|しゅっきん}{時間|じかん}を{避|さ}ける
+- Dikerjakan tepat pukul 9 agar tamu melihat hasilnya ~ {見|み}てもらうために9{時|じ}ちょうどに{行|おこな}う
+- Dikerjakan pukul 9 asal dilakukan dengan sangat cepat ~ {急|いそ}いで{行|おこな}えば9{時|じ}でもよい
+- Tamu diminta menunggu di luar sampai selesai ~ {終|お}わるまで{外|そと}で{待|ま}ってもらう
+E Pintu masuk dan koridor: hindari jam masuk tamu supaya tidak mengganggu.
+EJ {出勤|しゅっきん}{時間|じかん}を{避|さ}けます。
+@PG
+Q Untuk toilet, patokan waktu selesainya adalah…
+QJ トイレ{掃除|そうじ}を{終|お}える{目安|めやす}は？
++ Sudah selesai sebelum para tamu masuk kerja ~ お{客様|きゃくさま}が{出勤|しゅっきん}する{前|まえ}に{終|お}える
+- Dimulai tepat saat para tamu masuk kerja ~ お{客様|きゃくさま}の{出勤|しゅっきん}と{同時|どうじ}に{始|はじ}める
+- Dikerjakan setelah semua tamu selesai memakainya pagi itu ~ {朝|あさ}の{利用|りよう}が{終|お}わった{後|あと}に{行|おこな}う
+- Kapan saja asal selesai sebelum kamu pulang ~ {退勤|たいきん}の{前|まえ}ならいつでもよい
+E Toilet diselesaikan sebelum tamu masuk kerja.
+EJ {出勤|しゅっきん}{前|まえ}に{終|お}えます。
+@PG
+Q Kamu naik lift bersama keranjang peralatan. Di lantai berikutnya ada tamu mau masuk. Tindakanmu…
+QJ {道具|どうぐ}のかごを{持|も}ってエレベーターに{乗|の}っている。お{客様|きゃくさま}が{乗|の}ろうとしている。どうする？
++ Keluar dulu dari lift dan memberi jalan ~ {先|さき}に{降|お}りて{道|みち}を{譲|ゆず}る
+- Merapat ke sudut lift supaya tamu masih muat ~ {隅|すみ}に{寄|よ}って{一緒|いっしょ}に{乗|の}る
+- Menutup pintu lebih cepat dan naik lift duluan ~ {早|はや}くドアを{閉|し}めて{先|さき}に{行|い}く
+- Meminta tamu menunggu lift berikutnya dengan sopan ~ {次|つぎ}を{待|ま}つように{丁寧|ていねい}に{頼|たの}む
+E Pekerja yang mengalah: keluar dulu dari lift.
+EJ {清掃員|せいそういん}が{譲|ゆず}ります。
+@PG
+Q Kamu harus menaruh keranjang peralatan sebentar di koridor. Tempat yang benar…
+QJ {廊下|ろうか}で{道具|どうぐ}のかごを{少|すこ}しの{間|あいだ}{置|お}く。{正|ただ}しい{場所|ばしょ}は？
++ Tempat yang jauh dari jalur lalu lalang ~ {通|とお}り{道|みち}から{離|はな}れた{所|ところ}
+- Di tengah koridor agar terlihat semua orang ~ みんなに{見|み}えるように{廊下|ろうか}の{真|ま}ん{中|なか}
+- Di depan pintu toilet agar mudah diambil ~ {取|と}りやすいようにトイレのドアの{前|まえ}
+- Di mana saja asal hanya sebentar ~ {短|みじか}い{時間|じかん}ならどこでもよい
+E Keranjang ditaruh jauh dari jalur orang lewat.
+EJ {通|とお}り{道|みち}から{離|はな}します。
+@PG
+Q Cara membawa keranjang peralatan saat tamu sedang lalu lalang…
+QJ お{客様|きゃくさま}が{通|とお}る{時|とき}の{道具|どうぐ}のかごの{運|はこ}び{方|かた}は？
++ Berjalan di pinggir jalur lalu lalang ~ {通|とお}り{道|みち}の{端|はし}を{通|とお}る
+- Berjalan di tengah jalur agar tidak menyenggol dinding ~ {壁|かべ}に{当|あ}たらないように{真|ま}ん{中|なか}を{通|とお}る
+- Berlari kecil supaya cepat lewat ~ {早|はや}く{通|とお}るために{小走|こばし}りする
+- Mendorongnya di depan tamu sebagai tanda sedang bekerja ~ お{客様|きゃくさま}の{前|まえ}を{押|お}して{作業中|さぎょうちゅう}と{知|し}らせる
+E Bawa di pinggir agar tidak menghalangi.
+EJ {端|はし}を{通|とお}ります。
+@PG
+Q Alasan cara membersihkan koridor, tangga, dan toilet tidak disamakan adalah…
+QJ {廊下|ろうか}・{階段|かいだん}・トイレの{掃除|そうじ}{方法|ほうほう}が{同|おな}じでない{理由|りゆう}は？
++ Tempatnya berbeda, maka cara membersihkannya juga berbeda ~ {場所|ばしょ}が{違|ちが}えば{掃除|そうじ}の{仕方|しかた}も{違|ちが}う
+- Setiap tempat harus dikerjakan oleh orang yang berbeda ~ {場所|ばしょ}ごとに{担当者|たんとうしゃ}を{変|か}える{決|き}まりだから
+- Supaya waktu kerja terlihat lebih panjang ~ {作業時間|さぎょうじかん}を{長|なが}く{見|み}せるため
+- Karena alatnya harus selalu baru di tiap tempat ~ {場所|ばしょ}ごとに{新品|しんぴん}の{道具|どうぐ}が{必要|ひつよう}だから
+E Tempat berbeda, cara berbeda.
+EJ {場所|ばしょ}に{合|あ}わせます。
+@MB B
+Q Membersihkan dengan baik juga berarti menciptakan ruang yang nyaman, termasuk dengan tidak mengganggu tamu.
+QJ {邪魔|じゃま}をせず、{快適|かいてき}な{空間|くうかん}を{作|つく}ることも{大切|たいせつ}である。
+E Benar. Ruang nyaman sangat penting.
+EJ ○。{大切|たいせつ}です。
+@MB S
+Q Selama keranjang peralatan dijaga sendiri, keranjang boleh ditaruh di jalur lalu lalang.
+QJ {自分|じぶん}が{見|み}ていれば、かごを{通|とお}り{道|みち}に{置|お}いてよい。
+E Salah. Tetap jauhkan dari jalur orang lewat.
+EJ ×。{通|とお}り{道|みち}から{離|はな}します。
+@MB S
+Q Saat sudah lebih dulu berada di lift, pekerja kebersihan tidak perlu mengalah kepada tamu yang baru mau masuk.
+QJ {先|さき}にエレベーターに{乗|の}っていた{清掃員|せいそういん}は、{後|あと}から{来|き}たお{客様|きゃくさま}に{譲|ゆず}らなくてよい。
+E Salah. Keluar dulu; mengalah juga perlu.
+EJ ×。{譲|ゆず}ります。
+@MB B
+Q Pada hari yang sama, jadwal toilet dan jadwal pintu masuk sama-sama diatur dengan melihat jam masuk kerja tamu.
+QJ トイレと{出入口|でいりぐち}の{予定|よてい}は、どちらもお{客様|きゃくさま}の{出勤|しゅっきん}{時間|じかん}を{考|かんが}えて{決|き}める。
+E Benar. Toilet selesai sebelumnya; pintu masuk menghindari jam itu.
+EJ ○。どちらも{考|かんが}えます。
+== b2s1-q2
+@PG
+Q Pilihan yang berisi tindakan BENAR semuanya…
+QJ すべて{正|ただ}しい{組|く}み{合|あ}わせは？
++ Bawa di pinggir, taruh jauh dari jalur, mengalah di lift ~ {端|はし}を{運|はこ}ぶ・{通|とお}り{道|みち}から{離|はな}して{置|お}く・エレベーターで{譲|ゆず}る
+- Bawa di pinggir, taruh di tengah jalur, mengalah di lift ~ {端|はし}を{運|はこ}ぶ・{真|ま}ん{中|なか}に{置|お}く・エレベーターで{譲|ゆず}る
+- Bawa di tengah, taruh jauh dari jalur, mengalah di lift ~ {真|ま}ん{中|なか}を{運|はこ}ぶ・{離|はな}して{置|お}く・エレベーターで{譲|ゆず}る
+- Bawa di pinggir, taruh jauh dari jalur, tetap di lift ~ {端|はし}を{運|はこ}ぶ・{離|はな}して{置|お}く・エレベーターに{残|のこ}る
+E Tiga aturan: pinggir, jauh dari jalur, keluar dulu.
+EJ {三|みっ}つとも{守|まも}ります。
+@PG
+Q Contoh tempat yang disebut pada pembersihan harian dengan cara berbeda-beda adalah…
+QJ {日常清掃|にちじょうせいそう}で、やり{方|かた}が{違|ちが}う{場所|ばしょ}の{例|れい}は？
++ Koridor dan pintu masuk, tangga, toilet ~ {廊下|ろうか}と{出入口|でいりぐち}、{階段|かいだん}、トイレ
+- Atap, dinding luar, dan taman ~ {屋上|おくじょう}、{外壁|がいへき}、{庭|にわ}
+- Dapur, gudang makanan, dan ruang masak ~ {台所|だいどころ}、{食品庫|しょくひんこ}、{調理室|ちょうりしつ}
+- Ruang mesin, parkiran, dan pos jaga ~ {機械室|きかいしつ}、{駐車場|ちゅうしゃじょう}、{守衛室|しゅえいしつ}
+E Contoh buku: koridor/pintu masuk, tangga, toilet.
+EJ {廊下|ろうか}・{階段|かいだん}・トイレです。
+@PG
+Q Rekanmu berkata: “Toilet kubersihkan saja saat jam masuk, biar tamu tahu toiletnya bersih.” Tanggapan yang tepat…
+QJ {同僚|どうりょう}「{出勤|しゅっきん}{時間|じかん}にトイレを{掃除|そうじ}して、きれいなのを{見|み}せよう。」{正|ただ}しい{返事|へんじ}は？
++ Tidak, toilet harus sudah selesai sebelum tamu masuk kerja ~ いいえ、{出勤|しゅっきん}の{前|まえ}に{終|お}える
+- Boleh, asalkan Floor Sign dipasang di depan pintu tanpa mengubah jadwal ~ {標示板|ひょうじばん}を{置|お}けばよい
+- Boleh, asalkan dikerjakan berdua ~ {二人|ふたり}で{行|おこな}えばよい
+- Boleh, itu cara menunjukkan kerja keras ~ {頑張|がんば}りを{見|み}せられるのでよい
+E Tamu harus bisa memakai toilet bersih saat datang.
+EJ {出勤|しゅっきん}{前|まえ}に{終|お}えます。
+@PG
+Q Kamu membawa keranjang di koridor sempit dan berpapasan dengan rombongan tamu. Yang paling sesuai…
+QJ {狭|せま}い{廊下|ろうか}でかごを{持|も}っていて、お{客様|きゃくさま}の{集団|しゅうだん}と{会|あ}った。{一番|いちばん}よいのは？
++ Menepi dan mendahulukan tamu ~ {端|はし}に{寄|よ}ってお{客様|きゃくさま}を{先|さき}に{通|とお}す
+- Terus berjalan di tengah karena sedang bertugas ~ {仕事中|しごとちゅう}なので{真|ま}ん{中|なか}を{進|すす}む
+- Menaruh keranjang di tengah lalu pergi ~ {真|ま}ん{中|なか}にかごを{置|お}いて{離|はな}れる
+- Meminta rombongan memutar lewat jalan lain ~ {別|べつ}の{道|みち}を{通|とお}るように{頼|たの}む
+E Prinsipnya tidak menghalangi tamu.
+EJ お{客様|きゃくさま}の{邪魔|じゃま}をしません。
+@PG
+Q Manakah yang TIDAK sesuai dengan sikap saat membawa perlengkapan?
+QJ {道具|どうぐ}を{運|はこ}ぶ{時|とき}の{態度|たいど}として{合|あ}わないものは？
++ Memakai lift lebih dulu karena pekerjaan sedang dikejar waktu ~ {急|いそ}ぎの{仕事|しごと}なのでエレベーターを{優先|ゆうせん}して{使|つか}う
+- Berjalan di pinggir jalur yang dilalui orang ~ {人|ひと}が{通|とお}る{道|みち}の{端|はし}を{歩|ある}く
+- Menaruh keranjang jauh dari tempat orang lewat supaya tidak mengganggu orang yang lewat ~ かごを{人|ひと}が{通|とお}らない{所|ところ}に{置|お}く
+- Keluar dari lift ketika tamu hendak masuk ~ お{客様|きゃくさま}が{乗|の}る{時|とき}は{降|お}りる
+E Tamu didahulukan, meskipun pekerjaan mendesak.
+EJ お{客様|きゃくさま}が{優先|ゆうせん}です。
+@PG
+Q Koridor biasanya ramai pukul 8.30–9.00 karena tamu masuk kerja. Jadwal membersihkan koridor yang paling masuk akal…
+QJ {廊下|ろうか}は8{時|じ}30{分|ぷん}〜9{時|じ}が{混|こ}む。{廊下|ろうか}{掃除|そうじ}の{予定|よてい}として{適切|てきせつ}なのは？
++ Di luar rentang jam ramai tersebut ~ その{混|こ}む{時間|じかん}を{避|さ}ける
+- Tepat pada rentang jam ramai tersebut ~ その{混|こ}む{時間|じかん}に{行|おこな}う
+- Dimulai pukul 8.30 lalu diselesaikan secepatnya ~ 8{時|じ}30{分|ぷん}に{始|はじ}めて{急|いそ}ぐ
+- Separuh koridor dikerjakan saat jam paling padat ~ {一番|いちばん}{混|こ}む{時|とき}に{半分|はんぶん}を{行|おこな}う
+E Hindari jam masuk kerja tamu.
+EJ {混|こ}む{時間|じかん}を{避|さ}けます。
+@MB B
+Q Menaruh keranjang di pinggir tetapi masih menutupi jalan orang berarti belum memenuhi aturan penempatan.
+QJ {端|はし}に{置|お}いても{通|とお}る{人|ひと}の{邪魔|じゃま}になるなら、{正|ただ}しい{置|お}き{方|かた}ではない。
+E Benar. Intinya jauh dari jalur lalu lalang.
+EJ ○。{邪魔|じゃま}にならない{所|ところ}に{置|お}きます。
+@MB S
+Q Tangga, toilet, dan koridor boleh dibersihkan dengan urutan dan cara yang persis sama supaya mudah dihafal.
+QJ {覚|おぼ}えやすいように、{階段|かいだん}もトイレも{廊下|ろうか}も{全|まった}く{同|おな}じ{方法|ほうほう}で{掃除|そうじ}してよい。
+E Salah. Tempat berbeda, cara berbeda.
+EJ ×。{場所|ばしょ}で{違|ちが}います。
+@MB S
+Q Jam masuk kerja tamu adalah waktu terbaik membersihkan pintu masuk karena kotorannya baru terbawa.
+QJ {汚|よご}れが{入|はい}るので、{出勤|しゅっきん}{時間|じかん}は{出入口|でいりぐち}{掃除|そうじ}に{最適|さいてき}である。
+E Salah. Jam itu justru dihindari.
+EJ ×。{避|さ}けます。
+@MB B
+Q Mengalah di lift termasuk bagian dari cara membawa perlengkapan yang baik.
+QJ エレベーターで{譲|ゆず}ることも、{道具|どうぐ}の{運|はこ}び{方|かた}の{大切|たいせつ}な{点|てん}である。
+E Benar.
+EJ ○。
+== b2s2-q
+@PG
+Q Hujan deras. Lantai keramik dekat pintu masuk ada genangan dan tamu terus datang. Tindakan yang paling lengkap…
+QJ {雨|あめ}で{出入口|でいりぐち}のタイルに{水|みず}たまりができた。{一番|いちばん}よい{対応|たいおう}は？
++ Pasang Floor Sign lalu segera lap airnya dengan pel ~ フロアサインを{置|お}き、すぐモップで{拭|ふ}く
+- Pasang Floor Sign saja, air dilap setelah hujan berhenti ~ サインだけ{置|お}き、{雨|あめ}がやんでから{拭|ふ}く
+- Sapu air itu dengan sapu ruangan supaya menyebar tipis ~ {自在|じざい}ぼうきで{水|みず}を{薄|うす}く{広|ひろ}げる
+- Sedot air itu dengan penyedot debu tipe kering ~ {乾式|かんしき}の{掃除機|そうじき}で{水|みず}を{吸|す}う
+E Genangan segera dilap; saat bekerja pasang Floor Sign.
+EJ サインを{置|お}いてすぐ{拭|ふ}きます。
+@PG
+Q Lantai keramik penuh debu halus dan helaian rambut. Pasangan alat yang tepat…
+QJ タイルの{床|ゆか}にほこりと{髪|かみ}の{毛|け}が{多|おお}い。{適切|てきせつ}な{道具|どうぐ}は？
++ Dust Cloth dan Vacuum Cleaner ~ ダストクロスと{真空掃除機|しんくうそうじき}
+- Sapu Ruangan dan Deck Brush ~ {自在|じざい}ぼうきとデッキブラシ
+- Pel Basah dan Deck Brush ~ {湿式|しっしき}モップとデッキブラシ
+- Penyedot debu khusus karpet saja ~ カーペット{用|よう}{掃除機|そうじき}だけ
+E Keramik + debu/rambut: Dust Cloth dan vacuum.
+EJ ダストクロスと{掃除機|そうじき}です。
+@PG
+Q Lantai berbahan batu dengan banyak debu pasir. Alat yang tepat…
+QJ {砂|すな}ぼこりが{多|おお}い{石|いし}の{床|ゆか}に{使|つか}う{道具|どうぐ}は？
++ Sapu dan Deck Brush ~ ほうきとデッキブラシ
+- Dust Cloth dan lap meja ~ ダストクロスと{机用|つくえよう}タオル
+- Pel Basah dan lap meja ~ {湿式|しっしき}モップと{机用|つくえよう}タオル
+- Penyedot debu karpet dan Floor Sign ~ カーペット{用|よう}{掃除機|そうじき}とフロアサイン
+E Batu + pasir: sapu dan Deck Brush.
+EJ ほうきとデッキブラシです。
+@PG
+Q Pemilihan peralatan lantai pada dasarnya ditentukan oleh…
+QJ {床|ゆか}の{掃除|そうじ}{道具|どうぐ}は{何|なに}で{決|き}めるか。
++ Jenis lantai dan jenis kotorannya ~ {床|ゆか}の{種類|しゅるい}と{汚|よご}れの{種類|しゅるい}
+- Alat yang paling dekat dari gudang ~ {倉庫|そうこ}から{一番|いちばん}{近|ちか}い{道具|どうぐ}
+- Kebiasaan pekerja yang sedang bertugas ~ {担当者|たんとうしゃ}の{慣|な}れ
+- Warna lantai dan warna seragam ~ {床|ゆか}と{制服|せいふく}の{色|いろ}
+E Tergantung lantai dan kotoran.
+EJ {床|ゆか}と{汚|よご}れで{決|き}めます。
+@PG
+Q Dua hal yang ingin dicapai dengan memasang Floor Sign…
+QJ フロアサインを{置|お}く{目的|もくてき}は？
++ Memberi tahu sedang bekerja dan mencegah tamu terpeleset ~ {作業中|さぎょうちゅう}を{知|し}らせ、{転倒|てんとう}を{防|ふせ}ぐ
+- Menandai alat milik perusahaan dan mencegah kehilangan ~ {会社|かいしゃ}の{道具|どうぐ}を{示|しめ}し、{紛失|ふんしつ}を{防|ふせ}ぐ
+- Menandai area yang sudah selesai dan tidak perlu dicek ~ {終|お}わって{確認|かくにん}がいらない{場所|ばしょ}を{示|しめ}す
+- Melarang rekan membantu pekerjaan di area itu ~ {同僚|どうりょう}の{手伝|てつだ}いを{断|ことわ}る
+E Tanda sedang bekerja; jangan sampai tamu terpeleset.
+EJ {作業中|さぎょうちゅう}を{知|し}らせます。
+@PG
+Q Yang TIDAK termasuk empat peralatan lantai pada subbab ini…
+QJ この{節|せつ}の{床|ゆか}の{四|よっ}つの{道具|どうぐ}に{入|はい}らないものは？
++ Window Cleaner (squeegee kaca) ~ ウインドスクイジー
+- Dust Cloth ~ ダストクロス
+- Sapu Ruangan ~ {自在|じざい}ぼうき
+- Penyedot Debu ~ {掃除機|そうじき}
+E Empat alat: Dust Cloth, sapu ruangan, mop, penyedot debu.
+EJ ガラス{用|よう}は{入|はい}りません。
+@MB S
+Q Floor Sign baru perlu dipasang setelah ada tamu yang hampir terpeleset.
+QJ フロアサインは、お{客様|きゃくさま}が{滑|すべ}りそうになってから{置|お}く。
+E Salah. Dipasang saat bekerja untuk mencegah.
+EJ ×。{作業中|さぎょうちゅう}は{置|お}きます。
+@MB B
+Q Lantai karpet berdebu menggunakan penyedot debu yang khusus untuk karpet.
+QJ ほこりのあるカーペットには、カーペット{用|よう}の{掃除機|そうじき}を{使|つか}う。
+E Benar.
+EJ ○。
+@MB S
+Q Karena sama-sama berupa kotoran lantai, noda air dan debu pasir ditangani dengan alat yang sama.
+QJ どちらも{床|ゆか}の{汚|よご}れなので、{水|みず}と{砂|すな}ぼこりは{同|おな}じ{道具|どうぐ}を{使|つか}う。
+E Salah. Noda air: pel. Pasir di lantai batu: sapu dan Deck Brush.
+EJ ×。{道具|どうぐ}が{違|ちが}います。
+@MB B
+Q Kain pel sering dipakai pada hari hujan untuk lantai yang basah.
+QJ {雨|あめ}の{日|ひ}は、ぬれた{床|ゆか}にモップをよく{使|つか}う。
+E Benar.
+EJ ○。
+== b2s2-q2
+@PG
+Q Pasangan “kondisi lantai → alat” yang SALAH…
+QJ 「{床|ゆか}の{状態|じょうたい}→{道具|どうぐ}」で{間違|まちが}っているものは？
++ Lantai batu penuh pasir → lap (pel) basah ~ {砂|すな}の{多|おお}い{石|いし}の{床|ゆか}→ぬれたモップ
+- Lantai keramik penuh rambut → Dust Cloth dan vacuum ~ {髪|かみ}の{毛|け}が{多|おお}いタイル→ダストクロスと{掃除機|そうじき}
+- Lantai karpet berdebu → penyedot debu khusus karpet ~ ほこりのあるカーペット→{専用|せんよう}{掃除機|そうじき}
+- Lantai bernoda air → kain pel ~ {水|みず}の{汚|よご}れのある{床|ゆか}→モップ
+E Batu berpasir memakai sapu dan Deck Brush.
+EJ {石|いし}の{床|ゆか}はほうきとデッキブラシです。
+@PG
+Q Kamu mengepel area dekat lift. Rekan berkata, “Cuma sedikit air, tidak usah pasang tanda.” Keputusan yang benar…
+QJ エレベーターの{前|まえ}をモップで{拭|ふ}く。「{少|すこ}しだからサインはいらない」と{言|い}われた。どうする？
++ Tetap memasang Floor Sign karena sedang bekerja ~ {作業中|さぎょうちゅう}なのでサインを{置|お}く
+- Tidak memasang karena airnya sedikit ~ {水|みず}が{少|すこ}ないので{置|お}かない
+- Memasang hanya kalau lift sedang dipakai ~ エレベーターを{使|つか}う{時|とき}だけ{置|お}く
+- Mengganti tanda dengan teriakan peringatan ~ サインの{代|か}わりに{大声|おおごえ}で{注意|ちゅうい}する
+E Saat bekerja, Floor Sign dipasang.
+EJ {作業中|さぎょうちゅう}は{置|お}きます。
+@PG
+Q Kamu menemukan tumpahan air di koridor saat sedang menuju tugas lain. Yang sesuai…
+QJ {別|べつ}の{仕事|しごと}に{行|い}く{途中|とちゅう}で{廊下|ろうか}の{水|みず}を{見|み}つけた。どうする？
++ Segera dilap dengan memasang tanda selama mengerjakannya ~ サインを{置|お}いて、すぐ{拭|ふ}く
+- Dibiarkan karena bukan jadwal koridor ~ {廊下|ろうか}の{担当|たんとう}の{時間|じかん}ではないので{残|のこ}す
+- Dicatat saja untuk dikerjakan besok ~ メモして{明日|あした}{行|おこな}う
+- Ditutup dengan Dust Cloth kering lalu ditinggal sampai nanti ~ {乾|かわ}いたダストクロスをかぶせて{離|はな}れる
+E Genangan segera dilap.
+EJ すぐ{拭|ふ}きます。
+@PG img 5
+Q Lihat foto. Pada subbab ini, alat tersebut dipakai untuk kondisi…
+QJ {写真|しゃしん}の{道具|どうぐ}は、この{節|せつ}ではどんな{時|とき}に{使|つか}うか。
++ Lantai keramik dengan debu dan rambut ~ ほこりや{髪|かみ}の{毛|け}があるタイルの{床|ゆか}
+- Lantai dengan genangan air hujan ~ {雨水|あまみず}がたまった{床|ゆか}
+- Kaca jendela yang berminyak ~ {油|あぶら}で{汚|よご}れた{窓|まど}ガラス
+- Meja kerja yang basah ~ ぬれた{机|つくえ}
+E Itu Dust Cloth: untuk debu kering di lantai keramik.
+EJ ダストクロスです。
+@PG
+Q Alasan utama genangan air tidak boleh ditunda…
+QJ {水|みず}たまりを{後回|あとまわ}しにしてはいけない{主|おも}な{理由|りゆう}は？
++ Tamu bisa terpeleset dan celaka ~ お{客様|きゃくさま}が{滑|すべ}って{事故|じこ}になる
+- Warna lantai bisa langsung berubah ~ {床|ゆか}の{色|いろ}がすぐ{変|か}わる
+- Debu menjadi lebih mudah disapu ~ ほこりが{掃|は}きやすくなる
+- Floor Sign menjadi cepat kotor ~ フロアサインがすぐ{汚|よご}れる
+E Yang dicegah adalah kecelakaan terpeleset.
+EJ {転倒|てんとう}を{防|ふせ}ぎます。
+@PG
+Q Lobi memiliki dua area: karpet berdebu dan keramik bernoda air. Susunan alat yang tepat…
+QJ ロビーにほこりのカーペットと{水|みず}で{汚|よご}れたタイルがある。{正|ただ}しい{道具|どうぐ}は？
++ Karpet: penyedot debu karpet; keramik basah: pel ~ カーペット：{専用|せんよう}{掃除機|そうじき}／ぬれたタイル：モップ
+- Karpet: pel; keramik basah: penyedot debu karpet ~ カーペット：モップ／ぬれたタイル：{専用|せんよう}{掃除機|そうじき}
+- Karpet: Deck Brush; keramik basah: Dust Cloth ~ カーペット：デッキブラシ／ぬれたタイル：ダストクロス
+- Keduanya cukup dengan Dust Cloth ~ どちらもダストクロス
+E Sesuaikan alat dengan lantai dan kotoran.
+EJ {状況|じょうきょう}に{合|あ}わせます。
+@MB B
+Q Floor Sign juga berfungsi memberi tahu orang lain bahwa Anda sedang bekerja di area itu.
+QJ フロアサインは、{作業中|さぎょうちゅう}であることを{知|し}らせる。
+E Benar.
+EJ ○。
+@MB S
+Q Pemilihan alat cukup melihat jenis lantai; jenis kotorannya tidak memengaruhi.
+QJ {道具|どうぐ}は{床|ゆか}の{種類|しゅるい}だけで{決|き}まり、{汚|よご}れは{関係|かんけい}ない。
+E Salah. Keduanya diperhatikan.
+EJ ×。{両方|りょうほう}を{見|み}ます。
+@MB S
+Q Dust Cloth adalah pilihan utama untuk mengelap genangan air.
+QJ {水|みず}たまりを{拭|ふ}くには、ダストクロスが{一番|いちばん}よい。
+E Salah. Air dikerjakan dengan lap/mop.
+EJ ×。モップを{使|つか}います。
+@MB B
+Q Pada lantai keramik berdebu dan berambut, penyedot debu juga termasuk alat yang dapat dipakai.
+QJ ほこりと{髪|かみ}の{毛|け}があるタイルには、{掃除機|そうじき}も{使|つか}える。
+E Benar. Bersama Dust Cloth.
+EJ ○。
+== b2s3-q
+@PG
+Q Manakah kelompok yang SELURUHNYA tidak terlihat mata telanjang?
+QJ すべて{目|め}に{見|み}えないものの{組|く}み{合|あ}わせは？
++ Virus, bakteri, asap rokok, spora jamur ~ ウイルス・{細菌|さいきん}・たばこの{煙|けむり}・カビの{胞子|ほうし}
+- Virus, bakteri, serbuk bunga, spora jamur ~ ウイルス・{細菌|さいきん}・{花粉|かふん}・カビの{胞子|ほうし}
+- Virus, rambut, asap rokok, spora jamur ~ ウイルス・{髪|かみ}の{毛|け}・たばこの{煙|けむり}・カビの{胞子|ほうし}
+- Tanah, bakteri, asap rokok, spora jamur ~ {土|つち}・{細菌|さいきん}・たばこの{煙|けむり}・カビの{胞子|ほうし}
+E Serbuk bunga, rambut, dan tanah masuk kelompok terlihat.
+EJ {花粉|かふん}・{髪|かみ}・{土|つち}は{見|み}える{方|ほう}です。
+@PG
+Q Dampak kotoran yang terlihat mata menurut buku…
+QJ {目|め}に{見|み}える{汚|よご}れの{影響|えいきょう}は？
++ Merusak estetika dan juga berdampak buruk pada kesehatan ~ {美観|びかん}を{損|そこ}ない、{健康|けんこう}にも{悪|わる}い
+- Hanya merusak estetika, aman bagi kesehatan ~ {美観|びかん}を{損|そこ}なうだけで{健康|けんこう}には{安全|あんぜん}
+- Hanya berdampak pada kesehatan, estetika tidak terganggu ~ {健康|けんこう}だけに{影響|えいきょう}する
+- Tidak berdampak apa pun selama tidak diinjak ~ {踏|ふ}まなければ{影響|えいきょう}がない
+E Kotoran terlihat merusak dua-duanya.
+EJ {両方|りょうほう}に{悪|わる}いです。
+@PG
+Q Permukaan tampak bersih, tetapi dikhawatirkan ada bakteri. Cara yang sesuai…
+QJ {見|み}た{目|め}はきれいだが、{細菌|さいきん}が{心配|しんぱい}。{適切|てきせつ}な{方法|ほうほう}は？
++ Desinfeksi atau pemutih sesuai kebutuhan ~ {必要|ひつよう}に{応|おう}じて{消毒|しょうどく}や{漂白|ひょうはく}をする
+- Cukup disapu karena tidak terlihat noda ~ {汚|よご}れが{見|み}えないので{掃|は}くだけ
+- Digosok kering saja sampai mengilap ~ {光|ひか}るまで{乾|かわ}いたまま{磨|みが}く
+- Tidak perlu dikerjakan karena tampak bersih ~ きれいに{見|み}えるので{何|なに}もしない
+E Kotoran tak terlihat memerlukan desinfeksi/pemutih.
+EJ {消毒|しょうどく}や{漂白|ひょうはく}をします。
+@PG
+Q Menurut subbab ini, cara untuk kotoran yang BISA dilihat adalah…
+QJ {目|め}に{見|み}える{汚|よご}れの{取|と}り{方|かた}は？
++ Dibersihkan atau digosok ~ {掃除|そうじ}したり、こすったりする
+- Selalu wajib diberi pemutih klorin ~ {必|かなら}ず{塩素系|えんそけい}{漂白剤|ひょうはくざい}を{使|つか}う
+- Dibiarkan sampai mengering dengan sendirinya ~ {自然|しぜん}に{乾|かわ}くまで{置|お}く
+- Hanya disemprot pewangi ruangan ~ {芳香剤|ほうこうざい}をかけるだけ
+E Terlihat: bersihkan/gosok.
+EJ {掃除|そうじ}やこすり{洗|あら}いです。
+@PG
+Q Kotoran tak terlihat seperti virus, bakteri, dan jamur disebut masuk ke…
+QJ ウイルス・{細菌|さいきん}・カビなどはどこに{入|はい}るとされるか。
++ Paru-paru ~ {肺|はい}
+- Hanya menempel di rambut ~ {髪|かみ}の{毛|け}に{付|つ}くだけ
+- Hanya sampai di lubang hidung dan pasti tersaring ~ {鼻|はな}で{必|かなら}ず{止|と}まる
+- Hanya menempel di pakaian kerja ~ {作業服|さぎょうふく}に{付|つ}くだけ
+E Masuk ke paru-paru.
+EJ {肺|はい}です。
+@PG
+Q Yang termasuk contoh kotoran terlihat yang dapat tertangkap hidung…
+QJ {目|め}に{見|み}えて、{鼻|はな}で{捕|と}らえられる{汚|よご}れの{例|れい}は？
++ Serbuk bunga, kutu (tungau), debu ~ {花粉|かふん}・ダニ・ほこり
+- Virus, bakteri, jamur ~ ウイルス・{細菌|さいきん}・カビ
+- Virus, asap rokok, bakteri ~ ウイルス・たばこの{煙|けむり}・{細菌|さいきん}
+- Bakteri, spora jamur, virus ~ {細菌|さいきん}・カビの{胞子|ほうし}・ウイルス
+E Tiga contoh lain termasuk yang tak terlihat.
+EJ {花粉|かふん}・ダニ・ほこりです。
+@MB S
+Q Lantai yang terlihat bersih pasti bebas dari kotoran yang membahayakan kesehatan.
+QJ きれいに{見|み}える{床|ゆか}には、{健康|けんこう}に{悪|わる}い{汚|よご}れは{絶対|ぜったい}にない。
+E Salah. Ada kotoran yang tak terlihat.
+EJ ×。{見|み}えない{汚|よご}れがあります。
+@MB B
+Q Bahan pembersih dan cara kerja perlu disesuaikan dengan jenis kotorannya.
+QJ {汚|よご}れの{種類|しゅるい}に{合|あ}わせて、{方法|ほうほう}と{洗剤|せんざい}を{選|えら}ぶ。
+E Benar.
+EJ ○。
+@MB S
+Q Asap rokok digolongkan sebagai kotoran yang terlihat mata telanjang.
+QJ たばこの{煙|けむり}は、{目|め}に{見|み}える{汚|よご}れに{分類|ぶんるい}される。
+E Salah. Pada buku masuk kelompok tak terlihat.
+EJ ×。{見|み}えない{方|ほう}です。
+@MB B
+Q Pekerjaan kebersihan tidak hanya mengejar penampilan, tetapi juga memperhatikan kesehatan.
+QJ {清掃|せいそう}は{見|み}た{目|め}だけでなく、{健康|けんこう}にも{注意|ちゅうい}する。
+E Benar.
+EJ ○。
+== b2s3-q2
+@PG
+Q Pengelompokan yang BENAR…
+QJ {正|ただ}しい{分類|ぶんるい}は？
++ Rambut = terlihat; virus = tidak terlihat ~ {髪|かみ}の{毛|け}＝{見|み}える／ウイルス＝{見|み}えない
+- Rambut = tidak terlihat; virus = terlihat ~ {髪|かみ}の{毛|け}＝{見|み}えない／ウイルス＝{見|み}える
+- Serbuk bunga = tidak terlihat; bakteri = tidak terlihat ~ {花粉|かふん}＝{見|み}えない／{細菌|さいきん}＝{見|み}えない
+- Tanah = terlihat; asap rokok = terlihat ~ {土|つち}＝{見|み}える／たばこの{煙|けむり}＝{見|み}える
+E Rambut, tanah, serbuk bunga terlihat; virus, bakteri, asap rokok tidak.
+EJ {髪|かみ}は{見|み}え、ウイルスは{見|み}えません。
+@PG
+Q Rekan berkata, “Tugas kita hanya membuat ruangan enak dilihat.” Koreksi yang paling tepat…
+QJ 「{私|わたし}たちの{仕事|しごと}は{見|み}た{目|め}をよくするだけ」への{正|ただ}しい{答|こた}えは？
++ Perlu juga menangani kotoran tak terlihat yang bisa merusak kesehatan ~ {健康|けんこう}に{悪|わる}い{見|み}えない{汚|よご}れにも{注意|ちゅうい}する
+- Benar, kotoran tak terlihat bukan urusan petugas kebersihan sama sekali ~ その{通|とお}り、{見|み}えない{汚|よご}れは{関係|かんけい}ない
+- Benar, asalkan lantainya mengilap ~ {床|ゆか}が{光|ひか}ればそれでよい
+- Cukup ditambah pewangi supaya terasa bersih ~ {香|かお}りを{付|つ}ければよい
+E Estetika dan kesehatan sama-sama diperhatikan.
+EJ {健康|けんこう}も{大切|たいせつ}です。
+@PG
+Q Gagang pintu terlihat bersih, tetapi sering disentuh banyak orang. Pertimbangan yang sejalan dengan subbab ini…
+QJ きれいに{見|み}えるが、{多|おお}くの{人|ひと}が{触|さわ}るドアノブ。この{節|せつ}に{合|あ}う{考|かんが}えは？
++ Mungkin ada kotoran tak terlihat, jadi desinfeksi dipertimbangkan ~ {見|み}えない{汚|よご}れを{考|かんが}えて{消毒|しょうどく}する
+- Tidak ada noda, jadi dipastikan tidak ada bakteri yang tertinggal di sana ~ {汚|よご}れが{見|み}えないので{菌|きん}はない
+- Cukup digosok kering karena kotorannya terlihat ~ {見|み}える{汚|よご}れなので{乾|かわ}いたままこする
+- Disedot dengan penyedot debu karpet ~ カーペット{用|よう}{掃除機|そうじき}で{吸|す}う
+E Tak terlihat bukan berarti tidak ada.
+EJ {消毒|しょうどく}を{考|かんが}えます。
+@PG
+Q Manakah yang TIDAK termasuk kotoran terlihat menurut buku?
+QJ {本|ほん}で{目|め}に{見|み}える{汚|よご}れに{入|はい}らないものは？
++ Spora jamur ~ カビの{胞子|ほうし}
+- Kotoran tanah ~ {土|つち}の{汚|よご}れ
+- Rambut ~ {髪|かみ}の{毛|け}
+- Serbuk bunga ~ {花粉|かふん}
+E Spora jamur tergolong tak terlihat.
+EJ {胞子|ほうし}は{見|み}えません。
+@PG
+Q Dua hal yang perlu disesuaikan terhadap kotoran adalah…
+QJ {汚|よご}れに{合|あ}わせる{二|ふた}つは？
++ Cara pembersihan dan bahan pembersih ~ {掃除|そうじ}{方法|ほうほう}と{洗剤|せんざい}
+- Warna seragam dan jam istirahat ~ {制服|せいふく}の{色|いろ}と{休憩|きゅうけい}{時間|じかん}
+- Jumlah tamu dan nomor lantai ~ {客|きゃく}の{数|かず}と{階数|かいすう}
+- Merek alat dan harga bahan ~ {道具|どうぐ}のメーカーと{値段|ねだん}
+E Cara dan bahan mengikuti kotoran.
+EJ {方法|ほうほう}と{洗剤|せんざい}です。
+@PG
+Q Pernyataan yang paling lengkap tentang kotoran…
+QJ {汚|よご}れについて{一番|いちばん}{正|ただ}しい{説明|せつめい}は？
++ Jenis dan ukurannya beragam; sebagian tidak terlihat tetapi merugikan kesehatan ~ {種類|しゅるい}と{大|おお}きさは{様々|さまざま}で、{見|み}えなくても{健康|けんこう}に{悪|わる}いものがある
+- Semua ukurannya sama, hanya warnanya yang berbeda-beda ~ {大|おお}きさは{同|おな}じで、{色|いろ}だけが{違|ちが}う
+- Hanya kotoran besar yang bisa merugikan kesehatan manusia saja, yang kecil tidak berpengaruh ~ {大|おお}きい{汚|よご}れだけが{健康|けんこう}に{悪|わる}い
+- Semua kotoran pasti hilang dengan disapu satu kali saja ~ どの{汚|よご}れも{一度|いちど}{掃|は}けば{取|と}れる
+E Jenis dan ukuran bermacam-macam.
+EJ {様々|さまざま}です。
+@MB B
+Q Virus dan bakteri tidak terlihat mata, tetapi tetap menjadi perhatian dalam pembersihan.
+QJ ウイルスや{細菌|さいきん}は{見|み}えないが、{清掃|せいそう}で{注意|ちゅうい}する。
+E Benar.
+EJ ○。
+@MB S
+Q Kotoran tak terlihat paling tepat ditangani hanya dengan menggosok kering.
+QJ {見|み}えない{汚|よご}れは、{乾|かわ}いたままこするだけが{一番|いちばん}よい。
+E Salah. Memerlukan desinfeksi atau pemutih.
+EJ ×。{消毒|しょうどく}などが{必要|ひつよう}です。
+@MB S
+Q Serbuk bunga hanya merusak pemandangan dan tidak ada hubungannya dengan kesehatan.
+QJ {花粉|かふん}は{美観|びかん}を{損|そこ}なうだけで、{健康|けんこう}とは{関係|かんけい}ない。
+E Salah. Kotoran terlihat juga berdampak ke kesehatan.
+EJ ×。{健康|けんこう}にも{悪|わる}いです。
+@MB B
+Q Perbedaan terlihat atau tidaknya kotoran memengaruhi pilihan cara membersihkan.
+QJ {汚|よご}れが{見|み}えるかどうかで、{掃除|そうじ}の{方法|ほうほう}を{考|かんが}える。
+E Benar.
+EJ ○。
