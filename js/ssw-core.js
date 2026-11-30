@@ -449,7 +449,8 @@ export function fullQuizzes(pack, perQuizArg, count = 10) {
     while (pick.length < Math.min(perQuiz, pool.length) && keys.some(a => a.length)) { const it = keys[i++ % keys.length].shift(); if (it) pick.push(it); }
     out.push({ id: `full-q${n}`, title: { id: `Ujian Penuh ${n}`, jp: `総合テスト ${n}` }, items: shuffle(pick.map(x => cut(x, spec.opts, rnd)), rnd) });
   }
-  return out;
+  // Ujian tulisan tangan (quiz.json "ujian"), diletakkan sesudah ujian susunan otomatis.
+  return out.concat((pack.quiz.ujian || []).filter(u => !out.some(o => o.id === u.id)));
 }
 
 /** Tes membaca: kanji kosakata → bacaan kana (diambil dari bank kosakata). 15 soal acak tiap kali dibuka. */
