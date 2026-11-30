@@ -1,25 +1,25 @@
 # FT04 Kesehatan & rumah sakit
-V|arti|「きのうから 食欲が ありません」と 同じ 意味は どれですか。|あまり 食べたく ありません。~Tidak nafsu makan.~食欲 = nafsu makan.|食べ物が ありません。~Tidak ada makanan.~Soal keinginan, bukan persediaan.|食べすぎて しまいます。~Makan berlebihan.~Kebalikannya.|食べては いけません。~Dilarang makan.~Bukan larangan.
+V|arti|「あまり 食べたく ないです」と 同じ ような 意味は どれですか。|ご飯を 食べたい 気持ちが ありません。~Tidak ingin makan.~食べたくない = tidak ingin makan.|おなかが すきました。~Saya lapar.~Artinya kebalikan.|ご飯が とても おいしいです。~Makanannya enak.~Bukan soal rasa.|ご飯を たくさん 食べました。~Sudah makan banyak.~Tidak sesuai.
 @|rumah 🍚|jft-k08
-V|arti|「どうぞ お大事に」と 同じ ような とき 言う ことばは どれですか。|早く よく なると いいですね。~Semoga lekas sembuh.~お大事に diucapkan kepada orang sakit.|大切に 使って ください。~Pakailah dengan hati-hati.~大事 di sini bukan soal barang.|お先に 失礼します。~Saya duluan.~Salam pulang.|お世話に なりました。~Terima kasih atas bantuannya.~Ucapan terima kasih.
+V|arti|「おだいじに」と 同じ ような とき 言う ことばは どれですか。|早く よくなると いいですね。~Semoga cepat sembuh.~おだいじに diucapkan kepada orang sakit.|おめでとうございます。~Selamat.~Untuk kabar baik.|行ってらっしゃい。~Selamat jalan.~Untuk orang yang berangkat.|いただきます。~Selamat makan.~Diucapkan sebelum makan.
 @|klinik 🌸|jft-c11
-V|arti|「この 薬は 食後に 飲みます」と 同じ 意味は どれですか。|ご飯を 食べた 後で 飲みます。~Diminum sesudah makan.~食後 = sesudah makan.|ご飯を 食べる 前に 飲みます。~Sebelum makan.~Itu 食前.|ご飯と ご飯の 間に 飲みます。~Di antara waktu makan.~Itu 食間.|寝る 前に 飲みます。~Sebelum tidur.~Itu 就寝前.
+V|arti|「この 薬は ご飯の 後で 飲みます」と 同じ 意味は どれですか。|ご飯を 食べてから、薬を 飲みます。~Minum obat setelah makan.~後で = V-てから.|薬を 飲んでから、ご飯を 食べます。~Minum obat lalu makan.~Urutannya terbalik.|ご飯を 食べながら、薬を 飲みます。~Minum obat sambil makan.~ながら berarti bersamaan.|ご飯を 食べないで、薬を 飲みます。~Minum obat tanpa makan.~Tidak sesuai.
 @|klinik 💊|jft-c11
-V|pakai|かぜが なかなか（　）ので、もう 一度 病院へ 行きます。|治らない~belum sembuh~治る = sembuh.|直らない~tidak membaik (barang)~直る untuk barang rusak.|止まらない~tidak berhenti~Untuk せき/血, bukan かぜ.|終わらない~tidak selesai~Tidak lazim untuk かぜ.
+V|pakai|かぜが なかなか よく（　）ので、病院へ 行きます。|ならない~tidak membaik~よくならない = belum sembuh.|しない~tidak melakukan~よくしない artinya tidak sering.|いない~tidak ada~Tidak cocok.|あらない~bentuk keliru~Bentuk negatif ある adalah ない.
 @|klinik 🤧|jft-h29
-V|pakai|階段で 転んで、足の 骨を（　）しまいました。|折って~patah~骨を折る = patah tulang.|割って~memecahkan~Untuk kaca/piring.|切って~memotong~Tidak untuk 骨 di konteks ini.|破って~merobek~Untuk kertas/kain.
-V|pakai|健康の ために、毎晩 早く 寝る ように（　）います。|して~berusaha~ようにする = membiasakan diri.|なって~menjadi~ようになる = perubahan kemampuan.|見えて~tampak~Tidak sesuai niat.|思って~berpikir~寝るように思う tidak wajar.
+V|pakai|のどが いたいですから、ねつを（　）ください。|はかって~ukur~ねつを はかる = mengukur suhu.|とって いて~ambil~Tidak dipakai untuk mengukur.|のんで~minum~ねつは diminum tidak bisa.|あびて~mandi~Untuk シャワー.
+V|pakai|体の ために、まいばん 早く ねる ように（　）います。|して~berusaha~V-る ように している = membiasakan diri.|なって~menjadi~ように なる artinya perubahan.|いって~pergi~Tidak cocok.|あって~ada~Tidak cocok.
 @|rumah 🛌
-V|baca|「ここで【熱】を 測って ください。」【熱】の 読み方は どれですか。|ねつ~demam/suhu~熱 = ねつ.|あつ~panas (sifat)~あつい adalah kata sifat.|ねっき~hawa panas~Itu 熱気.|ひ~api~Itu 火.
+V|baca|「きのうから【頭】が いたいです。」【頭】の 読み方は どれですか。|あたま~kepala~頭 = あたま.|かお~wajah~Itu 顔.|くび~leher~Itu 首.|からだ~badan~Itu 体.
 @|klinik 🌡️|jft-c09
-V|baca|「来週、【検査】の 結果が わかります。」【検査】の 読み方は どれですか。|けんさ~pemeriksaan~検 = けん, 査 = さ.|けんざ~bacaan keliru~査 tidak bersuara ざ.|しんさつ~pemeriksaan dokter~Itu 診察.|ちょうさ~survei~Itu 調査.
+V|baca|「くすりを 飲んで、【早く】ねます。」【早く】の 読み方は どれですか。|はやく~cepat~早く = はやく.|おそく~terlambat~Itu 遅く.|ちかく~dekat~Itu 近く.|よく~sering~Itu kata lain.
 @|klinik 🔬|jft-c10
-V|baca|「受付で【保険証】を 出して ください。」【保険証】の 読み方は どれですか。|ほけんしょう~kartu asuransi~保 = ほ, 険 = けん, 証 = しょう.|ほうけんしょう~bacaan keliru~保 dibaca pendek.|ほけんしょ~puskesmas~Itu 保健所.|ほかんしょう~bacaan keliru~険 dibaca けん.
+V|baca|「午後、【医者】に 行きます。」【医者】の 読み方は どれですか。|いしゃ~dokter~医者 = いしゃ.|いしや~tukang batu~Itu kata lain.|いじゃ~bacaan keliru~者 dibaca しゃ.|いいしゃ~bacaan keliru~医 dibaca pendek い.
 @|loket 🪪 staf|jft-c09
-V|tulis|「きのうから おなかが【いたい】です。」【いたい】を 漢字で 書くと どれですか。|痛い~sakit~痛い = sakit.|病い~tulisan keliru~病 dibaca びょう/やまい.|疲い~tulisan keliru~疲れる = lelah.|通い~tulisan keliru~通 = lewat.
+V|tulis|「くすりを 飲んで、【やすみます】。」【やすみます】を 漢字で 書くと どれですか。|休みます~beristirahat~休む = istirahat.|体みます~tulisan keliru~体 artinya badan.|安みます~tulisan keliru~安 artinya murah.|住みます~tinggal~Itu dibaca すみます.
 @|klinik 😣|jft-h29
-V|tulis|「少し【やすんだ】ほうが いいですよ。」【やすんだ】を 漢字で 書くと どれですか。|休んだ~beristirahat~休む = istirahat.|体んだ~tulisan keliru~体 = tubuh.|安んだ~tulisan keliru~安い = murah.|寝んだ~tulisan keliru~寝る = ねる.
-V|tulis|「毎日 少し【うんどう】して います。」【うんどう】を 漢字で 書くと どれですか。|運動~olahraga~運動 = olahraga.|運働~tulisan keliru~働 = bekerja.|連動~keterkaitan~Dibaca れんどう.|軍動~tulisan keliru~軍 = tentara.
+V|tulis|「毎日 薬を【のんで】います。」【のんで】を 漢字で 書くと どれですか。|飲んで~minum~飲む = minum.|食んで~tulisan keliru~食 artinya makan.|読んで~membaca~Itu dibaca よんで.|館んで~tulisan keliru~館 artinya gedung.
+V|tulis|「毎日 少し【うんどう】して います。」【うんどう】を 漢字で 書くと どれですか。|運動~olahraga~運動 = olahraga.|運転~menyetir~Itu dibaca うんてん.|自動~otomatis~Itu dibaca じどう.|動物~hewan~Itu dibaca どうぶつ.
 @|taman 🏃|jft-k38
 L|病院のうけつけで男の人が話しています。|女：この 紙を 書いて ください。ねつは ありますか。 / 男：朝は ありました。 / 女：じゃあ、書く 前に ねつを はかって ください。 / 男：わかりました。|男の人は このあと さいしょに 何を しますか。|ねつを はかる~mengukur suhu~Ada kata 書く前に (sebelum menulis), jadi ukur suhu dulu.|紙を 書く~mengisi formulir~Dilakukan setelah mengukur suhu.|薬を もらう~mengambil obat~Obat belum dibicarakan.|家に 帰る~pulang ke rumah~Ia tidak diminta pulang.
 @|loket 🌡️ staf

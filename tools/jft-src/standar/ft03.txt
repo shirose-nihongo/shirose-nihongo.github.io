@@ -1,24 +1,24 @@
 # FT03 Kantor & kerja
-V|arti|「今日は 定時で 上がります」と 同じ 意味は どれですか。|決まった 時間に 仕事を 終わります。~Pulang tepat jam kerja.~定時で上がる = selesai sesuai jadwal.|いつもより 遅くまで 働きます。~Kerja lebih lama.~Itu 残業.|決まった 時間に 仕事を 始めます。~Mulai tepat waktu.~上がる di sini berarti selesai.|今日は 仕事を 休みます。~Libur.~Tidak sesuai.
+V|arti|「今日は ざんぎょうが ありません」と 同じ 意味は どれですか。|仕事の 時間が おわったら、帰れます。~Selesai jam kerja bisa pulang.~ざんぎょう = lembur.|今日は 仕事が 休みです。~Hari ini libur.~Tidak lembur bukan berarti libur.|今日は おそくまで 働きます。~Hari ini kerja sampai malam.~Artinya kebalikan.|今日は 会社に 行きません。~Hari ini tidak ke kantor.~Tidak dibicarakan.
 @|kantor 🕔|jft-h07
-V|arti|「手が 空いたら、手伝って ください」と 同じ 意味は どれですか。|今の 仕事が 終わって 時間が できたら、手伝って ください。~Kalau sudah senggang, bantu.~手が空く = senggang.|手を 洗ったら、手伝って ください。~Setelah cuci tangan.~Tidak soal mencuci.|何も 持って いなくても、手伝って ください。~Walau tangan kosong.~Ungkapan ini soal waktu.|今すぐ 仕事を やめて、手伝って ください。~Tinggalkan kerjaan sekarang.~Berlawanan dengan nuansa menunggu senggang.
+V|arti|「時間が あったら、てつだって ください」と 同じ 意味は どれですか。|ひまな とき、てつだって ください。~Kalau senggang, tolong bantu.~時間が ある = senggang.|今 すぐ てつだって ください。~Tolong bantu sekarang juga.~Tidak diminta sekarang.|てつだわなくても いいです。~Tidak usah bantu.~Artinya kebalikan.|時間を 教えて ください。~Beri tahu jamnya.~Bukan menanyakan jam.
 @|kantor 📦|jft-h12
-V|arti|「この 件は 後で 折り返します」と 同じ 意味は どれですか。|後で こちらから もう一度 連絡します。~Nanti kami hubungi balik.~折り返す = menghubungi kembali.|後で もう一度 電話して ください。~Silakan Anda telepon lagi.~Yang menghubungi adalah pembicara.|この 書類を 後で 折って ください。~Lipat dokumen ini.~Bukan melipat.|この 仕事は やめる ことに します。~Dibatalkan.~Tidak sesuai.
+V|arti|「後で もう 一度 電話します」と 同じ 意味は どれですか。|後で また こちらから 電話します。~Nanti saya telepon lagi.~もう 一度 = sekali lagi.|後で 電話を ください。~Tolong telepon saya nanti.~Yang menelepon pembicara.|もう 電話しません。~Tidak akan telepon lagi.~Artinya kebalikan.|今、電話して います。~Sedang menelepon.~Dikatakan nanti.
 @|kantor 📞|jft-h14
-V|pakai|会議の 前に、資料を 10部（　）おいて ください。|コピーして~memfotokopi~コピーしておく = siapkan salinan.|チェックインして~check-in~Tidak sesuai.|ログインして~masuk sistem~Tidak untuk 10部.|キャンセルして~membatalkan~Tidak sesuai.
-V|pakai|すみません、急に 熱が 出たので、きょうは 欠勤の（　）を させて ください。|連絡~pemberitahuan~欠勤の連絡 = mengabari tidak masuk.|招待~undangan~Tidak sesuai.|紹介~perkenalan~Tidak sesuai.|見学~kunjungan~Tidak sesuai.
+V|pakai|かいぎの 前に、この 紙を 10まい（　）して ください。|コピー~fotokopi~コピーする = memfotokopi.|ノート~buku catatan~Tidak menjadi kata kerja.|ペン~pena~Tidak menjadi kata kerja.|パソコン~komputer~Tidak menjadi kata kerja.
+V|pakai|ねつが あるので、今日は 会社を（　）たいです。|休み~libur~会社を 休む = tidak masuk kerja.|ねむり~tidur~会社を ねむる tidak dipakai.|止まり~berhenti~Untuk kendaraan.|わすれ~lupa~Tidak cocok.
 @|rumah 🤒|jft-k08
-V|pakai|仕事で わからない ことは、そのままに しないで すぐに（　）ください。|確認して~pastikan~確認する = memastikan.|我慢して~tahan~Berlawanan.|遠慮して~sungkan~Berlawanan.|省略して~lewati~Berbahaya, tidak sesuai.
+V|pakai|わからない ことは、すぐに（　）ください。|聞いて~tanyakan~聞く = bertanya.|言わないで~jangan bilang~Tidak cocok.|わすれて~lupakan~Tidak cocok.|帰って~pulang~Tidak cocok.
 @|kantor ❓|jft-h19
-V|baca|「明日の 打ち合わせは【中止】に なりました。」【中止】の 読み方は どれですか。|ちゅうし~dibatalkan~中 = ちゅう, 止 = し.|ちゅうしょく~makan siang~Itu 昼食.|なかどめ~bacaan keliru~Dibaca onyomi.|ちゅうい~perhatian~Itu 注意.
-V|baca|「毎朝、機械の【点検】を します。」【点検】の 読み方は どれですか。|てんけん~pemeriksaan~点 = てん, 検 = けん.|てんげん~bacaan keliru~検 tidak bersuara げん.|けんさ~pemeriksaan (検査)~Kata lain.|てんきん~pindah tugas~Itu 転勤.
+V|baca|「明日の【会社】の パーティーに 行きます。」【会社】の 読み方は どれですか。|かいしゃ~perusahaan~会社 = かいしゃ.|がいしゃ~bacaan keliru~Di awal kata dibaca か.|かいじゃ~bacaan keliru~社 dibaca しゃ.|しゃかい~masyarakat~Itu 社会.
+V|baca|「毎朝 9時に【仕事】が 始まります。」【仕事】の 読み方は どれですか。|しごと~pekerjaan~仕事 = しごと.|しこと~bacaan keliru~Bunyinya ご.|しじ~bacaan keliru~事 di sini dibaca ごと.|ようじ~urusan~Itu 用事.
 @|kantor ⚙️|jft-c04
-V|baca|「来月から 大阪の 支店に【転勤】します。」【転勤】の 読み方は どれですか。|てんきん~pindah tugas~転 = てん, 勤 = きん.|てんしょく~ganti pekerjaan~Itu 転職.|しゅっきん~masuk kerja~Itu 出勤.|てんきょ~pindah rumah~Itu 転居.
-V|tulis|「この 書類を 部長に【わたして】ください。」【わたして】を 漢字で 書くと どれですか。|渡して~menyerahkan~渡す = menyerahkan.|度して~tulisan keliru~度 = kali/derajat.|返して~mengembalikan~Dibaca かえして.|配して~tulisan keliru~配る = くばる.
+V|baca|「この【書き方】を 教えて ください。」【書き方】の 読み方は どれですか。|かきかた~cara menulis~V-方 dibaca かた.|かきほう~bacaan keliru~Di sini 方 dibaca かた.|よみかた~cara membaca~Itu 読み方.|ききかた~cara bertanya~Itu 聞き方.
+V|tulis|「この 紙を ぶちょうに【もって】行って ください。」【もって】を 漢字で 書くと どれですか。|持って~membawa~持つ = membawa.|待って~menunggu~Itu dibaca まって.|時って~tulisan keliru~時 artinya waktu.|手って~tulisan keliru~手 artinya tangan.
 @|kantor 📄|jft-h13
-V|tulis|「出張の 予定が【かわりました】。」【かわりました】を 漢字で 書くと どれですか。|変わりました~berubah~変わる = berubah.|代わりました~menggantikan~代わる untuk menggantikan orang.|返りました~kembali~Itu かえりました.|恋わりました~tulisan keliru~恋 = cinta.
+V|tulis|「毎日 8時間【はたらきます】。」【はたらきます】を 漢字で 書くと どれですか。|働きます~bekerja~働く = bekerja.|動きます~bergerak~Itu dibaca うごきます.|仕きます~tulisan keliru~仕 tidak dipakai begitu.|住きます~tulisan keliru~住 artinya tinggal.
 @|kantor 📅|jft-k04
-V|tulis|「ここに 日付と 名前を【きにゅう】して ください。」【きにゅう】を 漢字で 書くと どれですか。|記入~mengisi~記入 = mengisi formulir.|記入り~tulisan keliru~Tanpa り.|紀入~tulisan keliru~紀 dipakai di 世紀.|気入~tulisan keliru~気 bukan menulis.
+V|tulis|「ここに 名前を【かいて】ください。」【かいて】を 漢字で 書くと どれですか。|書いて~menulis~書く = menulis.|読いて~tulisan keliru~読 artinya membaca.|聞いて~mendengar~Itu dibaca きいて.|画いて~tulisan keliru~画 dipakai di 映画.
 @|loket 📝|jft-k15
 L|会社で男の人と女の人が話しています。|男：この しょるいを おきゃくさんに 送っても いいですか。 / 女：送る 前に 見せて ください。今から かいぎなので、2時に 見ます。それまでに かいぎしつを よやくして ください。 / 男：わかりました。|男の人は このあと さいしょに 何を しますか。|かいぎしつを よやくする~memesan ruang rapat~Itu yang dikerjakan sambil menunggu jam 2.|しょるいを おきゃくさんに 送る~mengirim dokumen ke pelanggan~Harus diperlihatkan ke atasan dulu.|かいぎに 出る~ikut rapat~Yang ikut rapat atasannya.|しょるいを 見せる~memperlihatkan dokumen~Baru jam 2, sesudah rapat atasan.
 @|kantor 📄|jft-c01

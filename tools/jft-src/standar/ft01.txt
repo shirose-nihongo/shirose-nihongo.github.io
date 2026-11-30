@@ -1,24 +1,24 @@
 # FT01 Belanja & makan
-V|arti|「この 商品は 売り切れです」と 同じ 意味は どれですか。|全部 売れて、もう ありません。~Sudah habis terjual.~売り切れ = habis terjual.|今、安く 売って います。~Sedang dijual murah.~Itu 値下げ・特売.|まだ たくさん 残って います。~Masih banyak tersisa.~Kebalikannya.|これから 売り始めます。~Baru akan mulai dijual.~Itu 発売前.
+V|arti|「この パンは 売り切れです」と 同じ 意味は どれですか。|ぜんぶ 売れて、もう ありません。~Sudah habis terjual.~売り切れ = habis terjual.|今、安く 売って います。~Sedang dijual murah.~売り切れ bukan soal harga.|まだ たくさん あります。~Masih banyak.~Artinya kebalikan.|きょうから 売ります。~Mulai dijual hari ini.~Bukan soal mulai dijual.
 @|toko 🈳 staf
-V|arti|「お会計は 別々に お願いします」と 同じ 意味は どれですか。|一人ずつ 自分の 分を 払います。~Masing-masing bayar sendiri.~別々 = terpisah.|一人が 全部 まとめて 払います。~Satu orang bayar semuanya.~Itu 一緒に・まとめて.|後で もう一度 注文します。~Nanti pesan lagi.~Tidak soal memesan.|料理を 別の 皿に 分けます。~Membagi makanan ke piring lain.~Yang dipisah adalah pembayaran.
+V|arti|「お金は べつべつに おねがいします」と 同じ 意味は どれですか。|一人ずつ 自分の 分を はらいます。~Masing-masing bayar sendiri.~べつべつ = terpisah.|一人が ぜんぶ はらいます。~Satu orang bayar semua.~Artinya kebalikan.|お金は 後で はらいます。~Bayar nanti.~べつべつ bukan soal waktu.|カードで はらいます。~Bayar dengan kartu.~べつべつ bukan soal cara bayar.
 @|makan 💴 staf
-V|arti|「この 店は 予約が 要りません」と 同じ 意味は どれですか。|予約を しなくても 入れます。~Bisa masuk tanpa reservasi.~要りません = tidak perlu.|予約を しないと 入れません。~Harus reservasi.~Kebalikannya.|予約は できません。~Tidak bisa reservasi.~Tidak perlu berbeda dengan tidak bisa.|予約を 取り消さなければ なりません。~Harus membatalkan.~Tidak sesuai.
-V|pakai|サイズが 合わなかったので、店で 大きいのに（　）もらいました。|取り替えて~ditukarkan~取り替える = menukar barang.|乗り換えて~ganti kendaraan~Untuk kendaraan.|片付けて~membereskan~Tidak sesuai.|引き受けて~menerima tugas~Tidak sesuai.
+V|arti|「この 店は よやくしなくても いいです」と 同じ 意味は どれですか。|よやくが なくても 入れます。~Bisa masuk tanpa reservasi.~しなくても いい = tidak perlu.|よやくしないと 入れません。~Tanpa reservasi tidak bisa masuk.~Artinya kebalikan.|よやくしては いけません。~Tidak boleh reservasi.~しなくても いい bukan larangan.|よやくは もう できません。~Sudah tidak bisa reservasi.~Tidak dibicarakan.
+V|pakai|シャツが 小さいので、大きいのに（　）もらいました。|とりかえて~ditukarkan~とりかえる = menukar barang.|乗りかえて~ganti kendaraan~乗りかえる untuk kendaraan.|着がえて~ganti baju~着がえる berarti mengganti pakaian yang dipakai.|ひっこして~pindah rumah~Untuk pindah tempat tinggal.
 @|toko 👕 staf|jft-h01
-V|pakai|財布を 忘れたので、友だちに お金を（　）もらいました。|貸して~meminjamkan~Teman meminjamkan kepada saya.|借りて~meminjam~友だちに借りてもらう berarti teman yang meminjam.|返して~mengembalikan~Konteksnya saya tidak bawa uang.|払い戻して~refund~Dipakai untuk pengembalian uang oleh penjual.
-V|pakai|この 牛乳は 賞味期限が（　）いるので、飲まない ほうが いいです。|切れて~sudah lewat~期限が切れる = kedaluwarsa.|消えて~padam/hilang~Tidak dipakai untuk 期限.|壊れて~rusak~Untuk benda/mesin.|割れて~pecah~Untuk kaca, piring.
+V|pakai|さいふを わすれたので、友だちに お金を（　）もらいました。|かして~dipinjami~かして もらう = dipinjami.|かりて~meminjam~かりて もらう berarti teman yang meminjam.|かえして~dikembalikan~Tidak cocok karena saya lupa dompet.|はらって いて~sedang membayar~Bentuk ini tidak cocok.
+V|pakai|この ミルクは 古いですから、飲まない（　）が いいです。|ほう~sebaiknya~V-ない ほうが いい = sebaiknya tidak.|こと~hal~飲まないことが いい tidak dipakai untuk saran.|もの~barang~Tidak membentuk saran.|ところ~tempat/saat~Tidak membentuk saran.
 @|rumah 🥛
-V|baca|「レジで【割引】の 券を 出しました。」【割引】の 読み方は どれですか。|わりびき~diskon~割 = わり, 引 = びき.|わりいん~bacaan keliru~引 tidak dibaca いん.|かっぴき~bacaan keliru~割 di sini dibaca わり.|ねびき~potongan harga~Itu 値引き.
+V|baca|「この【牛肉】は 安いです。」【牛肉】の 読み方は どれですか。|ぎゅうにく~daging sapi~牛 = ぎゅう, 肉 = にく.|ぶたにく~daging babi~Itu 豚肉.|とりにく~daging ayam~Itu 鳥肉.|ぎゅうにゅう~susu~Itu susu sapi.
 @|toko 🎫 staf|jft-c13
-V|baca|「この パンは【税込み】で 200円です。」【税込み】の 読み方は どれですか。|ぜいこみ~sudah termasuk pajak~税 = ぜい, 込 = こみ.|ぜいごめ~bacaan keliru~込み dibaca こみ.|ぜいぬき~belum termasuk pajak~Itu 税抜き.|せいこみ~bacaan keliru~税 dibaca ぜい.
-V|baca|「食事の【注文】は タッチパネルで お願いします。」【注文】の 読み方は どれですか。|ちゅうもん~pesanan~注 = ちゅう, 文 = もん.|ちゅうぶん~bacaan keliru~Di kata ini 文 dibaca もん.|じゅうもん~bacaan keliru~注 dibaca ちゅう.|ちゅうい~perhatian~Itu 注意.
+V|baca|「この パンは【百円】です。」【百円】の 読み方は どれですか。|ひゃくえん~seratus yen~百 = ひゃく.|せんえん~seribu yen~Itu 千円.|びゃくえん~bacaan keliru~百 sendiri dibaca ひゃく.|まんえん~sepuluh ribu yen~Itu 万円.
+V|baca|「あの 店で【料理】を 注文します。」【料理】の 読み方は どれですか。|りょうり~masakan~料理 = りょうり.|りようり~bacaan keliru~料 dibaca panjang りょう.|りょり~bacaan keliru~Kurang bunyi panjang.|りゅうり~bacaan keliru~料 tidak dibaca りゅう.
 @|makan 📱 staf|jft-c16
-V|tulis|「この 席は【あいて】いますか。」【あいて】を 漢字で 書くと どれですか。|空いて~kosong~席が空く = kursi kosong.|開いて~terbuka~Untuk pintu/toko.|明いて~tulisan keliru~Tidak dipakai untuk kursi.|会いて~bertemu~Itu 会う.
+V|tulis|「この コーヒーは 120【えん】です。」【えん】を 漢字で 書くと どれですか。|円~yen~円 = yen.|月~bulan~月 dibaca げつ atau つき.|肉~daging~肉 dibaca にく.|四~empat~四 dibaca よん atau し.
 @|makan 🪑|jft-c17
-V|tulis|「お金が 少し【たりません】。」【たりません】を 漢字で 書くと どれですか。|足りません~tidak cukup~足りる = cukup.|定りません~tulisan keliru~定 = ditetapkan.|走りません~tidak berlari~Itu はしりません.|促りません~tulisan keliru~促 = mendesak.
+V|tulis|「この 店は【やすい】です。」【やすい】を 漢字で 書くと どれですか。|安い~murah~安い = murah.|休い~tulisan keliru~休 dipakai untuk 休む.|高い~mahal~Itu dibaca たかい.|女い~tulisan keliru~女 artinya perempuan.
 @|toko 👛 staf
-V|tulis|「レシートを【すてないで】ください。」【すてないで】を 漢字で 書くと どれですか。|捨てないで~jangan dibuang~捨てる = membuang.|拾てないで~tulisan keliru~拾 = memungut.|持てないで~tidak bisa membawa~Itu 持つ.|招てないで~tulisan keliru~招 = mengundang.
+V|tulis|「スーパーで 魚を【かいました】。」【かいました】を 漢字で 書くと どれですか。|買いました~membeli~買う = membeli.|売いました~tulisan keliru~売 artinya menjual.|貸いました~tulisan keliru~貸 artinya meminjamkan.|見いました~tulisan keliru~見 artinya melihat.
 @|toko 🧾 staf
 L|スーパーで男の人と店員が話しています。|男：すみません、安い たまごは ありますか。 / 女：今日は もう ありません。あさって また 売ります。ふつうの たまごは ありますよ。 / 男：うちに まだ 二つ あります。あさって また 来ます。|男の人は 卵を どう しますか。|今日は 買わないで、あさって 安い たまごを 買いに 来る~tidak beli hari ini, datang lusa untuk telur murah~Di rumah masih ada dua butir, jadi ia bilang akan datang lagi lusa.|今日 ふつうの たまごを 買う~beli telur biasa hari ini~Telur biasa ada, tetapi di rumah masih ada dua butir.|あしたの 朝 安い たまごを 買う~beli telur murah besok pagi~Telur murah baru dijual lagi lusa, bukan besok.|今日の 午後 また 来る~datang lagi sore ini~Ia bilang akan datang lusa, bukan sore ini.
 @|toko 🛒 staf|jft-c12

@@ -1,24 +1,24 @@
 # FT02 Kota & transportasi
-V|arti|「この 電車は 回送です」と 同じ 意味は どれですか。|この 電車には 乗れません。~Kereta ini tidak bisa dinaiki.~回送 = kereta tanpa penumpang.|この 電車は 急いで 行きます。~Kereta ini cepat.~Itu 急行.|この 電車は 次が 最後です。~Ini kereta terakhir.~Itu 終電.|この 電車は 遅れて います。~Kereta terlambat.~Itu 遅延.
+V|arti|「この 電車は この 駅に 止まりません」と 同じ 意味は どれですか。|この 駅では おりられません。~Tidak bisa turun di stasiun ini.~Kereta tidak berhenti, jadi tidak bisa turun.|この 駅で おりられます。~Bisa turun di stasiun ini.~Artinya kebalikan.|この 電車は おくれて います。~Kereta ini terlambat.~Bukan soal terlambat.|この 電車は ここから 出ます。~Kereta berangkat dari sini.~Tidak sesuai dengan 止まりません.
 @|stasiun 🚃|jft-c18
-V|arti|「道が 込んで います」と 同じ 意味は どれですか。|車が 多くて、なかなか 進みません。~Banyak mobil, sulit maju.~込む = padat.|道が せまくて、車が 通れません。~Jalan sempit.~Soal kepadatan, bukan lebar.|工事で 道が 閉まって います。~Jalan ditutup.~Itu 通行止め.|車が 少なくて、早く 着きます。~Sepi dan cepat.~Kebalikannya.
+V|arti|「道が こんで います」と 同じ 意味は どれですか。|車が たくさん います。~Banyak mobil.~こむ = padat.|道が とても 広いです。~Jalannya lebar.~こむ bukan soal lebar.|車が 一台も ありません。~Tidak ada mobil.~Artinya kebalikan.|道が わかりません。~Tidak tahu jalan.~Bukan soal tahu jalan.
 @|jalan 🚗|jft-k20
-V|arti|「ここから 駅まで 歩いて すぐです」と 同じ 意味は どれですか。|駅は ここから 近いです。~Stasiun dekat.~歩いてすぐ = dekat sekali.|駅まで まっすぐ 行きます。~Lurus ke stasiun.~すぐ di sini soal waktu, bukan arah.|駅まで 歩けません。~Tidak bisa jalan kaki.~Kebalikannya.|今 すぐ 駅へ 行って ください。~Pergi sekarang.~Bukan perintah.
-V|pakai|次の 駅で、地下鉄に（　）ください。|乗り換えて~pindah ke~乗り換える = ganti kendaraan.|乗り越して~kelewatan~Itu melewati stasiun tujuan.|取り替えて~menukar~Untuk barang.|行き違えて~berselisih jalan~Tidak sesuai.
+V|arti|「駅は ここから 歩いて すぐです」と 同じ 意味は どれですか。|駅は ここから 近いです。~Stasiun dekat dari sini.~歩いて すぐ = dekat.|駅は ここから 遠いです。~Stasiunnya jauh.~Artinya kebalikan.|駅まで 歩けません。~Tidak bisa jalan ke stasiun.~Justru bisa jalan kaki.|駅まで バスで 行きます。~Ke stasiun naik bus.~Dikatakan jalan kaki.
+V|pakai|つぎの 駅で、地下鉄に（　）ください。|乗りかえて~ganti kereta~乗りかえる = pindah kendaraan.|とりかえて~tukarkan~Untuk menukar barang.|着がえて~ganti baju~Untuk pakaian.|ひっこして~pindah rumah~Untuk pindah tempat tinggal.
 @|stasiun 🚇|jft-k18
-V|pakai|寝て いて、降りる 駅を（　）しまいました。|乗り過ごして~kelewatan~乗り過ごす = kelewatan stasiun.|乗り換えて~pindah kereta~Tidak karena tertidur.|間に合って~keburu~Tidak sesuai.|待ち合わせて~janjian~Tidak sesuai.
-V|pakai|この 道は 暗いですから、車に（　）歩いて ください。|気をつけて~hati-hati~気をつける = waspada.|気に入って~menyukai~Tidak sesuai.|気にしないで~abaikan~Berbahaya, berlawanan.|気が向いて~sedang ingin~Tidak sesuai.
+V|pakai|ねて いて、駅で（　）のを わすれました。|おりる~turun~電車を おりる = turun dari kereta.|あびる~mandi~シャワーを あびる.|はれる~cerah~Untuk cuaca.|ひく~menarik~Tidak cocok.
+V|pakai|道が くらいですから、車に 気を（　）ください。|つけて~berhati-hatilah~気を つける = berhati-hati.|いれて~memasukkan~気を いれて artinya lain.|わすれて~lupakan~Tidak cocok.|かけて~pasang~車に 気を かけて tidak dipakai untuk hati-hati.
 @|malam 🚶|jft-c21
-V|baca|「次の 角を【右折】して ください。」【右折】の 読み方は どれですか。|うせつ~belok kanan~右 = う, 折 = せつ.|ゆうせつ~bacaan keliru~右 di sini dibaca う.|させつ~belok kiri~Itu 左折.|うおれ~bacaan keliru~折 dibaca せつ.
+V|baca|「つぎの 角を【右】に まがって ください。」【右】の 読み方は どれですか。|みぎ~kanan~右 = みぎ.|ひだり~kiri~Itu 左.|まえ~depan~Itu 前.|うしろ~belakang~Itu 後ろ.
 @|jalan ↪️|jft-c21
-V|baca|「この バスは【終点】まで 行きます。」【終点】の 読み方は どれですか。|しゅうてん~pemberhentian terakhir~終 = しゅう, 点 = てん.|しゅうでん~kereta terakhir~Itu 終電.|おわりてん~bacaan keliru~Dibaca onyomi.|ちゅうてん~bacaan keliru~終 dibaca しゅう.
+V|baca|「この バスは【病院】の 前に 止まります。」【病院】の 読み方は どれですか。|びょういん~rumah sakit~病院 = びょういん.|びよういん~salon kecantikan~Itu kata lain.|びょうき~sakit~Itu 病気.|びょうにん~orang sakit~Itu 病人.
 @|bus 🚌|jft-c20
-V|baca|「駅の 前の【交差点】で 待って います。」【交差点】の 読み方は どれですか。|こうさてん~persimpangan~交 = こう, 差 = さ, 点 = てん.|こうさいてん~bacaan keliru~差 dibaca pendek さ.|こうつうてん~bacaan keliru~交通 = こうつう, bukan kata ini.|おうだんほどう~zebra cross~Itu 横断歩道.
+V|baca|「【駅前】で 友だちを 待ちます。」【駅前】の 読み方は どれですか。|えきまえ~depan stasiun~駅 = えき, 前 = まえ.|えきぜん~bacaan keliru~Di kata ini 前 dibaca まえ.|えきなか~dalam stasiun~Itu 駅中.|いきまえ~bacaan keliru~駅 dibaca えき.
 @|jalan 🚦|jft-c21
-V|tulis|「バスは 10分ほど【おくれて】います。」【おくれて】を 漢字で 書くと どれですか。|遅れて~terlambat~遅れる = terlambat.|送れて~bisa mengirim~Itu 送る.|違れて~tulisan keliru~違 = berbeda.|過れて~tulisan keliru~過 = lewat.
+V|tulis|「ここから【あるいて】行きます。」【あるいて】を 漢字で 書くと どれですか。|歩いて~berjalan~歩く = berjalan.|走いて~tulisan keliru~走 artinya berlari.|止いて~tulisan keliru~止 artinya berhenti.|足いて~tulisan keliru~足 artinya kaki.
 @|bus ⏰|jft-c20
-V|tulis|「駅の 人に 道を【たずねました】。」【たずねました】を 漢字で 書くと どれですか。|尋ねました~bertanya~尋ねる = menanyakan.|訪ねました~berkunjung~訪ねる dipakai untuk mengunjungi.|探ねました~tulisan keliru~探 = mencari (さがす).|問ねました~tulisan keliru~問う, bukan 問ねる.
-V|tulis|「あぶないですから、黄色い 線の 内側まで【さがって】ください。」【さがって】を 漢字で 書くと どれですか。|下がって~mundur~下がる = mundur/turun.|降がって~tulisan keliru~降りる, bukan 降がる.|落がって~tulisan keliru~落ちる.|低がって~tulisan keliru~低い adalah kata sifat.
+V|tulis|「でんしゃに【のります】。」【のります】を 漢字で 書くと どれですか。|乗ります~naik~乗る = naik kendaraan.|来ります~tulisan keliru~来 artinya datang.|車ります~tulisan keliru~車 artinya mobil.|帰ります~pulang~Itu dibaca かえります.
+V|tulis|「ここは【えき】の 入口です。」【えき】を 漢字で 書くと どれですか。|駅~stasiun~駅 = stasiun.|訳~terjemahan~Bacaannya mirip bentuk huruf, artinya beda.|験~ujian~Dipakai di 試験.|町~kota~町 dibaca まち.
 @|stasiun ⚠️|jft-c18
 L|駅で男の人が駅員に聞いています。|男：つぎの 急行は さくらこうえんに 止まりますか。 / 女：いいえ。15分後の ふつうに 乗って ください。急行に 乗って、みどり町で 乗りかえる ことも できます。 / 男：にもつが 重いので、ふつうを 待ちます。|男の人は どうやって さくらこうえんへ 行きますか。|15分 待って、ふつうに 乗る~menunggu 15 menit lalu naik kereta lokal~Barangnya berat, jadi ia memilih menunggu kereta lokal.|つぎの 急行で さくらこうえんまで 行く~naik ekspres langsung ke taman~Ekspres tidak berhenti di Taman Sakura.|急行に 乗って、みどり町で 乗りかえる~naik ekspres lalu ganti di Midorimachi~Bisa, tetapi ia tidak memilih karena barangnya berat.|駅から 歩く~jalan kaki dari stasiun~Jalan kaki tidak dibicarakan.
 @|stasiun 🚉 staf
