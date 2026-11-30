@@ -1,0 +1,530 @@
+{
+ "id": "ft36-n4",
+ "sumber": "ft36 listening (indeks soal 26–37)",
+ "soal": [
+  {
+   "sec": "listening",
+   "q": "男の人は このあと 最初に 何を しますか。",
+   "o": [
+    "お茶を 買いに 行く",
+    "コピーを する",
+    "会議室に 行く",
+    "名前を 紙に 書く"
+   ],
+   "a": 3,
+   "n": "コピーは おわり、お茶は「やっぱり いいです」。さいごの 頼みは 名前を 紙に 書く.",
+   "penjelasan": {
+    "benar": "コピーは おわり、お茶は「やっぱり いいです」。さいごの 頼みは 名前を 紙に 書く.",
+    "opsi": [
+     {
+      "teks": "お茶を 買いに 行く",
+      "arti": "pergi beli teh",
+      "kenapa": "Salah: Tehnya dibawa orang toko."
+     },
+     {
+      "teks": "コピーを する",
+      "arti": "memfotokopi",
+      "kenapa": "Salah: Sudah selesai."
+     },
+     {
+      "teks": "会議室に 行く",
+      "arti": "pergi ke ruang rapat",
+      "kenapa": "Salah: Tidak disebut."
+     },
+     {
+      "teks": "名前を 紙に 書く",
+      "arti": "menulis nama di kertas",
+      "kenapa": "Benar. Setelah それより, ini yang diminta."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "会社で 女の人と 男の人が 話しています。男の人は このあと 最初に 何を しますか。\n女：山田さん、コピーを おねがいします。\n男：はい。\n女：あ、もう おわりました。お茶を 買って きて ください。\n男：はい。\n女：やっぱり お茶は いいです。名前を 紙に 書いて ください。\n男：わかりました。\n男の人は このあと 最初に 何を しますか。",
+   "emo": "🎧",
+   "g": "kantor 💼",
+   "pic": "jft-c01",
+   "img": "data/jft/gambar/jft-c01.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "男の人は 今日の 夜、どの 薬を 飲みますか。",
+   "o": [
+    "白い 薬だけ",
+    "ピンクの 薬だけ",
+    "白い 薬と ピンクの 薬",
+    "薬は 飲まない"
+   ],
+   "a": 0,
+   "n": "Pink bikin ngantuk, besok pagi nyetir → hanya obat putih.",
+   "penjelasan": {
+    "benar": "Pink bikin ngantuk, besok pagi nyetir → hanya obat putih.",
+    "opsi": [
+     {
+      "teks": "白い 薬だけ",
+      "arti": "hanya obat putih",
+      "kenapa": "Benar. Obat pink dihindari karena besok menyetir."
+     },
+     {
+      "teks": "ピンクの 薬だけ",
+      "arti": "hanya obat pink",
+      "kenapa": "Salah: Bikin ngantuk."
+     },
+     {
+      "teks": "白い 薬と ピンクの 薬",
+      "arti": "putih dan pink",
+      "kenapa": "Salah: Pink tidak diminum."
+     },
+     {
+      "teks": "薬は 飲まない",
+      "arti": "tidak minum obat",
+      "kenapa": "Salah: Obat putih tetap diminum."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "薬局で 薬の 説明を しています。男の人は 今日の 夜、どの 薬を 飲みますか。\n女：薬は 二つです。白い 薬は ごはんの あとに、ピンクの 薬は 寝る 前に 飲んで ください。\n男：あした 朝 早く、車で 出かけます。\n女：ピンクの 薬は 眠く なりますから、飲まないで ください。\n男：わかりました。白い 薬だけ 飲みます。\n男の人は 今日の 夜、どの 薬を 飲みますか。",
+   "emo": "🎧",
+   "g": "klinik 💊",
+   "pic": "jft-c11",
+   "img": "data/jft/gambar/jft-c11.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "二人は どこで 何時に 会いますか。",
+   "o": [
+    "駅の 前で 10時半",
+    "銀行の 前で 10時半",
+    "映画館の 入口で 10時半",
+    "映画館の 入口で 10時20分"
+   ],
+   "a": 2,
+   "n": "Tempat berubah jadi pintu bioskop; jam tetap 10.30.",
+   "penjelasan": {
+    "benar": "Tempat berubah jadi pintu bioskop; jam tetap 10.30.",
+    "opsi": [
+     {
+      "teks": "駅の 前で 10時半",
+      "arti": "depan stasiun",
+      "kenapa": "Salah: Itu usulan awal."
+     },
+     {
+      "teks": "銀行の 前で 10時半",
+      "arti": "depan bank",
+      "kenapa": "Salah: Ditolak (ramai)."
+     },
+     {
+      "teks": "映画館の 入口で 10時半",
+      "arti": "pintu bioskop, 10.30",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "映画館の 入口で 10時20分",
+      "arti": "pintu bioskop, 10.20",
+      "kenapa": "Salah: Jam tidak diubah."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "二人が 日曜日の 約束を しています。二人は どこで 何時に 会いますか。\n女：日曜日の 映画、駅の 前で 10時半に 会いませんか。\n男：銀行に 行きたいです。銀行の 前は どうですか。\n女：人が 多いですから、映画館の 入口で 会いましょう。\n男：はい。10時半ですね。\n二人は どこで 何時に 会いますか。",
+   "emo": "🎧",
+   "g": "makan 📅",
+   "pic": "jft-c17",
+   "img": "data/jft/gambar/jft-c17.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "パクさんは 何が よくなかったですか。",
+   "o": [
+    "中を 洗わなかった こと",
+    "ふたと ラベルを 取らなかった こと",
+    "ちがう 曜日に 出した こと",
+    "ごみを 出さなかった こと"
+   ],
+   "a": 1,
+   "n": "Hari sudah benar, dalam sudah bersih; masalahnya tutup dan label masih menempel.",
+   "penjelasan": {
+    "benar": "Hari sudah benar, dalam sudah bersih; masalahnya tutup dan label masih menempel.",
+    "opsi": [
+     {
+      "teks": "中を 洗わなかった こと",
+      "arti": "tidak mencuci dalamnya",
+      "kenapa": "Salah: Sudah bersih."
+     },
+     {
+      "teks": "ふたと ラベルを 取らなかった こと",
+      "arti": "tidak melepas tutup & label",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "ちがう 曜日に 出した こと",
+      "arti": "salah hari",
+      "kenapa": "Salah: Harinya benar."
+     },
+     {
+      "teks": "ごみを 出さなかった こと",
+      "arti": "tidak membuang sampah",
+      "kenapa": "Salah: Sudah dibuang."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "アパートで 大家さんが 話しています。パクさんは 何が よくなかったですか。\n女：パクさん、きのう ペットボトルを 出しましたね。\n男：はい。水曜日ですから。\n女：曜日は いいです。でも、ふたと ラベルが ついて いました。\n男：すみません。中は 洗いました。\n女：次から ふたと ラベルを 取って ください。\nパクさんは 何が よくなかったですか。",
+   "emo": "🎧",
+   "g": "rumah 🏠",
+   "pic": "jft-c23",
+   "img": "data/jft/gambar/jft-c23.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "男の人は このあと どう しますか。",
+   "o": [
+    "駅の 前の 店で 青の Lに かえる",
+    "お金を かえして もらう",
+    "土曜日に この 店で 青の Lを もらう",
+    "この 店で 白の Lに かえる"
+   ],
+   "a": 0,
+   "n": "Butuh sebelum Jumat → tukar di toko depan stasiun saat pulang kerja.",
+   "penjelasan": {
+    "benar": "Butuh sebelum Jumat → tukar di toko depan stasiun saat pulang kerja.",
+    "opsi": [
+     {
+      "teks": "駅の 前の 店で 青の Lに かえる",
+      "arti": "tukar biru L di toko stasiun",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "お金を かえして もらう",
+      "arti": "uang kembali",
+      "kenapa": "Salah: Tidak dibahas."
+     },
+     {
+      "teks": "土曜日に この 店で 青の Lを もらう",
+      "arti": "Sabtu di toko ini",
+      "kenapa": "Salah: Terlambat untuk Jumat."
+     },
+     {
+      "teks": "この 店で 白の Lに かえる",
+      "arti": "tukar putih L",
+      "kenapa": "Salah: Maunya biru."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "服の 店で 男の人と 店員が 話しています。男の人は このあと どう しますか。\n男：きのう この シャツを 買いましたが、小さいです。\n女：青の Lは ありません。駅の 前の 店に あります。\n男：金曜日に 旅行に 行きます。仕事の 帰りに 駅に 行きます。\n女：では、駅の 前の 店に 電話します。\n男の人は このあと どう しますか。",
+   "emo": "🎧",
+   "g": "toko 👕 staf",
+   "pic": "jft-c14",
+   "img": "data/jft/gambar/jft-c14.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "男の人は いつ ビザの 手続きに 行きますか。",
+   "o": [
+    "火曜日",
+    "金曜日の 午前",
+    "金曜日の 午後",
+    "木曜日"
+   ],
+   "a": 3,
+   "n": "Selasa belum ada dokumen, Jumat hanya pagi → Kamis (diizinkan).",
+   "penjelasan": {
+    "benar": "Selasa belum ada dokumen, Jumat hanya pagi → Kamis (diizinkan).",
+    "opsi": [
+     {
+      "teks": "火曜日",
+      "arti": "Selasa",
+      "kenapa": "Salah: Dokumen belum siap."
+     },
+     {
+      "teks": "金曜日の 午前",
+      "arti": "Jumat pagi",
+      "kenapa": "Salah: Tidak disetujui."
+     },
+     {
+      "teks": "金曜日の 午後",
+      "arti": "Jumat siang",
+      "kenapa": "Salah: Kantor hanya buka pagi."
+     },
+     {
+      "teks": "木曜日",
+      "arti": "Kamis",
+      "kenapa": "Benar. Manajer mengizinkan."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "店で 男の人が 店長と 話しています。男の人は いつ ビザの 手続きに 行きますか。\n男：店長、来週の 木曜日、休みたいです。ビザの 手続きが あります。\n女：木曜日は 人が 少ないです。火曜日は だめですか。\n男：火曜日は 書類が ありません。金曜日は 午前だけです。\n女：そうですか。じゃあ、木曜日に 休んで いいですよ。\n男の人は いつ ビザの 手続きに 行きますか。",
+   "emo": "🎧",
+   "g": "toko 💬 bos",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "男の人は どうやって 病院へ 行きますか。",
+   "o": [
+    "電車で 南駅まで 行って 歩く",
+    "5番の バスで 市役所の 前まで 行く",
+    "この バスに 乗る",
+    "タクシーに 乗る"
+   ],
+   "a": 0,
+   "n": "Bus ini 40 menit (terlambat), bus 5 baru 25 menit lagi → kereta.",
+   "penjelasan": {
+    "benar": "Bus ini 40 menit (terlambat), bus 5 baru 25 menit lagi → kereta.",
+    "opsi": [
+     {
+      "teks": "電車で 南駅まで 行って 歩く",
+      "arti": "kereta lalu jalan",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "5番の バスで 市役所の 前まで 行く",
+      "arti": "bus nomor 5",
+      "kenapa": "Salah: 25 menit lagi."
+     },
+     {
+      "teks": "この バスに 乗る",
+      "arti": "bus ini",
+      "kenapa": "Salah: 40 menit."
+     },
+     {
+      "teks": "タクシーに 乗る",
+      "arti": "taksi",
+      "kenapa": "Salah: Tidak dibahas."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "道で 男の人が 女の人に 聞いて います。男の人は どうやって 病院へ 行きますか。\n男：すみません、市民病院に 行きたいです。予約まで あと 30分です。\n女：この バスは 40分 かかります。電車は 一つ 目の 駅で おりて、5分 歩きます。\n男：じゃあ、電車で 行きます。\n男の人は どうやって 病院へ 行きますか。",
+   "emo": "🎧",
+   "g": "jalan 🗺️",
+   "pic": "jft-c21",
+   "img": "data/jft/gambar/jft-c21.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "午後3時です。車で 来た 人で、階段が 使えない 人は どう すれば いいですか。",
+   "o": [
+    "東の エレベーターで 地下へ 行く",
+    "西の エレベーターで 地下へ 行く",
+    "1階の 案内所の 人に 言う",
+    "駐車場で 待つ"
+   ],
+   "a": 2,
+   "n": "Tangga tak bisa dipakai → ke pusat informasi lantai 1.",
+   "penjelasan": {
+    "benar": "Tangga tak bisa dipakai → ke pusat informasi lantai 1.",
+    "opsi": [
+     {
+      "teks": "東の エレベーターで 地下へ 行く",
+      "arti": "lift timur ke basement",
+      "kenapa": "Salah: Tidak bisa dipakai."
+     },
+     {
+      "teks": "西の エレベーターで 地下へ 行く",
+      "arti": "lift barat ke basement",
+      "kenapa": "Salah: Tidak ke basement."
+     },
+     {
+      "teks": "1階の 案内所の 人に 言う",
+      "arti": "bicara ke pusat informasi",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "駐車場で 待つ",
+      "arti": "menunggu di parkiran",
+      "kenapa": "Salah: Tidak disebut."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "ビルで 放送が 流れて います。午後3時です。車で 来た 人で、階段が 使えない 人は どう すれば いいですか。\n女：お客さんに お知らせです。東の エレベーターは 午後2時から 使えません。西の エレベーターは 地下に 行きません。車で 来た 人は、階段を 使って ください。階段が 使えない 人は、1階の 案内所に 来て ください。\n午後3時です。車で 来た 人で、階段が 使えない 人は どう すれば いいですか。",
+   "emo": "🎧",
+   "g": "kantor 📢",
+   "pic": "jft-c30",
+   "img": "data/jft/gambar/jft-c30.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "田中課長は 戻ったら 何を しますか。",
+   "o": [
+    "すぐに 佐藤さんに 電話する",
+    "都合の いい 時間を メールで 知らせる",
+    "会議が おわってから 電話する",
+    "みどり商事に 行く"
+   ],
+   "a": 1,
+   "n": "Sato tidak bisa ditelepon (rapat) → kabari jam yang cocok lewat email.",
+   "penjelasan": {
+    "benar": "Sato tidak bisa ditelepon (rapat) → kabari jam yang cocok lewat email.",
+    "opsi": [
+     {
+      "teks": "すぐに 佐藤さんに 電話する",
+      "arti": "langsung telepon Sato",
+      "kenapa": "Salah: Sato sedang rapat."
+     },
+     {
+      "teks": "都合の いい 時間を メールで 知らせる",
+      "arti": "kabari jam via email",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "会議が おわってから 電話する",
+      "arti": "telepon setelah rapat",
+      "kenapa": "Salah: Diminta email."
+     },
+     {
+      "teks": "みどり商事に 行く",
+      "arti": "datang ke Midori",
+      "kenapa": "Salah: Tidak disebut."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "会社に 電話が かかって きました。田中課長は 戻ったら 何を しますか。\n女：はい、さくら工業です。\n男：みどり商事の 佐藤です。田中課長は いますか。\n女：今 出かけて います。4時ごろ 戻ります。\n男：私は 3時半から 会議です。メールを 送って ください。都合の いい 時間を 教えて ください。\n女：はい、田中に 言います。\n田中課長は 戻ったら 何を しますか。",
+   "emo": "🎧",
+   "g": "telepon 📞",
+   "pic": "jft-c03",
+   "img": "data/jft/gambar/jft-c03.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "男の人が その 部屋に 決めた 一番の 理由は 何ですか。",
+   "o": [
+    "家賃が 安いから",
+    "静かで よく 寝られそうだから",
+    "駅に 近くて 便利だから",
+    "自転車で 駅まで 行けるから"
+   ],
+   "a": 1,
+   "n": "Alasan utama: ingin tidur nyenyak (よく寝たい) → yang tenang.",
+   "penjelasan": {
+    "benar": "Alasan utama: ingin tidur nyenyak (よく寝たい) → yang tenang.",
+    "opsi": [
+     {
+      "teks": "家賃が 安いから",
+      "arti": "sewa murah",
+      "kenapa": "Salah: Hanya tambahan."
+     },
+     {
+      "teks": "静かで よく 寝られそうだから",
+      "arti": "tenang, bisa tidur",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "駅に 近くて 便利だから",
+      "arti": "dekat stasiun",
+      "kenapa": "Salah: Itu pilihan lain."
+     },
+     {
+      "teks": "自転車で 駅まで 行けるから",
+      "arti": "sepeda ke stasiun",
+      "kenapa": "Salah: Tidak disebut."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "二人が 引っ越し先に ついて 話しています。男の人が その 部屋に 決めた 一番の 理由は 何ですか。\n女：引っ越し先、決まった？\n男：二つ あるよ。駅の 近くは 便利だけど、うるさい。\n女：もう 一つは？\n男：駅から 20分。静かで、家賃も 安い。\n女：どっちに する？\n男：静かな ほうに する。よく 寝たいから。\n男の人が その 部屋に 決めた 一番の 理由は 何ですか。",
+   "emo": "🎧",
+   "g": "rumah 🛋️",
+   "pic": "jft-c01",
+   "img": "data/jft/gambar/jft-c01.webp",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "全部で いくらですか。",
+   "o": [
+    "400円",
+    "520円",
+    "570円",
+    "420円"
+   ],
+   "a": 3,
+   "n": "Pan 2 × 150 = 300, susu 120 → 420.",
+   "penjelasan": {
+    "benar": "Pan 2 × 150 = 300, susu 120 → 420.",
+    "opsi": [
+     {
+      "teks": "400円",
+      "arti": "400",
+      "kenapa": "Salah: Harga 3 pan."
+     },
+     {
+      "teks": "520円",
+      "arti": "520",
+      "kenapa": "Salah: 3 pan + susu."
+     },
+     {
+      "teks": "570円",
+      "arti": "570",
+      "kenapa": "Salah: Tidak cocok."
+     },
+     {
+      "teks": "420円",
+      "arti": "420",
+      "kenapa": "Benar: 300 + 120."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "パンの 店で 話しています。全部で いくらですか。\n男：すみません、この パンは いくらですか。\n女：一つ 150円です。三つで 400円です。\n男：じゃあ、パンを 三つ ください。それから 牛乳も ください。\n女：牛乳は 120円です。\n男：あ、やっぱり パンは 二つに します。\n全部で いくらですか。",
+   "emo": "🎧",
+   "g": "toko 🍞 staf",
+   "lv": "A2-N4"
+  },
+  {
+   "sec": "listening",
+   "q": "はさみは どこに ありますか。",
+   "o": [
+    "冷蔵庫の 上",
+    "本棚の 上の 箱の 中",
+    "冷蔵庫の 横の かごの 中",
+    "机の 引き出しの 中"
+   ],
+   "a": 2,
+   "n": "Gunting dipakai di dapur, ditaruh di keranjang samping kulkas.",
+   "penjelasan": {
+    "benar": "Gunting dipakai di dapur, ditaruh di keranjang samping kulkas.",
+    "opsi": [
+     {
+      "teks": "冷蔵庫の 上",
+      "arti": "atas kulkas",
+      "kenapa": "Salah: Tidak disebut."
+     },
+     {
+      "teks": "本棚の 上の 箱の 中",
+      "arti": "kotak di rak",
+      "kenapa": "Salah: Hanya pena."
+     },
+     {
+      "teks": "冷蔵庫の 横の かごの 中",
+      "arti": "keranjang samping kulkas",
+      "kenapa": "Benar."
+     },
+     {
+      "teks": "机の 引き出しの 中",
+      "arti": "laci meja",
+      "kenapa": "Salah: Tidak ada."
+     }
+    ]
+   },
+   "ref": "Shirose (orisinal, diturunkan ke Irodori)",
+   "say": "家で 二人が 話しています。はさみは どこに ありますか。\n女：すみません、はさみは どこですか。\n男：机の 引き出しに ありませんか。\n女：ありません。\n男：じゃあ、本棚の 上の 箱は？\n女：箱の 中は ペンだけです。\n男：あ、さっき 台所で 使いました。冷蔵庫の 横の かごに 入れましたよ。\nはさみは どこに ありますか。",
+   "emo": "🎧",
+   "g": "rumah 🔎",
+   "pic": "jft-c24",
+   "img": "data/jft/gambar/jft-c24.webp",
+   "lv": "A2-N4"
+  }
+ ]
+}
