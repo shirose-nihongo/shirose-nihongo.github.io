@@ -1,46 +1,46 @@
 # FT23 Rumah & lingkungan
-V|arti|「この 部屋は 家具付きです」と 同じ 意味は どれですか。|部屋に はじめから 家具が あります。~Kamar sudah berperabot.~家具付き.|家具を 自分で 買わなければ なりません。~Harus beli sendiri.~Kebalikannya.|家具を 置いては いけません。~Dilarang menaruh.~Tidak sesuai.|家具の 店が 近くに あります。~Dekat toko perabot.~Tidak sesuai.
+V|arti|「この へやには はじめから つくえや ベッドが あります」と 同じ 意味は どれですか。|自分で つくえや ベッドを 買わなくても いいです。~Tidak perlu beli sendiri.~はじめから ある = sudah tersedia.|つくえや ベッドを 買わなければ なりません。~Harus beli.~Artinya kebalikan.|この へやには 何も ありません。~Kamar kosong.~Artinya kebalikan.|つくえや ベッドを 売って います。~Dijual.~Tidak sesuai.
 @|rumah 🛋️
-V|arti|「となりの 人と 顔見知りに なりました」と 同じ 意味は どれですか。|会えば あいさつする くらいの 知り合いに なりました。~Jadi kenal wajah.~顔見知り.|とても 親しい 友だちに なりました。~Sahabat dekat.~Terlalu dekat.|顔を 忘れて しまいました。~Lupa wajah.~Kebalikannya.|けんかを しました。~Bertengkar.~Tidak sesuai.
+V|arti|「となりの 人とは、会ったら あいさつを します」と 同じ 意味は どれですか。|となりの 人の 顔は 知って います。~Saya kenal wajah tetangga.~あいさつする = saling menyapa.|となりの 人に 会った ことが ありません。~Belum pernah bertemu.~Artinya kebalikan.|となりの 人と いっしょに 住んで います。~Tinggal bersama.~Hanya tetangga.|となりの 人は ひっこしました。~Sudah pindah.~Tidak disebut.
 @|rumah 🙂|jft-h32
-V|arti|「水道代は 家賃に 含まれて います」と 同じ 意味は どれですか。|水道の お金を 別に 払わなくても いいです。~Air sudah termasuk sewa.~含まれる.|水道の お金は 別に 払います。~Bayar terpisah.~Kebalikannya.|水道は 使えません。~Air tidak bisa.~Tidak sesuai.|家賃は ただです。~Sewa gratis.~Tidak sesuai.
-V|pakai|うるさいので、テレビの 音を（　）くれませんか。|小さくして~kecilkan~音を小さくする.|小さくなって~menjadi kecil~Intransitif.|低くて~rendah~Tidak bisa diikuti くれませんか.|少なくなって~berkurang~Tidak sesuai.
+V|arti|「水の お金は へやの お金に 入って います」と 同じ 意味は どれですか。|水の お金を べつに はらわなくても いいです。~Tidak perlu bayar air terpisah.~入って いる = sudah termasuk.|水の お金を べつに はらいます。~Bayar terpisah.~Artinya kebalikan.|へやの お金は いりません。~Sewa gratis.~Tidak sesuai.|水は 使えません。~Air tidak bisa dipakai.~Tidak sesuai.
+V|pakai|うるさいので、テレビの 音を（　）くれませんか。|小さくして~kecilkan~音を 小さくする = mengecilkan suara.|大きくして~besarkan~Makin berisik.|明るくして~terangkan~Untuk cahaya.|長くして~panjangkan~Tidak cocok.
 @|rumah 📺|jft-h33
-V|pakai|雨が 降りそうなので、洗濯物を（　）ください。|取り込んで~masukkan jemuran~洗濯物を取り込む.|取り替えて~tukar~Tidak sesuai.|取り出して~keluarkan~Dari dalam wadah.|受け取って~terima~Tidak sesuai.
+V|pakai|雨が ふりそうなので、せんたくした ふくを（　）ください。|入れて~masukkan~入れる = memasukkan ke dalam.|出して~keluarkan~Akan kehujanan.|着て~pakai~Tidak cocok.|あらって~cuci~Sudah dicuci.
 @|rumah 🌧️|jft-k11
-V|pakai|このシャワーは お湯が 出るまで 少し 時間が（　）。|かかります~memakan waktu~時間がかかる.|とまります~berhenti~Tidak sesuai.|のびます~memanjang~Tidak sesuai.|すぎます~berlalu~Perlu が konteks lain.
+V|pakai|おゆが 出るまで、少し 時間が（　）。|かかります~memakan waktu~時間が かかる.|かかえます~memeluk~Tidak cocok.|かえります~pulang~Tidak cocok.|かります~meminjam~Tidak cocok.
 @|rumah 🚿
-V|baca|「【玄関】で くつを ぬいで ください。」【玄関】の 読み方は どれですか。|げんかん~pintu masuk~玄 = げん, 関 = かん.|けんかん~bacaan keliru~玄 = げん.|げんがん~bacaan keliru~関 = かん.|げんきん~uang tunai~Itu 現金.
+V|baca|「アパートの【入口】は こちらです。」【入口】の 読み方は どれですか。|いりぐち~pintu masuk~入口 = いりぐち.|いりくち~bacaan keliru~口 di sini dibaca ぐち.|でぐち~pintu keluar~Itu 出口.|はいりぐち~bacaan keliru~Dibaca いりぐち.
 @|genkan 🚪|jft-h37
-V|baca|「毎月の【光熱費】は どのくらいですか。」【光熱費】の 読み方は どれですか。|こうねつひ~biaya listrik dan gas~光熱費 = こうねつひ.|こうねつび~bacaan keliru~費 = ひ.|ひかりねつひ~bacaan keliru~光 di sini こう.|こうつうひ~biaya transport~Itu 交通費.
-V|baca|「この 町は【静か】で、住みやすいです。」【静か】の 読み方は どれですか。|しずか~tenang~静か = しずか.|せいか~hasil~Itu 成果.|しすか~bacaan keliru~Bersuara ず.|にぎやか~ramai~Itu 賑やか.
+V|baca|「夜は【電気】を つけます。」【電気】の 読み方は どれですか。|でんき~lampu/listrik~電気 = でんき.|てんき~cuaca~Itu 天気.|でんけ~bacaan keliru~気 dibaca き.|でんわ~telepon~Itu 電話.
+V|baca|「この【町】は しずかです。」【町】の 読み方は どれですか。|まち~kota~町 = まち.|むら~desa~Itu 村.|いえ~rumah~Itu 家.|みち~jalan~Itu 道.
 @|taman 🏘️
-V|tulis|「夜は カーテンを【しめます】。」【しめます】を 漢字で 書くと どれですか。|閉めます~menutup~閉める.|開めます~tulisan keliru~開 = membuka.|間めます~tulisan keliru~間 = sela.|関めます~tulisan keliru~関 = hubungan.
+V|tulis|「この 町に【すんで】います。」【すんで】を 漢字で 書くと どれですか。|住んで~tinggal~住む = tinggal.|主んで~tulisan keliru~主 artinya utama.|注んで~tulisan keliru~注 dipakai di 注意.|休んで~beristirahat~Itu dibaca やすんで.
 @|rumah 🪟|jft-k06
-V|tulis|「エアコンを【けして】から 出かけます。」【けして】を 漢字で 書くと どれですか。|消して~mematikan~消す.|削して~tulisan keliru~削 = mengikis.|硝して~tulisan keliru~硝 = salpeter.|清して~tulisan keliru~清 = bersih.
-V|tulis|「あたらしい 家に【ひっこします】。」【ひっこします】を 漢字で 書くと どれですか。|引っ越します~pindah rumah~引っ越す.|引っ超します~tulisan keliru~超 = melampaui.|弓っ越します~tulisan keliru~弓 = busur.|引っ起します~tulisan keliru~起 = bangun.
+V|tulis|「朝は まどを【あけます】。」【あけます】を 漢字で 書くと どれですか。|開けます~membuka~開ける = membuka.|間けます~tulisan keliru~間 artinya antara.|聞けます~bisa mendengar~Itu dibaca きけます.|問けます~tulisan keliru~問 artinya pertanyaan.
+V|tulis|「新しい 家は【ひろい】です。」【ひろい】を 漢字で 書くと どれですか。|広い~luas~広い = luas.|店い~tulisan keliru~店 artinya toko.|古い~lama~Itu dibaca ふるい.|白い~putih~Itu dibaca しろい.
 @|rumah 📦|jft-k14
-L|ガスの会社の人が説明しています。|女：ガスのにおいがしたら、まず窓を大きく開けてください。火は絶対に使わないでください。それから、換気扇のスイッチにもさわらないでください。そのあと、外に出て、私どもにお電話ください。|ガスの においが したら、まず 何を しますか。|窓を 開ける~buka jendela~Langkah pertama.|換気扇を 回す~nyalakan exhaust~Berbahaya.|部屋の 中で 電話する~telepon di dalam~Harus keluar.|火を 消すために 水を かける~siram air~Tidak disebut.
+L|ガスの会社の人が説明しています。|女：ガスの においが したら、まず まどを あけて ください。火は 使わないで ください。そのあと、外で 電話して ください。|ガスの においが したら、まず 何を しますか。|まどを あける~membuka jendela~Ada kata まず.|電気を つける~menyalakan listrik~Tidak disarankan.|へやの 中で 電話する~menelepon di dalam~Telepon dari luar.|火を 使う~memakai api~Dilarang.
 @|rumah 🔥
-L|アパートの廊下で話しています。|男：こんにちは。隣に引っ越してきたグエンです。これ、つまらない物ですが。 / 女：まあ、ご丁寧にありがとうございます。 / 男：あの、ごみの出し方を教えていただけませんか。 / 女：ええ。紙がありますから、あとで持って行きますね。 / 男：助かります。|女の人は このあと 何を しますか。|ごみの 出し方の 紙を 持って 行く~mengantar lembar aturan sampah~Janjinya.|ごみを 代わりに 出す~membuangkan sampah~Tidak.|贈り物を 返す~mengembalikan hadiah~Diterima.|市役所へ 行く~ke kantor kota~Tidak.
+L|アパートのろうかで話しています。|男：となりに 来た グエンです。ごみの 出し方を 教えて ください。 / 女：ごみの 紙が ありますから、あとで 持って 行きます。 / 男：ありがとうございます。|女の人は このあと 何を しますか。|ごみの 出し方の 紙を 持って 行く~mengantarkan kertas aturan sampah~Itu janjinya.|ごみを かわりに 出す~membuangkan sampah~Tidak disebut.|プレゼントを かえす~mengembalikan hadiah~Tidak disebut.|市やくしょへ 行く~ke balai kota~Tidak disebut.
 @|rumah 🎁|jft-h32
-L|家で妻が夫に話しています。|女：ねえ、台所の電気がつかないの。 / 男：電球じゃない？ / 女：きのう新しいのに替えたばかりよ。 / 男：えっ、そうなの。じゃあ、ほかの部屋はつく？ / 女：居間もだめなの。 / 男：それなら、ブレーカーが落ちたんだ。見てくるよ。|男の人は このあと 何を 見ますか。|ブレーカー~sekring/breaker~Dua ruangan mati.|台所の 電球~bohlam dapur~Baru diganti.|居間の 窓~jendela~Tidak.|電気代の 紙~tagihan~Tidak.
+L|家でつまがおっとに話しています。|女：台所の 電気が つきません。となりの へやも つきません。 / 男：じゃあ、ブレーカーですね。見て 来ます。|男の人は このあと 何を 見ますか。|ブレーカー~sakelar utama~Ia akan memeriksanya.|台所の 電気~lampu dapur~Dua ruangan mati.|となりの へやの まど~jendela~Tidak sesuai.|電気の お金の 紙~tagihan listrik~Tidak disebut.
 @|rumah 💡|jft-c24
-L|不動産屋に電話しています。|男：二階の部屋を見たいんですが、土曜日は空いていますか。 / 女：土曜日は午前10時と午後3時が空いております。 / 男：午前は仕事なんです。午後3時は何分ぐらいかかりますか。 / 女：30分ほどです。 / 男：4時から用事があるので、ちょうどいいです。それでお願いします。|部屋は いつ 見ますか。|土曜日の 午後3時~Sabtu jam 15~Pilihannya.|土曜日の 午前10時~Sabtu jam 10~Bekerja.|土曜日の 午後4時~jam 16~Ada urusan.|日曜日の 午後~Minggu~Tidak.
+L|不動産屋に電話しています。|女：土曜日は、午前10時と 午後3時が いいです。 / 男：午前は 仕事です。じゃあ、3時に おねがいします。|へやは いつ 見ますか。|土曜日の 午後3時~Sabtu jam 3 sore~Itu yang dipilih.|土曜日の 午前10時~Sabtu jam 10~Ia bekerja.|土曜日の 午後4時~Sabtu jam 4~Tidak ditawarkan.|日曜日の 午後~Minggu sore~Tidak disebut.
 @|telepon 🏠|jft-c03
-L|アパートの前で住人が話しています。|女：あしたの朝、この道で工事があるそうですよ。 / 男：車を出せなくなりますね。何時からですか。 / 女：9時からです。 / 男：私は8時に出るので、大丈夫です。帰りは？ / 女：5時には終わるそうです。|男の人は あしたの 朝 車を 出せますか。|出せる。工事の 前に 出るから~bisa karena berangkat sebelum mulai~8 < 9.|出せない。工事が あるから~tidak bisa~Berangkat lebih pagi.|5時まで 出せない~sampai jam 5~Tidak.|歩いて 行く~jalan kaki~Tidak.
+L|アパートの前で住人が話しています。|女：あしたは 9時から、この 道で 工事が あります。 / 男：私は 8時に 車で 出ます。だいじょうぶです。|男の人は あしたの 朝 車を 出せますか。|出せる。工事の 前に 出るから~bisa, karena berangkat sebelum pekerjaan~Ia berangkat jam 8.|出せない。工事が あるから~tidak bisa~Pekerjaan mulai jam 9.|5時まで 出せない~tidak bisa sampai jam 5~Tidak sesuai.|歩いて 行く~jalan kaki~Ia naik mobil.
 @|rumah 🚧|jft-c23
-L|大家さんが住人に話しています。|女：夏の間、ベランダで花火をする人がいるんだけど、このアパートではできないの。 / 男：近くの公園ならいいですか。 / 女：公園も禁止なのよ。川の広場なら、夜9時まではいいそうよ。 / 男：わかりました。|花火が できるのは どこですか。|川の 広場~lapangan sungai~Sampai jam 9.|ベランダ~balkon~Dilarang.|近くの 公園~taman dekat~Dilarang.|アパートの 前~depan apartemen~Dilarang.
+L|大家さんが住人に話しています。|女：ベランダで 花火は できません。 / 男：近くの こうえんは いいですか。 / 女：こうえんも だめです。川の ひろい ところは、夜9時まで いいです。|花火が できるのは どこですか。|川の ひろい ところ~tanah lapang tepi sungai~Satu-satunya yang boleh.|ベランダ~beranda~Dilarang.|近くの こうえん~taman~Dilarang.|アパートの 前~depan apartemen~Tidak disebut.
 @|rumah 🎇|jft-c23
-L|管理人室の放送です。|男：住人の皆様にお知らせします。宅配ボックスが故障しています。修理は金曜日の予定です。それまでの間、お荷物は部屋で直接お受け取りいただくか、再配達をお頼みください。|金曜日まで 荷物は どう しますか。|部屋で 受け取るか、もう一度 届けて もらう~terima di kamar atau antar ulang~Sesuai.|宅配ボックスに 入れる~masukkan ke boks~Rusak.|管理人室で 受け取る~di ruang pengelola~Tidak disebut.|郵便局へ 取りに 行く~ambil di pos~Tidak disebut.
+L|管理人室のほうそうです。|男：にもつを 入れる はこが こわれました。金曜日に なおします。それまで、へやで もらうか、もう一度 来て もらって ください。|金曜日まで にもつは どう しますか。|へやで もらうか、もう一度 来て もらう~terima di kamar atau minta antar ulang~Dua cara yang disebut.|はこに 入れる~masuk ke loker~Rusak.|かんりの へやで もらう~ambil di ruang pengelola~Tidak disebut.|ゆうびんきょくへ とりに 行く~ambil di kantor pos~Tidak disebut.
 @|rumah 📦|jft-c30
-L|友だちが部屋の掃除を手伝っています。|女：この本の箱、どこに置く？ / 男：本はあとで売るから、玄関の近くに置いて。 / 女：こっちの服は？ / 男：それは捨てないで。夏の服だから、押し入れの上に入れて。 / 女：わかった。|女の人は 服の 箱を どこに 入れますか。|押し入れの 上~atas lemari dinding~Sesuai.|玄関の 近く~dekat pintu~Untuk buku.|ごみ置き場~tempat sampah~Jangan dibuang.|ベッドの 下~bawah kasur~Tidak.
+L|友だちがへやのそうじをてつだっています。|女：この ふくの はこは どこに おきますか。 / 男：夏の ふくです。すてないで ください。おしいれの 上に 入れて ください。|女の人は 服の はこを どこに 入れますか。|おしいれの 上~di atas lemari dinding~Itu tempat untuk baju.|げんかんの 近く~dekat pintu masuk~Tidak disebut untuk baju.|ごみの 場所~tempat sampah~Jangan dibuang.|ベッドの 下~bawah ranjang~Tidak disebut.
 @|rumah 👕|jft-c24
-L|市の水道の人が電話で説明しています。|男：水もれの修理は、道の下なら市が行います。家の中でしたら、市が決めた工事の会社にご連絡いただくことになります。 / 女：台所の下なんです。 / 男：では、会社の一覧をメールでお送りします。|女の人は このあと どう しますか。|一覧の 工事の 会社に 連絡する~hubungi kontraktor dari daftar~Bocor di dalam rumah.|市の 修理を 待つ~menunggu dari kota~Hanya di bawah jalan.|自分で 直す~perbaiki sendiri~Tidak.|大家さんの 家へ 行く~ke rumah pemilik~Tidak disebut.
+L|市の水道の人が電話で説明しています。|男：台所の 水の もんだいは、市では なおしません。工事の 会社の 名前を メールで 送ります。そこに 電話して ください。|女の人は このあと どう しますか。|メールの 工事の 会社に 電話する~menelepon perusahaan dari daftar~Itu petunjuknya.|市の 工事を 待つ~menunggu kota~Kota tidak memperbaiki.|自分で なおす~memperbaiki sendiri~Tidak disarankan.|大家さんの 家へ 行く~ke rumah pemilik~Tidak disebut.
 @|telepon 🚰|jft-c03
-L|姉と弟が話しています。|男：お母さんの誕生日、プレゼント何にする？ / 女：エプロンは？ / 男：去年あげたよ。 / 女：あ、そうか。じゃあ、部屋に置く花は？ / 男：いいね。それにしよう。|プレゼントは 何に しましたか。|花~bunga~Disepakati.|エプロン~celemek~Sudah tahun lalu.|かばん~tas~Tidak disebut.|服~baju~Tidak disebut.
+L|姉と弟が話しています。|男：お母さんの プレゼントは エプロンに しますか。 / 女：エプロンは 去年 あげました。花は どうですか。 / 男：いいですね。|プレゼントは 何に しましたか。|花~bunga~Disetujui.|エプロン~celemek~Sudah tahun lalu.|かばん~tas~Tidak disebut.|ふく~baju~Tidak disebut.
 @|rumah 💐|jft-c24
-L|ごみ置き場で話しています。|男：これは燃えるごみですか。 / 女：ペットボトルは違いますよ。ふたを取って、水曜日に出してください。|ペットボトルは どう しますか。|ふたを 取って、水曜日に 出す~lepas tutup, buang Rabu~Sesuai.|燃える ごみの 日に 出す~hari sampah bakar~Salah.|ふたを つけたまま 出す~dengan tutup~Salah.|いつでも 出せる~kapan saja~Salah.
+L|ごみおき場で話しています。|男：これは もえる ごみですか。 / 女：いいえ。ペットボトルは、上の ふたを とって、水曜日に 出して ください。|ペットボトルは どう しますか。|ふたを とって、水曜日に 出す~lepas tutup, buang hari Rabu~Sesuai penjelasan.|もえる ごみの 日に 出す~hari sampah terbakar~Bukan sampah terbakar.|ふたを つけたまま 出す~tetap bertutup~Tutup harus dilepas.|いつでも 出す~kapan saja~Harus Rabu.
 @|rumah ♻️
-L|町内会の人が話しています。|女：来月の防災訓練は、第一日曜日の10時からです。小学校の校庭で行います。参加できる人は、軍手と飲み物を持って来てください。雨の場合は体育館に変わります。|雨の 日は どこで しますか。|体育館~gedung olahraga~Sesuai.|校庭~lapangan sekolah~Bila tidak hujan.|公園~taman~Tidak.|中止~batal~Tidak batal.
+L|ちょうないかいの人が話しています。|女：来月の じしんの れんしゅうは、小学校の 外で します。雨の ときは、たいいくかんに かわります。|雨の 日は どこで しますか。|たいいくかん~gedung olahraga~Tempat saat hujan.|学校の 外~halaman luar~Untuk hari cerah.|こうえん~taman~Tidak disebut.|しない~dibatalkan~Hanya pindah tempat.
 @|taman 🧯

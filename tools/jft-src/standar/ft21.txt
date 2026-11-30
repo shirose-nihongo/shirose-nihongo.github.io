@@ -1,45 +1,45 @@
 # FT21 Kantor & kerja
-V|arti|「あしたは 代わりに 出勤します」と 同じ 意味は どれですか。|ほかの 人の かわりに 会社へ 行きます。~Besok masuk menggantikan orang.~代わりに出勤.|あしたは 会社を 休みます。~Besok libur.~Kebalikannya.|あしたは 早く 会社を 出ます。~Pulang cepat.~Itu 早退.|会社を かわります。~Pindah perusahaan.~Itu 転職.
+V|arti|「あしたは ほかの 人の かわりに 働きます」と 同じ 意味は どれですか。|あしたは ほかの 人の 仕事を します。~Menggantikan orang lain.~かわりに = menggantikan.|あしたは ほかの 人が 私の 仕事を します。~Orang lain menggantikan saya.~Terbalik.|あしたは 休みます。~Besok libur.~Justru bekerja.|あしたは 一人で 帰ります。~Pulang sendiri.~Tidak sesuai.
 @|kantor 🔁|jft-c01
-V|arti|「この 件は わたしが 引き受けます」と 同じ 意味は どれですか。|この 仕事は わたしが します。~Saya yang tangani.~引き受ける.|この 仕事は ことわります。~Saya tolak.~Itu 断る.|この 仕事は ほかの 人に たのみます。~Minta orang lain.~Tidak sesuai.|この 話は 聞きました。~Sudah dengar.~Tidak sesuai.
+V|arti|「この 仕事は わたしが します」と 同じ 意味は どれですか。|この 仕事は わたしに まかせて ください。~Serahkan pada saya.~まかせて = percayakan.|この 仕事は あなたが して ください。~Kamu yang kerjakan.~Terbalik.|この 仕事は しません。~Tidak dikerjakan.~Artinya kebalikan.|この 仕事は おわりました。~Sudah selesai.~Belum dikerjakan.
 @|kantor 🙋 bos
-V|arti|「念のため、もう一度 確認します」と 同じ 意味は どれですか。|まちがいが ないように、もう一度 見ます。~Cek lagi untuk berjaga-jaga.~念のため.|まちがいが あったので、直します。~Memperbaiki kesalahan.~Belum tentu ada.|一回だけ 確認します。~Sekali saja.~Tidak sesuai.|覚えるまで 読みます。~Baca sampai hafal.~Tidak sesuai.
-V|pakai|昼休みの 前に、この 仕事を（　）しまいましょう。|片付けて~selesaikan~仕事を片付ける.|片付いて~beres (sendiri)~Intransitif.|傾けて~memiringkan~Tidak sesuai.|預かって~menerima titipan~Tidak sesuai.
+V|arti|「まちがいが ないように、もう一度 見ます」と 同じ 意味は どれですか。|正しいか どうか、また しらべます。~Mengecek ulang.~もう一度 = sekali lagi.|まちがいを たくさん 作ります。~Membuat kesalahan.~Tidak sesuai.|もう 見なくても いいです。~Tidak perlu lihat.~Artinya kebalikan.|はじめて 見ます。~Baru pertama.~Ini yang kedua.
+V|pakai|昼休みの 前に、この 仕事を（　）しまいましょう。|して~kerjakan~してしまう = menyelesaikan.|ねて~tidur~Tidak cocok dengan 仕事を.|着て~pakai baju~Tidak cocok.|およいで~berenang~Tidak cocok.
 @|kantor 🗂️|jft-k27
-V|pakai|お客様が いらっしゃったら、会議室に ご（　）します。|案内~antar/pandu~ご案内する.|紹介~memperkenalkan~Untuk mengenalkan orang.|招待~mengundang~Sudah datang.|注文~memesan~Tidak sesuai.
+V|pakai|おきゃくさんを かいぎの へやに（　）します。|ごあんない~antar~ごあんないする = mengantar tamu.|ごちゅうい~peringatan~Tidak cocok.|ごりょこう~perjalanan~Tidak cocok.|ごはん~nasi~Tidak cocok.
 @|kantor 🤝|jft-h17
-V|pakai|毎朝、その 日の 予定を みんなで（　）します。|共有~berbagi info~予定を共有する.|共通~kesamaan~Bukan kata kerja.|公開~publikasi~Untuk umum.|交代~bergantian~Tidak sesuai.
+V|pakai|毎朝、今日の よていを みんなに（　）ます。|話し~bicarakan~よていを 話す = menyampaikan jadwal.|聞こえ~terdengar~Tidak cocok.|歩き~berjalan~Tidak cocok.|すわり~duduk~Tidak cocok.
 @|kantor 📆|jft-k04
-V|baca|「【残り】の 仕事は あした します。」【残り】の 読み方は どれですか。|のこり~sisa~残り = のこり.|あまり~sisa/tidak terlalu~Tulisannya 余り.|ざんり~bacaan keliru~残 di sini のこ.|もどり~kembali~Itu 戻り.
-V|baca|「【担当】の 者を 呼んで まいります。」【担当】の 読み方は どれですか。|たんとう~penanggung jawab~担 = たん, 当 = とう.|たんどう~bacaan keliru~当 = とう.|だんとう~bacaan keliru~担 = たん.|とうばん~giliran piket~Itu 当番.
+V|baca|「【仕事】は 9時からです。」【仕事】の 読み方は どれですか。|しごと~pekerjaan~仕事 = しごと.|しこと~bacaan keliru~Bunyinya ご.|じごと~bacaan keliru~Bunyi awal し.|しごど~bacaan keliru~Bunyi akhir と.
+V|baca|「【会社】は 駅の 近くです。」【会社】の 読み方は どれですか。|かいしゃ~perusahaan~会社 = かいしゃ.|がいしゃ~bacaan keliru~Bunyi awal か.|かいじゃ~bacaan keliru~Bunyinya しゃ.|かいしや~bacaan keliru~しゃ ditulis kecil.
 @|loket 🧑‍💼 staf
-V|baca|「【資料】を 20部 印刷します。」【資料】の 読み方は どれですか。|しりょう~materi/dokumen~資 = し, 料 = りょう.|ざいりょう~bahan~Itu 材料.|しりよう~bacaan keliru~料 = りょう.|きゅうりょう~gaji~Itu 給料.
+V|baca|「【社長】は 今、いません。」【社長】の 読み方は どれですか。|しゃちょう~direktur~社長 = しゃちょう.|しゃちょ~bacaan keliru~Dibaca panjang.|しゃじょう~bacaan keliru~長 dibaca ちょう.|てんちょう~kepala toko~Itu 店長.
 @|kantor 🖨️|jft-c02
-V|tulis|「道具を 使ったら、元の 場所に【もどします】。」【もどします】を 漢字で 書くと どれですか。|戻します~mengembalikan~戻す.|房します~tulisan keliru~房 = kamar/rumpun.|扉します~tulisan keliru~扉 = daun pintu.|涙します~menangis~Dibaca なみだする.
+V|tulis|「どうぐを 元の ところに【もって】行きます。」【もって】を 漢字で 書くと どれですか。|持って~membawa~持つ = membawa.|待って~menunggu~Itu dibaca まって.|特って~tulisan keliru~特 artinya khusus.|時って~tulisan keliru~時 artinya waktu.
 @|pabrik 🧰|jft-c04
-V|tulis|「毎月の 売り上げを【ひょう】に します。」【ひょう】を 漢字で 書くと どれですか。|表~tabel~表 = ひょう.|票~kartu suara~Arti lain.|俵~karung~Dibaca たわら.|衣~pakaian~Dibaca ころも.
-V|tulis|「新しい 社員に 仕事を【てつだって】もらいます。」【てつだって】を 漢字で 書くと どれですか。|手伝って~membantu~手伝う.|手云って~tulisan keliru~伝 bukan 云.|手転って~tulisan keliru~転 = berguling.|手助って~tulisan keliru~手助け dibaca てだすけ.
-L|会社で上司と部下が話しています。|男：山本さん、この書類、日付が去年になっているよ。 / 女：あっ、本当だ。申し訳ありません。去年の書類を使って作ったので。 / 男：中の数字は合っていたから、そこだけ直せばいいよ。直したら、先に僕に見せてから送って。 / 女：はい、すぐに直します。|女の人は 直した 後、何を しますか。|上司に 見せる~tunjukkan ke atasan~Sebelum dikirim.|すぐ お客様に 送る~langsung kirim~Harus ditunjukkan dulu.|数字を 全部 直す~perbaiki angka~Sudah benar.|去年の 書類を 捨てる~buang~Tidak.
+V|tulis|「この 店は パンも【うって】います。」【うる】を 漢字で 書くと どれですか。|売って~menjual~売る = menjual.|買って~membeli~Itu dibaca かって.|読って~tulisan keliru~読 artinya membaca.|元って~tulisan keliru~元 artinya asal.
+V|tulis|「6時に うちへ【かえります】。」【かえります】を 漢字で 書くと どれですか。|帰ります~pulang~帰る = pulang.|切ります~memotong~Itu dibaca きります.|入ります~masuk~Itu dibaca はいります.|売ります~menjual~Itu dibaca うります.
+L|会社でじょうしとぶかが話しています。|男：この 紙は、日が まちがって いますよ。 / 女：すみません。 / 男：そこだけ なおして ください。それから、送る 前に 私に 見せて ください。 / 女：はい。|女の人は なおした 後、何を しますか。|上の 人に 見せる~menunjukkan ke atasan~Setelah diperbaiki, tunjukkan dulu.|すぐ おきゃくさんに 送る~langsung kirim~Harus ditunjukkan dulu.|かず字を ぜんぶ なおす~memperbaiki semua angka~Hanya tanggal.|前の 紙を すてる~membuang kertas lama~Tidak disebut.
 @|kantor 📄 bos|jft-c05
-L|工場で朝、話しています。|女：今日から二番のラインに入ってもらいます。 / 男：一番じゃないんですか。 / 女：一番は機械の調整で、昼まで止まっているんです。 / 男：では、昼からは一番に戻りますか。 / 女：いいえ、今日は一日、二番でお願いします。|男の人は 今日、どこで 働きますか。|一日中 二番の ライン~jalur 2 seharian~Sesuai.|午前は 二番、午後は 一番~pagi 2 sore 1~Tidak kembali.|一日中 一番の ライン~jalur 1~Dikalibrasi.|昼まで 休む~libur sampai siang~Tidak.
+L|工場で朝、話しています。|女：今日は 2ばんで 働いて ください。1ばんの きかいは 昼まで 止まります。 / 男：昼からは 1ばんですか。 / 女：いいえ。今日は ずっと 2ばんです。|男の人は 今日、どこで 働きますか。|一日中 2ばん~di jalur 2 seharian~Sesuai jawaban terakhir.|午前は 2ばん、午後は 1ばん~pindah siang~Ditolak.|一日中 1ばん~di jalur 1~Mesinnya berhenti.|昼まで 休む~istirahat~Tetap bekerja.
 @|pabrik 🏭
-L|会社で二人が話しています。|男：えっ、佐藤さん、来月で会社をやめるんですか。 / 女：ええ。国の両親の仕事を手伝うことにしたそうです。 / 男：そうなんですか。寂しくなりますね。 / 女：それで、みんなで何か贈りたいんです。一人500円でいいですか。 / 男：もちろんです。今、払いますね。|男の人は このあと 何を しますか。|500円を 払う~membayar 500 yen~Iuran hadiah.|佐藤さんに 電話する~telepon~Tidak.|贈り物を 買いに 行く~beli hadiah~Tidak diminta.|会社を やめる~resign~Itu Sato.
+L|会社で二人が話しています。|女：佐藤さんは 来月、会社を やめます。みんなで プレゼントを あげます。一人 500円です。 / 男：わかりました。今、はらいます。|男の人は このあと 何を しますか。|500円を はらう~membayar 500 yen~Ia bilang bayar sekarang.|佐藤さんに 電話する~menelepon Sato~Tidak disebut.|プレゼントを 買いに 行く~membeli hadiah~Tidak diminta.|会社を やめる~berhenti kerja~Itu Sato.
 @|kantor 🎁|jft-c01
-L|店で店長がアルバイトの男の人に話しています。|女：最近、お客さんから、レジで待つ時間が長いと言われているの。 / 男：昼は特に混みますね。 / 女：それで、昼の12時から1時は、品物を並べるのをやめて、レジを二人にしようと思って。 / 男：わかりました。並べる仕事は午前中に終わらせます。|男の人は 昼の 時間に 何を しますか。|レジの 仕事~jaga kasir~Dua orang di kasir.|品物を 並べる~menata barang~Dipindah ke pagi.|休憩する~istirahat~Tidak disebut.|掃除する~bersih-bersih~Tidak.
+L|店で店長がアルバイトの男の人に話しています。|女：昼は おきゃくさんが 多いです。12時から 1時は、レジを 二人に します。物を ならべないで ください。 / 男：わかりました。午前中に ならべます。|男の人は 昼の 時間に 何を しますか。|レジの 仕事~tugas kasir~Siang ia membantu di kasir.|物を ならべる~menata barang~Dikerjakan pagi.|休む~istirahat~Tidak disebut.|そうじする~bersih-bersih~Tidak disebut.
 @|toko 🛒 bos
-L|会社に電話がかかってきました。|女：はい、ひかり商事でございます。 / 男：山川建設の中村と申します。小林さんはいらっしゃいますか。 / 女：申し訳ございません、小林は本日お休みをいただいております。 / 男：では、あすの打ち合わせの時間を確認したいと伝えていただけますか。 / 女：かしこまりました。あす出社しましたら、お電話するように申し伝えます。|女の人は 小林さんに 何を 伝えますか。|中村さんに 電話して ほしい こと~agar menelepon Nakamura~Sesuai janji.|打ち合わせが 中止に なった こと~rapat batal~Tidak.|中村さんが 今日 来る こと~datang hari ini~Tidak.|小林さんが 休む こと~Kobayashi libur~Itu sudah diketahui.
+L|会社に電話がかかってきました。|男：中村です。小林さんは いますか。 / 女：小林は 今日 休みです。 / 男：あしたの かいぎの 時間を 聞きたいです。 / 女：あした、小林から 電話します。|女の人は 小林さんに 何を つたえますか。|中村さんに 電話して ほしい こと~minta Kobayashi menelepon Nakamura~Perlu soal jam rapat.|かいぎが なく なった こと~rapat batal~Tidak disebut.|中村さんが 今日 来る こと~Nakamura datang~Tidak disebut.|小林さんが 休む こと~Kobayashi libur~Kobayashi sudah tahu.
 @|telepon 📞|jft-c03
-L|介護の施設で話しています。|男：午後の体操の時間、僕は何をすればいいですか。 / 女：初めてだから、前に立たなくていいですよ。車いすの方のそばにいて、一緒に手を動かしてください。 / 男：車いすを押して連れて行くのも僕ですか。 / 女：それは私がやります。|男の人は 体操の とき 何を しますか。|車いすの 人の そばで、一緒に 手を 動かす~gerak bersama di samping~Sesuai.|前に 立って 体操を 教える~memimpin senam~Tidak perlu.|車いすを 押して 連れて 行く~mendorong kursi roda~Tugas wanita.|部屋を 掃除する~bersih-bersih~Tidak.
+L|かいごの施設で話しています。|男：午後の たいそうで、何を しますか。 / 女：車いすの 人の となりで、いっしょに 手を 動かして ください。前に 立たなくても いいです。|男の人は たいそうの とき 何を しますか。|車いすの 人の となりで、いっしょに 手を 動かす~gerak tangan di samping pengguna kursi roda~Itu tugasnya.|前に 立って たいそうを 教える~mengajar di depan~Tidak perlu.|車いすを おして 行く~mendorong kursi roda~Tidak diminta.|へやを そうじする~membersihkan~Tidak disebut.
 @|rumah 🧓|jft-c08
-L|会社の放送です。|女：お知らせします。本日より、昼休みの時間が部署によって変わります。1階と2階の方は12時から、3階と4階の方は12時半からです。食堂の混雑を減らすためです。ご協力をお願いいたします。|3階の 人の 昼休みは 何時からですか。|12時半~12.30~Lantai 3-4.|12時~12.00~Lantai 1-2.|1時~13.00~Tidak.|11時半~11.30~Tidak.
+L|会社のほうそうです。|女：今日から 昼休みの 時間が かわります。1かいと 2かいの 人は 12時からです。3かいと 4かいの 人は 12時半からです。|3階の 人の 昼休みは 何時からですか。|12時半~12.30~Untuk lantai 3 dan 4.|12時~12.00~Untuk lantai 1 dan 2.|1時~13.00~Tidak disebut.|11時半~11.30~Tidak disebut.
 @|kantor 📢|jft-c30
-L|レストランの裏で話しています。|男：来月から、店の制服が新しくなるそうだね。 / 女：はい。サイズを聞かれました。 / 男：僕はまだ言っていないんだ。いつまで？ / 女：今週の金曜までに、事務所の紙に書くそうです。 / 男：じゃあ、帰る前に書いておこう。|男の人は いつ サイズを 書きますか。|今日 帰る 前~hari ini sebelum pulang~Niatnya.|金曜日の 後~setelah Jumat~Terlambat.|来月~bulan depan~Terlambat.|制服を 着た 後~setelah dipakai~Tidak.
+L|レストランのうらで話しています。|女：新しい 会社の ふくの サイズは、金曜日までに 紙に 書いて ください。 / 男：じゃあ、今日 帰る 前に 書きます。|男の人は いつ サイズを 書きますか。|今日 帰る 前~sebelum pulang hari ini~Itu rencananya.|金曜日の あと~setelah Jumat~Lewat batas.|来月~bulan depan~Terlambat.|ふくを 着た あと~setelah memakai~Tidak sesuai.
 @|makan 👕|jft-c07
-L|会社で二人が打ち合わせの準備をしています。|女：お客様は何人でしたっけ。 / 男：3人の予定でしたが、さっき一人増えると連絡がありました。こちらは私たち2人と部長です。 / 女：じゃあ、お茶は全部で。 / 男：あ、部長は急な用事で出られなくなったそうです。 / 女：わかりました。|お茶は いくつ 用意しますか。|6つ~6~Tamu 4 + 2 orang.|7つ~7~Bucho tidak jadi.|5つ~5~Tamu bertambah.|4つ~4~Hanya tamu.
+L|会社で二人がうち合わせのじゅんびをしています。|男：おきゃくさんは 3人でしたが、4人に なりました。こちらは 私たち 2人と ぶちょうです。あ、ぶちょうは 来ません。 / 女：わかりました。|お茶は いくつ 用意しますか。|6つ~6~4 tamu tambah 2 orang.|7つ~7~Kepala bagian tidak jadi ikut.|5つ~5~Itu hitungan sebelum tamu bertambah.|4つ~4~Itu tamu saja.
 @|kantor 🍵|jft-c02
-L|会社の帰りに話しています。|女：今度の日本語の試験、受けるの？ / 男：うん。会社が受験料を出してくれるって聞いたから。 / 女：えっ、本当？ / 男：合格した場合だけだけどね。結果の紙を総務に出せば、お金がもらえるんだ。 / 女：それはやる気が出るね。|お金を もらうには どう すれば いいですか。|合格して、結果の 紙を 総務に 出す~lulus lalu serahkan hasil~Syaratnya.|試験を 受けるだけで いい~cukup ikut~Harus lulus.|申し込みの 前に 総務に 頼む~minta dulu~Tidak.|上司に 受験料を 借りる~pinjam~Tidak.
+L|会社の帰りに話しています。|男：日本語の しけんの お金は、会社が はらいます。でも、うかった 人だけです。けっかの 紙を 会社の 人に 出すと、もらえます。|お金を もらうには どう すれば いいですか。|しけんに うかって、けっかの 紙を 出す~lulus lalu menyerahkan hasil~Dua syaratnya.|しけんを うけるだけ~cukup ikut ujian~Harus lulus.|しけんの 前に お金を たのむ~minta sebelum ujian~Tidak disebut.|上の 人に お金を かりる~meminjam~Tidak disebut.
 @|kantor 📚|jft-c01
-L|建設の現場で話しています。|男：この板、どこに運びますか。 / 女：あのトラックの横にお願い。でも一人で持たないで。長いから二人で。 / 男：じゃあ、田中さんを呼んで来ます。|男の人は このあと 何を しますか。|田中さんを 呼びに 行く~memanggil Tanaka~Agar berdua.|一人で 板を 運ぶ~angkat sendiri~Dilarang.|トラックを 運転する~menyetir~Tidak.|板を 切る~memotong~Tidak.
+L|建設のげんばで話しています。|男：この いたは どこに はこびますか。 / 女：あの トラックの よこです。長いので、二人で はこんで ください。 / 男：じゃあ、田中さんを よんで 来ます。|男の人は このあと 何を しますか。|田中さんを よびに 行く~memanggil Tanaka~Harus berdua.|一人で いたを はこぶ~mengangkat sendiri~Dilarang.|トラックを 運転する~menyetir~Tidak disebut.|いたを 切る~memotong~Tidak disebut.
 @|pabrik 🪵
-L|会社で社員が人事の人に聞いています。|男：引っ越したので、住所の変更をしたいんですが。 / 女：会社のシステムで入力してください。そのあと、交通費も変わる場合は、紙の書類も必要です。 / 男：駅が変わったので、交通費も変わります。 / 女：では、この書類もお願いします。|男の人は 何を しますか。|システムに 入力して、紙の 書類も 出す~input sistem dan serahkan dokumen~Karena transport berubah.|システムに 入力するだけ~input saja~Kurang.|紙の 書類だけ 出す~dokumen saja~Kurang.|何も しない~tidak~Salah.
+L|会社で社員が人事の人に聞いています。|男：ひっこしました。 / 女：会社の パソコンに 新しい 住所を 入れて ください。電車の お金が かわる 人は、紙も 出して ください。 / 男：駅が かわったので、お金も かわります。|男の人は 何を しますか。|パソコンに 入れて、紙も 出す~isi di komputer dan serahkan kertas~Ongkosnya berubah.|パソコンに 入れるだけ~komputer saja~Kertas juga perlu.|紙だけ 出す~kertas saja~Komputer juga perlu.|何も しない~tidak melakukan apa-apa~Harus melapor.
 @|kantor 🏠|jft-c01
