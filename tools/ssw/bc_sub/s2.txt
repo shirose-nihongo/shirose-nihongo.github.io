@@ -1,0 +1,450 @@
+== b2s4-q
+@PG
+Q Saat memegang sapu ruangan, ibu jari menekan ujung gagang. Apa alasannya?
+QJ {自在|じざい}ぼうきの{柄|え}の{先|さき}を{親指|おやゆび}で{押|お}さえる{理由|りゆう}は？
++ Jika ujung gagang terkena orang, ibu jari menjadi bantalan ~ {人|ひと}に{当|あ}たった{時|とき}、{親指|おやゆび}がクッションになる
+- Supaya ayunan sapu menjadi lebih lebar dan cepat saat dipakai menyapu ~ ほうきを{大|おお}きく{速|はや}く{振|ふ}れる
+- Supaya gagang tidak kotor terkena debu dari atas ~ {柄|え}の{先|さき}が{汚|よご}れないようにする
+- Supaya sapu bisa ditekan lebih kuat ke lantai ~ {床|ゆか}に{強|つよ}く{押|お}し{付|つ}けられる
+E Tujuannya keselamatan orang lain.
+EJ クッションになります。
+@PG
+Q Cara menyapu yang benar agar debu tidak beterbangan…
+QJ ほこりを{飛|と}ばさない{掃|は}き{方|かた}は？
++ Sapu tidak lepas dari lantai dan ujungnya ditekan sedikit saat berhenti ~ {床|ゆか}から{離|はな}さず、{止|と}める{時|とき}は{穂先|ほさき}を{少|すこ}し{押|お}さえる
+- Sapu diayun tinggi lalu dihentikan mendadak di udara ~ {高|たか}く{振|ふ}って{空中|くうちゅう}で{急|きゅう}に{止|と}める
+- Sapu diangkat pada setiap akhir sapuan supaya sampah lompat dengan sekali gerak ~ {掃|は}き{終|お}わりに{毎回|まいかい}{持|も}ち{上|あ}げる
+- Sapu dikibaskan kuat agar debu cepat berpindah ~ {強|つよ}くはらって{早|はや}く{移動|いどう}させる
+E Jangan diayun; tahan ujungnya saat berhenti.
+EJ {振|ふ}り{上|あ}げません。
+@PG
+Q Jalur menyapu ruangan yang benar…
+QJ {部屋|へや}の{掃|は}き{方|かた}の{順路|じゅんろ}は？
++ Mulai dari pintu masuk, dari tepi ke tengah, kumpulkan di satu titik tengah ~ {出入口|でいりぐち}から{始|はじ}め、{端|はし}から{中央|ちゅうおう}へ{掃|は}いて{一か所|いっかしょ}に{集|あつ}める
+- Mulai dari tengah, dari tengah ke tepi, kumpulkan di tiap sudut ~ {中央|ちゅうおう}から{端|はし}へ{掃|は}き、{各|かく}すみに{集|あつ}める
+- Mulai dari pintu masuk, dari tengah ke tepi, kumpulkan di pintu ~ {出入口|でいりぐち}から{中央|ちゅうおう}を{先|さき}に{掃|は}き、ドアに{集|あつ}める
+- Mulai dari sudut terjauh, bebas arah, kumpulkan di beberapa titik ~ {奥|おく}から{自由|じゆう}に{掃|は}き、{何|なん}か{所|しょ}かに{集|あつ}める
+E Dari pintu masuk, tepi ke tengah, satu titik.
+EJ {端|はし}から{中央|ちゅうおう}へです。
+@PG
+Q Kamu menyapu tepi dinding. Hal yang diperhatikan…
+QJ {壁|かべ}ぎわを{掃|は}く{時|とき}の{注意点|ちゅういてん}は？
++ Sudut sapu sekitar 45° dan jangan mengenai plint dinding ~ {約|やく}45{度|ど}にして{幅木|はばき}に{当|あ}てない
+- Sudut sapu sekitar 90° dan plint dipakai sebagai sandaran ~ {約|やく}90{度|ど}にして{幅木|はばき}に{当|あ}てながら{進|すす}む
+- Sudut sapu sekitar 10° dan plint ikut digosok kuat ~ {約|やく}10{度|ど}にして{幅木|はばき}も{強|つよ}くこする
+- Sapu diangkat sedikit agar ujung bulu tidak menyentuh lantai ~ {穂先|ほさき}を{床|ゆか}から{浮|う}かせる
+E Sekitar 45°, hati-hati plint.
+EJ 45{度|ど}で{幅木|はばき}に{注意|ちゅうい}します。
+@PG
+Q Saat membersihkan tangga, di mana barang ditaruh?
+QJ {階段|かいだん}{掃除|そうじ}の{時|とき}、{道具|どうぐ}はどこに{置|お}くか。
++ Di sudut, yaitu dasar tangga, bukan di jalur lalu lalang ~ {通|とお}り{道|みち}ではなく、{階段|かいだん}の{下|した}の{隅|すみ}
+- Di anak tangga tengah supaya mudah dijangkau ~ {取|と}りやすい{中央|ちゅうおう}の{段|だん}
+- Di anak tangga paling atas yang menghadap pintu ~ ドアに{面|めん}した{一番|いちばん}{上|うえ}の{段|だん}
+- Di jalur lewat asalkan diberi jarak satu langkah dari orang yang lewat ~ {一歩|いっぽ}{空|あ}ければ{通|とお}り{道|みち}でもよい
+E Jangan taruh apa pun di jalur lalu lalang.
+EJ {隅|すみ}に{置|お}きます。
+@PG
+Q Pengki sudah terisi, tetapi masih ada sampah tersisa di garis pinggirnya. Yang dilakukan…
+QJ ちりとりの{手前|てまえ}にごみが{残|のこ}った。どうする？
++ Pengki tidak diangkat dulu; ulangi gerakan memasukkan sampai tidak tersisa ~ ちりとりを{上|あ}げずに、{残|のこ}らなくなるまで{同|おな}じ{動|うご}きを{繰|く}り{返|かえ}す
+- Pengki diangkat tinggi lalu sisa sampah disapu ke udara lalu dibuang bersama angin ~ ちりとりを{高|たか}く{上|あ}げて{残|のこ}りを{掃|は}き{上|あ}げる
+- Sisa sampah disebarkan ke tepi supaya tidak mencolok ~ {残|のこ}りを{端|はし}に{広|ひろ}げて{目立|めだ}たなくする
+- Sisa sampah ditinggal karena jumlahnya hanya sedikit ~ {少|すく}ないのでそのままにする
+E Jika pengki diangkat, sampah tersisa.
+EJ {残|のこ}らないまで{繰|く}り{返|かえ}します。
+@MB B
+Q Sapu ruangan dipakai untuk tempat yang sulit dikerjakan Dust Cloth, misalnya lantai batu dan tangga.
+QJ {自在|じざい}ぼうきは、{石|いし}の{床|ゆか}や{階段|かいだん}などに{使|つか}う。
+E Benar. Juga keramik bercelah.
+EJ ○。
+@MB S
+Q Sampah tangga sebaiknya dijatuhkan ke bawah dengan sapuan cepat dari tepi anak tangga.
+QJ {階段|かいだん}のごみは、{端|はし}から{勢|いきお}いよく{下|した}に{落|お}とす。
+E Salah. Kumpulkan di tengah lalu jatuhkan perlahan.
+EJ ×。{中央|ちゅうおう}に{集|あつ}めてゆっくり{落|お}とします。
+@MB S
+Q Jarak pegangan ibu jari pada sapu ruangan sekitar 60–70 cm.
+QJ {自在|じざい}ぼうきを{持|も}つ{間隔|かんかく}は、{約|やく}60〜70cmである。
+E Salah. Sekitar 30–40 cm.
+EJ ×。{約|やく}30〜40cmです。
+@MB B
+Q Selesai menyapu, ujung sapu diperiksa; kotoran yang menempel dibersihkan dengan sikat pembersih.
+QJ {掃|は}き{終|お}わったら{穂先|ほさき}を{確認|かくにん}し、{汚|よご}れはブラシで{取|と}る。
+E Benar.
+EJ ○。
+== b2s4-q2
+@PG img 4
+Q Lihat foto alat ini. Cara memasukkan sampah dengan sapu ke dalamnya yang benar…
+QJ {写真|しゃしん}の{道具|どうぐ}へのごみの{入|い}れ{方|かた}で{正|ただ}しいのは？
++ Kumpulkan dengan gerakan melingkar dan masukkan ujung sapu sampai ke dalam ~ {円|えん}を{描|えが}くように{集|あつ}め、{穂先|ほさき}を{中|なか}まで{入|い}れる
+- Sapukan dari jauh dengan ayunan agar sampah meloncat masuk ~ {遠|とお}くから{振|ふ}ってごみを{飛|と}ばし{入|い}れる
+- Ujung sapu berhenti di depan bibirnya, sisanya didorong angin dari kipas pengering ~ {穂先|ほさき}は{手前|てまえ}で{止|と}め、{風|かぜ}で{入|い}れる
+- Sampah dipungut dengan tangan lalu ditaruh satu per satu ~ {手|て}で{一|ひと}つずつ{拾|ひろ}って{入|い}れる
+E Itu pengki: ujung sapu masuk sampai dalam.
+EJ ちりとりの{中|なか}まで{入|い}れます。
+@PG
+Q Cara menyimpan sapu ruangan di Cleaning Trolley…
+QJ {自在|じざい}ぼうきを{作業|さぎょう}カートにしまう{向|む}きは？
++ Ujung sapu menghadap ke atas ~ {穂先|ほさき}を{上|うえ}に{向|む}ける
+- Ujung sapu menghadap ke bawah menyentuh dasar ~ {穂先|ほさき}を{下|した}にして{底|そこ}に{付|つ}ける
+- Direbahkan di atas troli melintang ke luar ~ カートの{上|うえ}に{横|よこ}にして{外|そと}へ{出|だ}す
+- Disandarkan di dinding dekat troli ~ カートの{横|よこ}の{壁|かべ}に{立|た}てかける
+E Ujung ke atas.
+EJ {上|うえ}に{向|む}けます。
+@PG
+Q Pilihan tempat yang paling cocok dikerjakan sapu ruangan, bukan Dust Cloth…
+QJ ダストクロスより{自在|じざい}ぼうきが{合|あ}う{場所|ばしょ}は？
++ Lantai keramik yang bercelah ~ すき{間|ま}のあるタイルの{床|ゆか}
+- Lantai vinil yang rata ~ {平|たい}らなビニル{床|ゆか}
+- Lantai linolium yang mulus ~ なめらかなリノリウム{床|ゆか}
+- Lantai flooring yang rata ~ {平|たい}らなフローリング
+E Keramik bercelah, batu, tangga.
+EJ すき{間|ま}のある{床|ゆか}です。
+@PG
+Q Urutan setelah sampah terkumpul di tengah ruangan…
+QJ ごみを{中央|ちゅうおう}に{集|あつ}めた{後|あと}の{順番|じゅんばん}は？
++ Masukkan ke pengki sampai bersih → cek ujung sapu → simpan ujung ke atas ~ ちりとりに{残|のこ}さず{入|い}れる→{穂先|ほさき}{確認|かくにん}→{上|うえ}{向|む}きに{収納|しゅうのう}
+- Simpan sapu → masukkan sampah dengan tangan → cek ujung sapu sebelum disimpan ~ {収納|しゅうのう}→{手|て}で{入|い}れる→{穂先|ほさき}{確認|かくにん}
+- Cek ujung sapu → tinggalkan sampah → simpan ujung ke bawah ~ {穂先|ほさき}{確認|かくにん}→ごみを{残|のこ}す→{下|した}{向|む}き{収納|しゅうのう}
+- Masukkan sebagian ke pengki → pindah ruangan → cek nanti ~ {一部|いちぶ}だけ{入|い}れる→{移動|いどう}→{後|あと}で{確認|かくにん}
+E Bersih dulu, cek alat, lalu simpan.
+EJ {順番|じゅんばん}どおりに{行|おこな}います。
+@PG
+Q Satu area sudah disapu. Sebelum pindah ke area berikutnya, yang dilakukan…
+QJ {一|ひと}つの{場所|ばしょ}を{掃|は}いた。{次|つぎ}へ{移|うつ}る{前|まえ}に{何|なに}をするか。
++ Membuang dulu kotoran yang sudah disapu ~ {掃|は}いたごみを{先|さき}に{取|と}る
+- Membawa kumpulan sampah dengan sapu ke area berikutnya ~ ごみを{次|つぎ}の{場所|ばしょ}まで{掃|は}いて{運|はこ}ぶ
+- Meninggalkan tumpukan untuk dibuang di akhir hari ~ {一日|いちにち}の{最後|さいご}まで{山|やま}を{残|のこ}す
+- Meratakan tumpukan agar tidak terlihat tamu ~ {見|み}えないように{山|やま}を{広|ひろ}げる
+E Setelah membuang kotoran, baru pindah.
+EJ ごみを{取|と}ってから{移動|いどう}します。
+@PG
+Q Mengapa tangga disebut tempat yang paling harus diperhatikan?
+QJ {階段|かいだん}が{特|とく}に{注意|ちゅうい}する{場所|ばしょ}である{理由|りゆう}は？
++ Mudah terjadi kecelakaan, jadi letak alat dan sekitar harus diperhatikan ~ {事故|じこ}が{起|お}こりやすく、{道具|どうぐ}の{置|お}き{場所|ばしょ}や{周|まわ}りに{注意|ちゅうい}が{必要|ひつよう}
+- Karena tangga tidak boleh disapu, hanya boleh dipel ~ {階段|かいだん}は{掃|は}いてはいけないから
+- Karena sampah tangga harus dikumpulkan di setiap ujung anak tangga satu per satu ~ ごみを{両|りょう}はしに{集|あつ}める{決|き}まりだから
+- Karena sapu harus diayun lebih kuat di tangga ~ {階段|かいだん}では{強|つよ}く{振|ふ}るから
+E Cegah kecelakaan.
+EJ {事故|じこ}{防止|ぼうし}です。
+@MB S
+Q Saat menyapu, mengayunkan sapu disarankan agar langkah kerja lebih cepat.
+QJ {早|はや}くするために、ほうきを{振|ふ}り{上|あ}げて{掃|は}くとよい。
+E Salah. Sapu tidak lepas dari lantai.
+EJ ×。{床|ゆか}から{離|はな}しません。
+@MB B
+Q Ketika berhenti mengibaskan sapu, ujungnya sedikit ditekan agar sampah tidak berantakan.
+QJ {掃|は}く{動|うご}きを{止|と}める{時|とき}は、{穂先|ほさき}を{少|すこ}し{押|お}さえる。
+E Benar.
+EJ ○。
+@MB S
+Q Asal diberi tanda, peralatan boleh ditaruh di tengah anak tangga yang dilalui orang.
+QJ {印|しるし}があれば、{人|ひと}が{通|とお}る{階段|かいだん}の{中央|ちゅうおう}に{道具|どうぐ}を{置|お}いてよい。
+E Salah. Taruh di sudut dasar tangga.
+EJ ×。{隅|すみ}に{置|お}きます。
+@MB B
+Q Di tangga, sampah dikumpulkan di bagian tengah lalu dijatuhkan pelan-pelan.
+QJ {階段|かいだん}のごみは{中央|ちゅうおう}に{集|あつ}め、{静|しず}かに{落|お}とす。
+E Benar.
+EJ ○。
+== b2s5-q
+@PG
+Q Arah gerak umum saat memakai Dust Cloth dan alasannya…
+QJ ダストクロスで{進|すす}む{向|む}きと{理由|りゆう}は？
++ Maju, supaya kaki berada di bagian bersih dan sampah tidak terinjak ~ {前進|ぜんしん}する。きれいな{所|ところ}を{歩|ある}き、ごみを{踏|ふ}まない
+- Mundur, supaya bagian yang sudah dibersihkan tidak terinjak lagi oleh sepatu ~ {後退|こうたい}する。{拭|ふ}いた{所|ところ}を{踏|ふ}まない
+- Maju-mundur, supaya debu tersangkut dua kali ~ {往復|おうふく}する。ほこりを{二回|にかい}{取|と}る
+- Menyamping, supaya kain tidak menyentuh plint ~ {横|よこ}に{歩|ある}く。{幅木|はばき}に{触|ふ}れない
+E Dust Cloth: maju. (Pel basah: mundur.)
+EJ {前進|ぜんしん}します。
+@PG
+Q Mengapa kepala pel Dust Cloth tidak boleh ditarik kembali?
+QJ ダストクロスを{引|ひ}き{戻|もど}してはいけない{理由|りゆう}は？
++ Sampah akan tertinggal ~ ごみが{残|のこ}るから
+- Sampah akan menempel terlalu kuat pada kain ~ ごみがクロスに{強|つよ}く{付|つ}きすぎるから
+- Gagang akan berubah panjang ~ {柄|え}の{長|なが}さが{変|か}わるから
+- Lantai menjadi basah ~ {床|ゆか}がぬれるから
+E Diangkat: sampah jatuh. Ditarik: sampah tersisa.
+EJ ごみが{残|のこ}ります。
+@PG
+Q Cara membersihkan sudut ruangan dan tepi dinding dengan Dust Cloth…
+QJ すみと{壁|かべ}ぎわの{正|ただ}しいやり{方|かた}は？
++ Sampai ke ujung sudut tanpa melingkar; di tepi dinding kepala pel dimiringkan ~ {丸|まる}く{回|まわ}さず{角|かど}まで{拭|ふ}き、{壁|かべ}ぎわはヘッドを{斜|なな}めにする
+- Sudut dibuat melingkar agar gerakan tidak terputus ~ {止|と}まらないように{角|かど}は{丸|まる}く{拭|ふ}く
+- Kepala pel dibenturkan ke plint agar sudutnya bersih berkali-kali sampai bersih sekali ~ {幅木|はばき}にヘッドを{当|あ}てて{角|かど}を{拭|ふ}く
+- Sudut dilewati karena debu mengumpul di tengah ~ ほこりは{中央|ちゅうおう}に{集|あつ}まるので{角|かど}は{拭|ふ}かない
+E Jangan melingkar. Debu justru mengumpul di sudut.
+EJ {角|かど}まで{拭|ふ}きます。
+@PG
+Q Di lantai keramik, debu biasanya mengumpul di…
+QJ タイルの{床|ゆか}でほこりがたまりやすいのは？
++ Sudut ruangan, di luar jalur orang berjalan ~ {歩|ある}く{所|ところ}ではない{部屋|へや}のすみ
+- Bagian tengah jalur yang paling sering dilalui ~ {一番|いちばん}よく{通|とお}る{中央|ちゅうおう}
+- Hanya di atas keset pintu masuk ~ {出入口|でいりぐち}のマットの{上|うえ}だけ
+- Merata sama banyak di semua tempat ~ どこも{同|おな}じ{量|りょう}
+E Debu terdorong ke tempat yang jarang dilalui. (Karpet: kotoran di jalur lalu lalang.)
+EJ {部屋|へや}のすみです。
+@PG
+Q Tumpukan sapuan saat maju di bagian tengah…
+QJ {中央|ちゅうおう}を{進|すす}む{時|とき}の{重|かさ}ね{幅|はば}は？
++ 1/4 lebar kepala pel ~ ヘッド{幅|はば}の4{分|ぶん}の1
+- 1/3 lebar kepala pel ~ ヘッド{幅|はば}の3{分|ぶん}の1
+- 1/2 lebar kepala pel ~ ヘッド{幅|はば}の2{分|ぶん}の1
+- Tanpa tumpukan, tepi bertemu tepi ~ {重|かさ}ねない
+E 1/4. (Angka 1/3 dipakai pada pad polisher.)
+EJ 4{分|ぶん}の1です。
+@PG
+Q Setelah selesai, penanganan kain Dust Cloth yang benar…
+QJ {作業後|さぎょうご}のクロスの{扱|あつか}い{方|かた}は？
++ Balik dan lipat ke arah dalam tanpa menyerakkan sampah, lalu buang ~ ごみを{散|ち}らさないように{内側|うちがわ}に{折|お}り、ごみ{箱|ばこ}へ
+- Kibaskan dulu di lantai agar bisa dipakai lagi tanpa perlu dicuci ~ {床|ゆか}の{上|うえ}ではらってまた{使|つか}う
+- Lipat ke arah luar supaya kotorannya terlihat ~ {汚|よご}れが{見|み}えるように{外側|そとがわ}に{折|お}る
+- Biarkan tetap terpasang sampai besok ~ {明日|あした}まで{付|つ}けたままにする
+E Lipat ke dalam, buang, sisa sampah disapu.
+EJ {内側|うちがわ}に{折|お}ります。
+@MB B
+Q Saat memasang, Dust Cloth diletakkan di atas Curing Mat, lalu dijepit dan dirapikan.
+QJ クロスは{養生|ようじょう}マットの{上|うえ}で{挟|はさ}んで{整|ととの}える。
+E Benar.
+EJ ○。
+@MB S
+Q Kepala pel boleh diangkat setiap berbelok supaya gerakan lebih ringan.
+QJ {曲|ま}がるたびにヘッドを{持|も}ち{上|あ}げてよい。
+E Salah. Sampah akan jatuh.
+EJ ×。ごみが{落|お}ちます。
+@MB S
+Q Dust Cloth ditujukan terutama untuk membersihkan karpet.
+QJ ダストクロスは{主|おも}にカーペット{用|よう}である。
+E Salah. Untuk lantai keras seperti vinil, linolium, flooring.
+EJ ×。{硬|かた}い{床|ゆか}{用|よう}です。
+@MB B
+Q Setelah Dust Cloth dilepas, sisa sampah di lantai diambil dengan sapu dan pengki.
+QJ {残|のこ}ったごみは、ほうきとちりとりで{取|と}る。
+E Benar.
+EJ ○。
+== b2s5-q2
+@PG img 5
+Q Lihat foto. Tinggi gagang alat ini disesuaikan dengan…
+QJ {写真|しゃしん}の{道具|どうぐ}の{柄|え}の{高|たか}さの{合|あ}わせ{方|かた}は？
++ Setara tinggi mata dan ditahan dengan jempol ~ {目|め}の{高|たか}さに{合|あ}わせ、{親指|おやゆび}で{押|お}さえる
+- Setara tinggi pinggang dan ditahan dengan telapak tangan ~ {腰|こし}の{高|たか}さにして{手|て}のひらで{押|お}さえる
+- Setara tinggi lutut supaya punggung membungkuk ~ ひざの{高|たか}さにして{腰|こし}を{曲|ま}げる
+- Sepanjang mungkin melewati kepala ~ {頭|あたま}より{長|なが}くできるだけ{伸|の}ばす
+E Tinggi mata, jempol, jarak 30–40 cm.
+EJ {目|め}の{高|たか}さです。
+@PG
+Q Cara menggerakkan tangan agar kepala pel mudah diarahkan…
+QJ ヘッドを{動|うご}かしやすい{手|て}の{使|つか}い{方|かた}は？
++ Tangan atas memutar gagang, tangan bawah menggerakkan ke kiri-kanan ~ {上|うえ}の{手|て}で{柄|え}を{回|まわ}し、{下|した}の{手|て}で{左右|さゆう}に{動|うご}かす
+- Tangan atas menggerakkan kiri-kanan, tangan bawah diam di saku ~ {上|うえ}の{手|て}で{左右|さゆう}に{振|ふ}り、{下|した}の{手|て}は{使|つか}わない
+- Kedua tangan mengunci gagang tanpa diputar sama sekali ~ {両手|りょうて}で{固定|こてい}して{全|まった}く{回|まわ}さない
+- Kedua tangan mengangkat kepala pel setiap berpindah ~ {両手|りょうて}で{毎回|まいかい}ヘッドを{持|も}ち{上|あ}げる
+E Atas memutar, bawah menggeser.
+EJ {上|うえ}で{回|まわ}し、{下|した}で{動|うご}かします。
+@PG
+Q Urutan area membersihkan dengan Dust Cloth…
+QJ ダストクロスの{作業|さぎょう}の{順番|じゅんばん}は？
++ Tepi dinding dulu, kemudian tengah, sampah dikumpulkan dekat pintu masuk ~ {壁|かべ}ぎわ→{中央|ちゅうおう}、ごみは{出入口|でいりぐち}の{近|ちか}くに{集|あつ}める
+- Tengah dulu, kemudian tepi, sampah dikumpulkan di sudut terjauh yang jauh dari pintu ~ {中央|ちゅうおう}→{壁|かべ}ぎわ、ごみは{奥|おく}の{角|かど}に{集|あつ}める
+- Dekat pintu dulu, kemudian tengah, sampah ditinggal di tepi ~ {出入口|でいりぐち}→{中央|ちゅうおう}、ごみは{壁|かべ}ぎわに{残|のこ}す
+- Urutan bebas, sampah dikumpulkan di tengah ruangan ~ {順番|じゅんばん}は{自由|じゆう}で、{中央|ちゅうおう}に{集|あつ}める
+E Tepi → tengah → kumpulkan dekat pintu.
+EJ {壁|かべ}ぎわからです。
+@PG
+Q Posisi kepala pel saat disimpan setelah dilepas dari gagang…
+QJ はずしたヘッドの{置|お}き{方|かた}は？
++ Bagian spons menghadap ke atas ~ スポンジの{面|めん}を{上|うえ}にする
+- Bagian spons menghadap ke bawah menempel lantai ~ スポンジの{面|めん}を{下|した}にして{床|ゆか}に{付|つ}ける
+- Direndam di dalam ember berisi air ~ {水|みず}の{入|はい}ったバケツにつける
+- Digantung dengan kain kotor masih terpasang ~ {汚|よご}れたクロスを{付|つ}けたまま{掛|か}ける
+E Spons ke atas.
+EJ {上|うえ}です。
+@PG
+Q Pilihan yang menyebut bagian-bagian alat Dust Cloth dengan lengkap…
+QJ ダストクロスの{部分|ぶぶん}がすべてそろっているのは？
++ Kain, kepala pel, tangkai pegangan ~ クロス・ヘッド・{柄|え}
+- Kain, kepala pel, ember ~ クロス・ヘッド・バケツ
+- Kain, tangkai pegangan, alat peras ~ クロス・{柄|え}・{絞|しぼ}り{器|き}
+- Kepala pel, tangkai pegangan, pad ~ ヘッド・{柄|え}・パッド
+E Tidak memakai ember atau alat peras.
+EJ {三|みっ}つです。
+@PG
+Q Sudut pegangan saat berjalan membersihkan dengan Dust Cloth sekitar…
+QJ ダストクロスで{進|すす}む{時|とき}の{柄|え}の{角度|かくど}は{約|やく}{何度|なんど}か。
++ 45° ~ 45{度|ど}
+- 15° ~ 15{度|ど}
+- 75° ~ 75{度|ど}
+- 90° ~ 90{度|ど}
+E Sekitar 45°.
+EJ {約|やく}45{度|ど}です。
+@MB B
+Q Dust Cloth dan pel basah berbeda arah geraknya: Dust Cloth umumnya maju, pel basah mundur.
+QJ ダストクロスは{前進|ぜんしん}、{水拭|みずぶ}きモップは{後退|こうたい}が{基本|きほん}である。
+E Benar. Pembeda yang sering diujikan.
+EJ ○。
+@MB S
+Q Saat membersihkan pinggir dinding, kepala pel harus ditempelkan keras ke plint agar tidak ada debu tersisa.
+QJ {壁|かべ}ぎわは、{幅木|はばき}にヘッドを{強|つよ}く{当|あ}てて{拭|ふ}く。
+E Salah. Hati-hati jangan menyentuh plint.
+EJ ×。{当|あ}てないようにします。
+@MB B
+Q Dust Cloth bekas dibuang ke tempat sampah dalam keadaan terlipat ke arah dalam.
+QJ {使|つか}ったクロスは{内側|うちがわ}に{折|お}ってごみ{箱|ばこ}に{入|い}れる。
+E Benar.
+EJ ○。
+@MB S
+Q Flooring tidak termasuk lantai yang dibersihkan dengan Dust Cloth.
+QJ フローリングは、ダストクロスで{掃除|そうじ}する{床|ゆか}に{入|はい}らない。
+E Salah. Flooring termasuk.
+EJ ×。{入|はい}ります。
+== b2s6-q
+@PG
+Q Kamu akan mengepel ruangan. Arah gerak yang benar dan alasannya…
+QJ モップがけで{進|すす}む{向|む}きと{理由|りゆう}は？
++ Mundur, agar bagian yang sudah dipel dan kain pel tidak terinjak ~ {後退|こうたい}する。{拭|ふ}いた{所|ところ}とモップを{踏|ふ}まないため
+- Maju, agar sampah yang belum dibersihkan tidak terinjak ~ {前進|ぜんしん}する。ごみを{踏|ふ}まないため
+- Maju, agar bisa langsung memeriksa lantai yang baru dipel ~ {前進|ぜんしん}する。{拭|ふ}いた{所|ところ}をすぐ{確認|かくにん}するため
+- Menyamping, agar kain pel tidak perlu dibalik ~ {横|よこ}に{進|すす}む。モップを{返|かえ}さないため
+E Pel: mundur. Kebalikan Dust Cloth.
+EJ {後退|こうたい}します。
+@PG
+Q Kain pel berwarna merah dipakai untuk…
+QJ {赤|あか}いモップは{何|なに}{用|よう}か。
++ Toilet ~ トイレ
+- Lantai umum di koridor ~ {廊下|ろうか}の{一般|いっぱん}の{床|ゆか}
+- Meja kerja ~ {机|つくえ}
+- Kaca jendela ~ {窓|まど}ガラス
+E Merah: toilet; putih: lainnya.
+EJ トイレ{用|よう}です。
+@PG
+Q Rute pengepelan yang efisien…
+QJ {効率|こうりつ}のよいモップがけの{順路|じゅんろ}は？
++ Satu rute dari pintu masuk dan berakhir lagi di pintu masuk ~ {出入口|でいりぐち}から{始|はじ}めて{出入口|でいりぐち}で{終|お}わる{一本|いっぽん}の{道|みち}
+- Mulai dari pintu masuk dan berakhir di sudut terjauh ~ {出入口|でいりぐち}から{始|はじ}めて{奥|おく}の{角|かど}で{終|お}わる
+- Mulai dari tengah lalu acak mengikuti noda terbesar ~ {中央|ちゅうおう}から{大|おお}きい{汚|よご}れを{順不同|じゅんふどう}に{拭|ふ}く
+- Dua rute terpisah yang saling memotong di tengah ~ {中央|ちゅうおう}で{交差|こうさ}する{二本|にほん}の{道|みち}
+E Berakhir di pintu supaya tidak terkurung dan tidak menginjak hasil.
+EJ {出入口|でいりぐち}で{終|お}わります。
+@PG
+Q Kain pel mulai kotor saat sedang bekerja. Langkah pertama yang sesuai…
+QJ {作業中|さぎょうちゅう}にモップが{汚|よご}れてきた。まずどうする？
++ Balik ke sisi yang masih bersih lalu lanjut mengepel ~ きれいな{面|めん}に{返|かえ}して{続|つづ}ける
+- Tekan lebih kuat agar sisi kotor masih bisa menyerap ~ {強|つよ}く{押|お}してそのまま{使|つか}う
+- Kibaskan di lantai supaya kotorannya lepas ~ {床|ゆか}の{上|うえ}ではらって{落|お}とす
+- Lanjutkan sampai seluruh ruangan selesai tanpa diubah ~ {部屋|へや}が{終|お}わるまでそのままにする
+E Balik; sekitar 2 m berikutnya balik lagi ke sisi lain.
+EJ きれいな{面|めん}を{使|つか}います。
+@PG
+Q Postur mengepel yang dianjurkan…
+QJ モップがけの{正|ただ}しい{姿勢|しせい}は？
++ Kaki selebar bahu, tubuh condong ke depan, tidak menekan terlalu kuat ~ {足|あし}は{肩幅|かたはば}、{前傾|ぜんけい}{姿勢|しせい}で、{強|つよ}く{押|お}しすぎない
+- Kaki dirapatkan, tubuh tegak, pel ditekan sekuat tenaga ~ {足|あし}を{閉|と}じて{直立|ちょくりつ}し、{力|ちから}いっぱい{押|お}す
+- Kaki selebar bahu, tubuh condong ke belakang, ditekan kuat supaya lantai cepat bersih ~ {足|あし}は{肩幅|かたはば}で{後|うし}ろに{反|そ}り、{強|つよ}く{押|お}す
+- Jongkok, tangan memegang bagian bawah gagang saja ~ しゃがんで{柄|え}の{下|した}だけを{持|も}つ
+E Selebar bahu, condong depan, jangan terlalu kuat.
+EJ {押|お}しすぎません。
+@PG
+Q Cara memeras kain pel yang sudah dicuci…
+QJ {洗|あら}ったモップの{絞|しぼ}り{方|かた}は？
++ Dibelah dua lalu diperas ke arah dalam dengan tangan dominan ~ {二|ふた}つに{分|わ}けて、{利|き}き{手|て}で{内側|うちがわ}に{絞|しぼ}る
+- Digulung jadi satu lalu diperas ke arah luar dengan tangan lemah ~ {一|ひと}つに{丸|まる}め、{弱|よわ}い{手|て}で{外側|そとがわ}に{絞|しぼ}る
+- Dibelah empat lalu dikibaskan sampai airnya habis ~ {四|よっ}つに{分|わ}けて{振|ふ}って{水|みず}を{切|き}る
+- Diinjak di lantai sampai tidak menetes ~ {床|ゆか}で{踏|ふ}んで{水|みず}を{切|き}る
+E Belah 2, peras ke dalam, tangan dominan.
+EJ {内側|うちがわ}に{絞|しぼ}ります。
+@MB S
+Q Rambut kain pel yang tersibak tidak memengaruhi hasil selama pelnya basah.
+QJ ぬれていれば、モップの{糸|いと}が{乱|みだ}れても{仕上|しあ}がりに{影響|えいきょう}はない。
+E Salah. Tidak bisa membersihkan dengan baik.
+EJ ×。うまく{拭|ふ}けません。
+@MB B
+Q Bagian pinggir dinding dipel lebih dulu dengan hati-hati agar pel tidak mengenai plint.
+QJ {幅木|はばき}に{当|あ}てないようにして、{壁|かべ}ぎわから{拭|ふ}く。
+E Benar.
+EJ ○。
+@MB S
+Q Setelah selesai di dekat pintu, kain pel boleh dibiarkan di lantai sampai lantai kering.
+QJ {終|お}わったら、{床|ゆか}が{乾|かわ}くまでモップを{床|ゆか}に{置|お}いておく。
+E Salah. Bersihkan dekat pintu, angkat pel, selesai.
+EJ ×。{持|も}ち{上|あ}げて{終|お}わります。
+@MB B
+Q Pel dipakai untuk membersihkan lantai basah dan mengelap air.
+QJ モップは、ぬれた{床|ゆか}を{掃除|そうじ}して{水|みず}を{拭|ふ}き{取|と}る。
+E Benar.
+EJ ○。
+== b2s6-q2
+@PG
+Q Perbandingan yang BENAR antara Dust Cloth dan pel basah…
+QJ ダストクロスと{水拭|みずぶ}きモップの{正|ただ}しい{比較|ひかく}は？
++ Dust Cloth maju untuk debu; pel mundur untuk lantai basah ~ ダストクロス：ほこり・{前進|ぜんしん}／モップ：ぬれた{床|ゆか}・{後退|こうたい}
+- Dust Cloth mundur untuk debu; pel maju untuk lantai basah ~ ダストクロス：{後退|こうたい}／モップ：{前進|ぜんしん}
+- Dust Cloth maju untuk air; pel mundur untuk debu kering ~ ダストクロス：{水|みず}／モップ：{乾|かわ}いたほこり
+- Keduanya maju, bedanya hanya warna kain ~ どちらも{前進|ぜんしん}で、{色|いろ}だけ{違|ちが}う
+E Arah dan fungsi berbeda.
+EJ {向|む}きと{用途|ようと}が{違|ちが}います。
+@PG
+Q Urutan mengepel satu ruangan yang benar…
+QJ {部屋|へや}のモップがけの{正|ただ}しい{順番|じゅんばん}は？
++ Pinggir dinding → bagian luar → bagian dalam → dekat pintu ~ {壁|かべ}ぎわ→{外周|がいしゅう}→{内側|うちがわ}→{出入口|でいりぐち}{付近|ふきん}
+- Dekat pintu → bagian dalam → bagian luar → pinggir dinding ~ {出入口|でいりぐち}→{内側|うちがわ}→{外周|がいしゅう}→{壁|かべ}ぎわ
+- Bagian dalam → dekat pintu → pinggir dinding → bagian luar ~ {内側|うちがわ}→{出入口|でいりぐち}→{壁|かべ}ぎわ→{外周|がいしゅう}
+- Bagian dalam → bagian luar → pinggir dinding → sudut ~ {内側|うちがわ}→{外周|がいしゅう}→{壁|かべ}ぎわ→{角|かど}
+E Luar dulu baru dalam, akhiri dekat pintu.
+EJ {壁|かべ}ぎわからです。
+@PG
+Q Saat mengelap bagian tengah, agar tidak ada garis yang terlewat…
+QJ {中央|ちゅうおう}で{拭|ふ}き{残|のこ}しを{防|ふせ}ぐには？
++ Lebar pel ditumpuk dengan sapuan sebelumnya ~ {前|まえ}に{拭|ふ}いた{所|ところ}とモップ{幅|はば}を{重|かさ}ねる
+- Tiap sapuan diberi jarak selebar telapak tangan ~ {手|て}のひら{一|ひと}つ{分|ぶん}の{間|あいだ}を{空|あ}ける
+- Gerakan dipercepat dua kali lipat ~ {二倍|にばい}の{速|はや}さで{動|うご}かす
+- Pel ditekan sekuat mungkin pada satu titik ~ {一点|いってん}に{強|つよ}く{押|お}し{付|つ}ける
+E Tumpuk lebar pel.
+EJ {幅|はば}を{重|かさ}ねます。
+@PG
+Q Untuk sudut ruangan yang sempit, cara yang dianjurkan…
+QJ {部屋|へや}のすみの{拭|ふ}き{方|かた}は？
++ Memakai kain pel dengan tangan sampai ke ujung sudut, tanpa mengenai plint ~ {手|て}でモップを{使|つか}って{角|かど}まで{拭|ふ}き、{幅木|はばき}に{当|あ}てない
+- Membenturkan kepala pel berulang ke sudut dari jauh sampai debunya terlepas keluar ~ {遠|とお}くからモップを{何度|なんど}も{角|かど}にぶつける
+- Membiarkan sudut karena tidak dilalui orang ~ {人|ひと}が{通|とお}らないので{拭|ふ}かない
+- Menyiram sudut dengan air dari ember ~ バケツの{水|みず}をかける
+E Dikerjakan sampai sudut dengan tangan.
+EJ {手|て}で{角|かど}まで{拭|ふ}きます。
+@PG img 20
+Q Lihat foto alat ini. Pada pencucian kain pel, fungsinya adalah…
+QJ {写真|しゃしん}の{道具|どうぐ}は、モップ{洗|あら}いで{何|なに}に{使|つか}うか。
++ Memeras kain pel ~ モップを{絞|しぼ}る
+- Mengukur takaran deterjen ~ {洗剤|せんざい}の{量|りょう}を{量|はか}る
+- Menyedot air kotor dari lantai ~ {床|ゆか}の{汚水|おすい}を{吸|す}う
+- Mengikis kotoran yang menempel ~ こびり{付|つ}いた{汚|よご}れを{削|けず}る
+E Itu alat peras pel (Mop Wringer).
+EJ モップ{絞|しぼ}り{器|き}です。
+@PG
+Q Setelah satu sisi kain pel dipakai lalu dibalik, patokan untuk membalik lagi kira-kira setelah…
+QJ モップを{返|かえ}した{後|あと}、{次|つぎ}に{返|かえ}す{目安|めやす}は？
++ Sekitar 2 meter ~ {約|やく}2メートル
+- Sekitar 20 cm ~ {約|やく}20cm
+- Sekitar 10 meter ~ {約|やく}10メートル
+- Setelah seluruh lantai gedung selesai ~ {建物|たてもの}{全体|ぜんたい}が{終|お}わった{後|あと}
+E Sekitar 2 m.
+EJ {約|やく}2メートルです。
+@MB B
+Q Tinggi gagang pel disesuaikan dengan tinggi mata dan ditahan dengan jempol.
+QJ モップの{柄|え}は{目|め}の{高|たか}さに{合|あ}わせ、{親指|おやゆび}で{押|お}さえる。
+E Benar.
+EJ ○。
+@MB S
+Q Kain pel putih khusus untuk toilet, sedangkan merah untuk tempat lainnya.
+QJ {白|しろ}はトイレ{専用|せんよう}で、{赤|あか}はその{他|た}の{場所|ばしょ}{用|よう}である。
+E Salah. Terbalik.
+EJ ×。{逆|ぎゃく}です。
+@MB S
+Q Karena bagian yang sudah dipel boleh diinjak, rute kerja tidak perlu dipikirkan.
+QJ {拭|ふ}いた{所|ところ}は{踏|ふ}んでもよいので、{順路|じゅんろ}は{考|かんが}えなくてよい。
+E Salah. Tidak boleh diinjak; rute penting.
+EJ ×。{順路|じゅんろ}は{大切|たいせつ}です。
+@MB B
+Q Kain pel yang kotor dilepas dari gagang lalu dicuci dengan air.
+QJ {汚|よご}れたモップは{柄|え}からはずして{水|みず}で{洗|あら}う。
+E Benar.
+EJ ○。

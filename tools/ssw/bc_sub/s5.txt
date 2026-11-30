@@ -1,0 +1,600 @@
+== b3s5-q
+@PG
+Q Alur pembersihan permukaan lantai yang benar…
+QJ {床面洗浄|ゆかめんせんじょう}の{正|ただ}しい{流|なが}れは？
++ Buang debu → cuci permukaan → kumpulkan air kotor dan pel → wax ~ {除|じょ}じん→{洗浄|せんじょう}→{汚水|おすい}{回収|かいしゅう}・{拭|ふ}き→ワックス
+- Cuci permukaan → buang debu → kumpulkan air kotor dan pel → wax ~ {洗浄|せんじょう}→{除|じょ}じん→{回収|かいしゅう}・{拭|ふ}き→ワックス
+- Buang debu → cuci permukaan → wax → kumpulkan air kotor dan pel ~ {除|じょ}じん→{洗浄|せんじょう}→ワックス→{回収|かいしゅう}・{拭|ふ}き
+- Wax → buang debu → cuci permukaan → kumpulkan air kotor ~ ワックス→{除|じょ}じん→{洗浄|せんじょう}→{回収|かいしゅう}
+E Wax paling akhir.
+EJ ワックスは{最後|さいご}です。
+@PG
+Q Kamu tiba di lokasi membawa polisher dan alat lain. Alat diletakkan…
+QJ {道具|どうぐ}はどこに{置|お}くか。
++ Di atas curing mat, dengan jalur lalu lalang tetap bebas ~ {養生|ようじょう}マットの{上|うえ}。{通|とお}り{道|みち}は{空|あ}ける
+- Langsung di lantai, asalkan di tengah agar terlihat ~ {中央|ちゅうおう}の{床|ゆか}に{直接|ちょくせつ}
+- Di atas curing mat yang dibentangkan menutup jalur lewat ~ {通|とお}り{道|みち}をふさぐマットの{上|うえ}
+- Di atas lantai yang akan di-wax terakhir ~ {最後|さいご}にワックスを{塗|ぬ}る{床|ゆか}の{上|うえ}
+E Mencegah goresan/kotoran dan tidak menghalangi.
+EJ マットの{上|うえ}です。
+@PG
+Q Fungsi tuas polisher yang benar…
+QJ ポリッシャーのレバーの{働|はたら}きは？
++ Kanan = putaran pad; kiri = semprot karbol ~ {右|みぎ}＝{回転|かいてん}／{左|ひだり}＝{洗剤|せんざい}
+- Kanan = semprot karbol; kiri = putaran pad ~ {右|みぎ}＝{洗剤|せんざい}／{左|ひだり}＝{回転|かいてん}
+- Kanan = maju; kiri = mundur ~ {右|みぎ}＝{前進|ぜんしん}／{左|ひだり}＝{後退|こうたい}
+- Kanan = naikkan roda; kiri = turunkan roda ~ {右|みぎ}＝{車輪|しゃりん}{上|じょう}／{左|ひだり}＝{車輪|しゃりん}{下|か}
+E Kanan rotasi, kiri deterjen.
+EJ {右|みぎ}が{回転|かいてん}です。
+@PG
+Q Colokan polisher dihubungkan ke…
+QJ ポリッシャーのプラグの{接続先|せつぞくさき}は？
++ Perangkat pencegah listrik bocor atau arus pendek ~ {漏電|ろうでん}・{過電流|かでんりゅう}{防止|ぼうし}{装置|そうち}
+- Stop kontak apa pun yang paling dekat dengan air ~ {水|みず}の{近|ちか}くのコンセント
+- Sambungan bercabang yang sudah penuh ~ いっぱいのたこ{足|あし}{配線|はいせん}
+- Stop kontak yang penutupnya rusak ~ カバーが{壊|こわ}れたコンセント
+E Wajib lewat pengaman.
+EJ {防止|ぼうし}{装置|そうち}です。
+@PG
+Q Cara merebahkan polisher untuk memasang pad…
+QJ パッドを{付|つ}けるために{寝|ね}かせる{方法|ほうほう}は？
++ Keluarkan stand, tekan stopper, tahan roda dengan kaki lalu rebahkan ~ スタンドを{出|だ}し、ストッパーを{押|お}し、{足|あし}で{車輪|しゃりん}を{押|お}さえて{寝|ね}かせる
+- Hidupkan putaran pad dulu lalu jatuhkan perlahan ke atas lantai ~ {回転|かいてん}させてから{倒|たお}す
+- Simpan stand, angkat roda, dorong dengan lutut ~ スタンドをしまい、ひざで{押|お}して{倒|たお}す
+- Tarik kabel sambil memiringkan body ke depan ~ コードを{引|ひ}きながら{前|まえ}に{倒|たお}す
+E Stand dan stopper, kunci roda dengan kaki.
+EJ {足|あし}で{押|お}さえます。
+@PG
+Q Cara memasang pad ke polisher…
+QJ パッドの{取|と}り{付|つ}け{方|かた}は？
++ Tempel alas ke floor pad, ratakan, pasang lalu putar sampai terkunci ~ {台|だい}とパッドを{貼|は}り{合|あ}わせて{整|ととの}え、{回|まわ}して{固定|こてい}する
+- Taruh pad di lantai, tindih dengan polisher tanpa dikunci sama sekali ~ {床|ゆか}に{置|お}いて{上|うえ}に{乗|の}せるだけ
+- Ikat pad dengan kabel agar tidak lepas ~ コードで{結|むす}ぶ
+- Pasang pad sambil mesin berputar ~ {回転中|かいてんちゅう}に{付|つ}ける
+E Tempel, ratakan, putar, kunci.
+EJ {回|まわ}して{固定|こてい}します。
+@MB B
+Q Meletakkan alat langsung di lantai bisa menimbulkan goresan atau kotoran.
+QJ {道具|どうぐ}を{床|ゆか}に{直接|ちょくせつ}{置|お}くと、{傷|きず}や{汚|よご}れの{原因|げんいん}になる。
+E Benar.
+EJ ○。
+@MB S
+Q Karbol yang disiapkan untuk pembersihan lantai vinil pada daftar ini bertipe asam.
+QJ この{節|せつ}で{弾性床|だんせいゆか}{用|よう}に{準備|じゅんび}する{洗剤|せんざい}は{酸性|さんせい}である。
+E Salah. Tipe alkali.
+EJ ×。アルカリ{性|せい}です。
+@MB B
+Q Floor Sign termasuk perlengkapan yang disiapkan.
+QJ {作業標示板|さぎょうひょうじばん}も{準備|じゅんび}する。
+E Benar.
+EJ ○。
+@MB S
+Q Pemeriksaan fungsi polisher tidak perlu dilakukan sebelum mulai bekerja.
+QJ {作業前|さぎょうまえ}の{動作確認|どうさかくにん}は{必要|ひつよう}ない。
+E Salah. Pegang tuas dan periksa fungsinya.
+EJ ×。{確認|かくにん}します。
+== b3s5-q2
+@PG img 27
+Q Lihat foto. Saat alat ini dibaringkan untuk memasang pad, yang dikeluarkan lebih dulu adalah…
+QJ {写真|しゃしん}の{機械|きかい}を{寝|ね}かせる{時|とき}、まず{出|だ}すのは？
++ Penyangga (stand) ~ スタンド
+- Selang penyedot ~ {吸引|きゅういん}ホース
+- Kantung sampah ~ ごみ{袋|ぶくろ}
+- Karet squeegee ~ スクイジーのゴム
+E Keluarkan stand, tekan stopper.
+EJ スタンドです。
+@PG img 21
+Q Lihat foto. Alat ini disiapkan untuk…
+QJ {写真|しゃしん}の{物|もの}を{準備|じゅんび}する{目的|もくてき}は？
++ Mencegah bahaya listrik bocor atau arus pendek ~ {漏電|ろうでん}や{過電流|かでんりゅう}の{危険|きけん}を{防|ふせ}ぐ
+- Menambah kecepatan putaran pad saat mencuci lantai ~ {回転|かいてん}を{速|はや}くする
+- Memanaskan deterjen ~ {洗剤|せんざい}を{温|あたた}める
+- Menakar jumlah wax ~ ワックスの{量|りょう}を{量|はか}る
+E Pengaman listrik.
+EJ {防止|ぼうし}{装置|そうち}です。
+@PG
+Q Manakah yang TIDAK dipakai untuk membersihkan permukaan lantai vinil menurut daftar subbab ini?
+QJ この{節|せつ}の{床洗浄|ゆかせんじょう}の{道具|どうぐ}に{入|はい}らないのは？
++ Window washer ~ シャンバー
+- Pengki untuk air ~ {汚水取|おすいと}り
+- Kipas pengering ~ {送風機|そうふうき}
+- Curing mat ~ {養生|ようじょう}マット
+E Window washer untuk kaca.
+EJ シャンバーはガラス{用|よう}です。
+@PG
+Q Posisi colokan saat memindahkan dan menata polisher…
+QJ ポリッシャーを{移動|いどう}して{置|お}く{時|とき}、プラグはどうするか。
++ Ditaruh dekat stop kontak ~ コンセントの{近|ちか}くに{置|お}く
+- Ditaruh di tengah jalur lalu lalang ~ {通|とお}り{道|みち}の{中央|ちゅうおう}に{置|お}く
+- Dimasukkan ke ember air ~ バケツに{入|い}れる
+- Dibelitkan ke tuas ~ レバーに{巻|ま}き{付|つ}ける
+E Colokan dekat stop kontak.
+EJ コンセントの{近|ちか}くです。
+@PG
+Q Pilihan yang SEMUANYA benar saat persiapan…
+QJ {準備|じゅんび}としてすべて{正|ただ}しいのは？
++ Alat di curing mat, jalur bebas, colokan lewat pengaman listrik ~ マットの{上|うえ}・{通|とお}り{道|みち}を{空|あ}ける・{防止|ぼうし}{装置|そうち}に{接続|せつぞく}
+- Alat di curing mat, jalur ditutup alat, colokan lewat pengaman ~ マットの{上|うえ}・{通|とお}り{道|みち}をふさぐ・{防止|ぼうし}{装置|そうち}
+- Alat di lantai, jalur bebas, colokan lewat pengaman ~ {床|ゆか}に{直接|ちょくせつ}・{空|あ}ける・{防止|ぼうし}{装置|そうち}
+- Alat di curing mat, jalur bebas, colokan tanpa pengaman ~ マットの{上|うえ}・{空|あ}ける・{装置|そうち}なし
+E Ketiganya wajib.
+EJ {三|みっ}つとも{必要|ひつよう}です。
+@PG
+Q Pada saat uji operasi, tuas kiri ditekan. Yang diharapkan terjadi…
+QJ {動作確認|どうさかくにん}で{左|ひだり}レバーを{握|にぎ}ると？
++ Karbol disemprotkan ~ {洗剤|せんざい}が{出|で}る
+- Pad mulai berputar ~ パッドが{回|まわ}る
+- Roda terangkat ~ {車輪|しゃりん}が{上|あ}がる
+- Mesin terkunci permanen ~ ずっと{固定|こてい}される
+E Kiri = penyemprot.
+EJ {洗剤|せんざい}です。
+@MB B
+Q Debu dibuang dulu sebelum permukaan lantai dicuci.
+QJ {洗浄|せんじょう}の{前|まえ}に、{除|じょ}じんをする。
+E Benar.
+EJ ○。
+@MB S
+Q Wax dioleskan saat air kotor masih tersisa di lantai.
+QJ {汚水|おすい}が{残|のこ}っているうちにワックスを{塗|ぬ}る。
+E Salah. Kumpulkan dan pel dulu.
+EJ ×。{回収|かいしゅう}と{拭|ふ}きが{先|さき}です。
+@MB B
+Q Pad dipasang ketika polisher dalam keadaan dibaringkan.
+QJ パッドは、ポリッシャーを{寝|ね}かせて{取|と}り{付|つ}ける。
+E Benar.
+EJ ○。
+@MB S
+Q Jalur lalu lalang boleh dipakai menaruh alat selama pekerjaan berlangsung.
+QJ {作業中|さぎょうちゅう}は、{通|とお}り{道|みち}に{道具|どうぐ}を{置|お}いてよい。
+E Salah. Jalur dijaga bebas.
+EJ ×。{空|あ}けます。
+== b3s6-q
+@PG
+Q Urutan membangunkan polisher yang benar…
+QJ ポリッシャーを{起|お}こす{順番|じゅんばん}は？
++ Tarik stand dan kunci roda → atur pegangan dengan pedal → angkat roda → safety lock dan tuas kanan ~ スタンド・{車輪|しゃりん}→ペダルでハンドル{調整|ちょうせい}→{車輪|しゃりん}を{上|あ}げる→ロックと{右|みぎ}レバー
+- Safety lock dan tuas kanan → angkat roda → atur pegangan → tarik stand → kunci roda ~ ロックと{右|みぎ}レバー→{車輪|しゃりん}→ハンドル→スタンド
+- Tarik stand → angkat roda → tuas kanan → baru atur pegangan ~ スタンド→{車輪|しゃりん}→{右|みぎ}レバー→ハンドル
+- Atur pegangan → tuas kiri → angkat roda → tarik stand ~ ハンドル→{左|ひだり}レバー→{車輪|しゃりん}→スタンド
+E Pegangan diatur sebelum roda diangkat.
+EJ {調整|ちょうせい}が{先|さき}です。
+@PG
+Q Polisher tiba-tiba bergerak sendiri dan sulit dikendalikan. Tindakan paling tepat…
+QJ ポリッシャーが{勝手|かって}に{動|うご}く。どうする？
++ Jangan panik, lepaskan tuas ~ あわてずレバーを{放|はな}す
+- Pegang tuas lebih kuat dan tahan sekuat tenaga ~ レバーを{強|つよ}く{握|にぎ}って{耐|た}える
+- Tarik kabel sampai mesin berhenti ~ コードを{引|ひ}いて{止|と}める
+- Tahan putaran pad dengan kaki ~ {足|あし}でパッドを{止|と}める
+E Lepas tuas: polisher berhenti. Penyebabnya posisi pegangan salah.
+EJ レバーを{放|はな}します。
+@PG
+Q Pad harus dijaga dalam posisi…
+QJ パッドはどんな{状態|じょうたい}に{保|たも}つか。
++ Horizontal (rata) ~ {水平|すいへい}
+- Miring ke depan terus-menerus ~ ずっと{前|まえ}に{傾|かたむ}ける
+- Tegak lurus terhadap lantai ~ {床|ゆか}に{垂直|すいちょく}
+- Terangkat beberapa cm dari lantai ~ {床|ゆか}から{数|すう}cm{浮|う}かせる
+E Gerakkan pegangan naik-turun untuk mencapai horizontal.
+EJ {水平|すいへい}です。
+@PG
+Q Saat pad sudah horizontal, pegangan dinaikkan sedikit. Polisher akan…
+QJ {水平|すいへい}の{状態|じょうたい}でハンドルを{少|すこ}し{上|あ}げると？
++ Bergerak ke kanan ~ {右|みぎ}に{進|すす}む
+- Bergerak ke kiri ~ {左|ひだり}に{進|すす}む
+- Berhenti seketika ~ すぐ{止|と}まる
+- Menyemprotkan deterjen ~ {洗剤|せんざい}が{出|で}る
+E Naik: kanan. Turun: kiri.
+EJ {右|みぎ}です。
+@PG
+Q Kamu ingin polisher bergerak ke kiri. Yang dilakukan pada pegangan…
+QJ {左|ひだり}へ{進|すす}めたい。ハンドルはどうする？
++ Diturunkan sedikit ~ {少|すこ}し{下|さ}げる
+- Dinaikkan sedikit ~ {少|すこ}し{上|あ}げる
+- Diputar penuh satu lingkaran ~ {一回転|いっかいてん}させる
+- Dilepas dari tangan ~ {手|て}を{放|はな}す
+E Turunkan: kiri.
+EJ {下|さ}げます。
+@PG
+Q Bagaimana menyalakan putaran dengan aman?
+QJ {安全|あんぜん}に{回転|かいてん}させる{操作|そうさ}は？
++ Dorong safety lock sambil menggenggam tuas kanan ~ {安全|あんぜん}ロックを{押|お}しながら{右|みぎ}レバーを{握|にぎ}る
+- Genggam tuas kiri tanpa safety lock ~ ロックなしで{左|ひだり}レバー
+- Ikat tuas kanan agar selalu menyala ~ {右|みぎ}レバーを{縛|しば}る
+- Colokkan kabel saat tuas sedang tergenggam ~ レバーを{握|にぎ}ったままプラグを{差|さ}す
+E Safety lock + tuas kanan.
+EJ ロックと{右|みぎ}レバーです。
+@MB S
+Q Posisi pegangan tidak ada hubungannya dengan mudah atau sulitnya mengendalikan polisher.
+QJ ハンドルの{位置|いち}は、{操作|そうさ}のしやすさと{関係|かんけい}ない。
+E Salah. Posisi salah membuat polisher bergerak sendiri.
+EJ ×。{関係|かんけい}があります。
+@MB B
+Q Penyangga (stand) ditarik kembali saat polisher dibangunkan.
+QJ {起|お}こす{時|とき}は、スタンドを{戻|もど}す。
+E Benar.
+EJ ○。
+@MB B
+Q Posisi pegangan disesuaikan menggunakan pedal kaki.
+QJ ハンドルの{位置|いち}は、{足|あし}のペダルで{調整|ちょうせい}する。
+E Benar.
+EJ ○。
+@MB S
+Q Menurunkan sedikit pegangan membuat polisher bergerak ke kanan.
+QJ ハンドルを{少|すこ}し{下|さ}げると{右|みぎ}に{進|すす}む。
+E Salah. Ke kiri.
+EJ ×。{左|ひだり}です。
+== b3s6-q2
+@PG
+Q Pasangan gerakan yang benar…
+QJ {正|ただ}しい{組|く}み{合|あ}わせは？
++ Pegangan naik → kanan; pegangan turun → kiri ~ {上|あ}げる→{右|みぎ}／{下|さ}げる→{左|ひだり}
+- Pegangan naik → kiri; pegangan turun → kanan ~ {上|あ}げる→{左|ひだり}／{下|さ}げる→{右|みぎ}
+- Pegangan naik → maju; pegangan turun → berhenti ~ {上|あ}げる→{前|まえ}／{下|さ}げる→{停止|ていし}
+- Keduanya membuat polisher ke arah yang sama ~ どちらも{同|おな}じ{方向|ほうこう}
+E Dua arah berlawanan.
+EJ {上|うえ}が{右|みぎ}です。
+@PG
+Q Pemula memegang tuas dan polisher menyentak ke satu arah. Kemungkinan penyebab sesuai materi…
+QJ {初心者|しょしんしゃ}のポリッシャーが{急|きゅう}に{動|うご}く。{原因|げんいん}として{考|かんが}えられるのは？
++ Posisi pegangan tidak tepat sehingga pad tidak horizontal ~ ハンドルの{位置|いち}が{悪|わる}く、パッドが{水平|すいへい}でない
+- Seragamnya berwarna gelap ~ {服|ふく}の{色|いろ}が{暗|くら}い
+- Floor Sign dipasang terlalu dekat dengan area kerja ~ {標示板|ひょうじばん}が{近|ちか}い
+- Curing mat terlalu bersih ~ マットがきれい
+E Atur pegangan; pad horizontal.
+EJ {位置|いち}を{直|なお}します。
+@PG
+Q Tindakan manakah yang SALAH saat membangunkan polisher?
+QJ ポリッシャーを{起|お}こす{時|とき}の{誤|あやま}りは？
++ Mengangkat roda sebelum posisi pegangan disesuaikan ~ ハンドル{調整|ちょうせい}の{前|まえ}に{車輪|しゃりん}を{上|あ}げる
+- Menarik kembali penyangga ~ スタンドを{戻|もど}す
+- Menyesuaikan pegangan dengan pedal ~ ペダルでハンドルを{合|あ}わせる
+- Mendorong safety lock sambil memegang tuas kanan ~ ロックを{押|お}して{右|みぎ}レバーを{握|にぎ}る
+E Urutan terbalik.
+EJ {順番|じゅんばん}が{逆|ぎゃく}です。
+@PG
+Q Gerakan pegangan yang digunakan untuk mengatur agar pad tetap horizontal…
+QJ パッドを{水平|すいへい}にするためのハンドル{操作|そうさ}は？
++ Digerakkan ke atas dan ke bawah ~ {上下|じょうげ}に{動|うご}かす
+- Diputar seperti setir ~ {車|くるま}のように{回|まわ}す
+- Digoyang sekencang mungkin ke samping ~ {強|つよ}く{横|よこ}に{振|ふ}る
+- Didorong sampai menyentuh lantai ~ {床|ゆか}に{付|つ}くまで{押|お}す
+E Naik-turun.
+EJ {上下|じょうげ}です。
+@PG
+Q Untuk menghentikan putaran polisher dengan cepat saat bingung, ingat bahwa…
+QJ {慌|あわ}てた{時|とき}に{覚|おぼ}えておくことは？
++ Melepas tuas membuat polisher berhenti ~ レバーを{放|はな}せば{止|と}まる
+- Menarik tuas lebih dalam membuatnya berhenti ~ もっと{握|にぎ}れば{止|と}まる
+- Menaikkan pegangan membuatnya berhenti ~ ハンドルを{上|あ}げれば{止|と}まる
+- Mesin hanya berhenti jika kabel putus ~ コードが{切|き}れないと{止|と}まらない
+E Lepas tuas.
+EJ {放|はな}します。
+@PG img 27
+Q Lihat foto. Pada alat ini, tuas yang digenggam bersama safety lock adalah…
+QJ {写真|しゃしん}の{機械|きかい}で、{安全|あんぜん}ロックと{一緒|いっしょ}に{握|にぎ}るのは？
++ Tuas kanan ~ {右|みぎ}レバー
+- Tuas kiri ~ {左|ひだり}レバー
+- Pedal roda ~ {車輪|しゃりん}ペダル
+- Tutup tangki ~ タンクのふた
+E Tuas kanan untuk putaran.
+EJ {右|みぎ}レバーです。
+@MB B
+Q Jika tuas dilepas, polisher berhenti.
+QJ レバーを{放|はな}すと、ポリッシャーは{止|と}まる。
+E Benar.
+EJ ○。
+@MB S
+Q Pad sebaiknya sengaja dibuat miring saat posisi dasar agar daya gosok bertambah.
+QJ {基本|きほん}では、{力|ちから}を{増|ふ}やすためにパッドを{傾|かたむ}ける。
+E Salah. Pad horizontal.
+EJ ×。{水平|すいへい}です。
+@MB B
+Q Naik-turun pegangan memengaruhi arah gerak polisher.
+QJ ハンドルの{上下|じょうげ}で{進|すす}む{方向|ほうこう}が{変|か}わる。
+E Benar.
+EJ ○。
+@MB S
+Q Safety lock tidak diperlukan ketika menyalakan putaran.
+QJ {回転|かいてん}させる{時|とき}、{安全|あんぜん}ロックは{関係|かんけい}ない。
+E Salah. Didorong sambil memegang tuas kanan.
+EJ ×。{使|つか}います。
+== b3s7-q
+@PG
+Q Pada subbab ini, memiringkan body polisher membuatnya bergerak…
+QJ {本体|ほんたい}を{傾|かたむ}けた{時|とき}の{動|うご}きは？
++ Miring kiri → maju; miring kanan → mundur ~ {左|ひだり}→{前進|ぜんしん}／{右|みぎ}→{後退|こうたい}
+- Miring kiri → mundur; miring kanan → maju ~ {左|ひだり}→{後退|こうたい}／{右|みぎ}→{前進|ぜんしん}
+- Miring kiri → berhenti; miring kanan → maju ~ {左|ひだり}→{停止|ていし}／{右|みぎ}→{前進|ぜんしん}
+- Miring kiri → semprot; miring kanan → berhenti ~ {左|ひだり}→{洗剤|せんざい}／{右|みぎ}→{停止|ていし}
+E Kiri maju, kanan mundur.
+EJ {左|ひだり}が{前進|ぜんしん}です。
+@PG
+Q Awal pencucian lantai: karbol ditebar dan dikerjakan…
+QJ {最初|さいしょ}の{洗剤|せんざい}と{洗|あら}う{向|む}きは？
++ Di sisi luar, berlawanan arah jarum jam ~ {外周|がいしゅう}にまき、{反時計回|はんとけいまわ}り
+- Di sisi luar, searah jarum jam ~ {外周|がいしゅう}にまき、{時計回|とけいまわ}り
+- Di tengah, berlawanan arah jarum jam ~ {中央|ちゅうおう}にまき、{反時計回|はんとけいまわ}り
+- Di dekat stop kontak, bebas arah ~ コンセントの{近|ちか}くで{自由|じゆう}
+E Sisi luar, berlawanan jarum jam.
+EJ {反時計回|はんとけいまわ}りです。
+@PG
+Q Titik awal kerja terkait posisi stop kontak…
+QJ コンセントから{見|み}て、どこから{始|はじ}めるか。
++ Tempat paling jauh dari stop kontak ~ {一番|いちばん}{遠|とお}い{所|ところ}
+- Tempat tepat di bawah stop kontak ~ コンセントの{真下|ました}
+- Tengah ruangan, berapa pun jaraknya ~ {部屋|へや}の{中央|ちゅうおう}
+- Tempat paling dekat, lalu makin menjauh ~ {一番|いちばん}{近|ちか}い{所|ところ}
+E Mulai jauh, lalu mundur mendekat.
+EJ {遠|とお}い{所|ところ}からです。
+@PG
+Q Lebar tumpukan lintasan pad polisher…
+QJ パッドの{重|かさ}ね{幅|はば}は？
++ 1/3 lebar pad ~ {約|やく}3{分|ぶん}の1
+- 1/4 lebar pad ~ {約|やく}4{分|ぶん}の1
+- 1/2 lebar pad ~ {約|やく}2{分|ぶん}の1
+- Tidak ditumpuk ~ {重|かさ}ねない
+E 1/3. (Dust Cloth dan squeegee kaca: 1/4.)
+EJ 3{分|ぶん}の1です。
+@PG
+Q Pemula cenderung menekan hanya satu sisi pad. Perbaikannya…
+QJ {片側|かたがわ}だけに{力|ちから}がかかる。どう{直|なお}すか。
++ Atur pad horizontal agar tekanan merata ~ パッドを{水平|すいへい}にして{圧力|あつりょく}を{均一|きんいつ}にする
+- Tekan sisi yang lain dengan seluruh berat badan ~ {反対側|はんたいがわ}に{体重|たいじゅう}をかける
+- Miringkan body terus-menerus ~ ずっと{傾|かたむ}ける
+- Ganti pad setiap satu menit ~ 1{分|ぷん}ごとに{交換|こうかん}する
+E Horizontal.
+EJ {水平|すいへい}にします。
+@PG
+Q Ruangan luas berisi furnitur. Cara yang efisien…
+QJ {家具|かぐ}がある{広|ひろ}い{部屋|へや}の{進|すす}め{方|かた}は？
++ Bagi area kerja dulu, pindahkan furnitur untuk memberi ruang ~ {先|さき}に{区画|くかく}を{分|わ}け、{家具|かぐ}を{動|うご}かして{場所|ばしょ}を{作|つく}る
+- Cuci seluruh ruangan sekaligus dan dorong furnitur dengan polisher ~ ポリッシャーで{家具|かぐ}を{押|お}しながら{一度|いちど}に{洗|あら}う
+- Cuci hanya bagian yang tidak ada furniturnya ~ {家具|かぐ}がない{所|ところ}だけ{洗|あら}う
+- Acak sesuai bagian yang terlihat paling kotor ~ {汚|よご}れた{所|ところ}を{自由|じゆう}に{洗|あら}う
+E Pembagian area (①〜⑥).
+EJ {区画|くかく}を{分|わ}けます。
+@MB B
+Q Bagian tengah dibersihkan sambil mundur mendekati stop kontak.
+QJ {中央|ちゅうおう}は、コンセントの{方|ほう}へ{下|さ}がりながら{洗|あら}う。
+E Benar.
+EJ ○。
+@MB S
+Q Polisher harus didorong sekuat tenaga supaya lantai bersih.
+QJ ポリッシャーは{力|ちから}いっぱい{押|お}して{使|つか}う。
+E Salah. Tanpa banyak tenaga.
+EJ ×。{力|ちから}はあまりいりません。
+@MB B
+Q Kabel yang terlalu panjang berbahaya, sehingga digulung.
+QJ {長|なが}すぎるコードは{危|あぶ}ないので、{巻|ま}いておく。
+E Benar.
+EJ ○。
+@MB S
+Q Kabel diposisikan di tengah area yang sedang dicuci.
+QJ コードは、{洗|あら}っている{場所|ばしょ}の{中央|ちゅうおう}に{置|お}く。
+E Salah. Dekat plint; singkirkan saat bekerja.
+EJ ×。{幅木|はばき}の{近|ちか}くです。
+== b3s7-q2
+@PG
+Q Pilihan angka tumpukan yang benar: Dust Cloth / pad polisher / window cleaner…
+QJ {重|かさ}ね{幅|はば}：ダストクロス／パッド／スクイジー
++ 1/4 / 1/3 / 1/4 ~ 1/4・1/3・1/4
+- 1/3 / 1/4 / 1/4 ~ 1/3・1/4・1/4
+- 1/4 / 1/4 / 1/3 ~ 1/4・1/4・1/3
+- 1/3 / 1/3 / 1/4 ~ 1/3・1/3・1/4
+E Hanya pad polisher yang 1/3.
+EJ パッドだけ1/3です。
+@PG
+Q Tangan yang mengendalikan kabel agar tersingkir saat mencuci…
+QJ コードをよけながら{操作|そうさ}する{手|て}は？
++ Tangan kiri ~ {左手|ひだりて}
+- Tangan kanan saja sambil melepas tuas ~ レバーを{放|はな}した{右手|みぎて}
+- Tidak pakai tangan, cukup ditendang pelan ~ {足|あし}で{軽|かる}くける
+- Dililitkan di pinggang ~ {腰|こし}に{巻|ま}く
+E Kendalikan dengan tangan kiri.
+EJ {左手|ひだりて}です。
+@PG
+Q Hal yang diperhatikan saat mencuci di dekat dinding…
+QJ {壁|かべ}の{近|ちか}くを{洗|あら}う{時|とき}の{注意|ちゅうい}は？
++ Tidak menabrak atau mengotori plint, dinding, dan perabot ~ {幅木|はばき}・{壁|かべ}・{家具|かぐ}に{当|あ}てず、{汚|よご}さない
+- Plint sekalian digosok dengan pad yang berputar supaya sekalian bersih ~ {回|まわ}るパッドで{幅木|はばき}もこする
+- Polisher disandarkan ke dinding agar stabil ~ {壁|かべ}にもたれさせる
+- Karbol disemprot ke dinding agar merata ~ {壁|かべ}にも{洗剤|せんざい}をかける
+E Lindungi plint dan perabot.
+EJ {当|あ}てません。
+@PG
+Q Cara menempatkan kabel pada awal kerja…
+QJ {作業|さぎょう}の{始|はじ}めのコードの{位置|いち}は？
++ Di dekat plint dinding ~ {幅木|はばき}の{近|ちか}く
+- Melintang di tengah ruangan ~ {部屋|へや}の{中央|ちゅうおう}を{横切|よこぎ}る
+- Melingkar di bawah pad ~ パッドの{下|した}
+- Menggantung di atas perabot ~ {家具|かぐ}の{上|うえ}
+E Dekat plint supaya tidak terlindas.
+EJ {幅木|はばき}の{近|ちか}くです。
+@PG
+Q Gabungan yang benar untuk mencuci satu ruangan kosong…
+QJ {部屋|へや}の{洗浄|せんじょう}として{正|ただ}しいのは？
++ Mulai jauh dari stop kontak, sisi luar dulu, tengah sambil mundur ~ {遠|とお}くから・{外周|がいしゅう}{先|さき}・{中央|ちゅうおう}は{後退|こうたい}しながら
+- Mulai dekat stop kontak, sisi luar dulu, tengah sambil menjauh ~ {近|ちか}くから・{外周|がいしゅう}{先|さき}・{離|はな}れながら
+- Mulai jauh dari stop kontak, tengah dulu, sisi luar terakhir ~ {遠|とお}くから・{中央|ちゅうおう}{先|さき}・{外周|がいしゅう}は{最後|さいご}
+- Mulai di tengah, sisi luar acak, kabel dibiarkan panjang ~ {中央|ちゅうおう}から・{順不同|じゅんふどう}・コードは{長|なが}いまま
+E Tiga aturan sekaligus.
+EJ {三|みっ}つとも{守|まも}ります。
+@PG
+Q Penggerak utama saat mengendalikan polisher…
+QJ ポリッシャーは{主|おも}に{何|なに}で{動|うご}かすか。
++ Cukup dengan gerakan pegangan, tanpa banyak tenaga ~ {力|ちから}を{入|い}れずハンドル{操作|そうさ}で
+- Dengan dorongan pinggul sekuat mungkin ke arah depan ~ {腰|こし}で{強|つよ}く{押|お}して
+- Dengan menarik kabelnya ~ コードを{引|ひ}いて
+- Dengan menendang body ~ {本体|ほんたい}をけって
+E Pegangan saja.
+EJ ハンドルです。
+@MB S
+Q Memiringkan body ke kanan membuat polisher maju.
+QJ {本体|ほんたい}を{右|みぎ}に{傾|かたむ}けると{前進|ぜんしん}する。
+E Salah. Kanan = mundur.
+EJ ×。{後退|こうたい}です。
+@MB B
+Q Saat mencuci, kabel tidak boleh terinjak atau terbelit.
+QJ コードを{踏|ふ}んだり、からませたりしない。
+E Benar.
+EJ ○。
+@MB B
+Q Pad yang rata membantu tekanan tersebar merata.
+QJ パッドを{水平|すいへい}にすると、{圧力|あつりょく}が{均一|きんいつ}になる。
+E Benar.
+EJ ○。
+@MB S
+Q Lintasan pad dibuat tepat bersebelahan tanpa tumpukan agar tidak boros waktu.
+QJ {時間|じかん}を{節約|せつやく}するため、パッドは{重|かさ}ねない。
+E Salah. Tumpuk 1/3.
+EJ ×。{重|かさ}ねます。
+== b3s8-q
+@PG
+Q Urutan awal setelah pencucian selesai…
+QJ {洗浄後|せんじょうご}、{最初|さいしょ}の{順番|じゅんばん}は？
++ Turunkan roda → sesuaikan dengan kaki → kembalikan pegangan tegak ~ {車輪|しゃりん}を{下|お}ろす→{足|あし}で{合|あ}わせる→ハンドルを{立|た}てる
+- Lepas pad → cabut colokan → turunkan roda ~ パッドを{外|はず}す→プラグを{抜|ぬ}く→{車輪|しゃりん}
+- Baringkan polisher → hidupkan putaran → turunkan roda setelah itu ~ {寝|ね}かせる→{回転|かいてん}→{車輪|しゃりん}
+- Gulung kabel → lepas pad → cabut colokan ~ コードを{巻|ま}く→パッド→プラグ
+E Roda turun lebih dulu.
+EJ {車輪|しゃりん}が{先|さき}です。
+@PG
+Q Sebelum pad dilepas, wajib…
+QJ パッドを{外|はず}す{前|まえ}に{必|かなら}ずすることは？
++ Mencabut colokan dengan memegang stekernya ~ プラグを{持|も}ってコンセントから{抜|ぬ}く
+- Mencabut colokan dengan menarik kabelnya ~ コードを{引|ひ}いて{抜|ぬ}く
+- Menggenggam tuas kanan untuk memutar sisa air ~ {右|みぎ}レバーで{回|まわ}して{水|みず}を{飛|と}ばす
+- Mencuci body dengan air mengalir ~ {本体|ほんたい}を{流水|りゅうすい}で{洗|あら}う
+E Cabut dulu, pegang steker.
+EJ {先|さき}にプラグを{抜|ぬ}きます。
+@PG
+Q Saat melepas floor pad yang basah…
+QJ ぬれたフロアパッドを{外|はず}す{時|とき}は？
++ Tampung air kotor agar tidak menetes, lap bila ada ~ {汚水|おすい}が{垂|た}れないようにし、タオルで{拭|ふ}く
+- Kibaskan pad supaya airnya cepat habis ~ {振|ふ}って{水|みず}を{切|き}る
+- Seret pad di lantai yang sudah bersih ~ きれいな{床|ゆか}の{上|うえ}で{引|ひ}きずる
+- Biarkan menetes karena lantai akan di-wax sesudah dicuci ~ ワックスを{塗|ぬ}るので{垂|た}らしてよい
+E Jangan mengotori lantai lagi.
+EJ {垂|た}らしません。
+@PG
+Q Alat bantu untuk melepas alas pad…
+QJ パッド{台|だい}を{外|はず}しやすい{道具|どうぐ}は？
++ Obeng minus ~ マイナスドライバー
+- Obeng plus ~ プラスドライバー
+- Scraper kaca yang tajam ~ ガラス{用|よう}スクレーパー
+- Gunting ~ はさみ
+E Masukkan ke bagian bercabang dua lalu angkat.
+EJ マイナスドライバーです。
+@PG
+Q Bagian polisher yang dilap pada akhir pekerjaan menurut materi…
+QJ {最後|さいご}に{拭|ふ}く{所|ところ}は？
++ Tangki, sisi belakang body, dan body ~ タンク・{本体|ほんたい}の{裏|うら}・{本体|ほんたい}
+- Hanya pegangan ~ ハンドルだけ
+- Hanya bagian yang terlihat dari depan ~ {前|まえ}から{見|み}える{所|ところ}だけ
+- Hanya colokan dengan lap basah menetes ~ ぬれたタオルでプラグだけ
+E Termasuk sisi belakang.
+EJ {裏側|うらがわ}も{拭|ふ}きます。
+@PG
+Q Saat menggulung kabel sambil dilap…
+QJ コードを{拭|ふ}きながら{巻|ま}く{時|とき}は？
++ Tahan dengan tangan kiri, roda dikunci dengan kaki ~ {左手|ひだりて}で{押|お}さえ、{足|あし}で{車輪|しゃりん}を{固定|こてい}する
+- Pegang dengan dua tangan, polisher dibiarkan menggelinding ~ {車輪|しゃりん}は{固定|こてい}しない
+- Gulung di lantai basah sambil diinjak ~ ぬれた{床|ゆか}で{踏|ふ}みながら{巻|ま}く
+- Gulung tanpa dilap agar cepat ~ {拭|ふ}かずに{巻|ま}く
+E Tangan kiri menahan, kaki mengunci roda.
+EJ {足|あし}で{固定|こてい}します。
+@MB B
+Q Polisher dibaringkan di atas curing mat dan penyangganya diberdirikan.
+QJ {養生|ようじょう}マットの{上|うえ}に{寝|ね}かせ、スタンドを{立|た}てる。
+E Benar.
+EJ ○。
+@MB S
+Q Floor pad dilepas selagi colokan masih terpasang agar bisa diputar bila macet.
+QJ プラグを{差|さ}したままパッドを{外|はず}す。
+E Salah. Cabut dulu.
+EJ ×。{先|さき}に{抜|ぬ}きます。
+@MB B
+Q Pekerjaan diakhiri dengan membereskan peralatan.
+QJ {最後|さいご}に{道具|どうぐ}を{片付|かたづ}ける。
+E Benar.
+EJ ○。
+@MB S
+Q Kabel tidak perlu dilap karena tidak menyentuh lantai.
+QJ コードは{床|ゆか}に{触|ふ}れないので{拭|ふ}かなくてよい。
+E Salah. Dilap sambil digulung.
+EJ ×。{拭|ふ}きます。
+== b3s8-q2
+@PG
+Q Urutan setelah selesai yang paling benar…
+QJ {後片付|あとかたづ}けの{正|ただ}しい{順番|じゅんばん}は？
++ Roda dan pegangan → rebahkan di mat → cabut colokan → lepas pad → lap ~ {車輪|しゃりん}・ハンドル→{寝|ね}かせる→プラグ→パッド→{拭|ふ}く
+- Lepas pad → cabut colokan → rebahkan → roda → lap bagian bodinya ~ パッド→プラグ→{寝|ね}かせる→{車輪|しゃりん}→{拭|ふ}く
+- Rebahkan → lepas pad → lap → cabut colokan → roda ~ {寝|ね}かせる→パッド→{拭|ふ}く→プラグ→{車輪|しゃりん}
+- Lap → lepas pad → roda → rebahkan → cabut colokan ~ {拭|ふ}く→パッド→{車輪|しゃりん}→{寝|ね}かせる→プラグ
+E Colokan dicabut sebelum pad.
+EJ プラグがパッドより{先|さき}です。
+@PG
+Q Cara memakai obeng minus pada alas pad…
+QJ マイナスドライバーの{使|つか}い{方|かた}は？
++ Masukkan ke bagian bercabang dua lalu angkat ~ {二股|ふたまた}の{部分|ぶぶん}に{入|い}れて{持|も}ち{上|あ}げる
+- Tusukkan ke tengah pad lalu tarik ~ パッドの{中央|ちゅうおう}に{刺|さ}して{引|ひ}く
+- Pukulkan ke tepi alas sampai lepas dengan hati-hati ~ {台|だい}の{端|はし}をたたく
+- Masukkan ke lubang colokan ~ コンセントの{穴|あな}に{入|い}れる
+E Cungkil di bagian bercabang.
+EJ {持|も}ち{上|あ}げます。
+@PG
+Q Rekan hendak melepas pad dengan cara menarik kabel untuk mencabut listrik. Koreksinya…
+QJ コードを{引|ひ}いて{電源|でんげん}を{切|き}ろうとする{人|ひと}への{注意|ちゅうい}は？
++ Pegang colokan, jangan tarik kabel ~ プラグを{持|も}ち、コードは{引|ひ}かない
+- Boleh asal ditarik pelan dari jauh ~ ゆっくりなら{引|ひ}いてよい
+- Boleh asal kabelnya masih baru ~ {新|あたら}しいコードならよい
+- Tidak usah dicabut kalau tuas sudah dilepas ~ レバーを{放|はな}せば{抜|ぬ}かなくてよい
+E Tarik steker.
+EJ プラグを{持|も}ちます。
+@PG
+Q Mengapa body direbahkan di atas curing mat, bukan langsung di lantai?
+QJ マットの{上|うえ}に{寝|ね}かせる{理由|りゆう}は？
++ Agar lantai tidak tergores atau terkotori ~ {床|ゆか}を{傷|きず}つけたり{汚|よご}したりしないため
+- Agar mesin tetap menyala ~ {電源|でんげん}を{保|たも}つため
+- Agar pad berputar lebih cepat ~ {回転|かいてん}を{速|はや}くするため
+- Agar colokan tidak perlu dicabut dari stop kontak ~ プラグを{抜|ぬ}かなくてよいため
+E Fungsi mat: melindungi lantai.
+EJ {床|ゆか}を{守|まも}ります。
+@PG
+Q Yang TIDAK sesuai dengan penanganan setelah kerja…
+QJ {後片付|あとかたづ}けとして{合|あ}わないのは？
++ Menyimpan pad kotor tetap terpasang pada polisher ~ {汚|よご}れたパッドを{付|つ}けたまましまう
+- Melap tangki dan body ~ タンクと{本体|ほんたい}を{拭|ふ}く
+- Melap kabel sambil menggulung sampai rapi ~ コードを{拭|ふ}きながら{巻|ま}く
+- Mencegah air kotor menetes ~ {汚水|おすい}を{垂|た}らさない
+E Pad dilepas.
+EJ パッドは{外|はず}します。
+@PG img 26
+Q Lihat foto. Setelah dipakai dan akan dilepas, hal yang dijaga adalah…
+QJ {写真|しゃしん}の{物|もの}を{外|はず}す{時|とき}に{注意|ちゅうい}することは？
++ Air kotornya tidak menetes ~ {汚水|おすい}を{垂|た}らさない
+- Putaran tetap menyala ~ {回|まわ}したままにする
+- Kabel ditarik bersamaan ~ コードを{一緒|いっしょ}に{引|ひ}く
+- Dikibaskan sampai kering ~ {振|ふ}って{乾|かわ}かす
+E Floor pad.
+EJ フロアパッドです。
+@MB S
+Q Setelah pencucian, pegangan dibiarkan miring supaya siap dipakai lagi.
+QJ {洗浄後|せんじょうご}、ハンドルは{傾|かたむ}けたままにする。
+E Salah. Dikembalikan tegak.
+EJ ×。{立|た}てます。
+@MB B
+Q Colokan dipegang saat dicabut agar kabel tidak tertarik.
+QJ プラグを{抜|ぬ}く{時|とき}は、プラグを{持|も}つ。
+E Benar.
+EJ ○。
+@MB B
+Q Air kotor yang menempel dilap dengan kain lap.
+QJ {汚水|おすい}はタオルで{拭|ふ}く。
+E Benar.
+EJ ○。
+@MB S
+Q Sisi belakang body tidak perlu dilap karena tidak terlihat.
+QJ {本体|ほんたい}の{裏|うら}は{見|み}えないので{拭|ふ}かない。
+E Salah. Ikut dilap.
+EJ ×。{拭|ふ}きます。

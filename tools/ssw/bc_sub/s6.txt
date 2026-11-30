@@ -1,0 +1,600 @@
+== b3s9-q
+@PG
+Q Tiga tahap pembersihan kaca dalam urutan yang benar…
+QJ ガラス{清掃|せいそう}の3つの{工程|こうてい}の{順番|じゅんばん}は？
++ Oles sabun → buang kotoran dengan squeegee → lap basah ~ {洗剤|せんざい}{塗布|とふ}→スクイジー→{水拭|みずぶ}き
+- Buang kotoran dengan squeegee → oles sabun → lap basah ~ スクイジー→{塗布|とふ}→{水拭|みずぶ}き
+- Lap basah → oles sabun → buang kotoran dengan squeegee ~ {水拭|みずぶ}き→{塗布|とふ}→スクイジー
+- Oles sabun → lap basah → buang kotoran dengan squeegee ~ {塗布|とふ}→{水拭|みずぶ}き→スクイジー
+E Oles, kerik, lap.
+EJ {塗|ぬ}る→かく→{拭|ふ}くです。
+@PG
+Q Alat untuk MENGOLESKAN sabun kaca…
+QJ {洗剤|せんざい}を{塗|ぬ}る{道具|どうぐ}は？
++ Window washer ~ シャンバー
+- Window cleaner (squeegee) ~ ウインドスクイジー
+- Floor squeegee ~ フロアスクイジー
+- Scraper ~ スクレーパー
+E Washer mengoles; cleaner membuang.
+EJ シャンバーです。
+@PG
+Q Persiapan ember sabun yang benar…
+QJ {洗剤|せんざい}を{入|い}れたバケツの{置|お}き{方|かた}は？
++ Diletakkan di atas curing mat ~ {養生|ようじょう}マットの{上|うえ}に{置|お}く
+- Diletakkan langsung di lantai ~ {床|ゆか}に{直接|ちょくせつ}{置|お}く
+- Diletakkan di bingkai jendela ~ {窓枠|まどわく}の{上|うえ}に{置|お}く
+- Diletakkan di jalur lalu lalang ~ {通|とお}り{道|みち}に{置|お}く
+E Di atas curing mat.
+EJ マットの{上|うえ}です。
+@PG
+Q Cara membasahi window washer…
+QJ シャンバーの{付|つ}け{方|かた}は？
++ Seluruh bagiannya dicelupkan ke larutan sabun ~ {全体|ぜんたい}を{洗剤液|せんざいえき}につける
+- Hanya satu ujungnya yang disentuhkan ~ {片|かた}はしだけつける
+- Sabun murni dituang ke gagang ~ {柄|え}に{原液|げんえき}をかける
+- Dipakai kering lalu disemprot belakangan ~ {乾|かわ}いたまま{使|つか}う
+E Seluruh bagian.
+EJ {全体|ぜんたい}です。
+@PG
+Q Bagian kaca yang diolesi pertama kali…
+QJ {最初|さいしょ}に{塗|ぬ}る{所|ところ}は？
++ Empat sudut kaca ~ {四隅|よすみ}
+- Bagian tengah kaca ~ {中央|ちゅうおう}
+- Hanya sisi paling bawah ~ {一番|いちばん}{下|した}の{辺|へん}だけ
+- Bingkai jendela ~ {窓枠|まどわく}
+E 4 sudut dulu, lalu tengah.
+EJ {四隅|よすみ}です。
+@PG
+Q Cara mengoles bagian tengah setelah sudut…
+QJ {四隅|よすみ}の{次|つぎ}、{中央|ちゅうおう}の{塗|ぬ}り{方|かた}は？
++ Zig-zag tanpa ada bagian yang terlewat ~ ジグザグに{塗|ぬ}り{残|のこ}しなく
+- Titik-titik berjauhan saja ~ {離|はな}して{点|てん}で{塗|ぬ}る
+- Satu garis lurus di tengah ~ {中央|ちゅうおう}に{一本|いっぽん}だけ
+- Hanya bagian yang tampak kotor ~ {汚|よご}れた{所|ところ}だけ
+E Merata, zig-zag.
+EJ ジグザグです。
+@MB B
+Q Disiapkan ember untuk lap dan untuk window washer.
+QJ バケツは、タオル{用|よう}とシャンバー{用|よう}に{使|つか}う。
+E Benar.
+EJ ○。
+@MB S
+Q Window cleaner adalah alat yang dicelupkan untuk mengoleskan sabun.
+QJ ウインドスクイジーは{洗剤|せんざい}を{塗|ぬ}る{道具|どうぐ}である。
+E Salah. Itu window washer.
+EJ ×。シャンバーです。
+@MB B
+Q Floor sign termasuk perlengkapan yang disiapkan saat membersihkan kaca.
+QJ ガラス{清掃|せいそう}でもフロアサインを{準備|じゅんび}する。
+E Benar.
+EJ ○。
+@MB S
+Q Sudut kaca cukup dilewati karena akan terkena sabun dengan sendirinya.
+QJ {四隅|よすみ}は{自然|しぜん}に{付|つ}くので{塗|ぬ}らなくてよい。
+E Salah. Sudut diolesi lebih dulu.
+EJ ×。{先|さき}に{塗|ぬ}ります。
+== b3s9-q2
+@PG img 14
+Q Lihat foto. Pada pembersihan kaca, alat ini dipakai untuk…
+QJ {写真|しゃしん}の{道具|どうぐ}の{用途|ようと}は？
++ Mengoleskan sabun pada kaca ~ ガラスに{洗剤|せんざい}を{塗|ぬ}る
+- Menarik sisa sabun dari kaca ~ {洗剤|せんざい}をかき{取|と}る
+- Mengelap bingkai sampai kering ~ {窓枠|まどわく}を{乾拭|からぶ}きする
+- Menyikat lantai di bawah jendela ~ {下|した}の{床|ゆか}をこする
+E Window washer.
+EJ シャンバーです。
+@PG img 15
+Q Lihat foto. Alat ini dipakai pada tahap…
+QJ {写真|しゃしん}の{道具|どうぐ}を{使|つか}う{工程|こうてい}は？
++ Menghilangkan kotoran bersama sabun dari kaca ~ ガラスの{汚|よご}れをかき{取|と}る
+- Mengoleskan sabun ~ {洗剤|せんざい}を{塗|ぬ}る
+- Memeras kain pel ~ モップを{絞|しぼ}る
+- Mengumpulkan sampah lantai memakai karetnya ~ {床|ゆか}のごみを{集|あつ}める
+E Window cleaner (squeegee).
+EJ スクイジーです。
+@PG
+Q Manakah yang BUKAN peralatan pembersihan kaca pada subbab ini?
+QJ ガラス{清掃|せいそう}の{道具|どうぐ}でないものは？
++ Polisher ~ ポリッシャー
+- Window washer ~ シャンバー
+- Curing mat ~ {養生|ようじょう}マット
+- Lap ~ タオル
+E Polisher untuk lantai.
+EJ ポリッシャーは{床|ゆか}{用|よう}です。
+@PG
+Q Urutan mengoles sabun yang benar…
+QJ {洗剤|せんざい}を{塗|ぬ}る{順番|じゅんばん}は？
++ Celup seluruh washer → oles 4 sudut → oles tengah ~ {全体|ぜんたい}をつける→{四隅|よすみ}→{中央|ちゅうおう}
+- Oles tengah → celup washer → oles 4 sudut ~ {中央|ちゅうおう}→つける→{四隅|よすみ}
+- Celup ujung washer → oles tengah → sudut dilewati ~ {先|さき}だけつける→{中央|ちゅうおう}
+- Celup washer → oles bingkai → langsung lap kering ~ つける→{窓枠|まどわく}→{乾拭|からぶ}き
+E Celup, sudut, tengah.
+EJ {四隅|よすみ}が{先|さき}です。
+@PG
+Q Pasangan alat dan fungsinya yang benar…
+QJ {道具|どうぐ}と{役割|やくわり}の{正|ただ}しい{組|く}み{合|あ}わせは？
++ Washer = mengoles; squeegee = membuang kotoran; lap = mengelap sisa ~ シャンバー＝{塗|ぬ}る／スクイジー＝かく／タオル＝{拭|ふ}く
+- Washer = membuang kotoran; squeegee = mengoles; lap = mengelap ~ シャンバー＝かく／スクイジー＝{塗|ぬ}る
+- Washer = mengelap sisa; squeegee = membuang; lap = mengoles ~ シャンバー＝{拭|ふ}く／タオル＝{塗|ぬ}る
+- Washer = mengoles; squeegee = mengelap bingkai; lap = membuang kaca ~ スクイジー＝{窓枠|まどわく}／タオル＝かく
+E Tiga fungsi berbeda.
+EJ {役割|やくわり}が{違|ちが}います。
+@PG
+Q Mengapa bagian tengah diperhatikan agar tidak ada yang terlewat sabun?
+QJ {塗|ぬ}り{残|のこ}しをなくす{理由|りゆう}は？
++ Seluruh permukaan kaca harus teroles sebelum kotorannya dibuang ~ {汚|よご}れを{取|と}る{前|まえ}に{全面|ぜんめん}に{塗|ぬ}るため
+- Agar lap basah tidak diperlukan lagi pada tahap berikutnya ~ {水拭|みずぶ}きをなくすため
+- Agar curing mat tidak perlu dipakai ~ マットをなくすため
+- Agar sabun cepat habis ~ {洗剤|せんざい}を{早|はや}くなくすため
+E Merata di seluruh permukaan.
+EJ {全面|ぜんめん}に{塗|ぬ}ります。
+@MB B
+Q Sabun yang dipakai adalah sabun pembersih kaca.
+QJ ガラス{用|よう}の{洗剤|せんざい}を{使|つか}う。
+E Benar.
+EJ ○。
+@MB S
+Q Lap basah adalah tahap pertama pembersihan kaca.
+QJ ガラス{清掃|せいそう}の{最初|さいしょ}の{工程|こうてい}は{水拭|みずぶ}きである。
+E Salah. Pertama oles sabun.
+EJ ×。{塗布|とふ}が{最初|さいしょ}です。
+@MB B
+Q Curing mat dipakai sebagai alas ember.
+QJ バケツは{養生|ようじょう}マットの{上|うえ}に{置|お}く。
+E Benar.
+EJ ○。
+@MB S
+Q Hanya ujung window washer yang boleh terkena sabun.
+QJ シャンバーは{先|さき}だけに{洗剤|せんざい}を{付|つ}ける。
+E Salah. Seluruh bagian.
+EJ ×。{全体|ぜんたい}です。
+== b3s10-q
+@PG
+Q Awal penggunaan squeegee pada kaca…
+QJ スクイジーの{最初|さいしょ}の{使|つか}い{方|かた}は？
++ Tekan squeegee ke bagian atas kaca ~ ガラスの{上部|じょうぶ}にスクイジーを{当|あ}てる
+- Tekan ke bagian bawah lalu tarik ke atas ~ {下|した}に{当|あ}てて{上|うえ}へ{引|ひ}く
+- Mulai di tengah lalu memutar ~ {中央|ちゅうおう}から{回|まわ}す
+- Mulai di bingkai bawah sambil diketuk ~ {下|した}の{枠|わく}をたたく
+E Mulai bagian atas.
+EJ {上|うえ}からです。
+@PG
+Q Cara menarik squeegee ke bawah…
+QJ スクイジーの{下|お}ろし{方|かた}は？
++ Lurus sambil sedikit dimiringkan, sekali tarik sampai sekitar 20 cm ~ {少|すこ}し{傾|かたむ}けてまっすぐ、{一度|いちど}に20cmほど{下|お}ろす
+- Melingkar kecil, sekali gerak sekitar 2 cm sampai ke bawah kaca ~ {小|ちい}さく{回|まわ}して2cmずつ
+- Rata tanpa sudut, sekaligus sampai lantai ~ {角度|かくど}をつけず{床|ゆか}まで{一気|いっき}に
+- Zig-zag sambil diangkat berulang ~ {何度|なんど}も{離|はな}しながらジグザグ
+E Sesuaikan sudut, sekitar 20 cm.
+EJ 20cmほどです。
+@PG
+Q Setelah satu tarikan ke bawah, sisa sabun…
+QJ {下|お}ろした{後|あと}の{洗剤|せんざい}は？
++ Segera dibersihkan dengan lap ~ すぐタオルで{拭|ふ}き{取|と}る
+- Dibiarkan sampai seluruh jendela selesai ~ {全部|ぜんぶ}{終|お}わるまで{残|のこ}す
+- Ditiup agar kering sendiri ~ {自然|しぜん}に{乾|かわ}かす
+- Dioles ulang ke bagian atas ~ {上|うえ}に{塗|ぬ}り{直|なお}す
+E Segera dilap.
+EJ すぐ{拭|ふ}きます。
+@PG
+Q Tumpukan lintasan window cleaner…
+QJ スクイジーの{重|かさ}ね{幅|はば}は？
++ 1/4 lebarnya ~ {幅|はば}の4{分|ぶん}の1
+- 1/3 lebarnya ~ {幅|はば}の3{分|ぶん}の1
+- 1/2 lebarnya ~ {幅|はば}の2{分|ぶん}の1
+- Tidak ditumpuk ~ {重|かさ}ねない
+E 1/4.
+EJ 4{分|ぶん}の1です。
+@PG
+Q Saat mengulang tarikan dari atas, bagian bawah kaca disisakan kira-kira…
+QJ {下|した}の{方|ほう}はどのくらい{残|のこ}すか。
++ 20 cm ~ {約|やく}20cm
+- 2 cm ~ {約|やく}2cm
+- 50 cm ~ {約|やく}50cm
+- Tidak disisakan ~ {残|のこ}さない
+E Sisakan ±20 cm.
+EJ {約|やく}20cmです。
+@PG
+Q Sisa bagian bawah itu kemudian dikerjakan dengan…
+QJ {残|のこ}した{下|した}の{部分|ぶぶん}はどうするか。
++ Ditarik ke samping, sambil ditahan lap agar kotoran tidak menetes ~ {横|よこ}に{引|ひ}き、タオルで{受|う}ける
+- Ditarik dari bawah ke atas tanpa lap sama sekali sampai bersih ~ タオルなしで{下|した}から{上|うえ}へ
+- Disiram air agar jatuh ke lantai ~ {水|みず}をかけて{床|ゆか}に{落|お}とす
+- Dibiarkan karena tidak terlihat ~ そのままにする
+E Samping + lap penahan.
+EJ {横|よこ}に{引|ひ}きます。
+@MB B
+Q Bagian terakhir yang tersisa dibersihkan dengan gerakan berbentuk kipas sambil ditahan lap.
+QJ {最後|さいご}の{残|のこ}りは{扇形|おうぎがた}に{動|うご}かし、タオルで{受|う}ける。
+E Benar.
+EJ ○。
+@MB S
+Q Squeegee ditarik tanpa perlu memperhatikan sudutnya terhadap kaca.
+QJ スクイジーの{角度|かくど}は{気|き}にしなくてよい。
+E Salah. Sudut disesuaikan.
+EJ ×。{調整|ちょうせい}します。
+@MB B
+Q Pegangan window cleaner dipegang dengan erat.
+QJ スクイジーの{柄|え}はしっかり{持|も}つ。
+E Benar.
+EJ ○。
+@MB S
+Q Lap tidak diperlukan pada tahap squeegee karena semua sisa sabun terbawa sendiri.
+QJ スクイジーの{工程|こうてい}ではタオルはいらない。
+E Salah. Lap dipakai terus.
+EJ ×。{必要|ひつよう}です。
+== b3s10-q2
+@PG
+Q Urutan membersihkan satu kaca dengan squeegee…
+QJ スクイジー{作業|さぎょう}の{順番|じゅんばん}は？
++ Lap bagian atas → tarik ke bawah berulang → bawah ke samping → sisa bentuk kipas ~ {上部|じょうぶ}→{下|した}へ{繰|く}り{返|かえ}し→{下部|かぶ}は{横|よこ}→{残|のこ}りは{扇形|おうぎがた}
+- Sisa bentuk kipas → bawah ke samping → tarik ke bawah → lap atas → bersihkan bingkai ~ {扇形|おうぎがた}→{横|よこ}→{下|した}へ→{上部|じょうぶ}
+- Bawah ke samping → lap atas → tarik ke bawah → sisa bentuk kipas ~ {横|よこ}→{上部|じょうぶ}→{下|した}へ→{扇形|おうぎがた}
+- Lap atas → bentuk kipas di seluruh kaca → bawah ke atas ~ {上部|じょうぶ}→{全面|ぜんめん}{扇形|おうぎがた}→{下|した}から{上|うえ}
+E Atas ke bawah, lalu bagian bawah, lalu sisa.
+EJ {上|うえ}から{行|おこな}います。
+@PG
+Q Muncul garis sisa di antara dua tarikan. Aturan yang perlu dicek…
+QJ {引|ひ}いた{間|あいだ}に{筋|すじ}が{残|のこ}る。{確認|かくにん}することは？
++ Apakah lintasannya sudah ditumpuk sekitar 1/4 ~ 4{分|ぶん}の1{重|かさ}ねているか
+- Apakah lintasannya sudah diberi celah ~ {間|あいだ}を{空|あ}けているか
+- Apakah gerakannya sudah memutar ~ {回|まわ}しているか
+- Apakah floor sign berwarna cerah ~ サインの{色|いろ}が{明|あか}るいか
+E Tumpukan mencegah garis.
+EJ {重|かさ}ねを{確認|かくにん}します。
+@PG
+Q Saat menarik bagian bawah ke samping, fungsi lap adalah…
+QJ {下部|かぶ}を{横|よこ}に{引|ひ}く{時|とき}のタオルの{役割|やくわり}は？
++ Menahan agar air kotor tidak menetes ~ {汚水|おすい}が{垂|た}れないように{受|う}ける
+- Menambah sabun ke kaca ~ {洗剤|せんざい}を{足|た}す
+- Menutup squeegee agar tidak terlihat ~ スクイジーを{隠|かく}す
+- Mengoles wax pada kaca ~ ワックスを{塗|ぬ}る
+E Menampung tetesan.
+EJ {受|う}けます。
+@PG
+Q Panjang satu kali tarikan awal ke bawah yang disebut materi…
+QJ {一度|いちど}に{下|お}ろす{長|なが}さの{目安|めやす}は？
++ Sampai sekitar 20 cm ~ 20cmほど
+- Sampai sekitar 2 m ~ 2mほど
+- Sampai sekitar 30〜40 cm ~ 30〜40cm
+- Sampai sekitar 1 cm ~ 1cmほど
+E 20 cm. (2 m patokan balik pel; 30–40 cm jarak pegang gagang.)
+EJ 20cmです。
+@PG img 15
+Q Lihat foto. Bagian yang menempel pada kaca sebaiknya ditarik dengan…
+QJ {写真|しゃしん}の{道具|どうぐ}の{動|うご}かし{方|かた}は？
++ Sudut sedikit miring yang terus disesuaikan ~ {少|すこ}し{傾|かたむ}けて{角度|かくど}を{調整|ちょうせい}する
+- Dipukul-pukulkan ke kaca ~ ガラスをたたく
+- Diputar penuh berulang ~ ぐるぐる{回|まわ}す
+- Diangkat dari kaca tiap 1 cm lalu ditempel lagi ~ 1cmごとに{離|はな}す
+E Window cleaner.
+EJ {角度|かくど}を{合|あ}わせます。
+@PG
+Q Perbandingan tumpukan yang benar antara squeegee kaca dan pad polisher…
+QJ スクイジーとパッドの{重|かさ}ね{幅|はば}は？
++ Squeegee 1/4; pad polisher 1/3 ~ スクイジー1/4・パッド1/3
+- Squeegee 1/3; pad polisher 1/4 ~ スクイジー1/3・パッド1/4
+- Keduanya 1/2 ~ どちらも1/2
+- Keduanya tanpa tumpukan ~ どちらも{重|かさ}ねない
+E Sering tertukar.
+EJ 1/4と1/3です。
+@MB S
+Q Sisa sabun setelah tarikan baru dilap pada hari berikutnya.
+QJ {残|のこ}った{洗剤|せんざい}は{次|つぎ}の{日|ひ}に{拭|ふ}く。
+E Salah. Segera.
+EJ ×。すぐ{拭|ふ}きます。
+@MB B
+Q Pembersihan dilanjutkan dari ujung ke ujung kaca dengan mengulang langkah yang sama.
+QJ {同|おな}じ{手順|てじゅん}を{繰|く}り{返|かえ}し、{端|はし}から{端|はし}まで{行|おこな}う。
+E Benar.
+EJ ○。
+@MB B
+Q Lap bisa digerakkan untuk menyerap sisa sabun setelah ditarik.
+QJ タオルを{動|うご}かして{残|のこ}った{洗剤|せんざい}を{拭|ふ}く。
+E Benar.
+EJ ○。
+@MB S
+Q Bagian bawah kaca dikerjakan dengan tarikan dari atas sampai menyentuh lantai.
+QJ {下部|かぶ}は{上|うえ}から{床|ゆか}まで{一気|いっき}に{引|ひ}く。
+E Salah. Sisakan ±20 cm lalu tarik ke samping.
+EJ ×。{横|よこ}に{引|ひ}きます。
+== b3s11-q
+@PG
+Q Cara melipat lap untuk bingkai jendela…
+QJ {窓枠|まどわく}を{拭|ふ}くタオルの{折|お}り{方|かた}は？
++ Dilipat sesuai lebar bingkai ~ {枠|わく}の{幅|はば}に{合|あ}わせて{折|お}る
+- Dibuka selebar-lebarnya ~ できるだけ{広|ひろ}げる
+- Selalu digulung bulat ~ {丸|まる}める
+- Dilipat sekecil ujung jari ~ {指先|ゆびさき}の{大|おお}きさに{折|お}る
+E Sesuai lebar bingkai.
+EJ {幅|はば}に{合|あ}わせます。
+@PG
+Q Aturan saat mengelap bingkai urutan ①〜④…
+QJ {枠|わく}を①〜④の{順|じゅん}に{拭|ふ}く{時|とき}の{決|き}まりは？
++ Ganti ke lipatan bersih tiap bagian dan jangan menyentuh kaca ~ {一面|いちめん}ごとにきれいな{面|めん}にし、ガラスに{触|ふ}れない
+- Pakai sisi yang sama dan sekalian lap kaca ~ {同|おな}じ{面|めん}でガラスも{拭|ふ}く
+- Ganti sisi bersih hanya di akhir dan boleh kena kaca bagian bingkainya ~ {最後|さいご}だけ{折|お}り{返|かえ}し、ガラスに{触|ふ}れてよい
+- Urutan bebas asal kaca ikut digosok ~ {順番|じゅんばん}は{自由|じゆう}でガラスもこする
+E Kaca sudah bersih, jangan tersentuh.
+EJ ガラスに{触|ふ}れません。
+@PG
+Q Setelah lap bingkai selesai, yang diperiksa…
+QJ {水拭|みずぶ}きの{後|あと}に{確認|かくにん}することは？
++ Ada tidaknya sisa sabun ~ {洗剤|せんざい}の{残|のこ}り
+- Berat ember ~ バケツの{重|おも}さ
+- Warna bingkai berubah atau tidak ~ {枠|わく}の{色|いろ}
+- Jumlah lap yang dipakai ~ タオルの{枚数|まいすう}
+E Cek sisa sabun.
+EJ {残|のこ}りを{確認|かくにん}します。
+@PG
+Q Cara mengelap lantai di bawah area kaca…
+QJ {下|した}の{床|ゆか}の{拭|ふ}き{方|かた}は？
++ Zig-zag dengan lap basah, lalu lipat ke sisi bersih ~ ぬれタオルでジグザグに{拭|ふ}き、きれいな{面|めん}に{折|お}る
+- Berputar dengan sisi yang sama terus sampai seluruh lantai selesai ~ {同|おな}じ{面|めん}で{回|まわ}して{拭|ふ}く
+- Ditiup kipas tanpa dilap ~ {拭|ふ}かずに{送風|そうふう}する
+- Disapu dengan sapu ijuk saat basah ~ ぬれたままほうきで{掃|は}く
+E Lantai juga dibereskan.
+EJ ジグザグです。
+@PG
+Q Urutan penutup pekerjaan kaca…
+QJ ガラス{清掃|せいそう}の{最後|さいご}の{流|なが}れは？
++ Lap bingkai → cek sisa sabun → lap lantai → bereskan alat ~ {枠|わく}→{確認|かくにん}→{床|ゆか}→{片付|かたづ}け
+- Bereskan alat → lap bingkai → lap lantai → cek sabun ~ {片付|かたづ}け→{枠|わく}→{床|ゆか}→{確認|かくにん}
+- Lap lantai → bereskan alat → cek sabun → lap bingkai ~ {床|ゆか}→{片付|かたづ}け→{確認|かくにん}→{枠|わく}
+- Cek sabun → bereskan alat → lap bingkai → lap lantai ~ {確認|かくにん}→{片付|かたづ}け→{枠|わく}→{床|ゆか}
+E Alat dibereskan paling akhir.
+EJ {片付|かたづ}けが{最後|さいご}です。
+@PG
+Q Menurut pesan penutup, pekerjaan Cleaning Service adalah…
+QJ ビルクリーニングの{仕事|しごと}の{考|かんが}え{方|かた}は？
++ Membuat lingkungan bersih dengan aman demi kenyamanan orang ~ {安全|あんぜん}にきれいな{環境|かんきょう}を{作|つく}り、{人|ひと}に{快適|かいてき}さを{届|とど}ける
+- Hanya membuang sampah secepat mungkin ~ ごみをできるだけ{早|はや}く{捨|す}てるだけ
+- Hanya membuat lantai mengilap tanpa memikirkan keamanan ~ {安全|あんぜん}より{光沢|こうたく}だけ
+- Membersihkan tempat yang dilihat atasan saja ~ {上司|じょうし}が{見|み}る{所|ところ}だけ
+E Bersih, aman, nyaman.
+EJ {快適|かいてき}さのためです。
+@MB B
+Q Lap yang digunakan pada tahap ini sudah diperas.
+QJ この{工程|こうてい}では{絞|しぼ}ったタオルを{使|つか}う。
+E Benar.
+EJ ○。
+@MB S
+Q Saat mengelap bingkai, sekalian menyentuh kaca agar lebih bersih.
+QJ {枠|わく}を{拭|ふ}く{時|とき}、ガラスも{一緒|いっしょ}に{触|ふ}れる。
+E Salah. Jangan menyentuh kaca.
+EJ ×。{触|ふ}れません。
+@MB B
+Q Ada bagian tertentu tempat kotoran mudah menumpuk, sehingga perlu dicek.
+QJ {汚|よご}れがたまりやすい{所|ところ}があるので{確認|かくにん}する。
+E Benar.
+EJ ○。
+@MB S
+Q Setelah kaca bersih, pekerjaan selesai walau lantai masih basah oleh tetesan.
+QJ ガラスがきれいなら、{床|ゆか}がぬれたままでも{終|お}わりである。
+E Salah. Lantai dilap.
+EJ ×。{床|ゆか}も{拭|ふ}きます。
+== b3s11-q2
+@PG
+Q Tahap lap basah pada pekerjaan kaca dilakukan setelah…
+QJ {水拭|みずぶ}きはどの{工程|こうてい}の{後|あと}か。
++ Kotoran dihilangkan dengan squeegee ~ スクイジーで{汚|よご}れを{取|と}った{後|あと}
+- Sebelum sabun dioleskan ~ {洗剤|せんざい}を{塗|ぬ}る{前|まえ}
+- Tepat setelah sabun dioleskan, sebelum squeegee ~ {塗|ぬ}ってすぐ、スクイジーの{前|まえ}
+- Setelah alat dibereskan ~ {片付|かたづ}けの{後|あと}
+E Tahap ketiga.
+EJ {三番目|さんばんめ}です。
+@PG
+Q Sasaran lap basah pada tahap penutup…
+QJ {水拭|みずぶ}きの{対象|たいしょう}は？
++ Bingkai jendela dan lantai ~ {窓枠|まどわく}と{床|ゆか}
+- Kaca dan langit-langit ~ ガラスと{天井|てんじょう}
+- Meja dan kursi ~ {机|つくえ}といす
+- Kaca saja dengan gerakan memutar ~ ガラスだけを{回|まわ}して
+E Bingkai dan lantai.
+EJ {枠|わく}と{床|ゆか}です。
+@PG
+Q Kamu selesai mengelap sisi pertama bingkai. Sebelum sisi kedua…
+QJ {一面|いちめん}を{拭|ふ}いた。{次|つぎ}の{前|まえ}に？
++ Lipat lap ke bagian yang bersih ~ タオルをきれいな{面|めん}に{折|お}り{返|かえ}す
+- Lanjutkan dengan sisi lap yang sama ~ {同|おな}じ{面|めん}のまま{続|つづ}ける
+- Kibaskan lap ke arah kaca ~ ガラスに{向|む}けて{振|ふ}る
+- Celupkan lap kotor ke ember sabun kaca ~ {汚|よご}れたまま{洗剤|せんざい}につける
+E Selalu sisi bersih.
+EJ {折|お}り{返|かえ}します。
+@PG
+Q Ditemukan bekas sabun di sudut bingkai saat pemeriksaan. Artinya…
+QJ {確認|かくにん}で{枠|わく}の{角|かど}に{洗剤|せんざい}があった。どうする？
++ Belum selesai; bersihkan sisa itu dengan lap bersih ~ きれいなタオルで{拭|ふ}き{取|と}ってから{終|お}える
+- Dibiarkan karena sudut tidak terlihat dari bawah oleh orang yang lewat ~ {角|かど}は{見|み}えないので{残|のこ}す
+- Ditutup dengan menambah sabun ~ さらに{洗剤|せんざい}を{塗|ぬ}る
+- Dicatat saja lalu alat dibereskan ~ メモだけして{片付|かたづ}ける
+E Pemeriksaan untuk diperbaiki.
+EJ {拭|ふ}き{取|と}ります。
+@PG
+Q Dua nilai yang digabung pada pesan penutup buku…
+QJ {最後|さいご}のメッセージで{大切|たいせつ}な{二|ふた}つは？
++ Keamanan kerja dan kenyamanan orang ~ {安全|あんぜん}と{人|ひと}の{快適|かいてき}さ
+- Kecepatan dan penghematan lap ~ {速|はや}さとタオルの{節約|せつやく}
+- Kilap dan harga alat ~ {光沢|こうたく}と{道具|どうぐ}の{値段|ねだん}
+- Jumlah jendela dan jam lembur ~ {窓|まど}の{数|かず}と{残業|ざんぎょう}
+E Aman dan nyaman.
+EJ {安全|あんぜん}と{快適|かいてき}さです。
+@PG img 16
+Q Lihat foto. Pada bingkai jendela, benda ini dipakai dengan cara…
+QJ {写真|しゃしん}の{物|もの}は、{窓枠|まどわく}でどう{使|つか}うか。
++ Diperas, dilipat selebar bingkai, diganti sisi tiap bagian ~ {絞|しぼ}って{枠|わく}の{幅|はば}に{折|お}り、{面|めん}を{変|か}える
+- Dipakai menetes dan dibuka lebar ~ ぬれたまま{広|ひろ}げる
+- Dipakai satu sisi untuk bingkai, kaca, dan lantai tanpa pernah dilipat ~ {一面|いちめん}で{全部|ぜんぶ}{拭|ふ}く
+- Diikat pada ujung squeegee ~ スクイジーに{結|むす}ぶ
+E Lap (タオル).
+EJ タオルです。
+@MB B
+Q Bingkai jendela dilap mengikuti urutan yang ditentukan.
+QJ {窓枠|まどわく}は{決|き}まった{順番|じゅんばん}で{拭|ふ}く。
+E Benar. ①〜④.
+EJ ○。
+@MB S
+Q Pemeriksaan sisa sabun tidak diperlukan jika squeegee sudah dipakai.
+QJ スクイジーを{使|つか}えば、{残|のこ}りの{確認|かくにん}はいらない。
+E Salah. Tetap dicek.
+EJ ×。{確認|かくにん}します。
+@MB B
+Q Saat mengelap lantai, lap dilipat ke bagian yang masih bersih.
+QJ {床|ゆか}もきれいな{面|めん}に{折|お}り{返|かえ}しながら{拭|ふ}く。
+E Benar.
+EJ ○。
+@MB S
+Q Menurut penutup buku, kebersihan penting walaupun cara kerjanya tidak aman.
+QJ {安全|あんぜん}でなくても、きれいになればよい。
+E Salah. Bersih dengan aman.
+EJ ×。{安全|あんぜん}が{必要|ひつよう}です。
+== b3s12-q
+@PG img 12
+Q Lihat foto alat ini. Namanya…
+QJ {写真|しゃしん}の{道具|どうぐ}の{名前|なまえ}は？
++ Squeegee lantai (フロアスクイジー) ~ フロアスクイジー
+- Window cleaner (ウインドスクイジー) ~ ウインドスクイジー
+- Sikat dek (デッキブラシ) ~ デッキブラシ
+- Pel bentuk T (T字型モップ) ~ T{字型|じがた}モップ
+E Penarik air di lantai.
+EJ フロアスクイジーです。
+@PG img 29
+Q Lihat foto mesin ini. Namanya…
+QJ {写真|しゃしん}の{機械|きかい}の{名前|なまえ}は？
++ Extractor (エクストラクター) ~ エクストラクター
+- Pembersih lantai otomatis (自動床洗浄機) ~ {自動床洗浄機|じどうゆかせんじょうき}
+- Mesin bertekanan tinggi (高圧洗浄機) ~ {高圧洗浄機|こうあつせんじょうき}
+- Penyedot debu tipe Wet (ウェットバキューム) ~ ウェットバキューム
+E Extractor.
+EJ エクストラクターです。
+@PG
+Q Manakah kelompok yang SEMUANYA jenis pel/mop pada daftar?
+QJ すべてモップの{仲間|なかま}は？
++ Dust cloth tipe pel, pel basah, pel kering ~ ダストクロス{型|がた}モップ・{湿式|しっしき}モップ・{乾式|かんしき}モップ
+- Pel basah, sikat dek, pel kering ~ {湿式|しっしき}モップ・デッキブラシ・{乾式|かんしき}モップ
+- Pel bentuk T, sapu ijuk, pel datar ~ T{字型|じがた}モップ・シダぼうき・フラット{型|がた}モップ
+- Pel datar, window washer, pel kering ~ フラット{型|がた}モップ・シャンバー・{乾式|かんしき}モップ
+E Sikat, sapu, washer bukan pel.
+EJ モップだけを{選|えら}びます。
+@PG
+Q Istilah Jepang untuk "Papan Tanda (Floor Sign)"…
+QJ 「フロアサイン」の{日本語|にほんご}の{名前|なまえ}は？
++ 作業標示板 ~ {作業標示板|さぎょうひょうじばん}
+- 作業カート ~ {作業|さぎょう}カート
+- 廃棄物コレクター ~ {廃棄物|はいきぶつ}コレクター
+- 手押し台車 ~ {手押|てお}し{台車|だいしゃ}
+E 標示板 = papan tanda.
+EJ {作業標示板|さぎょうひょうじばん}です。
+@PG
+Q Alat untuk mengatasi saluran WC yang tersumbat dari daftar…
+QJ トイレの{詰|つ}まりに{使|つか}う{道具|どうぐ}は？
++ プランジャー ~ プランジャー
+- スクレーパー ~ スクレーパー
+- ハンドパッド ~ ハンドパッド
+- {毛|け}かき ~ {毛|け}かき
+E Plunger.
+EJ プランジャーです。
+@PG
+Q Nama Jepang "Pengki untuk Air"…
+QJ 「Pengki untuk Air」の{日本語|にほんご}は？
++ 汚水取り ~ {汚水取|おすいと}り
+- 文化ちり取り ~ {文化|ぶんか}ちり{取|と}り
+- モップ絞り器 ~ モップ{絞|しぼ}り{器|き}
+- 計量カップ ~ {計量|けいりょう}カップ
+E 汚水 = air kotor.
+EJ {汚水取|おすいと}りです。
+@MB B
+Q Gelas pengukur (計量カップ) ada dalam daftar perlengkapan.
+QJ {計量|けいりょう}カップは{用具|ようぐ}の{一覧|いちらん}に{入|はい}っている。
+E Benar.
+EJ ○。
+@MB S
+Q 高圧洗浄機 adalah kipas pengering.
+QJ {高圧洗浄機|こうあつせんじょうき}は、{床|ゆか}を{風|かぜ}で{乾|かわ}かす{機械|きかい}である。
+E Salah. Itu pembersih bertekanan tinggi; kipas = 送風機.
+EJ ×。{送風機|そうふうき}とは{違|ちが}います。
+@MB B
+Q Sarung tangan pelindung termasuk perlengkapan dalam daftar.
+QJ {保護手袋|ほごてぶくろ}も{用具|ようぐ}の{一覧|いちらん}にある。
+E Benar.
+EJ ○。
+@MB S
+Q シダぼうき dan 自在ぼうき adalah dua nama untuk satu alat yang sama pada daftar.
+QJ シダぼうきと{自在|じざい}ぼうきは、{一覧|いちらん}で{同|おな}じ{道具|どうぐ}である。
+E Salah. Sapu ijuk dan sapu ruangan dicantumkan terpisah.
+EJ ×。{別|べつ}の{道具|どうぐ}です。
+== b3s12-q2
+@PG img 18
+Q Lihat foto. Nama alat ini…
+QJ {写真|しゃしん}の{道具|どうぐ}の{名前|なまえ}は？
++ {毛|け}かき (Sikat Rambut) ~ {毛|け}かき
+- ハンドパッド (Hand Pad) ~ ハンドパッド
+- デッキブラシ (Sikat Dek) ~ デッキブラシ
+- {静電気|せいでんき}ほこり{取|と}り (Pembersih Debu Elektrik) ~ {静電気|せいでんき}ほこり{取|と}り
+E 毛かき.
+EJ {毛|け}かきです。
+@PG img 35
+Q Lihat foto. Alat ini bernama…
+QJ {写真|しゃしん}の{道具|どうぐ}は？
++ スクレーパー (Scraper) ~ スクレーパー
+- プランジャー (Alat Sedot WC) ~ プランジャー
+- フロアスクイジー (Squeegee Lantai) ~ フロアスクイジー
+- ウインドスクイジー (Window Cleaner) ~ ウインドスクイジー
+E Scraper.
+EJ スクレーパーです。
+@PG
+Q Pasangan istilah dan arti yang SALAH…
+QJ {用語|ようご}と{意味|いみ}で{間違|まちが}っているのは？
++ 作業カート = keranjang limbah ~ {作業|さぎょう}カート＝ごみの{回収容器|かいしゅうようき}
+- 手押し台車 = troli dorong ~ {手押|てお}し{台車|だいしゃ}＝{押|お}して{運|はこ}ぶ{車|くるま}
+- 送風機 = kipas pengering ~ {送風機|そうふうき}＝{風|かぜ}を{送|おく}る{機械|きかい}
+- モップ絞り器 = alat peras pel ~ モップ{絞|しぼ}り{器|き}＝モップを{絞|しぼ}る{道具|どうぐ}
+E Keranjang limbah = 廃棄物コレクター.
+EJ {廃棄物|はいきぶつ}コレクターです。
+@PG
+Q Pilihan yang SEMUANYA jenis penyedot debu pada daftar…
+QJ すべて{掃除機|そうじき}の{種類|しゅるい}は？
++ Pod, Upright, Handheld, Wet ~ ポッド・アップライト・ハンディ・ウェット
+- Pod, Upright, Handheld, Extractor ~ ポッド・アップライト・ハンディ・エクストラクター
+- Pod, Upright, Polisher, Wet ~ ポッド・アップライト・ポリッシャー・ウェット
+- Pod, Blower, Handheld, Wet ~ ポッド・{送風機|そうふうき}・ハンディ・ウェット
+E Empat tipe.
+EJ {四|よっ}つの{型|かた}です。
+@PG img 30
+Q Lihat foto. Nama mesin ini…
+QJ {写真|しゃしん}の{機械|きかい}の{名前|なまえ}は？
++ {高圧洗浄機|こうあつせんじょうき} ~ {高圧洗浄機|こうあつせんじょうき}
+- {自動床洗浄機|じどうゆかせんじょうき} ~ {自動床洗浄機|じどうゆかせんじょうき}
+- エクストラクター ~ エクストラクター
+- {送風機|そうふうき} ~ {送風機|そうふうき}
+E Mesin pembersih bertekanan tinggi.
+EJ {高圧洗浄機|こうあつせんじょうき}です。
+@PG
+Q Yang termasuk perangkat keamanan listrik pada daftar…
+QJ {電気|でんき}の{安全|あんぜん}のための{用具|ようぐ}は？
++ {漏電|ろうでん}・{過電流|かでんりゅう}{防止|ぼうし}{装置|そうち} ~ {漏電|ろうでん}・{過電流|かでんりゅう}{防止|ぼうし}{装置|そうち}
+- {静電気|せいでんき}ほこり{取|と}り ~ {静電気|せいでんき}ほこり{取|と}り
+- {自動床洗浄機|じどうゆかせんじょうき} ~ {自動床洗浄機|じどうゆかせんじょうき}
+- {超極細繊維|ちょうごくぼそせんい}クロス ~ {超極細繊維|ちょうごくぼそせんい}クロス
+E 静電気ほこり取り hanya pengambil debu.
+EJ {防止|ぼうし}{装置|そうち}です。
+@MB S
+Q フロアパッド adalah nama lain dari ハンドパッド.
+QJ フロアパッドとハンドパッドは{同|おな}じ{物|もの}である。
+E Salah. Dicantumkan terpisah.
+EJ ×。{別|べつ}です。
+@MB B
+Q 超極細繊維クロス berarti lap serat ultrafine.
+QJ {超極細繊維|ちょうごくぼそせんい}クロスは、とても{細|ほそ}い{繊維|せんい}の{布|ぬの}である。
+E Benar.
+EJ ○。
+@MB B
+Q デッキブラシ adalah sikat dek bergagang untuk menyikat lantai.
+QJ デッキブラシは{床|ゆか}をこする{柄|え}{付|つ}きブラシである。
+E Benar.
+EJ ○。
+@MB S
+Q バケツ tidak tercantum dalam daftar peralatan.
+QJ バケツは{用具|ようぐ}の{一覧|いちらん}にない。
+E Salah. Ember ada dalam daftar dasar.
+EJ ×。あります。

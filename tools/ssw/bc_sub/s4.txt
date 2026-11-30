@@ -1,0 +1,600 @@
+== b3s1-q
+@PG
+Q Manakah pengelompokan material lantai yang BENAR?
+QJ {床材|ゆかざい}の{正|ただ}しい{分類|ぶんるい}は？
++ Linoleum = lantai vinil; cork = lantai kayu ~ リノリウム＝{弾性床材|だんせいゆかざい}／コルク＝{木質床材|もくしつゆかざい}
+- Linoleum = lantai kayu; cork = lantai vinil ~ リノリウム＝{木質床材|もくしつゆかざい}／コルク＝{弾性床材|だんせいゆかざい}
+- Linoleum = lantai keras; cork = lantai karpet ~ リノリウム＝{硬性床材|こうせいゆかざい}／コルク＝カーペット{床材|ゆかざい}
+- Linoleum = lantai lainnya; cork = lantai keras ~ リノリウム＝その{他|た}／コルク＝{硬性床材|こうせいゆかざい}
+E Linoleum masuk vinil; cork masuk kayu.
+EJ コルクは{木|き}の{床|ゆか}です。
+@PG
+Q Semen termasuk kelompok lantai yang sama dengan…
+QJ コンクリートと{同|おな}じ{分類|ぶんるい}の{床材|ゆかざい}は？
++ Batu dan keramik ~ {石|いし}と{陶磁器|とうじき}タイル
+- Karet dan linoleum ~ ゴムとリノリウム
+- Flooring dan cork ~ フローリングとコルク
+- Cat lantai dan tatami ~ {塗|ぬ}り{床|ゆか}と{畳|たたみ}
+E Marmer/keras: batu, keramik, semen.
+EJ {硬|かた}い{床|ゆか}です。
+@PG
+Q Manakah yang TIDAK termasuk lantai vinil (kelompok plastik/linoleum/karet)?
+QJ {弾性床材|だんせいゆかざい}に{入|はい}らないものは？
++ Lantai keramik ~ {陶磁器|とうじき}タイル
+- Lantai tipe plastik ~ プラスチック{系|けい}
+- Lantai tipe linoleum ~ リノリウム
+- Lantai tipe karet ~ ゴム{系|けい}
+E Keramik termasuk lantai keras.
+EJ タイルは{硬|かた}い{床|ゆか}です。
+@PG
+Q Alasan petugas perlu mengenali material lantai sebelum bekerja…
+QJ {作業|さぎょう}の{前|まえ}に{床材|ゆかざい}を{知|し}る{理由|りゆう}は？
++ Cara membersihkan yang tepat dipilih menurut material dan jenis kotoran ~ {床材|ゆかざい}と{汚|よご}れに{合|あ}わせて{方法|ほうほう}を{選|えら}ぶため
+- Semua material memakai cara yang sama, hanya laporannya berbeda kepada atasan ~ {方法|ほうほう}は{同|おな}じで、{報告|ほうこく}だけ{違|ちが}うため
+- Supaya bisa memakai bahan paling keras di semua lantai ~ すべての{床|ゆか}に{一番|いちばん}{強|つよ}い{洗剤|せんざい}を{使|つか}うため
+- Supaya jam kerja bisa diperpanjang ~ {作業時間|さぎょうじかん}を{長|なが}くするため
+E Pilih cara sesuai material dan kotoran.
+EJ {合|あ}わせて{選|えら}びます。
+@PG
+Q Yang termasuk lima prinsip Cleaning Service, SEMUANYA…
+QJ ビルクリーニングの{基本|きほん}に{入|はい}るものだけの{組|く}み{合|あ}わせは？
++ Material lantai, kotoran, deterjen, cara kerja, pencegahan ~ {建材|けんざい}・{汚|よご}れ・{洗剤|せんざい}・{作業方法|さぎょうほうほう}・{予防|よぼう}の{知識|ちしき}
+- Material lantai, kotoran, deterjen, cara kerja, harga alat ~ {建材|けんざい}・{汚|よご}れ・{洗剤|せんざい}・{作業方法|さぎょうほうほう}・{道具|どうぐ}の{値段|ねだん}
+- Material lantai, kotoran, listrik, penjualan, pencegahan ~ {建材|けんざい}・{汚|よご}れ・{電気|でんき}・{販売|はんばい}・{予防|よぼう}
+- Material lantai, tamu, deterjen, seragam, pencegahan ~ {建材|けんざい}・{客|きゃく}・{洗剤|せんざい}・{制服|せいふく}・{予防|よぼう}
+E Lima pengetahuan itu.
+EJ {五|いつ}つの{知識|ちしき}です。
+@PG
+Q Pembersihan berkala (定期清掃) permukaan lantai biasanya memakai…
+QJ {定期清掃|ていきせいそう}の{床|ゆか}{洗|あら}いでふつう{使|つか}う{機械|きかい}は？
++ Polisher ~ ポリッシャー
+- Penyedot debu tipe Handy ~ ハンディバキューム
+- Window Cleaner ~ ウインドスクイジー
+- Sapu ruangan ~ {自在|じざい}ぼうき
+E Permukaan lantai: polisher.
+EJ ポリッシャーです。
+@MB B
+Q Pada dasarnya material lantai dibagi menjadi lima jenis.
+QJ {床材|ゆかざい}は{基本的|きほんてき}に5{種類|しゅるい}に{分|わ}けられる。
+E Benar. Vinil, keras, kayu, karpet, lainnya.
+EJ ○。
+@MB S
+Q Loop pile (tidak berbulu) digolongkan sebagai lantai vinil.
+QJ じゅうたんは{弾性床材|だんせいゆかざい}に{分類|ぶんるい}される。
+E Salah. Termasuk lantai karpet.
+EJ ×。カーペット{床材|ゆかざい}です。
+@MB S
+Q Tatami termasuk lantai kayu.
+QJ {畳|たたみ}は{木質床材|もくしつゆかざい}に{入|はい}る。
+E Salah. Tatami masuk "lainnya".
+EJ ×。その{他|た}です。
+@MB B
+Q Lantai cat termasuk kelompok "lainnya".
+QJ {塗|ぬ}り{床|ゆか}は「その{他|た}」に{入|はい}る。
+E Benar.
+EJ ○。
+== b3s1-q2
+@PG
+Q Gedung memiliki lantai karet, lantai batu, dan flooring. Urutan kelompoknya…
+QJ ゴム{床|ゆか}・{石|いし}の{床|ゆか}・フローリングの{分類|ぶんるい}は{順|じゅん}に？
++ Vinil → keras → kayu ~ {弾性|だんせい}→{硬性|こうせい}→{木質|もくしつ}
+- Keras → vinil → kayu ~ {硬性|こうせい}→{弾性|だんせい}→{木質|もくしつ}
+- Vinil → kayu → keras ~ {弾性|だんせい}→{木質|もくしつ}→{硬性|こうせい}
+- Karpet → keras → vinil ~ カーペット→{硬性|こうせい}→{弾性|だんせい}
+E Karet = vinil, batu = keras, flooring = kayu.
+EJ {順番|じゅんばん}に{確認|かくにん}します。
+@PG
+Q Kelompok yang berisi "karpet vinil" dan "loop pile" adalah…
+QJ タイルカーペットとじゅうたんの{分類|ぶんるい}は？
++ Lantai karpet ~ カーペット{床材|ゆかざい}
+- Lantai vinil ~ {弾性床材|だんせいゆかざい}
+- Lantai keras ~ {硬性床材|こうせいゆかざい}
+- Lantai kayu ~ {木質床材|もくしつゆかざい}
+E Hati-hati: namanya "karpet vinil", kelompoknya karpet.
+EJ カーペット{床材|ゆかざい}です。
+@PG
+Q Pasangan yang SALAH…
+QJ {間違|まちが}っている{組|く}み{合|あ}わせは？
++ Keramik → lantai kayu ~ タイル→{木質床材|もくしつゆかざい}
+- Linoleum → lantai vinil ~ リノリウム→{弾性床材|だんせいゆかざい}
+- Cork → lantai kayu ~ コルク→{木質床材|もくしつゆかざい}
+- Tatami → lainnya ~ {畳|たたみ}→その{他|た}
+E Keramik lantai keras.
+EJ タイルは{硬性床材|こうせいゆかざい}です。
+@PG img 27
+Q Lihat foto mesin. Bab pembersihan berkala memakai mesin ini terutama untuk…
+QJ {写真|しゃしん}の{機械|きかい}は、{定期清掃|ていきせいそう}で{主|おも}に{何|なに}に{使|つか}うか。
++ Membersihkan permukaan lantai ~ {床面|ゆかめん}の{洗浄|せんじょう}
+- Mengoles sabun pada kaca ~ ガラスに{洗剤|せんざい}を{塗|ぬ}る
+- Menyedot debu di celah sempit ~ {狭|せま}いすき{間|ま}のほこりを{吸|す}う
+- Memeras kain pel ~ モップを{絞|しぼ}る
+E Itu polisher.
+EJ ポリッシャーです。
+@PG
+Q Seorang pekerja baru berkata, “Hafal cara memakai mesin saja sudah cukup.” Menurut lima prinsip, yang kurang adalah…
+QJ 「{機械|きかい}の{使|つか}い{方|かた}だけで{十分|じゅうぶん}」という{新人|しんじん}に{足|た}りないものは？
++ Pengetahuan material, kotoran, deterjen, dan pencegahan juga ~ {建材|けんざい}・{汚|よご}れ・{洗剤|せんざい}・{予防|よぼう}の{知識|ちしき}も{必要|ひつよう}
+- Pengetahuan harga jual gedung ~ {建物|たてもの}の{値段|ねだん}の{知識|ちしき}
+- Tidak ada yang kurang, mesin menentukan semuanya hasil pekerjaannya ~ {足|た}りないものはない
+- Hanya pengetahuan warna seragam ~ {制服|せいふく}の{色|いろ}の{知識|ちしき}だけ
+E Lima pengetahuan diperlukan.
+EJ {知識|ちしき}が{必要|ひつよう}です。
+@PG
+Q Kelompok lantai yang contohnya batu, keramik, dan semen disebut di materi sebagai…
+QJ {石|いし}・タイル・コンクリートの{床|ゆか}の{分類|ぶんるい}は？
++ Lantai marmer (keras) ~ {硬性床材|こうせいゆかざい}
+- Lantai vinil (elastis) ~ {弾性床材|だんせいゆかざい}
+- Lantai kayu ~ {木質床材|もくしつゆかざい}
+- Lantai lainnya ~ その{他|た}の{床|ゆか}
+E Lantai keras.
+EJ {硬性床材|こうせいゆかざい}です。
+@MB S
+Q Karet termasuk material lantai kayu.
+QJ ゴム{系|けい}の{床|ゆか}は{木質床材|もくしつゆかざい}である。
+E Salah. Lantai vinil.
+EJ ×。{弾性床材|だんせいゆかざい}です。
+@MB B
+Q Selain material lantai, jenis kotorannya juga menentukan cara membersihkan.
+QJ {掃除|そうじ}の{方法|ほうほう}は、{床材|ゆかざい}と{汚|よご}れの{種類|しゅるい}で{選|えら}ぶ。
+E Benar.
+EJ ○。
+@MB B
+Q Flooring dan cork berada dalam satu kelompok.
+QJ フローリングとコルクは{同|おな}じ{分類|ぶんるい}である。
+E Benar. Lantai kayu.
+EJ ○。
+@MB S
+Q Pengetahuan mengenai tindakan pencegahan tidak termasuk prinsip Cleaning Service.
+QJ {予防|よぼう}の{知識|ちしき}は、{基本|きほん}に{入|はい}らない。
+E Salah. Termasuk lima prinsip.
+EJ ×。{入|はい}ります。
+== b3s2-q
+@PG
+Q Bekas hak sepatu dan sebum termasuk jenis kotoran…
+QJ ヒールマークや{皮脂|ひし}はどの{汚|よご}れか。
++ Tipe minyak ~ {油溶性|ゆようせい}の{汚|よご}れ
+- Tipe cair (larut air) ~ {水溶性|すいようせい}の{汚|よご}れ
+- Kotoran anorganik ~ {無機質|むきしつ}の{汚|よご}れ
+- Kotoran penular penyakit ~ {感染性|かんせんせい}の{汚|よご}れ
+E Minyak: bekas heal dan sebum.
+EJ {油溶性|ゆようせい}です。
+@PG
+Q Pasir, debu kapas, dan debu rokok digolongkan sebagai…
+QJ {砂|すな}・{綿|わた}ぼこり・たばこの{灰|はい}はどの{汚|よご}れか。
++ Kotoran anorganik ~ {無機質|むきしつ}の{汚|よご}れ
+- Tipe minyak ~ {油溶性|ゆようせい}の{汚|よご}れ
+- Tipe cair ~ {水溶性|すいようせい}の{汚|よご}れ
+- Kategori lainnya (seperti karat) ~ その{他|た}の{汚|よご}れ
+E Debu = anorganik.
+EJ {無機質|むきしつ}です。
+@PG
+Q Kotoran yang khas ditemukan di lantai kantor…
+QJ オフィスの{床|ゆか}に{特|とく}に{多|おお}い{汚|よご}れは？
++ Rambut, sampah, isi staples dan clip ~ {髪|かみ}の{毛|け}・ごみ・ホチキスの{針|はり}・クリップ
+- Debu pasir, jamur, bekas matahari ~ {砂|すな}ぼこり・カビ・{日焼|ひや}け
+- Kerak noda air dan bekas heal ~ {水|みず}あか・ヒールマーク
+- Kerak urine dan noda air toilet ~ {尿石|にょうせき}・トイレの{水|みず}あか
+E Kantor: alat tulis kecil dan rambut.
+EJ オフィスの{汚|よご}れです。
+@PG
+Q Kerak (noda air) dan bekas heal sepatu disebut sebagai kotoran khas pada…
+QJ {水|みず}あかとヒールマークが{代表的|だいひょうてき}な{場所|ばしょ}は？
++ Lantai vinil ~ {弾性床材|だんせいゆかざい}
+- Lantai karpet ~ カーペット{床材|ゆかざい}
+- Lantai kantor yang berisi staples ~ ホチキスの{針|はり}が{多|おお}いオフィス
+- Kaca jendela ~ {窓|まど}ガラス
+E Lantai vinil.
+EJ {弾性床材|だんせいゆかざい}です。
+@PG
+Q Lantai pintu masuk ada bagian yang warnanya berubah karena terbakar matahari. Sikap yang tepat…
+QJ {出入口|でいりぐち}の{床|ゆか}が{日焼|ひや}けで{変色|へんしょく}している。{正|ただ}しい{考|かんが}えは？
++ Pahami bahwa pembersihan biasa tidak bisa menghilangkannya ~ {通常|つうじょう}の{清掃|せいそう}では{落|お}ちないと{理解|りかい}する
+- Digosok lebih lama dengan pel basah pasti hilang tanpa bekas ~ モップで{長|なが}くこすれば{必|かなら}ず{落|お}ちる
+- Disapu berulang sampai warnanya kembali ~ {何度|なんど}も{掃|は}けば{戻|もど}る
+- Disedot dengan tipe Wet sampai warnanya kembali ~ ウェットで{吸|す}えば{戻|もど}る
+E Bekas matahari tidak hilang dengan pembersihan biasa.
+EJ {落|お}ちません。
+@PG
+Q Yang termasuk kotoran tipe cair (larut air)…
+QJ {水溶性|すいようせい}の{汚|よご}れの{例|れい}は？
++ Noda cairan seperti minuman ~ {飲|の}み{物|もの}などのしみ
+- Bekas hak sepatu ~ ヒールマーク
+- Karat ~ さび
+- Debu pasir ~ {砂|すな}ぼこり
+E Larut air: minuman dan sejenisnya.
+EJ {飲|の}み{物|もの}です。
+@MB B
+Q Jamur dan kutu termasuk kotoran yang dapat menularkan penyakit.
+QJ カビやダニは、{感染性|かんせんせい}の{汚|よご}れに{入|はい}る。
+E Benar.
+EJ ○。
+@MB S
+Q Karat termasuk kotoran tipe cair karena muncul akibat air.
+QJ さびは{水|みず}で{出|で}るので、{水溶性|すいようせい}の{汚|よご}れである。
+E Salah. Karat masuk "lainnya".
+EJ ×。その{他|た}です。
+@MB B
+Q Debu di celah karpet dan noda adalah contoh kotoran lantai karpet.
+QJ しみやすき{間|ま}のほこりは、カーペットの{汚|よご}れである。
+E Benar.
+EJ ○。
+@MB S
+Q Semua tempat memiliki kotoran yang sama, apa pun material lantainya.
+QJ どの{場所|ばしょ}も、{床材|ゆかざい}に{関係|かんけい}なく{同|おな}じ{汚|よご}れがある。
+E Salah. Berbeda menurut material dan tempat.
+EJ ×。{違|ちが}います。
+== b3s2-q2
+@PG
+Q Pasangan “contoh → jenis kotoran” yang SALAH…
+QJ 「{例|れい}→{汚|よご}れの{種類|しゅるい}」で{間違|まちが}っているのは？
++ Sebum → kotoran anorganik ~ {皮脂|ひし}→{無機質|むきしつ}
+- Pasir → kotoran anorganik ~ {砂|すな}→{無機質|むきしつ}
+- Jamur → penular penyakit ~ カビ→{感染性|かんせんせい}の{汚|よご}れ
+- Karat → lainnya ~ さび→その{他|た}
+E Sebum tipe minyak.
+EJ {皮脂|ひし}は{油溶性|ゆようせい}です。
+@PG
+Q Tumpahan kopi, kutu, dan debu rokok: urutan jenisnya…
+QJ コーヒー・ダニ・たばこの{灰|はい}の{種類|しゅるい}は{順|じゅん}に？
++ Cair → penular penyakit → anorganik ~ {水溶性|すいようせい}→{感染性|かんせんせい}→{無機質|むきしつ}
+- Minyak → penular penyakit → anorganik ~ {油溶性|ゆようせい}→{感染性|かんせんせい}→{無機質|むきしつ}
+- Cair → anorganik → penular penyakit ~ {水溶性|すいようせい}→{無機質|むきしつ}→{感染性|かんせんせい}
+- Cair → penular penyakit → minyak ~ {水溶性|すいようせい}→{感染性|かんせんせい}→{油溶性|ゆようせい}
+E Kopi larut air; abu rokok anorganik.
+EJ {順番|じゅんばん}に{確認|かくにん}します。
+@PG
+Q Gabungan kotoran yang disebut untuk lantai pintu masuk dan koridor…
+QJ {出入口|でいりぐち}・{廊下|ろうか}の{汚|よご}れは？
++ Pasir dan debu, jamur, bekas matahari, bekas jejak perabot ~ {砂|すな}ぼこり・カビ・{日焼|ひや}け・{家具|かぐ}の{跡|あと}
+- Isi staples, clip, rambut, sampah yang berasal dari alat tulis ~ ホチキスの{針|はり}・クリップ・{髪|かみ}・ごみ
+- Noda dan debu di celah serat ~ しみ・{繊維|せんい}のすき{間|ま}のほこり
+- Kerak urine dan bau amonia ~ {尿石|にょうせき}・アンモニア{臭|しゅう}
+E Banyak terbawa dari luar dan terkena matahari.
+EJ {出入口|でいりぐち}の{汚|よご}れです。
+@PG
+Q Lima jenis kotoran yang benar…
+QJ {汚|よご}れの5{種類|しゅるい}は？
++ Anorganik, cair, minyak, penular penyakit, lainnya ~ {無機質|むきしつ}・{水溶性|すいようせい}・{油溶性|ゆようせい}・{感染性|かんせんせい}・その{他|た}
+- Anorganik, cair, minyak, berwarna, lainnya ~ {無機質|むきしつ}・{水溶性|すいようせい}・{油溶性|ゆようせい}・{色|いろ}・その{他|た}
+- Anorganik, gas, minyak, penular penyakit, lainnya ~ {無機質|むきしつ}・{気体|きたい}・{油溶性|ゆようせい}・{感染性|かんせんせい}・その{他|た}
+- Besar, kecil, basah, kering, lainnya ~ {大|おお}・{小|しょう}・しめった・{乾|かわ}いた・その{他|た}
+E Lima jenis itu.
+EJ 5{種類|しゅるい}です。
+@PG
+Q Bekas jejak perabot dan bekas matahari paling berkaitan dengan lokasi…
+QJ {家具|かぐ}の{跡|あと}や{日焼|ひや}けが{挙|あ}げられている{場所|ばしょ}は？
++ Pintu masuk dan koridor ~ {出入口|でいりぐち}・{廊下|ろうか}
+- Lantai karpet berbulu ~ カーペット{床材|ゆかざい}
+- Lantai kantor ~ オフィスの{床|ゆか}
+- Kloset ~ {大便器|だいべんき}
+E Pada daftar pintu masuk/koridor.
+EJ {出入口|でいりぐち}です。
+@PG
+Q Seorang pekerja menemukan klip dan isi staples berserakan. Mengapa perlu diperhatikan sebagai kotoran lantai kantor?
+QJ クリップやホチキスの{針|はり}が{落|お}ちている。{何|なん}の{汚|よご}れか。
++ Itu contoh kotoran khas lantai kantor ~ オフィスの{床|ゆか}の{代表的|だいひょうてき}な{汚|よご}れ
+- Itu kotoran tipe minyak ~ {油溶性|ゆようせい}の{汚|よご}れ
+- Itu kotoran yang menularkan penyakit ~ {感染性|かんせんせい}の{汚|よご}れ
+- Itu bukan urusan pembersihan sama sekali ~ {清掃|せいそう}と{関係|かんけい}ない
+E Khas kantor.
+EJ オフィスの{汚|よご}れです。
+@MB S
+Q Bekas terbakar matahari mudah hilang dengan deterjen dan pel biasa.
+QJ {日焼|ひや}けは、{通常|つうじょう}の{清掃|せいそう}で{簡単|かんたん}に{落|お}ちる。
+E Salah. Tidak bisa.
+EJ ×。{落|お}ちません。
+@MB B
+Q Jenis kotoran berbeda tergantung material lantai dan tempatnya.
+QJ {汚|よご}れは、{床材|ゆかざい}や{場所|ばしょ}によって{違|ちが}う。
+E Benar.
+EJ ○。
+@MB S
+Q Debu rokok termasuk kotoran tipe minyak.
+QJ たばこの{灰|はい}は{油溶性|ゆようせい}の{汚|よご}れである。
+E Salah. Anorganik.
+EJ ×。{無機質|むきしつ}です。
+@MB B
+Q Bekas sepatu hak digolongkan pada kotoran tipe minyak.
+QJ ヒールマークは{油溶性|ゆようせい}の{汚|よご}れに{入|はい}る。
+E Benar.
+EJ ○。
+== b3s3-q
+@PG
+Q Urutan sifat deterjen dari pH rendah ke tinggi yang benar…
+QJ pHが{低|ひく}い{順|じゅん}で{正|ただ}しいのは？
++ Asam → asam lemah → netral → alkali lemah → alkali ~ {酸性|さんせい}→{弱酸性|じゃくさんせい}→{中性|ちゅうせい}→{弱|じゃく}アルカリ→アルカリ
+- Alkali → alkali lemah → netral → asam lemah → asam ~ アルカリ→{弱|じゃく}アルカリ→{中性|ちゅうせい}→{弱酸性|じゃくさんせい}→{酸性|さんせい}
+- Asam → netral → asam lemah → alkali → alkali lemah ~ {酸性|さんせい}→{中性|ちゅうせい}→{弱酸性|じゃくさんせい}→アルカリ→{弱|じゃく}アルカリ
+- Netral → asam → asam lemah → alkali lemah → alkali ~ {中性|ちゅうせい}→{酸性|さんせい}→{弱酸性|じゃくさんせい}→{弱|じゃく}アルカリ→アルカリ
+E pH 0, 3, 6, 8, 11–14.
+EJ 0・3・6・8・11〜14です。
+@PG
+Q Pembersih karat besi pada daftar buku termasuk tipe…
+QJ {鉄|てつ}さび{取|と}り{剤|ざい}はどれか。
++ Asam (sekitar pH 0) ~ {酸性|さんせい}（pH0）
+- Menengah (sekitar pH 6) ~ {中性|ちゅうせい}（pH6）
+- Alkali rendah (sekitar pH 8) ~ {弱|じゃく}アルカリ{性|せい}（pH8）
+- Alkali (pH 11–14) ~ アルカリ{性|せい}（pH11〜14）
+E Bersama pembersih toilet asam.
+EJ {酸性|さんせい}です。
+@PG
+Q Sabun cuci tangan dan karbol karpet pada daftar tergolong…
+QJ {手洗|てあら}い{石|せっ}けんとカーペット{用|よう}{洗剤|せんざい}はどれか。
++ Menengah (sekitar pH 6) ~ {中性|ちゅうせい}（pH6）
+- Asam (sekitar pH 0) ~ {酸性|さんせい}（pH0）
+- Alkali (pH 11–14) ~ アルカリ{性|せい}（pH11〜14）
+- Asam lemah (sekitar pH 3) ~ {弱酸性|じゃくさんせい}（pH3）
+E Kelompok netral.
+EJ {中性|ちゅうせい}です。
+@PG
+Q Kamu perlu pembersih untuk oven yang berkerak. Menurut tabel, tipe yang dimaksud adalah…
+QJ {表|ひょう}で、ガスレンジ{用|よう}の{洗剤|せんざい}はどれか。
++ Alkali (pH 11–14) ~ アルカリ{性|せい}（pH11〜14）
+- Asam (sekitar pH 0) ~ {酸性|さんせい}（pH0）
+- Menengah (sekitar pH 6) ~ {中性|ちゅうせい}（pH6）
+- Asam lemah (sekitar pH 3) ~ {弱酸性|じゃくさんせい}（pH3）
+E Oven, jamur, ventilasi, pemutih klorin: alkali kuat.
+EJ アルカリ{性|せい}です。
+@PG
+Q Bagian zat aktif permukaan (surfaktan) yang benar…
+QJ {界面活性剤|かいめんかっせいざい}の{構造|こうぞう}は？
++ Ada bagian suka air dan bagian tidak suka air ~ {親水基|しんすいき}と{疎水基|そすいき}がある
+- Hanya punya bagian suka air ~ {親水基|しんすいき}だけ
+- Hanya punya bagian tidak suka air (hidrofobik) saja ~ {疎水基|そすいき}だけ
+- Ada bagian asam dan bagian logam ~ {酸|さん}の{部分|ぶぶん}と{金属|きんぞく}の{部分|ぶぶん}
+E Hidrofilik dan hidrofobik.
+EJ {二|ふた}つあります。
+@PG
+Q Deterjen masuk ke mata rekan. Tindakan sesuai buku…
+QJ {洗剤|せんざい}が{同僚|どうりょう}の{目|め}に{入|はい}った。どうする？
++ Segera ke rumah sakit ~ すぐに{病院|びょういん}へ{行|い}く
+- Menunggu sampai shift selesai ~ {勤務|きんむ}が{終|お}わるまで{待|ま}つ
+- Meneteskan karbol tipe lain untuk menetralkan ~ {別|べつ}の{洗剤|せんざい}で{中和|ちゅうわ}する
+- Menggosok mata dengan sarung tangan ~ {手袋|てぶくろ}で{目|め}をこする
+E Mata atau tertelan: segera ke rumah sakit.
+EJ {病院|びょういん}へ{行|い}きます。
+@MB B
+Q Saat menangani karbol untuk pembersihan, sarung tangan selalu dipakai.
+QJ {洗剤|せんざい}を{扱|あつか}う{時|とき}は、{必|かなら}ず{手袋|てぶくろ}をする。
+E Benar.
+EJ ○。
+@MB S
+Q Deterjen dengan pH 8 termasuk asam lemah.
+QJ pH8の{洗剤|せんざい}は{弱酸性|じゃくさんせい}である。
+E Salah. Alkali rendah.
+EJ ×。{弱|じゃく}アルカリ{性|せい}です。
+@MB S
+Q Pemutih klorin tergolong deterjen asam.
+QJ {塩素系|えんそけい}{漂白剤|ひょうはくざい}は{酸性|さんせい}である。
+E Salah. Pada tabel termasuk alkali.
+EJ ×。アルカリ{性|せい}です。
+@MB B
+Q Sebelum memakai deterjen, jenisnya diperiksa dulu.
+QJ {使|つか}う{前|まえ}に、{洗剤|せんざい}の{種類|しゅるい}を{確認|かくにん}する。
+E Benar.
+EJ ○。
+== b3s3-q2
+@PG
+Q Pasangan “produk → pH sekitar” yang SALAH…
+QJ 「{洗剤|せんざい}→pH」で{間違|まちが}っているのは？
++ Pembersih ventilasi → sekitar pH 3 ~ {換気扇|かんきせん}{用|よう}→pH3
+- Pembersih toilet asam → sekitar pH 0 ~ {酸性|さんせい}トイレ{洗剤|せんざい}→pH0
+- Karbol lantai netral → sekitar pH 6 ~ {中性|ちゅうせい}の{床|ゆか}{用|よう}→pH6
+- Karbol umum di pasaran → sekitar pH 8 ~ {一般|いっぱん}の{市販|しはん}{洗剤|せんざい}→pH8
+E Ventilasi: alkali pH 11–14.
+EJ {換気扇|かんきせん}{用|よう}はアルカリです。
+@PG
+Q Pembersih toilet muncul di beberapa kelompok. Pernyataan yang benar…
+QJ トイレ{用|よう}{洗剤|せんざい}について{正|ただ}しいのは？
++ Ada tipe asam, netral, dan alkali, jadi cek jenisnya ~ {酸性|さんせい}・{中性|ちゅうせい}・アルカリ{性|せい}があるので{確認|かくにん}する
+- Semua pembersih toilet pasti asam kuat ~ すべて{強|つよ}い{酸性|さんせい}である
+- Semua pembersih toilet pasti netral ~ すべて{中性|ちゅうせい}である
+- Semua pembersih toilet aman dengan tangan kosong ~ すべて{素手|すで}で{扱|あつか}える
+E Jangan menebak dari tempat pakainya.
+EJ {種類|しゅるい}を{確認|かくにん}します。
+@PG
+Q Urutan kerja deterjen menghilangkan kotoran…
+QJ {洗剤|せんざい}が{汚|よご}れを{落|お}とす{順番|じゅんばん}は？
++ Meresap → memisahkan → mengangkat kotoran ~ {浸透|しんとう}→{分離|ぶんり}→{汚|よご}れを{浮|う}かせる
+- Mengangkat → meresap → memisahkan ~ {浮|う}かせる→{浸透|しんとう}→{分離|ぶんり}
+- Memisahkan → mengangkat → meresap ~ {分離|ぶんり}→{浮|う}かせる→{浸透|しんとう}
+- Mengeringkan → memisahkan → meresap ~ {乾燥|かんそう}→{分離|ぶんり}→{浸透|しんとう}
+E Meresap dulu.
+EJ まず{浸透|しんとう}します。
+@PG
+Q Istilah untuk bagian surfaktan yang "tidak suka air"…
+QJ {水|みず}となじみにくい{部分|ぶぶん}は？
++ Hidrofobik ~ {疎水基|そすいき}
+- Hidrofilik ~ {親水基|しんすいき}
+- Alkali ~ アルカリ
+- Emulsi ~ エマルション
+E Fobik = tidak suka.
+EJ {疎水基|そすいき}です。
+@PG img 34
+Q Lihat foto. Pada subbab deterjen, benda ini wajib dipakai karena…
+QJ {写真|しゃしん}の{物|もの}を{必|かなら}ず{使|つか}う{理由|りゆう}は？
++ Karbol pembersih berbahaya bagi yang menanganinya ~ {洗剤|せんざい}は{危険|きけん}だから
+- Agar tangan tetap hangat saat bekerja di ruangan yang dingin ~ {手|て}を{温|あたた}めるため
+- Agar deterjen bekerja lebih cepat ~ {洗剤|せんざい}が{早|はや}く{効|き}くため
+- Agar kaca tidak tergores kuku ~ ガラスに{傷|きず}を{付|つ}けないため
+E Sarung tangan pelindung.
+EJ {保護手袋|ほごてぶくろ}です。
+@PG
+Q Sebuah deterjen berlabel pH 3. Tipenya…
+QJ pH3の{洗剤|せんざい}の{種類|しゅるい}は？
++ Asam lemah ~ {弱酸性|じゃくさんせい}
+- Netral ~ {中性|ちゅうせい}
+- Alkali lemah ~ {弱|じゃく}アルカリ{性|せい}
+- Alkali kuat ~ アルカリ{性|せい}
+E pH 3: asam lemah.
+EJ {弱酸性|じゃくさんせい}です。
+@MB S
+Q Karbol yang bisa dibeli umum di pasaran pasti aman dipegang tanpa sarung tangan.
+QJ {市販|しはん}の{洗剤|せんざい}は{素手|すで}で{扱|あつか}っても{必|かなら}ず{安全|あんぜん}である。
+E Salah. Selalu pakai sarung tangan.
+EJ ×。{手袋|てぶくろ}をします。
+@MB B
+Q Jika deterjen tertelan, orang tersebut harus segera ke rumah sakit.
+QJ {洗剤|せんざい}を{飲|の}んでしまったら、すぐ{病院|びょういん}へ{行|い}く。
+E Benar.
+EJ ○。
+@MB B
+Q Deterjen bekerja dengan menembus kotoran lalu menguraikannya.
+QJ {洗剤|せんざい}は{汚|よご}れに{浸透|しんとう}して{分解|ぶんかい}し、{取|と}り{除|のぞ}く。
+E Benar.
+EJ ○。
+@MB S
+Q Pembersih untuk jamur tergolong tipe netral.
+QJ カビ{取|と}り{剤|ざい}は{中性|ちゅうせい}である。
+E Salah. Alkali pH 11–14.
+EJ ×。アルカリ{性|せい}です。
+== b3s4-q
+@PG
+Q Rute pembersihan yang SEMUANYA benar…
+QJ すべて{正|ただ}しい{作業|さぎょう}の{順序|じゅんじょ}は？
++ Atas→bawah, belakang→depan, sempit→luas, sedikit kotor→banyak kotor ~ {上|うえ}→{下|した}、{奥|おく}→{手前|てまえ}、{狭|せま}い→{広|ひろ}い、{汚|よご}れ{少|すく}ない→{多|おお}い
+- Atas→bawah, belakang→depan, luas→sempit, sedikit kotor→banyak kotor ~ {上|うえ}→{下|した}、{奥|おく}→{手前|てまえ}、{広|ひろ}い→{狭|せま}い、{少|すく}ない→{多|おお}い
+- Atas→bawah, belakang→depan, sempit→luas, banyak kotor→sedikit kotor ~ {上|うえ}→{下|した}、{奥|おく}→{手前|てまえ}、{狭|せま}い→{広|ひろ}い、{多|おお}い→{少|すく}ない
+- Bawah→atas, belakang→depan, sempit→luas, sedikit kotor→banyak kotor ~ {下|した}→{上|うえ}、{奥|おく}→{手前|てまえ}、{狭|せま}い→{広|ひろ}い、{少|すく}ない→{多|おお}い
+E Perhatikan satu arah yang dibalik.
+EJ {逆|ぎゃく}に{注意|ちゅうい}します。
+@PG
+Q Rak tinggi berdebu dan lantai di bawahnya kotor. Dikerjakan mulai dari…
+QJ {高|たか}い{棚|たな}と{床|ゆか}が{汚|よご}れている。どこから？
++ Rak tinggi dulu, baru lantai ~ {先|さき}に{棚|たな}、{後|あと}で{床|ゆか}
+- Lantai dulu, baru rak tinggi ~ {先|さき}に{床|ゆか}、{後|あと}で{棚|たな}
+- Lantai saja dua kali, rak dilewati ~ {床|ゆか}を{二回|にかい}で{棚|たな}は{飛|と}ばす
+- Bergantian sedikit-sedikit tanpa urutan ~ {順番|じゅんばん}なく{交互|こうご}に
+E Atas ke bawah: debu jatuh ke area yang belum dikerjakan.
+EJ {上|うえ}から{下|した}です。
+@PG
+Q Tujuan tindakan pencegahan dengan bahan perawatan lantai…
+QJ {床|ゆか}の{保護剤|ほござい}を{使|つか}う{目的|もくてき}は？
++ Melindungi lantai dari kotoran dan menjaga kebersihannya ~ {床|ゆか}を{汚|よご}れから{守|まも}り、きれいに{保|たも}つ
+- Membuat lantai selalu basah ~ {床|ゆか}をいつもぬらす
+- Mengganti kewajiban membersihkan untuk selamanya gedung itu ~ ずっと{掃除|そうじ}をしなくてよくする
+- Mengubah jenis material lantai ~ {床材|ゆかざい}の{種類|しゅるい}を{変|か}える
+E Perlindungan dan menjaga kebersihan.
+EJ {守|まも}るためです。
+@PG
+Q Dua tipe wax resin…
+QJ {樹脂|じゅし}ワックスの2{種類|しゅるい}は？
++ Uretan dan akrilik ~ ウレタン{系|けい}とアクリル{系|けい}
+- Lilin dan klorin ~ ろうと{塩素系|えんそけい}
+- Uretan dan alkali ~ ウレタンとアルカリ
+- Akrilik dan asam ~ アクリルと{酸|さん}
+E Uretan, akrilik.
+EJ ウレタンとアクリルです。
+@PG
+Q Wax emulsi tersusun dari bahan…
+QJ {乳化性|にゅうかせい}ワックスの{成分|せいぶん}は？
++ Lilin dan resin sintetis ~ ろうと{合成樹脂|ごうせいじゅし}
+- Hanya lilin saja ~ ろうだけ
+- Klorin dan surfaktan ~ {塩素|えんそ}と{界面活性剤|かいめんかっせいざい}
+- Alkali dan air saja ~ アルカリと{水|みず}だけ
+E Lilin + resin sintetis.
+EJ ろうと{合成樹脂|ごうせいじゅし}です。
+@PG
+Q Selain urutan arah kerja, satu hal yang diingatkan saat merencanakan pembersihan…
+QJ {順序|じゅんじょ}のほかに{確認|かくにん}することは？
++ Memperhatikan tempat para penggunanya ~ {利用者|りようしゃ}のいる{場所|ばしょ}を{確認|かくにん}する
+- Memeriksa harga bahan di toko ~ {洗剤|せんざい}の{値段|ねだん}を{確認|かくにん}する
+- Menghitung jumlah jendela gedung ~ {窓|まど}の{数|かず}を{数|かぞ}える
+- Memilih seragam yang sesuai warna lantai ~ {床|ゆか}の{色|いろ}に{合|あ}う{服|ふく}を{選|えら}ぶ
+E Cek tempat pengguna.
+EJ {利用者|りようしゃ}を{確認|かくにん}します。
+@MB S
+Q Pembersihan sebaiknya dimulai dari tempat luas lalu ke tempat sempit.
+QJ {広|ひろ}い{所|ところ}から{狭|せま}い{所|ところ}へ{掃除|そうじ}する。
+E Salah. Dari sempit ke luas.
+EJ ×。{狭|せま}い{所|ところ}からです。
+@MB B
+Q Wax cair (water wax) berbahan utama lilin.
+QJ {水性|すいせい}ワックスは{主|おも}にろうでできている。
+E Benar.
+EJ ○。
+@MB S
+Q Tempat paling kotor selalu dikerjakan pertama agar tenaga masih penuh.
+QJ {体力|たいりょく}があるうちに、{一番|いちばん}{汚|よご}れた{所|ところ}から{行|おこな}う。
+E Salah. Dari sedikit kotor ke banyak kotor.
+EJ ×。{汚|よご}れが{少|すく}ない{所|ところ}からです。
+@MB B
+Q Ruangan dibersihkan dari bagian ujung/belakang menuju ke depan.
+QJ {奥|おく}から{手前|てまえ}へ{掃除|そうじ}する。
+E Benar.
+EJ ○。
+== b3s4-q2
+@PG
+Q Ruang rapat: pintu keluar di depan. Arah kerja lantai yang sesuai…
+QJ {会議室|かいぎしつ}の{床|ゆか}。{出口|でぐち}は{手前|てまえ}。どの{向|む}きで{行|おこな}う？
++ Dari bagian terjauh menuju pintu ~ {奥|おく}から{出口|でぐち}の{方|ほう}へ
+- Dari pintu menuju bagian terjauh ~ {出口|でぐち}から{奥|おく}へ
+- Dari tengah berputar ke luar tanpa memikirkan pintu ~ {中央|ちゅうおう}から{自由|じゆう}に
+- Dari sisi dekat pintu dua kali, bagian jauh dilewati ~ {手前|てまえ}だけを{二回|にかい}
+E Ujung ke depan.
+EJ {奥|おく}からです。
+@PG
+Q Mengapa urutan "sedikit kotor → banyak kotor" masuk akal?
+QJ 「{汚|よご}れが{少|すく}ない→{多|おお}い」{順|じゅん}の{理由|りゆう}は？
++ Kotoran dari area parah tidak terbawa ke area yang lebih bersih ~ ひどい{汚|よご}れをきれいな{所|ところ}に{広|ひろ}げないため
+- Area parah menjadi tidak perlu dibersihkan lagi sama sekali sesudahnya ~ ひどい{所|ところ}を{掃除|そうじ}しなくてよいため
+- Alat menjadi tidak perlu dicuci ~ {道具|どうぐ}を{洗|あら}わなくてよいため
+- Jam kerja otomatis menjadi lebih panjang ~ {時間|じかん}を{長|なが}くするため
+E Mencegah penyebaran kotoran.
+EJ {広|ひろ}げないためです。
+@PG
+Q Pasangan “jenis bahan → komposisi” yang SALAH…
+QJ 「{種類|しゅるい}→{成分|せいぶん}」で{間違|まちが}っているのは？
++ Wax resin → berbahan utama lilin saja ~ {樹脂|じゅし}ワックス→ろうが{中心|ちゅうしん}
+- Wax cair → berbahan utama lilin ~ {水性|すいせい}ワックス→ろうが{中心|ちゅうしん}
+- Wax emulsi → lilin dan resin sintetis ~ {乳化性|にゅうかせい}→ろうと{合成樹脂|ごうせいじゅし}
+- Wax resin → tipe uretan atau akrilik ~ {樹脂|じゅし}ワックス→ウレタン・アクリル
+E Wax resin: uretan/akrilik.
+EJ {樹脂|じゅし}はウレタンやアクリルです。
+@PG
+Q Lorong sempit terhubung dengan aula luas. Menurut urutan dasar, yang didahulukan…
+QJ {狭|せま}い{通路|つうろ}と{広|ひろ}いホール。{先|さき}に{行|おこな}うのは？
++ Lorong sempit ~ {狭|せま}い{通路|つうろ}
+- Aula luas ~ {広|ひろ}いホール
+- Dua-duanya dikerjakan acak ~ {両方|りょうほう}を{順不同|じゅんふどう}に
+- Yang lebih dekat gudang, apa pun ukurannya ~ {倉庫|そうこ}に{近|ちか}い{方|ほう}
+E Sempit ke luas.
+EJ {狭|せま}い{方|ほう}です。
+@PG
+Q Tindakan manakah yang termasuk PENCEGAHAN, bukan membuang kotoran yang sudah ada?
+QJ {汚|よご}れを{取|と}るのではなく「{予防|よぼう}」にあたるのは？
++ Mengaplikasikan bahan perawatan lantai (wax) sebagai pelindung ~ {床|ゆか}に{保護|ほご}ワックスを{塗|ぬ}る
+- Menyapu pasir yang sudah ada di lantai dengan sapu ruangan ~ {床|ゆか}の{砂|すな}を{掃|は}く
+- Mengepel tumpahan minuman ~ こぼれた{飲|の}み{物|もの}を{拭|ふ}く
+- Menggosok bekas hak sepatu ~ ヒールマークをこする
+E Wax melindungi sebelum kotor.
+EJ ワックスは{予防|よぼう}です。
+@PG img 31
+Q Lihat foto. Dalam alur perawatan lantai, alat ini membantu…
+QJ {写真|しゃしん}の{機械|きかい}は{何|なに}に{役立|やくだ}つか。
++ Mengeringkan lantai ~ {床|ゆか}を{乾|かわ}かす
+- Menyedot debu karpet ~ カーペットのほこりを{吸|す}う
+- Menyikat lantai dengan pad ~ パッドで{床|ゆか}を{洗|あら}う
+- Menakar deterjen ~ {洗剤|せんざい}を{量|はか}る
+E Kipas pengering.
+EJ {送風機|そうふうき}です。
+@MB B
+Q Dari atas ke bawah adalah salah satu urutan dasar pembersihan.
+QJ {上|うえ}から{下|した}へは、{基本|きほん}の{順序|じゅんじょ}である。
+E Benar.
+EJ ○。
+@MB S
+Q Tindakan pencegahan tidak diperlukan kalau pembersihan dilakukan rutin.
+QJ {定期的|ていきてき}に{掃除|そうじ}すれば、{予防|よぼう}は{必要|ひつよう}ない。
+E Salah. Pencegahan tetap diperlukan.
+EJ ×。{必要|ひつよう}です。
+@MB B
+Q Wax resin memiliki tipe uretan dan tipe akrilik.
+QJ {樹脂|じゅし}ワックスにはウレタン{系|けい}とアクリル{系|けい}がある。
+E Benar.
+EJ ○。
+@MB S
+Q Keberadaan pengguna gedung tidak perlu dipertimbangkan saat menentukan rute.
+QJ {順路|じゅんろ}を{決|き}める{時|とき}、{利用者|りようしゃ}は{考|かんが}えなくてよい。
+E Salah. Cek tempat penggunanya.
+EJ ×。{確認|かくにん}します。
