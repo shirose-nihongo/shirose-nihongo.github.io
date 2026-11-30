@@ -1,25 +1,25 @@
 # Hobi & acara | standar
-V|arti|「花火大会は 中止に なりました」と 同じ 意味は どれですか。|花火大会は 行わない ことに なりました。~Festival kembang api dibatalkan.~中止 = batal.|花火大会は 別の 日に 行います。~Ditunda ke hari lain.~Itu 延期.|花火大会は 今 行われて います。~Sedang berlangsung.~Tidak sesuai.|花火大会は 予定より 早く 始まります。~Mulai lebih cepat.~Tidak sesuai.
+V|arti|「はなびは 中止です」と 同じ 意味は どれですか。|はなびは ありません。~Kembang api tidak ada.~中止 = dibatalkan.|はなびは 今 やって います。~Sedang berlangsung.~Berlawanan.|はなびは 明日も あります。~Besok juga ada.~Tidak disebut.|はなびは とても きれいです。~Indah.~Tidak sesuai.
 @|festival 🎆
-V|arti|「この チケットは 完売しました」と 同じ 意味は どれですか。|チケットは 全部 売れて、もう 買えません。~Tiket habis terjual.~完売 = ludes.|チケットは まだ たくさん あります。~Masih banyak.~Berlawanan.|チケットは 安く 売って います。~Dijual murah.~Tidak sesuai.|チケットは 来週から 売ります。~Dijual minggu depan.~Tidak sesuai.
+V|arti|「きっぷは ぜんぶ 売れました」と 同じ 意味は どれですか。|きっぷは もう 買えません。~Tiket tidak bisa dibeli lagi.~Sudah habis.|きっぷは まだ たくさん あります。~Masih banyak.~Berlawanan.|きっぷは やすく なりました。~Jadi murah.~Tidak sesuai.|きっぷは いりません。~Tidak perlu tiket.~Tidak sesuai.
 @|loket 🎫 staf
-V|arti|「週末は たいてい 釣りを して います」と 同じ 意味は どれですか。|週末は ほとんどの 場合、釣りを します。~Akhir pekan biasanya memancing.~たいてい = biasanya.|週末は 一度も 釣りを しません。~Tidak pernah.~Berlawanan.|週末は はじめて 釣りを します。~Pertama kali.~Tidak sesuai.|週末は たまに しか 釣りを しません。~Hanya sesekali.~Frekuensinya berbeda.
-V|pakai|休みの 日は、好きな 音楽を 聞いて（　）して います。|のんびり~santai~のんびりする.|はっきり~dengan jelas~Tidak sesuai.|しっかり~dengan mantap~Tidak menggambarkan santai.|ぴったり~pas~Tidak sesuai.
+V|arti|「しゅうまつは よく つりを します」と 同じ 意味は どれですか。|しゅうまつに つりを する ことが 多いです。~Sering memancing di akhir pekan.~よく = sering.|しゅうまつに つりを した ことが ありません。~Belum pernah.~Berlawanan.|しゅうまつは つりを しません。~Tidak memancing.~Berlawanan.|しゅうまつに 一度だけ つりを しました。~Hanya sekali.~Tidak sesuai.
+V|pakai|休みの 日は、うちで（　）して います。|ゆっくり~santai~ゆっくりする.|まっすぐ~lurus~Untuk arah.|だんだん~sedikit demi sedikit~Tidak cocok dengan する.|もうすぐ~sebentar lagi~Tidak sesuai.
 @|rumah 🎧
-V|pakai|市の マラソン大会に（　）することに しました。|参加~ikut serta~大会に参加する.|参考~referensi~Tidak sesuai.|招待~mengundang~大会に招待する tidak cocok untuk diri sendiri.|追加~menambah~Tidak sesuai.
+V|pakai|ピアノは 毎日 れんしゅうすると、（　）に なります。|じょうず~pandai~上手になる.|しずか~tenang~Tidak sesuai.|ひま~luang~Tidak sesuai.|べんり~praktis~Tidak sesuai.
 @|jalan 🏃
-V|pakai|ギターは 毎日 練習すると、だんだん（　）に なります。|上手~pandai~上手になる.|下手~tidak pandai~Latihan tidak membuat makin buruk.|苦手~tidak suka/lemah~Tidak sesuai.|派手~mencolok~Tidak sesuai.
+V|pakai|私の（　）は しゃしんを とる ことです。|しゅみ~hobi~趣味.|てんき~cuaca~Tidak sesuai.|じゅうしょ~alamat~Tidak sesuai.|きっぷ~tiket~Tidak sesuai.
 @|rumah 🎸
-V|baca|「私の【趣味】は 写真です。」【趣味】の 読み方は どれですか。|しゅみ~hobi~趣味 = しゅみ.|しゅうみ~bunyi panjang keliru~趣 = しゅ.|しゅあじ~bacaan keliru~味 di sini み.|きょうみ~minat~Itu 興味.
+V|baca|「【音楽】を 聞くのが すきです。」【音楽】の 読み方は どれですか。|おんがく~musik~音楽 = おんがく.|おんらく~keliru~楽 di sini がく.|おとがく~keliru~音 = おん.|おんかく~tanpa dakuten~がく.
 @|taman 📷
-V|baca|「コンサートの【会場】は 市民ホールです。」【会場】の 読み方は どれですか。|かいじょう~tempat acara~会場 = かいじょう.|かいば~bacaan keliru~場 di sini じょう.|あいじょう~kasih sayang~Itu 愛情.|かいじょ~bantuan~Itu 介助.
+V|baca|「友だちと【映画】を 見ます。」【映画】の 読み方は どれですか。|えいが~film~映画 = えいが.|えが~vokal pendek~映 = えい.|えいか~tanpa dakuten~画 = が.|えいかく~keliru~Bacaan salah.
 @|loket 🎵 staf
-V|baca|「【入場】は 午後 5時からです。」【入場】の 読み方は どれですか。|にゅうじょう~masuk arena~入場 = にゅうじょう.|いりば~bacaan keliru~Dibaca on.|にゅうば~bacaan keliru~場 = じょう.|にゅうじょ~bacaan keliru~じょう panjang.
-V|tulis|「週末に 山に【のぼります】。」【のぼります】を 漢字で 書くと どれですか。|登ります~mendaki~山に登る.|発ります~tulisan keliru~発 = berangkat.|豆ります~tulisan keliru~豆 = kacang.|答ります~tulisan keliru~答 = menjawab.
+V|baca|「コンサートは【午後】5時からです。」【午後】の 読み方は どれですか。|ごご~sore~午後 = ごご.|ごぜん~pagi~Itu 午前.|こうご~keliru~午 = ご.|ごあと~keliru~後 di sini ご.
+V|tulis|「みんなで【うた】を ならいます。」【うた】を 漢字で 書くと どれですか。|歌~lagu~歌.|音~bunyi~音 = おと.|話~cerita~話 = はなし.|楽~senang~楽 = たのしい.
 @|taman ⛰️
-V|tulis|「みんなで 歌を【うたいます】。」【うたいます】を 漢字で 書くと どれですか。|歌います~bernyanyi~歌う.|欲います~tulisan keliru~欲 = ingin.|飲います~tulisan keliru~飲 = minum.|次います~tulisan keliru~次 = berikut.
+V|tulis|「しゅうまつに【やま】へ 行きます。」【やま】を 漢字で 書くと どれですか。|山~gunung~山.|川~sungai~川 = かわ.|出~keluar~出 = で.|田~sawah~田 = た.
 @|festival 🎤
-V|tulis|「夏は よく 海で【およぎます】。」【およぎます】を 漢字で 書くと どれですか。|泳ぎます~berenang~泳ぐ.|永ぎます~tulisan keliru~永 = abadi.|氷ぎます~tulisan keliru~氷 = es.|池ぎます~tulisan keliru~池 = kolam.
+V|tulis|「テレビを【みます】。」【みます】を 漢字で 書くと どれですか。|見ます~melihat~見る.|早ます~keliru~早 = cepat.|目ます~keliru~目 = mata.|買ます~keliru~買 = membeli.
 @|taman 🏊
 G|写真を 撮る（　）が 好きです。|の~nominalisasi~撮るのが好き.|を~objek~Tidak sesuai.|と~dan~Tidak sesuai.|に~ke~Tidak sesuai.
 G|日本の 歌を 聞けば 聞く（　）、好きに なります。|ほど~semakin~ば〜ほど.|まで~sampai~Tidak sesuai.|だけ~hanya~Tidak sesuai.|より~daripada~Tidak sesuai.
@@ -42,29 +42,29 @@ E|イベントの 受付で、予約して いる ことを 伝えます。何�
 @|loket 📋 staf
 E|イベントの 手伝いが 終わって、先に 帰ります。何と 言いますか。|すみません、お先に 失礼します。~Maaf, saya duluan.~Pamit lebih dulu.|お帰りなさい。~Selamat datang kembali.~Untuk menyambut.|早く 帰って ください。~Cepat pulang.~Menyuruh orang lain.
 @|festival 👋|jft-h39
-L|友だちが趣味について話しています。|男：休みの日は何してるの？ / 女：前はよく映画を見てたけど、最近はパンを焼いてる。 / 男：へえ。ケーキも作る？ / 女：ケーキはまだ。来月から習うつもり。|女の人が 今 よく している ことは 何ですか。|パンを 焼く こと~memanggang roti~Sekarang.|映画を 見る こと~menonton film~Itu dulu.|ケーキを 作る こと~membuat kue~Belum.|料理教室で 教える こと~mengajar masak~Tidak disebut.
+L|友だちが趣味について話しています。|男：休みの 日は 何を して いますか。 / 女：前は よく えいがを 見ました。今は よく パンを 作って います。 / 男：ケーキも 作りますか。 / 女：いいえ。らいげつから ならいます。|女の人が 今 よく している ことは 何ですか。|パンを 作る こと~membuat roti~Yang sering dilakukan sekarang.|えいがを 見る こと~menonton film~Itu dulu.|ケーキを 作る こと~membuat kue~Baru akan belajar.|りょうりを 教える こと~mengajar masak~Tidak disebut.
 @|rumah 🍞|jft-c24
-L|チケット売り場で話しています。|男：大人二人、お願いします。 / 女：一人1,800円です。水曜日は一人1,200円になります。 / 男：きょうは水曜日ですよね。 / 女：はい、そうです。|男の人は いくら 払いますか。|2,400円~2.400 yen~1.200 × 2.|3,600円~3.600 yen~Harga biasa.|1,200円~1.200 yen~Satu orang.|3,000円~3.000 yen~Salah hitung.
+L|チケット売り場で話しています。|男：おとな 二人、おねがいします。 / 女：一人 1,800円です。でも、水曜日は 一人 1,200円です。 / 男：今日は 水曜日ですね。 / 女：はい。|男の人は いくら はらいますか。|2,400円~2.400 yen~1.200 x 2.|3,600円~3.600 yen~Itu harga biasa.|1,200円~1.200 yen~Itu satu orang.|3,000円~3.000 yen~Hitungan keliru.
 @|loket 🎫 staf
-L|祭りの会場でアナウンスしています。|女：雨が強くなってきたため、7時からの花火は30分遅らせて始めます。屋台はそのまま営業します。|花火は 何時から 始まりますか。|7時30分~19.30~Diundur 30 menit.|7時~jam 7~Jadwal lama.|6時30分~18.30~Bukan dimajukan.|きょうは ない~tidak ada~Hanya diundur.
+L|祭りの会場でアナウンスしています。|女：雨が つよいです。7時からの はなびは 30分 おそく はじめます。食べものの 店は 今も やって います。|花火は 何時から 始まりますか。|7時30分~19.30~Mundur 30 menit.|7時~jam 19~Jadwal lama.|6時30分~18.30~Bukan dimajukan.|今日は ない~hari ini tidak ada~Hanya mundur.
 @|festival 📢|jft-c30
-L|二人が山登りの準備について話しています。|男：土曜の山、何が要るかな。 / 女：飲み物と雨の上着は必ずね。弁当は山の上の店で買えるから要らないよ。 / 男：靴は？ / 女：歩きやすい靴なら普通のでいい。|男の人は 何を 持って 行く 必要が ありませんか。|弁当~bekal~Bisa beli di atas.|飲み物~minuman~Wajib.|雨の 上着~jas hujan~Wajib.|歩きやすい 靴~sepatu nyaman~Diperlukan.
+L|二人がやまのぼりのじゅんびについて話しています。|男：土曜日の 山は、何が いりますか。 / 女：のみものと 雨の ふくが いります。おべんとうは 山の 店で 買えるから、いりません。 / 男：わかりました。|男の人は 何を 持って 行く ひつようが ありませんか。|おべんとう~bekal~Bisa dibeli di sana.|のみもの~minuman~Perlu dibawa.|雨の ふく~baju hujan~Perlu dibawa.|くつ~sepatu~Tidak disebut tidak perlu.
 @|taman 🎒|jft-c22
-L|写真の教室で先生が話しています。|女：次の回は外で撮ります。駅に10時に集まってください。カメラがない人は携帯電話でも大丈夫です。雨なら、この教室で写真の整理をします。|雨の 場合、何を しますか。|教室で 写真を 整理する~merapikan foto di kelas~Sesuai.|駅で 写真を 撮る~foto di stasiun~Itu bila tidak hujan.|休みに なる~libur~Tetap ada.|カメラを 買いに 行く~beli kamera~Tidak disebut.
+L|写真の教室で先生が話しています。|女：つぎは 外で しゃしんを とります。10時に 駅へ 来て ください。でも、雨の ときは、この きょうしつで しゃしんを 見ます。|雨の 場合、何を しますか。|きょうしつで しゃしんを 見る~melihat foto di kelas~Rencana saat hujan.|駅で しゃしんを とる~memotret di stasiun~Bukan saat hujan.|休みに なる~libur~Tidak libur.|カメラを 買いに 行く~pergi membeli kamera~Tidak disebut.
 @|kelas 📸|jft-c29
-L|ダンスの教室に電話しています。|男：初めてなんですが、見学できますか。 / 女：はい。見学は無料です。体験は500円で、動きやすい服が必要です。 / 男：まずは見るだけにします。|男の人は 何が 必要ですか。|特に 何も 要らない~tidak perlu apa pun~Hanya melihat, gratis.|500円と 動きやすい 服~500 yen dan baju olahraga~Itu untuk coba.|500円だけ~500 yen~Melihat gratis.|ダンスの 靴~sepatu dansa~Tidak disebut.
+L|ダンスの教室に電話しています。|男：ダンスを 見に 行っても いいですか。 / 女：はい。見るのは 無料です。ダンスを する 人は、500円と うごきやすい ふくが いります。 / 男：今日は 見るだけに します。|男の人は 何が ひつようですか。|何も いらない~tidak perlu apa pun~Hanya melihat, gratis.|500円と うごきやすい ふく~500 yen dan baju olahraga~Untuk yang ikut menari.|500円だけ~500 yen saja~Melihat itu gratis.|ダンスの くつ~sepatu dansa~Tidak disebut.
 @|telepon 💃
-L|会社の休み時間に話しています。|女：週末、釣りに行ったんだって？ / 男：うん。でも一匹も釣れなかった。 / 女：残念だったね。 / 男：いや、海を見ながらのんびりできたから、よかったよ。|男の人は 週末を どう 思って いますか。|楽しく 過ごせた~menyenangkan~Ia puas bisa bersantai.|何も よく なかった~tidak ada yang bagus~Ia bilang よかった.|もう 行きたくない~tak mau lagi~Tidak dikatakan.|たくさん 釣れて うれしい~dapat banyak ikan~Tidak dapat satu pun.
+L|会社の休み時間に話しています。|女：しゅうまつ、つりに 行きましたね。どうでしたか。 / 男：魚は ぜんぜん とれませんでした。でも、海を 見て ゆっくり できたから、よかったです。|男の人は しゅうまつを どう 思って いますか。|たのしかった~menyenangkan~Ia bilang bagus.|何も よくなかった~tidak ada yang bagus~Ia puas.|もう 行きたくない~tidak mau pergi lagi~Tidak dikatakan.|魚が たくさん とれて うれしい~senang dapat banyak ikan~Tidak dapat ikan.
 @|kantor 🎣|jft-c01
-L|イベントの係が説明しています。|男：山本さんは受付をお願いします。グエンさんはいすを並べてください。並べ終わったら、受付を手伝ってください。飲み物の準備は私がします。|グエンさんは 最初に 何を しますか。|いすを 並べる~menata kursi~Pertama.|受付を 手伝う~bantu resepsionis~Sesudah menata.|飲み物を 準備する~siapkan minuman~Tugas pembicara.|山本さんを 呼ぶ~panggil Yamamoto~Tidak disebut.
+L|イベントのかかりが説明しています。|男：グエンさん、いすを ならべて ください。おわったら、うけつけを てつだって ください。のみものは 私が よういします。|グエンさんは さいしょに 何を しますか。|いすを ならべる~menata kursi~Tugas pertama.|うけつけを てつだう~membantu resepsionis~Setelah kursi.|のみものを よういする~menyiapkan minuman~Tugas pembicara.|人を よぶ~memanggil orang~Tidak diminta.
 @|loket 🪑 staf
-L|友だちが本について話しています。|女：この漫画、読んだことある？ / 男：いや、映画は見たけど、本はまだ。 / 女：本のほうが話がくわしくておもしろいよ。貸そうか。 / 男：ぜひ。|男の人は このあと どうしますか。|本を 借りて 読む~pinjam dan baca~Sesuai.|映画を もう一度 見る~nonton lagi~Tidak disebut.|本を 買いに 行く~beli buku~Dipinjami.|本を 読まない~tidak membaca~Ia mau.
+L|友だちが本について話しています。|女：この まんが、読みましたか。 / 男：いいえ。えいがは 見ました。 / 女：まんがの ほうが おもしろいですよ。かしましょうか。 / 男：はい、おねがいします。|男の人は このあと どうしますか。|本を かりて 読む~meminjam lalu membaca~Ia menerima tawaran.|えいがを もう一度 見る~menonton lagi~Tidak disebut.|本を 買いに 行く~pergi membeli~Akan dipinjami.|本を 読まない~tidak membaca~Ia mau.
 @|taman 📖|jft-h69
-L|スポーツセンターで話しています。|男：テニスコートを2時間使いたいんですが。 / 女：きょうは3時から4時までしか空いていません。あしたなら午後ずっと空いています。 / 男：2時間やりたいので、あしたにします。|男の人は いつ テニスを しますか。|あしたの 午後~besok sore~Bisa 2 jam.|きょうの 3時から~hari ini jam 3~Hanya 1 jam.|きょうの 午後 ずっと~sepanjang sore ini~Tidak kosong.|来週~minggu depan~Tidak disebut.
+L|スポーツセンターで話しています。|男：テニスを 2時間 したいです。 / 女：今日は 3時から 4時までだけです。明日は 午後 ずっと できます。 / 男：じゃあ、明日に します。|男の人は いつ テニスを しますか。|明日の 午後~besok sore~Pilihannya.|今日の 3時から~hari ini jam 3~Hanya 1 jam.|今日の 午後 ずっと~hari ini sepanjang sore~Tidak kosong.|らいしゅう~minggu depan~Tidak disebut.
 @|loket 🎾 staf
-L|ラジオでお知らせしています。|女：今週の日曜日、中央公園で朝市があります。野菜は朝8時から、手作りのパンは10時から売り始めます。パンは毎回早くなくなるそうです。|パンを 買いたい 人は、どうした ほうが いいですか。|10時の ころに 早く 行く~datang awal sekitar jam 10~Roti cepat habis.|8時に パンを 買う~beli jam 8~Belum dijual.|午後に 行く~datang sore~Bisa habis.|土曜日に 行く~Sabtu~Acara hari Minggu.
+L|ラジオでお知らせしています。|女：日曜日、こうえんで 朝の 市場が あります。やさいは 8時から、パンは 10時から 売ります。パンは いつも すぐ なくなります。|パンを 買いたい 人は、どうした ほうが いいですか。|10時ごろ 早く 行く~datang sekitar jam 10, cepat~Roti dijual jam 10 dan cepat habis.|8時に パンを 買う~beli roti jam 8~Jam 8 untuk sayur.|午後に 行く~datang siang~Bisa habis.|土曜日に 行く~datang Sabtu~Pasarnya Minggu.
 @|taman 📻
-L|女の人が友だちに聞いています。|女：カラオケの店、何人で予約した？ / 男：6人で予約したけど、マイさんが来られなくなって、代わりに弟さんと友だちが来るって。 / 女：じゃ、人数を変えないと。|何人に 変えますか。|7人~7 orang~6 − 1 + 2.|6人~6 orang~Sebelum berubah.|5人~5 orang~Belum menambah.|8人~8 orang~Mai tidak datang.
+L|女の人が友だちに聞いています。|女：カラオケは 何人で よやくしましたか。 / 男：6人です。でも、マイさんは 来ません。かわりに、弟さんと 友だちが 来ます。 / 女：じゃ、人の かずを かえましょう。|何人に かえますか。|7人~7 orang~6 - 1 + 2.|6人~6 orang~Jumlah lama.|5人~5 orang~Hanya dikurangi.|8人~8 orang~Lupa mengurangi.
 @|telepon 🎤
 F|poster|🎆|第20回 川まつり花火大会|実行委員会|日時=8月3日（土）19:30〜20:30（小雨決行・荒天の場合は中止）;会場=緑川の河川敷;交通=当日18:00〜22:00は川沿いの道路が通行止めになります。電車を利用してください;有料席=一人2,000円（7月20日からコンビニで販売）;ごみ=各自でお持ち帰りください;注意事項=ドローンの飛行及び手持ち花火は禁止されています。|屋台は 17時から 出ます。
 Q|少し 雨が 降った 場合、花火は どうなりますか。|予定通り 行う~tetap diadakan~小雨決行.|中止に なる~batal~Hanya bila cuaca buruk.|次の 日に する~besoknya~Tidak tertulis.
