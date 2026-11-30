@@ -405,7 +405,7 @@ const judulKode = (lv, k) => k.jenis === "penuh" ? `${LV[lv].nama} · ${PENUH[k.
 /* ---------- daftar tryout: satu standar JFT-Basic, tanpa level ---------- */
 const diTryout = (k) => k.jenis === "try" || k.jenis === "sim";
 const nSim = 5;
-const STANDAR = (p) => /^ft(\d+)$/.test(p.id) && +p.id.slice(2) >= 36;   // FT36 dst ditulis mengikuti standar baru
+const STANDAR = (p) => /^ft(\d+)$/.test(p.id) && (!!p.standar || +p.id.slice(2) >= 36);   // ditandai standar di data, atau FT36 dst
 /** { standar, lama, latihan }: [{kode, nama, ket, audioKurang}] */
 function daftarTryout(T) {
   const out = { standar: [], lama: [], latihan: [] };
