@@ -33,7 +33,7 @@ L|駅の放送です。|男：お客様にお知らせします。大雨のた�
 L|会社で話しています。|女：あしたの研修の会場、駅から遠いんですよね。 / 男：歩くと25分です。バスもありますが、一時間に一本だけです。 / 女：9時開始でしたっけ。 / 男：そうです。8時半に駅に着くバスがあるので、それに合わせれば間に合います。 / 女：じゃあ、歩かないでそうします。|女の人は あした どう やって 会場へ 行きますか。|8時半ごろの バスに 乗る~naik bus sekitar 8.30~Sesuai.|駅から 25分 歩く~jalan 25 menit~Ia tidak jalan.|タクシーで 行く~naik taksi~Tidak.|男の人の 車で 行く~mobil pria~Tidak disebut.
 @|kantor 🗺️|jft-c01
 L|タクシーで話しています。|男：みどりホテルまでお願いします。駅の北側にあるほうです。 / 女：かしこまりました。この時間は駅前の道が込むので、少し遠回りですが、川沿いの道のほうが早いですよ。料金はあまり変わりません。 / 男：じゃあ、そちらでお願いします。|タクシーは どう 行きますか。|川の そばの 道を 通る~lewat jalan tepi sungai~Sesuai.|駅前の 道を 通る~lewat depan stasiun~Macet.|駅の 南の ホテルへ 行く~ke hotel selatan~Yang utara.|料金が 高い 道を 通る~jalan lebih mahal~Tarif hampir sama.
-@|jalan 🚕|jft-h25
+@|jalan 🚕
 L|電話で友だちと話しています。|女：今どこ？映画、もうすぐ始まるよ。 / 男：ごめん、乗る電車を間違えちゃって。あと20分はかかりそう。 / 女：じゃあ、先に中に入ってるね。切符は入り口の係の人に預けておくから。 / 男：わかった。ありがとう。|男の人は 着いたら どう しますか。|係の 人から 切符を もらって 入る~ambil tiket dari petugas lalu masuk~Sesuai.|入り口で 女の人を 待つ~menunggu di pintu~Ia sudah di dalam.|切符を 新しく 買う~beli tiket baru~Sudah ada.|映画を 見ないで 帰る~pulang~Tidak.
 @|telepon 🎬|jft-c03
 L|駅の忘れ物の窓口で話しています。|男：今朝、電車にかさを忘れたんですが。 / 女：何色ですか。 / 男：黒で、持つところが木です。 / 女：似たかさが隣の駅に届いています。今日中はその駅で保管して、あしたからは忘れ物センターに移ります。 / 男：では、今から行きます。|男の人は 今から どこへ 行きますか。|隣の 駅~stasiun sebelah~Sesuai.|忘れ物センター~pusat barang hilang~Itu mulai besok.|この 駅の ホーム~peron sini~Barang di stasiun sebelah.|交番~pos polisi~Tidak disebut.
