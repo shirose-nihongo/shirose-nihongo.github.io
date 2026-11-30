@@ -5,7 +5,7 @@ V|arti|「きょうは つごうが 悪いです」と 同じ 意味は どれ�
 @|jalan 🚧
 V|arti|「バスの 時間に 間に合いました」と 同じ 意味は どれですか。|バスに 乗る ことが できました。~Berhasil naik bus.~間に合う = masih sempat.|バスに おくれました。~Terlambat naik bus.~Artinya kebalikan.|バスが 来ませんでした。~Busnya tidak datang.~間に合う berarti sempat, jadi busnya ada.|バスを おりました。~Turun dari bus.~Bukan soal turun.
 @|telepon 📅
-V|pakai|つぎの 駅で、地下鉄に（　）ください。|乗りかえて~ganti kereta~乗りかえる = pindah kendaraan.|とりかえて~tukarkan~とりかえる dipakai untuk menukar barang.|着替えて~ganti baju~着替える untuk pakaian.|ひっこして~pindah rumah~ひっこす untuk pindah tempat tinggal.
+V|pakai|雨が ふって いるので、かさを（　）出かけます。|持って~bawa~かさを 持つ = membawa payung.|着て~pakai (baju)~Untuk baju.|はいて~pakai (sepatu)~Untuk sepatu atau celana.|かぶって~pakai (topi)~Untuk topi.
 @|stasiun 🚌
 V|pakai|少し おくれますから、会社に（　）します。|れんらく~menghubungi~れんらくする = memberi kabar.|せんたく~mencuci~せんたく untuk pakaian.|さんぽ~jalan-jalan~Tidak cocok untuk memberi kabar.|りょうり~memasak~Tidak cocok untuk memberi kabar.
 @|kantor 🤒 bos|jft-h10

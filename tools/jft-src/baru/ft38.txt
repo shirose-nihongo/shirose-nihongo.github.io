@@ -1,25 +1,25 @@
 # Pabrik & keselamatan | standar
-V|arti|「作業中は 私語を つつしんで ください」と 同じ 意味は どれですか。|仕事の 間は、仕事と 関係の ない 話を しないで ください。~Saat kerja jangan mengobrol.~私語をつつしむ.|仕事の 間は、何も 言っては いけません。~Dilarang bicara sama sekali.~Hanya obrolan pribadi.|仕事の 間は、大きい 声で 話して ください。~Bicara keras.~Tidak sesuai.|仕事の 間は、日本語で 話して ください。~Pakai bahasa Jepang.~Tidak disebut.
+V|arti|「仕事の 間は、ほかの 話を しないで ください」と 同じ 意味は どれですか。|仕事を して いる ときは、仕事の 話だけ して ください。~Saat kerja hanya bicara soal kerja.~ほかの 話 = obrolan lain.|仕事の 間は、何でも 話して ください。~Bicara apa saja.~Artinya kebalikan.|仕事は しないで ください。~Jangan bekerja.~Tidak sesuai.|仕事の あとは 話さないで ください。~Setelah kerja.~Waktunya salah.
 @|pabrik 🤫 staf
-V|arti|「この 機械は 点検中です」と 同じ 意味は どれですか。|今、この 機械に 悪い ところが ないか 調べて います。~Mesin sedang diperiksa.~点検中.|今、この 機械を 使って 物を 作って います。~Sedang produksi.~Tidak sesuai.|この 機械は もう すてます。~Akan dibuang.~Tidak sesuai.|この 機械は 新しく 買った ばかりです。~Baru dibeli.~Tidak sesuai.
+V|arti|「今、この きかいを しらべて います」と 同じ 意味は どれですか。|きかいに わるい ところが ないか 見て います。~Sedang diperiksa.~しらべる = memeriksa.|この きかいは 使えます。すぐ どうぞ。~Silakan pakai.~Sedang diperiksa.|この きかいを 売って います。~Dijual.~Tidak sesuai.|この きかいは 新しいです。~Baru.~Tidak disebut.
 @|pabrik 🔧|jft-k29
-V|arti|「足場が 悪いので 気をつけて」と 同じ 意味は どれですか。|立つ ところが 安全では ないから、注意して ください。~Pijakannya tidak aman.~足場が悪い.|足が 痛いから、注意して ください。~Kaki sakit.~Tidak sesuai.|くつが よごれて いるから、注意して ください。~Sepatu kotor.~Tidak sesuai.|駅から 遠いから、注意して ください。~Jauh dari stasiun.~Itu 足の便が悪い.
+V|arti|「立つ ところが よくないので、気を つけて ください」と 同じ 意味は どれですか。|ここは 立つと あぶないですから、注意して ください。~Hati-hati, pijakan berbahaya.~気を つける = waspada.|ここは あんぜんですから、走って ください。~Aman, silakan lari.~Artinya kebalikan.|ここに ずっと 立って ください。~Berdirilah terus.~Tidak sesuai.|足を あらって ください。~Cuci kaki.~Tidak sesuai.
 @|jalan 🪜
-V|pakai|工場に 入る 前に、服の ごみを よく（　）ください。|取り除いて~menghilangkan~ごみを取り除く.|取り入れて~memasukkan, mengadopsi~Berlawanan.|受け取って~menerima~Tidak sesuai.|見送って~mengantar pergi~Tidak sesuai.
+V|pakai|工場に 入る 前に、服の ごみを（　）ください。|とって~bersihkan/ambil~ごみを とる = membersihkan kotoran.|つけて~tempelkan~Artinya kebalikan.|読んで~baca~Tidak cocok.|飲んで~minum~Tidak cocok.
 @|pabrik 🧼|jft-k30
-V|pakai|不良品を 見つけたら、この 赤い 箱に（　）ください。|分けて~memisahkan~Barang cacat dipisahkan ke kotak.|組み立てて~merakit~Tidak sesuai.|数え直して~menghitung ulang~Tidak memakai 箱に.|包んで~membungkus~Memakai で.
+V|pakai|わるい 物を 見つけたら、赤い はこに（　）ください。|入れて~masukkan~はこに 入れる.|出して~keluarkan~Perlu から, bukan に.|乗って~naik~Tidak cocok.|聞いて~dengar~Tidak cocok.
 @|pabrik 📦 staf
-V|pakai|床に 油が こぼれて いると、（　）やすいので、すぐ ふいて ください。|すべり~licin, terpeleset~すべりやすい.|かわき~mengering~Tidak sesuai.|しずみ~tenggelam~Tidak sesuai.|こわれ~rusak~Tidak sesuai.
-V|baca|「ここでは【作業服】を 着て ください。」【作業服】の 読み方は どれですか。|さぎょうふく~baju kerja~作 = さ, 業 = ぎょう, 服 = ふく.|さくぎょうふく~bacaan keliru~作 di sini さ.|さぎょふく~bacaan keliru~ぎょう panjang.|せいふく~seragam~Itu 制服.
+V|pakai|ゆかに 水が あると あぶないので、すぐ（　）ください。|ふいて~lap~ふく = mengelap.|あけて~buka~Tidak cocok.|ねて~tidur~Tidak cocok.|走って~lari~Berbahaya.
+V|baca|「この【工場】は 大きいです。」【工場】の 読み方は どれですか。|こうじょう~pabrik~工場 = こうじょう.|こうば~bacaan lain~Di sini dibaca こうじょう.|こじょう~bacaan keliru~こう panjang.|かいじょう~tempat acara~Itu 会場.
 @|pabrik 🦺 staf
-V|baca|「この ドアは【非常口】です。」【非常口】の 読み方は どれですか。|ひじょうぐち~pintu darurat~非常口.|ひじょうくち~bacaan keliru~口 di sini ぐち.|ひじょぐち~bacaan keliru~じょう panjang.|いりぐち~pintu masuk~Itu 入口.
+V|baca|「はこを【作ります】。」【作ります】の 読み方は どれですか。|つくります~membuat~作る = つくる.|さくります~bacaan keliru~Dibaca つくる.|つかいます~memakai~Itu 使います.|すわります~duduk~Kata lain.
 @|pabrik 🚪
-V|baca|「【危険】ですから、さわらないで ください。」【危険】の 読み方は どれですか。|きけん~berbahaya~危険 = きけん.|きげん~suasana hati~Itu 機嫌.|きんし~dilarang~Itu 禁止.|あぶけん~bacaan keliru~危 di sini き.
+V|baca|「【午後】は 2ばんで 働きます。」【午後】の 読み方は どれですか。|ごご~sore~午後 = ごご.|こご~bacaan keliru~Bunyinya ご.|ごぜん~pagi~Itu 午前.|ごごう~bacaan keliru~Tanpa bunyi panjang.
 @|pabrik ⚠️
-V|tulis|「ボタンを【おす】と、機械が 動きます。」【おす】を 漢字で 書くと どれですか。|押す~menekan~押す.|引す~tulisan keliru~引く = menarik.|打す~tulisan keliru~打つ = memukul.|推す~merekomendasikan~Bacaannya sama, artinya lain.
+V|tulis|「この ドアから 外へ【でます】。」【でます】を 漢字で 書くと どれですか。|出ます~keluar~出る = keluar.|入ます~tulisan keliru~入 artinya masuk.|山ます~tulisan keliru~山 artinya gunung.|止ます~tulisan keliru~止 artinya berhenti.
 @|pabrik 🔘
-V|tulis|「箱の【かず】を 数えて ください。」【かず】を 漢字で 書くと どれですか。|数~jumlah~数 = かず.|教~tulisan keliru~教 = mengajar.|類~jenis~Dibaca るい.|量~banyaknya~Dibaca りょう.
-V|tulis|「【あんぜん】に 注意して 作業します。」【あんぜん】を 漢字で 書くと どれですか。|安全~keselamatan~安全.|案全~tulisan keliru~案 = usulan.|安前~tulisan keliru~前 = depan.|暗全~tulisan keliru~暗 = gelap.
+V|tulis|「父は 工場で【はたらきます】。」【はたらきます】を 漢字で 書くと どれですか。|働きます~bekerja~働く = bekerja.|動きます~bergerak~Itu dibaca うごきます.|休きます~tulisan keliru~休 artinya istirahat.|重きます~tulisan keliru~重 artinya berat.
+V|tulis|「あぶないので、ここに【たたないで】ください。」【たたないで】を 漢字で 書くと どれですか。|立たないで~jangan berdiri~立つ = berdiri.|止たないで~tulisan keliru~止 artinya berhenti.|足たないで~tulisan keliru~足 artinya kaki.|正たないで~tulisan keliru~正 artinya benar.
 @|pabrik 🦺
 G|機械を 止めて（　）、そうじを して ください。|からで ないと できないので、止めてから~setelah berhenti~Urutan wajib.|いるのに~padahal sedang~Tidak sesuai.|ばかりで~baru saja terus~Tidak sesuai.|しまうと~terlanjur~Tidak sesuai.
 G|この 荷物は 重すぎて、一人では 持ち（　）。|きれません~tidak sanggup sepenuhnya~持ちきれない.|すぎません~tidak terlalu~Tidak sesuai.|だしません~tidak mulai~Tidak sesuai.|おわりません~tidak selesai~持ち終わらない tidak bermakna sanggup.
@@ -35,29 +35,29 @@ E|指を 少し けがしました。リーダーに 何と 言いますか。|�
 E|交代の 時間です。次の 人に 何と 言いますか。|お疲れさまです。3番の 機械だけ 調子が 悪いので、気をつけて ください。~Mesin 3 kurang baik, hati-hati.~Serah terima yang jelas.|お待たせしないで ください。~Jangan membuat saya menunggu.~Tidak sopan.|いただきます。~Selamat makan.~Salam sebelum makan.
 E|仕事の 指示を 聞きました。分かった とき、何と 言いますか。|はい、承知しました。すぐ 取りかかります。~Baik, segera saya kerjakan.~Menerima instruksi.|はい、ご苦労さん。~Ya, kerja bagus.~Dari atasan ke bawahan.|はい、お大事に。~Semoga lekas sembuh.~Tidak sesuai.
 E|手袋が 破れて しまいました。係の 人に 何と 言いますか。|手袋が 破れたので、新しいのを いただけますか。~Sarung tangan robek, boleh minta yang baru?~Alasan dan permintaan.|手袋を 破っても いいですか。~Boleh saya robek?~Tidak sesuai.|新しい 手袋を あげましょうか。~Mau saya beri?~Terbalik.
-L|工場で朝の仕事の前に話しています。|男：きょうは午前中、2番のラインが点検で止まります。あなたは午前は箱の組み立てを手伝って、午後から2番に戻ってください。 / 女：道具は2番の所に置いたままでいいですか。 / 男：点検の人が使う場所だから、棚にしまってから行って。|女の人は まず 何を しますか。|道具を 棚に しまう~menyimpan alat ke rak~Sesuai.|箱を 組み立てる~merakit kotak~Sesudah menyimpan alat.|2番の ラインで 働く~kerja di jalur 2~Sore.|点検を 手伝う~bantu inspeksi~Tidak.
+L|工場で朝の仕事の前に話しています。|男：午前は 2ばんが 止まります。はこを 作るのを てつだって ください。 / 女：道ぐは そのままで いいですか。 / 男：いいえ。たなに 入れてから 行って ください。|女の人は まず 何を しますか。|道ぐを たなに 入れる~menyimpan alat ke rak~Dilakukan sebelum pergi.|はこを 作る~membuat kotak~Sesudah menyimpan alat.|2ばんで 働く~kerja di jalur 2~Sedang berhenti.|きかいを しらべるのを てつだう~membantu inspeksi~Tidak diminta.
 @|pabrik 🧰 staf|jft-c33
-L|倉庫で話しています。|女：この段ボール、全部で何箱ある？ / 男：数えたら48箱でした。紙には50と書いてあるんですが。 / 女：じゃあ、運ぶ前に事務所に連絡して。数が合わないまま出せないから。 / 男：わかりました。|男の人は このあと どうしますか。|事務所に 連絡する~hubungi kantor~Sesuai.|48箱を すぐ 運ぶ~angkut 48 kotak~Tidak boleh sebelum cocok.|紙の 数を 48に 直す~ubah angka~Tidak.|2箱 新しく 作る~buat 2 kotak~Tidak.
+L|倉庫で話しています。|女：はこは ぜんぶで いくつですか。 / 男：48こです。紙には 50こと 書いて あります。 / 女：じゃあ、はこぶ 前に、会社の へやに 電話して ください。|男の人は このあと どうしますか。|会社の へやに 電話する~menelepon kantor~Jumlahnya tidak cocok.|48こを すぐ はこぶ~langsung angkut~Harus lapor dulu.|紙の かずを なおす~mengubah angka~Tidak diminta.|はこを 2こ 作る~membuat 2 kotak~Tidak diminta.
 @|pabrik 📦|jft-c35
-L|休憩室で話しています。|男：来月から夜の勤務に入れる人を探しているそうですよ。 / 女：時給が少し高いんですよね。やってみたいけど、朝は日本語の教室があって。 / 男：夜勤は週に二日でもいいそうです。次の日の教室がない曜日を選べば？ / 女：それなら、できるかもしれません。聞いてみます。|女の人は どうしますか。|夜の 勤務に ついて 聞いて みる~bertanya soal shift malam~Sesuai.|日本語の 教室を やめる~berhenti kursus~Tidak.|夜の 勤務を 断る~menolak~Belum.|毎日 夜に 働く~tiap malam~Cukup 2 hari.
+L|きゅうけいしつで話しています。|男：夜の 仕事を する 人を さがして います。週に 二日でも いいそうです。 / 女：朝は 日本語の クラスが あります。 / 男：クラスが ない 日の 前は どうですか。 / 女：じゃあ、聞いて みます。|女の人は どうしますか。|夜の 仕事に ついて 聞いて みる~mencoba bertanya soal kerja malam~Itu kesimpulannya.|日本語の クラスを やめる~berhenti kursus~Tidak disebut.|夜の 仕事を ことわる~menolak~Ia mau bertanya.|毎日 夜に 働く~kerja tiap malam~Tidak disebut.
 @|pabrik ☕
-L|工場の放送です。|女：安全担当からお知らせします。本日午後3時から、第一工場の通路で床の工事を行います。工事の間、その通路は通れません。トイレへ行く方は、外の階段を使って二階を利用してください。|午後3時すぎに トイレへ 行く 人は どうしますか。|外の 階段で 2階へ 行く~lewat tangga luar ke lantai 2~Sesuai.|いつもの 通路を 通る~lewat lorong biasa~Ditutup.|3時まで がまんする~tahan sampai jam 3~Terbalik.|第二工場へ 行く~ke pabrik 2~Tidak disebut.
+L|工場のほうそうです。|女：今日の 3時から、1ばんの 工場の 道で 工事を します。その 道は 通れません。トイレに 行く 人は、外の かいだんで 2かいへ 行って ください。|午後3時すぎに トイレへ 行く 人は どうしますか。|外の かいだんで 2かいへ 行く~naik ke lantai 2 lewat tangga luar~Sesuai pengumuman.|いつもの 道を 通る~lewat jalan biasa~Ditutup.|3時まで がまんする~menahan~Tidak diminta.|2ばんの 工場へ 行く~ke pabrik 2~Tidak disebut.
 @|pabrik 📢|jft-c30
-L|先輩が新しい人に機械の使い方を教えています。|男：スイッチを入れる前に、周りに人がいないか見て、「回します」と声をかけて。緑のボタンはその後ね。赤いのは止めるときと、危ないとき。 / 女：はい。|緑の ボタンを 押す すぐ 前に 何を しますか。|周りを 見て、声を かける~periksa sekitar dan beri aba-aba~Sesuai.|赤い ボタンを 押す~tekan merah~Untuk berhenti.|機械を そうじする~bersihkan~Tidak.|リーダーに 電話する~telepon~Tidak.
+L|先輩が新しい人にきかいの使い方を教えています。|男：きかいを 動かす 前に、まわりを 見て、「動かします」と 言って ください。みどりの ボタンは その あとです。赤い ボタンは 止める ときです。|緑の ボタンを おす すぐ 前に 何を しますか。|まわりを 見て、声を 出す~melihat sekitar dan memberi aba-aba~Tepat sebelum tombol hijau.|赤い ボタンを おす~tekan tombol merah~Untuk berhenti.|きかいを そうじする~membersihkan~Tidak disebut.|上の 人に 電話する~menelepon atasan~Tidak disebut.
 @|pabrik 🟢 staf|jft-c33
-L|仕事の後で話しています。|女：作業日報、まだ出していないよね。 / 男：すみません、書き方がまだよくわからなくて。 / 女：きょう作った数と、機械が止まった時間があればその理由を書くの。名前は下ね。きょう中に出せば大丈夫。 / 男：じゃあ、今書きます。|日報に 書かなくても いい ものは どれですか。|あしたの 予定~rencana besok~Tidak diminta.|作った 数~jumlah produksi~Wajib.|機械が 止まった 理由~alasan mesin berhenti~Wajib bila ada.|自分の 名前~nama~Wajib.
+L|仕事の後で話しています。|女：今日の 仕事の 紙には、作った かずと、きかいが 止まった わけを 書きます。下に 名前も 書いて ください。 / 男：わかりました。|にっぽうに 書かなくても いい ものは どれですか。|あしたの よてい~rencana besok~Tidak diminta.|作った かず~jumlah produksi~Harus ditulis.|きかいが 止まった わけ~alasan mesin berhenti~Harus ditulis.|自分の 名前~nama~Harus ditulis.
 @|pabrik 📝
-L|工場の入り口で係の人と話しています。|男：きょう見学に来た者です。 / 女：では、この帽子をかぶって、上着を着てください。靴はそのままで結構ですが、時計や指輪は外して、この箱に入れてください。写真は撮れません。 / 男：携帯は持って入れますか。 / 女：ポケットに入れたままなら大丈夫です。|男の人が して は いけない ことは どれですか。|写真を とる こと~memotret~Dilarang.|携帯を 持って 入る こと~membawa ponsel~Boleh di saku.|自分の 靴を はく こと~pakai sepatu sendiri~Boleh.|帽子を かぶる こと~pakai topi~Diwajibkan.
+L|工場の入り口でかかりの人と話しています。|女：このぼうしと ふくを 着て ください。とけいは はこに 入れて ください。しゃしんは とらないで ください。 / 男：電話は いいですか。 / 女：持って いるだけなら いいです。|男の人が して は いけない ことは どれですか。|しゃしんを とる こと~memotret~Dilarang.|電話を 持って 入る こと~membawa ponsel~Boleh.|ぼうしを かぶる こと~memakai topi~Wajib.|ふくを 着る こと~memakai baju kerja~Wajib.
 @|pabrik 🎩 staf
-L|リーダーに電話しています。|女：すみません、バスが事故で止まっていて、8時の朝礼に間に合いそうにありません。 / 男：何時ごろ着きそう？ / 女：8時20分ごろです。 / 男：わかった。着いたら、まず着替えて、私のところに来て。きょうの仕事を伝えるから。|女の人は 着いたら まず 何を しますか。|着替える~ganti baju~Sesuai.|リーダーの 所へ 行く~temui pemimpin~Sesudah ganti baju.|朝礼に 出る~ikut apel~Sudah lewat.|仕事を 始める~mulai kerja~Belum tahu tugas.
+L|リーダーに電話しています。|女：すみません。バスが 止まって いて、8時20分ごろに なります。 / 男：わかりました。着いたら、まず ふくを かえて ください。それから 私の ところに 来て ください。|女の人は 着いたら まず 何を しますか。|ふくを かえる~ganti baju~Ada kata まず.|上の 人の ところへ 行く~menemui atasan~Setelah ganti baju.|朝の 会に 出る~ikut rapat pagi~Sudah terlambat.|仕事を はじめる~mulai kerja~Belakangan.
 @|telepon 🚌|jft-c03
-L|工場で二人が話しています。|男：この台車、タイヤの音が変じゃない？ / 女：本当だ。まっすぐ進まないね。 / 男：油をさせば直るかな。 / 女：勝手に直さないで、「使用禁止」の紙をはって、担当の人に知らせることになってるよ。|二人は どうしますか。|紙を はって、担当の 人に 知らせる~tempel tanda dan lapor~Sesuai.|油を さして 使う~beri oli~Dilarang perbaiki sendiri.|タイヤを 取り替える~ganti roda~Tidak.|そのまま 使う~pakai saja~Berbahaya.
+L|工場で二人が話しています。|男：この 車の 音は へんですね。なおしましょうか。 / 女：自分で なおしては いけません。「使わないで ください」の 紙を はって、かかりの 人に 知らせます。|二人は どうしますか。|紙を はって、かかりの 人に 知らせる~tempel kertas dan lapor petugas~Itu aturannya.|自分で なおして 使う~perbaiki sendiri~Dilarang.|新しい 車を 買う~beli baru~Tidak disebut.|そのまま 使う~tetap pakai~Tidak boleh.
 @|pabrik 🛒
-L|昼休みの前に放送があります。|男：食堂からお知らせします。きょうは材料の到着が遅れたため、カレーは12時半からになります。定食とうどんは、いつもどおり12時からご利用いただけます。|12時に 食べられないのは どれですか。|カレー~kari~Mulai 12.30.|定食~teishoku~Tersedia jam 12.|うどん~udon~Tersedia jam 12.|何も 食べられない~tidak ada~Salah.
+L|昼休みの前にほうそうがあります。|男：食堂の お知らせです。今日、カレーは 12時半からです。ほかの 料理と うどんは、いつもと 同じで、12時から 食べられます。|12時に 食べられないのは どれですか。|カレー~kari~Baru ada 12.30.|ほかの 料理~menu lain~Tersedia jam 12.|うどん~udon~Tersedia jam 12.|何も 食べられない~tidak ada~Sebagian tersedia.
 @|pabrik 🍛|jft-c30
-L|リーダーが仕事を頼んでいます。|女：この部品、100個ずつ袋に入れてくれる？今300個あるから三袋ね。午後にあと200個来るけど、それは検査の後だから、触らないで。|男の人は 今 袋を いくつ 作りますか。|3つ~3 kantong~300 buah.|5つ~5 kantong~200 belum diperiksa.|2つ~2 kantong~Tidak.|1つ~1 kantong~Tidak.
+L|リーダーが仕事をたのんでいます。|女：この 小さい 物を、100こずつ ふくろに 入れて ください。今 300こ あります。午後に 来る 200こは、まだ さわらないで ください。|男の人は 今 袋を いくつ 作りますか。|3つ~3~300 dibagi 100.|5つ~5~Yang sore belum boleh disentuh.|2つ~2~Itu untuk barang sore.|1つ~1~Tidak sesuai.
 @|pabrik 🔩 staf
-L|更衣室で話しています。|男：今月から作業服を洗いに出す曜日が変わったの、知ってる？ / 女：金曜日じゃないんですか。 / 男：水曜になったんだ。朝、入り口のかごに入れておけばいいよ。 / 女：じゃあ、あしたですね。きょう帰るときに入れてもいいですか。 / 男：かごが出るのは朝だけだよ。|女の人は 作業服を いつ かごに 入れますか。|あしたの 朝~besok pagi~Sesuai.|きょうの 帰り~saat pulang hari ini~Keranjang hanya pagi.|金曜日の 朝~Jumat pagi~Jadwal lama.|水曜日の 夜~Rabu malam~Tidak.
+L|こういしつで話しています。|男：仕事の ふくを あらう 日は、水曜日に なりました。朝、入口の はこに 入れて ください。 / 女：今日の 帰りは だめですか。 / 男：はこは 朝だけです。あしたの 水曜日に して ください。|女の人は 作業服を いつ かごに 入れますか。|あしたの 朝~besok pagi~Besok hari Rabu.|今日の 帰り~saat pulang hari ini~Kotaknya hanya pagi.|金曜日の 朝~Jumat pagi~Jadwal lama.|水曜日の 夜~Rabu malam~Hanya pagi.
 @|pabrik 👕 staf
 F|notice|🦺|安全週間の お知らせ|安全衛生委員会|期間=7月1日（月）〜5日（金）;内容=毎朝の朝礼の後、各班で危険な場所を一つ確認します;提出=確認した内容は用紙に記入し、班長が当日中に事務所へ出してください;講習=3日（水）15:00から会議室（夜勤の人は4日の8:30から）;注意事項=講習を欠席した従業員は、後日、録画を視聴して感想を提出する必要があります。|参加には 作業服と 名札が 必要です。
 Q|毎朝の 確認の 紙は、だれが 出しますか。|班長~ketua regu~Tertulis 班長が.|全員~semua~Cukup ketua.|委員会の 人~komite~Mereka penerima.
