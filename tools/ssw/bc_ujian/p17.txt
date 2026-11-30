@@ -1,0 +1,371 @@
+; Paket 17 (satu hari kerja)
+@MB bab1 B
+Q Salam “Selamat pagi” yang semangat termasuk cara memulai pekerjaan saat masuk kerja.
+QJ {出勤|しゅっきん}したら、{元気|げんき}な「おはようございます」で{仕事|しごと}を{始|はじ}める。
+E Benar. Mulai bekerja dengan salam sapa semangat dan perasaan riang.
+EJ ○。{元気|げんき}にあいさつします。
+@MB bab1 S
+Q Istirahat boleh diambil kapan saja dan di mana saja asalkan lamanya tidak berlebihan.
+QJ {長|なが}すぎなければ、{休憩|きゅうけい}はいつでもどこでもとってよい。
+E Salah. Pada waktu dan tempat yang ditentukan.
+EJ ×。{決|き}められた{時間|じかん}と{場所|ばしょ}です。
+@MB bab1 B
+Q Memeriksa apakah pekerjaan sudah selesai dilakukan sebelum melapor dan pulang.
+QJ {帰|かえ}る{前|まえ}に、{仕事|しごと}が{終|お}わったかどうか{確認|かくにん}する。
+E Benar. Cek, lapor ke PIC, baru boleh pulang.
+EJ ○。{確認|かくにん}してから{報告|ほうこく}します。
+@MB bab1 S
+Q Bila PIC meminta ikut rapat tetapi area belum selesai, rapat boleh dilewati tanpa perlu hadir.
+QJ {担当者|たんとうしゃ}に{参加|さんか}するように{言|い}われても、{作業|さぎょう}が{残|のこ}っていればミーティングに{出|で}なくてよい。
+E Salah. Pastikan ikut dan jangan telat.
+EJ ×。{必|かなら}ず{参加|さんか}します。
+@MB bab1 S
+Q Mai bisa bekerja di Jepang hanya dengan lulus ujian TOKUTEI GINOU, tanpa memerlukan visa.
+QJ {特定技能|とくていぎのう}の{試験|しけん}に{合格|ごうかく}すれば、ビザがなくても{日本|にほん}で{働|はたら}ける。
+E Salah. Lulus, dapat visa TOKUTEI GINOU, baru bekerja.
+EJ ×。ビザが{必要|ひつよう}です。
+@MB bab1 B
+Q Menjaga bahan bangunan lewat tindakan pencegahan termasuk makna pekerjaan Cleaning Service.
+QJ {予防|よぼう}して{建材|けんざい}を{守|まも}ることも、ビルクリーニングの{仕事|しごと}の{意味|いみ}である。
+E Benar. Pemeliharaan bangunan.
+EJ ○。{建物|たてもの}の{保全|ほぜん}です。
+@MB bab2 S
+Q Tempat yang berbeda tetap dibersihkan dengan satu cara yang sama supaya petugas tidak bingung.
+QJ まちがえないように、どの{場所|ばしょ}も{同|おな}じ{方法|ほうほう}で{掃除|そうじ}する。
+E Salah. Tempat berbeda, cara berbeda.
+EJ ×。{場所|ばしょ}に{合|あ}わせます。
+@MB bab2 B
+Q Sampah yang tersisa di lantai setelah Dust Cloth dilepas dibersihkan memakai sapu dan pengki.
+QJ ダストクロスの{後|あと}に{残|のこ}ったごみは、ほうきとちりとりで{取|と}る。
+E Benar. Sisa sampah dengan sapu dan pengki.
+EJ ○。ほうきとちりとりです。
+@MB bab2 B
+Q Mop digunakan untuk lantai basah dan mengelap air.
+QJ モップは、ぬれた{床|ゆか}を{拭|ふ}いたり、{水|みず}を{取|と}ったりするのに{使|つか}う。
+E Benar. Fungsi lap (mop).
+EJ ○。{水拭|みずぶ}きの{道具|どうぐ}です。
+@MB bab2 S
+Q Kantung penuh yang dilepas dari penyedot debu dibuang dengan lubangnya dibiarkan terbuka.
+QJ いっぱいになった{掃除機|そうじき}の{袋|ふくろ}は、{口|くち}を{開|あ}けたまま{捨|す}てる。
+E Salah. Tutup lubang dengan selotip.
+EJ ×。テープでふさぎます。
+@MB bab2 S
+Q Cermin hanya boleh dibersihkan dengan satu lap basah, tanpa lap kering.
+QJ {鏡|かがみ}は、ぬれタオル1{枚|まい}だけで{拭|ふ}き、から{拭|ぶ}きはしない。
+E Salah. Bila memakai lap, perlu lap basah dan lap kering.
+EJ ×。から{拭|ぶ}きも{必要|ひつよう}です。
+@MB bab2 B
+Q Pembagian jenis sampah dilakukan setelah semua sampah terkumpul.
+QJ ごみの{分別|ぶんべつ}は、{全部|ぜんぶ}{集|あつ}めた{後|あと}で{行|おこな}う。
+E Benar. Pemisahan setelah semua terkumpul.
+EJ ○。{集|あつ}めてから{分|わ}けます。
+@MB bab2 B
+Q Kemungkinan jamur, bakteri, dan virus menempel di tangan menjadi alasan cuci tangan setelah bekerja.
+QJ {手|て}にはカビ・{細菌|さいきん}・ウイルスがつくことがあるので、{仕事|しごと}の{後|あと}で{手|て}を{洗|あら}う。
+E Benar. Untuk melindungi diri sendiri.
+EJ ○。{自分|じぶん}を{守|まも}ります。
+@MB bab3 B
+Q Pembersihan lantai dengan polisher termasuk pekerjaan pembersihan berkala.
+QJ ポリッシャーを{使|つか}う{床|ゆか}の{洗浄|せんじょう}は、{定期清掃|ていきせいそう}の{仕事|しごと}である。
+E Benar. Bab pembersihan berkala memakai polisher.
+EJ ○。{定期清掃|ていきせいそう}です。
+@MB bab3 S
+Q Pad dipasang ke polisher dalam posisi mesin berdiri dan sedang berputar.
+QJ パッドは、ポリッシャーを{立|た}てて{回転|かいてん}させながら{取|と}り{付|つ}ける。
+E Salah. Baringkan polisher untuk memasang pad.
+EJ ×。{寝|ね}かせて{取|と}り{付|つ}けます。
+@MB bab3 S
+Q Saat polisher dibangunkan, penyangga dibiarkan keluar selama pemakaian.
+QJ ポリッシャーを{起|お}こした{後|あと}も、スタンドは{出|だ}したまま{使|つか}う。
+E Salah. Stand ditarik kembali.
+EJ ×。スタンドは{戻|もど}します。
+@MB bab3 B
+Q Bagian tengah lantai dibersihkan sambil mundur mendekati stop kontak.
+QJ {中央|ちゅうおう}は、{後|うし}ろに{下|さ}がりながらコンセントに{近|ちか}づいて{洗|あら}う。
+E Benar. Mundur mendekati stop kontak.
+EJ ○。{下|さ}がりながら{洗|あら}います。
+@MB bab3 B
+Q Ember sabun pembersih kaca diletakkan di atas curing mat.
+QJ ガラス{用|よう}{洗剤|せんざい}を{入|い}れたバケツは、{養生|ようじょう}マットの{上|うえ}に{置|お}く。
+E Benar. Di atas curing mat.
+EJ ○。マットの{上|うえ}です。
+@MB bab3 S
+Q Hanya ujung window washer yang dicelupkan ke sabun supaya tidak menetes.
+QJ たれないように、ウィンドウウォッシャーは{先|さき}の{部分|ぶぶん}だけを{洗剤|せんざい}につける。
+E Salah. Celupkan seluruh bagiannya.
+EJ ×。{全体|ぜんたい}をつけます。
+@MB bab3 S
+Q Pekerjaan pembersihan kaca dianggap selesai setelah lantai dilap, walaupun peralatan masih tergeletak.
+QJ ガラス{清掃|せいそう}は、{床|ゆか}を{拭|ふ}けば、{道具|どうぐ}が{置|お}いたままでも{終|お}わりである。
+E Salah. Bereskan peralatan, baru selesai.
+EJ ×。{片付|かたづ}けまでが{仕事|しごと}です。
+@PG bab1
+Q Pukul 08.00 Fajar baru tiba, jam kerja mulai 08.00, dan ia masih berpakaian bebas. Penilaian yang tepat adalah…
+QJ {始業|しぎょう}{時間|じかん}に{着|つ}いて、まだ{私服|しふく}です。{正|ただ}しい{考|かんが}えはどれですか。
++ Keliru, karena sebelum mulai kerja harus sudah berganti baju ~ {仕事|しごと}の{前|まえ}に{着替|きが}えが{必要|ひつよう}なので、よくない
+- Tepat, karena yang penting sudah ada di gedung pada jamnya ~ {時間|じかん}に{建物|たてもの}にいるので、よい
+- Tepat, karena ganti baju dihitung sebagai bagian rapat ~ {着替|きが}えはミーティングの{一部|いちぶ}なので、よい
+- Keliru hanya bila ada tamu yang melihatnya ~ お{客様|きゃくさま}に{見|み}られた{場合|ばあい}だけ、よくない
+E Sebelum mulai kerja harus sudah berganti baju.
+EJ {先|さき}に{着替|きが}えます。
+@PG bab1
+Q Dalam rapat, Gita diminta berbicara padahal ia gugup. Tindakan yang sesuai buku adalah…
+QJ ミーティングで{意見|いけん}を{聞|き}かれました。どうしますか。
++ Mencoba menyampaikan pemikirannya dengan baik ~ {自分|じぶん}の{考|かんが}えをきちんと{話|はな}してみる
+- Meminta senior menjawab mewakilinya setiap kali ~ いつも{先輩|せんぱい}に{代|か}わりに{答|こた}えてもらう
+- Mengulang ucapan rekan sebelumnya tanpa pendapat ~ {前|まえ}の{人|ひと}の{言葉|ことば}をそのままくり{返|かえ}す
+- Diam sambil mencatat sampai giliran terlewat ~ {順番|じゅんばん}が{過|す}ぎるまでメモして{黙|だま}る
+E Jika diminta bicara, cobalah bicara dengan baik.
+EJ {話|はな}してみます。
+@PG bab1
+Q Senior meminta bantuanmu dan kamu ingin berkata “Mohon bantuannya” di awal kerja bersama. Pilih ungkapannya.
+QJ 「Mohon bantuannya」はどれですか。
++ よろしくお{願|ねが}いします ~ よろしくお{願|ねが}いします
+- おつかれさまでした ~ おつかれさまでした
+- {申|もう}し{訳|わけ}ございません ~ {申|もう}し{訳|わけ}ございません
+- ありがとうございました ~ ありがとうございました
+E よろしくお願いします = mohon bantuannya.
+EJ はじめのあいさつです。
+@PG bab1
+Q Pekerjaan membersihkan kaca perlu diulang sebagian dan kamu tidak mengerti caranya. Pilihan HOURENSOU yang paling tepat…
+QJ やり{直|なお}しの{方法|ほうほう}がわかりません。どれをしますか。
++ SOUdan dengan PIC ~ {担当者|たんとうしゃ}に{相談|そうだん}する
+- HOUkoku bahwa pekerjaan sudah selesai ~ {仕事|しごと}が{終|お}わったと{報告|ほうこく}する
+- RENraku kepada tamu pemilik ruangan ~ {部屋|へや}のお{客様|きゃくさま}に{連絡|れんらく}する
+- Menunggu sampai rapat esok pagi ~ {明日|あした}の{朝|あさ}のミーティングまで{待|ま}つ
+E Perlu perbaikan atau tidak dimengerti: SOUdan.
+EJ {相談|そうだん}します。
+@PG bab1
+Q Saat jam kerja Hadi ingin menelepon keluarga lewat telepon perusahaan sebentar. Jawaban yang benar adalah…
+QJ {会社|かいしゃ}の{電話|でんわ}で{家族|かぞく}に{短|みじか}い{電話|でんわ}をしてもいいですか。
++ Tidak, telepon perusahaan bukan untuk keperluan pribadi ~ いいえ。{会社|かいしゃ}の{電話|でんわ}は{私用|しよう}で{使|つか}えない
+- Boleh bila kurang dari satu menit ~ 1{分|ぷん}より{短|みじか}ければよい
+- Boleh, asalkan tidak ada tamu yang sedang berada di dekatnya ~ お{客様|きゃくさま}が{近|ちか}くにいなければよい
+- Boleh bila dicatat sendiri di buku kecil ~ {自分|じぶん}のノートに{書|か}けばよい
+E Jangan pakai telepon perusahaan untuk pribadi.
+EJ {私用|しよう}は{禁止|きんし}です。
+@PG bab2
+Q Pagi hari ada dua tugas: toilet kantor dan koridor yang akan dilewati tamu. Prinsip waktu yang tepat adalah…
+QJ {朝|あさ}の{掃除|そうじ}の{時間|じかん}の{考|かんが}え{方|かた}で{正|ただ}しいのはどれですか。
++ Toilet tuntas sebelum tamu masuk; koridor hindari jam masuk ~ トイレは{出勤前|しゅっきんまえ}に{終|お}え、{廊下|ろうか}は{出勤|しゅっきん}{時間|じかん}を{避|さ}ける
+- Toilet saat tamu datang; koridor setelah toilet selesai ~ トイレは{出勤|しゅっきん}{時間|じかん}に、{廊下|ろうか}はその{後|あと}にする
+- Keduanya tepat pada jam masuk agar tamu melihat petugas ~ {見|み}てもらうために、{両方|りょうほう}とも{出勤|しゅっきん}{時間|じかん}にする
+- Koridor saat jam masuk; toilet menunggu jam makan siang ~ {廊下|ろうか}は{出勤|しゅっきん}{時間|じかん}に、トイレは{昼|ひる}まで{待|ま}つ
+E Hindari jam masuk tamu; toilet selesai sebelum tamu masuk.
+EJ お{客様|きゃくさま}のじゃまをしません。
+@PG bab2
+Q Saat memakai sapu ruangan di sebuah ruangan, di mana sampah akhirnya dikumpulkan?
+QJ ほうきで{掃|は}いたごみは、どこに{集|あつ}めますか。
++ Satu titik di tengah ~ {中央|ちゅうおう}の{一|ひと}か{所|しょ}
+- Empat titik di sudut ~ {四隅|よすみ}の4か{所|しょ}
+- Sepanjang plint dinding ~ {巾木|はばき}にそった{所|ところ}
+- Di luar pintu ruangan ~ {部屋|へや}の{外|そと}の{廊下|ろうか}
+E Kumpulkan di satu titik di tengah.
+EJ {中央|ちゅうおう}に{集|あつ}めます。
+@PG bab2
+Q Dengan Dust Cloth, di mana sampah dari bagian tengah akhirnya dikumpulkan?
+QJ ダストモップで{中央|ちゅうおう}を{拭|ふ}いたごみは、どこに{集|あつ}めますか。
++ Dekat pintu masuk ~ {入口|いりぐち}の{近|ちか}く
+- Di sudut paling jauh ~ いちばん{奥|おく}の{隅|すみ}
+- Tepat di tengah ruangan ~ {部屋|へや}の{真|ま}ん{中|なか}
+- Di bawah plint dinding terpanjang ~ いちばん{長|なが}い{巾木|はばき}の{下|した}
+E Dust Cloth: kumpulkan dekat pintu masuk. Sapu: satu titik di tengah.
+EJ {入口|いりぐち}の{近|ちか}くです。
+@PG bab2
+Q Mop sudah dicuci. Alat atau tempat yang disebut kadang dipakai untuk mencuci/memeras adalah…
+QJ モップを{洗|あら}ったり{絞|しぼ}ったりするのに{使|つか}うことがある{物|もの}はどれですか。
++ SK dan Mop Wringer ~ SK（{掃除用|そうじよう}{流|なが}し）とモップ{絞|しぼ}り{器|き}
+- Wastafel tamu dan kipas pengering ~ お{客様|きゃくさま}の{洗面台|せんめんだい}と{送風機|そうふうき}
+- Ember sabun kaca dan squeegee ~ ガラス{用|よう}バケツとスクイジー
+- Keranjang limbah dan scraper ~ {廃棄物|はいきぶつ}コレクターとスクレーパー
+E SK dan alat peras pel.
+EJ {専用|せんよう}の{道具|どうぐ}です。
+@PG bab2
+Q Setelah vacuum selesai, kabel dilap mulai dari…
+QJ コードはどこから{拭|ふ}きますか。
++ Pangkal kabel ~ コードの{根元|ねもと}
+- Ujung colokan ~ プラグの{先|さき}
+- Bagian tengah kabel ~ コードの{真|ま}ん{中|なか}
+- Bagian yang paling kotor ~ いちばん{汚|よご}れた{所|ところ}
+E Lap kabel dari pangkalnya.
+EJ {根元|ねもと}から{拭|ふ}きます。
+@PG bab2
+Q Peralatan mana yang termasuk daftar pembersihan toilet?
+QJ トイレ{掃除|そうじ}の{道具|どうぐ}に{入|はい}るのはどれですか。
++ Ember dengan sekat ~ {仕切|しき}りのあるバケツ
+- Window washer ~ ウィンドウウォッシャー
+- Kipas pengering ~ {送風機|そうふうき}
+- Extractor karpet ~ エクストラクター
+E Daftar toilet: sikat dan kotak, ember bersekat, sarung tangan, Floor Sign, dll.
+EJ {仕切|しき}りバケツです。
+@PG bab2
+Q Wastafel dibersihkan dengan memakai apa di tangan dan apa yang disemprot karbol?
+QJ {洗面台|せんめんだい}{掃除|そうじ}の{準備|じゅんび}はどれですか。
++ Pakai sarung tangan; semprot pad putih ~ {手袋|てぶくろ}をして、{白|しろ}いパッドに{洗剤|せんざい}を{吹|ふ}く
+- Tangan kosong; semprot cermin ~ {素手|すで}で、{鏡|かがみ}に{洗剤|せんざい}を{吹|ふ}く
+- Pakai sarung tangan; semprot lap kering ~ {手袋|てぶくろ}をして、{乾|かわ}いたタオルに{吹|ふ}く
+- Tangan kosong; semprot lubang pembuangan ~ {素手|すで}で、{排水口|はいすいこう}に{吹|ふ}く
+E Sarung tangan wastafel; karbol ke pad putih.
+EJ パッドに{吹|ふ}きます。
+@PG bab2
+Q Bagian dalam urinoir sudah dibersihkan. Sebelum mengambil lap untuk bagian luar, apa yang dilakukan?
+QJ {内側|うちがわ}の{掃除|そうじ}の{後|あと}、タオルの{前|まえ}に{何|なに}をしますか。
++ Membilas sekali dengan air ~ {一度|いちど}{水|みず}で{流|なが}す
+- Menyemprot karbol sekali lagi ~ もう{一度|いちど}{洗剤|せんざい}を{吹|ふ}く
+- Melepas penutup sensor dulu ~ {先|さき}にセンサーのカバーを{外|はず}す
+- Mengeringkan dengan lap putih ~ {白|しろ}いタオルで{乾|かわ}かす
+E Bilas 1 kali dengan air, lalu ambil kain lap.
+EJ {水|みず}で{流|なが}します。
+@PG bab2
+Q Saat membersihkan celah-celah di kloset, cara memakai lap yang disebut buku adalah…
+QJ すき{間|ま}はタオルをどうして{拭|ふ}きますか。
++ Digulung seperti tali ~ ひものようにねじる
+- Dilipat 16 menjadi tebal ~ 16に{折|お}って{厚|あつ}くする
+- Dibentangkan lebar ~ {大|おお}きく{広|ひろ}げる
+- Dibasahi tanpa diperas ~ {絞|しぼ}らずにぬらす
+E Gulung lap seperti tali.
+EJ ひも{状|じょう}にします。
+@PG bab2
+Q Mengumpulkan sampah koridor dan kantor dilakukan dengan memakai…
+QJ ごみを{集|あつ}めるとき、{何|なに}を{使|つか}いますか。
++ Keranjang limbah dan sarung tangan pelindung ~ {廃棄物|はいきぶつ}コレクターと{保護手袋|ほごてぶくろ}
+- Keranjang peralatan dan tangan kosong ~ {道具|どうぐ}かごと{素手|すで}
+- Ember bersekat dan lap meja ~ {仕切|しき}りバケツとテーブル{用|よう}タオル
+- Pengki air dan sikat dek ~ {水|みず}ちりとりとデッキブラシ
+E Keranjang limbah, dengan sarung tangan pelindung.
+EJ コレクターを{使|つか}います。
+@PG bab3
+Q Siang hari lantai kantor akan dicuci. Kotoran khas lantai kantor yang perlu diangkat dulu adalah…
+QJ オフィスの{床|ゆか}によくある{汚|よご}れはどれですか。
++ Rambut, sampah, isi staples, dan clip ~ {髪|かみ}の{毛|け}・ごみ・ホチキスの{針|はり}・クリップ
+- Kerak air, kerak karat, dan lumut ~ {水|みず}あか・さび・こけ
+- Debu celah karpet dan noda kaca ~ カーペットのすき{間|ま}のほこりとガラスの{汚|よご}れ
+- Pasir pantai, cat basah, dan lumpur ~ {浜|はま}の{砂|すな}・ぬれたペンキ・{泥|どろ}
+E Lantai kantor: rambut, sampah, staples, clip.
+EJ {小|ちい}さい{物|もの}も{多|おお}いです。
+@PG bab3
+Q Sebelum memoles, polisher diperiksa operasinya dalam posisi…
+QJ {動作|どうさ}{確認|かくにん}は、ポリッシャーをどんな{状態|じょうたい}でしますか。
++ Dibaringkan ~ {寝|ね}かせた{状態|じょうたい}
+- Ditegakkan di tengah ruangan ~ {部屋|へや}の{中央|ちゅうおう}に{立|た}てた{状態|じょうたい}
+- Digantung pada pegangan ~ ハンドルでつるした{状態|じょうたい}
+- Berjalan di lantai berkarbol ~ {洗剤|せんざい}の{床|ゆか}を{走|はし}らせた{状態|じょうたい}
+E Baringkan polisher untuk memasang pad dan memeriksa operasi.
+EJ {寝|ね}かせます。
+@PG bab3
+Q Polisher mulai dioperasikan dengan pad horizontal. Cara mengarahkannya ke kanan adalah…
+QJ ポリッシャーを{右|みぎ}に{進|すす}めるには、どうしますか。
++ Menaikkan sedikit pegangan ~ ハンドルを{少|すこ}し{上|あ}げる
+- Menurunkan sedikit pegangan ~ ハンドルを{少|すこ}し{下|さ}げる
+- Menekan tuas kiri ~ {左|ひだり}レバーを{握|にぎ}る
+- Menarik kembali penyangga ~ スタンドを{戻|もど}す
+E Naik sedikit: kanan.
+EJ {少|すこ}し{上|あ}げます。
+@PG bab3
+Q Sore hari kaca dikerjakan. Saat mulai menghilangkan kotoran, bagian mana yang ditarik atau ditekan squeegee lebih dulu?
+QJ スクイジーは、まずガラスのどこに{当|あ}てますか。
++ Bagian atas kaca ~ ガラスの{上|うえ}の{部分|ぶぶん}
+- Bagian bawah kaca ~ ガラスの{下|した}の{部分|ぶぶん}
+- Tengah kaca ~ ガラスの{真|ま}ん{中|なか}
+- Bingkai bawah ~ {下|した}の{窓枠|まどわく}
+E Lap bagian atas kaca dulu.
+EJ {上|うえ}からです。
+@PG bab3
+Q Pesan penutup buku tentang pekerjaan Cleaning Service adalah…
+QJ {本|ほん}の{最後|さいご}のメッセージはどれですか。
++ Membersihkan sambil membuat lingkungan aman dan nyaman bagi orang ~ {安全|あんぜん}にきれいな{環境|かんきょう}をつくり、{人|ひと}に{快適|かいてき}さを{届|とど}ける
+- Membersihkan secepat mungkin walaupun risiko kecelakaannya meningkat ~ {危険|きけん}があっても、できるだけ{速|はや}く{掃除|そうじ}する
+- Mengutamakan alat mahal dibanding kerja sama ~ チームより{高|たか}い{道具|どうぐ}を{大切|たいせつ}にする
+- Mengurangi interaksi dengan semua pengguna gedung ~ {利用者|りようしゃ}とできるだけ{関|かか}わらない
+E Membersihkan dengan aman untuk memberi kenyamanan.
+EJ {安全|あんぜん}と{快適|かいてき}さです。
+@PG bab1
+Q Siapa yang menyelenggarakan ujian TOKUTEI GINOU bidang pembersihan gedung?
+QJ ビルクリーニング{分野|ぶんや}の{特定技能|とくていぎのう}{試験|しけん}をするのはどこですか。
++ JBMA ~ JBMA
+- ASCF ~ ASCF
+- Perusahaan tempat bekerja ~ {働|はたら}いている{会社|かいしゃ}
+- PIC di tempat kerja ~ {現場|げんば}の{担当者|たんとうしゃ}
+E JBMA menyelenggarakan ujiannya; ASCF mendukung perekrutan dan pelatihan.
+EJ JBMAです。
+@PG bab1
+Q Mana urutan yang benar saat selesai bekerja?
+QJ {退勤|たいきん}の{正|ただ}しい{流|なが}れはどれですか。
++ Cek hasil → lapor ke PIC → pulang ~ {確認|かくにん}→{担当者|たんとうしゃ}に{報告|ほうこく}→{帰|かえ}る
+- Lapor ke PIC → pulang → cek hasil besok ~ {報告|ほうこく}→{帰|かえ}る→{翌日|よくじつ}に{確認|かくにん}
+- Cek hasil → pulang → lapor lewat rekan ~ {確認|かくにん}→{帰|かえ}る→{同僚|どうりょう}から{報告|ほうこく}
+- Pulang → cek pesan → lapor bila ditanya ~ {帰|かえ}る→{連絡|れんらく}{確認|かくにん}→{聞|き}かれたら{報告|ほうこく}
+E Cek, lapor ke PIC, baru pulang.
+EJ {報告|ほうこく}が{先|さき}です。
+@PG bab2
+Q Saat memasang Dust Cloth, urutan tindakan pada kainnya adalah…
+QJ ダストクロスの{付|つ}け{方|かた}の{順番|じゅんばん}はどれですか。
++ Letakkan di curing mat, jepit, lalu rapikan ~ マットに{置|お}く→はさむ→{整|ととの}える
+- Basahi, peras, lalu jepit ~ ぬらす→{絞|しぼ}る→はさむ
+- Jepit, semprot karbol, lalu rapikan ~ はさむ→{洗剤|せんざい}を{吹|ふ}く→{整|ととの}える
+- Lipat ke dalam, jepit, lalu balik ~ {内側|うちがわ}に{折|お}る→はさむ→{返|かえ}す
+E Letakkan di atas curing mat, jepit, rapikan.
+EJ {置|お}いて、はさみます。
+@PG bab2
+Q Perbedaan utama tipe Upright dibanding tipe Pod menurut buku adalah…
+QJ アップライト{型|がた}がポット{型|がた}と{違|ちが}う{点|てん}はどれですか。
++ Ada sikat di nosel yang memukul pile karpet ~ ノズルのブラシがパイルをたたく
+- Tidak memakai kantung sampah ~ ごみ{袋|ぶくろ}を{使|つか}わない
+- Dirancang menyedot air kotor ~ {汚水|おすい}を{吸|す}うように{作|つく}られている
+- Tidak memerlukan kipas untuk menyedot ~ {吸|す}うためのファンがいらない
+E Sikat memukul pile, kipas menyedot ke kantung kertas.
+EJ ブラシがあります。
+@PG bab2
+Q Apa yang dipasang pada tempat sampah setelah sampah toilet diambil?
+QJ トイレのごみを{取|と}った{後|あと}、{何|なに}をつけますか。
++ Kantung sampah baru ~ {新|あたら}しいごみ{袋|ぶくろ}
+- Lap biru basah ~ ぬれた{青|あお}いタオル
+- Pad putih bersemprot karbol ~ {洗剤|せんざい}をつけた{白|しろ}いパッド
+- Floor Sign kecil ~ {小|ちい}さいフロアサイン
+E Pasang kantung sampah baru.
+EJ {新|あたら}しい{袋|ふくろ}です。
+@PG bab2
+Q Setelah urinoir selesai, apa yang dilakukan terhadap sarung tangan menurut buku?
+QJ {小便器|しょうべんき}の{掃除|そうじ}が{全部|ぜんぶ}{終|お}わったら、{手袋|てぶくろ}はどうしますか。
++ Dilepas ~ {外|はず}す
+- Dipakai terus untuk mengisi sabun ~ そのままでせっけんを{補充|ほじゅう}する
+- Dipakai untuk menyentuh tombol lift ~ そのままでエレベーターのボタンを{押|お}す
+- Dilap dengan lap meja lalu dipakai ke kantor ~ テーブル{用|よう}タオルで{拭|ふ}いて{事務所|じむしょ}で{使|つか}う
+E Lap kering, selesai, lepaskan sarung tangan.
+EJ {外|はず}します。
+@PG bab2
+Q Saat membersihkan tempat tinggi, apa yang ditekankan buku untuk mencegah kecelakaan?
+QJ {高|たか}い{所|ところ}の{作業|さぎょう}で{大切|たいせつ}なことはどれですか。
++ Menggunakan tangga dengan benar ~ はしごや{脚立|きゃたつ}を{正|ただ}しく{使|つか}う
+- Mengeringkan tangan sebelum memegang karbol ~ {洗剤|せんざい}を{持|も}つ{前|まえ}に{手|て}をふく
+- Memungut jarum dengan selotip ~ {針|はり}をテープで{拾|ひろ}う
+- Menghindari tamu saat memakai kereta angkut ~ {台車|だいしゃ}でお{客様|きゃくさま}を{避|さ}ける
+E Bekerja dengan tangga: gunakan tangga dengan benar.
+EJ {正|ただ}しく{使|つか}います。
+@PG bab3
+Q Lantai berbahan cat dan tatami digolongkan sebagai…
+QJ {塗|ぬ}り{床|ゆか}と{畳|たたみ}はどの{分類|ぶんるい}ですか。
++ Lainnya ~ その{他|た}
+- Lantai vinil ~ ビニル{系|けい}
+- Lantai kayu ~ {木質|もくしつ}{系|けい}
+- Lantai karpet ~ カーペット{系|けい}
+E Lainnya: lantai cat, tatami.
+EJ 「その{他|た}」です。
+@PG bab3
+Q Setelah bingkai jendela selesai dilap, apa yang diperiksa menurut buku?
+QJ {窓枠|まどわく}を{拭|ふ}いた{後|あと}、{何|なに}を{確認|かくにん}しますか。
++ Ada tidaknya sisa sabun ~ {洗剤|せんざい}が{残|のこ}っていないか
+- Ada tidaknya bekas matahari pada lantai ~ {床|ゆか}に{日焼|ひや}けの{跡|あと}がないか
+- Ada tidaknya sisa wax pada pad ~ パッドにワックスが{残|のこ}っていないか
+- Ada tidaknya kantung debu yang penuh ~ ごみ{袋|ぶくろ}がいっぱいでないか
+E Cek apakah ada sisa sabun.
+EJ {残|のこ}りを{確認|かくにん}します。
+@PG bab3
+Q Alat pengoles sabun pada pembersihan kaca bernama…
+QJ ガラスに{洗剤|せんざい}を{塗|ぬ}る{道具|どうぐ}はどれですか。
++ Window washer ~ ウィンドウウォッシャー
+- Window cleaner (squeegee) ~ スクイジー
+- Hand pad ~ ハンドパッド
+- Pel bentuk T ~ T{字|じ}モップ
+E Window washer = pengoles sabun; window cleaner = squeegee.
+EJ ウォッシャーです。
