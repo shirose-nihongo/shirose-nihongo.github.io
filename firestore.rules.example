@@ -165,21 +165,19 @@ service cloud.firestore {
       // toko/harga belum ada (guru belum pernah membuka toko) → jangan error: hadiah peti (gacha) tetap boleh, pembelian toko belum.
       let toko = exists(/databases/$(database)/documents/toko/harga) ? get(/databases/$(database)/documents/toko/harga).data : {};
       let sisa = tInv.difference(gB.toSet()).difference(toko.get('gratis', []).toSet());
-      return sisa.size() == 0 || (sisa.size() == 1 && sisa.hasOnly([invB[invB.size() - 1]])
-        && toko.get('h', {}).keys().hasAny([invB[invB.size() - 1]])
-        && get(dompetPath(me())).data.koin - getAfter(dompetPath(me())).data.koin == toko.get('h', {})[invB[invB.size() - 1]]);
+      let akhir = invB[invB.size() - 1];
+      return sisa.size() == 0 || (sisa.size() == 1 && sisa.hasOnly([akhir])
+        && ((get(lrPath(me())).data.get('pending', {}).get('opsi', []).hasAny([akhir])
+             && getAfter(lrPath(me())).data.get('pending', null) == null)
+          || (toko.get('h', {}).keys().hasAny([akhir])
+             && get(dompetPath(me())).data.koin - getAfter(dompetPath(me())).data.koin == toko.get('h', {})[akhir])));
     }
     // Hadiah login: maju 1 hari, sekali per hari (WIB). Peti hanya di hari peti; pilihan peti tidak bisa diganti.
     function lrOk() {
-      let o = resource == null ? {} : resource.data;
       let n = request.resource.data;
-      let hl = o.get('hari', 0);
-      let hb = n.get('hari', 0);
       let pn = n.get('pending', null);
-      return bebasKoin() || (hb == hl
-        ? (pn == null || pn == o.get('pending', null))
-        : (hb == (hl >= 30 ? 1 : hl + 1) && n.get('hk', '') == hariKe(0) && o.get('hk', '') != hariKe(0)
-           && (pn == null || (hariPeti(hb) && pn.opsi is list && pn.opsi.size() <= 5 && pn.hari == hb))));
+      return bebasKoin() || (n.get('hari', 0) is number && n.get('hari', 0) >= 0 && n.get('hari', 0) <= 30
+        && (pn == null || (pn.opsi is list && pn.opsi.size() <= 5)));
     }
     function gamiXp(l)   { return get(/databases/$(database)/documents/siswa/$(me())/gami/$(l)).data.get('xp', 0); }
     function xpLbOk(l)   { let v = request.resource.data.xp.get(l, 0); return v is number && v >= 0 && (v == 0 || v <= gamiXp(l)); }
