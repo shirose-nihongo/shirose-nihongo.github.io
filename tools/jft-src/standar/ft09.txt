@@ -1,46 +1,46 @@
 # FT09 Kantor & kerja
-V|arti|「お先に 失礼します」と 同じ 意味は どれですか。|わたしは あなたより 早く 帰ります。~Saya pulang duluan.~Salam pulang kerja.|わたしは 遅れて 来ました。~Saya datang terlambat.~Itu 遅くなりました.|あなたが 先に 帰って ください。~Silakan Anda duluan.~Itu お先にどうぞ.|失敗して すみませんでした。~Maaf saya gagal.~Tidak sesuai.
+V|arti|「おさきに しつれいします」と 同じ 意味は どれですか。|わたしは 先に 帰ります。~Saya pulang duluan.~Salam saat pulang lebih dulu.|わたしは まだ 帰りません。~Saya belum pulang.~Artinya kebalikan.|先に 帰って ください。~Silakan pulang duluan.~Yang pulang pembicara.|ここに すわっても いいですか。~Boleh duduk di sini?~Tidak sesuai.
 @|kantor 👋|jft-h07
-V|arti|「手が 離せません」と 同じ 意味は どれですか。|今は 忙しくて、ほかの ことが できません。~Sedang tidak bisa ditinggal.~手が離せない = sibuk.|手に けがを して います。~Tangan terluka.~Bukan arti harfiah.|仕事が 全部 終わりました。~Pekerjaan selesai.~Kebalikannya.|手を 洗う ことが できません。~Tidak bisa cuci tangan.~Tidak sesuai.
+V|arti|「今は いそがしくて、てつだえません」と 同じ 意味は どれですか。|今は ほかの ことが できません。~Sekarang tidak bisa mengerjakan hal lain.~いそがしい = sibuk.|今は ひまです。~Sekarang senggang.~Artinya kebalikan.|今 すぐ てつだいます。~Saya bantu sekarang.~Dikatakan tidak bisa.|てつだって ください。~Tolong bantu.~Pembicara tidak meminta.
 @|pabrik 🔧
-V|arti|「書類に 目を 通して ください」と 同じ 意味は どれですか。|書類を ひととおり 読んで ください。~Mohon baca sekilas.~目を通す = membaca sekilas.|書類を 目の 前に 置いて ください。~Taruh di depan mata.~Bukan arti harfiah.|書類を ほかの 人に 渡して ください。~Serahkan ke orang lain.~Itu 回す.|書類を もう一度 作って ください。~Buat ulang.~Tidak sesuai.
+V|arti|「この 紙を 読んで おいて ください」と 同じ 意味は どれですか。|先に この 紙を 読んで ください。~Bacalah dulu kertas ini.~V-て おく = lakukan sebelumnya.|この 紙を 読まないで ください。~Jangan dibaca.~Artinya kebalikan.|この 紙に 書いて ください。~Tulis di kertas.~Diminta membaca.|この 紙を すてて ください。~Buang kertas.~Tidak sesuai.
 @|kantor 📄 bos|jft-h13
-V|pakai|作業を 始める 前に、必ず ヘルメットを（　）ください。|かぶって~pakai (di kepala)~帽子・ヘルメットをかぶる.|はいて~pakai (bawah)~Untuk sepatu/celana.|しめて~mengikat~Untuk sabuk.|はめて~memakai (jari/tangan)~Untuk sarung tangan/cincin.
+V|pakai|あぶないですから、ヘルメットを（　）ください。|かぶって~pakai~ヘルメットを かぶる = memakai helm.|はいて~pakai (bawah)~はく untuk sepatu dan celana.|かけて~pakai (kacamata)~Untuk kacamata.|して いないで~jangan pakai~Berbahaya, tidak masuk akal.
 @|pabrik ⛑️|jft-c06
-V|pakai|仕事が 終わったら、道具を もとの 場所に（　）ください。|戻して~kembalikan~元の場所に戻す.|戻って~kembali (orang)~Intransitif.|帰って~pulang~Untuk orang.|通って~lewat~Tidak sesuai.
+V|pakai|使った どうぐは、もとの ところに（　）ください。|かえして~kembalikan~もとの ところに かえす.|借りて~pinjam~Alat sudah dipakai.|わすれて~lupakan~Tidak cocok.|休んで~istirahat~Tidak cocok.
 @|pabrik 🧰|jft-c04
-V|pakai|あした 休みたいので、課長の 許可を（　）。|もらいました~mendapat~許可をもらう = dapat izin.|あげました~memberi~Arahnya terbalik.|くれました~memberi kepada saya~Subjeknya atasan, bukan saya.|いただかせました~tidak lazim~Bentuk salah.
-V|baca|「午後から【会議】が あります。」【会議】の 読み方は どれですか。|かいぎ~rapat~会 = かい, 議 = ぎ.|かいき~bacaan keliru~議 dibaca ぎ.|かいじょう~tempat acara~Itu 会場.|かいわ~percakapan~Itu 会話.
+V|pakai|あした 休みたいので、そうだんしても（　）ですか。|いい~boleh~V-ても いいですか = boleh?|ほしい~ingin~Tidak membentuk izin.|すき~suka~Tidak membentuk izin.|じょうず~pandai~Tidak membentuk izin.
+V|baca|「午後から【仕事】が あります。」【仕事】の 読み方は どれですか。|しごと~pekerjaan~仕事 = しごと.|しこと~bacaan keliru~Bunyinya ご.|じごと~bacaan keliru~仕 dibaca し.|ようじ~urusan~Itu 用事.
 @|kantor 🗓️|jft-c02
-V|baca|「きょうは 2時間【残業】しました。」【残業】の 読み方は どれですか。|ざんぎょう~lembur~残 = ざん, 業 = ぎょう.|ざんきょう~gema~Itu 残響.|さんぎょう~industri~Itu 産業.|のこりぎょう~bacaan keliru~残 di sini ざん.
+V|baca|「この【会社】で 働いて います。」【会社】の 読み方は どれですか。|かいしゃ~perusahaan~会社 = かいしゃ.|がいしゃ~bacaan keliru~Di awal dibaca か.|かいじゃ~bacaan keliru~社 dibaca しゃ.|しゃかい~masyarakat~Itu 社会.
 @|kantor 🌙|jft-c01
-V|baca|「【給料】は 毎月 25日に 出ます。」【給料】の 読み方は どれですか。|きゅうりょう~gaji~給 = きゅう, 料 = りょう.|きゅうりよう~bacaan keliru~料 dibaca りょう.|きゅうか~cuti~Itu 休暇.|りょうきん~tarif~Itu 料金.
-V|tulis|「新しい 人に 仕事を【おしえます】。」【おしえます】を 漢字で 書くと どれですか。|教えます~mengajari~教える.|数えます~menghitung~Dibaca かぞえます.|考えます~berpikir~Dibaca かんがえます.|覚えます~menghafal~Dibaca おぼえます.
+V|baca|「【工場】は 駅の 近くです。」【工場】の 読み方は どれですか。|こうじょう~pabrik~工場 = こうじょう.|こうば~bengkel kecil~Untuk 工場 sebagai pabrik dibaca こうじょう.|こうしょう~bacaan keliru~場 dibaca じょう.|こうえん~taman~Itu kata lain.
+V|tulis|「新しい 人に 仕事を【おしえます】。」【おしえます】を 漢字で 書くと どれですか。|教えます~mengajarkan~教える = mengajar.|考えます~memikirkan~Itu dibaca かんがえます.|話します~berbicara~Itu dibaca はなします.|思います~berpikir~Itu dibaca おもいます.
 @|pabrik 👷|jft-c04
-V|tulis|「この 箱は【おもい】ですから、二人で 持ちましょう。」【おもい】を 漢字で 書くと どれですか。|重い~berat~重い = おもい.|軽い~ringan~Dibaca かるい.|動い~tulisan keliru~動 = bergerak.|種い~tulisan keliru~種 = jenis.
+V|tulis|「この はこは【おもい】です。」【おもい】を 漢字で 書くと どれですか。|重い~berat~重い = berat.|思い~pikiran~思 dipakai untuk 思う.|動い~tulisan keliru~動 artinya bergerak.|働い~tulisan keliru~働 artinya bekerja.
 @|kantor 📦|jft-h12
-V|tulis|「仕事の【よてい】を 確認します。」【よてい】を 漢字で 書くと どれですか。|予定~jadwal~予定.|矛定~tulisan keliru~矛 = tombak.|予走~tulisan keliru~Pakai 定.|了定~tulisan keliru~了 = selesai.
-L|工場でリーダーが作業の人に話しています。|男：午後の仕事だけど、先に倉庫の荷物を運ぶ予定だったね。 / 女：はい。 / 男：トラックが2時間遅れるそうだから、それは後にしよう。その間に、機械の掃除をお願い。 / 女：掃除の前に電気を切ればいいですか。 / 男：うん、必ず切ってから。終わったら僕に知らせて。|女の人は このあと 最初に 何を しますか。|機械の 電気を 切る~mematikan listrik mesin~Wajib sebelum membersihkan.|倉庫の 荷物を 運ぶ~mengangkut barang~Ditunda.|機械を 掃除する~membersihkan mesin~Setelah listrik mati.|リーダーに 知らせる~melapor~Setelah selesai.
+V|tulis|「毎日 8時間【はたらきます】。」【はたらきます】を 漢字で 書くと どれですか。|働きます~bekerja~働く = bekerja.|動きます~bergerak~Itu dibaca うごきます.|重きます~tulisan keliru~重 artinya berat.|住きます~tulisan keliru~住 artinya tinggal.
+L|工場でリーダーが作業の人に話しています。|男：トラックが おそく なります。先に きかいを そうじして ください。 / 女：はい。電気は けしますか。 / 男：はい。そうじの 前に かならず けして ください。|女の人は このあと さいしょに 何を しますか。|きかいの 電気を けす~mematikan listrik mesin~Harus dimatikan sebelum dibersihkan.|にもつを はこぶ~mengangkut barang~Ditunda karena truk terlambat.|きかいを そうじする~membersihkan mesin~Setelah listrik dimatikan.|リーダーに 知らせる~melapor ke pemimpin~Tidak diminta sekarang.
 @|pabrik 🧹
-L|会社で課長と社員が話しています。|女：この資料、とてもよくできているね。ただ、会議で配るには長すぎるかな。 / 男：短くしたほうがいいですか。 / 女：資料はこのままでいいから、最初に1ページのまとめを付けて。 / 男：グラフも入れますか。 / 女：文字だけでいいよ。|男の人は 何を しますか。|1ページの まとめを 作って 付ける~membuat ringkasan 1 halaman~Dokumen asli tetap.|資料を 短く 直す~memendekkan dokumen~Tidak perlu.|グラフを 入れる~menambah grafik~Cukup teks.|資料を 全部 作り直す~membuat ulang~Sudah bagus.
+L|会社でかちょうと社員が話しています。|女：この しりょうは いいですが、長いです。 / 男：短く しましょうか。 / 女：いいえ。はじめに 1ページの かんたんな 説明を つけて ください。|男の人は 何を しますか。|はじめに 1ページの 説明を つける~menambah 1 halaman penjelasan di depan~Itu permintaan atasan.|しりょうを 短く する~memendekkan materi~Atasan bilang tidak usah.|グラフを 入れる~menambah grafik~Tidak dibicarakan.|しりょうを ぜんぶ 作りなおす~membuat ulang semua~Materinya sudah bagus.
 @|kantor 📊 bos|jft-c01
-L|店で店長がアルバイトの人に話しています。|男：来週の水曜日、入れる？ / 女：すみません、水曜は学校の試験があります。 / 男：そうか。じゃあ、田中さんの木曜と代われないかな。田中さんが水曜に入れるそうなんだ。 / 女：木曜なら大丈夫です。時間は同じですか。 / 男：木曜は夕方5時からだよ。 / 女：わかりました。|女の人は いつ 働く ことに なりましたか。|木曜日の 夕方5時から~Kamis mulai jam 17~Bertukar dengan Tanaka.|水曜日の 夕方5時から~Rabu~Ada ujian.|水曜日と 木曜日~Rabu dan Kamis~Hanya Kamis.|金曜日~Jumat~Tidak disebut.
+L|店で店長がアルバイトの人に話しています。|男：水曜日に 来られますか。 / 女：学校の テストが あります。 / 男：じゃあ、木曜日の 夕方5時からは どうですか。田中さんが 水曜日に 来ます。 / 女：木曜日は だいじょうぶです。|女の人は いつ 働く ことに なりましたか。|木曜日の 夕方5時から~Kamis mulai jam 5 sore~Ditukar dengan Tanaka dan ia setuju.|水曜日の 夕方5時から~Rabu jam 5~Rabu ada tes.|水曜日と 木曜日~Rabu dan Kamis~Rabu digantikan Tanaka.|金曜日~Jumat~Tidak dibicarakan.
 @|toko 📅 bos|jft-c05
-L|工場の放送です。|女：お知らせします。きょうの午後3時から、避難訓練を行います。ベルが鳴ったら、機械を止めて、荷物は持たずに、駐車場に集まってください。エレベーターは使わないでください。雨の場合は、食堂に集まります。|雨の 場合は どこに 集まりますか。|食堂~kantin~Sesuai pengumuman.|駐車場~parkiran~Kalau tidak hujan.|エレベーターの 前~depan lift~Lift tidak dipakai.|工場の 入口~pintu pabrik~Tidak disebut.
+L|工場のほうそうです。|女：今日の 午後3時から、地しんの れんしゅうを します。ちゅう車場に 来て ください。雨の ときは、食どうに 来て ください。|雨の 場合は どこに 集まりますか。|食どう~kantin~Itu tempat kalau hujan.|ちゅう車場~tempat parkir~Itu kalau tidak hujan.|エレベーターの 前~depan lift~Tidak disebut.|工場の 入口~pintu pabrik~Tidak disebut.
 @|pabrik 🔔|jft-c30
-L|会社で電話を受けた人が話しています。|女：さっき、青空商事の山下さんから電話がありましたよ。 / 男：折り返したほうがいいですか。 / 女：外に出ているので、4時ごろにまた掛けてくださるそうです。それまでに、見積書をメールで送ってほしいと言っていました。 / 男：わかりました。すぐ送ります。|男の人は このあと 何を しますか。|見積書を メールで 送る~kirim penawaran lewat email~Diminta sebelum jam 4.|山下さんに 電話する~menelepon Yamashita~Ia yang akan menelepon.|4時まで 何も しないで 待つ~menunggu~Harus kirim dulu.|青空商事へ 行く~pergi ke perusahaan~Tidak disebut.
+L|会社で電話をうけた人が話しています。|女：山下さんから 電話が ありました。4時ごろ また 電話します。それまでに、ねだんの 紙を メールで 送って ください。 / 男：わかりました。すぐ 送ります。|男の人は このあと 何を しますか。|ねだんの 紙を メールで 送る~mengirim kertas harga lewat email~Diminta dikirim sebelum jam 4.|山下さんに 電話する~menelepon Yamashita~Yamashita yang akan menelepon.|4時まで 待つ~menunggu sampai jam 4~Email harus dikirim sebelum itu.|山下さんの 会社へ 行く~ke kantor Yamashita~Tidak dibicarakan.
 @|kantor ✉️|jft-c01
-L|介護の施設で先輩が新人に説明しています。|女：田中さんにお茶を出すときは、少しとろみを付けてください。 / 男：熱いお茶でもいいですか。 / 女：熱すぎるとあぶないから、少し冷ましてから。それから、飲んでいる間はそばにいてくださいね。 / 男：飲み終わったら、記録を書くんですね。 / 女：そうです。飲んだ量もね。|飲んで いる 間、男の人は 何を しますか。|田中さんの そばに いる~tetap di dekatnya~Demi keamanan.|記録を 書く~menulis catatan~Setelah selesai.|お茶を 冷ます~mendinginkan teh~Sebelum diberikan.|ほかの 部屋を 掃除する~membersihkan ruang lain~Tidak boleh pergi.
+L|かいごの施設で先輩が新人に説明しています。|女：田中さんが お茶を 飲んで いる ときは、そばに いて ください。 / 男：はい。飲んだ あとで、何を しますか。 / 女：飲んだ りょうを 書いて ください。|飲んで いる 間、男の人は 何を しますか。|田中さんの そばに いる~tetap di dekat Tanaka~Selama minum ia harus di dekatnya.|飲んだ りょうを 書く~mencatat jumlah minum~Dilakukan setelah selesai.|お茶を あたらしく 作る~membuat teh baru~Tidak diminta.|ほかの へやを そうじする~membersihkan ruang lain~Tidak diminta.
 @|rumah 🍵|jft-c08
-L|レストランのキッチンで話しています。|男：この野菜、もう洗った？ / 女：いいえ、まだです。今、皿を洗っています。 / 男：皿は後でいいよ。30分後に団体のお客さんが来るから、先にサラダの準備をして。 / 女：はい。手を洗ってから、野菜を洗います。|女の人は このあと 最初に 何を しますか。|手を 洗う~mencuci tangan~Sebelum mencuci sayur.|皿を 洗う~mencuci piring~Ditunda.|野菜を 洗う~mencuci sayur~Setelah cuci tangan.|サラダを 出す~menyajikan salad~Belum disiapkan.
+L|レストランのキッチンで話しています。|男：おさらは あとで いいです。おきゃくさんが たくさん 来るので、サラダを 作って ください。 / 女：はい。手を あらってから、野菜を あらいます。|女の人は このあと さいしょに 何を しますか。|手を あらう~mencuci tangan~Ia bilang mencuci tangan dulu.|おさらを あらう~mencuci piring~Diminta nanti saja.|野菜を あらう~mencuci sayur~Setelah cuci tangan.|サラダを 出す~menyajikan salad~Belum dibuat.
 @|makan 🥗|jft-c07
-L|会社で二人が話しています。|男：会議室のエアコン、また調子が悪いんですよ。 / 女：3時からお客様が来ますよね。修理の人は呼びました？ / 男：呼びましたが、あしたになるそうです。 / 女：じゃあ、2階の会議室は空いていますか。 / 男：確認したら、4時まで空いていました。そちらに資料を運びます。|お客様との 話は どこで しますか。|2階の 会議室~ruang rapat lantai 2~Kosong dan AC normal.|いつもの 会議室~ruang biasa~AC rusak.|お客様の 会社~kantor tamu~Tidak disebut.|修理の 後の 会議室~setelah diperbaiki~Perbaikan besok.
+L|会社で二人が話しています。|男：かいぎしつの エアコンが こわれました。しゅうりは あしたです。 / 女：3時に おきゃくさんが 来ますね。2階の へやは どうですか。 / 男：4時まで あいて います。そこを 使いましょう。|おきゃくさまとの 話は どこで しますか。|2階の へや~ruangan lantai 2~Ruang itu kosong dan akan dipakai.|いつもの かいぎしつ~ruang rapat biasa~AC-nya rusak.|おきゃくさんの 会社~kantor tamu~Tidak dibicarakan.|しゅうりの あとの へや~ruang setelah diperbaiki~Perbaikannya baru besok.
 @|kantor 🌡️|jft-c02
-L|建設の現場で話しています。|男：きょうは風が強いから、上での作業は中止だ。 / 女：じゃあ、何をすればいいですか。 / 男：下で材料の数を調べて。終わったら、シートが飛ばないように、しっかり結んでくれ。 / 女：数える前にシートを結んだほうがよくないですか。風がもっと強くなりそうです。 / 男：そうだな。そっちを先にしよう。|女の人は まず 何を しますか。|シートを 結ぶ~mengikat terpal~Angin makin kencang.|材料の 数を 調べる~menghitung material~Ditunda sebentar.|上で 作業する~kerja di atas~Dibatalkan.|家に 帰る~pulang~Tidak disebut.
+L|建設のげんばで話しています。|男：下で 木の かずを かずえて、そのあと シートを むすんで ください。 / 女：風が 強く なりそうです。先に シートを むすびませんか。 / 男：そうですね。そうしましょう。|女の人は まず 何を しますか。|シートを むすぶ~mengikat terpal~Urutannya diubah, terpal dulu.|木の かずを かずえる~menghitung kayu~Dilakukan sesudahnya.|高い ところで 仕事を する~bekerja di atas~Tidak diminta.|家に 帰る~pulang~Tidak dibicarakan.
 @|pabrik 🌬️
-L|会社の昼休みに話しています。|女：週末の歓迎会、行きますか。 / 男：行きたいんですが、会費はいくらですか。 / 女：4000円です。新しく入った人は半分でいいそうですよ。 / 男：私は先月入ったので、2000円ですね。 / 女：そうです。木曜までに山田さんに払ってください。|男の人は いくら 払いますか。|2000円~2.000 yen~Karyawan baru setengah.|4000円~4.000 yen~Tarif biasa.|1000円~1.000 yen~Tidak sesuai.|0円~gratis~Tetap bayar.
+L|会社の昼休みに話しています。|女：パーティーは 4000円です。でも、新しい 人は 半分で いいですよ。 / 男：私は 先月 会社に 入りました。 / 女：じゃあ、半分ですね。|男の人は いくら はらいますか。|2000円~2.000 yen~Ia orang baru, jadi setengah dari 4.000.|4000円~4.000 yen~Itu harga untuk yang lain.|1000円~1.000 yen~Tidak sesuai.|0円~gratis~Tetap membayar setengah.
 @|kantor 🍻|jft-c01
-L|事務所で話しています。|男：コピー機が動きません。 / 女：紙はありますか。 / 男：はい、さっき入れました。画面に「トナー」と出ています。 / 女：じゃあ、インクがないんですね。棚の下に新しいのがあります。 / 男：交換のしかたがわからないんですが。 / 女：一緒にやりましょう。|二人は このあと 何を しますか。|新しい トナーに 交換する~mengganti toner~Dilakukan bersama.|紙を 入れる~mengisi kertas~Sudah diisi.|修理の 会社を 呼ぶ~panggil teknisi~Tidak perlu.|別の コピー機を 使う~pakai mesin lain~Tidak disebut.
+L|じむしょで話しています。|男：コピーきが 動きません。紙は 入れました。 / 女：インクが ありませんね。新しいのが あります。 / 男：かえ方が わかりません。 / 女：いっしょに しましょう。|二人は このあと 何を しますか。|新しい インクに かえる~mengganti tinta baru~Mereka akan menggantinya bersama.|紙を 入れる~memasukkan kertas~Kertas sudah diisi.|しゅうりの 会社を よぶ~memanggil teknisi~Tidak dibicarakan.|べつの コピーきを 使う~pakai mesin lain~Tidak dibicarakan.
 @|kantor 🖨️|jft-c01
-L|朝の会社で話しています。|女：部長、すみません。電車が止まって、遅くなりました。 / 男：大変だったね。連絡をもらっていたから大丈夫だよ。遅れた証明はもらった？ / 女：はい、駅でもらいました。 / 男：じゃあ、それを事務の人に出しておいて。 / 女：わかりました。|女の人は このあと 何を しますか。|証明を 事務の 人に 出す~menyerahkan surat keterlambatan~Diminta atasan.|駅へ 証明を もらいに 行く~ke stasiun~Sudah punya.|部長に 電話する~menelepon~Sudah bertemu.|早く 帰る~pulang cepat~Tidak disebut.
+L|朝の会社で話しています。|女：電車が 止まって、おそく なりました。駅で 紙を もらいました。 / 男：わかりました。その 紙は じむの 人に 出して ください。 / 女：はい。|女の人は このあと 何を しますか。|紙を じむの 人に 出す~menyerahkan surat ke bagian administrasi~Itu permintaan atasan.|駅へ 紙を もらいに 行く~ke stasiun mengambil surat~Sudah didapat.|男の人に 電話する~menelepon atasan~Ia sudah bicara langsung.|早く 帰る~pulang cepat~Tidak dibicarakan.
 @|kantor ⏰ bos|jft-c01
