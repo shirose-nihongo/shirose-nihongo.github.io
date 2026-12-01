@@ -47,6 +47,15 @@ git clone https://github.com/KanjiVG/kanjivg /tmp/kvg
 python3 -I tools/kana_build.py /tmp/kvg/kanjivg   # tulis ulang data/kana.json & data/kana-strokes.json
 ```
 
+## Kaiwa 会話 (percakapan umum bergambar)
+
+Sesi mandiri `#kaiwa` (kartu **Kaiwa** di halaman pilih level dan di hub siswa), tanpa pilih level dan **di luar tema SSW**.
+
+- 118 adegan sehari-hari (kantor, belanja, stasiun, rumah sakit, tetangga, urusan resmi, dll.). Tiap adegan: **foto di atas**, **5–6 kosakata terkait**, dan **1 contoh percakapan** (Jepang + furigana + terjemahan Indonesia), bisa didengarkan lewat TTS browser.
+- Foto memakai set Gemini yang sudah ada: `data/jft/gambar/jft-c*.webp` dan `jft-h*.webp` (tidak ada berkas gambar baru). Set `g`/`p`/`b` (kaigo, pabrik, konstruksi) = tema SSW, sengaja tidak dipakai. Foto `c04–c08, c33–c36, c38–c40` (tempat kerja SSW) dan `c43–c46` (teks balon bahasa Inggris di gambar rusak) dilewati.
+- Sumber isi: `tools/kaiwa/src/s*.json` → `python3 -I tools/kaiwa/build.py` menulis `data/kaiwa/kaiwa.json` (memvalidasi foto, jumlah kosakata, kurung furigana).
+- Kode: `js/kaiwa.js`, `css/kaiwa.css`. Route `#kaiwa`, `#kaiwa-lihat/{id}`. Tanpa Firestore (belum ada progres).
+
 ## JLPT Center (Full Exam & Individual Practice)
 
 Menu baru `#jlpt` (kartu **JLPT Center** di Home dan di halaman Ujian).
