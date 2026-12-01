@@ -1,0 +1,10 @@
+[
+{"id":"h79","tema":"sekolah","judul":"Berterima kasih kepada guru","vocab":[["先生[せんせい]","guru"],["お世話[せわ]に なりました","terima kasih atas bimbingan"],["卒業[そつぎょう]","kelulusan"],["花[はな]","bunga"],["感謝[かんしゃ]","rasa syukur"],["これからも","mulai sekarang juga"]],
+ "dialog":[["A","先生[せんせい]、一年間[いちねんかん]、お世話[せわ]に なりました。","Sensei, terima kasih atas bimbingan selama setahun."],["B","まあ、きれいな 花[はな]ね。ありがとう。","Wah, bunganya cantik. Terima kasih."],["A","先生[せんせい]の おかげで 日本語[にほんご]が 好[す]きに なりました。","Berkat Sensei, saya jadi suka bahasa Jepang."],["B","これからも 頑張[がんば]って ね。","Teruslah berusaha ya."]]},
+{"id":"h80","tema":"kereta","judul":"Meminta tas dipindahkan dari kursi","vocab":[["席[せき]","kursi"],["荷物[にもつ]","tas bawaan"],["どかす","menyingkirkan"],["座[すわ]っても いいですか","boleh saya duduk?"],["膝[ひざ]の 上[うえ]","di pangkuan"],["すみません","permisi, maaf"]],
+ "dialog":[["A","すみません、この 席[せき]、空[あ]いて いますか。","Permisi, apakah kursi ini kosong?"],["B","あ、すみません。荷物[にもつ]を どかしますね。","Ah, maaf. Saya pindahkan tasnya."],["A","ありがとうございます。座[すわ]っても いいですか。","Terima kasih. Boleh saya duduk?"],["B","どうぞ。","Silakan."]]},
+{"id":"h81","tema":"stasiun","judul":"Bertanya jam kereta ke petugas","vocab":[["時間[じかん]","waktu"],["何分[なんぷん]","berapa menit"],["発車[はっしゃ]","keberangkatan"],["次[つぎ]の 電車[でんしゃ]","kereta berikutnya"],["間[ま]に合[あ]う","sempat"],["遅[おく]れて います","terlambat"]],
+ "dialog":[["A","すみません、次[つぎ]の 電車[でんしゃ]は 何時[なんじ]に 来[き]ますか。","Permisi, kereta berikutnya datang jam berapa?"],["B","八時[はちじ]十五分[じゅうごふん]に 発車[はっしゃ]します。","Berangkat jam 8.15."],["A","間[ま]に合[あ]うかな…。ありがとうございます。","Sempat tidak ya... Terima kasih."],["B","まだ 五分[ごふん]ありますよ。","Masih ada lima menit."]]},
+{"id":"h82","tema":"kafe","judul":"Melihat foto di kafe","vocab":[["写真[しゃしん]","foto"],["見[み]せて","tunjukkan"],["旅行[りょこう]","perjalanan"],["景色[けしき]","pemandangan"],["楽[たの]しかった","menyenangkan"],["今度[こんど]","lain kali"]],
+ "dialog":[["A","旅行[りょこう]の 写真[しゃしん]、見[み]せて！","Tunjukkan foto perjalananmu!"],["B","いいよ。これ、富士山[ふじさん]。","Boleh. Ini Gunung Fuji."],["A","わあ、景色[けしき]が きれい！","Wah, pemandangannya indah!"],["B","楽[たの]しかったよ。今度[こんど]は 一緒[いっしょ]に 行[い]こう。","Seru banget. Lain kali pergi bersama ya."]]}
+]
