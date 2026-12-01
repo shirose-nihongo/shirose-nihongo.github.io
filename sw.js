@@ -1,5 +1,5 @@
 /* Service worker: network-first, cache fallback */
-// v595 — Kaiwa 会話 (js/kaiwa.js, css/kaiwa.css, data/kaiwa/kaiwa.json): percakapan umum bergambar, di luar tema SSW.
+// v596 — Kaiwa 会話 (js/kaiwa.js, css/kaiwa.css, data/kaiwa/kaiwa.json + kaiwa-ssw.json): percakapan bergambar, umum dan SSW (terpisah).
 // v513 — landing: bagian Fitur jadi gambar besar + teks singkat, tanpa demo interaktif.
 // v512 — Berlangganan: harga 1 bulan / 3 bulan (2,5x) / lifetime + harga coret 5x, section Harga di landing.
 // v471 — Silabus Harian (js/silabus-harian.js, css/silabus.css, data/silabus/*): target per hari + ujian bertingkat.
@@ -18,7 +18,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v595";
+const CACHE = "shirose-nihongo-v596";
 const AUDIO = "shirose-audio-v1";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
@@ -59,6 +59,7 @@ const CORE = [
   "./js/kaiwa.js",
   "./css/kaiwa.css",
   "./data/kaiwa/kaiwa.json",
+  "./data/kaiwa/kaiwa-ssw.json",
   "./data/kana.json",
   "./data/kana-baca.json",
   "./data/kana-strokes.json",

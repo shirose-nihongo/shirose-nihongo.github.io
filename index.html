@@ -1489,7 +1489,7 @@ html{overflow-x:hidden;}
 <link rel="stylesheet" href="./css/shirose-extra.css?v=20261116m"/>
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
-<link rel="stylesheet" href="./css/kaiwa.css?v=20261201a"/>
+<link rel="stylesheet" href="./css/kaiwa.css?v=20261201b"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261128e"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261124h"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261130a"/>
@@ -1601,7 +1601,7 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
-import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261201a";
+import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261201b";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
 import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261130e";
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261205b";
@@ -2488,8 +2488,9 @@ const _parentOf = (path) => {
   if (n === "jft-ujian" || n === "jft-tryout") return "jft";
   if (n === "jft-paket" && /^(try|sim)/.test(slug)) return "jft-tryout";
   if (n.startsWith("jft-")) return "jft-ujian";
-  if (n === "kana" || n === "kaiwa") return "pilih-level";
+  if (n === "kana" || n === "kaiwa" || n === "kaiwa-ssw") return "pilih-level";
   if (n === "kaiwa-lihat") return "kaiwa";
+  if (n === "kaiwa-ssw-lihat") return "kaiwa-ssw";
   if (n === "anki" || n === "pelajaran") return "pilih-level";
   if (n.startsWith("kana-")) return "kana";
   return null;
@@ -2814,7 +2815,7 @@ function renderCharaOrbital(){
 // Halaman yang boleh dibuka sebelum memilih level.
 // Rute kana berdiri sendiri (tidak butuh level JLPT) → boleh dibuka sebelum memilih level.
 const BEBAS_PILIH_LEVEL = new Set(["pilih-level","jft","login","masuk","daftar","profile",
-  "kana","kana-baca","kana-aturan","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres","kaiwa","kaiwa-lihat",
+  "kana","kana-baca","kana-aturan","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres","kaiwa","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat",
   "ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-progres",
   ...MENSETSU_PUBLIC, ...DECK_PUBLIC]);
 const _KEY_PILIH = "shirose-level-dipilih";   // sessionStorage: uid yang sudah memilih di sesi ini
@@ -2870,6 +2871,13 @@ function renderPilihLevel(){
         <span class="jpname">Kaiwa · Percakapan umum</span>
         <span class="desc">Belajar percakapan sehari-hari lewat gambar: kosakata terkait dan contoh dialog dengan suara. Di luar tema SSW.</span>
         <span class="st">Tanpa pilih level</span>
+      </button>`;
+  const kartuKaiwaSsw = `
+      <button class="jlpt-card ssw" data-kanji="職" onclick="route('kaiwa-ssw')">
+        <span class="lv">会話 SSW</span>
+        <span class="jpname">Kaiwa SSW · Percakapan kerja</span>
+        <span class="desc">Percakapan tempat kerja bergambar untuk kaigo, pabrik, konstruksi, dll.: kosakata kerja dan contoh dialog dengan suara.</span>
+        <span class="st">Terpisah dari Kaiwa umum</span>
       </button>`;
   // JFT: bila tidak ada akses sama sekali → kartu gelap & terkunci sejak awal (tidak bisa dibuka). SSW tetap bisa dimasuki (siswa bisa melihat pulau-pulaunya).
   const jftBuka = state.siswa?.aksesJft !== false && ["ir0","ir1","ir2"].some(l => state.siswa?.aksesJftLevel?.[l] !== false);
@@ -2932,7 +2940,7 @@ function renderPilihLevel(){
         <h1>${nama ? `Halo, ${nama}! ` : ""}Pilih level JLPT</h1>
         <p>Semua materi, hafalan, dan ujian akan mengikuti level yang kamu pilih.</p>
       </div>
-      <div class="jlpt-grid">${cards}${kartuJft}${kartuKana}${kartuKaiwa}${kartuSsw}${kartuMensetsu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
+      <div class="jlpt-grid">${cards}${kartuJft}${kartuKana}${kartuKaiwa}${kartuKaiwaSsw}${kartuSsw}${kartuMensetsu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
         <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>

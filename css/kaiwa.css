@@ -46,3 +46,20 @@
 .kw-nofuri rt{display:none;} .kw-notr .kw-id{display:none;}
 .kw-nav{display:flex; justify-content:space-between; gap:10px; margin-top:18px;} .kw-nav .btn{max-width:48%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 @media (max-width:560px){ .kw-line{max-width:100%;} .kw-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .kw-card-b h3{font-size:14.5px;} }
+
+/* ---- tab pindah Umum / SSW + aksen SSW (dibedakan: amber, bukan pink) ---- */
+.kw-tabs{display:flex; gap:8px; margin:2px 0 6px; padding:5px; background:var(--navy-2); border:1px solid var(--border); border-radius:16px;}
+.kw-tab{flex:1; border:0; background:transparent; color:var(--gray); font:inherit; font-size:14.5px; font-weight:700; padding:10px 8px; border-radius:12px; cursor:pointer; transition:background .15s,color .15s;}
+.kw-tab.on{background:var(--pink); color:#fff;} .kw-tab.ssw.on{background:#f59e0b; color:#1a1405;}
+.kw-ssw{--kw-acc:#f59e0b; --kw-acc-l:#fbbf24;}
+.kw-ssw .kw-head .jp{color:var(--kw-acc-l);}
+.kw-ssw .kw-chip:hover{border-color:var(--kw-acc);} .kw-ssw .kw-chip.on{background:var(--kw-acc); border-color:var(--kw-acc); color:#1a1405;}
+.kw-ssw .kw-card:hover{border-color:var(--kw-acc); box-shadow:0 0 24px rgba(245,158,11,.25);}
+.kw-ssw .kw-tag{background:rgba(245,158,11,.16); color:var(--kw-acc-l);}
+.kw-ssw .kw-crumbs a{color:var(--kw-acc-l);}
+.kw-ssw .kw-v:hover{border-color:var(--kw-acc);}
+.kw-ssw .kw-opt.on{background:rgba(245,158,11,.18); border-color:var(--kw-acc);} .kw-ssw .kw-opt.play{background:var(--kw-acc); border-color:var(--kw-acc); color:#1a1405;}
+.kw-ssw .kw-who{background:var(--kw-acc); color:#1a1405;} .kw-ssw .kw-line.r .kw-who{background:var(--cyan,#22d3ee); color:#0d1024;}
+.kw-ssw .kw-line.on .kw-bub{border-color:var(--kw-acc); box-shadow:0 0 16px rgba(245,158,11,.3);}
+.kw-ssw .kw-sec{border-top:3px solid var(--kw-acc);}
+.kw-ssw .kw-nav .btn:not(.ghost){background:var(--kw-acc); color:#1a1405;} .kw-ssw .kw-nav .btn.ghost{border-color:var(--kw-acc);}
