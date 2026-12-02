@@ -202,3 +202,12 @@
 .cbt .jft-bigemo{font-size:72px;line-height:1.2;text-align:center;background:#f4f8f5;border:1.5px solid #c9d6ce;border-radius:6px;padding:10px;margin-bottom:12px}
 .cbt .jft-adegan{border:1.5px solid #8a9b91!important;border-radius:6px!important}
 .jft-foto{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px;border-radius:6px;border:1.5px solid #8a9b91}
+
+/* jeda & lanjut ujian */
+.jft-timerbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.jft-timerbox .btn.sm{padding:6px 10px;font-size:13px}
+.cbt .cbt-waktu{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cbt .cbt-waktu .cbt-jeda{border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:3px;padding:2px 9px;font:inherit;font-size:13px;cursor:pointer}
+.jft-jeda{text-align:center;padding:28px 16px;max-width:460px;margin:20px auto}
+.jft-jeda-ic{font-size:44px;line-height:1}
+.jft-jeda-t{font:800 40px/1.2 ui-monospace,monospace;margin:10px 0}
