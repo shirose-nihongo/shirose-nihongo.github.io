@@ -14,7 +14,7 @@
 import {
   initSswCore, esc, rich, plain, spoken, shuffle, seeded, isGuru, loadBidang, bidangBySlug, loadPack, getProgress, touch, flush, logAct,
   babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
-} from "./ssw-core.js?v=20261130e";
+} from "./ssw-core.js?v=20261202a";
 import { islandSVG, buildingSVG, bldFor } from "./ssw-art.js?v=20261118k";
 
 
@@ -522,20 +522,21 @@ async function renderRank([slug]) {
   const g = await gate(slug); if (g.err) return g.err;
   const { b } = g;
   await getProgress(slug);
-  if (!isGuru()) { syncRank(slug); await new Promise(r => setTimeout(r, 4300)); }
-  let rows = []; try { rows = await loadRank(slug); } catch (e) { console.warn(e); }
   const me = uidNow(), my = (FB.getSiswaDoc && FB.getSiswaDoc()) || {};
-  const list = RANK_SCOPE === "kelas" && my.kelas ? rows.filter(r => r.kelas === my.kelas) : rows;
+  if (!isGuru()) { try { await FB.syncMyLeaderboard?.(); } catch (e) {} }
+  let list = []; try { list = await loadRank(RANK_SCOPE === "kelas" && my.kelas ? my.kelas : ""); } catch (e) { console.warn(e); }
+  try { window.lbSetList && window.lbSetList(list); } catch (e) {}
   const medal = ["🥇", "🥈", "🥉"];
-  const pod = list.slice(0, 3).map((r, i) => `<div class="sw-pod p${i + 1} ${r.uid === me ? "me" : ""}"><div class="m">${medal[i]}</div><b>${esc(r.nama)}</b><small>${esc(r.kelas || "")}</small><span>${Number(r.poin) || 0} poin</span></div>`).join("");
+  const av = (r) => `<span class="lb-av" onclick="lbProfil('${esc(r.uid)}')" title="Lihat karakter">${(window.lbAvatar && window.lbAvatar(r)) || "👤"}</span>`;
+  const pod = list.slice(0, 3).map((r, i) => `<div class="sw-pod p${i + 1} ${r.uid === me ? "me" : ""}"><div class="m">${medal[i]}</div>${av(r)}<b>${esc(r.nama)}</b><small>${esc(r.kelas || "")}</small><span>${(Number(r.score) || 0).toLocaleString("id-ID")} XP</span></div>`).join("");
   const idx = list.findIndex(r => r.uid === me);
-  const rowsHtml = list.slice(0, 50).map((r, i) => `<li class="${r.uid === me ? "me" : ""}"><span class="n">${i + 1}</span><span class="nm"><b>${esc(r.nama)}</b><small>${esc(r.kelas || "")} · baca ${Number(r.rinci?.baca) || 0} · kartu ${Number(r.rinci?.kartu) || 0} · kuis ${Number(r.rinci?.kuis) || 0}</small></span><span class="pt">${Number(r.poin) || 0}</span></li>`).join("");
+  const rowsHtml = list.map((r, i) => `<li class="${r.uid === me ? "me" : ""}"><span class="n">${i + 1}</span>${av(r)}<span class="nm"><b>${esc(r.nama)}${r.uid === me ? " (Kamu)" : ""}</b><small>${r.kelas ? esc(r.kelas) + " · " : ""}${esc(r.meta || "")}</small></span><span class="pt">${(Number(r.score) || 0).toLocaleString("id-ID")}</span></li>`).join("");
   return wrap(`${crumbs([{ t: "SSW", go: "route('ssw')" }, { t: esc(b.nama), go: `route('ssw-peta/${slug}')` }, { t: "Leaderboard" }])}
-    <div class="sw-head compact"><div class="jp">ランキング</div><h1>🏆 Leaderboard ${esc(b.nama)}</h1>
+    <div class="sw-head compact"><div class="jp">ランキング</div><h1>🏆 Leaderboard</h1>
       <p>${idx >= 0 ? `Peringkatmu: <b>#${idx + 1}</b> dari ${list.length}` : (isGuru() ? "Mode guru: tidak ikut peringkat." : "Belajar dulu untuk masuk peringkat.")}</p></div>
     <div class="sw-seg sm" style="max-width:320px;margin:0 auto 12px"><button class="${RANK_SCOPE === "semua" ? "on" : ""}" onclick="SSW.rankScope('${slug}','semua')">Semua</button><button class="${RANK_SCOPE === "kelas" ? "on" : ""}" onclick="SSW.rankScope('${slug}','kelas')">Kelasku${my.kelas ? "" : " (belum ada)"}</button></div>
     ${list.length ? `<div class="sw-podium">${pod}</div><ol class="sw-rank">${rowsHtml}</ol>` : '<div class="sw-panel sw-center"><p class="sw-muted">Belum ada data peringkat.</p></div>'}
-    <div class="sw-attr">Poin = subbab dibaca ×10 + kartu dikuasai ×2 (+3 bila kuasa) + skor terbaik tiap kuis ×0,5.</div>`);
+    <div class="sw-attr">Satu peringkat untuk semua: XP total dari JLPT, JFT, SSW, dan mensetsu. Diperbarui sekali sehari. Ketuk avatar untuk melihat karakter.</div>`);
 }
 
 /* ============================== KUIS ============================== */

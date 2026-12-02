@@ -902,12 +902,27 @@ export function setBentuk(b) {
 }
 export const MATA_LIST = MATA;
 let _cid = 0;
-function bentukkan(inner, b) {   // tiga pita (kepala / badan / kaki) masing-masing diskalakan lebarnya terhadap garis tengah
+function bentukkan(inner, b) {
+  /* Kepala / badan / kaki diskalakan lebarnya terhadap garis tengah. Peralihan antar bagian dibuat MULUS
+   * (irisan tipis 2px dengan skala bertahap di leher & pinggul) supaya dagu, bahu, ujung baju dan kaki
+   * tidak lagi terpotong lurus seperti sebelumnya. Isi karakter digambar sekali (defs) lalu dipakai ulang lewat <use>. */
   if (b.wajah === 1 && b.badan === 1 && b.kaki === 1) return inner;
-  const n = ++_cid, T = (v) => `translate(200 0) scale(${v} 1) translate(-200 0)`;
-  const band = (id, y, h, v) => `<clipPath id="bk${n}${id}"><rect x="-300" y="${y}" width="1000" height="${h}"/></clipPath>`;
-  const use = (id, v) => `<g clip-path="url(#bk${n}${id})"><g transform="${T(v)}">${inner}</g></g>`;
-  return `<defs>${band("h", -300, 472, 0)}${band("b", 172, 173, 0)}${band("k", 345, 400, 0)}</defs>${use("h", b.wajah)}${use("b", b.badan)}${use("k", b.kaki)}`;
+  const n = ++_cid, T = (v) => `translate(200 0) scale(${v.toFixed(4)} 1) translate(-200 0)`;
+  const Z1 = [168, 200], Z2 = [338, 368], ST = 2, TOP = -400, BOT = 900;
+  const lerp = (a, c, t) => a + (c - a) * t, hal = (t) => t * t * (3 - 2 * t);
+  const sl = []; let defs = "", uses = "", k = 0;
+  const add = (y0, y1, v) => sl.push([y0, y1, v]);
+  add(TOP, Z1[0], b.wajah);
+  for (let y = Z1[0]; y < Z1[1]; y += ST) add(y, y + ST, lerp(b.wajah, b.badan, hal((y + ST / 2 - Z1[0]) / (Z1[1] - Z1[0]))));
+  add(Z1[1], Z2[0], b.badan);
+  for (let y = Z2[0]; y < Z2[1]; y += ST) add(y, y + ST, lerp(b.badan, b.kaki, hal((y + ST / 2 - Z2[0]) / (Z2[1] - Z2[0]))));
+  add(Z2[1], BOT, b.kaki);
+  for (const [y0, y1, v] of sl) {
+    const id = `bk${n}_${k++}`, ov = 0.6;   // tumpang tindih tipis agar tidak ada garis celah
+    defs += `<clipPath id="${id}"><rect x="-400" y="${y0 - (y0 === TOP ? 0 : ov)}" width="1200" height="${y1 - y0 + (y0 === TOP ? 0 : ov) + (y1 === BOT ? 0 : ov)}"/></clipPath>`;
+    uses += `<g clip-path="url(#${id})"><use href="#bkc${n}" transform="${T(v)}"/></g>`;
+  }
+  return `<defs><g id="bkc${n}">${inner}</g>${defs}</defs>${uses}`;
 }
 
 /* ====== Render the full character given equipped state ====== */

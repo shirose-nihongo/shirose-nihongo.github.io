@@ -530,6 +530,8 @@ html{overflow-x:hidden;}
 .lb-row:hover{transform:translateX(4px);}
 .lb-rank{font-family:var(--font-jp); font-size:26px; font-weight:800; min-width:48px; text-align:center;}
 .lb-user{flex:1; min-width:0;}
+.lb-av{flex:none; width:46px; height:46px; border-radius:50%; overflow:hidden; background:rgba(255,255,255,.08); border:2px solid var(--border); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:22px;}
+.lb-av svg{width:100%; height:100%; display:block;}
 .lb-name{font-weight:800; font-size:15px; color:var(--white); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .lb-meta{font-size:11px; color:var(--gray); margin-top:2px;}
 .lb-score{text-align:right; min-width:80px;}
@@ -1490,7 +1492,7 @@ html{overflow-x:hidden;}
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261202a"/>
-<link rel="stylesheet" href="./css/ssw.css?v=20261128e"/>
+<link rel="stylesheet" href="./css/ssw.css?v=20261202a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261124h"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261206a"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261126c"/>
@@ -1584,7 +1586,7 @@ html{overflow-x:hidden;}
 <script type="module">
 import { panduanRute, pilihPanduan } from "./js/panduan.js";
 window.pilihPanduan = pilihPanduan;
-import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261129a";
+import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261202a";
 import Chibi from "./js/chibi.js?v=20261125h";
 window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
@@ -1593,7 +1595,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261119i";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261130a";
+import * as FB from "./js/firebase-sync.js?v=20261202a";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261129a";
 import SV from "./js/voice.js?v=20261109c";
 import { initSaveData } from "./js/save-data.js?v=20261118a";
@@ -1603,7 +1605,7 @@ import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261201b";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261130e";
+import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261202a";
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261208a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261129b";
@@ -6617,8 +6619,7 @@ async function renderAchievements(){
 async function renderLeaderboard(){
   if (!state.user) return `<div class="panel"><h2>🏆 Leaderboard</h2><div class="empty"><div class="emoji">🔒</div>Login dulu untuk lihat ranking.<br><button class="btn" onclick="showAuthModal()">Masuk</button></div></div>`;
 
-  const kind = ["weekly","monthly"].includes(state._lbKind) ? "global" : (state._lbKind || "global");
-  const chip = (k, label) => `<button class="lb-chip ${kind===k?'on':''}" onclick="lbSetKind('${k}')">${label}</button>`;
+  const kind = "global";   // satu leaderboard gabungan: JLPT + JFT + SSW + mensetsu
 
   // Fetch list for the chosen kind (robust).
   await FB.syncMyLeaderboard?.();
@@ -6630,9 +6631,7 @@ async function renderLeaderboard(){
   state._lbList = list;
   const _demoLb = FB.isDemoKelas?.(myKelas);
 
-  const scoreLabel = kind === "global" ? "XP total"
-                   : kind.startsWith("jlpt-") ? "XP"
-                   : "Aktivitas";
+  const scoreLabel = "XP total";
 
   const row = (u, i) => {
     const rankColor = i===0?'var(--gold)':i===1?'#c0c0c0':i===2?'#cd7f32':'var(--gray)';
@@ -6640,6 +6639,7 @@ async function renderLeaderboard(){
     return `
       <div class="lb-row lb-tap ${isMe?'me':''}" onclick="lbProfil('${u.uid}')" role="button" tabindex="0" title="Lihat karakter">
         <div class="lb-rank" style="color:${rankColor};">#${i+1}</div>
+        <span class="lb-av">${window.lbAvatar(u) || "👤"}</span>
         <div class="lb-user">
           <div class="lb-name">${_escapeHtml(u.nama)}${isMe?' <span style="color:var(--pink); font-size:11px;">(Kamu)</span>':''}</div>
           <div class="lb-meta">${u.kelas?`${_escapeHtml(u.kelas)} · `:''}${_escapeHtml(u.meta||'')}</div>
@@ -6653,22 +6653,13 @@ async function renderLeaderboard(){
     <div class="panel">
       <h2>🏆 Leaderboard</h2>
       ${_demoLb ? `<div style="background:rgba(255,193,7,.12); border:1px solid rgba(255,193,7,.45); border-radius:10px; padding:9px 12px; margin-bottom:12px; font-size:12.5px; line-height:1.5;">ℹ️ <b>Akun demo</b> tidak masuk leaderboard, dan karaktermu tidak ditampilkan ke siswa lain. Kamu tetap bisa melihat ranking siswa reguler di sini.</div>` : ""}
-      <p style="color:var(--gray); font-size:13px; margin-bottom:12px;">${scope==="kelas" ? `Ranking kelas ${myKelas}` : "Ranking lintas kelas"} berdasarkan pembelajaran valid. <b>Ketuk nama</b> untuk melihat karakternya 👀</p>
+      <p style="color:var(--gray); font-size:13px; margin-bottom:12px;">${scope==="kelas" ? `Ranking kelas ${myKelas}` : "Ranking lintas kelas"} berdasarkan total XP semua belajar. <b>Ketuk nama</b> untuk melihat karakternya 👀</p>
       ${myKelas ? `<div class="lb-tabs">
         <button class="lb-chip ${scope==='kelas'?'on':''}" onclick="lbSetScope('kelas')">🏫 Kelas Saya</button>
         <button class="lb-chip ${scope==='all'?'on':''}" onclick="lbSetScope('all')">🌍 Semua Kelas</button>
       </div>` : ""}
 
-      <div class="lb-tabs">
-        ${chip("global",  "🌐 Total")}
-      </div>
-      <div class="lb-tabs" style="margin-top:6px;">
-        ${chip("jlpt-n5", "N5")}
-        ${chip("jlpt-n4", "N4")}
-        ${chip("jlpt-n3", "N3")}
-        ${chip("jlpt-n2", "N2")}
-        ${chip("jlpt-n1", "N1")}
-      </div>
+      <p style="color:var(--gray-dim); font-size:11.5px; margin:-4px 0 4px;">Satu peringkat untuk semua: XP gabungan JLPT, JFT, SSW &amp; mensetsu. Diperbarui sekali sehari.</p>
 
       ${list.length ? `
         <div class="lb-list">
@@ -6684,12 +6675,23 @@ async function renderLeaderboard(){
     </div>
   `;
 }
+/* Avatar kecil (kepala chibi) untuk baris leaderboard: dari data di baris itu sendiri, tanpa baca Firestore lagi. */
+window.lbAvatar = (u) => {
+  try {
+    let a = u && u.av;
+    if (u && u.uid === state.user?.uid) { const k = state.siswa?.karakter || {}; a = { eq: k.equipped, sk: k.skinTone, hc: k.hairColor, b: k.body || getBody(), bt: k.bentuk || getBentuk() }; }
+    if (!a) return "";
+    return Chibi.chibiSvg({ equipped: a.eq, skinTone: a.sk, hairColor: a.hc, body: a.b || "male", bentuk: a.bt }, "netral").replace('viewBox="0 -52 220 376"', 'viewBox="6 -18 208 208"');
+  } catch (e) { return ""; }
+};
+window.lbSetList = (list) => { state._lbList = list || []; };
 /* Profil di leaderboard: karakter yang sedang dipakai orang itu (besar) + versi chibi senang / biasa / sedih. */
 window.lbProfil = async (uid) => {
   const u = (state._lbList || []).find(x => x.uid === uid) || {};
   let kar = null;
   if (uid === state.user?.uid) { const k = state.siswa?.karakter || {}; kar = { eq: k.equipped, sk: k.skinTone, hc: k.hairColor, b: k.body || getBody(), bt: k.bentuk || getBentuk() }; }
-  else kar = await (FB.getKarakterLb ? FB.getKarakterLb(uid) : null);
+  else if (u.av) kar = u.av;   // sudah ada di baris leaderboard (0 baca tambahan)
+  else kar = await (FB.getKarakterLb ? FB.getKarakterLb(uid) : null);   // baris lama tanpa avatar
   const esc2 = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
   let body = `<div class="empty" style="padding:24px 8px;"><div class="emoji">🫥</div>Karakter ${esc2(u.nama || "ini")} belum dibagikan.<br><small style="color:var(--gray-dim);">Muncul setelah dia membuka aplikasi lagi.</small></div>`;
   if (kar) {

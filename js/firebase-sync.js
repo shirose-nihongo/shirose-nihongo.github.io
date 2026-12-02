@@ -2344,7 +2344,7 @@ export async function leaderboard(level, topN = 20) {
  * Hanya level & poin. Ditulis siswa sendiri tiap dapat XP; dibaca dengan limit(20) / satu kelas. */
 const _lbCache = new Map();           // key -> {t, data}
 const LB_TTL = 60000;                 // 1 menit
-const LVLS = ["n5","n4","n3","n2","n1"];
+const LVLS = ["n5","n4","n3","n2","n1","ir0","ir1","ir2"];   // SEMUA XP digabung: JLPT + JFT (XP SSW & mensetsu ikut masuk ke level aktif)
 let _lbMine = null;                   // cache dokumen lb milik sendiri
 export function clearLeaderboardCache(){ _lbCache.clear(); }
 
@@ -2448,20 +2448,34 @@ const AGG_TTL = 24 * 3600e3;
 async function _aggTulis(path, uid, row) {
   try { await setDoc(doc(db, ...path), { rows: { [uid]: row }, upd: serverTimestamp() }, { merge: true }); } catch (e) { console.warn("agg tulis gagal:", e.message); }
 }
+/* Leaderboard dibaca MAKSIMAL SEKALI SEHARI per perangkat (1 baca). Selama itu yang tampil adalah salinan terakhir di perangkat. */
+function _aggCache(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
 async function _aggBaca(path, paksa) {
   const key = "shirose-agg:" + path.join("/");
-  if (!paksa) { try { const c = JSON.parse(localStorage.getItem(key) || "null"); if (c && Date.now() - c.t < AGG_TTL) return c.rows; } catch (e) {} }
-  const snap = await getDoc(doc(db, ...path));
-  const rows = snap.exists() ? (snap.data().rows || {}) : null;
-  if (rows) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), rows })); } catch (e) {} }
-  return rows;
+  const c = _aggCache(key);
+  if (!paksa && c && Date.now() - c.t < AGG_TTL) return c.rows;
+  try {
+    const snap = await getDoc(doc(db, ...path));
+    const rows = snap.exists() ? (snap.data().rows || {}) : null;
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), rows: rows || {} })); } catch (e) {}
+    return rows;
+  } catch (e) { if (c && c.rows) return c.rows; throw e; }   // offline / ditolak → pakai salinan lama
 }
-const _lbRow = (d) => ({ n: String(d.nama || "Anonim").slice(0, 60), k: String(d.kelas || "").slice(0, 40), t: Number(d.total) || 0, x: d.xp || {}, lv: Number(d.lv) || 1 });
+/* Avatar ringkas untuk baris leaderboard: { e: item terpasang (tanpa "none"), s: kulit, h: warna rambut, b: badan, t: bentuk }. */
+function _avRingkas(k) {
+  if (!k) return null;
+  const e = {}; for (const [kk, v] of Object.entries(k.equipped || {})) if (v && v !== "none") e[kk] = String(v).slice(0, 40);
+  return { e, s: k.skinTone || "light", h: k.hairColor || null, b: k.body || "male", t: k.bentuk || null };
+}
+const _avMine = () => (currentUser && currentSiswaDoc && !isDemoKelas(currentSiswaDoc.kelas)) ? _avRingkas(currentSiswaDoc.karakter) : null;
+const _lbRow = (d, av) => { const r = { n: String(d.nama || "Anonim").slice(0, 60), k: String(d.kelas || "").slice(0, 40), t: Number(d.total) || 0, x: d.xp || {}, lv: Number(d.lv) || 1 }; const a = av === undefined ? _avMine() : av; if (a) r.a = JSON.parse(JSON.stringify(a)); return r; };
 /** Guru: isi dokumen gabungan dari data lama (lb/* dan ssw_rank/*). Sekali jalan; aman diulang. */
 export async function bangunLeaderboardGabungan() {
   if (!userIsGuru()) throw new Error("Hanya guru");
   const lb = await getDocs(collection(db, "lb"));
-  const rows = {}; lb.docs.forEach(d => { const x = d.data(); if (x && x.uid) rows[x.uid] = _lbRow(x); });
+  const avs = {}; try { (await getDocs(collection(db, "lbk"))).docs.forEach(d => { const x = d.data(); avs[d.id] = _avRingkas({ equipped: x.eq, skinTone: x.sk, hairColor: x.hc, body: x.b, bentuk: x.bt }); }); } catch (e) { console.warn("avatar lbk:", e.message); }
+  try { const lama = await getDoc(doc(db, "lb_agg", "global")); if (lama.exists()) for (const [u, r] of Object.entries(lama.data().rows || {})) if (r && r.a && !avs[u]) avs[u] = r.a; } catch (e) {}
+  const rows = {}; lb.docs.forEach(d => { const x = d.data(); if (x && x.uid) rows[x.uid] = _lbRow(x, avs[x.uid] || null); });
   await setDoc(doc(db, "lb_agg", "global"), { rows, upd: serverTimestamp() });
   const sr = await getDocs(collection(db, "ssw_rank"));
   const per = {}; sr.docs.forEach(d => { const x = d.data(); if (x && x.uid && x.slug) (per[x.slug] = per[x.slug] || {})[x.uid] = { n: x.nama || "Siswa", k: x.kelas || "", p: Number(x.poin) || 0, r: x.rinci || {} }; });
@@ -2484,44 +2498,35 @@ export async function pastikanLeaderboardGabungan() {
   } catch (e) { console.warn("paket soal cek gagal (rules soal_paket/kategori_index belum dipasang?):", e.message); }
 }
 
-// kind: "global" | "jlpt-n5".."jlpt-n1". kelas (opsional) membatasi ke satu kelas.
+// Satu leaderboard untuk semua (JLPT + JFT + SSW + mensetsu): skor = total XP gabungan. kind tidak lagi per level.
+// Baris: { uid, nama, kelas, score, meta, av:{eq,sk,hc,b,bt}|null }. kelas (opsional) membatasi ke satu kelas.
 export async function leaderboardAdvanced(kind = "global", topN = 20, kelas = "") {
-  const key = kind + "|" + (kelas || "*") + "|" + topN;
+  const key = "global|" + (kelas || "*") + "|" + topN;
   const hit = _lbCache.get(key);
   if (hit && Date.now() - hit.t < LB_TTL) return hit.data;
-  // Utama: dokumen gabungan (1 baca, cache 6 jam). Cadangan: cara lama bila belum tersedia.
-  try {
-    const rows = await _aggBaca(["lb_agg", "global"]);
-    if (rows && Object.keys(rows).length) {
-      const lvl = kind.startsWith("jlpt-") ? kind.slice(5) : "";
-      const me = currentUser?.uid, mine = _lbMine;
-      const all = Object.entries(rows).map(([uid, r]) => ({ uid, ...r }));
-      if (me && mine) { const r = all.find(x => x.uid === me); const m = { uid: me, ..._lbRow(mine) }; if (r) Object.assign(r, { t: Math.max(r.t, m.t), x: { ...r.x, ...m.x } }); }
-      const result = all
-        .filter(r => !kelas || r.k === kelas)
-        .map(r => ({ uid: r.uid, nama: r.n || "Anonim", kelas: r.k || "", score: lvl ? (Number((r.x || {})[lvl]) || 0) : (Number(r.t) || 0), meta: "Lv " + (r.lv || 1) }))
-        .filter(r => r.score > 0 && !isDemoKelas(r.kelas))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, topN);
-      _lbCache.set(key, { t: Date.now(), data: result });
-      return result;
-    }
-  } catch (e) { console.warn("lb gabungan gagal, pakai cara lama:", e.message); }
-  try {
-    const field = kind.startsWith("jlpt-") ? "xp." + kind.slice(5) : "total";
-    const base = collection(db, "lb");
-    // Per kelas: satu kelas kecil -> urut di klien (tanpa indeks gabungan). Semua kelas: orderBy + limit.
-    const snap = await getDocs(kelas ? query(base, where("kelas", "==", kelas))
-                                     : query(base, orderBy(field, "desc"), limit(topN)));
-    const get = d => field === "total" ? (d.total || 0) : (d.xp?.[field.slice(3)] || 0);
-    const result = snap.docs.map(x => x.data())
-      .map(d => ({ uid: d.uid, nama: d.nama || "Anonim", kelas: d.kelas || "", score: get(d), meta: "Lv " + (d.lv || 1) }))
-      .filter(r => r.score > 0 && !isDemoKelas(r.kelas))   // siswa kelas demo disembunyikan dari ranking
-      .sort((a,b) => b.score - a.score)
-      .slice(0, topN);
-    _lbCache.set(key, { t: Date.now(), data: result });
-    return result;
-  } catch (e) { console.warn("leaderboardAdvanced failed:", e.message); return []; }
+  let rows = null;
+  try { rows = await _aggBaca(["lb_agg", "global"]); } catch (e) { console.warn("lb gabungan gagal:", e.message); }
+  if (!rows || !Object.keys(rows).length) {
+    // Dokumen gabungan belum dibangun guru: baca 100 teratas SEKALI lalu simpan di perangkat 24 jam (bukan tiap buka).
+    try {
+      const snap = await getDocs(query(collection(db, "lb"), orderBy("total", "desc"), limit(100)));
+      rows = {}; snap.docs.forEach(d => { const x = d.data(); if (x && x.uid) rows[x.uid] = { n: x.nama || "Anonim", k: x.kelas || "", t: Number(x.total) || 0, x: x.xp || {}, lv: Number(x.lv) || 1 }; });
+      try { localStorage.setItem("shirose-agg:lb_agg/global", JSON.stringify({ t: Date.now(), rows })); } catch (e) {}
+    } catch (e) { console.warn("leaderboard gagal:", e.message); return []; }
+  }
+  const me = currentUser?.uid, mine = _lbMine;
+  const all = Object.entries(rows).map(([uid, r]) => ({ uid, ...r }));
+  if (me && mine) { const r = all.find(x => x.uid === me); if (r) Object.assign(r, { t: Math.max(r.t, Number(mine.total) || 0) }); }
+  if (me) { const r = all.find(x => x.uid === me), av = _avMine(); if (r && !r.a && av) r.a = av; }
+  const result = all
+    .filter(r => !kelas || r.k === kelas)
+    .map(r => ({ uid: r.uid, nama: r.n || "Anonim", kelas: r.k || "", score: Number(r.t) || 0, meta: "Lv " + (r.lv || 1),
+      av: r.a ? { eq: r.a.e || {}, sk: r.a.s, hc: r.a.h || undefined, b: r.a.b || "male", bt: r.a.t || undefined } : null }))
+    .filter(r => r.score > 0 && !isDemoKelas(r.kelas))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, topN);
+  _lbCache.set(key, { t: Date.now(), data: result });
+  return result;
 }
 
 /* ========== MISI HARIAN ========== */

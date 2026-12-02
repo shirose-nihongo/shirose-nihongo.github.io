@@ -308,15 +308,17 @@ service cloud.firestore {
     // Leaderboard ringkas (level & poin saja): siswa terdaftar membaca; siswa hanya menulis dokumennya sendiri.
     match /lb/{uid} {
       allow read: if terdaftar();
-      // XP di leaderboard tidak boleh melebihi XP asli di gami/{level}; total = jumlah N5–N1.
+      // XP di leaderboard tidak boleh melebihi XP asli di gami/{level}; total = jumlah SEMUA level (JLPT N5–N1 + JFT ir0–ir2; sudah termasuk XP SSW & mensetsu).
       allow create, update: if (signedIn() && aktif() && uid == me()
           && request.resource.data.uid == me()
           && request.resource.data.keys().hasOnly(['uid', 'nama', 'kelas', 'xp', 'total', 'lv', 'upd'])
           && teksAman(request.resource.data.get('nama', ''), 60) && teksAman(request.resource.data.get('kelas', ''), 40)
-          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1'])
+          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1', 'ir0', 'ir1', 'ir2'])
           && xpLbOk('n5') && xpLbOk('n4') && xpLbOk('n3') && xpLbOk('n2') && xpLbOk('n1')
+          && xpLbOk('ir0') && xpLbOk('ir1') && xpLbOk('ir2')
           && request.resource.data.total == request.resource.data.xp.get('n5', 0) + request.resource.data.xp.get('n4', 0)
              + request.resource.data.xp.get('n3', 0) + request.resource.data.xp.get('n2', 0) + request.resource.data.xp.get('n1', 0)
+             + request.resource.data.xp.get('ir0', 0) + request.resource.data.xp.get('ir1', 0) + request.resource.data.xp.get('ir2', 0)
           && request.resource.data.lv is number && request.resource.data.lv >= 1 && request.resource.data.lv <= 500)
           || isGuru();
       allow delete: if isGuru();
@@ -327,7 +329,8 @@ service cloud.firestore {
     function barisLbOk() {
       let r = request.resource.data.rows[me()];
       let d = get(/databases/$(database)/documents/lb/$(me())).data;
-      return r.keys().hasOnly(['n', 'k', 't', 'x', 'lv'])
+      return r.keys().hasOnly(['n', 'k', 't', 'x', 'lv', 'a'])
+        && (!('a' in r.keys()) || (r.a is map && r.a.keys().size() <= 8))
         && teksAman(r.get('n', ''), 60) && teksAman(r.get('k', ''), 40)
         && r.get('t', 0) == d.total && r.get('x', {}) == d.xp && r.get('lv', 1) == d.lv;
     }

@@ -434,3 +434,7 @@ body.sw-figopen{padding-bottom:62vh;}
 body.bk-focus .topbar,body.bk-focus #sw-aa,body.bk-focus .bk-zbar,body.bk-focus .guru-link,body.bk-focus .fab,body.bk-focus #sw-langfloat{display:none!important}
 body.bk-focus .sw-book-top{top:0!important}
 #bk-focus-restore{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:950;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,19,48,.75);color:#fff;font-size:18px;opacity:.7;cursor:pointer}
+
+.lb-av{flex:none; width:46px; height:46px; border-radius:50%; overflow:hidden; background:rgba(255,255,255,.1); border:2px solid var(--border-light); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:22px; margin:0 auto;}
+.lb-av svg{width:100%; height:100%; display:block;}
+.sw-pod .lb-av{width:56px; height:56px;}
