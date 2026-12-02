@@ -4,6 +4,8 @@ Cara pakai: buka Gemini, tempel **satu prompt** (satu blok), tunggu hasilnya (1 
 
 Setelah semua grid ada di satu folder: `python3 tools/jft_potong.py FOLDER_GRID FOLDER_HASIL` lalu `python3 tools/jft_gambar.py FOLDER_HASIL`.
 
+# Ronde 1 · kerjakan 2 prompt (2 render = 8 gambar) saja dulu, jangan lebih
+
 ## G76 · isi: e01, e02, e03, e04
 
 ```
@@ -27,6 +29,8 @@ Dialog tiap panel (untuk mengecek kecocokan gambar):
 - **TOP-RIGHT e06** (Rumah): Mencari kamar sewa di biro properti. — A「駅から 近い 部屋を 探して いるんですが。」 / B「この 部屋は 駅から 歩いて 五分です。」 / A「家賃は いくらですか。」 / B「管理費を 入れて、六万円です。」
 - **BOTTOM-LEFT e07** (Sosial): Mengajak rekan makan siang bersama. — A「おなかが すきましたね。いっしょに ひるごはんを 食べませんか。」 / B「いいですね。どこに 行きますか。」 / A「駅の 前の ラーメン屋は どうですか。」 / B「いいですね。行きましょう。」
 - **BOTTOM-RIGHT e08** (Tetangga): Saling mengucapkan selamat tahun baru dengan tetangga. — A「あけまして おめでとうございます。」 / B「あけまして おめでとうございます。今年も よろしく お願いします。」 / A「こちらこそ、よろしく お願いします。」 / B「寒いので、風邪に 気を つけて くださいね。」
+
+# Ronde 2 · kerjakan 2 prompt (2 render = 8 gambar) saja dulu, jangan lebih
 
 ## G78 · isi: e09, e10, e11, e12
 

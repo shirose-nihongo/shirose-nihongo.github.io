@@ -46,6 +46,7 @@ md = ['# Prompt Gemini · Hyougen bergambar (grid 2x2, 4 gambar per render)', ''
       'Setelah semua grid ada di satu folder: `python3 tools/jft_potong.py FOLDER_GRID FOLDER_HASIL` lalu `python3 tools/jft_gambar.py FOLDER_HASIL`.', '']
 for gi in range(0, len(semua), 4):
     L = semua[gi:gi + 4]; gid = f'G{nomor + gi // 4:02d}'; peta[gid] = [f"jft-{s['id']}" for s in L]
+    if (gi // 4) % 2 == 0: md += [f'# Ronde {gi // 8 + 1} · kerjakan 2 prompt (2 render = 8 gambar) saja dulu, jangan lebih', '']
     isi = GRID + ' '.join(f'{POS[i]} ({i + 1}): {s["prompt"]}' for i, s in enumerate(L))
     md += [f'## {gid} · isi: ' + ', '.join(s['id'] for s in L), '', '```', isi, '```', '',
            'Dialog tiap panel (untuk mengecek kecocokan gambar):'] + [f'- **{POS[i]} {s["id"]}** ({s["tema"]}): {s["adegan"]} — ' + ' / '.join(f'{d[0]}「{d[1]}」' for d in s["dialog"]) for i, s in enumerate(L)] + ['']
