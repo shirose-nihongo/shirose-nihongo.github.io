@@ -182,6 +182,12 @@ service cloud.firestore {
         && (pn == null || (pn.opsi is list && pn.opsi.size() <= 5)));
     }
     function gamiXp(l)   { return get(/databases/$(database)/documents/siswa/$(me())/gami/$(l)).data.get('xp', 0); }
+    // Poin SSW di leaderboard: maks 300.000; pertama kali maks 20.000 (sama dengan batas lama ssw_rank), sesudahnya naik maks 5.000 per pembaruan.
+    function xpSswOk()   {
+      let v = request.resource.data.xp.get('ssw', 0);
+      let lama = resource == null ? 0 : resource.data.xp.get('ssw', 0);
+      return v is number && v >= 0 && v <= 300000 && (v <= lama || v <= (lama == 0 ? 20000 : lama + 5000));
+    }
     function xpLbOk(l)   { let v = request.resource.data.xp.get(l, 0); return v is number && v >= 0 && (v == 0 || v <= gamiXp(l)); }
 
     // ---------- /siswa/{uid} : profil akun ----------
@@ -315,12 +321,13 @@ service cloud.firestore {
           && request.resource.data.uid == me()
           && request.resource.data.keys().hasOnly(['uid', 'nama', 'kelas', 'xp', 'total', 'lv', 'upd'])
           && teksAman(request.resource.data.get('nama', ''), 60) && teksAman(request.resource.data.get('kelas', ''), 40)
-          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1', 'ir0', 'ir1', 'ir2'])
+          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1', 'ir0', 'ir1', 'ir2', 'ssw'])
           && xpLbOk('n5') && xpLbOk('n4') && xpLbOk('n3') && xpLbOk('n2') && xpLbOk('n1')
           && xpLbOk('ir0') && xpLbOk('ir1') && xpLbOk('ir2')
+          && xpSswOk()
           && request.resource.data.total == request.resource.data.xp.get('n5', 0) + request.resource.data.xp.get('n4', 0)
              + request.resource.data.xp.get('n3', 0) + request.resource.data.xp.get('n2', 0) + request.resource.data.xp.get('n1', 0)
-             + request.resource.data.xp.get('ir0', 0) + request.resource.data.xp.get('ir1', 0) + request.resource.data.xp.get('ir2', 0)
+             + request.resource.data.xp.get('ir0', 0) + request.resource.data.xp.get('ir1', 0) + request.resource.data.xp.get('ir2', 0) + request.resource.data.xp.get('ssw', 0)
           && request.resource.data.lv is number && request.resource.data.lv >= 1 && request.resource.data.lv <= 500)
           || isGuru();
       allow delete: if isGuru();

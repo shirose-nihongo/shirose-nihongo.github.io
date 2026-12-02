@@ -10,7 +10,7 @@
  * Furigana memakai tanda 漢字[かんじ] seperti modul lain.
  * ===================================================================== */
 
-import { kaiwaUmumBoleh, kaiwaBidangBoleh, loadKelasAkses } from "./ssw-core.js?v=20261202b";
+import { kaiwaUmumBoleh, kaiwaBidangBoleh, loadKelasAkses } from "./ssw-core.js?v=20261202c";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rb = (s) => esc(s).replace(/([一-鿿々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>").replace(/\[([^\]]+)\]/g, "");

@@ -276,6 +276,7 @@ export async function syncCards(P, vocab, force) {
 export function touch(slug) {
   const e = PS[slug]; if (!e) return;
   e.P.u = Date.now(); LS.set(LKEY(slug), e.P); syncRank(slug);
+  try { if (!isGuru() && FB && FB.setSswPoin) FB.setSswPoin(slug, points(e.P).poin); } catch (err) {}   // poin SSW ikut total leaderboard gabungan
   clearTimeout(_timers[slug]); _timers[slug] = setTimeout(() => flush(slug), 60000);   // tiap 60 dtk; keluar/pindah tab tetap langsung simpan
 }
 export async function flush(slug) {

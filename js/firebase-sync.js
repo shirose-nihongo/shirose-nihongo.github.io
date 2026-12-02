@@ -2349,15 +2349,20 @@ export async function leaderboard(level, topN = 20) {
  * Hanya level & poin. Ditulis siswa sendiri tiap dapat XP; dibaca dengan limit(20) / satu kelas. */
 const _lbCache = new Map();           // key -> {t, data}
 const LB_TTL = 60000;                 // 1 menit
-const LVLS = ["n5","n4","n3","n2","n1","ir0","ir1","ir2"];   // SEMUA XP digabung: JLPT + JFT (XP SSW & mensetsu ikut masuk ke level aktif)
+const LVLS = ["n5","n4","n3","n2","n1","ir0","ir1","ir2"];
+const LB_KEYS = [...LVLS, "ssw"];   // "ssw" = poin belajar SSW (subbab dibaca + kartu + kuis), ikut diakumulasi ke total
+/* Poin SSW per bidang disimpan di perangkat (diisi ssw-core.touch); jumlahnya masuk leaderboard bersama XP. */
+const _sswPKey = () => "shirose-sswpoin:" + (currentUser?.uid || "x");
+export function setSswPoin(slug, poin) { try { const m = JSON.parse(localStorage.getItem(_sswPKey()) || "{}") || {}; m[slug] = Math.max(0, Math.round(Number(poin) || 0)); localStorage.setItem(_sswPKey(), JSON.stringify(m)); } catch (e) {} }
+const _sswPoinLokal = () => { try { return Math.min(300000, Object.values(JSON.parse(localStorage.getItem(_sswPKey()) || "{}") || {}).reduce((t, v) => t + (Number(v) || 0), 0)); } catch (e) { return 0; } };   // SEMUA XP digabung: JLPT + JFT (XP SSW & mensetsu ikut masuk ke level aktif)
 let _lbMine = null;                   // cache dokumen lb milik sendiri
 export function clearLeaderboardCache(){ _lbCache.clear(); }
 
 const _bersih = (t, n) => String(t == null ? "" : t).replace(/[<>"`]/g, "").slice(0, n);
 function _lbNama(){ return _bersih(_isOwnerEmail(currentUser?.email) ? BRAND_NAME : (currentSiswaDoc?.nama || "Anonim"), 60) || "Anonim"; }
 function _lbBuild(xp0, lv){
-  const xp = {}; LVLS.forEach(l => { const v = Math.max(0, Math.round(Number(xp0 && xp0[l]) || 0)); if (v) xp[l] = v; });
-  const total = LVLS.reduce((t,l) => t + (xp[l]||0), 0);
+  const xp = {}; LB_KEYS.forEach(l => { const v = Math.max(0, Math.round(Number(xp0 && xp0[l]) || 0)); if (v) xp[l] = v; });
+  const total = LB_KEYS.reduce((t,l) => t + (xp[l]||0), 0);
   return { uid: currentUser.uid, nama: _lbNama(), kelas: _bersih(currentSiswaDoc?.kelas, 40),
            xp, total, lv: lv || 1, upd: Date.now() };
 }
@@ -2370,17 +2375,19 @@ async function _lbPush(xpMap, lvVal){
   try {
     if (!currentUser || isDemoKelas(currentSiswaDoc?.kelas)) return;   // akun demo tidak masuk leaderboard
     const o = _lbHariGet();
+    const sp = _sswPoinLokal(); if (sp > 0) xpMap = { ...(xpMap || {}), ssw: sp };
     o.xp = { ...(o.xp || {}), ...(xpMap || {}) }; o.lv = Math.max(o.lv || 1, lvVal || 1);
     if (o.hari === _ymdLocal()) { _lbHariSet(o); return; }   // sudah update hari ini
     if (!_lbMine){ const g = await getDoc(doc(db, "lb", currentUser.uid)); _lbMine = g.exists() ? g.data() : { xp:{}, lv:1 }; }
     const xp = { ...(_lbMine.xp||{}), ...o.xp };
+    if (_lbMine.xp && _lbMine.xp.ssw > (xp.ssw || 0)) xp.ssw = _lbMine.xp.ssw;
     let d = _lbBuild(xp, Math.max(_lbMine.lv||1, o.lv));
     try { await setDoc(doc(db, "lb", currentUser.uid), d); }
     catch (e) {
       if (!_ditolak(e)) throw e;
       // XP di perangkat beda dengan server → pakai XP asli dari gami/{level}
       const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", currentUser.uid, "gami", l)).catch(() => null)));
-      const asli = {}; let lv = 1; gs.forEach((g, i) => { if (g && g.exists()) { asli[LVLS[i]] = Number(g.data().xp) || 0; lv = Math.max(lv, Number(g.data().level_karakter) || 1); } });
+      const asli = { ssw: Math.min(20000, Number(_lbMine?.xp?.ssw) || 0) }; let lv = 1; gs.forEach((g, i) => { if (g && g.exists()) { asli[LVLS[i]] = Number(g.data().xp) || 0; lv = Math.max(lv, Number(g.data().level_karakter) || 1); } });
       d = _lbBuild(asli, Math.min(500, lv));
       await setDoc(doc(db, "lb", currentUser.uid), d);
     }
@@ -2416,6 +2423,7 @@ export async function syncMyLeaderboard(){
     const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", currentUser.uid, "gami", l)).catch(() => null)));
     const xp = {}; let lv = 1;
     gs.forEach((g, i) => { if (g && g.exists()){ const d = g.data(); xp[LVLS[i]] = d.xp || 0; lv = Math.max(lv, d.level_karakter || 1); } });
+    const sp = _sswPoinLokal(); if (sp > 0) xp.ssw = Math.max(sp, Number(_lbMine?.xp?.ssw) || 0);
     const d = _lbBuild(xp, lv);
     if (d.total === 0) return;
     await setDoc(doc(db, "lb", currentUser.uid), d);
@@ -2428,13 +2436,15 @@ export async function syncMyLeaderboard(){
 export async function backfillLeaderboard(){
   const snap = await getDocs(collection(db, "siswa"));
   let n = 0;
+  const sswSum = {}; try { (await getDocs(collection(db, "ssw_rank"))).docs.forEach(x => { const r = x.data(); if (r && r.uid) sswSum[r.uid] = (sswSum[r.uid] || 0) + (Number(r.poin) || 0); }); } catch (e) { console.warn("ssw_rank:", e.message); }
   await Promise.all(snap.docs.map(async d => {
     const sd = d.data();
     if ((sd.role || "student") !== "student") return;
     const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", d.id, "gami", l)).catch(() => null)));
     const xp = {}; let lv = 1;
     gs.forEach((g, i) => { if (g && g.exists()){ const x = g.data(); xp[LVLS[i]] = x.xp || 0; lv = Math.max(lv, x.level_karakter || 1); } });
-    const total = LVLS.reduce((t,l) => t + (xp[l]||0), 0);
+    if (sswSum[d.id]) xp.ssw = Math.min(300000, Math.round(sswSum[d.id]));
+    const total = LB_KEYS.reduce((t,l) => t + (xp[l]||0), 0);
     if (!total) return;
     await setDoc(doc(db, "lb", d.id), { uid: d.id, nama: sd.nama || "Anonim", kelas: sd.kelas || "", xp, total, lv, upd: Date.now() });
     n++;
