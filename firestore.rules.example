@@ -38,11 +38,13 @@ service cloud.firestore {
     // ----- Kode unik membership (koleksi kode/{KODE}, dibuat guru, sekali pakai) -----
     function kodePath(k)  { return /databases/$(database)/documents/kode/$(k); }
     function hariPaket(p) { return p == '1' ? 30 : (p == '3' ? 90 : 0); }
+    // (Rules TIDAK punya math.max → pakai pembandingan manual.)
+    function dasarWaktu(dasar) { return dasar > request.time.toMillis() ? dasar : request.time.toMillis(); }
     function sampaiSesuai(d, p, dasar) {
       return p == 'permanen' ? d.get('memberSampai', null) == null
         : (d.get('memberSampai', null) is number
-           && d.memberSampai >= math.max(request.time.toMillis(), dasar) + hariPaket(p) * 86400000 - 3600000
-           && d.memberSampai <= math.max(request.time.toMillis(), dasar) + hariPaket(p) * 86400000 + 3600000);
+           && d.memberSampai >= dasarWaktu(dasar) + hariPaket(p) * 86400000 - 3600000
+           && d.memberSampai <= dasarWaktu(dasar) + hariPaket(p) * 86400000 + 3600000);
     }
     function aksesSamaKode(d, k) {
       return d.get('aksesLevel', {}).get('n5', false) == k.get('aksesLevel', {}).get('n5', false)
