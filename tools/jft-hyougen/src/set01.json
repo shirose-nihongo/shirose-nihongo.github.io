@@ -1,0 +1,72 @@
+[
+{"id":"e01","lv":"ir0","tema":"Belanja","adegan":"Pembeli bertanya harga tomat di toko sayur, penjual menjawab.",
+ "prompt":"A Japanese greengrocer shop interior, a middle-aged female customer holding a small basket points at a crate of red tomatoes, a smiling male shopkeeper in an apron stands behind the vegetable display and holds up one finger. Crates of vegetables, warm daylight.",
+ "dialog":[["A","すみません、この トマトは いくらですか。","Permisi, tomat ini berapa harganya?"],["B","ひとつ 百円です。","Seratus yen satu."],["A","じゃ、五つ ください。","Kalau begitu, minta lima."],["B","ありがとうございます。五百円です。","Terima kasih. Lima ratus yen."]],
+ "soal":[
+  {"blank":1,"pre":"Pembeli menanyakan harga satu tomat.","o":[["ひとつ 百円です。","Seratus yen satu.","Benar: menjawab harga."],["三時に 来て ください。","Datanglah jam tiga.","Salah: ditanya harga, bukan waktu."],["あそこに あります。","Ada di sana.","Salah: ditanya harga, bukan tempat."]],"a":0,"n":"Pertanyaan いくら dijawab dengan harga."},
+  {"blank":2,"pre":"Pembeli memutuskan membeli lima tomat.","o":[["五つ ください。","Minta lima.","Benar: pola 〜を ください untuk memesan."],["五つ ありがとうございます。","Lima, terima kasih.","Salah: ini bukan cara memesan barang."],["五つ いりません。","Tidak perlu lima.","Salah: bertentangan dengan jawaban penjual yang menyebut total harga."]],"a":0,"n":"Memesan barang: 〜を ください."}
+ ]},
+{"id":"e02","lv":"ir0","tema":"Kantor","adegan":"Karyawan meminjam pena dari rekan di meja kantor.",
+ "prompt":"A Japanese office desk scene, a young male employee leans slightly toward a female colleague seated at her desk, she is holding out a ballpoint pen toward him with a friendly smile. Laptop, notebooks, soft daylight from a window.",
+ "dialog":[["A","すみません、ペンを 貸して もらえませんか。","Maaf, bisa pinjamkan pena?"],["B","はい、どうぞ。","Ya, silakan."],["A","ありがとうございます。すぐ 返します。","Terima kasih. Segera saya kembalikan."],["B","いつでも いいですよ。","Kapan saja boleh."]],
+ "soal":[
+  {"blank":0,"pre":"Ingin meminjam pena dari rekan.","o":[["ペンを 貸して もらえませんか。","Bisa pinjamkan pena?","Benar: permintaan meminjam yang sopan."],["ペンを 買って ください。","Tolong belikan pena.","Salah: ini menyuruh membeli, bukan meminjam."],["ペンは どこですか。","Penanya di mana?","Salah: hanya bertanya lokasi; jawaban はい、どうぞ menunjukkan pena diberikan."]],"a":0,"n":"Meminjam: 〜て もらえませんか."},
+  {"blank":2,"pre":"Setelah menerima pena yang dipinjamkan.","o":[["すぐ 返します。","Segera saya kembalikan.","Benar: janji mengembalikan."],["もう いりません。","Sudah tidak perlu.","Salah: pena baru saja diterima."],["どうぞ お先に。","Silakan duluan.","Salah: dipakai saat mempersilakan orang lain jalan lebih dulu."]],"a":0,"n":"Setelah meminjam: すぐ 返します."}
+ ]},
+{"id":"e03","lv":"ir1","tema":"Wisata","adegan":"Turis meminta orang lain memotret mereka di tempat wisata.",
+ "prompt":"A Japanese tourist spot with an old castle in the background, a young couple stands on the left holding out a smartphone toward a friendly passerby on the right who is about to take their photo. Cherry blossoms, blue sky.",
+ "dialog":[["A","すみません、写真を 撮って いただけませんか。","Maaf, bisa tolong memotret kami?"],["B","いいですよ。ここを 押せば いいですか。","Boleh. Tinggal tekan di sini?"],["A","はい、お願いします。","Ya, tolong."],["B","はい、チーズ。撮れましたよ。","Cheese. Sudah terambil."]],
+ "soal":[
+  {"blank":0,"pre":"Meminta orang yang lewat memotretkan.","o":[["写真を 撮って いただけませんか。","Bisakah Anda memotret kami?","Benar: permintaan sopan."],["写真を 見せて ください。","Tolong tunjukkan foto.","Salah: itu meminta melihat foto."],["写真は きれいですね。","Fotonya bagus ya.","Salah: ini pujian, bukan permintaan."]],"a":0,"n":"Minta tolong sopan: 〜て いただけませんか."},
+  {"blank":1,"pre":"Orang yang dimintai tolong menanyakan cara memakai ponsel.","o":[["ここを 押せば いいですか。","Tinggal tekan di sini?","Benar: menanyakan cara mengambil foto."],["ここは 禁煙ですか。","Apakah di sini dilarang merokok?","Salah: tidak berkaitan dengan memotret."],["ここで 待って います。","Saya menunggu di sini.","Salah: tidak menanyakan cara memakai ponsel."]],"a":0,"n":"Menanyakan cara: 〜ば いいですか."}
+ ]},
+{"id":"e04","lv":"ir0","tema":"Transportasi","adegan":"Bertanya cara membeli tiket di mesin tiket stasiun.",
+ "prompt":"Inside a Japanese train station ticket area, a female traveler with a small suitcase stands next to a ticket vending machine and looks at a male station staff member in uniform who points at the machine's buttons helpfully. Fare map board above (no readable text).",
+ "dialog":[["A","すみません、新宿までの 切符は どう 買いますか。","Maaf, bagaimana membeli tiket ke Shinjuku?"],["B","まず ここを 押して、お金を 入れて ください。","Pertama tekan sini, lalu masukkan uang."],["A","三百円ですか。","Tiga ratus yen?"],["B","はい、そうです。","Ya, benar."]],
+ "soal":[
+  {"blank":1,"pre":"Petugas menjelaskan cara memakai mesin.","o":[["まず ここを 押して、お金を 入れて ください。","Pertama tekan sini, lalu masukkan uang.","Benar: menjelaskan langkah membeli tiket."],["まず 電車に 乗って ください。","Naiklah kereta dulu.","Salah: membeli tiket harus sebelum naik."],["まず お茶を 飲んで ください。","Minumlah teh dulu.","Salah: tidak berhubungan dengan pertanyaan."]],"a":0,"n":"Menjelaskan langkah: まず〜て、〜て ください."},
+  {"blank":2,"pre":"Memastikan harga tiket; dijawab はい、そうです.","o":[["三百円ですか。","Tiga ratus yen?","Benar: pertanyaan konfirmasi, cocok dijawab はい、そうです。"],["三百円 ください。","Minta tiga ratus yen.","Salah: ini permintaan, bukan konfirmasi."],["三百円でした。","Tadi tiga ratus yen.","Salah: pernyataan lampau, tidak dijawab はい、そうです。"]],"a":0,"n":"Konfirmasi: 〜ですか."}
+ ]},
+{"id":"e05","lv":"ir1","tema":"Bandara","adegan":"Menitipkan bagasi di konter check-in bandara.",
+ "prompt":"A Japanese airport check-in counter, a young male traveler with a large suitcase on the baggage scale hands a passport to a female airline ground staff member in uniform who is smiling and reaching for it. Bright terminal interior.",
+ "dialog":[["A","荷物を 預けたいんですが。","Saya ingin menitipkan bagasi."],["B","パスポートを 見せて ください。","Tolong tunjukkan paspor."],["A","はい、これです。","Ya, ini."],["B","荷物は 二十キロ 以内で お願いします。","Bagasi mohon dalam batas 20 kg."]],
+ "soal":[
+  {"blank":0,"pre":"Datang ke konter untuk menitipkan koper.","o":[["荷物を 預けたいんですが。","Saya ingin menitipkan bagasi.","Benar: menyatakan keperluan."],["荷物を 取りに 来ました。","Saya datang mengambil bagasi.","Salah: itu mengambil, bukan menitipkan."],["荷物が 重いですね。","Bagasinya berat ya.","Salah: hanya komentar, tidak menyatakan keperluan."]],"a":0,"n":"Menyatakan keperluan: 〜たいんですが."},
+  {"blank":1,"pre":"Petugas meminta dokumen sebelum memproses bagasi.","o":[["パスポートを 見せて ください。","Tolong tunjukkan paspor.","Benar: dijawab はい、これです。"],["お荷物を 持って 帰って ください。","Silakan bawa pulang bagasinya.","Salah: bertentangan dengan permintaan menitipkan."],["ここで 写真を 撮って ください。","Silakan foto di sini.","Salah: tidak sesuai situasi check-in."]],"a":0,"n":"Meminta dokumen: 〜を 見せて ください."}
+ ]},
+{"id":"e06","lv":"ir2","tema":"Rumah","adegan":"Mencari kamar sewa di biro properti.",
+ "prompt":"A small Japanese real estate agency office, a young male customer sits at a counter across from a female agent who shows him a printed floor plan sheet (no readable text) and a photo of an apartment. Brochures, a window with street view.",
+ "dialog":[["A","駅から 近い 部屋を 探して いるんですが。","Saya mencari kamar yang dekat dari stasiun."],["B","この 部屋は 駅から 歩いて 五分です。","Kamar ini 5 menit jalan kaki dari stasiun."],["A","家賃は いくらですか。","Sewanya berapa?"],["B","管理費を 入れて、六万円です。","Termasuk biaya pengelolaan, enam puluh ribu yen."]],
+ "soal":[
+  {"blank":1,"pre":"Agen menawarkan kamar yang sesuai permintaan 'dekat stasiun'.","o":[["この 部屋は 駅から 歩いて 五分です。","Kamar ini lima menit jalan dari stasiun.","Benar: menjawab syarat dekat stasiun."],["この 部屋は 昨日 掃除しました。","Kamar ini kemarin dibersihkan.","Salah: tidak menjawab syarat jarak."],["この 部屋は 犬が いません。","Di kamar ini tidak ada anjing.","Salah: tidak berkaitan dengan jarak."]],"a":0,"n":"Menjawab syarat: jarak dari stasiun."},
+  {"blank":2,"pre":"Pelanggan ingin tahu biaya sewa; dijawab dengan angka.","o":[["家賃は いくらですか。","Sewanya berapa?","Benar: dijawab dengan jumlah uang."],["家賃を 払いました。","Saya sudah membayar sewa.","Salah: pernyataan lampau, tidak dijawab dengan harga."],["家賃は 安く ありません。","Sewanya tidak murah.","Salah: bukan pertanyaan harga."]],"a":0,"n":"Menanyakan harga: いくらですか."}
+ ]},
+{"id":"e07","lv":"ir0","tema":"Sosial","adegan":"Mengajak rekan makan siang bersama.",
+ "prompt":"Two Japanese coworkers, one man and one woman in business casual, stand near office elevators at lunchtime; the man gestures invitingly toward the exit with a smile, the woman looks pleased. Bright office lobby, lunch-hour mood.",
+ "dialog":[["A","おなかが すきましたね。いっしょに ひるごはんを 食べませんか。","Sudah lapar ya. Mau makan siang bersama?"],["B","いいですね。どこに 行きますか。","Boleh. Kita ke mana?"],["A","駅の 前の ラーメン屋は どうですか。","Bagaimana kedai ramen depan stasiun?"],["B","いいですね。行きましょう。","Boleh. Ayo."]],
+ "soal":[
+  {"blank":0,"pre":"Mengajak rekan makan siang.","o":[["いっしょに ひるごはんを 食べませんか。","Mau makan siang bersama?","Benar: ajakan sopan, dijawab いいですね。"],["ひるごはんを 食べました。","Saya sudah makan siang.","Salah: pernyataan, bukan ajakan."],["ひるごはんは おいしいです。","Makan siangnya enak.","Salah: bukan ajakan."]],"a":0,"n":"Mengajak: 〜ませんか."},
+  {"blank":2,"pre":"Mengusulkan tempat makan.","o":[["駅の 前の ラーメン屋は どうですか。","Bagaimana kedai ramen depan stasiun?","Benar: usulan tempat, dijawab いいですね。"],["駅の 前に ラーメン屋が ありました。","Dulu ada kedai ramen di depan stasiun.","Salah: pernyataan lampau, bukan usulan."],["駅の 前で 待って います。","Saya menunggu di depan stasiun.","Salah: bukan usulan tempat makan."]],"a":0,"n":"Mengusulkan: 〜は どうですか."}
+ ]},
+{"id":"e08","lv":"ir1","tema":"Tetangga","adegan":"Saling mengucapkan selamat tahun baru dengan tetangga.",
+ "prompt":"A Japanese residential entrance in winter, a young man in a coat bows slightly to a smiling elderly neighbor woman in a cardigan standing at her doorway; a pine-and-bamboo New Year decoration (kadomatsu) beside the door, light snow on the ground.",
+ "dialog":[["A","あけまして おめでとうございます。","Selamat tahun baru."],["B","あけまして おめでとうございます。今年も よろしく お願いします。","Selamat tahun baru. Mohon kerja samanya tahun ini juga."],["A","こちらこそ、よろしく お願いします。","Saya juga, mohon kerja samanya."],["B","寒いので、風邪に 気を つけて くださいね。","Dingin, jaga kesehatan ya."]],
+ "soal":[
+  {"blank":1,"pre":"Membalas ucapan tahun baru dari tetangga.","o":[["今年も よろしく お願いします。","Mohon kerja samanya tahun ini juga.","Benar: ungkapan khas tahun baru."],["おやすみなさい。","Selamat tidur.","Salah: ucapan sebelum tidur."],["いってきます。","Saya berangkat.","Salah: ucapan saat berangkat dari rumah."]],"a":0,"n":"Tahun baru: 今年も よろしく お願いします."},
+  {"blank":3,"pre":"Cuaca sangat dingin; tetangga menunjukkan perhatian.","o":[["風邪に 気を つけて","jaga agar tidak masuk angin","Benar: sesuai cuaca dingin."],["窓を 閉めないで","jangan tutup jendela","Salah: tidak masuk akal saat dingin."],["冷たい 水を たくさん 飲んで","minumlah banyak air dingin","Salah: bertentangan dengan cuaca dingin."]],"a":0,"n":"Cuaca dingin: 風邪に 気を つけて."}
+ ]},
+{"id":"e09","lv":"ir2","tema":"Makan","adegan":"Memesan minuman di izakaya bersama rekan.",
+ "prompt":"A cozy Japanese izakaya interior in the evening, two coworkers (a man and a woman) sit at a wooden table with small dishes; the man looks at a menu while the woman politely holds up a hand to decline alcohol and points to a glass of oolong tea on another table. Warm paper lanterns.",
+ "dialog":[["A","とりあえず、ビールで いいですか。","Untuk awal, bir saja ya?"],["B","すみません、私は お酒が 飲めないので、ウーロン茶を お願いします。","Maaf, saya tidak bisa minum alkohol, jadi tolong teh oolong."],["A","わかりました。すみません、ビールと ウーロン茶を ください。","Baik. Permisi, minta bir dan teh oolong."],["B","お待たせしました。乾杯しましょう。","Terima kasih sudah menunggu. Mari bersulang."]],
+ "soal":[
+  {"blank":1,"pre":"Menolak bir dengan sopan karena tidak minum alkohol.","o":[["私は お酒が 飲めない","saya tidak bisa minum alkohol","Benar: alasan memilih teh oolong."],["私は 今日 誕生日だ","hari ini saya ulang tahun","Salah: tidak menjelaskan kenapa memilih teh."],["私は ウーロン茶が 好きじゃない","saya tidak suka teh oolong","Salah: bertentangan, karena ia memesan teh oolong."]],"a":0,"n":"Alasan: 〜ので."},
+  {"blank":2,"pre":"Memanggil staf untuk memesan minuman.","o":[["ビールと ウーロン茶を ください。","Minta bir dan teh oolong.","Benar: memesan."],["ビールと ウーロン茶を 飲みました。","Sudah minum bir dan teh oolong.","Salah: pernyataan lampau, bukan pesanan."],["ビールと ウーロン茶は ありません。","Bir dan teh oolong tidak ada.","Salah: bukan pesanan."]],"a":0,"n":"Memesan: 〜を ください."}
+ ]},
+{"id":"e10","lv":"ir1","tema":"Kereta","adegan":"Tidak sengaja menginjak kaki orang lain di kereta.",
+ "prompt":"Inside a crowded Japanese commuter train, a young man in a jacket looks apologetic with one hand raised near his chest as he glances down toward a middle-aged woman's foot; the woman smiles reassuringly. Hanging straps, window with passing scenery.",
+ "dialog":[["A","あっ、すみません！ 足を 踏んで しまいました。","Ah, maaf! Saya menginjak kaki Anda."],["B","いえ、大丈夫です。","Tidak, tidak apa-apa."],["A","本当に すみません。痛く ありませんか。","Sungguh maaf. Tidak sakit?"],["B","はい、大丈夫ですよ。気に しないで ください。","Ya, tidak apa-apa. Jangan dipikirkan."]],
+ "soal":[
+  {"blank":0,"pre":"Tidak sengaja menginjak kaki penumpang lain.","o":[["足を 踏んで しまいました。","Saya menginjak kaki Anda.","Benar: menyebut kesalahan, 〜て しまいました = tidak sengaja."],["足を 洗って います。","Saya sedang mencuci kaki.","Salah: tidak sesuai situasi."],["足が 速いです。","Kaki saya cepat.","Salah: artinya berlari cepat, bukan menginjak."]],"a":0,"n":"Kesalahan tak sengaja: 〜て しまいました."},
+  {"blank":3,"pre":"Menenangkan orang yang meminta maaf berulang kali.","o":[["気に しないで ください。","Jangan dipikirkan.","Benar: menenangkan lawan bicara."],["ぜひ また 踏んで ください。","Silakan injak lagi.","Salah: tidak wajar."],["早く 帰って ください。","Silakan cepat pulang.","Salah: kasar dan tidak sesuai."]],"a":0,"n":"Menenangkan: 気に しないで ください."}
+ ]}
+]
