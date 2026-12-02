@@ -565,7 +565,7 @@ function renderSoal() {
   const peringatan = J.konfirm ? `<div class="jft-warn">${belum ? `Masih ${belum} soal belum dijawab. ` : "Semua soal terjawab. "}${bagianAkhir ? "Ujian akan dikumpulkan." : "Setelah lanjut, bagian ini tidak bisa dibuka lagi."} <button class="btn ghost" onclick="JFT.batalKonfirm()">Batal</button></div>` : "";
   const judulSek = `${SEK[sek].jp} · ${SEK[sek].nama}`;
   const badan = `${teks}${audio}${gambarSoal(q)}${q.pre ? `<div class="jft-pre">${esc(q.pre)}</div>` : ""}${q.emo && !dengar ? `<div class="jft-bigemo">${q.emo}</div>` : ""}`;
-  const tanya = `<div class="jft-qtext">${rb(q.q)}</div><div class="jft-opts ${picO ? "pics" : ""}">${opsi}</div>`;
+  const tanya = `<div class="jft-qtext">${rb(q.q).replace(/\n/g, "<br>")}</div><div class="jft-opts ${picO ? "pics" : ""}">${opsi}</div>`;
   if (/^(try|sim)\d/.test(J.kode)) return renderCbt({ sek, judulSek, timed, nomor, badan, tanya, dua: !!(q.fl || q.p), posSek, idxSek, peringatan, nav });
   return `
   <div class="jft-wrap">

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tambah pamflet makanan/toko/email baru (lebih susah & mengecoh) ke Dokkai di data/jft/tryout.json.
-Sumber: tools/jft-dokkai/src/makanan-*.json (24 pamflet × 2 soal). Tiap pamflet diberi 2 baris pengisi formal berkanji N3 (noise, bukan jawaban)
-dan menggantikan satu grup 2-soal dokkai di paket ft22–ft45 (1 per paket). Idempoten (penanda 'mk').
+Sumber: tools/jft-dokkai/src/makanan-*.json (45 pamflet × 2 soal). Tiap pamflet diberi 2 baris pengisi formal berkanji N3 (noise, bukan jawaban)
+dan menggantikan satu grup 2-soal dokkai di paket ft01–ft45 (1 per paket). Idempoten (penanda 'mk').
 Sesudahnya jalankan: python3 -I tools/jft_dokkai_kanji.py  (umpan + furigana kanji hafalan)
 Pakai: python3 -I tools/jft-dokkai/build_makanan.py"""
 import copy, glob, json, os, sys
@@ -36,7 +36,7 @@ def buat(i, fx):
                     'penjelasan': {'benar': q['n'], 'opsi': [{'teks': o[0], 'arti': o[1], 'kenapa': o[2]} for o in susun]}, 'fl': copy.deepcopy(fl), 'lv': 'A2'})
     return out
 paket = {p['id']: p for p in T['paket']}
-target = [f'ft{n}' for n in range(45, 21, -1)][:len(spec)]
+target = [f'ft{n:02d}' for n in range(45, 0, -1)][:len(spec)]
 gagal = 0; sudah = 0; dipasang = 0
 for i, (pid, fx) in enumerate(zip(target, spec)):
     p = paket.get(pid)
