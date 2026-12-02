@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Perbaiki Dokkai (reading) di data/jft/tryout.json:
- 1. 11 kalimat pengisi formal (banyak kanji di luar daftar hafalan JFT) → versi sederhana yang hanya memakai kanji hafalan (kanji-ir0/1/2).
- 2. Tambah baris UMPAN (kalimat negasi dengan angka yang digeser) pada pengumuman yang punya angka/tanggal.
- 3. Pengecoh otomatis yang lemah ("bukan keterangan yang tertulis") diganti: umpan, isi baris lain, atau angka yang digeser.
- 4. Kata hafalan (kosakata ir0/1/2 berupa kanji murni & tak ambigu) yang masih ditulis hiragana → kanji + furigana `漢字[かな]`.
-Idempoten. Pakai: python3 -I tools/jft_dokkai_kanji.py [--dry]"""
+"""Perbaiki Dokkai (reading) di data/jft/tryout.json — kalimat pengisi formal (banyak kanji N3) SENGAJA DIPERTAHANKAN sebagai pengecoh:
+ 1. Tambah baris UMPAN (kalimat negasi dengan angka/jam/tanggal yang digeser) pada pengumuman yang punya angka.
+ 2. Pengecoh otomatis yang lemah ("bukan keterangan yang tertulis") diganti: isi baris lain yang sejenis atau angka yang digeser.
+ 3. Kata hafalan (kosakata ir0/1/2 kanji murni & tak ambigu, verba berkelompok) yang masih ditulis hiragana → kanji + furigana `漢字[かな]`.
+Idempoten. Pakai: python3 -I tools/jft_dokkai_kanji.py [--dry] [--show] [--top]"""
 import json, re, sys, collections, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda p: json.load(open(os.path.join(root, p), encoding='utf-8'))
 KJ = re.compile(r'[一-鿿々]'); HIRA = 'ぁ-ゖー'
 K = {x['k'] for f in ('ir0', 'ir1', 'ir2') for x in J(f'data/kanji-{f}.json')}
-FILL = {
+N43 = {x['k'] for f in ('n5', 'n4', 'n3') if os.path.exists(os.path.join(root, f'data/kanji-{f}.json')) for x in J(f'data/kanji-{f}.json')} | K
+FILL_LAMA = {
  "詳細は下記のとおりです。関係する方は必ず目を通してください。": "今日[きょう]の 事[こと]は 下[した]に 書[か]いて あります。みんな 読[よ]んで ください。",
  "平素よりご利用いただき、誠にありがとうございます。以下の内容を必ずご確認ください。": "いつも 使[つか]って いただき、ありがとうございます。下[した]の 話[はなし]を 読[よ]んで ください。",
  "掲載している内容を十分に確認し、間違いのないように御注意ください。": "書[か]いて ある 事[こと]を よく 見[み]て、気[き]を つけて ください。",
@@ -24,9 +24,10 @@ FILL = {
  "お預かりした個人情報は適切に管理し、目的以外には使用いたしません。": "名前[なまえ]や 住[す]んで いる ところは 大切[たいせつ]に 管理[かんり]して、ほかの 事[こと]には 使[つか]いません。",
 }
 # label baris pengisi (banyak kanji di luar daftar hafalan) → hiragana/kanji hafalan
-LABEL = {"ご案内": "あんない", "お知らせ": "おしらせ", "お願い": "おねがい", "概要": "まとめ", "補足": "つけたし", "その他": "そのほか", "用件": "用事[ようじ]",
+LABEL_LAMA = {"ご案内": "あんない", "お知らせ": "おしらせ", "お願い": "おねがい", "概要": "まとめ", "補足": "つけたし", "その他": "そのほか", "用件": "用事[ようじ]",
          "お問い合わせ": "お問[と]い合[あ]わせ", "注意事項": "ちゅうい", "個人情報": "こじんじょうほう"}
-for v in FILL.values():
+FILL = {}; LABEL = {}   # pengisi N3 dipertahankan (pengecoh)
+for v in FILL_LAMA.values():
     bad = [c for c in KJ.findall(v) if c not in K]
     assert not bad, (v, bad)
 # --- kamus kata hafalan: kanji murni, tak ambigu ---
@@ -84,7 +85,7 @@ for f in ('n5', 'n4', 'n3', 'n2', 'n1', 'ir0', 'ir1', 'ir2'):
 BACA = {k: next(iter(v)) for k, v in BACA.items() if len(v) == 1}
 POLA2 = re.compile('|'.join(sorted(map(re.escape, BACA), key=len, reverse=True))) if BACA else None
 def kanakan(s):
-    return POLA2.sub(lambda m: BACA[m.group(0)], s) if (POLA2 and isinstance(s, str)) else s
+    return s   # kanji N3 di luar daftar hafalan sengaja dibiarkan (pengecoh)
 def kanjikan(s):
     s = kanakan(s) if isinstance(s, str) else s
     return POLA.sub(lambda m: f'{KAMUS[m.group(1)]}[{m.group(1)}]', s) if (POLA and isinstance(s, str)) else s
@@ -180,8 +181,8 @@ def metrik():
             seen.add(q['q']); f = q.get('fl') or {}
             s = re.sub(r'\[[^\]]*\]', '', ' '.join([q['q']] + [str(o) for o in q['o']] + [f.get('j', ''), f.get('s', ''), f.get('f', '')] + [x for r in f.get('r', []) for x in r]))
             allk += KJ.findall(s); chars += len(re.findall(r'[ぁ-ゖ゠-ヿ一-鿿々]', s))
-    return len(allk), chars, sum(c in K for c in allk)
-n, ch, ink = metrik()
+    return len(allk), chars, sum(c in K for c in allk), sum(c in N43 for c in allk)
+n, ch, ink, in43 = metrik()
 if '--top' in sys.argv:
     seen, c = set(), collections.Counter()
     for pk in T['paket']:
@@ -191,7 +192,7 @@ if '--top' in sys.argv:
             t = re.sub(r'\[[^\]]*\]', '', ' '.join([q['q']] + [str(o) for o in q['o']] + [f.get('j', ''), f.get('s', ''), f.get('f', '')] + [x for r in f.get('r', []) for x in r]))
             c.update(KJ.findall(t))
     print([(k, v) for k, v in c.most_common() if k not in K][:40])
-print(dict(st)); print(f'kamus {len(KAMUS)} kata · kanji {n} ({100*n/ch:.0f}% huruf) · dalam daftar hafalan JFT {100*ink/n:.0f}%')
+print(dict(st)); print(f'kamus {len(KAMUS)} kata · kanji {n} ({100*n/ch:.0f}% huruf) · dalam daftar hafalan JFT {100*ink/n:.0f}% · hafalan JFT + N5/N4/N3 {100*in43/n:.0f}%')
 # validasi
 for p in T['paket']:
     for q in p['soal']:
