@@ -8,7 +8,7 @@ peta = json.load(open(os.path.join(os.path.dirname(__file__), 'jft_grid.json')))
 masuk, hasil = sys.argv[1], sys.argv[2]
 os.makedirs(hasil, exist_ok=True); n = 0
 for f in sorted(glob.glob(os.path.join(masuk, '*'))):
-    m = re.search(r'(G\d\d)[^/]*\.(png|jpe?g|webp)$', f, re.I)
+    m = re.search(r'(G\d{2,3})[^/]*\.(png|jpe?g|webp)$', f, re.I)
     if not m or m[1].upper() not in peta: continue
     im = Image.open(f).convert('RGB'); w, h = im.size
     gx, gy = round(w * .012), round(h * .012)  # buang garis pemisah
