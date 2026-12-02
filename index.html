@@ -1492,7 +1492,7 @@ html{overflow-x:hidden;}
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261202a"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261128e"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261124h"/>
-<link rel="stylesheet" href="./css/jft.css?v=20261130a"/>
+<link rel="stylesheet" href="./css/jft.css?v=20261206a"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261126c"/>
 <link rel="stylesheet" href="./css/logo.css?v=20261122c"/>
 <link rel="stylesheet" href="./css/themes.css?v=20261128a"/>
@@ -4448,6 +4448,7 @@ function _exitActive(){
   }
   if (n === "kana-hafalan" && window.KC && window.KC.fcActive) { const a = window.KC.fcActive(); return a && { title: "Keluar dari hafalan?", ...a }; }
   if (n === "kana-tes" && window.KC && window.KC.tqActive) { const a = window.KC.tqActive(); return a && { title: "Keluar dari tes?", ...a }; }
+  if (n === "jft-tes" && window.JFT && window.JFT.exitInfo) return window.JFT.exitInfo();
   if (n === "mensetsu-flash" && window.MF && window.MF.active) { const a = window.MF.active(); return a && { title: "Keluar dari flashcard?", ...a }; }
   return null;
 }
@@ -4475,8 +4476,9 @@ window.confirmExit = (info, proceed) => {
       ${info.score ? `<p style="color:var(--gray); margin-bottom:6px;">Skor sementara: ${info.score}</p>` : ""}
       <p style="color:var(--gray); margin-bottom:18px;">${info.note || "Kalau keluar sekarang, sesi ini berhenti dan harus dimulai lagi dari awal."}</p>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn" data-a="stay">Lanjut belajar</button>
-        <button class="btn ghost" data-a="exit">Ya, keluar</button>
+        <button class="btn" data-a="stay">${info.stayLabel || "Lanjut belajar"}</button>
+        ${info.jeda ? '<button class="btn gold" data-a="jeda">⏸ Jeda &amp; keluar</button>' : ""}
+        <button class="btn ghost" data-a="exit">${info.exitLabel || "Ya, keluar"}</button>
       </div>
     </div>`;
   const close = () => { document.removeEventListener("keydown", onKey); wrap.remove(); };
@@ -4485,7 +4487,8 @@ window.confirmExit = (info, proceed) => {
     if (e.target === wrap) return close();
     const a = e.target.closest("[data-a]"); if (!a) return;
     close();
-    if (a.dataset.a === "exit") { window._exitOk = true; try { proceed && proceed(); } finally { window._exitOk = false; } }
+    if (a.dataset.a === "jeda") { try { info.jeda && info.jeda(); } catch (_) {} }
+    if (a.dataset.a === "exit" || a.dataset.a === "jeda") { window._exitOk = true; try { proceed && proceed(); } finally { window._exitOk = false; } }
   });
   document.addEventListener("keydown", onKey);
   document.body.appendChild(wrap);

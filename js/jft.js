@@ -385,7 +385,23 @@ let J = null, _tick = null;
 const _srcLbl = {};   // sumber suara terakhir per nomor soal (label di tombol putar)
 const setSrc = (idx, t) => { _srcLbl[idx] = t; const e = $("jft-src"); if (e) e.textContent = t; };
 const simpanSesi = () => { if (J && J.mode !== "latihan" && !J.selesai) LS.set(SESI_KEY(), J); };
-function pulihSesi() { const s = LS.get(SESI_KEY(), null); if (s && !s.selesai && s.endAt > Date.now()) return s; LS.del(SESI_KEY()); return null; }
+/* Sesi tersimpan: dijeda (waktu berhenti) / berjalan (waktu terus jalan walau keluar) / kadaluarsa (waktu habis saat ditinggal → dikumpulkan saat dibuka lagi, jawaban tidak hilang). */
+function pulihSesi() {
+  const s = LS.get(SESI_KEY(), null);
+  if (s && !s.selesai && s.qs && s.qs.length) { s.kadaluarsa = !s.paused && !!s.endAt && s.endAt <= Date.now(); return s; }
+  LS.del(SESI_KEY()); return null;
+}
+const labelSesi = (s) => s.paused ? `dijeda · sisa ${mmss(s.sisaJeda || 0)}` : s.kadaluarsa ? "waktu habis · kumpulkan & lihat hasil" : `sisa ${mmss(Math.max(0, Math.round((s.endAt - Date.now()) / 1000)))} · waktu berjalan`;
+const keDaftar = () => /^(try|sim)/.test(J && J.kode) ? "jft-tryout" : "jft-ujian";
+/** layar saat ujian dijeda: soal disembunyikan, waktu berhenti */
+function renderJeda() {
+  return `<div class="jft-wrap"><div class="panel jft-jeda">
+    <div class="jft-jeda-ic">⏸</div><h2>Ujian dijeda</h2><p class="jft-sub">${esc(J.judul)}</p>
+    <div class="jft-jeda-t">${mmss(J.sisaJeda || 0)}</div>
+    <p class="jft-sub">Waktu berhenti. Soal disembunyikan sampai kamu melanjutkan.</p>
+    <div class="jft-aksi"><button class="btn" onclick="JFT.lanjutJeda()">▶ Lanjutkan ujian</button> <button class="btn ghost" onclick="route('${keDaftar()}')">↩ Keluar (tetap dijeda)</button></div>
+  </div></div>`;
+}
 const rentang = (sek) => { const idx = []; J.qs.forEach((q, i) => { if (q.sec === sek) idx.push(i); }); return idx; };
 const grup = (sek) => J.flat ? J.qs.map((_, i) => i) : rentang(sek);
 const sisaDetik = () => Math.max(0, Math.round((J.endAt - Date.now()) / 1000));
@@ -470,7 +486,7 @@ async function mulaiLatihan(sek) {
 
 function startTick() {
   clearInterval(_tick);
-  if (!J || !J.endAt) return;
+  if (!J || !J.endAt || J.paused) return;
   _tick = setInterval(() => {
     if (!J || J.selesai) { clearInterval(_tick); return; }
     const el = $("jft-timer"); const s = sisaDetik();
@@ -505,7 +521,7 @@ function renderCbt(v) {
   return `
   <div class="cbt">
     <div class="cbt-head"><div><b>${esc(J.judul)}</b><small>Latihan Shirose Nihongo · bukan ujian resmi</small></div>
-      ${v.timed ? `<div class="cbt-waktu">Sisa waktu <span class="jft-timer" id="jft-timer">${mmss(sisaDetik())}</span></div>` : `<button class="btn" onclick="JFT.minta()">Selesai</button>`}</div>
+      ${v.timed ? `<div class="cbt-waktu">Sisa waktu <span class="jft-timer" id="jft-timer">${mmss(sisaDetik())}</span><button class="cbt-jeda" onclick="JFT.jeda()">⏸ Jeda</button></div>` : `<button class="btn" onclick="JFT.minta()">Selesai</button>`}</div>
     ${bagian}
     <div class="cbt-isi">
       <div class="cbt-no jft-nomor">${v.nomor}</div>
@@ -521,6 +537,7 @@ function renderCbt(v) {
 const gambarSoal = (q) => q.img ? `<img class="jft-foto" src="./${esc(q.img)}" alt="Ilustrasi situasi" decoding="async">` : q.sec === "listening" || q.sec === "choukai" ? adegan(q.g || tebakAdegan(q.say), q.say, "Ilustrasi situasi percakapan", "dengar")
   : q.g ? adegan(q.g, q.q, q.pre, q.sec === "vocab" ? "lihat" : "") : "";
 function renderSoal() {
+  if (J.paused) return renderJeda();
   const q = J.qs[J.idx]; const sek = q.sec; const sim = J.mode === "sim"; const timed = !!J.endAt;
   const idxSek = grup(sek); const posSek = idxSek.indexOf(J.idx);
   const dengar = sek === "listening" || sek === "choukai";
@@ -555,7 +572,7 @@ function renderSoal() {
     <div class="jft-crumb">${esc(J.judul)}</div>
     <div class="jft-top">
       <div><div class="jft-sec">${judulSek}</div><div class="jft-sub">${J.flat ? `Soal ${J.idx + 1}/${J.qs.length}` : `Soal ${posSek + 1}/${idxSek.length} · total ${J.idx + 1}/${J.qs.length}`}</div></div>
-      ${timed ? `<div class="jft-timer" id="jft-timer">${mmss(sisaDetik())}</div>` : `<button class="btn ghost" onclick="JFT.minta()">Selesai</button>`}
+      ${timed ? `<div class="jft-timerbox"><div class="jft-timer" id="jft-timer">${mmss(sisaDetik())}</div><button class="btn ghost sm" onclick="JFT.jeda()">⏸ Jeda</button></div>` : `<button class="btn ghost" onclick="JFT.minta()">Selesai</button>`}
     </div>
     <div class="jft-nomor">${nomor}</div>
     <div class="panel jft-q">${badan}${tanya}</div>
@@ -570,7 +587,7 @@ function selesaiSesi() {
   J.daftar.forEach(s => { const gi = rentang(s); per[s] = { benar: gi.filter(i => bener(J.qs[i], J.ans[i])).length, total: gi.length }; });
   const benar = Object.values(per).reduce((a, x) => a + x.benar, 0), total = J.qs.length;
   const pct = total ? benar / total : 0;
-  const rec = { t: Date.now(), mode: J.mode, kode: J.kode, lv: J.lv, judul: J.judul, per, benar, total, pct, skor: J.mode === "sim" ? skalaJft(pct) : null, detik: Math.round((Date.now() - J.mulai) / 1000) };
+  const rec = { t: Date.now(), mode: J.mode, kode: J.kode, lv: J.lv, judul: J.judul, per, benar, total, pct, skor: J.mode === "sim" ? skalaJft(pct) : null, detik: Math.max(0, Math.round((Date.now() - J.mulai - (J.jedaTotal || 0)) / 1000)) };
   rec.review = J.qs.map((q, i) => ({ sec: q.sec, tipe: q.tipe || "mc", alt: q.alt || [], ref: q.ref || "", q: q.q, o: q.o || [], a: q.a, u: J.ans[i] ?? null, n: q.n || "", p: q.p || "", fl: q.fl || null, emo: q.emo || "", say: q.say || "", pre: q.pre || "", g: q.g || "", img: q.img || "", penjelasan: q.penjelasan || null }));
   if (J.mode !== "latihan") {
     const his = LS.get(HIS_KEY(), []); his.unshift({ ...rec, review: undefined }); LS.set(HIS_KEY(), his.slice(0, 40));
@@ -591,9 +608,39 @@ function selesaiSesi() {
 
 /* ---------- aksi publik ---------- */
 window.JFT = {
-  async mulai(kode, menit) { $("app").innerHTML = '<div class="loading">Menyiapkan soal…</div>'; if (!(await mulaiPaket(kode, menit))) { toastP("Paket tidak ditemukan"); return route("jft-ujian"); } window._routeStack = [/^(try|sim)/.test(kode) ? "jft-tryout" : "jft-ujian"]; history.replaceState(null, "", "#jft-tes"); startTick(); draw(); },
-  async latihan(sek) { $("app").innerHTML = '<div class="loading">Menyiapkan soal…</div>'; await mulaiLatihan(sek); history.replaceState(null, "", "#jft-tes"); draw(); },
-  lanjutSesi() { const s = pulihSesi(); if (!s) return; J = s; history.replaceState(null, "", "#jft-tes"); startTick(); draw(); },
+  async mulai(kode, menit) {
+    const ada = pulihSesi();
+    if (ada && !window.confirm(`Masih ada ujian yang belum selesai:\n${ada.judul} (${labelSesi(ada)})\n\nMemulai ujian baru akan menghapus yang lama. Lanjutkan?`)) return;
+    $("app").innerHTML = '<div class="loading">Menyiapkan soal…</div>'; if (!(await mulaiPaket(kode, menit))) { toastP("Paket tidak ditemukan"); return route("jft-ujian"); } window._routeStack = [/^(try|sim)/.test(kode) ? "jft-tryout" : "jft-ujian"]; window._curPath = "jft-tes"; history.replaceState(null, "", "#jft-tes"); startTick(); draw(); },
+  async latihan(sek) { $("app").innerHTML = '<div class="loading">Menyiapkan soal…</div>'; await mulaiLatihan(sek); window._curPath = "jft-tes"; history.replaceState(null, "", "#jft-tes"); draw(); },
+  lanjutSesi() {
+    const s = pulihSesi(); if (!s) return; J = s;
+    window._curPath = "jft-tes"; history.replaceState(null, "", "#jft-tes");
+    if (J.kadaluarsa) { toastP("Waktu ujian sudah habis, jawabanmu dikumpulkan"); return selesaiSesi(); }
+    startTick(); draw();
+  },
+  /** Jeda: waktu berhenti & soal disembunyikan. keluar=true → dipanggil dari dialog konfirmasi (tidak menggambar ulang). */
+  jeda(keluar) {
+    if (!J || J.selesai || !J.endAt || J.mode === "latihan" || J.paused) return;
+    J.sisaJeda = sisaDetik(); J.jedaAt = Date.now(); J.paused = true; clearInterval(_tick);
+    try { speechSynthesis.cancel(); } catch (e) {}
+    simpanSesi(); if (!keluar) draw();
+  },
+  lanjutJeda() {
+    if (!J || !J.paused) return;
+    J.jedaTotal = (J.jedaTotal || 0) + (Date.now() - (J.jedaAt || Date.now())); J.endAt = Date.now() + (J.sisaJeda || 0) * 1000;
+    J.paused = false; delete J.sisaJeda; delete J.jedaAt; simpanSesi(); startTick(); draw();
+  },
+  /** Info untuk dialog "Keluar?" (index.html _exitActive). null = boleh keluar tanpa tanya (selesai / dijeda). */
+  exitInfo() {
+    if (!J || J.selesai || J.paused) return null;
+    const info = { title: "Keluar dari ujian?", pos: J.idx + 1, total: J.qs.length };
+    if (J.endAt && J.mode !== "latihan") {
+      info.note = `Waktu TETAP BERJALAN (sisa ${mmss(sisaDetik())}) walau kamu keluar. Kamu bisa kembali lewat tombol "Lanjutkan" sebelum waktu habis. Mau menghentikan waktu? Pilih "Jeda & keluar".`;
+      info.jeda = () => window.JFT.jeda(true); info.stayLabel = "Lanjut mengerjakan"; info.exitLabel = "Keluar (waktu jalan)";
+    } else { info.note = "Latihan ini akan berhenti kalau kamu keluar."; info.stayLabel = "Lanjut latihan"; }
+    return info;
+  },
   jawab(i) { J.ans[J.idx] = i; J.konfirm = false; simpanSesi(); draw(); },
   isi(v) { J.ans[J.idx] = v; J.konfirm = false; simpanSesi(); const b = document.querySelector(".jft-cekbar .btn"); if (b) b.disabled = !adaJawab(J.qs[J.idx], v); const no = document.querySelector(".jft-nomor .no.aktif"); if (no) no.classList.toggle("terjawab", adaJawab(J.qs[J.idx], v)); },
   ke(i) { J.idx = i; J.konfirm = false; simpanSesi(); draw(); },
@@ -712,7 +759,7 @@ async function renderUjian() {
     <div class="jft-crumb">JFT-Basic › ${LV[lv].nama}</div>
     <h2 style="margin:4px 0 12px">📝 Ujian ${LV[lv].jp} · ${LV[lv].nama}</h2>
     ${DM ? window.DEMO.note(2, 14, "paket ujian") : ""}
-    ${sesi ? `<div class="panel"><button class="btn" onclick="JFT.lanjutSesi()">▶ Lanjutkan ujian: ${esc(sesi.judul)} (sisa ${mmss(Math.max(0, Math.round((sesi.endAt - Date.now()) / 1000)))})</button></div>` : ""}
+    ${sesi ? `<div class="panel"><button class="btn" onclick="JFT.lanjutSesi()">▶ Lanjutkan ujian: ${esc(sesi.judul)} (${labelSesi(sesi)})</button></div>` : ""}
     ${atas.bab}
     <h3 style="margin:16px 0 6px">📦 Tes per 6 Bab</h3>
     ${panel6()}
@@ -739,7 +786,7 @@ async function renderTryout() {
   <div class="jft-wrap">
     <div class="jft-crumb">JFT-Basic › Tryout</div>
     <h2 style="margin:4px 0 12px">🏁 TRYOUT — 模擬試験</h2>
-    ${sesi && sesi.lv === "tryout" ? `<div class="panel"><button class="btn" onclick="JFT.lanjutSesi()">▶ Lanjutkan: ${esc(sesi.judul)} (sisa ${mmss(Math.max(0, Math.round((sesi.endAt - Date.now()) / 1000)))})</button></div>` : ""}
+    ${sesi && sesi.lv === "tryout" ? `<div class="panel"><button class="btn" onclick="JFT.lanjutSesi()">▶ Lanjutkan: ${esc(sesi.judul)} (${labelSesi(sesi)})</button></div>` : ""}
     ${badan}
     <div class="panel"><h3>Aturan tryout</h3><ul class="jft-ul">
       <li>Dalam satu bagian kamu boleh meninjau dan mengubah jawaban. Setelah pindah ke bagian berikutnya, bagian sebelumnya <b>terkunci</b>.</li>
@@ -802,7 +849,12 @@ async function renderPaket(params) {
 
 function renderTes() {
   if (J && !J.selesai) { startTick(); return renderSoal(); }
-  const s = pulihSesi(); if (s) { J = s; startTick(); return renderSoal(); }
+  const s = pulihSesi();
+  if (s) {
+    J = s;
+    if (J.kadaluarsa) { setTimeout(() => { toastP("Waktu ujian sudah habis, jawabanmu dikumpulkan"); selesaiSesi(); }, 0); return '<div class="loading">Mengumpulkan jawaban…</div>'; }
+    startTick(); return renderSoal();
+  }
   setTimeout(() => route("jft-ujian"), 0); return '<div class="loading">Memuat…</div>';
 }
 
