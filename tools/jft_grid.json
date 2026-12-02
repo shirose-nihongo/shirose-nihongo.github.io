@@ -1,1 +1,470 @@
-{"G01":["jft-h23","jft-h24","jft-h25","jft-h26"],"G02":["jft-h27","jft-h28","jft-h29","jft-h30"],"G03":["jft-h31","jft-h32","jft-h33","jft-h34"],"G04":["jft-h35","jft-h36","jft-h37","jft-h38"],"G05":["jft-h39","jft-h40","jft-h41","jft-h42"],"G06":["jft-h43","jft-h44","jft-h45","jft-h46"],"G07":["jft-h47","jft-h48","jft-h49","jft-h50"],"G08":["jft-k01","jft-k02","jft-k03","jft-k04"],"G09":["jft-k05","jft-k06","jft-k07","jft-k08"],"G10":["jft-k09","jft-k10","jft-k11","jft-k12"],"G11":["jft-k13","jft-k14","jft-k15","jft-k16"],"G12":["jft-k17","jft-k18","jft-k19","jft-k20"],"G13":["jft-k21","jft-k22","jft-k23","jft-k24"],"G14":["jft-k25","jft-k26","jft-k27","jft-k28"],"G15":["jft-k29","jft-k30","jft-k31","jft-k32"],"G16":["jft-k33","jft-k34","jft-k35","jft-k36"],"G17":["jft-k37","jft-k38","jft-k39","jft-k40"],"G18":["jft-h51","jft-h52","jft-h53","jft-h54"],"G19":["jft-h55","jft-h56","jft-h57","jft-h58"],"G20":["jft-h59","jft-h60","jft-h61","jft-h62"],"G21":["jft-h63","jft-h64","jft-h65","jft-h66"],"G22":["jft-h67","jft-h68","jft-h69","jft-h70"],"G23":["jft-h71","jft-h72","jft-h73","jft-h74"],"G24":["jft-h75","jft-h76","jft-h77","jft-h78"],"G25":["jft-h79","jft-h80","jft-h81","jft-h82"],"G26":["jft-k41","jft-k42","jft-k43","jft-k44"],"G27":["jft-k45","jft-k46","jft-k47","jft-k48"],"G28":["jft-k49","jft-k50","jft-k51","jft-k52"],"G29":["jft-k53","jft-k54","jft-k55","jft-k56"],"G30":["jft-k57","jft-k58","jft-k59","jft-k60"],"G31":["jft-k61","jft-k62","jft-k63","jft-k64"],"G32":["jft-k65","jft-k66","jft-k67","jft-k68"],"G33":["jft-k69","jft-k70","jft-k71","jft-k72"],"G34":["jft-k73","jft-k74","jft-k75","jft-k76"],"G35":["jft-k77","jft-k78","jft-k79","jft-k80"],"G36":["jft-k81","jft-k82","jft-k83","jft-k84"],"G37":["jft-k85","jft-k86","jft-k87","jft-k88"],"G38":["jft-k89","jft-k90","jft-k91","jft-k92"],"G39":["jft-k93","jft-k94","jft-k95","jft-k96"],"G40":["jft-c31","jft-c32","jft-c33","jft-c34"],"G41":["jft-c35","jft-c36","jft-c37","jft-c38"],"G42":["jft-c39","jft-c40","jft-c41","jft-c42"],"G43":["jft-c43","jft-c44","jft-c45","jft-c46"],"G44":["jft-c47","jft-c48","jft-c49","jft-c50"],"G45":["jft-c51","jft-c52","jft-c53","jft-c54"],"G46":["jft-p01","jft-p02","jft-p03","jft-p04"],"G47":["jft-p05","jft-p06","jft-p07","jft-p08"],"G48":["jft-p09","jft-p10","jft-p11","jft-p12"],"G49":["jft-p13","jft-p14","jft-p15","jft-p16"],"G50":["jft-p17","jft-p18","jft-p19","jft-p20"],"G51":["jft-p21","jft-p22","jft-p23","jft-p24"],"G52":["jft-p25","jft-p26","jft-p27","jft-p28"],"G53":["jft-p29","jft-p30","jft-p31","jft-p32"],"G54":["jft-p33","jft-p34","jft-p35","jft-p36"],"G55":["jft-p37","jft-p38","jft-p39","jft-p40"],"G56":["jft-g01","jft-g02","jft-g03","jft-g04"],"G57":["jft-g05","jft-g06","jft-g07","jft-g08"],"G58":["jft-g09","jft-g10","jft-g11","jft-g12"],"G59":["jft-g13","jft-g14","jft-g15","jft-g16"],"G60":["jft-g17","jft-g18","jft-g19","jft-g20"],"G61":["jft-g21","jft-g22","jft-g23","jft-g24"],"G62":["jft-g25","jft-g26","jft-g27","jft-g28"],"G63":["jft-g29","jft-g30","jft-g31","jft-g32"],"G64":["jft-g33","jft-g34","jft-g35","jft-g36"],"G65":["jft-g37","jft-g38","jft-g39","jft-g40"],"G66":["jft-b01","jft-b02","jft-b03","jft-b04"],"G67":["jft-b05","jft-b06","jft-b07","jft-b08"],"G68":["jft-b09","jft-b10","jft-b11","jft-b12"],"G69":["jft-b13","jft-b14","jft-b15","jft-b16"],"G70":["jft-b17","jft-b18","jft-b19","jft-b20"],"G71":["jft-b21","jft-b22","jft-b23","jft-b24"],"G72":["jft-b25","jft-b26","jft-b27","jft-b28"],"G73":["jft-b29","jft-b30","jft-b31","jft-b32"],"G74":["jft-b33","jft-b34","jft-b35","jft-b36"],"G75":["jft-b37","jft-b38","jft-b39","jft-b40"]}
+{
+"G01": [
+"jft-h23",
+"jft-h24",
+"jft-h25",
+"jft-h26"
+],
+"G02": [
+"jft-h27",
+"jft-h28",
+"jft-h29",
+"jft-h30"
+],
+"G03": [
+"jft-h31",
+"jft-h32",
+"jft-h33",
+"jft-h34"
+],
+"G04": [
+"jft-h35",
+"jft-h36",
+"jft-h37",
+"jft-h38"
+],
+"G05": [
+"jft-h39",
+"jft-h40",
+"jft-h41",
+"jft-h42"
+],
+"G06": [
+"jft-h43",
+"jft-h44",
+"jft-h45",
+"jft-h46"
+],
+"G07": [
+"jft-h47",
+"jft-h48",
+"jft-h49",
+"jft-h50"
+],
+"G08": [
+"jft-k01",
+"jft-k02",
+"jft-k03",
+"jft-k04"
+],
+"G09": [
+"jft-k05",
+"jft-k06",
+"jft-k07",
+"jft-k08"
+],
+"G10": [
+"jft-k09",
+"jft-k10",
+"jft-k11",
+"jft-k12"
+],
+"G11": [
+"jft-k13",
+"jft-k14",
+"jft-k15",
+"jft-k16"
+],
+"G12": [
+"jft-k17",
+"jft-k18",
+"jft-k19",
+"jft-k20"
+],
+"G13": [
+"jft-k21",
+"jft-k22",
+"jft-k23",
+"jft-k24"
+],
+"G14": [
+"jft-k25",
+"jft-k26",
+"jft-k27",
+"jft-k28"
+],
+"G15": [
+"jft-k29",
+"jft-k30",
+"jft-k31",
+"jft-k32"
+],
+"G16": [
+"jft-k33",
+"jft-k34",
+"jft-k35",
+"jft-k36"
+],
+"G17": [
+"jft-k37",
+"jft-k38",
+"jft-k39",
+"jft-k40"
+],
+"G18": [
+"jft-h51",
+"jft-h52",
+"jft-h53",
+"jft-h54"
+],
+"G19": [
+"jft-h55",
+"jft-h56",
+"jft-h57",
+"jft-h58"
+],
+"G20": [
+"jft-h59",
+"jft-h60",
+"jft-h61",
+"jft-h62"
+],
+"G21": [
+"jft-h63",
+"jft-h64",
+"jft-h65",
+"jft-h66"
+],
+"G22": [
+"jft-h67",
+"jft-h68",
+"jft-h69",
+"jft-h70"
+],
+"G23": [
+"jft-h71",
+"jft-h72",
+"jft-h73",
+"jft-h74"
+],
+"G24": [
+"jft-h75",
+"jft-h76",
+"jft-h77",
+"jft-h78"
+],
+"G25": [
+"jft-h79",
+"jft-h80",
+"jft-h81",
+"jft-h82"
+],
+"G26": [
+"jft-k41",
+"jft-k42",
+"jft-k43",
+"jft-k44"
+],
+"G27": [
+"jft-k45",
+"jft-k46",
+"jft-k47",
+"jft-k48"
+],
+"G28": [
+"jft-k49",
+"jft-k50",
+"jft-k51",
+"jft-k52"
+],
+"G29": [
+"jft-k53",
+"jft-k54",
+"jft-k55",
+"jft-k56"
+],
+"G30": [
+"jft-k57",
+"jft-k58",
+"jft-k59",
+"jft-k60"
+],
+"G31": [
+"jft-k61",
+"jft-k62",
+"jft-k63",
+"jft-k64"
+],
+"G32": [
+"jft-k65",
+"jft-k66",
+"jft-k67",
+"jft-k68"
+],
+"G33": [
+"jft-k69",
+"jft-k70",
+"jft-k71",
+"jft-k72"
+],
+"G34": [
+"jft-k73",
+"jft-k74",
+"jft-k75",
+"jft-k76"
+],
+"G35": [
+"jft-k77",
+"jft-k78",
+"jft-k79",
+"jft-k80"
+],
+"G36": [
+"jft-k81",
+"jft-k82",
+"jft-k83",
+"jft-k84"
+],
+"G37": [
+"jft-k85",
+"jft-k86",
+"jft-k87",
+"jft-k88"
+],
+"G38": [
+"jft-k89",
+"jft-k90",
+"jft-k91",
+"jft-k92"
+],
+"G39": [
+"jft-k93",
+"jft-k94",
+"jft-k95",
+"jft-k96"
+],
+"G40": [
+"jft-c31",
+"jft-c32",
+"jft-c33",
+"jft-c34"
+],
+"G41": [
+"jft-c35",
+"jft-c36",
+"jft-c37",
+"jft-c38"
+],
+"G42": [
+"jft-c39",
+"jft-c40",
+"jft-c41",
+"jft-c42"
+],
+"G43": [
+"jft-c43",
+"jft-c44",
+"jft-c45",
+"jft-c46"
+],
+"G44": [
+"jft-c47",
+"jft-c48",
+"jft-c49",
+"jft-c50"
+],
+"G45": [
+"jft-c51",
+"jft-c52",
+"jft-c53",
+"jft-c54"
+],
+"G46": [
+"jft-p01",
+"jft-p02",
+"jft-p03",
+"jft-p04"
+],
+"G47": [
+"jft-p05",
+"jft-p06",
+"jft-p07",
+"jft-p08"
+],
+"G48": [
+"jft-p09",
+"jft-p10",
+"jft-p11",
+"jft-p12"
+],
+"G49": [
+"jft-p13",
+"jft-p14",
+"jft-p15",
+"jft-p16"
+],
+"G50": [
+"jft-p17",
+"jft-p18",
+"jft-p19",
+"jft-p20"
+],
+"G51": [
+"jft-p21",
+"jft-p22",
+"jft-p23",
+"jft-p24"
+],
+"G52": [
+"jft-p25",
+"jft-p26",
+"jft-p27",
+"jft-p28"
+],
+"G53": [
+"jft-p29",
+"jft-p30",
+"jft-p31",
+"jft-p32"
+],
+"G54": [
+"jft-p33",
+"jft-p34",
+"jft-p35",
+"jft-p36"
+],
+"G55": [
+"jft-p37",
+"jft-p38",
+"jft-p39",
+"jft-p40"
+],
+"G56": [
+"jft-g01",
+"jft-g02",
+"jft-g03",
+"jft-g04"
+],
+"G57": [
+"jft-g05",
+"jft-g06",
+"jft-g07",
+"jft-g08"
+],
+"G58": [
+"jft-g09",
+"jft-g10",
+"jft-g11",
+"jft-g12"
+],
+"G59": [
+"jft-g13",
+"jft-g14",
+"jft-g15",
+"jft-g16"
+],
+"G60": [
+"jft-g17",
+"jft-g18",
+"jft-g19",
+"jft-g20"
+],
+"G61": [
+"jft-g21",
+"jft-g22",
+"jft-g23",
+"jft-g24"
+],
+"G62": [
+"jft-g25",
+"jft-g26",
+"jft-g27",
+"jft-g28"
+],
+"G63": [
+"jft-g29",
+"jft-g30",
+"jft-g31",
+"jft-g32"
+],
+"G64": [
+"jft-g33",
+"jft-g34",
+"jft-g35",
+"jft-g36"
+],
+"G65": [
+"jft-g37",
+"jft-g38",
+"jft-g39",
+"jft-g40"
+],
+"G66": [
+"jft-b01",
+"jft-b02",
+"jft-b03",
+"jft-b04"
+],
+"G67": [
+"jft-b05",
+"jft-b06",
+"jft-b07",
+"jft-b08"
+],
+"G68": [
+"jft-b09",
+"jft-b10",
+"jft-b11",
+"jft-b12"
+],
+"G69": [
+"jft-b13",
+"jft-b14",
+"jft-b15",
+"jft-b16"
+],
+"G70": [
+"jft-b17",
+"jft-b18",
+"jft-b19",
+"jft-b20"
+],
+"G71": [
+"jft-b21",
+"jft-b22",
+"jft-b23",
+"jft-b24"
+],
+"G72": [
+"jft-b25",
+"jft-b26",
+"jft-b27",
+"jft-b28"
+],
+"G73": [
+"jft-b29",
+"jft-b30",
+"jft-b31",
+"jft-b32"
+],
+"G74": [
+"jft-b33",
+"jft-b34",
+"jft-b35",
+"jft-b36"
+],
+"G75": [
+"jft-b37",
+"jft-b38",
+"jft-b39",
+"jft-b40"
+],
+"G76": [
+"jft-e01",
+"jft-e02",
+"jft-e03",
+"jft-e04"
+],
+"G77": [
+"jft-e05",
+"jft-e06",
+"jft-e07",
+"jft-e08"
+],
+"G78": [
+"jft-e09",
+"jft-e10",
+"jft-e11",
+"jft-e12"
+]
+}

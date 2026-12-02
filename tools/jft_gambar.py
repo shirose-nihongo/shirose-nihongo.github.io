@@ -5,7 +5,7 @@ import os, re, sys, glob
 from PIL import Image
 os.makedirs('data/jft/gambar', exist_ok=True); n = 0
 for f in sorted(glob.glob(os.path.join(sys.argv[1], '**', '*'), recursive=True)):
-    m = re.search(r'(jft-[chkpgb]\d\d)[^/]*\.(png|jpe?g|webp)$', f, re.I)
+    m = re.search(r'(jft-[chkpgbe]\d\d)[^/]*\.(png|jpe?g|webp)$', f, re.I)
     if not m: continue
     im = Image.open(f).convert('RGB'); im.thumbnail((640, 640)); out = f'data/jft/gambar/{m[1].lower()}.webp'
     for mutu in (80, 70, 60, 50):
