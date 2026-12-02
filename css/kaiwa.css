@@ -1,5 +1,7 @@
 /* Kaiwa — percakapan umum. Semua selector berawalan .kw- */
-.kw-wrap{max-width:1040px; margin:0 auto; padding:4px 0 40px;}
+.kw-wrap{width:100%; min-width:0; box-sizing:border-box; max-width:min(1040px,100%); margin:0 auto; padding:4px 0 40px; overflow-x:clip;}
+#app>.kw-wrap,#app .kw-wrap *{min-width:0;}
+.kw-wrap img{max-width:100%;}
 .kw-crumbs{font-size:13px; color:var(--gray); margin:2px 2px 10px;}
 .kw-crumbs a{color:var(--pink-light); cursor:pointer; text-decoration:none;} .kw-crumbs b{color:var(--white);}
 .kw-head{text-align:center; padding:18px 8px 10px;}
@@ -22,7 +24,7 @@
 .kw-empty{grid-column:1/-1; text-align:center; padding:36px 12px; color:var(--gray);}
 
 /* ---- detail ---- */
-.kw-detail{max-width:820px;}
+.kw-detail{max-width:min(820px,100%);}
 .kw-title{margin:4px 0 12px; font-size:clamp(22px,4.6vw,30px);}
 .kw-photo{border-radius:18px; overflow:hidden; border:1px solid var(--border); background:#e9e4d8;} .kw-photo img{width:100%; display:block;}
 .kw-sec{background:linear-gradient(180deg,var(--navy-2),var(--navy)); border:1px solid var(--border); border-radius:20px; padding:16px; margin-top:16px;}
@@ -44,7 +46,7 @@
 .kw-jp{font-family:var(--font-jp); font-size:17px; line-height:2; font-weight:600;} .kw-id{color:var(--gray); font-size:13.5px; line-height:1.45; margin-top:2px;}
 .kw-say{flex:none; border:0; background:transparent; font-size:17px; cursor:pointer; opacity:.7; padding:6px;} .kw-say:hover{opacity:1;}
 .kw-nofuri rt{display:none;} .kw-notr .kw-id{display:none;}
-.kw-nav{display:flex; justify-content:space-between; gap:10px; margin-top:18px;} .kw-nav .btn{max-width:48%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.kw-nav{display:flex; justify-content:space-between; gap:10px; margin-top:18px;} .kw-nav .btn{flex:1 1 0; max-width:50%; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;} .kw-nav span{flex:1 1 0;}
 @media (max-width:560px){ .kw-line{max-width:100%;} .kw-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .kw-card-b h3{font-size:14.5px;} }
 
 /* ---- tab pindah Umum / SSW + aksen SSW (dibedakan: amber, bukan pink) ---- */
