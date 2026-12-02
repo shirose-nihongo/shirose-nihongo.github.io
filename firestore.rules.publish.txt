@@ -154,7 +154,7 @@ service cloud.firestore {
                     || daftarKode(sid);
       allow update: if
           (me() == sid && aktif()
-             && !diubah().hasAny(['role', 'aksesLevel', 'aksesSsw', 'aksesJft', 'aksesJftLevel', 'aksesSswBidang', 'aksesHafalan', 'kelas', 'status', 'email', 'permissions', 'dibuatOleh', 'demoSejak', 'memberPaket', 'memberSampai', 'kodeDaftar', 'kodeTerakhir'])
+             && !diubah().hasAny(['role', 'aksesLevel', 'aksesSsw', 'aksesJft', 'aksesJftLevel', 'aksesSswBidang', 'aksesHafalan', 'aksesKaiwa', 'kelas', 'status', 'email', 'permissions', 'dibuatOleh', 'demoSejak', 'memberPaket', 'memberSampai', 'kodeDaftar', 'kodeTerakhir'])
              && (!diubah().hasAny(['nama']) || teksAman(request.resource.data.nama, 60))
              && (!diubah().hasAny(['karakter']) || karakterOk()))
           || perpanjangKode(sid)

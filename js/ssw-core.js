@@ -198,6 +198,33 @@ export function sswAllowed(slug) {
   if (r === undefined) { const _b = DEFAULT_BIDANG.find(b => b.slug === slug) || {}, ind = _b.induk || _b.aksesDari; if (ind) r = cek(ind); }
   return typeof r === "boolean" ? r : (slug === BIDANG_BAWAAN_BUKA);
 }
+/* ---- Akses turunan untuk menu Kaiwa / SSW / Mensetsu (tanpa field baru, kecuali override opsional aksesKaiwa) ----
+ *  - Kaiwa UMUM    : dibuka oleh langganan JLPT (salah satu N5–N1) ATAU JFT (salah satu level). Guru bisa menimpa lewat siswa.aksesKaiwa (true/false).
+ *  - Kaiwa SSW     : per bidang, mengikuti akses SSW bidang itu (paket SSW = SSW + Mensetsu + Kaiwa bidangnya).
+ *  - Mensetsu/SSW  : kartu terkunci bila siswa tidak punya akses bidang SSW sama sekali. */
+export const KAIWA_BIDANG_SLUG = { kaigo: ["kaigo"], pabrik: ["food-manufacturing", "industrial-mfg"], konstruksi: ["construction", "construction-bangunan", "construction-lifeline"], restoran: ["food-service"], pertanian: ["agriculture"] };
+const _bebas = () => { if (isGuru()) return true; if (window.DEMO && window.DEMO.on()) return true; try { if (FB && FB.hasFullAccess && FB.hasFullAccess()) return true; } catch (e) {} return false; };
+const _doc = () => { try { return (FB && FB.getSiswaDoc && FB.getSiswaDoc()) || null; } catch (e) { return null; } };
+export function jlptAdaAkses(d = _doc()) { return !!(d && d.aksesLevel && Object.values(d.aksesLevel).some(v => v === true)); }
+export function jftAdaAkses(d = _doc()) { return !!d && d.aksesJft !== false && ["ir0", "ir1", "ir2"].some(l => d.aksesJftLevel?.[l] !== false); }
+export function kaiwaUmumBoleh() {
+  if (_bebas()) return true;
+  const d = _doc(); if (!d) return false;
+  if (typeof d.aksesKaiwa === "boolean") return d.aksesKaiwa;
+  return jlptAdaAkses(d) || jftAdaAkses(d);
+}
+export function kaiwaBidangBoleh(key) {
+  if (_bebas()) return true;
+  const sl = KAIWA_BIDANG_SLUG[key] || []; return sl.some(x => sswAllowed(x));
+}
+/** Punya akses SSW sungguhan (bukan sekadar bawaan)? Dipakai mengunci kartu SSW & Mensetsu. Panggil loadKelasAkses() dulu agar akses kelas ikut. */
+export function sswAdaAkses() {
+  if (_bebas()) return true;
+  const d = _doc(); if (!d || d.aksesSsw === false) return false;
+  if (Object.values(d.aksesSswBidang || {}).some(v => v === true)) return true;
+  const k = _kelasAkses && _kelasAkses.uid === uidNow() ? _kelasAkses.map : {};
+  return Object.values(k || {}).some(v => v === true);
+}
 /** Poin: subbab dibaca ×10, kartu sudah dikuasai ×2 (+3 bila "kuasa"), skor terbaik tiap kuis ×0.5. */
 export function points(P) {
   const baca = Object.keys(P.read || {}).length * 10;

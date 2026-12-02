@@ -2258,6 +2258,11 @@ export async function setKelasAksesHafalan(kelasId, on) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   await updateDoc(doc(db, "kelas", kelasId), { aksesHafalan: !!on });
 }
+/* siswa/{uid}.aksesKaiwa (boolean; kosong = otomatis: dibuka bila punya akses JLPT atau JFT). v=null → hapus (kembali otomatis). */
+export async function setAksesKaiwa(uid, v) {
+  if (!userIsGuru()) throw new Error("Hanya guru");
+  await updateDoc(doc(db, "siswa", uid), { aksesKaiwa: v === null ? deleteField() : !!v });
+}
 /* siswa/{uid}.aksesJft (boolean; kosong = diizinkan) — hanya guru yang boleh mengubah (rules). */
 export async function setAksesJft(uid, on) {
   if (!userIsGuru()) throw new Error("Hanya guru");
