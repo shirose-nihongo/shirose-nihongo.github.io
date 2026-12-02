@@ -490,8 +490,8 @@ const fmtOpt = (o) => {
 };
 const isPicOpts = (arr) => arr.every(o => String(o).startsWith("pic:") || (ADA_EMO(o) && SOLO_EMO(o)));
 function renderFlyer(f) {
-  const rows = (f.r || []).map(([k, v]) => `<div class="fl-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("");
-  return `<div class="jft-flyer t-${esc(f.t || "notice")}"><div class="fl-head"><span class="fl-emo">${f.e || ""}</span><div><div class="fl-title">${esc(f.j)}</div>${f.s ? `<div class="fl-sub">${esc(f.s)}</div>` : ""}</div></div><div class="fl-body">${rows}</div>${f.f ? `<div class="fl-foot">${esc(f.f)}</div>` : ""}</div>`;
+  const rows = (f.r || []).map(([k, v]) => `<div class="fl-row"><span class="k">${rb(k)}</span><span class="v">${rb(v)}</span></div>`).join("");
+  return `<div class="jft-flyer t-${esc(f.t || "notice")}"><div class="fl-head"><span class="fl-emo">${f.e || ""}</span><div><div class="fl-title">${rb(f.j)}</div>${f.s ? `<div class="fl-sub">${rb(f.s)}</div>` : ""}</div></div><div class="fl-body">${rows}</div>${f.f ? `<div class="fl-foot">${rb(f.f)}</div>` : ""}</div>`;
 }
 // Layar ujian gaya CBT (hijau-putih, nomor di kiri) untuk semua Tryout. Tampilan latihan Shirose, bukan layar resmi.
 const CBT_PETUNJUK = {
