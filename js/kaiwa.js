@@ -4,10 +4,13 @@
  * Berdiri sendiri, tanpa pilih level. Satu adegan = foto (atas) + kosakata terkait + 1 contoh percakapan.
  * Data   : ./data/kaiwa/kaiwa.json (umum; tools/kaiwa/build.py) dan ./data/kaiwa/kaiwa-ssw.json (SSW; tools/kaiwa-ssw/build.py)
  * Foto   : ./data/jft/gambar/jft-<id>.webp (set Gemini: c & h = umum; g = kaigo, p = pabrik, b = konstruksi = SSW)
- * Route  : #kaiwa, #kaiwa-lihat/{id}, #kaiwa-ssw, #kaiwa-ssw-lihat/{id}
+ * Route  : #kaiwa (pilih: Umum / SSW), #kaiwa-umum, #kaiwa-lihat/{id}, #kaiwa-ssw, #kaiwa-ssw-lihat/{id}
+ * Akses  : Umum = langganan JLPT atau JFT (salah satu); SSW = per bidang mengikuti akses SSW bidang itu (js/ssw-core.js)
  * Global : window.KW (dipakai onclick di HTML)
  * Furigana memakai tanda 漢字[かんじ] seperti modul lain.
  * ===================================================================== */
+
+import { kaiwaUmumBoleh, kaiwaBidangBoleh, loadKelasAkses } from "./ssw-core.js?v=20261202b";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rb = (s) => esc(s).replace(/([一-鿿々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>").replace(/\[([^\]]+)\]/g, "");
@@ -31,7 +34,7 @@ const SUB = { pagi: "Pagi hari", "cek-kesehatan": "Cek kesehatan", berpindah: "B
 /** Dua set konten. grup = [kunci, label, daftar nilai field `by`]. */
 const SETS = {
   umum: {
-    url: "./data/kaiwa/kaiwa.json", hub: "kaiwa", lihat: "kaiwa-lihat", by: "tema", kelas: "",
+    url: "./data/kaiwa/kaiwa.json", hub: "kaiwa-umum", lihat: "kaiwa-lihat", by: "tema", kelas: "",
     judul: "Kaiwa · Percakapan Sehari-hari", jp: "会話・かいわ",
     intro: "Belajar percakapan umum lewat gambar: lihat situasinya, pelajari kosakata yang berkaitan, lalu baca dan dengarkan contoh percakapannya.",
     tag: (s) => { const [e, n] = TEMA[s.tema] || ["💬", s.tema]; return `${e} ${n}`; },
@@ -72,12 +75,14 @@ async function load(k) {
   return st.data;
 }
 
+/** adegan yang boleh dibuka siswa ini (SSW: hanya bidang yang aksesnya dimiliki) */
+const boleh = (k) => ST[k].data.scenes.filter(s => k === "umum" || kaiwaBidangBoleh(s.bidang));
 const norm = (s) => String(s || "").toLowerCase().replace(/\[[^\]]*\]/g, "");
 function daftar(k) {
   const S = SETS[k], st = ST[k];
   const g = S.grup.find(x => x[0] === st.grup);
   const kunci = norm(st.q).trim();
-  return st.data.scenes.filter(s => {
+  return boleh(k).filter(s => {
     if (g && g[2] && !g[2].includes(s[S.by])) return false;
     if (!kunci) return true;
     const gudang = norm(s.judul) + " " + s.vocab.map(v => norm(v[0]) + " " + norm(v[1])).join(" ") + " " + norm(S.tag(s)) + " " + norm(S.sub(s));
@@ -96,14 +101,46 @@ function isiDaftar(k) {
   return l.length ? l.map(s => kartu(k, s)).join("") : `<div class="kw-empty">Tidak ada adegan yang cocok. Coba kata kunci lain.</div>`;
 }
 /** tab pindah antara dua set */
-const tabs = (k) => `<div class="kw-tabs">
-  <button class="kw-tab${k === "umum" ? " on" : ""}" onclick="route('kaiwa')">💬 Kaiwa umum</button>
-  <button class="kw-tab ssw${k === "ssw" ? " on" : ""}" onclick="route('kaiwa-ssw')">🛠️ Kaiwa SSW</button>
-</div>`;
+const sswAda = () => Object.keys(BIDANG).some(b => kaiwaBidangBoleh(b));
+const tabs = (k) => { const u = kaiwaUmumBoleh(), w = sswAda(); return `<div class="kw-tabs">
+  <button class="kw-tab${k === "umum" ? " on" : ""}${u ? "" : " lock"}" onclick="${u ? "route('kaiwa-umum')" : "KW.kunci('umum')"}">${u ? "" : "🔒 "}💬 Umum</button>
+  <button class="kw-tab ssw${k === "ssw" ? " on" : ""}${w ? "" : " lock"}" onclick="${w ? "route('kaiwa-ssw')" : "KW.kunci('ssw')"}">${w ? "" : "🔒 "}🛠️ Kaiwa SSW</button>
+</div>`; };
+
+const KUNCI_TXT = {
+  umum: ["Kaiwa umum belum dibuka", "Kaiwa umum didapat dari langganan JLPT atau JFT (salah satu level saja sudah cukup). Hubungi gurumu."],
+  ssw: ["Kaiwa SSW belum dibuka", "Kaiwa SSW didapat dari paket SSW: tiap bidang SSW membuka Kaiwa bidangnya sendiri. Hubungi gurumu."],
+};
+const terkunci = (k) => `<div class="kw-wrap"><div class="kw-empty" style="padding:34px 16px"><div style="font-size:42px">🔒</div><h2>${KUNCI_TXT[k][0]}</h2><p>${KUNCI_TXT[k][1]}</p><button class="btn" onclick="route('kaiwa')">← Kembali</button></div></div>`;
+
+/** Pintu masuk Kaiwa: dua pilihan (Umum / SSW). Yang tidak punya akses tampil gelap & terkunci seperti kartu JFT. */
+async function renderPilih() {
+  try { await loadKelasAkses(); } catch (e) {}
+  const u = kaiwaUmumBoleh();
+  const bd = Object.entries(BIDANG).map(([k, [e, n]]) => ({ k, e, n, ok: kaiwaBidangBoleh(k) }));
+  const w = bd.some(x => x.ok);
+  return `<div class="kw-wrap">
+    <div class="kw-head"><div class="jp">会話・かいわ</div><h1>Kaiwa · Percakapan</h1><p>Pilih jenis percakapan yang ingin dipelajari.</p></div>
+    <div class="kw-pilih">
+      <button class="kw-big${u ? "" : " lock"}" onclick="${u ? "route('kaiwa-umum')" : "KW.kunci('umum')"}">
+        <span class="kw-big-e">💬</span><b>Kaiwa Umum</b><span class="kw-big-jp">日常会話</span>
+        <small>Percakapan sehari-hari: kantor, belanja, transportasi, kesehatan, urusan resmi, dll.</small>
+        <span class="kw-big-st">${u ? "✓ Terbuka" : "🔒 Dari langganan JLPT / JFT"}</span>
+      </button>
+      <button class="kw-big ssw${w ? "" : " lock"}" onclick="${w ? "route('kaiwa-ssw')" : "KW.kunci('ssw')"}">
+        <span class="kw-big-e">🛠️</span><b>Kaiwa SSW</b><span class="kw-big-jp">特定技能・会話</span>
+        <small>Percakapan tempat kerja. Tiap bidang SSW mendapat Kaiwa bidangnya sendiri.</small>
+        <span class="kw-big-st">${w ? "✓ " + bd.filter(x => x.ok).map(x => x.e + " " + x.n.split(" ")[0]).join(" · ") : "🔒 Dari paket SSW"}</span>
+      </button>
+    </div></div>`;
+}
 
 async function renderHub(k) {
   const S = SETS[k], st = ST[k];
+  try { await loadKelasAkses(); } catch (e) {}
+  if (k === "umum" ? !kaiwaUmumBoleh() : !sswAda()) return terkunci(k);
   try { await load(k); } catch (e) { return `<div class="kw-wrap"><div class="kw-empty">${esc(e.message)}</div></div>`; }
+  if (k === "ssw") { const ok = new Set(Object.keys(BIDANG).filter(b => kaiwaBidangBoleh(b))); S.grup = S.grup.filter(g => g[0] === "semua" || ok.has(g[0])); if (!S.grup.some(g => g[0] === st.grup)) st.grup = "semua"; }
   const chips = S.grup.map(([key, n]) => `<button class="kw-chip${key === st.grup ? " on" : ""}" data-g="${key}" onclick="KW.grup('${k}','${key}')">${n}</button>`).join("");
   return `
   <div class="kw-wrap${S.kelas}">
@@ -126,11 +163,13 @@ let panel = { furi: LS.get("shirose-kaiwa-furi", true), id: LS.get("shirose-kaiw
 
 async function renderLihat(k, [id]) {
   const S = SETS[k], st = ST[k];
+  try { await loadKelasAkses(); } catch (e) {}
+  if (k === "umum" ? !kaiwaUmumBoleh() : !sswAda()) return terkunci(k);
   try { await load(k); } catch (e) { return `<div class="kw-wrap"><div class="kw-empty">${esc(e.message)}</div></div>`; }
-  const s = st.by.get(id);
+  const s0 = st.by.get(id), s = s0 && (k === "umum" || kaiwaBidangBoleh(s0.bidang)) ? s0 : null;
   const balik = `<a onclick="route('${S.hub}')">‹ ${k === "ssw" ? "Kaiwa SSW" : "Kaiwa"}</a>`;
   if (!s) return `<div class="kw-wrap${S.kelas}"><div class="kw-crumbs">${balik}</div><div class="kw-empty">Adegan tidak ditemukan.</div></div>`;
-  const urut = st.data.scenes, i = urut.findIndex(x => x.id === id);
+  const urut = boleh(k), i = urut.findIndex(x => x.id === id);
   const prev = urut[i - 1], next = urut[i + 1];
   const vocab = s.vocab.map(([kt, a], n) => `<button class="kw-v" onclick="KW.sayV('${k}','${id}',${n})"><span class="kw-vk">${rb(kt)}</span><span class="kw-va">${esc(a)}</span><span class="kw-spk">🔊</span></button>`).join("");
   const dlg = s.dialog.map(([w, jp, idn], n) => `<div class="kw-line ${n % 2 ? "r" : "l"}">
@@ -198,6 +237,7 @@ window.KW = {
     document.querySelectorAll(".kw-chip").forEach(b => b.classList.toggle("on", b.dataset.g === key));
     segar(k);
   },
+  kunci(k) { (window.toast || alert)(KUNCI_TXT[k][1]); },
   cari(k, v) { ST[k].q = v || ""; segar(k); },
   tog(key, btn) {
     panel[key] = !panel[key]; LS.set(key === "furi" ? "shirose-kaiwa-furi" : "shirose-kaiwa-id", panel[key]);
@@ -219,7 +259,8 @@ window.KW = {
 };
 
 export const KAIWA_ROUTES = {
-  kaiwa: () => renderKaiwaHub(),
+  kaiwa: () => renderPilih(),
+  "kaiwa-umum": () => renderKaiwaHub(),
   "kaiwa-lihat": (p) => renderKaiwaLihat(p || []),
   "kaiwa-ssw": () => renderKaiwaSswHub(),
   "kaiwa-ssw-lihat": (p) => renderKaiwaSswLihat(p || []),

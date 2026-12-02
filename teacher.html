@@ -252,12 +252,12 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261130a";
+import * as FB from "./js/firebase-sync.js?v=20261202b";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261128a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261130e";
-import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261130e";
-import { renderCharacter, DEFAULT_EQUIPPED, setBody, setBentuk, BENTUK_DEFAULT } from "./js/character.js?v=20261129a";
-import { CATALOG as _KATALOG } from "./js/character.js?v=20261129a";
+import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261202b";
+import { renderCharacter, DEFAULT_EQUIPPED, setBody, setBentuk, BENTUK_DEFAULT } from "./js/character.js?v=20261202a";
+import { CATALOG as _KATALOG } from "./js/character.js?v=20261202a";
 import { allShopItems as _barangToko } from "./js/shop-seed.js?v=20261119i";
 import { renderBankJlptTab } from "./js/jlpt-bank-teacher.js?v=20261118b";
 import { renderDeckTab } from "./js/deck-teacher.js?v=20261126b";
@@ -683,6 +683,7 @@ const _chipSsw = (s) => { const on = s.aksesSsw !== false; return `<span class="
    Konsepnya: hanya siswa yang diajar langsung oleh guru yang diberi akses. */
 const _hafKelasOn = (s, kl) => ((kl || []).find(k => (k.nama || "").trim() === (s.kelas || "").trim()) || {}).aksesHafalan === true;
 const _hafEfektif = (s, kl) => (s.role && s.role !== "student") ? true : typeof s.aksesHafalan === "boolean" ? s.aksesHafalan : _hafKelasOn(s, kl);
+const _kaiwaEfektif = (s) => typeof s.aksesKaiwa === "boolean" ? s.aksesKaiwa : (["n5","n4","n3","n2","n1"].some(l => s.aksesLevel?.[l] === true) || (s.aksesJft !== false && ["ir0","ir1","ir2"].some(l => s.aksesJftLevel?.[l] !== false)));
 const JFT_LV = [["ir0","A1"],["ir1","A2.1"],["ir2","A2.2"]];
 const _jftOn = (s, l) => s.aksesJft !== false && s.aksesJftLevel?.[l] !== false;
 const _chipJft = (s) => JFT_LV.map(([l, n]) => { const on = _jftOn(s, l); return `<span class="chip btn-chip ${on ? "on" : ""}" title="JFT ${n}: klik untuk ${on ? "tutup" : "buka"}" onclick="toggleJft('${s.uid}','${l}')">JFT ${n}</span>`; }).join("");
@@ -930,6 +931,7 @@ const _aksesPanel = (s) => {
   return `<div class="pn-akses" id="pn-akses-${s.uid}"><h4>🔑 Akses</h4>
     <div class="pn-ak"><b>JLPT</b>${["n5","n4","n3","n2","n1"].map(l => chip(!!s.aksesLevel?.[l], l.toUpperCase(), `pnAkses('${s.uid}','lv','${l}')`)).join("")}</div>
     <div class="pn-ak"><b>JFT</b>${JFT_LV.map(([l, n]) => chip(_jftOn(s, l), "JFT " + n, `pnAkses('${s.uid}','jft','${l}')`, "klik untuk buka/tutup")).join("")}</div>
+    <div class="pn-ak"><b>Kaiwa umum</b>${chip(_kaiwaEfektif(s), _kaiwaEfektif(s) ? "Buka" : "Tutup", `pnAkses('${s.uid}','kw','')`, "klik untuk buka/tutup")}<small style="color:var(--gray)">${typeof s.aksesKaiwa === "boolean" ? `diatur khusus siswa · <a href="#" onclick="pnAkses('${s.uid}','kwreset','');return false;">otomatis</a>` : "otomatis: terbuka bila punya JLPT / JFT"} · Kaiwa SSW &amp; Mensetsu ikut bidang SSW di bawah</small></div>
     <div class="pn-ak"><b>Pelajaran</b>${chip(_hafEfektif(s, kl), _hafEfektif(s, kl) ? "Buka" : "Tutup", `pnAkses('${s.uid}','hf','')`, "klik untuk buka/tutup menu Pelajaran siswa ini")}<small style="color:var(--gray)">${typeof s.aksesHafalan === "boolean" ? `diatur khusus siswa · <a href="#" onclick="pnAkses('${s.uid}','hfreset','');return false;">ikut kelas</a>` : `ikut kelas${s.kelas ? " " + _e(s.kelas) : ""}`}</small></div>
     <div class="pn-ak" style="align-items:flex-start"><b>SSW</b><small style="color:var(--gray)">${nb}/${_SSW_8.length} bidang terbuka — atur tiap bidang sendiri</small></div>
     <div class="pn-ssw">${_SSW_8.map(([slug, nama]) => { const on = sswOn && _sswEfektif(s, kl, slug); return `<div class="pn-sr"><span>${_e(nama)}</span>${chip(on, on ? "Buka" : "Tutup", `pnAkses('${s.uid}','bid','${slug}')`, nama)}</div>`; }).join("")}</div>
@@ -941,6 +943,8 @@ window.pnAkses = async (uid, kind, arg) => {
     if (kind === "lv") { const m = { n5:false, n4:false, n3:false, n2:false, n1:false, ...(s.aksesLevel || {}) }; m[arg] = !m[arg]; await FB.updateAksesSiswa(uid, m); s.aksesLevel = m; }
     else if (kind === "jft") { const tutup = s.aksesJft === false, peta = {}; JFT_LV.forEach(([l]) => peta[l] = tutup ? false : s.aksesJftLevel?.[l] !== false); peta[arg] = !peta[arg]; if (tutup) { await FB.setAksesJft(uid, true); s.aksesJft = true; } await FB.setAksesJftLevel(uid, peta); s.aksesJftLevel = peta; }
     else if (kind === "hf") { const baru = !_hafEfektif(s, state.kelasList || []); await FB.setAksesHafalan(uid, baru); s.aksesHafalan = baru; }
+    else if (kind === "kw") { const baru = !_kaiwaEfektif(s); await FB.setAksesKaiwa(uid, baru); s.aksesKaiwa = baru; }
+    else if (kind === "kwreset") { await FB.setAksesKaiwa(uid, null); delete s.aksesKaiwa; }
     else if (kind === "hfreset") { await FB.resetAksesHafalan(uid); delete s.aksesHafalan; }
     else if (kind === "ssw") { const baru = s.aksesSsw === false; await FB.setAksesSsw(uid, baru); s.aksesSsw = baru; }
     else if (kind === "bid") { const sswOn0 = s.aksesSsw !== false; const baru = !(sswOn0 && _sswEfektif(s, state.kelasList || [], arg)); if (!sswOn0 && baru) { await FB.setAksesSsw(uid, true); s.aksesSsw = true; }   /* saklar utama lama dibuka otomatis bila membuka satu bidang */
@@ -977,7 +981,7 @@ async function _panelProgres(s){
   }
   const sb = await _sswAktif(s);
   if (sb.length){
-    const core = await import("./js/ssw-core.js?v=20261130e");
+    const core = await import("./js/ssw-core.js?v=20261202b");
     const rows = await Promise.all(sb.map(async b => {
       let P = null; try { P = await FB.loadSswProgres(b.slug, s.uid); } catch(e){}
       let pk = null; try { pk = await _sswPack(b.slug); } catch(e){}
@@ -1176,7 +1180,7 @@ window.downloadFormatSiswa = () => {
   const kolSsw = SSW_SLUGS.map(sl => "SSW " + sl);
   const baris = (o) => { const r = { ...o }; kolSsw.forEach(k => { if (!(k in r)) r[k] = ""; }); return r; };
   const data = [
-    baris({ No:1, Email:"siswa1@contoh.com", Password:"rahasia123", Nama:"Budi Santoso", Kelas:"Kelas A", N5:"Ya", N4:"Tidak", N3:"Tidak", N2:"Tidak", N1:"Tidak", JFT:"Ya", "JFT A1":"Ya", "JFT A2.1":"Ya", "JFT A2.2":"Tidak", Pelajaran:"Ya", SSW:"Ya", "SSW building-cleaning":"Ya", "SSW kaigo":"Ya" }),
+    baris({ No:1, Email:"siswa1@contoh.com", Password:"rahasia123", Nama:"Budi Santoso", Kelas:"Kelas A", N5:"Ya", N4:"Tidak", N3:"Tidak", N2:"Tidak", N1:"Tidak", JFT:"Ya", "JFT A1":"Ya", "JFT A2.1":"Ya", "JFT A2.2":"Tidak", Kaiwa:"", Pelajaran:"Ya", SSW:"Ya", "SSW building-cleaning":"Ya", "SSW kaigo":"Ya" }),
     baris({ No:2, Email:"siswa2@contoh.com", Password:"rahasia456", Nama:"Siti Aminah", Kelas:"Kelas A", N5:"Ya", N4:"Ya", N3:"Tidak", N2:"Tidak", N1:"Tidak", JFT:"Ya", Pelajaran:"", SSW:"Tidak" }),
     baris({ No:3, Email:"siswa3@contoh.com", Password:"rahasia789", Nama:"Andi Wijaya", Kelas:"Kelas B", N5:"Ya", N4:"Tidak", N3:"Tidak", N2:"Tidak", N1:"Tidak", JFT:"Tidak", Pelajaran:"Tidak", SSW:"Semua" }),
   ];
@@ -1192,6 +1196,7 @@ window.downloadFormatSiswa = () => {
     ["- N5, N4, N3, N2, N1: isi Ya / Tidak. Ya = level dibuka untuk siswa ini. Kosong = Tidak."],
     ["- JFT: Ya / Tidak. Tidak = SEMUA level JFT ditutup untuk siswa ini. Kosong = tidak diatur (JFT tetap terbuka)."],
     ["- JFT A1, JFT A2.1, JFT A2.2: Ya / Tidak per level JFT (Starter, Shokyuu 1, Shokyuu 2). Kosong = tidak diatur."],
+    ["- Kaiwa (Kaiwa UMUM 会話): Ya / Tidak / KOSONG. Kosong = otomatis (terbuka bila siswa punya salah satu level JLPT N5–N1 ATAU JFT). Ya/Tidak = paksa buka/tutup. Kaiwa SSW tiap bidang & Mensetsu TIDAK pakai kolom ini: keduanya ikut kolom 'SSW <bidang>' (satu bidang SSW = Mensetsu + Kaiwa SSW bidang itu). Siswa tanpa akses melihat kartunya gelap & terkunci."],
     ["- Pelajaran: Ya / Tidak. Ya = menu Pelajaran 授業 (Hafalan + Soal dari guru) dibuka untuk siswa ini. Tidak = ditutup. KOSONG = ikut pengaturan kelasnya (Dashboard → Kelas → chip Pelajaran; kelas yang tidak dibuka = tertutup). Siswa tanpa akses tidak melihat menu Pelajaran sama sekali. (Kolom lama bernama 'Hafalan' masih terbaca.)"],
     ["- SSW (WAJIB untuk akun baru): isi Ya / Tidak / Semua. Tidak = SELURUH menu SSW ditutup. Semua = semua bidang SSW dibuka. Ya = hanya bidang yang diisi Ya di kolom 'SSW <bidang>'."],
     ["- SSW <bidang> (per bidang): isi Ya / Tidak. Jika SSW = Ya, minimal 1 bidang harus Ya. Daftar bidang: " + SSW_SLUGS.join(", ") + "."],
@@ -1223,12 +1228,13 @@ window.bacaExcelSiswa = async (file) => {
       const ssw = _bacaSsw(r);
       const haf = _tri(r.Pelajaran ?? r.pelajaran ?? r.PELAJARAN ?? r["Akses Pelajaran"] ?? r["akses pelajaran"] ?? r.Hafalan ?? r.hafalan ?? r.HAFALAN ?? r["Akses Hafalan"] ?? r["akses hafalan"]);
       const jft = _tri(r.JFT ?? r.jft ?? r.Jft), jftLv = {}; JFT_LV.forEach(([l, n]) => { const v = _tri(r["JFT " + n] ?? r["jft " + n]); if (v !== undefined) jftLv[l] = v; });
+      const kw = _tri(r.Kaiwa ?? r.kaiwa ?? r.KAIWA ?? r["Kaiwa umum"] ?? r["kaiwa umum"]);
       const sswAll = /^(semua|all)$/i.test(g("SSW")) ? true : _tri(r.SSW ?? r.ssw ?? r.Ssw);
       const lama = state.siswaList.find(x => (x.email||"").toLowerCase() === email);
       if (lama && !dipakai.has(email)) {   // akun lama → hanya perbarui akses SSW / kelas
         dipakai.add(email);
-        const adaUbah = Object.keys(ssw).length || haf !== undefined || jft !== undefined || Object.keys(jftLv).length || sswAll !== undefined || (kelas && kelas !== (lama.kelas || ""));
-        return { baris: i + 2, email, password: "", nama: lama.nama || nama, kelas, aksesLevel: lama.aksesLevel || {}, ssw, haf, jft, jftLv, sswAll, uid: lama.uid, update: true, err: adaUbah ? "" : "Sudah terdaftar — tidak ada kolom SSW/Kelas yang diubah", hasil: "" };
+        const adaUbah = Object.keys(ssw).length || kw !== undefined || haf !== undefined || jft !== undefined || Object.keys(jftLv).length || sswAll !== undefined || (kelas && kelas !== (lama.kelas || ""));
+        return { baris: i + 2, email, password: "", nama: lama.nama || nama, kelas, aksesLevel: lama.aksesLevel || {}, ssw, haf, kw, jft, jftLv, sswAll, uid: lama.uid, update: true, err: adaUbah ? "" : "Sudah terdaftar — tidak ada kolom SSW/Kelas yang diubah", hasil: "" };
       }
       let err = "";
       if (!email && !password && !nama) return null;
@@ -1241,7 +1247,7 @@ window.bacaExcelSiswa = async (file) => {
       else if (sswAll === undefined && !/^(semua|all)$/i.test(g("SSW"))) err = "Kolom SSW wajib diisi (Ya / Tidak / Semua)";
       else if (sswAll === true && !Object.values(ssw).some(v => v === true)) err = "SSW = Ya tapi belum ada bidang SSW yang diisi Ya (atau tulis Semua)";
       dipakai.add(email);
-      return { baris: i + 2, email, password, nama, kelas, aksesLevel, ssw, haf, jft, jftLv, sswAll, err, hasil: "" };
+      return { baris: i + 2, email, password, nama, kelas, aksesLevel, ssw, haf, kw, jft, jftLv, sswAll, err, hasil: "" };
     }).filter(Boolean);
     document.getElementById("imp-siswa-preview").innerHTML = renderPreviewSiswa();
   } catch(e){
@@ -1255,11 +1261,12 @@ function renderPreviewSiswa(){
   return `
     <div style="font-size:13px; margin-bottom:8px;"><b>${list.length}</b> baris · <span style="color:var(--green);">${ok.length} siap dibuat</span> · <span style="color:var(--red);">${list.filter(x=>x.err).length} bermasalah (dilewati)</span></div>
     <div class="table-wrap" style="max-height:340px; overflow:auto;"><table>
-      <thead><tr><th>Baris</th><th>Email</th><th>Nama</th><th>Kelas</th><th>Akses</th><th>JFT</th><th>Pelajaran</th><th>SSW</th><th>Status</th></tr></thead>
+      <thead><tr><th>Baris</th><th>Email</th><th>Nama</th><th>Kelas</th><th>Akses</th><th>JFT</th><th>Kaiwa</th><th>Pelajaran</th><th>SSW</th><th>Status</th></tr></thead>
       <tbody>${list.map(x => `<tr>
         <td>${x.baris}</td><td>${esc(x.email)}</td><td>${esc(x.nama)}</td><td>${esc(x.kelas)}</td>
         <td>${["n5","n4","n3","n2","n1"].filter(l => x.aksesLevel[l]).map(l => l.toUpperCase()).join(", ") || "-"}</td>
         <td style="font-size:12px;">${x.jft === undefined ? "" : x.jft ? "✓ JFT semua<br>" : "✗ JFT ditutup<br>"}${Object.entries(x.jftLv || {}).map(([l, v]) => `${v ? "✓" : "✗"} ${l}`).join("<br>") || (x.jft === undefined ? "-" : "")}</td>
+        <td style="font-size:12px;">${x.kw === undefined ? "otomatis" : x.kw ? "✓ Buka" : "✗ Tutup"}</td>
         <td style="font-size:12px;">${x.haf === undefined ? "ikut kelas" : x.haf ? "✓ Buka" : "✗ Tutup"}</td>
         <td style="font-size:12px;">${x.sswAll === undefined ? "" : (x.sswAll ? "✓ SSW semua<br>" : "✗ SSW ditutup<br>")}${Object.entries(x.ssw || {}).map(([k, v]) => `${v ? "✓" : "✗"} ${k}`).join("<br>") || "-"}</td>
         <td style="color:${x.err ? "var(--red)" : x.hasil.startsWith("✓") ? "var(--green)" : "var(--gray)"};">${esc(x.err || x.hasil || (x.update ? "Siap: perbarui akun lama" : "Siap: akun baru"))}</td>
@@ -1283,6 +1290,7 @@ window.prosesImportSiswa = async () => {
       if (x.jft !== undefined) await FB.setAksesJft(uid, x.jft);
       if (Object.keys(x.jftLv || {}).length) await FB.setAksesJftLevel(uid, x.jftLv);
       if (x.haf !== undefined) await FB.setAksesHafalan(uid, x.haf);
+      if (x.kw !== undefined) await FB.setAksesKaiwa(uid, x.kw);
       if (x.sswAll !== undefined) await FB.setAksesSsw(uid, x.sswAll);
       for (const [slug, v] of Object.entries(x.ssw || {})) await FB.setAksesSswBidang(uid, slug, v);
       x.hasil = x.update ? "✓ Akses diperbarui" : "✓ Akun dibuat"; n++;
@@ -2343,7 +2351,7 @@ window.studentActivity = async (uid, tab) => {
         <h3 style="margin-top:12px;">Ujian JLPT Center (per level &amp; jenis)</h3><div class="table-wrap"><table><thead><tr><th>Ujian</th><th>Dikerjakan</th><th>Terakhir</th><th>Terbaik</th><th>Tanggal terakhir</th></tr></thead><tbody>${jr}</tbody></table></div>
         <h3 style="margin-top:12px;">Riwayat nilai (15 terakhir)</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Ujian</th><th>Nilai</th><th>Benar</th></tr></thead><tbody>${nr}</tbody></table></div>`;
     } else if (tab === "ssw") {
-      const core = await import("./js/ssw-core.js?v=20261130e");
+      const core = await import("./js/ssw-core.js?v=20261202b");
       const kls = state.kelasList || [];
       const items = await Promise.all(_SSW_8.map(async ([slug, nama]) => {
         const blokTotal = siswa.aksesSsw === false;
