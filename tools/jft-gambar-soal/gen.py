@@ -27,7 +27,7 @@ perlu = []
 for pk in T['paket']:
     if not re.fullmatch(r'ft\d\d', pk['id']): continue
     for i, q in enumerate(pk['soal']):
-        if q['sec'] != 'conv' or q.get('hg') or q.get('gs'): continue
+        if q['sec'] != 'conv' or q.get('hg') or q.get('gs') or q.get('kw'): continue
         if jenis(q) in ('gram', 'arti'): continue
         v = q.get('img') or q.get('pic'); m = re.search(r'jft-\w+\d+', v or '')
         if m and len(pakai[m.group(0)]) == 1: continue      # sudah punya gambar khusus
