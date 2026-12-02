@@ -1,0 +1,372 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn()   { return request.auth != null; }
+    function me()         { return request.auth.uid; }
+    function ownerEmail() { return signedIn() && request.auth.token.email == "randitsmuhamad50@gmail.com"; }
+    function profilPath(u){ return /databases/$(database)/documents/siswa/$(u); }
+    function adaProfil()  { return signedIn() && exists(profilPath(me())); }
+    function profil()     { return get(profilPath(me())).data; }
+    function demoMasihAktif(){
+      let t = profil().get('demoSejak', null);
+      return t == null || !(t is number) || request.time.toMillis() < t + 604800000;
+    }
+    function memberMasihAktif(){
+      let t = profil().get('memberSampai', null);
+      return t == null || !(t is number) || request.time.toMillis() < t;
+    }
+    function aktif()      { return adaProfil() && profil().get('status', 'aktif') != 'nonaktif' && demoMasihAktif() && memberMasihAktif(); }
+    function kodePath(k)  { return /databases/$(database)/documents/kode/$(k); }
+    function hariPaket(p) { return p == '1' ? 30 : (p == '3' ? 90 : 0); }
+    function dasarWaktu(dasar) { return dasar > request.time.toMillis() ? dasar : request.time.toMillis(); }
+    function sampaiSesuai(d, p, dasar) {
+      return p == 'permanen' ? d.get('memberSampai', null) == null
+        : (d.get('memberSampai', null) is number
+           && d.memberSampai >= dasarWaktu(dasar) + hariPaket(p) * 86400000 - 3600000
+           && d.memberSampai <= dasarWaktu(dasar) + hariPaket(p) * 86400000 + 3600000);
+    }
+    function aksesSamaKode(d, k) {
+      return d.get('aksesLevel', {}).get('n5', false) == k.get('aksesLevel', {}).get('n5', false)
+        && d.get('aksesLevel', {}).get('n4', false) == k.get('aksesLevel', {}).get('n4', false)
+        && d.get('aksesLevel', {}).get('n3', false) == k.get('aksesLevel', {}).get('n3', false)
+        && d.get('aksesLevel', {}).get('n2', false) == k.get('aksesLevel', {}).get('n2', false)
+        && d.get('aksesLevel', {}).get('n1', false) == k.get('aksesLevel', {}).get('n1', false)
+        && d.get('aksesJft', false) == k.get('aksesJft', false)
+        && d.get('aksesSsw', false) == k.get('aksesSsw', false)
+        && d.get('aksesSswBidang', {}) == k.get('aksesSswBidang', {});
+    }
+    function kodeDipakaiSaya(kd) {
+      return kd is string && kd.size() >= 8 && kd.size() <= 24
+        && get(kodePath(kd)).data.terpakai == false
+        && getAfter(kodePath(kd)).data.terpakai == true && getAfter(kodePath(kd)).data.olehUid == me();
+    }
+    function daftarKode(sid) {
+      let d = request.resource.data;
+      let kd = d.get('kodeDaftar', '');
+      return signedIn() && me() == sid && kodeDipakaiSaya(kd)
+        && d.get('email', '') == request.auth.token.email
+        && d.get('role', 'student') == 'student' && d.get('status', 'aktif') == 'aktif'
+        && !d.keys().hasAny(['permissions', 'demoSejak'])
+        && d.get('memberPaket', '') == get(kodePath(kd)).data.paket
+        && sampaiSesuai(d, get(kodePath(kd)).data.paket, 0)
+        && aksesSamaKode(d, get(kodePath(kd)).data)
+        && teksAman(d.get('nama', ''), 60) && teksAman(d.get('kelas', ''), 60);
+    }
+    function perpanjangKode(sid) {
+      let d = request.resource.data;
+      let kd = d.get('kodeTerakhir', '');
+      return signedIn() && me() == sid && adaProfil() && resource.data.get('role', 'student') == 'student'
+        && diubah().hasOnly(['memberPaket', 'memberSampai', 'kelas', 'status', 'kodeTerakhir', 'aksesLevel', 'aksesJft', 'aksesSsw', 'aksesSswBidang'])
+        && kodeDipakaiSaya(kd)
+        && (resource.data.get('status', 'aktif') != 'nonaktif' || (resource.data.get('memberSampai', null) is number && resource.data.memberSampai < request.time.toMillis()))
+        && d.get('status', 'aktif') == 'aktif'
+        && d.get('memberPaket', '') == get(kodePath(kd)).data.paket
+        && sampaiSesuai(d, get(kodePath(kd)).data.paket, resource.data.get('memberSampai', 0))
+        && aksesSamaKode(d, get(kodePath(kd)).data)
+        && teksAman(d.get('kelas', ''), 60);
+    }
+    function demoBaru(sid) {
+      let d = request.resource.data;
+      return signedIn() && me() == sid
+        && request.auth.token.email.matches('.*demo1234@gmail[.]com')
+        && d.get('email', '') == request.auth.token.email
+        && d.get('role', 'student') == 'student'
+        && d.get('status', 'aktif') == 'aktif'
+        && d.get('kelas', '') == 'demo'
+        && d.get('demoSejak', null) is number
+        && d.demoSejak >= request.time.toMillis() - 3600000
+        && d.demoSejak <= request.time.toMillis() + 3600000
+        && !d.keys().hasAny(['permissions']);
+    }
+    function role()       { return profil().get('role', 'student'); }
+    function isAdmin()    { return ownerEmail() || (aktif() && role() in ['admin', 'developer']); }
+    function isGuru()     { return isAdmin() || (aktif() && role() == 'guru'); }
+    function terdaftar()  { return ownerEmail() || aktif(); }
+    function bolehLevel(l){
+      return isGuru() || (aktif() && profil().get('aksesLevel', {}).get(l, false) == true);
+    }
+    function diubah()     { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function targetSiswa(){ return resource.data.get('role', 'student') == 'student'; }
+    function teksAman(s, n) { return s is string && s.size() <= n && !s.matches('(?s).*[<>"`].*'); }
+    function hariKe(d)   { return string(math.floor((request.time.toMillis() + 25200000) / 86400000) + d); }
+    function jml3(h)     { return h.get(hariKe(-1), 0) + h.get(hariKe(0), 0) + h.get(hariKe(1), 0); }
+    function naikWajar(f, cap) {
+      let lama = resource == null ? {} : resource.data;
+      let baru = request.resource.data;
+      let hl = lama.get('harian', {});
+      let hb = baru.get('harian', {});
+      let naik = baru.get(f, 0) - lama.get(f, 0);
+      return baru.get(f, 0) is number && baru.get(f, 0) >= 0 && hb is map
+        && hb.diff(hl).affectedKeys().hasOnly([hariKe(-1), hariKe(0), hariKe(1)])
+        && hb.get(hariKe(-1), 0) >= hl.get(hariKe(-1), 0) && hb.get(hariKe(-1), 0) <= cap
+        && hb.get(hariKe(0), 0) >= hl.get(hariKe(0), 0) && hb.get(hariKe(0), 0) <= cap
+        && hb.get(hariKe(1), 0) >= hl.get(hariKe(1), 0) && hb.get(hariKe(1), 0) <= cap
+        && (naik <= 0 || jml3(hb) - jml3(hl) >= naik);
+    }
+    function pemilikSub(sid) { return signedIn() && me() == sid && terdaftar(); }
+    function bebasKoin() {
+      return ownerEmail() || request.auth.token.email == "arumiganteng@gmail.com"
+        || profil().get('permissions', {}).get('unlimited_coins', false) == true
+        || profil().get('permissions', {}).get('full_access', false) == true
+        || profil().get('kelas', '') == 'demo' || role() == 'developer';
+    }
+    function hariPeti(h) { return h == 14 || h == 15 || h == 28 || h % 5 == 0 || h % 7 == 0; }
+    function lrPath(u)   { return /databases/$(database)/documents/siswa/$(u)/login_reward/main; }
+    function dompetPath(u) { return /databases/$(database)/documents/siswa/$(u)/wallet/main; }
+    function karakterOk() {
+      let kl = resource.data.get('karakter', {});
+      let kb = request.resource.data.get('karakter', {});
+      let invB = kb.get('inventory', []);
+      let gB = kb.get('gachaInv', []);
+      let tInv = invB.toSet().difference(kl.get('inventory', []).toSet());
+      let tG = gB.toSet().difference(kl.get('gachaInv', []).toSet());
+      return (tInv.size() == 0 && tG.size() == 0) || bebasKoin() || (gachaBaruOk(tG, gB) && invBaruOk(tInv, invB, gB));
+    }
+    function gachaBaruOk(tG, gB) {
+      return tG.size() == 0 || (tG.size() == 1 && tG.hasOnly([gB[gB.size() - 1]])
+        && get(lrPath(me())).data.get('pending', {}).get('opsi', []).hasAny([gB[gB.size() - 1]])
+        && getAfter(lrPath(me())).data.get('pending', null) == null);
+    }
+    function invBaruOk(tInv, invB, gB) {
+      let toko = exists(/databases/$(database)/documents/toko/harga) ? get(/databases/$(database)/documents/toko/harga).data : {};
+      let sisa = tInv.difference(gB.toSet()).difference(toko.get('gratis', []).toSet());
+      let akhir = invB[invB.size() - 1];
+      return sisa.size() == 0 || (sisa.size() == 1 && sisa.hasOnly([akhir])
+        && ((get(lrPath(me())).data.get('pending', {}).get('opsi', []).hasAny([akhir])
+             && getAfter(lrPath(me())).data.get('pending', null) == null)
+          || (toko.get('h', {}).keys().hasAny([akhir])
+             && get(dompetPath(me())).data.koin - getAfter(dompetPath(me())).data.koin == toko.get('h', {})[akhir])));
+    }
+    function lrOk() {
+      let n = request.resource.data;
+      let pn = n.get('pending', null);
+      return bebasKoin() || (n.get('hari', 0) is number && n.get('hari', 0) >= 0 && n.get('hari', 0) <= 30
+        && (pn == null || (pn.opsi is list && pn.opsi.size() <= 5)));
+    }
+    function gamiXp(l)   { return get(/databases/$(database)/documents/siswa/$(me())/gami/$(l)).data.get('xp', 0); }
+    function xpLbOk(l)   { let v = request.resource.data.xp.get(l, 0); return v is number && v >= 0 && (v == 0 || v <= gamiXp(l)); }
+    match /siswa/{sid} {
+      allow read: if signedIn() && (me() == sid || isGuru());
+      allow create: if (isGuru() && request.resource.data.get('role', 'student') == 'student')
+                    || (isAdmin() && request.resource.data.get('role', 'student') in ['student', 'guru'])
+                    || (me() == sid && ownerEmail())
+                    || demoBaru(sid)
+                    || daftarKode(sid);
+      allow update: if
+          (me() == sid && aktif()
+             && !diubah().hasAny(['role', 'aksesLevel', 'aksesSsw', 'aksesJft', 'aksesJftLevel', 'aksesSswBidang', 'aksesHafalan', 'kelas', 'status', 'email', 'permissions', 'dibuatOleh', 'demoSejak', 'memberPaket', 'memberSampai', 'kodeDaftar', 'kodeTerakhir'])
+             && (!diubah().hasAny(['nama']) || teksAman(request.resource.data.nama, 60))
+             && (!diubah().hasAny(['karakter']) || karakterOk()))
+          || perpanjangKode(sid)
+          || (me() == sid && ownerEmail())
+          || (isGuru() && targetSiswa() && !diubah().hasAny(['role', 'permissions']))
+          || isAdmin();
+      allow delete: if isAdmin() || (isGuru() && targetSiswa());
+      match /{sub}/{docId} {
+        allow read: if signedIn() && ((me() == sid && terdaftar()) || isGuru());
+        allow write: if isGuru()
+          || (pemilikSub(sid) && !(sub in ['wallet', 'gami', 'ujian_rewards', 'login_reward']));
+      }
+      match /wallet/{docId} {
+        allow create, update: if pemilikSub(sid) && docId == 'main'
+          && request.resource.data.get('spentReset', 0) == (resource == null ? 0 : resource.data.get('spentReset', 0))
+          && naikWajar('koin', 15000);
+      }
+      match /gami/{lv} {
+        allow create, update: if pemilikSub(sid)
+          && request.resource.data.get('koin', 0) <= (resource == null ? 0 : resource.data.get('koin', 0))
+          && naikWajar('xp', 10000);
+      }
+      match /ujian_rewards/{katId} {
+        allow create: if pemilikSub(sid)
+          && exists(/databases/$(database)/documents/kategori_ujian/$(katId));
+      }
+      match /login_reward/{docId} {
+        allow create: if pemilikSub(sid) && (docId != 'main' || lrOk());
+        allow update: if pemilikSub(sid) && docId == 'main' && lrOk();
+      }
+    }
+    match /kode/{k} {
+      allow get: if signedIn();
+      allow list: if isGuru();
+      allow create: if isGuru() && request.resource.data.paket in ['1', '3', 'permanen']
+                    && request.resource.data.get('terpakai', true) == false;
+      allow update: if isGuru() || (signedIn() && resource.data.terpakai == false
+                    && request.resource.data.terpakai == true && request.resource.data.olehUid == me()
+                    && diubah().hasOnly(['terpakai', 'olehUid', 'terpakaiPada']) && existsAfter(profilPath(me())));
+      allow delete: if isGuru();
+    }
+    match /kategori_ujian/{id} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /soal/{katId}/items/{soalId} {
+      allow read: if isGuru()
+        || bolehLevel(get(/databases/$(database)/documents/kategori_ujian/$(katId)).data.get('level', 'n5'));
+      allow write: if isGuru();
+    }
+    match /choukai/{lvl}/items/{id} {
+      allow read: if bolehLevel(lvl);
+      allow write: if isGuru();
+    }
+    match /ssw_bidang/{slug} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+      allow delete: if isAdmin();
+    }
+    function sswRankOk(rid) {
+      let d = request.resource.data;
+      return signedIn() && aktif()
+          && d.uid == me()
+          && rid == d.slug + '__' + me()
+          && d.keys().hasOnly(['uid', 'slug', 'nama', 'kelas', 'poin', 'rinci', 'upd'])
+          && teksAman(d.get('nama', ''), 60) && teksAman(d.get('kelas', ''), 40)
+          && d.poin is number && d.poin >= 0 && d.upd == request.time;
+    }
+    match /ssw_rank/{rid} {
+      allow read: if terdaftar();
+      allow create: if sswRankOk(rid) && request.resource.data.poin <= 20000;
+      allow update: if sswRankOk(rid)
+          && (request.resource.data.poin <= resource.data.get('poin', 0)
+              || (request.resource.data.poin <= resource.data.get('poin', 0) + 3000
+                  && (!(resource.data.get('upd', null) is timestamp) || request.time > resource.data.upd + duration.value(12, 'h'))));
+      allow delete: if isGuru();
+    }
+    match /lb/{uid} {
+      allow read: if terdaftar();
+      allow create, update: if (signedIn() && aktif() && uid == me()
+          && request.resource.data.uid == me()
+          && request.resource.data.keys().hasOnly(['uid', 'nama', 'kelas', 'xp', 'total', 'lv', 'upd'])
+          && teksAman(request.resource.data.get('nama', ''), 60) && teksAman(request.resource.data.get('kelas', ''), 40)
+          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1', 'ir0', 'ir1', 'ir2'])
+          && xpLbOk('n5') && xpLbOk('n4') && xpLbOk('n3') && xpLbOk('n2') && xpLbOk('n1')
+          && xpLbOk('ir0') && xpLbOk('ir1') && xpLbOk('ir2')
+          && request.resource.data.total == request.resource.data.xp.get('n5', 0) + request.resource.data.xp.get('n4', 0)
+             + request.resource.data.xp.get('n3', 0) + request.resource.data.xp.get('n2', 0) + request.resource.data.xp.get('n1', 0)
+             + request.resource.data.xp.get('ir0', 0) + request.resource.data.xp.get('ir1', 0) + request.resource.data.xp.get('ir2', 0)
+          && request.resource.data.lv is number && request.resource.data.lv >= 1 && request.resource.data.lv <= 500)
+          || isGuru();
+      allow delete: if isGuru();
+    }
+    function barisLbOk() {
+      let r = request.resource.data.rows[me()];
+      let d = get(/databases/$(database)/documents/lb/$(me())).data;
+      return r.keys().hasOnly(['n', 'k', 't', 'x', 'lv', 'a'])
+        && (!('a' in r.keys()) || (r.a is map && r.a.keys().size() <= 8))
+        && teksAman(r.get('n', ''), 60) && teksAman(r.get('k', ''), 40)
+        && r.get('t', 0) == d.total && r.get('x', {}) == d.xp && r.get('lv', 1) == d.lv;
+    }
+    function barisSswOk(slug) {
+      let r = request.resource.data.rows[me()];
+      let d = get(/databases/$(database)/documents/ssw_rank/$(slug + '__' + me())).data;
+      return r.keys().hasOnly(['n', 'k', 'p', 'r'])
+        && teksAman(r.get('n', ''), 60) && teksAman(r.get('k', ''), 40)
+        && r.get('p', 0) == d.poin;
+    }
+    match /lb_agg/{id} {
+      allow read: if terdaftar();
+      allow create: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.keys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.keys().hasOnly([me()]) && barisLbOk());
+      allow update: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.diff(resource.data.rows).affectedKeys().hasOnly([me()]) && barisLbOk());
+      allow delete: if isGuru();
+    }
+    match /ssw_rank_agg/{slug} {
+      allow read: if terdaftar();
+      allow create: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.keys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.keys().hasOnly([me()]) && barisSswOk(slug));
+      allow update: if isGuru() || (signedIn() && aktif()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rows', 'upd'])
+          && request.resource.data.rows.diff(resource.data.rows).affectedKeys().hasOnly([me()]) && barisSswOk(slug));
+      allow delete: if isGuru();
+    }
+    match /toko/{id} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /kategori_index/{id} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /soal_paket/{katId} {
+      allow read: if isGuru()
+        || bolehLevel(get(/databases/$(database)/documents/kategori_ujian/$(katId)).data.get('level', 'n5'));
+      allow write: if isGuru();
+    }
+    match /{path=**}/jlpt_hasil/{id} { allow read: if isGuru(); }
+    match /{path=**}/jft_hasil/{id} { allow read: if isGuru(); }
+    match /{path=**}/mensetsu_hasil/{id} { allow read: if isGuru(); }
+    match /{path=**}/nilai/{id} { allow read: if isGuru(); }
+    match /kosakata_pos/{lvl} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /guru_bank_jlpt/{id} {
+      allow read, write: if isGuru();
+    }
+    match /guru_deck/{id} {
+      allow read, write: if isGuru();
+    }
+    match /deck_kelas/{id} {
+      allow read: if isGuru()
+        || (terdaftar() && id == '_index')
+        || (terdaftar() && id != '_index' && resource.data.get('aktif', true) == true
+            && profil().get('aksesHafalan', true) != false
+            && (resource.data.get('semua', false) == true
+                || profil().get('kelas', '') in resource.data.get('kelas', [])
+                || me() in resource.data.get('siswa', [])));
+      allow write: if isGuru();
+    }
+    match /guru_soal/{id} {
+      allow read, write: if isGuru();
+    }
+    match /soal_kelas/{id} {
+      allow read: if isGuru()
+        || (terdaftar() && id == '_index')
+        || (terdaftar() && id != '_index' && resource.data.get('aktif', true) == true
+            && (resource.data.get('semua', false) == true
+                || profil().get('kelas', '') in resource.data.get('kelas', [])
+                || me() in resource.data.get('siswa', [])));
+      allow write: if isGuru();
+    }
+    match /saran/{sid} {
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['pesan', 'nama', 'kontak', 'kelas', 'uid', 'tgl'])
+                    && request.resource.data.uid == me()
+                    && request.resource.data.pesan is string
+                    && request.resource.data.pesan.size() >= 3 && request.resource.data.pesan.size() <= 600
+                    && request.resource.data.get('nama', '').size() <= 60
+                    && request.resource.data.get('kontak', '').size() <= 80
+                    && request.resource.data.get('kelas', '').size() <= 60;
+      allow read, delete: if isGuru();
+      allow update: if false;
+    }
+    match /kelas/{kid} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /item_shop/{kat}/items/{id} {
+      allow read: if terdaftar();
+      allow write: if isGuru();
+    }
+    match /komentar/{key}/items/{id} {
+      allow read: if terdaftar();
+      allow create: if false;
+      allow delete: if isGuru();
+      allow update: if false;
+    }
+    match /lbk/{uid} {
+      allow read: if terdaftar();
+      allow create, update: if (signedIn() && aktif() && uid == me()
+          && request.resource.data.uid == me()
+          && request.resource.data.keys().hasOnly(['uid', 'nama', 'eq', 'sk', 'hc', 'b', 'bt', 'upd'])
+          && teksAman(request.resource.data.get('nama', ''), 60)
+          && request.resource.data.eq is map)
+          || isGuru();
+      allow delete: if isGuru();
+    }
+  }
+}
