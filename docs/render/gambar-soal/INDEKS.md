@@ -1,6 +1,6 @@
 # Prompt Gemini · gambar untuk soal conv yang belum punya gambar khusus
 
-271 soal perlu gambar (359 kode, 90 grid, 45 ronde). Tiap ronde = 2 prompt = 2 render = 8 gambar.
+277 soal perlu gambar (365 kode, 92 grid, 46 ronde). Tiap ronde = 2 prompt = 2 render = 8 gambar.
 
 Cara: tempel satu prompt ke Gemini → simpan hasilnya `Gxx.png` (sesuai judul) → kumpulkan di satu folder → `python3 tools/jft_potong.py FOLDER_GRID FOLDER_HASIL` → `python3 tools/jft_gambar.py FOLDER_HASIL` → `python3 -I tools/jft-gambar-soal/pasang.py`.
 Cek tiap hasil: 4 panel sama besar, tanpa teks/huruf, adegan cocok dengan soal. Kalau tidak, render ulang grid itu.
@@ -52,3 +52,4 @@ Cek tiap hasil: 4 panel sama besar, tanpa teks/huruf, adegan cocok dengan soal. 
 | 43 | G163, G164 |
 | 44 | G165, G166 |
 | 45 | G167, G168 |
+| 46 | G169, G170 |
