@@ -159,6 +159,11 @@ async function renderHub(k) {
   </div>`;
 }
 
+let ILUS = null;
+async function ilusMap() {
+  if (!ILUS) { try { const r = await fetch("./data/kaiwa/ilustrasi.json"); ILUS = r.ok ? await r.json() : {}; } catch (e) { ILUS = {}; } }
+  return ILUS;
+}
 let panel = { furi: LS.get("shirose-kaiwa-furi", true), id: LS.get("shirose-kaiwa-id", true) };
 
 async function renderLihat(k, [id]) {
@@ -178,11 +183,14 @@ async function renderLihat(k, [id]) {
       <button class="kw-say" aria-label="Dengarkan" onclick="KW.sayD('${k}','${id}',${n})">🔊</button>
     </div>`).join("");
   const sub = S.sub(s);
+  const il = (await ilusMap())[id] || [];
+  const ilus = il.length ? `<section class="kw-sec"><h2>🖼️ Ilustrasi situasi <small>situasi serupa</small></h2><div class="kw-ilus">${il.map(u => `<img src="${u}" alt="${esc(s.judul)}" loading="lazy" decoding="async"/>`).join("")}</div></section>` : "";
   return `
   <div class="kw-wrap kw-detail${S.kelas}${panel.furi ? "" : " kw-nofuri"}${panel.id ? "" : " kw-notr"}" id="kw-detail">
     <div class="kw-crumbs">${balik} · <b>${esc(S.tag(s))}</b>${sub ? ` · ${esc(sub)}` : ""}</div>
     <h1 class="kw-title">${esc(s.judul)}</h1>
     <div class="kw-photo"><img src="${foto(id)}" alt="${esc(s.judul)}" decoding="async"/></div>
+    ${ilus}
     <section class="kw-sec">
       <h2>📝 Kosakata <small>ketuk untuk mendengar</small></h2>
       <div class="kw-vgrid">${vocab}</div>

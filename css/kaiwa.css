@@ -76,3 +76,5 @@
 .kw-big-st{display:inline-block; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:700; background:rgba(16,185,129,.15); color:var(--green);}
 .kw-big.lock{background:rgba(30,30,38,.85); border:2px solid rgba(255,255,255,.1); filter:grayscale(.85);}
 .kw-big.lock b,.kw-big.lock .kw-big-jp,.kw-big.lock .kw-big-e{opacity:.55;} .kw-big.lock .kw-big-st{background:rgba(255,255,255,.07); color:var(--gray);}
+
+.kw-ilus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px;} .kw-ilus img{width:100%; border-radius:14px; border:1px solid var(--border); background:#e9e4d8; display:block;}
