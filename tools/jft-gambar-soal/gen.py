@@ -51,27 +51,38 @@ def adegan(q):
     benar = re.sub(r'\[[^\]]*\]', '', q['o'][q['a']])
     return f'「{s}」 — the speaker is about to say 「{benar}」 (context only, do not draw it)'
 kode_q = {peta[norm(q['q'])]: q for _, _, q in perlu}
-semua = sorted(peta.values())
+# --- sisa soal disusun ulang jadi grid PENUH 4 panel (tanpa panel kosong), nomor grid G300+ dibekukan di grid-sisa.json ---
+sisa_p = os.path.join(root, 'tools/jft-gambar-soal/grid-sisa.json')
+sisa = json.load(open(sisa_p, encoding='utf-8')) if os.path.exists(sisa_p) else {'grids': []}
+sudah = {c for g in sisa['grids'] for c in g['codes']}
+todo = [c for c in sorted(kode_q) if c not in sudah]
+for i in range(0, len(todo), 4): sisa['grids'].append({'id': f"G{300 + len(sisa['grids'])}", 'codes': todo[i:i + 4]})
+json.dump(sisa, open(sisa_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 grid_p = os.path.join(root, 'tools/jft_grid.json'); G = J('tools/jft_grid.json')
-G = {k: v for k, v in G.items() if not v[0].startswith('jft-s')}
-awal = max(int(k[1:]) for k in G) + 1
-blok = [semua[i:i + 4] for i in range(0, len(semua), 4)]
+for g in sisa['grids']: G[g['id']] = g['codes'] + ['jft-s999'] * (4 - len(g['codes']))
 for d in glob.glob(os.path.join(root, 'docs/render/gambar-soal/RONDE-*.md')): os.remove(d)
-indeks = ['# Prompt Gemini · gambar untuk soal conv yang belum punya gambar khusus', '',
-          f'{len(kode_q)} soal perlu gambar ({len(semua)} kode, {len(blok)} grid, {-(-len(blok) // 2)} ronde). Tiap ronde = 2 prompt = 2 render = 8 gambar.', '',
-          'Cara: tempel satu prompt ke Gemini → simpan hasilnya `Gxx.png` (sesuai judul) → kumpulkan di satu folder → `python3 tools/jft_potong.py FOLDER_GRID FOLDER_HASIL` → `python3 tools/jft_gambar.py FOLDER_HASIL` → `python3 -I tools/jft-gambar-soal/pasang.py`.',
-          'Cek tiap hasil: 4 panel sama besar, tanpa teks/huruf, adegan cocok dengan soal. Kalau tidak, render ulang grid itu.', '', '| Ronde | Grid |', '|---|---|']
-for r in range(0, len(blok), 2):
-    md = [f'# Ronde {r // 2 + 1}', '']
-    gids = []
-    for b in blok[r:r + 2]:
-        gid = f'G{awal + blok.index(b):02d}'; G[gid] = [c for c in b] + [b[-1]] * (4 - len(b)); G[gid] = [c for c in G[gid]]
-        gids.append(gid)
-        if not any(c in kode_q for c in b): continue
-        panels = ' '.join(f'{POS[i]} ({i + 1}): ' + (adegan(kode_q[c]) if c in kode_q else 'A plain blank pastel background (unused panel)') + '.' for i, c in enumerate(b + [None] * (4 - len(b))) if True)
-        md += [f'## {gid} · {", ".join(b)}', '', '```', GRID + panels, '```', '']
-    open(os.path.join(root, f'docs/render/gambar-soal/RONDE-{r // 2 + 1:02d}.md'), 'w', encoding='utf-8').write('\n'.join(md))
-    indeks.append(f'| {r // 2 + 1} | ' + ', '.join(gids) + ' |')
+HEAD = ("One single image: a 2x2 grid of FOUR equal panels (each 4:3), separated by thin white gaps, no outer frame. "
+        "Soft watercolor-and-ink Japanese textbook illustration (Irodori style), pastel colors, thin clean outlines, identical art style in all four panels. "
+        "Each panel shows the moment of the situation with two adults (the speaker and the person spoken to), natural poses, clear faces. "
+        "ABSOLUTELY NO text, letters, numbers, speech bubbles or readable signs anywhere; show signs/menus only as blank shapes. Panels: ")
+POS = ['TOP-LEFT', 'TOP-RIGHT', 'BOTTOM-LEFT', 'BOTTOM-RIGHT']
+indeks = ['# Prompt Gemini · sisa soal conv yang belum punya gambar (grid penuh 4 panel)', '', f'{len(kode_q)} soal, {sum(1 for g in sisa["grids"] if any(c in kode_q for c in g["codes"]))} grid.', '']
+txt = ['PROMPT GEMINI JFT (sisa) — salin satu blok, tempel ke Gemini, simpan hasilnya sesuai nama (G300.png dst)', '']
+n = 0
+for g in sisa['grids']:
+    live = [c for c in g['codes'] if c in kode_q]
+    if not live: continue
+    n += 1
+    parts = []
+    for i, c in enumerate(g['codes']):
+        if c in kode_q:
+            q = kode_q[c]; ans = re.sub(r'\[[^\]]*\]', '', q['o'][q['a']])
+            parts.append(f"{POS[i]}: 「{re.sub(chr(10), ' ', re.sub(r'\[[^\]]*\]', '', q['q'])).strip()}」 (the line to be said: 「{ans}」, do not draw it).")
+        else: parts.append(f"{POS[i]}: a plain blank pastel background with no people (unused panel).")
+    t = HEAD + ' '.join(parts)
+    txt += [f"===== {n} · {g['id']} =====", t, '']
+    indeks += [f"## {g['id']} · {', '.join(g['codes'])}", '', '```', t, '```', '']
 open(os.path.join(root, 'docs/render/gambar-soal/INDEKS.md'), 'w', encoding='utf-8').write('\n'.join(indeks))
+open(os.path.join(root, 'docs/render/gambar-soal/PROMPT-GEMINI-SISA.txt'), 'w', encoding='utf-8').write('\n'.join(txt))
 json.dump(G, open(grid_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-print(len(kode_q), 'soal perlu gambar;', len(blok), 'grid;', -(-len(blok) // 2), 'ronde;', collections.Counter(jenis(q) for _, _, q in perlu))
+print(len(kode_q), 'soal perlu gambar;', n, 'grid penuh (G300+);', collections.Counter(jenis(q) for _, _, q in perlu))
