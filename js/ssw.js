@@ -732,23 +732,31 @@ const SSW = window.SSW = {
     // gambar penuh halaman, digeser agar potongan berada di tengah; zoom awal = potongan memenuhi layar
     let lb = document.getElementById("sw-lb"); if (lb) lb.remove();
     lb = document.createElement("div"); lb.id = "sw-lb";
-    lb.innerHTML = `<div class="sw-lbbar"><button type="button" data-a="out">−</button><span id="sw-lbz">100%</span><button type="button" data-a="in">+</button><button type="button" data-a="fit">Pas</button><button type="button" data-a="full">Halaman</button><button type="button" data-a="x" aria-label="Tutup">✕</button></div><div class="sw-lbv"><div class="sw-lbi"></div></div><div class="sw-lbhelp">Cubit / roda mouse = zoom · geser = pindah · ketuk 2× = zoom</div>`;
+    lb.innerHTML = `<div class="sw-lbbar"><button type="button" data-a="out">−</button><span id="sw-lbz">100%</span><button type="button" data-a="in">+</button><button type="button" data-a="fit">Pas</button><button type="button" data-a="full">Halaman</button><button type="button" data-a="x" aria-label="Tutup">✕</button></div><div class="sw-lbv"><div class="sw-lbi"><img alt="" draggable="false" decoding="async"></div></div><div class="sw-lbhelp">Cubit / roda mouse = zoom · geser = pindah · ketuk 2× = zoom</div>`;
     document.body.append(lb); document.body.classList.add("sw-lbopen");
-    const v = lb.querySelector(".sw-lbv"), im = lb.querySelector(".sw-lbi");
+    const v = lb.querySelector(".sw-lbv"), im = lb.querySelector(".sw-lbi"), pic = im.firstElementChild;
     let mode = startMode || "crop", sc = 1, tx = 0, ty = 0, W = 0, H = 0;
     const url = bg.replace(/^url\(["']?|["']?\)$/g, "");
-    const draw = () => { im.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`; lb.querySelector("#sw-lbz").textContent = Math.round(sc * 100) + "%"; };
+    let raf = 0; const zl = lb.querySelector("#sw-lbz");
+    const paint = () => { raf = 0; im.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${sc})`; zl.textContent = Math.round(sc * 100) + "%"; };
+    const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    pic.style.cssText = "position:absolute;left:0;top:0;max-width:none;display:block;pointer-events:none;";
+    pic.src = url; // satu <img>, bukan background-image: di-decode sekali, tidak berkedip putih di iOS
+    const layoutPic = () => { const a = pic.naturalWidth / pic.naturalHeight || 0.7;
+      if (mode === "crop") { const pw = W * bs / 100, ph = pw / a; im.style.overflow = "hidden"; pic.style.width = pw + "px"; pic.style.height = ph + "px";
+        pic.style.left = (W - pw) * (pos[0] || 0) / 100 + "px"; pic.style.top = (H - ph) * (pos[1] || 0) / 100 + "px"; }
+      else { im.style.overflow = "visible"; pic.style.width = "100%"; pic.style.height = "100%"; pic.style.left = "0"; pic.style.top = "0"; } };
     const setup = () => {
       const vw = v.clientWidth, vh = v.clientHeight;
       const pw = mode === "crop" ? 100 / bs : 1; // fraksi lebar halaman yang tampil
       const natW = 1000; // koordinat internal
-      im.style.backgroundImage = bg; im.style.backgroundRepeat = "no-repeat";
+      
       if (mode === "crop") {
         W = vw; H = vw / ar; if (H > vh) { H = vh; W = vh * ar; }
-        im.style.width = W + "px"; im.style.height = H + "px"; im.style.backgroundSize = bs + "% auto"; im.style.backgroundPosition = el.style.backgroundPosition;
+        im.style.width = W + "px"; im.style.height = H + "px"; pic.complete ? layoutPic() : pic.addEventListener("load", layoutPic, { once: true });
       } else {
         const r = new Image(); r.src = url;
-        const fin = () => { const a = r.naturalWidth / r.naturalHeight || 0.7; W = vw; H = vw / a; im.style.width = W + "px"; im.style.height = H + "px"; im.style.backgroundSize = "100% 100%"; im.style.backgroundPosition = "0 0"; sc = 1; tx = 0; ty = 0; draw(); };
+        const fin = () => { const a = r.naturalWidth / r.naturalHeight || 0.7; W = vw; H = vw / a; im.style.width = W + "px"; im.style.height = H + "px"; layoutPic(); sc = 1; tx = 0; ty = 0; draw(); };
         if (r.complete) fin(); else r.onload = fin; return;
       }
       sc = 1; tx = (vw - W) / 2; ty = Math.max(0, (vh - H) / 2); draw();
@@ -766,7 +774,7 @@ const SSW = window.SSW = {
       else { tx += e.clientX - pr.x; ty += e.clientY - pr.y; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); clamp(); draw(); } });
     const up = (e) => { ptrs.delete(e.pointerId); }; v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up);
     v.addEventListener("wheel", (e) => { e.preventDefault(); const r = v.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    const close = () => { lb.remove(); document.body.classList.remove("sw-lbopen"); document.removeEventListener("keydown", key); };
+    const close = () => { cancelAnimationFrame(raf); lb.remove(); document.body.classList.remove("sw-lbopen"); document.removeEventListener("keydown", key); };
     const key = (e) => { if (e.key === "Escape") close(); if (e.key === "+" || e.key === "=") zoomAt(1.2, v.clientWidth / 2, v.clientHeight / 2); if (e.key === "-") zoomAt(1 / 1.2, v.clientWidth / 2, v.clientHeight / 2); };
     document.addEventListener("keydown", key);
     lb.querySelector(".sw-lbbar").addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.a; if (!a) return; const cx = v.clientWidth / 2, cy = v.clientHeight / 2;
