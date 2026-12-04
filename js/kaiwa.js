@@ -29,7 +29,7 @@ const TEMA = {
   teman: ["🤝", "Teman"], perayaan: ["🎁", "Perayaan"], taman: ["🌸", "Taman"], wisata: ["🎨", "Wisata"], hotel: ["🏨", "Hotel"],
 };
 const BIDANG = { kaigo: ["🧓", "Kaigo 介護"], pabrik: ["🏭", "Pabrik 製造"], konstruksi: ["🏗️", "Konstruksi 建設"], restoran: ["🍽️", "Restoran 外食"], pertanian: ["🌾", "Pertanian 農業"] };
-const SUB = { pagi: "Pagi hari", "cek-kesehatan": "Cek kesehatan", berpindah: "Berpindah", makan: "Makan", kebersihan: "Kebersihan", kesehatan: "Kesehatan", rekreasi: "Rekreasi", komunikasi: "Komunikasi", laporan: "Laporan", persiapan: "Persiapan", pekerjaan: "Pekerjaan", keselamatan: "Keselamatan", pengemasan: "Pengemasan", istirahat: "Istirahat", makanan: "Makanan", dapur: "Dapur" };
+const SUB = { pagi: "Pagi hari", "cek-kesehatan": "Cek kesehatan", berpindah: "Berpindah", makan: "Makan", kebersihan: "Kebersihan", kesehatan: "Kesehatan", rekreasi: "Rekreasi", komunikasi: "Komunikasi", laporan: "Laporan", persiapan: "Persiapan", pekerjaan: "Pekerjaan", keselamatan: "Keselamatan", pengemasan: "Pengemasan", istirahat: "Istirahat", makanan: "Makanan", dapur: "Dapur", "alur-kerja": "Alur kerja harian", "mesin-injeksi": "Mesin injeksi molding", "kontrol-kualitas": "Cek kualitas & cacat" };
 
 /** Dua set konten. grup = [kunci, label, daftar nilai field `by`]. */
 const SETS = {
