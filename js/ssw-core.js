@@ -202,7 +202,13 @@ export function sswAllowed(slug) {
  *  - Kaiwa UMUM    : dibuka oleh langganan JLPT (salah satu N5–N1) ATAU JFT (salah satu level). Guru bisa menimpa lewat siswa.aksesKaiwa (true/false).
  *  - Kaiwa SSW     : per bidang, mengikuti akses SSW bidang itu (paket SSW = SSW + Mensetsu + Kaiwa bidangnya).
  *  - Mensetsu/SSW  : kartu terkunci bila siswa tidak punya akses bidang SSW sama sekali. */
-export const KAIWA_BIDANG_SLUG = { kaigo: ["kaigo"], pabrik: ["food-manufacturing", "industrial-mfg"], konstruksi: ["construction", "construction-bangunan", "construction-lifeline"], restoran: ["food-service"], pertanian: ["agriculture"] };
+export const KAIWA_BIDANG_SLUG = {
+  kaigo: ["kaigo"], pabrik: ["food-manufacturing", "industrial-mfg"], konstruksi: ["construction", "construction-bangunan", "construction-lifeline"], restoran: ["food-service"], pertanian: ["agriculture"],
+  gedung: ["building-cleaning"], makanan: ["food-manufacturing"], penginapan: ["accommodation"], peternakan: ["livestock"], perikanan: ["fishery"], otomotif: ["auto-maintenance"],
+  mesin: ["industrial-mfg", "jaim-machine-metal"], elektronik: ["industrial-mfg", "jaim-elec-electronic"], "logam-permukaan": ["industrial-mfg", "jaim-metal-surface"],
+  kayu: ["wood-industry"], truk: ["auto-transport"], kehutanan: ["forestry"], linen: ["linen-supply"], kereta: ["railway", "railway-track", "railway-electrical", "railway-vehicle"],
+  kapal: ["shipbuilding"], logistik: ["logistics"], daurulang: ["recycling"], penerbangan: ["aviation", "aviation-gh", "aviation-am"],
+};
 const _bebas = () => { if (isGuru()) return true; if (window.DEMO && window.DEMO.on()) return true; try { if (FB && FB.hasFullAccess && FB.hasFullAccess()) return true; } catch (e) {} return false; };
 const _doc = () => { try { return (FB && FB.getSiswaDoc && FB.getSiswaDoc()) || null; } catch (e) { return null; } };
 export function jlptAdaAkses(d = _doc()) { return !!(d && d.aksesLevel && Object.values(d.aksesLevel).some(v => v === true)); }

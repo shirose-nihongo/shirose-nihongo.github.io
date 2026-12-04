@@ -10,7 +10,7 @@
  * Furigana memakai tanda 漢字[かんじ] seperti modul lain.
  * ===================================================================== */
 
-import { kaiwaUmumBoleh, kaiwaBidangBoleh, loadKelasAkses } from "./ssw-core.js?v=20261202b";
+import { kaiwaUmumBoleh, kaiwaBidangBoleh, loadKelasAkses } from "./ssw-core.js?v=20261204b";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rb = (s) => esc(s).replace(/([一-鿿々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>").replace(/\[([^\]]+)\]/g, "");
@@ -28,8 +28,14 @@ const TEMA = {
   "kantor-pemerintah": ["🏛️", "Kantor pemerintah"], "kantor-pos": ["📮", "Kantor pos"], bank: ["🏦", "Bank"], perpustakaan: ["📚", "Perpustakaan"], sekolah: ["🏫", "Sekolah"],
   teman: ["🤝", "Teman"], perayaan: ["🎁", "Perayaan"], taman: ["🌸", "Taman"], wisata: ["🎨", "Wisata"], hotel: ["🏨", "Hotel"],
 };
-const BIDANG = { kaigo: ["🧓", "Kaigo 介護"], pabrik: ["🏭", "Pabrik 製造"], konstruksi: ["🏗️", "Konstruksi 建設"], restoran: ["🍽️", "Restoran 外食"], pertanian: ["🌾", "Pertanian 農業"] };
-const SUB = { pagi: "Pagi hari", "cek-kesehatan": "Cek kesehatan", berpindah: "Berpindah", makan: "Makan", kebersihan: "Kebersihan", kesehatan: "Kesehatan", rekreasi: "Rekreasi", komunikasi: "Komunikasi", laporan: "Laporan", persiapan: "Persiapan", pekerjaan: "Pekerjaan", keselamatan: "Keselamatan", pengemasan: "Pengemasan", istirahat: "Istirahat", makanan: "Makanan", dapur: "Dapur", "alur-kerja": "Alur kerja harian", "mesin-injeksi": "Mesin injeksi molding", "kontrol-kualitas": "Cek kualitas & cacat" };
+const BIDANG = {
+  kaigo: ["🧓", "Kaigo 介護"], pabrik: ["🏭", "Pabrik 製造"], mesin: ["⚙️", "Mesin & Logam 機械金属"], elektronik: ["🔌", "Elektronik 電気電子"], "logam-permukaan": ["🪙", "Pelapisan Logam 金属表面"],
+  makanan: ["🍱", "Pabrik Makanan 飲食料品"], konstruksi: ["🏗️", "Konstruksi 建設"], gedung: ["🧹", "Kebersihan Gedung ビルクリーニング"], restoran: ["🍽️", "Restoran 外食"], penginapan: ["🏨", "Penginapan 宿泊"],
+  pertanian: ["🌾", "Pertanian 農業"], peternakan: ["🐄", "Peternakan 畜産"], perikanan: ["🐟", "Perikanan 漁業"], kehutanan: ["🌲", "Kehutanan 林業"], kayu: ["🪵", "Industri Kayu 木材"],
+  otomotif: ["🔧", "Otomotif 自動車整備"], truk: ["🚚", "Truk & Bus 運送"], kereta: ["🚆", "Kereta 鉄道"], kapal: ["🚢", "Kapal 造船"], penerbangan: ["✈️", "Penerbangan 航空"],
+  logistik: ["📦", "Logistik 物流"], daurulang: ["♻️", "Daur Ulang 資源循環"], linen: ["🧺", "Linen リネン"],
+};
+const SUB = { pagi: "Pagi hari", "cek-kesehatan": "Cek kesehatan", berpindah: "Berpindah", makan: "Makan", kebersihan: "Kebersihan", kesehatan: "Kesehatan", rekreasi: "Rekreasi", komunikasi: "Komunikasi", laporan: "Laporan", persiapan: "Persiapan", pekerjaan: "Pekerjaan", keselamatan: "Keselamatan", pengemasan: "Pengemasan", istirahat: "Istirahat", makanan: "Makanan", dapur: "Dapur", "alur-kerja": "Alur kerja harian", "mesin-injeksi": "Mesin injeksi molding", "kontrol-kualitas": "Cek kualitas & cacat", pelayanan: "Pelayanan", penutupan: "Penutupan", pemeriksaan: "Pemeriksaan", panen: "Panen", pengiriman: "Pengiriman" };
 
 /** Dua set konten. grup = [kunci, label, daftar nilai field `by`]. */
 const SETS = {

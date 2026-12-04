@@ -1,5 +1,6 @@
 /* Service worker: network-first, cache fallback */
 // v596 — Kaiwa 会話 (js/kaiwa.js, css/kaiwa.css, data/kaiwa/kaiwa.json + kaiwa-ssw.json): percakapan bergambar, umum dan SSW (terpisah).
+// v612 — Kaiwa SSW: 160 adegan baru untuk 20 bidang SSW (teks + prompt Gemini; adegan muncul di app setelah foto dipasang).
 // v611 — Kaiwa SSW: 20 adegan pabrik plastik (injeksi molding).
 // v610 — lightbox SSW ringan: animasi latar dipause, layer minimal, zoom maks 3x.
 // v609 — zoom gambar halaman SSW: <img> + rAF + translate3d (tidak lag/berkedip putih di iOS & Android).
@@ -21,7 +22,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v611";
+const CACHE = "shirose-nihongo-v612";
 const AUDIO = "shirose-audio-v1";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
