@@ -88,20 +88,11 @@ service cloud.firestore {
     function diubah()     { return request.resource.data.diff(resource.data).affectedKeys(); }
     function targetSiswa(){ return resource.data.get('role', 'student') == 'student'; }
     function teksAman(s, n) { return s is string && s.size() <= n && !s.matches('(?s).*[<>"`].*'); }
-    function hariKe(d)   { return string(math.floor((request.time.toMillis() + 25200000) / 86400000) + d); }
-    function jml3(h)     { return h.get(hariKe(-1), 0) + h.get(hariKe(0), 0) + h.get(hariKe(1), 0); }
     function naikWajar(f, cap) {
       let lama = resource == null ? {} : resource.data;
       let baru = request.resource.data;
-      let hl = lama.get('harian', {});
-      let hb = baru.get('harian', {});
-      let naik = baru.get(f, 0) - lama.get(f, 0);
-      return baru.get(f, 0) is number && baru.get(f, 0) >= 0 && hb is map
-        && hb.diff(hl).affectedKeys().hasOnly([hariKe(-1), hariKe(0), hariKe(1)])
-        && hb.get(hariKe(-1), 0) >= hl.get(hariKe(-1), 0) && hb.get(hariKe(-1), 0) <= cap
-        && hb.get(hariKe(0), 0) >= hl.get(hariKe(0), 0) && hb.get(hariKe(0), 0) <= cap
-        && hb.get(hariKe(1), 0) >= hl.get(hariKe(1), 0) && hb.get(hariKe(1), 0) <= cap
-        && (naik <= 0 || jml3(hb) - jml3(hl) >= naik);
+      return baru.get(f, 0) is number && baru.get(f, 0) >= 0
+        && baru.get(f, 0) - lama.get(f, 0) <= cap;
     }
     function pemilikSub(sid) { return signedIn() && me() == sid && terdaftar(); }
     function bebasKoin() {
@@ -144,6 +135,11 @@ service cloud.firestore {
         && (pn == null || (pn.opsi is list && pn.opsi.size() <= 5)));
     }
     function gamiXp(l)   { return get(/databases/$(database)/documents/siswa/$(me())/gami/$(l)).data.get('xp', 0); }
+    function xpSswOk()   {
+      let v = request.resource.data.xp.get('ssw', 0);
+      let lama = resource == null ? 0 : resource.data.xp.get('ssw', 0);
+      return v is number && v >= 0 && v <= 300000 && (v <= lama || v <= (lama == 0 ? 20000 : lama + 5000));
+    }
     function xpLbOk(l)   { let v = request.resource.data.xp.get(l, 0); return v is number && v >= 0 && (v == 0 || v <= gamiXp(l)); }
     match /siswa/{sid} {
       allow read: if signedIn() && (me() == sid || isGuru());
@@ -170,12 +166,12 @@ service cloud.firestore {
       match /wallet/{docId} {
         allow create, update: if pemilikSub(sid) && docId == 'main'
           && request.resource.data.get('spentReset', 0) == (resource == null ? 0 : resource.data.get('spentReset', 0))
-          && naikWajar('koin', 15000);
+          && naikWajar('koin', 20000);
       }
       match /gami/{lv} {
         allow create, update: if pemilikSub(sid)
           && request.resource.data.get('koin', 0) <= (resource == null ? 0 : resource.data.get('koin', 0))
-          && naikWajar('xp', 10000);
+          && naikWajar('xp', 20000);
       }
       match /ujian_rewards/{katId} {
         allow create: if pemilikSub(sid)
@@ -238,12 +234,13 @@ service cloud.firestore {
           && request.resource.data.uid == me()
           && request.resource.data.keys().hasOnly(['uid', 'nama', 'kelas', 'xp', 'total', 'lv', 'upd'])
           && teksAman(request.resource.data.get('nama', ''), 60) && teksAman(request.resource.data.get('kelas', ''), 40)
-          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1', 'ir0', 'ir1', 'ir2'])
+          && request.resource.data.xp is map && request.resource.data.xp.keys().hasOnly(['n5', 'n4', 'n3', 'n2', 'n1', 'ir0', 'ir1', 'ir2', 'ssw'])
           && xpLbOk('n5') && xpLbOk('n4') && xpLbOk('n3') && xpLbOk('n2') && xpLbOk('n1')
           && xpLbOk('ir0') && xpLbOk('ir1') && xpLbOk('ir2')
+          && xpSswOk()
           && request.resource.data.total == request.resource.data.xp.get('n5', 0) + request.resource.data.xp.get('n4', 0)
              + request.resource.data.xp.get('n3', 0) + request.resource.data.xp.get('n2', 0) + request.resource.data.xp.get('n1', 0)
-             + request.resource.data.xp.get('ir0', 0) + request.resource.data.xp.get('ir1', 0) + request.resource.data.xp.get('ir2', 0)
+             + request.resource.data.xp.get('ir0', 0) + request.resource.data.xp.get('ir1', 0) + request.resource.data.xp.get('ir2', 0) + request.resource.data.xp.get('ssw', 0)
           && request.resource.data.lv is number && request.resource.data.lv >= 1 && request.resource.data.lv <= 500)
           || isGuru();
       allow delete: if isGuru();
