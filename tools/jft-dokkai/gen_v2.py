@@ -427,27 +427,43 @@ FAM = [f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15]
 import gen_more
 FAM += gen_more.build(globals())
 
+# 12 slot tema TETAP (soal 39–50). Tiap Full Test punya susunan tema yang sama; isi pamfletnya beda (keluarga dirotasi per paket).
+SLOTS = [[0, 7, 19, 36],      # 39 poster/pengumuman jam, tanggal, sebab-akibat, acara, hari diskon
+         [1, 15, 23, 28],     # 40 iklan toko, kupon, stiker diskon, batas beli
+         [2, 25, 20],         # 41 email / memo
+         [3, 30],             # 42 chat
+         [4, 5],              # 43 tabel obat / label alergi
+         [6, 32, 13, 29],     # 44 kelas, cara daftar, shift
+         [9, 12, 35],         # 45 harga, menu, tarif listrik
+         [10, 21, 22],        # 46 jadwal kereta, tiket, papan jadwal
+         [11, 34, 18, 14],    # 47 sampah, pilah, aturan fasilitas, pinjam buku
+         [8, 33],             # 48 paragraf & opini
+         [16, 24, 26, 37],    # 49 ulasan, profil, hadiah, jual-beli
+         [31, 27, 17]]        # 50 pilih sesuai syarat: kamar, cuaca, resep
+
 def build_all():
-    """Kembalikan {ft_no: [12 soal]}; seed tetap. Tiap pamflet unik (kunci = isi fl+q)."""
+    """Kembalikan {ft_no: [12 soal]}; seed tetap. Slot tema sama di tiap paket, keluarga dirotasi, pamflet unik (kunci = isi fl+q; fl unik per paket)."""
     R = random.Random(20261204); use = [0] * len(FAM); seen = set(); out = {}; p9 = 0
     for n in range(1, 46):
-        order = sorted(range(len(FAM)), key=lambda i: (use[i], R.random())); soal = []; pk = set()
-        for i in order:
-            if len(soal) == 12: break
-            for _ in range(60):
-                try:
-                    if i == 8:
-                        x = f9(R, p9)
-                        if x is None: break
-                        p9 += 1
-                    else: x = FAM[i](R)
-                except (ValueError, AssertionError, IndexError): continue
-                key = json.dumps([x['fl'], x['q']], ensure_ascii=False); fk = json.dumps(x['fl'], ensure_ascii=False)
-                if key in seen or fk in pk: continue
-                seen.add(key); pk.add(fk); soal.append(x); use[i] += 1; break
-        assert len(soal) == 12, (n, len(soal))
-        R.shuffle(soal)
-        for k, x in enumerate(soal): x['pid'] = k
+        soal = []; pk = set()
+        for si, grp in enumerate(SLOTS):
+            ok = None
+            for off in range(len(grp)):
+                i = grp[(n - 1 + si + off) % len(grp)]
+                for _ in range(80):
+                    try:
+                        if i == 8:
+                            x = f9(R, p9)
+                            if x is None: break
+                            p9 += 1
+                        else: x = FAM[i](R)
+                    except (ValueError, AssertionError, IndexError): continue
+                    key = json.dumps([x['fl'], x['q']], ensure_ascii=False); fk = json.dumps(x['fl'], ensure_ascii=False)
+                    if key in seen or fk in pk: continue
+                    seen.add(key); pk.add(fk); use[i] += 1; ok = x; break
+                if ok: break
+            assert ok, (n, si)
+            ok['pid'] = si; soal.append(ok)
         out[n] = soal
     return out, use
 
