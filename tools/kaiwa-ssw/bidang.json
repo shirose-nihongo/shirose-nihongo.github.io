@@ -1,0 +1,112 @@
+{
+ "bc": {
+  "bidang": "gedung",
+  "nama": "Kebersihan Gedung (ビルクリーニング)",
+  "setting": "a large modern Japanese office building and lobby, cleaners in light-blue uniforms with caps and gloves"
+ },
+ "fm": {
+  "bidang": "makanan",
+  "nama": "Pabrik Makanan (飲食料品製造)",
+  "setting": "a clean Japanese food factory (bakery and packaged food line) with stainless steel tables, workers in white uniforms, hairnets, masks"
+ },
+ "fs": {
+  "bidang": "restoran",
+  "nama": "Restoran (外食)",
+  "setting": "a bright Japanese casual restaurant with open kitchen, staff in aprons and caps"
+ },
+ "ag": {
+  "bidang": "pertanian",
+  "nama": "Pertanian (農業)",
+  "setting": "a Japanese vegetable farm with fields, greenhouse and tractors, farm workers in straw hats, boots and work gloves"
+ },
+ "ac": {
+  "bidang": "penginapan",
+  "nama": "Penginapan (宿泊)",
+  "setting": "a clean Japanese business hotel and ryokan-style lobby, staff in neat hotel uniforms"
+ },
+ "lv": {
+  "bidang": "peternakan",
+  "nama": "Peternakan (畜産)",
+  "setting": "a Japanese dairy farm and poultry farm, workers in coveralls and rubber boots"
+ },
+ "fi": {
+  "bidang": "perikanan",
+  "nama": "Perikanan (漁業)",
+  "setting": "a Japanese fishing port and fishing boats at sea, fishermen in orange waterproof gear and life jackets"
+ },
+ "au": {
+  "bidang": "otomotif",
+  "nama": "Otomotif / Perawatan Mobil (自動車整備)",
+  "setting": "a clean Japanese car repair garage with vehicle lifts, mechanics in navy coveralls and caps"
+ },
+ "el": {
+  "bidang": "elektronik",
+  "nama": "Perakitan Elektronik (電気電子機器組立て)",
+  "setting": "a clean Japanese electronics assembly factory, workers in white anti-static smocks, caps, wrist straps"
+ },
+ "ms": {
+  "bidang": "logam-permukaan",
+  "nama": "Perlakuan Permukaan Logam (金属表面処理)",
+  "setting": "a Japanese metal plating and painting factory, workers in protective aprons, goggles, rubber gloves and boots"
+ },
+ "mm": {
+  "bidang": "mesin",
+  "nama": "Mesin & Logam (機械金属加工)",
+  "setting": "a Japanese machining factory with lathes, milling machines and welding stations, workers in blue work uniforms and safety glasses"
+ },
+ "wd": {
+  "bidang": "kayu",
+  "nama": "Industri Kayu (木材産業)",
+  "setting": "a Japanese sawmill and wood furniture workshop, workers in work clothes, dust masks and ear protection"
+ },
+ "tr": {
+  "bidang": "truk",
+  "nama": "Truk & Bus (自動車運送業)",
+  "setting": "Japanese truck depot and roads, drivers in company uniforms and caps, large box trucks"
+ },
+ "fo": {
+  "bidang": "kehutanan",
+  "nama": "Kehutanan (林業)",
+  "setting": "a Japanese cedar forest on a mountain slope, forestry workers in helmets with face shields, chainsaw chaps, orange vests"
+ },
+ "ln": {
+  "bidang": "linen",
+  "nama": "Linen Supply (リネンサプライ)",
+  "setting": "a large industrial laundry plant, workers in light uniforms, caps and masks, big washers and ironing machines"
+ },
+ "rw": {
+  "bidang": "kereta",
+  "nama": "Kereta Api (鉄道)",
+  "setting": "Japanese railway: tracks, depot and rolling stock factory, workers in high-visibility orange vests and helmets"
+ },
+ "sb": {
+  "bidang": "kapal",
+  "nama": "Galangan Kapal (造船)",
+  "setting": "a Japanese shipyard with a large ship hull under construction, workers in helmets, safety harnesses and work uniforms"
+ },
+ "lg": {
+  "bidang": "logistik",
+  "nama": "Logistik / Gudang (物流倉庫)",
+  "setting": "a large Japanese distribution warehouse with tall racks, workers in safety shoes, vests and caps"
+ },
+ "rc": {
+  "bidang": "daurulang",
+  "nama": "Daur Ulang (資源循環)",
+  "setting": "a Japanese recycling plant with sorting conveyor lines, workers in helmets, dust masks, gloves and coveralls"
+ },
+ "av": {
+  "bidang": "penerbangan",
+  "nama": "Penerbangan / Bandara (航空)",
+  "setting": "a Japanese airport apron with passenger planes, ground crew in reflective vests, helmets and ear defenders"
+ },
+ "kg": {
+  "bidang": "kaigo",
+  "nama": "Kaigo (介護)",
+  "setting": "a bright Japanese nursing care facility (kaigo), caregivers in light polo shirts and aprons, elderly residents, wheelchairs, care beds"
+ },
+ "kn": {
+  "bidang": "konstruksi",
+  "nama": "Konstruksi (建設)",
+  "setting": "a Japanese construction site, workers in helmets, high-visibility vests, safety harnesses and work boots, steel frames, scaffolding and heavy machinery"
+ }
+}

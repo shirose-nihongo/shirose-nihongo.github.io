@@ -1,10 +1,442 @@
 [
-{"id":"fm01","bidang":"makanan","tema":"persiapan","judul":"Masuk ruang produksi makanan","vocab":[["衛生[えいせい]","kebersihan/higiene"],["作業服[さぎょうふく]","seragam kerja"],["帽子[ぼうし]","topi"],["マスク","masker"],["粘着[ねんちゃく]ローラー","roller pembersih debu/rambut"],["エアシャワー","air shower"]],"dialog":[["A","作業服[さぎょうふく]に 着替[きが]えて、帽子[ぼうし]と マスクを 着[つ]けて ください。","Ganti seragam, lalu pakai topi dan masker."],["B","はい。髪[かみ]の 毛[け]は 全部[ぜんぶ] 帽子[ぼうし]の 中[なか]ですか。","Ya. Apakah semua rambut harus masuk topi?"],["A","そうです。粘着[ねんちゃく]ローラーで ゴミを 取[と]って ください。","Benar. Bersihkan debu dengan roller."],["B","そのあと エアシャワーを 通[とお]ります。","Setelah itu saya lewat air shower."]]},
-{"id":"fm02","bidang":"makanan","tema":"persiapan","judul":"Cuci tangan dan disinfeksi","vocab":[["手洗[てあら]い","cuci tangan"],["消毒[しょうどく]","disinfeksi"],["アルコール","alkohol"],["爪[つめ]","kuku"],["指輪[ゆびわ]","cincin"],["外[はず]す","melepas"]],"dialog":[["A","手[て]を 洗[あら]う 前[まえ]に 指輪[ゆびわ]を 外[はず]して ください。","Sebelum cuci tangan, lepas cincin dulu."],["B","はい。爪[つめ]の 間[あいだ]も 洗[あら]いますか。","Ya. Sela-sela kuku juga dicuci?"],["A","はい。よく 洗[あら]ってから アルコールで 消毒[しょうどく]します。","Ya. Setelah dicuci bersih, didisinfeksi dengan alkohol."],["B","わかりました。","Mengerti."]]},
-{"id":"fm03","bidang":"makanan","tema":"pekerjaan","judul":"Menimbang dan menyiapkan bahan","vocab":[["原材料[げんざいりょう]","bahan baku"],["計量[けいりょう]","menimbang/menakar"],["はかり","timbangan"],["グラム","gram"],["配合[はいごう]","komposisi"],["レシピ","resep"]],"dialog":[["A","レシピを 見[み]て 原材料[げんざいりょう]を 計量[けいりょう]して ください。","Lihat resep dan timbang bahan bakunya."],["B","はい。小麦粉[こむぎこ]は 五百[ごひゃく]グラムですね。","Ya. Tepung terigu 500 gram ya."],["A","はかりは ゼロに 合[あ]わせて から 使[つか]って ください。","Nolkan timbangan sebelum dipakai."],["B","わかりました。配合[はいごう]を 間違[まちが]えないように します。","Mengerti. Saya akan hati-hati agar komposisi tidak salah."]]},
-{"id":"fm04","bidang":"makanan","tema":"pekerjaan","judul":"Mengaduk, memasak, dan mencetak","vocab":[["混[ま]ぜる","mengaduk"],["加熱[かねつ]","pemanasan"],["中心温度[ちゅうしんおんど]","suhu bagian tengah"],["型[かた]","cetakan"],["焼[や]く","memanggang"],["時間[じかん]","waktu"]],"dialog":[["A","生地[きじ]を よく 混[ま]ぜて、型[かた]に 入[い]れて ください。","Aduk adonan sampai rata lalu masukkan ke cetakan."],["B","はい。何分[なんぷん] 焼[や]きますか。","Ya. Dipanggang berapa menit?"],["A","二十分[にじゅっぷん]です。中心温度[ちゅうしんおんど]を 測[はか]って ください。","20 menit. Ukur suhu bagian tengahnya."],["B","七十五度[ななじゅうごど]に なりました。","Sudah mencapai 75 derajat."]]},
-{"id":"fm05","bidang":"makanan","tema":"pekerjaan","judul":"Memeriksa produk di ban berjalan","vocab":[["ベルトコンベア","ban berjalan"],["異物[いぶつ]","benda asing"],["不良品[ふりょうひん]","produk cacat"],["目視[もくし]","pemeriksaan visual"],["金属探知機[きんぞくたんちき]","detektor logam"],["取[と]り除[のぞ]く","menyingkirkan"]],"dialog":[["A","ベルトコンベアの 上[うえ]を 目視[もくし]で 確認[かくにん]して ください。","Periksa produk di atas ban berjalan secara visual."],["B","はい。異物[いぶつ]を 見[み]つけました。","Ya. Saya menemukan benda asing."],["A","すぐ 取[と]り除[のぞ]いて、リーダーに 報告[ほうこく]して ください。","Segera singkirkan dan laporkan ke pemimpin."],["B","金属探知機[きんぞくたんちき]は 正常[せいじょう]に 動[うご]いて います。","Detektor logam bekerja normal."]]},
-{"id":"fm06","bidang":"makanan","tema":"pengemasan","judul":"Mengemas dan memasang label tanggal","vocab":[["包装[ほうそう]","pengemasan"],["賞味期限[しょうみきげん]","tanggal kedaluwarsa (kualitas)"],["消費期限[しょうひきげん]","batas konsumsi"],["ラベル","label"],["ロット番号[ばんごう]","nomor lot"],["箱詰[はこづ]め","memasukkan ke kotak"]],"dialog":[["A","包装[ほうそう]した 製品[せいひん]に ラベルを 貼[は]って ください。","Tempelkan label pada produk yang sudah dikemas."],["B","はい。賞味期限[しょうみきげん]は 今日[きょう]から 三十日[さんじゅうにち]ですね。","Ya. Tanggal kedaluwarsa 30 hari dari hari ini ya."],["A","そうです。ロット番号[ばんごう]も 確認[かくにん]して ください。","Benar. Cek juga nomor lotnya."],["B","確認[かくにん]しました。箱詰[はこづ]めを 始[はじ]めます。","Sudah dicek. Saya mulai memasukkan ke kotak."]]},
-{"id":"fm07","bidang":"makanan","tema":"keselamatan","judul":"Membersihkan mesin dan lantai (sanitasi)","vocab":[["洗浄[せんじょう]","pencucian"],["殺菌[さっきん]","sterilisasi"],["機械[きかい]","mesin"],["排水[はいすい]","pembuangan air"],["水[みず]を かける","menyiram air"],["電源[でんげん]を 切[き]る","mematikan listrik"]],"dialog":[["A","作業[さぎょう]が 終[お]わったら 機械[きかい]を 洗浄[せんじょう]します。","Setelah kerja selesai, kita cuci mesinnya."],["B","はい。先[さき]に 電源[でんげん]を 切[き]りますね。","Ya. Matikan listrik dulu ya."],["A","そうです。洗[あら]ってから 殺菌[さっきん]スプレーを かけて ください。","Benar. Setelah dicuci, semprot dengan sterilisasi."],["B","床[ゆか]の 排水[はいすい]も 掃除[そうじ]します。","Saluran air lantai juga saya bersihkan."]]},
-{"id":"fm08","bidang":"makanan","tema":"laporan","judul":"Mencatat dan melapor kondisi produksi","vocab":[["記録[きろく]","catatan"],["生産数[せいさんすう]","jumlah produksi"],["温度[おんど]","suhu"],["チェックシート","lembar pengecekan"],["異常[いじょう]","kelainan"],["班長[はんちょう]","ketua regu"]],"dialog":[["A","今日[きょう]の 生産数[せいさんすう]を チェックシートに 記録[きろく]して ください。","Catat jumlah produksi hari ini di lembar pengecekan."],["B","はい。千二百[せんにひゃく]個[こ]です。","Ya. 1.200 buah."],["A","温度[おんど]の 異常[いじょう]は ありませんでしたか。","Apakah tidak ada kelainan suhu?"],["B","ありませんでした。班長[はんちょう]に 渡[わた]します。","Tidak ada. Saya serahkan ke ketua regu."]]}
+{
+"id":"fm01",
+"bidang":"makanan",
+"tema":"persiapan",
+"judul":"Masuk ruang produksi makanan",
+"vocab":[
+[
+"衛生[えいせい]",
+"kebersihan/higiene"
+],
+[
+"作業服[さぎょうふく]",
+"seragam kerja"
+],
+[
+"帽子[ぼうし]",
+"topi"
+],
+[
+"マスク",
+"masker"
+],
+[
+"粘着[ねんちゃく]ローラー",
+"roller pembersih debu/rambut"
+],
+[
+"エアシャワー",
+"air shower"
+]
+],
+"dialog":[
+[
+"A",
+"作業服[さぎょうふく]に 着替[きが]えて、帽子[ぼうし]と マスクを 着[つ]けて ください。",
+"Ganti seragam, lalu pakai topi dan masker."
+],
+[
+"B",
+"はい。髪[かみ]の 毛[け]は 全部[ぜんぶ] 帽子[ぼうし]の 中[なか]ですか。",
+"Ya. Apakah semua rambut harus masuk topi?"
+],
+[
+"A",
+"そうです。粘着[ねんちゃく]ローラーで ゴミを 取[と]って ください。",
+"Benar. Bersihkan debu dengan roller."
+],
+[
+"B",
+"そのあと エアシャワーを 通[とお]ります。",
+"Setelah itu saya lewat air shower."
+]
+],
+"gambar":"workers in white uniforms, hairnets and masks passing through an air shower and rolling a lint roller on their clothes"
+},
+{
+"id":"fm02",
+"bidang":"makanan",
+"tema":"persiapan",
+"judul":"Cuci tangan dan disinfeksi",
+"vocab":[
+[
+"手洗[てあら]い",
+"cuci tangan"
+],
+[
+"消毒[しょうどく]",
+"disinfeksi"
+],
+[
+"アルコール",
+"alkohol"
+],
+[
+"爪[つめ]",
+"kuku"
+],
+[
+"指輪[ゆびわ]",
+"cincin"
+],
+[
+"外[はず]す",
+"melepas"
+]
+],
+"dialog":[
+[
+"A",
+"手[て]を 洗[あら]う 前[まえ]に 指輪[ゆびわ]を 外[はず]して ください。",
+"Sebelum cuci tangan, lepas cincin dulu."
+],
+[
+"B",
+"はい。爪[つめ]の 間[あいだ]も 洗[あら]いますか。",
+"Ya. Sela-sela kuku juga dicuci?"
+],
+[
+"A",
+"はい。よく 洗[あら]ってから アルコールで 消毒[しょうどく]します。",
+"Ya. Setelah dicuci bersih, didisinfeksi dengan alkohol."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"worker washing hands carefully at a sink, removing a ring, then disinfecting with alcohol spray"
+},
+{
+"id":"fm03",
+"bidang":"makanan",
+"tema":"pekerjaan",
+"judul":"Menimbang dan menyiapkan bahan",
+"vocab":[
+[
+"原材料[げんざいりょう]",
+"bahan baku"
+],
+[
+"計量[けいりょう]",
+"menimbang/menakar"
+],
+[
+"はかり",
+"timbangan"
+],
+[
+"グラム",
+"gram"
+],
+[
+"配合[はいごう]",
+"komposisi"
+],
+[
+"レシピ",
+"resep"
+]
+],
+"dialog":[
+[
+"A",
+"レシピを 見[み]て 原材料[げんざいりょう]を 計量[けいりょう]して ください。",
+"Lihat resep dan timbang bahan bakunya."
+],
+[
+"B",
+"はい。小麦粉[こむぎこ]は 五百[ごひゃく]グラムですね。",
+"Ya. Tepung terigu 500 gram ya."
+],
+[
+"A",
+"はかりは ゼロに 合[あ]わせて から 使[つか]って ください。",
+"Nolkan timbangan sebelum dipakai."
+],
+[
+"B",
+"わかりました。配合[はいごう]を 間違[まちが]えないように します。",
+"Mengerti. Saya akan hati-hati agar komposisi tidak salah."
+]
+],
+"gambar":"worker weighing flour on a digital scale and following a recipe sheet on a wall"
+},
+{
+"id":"fm04",
+"bidang":"makanan",
+"tema":"pekerjaan",
+"judul":"Mengaduk, memasak, dan mencetak",
+"vocab":[
+[
+"混[ま]ぜる",
+"mengaduk"
+],
+[
+"加熱[かねつ]",
+"pemanasan"
+],
+[
+"中心温度[ちゅうしんおんど]",
+"suhu bagian tengah"
+],
+[
+"型[かた]",
+"cetakan"
+],
+[
+"焼[や]く",
+"memanggang"
+],
+[
+"時間[じかん]",
+"waktu"
+]
+],
+"dialog":[
+[
+"A",
+"生地[きじ]を よく 混[ま]ぜて、型[かた]に 入[い]れて ください。",
+"Aduk adonan sampai rata lalu masukkan ke cetakan."
+],
+[
+"B",
+"はい。何分[なんぷん] 焼[や]きますか。",
+"Ya. Dipanggang berapa menit?"
+],
+[
+"A",
+"二十分[にじゅっぷん]です。中心温度[ちゅうしんおんど]を 測[はか]って ください。",
+"20 menit. Ukur suhu bagian tengahnya."
+],
+[
+"B",
+"七十五度[ななじゅうごど]に なりました。",
+"Sudah mencapai 75 derajat."
+]
+],
+"gambar":"worker mixing dough in a large mixer, placing it into baking molds, an oven thermometer being checked"
+},
+{
+"id":"fm05",
+"bidang":"makanan",
+"tema":"pekerjaan",
+"judul":"Memeriksa produk di ban berjalan",
+"vocab":[
+[
+"ベルトコンベア",
+"ban berjalan"
+],
+[
+"異物[いぶつ]",
+"benda asing"
+],
+[
+"不良品[ふりょうひん]",
+"produk cacat"
+],
+[
+"目視[もくし]",
+"pemeriksaan visual"
+],
+[
+"金属探知機[きんぞくたんちき]",
+"detektor logam"
+],
+[
+"取[と]り除[のぞ]く",
+"menyingkirkan"
+]
+],
+"dialog":[
+[
+"A",
+"ベルトコンベアの 上[うえ]を 目視[もくし]で 確認[かくにん]して ください。",
+"Periksa produk di atas ban berjalan secara visual."
+],
+[
+"B",
+"はい。異物[いぶつ]を 見[み]つけました。",
+"Ya. Saya menemukan benda asing."
+],
+[
+"A",
+"すぐ 取[と]り除[のぞ]いて、リーダーに 報告[ほうこく]して ください。",
+"Segera singkirkan dan laporkan ke pemimpin."
+],
+[
+"B",
+"金属探知機[きんぞくたんちき]は 正常[せいじょう]に 動[うご]いて います。",
+"Detektor logam bekerja normal."
+]
+],
+"gambar":"worker inspecting food items on a conveyor belt, removing a foreign object, a metal detector at the end of the belt"
+},
+{
+"id":"fm06",
+"bidang":"makanan",
+"tema":"pengemasan",
+"judul":"Mengemas dan memasang label tanggal",
+"vocab":[
+[
+"包装[ほうそう]",
+"pengemasan"
+],
+[
+"賞味期限[しょうみきげん]",
+"tanggal kedaluwarsa (kualitas)"
+],
+[
+"消費期限[しょうひきげん]",
+"batas konsumsi"
+],
+[
+"ラベル",
+"label"
+],
+[
+"ロット番号[ばんごう]",
+"nomor lot"
+],
+[
+"箱詰[はこづ]め",
+"memasukkan ke kotak"
+]
+],
+"dialog":[
+[
+"A",
+"包装[ほうそう]した 製品[せいひん]に ラベルを 貼[は]って ください。",
+"Tempelkan label pada produk yang sudah dikemas."
+],
+[
+"B",
+"はい。賞味期限[しょうみきげん]は 今日[きょう]から 三十日[さんじゅうにち]ですね。",
+"Ya. Tanggal kedaluwarsa 30 hari dari hari ini ya."
+],
+[
+"A",
+"そうです。ロット番号[ばんごう]も 確認[かくにん]して ください。",
+"Benar. Cek juga nomor lotnya."
+],
+[
+"B",
+"確認[かくにん]しました。箱詰[はこづ]めを 始[はじ]めます。",
+"Sudah dicek. Saya mulai memasukkan ke kotak."
+]
+],
+"gambar":"worker packing sealed food products into cardboard boxes, a label with expiry date and lot number being stuck on"
+},
+{
+"id":"fm07",
+"bidang":"makanan",
+"tema":"keselamatan",
+"judul":"Membersihkan mesin dan lantai (sanitasi)",
+"vocab":[
+[
+"洗浄[せんじょう]",
+"pencucian"
+],
+[
+"殺菌[さっきん]",
+"sterilisasi"
+],
+[
+"機械[きかい]",
+"mesin"
+],
+[
+"排水[はいすい]",
+"pembuangan air"
+],
+[
+"水[みず]を かける",
+"menyiram air"
+],
+[
+"電源[でんげん]を 切[き]る",
+"mematikan listrik"
+]
+],
+"dialog":[
+[
+"A",
+"作業[さぎょう]が 終[お]わったら 機械[きかい]を 洗浄[せんじょう]します。",
+"Setelah kerja selesai, kita cuci mesinnya."
+],
+[
+"B",
+"はい。先[さき]に 電源[でんげん]を 切[き]りますね。",
+"Ya. Matikan listrik dulu ya."
+],
+[
+"A",
+"そうです。洗[あら]ってから 殺菌[さっきん]スプレーを かけて ください。",
+"Benar. Setelah dicuci, semprot dengan sterilisasi."
+],
+[
+"B",
+"床[ゆか]の 排水[はいすい]も 掃除[そうじ]します。",
+"Saluran air lantai juga saya bersihkan."
+]
+],
+"gambar":"workers washing and sanitizing a machine with water and spray, water draining at the floor drain"
+},
+{
+"id":"fm08",
+"bidang":"makanan",
+"tema":"laporan",
+"judul":"Mencatat dan melapor kondisi produksi",
+"vocab":[
+[
+"記録[きろく]",
+"catatan"
+],
+[
+"生産数[せいさんすう]",
+"jumlah produksi"
+],
+[
+"温度[おんど]",
+"suhu"
+],
+[
+"チェックシート",
+"lembar pengecekan"
+],
+[
+"異常[いじょう]",
+"kelainan"
+],
+[
+"班長[はんちょう]",
+"ketua regu"
+]
+],
+"dialog":[
+[
+"A",
+"今日[きょう]の 生産数[せいさんすう]を チェックシートに 記録[きろく]して ください。",
+"Catat jumlah produksi hari ini di lembar pengecekan."
+],
+[
+"B",
+"はい。千二百[せんにひゃく]個[こ]です。",
+"Ya. 1.200 buah."
+],
+[
+"A",
+"温度[おんど]の 異常[いじょう]は ありませんでしたか。",
+"Apakah tidak ada kelainan suhu?"
+],
+[
+"B",
+"ありませんでした。班長[はんちょう]に 渡[わた]します。",
+"Tidak ada. Saya serahkan ke ketua regu."
+]
+],
+"gambar":"worker writing production count on a checklist and handing it to the team leader"
+}
 ]

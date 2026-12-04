@@ -1,10 +1,467 @@
 [
-{"id":"fs01","bidang":"restoran","tema":"persiapan","judul":"Membuka restoran di pagi hari","vocab":[["開店[かいてん]","buka toko"],["準備[じゅんび]","persiapan"],["テーブル","meja"],["メニュー","menu"],["おしぼり","handuk basah"],["看板[かんばん]","papan nama"]],"dialog":[["A","おはようございます。開店[かいてん]の 準備[じゅんび]を しましょう。","Selamat pagi. Mari persiapkan pembukaan."],["B","はい。テーブルを 拭[ふ]いて、メニューを 置[お]きます。","Ya. Saya lap meja dan taruh menu."],["A","おしぼりも 用意[ようい]して ください。","Siapkan juga handuk basahnya."],["B","看板[かんばん]は 外[そと]に 出[だ]しますか。","Papan namanya dikeluarkan ke luar?"],["A","はい、お願[ねが]いします。","Ya, tolong."]]},
-{"id":"fs02","bidang":"restoran","tema":"pelayanan","judul":"Menyambut dan mengantar tamu ke meja","vocab":[["いらっしゃいませ","selamat datang"],["何名様[なんめいさま]","berapa orang (hormat)"],["ご案内[あんない]","mengantar"],["席[せき]","tempat duduk"],["禁煙席[きんえんせき]","tempat duduk bebas rokok"],["少々[しょうしょう]お待[ま]ちください","mohon tunggu sebentar"]],"dialog":[["A","いらっしゃいませ。何名様[なんめいさま]ですか。","Selamat datang. Berapa orang?"],["B","三人[さんにん]です。","Tiga orang."],["A","禁煙席[きんえんせき]に ご案内[あんない]します。こちらへ どうぞ。","Saya antar ke tempat duduk bebas rokok. Silakan lewat sini."],["A","メニューです。少々[しょうしょう]お待[ま]ちください。","Ini menunya. Mohon tunggu sebentar."]]},
-{"id":"fs03","bidang":"restoran","tema":"pelayanan","judul":"Menerima pesanan","vocab":[["ご注文[ちゅうもん]","pesanan"],["お決[き]まりですか","sudah memutuskan?"],["ランチセット","paket makan siang"],["お飲[の]み物[もの]","minuman"],["繰[く]り返[かえ]す","mengulangi"],["以上[いじょう]","itu saja"]],"dialog":[["A","ご注文[ちゅうもん]は お決[き]まりですか。","Sudah memutuskan pesanannya?"],["B","ランチセットを 二[ふた]つ お願[ねが]いします。","Tolong paket makan siang dua."],["A","お飲[の]み物[もの]は いかがですか。","Minumannya bagaimana?"],["B","お茶[ちゃ]を 二[ふた]つ。以上[いじょう]です。","Teh dua. Itu saja."],["A","繰[く]り返[かえ]します。ランチセットが 二[ふた]つ、お茶[ちゃ]が 二[ふた]つですね。","Saya ulangi. Paket makan siang dua, teh dua ya."]]},
-{"id":"fs04","bidang":"restoran","tema":"pelayanan","judul":"Mengantar makanan dan merapikan meja","vocab":[["お待[ま]たせしました","maaf menunggu"],["料理[りょうり]","masakan"],["お皿[さら]","piring"],["下[さ]げる","membereskan"],["ごゆっくりどうぞ","silakan nikmati"],["熱[あつ]い","panas"]],"dialog":[["A","お待[ま]たせしました。ランチセットです。","Maaf menunggu. Ini paket makan siangnya."],["A","お皿[さら]が 熱[あつ]いので ご注意[ちゅうい]ください。","Piringnya panas, mohon hati-hati."],["B","ありがとう。","Terima kasih."],["A","ごゆっくりどうぞ。","Silakan nikmati."],["A","お皿[さら]を お下[さ]げしても よろしいですか。","Boleh saya bereskan piringnya?"]]},
-{"id":"fs05","bidang":"restoran","tema":"pelayanan","judul":"Menghitung dan menerima pembayaran","vocab":[["お会計[かいけい]","pembayaran/tagihan"],["レジ","kasir"],["合計[ごうけい]","total"],["お釣[つ]り","uang kembalian"],["領収書[りょうしゅうしょ]","kwitansi"],["現金[げんきん]","uang tunai"]],"dialog":[["A","お会計[かいけい]は レジで お願[ねが]いします。","Pembayaran di kasir ya."],["B","いくらですか。","Berapa totalnya?"],["A","合計[ごうけい]で 二千四百円[にせんよんひゃくえん]です。","Totalnya 2.400 yen."],["B","三千円[さんぜんえん]で お願[ねが]いします。","Ini 3.000 yen."],["A","六百円[ろっぴゃくえん]の お釣[つ]りです。ありがとうございました。","Kembaliannya 600 yen. Terima kasih."]]},
-{"id":"fs06","bidang":"restoran","tema":"dapur","judul":"Di dapur: menyiapkan bahan dan memotong","vocab":[["厨房[ちゅうぼう]","dapur"],["包丁[ほうちょう]","pisau dapur"],["まな板[いた]","talenan"],["野菜[やさい]","sayur"],["切[き]る","memotong"],["手[て]を 切[き]らないように","jangan sampai tangan teriris"]],"dialog":[["A","野菜[やさい]を 洗[あら]って、まな板[いた]の 上[うえ]で 切[き]って ください。","Cuci sayuran, lalu potong di atas talenan."],["B","はい。包丁[ほうちょう]は どれを 使[つか]いますか。","Ya. Pisau yang mana yang dipakai?"],["A","この 大[おお]きい 包丁[ほうちょう]です。手[て]を 切[き]らないように 気[き]を つけて ください。","Pisau besar ini. Hati-hati jangan sampai tangan teriris."],["B","わかりました。","Mengerti."]]},
-{"id":"fs07","bidang":"restoran","tema":"kebersihan","judul":"Higiene makanan dan alergi","vocab":[["食品衛生[しょくひんえいせい]","higiene makanan"],["アレルギー","alergi"],["卵[たまご]","telur"],["使用[しよう]","pemakaian"],["確認[かくにん]","pengecekan"],["別[べつ]の まな板[いた]","talenan terpisah"]],"dialog":[["B","すみません、卵[たまご]の アレルギーが あります。","Maaf, saya alergi telur."],["A","確認[かくにん]します。少々[しょうしょう]お待[ま]ちください。","Saya cek dulu. Mohon tunggu sebentar."],["A","この 料理[りょうり]は 卵[たまご]を 使用[しよう]して います。こちらは 使[つか]って いません。","Masakan ini memakai telur. Yang ini tidak."],["A","別[べつ]の まな板[いた]で 作[つく]ります。","Saya buat dengan talenan terpisah."]]},
-{"id":"fs08","bidang":"restoran","tema":"penutupan","judul":"Tutup toko dan bersih-bersih","vocab":[["閉店[へいてん]","tutup toko"],["片付[かたづ]け","membereskan"],["ゴミ出[だ]し","membuang sampah"],["売上[うりあげ]","penjualan"],["戸締[とじま]り","mengunci pintu"],["お疲[つか]れ様[さま]でした","terima kasih atas kerja kerasnya"]],"dialog":[["A","閉店[へいてん]です。片付[かたづ]けを 始[はじ]めましょう。","Sudah waktunya tutup. Mari mulai membereskan."],["B","はい。厨房[ちゅうぼう]の ゴミ出[だ]しを します。","Ya. Saya buang sampah dapur."],["A","売上[うりあげ]の 確認[かくにん]は 私[わたし]が します。","Saya yang cek penjualannya."],["B","戸締[とじま]りは 終[お]わりました。","Pintu sudah dikunci."],["A","お疲[つか]れ様[さま]でした。","Terima kasih atas kerja kerasnya."]]}
+{
+"id":"fs01",
+"bidang":"restoran",
+"tema":"persiapan",
+"judul":"Membuka restoran di pagi hari",
+"vocab":[
+[
+"開店[かいてん]",
+"buka toko"
+],
+[
+"準備[じゅんび]",
+"persiapan"
+],
+[
+"テーブル",
+"meja"
+],
+[
+"メニュー",
+"menu"
+],
+[
+"おしぼり",
+"handuk basah"
+],
+[
+"看板[かんばん]",
+"papan nama"
+]
+],
+"dialog":[
+[
+"A",
+"おはようございます。開店[かいてん]の 準備[じゅんび]を しましょう。",
+"Selamat pagi. Mari persiapkan pembukaan."
+],
+[
+"B",
+"はい。テーブルを 拭[ふ]いて、メニューを 置[お]きます。",
+"Ya. Saya lap meja dan taruh menu."
+],
+[
+"A",
+"おしぼりも 用意[ようい]して ください。",
+"Siapkan juga handuk basahnya."
+],
+[
+"B",
+"看板[かんばん]は 外[そと]に 出[だ]しますか。",
+"Papan namanya dikeluarkan ke luar?"
+],
+[
+"A",
+"はい、お願[ねが]いします。",
+"Ya, tolong."
+]
+],
+"gambar":"staff opening the restaurant in the morning: wiping tables, placing menus, putting out a signboard outside"
+},
+{
+"id":"fs02",
+"bidang":"restoran",
+"tema":"pelayanan",
+"judul":"Menyambut dan mengantar tamu ke meja",
+"vocab":[
+[
+"いらっしゃいませ",
+"selamat datang"
+],
+[
+"何名様[なんめいさま]",
+"berapa orang (hormat)"
+],
+[
+"ご案内[あんない]",
+"mengantar"
+],
+[
+"席[せき]",
+"tempat duduk"
+],
+[
+"禁煙席[きんえんせき]",
+"tempat duduk bebas rokok"
+],
+[
+"少々[しょうしょう]お待[ま]ちください",
+"mohon tunggu sebentar"
+]
+],
+"dialog":[
+[
+"A",
+"いらっしゃいませ。何名様[なんめいさま]ですか。",
+"Selamat datang. Berapa orang?"
+],
+[
+"B",
+"三人[さんにん]です。",
+"Tiga orang."
+],
+[
+"A",
+"禁煙席[きんえんせき]に ご案内[あんない]します。こちらへ どうぞ。",
+"Saya antar ke tempat duduk bebas rokok. Silakan lewat sini."
+],
+[
+"A",
+"メニューです。少々[しょうしょう]お待[ま]ちください。",
+"Ini menunya. Mohon tunggu sebentar."
+]
+],
+"gambar":"waiter greeting a group of three customers at the entrance, bowing and showing them to a non-smoking table"
+},
+{
+"id":"fs03",
+"bidang":"restoran",
+"tema":"pelayanan",
+"judul":"Menerima pesanan",
+"vocab":[
+[
+"ご注文[ちゅうもん]",
+"pesanan"
+],
+[
+"お決[き]まりですか",
+"sudah memutuskan?"
+],
+[
+"ランチセット",
+"paket makan siang"
+],
+[
+"お飲[の]み物[もの]",
+"minuman"
+],
+[
+"繰[く]り返[かえ]す",
+"mengulangi"
+],
+[
+"以上[いじょう]",
+"itu saja"
+]
+],
+"dialog":[
+[
+"A",
+"ご注文[ちゅうもん]は お決[き]まりですか。",
+"Sudah memutuskan pesanannya?"
+],
+[
+"B",
+"ランチセットを 二[ふた]つ お願[ねが]いします。",
+"Tolong paket makan siang dua."
+],
+[
+"A",
+"お飲[の]み物[もの]は いかがですか。",
+"Minumannya bagaimana?"
+],
+[
+"B",
+"お茶[ちゃ]を 二[ふた]つ。以上[いじょう]です。",
+"Teh dua. Itu saja."
+],
+[
+"A",
+"繰[く]り返[かえ]します。ランチセットが 二[ふた]つ、お茶[ちゃ]が 二[ふた]つですね。",
+"Saya ulangi. Paket makan siang dua, teh dua ya."
+]
+],
+"gambar":"waiter taking an order at a table holding a handheld order device, customers pointing at a menu"
+},
+{
+"id":"fs04",
+"bidang":"restoran",
+"tema":"pelayanan",
+"judul":"Mengantar makanan dan merapikan meja",
+"vocab":[
+[
+"お待[ま]たせしました",
+"maaf menunggu"
+],
+[
+"料理[りょうり]",
+"masakan"
+],
+[
+"お皿[さら]",
+"piring"
+],
+[
+"下[さ]げる",
+"membereskan"
+],
+[
+"ごゆっくりどうぞ",
+"silakan nikmati"
+],
+[
+"熱[あつ]い",
+"panas"
+]
+],
+"dialog":[
+[
+"A",
+"お待[ま]たせしました。ランチセットです。",
+"Maaf menunggu. Ini paket makan siangnya."
+],
+[
+"A",
+"お皿[さら]が 熱[あつ]いので ご注意[ちゅうい]ください。",
+"Piringnya panas, mohon hati-hati."
+],
+[
+"B",
+"ありがとう。",
+"Terima kasih."
+],
+[
+"A",
+"ごゆっくりどうぞ。",
+"Silakan nikmati."
+],
+[
+"A",
+"お皿[さら]を お下[さ]げしても よろしいですか。",
+"Boleh saya bereskan piringnya?"
+]
+],
+"gambar":"waiter placing a hot lunch set on the table, another waiter clearing empty plates from a neighboring table"
+},
+{
+"id":"fs05",
+"bidang":"restoran",
+"tema":"pelayanan",
+"judul":"Menghitung dan menerima pembayaran",
+"vocab":[
+[
+"お会計[かいけい]",
+"pembayaran/tagihan"
+],
+[
+"レジ",
+"kasir"
+],
+[
+"合計[ごうけい]",
+"total"
+],
+[
+"お釣[つ]り",
+"uang kembalian"
+],
+[
+"領収書[りょうしゅうしょ]",
+"kwitansi"
+],
+[
+"現金[げんきん]",
+"uang tunai"
+]
+],
+"dialog":[
+[
+"A",
+"お会計[かいけい]は レジで お願[ねが]いします。",
+"Pembayaran di kasir ya."
+],
+[
+"B",
+"いくらですか。",
+"Berapa totalnya?"
+],
+[
+"A",
+"合計[ごうけい]で 二千四百円[にせんよんひゃくえん]です。",
+"Totalnya 2.400 yen."
+],
+[
+"B",
+"三千円[さんぜんえん]で お願[ねが]いします。",
+"Ini 3.000 yen."
+],
+[
+"A",
+"六百円[ろっぴゃくえん]の お釣[つ]りです。ありがとうございました。",
+"Kembaliannya 600 yen. Terima kasih."
+]
+],
+"gambar":"cashier at register handling payment, giving change and a receipt to a customer, bowing"
+},
+{
+"id":"fs06",
+"bidang":"restoran",
+"tema":"dapur",
+"judul":"Di dapur: menyiapkan bahan dan memotong",
+"vocab":[
+[
+"厨房[ちゅうぼう]",
+"dapur"
+],
+[
+"包丁[ほうちょう]",
+"pisau dapur"
+],
+[
+"まな板[いた]",
+"talenan"
+],
+[
+"野菜[やさい]",
+"sayur"
+],
+[
+"切[き]る",
+"memotong"
+],
+[
+"手[て]を 切[き]らないように",
+"jangan sampai tangan teriris"
+]
+],
+"dialog":[
+[
+"A",
+"野菜[やさい]を 洗[あら]って、まな板[いた]の 上[うえ]で 切[き]って ください。",
+"Cuci sayuran, lalu potong di atas talenan."
+],
+[
+"B",
+"はい。包丁[ほうちょう]は どれを 使[つか]いますか。",
+"Ya. Pisau yang mana yang dipakai?"
+],
+[
+"A",
+"この 大[おお]きい 包丁[ほうちょう]です。手[て]を 切[き]らないように 気[き]を つけて ください。",
+"Pisau besar ini. Hati-hati jangan sampai tangan teriris."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"cook in the kitchen washing vegetables and cutting them on a cutting board with a large knife"
+},
+{
+"id":"fs07",
+"bidang":"restoran",
+"tema":"kebersihan",
+"judul":"Higiene makanan dan alergi",
+"vocab":[
+[
+"食品衛生[しょくひんえいせい]",
+"higiene makanan"
+],
+[
+"アレルギー",
+"alergi"
+],
+[
+"卵[たまご]",
+"telur"
+],
+[
+"使用[しよう]",
+"pemakaian"
+],
+[
+"確認[かくにん]",
+"pengecekan"
+],
+[
+"別[べつ]の まな板[いた]",
+"talenan terpisah"
+]
+],
+"dialog":[
+[
+"B",
+"すみません、卵[たまご]の アレルギーが あります。",
+"Maaf, saya alergi telur."
+],
+[
+"A",
+"確認[かくにん]します。少々[しょうしょう]お待[ま]ちください。",
+"Saya cek dulu. Mohon tunggu sebentar."
+],
+[
+"A",
+"この 料理[りょうり]は 卵[たまご]を 使用[しよう]して います。こちらは 使[つか]って いません。",
+"Masakan ini memakai telur. Yang ini tidak."
+],
+[
+"A",
+"別[べつ]の まな板[いた]で 作[つく]ります。",
+"Saya buat dengan talenan terpisah."
+]
+],
+"gambar":"customer telling the waiter about an egg allergy, the waiter checking with the chef and using a separate cutting board"
+},
+{
+"id":"fs08",
+"bidang":"restoran",
+"tema":"penutupan",
+"judul":"Tutup toko dan bersih-bersih",
+"vocab":[
+[
+"閉店[へいてん]",
+"tutup toko"
+],
+[
+"片付[かたづ]け",
+"membereskan"
+],
+[
+"ゴミ出[だ]し",
+"membuang sampah"
+],
+[
+"売上[うりあげ]",
+"penjualan"
+],
+[
+"戸締[とじま]り",
+"mengunci pintu"
+],
+[
+"お疲[つか]れ様[さま]でした",
+"terima kasih atas kerja kerasnya"
+]
+],
+"dialog":[
+[
+"A",
+"閉店[へいてん]です。片付[かたづ]けを 始[はじ]めましょう。",
+"Sudah waktunya tutup. Mari mulai membereskan."
+],
+[
+"B",
+"はい。厨房[ちゅうぼう]の ゴミ出[だ]しを します。",
+"Ya. Saya buang sampah dapur."
+],
+[
+"A",
+"売上[うりあげ]の 確認[かくにん]は 私[わたし]が します。",
+"Saya yang cek penjualannya."
+],
+[
+"B",
+"戸締[とじま]りは 終[お]わりました。",
+"Pintu sudah dikunci."
+],
+[
+"A",
+"お疲[つか]れ様[さま]でした。",
+"Terima kasih atas kerja kerasnya."
+]
+],
+"gambar":"staff closing the restaurant: sweeping the floor, taking out trash, locking the door, saying goodbye"
+}
 ]

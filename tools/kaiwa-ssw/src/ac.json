@@ -1,10 +1,457 @@
 [
-{"id":"ac01","bidang":"penginapan","tema":"pelayanan","judul":"Menyambut tamu di resepsionis","vocab":[["フロント","resepsionis"],["チェックイン","check-in"],["ご予約[よやく]","reservasi"],["お名前[なまえ]","nama (hormat)"],["宿泊[しゅくはく]","menginap"],["パスポート","paspor"]],"dialog":[["A","いらっしゃいませ。ご予約[よやく]の お名前[なまえ]を お願[ねが]いします。","Selamat datang. Mohon sebutkan nama pada reservasi."],["B","ブディです。今日[きょう]から 二[に]泊[はく]の 予約[よやく]です。","Budi. Reservasi 2 malam mulai hari ini."],["A","確認[かくにん]します。パスポートを 見[み]せて いただけますか。","Saya cek. Boleh saya lihat paspor Anda?"],["B","はい、どうぞ。","Ya, silakan."],["A","ありがとうございます。チェックインは 三時[さんじ]からです。","Terima kasih. Check-in mulai jam 3."]]},
-{"id":"ac02","bidang":"penginapan","tema":"pelayanan","judul":"Mengantar tamu ke kamar","vocab":[["お部屋[へや]","kamar (hormat)"],["荷物[にもつ]","bagasi"],["エレベーター","lift"],["鍵[かぎ]","kunci"],["朝食[ちょうしょく]","sarapan"],["チェックアウト","check-out"]],"dialog":[["A","お荷物[にもつ]を お持[も]ちします。お部屋[へや]は 五階[ごかい]です。","Saya bawakan bagasi Anda. Kamar Anda di lantai 5."],["A","エレベーターは こちらです。これが 鍵[かぎ]です。","Lift di sebelah sini. Ini kuncinya."],["B","朝食[ちょうしょく]は 何時[なんじ]ですか。","Sarapan jam berapa?"],["A","七時[しちじ]から 十時[じゅうじ]まで です。チェックアウトは 十一時[じゅういちじ]です。","Jam 7 sampai jam 10. Check-out jam 11."]]},
-{"id":"ac03","bidang":"penginapan","tema":"kebersihan","judul":"Membersihkan kamar tamu","vocab":[["客室[きゃくしつ]","kamar tamu"],["ベッドメイキング","merapikan tempat tidur"],["シーツ","sprei"],["タオル","handuk"],["アメニティ","perlengkapan mandi"],["掃除機[そうじき]","penyedot debu"]],"dialog":[["A","客室[きゃくしつ]の 掃除[そうじ]を 始[はじ]めましょう。まず ゴミを 集[あつ]めて ください。","Mari mulai membersihkan kamar. Pertama, kumpulkan sampah."],["B","はい。シーツと タオルは 交換[こうかん]しますか。","Ya. Sprei dan handuk diganti?"],["A","はい。ベッドメイキングを お願[ねが]いします。","Ya. Tolong rapikan tempat tidurnya."],["B","アメニティの 補充[ほじゅう]も します。","Perlengkapan mandi juga saya isi ulang."],["A","最後[さいご]に 掃除機[そうじき]を かけて ください。","Terakhir, sedot debu."]]},
-{"id":"ac04","bidang":"penginapan","tema":"pelayanan","judul":"Melayani sarapan di restoran hotel","vocab":[["朝食[ちょうしょく]会場[かいじょう]","ruang sarapan"],["バイキング","prasmanan"],["お皿[さら]","piring"],["補充[ほじゅう]","pengisian ulang"],["お代[か]わり","tambah"],["ごゆっくり","silakan santai"]],"dialog":[["A","おはようございます。朝食[ちょうしょく]は バイキングです。","Selamat pagi. Sarapannya prasmanan."],["B","お皿[さら]は どこですか。","Piringnya di mana?"],["A","あちらです。ごゆっくり どうぞ。","Di sana. Silakan nikmati."],["A","(スタッフに)パンが 少[すく]なく なりました。補充[ほじゅう]して ください。","(Ke staf) Rotinya tinggal sedikit. Tolong isi ulang."]]},
-{"id":"ac05","bidang":"penginapan","tema":"pelayanan","judul":"Menjawab pertanyaan wisata","vocab":[["観光[かんこう]","wisata"],["地図[ちず]","peta"],["おすすめ","rekomendasi"],["バス停[てい]","halte bus"],["歩[ある]いて","berjalan kaki"],["分[ふん]","menit"]],"dialog":[["B","この 近[ちか]くに おすすめの 観光[かんこう]スポットは ありますか。","Apakah ada tempat wisata rekomendasi di dekat sini?"],["A","はい。お城[しろ]が あります。地図[ちず]を どうぞ。","Ada. Ada kastil. Silakan petanya."],["B","どうやって 行[い]きますか。","Bagaimana cara ke sana?"],["A","バス停[てい]から 歩[ある]いて 五分[ごふん]です。","Dari halte bus jalan kaki 5 menit."]]},
-{"id":"ac06","bidang":"penginapan","tema":"pelayanan","judul":"Menangani keluhan tamu","vocab":[["苦情[くじょう]","keluhan"],["申[もう]し訳[わけ]ございません","mohon maaf"],["エアコン","AC"],["壊[こわ]れて いる","rusak"],["交換[こうかん]","penggantian"],["すぐ","segera"]],"dialog":[["B","すみません。部屋[へや]の エアコンが 壊[こわ]れて いるようです。","Maaf. AC kamar sepertinya rusak."],["A","申[もう]し訳[わけ]ございません。すぐに 見[み]に 行[い]きます。","Mohon maaf. Segera saya periksa."],["A","直[なお]らない 場合[ばあい]は お部屋[へや]を 交換[こうかん]いたします。","Jika tidak bisa diperbaiki, kami ganti kamar Anda."],["B","ありがとう。","Terima kasih."]]},
-{"id":"ac07","bidang":"penginapan","tema":"pelayanan","judul":"Check-out dan pembayaran","vocab":[["精算[せいさん]","penyelesaian pembayaran"],["領収書[りょうしゅうしょ]","kwitansi"],["宿泊料[しゅくはくりょう]","biaya menginap"],["クレジットカード","kartu kredit"],["忘[わす]れ物[もの]","barang tertinggal"],["またのお越[こ]しを","kami tunggu kedatangan Anda kembali"]],"dialog":[["B","チェックアウトを お願[ねが]いします。","Saya mau check-out."],["A","宿泊料[しゅくはくりょう]は 二万[にまん]四千円[よんせんえん]です。","Biaya menginap 24.000 yen."],["B","クレジットカードで 払[はら]います。","Saya bayar dengan kartu kredit."],["A","領収書[りょうしゅうしょ]です。お忘[わす]れ物[もの]は ございませんか。","Ini kwitansinya. Tidak ada barang tertinggal?"],["A","ありがとうございました。またのお越[こ]しを お待[ま]ちして おります。","Terima kasih. Kami tunggu kedatangan Anda kembali."]]},
-{"id":"ac08","bidang":"penginapan","tema":"keselamatan","judul":"Gempa dan evakuasi tamu","vocab":[["地震[じしん]","gempa"],["避難[ひなん]","evakuasi"],["非常口[ひじょうぐち]","pintu darurat"],["落[お]ち着[つ]いて","tenang"],["階段[かいだん]","tangga"],["案内[あんない]","pemandu"]],"dialog":[["A","地震[じしん]です。落[お]ち着[つ]いて ください。","Gempa. Tenang, mohon tetap tenang."],["A","エレベーターは 使[つか]わないで ください。階段[かいだん]で 避難[ひなん]します。","Jangan pakai lift. Evakuasi lewat tangga."],["B","どこへ 行[い]きますか。","Ke mana kita pergi?"],["A","非常口[ひじょうぐち]から 外[そと]へ ご案内[あんない]します。","Saya antar ke luar lewat pintu darurat."]]}
+{
+"id":"ac01",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menyambut tamu di resepsionis",
+"vocab":[
+[
+"フロント",
+"resepsionis"
+],
+[
+"チェックイン",
+"check-in"
+],
+[
+"ご予約[よやく]",
+"reservasi"
+],
+[
+"お名前[なまえ]",
+"nama (hormat)"
+],
+[
+"宿泊[しゅくはく]",
+"menginap"
+],
+[
+"パスポート",
+"paspor"
+]
+],
+"dialog":[
+[
+"A",
+"いらっしゃいませ。ご予約[よやく]の お名前[なまえ]を お願[ねが]いします。",
+"Selamat datang. Mohon sebutkan nama pada reservasi."
+],
+[
+"B",
+"ブディです。今日[きょう]から 二[に]泊[はく]の 予約[よやく]です。",
+"Budi. Reservasi 2 malam mulai hari ini."
+],
+[
+"A",
+"確認[かくにん]します。パスポートを 見[み]せて いただけますか。",
+"Saya cek. Boleh saya lihat paspor Anda?"
+],
+[
+"B",
+"はい、どうぞ。",
+"Ya, silakan."
+],
+[
+"A",
+"ありがとうございます。チェックインは 三時[さんじ]からです。",
+"Terima kasih. Check-in mulai jam 3."
+]
+],
+"gambar":"receptionist greeting a foreign guest at the hotel front desk, guest handing over a passport"
+},
+{
+"id":"ac02",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Mengantar tamu ke kamar",
+"vocab":[
+[
+"お部屋[へや]",
+"kamar (hormat)"
+],
+[
+"荷物[にもつ]",
+"bagasi"
+],
+[
+"エレベーター",
+"lift"
+],
+[
+"鍵[かぎ]",
+"kunci"
+],
+[
+"朝食[ちょうしょく]",
+"sarapan"
+],
+[
+"チェックアウト",
+"check-out"
+]
+],
+"dialog":[
+[
+"A",
+"お荷物[にもつ]を お持[も]ちします。お部屋[へや]は 五階[ごかい]です。",
+"Saya bawakan bagasi Anda. Kamar Anda di lantai 5."
+],
+[
+"A",
+"エレベーターは こちらです。これが 鍵[かぎ]です。",
+"Lift di sebelah sini. Ini kuncinya."
+],
+[
+"B",
+"朝食[ちょうしょく]は 何時[なんじ]ですか。",
+"Sarapan jam berapa?"
+],
+[
+"A",
+"七時[しちじ]から 十時[じゅうじ]まで です。チェックアウトは 十一時[じゅういちじ]です。",
+"Jam 7 sampai jam 10. Check-out jam 11."
+]
+],
+"gambar":"bellboy carrying luggage and guiding a guest to an elevator, holding a room key"
+},
+{
+"id":"ac03",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Membersihkan kamar tamu",
+"vocab":[
+[
+"客室[きゃくしつ]",
+"kamar tamu"
+],
+[
+"ベッドメイキング",
+"merapikan tempat tidur"
+],
+[
+"シーツ",
+"sprei"
+],
+[
+"タオル",
+"handuk"
+],
+[
+"アメニティ",
+"perlengkapan mandi"
+],
+[
+"掃除機[そうじき]",
+"penyedot debu"
+]
+],
+"dialog":[
+[
+"A",
+"客室[きゃくしつ]の 掃除[そうじ]を 始[はじ]めましょう。まず ゴミを 集[あつ]めて ください。",
+"Mari mulai membersihkan kamar. Pertama, kumpulkan sampah."
+],
+[
+"B",
+"はい。シーツと タオルは 交換[こうかん]しますか。",
+"Ya. Sprei dan handuk diganti?"
+],
+[
+"A",
+"はい。ベッドメイキングを お願[ねが]いします。",
+"Ya. Tolong rapikan tempat tidurnya."
+],
+[
+"B",
+"アメニティの 補充[ほじゅう]も します。",
+"Perlengkapan mandi juga saya isi ulang."
+],
+[
+"A",
+"最後[さいご]に 掃除機[そうじき]を かけて ください。",
+"Terakhir, sedot debu."
+]
+],
+"gambar":"housekeeper making a bed with fresh sheets, replacing towels and amenities in a guest room, vacuum cleaner nearby"
+},
+{
+"id":"ac04",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Melayani sarapan di restoran hotel",
+"vocab":[
+[
+"朝食[ちょうしょく]会場[かいじょう]",
+"ruang sarapan"
+],
+[
+"バイキング",
+"prasmanan"
+],
+[
+"お皿[さら]",
+"piring"
+],
+[
+"補充[ほじゅう]",
+"pengisian ulang"
+],
+[
+"お代[か]わり",
+"tambah"
+],
+[
+"ごゆっくり",
+"silakan santai"
+]
+],
+"dialog":[
+[
+"A",
+"おはようございます。朝食[ちょうしょく]は バイキングです。",
+"Selamat pagi. Sarapannya prasmanan."
+],
+[
+"B",
+"お皿[さら]は どこですか。",
+"Piringnya di mana?"
+],
+[
+"A",
+"あちらです。ごゆっくり どうぞ。",
+"Di sana. Silakan nikmati."
+],
+[
+"A",
+"(スタッフに)パンが 少[すく]なく なりました。補充[ほじゅう]して ください。",
+"(Ke staf) Rotinya tinggal sedikit. Tolong isi ulang."
+]
+],
+"gambar":"staff serving breakfast buffet in a hotel dining room, refilling bread trays, guests choosing food"
+},
+{
+"id":"ac05",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menjawab pertanyaan wisata",
+"vocab":[
+[
+"観光[かんこう]",
+"wisata"
+],
+[
+"地図[ちず]",
+"peta"
+],
+[
+"おすすめ",
+"rekomendasi"
+],
+[
+"バス停[てい]",
+"halte bus"
+],
+[
+"歩[ある]いて",
+"berjalan kaki"
+],
+[
+"分[ふん]",
+"menit"
+]
+],
+"dialog":[
+[
+"B",
+"この 近[ちか]くに おすすめの 観光[かんこう]スポットは ありますか。",
+"Apakah ada tempat wisata rekomendasi di dekat sini?"
+],
+[
+"A",
+"はい。お城[しろ]が あります。地図[ちず]を どうぞ。",
+"Ada. Ada kastil. Silakan petanya."
+],
+[
+"B",
+"どうやって 行[い]きますか。",
+"Bagaimana cara ke sana?"
+],
+[
+"A",
+"バス停[てい]から 歩[ある]いて 五分[ごふん]です。",
+"Dari halte bus jalan kaki 5 menit."
+]
+],
+"gambar":"front desk staff showing a tourist a map and recommending a local castle"
+},
+{
+"id":"ac06",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menangani keluhan tamu",
+"vocab":[
+[
+"苦情[くじょう]",
+"keluhan"
+],
+[
+"申[もう]し訳[わけ]ございません",
+"mohon maaf"
+],
+[
+"エアコン",
+"AC"
+],
+[
+"壊[こわ]れて いる",
+"rusak"
+],
+[
+"交換[こうかん]",
+"penggantian"
+],
+[
+"すぐ",
+"segera"
+]
+],
+"dialog":[
+[
+"B",
+"すみません。部屋[へや]の エアコンが 壊[こわ]れて いるようです。",
+"Maaf. AC kamar sepertinya rusak."
+],
+[
+"A",
+"申[もう]し訳[わけ]ございません。すぐに 見[み]に 行[い]きます。",
+"Mohon maaf. Segera saya periksa."
+],
+[
+"A",
+"直[なお]らない 場合[ばあい]は お部屋[へや]を 交換[こうかん]いたします。",
+"Jika tidak bisa diperbaiki, kami ganti kamar Anda."
+],
+[
+"B",
+"ありがとう。",
+"Terima kasih."
+]
+],
+"gambar":"front desk staff bowing and apologizing to a guest about a broken air conditioner, calling maintenance"
+},
+{
+"id":"ac07",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Check-out dan pembayaran",
+"vocab":[
+[
+"精算[せいさん]",
+"penyelesaian pembayaran"
+],
+[
+"領収書[りょうしゅうしょ]",
+"kwitansi"
+],
+[
+"宿泊料[しゅくはくりょう]",
+"biaya menginap"
+],
+[
+"クレジットカード",
+"kartu kredit"
+],
+[
+"忘[わす]れ物[もの]",
+"barang tertinggal"
+],
+[
+"またのお越[こ]しを",
+"kami tunggu kedatangan Anda kembali"
+]
+],
+"dialog":[
+[
+"B",
+"チェックアウトを お願[ねが]いします。",
+"Saya mau check-out."
+],
+[
+"A",
+"宿泊料[しゅくはくりょう]は 二万[にまん]四千円[よんせんえん]です。",
+"Biaya menginap 24.000 yen."
+],
+[
+"B",
+"クレジットカードで 払[はら]います。",
+"Saya bayar dengan kartu kredit."
+],
+[
+"A",
+"領収書[りょうしゅうしょ]です。お忘[わす]れ物[もの]は ございませんか。",
+"Ini kwitansinya. Tidak ada barang tertinggal?"
+],
+[
+"A",
+"ありがとうございました。またのお越[こ]しを お待[ま]ちして おります。",
+"Terima kasih. Kami tunggu kedatangan Anda kembali."
+]
+],
+"gambar":"guest checking out at the front desk paying with a credit card, receptionist handing a receipt"
+},
+{
+"id":"ac08",
+"bidang":"penginapan",
+"tema":"keselamatan",
+"judul":"Gempa dan evakuasi tamu",
+"vocab":[
+[
+"地震[じしん]",
+"gempa"
+],
+[
+"避難[ひなん]",
+"evakuasi"
+],
+[
+"非常口[ひじょうぐち]",
+"pintu darurat"
+],
+[
+"落[お]ち着[つ]いて",
+"tenang"
+],
+[
+"階段[かいだん]",
+"tangga"
+],
+[
+"案内[あんない]",
+"pemandu"
+]
+],
+"dialog":[
+[
+"A",
+"地震[じしん]です。落[お]ち着[つ]いて ください。",
+"Gempa. Tenang, mohon tetap tenang."
+],
+[
+"A",
+"エレベーターは 使[つか]わないで ください。階段[かいだん]で 避難[ひなん]します。",
+"Jangan pakai lift. Evakuasi lewat tangga."
+],
+[
+"B",
+"どこへ 行[い]きますか。",
+"Ke mana kita pergi?"
+],
+[
+"A",
+"非常口[ひじょうぐち]から 外[そと]へ ご案内[あんない]します。",
+"Saya antar ke luar lewat pintu darurat."
+]
+],
+"gambar":"staff guiding guests calmly down a staircase during an earthquake evacuation, emergency exit sign in the hall"
+}
 ]

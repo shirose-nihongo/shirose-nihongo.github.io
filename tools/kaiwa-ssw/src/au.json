@@ -1,10 +1,447 @@
 [
-{"id":"au01","bidang":"otomotif","tema":"persiapan","judul":"Menerima kendaraan dan menanyakan keluhan","vocab":[["整備工場[せいびこうじょう]","bengkel"],["お客様[きゃくさま]","pelanggan"],["車検[しゃけん]","uji kendaraan berkala"],["異音[いおん]","bunyi aneh"],["走行距離[そうこうきょり]","jarak tempuh"],["見積[みつ]もり","estimasi biaya"]],"dialog":[["A","いらっしゃいませ。今日[きょう]は どう されましたか。","Selamat datang. Ada keluhan apa hari ini?"],["B","エンジンから 異音[いおん]が します。","Ada bunyi aneh dari mesin."],["A","走行距離[そうこうきょり]は どのくらいですか。","Jarak tempuhnya berapa?"],["B","約[やく]八万[はちまん]キロです。","Sekitar 80.000 km."],["A","点検[てんけん]して、見積[みつ]もりを お出[だ]しします。","Saya periksa, lalu saya buatkan estimasi biayanya."]]},
-{"id":"au02","bidang":"otomotif","tema":"pekerjaan","judul":"Mengangkat mobil dengan lift","vocab":[["リフト","lift mobil"],["車体[しゃたい]","bodi kendaraan"],["持[も]ち上[あ]げる","mengangkat"],["ジャッキ","dongkrak"],["輪止[わどめ]め","pengganjal roda"],["安全[あんぜん]確認[かくにん]","pengecekan keselamatan"]],"dialog":[["A","車[くるま]を リフトに のせます。輪止[わどめ]めを して ください。","Mobil dinaikkan ke lift. Pasang pengganjal roda."],["B","はい。位置[いち]は ここで いいですか。","Ya. Posisinya di sini sudah benar?"],["A","はい。持[も]ち上[あ]げる 前[まえ]に 周[まわ]りの 安全[あんぜん]確認[かくにん]を して ください。","Ya. Sebelum mengangkat, cek keselamatan di sekitar."],["B","人[ひと]は いません。上[あ]げます。","Tidak ada orang. Saya angkat."]]},
-{"id":"au03","bidang":"otomotif","tema":"pekerjaan","judul":"Mengganti oli mesin","vocab":[["エンジンオイル","oli mesin"],["オイルフィルター","filter oli"],["ドレンボルト","baut kuras"],["交換[こうかん]","penggantian"],["廃油[はいゆ]","oli bekas"],["規定量[きていりょう]","takaran standar"]],"dialog":[["A","オイル交換[こうかん]を お願[ねが]いします。","Tolong ganti oli."],["B","はい。ドレンボルトを 外[はず]して 廃油[はいゆ]を 抜[ぬ]きます。","Ya. Saya lepas baut kuras dan keluarkan oli bekas."],["A","オイルフィルターも 新[あたら]しく して ください。","Filter olinya juga diganti baru."],["B","規定量[きていりょう]の 四[よん]リットルを 入[い]れます。","Saya isi sesuai takaran standar, 4 liter."]]},
-{"id":"au04","bidang":"otomotif","tema":"pekerjaan","judul":"Memeriksa dan mengganti ban","vocab":[["タイヤ","ban"],["空気圧[くうきあつ]","tekanan angin"],["溝[みぞ]","alur ban"],["ナット","mur roda"],["トルクレンチ","kunci torsi"],["締[し]め付[つ]け","pengencangan"]],"dialog":[["A","タイヤの 溝[みぞ]が 減[へ]って います。交換[こうかん]が 必要[ひつよう]です。","Alur ban sudah aus. Perlu diganti."],["B","はい。ナットを 外[はず]します。","Ya. Saya lepas mur rodanya."],["A","取[と]り付[つ]けたら トルクレンチで 締[し]め付[つ]けて ください。","Setelah dipasang, kencangkan dengan kunci torsi."],["B","空気圧[くうきあつ]も 調整[ちょうせい]します。","Tekanan angin juga saya sesuaikan."]]},
-{"id":"au05","bidang":"otomotif","tema":"pekerjaan","judul":"Memeriksa rem","vocab":[["ブレーキ","rem"],["ブレーキパッド","kampas rem"],["ディスク","cakram"],["効[き]き","daya kerja"],["摩耗[まもう]","keausan"],["ブレーキフルード","minyak rem"]],"dialog":[["A","ブレーキの 効[き]きが 悪[わる]いと お客様[きゃくさま]が 言[い]って います。","Pelanggan bilang rem kurang pakem."],["B","点検[てんけん]します。ブレーキパッドが 摩耗[まもう]して います。","Saya periksa. Kampas rem sudah aus."],["A","交換[こうかん]が 必要[ひつよう]ですね。ブレーキフルードも 確認[かくにん]して ください。","Perlu diganti ya. Cek juga minyak remnya."],["B","はい、確認[かくにん]します。","Ya, saya cek."]]},
-{"id":"au06","bidang":"otomotif","tema":"pekerjaan","judul":"Memakai alat diagnosa","vocab":[["診断機[しんだんき]","alat diagnosa"],["警告灯[けいこくとう]","lampu peringatan"],["エラーコード","kode kesalahan"],["バッテリー","aki"],["センサー","sensor"],["電圧[でんあつ]","tegangan"]],"dialog":[["A","警告灯[けいこくとう]が 点[つ]いて います。診断機[しんだんき]を つなぎましょう。","Lampu peringatan menyala. Ayo sambungkan alat diagnosa."],["B","エラーコードが 出[で]ました。センサーの 異常[いじょう]です。","Kode kesalahan muncul. Ada masalah sensor."],["A","バッテリーの 電圧[でんあつ]も 測[はか]って ください。","Ukur juga tegangan aki."],["B","十二[じゅうに]ボルトです。正常[せいじょう]です。","12 volt. Normal."]]},
-{"id":"au07","bidang":"otomotif","tema":"keselamatan","judul":"Keselamatan kerja di bengkel","vocab":[["保護[ほご]メガネ","kacamata pelindung"],["安全靴[あんぜんぐつ]","sepatu keselamatan"],["火災[かさい]","kebakaran"],["消火器[しょうかき]","alat pemadam"],["オイルが こぼれる","oli tumpah"],["整理整頓[せいりせいとん]","rapi dan teratur"]],"dialog":[["A","作業[さぎょう]中[ちゅう]は 保護[ほご]メガネと 安全靴[あんぜんぐつ]を 着[つ]けて ください。","Saat bekerja, pakai kacamata pelindung dan sepatu keselamatan."],["B","はい。あ、床[ゆか]に オイルが こぼれました。","Ya. Ah, oli tumpah di lantai."],["A","すぐに 拭[ふ]いて ください。滑[すべ]ると 危[あぶ]ないです。","Segera lap. Kalau terpeleset berbahaya."],["B","消火器[しょうかき]の 場所[ばしょ]も 確認[かくにん]しました。","Lokasi alat pemadam juga sudah saya cek."]]},
-{"id":"au08","bidang":"otomotif","tema":"laporan","judul":"Menyerahkan kendaraan dan menjelaskan hasil","vocab":[["作業[さぎょう]内容[ないよう]","isi pekerjaan"],["部品[ぶひん]","suku cadang"],["請求書[せいきゅうしょ]","tagihan"],["試運転[しうんてん]","uji jalan"],["納車[のうしゃ]","penyerahan kendaraan"],["保証[ほしょう]","garansi"]],"dialog":[["A","お待[ま]たせしました。作業[さぎょう]が 終[お]わりました。","Maaf menunggu. Pekerjaan sudah selesai."],["A","オイルと ブレーキパッドを 交換[こうかん]しました。試運転[しうんてん]も 問題[もんだい]ありません。","Oli dan kampas rem sudah diganti. Uji jalan juga tidak ada masalah."],["B","いくらですか。","Berapa biayanya?"],["A","請求書[せいきゅうしょ]です。部品[ぶひん]には 保証[ほしょう]が ついて います。","Ini tagihannya. Suku cadangnya bergaransi."]]}
+{
+"id":"au01",
+"bidang":"otomotif",
+"tema":"persiapan",
+"judul":"Menerima kendaraan dan menanyakan keluhan",
+"vocab":[
+[
+"整備工場[せいびこうじょう]",
+"bengkel"
+],
+[
+"お客様[きゃくさま]",
+"pelanggan"
+],
+[
+"車検[しゃけん]",
+"uji kendaraan berkala"
+],
+[
+"異音[いおん]",
+"bunyi aneh"
+],
+[
+"走行距離[そうこうきょり]",
+"jarak tempuh"
+],
+[
+"見積[みつ]もり",
+"estimasi biaya"
+]
+],
+"dialog":[
+[
+"A",
+"いらっしゃいませ。今日[きょう]は どう されましたか。",
+"Selamat datang. Ada keluhan apa hari ini?"
+],
+[
+"B",
+"エンジンから 異音[いおん]が します。",
+"Ada bunyi aneh dari mesin."
+],
+[
+"A",
+"走行距離[そうこうきょり]は どのくらいですか。",
+"Jarak tempuhnya berapa?"
+],
+[
+"B",
+"約[やく]八万[はちまん]キロです。",
+"Sekitar 80.000 km."
+],
+[
+"A",
+"点検[てんけん]して、見積[みつ]もりを お出[だ]しします。",
+"Saya periksa, lalu saya buatkan estimasi biayanya."
+]
+],
+"gambar":"service staff greeting a customer next to a car, writing down the complaint on a form, hood open"
+},
+{
+"id":"au02",
+"bidang":"otomotif",
+"tema":"pekerjaan",
+"judul":"Mengangkat mobil dengan lift",
+"vocab":[
+[
+"リフト",
+"lift mobil"
+],
+[
+"車体[しゃたい]",
+"bodi kendaraan"
+],
+[
+"持[も]ち上[あ]げる",
+"mengangkat"
+],
+[
+"ジャッキ",
+"dongkrak"
+],
+[
+"輪止[わどめ]め",
+"pengganjal roda"
+],
+[
+"安全[あんぜん]確認[かくにん]",
+"pengecekan keselamatan"
+]
+],
+"dialog":[
+[
+"A",
+"車[くるま]を リフトに のせます。輪止[わどめ]めを して ください。",
+"Mobil dinaikkan ke lift. Pasang pengganjal roda."
+],
+[
+"B",
+"はい。位置[いち]は ここで いいですか。",
+"Ya. Posisinya di sini sudah benar?"
+],
+[
+"A",
+"はい。持[も]ち上[あ]げる 前[まえ]に 周[まわ]りの 安全[あんぜん]確認[かくにん]を して ください。",
+"Ya. Sebelum mengangkat, cek keselamatan di sekitar."
+],
+[
+"B",
+"人[ひと]は いません。上[あ]げます。",
+"Tidak ada orang. Saya angkat."
+]
+],
+"gambar":"mechanic positioning a car on a vehicle lift, wheel chocks placed, checking surroundings before lifting"
+},
+{
+"id":"au03",
+"bidang":"otomotif",
+"tema":"pekerjaan",
+"judul":"Mengganti oli mesin",
+"vocab":[
+[
+"エンジンオイル",
+"oli mesin"
+],
+[
+"オイルフィルター",
+"filter oli"
+],
+[
+"ドレンボルト",
+"baut kuras"
+],
+[
+"交換[こうかん]",
+"penggantian"
+],
+[
+"廃油[はいゆ]",
+"oli bekas"
+],
+[
+"規定量[きていりょう]",
+"takaran standar"
+]
+],
+"dialog":[
+[
+"A",
+"オイル交換[こうかん]を お願[ねが]いします。",
+"Tolong ganti oli."
+],
+[
+"B",
+"はい。ドレンボルトを 外[はず]して 廃油[はいゆ]を 抜[ぬ]きます。",
+"Ya. Saya lepas baut kuras dan keluarkan oli bekas."
+],
+[
+"A",
+"オイルフィルターも 新[あたら]しく して ください。",
+"Filter olinya juga diganti baru."
+],
+[
+"B",
+"規定量[きていりょう]の 四[よん]リットルを 入[い]れます。",
+"Saya isi sesuai takaran standar, 4 liter."
+]
+],
+"gambar":"mechanic draining engine oil from under a car into an oil pan, new oil filter in hand"
+},
+{
+"id":"au04",
+"bidang":"otomotif",
+"tema":"pekerjaan",
+"judul":"Memeriksa dan mengganti ban",
+"vocab":[
+[
+"タイヤ",
+"ban"
+],
+[
+"空気圧[くうきあつ]",
+"tekanan angin"
+],
+[
+"溝[みぞ]",
+"alur ban"
+],
+[
+"ナット",
+"mur roda"
+],
+[
+"トルクレンチ",
+"kunci torsi"
+],
+[
+"締[し]め付[つ]け",
+"pengencangan"
+]
+],
+"dialog":[
+[
+"A",
+"タイヤの 溝[みぞ]が 減[へ]って います。交換[こうかん]が 必要[ひつよう]です。",
+"Alur ban sudah aus. Perlu diganti."
+],
+[
+"B",
+"はい。ナットを 外[はず]します。",
+"Ya. Saya lepas mur rodanya."
+],
+[
+"A",
+"取[と]り付[つ]けたら トルクレンチで 締[し]め付[つ]けて ください。",
+"Setelah dipasang, kencangkan dengan kunci torsi."
+],
+[
+"B",
+"空気圧[くうきあつ]も 調整[ちょうせい]します。",
+"Tekanan angin juga saya sesuaikan."
+]
+],
+"gambar":"mechanic removing a wheel nut with an impact wrench, checking tire tread depth, using a torque wrench on reinstall"
+},
+{
+"id":"au05",
+"bidang":"otomotif",
+"tema":"pekerjaan",
+"judul":"Memeriksa rem",
+"vocab":[
+[
+"ブレーキ",
+"rem"
+],
+[
+"ブレーキパッド",
+"kampas rem"
+],
+[
+"ディスク",
+"cakram"
+],
+[
+"効[き]き",
+"daya kerja"
+],
+[
+"摩耗[まもう]",
+"keausan"
+],
+[
+"ブレーキフルード",
+"minyak rem"
+]
+],
+"dialog":[
+[
+"A",
+"ブレーキの 効[き]きが 悪[わる]いと お客様[きゃくさま]が 言[い]って います。",
+"Pelanggan bilang rem kurang pakem."
+],
+[
+"B",
+"点検[てんけん]します。ブレーキパッドが 摩耗[まもう]して います。",
+"Saya periksa. Kampas rem sudah aus."
+],
+[
+"A",
+"交換[こうかん]が 必要[ひつよう]ですね。ブレーキフルードも 確認[かくにん]して ください。",
+"Perlu diganti ya. Cek juga minyak remnya."
+],
+[
+"B",
+"はい、確認[かくにん]します。",
+"Ya, saya cek."
+]
+],
+"gambar":"mechanic examining worn brake pads and brake disc, a brake fluid bottle on the bench"
+},
+{
+"id":"au06",
+"bidang":"otomotif",
+"tema":"pekerjaan",
+"judul":"Memakai alat diagnosa",
+"vocab":[
+[
+"診断機[しんだんき]",
+"alat diagnosa"
+],
+[
+"警告灯[けいこくとう]",
+"lampu peringatan"
+],
+[
+"エラーコード",
+"kode kesalahan"
+],
+[
+"バッテリー",
+"aki"
+],
+[
+"センサー",
+"sensor"
+],
+[
+"電圧[でんあつ]",
+"tegangan"
+]
+],
+"dialog":[
+[
+"A",
+"警告灯[けいこくとう]が 点[つ]いて います。診断機[しんだんき]を つなぎましょう。",
+"Lampu peringatan menyala. Ayo sambungkan alat diagnosa."
+],
+[
+"B",
+"エラーコードが 出[で]ました。センサーの 異常[いじょう]です。",
+"Kode kesalahan muncul. Ada masalah sensor."
+],
+[
+"A",
+"バッテリーの 電圧[でんあつ]も 測[はか]って ください。",
+"Ukur juga tegangan aki."
+],
+[
+"B",
+"十二[じゅうに]ボルトです。正常[せいじょう]です。",
+"12 volt. Normal."
+]
+],
+"gambar":"mechanic using a diagnostic scanner connected to a car, dashboard warning light on, battery voltage tester"
+},
+{
+"id":"au07",
+"bidang":"otomotif",
+"tema":"keselamatan",
+"judul":"Keselamatan kerja di bengkel",
+"vocab":[
+[
+"保護[ほご]メガネ",
+"kacamata pelindung"
+],
+[
+"安全靴[あんぜんぐつ]",
+"sepatu keselamatan"
+],
+[
+"火災[かさい]",
+"kebakaran"
+],
+[
+"消火器[しょうかき]",
+"alat pemadam"
+],
+[
+"オイルが こぼれる",
+"oli tumpah"
+],
+[
+"整理整頓[せいりせいとん]",
+"rapi dan teratur"
+]
+],
+"dialog":[
+[
+"A",
+"作業[さぎょう]中[ちゅう]は 保護[ほご]メガネと 安全靴[あんぜんぐつ]を 着[つ]けて ください。",
+"Saat bekerja, pakai kacamata pelindung dan sepatu keselamatan."
+],
+[
+"B",
+"はい。あ、床[ゆか]に オイルが こぼれました。",
+"Ya. Ah, oli tumpah di lantai."
+],
+[
+"A",
+"すぐに 拭[ふ]いて ください。滑[すべ]ると 危[あぶ]ないです。",
+"Segera lap. Kalau terpeleset berbahaya."
+],
+[
+"B",
+"消火器[しょうかき]の 場所[ばしょ]も 確認[かくにん]しました。",
+"Lokasi alat pemadam juga sudah saya cek."
+]
+],
+"gambar":"mechanic wearing safety glasses and safety shoes, a fire extinguisher on the wall, wiping a spilled oil on floor"
+},
+{
+"id":"au08",
+"bidang":"otomotif",
+"tema":"laporan",
+"judul":"Menyerahkan kendaraan dan menjelaskan hasil",
+"vocab":[
+[
+"作業[さぎょう]内容[ないよう]",
+"isi pekerjaan"
+],
+[
+"部品[ぶひん]",
+"suku cadang"
+],
+[
+"請求書[せいきゅうしょ]",
+"tagihan"
+],
+[
+"試運転[しうんてん]",
+"uji jalan"
+],
+[
+"納車[のうしゃ]",
+"penyerahan kendaraan"
+],
+[
+"保証[ほしょう]",
+"garansi"
+]
+],
+"dialog":[
+[
+"A",
+"お待[ま]たせしました。作業[さぎょう]が 終[お]わりました。",
+"Maaf menunggu. Pekerjaan sudah selesai."
+],
+[
+"A",
+"オイルと ブレーキパッドを 交換[こうかん]しました。試運転[しうんてん]も 問題[もんだい]ありません。",
+"Oli dan kampas rem sudah diganti. Uji jalan juga tidak ada masalah."
+],
+[
+"B",
+"いくらですか。",
+"Berapa biayanya?"
+],
+[
+"A",
+"請求書[せいきゅうしょ]です。部品[ぶひん]には 保証[ほしょう]が ついて います。",
+"Ini tagihannya. Suku cadangnya bergaransi."
+]
+],
+"gambar":"staff handing back keys to a customer and explaining a repair invoice, completed repair parts displayed"
+}
 ]

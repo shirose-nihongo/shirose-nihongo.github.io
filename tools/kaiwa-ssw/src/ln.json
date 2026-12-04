@@ -1,10 +1,442 @@
 [
-{"id":"ln01","bidang":"linen","tema":"persiapan","judul":"Menerima dan memilah linen kotor","vocab":[["リネン","linen"],["回収[かいしゅう]","pengumpulan"],["汚[よご]れ物[もの]","barang kotor"],["仕分[しわ]け","pemilahan"],["シーツ","sprei"],["タオル","handuk"]],"dialog":[["A","回収[かいしゅう]した リネンを 仕分[しわ]けして ください。","Pilah linen yang dikumpulkan."],["B","はい。シーツと タオルを 分[わ]けます。","Ya. Sprei dan handuk saya pisahkan."],["A","汚[よご]れが ひどい ものは 別[べつ]の かごに 入[い]れて ください。","Yang sangat kotor taruh di keranjang lain."],["B","ポケットの 中[なか]も 確認[かくにん]します。","Isi saku juga saya cek."]]},
-{"id":"ln02","bidang":"linen","tema":"pekerjaan","judul":"Mencuci dengan mesin cuci industri","vocab":[["洗濯機[せんたくき]","mesin cuci"],["洗剤[せんざい]","deterjen"],["漂白[ひょうはく]","pemutihan"],["洗浄[せんじょう]","pencucian"],["温度[おんど]","suhu"],["投入[とうにゅう]","memasukkan"]],"dialog":[["A","洗濯機[せんたくき]に リネンを 投入[とうにゅう]して ください。","Masukkan linen ke mesin cuci."],["B","はい。洗剤[せんざい]の 量[りょう]は どのくらいですか。","Ya. Takaran deterjennya berapa?"],["A","表[ひょう]を 見[み]て ください。温度[おんど]は 六十度[ろくじゅうど]です。","Lihat tabel. Suhunya 60 derajat."],["B","漂白[ひょうはく]は 白[しろ]い シーツだけ ですね。","Pemutihan hanya untuk sprei putih ya."]]},
-{"id":"ln03","bidang":"linen","tema":"pekerjaan","judul":"Mengeringkan dan memindahkan linen","vocab":[["乾燥機[かんそうき]","mesin pengering"],["脱水[だっすい]","pemerasan"],["取[と]り出[だ]す","mengeluarkan"],["湿[しめ]っている","masih lembap"],["カート","troli"],["縮[ちぢ]む","menyusut"]],"dialog":[["A","脱水[だっすい]が 終[お]わったら 乾燥機[かんそうき]に 移[うつ]して ください。","Setelah pemerasan selesai, pindahkan ke mesin pengering."],["B","はい。温度[おんど]が 高[たか]いと 縮[ちぢ]みますか。","Ya. Kalau suhu tinggi apakah menyusut?"],["A","はい。注意[ちゅうい]して ください。","Ya. Hati-hati."],["B","まだ 少[すこ]し 湿[しめ]っています。もう一度[いちど] かけます。","Masih agak lembap. Saya keringkan lagi."]]},
-{"id":"ln04","bidang":"linen","tema":"pekerjaan","judul":"Menyetrika dengan mesin seterika roll","vocab":[["アイロン","seterika"],["プレス機[き]","mesin pres"],["ローラー","roller"],["しわ","kerutan"],["伸[の]ばす","meluruskan"],["巻[ま]き込[こ]まれる","tergulung"]],"dialog":[["A","プレス機[き]に シーツを 入[い]れて、しわを 伸[の]ばして ください。","Masukkan sprei ke mesin pres dan luruskan kerutannya."],["B","はい。ローラーに 手[て]が 近[ちか]づかないよう 気[き]を つけます。","Ya. Saya hati-hati agar tangan tidak dekat roller."],["A","巻[ま]き込[こ]まれると 危[あぶ]ないです。","Kalau tergulung berbahaya."],["B","しわが 残[のこ]った ものは もう一度[いちど] 通[とお]します。","Yang masih kusut saya masukkan lagi."]]},
-{"id":"ln05","bidang":"linen","tema":"pemeriksaan","judul":"Memeriksa noda dan kerusakan","vocab":[["シミ","noda"],["破[やぶ]れ","robekan"],["検品[けんぴん]","pemeriksaan barang"],["再洗[さいせん]","cuci ulang"],["廃棄[はいき]","dibuang"],["ほつれ","benang lepas"]],"dialog":[["A","検品[けんぴん]を して ください。シミが あれば 再洗[さいせん]です。","Periksa barangnya. Kalau ada noda, cuci ulang."],["B","はい。このタオルは 破[やぶ]れて います。","Ya. Handuk ini robek."],["A","ほつれが ひどい ものは 廃棄[はいき]して ください。","Yang benangnya banyak lepas, buang."],["B","わかりました。","Mengerti."]]},
-{"id":"ln06","bidang":"linen","tema":"pengemasan","judul":"Melipat dan mengemas","vocab":[["たたむ","melipat"],["枚数[まいすう]","jumlah lembar"],["束[たば]","ikat"],["袋[ふくろ]","kantong"],["ラベル","label"],["納品先[のうひんさき]","tujuan pengiriman"]],"dialog":[["A","タオルを たたんで 十枚[じゅうまい]ずつ 束[たば]に して ください。","Lipat handuk dan ikat 10 lembar per ikat."],["B","はい。袋[ふくろ]に 入[い]れます。","Ya. Saya masukkan ke kantong."],["A","納品先[のうひんさき]の ラベルを 貼[は]って ください。","Tempelkan label tujuan pengiriman."],["B","枚数[まいすう]を 確認[かくにん]しました。","Jumlah lembar sudah dicek."]]},
-{"id":"ln07","bidang":"linen","tema":"pengiriman","judul":"Mengantar linen bersih ke pelanggan","vocab":[["納品[のうひん]","pengiriman barang"],["ホテル","hotel"],["病院[びょういん]","rumah sakit"],["受領[じゅりょう]","penerimaan"],["ハンコ","stempel"],["時間[じかん]","waktu"]],"dialog":[["A","今日[きょう]の 納品[のうひん]は ホテルと 病院[びょういん]です。","Pengiriman hari ini ke hotel dan rumah sakit."],["B","はい。時間[じかん]は 何時[なんじ]ですか。","Ya. Jam berapa?"],["A","ホテルは 九時[くじ]、病院[びょういん]は 十一時[じゅういちじ]です。","Hotel jam 9, rumah sakit jam 11."],["B","受領[じゅりょう]の ハンコを もらって きます。","Saya minta stempel penerimaan."]]},
-{"id":"ln08","bidang":"linen","tema":"keselamatan","judul":"Kebersihan, panas, dan istirahat","vocab":[["感染[かんせん]","infeksi"],["手洗[てあら]い","cuci tangan"],["やけど","luka bakar"],["水分[すいぶん]","cairan"],["蒸気[じょうき]","uap"],["休憩[きゅうけい]","istirahat"]],"dialog":[["A","汚[よご]れた リネンを 触[さわ]った あとは 必[かなら]ず 手[て]を 洗[あら]って ください。","Setelah menyentuh linen kotor, wajib cuci tangan."],["B","はい。感染[かんせん]を 防[ふせ]ぐ ためですね。","Ya. Untuk mencegah infeksi ya."],["A","蒸気[じょうき]で やけどを しないように 注意[ちゅうい]して ください。","Hati-hati jangan sampai terbakar uap."],["B","暑[あつ]いので 水分[すいぶん]を とって 休憩[きゅうけい]します。","Karena panas, saya minum dan istirahat."]]}
+{
+"id":"ln01",
+"bidang":"linen",
+"tema":"persiapan",
+"judul":"Menerima dan memilah linen kotor",
+"vocab":[
+[
+"リネン",
+"linen"
+],
+[
+"回収[かいしゅう]",
+"pengumpulan"
+],
+[
+"汚[よご]れ物[もの]",
+"barang kotor"
+],
+[
+"仕分[しわ]け",
+"pemilahan"
+],
+[
+"シーツ",
+"sprei"
+],
+[
+"タオル",
+"handuk"
+]
+],
+"dialog":[
+[
+"A",
+"回収[かいしゅう]した リネンを 仕分[しわ]けして ください。",
+"Pilah linen yang dikumpulkan."
+],
+[
+"B",
+"はい。シーツと タオルを 分[わ]けます。",
+"Ya. Sprei dan handuk saya pisahkan."
+],
+[
+"A",
+"汚[よご]れが ひどい ものは 別[べつ]の かごに 入[い]れて ください。",
+"Yang sangat kotor taruh di keranjang lain."
+],
+[
+"B",
+"ポケットの 中[なか]も 確認[かくにん]します。",
+"Isi saku juga saya cek."
+]
+],
+"gambar":"worker sorting dirty hotel linen into baskets, separating sheets and towels, heavy-soiled in a separate cart"
+},
+{
+"id":"ln02",
+"bidang":"linen",
+"tema":"pekerjaan",
+"judul":"Mencuci dengan mesin cuci industri",
+"vocab":[
+[
+"洗濯機[せんたくき]",
+"mesin cuci"
+],
+[
+"洗剤[せんざい]",
+"deterjen"
+],
+[
+"漂白[ひょうはく]",
+"pemutihan"
+],
+[
+"洗浄[せんじょう]",
+"pencucian"
+],
+[
+"温度[おんど]",
+"suhu"
+],
+[
+"投入[とうにゅう]",
+"memasukkan"
+]
+],
+"dialog":[
+[
+"A",
+"洗濯機[せんたくき]に リネンを 投入[とうにゅう]して ください。",
+"Masukkan linen ke mesin cuci."
+],
+[
+"B",
+"はい。洗剤[せんざい]の 量[りょう]は どのくらいですか。",
+"Ya. Takaran deterjennya berapa?"
+],
+[
+"A",
+"表[ひょう]を 見[み]て ください。温度[おんど]は 六十度[ろくじゅうど]です。",
+"Lihat tabel. Suhunya 60 derajat."
+],
+[
+"B",
+"漂白[ひょうはく]は 白[しろ]い シーツだけ ですね。",
+"Pemutihan hanya untuk sprei putih ya."
+]
+],
+"gambar":"worker loading linen into a large industrial washing machine, detergent dispensers on the wall, temperature display"
+},
+{
+"id":"ln03",
+"bidang":"linen",
+"tema":"pekerjaan",
+"judul":"Mengeringkan dan memindahkan linen",
+"vocab":[
+[
+"乾燥機[かんそうき]",
+"mesin pengering"
+],
+[
+"脱水[だっすい]",
+"pemerasan"
+],
+[
+"取[と]り出[だ]す",
+"mengeluarkan"
+],
+[
+"湿[しめ]っている",
+"masih lembap"
+],
+[
+"カート",
+"troli"
+],
+[
+"縮[ちぢ]む",
+"menyusut"
+]
+],
+"dialog":[
+[
+"A",
+"脱水[だっすい]が 終[お]わったら 乾燥機[かんそうき]に 移[うつ]して ください。",
+"Setelah pemerasan selesai, pindahkan ke mesin pengering."
+],
+[
+"B",
+"はい。温度[おんど]が 高[たか]いと 縮[ちぢ]みますか。",
+"Ya. Kalau suhu tinggi apakah menyusut?"
+],
+[
+"A",
+"はい。注意[ちゅうい]して ください。",
+"Ya. Hati-hati."
+],
+[
+"B",
+"まだ 少[すこ]し 湿[しめ]っています。もう一度[いちど] かけます。",
+"Masih agak lembap. Saya keringkan lagi."
+]
+],
+"gambar":"worker moving washed linen from the washer to a large dryer, wheeling a cart"
+},
+{
+"id":"ln04",
+"bidang":"linen",
+"tema":"pekerjaan",
+"judul":"Menyetrika dengan mesin seterika roll",
+"vocab":[
+[
+"アイロン",
+"seterika"
+],
+[
+"プレス機[き]",
+"mesin pres"
+],
+[
+"ローラー",
+"roller"
+],
+[
+"しわ",
+"kerutan"
+],
+[
+"伸[の]ばす",
+"meluruskan"
+],
+[
+"巻[ま]き込[こ]まれる",
+"tergulung"
+]
+],
+"dialog":[
+[
+"A",
+"プレス機[き]に シーツを 入[い]れて、しわを 伸[の]ばして ください。",
+"Masukkan sprei ke mesin pres dan luruskan kerutannya."
+],
+[
+"B",
+"はい。ローラーに 手[て]が 近[ちか]づかないよう 気[き]を つけます。",
+"Ya. Saya hati-hati agar tangan tidak dekat roller."
+],
+[
+"A",
+"巻[ま]き込[こ]まれると 危[あぶ]ないです。",
+"Kalau tergulung berbahaya."
+],
+[
+"B",
+"しわが 残[のこ]った ものは もう一度[いちど] 通[とお]します。",
+"Yang masih kusut saya masukkan lagi."
+]
+],
+"gambar":"worker feeding a clean sheet into a large roller ironing machine, keeping hands away from the rollers"
+},
+{
+"id":"ln05",
+"bidang":"linen",
+"tema":"pemeriksaan",
+"judul":"Memeriksa noda dan kerusakan",
+"vocab":[
+[
+"シミ",
+"noda"
+],
+[
+"破[やぶ]れ",
+"robekan"
+],
+[
+"検品[けんぴん]",
+"pemeriksaan barang"
+],
+[
+"再洗[さいせん]",
+"cuci ulang"
+],
+[
+"廃棄[はいき]",
+"dibuang"
+],
+[
+"ほつれ",
+"benang lepas"
+]
+],
+"dialog":[
+[
+"A",
+"検品[けんぴん]を して ください。シミが あれば 再洗[さいせん]です。",
+"Periksa barangnya. Kalau ada noda, cuci ulang."
+],
+[
+"B",
+"はい。このタオルは 破[やぶ]れて います。",
+"Ya. Handuk ini robek."
+],
+[
+"A",
+"ほつれが ひどい ものは 廃棄[はいき]して ください。",
+"Yang benangnya banyak lepas, buang."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"worker inspecting towels for stains and rips, putting rejected items in a separate bin"
+},
+{
+"id":"ln06",
+"bidang":"linen",
+"tema":"pengemasan",
+"judul":"Melipat dan mengemas",
+"vocab":[
+[
+"たたむ",
+"melipat"
+],
+[
+"枚数[まいすう]",
+"jumlah lembar"
+],
+[
+"束[たば]",
+"ikat"
+],
+[
+"袋[ふくろ]",
+"kantong"
+],
+[
+"ラベル",
+"label"
+],
+[
+"納品先[のうひんさき]",
+"tujuan pengiriman"
+]
+],
+"dialog":[
+[
+"A",
+"タオルを たたんで 十枚[じゅうまい]ずつ 束[たば]に して ください。",
+"Lipat handuk dan ikat 10 lembar per ikat."
+],
+[
+"B",
+"はい。袋[ふくろ]に 入[い]れます。",
+"Ya. Saya masukkan ke kantong."
+],
+[
+"A",
+"納品先[のうひんさき]の ラベルを 貼[は]って ください。",
+"Tempelkan label tujuan pengiriman."
+],
+[
+"B",
+"枚数[まいすう]を 確認[かくにん]しました。",
+"Jumlah lembar sudah dicek."
+]
+],
+"gambar":"worker folding towels in stacks of ten, putting them in plastic bags and sticking delivery labels"
+},
+{
+"id":"ln07",
+"bidang":"linen",
+"tema":"pengiriman",
+"judul":"Mengantar linen bersih ke pelanggan",
+"vocab":[
+[
+"納品[のうひん]",
+"pengiriman barang"
+],
+[
+"ホテル",
+"hotel"
+],
+[
+"病院[びょういん]",
+"rumah sakit"
+],
+[
+"受領[じゅりょう]",
+"penerimaan"
+],
+[
+"ハンコ",
+"stempel"
+],
+[
+"時間[じかん]",
+"waktu"
+]
+],
+"dialog":[
+[
+"A",
+"今日[きょう]の 納品[のうひん]は ホテルと 病院[びょういん]です。",
+"Pengiriman hari ini ke hotel dan rumah sakit."
+],
+[
+"B",
+"はい。時間[じかん]は 何時[なんじ]ですか。",
+"Ya. Jam berapa?"
+],
+[
+"A",
+"ホテルは 九時[くじ]、病院[びょういん]は 十一時[じゅういちじ]です。",
+"Hotel jam 9, rumah sakit jam 11."
+],
+[
+"B",
+"受領[じゅりょう]の ハンコを もらって きます。",
+"Saya minta stempel penerimaan."
+]
+],
+"gambar":"delivery driver unloading linen carts at a hotel back entrance, the hotel staff stamping a receipt"
+},
+{
+"id":"ln08",
+"bidang":"linen",
+"tema":"keselamatan",
+"judul":"Kebersihan, panas, dan istirahat",
+"vocab":[
+[
+"感染[かんせん]",
+"infeksi"
+],
+[
+"手洗[てあら]い",
+"cuci tangan"
+],
+[
+"やけど",
+"luka bakar"
+],
+[
+"水分[すいぶん]",
+"cairan"
+],
+[
+"蒸気[じょうき]",
+"uap"
+],
+[
+"休憩[きゅうけい]",
+"istirahat"
+]
+],
+"dialog":[
+[
+"A",
+"汚[よご]れた リネンを 触[さわ]った あとは 必[かなら]ず 手[て]を 洗[あら]って ください。",
+"Setelah menyentuh linen kotor, wajib cuci tangan."
+],
+[
+"B",
+"はい。感染[かんせん]を 防[ふせ]ぐ ためですね。",
+"Ya. Untuk mencegah infeksi ya."
+],
+[
+"A",
+"蒸気[じょうき]で やけどを しないように 注意[ちゅうい]して ください。",
+"Hati-hati jangan sampai terbakar uap."
+],
+[
+"B",
+"暑[あつ]いので 水分[すいぶん]を とって 休憩[きゅうけい]します。",
+"Karena panas, saya minum dan istirahat."
+]
+],
+"gambar":"worker washing hands at a sink after touching soiled linen, steam rising from a machine, drinking water on a break"
+}
 ]

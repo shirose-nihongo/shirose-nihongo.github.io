@@ -1,10 +1,442 @@
 [
-{"id":"fi01","bidang":"perikanan","tema":"persiapan","judul":"Menyiapkan kapal dan alat tangkap","vocab":[["漁船[ぎょせん]","kapal ikan"],["漁具[ぎょぐ]","alat tangkap"],["網[あみ]","jaring"],["ライフジャケット","jaket pelampung"],["出港[しゅっこう]","berangkat dari pelabuhan"],["点検[てんけん]","pemeriksaan"]],"dialog":[["A","出港[しゅっこう]の 前[まえ]に 漁船[ぎょせん]を 点検[てんけん]します。","Sebelum berangkat, kita periksa kapal."],["B","はい。網[あみ]と 漁具[ぎょぐ]は 積[つ]みました。","Ya. Jaring dan alat tangkap sudah dimuat."],["A","ライフジャケットを 必[かなら]ず 着[き]て ください。","Pastikan pakai jaket pelampung."],["B","わかりました。","Mengerti."]]},
-{"id":"fi02","bidang":"perikanan","tema":"pekerjaan","judul":"Menebar dan menarik jaring","vocab":[["投網[とあみ]","menebar jaring"],["引[ひ]き上[あ]げる","menarik naik"],["ロープ","tali"],["ウインチ","derek/winch"],["合図[あいず]","isyarat"],["波[なみ]","ombak"]],"dialog":[["A","網[あみ]を 入[い]れます。ロープから 離[はな]れて ください。","Jaring akan diturunkan. Menjauh dari tali."],["B","はい。合図[あいず]を お願[ねが]いします。","Ya. Tolong beri isyarat."],["A","引[ひ]き上[あ]げます。ウインチを 回[まわ]して ください。","Kita tarik naik. Putar winch-nya."],["B","波[なみ]が 高[たか]いので 気[き]を つけます。","Ombaknya tinggi, jadi saya hati-hati."]]},
-{"id":"fi03","bidang":"perikanan","tema":"pekerjaan","judul":"Memilah ikan hasil tangkapan","vocab":[["魚[さかな]","ikan"],["選別[せんべつ]","penyortiran"],["氷[こおり]","es"],["保冷箱[ほれいばこ]","kotak pendingin"],["鮮度[せんど]","kesegaran"],["サイズ","ukuran"]],"dialog":[["A","魚[さかな]を サイズごとに 選別[せんべつ]して ください。","Pilah ikan menurut ukuran."],["B","はい。氷[こおり]は どのくらい 入[い]れますか。","Ya. Es dimasukkan sebanyak apa?"],["A","鮮度[せんど]が 大切[たいせつ]です。たっぷり 入[い]れて ください。","Kesegaran itu penting. Masukkan yang banyak."],["B","保冷箱[ほれいばこ]に 入[い]れて 運[はこ]びます。","Saya masukkan ke kotak pendingin dan bawa."]]},
-{"id":"fi04","bidang":"perikanan","tema":"keselamatan","judul":"Keselamatan di atas kapal","vocab":[["甲板[かんぱん]","dek"],["落水[らくすい]","jatuh ke laut"],["滑[すべ]る","tergelincir"],["救命[きゅうめい]","penyelamatan nyawa"],["救命胴衣[きゅうめいどうい]","jaket pelampung"],["無線[むせん]","radio"]],"dialog":[["A","甲板[かんぱん]は 濡[ぬ]れて いて 滑[すべ]りやすいです。","Dek basah dan licin."],["B","はい。落水[らくすい]しないように 気[き]を つけます。","Ya. Saya hati-hati agar tidak jatuh ke laut."],["A","もし 誰[だれ]かが 落[お]ちたら、大[おお]きな 声[こえ]で 知[し]らせて ください。","Kalau ada yang jatuh, beri tahu dengan suara keras."],["B","救命胴衣[きゅうめいどうい]は ここですね。","Jaket pelampung ada di sini ya."]]},
-{"id":"fi05","bidang":"perikanan","tema":"pekerjaan","judul":"Merawat ikan di keramba (budidaya)","vocab":[["養殖[ようしょく]","budidaya"],["いけす","keramba"],["えさやり","memberi pakan"],["稚魚[ちぎょ]","benih ikan"],["水温[すいおん]","suhu air"],["死[し]んだ 魚[さかな]","ikan mati"]],"dialog":[["A","いけすの 魚[さかな]に えさやりを して ください。","Beri pakan ikan di keramba."],["B","はい。水温[すいおん]は 十八度[じゅうはちど]です。","Ya. Suhu air 18 derajat."],["A","死[し]んだ 魚[さかな]が いたら 取[と]り出[だ]して ください。","Kalau ada ikan mati, angkat keluar."],["B","稚魚[ちぎょ]は 別[べつ]の いけすですね。","Benih ikan di keramba lain ya."]]},
-{"id":"fi06","bidang":"perikanan","tema":"pekerjaan","judul":"Mendarat di pelabuhan dan melelang","vocab":[["港[みなと]","pelabuhan"],["水揚[みずあ]げ","pendaratan hasil tangkapan"],["市場[いちば]","pasar"],["競[せ]り","lelang"],["重量[じゅうりょう]","bobot"],["伝票[でんぴょう]","slip/nota"]],"dialog":[["A","港[みなと]に 着[つ]きました。水揚[みずあ]げを 始[はじ]めます。","Kita sudah sampai pelabuhan. Mulai bongkar muat."],["B","はい。箱[はこ]を 市場[いちば]に 運[はこ]びます。","Ya. Saya bawa kotak ke pasar."],["A","競[せ]りの 前[まえ]に 重量[じゅうりょう]を 測[はか]って、伝票[でんぴょう]を 書[か]いて ください。","Sebelum lelang, timbang dan tulis nota."],["B","わかりました。","Mengerti."]]},
-{"id":"fi07","bidang":"perikanan","tema":"kebersihan","judul":"Mencuci kapal dan alat setelah melaut","vocab":[["洗[あら]い流[なが]す","membilas"],["デッキブラシ","sikat dek"],["塩[しお]","garam"],["錆[さ]び","karat"],["油[あぶら]","minyak"],["片付[かたづ]け","membereskan"]],"dialog":[["A","帰[かえ]って きたら 甲板[かんぱん]を 洗[あら]い流[なが]します。","Setelah pulang, dek kita bilas."],["B","はい。デッキブラシで こすります。","Ya. Saya gosok pakai sikat dek."],["A","塩[しお]が 残[のこ]ると 錆[さ]びますから、漁具[ぎょぐ]も 洗[あら]って ください。","Kalau garam tersisa jadi berkarat, cuci juga alat tangkapnya."],["B","片付[かたづ]けは 私[わたし]が します。","Saya yang membereskan."]]},
-{"id":"fi08","bidang":"perikanan","tema":"keselamatan","judul":"Cuaca buruk dan komunikasi radio","vocab":[["天気予報[てんきよほう]","prakiraan cuaca"],["台風[たいふう]","topan"],["強風[きょうふう]","angin kencang"],["引[ひ]き返[かえ]す","kembali"],["船長[せんちょう]","kapten"],["連絡[れんらく]","kabar/kontak"]],"dialog":[["B","船長[せんちょう]、風[かぜ]が 強[つよ]く なって きました。","Kapten, angin mulai kencang."],["A","天気予報[てんきよほう]を 確認[かくにん]して ください。","Cek prakiraan cuaca."],["B","午後[ごご]から 強風[きょうふう]です。","Mulai sore angin kencang."],["A","危[あぶ]ないので 引[ひ]き返[かえ]しましょう。港[みなと]に 無線[むせん]で 連絡[れんらく]して ください。","Berbahaya, ayo kembali. Kabari pelabuhan lewat radio."]]}
+{
+"id":"fi01",
+"bidang":"perikanan",
+"tema":"persiapan",
+"judul":"Menyiapkan kapal dan alat tangkap",
+"vocab":[
+[
+"漁船[ぎょせん]",
+"kapal ikan"
+],
+[
+"漁具[ぎょぐ]",
+"alat tangkap"
+],
+[
+"網[あみ]",
+"jaring"
+],
+[
+"ライフジャケット",
+"jaket pelampung"
+],
+[
+"出港[しゅっこう]",
+"berangkat dari pelabuhan"
+],
+[
+"点検[てんけん]",
+"pemeriksaan"
+]
+],
+"dialog":[
+[
+"A",
+"出港[しゅっこう]の 前[まえ]に 漁船[ぎょせん]を 点検[てんけん]します。",
+"Sebelum berangkat, kita periksa kapal."
+],
+[
+"B",
+"はい。網[あみ]と 漁具[ぎょぐ]は 積[つ]みました。",
+"Ya. Jaring dan alat tangkap sudah dimuat."
+],
+[
+"A",
+"ライフジャケットを 必[かなら]ず 着[き]て ください。",
+"Pastikan pakai jaket pelampung."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"fishermen preparing a fishing boat at dawn, checking nets, putting on life jackets, boat engine inspection"
+},
+{
+"id":"fi02",
+"bidang":"perikanan",
+"tema":"pekerjaan",
+"judul":"Menebar dan menarik jaring",
+"vocab":[
+[
+"投網[とあみ]",
+"menebar jaring"
+],
+[
+"引[ひ]き上[あ]げる",
+"menarik naik"
+],
+[
+"ロープ",
+"tali"
+],
+[
+"ウインチ",
+"derek/winch"
+],
+[
+"合図[あいず]",
+"isyarat"
+],
+[
+"波[なみ]",
+"ombak"
+]
+],
+"dialog":[
+[
+"A",
+"網[あみ]を 入[い]れます。ロープから 離[はな]れて ください。",
+"Jaring akan diturunkan. Menjauh dari tali."
+],
+[
+"B",
+"はい。合図[あいず]を お願[ねが]いします。",
+"Ya. Tolong beri isyarat."
+],
+[
+"A",
+"引[ひ]き上[あ]げます。ウインチを 回[まわ]して ください。",
+"Kita tarik naik. Putar winch-nya."
+],
+[
+"B",
+"波[なみ]が 高[たか]いので 気[き]を つけます。",
+"Ombaknya tinggi, jadi saya hati-hati."
+]
+],
+"gambar":"fishermen throwing and hauling a fishing net on a boat deck using a winch, rope handling"
+},
+{
+"id":"fi03",
+"bidang":"perikanan",
+"tema":"pekerjaan",
+"judul":"Memilah ikan hasil tangkapan",
+"vocab":[
+[
+"魚[さかな]",
+"ikan"
+],
+[
+"選別[せんべつ]",
+"penyortiran"
+],
+[
+"氷[こおり]",
+"es"
+],
+[
+"保冷箱[ほれいばこ]",
+"kotak pendingin"
+],
+[
+"鮮度[せんど]",
+"kesegaran"
+],
+[
+"サイズ",
+"ukuran"
+]
+],
+"dialog":[
+[
+"A",
+"魚[さかな]を サイズごとに 選別[せんべつ]して ください。",
+"Pilah ikan menurut ukuran."
+],
+[
+"B",
+"はい。氷[こおり]は どのくらい 入[い]れますか。",
+"Ya. Es dimasukkan sebanyak apa?"
+],
+[
+"A",
+"鮮度[せんど]が 大切[たいせつ]です。たっぷり 入[い]れて ください。",
+"Kesegaran itu penting. Masukkan yang banyak."
+],
+[
+"B",
+"保冷箱[ほれいばこ]に 入[い]れて 運[はこ]びます。",
+"Saya masukkan ke kotak pendingin dan bawa."
+]
+],
+"gambar":"fishermen sorting fish by size on the boat deck into ice-filled cooler boxes"
+},
+{
+"id":"fi04",
+"bidang":"perikanan",
+"tema":"keselamatan",
+"judul":"Keselamatan di atas kapal",
+"vocab":[
+[
+"甲板[かんぱん]",
+"dek"
+],
+[
+"落水[らくすい]",
+"jatuh ke laut"
+],
+[
+"滑[すべ]る",
+"tergelincir"
+],
+[
+"救命[きゅうめい]",
+"penyelamatan nyawa"
+],
+[
+"救命胴衣[きゅうめいどうい]",
+"jaket pelampung"
+],
+[
+"無線[むせん]",
+"radio"
+]
+],
+"dialog":[
+[
+"A",
+"甲板[かんぱん]は 濡[ぬ]れて いて 滑[すべ]りやすいです。",
+"Dek basah dan licin."
+],
+[
+"B",
+"はい。落水[らくすい]しないように 気[き]を つけます。",
+"Ya. Saya hati-hati agar tidak jatuh ke laut."
+],
+[
+"A",
+"もし 誰[だれ]かが 落[お]ちたら、大[おお]きな 声[こえ]で 知[し]らせて ください。",
+"Kalau ada yang jatuh, beri tahu dengan suara keras."
+],
+[
+"B",
+"救命胴衣[きゅうめいどうい]は ここですね。",
+"Jaket pelampung ada di sini ya."
+]
+],
+"gambar":"fisherman on a wet slippery deck holding a rail, life jacket and life ring on the wall, another fisherman pointing at water"
+},
+{
+"id":"fi05",
+"bidang":"perikanan",
+"tema":"pekerjaan",
+"judul":"Merawat ikan di keramba (budidaya)",
+"vocab":[
+[
+"養殖[ようしょく]",
+"budidaya"
+],
+[
+"いけす",
+"keramba"
+],
+[
+"えさやり",
+"memberi pakan"
+],
+[
+"稚魚[ちぎょ]",
+"benih ikan"
+],
+[
+"水温[すいおん]",
+"suhu air"
+],
+[
+"死[し]んだ 魚[さかな]",
+"ikan mati"
+]
+],
+"dialog":[
+[
+"A",
+"いけすの 魚[さかな]に えさやりを して ください。",
+"Beri pakan ikan di keramba."
+],
+[
+"B",
+"はい。水温[すいおん]は 十八度[じゅうはちど]です。",
+"Ya. Suhu air 18 derajat."
+],
+[
+"A",
+"死[し]んだ 魚[さかな]が いたら 取[と]り出[だ]して ください。",
+"Kalau ada ikan mati, angkat keluar."
+],
+[
+"B",
+"稚魚[ちぎょ]は 別[べつ]の いけすですね。",
+"Benih ikan di keramba lain ya."
+]
+],
+"gambar":"worker feeding fish at a sea cage fish farm from a floating platform, checking water temperature"
+},
+{
+"id":"fi06",
+"bidang":"perikanan",
+"tema":"pekerjaan",
+"judul":"Mendarat di pelabuhan dan melelang",
+"vocab":[
+[
+"港[みなと]",
+"pelabuhan"
+],
+[
+"水揚[みずあ]げ",
+"pendaratan hasil tangkapan"
+],
+[
+"市場[いちば]",
+"pasar"
+],
+[
+"競[せ]り",
+"lelang"
+],
+[
+"重量[じゅうりょう]",
+"bobot"
+],
+[
+"伝票[でんぴょう]",
+"slip/nota"
+]
+],
+"dialog":[
+[
+"A",
+"港[みなと]に 着[つ]きました。水揚[みずあ]げを 始[はじ]めます。",
+"Kita sudah sampai pelabuhan. Mulai bongkar muat."
+],
+[
+"B",
+"はい。箱[はこ]を 市場[いちば]に 運[はこ]びます。",
+"Ya. Saya bawa kotak ke pasar."
+],
+[
+"A",
+"競[せ]りの 前[まえ]に 重量[じゅうりょう]を 測[はか]って、伝票[でんぴょう]を 書[か]いて ください。",
+"Sebelum lelang, timbang dan tulis nota."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"unloading fish at a harbor, fish boxes carried to a fish market, an auction scene with a scale and slips"
+},
+{
+"id":"fi07",
+"bidang":"perikanan",
+"tema":"kebersihan",
+"judul":"Mencuci kapal dan alat setelah melaut",
+"vocab":[
+[
+"洗[あら]い流[なが]す",
+"membilas"
+],
+[
+"デッキブラシ",
+"sikat dek"
+],
+[
+"塩[しお]",
+"garam"
+],
+[
+"錆[さ]び",
+"karat"
+],
+[
+"油[あぶら]",
+"minyak"
+],
+[
+"片付[かたづ]け",
+"membereskan"
+]
+],
+"dialog":[
+[
+"A",
+"帰[かえ]って きたら 甲板[かんぱん]を 洗[あら]い流[なが]します。",
+"Setelah pulang, dek kita bilas."
+],
+[
+"B",
+"はい。デッキブラシで こすります。",
+"Ya. Saya gosok pakai sikat dek."
+],
+[
+"A",
+"塩[しお]が 残[のこ]ると 錆[さ]びますから、漁具[ぎょぐ]も 洗[あら]って ください。",
+"Kalau garam tersisa jadi berkarat, cuci juga alat tangkapnya."
+],
+[
+"B",
+"片付[かたづ]けは 私[わたし]が します。",
+"Saya yang membereskan."
+]
+],
+"gambar":"fishermen washing the boat deck with water and deck brush, rinsing nets after returning to port"
+},
+{
+"id":"fi08",
+"bidang":"perikanan",
+"tema":"keselamatan",
+"judul":"Cuaca buruk dan komunikasi radio",
+"vocab":[
+[
+"天気予報[てんきよほう]",
+"prakiraan cuaca"
+],
+[
+"台風[たいふう]",
+"topan"
+],
+[
+"強風[きょうふう]",
+"angin kencang"
+],
+[
+"引[ひ]き返[かえ]す",
+"kembali"
+],
+[
+"船長[せんちょう]",
+"kapten"
+],
+[
+"連絡[れんらく]",
+"kabar/kontak"
+]
+],
+"dialog":[
+[
+"B",
+"船長[せんちょう]、風[かぜ]が 強[つよ]く なって きました。",
+"Kapten, angin mulai kencang."
+],
+[
+"A",
+"天気予報[てんきよほう]を 確認[かくにん]して ください。",
+"Cek prakiraan cuaca."
+],
+[
+"B",
+"午後[ごご]から 強風[きょうふう]です。",
+"Mulai sore angin kencang."
+],
+[
+"A",
+"危[あぶ]ないので 引[ひ]き返[かえ]しましょう。港[みなと]に 無線[むせん]で 連絡[れんらく]して ください。",
+"Berbahaya, ayo kembali. Kabari pelabuhan lewat radio."
+]
+],
+"gambar":"captain and crewman checking a weather forecast on the radio as dark clouds and strong wind approach; boat turning back"
+}
 ]
