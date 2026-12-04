@@ -60,7 +60,8 @@ function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => 
 
 /* ---------- data ---------- */
 const _cache = {};
-async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
+const DATA_V = "20261209c";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
+async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + DATA_V)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
 const bank = () => dat("./data/jft/bank.json");
 const tryoutD = async () => { const d = await dat("./data/jft/tryout.json"); return d && d.paket ? d : { paket: [] }; };
 const isiD = async () => { const d = await dat("./data/jft/isi.json"); return d && !Array.isArray(d) ? d : {}; };
