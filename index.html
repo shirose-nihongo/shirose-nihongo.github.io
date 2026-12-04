@@ -1595,7 +1595,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261119i";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261202b";
+import * as FB from "./js/firebase-sync.js?v=20261204a";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261129a";
 import SV from "./js/voice.js?v=20261109c";
 import { initSaveData } from "./js/save-data.js?v=20261118a";
@@ -4947,7 +4947,7 @@ window.hafRate = async (rate) => {
   if (ingat) sc.benar++; else sc.salah++;
   // XP & koin dikumpulkan dulu, diberikan sekali saat sesi selesai (renderHafalanDone).
   sc.xp = (sc.xp || 0) + (ingat ? 3 : 1);
-  sc.koin = (sc.koin || 0) + (ingat ? (justMastered ? 2 : 1) : 0);
+  sc.koin = (sc.koin || 0) + (ingat ? 2 : 0);
 
   // Kartu berikutnya LANGSUNG tampil; simpan progres & XP berjalan di belakang (berurutan).
   state.hafalan_pos++;
@@ -5059,8 +5059,8 @@ async function matchAfterPair(correct, iInBatch){
   if (correct){
     _autoSpeakJP(it.fraw || it.front);
     playJurus();
-    _hafAdd(3, justMastered ? 3 : 2);
-    if (justMastered) toast(`🏆 ${it.front} — MASTERED! +1 🪙`);
+    _hafAdd(3, 2);
+    if (justMastered) toast(`🏆 ${it.front} — MASTERED!`);
     if (state.user) {
       const actType = it.tipe === "kanji" ? "kanji" : "kosakata";
       if (it.tipe !== "ssw") FB.recordActivity(actType).catch(()=>{});
@@ -5191,8 +5191,7 @@ window.mcPick = async (encoded, btn) => {
   state.srs[key] = card;
   await _saveSrs();
   if (justMastered){
-    _hafAdd(0, 1);
-    toast(`🏆 ${it.front} — MASTERED! +1 🪙`);
+    toast(`🏆 ${it.front} — MASTERED!`);
   }
   if (correct && state.user){
     const actType = it.tipe === "kanji" ? "kanji" : "kosakata";

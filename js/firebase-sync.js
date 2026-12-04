@@ -1067,8 +1067,7 @@ async function _kirimAntrean() {
   if (awal.koin) {
     const d = Number(awal.koin) || 0; { const q = _q(); q.koin = (Number(q.koin) || 0) - d; _qSet(q); }
     let k = null; try { k = await tambahKoin(d, "hadiah belajar"); } catch (e) {}
-    if (k === null && !/permission|denied|insufficient/i.test(_walletErr)) { const q = _q(); q.koin = (Number(q.koin) || 0) + d; _qSet(q); }
-    else if (k === null) console.warn("koin ditolak server (batas harian):", d);
+    if (k === null) { const q = _q(); q.koin = (Number(q.koin) || 0) + d; _qSet(q); if (/permission|denied|insufficient/i.test(_walletErr)) console.warn("koin ditolak server, ditahan di antrean:", d); }   // jangan buang koin kalau gagal kirim (iPhone: jam/jaringan/rules)
   }
   // 2) XP per level: 1 baca + 1 tulis per level (bukan per jawaban)
   const lbXp = {}; let lbLv = 1;
