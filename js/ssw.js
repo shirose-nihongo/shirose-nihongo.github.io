@@ -763,7 +763,7 @@ const SSW = window.SSW = {
     };
     const clamp = () => { const vw = v.clientWidth, vh = v.clientHeight, w = W * sc, h = H * sc;
       tx = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, tx)); ty = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, ty)); };
-    const zoomAt = (f, cx, cy) => { const n = Math.min(8, Math.max(0.5, sc * f)); const k = n / sc; tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; sc = n; clamp(); draw(); };
+    const zoomAt = (f, cx, cy) => { const n = Math.min(4, Math.max(0.5, sc * f)); const k = n / sc; tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; sc = n; clamp(); draw(); };
     const ptrs = new Map(); let last = 0, d0 = 0, s0 = 1, lastTap = 0;
     v.style.touchAction = "none";
     v.addEventListener("pointerdown", (e) => { v.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
