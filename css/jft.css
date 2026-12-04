@@ -211,3 +211,24 @@
 .jft-jeda{text-align:center;padding:28px 16px;max-width:460px;margin:20px auto}
 .jft-jeda-ic{font-size:44px;line-height:1}
 .jft-jeda-t{font:800 40px/1.2 ui-monospace,monospace;margin:10px 0}
+
+/* ===== Dokkai v2: dokumen dunia nyata ===== */
+.jft-doc{--c:#2563eb;background:#fff;color:#1f2430;border:2px solid #2b2f3a;border-radius:6px;margin-bottom:14px;overflow:hidden;font-size:16px;line-height:1.85;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.jft-doc.c-red{--c:#c0262d}.jft-doc.c-blue{--c:#2563eb}.jft-doc.c-green{--c:#15803d}.jft-doc.c-orange{--c:#d97706}.jft-doc.c-purple{--c:#7c3aed}.jft-doc.c-teal{--c:#0d9488}
+.jft-doc .dk-h{font-weight:900;font-size:19px;padding:8px 14px;background:var(--c);color:#fff;text-align:center;letter-spacing:.04em}
+.jft-doc .dk-big{font-weight:900;font-size:22px;line-height:1.5;padding:14px 12px;text-align:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);border-bottom:3px double var(--c)}
+.jft-doc .dk-sub{padding:4px 14px;font-weight:700;background:#f3f4f6;border-bottom:1px solid #d1d5db}
+.jft-doc .dk-p{padding:10px 14px}
+.jft-doc .dk-note{padding:8px 14px;font-size:14px;background:#fafafa;border-top:1px dashed #9ca3af}
+.jft-doc .dk-tb{width:calc(100% - 20px);margin:10px;border-collapse:collapse;font-size:15px;line-height:1.55}
+.jft-doc .dk-tb th{background:color-mix(in srgb,var(--c) 18%,#fff);border:1px solid #6b7280;padding:6px 8px;font-weight:800}
+.jft-doc .dk-tb td{border:1px solid #6b7280;padding:6px 8px;text-align:center;vertical-align:middle}
+.jft-doc .dk-tb td:first-child{font-weight:700;text-align:left}
+.jft-doc.dk-mail{border-color:#6b7280}.jft-doc.dk-mail .dk-hdr{background:#eef2f7;padding:8px 14px;border-bottom:2px solid #cbd5e1;font-size:14px;line-height:1.7}
+.jft-doc .dk-hdr b{display:inline-block;min-width:4.5em;color:#475569}
+.jft-doc.dk-chat{border-color:#94a3b8;background:#f8fafc}.jft-doc .dk-chat{padding:10px 14px}.jft-doc .dk-chat>div{display:flex;gap:4px;padding:2px 0}.jft-doc .dk-chat b{flex:0 0 4.2em}
+.jft-doc.dk-text{border-width:3px;border-color:#1f2430;box-shadow:none}.jft-doc.dk-text .dk-p{padding:12px 16px;font-size:17px}
+.jft-doc.dk-label{border-color:#c2410c}.jft-doc .dk-box{margin:6px 12px 12px;border:2px solid #c2410c;border-radius:4px}.jft-doc .dk-box b{display:block;background:#222;color:#fff;text-align:center;font-weight:600;padding:2px}.jft-doc .dk-box div{padding:6px;text-align:center;font-weight:800;color:#c2410c}
+.cbt .jft-doc{box-shadow:none;border-radius:4px}.cbt .jft-doc .dk-tb{font-size:13.5px}.cbt .jft-doc .dk-big{font-size:18px}
+@media(max-width:560px){.jft-doc{font-size:15px}.jft-doc .dk-tb{font-size:12.5px}.jft-doc .dk-tb th,.jft-doc .dk-tb td{padding:4px 3px}}
+.jft-doc .dk-tw{overflow-x:auto;padding:0 10px 10px}.jft-doc .dk-tw .dk-tb{width:100%;margin:10px 0 0}.jft-doc .dk-tb td:not(:first-child){white-space:nowrap}.jft-doc .dk-tb td:last-child:not(:first-child){white-space:normal}
