@@ -1,5 +1,6 @@
 /* Service worker: network-first, cache fallback */
 // v596 — Kaiwa 会話 (js/kaiwa.js, css/kaiwa.css, data/kaiwa/kaiwa.json + kaiwa-ssw.json): percakapan bergambar, umum dan SSW (terpisah).
+// v610 — lightbox SSW ringan: animasi latar dipause, layer minimal, zoom maks 3x.
 // v609 — zoom gambar halaman SSW: <img> + rAF + translate3d (tidak lag/berkedip putih di iOS & Android).
 // v513 — landing: bagian Fitur jadi gambar besar + teks singkat, tanpa demo interaktif.
 // v512 — Berlangganan: harga 1 bulan / 3 bulan (2,5x) / lifetime + harga coret 5x, section Harga di landing.
@@ -19,7 +20,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v609";
+const CACHE = "shirose-nihongo-v610";
 const AUDIO = "shirose-audio-v1";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
