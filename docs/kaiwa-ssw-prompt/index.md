@@ -12,7 +12,7 @@ Resolusi setinggi mungkin (4K bila ada). Plastik injeksi molding (i01–i20): `d
 | Kode | Bidang | Adegan teks | Grid siap | Foto jadi |
 |---|---|---:|---:|---:|
 | [`bc`](bc.md) | Kebersihan Gedung (ビルクリーニング) | 60 | 15 | 0 |
-| [`fm`](fm.md) | Pabrik Makanan (飲食料品製造) | 8 | 2 | 0 |
+| [`fm`](fm.md) | Pabrik Makanan (飲食料品製造) | 60 | 15 | 0 |
 | [`fs`](fs.md) | Restoran (外食) | 8 | 2 | 0 |
 | [`ag`](ag.md) | Pertanian (農業) | 8 | 2 | 0 |
 | [`ac`](ac.md) | Penginapan (宿泊) | 8 | 2 | 0 |
