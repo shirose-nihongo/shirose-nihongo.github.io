@@ -441,10 +441,10 @@ SLOTS = [[0, 7, 19, 36],      # 39 poster/pengumuman jam, tanggal, sebab-akibat,
          [16, 24, 26, 37],    # 49 ulasan, profil, hadiah, jual-beli
          [31, 27, 17]]        # 50 pilih sesuai syarat: kamar, cuaca, resep
 
-def build_all():
+def build_all(upto=45):
     """Kembalikan {ft_no: [12 soal]}; seed tetap. Slot tema sama di tiap paket, keluarga dirotasi, pamflet unik (kunci = isi fl+q; fl unik per paket)."""
     R = random.Random(20261204); use = [0] * len(FAM); seen = set(); out = {}; p9 = 0
-    for n in range(1, 46):
+    for n in range(1, upto + 1):
         soal = []; pk = set()
         for si, grp in enumerate(SLOTS):
             ok = None
@@ -468,15 +468,23 @@ def build_all():
     return out, use
 
 if __name__ == '__main__':
-    out, use = build_all()
+    out, use = build_all(56)
     print('pemakaian per keluarga', dict(zip([f.__name__ for f in FAM], use)))
     if '--dry' in sys.argv: print(json.dumps(out[1][:3], ensure_ascii=False, indent=1)[:3000]); sys.exit()
     path = os.path.join(root, 'data/jft/tryout.json'); T = json.load(open(path, encoding='utf-8'))
+    peta = {f'ft{n:02d}': n for n in range(1, 46)}; peta.update({'try0': 46, 'try1': 47, 'try2': 48, 'sulit01': 49})
     for p in T['paket']:
-        if not p['id'].startswith('ft'): continue
-        n = int(p['id'][2:]); baru = [copy.deepcopy(x) for x in out[n]]; it = iter(baru)
+        if p['id'] not in peta: continue
+        baru = [copy.deepcopy(x) for x in out[peta[p['id']]]]; it = iter(baru)
         p['soal'] = [next(it) if q['sec'] == 'reading' else q for q in p['soal']]
     for p in T['paket']:
         for q in p['soal']: assert 0 <= q['a'] < len(q['o']) and len(set(q['o'])) == len(q['o']), (p['id'], q['q'])
     json.dump(T, open(path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('ditulis', path)
+    # bank.json: bacaan latihan per bab & campuran -> pamflet baru (1 pamflet = 1 soal)
+    bp = os.path.join(root, 'data/jft/bank.json'); B = json.load(open(bp, encoding='utf-8'))
+    pool = [x for n in range(50, 57) for x in out[n]]; it = iter(pool)
+    conv = lambda x: {'fl': x['fl'], 'qs': [{'q': x['q'], 'o': x['o'], 'a': x['a'], 'n': x['n']}]}
+    B['read'] = [conv(next(it)) for _ in B['read']]
+    for lv in B['bab']: B['bab'][lv] = [[conv(next(it)) for _ in grp] for grp in B['bab'][lv]]
+    json.dump(B, open(bp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('ditulis', path, bp)
