@@ -166,12 +166,12 @@ service cloud.firestore {
       match /wallet/{docId} {
         allow create, update: if pemilikSub(sid) && docId == 'main'
           && request.resource.data.get('spentReset', 0) == (resource == null ? 0 : resource.data.get('spentReset', 0))
-          && naikWajar('koin', 20000);
+          && naikWajar('koin', 100000);
       }
       match /gami/{lv} {
         allow create, update: if pemilikSub(sid)
           && request.resource.data.get('koin', 0) <= (resource == null ? 0 : resource.data.get('koin', 0))
-          && naikWajar('xp', 20000);
+          && naikWajar('xp', 100000);
       }
       match /ujian_rewards/{katId} {
         allow create: if pemilikSub(sid)
