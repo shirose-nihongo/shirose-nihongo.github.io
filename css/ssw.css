@@ -150,8 +150,8 @@ body.sw-lbopen{overflow:hidden;}
 .sw-lbbar{display:flex; gap:6px; align-items:center; justify-content:center; padding:8px; padding-top:calc(8px + env(safe-area-inset-top,0px)); flex-wrap:wrap;}
 .sw-lbbar button{min-width:44px; min-height:44px; padding:0 12px; border-radius:12px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12); color:#fff; font:700 16px inherit; cursor:pointer;}
 .sw-lbbar span{min-width:52px; text-align:center; color:#fff; font-size:13px;}
-.sw-lbv{flex:1; overflow:hidden; position:relative; min-height:0; cursor:grab;}
-.sw-lbi{position:absolute; left:0; top:0; transform-origin:0 0; background-color:#fff; border-radius:6px; will-change:transform; user-select:none;}
+.sw-lbv{flex:1; overflow:hidden; overscroll-behavior:none; background:#080610; position:relative; min-height:0; cursor:grab;}
+.sw-lbi{position:absolute; left:0; top:0; transform-origin:0 0; background-color:#080610; border-radius:6px; will-change:transform; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:translate3d(0,0,0);}
 .sw-lbhelp{color:#bbb; font-size:12px; text-align:center; padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));}
 
 /* leaderboard */
