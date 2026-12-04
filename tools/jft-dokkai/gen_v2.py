@@ -24,6 +24,7 @@ COL = ['red', 'blue', 'green', 'orange', 'purple', 'teal']
 
 def fw(s):  # angka & titik dua -> lebar penuh (gaya soal)
     s = re.sub(r'(?<=[0-9]):(?=[0-9])', '：', s)
+    s = re.sub(r'(?<=[0-9])\.(?=[0-9])', '．', s)
     return re.sub(r'[0-9]', lambda m: chr(ord(m.group()) + 0xFEE0), s).replace('~', '〜')
 def jp(s): return fw(fu(s))
 def deep(o):
@@ -422,6 +423,9 @@ def f15(R):
     return item(R, q, fl, (dj(ans), di(ans)), [(dj(v), di(v), y + '.') for v, y in ws[:3]], why)
 
 FAM = [f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15]
+
+import gen_more
+FAM += gen_more.build(globals())
 
 def build_all():
     """Kembalikan {ft_no: [12 soal]}; seed tetap. Tiap pamflet unik (kunci = isi fl+q)."""
