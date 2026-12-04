@@ -505,7 +505,26 @@ const fmtOpt = (o) => {
   return rb(o);
 };
 const isPicOpts = (arr) => arr.every(o => String(o).startsWith("pic:") || (ADA_EMO(o) && SOLO_EMO(o)));
+/* Dokkai v2: dokumen dunia nyata (poster, tabel, email, chat, label, teks). Skema: {k, c, h, big, sub, hdr, p, lines, th, rows, box, note}. */
+function renderDoc(f) {
+  const t = (s) => rb(s).replace(/\n/g, "<br>");
+  const tabel = f.th || (f.rows && f.rows.length)
+    ? `<div class="dk-tw"><table class="dk-tb">${f.th ? `<thead><tr>${f.th.map(x => `<th>${rb(x)}</th>`).join("")}</tr></thead>` : ""}<tbody>${(f.rows || []).map(r => `<tr>${r.map(x => `<td>${rb(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const bagian = [
+    f.h ? `<div class="dk-h">${t(f.h)}</div>` : "",
+    f.big ? `<div class="dk-big">${t(f.big)}</div>` : "",
+    f.sub ? `<div class="dk-sub">${t(f.sub)}</div>` : "",
+    f.hdr ? `<div class="dk-hdr">${f.hdr.map(([k, v]) => `<div><b>${rb(k)}</b><span>${rb(v)}</span></div>`).join("")}</div>` : "",
+    f.p ? `<div class="dk-p">${t(f.p)}</div>` : "",
+    f.lines ? `<div class="dk-chat">${f.lines.map(([n, x]) => `<div><b>${rb(n)}</b><span>：</span><span>${rb(x)}</span></div>`).join("")}</div>` : "",
+    tabel,
+    f.box ? `<div class="dk-box"><b>${rb(f.box[0])}</b><div>${t(f.box[1])}</div></div>` : "",
+    f.note ? `<div class="dk-note">${t(f.note)}</div>` : "",
+  ].join("");
+  return `<div class="jft-doc dk-${esc(f.k)} c-${esc(f.c || "blue")}">${bagian}</div>`;
+}
 function renderFlyer(f) {
+  if (f && f.k) return renderDoc(f);
   const rows = (f.r || []).map(([k, v]) => `<div class="fl-row"><span class="k">${rb(k)}</span><span class="v">${rb(v)}</span></div>`).join("");
   return `<div class="jft-flyer t-${esc(f.t || "notice")}"><div class="fl-head"><span class="fl-emo">${f.e || ""}</span><div><div class="fl-title">${rb(f.j)}</div>${f.s ? `<div class="fl-sub">${rb(f.s)}</div>` : ""}</div></div><div class="fl-body">${rows}</div>${f.f ? `<div class="fl-foot">${rb(f.f)}</div>` : ""}</div>`;
 }
