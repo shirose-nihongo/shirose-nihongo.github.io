@@ -2,13 +2,14 @@ import json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from bunpou_s1 import S1
 from bunpou_s2 import S2
+from bunpou_s0 import S0
 OUT=sys.argv[1]; SRC=sys.argv[2]
 os.makedirs(OUT+'/data',exist_ok=True)
 strip=lambda s: re.sub(r'\[[^\]]*\]','',s)
 kana=lambda s: re.sub(r'[一-鿿々]+\[([^\]]*)\]',r'\1',s)
 BOOK={'ir0':'入門 (Nyumon)','ir1':'初級1 (Shokyu 1)','ir2':'初級2 (Shokyu 2)'}
 # ---- bunpou json
-for lv,src in [('ir1',S1),('ir2',S2)]:
+for lv,src in [('ir0',S0),('ir1',S1),('ir2',S2)]:
     out=[];cnt={}
     for p in src:
         cnt[p['bab']]=cnt.get(p['bab'],0)+1
@@ -60,9 +61,9 @@ for lv,name in BOOK.items():
             ex='<br>'.join(f"**{g}:** "+'、'.join(v) for g,v in groups.items())
             L.append(f"| {x['n']} | **{x['k']}** | {x['lv']} | {md_esc(x['on'])} | {md_esc(x['kun'])} | {md_esc(x['a'])} | {ex} |")
     open(f'{OUT}/KANJI-{lv.upper()}.md','w').write('\n'.join(L)+'\n')
-for lv,src in [('ir1',S1),('ir2',S2)]:
+for lv,src in [('ir0',S0),('ir1',S1),('ir2',S2)]:
     name=BOOK[lv]
-    L=[f'# Bunpou Irodori {name}','','Dirapikan dari catatan pribadi (rangkuman sendiri). Kanji yang hilang di file asli sudah dilengkapi, contoh ditulis ulang supaya natural dan pantas dipakai di kelas. Di file ini furigana disembunyikan supaya mudah dibaca; versi JSON (data/) memakai format furigana repo `漢字[かんじ]`.','']
+    L=[f'# Bunpou Irodori {name}','',('Diaudit & dirapikan dari data/bunpou-ir0.json repo (73 pola) + 7 pola tambahan; tiap pola diberi contoh tambahan.' if lv=='ir0' else 'Dirapikan dari catatan pribadi (rangkuman sendiri).')+' Kanji yang hilang di file asli sudah dilengkapi, contoh ditulis ulang supaya natural dan pantas dipakai di kelas. Di file ini furigana disembunyikan supaya mudah dibaca; versi JSON (data/) memakai format furigana repo `漢字[かんじ]`.','']
     for b in range(1,19):
         ps=[p for p in src if p['bab']==b]
         if not ps: continue

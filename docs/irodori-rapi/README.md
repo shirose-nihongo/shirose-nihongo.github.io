@@ -8,11 +8,12 @@ Folder ini **belum diterapkan ke web**. Isinya data yang sudah dibersihkan dan r
 |---|---|
 | `KOSAKATA-IR0.md` / `IR1` / `IR2` | Kosakata 入門 / 初級1 / 初級2, **per bab**, tiap bab dipisah: Kata Kerja Grup 1 → Grup 2 → Grup 3 → Kata Benda → Kata Sifat い → Kata Sifat な → Keterangan → Ungkapan |
 | `KANJI-IR0.md` / `IR1` / `IR2` | Kanji per bab + contoh kata dikelompokkan KK (G1/G2/G3) / KB / KS |
+| `BUNPOU-IR0.md` | Bunpou 入門 per bab (audit `data/bunpou-ir0.json` + 7 pola tambahan + contoh tambahan) |
 | `BUNPOU-IR1.md` / `IR2` | Bunpou 初級1 & 初級2 per bab (dirapikan dari catatan pribadi) |
-| `data/*.json` | Versi JSON format repo, siap menggantikan `data/kosakata-ir*.json`, `data/kanji-ir*.json`, `data/bunpou-ir1.json`, `data/bunpou-ir2.json` |
+| `data/*.json` | Versi JSON format repo, siap menggantikan `data/kosakata-ir*.json`, `data/kanji-ir*.json`, `data/bunpou-ir0.json`, `data/bunpou-ir1.json`, `data/bunpou-ir2.json` |
 | `scripts/` | Skrip ekstraksi PDF & generator (untuk diulang kalau perlu) |
 
-Bunpou 入門 (`bunpou-ir0`) **sengaja belum disentuh**. Rencananya dikerjakan nanti.
+Bunpou 入門 (`bunpou-ir0`): tidak ada PDF bunpou 入門 di repo, jadi sumbernya `data/bunpou-ir0.json` yang sudah ada (73 pola). Semua pola diaudit, diberi contoh tambahan, dan ditambah 7 pola yang belum ada (umur, jam, よ／ね, どうやって, どこですか, どうでしたか, Nで お願いします). **Nomor `no` berubah** karena ada sisipan, jadi progres bunpou 入門 lama juga perlu dipetakan ulang.
 
 ## Angka ringkas
 
@@ -22,7 +23,7 @@ Bunpou 入門 (`bunpou-ir0`) **sengaja belum disentuh**. Rencananya dikerjakan n
 | 初級1 (ir1) | 952 | 109 | 45 | 50 | 566 | 56 | 24 | 66 | 36 | 114 (N5 5, N4 58, N3 51) |
 | 初級2 (ir2) | 1336 | 155 | 72 | 79 | 851 | 39 | 30 | 87 | 23 | 96 (N5 2, N4 13, N3 81) |
 
-Bunpou: 初級1 = 84 poin, 初級2 = 72 poin (18 bab masing-masing).
+Bunpou: 入門 = 80 poin, 初級1 = 84 poin, 初級2 = 72 poin (18 bab masing-masing).
 
 ## Cara data dibuat
 
@@ -56,7 +57,7 @@ Bunpou: 初級1 = 84 poin, 初級2 = 72 poin (18 bab masing-masing).
 
 **kanji-ir*.json**: format lama (`bab n k on kun a c`) + `lv` (N5/N4/N3) + `no`. Tiap contoh di `c` punya `j` (`KK1`/`KK2`/`KK3`/`KB`/`KS`/`LAIN`) dan `bab`.
 
-**bunpou-ir1/ir2.json**: format lama (`no pola kata kana arti asal penjelasan rumus note contoh arti_contoh bab kk tabel`). `no` = bab×100 + urutan. Tambahan `contoh_lain: [{j, a}]` untuk contoh ke-2 dst (belum ditampilkan UI).
+**bunpou-ir0/ir1/ir2.json**: format lama (`no pola kata kana arti asal penjelasan rumus note contoh arti_contoh bab kk tabel`). `no` = bab×100 + urutan. Tambahan `contoh_lain: [{j, a}]` untuk contoh ke-2 dst (belum ditampilkan UI).
 
 ## Langkah menerapkan ke web (untuk sesi Claude berikutnya)
 
