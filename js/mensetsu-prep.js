@@ -110,6 +110,11 @@ function ttsUi() {
 function ttsRun(tok) {
   if (tok !== T.tok) return;
   if (T.i >= T.q.length) { T.state = "idle"; ttsUi(); return; }
+  if (window.SV) {   // VOICEVOX (voice pack → engine lokal → cadangan browser) lewat pemutar global
+    const kal = T.q[T.i];
+    window.SV.speak(kal, { role: "pengumuman" }).then(() => { if (tok !== T.tok || T.state !== "playing") return; T.i++; ttsRun(tok); }, () => { T.state = "idle"; ttsUi(); });
+    return;
+  }
   const u = new SpeechSynthesisUtterance(T.q[T.i]); const pf = tsPref();
   u.lang = "ja-JP"; u.rate = pf.slow ? 0.65 : 1; u.pitch = 1;
   const v = jaVoices().find(x => x.voiceURI === pf.voice || x.name === pf.voice) || jaVoices()[0]; if (v) u.voice = v;
@@ -124,8 +129,8 @@ export function ttsPlay(text, owner) {
   try { speechSynthesis.resume(); } catch (e) {}
   ttsRun(T.tok); ttsUi(); return true;
 }
-export function ttsStop() { T.tok++; T.state = "idle"; try { ttsOk() && speechSynthesis.cancel(); } catch (e) {} ttsUi(); }
-export function ttsPause() { if (T.state !== "playing") return; T.state = "paused"; T.tok++; try { speechSynthesis.cancel(); } catch (e) {} ttsUi(); }
+export function ttsStop() { T.tok++; T.state = "idle"; try { window.SV && window.SV.stop(true); } catch (e) {} try { ttsOk() && speechSynthesis.cancel(); } catch (e) {} ttsUi(); }
+export function ttsPause() { if (T.state !== "playing") return; T.state = "paused"; T.tok++; try { window.SV && window.SV.stop(true); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} ttsUi(); }
 export function ttsResume() { if (T.state !== "paused") return; T.state = "playing"; ttsRun(++T.tok); ttsUi(); }
 export const ttsState = () => T.state;
 window.addEventListener("hashchange", () => { if (!/^mensetsu-(persiapan|hafalan)/.test(location.hash.slice(1))) { try { ttsStop(); } catch (e) {} } });
