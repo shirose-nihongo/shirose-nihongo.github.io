@@ -1017,6 +1017,11 @@
 "B",
 "はい。びん・缶[かん]は 別[べつ]の 台車[だいしゃ]ですね。",
 "Ya. Botol dan kaleng pakai troli lain ya."
+],
+[
+"A",
+"重[おも]い 箱[はこ]は 二人[ふたり]で 運[はこ]んで ください。",
+"Kotak berat diangkat berdua."
 ]
 ],
 "gambar":"two staff sorting hotel waste into labeled bins in a back-of-house room, trolleys of bottles and cans, a food waste container, gloves and aprons, a sorting guide poster on the wall"
@@ -1150,6 +1155,11 @@
 "B",
 "はい。避難経路[ひなんけいろ]の 案内図[あんないず]を 見[み]ます。",
 "Ya. Saya lihat denah jalur evakuasi."
+],
+[
+"B",
+"非常口[ひじょうぐち]の 前[まえ]には 物[もの]を 置[お]かないで ください。",
+"Jangan taruh barang di depan pintu darurat."
 ]
 ],
 "gambar":"trainer pointing at an evacuation floor map on a hotel corridor wall while new staff look, a green exit sign, a fire extinguisher box, an alarm bell and a stairwell door"
@@ -1283,6 +1293,11 @@
 "A",
 "警備員[けいびいん]に 連絡[れんらく]します。防犯[ぼうはん]カメラも 確認[かくにん]しましょう。",
 "Saya hubungi petugas keamanan. Mari cek juga kamera pengawas."
+],
+[
+"B",
+"はい。警備員[けいびいん]が すぐに 向[む]かいます。",
+"Ya. Petugas keamanan segera menuju ke sana."
 ]
 ],
 "gambar":"staff showing a security guard a suspicious person on a CCTV monitor in a small security room, a key cabinet, radios and a floor plan on the wall, a corridor camera visible on screen"
@@ -1324,6 +1339,11 @@
 "B",
 "はい。懐中電灯[かいちゅうでんとう]を 持[も]って お客様[きゃくさま]を ロビーに 集合[しゅうごう]させます。",
 "Ya. Saya bawa senter dan kumpulkan tamu di lobi."
+],
+[
+"A",
+"お客様[きゃくさま]に けがが ないか 確認[かくにん]して ください。",
+"Cek apakah ada tamu yang terluka."
 ]
 ],
 "gambar":"night staff with flashlights guiding guests in robes down a dim staircase to the lobby, a speaker announcement icon on the wall, luggage and blankets being handed out at the lobby"
@@ -1365,6 +1385,11 @@
 "B",
 "お年寄[としよ]りの お客様[きゃくさま]には 手[て]すりを ご案内[あんない]します。",
 "Untuk tamu lansia, saya tunjukkan pegangannya."
+],
+[
+"A",
+"転倒[てんとう]した ときは 動[うご]かさず すぐに 呼[よ]んで ください。",
+"Kalau ada yang jatuh, jangan digerakkan dan segera panggil."
 ]
 ],
 "gambar":"staff helping an elderly guest by the arm along a handrail at the entrance of a bathing room, wet tile floor with a caution sign, wooden stools and buckets, steam in the background"
@@ -2142,6 +2167,11 @@
 "B",
 "はい。点呼[てんこ]を します。",
 "Ya. Kami lakukan absen."
+],
+[
+"A",
+"全員[ぜんいん]の 無事[ぶじ]を 確認[かくにん]できました。",
+"Keselamatan semua orang sudah terkonfirmasi."
 ]
 ],
 "gambar":"hotel staff in helmets gathered in a parking lot for an evacuation drill, a leader with a megaphone and clipboard, extinguisher practice with a water bucket, hotel building behind, flags marking assembly point"
