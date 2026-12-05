@@ -88,7 +88,7 @@ function secProgress(sec, ans){
 }
 
 /* ================= AUDIO: voice pack VOICEVOX → engine lokal → TTS ================= */
-import SV from "./voice.js?v=20261205b";
+import SV from "./voice.js?v=20261205c";
 let _playingId = null;
 function stopAll(){ SV.stop(true); }
 window.ckStop = stopAll;

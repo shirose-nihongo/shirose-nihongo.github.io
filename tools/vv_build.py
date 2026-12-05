@@ -68,10 +68,12 @@ GAYA_SENANG = {"aoyama": 83, "mochiko": 79, "kurono": 39}   # id style 喜び; s
 EMOSI = [  # (nama, pola)  dicek berurutan
     ("kaget", r"^(えっ|ええっ|えー|え、|あれ[、。？]|あれっ|まあ[、。]|あっ|本当|ほんとう|うそ)|そうなんですか|知らなかった|びっくり|大変！"),
     ("sesal", r"申し訳|ごめん|残念|困った|困りました|すみません、(?!.*(か[。？]|ください|が、))|しまったんです|なくして|^あ、すみません。"),
+    ("ajak", r"(ましょう|ましょうか|ませんか|ませんか|ない？|ようか|行こう|やろう|しよう|食べよう|見よう|帰ろう|飲もう|しようよ|ましょうよ)[。！？]?$|^(さあ|ほら|ねえ)[、！]"),
+    ("minta", r"(てください|ないでください|お願いします|お願いできますか|てくれませんか|ていただけませんか)[。？]?$"),
     ("senang", r"よかった|助か|うれし|ありがとう|いいですね|いいね|楽しみ|おめでと|もちろん|喜んで|いいですよ|いいわよ|大丈夫ですよ|だいじょうぶですよ|^あ、あった|安心|それはいい"),
 ]
 #            tempo  nada   intonasi(kali)
-ATUR = {"kaget": (1.04, 0.05, 1.22), "senang": (1.02, 0.03, 1.15), "sesal": (0.93, -0.025, 0.9), "tanya": (1.0, 0.01, 1.18), "biasa": (1.0, 0.0, 1.0)}
+ATUR = {"kaget": (1.04, 0.05, 1.22), "senang": (1.02, 0.03, 1.15), "sesal": (0.93, -0.025, 0.9), "tanya": (1.0, 0.02, 1.32), "ajak": (1.03, 0.04, 1.3), "minta": (0.98, 0.015, 1.18), "biasa": (1.0, 0.0, 1.0)}
 
 def emosi(k):
     for nama, pola in EMOSI:
@@ -88,7 +90,7 @@ def synth_jft(text, vkey, lvl_speed=None):
     for i, k in enumerate(kalimat_jft(text)):
         e = "biasa" if vkey == "aoyama" else emosi(k)
         if vkey == "aoyama" and re.search(r"か[。？]$", k): e = "tanya"
-        if e in ("kaget", "senang"): k = re.sub(r"。$", "！", k) if not re.search(r"(か。|です。|ます。)$", k) else k
+        if e in ("kaget", "senang", "ajak"): k = re.sub(r"。$", "！", k) if not re.search(r"(か。|です。|ます。)$", k) else k
         if i: out += silence(0.22)
         out += synth(k, vkey, 1.0, True, e, lvl_speed)
     return out
