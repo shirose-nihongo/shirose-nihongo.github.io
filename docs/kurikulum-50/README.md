@@ -16,7 +16,7 @@ Satu jalur belajar 50 bab (A1 → A2) dengan tema, urutan, dan contoh kalimat se
   - A1 bab 1–17: kalimat benda, kata sifat, あります／います.
   - A1 bab 18–25: kata kerja hanya bentuk ます.
   - A2 bab 26–50: semua bentuk.
-- **Kanji:** masuk ke bab tempat kosakata yang memakainya pertama kali muncul.
+- **Kanji:** tiap bab dapat 8 kanji baru (400 kanji / 50 bab). Kanji baru paling cepat masuk di bab tempat kosakatanya pertama muncul. Yang diutamakan: kanji yang dipakai kosakata bab itu, lalu level N5 dulu. Kanji yang tertunda lebih dari 5 bab didahulukan. Batasnya bisa diubah di `PER_BAB` (build50.py).
 
 ## Membangun ulang
 

@@ -120,7 +120,21 @@ for k in KJ:
         if norm(x['k']) in firstw: y['bab'] = firstw[norm(x['k'])]
         c.append(y)
     kanji.append(dict(bab=b, k=k['k'], on=k.get('on', ''), kun=k.get('kun', ''), a=k.get('a', ''), lv=k.get('lv', ''), c=c))
-kanji.sort(key=lambda k: k['bab'])
+# Batas kanji baru per bab: rata (400 / 50 = 8). Kanji hanya boleh masuk setelah kosakatanya muncul.
+# Prioritas: kanji yang sudah menunggu > TUNGGU bab, lalu kanji yang dipakai kosakata bab itu, lalu level JLPT (N5 dulu).
+PER_BAB = -(-len(kanji) // 50); TUNGGU = 5
+LVR = {'N5': 0, 'N4': 1, 'N3': 2}
+kata_bab = {b: ''.join(w['kata'] for w in kos if w['bab'] == b) for b in range(1, 51)}
+for k in kanji: k['muncul'] = k.pop('bab')
+sisa = list(kanji)
+for b in range(1, 51):
+    cand = [k for k in sisa if k['muncul'] <= b]
+    pakai = lambda k: k['k'] in kata_bab[b] or (k['muncul'] == b and k['k'] not in ''.join(kata_bab.values()))
+    cand.sort(key=lambda k: (b - k['muncul'] <= TUNGGU, not pakai(k), LVR.get(k['lv'], 3), k['muncul']))
+    for k in cand[:PER_BAB]:
+        k['bab'] = b; sisa.remove(k)
+assert not sisa, [k['k'] for k in sisa]
+kanji.sort(key=lambda k: (k['bab'], LVR.get(k['lv'], 3)))
 cnt = {}
 for k in kanji:
     cnt[k['bab']] = cnt.get(k['bab'], 0) + 1
@@ -167,7 +181,7 @@ L = ['# Kurikulum Shirose 50 Bab', '',
      '- **Kosakata:** setiap kata masuk ke satu bab yang temanya paling cocok. Kata yang berulang hanya tampil di bab pertama. Tiap bab punya kata kerja grup 1, 2, 3, kata benda, dan kata sifat.',
      '- **Bunpou bertahap:** A1 (bab 1–25) tanpa perubahan bentuk kata kerja; A2 (bab 26–50) semua bentuk. Pola yang mirip digabung, jadi tiap pola hanya muncul sekali.',
      '- **Contoh kalimat:** ditulis baru, sesuai tema bab.',
-     '- **Kanji:** masuk ke bab tempat kosakata yang memakainya pertama kali muncul.', '',
+     f'- **Kanji:** tiap bab dapat {PER_BAB} kanji baru (kecuali bab terakhir kalau sisa). Kanji baru masuk paling cepat di bab tempat kosakatanya pertama muncul, diutamakan kanji yang dipakai kosakata bab itu dan level N5 dulu. Kanji yang sudah tertunda lebih dari {TUNGGU} bab didahulukan.', '',
      f'Total: {len(kos)} kosakata · {len(bunpou)} pola bunpou · {len(kanji)} kanji.', '',
      '| Bab | Tahap | Tema | Bunpou | KK1 | KK2 | KK3 | KB | KS | Lain | Total kata | Kanji |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
 for b in range(1, 51):
