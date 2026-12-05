@@ -30,6 +30,6 @@ Resolusi setinggi mungkin (4K bila ada). Plastik injeksi molding (i01–i20): `d
 | [`sb`](sb.md) | Galangan Kapal (造船) | 8 | 2 | 0 |
 | [`lg`](lg.md) | Logistik / Gudang (物流倉庫) | 60 | 15 | 0 |
 | [`rc`](rc.md) | Daur Ulang (資源循環) | 8 | 2 | 0 |
-| [`av`](av.md) | Penerbangan / Bandara (航空) | 8 | 2 | 0 |
+| [`av`](av.md) | Penerbangan / Bandara (航空) | 60 | 15 | 0 |
 | [`kg`](kg.md) | Kaigo (介護) | 0 | 0 | 0 |
 | [`kn`](kn.md) | Konstruksi (建設) | 0 | 0 | 0 |
