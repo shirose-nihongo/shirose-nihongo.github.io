@@ -63,7 +63,7 @@ for lv,name in BOOK.items():
     open(f'{OUT}/KANJI-{lv.upper()}.md','w').write('\n'.join(L)+'\n')
 for lv,src in [('ir0',S0),('ir1',S1),('ir2',S2)]:
     name=BOOK[lv]
-    L=[f'# Bunpou Irodori {name}','',('Diaudit & dirapikan dari data/bunpou-ir0.json repo (73 pola) + 7 pola tambahan; tiap pola diberi contoh tambahan.' if lv=='ir0' else 'Dirapikan dari catatan pribadi (rangkuman sendiri).')+' Kanji yang hilang di file asli sudah dilengkapi, contoh ditulis ulang supaya natural dan pantas dipakai di kelas. Di file ini furigana disembunyikan supaya mudah dibaca; versi JSON (data/) memakai format furigana repo `漢字[かんじ]`.','']
+    L=[f'# Bunpou Irodori {name}','',('Dirangkum satu-satu dari slide 文法ノート di PPT resmi Irodori 入門 (menu Slide PPT, data/jft/ppt/ir0-XX). Penjelasan, contoh, dan tabel mengikuti slide; ditambah catatan kecil. Bab 1–2 tidak punya 文法ノート, jadi diisi ungkapan dasar.' if lv=='ir0' else 'Dirapikan dari catatan pribadi (rangkuman sendiri). Kanji yang hilang di file asli sudah dilengkapi, contoh ditulis ulang supaya natural dan pantas dipakai di kelas.')+' Di file ini furigana disembunyikan supaya mudah dibaca; versi JSON (data/) memakai format furigana repo `漢字[かんじ]`.',''] if True else None
     for b in range(1,19):
         ps=[p for p in src if p['bab']==b]
         if not ps: continue

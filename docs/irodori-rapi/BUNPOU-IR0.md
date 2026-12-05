@@ -1,1061 +1,1248 @@
 # Bunpou Irodori 入門 (Nyumon)
 
-Diaudit & dirapikan dari data/bunpou-ir0.json repo (73 pola) + 7 pola tambahan; tiap pola diberi contoh tambahan. Kanji yang hilang di file asli sudah dilengkapi, contoh ditulis ulang supaya natural dan pantas dipakai di kelas. Di file ini furigana disembunyikan supaya mudah dibaca; versi JSON (data/) memakai format furigana repo `漢字[かんじ]`.
+Dirangkum satu-satu dari slide 文法ノート di PPT resmi Irodori 入門 (menu Slide PPT, data/jft/ppt/ir0-XX). Penjelasan, contoh, dan tabel mengikuti slide; ditambah catatan kecil. Bab 1–2 tidak punya 文法ノート, jadi diisi ungkapan dasar. Di file ini furigana disembunyikan supaya mudah dibaca; versi JSON (data/) memakai format furigana repo `漢字[かんじ]`.
 
 
 ## Bab 1
 
-### 1.1 あいさつ：おはようございます — salam (bentuk akrab dan sopan)
+### 1.1 あいさつ（salam） — Salam sehari-hari
 
-Tambahkan ございます untuk atasan atau orang yang belum akrab. Ke teman cukup おはよう.
+Bab 1 tidak punya 文法ノート. Yang dipelajari adalah salam. Tambahkan ございます／ます untuk atasan atau orang yang belum akrab; ke teman cukup bentuk pendek.
 
 **Rumus:**
-- salam + ございます → sopan
+- salam ＋ ございます → sopan
 - salam saja → akrab
 
 **Contoh:**
-- 先生、おはようございます。 — *Selamat pagi, Bu Guru.*
-- A：ありがとう。B：どういたしまして。 — *A: Makasih. B: Sama-sama.*
-- お疲れさまでした。 — *Terima kasih atas kerja kerasnya (saat pulang kerja).*
+- おはようございます。 — *Selamat pagi.*
+- こんにちは。／こんばんは。 — *Selamat siang. / Selamat malam.*
+- A：ありがとうございます。B：いいえ。 — *A: Terima kasih. B: Sama-sama.*
+- お先に失礼します。／お疲れさまでした。 — *Saya pulang duluan. / Terima kasih atas kerja kerasnya.*
 
 ## Bab 2
 
-### 2.1 ～てください（ungkapan kelas） — tolong …
+### 2.1 ことばの ～てください（ungkapan kelas） — Tolong ... (di kelas)
 
-Meminta orang melakukan sesuatu. Di bab ini dipakai untuk minta diulang, ditulis, atau diperlihatkan.
+Bab 2 tidak punya 文法ノート. Ungkapan kelas ini dihafal saja sebagai frasa; bentuk ～てください dijelaskan di Bab 10.
 
 **Rumus:**
-- KK bentuk て + ください
+- KK bentuk て ＋ ください
 
 **Contoh:**
-- もう一度、言ってください。 — *Tolong katakan sekali lagi.*
+- もう一度、お願いします。 — *Tolong sekali lagi.*
 - ゆっくり言ってください。 — *Tolong bicara pelan-pelan.*
-- ここに名前を書いてください。 — *Tolong tulis nama di sini.*
+- A：わかりましたか？B：はい、わかりました。／いいえ、わかりません。 — *A: Sudah paham? B: Ya, paham. / Tidak, belum paham.*
 
 ## Bab 3
 
-### 3.1 Nです／N1はN2です — (saya) N ／ N1 adalah N2
+### 3.1 N です／N1 は N2 です — Saya N / N1 adalah N2
 
-Pola paling dasar untuk memperkenalkan atau menjelaskan. Subjek yang sudah jelas, misalnya 私は, biasanya dibuang.
-
-**Rumus:**
-- KB + です
-- KB1 + は + KB2 + です
-
-**Contoh:**
-- 私はアディです。 — *Saya Adi.*
-- 私はインドネシア人です。 — *Saya orang Indonesia.*
-- リンさんは介護士です。 — *Lin seorang perawat lansia.*
-
-**Tabel: KB: sopan dan biasa（4 bentuk）**
-
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| ひと（丁寧） | ひとです | ひとでした | ひとじゃないです／ひとじゃありません | ひとじゃなかったです／ひとじゃありませんでした |
-| かばん（丁寧） | かばんです | かばんでした | かばんじゃないです | かばんじゃなかったです |
-| ひと（普通） | ひとだ | ひとだった | ひとじゃない | ひとじゃなかった |
-
-### 3.2 【tempat】から来ました — saya datang dari …
-
-Menyebut daerah atau negara asal.
+です ditaruh setelah kata benda untuk membentuk kalimat. Di bab ini dipakai untuk menyebut nama sendiri: 【nama】です. Pola N1はN2です artinya N1 = N2. は adalah partikel topik (ditulis は, dibaca 'wa'). Hal yang sudah jelas dari konteks tidak perlu diucapkan: saat memperkenalkan diri, トンです lebih natural daripada 私はトンです.
 
 **Rumus:**
-- KB tempat + から + 来ました
+- KB ＋ です
+- KB1 ＋ は ＋ KB2 ＋ です（N1 = N2）
 
 **Contoh:**
-- インドネシアから来ました。 — *Saya dari Indonesia.*
-- A：どちらからですか。B：スラバヤから来ました。 — *A: Dari mana? B: Saya dari Surabaya.*
+- トンです。 — *Saya Ton.*
+- 私はマルシアです。 — *Saya Marcia.*
+- A：はじめまして。田中です。よろしくお願いします。B：パクです。よろしくお願いします。 — *A: Perkenalkan, saya Tanaka. Senang berkenalan. B: Saya Park. Senang berkenalan.*
 
-### 3.3 Nは？ — kalau N?
+> Catatan: は sebagai partikel dibaca 'wa', bukan 'ha'.
 
-Bertanya singkat dengan intonasi naik. Ke orang yang dihormati, lebih aman ucapkan kalimat lengkapnya.
+### 3.2 【tempat】から 来ました — Saya datang dari ...
+
+Menyatakan asal (negara/kota). から ditaruh setelah nama tempat. 来ました adalah bentuk lampau dari 来る (datang). Di bab ini hafalkan saja ～から来ました sebagai satu frasa.
 
 **Rumus:**
-- KB + は？（nada naik）
+- tempat ＋ から ＋ 来ました
 
 **Contoh:**
-- お名前は？ — *Namanya siapa?*
-- A：私はジャカルタから来ました。Bさんは？ — *A: Saya dari Jakarta. Kalau B-san?*
+- ブラジルから来ました。 — *Saya berasal dari Brasil.*
+- はじめまして。ニンです。ミャンマーから来ました。 — *Perkenalkan, saya Nin. Saya dari Myanmar.*
 
-### 3.4 Sか？ — …kah?
+### 3.3 N は？ — Kalau N? / N-nya?
 
-Ubah kalimat berita menjadi pertanyaan tanpa mengubah urutan kata.
+Bertanya tentang suatu topik dengan singkat: cukup KB ＋ は？ dengan intonasi naik. Kalau menanyakan hal yang sama ke beberapa orang, cukup 【nama】さんは？ (Kalau ...-san?). Tambah お／ご di depan kata benda supaya sopan: お名前は？, ご出身は？
 
 **Rumus:**
-- kalimat + か
+- KB ＋ は？（intonasi naik）
+- お／ご ＋ KB ＋ は？ → sopan
 
 **Contoh:**
-- 日本の方ですか。 — *Apakah Anda orang Jepang?*
-- A：インドネシアの方ですか。B：はい、そうです。 — *A: Anda orang Indonesia? B: Ya, betul.*
+- A：お名前は？B：マルシアです。 — *A: Siapa nama Anda? B: Marcia.*
+- A：マルシアさん、ご出身は？B：ブラジルです。 — *A: Marcia-san asalnya dari mana? B: Brasil.*
+- A：ニンさんは？C：私は、ミャンマーから来ました。 — *A: Kalau Nin-san? C: Saya dari Myanmar.*
 
-### 3.5 Nも — N juga
+### 3.4 S か？ — Kalimat tanya ...?
 
-Menyatakan hal yang sama berlaku untuk N.
+Kalimat tanya dibuat dengan menambah か di akhir kalimat dan intonasi naik: 友だちです (pernyataan) → 友だちですか (pertanyaan). あなた (kamu) hampir tidak dipakai; sebut nama ＋さん, atau みなさん untuk banyak orang. Kalau sudah jelas siapa yang diajak bicara, tidak perlu menyebut apa pun.
 
 **Rumus:**
-- KB + も
+- kalimat ＋ か？
+- 【nama】さん（bukan あなた）
 
 **Contoh:**
-- 私もインドネシアから来ました。 — *Saya juga dari Indonesia.*
-- A：私は学生です。B：私も学生です。 — *A: Saya pelajar. B: Saya juga pelajar.*
+- みなさんは、友だちですか？ — *Apakah kalian berteman?*
+- A：マイさんは、ベトナムからですか？B：はい、そうです。 — *A: Mai-san dari Vietnam? B: Ya, benar.*
+- A：日本語、わかりますか？B：はい、少し、わかります。 — *A: Paham bahasa Jepang? B: Ya, sedikit.*
 
-### 3.6 Nじゃないです — bukan N
+> Catatan: さん dipakai untuk laki-laki maupun perempuan, tapi tidak boleh untuk nama sendiri.
 
-Negatif dari kalimat kata benda. Dari paling resmi ke paling santai: ではありません → じゃありません → じゃないです → じゃない. Karena ない berubah seperti KSい, lampaunya じゃなかったです.
+### 3.5 N も — N juga
+
+も artinya 'juga / sama seperti'. Menggantikan は. Bentuk singkat: 私もです (Saya juga).
 
 **Rumus:**
-- KB + じゃないです（lisan sopan）
-- KB + じゃありません（lebih rapi）
-- KB + ではありません（tulisan, resmi）
+- KB ＋ も ＋ ...
+- 私もです（saya juga）
 
 **Contoh:**
-- 私は先生じゃないです。 — *Saya bukan guru.*
-- A：ベトナム人ですか。B：いいえ、ベトナム人じゃないです。フィリピン人です。 — *A: Orang Vietnam? B: Bukan, saya orang Filipina.*
+- ケマラさんも、ベトナムからですか？ — *Kemala-san juga dari Vietnam?*
+- A：フローリさん、お国は？B：フィリピンから来ました。A：ジェインさんは？C：私もフィリピンです。 — *A: Flori-san, negaranya? B: Dari Filipina. A: Jane-san? C: Saya juga Filipina.*
 
-**Tabel: KB: sopan dan biasa（4 bentuk）**
+### 3.6 N じゃないです — Bukan N
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| ひと（丁寧） | ひとです | ひとでした | ひとじゃないです／ひとじゃありません | ひとじゃなかったです／ひとじゃありませんでした |
-| かばん（丁寧） | かばんです | かばんでした | かばんじゃないです | かばんじゃなかったです |
-| ひと（普通） | ひとだ | ひとだった | ひとじゃない | ひとじゃなかった |
+Bentuk negatif kalimat kata benda: ～です → ～じゃないです. じゃ dipakai dalam lisan; dalam tulisan menjadi では. Ada 2 bentuk negatif: Nじゃないです dan Nじゃありません.
+
+**Rumus:**
+- KB ＋ じゃないです
+- KB ＋ じゃありません（lebih formal）
+- tulisan: KB ＋ ではありません
+
+**Contoh:**
+- ベトナムじゃないです。 — *Saya bukan dari Vietnam.*
+- A：フィリピンからですか？B：いいえ、フィリピンじゃないです。ベトナムから来ました。 — *A: Dari Filipina? B: Bukan, saya dari Vietnam.*
+- A：ソムチャイさんですか？B：私は、ソムチャイじゃないです。サクチャイです。 — *A: Somchai-san? B: Saya bukan Somchai. Saya Sakchai.*
+
+**Tabel: Kalimat kata benda**
+
+|  | Positif | Negatif |
+|---|---|---|
+| Lisan | ベトナムです | ベトナムじゃないです／じゃありません |
+| Tulisan | ベトナムです | ベトナムではありません |
 
 ## Bab 4
 
-### 4.1 N1とN2 — N1 dan N2
+### 4.1 N1 と N2 — N1 dan N2
 
-Dipakai bila yang disebut memang hanya itu. Tidak dipakai untuk menyambung kalimat, kata kerja, atau kata sifat.
-
-**Rumus:**
-- KB1 + と + KB2
-
-**Contoh:**
-- 父と母です。 — *Ini ayah dan ibu saya.*
-- 姉と弟がいます。 — *Saya punya kakak perempuan dan adik laki-laki.*
-
-### 4.2 【kata tanya】ですか — (apa/siapa/di mana/berapa)?
-
-Menanyakan informasi yang belum diketahui. Jawabannya tinggal mengganti kata tanya.
+と (dan) menghubungkan beberapa kata benda secara berurutan. Hanya untuk kata benda, tidak untuk kalimat. Di bab ini dipakai saat memperkenalkan anggota keluarga.
 
 **Rumus:**
-- kata tanya + ですか
+- KB1 ＋ と ＋ KB2（＋ と ＋ KB3 …）
 
 **Contoh:**
-- おいくつですか。 — *Usianya berapa?*
-- A：お仕事は何ですか。B：エンジニアです。 — *A: Pekerjaannya apa? B: Insinyur.*
-- A：何歳ですか。B：25歳です。 — *A: Umur berapa? B: 25 tahun.*
+- 妻と子どもです。 — *Ini istri dan anak saya.*
+- 私の家族です。父と母と姉です。 — *Ini keluarga saya. Ayah, ibu, dan kakak perempuan.*
 
-### 4.3 【angka】歳です／何歳ですか — Umur ... tahun / umur berapa?
+### 4.2 【kata tanya 疑問表現】ですか？ — ... berapa / siapa / di mana?
 
-Menyebut umur. Lebih sopan bertanya: おいくつですか. Perhatikan bacaan khusus: 1歳 いっさい, 8歳 はっさい, 10歳 じゅっさい, 20歳 はたち.
+Pertanyaan dengan kata tanya: kata tanya ＋ ですか dengan intonasi naik. Di bab ini untuk menanyakan umur: 何歳ですか. いくつ artinya sama, tapi lebih sopan pakai おいくつですか. Dengan teman, ですか boleh dibuang: 何歳？. Pola ini juga dipakai dengan kata tanya lain: だれですか (siapa), どこですか (di mana).
 
 **Rumus:**
-- angka ＋ 歳 ＋ です
-- 何歳ですか／おいくつですか
+- kata tanya ＋ ですか？
+- 何歳ですか／おいくつですか（sopan）
+- akrab: 何歳？
 
 **Contoh:**
-- A：何歳ですか。B：28歳です。 — *A: Umur berapa? B: 28 tahun.*
-- 妹は20歳です。 — *Adik perempuan saya 20 tahun.*
+- A：何歳ですか？B：15歳です。 — *A: Berapa usiamu? B: 15 tahun.*
+- A：おいくつですか？B：90歳です。 — *A: Berapa usia Anda? B: 90 tahun.*
+- A：何歳？B：ひ・み・つ。 — *A: Umur berapa? B: Ra-ha-si-a.*
 
-### 4.4 【tempat】に住んでいます — tinggal di …
+> Catatan: Bacaan umur khusus: 1歳 いっさい, 8歳 はっさい, 10歳 じゅっさい, 20歳 はたち.
 
-"Tinggal" adalah keadaan yang terus berlangsung, jadi memakai ～ています, bukan 住みます.
+### 4.3 【tempat】に 住んでいます — Tinggal di ...
+
+Menyatakan tempat tinggal. に ditaruh setelah nama negara/kota. 住んでいます dari kata kerja 住む (bertempat tinggal); bentuk ～ています dibahas di 初級1, di sini hafalkan saja sebagai frasa. Untuk bertanya pakai どこに住んでいますか.
 
 **Rumus:**
-- KB tempat + に + 住んでいます
+- tempat ＋ に ＋ 住んでいます
+- どこに住んでいますか？
 
 **Contoh:**
-- 今、大阪に住んでいます。 — *Sekarang saya tinggal di Osaka.*
-- 家族はバンドンに住んでいます。 — *Keluarga saya tinggal di Bandung.*
+- 家族は、フィリピンに住んでいます。 — *Keluarga saya tinggal di Filipina.*
+- A：どこに住んでいますか？B：東京に住んでいます。 — *A: Tinggal di mana? B: Di Tokyo.*
+- A：ご家族は？B：家族は、ミャンマーに住んでいます。 — *A: Keluarga Anda? B: Keluarga saya tinggal di Myanmar.*
 
-### 4.5 N1のN2 — N2 milik/tentang N1
+### 4.4 N1 の N2 — N2 milik/dari N1
 
-Kepemilikan, hubungan, atau jenis. 私の本 = buku saya.
+の menunjukkan hubungan antar kata benda. (1) N1 menerangkan N2: 私の子ども (anak saya), 日本語の先生 (guru bahasa Jepang), 家族の写真 (foto keluarga). Bisa menyambung 3 kata benda atau lebih: 私の兄の友だち. (2) N1 = N2: ペットのジョン (John, hewan peliharaan saya), 妹のマリー (Marie, adik saya).
 
 **Rumus:**
-- KB1（penerang） + の + KB2（inti）
+- KB1 ＋ の ＋ KB2（N1 menerangkan N2）
+- KB1 ＋ の ＋ KB2（N1 = N2）
 
 **Contoh:**
-- これは姉の写真です。 — *Ini foto kakak perempuan saya.*
-- 会社の友だちです。 — *Ini teman kantor saya.*
-- 日本語の本です。 — *Ini buku bahasa Jepang.*
+- 私の母です。 — *Ini ibu saya.*
+- これは、私の家族の写真です。 — *Ini foto keluarga saya.*
+- A：これ、だれですか？B：私の兄の友だちです。 — *A: Ini siapa? B: Teman kakak laki-laki saya.*
+- A：だれですか？B：妹のマリーです。 — *A: Siapa itu? B: Marie, adik saya.*
+
+> Catatan: Urutan Jepang kebalikan bahasa Indonesia: 私の母 = ibu saya.
 
 ## Bab 5
 
-### 5.1 Nが好きです／Nは好きじゃないです — suka N ／ tidak suka N
+### 5.1 N が 好きです／N は 好きじゃないです — Suka N / tidak suka N
 
-Menyatakan kesukaan.
-
-**Rumus:**
-- KB + が + 好きです
-- KB + は + 好きじゃないです
-
-**Contoh:**
-- 魚が好きです。 — *Saya suka ikan.*
-- A：日本の料理が好きですか。B：はい、大好きです。 — *A: Suka masakan Jepang? B: Ya, suka banget.*
-
-### 5.2 Nは、ちょっと… — N agak… (kurang bisa)
-
-Menolak dengan halus tanpa mengatakan "tidak suka".
+Menyatakan hal yang disukai dan tidak disukai. 好き adalah kata sifat な (lihat Bab 7), diikuti です. Negatif: ～です → ～じゃないです (atau ～じゃありません). Objek ditandai が: 肉と野菜が好きです. Di kalimat negatif, objek biasanya sudah disebut sebelumnya sehingga が diganti は. Untuk bertanya pakai 何が好きですか.
 
 **Rumus:**
-- KB + は、ちょっと…
+- KB ＋ が ＋ 好きです
+- KB ＋ は ＋ 好きじゃないです／好きじゃありません
+- KB（は）、好きですか？
+- 何が好きですか？
 
 **Contoh:**
-- 生の魚は、ちょっと…。 — *Kalau ikan mentah, saya agak…*
-- A：納豆、食べますか。B：納豆は、ちょっと…。 — *A: Mau makan natto? B: Natto agak... (halus menolak)*
+- 肉と野菜が好きです。 — *Saya suka daging dan sayuran.*
+- 私は、魚が好きです。肉は好きじゃないです。 — *Saya suka ikan. Saya tidak suka daging.*
+- A：肉、好きですか？B：はい、好きです。A：野菜は？B：野菜は好きじゃないです。 — *A: Suka daging? B: Ya, suka. A: Kalau sayuran? B: Sayuran tidak suka.*
+- A：日本の食べ物、何が好きですか？B：天ぷらが好きです。 — *A: Masakan Jepang apa yang Anda suka? B: Saya suka tempura.*
 
-### 5.3 V-ますか？／V-る？ — mau/apakah …? (sopan ／ akrab)
+**Tabel: Rangkuman 好きです**
 
-Tanya sopan memakai ～ますか. Ke teman cukup bentuk kamus dengan nada naik.
+|  | Pola | Contoh |
+|---|---|---|
+| Positif | Nが好きです | 魚が好きです。 |
+| Negatif | Nは好きじゃないです（Nは好きじゃありません） | 肉は好きじゃないです。 |
+| Tanya | N（は）好きですか？ | 野菜、好きですか？ |
+| Tanya | 何が好きですか？ | 日本の食べ物、何が好きですか？ |
+
+### 5.2 N は、ちょっと… — N agak... (menolak halus)
+
+Cara halus menyatakan hal negatif. Di bab ini dipakai untuk bilang tidak begitu suka makanan tertentu. ちょっと artinya 'sedikit'; ujung kalimatnya sengaja tidak diucapkan, maksudnya ちょっとだめです (tidak bisa) atau ちょっと苦手です (kurang suka).
 
 **Rumus:**
-- KK bentuk ます + か（sopan）
-- KK bentuk kamus + ？（akrab）
+- KB ＋ は、ちょっと…
 
 **Contoh:**
-- コーヒー、飲みますか。 — *Mau minum kopi?*
-- A：お茶、飲む？B：うん、飲む。 — *A: Minum teh? B: Iya.*
+- わさびは、ちょっと…。 — *Saya tidak begitu suka wasabi.*
+- A：日本の食べ物、何が好きですか？B：天ぷらが好きです。A：刺身は？B：刺身は、ちょっと…。 — *A: Masakan Jepang apa yang disukai? B: Tempura. A: Kalau sashimi? B: Sashimi agak...*
 
-### 5.4 NをV-ます — meng-… N
+### 5.3 V-ますか？（bentuk マス）／V-る？（bentuk kamus） — Mau ...? / Apakah ...?
 
-～ます bisa berarti kebiasaan atau hal yang akan dilakukan. Jepang tidak membedakan "makan" dan "akan makan" lewat bentuk.
+Bertanya memakai kata kerja, termasuk menawarkan sesuatu. Bentuk berakhiran ます (飲みます) disebut bentuk マス: sopan, untuk orang yang belum akrab atau lebih tua; tanya = tambah か. Bentuk dasar (飲む) disebut bentuk kamus: tanya cukup dengan intonasi naik (飲む？), dipakai dengan teman atau orang yang lebih muda. Di 入門 fokusnya bentuk マス; bentuk kamus cukup dipahami saat didengar. Menerima tawaran: はい、お願いします. Menolak: いえ、けっこうです. Memilih: nama minuman ＋ お願いします.
 
 **Rumus:**
-- KB（objek） + を + KK bentuk ます
+- KK-ます ＋ か？（sopan）
+- KK bentuk kamus ＋ ？（akrab）
+- terima: はい、お願いします／tolak: いえ、けっこうです
 
 **Contoh:**
-- 毎朝、パンを食べます。 — *Tiap pagi saya makan roti.*
-- 毎晩、テレビを見ます。 — *Tiap malam saya menonton TV.*
+- お茶、飲みますか？ — *Mau minum teh?*
+- A：コーヒー、飲みますか？B：はい、お願いします。A：ミルクは？B：いえ、けっこうです。 — *A: Mau minum kopi? B: Ya, mau. A: Susunya? B: Tidak, terima kasih.*
+- A：何、飲む？B：オレンジジュース、お願いします。 — *A: Mau minum apa? B: Jus jeruk, ya.*
 
-### 5.5 V-ません／V-ないです — tidak …
+**Tabel: Bentuk マス dan bentuk kamus**
 
-Artinya sama. ～ません lebih rapi, ～ないです lebih terasa lisan.
+| Bentuk kamus | Bentuk マス | Arti |
+|---|---|---|
+| 飲む | 飲みます | minum |
+| 食べる | 食べます | makan |
+| する | します | melakukan |
+| 来る | 来ます | datang |
+
+_Aturan mengubah bentuk kamus → マス dipelajari di 初級1._
+
+### 5.4 N を V-ます — (Melakukan) ... N
+
+Bentuk マス juga dipakai untuk menyatakan fakta atau kebiasaan; di bab ini kebiasaan sarapan. Objek ditaruh sebelum kata kerja dan ditandai を (ditulis を, dibaca 'o'). Dalam pertanyaan, を sering dihilangkan: 何、食べますか？, お茶、飲みますか？
 
 **Rumus:**
-- KK ます → ません（食べます → 食べません）
-- KK bentuk ない + です（食べないです）
+- KB ＋ を ＋ KK-ます
 
 **Contoh:**
-- 夜は、あまり食べません。 — *Malam hari saya tidak banyak makan.*
-- お酒は飲みません。 — *Saya tidak minum alkohol.*
+- シリアルを食べます。 — *Saya makan sereal.*
+- A：朝ご飯、いつも、何、食べますか？B：ごはんとみそ汁を食べます。 — *A: Biasanya sarapan apa? B: Nasi dan sup miso.*
+- 私は、パンと果物を食べます。ジュースを飲みます。 — *Saya makan roti dan buah. Minumnya jus.*
 
-### 5.6 いつも／よく V-ます、あまり V-ません — selalu/sering … ／ jarang …
+> Catatan: を sebagai partikel dibaca 'o'.
 
-あまり wajib diikuti bentuk negatif.
+### 5.5 （N は）V-ません／V-ないです — Tidak ...
+
+Bentuk negatif kalimat kata kerja: ～ます → ～ません (食べます → 食べません). Di kalimat negatif, を biasanya diganti は (朝ご飯は). 食べないです = 食べません; ini bentuk ナイ dari bentuk kamus ＋ です (aturannya di 初級1). Di 入門 yang dilatih ～ません karena lebih mudah, tapi ～ないです lebih sering dipakai dalam lisan, jadi perlu dipahami saat didengar.
 
 **Rumus:**
-- いつも / よく + KK positif
-- あまり + KK negatif
+- KK-ます → KK-ません
+- KK bentuk ナイ ＋ です（lisan）
+- objek を → は dalam kalimat negatif
 
 **Contoh:**
-- 朝はよくパンを食べます。 — *Pagi saya sering makan roti.*
-- コーヒーはあまり飲みません。 — *Saya jarang minum kopi.*
+- 私は、朝ご飯は、あまり食べません。 — *Saya jarang sarapan.*
+- 私も、食べないです。 — *Saya juga tidak (sarapan).*
+- A：朝ご飯、何、食べますか？B：朝ご飯は、食べません。A：私も、食べないです。コーヒーを飲みます。 — *A: Sarapan apa? B: Saya tidak sarapan. A: Saya juga tidak. Saya minum kopi.*
 
-> Catatan: Lebih lengkap: lihat Bab 11 (いつも → ぜんぜん).
+**Tabel: Kalimat kata kerja (non-lampau)**
+
+|  | Pola | Contoh |
+|---|---|---|
+| Positif | V-ます | シリアルを食べます。 |
+| Tanya | V-ますか？ | 何、食べますか？ |
+| Negatif | V-ません／V-ないです | 朝ご飯は、食べません／食べないです。 |
+
+### 5.6 いつも／よく V-ます、あまり V-ません — Selalu / sering / jarang (frekuensi)
+
+Menyatakan seberapa sering. いつも, よく, あまり adalah kata keterangan, ditaruh sebelum kata kerja; urutannya fleksibel: よくヨーグルトを食べます = ヨーグルトをよく食べます. あまり selalu dengan kalimat negatif, artinya jarang/tidak begitu.
+
+**Rumus:**
+- いつも／よく ＋ KK-ます
+- あまり ＋ KK-ません
+
+**Contoh:**
+- 私は、パンと、卵と、ヨーグルトをよく食べます。 — *Saya sering makan roti, telur, dan yoghurt.*
+- A：朝ご飯、いつも、何、食べますか？B：パンを食べます。果物をよく食べます。 — *A: Biasanya sarapan apa? B: Roti. Saya juga sering makan buah.*
+- A：卵を食べますか？B：卵は、あまり食べません。 — *A: Makan telur? B: Saya jarang makan telur.*
+
+> Catatan: あまり ＋ positif itu salah. Lebih lengkap di Bab 11.
 
 ## Bab 6
 
-### 6.1 N、お願いします／N、ください — minta N
+### 6.1 N、お願いします／ください — Minta / pesan N
 
-Memesan atau meminta barang. ください terasa "berikan benda itu"; お願いします lebih luas, bisa untuk jasa.
-
-**Rumus:**
-- KB + お願いします
-- KB +（を）ください
-
-**Contoh:**
-- すみません、お水をください。 — *Permisi, minta air.*
-- コーヒー、お願いします。 — *Kopi satu, ya.*
-
-### 6.2 Nにします — saya pilih N
-
-Menyatakan keputusan setelah memilih.
+Ungkapan untuk memesan sesuatu: sebut benda yang diinginkan, lalu tambah ください atau お願いします. お願いします adalah permohonan kepada lawan bicara, jadi lebih sopan daripada ください.
 
 **Rumus:**
-- KB + にします
+- KB ＋、お願いします（lebih sopan）
+- KB ＋、ください
 
 **Contoh:**
-- 私はカレーにします。 — *Saya pilih kari.*
-- A：飲み物は？B：オレンジジュースにします。 — *A: Minumnya? B: Saya pilih jus jeruk.*
+- ホットコーヒー、お願いします。 — *Saya pesan kopi panas.*
+- これ、ください。 — *Saya minta yang ini.*
+- 店員：ご注文は？客：ハンバーガーとコーラ、ください。 — *Pelayan: Mau pesan apa? Pelanggan: Hamburger dan cola.*
+- 客：コーヒー、お願いします。店員：ホットですか？アイスですか？客：アイス、お願いします。店員：サイズは？客：L、お願いします。 — *Pelanggan: Kopi, ya. Pelayan: Panas atau es? Pelanggan: Es. Pelayan: Ukurannya? Pelanggan: L.*
 
-### 6.3 N で（お願いします） — (Pilih) ... saja / dengan ...
+### 6.2 N に します — Pilih N / saya ambil N
 
-Menyebut cara/pilihan saat memesan: makan di tempat atau dibawa pulang, ukuran, dll.
+Menyatakan keputusan/pilihan. Di bab ini dipakai untuk bertanya dan menjawab mau makan apa. します adalah bentuk マス dari する; tambahkan に → ～にします. Untuk bertanya: 何にしますか？
 
 **Rumus:**
-- KB ＋ で ＋ お願いします
+- KB ＋ に ＋ します
+- 何にしますか？
 
 **Contoh:**
-- A：こちらでお召し上がりですか。B：テイクアウトでお願いします。 — *A: Makan di sini? B: Dibawa pulang saja.*
-- ここで食べます。 — *Saya makan di sini.*
+- 私は、うどんにします。 — *Saya pilih udon.*
+- A：何にしますか？B：私は、カレーにします。A：飲み物は？B：アイスコーヒーにします。 — *A: Pilih apa? B: Saya pilih kari. A: Minumnya? B: Es kopi.*
 
-### 6.4 N、【jumlah】お願いします — minta N sekian
+### 6.3 N、【jumlah 数】お願いします／ください — Minta N sebanyak ...
 
-Memesan dengan jumlah. つ dipakai untuk 1–10, mulai 11 pakai angka biasa.
+Memesan dengan menyebut jumlah. Untuk menghitung makanan/benda pakai ひとつ、ふたつ、みっつ… (bukan いち、に、さん). Jumlah disebut SETELAH nama benda: コーヒー2つ、お願いします (bukan 2つコーヒー).
 
 **Rumus:**
-- KB + jumlah + お願いします / ください
+- KB ＋ jumlah ＋、お願いします／ください
+- KB1 jumlah と、KB2 jumlah、お願いします
 
 **Contoh:**
-- ハンバーガーを二つください。 — *Minta dua hamburger.*
-- コーラ、一つお願いします。 — *Cola satu, ya.*
+- 生ビール3つと、ウーロン茶1つ、お願いします。 — *Saya pesan 3 bir draft dan 1 teh oolong.*
+- 枝豆2つ、ください。 — *Minta 2 porsi edamame.*
+- 客：すみません。コーヒー4つ、ください。店員：ホットにしますか？アイスにしますか？客：ホットコーヒー3つ、アイスコーヒー1つ、お願いします。 — *Pelanggan: Permisi, minta 4 kopi. Pelayan: Panas atau es? Pelanggan: 3 kopi panas dan 1 es kopi.*
 
-### 6.5 N（は）ありますか — apakah ada N?
+**Tabel: Hitungan benda umum**
 
-Menanyakan ketersediaan barang atau menu. は sering hilang dalam lisan.
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| ひとつ | ふたつ | みっつ | よっつ | いつつ | むっつ | ななつ | やっつ | ここのつ | とお |
+
+_いくつ = berapa (buah)?_
+
+### 6.4 N（は）ありますか？ — Ada N?
+
+Menanyakan ada/tersedia tidaknya sesuatu; di bab ini untuk meminta sesuatu di restoran. あります adalah bentuk マス dari ある (keberadaan benda). Barang yang dicari dijadikan topik dengan は; は boleh dihilangkan.
 
 **Rumus:**
-- KB +（は）+ ありますか
+- KB ＋（は）＋ ありますか？
 
 **Contoh:**
-- はし、ありますか。 — *Ada sumpit?*
-- すみません、Mサイズはありますか。 — *Permisi, ada ukuran M?*
+- マヨネーズ、ありますか？ — *Ada mayones?*
+- 客：すみません。店員：はい。客：取り皿、ありますか？店員：はい、お持ちします。 — *Pelanggan: Permisi. Pelayan: Ya. Pelanggan: Ada piring kecil? Pelayan: Baik, saya bawakan segera.*
 
 ## Bab 7
 
-### 7.1 ここは【tempat】です — di sini adalah …
+### 7.1 ここは【tempat】です — Di sini (adalah) ...
 
-Mengenalkan ruangan saat tur rumah atau kantor.
-
-**Rumus:**
-- ここ + は + KB tempat + です
-
-**Contoh:**
-- ここは台所です。 — *Ini dapur.*
-- ここは私の部屋です。 — *Ini kamar saya.*
-
-### 7.2 【tempat】にNがあります — di … ada N
-
-Menyatakan keberadaan benda mati.
+Menerangkan suatu tempat; di bab ini dipakai saat mengajak berkeliling rumah dan menerangkan ruangannya. ここ adalah kata tunjuk untuk tempat pembicara dan lawan bicara berada.
 
 **Rumus:**
-- KB tempat + に + KB + が + あります
-- KB tempat + に + KB + が + jumlah + あります
+- ここ ＋ は ＋ tempat ＋ です
 
 **Contoh:**
-- 2階にトイレがあります。 — *Di lantai 2 ada toilet.*
-- 部屋にベッドとつくえがあります。 — *Di kamar ada kasur dan meja.*
+- ここは玄関です。 — *Di sini genkan (area pintu masuk).*
+- ここはお風呂です。 — *Di sini kamar mandi.*
+- ここはソンさんの部屋です。どうぞ。 — *Ini kamar Son-san. Silakan masuk.*
 
-### 7.3 （Nは）ありません／ないです — tidak ada N
+### 7.2 【tempat】に N が あります／【tempat】に N が【jumlah】あります — Di ... ada N / ada N sebanyak ...
 
-Kata ない inilah yang dipakai ulang untuk membuat negatif: じゃない, 高くない.
+Menjelaskan keberadaan benda; di bab ini ruangan dan fasilitas di rumah. に menunjukkan letak (ここに), が menunjukkan apa yang ada (階段が). Untuk menyebut jumlah, taruh bilangan sebelum あります: 4つあります.
 
 **Rumus:**
-- KB + は + ありません / ないです
+- tempat ＋ に ＋ KB ＋ が ＋ あります
+- tempat ＋ に ＋ KB ＋ が ＋ jumlah ＋ あります
 
 **Contoh:**
-- この部屋にエアコンはありません。 — *Kamar ini tidak ada AC.*
-- この近くにコンビニはないです。 — *Di dekat sini tidak ada minimarket.*
+- ここに階段があります。 — *Di sini ada tangga.*
+- 1階に部屋が4つあります。 — *Di lantai satu ada 4 kamar.*
+- 1階に、お風呂とトイレと台所と食堂があります。 — *Di lantai satu ada kamar mandi, toilet, dapur, dan ruang makan.*
+- 2階に部屋が3つあります。 — *Di lantai dua ada 3 kamar.*
 
-### 7.4 ナAです／イAいです — (keadaannya) …
+> Catatan: あります untuk benda mati. Untuk orang/hewan pakai います (Bab 8).
 
-Menjelaskan sifat. です hanya penambah sopan pada KSい. きれい termasuk KSな walaupun berakhiran い.
+### 7.3 （N は）ありません／ないです — Tidak ada N
+
+ありません adalah negatif dari あります: tidak ada. Di bab ini untuk menjawab ～はありますか？. ないです artinya sama; dibentuk dari ない (negatif bentuk kamus ある) ＋ です. Di kalimat negatif, が pada Nがあります biasanya diganti は.
 
 **Rumus:**
-- KSな + です（静かです）
-- KSい + です（広いです）
+- KB ＋ は ＋ ありません
+- KB ＋ は ＋ ないです（lisan）
 
 **Contoh:**
-- この部屋は広いです。 — *Kamar ini luas.*
-- この町は静かです。 — *Kota ini tenang.*
+- トースターはありません。 — *Tidak ada pemanggang roti.*
+- ベッドはないです。 — *Tidak ada tempat tidur.*
+- A：部屋にベッドはありますか？B：はい、あります。A：ふとんは？B：ふとんはありません。 — *A: Di kamar ada tempat tidur? B: Ya, ada. A: Kalau futon? B: Futon tidak ada.*
+- A：あのう、部屋にWi-Fiはありますか？B：ないです。 — *A: Ehm, di kamar ada Wi-Fi? B: Tidak ada.*
 
-**Tabel: KSい: sopan dan biasa**
+### 7.4 ナA-です／イA-いです — (Kondisi) ... (kata sifat)
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| あつい（丁寧） | あついです | あつかったです | あつくないです | あつくなかったです |
-| あつい（普通） | あつい | あつかった | あつくない | あつくなかった |
-
-**Tabel: KSな: sopan dan biasa**
-
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| きれい（丁寧） | きれいです | きれいでした | きれいじゃないです | きれいじゃなかったです |
-| きれい（普通） | きれいだ | きれいだった | きれいじゃない | きれいじゃなかった |
-
-### 7.5 ナAじゃないです／イAくないです — tidak …
-
-Negatif kata sifat. いい berubah dari bentuk lamanya よい: よくないです.
+Kata sifat untuk menyatakan kondisi/tampilan; di bab ini menjelaskan rumah yang ditinggali. Kata sifat ada 2: kata sifat ナ (berakhiran ～な saat menerangkan kata benda) dan kata sifat イ (berakhiran ～い). Kalimat: ナA → buang な ＋ です (静かです); イA → langsung ＋ です (せまいです).
 
 **Rumus:**
-- KSな + じゃないです
-- KSい（い → く） + ないです
+- ナA（tanpa な）＋ です
+- イA-い ＋ です
 
 **Contoh:**
-- 駅は近くないです。 — *Stasiunnya tidak dekat.*
-- この部屋は広くないです。 — *Kamar ini tidak luas.*
-- ここは静かじゃないです。 — *Di sini tidak tenang.*
+- 家は静かです。 — *Rumahnya sepi.*
+- ちょっとせまいです。 — *Agak sempit.*
+- A：家はどうですか？B：ちょっと古いです。A：そうですか。B：でも、とてもきれいです。 — *A: Rumahnya seperti apa? B: Agak tua. A: Oh, begitu. B: Tapi sangat bersih.*
 
-**Tabel: KSい: sopan dan biasa**
+> Catatan: きれい adalah kata sifat ナ, bukan イ, meskipun berakhiran い. Diucapkan 'kiree'.
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| あつい（丁寧） | あついです | あつかったです | あつくないです | あつくなかったです |
-| あつい（普通） | あつい | あつかった | あつくない | あつくなかった |
+### 7.5 ナA-じゃないです／イA-くないです — Tidak ... (kata sifat negatif)
 
-**Tabel: KSな: sopan dan biasa**
+Kalimat negatif kata sifat; di bab ini untuk menjawab pertanyaan tentang tempat tinggal. ナA: ～です → ～じゃないです. イA: ～いです → ～くないです. Bisa juga ナA-じゃありません／イA-くありません.
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| きれい（丁寧） | きれいです | きれいでした | きれいじゃないです | きれいじゃなかったです |
-| きれい（普通） | きれいだ | きれいだった | きれいじゃない | きれいじゃなかった |
+**Rumus:**
+- ナA ＋ じゃないです／じゃありません
+- イA-い → くないです／くありません
+
+**Contoh:**
+- アパートは、あまり静かじゃないです。 — *Apartemen saya tidak begitu sepi.*
+- 寮は広くないです。 — *Asramanya tidak luas.*
+- A：部屋は広いですか？B：はい、広いです。でも、きれいじゃないです。 — *A: Kamarnya luas? B: Ya, luas. Tapi tidak bersih.*
+- A：会社は大きいですか？B：いえ、あまり大きくないです。 — *A: Perusahaannya besar? B: Tidak, tidak begitu besar.*
+
+> Catatan: Pengecualian: いい → よくないです (bukan いくないです).
+
+**Tabel: Kata sifat (non-lampau)**
+
+| Jenis | Positif | Negatif |
+|---|---|---|
+| ナA 静か | 静かです | 静かじゃないです／静かじゃありません |
+| イA 広い | 広いです | 広くないです／広くありません |
+| イA いい | いいです | よくないです |
 
 ## Bab 8
 
-### 8.1 【tempat】でV-ます — melakukan … di …
+### 8.1 【tempat】で V-ます — Melakukan ... di (tempat)
 
-Bedakan: で untuk tempat beraktivitas, に untuk tempat keberadaan.
-
-**Rumus:**
-- KB tempat + で + KK bentuk ます
-
-**Contoh:**
-- 食堂で昼ご飯を食べます。 — *Saya makan siang di kantin.*
-- 休みの日は、部屋でゲームをします。 — *Saat libur, saya main game di kamar.*
-
-### 8.2 【orang】は【tempat】にいます — (orang) ada di …
-
-Menyebut keberadaan orang atau hewan.
+で setelah kata benda tempat (ここで) menunjukkan tempat dilakukannya suatu aksi. Di bab ini dipakai saat menerangkan fungsi ruangan sambil berkeliling kantor.
 
 **Rumus:**
-- KB orang + は + KB tempat + に + います
+- tempat ＋ で ＋ KK-ます
 
 **Contoh:**
-- 田中さんは会議室にいます。 — *Pak Tanaka ada di ruang rapat.*
-- A：リーダーはどこにいますか。B：倉庫にいます。 — *A: Ketua ada di mana? B: Ada di gudang.*
+- ここで着替えます。 — *Anda bisa berganti baju di sini.*
+- ここは食堂です。ここで昼ご飯を食べます。 — *Di sini kantin. Kita makan siang di sini.*
 
-### 8.3 いません／いないです — tidak ada (orang)
+> Catatan: Bedakan: tempat ＋ に ＋ あります／います (keberadaan) vs tempat ＋ で ＋ KK (aksi).
 
-Menyatakan seseorang tidak ada di tempat.
+### 8.2 【orang】は【tempat】に います — (Orang) ada di ...
+
+Menjelaskan keberadaan orang; di bab ini untuk mencari seseorang atau memberi tahu posisinya di tempat kerja. いる (bentuk マス: います) untuk keberadaan orang. Orang dijadikan topik dengan は, tempatnya ditandai に. ～にいます bisa disederhanakan jadi ～です. Bertanya: ～は、どこにいますか？／～は、どこですか？
 
 **Rumus:**
-- （KB orang + は）+ いません / いないです
+- orang ＋ は ＋ tempat ＋ に ＋ います
+- singkat: orang ＋ は ＋ tempat ＋ です
+- ～は、どこにいますか？／どこですか？
 
 **Contoh:**
-- リンさんは、今、いません。 — *Lin sedang tidak ada.*
-- すみません、田中は今、いません。 — *Maaf, Tanaka sedang tidak ada.*
+- 山田さんは、食堂にいます。 — *Yamada-san ada di kantin.*
+- A：田中さんは、どこにいますか？B：会議室です。 — *A: Tanaka-san ada di mana? B: Di ruang rapat.*
+- A：山下さんは？B：倉庫にいますよ。 — *A: Yamashita-san? B: Ada di gudang.*
 
-### 8.4 Nはここ／そこ／あそこにあります — N ada di sini/situ/sana
+### 8.3 （【orang】は）いません／いないです — (Orang) tidak ada
 
-Menjawab letak barang.
+いません adalah negatif dari います. いないです artinya sama: いない (negatif dari いる) ＋ です.
 
 **Rumus:**
-- KB + は + ここ / そこ / あそこ + にあります
+- orang ＋ は ＋ いません／いないです
 
 **Contoh:**
-- コピー機は、あそこにあります。 — *Mesin fotokopi ada di sana.*
-- A：トイレはどこにありますか。B：そこにあります。 — *A: Toilet ada di mana? B: Ada di situ.*
+- 辻さんは、いませんね。 — *Tsuji-san tidak ada, ya.*
+- アマンダさん、いないですね。 — *Amanda-san tidak ada, ya.*
+- A：田中さん、いますか？B：今、いません。たぶん、会議室にいます。 — *A: Tanaka-san ada? B: Sedang tidak ada. Mungkin di ruang rapat.*
+- A：アンさん、いますか？B：いないですね。A：どこにいますか？B：ちょっとわかりません。 — *A: An-san ada? B: Tidak ada. A: Ada di mana, ya? B: Maaf, saya tidak tahu.*
 
-### 8.5 Nの【posisi】にあります — ada di (posisi) N
+### 8.4 【benda】は ここ／そこ／あそこ に あります — (Benda) ada di sini / situ / sana
 
-Menjelaskan letak secara rinci.
+Menjelaskan letak benda; di bab ini alat tulis atau peralatan di tempat kerja. ある (bentuk マス: あります) untuk benda. Benda dijadikan topik dengan は, letaknya ditandai に. Kata tunjuk tempat: ここ = dekat pembicara, そこ = dekat lawan bicara, あそこ = jauh dari keduanya. ～にあります bisa disederhanakan jadi ～です. Bertanya: ～は、どこにありますか？／どこですか？
 
 **Rumus:**
-- KB ＋ の ＋ 上・下・中・前・後ろ・横・となり・右・左 ＋ に あります／います
+- benda ＋ は ＋ ここ／そこ／あそこ ＋ に ＋ あります
+- singkat: benda ＋ は ＋ ここ／そこ／あそこ ＋ です
 
 **Contoh:**
-- かぎは、かばんの中にあります。 — *Kunci ada di dalam tas.*
-- ごみ箱は、つくえの下にあります。 — *Tempat sampah ada di bawah meja.*
-- コンビニは駅の前にあります。 — *Minimarket ada di depan stasiun.*
+- はさみは、そこにあります。 — *Gunting ada di situ.*
+- A：すみません。のり、ありますか？B：ここにあります。 — *A: Maaf, lem ada di mana, ya? B: Di sini.*
+- A：コピー機は、どこにありますか？B：あそこです。 — *A: Mesin fotokopi ada di mana? B: Di sana.*
 
-> Catatan: Benda mati: あります. Orang/hewan: います.
+**Tabel: ここ・そこ・あそこ**
 
-### 8.6 ～よ／～ね — ... loh / ..., ya
+| Kata | Posisi |
+|---|---|
+| ここ | dekat pembicara |
+| そこ | dekat lawan bicara |
+| あそこ | jauh dari keduanya |
+| どこ | di mana? |
 
-よ = memberi tahu informasi yang belum diketahui lawan bicara. ね = berbagi rasa/memastikan hal yang sama-sama diketahui.
+### 8.5 N の【posisi 位置】に あります — Ada di (atas/dalam/bawah) N
+
+Menjelaskan letak sesuatu secara rinci, dihubungkan dengan benda lain: N の 上 (atas)／中 (dalam)／下 (bawah)／横 (sebelah) に あります.
 
 **Rumus:**
-- kalimat ＋ よ（memberi info）
-- kalimat ＋ ね（berbagi/konfirmasi）
+- KB ＋ の ＋ 上・中・下・横 ＋ に ＋ あります
 
 **Contoh:**
-- A：リンさんは？B：会議室にいるよ。 — *A: Lin mana? B: Ada di ruang rapat, loh.*
-- いませんね。 — *Nggak ada, ya.*
+- 引き出しの中にあります。 — *Ada di dalam laci.*
+- A：FAXは、どこにありますか。B：あそこです。コピー機の横です。 — *A: Faksimile ada di mana? B: Di sana. Di sebelah mesin fotokopi.*
+- A：ごみ箱、ありますか。B：そこです。机の下にあります。 — *A: Tempat sampah ada di mana? B: Di situ. Di bawah meja.*
+
+**Tabel: あります・います**
+
+|  | あります（ある）: benda tak bergerak | います（いる）: orang/hewan |
+|---|---|---|
+| Menjelaskan apa yang ada | ここに冷蔵庫があります。 | あそこに猫がいます。 |
+| Bertanya di mana | のりはどこにありますか？ | 山田さんはどこにいますか？ |
+| Menjelaskan di mana | のりは引き出しの中にあります。 | 山田さんは食堂にいます。 |
+
+_Pola: tempat に N が あります／います ・ N は tempat に あります／います_
 
 ## Bab 9
 
-### 9.1 【waktu】に／ごろV-ます — pada pukul/sekitar … melakukan
+### 9.1 【waktu】に／【waktu】ごろ V-ます — (Melakukan) pada jam ... / sekitar jam ...
 
-Menyebut jadwal harian.
-
-**Rumus:**
-- jam + に + KK
-- jam + ごろ + KK
-
-**Contoh:**
-- 毎朝、6時に起きます。 — *Tiap pagi saya bangun pukul 6.*
-- 毎晩、11時ごろ寝ます。 — *Tiap malam saya tidur sekitar jam 11.*
-
-### 9.2 今、何時ですか／～時～分です — Jam berapa sekarang? / Jam ... lewat ... menit
-
-Menyebut jam. Perhatikan bacaan: 4時 よじ, 7時 しちじ, 9時 くじ. Menit: 1分 いっぷん, 3分 さんぷん, 10分 じゅっぷん. 半 = setengah (lewat 30 menit).
+Menyatakan waktu; di bab ini jam bangun dan tidur. に setelah waktu = tepat pada waktu itu (5時に). Kalau diganti ごろ = perkiraan saja (11時ごろ).
 
 **Rumus:**
-- angka ＋ 時 ＋ angka ＋ 分 ＋ です
-- ～時半 = ... lewat 30 menit
+- waktu ＋ に ＋ KK-ます（tepat）
+- waktu ＋ ごろ ＋ KK-ます（kira-kira）
+- 何時に ＋ KK-ますか？
 
 **Contoh:**
-- A：今、何時ですか。B：9時15分です。 — *A: Jam berapa sekarang? B: Jam 9 lewat 15.*
-- 4時半に終わります。 — *Selesai jam setengah 5.*
+- 5時に起きます。 — *Saya bangun pukul 5.*
+- 11時ごろ寝ます。 — *Saya tidur sekitar pukul 11.*
+- A：朝、何時に起きますか？B：7時15分に起きます。A：夜は、何時に寝ますか？B：だいたい、12時ごろです。 — *A: Pagi bangun jam berapa? B: Jam 7.15. A: Malam tidur jam berapa? B: Biasanya sekitar jam 12.*
 
-### 9.3 【waktu】から【waktu】まで — dari … sampai …
+**Tabel: Jam (～時) dan menit (～分)**
 
-Menyebut rentang jam kerja, istirahat, dan sebagainya. Bisa dipakai salah satu saja.
+|  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 時 | いちじ | にじ | さんじ | よじ | ごじ | ろくじ | しちじ | はちじ | くじ | じゅうじ |
+| 分 | いっぷん | にふん | さんぷん | よんぷん | ごふん | ろっぷん | ななふん | はっぷん | きゅうふん | じゅっぷん |
+
+_30分 = 半（はん）. 何時 = jam berapa, 何分 = menit berapa._
+
+### 9.2 【waktu】から【waktu】まで — Dari jam ... sampai jam ...
+
+Menyatakan waktu mulai dan selesai; di bab ini untuk menjelaskan jadwal kegiatan. から = dari (awal), まで = sampai (akhir).
 
 **Rumus:**
-- waktu + から + waktu + まで
+- waktu1 ＋ から ＋ waktu2 ＋ まで
+- 何時からですか？／何時までですか？
 
 **Contoh:**
-- 仕事は9時から5時までです。 — *Kerja dari pukul 9 sampai 5.*
-- 昼休みは12時から1時までです。 — *Istirahat siang dari jam 12 sampai jam 1.*
+- 12時から1時まで、昼休みです。 — *Istirahat makan siang dari pukul 12 sampai 1.*
+- A：仕事は、何時からですか？B：朝9時からです。A：何時までですか？B：午後6時までです。 — *A: Kerja mulai jam berapa? B: Dari jam 9 pagi. A: Sampai jam berapa? B: Sampai jam 6 sore.*
 
-### 9.4 【hari/waktu】がいいです — (waktu itu) yang cocok
+### 9.3 【hari dan waktu】が いいです — (Hari/jam) ... saya bisa
 
-Menyebut waktu yang diinginkan saat membuat janji.
+Bertanya dan menjawab kapan waktu yang memungkinkan. いいです = waktu itu cocok dengan jadwal. Hari/tanggal/jam ditandai が (土曜日が, 6時が). Bertanya pakai いつ (kapan) atau 何時 (jam berapa). Kalau tidak bisa: ～はだめです atau ～はちょっと….
 
 **Rumus:**
-- waktu + がいいです
+- hari／jam ＋ が ＋ いいです
+- いつ／何時 ＋ が ＋ いいですか？
+- tidak bisa: ～は、ちょっと…／～はだめです
 
 **Contoh:**
-- 私は日曜日がいいです。 — *Saya maunya hari Minggu.*
-- A：いつがいいですか。B：土曜日の午後がいいです。 — *A: Kapan enaknya? B: Sabtu siang.*
+- 私は、土曜日がいいです。 — *Saya bisa hari Sabtu.*
+- A：ご飯、いつがいいですか？B：土曜日がいいです。A：何時がいいですか？6時は？B：すみません。6時はちょっと…。A：じゃあ、7時は？B：だいじょうぶです。 — *A: Kapan bisa makan malam? B: Hari Sabtu. A: Jam berapa? Jam 6? B: Maaf, jam 6 tidak bisa. A: Kalau jam 7? B: Bisa.*
 
 ## Bab 10
 
-### 10.1 V-てください／V-て／V-てくれる？ — tolong … (sopan ／ akrab)
+### 10.1 V-てください／V-て／V-てくれる？ — Tolong ... (permintaan)
 
-Memberi instruksi atau minta tolong. ～てください sopan, ～てくれる？ akrab, ～て paling santai.
-
-**Rumus:**
-- KK bentuk て + ください
-- Golongan 1: う・つ・る → って / む・ぶ・ぬ → んで / く → いて / ぐ → いで / す → して（行く → 行って）
-- Golongan 2: buang る + て
-- Golongan 3: する → して / 来る → 来て
-
-**Contoh:**
-- このいすを会議室に運んでください。 — *Tolong pindahkan kursi ini ke ruang rapat.*
-- ちょっと待って。 — *Tunggu sebentar. (akrab)*
-- これ、持ってくれる？ — *Bisa bawain ini? (akrab)*
-
-> Catatan: Pengecualian: 行く → 行って (bukan 行いて).
-
-### 10.2 Nですね（konfirmasi） — N, ya
-
-Mengulang angka atau nama penting dari instruksi supaya tidak salah.
+Memberi instruksi atau meminta orang lain melakukan sesuatu; di bab ini permintaan pekerjaan di tempat kerja. Memakai bentuk テ (bentuk kata kerja berakhiran て). Tiga pola: (1) ～てください: formal dan sopan. (2) ～て: bentuk informal (くださいnya dibuang), untuk teman atau yang posisinya lebih rendah. (3) ～てくれる？ dengan intonasi naik: permintaan kasual. Target 入門: memahami saat mendengar; aturan membuat bentuk テ dipelajari di 初級1.
 
 **Rumus:**
-- informasi + ですね
+- KK-て ＋ ください（sopan）
+- KK-て（akrab）
+- KK-て ＋ くれる？（akrab, intonasi naik）
 
 **Contoh:**
-- 3時までですね。分かりました。 — *Sampai pukul 3, ya. Baik.*
-- A：会議は2時からです。B：2時からですね。 — *A: Rapat mulai jam 2. B: Mulai jam 2, ya.*
+- ちょっと、手伝ってください。 — *Maaf, bisa tolong sebentar?*
+- そこのドライバー、取って。 — *Ambilkan obeng itu!*
+- 窓、閉めてくれる？ — *Bisa tolong tutup jendelanya?*
+- A：ここに、名前と電話番号を書いてください。B：はい、わかりました。 — *A: Tolong tulis nama dan nomor telepon di sini. B: Baik.*
+- A：すみません。塩、取ってくれる？B：どうぞ。 — *A: Maaf, bisa ambilkan garam? B: Silakan.*
 
-### 10.3 N、貸してください／借りてもいいですか／いいですか／ありますか — pinjam N
+**Tabel: Contoh bentuk テ (cukup dikenali)**
 
-Empat cara meminjam: meminta dipinjamkan, minta izin meminjam, versi pendek, atau menanyakan ada tidaknya.
+| Bentuk kamus | Bentuk マス | Bentuk テ |
+|---|---|---|
+| 書く | 書きます | 書いて |
+| 待つ | 待ちます | 待って |
+| 取る | 取ります | 取って |
+| 手伝う | 手伝います | 手伝って |
+| 閉める | 閉めます | 閉めて |
+| する | します | して |
+| 来る | 来ます | 来て |
+
+_Aturan lengkap bentuk テ ada di 初級1._
+
+### 10.2 N ですね（konfirmasi 確認） — N, ya? (memastikan)
+
+Mengonfirmasi informasi; di bab ini memastikan isi instruksi. Tambahkan ですね pada hal yang ingin dipastikan; ね di akhir kalimat = minta konfirmasi. Kalau kurang paham jumlah atau waktunya, tanya lagi dengan いくつ (berapa banyak) atau 何時 (jam berapa).
 
 **Rumus:**
-- KB、貸してください
-- KB、借りてもいいですか
-- KB、いいですか
-- KB、ありますか
+- KB ＋ ですね
+- tanya ulang: いくつですか？／何時ですか？
 
 **Contoh:**
-- はさみ、借りてもいいですか。 — *Boleh pinjam guntingnya?*
-- すみません、ペン、貸してください。 — *Maaf, tolong pinjamkan pulpen.*
+- A：これ、コピー、30枚お願い。B：はい、30ですね。 — *A: Tolong fotokopi ini 30 lembar. B: Baik, 30 lembar, ya.*
+- A：これ、今日の午後5時までにお願いします。B：はい、5時ですね。 — *A: Tolong kerjakan ini sampai jam 5 sore hari ini. B: Baik, jam 5, ya.*
+- A：会議は、1時からです。B：すみません。何時ですか？A：1時。13時です。 — *A: Rapat mulai jam 1. B: Maaf, jam berapa? A: Jam 1. Jam 13.00.*
+
+### 10.3 N、貸してください／借りてもいいですか？／いいですか？／ありますか？ — Meminjam sesuatu
+
+Ungkapan untuk meminjam; di bab ini meminjam alat tulis atau perlengkapan di tempat kerja. (1) ～貸してください: tolong pinjamkan (貸す = meminjamkan). (2) 借りてもいいですか？: boleh saya pinjam? (借りる = meminjam); bentuk ～てもいいですか dipelajari di 初級1. (3) ～いいですか？: bentuk singkat sambil menunjuk benda (これ、いいですか？／のり、いいですか？). (4) ～ありますか？: punya ...? Sering dilanjut 借りてもいいですか？. Di bab ini cukup hafalkan keempat frasa ini.
+
+**Rumus:**
+- KB ＋、貸してください
+- 借りてもいいですか？
+- KB／これ ＋、いいですか？
+- KB ＋、ありますか？
+
+**Contoh:**
+- ホチキス、貸してください。 — *Tolong pinjamkan stapler.*
+- A：すみません。これ、いいですか？B：のり？いいよ。どうぞ。 — *A: Maaf, boleh pinjam ini? B: Lem? Boleh, pakai saja.*
+- A：あのう、電卓ありますか？B：ありますよ。A：借りてもいいですか？B：どうぞ。 — *A: Ehm, punya kalkulator? B: Punya. A: Boleh pinjam? B: Silakan.*
+
+> Catatan: 貸す (かす) = meminjamkan, 借りる (かりる) = meminjam. Jangan tertukar.
 
 ## Bab 11
 
-### 11.1 Nは何ですか — N-nya apa?
+### 11.1 N は 何ですか？ — N-nya apa?
 
-Menanyakan isi suatu topik, misalnya hobi atau pekerjaan.
-
-**Rumus:**
-- KB + は何ですか
-
-**Contoh:**
-- 趣味は何ですか。 — *Apa hobi Anda?*
-- A：好きな食べ物は何ですか。B：ラーメンです。 — *A: Makanan favoritnya apa? B: Ramen.*
-
-### 11.2 どんなN — N yang bagaimana
-
-Menanyakan jenis atau ciri.
+何 (apa) bisa dipakai untuk bertanya berbagai topik: hal yang ingin diketahui dijadikan topik, lalu ～は何ですか？. Di bab ini untuk menanyakan hobi. Bacaan 何: (1) langsung diikuti ですか atau digabung dengan satuan → なん: 何歳, 何枚, 何年, 何月, 何日, 何曜日, 何時, 何分. (2) diikuti partikel → なに: 何を食べますか？, 何が好きですか？
 
 **Rumus:**
-- どんな + KB
+- KB ＋ は ＋ 何ですか？
+- なん: 何です／何歳／何時…
+- なに: 何を／何が…
 
 **Contoh:**
-- どんな音楽が好きですか。 — *Suka musik yang bagaimana?*
-- A：どんな映画をよく見ますか。B：アクション映画です。 — *A: Biasanya nonton film apa? B: Film aksi.*
+- 趣味は、何ですか？ — *Apa hobi Anda?*
+- A：趣味は、何ですか？B：読書です。 — *A: Hobinya apa? B: Membaca.*
+- A：スポーツは、何が好きですか？B：サッカーが好きです。 — *A: Olahraga apa yang Anda suka? B: Sepak bola.*
+- A：Smartphoneは、日本語で何ですか？B：スマホです。 — *A: Smartphone bahasa Jepangnya apa? B: Sumaho.*
 
-### 11.3 あまり＋じゃないです／くないです — tidak begitu …
+### 11.2 どんな N — N yang seperti apa?
 
-Melunakkan penilaian negatif.
+どんな (seperti apa) ditaruh sebelum kata benda untuk meminta penjelasan tentang kata benda itu. Di bab ini untuk menanyakan jenis olahraga, film, musik, atau buku.
 
 **Rumus:**
-- あまり + KSな + じゃないです
-- あまり + KSい（くないです）
+- どんな ＋ KB ＋ が好きですか？／を ＋ KK-ますか？
 
 **Contoh:**
-- 料理は、あまり上手じゃないです。 — *Saya tidak begitu pandai memasak.*
-- この映画は、あまりおもしろくないです。 — *Film ini tidak begitu seru.*
+- どんなスポーツが好きですか？ — *Anda suka olahraga apa?*
+- A：どんな映画が好きですか？B：アクション映画が好きです。 — *A: Suka film apa? B: Film laga.*
+- A：どんな本を、よく読みますか？B：ミステリーが好きです。 — *A: Sering baca buku apa? B: Saya suka misteri.*
 
-### 11.4 いつも／たいてい／よく／ときどき／あまり／ぜんぜん — selalu → sama sekali tidak
+### 11.3 あまり ナA-じゃないです／イA-くないです（tingkatan 程度） — Tidak begitu ...
 
-あまり dan ぜんぜん dipakai dengan negatif; empat yang lain dengan positif.
+Menyatakan tingkatan, dipakai dengan kata sifat. あまり ＋ kata sifat negatif = tidak begitu. ぜんぜん = sama sekali tidak. Untuk tingkat tinggi pakai とても (Bab 7): ～がとても好きです, atau 大好き(な): ～が大好きです (sangat suka).
 
 **Rumus:**
-- いつも・たいてい・よく・ときどき + KK positif
-- あまり・ぜんぜん + KK negatif
+- あまり ＋ ナA-じゃないです／イA-くないです
+- ぜんぜん ＋ negatif（sama sekali tidak）
+- とても ＋ positif／大好きです
 
 **Contoh:**
-- 休みの日は、ときどき料理をします。 — *Saat libur kadang saya memasak.*
-- 朝ご飯はたいてい食べます。 — *Sarapan biasanya saya makan.*
-- お酒はぜんぜん飲みません。 — *Saya sama sekali tidak minum alkohol.*
+- スポーツは、あまり好きじゃないです。 — *Saya tidak begitu suka olahraga.*
+- A：趣味は、何ですか？B：映画です。ホラーが大好きです。 — *A: Hobinya apa? B: Film. Saya sangat suka film horor.*
+- A：部屋は広いですか？B：ぜんぜん広くないです。でも、とてもきれいです。 — *A: Kamarnya luas? B: Sama sekali tidak luas. Tapi sangat bersih.*
 
-### 11.5 【orang】と／【tempat】でV-ます — … bersama (orang) di (tempat)
+### 11.4 いつも／たいてい／よく／ときどき V-ます、あまり／ぜんぜん V-ません（frekuensi 頻度） — Selalu / biasanya / sering / kadang / jarang / tidak pernah
 
-Menceritakan dengan siapa dan di mana.
+Menyatakan seberapa sering, dipakai dengan kata kerja. いつも (selalu), たいてい (umumnya), よく (sering) = frekuensi tinggi. ときどき (kadang-kadang) = sedang. あまり (tidak begitu) dan ぜんぜん (sama sekali) dipakai dengan kata kerja negatif = frekuensi rendah.
 
 **Rumus:**
-- KB orang + と + KB tempat + で + KK
+- いつも／たいてい／よく／ときどき ＋ KK-ます
+- あまり／ぜんぜん ＋ KK-ません
 
 **Contoh:**
-- 友だちと公園でサッカーをします。 — *Saya main bola dengan teman di taman.*
-- 週末は家族とうちで料理をします。 — *Akhir pekan saya masak di rumah bersama keluarga.*
+- 休みの日は、たいてい、映画を見ます。 — *Umumnya saya menonton film di hari libur.*
+- スポーツは、ぜんぜんしないね。 — *Saya sama sekali tidak berolahraga.*
+- A：休みの日は、いつも、何をしますか？B：たいてい、うちでゆっくりします。ときどき、散歩をします。 — *A: Hari libur biasanya ngapain? B: Kebanyakan santai di rumah. Kadang jalan-jalan.*
+- A：テレビを見ますか？B：テレビは、あまり見ません。 — *A: Menonton TV? B: Saya jarang menonton TV.*
+
+**Tabel: Frekuensi dan tingkatan (tinggi → rendah)**
+
+|  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|
+| Frekuensi (＋KK) | いつも | たいてい | よく | ときどき | あまり | ぜんぜん |
+| Tingkatan (＋KS) | とても |  |  |  | あまり | ぜんぜん |
+
+_あまり dan ぜんぜん selalu dengan bentuk negatif._
+
+### 11.5 【orang】と／【tempat】で V-ます — (Melakukan) bersama ... / di ...
+
+と setelah orang = orang yang bersama-sama melakukan aktivitas. で setelah tempat = tempat dilakukannya aktivitas. Kata kerja selalu di akhir kalimat; unsur lain (kapan, dengan siapa, di mana) urutannya bebas.
+
+**Rumus:**
+- orang ＋ と ＋ KK-ます
+- tempat ＋ で ＋ KK-ます
+
+**Contoh:**
+- 夫と公園でテニスをします。 — *Saya bermain tenis dengan suami di taman.*
+- 休みの日は、ときどき、友だちと買い物をします。 — *Hari libur kadang saya belanja bersama teman.*
+- 夜は、うちで音楽を聞きます。 — *Malam hari saya mendengarkan musik di rumah.*
+- 日曜日は、いつも、子どもと外で遊びます。 — *Hari Minggu saya selalu bermain dengan anak di luar.*
 
 ## Bab 12
 
-### 12.1 【waktu】に／【tempat】で【acara】があります — di … pada … ada acara …
+### 12.1 【tanggal/waktu】に【tempat】で【acara】が あります — Ada acara ... pada ... di ...
 
-Bedakan: 公園に木があります (benda ada), 公園で祭りがあります (acara berlangsung).
-
-**Rumus:**
-- waktu + に + tempat + で + acara + があります
-
-**Contoh:**
-- 来週、駅前で夏祭りがあります。 — *Minggu depan ada festival musim panas di depan stasiun.*
-- 土曜日に会社でパーティーがあります。 — *Hari Sabtu ada pesta di kantor.*
-
-### 12.2 Nに行きます — pergi ke N (acara)
-
-Menyatakan akan pergi ke acara atau tempat.
+Menyampaikan bahwa suatu acara akan diadakan. Waktu ditandai に (日曜日に, 12月20日に, 7時に); dalam lisan kadang dihilangkan. Kata waktu relatif seperti 明日 (besok), 今晩 (malam ini), 来週 (minggu depan) TIDAK pakai に. Tempat acara ditandai で (さくら公園で).
 
 **Rumus:**
-- KB + に + 行きます
+- waktu ＋ に ＋ tempat ＋ で ＋ acara ＋ が ＋ あります
+- 明日／今晩／来週 ＋（tanpa に）
 
 **Contoh:**
-- 日曜日の祭りに行きます。 — *Saya akan pergi ke festival hari Minggu.*
-- 明日、花火大会に行きます。 — *Besok saya pergi ke festival kembang api.*
+- 日曜日に、さくら公園でタイフェスティバルがありますね。 — *Hari Minggu ada Festival Thailand di Taman Sakura, ya.*
+- 12月20日に、会社で忘年会があります。 — *Tanggal 20 Desember ada pesta akhir tahun di kantor.*
+- 毎朝、7時に朝礼があります。 — *Setiap pagi jam 7 ada apel pagi.*
+- A：明日、夏祭りがありますね。B：そうですか。どこでありますか？A：中央公園です。 — *A: Besok ada festival musim panas, ya. B: Oh, ya? Di mana? A: Di Taman Chuuoo.*
 
-### 12.3 V-ませんか — maukah …?
+**Tabel: Partikel tempat で dan に**
 
-Mengajak dengan sopan.
+| Partikel | Fungsi | Contoh |
+|---|---|---|
+| に | tempat tinggal | 東京に住んでいます。 |
+| に | tempat keberadaan | 食堂にあります。 |
+| で | tempat aksi/tindakan | 公園でサッカーをします。 |
+| で | tempat pelaksanaan acara | 中央公園で夏祭りがあります。 |
+
+_Pilihan で／に tergantung arti kata kerjanya. Perhatikan: acara がある pakai で, bukan に._
+
+### 12.2 N に 行きます — Pergi ke (acara) N
+
+Menyatakan tujuan pergi; di bab ini menanyakan apakah seseorang akan datang ke suatu acara. に setelah kata benda yang mewakili kegiatan/acara: 買い物 (belanja), 散歩 (jalan-jalan), 映画 (film), パーティー (pesta), 試合 (pertandingan). Biasanya dengan 行く.
 
 **Rumus:**
-- KK bentuk ます（ます → ませんか）
+- KB (kegiatan/acara) ＋ に ＋ 行きます
 
 **Contoh:**
-- いっしょに映画を見ませんか。 — *Mau nonton film bareng?*
-- 今度、いっしょにご飯を食べませんか。 — *Lain kali mau makan bareng?*
+- 明日の忘年会に行きますか？ — *Besok Anda datang ke pesta akhir tahun?*
+- 毎朝、散歩に行きます。 — *Setiap pagi saya pergi jalan-jalan.*
+- あさって、友だちと映画に行きます。 — *Lusa saya nonton film dengan teman.*
+- A：田中さんのサッカーの試合に行きますか？B：もちろんです。 — *A: Mau nonton pertandingan sepak bola Tanaka-san? B: Tentu saja.*
 
-### 12.4 V-ましょう — ayo …
+### 12.3 V-ませんか？ — Maukah ...? (mengajak)
 
-Mengajak atau menyetujui ajakan.
+Mengajak seseorang. Ubah akhir bentuk マス menjadi ～ませんか？ dengan intonasi naik. Di bab ini hanya dibahas 行きませんか？. Menolak dengan halus: ～はちょっと….
 
 **Rumus:**
-- KK bentuk ます（ます → ましょう）
+- KK-ます → KK-ませんか？
 
 **Contoh:**
-- 3時に駅で会いましょう。 — *Ayo bertemu di stasiun pukul 3.*
-- A：いっしょに行きませんか。B：いいですね。行きましょう。 — *A: Mau pergi bareng? B: Boleh. Ayo pergi.*
+- いっしょに行きませんか？ — *Maukah pergi bersama?*
+- A：これから、昼ご飯に行きます。いっしょに行きませんか？B：いいですね。 — *A: Saya mau makan siang. Mau ikut? B: Ya, mau.*
+- A：日曜日、いっしょに買い物に行きませんか？B：すみません。日曜日はちょっと…。A：そうですか。じゃあ、また今度。 — *A: Hari Minggu mau belanja bareng? B: Maaf, hari Minggu tidak bisa. A: Oh, begitu. Lain kali, ya.*
 
-### 12.5 V-に行きます — pergi untuk …
+### 12.4 V-ましょう — Ayo ... / mari ...
 
-Menyatakan maksud kepergian.
+Menyarankan melakukan sesuatu bersama. Di bab ini dipakai untuk mengiyakan ajakan (行きましょう) atau mengusulkan lain kali setelah ajakan ditolak (また今度行きましょう). Juga untuk mendorong orang lain: 始めましょう (mari mulai), 休みましょう (mari istirahat).
 
 **Rumus:**
-- KK bentuk ます dicoret + に行きます
+- KK-ます → KK-ましょう
 
 **Contoh:**
-- 週末、服を買いに行きます。 — *Akhir pekan saya pergi membeli baju.*
-- 駅へ友だちを迎えに行きます。 — *Saya pergi ke stasiun untuk menjemput teman.*
+- また今度行きましょう。 — *Lain kali pergi lagi, yuk.*
+- A：今度、みんなで、ハイキングに行きませんか？B：いいですね。行きましょう。 — *A: Nanti mau ikut hiking bareng? B: Boleh. Ayo!*
+- A：明日、みんなで、ご飯に行きませんか？B：明日はちょっと…。A：そうですか。じゃあ、また今度行きましょう。 — *A: Besok mau makan bareng? B: Besok tidak bisa. A: Oh, begitu. Lain kali, ya!*
+
+### 12.5 V-に 行きます — Pergi untuk ...
+
+Menyatakan tujuan pergi dengan kata kerja; di bab ini untuk mengajak: V-に行きませんか？. Buang ます dari bentuk マス lalu tambah に: 食べます → 食べに. Sama dengan pola N に行きます, tapi kata bendanya diganti kata kerja. Yang sering dipakai: 食べに行く (pergi makan), 見に行く (pergi menonton), 聞きに行く (pergi mendengarkan). 飲みに行く artinya pergi minum minuman beralkohol.
+
+**Rumus:**
+- KK-ます（buang ます）＋ に ＋ 行きます
+
+**Contoh:**
+- みんなで、いっしょに焼肉を食べに行きませんか？ — *Mau pergi makan yakiniku bareng-bareng?*
+- A：金曜日の夜、ジャズを聞きに行きませんか？B：いいですね。 — *A: Jumat malam mau pergi dengar jazz? B: Ya, mau.*
+- A：今晩、飲みに行きませんか？B：すみません。今晩はだめです。 — *A: Malam ini mau pergi minum? B: Maaf, malam ini tidak bisa.*
 
 ## Bab 13
 
-### 13.1 この【kendaraan】は【tempat】に行きますか — apakah … ini ke …?
+### 13.1 この【kendaraan】は【tempat】に 行きますか？ — Apakah (kendaraan) ini ke ...?
 
-Memastikan tujuan bus atau kereta.
-
-**Rumus:**
-- この + KB + は + tempat + に行きますか
-
-**Contoh:**
-- このバスは市役所に行きますか。 — *Apakah bus ini ke balai kota?*
-- すみません、この電車は大阪に行きますか。 — *Permisi, apakah kereta ini ke Osaka?*
-
-### 13.2 ここは【tempat】ですか — apakah ini …?
-
-Memastikan lokasi, misalnya saat di kendaraan.
+Menanyakan tujuan kendaraan; di bab ini untuk memastikan apakah bus/kereta menuju tempat yang ingin dituju. この (ini) ditaruh sebelum kata benda (このバス) untuk menunjuk sesuatu di depan pembicara. に (空港に) menunjuk tempat tujuan.
 
 **Rumus:**
-- ここは + tempat + ですか
+- この ＋ kendaraan ＋ は ＋ tempat ＋ に ＋ 行きますか？
 
 **Contoh:**
-- ここは中央駅ですか。 — *Apakah ini Stasiun Chuo?*
-- すみません、ここは市役所ですか。 — *Permisi, apakah ini balai kota?*
+- このバスは、空港に行きますか？ — *Apakah bus ini menuju bandara?*
+- A：このバスは、マリンシティに行きますか？B：ええ、行きますよ。 — *A: Bus ini ke Marine City? B: Ya, benar.*
+- A：この電車は、東新宿に行きますか？B：あー、ちょっとわかりません。 — *A: Kereta ini ke Higashi-Shinjuku? B: Wah, saya kurang tahu.*
 
-### 13.3 【kendaraan】で来ます — datang naik …
+**Tabel: Kegunaan partikel に (Bab 4–13)**
 
-Menyebut sarana transportasi.
+| Fungsi | Contoh |
+|---|---|
+| tempat tinggal | 東京に住んでいます。（Bab 4） |
+| tempat keberadaan | 1階に部屋が4つあります。（Bab 7）／山田さんは、食堂にいます。（Bab 8） |
+| waktu | 5時に起きます。（Bab 9） |
+| tujuan | 明日の忘年会に行きますか？／今晩、飲みに行きませんか？（Bab 12） |
+| tempat tujuan | このバスは、空港に行きますか？（Bab 13） |
+
+### 13.2 ここは【tempat】ですか？ — Apakah di sini ...? / Ini di mana?
+
+Menanyakan tempat; di bab ini untuk memastikan nama halte/stasiun saat berada di bus atau kereta. ここ (di sini) untuk tempat sekarang; 次 (berikutnya) untuk pemberhentian berikutnya.
 
 **Rumus:**
-- KB kendaraan + で + 行きます / 来ます
-- 歩いて + 行きます
+- ここは ＋ tempat ＋ ですか？／ここは、どこですか？
+- 次は ＋ tempat ＋ ですか？
 
 **Contoh:**
-- 会社へは自転車で来ます。 — *Ke kantor saya naik sepeda.*
-- 会社へは歩いて行きます。 — *Ke kantor saya jalan kaki.*
+- ここは、どこですか？ — *Ini di mana, ya?*
+- A：すみません。ここは、どこですか？B：大月です。終点です。 — *A: Maaf, sekarang di mana? B: Ootsuki. Pemberhentian terakhir.*
+- A：あのう、次は、小倉ですか？B：いえ、次は、西小倉です。小倉は、その先です。 — *A: Ehm, berikutnya Kokura? B: Bukan, berikutnya Nishi-Kokura. Kokura sesudahnya.*
 
-### 13.4 どうやって 行きますか — Naik apa / bagaimana cara ke ...?
+### 13.3 【kendaraan】で 来ます — Datang naik ...
 
-Menanyakan cara/rute ke suatu tempat. Dijawab dengan kendaraan で atau 歩いて.
+Menyatakan alat transportasi. で = alat atau cara (バイクで = naik motor). Untuk jalan kaki pakai bentuk テ dari 歩く: 歩いて. Menanyakan cara: どうやって (bagaimana) atau 何で (naik apa). Untuk menuju suatu tempat pakai 行く: どうやって行きますか？
 
 **Rumus:**
-- (tempat まで／へ) ＋ どうやって ＋ 行きますか
+- kendaraan ＋ で ＋ 来ます／行きます
+- jalan kaki: 歩いて ＋ 来ます／行きます
+- どうやって／何で ＋ 来ますか？／行きますか？
 
 **Contoh:**
-- A：会社まで、どうやって行きますか。B：バスで行きます。 — *A: Ke kantor naik apa? B: Naik bus.*
-- 駅までどうやって行きますか。 — *Ke stasiun lewat mana/naik apa?*
+- バイクで来ます。 — *Saya datang naik motor.*
+- A：家から会社まで、どうやって来ますか？B：バスと電車で来ます。 — *A: Dari rumah ke kantor naik apa? B: Naik bus dan kereta.*
+- A：学校まで、何で来ますか？B：毎日、歩いて来ます。 — *A: Ke sekolah naik apa? B: Setiap hari jalan kaki.*
+- A：ここから空港まで、どうやって行きますか？B：30番のバスで行きます。 — *A: Dari sini ke bandara bagaimana caranya? B: Naik bus nomor 30.*
 
-### 13.5 Nに乗ります／で降ります／に乗り換えます — naik ／ turun di ／ pindah ke
+**Tabel: Kegunaan partikel で**
 
-Menjelaskan atau memahami rute perjalanan.
+| Fungsi | Contoh |
+|---|---|
+| tempat aksi/kegiatan | 公園で夫とテニスをします。 |
+| cara/alat | 家から会社までバスで来ます。 |
+
+### 13.4 【waktu/periode】かかります — Makan waktu ...
+
+Menyatakan lamanya waktu; di bab ini waktu tempuh rumah ↔ tempat kerja. ～時 = pukul, ～時間 = ... jam (lamanya). ～分 bisa untuk keduanya: 7時10分 (pukul 7.10), 10分かかります (10 menit). Bertanya lama: どのぐらい／どのくらい (berapa lama). ぐらい = kira-kira. かかります (bentuk マス dari かかる) = waktu/uang yang diperlukan; bisa disederhanakan jadi です. Lamanya waktu juga bisa dipakai dengan kata kerja lain: 毎日、7時間寝ます.
 
 **Rumus:**
-- kendaraan + に + 乗ります
-- tempat + で + 降ります
-- kendaraan tujuan + に + 乗り換えます
+- waktu ＋（ぐらい）＋ かかります
+- どのぐらい、かかりますか？
+- ～時（pukul）≠ ～時間（selama）
 
 **Contoh:**
-- 次の駅で降りて、バスに乗り換えます。 — *Turun di stasiun berikutnya lalu pindah ke bus.*
-- 東京駅で地下鉄に乗り換えます。 — *Di Stasiun Tokyo pindah ke kereta bawah tanah.*
+- 1時間半かかります。 — *Membutuhkan waktu 1,5 jam.*
+- A：家から会社まで、どのぐらい、かかりますか？B：自転車で20分、車で10分です。 — *A: Dari rumah ke kantor berapa lama? B: Naik sepeda 20 menit, naik mobil 10 menit.*
+- A：ここから空港まで、どのぐらい、かかりますか？B：バスで1時間ぐらいかかります。 — *A: Dari sini ke bandara berapa lama? B: Naik bus kira-kira 1 jam.*
 
-### 13.6 【lama】かかります — makan waktu …
+### 13.5 【kendaraan】に 乗ります／【tempat】で 降ります／乗り換えます — Naik / turun / pindah (kendaraan)
 
-Menyebut durasi. Kata tanyanya どのぐらい.
+Menjelaskan rute perjalanan. 乗る (naik): kendaraan ＋ に. 降りる (turun): tempat ＋ で, kendaraan ＋ を. 乗り換える (pindah/transit): tempat ＋ で, kendaraan baru ＋ に. (Slide 文法ノート ⑤ tidak ada di PPT; disusun dari latihan 形に注目 bab ini.)
 
 **Rumus:**
-- lama waktu + かかります
+- kendaraan ＋ に ＋ 乗ります
+- tempat ＋ で ＋ kendaraan ＋ を ＋ 降ります
+- tempat ＋ で ＋ kendaraan ＋ に ＋ 乗り換えます
 
 **Contoh:**
-- 駅まで15分かかります。 — *Ke stasiun 15 menit.*
-- A：会社まで、どのぐらいかかりますか。B：30分ぐらいかかります。 — *A: Ke kantor makan waktu berapa lama? B: Sekitar 30 menit.*
+- ここから、12番のバスに乗ります。 — *Dari sini naik bus nomor 12.*
+- バスセンターで、バスを降ります。5番のバスに乗り換えます。 — *Turun dari bus di Bus Center. Pindah ke bus nomor 5.*
+- さくら駅で、東西線に乗り換えます。 — *Di Stasiun Sakura pindah ke jalur Touzai.*
 
-### 13.7 【tempat】から【tempat】まで — dari … sampai …
+### 13.6 【tempat】から【tempat】まで — Dari ... sampai ...
 
-Menyebut rentang perjalanan.
+Menyatakan rentang jarak; di bab ini menjelaskan perjalanan dari satu tempat ke tempat lain. Dengan kata benda tempat, から = titik awal, まで = titik akhir. (Untuk waktu lihat Bab 9.)
 
 **Rumus:**
-- tempat + から + tempat + まで
+- tempat1 ＋ から ＋ tempat2 ＋ まで
 
 **Contoh:**
-- うちから会社まで歩きます。 — *Dari rumah ke kantor saya jalan kaki.*
-- 駅から会社までバスで行きます。 — *Dari stasiun ke kantor saya naik bus.*
-
-> Catatan: Ulasan Bab 9 (～から～まで) dipakai untuk tempat.
+- ここから新みなと駅まで、電車に乗ります。 — *Naik kereta dari sini sampai Stasiun Shin-Minato.*
+- A：空港からホテルまで、どうやって行きますか？B：シャトルバスに乗ってください。 — *A: Dari bandara ke hotel bagaimana caranya? B: Silakan naik shuttle bus.*
 
 ## Bab 14
 
-### 14.1 【tempat】にNはありますか — apakah di … ada N?
+### 14.1 【tempat】に N（は）ありますか？ — Di ... ada N?
 
-Mencari fasilitas.
-
-**Rumus:**
-- tempat + に + KB + はありますか
-
-**Contoh:**
-- この近くにATMはありますか。 — *Di dekat sini ada ATM?*
-- すみません、この近くに病院はありますか。 — *Permisi, di dekat sini ada rumah sakit?*
-
-### 14.2 N は どこですか — N di mana?
-
-Menanyakan letak tempat/fasilitas. Bentuk lebih sopan: どちらですか.
+Menanyakan adanya sesuatu; di bab ini dengan この近くに (di dekat sini) untuk mencari tempat seperti minimarket atau ATM. Untuk menanyakan lokasi lebih langsung: ～は、どこにありますか？／～は、どこですか？
 
 **Rumus:**
-- KB ＋ は ＋ どこですか／どちらですか
+- tempat ＋ に ＋ KB ＋（は）＋ ありますか？
+- KB ＋ は、どこにありますか？／どこですか？
 
 **Contoh:**
-- すみません、トイレはどこですか。 — *Permisi, toilet di mana?*
-- A：駅はどこですか。B：あそこです。 — *A: Stasiun di mana? B: Di sana.*
+- この近くに、コンビニはありますか？ — *Apakah ada minimarket di dekat sini?*
+- A：すみません。この近くに、ATMはありますか？B：ええ、この先にありますよ。 — *A: Maaf, ada ATM di dekat sini? B: Ya, ada di depan situ.*
+- A：あのう、自動販売機は、どこにありますか？B：あっちです。 — *A: Ehm, mesin penjual otomatis di mana? B: Di sana.*
+- A：あのう、トイレは、どこですか？B：この奥です。 — *A: Ehm, toilet di mana? B: Di dalam sana.*
 
-### 14.3 Nの【posisi】にいます — saya ada di (posisi) N
+### 14.2 N の【posisi 位置】に います — (Saya) ada di (depan/samping/...) N
 
-Memberi tahu posisi lewat telepon.
+Menjelaskan secara rinci posisi seseorang; di bab ini memberi tahu di mana kita berada saat janjian bertemu. Pakai nama tempat sebagai patokan (改札 gerbang tiket, コンビニ, インフォメーション) lalu posisinya: ～の前／横／中／後ろ (depan/samping/dalam/belakang). Akhir kalimat ～にいます atau disederhanakan ～です.
 
 **Rumus:**
-- KB + の + posisi + にいます
+- KB ＋ の ＋ 前・横・中・後ろ ＋ に ＋ います／です
 
 **Contoh:**
-- 今、コンビニの前にいます。 — *Sekarang saya di depan minimarket.*
-- 今、駅の改札の前にいます。 — *Sekarang saya di depan gerbang tiket stasiun.*
+- 今、改札の前にいます。 — *Sekarang saya di depan gerbang tiket.*
+- A：今、どこにいますか？B：コンビニの中にいます。 — *A: Sekarang di mana? B: Di dalam minimarket.*
+- A：あのう、今、どこですか？B：インフォメーションの前です。 — *A: Ehm, sekarang di mana? B: Di depan bagian informasi.*
 
-### 14.4 ナAなN／イAいN ですね — N yang …, ya
+### 14.3 ナA-な N／イA-い N ですね — N yang ..., ya (kesan)
 
-Mengomentari pemandangan atau tempat.
+Menyatakan kesan tentang tempat. Kata sifat yang menerangkan kata benda ditaruh di depannya: ナA ＋ な ＋ N (にぎやかな通り), イA-い ＋ N (広い公園). 大きい dan 小さい adalah イA, tapi bisa juga 大きな／小さな ＋ N. Hati-hati: きれい adalah ナA → きれいな～.
 
 **Rumus:**
-- KSな + な + KB
-- KSい + KB
+- ナA ＋ な ＋ KB ＋ ですね
+- イA-い ＋ KB ＋ ですね
 
 **Contoh:**
-- きれいな公園ですね。 — *Tamannya indah, ya.*
-- 大きい建物ですね。 — *Gedungnya besar, ya.*
+- にぎやかな通りですね。 — *Jalannya ramai, ya.*
+- 広い公園ですね。 — *Tamannya luas, ya.*
+- A：ここは、中央公園です。B：わあ、きれいな公園ですね。 — *A: Ini Taman Chuuoo. B: Wah, taman yang indah, ya.*
+- A：あそこに、古い建物がありますね。何ですか？B：銀行です。 — *A: Di sana ada bangunan tua, ya. Itu apa? B: Bank.*
+
+**Tabel: Kata sifat ナ dan イ**
+
+| Jenis | Akhir kalimat (positif) | Akhir kalimat (negatif) | Menerangkan KB |
+|---|---|---|---|
+| ナA | にぎやかです | にぎやかじゃないです（じゃありません） | にぎやかな通り |
+| イA | 広いです／いいです | 広くないです（くありません）／よくないです | 広い公園／大きい・大きな建物 |
+
+_ナA: きれい, にぎやか, 静か, 有名. イA: 広い, せまい, 高い, 低い, 古い, 新しい, うるさい, きたない, いい, 大きい, 小さい._
 
 ## Bab 15
 
-### 15.1 Nがほしいんですが — saya ingin N…
+### 15.1 N が ほしいんですが — Saya ingin/perlu N, ...
 
-Membuka permintaan, misalnya bertanya tempat membeli barang.
-
-**Rumus:**
-- KB + がほしいんですが
-
-**Contoh:**
-- 傘がほしいんですが、どこで買えますか。 — *Saya mau beli payung, belinya di mana?*
-- Tシャツがほしいんですが…。 — *Saya ingin (beli) kaos...*
-
-### 15.2 ナAですね／イAいですね／ナA！／イAい！ — …, ya! ／ …!
-
-Mengomentari barang.
+Menyampaikan bahwa kita menginginkan sesuatu sambil meminta saran/respons; di bab ini untuk menanyakan tempat yang menjual barang yang dicari. ～んですが = menjelaskan keadaan diri dan meminta respons. Objek ほしい ditandai が (seperti 好き). Hafalkan ～がほしいんですが sebagai frasa. Menanyakan toko: どこで買えますか？ (買えます = bisa membeli; bentuk potensial dipelajari di 初級2, hafalkan saja). Menanyakan lokasi gerai ke pegawai: どこですか？／どこにありますか？／何階ですか？, atau cukup ～がほしいんですが….
 
 **Rumus:**
-- KS + ですね（sopan）
-- KS saja（seruan）
+- KB ＋ が ＋ ほしいんですが、どこで買えますか？
+- KB ＋ が ＋ ほしいんですが、どこにありますか？
+- KB ＋ が ＋ ほしいんですが…
 
 **Contoh:**
-- このかばん、かわいいですね。 — *Tas ini lucu, ya.*
-- わあ、すてき！ — *Wah, keren!*
+- 電池がほしいんですが、どこで買えますか？ — *Saya perlu baterai. Di mana bisa membelinya?*
+- 延長コードがほしいんですが…。 — *Saya perlu sambungan kabel...*
+- A：ドライバーがほしいんですが、どこで買えますか？B：ホームセンターにありますよ。 — *A: Saya perlu obeng. Di mana bisa beli? B: Di home center ada.*
+- 客：ドライヤーがほしいんですが、どこにありますか？店員：3階でございます。 — *Pelanggan: Saya perlu pengering rambut. Ada di sebelah mana? Pegawai: Di lantai 3.*
+- 客：すみません。USBメモリがほしいんですが…。店員：あちらです。ご案内します。 — *Pelanggan: Maaf, saya mencari USB... Pegawai: Di sebelah sana. Mari saya antarkan.*
+
+### 15.2 ナA-ですね／イA-いですね／ナA！／イA-い！ — ... ya! / ...! (kesan)
+
+Menyatakan kesan; di bab ini kesan tentang barang saat berbelanja. Saat bicara dengan orang lain, ね sering ditambahkan untuk meminta persetujuan: ～ですね. Bisa juga ungkapan singkat tanpa ですね: かわいい！, すてき！. ～ですね hanya untuk bicara dengan orang lain, tidak dipakai saat bicara pada diri sendiri.
+
+**Rumus:**
+- ナA ＋ ですね／イA-い ＋ ですね（ke lawan bicara）
+- ナA！／イA-い！（seruan singkat）
+
+**Contoh:**
+- このコート、おしゃれですね。 — *Mantel ini keren, ya.*
+- この傘、おもしろいですね。 — *Payung ini menarik, ya.*
+- このバッグ、かわいい！ — *Tas ini lucu!*
+- A：この帽子、どう？B：えー、ちょっと変ですね。 — *A: Topi ini gimana? B: Hmm, agak aneh, ya.*
+- A：このシャツ、かっこいい！B：本当。それに、安いですね。 — *A: Kemeja ini keren! B: Iya! Selain itu murah, ya.*
 
 ## Bab 16
 
-### 16.1 これ／それ／あれ（は）いくらですか — ini/itu berapa?
+### 16.1 これ／それ／あれ（は）いくらですか？ — Ini / itu / yang di sana berapa harganya?
 
-Menanyakan harga.
-
-**Rumus:**
-- これ / それ / あれ +（は）+ いくらですか
-
-**Contoh:**
-- すみません、これはいくらですか。 — *Permisi, ini berapa?*
-- A：それはいくらですか。B：1500円です。 — *A: Itu berapa? B: 1500 yen.*
-
-### 16.2 この／その／あのN — N ini/itu
-
-Menunjuk barang tertentu.
+Menunjuk barang dan menanyakan harganya. これ, それ, あれ adalah kata tunjuk benda; seperti ここ／そこ／あそこ (Bab 8), pilihannya tergantung posisi: これ = dekat pembicara, それ = dekat pendengar, あれ = jauh dari keduanya. いくら = berapa (harga).
 
 **Rumus:**
-- この / その / あの + KB
+- これ／それ／あれ ＋（は）＋ いくらですか？
 
 **Contoh:**
-- そのくつを見せてください。 — *Tolong perlihatkan sepatu itu.*
-- あのかばんはいくらですか。 — *Tas itu (yang di sana) berapa?*
+- これ、いくらですか？ — *Ini berapa harganya?*
+- 客：あれは、いくらですか？店員：ジャケットですか？15,000円です。 — *Pelanggan: Itu berapa? Pegawai: Jaket, ya? 15.000 yen.*
+- A：これ、かわいいですね。B：本当ですね。 — *A: Ini lucu, ya? B: Iya, lucu banget.*
+- A：それ、いいですね。サウスフェースのバッグ。B：あ、これですか？誕生日のプレゼントです。 — *A: Itu bagus, ya. Tas South Face. B: Oh, ini? Ini hadiah ulang tahun.*
 
-### 16.3 【jumlah】ずつ — masing-masing …
+### 16.2 この／その／あの N — N ini / itu / yang di sana
 
-Memesan beberapa jenis dengan jumlah sama.
+Kalau kata tunjuk ditaruh SEBELUM kata benda, pakai この, その, あの (bukan これ, それ, あれ). Di bab ini untuk menunjuk produk tertentu dan menanyakan harganya.
 
 **Rumus:**
-- jumlah + ずつ
+- この／その／あの ＋ KB
 
 **Contoh:**
-- りんごとみかんを3つずつください。 — *Minta apel dan jeruk masing-masing tiga.*
-- A4の紙と封筒を10枚ずつください。 — *Minta kertas A4 dan amplop masing-masing 10 lembar.*
+- そのカレンダー、いくらですか？ — *Berapa harga kalender itu?*
+- 客：あのバッグはいくらですか？店員：あれは、6,800円です。 — *Pelanggan: Tas yang di sana berapa? Pegawai: Itu 6.800 yen.*
+- 客：すみません。その時計を見せてください。店員：はい。少々お待ちください。 — *Pelanggan: Maaf, saya mau lihat jam itu. Pegawai: Baik. Mohon tunggu sebentar.*
+- 客：このお菓子、おいしいですか？店員：もちろんです。 — *Pelanggan: Kue ini enak? Pegawai: Tentu saja.*
+
+> Catatan: Kalau pembicara dan pendengar berdekatan: こ = dekat keduanya, そ = agak jauh, あ = jauh dari keduanya.
+
+**Tabel: Kata tunjuk こ・そ・あ**
+
+|  | Benda | Benda/orang | Tempat | Arah | Arah (kasual) |
+|---|---|---|---|---|---|
+| こ (dekat pembicara) | これ | この N | ここ | こちら | こっち |
+| そ (dekat pendengar) | それ | その N | そこ | そちら | そっち |
+| あ (jauh dari keduanya) | あれ | あの N | あそこ | あちら | あっち |
+| ど (tanya) | どれ | どの N | どこ | どちら | どっち |
+
+_こっち/そっち/あっち = ragam kasual dari こちら/そちら/あちら._
+
+### 16.3 【kuantitas】ずつ — Masing-masing ...
+
+Menyatakan kuantitas saat berbelanja. Kalau membeli beberapa barang dengan jumlah yang sama, tambahkan ずつ setelah jumlah: ケーキとチーズケーキ、2個ずつ = 2 kue coklat dan 2 kue keju. ～個 adalah satuan untuk benda kecil.
+
+**Rumus:**
+- KB1 と KB2、jumlah ＋ ずつ ＋ お願いします／ください
+
+**Contoh:**
+- チョコレートケーキとチーズケーキ、2個ずつお願いします。 — *Saya ingin kue coklat dan kue keju, masing-masing 2 buah.*
+- 客：昆布と、たらこと、梅、3つずつください。店員：はい、かしこまりました。 — *Pelanggan: Minta kombu, tarako, dan plum, masing-masing tiga. Pegawai: Baik.*
+- 客：鶏肉と牛肉、300gずつお願いします。店員：はい。少々お待ちください。 — *Pelanggan: Daging ayam dan daging sapi masing-masing 300 g. Pegawai: Baik, mohon tunggu.*
 
 ## Bab 17
 
-### 17.1 V-ました／V-ませんでした — sudah … ／ tidak … (lampau)
+### 17.1 V-ました／V-ませんでした — Sudah ... / tidak ... (lampau)
 
-Menceritakan kejadian yang sudah lewat.
-
-**Rumus:**
-- ます → ました
-- ます → ませんでした
-
-**Contoh:**
-- きのうは映画を見ました。 — *Kemarin saya menonton film.*
-- 昨日はどこへも行きませんでした。 — *Kemarin saya tidak ke mana-mana.*
-
-### 17.2 N は どうでしたか — Bagaimana (kesan) ...?
-
-Menanyakan kesan tentang hal yang sudah lewat. Dijawab dengan kata sifat bentuk lampau.
+Menyatakan hal yang terjadi di masa lampau; di bab ini kegiatan saat hari libur. Positif: ～ます → ～ました. Negatif: ～ません → ～ませんでした. Kala kata kerja ada 2: lampau, dan non-lampau (kebiasaan/fakta sekarang serta masa depan).
 
 **Rumus:**
-- KB ＋ は ＋ どうでしたか
+- KK-ます → KK-ました
+- KK-ません → KK-ませんでした
 
 **Contoh:**
-- A：旅行はどうでしたか。B：とても楽しかったです。 — *A: Liburannya bagaimana? B: Seru sekali.*
-- A：お祭りはどうでしたか。B：にぎやかでした。 — *A: Festivalnya bagaimana? B: Ramai.*
+- 週末は、何もしませんでした。家でゆっくりしました。 — *Akhir pekan saya tidak melakukan apa pun. Hanya bersantai di rumah.*
+- 土日は、ジムで運動しました。 — *Sabtu dan Minggu saya berolahraga di gym.*
+- A：週末は、何をしましたか？B：家でテレビを見ました。 — *A: Akhir pekan ngapain? B: Menonton TV di rumah.*
 
-### 17.3 何も／どこにも V-ませんでした — tidak … apa pun ／ tidak … ke mana pun
+**Tabel: Kata kerja: non-lampau dan lampau**
 
-どこにも dan どこへも sama-sama dipakai untuk "ke mana pun".
+|  | Non-lampau | Lampau |
+|---|---|---|
+| Positif | V-ます：テレビを見ます。 | V-ました：テレビを見ました。 |
+| Negatif | V-ません／V-ないです：テレビは、見ません。 | V-ませんでした：テレビは、見ませんでした。 |
+
+### 17.2 何も／どこにも V-ませんでした — Tidak ... apa pun / tidak ke mana pun
+
+Menegaskan kalimat negatif; di bab ini untuk menjawab pertanyaan tentang kegiatan hari libur. 何も ＋ KK negatif = tidak melakukan apa pun. どこにも ＋ 行く negatif = tidak pergi ke mana pun.
 
 **Rumus:**
-- 何も + KK negatif
-- どこにも + KK negatif
+- 何も ＋ KK-ませんでした
+- どこにも ＋ 行きませんでした
 
 **Contoh:**
-- 日曜日は何もしませんでした。 — *Hari Minggu saya tidak melakukan apa-apa.*
-- A：週末、何をしましたか。B：何もしませんでした。 — *A: Akhir pekan ngapain? B: Nggak ngapa-ngapain.*
+- 週末は、何もしませんでした。 — *Akhir pekan saya tidak melakukan apa pun.*
+- 私は、どこにも行きませんでした。 — *Saya tidak pergi ke mana pun.*
+- A：休みは、何をしましたか？B：何もしませんでした。家でゆっくりしました。 — *A: Hari libur ngapain? B: Nggak ngapa-ngapain. Santai di rumah.*
+- A：連休は、どこに行きましたか？B：どこにも行きませんでした。家で本を読みました。 — *A: Libur panjang ke mana? B: Tidak ke mana-mana. Membaca buku di rumah.*
 
-> Catatan: Ingat: 何も／どこにも selalu dengan bentuk negatif.
+> Catatan: 何も／どこにも selalu dengan bentuk negatif.
 
-### 17.4 ナAでした／イAかったです — dulu/tadi …
+### 17.3 ナA-でした／イA-かったです — (Kesan) ... (lampau)
 
-Menyampaikan kesan lampau. Salah: ✕楽しいでした.
+Menyatakan kesan tentang hal di masa lampau; di bab ini kesan tentang kegiatan hari libur. ナA: ～です → ～でした. イA: ～いです → ～かったです. Khusus いい → よかったです. Menanyakan kesan: どうでしたか？
 
 **Rumus:**
-- KSな + でした
-- KSい（い → かった） + です
+- ナA ＋ でした
+- イA-い → かったです（いい → よかったです）
+- KB ＋ は、どうでしたか？
 
 **Contoh:**
-- 旅行は楽しかったです。 — *Perjalanannya menyenangkan.*
-- お祭りはにぎやかでした。 — *Festivalnya ramai.*
+- 「ゴジラ」は、まあまあでした。 — *Film Godzilla lumayan.*
+- 国際フェスティバルは、とても楽しかったです。 — *Festival internasional sangat menyenangkan.*
+- A：テストはどうでしたか？B：とても大変でした。 — *A: Bagaimana tesnya? B: Sangat sulit.*
+- A：休みは、どうでしたか？B：ハイキングに行きました。とても、よかったです。 — *A: Bagaimana liburannya? B: Saya pergi hiking. Seru sekali.*
+- A：映画は、おもしろかったですか？B：いえ、いまいちでした。 — *A: Filmnya seru? B: Tidak, biasa saja.*
 
-**Tabel: KSい: sopan dan biasa**
+### 17.4 N でした — (Waktu itu) N
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| あつい（丁寧） | あついです | あつかったです | あつくないです | あつくなかったです |
-| あつい（普通） | あつい | あつかった | あつくない | あつくなかった |
-
-**Tabel: KSな: sopan dan biasa**
-
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| きれい（丁寧） | きれいです | きれいでした | きれいじゃないです | きれいじゃなかったです |
-| きれい（普通） | きれいだ | きれいだった | きれいじゃない | きれいじゃなかった |
-
-### 17.5 Nでした — dulu/tadi N
-
-Kalimat kata benda bentuk lampau.
+Kalimat kata benda bentuk lampau, untuk kejadian di masa lampau: ～です → ～でした.
 
 **Rumus:**
-- KB + でした
+- KB ＋ でした
 
 **Contoh:**
-- きのうは雨でした。 — *Kemarin hujan.*
-- 昨日は休みでした。 — *Kemarin libur.*
+- とてもいい天気でした。 — *Cuacanya sangat bagus.*
+- 昨日は、父の誕生日でした。みんなで、ケーキを食べました。 — *Kemarin ulang tahun ayah saya. Kami makan kue bersama.*
+- カラオケに行きました。でも、店は休みでした。 — *Saya pergi ke karaoke. Tapi tempatnya tutup.*
+- A：天気はどうでしたか？B：雨でした。 — *A: Bagaimana cuacanya? B: Hujan.*
 
-**Tabel: KB: sopan dan biasa（4 bentuk）**
+### 17.5 N／ナA-じゃなかったです、イA-くなかったです — Tidak ... (lampau negatif)
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| ひと（丁寧） | ひとです | ひとでした | ひとじゃないです／ひとじゃありません | ひとじゃなかったです／ひとじゃありませんでした |
-| かばん（丁寧） | かばんです | かばんでした | かばんじゃないです | かばんじゃなかったです |
-| ひと（普通） | ひとだ | ひとだった | ひとじゃない | ひとじゃなかった |
-
-### 17.6 Nじゃなかったです／ナAじゃなかったです／イAくなかったです — tadinya bukan/tidak …
-
-Negatif lampau. Bentuk rapi: ～じゃありませんでした.
+Kalimat kata benda atau kata sifat bentuk lampau negatif; di bab ini untuk kesan/komentar tentang kejadian lampau. KB dan ナA: ～じゃないです → ～じゃなかったです. イA: ～くないです → ～くなかったです. なかったです bisa diganti ありませんでした: N-じゃありませんでした, ナA-じゃありませんでした, イA-くありませんでした.
 
 **Rumus:**
-- KB・KSな + じゃなかったです
-- KSい（い → くなかった） + です
+- KB／ナA ＋ じゃなかったです（じゃありませんでした）
+- イA-い → くなかったです（くありませんでした）
 
 **Contoh:**
-- テストは難しくなかったです。 — *Ujiannya tidak sulit.*
-- 昨日は休みじゃなかったです。 — *Kemarin bukan hari libur.*
+- お客さんは、あまり多くなかったです。 — *Pengunjungnya tidak begitu banyak.*
+- 温泉に入りました。でも、露天風呂じゃなかったです。 — *Saya berendam di onsen, tapi bukan onsen outdoor.*
+- A：富士山に登りました。B：すごいですね。大変でしたか？A：いえ、あまり大変じゃなかったです。 — *A: Saya mendaki Gunung Fuji. B: Hebat. Sulit? A: Tidak, tidak begitu sulit.*
+- A：料理は、どうでしたか？B：あまりおいしくなかったです。 — *A: Bagaimana masakannya? B: Tidak begitu enak.*
 
-**Tabel: KB: sopan dan biasa（4 bentuk）**
+**Tabel: Bentuk lampau**
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| ひと（丁寧） | ひとです | ひとでした | ひとじゃないです／ひとじゃありません | ひとじゃなかったです／ひとじゃありませんでした |
-| かばん（丁寧） | かばんです | かばんでした | かばんじゃないです | かばんじゃなかったです |
-| ひと（普通） | ひとだ | ひとだった | ひとじゃない | ひとじゃなかった |
+|  | Positif | Negatif |
+|---|---|---|
+| KB | Nでした：天気は雨でした。 | Nじゃなかったです（Nじゃありませんでした）：昨日は、休みじゃなかったです。 |
+| ナA | ナA-でした：京都は、とてもきれいでした。 | ナA-じゃなかったです（じゃありませんでした）：海は、あまりきれいじゃなかったです。 |
+| イA | イA-かったです：旅行は、とても楽しかったです。 | イA-くなかったです（くありませんでした）：旅行は、あまり楽しくなかったです。 |
+| KK | V-ました：京都へ行きました。 | V-ませんでした：休みは、何もしませんでした。 |
 
-**Tabel: KSい: sopan dan biasa**
+**Tabel: Rangkuman kata tanya 入門**
 
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| あつい（丁寧） | あついです | あつかったです | あつくないです | あつくなかったです |
-| あつい（普通） | あつい | あつかった | あつくない | あつくなかった |
-
-**Tabel: KSな: sopan dan biasa**
-
-| Kata | Positif | Positif lampau | Negatif | Negatif lampau |
-|---|---|---|---|---|
-| きれい（丁寧） | きれいです | きれいでした | きれいじゃないです | きれいじゃなかったです |
-| きれい（普通） | きれいだ | きれいだった | きれいじゃない | きれいじゃなかった |
+| Kata tanya | Arti | Contoh |
+|---|---|---|
+| いくつ | umur / berapa buah | おいくつですか？（Bab 4）／枝豆、いくつですか？（Bab 6） |
+| いくら | berapa harga | これ、いくらですか？（Bab 16） |
+| いつ | kapan | ご飯、いつがいいですか？（Bab 9） |
+| だれ | siapa | これ、だれですか？（Bab 4） |
+| どう | bagaimana | 家はどうですか？（Bab 7）／映画はどうでしたか？（Bab 17） |
+| どうして | mengapa | どうしてですか？（Bab 18） |
+| どうやって | bagaimana caranya | 会社まで、どうやって来ますか？（Bab 13） |
+| どこ | di mana | どこに住んでいますか？（Bab 4） |
+| どちら | di mana (sopan) | どちらからですか？（Bab 3） |
+| どのぐらい | berapa lama | 空港まで、どのぐらいかかりますか？（Bab 13） |
+| どんな | seperti apa | どんなスポーツが好きですか？（Bab 11） |
+| 何（なに／なん） | apa | 何が好きですか？（Bab 5）／趣味は、何ですか？（Bab 11） |
 
 ## Bab 18
 
-### 18.1 V-たいです — ingin …
+### 18.1 V-たいです — Ingin ...
 
-Keinginan diri sendiri, atau menanyakan keinginan lawan bicara. Hindari menanyai atasan secara langsung dengan ～たいですか.
-
-**Rumus:**
-- KK bentuk ます dicoret + たいです
-
-**Contoh:**
-- 日本の温泉に入りたいです。 — *Saya ingin berendam di onsen.*
-- A：何が食べたいですか。B：すしが食べたいです。 — *A: Ingin makan apa? B: Ingin makan sushi.*
-
-### 18.2 どこかV-ます — … ke suatu tempat
-
-Dipakai bila tempatnya belum tentu.
+Menyatakan keinginan; di bab ini hal yang ingin dilakukan saat libur atau di Jepang. Buang ます dari bentuk マス lalu tambah たいです: 買います → 買いたいです. ～たい mirip kata sifat ほしい, jadi objek を boleh diganti が: 炊飯器を買います → 炊飯器が買いたいです.
 
 **Rumus:**
-- どこか + KK
+- KK-ます（buang ます）＋ たいです
+- objek ＋ が／を ＋ KK-たいです
 
 **Contoh:**
-- 休みに、どこか行きたいです。 — *Saat libur saya ingin pergi ke suatu tempat.*
-- A：週末、どこか行きましたか。B：いいえ、どこも行きませんでした。 — *A: Akhir pekan pergi ke suatu tempat? B: Tidak, tidak ke mana-mana.*
+- 炊飯器が買いたいです。 — *Saya ingin membeli penanak nasi.*
+- 日曜日は、家でゆっくりしたいです。 — *Hari Minggu saya ingin bersantai di rumah.*
+- A：休みは、どうしますか？B：北海道に行きます。馬に乗りたいです。 — *A: Hari libur mau ngapain? B: Saya akan ke Hokkaido. Saya ingin naik kuda.*
 
-### 18.3 S1。あと、S2 — …. Oh ya, …
+> Catatan: ～たいです untuk keinginan diri sendiri. Jangan dipakai untuk menawari atasan (×食べたいですか → lebih sopan 食べませんか).
 
-Menambah satu hal lagi dalam percakapan santai.
+### 18.2 どこか V-ます — (Pergi) ke suatu tempat
+
+どこか (suatu tempat) dipakai kalau tempatnya tidak ditentukan secara spesifik. Bandingkan: どこ = di mana (tanya), どこか = suatu tempat, どこにも ＋ negatif = tidak ke mana pun. Begitu juga 何 = apa, 何か = sesuatu (dipelajari di 初級1), 何も ＋ negatif = tidak apa pun.
 
 **Rumus:**
-- kalimat1。あと、kalimat2。
+- どこか ＋ KK-ます／KK-たいです
+- どこにも ＋ KK negatif
+- 何か ＋ KK／何も ＋ KK negatif
 
 **Contoh:**
-- 京都へ行きたいです。あと、奈良も見たいです。 — *Saya ingin ke Kyoto. Satu lagi, Nara juga.*
-- 温泉に入りたいです。あと、すしも食べたいです。 — *Saya ingin berendam di onsen. Satu lagi, ingin makan sushi juga.*
+- どこか旅行したいです。 — *Saya ingin berwisata ke suatu tempat.*
+- A：日曜日、いっしょにどこか行きませんか？B：いいですね。 — *A: Hari Minggu mau pergi ke suatu tempat bareng? B: Wah, ide bagus.*
+- A：今度の休み、どこか行きたいですね。B：そうですね。 — *A: Liburan nanti ingin pergi ke suatu tempat, ya. B: Iya, ya.*
 
-### 18.4 【tempat】へ行きます — pergi ke …
+**Tabel: どこ・どこか・どこにも／何・何か・何も**
 
-へ menekankan arah, に menekankan tujuan. Dalam percakapan sehari-hari keduanya hampir sama: 広島へ行きます = 広島に行きます.
+| Kata | Arti | Contoh |
+|---|---|---|
+| どこ | mana | 今度の連休、どこに行きますか？ |
+| どこか | suatu tempat | 今度の連休、どこか行きますか？／どこか行きたいです。 |
+| どこにも | tidak ... ke mana pun | 連休は、どこにも行きません。家でゆっくりしたいです。 |
+| 何 | apa | 今日の朝ご飯、何を食べましたか？ |
+| 何か | sesuatu (初級1) | 何か食べませんか？／何か食べたいです。 |
+| 何も | tidak ... apa pun | 朝ご飯は、何も食べませんでした。 |
+
+### 18.3 S1。あと、S2。 — S1. Satu lagi / juga S2.
+
+Menghubungkan beberapa kalimat; di bab ini menyebut hal-hal yang ingin dilakukan di Jepang. あと (dan/juga) adalah konjungsi yang menunjukkan tambahan; sering dipakai dalam lisan.
 
 **Rumus:**
-- tempat + へ + 行きます
+- Kalimat1。あと、Kalimat2。
 
 **Contoh:**
-- 来月、広島へ行きます。 — *Bulan depan saya ke Hiroshima.*
-- 夏休みに北海道へ行きたいです。 — *Liburan musim panas saya ingin ke Hokkaido.*
+- 雪が見たいです。あと、温泉に入りたいです。 — *Saya ingin melihat salju. Saya juga ingin berendam di onsen.*
+- A：日本で何がしたいですか？B：おいしいおすしが食べたいです。あと、ラーメンも食べたいです。 — *A: Di Jepang ingin ngapain? B: Ingin makan sushi enak. Juga ingin makan ramen.*
+- 客：すみません。枝豆2つ、唐揚げ1つ、お願いします。店員：はい。客：あと、サラダもお願いします。 — *Pelanggan: Maaf, 2 edamame dan 1 karaage. Pegawai: Baik. Pelanggan: Salada juga, ya.*
 
-### 18.5 S1。それから、S2 — …. Setelah itu, …
+### 18.4 【tempat】へ 行きます — Pergi ke ...
 
-Mengurutkan kegiatan.
+へ setelah nama tempat menunjukkan arah. Ditulis へ, dibaca 'e'. Dipakai dengan kata kerja perpindahan: 行く (pergi), 来る (datang), 帰る (pulang). へ bisa diganti に: 京都へ行きたいです = 京都に行きたいです.
 
 **Rumus:**
-- kalimat1。それから、kalimat2。
+- tempat ＋ へ／に ＋ 行きます・来ます・帰ります
 
 **Contoh:**
-- 買い物をしました。それから、映画を見ました。 — *Saya berbelanja. Setelah itu menonton film.*
-- 朝ご飯を食べました。それから、会社へ行きました。 — *Saya sarapan. Setelah itu berangkat ke kantor.*
+- 京都へ行きたいです。 — *Saya ingin pergi ke Kyoto.*
+- A：日本で、どこに行きたいですか？B：沖縄へ行きたいです。 — *A: Di Jepang ingin ke mana? B: Saya ingin ke Okinawa.*
 
-### 18.6 S1。それに、S2／S1。でも、S2 — … dan lagi … ／ … tetapi …
+> Catatan: へ sebagai partikel dibaca 'e'.
 
-それに menambah poin searah; でも membalik arah.
+**Tabel: Hubungan kata kerja dan partikel**
+
+| Partikel | Fungsi | Contoh |
+|---|---|---|
+| を | objek | 炊飯器を買います。（買う） |
+| を | titik keberangkatan | バスセンターで、バスを降ります。（降りる） |
+| へ | arah | 京都へ行きます。（行く） |
+| に | titik kedatangan/akhir | 空港に行きますか？（行く）／新幹線に乗ります。（乗る）／温泉に入ります。（入る）／富士山に登ります。（登る）／友だちに会います。（会う） |
+
+_Partikel ditentukan oleh kata kerjanya, jadi hafalkan kata kerja dan partikelnya sebagai satu kesatuan._
+
+### 18.5 S1。それから、S2。 — S1. Kemudian S2.
+
+Menyatakan beberapa peristiwa sesuai urutan waktu; di bab ini hal-hal yang dilakukan di tempat wisata. それから (kemudian) adalah konjungsi untuk menderetkan kegiatan secara berurutan.
 
 **Rumus:**
-- kalimat1。それに、kalimat2。
-- kalimat1。でも、kalimat2。
+- Kalimat1。それから、Kalimat2。
 
 **Contoh:**
-- ホテルは安かったです。でも、駅から遠かったです。 — *Hotelnya murah. Tapi jauh dari stasiun.*
-- その店はおいしいです。それに、安いです。 — *Toko itu enak. Selain itu, murah.*
+- 露天風呂に入りました。それから、温泉の近くで、鶏の天ぷらを食べました。 — *Saya berendam di onsen outdoor. Kemudian makan tempura ayam di dekat onsen.*
+- A：京都で、何をしましたか。B：お寺を見ました。それから、おいしい日本料理の店に行きました。 — *A: Di Kyoto ngapain? B: Melihat-lihat kuil. Kemudian pergi ke restoran Jepang yang enak.*
+- A：まず、テーブルの上を片づけてください。それから、いすを並べてください。B：はい。 — *A: Pertama, rapikan meja. Kemudian atur kursi. B: Baik.*
+
+### 18.6 S1。それに、S2。／S1。でも、S2。 — Selain itu ... / tetapi ...
+
+Menyatakan beberapa kesan/komentar; di bab ini kesan tentang perjalanan wisata. それに (selain itu): kedua kalimat sejajar/searah. でも (tetapi): kedua kalimat berlawanan.
+
+**Rumus:**
+- Kalimat1。それに、Kalimat2。（searah）
+- Kalimat1。でも、Kalimat2。（berlawanan）
+
+**Contoh:**
+- 気持ちよかったです。それに、景色もきれいでした。 — *Rasanya menyegarkan. Selain itu, pemandangannya pun indah.*
+- おいしかったです。でも、ちょっと高かったです。 — *Rasanya enak, tapi agak mahal.*
+- A：料理はどうでしたか。B：とてもおいしかったです。それに、安かったです。 — *A: Bagaimana masakannya? B: Sangat enak. Selain itu, murah.*
+- A：温泉のホテルはどうでしたか。B：お風呂はよかったです。でも、食べ物はあまりおいしくなかったです。 — *A: Bagaimana hotel di onsen itu? B: Tempat berendamnya bagus. Tapi makanannya tidak begitu enak.*
+
+**Tabel: Rangkuman konjungsi 入門**
+
+| Konjungsi | Arti | Contoh |
+|---|---|---|
+| あと | dan/juga | 雪が見たいです。あと、温泉に入りたいです。（Bab 18） |
+| そして | dan/kemudian | ペンギン、かわいかった！そして、クラゲもきれいでした。（Bab 17） |
+| それから | kemudian/lalu | 露天風呂に入りました。それから、鶏の天ぷらを食べました。（Bab 18） |
+| それに | selain itu | 気持ちよかったです。それに、景色もきれいでした。（Bab 18） |
+| でも | tetapi | おいしかったです。でも、ちょっと高かったです。（Bab 18） |
