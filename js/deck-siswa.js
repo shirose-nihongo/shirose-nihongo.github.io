@@ -29,7 +29,7 @@ const ensureCss = () => { if (document.getElementById("pj-css")) return; const s
 const ctxSiswa = () => ({ toast: t => (window.toast ? window.toast(t) : console.log(t)), uid: String((S().user && S().user.uid) || ""), kelas: String((S().siswa && S().siswa.kelas) || "").trim(), guru: FB.userIsGuru() });
 async function isiTab(t) {
   if (t === "soal") { const m = await import("./soal-siswa.js?v=" + V); return m.renderSoalSiswa(FB, ctxSiswa()); }
-  const m = await import("./deck-teacher.js?v=20261126b"); return m.renderDeckSiswa(FB, ctxSiswa());
+  const m = await import("./deck-teacher.js?v=20261205a"); return m.renderDeckSiswa(FB, ctxSiswa());
 }
 const kepala = (t) => `<div class="pj-top"><span class="pj-k">授業</span><div><b>Pelajaran · Jyugyou</b><small>Materi dari gurumu untuk kelasmu</small></div></div>
   <div class="pj-tabs"><button class="pj-tab ${t === "hafalan" ? "on" : ""}" onclick="pjTab('hafalan')">🗂️ Hafalan</button><button class="pj-tab ${t === "soal" ? "on" : ""}" onclick="pjTab('soal')">📝 Soal</button></div>`;
