@@ -1,0 +1,5360 @@
+[
+ {
+  "bab": 1,
+  "n": 1,
+  "k": "先",
+  "on": "セン",
+  "kun": "さき、ま.ず",
+  "a": "sebelum",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "先",
+    "r": "さき",
+    "a": "Setelahnya; sesudahnya",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "〜先生",
+    "r": "〜せんせい",
+    "a": "〜 sensee (kata sa paan untuk guru)",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "お先に失礼します",
+    "r": "おさきにしつれいします",
+    "a": "Permisi, saya duluan.",
+    "j": "LAIN",
+    "bab": 1
+   }
+  ],
+  "no": 1
+ },
+ {
+  "bab": 2,
+  "n": 2,
+  "k": "名",
+  "on": "メイ、ミョウ",
+  "kun": "な、-な",
+  "a": "nama",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "名前",
+    "r": "なまえ",
+    "a": "Nama",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "名前／お名前",
+    "r": "なまえ",
+    "a": "Nama; nama (orang lain)",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "有名（な）",
+    "r": "ゆうめい（な）",
+    "a": "Terkenal",
+    "j": "KS",
+    "bab": 14
+   }
+  ],
+  "no": 2
+ },
+ {
+  "bab": 2,
+  "n": 3,
+  "k": "前",
+  "on": "ゼン",
+  "kun": "まえ、-まえ",
+  "a": "sisi depan; depan ini",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "名前",
+    "r": "なまえ",
+    "a": "Nama",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "名前／お名前",
+    "r": "なまえ",
+    "a": "Nama; nama (orang lain)",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "前",
+    "r": "まえ",
+    "a": "Depan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 3
+ },
+ {
+  "bab": 2,
+  "n": 4,
+  "k": "屋",
+  "on": "オク",
+  "kun": "や",
+  "a": "rumah, atap rumah; pintu tanda",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "部屋",
+    "r": "へや",
+    "a": "Kamar; ruangan",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "居酒屋",
+    "r": "いざかや",
+    "a": "Izakaya (kedai minum khas Jepang)",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "寿司屋",
+    "r": "すしや",
+    "a": "Restoran sushi",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 4
+ },
+ {
+  "bab": 2,
+  "n": 5,
+  "k": "日",
+  "on": "ニチ、ジツ",
+  "kun": "ひ、-び、-か",
+  "a": "hari",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜日",
+    "r": "〜にち",
+    "a": "Tanggal 〜",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "日本",
+    "r": "にほん",
+    "a": "Jepang",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "日本語",
+    "r": "にほんご",
+    "a": "Bahasa Jepang",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "日本語で",
+    "r": "にほんごで",
+    "a": "Dalam bahasa Jepang",
+    "j": "LAIN",
+    "bab": 2
+   }
+  ],
+  "no": 5
+ },
+ {
+  "bab": 2,
+  "n": 6,
+  "k": "本",
+  "on": "ホン",
+  "kun": "もと",
+  "a": "buku",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "日本",
+    "r": "にほん",
+    "a": "Jepang",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "日本語",
+    "r": "にほんご",
+    "a": "Bahasa Jepang",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "本",
+    "r": "ほん",
+    "a": "Buku",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "日本語で",
+    "r": "にほんごで",
+    "a": "Dalam bahasa Jepang",
+    "j": "LAIN",
+    "bab": 2
+   },
+   {
+    "k": "本当！",
+    "r": "ほんとう!",
+    "a": "Iya, benar!",
+    "j": "LAIN",
+    "bab": 15
+   }
+  ],
+  "no": 6
+ },
+ {
+  "bab": 2,
+  "n": 7,
+  "k": "語",
+  "on": "ゴ",
+  "kun": "かた.る、かた.らう",
+  "a": "perkataan berkata, bahasa bahasa; menceritakan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "英語",
+    "r": "えいご",
+    "a": "Bahasa Inggris",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "日本語",
+    "r": "にほんご",
+    "a": "Bahasa Jepang",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "中国語",
+    "r": "ちゅうごくご",
+    "a": "Bahasa Mandarin",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "日本語で",
+    "r": "にほんごで",
+    "a": "Dalam bahasa Jepang",
+    "j": "LAIN",
+    "bab": 2
+   }
+  ],
+  "no": 7
+ },
+ {
+  "bab": 2,
+  "n": 8,
+  "k": "英",
+  "on": "エイ",
+  "kun": "はなぶさ",
+  "a": "unggul; bunga; Inggris",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "英語",
+    "r": "えいご",
+    "a": "Bahasa Inggris",
+    "j": "KB",
+    "bab": 2
+   }
+  ],
+  "no": 8
+ },
+ {
+  "bab": 2,
+  "n": 9,
+  "k": "中",
+  "on": "チュウ",
+  "kun": "なか、うち、あた.る",
+  "a": "di tengah, di dalam; rata-rata",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "中国語",
+    "r": "ちゅうごくご",
+    "a": "Bahasa Mandarin",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "中",
+    "r": "なか",
+    "a": "Dalam",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "工事中",
+    "r": "こうじちゅう",
+    "a": "Sedang ada pekerjaan/ pembangunan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 9
+ },
+ {
+  "bab": 2,
+  "n": 10,
+  "k": "国",
+  "on": "コク",
+  "kun": "くに",
+  "a": "negara",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "中国語",
+    "r": "ちゅうごくご",
+    "a": "Bahasa Mandarin",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "国／お国",
+    "r": "くに",
+    "a": "Negara; negara (orang lain)",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "国際フェスティバル",
+    "r": "こくさいフェスティバル",
+    "a": "Festival internasional",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 10
+ },
+ {
+  "bab": 2,
+  "n": 11,
+  "k": "何",
+  "on": "カ",
+  "kun": "なに、なん、なに-、なん-",
+  "a": "buah apa, mana",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "何",
+    "r": "なん",
+    "a": "Apa",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "何歳",
+    "r": "なんさい",
+    "a": "Berapa usianya?",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "何時",
+    "r": "なんじ",
+    "a": "Jam berapa",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "何も",
+    "r": "なにも",
+    "a": "Apa pun",
+    "j": "LAIN",
+    "bab": 17
+   },
+   {
+    "k": "何ですか？",
+    "r": "なんですか？",
+    "a": "Apa?",
+    "j": "LAIN",
+    "bab": 2
+   },
+   {
+    "k": "何と言いますか？",
+    "r": "なんといいますか？",
+    "a": "Apakah penyebutannya?",
+    "j": "LAIN",
+    "bab": 2
+   }
+  ],
+  "no": 11
+ },
+ {
+  "bab": 2,
+  "n": 12,
+  "k": "少",
+  "on": "ショウ",
+  "kun": "すく.ない、すこ.し",
+  "a": "sedikit",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "少し",
+    "r": "すこし",
+    "a": "Sedikit",
+    "j": "LAIN",
+    "bab": 2
+   },
+   {
+    "k": "もう少し",
+    "r": "もうすこし",
+    "a": "Sedikit lagi",
+    "j": "LAIN",
+    "bab": 2
+   }
+  ],
+  "no": 12
+ },
+ {
+  "bab": 2,
+  "n": 13,
+  "k": "言",
+  "on": "ゲン、ゴン",
+  "kun": "い.う、こと",
+  "a": "mengatakan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "言ってください",
+    "r": "いってください",
+    "a": "Tolong katakan / ucapkan.",
+    "j": "LAIN",
+    "bab": 2
+   },
+   {
+    "k": "何と言いますか？",
+    "r": "なんといいますか？",
+    "a": "Apakah penyebutannya?",
+    "j": "LAIN",
+    "bab": 2
+   }
+  ],
+  "no": 13
+ },
+ {
+  "bab": 2,
+  "n": 14,
+  "k": "見",
+  "on": "ケン",
+  "kun": "み.る、み.える、み.せる",
+  "a": "melihat",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "見る",
+    "r": "みる",
+    "a": "Menonton",
+    "j": "KK2",
+    "bab": 11
+   },
+   {
+    "k": "見せてください",
+    "r": "みせてください",
+    "a": "Tolong tunjukkan.",
+    "j": "LAIN",
+    "bab": 2
+   },
+   {
+    "k": "見て",
+    "r": "みて",
+    "a": "Lihat itu!",
+    "j": "LAIN",
+    "bab": 14
+   }
+  ],
+  "no": 14
+ },
+ {
+  "bab": 2,
+  "n": 15,
+  "k": "書",
+  "on": "ショ",
+  "kun": "か.く、-が.き、-がき",
+  "a": "menulis",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "読書",
+    "r": "どくしょ",
+    "a": "Baca",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "書いてください",
+    "r": "かいてください",
+    "a": "Tolong tulis.",
+    "j": "LAIN",
+    "bab": 2
+   }
+  ],
+  "no": 15
+ },
+ {
+  "bab": 3,
+  "n": 16,
+  "k": "来",
+  "on": "ライ、タイ",
+  "kun": "く.る、きた.る、きた.す、き.たす、き.たる、き、こ",
+  "a": "datang",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "来る",
+    "r": "くる",
+    "a": "Datang",
+    "j": "KK3",
+    "bab": 3
+   },
+   {
+    "k": "来週",
+    "r": "らいしゅう",
+    "a": "Minggu depan",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "〜から来ました",
+    "r": "〜からきました",
+    "a": "Berasal dari 〜 / datang dari 〜",
+    "j": "LAIN",
+    "bab": 3
+   },
+   {
+    "k": "来てください",
+    "r": "きてください",
+    "a": "Tolong datang.",
+    "j": "LAIN",
+    "bab": 10
+   },
+   {
+    "k": "持って来て（ください）",
+    "r": "もってきて（ください）",
+    "a": "(Tolong) bawakan ke sini.",
+    "j": "LAIN",
+    "bab": 10
+   }
+  ],
+  "no": 16
+ },
+ {
+  "bab": 3,
+  "n": 17,
+  "k": "私",
+  "on": "シ",
+  "kun": "わたくし、わたし",
+  "a": "pribadi pribadi; saya",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "私",
+    "r": "わたし",
+    "a": "Saya",
+    "j": "KB",
+    "bab": 3
+   }
+  ],
+  "no": 17
+ },
+ {
+  "bab": 3,
+  "n": 18,
+  "k": "出",
+  "on": "シュツ、スイ",
+  "kun": "で.る、-で、だ.す、-だ.す、い.でる、い.だす",
+  "a": "pintu keluar",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "外出",
+    "r": "がいしゅつ",
+    "a": "Tugas luar",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "出口",
+    "r": "でぐち",
+    "a": "Pintu keluar",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "引き出し",
+    "r": "ひきだし",
+    "a": "Laci",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 18
+ },
+ {
+  "bab": 3,
+  "n": 19,
+  "k": "友",
+  "on": "ユウ",
+  "kun": "とも",
+  "a": "teman",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "友だち",
+    "r": "ともだち",
+    "a": "Teman",
+    "j": "KB",
+    "bab": 3
+   }
+  ],
+  "no": 19
+ },
+ {
+  "bab": 3,
+  "n": 20,
+  "k": "会",
+  "on": "カイ、エ",
+  "kun": "あ.う、あ.わせる、あつ.まる",
+  "a": "bertemu wajah; perkumpulan rapat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "会う",
+    "r": "あう",
+    "a": "Bertemu",
+    "j": "KK1",
+    "bab": 18
+   },
+   {
+    "k": "会社",
+    "r": "かいしゃ",
+    "a": "Perusahaan",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "会場",
+    "r": "かいじょう",
+    "a": "Tempat acara",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "会議室",
+    "r": "かいぎしつ",
+    "a": "Ruang rapat",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 20
+ },
+ {
+  "bab": 3,
+  "n": 21,
+  "k": "社",
+  "on": "シャ",
+  "kun": "やしろ",
+  "a": "perusahaan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "会社",
+    "r": "かいしゃ",
+    "a": "Perusahaan",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "神社",
+    "r": "じんじゃ",
+    "a": "Kuil Shinto",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 21
+ },
+ {
+  "bab": 3,
+  "n": 22,
+  "k": "生",
+  "on": "セイ、ショウ",
+  "kun": "い.きる、い.かす、い.ける、う.まれる、うま.れる、う.まれ、うまれ、う.む、お.う、は.える、は.やす、き、なま、なま-、な.る、な.す、む.す、-う",
+  "a": "kehidupan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜先生",
+    "r": "〜せんせい",
+    "a": "〜 sensee (kata sa paan untuk guru)",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "生年月日",
+    "r": "せいねんがっぴ",
+    "a": "Tanggal lahir",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "高校生",
+    "r": "こうこうせい",
+    "a": "Siswa SMA",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 22
+ },
+ {
+  "bab": 3,
+  "n": 23,
+  "k": "年",
+  "on": "ネン",
+  "kun": "とし",
+  "a": "lima; tahun",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜年",
+    "r": "〜ねん",
+    "a": "Tahun 〜",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "生年月日",
+    "r": "せいねんがっぴ",
+    "a": "Tanggal lahir",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "忘年会",
+    "r": "ぼうねんかい",
+    "a": "Pesta akhir tahun",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 23
+ },
+ {
+  "bab": 3,
+  "n": 24,
+  "k": "月",
+  "on": "ゲツ、ガツ",
+  "kun": "つき",
+  "a": "bulan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "生年月日",
+    "r": "せいねんがっぴ",
+    "a": "Tanggal lahir",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "〜月（12月）",
+    "r": "〜がつ（じゅうにがつ）",
+    "a": "Bulan 〜 (contoh: 12 月 = bulan ke-12 = Desember)",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "1月",
+    "r": "いちがつ",
+    "a": "Januari",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 24
+ },
+ {
+  "bab": 3,
+  "n": 25,
+  "k": "西",
+  "on": "セイ、サイ、ス",
+  "kun": "にし",
+  "a": "barat",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "西口",
+    "r": "にしぐち",
+    "a": "Pintu barat",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "西暦",
+    "r": "せいれき",
+    "a": "Penanggalan Masehi",
+    "j": "KB",
+    "bab": 3
+   }
+  ],
+  "no": 25
+ },
+ {
+  "bab": 3,
+  "n": 26,
+  "k": "住",
+  "on": "ジュウ、ヂュウ、チュウ",
+  "kun": "す.む、す.まう、-ず.まい",
+  "a": "tinggal; berdiam; menghuni",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "住む",
+    "r": "すむ",
+    "a": "Tinggal",
+    "j": "KK1",
+    "bab": 4
+   },
+   {
+    "k": "住所",
+    "r": "じゅうしょ",
+    "a": "Alamat",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "住んでいます",
+    "r": "すんでいます",
+    "a": "Bertempat tinggal; berdomisili",
+    "j": "LAIN",
+    "bab": 4
+   }
+  ],
+  "no": 26
+ },
+ {
+  "bab": 3,
+  "n": 27,
+  "k": "所",
+  "on": "ショ",
+  "kun": "ところ、-ところ、どころ、とこ",
+  "a": "tempat, tempat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "住所",
+    "r": "じゅうしょ",
+    "a": "Alamat",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "台所",
+    "r": "だいどころ",
+    "a": "Dapur",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "場所",
+    "r": "ばしょ",
+    "a": "Tempat; lokasi",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 27
+ },
+ {
+  "bab": 3,
+  "n": 28,
+  "k": "電",
+  "on": "デン",
+  "kun": "",
+  "a": "listrik",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "電話する",
+    "r": "でんわする",
+    "a": "Menelepon",
+    "j": "KK3",
+    "bab": 10
+   },
+   {
+    "k": "電話番号",
+    "r": "でんわばんごう",
+    "a": "Nomor telepon",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "電車",
+    "r": "でんしゃ",
+    "a": "Kereta",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "電子レンジ",
+    "r": "でんしレンジ",
+    "a": "Microwave",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "電話してください",
+    "r": "でんわしてください",
+    "a": "Tolong telepon; Tolong hubungi.",
+    "j": "LAIN",
+    "bab": 10
+   }
+  ],
+  "no": 28
+ },
+ {
+  "bab": 3,
+  "n": 29,
+  "k": "話",
+  "on": "ワ",
+  "kun": "はな.す、はなし",
+  "a": "berkata cerita; kalimat cerita",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "話す",
+    "r": "はなす",
+    "a": "Berbicara; bercakap-cakap",
+    "j": "KK1",
+    "bab": 17
+   },
+   {
+    "k": "電話する",
+    "r": "でんわする",
+    "a": "Menelepon",
+    "j": "KK3",
+    "bab": 10
+   },
+   {
+    "k": "電話番号",
+    "r": "でんわばんごう",
+    "a": "Nomor telepon",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "お世話になります",
+    "r": "おせわになります",
+    "a": "Mohon bantuannya. (ungkapan halus yang digunakan ketika bertemu dengan orang yang akan membantu kita)",
+    "j": "LAIN",
+    "bab": 7
+   },
+   {
+    "k": "電話してください",
+    "r": "でんわしてください",
+    "a": "Tolong telepon; Tolong hubungi.",
+    "j": "LAIN",
+    "bab": 10
+   }
+  ],
+  "no": 29
+ },
+ {
+  "bab": 3,
+  "n": 30,
+  "k": "同",
+  "on": "ドウ",
+  "kun": "おな.じ",
+  "a": "sama; bersama",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "同じ",
+    "r": "おなじ",
+    "a": "Sama",
+    "j": "LAIN",
+    "bab": 3
+   }
+  ],
+  "no": 30
+ },
+ {
+  "bab": 4,
+  "n": 31,
+  "k": "父",
+  "on": "フ",
+  "kun": "ちち",
+  "a": "ayah",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "父",
+    "r": "ちち",
+    "a": "Ayah (saya)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 31
+ },
+ {
+  "bab": 4,
+  "n": 32,
+  "k": "母",
+  "on": "ボ",
+  "kun": "はは、も",
+  "a": "ibu",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "母",
+    "r": "はは",
+    "a": "Ibu (saya)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 32
+ },
+ {
+  "bab": 4,
+  "n": 33,
+  "k": "兄",
+  "on": "ケイ、キョウ",
+  "kun": "あに",
+  "a": "kakak laki-laki",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "兄",
+    "r": "あに",
+    "a": "Kakak laki-laki (saya)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 33
+ },
+ {
+  "bab": 4,
+  "n": 34,
+  "k": "姉",
+  "on": "シ",
+  "kun": "あね、はは",
+  "a": "kakak perempuan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "姉",
+    "r": "あね",
+    "a": "Kakak perempuan (saya)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 34
+ },
+ {
+  "bab": 4,
+  "n": 35,
+  "k": "弟",
+  "on": "テイ、ダイ、デ",
+  "kun": "おとうと",
+  "a": "adik laki-laki",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "弟",
+    "r": "おとうと",
+    "a": "Adik laki-laki (saya)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 35
+ },
+ {
+  "bab": 4,
+  "n": 36,
+  "k": "妹",
+  "on": "マイ",
+  "kun": "いもうと",
+  "a": "adik perempuan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "妹",
+    "r": "いもうと",
+    "a": "Adik perempuan (saya)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 36
+ },
+ {
+  "bab": 4,
+  "n": 37,
+  "k": "子",
+  "on": "シ、ス、ツ",
+  "kun": "こ、-こ、ね",
+  "a": "anak",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "子ども",
+    "r": "こども",
+    "a": "Anak",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "電子レンジ",
+    "r": "でんしレンジ",
+    "a": "Microwave",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "帽子",
+    "r": "ぼうし",
+    "a": "Topi",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 37
+ },
+ {
+  "bab": 4,
+  "n": 38,
+  "k": "家",
+  "on": "カ、ケ",
+  "kun": "いえ、や、うち",
+  "a": "rumah; keluarga halaman; rumah khusus mata pelajaran",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "家族／ご家族",
+    "r": "かぞく",
+    "a": "Keluarga; keluarga (orang lain)",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "家",
+    "r": "いえ",
+    "a": "Rumah",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "家族",
+    "r": "かぞく",
+    "a": "Keluarga",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "家族で",
+    "r": "かぞくで",
+    "a": "Dengan keluarga",
+    "j": "LAIN",
+    "bab": 17
+   }
+  ],
+  "no": 38
+ },
+ {
+  "bab": 4,
+  "n": 39,
+  "k": "族",
+  "on": "ゾク",
+  "kun": "",
+  "a": "aliran mereka, suku orang",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "家族／ご家族",
+    "r": "かぞく",
+    "a": "Keluarga; keluarga (orang lain)",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "家族",
+    "r": "かぞく",
+    "a": "Keluarga",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "水族館",
+    "r": "すいぞくかん",
+    "a": "Akuarium raksasa (seaworld)",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "家族で",
+    "r": "かぞくで",
+    "a": "Dengan keluarga",
+    "j": "LAIN",
+    "bab": 17
+   }
+  ],
+  "no": 39
+ },
+ {
+  "bab": 4,
+  "n": 40,
+  "k": "人",
+  "on": "ジン、ニン",
+  "kun": "ひと、-り、-と",
+  "a": "orang",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "婦人",
+    "r": "ふじん",
+    "a": "Wanita",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "大人",
+    "r": "おとな",
+    "a": "Dewasa",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "恋人",
+    "r": "こいびと",
+    "a": "Pacar; kekasih",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "1人で",
+    "r": "ひとりで",
+    "a": "Sendirian",
+    "j": "LAIN",
+    "bab": 11
+   }
+  ],
+  "no": 40
+ },
+ {
+  "bab": 4,
+  "n": 41,
+  "k": "犬",
+  "on": "ケン",
+  "kun": "いぬ、いぬ-",
+  "a": "anjing",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "犬",
+    "r": "いぬ",
+    "a": "Anjing",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 41
+ },
+ {
+  "bab": 4,
+  "n": 42,
+  "k": "東",
+  "on": "トウ",
+  "kun": "ひがし",
+  "a": "timur",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "東京",
+    "r": "とうきょう",
+    "a": "Tokyo",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "東口",
+    "r": "ひがしぐち",
+    "a": "Pintu timur",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 42
+ },
+ {
+  "bab": 4,
+  "n": 43,
+  "k": "京",
+  "on": "キョウ、ケイ、キン",
+  "kun": "みやこ",
+  "a": "ibu kota metropolis",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "東京",
+    "r": "とうきょう",
+    "a": "Tokyo",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "京都",
+    "r": "きょうと",
+    "a": "Kyoto",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 43
+ },
+ {
+  "bab": 4,
+  "n": 44,
+  "k": "海",
+  "on": "カイ",
+  "kun": "うみ",
+  "a": "laut, besar positif",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "海",
+    "r": "うみ",
+    "a": "Laut",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 44
+ },
+ {
+  "bab": 4,
+  "n": 45,
+  "k": "天",
+  "on": "テン",
+  "kun": "あまつ、あめ、あま-",
+  "a": "langit, labu langit",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "天ぷら",
+    "r": "てんぷら",
+    "a": "Tempura",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "天気／お天気",
+    "r": "てんき",
+    "a": "Cuaca",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "露天風呂",
+    "r": "ろてんぶろ",
+    "a": "Kolam berendam di alam terbuka (onsen outdoor)",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 45
+ },
+ {
+  "bab": 4,
+  "n": 46,
+  "k": "気",
+  "on": "キ、ケ",
+  "kun": "いき",
+  "a": "udara, uap; suasana hati, semangat",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "天気／お天気",
+    "r": "てんき",
+    "a": "Cuaca",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "気持ちいい",
+    "r": "きもちいい",
+    "a": "Nyaman; menyegarkan",
+    "j": "KS",
+    "bab": 17
+   },
+   {
+    "k": "元気（な）",
+    "r": "げんき（な）",
+    "a": "Sehat; bugar",
+    "j": "KS",
+    "bab": 17
+   },
+   {
+    "k": "気持ちよかった（です）",
+    "r": "きもちよかった（です）",
+    "a": "Rasanya nyaman.",
+    "j": "LAIN",
+    "bab": 17
+   }
+  ],
+  "no": 46
+ },
+ {
+  "bab": 4,
+  "n": 47,
+  "k": "三",
+  "on": "サン、ゾウ",
+  "kun": "み、み.つ、みっ.つ",
+  "a": "tiga",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "三",
+    "r": "さん",
+    "a": "tiga",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "三人",
+    "r": "さんにん",
+    "a": "tiga orang; tiga individu",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "三個",
+    "r": "さんこ",
+    "a": "tiga buah",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 47
+ },
+ {
+  "bab": 4,
+  "n": 48,
+  "k": "五",
+  "on": "ゴ",
+  "kun": "いつ、いつ.つ",
+  "a": "lima",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "五",
+    "r": "ご",
+    "a": "lima",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "五人",
+    "r": "ごにん",
+    "a": "Lima orang",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "五つ",
+    "r": "いつつ",
+    "a": "lima buah",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 48
+ },
+ {
+  "bab": 4,
+  "n": 49,
+  "k": "六",
+  "on": "ロク、リク",
+  "kun": "む、む.つ、むっ.つ、むい",
+  "a": "enam",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "六",
+    "r": "ろく",
+    "a": "enam",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "六人",
+    "r": "ろくにん",
+    "a": "enam orang; jumlah orang sebanyak enam",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "六つ",
+    "r": "むっつ",
+    "a": "enam (benda)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 49
+ },
+ {
+  "bab": 4,
+  "n": 50,
+  "k": "七",
+  "on": "シチ",
+  "kun": "なな、なな.つ、なの",
+  "a": "tujuh",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "七",
+    "r": "しち",
+    "a": "tujuh",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "七人",
+    "r": "しちにん",
+    "a": "tujuh orang; tujuh individu",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "七つ",
+    "r": "ななつ",
+    "a": "tujuh (benda)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 50
+ },
+ {
+  "bab": 4,
+  "n": 51,
+  "k": "八",
+  "on": "ハチ",
+  "kun": "や、や.つ、やっ.つ、よう",
+  "a": "delapan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "八",
+    "r": "はち",
+    "a": "delapan",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "八人",
+    "r": "はちにん",
+    "a": "Delapan orang",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "八つ",
+    "r": "やっつ",
+    "a": "delapan (benda)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 51
+ },
+ {
+  "bab": 4,
+  "n": 52,
+  "k": "九",
+  "on": "キュウ、ク",
+  "kun": "ここの、ここの.つ",
+  "a": "sembilan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "九",
+    "r": "きゅう",
+    "a": "sembilan",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "九人",
+    "r": "くにん・きゅうにん",
+    "a": "sembilan orang; sembilan individu; sembilan jiwa",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "九つ",
+    "r": "ここのつ",
+    "a": "sembilan (benda)",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 52
+ },
+ {
+  "bab": 4,
+  "n": 53,
+  "k": "十",
+  "on": "ジュウ、ジッ、ジュッ",
+  "kun": "とお、と",
+  "a": "sepuluh; salib; angka sepuluh",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "十人",
+    "r": "じゅうにん",
+    "a": "sepuluh orang",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "十一",
+    "r": "じゅういち",
+    "a": "sebelas",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "十二",
+    "r": "じゅうに",
+    "a": "dua belas",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 53
+ },
+ {
+  "bab": 4,
+  "n": 54,
+  "k": "百",
+  "on": "ヒャク、ビャク",
+  "kun": "もも",
+  "a": "seratus",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "百",
+    "r": "ひゃく",
+    "a": "seratus (100); satu ratus; angka seratus",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "百円",
+    "r": "ひゃくえん",
+    "a": "seratus yen",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "百円玉",
+    "r": "ひゃくえんだま",
+    "a": "uang 100 yen",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 54
+ },
+ {
+  "bab": 4,
+  "n": 55,
+  "k": "千",
+  "on": "セン",
+  "kun": "ち",
+  "a": "seribu; sangat banyak",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "千",
+    "r": "せん",
+    "a": "seribu; angka seribu dalam sistem bilangan Jepang",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "千円",
+    "r": "せんえん",
+    "a": "seribu yen",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "千切る",
+    "r": "ちぎる",
+    "a": "merobek-robek",
+    "j": "KB",
+    "bab": 4
+   }
+  ],
+  "no": 55
+ },
+ {
+  "bab": 5,
+  "n": 56,
+  "k": "飲",
+  "on": "イン、オン",
+  "kun": "の.む、-の.み",
+  "a": "minum",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "飲む",
+    "r": "のむ",
+    "a": "Minum",
+    "j": "KK1",
+    "bab": 5
+   },
+   {
+    "k": "飲みに行く",
+    "r": "のみにいく",
+    "a": "Pergi minum (minuman beralkohol)",
+    "j": "KK1",
+    "bab": 17
+   },
+   {
+    "k": "飲み会",
+    "r": "のみかい",
+    "a": "Pesta minum",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "飲み物",
+    "r": "のみもの",
+    "a": "Minuman",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "飲み放題",
+    "r": "のみほうだい",
+    "a": "Minum sepuasnya",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 56
+ },
+ {
+  "bab": 5,
+  "n": 57,
+  "k": "食",
+  "on": "ショク、ジキ",
+  "kun": "く.う、く.らう、た.べる、は.む",
+  "a": "makan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "食べる",
+    "r": "たべる",
+    "a": "Makan",
+    "j": "KK2",
+    "bab": 5
+   },
+   {
+    "k": "ご飯を食べる",
+    "r": "ごはんをたべる",
+    "a": "Makan",
+    "j": "KK2",
+    "bab": 8
+   },
+   {
+    "k": "食堂",
+    "r": "しょくどう",
+    "a": "Ruang makan; kantin",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "食べ物",
+    "r": "たべもの",
+    "a": "Makanan",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "食品",
+    "r": "しょくひん",
+    "a": "Makanan",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 57
+ },
+ {
+  "bab": 5,
+  "n": 58,
+  "k": "魚",
+  "on": "ギョ",
+  "kun": "うお、さかな、-ざかな",
+  "a": "ikan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "魚",
+    "r": "さかな",
+    "a": "Ikan",
+    "j": "KB",
+    "bab": 5
+   }
+  ],
+  "no": 58
+ },
+ {
+  "bab": 5,
+  "n": 59,
+  "k": "肉",
+  "on": "ニク",
+  "kun": "しし",
+  "a": "daging",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "肉",
+    "r": "にく",
+    "a": "Daging",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "ひき肉",
+    "r": "ひきにく",
+    "a": "Daging giling",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "焼肉",
+    "r": "やきにく",
+    "a": "Yakiniku (daging panggang khas Jepang)",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 59
+ },
+ {
+  "bab": 5,
+  "n": 60,
+  "k": "野",
+  "on": "ヤ、ショ",
+  "kun": "の、の-",
+  "a": "dataran; ladang; pedesaan; kehidupan sipil",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "野球場",
+    "r": "やきゅうじょう",
+    "a": "Stadion bisbol",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "野菜",
+    "r": "やさい",
+    "a": "Sayuran",
+    "j": "KB",
+    "bab": 5
+   }
+  ],
+  "no": 60
+ },
+ {
+  "bab": 5,
+  "n": 61,
+  "k": "牛",
+  "on": "ギュウ",
+  "kun": "うし",
+  "a": "ekor sapi",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "牛丼",
+    "r": "ぎゅうどん",
+    "a": "Nasi daging sapi (beefbowl)",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "牛乳",
+    "r": "ぎゅうにゅう",
+    "a": "Susu",
+    "j": "KB",
+    "bab": 5
+   }
+  ],
+  "no": 61
+ },
+ {
+  "bab": 5,
+  "n": 62,
+  "k": "物",
+  "on": "ブツ、モツ",
+  "kun": "もの、もの-",
+  "a": "benda; hal",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "果物",
+    "r": "くだもの",
+    "a": "Buah-buahan",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "食べ物",
+    "r": "たべもの",
+    "a": "Makanan",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "建物",
+    "r": "たてもの",
+    "a": "Bangunan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 62
+ },
+ {
+  "bab": 5,
+  "n": 63,
+  "k": "茶",
+  "on": "チャ、サ",
+  "kun": "",
+  "a": "teh",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "お茶をいれる",
+    "r": "おちゃをいれる",
+    "a": "Membuat /menyeduh teh",
+    "j": "KK2",
+    "bab": 8
+   },
+   {
+    "k": "お茶",
+    "r": "おちゃ",
+    "a": "Teh Jepang",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "ウーロン茶",
+    "r": "ウーロンちゃ",
+    "a": "Teh oolong",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "紅茶",
+    "r": "こうちゃ",
+    "a": "Teh hitam",
+    "j": "KB",
+    "bab": 5
+   }
+  ],
+  "no": 63
+ },
+ {
+  "bab": 5,
+  "n": 64,
+  "k": "水",
+  "on": "スイ",
+  "kun": "みず、みず-",
+  "a": "air",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "水",
+    "r": "みず",
+    "a": "Air",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "水泳",
+    "r": "すいえい",
+    "a": "Renang",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "水族館",
+    "r": "すいぞくかん",
+    "a": "Akuarium raksasa (seaworld)",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 64
+ },
+ {
+  "bab": 5,
+  "n": 65,
+  "k": "飯",
+  "on": "ハン",
+  "kun": "めし",
+  "a": "nasi; hidangan makan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "ご飯を食べる",
+    "r": "ごはんをたべる",
+    "a": "Makan",
+    "j": "KK2",
+    "bab": 8
+   },
+   {
+    "k": "ご飯",
+    "r": "ごはん",
+    "a": "Nasi",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "朝ご飯",
+    "r": "あさごはん",
+    "a": "Sarapan",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "炊飯器",
+    "r": "すいはんき",
+    "a": "Penanak nasi",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 65
+ },
+ {
+  "bab": 5,
+  "n": 66,
+  "k": "朝",
+  "on": "チョウ",
+  "kun": "あさ",
+  "a": "pagi",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "朝ご飯",
+    "r": "あさごはん",
+    "a": "Sarapan",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "朝",
+    "r": "あさ",
+    "a": "Pagi",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "毎朝",
+    "r": "まいあさ",
+    "a": "Setiap pagi",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 66
+ },
+ {
+  "bab": 5,
+  "n": 67,
+  "k": "今",
+  "on": "コン、キン",
+  "kun": "いま",
+  "a": "sekarang, kini",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "今日",
+    "r": "きょう",
+    "a": "Hari ini",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "今",
+    "r": "いま",
+    "a": "Sekarang",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "今週",
+    "r": "こんしゅう",
+    "a": "Minggu ini",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 67
+ },
+ {
+  "bab": 5,
+  "n": 68,
+  "k": "好",
+  "on": "コウ",
+  "kun": "この.む、す.く、よ.い、い.い",
+  "a": "menyukai; senang; menyenangkan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "大好き（な）",
+    "r": "だいすき（な）",
+    "a": "Suka sekali",
+    "j": "KS",
+    "bab": 11
+   },
+   {
+    "k": "好きです",
+    "r": "すきです",
+    "a": "Saya suka.",
+    "j": "LAIN",
+    "bab": 5
+   }
+  ],
+  "no": 68
+ },
+ {
+  "bab": 6,
+  "n": 69,
+  "k": "品",
+  "on": "ヒン、ホン",
+  "kun": "しな",
+  "a": "barang barang; produk zat, produk harga",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "単品",
+    "r": "たんぴん",
+    "a": "Menu satuan",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "食品",
+    "r": "しょくひん",
+    "a": "Makanan",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 69
+ },
+ {
+  "bab": 6,
+  "n": 70,
+  "k": "鳥",
+  "on": "チョウ",
+  "kun": "とり",
+  "a": "burung",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "焼き鳥／焼鳥",
+    "r": "やきとり",
+    "a": "Yakitori (sate ayam ala Jepang)",
+    "j": "KB",
+    "bab": 6
+   }
+  ],
+  "no": 70
+ },
+ {
+  "bab": 7,
+  "n": 71,
+  "k": "入",
+  "on": "ニュウ、ジュ",
+  "kun": "い.る、-い.る、-い.り、い.れる、-い.れ、はい.る",
+  "a": "masuk",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "入る",
+    "r": "はいる",
+    "a": "Masuk",
+    "j": "KK1",
+    "bab": 7
+   },
+   {
+    "k": "入れる",
+    "r": "いれる",
+    "a": "Menyalakan / ON",
+    "j": "KK2",
+    "bab": 7
+   },
+   {
+    "k": "入口",
+    "r": "いりぐち",
+    "a": "Pintu masuk",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "入場料",
+    "r": "にゅうじょうりょう",
+    "a": "HTM (harga tiket masuk)",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "入場無料",
+    "r": "にゅうじょうむりょう",
+    "a": "Gratis masuk",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "入ってください",
+    "r": "はいってください",
+    "a": "Silakan masuk.",
+    "j": "LAIN",
+    "bab": 7
+   }
+  ],
+  "no": 71
+ },
+ {
+  "bab": 7,
+  "n": 72,
+  "k": "使",
+  "on": "シ",
+  "kun": "つか.う、つか.い、-つか.い、-づか.い",
+  "a": "menggunakan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "使う",
+    "r": "つかう",
+    "a": "Menggunakan",
+    "j": "KK1",
+    "bab": 7
+   },
+   {
+    "k": "使ってください",
+    "r": "つかってください",
+    "a": "Silakan pakai.",
+    "j": "LAIN",
+    "bab": 7
+   }
+  ],
+  "no": 72
+ },
+ {
+  "bab": 7,
+  "n": 73,
+  "k": "切",
+  "on": "セツ、サイ",
+  "kun": "き.る、-き.る、き.り、-き.り、-ぎ.り、き.れる、-き.れる、き.れ、-き.れ、-ぎ.れ",
+  "a": "memotong; sangat penting; mendesak",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "切る",
+    "r": "きる",
+    "a": "Mematikan / OFF",
+    "j": "KK1",
+    "bab": 7
+   }
+  ],
+  "no": 73
+ },
+ {
+  "bab": 7,
+  "n": 74,
+  "k": "風",
+  "on": "フウ、フ",
+  "kun": "かぜ、かざ-、-かぜ",
+  "a": "angin",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "お風呂",
+    "r": "おふろ",
+    "a": "Kamar mandi",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "露天風呂",
+    "r": "ろてんぶろ",
+    "a": "Kolam berendam di alam terbuka (onsen outdoor)",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 74
+ },
+ {
+  "bab": 7,
+  "n": 75,
+  "k": "台",
+  "on": "ダイ、タイ",
+  "kun": "うてな、われ、つかさ",
+  "a": "alas; dudukan; penghitung mesin dan kendaraan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "台所",
+    "r": "だいどころ",
+    "a": "Dapur",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 75
+ },
+ {
+  "bab": 7,
+  "n": 76,
+  "k": "間",
+  "on": "カン、ケン",
+  "kun": "あいだ、ま、あい",
+  "a": "sekitar, tengah; curang bertahan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "居間",
+    "r": "いま",
+    "a": "Ruang keluarga; ruang tamu",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "休み時間",
+    "r": "やすみじかん",
+    "a": "Waktu istirahat",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "〜時間",
+    "r": "〜じかん",
+    "a": "〜 jam",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 76
+ },
+ {
+  "bab": 7,
+  "n": 77,
+  "k": "理",
+  "on": "リ",
+  "kun": "ことわり",
+  "a": "alasan, alasan alasan; menata meletakkan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "料理",
+    "r": "りょうり",
+    "a": "Masak",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "管理人室",
+    "r": "かんりにんしつ",
+    "a": "Kantor/ruang pengawas gedung",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 77
+ },
+ {
+  "bab": 7,
+  "n": 78,
+  "k": "室",
+  "on": "シツ",
+  "kun": "むろ",
+  "a": "akar bertahan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "会議室",
+    "r": "かいぎしつ",
+    "a": "Ruang rapat",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "事務室",
+    "r": "じむしつ",
+    "a": "Ruang administrasi; ruang tata usaha",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "待合室",
+    "r": "まちあいしつ",
+    "a": "Ruang tunggu",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 78
+ },
+ {
+  "bab": 7,
+  "n": 79,
+  "k": "堂",
+  "on": "ドウ",
+  "kun": "",
+  "a": "aula umum; balai",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "食堂",
+    "r": "しょくどう",
+    "a": "Ruang makan; kantin",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 79
+ },
+ {
+  "bab": 7,
+  "n": 80,
+  "k": "洗",
+  "on": "セン",
+  "kun": "あら.う",
+  "a": "mencuci, mencuci; hal tra teknik",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "洗濯機",
+    "r": "せんたくき",
+    "a": "Mesin cuci",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "洗濯",
+    "r": "せんたく",
+    "a": "Cuci baju",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "洗濯ばさみ",
+    "r": "せんたくばさみ",
+    "a": "Jepitan baju",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 80
+ },
+ {
+  "bab": 7,
+  "n": 81,
+  "k": "近",
+  "on": "キン、コン",
+  "kun": "ちか.い",
+  "a": "dekat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "近く",
+    "r": "ちかく",
+    "a": "Dekat",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 81
+ },
+ {
+  "bab": 7,
+  "n": 82,
+  "k": "南",
+  "on": "ナン、ナ",
+  "kun": "みなみ",
+  "a": "selatan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "南口",
+    "r": "みなみぐち",
+    "a": "Pintu selatan",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "〜区（南区）",
+    "r": "〜く（みなみく）",
+    "a": "Distrik 〜 (contoh: Distrik Minami)",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 82
+ },
+ {
+  "bab": 7,
+  "n": 83,
+  "k": "一",
+  "on": "イチ、イツ",
+  "kun": "ひと-、ひと.つ",
+  "a": "satu; pertama; seluruh; keseluruhan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "一日中",
+    "r": "いちにちじゅう",
+    "a": "Sepanjang hari",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "一戸建て",
+    "r": "いっこだて",
+    "a": "Rumah tapak",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "〜円均一",
+    "r": "〜えんきんいつ",
+    "a": "Semua 〜 yen (contoh: semua 50 yen)",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 83
+ },
+ {
+  "bab": 7,
+  "n": 84,
+  "k": "建",
+  "on": "ケン、コン",
+  "kun": "た.てる、た.て、-だ.て、た.つ",
+  "a": "membangun mendirikan, mendirikan maka",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "建物",
+    "r": "たてもの",
+    "a": "Bangunan",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "一戸建て",
+    "r": "いっこだて",
+    "a": "Rumah tapak",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 84
+ },
+ {
+  "bab": 7,
+  "n": 85,
+  "k": "学",
+  "on": "ガク",
+  "kun": "まな.ぶ",
+  "a": "belajar",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "学校",
+    "r": "がっこう",
+    "a": "Sekolah",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "小・中学生",
+    "r": "しょうちゅうがくせい",
+    "a": "Siswa SD dan SMP",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 85
+ },
+ {
+  "bab": 7,
+  "n": 86,
+  "k": "校",
+  "on": "コウ、キョウ",
+  "kun": "",
+  "a": "sekolah belajar; tanda menambat",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "学校",
+    "r": "がっこう",
+    "a": "Sekolah",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "高校生",
+    "r": "こうこうせい",
+    "a": "Siswa SMA",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 86
+ },
+ {
+  "bab": 7,
+  "n": 87,
+  "k": "公",
+  "on": "コウ、ク",
+  "kun": "おおやけ",
+  "a": "umum, publik; gelar negara bagiansawan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "公園",
+    "r": "こうえん",
+    "a": "Taman",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 87
+ },
+ {
+  "bab": 7,
+  "n": 88,
+  "k": "自",
+  "on": "ジ、シ",
+  "kun": "みずか.ら、おの.ずから、おの.ずと",
+  "a": "sendiri diri, utama diri",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "自動",
+    "r": "じどう",
+    "a": "Otomatis",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "自転車",
+    "r": "じてんしゃ",
+    "a": "Sepeda",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "自動販売機",
+    "r": "じどうはんばいき",
+    "a": "Mesin penjual otomatis",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 88
+ },
+ {
+  "bab": 7,
+  "n": 89,
+  "k": "動",
+  "on": "ドウ",
+  "kun": "うご.く、うご.かす",
+  "a": "bergerak",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "運動する",
+    "r": "うんどうする",
+    "a": "Berolahraga",
+    "j": "KK3",
+    "bab": 17
+   },
+   {
+    "k": "自動",
+    "r": "じどう",
+    "a": "Otomatis",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "自動販売機",
+    "r": "じどうはんばいき",
+    "a": "Mesin penjual otomatis",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 89
+ },
+ {
+  "bab": 7,
+  "n": 90,
+  "k": "度",
+  "on": "ド、ト、タク",
+  "kun": "たび、-た.い",
+  "a": "tingkat derajat; kali; derajat jumlah",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "今度",
+    "r": "こんど",
+    "a": "Nanti; yang akan datang",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "また今度",
+    "r": "またこんど",
+    "a": "Mungkin lain kali.",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "温度",
+    "r": "おんど",
+    "a": "Suhu",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 90
+ },
+ {
+  "bab": 7,
+  "n": 91,
+  "k": "広",
+  "on": "コウ",
+  "kun": "ひろ.い、ひろ.まる、ひろ.める、ひろ.がる、ひろ.げる",
+  "a": "lebar",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "広場",
+    "r": "ひろば",
+    "a": "Lapangan",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "広島",
+    "r": "ひろしま",
+    "a": "Hiroshima",
+    "j": "KB",
+    "bab": 18
+   },
+   {
+    "k": "広い",
+    "r": "ひろい",
+    "a": "Luas",
+    "j": "KS",
+    "bab": 7
+   }
+  ],
+  "no": 91
+ },
+ {
+  "bab": 7,
+  "n": 92,
+  "k": "大",
+  "on": "ダイ、タイ",
+  "kun": "おお-、おお.きい、-おお.いに",
+  "a": "besar besar",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "大人",
+    "r": "おとな",
+    "a": "Dewasa",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "大きい",
+    "r": "おおきい",
+    "a": "Besar",
+    "j": "KS",
+    "bab": 7
+   },
+   {
+    "k": "大変（な）",
+    "r": "たいへん（な）",
+    "a": "Sulit; berat",
+    "j": "KS",
+    "bab": 17
+   },
+   {
+    "k": "大好き（な）",
+    "r": "だいすき（な）",
+    "a": "Suka sekali",
+    "j": "KS",
+    "bab": 11
+   },
+   {
+    "k": "大きな",
+    "r": "おおきな",
+    "a": "Besar",
+    "j": "LAIN",
+    "bab": 14
+   },
+   {
+    "k": "大変ですね",
+    "r": "たいへんですね",
+    "a": "Berat juga, ya.",
+    "j": "LAIN",
+    "bab": 13
+   }
+  ],
+  "no": 92
+ },
+ {
+  "bab": 7,
+  "n": 93,
+  "k": "小",
+  "on": "ショウ",
+  "kun": "ちい.さい、こ-、お-、さ-",
+  "a": "kecil, kecil",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "小・中学生",
+    "r": "しょうちゅうがくせい",
+    "a": "Siswa SD dan SMP",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "小さい",
+    "r": "ちいさい",
+    "a": "Kecil",
+    "j": "KS",
+    "bab": 7
+   },
+   {
+    "k": "小さな",
+    "r": "ちいさな",
+    "a": "Kecil",
+    "j": "LAIN",
+    "bab": 14
+   }
+  ],
+  "no": 93
+ },
+ {
+  "bab": 7,
+  "n": 94,
+  "k": "新",
+  "on": "シン",
+  "kun": "あたら.しい、あら.た、あら-、にい-",
+  "a": "baru",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "新幹線",
+    "r": "しんかんせん",
+    "a": "Shinkansen (kereta peluru)",
+    "j": "KB",
+    "bab": 18
+   },
+   {
+    "k": "新しい",
+    "r": "あたらしい",
+    "a": "Baru",
+    "j": "KS",
+    "bab": 7
+   }
+  ],
+  "no": 94
+ },
+ {
+  "bab": 7,
+  "n": 95,
+  "k": "古",
+  "on": "コ",
+  "kun": "ふる.い、ふる-、-ふる.す",
+  "a": "lama; tua",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "古い",
+    "r": "ふるい",
+    "a": "Tua; lama",
+    "j": "KS",
+    "bab": 7
+   }
+  ],
+  "no": 95
+ },
+ {
+  "bab": 7,
+  "n": 96,
+  "k": "世",
+  "on": "セイ、セ、ソウ",
+  "kun": "よ、さんじゅう",
+  "a": "masa, dunia sistem; dunia curang",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "お世話になります",
+    "r": "おせわになります",
+    "a": "Mohon bantuannya. (ungkapan halus yang digunakan ketika bertemu dengan orang yang akan membantu kita)",
+    "j": "LAIN",
+    "bab": 7
+   }
+  ],
+  "no": 96
+ },
+ {
+  "bab": 8,
+  "n": 97,
+  "k": "着",
+  "on": "チャク、ジャク",
+  "kun": "き.る、-ぎ、き.せる、-き.せ、つ.く、つ.ける",
+  "a": "memakai (baju); datang tempat; hitung kementerian celana baju",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "着く",
+    "r": "つく",
+    "a": "Tiba; sampai",
+    "j": "KK1",
+    "bab": 17
+   },
+   {
+    "k": "着替える",
+    "r": "きがえる",
+    "a": "Berganti pakaian",
+    "j": "KK2",
+    "bab": 8
+   },
+   {
+    "k": "着きました",
+    "r": "つきました",
+    "a": "Saya sudah sampai.",
+    "j": "LAIN",
+    "bab": 17
+   }
+  ],
+  "no": 97
+ },
+ {
+  "bab": 8,
+  "n": 98,
+  "k": "合",
+  "on": "ゴウ、ガッ、カッ",
+  "kun": "あ.う、-あ.う、あ.い、あい-、-あ.い、-あい、あ.わす、あ.わせる、-あ.わせる",
+  "a": "cocok lagi, baru saja memutar",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "打ち合わせをする",
+    "r": "うちあわせをする",
+    "a": "Mengadakan rapat",
+    "j": "KK3",
+    "bab": 8
+   },
+   {
+    "k": "試合",
+    "r": "しあい",
+    "a": "Pertandingan",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "待合室",
+    "r": "まちあいしつ",
+    "a": "Ruang tunggu",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 98
+ },
+ {
+  "bab": 8,
+  "n": 99,
+  "k": "引",
+  "on": "イン",
+  "kun": "ひ.く、ひ.き、ひ.き-、-び.き、ひ.ける",
+  "a": "gunting, memandu; kecuali pergi",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "引く",
+    "r": "ひく",
+    "a": "Tarik",
+    "j": "KK1",
+    "bab": 15
+   },
+   {
+    "k": "引き出し",
+    "r": "ひきだし",
+    "a": "Laci",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "〜割引（二割引き）",
+    "r": "〜わりびき（にわりびき）",
+    "a": "〜 diskon sepersepuluh (contoh: diskon 20%)",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "〜％引（10％引）",
+    "r": "〜パーセントびき（じゅっパーセントびき）",
+    "a": "〜 diskon % (contoh: diskon 10%)",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 99
+ },
+ {
+  "bab": 8,
+  "n": 100,
+  "k": "男",
+  "on": "ダン、ナン",
+  "kun": "おとこ、お",
+  "a": "laki-laki, anak laki-laki",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "男性",
+    "r": "だんせい",
+    "a": "Pria",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 100
+ },
+ {
+  "bab": 8,
+  "n": 101,
+  "k": "上",
+  "on": "ジョウ、ショウ、シャン",
+  "kun": "うえ、-うえ、うわ-、かみ、あ.げる、-あ.げる、あ.がる、-あ.がる、あ.がり、-あ.がり、のぼ.る、のぼ.り、のぼ.せる、のぼ.す、よ.す",
+  "a": "atas",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "上",
+    "r": "うえ",
+    "a": "Atas",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "上り",
+    "r": "のぼり",
+    "a": "Naik",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "〜歳以上",
+    "r": "〜さいいじょう",
+    "a": "Usia 〜 tahun ke atas (contoh: usia 12 tahun ke atas)",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 101
+ },
+ {
+  "bab": 8,
+  "n": 102,
+  "k": "下",
+  "on": "カ、ゲ",
+  "kun": "した、しも、もと、さ.げる、さ.がる、くだ.る、くだ.り、くだ.す、-くだ.す、くだ.さる、お.ろす、お.りる",
+  "a": "bawah",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "下",
+    "r": "した",
+    "a": "Bawah",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "下り",
+    "r": "くだり",
+    "a": "Turun",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "くつ下",
+    "r": "くつした",
+    "a": "Kaus kaki",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 102
+ },
+ {
+  "bab": 8,
+  "n": 103,
+  "k": "事",
+  "on": "ジ、ズ",
+  "kun": "こと、つか.う、つか.える",
+  "a": "hal, hal hal",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "仕事",
+    "r": "しごと",
+    "a": "Pekerjaan",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "事務室",
+    "r": "じむしつ",
+    "a": "Ruang administrasi; ruang tata usaha",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "工事中",
+    "r": "こうじちゅう",
+    "a": "Sedang ada pekerjaan/ pembangunan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 103
+ },
+ {
+  "bab": 9,
+  "n": 104,
+  "k": "行",
+  "on": "コウ、ギョウ、アン",
+  "kun": "い.く、ゆ.く、-ゆ.き、-ゆき、-い.き、-いき、おこな.う、おこ.なう",
+  "a": "pergi; mengerjakan, nyata sekarang; barang jalan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "行く",
+    "r": "いく",
+    "a": "Pergi",
+    "j": "KK1",
+    "bab": 9
+   },
+   {
+    "k": "旅行する",
+    "r": "りょこうする",
+    "a": "Berwisata; bepergian",
+    "j": "KK3",
+    "bab": 18
+   },
+   {
+    "k": "飲みに行く",
+    "r": "のみにいく",
+    "a": "Pergi minum (minuman beralkohol)",
+    "j": "KK1",
+    "bab": 17
+   },
+   {
+    "k": "銀行",
+    "r": "ぎんこう",
+    "a": "Bank",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "飛行機",
+    "r": "ひこうき",
+    "a": "Pesawat",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "通行止",
+    "r": "つうこうどめ",
+    "a": "Jalan ditutup",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "持って行って",
+    "r": "もっていって",
+    "a": "(Tolong) bawakan ke sana.",
+    "j": "LAIN",
+    "bab": 10
+   },
+   {
+    "k": "行って",
+    "r": "いって",
+    "a": "Anda harus pergi; Pergilah.",
+    "j": "LAIN",
+    "bab": 18
+   }
+  ],
+  "no": 104
+ },
+ {
+  "bab": 9,
+  "n": 105,
+  "k": "起",
+  "on": "キ",
+  "kun": "お.きる、お.こる、お.こす、おこ.す、た.つ",
+  "a": "membangunkan; bangun; bangkit",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "起きる",
+    "r": "おきる",
+    "a": "Bangun",
+    "j": "KK2",
+    "bab": 9
+   }
+  ],
+  "no": 105
+ },
+ {
+  "bab": 9,
+  "n": 106,
+  "k": "時",
+  "on": "ジ",
+  "kun": "とき、-どき",
+  "a": "waktu",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "何時",
+    "r": "なんじ",
+    "a": "Jam berapa",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "〜時",
+    "r": "〜じ",
+    "a": "Pukul / jam 〜",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "1時",
+    "r": "いちじ",
+    "a": "Pukul satu; jam satu",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 106
+ },
+ {
+  "bab": 9,
+  "n": 107,
+  "k": "昼",
+  "on": "チュウ",
+  "kun": "ひる",
+  "a": "siang hari, tengah hari",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "昼",
+    "r": "ひる",
+    "a": "Siang",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "昼休み",
+    "r": "ひるやすみ",
+    "a": "Istirahat siang",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 107
+ },
+ {
+  "bab": 9,
+  "n": 108,
+  "k": "夜",
+  "on": "ヤ",
+  "kun": "よ、よる",
+  "a": "malam",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "夜",
+    "r": "よる",
+    "a": "Malam",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 108
+ },
+ {
+  "bab": 9,
+  "n": 109,
+  "k": "午",
+  "on": "ゴ",
+  "kun": "うま",
+  "a": "siang",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "午前",
+    "r": "ごぜん",
+    "a": "A.m. (Ante Meridiem: 00:00 – 11:59)",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "午後",
+    "r": "ごご",
+    "a": "P.m. (Post Meridiem: 12:00-23:59)",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 109
+ },
+ {
+  "bab": 9,
+  "n": 110,
+  "k": "後",
+  "on": "ゴ、コウ",
+  "kun": "のち、うし.ろ、うしろ、あと、おく.れる",
+  "a": "belakang",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "午後",
+    "r": "ごご",
+    "a": "P.m. (Post Meridiem: 12:00-23:59)",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "後ろ",
+    "r": "うしろ",
+    "a": "Belakang",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 110
+ },
+ {
+  "bab": 9,
+  "n": 111,
+  "k": "分",
+  "on": "ブン、フン、ブ",
+  "kun": "わ.ける、わ.け、わ.かれる、わ.かる、わ.かつ",
+  "a": "membagi; menit; bagian; memahami",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜分",
+    "r": "〜ふん",
+    "a": "〜 menit (menunjukkan waktu)",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "15分",
+    "r": "じゅうごふん",
+    "a": "〜:15 / 〜 lewat seperempat",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "30分",
+    "r": "さんじゅっぷん",
+    "a": "〜:30 / setengah 〜",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 111
+ },
+ {
+  "bab": 9,
+  "n": 112,
+  "k": "半",
+  "on": "ハン",
+  "kun": "なか.ば",
+  "a": "satu setengah",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "半",
+    "r": "はん",
+    "a": "〜:30 / setengah 〜",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "1時間半",
+    "r": "いちじかんはん",
+    "a": "1,5 jam",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "半額",
+    "r": "はんがく",
+    "a": "Setengah harga",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 112
+ },
+ {
+  "bab": 9,
+  "n": 113,
+  "k": "毎",
+  "on": "マイ",
+  "kun": "ごと、-ごと.に",
+  "a": "setiap",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "毎日",
+    "r": "まいにち",
+    "a": "Setiap hari",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "毎朝",
+    "r": "まいあさ",
+    "a": "Setiap pagi",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 113
+ },
+ {
+  "bab": 9,
+  "n": 114,
+  "k": "仕",
+  "on": "シ、ジ",
+  "kun": "つか.える",
+  "a": "mengerjakan hal; melayani hal",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "仕事",
+    "r": "しごと",
+    "a": "Pekerjaan",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 114
+ },
+ {
+  "bab": 9,
+  "n": 115,
+  "k": "休",
+  "on": "キュウ",
+  "kun": "やす.む、やす.まる、やす.める",
+  "a": "beristirahat",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "休み",
+    "r": "やすみ",
+    "a": "Cuti",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "昼休み",
+    "r": "ひるやすみ",
+    "a": "Istirahat siang",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "休み時間",
+    "r": "やすみじかん",
+    "a": "Waktu istirahat",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 115
+ },
+ {
+  "bab": 9,
+  "n": 116,
+  "k": "業",
+  "on": "ギョウ、ゴウ",
+  "kun": "わざ",
+  "a": "bisnis",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "残業",
+    "r": "ざんぎょう",
+    "a": "Lembur",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "営業中",
+    "r": "えいぎょうちゅう",
+    "a": "Buka",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "24時間営業",
+    "r": "にじゅう△よじかんえいぎょう",
+    "a": "Buka 24 jam",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 116
+ },
+ {
+  "bab": 9,
+  "n": 117,
+  "k": "不",
+  "on": "フ、ブ",
+  "kun": "",
+  "a": "tidak, tidak, tidak",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "不在",
+    "r": "ふざい",
+    "a": "Tidak hadir; absen",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 117
+ },
+ {
+  "bab": 9,
+  "n": 118,
+  "k": "外",
+  "on": "ガイ、ゲ",
+  "kun": "そと、ほか、はず.す、はず.れる、と-",
+  "a": "luar",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "外",
+    "r": "そと",
+    "a": "Di luar rumah",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "外出",
+    "r": "がいしゅつ",
+    "a": "Tugas luar",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 118
+ },
+ {
+  "bab": 9,
+  "n": 119,
+  "k": "早",
+  "on": "ソウ、サッ",
+  "kun": "はや.い、はや、はや-、はや.まる、はや.める、さ-",
+  "a": "awal; pagi; cepat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "早退",
+    "r": "そうたい",
+    "a": "Pulang cepat",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "早い",
+    "r": "はやい",
+    "a": "Awal; dini; cepat",
+    "j": "KS",
+    "bab": 9
+   },
+   {
+    "k": "早いですね",
+    "r": "はやいですね",
+    "a": "Pagi sekali; Cepat sekali.",
+    "j": "LAIN",
+    "bab": 9
+   }
+  ],
+  "no": 119
+ },
+ {
+  "bab": 9,
+  "n": 120,
+  "k": "曜",
+  "on": "ヨウ",
+  "kun": "",
+  "a": "hari dalam seminggu",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "何曜日",
+    "r": "なんようび",
+    "a": "Hari apa",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "月曜日／月",
+    "r": "げつようび",
+    "a": "Senin",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "火曜日／火",
+    "r": "かようび",
+    "a": "Selasa",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 120
+ },
+ {
+  "bab": 9,
+  "n": 121,
+  "k": "火",
+  "on": "カ",
+  "kun": "ひ、-び、ほ-",
+  "a": "api",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "火曜日／火",
+    "r": "かようび",
+    "a": "Selasa",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 121
+ },
+ {
+  "bab": 9,
+  "n": 122,
+  "k": "木",
+  "on": "ボク、モク",
+  "kun": "き、こ-",
+  "a": "pohon",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "木曜日／木",
+    "r": "もくようび",
+    "a": "Kamis",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 122
+ },
+ {
+  "bab": 9,
+  "n": 123,
+  "k": "金",
+  "on": "キン、コン、ゴン",
+  "kun": "かね、かな-、-がね",
+  "a": "emas",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "金曜日／金",
+    "r": "きんようび",
+    "a": "Jumat",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "料金",
+    "r": "りょうきん",
+    "a": "Tarif",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 123
+ },
+ {
+  "bab": 9,
+  "n": 124,
+  "k": "土",
+  "on": "ド、ト",
+  "kun": "つち",
+  "a": "tanah",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "土曜日／土",
+    "r": "どようび",
+    "a": "Sabtu",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "土日",
+    "r": "どにち",
+    "a": "Sabtu dan Minggu",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "お土産",
+    "r": "おみやげ",
+    "a": "Oleh-oleh; buah tangan",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 124
+ },
+ {
+  "bab": 9,
+  "n": 125,
+  "k": "映",
+  "on": "エイ",
+  "kun": "うつ.る、うつ.す、は.える、-ば.え",
+  "a": "memantulkan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "映画",
+    "r": "えいが",
+    "a": "Film",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 125
+ },
+ {
+  "bab": 9,
+  "n": 126,
+  "k": "画",
+  "on": "ガ、カク、エ、カイ",
+  "kun": "えが.く、かく.する、かぎ.る、はかりごと、はか.る",
+  "a": "lukisan; goresan; merencanakan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "映画",
+    "r": "えいが",
+    "a": "Film",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 126
+ },
+ {
+  "bab": 10,
+  "n": 127,
+  "k": "貸",
+  "on": "タイ",
+  "kun": "か.す、か.し-、かし-",
+  "a": "meminjamkan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "貸す",
+    "r": "かす",
+    "a": "Meminjamkan",
+    "j": "KK1",
+    "bab": 10
+   }
+  ],
+  "no": 127
+ },
+ {
+  "bab": 10,
+  "n": 128,
+  "k": "借",
+  "on": "シャク",
+  "kun": "か.りる",
+  "a": "meminjam, menyewa",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "借りる",
+    "r": "かりる",
+    "a": "Meminjam",
+    "j": "KK2",
+    "bab": 10
+   }
+  ],
+  "no": 128
+ },
+ {
+  "bab": 10,
+  "n": 129,
+  "k": "持",
+  "on": "ジ",
+  "kun": "も.つ、-も.ち、も.てる",
+  "a": "memegang, menjaga; ada",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "気持ちいい",
+    "r": "きもちいい",
+    "a": "Nyaman; menyegarkan",
+    "j": "KS",
+    "bab": 17
+   },
+   {
+    "k": "持って行って",
+    "r": "もっていって",
+    "a": "(Tolong) bawakan ke sana.",
+    "j": "LAIN",
+    "bab": 10
+   },
+   {
+    "k": "持って来て（ください）",
+    "r": "もってきて（ください）",
+    "a": "(Tolong) bawakan ke sini.",
+    "j": "LAIN",
+    "bab": 10
+   },
+   {
+    "k": "気持ちよかった（です）",
+    "r": "きもちよかった（です）",
+    "a": "Rasanya nyaman.",
+    "j": "LAIN",
+    "bab": 17
+   }
+  ],
+  "no": 129
+ },
+ {
+  "bab": 10,
+  "n": 130,
+  "k": "手",
+  "on": "シュ、ズ",
+  "kun": "て、て-、-て、た-",
+  "a": "tangan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "空手",
+    "r": "からて",
+    "a": "Karate",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "手伝って（ください）",
+    "r": "てつだって（ください）",
+    "a": "(Tolong) bantu.",
+    "j": "LAIN",
+    "bab": 10
+   }
+  ],
+  "no": 130
+ },
+ {
+  "bab": 11,
+  "n": 131,
+  "k": "聞",
+  "on": "ブン、モン",
+  "kun": "き.く、き.こえる",
+  "a": "mendengar",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "聞く",
+    "r": "きく",
+    "a": "Mendengarkan",
+    "j": "KK1",
+    "bab": 11
+   }
+  ],
+  "no": 131
+ },
+ {
+  "bab": 11,
+  "n": 132,
+  "k": "読",
+  "on": "ドク、トク、トウ",
+  "kun": "よ.む、-よ.み",
+  "a": "membaca",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "読む",
+    "r": "よむ",
+    "a": "Membaca",
+    "j": "KK1",
+    "bab": 11
+   },
+   {
+    "k": "読書",
+    "r": "どくしょ",
+    "a": "Baca",
+    "j": "KB",
+    "bab": 11
+   }
+  ],
+  "no": 132
+ },
+ {
+  "bab": 11,
+  "n": 133,
+  "k": "勉",
+  "on": "ベン",
+  "kun": "つと.める",
+  "a": "berusaha kekuatan, rajin benang",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "勉強する",
+    "r": "べんきょうする",
+    "a": "Belajar",
+    "j": "KK3",
+    "bab": 11
+   },
+   {
+    "k": "勉強",
+    "r": "べんきょう",
+    "a": "Belajar",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 133
+ },
+ {
+  "bab": 11,
+  "n": 134,
+  "k": "強",
+  "on": "キョウ、ゴウ",
+  "kun": "つよ.い、つよ.まる、つよ.める、し.いる、こわ.い",
+  "a": "kuat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "勉強する",
+    "r": "べんきょうする",
+    "a": "Belajar",
+    "j": "KK3",
+    "bab": 11
+   },
+   {
+    "k": "勉強",
+    "r": "べんきょう",
+    "a": "Belajar",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 134
+ },
+ {
+  "bab": 11,
+  "n": 135,
+  "k": "味",
+  "on": "ミ",
+  "kun": "あじ、あじ.わう",
+  "a": "rasa; cita rasa",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "趣味",
+    "r": "しゅみ",
+    "a": "Hobi",
+    "j": "KB",
+    "bab": 11
+   }
+  ],
+  "no": 135
+ },
+ {
+  "bab": 11,
+  "n": 136,
+  "k": "音",
+  "on": "オン、イン、-ノン",
+  "kun": "おと、ね",
+  "a": "suara; bunyi",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "音楽",
+    "r": "おんがく",
+    "a": "Musik",
+    "j": "KB",
+    "bab": 11
+   }
+  ],
+  "no": 136
+ },
+ {
+  "bab": 11,
+  "n": 137,
+  "k": "楽",
+  "on": "ガク、ラク、ゴウ",
+  "kun": "たの.しい、たの.しむ、この.む",
+  "a": "musik; kenyamanan; kemudahan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "音楽",
+    "r": "おんがく",
+    "a": "Musik",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "楽しい",
+    "r": "たのしい",
+    "a": "Menyenangkan",
+    "j": "KS",
+    "bab": 17
+   },
+   {
+    "k": "楽しみですね",
+    "r": "たのしみですね",
+    "a": "Saya menantikannya.",
+    "j": "LAIN",
+    "bab": 12
+   }
+  ],
+  "no": 137
+ },
+ {
+  "bab": 11,
+  "n": 138,
+  "k": "買",
+  "on": "バイ",
+  "kun": "か.う",
+  "a": "membeli",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "買う",
+    "r": "かう",
+    "a": "Membeli",
+    "j": "KK1",
+    "bab": 17
+   },
+   {
+    "k": "買い物",
+    "r": "かいもの",
+    "a": "Belanja",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "どこで買えますか？",
+    "r": "どこでかえますか？",
+    "a": "Di mana saya bisa membelinya?",
+    "j": "LAIN",
+    "bab": 15
+   }
+  ],
+  "no": 138
+ },
+ {
+  "bab": 11,
+  "n": 139,
+  "k": "料",
+  "on": "リョウ",
+  "kun": "",
+  "a": "benda apakah; uang biaya; apakah menghitung",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "料理",
+    "r": "りょうり",
+    "a": "Masak",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "入場料",
+    "r": "にゅうじょうりょう",
+    "a": "HTM (harga tiket masuk)",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "料金",
+    "r": "りょうきん",
+    "a": "Tarif",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 139
+ },
+ {
+  "bab": 11,
+  "n": 140,
+  "k": "歩",
+  "on": "ホ、ブ、フ",
+  "kun": "ある.く、あゆ.む",
+  "a": "berjalan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "散歩",
+    "r": "さんぽ",
+    "a": "Jalan-jalan",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "歩いて",
+    "r": "あるいて",
+    "a": "Jalan kaki",
+    "j": "LAIN",
+    "bab": 13
+   }
+  ],
+  "no": 140
+ },
+ {
+  "bab": 12,
+  "n": 141,
+  "k": "夏",
+  "on": "カ、ガ、ゲ",
+  "kun": "なつ",
+  "a": "musim panas",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "夏休み",
+    "r": "なつやすみ",
+    "a": "Libur musim panas",
+    "j": "KB",
+    "bab": 18
+   },
+   {
+    "k": "夏祭り",
+    "r": "なつまつり",
+    "a": "Festival musim panas",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 141
+ },
+ {
+  "bab": 12,
+  "n": 142,
+  "k": "場",
+  "on": "ジョウ、チョウ",
+  "kun": "ば",
+  "a": "tempat, tempat; lapangan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "会場",
+    "r": "かいじょう",
+    "a": "Tempat acara",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "広場",
+    "r": "ひろば",
+    "a": "Lapangan",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "場所",
+    "r": "ばしょ",
+    "a": "Tempat; lokasi",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 142
+ },
+ {
+  "bab": 12,
+  "n": 143,
+  "k": "円",
+  "on": "エン",
+  "kun": "まる.い、まる、まど、まど.か、まろ.やか",
+  "a": "bulat; yen",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜円",
+    "r": "〜えん",
+    "a": "〜 yen",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "1円",
+    "r": "いちえん",
+    "a": "1 yen",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "5円",
+    "r": "ごえん",
+    "a": "5 yen",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 143
+ },
+ {
+  "bab": 12,
+  "n": 144,
+  "k": "明",
+  "on": "メイ、ミョウ、ミン",
+  "kun": "あ.かり、あか.るい、あか.るむ、あか.らむ、あき.らか、あ.ける、-あ.け、あ.く、あ.くる、あ.かす",
+  "a": "terang",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "明日",
+    "r": "あした",
+    "a": "Besok",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 144
+ },
+ {
+  "bab": 12,
+  "n": 145,
+  "k": "週",
+  "on": "シュウ",
+  "kun": "",
+  "a": "minggu",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "今週",
+    "r": "こんしゅう",
+    "a": "Minggu ini",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "来週",
+    "r": "らいしゅう",
+    "a": "Minggu depan",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "週末",
+    "r": "しゅうまつ",
+    "a": "Akhir pekan",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 145
+ },
+ {
+  "bab": 12,
+  "n": 146,
+  "k": "空",
+  "on": "クウ",
+  "kun": "そら、あ.く、あ.き、あ.ける、から、す.く、す.かす、むな.しい",
+  "a": "kosong kosong; labu langit",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "空手",
+    "r": "からて",
+    "a": "Karate",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "空港",
+    "r": "くうこう",
+    "a": "Bandara",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 146
+ },
+ {
+  "bab": 12,
+  "n": 147,
+  "k": "試",
+  "on": "シ",
+  "kun": "こころ.みる、ため.す",
+  "a": "ujian; mencoba; berusaha; bereksperimen; cobaan berat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "試合",
+    "r": "しあい",
+    "a": "Pertandingan",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 147
+ },
+ {
+  "bab": 13,
+  "n": 148,
+  "k": "止",
+  "on": "シ",
+  "kun": "と.まる、-ど.まり、と.める、-と.める、-ど.め、とど.める、とど.め、とど.まる、や.める、や.む、-や.む、よ.す、-さ.す、-さ.し",
+  "a": "berhenti, berhenti lagi",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "止まる",
+    "r": "とまる",
+    "a": "Berhenti",
+    "j": "KK1",
+    "bab": 13
+   },
+   {
+    "k": "通行止",
+    "r": "つうこうどめ",
+    "a": "Jalan ditutup",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "止まりません",
+    "r": "とまりません",
+    "a": "Tidak berhenti.",
+    "j": "LAIN",
+    "bab": 13
+   }
+  ],
+  "no": 148
+ },
+ {
+  "bab": 13,
+  "n": 149,
+  "k": "乗",
+  "on": "ジョウ、ショウ",
+  "kun": "の.る、-の.り、の.せる",
+  "a": "menunggang; menaiki; kekuatan (pangkat); perkalian; catatan; penghitung kendaraan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "乗る",
+    "r": "のる",
+    "a": "Naik (kendaraan)",
+    "j": "KK1",
+    "bab": 13
+   },
+   {
+    "k": "乗り換える",
+    "r": "のりかえる",
+    "a": "Transit; berganti kendaraan",
+    "j": "KK2",
+    "bab": 13
+   },
+   {
+    "k": "〜番乗り場",
+    "r": "〜ばんのりば",
+    "a": "Dermaga nomor 〜",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "バス乗り場",
+    "r": "バスのりば",
+    "a": "Halte bus",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "タクシー乗り場",
+    "r": "タクシーのりば",
+    "a": "Pangkalan taksi; tempat naik taksi",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "〜に乗ります",
+    "r": "〜にのります",
+    "a": "Saya naik 〜.",
+    "j": "LAIN",
+    "bab": 13
+   },
+   {
+    "k": "乗ってください",
+    "r": "のってください",
+    "a": "Silakan naik 〜.",
+    "j": "LAIN",
+    "bab": 13
+   }
+  ],
+  "no": 149
+ },
+ {
+  "bab": 13,
+  "n": 150,
+  "k": "車",
+  "on": "シャ",
+  "kun": "くるま",
+  "a": "mobil",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "車",
+    "r": "くるま",
+    "a": "Mobil",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "電車",
+    "r": "でんしゃ",
+    "a": "Kereta",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "自転車",
+    "r": "じてんしゃ",
+    "a": "Sepeda",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 150
+ },
+ {
+  "bab": 13,
+  "n": 151,
+  "k": "地",
+  "on": "チ、ジ",
+  "kun": "",
+  "a": "tanah, permukaan tanah; tempat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "地下鉄",
+    "r": "ちかてつ",
+    "a": "Kereta bawah tanah",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 151
+ },
+ {
+  "bab": 13,
+  "n": 152,
+  "k": "市",
+  "on": "シ",
+  "kun": "いち",
+  "a": "pasar; kota",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "市場",
+    "r": "いちば",
+    "a": "Pasar",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "市役所",
+    "r": "しやくしょ",
+    "a": "Balai kota",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "市民病院",
+    "r": "しみんびょういん",
+    "a": "Rumah sakit kota",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 152
+ },
+ {
+  "bab": 13,
+  "n": 153,
+  "k": "民",
+  "on": "ミン",
+  "kun": "たみ",
+  "a": "orang-orang",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "市民病院",
+    "r": "しみんびょういん",
+    "a": "Rumah sakit kota",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 153
+ },
+ {
+  "bab": 13,
+  "n": 154,
+  "k": "病",
+  "on": "ビョウ、ヘイ",
+  "kun": "や.む、-や.み、やまい",
+  "a": "sakit",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "市民病院",
+    "r": "しみんびょういん",
+    "a": "Rumah sakit kota",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 154
+ },
+ {
+  "bab": 13,
+  "n": 155,
+  "k": "院",
+  "on": "イン",
+  "kun": "",
+  "a": "lembaga, mesin pejabat; kuil; pengadilan rumah besar",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "市民病院",
+    "r": "しみんびょういん",
+    "a": "Rumah sakit kota",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 155
+ },
+ {
+  "bab": 13,
+  "n": 156,
+  "k": "駅",
+  "on": "エキ",
+  "kun": "",
+  "a": "stasiun",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "駅",
+    "r": "えき",
+    "a": "Stasiun",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "駅前",
+    "r": "えきまえ",
+    "a": "Di depan stasiun",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "各駅停車／各停",
+    "r": "かくえきていしゃ",
+    "a": "(kereta) lokal (berhenti di setiap stasiun)",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 156
+ },
+ {
+  "bab": 13,
+  "n": 157,
+  "k": "終",
+  "on": "シュウ",
+  "kun": "お.わる、-お.わる、おわ.る、お.える、つい、つい.に",
+  "a": "mengikat mempercepat, titik berakhir",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "終点",
+    "r": "しゅうてん",
+    "a": "Pemberhentian terakhir",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 157
+ },
+ {
+  "bab": 13,
+  "n": 158,
+  "k": "山",
+  "on": "サン、セン",
+  "kun": "やま",
+  "a": "gunung",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜線（武蔵山線）",
+    "r": "〜せん（むさしやません）",
+    "a": "Jalur 〜; rute 〜 (contoh: Jalur Musashiyama)",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "富士山",
+    "r": "ふじさん",
+    "a": "Gunung Fuji",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 158
+ },
+ {
+  "bab": 13,
+  "n": 159,
+  "k": "口",
+  "on": "コウ、ク",
+  "kun": "くち",
+  "a": "mulut",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "東口",
+    "r": "ひがしぐち",
+    "a": "Pintu timur",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "西口",
+    "r": "にしぐち",
+    "a": "Pintu barat",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "南口",
+    "r": "みなみぐち",
+    "a": "Pintu selatan",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 159
+ },
+ {
+  "bab": 13,
+  "n": 160,
+  "k": "右",
+  "on": "ウ、ユウ",
+  "kun": "みぎ",
+  "a": "kanan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "右側",
+    "r": "みぎがわ",
+    "a": "Sebelah kanan",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 160
+ },
+ {
+  "bab": 13,
+  "n": 161,
+  "k": "転",
+  "on": "テン",
+  "kun": "ころ.がる、ころ.げる、ころ.がす、ころ.ぶ、まろ.ぶ、うたた、うつ.る、くる.めく",
+  "a": "berputar; berguling; berpindah; jatuh",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "自転車",
+    "r": "じてんしゃ",
+    "a": "Sepeda",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 161
+ },
+ {
+  "bab": 13,
+  "n": 162,
+  "k": "雨",
+  "on": "ウ",
+  "kun": "あめ、あま-、-さめ",
+  "a": "hujan",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "雨の日",
+    "r": "あめのひ",
+    "a": "Ketika hujan; di hari hujan",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 162
+ },
+ {
+  "bab": 13,
+  "n": 163,
+  "k": "北",
+  "on": "ホク",
+  "kun": "きた",
+  "a": "utara",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "北口",
+    "r": "きたぐち",
+    "a": "Pintu utara",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 163
+ },
+ {
+  "bab": 13,
+  "n": 164,
+  "k": "待",
+  "on": "タイ",
+  "kun": "ま.つ、-ま.ち",
+  "a": "menunggu",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "待合室",
+    "r": "まちあいしつ",
+    "a": "Ruang tunggu",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "待っててください",
+    "r": "まっててください",
+    "a": "Tolong tunggu.",
+    "j": "LAIN",
+    "bab": 14
+   }
+  ],
+  "no": 164
+ },
+ {
+  "bab": 14,
+  "n": 165,
+  "k": "売",
+  "on": "バイ",
+  "kun": "う.る、う.れる",
+  "a": "menjual",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "自動販売機",
+    "r": "じどうはんばいき",
+    "a": "Mesin penjual otomatis",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 165
+ },
+ {
+  "bab": 14,
+  "n": 166,
+  "k": "店",
+  "on": "テン",
+  "kun": "みせ、たな",
+  "a": "pintu barang",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "店／お店",
+    "r": "みせ",
+    "a": "Toko",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "商店街",
+    "r": "しょうてんがい",
+    "a": "Daerah pertokoan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 166
+ },
+ {
+  "bab": 14,
+  "n": 167,
+  "k": "川",
+  "on": "セン",
+  "kun": "かわ",
+  "a": "sungai, aliran sungai",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "川",
+    "r": "かわ",
+    "a": "Sungai",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 167
+ },
+ {
+  "bab": 14,
+  "n": 168,
+  "k": "通",
+  "on": "ツウ、ツ",
+  "kun": "とお.る、とお.り、-とお.り、-どお.り、とお.す、とお.し、-どお.し、かよ.う",
+  "a": "lalu lintas; melewati; jalan raya; ulang-alik; penghitung surat/dokumen",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "通り",
+    "r": "とおり",
+    "a": "Jalan",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "通行止",
+    "r": "つうこうどめ",
+    "a": "Jalan ditutup",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 168
+ },
+ {
+  "bab": 14,
+  "n": 169,
+  "k": "注",
+  "on": "チュウ",
+  "kun": "そそ.ぐ、さ.す、つ.ぐ",
+  "a": "menuang; mengairi; mencurahkan; mengalir ke; berkonsentrasi pada; catatan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "注意",
+    "r": "ちゅうい",
+    "a": "Perhatian!",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 169
+ },
+ {
+  "bab": 14,
+  "n": 170,
+  "k": "意",
+  "on": "イ",
+  "kun": "",
+  "a": "gagasan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "注意",
+    "r": "ちゅうい",
+    "a": "Perhatian!",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 170
+ },
+ {
+  "bab": 14,
+  "n": 171,
+  "k": "工",
+  "on": "コウ、ク、グ",
+  "kun": "",
+  "a": "pekerja, bertahan menyerang; menyerang program",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "工事中",
+    "r": "こうじちゅう",
+    "a": "Sedang ada pekerjaan/ pembangunan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 171
+ },
+ {
+  "bab": 14,
+  "n": 172,
+  "k": "銀",
+  "on": "ギン",
+  "kun": "しろがね",
+  "a": "perak",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "銀行",
+    "r": "ぎんこう",
+    "a": "Bank",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 172
+ },
+ {
+  "bab": 14,
+  "n": 173,
+  "k": "高",
+  "on": "コウ",
+  "kun": "たか.い、たか、-だか、たか.まる、たか.める",
+  "a": "tinggi; mahal",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "高校生",
+    "r": "こうこうせい",
+    "a": "Siswa SMA",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "高い",
+    "r": "たかい",
+    "a": "Tinggi",
+    "j": "KS",
+    "bab": 14
+   }
+  ],
+  "no": 173
+ },
+ {
+  "bab": 14,
+  "n": 174,
+  "k": "有",
+  "on": "ユウ、ウ",
+  "kun": "あ.る",
+  "a": "ada, kantor memiliki",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "有名（な）",
+    "r": "ゆうめい（な）",
+    "a": "Terkenal",
+    "j": "KS",
+    "bab": 14
+   }
+  ],
+  "no": 174
+ },
+ {
+  "bab": 15,
+  "n": 175,
+  "k": "開",
+  "on": "カイ",
+  "kun": "ひら.く、ひら.き、-びら.き、ひら.ける、あ.く、あ.ける",
+  "a": "membuka",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "開く",
+    "r": "ひらく",
+    "a": "Buka",
+    "j": "KK1",
+    "bab": 15
+   }
+  ],
+  "no": 175
+ },
+ {
+  "bab": 15,
+  "n": 176,
+  "k": "光",
+  "on": "コウ",
+  "kun": "ひか.る、ひかり",
+  "a": "sinar; cahaya",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "蛍光灯",
+    "r": "けいこうとう",
+    "a": "Lampu neon",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 176
+ },
+ {
+  "bab": 15,
+  "n": 177,
+  "k": "服",
+  "on": "フク",
+  "kun": "",
+  "a": "celana baju; menaklukkan pinus; minum obat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "服",
+    "r": "ふく",
+    "a": "Pakaian",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 177
+ },
+ {
+  "bab": 15,
+  "n": 178,
+  "k": "長",
+  "on": "チョウ",
+  "kun": "なが.い、おさ",
+  "a": "panjang",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "延長コード",
+    "r": "えんちょうコード",
+    "a": "Kabel sambungan listrik",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 178
+ },
+ {
+  "bab": 15,
+  "n": 179,
+  "k": "安",
+  "on": "アン",
+  "kun": "やす.い、やす.まる、やす、やす.らか",
+  "a": "tenang stabil; murah",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "安い",
+    "r": "やすい",
+    "a": "Murah",
+    "j": "KS",
+    "bab": 15
+   }
+  ],
+  "no": 179
+ },
+ {
+  "bab": 16,
+  "n": 180,
+  "k": "二",
+  "on": "ニ、ジ",
+  "kun": "ふた、ふた.つ、ふたたび",
+  "a": "dua; kedua",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜割引（二割引き）",
+    "r": "〜わりびき（にわりびき）",
+    "a": "〜 diskon sepersepuluh (contoh: diskon 20%)",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 180
+ },
+ {
+  "bab": 17,
+  "n": 181,
+  "k": "運",
+  "on": "ウン",
+  "kun": "はこ.ぶ",
+  "a": "nasib memindahkan; nasib may, angka takdir",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "運動する",
+    "r": "うんどうする",
+    "a": "Berolahraga",
+    "j": "KK3",
+    "bab": 17
+   }
+  ],
+  "no": 181
+ },
+ {
+  "bab": 17,
+  "n": 182,
+  "k": "館",
+  "on": "カン",
+  "kun": "やかた、たて",
+  "a": "gedung; rumah besar; bangunan besar; istana",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "水族館",
+    "r": "すいぞくかん",
+    "a": "Akuarium raksasa (seaworld)",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 182
+ },
+ {
+  "bab": 17,
+  "n": 183,
+  "k": "花",
+  "on": "カ、ケ",
+  "kun": "はな",
+  "a": "bunga",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "花",
+    "r": "はな",
+    "a": "Bunga",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 183
+ },
+ {
+  "bab": 17,
+  "n": 184,
+  "k": "以",
+  "on": "イ",
+  "kun": "もっ.て",
+  "a": "mengambil, setara; menceritakan kata, so dengan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "〜歳以上",
+    "r": "〜さいいじょう",
+    "a": "Usia 〜 tahun ke atas (contoh: usia 12 tahun ke atas)",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 184
+ },
+ {
+  "bab": 17,
+  "n": 185,
+  "k": "題",
+  "on": "ダイ",
+  "kun": "",
+  "a": "topik harta, kepala topik",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "食べ放題",
+    "r": "たべほうだい",
+    "a": "Makan sepuasnya",
+    "j": "KB",
+    "bab": 17
+   },
+   {
+    "k": "飲み放題",
+    "r": "のみほうだい",
+    "a": "Minum sepuasnya",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 185
+ },
+ {
+  "bab": 17,
+  "n": 186,
+  "k": "多",
+  "on": "タ",
+  "kun": "おお.い、まさ.に、まさ.る",
+  "a": "banyak",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "多い",
+    "r": "おおい",
+    "a": "Banyak",
+    "j": "KS",
+    "bab": 17
+   }
+  ],
+  "no": 186
+ },
+ {
+  "bab": 17,
+  "n": 187,
+  "k": "元",
+  "on": "ゲン、ガン",
+  "kun": "もと",
+  "a": "pangkal, memulai kepala; utuh",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "元気（な）",
+    "r": "げんき（な）",
+    "a": "Sehat; bugar",
+    "j": "KS",
+    "bab": 17
+   }
+  ],
+  "no": 187
+ },
+ {
+  "bab": 18,
+  "n": 188,
+  "k": "旅",
+  "on": "リョ",
+  "kun": "たび",
+  "a": "perjalanan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "旅行する",
+    "r": "りょこうする",
+    "a": "Berwisata; bepergian",
+    "j": "KK3",
+    "bab": 18
+   }
+  ],
+  "no": 188
+ },
+ {
+  "bab": 18,
+  "n": 189,
+  "k": "都",
+  "on": "ト、ツ",
+  "kun": "みやこ",
+  "a": "metropolis menunjukkan, bertahan metropolis; seluruh; keseluruhan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "京都",
+    "r": "きょうと",
+    "a": "Kyoto",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 189
+ },
+ {
+  "bab": 18,
+  "n": 190,
+  "k": "産",
+  "on": "サン",
+  "kun": "う.む、う.まれる、うぶ-、む.す",
+  "a": "hidup melahirkan; properti keluar; properti benda",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "お土産",
+    "r": "おみやげ",
+    "a": "Oleh-oleh; buah tangan",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 190
+ },
+ {
+  "bab": 18,
+  "n": 191,
+  "k": "色",
+  "on": "ショク、シキ",
+  "kun": "いろ",
+  "a": "warna warna; warna nafsu",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "景色",
+    "r": "けしき",
+    "a": "Pemandangan",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 191
+ }
+]

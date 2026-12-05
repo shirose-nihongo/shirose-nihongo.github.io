@@ -1,0 +1,3037 @@
+[
+ {
+  "bab": 1,
+  "n": 1,
+  "k": "申",
+  "on": "シン",
+  "kun": "もう.す、もう.し-、さる",
+  "a": "menyatakan dengan hormat; tahun monyet; pukul 3-5 sore; shio kesembilan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "申す",
+    "r": "もうす",
+    "a": "Bernama; dipanggil sebagai (nama)",
+    "j": "KK1",
+    "bab": 1
+   },
+   {
+    "k": "申し込む",
+    "r": "もうしこむ",
+    "a": "Mendaftarkan diri",
+    "j": "KK1",
+    "bab": 7
+   },
+   {
+    "k": "申込書",
+    "r": "もうしこみしょ",
+    "a": "Formulir pendaftaran",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "申し込み",
+    "r": "もうしこみ",
+    "a": "Pendaftaran; registrasi",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 1
+ },
+ {
+  "bab": 1,
+  "n": 2,
+  "k": "呼",
+  "on": "コ",
+  "kun": "よ.ぶ",
+  "a": "memanggil; menyeru; mengundang",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "呼ぶ",
+    "r": "よぶ",
+    "a": "Memanggil",
+    "j": "KK1",
+    "bab": 1
+   },
+   {
+    "k": "点呼する",
+    "r": "てんこする",
+    "a": "Mengabsen",
+    "j": "KK3",
+    "bab": 16
+   },
+   {
+    "k": "呼び出し",
+    "r": "よびだし",
+    "a": "Panggilan",
+    "j": "KB",
+    "bab": 11
+   }
+  ],
+  "no": 2
+ },
+ {
+  "bab": 1,
+  "n": 3,
+  "k": "続",
+  "on": "ゾク、ショク、コウ、キョウ",
+  "kun": "つづ.く、つづ.ける、つぐ.ない",
+  "a": "berlanjut; seri; lanjutan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "続く",
+    "r": "つづく",
+    "a": "Berlanjut",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "続ける",
+    "r": "つづける",
+    "a": "Melanjutkan",
+    "j": "KK2",
+    "bab": 18
+   },
+   {
+    "k": "手続き",
+    "r": "てつづき",
+    "a": "Prosedur",
+    "j": "KB",
+    "bab": 1
+   },
+   {
+    "k": "連続",
+    "r": "れんぞく",
+    "a": "Terus menerus; tanpa henti",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 3
+ },
+ {
+  "bab": 1,
+  "n": 4,
+  "k": "然",
+  "on": "ゼン、ネン",
+  "kun": "しか、しか.り、しか.し、さ",
+  "a": "semacam itu; demikian; kalau begitu; nah",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "自然",
+    "r": "しぜん",
+    "a": "Alam",
+    "j": "KB",
+    "bab": 1
+   }
+  ],
+  "no": 4
+ },
+ {
+  "bab": 1,
+  "n": 5,
+  "k": "観",
+  "on": "カン",
+  "kun": "み.る、しめ.す",
+  "a": "pandangan; melihat; penampilan; keadaan; sudut pandang",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "観光地",
+    "r": "かんこうち",
+    "a": "Destinasi wisata; tempat wisata",
+    "j": "KB",
+    "bab": 1
+   },
+   {
+    "k": "観光客",
+    "r": "かんこうきゃく",
+    "a": "Turis; wisatawan",
+    "j": "KB",
+    "bab": 1
+   },
+   {
+    "k": "観光紹介",
+    "r": "かんこうしょうかい",
+    "a": "Gerai / konter informasi wisata",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 5
+ },
+ {
+  "bab": 1,
+  "n": 6,
+  "k": "客",
+  "on": "キャク、カク",
+  "kun": "",
+  "a": "tamu; pengunjung; pelanggan; klien",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "観光客",
+    "r": "かんこうきゃく",
+    "a": "Turis; wisatawan",
+    "j": "KB",
+    "bab": 1
+   },
+   {
+    "k": "お客さん",
+    "r": "おきゃくさん",
+    "a": "Tamu; pengunjung",
+    "j": "KB",
+    "bab": 1
+   }
+  ],
+  "no": 6
+ },
+ {
+  "bab": 2,
+  "n": 7,
+  "k": "座",
+  "on": "ザ",
+  "kun": "すわ.る",
+  "a": "berjongkok; tempat duduk; bantal; pertemuan; duduk",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "座る",
+    "r": "すわる",
+    "a": "Duduk",
+    "j": "KK1",
+    "bab": 2
+   },
+   {
+    "k": "座敷",
+    "r": "ざしき",
+    "a": "Zashiki / ruang tatami (ruang untuk duduk berlesehan)",
+    "j": "KB",
+    "bab": 3
+   }
+  ],
+  "no": 7
+ },
+ {
+  "bab": 2,
+  "n": 8,
+  "k": "髪",
+  "on": "ハツ",
+  "kun": "かみ",
+  "a": "rambut di kepala",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "髪",
+    "r": "かみ",
+    "a": "Rambut",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "前髪",
+    "r": "まえがみ",
+    "a": "Poni",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "理髪店",
+    "r": "りはつてん",
+    "a": "Barbershop; layanan pangkas rambut",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "髪が長い",
+    "r": "かみがながい",
+    "a": "Rambut panjang",
+    "j": "KS",
+    "bab": 2
+   },
+   {
+    "k": "髪が短い",
+    "r": "かみがみじかい",
+    "a": "Rambut pendek",
+    "j": "KS",
+    "bab": 2
+   }
+  ],
+  "no": 8
+ },
+ {
+  "bab": 2,
+  "n": 9,
+  "k": "背",
+  "on": "ハイ",
+  "kun": "せ、せい、そむ.く、そむ.ける",
+  "a": "tinggi badan; punggung; belakang; melanggar; menentang",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "背",
+    "r": "せ",
+    "a": "Tinggi badan",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "背が高い",
+    "r": "せがたかい",
+    "a": "(badan) tinggi",
+    "j": "KS",
+    "bab": 2
+   }
+  ],
+  "no": 9
+ },
+ {
+  "bab": 2,
+  "n": 10,
+  "k": "赤",
+  "on": "セキ、シャク",
+  "kun": "あか、あか-、あか.い、あか.らむ、あか.らめる",
+  "a": "merah",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "赤ちゃん",
+    "r": "あかちゃん",
+    "a": "Bayi",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "赤",
+    "r": "あか",
+    "a": "Merah",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "赤い",
+    "r": "あかい",
+    "a": "Merah",
+    "j": "KS",
+    "bab": 2
+   }
+  ],
+  "no": 10
+ },
+ {
+  "bab": 2,
+  "n": 11,
+  "k": "演",
+  "on": "エン",
+  "kun": "",
+  "a": "pertunjukan; berakting; bermain; menampilkan; panggung",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "演技",
+    "r": "えんぎ",
+    "a": "Berakting",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "演奏",
+    "r": "えんそう",
+    "a": "Pertunjukan musik",
+    "j": "KB",
+    "bab": 7
+   }
+  ],
+  "no": 11
+ },
+ {
+  "bab": 2,
+  "n": 12,
+  "k": "優",
+  "on": "ユウ、ウ",
+  "kun": "やさ.しい、すぐ.れる、まさ.る",
+  "a": "kelembutan; unggul; melampaui; aktor; keunggulan; keramahan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "優勝する",
+    "r": "ゆうしょうする",
+    "a": "Memenangkan (kompetisi); pemenang pertama",
+    "j": "KK3",
+    "bab": 8
+   },
+   {
+    "k": "優先",
+    "r": "ゆうせん",
+    "a": "Diutamakan; diprioritaskan",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "俳優",
+    "r": "はいゆう",
+    "a": "Aktor",
+    "j": "KB",
+    "bab": 2
+   }
+  ],
+  "no": 12
+ },
+ {
+  "bab": 2,
+  "n": 13,
+  "k": "界",
+  "on": "カイ",
+  "kun": "",
+  "a": "dunia",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "世界中",
+    "r": "せかいじゅう",
+    "a": "Seluruh dunia",
+    "j": "KB",
+    "bab": 2
+   },
+   {
+    "k": "世界",
+    "r": "せかい",
+    "a": "Dunia",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 13
+ },
+ {
+  "bab": 2,
+  "n": 14,
+  "k": "心",
+  "on": "シン",
+  "kun": "こころ、-ごころ",
+  "a": "hati",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "心当たり",
+    "r": "こころあたり",
+    "a": "Mengetahui; mempunyai informasi",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "心配（な）",
+    "r": "しんぱい（な）",
+    "a": "Khawatir",
+    "j": "KS",
+    "bab": 2
+   },
+   {
+    "k": "〜を中心に",
+    "r": "〜をちゅうしんに",
+    "a": "Utamanya",
+    "j": "LAIN",
+    "bab": 13
+   }
+  ],
+  "no": 14
+ },
+ {
+  "bab": 2,
+  "n": 15,
+  "k": "配",
+  "on": "ハイ",
+  "kun": "くば.る",
+  "a": "membagikan; pasangan; pengasingan; penjatahan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "配送",
+    "r": "はいそう",
+    "a": "Pengiriman",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "配送料",
+    "r": "はいそうりょう",
+    "a": "Ongkir (ongkos kirim)",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "宅配便",
+    "r": "たくはいびん",
+    "a": "Jasa layanan pengiriman paket",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "心配（な）",
+    "r": "しんぱい（な）",
+    "a": "Khawatir",
+    "j": "KS",
+    "bab": 2
+   }
+  ],
+  "no": 15
+ },
+ {
+  "bab": 3,
+  "n": 16,
+  "k": "定",
+  "on": "テイ、ジョウ",
+  "kun": "さだ.める、さだ.まる、さだ.か",
+  "a": "menentukan; menetapkan; memutuskan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "予定する",
+    "r": "よていする",
+    "a": "Dijadwalkan",
+    "j": "KK3",
+    "bab": 7
+   },
+   {
+    "k": "設定する",
+    "r": "せっていする",
+    "a": "Mengeset; mengatur",
+    "j": "KK3",
+    "bab": 8
+   },
+   {
+    "k": "定食",
+    "r": "ていしょく",
+    "a": "Menu paket",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "〜屋（定食屋）",
+    "r": "〜や（ていしょくや）",
+    "a": "〜 toko / restoran (cth: restoran yang khusus menyediakan menu paket khas Jepang)",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "指定",
+    "r": "してい",
+    "a": "Tertentu",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 16
+ },
+ {
+  "bab": 3,
+  "n": 17,
+  "k": "由",
+  "on": "ユ、ユウ、ユイ",
+  "kun": "よし、よ.る",
+  "a": "karena; alasan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "理由",
+    "r": "りゆう",
+    "a": "Alasan",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "おかわり自由",
+    "r": "おかわり△じゆう",
+    "a": "Bebas tambah porsi",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "自由席",
+    "r": "じゆうせき",
+    "a": "Tempat duduk bebas",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "自由に",
+    "r": "じゆうに",
+    "a": "Dengan bebas",
+    "j": "LAIN",
+    "bab": 13
+   }
+  ],
+  "no": 17
+ },
+ {
+  "bab": 3,
+  "n": 18,
+  "k": "平",
+  "on": "ヘイ、ビョウ、ヒョウ",
+  "kun": "たい.ら、-だいら、ひら、ひら-",
+  "a": "rata; datar; damai",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "平日",
+    "r": "へいじつ",
+    "a": "Hari kerja",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "〜のみ（平日のみ）",
+    "r": "〜のみ（へいじつのみ）",
+    "a": "Hanya ~ (cth: hanya pada hari kerja)",
+    "j": "LAIN",
+    "bab": 3
+   }
+  ],
+  "no": 18
+ },
+ {
+  "bab": 3,
+  "n": 19,
+  "k": "抜",
+  "on": "バツ、ハツ、ハイ",
+  "kun": "ぬ.く、-ぬ.く、ぬ.き、ぬ.ける、ぬ.かす、ぬ.かる",
+  "a": "terlepas; mencabut; menarik keluar; mencuri; mengutip; menyingkirkan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "抜く",
+    "r": "ぬく",
+    "a": "Menarik; melepas",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "〜抜き（わさび抜き）",
+    "r": "〜ぬき（わさび△ぬき）",
+    "a": "Tanpa ~ (cth: tanpa wasabi)",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "シミ抜き",
+    "r": "シミぬき",
+    "a": "Menghilangkan noda",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "〜抜き（消費税抜き）",
+    "r": "〜ぬき（しょうひぜい△ぬき）",
+    "a": "Tanpa 〜 (cth: tanpa pajak konsum e n)",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 19
+ },
+ {
+  "bab": 3,
+  "n": 20,
+  "k": "煙",
+  "on": "エン",
+  "kun": "けむ.る、けむり、けむ.い",
+  "a": "asap",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "吸う（煙を吸う）",
+    "r": "すう（けむりをすう）",
+    "a": "Mengisap (cth: mengisap asap)",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "煙",
+    "r": "けむり",
+    "a": "Asap",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "煙体験",
+    "r": "けむりたいけん",
+    "a": "Simulasi kondisi berasap",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "禁煙",
+    "r": "きんえん",
+    "a": "Larangan merokok",
+    "j": "KB",
+    "bab": 3
+   }
+  ],
+  "no": 20
+ },
+ {
+  "bab": 3,
+  "n": 21,
+  "k": "全",
+  "on": "ゼン",
+  "kun": "まった.く、すべ.て",
+  "a": "seluruh; semua; lengkap; menyelesaikan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "全面",
+    "r": "ぜんめん",
+    "a": "Secara keseluruhan",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "全員",
+    "r": "ぜんいん",
+    "a": "Semuanya",
+    "j": "KB",
+    "bab": 10
+   },
+   {
+    "k": "全品",
+    "r": "ぜんぴん",
+    "a": "Semua produk",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "安全（な）",
+    "r": "あんぜん（な）",
+    "a": "Aman",
+    "j": "KS",
+    "bab": 16
+   },
+   {
+    "k": "全体的に",
+    "r": "ぜんたいてきに",
+    "a": "Secara keseluruhan",
+    "j": "LAIN",
+    "bab": 14
+   }
+  ],
+  "no": 21
+ },
+ {
+  "bab": 3,
+  "n": 22,
+  "k": "次",
+  "on": "ジ、シ",
+  "kun": "つ.ぐ、つぎ",
+  "a": "berikutnya; urutan; susunan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "次回",
+    "r": "じかい",
+    "a": "Lain kali; kedatangan berikutnya",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "次に",
+    "r": "つぎに",
+    "a": "Selanjutnya",
+    "j": "LAIN",
+    "bab": 14
+   }
+  ],
+  "no": 22
+ },
+ {
+  "bab": 3,
+  "n": 23,
+  "k": "限",
+  "on": "ゲン",
+  "kun": "かぎ.る、かぎ.り、-かぎ.り",
+  "a": "batas; membatasi; sekuat kemampuan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "限られている",
+    "r": "かぎられている",
+    "a": "Dibatasi; terbatas",
+    "j": "KK2",
+    "bab": 8
+   },
+   {
+    "k": "使用期限",
+    "r": "しようきげん",
+    "a": "Masa kedaluwarsa untuk dipakai",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "〜限り（1週間限り）",
+    "r": "〜かぎり（いっしゅうかんかぎり）",
+    "a": "Hanya ~ (saja) (cth: hanya untuk 1 minggu)",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "有効期限",
+    "r": "ゆうこうきげん",
+    "a": "Masa berlaku",
+    "j": "KB",
+    "bab": 3
+   },
+   {
+    "k": "（賞味期限が切れる）",
+    "r": "（しょうみきげんがきれる）",
+    "a": "Habis; sudah lewat (cth: sudah lewat masa ked alu warsa untuk dikonsumsi)",
+    "j": "LAIN",
+    "bab": 16
+   }
+  ],
+  "no": 23
+ },
+ {
+  "bab": 3,
+  "n": 24,
+  "k": "願",
+  "on": "ガン",
+  "kun": "ねが.う、-ねがい",
+  "a": "permohonan; permintaan; nazar; keinginan; harapan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "お願い",
+    "r": "おねがい",
+    "a": "Permintaan",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "願い事",
+    "r": "ねがいごと",
+    "a": "Harapan; keinginan",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "別々でお願いします",
+    "r": "べつべつでおねがいします",
+    "a": "Kami ingin membayarnya masing-masing.",
+    "j": "LAIN",
+    "bab": 3
+   },
+   {
+    "k": "お会計、お願いします",
+    "r": "おかいけい、おねがいします",
+    "a": "Bisakah kami meminta bon / tagihannya?",
+    "j": "LAIN",
+    "bab": 3
+   }
+  ],
+  "no": 24
+ },
+ {
+  "bab": 3,
+  "n": 25,
+  "k": "失",
+  "on": "シツ",
+  "kun": "うしな.う、う.せる",
+  "a": "kehilangan; kesalahan; cacat; kerugian",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "失敗する",
+    "r": "しっぱいする",
+    "a": "Gagal; berbuat salah",
+    "j": "KK3",
+    "bab": 18
+   },
+   {
+    "k": "遺失物届",
+    "r": "いしつぶつとどけ",
+    "a": "Laporan mengenai barang hilang",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "失礼しました",
+    "r": "しつれいしました",
+    "a": "Saya mohon maaf.",
+    "j": "LAIN",
+    "bab": 3
+   }
+  ],
+  "no": 25
+ },
+ {
+  "bab": 4,
+  "n": 26,
+  "k": "図",
+  "on": "ズ、ト",
+  "kun": "え、はか.る",
+  "a": "peta, diagram; rencana",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "地図",
+    "r": "ちず",
+    "a": "Peta",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "図書館",
+    "r": "としょかん",
+    "a": "Perpustakaan",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 26
+ },
+ {
+  "bab": 4,
+  "n": 27,
+  "k": "婦",
+  "on": "フ",
+  "kun": "よめ",
+  "a": "wanita; perempuan; istri; pengantin",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "夫婦",
+    "r": "ふうふ",
+    "a": "Pasangan suami istri",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "婦人服",
+    "r": "ふじんふく",
+    "a": "Pakaian wanita",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "〜売り場（婦人服売り場）",
+    "r": "〜うりば（ふじんふくうりば）",
+    "a": "Area penjualan (cth: area penjualan pakaian wanita)",
+    "j": "KB",
+    "bab": 11
+   }
+  ],
+  "no": 27
+ },
+ {
+  "bab": 4,
+  "n": 28,
+  "k": "段",
+  "on": "ダン、タン",
+  "kun": "",
+  "a": "tingkat; undakan; tangga",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "値段",
+    "r": "ねだん",
+    "a": "Harga",
+    "j": "KB",
+    "bab": 4
+   },
+   {
+    "k": "交通手段",
+    "r": "こうつうしゅだん",
+    "a": "Alat transportasi",
+    "j": "KB",
+    "bab": 5
+   }
+  ],
+  "no": 28
+ },
+ {
+  "bab": 4,
+  "n": 29,
+  "k": "満",
+  "on": "マン、バン",
+  "kun": "み.ちる、み.つ、み.たす",
+  "a": "penuh; kepenuhan; cukup; memuaskan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "充満する",
+    "r": "じゅうまんする",
+    "a": "Terisi",
+    "j": "KK3",
+    "bab": 16
+   },
+   {
+    "k": "満足（な）",
+    "r": "まんぞく（な）",
+    "a": "Puas",
+    "j": "KS",
+    "bab": 4
+   }
+  ],
+  "no": 29
+ },
+ {
+  "bab": 5,
+  "n": 30,
+  "k": "寄",
+  "on": "キ",
+  "kun": "よ.る、-よ.り、よ.せる",
+  "a": "mendekat; mampir; mendekatkan; berkumpul; mengumpulkan; mengirim",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "寄る",
+    "r": "よる",
+    "a": "Mampir; singgah",
+    "j": "KK1",
+    "bab": 5
+   },
+   {
+    "k": "寄付",
+    "r": "きふ",
+    "a": "Donasi",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "年寄り／お年寄り",
+    "r": "としより",
+    "a": "Lansia",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 30
+ },
+ {
+  "bab": 5,
+  "n": 31,
+  "k": "番",
+  "on": "バン",
+  "kun": "つが.い",
+  "a": "giliran; nomor urut",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "番組",
+    "r": "ばんぐみ",
+    "a": "Acara TV",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "〜番乗り場",
+    "r": "〜ばんのりば",
+    "a": "Peron nomor ~",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "119番",
+    "r": "ひゃくじゅうきゅうばん",
+    "a": "Nomor telepon darurat 119 untuk pemadam kebakaran",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "順番に",
+    "r": "じゅんばんに",
+    "a": "Secara berurutan",
+    "j": "LAIN",
+    "bab": 8
+   }
+  ],
+  "no": 31
+ },
+ {
+  "bab": 5,
+  "n": 32,
+  "k": "園",
+  "on": "エン",
+  "kun": "その",
+  "a": "taman; kebun; pekarangan; peternakan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "遊園地",
+    "r": "ゆうえんち",
+    "a": "Taman hiburan",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "〜内（公園内）",
+    "r": "〜ない（こうえんない）",
+    "a": "Dalam 〜 (cth: dalam taman)",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 32
+ },
+ {
+  "bab": 5,
+  "n": 33,
+  "k": "宿",
+  "on": "シュク",
+  "kun": "やど、やど.る、やど.す",
+  "a": "penginapan; tempat menginap; pos perhentian; tinggal; menginap; hamil",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "宿",
+    "r": "やど",
+    "a": "Penginapan",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "民宿",
+    "r": "みんしゅく",
+    "a": "Penginapan kecil; losmen (akomodasi yang dikelola oleh suatu keluarga)",
+    "j": "KB",
+    "bab": 5
+   }
+  ],
+  "no": 33
+ },
+ {
+  "bab": 5,
+  "n": 34,
+  "k": "機",
+  "on": "キ",
+  "kun": "はた",
+  "a": "alat tenun; mekanisme; mesin; pesawat; kesempatan; daya",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "つく（機能がつく）",
+    "r": "つく（きのうがつく）",
+    "a": "Memiliki; menyertakan; termasuk (cth: fungsi yang disertakan / memiliki fungsi)",
+    "j": "KK1",
+    "bab": 12
+   },
+   {
+    "k": "飛行機",
+    "r": "ひこうき",
+    "a": "Pesawat",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "機種",
+    "r": "きしゅ",
+    "a": "Model; tipe",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "機能",
+    "r": "きのう",
+    "a": "Fitur; fungsi",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 34
+ },
+ {
+  "bab": 5,
+  "n": 35,
+  "k": "葉",
+  "on": "ヨウ",
+  "kun": "は",
+  "a": "daun; lembar; cuping; jarum; bilah",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "紅葉",
+    "r": "こうよう",
+    "a": "Daun maple yang memerah",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "笹の葉",
+    "r": "ささのは",
+    "a": "Daun bambu",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 35
+ },
+ {
+  "bab": 5,
+  "n": 36,
+  "k": "美",
+  "on": "ビ、ミ",
+  "kun": "うつく.しい",
+  "a": "keindahan; indah",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "美術館",
+    "r": "びじゅつかん",
+    "a": "Museum seni",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "美容院",
+    "r": "びよういん",
+    "a": "Salon kecantikan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 36
+ },
+ {
+  "bab": 5,
+  "n": 37,
+  "k": "術",
+  "on": "ジュツ",
+  "kun": "すべ",
+  "a": "seni; teknik; keterampilan; cara; tipu daya; sumber daya",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "美術館",
+    "r": "びじゅつかん",
+    "a": "Museum seni",
+    "j": "KB",
+    "bab": 5
+   },
+   {
+    "k": "技術",
+    "r": "ぎじゅつ",
+    "a": "Teknik",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 37
+ },
+ {
+  "bab": 6,
+  "n": 38,
+  "k": "登",
+  "on": "トウ、ト、ドウ、ショウ、チョウ",
+  "kun": "のぼ.る、あ.がる",
+  "a": "mendaki; naik",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "登る",
+    "r": "のぼる",
+    "a": "Naik",
+    "j": "KK1",
+    "bab": 6
+   },
+   {
+    "k": "外国人登録証",
+    "r": "がいこくじんとうろくしょう",
+    "a": "Kartu pendaftaran orang asing",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 38
+ },
+ {
+  "bab": 6,
+  "n": 39,
+  "k": "号",
+  "on": "ゴウ",
+  "kun": "さけ.ぶ、よびな",
+  "a": "julukan; nomor; butir; gelar; nama pena; nama",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "〜号",
+    "r": "〜ごう",
+    "a": "Nomor ~",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "信号",
+    "r": "しんごう",
+    "a": "Lampu lalu lintas",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "〜号車",
+    "r": "〜ごうしゃ",
+    "a": "Gerbong nomor ~",
+    "j": "KB",
+    "bab": 6
+   }
+  ],
+  "no": 39
+ },
+ {
+  "bab": 6,
+  "n": 40,
+  "k": "席",
+  "on": "セキ",
+  "kun": "むしろ",
+  "a": "tempat duduk; tikar; kesempatan; tempat",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "〜席",
+    "r": "〜せき",
+    "a": "Tempat duduk nomor ~",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "指定席",
+    "r": "していせき",
+    "a": "Tempat duduk sesuai pesanan",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "自由席",
+    "r": "じゆうせき",
+    "a": "Tempat duduk bebas",
+    "j": "KB",
+    "bab": 6
+   }
+  ],
+  "no": 40
+ },
+ {
+  "bab": 6,
+  "n": 41,
+  "k": "約",
+  "on": "ヤク",
+  "kun": "つづ.まる、つづ.める、つづま.やか",
+  "a": "janji; kira-kira; menyusut",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "節約する",
+    "r": "せつやくする",
+    "a": "Menghemat; melakukan penghematan",
+    "j": "KK3",
+    "bab": 15
+   },
+   {
+    "k": "約（約10分）",
+    "r": "やく（やく△じゅっぷん）",
+    "a": "Sekitar ~ / kira-kira ~ (cth: kira-kira 10 menit)",
+    "j": "KB",
+    "bab": 6
+   }
+  ],
+  "no": 41
+ },
+ {
+  "bab": 6,
+  "n": 42,
+  "k": "指",
+  "on": "シ",
+  "kun": "ゆび、さ.す、-さ.し",
+  "a": "jari; menunjuk; menandakan; memasukkan; bermain (catur); mengukur",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "従う（指示に従う）",
+    "r": "したがう（しじにしたがう）",
+    "a": "Mematuhi (cth: mematuhi instruksi)",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "指定席",
+    "r": "していせき",
+    "a": "Tempat duduk sesuai pesanan",
+    "j": "KB",
+    "bab": 6
+   },
+   {
+    "k": "指定",
+    "r": "してい",
+    "a": "Tertentu",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "指示",
+    "r": "しじ",
+    "a": "Instruksi",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 42
+ },
+ {
+  "bab": 7,
+  "n": 43,
+  "k": "込",
+  "on": "",
+  "kun": "-こ.む、こ.む、こ.み、-こ.み、こ.める",
+  "a": "padat; campuran; borongan; termasuk; (kokuji)",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "申し込む",
+    "r": "もうしこむ",
+    "a": "Mendaftarkan diri",
+    "j": "KK1",
+    "bab": 7
+   },
+   {
+    "k": "申込書",
+    "r": "もうしこみしょ",
+    "a": "Formulir pendaftaran",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "申し込み",
+    "r": "もうしこみ",
+    "a": "Pendaftaran; registrasi",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "持ち込み",
+    "r": "もちこみ",
+    "a": "Membawa",
+    "j": "KB",
+    "bab": 8
+   }
+  ],
+  "no": 43
+ },
+ {
+  "bab": 7,
+  "n": 44,
+  "k": "断",
+  "on": "ダン",
+  "kun": "た.つ、ことわ.る、さだ.める",
+  "a": "pemutusan; menolak; meminta maaf; memperingatkan; memecat",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "断水（する）",
+    "r": "だんすい（する）",
+    "a": "Pemadaman air",
+    "j": "KK3",
+    "bab": 7
+   },
+   {
+    "k": "断水する",
+    "r": "だんすいする",
+    "a": "Pemadaman air",
+    "j": "KK3",
+    "bab": 16
+   },
+   {
+    "k": "断食",
+    "r": "だんじき",
+    "a": "Berpuasa",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "〜明け（断食明け）",
+    "r": "〜あけ（だんじきあけ）",
+    "a": "Setelah 〜 (cth: setelah berpuasa)",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "健康診断",
+    "r": "けんこうしんだん",
+    "a": "Pemeriksaan kesehatan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 44
+ },
+ {
+  "bab": 7,
+  "n": 45,
+  "k": "点",
+  "on": "テン",
+  "kun": "つ.ける、つ.く、た.てる、さ.す、とぼ.す、とも.す、ぼち",
+  "a": "titik; poin; tanda; noda; tanda desimal",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "点呼する",
+    "r": "てんこする",
+    "a": "Mengabsen",
+    "j": "KK3",
+    "bab": 16
+   },
+   {
+    "k": "注意点",
+    "r": "ちゅういてん",
+    "a": "Hal yang perlu diperhatikan",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "〜点（3点）",
+    "r": "〜てん（さんてん）",
+    "a": "〜 item; 〜 b uah (b arang) (cth: 3 buah b arang)",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "〜のうち（15点のうち）",
+    "r": "〜のうち（じゅうごてんのうち）",
+    "a": "Dalam 〜 (cth: dalam 15 buah barang)",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 45
+ },
+ {
+  "bab": 7,
+  "n": 46,
+  "k": "付",
+  "on": "フ",
+  "kun": "つ.ける、-つ.ける、-づ.ける、つ.け、つ.け-、-つ.け、-づ.け、-づけ、つ.く、-づ.く、つ.き、-つ.き、-つき、-づ.き、-づき",
+  "a": "menempel; melekat; merujuk; melampirkan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "片付ける",
+    "r": "かたづける",
+    "a": "Membereskan; merapikan",
+    "j": "KK2",
+    "bab": 10
+   },
+   {
+    "k": "寄付",
+    "r": "きふ",
+    "a": "Donasi",
+    "j": "KB",
+    "bab": 7
+   },
+   {
+    "k": "受け付け",
+    "r": "うけつけ",
+    "a": "Penerimaan tamu",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "自動（24時間自動受付）",
+    "r": "じどう（にじゅう△よじかん△じどううけつけ）",
+    "a": "Otomatis (cth: penerimaan otomatis 24 jam)",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 46
+ },
+ {
+  "bab": 8,
+  "n": 47,
+  "k": "相",
+  "on": "ソウ、ショウ",
+  "kun": "あい-",
+  "a": "saling; bersama; satu sama lain; menteri",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "相談する",
+    "r": "そうだんする",
+    "a": "Berkonsultasi",
+    "j": "KK3",
+    "bab": 8
+   },
+   {
+    "k": "相談（する）",
+    "r": "そうだん（する）",
+    "a": "Berkonsultasi",
+    "j": "KK3",
+    "bab": 12
+   },
+   {
+    "k": "相談",
+    "r": "そうだん",
+    "a": "Konsultasi",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 47
+ },
+ {
+  "bab": 8,
+  "n": 48,
+  "k": "談",
+  "on": "ダン",
+  "kun": "",
+  "a": "berunding; bicara",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "相談する",
+    "r": "そうだんする",
+    "a": "Berkonsultasi",
+    "j": "KK3",
+    "bab": 8
+   },
+   {
+    "k": "相談（する）",
+    "r": "そうだん（する）",
+    "a": "Berkonsultasi",
+    "j": "KK3",
+    "bab": 12
+   },
+   {
+    "k": "相談",
+    "r": "そうだん",
+    "a": "Konsultasi",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 48
+ },
+ {
+  "bab": 8,
+  "n": 49,
+  "k": "力",
+  "on": "リョク、リキ、リイ",
+  "kun": "ちから",
+  "a": "tenaga; kekuatan; kemampuan",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "入力する",
+    "r": "にゅうりょくする",
+    "a": "Menginput",
+    "j": "KK3",
+    "bab": 14
+   },
+   {
+    "k": "協力（する）",
+    "r": "きょうりょく（する）",
+    "a": "Bekerja sama",
+    "j": "KK3",
+    "bab": 8
+   },
+   {
+    "k": "力",
+    "r": "ちから",
+    "a": "Tenaga; kekuatan",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 49
+ },
+ {
+  "bab": 8,
+  "n": 50,
+  "k": "流",
+  "on": "リュウ、ル",
+  "kun": "なが.れる、なが.れ、なが.す、-なが.す",
+  "a": "arus; mengalir; menghanyutkan; kehilangan hak",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "流す",
+    "r": "ながす",
+    "a": "Mengalirkan",
+    "j": "KK1",
+    "bab": 10
+   },
+   {
+    "k": "国際交流",
+    "r": "こくさいこうりゅう",
+    "a": "Pertukaran budaya internasional",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "交流イベント",
+    "r": "こうりゅうイベント",
+    "a": "Acara / kegiatan sosial",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 50
+ },
+ {
+  "bab": 8,
+  "n": 51,
+  "k": "受",
+  "on": "ジュ",
+  "kun": "う.ける、-う.け、う.かる",
+  "a": "menerima; mengalami; menjawab (telepon); mengambil; menangkap",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "受ける",
+    "r": "うける",
+    "a": "Menerima",
+    "j": "KK2",
+    "bab": 13
+   },
+   {
+    "k": "受け取る",
+    "r": "うけとる",
+    "a": "Menerima",
+    "j": "KK1",
+    "bab": 14
+   },
+   {
+    "k": "受け付け",
+    "r": "うけつけ",
+    "a": "Penerimaan tamu",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "自動（24時間自動受付）",
+    "r": "じどう（にじゅう△よじかん△じどううけつけ）",
+    "a": "Otomatis (cth: penerimaan otomatis 24 jam)",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "粗大ごみ受付センター",
+    "r": "そだいごみ△うけつけセンター",
+    "a": "Pusat penerimaan sampah ukuran besar",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 51
+ },
+ {
+  "bab": 8,
+  "n": 52,
+  "k": "必",
+  "on": "ヒツ",
+  "kun": "かなら.ず",
+  "a": "selalu; pasti; tak terelakkan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "〜必要がある／ない",
+    "r": "〜ひつようがある",
+    "a": "Perlu / tidak perlu untuk 〜",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "必要事項",
+    "r": "ひつようじこう",
+    "a": "Informasi yang dibutuhkan",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "必要（な）",
+    "r": "ひつよう（な）",
+    "a": "Diperlukan",
+    "j": "KS",
+    "bab": 16
+   },
+   {
+    "k": "必ず",
+    "r": "かならず",
+    "a": "Selalu",
+    "j": "LAIN",
+    "bab": 9
+   }
+  ],
+  "no": 52
+ },
+ {
+  "bab": 8,
+  "n": 53,
+  "k": "要",
+  "on": "ヨウ",
+  "kun": "い.る、かなめ",
+  "a": "perlu; pokok; inti; poros; kunci",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "〜必要がある／ない",
+    "r": "〜ひつようがある",
+    "a": "Perlu / tidak perlu untuk 〜",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "必要事項",
+    "r": "ひつようじこう",
+    "a": "Informasi yang dibutuhkan",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "必要（な）",
+    "r": "ひつよう（な）",
+    "a": "Diperlukan",
+    "j": "KS",
+    "bab": 16
+   }
+  ],
+  "no": 53
+ },
+ {
+  "bab": 8,
+  "n": 54,
+  "k": "太",
+  "on": "タイ、タ",
+  "kun": "ふと.い、ふと.る",
+  "a": "besar, gemuk; sangat",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "太鼓",
+    "r": "たいこ",
+    "a": "Drums / beduk khas Jepang",
+    "j": "KB",
+    "bab": 8
+   },
+   {
+    "k": "和太鼓",
+    "r": "わだいこ",
+    "a": "Taiko; beduk khas Jepang",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 54
+ },
+ {
+  "bab": 9,
+  "n": 55,
+  "k": "正",
+  "on": "セイ、ショウ",
+  "kun": "ただ.しい、ただ.す、まさ、まさ.に",
+  "a": "benar, jujur; utama",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "正月／お正月",
+    "r": "しょうがつ",
+    "a": "Hari Tahun Baru",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 55
+ },
+ {
+  "bab": 9,
+  "n": 56,
+  "k": "成",
+  "on": "セイ、ジョウ",
+  "kun": "な.る、な.す、-な.す",
+  "a": "menjadi; tumbuh; berlalu; mencapai",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "成人式",
+    "r": "せいじんしき",
+    "a": "Upacara Hari Kedewasaan",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "成人の日",
+    "r": "せいじんのひ",
+    "a": "Hari Kedewasaan",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 56
+ },
+ {
+  "bab": 9,
+  "n": 57,
+  "k": "七",
+  "on": "シチ",
+  "kun": "なな、なな.つ、なの",
+  "a": "tujuh",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "七夕",
+    "r": "たなばた",
+    "a": "Tanabata (Festival Bintang)",
+    "j": "KB",
+    "bab": 9
+   }
+  ],
+  "no": 57
+ },
+ {
+  "bab": 9,
+  "n": 58,
+  "k": "式",
+  "on": "シキ",
+  "kun": "",
+  "a": "gaya; upacara; ritus; acara; cara; sistem",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "式",
+    "r": "しき",
+    "a": "Upacara",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "成人式",
+    "r": "せいじんしき",
+    "a": "Upacara Hari Kedewasaan",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "葬式／お葬式",
+    "r": "そうしき",
+    "a": "Upacara pemakaman",
+    "j": "KB",
+    "bab": 10
+   }
+  ],
+  "no": 58
+ },
+ {
+  "bab": 9,
+  "n": 59,
+  "k": "化",
+  "on": "カ、ケ",
+  "kun": "ば.ける、ば.かす、ふ.ける、け.する",
+  "a": "berubah; berwujud; memengaruhi; memikat; -isasi",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "文化",
+    "r": "ぶんか",
+    "a": "Kebudayaan",
+    "j": "KB",
+    "bab": 9
+   },
+   {
+    "k": "文化施設",
+    "r": "ぶんかしせつ",
+    "a": "Pusat kebudayaan",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 59
+ },
+ {
+  "bab": 9,
+  "n": 60,
+  "k": "若",
+  "on": "ジャク、ニャク、ニャ",
+  "kun": "わか.い、わか-、も.しくわ、も.し、も.しくは、ごと.し",
+  "a": "muda; jika; mungkin; angka kecil; belum dewasa",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "若者",
+    "r": "わかもの",
+    "a": "Pemuda",
+    "j": "KB",
+    "bab": 18
+   },
+   {
+    "k": "若い",
+    "r": "わかい",
+    "a": "Muda",
+    "j": "KS",
+    "bab": 9
+   }
+  ],
+  "no": 60
+ },
+ {
+  "bab": 10,
+  "n": 61,
+  "k": "返",
+  "on": "ヘン",
+  "kun": "かえ.す、-かえ.す、かえ.る、-かえ.る",
+  "a": "mengembalikan; menjawab; memudar; membayar kembali",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "くり返す",
+    "r": "くりかえす",
+    "a": "Mengulang",
+    "j": "KK1",
+    "bab": 10
+   },
+   {
+    "k": "返す",
+    "r": "かえす",
+    "a": "Mengembalikan",
+    "j": "KK1",
+    "bab": 13
+   },
+   {
+    "k": "返却",
+    "r": "へんきゃく",
+    "a": "Pengembalian",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "返却ポスト",
+    "r": "へんきゃくポスト",
+    "a": "Kotak pengembalian",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 61
+ },
+ {
+  "bab": 10,
+  "n": 62,
+  "k": "状",
+  "on": "ジョウ",
+  "kun": "",
+  "a": "keadaan; kondisi; situasi; bentuk; penampilan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "招待状",
+    "r": "しょうたいじょう",
+    "a": "Surat undangan",
+    "j": "KB",
+    "bab": 10
+   },
+   {
+    "k": "状態",
+    "r": "じょうたい",
+    "a": "Kondisi",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 62
+ },
+ {
+  "bab": 10,
+  "n": 63,
+  "k": "員",
+  "on": "イン",
+  "kun": "",
+  "a": "kota butir, orang butir",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "全員",
+    "r": "ぜんいん",
+    "a": "Semuanya",
+    "j": "KB",
+    "bab": 10
+   },
+   {
+    "k": "店員",
+    "r": "てんいん",
+    "a": "Staf toko",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "係員",
+    "r": "かかりいん",
+    "a": "Petugas",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 63
+ },
+ {
+  "bab": 10,
+  "n": 64,
+  "k": "除",
+  "on": "ジョ、ジ",
+  "kun": "のぞ.く、-よ.け",
+  "a": "mengecualikan; pembagian; menyingkirkan; menghapus; membatalkan; kecuali",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "掃除機",
+    "r": "そうじき",
+    "a": "Vacuum cleaner; penyedot debu",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "掃除の人",
+    "r": "そうじのひと",
+    "a": "Orang atau petugas yang membereskan / merapikan",
+    "j": "KB",
+    "bab": 10
+   }
+  ],
+  "no": 64
+ },
+ {
+  "bab": 10,
+  "n": 65,
+  "k": "暗",
+  "on": "アン",
+  "kun": "くら.い、くら.む、くれ.る",
+  "a": "malam gelap; diam-diam tertutup",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "暗証番号",
+    "r": "あんしょうばんごう",
+    "a": "Personalidentificationnumber (PIN)",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "暗い",
+    "r": "くらい",
+    "a": "Gelap",
+    "j": "KS",
+    "bab": 10
+   }
+  ],
+  "no": 65
+ },
+ {
+  "bab": 10,
+  "n": 66,
+  "k": "確",
+  "on": "カク、コウ",
+  "kun": "たし.か、たし.かめる",
+  "a": "kepastian; kokoh; kencang; keras; padat; memastikan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "確認する",
+    "r": "かくにんする",
+    "a": "Mengecek; memastikan",
+    "j": "KK3",
+    "bab": 13
+   },
+   {
+    "k": "確かにねえ",
+    "r": "たしかにねえ",
+    "a": "Benar juga, ya.",
+    "j": "LAIN",
+    "bab": 10
+   }
+  ],
+  "no": 66
+ },
+ {
+  "bab": 11,
+  "n": 67,
+  "k": "種",
+  "on": "シュ",
+  "kun": "たね、-ぐさ",
+  "a": "spesies; jenis; kelas; ragam; biji",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "機種",
+    "r": "きしゅ",
+    "a": "Model; tipe",
+    "j": "KB",
+    "bab": 11
+   },
+   {
+    "k": "〜種類（4種類）",
+    "r": "〜しゅるい（よんしゅるい）",
+    "a": "〜 jenis (cth: 4 jenis)",
+    "j": "KB",
+    "bab": 15
+   }
+  ],
+  "no": 67
+ },
+ {
+  "bab": 11,
+  "n": 68,
+  "k": "落",
+  "on": "ラク",
+  "kun": "お.ちる、お.ち、お.とす",
+  "a": "jatuh; menurun; turun; desa; dusun",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "落ちる",
+    "r": "おちる",
+    "a": "Jatuh; roboh",
+    "j": "KK2",
+    "bab": 16
+   },
+   {
+    "k": "落ち着く",
+    "r": "おちつく",
+    "a": "Tenang",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "落ちる（汚れが落ちる）",
+    "r": "おちる（よごれがおちる）",
+    "a": "Hilang (cth: nodanya hilang)",
+    "j": "KK2",
+    "bab": 14
+   },
+   {
+    "k": "落とし物",
+    "r": "おとしもの",
+    "a": "Barang hilang dan temuan",
+    "j": "KB",
+    "bab": 11
+   }
+  ],
+  "no": 68
+ },
+ {
+  "bab": 12,
+  "n": 69,
+  "k": "能",
+  "on": "ノウ",
+  "kun": "よ.く",
+  "a": "kemampuan; bakat; keterampilan; kapasitas",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "つく（機能がつく）",
+    "r": "つく（きのうがつく）",
+    "a": "Memiliki; menyertakan; termasuk (cth: fungsi yang disertakan / memiliki fungsi)",
+    "j": "KK1",
+    "bab": 12
+   },
+   {
+    "k": "機能",
+    "r": "きのう",
+    "a": "Fitur; fungsi",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 69
+ },
+ {
+  "bab": 12,
+  "n": 70,
+  "k": "重",
+  "on": "ジュウ、チョウ",
+  "kun": "え、おも.い、おも.り、おも.なう、かさ.ねる、かさ.なる、おも",
+  "a": "berat; penting; menghargai; menghormati; menumpuk",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "重さ",
+    "r": "おもさ",
+    "a": "Berat",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "貴重品",
+    "r": "きちょうひん",
+    "a": "Barang berharga",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "重い",
+    "r": "おもい",
+    "a": "Berat",
+    "j": "KS",
+    "bab": 12
+   }
+  ],
+  "no": 70
+ },
+ {
+  "bab": 12,
+  "n": 71,
+  "k": "消",
+  "on": "ショウ",
+  "kun": "き.える、け.す",
+  "a": "memadamkan; meniup padam; mematikan; menetralkan; membatalkan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "消える",
+    "r": "きえる",
+    "a": "Padam",
+    "j": "KK2",
+    "bab": 16
+   },
+   {
+    "k": "消火する",
+    "r": "しょうかする",
+    "a": "Memadamkan api",
+    "j": "KK3",
+    "bab": 16
+   },
+   {
+    "k": "消す（火を消す）",
+    "r": "けす（ひをけす）",
+    "a": "Memadamkan; mematikan (cth: memadamkan api)",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "消す（電気を消す）",
+    "r": "けす（でんきをけす）",
+    "a": "Mematikan (cth: mematikan lampu)",
+    "j": "KK1",
+    "bab": 15
+   },
+   {
+    "k": "初期消火",
+    "r": "しょきしょうか",
+    "a": "Memadamkam api pada tahap awal",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "消費税",
+    "r": "しょうひぜい",
+    "a": "Pajak konsumen; pajak konsumsi",
+    "j": "KB",
+    "bab": 12
+   },
+   {
+    "k": "〜抜き（消費税抜き）",
+    "r": "〜ぬき（しょうひぜい△ぬき）",
+    "a": "Tanpa 〜 (cth: tanpa pajak konsum e n)",
+    "j": "KB",
+    "bab": 12
+   }
+  ],
+  "no": 71
+ },
+ {
+  "bab": 12,
+  "n": 72,
+  "k": "利",
+  "on": "リ",
+  "kun": "き.く",
+  "a": "untung; keuntungan; manfaat",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "利用（する）",
+    "r": "りよう（する）",
+    "a": "Menggunakan",
+    "j": "KK3",
+    "bab": 13
+   },
+   {
+    "k": "利用者カード",
+    "r": "りようしゃカード",
+    "a": "Kartu pengguna",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "利用明細／ご利用明細",
+    "r": "りようめいさい",
+    "a": "Setruk transaksi",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "便利（な）",
+    "r": "べんり（な）",
+    "a": "Praktis",
+    "j": "KS",
+    "bab": 12
+   }
+  ],
+  "no": 72
+ },
+ {
+  "bab": 12,
+  "n": 73,
+  "k": "雑",
+  "on": "ザツ、ゾウ",
+  "kun": "まじ.える、まじ.る",
+  "a": "beraneka ragam",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "雑誌",
+    "r": "ざっし",
+    "a": "Majalah",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "複雑（な）",
+    "r": "ふくざつ（な）",
+    "a": "Rumit",
+    "j": "KS",
+    "bab": 12
+   }
+  ],
+  "no": 73
+ },
+ {
+  "bab": 13,
+  "n": 74,
+  "k": "声",
+  "on": "セイ、ショウ",
+  "kun": "こえ、こわ-",
+  "a": "suara berkata, nada",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "声をかける",
+    "r": "こえをかける",
+    "a": "Menyapa; berbicara kepada",
+    "j": "KK2",
+    "bab": 13
+   },
+   {
+    "k": "声をかけ合う",
+    "r": "こえをかけあう",
+    "a": "Saling berbicara satu sama lain; saling memanggil satu sama lain",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "声",
+    "r": "こえ",
+    "a": "Suara; panggil",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 74
+ },
+ {
+  "bab": 13,
+  "n": 75,
+  "k": "示",
+  "on": "ジ、シ",
+  "kun": "しめ.す",
+  "a": "menunjukkan; menandakan; menunjuk; mengungkapkan; memamerkan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "表示する",
+    "r": "ひょうじする",
+    "a": "Menampilkan",
+    "j": "KK3",
+    "bab": 14
+   },
+   {
+    "k": "展示する",
+    "r": "てんじする",
+    "a": "Memamerkan",
+    "j": "KK3",
+    "bab": 13
+   },
+   {
+    "k": "従う（指示に従う）",
+    "r": "したがう（しじにしたがう）",
+    "a": "Mematuhi (cth: mematuhi instruksi)",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "指示",
+    "r": "しじ",
+    "a": "Instruksi",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 75
+ },
+ {
+  "bab": 13,
+  "n": 76,
+  "k": "認",
+  "on": "ニン",
+  "kun": "みと.める、したた.める",
+  "a": "mengakui; menyaksikan; mengenali; menghargai; meyakini",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "確認する",
+    "r": "かくにんする",
+    "a": "Mengecek; memastikan",
+    "j": "KK3",
+    "bab": 13
+   },
+   {
+    "k": "承認する",
+    "r": "しょうにんする",
+    "a": "Menyetujui; menerima",
+    "j": "KK3",
+    "bab": 17
+   }
+  ],
+  "no": 76
+ },
+ {
+  "bab": 13,
+  "n": 77,
+  "k": "資",
+  "on": "シ",
+  "kun": "",
+  "a": "aset; sumber daya; modal; dana; data; berguna",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "資源ごみ",
+    "r": "しげんごみ",
+    "a": "Sampah yang dapat didaur ulang",
+    "j": "KB",
+    "bab": 15
+   },
+   {
+    "k": "民俗資料館",
+    "r": "みんぞくしりょうかん",
+    "a": "Museum rakyat",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 77
+ },
+ {
+  "bab": 13,
+  "n": 78,
+  "k": "具",
+  "on": "グ",
+  "kun": "そな.える、つぶさ.に",
+  "a": "alat; perkakas; sarana; memiliki; bahan; penghitung baju zirah, setelan, perabot",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "道具",
+    "r": "どうぐ",
+    "a": "Peralatan; alat",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "家具",
+    "r": "かぐ",
+    "a": "Furnitur; mebel",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 78
+ },
+ {
+  "bab": 13,
+  "n": 79,
+  "k": "在",
+  "on": "ザイ",
+  "kun": "あ.る",
+  "a": "ada; pinggiran; kota pinggir; terletak di",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "在留カード",
+    "r": "ざいりゅうカード",
+    "a": "Kartu izin tinggal",
+    "j": "KB",
+    "bab": 13
+   },
+   {
+    "k": "不在／ご不在",
+    "r": "ふざい",
+    "a": "Tidak berada di tempat",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 79
+ },
+ {
+  "bab": 13,
+  "n": 80,
+  "k": "留",
+  "on": "リュウ、ル",
+  "kun": "と.める、と.まる、とど.める、とど.まる、るうぶる",
+  "a": "menahan; mengencangkan; berhenti",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "留学する",
+    "r": "りゅうがくする",
+    "a": "Belajar di luar negeri",
+    "j": "KK3",
+    "bab": 18
+   },
+   {
+    "k": "在留カード",
+    "r": "ざいりゅうカード",
+    "a": "Kartu izin tinggal",
+    "j": "KB",
+    "bab": 13
+   }
+  ],
+  "no": 80
+ },
+ {
+  "bab": 14,
+  "n": 81,
+  "k": "助",
+  "on": "ジョ",
+  "kun": "たす.ける、たす.かる、す.ける、すけ",
+  "a": "menolong; menyelamatkan; membantu",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "助かる",
+    "r": "たすかる",
+    "a": "Terbantu; tertolong",
+    "j": "KK1",
+    "bab": 14
+   },
+   {
+    "k": "助ける",
+    "r": "たすける",
+    "a": "Menolong; membantu",
+    "j": "KK2",
+    "bab": 18
+   }
+  ],
+  "no": 81
+ },
+ {
+  "bab": 14,
+  "n": 82,
+  "k": "暮",
+  "on": "ボ",
+  "kun": "く.れる、く.らす",
+  "a": "senja; petang; akhir musim; penghidupan; mencari nafkah; menghabiskan waktu",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "暮らす",
+    "r": "くらす",
+    "a": "Hidup; tinggal",
+    "j": "KK1",
+    "bab": 14
+   },
+   {
+    "k": "一人暮らし",
+    "r": "ひとりぐらし",
+    "a": "Hidup; tinggal sendiri",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "暮らし",
+    "r": "くらし",
+    "a": "Kehidupan",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 82
+ },
+ {
+  "bab": 14,
+  "n": 83,
+  "k": "容",
+  "on": "ヨウ",
+  "kun": "い.れる",
+  "a": "memuat; bentuk; penampilan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "美容院",
+    "r": "びよういん",
+    "a": "Salon kecantikan",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "容器",
+    "r": "ようき",
+    "a": "Wadah",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 83
+ },
+ {
+  "bab": 14,
+  "n": 84,
+  "k": "払",
+  "on": "フツ、ヒツ、ホツ",
+  "kun": "はら.う、-はら.い、-ばら.い",
+  "a": "membayar; membersihkan; memangkas; mengusir; membuang",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "着払い",
+    "r": "ちゃくばらい",
+    "a": "Cashondelivery (COD); pembayaran oleh penerima paket",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "元払い",
+    "r": "もとばらい",
+    "a": "Pembayaran di muka; pembayaran oleh pengirim paket",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 84
+ },
+ {
+  "bab": 14,
+  "n": 85,
+  "k": "万",
+  "on": "マン、バン",
+  "kun": "よろず",
+  "a": "sepuluh ribu, sepuluh ribu; sepuluh ribu dann",
+  "lv": "N5",
+  "c": [
+   {
+    "k": "〜円札（1万円札）",
+    "r": "〜えんさつ（いちまんえんさつ）",
+    "a": "Uang pecahan 〜 yen (cth: uang pecahan 10. 000 yen)",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 85
+ },
+ {
+  "bab": 14,
+  "n": 86,
+  "k": "質",
+  "on": "シツ、シチ、チ",
+  "kun": "たち、ただ.す、もと、わりふ",
+  "a": "kualitas; esensi; gadai",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "質問",
+    "r": "しつもん",
+    "a": "Pertanyaan",
+    "j": "KB",
+    "bab": 14
+   }
+  ],
+  "no": 86
+ },
+ {
+  "bab": 14,
+  "n": 87,
+  "k": "報",
+  "on": "ホウ",
+  "kun": "むく.いる",
+  "a": "laporan; berita; balasan; pembalasan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "報告する",
+    "r": "ほうこくする",
+    "a": "Melaporkan",
+    "j": "KK3",
+    "bab": 16
+   },
+   {
+    "k": "情報",
+    "r": "じょうほう",
+    "a": "Informasi",
+    "j": "KB",
+    "bab": 14
+   },
+   {
+    "k": "緊急速報",
+    "r": "きんきゅうそくほう",
+    "a": "Laporan darurat",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "火災報知器",
+    "r": "かさいほうちき",
+    "a": "Alarm kebakaran",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 87
+ },
+ {
+  "bab": 15,
+  "n": 88,
+  "k": "危",
+  "on": "キ",
+  "kun": "あぶ.ない、あや.うい、あや.ぶむ",
+  "a": "berbahaya; takut; cemas",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "危険",
+    "r": "きけん",
+    "a": "Berbahaya; bahaya",
+    "j": "KS",
+    "bab": 15
+   },
+   {
+    "k": "危ない",
+    "r": "あぶない",
+    "a": "Berbahaya",
+    "j": "KS",
+    "bab": 16
+   }
+  ],
+  "no": 88
+ },
+ {
+  "bab": 15,
+  "n": 89,
+  "k": "険",
+  "on": "ケン",
+  "kun": "けわ.しい",
+  "a": "curam; tempat yang sulit dijangkau; posisi tak tertembus; tempat terjal; tatapan tajam",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "健康保険証",
+    "r": "けんこうほけんしょう",
+    "a": "Kartu asuransi kesehatan",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "危険",
+    "r": "きけん",
+    "a": "Berbahaya; bahaya",
+    "j": "KS",
+    "bab": 15
+   }
+  ],
+  "no": 89
+ },
+ {
+  "bab": 16,
+  "n": 90,
+  "k": "雪",
+  "on": "セツ",
+  "kun": "ゆき",
+  "a": "salju",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "積もる（雪が積もる）",
+    "r": "つもる（ゆきがつもる）",
+    "a": "Menumpuk (cth: salju menumpuk)",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "大雪",
+    "r": "おおゆき",
+    "a": "Salju lebat",
+    "j": "KB",
+    "bab": 16
+   }
+  ],
+  "no": 90
+ },
+ {
+  "bab": 16,
+  "n": 91,
+  "k": "進",
+  "on": "シン",
+  "kun": "すす.む、すす.める",
+  "a": "maju naik; naik maju; mempersembahkan naik",
+  "lv": "N4",
+  "c": [
+   {
+    "k": "進む",
+    "r": "すすむ",
+    "a": "Maju",
+    "j": "KK1",
+    "bab": 16
+   },
+   {
+    "k": "進学する",
+    "r": "しんがくする",
+    "a": "Melanjutkan pendidikan ke tingkat yang lebih tinggi",
+    "j": "KK3",
+    "bab": 18
+   }
+  ],
+  "no": 91
+ },
+ {
+  "bab": 16,
+  "n": 92,
+  "k": "逃",
+  "on": "トウ",
+  "kun": "に.げる、に.がす、のが.す、のが.れる",
+  "a": "melarikan diri; kabur; menghindari; mengelak; membebaskan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "逃げる",
+    "r": "にげる",
+    "a": "Melarikan diri",
+    "j": "KK2",
+    "bab": 16
+   },
+   {
+    "k": "逃げ遅れる",
+    "r": "にげおくれる",
+    "a": "Terlambat evakuasi",
+    "j": "KK2",
+    "bab": 16
+   }
+  ],
+  "no": 92
+ },
+ {
+  "bab": 16,
+  "n": 93,
+  "k": "初",
+  "on": "ショ",
+  "kun": "はじ.め、はじ.めて、はつ、はつ-、うい-、-そ.める、-ぞ.め",
+  "a": "pertama kali; permulaan",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "初期消火",
+    "r": "しょきしょうか",
+    "a": "Memadamkam api pada tahap awal",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "〜のころ（最初のころ）",
+    "r": "〜のころ（さいしょのころ）",
+    "a": "Saat; waktu 〜 (cth: saat awal-awal)",
+    "j": "KB",
+    "bab": 17
+   }
+  ],
+  "no": 93
+ },
+ {
+  "bab": 16,
+  "n": 94,
+  "k": "非",
+  "on": "ヒ",
+  "kun": "あら.ず",
+  "a": "tidak-; kesalahan; negatif; ketidakadilan; non-",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "非常食",
+    "r": "ひじょうしょく",
+    "a": "Makanan darurat",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "非常に",
+    "r": "ひじょうに",
+    "a": "Sangat",
+    "j": "LAIN",
+    "bab": 16
+   }
+  ],
+  "no": 94
+ },
+ {
+  "bab": 16,
+  "n": 95,
+  "k": "常",
+  "on": "ジョウ",
+  "kun": "つね、とこ-",
+  "a": "biasa; lazim; normal; umum; teratur; senantiasa",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "非常食",
+    "r": "ひじょうしょく",
+    "a": "Makanan darurat",
+    "j": "KB",
+    "bab": 16
+   },
+   {
+    "k": "非常に",
+    "r": "ひじょうに",
+    "a": "Sangat",
+    "j": "LAIN",
+    "bab": 16
+   }
+  ],
+  "no": 95
+ },
+ {
+  "bab": 18,
+  "n": 96,
+  "k": "職",
+  "on": "ショク、ソク",
+  "kun": "",
+  "a": "jabatan; pekerjaan; tugas",
+  "lv": "N3",
+  "c": [
+   {
+    "k": "なる（職人になる）",
+    "r": "なる（しょくにんになる）",
+    "a": "Menjadi (cth: menjadi seorang ahli)",
+    "j": "KK1",
+    "bab": 18
+   },
+   {
+    "k": "就職する",
+    "r": "しゅうしょくする",
+    "a": "Mendapatkan pekerjaan di perusahaan",
+    "j": "KK3",
+    "bab": 18
+   },
+   {
+    "k": "職人",
+    "r": "しょくにん",
+    "a": "(seorang) ahli; profesional; perajin",
+    "j": "KB",
+    "bab": 18
+   }
+  ],
+  "no": 96
+ }
+]
