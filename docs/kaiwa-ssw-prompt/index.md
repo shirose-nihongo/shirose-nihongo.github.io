@@ -17,7 +17,7 @@ Resolusi setinggi mungkin (4K bila ada). Plastik injeksi molding (i01–i20): `d
 | [`ag`](ag.md) | Pertanian (農業) | 60 | 15 | 0 |
 | [`ac`](ac.md) | Penginapan (宿泊) | 60 | 15 | 0 |
 | [`lv`](lv.md) | Peternakan (畜産) | 60 | 15 | 0 |
-| [`fi`](fi.md) | Perikanan (漁業) | 8 | 2 | 0 |
+| [`fi`](fi.md) | Perikanan (漁業) | 60 | 15 | 0 |
 | [`au`](au.md) | Otomotif / Perawatan Mobil (自動車整備) | 8 | 2 | 0 |
 | [`el`](el.md) | Perakitan Elektronik (電気電子機器組立て) | 8 | 2 | 0 |
 | [`ms`](ms.md) | Perlakuan Permukaan Logam (金属表面処理) | 8 | 2 | 0 |
