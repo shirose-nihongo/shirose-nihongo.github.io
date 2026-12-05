@@ -68,7 +68,7 @@ window.__sswSlug = () => CUR;
 // Semua suara lewat VOICEVOX (voice pack → engine lokal → cadangan). key = teks kunci voice pack, read = bacaan.
 function say(text, slug, read) {
   const t = spoken(text); if (!t) return;
-  try { window.SV.speak(t, { role: "kosakata", level: AUDIO_LEVEL[slug] || "ssw-bc", say: read ? spoken(read) : undefined }); }
+  try { window.SV.speak(t, { role: "kosakata", level: AUDIO_LEVEL[slug] || ("ssw-" + slug), say: read ? spoken(read) : undefined }); }
   catch (_) { toast("Suara tidak tersedia di perangkat ini"); }
 }
 

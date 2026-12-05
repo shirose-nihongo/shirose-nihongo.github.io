@@ -748,6 +748,6 @@ function buatDK() {
       if (V.S.mode === "cocok") mulaiRonde();
       paint();
     },
-    suara() { try { const S = V.S, it = S.q[S.i], u = new SpeechSynthesisUtterance(it.c.y || pk(it.c)); u.lang = "ja-JP"; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { toast("Suara tidak didukung browser ini"); } },
+    suara() { try { const S = V.S, it = S.q[S.i]; if (window.SV) window.SV.speak(pk(it.c), { role: "kosakata", say: it.c.y || undefined }); else { const u = new SpeechSynthesisUtterance(it.c.y || pk(it.c)); u.lang = "ja-JP"; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e) { toast("Suara tidak didukung browser ini"); } },
   };
 }

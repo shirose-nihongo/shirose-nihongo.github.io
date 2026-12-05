@@ -118,10 +118,10 @@ def synth(text, vkey, speed=1.0, jft=False, rasa="biasa", lvl_speed=None):
 
 def silence(sec): return b"\x00\x00" * int(RATE * sec)
 
-def to_mp3(pcm, out):
+def to_mp3(pcm, out, br="48k"):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     p = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-",
-                        "-c:a", "libmp3lame", "-b:a", "48k", out], input=pcm)
+                        "-c:a", "libmp3lame", "-b:a", br, out], input=pcm)
     if p.returncode: raise SystemExit("ffmpeg gagal. Pastikan ffmpeg terpasang (winget install ffmpeg).")
 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
@@ -188,6 +188,39 @@ def clean_say(t):
     t = re.sub(r"\[[^\]]*\]", "", t)
     return re.sub(r"\s+", "", t)
 
+def ssw_slugs():
+    """Bidang SSW selain building-cleaning (ssw-bc) yang punya data/ssw/{slug}/vocab.json, urut tetap."""
+    import glob
+    return sorted(os.path.basename(os.path.dirname(f)) for f in glob.glob(os.path.join(ROOT, "data", "ssw", "*", "vocab.json"))
+                  if os.path.basename(os.path.dirname(f)) != "building-cleaning")
+
+def ssw_levels():
+    return ["ssw-" + s for s in ssw_slugs()]
+
+def _ssw_vocab_jobs(lvl, R):
+    """Voice pack kosakata per bidang SSW (level ssw-{slug}). Kata yang sudah ada di ssw-bc / bidang sebelumnya
+    tidak dibuat ulang (situs mencari ke semua level). Kunci = kata (sama dengan yang dikirim js/ssw.js), bacaan = kana."""
+    import glob
+    slug = lvl[4:]; seen = set()
+    for it in json.load(open(os.path.join(ROOT, "data", "kosakata-ssw-bc.json"), encoding="utf-8")):
+        seen.add((it.get("kata") or it.get("k") or "").strip())
+    jobs = {"kosakata": {}, "kosakata-contoh": {}}
+    for s in ssw_slugs():
+        items = json.load(open(os.path.join(ROOT, "data", "ssw", s, "vocab.json"), encoding="utf-8"))["items"]
+        for it in items:
+            kata = (it.get("kata") or it.get("kana") or "").strip()
+            if not kata or kata in seen: continue
+            seen.add(kata)
+            if s == slug: jobs["kosakata"][kata] = clean_say(it.get("kana") or kata)
+        if s == slug: break
+    def plain(t): return re.sub(r"\{([^|{}]+)\|([^{}]+)\}", r"\2", t or "").replace("**", "")
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "ssw", slug, "bab*.json"))):
+        b = json.load(open(f, encoding="utf-8")).get("bab") or {}
+        for t in [b.get("title")] + [sb.get("title") for sb in b.get("subs", [])]:
+            jp = plain((t or {}).get("jp")).strip()
+            if jp: jobs["kosakata-contoh"].setdefault(jp, clean_say(jp))
+    return {cat: (R[cat], items) for cat, items in jobs.items() if items}
+
 def materi_jobs(lvl):
     """(kategori, kunci teks yang dipakai situs, teks yang dibacakan, voice)."""
     R = CFG["roles"]; jobs = {}
@@ -196,6 +229,8 @@ def materi_jobs(lvl):
         if key and key not in jobs.setdefault(cat, {}): jobs[cat][key] = say
     import re as _re
     def _plain_ruby(t): return _re.sub(r"\{([^|{}]+)\|([^{}]+)\}", r"\2", t or "").replace("**", "")
+    if lvl.startswith("ssw-") and lvl != "ssw-bc":
+        return _ssw_vocab_jobs(lvl, R)
     if lvl.startswith("kaiwa-"):
         # Kaiwa: kosakata (mochiko) + dialog 3 pasang suara dewasa (kaiwa-a/b, c/d, e/f), dipilih dari angka pada id adegan.
         f = "kaiwa.json" if lvl == "kaiwa-umum" else "kaiwa-ssw.json"
@@ -264,7 +299,7 @@ def cmd_materi(args):
                     dur = len(a) / 2 / RATE
                     index["clips"][k] = [n, round(pos, 3), round(dur, 3)]
                     pcm += a + silence(GAP); pos += dur + GAP
-                to_mp3(pcm, out)
+                to_mp3(pcm, out, "32k" if lvl.startswith("ssw-") and lvl != "ssw-bc" else "48k")
                 json.dump(index, open(idx_path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
                 log(lvl, cat, f"{min(s + PER, len(keys))}/{len(keys)}")
 
