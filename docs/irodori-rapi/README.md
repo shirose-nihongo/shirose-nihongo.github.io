@@ -10,6 +10,8 @@ Folder ini **belum diterapkan ke web**. Isinya data yang sudah dibersihkan dan r
 | `KANJI-IR0.md` / `IR1` / `IR2` | Kanji per bab + contoh kata dikelompokkan KK (G1/G2/G3) / KB / KS |
 | `BUNPOU-IR0.md` | Bunpou 入門 per bab, dirangkum satu-satu dari slide 文法ノート PPT resmi (menu Slide PPT) |
 | `BUNPOU-IR1.md` / `IR2` | Bunpou 初級1 & 初級2 per bab (dirapikan dari catatan pribadi) |
+| `KURIKULUM-50.md` | **Kurikulum 50 bab bertema** (gabungan 入門+初級1+初級2), tiap bab: target, bunpou, kanji, kosakata per jenis |
+| `data/kurikulum-50.json` | Peta 50 bab → bunpou/kosakata/kanji (pakai `lv`+`no` untuk merujuk ke data per buku) |
 | `data/*.json` | Versi JSON format repo, siap menggantikan `data/kosakata-ir*.json`, `data/kanji-ir*.json`, `data/bunpou-ir0.json`, `data/bunpou-ir1.json`, `data/bunpou-ir2.json` |
 | `scripts/` | Skrip ekstraksi PDF & generator (untuk diulang kalau perlu) |
 
