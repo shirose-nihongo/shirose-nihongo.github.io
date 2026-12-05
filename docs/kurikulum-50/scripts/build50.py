@@ -66,7 +66,7 @@ for bab in range(1, 51):
         tabel = list(x.get('tabel') or [])
         for m in inv.get(k, []):
             y = BP[m]
-            review = '復習' in y['pola'] or y['arti'] == x['arti'] or st(y['pola']).startswith(st(pola).split('（')[0])
+            review = m in ('2-501', '0-506', '2-504', '2-1002') or '復習' in y['pola'] or y['arti'] == x['arti'] or st(y['pola']).startswith(st(pola).split('（')[0])
             if not review:
                 pola += '／' + y['pola']; kata += '／' + y['kata']; kana += '／' + y['kana']
                 p2 = clean(y['penjelasan'])

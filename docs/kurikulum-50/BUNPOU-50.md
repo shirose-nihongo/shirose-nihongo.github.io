@@ -1467,11 +1467,11 @@ Bentuk negatif kalimat kata kerja: ～ます → ～ません (食べます → 
 - 水曜日は、ジムに行きません。  
   *Hari Rabu saya tidak ke gym.*
 
-### 2003. いつも／たいてい／よく／ときどき V-ます、あまり／ぜんぜん V-ません（frekuensi 頻度）／いつも／よく V-ます、あまり V-ません
+### 2003. いつも／たいてい／よく／ときどき V-ます、あまり／ぜんぜん V-ません（frekuensi 頻度）
 
 **Arti:** Selalu / biasanya / sering / kadang / jarang / tidak pernah
 
-Menyatakan seberapa sering, dipakai dengan kata kerja. いつも (selalu), たいてい (umumnya), よく (sering) = frekuensi tinggi. ときどき (kadang-kadang) = sedang. あまり (tidak begitu) dan ぜんぜん (sama sekali) dipakai dengan kata kerja negatif = frekuensi rendah. Menyatakan seberapa sering. いつも, よく, あまり adalah kata keterangan, ditaruh sebelum kata kerja; urutannya fleksibel: よくヨーグルトを食べます = ヨーグルトをよく食べます. あまり selalu dengan kalimat negatif, artinya jarang/tidak begitu.
+Menyatakan seberapa sering, dipakai dengan kata kerja. いつも (selalu), たいてい (umumnya), よく (sering) = frekuensi tinggi. ときどき (kadang-kadang) = sedang. あまり (tidak begitu) dan ぜんぜん (sama sekali) dipakai dengan kata kerja negatif = frekuensi rendah.
 
 **Rumus:**
 
@@ -2586,11 +2586,11 @@ Bentuk て dari KS bisa menyatakan alasan ringan.
 
 *A2 awal*
 
-### 3201. ～なければなりません／～ないといけません／Ringkasan: harus & larangan
+### 3201. ～なければなりません／～ないといけません
 
 **Arti:** Harus ...
 
-Menyatakan kewajiban. Bentuk santai: ～なきゃ. Kumpulan pola dari formal ke santai.
+Menyatakan kewajiban. Bentuk santai: ～なきゃ.
 
 **Rumus:**
 
@@ -3186,11 +3186,11 @@ Saran ringan/rekomendasi.
 - 野菜をたくさん食べるといいですよ。  
   *Sebaiknya makan banyak sayur.*
 
-### 3802. ～た ほうが いいです／～ない ほうが いいです／Saran: といい／たほうがいい／なくてもいい／ないほうがいい
+### 3802. ～た ほうが いいです／～ない ほうが いいです
 
 **Arti:** Lebih baik (tidak) ...
 
-Saran yang lebih kuat dibanding ～といいです. ～といい = saran ringan. ～たほうがいい = lebih baik (saran kuat). ～なくてもいい = tidak perlu. ～ないほうがいい = lebih baik jangan.
+Saran yang lebih kuat dibanding ～といいです.
 
 **Rumus:**
 
@@ -4466,11 +4466,11 @@ Pengandaian umum.
 - 私だったら、作業の順番を変えます。  
   *Kalau saya, saya akan mengubah urutan kerjanya.*
 
-### 5003. ～が、～／～けど、～／～が／～けど（逆接）
+### 5003. ～が、～／～けど、～
 
 **Arti:** ..., tetapi ...
 
-Menyambung dua hal yang berlawanan. が lebih formal (tulisan), けど lebih santai (percakapan). が lebih formal (tulisan), けど lebih santai (percakapan).
+Menyambung dua hal yang berlawanan. が lebih formal (tulisan), けど lebih santai (percakapan).
 
 **Rumus:**
 
