@@ -1,0 +1,796 @@
+; Paket 1 Bab 1 (subbab 1.1-1.9), ditulis ulang lebih menjebak (Paket 2 tetap dari quiz.json). Format sama dengan s1-s6.
+; QJ/EJ/opsi Jepang boleh tanpa furigana: build.py menambahkan {漢字|よみ} otomatis.
+== b1s7-q
+@PG
+Q Dalam cerita pembuka, urutan langkah Mai sampai bisa bekerja di Jepang yang BENAR adalah…
+QJ 物語で、マイさんが日本で働けるようになるまでの正しい順番は？
++ Lulus ujian penilaian → mendapat visa Tokutei Ginou → mulai bekerja ~ 評価試験に合格 → 特定技能ビザを取得 → 働き始める
+- Mendapat visa Tokutei Ginou → lulus ujian penilaian → mulai bekerja ~ 特定技能ビザを取得 → 評価試験に合格 → 働き始める
+- Mulai bekerja sebagai magang → lulus ujian penilaian → mendapat visa ~ 実習で働き始める → 評価試験に合格 → ビザを取得
+- Lulus ujian penilaian → mulai bekerja → visa diurus setelah tiba ~ 評価試験に合格 → 働き始める → 来日後にビザを取得
+E Buku: lulus ujian penilaian Tokutei Ginou dulu, lalu mendapat visa, baru mulai bekerja. Jebakan: visa tidak bisa didapat sebelum lulus ujian.
+EJ 合格してからビザを取得し、働き始めます。
+@PG
+Q Mai kagum melihat gedung di Jepang sangat bersih. Tempat yang disebut sebagai contoh dalam cerita adalah…
+QJ マイさんが「きれい」と驚いた場所として、物語に出てくるのは？
++ Pintu masuk, fasilitas umum, dan toilet ~ 出入口、公共施設、トイレ
+- Lobi hotel, kamar tamu, dan dapur ~ ホテルのロビー、客室、台所
+- Kereta, stasiun, dan jalan raya ~ 電車、駅、道路
+- Ruang kantor, lift, dan tangga darurat ~ 事務室、エレベーター、非常階段
+E Cerita menyebut pintu masuk, fasilitas umum, dan toilet. Pilihan lain terdengar wajar, tetapi tidak disebut di buku.
+EJ 出入口、公共施設、トイレです。
+@PG
+Q Pemakaian WAX dalam cerita Mai dijadikan contoh untuk makna pekerjaan yang mana?
+QJ 物語でワックスの使用は、どの意味の例として出てきますか。
++ Pemeliharaan bangunan: memperpanjang umur bahan bangunan ~ 建物の保全：建材を長持ちさせる
+- Menjaga kebersihan: membuat lantai tampak berkilau setiap hari ~ きれいの維持：毎日床を光らせる
+- Menjaga keamanan: mencegah tamu terpeleset di lantai ~ 安全を守る：お客様が滑らないようにする
+- Menghilangkan kotoran: mengangkat noda yang sudah menempel ~ 汚れを取る：付いた汚れを落とす
+E WAX adalah tindakan pencegahan yang menjaga bahan bangunan sehingga umur gedung lebih panjang. Jebakan: “mengkilap” dan “anti licin” terdengar logis, tetapi bukan alasan yang disebut buku.
+EJ ワックスは建材を守り、建物を長持ちさせる例です。
+@PG
+Q Menurut cerita, makna “menjaga keamanan” dalam pekerjaan Cleaning Service berarti melindungi orang dari…
+QJ 物語の「安全を守る」は、人を何から守ることですか。
++ Hama dan penyakit ~ 害虫や病気
+- Kecelakaan terpeleset di lantai basah ~ ぬれた床での転倒
+- Pencurian barang di dalam gedung ~ 建物の中の盗難
+- Kebakaran akibat kabel listrik ~ 電気コードによる火事
+E Buku: dengan Cleaning Service kita melindungi orang dari hama dan penyakit. Terpeleset memang bahaya, tetapi dibahas di topik keselamatan kerja, bukan sebagai makna pekerjaan di cerita ini.
+EJ 害虫や病気から人を守ります。
+@PG
+Q Siapa “Kak Kei” dalam cerita pembuka buku?
+QJ 物語の「ケイさん」はだれですか。
++ Senior Mai di tempat kerja yang menyapanya di hari pertama ~ 初日にマイさんに声をかけた職場の先輩
+- PIC (atasan) yang mewawancarai Mai sebelum ujian ~ 試験の前にマイさんを面接した責任者
+- Petugas JBMA yang mengawasi ujian Mai ~ マイさんの試験を担当したJBMAの職員
+- Teman Mai dari negara asal yang sudah lama di Jepang ~ 日本に長く住んでいる同じ国の友達
+E Kak Kei adalah senior yang menyapa Mai: “Selamat siang, Mai. Bagaimana Jepang?” dan nanti juga menegur soal aksesoris.
+EJ 職場の先輩です。
+@PG
+Q Kalimat mana yang PALING sesuai dengan pesan cerita pembuka tentang pekerjaan Cleaning Service?
+QJ 物語が伝えている清掃の仕事について、一番合うものは？
++ Pekerjaan ini menciptakan kebersihan agar semua orang hidup nyaman ~ みんなが快適に過ごせるきれいを作る仕事
+- Pekerjaan ini cukup membuang sampah yang terlihat oleh tamu ~ お客様に見えるごみを捨てればよい仕事
+- Pekerjaan ini terutama dinilai dari kecepatan menyelesaikan tugas ~ 作業の速さで主に評価される仕事
+- Pekerjaan ini hanya untuk merawat lantai dengan wax ~ ワックスで床を手入れするだけの仕事
+E Kak Kei menjelaskan tugas Mai adalah menghasilkan kebersihan itu, dan Mai bertekad membuat semua orang hidup nyaman dan bahagia.
+EJ みんなが快適に過ごせるようにきれいを作ります。
+@MB S
+Q Dalam cerita, Mai mendapat visa Tokutei Ginou terlebih dahulu, kemudian mengikuti ujian penilaian di Jepang.
+QJ マイさんは先に特定技能ビザを取り、その後日本で評価試験を受けた。
+E Salah. Urutannya terbalik: lulus ujian penilaian dulu, baru mendapat visa.
+EJ ×。合格してからビザを取得しました。
+@MB B
+Q Makna “pemeliharaan bangunan” menunjukkan bahwa pekerjaan Cleaning Service juga bersifat mencegah, tidak hanya membersihkan kotoran yang sudah ada.
+QJ 「建物の保全」は、汚れを取るだけでなく予防する仕事でもあることを表している。
+E Benar. Wax disebut sebagai tindakan pencegahan untuk menjaga bahan bangunan.
+EJ ○。予防も仕事です。
+@MB S
+Q Menurut buku, makna pekerjaan Cleaning Service hanya satu, yaitu membuat gedung tampak indah.
+QJ 本によると、清掃の仕事の意味は、建物をきれいに見せることだけである。
+E Salah. Buku menyebut beberapa makna: menghilangkan kotoran, menjaga kebersihan, pemeliharaan bangunan, dan menjaga keamanan.
+EJ ×。いくつもの意味があります。
+@MB B
+Q Alasan Mai tertarik pada Jepang sejak kecil adalah karena ia menyukai manga dan anime.
+QJ マイさんは子どものころから漫画やアニメが好きで、日本にあこがれていた。
+E Benar. Begitulah cerita pembukanya.
+EJ ○。
+== b1s8-q
+@PG
+Q Seorang teman bertanya, “Siapa yang menyelenggarakan ujian Tokutei Ginou bidang Building Cleaning?” Jawaban yang sesuai buku adalah…
+QJ 「ビルクリーニングの特定技能試験はどこが実施していますか」と聞かれた。本に合う答えは？
++ JBMA (Japan Building Maintenance Association) ~ JBMA
+- ASCF (Acceptance Support Center for Foreign talent) ~ ASCF
+- Kantor imigrasi tempat visa diterbitkan ~ ビザを出す入国管理局
+- Perusahaan tempat calon pekerja akan bekerja ~ 働く予定の会社
+E JBMA menyelenggarakan ujian. ASCF mendukung perekrutan dan pelatihan, bukan penyelenggara ujian. Ini jebakan yang paling sering.
+EJ 試験はJBMAが実施します。
+@PG
+Q Peran ASCF menurut buku yang PALING tepat adalah…
+QJ 本によると、ASCFの役割として一番正しいのは？
++ Mendukung perekrutan dan pelatihan tenaga kerja asing atas permintaan JBMA ~ JBMAの依頼で外国人材の採用と教育を支援する
+- Menyelenggarakan ujian Tokutei Ginou dan menerbitkan sertifikat ~ 特定技能試験を実施し、証明書を出す
+- Menerbitkan visa Tokutei Ginou bagi pekerja yang lulus ~ 合格者に特定技能ビザを出す
+- Mengawasi kebersihan gedung milik pemerintah ~ 国の建物の清掃を監督する
+E ASCF menjawab permintaan JBMA untuk mendukung perekrutan dan pelatihan tenaga asing di industri Cleaning Service.
+EJ 採用と教育の支援です。
+@PG
+Q JBMA didirikan pada tahun…
+QJ JBMAが設立されたのは何年ですか。
++ 1996 ~ 1996年
+- 1969 ~ 1969年
+- 2009 ~ 2009年
+- 2019 ~ 2019年
+E JBMA didirikan tahun 1996. 2019 adalah tahun mulai sistem Tokutei Ginou, jadi sering tertukar.
+EJ 1996年です。
+@PG
+Q Ujian Tokutei Ginou Cleaning Service No.1 menuntut pengetahuan dan keterampilan setara dengan…
+QJ ビルクリーニング特定技能1号の試験で求められるレベルは？
++ Ujian keterampilan nasional (技能検定) tingkat 3 ~ 技能検定3級相当
+- Ujian keterampilan nasional (技能検定) tingkat 1 ~ 技能検定1級相当
+- Ujian keterampilan nasional (技能検定) tingkat 2 ~ 技能検定2級相当
+- JLPT N3 untuk bahasa Jepang ~ 日本語能力試験N3相当
+E Setara tingkat 3 (3級). Jebakan: angka “1” pada “No.1” bukan berarti tingkat 1.
+EJ 技能検定3級相当です。
+@PG
+Q Kamu ingin bertanya tentang jadwal dan tempat ujian Tokutei Ginou Building Cleaning. Situs yang paling tepat dibuka adalah…
+QJ ビルクリーニングの特定技能試験の日程や場所を知りたい。一番合うサイトは？
++ https://www.j-bma.or.jp/ ~ https://www.j-bma.or.jp/
+- https://ascf.jp/ ~ https://ascf.jp/
+- support@ascf.jp ~ support@ascf.jp
+- Situs kedutaan Jepang di negaramu ~ 自分の国の日本大使館のサイト
+E Penyelenggara ujian adalah JBMA, jadi situs JBMA paling tepat. ASCF berfokus pada dukungan perekrutan dan pelatihan.
+EJ 試験はJBMAです。
+@PG
+Q Menurut buku, untuk apa setiap tahun ribuan orang di Jepang mengikuti ujian di bidang pembersihan gedung?
+QJ 本によると、毎年何千人もの人が清掃の試験を受けるのはなぜですか。
++ Untuk mendapat sertifikasi keterampilan yang diakui negara ~ 国が認める技能の資格を取るため
+- Untuk mendapat izin tinggal permanen di Jepang ~ 日本の永住許可を取るため
+- Karena ujian itu wajib bagi semua pegawai kantor ~ すべての会社員に必要だから
+- Untuk bisa menjadi anggota pengurus JBMA ~ JBMAの役員になるため
+E Buku: pelatihan dan ujian diadakan untuk mendidik profesional, dan orang mengikutinya untuk mendapat sertifikasi keterampilan yang diakui negara.
+EJ 国が認める資格を取るためです。
+@MB S
+Q ASCF adalah organisasi yang menyelenggarakan ujian Tokutei Ginou Building Cleaning, sedangkan JBMA hanya membantu pelatihan.
+QJ ASCFが特定技能試験を実施し、JBMAは教育を手伝うだけである。
+E Salah. Perannya terbalik: JBMA menyelenggarakan ujian, ASCF mendukung perekrutan dan pelatihan.
+EJ ×。逆です。
+@MB B
+Q JBMA terus menjawab tuntutan zaman terhadap perusahaan Building Maintenance dan Cleaning Service.
+QJ JBMAは、ビルメンテナンスと清掃の会社に対する時代の要望に応えてきた。
+E Benar. Itu tertulis dalam profil JBMA.
+EJ ○。
+@MB S
+Q Ujian Tokutei Ginou Cleaning No.1 setara dengan tingkat tertinggi ujian keterampilan nasional, sehingga hanya untuk pekerja berpengalaman lebih dari 10 tahun.
+QJ 特定技能1号は技能検定の一番上のレベルなので、10年以上の経験者だけが受ける。
+E Salah. Levelnya setara tingkat 3, bukan tingkat tertinggi; syarat 10 tahun tidak ada di buku.
+EJ ×。3級相当です。
+@MB B
+Q Alamat email info@j-bma.or.jp milik JBMA, sedangkan support@ascf.jp milik ASCF.
+QJ info@j-bma.or.jpはJBMA、support@ascf.jpはASCFのメールアドレスである。
+E Benar. Domain alamat menunjukkan organisasinya.
+EJ ○。
+== b1s9-q
+@PG
+Q Topik “Istilah Salam Sapa” dan “Peraturan di Tempat Kerja” ada di bab…
+QJ 「あいさつ用語」と「職場でのルール」は何章ですか。
++ Bab 1 Cleaning Service ~ 第1章 ビルクリーニング
+- Bab 2 Pembersihan Harian ~ 第2章 日常清掃
+- Bab 3 Pembersihan Berkala ~ 第3章 定期清掃
+- Bagian pengantar sebelum Bab 1 ~ 第1章の前の導入部分
+E Bab 1 berisi sikap dan aturan kerja, termasuk salam sapa dan peraturan tempat kerja.
+EJ 第1章です。
+@PG
+Q Topik “Polisher” dan “Pembersihan Kaca” ada di bab…
+QJ 「ポリッシャー」と「ガラス清掃」は何章ですか。
++ Bab 3 Pembersihan Berkala ~ 第3章 定期清掃
+- Bab 2 Pembersihan Harian ~ 第2章 日常清掃
+- Polisher di Bab 3, kaca di Bab 2 ~ ポリッシャーは第3章、ガラスは第2章
+- Polisher di Bab 2, kaca di Bab 3 ~ ポリッシャーは第2章、ガラスは第3章
+E Keduanya di Bab 3. Jebakan: Bab 2 juga punya “lap vertikal” untuk kaca, tetapi topik “Pembersihan Kaca” dengan squeegee ada di Bab 3.
+EJ どちらも第3章です。
+@PG
+Q Manakah topik yang TIDAK termasuk Bab 2 Pembersihan Harian?
+QJ 第2章（日常清掃）に入っていないものは？
++ 5 Prinsip Cleaning Service ~ ビルクリーニングの5原則
+- Jenis dan Ukuran Kotoran (Debu) ~ 汚れ（ホコリ）の種類と大きさ
+- Mengenai Kontrol Kebersihan ~ 衛生管理について
+- Pengolahan Limbah ~ 廃棄物の処理
+E 5 Prinsip ada di Bab 1. Tiga topik lain ada di Bab 2.
+EJ 5原則は第1章です。
+@PG
+Q Kamu ingin mengulang materi “urutan membersihkan urinoir”. Bagian yang paling tepat adalah…
+QJ 小便器の掃除の順番を復習したい。どこを読みますか。
++ Bab 2, Pembersihan Toilet ~ 第2章のトイレ清掃
+- Bab 1, Pembersihan Harian dan Berkala ~ 第1章の日常清掃と定期清掃
+- Bab 3, Pengetahuan Karbol ~ 第3章の洗剤の知識
+- Bab 3, Daftar Perlengkapan ~ 第3章の資器材リスト
+E Pembersihan toilet (termasuk urinoir) adalah bagian pembersihan harian di Bab 2. Karbol toilet disebut di Bab 3, tetapi urutan kerjanya ada di Bab 2.
+EJ 第2章のトイレ清掃です。
+@PG
+Q Urutan isi bagian “Pembersihan Lantai” di Bab 3 mengikuti 5 prinsip. Urutan yang BENAR adalah…
+QJ 第3章の床面清掃は5原則の順に進みます。正しい順番は？
++ Material lantai → kotoran → karbol → cara membersihkan ~ 床材 → 汚れ → 洗剤 → 作業方法
+- Kotoran → material lantai → karbol → cara membersihkan ~ 汚れ → 床材 → 洗剤 → 作業方法
+- Material lantai → karbol → kotoran → cara membersihkan ~ 床材 → 洗剤 → 汚れ → 作業方法
+- Karbol → kotoran → material lantai → cara membersihkan ~ 洗剤 → 汚れ → 床材 → 作業方法
+E Urutan 5 prinsip: bangunan (material) → kotoran → karbol → cara → pencegahan.
+EJ 建材 → 汚れ → 洗剤 → 作業方法の順です。
+@PG
+Q Di daftar isi Bab 2, topik “Penyedot Debu” muncul bersama…
+QJ 第2章の目次で、「掃除機」と一緒に並んでいるのは？
++ Penyedot Debu Tipe Upright ~ アップライト型掃除機
+- Polisher ~ ポリッシャー
+- Dust Cloth ~ ダストクロス
+- Pembersihan Toilet ~ トイレ清掃
+E Daftar isi Bab 2: “Penyedot Debu, Penyedot Debu Tipe Upright”. Polisher ada di Bab 3.
+EJ アップライト型掃除機です。
+@MB S
+Q Pembersihan kaca dengan squeegee dan penggunaan polisher termasuk Bab 2 karena dikerjakan setiap hari.
+QJ スクイジーのガラス清掃とポリッシャーは毎日するので、第2章に入っている。
+E Salah. Keduanya ada di Bab 3 Pembersihan Berkala.
+EJ ×。第3章です。
+@MB B
+Q Buku ini terdiri dari bagian pengenalan ujian dan tiga bab.
+QJ この本は、試験の紹介と3つの章でできている。
+E Benar.
+EJ ○。
+@MB S
+Q “Pengolahan Limbah” dan “Kontrol Kebersihan” dibahas di Bab 1 bersama aturan kerja.
+QJ 「廃棄物の処理」と「衛生管理」は、第1章で勤務ルールと一緒に説明されている。
+E Salah. Keduanya topik akhir Bab 2.
+EJ ×。第2章です。
+@MB B
+Q Pembersihan toilet di daftar isi dibagi menjadi tempat sampah dan isi ulang, wastafel, urinoir, kloset, dan lantai.
+QJ 目次のトイレ清掃は、ゴミ箱・補充、洗面台、小便器、大便器、床に分かれている。
+E Benar. Lima bagian itu juga urutan kerja toilet.
+EJ ○。
+== b1s1-q
+@PG
+Q Alur pekerjaan 1 hari yang BENAR menurut buku adalah…
+QJ 1日の仕事の流れとして正しいものは？
++ Masuk kerja → rapat & persiapan → pembersihan → laporan & beres-beres → selesai ~ 出勤 → 朝礼・準備 → 清掃 → 報告・片付け → 退勤
+- Masuk kerja → pembersihan → rapat & persiapan → laporan & beres-beres → selesai ~ 出勤 → 清掃 → 朝礼・準備 → 報告・片付け → 退勤
+- Masuk kerja → rapat & persiapan → pembersihan → selesai → laporan esok hari ~ 出勤 → 朝礼・準備 → 清掃 → 退勤 → 翌日報告
+- Rapat & persiapan → masuk kerja → pembersihan → beres-beres → laporan ~ 朝礼・準備 → 出勤 → 清掃 → 片付け → 報告
+E Rapat/persiapan sebelum pembersihan, dan laporan dilakukan sebelum pulang (bukan esok hari).
+EJ 報告してから退勤します。
+@PG
+Q Kamu tiba di lokasi tepat pada jam mulai kerja, tetapi masih memakai baju pribadi. Menurut buku, apa masalahnya?
+QJ 始業時間ちょうどに着いたが、まだ私服だった。何が問題ですか。
++ Seharusnya sudah berganti seragam sebelum jam mulai kerja ~ 始業前に着替えておくべき
+- Tidak ada masalah karena kamu tidak terlambat ~ 遅刻していないので問題ない
+- Seharusnya ganti baju setelah rapat pagi selesai ~ 朝礼の後に着替えるべき
+- Seharusnya ganti baju saat waktu istirahat pertama ~ 最初の休憩で着替えるべき
+E Buku: sebelum mulai kerja kamu juga harus sudah berganti baju. Tiba tepat waktu tetapi belum siap tetap bermasalah.
+EJ 仕事の前に着替えておきます。
+@PG
+Q Saat pekerjaan selesai, urutan tindakan yang BENAR sebelum pulang adalah…
+QJ 仕事が終わったとき、帰る前の正しい順番は？
++ Cek pekerjaan → lapor ke PIC → periksa alat → “Otsukaresama deshita” → pulang ~ 確認 → 責任者に報告 → 道具の点検 → 「お疲れさまでした」 → 退勤
+- Ucapkan “Otsukaresama deshita” → pulang → lapor PIC lewat pesan ~ 「お疲れさまでした」 → 退勤 → メッセージで報告
+- Periksa alat → pulang → lapor PIC keesokan pagi ~ 道具の点検 → 退勤 → 翌朝報告
+- Cek pekerjaan → pulang → kerusakan alat dilaporkan saat rapat berikutnya ~ 確認 → 退勤 → 次の朝礼で故障を報告
+E Boleh pulang SETELAH lapor ke PIC. Kerusakan alat dilaporkan ke PIC, tidak ditunda.
+EJ 報告してから帰ります。
+@PG
+Q Saat istirahat makan siang, mana yang SESUAI dengan aturan buku?
+QJ 昼休みの過ごし方として本に合うものは？
++ Istirahat di tempat yang ditentukan dan membersihkan sampah makanan sendiri ~ 決められた場所で休み、自分の食べたごみを片付ける
+- Makan di ruang rapat tamu yang kosong supaya lebih tenang ~ 静かな空いているお客様の会議室で食べる
+- Sampah makanan dibiarkan karena petugas lain yang membersihkan ~ ほかの清掃員が片付けるので、ごみを置いておく
+- Waktu istirahat dipindah sendiri agar bisa makan bersama teman ~ 友達と食べるために休憩時間を自分で変える
+E Buku: istirahat pada waktu dan tempat yang ditentukan, bersihkan sampah bekas makan sendiri, tetap jaga sikap.
+EJ 決められた時間と場所で休み、ごみを片付けます。
+@PG
+Q Kamu demam tinggi di pagi hari dan tidak bisa masuk kerja. Tindakan yang PALING sesuai adalah…
+QJ 朝、高い熱が出て出勤できない。一番よい行動は？
++ Segera menghubungi tempat kerja sebelum jam mulai kerja ~ 始業前にすぐ職場へ連絡する
+- Tidak masuk dulu, lalu menjelaskan saat sudah sembuh ~ 休んで、治ってから説明する
+- Meminta rekan sekamar menggantikan tanpa memberi tahu PIC ~ 責任者に言わずに同室の人に代わってもらう
+- Tetap masuk agar tidak dianggap bolos, lalu pulang lebih awal ~ 無断欠勤と思われないように出勤し、早く帰る
+E Jika tidak bisa masuk karena sakit, harus memberi kabar. Absen tanpa kabar merepotkan tamu dan rekan.
+EJ 必ず連絡します。
+@PG
+Q Menurut buku, mengapa keterlambatan dan absen tanpa izin harus dihindari?
+QJ 本によると、遅刻や無断欠勤をしてはいけない理由は？
++ Membuat tamu dan rekan kerja kerepotan ~ お客様や仲間に迷惑をかけるから
+- Gaji langsung dipotong setengah ~ 給料がすぐ半分になるから
+- Visa otomatis dibatalkan ~ ビザがすぐ取り消されるから
+- Kunci gedung tidak bisa dipinjam lagi ~ 建物の鍵が借りられなくなるから
+E Alasan di buku: merepotkan tamu dan rekan kerja. Pilihan lain tidak disebut buku.
+EJ 迷惑をかけるからです。
+@PG
+Q Saat jam kerja, kamu ingin pergi ke minimarket di seberang gedung sebentar. Yang benar adalah…
+QJ 仕事中、少しだけ向かいのコンビニに行きたい。正しいのは？
++ Tidak meninggalkan tempat kerja tanpa izin ~ 許可なく持ち場を離れない
+- Boleh asal kurang dari 5 menit ~ 5分以内ならよい
+- Boleh asal memberi tahu rekan kerja saja ~ 同僚に言えばよい
+- Boleh asal pekerjaan bagianmu sudah setengah selesai ~ 半分終わっていればよい
+E Jangan meninggalkan tempat kerja yang ditentukan tanpa izin selama jam kerja. “Sebentar” atau “bilang ke rekan” bukan izin.
+EJ 許可なく離れてはいけません。
+@PG
+Q Kamu akan berhenti bekerja bulan depan. Barang mana yang harus dikembalikan ke perusahaan?
+QJ 来月、仕事をやめる。会社に返すものは？
++ Seragam, sepatu, dan handuk yang dipinjamkan ~ 貸与された制服・靴・タオル
+- Hanya seragam; sepatu boleh dibawa karena sudah dipakai ~ 制服だけ（使った靴は持ち帰ってよい）
+- Hanya kunci gedung; seragam boleh disimpan sebagai kenang-kenangan ~ 鍵だけ（制服は記念に持っていてよい）
+- Tidak ada, karena barang pinjaman menjadi milik pekerja ~ 何もない（貸与品は自分のものになる）
+E Barang pinjaman (seragam, sepatu, handuk, dll.) dirawat dan dikembalikan saat berhenti kerja.
+EJ 貸与品はすべて返します。
+@PG
+Q Hari ini kamu bertugas membuka pintu gudang dengan kunci gedung. Setelah selesai, yang benar adalah…
+QJ 今日、建物の鍵で倉庫を開けた。終わった後の正しい行動は？
++ Mengembalikan kunci sesuai perintah, tidak membawanya pulang ~ 指示どおりに戻し、持ち帰らない
+- Membawanya pulang supaya besok pagi tidak perlu mengambil lagi ~ 明日のために持ち帰る
+- Menitipkan kunci kepada tamu yang dikenal ~ 知っているお客様に預ける
+- Menyimpan kunci di saku seragam sampai minggu depan ~ 来週まで制服のポケットに入れておく
+E Kunci gedung dijaga dan dipakai sesuai perintah; jangan sampai hilang atau terbawa pulang.
+EJ 鍵は指示どおりに扱います。
+@PG
+Q Rekanmu memakai mesin fotokopi kantor untuk menyalin dokumen pribadi “karena hanya 2 lembar”. Menurut buku…
+QJ 同僚が「2枚だけ」と言って、会社のコピー機で私用の書類をコピーした。本によると？
++ Tidak boleh, walaupun sedikit ~ 少しでも私用はいけない
+- Boleh jika dilakukan saat istirahat ~ 休憩中ならよい
+- Boleh jika membayar sendiri biaya kertasnya ~ 紙代を払えばよい
+- Boleh jika PIC sedang tidak ada ~ 責任者がいなければよい
+E Telepon perusahaan, HP, dan mesin fotokopi tidak dipakai untuk keperluan pribadi. Tidak ada pengecualian “sedikit”.
+EJ 私用で使ってはいけません。
+@PG
+Q Kamu kesal karena dimarahi tamu hari ini. Tindakan yang SESUAI dengan aturan buku adalah…
+QJ 今日お客様に注意されて腹が立った。本のルールに合う行動は？
++ Tidak menulis apa pun tentang masalah itu di media sosial ~ そのことをSNSに書かない
+- Menulisnya di media sosial tanpa menyebut nama gedung ~ 建物の名前を出さなければSNSに書いてよい
+- Mengunggah foto lokasi agar teman memberi saran ~ 友達に相談するために現場の写真を載せる
+- Menulis di akun pribadi yang hanya dibaca keluarga ~ 家族だけが見るアカウントなら書いてよい
+E Buku: jangan update apa pun di media sosial mengenai masalah di pekerjaan. Menyamarkan nama tetap melanggar.
+EJ 仕事のことをSNSに書いてはいけません。
+@MB S
+Q Selama total jam kerja sama, waktu istirahat boleh diubah sendiri tanpa memberi tahu siapa pun.
+QJ 合計時間が同じなら、休憩時間を自分で変えてもよい。
+E Salah. Istirahat pada waktu dan tempat yang ditentukan.
+EJ ×。決められた時間に休みます。
+@MB B
+Q Aturan lalu lintas saat berangkat dan pulang kerja juga termasuk hal yang harus diperhatikan menurut buku.
+QJ 通勤のときの交通ルールを守ることも、本に書かれている注意点である。
+E Benar. Patuhi aturan lalu lintas agar tidak terjadi kecelakaan.
+EJ ○。
+@MB S
+Q Jika alat rusak saat bekerja, cukup tulis di catatan pribadi dan laporkan bila PIC bertanya.
+QJ 道具が壊れたら、自分のメモに書いておき、責任者に聞かれたら報告すればよい。
+E Salah. Kerusakan alat selalu dilaporkan ke PIC.
+EJ ×。必ず報告します。
+@MB B
+Q Menjaga kesehatan dan mengatur jadwal sendiri disebut buku sebagai cara mencegah keterlambatan dan absen.
+QJ 健康管理と予定の管理は、遅刻や欠勤を防ぐために大切である。
+E Benar.
+EJ ○。
+@MB S
+Q Ucapan “Otsukaresama deshita” cukup disampaikan saat masuk kerja di pagi hari.
+QJ 「お疲れさまでした」は朝の出勤のときに言えばよい。
+E Salah. Diucapkan saat selesai bekerja. Pagi hari diawali “Selamat pagi” yang semangat.
+EJ ×。退勤のときに言います。
+@MB B
+Q Walaupun sedang istirahat, petugas tetap harus menjaga sikap sebagai karyawan.
+QJ 休憩中でも、従業員としての態度を守る。
+E Benar.
+EJ ○。
+== b1s2-q
+@PG
+Q Dalam cerita buku, Mai ditegur Kak Kei karena memakai…
+QJ 本の中で、マイさんはケイさんに何を注意されましたか。
++ Kalung dan anting ~ ネックレスとピアス
+- Cincin dan jam tangan ~ 指輪と腕時計
+- Sepatu yang tumitnya diinjak ~ かかとを踏んだ靴
+- Seragam yang kotor ~ 汚れた制服
+E Mai memakai kalung dan anting, lalu diminta melepasnya. Pilihan lain juga dilarang, tetapi bukan yang terjadi di cerita.
+EJ ネックレスとピアスです。
+@PG
+Q Alasan utama aksesoris harus dilepas saat bekerja menurut buku adalah…
+QJ 本によると、アクセサリーを外す一番の理由は？
++ Mencegah kecelakaan kerja ~ 作業中の事故を防ぐため
+- Agar tidak hilang saat bekerja ~ なくさないため
+- Agar penampilan semua pekerja seragam ~ みんなの見た目をそろえるため
+- Agar tidak menggores perabot tamu ~ お客様の家具を傷つけないため
+E Buku: anting, cincin, dan aksesoris lainnya dilepas untuk menghindari kecelakaan kerja.
+EJ 事故を防ぐためです。
+@PG
+Q Manakah yang TIDAK termasuk aturan penampilan (身だしなみ) di buku?
+QJ 身だしなみのルールに入っていないものは？
++ Rambut harus dipotong pendek ~ 髪を短く切る
+- Seragam dipakai dengan rapi ~ 制服をきちんと着る
+- Sepatu tidak dipakai dengan menginjak tumitnya ~ 靴のかかとを踏まない
+- Memperhatikan seragam yang kotor ~ 制服の汚れに気をつける
+E Potong rambut pendek tidak disebut di buku. Tiga lainnya ada di subbab tata tertib.
+EJ 髪の長さは書かれていません。
+@PG
+Q Kamu baru menyadari seragammu terkena noda karbol di tengah pekerjaan. Sikap yang paling sesuai dengan buku adalah…
+QJ 作業の途中で制服に洗剤のしみが付いた。本に一番合う考え方は？
++ Memperhatikan kebersihan seragam karena termasuk tata krama ~ 制服の汚れも身だしなみなので気をつける
+- Membiarkannya karena seragam kerja memang untuk dikotori ~ 作業着は汚れるものなので気にしない
+- Menutup noda dengan jaket pribadi berwarna gelap ~ 自分の黒い上着で隠す
+- Melepas seragam dan bekerja dengan baju pribadi ~ 制服を脱いで私服で働く
+E Buku meminta memperhatikan seragam yang kotor dan memakai pakaian bersih dan rapi.
+EJ 汚れに気をつけます。
+@PG
+Q Kombinasi mana yang SEMUANYA sesuai aturan penampilan?
+QJ すべて身だしなみのルールに合う組み合わせは？
++ Seragam rapi, sepatu dipakai benar, tanpa cincin ~ 制服をきちんと着る・靴を正しくはく・指輪をしない
+- Seragam rapi, sepatu diinjak tumitnya, tanpa anting ~ 制服をきちんと着る・かかとを踏む・ピアスをしない
+- Seragam bersih, sepatu dipakai benar, kalung disembunyikan di balik baju ~ 制服は清潔・靴は正しく・ネックレスは服の中に隠す
+- Seragam bersih, cincin kawin boleh, sepatu dipakai benar ~ 制服は清潔・結婚指輪はよい・靴は正しく
+E Aksesoris dilepas, bukan disembunyikan. Buku tidak memberi pengecualian untuk cincin.
+EJ アクセサリーは外します。
+@PG
+Q Sepatu kerja sulit dipakai, sehingga kamu menginjak bagian tumitnya. Menurut buku, ini termasuk masalah…
+QJ 靴がはきにくいので、かかとを踏んではいた。本ではどの問題ですか。
++ Penampilan/tata krama (身だしなみ) ~ 身だしなみ
+- Peraturan lalu lintas ~ 交通ルール
+- Pengolahan limbah ~ 廃棄物の処理
+- Kontrol kebersihan (cuci tangan) ~ 衛生管理（手洗い）
+E Larangan menginjak tumit sepatu tertulis di subbab tata tertib penampilan.
+EJ 身だしなみの問題です。
+@MB S
+Q Cincin boleh dipakai asal ukurannya kecil dan tidak mencolok.
+QJ 小さくて目立たない指輪なら、つけてもよい。
+E Salah. Anting, cincin, dan aksesoris lainnya harus dilepas.
+EJ ×。外します。
+@MB B
+Q Tujuan melepas aksesoris adalah untuk keselamatan, bukan sekadar soal penampilan.
+QJ アクセサリーを外すのは、見た目だけでなく安全のためである。
+E Benar. Untuk menghindari kecelakaan kerja.
+EJ ○。
+@MB S
+Q Selama seragam dipakai, kerapian dan kebersihannya tidak terlalu penting karena pekerjaan ini memang kotor.
+QJ 制服を着ていれば、清潔さやきちんとしていることはあまり大切ではない。
+E Salah. Buku meminta pakaian bersih dan rapi.
+EJ ×。清潔できちんとした服装が必要です。
+@MB S
+Q Kalung boleh dipakai asal dimasukkan ke dalam seragam sehingga tidak terlihat.
+QJ ネックレスは制服の中に入れて見えなければよい。
+E Salah. Mai ditegur karena kalung dan anting; aksesoris dilepas, bukan disembunyikan.
+EJ ×。外します。
+== b1s3-q
+@PG
+Q Tujuan pembersihan harian (日常清掃) menurut buku adalah…
+QJ 日常清掃の目的は？
++ Menjaga kebersihan sehari-hari agar tetap awet ~ 毎日のきれいを保つ
+- Membersihkan tuntas kotoran yang menempel lama ~ 長く付いた汚れを徹底的に落とす
+- Memelihara bahan bangunan dengan wax ~ ワックスで建材を守る
+- Menggantikan pembersihan berkala yang mahal ~ 高い定期清掃の代わりにする
+E Harian = menjaga kebersihan tetap awet. Tuntas dan wax adalah tujuan pembersihan berkala.
+EJ きれいを保つことです。
+@PG
+Q Pekerjaan mana yang PALING tepat disebut pembersihan berkala?
+QJ 定期清掃に一番当てはまる作業は？
++ Membersihkan kotoran lantai yang tidak hilang dengan cara biasa, lalu memberi wax ~ 普段落ちない床の汚れを落とし、ワックスをかける
+- Mengosongkan tempat sampah kantor setiap pagi ~ 毎朝事務所のごみを集める
+- Mengisi ulang tisu toilet yang tersisa 1/3 ~ 残り1/3のトイレットペーパーを補充する
+- Menyapu debu di pintu masuk sebelum jam tamu ~ 出勤時間前に出入口を掃く
+E Berkala = kotoran yang tak bisa dibersihkan cara biasa + pemeliharaan bangunan (wax). Tiga pilihan lain adalah pekerjaan harian.
+EJ 定期清掃です。
+@PG
+Q Hubungan pembersihan harian dan berkala yang PALING tepat adalah…
+QJ 日常清掃と定期清掃の関係として正しいのは？
++ Saling melengkapi: berkala menuntaskan, harian menjaga hasilnya ~ 定期でしっかり落とし、日常で保つ
+- Berkala cukup dilakukan jika harian dikerjakan dengan baik ~ 日常をしっかりやれば定期はいらない
+- Harian tidak perlu jika berkala dilakukan setiap bulan ~ 毎月定期をすれば日常はいらない
+- Keduanya sama, hanya beda nama perusahaan ~ 名前が違うだけで同じ
+E Buku: dengan berkala kita membersihkan tuntas, dan harian menjaga agar kebersihan tetap awet.
+EJ 両方が必要です。
+@PG
+Q Di bab mana cara memakai polisher dan wax dijelaskan, sesuai jenis pembersihannya?
+QJ ポリッシャーやワックスは、どの清掃の章で説明されていますか。
++ Bab 3, karena termasuk pembersihan berkala ~ 定期清掃なので第3章
+- Bab 2, karena termasuk pembersihan harian ~ 日常清掃なので第2章
+- Bab 1, karena termasuk 5 prinsip ~ 5原則なので第1章
+- Tidak ada di buku, hanya dipelajari di lokasi ~ 本にはなく、現場で学ぶ
+E Polisher dan wax adalah pekerjaan pembersihan berkala (Bab 3).
+EJ 第3章です。
+@PG
+Q Lantai lobi terlihat bersih setelah dipel setiap hari, tetapi kotoran hitam yang menempel lama tetap ada. Menurut buku, ini ditangani dengan…
+QJ 毎日モップをかけてもロビーの床の黒ずみが取れない。本ではどう対応しますか。
++ Pembersihan berkala ~ 定期清掃
+- Mengepel harian dua kali lebih lama ~ 日常のモップを2倍長くする
+- Mengganti kain pel dengan yang berwarna merah ~ 赤いモップに替える
+- Membiarkannya karena tidak bisa hilang ~ 取れないので放っておく
+E Kotoran yang tidak bisa dibersihkan dengan cara biasa adalah sasaran pembersihan berkala. Kain pel merah adalah untuk toilet.
+EJ 定期清掃で落とします。
+@PG
+Q Kata 徹底的に dalam “定期清掃は汚れを徹底的に落とす” paling dekat artinya dengan…
+QJ 「徹底的に」の意味に一番近いのは？
++ Secara tuntas ~ しっかり最後まで
+- Secara cepat ~ 速く
+- Secara ringan ~ 軽く
+- Secara bergiliran ~ 交代で
+E 徹底的に = sampai tuntas.
+EJ 最後までしっかり、という意味です。
+@MB S
+Q Pembersihan harian bertujuan menghilangkan kotoran sampai tuntas, sedangkan pembersihan berkala menjaga kebersihan sehari-hari.
+QJ 日常清掃は汚れを徹底的に落とし、定期清掃は毎日のきれいを保つ。
+E Salah. Tujuannya tertukar.
+EJ ×。逆です。
+@MB B
+Q Pemeliharaan bangunan dengan wax termasuk tujuan pembersihan berkala.
+QJ ワックスによる建物の保全は、定期清掃の目的である。
+E Benar.
+EJ ○。
+@MB S
+Q Jika pembersihan harian dikerjakan sangat teliti, pembersihan berkala tidak diperlukan lagi.
+QJ 日常清掃をとても丁寧にすれば、定期清掃はいらない。
+E Salah. Ada kotoran yang tidak bisa diangkat dengan cara biasa; keduanya saling melengkapi.
+EJ ×。両方必要です。
+@MB B
+Q Menyedot debu karpet dan mengosongkan tempat sampah setiap hari termasuk pembersihan harian.
+QJ 毎日カーペットに掃除機をかけたり、ごみを集めたりするのは日常清掃である。
+E Benar. Pekerjaan rutin sehari-hari.
+EJ ○。
+== b1s4-q
+@PG
+Q Urutan 5 prinsip Cleaning Service yang BENAR adalah…
+QJ ビルクリーニングの5原則の正しい順番は？
++ Bangunan → kotoran → pembersih → cara membersihkan → pencegahan ~ 建材 → 汚れ → 洗剤 → 作業方法 → 予防策
+- Kotoran → bangunan → pembersih → cara membersihkan → pencegahan ~ 汚れ → 建材 → 洗剤 → 作業方法 → 予防策
+- Bangunan → pembersih → kotoran → pencegahan → cara membersihkan ~ 建材 → 洗剤 → 汚れ → 予防策 → 作業方法
+- Pencegahan → bangunan → kotoran → pembersih → cara membersihkan ~ 予防策 → 建材 → 汚れ → 洗剤 → 作業方法
+E Mulai dari bahan bangunan, lalu kotoran, pembersih, cara membersihkan, dan diakhiri pencegahan.
+EJ 建材から始まり、予防策で終わります。
+@PG
+Q Kamu mengetahui bahwa bekas sepatu (heel mark) termasuk kotoran tipe minyak. Pengetahuan ini termasuk prinsip…
+QJ ヒールマークが油性の汚れだと知っている。これはどの原則ですか。
++ Pengetahuan kotoran (汚れの知識) ~ 汚れの知識
+- Pengetahuan pembersih (洗剤の知識) ~ 洗剤の知識
+- Pengetahuan bangunan (建材の知識) ~ 建材の知識
+- Pengetahuan cara membersihkan (作業方法の知識) ~ 作業方法の知識
+E Mengenali jenis kotoran = 汚れの知識. Jebakan: heel mark ada di lantai, tetapi yang diketahui di sini adalah jenis kotorannya.
+EJ 汚れの知識です。
+@PG
+Q Kamu memilih karbol pH 8 karena karbol asam bisa merusak lantai tertentu. Kemampuan memilih karbol ini termasuk prinsip…
+QJ 酸性で傷む床があるので、pH8の洗剤を選んだ。これはどの原則ですか。
++ Pengetahuan pembersih (洗剤の知識) ~ 洗剤の知識
+- Pengetahuan kotoran (汚れの知識) ~ 汚れの知識
+- Pengetahuan tindakan pencegahan (予防策の知識) ~ 予防策の知識
+- Pengetahuan cara membersihkan (作業方法の知識) ~ 作業方法の知識
+E Memilih pembersih berdasarkan pH = 洗剤の知識. (Mengetahui bahan lantai juga perlu, tetapi tindakan yang ditanyakan adalah memilih karbol.)
+EJ 洗剤の知識です。
+@PG
+Q Membersihkan dari atas ke bawah dan dari tempat sempit ke tempat luas termasuk prinsip…
+QJ 上から下へ、狭い所から広い所へ掃除するのはどの原則ですか。
++ Pengetahuan cara membersihkan (作業方法の知識) ~ 作業方法の知識
+- Pengetahuan tindakan pencegahan (予防策の知識) ~ 予防策の知識
+- Pengetahuan bangunan (建材の知識) ~ 建材の知識
+- Pengetahuan kotoran (汚れの知識) ~ 汚れの知識
+E Rute pembersihan dasar dibahas sebagai 作業方法 (prinsip ke-4).
+EJ 作業方法の知識です。
+@PG
+Q Dalam 5 prinsip, “pengetahuan tindakan pencegahan” (予防策) paling tepat berarti…
+QJ 5原則の「予防策」の意味として一番正しいのは？
++ Melindungi lantai dari kotoran dengan bahan perawatan seperti wax ~ ワックスなどの床維持材で床を汚れから守る
+- Mencegah pekerja terpeleset dengan Floor Sign ~ フロアサインで作業員が滑らないようにする
+- Mencegah infeksi dengan mencuci tangan ~ 手洗いで感染を防ぐ
+- Mencegah kebakaran dengan mencabut steker ~ プラグを抜いて火事を防ぐ
+E Di Bab 3, 予防策 = tindakan melindungi lantai dari kotoran dengan bahan perawatan lantai. Pilihan lain memang tindakan pencegahan, tetapi bukan arti prinsip ke-5.
+EJ 床維持材で床を守ることです。
+@PG
+Q Mengapa buku menekankan 5 prinsip, bukan sekadar “yang penting kotorannya hilang”?
+QJ 本が「汚れが取れればよい」ではなく5原則を大切にする理由は？
++ Karena pekerjaan profesional harus memilih cara yang tepat sesuai bangunan, kotoran, dan pembersih ~ プロの仕事は建材・汚れ・洗剤に合った方法を選ぶ必要があるから
+- Karena 5 prinsip membuat pekerjaan selesai dua kali lebih cepat ~ 作業が2倍速くなるから
+- Karena 5 prinsip hanya perlu dihafal untuk ujian ~ 試験のために覚えるだけだから
+- Karena tanpa 5 prinsip pekerja tidak boleh memakai mesin ~ 5原則を知らないと機械を使えないから
+E Buku: untuk pekerjaan profesional, kita harus mematuhi 5 prinsip, bukan sekadar membersihkan kotoran. Salah pilih cara bisa merusak bahan bangunan.
+EJ プロとして正しい方法を選ぶためです。
+@MB S
+Q Prinsip pertama dari 5 prinsip adalah pengetahuan mengenai kotoran.
+QJ 5原則の一番目は汚れの知識である。
+E Salah. Yang pertama adalah pengetahuan bangunan (建材の知識).
+EJ ×。一番目は建材の知識です。
+@MB B
+Q Mengetahui jenis material lantai (vinil, kayu, batu, dsb.) termasuk pengetahuan bangunan.
+QJ 床材の種類（ビニル、木、石など）を知ることは建材の知識である。
+E Benar.
+EJ ○。
+@MB S
+Q “Pengetahuan cara membersihkan” mencakup pemilihan karbol berdasarkan skala pH.
+QJ pHで洗剤を選ぶことは作業方法の知識に入る。
+E Salah. Itu 洗剤の知識. 作業方法 berkaitan dengan rute dan urutan kerja.
+EJ ×。洗剤の知識です。
+@MB B
+Q Pemakaian wax untuk melindungi lantai dari kotoran adalah contoh prinsip tindakan pencegahan.
+QJ ワックスで床を汚れから守るのは予防策の例である。
+E Benar.
+EJ ○。
+== b1s5-q
+@PG
+Q Sudut ojigi (membungkuk) yang disebut dalam buku adalah…
+QJ 本に書かれているおじぎの角度は？
++ 15°〜45° ~ 15°〜45°
+- 5°〜10° ~ 5°〜10°
+- 45°〜60° ~ 45°〜60°
+- Selalu tepat 90° ~ いつも90°
+E Buku: membungkuk dari pinggang, kaki dirapatkan, sudut 15°〜45°.
+EJ 15°〜45°です。
+@PG
+Q Cara ojigi yang BENAR menurut buku adalah…
+QJ 正しいおじぎの仕方は？
++ Membungkuk dari pinggang dengan kaki dirapatkan ~ 足をそろえて腰から曲げる
+- Menundukkan kepala saja tanpa menggerakkan badan ~ 頭だけを下げる
+- Membungkuk dari pinggang dengan kaki dibuka selebar bahu ~ 足を肩幅に開いて腰から曲げる
+- Membungkuk sambil terus menatap mata lawan bicara ~ 相手の目を見たまま曲げる
+E Dari pinggang, kaki rapat. Jebakan: “kaki selebar bahu” adalah postur saat memakai mop.
+EJ 足をそろえて腰から曲げます。
+@PG
+Q PIC berkata, “Tolong bersihkan ruang rapat lantai 3 sebelum jam 10.” Jawaban yang paling tepat adalah…
+QJ 責任者に「10時までに3階の会議室を掃除してください」と言われた。一番よい返事は？
++ 承知しました ~ 承知しました
+- お待たせしました ~ お待たせしました
+- 失礼します ~ 失礼します
+- お疲れさまでした ~ お疲れさまでした
+E 承知しました (かしこまりました) = “Baik, saya mengerti”, jawaban saat menerima perintah.
+EJ 承知しましたです。
+@PG
+Q Kamu masuk ke ruang kantor yang sedang dipakai tamu untuk mengambil sampah. Ucapan yang tepat saat masuk adalah…
+QJ お客様がいる事務所にごみを取りに入る。入るときの言葉は？
++ 失礼します ~ 失礼します
+- お待たせしました ~ お待たせしました
+- よろしくお願いします ~ よろしくお願いします
+- ありがとうございました ~ ありがとうございました
+E 失礼します = “Permisi”, dipakai saat masuk ruangan yang ada orangnya.
+EJ 失礼しますです。
+@PG
+Q Tamu sudah menunggu sebentar karena kamu sedang membersihkan toilet. Setelah selesai, ucapan yang tepat adalah…
+QJ トイレ掃除中にお客様を少し待たせた。終わったときの言葉は？
++ お待たせしました ~ お待たせしました
+- 承知しました ~ 承知しました
+- 失礼します ~ 失礼します
+- おはようございます ~ おはようございます
+E お待たせしました = “Maaf sudah menunggu”.
+EJ お待たせしましたです。
+@PG
+Q Kamu tidak sengaja menyenggol tas tamu dengan troli. Ungkapan permintaan maaf yang paling sopan dari daftar buku adalah…
+QJ カートでお客様のかばんに当たってしまった。本の言葉で一番丁寧なおわびは？
++ 申し訳ございません ~ 申し訳ございません
+- お待たせしました ~ お待たせしました
+- 失礼します ~ 失礼します
+- よろしくお願いします ~ よろしくお願いします
+E 申し訳ございません = “Mohon maaf”. お待たせしました hanya untuk membuat orang menunggu.
+EJ 申し訳ございませんです。
+@PG
+Q Di hari pertama, kamu diperkenalkan kepada rekan satu tim. Ucapan yang paling tepat di akhir perkenalan adalah…
+QJ 初日にチームの人に紹介された。あいさつの最後に言う言葉は？
++ よろしくお願いします ~ よろしくお願いします
+- 承知しました ~ 承知しました
+- 申し訳ございません ~ 申し訳ございません
+- お待たせしました ~ お待たせしました
+E よろしくお願いします = “Mohon bantuannya”.
+EJ よろしくお願いしますです。
+@PG
+Q Saat berbicara dengan tamu, manakah yang TIDAK sesuai dengan buku?
+QJ お客様と話すとき、本に合わないものは？
++ Menunduk melihat lantai agar terlihat rendah hati ~ 謙虚に見えるように床を見る
+- Memakai bahasa yang sopan ~ 丁寧な言葉を使う
+- Menjaga postur yang benar ~ 正しい姿勢を保つ
+- Melihat mata lawan bicara ~ 相手の目を見る
+E Buku meminta melihat mata lawan bicara, bukan menunduk melihat lantai.
+EJ 相手の目を見て話します。
+@MB S
+Q お待たせしました dipakai untuk meminta maaf karena merusak barang tamu.
+QJ 「お待たせしました」は、お客様の物を壊したときのおわびに使う。
+E Salah. お待たせしました untuk membuat orang menunggu; untuk kesalahan dipakai 申し訳ございません.
+EJ ×。待たせたときの言葉です。
+@MB B
+Q 承知しました dan かしこまりました sama-sama berarti “Baik, saya mengerti”.
+QJ 「承知しました」と「かしこまりました」は同じ意味である。
+E Benar. Buku menulisnya bersama.
+EJ ○。
+@MB S
+Q Saat ojigi, semakin dalam membungkuk semakin baik, jadi sebaiknya selalu lebih dari 45°.
+QJ おじぎは深いほどよいので、いつも45°より深く曲げる。
+E Salah. Sudutnya 15°〜45°.
+EJ ×。15°〜45°です。
+@MB B
+Q Buku menekankan tutur kata dan postur karena pekerjaan pembersihan sering berhadapan langsung dengan tamu.
+QJ 清掃はお客様と直接会うことが多いので、言葉と姿勢に気をつける。
+E Benar.
+EJ ○。
+== b1s6-q
+@PG
+Q Menurut buku, posisi di tempat kerja ditentukan berdasarkan…
+QJ 本によると、職場での立場は何で決まりますか。
++ Pengalaman kerja dan tanggung jawab ~ 仕事の経験と責任
+- Umur dan jenis kelamin ~ 年齢と性別
+- Kemampuan bahasa Jepang ~ 日本語の力
+- Lamanya tinggal di Jepang ~ 日本に住んでいる長さ
+E Umur dan jenis kelamin tidak ada hubungannya; posisi ditentukan pengalaman kerja dan tanggung jawab.
+EJ 経験と責任で決まります。
+@PG
+Q Rekan yang lebih muda darimu tetapi sudah bekerja 3 tahun di lokasi itu sebaiknya kamu perlakukan sebagai…
+QJ 自分より若いが、その現場で3年働いている人をどう扱いますか。
++ Senior, yang pada dasarnya diperlakukan seperti atasan ~ 先輩として、基本的に上司のように接する
+- Rekan biasa karena umurnya lebih muda ~ 年下なので普通の同僚として
+- Bawahan karena kamu lebih tua ~ 自分が年上なので部下として
+- PIC karena ia paling lama bekerja ~ 一番長いので責任者として
+E Senior = pengalaman lebih banyak; diperlakukan seperti atasan. Jebakan: senior belum tentu PIC (penanggung jawab).
+EJ 先輩として上司のように接します。
+@PG
+Q HOURENSOU adalah singkatan dari…
+QJ 「報連相」は何の略ですか。
++ Houkoku (lapor), Renraku (komunikasi), Soudan (konsultasi) ~ 報告・連絡・相談
+- Houkoku (lapor), Renshuu (latihan), Souji (membersihkan) ~ 報告・練習・掃除
+- Houshin (kebijakan), Renraku (komunikasi), Sousa (operasi) ~ 方針・連絡・操作
+- Houkoku (lapor), Rensei (kerja sama), Soudan (konsultasi) ~ 報告・連携・相談
+E 報連相 = 報告 (lapor), 連絡 (komunikasi), 相談 (konsultasi).
+EJ 報告・連絡・相談です。
+@PG
+Q Kamu menemukan kran wastafel di lantai 2 bocor. Menurut Hourensou, tindakan yang paling tepat adalah…
+QJ 2階の洗面台の蛇口が水漏れしていた。報連相で一番よい行動は？
++ Renraku ke PIC dengan 5W1H (kapan, di mana, apa, …) ~ 5W1Hで責任者に連絡する
+- Memperbaikinya sendiri dengan alat seadanya ~ 自分で直す
+- Menunggu sampai rapat sore untuk melapor ~ 夕方の会議まで待つ
+- Memberi tahu tamu yang lewat agar tidak memakainya ~ 通ったお客様にだけ伝える
+E Info baru/masalah → 連絡 ke PIC dengan 5W1H. Jangan mengambil keputusan sendiri.
+EJ 5W1Hで連絡します。
+@PG
+Q Pekerjaan membersihkan ruang rapat yang diminta PIC sudah selesai. Bagian Hourensou yang dilakukan sekarang adalah…
+QJ 頼まれた会議室の掃除が終わった。今するのは報連相のどれ？
++ 報告 (Houkoku) ~ 報告
+- 連絡 (Renraku) ~ 連絡
+- 相談 (Soudan) ~ 相談
+- Tidak perlu apa pun sampai ditanya ~ 聞かれるまで何もしない
+E Saat pekerjaan yang diminta selesai → Houkoku (lapor) ke PIC.
+EJ 報告です。
+@PG
+Q Kamu tidak yakin apakah karbol di troli boleh dipakai di lantai kayu. Bagian Hourensou yang tepat adalah…
+QJ カートの洗剤を木の床に使ってよいか分からない。報連相のどれをしますか。
++ 相談 (Soudan) kepada PIC sebelum memakainya ~ 使う前に責任者に相談
+- 報告 (Houkoku) setelah selesai memakainya ~ 使い終わってから報告
+- 連絡 (Renraku) kepada rekan agar ikut mencoba ~ 同僚に連絡して一緒に試す
+- Mencoba sedikit di sudut lalu memutuskan sendiri ~ 隅で少し試して自分で決める
+E Hal yang tidak dimengerti → Soudan dengan PIC. Jangan mengambil keputusan sendiri.
+EJ 分からないときは相談します。
+@PG
+Q Seorang tamu berkata dengan kesal, “Lantainya masih licin!” Urutan tindakan yang BENAR menurut buku adalah…
+QJ お客様に「床がまだ滑る！」と言われた。本の正しい対応の順番は？
++ Tidak mengelak → catat komplain → minta maaf → segera lapor PIC ~ 言い訳しない → メモする → おわび → すぐ責任者に報告
+- Jelaskan bahwa lantai baru dipel → minta maaf → lapor PIC besok ~ 今モップをかけたと説明 → おわび → 翌日報告
+- Minta maaf → selesai, karena masalahnya kecil ~ おわびをして終わり
+- Panggil PIC agar ia yang berbicara dengan tamu, tanpa mencatat ~ メモせずに責任者を呼んで話してもらう
+E Jangan mengelak, tulis komplain, ucapkan maaf (“Untuk selanjutnya saya akan hati-hati”), lalu segera lapor PIC.
+EJ 言い訳せず、メモし、おわびして、すぐ報告します。
+@PG
+Q Ucapan yang dianjurkan buku saat menerima komplain tamu adalah…
+QJ 苦情を受けたときに本がすすめる言葉は？
++ “Saya mohon maaf. Untuk selanjutnya saya akan hati-hati.” ~ 「申し訳ございません。今後気をつけます」
+- “Maaf, itu bukan bagian tugas saya.” ~ 「すみません、それは私の担当ではありません」
+- “Saya akan memperbaikinya kalau sempat.” ~ 「時間があったら直します」
+- “Rekan saya yang tadi mengerjakannya.” ~ 「さっき同僚がやりました」
+E Tiga pilihan lain adalah bentuk mengelak/menyalahkan orang lain yang dilarang buku.
+EJ 言い訳はしません。
+@PG
+Q Saat rapat, manakah sikap yang TIDAK sesuai dengan buku?
+QJ 会議（朝礼）での態度として本に合わないものは？
++ Diam saja meskipun diminta berbicara agar tidak salah ~ 話すように言われても、間違えないように黙っている
+- Tidak terlambat ke rapat ~ 遅れない
+- Mendengarkan PIC dan rekan lain ~ 責任者や仲間の話を聞く
+- Mencatat hal yang penting ~ 大事なことをメモする
+E Jika diminta bicara, cobalah bicara dengan baik sesuai pemikiranmu.
+EJ 言われたら自分の考えを話します。
+@PG
+Q Kamu ditegur PIC karena lupa memasang Floor Sign. Sikap yang benar menurut buku adalah…
+QJ フロアサインを忘れて責任者に注意された。正しい態度は？
++ Merenungkannya dengan baik dan berusaha tidak mengulanginya ~ よく反省し、二度としないようにする
+- Menjelaskan bahwa rekan lain juga sering lupa ~ ほかの人も忘れると説明する
+- Meminta maaf, lalu meminta dipindah ke lokasi lain ~ 謝ってから別の現場を希望する
+- Diam saja dan menganggapnya tidak penting ~ 黙って気にしない
+E Saat kena teguran, renungkan dengan baik dan berusahalah agar tidak mengulanginya.
+EJ 反省して繰り返さないようにします。
+@MB S
+Q Saat menghadapi kesulitan, sebaiknya kamu mengambil keputusan sendiri dulu agar tidak merepotkan atasan.
+QJ 困ったときは、上司に迷惑をかけないように自分で決める。
+E Salah. Jangan ambil keputusan sendiri; diskusikan dengan atasan.
+EJ ×。上司に相談します。
+@MB B
+Q 連絡 (Renraku) dilakukan saat ada info baru atau masalah, dengan memakai 5W1H.
+QJ 新しい情報や問題があるときは、5W1Hで連絡する。
+E Benar.
+EJ ○。
+@MB S
+Q Rekan kerja hanya rekan selama jam kerja, jadi tidak perlu saling menghargai di luar tugas.
+QJ 同僚は仕事中だけの仲間なので、お互いを大切にする必要はない。
+E Salah. Rekan bisa menjadi teman; pisahkan masalah kerja dan pribadi serta saling hargai.
+EJ ×。お互いを大切にします。
+@MB B
+Q Rapat diadakan saat memulai dan mengakhiri pekerjaan.
+QJ 仕事の始めと終わりにミーティングがある。
+E Benar.
+EJ ○。
+@MB S
+Q Jika komplain tamu sudah selesai dengan permintaan maaf, laporan ke PIC tidak diperlukan.
+QJ おわびをすれば、苦情を責任者に報告しなくてよい。
+E Salah. Setelah minta maaf, segera laporkan ke PIC.
+EJ ×。すぐ報告します。
+@MB B
+Q Menurut buku, tempat kerja dengan hubungan antar rekan yang baik membuat efisiensi dan kualitas kerja tinggi.
+QJ 仲間の関係がよい職場は、効率も品質も高くなる。
+E Benar. Cleaning Service adalah pekerjaan tim.
+EJ ○。
