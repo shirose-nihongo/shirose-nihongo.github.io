@@ -3,7 +3,8 @@
 Foto = data/jft/gambar/jft-<id>.webp (g=kaigo, p=pabrik, b=konstruksi, plus beberapa c/h bertema kerja). Pakai: python3 -I tools/kaiwa-ssw/build.py"""
 import glob, json, os, sys
 root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BIDANG = {'kaigo', 'pabrik', 'konstruksi', 'restoran', 'pertanian'}
+URUT = ['kaigo', 'pabrik', 'mesin', 'elektronik', 'logam-permukaan', 'makanan', 'konstruksi', 'gedung', 'restoran', 'penginapan', 'pertanian', 'peternakan', 'perikanan', 'kehutanan', 'kayu', 'otomotif', 'truk', 'kereta', 'kapal', 'penerbangan', 'logistik', 'daurulang', 'linen']
+BIDANG = set(URUT)
 sc = []
 for f in sorted(glob.glob(os.path.join(root, 'tools/kaiwa-ssw/src/*.json'))):
     sc += json.load(open(f, encoding='utf-8'))
@@ -28,8 +29,8 @@ for s in sc:
 tanpa = [s['id'] for s in sc if not os.path.exists(os.path.join(root, f"data/jft/gambar/jft-{s['id']}.webp"))]
 if tanpa: print('DILEWATI (foto belum ada):', ' '.join(tanpa))
 sc = [s for s in sc if s['id'] not in tanpa]
-order = {b: i for i, b in enumerate(['kaigo', 'pabrik', 'konstruksi', 'restoran', 'pertanian'])}
-sc.sort(key=lambda s: (order[s['bidang']], s['id'][0] in 'ch', s['id']))   # foto g/p/b dulu, baru c/h bertema kerja
+order = {b: i for i, b in enumerate(URUT)}
+sc.sort(key=lambda s: (order[s['bidang']], s['id'][0] in 'ch' and len(s['id']) == 3, s['id']))   # foto khusus bidang dulu, baru c/h bertema kerja
 out = {'versi': 1, 'scenes': [{k: s[k] for k in ('id', 'bidang', 'tema', 'judul', 'vocab', 'dialog')} for s in sc]}
 os.makedirs(os.path.join(root, 'data/kaiwa'), exist_ok=True)
 p = os.path.join(root, 'data/kaiwa/kaiwa-ssw.json')

@@ -1,0 +1,442 @@
+[
+{
+"id":"av01",
+"bidang":"penerbangan",
+"tema":"persiapan",
+"judul":"Apel dan pembagian tugas di bandara",
+"vocab":[
+[
+"空港[くうこう]",
+"bandara"
+],
+[
+"ランプ",
+"apron"
+],
+[
+"航空機[こうくうき]",
+"pesawat"
+],
+[
+"グランドハンドリング",
+"ground handling"
+],
+[
+"ベスト",
+"rompi"
+],
+[
+"無線[むせん]",
+"radio"
+]
+],
+"dialog":[
+[
+"A",
+"今日[きょう]の 便[びん]の 担当[たんとう]を 発表[はっぴょう]します。",
+"Saya umumkan penugasan penerbangan hari ini."
+],
+[
+"B",
+"はい。ランプでは 反射[はんしゃ]ベストを 着[き]ます。",
+"Ya. Di apron saya pakai rompi reflektif."
+],
+[
+"A",
+"無線[むせん]の 確認[かくにん]を して ください。",
+"Cek radionya."
+],
+[
+"B",
+"感度[かんど]は 良好[りょうこう]です。",
+"Kejelasannya baik."
+]
+],
+"gambar":"ground crew gathering for a briefing at an airport apron, a supervisor pointing at a flight schedule board, radios in hand"
+},
+{
+"id":"av02",
+"bidang":"penerbangan",
+"tema":"pekerjaan",
+"judul":"Memandu pesawat parkir dan memasang ganjal roda",
+"vocab":[
+[
+"誘導[ゆうどう]",
+"pemanduan"
+],
+[
+"輪止[わどめ]め",
+"pengganjal roda"
+],
+[
+"スポット",
+"tempat parkir pesawat"
+],
+[
+"合図[あいず]",
+"isyarat"
+],
+[
+"コーン",
+"kerucut"
+],
+[
+"停止[ていし]",
+"berhenti"
+]
+],
+"dialog":[
+[
+"A",
+"航空機[こうくうき]が スポットに 入[はい]ります。誘導[ゆうどう]の 準備[じゅんび]を して ください。",
+"Pesawat akan masuk spot parkir. Siapkan pemanduan."
+],
+[
+"B",
+"はい。コーンを 置[お]きました。",
+"Ya. Kerucut sudah dipasang."
+],
+[
+"A",
+"合図[あいず]で 停止[ていし]させて、輪止[わどめ]めを かけます。",
+"Hentikan dengan isyarat, lalu pasang ganjal roda."
+],
+[
+"B",
+"エンジンが 止[と]まるまで 近[ちか]づきません。",
+"Saya tidak mendekat sampai mesin berhenti."
+]
+],
+"gambar":"ground marshal guiding a passenger plane into a parking spot with wands, cones placed, a worker with wheel chocks"
+},
+{
+"id":"av03",
+"bidang":"penerbangan",
+"tema":"pekerjaan",
+"judul":"Membongkar dan memuat bagasi",
+"vocab":[
+[
+"手荷物[てにもつ]",
+"bagasi"
+],
+[
+"ベルトローダー",
+"belt loader"
+],
+[
+"貨物室[かもつしつ]",
+"kargo pesawat"
+],
+[
+"重量[じゅうりょう]",
+"berat"
+],
+[
+"タグ",
+"tag bagasi"
+],
+[
+"コンテナ",
+"kontainer"
+]
+],
+"dialog":[
+[
+"A",
+"手荷物[てにもつ]を 貨物室[かもつしつ]から 降[お]ろして ください。",
+"Turunkan bagasi dari kargo."
+],
+[
+"B",
+"はい。ベルトローダーを 使[つか]います。",
+"Ya. Saya pakai belt loader."
+],
+[
+"A",
+"タグを 確認[かくにん]して コンテナに 分[わ]けます。",
+"Cek tag lalu pisahkan ke kontainer."
+],
+[
+"B",
+"重[おも]い 荷物[にもつ]は 二人[ふたり]で 持[も]ちます。",
+"Bagasi berat kami angkat berdua."
+]
+],
+"gambar":"workers unloading baggage from a plane cargo hold onto a belt loader, bag tags checked"
+},
+{
+"id":"av04",
+"bidang":"penerbangan",
+"tema":"pekerjaan",
+"judul":"Mengoperasikan kendaraan bandara",
+"vocab":[
+[
+"トーイングカー",
+"traktor penarik"
+],
+[
+"トーバー",
+"tow bar"
+],
+[
+"ステップ車[しゃ]",
+"mobil tangga"
+],
+[
+"タラップ",
+"tangga pesawat"
+],
+[
+"速度制限[そくどせいげん]",
+"batas kecepatan"
+],
+[
+"一時停止[いちじていし]",
+"berhenti sejenak"
+]
+],
+"dialog":[
+[
+"A",
+"ランプ内[ない]の 速度制限[そくどせいげん]は 十五[じゅうご]キロです。",
+"Batas kecepatan di apron 15 km/jam."
+],
+[
+"B",
+"はい。交差点[こうさてん]では 一時停止[いちじていし]します。",
+"Ya. Di persimpangan saya berhenti sejenak."
+],
+[
+"A",
+"ステップ車[しゃ]を ドアに 付[つ]けて ください。",
+"Pasang mobil tangga ke pintu."
+],
+[
+"B",
+"ゆっくり 近[ちか]づけます。",
+"Saya dekatkan pelan-pelan."
+]
+],
+"gambar":"ground worker driving a towing tractor with a tow bar next to a plane, a stair car approaching a passenger door"
+},
+{
+"id":"av05",
+"bidang":"penerbangan",
+"tema":"pemeriksaan",
+"judul":"Pemeriksaan keliling pesawat",
+"vocab":[
+[
+"機体[きたい]",
+"badan pesawat"
+],
+[
+"外部点検[がいぶてんけん]",
+"pemeriksaan eksterior"
+],
+[
+"タイヤ",
+"ban"
+],
+[
+"翼[つばさ]",
+"sayap"
+],
+[
+"油漏[あぶらも]れ",
+"kebocoran oli"
+],
+[
+"整備士[せいびし]",
+"mekanik"
+]
+],
+"dialog":[
+[
+"A",
+"到着[とうちゃく]後[ご]、機体[きたい]の 外部点検[がいぶてんけん]を します。",
+"Setelah tiba, kita periksa eksterior pesawat."
+],
+[
+"B",
+"はい。タイヤと 翼[つばさ]の 周[まわ]りを 見[み]ます。",
+"Ya. Saya lihat sekitar ban dan sayap."
+],
+[
+"A",
+"油漏[あぶらも]れが あったら 整備士[せいびし]に 知[し]らせて ください。",
+"Kalau ada kebocoran oli, beri tahu mekanik."
+],
+[
+"B",
+"異常[いじょう]は ありません。",
+"Tidak ada kelainan."
+]
+],
+"gambar":"worker doing a walk-around inspection of a plane, looking at the tires and wings, a mechanic nearby"
+},
+{
+"id":"av06",
+"bidang":"penerbangan",
+"tema":"pekerjaan",
+"judul":"Perawatan pesawat: mengganti komponen",
+"vocab":[
+[
+"整備[せいび]",
+"perawatan pesawat"
+],
+[
+"部品[ぶひん]交換[こうかん]",
+"penggantian komponen"
+],
+[
+"マニュアル",
+"manual"
+],
+[
+"トルク",
+"torsi"
+],
+[
+"検査[けんさ]",
+"pemeriksaan"
+],
+[
+"サイン",
+"tanda tangan"
+]
+],
+"dialog":[
+[
+"A",
+"マニュアルの とおりに 部品[ぶひん]交換[こうかん]を して ください。",
+"Ganti komponen sesuai manual."
+],
+[
+"B",
+"はい。トルクは 規定[きてい]の 値[あたい]に します。",
+"Ya. Torsi sesuai nilai standar."
+],
+[
+"A",
+"作業[さぎょう]が 終[お]わったら 検査[けんさ]を 受[う]けて ください。",
+"Setelah selesai, jalani pemeriksaan."
+],
+[
+"B",
+"検査員[けんさいん]の サインを もらいます。",
+"Saya minta tanda tangan inspektur."
+]
+],
+"gambar":"aircraft mechanic replacing a part inside an open engine cowling, using a torque wrench, manual on a stand"
+},
+{
+"id":"av07",
+"bidang":"penerbangan",
+"tema":"keselamatan",
+"judul":"Bahaya di apron: mesin, angin, dan pita",
+"vocab":[
+[
+"ジェットブラスト",
+"semburan jet"
+],
+[
+"エンジン",
+"mesin pesawat"
+],
+[
+"吸[す]い込[こ]み",
+"hisapan"
+],
+[
+"騒音[そうおん]",
+"kebisingan"
+],
+[
+"耳栓[みみせん]",
+"penyumbat telinga"
+],
+[
+"異物[いぶつ]",
+"benda asing (FOD)"
+]
+],
+"dialog":[
+[
+"A",
+"エンジンが 動[うご]いて いる ときは 前[まえ]に 立[た]たないで ください。吸[す]い込[こ]まれます。",
+"Saat mesin menyala, jangan berdiri di depannya. Bisa tersedot."
+],
+[
+"B",
+"はい。後[うし]ろの ジェットブラストも 危[あぶ]ないです。",
+"Ya. Semburan jet di belakang juga berbahaya."
+],
+[
+"A",
+"耳栓[みみせん]を 着[つ]けて ください。",
+"Pakai penyumbat telinga."
+],
+[
+"B",
+"ランプの 異物[いぶつ]も 拾[ひろ]います。",
+"Saya juga pungut benda asing di apron."
+]
+],
+"gambar":"ground crew with earmuffs staying clear of an operating jet engine, a worker picking up a foreign object on the apron"
+},
+{
+"id":"av08",
+"bidang":"penerbangan",
+"tema":"laporan",
+"judul":"Melapor setelah penerbangan",
+"vocab":[
+[
+"定時運航[ていじうんこう]",
+"jadwal tepat waktu"
+],
+[
+"遅延[ちえん]",
+"keterlambatan"
+],
+[
+"作業[さぎょう]完了[かんりょう]",
+"pekerjaan selesai"
+],
+[
+"不具合[ふぐあい]",
+"gangguan"
+],
+[
+"報告書[ほうこくしょ]",
+"laporan tertulis"
+],
+[
+"機長[きちょう]",
+"kapten pilot"
+]
+],
+"dialog":[
+[
+"B",
+"作業[さぎょう]完了[かんりょう]です。定時運航[ていじうんこう]できます。",
+"Pekerjaan selesai. Bisa berangkat tepat waktu."
+],
+[
+"A",
+"不具合[ふぐあい]は ありませんでしたか。",
+"Tidak ada gangguan?"
+],
+[
+"B",
+"手荷物[てにもつ]の 積[つ]み込[こ]みが 少[すこ]し 遅[おく]れました。",
+"Pemuatan bagasi agak terlambat."
+],
+[
+"A",
+"報告書[ほうこくしょ]に 書[か]いて ください。機長[きちょう]にも 伝[つた]えます。",
+"Tulis di laporan. Saya sampaikan juga ke kapten."
+]
+],
+"gambar":"ground supervisor reporting to the pilot at the aircraft door, a delayed baggage cart, a written report"
+}
+]

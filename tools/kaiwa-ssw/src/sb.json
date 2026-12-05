@@ -1,0 +1,442 @@
+[
+{
+"id":"sb01",
+"bidang":"kapal",
+"tema":"persiapan",
+"judul":"Apel pagi dan alat pelindung di galangan",
+"vocab":[
+[
+"造船所[ぞうせんじょ]",
+"galangan kapal"
+],
+[
+"ヘルメット",
+"helm"
+],
+[
+"安全帯[あんぜんたい]",
+"sabuk pengaman"
+],
+[
+"朝礼[ちょうれい]",
+"apel pagi"
+],
+[
+"KY活動[かつどう]",
+"kegiatan prediksi bahaya"
+],
+[
+"班長[はんちょう]",
+"ketua regu"
+]
+],
+"dialog":[
+[
+"A",
+"朝礼[ちょうれい]を 始[はじ]めます。今日[きょう]の 作業[さぎょう]を 確認[かくにん]しましょう。",
+"Kita mulai apel pagi. Cek pekerjaan hari ini."
+],
+[
+"A",
+"高[たか]い 所[ところ]で 作業[さぎょう]する 人[ひと]は 安全帯[あんぜんたい]を 使[つか]って ください。",
+"Yang bekerja di tempat tinggi pakai sabuk pengaman."
+],
+[
+"B",
+"はい。ヘルメットも かぶりました。",
+"Ya. Helm juga sudah saya pakai."
+],
+[
+"A",
+"KY活動[かつどう]で 危険[きけん]を 話[はな]し 合[あ]いましょう。",
+"Mari bahas bahaya lewat kegiatan KY."
+]
+],
+"gambar":"workers gathered for a morning meeting at a shipyard, a foreman pointing at a work board, helmets and safety harness"
+},
+{
+"id":"sb02",
+"bidang":"kapal",
+"tema":"pekerjaan",
+"judul":"Memotong pelat baja",
+"vocab":[
+[
+"鋼板[こうはん]",
+"pelat baja"
+],
+[
+"ガス切断[せつだん]",
+"pemotongan gas"
+],
+[
+"図面[ずめん]",
+"gambar kerja"
+],
+[
+"けがき",
+"penandaan"
+],
+[
+"火花[ひばな]",
+"percikan api"
+],
+[
+"防火[ぼうか]",
+"pencegahan kebakaran"
+]
+],
+"dialog":[
+[
+"A",
+"図面[ずめん]どおりに 鋼板[こうはん]を けがきして ください。",
+"Tandai pelat baja sesuai gambar kerja."
+],
+[
+"B",
+"はい。そのあと ガス切断[せつだん]します。",
+"Ya. Setelah itu dipotong dengan gas."
+],
+[
+"A",
+"火花[ひばな]が 飛[と]ぶので 近[ちか]くの 燃[も]える ものを どけて ください。",
+"Percikan api beterbangan, jadi singkirkan benda mudah terbakar di dekat sini."
+],
+[
+"B",
+"防火[ぼうか]シートを かけます。",
+"Saya pasang lembar tahan api."
+]
+],
+"gambar":"worker marking and cutting a large steel plate with a gas torch, fire-retardant sheet nearby"
+},
+{
+"id":"sb03",
+"bidang":"kapal",
+"tema":"pekerjaan",
+"judul":"Pengelasan lambung kapal",
+"vocab":[
+[
+"溶接[ようせつ]",
+"pengelasan"
+],
+[
+"船体[せんたい]",
+"lambung kapal"
+],
+[
+"溶接[ようせつ]棒[ぼう]",
+"elektroda las"
+],
+[
+"仮付[かりづ]け",
+"las titik"
+],
+[
+"ビード",
+"jalur las"
+],
+[
+"遮光面[しゃこうめん]",
+"topeng las"
+]
+],
+"dialog":[
+[
+"A",
+"船体[せんたい]の ブロックを 溶接[ようせつ]します。まず 仮付[かりづ]けを して ください。",
+"Kita las blok lambung. Pertama, lakukan las titik."
+],
+[
+"B",
+"はい。遮光面[しゃこうめん]を 着[つ]けます。",
+"Ya. Saya pakai topeng las."
+],
+[
+"A",
+"ビードの 形[かたち]を きれいに して ください。",
+"Buat bentuk jalur lasnya rapi."
+],
+[
+"B",
+"溶接[ようせつ]棒[ぼう]を 取[と]り替[か]えます。",
+"Saya ganti elektrodanya."
+]
+],
+"gambar":"worker welding a ship hull block wearing a welding helmet and gloves, sparks flying"
+},
+{
+"id":"sb04",
+"bidang":"kapal",
+"tema":"pekerjaan",
+"judul":"Pengecatan lambung kapal",
+"vocab":[
+[
+"塗装[とそう]",
+"pengecatan"
+],
+[
+"ブラスト",
+"blasting"
+],
+[
+"錆[さ]び",
+"karat"
+],
+[
+"塗料[とりょう]",
+"cat"
+],
+[
+"防錆[ぼうせい]",
+"anti karat"
+],
+[
+"ローラー",
+"roller"
+]
+],
+"dialog":[
+[
+"A",
+"塗装[とそう]の 前[まえ]に ブラストで 錆[さ]びを 落[お]として ください。",
+"Sebelum dicat, hilangkan karat dengan blasting."
+],
+[
+"B",
+"はい。防錆[ぼうせい]の 塗料[とりょう]を 塗[ぬ]ります。",
+"Ya. Saya oleskan cat anti karat."
+],
+[
+"A",
+"ローラーで 均一[きんいつ]に 塗[ぬ]って ください。",
+"Cat merata dengan roller."
+],
+[
+"B",
+"乾[かわ]くまで 触[さわ]らないように 札[ふだ]を 立[た]てます。",
+"Saya pasang tanda agar tidak disentuh sampai kering."
+]
+],
+"gambar":"worker blasting rust from a hull then painting it with a roller, wet-paint sign"
+},
+{
+"id":"sb05",
+"bidang":"kapal",
+"tema":"pekerjaan",
+"judul":"Memasang pipa dan perlengkapan di kapal",
+"vocab":[
+[
+"配管[はいかん]",
+"perpipaan"
+],
+[
+"パイプ",
+"pipa"
+],
+[
+"フランジ",
+"flens"
+],
+[
+"ボルト",
+"baut"
+],
+[
+"機関室[きかんしつ]",
+"kamar mesin"
+],
+[
+"取[と]り付[つ]け",
+"pemasangan"
+]
+],
+"dialog":[
+[
+"A",
+"機関室[きかんしつ]の 配管[はいかん]を 取[と]り付[つ]けます。",
+"Kita pasang perpipaan di kamar mesin."
+],
+[
+"B",
+"はい。パイプの フランジを ボルトで 締[し]めます。",
+"Ya. Flens pipa saya kencangkan dengan baut."
+],
+[
+"A",
+"図面[ずめん]の 番号[ばんごう]を 確認[かくにん]して ください。",
+"Cek nomor pada gambar kerja."
+],
+[
+"B",
+"合[あ]って います。",
+"Sudah cocok."
+]
+],
+"gambar":"worker installing pipes in a ship engine room, bolting a flange, reading a drawing"
+},
+{
+"id":"sb06",
+"bidang":"kapal",
+"tema":"keselamatan",
+"judul":"Bekerja di ruang sempit dan tinggi",
+"vocab":[
+[
+"閉所[へいしょ]",
+"ruang sempit"
+],
+[
+"酸欠[さんけつ]",
+"kekurangan oksigen"
+],
+[
+"換気[かんき]",
+"ventilasi"
+],
+[
+"足場[あしば]",
+"perancah"
+],
+[
+"落下[らっか]",
+"jatuh"
+],
+[
+"監視人[かんしにん]",
+"pengawas"
+]
+],
+"dialog":[
+[
+"A",
+"タンクの 中[なか]に 入[はい]る ときは 酸欠[さんけつ]に 注意[ちゅうい]して ください。",
+"Saat masuk tangki, waspadai kekurangan oksigen."
+],
+[
+"B",
+"はい。換気[かんき]を して、監視人[かんしにん]が 外[そと]に います。",
+"Ya. Ventilasi sudah dibuka dan pengawas ada di luar."
+],
+[
+"A",
+"足場[あしば]では 落下[らっか]しないように 安全帯[あんぜんたい]を 使[つか]って ください。",
+"Di perancah, pakai sabuk pengaman agar tidak jatuh."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"worker entering a narrow tank with a harness and a supervisor outside, gas detector and ventilation hose"
+},
+{
+"id":"sb07",
+"bidang":"kapal",
+"tema":"pemeriksaan",
+"judul":"Pemeriksaan hasil las dan kebocoran",
+"vocab":[
+[
+"検査[けんさ]",
+"pemeriksaan"
+],
+[
+"漏[も]れ",
+"kebocoran"
+],
+[
+"水圧[すいあつ]試験[しけん]",
+"uji tekanan air"
+],
+[
+"検査員[けんさいん]",
+"inspektur"
+],
+[
+"合格[ごうかく]",
+"lulus"
+],
+[
+"補修[ほしゅう]",
+"perbaikan"
+]
+],
+"dialog":[
+[
+"A",
+"溶接[ようせつ]の 検査[けんさ]を します。検査員[けんさいん]が 来[き]ます。",
+"Kita lakukan pemeriksaan las. Inspektur akan datang."
+],
+[
+"B",
+"はい。水圧[すいあつ]試験[しけん]で 漏[も]れを 確認[かくにん]します。",
+"Ya. Saya cek kebocoran dengan uji tekanan air."
+],
+[
+"A",
+"漏[も]れが あれば 補修[ほしゅう]して ください。",
+"Kalau ada bocor, perbaiki."
+],
+[
+"B",
+"合格[ごうかく]でした。",
+"Hasilnya lulus."
+]
+],
+"gambar":"inspector testing a weld with a water pressure test, a check mark on a clipboard"
+},
+{
+"id":"sb08",
+"bidang":"kapal",
+"tema":"laporan",
+"judul":"Melapor kemajuan pekerjaan",
+"vocab":[
+[
+"進捗[しんちょく]",
+"kemajuan"
+],
+[
+"遅[おく]れ",
+"keterlambatan"
+],
+[
+"納期[のうき]",
+"tenggat"
+],
+[
+"材料[ざいりょう]",
+"material"
+],
+[
+"不足[ふそく]",
+"kekurangan"
+],
+[
+"工程[こうてい]",
+"tahapan proses"
+]
+],
+"dialog":[
+[
+"B",
+"班長[はんちょう]、溶接[ようせつ]の 進捗[しんちょく]は 八割[はちわり]です。",
+"Ketua regu, kemajuan pengelasan 80 persen."
+],
+[
+"A",
+"納期[のうき]に 間[ま]に 合[あ]いますか。",
+"Apakah sempat untuk tenggat?"
+],
+[
+"B",
+"材料[ざいりょう]が 不足[ふそく]して いて、少[すこ]し 遅[おく]れて います。",
+"Material kurang, jadi agak terlambat."
+],
+[
+"A",
+"すぐに 注文[ちゅうもん]します。工程[こうてい]を 見直[みなお]しましょう。",
+"Segera saya pesan. Mari tinjau ulang proses."
+]
+],
+"gambar":"worker reporting to a foreman about delayed materials, a progress chart on the board"
+}
+]

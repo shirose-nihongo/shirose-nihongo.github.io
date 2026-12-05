@@ -1,0 +1,452 @@
+[
+{
+"id":"tr01",
+"bidang":"truk",
+"tema":"persiapan",
+"judul":"Pemeriksaan kendaraan sebelum berangkat",
+"vocab":[
+[
+"点検[てんけん]",
+"pemeriksaan"
+],
+[
+"タイヤ",
+"ban"
+],
+[
+"ライト",
+"lampu"
+],
+[
+"ブレーキ",
+"rem"
+],
+[
+"燃料[ねんりょう]",
+"bahan bakar"
+],
+[
+"運転日報[うんてんにっぽう]",
+"laporan harian pengemudi"
+]
+],
+"dialog":[
+[
+"A",
+"出発[しゅっぱつ]の 前[まえ]に 車両[しゃりょう]の 点検[てんけん]を して ください。",
+"Sebelum berangkat, periksa kendaraannya."
+],
+[
+"B",
+"はい。タイヤと ライトを 確認[かくにん]しました。",
+"Ya. Ban dan lampu sudah saya cek."
+],
+[
+"A",
+"ブレーキと 燃料[ねんりょう]は どうですか。",
+"Rem dan bahan bakarnya bagaimana?"
+],
+[
+"B",
+"問題[もんだい]ありません。運転日報[うんてんにっぽう]に 記録[きろく]します。",
+"Tidak ada masalah. Saya catat di laporan harian."
+]
+],
+"gambar":"driver inspecting a truck before departure: checking tires, lights, and writing on a daily driving report"
+},
+{
+"id":"tr02",
+"bidang":"truk",
+"tema":"persiapan",
+"judul":"Tes alkohol dan pengecekan kondisi fisik",
+"vocab":[
+[
+"アルコールチェック",
+"tes alkohol"
+],
+[
+"体調[たいちょう]",
+"kondisi badan"
+],
+[
+"睡眠[すいみん]",
+"tidur"
+],
+[
+"免許証[めんきょしょう]",
+"SIM"
+],
+[
+"運行管理者[うんこうかんりしゃ]",
+"manajer operasi"
+],
+[
+"点呼[てんこ]",
+"absen/apel"
+]
+],
+"dialog":[
+[
+"A",
+"点呼[てんこ]を します。アルコールチェックを お願[ねが]いします。",
+"Kita apel. Tolong tes alkohol."
+],
+[
+"B",
+"はい。異常[いじょう]なしです。",
+"Ya. Tidak ada kelainan."
+],
+[
+"A",
+"体調[たいちょう]は どうですか。よく 眠[ねむ]れましたか。",
+"Kondisi badan bagaimana? Tidurnya cukup?"
+],
+[
+"B",
+"はい、大丈夫[だいじょうぶ]です。",
+"Ya, saya baik-baik saja."
+],
+[
+"A",
+"免許証[めんきょしょう]も 見[み]せて ください。",
+"Tunjukkan juga SIM Anda."
+]
+],
+"gambar":"driver taking an alcohol breath test at a depot desk while a transport manager checks his license"
+},
+{
+"id":"tr03",
+"bidang":"truk",
+"tema":"pekerjaan",
+"judul":"Memuat barang ke truk",
+"vocab":[
+[
+"荷物[にもつ]",
+"barang"
+],
+[
+"積[つ]み込[こ]み",
+"pemuatan"
+],
+[
+"荷台[にだい]",
+"bak truk"
+],
+[
+"ロープ",
+"tali"
+],
+[
+"固定[こてい]",
+"pengikatan"
+],
+[
+"バランス",
+"keseimbangan"
+]
+],
+"dialog":[
+[
+"A",
+"荷物[にもつ]を 荷台[にだい]に 積[つ]み込[こ]んで ください。重[おも]い ものは 下[した]です。",
+"Muat barang ke bak. Yang berat di bawah."
+],
+[
+"B",
+"はい。バランスが 大切[たいせつ]ですね。",
+"Ya. Keseimbangan itu penting ya."
+],
+[
+"A",
+"ロープで しっかり 固定[こてい]して ください。",
+"Ikat dengan kuat memakai tali."
+],
+[
+"B",
+"終[お]わりました。確認[かくにん]お願[ねが]いします。",
+"Sudah selesai. Tolong dicek."
+]
+],
+"gambar":"driver loading boxes onto a truck bed, heavy boxes at the bottom, tying them with ropes"
+},
+{
+"id":"tr04",
+"bidang":"truk",
+"tema":"pekerjaan",
+"judul":"Mengemudi dengan aman di jalan",
+"vocab":[
+[
+"安全運転[あんぜんうんてん]",
+"mengemudi aman"
+],
+[
+"車間距離[しゃかんきょり]",
+"jarak antar kendaraan"
+],
+[
+"信号[しんごう]",
+"lampu lalu lintas"
+],
+[
+"スピード",
+"kecepatan"
+],
+[
+"追[お]い越[こ]し",
+"menyalip"
+],
+[
+"急[きゅう]ブレーキ",
+"rem mendadak"
+]
+],
+"dialog":[
+[
+"A",
+"安全運転[あんぜんうんてん]を 心[こころ]がけて ください。",
+"Utamakan mengemudi dengan aman."
+],
+[
+"B",
+"はい。車間距離[しゃかんきょり]を 十分[じゅうぶん] とります。",
+"Ya. Saya jaga jarak antar kendaraan."
+],
+[
+"A",
+"急[きゅう]ブレーキは 荷物[にもつ]が 崩[くず]れる 原因[げんいん]に なります。",
+"Rem mendadak bisa membuat barang berantakan."
+],
+[
+"B",
+"スピードを 守[まも]ります。",
+"Saya patuhi batas kecepatan."
+]
+],
+"gambar":"truck driving safely on a highway keeping distance from the vehicle ahead, driver focused"
+},
+{
+"id":"tr05",
+"bidang":"truk",
+"tema":"pekerjaan",
+"judul":"Mengantar dan menyerahkan barang ke pelanggan",
+"vocab":[
+[
+"配送[はいそう]",
+"pengiriman"
+],
+[
+"お届[とど]け先[さき]",
+"alamat tujuan"
+],
+[
+"受[う]け取[と]り",
+"penerimaan"
+],
+[
+"サイン",
+"tanda tangan"
+],
+[
+"伝票[でんぴょう]",
+"nota"
+],
+[
+"ご確認[かくにん]ください",
+"mohon dicek"
+]
+],
+"dialog":[
+[
+"A",
+"お荷物[にもつ]を お届[とど]けに 来[き]ました。",
+"Saya mengantar barang."
+],
+[
+"B",
+"ありがとう。ここに 置[お]いて ください。",
+"Terima kasih. Taruh di sini."
+],
+[
+"A",
+"ご確認[かくにん]ください。数[かず]は 十[じゅう]箱[はこ]です。",
+"Mohon dicek. Jumlahnya 10 kotak."
+],
+[
+"B",
+"はい。サインを しますね。",
+"Ya. Saya tanda tangani ya."
+],
+[
+"A",
+"伝票[でんぴょう]を いただきます。ありがとうございました。",
+"Saya ambil notanya. Terima kasih."
+]
+],
+"gambar":"driver delivering boxes to a customer at a doorstep, customer signing a delivery slip"
+},
+{
+"id":"tr06",
+"bidang":"truk",
+"tema":"keselamatan",
+"judul":"Istirahat dan mengatasi kantuk",
+"vocab":[
+[
+"休憩[きゅうけい]",
+"istirahat"
+],
+[
+"居眠[いねむ]り運転[うんてん]",
+"mengemudi sambil mengantuk"
+],
+[
+"パーキングエリア",
+"area parkir/rest area"
+],
+[
+"眠気[ねむけ]",
+"kantuk"
+],
+[
+"連続[れんぞく]",
+"terus-menerus"
+],
+[
+"仮眠[かみん]",
+"tidur sebentar"
+]
+],
+"dialog":[
+[
+"A",
+"四時間[よじかん]運転[うんてん]したら 休憩[きゅうけい]が 必要[ひつよう]です。",
+"Setelah menyetir 4 jam, perlu istirahat."
+],
+[
+"B",
+"はい。眠気[ねむけ]が する ときは どうしますか。",
+"Ya. Kalau mengantuk bagaimana?"
+],
+[
+"A",
+"無理[むり]を しないで パーキングエリアで 仮眠[かみん]を とって ください。",
+"Jangan memaksakan diri, tidur sebentar di rest area."
+],
+[
+"B",
+"居眠[いねむ]り運転[うんてん]は 危[あぶ]ないですから。",
+"Karena menyetir sambil mengantuk itu berbahaya."
+]
+],
+"gambar":"driver resting at a highway rest area, drinking coffee and napping in the cab with the seat reclined"
+},
+{
+"id":"tr07",
+"bidang":"truk",
+"tema":"keselamatan",
+"judul":"Mengatasi kecelakaan dan melapor",
+"vocab":[
+[
+"事故[じこ]",
+"kecelakaan"
+],
+[
+"警察[けいさつ]",
+"polisi"
+],
+[
+"連絡[れんらく]",
+"menghubungi"
+],
+[
+"けが",
+"luka"
+],
+[
+"現場[げんば]",
+"lokasi kejadian"
+],
+[
+"保険[ほけん]",
+"asuransi"
+]
+],
+"dialog":[
+[
+"B",
+"もしもし。事故[じこ]を 起[お]こして しまいました。",
+"Halo. Saya mengalami kecelakaan."
+],
+[
+"A",
+"けがは ありませんか。",
+"Apakah ada yang terluka?"
+],
+[
+"B",
+"大丈夫[だいじょうぶ]です。警察[けいさつ]に 連絡[れんらく]しました。",
+"Tidak. Saya sudah menghubungi polisi."
+],
+[
+"A",
+"現場[げんば]から 動[うご]かないで ください。保険[ほけん]の 会社[かいしゃ]にも 連絡[れんらく]します。",
+"Jangan tinggalkan lokasi. Saya juga kabari perusahaan asuransi."
+]
+],
+"gambar":"driver standing by a truck after a minor accident, calling police on a phone, a hazard triangle placed on the road"
+},
+{
+"id":"tr08",
+"bidang":"truk",
+"tema":"laporan",
+"judul":"Melapor setelah selesai bertugas",
+"vocab":[
+[
+"帰庫[きこ]",
+"kembali ke garasi"
+],
+[
+"走行距離[そうこうきょり]",
+"jarak tempuh"
+],
+[
+"給油[きゅうゆ]",
+"pengisian bahan bakar"
+],
+[
+"洗車[せんしゃ]",
+"mencuci kendaraan"
+],
+[
+"異常[いじょう]",
+"kelainan"
+],
+[
+"日報[にっぽう]",
+"laporan harian"
+]
+],
+"dialog":[
+[
+"B",
+"ただいま 帰庫[きこ]しました。",
+"Saya sudah kembali ke garasi."
+],
+[
+"A",
+"お疲[つか]れ様[さま]でした。走行距離[そうこうきょり]は どのくらいですか。",
+"Terima kasih atas kerja kerasnya. Jarak tempuhnya berapa?"
+],
+[
+"B",
+"三百[さんびゃく]キロです。給油[きゅうゆ]も しました。",
+"300 km. Sudah isi bahan bakar juga."
+],
+[
+"A",
+"車[くるま]の 異常[いじょう]は ありませんでしたか。日報[にっぽう]を 出[だ]して ください。",
+"Tidak ada kelainan pada mobil? Serahkan laporan harian."
+]
+],
+"gambar":"driver returning to the garage, fueling the truck and handing the daily report to the manager"
+}
+]

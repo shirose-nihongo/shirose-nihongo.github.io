@@ -1,0 +1,442 @@
+[
+{
+"id":"el01",
+"bidang":"elektronik",
+"tema":"persiapan",
+"judul":"Pakaian antistatik dan area kerja",
+"vocab":[
+[
+"静電気[せいでんき]",
+"listrik statis"
+],
+[
+"リストストラップ",
+"gelang antistatik"
+],
+[
+"作業台[さぎょうだい]",
+"meja kerja"
+],
+[
+"クリーンルーム",
+"ruang bersih"
+],
+[
+"手袋[てぶくろ]",
+"sarung tangan"
+],
+[
+"基板[きばん]",
+"papan sirkuit (PCB)"
+]
+],
+"dialog":[
+[
+"A",
+"基板[きばん]に 触[さわ]る 前[まえ]に リストストラップを 着[つ]けて ください。",
+"Sebelum menyentuh PCB, pakai gelang antistatik."
+],
+[
+"B",
+"はい。静電気[せいでんき]が 部品[ぶひん]を 壊[こわ]すんですね。",
+"Ya. Listrik statis bisa merusak komponen ya."
+],
+[
+"A",
+"そうです。手袋[てぶくろ]も 忘[わす]れないで ください。",
+"Benar. Jangan lupa sarung tangannya."
+],
+[
+"B",
+"作業台[さぎょうだい]を 拭[ふ]いて から 始[はじ]めます。",
+"Saya lap meja kerja dulu baru mulai."
+]
+],
+"gambar":"worker putting on an anti-static wrist strap at a workbench, electronic circuit boards on the desk, clean room entrance"
+},
+{
+"id":"el02",
+"bidang":"elektronik",
+"tema":"pekerjaan",
+"judul":"Memeriksa komponen dan membaca gambar kerja",
+"vocab":[
+[
+"部品[ぶひん]",
+"komponen"
+],
+[
+"抵抗[ていこう]",
+"resistor"
+],
+[
+"コンデンサ",
+"kapasitor"
+],
+[
+"図面[ずめん]",
+"gambar kerja"
+],
+[
+"極性[きょくせい]",
+"polaritas"
+],
+[
+"向[む]き",
+"arah"
+]
+],
+"dialog":[
+[
+"A",
+"図面[ずめん]を 見[み]て 部品[ぶひん]を 確認[かくにん]して ください。",
+"Lihat gambar kerja dan cek komponennya."
+],
+[
+"B",
+"はい。この コンデンサは 極性[きょくせい]が ありますね。",
+"Ya. Kapasitor ini ada polaritasnya ya."
+],
+[
+"A",
+"向[む]きを 間違[まちが]えないで ください。",
+"Jangan salah arahnya."
+],
+[
+"B",
+"抵抗[ていこう]は 全部[ぜんぶ] そろって います。",
+"Resistornya lengkap semua."
+]
+],
+"gambar":"worker checking electronic components (resistors, capacitors) against a drawing"
+},
+{
+"id":"el03",
+"bidang":"elektronik",
+"tema":"pekerjaan",
+"judul":"Menyolder komponen",
+"vocab":[
+[
+"はんだ付[づ]け",
+"menyolder"
+],
+[
+"はんだごて",
+"solder"
+],
+[
+"温度[おんど]",
+"suhu"
+],
+[
+"やけど",
+"luka bakar"
+],
+[
+"スポンジ",
+"spons"
+],
+[
+"ブリッジ",
+"jembatan solder (korsleting)"
+]
+],
+"dialog":[
+[
+"A",
+"はんだごての 温度[おんど]は 三百五十度[さんびゃくごじゅうど]に して ください。",
+"Atur suhu solder ke 350 derajat."
+],
+[
+"B",
+"はい。やけどに 気[き]を つけます。",
+"Ya. Saya hati-hati dengan luka bakar."
+],
+[
+"A",
+"はんだ付[づ]けの あと ブリッジが ないか 見[み]て ください。",
+"Setelah menyolder, cek apakah ada jembatan solder."
+],
+[
+"B",
+"スポンジで こての 先[さき]を 拭[ふ]きます。",
+"Ujung solder saya lap dengan spons."
+]
+],
+"gambar":"worker soldering components on a circuit board with a soldering iron, small fume extractor, a sponge for cleaning the tip"
+},
+{
+"id":"el04",
+"bidang":"elektronik",
+"tema":"pekerjaan",
+"judul":"Merakit dan memasang kabel",
+"vocab":[
+[
+"組[く]み立[た]て",
+"perakitan"
+],
+[
+"ネジ",
+"sekrup"
+],
+[
+"ドライバー",
+"obeng"
+],
+[
+"配線[はいせん]",
+"pengkabelan"
+],
+[
+"コネクタ",
+"konektor"
+],
+[
+"差[さ]し込[こ]む",
+"memasukkan"
+]
+],
+"dialog":[
+[
+"A",
+"基板[きばん]を ケースに 組[く]み立[た]てて ください。",
+"Rakit PCB ke dalam casing."
+],
+[
+"B",
+"はい。ネジは 四本[よんほん]ですね。",
+"Ya. Sekrupnya empat buah ya."
+],
+[
+"A",
+"そうです。配線[はいせん]の コネクタを しっかり 差[さ]し込[こ]んで ください。",
+"Benar. Colokkan konektor kabelnya dengan kuat."
+],
+[
+"B",
+"ドライバーは 一番[いちばん]ですか。",
+"Obengnya nomor 1?"
+]
+],
+"gambar":"worker assembling a circuit board into a plastic case with a screwdriver, plugging in a connector wire"
+},
+{
+"id":"el05",
+"bidang":"elektronik",
+"tema":"pemeriksaan",
+"judul":"Mengukur dengan multimeter",
+"vocab":[
+[
+"テスター",
+"multimeter"
+],
+[
+"電圧[でんあつ]",
+"tegangan"
+],
+[
+"電流[でんりゅう]",
+"arus"
+],
+[
+"導通[どうつう]",
+"kontinuitas"
+],
+[
+"ボルト",
+"volt"
+],
+[
+"規格[きかく]",
+"standar"
+]
+],
+"dialog":[
+[
+"A",
+"テスターで 電圧[でんあつ]を 測[はか]って ください。",
+"Ukur tegangan dengan multimeter."
+],
+[
+"B",
+"はい。五[ご]ボルトです。",
+"Ya. 5 volt."
+],
+[
+"A",
+"規格[きかく]の 範囲[はんい]ですか。",
+"Apakah dalam kisaran standar?"
+],
+[
+"B",
+"はい。導通[どうつう]も 問題[もんだい]ありません。",
+"Ya. Kontinuitas juga tidak ada masalah."
+]
+],
+"gambar":"worker measuring voltage with a digital multimeter on a circuit board"
+},
+{
+"id":"el06",
+"bidang":"elektronik",
+"tema":"pemeriksaan",
+"judul":"Pemeriksaan visual dan fungsi",
+"vocab":[
+[
+"外観[がいかん]検査[けんさ]",
+"pemeriksaan tampilan"
+],
+[
+"動作[どうさ]確認[かくにん]",
+"uji fungsi"
+],
+[
+"傷[きず]",
+"goresan"
+],
+[
+"不良[ふりょう]",
+"cacat"
+],
+[
+"良品[りょうひん]",
+"produk baik"
+],
+[
+"スイッチ",
+"saklar"
+]
+],
+"dialog":[
+[
+"A",
+"外観[がいかん]検査[けんさ]を して ください。傷[きず]が あれば 不良[ふりょう]です。",
+"Lakukan pemeriksaan tampilan. Kalau ada goresan berarti cacat."
+],
+[
+"B",
+"はい。動作[どうさ]確認[かくにん]を します。スイッチを 入[い]れます。",
+"Ya. Saya uji fungsinya. Saklar saya nyalakan."
+],
+[
+"B",
+"正常[せいじょう]に 動[うご]きました。良品[りょうひん]です。",
+"Bekerja normal. Produk baik."
+],
+[
+"A",
+"不良[ふりょう]は 赤[あか]い 箱[はこ]に 入[い]れて ください。",
+"Yang cacat taruh di kotak merah."
+]
+],
+"gambar":"worker doing a visual inspection of electronic products under a magnifying lamp, sorting defective into a red tray"
+},
+{
+"id":"el07",
+"bidang":"elektronik",
+"tema":"keselamatan",
+"judul":"Keselamatan listrik dan asap solder",
+"vocab":[
+[
+"感電[かんでん]",
+"tersengat listrik"
+],
+[
+"電源[でんげん]を 切[き]る",
+"mematikan listrik"
+],
+[
+"換気[かんき]",
+"ventilasi"
+],
+[
+"保護[ほご]メガネ",
+"kacamata pelindung"
+],
+[
+"ヒューズ",
+"sekering"
+],
+[
+"注意[ちゅうい]",
+"perhatian"
+]
+],
+"dialog":[
+[
+"A",
+"感電[かんでん]に 注意[ちゅうい]して ください。作業[さぎょう]の 前[まえ]に 電源[でんげん]を 切[き]ります。",
+"Waspadai sengatan listrik. Matikan listrik sebelum bekerja."
+],
+[
+"B",
+"はい。はんだの 煙[けむり]は どうしますか。",
+"Ya. Asap solder bagaimana?"
+],
+[
+"A",
+"換気[かんき]を して、保護[ほご]メガネも 着[つ]けて ください。",
+"Buka ventilasi dan pakai kacamata pelindung."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"worker switching off power before servicing, safety glasses on, a soldering fume extractor running, a warning sign for electric shock"
+},
+{
+"id":"el08",
+"bidang":"elektronik",
+"tema":"laporan",
+"judul":"Melapor produk cacat",
+"vocab":[
+[
+"報告[ほうこく]",
+"laporan"
+],
+[
+"不良率[ふりょうりつ]",
+"persentase cacat"
+],
+[
+"原因[げんいん]",
+"penyebab"
+],
+[
+"ロット",
+"lot"
+],
+[
+"再検査[さいけんさ]",
+"pemeriksaan ulang"
+],
+[
+"リーダー",
+"pemimpin"
+]
+],
+"dialog":[
+[
+"B",
+"リーダー、このロットに 不良[ふりょう]が 三[みっ]つ ありました。",
+"Pemimpin, di lot ini ada tiga cacat."
+],
+[
+"A",
+"原因[げんいん]は わかりますか。",
+"Apakah penyebabnya diketahui?"
+],
+[
+"B",
+"はんだ付[づ]けの 不足[ふそく]です。",
+"Solder kurang."
+],
+[
+"A",
+"再検査[さいけんさ]を して、結果[けっか]を 報告[ほうこく]して ください。",
+"Periksa ulang dan laporkan hasilnya."
+]
+],
+"gambar":"worker reporting to a team leader about defective products, pointing at an inspection sheet"
+}
+]
