@@ -23,7 +23,7 @@ Resolusi setinggi mungkin (4K bila ada). Plastik injeksi molding (i01–i20): `d
 | [`ms`](ms.md) | Perlakuan Permukaan Logam (金属表面処理) | 8 | 2 | 0 |
 | [`mm`](mm.md) | Mesin & Logam (機械金属加工) | 8 | 2 | 0 |
 | [`wd`](wd.md) | Industri Kayu (木材産業) | 8 | 2 | 0 |
-| [`tr`](tr.md) | Truk & Bus (自動車運送業) | 8 | 2 | 0 |
+| [`tr`](tr.md) | Truk & Bus (自動車運送業) | 60 | 15 | 0 |
 | [`fo`](fo.md) | Kehutanan (林業) | 8 | 2 | 0 |
 | [`ln`](ln.md) | Linen Supply (リネンサプライ) | 8 | 2 | 0 |
 | [`rw`](rw.md) | Kereta Api (鉄道) | 8 | 2 | 0 |
