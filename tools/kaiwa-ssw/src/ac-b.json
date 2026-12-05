@@ -1,0 +1,2379 @@
+[
+{
+"id":"ac09",
+"bidang":"penginapan",
+"tema":"persiapan",
+"judul":"Apel pagi staf hotel",
+"vocab":[
+[
+"朝礼[ちょうれい]",
+"apel pagi"
+],
+[
+"予約[よやく]状況[じょうきょう]",
+"kondisi reservasi"
+],
+[
+"団体[だんたい]",
+"rombongan"
+],
+[
+"連絡[れんらく]事項[じこう]",
+"pemberitahuan"
+],
+[
+"笑顔[えがお]",
+"senyum"
+]
+],
+"dialog":[
+[
+"A",
+"朝礼[ちょうれい]を 始[はじ]めます。今日[きょう]は 団体[だんたい]の お客様[きゃくさま]が 三十名[さんじゅうめい] 来[き]ます。",
+"Apel pagi dimulai. Hari ini ada rombongan tamu 30 orang."
+],
+[
+"A",
+"笑顔[えがお]で お迎[むか]えしましょう。",
+"Mari sambut dengan senyum."
+],
+[
+"B",
+"はい、わかりました。",
+"Ya, mengerti."
+]
+],
+"gambar":"hotel staff in neat uniforms standing in a line in the back office for morning briefing, a manager holding a reservation list, a whiteboard with room numbers and a wall clock, name badges visible"
+},
+{
+"id":"ac10",
+"bidang":"penginapan",
+"tema":"persiapan",
+"judul":"Penampilan dan sikap staf hotel",
+"vocab":[
+[
+"身[み]だしなみ",
+"penampilan"
+],
+[
+"制服[せいふく]",
+"seragam"
+],
+[
+"名札[なふだ]",
+"tanda nama"
+],
+[
+"お辞儀[じぎ]",
+"membungkuk hormat"
+],
+[
+"姿勢[しせい]",
+"postur"
+]
+],
+"dialog":[
+[
+"A",
+"制服[せいふく]と 名札[なふだ]を 確認[かくにん]して ください。",
+"Cek seragam dan tanda nama."
+],
+[
+"B",
+"はい。お辞儀[じぎ]の 練習[れんしゅう]も して いいですか。",
+"Ya. Boleh saya latihan membungkuk juga?"
+],
+[
+"A",
+"姿勢[しせい]を まっすぐに して 十五度[じゅうごど]です。",
+"Punggung lurus dan membungkuk 15 derajat."
+]
+],
+"gambar":"trainer demonstrating a 15-degree bow to two new staff in a staff room with a full-length mirror, uniforms hanging on a rack, name badges on a table"
+},
+{
+"id":"ac11",
+"bidang":"penginapan",
+"tema":"persiapan",
+"judul":"Menyiapkan lobi sebelum tamu tiba",
+"vocab":[
+[
+"ロビー",
+"lobi"
+],
+[
+"花[はな]",
+"bunga"
+],
+[
+"パンフレット",
+"brosur"
+],
+[
+"ソファ",
+"sofa"
+],
+[
+"整[ととの]える",
+"merapikan"
+]
+],
+"dialog":[
+[
+"A",
+"お客様[きゃくさま]が 来[く]る 前[まえ]に ロビーを 整[ととの]えましょう。",
+"Mari rapikan lobi sebelum tamu datang."
+],
+[
+"B",
+"はい。パンフレットを 並[なら]べます。",
+"Ya. Saya tata brosurnya."
+],
+[
+"A",
+"花[はな]の 水[みず]も 替[か]えて ください。",
+"Ganti juga air bunganya."
+]
+],
+"gambar":"two hotel staff arranging flowers on a lobby table and straightening brochures on a rack, sofas and luggage cart nearby, a receptionist at the desk in the background, bright morning light through glass doors"
+},
+{
+"id":"ac12",
+"bidang":"penginapan",
+"tema":"persiapan",
+"judul":"Mengecek kamar sebelum tamu masuk",
+"vocab":[
+[
+"客室[きゃくしつ]",
+"kamar tamu"
+],
+[
+"点検[てんけん]",
+"pemeriksaan"
+],
+[
+"電球[でんきゅう]",
+"bohlam"
+],
+[
+"リモコン",
+"remote"
+],
+[
+"チェックリスト",
+"daftar periksa"
+]
+],
+"dialog":[
+[
+"A",
+"客室[きゃくしつ]の 点検[てんけん]を して ください。チェックリストを 見[み]て ください。",
+"Periksa kamar tamu. Lihat daftar periksanya."
+],
+[
+"B",
+"はい。電球[でんきゅう]と リモコンは 大丈夫[だいじょうぶ]です。",
+"Ya. Bohlam dan remote tidak ada masalah."
+],
+[
+"B",
+"シャワーの お湯[ゆ]も 確認[かくにん]しました。",
+"Air panas shower juga sudah saya cek."
+]
+],
+"gambar":"two staff inspecting a hotel room with a checklist, one testing a TV remote and bedside lamp, the other checking the shower in the open bathroom, made bed, slippers and towels neatly arranged"
+},
+{
+"id":"ac13",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Melayani tamu yang tiba lebih awal",
+"vocab":[
+[
+"早[はや]く 着[つ]く",
+"tiba lebih awal"
+],
+[
+"荷物[にもつ]を 預[あず]かる",
+"menitipkan bagasi"
+],
+[
+"クローク",
+"tempat penitipan barang"
+],
+[
+"引換証[ひきかえしょう]",
+"tanda terima"
+],
+[
+"お待[ま]ちください",
+"mohon menunggu"
+]
+],
+"dialog":[
+[
+"B",
+"まだ チェックインの 時間[じかん]では ありませんか。",
+"Belum waktunya check-in ya?"
+],
+[
+"A",
+"申[もう]し訳[わけ]ございません。三時[さんじ]からです。お荷物[にもつ]を お預[あず]かりします。",
+"Mohon maaf. Mulai jam 3. Bagasi Anda kami titipkan."
+],
+[
+"A",
+"こちらが 引換証[ひきかえしょう]です。",
+"Ini tanda terimanya."
+]
+],
+"gambar":"front desk staff handing a claim tag to a couple with suitcases, a cloakroom behind with shelves of luggage, other guests waiting in the lobby, clock showing 11 o'clock"
+},
+{
+"id":"ac14",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menjelaskan fasilitas hotel",
+"vocab":[
+[
+"大浴場[だいよくじょう]",
+"pemandian umum"
+],
+[
+"朝食会場[ちょうしょくかいじょう]",
+"ruang sarapan"
+],
+[
+"Wi-Fi",
+"Wi-Fi"
+],
+[
+"自動販売機[じどうはんばいき]",
+"mesin penjual otomatis"
+],
+[
+"営業時間[えいぎょうじかん]",
+"jam buka"
+]
+],
+"dialog":[
+[
+"A",
+"大浴場[だいよくじょう]は 夜[よる]の 六時[ろくじ]から 十一時[じゅういちじ]までです。",
+"Pemandian umum buka jam 6 sampai jam 11 malam."
+],
+[
+"B",
+"Wi-Fiは 使[つか]えますか。",
+"Apakah Wi-Fi bisa dipakai?"
+],
+[
+"A",
+"はい。パスワードは この カードに 書[か]いて あります。",
+"Ya. Kata sandinya tertulis di kartu ini."
+]
+],
+"gambar":"receptionist explaining a facility floor map to a guest at the front desk, a vending machine and bath entrance with noren curtain visible down the corridor, a Wi-Fi card on the counter"
+},
+{
+"id":"ac15",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menjelaskan cara memakai pemandian umum",
+"vocab":[
+[
+"温泉[おんせん]",
+"pemandian air panas"
+],
+[
+"タオル",
+"handuk"
+],
+[
+"体[からだ]を 洗[あら]う",
+"membersihkan badan"
+],
+[
+"湯船[ゆぶね]",
+"bak berendam"
+],
+[
+"入[はい]る 前[まえ]",
+"sebelum masuk"
+]
+],
+"dialog":[
+[
+"A",
+"お風呂[ふろ]に 入[はい]る 前[まえ]に 体[からだ]を 洗[あら]って ください。",
+"Sebelum masuk bak, bersihkan badan dulu."
+],
+[
+"B",
+"タオルは 湯船[ゆぶね]に 入[い]れても いいですか。",
+"Bolehkah handuk dimasukkan ke bak?"
+],
+[
+"A",
+"いいえ、入[い]れないで ください。",
+"Tidak, jangan dimasukkan."
+]
+],
+"gambar":"staff showing illustrated bath etiquette signs to a guest at the entrance of a Japanese hot spring bath, wooden benches, stacked towels, slippers rack, wooden buckets and stools visible through the door"
+},
+{
+"id":"ac16",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menata futon dan layanan kamar tatami",
+"vocab":[
+[
+"和室[わしつ]",
+"kamar tatami"
+],
+[
+"布団[ふとん]",
+"futon"
+],
+[
+"畳[たたみ]",
+"tatami"
+],
+[
+"枕[まくら]",
+"bantal"
+],
+[
+"敷[し]く",
+"menggelar"
+]
+],
+"dialog":[
+[
+"A",
+"お客様[きゃくさま]が 夕食[ゆうしょく]に 行[い]って いる 間[あいだ]に 布団[ふとん]を 敷[し]きます。",
+"Selagi tamu makan malam, kita gelar futon."
+],
+[
+"B",
+"はい。畳[たたみ]の 上[うえ]を 歩[ある]く ときは 静[しず]かに します。",
+"Ya. Saat berjalan di atas tatami saya pelan-pelan."
+],
+[
+"A",
+"枕[まくら]は 二[ふた]つ 置[お]いて ください。",
+"Taruh dua bantal."
+]
+],
+"gambar":"two staff in kimono-style uniforms laying futon bedding in a tatami room, a low table with tea set, sliding shoji doors, folded yukata and pillows ready"
+},
+{
+"id":"ac17",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menyajikan makan malam kaiseki",
+"vocab":[
+[
+"夕食[ゆうしょく]",
+"makan malam"
+],
+[
+"会席[かいせき]料理[りょうり]",
+"masakan kaiseki"
+],
+[
+"お膳[ぜん]",
+"nampan makan"
+],
+[
+"お酒[さけ]",
+"sake"
+],
+[
+"説明[せつめい]",
+"penjelasan"
+]
+],
+"dialog":[
+[
+"A",
+"お夕食[ゆうしょく]を お持[も]ちしました。",
+"Makan malam sudah kami bawa."
+],
+[
+"A",
+"こちらは 刺身[さしみ]、こちらは 煮物[にもの]です。",
+"Ini sashimi, ini rebusan."
+],
+[
+"B",
+"きれいですね。",
+"Cantik sekali ya."
+],
+[
+"A",
+"お酒[さけ]は いかがですか。",
+"Mau sake?"
+]
+],
+"gambar":"staff in kimono kneeling to place a tray of colorful kaiseki dishes before smiling guests in yukata at a low table in a tatami room, small bowls, sashimi, grilled fish and a sake flask, view of a garden outside"
+},
+{
+"id":"ac18",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menangani alergi makanan tamu",
+"vocab":[
+[
+"アレルギー",
+"alergi"
+],
+[
+"ご飯[はん]",
+"hidangan"
+],
+[
+"使用[しよう]",
+"pemakaian"
+],
+[
+"そば",
+"soba"
+],
+[
+"調理場[ちょうりば]",
+"dapur"
+]
+],
+"dialog":[
+[
+"B",
+"そばの アレルギーが あります。",
+"Saya alergi soba."
+],
+[
+"A",
+"調理場[ちょうりば]に 確認[かくにん]します。そばは 使[つか]いません。",
+"Saya konfirmasi ke dapur. Soba tidak dipakai."
+],
+[
+"A",
+"別[べつ]の 器具[きぐ]で 作[つく]ります。ご安心[あんしん]ください。",
+"Dibuat dengan peralatan terpisah. Mohon tenang."
+]
+],
+"gambar":"waiter discussing a menu with a guest who points to an allergy card, a chef in the open kitchen behind preparing food with separate color-coded utensils, other guests dining at tables"
+},
+{
+"id":"ac19",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menyiapkan sarapan prasmanan",
+"vocab":[
+[
+"バイキング",
+"prasmanan"
+],
+[
+"卵[たまご]",
+"telur"
+],
+[
+"味噌汁[みそしる]",
+"sup miso"
+],
+[
+"補充[ほじゅう]",
+"pengisian ulang"
+],
+[
+"保温[ほおん]",
+"menjaga hangat"
+]
+],
+"dialog":[
+[
+"A",
+"朝食[ちょうしょく]の 準備[じゅんび]を しましょう。味噌汁[みそしる]の 温度[おんど]を 確認[かくにん]して ください。",
+"Mari siapkan sarapan. Cek suhu sup miso."
+],
+[
+"B",
+"はい。卵[たまご]料理[りょうり]は 保温[ほおん]して います。",
+"Ya. Masakan telur dijaga tetap hangat."
+],
+[
+"A",
+"パンも 補充[ほじゅう]して ください。",
+"Isi juga rotinya."
+]
+],
+"gambar":"two staff arranging a long breakfast buffet counter with steaming miso soup pot, egg dishes, rice, bread basket, salads and fruit under warm lighting, early morning dining room with empty tables set"
+},
+{
+"id":"ac20",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Membersihkan ruang makan setelah sarapan",
+"vocab":[
+[
+"片付[かたづ]け",
+"beres-beres"
+],
+[
+"トレー",
+"nampan"
+],
+[
+"食器[しょっき]",
+"peralatan makan"
+],
+[
+"拭[ふ]く",
+"mengelap"
+],
+[
+"ごみ",
+"sampah"
+]
+],
+"dialog":[
+[
+"A",
+"朝食[ちょうしょく]が 終[お]わりました。片付[かたづ]けを 始[はじ]めましょう。",
+"Sarapan selesai. Mari mulai membereskan."
+],
+[
+"B",
+"はい。食器[しょっき]を トレーに のせます。",
+"Ya. Saya taruh peralatan makan di nampan."
+],
+[
+"B",
+"テーブルを 拭[ふ]いて、ごみを 集[あつ]めます。",
+"Saya lap meja dan kumpulkan sampah."
+]
+],
+"gambar":"staff clearing a hotel dining room: one stacking dishes on a trolley, another wiping tables, a third emptying a bin, remaining guests finishing coffee in the corner, buffet counters being covered"
+},
+{
+"id":"ac21",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Melayani tamu di bar atau lounge",
+"vocab":[
+[
+"ラウンジ",
+"lounge"
+],
+[
+"コーヒー",
+"kopi"
+],
+[
+"ケーキ",
+"kue"
+],
+[
+"おかわり",
+"tambah"
+],
+[
+"お勘定[かんじょう]",
+"tagihan"
+]
+],
+"dialog":[
+[
+"A",
+"ご注文[ちゅうもん]は お決[き]まりですか。",
+"Sudah memutuskan pesanannya?"
+],
+[
+"B",
+"コーヒーと ケーキを お願[ねが]いします。",
+"Kopi dan kue, tolong."
+],
+[
+"A",
+"おかわりは いかがですか。",
+"Mau tambah?"
+],
+[
+"B",
+"お勘定[かんじょう]を お願[ねが]いします。",
+"Tolong tagihannya."
+]
+],
+"gambar":"lounge staff in vest and bow tie serving coffee and cake to two guests at a table, a barista at the espresso machine behind the counter, soft lighting, armchairs, a window view of the city at dusk"
+},
+{
+"id":"ac22",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Menerima pesan dan barang kiriman untuk tamu",
+"vocab":[
+[
+"荷物[にもつ]が 届[とど]く",
+"paket datang"
+],
+[
+"伝言[でんごん]",
+"pesan"
+],
+[
+"お預[あず]かり",
+"titipan"
+],
+[
+"メモ",
+"catatan"
+],
+[
+"お渡[わた]し",
+"menyerahkan"
+]
+],
+"dialog":[
+[
+"A",
+"お客様[きゃくさま]に 荷物[にもつ]が 届[とど]いて います。",
+"Ada paket yang datang untuk tamu."
+],
+[
+"B",
+"どなたからですか。",
+"Dari siapa?"
+],
+[
+"A",
+"伝言[でんごん]も ございます。メモを お渡[わた]しします。",
+"Ada juga pesan. Saya serahkan catatannya."
+]
+],
+"gambar":"front desk staff handing a parcel and a note to a guest while a delivery driver leaves through the entrance, parcels on a shelf behind the desk, key rack and a message board"
+},
+{
+"id":"ac23",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Memesan taksi dan menjelaskan transportasi",
+"vocab":[
+[
+"タクシー",
+"taksi"
+],
+[
+"呼[よ]ぶ",
+"memanggil"
+],
+[
+"駅[えき]",
+"stasiun"
+],
+[
+"料金[りょうきん]",
+"tarif"
+],
+[
+"時間[じかん]",
+"waktu"
+]
+],
+"dialog":[
+[
+"B",
+"駅[えき]まで タクシーを 呼[よ]んで ください。",
+"Tolong panggilkan taksi ke stasiun."
+],
+[
+"A",
+"はい。十分[じゅっぷん]ほどで 来[き]ます。",
+"Baik. Sekitar 10 menit lagi datang."
+],
+[
+"B",
+"料金[りょうきん]は いくらぐらいですか。",
+"Tarifnya kira-kira berapa?"
+],
+[
+"A",
+"約[やく]千五百円[せんごひゃくえん]です。",
+"Sekitar 1.500 yen."
+]
+],
+"gambar":"doorman in white gloves opening the door of a taxi for a guest with a suitcase at the hotel entrance, the receptionist pointing at a transport map, a bus stop sign across the street"
+},
+{
+"id":"ac24",
+"bidang":"penginapan",
+"tema":"pelayanan",
+"judul":"Melayani tamu yang meminta perpanjangan menginap",
+"vocab":[
+[
+"延泊[えんぱく]",
+"memperpanjang menginap"
+],
+[
+"空室[くうしつ]",
+"kamar kosong"
+],
+[
+"料金[りょうきん]",
+"biaya"
+],
+[
+"もう一泊[いっぱく]",
+"satu malam lagi"
+],
+[
+"確認[かくにん]",
+"pengecekan"
+]
+],
+"dialog":[
+[
+"B",
+"もう一泊[いっぱく]したいのですが。",
+"Saya ingin menginap satu malam lagi."
+],
+[
+"A",
+"空室[くうしつ]を 確認[かくにん]します。少々[しょうしょう]お待[ま]ちください。",
+"Saya cek kamar kosong. Mohon tunggu sebentar."
+],
+[
+"A",
+"同[おな]じ お部屋[へや]で ご用意[ようい]できます。",
+"Bisa disiapkan di kamar yang sama."
+]
+],
+"gambar":"receptionist looking at a computer screen showing room availability while a guest waits at the desk, key cards and a calendar, a luggage cart and other guests checking in behind"
+},
+{
+"id":"ac25",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Mengganti sprei dan merapikan tempat tidur",
+"vocab":[
+[
+"シーツ",
+"sprei"
+],
+[
+"枕[まくら]カバー",
+"sarung bantal"
+],
+[
+"布団[ふとん]カバー",
+"sarung selimut"
+],
+[
+"ベッドメイク",
+"merapikan tempat tidur"
+],
+[
+"しわ",
+"kerutan"
+]
+],
+"dialog":[
+[
+"A",
+"シーツを 新[あたら]しい ものに 替[か]えて ください。",
+"Ganti sprei dengan yang baru."
+],
+[
+"B",
+"はい。枕[まくら]カバーも 替[か]えます。",
+"Ya. Sarung bantal juga saya ganti."
+],
+[
+"A",
+"しわが ないように ベッドメイクを して ください。",
+"Rapikan tempat tidur agar tidak ada kerutan."
+]
+],
+"gambar":"two housekeepers on opposite sides of a hotel bed pulling a fresh white sheet tight, a linen cart with folded towels, used sheets in a bag, tidy room with curtains open"
+},
+{
+"id":"ac26",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Membersihkan kamar mandi kamar tamu",
+"vocab":[
+[
+"バスルーム",
+"kamar mandi"
+],
+[
+"浴槽[よくそう]",
+"bak mandi"
+],
+[
+"排水口[はいすいこう]",
+"lubang pembuangan"
+],
+[
+"髪[かみ]の 毛[け]",
+"rambut"
+],
+[
+"水垢[みずあか]",
+"kerak air"
+]
+],
+"dialog":[
+[
+"A",
+"浴槽[よくそう]の 水垢[みずあか]を 落[お]として ください。",
+"Hilangkan kerak air di bak mandi."
+],
+[
+"B",
+"はい。排水口[はいすいこう]の 髪[かみ]の 毛[け]も 取[と]ります。",
+"Ya. Rambut di lubang pembuangan juga saya ambil."
+],
+[
+"A",
+"最後[さいご]に 鏡[かがみ]を 拭[ふ]いて ください。",
+"Terakhir, lap cerminnya."
+]
+],
+"gambar":"housekeeper in rubber gloves scrubbing a hotel bathtub while a colleague wipes the mirror, cleaning products on the sink, fresh folded towels stacked ready, a cleaning cart in the doorway"
+},
+{
+"id":"ac27",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Mengelola linen kotor dan pencucian",
+"vocab":[
+[
+"リネン",
+"linen"
+],
+[
+"洗濯[せんたく]",
+"pencucian"
+],
+[
+"回収[かいしゅう]",
+"pengumpulan"
+],
+[
+"仕分[しわ]け",
+"pemilahan"
+],
+[
+"汚[よご]れ",
+"kotoran"
+]
+],
+"dialog":[
+[
+"A",
+"使[つか]った リネンを 回収[かいしゅう]して、洗濯[せんたく]室[しつ]に 運[はこ]んで ください。",
+"Kumpulkan linen yang dipakai dan bawa ke ruang cuci."
+],
+[
+"B",
+"はい。汚[よご]れの ひどい ものは 別[べつ]に します。",
+"Ya. Yang sangat kotor saya pisahkan."
+],
+[
+"A",
+"終[お]わったら 洗[あら]い場[ば]の 床[ゆか]も 拭[ふ]いて ください。",
+"Setelah selesai, lap juga lantai tempat cuci."
+]
+],
+"gambar":"housekeeper pushing a large linen cart through a service corridor to a laundry room, workers sorting sheets and towels into bins, washing machines and folding tables in the background"
+},
+{
+"id":"ac28",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Membersihkan area umum dan lorong",
+"vocab":[
+[
+"廊下[ろうか]",
+"koridor"
+],
+[
+"エレベーターホール",
+"area lift"
+],
+[
+"灰皿[はいざら]",
+"asbak"
+],
+[
+"カーペット",
+"karpet"
+],
+[
+"掃除機[そうじき]",
+"penyedot debu"
+]
+],
+"dialog":[
+[
+"A",
+"廊下[ろうか]の カーペットに 掃除機[そうじき]を かけて ください。",
+"Sedot karpet koridor."
+],
+[
+"B",
+"はい。エレベーターホールの 灰皿[はいざら]も 空[あ]けます。",
+"Ya. Asbak di area lift juga saya kosongkan."
+],
+[
+"A",
+"お客様[きゃくさま]が 通[とお]る ときは 止[と]まって ください。",
+"Kalau tamu lewat, berhenti dulu."
+]
+],
+"gambar":"staff vacuuming a long hotel corridor carpet, stopping to let a guest pass with a bow, an elevator hall with plants and a floor lamp, a cleaning cart at the end of the corridor"
+},
+{
+"id":"ac29",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Membersihkan kolam renang atau spa",
+"vocab":[
+[
+"プール",
+"kolam renang"
+],
+[
+"塩素[えんそ]",
+"klorin"
+],
+[
+"水質[すいしつ]",
+"kualitas air"
+],
+[
+"滑[すべ]り止[ど]め",
+"anti selip"
+],
+[
+"点検[てんけん]",
+"pemeriksaan"
+]
+],
+"dialog":[
+[
+"A",
+"プールの 水質[すいしつ]を 点検[てんけん]して ください。",
+"Periksa kualitas air kolam."
+],
+[
+"B",
+"はい。塩素[えんそ]の 濃度[のうど]は 正常[せいじょう]です。",
+"Ya. Konsentrasi klorin normal."
+],
+[
+"A",
+"床[ゆか]は 滑[すべ]りやすいので 気[き]を つけて ください。",
+"Lantai licin, jadi hati-hati."
+]
+],
+"gambar":"staff testing pool water with a test kit at the edge of an indoor hotel pool, another mopping the wet deck with a caution sign, loungers and towels stacked, large windows"
+},
+{
+"id":"ac30",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Mengelola sampah hotel",
+"vocab":[
+[
+"ごみ分別[ぶんべつ]",
+"pemilahan sampah"
+],
+[
+"生[なま]ごみ",
+"sampah basah"
+],
+[
+"びん・缶[かん]",
+"botol dan kaleng"
+],
+[
+"集積所[しゅうせきじょ]",
+"tempat pengumpulan"
+],
+[
+"台車[だいしゃ]",
+"troli"
+]
+],
+"dialog":[
+[
+"A",
+"ごみは 分別[ぶんべつ]して 集積所[しゅうせきじょ]に 運[はこ]びます。",
+"Sampah dipilah lalu dibawa ke tempat pengumpulan."
+],
+[
+"B",
+"はい。びん・缶[かん]は 別[べつ]の 台車[だいしゃ]ですね。",
+"Ya. Botol dan kaleng pakai troli lain ya."
+]
+],
+"gambar":"two staff sorting hotel waste into labeled bins in a back-of-house room, trolleys of bottles and cans, a food waste container, gloves and aprons, a sorting guide poster on the wall"
+},
+{
+"id":"ac31",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Perawatan taman dan area luar",
+"vocab":[
+[
+"庭[にわ]",
+"taman"
+],
+[
+"落[お]ち葉[ば]",
+"daun gugur"
+],
+[
+"水[みず]やり",
+"menyiram"
+],
+[
+"玄関[げんかん]",
+"pintu masuk"
+],
+[
+"掃[は]く",
+"menyapu"
+]
+],
+"dialog":[
+[
+"A",
+"朝[あさ]、玄関[げんかん]の 前[まえ]を 掃[は]いて ください。",
+"Pagi hari, sapu bagian depan pintu masuk."
+],
+[
+"B",
+"はい。庭[にわ]の 落[お]ち葉[ば]も 集[あつ]めます。",
+"Ya. Daun gugur di taman juga saya kumpulkan."
+],
+[
+"A",
+"花[はな]に 水[みず]を やって ください。",
+"Siram bunganya."
+]
+],
+"gambar":"staff sweeping fallen leaves at a ryokan entrance, another watering flower pots with a hose, a stone lantern, a wooden gate, pine trees and a pond with koi, morning light"
+},
+{
+"id":"ac32",
+"bidang":"penginapan",
+"tema":"kebersihan",
+"judul":"Membersihkan kamar yang ditinggalkan dalam keadaan berantakan",
+"vocab":[
+[
+"散[ち]らかって いる",
+"berantakan"
+],
+[
+"ごみ箱[ばこ]",
+"tempat sampah"
+],
+[
+"シミ",
+"noda"
+],
+[
+"特別[とくべつ]清掃[せいそう]",
+"pembersihan khusus"
+],
+[
+"報告[ほうこく]",
+"laporan"
+]
+],
+"dialog":[
+[
+"B",
+"この 部屋[へや]は ひどく 散[ち]らかって います。",
+"Kamar ini sangat berantakan."
+],
+[
+"A",
+"写真[しゃしん]を 撮[と]って 報告[ほうこく]して ください。",
+"Ambil foto dan laporkan."
+],
+[
+"A",
+"特別[とくべつ]清掃[せいそう]が 必要[ひつよう]です。",
+"Perlu pembersihan khusus."
+]
+],
+"gambar":"two housekeepers standing in a messy hotel room with scattered bottles, a stained carpet and an overturned trash bin, one taking a photo with a phone, cleaning supplies cart in the doorway"
+},
+{
+"id":"ac33",
+"bidang":"penginapan",
+"tema":"keselamatan",
+"judul":"Jalur evakuasi dan alat pemadam",
+"vocab":[
+[
+"非常口[ひじょうぐち]",
+"pintu darurat"
+],
+[
+"消火器[しょうかき]",
+"alat pemadam"
+],
+[
+"避難経路[ひなんけいろ]",
+"jalur evakuasi"
+],
+[
+"火災報知機[かさいほうちき]",
+"alarm kebakaran"
+],
+[
+"案内図[あんないず]",
+"denah"
+]
+],
+"dialog":[
+[
+"A",
+"非常口[ひじょうぐち]と 消火器[しょうかき]の 場所[ばしょ]を 覚[おぼ]えて ください。",
+"Hafalkan lokasi pintu darurat dan alat pemadam."
+],
+[
+"B",
+"はい。避難経路[ひなんけいろ]の 案内図[あんないず]を 見[み]ます。",
+"Ya. Saya lihat denah jalur evakuasi."
+]
+],
+"gambar":"trainer pointing at an evacuation floor map on a hotel corridor wall while new staff look, a green exit sign, a fire extinguisher box, an alarm bell and a stairwell door"
+},
+{
+"id":"ac34",
+"bidang":"penginapan",
+"tema":"keselamatan",
+"judul":"Kebakaran di kamar tamu",
+"vocab":[
+[
+"火災[かさい]",
+"kebakaran"
+],
+[
+"お客様[きゃくさま]を 避難[ひなん]",
+"mengevakuasi tamu"
+],
+[
+"119番[ばん]",
+"nomor darurat 119"
+],
+[
+"煙[けむり]",
+"asap"
+],
+[
+"低[ひく]い 姿勢[しせい]",
+"posisi merunduk"
+]
+],
+"dialog":[
+[
+"A",
+"火事[かじ]です!119番[ばん]に 連絡[れんらく]して ください。",
+"Kebakaran! Hubungi 119."
+],
+[
+"B",
+"はい。お客様[きゃくさま]を 非常口[ひじょうぐち]へ 案内[あんない]します。",
+"Ya. Saya pandu tamu ke pintu darurat."
+],
+[
+"A",
+"煙[けむり]が 出[で]て いるので 低[ひく]い 姿勢[しせい]で 進[すす]んで ください。",
+"Karena berasap, bergeraklah dengan merunduk."
+]
+],
+"gambar":"hotel staff leading guests in yukata down a smoky corridor toward a green exit sign, bent low, a staff member calling on a phone, a fire extinguisher on the wall, ceiling alarm flashing"
+},
+{
+"id":"ac35",
+"bidang":"penginapan",
+"tema":"keselamatan",
+"judul":"Menolong tamu yang sakit mendadak",
+"vocab":[
+[
+"具合[ぐあい]が 悪[わる]い",
+"tidak enak badan"
+],
+[
+"救急車[きゅうきゅうしゃ]",
+"ambulans"
+],
+[
+"AED",
+"AED"
+],
+[
+"意識[いしき]",
+"kesadaran"
+],
+[
+"保険証[ほけんしょう]",
+"kartu asuransi"
+]
+],
+"dialog":[
+[
+"B",
+"お客様[きゃくさま]が 倒[たお]れました!",
+"Seorang tamu pingsan!"
+],
+[
+"A",
+"救急車[きゅうきゅうしゃ]を 呼[よ]んで ください。AEDを 持[も]って きます。",
+"Panggil ambulans. Saya bawa AED."
+],
+[
+"A",
+"意識[いしき]は ありますか。",
+"Apakah sadar?"
+]
+],
+"gambar":"hotel lobby with staff kneeling beside a collapsed guest, another running with an AED box, the receptionist phoning an ambulance, concerned guests standing back, a luggage cart tipped aside"
+},
+{
+"id":"ac36",
+"bidang":"penginapan",
+"tema":"keselamatan",
+"judul":"Mencegah pencurian dan masuk tanpa izin",
+"vocab":[
+[
+"防犯[ぼうはん]",
+"pencegahan kejahatan"
+],
+[
+"不審者[ふしんしゃ]",
+"orang mencurigakan"
+],
+[
+"防犯[ぼうはん]カメラ",
+"kamera pengawas"
+],
+[
+"鍵[かぎ]",
+"kunci"
+],
+[
+"警備員[けいびいん]",
+"petugas keamanan"
+]
+],
+"dialog":[
+[
+"B",
+"廊下[ろうか]に 不審者[ふしんしゃ]が いました。",
+"Ada orang mencurigakan di koridor."
+],
+[
+"A",
+"警備員[けいびいん]に 連絡[れんらく]します。防犯[ぼうはん]カメラも 確認[かくにん]しましょう。",
+"Saya hubungi petugas keamanan. Mari cek juga kamera pengawas."
+]
+],
+"gambar":"staff showing a security guard a suspicious person on a CCTV monitor in a small security room, a key cabinet, radios and a floor plan on the wall, a corridor camera visible on screen"
+},
+{
+"id":"ac37",
+"bidang":"penginapan",
+"tema":"keselamatan",
+"judul":"Gempa saat malam hari",
+"vocab":[
+[
+"夜間[やかん]",
+"malam hari"
+],
+[
+"揺[ゆ]れ",
+"guncangan"
+],
+[
+"懐中電灯[かいちゅうでんとう]",
+"senter"
+],
+[
+"放送[ほうそう]",
+"pengumuman"
+],
+[
+"ロビーに 集合[しゅうごう]",
+"berkumpul di lobi"
+]
+],
+"dialog":[
+[
+"A",
+"大[おお]きな 地震[じしん]です。放送[ほうそう]を 流[なが]して ください。",
+"Gempa besar. Putar pengumuman."
+],
+[
+"B",
+"はい。懐中電灯[かいちゅうでんとう]を 持[も]って お客様[きゃくさま]を ロビーに 集合[しゅうごう]させます。",
+"Ya. Saya bawa senter dan kumpulkan tamu di lobi."
+]
+],
+"gambar":"night staff with flashlights guiding guests in robes down a dim staircase to the lobby, a speaker announcement icon on the wall, luggage and blankets being handed out at the lobby"
+},
+{
+"id":"ac38",
+"bidang":"penginapan",
+"tema":"keselamatan",
+"judul":"Menjaga keselamatan di pemandian (lantai licin)",
+"vocab":[
+[
+"浴場[よくじょう]",
+"ruang mandi"
+],
+[
+"転倒[てんとう]",
+"jatuh"
+],
+[
+"高齢[こうれい]",
+"lanjut usia"
+],
+[
+"手[て]すり",
+"pegangan"
+],
+[
+"注意[ちゅうい]",
+"hati-hati"
+]
+],
+"dialog":[
+[
+"A",
+"浴場[よくじょう]の 床[ゆか]は 滑[すべ]りやすいので 注意[ちゅうい]して ください。",
+"Lantai ruang mandi licin, jadi hati-hati."
+],
+[
+"B",
+"お年寄[としよ]りの お客様[きゃくさま]には 手[て]すりを ご案内[あんない]します。",
+"Untuk tamu lansia, saya tunjukkan pegangannya."
+]
+],
+"gambar":"staff helping an elderly guest by the arm along a handrail at the entrance of a bathing room, wet tile floor with a caution sign, wooden stools and buckets, steam in the background"
+},
+{
+"id":"ac39",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Berkoordinasi antara resepsionis dan housekeeping",
+"vocab":[
+[
+"フロント",
+"resepsionis"
+],
+[
+"ハウスキーピング",
+"housekeeping"
+],
+[
+"清掃済[せいそうず]み",
+"sudah dibersihkan"
+],
+[
+"連絡[れんらく]",
+"kabar"
+],
+[
+"内線[ないせん]",
+"telepon internal"
+]
+],
+"dialog":[
+[
+"A",
+"こちら フロントです。三〇五号室[さんぜろごごうしつ]の 清掃[せいそう]は 終[お]わりましたか。",
+"Ini resepsionis. Apakah kamar 305 sudah selesai dibersihkan?"
+],
+[
+"B",
+"はい。清掃済[せいそうず]みです。",
+"Ya. Sudah dibersihkan."
+],
+[
+"A",
+"ありがとう。お客様[きゃくさま]を ご案内[あんない]します。",
+"Terima kasih. Saya antar tamu."
+]
+],
+"gambar":"split scene in one cell: receptionist at the front desk on an internal phone checking a room status board on one side, a housekeeper at a wall phone in a service corridor with a linen cart on the other side, both smiling and nodding"
+},
+{
+"id":"ac40",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Melapor kerusakan fasilitas",
+"vocab":[
+[
+"故障[こしょう]",
+"kerusakan"
+],
+[
+"修理[しゅうり]",
+"perbaikan"
+],
+[
+"エアコン",
+"AC"
+],
+[
+"水漏[みずも]れ",
+"kebocoran air"
+],
+[
+"施設[しせつ]担当[たんとう]",
+"petugas fasilitas"
+]
+],
+"dialog":[
+[
+"B",
+"四〇二号室[よんぜろにごうしつ]で 水漏[みずも]れが あります。",
+"Di kamar 402 ada kebocoran air."
+],
+[
+"A",
+"施設[しせつ]担当[たんとう]に 連絡[れんらく]して ください。",
+"Hubungi petugas fasilitas."
+],
+[
+"B",
+"はい。すぐに 修理[しゅうり]に 来[き]て もらいます。",
+"Ya. Saya minta segera datang memperbaiki."
+]
+],
+"gambar":"housekeeper pointing to a leaking ceiling in a hotel bathroom to a maintenance worker with a toolbox, a bucket catching drips, towels on the floor, a wet-floor sign at the door"
+},
+{
+"id":"ac41",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Rapat pembagian tugas pada musim ramai",
+"vocab":[
+[
+"繁忙期[はんぼうき]",
+"musim ramai"
+],
+[
+"人手[ひとで]",
+"tenaga"
+],
+[
+"応援[おうえん]",
+"bantuan"
+],
+[
+"残業[ざんぎょう]",
+"lembur"
+],
+[
+"シフト",
+"shift"
+]
+],
+"dialog":[
+[
+"A",
+"来週[らいしゅう]は 繁忙期[はんぼうき]です。人手[ひとで]が 足[た]りません。",
+"Minggu depan musim ramai. Tenaga kurang."
+],
+[
+"B",
+"私[わたし]は 残業[ざんぎょう]できます。",
+"Saya bisa lembur."
+],
+[
+"A",
+"ありがとう。シフトを 調整[ちょうせい]しましょう。",
+"Terima kasih. Mari atur shift."
+]
+],
+"gambar":"staff meeting around a table in a back office with a monthly shift chart and a reservation graph on the wall, a manager pointing at dates, cups of tea, notebooks"
+},
+{
+"id":"ac42",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Bantuan dalam bahasa asing untuk tamu",
+"vocab":[
+[
+"通訳[つうやく]",
+"penerjemah"
+],
+[
+"翻訳[ほんやく]アプリ",
+"aplikasi terjemahan"
+],
+[
+"外国人[がいこくじん]",
+"orang asing"
+],
+[
+"ゆっくり 話[はな]す",
+"berbicara pelan-pelan"
+],
+[
+"ジェスチャー",
+"gerakan tubuh"
+]
+],
+"dialog":[
+[
+"A",
+"翻訳[ほんやく]アプリを 使[つか]って みましょう。",
+"Mari coba pakai aplikasi terjemahan."
+],
+[
+"B",
+"ゆっくり 話[はな]して ください。",
+"Mohon bicara pelan-pelan."
+],
+[
+"A",
+"はい。ジェスチャーも 使[つか]います。",
+"Ya. Saya pakai gerakan tubuh juga."
+]
+],
+"gambar":"receptionist showing a smartphone translation app to a foreign guest at the desk, both leaning in and smiling, a map and a passport on the counter, a queue of guests with suitcases behind"
+},
+{
+"id":"ac43",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Menerima kesan dan masukan tamu",
+"vocab":[
+[
+"アンケート",
+"kuesioner"
+],
+[
+"感想[かんそう]",
+"kesan"
+],
+[
+"ご意見[いけん]",
+"pendapat"
+],
+[
+"改善[かいぜん]",
+"perbaikan"
+],
+[
+"ありがとうございます",
+"terima kasih"
+]
+],
+"dialog":[
+[
+"A",
+"アンケートに ご協力[きょうりょく]ください。",
+"Mohon bantuan mengisi kuesioner."
+],
+[
+"B",
+"朝食[ちょうしょく]が とても おいしかったです。",
+"Sarapannya sangat enak."
+],
+[
+"A",
+"ありがとうございます。ご意見[いけん]は 改善[かいぜん]に 活[い]かします。",
+"Terima kasih. Masukan Anda akan kami manfaatkan untuk perbaikan."
+]
+],
+"gambar":"guest filling a feedback card at a lounge table while a staff member bows, a box for cards with a smiling mascot, flower vase, other guests reading brochures"
+},
+{
+"id":"ac44",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Serah terima kunci dan barang antar-shift",
+"vocab":[
+[
+"鍵[かぎ]",
+"kunci"
+],
+[
+"引[ひ]き継[つ]ぎ",
+"serah terima"
+],
+[
+"夜勤[やきん]",
+"shift malam"
+],
+[
+"日勤[にっきん]",
+"shift siang"
+],
+[
+"メモ",
+"catatan"
+]
+],
+"dialog":[
+[
+"A",
+"日勤[にっきん]から 夜勤[やきん]への 引[ひ]き継[つ]ぎです。",
+"Serah terima dari shift siang ke malam."
+],
+[
+"A",
+"三〇五号室[さんぜろごごうしつ]の 鍵[かぎ]は フロントに あります。メモを 読[よ]んで ください。",
+"Kunci kamar 305 ada di resepsionis. Baca catatannya."
+],
+[
+"B",
+"はい。わかりました。",
+"Ya, mengerti."
+]
+],
+"gambar":"day-shift and night-shift receptionists at the front desk, one handing over a key ring and a handover notebook, the lobby lights dim with evening outside, a clock showing 9 pm"
+},
+{
+"id":"ac45",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Membahas permintaan khusus (perayaan ulang tahun)",
+"vocab":[
+[
+"誕生日[たんじょうび]",
+"ulang tahun"
+],
+[
+"ケーキ",
+"kue"
+],
+[
+"サプライズ",
+"kejutan"
+],
+[
+"メッセージカード",
+"kartu ucapan"
+],
+[
+"花束[はなたば]",
+"buket bunga"
+]
+],
+"dialog":[
+[
+"B",
+"明日[あした]は 妻[つま]の 誕生日[たんじょうび]です。サプライズを したいです。",
+"Besok istri saya ulang tahun. Saya ingin memberi kejutan."
+],
+[
+"A",
+"ケーキと 花束[はなたば]を ご用意[ようい]します。",
+"Kami siapkan kue dan buket bunga."
+],
+[
+"A",
+"メッセージカードも 書[か]きますか。",
+"Kartu ucapan juga ditulis?"
+]
+],
+"gambar":"hotel staff discussing a birthday surprise with a guest at a counter, a small cake, bouquet and message card on the desk, a calendar, a smiling guest whispering"
+},
+{
+"id":"ac46",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Memandu tamu yang tersesat atau lupa kamar",
+"vocab":[
+[
+"道[みち]に 迷[まよ]う",
+"tersesat"
+],
+[
+"部屋[へや]番号[ばんごう]",
+"nomor kamar"
+],
+[
+"エレベーター",
+"lift"
+],
+[
+"案内[あんない]",
+"pemandu"
+],
+[
+"こちらです",
+"di sebelah sini"
+]
+],
+"dialog":[
+[
+"B",
+"すみません、部屋[へや]が わかりません。",
+"Maaf, saya tidak tahu kamar saya."
+],
+[
+"A",
+"お部屋[へや]番号[ばんごう]を 教[おし]えて ください。",
+"Mohon sebutkan nomor kamar Anda."
+],
+[
+"A",
+"六階[ろっかい]です。エレベーターは こちらです。ご案内[あんない]します。",
+"Lantai 6. Lift ada di sebelah sini. Saya antar."
+]
+],
+"gambar":"staff walking a confused guest to an elevator, pointing out a floor guide on the wall, a guest holding a key card, plants and a lobby sofa area behind"
+},
+{
+"id":"ac47",
+"bidang":"penginapan",
+"tema":"komunikasi",
+"judul":"Menjelaskan aturan hotel dengan sopan",
+"vocab":[
+[
+"規則[きそく]",
+"aturan"
+],
+[
+"禁煙[きんえん]",
+"dilarang merokok"
+],
+[
+"静[しず]かに",
+"tenang"
+],
+[
+"ご協力[きょうりょく]",
+"kerja sama"
+],
+[
+"恐[おそ]れ入[い]ります",
+"mohon maaf (sopan)"
+]
+],
+"dialog":[
+[
+"A",
+"恐[おそ]れ入[い]ります。お部屋[へや]は 禁煙[きんえん]です。",
+"Mohon maaf. Kamar ini bebas rokok."
+],
+[
+"A",
+"夜[よる]十時[じゅうじ]以降[いこう]は 静[しず]かに お願[ねが]いします。",
+"Setelah jam 10 malam mohon tenang."
+],
+[
+"B",
+"わかりました。",
+"Mengerti."
+]
+],
+"gambar":"receptionist politely explaining house rules with a pictogram sheet to a guest at the desk, a no-smoking sign, a quiet-hours sign, key cards and a bell on the counter"
+},
+{
+"id":"ac48",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Mengecek in-out dan mencatat di sistem",
+"vocab":[
+[
+"予約[よやく]システム",
+"sistem reservasi"
+],
+[
+"入力[にゅうりょく]",
+"input"
+],
+[
+"宿泊者[しゅくはくしゃ]名簿[めいぼ]",
+"daftar tamu"
+],
+[
+"住所[じゅうしょ]",
+"alamat"
+],
+[
+"確認[かくにん]",
+"pengecekan"
+]
+],
+"dialog":[
+[
+"A",
+"宿泊者[しゅくはくしゃ]名簿[めいぼ]に お名前[なまえ]と ご住所[じゅうしょ]を お願[ねが]いします。",
+"Mohon isi nama dan alamat di daftar tamu."
+],
+[
+"B",
+"ここに 書[か]けば いいですか。",
+"Menulis di sini saja?"
+],
+[
+"A",
+"はい。システムにも 入力[にゅうりょく]します。",
+"Ya. Saya input juga ke sistem."
+]
+],
+"gambar":"receptionist typing into a reservation system on a computer while the guest writes on a registration card at the desk, a printer, key cards, a passport scanner on the counter"
+},
+{
+"id":"ac49",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Menghitung pajak penginapan dan biaya tambahan",
+"vocab":[
+[
+"宿泊税[しゅくはくぜい]",
+"pajak penginapan"
+],
+[
+"追加[ついか]料金[りょうきん]",
+"biaya tambahan"
+],
+[
+"ミニバー",
+"minibar"
+],
+[
+"現金[げんきん]",
+"uang tunai"
+],
+[
+"領収書[りょうしゅうしょ]",
+"kwitansi"
+]
+],
+"dialog":[
+[
+"A",
+"宿泊税[しゅくはくぜい]は 一人[ひとり] 二百円[にひゃくえん]です。",
+"Pajak penginapan 200 yen per orang."
+],
+[
+"A",
+"ミニバーの 追加[ついか]料金[りょうきん]が 八百円[はっぴゃくえん]です。",
+"Biaya tambahan minibar 800 yen."
+],
+[
+"B",
+"現金[げんきん]で 払[はら]います。",
+"Saya bayar tunai."
+]
+],
+"gambar":"receptionist showing an itemized bill with a calculator to a guest, cash tray, a minibar receipt, a receipt printer, luggage beside the guest"
+},
+{
+"id":"ac50",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Menangani pembatalan dan perubahan reservasi",
+"vocab":[
+[
+"キャンセル",
+"pembatalan"
+],
+[
+"変更[へんこう]",
+"perubahan"
+],
+[
+"キャンセル料[りょう]",
+"biaya pembatalan"
+],
+[
+"規定[きてい]",
+"ketentuan"
+],
+[
+"電話[でんわ]",
+"telepon"
+]
+],
+"dialog":[
+[
+"B",
+"予約[よやく]を キャンセルしたいのですが。",
+"Saya ingin membatalkan reservasi."
+],
+[
+"A",
+"お名前[なまえ]を 教[おし]えて ください。キャンセル料[りょう]は 規定[きてい]に よります。",
+"Mohon sebutkan nama. Biaya pembatalan sesuai ketentuan."
+],
+[
+"A",
+"三日前[みっかまえ]までなら 無料[むりょう]です。",
+"Kalau sampai 3 hari sebelumnya gratis."
+]
+],
+"gambar":"receptionist on the phone while looking at a screen with a cancellation policy chart, a calendar and reservation list on the desk, a colleague handling a walk-in guest"
+},
+{
+"id":"ac51",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Pelatihan keramahan (omotenashi)",
+"vocab":[
+[
+"おもてなし",
+"keramahtamahan"
+],
+[
+"気配[きくば]り",
+"kepekaan"
+],
+[
+"先回[さきまわ]り",
+"mengantisipasi"
+],
+[
+"笑顔[えがお]",
+"senyum"
+],
+[
+"心[こころ]を こめる",
+"dengan sepenuh hati"
+]
+],
+"dialog":[
+[
+"A",
+"おもてなしの 心[こころ]は 気配[きくば]りです。",
+"Inti omotenashi adalah kepekaan."
+],
+[
+"A",
+"お客様[きゃくさま]が 困[こま]る 前[まえ]に 先回[さきまわ]りしましょう。",
+"Mari antisipasi sebelum tamu kesulitan."
+],
+[
+"B",
+"はい、心[こころ]を こめて 働[はたら]きます。",
+"Ya, saya bekerja dengan sepenuh hati."
+]
+],
+"gambar":"training room where a trainer shows slides with a picture of a smiling host serving tea, new staff taking notes, role-play pair in the corner, tea set on a table"
+},
+{
+"id":"ac52",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Memakai kimono dan etiket di ryokan",
+"vocab":[
+[
+"着物[きもの]",
+"kimono"
+],
+[
+"浴衣[ゆかた]",
+"yukata"
+],
+[
+"帯[おび]",
+"obi"
+],
+[
+"草履[ぞうり]",
+"sandal zori"
+],
+[
+"着付[きつ]け",
+"cara berpakaian"
+]
+],
+"dialog":[
+[
+"A",
+"浴衣[ゆかた]は 左[ひだり]が 上[うえ]です。",
+"Yukata bagian kiri berada di atas."
+],
+[
+"B",
+"右[みぎ]が 上[うえ]は 亡[な]くなった 人[ひと]の 着[き]方[かた]ですね。",
+"Kanan di atas itu cara berpakaian untuk orang yang meninggal ya."
+],
+[
+"A",
+"そうです。帯[おび]は 後[うし]ろで 結[むす]びます。",
+"Benar. Obi diikat di belakang."
+]
+],
+"gambar":"ryokan staff demonstrating how to wear a yukata to a guest in front of a mirror, folded obi and zori sandals on a tatami mat, a hanger with a kimono, a paper screen"
+},
+{
+"id":"ac53",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Merencanakan sarapan dan menu musiman",
+"vocab":[
+[
+"季節[きせつ]",
+"musim"
+],
+[
+"地元[じもと]",
+"lokal"
+],
+[
+"食材[しょくざい]",
+"bahan makanan"
+],
+[
+"献立[こんだて]",
+"menu"
+],
+[
+"仕入[しい]れ",
+"pembelian bahan"
+]
+],
+"dialog":[
+[
+"A",
+"来月[らいげつ]の 献立[こんだて]を 考[かんが]えましょう。",
+"Mari pikirkan menu bulan depan."
+],
+[
+"B",
+"地元[じもと]の 食材[しょくざい]を 使[つか]いたいです。",
+"Saya ingin memakai bahan lokal."
+],
+[
+"A",
+"仕入[しい]れの 業者[ぎょうしゃ]に 連絡[れんらく]します。",
+"Saya hubungi pemasok."
+]
+],
+"gambar":"chef and hotel manager reviewing a seasonal menu with samples of local vegetables and fish on a stainless table in the kitchen, a supplier's crate and a notebook"
+},
+{
+"id":"ac54",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Mengelola barang tertinggal",
+"vocab":[
+[
+"忘[わす]れ物[もの]",
+"barang tertinggal"
+],
+[
+"保管[ほかん]",
+"penyimpanan"
+],
+[
+"台帳[だいちょう]",
+"buku catatan"
+],
+[
+"郵送[ゆうそう]",
+"dikirim pos"
+],
+[
+"連絡先[れんらくさき]",
+"kontak"
+]
+],
+"dialog":[
+[
+"A",
+"お客様[きゃくさま]の 忘[わす]れ物[もの]を 見[み]つけました。",
+"Saya menemukan barang tertinggal milik tamu."
+],
+[
+"B",
+"台帳[だいちょう]に 記録[きろく]して 保管[ほかん]します。",
+"Saya catat di buku dan simpan."
+],
+[
+"A",
+"連絡先[れんらくさき]に 電話[でんわ]して、郵送[ゆうそう]する か 聞[き]きましょう。",
+"Mari telepon kontaknya dan tanyakan apakah mau dikirim."
+]
+],
+"gambar":"staff placing a found umbrella and scarf into a labeled box on a shelf in a lost-and-found room, writing in a ledger, a phone on the desk, tagged items on shelves"
+},
+{
+"id":"ac55",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Latihan simulasi evakuasi",
+"vocab":[
+[
+"避難訓練[ひなんくんれん]",
+"latihan evakuasi"
+],
+[
+"集合場所[しゅうごうばしょ]",
+"titik kumpul"
+],
+[
+"点呼[てんこ]",
+"absen"
+],
+[
+"消火[しょうか]訓練[くんれん]",
+"latihan pemadaman"
+],
+[
+"放送[ほうそう]",
+"pengumuman"
+]
+],
+"dialog":[
+[
+"A",
+"今日[きょう]は 避難訓練[ひなんくんれん]です。駐車場[ちゅうしゃじょう]に 集合[しゅうごう]して ください。",
+"Hari ini latihan evakuasi. Berkumpul di parkiran."
+],
+[
+"B",
+"はい。点呼[てんこ]を します。",
+"Ya. Kami lakukan absen."
+]
+],
+"gambar":"hotel staff in helmets gathered in a parking lot for an evacuation drill, a leader with a megaphone and clipboard, extinguisher practice with a water bucket, hotel building behind, flags marking assembly point"
+},
+{
+"id":"ac56",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Merawat tamu VIP dan tamu tetap",
+"vocab":[
+[
+"常連[じょうれん]",
+"pelanggan tetap"
+],
+[
+"好[この]み",
+"kesukaan"
+],
+[
+"記録[きろく]",
+"catatan"
+],
+[
+"お部屋[へや]の 希望[きぼう]",
+"permintaan kamar"
+],
+[
+"お名前[なまえ]で お呼[よ]びする",
+"memanggil dengan nama"
+]
+],
+"dialog":[
+[
+"A",
+"佐藤[さとう]様[さま]、いつも ありがとうございます。",
+"Pak Sato, terima kasih selalu."
+],
+[
+"B",
+"おぼえて いて くれたんですね。",
+"Anda mengingat saya ya."
+],
+[
+"A",
+"はい。お好[この]みの 高[たか]い 階[かい]の お部屋[へや]を ご用意[ようい]しました。",
+"Ya. Kami sudah siapkan kamar di lantai tinggi sesuai selera Anda."
+]
+],
+"gambar":"receptionist warmly greeting a repeat guest by name, a customer profile card on screen, a welcome sweet on the counter, bellboy carrying the guest's bag, lobby flowers"
+},
+{
+"id":"ac57",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Pelatihan penjualan tambahan (upselling) yang sopan",
+"vocab":[
+[
+"おすすめ",
+"rekomendasi"
+],
+[
+"アップグレード",
+"peningkatan kelas kamar"
+],
+[
+"プラン",
+"paket"
+],
+[
+"温泉[おんせん]付[つ]き",
+"dengan pemandian air panas"
+],
+[
+"追加[ついか]",
+"tambahan"
+]
+],
+"dialog":[
+[
+"A",
+"温泉[おんせん]付[つ]きの お部屋[へや]へ アップグレード できますが、いかがですか。",
+"Bisa ditingkatkan ke kamar dengan pemandian air panas. Bagaimana?"
+],
+[
+"B",
+"料金[りょうきん]は いくらですか。",
+"Biayanya berapa?"
+],
+[
+"A",
+"追加[ついか]で 三千円[さんぜんえん]です。",
+"Tambahan 3.000 yen."
+]
+],
+"gambar":"receptionist showing a brochure of an upgraded room with a private open-air bath to a couple at the desk, a price plan stand, room key cards, a hotel lobby"
+},
+{
+"id":"ac58",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Menyusun jadwal kerja dan libur",
+"vocab":[
+[
+"休[やす]み",
+"libur"
+],
+[
+"希望[きぼう]",
+"permintaan"
+],
+[
+"提出[ていしゅつ]",
+"pengumpulan"
+],
+[
+"有給[ゆうきゅう]",
+"cuti berbayar"
+],
+[
+"調整[ちょうせい]",
+"penyesuaian"
+]
+],
+"dialog":[
+[
+"B",
+"来月[らいげつ]の 休[やす]みの 希望[きぼう]を 出[だ]したいです。",
+"Saya ingin mengajukan permintaan libur bulan depan."
+],
+[
+"A",
+"今週[こんしゅう]中[ちゅう]に 提出[ていしゅつ]して ください。",
+"Kumpulkan minggu ini."
+],
+[
+"B",
+"有給[ゆうきゅう]も 使[つか]えますか。",
+"Cuti berbayar boleh dipakai juga?"
+]
+],
+"gambar":"staff gathered around a large monthly shift calendar on a staff room wall marking days off with colored stickers, a manager with a clipboard, tea cups on a table"
+},
+{
+"id":"ac59",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Berbelanja oleh-oleh dan souvenir toko hotel",
+"vocab":[
+[
+"お土産[みやげ]",
+"oleh-oleh"
+],
+[
+"売店[ばいてん]",
+"toko souvenir"
+],
+[
+"お菓子[かし]",
+"kue/camilan"
+],
+[
+"包[つつ]む",
+"membungkus"
+],
+[
+"袋[ふくろ]",
+"kantong"
+]
+],
+"dialog":[
+[
+"B",
+"おすすめの お土産[みやげ]は ありますか。",
+"Apakah ada oleh-oleh yang direkomendasikan?"
+],
+[
+"A",
+"この お菓子[かし]が 人気[にんき]です。",
+"Kue ini sangat populer."
+],
+[
+"B",
+"三[みっ]つ ください。包[つつ]んで ください。",
+"Saya minta tiga. Tolong dibungkus."
+]
+],
+"gambar":"shop attendant wrapping a box of local sweets for a customer in a hotel souvenir shop, shelves of regional snacks and crafts, a basket of postcards, a cash register"
+},
+{
+"id":"ac60",
+"bidang":"penginapan",
+"tema":"administrasi",
+"judul":"Melepas tamu di pintu depan",
+"vocab":[
+[
+"お見送[みおく]り",
+"mengantar kepergian"
+],
+[
+"またのお越[こ]しを",
+"kami tunggu kedatangan Anda lagi"
+],
+[
+"お気[き]を つけて",
+"hati-hati di jalan"
+],
+[
+"手[て]を 振[ふ]る",
+"melambai"
+],
+[
+"玄関[げんかん]",
+"pintu depan"
+]
+],
+"dialog":[
+[
+"A",
+"ありがとうございました。またのお越[こ]しを お待[ま]ちして おります。",
+"Terima kasih. Kami tunggu kedatangan Anda kembali."
+],
+[
+"B",
+"お世話[せわ]に なりました。",
+"Terima kasih atas bantuannya."
+],
+[
+"A",
+"お気[き]を つけて いって らっしゃいませ。",
+"Hati-hati di jalan."
+]
+],
+"gambar":"line of hotel staff in uniform bowing and waving at the hotel entrance as a guest couple with suitcases walk to a waiting taxi, the doorman holding the car door, flowers by the entrance"
+}
+]
