@@ -1011,7 +1011,7 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   const otot = shirtless ? (CATALOG.otot?.[eq.otot]?.m || 0) : 0, tato = shirtless && eq.tato && eq.tato !== "none" ? CATALOG.tato?.[eq.tato] : null;
   if (shirtless) {
     base = base.replace(/<g data-slot="pakaian">[\s\S]*?<\/g>/, "");
-    pakaianOverlay = `<g data-slot="pakaian-overlay">${badanTorso(otot, !!celanaSvg)}${tato && tato.chest ? `<g data-slot="tato">${tato.chest()}</g>` : ""}</g>`;
+    pakaianOverlay = `<g data-slot="pakaian-overlay">${badanTorso(otot, !!celanaSvg, tato && tato.chest ? tato.chest(otot) : "")}</g>`;   // tato dada di-clip ke kulit
   }
   let femUnder = "";
   if (fem && !pakaianOverlay && !(eq.celana && eq.celana !== "none")) { femUnder = femOutfit("", "kaos"); base = base.replace(/<g data-slot="legs">[\s\S]*?<\/g>/, ""); }   // kaos bawaan cewek menjuntai di atas rok
@@ -1056,7 +1056,7 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   else if (!(eq.pakaian && OUTFITS[eq.pakaian]?.g === "f")) {   // tanpa senjata: lengan ramping (gaun cewek punya lengan sendiri) (gaya sama seperti saat memegang senjata)
     base = stripArms(base); pakaianOverlay = stripArms(pakaianOverlay);
     handheldSvg = `<g data-slot="item_tangan">${restArms({ pakaianOverlay, skin: (SKIN_TONES[skinKey] || SKIN_TONES.light).skin })}</g>`;
-    if (shirtless) handheldSvg += `<g data-slot="lengan-otot">${badanLengan(otot, (SKIN_TONES[skinKey] || SKIN_TONES.light).skin)}${tato && tato.arm ? `<g data-slot="tato-lengan">${tato.arm()}</g>` : ""}</g>`;   // otot & tato lengan (pose istirahat)
+    if (shirtless) handheldSvg += `<g data-slot="lengan-otot">${badanLengan(otot, (SKIN_TONES[skinKey] || SKIN_TONES.light).skin, tato && tato.arm)}</g>`;   // lengan + otot + tato lengan (di-clip ke lengan)
   }
 
   // Jepit & anting (slot baru)
@@ -1132,7 +1132,7 @@ import { extendShirose } from "./shirose-set.js?v=20261116m";
 import { extend2 } from "./character-more2.js?v=20261116m";
 import { extendSet, SET } from "./character-set.js?v=20261119r";
 import { PET, MATA } from "./character-pet.js?v=20261119u";
-import { extendCowok, badanTorso, badanLengan } from "./character-cowok.js?v=20261205a";
+import { extendCowok, badanTorso, badanLengan } from "./character-cowok.js?v=20261205b";
 import { extendFemale, femWarp, femFace, femBust, femOutfit, FEM_DEFAULT_HAIR } from "./character-female.js?v=20261123a";
 const __X = { OUTFITS, SHOES, ACCESSORIES, HANDHELD, AURAS, HAIR_STYLES };
 extend(__X); extend2(__X); extendWeaponAnim(__X);

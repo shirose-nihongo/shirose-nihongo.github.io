@@ -7,6 +7,7 @@
    - Tato berwarna (tidak ada yang hitam).
    ======================================================================== */
 import { H } from "./character-more.js?v=20261116m";
+import { badanTorso, badanLengan, TATO } from "./character-tato.js?v=20261205b";
 const { SK, build, outfit, pants, shoe } = H;
 
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -20,7 +21,7 @@ function lk(rx, ry, w, tx, ty, bend = 0) {
 const P = (d, c, fr) => `<path d="${d}" fill="${c}"${fr ? ' data-fr="1"' : ""}/>`;
 const F = (c, locks) => locks.map(a => P(lk(...a), c, 1)).join("");   // poni (fringe) = kumpulan helai
 /* kubah rambut: v = volume, hl = garis rambut di tengah dahi, sb = ujung cambang (y) */
-const dome = (c, v = 6, hl = 98, sb = 136) => P(`M${r1(146 - v * .3)} ${sb} C${138 - v} 100 ${150 - v} ${58 - v} 200 ${55 - v} C${250 + v} ${58 - v} ${262 + v} 100 ${r1(254 + v * .3)} ${sb} L249 ${sb} C248 112 236 ${hl} 200 ${hl} C164 ${hl} 152 112 151 ${sb}Z`, c);
+const dome = (c, v0 = 6, hl = 98, sb = 136, v = Math.min(v0, 5)) => P(`M${r1(146 - v * .3)} ${sb} C${138 - v} 100 ${150 - v} ${58 - v} 200 ${55 - v} C${250 + v} ${58 - v} ${262 + v} 100 ${r1(254 + v * .3)} ${sb} L249 ${sb} C248 112 236 ${hl} 200 ${hl} C164 ${hl} 152 112 151 ${sb}Z`, c);
 const line = (d, c = "#00000033", w = 1.4) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
 
 /* ---------- POni cowok (dipakai juga sebagai poni bawaan rambut) ---------- */
@@ -44,18 +45,18 @@ const HAIR = [
   ["side_part", "Side Part Rapi + Poni Samping", "common", (c = "#2a1810") => dome(c, 5, 98, 136) + FR.samping(c)],
   ["poni_lurus", "Mushroom Poni Lurus", "common", (c = "#3a2518") => dome(c, 9, 96, 140) + FR.lurus(c)],
   ["acak_tekstur", "Textured Crop Acak", "common", (c = "#2a1810") => dome(c, 6, 98, 134) + FR.acak(c)],
-  ["wolf", "Wolf Cut Berlapis", "rare", (c = "#3b2a20") => P(lk(150, 120, 16, 136, 176, 6), c) + P(lk(250, 120, 16, 264, 176, -6), c) + P(lk(156, 130, 14, 148, 190, 2), c) + P(lk(244, 130, 14, 252, 190, -2), c) + dome(c, 10, 96, 150) + FR.wolf(c)],
-  ["mullet", "Mullet Keren", "rare", (c = "#5b3a24") => P("M150 128 C146 160 148 190 158 214 L172 206 C164 186 162 160 164 134Z", c) + P("M250 128 C254 160 252 190 242 214 L228 206 C236 186 238 160 236 134Z", c) + dome(c, 7, 98, 140) + FR.acak(c)],
+  ["wolf", "Wolf Cut Berlapis", "rare", (c = "#3b2a20") => P(lk(149, 118, 14, 146, 172, 2), c) + P(lk(251, 118, 14, 254, 172, -2), c) + P(lk(154, 130, 10, 154, 184, 1), c) + P(lk(246, 130, 10, 246, 184, -1), c) + dome(c, 5, 96, 150) + FR.wolf(c)],
+  ["mullet", "Mullet Keren", "rare", (c = "#5b3a24") => P("M150 128 C146 160 148 188 156 206 L166 200 C160 184 158 160 158 134Z", c) + P("M250 128 C254 160 252 188 244 206 L234 200 C240 184 242 160 242 134Z", c) + dome(c, 7, 98, 140) + FR.acak(c)],
   ["undercut", "Undercut Slick Back", "uncommon", (c = "#1a1008") => sideFade(c) + P("M150 104 C146 70 168 48 200 46 C236 44 258 66 252 104 C246 92 236 86 222 84 C206 82 188 86 176 92 C164 96 156 100 150 104Z", c) + line("M168 64 C186 56 210 54 236 64 M164 76 C186 66 214 64 244 76 M170 88 C190 78 212 76 240 86", "#ffffff22", 2)],
   ["faux_hawk", "Faux Hawk Jabrik Tengah", "uncommon", (c = "#2a1810") => sideFade(c) + P("M160 100 L168 60 L178 76 L186 38 L196 64 L204 30 L212 64 L222 40 L226 76 L236 60 L240 100 C224 92 176 92 160 100Z", c)],
-  ["anime_hero", "Anime Hero Jabrik", "epic", (c = "#1f3a68") => P("M146 132 L118 100 L146 96 L124 66 L158 72 L150 40 L180 60 L190 26 L206 56 L226 28 L232 62 L262 44 L252 76 L284 72 L258 98 L286 106 L254 132 L249 132 C248 112 236 96 200 96 C164 96 152 112 151 132Z", c) + dome(c, 8, 96, 132) + FR.jabrik(c)],
-  ["gondrong", "Gondrong Belah Tengah", "rare", (c = "#24160e") => P("M148 112 C136 150 138 190 146 216 L170 210 C162 180 160 150 162 124Z", c) + P("M252 112 C264 150 262 190 254 216 L230 210 C238 180 240 150 238 124Z", c) + dome(c, 8, 96, 150) + FR.tengah(c)],
+  ["anime_hero", "Anime Hero Jabrik", "epic", (c = "#1f3a68") => P("M146 132 L132 104 L146 98 L134 72 L160 76 L158 48 L182 64 L192 38 L206 62 L222 40 L228 66 L250 52 L244 78 L268 76 L254 100 L268 106 L254 132 L249 132 C248 112 236 96 200 96 C164 96 152 112 151 132Z", c) + dome(c, 8, 96, 132) + FR.jabrik(c)],
+  ["gondrong", "Gondrong Belah Tengah", "rare", (c = "#24160e") => P("M148 112 C140 150 142 186 148 208 L160 204 C156 180 154 150 156 124Z", c) + P("M252 112 C260 150 258 186 252 208 L240 204 C244 180 246 150 244 124Z", c) + dome(c, 8, 96, 150) + FR.tengah(c)],
   ["samurai", "Samurai Topknot", "epic", (c = "#14100c") => `<ellipse cx="200" cy="44" rx="16" ry="13" fill="${c}"/>` + P("M188 54 L212 54 L210 64 L190 64Z", c) + dome(c, 3, 100, 138) + P(lk(168, 86, 10, 158, 150, 6), c, 1) + P(lk(232, 86, 10, 242, 150, -6), c, 1) + `<rect x="190" y="50" width="20" height="5" rx="2" fill="#dc2626"/>`],
   ["keriting", "Keriting Kriwil", "uncommon", (c = "#2b1a12") => [[156, 96], [168, 78], [186, 66], [206, 62], [226, 68], [242, 82], [250, 100], [150, 116], [252, 120]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="${c}"/>`).join("") + dome(c, 6, 100, 132) + [[164, 104], [182, 98], [200, 96], [218, 98], [236, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${c}" data-fr="1"/>`).join("")],
-  ["afro", "Afro Hip Hop", "rare", (c = "#1a0f0a") => P("M140 146 C96 124 98 34 200 20 C302 34 304 124 260 146 L251 140 C250 112 238 96 200 96 C162 96 150 112 149 140Z", c) + [150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 30].map(a => { const t = a * Math.PI / 180; return `<circle cx="${r1(200 + 84 * Math.cos(t))}" cy="${r1(84 + 60 * Math.sin(t))}" r="15" fill="${c}"/>`; }).join("") + F(c, [[164, 92, 22, 158, 112, 2], [184, 90, 22, 182, 108], [204, 90, 22, 206, 108], [224, 90, 22, 230, 110], [242, 94, 18, 246, 114, -2]])],
-  ["dreadlock", "Dreadlocks Rasta", "epic", (c = "#2b1a12") => [146, 156, 166, 234, 244, 254].map((x, i) => `<rect x="${x - 5}" y="104" width="10" height="${96 + (i % 3) * 14}" rx="5" fill="${c}"/>`).join("") + dome(c, 8, 98, 136) + [160, 174, 188, 212, 226, 240].map((x, i) => `<rect x="${x - 4}" y="84" width="8" height="${30 + (i % 2) * 8}" rx="4" fill="${c}" data-fr="1"/>`).join("") + [[146, 186], [166, 170], [244, 196], [234, 176]].map(([x, y]) => `<rect x="${x - 6}" y="${y}" width="12" height="5" rx="2" fill="#f59e0b"/>`).join("")],
+  ["afro", "Afro Hip Hop", "rare", (c = "#1a0f0a") => P("M142 140 C110 122 112 42 200 30 C288 42 290 122 258 140 L251 138 C250 112 238 96 200 96 C162 96 150 112 149 140Z", c) + [150, 175, 200, 225, 250, 275, 300, 325, 350, 375, 30].map(a => { const t = a * Math.PI / 180; return `<circle cx="${r1(200 + 70 * Math.cos(t))}" cy="${r1(86 + 52 * Math.sin(t))}" r="13" fill="${c}"/>`; }).join("") + F(c, [[164, 92, 22, 158, 112, 2], [184, 90, 22, 182, 108], [204, 90, 22, 206, 108], [224, 90, 22, 230, 110], [242, 94, 18, 246, 114, -2]])],
+  ["dreadlock", "Dreadlocks Rasta", "epic", (c = "#2b1a12") => [143, 151, 249, 257].map((x, i) => `<rect x="${x - 5}" y="104" width="10" height="${84 + (i % 2) * 12}" rx="5" fill="${c}"/>`).join("") + dome(c, 8, 98, 136) + [164, 178, 192, 208, 222, 236].map((x, i) => `<rect x="${x - 4}" y="84" width="8" height="${24 + (i % 2) * 6}" rx="4" fill="${c}" data-fr="1"/>`).join("") + [[143, 168], [151, 180], [249, 176], [257, 166]].map(([x, y]) => `<rect x="${x - 6}" y="${y}" width="12" height="5" rx="2" fill="#f59e0b"/>`).join("")],
   ["cepak", "Cepak Tentara (Crew Cut)", "common", (c = "#2a1810") => P("M148 112 C146 80 166 62 200 60 C234 62 254 80 252 112 C246 102 236 96 222 95 L200 94 L178 95 C164 96 154 102 148 112Z", c) + sideFade(c)],
-  ["emo", "Emo Poni Panjang", "rare", (c = "#111827") => P(lk(150, 120, 18, 142, 172, 4), c) + P(lk(250, 120, 18, 258, 172, -4), c) + dome(c, 8, 96, 150) + FR.emo(c)],
+  ["emo", "Emo Poni Panjang", "rare", (c = "#111827") => P(lk(150, 120, 14, 148, 170, 2), c) + P(lk(250, 120, 14, 252, 170, -2), c) + dome(c, 8, 96, 150) + FR.emo(c)],
 ];
 
 /* daftar poni cowok untuk slot "poni" */
@@ -108,10 +109,10 @@ const OUT = [
   ["koboi_rompi", "Kemeja Koboi + Rompi Kulit", "rare", () => plaid("#b91c1c", "#1f2937", "#450a0a") + `<path d="M135 202 Q150 196 178 196 L192 262 L184 342 L132 342 Z" fill="#7c4a21" stroke="#3d2410" stroke-width="2"/><path d="M265 202 Q250 196 222 196 L208 262 L216 342 L268 342 Z" fill="#7c4a21" stroke="#3d2410" stroke-width="2"/><path d="M142 282 h30 M228 282 h30" stroke="#d6a363" stroke-width="2" stroke-dasharray="3 3"/>` + star5(160, 250, 10, "#facc15", "#a16207")],
   ["koboi_denim", "Kemeja Denim Koboi + Bandana", "uncommon", () => base("#3b6ea5", "#1e3a5f") + `<path d="M135 214 Q168 226 200 218 Q232 226 265 214" fill="none" stroke="#bfdbfe" stroke-width="2" stroke-dasharray="4 3"/>` + btn([236, 262, 288, 314], "#e5e7eb", 200, 2.2) + `<path d="M176 194 Q200 206 224 194 L216 214 L200 232 L184 214Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6"/><g fill="#fff"><circle cx="192" cy="208" r="1.6"/><circle cx="208" cy="208" r="1.6"/><circle cx="200" cy="220" r="1.6"/></g>`],
   ["koboi_suede", "Jaket Suede Rumbai Koboi", "epic", () => base("#c08a50", "#7c4a21") + `<path d="M180 196 L200 222 L220 196" fill="#f8fafc"/><path d="M200 222 V342" stroke="#7c4a21" stroke-width="2"/>` + [0, 1].map(k => { let f = ""; for (let i = 0; i < 9; i++) { const x = k ? 214 + i * 6 : 140 + i * 6; f += `<path d="M${x} 238 l-2 18" stroke="#a0703c" stroke-width="2.4"/>`; } return f; }).join("") + `<path d="M138 236 H190 M210 236 H262" stroke="#7c4a21" stroke-width="3"/>` + star5(234, 270, 7, "#e5e7eb", "#9ca3af")],
-  ["koboi_poncho", "Poncho Koboi Gurun", "rare", () => base("#f5e6c8", "#a8854a") + `<path d="M120 214 Q200 176 280 214 L268 300 L200 318 L132 300Z" fill="#b45309" stroke="#78350f" stroke-width="2"/><path d="M128 246 L272 246 M130 270 L270 270" stroke="#fde68a" stroke-width="5"/><path d="M130 258 L270 258" stroke="#166534" stroke-width="3"/><path d="M180 196 Q200 210 220 196" fill="none" stroke="#78350f" stroke-width="3"/>`],
+  ["koboi_poncho", "Poncho Koboi Gurun", "rare", () => base("#f5e6c8", "#a8854a") + `<path d="M134 204 Q200 182 266 204 L268 300 L200 318 L132 300Z" fill="#b45309" stroke="#78350f" stroke-width="2"/><path d="M133 246 L267 246 M133 270 L267 270" stroke="#fde68a" stroke-width="5"/><path d="M133 258 L267 258" stroke="#166534" stroke-width="3"/><path d="M180 196 Q200 210 220 196" fill="none" stroke="#78350f" stroke-width="3"/>`],
   /* --- HIP HOP --- */
-  ["hiphop_jersey", "Jersey Basket Oversize #23", "uncommon", () => base(SK, "#00000000") + `<path d="M156 198 Q200 230 244 198 L262 208 Q258 236 272 254 L276 350 L124 350 L128 254 Q142 236 138 208Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M156 198 Q200 230 244 198" fill="none" stroke="#fde047" stroke-width="5"/><path d="M138 208 Q142 236 128 254 M262 208 Q258 236 272 254" fill="none" stroke="#fde047" stroke-width="4"/><text x="200" y="300" text-anchor="middle" font-size="44" font-weight="900" fill="#fff" stroke="#7f1d1d" stroke-width="2" font-family="Arial,sans-serif">23</text>`],
-  ["hiphop_rantai", "Kaos Oversize + Rantai Emas", "rare", () => base("#111827", "#000") + `<path d="M128 330 L272 330 L274 352 L126 352Z" fill="#111827"/><path d="M174 198 Q200 268 226 198" fill="none" stroke="#facc15" stroke-width="5" stroke-dasharray="5 2"/><circle cx="200" cy="270" r="15" fill="#facc15" stroke="#a16207" stroke-width="2.4"/>` + star5(200, 270, 9, "#fef9c3")],
+  ["hiphop_jersey", "Jersey Basket Oversize #23", "uncommon", () => base(SK, "#00000000") + `<path d="M160 198 Q200 228 240 198 L252 204 Q252 232 266 250 L269 345 L131 345 L134 250 Q148 232 148 204Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M160 198 Q200 228 240 198" fill="none" stroke="#fde047" stroke-width="5"/><path d="M148 204 Q148 232 134 250 M252 204 Q252 232 266 250" fill="none" stroke="#fde047" stroke-width="4"/><text x="200" y="300" text-anchor="middle" font-size="44" font-weight="900" fill="#fff" stroke="#7f1d1d" stroke-width="2" font-family="Arial,sans-serif">23</text>`],
+  ["hiphop_rantai", "Kaos Oversize + Rantai Emas", "rare", () => base("#111827", "#000") + `<path d="M174 198 Q200 268 226 198" fill="none" stroke="#facc15" stroke-width="5" stroke-dasharray="5 2"/><circle cx="200" cy="270" r="15" fill="#facc15" stroke="#a16207" stroke-width="2.4"/>` + star5(200, 270, 9, "#fef9c3")],
   ["hiphop_hoodie", "Hoodie Graffiti Oversize", "rare", () => base("#7c3aed", "#4c1d95") + `<path d="M160 200 Q200 150 240 200 Q230 190 200 190 Q170 190 160 200 Z" fill="#4c1d95"/><path d="M190 204 V240 M210 204 V240" stroke="#e5e7eb" stroke-width="2.4"/><path d="M150 252 Q172 236 190 256 Q210 236 232 252 Q246 262 240 276 L156 276 Q144 266 150 252Z" fill="#22d3ee"/><path d="M162 276 v14 M184 276 v20 M210 276 v10 M232 276 v16" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><text x="196" y="270" text-anchor="middle" font-size="16" font-weight="900" fill="#f472b6" font-family="Arial,sans-serif" transform="rotate(-6 196 266)">YO!</text><path d="M160 300 L240 300 L234 330 L166 330 Z" fill="#4c1d95" opacity=".6"/>`],
   ["hiphop_varsity", "Jaket Varsity Letterman", "rare", () => base("#f8fafc", "#94a3b8", "#1d4ed8") + `<path d="M182 196 Q200 210 218 196" fill="none" stroke="#fde047" stroke-width="5"/><path d="M131 336 H269" stroke="#fde047" stroke-width="7"/><path d="M200 200 V336" stroke="#1e3a8a" stroke-width="2"/>` + btn([230, 256, 282, 308], "#f8fafc", 200, 3) + `<text x="166" y="262" text-anchor="middle" font-size="30" font-weight="900" fill="#fde047" stroke="#f8fafc" stroke-width="1.6" font-family="Georgia,serif">S</text>`],
   ["hiphop_tracksuit", "Tracksuit Retro Hijau", "uncommon", () => base("#15803d", "#14532d") + `<path d="M200 196 V345" stroke="#e5e7eb" stroke-width="3"/><path d="M180 196 L200 212 L220 196" fill="none" stroke="#f8fafc" stroke-width="4"/><path d="M138 214 L134 340 M262 214 L266 340" stroke="#f8fafc" stroke-width="5"/><path d="M144 214 L140 340 M256 214 L260 340" stroke="#f8fafc" stroke-width="2"/>`],
@@ -140,16 +141,16 @@ function bootcut(o) {
 const BUCKLE = `<ellipse cx="200" cy="340" rx="13" ry="8" fill="#facc15" stroke="#a16207" stroke-width="1.6"/>` + star5(200, 340, 5, "#fef3c7");
 function baggy(o) {   // celana hip hop gombrong, melorot (karet boxer kelihatan)
   const { c, d = "#00000066", box = "#ef4444", st = "" } = o;
-  let s = `<rect x="160" y="328" width="80" height="12" rx="3" fill="${box}" stroke="#00000044" stroke-width="1"/><path d="M162 330 H238" stroke="#fff" stroke-width="1.6" opacity=".7"/>`;
-  s += `<path d="M158 338 H242 L246 380 L244 458 L203 458 L200 384 L197 458 L156 458 L154 380 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/>`;
-  s += `<path d="M162 404 q16 6 32 0 M206 404 q16 6 32 0 M162 432 q16 6 32 0 M206 432 q16 6 32 0" stroke="${d}" stroke-width="1.4" fill="none" opacity=".6"/>`;
-  if (st === "cargo") s += `<rect x="156" y="386" width="20" height="24" rx="3" fill="${d}" opacity=".35"/><rect x="224" y="386" width="20" height="24" rx="3" fill="${d}" opacity=".35"/>`;
+  let s = `<rect x="164" y="330" width="72" height="10" rx="3" fill="${box}" stroke="#00000044" stroke-width="1"/><path d="M166 332 H234" stroke="#fff" stroke-width="1.6" opacity=".7"/>`;
+  s += `<path d="M163 338 H237 L239 380 L238 456 L202 456 L200 384 L198 456 L162 456 L161 380 Z" fill="${c}" stroke="${d}" stroke-width="1.8"/>`;
+  s += `<path d="M166 404 q14 5 28 0 M206 404 q14 5 28 0 M166 432 q14 5 28 0 M206 432 q14 5 28 0 M166 448 q14 4 28 0 M206 448 q14 4 28 0" stroke="${d}" stroke-width="1.4" fill="none" opacity=".6"/>`;
+  if (st === "cargo") s += `<rect x="164" y="386" width="18" height="22" rx="3" fill="${d}" opacity=".35"/><rect x="218" y="386" width="18" height="22" rx="3" fill="${d}" opacity=".35"/>`;
   return s;
 }
 function cargo(o) {   // kargo taktis: kantong besar + tali
   const { c, d = "#00000066", c2 } = o;
-  let s = pants({ c, d, w: 4, st: c2 ? "camo" : "", c2 });
-  s += `<rect x="160" y="384" width="26" height="28" rx="3" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M160 392 h26" stroke="${d}" stroke-width="1.6"/><rect x="214" y="384" width="26" height="28" rx="3" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M214 392 h26" stroke="${d}" stroke-width="1.6"/>`;
+  let s = pants({ c, d, w: 1, st: c2 ? "camo" : "", c2 });
+  s += `<rect x="166" y="384" width="22" height="26" rx="3" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M166 392 h22" stroke="${d}" stroke-width="1.6"/><rect x="212" y="384" width="22" height="26" rx="3" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M212 392 h22" stroke="${d}" stroke-width="1.6"/>`;
   s += `<path d="M163 444 H197 M203 444 H237" stroke="${d}" stroke-width="3"/>`;
   return s;
 }
@@ -207,80 +208,15 @@ const ACC = [
   ["headband_sport", "Headband Sport Putih", "common", () => `<path d="M148 98 Q200 84 252 98 L252 110 Q200 96 148 110Z" fill="#f8fafc" stroke="#d1d5db" stroke-width="1.4"/><path d="M148 102 Q200 88 252 102" stroke="#dc2626" stroke-width="2" fill="none"/>`],
 ];
 
-/* ======================= TIPE BADAN (OTOT) — hanya terlihat saat lepas baju ======================= */
+/* ======================= TIPE BADAN (OTOT) — badan, lengan & tato ada di character-tato.js ======================= */
 const OTOT = [
   ["atletis", "Badan Atletis", "rare", 1, 8000, 5],
   ["kekar", "Badan Kekar Sixpack", "epic", 2, 20000, 15],
   ["gym", "Badan Berotot Gym", "legendary", 3, 36000, 30],
   ["binaraga", "Badan Binaraga Raksasa 💪", "mythic", 4, 50000, 45],
 ];
-const SHD = `stroke="#8b4a2b" stroke-opacity=".38" fill="none" stroke-linecap="round"`;
-/* torso telanjang dada; m = level otot 0..4 */
-export function badanTorso(m = 0, celana = false) {
-  const sw = 66 + m * 5, wa = 52 - m, X = (v) => r1(200 + v), Y = (v) => r1(200 - v);
-  let s = `<path d="${TORSO}" fill="${SK}" fill-opacity="0"/>`;   // dibaca weapon-anim → lengan warna kulit
-  s += `<path d="${SLV_L}" fill="${SK}"/><path d="${SLV_R}" fill="${SK}"/>${HANDS}`;   // lengan statis (bila memegang item non-animasi)
-  s += `<path d="M${Y(sw)} 206 Q200 188 ${X(sw)} 206 C${X(sw + 4)} 252 ${X(wa + 6)} 292 ${X(wa)} 342 L${Y(wa)} 342 C${Y(wa + 6)} 292 ${Y(sw + 4)} 252 ${Y(sw)} 206Z" fill="${SK}" stroke="#c48b62" stroke-width="1.6"/>`;
-  if (m >= 2) s += `<path d="M186 196 Q170 204 ${Y(sw - 6)} 210 M214 196 Q230 204 ${X(sw - 6)} 210" ${SHD} stroke-width="2"/>`;   // trapezius
-  s += `<path d="M176 204 Q188 212 198 206 M224 204 Q212 212 202 206" ${SHD} stroke-width="1.6"/>`;   // tulang selangka
-  if (m === 0) s += `<path d="M168 246 Q184 254 196 248 M232 246 Q216 254 204 248" ${SHD} stroke-width="1.6"/>`;
-  else {
-    const pw = 26 + m * 4, ph = 236 + m * 4;
-    s += `<path d="M200 220 C188 216 ${200 - pw} 218 ${200 - pw - 4} 230 C${200 - pw} ${ph + 10} 186 ${ph + 14} 200 ${ph + 6}Z M200 220 C212 216 ${200 + pw} 218 ${200 + pw + 4} 230 C${200 + pw} ${ph + 10} 214 ${ph + 14} 200 ${ph + 6}Z" fill="#8b4a2b" fill-opacity="${.06 + m * .025}" ${SHD} stroke-width="2"/>`;
-    const rows = Math.min(4, m + 1), y0 = ph + 16, rh = (334 - y0) / (rows + .3);
-    for (let i = 0; i < rows; i++) { const y = r1(y0 + i * rh), hh = r1(rh - 4), w = 15 - i; s += `<rect x="${200 - w - 2}" y="${y}" width="${w}" height="${hh}" rx="5" fill="#8b4a2b" fill-opacity="${.05 + m * .02}" ${SHD} stroke-width="1.5"/><rect x="202" y="${y}" width="${w}" height="${hh}" rx="5" fill="#8b4a2b" fill-opacity="${.05 + m * .02}" ${SHD} stroke-width="1.5"/>`; }
-    if (m >= 2) s += `<path d="M${Y(wa + 8)} 292 Q${Y(wa - 6)} 320 182 338 M${X(wa + 8)} 292 Q${X(wa - 6)} 320 218 338" ${SHD} stroke-width="2"/>`;   // garis V
-    if (m >= 3) s += `<path d="M${Y(sw - 4)} 254 l10 4 M${Y(sw - 2)} 266 l10 4 M${Y(sw - 4)} 278 l10 4 M${X(sw - 4)} 254 l-10 4 M${X(sw - 2)} 266 l-10 4 M${X(sw - 4)} 278 l-10 4" ${SHD} stroke-width="1.6"/>`;
-  }
-  if (m < 3) s += `<ellipse cx="200" cy="326" rx="2.4" ry="3.4" fill="#8b4a2b" fill-opacity=".45"/>`;
-  s += `<path d="M${Y(sw - 10)} 214 Q200 200 ${X(sw - 10)} 214" stroke="#fff" stroke-opacity=".18" stroke-width="6" fill="none"/>`;   // kilau bahu
-  if (!celana) s += `<rect x="160" y="334" width="80" height="12" rx="3" fill="#f7f8fc" stroke="#c7cde0" stroke-width="2"/>`;   // karet celana putih bawaan
-  return s;
-}
-/* lengan (pose istirahat) — sama dengan restArms di weapon-anim: bahu (146,218)/(254,218) → tangan (140,322)/(260,322) */
-const ARM = { L: [[146, 218], [127, 284], [140, 322]], R: [[254, 218], [273, 284], [260, 322]] };
-export function armPt(side, t) { const [a, b, c] = ARM[side], u = 1 - t; const x = u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], y = u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]; const dx = 2 * u * (b[0] - a[0]) + 2 * t * (c[0] - b[0]), dy = 2 * u * (b[1] - a[1]) + 2 * t * (c[1] - b[1]); return [r1(x), r1(y), r1(Math.atan2(dy, dx) * 180 / Math.PI - 90)]; }
-const onArm = (side, t, inner, s = 1) => { const [x, y, a] = armPt(side, t); return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${side === "R" ? -s : s} ${s})">${inner}</g>`; };
-export function badanLengan(m = 0, skin = SK) {
-  if (m <= 0) return "";
-  const W = 18 + m * 3, st = "#c48b62";
-  let out = "", isi = "", garis = "";
-  for (const k of ["L", "R"]) {
-    const [a, b, c] = ARM[k], d = `M${a[0]} ${a[1]} Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`, o = k === "L" ? -1 : 1;
-    const [bx, by, ba] = armPt(k, .38), [sx, sy] = armPt(k, .05), [ex, ey] = armPt(k, .64);
-    const bulge = { cx: r1(bx + o * (2 + m * 1.2)), cy: by, rx: r1(W / 2 + m * .6), ry: 13 + m * 2 }, delt = { cx: r1(sx + o * 3), cy: r1(sy + 6), rx: r1(W / 2 + 2 + m * .5), ry: 12 + m * 1.5 };
-    const el = (e, f, g = 0) => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${r1(e.rx + g)}" ry="${r1(e.ry + g)}" fill="${f}" transform="rotate(${ba} ${e.cx} ${e.cy})"/>`;
-    out += `<path d="${d}" stroke="${st}" stroke-width="${W + 3}" fill="none" stroke-linecap="round"/>` + el(bulge, st, 1.5) + el(delt, st, 1.5);
-    isi += `<path d="${d}" stroke="${skin}" stroke-width="${W}" fill="none" stroke-linecap="round"/>` + el(bulge, skin) + el(delt, skin);
-    garis += `<path d="M${r1(delt.cx - o * 4)} ${r1(delt.cy + delt.ry - 3)} q${o * 8} 4 ${o * 14} -2" ${SHD} stroke-width="1.5"/>`;   // batas bahu-lengan
-    garis += `<path d="M${r1(bulge.cx - o * (bulge.rx - 3))} ${r1(by - 6)} q${-o * 3} 8 0 14" ${SHD} stroke-width="1.3"/>`;
-    garis += `<path d="M${r1(ex - 6)} ${ey} q6 3 12 0" ${SHD} stroke-width="1.4"/>`;   // siku
-    if (m >= 4) garis += onArm(k, .78, `<path d="M-3 -10 q4 6 0 10 q-3 5 2 10 M3 -6 q2 5 -1 9" stroke="#7aa2c8" stroke-opacity=".6" stroke-width="1.3" fill="none"/>`);   // urat
-    garis += `<circle cx="${c[0]}" cy="326" r="${11 + Math.floor(m / 2)}" fill="${skin}" stroke="${st}" stroke-width="1.2"/>`;
-  }
-  return out + isi + garis;
-}
+export { badanTorso, badanLengan };
 
-/* ======================= TATO (berwarna, tanpa hitam) — hanya terlihat saat lepas baju ======================= */
-const leaf = (x, y, a, c) => `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="5" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`;
-const rose = (x, y, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e11d48" stroke="#9f1239" stroke-width="1.2"/><path d="M${x - r * .5} ${y} q${r * .5} ${-r * .6} ${r} 0 q${-r * .5} ${r * .5} ${-r} 0" stroke="#fecdd3" stroke-width="1.2" fill="none"/>` + leaf(x - r, y + r, -50, "#16a34a") + leaf(x + r, y + r, 50, "#16a34a");
-const DRAGON_BODY = (c, d, s = 1) => `<path d="M0 0 C-20 -30 30 -40 22 -70 C14 -96 -30 -88 -24 -120" stroke="${d}" stroke-width="${15 * s}" fill="none" stroke-linecap="round"/><path d="M0 0 C-20 -30 30 -40 22 -70 C14 -96 -30 -88 -24 -120" stroke="${c}" stroke-width="${11 * s}" fill="none" stroke-linecap="round"/><path d="M0 0 C-20 -30 30 -40 22 -70 C14 -96 -30 -88 -24 -120" stroke="#fef08a" stroke-width="${2 * s}" stroke-dasharray="3 5" fill="none"/>`;
-const dragonHead = (x, y, c, d, flip = 1) => `<g transform="translate(${x} ${y}) scale(${flip} 1)"><path d="M-10 -4 Q4 -16 20 -8 L28 -10 L22 -2 L30 2 L18 4 Q6 12 -10 6Z" fill="${c}" stroke="${d}" stroke-width="1.6"/><circle cx="10" cy="-6" r="2.2" fill="#fde047"/><path d="M-6 -6 l-10 -10 M-2 -8 l-6 -14" stroke="${d}" stroke-width="2"/><path d="M26 2 q10 4 14 -4" stroke="#f97316" stroke-width="2" fill="none"/></g>`;
-const TATO = [
-  ["bintang_tangan", "Tato Bintang Kecil di Tangan", "common", { arm: () => onArm("L", .92, star5(0, 0, 5, "#38bdf8", "#0369a1")) + onArm("R", .92, star5(0, 0, 5, "#38bdf8", "#0369a1")) }],
-  ["mawar_tangan", "Tato Mawar Kecil di Tangan", "common", { arm: () => onArm("R", .9, rose(0, 0, 5)) }],
-  ["petir_tangan", "Tato Petir di Pergelangan", "common", { arm: () => onArm("L", .86, `<path d="M-2 -9 L4 -2 L-1 0 L3 9 L-5 0 L0 -2Z" fill="#facc15" stroke="#a16207" stroke-width="1"/>`) }],
-  ["kanji_lengan", "Tato Kanji 力 (Kekuatan) di Lengan", "uncommon", { arm: () => onArm("L", .42, `<text x="0" y="6" text-anchor="middle" font-size="17" font-weight="900" fill="#dc2626" stroke="#7f1d1d" stroke-width=".8" font-family="serif">力</text>`) }],
-  ["tribal_biru", "Tato Tribal Biru di Lengan", "uncommon", { arm: () => onArm("R", .34, `<path d="M-8 -16 Q0 -6 -6 4 Q2 0 8 8 Q0 10 -8 18 Q-2 8 -10 2 Q-2 -2 -8 -16Z M4 -18 Q10 -10 6 -4 Q2 -10 4 -18Z" fill="#0891b2" stroke="#155e75" stroke-width="1"/>`) }],
-  ["kalajengking", "Tato Kalajengking Ungu", "uncommon", { arm: () => onArm("L", .7, `<ellipse cx="0" cy="2" rx="4" ry="6" fill="#8b5cf6"/><path d="M0 -4 q8 -6 4 -14 q-2 -4 -6 -2" stroke="#8b5cf6" stroke-width="2.6" fill="none"/><path d="M-4 0 l-6 -4 M-4 3 l-6 0 M-4 6 l-6 4 M4 0 l6 -4 M4 3 l6 0 M4 6 l6 4" stroke="#6d28d9" stroke-width="1.4"/><path d="M-2 8 l-4 6 M2 8 l4 6" stroke="#6d28d9" stroke-width="2"/>`) }],
-  ["sakura_bahu", "Tato Ranting Sakura di Bahu", "rare", { chest: () => `<path d="M150 212 Q172 230 188 226 M164 222 Q168 236 178 240" stroke="#9a3412" stroke-width="2.4" fill="none"/>` + [[156, 214], [176, 228], [188, 224], [178, 242], [164, 230]].map(([x, y]) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-3.6" rx="2.4" ry="3.6" fill="#f9a8d4" stroke="#db2777" stroke-width=".6" transform="rotate(${a})"/>`).join("")}<circle r="1.4" fill="#facc15"/></g>`).join(""), arm: () => onArm("L", .2, `<g>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f9a8d4" stroke="#db2777" stroke-width=".6" transform="rotate(${a})"/>`).join("")}<circle r="1.6" fill="#facc15"/></g>`) }],
-  ["koi", "Tato Ikan Koi di Lengan", "rare", { arm: () => onArm("R", .5, `<path d="M0 -20 Q10 -10 6 4 Q4 12 0 16 Q-4 12 -6 4 Q-10 -10 0 -20Z" fill="#fb923c" stroke="#c2410c" stroke-width="1.2"/><circle cx="-2" cy="-10" r="3" fill="#f8fafc"/><circle cx="3" cy="0" r="2.6" fill="#f8fafc"/><path d="M0 16 l-6 8 l6 -3 l6 3Z" fill="#fb923c" stroke="#c2410c" stroke-width="1"/><circle cx="-2" cy="-16" r="1" fill="#1e3a8a"/>`, 1.1) + onArm("R", .78, `<path d="M-9 0 q4 -6 9 0 t9 0 M-9 6 q4 -6 9 0 t9 0" stroke="#38bdf8" stroke-width="2" fill="none"/>`) }],
-  ["sayap_dada", "Tato Sayap di Dada", "rare", { chest: () => [-1, 1].map(o => `<g transform="translate(200 236) scale(${o} 1)">${[0, 1, 2, 3].map(i => `<path d="M8 ${i * 5} Q${30 + i * 4} ${-10 + i * 6} ${50 - i * 6} ${-4 + i * 10} Q${30} ${4 + i * 6} 8 ${6 + i * 5}Z" fill="#7dd3fc" fill-opacity=".85" stroke="#0369a1" stroke-width="1"/>`).join("")}</g>`).join("") + `<circle cx="200" cy="240" r="5" fill="#facc15" stroke="#a16207" stroke-width="1"/>` }],
-  ["harimau", "Tato Harimau Oranye di Dada", "epic", { chest: () => `<g transform="translate(200 262)"><path d="M-30 -20 L-24 -38 L-12 -26 Q0 -30 12 -26 L24 -38 L30 -20 Q36 0 22 18 Q0 32 -22 18 Q-36 0 -30 -20Z" fill="#fb923c" stroke="#c2410c" stroke-width="2"/><path d="M-26 -10 l10 4 M-28 0 l12 2 M26 -10 l-10 4 M28 0 l-12 2 M-4 -24 l4 8 l4 -8" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="-11" cy="-8" rx="5" ry="3.4" fill="#fef08a"/><ellipse cx="11" cy="-8" rx="5" ry="3.4" fill="#fef08a"/><circle cx="-11" cy="-8" r="1.8" fill="#15803d"/><circle cx="11" cy="-8" r="1.8" fill="#15803d"/><path d="M-12 8 Q0 18 12 8 Q0 12 -12 8Z" fill="#fef3c7" stroke="#c2410c" stroke-width="1"/><path d="M-4 4 L4 4 L0 9Z" fill="#e11d48"/></g>` }],
-  ["phoenix", "Tato Phoenix Api di Dada", "epic", { chest: () => `<g transform="translate(200 258)"><path d="M0 -24 Q-40 -44 -62 -20 Q-38 -24 -26 -8 Q-50 -6 -58 14 Q-30 2 -12 8Z M0 -24 Q40 -44 62 -20 Q38 -24 26 -8 Q50 -6 58 14 Q30 2 12 8Z" fill="#f97316" stroke="#c2410c" stroke-width="1.6"/><path d="M0 -24 Q-30 -34 -46 -20 M0 -24 Q30 -34 46 -20" stroke="#fde047" stroke-width="2.4" fill="none"/><path d="M-8 -26 Q0 -40 8 -26 Q10 0 0 34 Q-10 0 -8 -26Z" fill="#facc15" stroke="#c2410c" stroke-width="1.4"/><path d="M0 34 Q-14 52 -6 66 M0 34 Q0 54 4 68 M0 34 Q14 52 10 64" stroke="#ef4444" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-30" r="2" fill="#dc2626"/></g>` }],
-  ["naga_hijau", "Tato Naga Hijau Melingkar", "legendary", { chest: () => `<g transform="translate(214 330) scale(.95)">${DRAGON_BODY("#22c55e", "#15803d")}</g>` + dragonHead(190, 216, "#22c55e", "#15803d", -1) + `<g fill="#fde047">${[[206, 300], [232, 268], [214, 236]].map(([x, y]) => `<path d="M${x} ${y} l3 -6 3 6Z"/>`).join("")}</g>`, arm: () => onArm("L", .3, `<path d="M0 -24 Q10 -10 0 0 Q-10 10 0 24" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 -24 Q10 -10 0 0 Q-10 10 0 24" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round"/>`) }],
-  ["naga_emas", "Tato Naga Emas-Merah Penuh", "mythic", { chest: () => `<g transform="translate(222 334)">${DRAGON_BODY("#facc15", "#b91c1c", 1.05)}</g><g transform="translate(178 334) scale(-1 1)">${DRAGON_BODY("#ef4444", "#7f1d1d", .9)}</g>` + dragonHead(196, 212, "#facc15", "#b91c1c", -1) + dragonHead(204, 222, "#ef4444", "#7f1d1d", 1) + `<circle cx="200" cy="262" r="9" fill="#fde047" stroke="#ea580c" stroke-width="2"><animate attributeName="r" values="8;10;8" dur="2s" repeatCount="indefinite"/></circle>`, arm: () => ["L", "R"].map(k => onArm(k, .32, `<path d="M0 -26 Q12 -12 0 0 Q-12 12 0 26" stroke="#b91c1c" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M0 -26 Q12 -12 0 0 Q-12 12 0 26" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round"/>`) + onArm(k, .74, `<path d="M-6 -8 L0 8 L6 -8" stroke="#f97316" stroke-width="3" fill="none"/>`)).join("") }],
-];
 export const COWOK = { HAIR, PONI, FR };
 const mkM = (o) => { Object.values(o).forEach(x => { x.g = "m"; }); return o; };
 export function extendCowok(C) {
@@ -292,7 +228,7 @@ export function extendCowok(C) {
   C.OTOT = { none: { nama: "Badan Biasa (default)", harga: 0, equipped_default: true, svg: null } };
   for (const [id, nama, rarity, m, harga, lv] of OTOT) C.OTOT["ot_" + id] = { nama, rarity, harga, unlock_lv: lv, m, g: "m", _rp: 1, svg: () => badanTorso(m) };
   C.TATO = { none: { nama: "Tanpa tato (default)", harga: 0, equipped_default: true, svg: null } };
-  Object.assign(C.TATO, mkM(build(TATO.map(([id, n, r, o]) => [id, n, r, () => (o.chest ? o.chest() : ""), { chest: o.chest, arm: o.arm }]), "tt_")));
+  Object.assign(C.TATO, mkM(build(TATO.map(([id, n, r, o]) => [id, n, r, () => badanTorso(0, true, o.chest ? o.chest(0) : ""), { chest: o.chest || null, arm: o.arm || null }]), "tt_")));
   const TLV = { common: 1, uncommon: 5, rare: 10, epic: 20, legendary: 30, mythic: 40 };   // tato lebih mudah dijangkau
   Object.values(C.TATO).forEach(x => { if (x.rarity) x.unlock_lv = TLV[x.rarity]; });
   const hair = build(HAIR, "mh_"); Object.values(hair).forEach(x => { x.tex = 1; });

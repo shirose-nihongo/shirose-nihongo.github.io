@@ -2,7 +2,7 @@
  * Progres: siswa/{uid}/login_reward/main {hari,last,pending}. Peti: 5 barang acak (belum dimiliki) → pilih 1 → masuk inventaris. */
 import { ITEMS } from "../cloudflare/gacha-items.js";
 import { PET } from "./character-pet.js?v=20261119u";
-import { CATALOG, DEFAULT_EQUIPPED, renderCharacter } from "./character.js?v=20261205a";
+import { CATALOG, DEFAULT_EQUIPPED, renderCharacter } from "./character.js?v=20261205b";
 /* gambar barang: karakter memakai barang itu (SVG animasi bawaan item + efek melayang/bersinar per kelangkaan) */
 const KAT_OF = {}; for (const [k, o] of Object.entries(CATALOG)) for (const id of Object.keys(o)) if (id !== "none") KAT_OF[id] = k;
 const ANIM = { item_tangan: "gaSwing", aura: "gaPulse", sayap: "gaFlap", aksesori: "gaBob", pakaian: "gaBob", celana: "gaBob", sepatu: "gaBob", rambut: "gaBob" };

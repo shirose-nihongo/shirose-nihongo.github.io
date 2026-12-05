@@ -1586,12 +1586,12 @@ html{overflow-x:hidden;}
 <script type="module">
 import { panduanRute, pilihPanduan } from "./js/panduan.js";
 window.pilihPanduan = pilihPanduan;
-import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261205a";
-import Chibi from "./js/chibi.js?v=20261205a";
+import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261205b";
+import Chibi from "./js/chibi.js?v=20261205b";
 window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
-import { allShopItems } from "./js/shop-seed.js?v=20261205a";
+import { allShopItems } from "./js/shop-seed.js?v=20261205b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
@@ -1616,7 +1616,7 @@ import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/de
 window.bukaPelajaran = async () => { if (await bolehPelajaran()) route("pelajaran"); else toast("Menu Pelajaran tidak tersedia untuk akunmu."); };
 window.bukaHafalan = window.bukaPelajaran;
 const GACHA_ON = false;   // gacha DIHAPUS (Nov 2026) — barang langka kini dari Peti Reward Login
-import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261205a";
+import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261205b";
 initJlpt(FB);
 initKana(FB);
 initSsw(FB);
