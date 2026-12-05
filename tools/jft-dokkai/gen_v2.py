@@ -447,20 +447,22 @@ import gen_more
 FAM += gen_more.build(globals())
 import gen_hard
 for _k, _f in gen_hard.build(globals()).items(): FAM[_k] = _f
+import gen_extra
+FAM += gen_extra.build(globals())   # indeks 38+
 
 # 12 slot tema TETAP (soal 39–50). Tiap Full Test punya susunan tema yang sama; isi pamfletnya beda (keluarga dirotasi per paket).
 SLOTS = [[0, 7, 19, 36],      # 39 poster/pengumuman jam, tanggal, sebab-akibat, acara, hari diskon
          [1, 15, 23, 28],     # 40 iklan toko, kupon, stiker diskon, batas beli
-         [2, 25, 20],         # 41 email / memo
-         [3, 30],             # 42 chat
-         [4, 5],              # 43 tabel obat / label alergi
-         [6, 32, 13, 29],     # 44 kelas, cara daftar, shift
-         [9, 12, 35],         # 45 harga, menu, tarif listrik
-         [10, 21, 22],        # 46 jadwal kereta, tiket, papan jadwal
+         [2, 25, 20, 47],         # 41 email / memo
+         [3, 30, 38, 39, 48],             # 42 chat
+         [4, 5, 45, 46],              # 43 tabel obat / label alergi
+         [6, 32, 13, 29, 44],     # 44 kelas, cara daftar, shift
+         [9, 12, 35, 40, 41, 42],         # 45 harga, menu, tarif listrik
+         [10, 21, 22, 43],        # 46 jadwal kereta, tiket, papan jadwal
          [11, 34, 18, 14],    # 47 sampah, pilah, aturan fasilitas, pinjam buku
          [8, 33],             # 48 paragraf & opini
          [16, 24, 26, 37],    # 49 ulasan, profil, hadiah, jual-beli
-         [31, 27, 17]]        # 50 pilih sesuai syarat: kamar, cuaca, resep
+         [31, 27, 17, 49, 50]]        # 50 pilih sesuai syarat: kamar, cuaca, resep
 
 def build_all(upto=45):
     """Kembalikan {ft_no: [12 soal]}; seed tetap. Slot tema sama di tiap paket, keluarga dirotasi, pamflet unik (kunci = isi fl+q; fl unik per paket)."""

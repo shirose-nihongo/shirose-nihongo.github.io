@@ -41,10 +41,13 @@ def q_listen(R, x):
     say = x['intro'] + '\n' + '\n'.join(f"{'男' if s == '男' else '女'}：{t}" for s, t in x['lines']) + '\n' + x['q']
     return {'sec': 'listening', 'q': x['q'], 'o': [o[0] for o in O], 'a': a, 'n': x['n'], 'ref': 'Shirose (orisinal)', 'say': say, 'emo': '🎧', 'lv': 'A2',
             'penjelasan': pj(x['n'], [(t, ar, ('Benar. ' if i == a else 'Salah: ') + kn) for i, (t, ar, kn) in enumerate(O)])}
+WB = {'verb': .26, 'part': .22, 'adj': .14, 'hand': .22, 'tn': .08, 'jita': .08}
 def bunpou(R, P, ptr, sec, tags, used):
+    byf = P
     while True:
-        x = P[ptr[0] % len(P)]; ptr[0] += 1
-        if x['tag'] in tags or x['q'] in used: continue
+        fam = R.choices(list(WB), list(WB.values()))[0]; L = byf[fam]
+        x = L[ptr[fam] % len(L)]; ptr[fam] += 1
+        if x['tag'] in tags or (x['q'] in used and ptr[fam] <= len(L)): continue
         tags.add(x['tag']); used.add(x['q'])
         y = copy.deepcopy(x); y['sec'] = sec; y.pop('tag', None); y['g'] = 'bunpou'; y['pre'] = 'Bunpou: pilih yang paling tepat untuk melengkapi kalimat.'; return y
 def susun(n0, n1):
@@ -52,7 +55,10 @@ def susun(n0, n1):
     ids = {f'ft{n:02d}' for n in range(n0, n1 + 1)}; T['paket'] = [p for p in T['paket'] if p['id'] not in ids]
     out, _ = gen_v2.build_all(n1 + 11)
     used = {q['q'] for p in T['paket'] for q in p['soal'] if q.get('g') == 'bunpou'}
-    P = gen_bunpou.pool(4000, seed=20261401)
+    big = gen_bunpou.pool(6000, seed=20261401); P = {}
+    for x in big: P.setdefault(gen_bunpou.fam_of(x), []).append(x)
+    for v in P.values(): random.Random(5).shuffle(v)
+    print('pool per fam', {k: len(v) for k, v in P.items()})
     hb = {w[0] for w in vocab_bank.BACA + vocab_bank.TULIS}
     usedw = set(hb)
     for p in T['paket']:
@@ -63,7 +69,7 @@ def susun(n0, n1):
     for n in range(n0, n1 + 1):
         k = n - 46; R = random.Random(n * 7919); b = (n - 46) * 3
         baca = [BA[(b + i) % len(BA)] for i in range(3)]; tulis = [TU[(b + i) % len(TU)] for i in range(3)]; isi = [vocab_bank.ISI[(b + i) % 15] for i in range(3)]
-        tags, ptr = set(), [R.randrange(len(P))]; vb = [bunpou(R, P, ptr, 'vocab', tags, used) for _ in range(3)]
+        tags, ptr = set(), {k: R.randrange(len(v)) for k, v in P.items()}; vb = [bunpou(R, P, ptr, 'vocab', tags, used) for _ in range(3)]
         V = [q_baca(R, baca[0]), q_tulis(R, tulis[0]), q_isi(R, isi[0]), vb[0], q_baca(R, baca[1]), q_tulis(R, tulis[1]), q_isi(R, isi[1]), vb[1], q_baca(R, baca[2]), q_tulis(R, tulis[2]), q_isi(R, isi[2]), vb[2]]
         kws = [q_kw(R, KWALL[(k * 7 + i) % len(KWALL)]) for i in range(7)]; cb = [bunpou(R, P, ptr, 'conv', tags, used) for _ in range(7)]
         C = [x for pr in zip(kws, cb) for x in pr]
