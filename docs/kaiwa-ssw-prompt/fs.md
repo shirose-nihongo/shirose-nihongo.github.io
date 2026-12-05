@@ -2,167 +2,167 @@
 
 Adegan fs01–fs60 (tema & dialog: `tools/kaiwa-ssw/src/`). Berkas grid: `fs-grid1` … `fs-grid15`.
 
-## fs-grid1 — fs01, fs02, fs03, fs04
+## fs-grid1 — fs01, fs02, fs03, fs04  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: staff opening the restaurant in the morning: wiping tables, placing menus, putting out a signboard outside
-top-right: waiter greeting a group of three customers at the entrance, bowing and showing them to a non-smoking table
-bottom-left: waiter taking an order at a table holding a handheld order device, customers pointing at a menu
-bottom-right: waiter placing a hot lunch set on the table, another waiter clearing empty plates from a neighboring table
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: staff opening the restaurant in the morning: wiping tables, placing menus, putting out a signboard outside. Situation: "Membuka restoran di pagi hari". Also draw these related items or actions clearly visible (as objects only, no text labels): buka toko, persiapan, meja, menu, handuk basah, papan nama.
+top-right: waiter greeting a group of three customers at the entrance, bowing and showing them to a non-smoking table. Situation: "Menyambut dan mengantar tamu ke meja". Also draw these related items or actions clearly visible (as objects only, no text labels): selamat datang, berapa orang, mengantar, tempat duduk, tempat duduk bebas rokok, mohon tunggu sebentar.
+bottom-left: waiter taking an order at a table holding a handheld order device, customers pointing at a menu. Situation: "Menerima pesanan". Also draw these related items or actions clearly visible (as objects only, no text labels): pesanan, sudah memutuskan?, paket makan siang, minuman, mengulangi, itu saja.
+bottom-right: waiter placing a hot lunch set on the table, another waiter clearing empty plates from a neighboring table. Situation: "Mengantar makanan dan merapikan meja". Also draw these related items or actions clearly visible (as objects only, no text labels): maaf menunggu, masakan, piring, membereskan, silakan nikmati, panas.
 ```
 
-## fs-grid2 — fs05, fs06, fs07, fs08
-
-```
-One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: cashier at register handling payment, giving change and a receipt to a customer, bowing
-top-right: cook in the kitchen washing vegetables and cutting them on a cutting board with a large knife
-bottom-left: customer telling the waiter about an egg allergy, the waiter checking with the chef and using a separate cutting board
-bottom-right: staff closing the restaurant: sweeping the floor, taking out trash, locking the door, saying goodbye
-```
-
-## fs-grid3 — fs09, fs10, fs11, fs12
+## fs-grid2 — fs05, fs06, fs07, fs08  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: restaurant staff in uniforms checking apron and head cover in a small staff room mirror, a manager checking nails
-top-right: restaurant staff standing in a line for morning briefing in front of a whiteboard menu with specials, manager speaking
-bottom-left: staff counting cash and coins in a cash drawer at a restaurant register before opening, a ledger beside
-bottom-right: waiter arranging chopsticks, glasses and small plates on a restaurant table, a basket of condiments
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: cashier at register handling payment, giving change and a receipt to a customer, bowing. Situation: "Menghitung dan menerima pembayaran". Also draw these related items or actions clearly visible (as objects only, no text labels): pembayaran/tagihan, kasir, total, uang kembalian, kwitansi, uang tunai.
+top-right: cook in the kitchen washing vegetables and cutting them on a cutting board with a large knife. Situation: "Di dapur: menyiapkan bahan dan memotong". Also draw these related items or actions clearly visible (as objects only, no text labels): dapur, pisau dapur, talenan, sayur, memotong, jangan sampai tangan teriris.
+bottom-left: customer telling the waiter about an egg allergy, the waiter checking with the chef and using a separate cutting board. Situation: "Higiene makanan dan alergi". Also draw these related items or actions clearly visible (as objects only, no text labels): higiene makanan, alergi, telur, pemakaian, pengecekan, talenan terpisah.
+bottom-right: staff closing the restaurant: sweeping the floor, taking out trash, locking the door, saying goodbye. Situation: "Tutup toko dan bersih-bersih". Also draw these related items or actions clearly visible (as objects only, no text labels): tutup toko, membereskan, membuang sampah, penjualan, mengunci pintu, terima kasih atas kerja kerasnya.
 ```
 
-## fs-grid4 — fs13, fs14, fs15, fs16
-
-```
-One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: host showing a waiting list sheet to a couple at a restaurant entrance, a few people sitting on a waiting bench
-top-right: waiter pointing at a menu photo while explaining to a customer, a plate of fried chicken displayed on the menu
-bottom-left: waiter checking a menu with a customer who is shaking his head at a pork dish, the waiter pointing at a fish dish instead
-bottom-right: waiter pouring tea from a pot into a customer's cup at a table, another customer raising a hand
-```
-
-## fs-grid5 — fs17, fs18, fs19, fs20
+## fs-grid3 — fs09, fs10, fs11, fs12  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: cashier splitting two bills for friends, customers holding a credit card and cash, a card terminal on the counter
-top-right: cashier handing over a paper bag of bento boxes to a customer at a takeout counter, chopsticks and a receipt on the bag
-bottom-left: staff at the counter holding a phone and writing in a reservation book, a calendar on the desk
-bottom-right: waiter placing a booster seat at a table for a family with a small child, a kids' meal tray displayed
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: restaurant staff in uniforms checking apron and head cover in a small staff room mirror, a manager checking nails. Situation: "Seragam dan kebersihan staf restoran". Also draw these related items or actions clearly visible (as objects only, no text labels): seragam, celemek, penutup kepala, kuku, cuci tangan.
+top-right: restaurant staff standing in a line for morning briefing in front of a whiteboard menu with specials, manager speaking. Situation: "Apel pagi dan membahas menu hari ini". Also draw these related items or actions clearly visible (as objects only, no text labels): apel pagi, rekomendasi hari ini, habis terjual, reservasi, rombongan.
+bottom-left: staff counting cash and coins in a cash drawer at a restaurant register before opening, a ledger beside. Situation: "Menyiapkan kasir dan uang kembalian". Also draw these related items or actions clearly visible (as objects only, no text labels): kasir, uang kembalian, uang kertas 1000 yen, uang receh, menghitung.
+bottom-right: waiter arranging chopsticks, glasses and small plates on a restaurant table, a basket of condiments. Situation: "Mengatur meja dan peralatan makan". Also draw these related items or actions clearly visible (as objects only, no text labels): sumpit, sendok, gelas, menata, sumpit sekali pakai.
 ```
 
-## fs-grid6 — fs21, fs22, fs23, fs24
-
-```
-One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: waiter bringing water to a pale-looking customer, a manager hurrying over, a phone in hand
-top-right: waiter bowing and removing the wrong dish from a customer's table, a manager bringing a dessert plate on a tray
-bottom-left: customer pointing at a bowl of soup with a hair, waiter apologizing and taking the bowl away, manager approaching
-bottom-right: waiter using a photo menu with a foreign customer who points at a dish, friendly gestures, a translation card on the table
-```
-
-## fs-grid7 — fs25, fs26, fs27, fs28
+## fs-grid4 — fs13, fs14, fs15, fs16  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: cook cutting onions finely on a cutting board while another peels carrots with a peeler in a restaurant kitchen
-top-right: cook stir-frying vegetables in a large wok over a flame, flames visible, other pans on the stove
-bottom-left: cook stirring a pot of miso soup with tofu, a rice cooker with steam nearby, small bowls lined up
-bottom-right: sushi chef slicing raw fish with a long knife on a wooden board behind a counter, small portions of vinegared rice on a tray
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: host showing a waiting list sheet to a couple at a restaurant entrance, a few people sitting on a waiting bench. Situation: "Menyambut tamu yang tidak punya reservasi". Also draw these related items or actions clearly visible (as objects only, no text labels): tanpa reservasi, penuh, menunggu, giliran, nama.
+top-right: waiter pointing at a menu photo while explaining to a customer, a plate of fried chicken displayed on the menu. Situation: "Menjelaskan menu dan rekomendasi". Also draw these related items or actions clearly visible (as objects only, no text labels): rekomendasi, populer, pedas, manis, porsi.
+bottom-left: waiter checking a menu with a customer who is shaking his head at a pork dish, the waiter pointing at a fish dish instead. Situation: "Melayani pelanggan yang tidak bisa makan makanan tertentu". Also draw these related items or actions clearly visible (as objects only, no text labels): tidak bisa makan, daging babi, vegetarian, bahan, masakan lain.
+bottom-right: waiter pouring tea from a pot into a customer's cup at a table, another customer raising a hand. Situation: "Mengisi air dan melayani tambahan". Also draw these related items or actions clearly visible (as objects only, no text labels): air putih, tambah, teh, menuang, kurang.
 ```
 
-## fs-grid8 — fs29, fs30, fs31, fs32
-
-```
-One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: ramen cook draining noodles from a boiling basket, arranging pork slices and green onions on a bowl of ramen
-top-right: cook frying shrimp and vegetable tempura in a deep pan, batter bowl nearby, draining rack with golden pieces
-bottom-left: cook decorating dessert plates with ice cream and fruit, a row of plates ready to be served, a fridge open behind
-bottom-right: bartender pouring draft beer into a glass at a tap and placing juice with ice on a tray, bottles on a shelf
-```
-
-## fs-grid9 — fs33, fs34, fs35, fs36
+## fs-grid5 — fs17, fs18, fs19, fs20  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: cook checking expiry labels on food containers in a restaurant fridge, a discard bin with expired items
-top-right: cook checking the temperature display of a large restaurant fridge and writing in a log on the door
-bottom-left: dishwasher staff loading a rack of plates into a commercial dishwasher, rinse spray at the sink, stacks of clean dishes
-bottom-right: color-coded cutting boards red, blue and yellow hanging on a kitchen wall, cook picking the red board for meat
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: cashier splitting two bills for friends, customers holding a credit card and cash, a card terminal on the counter. Situation: "Memberikan bon dan menjelaskan pembayaran". Also draw these related items or actions clearly visible (as objects only, no text labels): bon, termasuk pajak, terpisah, bayar patungan, kartu.
+top-right: cashier handing over a paper bag of bento boxes to a customer at a takeout counter, chopsticks and a receipt on the bag. Situation: "Melayani pesanan bawa pulang (takeout)". Also draw these related items or actions clearly visible (as objects only, no text labels): bawa pulang, kantong, sumpit, dipanaskan, maaf menunggu.
+bottom-left: staff at the counter holding a phone and writing in a reservation book, a calendar on the desk. Situation: "Menerima pesanan lewat telepon". Also draw these related items or actions clearly visible (as objects only, no text labels): telepon, reservasi, jumlah orang, tanggal dan jam, mengulang.
+bottom-right: waiter placing a booster seat at a table for a family with a small child, a kids' meal tray displayed. Situation: "Melayani anak kecil dan keluarga". Also draw these related items or actions clearly visible (as objects only, no text labels): anak, kursi anak, piring kecil, paket makan anak, alergi.
 ```
 
-## fs-grid10 — fs37, fs38, fs39, fs40
-
-```
-One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: waiter wiping a table with a sanitized cloth and sweeping crumbs beneath, a small spray bottle on a tray
-top-right: staff cleaning a restaurant restroom sink and refilling soap, a check sheet with signatures on the wall
-bottom-left: staff sorting trash into bins for burnable, cans and bottles, PET bottles at the back door, a collection schedule poster
-bottom-right: cook removing grease from a floor grease trap with a scoop and another cleaning an exhaust hood filter in a kitchen
-```
-
-## fs-grid11 — fs41, fs42, fs43, fs44
+## fs-grid6 — fs21, fs22, fs23, fs24  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: cook closing a lid on a food container in a storeroom, a pest control technician placing traps along a wall
-top-right: staff sweeping the sidewalk in front of a small Japanese restaurant and hanging a noren curtain, a lit signboard
-bottom-left: cook setting a knife safely on a magnetic rack and holding a hot pot with oven mitts, a first-aid kit on the wall
-bottom-right: cook turning off a gas valve and covering a burning pan with a fire blanket, other staff stepping back, extinguisher on the wall
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: waiter bringing water to a pale-looking customer, a manager hurrying over, a phone in hand. Situation: "Melayani tamu yang minta bantuan (sakit atau mabuk)". Also draw these related items or actions clearly visible (as objects only, no text labels): merasa tidak enak badan, ambulans, air, berbaring, manajer toko.
+top-right: waiter bowing and removing the wrong dish from a customer's table, a manager bringing a dessert plate on a tray. Situation: "Menerima keluhan karena menu salah". Also draw these related items or actions clearly visible (as objects only, no text labels): kesalahan, pesanan, membuat ulang, permintaan maaf, layanan gratis.
+bottom-left: customer pointing at a bowl of soup with a hair, waiter apologizing and taking the bowl away, manager approaching. Situation: "Menerima keluhan tentang suhu atau kebersihan". Also draw these related items or actions clearly visible (as objects only, no text labels): dingin, suam, rambut, tukar, mohon maaf.
+bottom-right: waiter using a photo menu with a foreign customer who points at a dish, friendly gestures, a translation card on the table. Situation: "Melayani tamu asing dengan bahasa sederhana". Also draw these related items or actions clearly visible (as objects only, no text labels): orang asing, bahasa Inggris, menu bergambar, menunjuk, bahasa Jepang sederhana.
 ```
 
-## fs-grid12 — fs45, fs46, fs47, fs48
-
-```
-One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: waiter wiping a spilled drink on the floor, a yellow wet-floor sign, a cook carefully carrying a tray
-top-right: waiter guiding customers calmly under tables then towards an exit door after earthquake shaking, chef turning off the gas in the background
-bottom-left: waiter supporting a customer who is struggling to breathe, another waiter calling an ambulance on a phone, a manager running over
-bottom-right: waiter calling an order toward the kitchen pass window, a cook placing plates under heat lamps, order tickets hanging
-```
-
-## fs-grid13 — fs49, fs50, fs51, fs52
+## fs-grid7 — fs25, fs26, fs27, fs28  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: crowded restaurant with servers moving quickly, a team leader helping at the register and calming a worker
-top-right: cook showing a nearly empty meat container to a manager in the kitchen, the manager noting on a tablet
-bottom-left: manager at the restaurant pointing at a seating diagram and giving instructions to a young waiter taking notes
-bottom-right: two staff discussing a shift chart posted on a staff room wall, one pointing at a date and apologizing
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: cook cutting onions finely on a cutting board while another peels carrots with a peeler in a restaurant kitchen. Situation: "Menyiapkan bahan: menyiangi dan memotong". Also draw these related items or actions clearly visible (as objects only, no text labels): persiapan awal, mengupas, irisan tipis memanjang, cincang halus, pengupas.
+top-right: cook stir-frying vegetables in a large wok over a flame, flames visible, other pans on the stove. Situation: "Menumis dan menggoreng". Also draw these related items or actions clearly visible (as objects only, no text labels): menumis, wajan, minyak, api besar, jangan gosong.
+bottom-left: cook stirring a pot of miso soup with tofu, a rice cooker with steam nearby, small bowls lined up. Situation: "Menyiapkan nasi dan sup miso". Also draw these related items or actions clearly visible (as objects only, no text labels): nasi, sup miso, kaldu, miso, tahu.
+bottom-right: sushi chef slicing raw fish with a long knife on a wooden board behind a counter, small portions of vinegared rice on a tray. Situation: "Menyiapkan sashimi dan sushi sederhana". Also draw these related items or actions clearly visible (as objects only, no text labels): sashimi, sushi, pisau sashimi, nasi sushi, kesegaran.
 ```
 
-## fs-grid14 — fs53, fs54, fs55, fs56
-
-```
-One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: waiter greeting a regular customer at a counter seat, smiling, the customer in a suit with a briefcase
-top-right: senior worker teaching a new worker to say itadakimasu with hands together at a staff meal table, rice and miso soup trays
-bottom-left: manager and staff counting cash at the register after closing, a receipt tape and a daily report on the counter
-bottom-right: manager explaining an hourly wage chart to a new part-time worker at a table, an envelope with a payslip
-```
-
-## fs-grid15 — fs57, fs58, fs59, fs60
+## fs-grid8 — fs29, fs30, fs31, fs32  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
-Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps.
-top-left: trainer demonstrating polite bowing and phrases to restaurant trainees in a training room, role-play with a tray
-top-right: chef presenting a new seasonal dish with cherry blossoms decoration to the staff in a kitchen, staff tasting it
-bottom-left: staff reading customer comment cards at a table after closing, a manager noting points on a whiteboard
-bottom-right: restaurant staff sitting together at a table after closing eating curry rice, laughing, empty dining room behind
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: ramen cook draining noodles from a boiling basket, arranging pork slices and green onions on a bowl of ramen. Situation: "Menyiapkan ramen". Also draw these related items or actions clearly visible (as objects only, no text labels): ramen, mi, merebus, kuah, topping.
+top-right: cook frying shrimp and vegetable tempura in a deep pan, batter bowl nearby, draining rack with golden pieces. Situation: "Menyiapkan tempura". Also draw these related items or actions clearly visible (as objects only, no text labels): tempura, adonan tepung, minyak goreng, suhu, meniriskan minyak.
+bottom-left: cook decorating dessert plates with ice cream and fruit, a row of plates ready to be served, a fridge open behind. Situation: "Menyiapkan hidangan penutup". Also draw these related items or actions clearly visible (as objects only, no text labels): hidangan penutup, es krim, penataan, buah, kulkas.
+bottom-right: bartender pouring draft beer into a glass at a tap and placing juice with ice on a tray, bottles on a shelf. Situation: "Menyiapkan minuman". Also draw these related items or actions clearly visible (as objects only, no text labels): minuman, bir draft, jus, es batu, gelas.
+```
+
+## fs-grid9 — fs33, fs34, fs35, fs36  ✅ foto sudah ada
+
+```
+One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: cook checking expiry labels on food containers in a restaurant fridge, a discard bin with expired items. Situation: "Memeriksa tanggal kedaluwarsa bahan". Also draw these related items or actions clearly visible (as objects only, no text labels): tanggal kedaluwarsa, batas konsumsi, FIFO, dibuang, label.
+top-right: cook checking the temperature display of a large restaurant fridge and writing in a log on the door. Situation: "Mengatur suhu kulkas dan freezer". Also draw these related items or actions clearly visible (as objects only, no text labels): pendingin, pembeku, suhu, di bawah 5 derajat, minus 18 derajat.
+bottom-left: dishwasher staff loading a rack of plates into a commercial dishwasher, rinse spray at the sink, stacks of clean dishes. Situation: "Mencuci piring dengan mesin". Also draw these related items or actions clearly visible (as objects only, no text labels): mesin cuci piring, peralatan makan, kotoran, pembilasan awal, rak.
+bottom-right: color-coded cutting boards red, blue and yellow hanging on a kitchen wall, cook picking the red board for meat. Situation: "Menggunakan talenan dan pisau menurut warna". Also draw these related items or actions clearly visible (as objects only, no text labels): pembedaan warna, merah, biru, kuning, kontaminasi silang.
+```
+
+## fs-grid10 — fs37, fs38, fs39, fs40  ✅ foto sudah ada
+
+```
+One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: waiter wiping a table with a sanitized cloth and sweeping crumbs beneath, a small spray bottle on a tray. Situation: "Membersihkan lantai dan meja setelah makan". Also draw these related items or actions clearly visible (as objects only, no text labels): meja, mengelap, kain lap, sterilisasi, lantai.
+top-right: staff cleaning a restaurant restroom sink and refilling soap, a check sheet with signatures on the wall. Situation: "Membersihkan toilet restoran". Also draw these related items or actions clearly visible (as objects only, no text labels): toilet, pengisian ulang, sabun, lembar pengecekan, setiap jam.
+bottom-left: staff sorting trash into bins for burnable, cans and bottles, PET bottles at the back door, a collection schedule poster. Situation: "Membuang sampah dan memilah". Also draw these related items or actions clearly visible (as objects only, no text labels): sampah terbakar, kaleng dan botol, botol PET, pemilahan, hari pengambilan.
+bottom-right: cook removing grease from a floor grease trap with a scoop and another cleaning an exhaust hood filter in a kitchen. Situation: "Membersihkan saluran lemak dan cerobong". Also draw these related items or actions clearly visible (as objects only, no text labels): perangkap lemak, lemak/minyak, kipas pembuangan, filter, kebakaran.
+```
+
+## fs-grid11 — fs41, fs42, fs43, fs44  ✅ foto sudah ada
+
+```
+One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: cook closing a lid on a food container in a storeroom, a pest control technician placing traps along a wall. Situation: "Pengendalian hama di restoran". Also draw these related items or actions clearly visible (as objects only, no text labels): kecoak, tikus, lalat, pembasmian, makanan.
+top-right: staff sweeping the sidewalk in front of a small Japanese restaurant and hanging a noren curtain, a lit signboard. Situation: "Membersihkan area di depan restoran". Also draw these related items or actions clearly visible (as objects only, no text labels): depan toko, menyiram air di jalan, sapu, papan nama, tirai noren.
+bottom-left: cook setting a knife safely on a magnetic rack and holding a hot pot with oven mitts, a first-aid kit on the wall. Situation: "Mencegah luka iris dan luka bakar". Also draw these related items or actions clearly visible (as objects only, no text labels): pisau, luka iris, luka bakar, pegangan panci, kotak P3K.
+bottom-right: cook turning off a gas valve and covering a burning pan with a fire blanket, other staff stepping back, extinguisher on the wall. Situation: "Menangani minyak panas dan api". Also draw these related items or actions clearly visible (as objects only, no text labels): minyak memercik, mematikan api, katup gas, selimut pemadam, tidak panik.
+```
+
+## fs-grid12 — fs45, fs46, fs47, fs48  ✅ foto sudah ada
+
+```
+One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: waiter wiping a spilled drink on the floor, a yellow wet-floor sign, a cook carefully carrying a tray. Situation: "Lantai licin di dapur dan ruang makan". Also draw these related items or actions clearly visible (as objects only, no text labels): terpeleset, menumpahkan, segera lap, hati-hati, jangan berlari.
+top-right: waiter guiding customers calmly under tables then towards an exit door after earthquake shaking, chef turning off the gas in the background. Situation: "Gempa saat restoran sedang ramai". Also draw these related items or actions clearly visible (as objects only, no text labels): gempa, pelanggan, evakuasi, tenang, mematikan gas.
+bottom-left: waiter supporting a customer who is struggling to breathe, another waiter calling an ambulance on a phone, a manager running over. Situation: "Alergi makanan parah (anafilaksis)". Also draw these related items or actions clearly visible (as objects only, no text labels): anafilaksis, EpiPen, ambulans, napas, segera 119.
+bottom-right: waiter calling an order toward the kitchen pass window, a cook placing plates under heat lamps, order tickets hanging. Situation: "Komunikasi antara pelayan dan dapur". Also draw these related items or actions clearly visible (as objects only, no text labels): pesanan, alat pesan genggam, baik, dengan senang hati, siap saji, tolong.
+```
+
+## fs-grid13 — fs49, fs50, fs51, fs52  ✅ foto sudah ada
+
+```
+One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: crowded restaurant with servers moving quickly, a team leader helping at the register and calming a worker. Situation: "Bekerja sama saat jam sibuk". Also draw these related items or actions clearly visible (as objects only, no text labels): sibuk, kurang tangan, bantuan, urutan, tenang.
+top-right: cook showing a nearly empty meat container to a manager in the kitchen, the manager noting on a tablet. Situation: "Melapor stok yang menipis". Also draw these related items or actions clearly visible (as objects only, no text labels): stok, menipis, pemesanan, daging, tambahan.
+bottom-left: manager at the restaurant pointing at a seating diagram and giving instructions to a young waiter taking notes. Situation: "Menerima instruksi dari manajer". Also draw these related items or actions clearly visible (as objects only, no text labels): manajer, instruksi, prioritas, tidak mengerti, pertanyaan.
+bottom-right: two staff discussing a shift chart posted on a staff room wall, one pointing at a date and apologizing. Situation: "Mengganti shift dengan rekan". Also draw these related items or actions clearly visible (as objects only, no text labels): shift, bergantian, keperluan, pengganti, kabar.
+```
+
+## fs-grid14 — fs53, fs54, fs55, fs56  ✅ foto sudah ada
+
+```
+One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: waiter greeting a regular customer at a counter seat, smiling, the customer in a suit with a briefcase. Situation: "Obrolan ringan dengan pelanggan tetap". Also draw these related items or actions clearly visible (as objects only, no text labels): pelanggan tetap, selalu, cuaca, lama tidak bertemu, silakan datang lagi.
+top-right: senior worker teaching a new worker to say itadakimasu with hands together at a staff meal table, rice and miso soup trays. Situation: "Menjelaskan kebiasaan makan Jepang kepada rekan baru". Also draw these related items or actions clearly visible (as objects only, no text labels): selamat makan, terima kasih atas makanannya, adab sumpit, tidak menyisakan, rasa syukur.
+bottom-left: manager and staff counting cash at the register after closing, a receipt tape and a daily report on the counter. Situation: "Menghitung penjualan di akhir hari". Also draw these related items or actions clearly visible (as objects only, no text labels): penjualan, tutup kasir, uang tunai, selisih, laporan harian.
+bottom-right: manager explaining an hourly wage chart to a new part-time worker at a table, an envelope with a payslip. Situation: "Upah per jam dan pajak". Also draw these related items or actions clearly visible (as objects only, no text labels): upah per jam, hari gajian, pajak, gaji bersih, rincian.
+```
+
+## fs-grid15 — fs57, fs58, fs59, fs60  ✅ foto sudah ada
+
+```
+One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
+Soft semi-realistic digital illustration, like a Japanese language-textbook scene: clean fine line art, gentle watercolor-like shading, warm natural colors, light cream/white backgrounds, friendly Japanese/Asian workers with natural proportions and calm expressions. No text, no speech bubbles, no captions, no watermark. Setting: a bright Japanese casual restaurant with open kitchen, staff in aprons and caps. IMPORTANT: every cell must be rich and fully populated, never sparse: the key action clearly in the foreground, at least 2 people interacting where natural (colleague, supervisor, customer or resident), at least 6 relevant props/equipment, and a detailed, recognizable background with depth. Never a lone person against an empty wall.
+top-left: trainer demonstrating polite bowing and phrases to restaurant trainees in a training room, role-play with a tray. Situation: "Pelatihan layanan pelanggan (keigo dasar)". Also draw these related items or actions clearly visible (as objects only, no text labels): bahasa hormat, pelanggan, baik, mengerti, mohon tunggu sebentar, mohon maaf.
+top-right: chef presenting a new seasonal dish with cherry blossoms decoration to the staff in a kitchen, staff tasting it. Situation: "Menyiapkan menu musiman". Also draw these related items or actions clearly visible (as objects only, no text labels): musim, musim semi, musim terbaik, terbatas waktu, daftar menu.
+bottom-left: staff reading customer comment cards at a table after closing, a manager noting points on a whiteboard. Situation: "Membuat poster dan mencatat ulasan pelanggan". Also draw these related items or actions clearly visible (as objects only, no text labels): poster, ulasan, kuesioner, kesan, perbaikan.
+bottom-right: restaurant staff sitting together at a table after closing eating curry rice, laughing, empty dining room behind. Situation: "Makan bersama staf setelah tutup". Also draw these related items or actions clearly visible (as objects only, no text labels): makan staf, sisa bahan, bersama-sama, terima kasih atas kerja kerasnya, besok juga.
 ```
