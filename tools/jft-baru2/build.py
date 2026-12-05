@@ -2,8 +2,9 @@
 """Full Test 46+ (batch per 5): vocab 12 / conv 14 / listening 12 / reading 12. Pakai: python3 build.py 46 50"""
 import copy, hashlib, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'jft-dokkai'), os.path.join(ROOT, 'tools', 'jft-bunpou'), os.path.join(ROOT, 'tools')]
-import furi, gen_v2, gen_bunpou, listen, kw_bank, vocab_bank
+sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'jft-bunpou2'), os.path.join(ROOT, 'tools', 'jft-dokkai'), os.path.join(ROOT, 'tools', 'jft-bunpou'), os.path.join(ROOT, 'tools')]
+import bank2, furi, gen_v2, gen_bunpou, listen, kw_bank, kw_bank2, vocab_bank, vocab_auto
+KWALL = kw_bank.KW + kw_bank2.KW2
 TEMA = ['Belanja & makan', 'Kota & transportasi', 'Kantor & kerja', 'Kesehatan & rumah sakit', 'Rumah & lingkungan', 'Informasi umum & pengumuman']
 MARK = re.compile(r'[一-鿿々]+\[[^\]]*\]')
 def F(s):   # furigana untuk teks yang belum diberi ruby
@@ -34,32 +35,50 @@ def q_kw(R, d):
     baris = [f"{l[0]}「{'（　）' if l[1] is None else F(l[1])}」" for l in d['lines']]
     return {'sec': 'conv', 'lv': 'ir1', 'pre': d['pre'], 'q': '\n'.join(baris), 'o': [o[0] for o in O], 'a': a, 'n': 'Sesuai konteks percakapan.',
             'img': f"data/jft/gambar/jft-{d['img']}.webp", 'ref': f"表現 Kaiwa · {d['img']}", 'kw': 1,
-            'penjelasan': pj('Sesuai konteks percakapan.', O, terjemahan=' / '.join(f"{l[0]}: {l[2] if l[1] else ok[1]}" for l in d['lines']))}
+            'penjelasan': pj('Sesuai konteks percakapan.', O, **({'terjemahan': ' / '.join(f"{l[0]}: {l[2] if l[1] else ok[1]}" for l in d['lines'])} if all(l[2] or l[1] is None for l in d['lines']) else {}))}
 def q_listen(R, x):
     O, a = acak(R, x['ok'], x['ng'])
     say = x['intro'] + '\n' + '\n'.join(f"{'男' if s == '男' else '女'}：{t}" for s, t in x['lines']) + '\n' + x['q']
     return {'sec': 'listening', 'q': x['q'], 'o': [o[0] for o in O], 'a': a, 'n': x['n'], 'ref': 'Shirose (orisinal)', 'say': say, 'emo': '🎧', 'lv': 'A2',
             'penjelasan': pj(x['n'], [(t, ar, ('Benar. ' if i == a else 'Salah: ') + kn) for i, (t, ar, kn) in enumerate(O)])}
+WB = {'frm': .42, 'verb': .22, 'adj': .10, 'hand': .12, 'part': .06, 'tn': .04, 'jita': .04}
 def bunpou(R, P, ptr, sec, tags, used):
-    while True:
-        x = P[ptr[0] % len(P)]; ptr[0] += 1
-        if x['tag'] in tags or x['q'] in used: continue
+    byf = P
+    for _ in range(400):
+        fam = R.choices(list(WB), list(WB.values()))[0]; L = byf[fam]
+        if fam == 'frm':
+            x = next((z for z in L if z['q'] not in used and z['tag'] not in tags), None)
+            if x is None: continue
+        else: x = L[ptr[fam] % len(L)]; ptr[fam] += 1
+        if x['tag'] in tags or (x['q'] in used and (fam == 'frm' or ptr[fam] <= len(L))): continue
         tags.add(x['tag']); used.add(x['q'])
         y = copy.deepcopy(x); y['sec'] = sec; y.pop('tag', None); y['g'] = 'bunpou'; y['pre'] = 'Bunpou: pilih yang paling tepat untuk melengkapi kalimat.'; return y
+    raise RuntimeError('bunpou habis')
 def susun(n0, n1):
     T = json.load(open(os.path.join(ROOT, 'data/jft/tryout.json'), encoding='utf-8'))
     ids = {f'ft{n:02d}' for n in range(n0, n1 + 1)}; T['paket'] = [p for p in T['paket'] if p['id'] not in ids]
     out, _ = gen_v2.build_all(n1 + 11)
     used = {q['q'] for p in T['paket'] for q in p['soal'] if q.get('g') == 'bunpou'}
-    P = gen_bunpou.pool(1500, seed=20261401)
+    big = gen_bunpou.pool(6000, seed=20261401); P = {}
+    for x in big: P.setdefault(gen_bunpou.fam_of(x), []).append(x)
+    for v in P.values(): random.Random(5).shuffle(v)
+    P['frm'] = bank2.items(); random.Random(7).shuffle(P['frm'])
+    print('pool per fam', {k: len(v) for k, v in P.items()})
+    hb = {w[0] for w in vocab_bank.BACA + vocab_bank.TULIS}
+    usedw = set(hb)
+    for p in T['paket']:
+        for q in p['soal']:
+            for m in re.findall(r'【(.+?)】', q['q']): usedw.add(m)
+    AB, AT = vocab_auto.banks(usedw); BA = vocab_bank.BACA + AB; TU = vocab_bank.TULIS + AT
+    GS = set()
     for n in range(n0, n1 + 1):
-        k = n - n0; R = random.Random(n * 7919); b = (n - 46) * 3
-        baca = [vocab_bank.BACA[(b + i) % 15] for i in range(3)]; tulis = [vocab_bank.TULIS[(b + i) % 15] for i in range(3)]; isi = [vocab_bank.ISI[(b + i) % 15] for i in range(3)]
-        tags, ptr = set(), [R.randrange(len(P))]; vb = [bunpou(R, P, ptr, 'vocab', tags, used) for _ in range(3)]
+        k = n - 46; R = random.Random(n * 7919); b = (n - 46) * 3
+        baca = [BA[(b + i) % len(BA)] for i in range(3)]; tulis = [TU[(b + i) % len(TU)] for i in range(3)]; isi = [vocab_bank.ISI[(b + i) % 15] for i in range(3)]
+        tags, ptr = set(), {k: R.randrange(len(v)) for k, v in P.items()}; vb = [bunpou(R, P, ptr, 'vocab', tags, used) for _ in range(3)]
         V = [q_baca(R, baca[0]), q_tulis(R, tulis[0]), q_isi(R, isi[0]), vb[0], q_baca(R, baca[1]), q_tulis(R, tulis[1]), q_isi(R, isi[1]), vb[1], q_baca(R, baca[2]), q_tulis(R, tulis[2]), q_isi(R, isi[2]), vb[2]]
-        kws = [q_kw(R, kw_bank.KW[(k * 7 + i) % 35]) for i in range(7)]; cb = [bunpou(R, P, ptr, 'conv', tags, used) for _ in range(7)]
+        kws = [q_kw(R, KWALL[(k * 7 + i) % len(KWALL)]) for i in range(7)]; cb = [bunpou(R, P, ptr, 'conv', tags, used) for _ in range(7)]
         C = [x for pr in zip(kws, cb) for x in pr]
-        L = [q_listen(R, x) for x in listen.make(R, n)]
+        L = [q_listen(R, x) for x in listen.make(R, n, GS)]
         Rd = [copy.deepcopy(x) for x in out[n + 11]]
         soal = V + C + L + Rd; assert len(soal) == 50, len(soal)
         for q in soal: assert 0 <= q['a'] < len(q['o']) and len(set(q['o'])) == len(q['o']), (n, q['q'])

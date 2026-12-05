@@ -99,7 +99,7 @@ function setPlayBtn(id, on, mode){
   if (m && mode !== undefined) m.textContent = mode;
 }
 window.addEventListener("sv:stop", (e) => { if (_playingId && e.detail?.next !== _playingId){ setPlayBtn(_playingId, false, ""); _playingId = null; } });
-const DEF_VOICES = { N: "aoyama", M: "kurita", F: "mochiko", M2: "sourin", F2: "goki" };
+const DEF_VOICES = { N: "aoyama", M: "kurono", F: "mochiko", M2: "sourin", F2: "goki" };
 async function playItem(lvl, id){
   if (_playingId === id){ SV.stop(); return; }
   const pk = pkOf(id);
@@ -215,7 +215,7 @@ function scoreHtml(pr){
   return `<b>${pr.ok}</b> benar dari <b>${pr.done}</b> dijawab · ${pr.total} soal${pr.done ? ` · ${pct}%` : ""}`;
 }
 
-const GALERI_SEMBUNYI = new Set(["no7", "nana"]);   // tidak ditampilkan di galeri, tetap dipakai di audio soal (kredit tetap)
+const GALERI_SEMBUNYI = new Set(["kurono", "sora"]);   // belum punya MP3 contoh di audio/vv/test (jalankan: python tools/vv_build.py test), sementara disembunyikan
 async function fillVoiceGallery(tries = 0){
   const vs = await SV.voiceList(); const g = document.getElementById("vv-grid");
   if (!g || g.dataset.filled){ if (!g && tries < 40) setTimeout(() => fillVoiceGallery(tries + 1), 150); return; }

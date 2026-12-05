@@ -1,7 +1,23 @@
 {
   "voices": {
-    "kurono": {"name": "玄野武宏", "style": "ノーマル", "label": "Kurono Takehiro — pria dewasa (JFT)", "speed": 1.0, "pitch": 0.0, "intonation": 1.0, "volume": 1.0},
-    "sora": {"name": "九州そら", "style": "ノーマル", "label": "Kyushu Sora — perempuan dewasa (JFT)", "speed": 1.0, "pitch": 0.0, "intonation": 1.0, "volume": 1.0},
+    "kurono": {
+      "name": "玄野武宏",
+      "style": "ノーマル",
+      "label": "Kurono Takehiro — pria dewasa",
+      "speed": 1.0,
+      "pitch": 0.0,
+      "intonation": 1.0,
+      "volume": 1.0
+    },
+    "sora": {
+      "name": "九州そら",
+      "style": "ノーマル",
+      "label": "Kyushu Sora — perempuan dewasa",
+      "speed": 1.0,
+      "pitch": 0.0,
+      "intonation": 1.0,
+      "volume": 1.0
+    },
     "aoyama": {
       "name": "青山龍星",
       "style": "ノーマル",
@@ -29,38 +45,11 @@
       "intonation": 1.0,
       "volume": 1.0
     },
-    "no7": {
-      "name": "No.7",
-      "style": "ノーマル",
-      "label": "No.7 — anak kecil (suara anak)",
-      "speed": 1.0,
-      "pitch": 0.0,
-      "intonation": 1.0,
-      "volume": 1.0
-    },
     "sourin": {
       "name": "麒ヶ島宗麟",
       "style": "ノーマル",
       "label": "Kigashima Sourin — bapak tua / tokoh senior",
       "speed": 0.95,
-      "pitch": 0.0,
-      "intonation": 1.0,
-      "volume": 1.0
-    },
-    "nana": {
-      "name": "春歌ナナ",
-      "style": "ノーマル",
-      "label": "Haruka Nana — siswi ceria",
-      "speed": 1.02,
-      "pitch": 0.0,
-      "intonation": 1.1,
-      "volume": 1.0
-    },
-    "kurita": {
-      "name": "栗田まろん",
-      "style": "ノーマル",
-      "label": "Kurita Maron — cowok / siswa laki-laki",
-      "speed": 1.0,
       "pitch": 0.0,
       "intonation": 1.0,
       "volume": 1.0

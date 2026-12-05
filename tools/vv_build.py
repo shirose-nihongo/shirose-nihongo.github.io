@@ -47,6 +47,8 @@ def style_id(vkey):
             return sp["styles"][0]["id"]
     raise SystemExit(f"Karakter {v['name']} tidak ditemukan di VOICEVOX. Pastikan sudah terpasang.")
 
+# STANDAR SUARA seluruh situs: hanya 6 suara dewasa ini (aoyama, mochiko, goki, sora, kurono, sourin).
+# no7 / nana (suara anak) dan kurita (remaja) sudah DIPENSIUNKAN dan tidak boleh dipakai lagi.
 # JFT: semua suara tempo cepat yang SAMA (~8,5 mora/detik) dan jeda dipendekkan.
 JFT_SPEED = {"aoyama": 1.02, "mochiko": 1.17, "goki": 1.31, "sora": 1.38, "kurono": 0.97, "sourin": 1.01}   # tanpa suara anak/remaja
 
@@ -79,18 +81,19 @@ def emosi(k):
 def kalimat_jft(text):
     return [k for k in re.split(r"(?<=[。？！?!])", text) if k.strip()]
 
-def synth_jft(text, vkey):
-    """Satu giliran bicara: disintesis per kalimat, tiap kalimat dengan emosinya."""
+def synth_jft(text, vkey, lvl_speed=None):
+    """Satu giliran bicara: disintesis per kalimat, tiap kalimat dengan emosinya.
+    lvl_speed=None -> tempo JFT; angka -> tempo level JLPT (intonasi/ekspresi tetap sama: pertanyaan naik, tidak datar)."""
     out = b""
     for i, k in enumerate(kalimat_jft(text)):
         e = "biasa" if vkey == "aoyama" else emosi(k)
         if vkey == "aoyama" and re.search(r"か[。？]$", k): e = "tanya"
         if e in ("kaget", "senang"): k = re.sub(r"。$", "！", k) if not re.search(r"(か。|です。|ます。)$", k) else k
         if i: out += silence(0.22)
-        out += synth(k, vkey, 1.0, True, e)
+        out += synth(k, vkey, 1.0, True, e, lvl_speed)
     return out
 
-def synth(text, vkey, speed=1.0, jft=False, rasa="biasa"):
+def synth(text, vkey, speed=1.0, jft=False, rasa="biasa", lvl_speed=None):
     """Kembalikan sampel int16 mono 24 kHz (bytes)."""
     v = VOICES[vkey]; sid = GAYA_SENANG[vkey] if jft and rasa == "senang" and vkey in GAYA_SENANG else style_id(vkey)
     if jft: text = ucap(text)
@@ -101,7 +104,10 @@ def synth(text, vkey, speed=1.0, jft=False, rasa="biasa"):
     if jft:
         tempo, nada, kali = ATUR[rasa]
         if rasa == "senang" and vkey in GAYA_SENANG: nada, kali = 0.0, 1.0   # style 喜び sudah ekspresif
-        q["speedScale"] = round(JFT_SPEED[vkey] * JFT_TEMPO * tempo, 3); q["pauseLengthScale"] = 0.8
+        if lvl_speed is None:
+            q["speedScale"] = round(JFT_SPEED[vkey] * JFT_TEMPO * tempo, 3); q["pauseLengthScale"] = 0.8
+        else:   # JLPT: tempo mengikuti level, jeda normal
+            q["speedScale"] = round(v.get("speed", 1.0) * lvl_speed * tempo, 3)
         q["pitchScale"] = nada; q["intonationScale"] = round(JFT_INTONASI[vkey] * kali, 3)
     q["volumeScale"] = v.get("volume", 1.0)
     q["prePhonemeLength"] = 0.05; q["postPhonemeLength"] = 0.08
@@ -164,7 +170,8 @@ def _choukai_file(lvl, d):
                     jft = it["audio"].startswith("audio/choukai/jft/")   # JFT: tempo cepat, jeda pendek
                     pcm = silence(.3)
                     for i, l in enumerate(it["script"]):
-                        pcm += synth_jft(rapat(l["t"]), it["voices"][l["s"]]) if jft else synth(rapat(l["t"]), it["voices"][l["s"]], sp)
+                        # semua soal (JFT & JLPT): intonasi ekspresif, kalimat tanya naik. Beda hanya di tempo.
+                        pcm += synth_jft(rapat(l["t"]), it["voices"][l["s"]], None if jft else sp)
                         nxt = it["script"][i + 1]["s"] if i + 1 < len(it["script"]) else None
                         pcm += silence((0.65 if jft else 1.0) if l["s"] == "N" or nxt == "N" else (0.4 if jft else 0.45))
                 except Exception as e:   # satu soal gagal jangan membuang audio soal lain

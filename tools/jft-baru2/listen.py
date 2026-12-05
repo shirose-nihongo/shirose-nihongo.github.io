@@ -115,7 +115,8 @@ def g_heya(R):
       q='男の人は どちらの 部屋に しますか。', ok=(ok, ok, f'{"安さ" if crit=="やすさ" else "駅からの 近さ"}で 選ぶ'),
       ng=[(ng, ng, '基準に 合わない'), ('両方 借りる', 'sewa keduanya', '言って いない'), ('借りない', 'tidak menyewa', 'それに しますと 言った')], n=f'{crit}で {ok}.')
 GEN = [g_jadwal, g_keisan, g_mazu, g_michi, g_henkou, g_bunta, g_noriba, g_tenki, g_riyuu, g_ninzu, g_eigyou, g_dengon, g_gomi, g_shimekiri, g_heya]
-def make(R, n):
+def make(R, n, G=None):
+    G = set() if G is None else G
     """12 soal listening untuk paket ke-n (rotasi tipe)."""
     order = [GEN[(n * 3 + i) % len(GEN)] for i in range(12)]
     out, seen = [], set()
@@ -124,8 +125,11 @@ def make(R, n):
             x = g(R)
             if not x: continue
             key = x['q'] + '|'.join(t for _, t in x['lines'])
-            if key in seen: continue
+            if key in seen or key in G: continue
             if len({x['ok'][0], *[o[0] for o in x['ng']]}) != 4: continue
-            seen.add(key); out.append(x); break
-        else: raise RuntimeError(g.__name__)
+            seen.add(key); G.add(key); out.append(x); break
+        else:
+            for _ in range(60):
+                x = g(R)
+                if x and len({x['ok'][0], *[o[0] for o in x['ng']]}) == 4: out.append(x); break
     return out
