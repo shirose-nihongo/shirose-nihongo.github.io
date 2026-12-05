@@ -3997,7 +3997,7 @@ window.kvAddCard = async () => {
 window.kvStudy = async (ki, mode) => {
   const idx = await _kvIndex(); const list = idx.perKanji[ki] || [];
   if (!list.length) { toast("Belum ada kosakata untuk Kanji ini"); return; }
-  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null;
+  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null; _silMark(null);
   await _loadSrs();
   state.hafalan = { tipe: "kanji", mode: mode || "flashcard", range: "all", filter: "all", pos: "all" };
   const q = list.map(KV.vocabToCard);
@@ -4166,6 +4166,8 @@ async function renderHafalan(params){
   if (sub === "go") return renderHafalanSession();
   // Reset the rangkuman-context flag when navigating to the normal /#hafalan.
   state._rangkumanContext = false;
+  if (state.hafalan_ctx === "silabus") state.hafalan_ctx = null;
+  _silMark(null);   // masuk menu Hafalan umum = keluar dari konteks silabus
   if (state._srsLevel) { state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null; state.hafalan_queue = []; state.srs = {}; }
   return renderHafalanSelect();
 }
@@ -4383,7 +4385,7 @@ window.hafCfg = (field, value) => {
 };
 
 window.hafStart = async () => {
-  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null;
+  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null; _silMark(null);
   const cfg = state.hafalan;
   const promises = [
     loadMateri("kosakata", state.level),
@@ -4449,9 +4451,14 @@ const _hafDir = () => { try { return localStorage.getItem("shirose-haf-dir") ===
 window.hafSetDir = (d) => { try { localStorage.setItem("shirose-haf-dir", d === "id2jp" ? "id2jp" : "jp2id"); } catch (_) {} state.hafalan = state.hafalan || {}; state.hafalan.dir = _hafDir(); document.querySelectorAll("[data-hafdir]").forEach(b => b.classList.toggle("on", b.dataset.hafdir === _hafDir())); };
 window.hafToggleDir = () => { hafSetDir(_hafDir() === "id2jp" ? "jp2id" : "id2jp"); if (/^#\/?hafalan\/go/.test(location.hash)) renderHafalanSession().then(h => { document.getElementById("app").innerHTML = h; }); };
 const _hafDirBtn = () => `<button class="btn ghost sm" onclick="hafToggleDir()" title="Ganti arah kartu">${_hafDir() === "id2jp" ? "🇮🇩→🇯🇵" : "🇯🇵→🇮🇩"}</button>`;
-const _hafSil = () => state.hafalan_ctx === "silabus";   // sesi flashcard/cocokkan dari Silabus Harian
-const _hafMenu = () => ((_hafSSW() || _hafSil()) && state.hafalan_back) || ((state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkRoute) ? state._rkRoute : "hafalan");
-const _hafHome = () => ((_hafSSW() || _hafSil()) && state.hafalan_back) || "home";
+/* Sesi dari Silabus Harian ditandai juga di sessionStorage, supaya setelah muat ulang / state hilang
+   tombol "Sesi lagi" & antrean kosong tetap kembali ke Silabus (bukan ke menu Hafalan 2000 kosakata). */
+const _SIL_SESS = "shirose-sil-hafsess";
+const _silMark = (back) => { try { back ? sessionStorage.setItem(_SIL_SESS, back) : sessionStorage.removeItem(_SIL_SESS); } catch (_) {} };
+const _silBack = () => { if (state.hafalan_back && state.hafalan_ctx === "silabus") return state.hafalan_back; try { return sessionStorage.getItem(_SIL_SESS) || ""; } catch (_) { return ""; } };
+const _hafSil = () => state.hafalan_ctx === "silabus" || (state.hafalan_ctx == null && !!_silBack());   // sesi flashcard/cocokkan dari Silabus Harian
+const _hafMenu = () => (_hafSil() && _silBack()) || (_hafSSW() && state.hafalan_back) || ((state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkRoute) ? state._rkRoute : "hafalan");
+const _hafHome = () => (_hafSil() && _silBack()) || (_hafSSW() && state.hafalan_back) || "home";
 const _hafHomeLbl = () => _hafSSW() ? "↩ Kembali" : _hafSil() ? "↩ Silabus" : "🏠 Home";
 
 /* ===== Konfirmasi keluar sesi hafalan / latihan (anti salah pencet) =====
@@ -4531,7 +4538,7 @@ function _sswVerbize(it){
 window.sswHafalStart = async ({ items, mode, back, dir }) => {
   if (!items || !items.length) { toast("Tidak ada kosakata untuk sesi ini"); return false; }
   items.forEach(_sswVerbize);
-  state._srsLevel = _sswLvl(); state.hafalan_ctx = "ssw"; state.hafalan_back = back || "ssw";
+  _silMark(null); state._srsLevel = _sswLvl(); state.hafalan_ctx = "ssw"; state.hafalan_back = back || "ssw";
   await _loadSrs();
   if (dir === "id2jp") { try { localStorage.setItem("shirose-haf-dir", "id2jp"); } catch (_) {} }
   state.hafalan = { tipe: "ssw", mode: mode || "flashcard", dir: _hafDir(), range: "all", filter: "all" };
@@ -4550,7 +4557,7 @@ window.sswAddCard = async (no, idx) => {
 async function _sswRestore(){
   try {
     const d = JSON.parse(sessionStorage.getItem(_SSW_SESS) || "null"); if (!d || !d.q || !d.q.length) return false;
-    state._srsLevel = d.lvl || "ssw-bc"; state.hafalan_ctx = "ssw"; state.hafalan_back = d.back || "ssw";
+    _silMark(null); state._srsLevel = d.lvl || "ssw-bc"; state.hafalan_ctx = "ssw"; state.hafalan_back = d.back || "ssw";
     await _loadSrs();
     state.hafalan = { tipe: "ssw", mode: d.mode || "flashcard", dir: d.dir || "jp2id", range: "all", filter: "all" };
     state.hafalan_queue = d.q; state.hafalan_pos = d.pos || 0; state.hafalan_score = d.score || { benar: 0, salah: 0 };
@@ -4574,7 +4581,7 @@ function _silNorm(kartu, lv) {
 window.silabusHafalan = (kartu, mode, info) => {
   const q = _silNorm(kartu, info.lv);
   if (!q.length) { toast("Belum ada materi untuk langkah ini."); return; }
-  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus";
+  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus"; _silMark("sylabus");
   state._silabusLangkah = { ...info, mode, kartu };
   state.hafalan = { tipe: q[0].tipe === "bunpou" ? "kosakata" : q[0].tipe, mode, dir: _hafDir(), range: "all", filter: "all", pos: "all" };
   state.hafalan_queue = q.slice().sort(() => Math.random() - 0.5);
@@ -4660,7 +4667,7 @@ window.silHafStart = () => {
   const q = _silHafPool();
   if (!q.length) { toast("Tidak ada item yang cocok dengan filter ini"); return; }
   const cfg = state.silHaf;
-  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus-hafalan";
+  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus-hafalan"; _silMark("sylabus-hafalan");
   state._silabusLangkah = null;
   state.hafalan = { tipe: "kosakata", mode: cfg.mode, dir: _hafDir(), range: "all", filter: cfg.filter, pos: "all" };
   state.hafalan_queue = q.sort(() => Math.random() - 0.5);
@@ -4683,6 +4690,7 @@ async function renderHafalanSession(){
   const cfg = state.hafalan || {};
   const mode = cfg.mode || "flashcard";
   const q = state.hafalan_queue || [];
+  if (!q.length && _hafSil() && _silBack()) return `<div class="panel"><h2>Sesi hafalan selesai / kedaluwarsa</h2><p style="color:var(--gray);">Sesi silabus ini sudah tidak aktif. Mulai lagi dari Silabus.</p><button class="btn" onclick="route('${_silBack()}')">↩ Kembali ke Silabus</button></div>`;
   if (!q.length) { if (_hafSSW() || sessionStorage.getItem(_SSW_SESS)) return `<div class="panel"><h2>Sesi hafalan selesai / kedaluwarsa</h2><button class="btn" onclick="route('${state.hafalan_back || "ssw"}')">↩ Kembali ke hafalan</button></div>`; return renderHafalanSelect(); }
 
   if (mode === "flashcard") return renderHafalanFlashcard();
