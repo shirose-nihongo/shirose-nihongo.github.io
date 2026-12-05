@@ -18,6 +18,7 @@
  * Route: #sylabus (beranda), #sylabus-ujian (ujian hari aktif), #sylabus-hafal (tes hafalan),
  *        #sylabus-jadwal (jadwal bertanggal + target hafalan kumulatif)
  * ===================================================================== */
+import { buildKanjiVocab, vocabToCard, cleanKata } from "./kanji-vocab.js?v=20261116n";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safe = (s) => String(s ?? "").replace(/<(?!\/?(u|br|small|b|table|tr|th|td|ruby|rt)\b)[^>]*>/gi, "");
@@ -93,6 +94,42 @@ async function muatItems(ids) {
   const out = {};
   for (const id of ids) out[id] = await item(id);
   return out;
+}
+/* ---------- anak kanji: kosakata yang memuat kanji itu (sama dengan menu Kanji → kosakata berbasis kanji) ----------
+   Satu kanji silabus (mis. 日) membawa SEMUA kosakata turunannya: kartu flashcard/cocokkan, tes hafalan, dan ujian harian. */
+const _kvIdx = {};
+async function indeksAnak(file) {
+  if (!_kvIdx[file]) {
+    const lvf = file.replace(/^kanji-/, "");
+    const [kj, ks] = await Promise.all([dat(`./data/${file}.json`), dat(`./data/kosakata-${lvf}.json`)]);
+    _kvIdx[file] = buildKanjiVocab(kj || [], ks || []);
+  }
+  return _kvIdx[file];
+}
+async function anakKanji(ids) {
+  const seen = new Set(), out = [];
+  for (const id of ids) {
+    const [f, n] = id.split("#");
+    const idx = await indeksAnak(f);
+    for (const v of (idx.perKanji[+n] || [])) { if (seen.has(v.key)) continue; seen.add(v.key); out.push({ v, id }); }
+  }
+  return out;
+}
+/* Anak kanji yang diujikan di ujian harian: kata yang sudah jadi materi kosakata hari itu tidak diuji dua kali. */
+async function anakUjian(h) {
+  const anak = await anakKanji(h.materi.kanji);
+  if (!anak.length || !h.materi.kosakata.length) return anak;
+  const ks = await muatItems(h.materi.kosakata);
+  const sudah = new Set(h.materi.kosakata.map(id => ks[id] && cleanKata(ks[id].kata)).filter(Boolean));
+  return anak.filter(a => !sudah.has(a.v.kata));
+}
+/* Soal pengenalan untuk satu anak kanji: daftar alternatif (arti, bacaan, arti → kata), format sama dengan kosakata biasa. */
+function soalAnak(a, kolam, kset) {
+  const it = { kata: a.v.kata, kana: a.v.kana, arti: a.v.arti };
+  const alt = soalSederhana("kosakata", a.id, it, kolam, kset)
+    .filter(q => a.v.fallback ? q.tipe_jp === "語彙の意味" : ["語彙の意味", "意味から語へ", "漢字読み"].includes(q.tipe_jp))
+    .map(q => ({ ...q, cat: "kanji" }));
+  return acak(alt);
 }
 let _kanjiJlpt = null;
 async function kanjiJlpt() {
@@ -274,12 +311,13 @@ function bacaanKanji(it) {
   String(it.kun || "").split(/[、,]/).forEach(r => tambah("kun", r));
   return out;
 }
-/* Jumlah soal ujian hari belajar = 1 per kosakata + 1 per cara baca kanji + 1 per bunpo. Tanpa dokkai (bacaan tidak terkait materi). */
+/* Jumlah soal ujian hari belajar = 1 per kosakata + 1 per cara baca kanji + 1 per kosakata anak kanji + 1 per bunpo. Tanpa dokkai (bacaan tidak terkait materi). */
 async function jumlahSoal(h) {
   if (h.jenis !== "belajar") return { ...h.soal };
   const items = await muatItems(h.materi.kanji);
   const kanji = h.materi.kanji.reduce((s, id) => s + Math.max(1, bacaanKanji(items[id] || {}).length), 0);
-  return { kosakata: h.materi.kosakata.length, kanji, bunpo: h.materi.bunpo.length, dokkai: h.soal.dokkai };
+  const anak = (await anakUjian(h)).length;
+  return { kosakata: h.materi.kosakata.length, kanji: kanji + anak, bunpo: h.materi.bunpo.length, dokkai: h.soal.dokkai };
 }
 const totalSoal = (j) => KAT.reduce((s, c) => s + (j[c] || 0), 0) + (j.dokkai || 0);
 /* Per bacaan kanji → daftar alternatif soal (kata contoh berbeda-beda, lalu soal langsung 音読み/訓読み).
@@ -393,6 +431,13 @@ async function susunUjian(lv, R, p, idx) {
         if (q) { qs.push(q); dipakai.add(sidikSoal(q)); }
       }
     }
+    // Anak kanji (kosakata yang memuat kanji hari ini): semuanya diujikan, 1 soal per kata.
+    const kset2 = kset;
+    for (const a of await anakUjian(h)) {
+      const dipakai = new Set(qs.map(sidikSoal));
+      const q = soalAnak(a, kolam, kset2).find(q => !pernah.has(sidikSoal(q)) && !dipakai.has(sidikSoal(q)) && !stem.has(kunciSoal(q)));
+      if (q) { qs.push(q); stem.add(kunciSoal(q)); }
+    }
     const pb = await baru(h.materi.bunpo);
     qs.push(...ambilMerata(pb, h.materi.bunpo, h.materi.bunpo.length, salah, stem));
   }
@@ -503,6 +548,7 @@ async function tandaiLangkah(lv, idx, kat, l) {
 let _langkahKat = null;
 async function kartuLatihan(h, kat) {
   const ids = h.materi[kat];
+  if (kat === "kanji") return (await anakKanji(ids)).map(a => ({ tipe: "kanji", card: vocabToCard(a.v) }));
   const items = await muatItems(ids);
   return ids.filter(id => items[id]).map(id => ({ tipe: TIPE_MATERI[kat], it: items[id], idx: +id.split("#")[1] }));
 }
@@ -863,6 +909,7 @@ async function susunHafalan(lv, R, idx, kat) {
     const ss = soalSederhana(kat, id, items[id], kolam, kset).filter(q => SUKA[kat].includes(q.tipe_jp));
     if (ss.length) qs.push(acak(ss)[0]);
   }
+  if (kat === "kanji") for (const a of await anakKanji(h.materi.kanji)) { const q = soalAnak(a, kolam, kset)[0]; if (q) qs.push(q); }
   return acak(qs);
 }
 
@@ -1070,12 +1117,13 @@ async function viewHafalanMenu() {
   const pos = Math.min(p.pos, R.hari.length - 1);
   const kumpul = async (idxs) => {
     const ids = idsHari(R, idxs);
-    const semua = [...ids.kosakata, ...ids.kanji, ...ids.bunpo];
+    const semua = [...ids.kosakata, ...ids.bunpo];
     const items = await muatItems(semua);
-    return semua.filter(id => items[id]).map(id => {
+    const anak = (await anakKanji(ids.kanji)).map(a => ({ tipe: "kanji", card: vocabToCard(a.v) }));
+    return anak.concat(semua.filter(id => items[id]).map(id => {
       const kat = id.startsWith("kosakata") ? "kosakata" : id.startsWith("kanji") ? "kanji" : "bunpo";
       return { tipe: TIPE_MATERI[kat], it: items[id], idx: +id.split("#")[1] };
-    });
+    }));
   };
   const h = R.hari[pos];
   const hariIdx = h && h.materi ? [pos] : (h && h.dari) || [];
