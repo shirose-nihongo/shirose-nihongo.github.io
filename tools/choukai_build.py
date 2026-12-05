@@ -41,7 +41,7 @@ NUMERIC = re.compile(r"[0-9０-９一二三四五六七八九十百千万]|時|�
 FEMALE = ["mochiko", "goki", "sora"]
 MALE = ["kurono", "sourin"]
 GANTI = {"no7": FEMALE, "nana": FEMALE, "kurita": MALE}   # suara lama -> kolam pengganti (jenis kelamin sama)
-AUDIO_VER = ".v2"   # akhiran nama MP3: file baru (suara standar + intonasi) tidak bentrok dengan cache lama
+AUDIO_VER = ".v3"   # akhiran nama MP3: file baru (suara standar + intonasi) tidak bentrok dengan cache lama
 
 
 def fix_voices(seed, voices):

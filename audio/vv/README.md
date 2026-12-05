@@ -14,7 +14,7 @@ Suara anak/remaja (**No.7, 春歌ナナ, 栗田まろん**) sudah **dipensiunkan
 
 Intonasi: semua soal Choukai (JLPT & JFT) disintesis per kalimat dengan emosi (`tools/vv_build.py` → `synth_jft`),
 kalimat tanya (`〜か。`) otomatis `？` sehingga nada naik, bukan datar.
-Nama MP3 Choukai JLPT berakhiran `.v2.mp3` (suara standar baru); file lama tanpa `.v2` tidak dipakai lagi (boleh dihapus setelah semua `.v2` selesai dibuat).
+Nama MP3 Choukai JLPT berakhiran `.v3.mp3` (suara standar baru); file lama tanpa `.v2` tidak dipakai lagi (boleh dihapus setelah semua `.v2` selesai dibuat).
 
 ## Cara kerja di website
 1. Website mencari file voice pack (`audio/choukai/...` dan `audio/vv/{level}/...`).
