@@ -100,41 +100,30 @@ for bab in range(1, 51):
         kos.append(d)
 json.dump(kos, open(os.path.join(OUT, 'data', 'kosakata-50.json'), 'w'), ensure_ascii=False, indent=1)
 
-# ---------- kanji: bab pertama kosakata yang memakai kanji itu ----------
-first = {}
+# ---------- kanji: urut dari mudah ke sulit, 8 per bab ----------
+# Urutan: level JLPT (N5 → N4 → N3), lalu jumlah goresan (sedikit dulu), lalu yang paling sering dipakai di kosakata.
+# Contoh kosakata tiap kanji = SEMUA kata di kosakata-50 yang memakai kanji itu.
+STROKE = json.load(open(os.path.join(H, 'strokes.json')))
+LVR = {'N5': 0, 'N4': 1, 'N3': 2}
+pakai = {}
 for w in kos:
-    for ch in w['kata']: first.setdefault(ch, w['bab'])
-firstw = {}
-for w in kos: firstw.setdefault(norm(w['kata']), w['bab'])
+    for ch in dict.fromkeys(w['kata']): pakai.setdefault(ch, []).append(w)
 seen = set(); kanji = []
 for k in KJ:
     if k['k'] in seen: continue
     seen.add(k['k'])
-    b = first.get(k['k'])
-    if b is None:
-        bs = [first[c['k'][0]] for c in k.get('c', []) if c['k'] and c['k'][0] in first]
-        b = min(bs) if bs else 5  # kanji angka (kosakata ditulis dengan digit)
-    c = []
-    for x in k.get('c', []):
-        y = {kk: vv for kk, vv in x.items() if kk != 'bab'}
-        if norm(x['k']) in firstw: y['bab'] = firstw[norm(x['k'])]
-        c.append(y)
-    kanji.append(dict(bab=b, k=k['k'], on=k.get('on', ''), kun=k.get('kun', ''), a=k.get('a', ''), lv=k.get('lv', ''), c=c))
-# Batas kanji baru per bab: rata (400 / 50 = 8). Kanji hanya boleh masuk setelah kosakatanya muncul.
-# Prioritas: kanji yang sudah menunggu > TUNGGU bab, lalu kanji yang dipakai kosakata bab itu, lalu level JLPT (N5 dulu).
-PER_BAB = -(-len(kanji) // 50); TUNGGU = 5
-LVR = {'N5': 0, 'N4': 1, 'N3': 2}
-kata_bab = {b: ''.join(w['kata'] for w in kos if w['bab'] == b) for b in range(1, 51)}
-for k in kanji: k['muncul'] = k.pop('bab')
-sisa = list(kanji)
-for b in range(1, 51):
-    cand = [k for k in sisa if k['muncul'] <= b]
-    pakai = lambda k: k['k'] in kata_bab[b] or (k['muncul'] == b and k['k'] not in ''.join(kata_bab.values()))
-    cand.sort(key=lambda k: (b - k['muncul'] <= TUNGGU, not pakai(k), LVR.get(k['lv'], 3), k['muncul']))
-    for k in cand[:PER_BAB]:
-        k['bab'] = b; sisa.remove(k)
-assert not sisa, [k['k'] for k in sisa]
-kanji.sort(key=lambda k: (k['bab'], LVR.get(k['lv'], 3)))
+    ws = pakai.get(k['k'], [])
+    if ws:
+        c = [dict(k=w['kata'], r=w['kana'], a=w['arti'], j=w['jenis'], bab=w['bab']) for w in ws]
+        sumber = 'kosakata'
+    else:  # kanji angka: di kosakata ditulis dengan digit (3つ, 300円), jadi contohnya dari daftar kanji
+        c = [dict(k=x['k'], r=x['r'], a=x['a'], j=x.get('j', '')) for x in k.get('c', [])]
+        sumber = 'daftar kanji'
+    kanji.append(dict(k=k['k'], on=k.get('on', ''), kun=k.get('kun', ''), a=k.get('a', ''), lv=k.get('lv', ''),
+                      goresan=STROKE.get(k['k'], 0), c=c, contoh_dari=sumber))
+kanji.sort(key=lambda k: (LVR.get(k['lv'], 3), k['goresan'], -len(k['c']), k['k']))
+PER_BAB = -(-len(kanji) // 50)
+for i, k in enumerate(kanji): k['bab'] = min(i // PER_BAB + 1, 50)
 cnt = {}
 for k in kanji:
     cnt[k['bab']] = cnt.get(k['bab'], 0) + 1
@@ -181,7 +170,7 @@ L = ['# Kurikulum Shirose 50 Bab', '',
      '- **Kosakata:** setiap kata masuk ke satu bab yang temanya paling cocok. Kata yang berulang hanya tampil di bab pertama. Tiap bab punya kata kerja grup 1, 2, 3, kata benda, dan kata sifat.',
      '- **Bunpou bertahap:** A1 (bab 1–25) tanpa perubahan bentuk kata kerja; A2 (bab 26–50) semua bentuk. Pola yang mirip digabung, jadi tiap pola hanya muncul sekali.',
      '- **Contoh kalimat:** ditulis baru, sesuai tema bab.',
-     f'- **Kanji:** tiap bab dapat {PER_BAB} kanji baru (kecuali bab terakhir kalau sisa). Kanji baru masuk paling cepat di bab tempat kosakatanya pertama muncul, diutamakan kanji yang dipakai kosakata bab itu dan level N5 dulu. Kanji yang sudah tertunda lebih dari {TUNGGU} bab didahulukan.', '',
+     f'- **Kanji:** tiap bab {PER_BAB} kanji baru, urut dari mudah ke sulit (N5 → N4 → N3, lalu goresan sedikit → banyak). Daftar lengkap & contoh kosakata: `KANJI-50.md`.', '',
      f'Total: {len(kos)} kosakata · {len(bunpou)} pola bunpou · {len(kanji)} kanji.', '',
      '| Bab | Tahap | Tema | Bunpou | KK1 | KK2 | KK3 | KB | KS | Lain | Total kata | Kanji |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
 for b in range(1, 51):
@@ -195,4 +184,19 @@ for b in range(1, 51):
     L += [f"{n}. {st(x['pola'])} — {x['arti']}" for n, x in enumerate([x for x in bunpou if x['bab'] == b], 1)]
     L += ['', '**Kanji:** ' + ('、'.join(k['k'] for k in kanji if k['bab'] == b) or '–')]
 open(os.path.join(OUT, 'KURIKULUM-50.md'), 'w').write('\n'.join(L) + '\n')
+L = ['# Kanji Kurikulum 50 Bab', '',
+     f'Total **{len(kanji)} kanji**: ' + ', '.join(f"{lv} {sum(1 for k in kanji if k['lv']==lv)}" for lv in ('N5','N4','N3')) + '.', '',
+     f'- Tiap bab {PER_BAB} kanji baru, urut dari mudah ke sulit: level N5 → N4 → N3, lalu jumlah goresan sedikit → banyak.',
+     '- Contoh kosakata = semua kata di kosakata kurikulum yang memakai kanji itu (angka di belakang = bab kata itu).',
+     '- Kanji angka (三・五・六・八・九・十・百・千) di kosakata ditulis dengan digit, jadi contohnya diambil dari daftar kanji.', '',
+     '## Ringkasan per bab', '', '| Bab | Level | Kanji |', '|---|---|---|']
+for b in range(1, 51):
+    ks = [k for k in kanji if k['bab'] == b]
+    L.append(f"| {b} | {'/'.join(dict.fromkeys(k['lv'] for k in ks))} | {' '.join(k['k'] for k in ks)} |")
+for b in range(1, 51):
+    L += ['', f'## Bab {b}', '', '| No | Kanji | Level | Goresan | On | Kun | Arti | Contoh kosakata |', '|---|---|---|---|---|---|---|---|']
+    for k in [k for k in kanji if k['bab'] == b]:
+        ex = '、'.join(f"{c['k']}（{c['r']}）{c['a'].split(';')[0]}" + (f" [{c['bab']}]" if c.get('bab') else '') for c in k['c'])
+        L.append(f"| {k['no']} | **{k['k']}** | {k['lv']} | {k['goresan']} | {k['on']} | {k['kun']} | {k['a']} | {ex} |")
+open(os.path.join(OUT, 'KANJI-50.md'), 'w').write('\n'.join(L) + '\n')
 print('kosakata', len(kos), 'dup dibuang', dup, '| bunpou', len(bunpou), '| kanji', len(kanji))

@@ -6,7 +6,7 @@ Satu jalur belajar 50 bab dengan tema dan urutan sendiri.
 - **Kosakata:** setiap kata masuk ke satu bab yang temanya paling cocok. Kata yang berulang hanya tampil di bab pertama. Tiap bab punya kata kerja grup 1, 2, 3, kata benda, dan kata sifat.
 - **Bunpou bertahap:** A1 (bab 1–25) tanpa perubahan bentuk kata kerja; A2 (bab 26–50) semua bentuk. Pola yang mirip digabung, jadi tiap pola hanya muncul sekali.
 - **Contoh kalimat:** ditulis baru, sesuai tema bab.
-- **Kanji:** tiap bab dapat 8 kanji baru (kecuali bab terakhir kalau sisa). Kanji baru masuk paling cepat di bab tempat kosakatanya pertama muncul, diutamakan kanji yang dipakai kosakata bab itu dan level N5 dulu. Kanji yang sudah tertunda lebih dari 5 bab didahulukan.
+- **Kanji:** tiap bab 8 kanji baru, urut dari mudah ke sulit (N5 → N4 → N3, lalu goresan sedikit → banyak). Daftar lengkap & contoh kosakata: `KANJI-50.md`.
 
 Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 
@@ -72,7 +72,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. あいさつ（salam）／ことばの ～てください（ungkapan kelas） — Salam sehari-hari
 2. N です／N1 は N2 です — Saya N / N1 adalah N2
 
-**Kanji:** 先、名、前、日、本、語、何、見
+**Kanji:** 一、人、入、九、八、十、二、七
 
 ## Bab 2. Kalender: hari, tanggal & ulang tahun（カレンダー）
 
@@ -83,7 +83,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. 【waktu】から【waktu】まで／【tempat】から【tempat】まで — Dari jam ... sampai jam ...
 2. 【hari dan waktu】が いいです — (Hari/jam) ... saya bisa
 
-**Kanji:** 生、年、月、西、水、火、木、金
+**Kanji:** 大、子、上、下、小、土、山、三
 
 ## Bab 3. Isi tasku: barang pribadi（かばんの中）
 
@@ -95,7 +95,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 2. N や N など — ... dan ... dan lain-lain
 3. ～とか、～とか — Misalnya ... atau ...
 
-**Kanji:** 中、来、電、持、重、当、必、要
+**Kanji:** 千、女、万、川、日、月、中、円
 
 ## Bab 4. Teman sekamar & rekan kerja（ルームメイトと同僚）
 
@@ -107,7 +107,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 2. S か？ — Kalimat tanya ...?
 3. N も — N juga
 
-**Kanji:** 友、子、人、今、間、男、後、高
+**Kanji:** 分、水、今、火、天、五、六、午
 
 ## Bab 5. Angka, uang & harga di label（数字とお金）
 
@@ -119,7 +119,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 2. (jumlah) で — (Jumlah/total) ...
 3. 【kuantitas】ずつ — Masing-masing ...
 
-**Kanji:** 三、五、六、八、九、十、百、千
+**Kanji:** 友、木、父、出、生、本、外、半
 
 ## Bab 6. Asalku: negara, kota & bahasa（わたしの国）
 
@@ -130,7 +130,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. 【tempat】から 来ました — Saya datang dari ...
 2. N1 じゃなくて N2 — Bukan N1, tapi N2
 
-**Kanji:** 国、書、出、気、土、英、同、有
+**Kanji:** 北、白、右、母、四、左、年、気
 
 ## Bab 7. Foto keluarga（家族の写真）
 
@@ -141,7 +141,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. N1 と N2 — N1 dan N2
 2. 【kata tanya 疑問表現】ですか？ — ... berapa / siapa / di mana?
 
-**Kanji:** 少、言、私、自、元、申、願、失
+**Kanji:** 行、休、先、名、毎、百、西、耳
 
 ## Bab 8. Ini punya siapa? Benda milik orang（だれのですか）
 
@@ -152,7 +152,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. N1 の N2 — N2 milik/dari N1
 2. この／その／あの N — N ini / itu / yang di sana
 
-**Kanji:** 物、曜、特、始、別、予、定、落
+**Kanji:** 何、車、来、見、男、国、金、学
 
 ## Bab 9. Kartu identitas: umur, nomor HP & alamat（わたしのプロフィール）
 
@@ -163,7 +163,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. N じゃないです — Bukan N
 2. N ですね（konfirmasi 確認） — N, ya? (memastikan)
 
-**Kanji:** 話、入、南、上、外、住、所、消
+**Kanji:** 長、雨、東、食、前、後、南、時
 
 ## Bab 10. Profesi & tempat kerja/sekolah（仕事と職場）
 
@@ -173,7 +173,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 
 1. ここは【tempat】です — Di sini (adalah) ...
 
-**Kanji:** 長、度、世、引、映、画、手、目
+**Kanji:** 書、校、高、間、電、話、語、読
 
 ## Bab 11. Langit hari ini: cuaca & suhu（今日の天気）
 
@@ -187,7 +187,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. ～かもしれません — Mungkin ...
 5. ～くないですか／～じゃないですか — Apa tidak ...? (pertanyaan negatif)
 
-**Kanji:** 一、下、半、円、二、立、歌、界
+**Kanji:** 聞、力、口、工、夕、手、止、方
 
 ## Bab 12. Lemari baju: warna & ukuran（服の色とサイズ）
 
@@ -201,7 +201,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. N が ほしいんですが — Saya ingin/perlu N, ...
 5. N（の中）で どれが いちばん KS ですか — Di antara (banyak), mana yang paling ...?
 
-**Kanji:** 安、足、遅、座、髪、背、演、優
+**Kanji:** 切、引、元、不、文、公、牛、以
 
 ## Bab 13. Kamar kos/asrama: ada apa di dalamnya（わたしの部屋）
 
@@ -214,7 +214,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. ～くて／～で、～ — ... dan ... (menyambung keterangan)
 4. ナA-ですね／イA-いですね／ナA！／イA-い！ — ... ya! / ...! (kesan)
 
-**Kanji:** 父、母、大、女、兄、姉、家、切
+**Kanji:** 少、心、太、犬、用、市、民、目
 
 ## Bab 14. Hewan peliharaan & hewan di Jepang（動物）
 
@@ -227,7 +227,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. どんな N — N yang seperti apa?
 4. N（の中）で いちばん ～ は 何／だれ／どこ ですか — Di antara ..., yang paling ... apa/siapa/di mana?
 
-**Kanji:** 弟、妹、族、新、古、貸、親、赤
+**Kanji:** 世、台、立、広、主、仕、代、兄
 
 ## Bab 15. Kotak bento: makanan & rasanya（お弁当）
 
@@ -241,7 +241,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. ～そうな N — N yang kelihatannya ...
 5. S1。あと、S2。 — S1. Satu lagi / juga S2.
 
-**Kanji:** 事、借、意、以、教、心、両、番
+**Kanji:** 写、古、冬、去、正、田、会、合
 
 ## Bab 16. Kotaku vs kota di Jepang（わたしの町と日本の町）
 
@@ -256,7 +256,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 5. S1。それに、S2。／S1。でも、S2。 — Selain itu ... / tetapi ...
 6. ～し、～し — Sudah ..., lagi pula ... (menyebut alasan)
 
-**Kanji:** 食、学、校、会、社、建、場、確
+**Kanji:** 自、地、回、色、光、早、肉、好
 
 ## Bab 17. Peta lingkungan: minimarket, stasiun, ATM（近所の地図）
 
@@ -267,7 +267,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. 【tempat】に N（は）ありますか？／N（は）ありますか？ — Di ... ada N?
 2. N の【posisi 位置】に あります／N の【posisi 位置】に います — Ada di (atas/dalam/bawah) N
 
-**Kanji:** 天、雨、茶、飯、理、室、工、機
+**Kanji:** 字、安、有、同、考、多、死、別
 
 ## Bab 18. Di konbini 24 jam（コンビニで）
 
@@ -282,7 +282,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 5. Kata tanya＋でも いいです — Apa pun/siapa pun/kapan pun boleh
 6. V-ますか？ — Mau ...? / Apakah ...?
 
-**Kanji:** 時、白、品、堂、着、合、仕、買
+**Kanji:** 売、花、体、社、住、町、私、言
 
 ## Bab 19. Mimpi traveling: tempat yang ingin dikunjungi（行きたいところ）
 
@@ -295,7 +295,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. 【tempat】へ 行きます — Pergi ke ...
 4. N に 行きます — Pergi ke (acara) N
 
-**Kanji:** 風、広、空、地、光、色、町、登
+**Kanji:** 足、近、声、赤、作、図、姉、弟
 
 ## Bab 20. Jadwal mingguan: kerja, libur & olahraga（一週間のスケジュール）
 
@@ -309,7 +309,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. 【orang】と／【tempat】で V-ます — (Melakukan) bersama ... / di ...
 5. 【tempat】で V-ます — Melakukan ... di (tempat)
 
-**Kanji:** 小、洗、業、強、味、働、除、在
+**Kanji:** 医、走、物、事、店、味、所、画
 
 ## Bab 21. Naik kereta pertama kali（はじめての電車）
 
@@ -322,7 +322,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. 【kendaraan】で 来ます — Datang naik ...
 4. 【waktu/periode】かかります — Makan waktu ...
 
-**Kanji:** 台、夜、明、服、主、急、変、号
+**Kanji:** 知、空、明、使、歩、注、者、始
 
 ## Bab 22. Alarm pagi: dari bangun sampai berangkat（朝の時間）
 
@@ -334,7 +334,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 2. S1。それから、S2。 — S1. Kemudian S2.
 3. (periode)に ～回 — ... kali dalam (periode)
 
-**Kanji:** 東、行、休、朝、週、試、売、死
+**Kanji:** 建、服、京、夜、妹、青、英、室
 
 ## Bab 23. Hari libur kemarin（きのうの休み）
 
@@ -348,7 +348,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. N でした — (Waktu itu) N
 5. N／ナA-じゃなかったです、イA-くなかったです — Tidak ... (lampau negatif)
 
-**Kanji:** 川、屋、飲、動、開、黒、青、用
+**Kanji:** 持、乗、品、度、屋、洗、待、茶
 
 ## Bab 24. Masak sendiri di dapur asrama（寮のキッチンで）
 
@@ -361,7 +361,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. Vながら V — Sambil ...
 4. Vます＋方 — Cara ...
 
-**Kanji:** 犬、使、近、店、知、庭、婦、段
+**Kanji:** 送、風、便、急、発、計、映、院
 
 ## Bab 25. Kirim pesan ke teman: janjian ketemu（友だちと約束）
 
@@ -375,7 +375,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. N で も いいですか — Boleh tidak kalau ...?
 5. (tempat)へ N を Vに 行きませんか — Mau tidak pergi ke ... untuk ...?
 
-**Kanji:** 車、肉、楽、夏、待、都、道、連
+**Kanji:** 音、勉、思、重、春、昼、界、秋
 
 ## Bab 26. Bank, kantor pos & tagihan（銀行・郵便局・支払い）
 
@@ -387,7 +387,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 2. Vて、Vて、Vて ください（道案内） — Silakan ... lalu ... (petunjuk arah)
 3. Tingkat kesopanan meminta tolong — Dari kasar → paling sopan
 
-**Kanji:** 不、料、口、転、通、産、便、込
+**Kanji:** 首、料、家、通、海、特、旅、紙
 
 ## Bab 27. Tetangga & sopan santun di lingkungan（近所の人とマナー）
 
@@ -399,7 +399,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 2. N、貸してください／借りてもいいですか？／いいですか？／ありますか？ — Meminjam sesuatu
 3. Vて ありがとう／すみません — Terima kasih/maaf karena sudah ...
 
-**Kanji:** 海、公、止、市、民、駅、館、花
+**Kanji:** 都、員、夏、帰、病、起、真、借
 
 ## Bab 28. Hobi baru di Jepang（新しい趣味）
 
@@ -413,7 +413,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. N が できます／Vる こと が できます — Bisa ...
 5. KS＋のが 好き／苦手です — Suka/tidak kuat dengan keadaan ...
 
-**Kanji:** 毎、山、野、好、夕、方、回、全
+**Kanji:** 動、着、理、教、週、転、族、産
 
 ## Bab 29. Ke apotek & klinik（薬局と病院）
 
@@ -427,7 +427,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vて／Vなくて（理由） — Karena ..., ... (urutan kejadian)
 5. それで — Oleh karena itu
 
-**Kanji:** 分、聞、読、右、北、運、性、険
+**Kanji:** 問、強、終、野、悪、習、黒、進
 
 ## Bab 30. Belanja online & paket（ネットショッピング・荷物）
 
@@ -442,7 +442,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 5. Vた ところです — Baru saja ... (barusan banget)
 6. Vて みても いいですか — Boleh saya coba ...?
 
-**Kanji:** 午、京、魚、牛、鳥、送、指、払
+**Kanji:** 鳥、堂、魚、場、道、飲、開、運
 
 ## Bab 31. Musim di Jepang: hanami sampai salju（日本の季節）
 
@@ -456,7 +456,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vたり、Vたり します — Melakukan ... dan ... (antara lain)
 5. ～くて／～で（理由） — Karena ... (sebab ringan)
 
-**Kanji:** 歩、注、多、旅、田、帰、発、首
+**Kanji:** 朝、買、集、飯、貸、寒、業、意
 
 ## Bab 32. Aturan asrama & tempat kerja（寮と職場のルール）
 
@@ -469,7 +469,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. Vちゃ だめ／Vじゃ だめ — Tidak boleh ... (santai)
 4. ～なくちゃ（なりません） — Harus ... (santai)
 
-**Kanji:** 万、昼、早、紙、計、備、取、熱
+**Kanji:** 新、楽、試、働、暗、遠、駅、歌
 
 ## Bab 33. Chat santai dengan teman Jepang（友だちとのおしゃべり）
 
@@ -483,7 +483,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. ～よ — ... loh (memberi info)
 5. それ・そこ（話題を指す） — Itu/di situ (merujuk topik tadi)
 
-**Kanji:** 起、勉、音、乗、終、題、図、活
+**Kanji:** 銀、漢、説、質、館、親、薬、頭
 
 ## Bab 34. Hadiah, oleh-oleh & ucapan terima kasih（プレゼント・お土産・お礼）
 
@@ -497,7 +497,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vて あげます／もらいます／くれます — Memberi/menerima bantuan (aksi)
 5. ぜひ — Pasti/sangat ingin ...
 
-**Kanji:** 写、真、集、験、悪、遊、息、葉
+**Kanji:** 曜、験、題、顔、予、内、化、付
 
 ## Bab 35. Tersesat: tanya jalan & menjelaskan rute（道をたずねる）
 
@@ -510,7 +510,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. ～か、～（間接疑問） — (pertanyaan di dalam kalimat)
 4. Vて、Vて、～ — ... lalu ... lalu ... (berurutan)
 
-**Kanji:** 院、銀、降、渡、交、内、断、点
+**Kanji:** 号、込、失、申、加、必、由、示
 
 ## Bab 36. Makan malam bareng: rekomendasi menu（いっしょに晩ご飯）
 
@@ -524,7 +524,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vないで V — Melakukan ... tanpa ...
 5. N は どうですか — Kalau ... bagaimana? (usul)
 
-**Kanji:** 酒、期、面、由、平、煙、次、限
+**Kanji:** 平、払、当、全、伝、両、交、在
 
 ## Bab 37. Hari pertama kerja: instruksi & minta tolong（仕事の初日）
 
@@ -538,7 +538,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vて いきます — Pergi dengan ... / akan terus ...
 5. Vて きます — Pergi ... lalu kembali / datang dengan ...
 
-**Kanji:** 四、体、問、部、伝、呼、続、付
+**Kanji:** 式、守、成、曲、次、危、利、返
 
 ## Bab 38. Tubuh sehat: tidur, olahraga & makan（健康な体）
 
@@ -551,7 +551,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. ～すぎます — Terlalu ...
 4. Vる／Vない ように して います — Berusaha (tidak) ... (kebiasaan)
 
-**Kanji:** 腹、感、法、最、調、原、眠、種
+**Kanji:** 冷、初、抜、状、助、局、戻、定
 
 ## Bab 39. Festival & tradisi Jepang（祭りと行事）
 
@@ -564,7 +564,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. N に よって — Tergantung ...
 4. N に よって Vられました — Dibuat/didirikan oleh ...
 
-**Kanji:** 春、参、加、観、園、流、受、化
+**Kanji:** 取、限、受、性、法、参、呼、苦
 
 ## Bab 40. Lima tahun lagi: cita-cita & rencana（5年後の夢）
 
@@ -578,7 +578,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vる つもり／Vる 予定／N の 予定 — Berencana / sudah dijadwalkan
 5. ～と 思います — Saya pikir/menurut saya ...
 
-**Kanji:** 者、力、暗、質、術、若、留、助
+**Kanji:** 非、具、育、若、降、点、信、変
 
 ## Bab 41. Laporan kerja: masalah alat & kesalahan（仕事のトラブル報告）
 
@@ -592,7 +592,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vた まま — Masih dalam keadaan ... (dibiarkan)
 5. Vて いました — Dulu (pernah) ... (sekarang tidak lagi)
 
-**Kanji:** 左、病、習、秋、代、薬、医、戻
+**Kanji:** 庭、指、除、面、段、相、活、約
 
 ## Bab 42. Kabar dari kampung halaman（ふるさとのニュース）
 
@@ -607,7 +607,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 5. Vた ばかりです — Baru ... (belum lama)
 6. Vて＋から＋durasi＋に なります — Sudah ... (lamanya) sejak ...
 
-**Kanji:** 去、冬、寒、遠、考、婚、約、相
+**Kanji:** 美、背、要、客、科、逃、消、連
 
 ## Bab 43. Gempa, topan & evakuasi（地震・台風・避難）
 
@@ -621,7 +621,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vる／Vない ように、～ — Agar (tidak) ...
 5. 疑問詞＋Vたら いいですか — Sebaiknya ... apa/di mana/bagaimana?
 
-**Kanji:** 満、寄、暮、危、雪、逃、非、常
+**Kanji:** 配、原、席、部、酒、娘、流、眠
 
 ## Bab 44. Belajar terus: kursus & ujian（勉強・試験）
 
@@ -635,7 +635,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. N1 という N2 — N2 yang bernama/disebut N1
 5. Kata tanya alasan — Kenapa?
 
-**Kanji:** 耳、説、文、頭、信、科、利、示
+**Kanji:** 険、容、座、息、留、能、断、婦
 
 ## Bab 45. Pindahan & cari apartemen（引っ越し・部屋さがし）
 
@@ -650,7 +650,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 5. ～のに／～に（いい・便利・役に立つ・使う） — Bagus/praktis/berguna/dipakai untuk ...
 6. Keterangan waktu＋に 来ました — Datang pada (saat) ...
 
-**Kanji:** 七、走、顔、太、正、娘、談、認
+**Kanji:** 婚、寄、常、現、雪、宿、球、術
 
 ## Bab 46. Smartphone, SNS & internet（スマホ・SNS・ネット）
 
@@ -663,7 +663,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. 可能形＋し、～し — Bisa ..., bisa juga ...
 4. なかなか～ない — Tidak kunjung ...
 
-**Kanji:** 作、進、鳴、苦、晴、冷、客、初
+**Kanji:** 番、期、遅、最、備、落、費、遊
 
 ## Bab 47. Acara penting: nikahan, melayat & menjenguk（結婚式・お葬式・お見舞い）
 
@@ -676,7 +676,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 3. Vる ために／N の ために — Demi / untuk ...
 4. だけ／しか～ない — Hanya ...
 
-**Kanji:** 字、球、守、然、美、席、式、状
+**Kanji:** 報、痛、葉、晴、渡、満、登、然
 
 ## Bab 48. Pengalaman paling berkesan di Jepang（心に残った経験）
 
@@ -690,7 +690,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. 可能形＋て よかったです — Syukurlah bisa ...
 5. 可能形＋なくて 残念です — Sayang sekali tidak bisa ...
 
-**Kanji:** 思、育、局、現、抜、宿、雑、容
+**Kanji:** 感、園、数、煙、続、腹、資、髪
 
 ## Bab 49. Pilah sampah & hemat listrik（ごみ分別・節電）
 
@@ -705,7 +705,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 5. ～前に — Sebelum ...
 6. 疑問詞＋Vば いいですか — Seharusnya ... apa/bagaimana?
 
-**Kanji:** 員、声、曲、費、痛、配、具、報
+**Kanji:** 暮、種、演、認、雑、鳴、熱、調
 
 ## Bab 50. Rapat kecil & menyampaikan pendapat（ミーティング・意見）
 
@@ -719,4 +719,4 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. Vる のが KS／Vる のを V — (Aktivitas) itu ... / lupa melakukan ...
 5. N で V — Dengan (memakai) ...
 
-**Kanji:** 漢、難、数、成、返、能、資、職
+**Kanji:** 確、談、機、優、観、職、願、難
