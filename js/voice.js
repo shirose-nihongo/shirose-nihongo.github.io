@@ -203,7 +203,7 @@ async function engineUrl(text, vkey, speed = 1){
 }
 
 /* ---------------- Cadangan: suara browser ---------------- */
-const TTS_PITCH = { aoyama: .7, mochiko: 1.2, goki: 1.05, no7: 1.1, sourin: .6, nana: 1.4, kurita: .9 };
+const TTS_PITCH = { aoyama: .7, mochiko: 1.2, goki: 1.05, sourin: .6, sora: 1.2, kurono: .8 };
 function ttsLines(lines, my, rate){
   return new Promise((resolve) => {
     cancelPending = () => resolve(false);

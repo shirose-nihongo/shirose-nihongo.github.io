@@ -474,7 +474,7 @@ function putar(qOverride) {
   if (!qOverride && E) { E.sesi.putar[E.sesi.pos] = (E.sesi.putar[E.sesi.pos] || 0) + 1; simpanSesi(); }
   const lines = (q.ck.script && q.ck.script.length ? q.ck.script : q.ck.dialog).map(l => ({ s: l.s, t: String(l.t).replace(/<[^>]+>/g, "") }));
   {
-    window.SV.playScript({ file: q.ck.audio ? "./" + q.ck.audio : null, lines, voices: q.ck.voices || { N: "aoyama", F: "mochiko", M: "kurita" }, label: "Choukai", owner: "jlpt" });
+    window.SV.playScript({ file: q.ck.audio ? "./" + q.ck.audio : null, lines, voices: q.ck.voices || { N: "aoyama", F: "mochiko", M: "kurono" }, label: "Choukai", owner: "jlpt" });
   }
   if (!qOverride) {
     const sp = document.querySelector(".jx-audio .jx-muted");

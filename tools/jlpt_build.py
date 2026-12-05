@@ -226,7 +226,7 @@ def ck_from_real(r):
 
 def ck_from_template(t, no):
     script = [{"s": "N", "t": f"{no}番"}, {"s": "N", "t": t["set"] + t["q"]}] + [{"s": s, "t": x} for s, x in t["dialog"]] + [{"s": "N", "t": t["q"]}]
-    voices = {"N": "aoyama", "F": "mochiko", "M": "kurita"}
+    voices = {"N": "aoyama", "F": "mochiko", "M": "kurono"}
     return {
         "cat": "choukai", "tipe": "choukai", "tipe_jp": t["jp"],
         "q": t["q"], "opts": t["opts"], "ans": t["ans"],
@@ -251,7 +251,7 @@ def ck_from_sokuji(x, no):
     return {
         "cat": "choukai", "tipe": "choukai", "tipe_jp": "即時応答",
         "q": "（Dengarkan ucapannya, lalu pilih tanggapan yang paling tepat.）", "opts": opts, "ans": ans,
-        "ck": {"set": "", "audio": None, "script": script, "voices": {"N": "aoyama", "F": "mochiko", "M": "kurita"},
+        "ck": {"set": "", "audio": None, "script": script, "voices": {"N": "aoyama", "F": "mochiko", "M": "kurono"},
                "printed": False, "dialog": [{"s": "F", "t": line}], "jenis": "即時応答"},
         "ex": {
             "jawaban": f"{ans+1}. {opts[ans]}",
