@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Ujian Penuh tulisan tangan Building Cleaning: pNN.txt -> quiz.json["ujian"] (Ujian 1-10 tidak berubah)."""
-import json, random, re, glob, os, collections
-H = os.path.dirname(os.path.abspath(__file__)); Q = os.path.join(H, "..", "..", "..", "data", "ssw", "building-cleaning", "quiz.json")
+"""Ujian Penuh tulisan tangan Building Cleaning: pNN.txt -> quiz.json["ujian"].
+p01-p10 = Ujian Penuh 1-10 (menggantikan ujian 1-10 susunan otomatis, id full-q1..full-q10 tetap), p11-p30 = Ujian 11-30.
+Teks Jepang p01-p10 boleh tanpa furigana: kanji tanpa ruby diberi {漢字|よみ} otomatis (tools/ssw/bc_furi.py).
+Ujian 11-30 tidak disentuh furigana otomatis (21-30 sengaja menguji bacaan kanji)."""
+import json, random, re, glob, os, collections, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..")); from bc_furi import furi as _furi
+Q = os.path.join(H, "..", "..", "..", "data", "ssw", "building-cleaning", "quiz.json")
 quiz = json.load(open(Q, encoding="utf-8")); out = []
 for f in sorted(glob.glob(os.path.join(H, "p*.txt"))):
     no = int(re.findall(r"p(\d+)\.txt", f)[0]); rnd = random.Random(f"bc-ujian-{no}")
+    furi = _furi if no <= 10 else (lambda t: t)
     blocks = [b.strip().split("\n") for b in re.split(r"^(?=@)", open(f, encoding="utf-8").read(), flags=re.M) if b.startswith("@")]
     npg = sum(1 for b in blocks if b[0].startswith("@PG"))
     slots = [i % 4 for i in range(npg)]; rnd.shuffle(slots)   # posisi kunci rata
@@ -13,8 +18,9 @@ for f in sorted(glob.glob(os.path.join(H, "p*.txt"))):
         head = b[0].split(); d = {}; opts = []
         for ln in b[1:]:
             k, v = ln.split(" ", 1)
-            if k in "+-": opts.append((k, dict(zip(("id", "jp"), [x.strip() for x in v.split(" ~ ")]))))
+            if k in "+-": opts.append((k, dict(zip(("id", "jp"), [x.strip() if i == 0 else furi(x.strip()) for i, x in enumerate(v.split(" ~ "))]))))
             else: d[k] = v
+        d["QJ"], d["EJ"] = furi(d["QJ"]), furi(d["EJ"])
         it = {"q": {"id": d["Q"], "jp": d["QJ"]}, "exp": {"id": d["E"], "jp": d["EJ"]}, "bab": head[1]}
         if head[0] == "@MB":
             it["q"] = {"id": f"Benar atau salah: “{d['Q']}”", "jp": f"○か×か。「{d['QJ']}」"}

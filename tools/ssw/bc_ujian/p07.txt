@@ -1,0 +1,371 @@
+; Ujian Penuh 7 (Sulit)
+@MB bab1 B
+Q Jika ada kerusakan pada peralatan yang dipakai, petugas selalu melaporkannya ke PIC sebelum pulang.
+QJ 使った道具がこわれていたら、帰る前に必ず責任者に報告する。
+E Benar.
+EJ ○。
+@MB bab1 S
+Q Jika datang terlambat hanya 5 menit, tidak perlu memberi kabar karena tidak merepotkan siapa pun.
+QJ 5分だけの遅刻なら、だれにも迷惑をかけないので連絡しなくてよい。
+E Salah. Telat dan absen merepotkan rekan kerja dan tamu.
+EJ ×。遅刻は仲間とお客様に迷惑をかけます。
+@MB bab1 S
+Q Dalam HOURENSOU, “Soudan” dilakukan saat pekerjaan yang diminta sudah selesai.
+QJ 報連相の「相談」は、たのまれた仕事が終わったときにする。
+E Salah. Saat pekerjaan selesai → Houkoku (lapor). Soudan untuk hal yang perlu perbaikan atau tidak dimengerti.
+EJ ×。終わったときは報告です。
+@MB bab1 B
+Q Cleaning Service sering berhadapan langsung dengan tamu sehingga tutur kata dan postur tubuh perlu diperhatikan.
+QJ 清掃ではお客様と直接会うことが多いので、言葉づかいと姿勢に気をつける。
+E Benar.
+EJ ○。
+@MB bab1 S
+Q Rekan kerja hanya rekan saat bekerja dan tidak perlu dijadikan teman.
+QJ 同僚は仕事中だけの仲間で、友達になる必要はない。
+E Salah. Rekan kerja juga akan menjadi teman; saling hargai.
+EJ ×。同僚は友達にもなります。
+@PG bab1
+Q Pagi ini kamu demam tinggi. Tindakan yang sesuai buku adalah…
+QJ 今朝、高い熱がある。本に合った行動は？
++ Menghubungi tempat kerja untuk memberi kabar tidak bisa masuk ~ 職場に連絡して休むことを伝える
+- Tetap datang tanpa memberi tahu siapa pun ~ だれにも言わずに出勤する
+- Tidak masuk dan memberi kabar besok ~ 休んで、明日連絡する
+- Meminta teman menggantikan tanpa memberi tahu PIC ~ 責任者に言わずに友達に代わってもらう
+E Jika tidak bisa masuk karena sakit, harus menghubungi/memberi kabar; jaga kesehatan.
+EJ 休むときは連絡します。
+@PG bab1
+Q Mana yang SALAH tentang ojigi menurut buku?
+QJ おじぎについて間違っているのは？
++ Membungkuk hanya dengan menundukkan kepala ~ 頭だけを下げる
+- Membungkuk dari pinggang ~ 腰から曲げる
+- Kaki dirapatkan ~ 足をそろえる
+- Sudut sekitar 15°〜45° ~ 角度は15°〜45°
+E Ojigi: bungkukkan badan dari pinggang, kaki rapat, 15°〜45°.
+EJ 腰から体を曲げます。
+@PG bab1
+Q Sebelum pulang, kamu mengecek pekerjaan dan melapor ke PIC. Hal lain yang termasuk prosedur selesai bekerja adalah…
+QJ 帰る前に仕事を確認して報告した。ほかに退勤ですることは？
++ Memeriksa peralatan dan mengucapkan “Otsukaresama deshita” ~ 道具を点検し「お疲れさまでした」と言う
+- Mengunggah foto hasil kerja ke media sosial ~ 仕事の写真をSNSにのせる
+- Membawa kunci gedung pulang untuk besok ~ 明日のために建物の鍵を持ち帰る
+- Menyimpan seragam di rumah ~ 制服を家に置いておく
+E Cek pekerjaan, lapor PIC, periksa peralatan, ucapkan “Otsukaresama deshita”.
+EJ 道具の点検とあいさつです。
+@PG bab1
+Q Kamu ingin melaporkan kebocoran air di toilet lantai 2. Laporan dengan 5W1H yang PALING baik adalah…
+QJ 2階のトイレの水もれを伝えたい。5W1Hで一番よい連絡は？
++ “Jam 10.00 di toilet pria lantai 2, air bocor dari bawah wastafel; sudah saya pasang Floor Sign.” ~ 「10時、2階の男子トイレで洗面台の下から水もれ。フロアサインを置きました」
+- “Ada masalah di toilet.” ~ 「トイレに問題があります」
+- “Tadi ada air, mungkin nanti kering sendiri.” ~ 「さっき水がありました。たぶん乾きます」
+- “Toilet rusak, saya pulang dulu.” ~ 「トイレがこわれました。先に帰ります」
+E Renraku dengan 5W1H: kapan, di mana, apa, bagaimana, dan tindakan yang sudah diambil.
+EJ 5W1Hで具体的に連絡します。
+@PG bab1
+Q Kotoran yang tidak bisa dibersihkan dengan cara biasa ditangani oleh…
+QJ ふつうの方法で落ちない汚れはどの清掃で落とす？
++ Pembersihan berkala ~ 定期清掃
+- Pembersihan harian ~ 日常清掃
+- Pemeriksaan akhir oleh PIC ~ 責任者の最終確認
+- Penggantian bahan bangunan ~ 建材の交換
+E Pembersihan berkala membersihkan kotoran yang tidak bisa dibersihkan dengan cara biasa.
+EJ 定期清掃です。
+@PG bab1
+Q Pernyataan Mai: “Pekerjaan ini membuat orang hidup nyaman dan bahagia.” Kak Kei menanggapi bahwa…
+QJ マイさん「人が快適に幸せに暮らせるようにがんばる」。ケイさんの答えは？
++ Benar, mereka berjuang untuk membuat semua orang bahagia ~ そう、みんなを幸せにするためにがんばる
+- Pekerjaan ini hanya soal menghilangkan sampah ~ ゴミを取るだけの仕事だ
+- Kebahagiaan tamu bukan urusan Cleaning Service ~ お客様の幸せは関係ない
+- Yang penting cepat selesai ~ 早く終わればよい
+E Kak Kei: “Kami akan berjuang untuk membuat semua orang bahagia!”
+EJ みんなを幸せにするためにがんばります。
+@PG bab1
+Q Kamu melihat dua rekan bertengkar soal masalah pribadi di depan tamu. Prinsip buku yang dilanggar adalah…
+QJ 同僚2人がお客様の前で私的なことでけんかしている。本のどのルールに反する？
++ Pisahkan masalah pekerjaan dan pribadi; saling hargai saat bekerja ~ 仕事と私的なことを分け、仕事中はたがいを大切にする
+- Posisi ditentukan oleh umur ~ 立場は年齢で決まる
+- Rapat harus dihadiri tepat waktu ~ 会議に遅れない
+- Seragam harus rapi ~ 制服をきちんと着る
+E Pisahkan masalah di tempat kerja dan pribadi, saling hargai sesama saat bekerja.
+EJ 仕事と私的な問題を分けます。
+@MB bab2 S
+Q Pintu masuk dan koridor sebaiknya dibersihkan saat tamu sedang ramai masuk kerja agar langsung terlihat bersih.
+QJ 入口と廊下は、お客様が出勤してくる時間に掃除するとよい。
+E Salah. Hindari jam masuk kerja tamu agar tidak mengganggu.
+EJ ×。出勤時間を避けます。
+@MB bab2 B
+Q Lantai yang ada noda air dibersihkan dengan kain pel, dan kondisinya perlu disesuaikan.
+QJ 水のしみがある床はモップでふき、状況に合わせる。
+E Benar.
+EJ ○。
+@MB bab2 S
+Q Saat menyapu pinggir dinding, sapu dipegang tegak lurus (90°) agar menempel ke plint.
+QJ 壁ぎわを掃くときは、ほうきを90°にして幅木につける。
+E Salah. Sudut sekitar 45° dan hati-hati agar tidak terkena plint.
+EJ ×。約45°で、幅木に当てません。
+@MB bab2 B
+Q Saat membersihkan pinggir dinding dengan Dust Cloth, kepala pel dimiringkan.
+QJ ダストクロスで壁ぎわをふくときは、ヘッドを傾ける。
+E Benar. Hati-hati agar kepala pel tidak menyentuh plint.
+EJ ○。
+@MB bab2 S
+Q Di sudut ruangan, kain pel ditekan ke plint agar sudut bersih.
+QJ 部屋のすみは、モップを幅木に押しつけてふく。
+E Salah. Sudut dibersihkan dengan bantuan tangan; jangan sampai pel terkena plint.
+EJ ×。手を使い、幅木に当てません。
+@MB bab2 S
+Q Kecepatan menyedot dengan tipe Pod adalah sekitar 5 detik untuk satu kali maju-mundur.
+QJ ポット型は、1回の往復を約5秒で動かす。
+E Salah. Sekitar 2 detik untuk satu kali maju-mundur.
+EJ ×。約2秒です。
+@MB bab2 S
+Q Pada ruang rapat berkarpet, bagian di bawah kursi pojok biasanya paling kotor sehingga menjadi pusat pembersihan.
+QJ カーペットの会議室では、すみのいすの下が一番汚れるので、そこを中心にそうじする。
+E Salah. Kotoran karpet menumpuk di jalur lalu lalang; pusatkan di sana.
+EJ ×。通路を中心にします。
+@MB bab2 B
+Q Wastafel dibersihkan dengan pad putih, lalu lap basah, lalu lap kering sampai sisi belakang.
+QJ 洗面台は白パッド、水ぶき、からぶきの順で、裏までふく。
+E Benar. Jangan sampai noda kerak tersisa.
+EJ ○。
+@MB bab2 S
+Q Lantai di bawah tempat sampah dan lady bin tidak perlu dilap karena tertutup.
+QJ ゴミ箱とサニタリーボックスの下は、かくれているのでふかなくてよい。
+E Salah. Geser dan lap juga bagian bawahnya.
+EJ ×。動かして下もふきます。
+@PG bab2
+Q Kamu menaruh keranjang peralatan saat membersihkan koridor. Posisi yang sesuai buku adalah…
+QJ 廊下の掃除中、資材カゴをどこに置く？
++ Jauh dari jalur orang lalu lalang ~ 人が通る所から離れた所
+- Di tengah koridor agar mudah dijangkau ~ 取りやすい廊下の中央
+- Di depan pintu lift ~ エレベーターの前
+- Di depan pintu toilet ~ トイレの入口の前
+E Saat menaruh keranjang, jauhkan dari jalur lalu lalang.
+EJ 通路から離します。
+@PG bab2
+Q Dari empat alat lantai di buku, mana yang TIDAK termasuk?
+QJ 本の床の道具4つに入っていないものは？
++ Polisher ~ ポリッシャー
+- Dust Cloth ~ ダストクロス
+- Sapu ruangan ~ 自在ぼうき
+- Penyedot debu ~ 掃除機
+E Empat alat lantai harian: Dust Cloth, sapu ruangan, lap (mop), penyedot debu.
+EJ ポリッシャーは定期清掃の道具です。
+@PG bab2
+Q Toilet terlihat bersih, tetapi baru dipakai orang yang sakit flu. Menurut buku, kotoran yang perlu diwaspadai adalah…
+QJ トイレはきれいに見えるが、かぜの人が使った。気をつける汚れは？
++ Kotoran tak terlihat seperti virus dan bakteri yang perlu desinfeksi ~ 消毒が必要な、ウイルスや細菌などの見えない汚れ
+- Tidak ada, karena tampak bersih ~ きれいに見えるのでない
+- Hanya debu di tempat tinggi ~ 高い所のホコリだけ
+- Hanya rambut di lantai ~ 床の髪の毛だけ
+E Kotoran tak terlihat tetap berbahaya bagi kesehatan dan memerlukan desinfeksi/pemutih.
+EJ 見えない汚れは消毒します。
+@PG bab2
+Q Saat sedang menyapu, ujung tangkai sapu mengenai lengan tamu. Teknik buku yang melindungi dalam situasi ini adalah…
+QJ 掃いているとき、柄の先がお客様のうでに当たった。どの持ち方が守りになる？
++ Ujung tangkai ditekan ibu jari sehingga jempol menjadi bantalan ~ 柄の先を親指で押さえ、指がクッションになる
+- Sapu diayunkan rendah ~ ほうきを低く振る
+- Sapu dipegang di tengah tangkai ~ 柄の真ん中を持つ
+- Sapu dipegang dengan dua tangan jauh dari ujung ~ 両手で先から遠くを持つ
+E Pegang dengan ibu jari menekan ujung; ibu jari berfungsi sebagai bantalan.
+EJ 親指がクッションになります。
+@PG bab2
+Q Kamu memasang Dust Cloth. Urutan yang BENAR adalah…
+QJ ダストクロスをつける。正しい順番は？
++ Cloth diletakkan di curing mat, kepala pel dijepit, dirapikan, lalu atur pegangan setinggi mata ~ 養生マットにクロスを置き、ヘッドをはさんで整え、柄を目の高さにする
+- Pegangan dipasang dulu, lalu cloth dililitkan ke kepala pel di lantai ~ 先に柄をつけ、床でクロスを巻く
+- Cloth dibasahi dulu agar debu menempel ~ 先にクロスをぬらす
+- Cloth dipasang setelah lantai disapu dengan pel basah ~ モップでふいたあとにつける
+E Letakkan cloth di curing mat, jepit, rapikan; atur pegangan setinggi mata.
+EJ 養生マットの上でつけます。
+@PG bab2
+Q Kamu selesai mengepel dan kembali ke pintu masuk. Penyelesaian yang sesuai buku adalah…
+QJ モップで入口に戻ってきた。本に合った終わり方は？
++ Bersihkan perlahan dekat pintu (tekan dengan tangan), lalu angkat kain pel ~ 入口の近くを手で押さえてゆっくりふき、糸を上げて終わる
+- Langsung angkat pel di tengah ruangan ~ 部屋の中央ですぐ上げる
+- Seret pel ke luar pintu ~ ドアの外へ引きずる
+- Ulangi seluruh rute sekali lagi ~ ルートをもう一度ふく
+E Kembali ke pintu masuk, bersihkan perlahan bagian dekat pintu, angkat kain pel, selesai.
+EJ ゆっくりふいて糸を上げます。
+@PG bab2
+Q Mengapa body penyedot debu dipindahkan dengan tangan, bukan dengan menarik selang?
+QJ なぜ掃除機の本体はホースを引かずに手で動かす？
++ Agar selang dan kabel tidak tertarik atau rusak ~ ホースやコードを引っぱってこわさないため
+- Agar lebih cepat ~ 速くするため
+- Agar kantung kertas tidak penuh ~ 紙パックがいっぱいにならないため
+- Agar nosel menempel ke lantai ~ ノズルを床につけるため
+E Jangan sampai kabel tertarik; pindahkan body dengan tangan (jangan tarik selang).
+EJ ホースを引っぱりません。
+@PG bab2
+Q Setelah menggulung kabel penyedot debu, posisi yang BENAR adalah…
+QJ コードを巻いたあと、正しい置き方は？
++ Gulungan di bagian atas, steker di sisi luar gulungan ~ 巻いたコードは上に、プラグは外側
+- Gulungan di bawah body, steker di dalam gulungan ~ 本体の下に置き、プラグは内側
+- Kabel dibiarkan terurai di lantai ~ 床にのばしておく
+- Steker dimasukkan ke selang ~ プラグをホースに入れる
+E Taruh kabel yang sudah digulung di atas; steker di sisi luar gulungan.
+EJ プラグは外側です。
+@PG bab2
+Q Penyedot Upright berbeda dari Pod karena…
+QJ アップライト型がポット型とちがう点は？
++ Sikat dalam nosel memukul pile karpet sehingga kotoran terangkat, lalu disedot ke kantung oleh kipas ~ ノズルのブラシがパイルをたたいて汚れを上げ、ファンで紙パックへ吸う
+- Tidak memakai listrik ~ 電気を使わない
+- Menyedot air kotor ~ 汚水を吸う
+- Hanya untuk lantai batu ~ 石の床だけに使う
+E Sikat dalam nosel memukul karpet sehingga kotoran terangkat, lalu disedot.
+EJ ブラシで汚れを上げて吸います。
+@PG bab2
+Q Lap berwarna dibagi pemakaiannya. Warna lap untuk tutup dan bagian dalam tempat sampah toilet adalah…
+QJ トイレのゴミ箱のふたや中をふく布の色は？
++ Biru ~ 青
+- Merah ~ 赤
+- Putih ~ 白
+- Kuning ~ 黄色
+E Jika tutup dan bagian dalam tempat sampah kotor, bersihkan dengan lap biru.
+EJ 青い布です。
+@PG bab2
+Q Kaca etalase sangat kotor oleh sidik jari. Cara memakai pembersih kaca yang sesuai buku adalah…
+QJ ショーケースのガラスに指のあとがたくさんある。ガラスクリーナーの使い方は？
++ Langsung disemprotkan ke kaca, lalu dilap ~ 直接ガラスにかけてふく
+- Disemprot ke lap seperti biasa saja ~ ふだんどおり布にかける
+- Dicampur air di ember lalu dipel ~ バケツの水にまぜてモップでふく
+- Tidak memakai pembersih, cukup lap kering ~ クリーナーを使わずからぶき
+E Biasanya semprot ke kain lap; jika kotorannya banyak, langsung semprot ke kaca.
+EJ 汚れが多いときは直接かけます。
+@PG bab2
+Q Saat membersihkan urinoir bagian atas, mengapa ujung sarung tangan dilipat?
+QJ 小便器の上をそうじするとき、なぜ手袋の先を折る？
++ Mencegah tetesan mengenai tangan ~ しずくが手につかないように
+- Agar sarung tangan tidak lepas ~ 手袋がぬげないように
+- Agar sensor tidak menyala ~ センサーが反応しないように
+- Agar lebih mudah memegang sikat ~ ブラシを持ちやすくするため
+E Lipat ujung sarung tangan untuk mencegah tetesan kena tangan.
+EJ しずくが手につかないようにします。
+@PG bab2
+Q Pada kloset, bagian yang dilap kering dengan lap PUTIH di akhir adalah…
+QJ 便器で、最後に白いからぶき布でふくのは？
++ Bagian yang sering disentuh: tangki, tempat tisu, tombol panel, permukaan dan tutup ~ よくさわる所：タンク、紙ホルダー、操作パネル、便座とふた
+- Bagian dalam kloset dan rim ~ 便器の内側とふち
+- Lubang kloset ~ 便器の排水口
+- Lantai di sekitar kloset ~ 便器のまわりの床
+E Lap kering putih untuk bagian yang sering disentuh orang.
+EJ よくさわる所をふきます。
+@PG bab2
+Q Lantai toilet sudah disapu dan dipel dengan kain pel yang diperas. Langkah TERAKHIR adalah…
+QJ トイレの床を掃いて、水ぶきした。最後にすることは？
++ Lap dengan lap kering ~ からぶきする
+- Menyemprot karbol asam ke seluruh lantai ~ 床全体に酸性洗剤をかける
+- Memasang wax ~ ワックスをぬる
+- Membiarkan lantai basah agar segar ~ さわやかにするためにぬれたままにする
+E Lantai toilet: sapu/handheld → mop basah yang diperas → lap kering.
+EJ 最後はからぶきです。
+@PG bab2
+Q Rekan mencuci tangan selama 10 detik dan berkata sudah cukup. Menurut buku…
+QJ 同僚が10秒手を洗って、これでいいと言う。本では？
++ Kurang; cuci tangan lebih dari 20 detik ~ 足りない。20秒以上洗う
+- Cukup jika memakai sabun batang ~ 固形せっけんならよい
+- Cukup jika memakai sarung tangan saat bekerja ~ 作業中手袋をしていたならよい
+- Cukup jika airnya hangat ~ お湯ならよい
+E Cucilah tangan lebih dari 20 detik.
+EJ 20秒以上洗います。
+@PG bab2
+Q Menurut buku, sekitar 20% kecelakaan kerja Cleaning Service adalah…
+QJ 本では、清掃作業の事故の約20%は？
++ Tabrakan dan terjatuh ~ 激突と墜落・転落
+- Terjungkal ~ 転倒
+- Tersetrum ~ 感電
+- Keracunan karbol ~ 洗剤の中毒
+E 40% terjungkal; 20% tabrakan dan terjatuh.
+EJ 激突と墜落・転落です。
+@MB bab3 S
+Q Bekas heal sepatu termasuk kotoran anorganik.
+QJ ヒールマークは無機質の汚れである。
+E Salah. Bekas heal termasuk tipe minyak, bersama sebum.
+EJ ×。油性の汚れです。
+@MB bab3 B
+Q Pembersih karat besi dan pembersih toilet asam berada pada ujung skala pH yang sama (pH 0).
+QJ 鉄のさび取りと酸性トイレ洗剤は、同じpH0のグループである。
+E Benar. Keduanya tipe asam.
+EJ ○。
+@MB bab3 S
+Q Rute dasar pembersihan adalah dari tempat luas ke tempat sempit.
+QJ 基本のルートは、広い所からせまい所へである。
+E Salah. Dari tempat sempit ke tempat luas.
+EJ ×。せまい所から広い所へです。
+@MB bab3 B
+Q Pada pembersihan lantai vinil, karbol yang dipakai adalah tipe alkali.
+QJ ビニル床の床面洗浄には、アルカリ性洗剤を使う。
+E Benar. Daftar peralatan polisher memuat karbol tipe alkali dan wax resin.
+EJ ○。
+@MB bab3 S
+Q Untuk memundurkan polisher, body dimiringkan ke kiri.
+QJ ポリッシャーを後ろに下げるには、本体を左に傾ける。
+E Salah. Mundur = miring ke kanan; miring ke kiri = maju.
+EJ ×。下げるときは右に傾けます。
+@MB bab3 S
+Q Setelah menarik squeegee ke bawah, sisa sabun dibiarkan dulu sampai semua panel selesai.
+QJ スクイジーを下に引いたあと、全部終わるまで洗剤を残しておく。
+E Salah. Sisa sabun harus segera dibersihkan dengan lap setiap tarikan.
+EJ ×。すぐ布でふきます。
+@PG bab3
+Q Staples, klip, rambut, dan sampah adalah kotoran khas di lantai…
+QJ ホッチキスの針、クリップ、髪の毛、ゴミが多いのはどこの床？
++ Kantor ~ 事務所
+- Karpet ~ カーペット
+- Pintu masuk dan koridor ~ 入口と廊下
+- Vinil ~ ビニル
+E Lantai kantor: rambut dan sampah, isi staples dan klip.
+EJ 事務所の床です。
+@PG bab3
+Q Karbol menengah untuk lantai dan pembersih toilet menengah memiliki pH sekitar…
+QJ 床用中性洗剤と中性トイレ洗剤のpHは？
++ pH 6 ~ pH6
+- pH 3 ~ pH3
+- pH 8 ~ pH8
+- pH 11 ~ pH11
+E Tipe menengah (pH 6).
+EJ pH6です。
+@PG bab3
+Q Sebuah gedung sering terkena noda dan goresan di lantai lobi. Menurut prinsip ke-5, langkah yang tepat adalah…
+QJ ロビーの床がすぐ汚れて傷がつく。5番目の原則に合った方法は？
++ Melindungi lantai dengan bahan perawatan lantai seperti wax ~ ワックスなどの床維持材で床を守る
+- Mencuci lantai dengan karbol asam tiap hari ~ 毎日酸性洗剤で洗う
+- Menutup lobi untuk tamu ~ ロビーを閉める
+- Mengganti material lantai tiap bulan ~ 毎月床をかえる
+E Tindakan pencegahan: material perawatan lantai melindungi lantai dari kotoran.
+EJ 床維持材で守ります。
+@PG bab3
+Q Langkah TERAKHIR saat menegakkan polisher sebelum mulai mencuci adalah…
+QJ ポリッシャーを起こすとき、洗う前の最後の手順は？
++ Memegang tuas kanan sambil mendorong safety lock ~ 安全ロックを押しながら右レバーをにぎる
+- Mengeluarkan penyangga (stand) ~ スタンドを出す
+- Memasang pad ke alas pad ~ パッドをパッド台につける
+- Mencabut colokan ~ プラグを抜く
+E Tarik penyangga, kunci roda, atur pegangan, angkat roda, pegang tuas kanan sambil dorong safety lock.
+EJ 安全ロックを押しながら右レバーです。
+@PG bab3
+Q Saat polisher bekerja di dekat dinding, hal yang sesuai buku adalah…
+QJ 壁の近くでポリッシャーを使うときは？
++ Bergerak dari kanan ke kiri dan jangan mengotori plint atau tembok ~ 右から左へ動かし、幅木や壁を汚さない
+- Menekan pad ke plint agar sudut bersih ~ パッドを幅木に押しつける
+- Mematikan polisher dan memakai lap saja ~ 止めて布だけでふく
+- Bergerak cepat dari kiri ke kanan ~ 左から右へ速く動かす
+E Jangan menabrak/mengotori plint; di dekat dinding bergerak dari kanan ke kiri.
+EJ 右から左へ動かします。
+@PG bab3
+Q Urutan setelah polisher selesai yang BENAR adalah…
+QJ ポリッシャーを使ったあとの正しい順番は？
++ Turunkan roda → baringkan di curing mat → cabut colokan → lepas pad → lap body dan kabel ~ 車輪を下げる→養生マットに寝かせる→プラグを抜く→パッドを外す→本体とコードをふく
+- Lepas pad → cabut colokan → turunkan roda → lap body ~ パッドを外す→プラグを抜く→車輪を下げる→本体をふく
+- Lap body → lepas pad → cabut colokan → turunkan roda ~ 本体をふく→パッドを外す→プラグを抜く→車輪を下げる
+- Cabut kabel dengan menarik → baringkan di lantai → lepas pad ~ コードを引いて抜く→床に寝かせる→パッドを外す
+E Turunkan roda, baringkan di curing mat, cabut colokan, lepas pad, kumpulkan air kotor, lap body dan kabel.
+EJ プラグを抜いてからパッドを外します。
+@PG bab3
+Q Squeegee ditarik ke bawah sekaligus hingga sekitar…
+QJ スクイジーは一度に下へどのくらい引く？
++ 20 cm ~ 20センチ
+- 5 cm ~ 5センチ
+- 50 cm ~ 50センチ
+- Seluruh tinggi kaca sekaligus ~ ガラスの高さ全部
+E Tarik ke bawah sekaligus hingga 20 cm, sambil menyesuaikan sudut.
+EJ 20センチです。
