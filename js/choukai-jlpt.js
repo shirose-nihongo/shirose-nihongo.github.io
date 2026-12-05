@@ -215,7 +215,7 @@ function scoreHtml(pr){
   return `<b>${pr.ok}</b> benar dari <b>${pr.done}</b> dijawab · ${pr.total} soal${pr.done ? ` · ${pct}%` : ""}`;
 }
 
-const GALERI_SEMBUNYI = new Set(["kurono", "sora"]);   // belum punya MP3 contoh di audio/vv/test (jalankan: python tools/vv_build.py test), sementara disembunyikan
+const GALERI_SEMBUNYI = new Set();   // contoh suara dibuat otomatis oleh workflow voice-pack (job "sampel")
 async function fillVoiceGallery(tries = 0){
   const vs = await SV.voiceList(); const g = document.getElementById("vv-grid");
   if (!g || g.dataset.filled){ if (!g && tries < 40) setTimeout(() => fillVoiceGallery(tries + 1), 150); return; }
