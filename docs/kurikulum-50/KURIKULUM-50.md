@@ -22,27 +22,27 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 | 8 | A1 | Ini punya siapa? Benda milik orang（だれのですか） | 2 | 3 | 1 | 1 | 9 | 3 | 0 | 17 | 8 |
 | 9 | A1 | Kartu identitas: umur, nomor HP & alamat（わたしのプロフィール） | 2 | 1 | 1 | 1 | 15 | 1 | 0 | 19 | 8 |
 | 10 | A1 | Profesi & tempat kerja/sekolah（仕事と職場） | 1 | 1 | 4 | 1 | 26 | 2 | 5 | 39 | 8 |
-| 11 | A1 | Langit hari ini: cuaca & suhu（今日の天気） | 5 | 8 | 1 | 1 | 22 | 3 | 3 | 38 | 8 |
+| 11 | A1 | Langit hari ini: cuaca & suhu（今日の天気） | 4 | 8 | 1 | 1 | 22 | 3 | 3 | 38 | 8 |
 | 12 | A1 | Lemari baju: warna & ukuran（服の色とサイズ） | 5 | 5 | 1 | 2 | 52 | 12 | 8 | 80 | 8 |
 | 13 | A1 | Kamar kos/asrama: ada apa di dalamnya（わたしの部屋） | 4 | 4 | 1 | 1 | 57 | 8 | 13 | 84 | 8 |
 | 14 | A1 | Hewan peliharaan & hewan di Jepang（動物） | 4 | 1 | 1 | 1 | 15 | 2 | 0 | 20 | 8 |
 | 15 | A1 | Kotak bento: makanan & rasanya（お弁当） | 5 | 1 | 1 | 1 | 52 | 4 | 12 | 71 | 8 |
 | 16 | A1 | Kotaku vs kota di Jepang（わたしの町と日本の町） | 6 | 5 | 1 | 1 | 18 | 5 | 6 | 36 | 8 |
 | 17 | A1 | Peta lingkungan: minimarket, stasiun, ATM（近所の地図） | 2 | 1 | 1 | 1 | 62 | 4 | 10 | 79 | 8 |
-| 18 | A1 | Di konbini 24 jam（コンビニで） | 6 | 2 | 1 | 1 | 23 | 3 | 8 | 38 | 8 |
-| 19 | A1 | Mimpi traveling: tempat yang ingin dikunjungi（行きたいところ） | 4 | 10 | 2 | 3 | 86 | 6 | 9 | 116 | 8 |
+| 18 | A1 | Di konbini 24 jam（コンビニで） | 7 | 2 | 1 | 1 | 23 | 3 | 8 | 38 | 8 |
+| 19 | A1 | Mimpi traveling: tempat yang ingin dikunjungi（行きたいところ） | 5 | 10 | 2 | 3 | 86 | 6 | 9 | 116 | 8 |
 | 20 | A1 | Jadwal mingguan: kerja, libur & olahraga（一週間のスケジュール） | 5 | 2 | 1 | 3 | 31 | 2 | 6 | 45 | 8 |
 | 21 | A1 | Naik kereta pertama kali（はじめての電車） | 4 | 5 | 4 | 3 | 63 | 1 | 12 | 88 | 8 |
 | 22 | A1 | Alarm pagi: dari bangun sampai berangkat（朝の時間） | 3 | 1 | 2 | 1 | 54 | 5 | 7 | 70 | 8 |
 | 23 | A1 | Hari libur kemarin（きのうの休み） | 5 | 3 | 1 | 1 | 21 | 2 | 10 | 38 | 8 |
-| 24 | A1 | Masak sendiri di dapur asrama（寮のキッチンで） | 4 | 6 | 8 | 2 | 49 | 4 | 8 | 77 | 8 |
+| 24 | A1 | Masak sendiri di dapur asrama（寮のキッチンで） | 2 | 6 | 8 | 2 | 49 | 4 | 8 | 77 | 8 |
 | 25 | A1 | Kirim pesan ke teman: janjian ketemu（友だちと約束） | 5 | 4 | 3 | 2 | 27 | 2 | 10 | 48 | 8 |
 | 26 | A2 awal | Bank, kantor pos & tagihan（銀行・郵便局・支払い） | 3 | 9 | 3 | 2 | 62 | 1 | 9 | 86 | 8 |
 | 27 | A2 awal | Tetangga & sopan santun di lingkungan（近所の人とマナー） | 3 | 6 | 3 | 6 | 50 | 2 | 5 | 72 | 8 |
 | 28 | A2 awal | Hobi baru di Jepang（新しい趣味） | 5 | 4 | 1 | 1 | 55 | 4 | 11 | 76 | 8 |
 | 29 | A2 awal | Ke apotek & klinik（薬局と病院） | 5 | 6 | 4 | 5 | 44 | 6 | 6 | 71 | 8 |
 | 30 | A2 awal | Belanja online & paket（ネットショッピング・荷物） | 6 | 1 | 1 | 1 | 24 | 1 | 0 | 28 | 8 |
-| 31 | A2 awal | Musim di Jepang: hanami sampai salju（日本の季節） | 5 | 2 | 1 | 1 | 23 | 7 | 4 | 38 | 8 |
+| 31 | A2 awal | Musim di Jepang: hanami sampai salju（日本の季節） | 6 | 2 | 1 | 1 | 23 | 7 | 4 | 38 | 8 |
 | 32 | A2 awal | Aturan asrama & tempat kerja（寮と職場のルール） | 4 | 11 | 1 | 4 | 19 | 1 | 9 | 45 | 8 |
 | 33 | A2 awal | Chat santai dengan teman Jepang（友だちとのおしゃべり） | 5 | 3 | 1 | 1 | 31 | 1 | 5 | 42 | 8 |
 | 34 | A2 awal | Hadiah, oleh-oleh & ucapan terima kasih（プレゼント・お土産・お礼） | 5 | 2 | 2 | 4 | 20 | 1 | 10 | 39 | 8 |
@@ -184,8 +184,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 1. ナA-です／イA-いです — (Kondisi) ... (kata sifat)
 2. ナA-じゃないです／イA-くないです — Tidak ... (kata sifat negatif)
 3. ～でしょう — Diperkirakan ... (prakiraan)
-4. ～かもしれません — Mungkin ...
-5. ～くないですか／～じゃないですか — Apa tidak ...? (pertanyaan negatif)
+4. ～くないですか／～じゃないですか — Apa tidak ...? (pertanyaan negatif)
 
 **Kanji:** 聞、力、口、工、夕、手、止、方
 
@@ -281,6 +280,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 4. N で（お願いします／いいです） — Pilih ... saja
 5. Kata tanya＋でも いいです — Apa pun/siapa pun/kapan pun boleh
 6. V-ますか？ — Mau ...? / Apakah ...?
+7. Vましょうか — Mau saya ...? (menawarkan bantuan)
 
 **Kanji:** 売、花、体、社、住、町、私、言
 
@@ -294,6 +294,7 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 2. どこか V-ます — (Pergi) ke suatu tempat
 3. 【tempat】へ 行きます — Pergi ke ...
 4. N に 行きます — Pergi ke (acara) N
+5. V-ましょう — Ayo ... / mari ...
 
 **Kanji:** 足、近、声、赤、作、図、姉、弟
 
@@ -356,10 +357,8 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 
 **Bunpou:**
 
-1. Vましょうか — Mau saya ...? (menawarkan bantuan)
-2. V-ましょう — Ayo ... / mari ...
-3. Vながら V — Sambil ...
-4. Vます＋方 — Cara ...
+1. Vながら V — Sambil ...
+2. Vます＋方 — Cara ...
 
 **Kanji:** 送、風、便、急、発、計、映、院
 
@@ -452,9 +451,10 @@ Total: 2869 kosakata · 208 pola bunpou · 400 kanji.
 
 1. ～に／～く なります — Menjadi ...
 2. ～から、～ — Karena ..., ...
-3. ～とき — Saat/ketika ...
-4. Vたり、Vたり します — Melakukan ... dan ... (antara lain)
-5. ～くて／～で（理由） — Karena ... (sebab ringan)
+3. ～かもしれません — Mungkin ...
+4. ～とき — Saat/ketika ...
+5. Vたり、Vたり します — Melakukan ... dan ... (antara lain)
+6. ～くて／～で（理由） — Karena ... (sebab ringan)
 
 **Kanji:** 朝、買、集、飯、貸、寒、業、意
 

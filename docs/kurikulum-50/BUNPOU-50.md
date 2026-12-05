@@ -4,6 +4,40 @@
 - **A2 (bab 26–50):** bentuk て, ない, た, kamus, biasa, potensial, kehendak, pasif, perintah, ば, dan seterusnya.
 - Semua contoh kalimat ditulis baru, sesuai tema babnya.
 
+## Ringkasan partikel dasar
+
+Partikel yang dipakai di bab-bab awal. Kolom "Bab" = bab pertama partikel itu dipakai.
+
+| Partikel | Fungsi | Contoh | Arti | Bab |
+|---|---|---|---|---|
+| は | penanda topik (dibaca "wa") | 私はサリです。 | Saya Sari. | 1 |
+| から | dari (titik awal waktu/tempat/asal) | 研修は月曜日からです。 | Pelatihannya mulai hari Senin. | 2 |
+| まで | sampai (titik akhir waktu/tempat) | 休みは5日までです。 | Liburnya sampai tanggal 5. | 2 |
+| が (いいです) | menandai pilihan/waktu yang cocok | 土曜日がいいです。 | Sabtu saya bisa. | 2 |
+| や～など | dan... dan lain-lain (menyebut sebagian) | ペンや本などです。 | Pena, buku, dan lain-lain. | 3 |
+| か | penanda kalimat tanya | 同僚ですか。 | Rekan kerja? | 4 |
+| も | juga | 私もインドネシア人です。 | Saya juga orang Indonesia. | 4 |
+| で (jumlah) | total / dalam jumlah | 全部で1,200円です。 | Totalnya 1.200 yen. | 5 |
+| と (benda) | dan (menyebut semua benda) | 父と母です。 | Ayah dan ibu. | 7 |
+| の | milik / keterangan kata benda | 私の傘です。 | Payung saya. | 8 |
+| ね | meminta persetujuan / konfirmasi | 北区ですね。 | Kita-ku, ya. | 9 |
+| に (tempat ada) | letak benda/orang dengan あります／います | 部屋にベッドがあります。 | Di kamar ada tempat tidur. | 13 |
+| が (ada) | menandai apa yang ada | 台所に冷蔵庫があります。 | Di dapur ada kulkas. | 13 |
+| は～が | topik ＋ bagian yang dijelaskan | うさぎは耳が長いです。 | Kelinci telinganya panjang. | 14 |
+| が (好き) | objek suka/tidak suka | 卵焼きが好きです。 | Saya suka telur dadar Jepang. | 15 |
+| より | daripada (perbandingan) | 東京はジャカルタより寒いです。 | Tokyo lebih dingin daripada Jakarta. | 16 |
+| に (pilihan) | memilih (～にします) | お茶にします。 | Saya pilih teh. | 18 |
+| へ／に (arah) | ke (tujuan pergi) | 沖縄へ行きます。 | Saya pergi ke Okinawa. | 19 |
+| を | penanda objek kata kerja | 仕事をします。 | Saya bekerja. | 20 |
+| で (tempat) | tempat dilakukannya kegiatan | 工場で働きます。 | Saya bekerja di pabrik. | 20 |
+| と (orang) | bersama (orang) | 同僚とサッカーをします。 | Saya main bola dengan rekan kerja. | 20 |
+| に (naik) | naik kendaraan | 電車に乗ります。 | Saya naik kereta. | 21 |
+| で (alat) | dengan / naik (alat, kendaraan) | バスで来ました。 | Saya datang naik bus. | 21 |
+| を (turun) | turun dari kendaraan | 電車を降ります。 | Saya turun dari kereta. | 21 |
+| に (waktu) | pada (jam/tanggal tertentu) | 6時に起きます。 | Saya bangun jam 6. | 22 |
+| ごろ | sekitar (waktu) | 11時ごろ寝ます。 | Saya tidur sekitar jam 11. | 22 |
+| よ | memberi info baru ke lawan bicara | 明日は休みだよ。 | Besok libur, lho. | 33 |
+
 ## Bab 1. Halo! Kenalan pertama: salam & nama（はじめまして）
 
 *A1*
@@ -580,28 +614,7 @@ Menyatakan perkiraan, biasanya dipakai di prakiraan cuaca atau berita: 明日は
 - 週末は寒いでしょう。  
   *Akhir pekan diperkirakan dingin.*
 
-### 1104. ～かもしれません
-
-**Arti:** Mungkin ...
-
-Menyatakan kemungkinan dan sering dipakai di percakapan. かもしれません (sopan), かも (santai).
-
-**Rumus:**
-
-- KB ＋ かもしれません
-- KSい ＋ かもしれません
-- KSな（tanpa だ）＋ かもしれません
-
-**Contoh:**
-
-- 夜は雪かもしれません。  
-  *Malam nanti mungkin turun salju.*
-- 明日は暑いかもしれません。  
-  *Besok mungkin panas.*
-- 来週は台風かもしれません。  
-  *Minggu depan mungkin ada topan.*
-
-### 1105. ～くないですか／～じゃないですか
+### 1104. ～くないですか／～じゃないですか
 
 **Arti:** Apa tidak ...? (pertanyaan negatif)
 
@@ -1323,6 +1336,25 @@ Bertanya memakai kata kerja bentuk ます, termasuk menawarkan sesuatu: 飲み�
 - A：コーヒー、飲みますか。B：はい、お願いします。  
   *A: Mau minum kopi? B: Iya, boleh.*
 
+### 1807. Vましょうか
+
+**Arti:** Mau saya ...? (menawarkan bantuan)
+
+Menawarkan bantuan dengan sopan.
+
+**Rumus:**
+
+- KK ます形（～ます）＋ ましょうか
+
+**Contoh:**
+
+- 袋に入れましょうか。  
+  *Mau saya masukkan ke kantong?*
+- A：お箸、つけましょうか。B：はい、お願いします。  
+  *A: Mau saya sertakan sumpit? B: Iya, tolong.*
+- 私が払いましょうか。  
+  *Mau saya yang bayar?*
+
 ## Bab 19. Mimpi traveling: tempat yang ingin dikunjungi（行きたいところ）
 
 *A1*
@@ -1417,6 +1449,25 @@ Menyatakan tujuan pergi. に setelah kata benda yang mewakili kegiatan/acara: �
   *Minggu depan saya ingin pergi main ski.*
 - 夏休みに、旅行に行きます。  
   *Liburan musim panas saya pergi berwisata.*
+
+### 1905. V-ましょう
+
+**Arti:** Ayo ... / mari ...
+
+Menyarankan melakukan sesuatu bersama. Juga untuk mendorong orang lain: 始めましょう (mari mulai), 休みましょう (mari istirahat).
+
+**Rumus:**
+
+- KK-ます → KK-ましょう
+
+**Contoh:**
+
+- 夏休みに、いっしょに北海道へ行きましょう。  
+  *Liburan musim panas, ayo pergi ke Hokkaido bareng.*
+- A：どこに泊まりますか。B：旅館に泊まりましょう。  
+  *A: Mau menginap di mana? B: Ayo menginap di ryokan.*
+- 朝6時に出発しましょう。  
+  *Ayo berangkat jam 6 pagi.*
 
 ## Bab 20. Jadwal mingguan: kerja, libur & olahraga（一週間のスケジュール）
 
@@ -1814,45 +1865,7 @@ Kalimat kata benda atau kata sifat bentuk lampau negatif. KB dan ナA: ～じゃ
 
 *A1*
 
-### 2401. Vましょうか
-
-**Arti:** Mau saya ...? (menawarkan bantuan)
-
-Menawarkan bantuan dengan sopan.
-
-**Rumus:**
-
-- KK ます形（～ます）＋ ましょうか
-
-**Contoh:**
-
-- 野菜を切りましょうか。  
-  *Mau saya potongkan sayurnya?*
-- A：お皿を洗いましょうか。B：ありがとう。お願いします。  
-  *A: Mau saya cucikan piringnya? B: Makasih. Tolong, ya.*
-- 塩を取りましょうか。  
-  *Mau saya ambilkan garamnya?*
-
-### 2402. V-ましょう
-
-**Arti:** Ayo ... / mari ...
-
-Menyarankan melakukan sesuatu bersama. Juga untuk mendorong orang lain: 始めましょう (mari mulai), 休みましょう (mari istirahat).
-
-**Rumus:**
-
-- KK-ます → KK-ましょう
-
-**Contoh:**
-
-- いっしょにカレーを作りましょう。  
-  *Ayo masak kari bareng.*
-- A：晩ご飯、何を作りますか。B：焼きそばを作りましょう。  
-  *A: Makan malam masak apa? B: Ayo bikin yakisoba.*
-- 今日は、みんなで鍋を食べましょう。  
-  *Hari ini ayo makan nabe bareng-bareng.*
-
-### 2403. Vながら V
+### 2401. Vながら V
 
 **Arti:** Sambil ...
 
@@ -1871,7 +1884,7 @@ Dua aksi bersamaan. Aksi utama ada di belakang.
 - ルームメイトと話しながら、ご飯を食べます。  
   *Saya makan sambil ngobrol dengan teman sekamar.*
 
-### 2404. Vます＋方
+### 2402. Vます＋方
 
 **Arti:** Cara ...
 
@@ -2058,11 +2071,25 @@ Pilih bentuk sesuai hubungan dengan lawan bicara.
 **Contoh:**
 
 - すみません、振込の仕方を教えていただけませんか。  
-  *Maaf, bisakah Anda mengajari saya cara transfer?*
+  *Maaf, bisakah Anda mengajari saya cara transfer? (paling sopan)*
+- この書類、ちょっと見て。  
+  *Dokumen ini, lihat bentar. (akrab)*
+- この書類、ちょっと見てくれる？  
+  *Dokumen ini, lihatin bentar, dong? (akrab)*
+- この書類、ちょっと見てください。  
+  *Tolong lihat dokumen ini sebentar.*
+- この書類、ちょっと見てもらえますか。  
+  *Bisa tolong lihat dokumen ini sebentar?*
+- この書類、ちょっと見てくれますか。  
+  *Mau tolong lihat dokumen ini sebentar?*
 - この書類、ちょっと見てもらえませんか。  
-  *Dokumen ini, bisa tolong dilihat sebentar?*
-- ペン、貸してくれる？  
-  *Pinjam pulpen, dong?*
+  *Bisakah tolong lihat dokumen ini sebentar?*
+- この書類、ちょっと見てくれませんか。  
+  *Maukah melihat dokumen ini sebentar?*
+- この書類、ちょっと見てくださいませんか。  
+  *Sudikah Anda melihat dokumen ini sebentar? (sangat sopan)*
+- この書類、ちょっと見ていただけませんか。  
+  *Bisakah Anda berkenan melihat dokumen ini sebentar? (paling sopan)*
 
 ## Bab 27. Tetangga & sopan santun di lingkungan（近所の人とマナー）
 
@@ -2521,7 +2548,31 @@ Menyatakan sebab → akibat. Bisa memakai bentuk sopan atau biasa sebelum から
 - 今日は暑いですから、水をたくさん飲んでください。  
   *Hari ini panas, jadi minumlah banyak air.*
 
-### 3103. ～とき
+### 3103. ～かもしれません
+
+**Arti:** Mungkin ...
+
+Menyatakan kemungkinan dan sering dipakai di percakapan. かもしれません (sopan), かも (santai).
+
+**Rumus:**
+
+- KK（kamus／ない／た）＋ かもしれません
+- KSい ＋ かもしれません
+- KSな／KB（tanpa だ）＋ かもしれません
+- bentuk biasa ＋ かもしれません（KSな/KB tanpa だ）
+
+**Contoh:**
+
+- 今年の冬は、雪が多いかもしれません。  
+  *Musim dingin tahun ini mungkin saljunya banyak.*
+- 桜は、来週咲くかもしれません。  
+  *Sakuranya mungkin mekar minggu depan.*
+- 台風が来るかもしれないから、早く帰りましょう。  
+  *Mungkin topan datang, jadi ayo cepat pulang.*
+- 明日から、もう梅雨かも。  
+  *Mulai besok mungkin sudah musim hujan.*
+
+### 3104. ～とき
 
 **Arti:** Saat/ketika ...
 
@@ -2543,7 +2594,7 @@ Bentuk sebelum とき menentukan waktunya: kamus = saat akan; た = setelah/saat
 - 雪のとき、自転車に乗りません。  
   *Ketika bersalju, saya tidak naik sepeda.*
 
-### 3104. Vたり、Vたり します
+### 3105. Vたり、Vたり します
 
 **Arti:** Melakukan ... dan ... (antara lain)
 
@@ -2562,7 +2613,7 @@ Menyebut beberapa contoh aktivitas, tidak harus berurutan.
 - 冬休みは、スキーをしたり、温泉に入ったりしたいです。  
   *Libur musim dingin saya ingin main ski, berendam di onsen, dan lain-lain.*
 
-### 3105. ～くて／～で（理由）
+### 3106. ～くて／～で（理由）
 
 **Arti:** Karena ... (sebab ringan)
 

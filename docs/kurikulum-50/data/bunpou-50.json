@@ -861,37 +861,6 @@
   "no": 1104,
   "bab": 11,
   "tahap": "A1",
-  "pola": "～かもしれません",
-  "kata": "～かもしれません",
-  "kana": "～かもしれません",
-  "arti": "Mungkin ...",
-  "asal": "",
-  "penjelasan": "Menyatakan kemungkinan dan sering dipakai di percakapan. かもしれません (sopan), かも (santai).",
-  "rumus": [
-   "KB ＋ かもしれません",
-   "KSい ＋ かもしれません",
-   "KSな（tanpa だ）＋ かもしれません"
-  ],
-  "note": "",
-  "contoh": "夜[よる]は雪[ゆき]かもしれません。",
-  "arti_contoh": "Malam nanti mungkin turun salju.",
-  "contoh_lain": [
-   {
-    "j": "明日[あした]は暑[あつ]いかもしれません。",
-    "a": "Besok mungkin panas."
-   },
-   {
-    "j": "来週[らいしゅう]は台風[たいふう]かもしれません。",
-    "a": "Minggu depan mungkin ada topan."
-   }
-  ],
-  "tabel": [],
-  "kk": []
- },
- {
-  "no": 1105,
-  "bab": 11,
-  "tahap": "A1",
   "pola": "～くないですか／～じゃないですか",
   "kata": "～くないですか／～じゃないですか",
   "kana": "～くないですか／～じゃないですか",
@@ -2092,6 +2061,35 @@
   "kk": []
  },
  {
+  "no": 1807,
+  "bab": 18,
+  "tahap": "A1",
+  "pola": "Vましょうか",
+  "kata": "Vましょうか",
+  "kana": "Vましょうか",
+  "arti": "Mau saya ...? (menawarkan bantuan)",
+  "asal": "",
+  "penjelasan": "Menawarkan bantuan dengan sopan.",
+  "rumus": [
+   "KK ます形（～ます）＋ ましょうか"
+  ],
+  "note": "",
+  "contoh": "袋[ふくろ]に入[い]れましょうか。",
+  "arti_contoh": "Mau saya masukkan ke kantong?",
+  "contoh_lain": [
+   {
+    "j": "A：お箸[はし]、つけましょうか。B：はい、お願[ねが]いします。",
+    "a": "A: Mau saya sertakan sumpit? B: Iya, tolong."
+   },
+   {
+    "j": "私[わたし]が払[はら]いましょうか。",
+    "a": "Mau saya yang bayar?"
+   }
+  ],
+  "tabel": [],
+  "kk": []
+ },
+ {
   "no": 1901,
   "bab": 19,
   "tahap": "A1",
@@ -2279,6 +2277,35 @@
    {
     "j": "夏休[なつやす]みに、旅行[りょこう]に行[い]きます。",
     "a": "Liburan musim panas saya pergi berwisata."
+   }
+  ],
+  "tabel": [],
+  "kk": []
+ },
+ {
+  "no": 1905,
+  "bab": 19,
+  "tahap": "A1",
+  "pola": "V-ましょう",
+  "kata": "V-ましょう",
+  "kana": "V-ましょう",
+  "arti": "Ayo ... / mari ...",
+  "asal": "",
+  "penjelasan": "Menyarankan melakukan sesuatu bersama. Juga untuk mendorong orang lain: 始めましょう (mari mulai), 休みましょう (mari istirahat).",
+  "rumus": [
+   "KK-ます → KK-ましょう"
+  ],
+  "note": "",
+  "contoh": "夏休[なつやす]みに、いっしょに北海道[ほっかいどう]へ行[い]きましょう。",
+  "arti_contoh": "Liburan musim panas, ayo pergi ke Hokkaido bareng.",
+  "contoh_lain": [
+   {
+    "j": "A：どこに泊[と]まりますか。B：旅館[りょかん]に泊[と]まりましょう。",
+    "a": "A: Mau menginap di mana? B: Ayo menginap di ryokan."
+   },
+   {
+    "j": "朝[あさ]6時[ろくじ]に出発[しゅっぱつ]しましょう。",
+    "a": "Ayo berangkat jam 6 pagi."
    }
   ],
   "tabel": [],
@@ -3081,64 +3108,6 @@
   "no": 2401,
   "bab": 24,
   "tahap": "A1",
-  "pola": "Vましょうか",
-  "kata": "Vましょうか",
-  "kana": "Vましょうか",
-  "arti": "Mau saya ...? (menawarkan bantuan)",
-  "asal": "",
-  "penjelasan": "Menawarkan bantuan dengan sopan.",
-  "rumus": [
-   "KK ます形（～ます）＋ ましょうか"
-  ],
-  "note": "",
-  "contoh": "野菜[やさい]を切[き]りましょうか。",
-  "arti_contoh": "Mau saya potongkan sayurnya?",
-  "contoh_lain": [
-   {
-    "j": "A：お皿[さら]を洗[あら]いましょうか。B：ありがとう。お願[ねが]いします。",
-    "a": "A: Mau saya cucikan piringnya? B: Makasih. Tolong, ya."
-   },
-   {
-    "j": "塩[しお]を取[と]りましょうか。",
-    "a": "Mau saya ambilkan garamnya?"
-   }
-  ],
-  "tabel": [],
-  "kk": []
- },
- {
-  "no": 2402,
-  "bab": 24,
-  "tahap": "A1",
-  "pola": "V-ましょう",
-  "kata": "V-ましょう",
-  "kana": "V-ましょう",
-  "arti": "Ayo ... / mari ...",
-  "asal": "",
-  "penjelasan": "Menyarankan melakukan sesuatu bersama. Juga untuk mendorong orang lain: 始めましょう (mari mulai), 休みましょう (mari istirahat).",
-  "rumus": [
-   "KK-ます → KK-ましょう"
-  ],
-  "note": "",
-  "contoh": "いっしょにカレーを作[つく]りましょう。",
-  "arti_contoh": "Ayo masak kari bareng.",
-  "contoh_lain": [
-   {
-    "j": "A：晩[ばん]ご飯[はん]、何[なに]を作[つく]りますか。B：焼[や]きそばを作[つく]りましょう。",
-    "a": "A: Makan malam masak apa? B: Ayo bikin yakisoba."
-   },
-   {
-    "j": "今日[きょう]は、みんなで鍋[なべ]を食[た]べましょう。",
-    "a": "Hari ini ayo makan nabe bareng-bareng."
-   }
-  ],
-  "tabel": [],
-  "kk": []
- },
- {
-  "no": 2403,
-  "bab": 24,
-  "tahap": "A1",
   "pola": "Vながら V",
   "kata": "Vながら V",
   "kana": "Vながら V",
@@ -3165,7 +3134,7 @@
   "kk": []
  },
  {
-  "no": 2404,
+  "no": 2402,
   "bab": 24,
   "tahap": "A1",
   "pola": "Vます＋方[かた]",
@@ -3496,15 +3465,43 @@
   ],
   "note": "",
   "contoh": "すみません、振込[ふりこみ]の仕方[しかた]を教[おし]えていただけませんか。",
-  "arti_contoh": "Maaf, bisakah Anda mengajari saya cara transfer?",
+  "arti_contoh": "Maaf, bisakah Anda mengajari saya cara transfer? (paling sopan)",
   "contoh_lain": [
    {
-    "j": "この書類[しょるい]、ちょっと見[み]てもらえませんか。",
-    "a": "Dokumen ini, bisa tolong dilihat sebentar?"
+    "j": "この書類[しょるい]、ちょっと見[み]て。",
+    "a": "Dokumen ini, lihat bentar. (akrab)"
    },
    {
-    "j": "ペン、貸[か]してくれる？",
-    "a": "Pinjam pulpen, dong?"
+    "j": "この書類[しょるい]、ちょっと見[み]てくれる？",
+    "a": "Dokumen ini, lihatin bentar, dong? (akrab)"
+   },
+   {
+    "j": "この書類[しょるい]、ちょっと見[み]てください。",
+    "a": "Tolong lihat dokumen ini sebentar."
+   },
+   {
+    "j": "この書類[しょるい]、ちょっと見[み]てもらえますか。",
+    "a": "Bisa tolong lihat dokumen ini sebentar?"
+   },
+   {
+    "j": "この書類[しょるい]、ちょっと見[み]てくれますか。",
+    "a": "Mau tolong lihat dokumen ini sebentar?"
+   },
+   {
+    "j": "この書類[しょるい]、ちょっと見[み]てもらえませんか。",
+    "a": "Bisakah tolong lihat dokumen ini sebentar?"
+   },
+   {
+    "j": "この書類[しょるい]、ちょっと見[み]てくれませんか。",
+    "a": "Maukah melihat dokumen ini sebentar?"
+   },
+   {
+    "j": "この書類[しょるい]、ちょっと見[み]てくださいませんか。",
+    "a": "Sudikah Anda melihat dokumen ini sebentar? (sangat sopan)"
+   },
+   {
+    "j": "この書類[しょるい]、ちょっと見[み]ていただけませんか。",
+    "a": "Bisakah Anda berkenan melihat dokumen ini sebentar? (paling sopan)"
    }
   ],
   "tabel": [],
@@ -4292,6 +4289,42 @@
   "no": 3103,
   "bab": 31,
   "tahap": "A2 awal",
+  "pola": "～かもしれません",
+  "kata": "～かもしれません",
+  "kana": "～かもしれません",
+  "arti": "Mungkin ...",
+  "asal": "",
+  "penjelasan": "Menyatakan kemungkinan dan sering dipakai di percakapan. かもしれません (sopan), かも (santai).",
+  "rumus": [
+   "KK（kamus／ない／た）＋ かもしれません",
+   "KSい ＋ かもしれません",
+   "KSな／KB（tanpa だ）＋ かもしれません",
+   "bentuk biasa ＋ かもしれません（KSな/KB tanpa だ）"
+  ],
+  "note": "",
+  "contoh": "今年[ことし]の冬[ふゆ]は、雪[ゆき]が多[おお]いかもしれません。",
+  "arti_contoh": "Musim dingin tahun ini mungkin saljunya banyak.",
+  "contoh_lain": [
+   {
+    "j": "桜[さくら]は、来週[らいしゅう]咲[さ]くかもしれません。",
+    "a": "Sakuranya mungkin mekar minggu depan."
+   },
+   {
+    "j": "台風[たいふう]が来[く]るかもしれないから、早[はや]く帰[かえ]りましょう。",
+    "a": "Mungkin topan datang, jadi ayo cepat pulang."
+   },
+   {
+    "j": "明日[あした]から、もう梅雨[つゆ]かも。",
+    "a": "Mulai besok mungkin sudah musim hujan."
+   }
+  ],
+  "tabel": [],
+  "kk": []
+ },
+ {
+  "no": 3104,
+  "bab": 31,
+  "tahap": "A2 awal",
   "pola": "～とき",
   "kata": "～とき",
   "kana": "～とき",
@@ -4321,7 +4354,7 @@
   "kk": []
  },
  {
-  "no": 3104,
+  "no": 3105,
   "bab": 31,
   "tahap": "A2 awal",
   "pola": "Vたり、Vたり します",
@@ -4350,7 +4383,7 @@
   "kk": []
  },
  {
-  "no": 3105,
+  "no": 3106,
   "bab": 31,
   "tahap": "A2 awal",
   "pola": "～くて／～で（理由[りゆう]）",

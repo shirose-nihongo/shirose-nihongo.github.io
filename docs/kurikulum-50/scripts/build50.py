@@ -5,6 +5,7 @@ from tema import TEMA, TAHAP
 from plan import MERGE, ASSIGN
 from vocab50 import build as build_vocab, ORD, NAMA, norm
 import ex_a, ex_b, ex_c
+from partikel import PARTIKEL
 EX = {**ex_a.EX, **ex_b.EX, **ex_c.EX}
 R = os.path.join(H, '..', '..', 'irodori-rapi', 'data')
 OUT = os.path.join(H, '..')
@@ -149,7 +150,10 @@ open(os.path.join(OUT, 'KOSAKATA-50.md'), 'w').write('\n'.join(L) + '\n')
 L = ['# Bunpou Kurikulum 50 Bab', '',
      '- **A1 (bab 1–25):** belum ada perubahan bentuk kata kerja. Bab 1–17 kalimat benda, kata sifat, dan あります／います. Bab 18–25 kata kerja hanya bentuk ます (ます・ません・ました・ましょう・ませんか・たい・ながら・方).',
      '- **A2 (bab 26–50):** bentuk て, ない, た, kamus, biasa, potensial, kehendak, pasif, perintah, ば, dan seterusnya.',
-     '- Semua contoh kalimat ditulis baru, sesuai tema babnya.', '']
+     '- Semua contoh kalimat ditulis baru, sesuai tema babnya.', '',
+     '## Ringkasan partikel dasar', '', 'Partikel yang dipakai di bab-bab awal. Kolom "Bab" = bab pertama partikel itu dipakai.', '',
+     '| Partikel | Fungsi | Contoh | Arti | Bab |', '|---|---|---|---|---|']
+L += [f'| {p} | {f} | {c} | {a} | {b} |' for p, f, c, a, b in PARTIKEL] + ['']
 for b in range(1, 51):
     L += [f'## {HEAD(b)}', '', f'*{TAHAP(b)}*', '']
     for x in [x for x in bunpou if x['bab'] == b]:
