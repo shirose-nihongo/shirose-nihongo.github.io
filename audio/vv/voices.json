@@ -62,13 +62,25 @@
     "kanji-contoh": "mochiko",
     "bunpou-contoh": "aoyama",
     "pengumuman": "aoyama",
-    "umum": "mochiko"
+    "umum": "mochiko",
+    "kaiwa-a": "mochiko",
+    "kaiwa-b": "kurono",
+    "kaiwa-c": "goki",
+    "kaiwa-d": "sourin",
+    "kaiwa-e": "sora",
+    "kaiwa-f": "aoyama"
   },
   "materiSpeed": {
     "kosakata": 0.92,
     "kanji": 0.92,
     "kanji-contoh": 0.92,
     "kosakata-contoh": 0.95,
-    "bunpou-contoh": 0.95
+    "bunpou-contoh": 0.95,
+    "kaiwa-a": 0.95,
+    "kaiwa-b": 0.95,
+    "kaiwa-c": 0.95,
+    "kaiwa-d": 0.95,
+    "kaiwa-e": 0.95,
+    "kaiwa-f": 0.95
   }
 }

@@ -148,7 +148,7 @@ export async function countOffline(urls){
 }
 
 /* ---------------- Indeks voice pack materi ---------------- */
-const CATS = ["kosakata", "kanji", "kanji-contoh", "kosakata-contoh", "bunpou-contoh"];
+const CATS = ["kosakata", "kanji", "kanji-contoh", "kosakata-contoh", "bunpou-contoh", "kaiwa-a", "kaiwa-b", "kaiwa-c", "kaiwa-d", "kaiwa-e", "kaiwa-f"];
 const idxCache = {};
 function loadIndex(lvl, cat){
   const k = `${lvl}/${cat}`;
@@ -156,7 +156,7 @@ function loadIndex(lvl, cat){
     .then(r => r.ok ? r.json() : null).catch(() => null);
   return idxCache[k];
 }
-const ALL_LEVELS = ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2"];
+const ALL_LEVELS = ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2", "kaiwa-umum", "kaiwa-ssw"];
 async function findClipIn(text, role, lvl){
   const order = role && CATS.includes(role) ? [role, ...CATS.filter(c => c !== role)] : CATS;
   for (const cat of order){

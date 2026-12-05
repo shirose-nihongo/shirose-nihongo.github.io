@@ -196,6 +196,14 @@ def materi_jobs(lvl):
         if key and key not in jobs.setdefault(cat, {}): jobs[cat][key] = say
     import re as _re
     def _plain_ruby(t): return _re.sub(r"\{([^|{}]+)\|([^{}]+)\}", r"\2", t or "").replace("**", "")
+    if lvl.startswith("kaiwa-"):
+        # Kaiwa: kosakata (mochiko) + dialog 3 pasang suara dewasa (kaiwa-a/b, c/d, e/f), dipilih dari angka pada id adegan.
+        f = "kaiwa.json" if lvl == "kaiwa-umum" else "kaiwa-ssw.json"
+        for sc in json.load(open(os.path.join(ROOT, "data", "kaiwa", f), encoding="utf-8"))["scenes"]:
+            pair = int(re.sub(r"\D", "", sc["id"]) or 0) % 3
+            for kt, _ in sc["vocab"]: add("kosakata", kt, None)
+            for w, jp, _ in sc["dialog"]: add("kaiwa-" + "abcdef"[pair * 2 + (0 if w == "A" else 1)], jp, None)
+        return {cat: (R[cat], items) for cat, items in jobs.items()}
     if lvl == "kana":
         kd = json.load(open(os.path.join(ROOT, "data", "kana.json"), encoding="utf-8"))
         for ck, c in kd["chars"].items():
@@ -237,7 +245,7 @@ def cmd_materi(args):
     PER, GAP = 50, 0.5
     for lvl in args:
         jobs = materi_jobs(lvl)
-        order = [c for c in (only or ["kosakata", "kanji", "kanji-contoh", "bunpou-contoh", "kosakata-contoh"]) if c in jobs]
+        order = [c for c in (only or ["kosakata", "kanji", "kanji-contoh", "bunpou-contoh", "kosakata-contoh"] + ["kaiwa-" + x for x in "abcdef"]) if c in jobs]
         for cat in order:
             vkey, items = jobs[cat]
             base = os.path.join(ROOT, "audio", "vv", lvl, cat)
@@ -250,7 +258,9 @@ def cmd_materi(args):
                 if os.path.exists(out) and all(k in index["clips"] for k in chunk): continue
                 pcm = silence(GAP); pos = GAP
                 for k in chunk:
-                    a = synth(items[k], vkey, CFG.get("materiSpeed", {}).get(cat, 1.0))
+                    sp = CFG.get("materiSpeed", {}).get(cat, 1.0)
+                    # dialog Kaiwa: ekspresif per kalimat (tanya naik, tidak datar); lainnya: bacaan datar jelas
+                    a = synth_jft(items[k], vkey, sp) if cat.startswith("kaiwa-") else synth(items[k], vkey, sp)
                     dur = len(a) / 2 / RATE
                     index["clips"][k] = [n, round(pos, 3), round(dur, 3)]
                     pcm += a + silence(GAP); pos += dur + GAP
