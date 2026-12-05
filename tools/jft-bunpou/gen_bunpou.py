@@ -91,12 +91,19 @@ def F(s):
         out.append(fu(s[i:m.start()])); out.append(m.group()); i = m.end()
     out.append(fu(s[i:])); return ''.join(out)
 
+SEM_NAGARA = {'分かる', '忘れる', '借りる', '貸す', '会う', '降りる', '入る', '起きる', '寝る', '消す', '脱ぐ', '取る', '止める', '開ける', '閉める', '来る', '帰る', '乗る', '覚える', '答える', '行く', '呼ぶ', '教える', '手伝う', '習う', '着る'}
+SEM_YASUI = {'会う', '借りる', '貸す', '降りる', '入る', '起きる', '消す', '脱ぐ', '取る', '止める', '来る', '帰る', '乗る', '呼ぶ', '忘れる', '休む', '待つ', '行く', '手伝う', '調べる', '答える', '洗濯する', '掃除する', '散歩する', '運動する', '勉強する', '料理する'}
+SEM_BAKARI = {'分かる'}
 def verb_frame(R, fid=None):
     fid = fid or R.choice([f[0] for f in FR]); f = FRM[fid]
     _, ref, kok, pre_suf, suf, valid, others, misf, rule = f
     if fid == 'ni_iku': return None
     for _ in range(40):
         v = R.choice(VERBS)
+        base = re.sub(r'\[[^\]]*\]', '', v.d)
+        if fid == 'nagara' and base in SEM_NAGARA: continue          # kegiatan sesaat tak cocok dengan "sambil"
+        if fid in ('yasui', 'nikui') and base in SEM_YASUI: continue   # "mudah/sulit dilakukan" hanya untuk kegiatan berlanjut
+        if fid in ('tabakari', 'sugiru', 'tai') and base in SEM_BAKARI: continue
         if fid in ('temimasu', 'ba_pot') and v.d == '来[く]る' and False: continue
         if fid == 'ba_pot' and v.d.endswith('する') and False: continue
         break
