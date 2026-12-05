@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Soal subbab Building Cleaning 2.1-2.10 & Bab 3 (Paket 1 + Paket 2): s*.txt -> quiz.json["bab"]. Hanya id yang ada di s*.txt yang diganti."""
-import json, random, re, glob, os, collections
-H = os.path.dirname(os.path.abspath(__file__)); Q = os.path.join(H, "..", "..", "..", "data", "ssw", "building-cleaning", "quiz.json")
+"""Soal subbab Building Cleaning (Paket 1 + Paket 2): s*.txt -> quiz.json["bab"]. Hanya id yang ada di s*.txt yang diganti.
+s1-s6: subbab 2.1-2.10 & Bab 3 (Paket 1 + Paket 2). s7-s8: Paket 1 Bab 1 & subbab 2.11-2.19 (Paket 2-nya tetap dari quiz.json).
+Teks Jepang boleh ditulis tanpa furigana: kanji tanpa ruby diberi {漢字|よみ} otomatis (tools/ssw/bc_furi.py)."""
+import json, random, re, glob, os, collections, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..")); from bc_furi import furi
+Q = os.path.join(H, "..", "..", "..", "data", "ssw", "building-cleaning", "quiz.json")
 quiz = json.load(open(Q, encoding="utf-8")); packs = {}; npk = 0
 for f in sorted(glob.glob(os.path.join(H, "s*.txt"))):
     for sec in re.split(r"^== ", open(f, encoding="utf-8").read(), flags=re.M)[1:]:
@@ -16,8 +19,9 @@ for f in sorted(glob.glob(os.path.join(H, "s*.txt"))):
             head = b[0].split(); d = {}; opts = []
             for ln in b[1:]:
                 k, v = ln.split(" ", 1)
-                if k in "+-": opts.append((k, dict(zip(("id", "jp"), [x.strip() for x in v.split(" ~ ")]))))
+                if k in "+-": opts.append((k, dict(zip(("id", "jp"), [x.strip() if i == 0 else furi(x.strip()) for i, x in enumerate(v.split(" ~ "))]))))
                 else: d[k] = v
+            d["QJ"], d["EJ"] = furi(d["QJ"]), furi(d["EJ"])
             it = {"q": {"id": d["Q"], "jp": d["QJ"]}, "exp": {"id": d["E"], "jp": d["EJ"]}, "ref": ref}
             if head[0] == "@MB":
                 assert head[1] in "BS"
@@ -36,12 +40,12 @@ for f in sorted(glob.glob(os.path.join(H, "s*.txt"))):
 for bab, lst in quiz["bab"].items():
     out = []
     for x in lst:
-        base = x["id"][:-1] if x["id"].endswith("-q2") else x["id"]
-        if x["id"].endswith("-q2") and base in packs: continue   # dibuat ulang di bawah
+        if x["id"].endswith("-q2") and x["id"] in packs: continue   # dibuat ulang di bawah
         out.append(x)
         if x["id"] in packs:
             x["items"] = packs[x["id"]]
             q2 = x["id"] + "2"
+            if q2 not in packs: continue   # Paket 2 lama tetap dipakai (ikut "out" dari lst)
             t = x["title"]; name = t["id"]
             out.append({"id": q2, "title": {"id": f"{name} — Paket 2", "jp": f"{t['jp']}・パッケージ2"}, "items": packs[q2]})
     quiz["bab"][bab] = out
