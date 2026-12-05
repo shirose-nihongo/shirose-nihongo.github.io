@@ -1,7 +1,7 @@
 name: Voice pack VOICEVOX (otomatis)
 
-# Semua audio Shirose Nihongo dibuat OTOMATIS dengan 7 karakter VOICEVOX
-# (青山龍星・もち子さん・後鬼・No.7・麒ヶ島宗麟・春歌ナナ・栗田まろん, lihat audio/vv/voices.json).
+# Semua audio Shirose Nihongo dibuat OTOMATIS dengan 6 suara dewasa VOICEVOX
+# (青山龍星・もち子さん・後鬼・九州そら・玄野武宏・麒ヶ島宗麟, lihat audio/vv/voices.json). Suara anak/remaja dipensiunkan.
 #
 # Cukup masukkan konten ke repo, sisanya otomatis:
 #   • Naskah Choukai baru   → tools/choukai-src/{level}-p{paket}.txt  (JSON soal + MP3 dibuat)
@@ -19,6 +19,7 @@ on:
       - "data/bunpou-*.json"
       - "data/kana*.json"
       - "data/ssw/**"
+      - "data/kaiwa/kaiwa*.json"
       - "js/kana-center.js"
       - "tools/vv_build.py"
       - "audio/vv/voices.json"
@@ -69,7 +70,7 @@ jobs:
           ma = []
           if "${{ github.event_name }}" == "push" or "${{ github.event.inputs.materi }}" == "true":
               import vv_build
-              for lvl in ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2"]:
+              for lvl in ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2", "kaiwa-umum", "kaiwa-ssw"] + vv_build.ssw_levels():
                   try: jobs = vv_build.materi_jobs(lvl)
                   except Exception: continue
                   for cat, (vkey, items) in jobs.items():

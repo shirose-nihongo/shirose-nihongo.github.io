@@ -148,7 +148,7 @@ export async function countOffline(urls){
 }
 
 /* ---------------- Indeks voice pack materi ---------------- */
-const CATS = ["kosakata", "kanji", "kanji-contoh", "kosakata-contoh", "bunpou-contoh"];
+const CATS = ["kosakata", "kanji", "kanji-contoh", "kosakata-contoh", "bunpou-contoh", "kaiwa-a", "kaiwa-b", "kaiwa-c", "kaiwa-d", "kaiwa-e", "kaiwa-f"];
 const idxCache = {};
 function loadIndex(lvl, cat){
   const k = `${lvl}/${cat}`;
@@ -156,9 +156,10 @@ function loadIndex(lvl, cat){
     .then(r => r.ok ? r.json() : null).catch(() => null);
   return idxCache[k];
 }
-const ALL_LEVELS = ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2"];
-async function findClipIn(text, role, lvl){
-  const order = role && CATS.includes(role) ? [role, ...CATS.filter(c => c !== role)] : CATS;
+const ALL_LEVELS = ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2", "kaiwa-umum", "kaiwa-ssw",
+  "ssw-accommodation", "ssw-agriculture", "ssw-auto-maintenance", "ssw-auto-transport", "ssw-aviation-am", "ssw-aviation-gh", "ssw-construction", "ssw-construction-bangunan", "ssw-construction-lifeline", "ssw-fishery", "ssw-food-manufacturing", "ssw-food-service", "ssw-food-service-jp", "ssw-forestry", "ssw-jaim-elec-electronic", "ssw-jaim-machine-metal", "ssw-jaim-metal-surface", "ssw-kaigo", "ssw-kaigo-jp", "ssw-linen-supply", "ssw-livestock", "ssw-logistics", "ssw-railway-electrical", "ssw-railway-track", "ssw-railway-vehicle", "ssw-recycling", "ssw-shipbuilding", "ssw-wood-industry"];
+async function findClipIn(text, role, lvl, only){
+  const order = only && role && CATS.includes(role) ? [role] : role && CATS.includes(role) ? [role, ...CATS.filter(c => c !== role)] : CATS;
   for (const cat of order){
     const ix = await loadIndex(lvl, cat);
     const c = ix && ix.clips && ix.clips[text];
@@ -170,7 +171,7 @@ async function findClipIn(text, role, lvl){
 async function findClip(text, role, lvl){
   const hit = await findClipIn(text, role, lvl);
   if (hit) return hit;
-  for (const l of ALL_LEVELS){ if (l === lvl) continue; const h = await findClipIn(text, role, l); if (h) return h; }
+  for (const l of ALL_LEVELS){ if (l === lvl) continue; const h = await findClipIn(text, role, l, true); if (h) return h; }
   return null;
 }
 
@@ -203,7 +204,7 @@ async function engineUrl(text, vkey, speed = 1){
 }
 
 /* ---------------- Cadangan: suara browser ---------------- */
-const TTS_PITCH = { aoyama: .7, mochiko: 1.2, goki: 1.05, no7: 1.1, sourin: .6, nana: 1.4, kurita: .9 };
+const TTS_PITCH = { aoyama: .7, mochiko: 1.2, goki: 1.05, sourin: .6, sora: 1.2, kurono: .8 };
 function ttsLines(lines, my, rate){
   return new Promise((resolve) => {
     cancelPending = () => resolve(false);
