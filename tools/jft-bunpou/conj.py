@@ -26,9 +26,9 @@ class V:
         if e in 'くぐ': return s.base + 'い' + suf.replace('て', 'で') if e == 'ぐ' else s.base + 'い' + suf
         if e == 'す': return s.base + 'し' + suf
         if e in 'うつる': return s.base + 'っ' + suf
-        return s.base + 'ん' + suf.replace('て', 'で')
+        return s.base + 'ん' + suf.replace('て', 'で').replace('た', 'だ')
     def te(s): return s._te('て')
-    def ta(s): return s._te('た').replace('んた', 'んだ').replace('いた', 'いた') if s.d[-1] != 'ぐ' else s.base + 'いだ'
+    def ta(s): return s._te('た') if s.d[-1] != 'ぐ' else s.base + 'いだ'
     def ba(s):
         if s.g == 2: return s.base + 'れば'
         if s.g == 3: return s.d[:-2] + 'すれば' if s.d.endswith('する') else '来[く]れば'

@@ -429,7 +429,7 @@ def apply(root):
     for p in T['paket']:
         tags = set()
         for i, q in enumerate(p['soal']):
-            tgt = q['sec'] == 'conv' and 'gs' in q or q['sec'] == 'vocab' and '同じ 意味' in q['q']
+            tgt = q.get('g') == 'bunpou' or q['sec'] == 'conv' and 'gs' in q or q['sec'] == 'vocab' and '同じ 意味' in q['q']
             if not tgt: continue
             fam = R.choices(list(W_), list(W_.values()))[0]
             x = take(fam, tags); tags.add(x['tag']); used_q.add(x['q'])
