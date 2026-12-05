@@ -985,7 +985,7 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   if (eq.set && eq.set !== "none" && CATALOG.set[eq.set]) Object.assign(eq, CATALOG.set[eq.set].parts);   // paket kostum menimpa slot bagiannya
   const fem = (opts.body || _body) === "female";
   // item khusus cewek tidak dipakai di badan cowok
-  if (!fem) for (const k of Object.keys(eq)) { const it = CATALOG[k]?.[eq[k]]; if (it && it.g === "f") eq[k] = k === "rambut" ? null : DEFAULT_EQUIPPED[k]; }
+  for (const k of Object.keys(eq)) { const it = CATALOG[k]?.[eq[k]]; if (it && it.g === (fem ? "m" : "f") && k !== "set") eq[k] = k === "rambut" ? null : DEFAULT_EQUIPPED[k]; }   // item khusus cewek/cowok tidak dipakai di badan lawan
 
   const auraSvg = (eq.aura && eq.aura !== "none" && AURAS[eq.aura]?.svg) ? AURAS[eq.aura].svg() : "";
 
@@ -995,7 +995,9 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   let celanaOverlay = "";
   const femC = (opts.body || _body) === "female";
   if (celanaSvg && femC) celanaOverlay = `<g data-slot="celana-overlay" transform="translate(200 0) scale(1.32 1) translate(-200 0)">${celanaSvg}</g>`;   // cewek: bawahan digambar DI ATAS baju (tidak tertutup)
-  else if (celanaSvg) base = base.replace("<!--@C-->", celanaSvg);
+  const shirtless = !femC && eq.pakaian === "shirtless";   // cowok lepas baju: badan + otot + tato kelihatan
+  if (celanaSvg && shirtless) celanaOverlay = `<g data-slot="celana-overlay" transform="translate(200 0) scale(1.15 1) translate(-200 0)">${celanaSvg}</g>`;
+  else if (celanaSvg && !femC) base = base.replace("<!--@C-->", celanaSvg);
   // Sayap (baru) — di belakang badan, setelah aura
   const sayapSvg = (eq.sayap && eq.sayap !== "none" && SAYAP[eq.sayap]?.svg) ? `<g data-slot="sayap">${SAYAP[eq.sayap].svg()}</g>` : "";
 
@@ -1006,6 +1008,11 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
     pakaianOverlay = `<g data-slot="pakaian-overlay">${fem && oi.g !== "f" ? femOutfit(oi.svg(), eq.pakaian, !(eq.celana && eq.celana !== "none")) : oi.svg()}</g>`;
   }
 
+  const otot = shirtless ? (CATALOG.otot?.[eq.otot]?.m || 0) : 0, tato = shirtless && eq.tato && eq.tato !== "none" ? CATALOG.tato?.[eq.tato] : null;
+  if (shirtless) {
+    base = base.replace(/<g data-slot="pakaian">[\s\S]*?<\/g>/, "");
+    pakaianOverlay = `<g data-slot="pakaian-overlay">${badanTorso(otot, !!celanaSvg)}${tato && tato.chest ? `<g data-slot="tato">${tato.chest()}</g>` : ""}</g>`;
+  }
   let femUnder = "";
   if (fem && !pakaianOverlay && !(eq.celana && eq.celana !== "none")) { femUnder = femOutfit("", "kaos"); base = base.replace(/<g data-slot="legs">[\s\S]*?<\/g>/, ""); }   // kaos bawaan cewek menjuntai di atas rok
 
@@ -1019,6 +1026,17 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   let hairSvg = "";
   if (eq.rambut && eq.rambut !== "none" && HAIR_STYLES[eq.rambut]?.svg && (!fem || HAIR_STYLES[eq.rambut].g === "f")) {
     hairSvg = `<g data-slot="rambut">${HAIR_STYLES[eq.rambut].svg(opts.hairColor)}</g>`;
+  }
+  // Cowok: rambut berponi + slot poni cowok (poni bawaan rambut diganti poni pilihan), lalu diberi tekstur helai
+  if (!fem) {
+    const ph = eq.poni && eq.poni !== "none" ? CATALOG.poni?.[eq.poni] : null, hi = HAIR_STYLES[eq.rambut];
+    let isi = hairSvg ? hairSvg.replace(/^<g data-slot="rambut">|<\/g>$/g, "") : "";
+    if (ph && ph.g === "m") {
+      const hc = opts.hairColor || (isi.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1] || undefined;
+      isi = isi.replace(/<(path|circle|rect|ellipse)\b[^>]*data-fr="1"[^>]*\/>/g, "") + ph.svg(hc);
+    }
+    if (isi && ((hi && hi.tex) || (ph && ph.g === "m"))) isi = hairTex(isi);
+    hairSvg = isi ? `<g data-slot="rambut">${isi}</g>` : "";
   }   // cewek pun BOTAK di awal: rambut harus dibeli
 
   // Accessories
@@ -1038,12 +1056,13 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   else if (!(eq.pakaian && OUTFITS[eq.pakaian]?.g === "f")) {   // tanpa senjata: lengan ramping (gaun cewek punya lengan sendiri) (gaya sama seperti saat memegang senjata)
     base = stripArms(base); pakaianOverlay = stripArms(pakaianOverlay);
     handheldSvg = `<g data-slot="item_tangan">${restArms({ pakaianOverlay, skin: (SKIN_TONES[skinKey] || SKIN_TONES.light).skin })}</g>`;
+    if (shirtless) handheldSvg += `<g data-slot="lengan-otot">${badanLengan(otot, (SKIN_TONES[skinKey] || SKIN_TONES.light).skin)}${tato && tato.arm ? `<g data-slot="tato-lengan">${tato.arm()}</g>` : ""}</g>`;   // otot & tato lengan (pose istirahat)
   }
 
   // Jepit & anting (slot baru)
   let jepitSvg = "", antingSvg = "", poniSvg = "";
   if (eq.jepit && eq.jepit !== "none" && CATALOG.jepit?.[eq.jepit]?.svg) jepitSvg = `<g data-slot="jepit">${CATALOG.jepit[eq.jepit].svg()}</g>`;
-  if (fem && eq.poni && eq.poni !== "none" && CATALOG.poni?.[eq.poni]?.svg) { const hc = opts.hairColor || ((hairSvg.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1]) || undefined; poniSvg = `<g data-slot="poni">${CATALOG.poni[eq.poni].svg(hc)}</g>`; }
+  if (fem && eq.poni && eq.poni !== "none" && CATALOG.poni?.[eq.poni]?.svg && CATALOG.poni[eq.poni].g === "f") { const hc = opts.hairColor || ((hairSvg.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1]) || undefined; poniSvg = `<g data-slot="poni">${CATALOG.poni[eq.poni].svg(hc)}</g>`; }
   if (eq.anting && eq.anting !== "none" && CATALOG.anting?.[eq.anting]?.svg) antingSvg = `<g data-slot="anting">${CATALOG.anting[eq.anting].svg()}</g>`;
   const skinC = (SKIN_TONES[skinKey] || SKIN_TONES.light).skin;
   if (skinC !== SKIN_TONES.light.skin) { const fix = (x) => x ? x.split("#f5d4b3").join(skinC) : x; base = fix(base); pakaianOverlay = fix(pakaianOverlay); sepatuOverlay = fix(sepatuOverlay); celanaOverlay = fix(celanaOverlay); }
@@ -1070,7 +1089,7 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   const petSvg = (eq.pet && eq.pet !== "none" && PET[eq.pet]?.svg) ? `<g data-slot="pet" transform="${PET[eq.pet].tf || "translate(14 398) scale(1.3)"}">${PET[eq.pet].svg()}</g>` : "";
   // bawahan di bawah baju (baju menjuntai, tidak dimasukkan); khusus gaun, bawahan di atas
   const gaun = eq.pakaian && OUTFITS[eq.pakaian]?.g === "f";
-  const celanaUnder = fem && !gaun ? celanaOverlay : "", celanaOver = fem && gaun ? celanaOverlay : "";
+  const celanaUnder = fem && !gaun ? celanaOverlay : "", celanaOver = (fem && gaun) || shirtless ? celanaOverlay : "";
   return flatten2D(`
     <svg viewBox="${sayapSvg && opts.wide ? "-110 -60 620 580" : PET[eq.pet]?.lebar ? "-135 0 535 500" : "0 0 400 500"}" style="overflow:visible" xmlns="http://www.w3.org/2000/svg" class="chara-svg">
       ${auraSvg}
@@ -1113,15 +1132,19 @@ import { extendShirose } from "./shirose-set.js?v=20261116m";
 import { extend2 } from "./character-more2.js?v=20261116m";
 import { extendSet, SET } from "./character-set.js?v=20261119r";
 import { PET, MATA } from "./character-pet.js?v=20261119u";
+import { extendCowok, badanTorso, badanLengan } from "./character-cowok.js?v=20261205a";
 import { extendFemale, femWarp, femFace, femBust, femOutfit, FEM_DEFAULT_HAIR } from "./character-female.js?v=20261123a";
 const __X = { OUTFITS, SHOES, ACCESSORIES, HANDHELD, AURAS, HAIR_STYLES };
 extend(__X); extend2(__X); extendWeaponAnim(__X);
 extendShirose(__X);
 extendFemale(__X);
+extendCowok(__X);
 export const CELANA = __X.CELANA, SAYAP = __X.SAYAP;
 for (const p of Object.values(PET)) p._rp = 1;   // harga pet tetap (tidak ikut kurva penyesuaian)
 extendSet(__X); CATALOG.set = SET; CATALOG_LABELS.set = "Paket Kostum"; DEFAULT_EQUIPPED.set = "none";
 CATALOG.pet = PET; CATALOG_LABELS.pet = "Pet"; DEFAULT_EQUIPPED.pet = "none";
+CATALOG.otot = __X.OTOT; CATALOG_LABELS.otot = "Tipe Badan (Otot)"; DEFAULT_EQUIPPED.otot = "none";
+CATALOG.tato = __X.TATO; CATALOG_LABELS.tato = "Tato"; DEFAULT_EQUIPPED.tato = "none";
 CATALOG.celana = CELANA; CATALOG.sayap = SAYAP; CATALOG.jepit = __X.JEPIT; CATALOG.poni = __X.PONI; CATALOG.anting = __X.ANTING;
 
 /* ====== Penyesuaian harga (Nov 2026): item termahal = 25.000 🪙, sisanya turun mengikuti.
@@ -1138,5 +1161,6 @@ export function itemOk(kat, id, body = _body) {
   const it = CATALOG[kat]?.[id]; if (!it) return false;
   if (kat === "set") return it.g === (body === "female" ? "f" : "m");
   if (kat === "rambut") return body === "female" ? it.g === "f" : it.g !== "f";
+  if (it.g === "m") return body !== "female";   // item khusus cowok (poni cowok, otot, tato)
   return body === "female" || it.g !== "f";
 }
