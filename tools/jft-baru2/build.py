@@ -2,8 +2,8 @@
 """Full Test 46+ (batch per 5): vocab 12 / conv 14 / listening 12 / reading 12. Pakai: python3 build.py 46 50"""
 import copy, hashlib, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'jft-dokkai'), os.path.join(ROOT, 'tools', 'jft-bunpou'), os.path.join(ROOT, 'tools')]
-import furi, gen_v2, gen_bunpou, listen, kw_bank, kw_bank2, vocab_bank, vocab_auto
+sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'jft-bunpou2'), os.path.join(ROOT, 'tools', 'jft-dokkai'), os.path.join(ROOT, 'tools', 'jft-bunpou'), os.path.join(ROOT, 'tools')]
+import bank2, furi, gen_v2, gen_bunpou, listen, kw_bank, kw_bank2, vocab_bank, vocab_auto
 KWALL = kw_bank.KW + kw_bank2.KW2
 TEMA = ['Belanja & makan', 'Kota & transportasi', 'Kantor & kerja', 'Kesehatan & rumah sakit', 'Rumah & lingkungan', 'Informasi umum & pengumuman']
 MARK = re.compile(r'[一-鿿々]+\[[^\]]*\]')
@@ -41,15 +41,19 @@ def q_listen(R, x):
     say = x['intro'] + '\n' + '\n'.join(f"{'男' if s == '男' else '女'}：{t}" for s, t in x['lines']) + '\n' + x['q']
     return {'sec': 'listening', 'q': x['q'], 'o': [o[0] for o in O], 'a': a, 'n': x['n'], 'ref': 'Shirose (orisinal)', 'say': say, 'emo': '🎧', 'lv': 'A2',
             'penjelasan': pj(x['n'], [(t, ar, ('Benar. ' if i == a else 'Salah: ') + kn) for i, (t, ar, kn) in enumerate(O)])}
-WB = {'verb': .26, 'part': .22, 'adj': .14, 'hand': .22, 'tn': .08, 'jita': .08}
+WB = {'frm': .42, 'verb': .22, 'adj': .10, 'hand': .12, 'part': .06, 'tn': .04, 'jita': .04}
 def bunpou(R, P, ptr, sec, tags, used):
     byf = P
-    while True:
+    for _ in range(400):
         fam = R.choices(list(WB), list(WB.values()))[0]; L = byf[fam]
-        x = L[ptr[fam] % len(L)]; ptr[fam] += 1
-        if x['tag'] in tags or (x['q'] in used and ptr[fam] <= len(L)): continue
+        if fam == 'frm':
+            x = next((z for z in L if z['q'] not in used and z['tag'] not in tags), None)
+            if x is None: continue
+        else: x = L[ptr[fam] % len(L)]; ptr[fam] += 1
+        if x['tag'] in tags or (x['q'] in used and (fam == 'frm' or ptr[fam] <= len(L))): continue
         tags.add(x['tag']); used.add(x['q'])
         y = copy.deepcopy(x); y['sec'] = sec; y.pop('tag', None); y['g'] = 'bunpou'; y['pre'] = 'Bunpou: pilih yang paling tepat untuk melengkapi kalimat.'; return y
+    raise RuntimeError('bunpou habis')
 def susun(n0, n1):
     T = json.load(open(os.path.join(ROOT, 'data/jft/tryout.json'), encoding='utf-8'))
     ids = {f'ft{n:02d}' for n in range(n0, n1 + 1)}; T['paket'] = [p for p in T['paket'] if p['id'] not in ids]
@@ -58,6 +62,7 @@ def susun(n0, n1):
     big = gen_bunpou.pool(6000, seed=20261401); P = {}
     for x in big: P.setdefault(gen_bunpou.fam_of(x), []).append(x)
     for v in P.values(): random.Random(5).shuffle(v)
+    P['frm'] = bank2.items(); random.Random(7).shuffle(P['frm'])
     print('pool per fam', {k: len(v) for k, v in P.items()})
     hb = {w[0] for w in vocab_bank.BACA + vocab_bank.TULIS}
     usedw = set(hb)
