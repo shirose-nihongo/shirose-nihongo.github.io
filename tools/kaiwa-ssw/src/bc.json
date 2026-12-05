@@ -1,0 +1,452 @@
+[
+{
+"id":"bc01",
+"bidang":"gedung",
+"tema":"persiapan",
+"judul":"Menyiapkan alat dan bahan pembersih",
+"vocab":[
+[
+"清掃[せいそう]",
+"pembersihan"
+],
+[
+"道具[どうぐ]",
+"peralatan"
+],
+[
+"モップ",
+"pel"
+],
+[
+"バケツ",
+"ember"
+],
+[
+"洗剤[せんざい]",
+"deterjen"
+],
+[
+"手袋[てぶくろ]",
+"sarung tangan"
+]
+],
+"dialog":[
+[
+"A",
+"今日[きょう]の 清掃[せいそう]を 始[はじ]めます。道具[どうぐ]を 準備[じゅんび]して ください。",
+"Kita mulai pembersihan hari ini. Tolong siapkan peralatannya."
+],
+[
+"B",
+"はい。モップと バケツを 持[も]って きます。",
+"Baik. Saya bawa pel dan ember."
+],
+[
+"A",
+"洗剤[せんざい]は 水[みず]で 薄[うす]めて 使[つか]って ください。",
+"Deterjen dipakai setelah diencerkan dengan air."
+],
+[
+"B",
+"わかりました。手袋[てぶくろ]も 着[つ]けます。",
+"Mengerti. Saya juga pakai sarung tangan."
+]
+],
+"gambar":"cleaning staff gathering equipment from a storage room: mop, bucket, detergent bottles, cleaning cart, rubber gloves; supervisor giving instructions"
+},
+{
+"id":"bc02",
+"bidang":"gedung",
+"tema":"persiapan",
+"judul":"Pembagian area kerja di lobi",
+"vocab":[
+[
+"ロビー",
+"lobi"
+],
+[
+"担当[たんとう]",
+"penanggung jawab"
+],
+[
+"エリア",
+"area"
+],
+[
+"清掃[せいそう]カート",
+"troli pembersih"
+],
+[
+"順番[じゅんばん]",
+"urutan"
+],
+[
+"確認[かくにん]",
+"pengecekan"
+]
+],
+"dialog":[
+[
+"A",
+"今日[きょう]は 田中[たなか]さんが ロビーの 担当[たんとう]です。",
+"Hari ini Pak Tanaka bertugas di lobi."
+],
+[
+"B",
+"はい。清掃[せいそう]カートは どこに ありますか。",
+"Ya. Di mana troli pembersihnya?"
+],
+[
+"A",
+"倉庫[そうこ]の 前[まえ]に あります。",
+"Ada di depan gudang."
+],
+[
+"B",
+"順番[じゅんばん]は 上[うえ]から 下[した]ですね。",
+"Urutannya dari atas ke bawah ya."
+],
+[
+"A",
+"そうです。終[お]わったら 確認[かくにん]して ください。",
+"Benar. Kalau sudah selesai, tolong dicek."
+]
+],
+"gambar":"cleaner pushing a cleaning cart across a bright building lobby while a team leader points at a floor plan on a clipboard"
+},
+{
+"id":"bc03",
+"bidang":"gedung",
+"tema":"pekerjaan",
+"judul":"Menyapu dan mengepel lantai",
+"vocab":[
+[
+"床[ゆか]",
+"lantai"
+],
+[
+"ほうき",
+"sapu"
+],
+[
+"掃[は]く",
+"menyapu"
+],
+[
+"拭[ふ]く",
+"mengelap/mengepel"
+],
+[
+"ゴミ",
+"sampah"
+],
+[
+"滑[すべ]りやすい",
+"licin"
+]
+],
+"dialog":[
+[
+"A",
+"まず 床[ゆか]の ゴミを 掃[は]いて ください。",
+"Pertama, sapu sampah di lantai."
+],
+[
+"B",
+"はい。そのあと モップで 拭[ふ]きます。",
+"Ya. Setelah itu saya pel."
+],
+[
+"A",
+"濡[ぬ]れた 床[ゆか]は 滑[すべ]りやすいので 気[き]を つけて ください。",
+"Lantai basah licin, jadi hati-hati."
+],
+[
+"B",
+"「注意[ちゅうい]」の 看板[かんばん]を 置[お]きます。",
+"Saya pasang papan 'Awas'."
+]
+],
+"gambar":"worker sweeping a corridor floor then mopping it, a yellow wet-floor caution sign standing beside"
+},
+{
+"id":"bc04",
+"bidang":"gedung",
+"tema":"pekerjaan",
+"judul":"Membersihkan toilet",
+"vocab":[
+[
+"トイレ",
+"toilet"
+],
+[
+"便器[べんき]",
+"kloset"
+],
+[
+"ブラシ",
+"sikat"
+],
+[
+"鏡[かがみ]",
+"cermin"
+],
+[
+"補充[ほじゅう]",
+"mengisi ulang"
+],
+[
+"トイレットペーパー",
+"tisu toilet"
+]
+],
+"dialog":[
+[
+"A",
+"トイレの 便器[べんき]を ブラシで 洗[あら]って ください。",
+"Tolong sikat kloset toiletnya."
+],
+[
+"B",
+"はい。鏡[かがみ]も 拭[ふ]きますか。",
+"Ya. Cerminnya juga dilap?"
+],
+[
+"A",
+"はい。それから トイレットペーパーを 補充[ほじゅう]して ください。",
+"Ya. Lalu isi ulang tisu toilet."
+],
+[
+"B",
+"わかりました。石[せっ]けんも 確認[かくにん]します。",
+"Mengerti. Saya cek sabunnya juga."
+]
+],
+"gambar":"worker cleaning a public restroom: scrubbing toilet with brush, wiping mirror, refilling toilet paper"
+},
+{
+"id":"bc05",
+"bidang":"gedung",
+"tema":"pekerjaan",
+"judul":"Membersihkan kaca dan jendela",
+"vocab":[
+[
+"窓[まど]ガラス",
+"kaca jendela"
+],
+[
+"スクイジー",
+"alat sapu kaca"
+],
+[
+"脚立[きゃたつ]",
+"tangga lipat"
+],
+[
+"指紋[しもん]",
+"bekas sidik jari"
+],
+[
+"拭[ふ]き跡[あと]",
+"bekas lap"
+],
+[
+"高[たか]い 所[ところ]",
+"tempat tinggi"
+]
+],
+"dialog":[
+[
+"A",
+"窓[まど]ガラスの 指紋[しもん]を きれいに して ください。",
+"Tolong bersihkan sidik jari di kaca jendela."
+],
+[
+"B",
+"はい。スクイジーで 拭[ふ]きます。",
+"Ya. Saya lap dengan squeegee."
+],
+[
+"A",
+"高[たか]い 所[ところ]は 脚立[きゃたつ]を 使[つか]って ください。",
+"Untuk tempat tinggi, pakai tangga lipat."
+],
+[
+"B",
+"拭[ふ]き跡[あと]が 残[のこ]らないように 気[き]を つけます。",
+"Saya hati-hati supaya tidak ada bekas lap."
+]
+],
+"gambar":"worker on a small step ladder cleaning a large window glass with a squeegee, wiping streak marks"
+},
+{
+"id":"bc06",
+"bidang":"gedung",
+"tema":"pekerjaan",
+"judul":"Memakai mesin pemoles lantai",
+"vocab":[
+[
+"ポリッシャー",
+"mesin pemoles lantai"
+],
+[
+"ワックス",
+"wax/lilin lantai"
+],
+[
+"電源[でんげん]",
+"sumber listrik"
+],
+[
+"コード",
+"kabel"
+],
+[
+"乾[かわ]く",
+"kering"
+],
+[
+"立入禁止[たちいりきんし]",
+"dilarang masuk"
+]
+],
+"dialog":[
+[
+"A",
+"ポリッシャーを 使[つか]う ときは コードに 注意[ちゅうい]して ください。",
+"Saat memakai mesin pemoles, hati-hati dengan kabelnya."
+],
+[
+"B",
+"はい。電源[でんげん]を 入[い]れます。",
+"Ya. Saya nyalakan listriknya."
+],
+[
+"A",
+"ワックスが 乾[かわ]くまで 立入禁止[たちいりきんし]に します。",
+"Sampai wax kering, area dilarang dimasuki."
+],
+[
+"B",
+"コーンを 置[お]きます。",
+"Saya pasang kerucut pembatas."
+]
+],
+"gambar":"worker operating a floor polishing machine in a lobby, traffic cones around the area, cable neatly laid"
+},
+{
+"id":"bc07",
+"bidang":"gedung",
+"tema":"keselamatan",
+"judul":"Menangani sampah dan bahan kimia",
+"vocab":[
+[
+"燃[も]える ゴミ",
+"sampah mudah terbakar"
+],
+[
+"燃[も]えない ゴミ",
+"sampah tidak terbakar"
+],
+[
+"分別[ぶんべつ]",
+"pemilahan"
+],
+[
+"薬品[やくひん]",
+"bahan kimia"
+],
+[
+"混[ま]ぜる",
+"mencampur"
+],
+[
+"危険[きけん]",
+"bahaya"
+]
+],
+"dialog":[
+[
+"A",
+"ゴミは 燃[も]える ゴミと 燃[も]えない ゴミに 分別[ぶんべつ]して ください。",
+"Pisahkan sampah menjadi yang mudah terbakar dan tidak."
+],
+[
+"B",
+"はい。この 薬品[やくひん]は どうしますか。",
+"Ya. Bahan kimia ini bagaimana?"
+],
+[
+"A",
+"違[ちが]う 洗剤[せんざい]を 混[ま]ぜないで ください。危険[きけん]です。",
+"Jangan campur deterjen yang berbeda. Berbahaya."
+],
+[
+"B",
+"わかりました。ラベルを 確認[かくにん]します。",
+"Mengerti. Saya cek labelnya."
+]
+],
+"gambar":"worker separating trash into burnable and non-burnable bins, chemical bottles with labels on a shelf, a hazard symbol"
+},
+{
+"id":"bc08",
+"bidang":"gedung",
+"tema":"laporan",
+"judul":"Melapor setelah selesai bersih-bersih",
+"vocab":[
+[
+"報告[ほうこく]",
+"laporan"
+],
+[
+"点検[てんけん]",
+"pemeriksaan"
+],
+[
+"終[お]わりました",
+"sudah selesai"
+],
+[
+"忘[わす]れ物[もの]",
+"barang tertinggal"
+],
+[
+"汚[よご]れ",
+"kotoran"
+],
+[
+"残[のこ]る",
+"tersisa"
+]
+],
+"dialog":[
+[
+"A",
+"ロビーの 清掃[せいそう]が 終[お]わりました。",
+"Pembersihan lobi sudah selesai."
+],
+[
+"B",
+"点検[てんけん]しましたか。汚[よご]れは 残[のこ]って いませんか。",
+"Sudah diperiksa? Tidak ada kotoran tersisa?"
+],
+[
+"A",
+"はい。大丈夫[だいじょうぶ]です。",
+"Ya, tidak ada masalah."
+],
+[
+"A",
+"あと、ソファの 下[した]に 忘[わす]れ物[もの]が ありました。",
+"Selain itu, ada barang tertinggal di bawah sofa."
+],
+[
+"B",
+"ありがとう。事務所[じむしょ]に 届[とど]けて ください。",
+"Terima kasih. Tolong antar ke kantor."
+]
+],
+"gambar":"worker reporting to supervisor at the end of the day, handing over a found lost item (a small bag) and a checklist"
+}
+]

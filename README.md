@@ -53,12 +53,13 @@ Dua sesi mandiri tanpa pilih level, dengan kartu sendiri di halaman pilih level 
 
 | | Kaiwa umum `#kaiwa` | Kaiwa SSW `#kaiwa-ssw` |
 |---|---|---|
-| Isi | 122 adegan sehari-hari (kantor, belanja, stasiun, rumah sakit, tetangga, urusan resmi, dll.) | 133 adegan tempat kerja: Kaigo 42, Pabrik 46, Konstruksi 42, Restoran 2, Pertanian 1 |
+| Isi | 122 adegan sehari-hari (kantor, belanja, stasiun, rumah sakit, tetangga, urusan resmi, dll.) | 333 adegan tampil (Kaigo 42, Pabrik 66 incl. 20 plastik, Konstruksi 42, Gedung 60, Pabrik Makanan 60, Restoran 62, Pertanian 1) + teks adegan baru untuk bidang lain yang muncul otomatis setelah fotonya dipasang. Standar = 60 adegan (15 gambar) per bidang |
 | Foto | `data/jft/gambar/jft-c*`, `jft-h*` | `jft-g*` (kaigo), `jft-p*` (pabrik), `jft-b*` (konstruksi) + `c04/06/07/08/33–36/38–40`, `h19`, `h62` |
 | Sumber isi | `tools/kaiwa/src/s*.json` → `python3 -I tools/kaiwa/build.py` → `data/kaiwa/kaiwa.json` | `tools/kaiwa-ssw/src/*.json` → `python3 -I tools/kaiwa-ssw/build.py` → `data/kaiwa/kaiwa-ssw.json` |
 | Tampilan | aksen pink | aksen amber, filter per bidang |
 
 - Tidak ada berkas gambar baru; semua memakai set Gemini yang sudah ada. `c43–c46` memakai foto dengan teks balon bahasa Inggris yang rusak (sengaja tetap dipakai).
+- **Bidang baru** (8 adegan = 2 gambar Gemini per bidang): gedung `bc`, makanan `fm`, restoran `fs`, pertanian `ag`, penginapan `ac`, peternakan `lv`, perikanan `fi`, otomotif `au`, elektronik `el`, logam-permukaan `ms`, mesin `mm`, kayu `wd`, truk `tr`, kehutanan `fo`, linen `ln`, kereta `rw`, kapal `sb`, logistik `lg`, daurulang `rc`, penerbangan `av`. Prompt Gemini per bidang: `docs/kaiwa-ssw-prompt/` (digenerate `python3 -I tools/kaiwa-ssw/prompts.py`); potong grid: `python3 tools/kaiwa-ssw/split_grid.py <folder>` lalu `python3 -I tools/kaiwa-ssw/build.py`.
 - Build memvalidasi foto, 5–8 kosakata, kurung furigana seimbang, dan id tidak ganda antar dua set.
 - Kode: `js/kaiwa.js`, `css/kaiwa.css`. Rute `#kaiwa`, `#kaiwa-lihat/{id}`, `#kaiwa-ssw`, `#kaiwa-ssw-lihat/{id}`. Tanpa Firestore (belum ada progres) dan belum dikunci akses SSW.
 

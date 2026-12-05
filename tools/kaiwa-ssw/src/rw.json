@@ -1,0 +1,442 @@
+[
+{
+"id":"rw01",
+"bidang":"kereta",
+"tema":"persiapan",
+"judul":"Apel dan briefing keselamatan sebelum kerja",
+"vocab":[
+[
+"点呼[てんこ]",
+"apel"
+],
+[
+"作業[さぎょう]内容[ないよう]",
+"isi pekerjaan"
+],
+[
+"線路[せんろ]",
+"rel"
+],
+[
+"作業員[さぎょういん]",
+"pekerja"
+],
+[
+"安全[あんぜん]",
+"keselamatan"
+],
+[
+"指差呼称[しさこしょう]",
+"menunjuk dan menyebut"
+]
+],
+"dialog":[
+[
+"A",
+"これから 点呼[てんこ]を します。今日[きょう]の 作業[さぎょう]内容[ないよう]を 確認[かくにん]します。",
+"Sekarang kita apel. Kita cek isi pekerjaan hari ini."
+],
+[
+"A",
+"線路[せんろ]の 点検[てんけん]です。安全[あんぜん]に 気[き]を つけて ください。",
+"Pemeriksaan rel. Perhatikan keselamatan."
+],
+[
+"B",
+"はい。指差呼称[しさこしょう]を して 確認[かくにん]します。",
+"Ya. Saya cek dengan menunjuk dan menyebut."
+],
+[
+"A",
+"全員[ぜんいん] 揃[そろ]って いますか。",
+"Apakah semua sudah lengkap?"
+]
+],
+"gambar":"railway maintenance workers lined up for a morning briefing beside the tracks, pointing at a work plan board"
+},
+{
+"id":"rw02",
+"bidang":"kereta",
+"tema":"pekerjaan",
+"judul":"Pemeriksaan jalur rel",
+"vocab":[
+[
+"レール",
+"rel"
+],
+[
+"枕木[まくらぎ]",
+"bantalan"
+],
+[
+"ボルト",
+"baut"
+],
+[
+"ゆるみ",
+"kelonggaran"
+],
+[
+"砂利[じゃり]",
+"kerikil/balast"
+],
+[
+"点検[てんけん]",
+"pemeriksaan"
+]
+],
+"dialog":[
+[
+"A",
+"レールの ボルトに ゆるみが ないか 点検[てんけん]して ください。",
+"Periksa apakah baut rel ada yang longgar."
+],
+[
+"B",
+"はい。枕木[まくらぎ]に ひびが あります。",
+"Ya. Ada retak pada bantalan."
+],
+[
+"A",
+"場所[ばしょ]を 記録[きろく]して、報告[ほうこく]して ください。",
+"Catat lokasinya dan laporkan."
+],
+[
+"B",
+"砂利[じゃり]が 少[すく]ない ところも あります。",
+"Ada juga bagian yang kerikilnya kurang."
+]
+],
+"gambar":"worker inspecting rail bolts and sleepers along the track with a hammer and flashlight"
+},
+{
+"id":"rw03",
+"bidang":"kereta",
+"tema":"pekerjaan",
+"judul":"Memperbaiki rel dan memadatkan balast",
+"vocab":[
+[
+"保守[ほしゅ]",
+"perawatan"
+],
+[
+"タイタンパー",
+"mesin pemadat balast"
+],
+[
+"交換[こうかん]",
+"penggantian"
+],
+[
+"締[し]め付[つ]け",
+"pengencangan"
+],
+[
+"工具[こうぐ]",
+"perkakas"
+],
+[
+"数[かぞ]える",
+"menghitung"
+]
+],
+"dialog":[
+[
+"A",
+"このレールの 保守[ほしゅ]を します。工具[こうぐ]を 準備[じゅんび]して ください。",
+"Kita rawat rel ini. Siapkan perkakasnya."
+],
+[
+"B",
+"はい。ボルトを 交換[こうかん]して 締[し]め付[つ]けます。",
+"Ya. Saya ganti baut dan kencangkan."
+],
+[
+"A",
+"作業[さぎょう]が 終[お]わったら 工具[こうぐ]の 数[かず]を 数[かぞ]えて ください。",
+"Setelah selesai, hitung jumlah perkakas."
+],
+[
+"B",
+"一[ひと]つも 忘[わす]れて いません。",
+"Tidak ada satu pun yang tertinggal."
+]
+],
+"gambar":"workers repairing rails with tools and a machine tamping ballast, a worker counting tools on a tray"
+},
+{
+"id":"rw04",
+"bidang":"kereta",
+"tema":"keselamatan",
+"judul":"Keselamatan di dekat rel dan kereta lewat",
+"vocab":[
+[
+"列車[れっしゃ]",
+"kereta"
+],
+[
+"接近[せっきん]",
+"mendekat"
+],
+[
+"退避[たいひ]",
+"menyingkir"
+],
+[
+"見張[みは]り",
+"penjaga/pengawas"
+],
+[
+"警笛[けいてき]",
+"klakson"
+],
+[
+"合図[あいず]",
+"isyarat"
+]
+],
+"dialog":[
+[
+"C",
+"列車[れっしゃ]が 接近[せっきん]します。退避[たいひ]して ください。",
+"Kereta mendekat. Menyingkirlah."
+],
+[
+"B",
+"はい。全員[ぜんいん] 退避[たいひ]しました。",
+"Ya. Semua sudah menyingkir."
+],
+[
+"A",
+"見張[みは]りの 合図[あいず]を よく 聞[き]いて ください。",
+"Dengarkan baik-baik isyarat pengawas."
+],
+[
+"B",
+"警笛[けいてき]が 聞[き]こえたら すぐに 離[はな]れます。",
+"Kalau mendengar klakson, saya langsung menjauh."
+]
+],
+"gambar":"workers moving off the tracks to a safe place as a train approaches, a lookout holding a flag"
+},
+{
+"id":"rw05",
+"bidang":"kereta",
+"tema":"pekerjaan",
+"judul":"Perawatan peralatan listrik rel",
+"vocab":[
+[
+"架線[かせん]",
+"kabel listrik atas"
+],
+[
+"信号機[しんごうき]",
+"sinyal"
+],
+[
+"電気設備[でんきせつび]",
+"peralatan listrik"
+],
+[
+"停電[ていでん]",
+"pemadaman listrik"
+],
+[
+"絶縁[ぜつえん]",
+"isolasi"
+],
+[
+"検電[けんでん]",
+"pengecekan arus"
+]
+],
+"dialog":[
+[
+"A",
+"架線[かせん]の 作業[さぎょう]は 停電[ていでん]してから 始[はじ]めます。",
+"Pekerjaan kabel atas dimulai setelah listrik dipadamkan."
+],
+[
+"B",
+"はい。検電[けんでん]を して 確認[かくにん]します。",
+"Ya. Saya cek arusnya."
+],
+[
+"A",
+"絶縁[ぜつえん]手袋[てぶくろ]を 着[つ]けて ください。",
+"Pakai sarung tangan isolasi."
+],
+[
+"B",
+"信号機[しんごうき]も 点検[てんけん]します。",
+"Sinyal juga saya periksa."
+]
+],
+"gambar":"worker working on overhead catenary wires from a maintenance vehicle platform wearing insulated gloves"
+},
+{
+"id":"rw06",
+"bidang":"kereta",
+"tema":"pekerjaan",
+"judul":"Pembuatan gerbong: perakitan",
+"vocab":[
+[
+"車両[しゃりょう]",
+"gerbong/kendaraan rel"
+],
+[
+"車体[しゃたい]",
+"bodi"
+],
+[
+"溶接[ようせつ]",
+"pengelasan"
+],
+[
+"組[く]み立[た]て",
+"perakitan"
+],
+[
+"台車[だいしゃ]",
+"bogie"
+],
+[
+"検査[けんさ]",
+"pemeriksaan"
+]
+],
+"dialog":[
+[
+"A",
+"車体[しゃたい]の 溶接[ようせつ]が 終[お]わりました。",
+"Pengelasan bodi sudah selesai."
+],
+[
+"B",
+"はい。次[つぎ]は 台車[だいしゃ]の 組[く]み立[た]てですね。",
+"Ya. Selanjutnya perakitan bogie ya."
+],
+[
+"A",
+"検査[けんさ]を して から 次[つぎ]の 工程[こうてい]に 進[すす]みます。",
+"Setelah diperiksa, lanjut ke proses berikutnya."
+],
+[
+"B",
+"図面[ずめん]を 確認[かくにん]します。",
+"Saya cek gambar kerja."
+]
+],
+"gambar":"workers welding a train car body in a factory, another reading a blueprint at a desk"
+},
+{
+"id":"rw07",
+"bidang":"kereta",
+"tema":"pekerjaan",
+"judul":"Pemeriksaan kereta di depo",
+"vocab":[
+[
+"車庫[しゃこ]",
+"depo"
+],
+[
+"検査[けんさ]",
+"pemeriksaan"
+],
+[
+"ブレーキ",
+"rem"
+],
+[
+"車輪[しゃりん]",
+"roda"
+],
+[
+"ドア",
+"pintu"
+],
+[
+"異常[いじょう]",
+"kelainan"
+]
+],
+"dialog":[
+[
+"A",
+"車庫[しゃこ]で 車両[しゃりょう]を 検査[けんさ]します。",
+"Kita periksa gerbong di depo."
+],
+[
+"B",
+"はい。車輪[しゃりん]と ブレーキを 見[み]ます。",
+"Ya. Saya lihat roda dan rem."
+],
+[
+"A",
+"ドアの 動[うご]きも 確認[かくにん]して ください。",
+"Cek juga gerak pintunya."
+],
+[
+"B",
+"異常[いじょう]は ありません。",
+"Tidak ada kelainan."
+]
+],
+"gambar":"workers inspecting wheels and brakes of a train in a depot, a door being tested"
+},
+{
+"id":"rw08",
+"bidang":"kereta",
+"tema":"laporan",
+"judul":"Lapor kejadian dan catatan kerja",
+"vocab":[
+[
+"作業[さぎょう]記録[きろく]",
+"catatan kerja"
+],
+[
+"異常[いじょう]",
+"kelainan"
+],
+[
+"発見[はっけん]",
+"menemukan"
+],
+[
+"連絡[れんらく]",
+"kontak"
+],
+[
+"指令[しれい]",
+"pusat kendali"
+],
+[
+"時刻[じこく]",
+"waktu"
+]
+],
+"dialog":[
+[
+"B",
+"線路[せんろ]で 異常[いじょう]を 発見[はっけん]しました。",
+"Saya menemukan kelainan di rel."
+],
+[
+"A",
+"時刻[じこく]と 場所[ばしょ]は どこですか。",
+"Jam berapa dan di mana?"
+],
+[
+"B",
+"十時[じゅうじ]、駅[えき]から 二[に]キロの ところです。",
+"Jam 10, 2 km dari stasiun."
+],
+[
+"A",
+"指令[しれい]に すぐ 連絡[れんらく]して ください。作業[さぎょう]記録[きろく]にも 書[か]いて ください。",
+"Segera hubungi pusat kendali. Tulis juga di catatan kerja."
+]
+],
+"gambar":"worker reporting a track problem by radio to the control center, a notebook in hand"
+}
+]
