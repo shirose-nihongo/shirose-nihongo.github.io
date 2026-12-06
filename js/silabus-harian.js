@@ -79,7 +79,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261214a" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261214b" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -170,9 +170,17 @@ function bangunRencana(std, tempo) {
   const nHari = Math.max(...KAT.map(k => Math.ceil(urut[k].length / tempo[k])));
   const hariKanji = Math.min(nHari, Math.max(Math.ceil(urut.kanji.length / tempo.kanji), Math.ceil(0.8 * nHari)));
   const belajar = Array.from({ length: nHari }, () => ({ kosakata: [], kanji: [], bunpo: [] }));
-  sebar(urut.kosakata.length, nHari).forEach((d, i) => belajar[d].kosakata.push(urut.kosakata[i]));
-  sebar(urut.kanji.length, hariKanji).forEach((d, i) => belajar[d].kanji.push(urut.kanji[i]));
-  sebar(urut.bunpo.length, nHari).forEach((d, i) => belajar[d].bunpo.push(urut.bunpo[i]));
+  const pos = std.posisi;   // JFT 50 bab: posisi tiap item di kurikulum (0..1) → hari mengikuti urutan bab untuk semua kategori
+  if (pos && KAT.every(k => (pos[k] || []).length === urut[k].length)) {
+    for (const k of KAT) urut[k].forEach((id, i) => belajar[Math.min(nHari - 1, Math.floor(pos[k][i] * nHari))][k].push(id));
+    const babId = {};
+    for (const k of KAT) urut[k].forEach((id, i) => { babId[id] = std.bab_item[k][i]; });
+    belajar.forEach(m => { const bs = KAT.flatMap(k => m[k].map(id => babId[id])).filter(Boolean); if (bs.length) m._bab = [Math.min(...bs), Math.max(...bs)]; });
+  } else {
+    sebar(urut.kosakata.length, nHari).forEach((d, i) => belajar[d].kosakata.push(urut.kosakata[i]));
+    sebar(urut.kanji.length, hariKanji).forEach((d, i) => belajar[d].kanji.push(urut.kanji[i]));
+    sebar(urut.bunpo.length, nHari).forEach((d, i) => belajar[d].bunpo.push(urut.bunpo[i]));
+  }
   const skala = Math.max(...KAT.map(k => tempo[k] / std.standar[k]));
   const nSoal = (base) => bulat(Math.round(base * skala), 3, 15);
   const hari = [];
@@ -181,7 +189,7 @@ function bangunRencana(std, tempo) {
     for (let i = 0; i < 6 && b < nHari; i++, b++) {
       const p = b / nHari;
       const fase = p < 0.3 ? "awal" : (p < 0.8 ? "tengah" : "akhir");
-      hari.push({ jenis: "belajar", fase, materi: belajar[b], soal: { kosakata: nSoal(5), kanji: nSoal(5), bunpo: nSoal(5), dokkai: 0 },
+      hari.push({ jenis: "belajar", fase, bab: belajar[b]._bab || null, materi: belajar[b], soal: { kosakata: nSoal(5), kanji: nSoal(5), bunpo: nSoal(5), dokkai: 0 },
         menit: fase === "awal" ? null : (fase === "tengah" ? 20 : 15) });
       minggu.push(hari.length - 1);
     }
@@ -545,6 +553,7 @@ function htmlTarget(R, mulai) {
 }
 
 /* Kategori hafalan yang wajib di hari belajar (kategori tanpa materi baru dilewati). */
+const babTeks = (h) => h && h.bab ? ` · Bab ${h.bab[0]}${h.bab[1] !== h.bab[0] ? "–" + h.bab[1] : ""}` : "";
 const katHari = (h) => (h && h.materi ? KAT.filter(k => h.materi[k].length) : []);
 const hafalHari = (p, idx) => ((p.hafal || {})[idx] || {});
 const hafalTuntas = (h, p, idx) => katHari(h).every(k => hafalHari(p, idx)[k]?.lulus);
@@ -637,7 +646,7 @@ function stripMinggu(R, p) {
     const idx = mulai + i, h = R.hari[idx];
     if (!h) return "";
     const cls = idx === pos ? "now" : (idx < pos ? "ok" : "lock");
-    return `<div class="sh-dot ${cls}" title="Hari ${idx + 1} · ${JENIS[h.jenis]} · ${tglPendek(tglHari(p, idx))}"><span>${idx > pos ? "🔒" : IKON[h.jenis]}</span><small>${idx + 1}</small></div>`;
+    return `<div class="sh-dot ${cls}" title="Hari ${idx + 1} · ${JENIS[h.jenis]}${babTeks(h)} · ${tglPendek(tglHari(p, idx))}"><span>${idx > pos ? "🔒" : IKON[h.jenis]}</span><small>${idx + 1}</small></div>`;
   }).join("")}</div>`;
 }
 
@@ -675,7 +684,7 @@ async function viewBeranda(lv, p) {
     const buka = tglHari(p, idx);
     return `<div class="panel sh">
       ${kartuTarget(R, p)}
-      <div class="sh-head"><h2>🔒 Hari ${idx + 1} · ${JENIS[h.jenis]}</h2><span class="sh-lv">${esc(NAMA[lv])}</span></div>
+      <div class="sh-head"><h2>🔒 Hari ${idx + 1} · ${JENIS[h.jenis]}${babTeks(h)}</h2><span class="sh-lv">${esc(NAMA[lv])}</span></div>
       <div class="sh-prog"><div style="width:${pct}%"></div></div>
       <p class="sh-muted small">${idx} dari ${R.hari.length} hari tuntas · tempo ${fTempo(p.tempo)}</p>
       ${stripMinggu(R, p)}
@@ -744,7 +753,7 @@ async function viewBeranda(lv, p) {
   const antre = Object.keys(p.salah || {}).length;
   return `<div class="panel sh">
     ${kartuTarget(R, p)}
-    <div class="sh-head"><h2>${IKON[h.jenis]} Hari ${idx + 1} · ${JENIS[h.jenis]}</h2><span class="sh-lv">${esc(NAMA[lv])}</span></div>
+    <div class="sh-head"><h2>${IKON[h.jenis]} Hari ${idx + 1} · ${JENIS[h.jenis]}${babTeks(h)}</h2><span class="sh-lv">${esc(NAMA[lv])}</span></div>
     <p class="sh-muted small">Jadwal hari ini: ${tglPanjang(tglHari(p, idx))}</p>
     <div class="sh-prog"><div style="width:${pct}%"></div></div>
     <p class="sh-muted small">${idx} dari ${R.hari.length} hari tuntas · tempo ${fTempo(p.tempo)}${antre ? ` · ${antre} materi di antrean ulang` : ""}</p>
