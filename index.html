@@ -1370,6 +1370,8 @@ html{overflow-x:hidden;}
 .pos-chip{background:rgba(42,50,112,.4);border:1px solid var(--border);color:inherit;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;}
 .pos-chip small{opacity:.7;font-size:11px;}
 .pos-chip.on{background:var(--gold,#f5b83d);color:#1a1d3a;border-color:transparent;font-weight:700;box-shadow:0 0 0 2px rgba(245,184,61,.35);}
+.topik-bar{margin-bottom:6px;}
+.topik-chip.on{background:var(--pink);color:#fff;box-shadow:0 0 0 2px rgba(240,98,146,.35);}
 .pos-info{margin-top:6px;font-size:13px;color:var(--gray);}
 .bp-sec{text-align:left; margin:12px 0;}
 .bp-h{font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--gold,#fbbf24); text-transform:uppercase; margin-bottom:4px;}
@@ -1610,7 +1612,7 @@ import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAk
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261213a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
-import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261213b";
+import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261214a";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261212a";
 import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261205a";
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
@@ -2363,7 +2365,7 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
-const MATERI_JFT_V = "20261213b";   // naikkan setiap data/*-ir0.json berubah
+const MATERI_JFT_V = "20261214a";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
@@ -3221,7 +3223,27 @@ const POS_DEF = [
   { k:"KB",  jp:"名詞",     id:"Kata Benda" },
   { k:"KSい", jp:"い形容詞", id:"Kata Sifat い" },
   { k:"KSな", jp:"な形容詞", id:"Kata Sifat な" },
+  { k:"KET", jp:"副詞など", id:"Kata Keterangan", opsi:true },
+  { k:"UNG", jp:"表現", id:"Ungkapan", opsi:true },
 ];
+// Topik kosakata (data JFT: field `topik`, lihat docs/kurikulum-50/scripts/topik.py)
+const TOPIK_DEF = [
+  { k:"makan", e:"🍙", id:"Makanan & Minuman" }, { k:"orang", e:"👨‍👩‍👧", id:"Keluarga & Orang" },
+  { k:"waktu", e:"📅", id:"Waktu & Kalender" }, { k:"angka", e:"💴", id:"Angka & Uang" },
+  { k:"rumah", e:"🏠", id:"Rumah & Barang" }, { k:"baju", e:"👕", id:"Pakaian & Warna" },
+  { k:"sehat", e:"🩺", id:"Tubuh & Kesehatan" }, { k:"alam", e:"🌦️", id:"Cuaca, Alam & Hewan" },
+  { k:"jalan", e:"🚃", id:"Transportasi & Arah" }, { k:"tempat", e:"🏙️", id:"Tempat & Kota" },
+  { k:"kerja", e:"💼", id:"Kerja & Sekolah" }, { k:"hobi", e:"🎮", id:"Hobi, Acara & Internet" },
+];
+const topikCur = () => TOPIK_DEF.some(d => d.k === state.topikFilter) ? state.topikFilter : "all";
+const topikHas = (it, k) => k === "all" || it?.topik === k;
+function topikBar(arr, cur){
+  if (!arr.some(it => it.topik)) return "";
+  const n = (k) => arr.filter(it => topikHas(it, k)).length;
+  const btn = (k, lbl, c) => `<button class="pos-chip topik-chip ${cur === k ? "on" : ""}" onclick="setTopikFilter('${k}')">${lbl}<small>${c}</small></button>`;
+  return `<div class="pos-bar topik-bar"><div class="pos-row">${btn("all", "SEMUA TOPIK", arr.length)}${TOPIK_DEF.map(d => [d, n(d.k)]).filter(([, c]) => c).map(([d, c]) => btn(d.k, `${d.e} ${d.id}`, c)).join("")}</div></div>`;
+}
+window.setTopikFilter = (k) => { state.topikFilter = k; const y = window.scrollY; renderMateriList("kosakata").then(h => { document.getElementById("app").innerHTML = h; window.scrollTo(0, y); }); };
 const posHas = (it, k) => Array.isArray(it?.pos) && it.pos.includes(k);
 function posCounts(arr){
   const c = {}; POS_DEF.forEach(d => c[d.k] = arr.filter(it => posHas(it, d.k)).length); return c;
@@ -3231,7 +3253,7 @@ function posBar(arr, cur, fn){
   const btn = (k, lbl, n) => `<button class="pos-chip ${cur === k ? "on" : ""}" onclick="${fn}('${k}')">${lbl}<small>${n}</small></button>`;
   const info = cur === "all" ? `Semua — ${arr.length} kosakata`
     : (() => { const d = POS_DEF.find(x => x.k === cur); return `${d.id} (${d.jp}) — ${c[cur]} kosakata`; })();
-  return `<div class="pos-bar"><div class="pos-row">${btn("all", "SEMUA", arr.length)}${POS_DEF.map(d => btn(d.k, `${d.jp} ${d.id}`, c[d.k])).join("")}</div><div class="pos-info">${info}</div></div>`;
+  return `<div class="pos-bar"><div class="pos-row">${btn("all", "SEMUA", arr.length)}${POS_DEF.filter(d => !d.opsi || c[d.k]).map(d => btn(d.k, `${d.jp} ${d.id}`, c[d.k])).join("")}</div><div class="pos-info">${info}</div></div>`;
 }
 window.setPosFilter = (k) => { state.posFilter = k; state.materiChunk = state.materiChunk || {}; state.materiChunk[`kosakata-${state.level}`] = 0; renderMateriList("kosakata").then(h => { document.getElementById("app").innerHTML = h; }); };
 
@@ -3286,9 +3308,11 @@ async function renderMateriList(tipe){
   const dataB = _babMode ? data.filter(inBab) : data;
   // Filter kelas kata (kosakata): tampilan saja; nomor dihitung ulang dari daftar terfilter.
   const posCur = (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) ? state.posFilter : "all";
-  const view = data.map((it, i) => ({ it, i })).filter(o => inBab(o.it) && (posCur === "all" || posHas(o.it, posCur)));
-  const posUI = tipe === "kosakata" ? posBar(dataB, posCur, "setPosFilter") : "";
-  const emptyPos = tipe === "kosakata" && !view.length ? `<div class="empty"><div class="emoji">📭</div>Belum ada kosakata untuk kategori ini.</div>` : "";
+  const tpCur = tipe === "kosakata" ? topikCur() : "all";
+  const dataT = dataB.filter(it => topikHas(it, tpCur));   // jumlah kelas kata mengikuti bab + topik yang dipilih
+  const view = data.map((it, i) => ({ it, i })).filter(o => inBab(o.it) && topikHas(o.it, tpCur) && (posCur === "all" || posHas(o.it, posCur)));
+  const posUI = tipe === "kosakata" ? topikBar(dataB, tpCur) + posBar(dataT, posCur, "setPosFilter") : "";
+  const emptyPos = tipe === "kosakata" && !view.length ? `<div class="empty"><div class="emoji">📭</div>Belum ada kosakata untuk kategori ini di bab yang dipilih.</div>` : "";
   // Bagi materi per 50 item: 1–50, 51–100, dst. (JLPT). JFT: daftar bab di atas, bisa pilih beberapa.
   const PER = 50;
   if (_babMode && !window.__babTema) { try { window.__babTema = await (await fetch("./data/jft/tema.json")).json(); } catch (_) { window.__babTema = []; } }
@@ -3311,8 +3335,9 @@ async function renderMateriList(tipe){
       `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})">${c*PER + 1}–${Math.min((c+1)*PER, view.length)}</button>`).join("")}</div>` : "";
   const list = view.map((o, vi) => {
     const it = o.it, idx = o.i;
-    const no = fmtNo(posCur === "all" ? itemNo(it, idx) : vi + 1);
-    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "kosakata" ? vi : idx), _lk(idx), posCur === "all" ? null : vi + 1);
+    const _f = posCur !== "all" || tpCur !== "all";
+    const no = fmtNo(!_f ? itemNo(it, idx) : vi + 1);
+    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "kosakata" ? vi : idx), _lk(idx), !_f ? null : vi + 1);
   }).join("");
 
   const kanjiBar = tipe !== "kanji" ? "" : (() => {
@@ -3384,6 +3409,7 @@ window.toggleBab = (tipe, b) => {
 function _mvOrder(tipe, data){
   let all = data.map((_, i) => i);
   if (_isBabMode(data)) { const s = _babSel(tipe, data); if (s.length) all = all.filter(i => s.includes(data[i].bab)); }
+  if (tipe === "kosakata" && topikCur() !== "all") all = all.filter(i => topikHas(data[i], topikCur()));
   if (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) return all.filter(i => posHas(data[i], state.posFilter));
   return all;
 }

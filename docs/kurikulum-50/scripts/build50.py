@@ -11,6 +11,7 @@ from tulis_b import TULIS as _TB
 from tulis_c import TULIS as _TC
 from ubah_arti import ubah
 from urut import urut_kosakata, kanji_kata
+from topik import topik, TOPIK
 from arti_kanji import A as ARTI_K
 TULIS = {**_TA, **_TB, **_TC}
 EX = {**ex_a.EX, **ex_b.EX, **ex_c.EX}
@@ -205,7 +206,7 @@ def nomori(arr):
     for i, x in enumerate(arr, 1):
         y = dict(x); y['no'] = i; out.append(y)
     return out
-web_kos = nomori([{k: w[k] for k in ('kata', 'kana', 'arti', 'contoh', 'arti_contoh', 'pos', 'bab', 'jenis') if k in w} | ({'grup': w['grup']} if 'grup' in w else {}) for w in kos])
+web_kos = nomori([{k: w[k] for k in ('kata', 'kana', 'arti', 'contoh', 'arti_contoh', 'pos', 'bab', 'jenis') if k in w} | ({'grup': w['grup']} if 'grup' in w else {}) | ({'topik': topik(w)} if topik(w) else {}) for w in kos])
 web_kj = nomori([dict(bab=k['bab'], n=k['n'], k=k['k'], kana=k['kana'], a=k['a'], lv=k['lv'], kata=True,
                       c=[dict(k=k['k'], r=k['kana'], a=k['a'])],   # kompatibel dgn kanji-vocab / silabus (kata = kartu)
                       komponen=[dict(k=c['k'], on=c['on'], kun=c['kun'], a=c['a']) for c in k['komponen']]) for k in kanji])
