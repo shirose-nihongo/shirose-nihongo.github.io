@@ -6,7 +6,7 @@ Satu jalur belajar 50 bab (A1 → A2) dengan tema, urutan, dan contoh kalimat se
 |---|---|
 | `KURIKULUM-50.md` | Ringkasan: tema, tahap, jumlah kosakata per jenis, bunpou, kanji per bab |
 | `KOSAKATA-50.md` | Kosakata per bab, dikelompokkan KK grup 1/2/3, KB, KSい, KSな, keterangan, ungkapan |
-| `KANJI-50.md` | Daftar 400 kanji per bab + semua kosakata yang memakainya |
+| `KANJI-50.md` | Daftar 576 kata berkanji per bab (bacaan, arti, kanji penyusunnya) |
 | `BUNPOU-50.md` | Bunpou per bab: arti, penjelasan, rumus, contoh kalimat baru |
 | `data/kosakata-50.json`, `data/bunpou-50.json`, `data/kanji-50.json` | Data untuk web (format sama dengan data lama, `no` baru per bab) |
 
@@ -17,7 +17,9 @@ Satu jalur belajar 50 bab (A1 → A2) dengan tema, urutan, dan contoh kalimat se
   - A1 bab 1–17: kalimat benda, kata sifat, あります／います.
   - A1 bab 18–25: kata kerja hanya bentuk ます.
   - A2 bab 26–50: semua bentuk.
-- **Kanji:** 400 kanji, 8 per bab, urut dari mudah ke sulit (N5 → N4 → N3, lalu goresan sedikit → banyak). Contoh kosakata tiap kanji = semua kata di kosakata kurikulum yang memakai kanji itu. Jumlah goresan dari `scripts/strokes.json`.
+- **Kosakata:** tidak lagi per tema. Diurutkan dari mudah ke sulit dan dibagi rata ±58 kata per bab (`scripts/urut.py`). Bab 1–8 hanya kata benda, kata sifat, ungkapan, angka, dan kata kerja paling sederhana (食べる, 飲む, 勉強する, 遊ぶ, …). Kata kerja lain mulai bab 9. Kata yang kanjinya jauh lebih sulit dari katanya (紹介する) dimundurkan.
+- **Kanji:** bukan kanji satuan, tetapi **kata berkanji** dari kosakata (新しい, 学生, 電車, …). Yang dipelajari adalah bacaan dan arti katanya. On/kun tiap kanji penyusun hanya muncul kalau diketuk. Batasnya kanji N5+N4: 576 kata, 250 kanji, 9–14 kata per bab, dan tidak pernah muncul sebelum katanya ada di kosakata. Kata dengan kanji N3 ke atas (外国人登録証, 懐中電灯, …) tetap ada di kosakata, tapi tidak dijadikan materi kanji.
+  - Audit: ≤N4 = 864 kata / 276 kanji (576 setelah frasa, angka, dan duplikat dibuang); ≤N3 = 1339 kata / 525 kanji; seluruh kosakata = 919 kanji. Ubah `BATAS` di `scripts/urut.py` untuk memakai batas lain.
 
 ## Membangun ulang
 

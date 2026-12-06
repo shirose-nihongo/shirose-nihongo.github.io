@@ -1608,9 +1608,9 @@ import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261205a";
 import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261205b";
 import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212a";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
-import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261212a";
+import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261213a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
-import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261212a";
+import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261213a";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261212a";
 import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261205a";
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
@@ -2659,7 +2659,7 @@ window.route = (path) => {
     const unlocked = Object.entries(state.siswa?.aksesLevel || {}).filter(([,v]) => v).map(([k]) => k.toUpperCase());
     app.innerHTML = `
       <div class="panel">
-        <h2>🔒 Level ${state.level.toUpperCase()} belum terbuka</h2>
+        <h2>🔒 Level ${_lvTag()} belum terbuka</h2>
         <div class="empty">
           <div class="emoji">🔒</div>
           Guru belum memberimu akses ke level ini.<br>
@@ -2749,7 +2749,7 @@ function renderCharaOrbital(){
     <div class="herobar">
       <div class="avatar-mini">${state.user ? "🧑" : "👤"}</div>
       <div class="info">
-        <div class="nama">${_escapeHtml(state.siswa?.nama || "Tamu")} — ${state.level.toUpperCase()}</div>
+        <div class="nama">${_escapeHtml(state.siswa?.nama || "Tamu")} — ${_lvTag()}</div>
         <div class="meta">Lv ${state.gami.level_karakter} · ${state.gami.xp} XP · ${state.gami.koin} 🪙 · 🔥 ${state.gami.streak}</div>
         <div class="xp-bar"><div class="xp-fill" style="width:${(state.gami.xp % 500)/5}%"></div></div>
       </div>
@@ -2834,6 +2834,8 @@ window.levelSudahDipilih = levelSudahDipilih;
 
 // Label level: JLPT N5..N1 atau JFT-Basic (satu jalur 50 bab, kunci internal ir0).
 const IR_NAMA = { ir0:["50課","50 Bab","JFT 50 Bab"] };
+/* Label level yang tampil ke siswa: JLPT → "N5", JFT (kunci internal ir0) → "JFT". */
+function _lvTag(l = state.level){ return String(l).startsWith("ir") ? "JFT" : String(l).toUpperCase(); }
 window.levelLabel = (l, panjang) => IR_NAMA[l] ? (panjang ? "JFT · " + IR_NAMA[l][1] : "JFT " + IR_NAMA[l][1]) : "JLPT " + String(l).toUpperCase();
 const JLPT_INFO = {
   n5: { jp:"入門", kanji:"五", nama:"Dasar",          desc:"Hiragana, katakana, ±100 kanji, kalimat sederhana sehari-hari." },
@@ -3283,7 +3285,12 @@ async function renderMateriList(tipe){
   const BABS = _babMode ? [...new Set(view.map(o => o.it.bab))].sort((a, b) => a - b) : [];
   if (_babMode && !window.__babTema) { try { window.__babTema = await (await fetch("./data/jft/tema.json")).json(); } catch (_) { window.__babTema = []; } }
   const temaBab = (b) => { const t = (window.__babTema || []).find(x => x.bab === b); return t ? `${t.judul}（${t.jp}）` : ""; };
-  window.__babHead = _babMode ? (c) => `<b>Bab ${BABS[c]}</b> · ${temaBab(BABS[c])}` : null;
+  // Kosakata & kanji JFT tidak lagi per tema (diurutkan mudah → sulit), jadi judul tema hanya untuk bunpou.
+  const _nBab = (b) => view.filter(o => o.it.bab === b).length;
+  const _satuan = tipe === "kanji" ? "kata kanji" : tipe === "kosakata" ? "kata" : "pola";
+  window.__babHeadF = window.__babHeadF || {};
+  window.__babHeadF[tipe] = _babMode ? (c) => `<b>Bab ${BABS[c]}</b> · ${tipe === "bunpou" ? temaBab(BABS[c]) : _nBab(BABS[c]) + " " + _satuan}` : null;
+  window.__babHead = window.__babHeadF[tipe];
   const chunkOf = (i) => _babMode ? Math.max(0, BABS.indexOf(view[i]?.it.bab)) : Math.floor(i / PER);
   const nChunk = _babMode ? Math.max(1, BABS.length) : Math.max(1, Math.ceil(view.length / PER));
   state.materiChunk = state.materiChunk || {};
@@ -3291,7 +3298,7 @@ async function renderMateriList(tipe){
   const aktif = Math.min(state.materiChunk[ck] || 0, nChunk - 1);
   const chunkAttr = (idx) => `data-chunk="${chunkOf(idx)}" style="${chunkOf(idx) === aktif ? "" : "display:none"}"`;
   const tabs = nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
-      `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})"${_babMode ? ` title="${temaBab(BABS[c])}"` : ""}>${_babMode ? "Bab " + BABS[c] : `${c*PER + 1}–${Math.min((c+1)*PER, view.length)}`}</button>`).join("")}</div>${_babMode ? `<div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${window.__babHead(aktif)}</div>` : ""}` : "";
+      `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})"${_babMode ? ` title="${tipe === "bunpou" ? temaBab(BABS[c]) : ""}"` : ""}>${_babMode ? "Bab " + BABS[c] : `${c*PER + 1}–${Math.min((c+1)*PER, view.length)}`}</button>`).join("")}</div>${_babMode ? `<div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${window.__babHeadF[tipe](aktif)}</div>` : ""}` : "";
   const list = view.map((o, vi) => {
     const it = o.it, idx = o.i;
     const no = fmtNo(posCur === "all" ? itemNo(it, idx) : vi + 1);
@@ -3301,12 +3308,12 @@ async function renderMateriList(tipe){
   const kanjiBar = tipe !== "kanji" ? "" : (() => {
     const c = (window.KC && window.KC.kanjiCounts(state.level)) || { studied: 0, mastered: 0 };
     const _jft = String(state.level).startsWith("ir");   // JFT: tanpa pilihan level JLPT N5–N1
-    return `<div class="kc-kwrap"><span class="lv">${String(state.level).toUpperCase()}</span><span class="lv">· ${c.studied}/${data.length} dipelajari · ${c.mastered} hafal</span></div>
+    return `<div class="kc-kwrap"><span class="lv">${_lvTag()}</span><span class="lv">· ${c.studied}/${data.length} dipelajari · ${c.mastered} hafal</span></div>
       <div class="kc-note" style="margin:0 0 8px;">Klik kanji untuk detail, lalu <b>書き順を見る</b> (animasi urutan goresan) atau <b>書いてみよう</b> (latihan menulis).</div>`;
   })();
   return `
     <div class="panel">
-      <h2>${label === "Kosakata" ? "📖" : label === "Kanji" ? "🈷️" : "📐"} ${label} ${state.level.toUpperCase()}</h2>
+      <h2>${label === "Kosakata" ? "📖" : label === "Kanji" ? "🈷️" : "📐"} ${label} ${_lvTag()}</h2>
       ${kanjiBar}
       <div class="search-bar">
         <input type="text" id="search-${tipe}" placeholder="Cari di semua nomor..." oninput="filterMateri('${tipe}', this.value)"/>
@@ -3315,7 +3322,7 @@ async function renderMateriList(tipe){
       ${posUI}
       ${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
       ${displayBar("materi")}
-      ${tipe === "bunpou" && ["n5", "n4", "ir0"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT-Basic · 50 Bab" })[state.level] || state.level.toUpperCase()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
+      ${tipe === "bunpou" && ["n5", "n4", "ir0"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT-Basic · 50 Bab" })[state.level] || _lvTag()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
       ${tabs}
       <div class="materi-list" id="materi-list-${tipe}">${list}</div>${emptyPos}
     </div>
@@ -3341,7 +3348,7 @@ window.setMateriChunk = (tipe, c) => {
   const inp = document.getElementById(`search-${tipe}`);
   if (inp) inp.value = "";
   document.querySelectorAll(`#chunk-tabs-${tipe} button`).forEach((b, i) => b.classList.toggle("on", i === c));
-  const bh = document.getElementById(`materi-babhead-${tipe}`); if (bh && window.__babHead) bh.innerHTML = window.__babHead(c);
+  const bh = document.getElementById(`materi-babhead-${tipe}`); const hf = (window.__babHeadF || {})[tipe]; if (bh && hf) bh.innerHTML = hf(c);
   filterMateri(tipe, "");
   document.getElementById(`chunk-tabs-${tipe}`)?.scrollIntoView({ block:"start", behavior:"smooth" });
 };
@@ -3374,13 +3381,19 @@ window.showMateri = async (tipe, idx, vno) => {
       <div class="kanji-detail bp-card" data-bp="1">
         ${_mvNav(tipe, idx, data)}
         <div class="bp-hint" style="margin:-6px 0 8px;">⟵ geser kiri / kanan ⟶</div>
-        <div class="no-pill">${no} · ${state.level.toUpperCase()}</div>
+        <div class="no-pill">${no} · ${_lvTag()}</div>
         <div class="big-k">${k}</div>
         <div class="readings">
+          ${it.kata && bagikana ? `<div class="r"><span class="lbl">Bacaan</span>${bagikana}</div>` : ""}
           ${on ? `<div class="r"><span class="lbl">Onyomi</span>${on}</div>` : ""}
           ${kun ? `<div class="r"><span class="lbl">Kunyomi</span>${kun}</div>` : ""}
         </div>
         <div style="font-size:16px; margin:12px 0;"><b>${arti}</b></div>
+        ${Array.isArray(it.komponen) && it.komponen.length ? `<details class="contoh-list">
+          <summary style="cursor:pointer; font-weight:700; font-size:15px; padding:8px 0;">🔍 Kanji di kata ini (${it.komponen.length}) <small style="color:var(--gray-dim); font-weight:400;">· ketuk untuk lihat on/kun</small></summary>
+          ${it.komponen.map(c => `<div class="contoh-item"><div><div class="jp" style="font-size:26px">${c.k}</div></div>
+            <div class="id"><b>${c.a || ""}</b><br><small>On: ${c.on || "-"}<br>Kun: ${c.kun || "-"}</small></div></div>`).join("")}
+        </details>` : ""}
         ${kvList ? (kvList.length === 1 && kvList[0].fallback ? `<p class="kv-note">Kanji <b>${k}</b> belum punya kosakata di database, jadi kartu hafalannya berisi <b>Kanji ini sendiri</b> (bacaan + arti).</p>` : `<p class="kv-note">Kanji <b>${k}</b> adalah <b>kategori</b>. Yang dihafalkan adalah <b>kosakata</b> di bawah (ketuk untuk belajar).</p>`) : ""}
         ${kvList ? (kvList.length ? `<details class="contoh-list">
           <summary style="cursor:pointer; font-weight:700; font-size:15px; padding:8px 0;">📖 ${kvList.length === 1 && kvList[0].fallback ? "Kartu hafalan" : "Kosakata dengan Kanji ini"} <small style="color:var(--gray-dim); font-weight:400;">(${kvList.length}) · klik untuk buka</small></summary>
@@ -3424,7 +3437,7 @@ window.showMateri = async (tipe, idx, vno) => {
       <div class="kanji-detail bp-card" data-bp="1">
         ${_mvNav(tipe, idx, data)}
         <div class="bp-hint" style="margin:-6px 0 8px;">⟵ geser kiri / kanan ⟶</div>
-        <div class="no-pill">${no} · ${state.level.toUpperCase()}</div>
+        <div class="no-pill">${no} · ${_lvTag()}</div>
         <div class="big-k" style="font-size:72px;">${_cleanKata(kata)}</div>
         <div class="readings"><div class="r">${kana}</div></div>
         ${_vinfo}<div style="font-size:16px; margin:12px 0;"><b>${arti}</b></div>
@@ -3466,7 +3479,7 @@ window.showMateri = async (tipe, idx, vno) => {
     body = `
       <div class="kanji-detail bp-card" data-bp="1">
         ${_nav}
-        <div class="no-pill">${no} · ${state.level.toUpperCase()}</div>
+        <div class="no-pill">${no} · ${_lvTag()}</div>
         <div class="big-k" style="font-size:${_cleanKata(pola).length > 12 ? 34 : 60}px;">${_ruby(pola)}</div>
         ${kana && kana !== pola ? `<div class="readings"><div class="r">${kana}</div></div>` : ""}
         ${baru ? `
@@ -4018,8 +4031,8 @@ function _srsKey(tipe, it, idx){ if (it && it.skey) return it.skey; return tipe[
 
 /* ===== KOSAKATA BERBASIS KANJI (N3) =====
  * Kanji utama = indeks/kategori. Kartu hafalan = kosakata contoh (js/kanji-vocab.js). Berlaku untuk N5-N1 (struktur data sama). */
-const _kvOn = () => ["n5", "n4", "n3", "n2", "n1", "ir0"].includes(state.level);   // JLPT N5-N1 + JFT-Basic 50 bab
-const _kvLv = () => ({ ir0: "JFT" })[state.level] || String(state.level).toUpperCase();
+const _kvOn = () => ["n5", "n4", "n3", "n2", "n1"].includes(state.level);   // JLPT N5-N1 (JFT 50 bab: kanji sudah berupa kata, tidak perlu dipetakan)
+const _kvLv = () => _lvTag();
 async function _kvIndex(){
   const lvl = state.level, c = window.__kvCache;
   if (c && c.lvl === lvl) return c.idx;
@@ -4531,7 +4544,7 @@ window.confirmExit = (info, proceed) => {
 window.addEventListener("beforeunload", (e) => { if (!window._exitOk && _exitActive()) { e.preventDefault(); e.returnValue = ""; } });
 // Dokumen SRS per bidang SSW: Building Cleaning tetap "ssw-bc" (data lama), bidang lain "ssw-<slug>".
 const _sswLvl = (slug) => { slug = slug || (window.__sswSlug && window.__sswSlug()) || "building-cleaning"; return slug === "building-cleaning" ? "ssw-bc" : "ssw-" + slug; };
-const _hafBadge = (it) => it.tipe === "ssw" ? "SSW · " + String((window.__sswSlug && window.__sswSlug()) || "").replace(/-/g, " ").toUpperCase() : `${it.fb ? "KANJI (belum ada kosakata)" : it.kv ? "KOSAKATA KANJI" : it.tipe === "kanji" ? "KANJI" : it.tipe === "bunpou" ? "BUNPOU" : it.tipe === "rangkuman" ? "RANGKUMAN" : "KOSAKATA"} · ${(it.kv || it.fb) ? _kvLv() : state.level.toUpperCase()}`;
+const _hafBadge = (it) => it.tipe === "ssw" ? "SSW · " + String((window.__sswSlug && window.__sswSlug()) || "").replace(/-/g, " ").toUpperCase() : `${it.fb ? "KANJI (belum ada kosakata)" : it.kv ? "KOSAKATA KANJI" : it.tipe === "kanji" ? "KANJI" : it.tipe === "bunpou" ? "BUNPOU" : it.tipe === "rangkuman" ? "RANGKUMAN" : "KOSAKATA"} · ${(it.kv || it.fb) ? _kvLv() : _lvTag()}`;
 function _sswSaveSess(){ try { sessionStorage.setItem(_SSW_SESS, JSON.stringify({ lvl: state._srsLevel, q: state.hafalan_queue, pos: state.hafalan_pos, mode: (state.hafalan||{}).mode, dir: (state.hafalan||{}).dir, back: state.hafalan_back, score: state.hafalan_score })); } catch(e){} }
 /* Item SSW tidak membawa km/ms: turunkan dari kata kerjanya agar tombol 辞書形/ます形 sama seperti JLPT & JFT. */
 function _sswVerbize(it){
@@ -5347,7 +5360,7 @@ async function renderUjianRiwayat(){
   const rata = list.length ? Math.round(list.reduce((a, x) => a + (x.skor || 0), 0) / list.length) : 0;
   const terbaik = list.length ? Math.max(...list.map(x => x.skor || 0)) : 0;
   const rows = list.map(x => { const t = ms(x); return `<tr><td>${t ? new Date(t).toLocaleString("id-ID", { day:"2-digit", month:"short", year:"2-digit", hour:"2-digit", minute:"2-digit" }) : "-"}</td><td>${esc(nama(x.kategoriId))}</td><td><b>${x.skor}%</b></td><td>${x.benar ?? "-"}/${(x.benar ?? 0) + (x.salah ?? 0)}</td><td>${x.waktu ? Math.floor(x.waktu / 60) + "m " + (x.waktu % 60) + "s" : "-"}</td></tr>`; }).join("");
-  return `<div class="panel"><h2>📊 Riwayat Ujian ${state.level.toUpperCase()}</h2>
+  return `<div class="panel"><h2>📊 Riwayat Ujian ${_lvTag()}</h2>
     ${list.length ? `<p style="color:var(--gray); font-size:13px;">${list.length} ujian · rata-rata <b>${rata}%</b> · terbaik <b>${terbaik}%</b></p>
       <div style="overflow-x:auto"><table style="width:100%; font-size:13px; border-collapse:collapse;"><thead><tr style="text-align:left; color:var(--gray)"><th>Tanggal</th><th>Ujian</th><th>Nilai</th><th>Benar</th><th>Durasi</th></tr></thead><tbody>${rows}</tbody></table></div>
       `
@@ -5361,11 +5374,11 @@ async function renderUjianList(){
 
   return `
     <div class="panel">
-      <h2>📝 Ujian ${state.level.toUpperCase()}</h2>
+      <h2>📝 Ujian ${_lvTag()}</h2>
       ${window.DEMO ? window.DEMO.note(pub.length, pubAll.length, "kategori ujian") : ""}
       ${String(state.level).startsWith("ir") ? "" : `<div class="hub-card jx-home" onclick="route('jlpt/${state.level}')" style="margin-bottom:14px;">
         <div class="ico">🏯</div>
-        <div class="info"><div class="ttl">JLPT Center ${state.level.toUpperCase()}</div><div class="sub">10 Full Exam + 60 paket latihan (Kanji · Kotoba · Bunpou) dengan timer &amp; pembahasan lengkap</div></div>
+        <div class="info"><div class="ttl">JLPT Center ${_lvTag()}</div><div class="sub">10 Full Exam + 60 paket latihan (Kanji · Kotoba · Bunpou) dengan timer &amp; pembahasan lengkap</div></div>
       </div>`}
       <p style="color:var(--gray); font-size:13px; margin-bottom:12px;">Pilih kategori ujian untuk mulai mengerjakan.</p>
       ${pub.length ? `
@@ -5383,7 +5396,7 @@ async function renderUjianList(){
       ` : `
         <div class="empty">
           <div class="emoji">📭</div>
-          Belum ada kategori ujian untuk level ${state.level.toUpperCase()}.<br>
+          Belum ada kategori ujian untuk level ${_lvTag()}.<br>
           ${FB.userIsGuru() ? "<a href='./teacher.html' style='color:var(--pink);'>Buka Dashboard Guru untuk menambah soal.</a>" : "Silakan tunggu guru mengunggah soal."}
         </div>
       `}

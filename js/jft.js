@@ -62,7 +62,7 @@ function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => 
 
 /* ---------- data ---------- */
 const _cache = {};
-const DATA_V = "20261212a";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
+const DATA_V = "20261213a";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
 async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + DATA_V)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
 const bank = () => dat("./data/jft/bank.json");
 const tryoutD = async () => { const d = await dat("./data/jft/tryout.json"); return d && d.paket ? d : { paket: [] }; };
@@ -161,10 +161,20 @@ async function tesKanji(lv, bab, n) {
   const pilihK = !longgar ? dlm : giliran(shuffle(perBab(dlm)), n);
   const arti = [], baca = [], tulis = [], pernah = new Set();
   pilihK.forEach(k => {
-    const info = `${k.k}: ${pendek(k.a)} (On: ${k.on || "-"}; Kun: ${k.kun || "-"})`;
+    // kurikulum 50 bab: kartu kanji = kata berkanji (新しい, 学生, …) — yang diuji arti & bacaan katanya, bukan on/kun
+    const info = k.kata ? `${k.k}（${k.kana}）= ${pendek(k.a)}` : `${k.k}: ${pendek(k.a)} (On: ${k.on || "-"}; Kun: ${k.kun || "-"})`;
     const beda = semua.filter(x => x.k !== k.k && pendek(x.a) !== pendek(k.a));
-    arti.push(withOpts(`Kanji 「${k.k}」 artinya…`, [pendek(k.a), ...pengecoh(beda, pendek(k.a), x => pendek(x.a))], 0, { sec: "kanji", bab: k.bab, emo: G.k[k.k] || "", n: info }));
-    if (!pernah.has("a:" + pendek(k.a))) pernah.add("a:" + pendek(k.a)), tulis.push(withOpts(`Kanji yang artinya “${pendek(k.a)}” adalah…`, [k.k, ...pengecoh(beda, k.k, x => x.k)], 0, { sec: "kanji", bab: k.bab, n: info }));
+    const label = k.kata ? "" : "Kanji ";
+    arti.push(withOpts(`${label}「${k.k}」 artinya…`, [pendek(k.a), ...pengecoh(beda, pendek(k.a), x => pendek(x.a))], 0, { sec: "kanji", bab: k.bab, emo: G.k[k.k] || "", n: info }));
+    if (!pernah.has("a:" + pendek(k.a))) pernah.add("a:" + pendek(k.a)), tulis.push(withOpts(k.kata ? `Tulisan kanji untuk “${pendek(k.a)}” adalah…` : `Kanji yang artinya “${pendek(k.a)}” adalah…`, [k.k, ...pengecoh(beda, k.k, x => x.k)], 0, { sec: "kanji", bab: k.bab, n: info }));
+    if (k.kata) {
+      if (k.kana && !pernah.has(k.k)) {
+        pernah.add(k.k);
+        const lain = semua.filter(x => x.kana && x.kana !== k.kana);
+        baca.push(withOpts(`「${k.k}」 cara bacanya…`, [k.kana, ...pengecoh(lain, k.kana, y => y.kana)], 0, { sec: "kanji", bab: k.bab, n: info }));
+      }
+      return;
+    }
     (k.c || []).filter(c => c.c && c.r && hasKanji(c.c) && !pernah.has(c.c)).slice(0, longgar ? 1 : 3).forEach(c => {
       pernah.add(c.c); const r = c.r.replace(/\s/g, "");
       const lain = semua.flatMap(x => x.c || []).filter(y => y.r && y.c !== c.c);
@@ -285,17 +295,17 @@ async function paketBab(lv, blok, p) {
   // kanji (6): arti & baca kata gabungan
   const kjG = kjAll.filter(x => G.k[x.k]);
   kjPool.slice(0, 6).forEach((k, i) => {
-    const c = (k.c || []).find(x => x.k && x.r && hasKanji(x.k));
+    const c = k.kata ? { k: k.k, r: k.kana, a: k.a } : (k.c || []).find(x => x.k && x.r && hasKanji(x.k));
     if (i % 3 === 0 && (G.k[k.k] || kjG.length > 4)) {
       const kk = G.k[k.k] ? k : kjG[Math.floor(rng() * kjG.length)]; const e = G.k[kk.k];
       const lain = pick(kjG.filter(x => G.k[x.k] !== e), 3);
-      out.push(withOpts(`Kanji 「${kk.k}」 — gambar yang mana?`, [emoPic(e), ...lain.map(x => emoPic(G.k[x.k]))], 0, { sec: "kanji", n: `${kk.k} = ${e} ${pendek(kk.a)}` }));
+      out.push(withOpts(`${kk.kata ? "" : "Kanji "}「${kk.k}」 — gambar yang mana?`, [emoPic(e), ...lain.map(x => emoPic(G.k[x.k]))], 0, { sec: "kanji", n: `${kk.k} = ${e} ${pendek(kk.a)}` }));
     } else if (i % 2 === 1 && c) {
-      const salah = pick(kjAll.flatMap(x => (x.c || []).filter(y => y.r && y.r !== c.r).map(y => y.r)), 3);
+      const salah = pick([...new Set(kjAll.flatMap(x => x.kata ? (x.kana ? [x.kana] : []) : (x.c || []).filter(y => y.r).map(y => y.r)))].filter(r => r !== c.r), 3);
       out.push(withOpts(`「${c.k}」 cara bacanya…`, [c.r.replace(/\s/g, ""), ...salah], 0, { sec: "kanji", emo: G.k[k.k] || sceneEmoji(c.k, G, "🈶"), n: `${c.k} = ${c.r} (${pendek(c.a)})` }));
     } else {
       const salah = pick(kjAll.filter(x => pendek(x.a) !== pendek(k.a)), 3);
-      out.push(withOpts(`Kanji 「${k.k}」 artinya…`, [pendek(k.a), ...salah.map(x => pendek(x.a))], 0, { sec: "kanji", emo: G.k[k.k] || "🈶", n: `${k.k}: ${pendek(k.a)} (On: ${k.on || "-"}; Kun: ${k.kun || "-"})` }));
+      out.push(withOpts(`${k.kata ? "" : "Kanji "}「${k.k}」 artinya…`, [pendek(k.a), ...salah.map(x => pendek(x.a))], 0, { sec: "kanji", emo: G.k[k.k] || "🈶", n: k.kata ? `${k.k}（${k.kana}）= ${pendek(k.a)}` : `${k.k}: ${pendek(k.a)} (On: ${k.on || "-"}; Kun: ${k.kun || "-"})` }));
     }
   });
   // bunpou (6): contoh → arti / pola → arti

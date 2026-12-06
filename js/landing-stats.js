@@ -51,7 +51,7 @@ window.LANDING_STATS = {
   "paketJlpt": 539,
   "ujianJlpt": 110,
   "kosakataJft": 2869,
-  "kanjiJft": 400,
+  "kanjiJft": 576,
   "soalJft": 63,
   "sswBidang": 24,
   "sswBab": 157,

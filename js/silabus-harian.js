@@ -239,6 +239,8 @@ function kartuMateri(kat, it, kset) {
   }
   if (kat === "kanji") {
     const c = (it.c || []).slice(0, 3).map(x => `<li><span class="jp">${esc(x.k)}</span> <small>${esc(x.r)}</small> — ${esc(pendek(x.a))}</li>`).join("");
+    if (it.kata) return `<div class="sh-card kanji"><div class="jp huge">${esc(it.k)}</div><div class="kana">${esc(it.kana || "")}</div>
+      <div class="arti">${esc(pendek(it.a))}</div></div>`;   // JFT 50 bab: kanji = kata utuh (新しい), cukup bacaan katanya
     return `<div class="sh-card kanji"><div class="jp huge">${esc(it.k)}</div><div class="kana">音 ${esc(it.on || "-")} · 訓 ${esc(it.kun || "-")}</div>
       <div class="arti">${esc(pendek(it.a))}</div>${c ? `<ul class="cmp">${c}</ul>` : ""}</div>`;
   }
@@ -275,6 +277,10 @@ function soalSederhana(kat, id, it, kolam, kset) {
     mk("意味から語へ", `「${esc(pendek(it.arti))}」は 日本語で？`, kk, kolam.kosakata.map(x => tulisKata(x, kl)), `${pendek(it.arti)} = ${k}（${it.kana}）`);
   } else if (kat === "kanji") {
     mk("漢字の意味", `<b class="jp huge-q">${esc(it.k)}</b> の いみは？`, pendek(it.a), kolam.kanji.map(x => pendek(x.a)), `${it.k} = ${pendek(it.a)}`);
+    if (it.kata) {
+      mk("漢字読み", `<u class="jp">${esc(it.k)}</u> の よみかたは？`, it.kana, kolam.kanji.map(x => x.kana || ""), `${it.k} dibaca ${it.kana} = ${pendek(it.a)}`);
+      return out;
+    }
     const dua = (r) => String(r || "").split(/[、,]/).map(t => t.replace(/[.\-]/g, "").trim()).filter(Boolean).slice(0, 2).join("・");
     const baca = (x) => [dua(x.on), dua(x.kun)].filter(Boolean).join("　|　");
     mk("漢字の読み", `<b class="jp huge-q">${esc(it.k)}</b> の よみは？`, baca(it), kolam.kanji.map(baca), `${it.k}: 音 ${it.on || "-"} · 訓 ${it.kun || "-"}`);
@@ -299,6 +305,7 @@ function soalSederhana(kat, id, it, kolam, kset) {
 /* ---------- cara baca kanji: 1 soal per bacaan (on & kun) ---------- */
 const hira = (s) => String(s || "").replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 function bacaanKanji(it) {
+  if (it.kata) return it.kana ? [{ jenis: "kata", raw: it.kana, inti: hira(it.kana), tampil: it.kana }] : [];
   const out = [], sudah = new Set();
   const tambah = (jenis, raw) => {
     const r = String(raw || "").trim();
@@ -328,6 +335,14 @@ function soalBacaKanji(id, it, kolam) {
   const semuaBaca = (kolam.kanji || []).flatMap(x => bacaanKanji(x));
   const pool0All = [...new Set((kolam.kanji || []).flatMap(x => (x.c || []).map(y => y.r)).concat(kosa.filter(x => /[一-鿿]/.test(x.k)).map(x => x.r)))].filter(r => r && /^[ぁ-ゖー]+$/.test(r));
   const out = [];
+  if (it.kata) {   // kartu kata berkanji: 1 soal cara baca katanya (tanpa on/kun)
+    const benar = it.kana;
+    const pool0 = pool0All.filter(r => r !== benar && Math.abs(r.length - benar.length) <= 1);
+    const p = benar && pilihan(benar, pool0.length >= 3 ? pool0 : pool0All.filter(r => r !== benar));
+    if (p) out.push([{ item: id, cat: "kanji", tipe_jp: "漢字読み", q: `<u class="jp">${esc(it.k)}</u> の よみかたは？`, ...p, bacaan: benar,
+      ex: { jawaban: benar, alasan: `${it.k} dibaca ${benar} = ${pendek(it.a)}` } }]);
+    return out;
+  }
   for (const b of bacaanKanji(it)) {
     const alt = [];
     const cocok = contoh.filter(w => b.inti && hira(w.r).includes(b.inti));

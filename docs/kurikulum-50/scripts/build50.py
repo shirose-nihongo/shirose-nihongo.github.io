@@ -10,6 +10,7 @@ from tulis_a import TULIS as _TA
 from tulis_b import TULIS as _TB
 from tulis_c import TULIS as _TC
 from ubah_arti import ubah
+from urut import urut_kosakata, kanji_kata
 from arti_kanji import A as ARTI_K
 TULIS = {**_TA, **_TB, **_TC}
 EX = {**ex_a.EX, **ex_b.EX, **ex_c.EX}
@@ -101,43 +102,24 @@ kos = []
 for bab in range(1, 51):
     for i, w in enumerate(vocab[bab], 1):
         j = w['jenis']
-        d = dict(no=bab * 1000 + i, bab=bab, kata=w['kata'], kana=w['kana'], arti=ubah(w['arti']),
+        d = dict(no=bab * 1000 + i, bab=bab, kata=w['kata'].replace('くださいた', 'ください'), kana=w['kana'].replace('くださいた', 'ください'), arti=ubah(w['arti']),
                  jenis='KK' if j.startswith('KK') else j, pos=['KK' if j.startswith('KK') else j[:2] if j.startswith('KS') else j],
                  contoh='', arti_contoh='')
         if j.startswith('KK'): d['grup'] = int(j[2])
         if w.get('romaji'): d['romaji'] = w['romaji']
         if w.get('masu'): d['masu'] = w['masu']
         kos.append(d)
+# Kosakata tidak lagi ikut tema: urut mudah → sulit, rata per bab (lihat urut.py). Di dalam bab: urut jenis kata.
+kos = urut_kosakata(kos)
+_JO = {j: i for i, j in enumerate(ORD)}
+kos.sort(key=lambda w: (w['bab'], _JO.get('KK' + str(w.get('grup')) if w['jenis'] == 'KK' else w['jenis'], 99)))
+_n = {}
+for w in kos:
+    _n[w['bab']] = _n.get(w['bab'], 0) + 1; w['no'] = w['bab'] * 1000 + _n[w['bab']]
 json.dump(kos, open(os.path.join(OUT, 'data', 'kosakata-50.json'), 'w'), ensure_ascii=False, indent=1)
 
-# ---------- kanji: urut dari mudah ke sulit, 8 per bab ----------
-# Urutan: level JLPT (N5 → N4 → N3), lalu jumlah goresan (sedikit dulu), lalu yang paling sering dipakai di kosakata.
-# Contoh kosakata tiap kanji = SEMUA kata di kosakata-50 yang memakai kanji itu.
-STROKE = json.load(open(os.path.join(H, 'strokes.json')))
-LVR = {'N5': 0, 'N4': 1, 'N3': 2}
-pakai = {}
-for w in kos:
-    for ch in dict.fromkeys(w['kata']): pakai.setdefault(ch, []).append(w)
-seen = set(); kanji = []
-for k in KJ:
-    if k['k'] in seen: continue
-    seen.add(k['k'])
-    ws = pakai.get(k['k'], [])
-    if ws:
-        c = [dict(k=w['kata'], r=w['kana'], a=w['arti'], j=w['jenis'], bab=w['bab']) for w in ws]
-        sumber = 'kosakata'
-    else:  # kanji angka: di kosakata ditulis dengan digit (3つ, 300円), jadi contohnya dari daftar kanji
-        c = [dict(k=x['k'], r=x['r'], a=x['a'], j=x.get('j', '')) for x in k.get('c', [])]
-        sumber = 'daftar kanji'
-    kanji.append(dict(k=k['k'], on=k.get('on', ''), kun=k.get('kun', ''), a=ARTI_K.get(k['k'], k.get('a', '')), lv=k.get('lv', ''),
-                      goresan=STROKE.get(k['k'], 0), c=c, contoh_dari=sumber))
-kanji.sort(key=lambda k: (LVR.get(k['lv'], 3), k['goresan'], -len(k['c']), k['k']))
-PER_BAB = -(-len(kanji) // 50)
-for i, k in enumerate(kanji): k['bab'] = min(i // PER_BAB + 1, 50)
-cnt = {}
-for k in kanji:
-    cnt[k['bab']] = cnt.get(k['bab'], 0) + 1
-    k['n'] = cnt[k['bab']]; k['no'] = k['bab'] * 100 + k['n']
+# ---------- kanji: per KATA (bukan kanji satuan), lihat urut.py ----------
+kanji = kanji_kata(kos, ARTI_K)
 json.dump(kanji, open(os.path.join(OUT, 'data', 'kanji-50.json'), 'w'), ensure_ascii=False, indent=1)
 
 # ---------- Markdown ----------
@@ -181,10 +163,10 @@ open(os.path.join(OUT, 'BUNPOU-50.md'), 'w').write('\n'.join(L) + '\n')
 L = ['# Kurikulum Shirose 50 Bab', '',
      'Satu jalur belajar 50 bab dengan tema dan urutan sendiri.', '',
      '- **Tema:** bab 1 salam & perkenalan, sisanya diacak dari yang mudah ke yang lebih sulit.',
-     '- **Kosakata:** setiap kata masuk ke satu bab yang temanya paling cocok. Kata yang berulang hanya tampil di bab pertama. Tiap bab punya kata kerja grup 1, 2, 3, kata benda, dan kata sifat.',
+     '- **Kosakata:** tidak ikut tema. Urut dari mudah ke sulit, jumlah per bab rata. Bab 1–8 tanpa kata kerja kecuali yang paling sederhana (食べる, 飲む, 見る, 行く, …). Setelah itu N5 → N4 → N3 → lainnya. Tiap kata hanya muncul sekali.',
      '- **Bunpou bertahap:** A1 (bab 1–25) tanpa perubahan bentuk kata kerja; A2 (bab 26–50) semua bentuk. Pola yang mirip digabung, jadi tiap pola hanya muncul sekali.',
      '- **Contoh kalimat:** ditulis baru, sesuai tema bab.',
-     f'- **Kanji:** tiap bab {PER_BAB} kanji baru, urut dari mudah ke sulit (N5 → N4 → N3, lalu goresan sedikit → banyak). Daftar lengkap & contoh kosakata: `KANJI-50.md`.', '',
+     f'- **Kanji:** dipelajari per kata (新しい, 学生, 電車), bukan kanji satuan. Hanya kata yang semua kanjinya N5/N4, ±{len(kanji)//50} kata per bab, tidak pernah sebelum katanya muncul di kosakata. Daftar: `KANJI-50.md`.', '',
      f'Total: {len(kos)} kosakata · {len(bunpou)} pola bunpou · {len(kanji)} kanji.', '',
      '| Bab | Tahap | Tema | Bunpou | KK1 | KK2 | KK3 | KB | KS | Lain | Total kata | Kanji |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
 for b in range(1, 51):
@@ -198,20 +180,21 @@ for b in range(1, 51):
     L += [f"{n}. {st(x['pola'])} — {x['arti']}" for n, x in enumerate([x for x in bunpou if x['bab'] == b], 1)]
     L += ['', '**Kanji:** ' + ('、'.join(k['k'] for k in kanji if k['bab'] == b) or '–')]
 open(os.path.join(OUT, 'KURIKULUM-50.md'), 'w').write('\n'.join(L) + '\n')
+_kunik = sorted({c['k'] for x in kanji for c in x['komponen']})
 L = ['# Kanji Kurikulum 50 Bab', '',
-     f'Total **{len(kanji)} kanji**: ' + ', '.join(f"{lv} {sum(1 for k in kanji if k['lv']==lv)}" for lv in ('N5','N4','N3')) + '.', '',
-     f'- Tiap bab {PER_BAB} kanji baru, urut dari mudah ke sulit: level N5 → N4 → N3, lalu jumlah goresan sedikit → banyak.',
-     '- Contoh kosakata = semua kata di kosakata kurikulum yang memakai kanji itu (angka di belakang = bab kata itu).',
-     '- Kanji angka (三・五・六・八・九・十・百・千) di kosakata ditulis dengan digit, jadi contohnya diambil dari daftar kanji.', '',
-     '## Ringkasan per bab', '', '| Bab | Level | Kanji |', '|---|---|---|']
+     f'Total **{len(kanji)} kata berkanji** yang memakai **{len(_kunik)} kanji** (semua N5/N4).', '',
+     '- Yang dipelajari adalah **kata utuh** (bacaan + arti), bukan kanji satuan. On/kun tiap kanji ada di kolom Komponen (di web: ketuk kartunya).',
+     '- Hanya kata yang semua kanjinya N5/N4. Kata dengan kanji lebih sulit (外国人登録証, 懐中電灯, …) tetap ada di kosakata dengan furigana, tapi tidak dijadikan materi kanji.',
+     '- Dibagi rata per bab, dan kata baru masuk kanji paling cepat di bab yang sama dengan kosakatanya.', '',
+     '## Ringkasan per bab', '', '| Bab | Jumlah | Kata |', '|---|---|---|']
 for b in range(1, 51):
     ks = [k for k in kanji if k['bab'] == b]
-    L.append(f"| {b} | {'/'.join(dict.fromkeys(k['lv'] for k in ks))} | {' '.join(k['k'] for k in ks)} |")
+    L.append(f"| {b} | {len(ks)} | {'、'.join(k['k'] for k in ks)} |")
 for b in range(1, 51):
-    L += ['', f'## Bab {b}', '', '| No | Kanji | Level | Goresan | On | Kun | Arti | Contoh kosakata |', '|---|---|---|---|---|---|---|---|']
+    L += ['', f'## Bab {b}', '', '| No | Kata | Bacaan | Arti | Level | Komponen |', '|---|---|---|---|---|---|']
     for k in [k for k in kanji if k['bab'] == b]:
-        ex = '、'.join(f"{c['k']}（{c['r']}）{c['a'].split(';')[0]}" + (f" [{c['bab']}]" if c.get('bab') else '') for c in k['c'])
-        L.append(f"| {k['no']} | **{k['k']}** | {k['lv']} | {k['goresan']} | {k['on']} | {k['kun']} | {k['a']} | {ex} |")
+        komp = '；'.join(f"{c['k']}（{c['on'] or '-'}／{c['kun'] or '-'}）{c['a']}" for c in k['komponen'])
+        L.append(f"| {k['no']} | **{k['k']}** | {k['kana']} | {k['a']} | {k['lv']} | {komp} |")
 open(os.path.join(OUT, 'KANJI-50.md'), 'w').write('\n'.join(L) + '\n')
 print('kosakata', len(kos), 'dup dibuang', dup, '| bunpou', len(bunpou), '| kanji', len(kanji))
 
@@ -223,8 +206,9 @@ def nomori(arr):
         y = dict(x); y['no'] = i; out.append(y)
     return out
 web_kos = nomori([{k: w[k] for k in ('kata', 'kana', 'arti', 'contoh', 'arti_contoh', 'pos', 'bab', 'jenis') if k in w} | ({'grup': w['grup']} if 'grup' in w else {}) for w in kos])
-web_kj = nomori([dict(bab=k['bab'], n=k['n'], k=k['k'], on=k['on'], kun=k['kun'], a=k['a'], lv=k['lv'], goresan=k['goresan'],
-                      c=[dict(k=c['k'], r=c['r'], a=c['a']) for c in k['c']]) for k in kanji])
+web_kj = nomori([dict(bab=k['bab'], n=k['n'], k=k['k'], kana=k['kana'], a=k['a'], lv=k['lv'], kata=True,
+                      c=[dict(k=k['k'], r=k['kana'], a=k['a'])],   # kompatibel dgn kanji-vocab / silabus (kata = kartu)
+                      komponen=[dict(k=c['k'], on=c['on'], kun=c['kun'], a=c['a']) for c in k['komponen']]) for k in kanji])
 web_bp = nomori([{k: b[k] for k in ('bab', 'pola', 'kata', 'kana', 'arti', 'penjelasan', 'rumus', 'note', 'contoh', 'arti_contoh', 'tabel', 'kk')} | {'asal': '', 'contoh_lain': [dict(jp=c['j'], id=c['a']) for c in b['contoh_lain']]} for b in bunpou])
 for t, d in (('kosakata', web_kos), ('kanji', web_kj), ('bunpou', web_bp)):
     json.dump(d, open(os.path.join(WEB, f'{t}-ir0.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
