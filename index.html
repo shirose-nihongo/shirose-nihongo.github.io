@@ -3274,31 +3274,37 @@ async function renderMateriList(tipe){
   const label = {kosakata:"Kosakata", kanji:"Kanji", bunpou:"Bunpou"}[tipe];
   if (!data.length) return `<div class="panel"><h2>${label}</h2><div class="empty"><div class="emoji">📭</div>Belum ada data untuk level ini.</div></div>`;
 
+  // JFT (kurikulum 50 bab): pilih satu atau beberapa bab sekaligus (atau Semua); filter kelas kata ikut bab yang dipilih.
+  const _babMode = _isBabMode(data);
+  const ALLBABS = _babMode ? _babList(data) : [];
+  const sel = _babMode ? _babSel(tipe, data) : [];
+  const inBab = (it) => !_babMode || !sel.length || sel.includes(it.bab);
+  const dataB = _babMode ? data.filter(inBab) : data;
   // Filter kelas kata (kosakata): tampilan saja; nomor dihitung ulang dari daftar terfilter.
   const posCur = (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) ? state.posFilter : "all";
-  const view = data.map((it, i) => ({ it, i })).filter(o => posCur === "all" || posHas(o.it, posCur));
-  const posUI = tipe === "kosakata" ? posBar(data, posCur, "setPosFilter") : "";
+  const view = data.map((it, i) => ({ it, i })).filter(o => inBab(o.it) && (posCur === "all" || posHas(o.it, posCur)));
+  const posUI = tipe === "kosakata" ? posBar(dataB, posCur, "setPosFilter") : "";
   const emptyPos = tipe === "kosakata" && !view.length ? `<div class="empty"><div class="emoji">📭</div>Belum ada kosakata untuk kategori ini.</div>` : "";
-  // Bagi materi per 50 item: 1–50, 51–100, dst. JFT (kurikulum 50 bab): dibagi per bab.
+  // Bagi materi per 50 item: 1–50, 51–100, dst. (JLPT). JFT: daftar bab di atas, bisa pilih beberapa.
   const PER = 50;
-  const _babMode = String(state.level).startsWith("ir") && data.length > 0 && data.every(x => x.bab);
-  const BABS = _babMode ? [...new Set(view.map(o => o.it.bab))].sort((a, b) => a - b) : [];
   if (_babMode && !window.__babTema) { try { window.__babTema = await (await fetch("./data/jft/tema.json")).json(); } catch (_) { window.__babTema = []; } }
   const temaBab = (b) => { const t = (window.__babTema || []).find(x => x.bab === b); return t ? `${t.judul}（${t.jp}）` : ""; };
-  // Kosakata & kanji JFT tidak lagi per tema (diurutkan mudah → sulit), jadi judul tema hanya untuk bunpou.
-  const _nBab = (b) => view.filter(o => o.it.bab === b).length;
   const _satuan = tipe === "kanji" ? "kata kanji" : tipe === "kosakata" ? "kata" : "pola";
-  window.__babHeadF = window.__babHeadF || {};
-  window.__babHeadF[tipe] = _babMode ? (c) => `<b>Bab ${BABS[c]}</b> · ${tipe === "bunpou" ? temaBab(BABS[c]) : _nBab(BABS[c]) + " " + _satuan}` : null;
-  window.__babHead = window.__babHeadF[tipe];
-  const chunkOf = (i) => _babMode ? Math.max(0, BABS.indexOf(view[i]?.it.bab)) : Math.floor(i / PER);
-  const nChunk = _babMode ? Math.max(1, BABS.length) : Math.max(1, Math.ceil(view.length / PER));
+  const chunkOf = (i) => Math.floor(i / PER);
+  const nChunk = _babMode ? 1 : Math.max(1, Math.ceil(view.length / PER));
   state.materiChunk = state.materiChunk || {};
   const ck = `${tipe}-${state.level}`;
   const aktif = Math.min(state.materiChunk[ck] || 0, nChunk - 1);
-  const chunkAttr = (idx) => `data-chunk="${chunkOf(idx)}" style="${chunkOf(idx) === aktif ? "" : "display:none"}"`;
-  const tabs = nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
-      `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})"${_babMode ? ` title="${tipe === "bunpou" ? temaBab(BABS[c]) : ""}"` : ""}>${_babMode ? "Bab " + BABS[c] : `${c*PER + 1}–${Math.min((c+1)*PER, view.length)}`}</button>`).join("")}</div>${_babMode ? `<div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${window.__babHeadF[tipe](aktif)}</div>` : ""}` : "";
+  const chunkAttr = (idx) => _babMode ? "" : `data-chunk="${chunkOf(idx)}" style="${chunkOf(idx) === aktif ? "" : "display:none"}"`;
+  const babHead = !_babMode ? "" : sel.length === 1
+    ? `<b>Bab ${sel[0]}</b> · ${tipe === "bunpou" ? temaBab(sel[0]) : dataB.length + " " + _satuan}`
+    : `<b>${sel.length ? "Bab " + sel.join(", ") : "Semua bab"}</b> · ${dataB.length} ${_satuan}`;
+  const tabs = _babMode
+    ? `<div class="chunk-tabs bab-tabs" id="chunk-tabs-${tipe}">${ALLBABS.map(b =>
+        `<button class="${sel.includes(b) ? "on" : ""}" onclick="toggleBab('${tipe}', ${b})"${tipe === "bunpou" ? ` title="${temaBab(b)}"` : ""}>Bab ${b}</button>`).join("")}<button class="bab-semua ${sel.length ? "" : "on"}" onclick="toggleBab('${tipe}', 0)">Semua</button></div>
+       <div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${babHead} <small style="color:var(--gray-dim)">· ketuk beberapa bab untuk digabung</small></div>`
+    : nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
+      `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})">${c*PER + 1}–${Math.min((c+1)*PER, view.length)}</button>`).join("")}</div>` : "";
   const list = view.map((o, vi) => {
     const it = o.it, idx = o.i;
     const no = fmtNo(posCur === "all" ? itemNo(it, idx) : vi + 1);
@@ -3319,11 +3325,12 @@ async function renderMateriList(tipe){
         <input type="text" id="search-${tipe}" placeholder="Cari di semua nomor..." oninput="filterMateri('${tipe}', this.value)"/>
       </div>
       ${window.DEMO && window.DEMO.on() ? window.DEMO.note(_capN, data.length, label) : ""}
+      ${_babMode ? tabs : ""}
       ${posUI}
       ${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
       ${displayBar("materi")}
       ${tipe === "bunpou" && ["n5", "n4", "ir0"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT-Basic · 50 Bab" })[state.level] || _lvTag()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
-      ${tabs}
+      ${_babMode ? "" : tabs}
       <div class="materi-list" id="materi-list-${tipe}">${list}</div>${emptyPos}
     </div>
   `;
@@ -3348,12 +3355,31 @@ window.setMateriChunk = (tipe, c) => {
   const inp = document.getElementById(`search-${tipe}`);
   if (inp) inp.value = "";
   document.querySelectorAll(`#chunk-tabs-${tipe} button`).forEach((b, i) => b.classList.toggle("on", i === c));
-  const bh = document.getElementById(`materi-babhead-${tipe}`); const hf = (window.__babHeadF || {})[tipe]; if (bh && hf) bh.innerHTML = hf(c);
+ 
   filterMateri(tipe, "");
   document.getElementById(`chunk-tabs-${tipe}`)?.scrollIntoView({ block:"start", behavior:"smooth" });
 };
+/* Pilihan bab JFT: [] = semua bab; bawaan = bab pertama. Dipakai daftar materi dan tombol Sebelum/Lanjut. */
+const _isBabMode = (data) => String(state.level).startsWith("ir") && Array.isArray(data) && data.length > 0 && data.every(x => x.bab);
+const _babList = (data) => [...new Set(data.map(x => x.bab))].sort((a, b) => a - b);
+function _babSel(tipe, data){
+  state.babSel = state.babSel || {};
+  const all = _babList(data), s = state.babSel[`${tipe}-${state.level}`];
+  return (Array.isArray(s) ? s : [all[0]]).filter(b => all.includes(b)).sort((a, b) => a - b);
+}
+window.toggleBab = (tipe, b) => {
+  const data = state.materi[tipe][state.level];
+  let s = _babSel(tipe, data);
+  if (!b) s = [];                                   // Semua
+  else if (s.includes(b)) s = s.filter(x => x !== b);
+  else s = [...s, b];
+  state.babSel[`${tipe}-${state.level}`] = s;
+  const y = window.scrollY;
+  renderMateriList(tipe).then(h => { document.getElementById("app").innerHTML = h; window.scrollTo(0, y); });
+};
 function _mvOrder(tipe, data){
-  const all = data.map((_, i) => i);
+  let all = data.map((_, i) => i);
+  if (_isBabMode(data)) { const s = _babSel(tipe, data); if (s.length) all = all.filter(i => s.includes(data[i].bab)); }
   if (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) return all.filter(i => posHas(data[i], state.posFilter));
   return all;
 }

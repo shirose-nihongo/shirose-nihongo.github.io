@@ -103,7 +103,7 @@ for bab in range(1, 51):
     for i, w in enumerate(vocab[bab], 1):
         j = w['jenis']
         d = dict(no=bab * 1000 + i, bab=bab, kata=w['kata'].replace('くださいた', 'ください'), kana=w['kana'].replace('くださいた', 'ください'), arti=ubah(w['arti']),
-                 jenis='KK' if j.startswith('KK') else j, pos=['KK' if j.startswith('KK') else j[:2] if j.startswith('KS') else j],
+                 jenis='KK' if j.startswith('KK') else j, pos=['KK' if j.startswith('KK') else j],   # KSい / KSな dibiarkan: filter kelas kata di web memakainya
                  contoh='', arti_contoh='')
         if j.startswith('KK'): d['grup'] = int(j[2])
         if w.get('romaji'): d['romaji'] = w['romaji']
