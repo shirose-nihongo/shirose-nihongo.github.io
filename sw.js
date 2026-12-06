@@ -26,7 +26,7 @@
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
 const CACHE = "shirose-nihongo-v629";
-const AUDIO = "shirose-audio-v1";   // voice pack offline (tidak dihapus saat update)
+const AUDIO = "shirose-audio-v2";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
   "./",
