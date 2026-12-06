@@ -1,5 +1,5 @@
 /* =====================================================================
- * SILABUS HARIAN 毎日のシラバス — JLPT N5–N1 + JFT-Basic (Irodori)
+ * SILABUS HARIAN 毎日のシラバス — JLPT N5–N1 + JFT-Basic (kurikulum 50 bab)
  *
  * Patokan = beban harian (kosakata / kanji / bunpo per hari), durasi mengikuti.
  * Pola minggu: 6 hari belajar + hari ke-7 fukushu.
@@ -396,7 +396,7 @@ function ambilMerata(per, ids, n, utama = [], stem = new Set()) {
   return out;
 }
 async function kolamLevel(lv) {
-  const files = lv === "jft" ? ["ir0", "ir1", "ir2"] : [lv];
+  const files = lv === "jft" ? ["ir0"] : [lv];
   const ambil = async (pre) => (await Promise.all(files.map(f => dat(`./data/${pre}-${f}.json`)))).flat().filter(Boolean);
   return { kosakata: await ambil("kosakata"), kanji: await ambil("kanji"), bunpo: await ambil("bunpou") };
 }

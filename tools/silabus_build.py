@@ -82,7 +82,7 @@ def materi(lv):
     """Kembalikan daftar (kosakata, kanji, bunpo) berurutan, tiap item punya id."""
     if lv == "jft":
         kos, kan, bun = [], [], []
-        for b in ("ir0", "ir1", "ir2"):
+        for b in ("ir0",):
             for i, x in enumerate(load(f"kosakata-{b}.json")):
                 kos.append({"id": f"kosakata-{b}#{i}", "w": x["kata"], "bab": f"{b}-{x.get('bab', 0)}"})
             for i, x in enumerate(load(f"kanji-{b}.json")):

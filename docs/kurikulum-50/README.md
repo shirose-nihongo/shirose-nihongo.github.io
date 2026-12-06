@@ -31,5 +31,19 @@ Isi skrip:
 - `scripts/plan.py`: pembagian bunpou per bab dan pola yang digabung.
 - `scripts/vocab50.py` + `scripts/man.json`: pembagian kosakata dan pindahan manual per kata.
 - `scripts/ex_a.py`, `ex_b.py`, `ex_c.py`: contoh kalimat.
+- `scripts/tulis_a.py`, `tulis_b.py`, `tulis_c.py`: penjelasan, rumus, catatan, dan tabel bunpou (tulisan Shirose sendiri).
+- `scripts/arti_kanji.py`: arti 400 kanji; `scripts/ubah_arti.py`: gaya arti kosakata.
+- `scripts/partikel.py`: ringkasan partikel di awal.
 
-Data ini belum dipasang ke web. Kalau dipasang, progres SRS lama (berdasarkan `no`) perlu di-reset atau dipetakan ulang.
+## Di web
+
+Skrip yang sama juga menulis data web (satu jalur, kunci level internal `ir0`):
+
+- `data/kosakata-ir0.json`, `data/kanji-ir0.json`, `data/bunpou-ir0.json` (nomor urut 1..N, bab 1–50)
+- `data/jft/tema.json` (judul tema per bab, dipakai tab "Bab N" di halaman materi)
+
+Setelah build, jalankan juga `python3 tools/silabus_build.py --lv jft` dan `node tools/landing_stats.cjs`.
+
+Ujian JFT (`js/jft.js`): 10 blok × 5 bab, tes per bab 1–50. Riwayat & nilai memakai kunci baru (`…50`), dan hasil di Firestore diberi `kur: 50`, jadi progres level lama tidak ditampilkan lagi (data lama tetap tersimpan).
+
+Slide & audio buku sumber (`data/jft/ppt/`, `data/jft/slide/`, `js/jft-slide.js`) tetap di repo sebagai arsip, tapi tidak ikut deploy (`never_publish` di `tools/cf-pages/projects.json`).

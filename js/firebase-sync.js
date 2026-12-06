@@ -1206,7 +1206,11 @@ export async function simpanHasilJft(rec) {
   const { review, ...r } = rec;
   await setDoc(doc(db, "siswa", currentUser.uid, "jft_hasil", String(rec.t)), { ...r, uid: currentUser.uid, tgl: serverTimestamp() });
 }
+/* Hanya hasil kurikulum 50 bab (kur: 50). Hasil level lama tetap tersimpan, tapi tidak ditampilkan lagi. */
 export async function listHasilJftOf(uid, limitN = 300) {
+  return (await _listHasilJftSemua(uid, limitN)).filter(r => r.kur === 50);
+}
+async function _listHasilJftSemua(uid, limitN) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
   if (_guruLihatOrangLain(uid)) return _hasilGuru(uid, "jft_hasil", limitN);
   if (uid === currentUser?.uid) { try { return await _hasilSaya("jft_hasil", limitN); } catch (e) {} }

@@ -60,8 +60,8 @@ export const PROGRAM = {
     "JLPT Center berisi ujian penuh serta latihan Kanji, Kotoba, dan Bunpou.",
     "Level yang bergembok dibuka oleh guru.",
   ] },
-  jft: { icon: "🏠", jp: "JFT-Basic", nama: "JFT", ringkas: "Persiapan JFT-Basic dengan materi level 入門, 初級1, dan 初級2.", poin: [
-    "Pilih salah satu dari tiga tahap, lalu belajar kosakata, kanji, dan bunpou.",
+  jft: { icon: "🏠", jp: "JFT-Basic", nama: "JFT", ringkas: "Persiapan JFT-Basic dengan kurikulum 50 bab, dari A1 sampai A2.", poin: [
+    "Belajar bab demi bab: kosakata, kanji, dan bunpou dibagi per bab (bab 1–25 A1, bab 26–50 A2).",
     "JFT tidak punya menu Choukai sendiri, tetapi tetap ada latihan mendengar (聴解) di Ujian per bab, simulasi, dan Tryout.",
     "Tryout: 50 soal, 60 menit, 4 bagian. Audio bagian Listening hanya bisa diputar dua kali.",
     "Skor yang tampil adalah estimasi latihan, bukan skor resmi.",

@@ -4,7 +4,7 @@
   "bab": 1,
   "kata": "申す",
   "kana": "もうす",
-  "arti": "Bernama; dipanggil sebagai (nama)",
+  "arti": "Dipanggil sebagai (nama), bernama",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -143,7 +143,7 @@
   "bab": 1,
   "kata": "元気（な）",
   "kana": "げんき（な）",
-  "arti": "Sehat; bugar",
+  "arti": "Bugar, sehat",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -199,7 +199,7 @@
   "bab": 1,
   "kata": "ゆっくり",
   "kana": "ゆっくり",
-  "arti": "Perlahan; pelan",
+  "arti": "Pelan, perlahan",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -283,7 +283,7 @@
   "bab": 1,
   "kata": "失礼します",
   "kana": "しつれいします",
-  "arti": "Saya permisi; Saya pamit.",
+  "arti": "Saya pamit., saya permisi",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -367,7 +367,7 @@
   "bab": 1,
   "kata": "おやすみ（なさい）",
   "kana": "おやすみ（なさい）",
-  "arti": "Selamat tidur; Selamat beristirahat.",
+  "arti": "Selamat beristirahat., selamat tidur",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -507,7 +507,7 @@
   "bab": 1,
   "kata": "お願いします",
   "kana": "おねがいします",
-  "arti": "Tolong.",
+  "arti": "Mohon.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -521,7 +521,7 @@
   "bab": 1,
   "kata": "言ってください",
   "kana": "いってください",
-  "arti": "Tolong katakan / ucapkan.",
+  "arti": "Mohon katakan / ucapkan.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -535,7 +535,7 @@
   "bab": 1,
   "kata": "見せてください",
   "kana": "みせてください",
-  "arti": "Tolong tunjukkan.",
+  "arti": "Mohon tunjukkan.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -549,7 +549,7 @@
   "bab": 1,
   "kata": "書いてください",
   "kana": "かいてください",
-  "arti": "Tolong tulis.",
+  "arti": "Mohon tulis.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -605,7 +605,7 @@
   "bab": 1,
   "kata": "わかりますか？",
   "kana": "わかりますか？",
-  "arti": "Apakah Anda paham / mengerti?",
+  "arti": "Mengerti?, apakah Anda paham",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -661,7 +661,7 @@
   "bab": 1,
   "kata": "あのう",
   "kana": "あのう",
-  "arti": "Emm... (ungkapan yang digunakan saat pembicara ingin mulai berbicara dengan seseorang)",
+  "arti": "Emm... (ungkapan yang dipakai saat pembicara ingin mulai berbicara dengan seseorang)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -773,7 +773,7 @@
   "bab": 2,
   "kata": "〜年",
   "kana": "〜ねん",
-  "arti": "Tahun 〜",
+  "arti": "Tahun …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -787,7 +787,7 @@
   "bab": 2,
   "kata": "〜月（12月）",
   "kana": "〜がつ（じゅうにがつ）",
-  "arti": "Bulan 〜 (contoh: 12 月 = bulan ke-12 = Desember)",
+  "arti": "Bulan … (misal: 12 月 = bulan ke-12 = Desember)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -801,7 +801,7 @@
   "bab": 2,
   "kata": "〜日",
   "kana": "〜にち",
-  "arti": "Tanggal 〜",
+  "arti": "Tanggal …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -1598,7 +1598,7 @@
   "bab": 2,
   "kata": "いつか",
   "kana": "いつか",
-  "arti": "Suatu hari nanti",
+  "arti": "Sebuah hari nanti",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -1624,7 +1624,7 @@
   "bab": 2,
   "kata": "特別（な）",
   "kana": "とくべつ（な）",
-  "arti": "Spesial; khusus",
+  "arti": "Khusus, spesial",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -1665,7 +1665,7 @@
   "bab": 3,
   "kata": "持って来る",
   "kana": "もってくる",
-  "arti": "Membawakan; membawa",
+  "arti": "Membawa, membawakan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -1998,7 +1998,7 @@
   "bab": 4,
   "kata": "かぶる（帽子をかぶる）",
   "kana": "かぶる（ぼうしをかぶる）",
-  "arti": "Memakai; mengenakan (cth: memakai topi)",
+  "arti": "Mengenakan (misal: memakai topi), memakai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -2012,7 +2012,7 @@
   "bab": 4,
   "kata": "はく（くつをはく）",
   "kana": "はく（くつをはく）",
-  "arti": "Memakai; mengenakan (cth: memakai sepatu)",
+  "arti": "Mengenakan (misal: memakai sepatu), memakai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -2026,7 +2026,7 @@
   "bab": 4,
   "kata": "はやす（ひげをはやす）",
   "kana": "はやす（ひげをはやす）",
-  "arti": "Menumbuhkan (cth: menumbuhkan jenggot)",
+  "arti": "Menumbuhkan (misal: menumbuhkan jenggot)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -2082,7 +2082,7 @@
   "bab": 4,
   "kata": "する（ピアスをする）",
   "kana": "する（ピアスをする）",
-  "arti": "Memakai; mengenakan (cth: mengenakan anting-anting)",
+  "arti": "Memakai, mengenakan (misal: mengenakan anting-anting)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -2124,7 +2124,7 @@
   "bab": 4,
   "kata": "先輩",
   "kana": "せんぱい",
-  "arti": "Kakak tingkat; senior",
+  "arti": "Senior, kakak tingkat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -2137,7 +2137,7 @@
   "bab": 4,
   "kata": "後輩",
   "kana": "こうはい",
-  "arti": "Adik tingkat; junior",
+  "arti": "Junior, adik tingkat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -2267,7 +2267,7 @@
   "bab": 4,
   "kata": "恋人",
   "kana": "こいびと",
-  "arti": "Pacar; kekasih",
+  "arti": "Kekasih, pacar",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -2345,7 +2345,7 @@
   "bab": 4,
   "kata": "ダンス",
   "kana": "ダンス",
-  "arti": "Berdansa; menari",
+  "arti": "Menari, berdansa",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -2423,7 +2423,7 @@
   "bab": 4,
   "kata": "ファン",
   "kana": "ファン",
-  "arti": "Fan; penggemar",
+  "arti": "Penggemar, fan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -2645,7 +2645,7 @@
   "bab": 5,
   "kata": "足りない",
   "kana": "たりない",
-  "arti": "Tidak cukup; kurang",
+  "arti": "Kurang, tidak cukup",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -3205,7 +3205,7 @@
   "bab": 5,
   "kata": "〜枚",
   "kana": "〜まい",
-  "arti": "〜 lembar",
+  "arti": "… lembar",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -3219,7 +3219,7 @@
   "bab": 5,
   "kata": "〜円",
   "kana": "〜えん",
-  "arti": "〜 yen",
+  "arti": "… yen",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -3233,7 +3233,7 @@
   "bab": 5,
   "kata": "〜番",
   "kana": "〜ばん",
-  "arti": "Nomor 〜",
+  "arti": "Nomor …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -3862,7 +3862,7 @@
   "bab": 5,
   "kata": "〜個",
   "kana": "〜こ",
-  "arti": "〜 buah (untuk menghitung benda kecil)",
+  "arti": "… buah (untuk menghitung benda kecil)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -3876,7 +3876,7 @@
   "bab": 5,
   "kata": "〜g",
   "kana": "〜グラム",
-  "arti": "〜 g (gram)",
+  "arti": "… g (gram)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4044,7 +4044,7 @@
   "bab": 5,
   "kata": "〜割引（二割引き）",
   "kana": "〜わりびき（にわりびき）",
-  "arti": "〜 diskon sepersepuluh (contoh: diskon 20%)",
+  "arti": "… diskon sepersepuluh (misal: diskon 20%)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4058,7 +4058,7 @@
   "bab": 5,
   "kata": "〜％引（10％引）",
   "kana": "〜パーセントびき（じゅっパーセントびき）",
-  "arti": "〜 diskon % (contoh: diskon 10%)",
+  "arti": "… diskon % (misal: diskon 10%)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4072,7 +4072,7 @@
   "bab": 5,
   "kata": "〜円引（50円引）",
   "kana": "〜えんびき（ごじゅうえんびき）",
-  "arti": "Diskon 〜 yen (contoh: diskon 50 yen)",
+  "arti": "Diskon … yen (misal: diskon 50 yen)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4114,7 +4114,7 @@
   "bab": 5,
   "kata": "〜円均一",
   "kana": "〜えんきんいつ",
-  "arti": "Semua 〜 yen (contoh: semua 50 yen)",
+  "arti": "Semua … yen (misal: semua 50 yen)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4169,7 +4169,7 @@
   "bab": 5,
   "kata": "その",
   "kana": "その",
-  "arti": "〜 itu (di dekat pendengar)",
+  "arti": "… itu (di dekat pendengar)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -4183,7 +4183,7 @@
   "bab": 5,
   "kata": "この",
   "kana": "この",
-  "arti": "〜 ini (dekat pembicara)",
+  "arti": "… ini (dekat pembicara)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -4197,7 +4197,7 @@
   "bab": 5,
   "kata": "あの",
   "kana": "あの",
-  "arti": "〜 itu (jauh dari pembicara dan pendengar)",
+  "arti": "… itu (jauh dari pembicara dan pendengar)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -4211,7 +4211,7 @@
   "bab": 5,
   "kata": "〜ずつ",
   "kana": "〜ずつ",
-  "arti": "Masing-masing 〜",
+  "arti": "Masing-masing …",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -4225,7 +4225,7 @@
   "bab": 5,
   "kata": "〜でお願いします",
   "kana": "〜でおねがいします",
-  "arti": "Saya ingin bayar dengan 〜",
+  "arti": "Saya ingin bayar dengan …",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -4253,7 +4253,7 @@
   "bab": 5,
   "kata": "いいです",
   "kana": "いいです",
-  "arti": "Tidak, terima kasih. (Digunakan ketika menolak sesuatu. Sama seperti けっこうです)",
+  "arti": "Tidak, terima kasih. (Digunakan saat menolak sesuatu. Sama seperti けっこうです)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -4267,7 +4267,7 @@
   "bab": 5,
   "kata": "〜は、どうしますか？",
   "kana": "〜は、どうしますか？",
-  "arti": "Bagaimana dengan 〜 ?",
+  "arti": "Bagaimana dengan … ?",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -4479,7 +4479,7 @@
   "bab": 6,
   "kata": "出身／ご出身",
   "kana": "しゅっしん",
-  "arti": "Daerah asal; daerah asal (orang lain)",
+  "arti": "Daerah asal (orang lain), daerah asal",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4521,7 +4521,7 @@
   "bab": 6,
   "kata": "国／お国",
   "kana": "くに",
-  "arti": "Negara; negara (orang lain)",
+  "arti": "Negara (orang lain), negara",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4605,7 +4605,7 @@
   "bab": 6,
   "kata": "〜出身（中国出身）",
   "kana": "〜しゅっしん（ちゅうごくしゅっしん）",
-  "arti": "Berasal dari ~ (cth: berasal dari Tiongkok)",
+  "arti": "Berasal dari … (misal: berasal dari Tiongkok)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4688,7 +4688,7 @@
   "bab": 6,
   "kata": "〜から来ました",
   "kana": "〜からきました",
-  "arti": "Berasal dari 〜 / datang dari 〜",
+  "arti": "Datang dari …, berasal dari …",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -4702,7 +4702,7 @@
   "bab": 6,
   "kata": "はじめまして",
   "kana": "はじめまして",
-  "arti": "Halo; Perkenalkan. (diucapkan ketika bertemu seseorang untuk pertama kalinya)",
+  "arti": "Halo, perkenalkan. (diucapkan saat bertemu seseorang untuk pertama kalinya)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -4730,7 +4730,7 @@
   "bab": 6,
   "kata": "〜からですか？",
   "kana": "〜からですか？",
-  "arti": "Apakah Anda dari 〜 ?",
+  "arti": "Apakah Anda dari … ?",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -4759,7 +4759,7 @@
   "bab": 7,
   "kata": "似ている",
   "kana": "にている",
-  "arti": "Serupa; mirip",
+  "arti": "Mirip, serupa",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -4913,7 +4913,7 @@
   "bab": 7,
   "kata": "こちら",
   "kana": "こちら",
-  "arti": "Ini (digunakan ketika memperkenalkan orang lain)",
+  "arti": "Ini (dipakai saat memperkenalkan orang lain)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4927,7 +4927,7 @@
   "bab": 7,
   "kata": "家族／ご家族",
   "kana": "かぞく",
-  "arti": "Keluarga; keluarga (orang lain)",
+  "arti": "Keluarga (orang lain), keluarga",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -4995,7 +4995,7 @@
   "bab": 7,
   "kata": "〜人家族（3人家族）",
   "kana": "〜にんかぞく（さんにんかぞく）",
-  "arti": "Keluarga dengan 〜 anggota (keluarga dengan tiga anggota)",
+  "arti": "Keluarga dengan … anggota (keluarga dengan tiga anggota)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5216,7 +5216,7 @@
   "bab": 7,
   "kata": "大切（な）",
   "kana": "たいせつ（な）",
-  "arti": "Penting; berharga",
+  "arti": "Berharga, penting",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -5229,7 +5229,7 @@
   "bab": 7,
   "kata": "うちの",
   "kana": "うちの",
-  "arti": "〜 saya; 〜 kami",
+  "arti": "… kami, … saya",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -5285,7 +5285,7 @@
   "bab": 7,
   "kata": "住んでいます",
   "kana": "すんでいます",
-  "arti": "Bertempat tinggal; berdomisili",
+  "arti": "Berdomisili, bertempat tinggal",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -5327,7 +5327,7 @@
   "bab": 7,
   "kata": "かわいいですね",
   "kana": "かわいいですね",
-  "arti": "Manis, ya; Imut, ya.",
+  "arti": "Imut, ya., manis, ya",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -5401,7 +5401,7 @@
   "bab": 8,
   "kata": "確認する",
   "kana": "かくにんする",
-  "arti": "Mengecek; memastikan",
+  "arti": "Memastikan, mengecek",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -5470,7 +5470,7 @@
   "bab": 8,
   "kata": "機種",
   "kana": "きしゅ",
-  "arti": "Model; tipe",
+  "arti": "Tipe, model",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5483,7 +5483,7 @@
   "bab": 8,
   "kata": "カバー",
   "kana": "カバー",
-  "arti": "Cover; penutup",
+  "arti": "Penutup, cover",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5522,7 +5522,7 @@
   "bab": 8,
   "kata": "心当たり",
   "kana": "こころあたり",
-  "arti": "Mengetahui; mempunyai informasi",
+  "arti": "Mempunyai informasi, mengetahui",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5549,7 +5549,7 @@
   "bab": 8,
   "kata": "古い",
   "kana": "ふるい",
-  "arti": "Tua; lama",
+  "arti": "Lama, tua",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -5563,7 +5563,7 @@
   "bab": 8,
   "kata": "シンプル（な）",
   "kana": "シンプル（な）",
-  "arti": "Simpel; sederhana",
+  "arti": "Sederhana, simpel",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -5590,7 +5590,7 @@
   "bab": 9,
   "kata": "教える",
   "kana": "おしえる",
-  "arti": "Mengajar; mengajarkan",
+  "arti": "Mengajarkan, mengajar",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -5632,7 +5632,7 @@
   "bab": 9,
   "kata": "免許証",
   "kana": "めんきょしょう",
-  "arti": "Surat izin; lisensi",
+  "arti": "Lisensi, surat izin",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5716,7 +5716,7 @@
   "bab": 9,
   "kata": "〜歳",
   "kana": "〜さい",
-  "arti": "〜 tahun (usia)",
+  "arti": "… tahun (usia)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5744,7 +5744,7 @@
   "bab": 9,
   "kata": "〜区（南区）",
   "kana": "〜く（みなみく）",
-  "arti": "Distrik 〜 (contoh: Distrik Minami)",
+  "arti": "Distrik … (misal: Distrik Minami)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5758,7 +5758,7 @@
   "bab": 9,
   "kata": "〜歳以上",
   "kana": "〜さいいじょう",
-  "arti": "Usia 〜 tahun ke atas (contoh: usia 12 tahun ke atas)",
+  "arti": "Usia … tahun ke atas (misal: usia 12 tahun ke atas)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5824,7 +5824,7 @@
   "bab": 9,
   "kata": "得意（な）",
   "kana": "とくい（な）",
-  "arti": "Mahir; pandai",
+  "arti": "Pandai, mahir",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -5931,7 +5931,7 @@
   "bab": 10,
   "kata": "お客さん",
   "kana": "おきゃくさん",
-  "arti": "Pelanggan; pembeli (digunakan untuk memanggil pelanggan yang tidak diketahui namanya)",
+  "arti": "Pelanggan, pembeli (dipakai untuk memanggil pelanggan yang tidak diketahui namanya)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -5959,7 +5959,7 @@
   "bab": 10,
   "kata": "〜先生",
   "kana": "〜せんせい",
-  "arti": "〜 sensee (kata sa paan untuk guru)",
+  "arti": "… sensee (kata sa paan untuk guru)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6043,7 +6043,7 @@
   "bab": 10,
   "kata": "喫煙所",
   "kana": "きつえんじょ",
-  "arti": "Ruang merokok; area merokok",
+  "arti": "Area merokok, ruang merokok",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6155,7 +6155,7 @@
   "bab": 10,
   "kata": "事務室",
   "kana": "じむしつ",
-  "arti": "Ruang administrasi; ruang tata usaha",
+  "arti": "Ruang tata usaha, ruang administrasi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6196,7 +6196,7 @@
   "bab": 10,
   "kata": "介護",
   "kana": "かいご",
-  "arti": "Pengasuhan; perawatan (lansia)",
+  "arti": "Perawatan (lansia), pengasuhan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6300,7 +6300,7 @@
   "bab": 10,
   "kata": "大変（な）",
   "kana": "たいへん（な）",
-  "arti": "Sulit; berat",
+  "arti": "Berat, sulit",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -6328,7 +6328,7 @@
   "bab": 10,
   "kata": "〜よ（いるよ）",
   "kana": "〜よ（いるよ）",
-  "arti": "Digunakan ketika memberitahukan informasi yang tidak diketahui lawan bicara",
+  "arti": "Digunakan saat memberitahukan informasi yang tidak diketahui lawan bicara",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -6342,7 +6342,7 @@
   "bab": 10,
   "kata": "〜ね（いませんね）",
   "kana": "〜ね（いませんね）",
-  "arti": "Digunakan ketika berbagi informasi dengan lawan bicara",
+  "arti": "Digunakan saat berbagi informasi dengan lawan bicara",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -6370,7 +6370,7 @@
   "bab": 10,
   "kata": "ありました",
   "kana": "ありました",
-  "arti": "Ada. (digunakan ketika menemukan benda yang dicari)",
+  "arti": "Ada. (dipakai saat menemukan benda yang dicari)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -6384,7 +6384,7 @@
   "bab": 11,
   "kata": "くもる",
   "kana": "くもる",
-  "arti": "Berawan; mendung",
+  "arti": "Mendung, berawan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -6412,7 +6412,7 @@
   "bab": 11,
   "kata": "吹く",
   "kana": "ふく",
-  "arti": "(angin) bertiup; meniup",
+  "arti": "Meniup, (angin) bertiup",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -6440,7 +6440,7 @@
   "bab": 11,
   "kata": "嫌になる",
   "kana": "いやになる",
-  "arti": "Mengganggu; mengesalkan",
+  "arti": "Mengesalkan, mengganggu",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -6496,7 +6496,7 @@
   "bab": 11,
   "kata": "晴れる",
   "kana": "はれる",
-  "arti": "Cerah; menjadi cerah",
+  "arti": "Menjadi cerah, cerah",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -6552,7 +6552,7 @@
   "bab": 11,
   "kata": "雨の日",
   "kana": "あめのひ",
-  "arti": "Ketika hujan; di hari hujan",
+  "arti": "Di hari hujan, ketika hujan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6606,7 +6606,7 @@
   "bab": 11,
   "kata": "晴れ",
   "kana": "はれ",
-  "arti": "Cerah; baik (cuaca)",
+  "arti": "Baik (cuaca), cerah",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6619,7 +6619,7 @@
   "bab": 11,
   "kata": "いい天気",
   "kana": "いいてんき",
-  "arti": "Cuacanya cerah; cuacanya baik",
+  "arti": "Cuacanya baik, cuacanya cerah",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6775,7 +6775,7 @@
   "bab": 11,
   "kata": "空気",
   "kana": "くうき",
-  "arti": "Angin; udara",
+  "arti": "Udara, angin",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -6814,7 +6814,7 @@
   "bab": 11,
   "kata": "すごい",
   "kana": "すごい",
-  "arti": "Deras (hujan); hebat",
+  "arti": "Hebat, deras (hujan)",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -6853,7 +6853,7 @@
   "bab": 11,
   "kata": "だいぶ",
   "kana": "だいぶ",
-  "arti": "Banyak; cukup",
+  "arti": "Cukup, banyak",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -6937,7 +6937,7 @@
   "bab": 12,
   "kata": "とる",
   "kana": "とる",
-  "arti": "Mengambil / mencuri",
+  "arti": "Mencuri, mengambil",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -6951,7 +6951,7 @@
   "bab": 12,
   "kata": "ついている",
   "kana": "ついている",
-  "arti": "Dengan 〜",
+  "arti": "Dengan …",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -6965,7 +6965,7 @@
   "bab": 12,
   "kata": "着る",
   "kana": "きる",
-  "arti": "Memakai; mengenakan (pakaian)",
+  "arti": "Mengenakan (pakaian), memakai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -7007,7 +7007,7 @@
   "bab": 12,
   "kata": "浴衣",
   "kana": "ゆかた",
-  "arti": "Yukata (kimono berbahan katun yang digunakan saat musim panas)",
+  "arti": "Yukata (kimono berbahan katun yang dipakai saat musim panas)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7360,7 +7360,7 @@
   "bab": 12,
   "kata": "ピンク",
   "kana": "ピンク",
-  "arti": "Pink; merah muda; merah jambu",
+  "arti": "Merah muda, merah jambu, pink",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7399,7 +7399,7 @@
   "bab": 12,
   "kata": "カーキ",
   "kana": "カーキ",
-  "arti": "Khaki; cokelat muda",
+  "arti": "Cokelat muda, khaki",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7412,7 +7412,7 @@
   "bab": 12,
   "kata": "S",
   "kana": "エス",
-  "arti": "Small; ukuran kecil",
+  "arti": "Ukuran kecil, small",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7425,7 +7425,7 @@
   "bab": 12,
   "kata": "M",
   "kana": "エム",
-  "arti": "Medium; ukuran sedang",
+  "arti": "Ukuran sedang, medium",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7438,7 +7438,7 @@
   "bab": 12,
   "kata": "L",
   "kana": "エル",
-  "arti": "Large; ukuran besar",
+  "arti": "Ukuran besar, large",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7451,7 +7451,7 @@
   "bab": 12,
   "kata": "XL",
   "kana": "エックスエル",
-  "arti": "Extralarge; ukuran ekstra besar",
+  "arti": "Ukuran ekstra besar, extralarge",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7464,7 +7464,7 @@
   "bab": 12,
   "kata": "フリー",
   "kana": "フリー",
-  "arti": "Satu ukuran / satu ukuran cocok untuk semua",
+  "arti": "Satu ukuran cocok untuk semua, satu ukuran",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7477,7 +7477,7 @@
   "bab": 12,
   "kata": "〜cm（24.5cm）",
   "kana": "〜センチ（にじゅう△よんてん△ごセンチ）",
-  "arti": "〜 cm (cth: 24,5 cm)",
+  "arti": "… cm (misal: 24,5 cm)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7503,7 +7503,7 @@
   "bab": 12,
   "kata": "〜％オフ（10%オフ）",
   "kana": "〜パーセントオフ（じゅっパーセントオフ）",
-  "arti": "Diskon / potongan 〜 % (cth: potongan 10%)",
+  "arti": "Diskon / potongan … % (misal: potongan 10%)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7529,7 +7529,7 @@
   "bab": 12,
   "kata": "試着室",
   "kana": "しちゃくしつ",
-  "arti": "Ruang ganti; kamar pas",
+  "arti": "Kamar pas, ruang ganti",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7568,7 +7568,7 @@
   "bab": 12,
   "kata": "スタンプ",
   "kana": "スタンプ",
-  "arti": "Cap; stempel",
+  "arti": "Stempel, cap",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7607,7 +7607,7 @@
   "bab": 12,
   "kata": "営業時間",
   "kana": "えいぎょうじかん",
-  "arti": "Jam buka; jam operasional",
+  "arti": "Jam operasional, jam buka",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7620,7 +7620,7 @@
   "bab": 12,
   "kata": "セール",
   "kana": "セール",
-  "arti": "Sale; obral",
+  "arti": "Obral, sale",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7633,7 +7633,7 @@
   "bab": 12,
   "kata": "先ほど",
   "kana": "さきほど",
-  "arti": "Tadi; baru saja",
+  "arti": "Baru saja, tadi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7659,7 +7659,7 @@
   "bab": 12,
   "kata": "〜売り場（婦人服売り場）",
   "kana": "〜うりば（ふじんふくうりば）",
-  "arti": "Area penjualan (cth: area penjualan pakaian wanita)",
+  "arti": "Area penjualan (misal: area penjualan pakaian wanita)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7685,7 +7685,7 @@
   "bab": 12,
   "kata": "〜限り（1週間限り）",
   "kana": "〜かぎり（いっしゅうかんかぎり）",
-  "arti": "Hanya ~ (saja) (cth: hanya untuk 1 minggu)",
+  "arti": "Hanya … (saja) (misal: hanya untuk 1 minggu)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -7777,7 +7777,7 @@
   "bab": 12,
   "kata": "きれい（な）",
   "kana": "きれい（な）",
-  "arti": "Bersih; rapi",
+  "arti": "Rapi, bersih",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -7791,7 +7791,7 @@
   "bab": 12,
   "kata": "すてき（な）",
   "kana": "すてき（な）",
-  "arti": "Sangat bagus; luar biasa",
+  "arti": "Luar biasa, sangat bagus",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -7805,7 +7805,7 @@
   "bab": 12,
   "kata": "おしゃれ（な）",
   "kana": "おしゃれ（な）",
-  "arti": "Modis; bergaya",
+  "arti": "Bergaya, modis",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -7858,7 +7858,7 @@
   "bab": 12,
   "kata": "〜とか",
   "kana": "〜とか",
-  "arti": "Misalnya (digunakan ketika memberikan contoh)",
+  "arti": "Misalnya (dipakai saat memberikan contoh)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -7925,7 +7925,7 @@
   "bab": 12,
   "kata": "そのような",
   "kana": "そのような",
-  "arti": "Seperti itu; demikian",
+  "arti": "Demikian, seperti itu",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -8014,7 +8014,7 @@
   "bab": 13,
   "kata": "切る",
   "kana": "きる",
-  "arti": "Mematikan / OFF",
+  "arti": "OFF, mematikan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -8029,7 +8029,7 @@
   "bab": 13,
   "kata": "入れる",
   "kana": "いれる",
-  "arti": "Menyalakan / ON",
+  "arti": "ON, menyalakan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -8060,7 +8060,7 @@
   "bab": 13,
   "kata": "部屋",
   "kana": "へや",
-  "arti": "Kamar; ruangan",
+  "arti": "Ruangan, kamar",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -8158,7 +8158,7 @@
   "bab": 13,
   "kata": "ベランダ",
   "kana": "ベランダ",
-  "arti": "Beranda; serambi",
+  "arti": "Serambi, beranda",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -8214,7 +8214,7 @@
   "bab": 13,
   "kata": "庭",
   "kana": "にわ",
-  "arti": "Halaman; pekarangan",
+  "arti": "Pekarangan, halaman",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -8228,7 +8228,7 @@
   "bab": 13,
   "kata": "居間",
   "kana": "いま",
-  "arti": "Ruang keluarga; ruang tamu",
+  "arti": "Ruang tamu, ruang keluarga",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -8242,7 +8242,7 @@
   "bab": 13,
   "kata": "リビング",
   "kana": "リビング",
-  "arti": "Ruang keluarga; ruang tamu",
+  "arti": "Ruang tamu, ruang keluarga",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -8298,7 +8298,7 @@
   "bab": 13,
   "kata": "冷蔵庫",
   "kana": "れいぞうこ",
-  "arti": "Kulkas; lemari pendingin",
+  "arti": "Lemari pendingin, kulkas",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -8536,7 +8536,7 @@
   "bab": 13,
   "kata": "スタート",
   "kana": "スタート",
-  "arti": "Mulai; start",
+  "arti": "Start, mulai",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -8927,7 +8927,7 @@
   "bab": 13,
   "kata": "うるさい",
   "kana": "うるさい",
-  "arti": "Bising; berisik",
+  "arti": "Berisik, bising",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -8941,7 +8941,7 @@
   "bab": 13,
   "kata": "きたない",
   "kana": "きたない",
-  "arti": "Kotor; berantakan",
+  "arti": "Berantakan, kotor",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -8955,7 +8955,7 @@
   "bab": 13,
   "kata": "静か（な）",
   "kana": "しずか（な）",
-  "arti": "Sepi; tenang",
+  "arti": "Tenang, sepi",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -9081,7 +9081,7 @@
   "bab": 13,
   "kata": "お世話になります",
   "kana": "おせわになります",
-  "arti": "Mohon bantuannya. (ungkapan halus yang digunakan ketika bertemu dengan orang yang akan membantu kita)",
+  "arti": "Mohon bantuannya. (ungkapan halus yang dipakai saat bertemu dengan orang yang akan membantu kita)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -9394,7 +9394,7 @@
   "bab": 14,
   "kata": "かわいい",
   "kana": "かわいい",
-  "arti": "Lucu; imut",
+  "arti": "Imut, lucu",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -9775,7 +9775,7 @@
   "bab": 15,
   "kata": "お酒",
   "kana": "おさけ",
-  "arti": "Sake; minuman beralkohol",
+  "arti": "Minuman beralkohol, sake",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -10055,7 +10055,7 @@
   "bab": 15,
   "kata": "お菓子",
   "kana": "おかし",
-  "arti": "Kue; kudapan",
+  "arti": "Kudapan, kue",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -10195,7 +10195,7 @@
   "bab": 15,
   "kata": "おいしい",
   "kana": "おいしい",
-  "arti": "Enak; lezat",
+  "arti": "Lezat, enak",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -10248,7 +10248,7 @@
   "bab": 15,
   "kata": "〜はちょっと…",
   "kana": "〜はちょっと…",
-  "arti": "Saya tidak begitu suka 〜.",
+  "arti": "Saya tidak begitu suka ….",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -10276,7 +10276,7 @@
   "bab": 15,
   "kata": "あまり",
   "kana": "あまり",
-  "arti": "Jarang; tidak terlalu sering",
+  "arti": "Tidak terlalu sering, jarang",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -10304,7 +10304,7 @@
   "bab": 15,
   "kata": "〜お願いします",
   "kana": "〜おねがいします",
-  "arti": "Saya mau 〜",
+  "arti": "Saya mau …",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -10486,7 +10486,7 @@
   "bab": 16,
   "kata": "慣れる",
   "kana": "なれる",
-  "arti": "Terbiasa; betah",
+  "arti": "Betah, terbiasa",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -10570,7 +10570,7 @@
   "bab": 16,
   "kata": "田舎",
   "kana": "いなか",
-  "arti": "Desa; pedesaan",
+  "arti": "Pedesaan, desa",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -10596,7 +10596,7 @@
   "bab": 16,
   "kata": "店",
   "kana": "みせ",
-  "arti": "Toko / restoran",
+  "arti": "Restoran, toko",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -10622,7 +10622,7 @@
   "bab": 16,
   "kata": "スポーツセンター",
   "kana": "スポーツセンター",
-  "arti": "Sportscenter; pusat olahraga",
+  "arti": "Pusat olahraga, sportscenter",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -10648,7 +10648,7 @@
   "bab": 16,
   "kata": "一度",
   "kana": "いちど",
-  "arti": "Sekali; satu kali",
+  "arti": "Satu kali, sekali",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -10844,7 +10844,7 @@
   "bab": 16,
   "kata": "どこか",
   "kana": "どこか",
-  "arti": "Suatu tempat",
+  "arti": "Sebuah tempat",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -10857,7 +10857,7 @@
   "bab": 16,
   "kata": "ぜひ",
   "kana": "ぜひ",
-  "arti": "Pastikan; jangan sampai tidak",
+  "arti": "Jangan sampai tidak, pastikan",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -10870,7 +10870,7 @@
   "bab": 16,
   "kata": "そうね……",
   "kana": "そうね……",
-  "arti": "Hmm... (digunakan saat pembicara sedang berpikir)",
+  "arti": "Hmm... (dipakai saat pembicara sedang berpikir)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -10883,7 +10883,7 @@
   "bab": 16,
   "kata": "そうだなあ",
   "kana": "そうだなあ",
-  "arti": "Hmm..apa ya.. (digunakan saat pembicara sedang berpikir)",
+  "arti": "Hmm..apa ya.. (dipakai saat pembicara sedang berpikir)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -10924,7 +10924,7 @@
   "bab": 17,
   "kata": "営業する",
   "kana": "えいぎょうする",
-  "arti": "Membuka; beroperasi",
+  "arti": "Beroperasi, membuka",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -11022,7 +11022,7 @@
   "bab": 17,
   "kata": "〜モール",
   "kana": "〜モール",
-  "arti": "Mal 〜 (contoh: Mal Sakura)",
+  "arti": "Mal … (misal: Mal Sakura)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -11260,7 +11260,7 @@
   "bab": 17,
   "kata": "（札幌ドーム）",
   "kana": "（さっぽろドーム）",
-  "arti": "〜 Dome (sebutan untuk bangunan berkubah. Contoh: Sapporo Dome)",
+  "arti": "… Dome (sebutan untuk bangunan berkubah. Contoh: Sapporo Dome)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -11343,7 +11343,7 @@
   "bab": 17,
   "kata": "定休日",
   "kana": "ていきゅうび",
-  "arti": "Hari libur tetap; Tutup setiap hari 〜",
+  "arti": "Tutup setiap hari …, hari libur tetap",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -11539,7 +11539,7 @@
   "bab": 17,
   "kata": "〜階",
   "kana": "〜かい",
-  "arti": "Lantai 〜",
+  "arti": "Lantai …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -11899,7 +11899,7 @@
   "bab": 17,
   "kata": "待っててください",
   "kana": "まっててください",
-  "arti": "Tolong tunggu.",
+  "arti": "Mohon tunggu.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -11955,7 +11955,7 @@
   "bab": 17,
   "kata": "〜でしょう？",
   "kana": "〜でしょう？",
-  "arti": "〜 ya, kan? (ungkapan yang digunakan untuk mendapatkan persetujuan/ kesamaan pendapat dari lawan bicara)",
+  "arti": "… ya, kan? (ungkapan yang dipakai untuk mendapatkan persetujuan/ kesamaan pendapat dari lawan bicara)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -12101,7 +12101,7 @@
   "bab": 18,
   "kata": "〜バーガー",
   "kana": "〜バーガー",
-  "arti": "Burger 〜 (contoh: burger dobel)",
+  "arti": "Burger … (misal: burger dobel)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -12171,7 +12171,7 @@
   "bab": 18,
   "kata": "セット",
   "kana": "セット",
-  "arti": "Menu set; menu paket",
+  "arti": "Menu paket, menu set",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -12199,7 +12199,7 @@
   "bab": 18,
   "kata": "デザート",
   "kana": "デザート",
-  "arti": "Hidangan penutup; pencuci mulut",
+  "arti": "Pencuci mulut, hidangan penutup",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -12311,7 +12311,7 @@
   "bab": 18,
   "kata": "あと",
   "kana": "あと",
-  "arti": "Selain itu; juga",
+  "arti": "Juga, selain itu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -12353,7 +12353,7 @@
   "bab": 18,
   "kata": "袋",
   "kana": "ふくろ",
-  "arti": "Kantong belanja; tas belanja",
+  "arti": "Tas belanja, kantong belanja",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -12419,7 +12419,7 @@
   "bab": 18,
   "kata": "テイクアウトで",
   "kana": "テイクアウトで",
-  "arti": "Takeout; untuk dibawa pulang",
+  "arti": "Untuk dibawa pulang, takeout",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -12447,7 +12447,7 @@
   "bab": 18,
   "kata": "〜ください",
   "kana": "〜ください",
-  "arti": "Saya pesan/ minta 〜.",
+  "arti": "Saya pesan/ minta ….",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -12461,7 +12461,7 @@
   "bab": 18,
   "kata": "〜にします",
   "kana": "〜にします",
-  "arti": "Saya pilih 〜.",
+  "arti": "Saya pilih ….",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -12577,7 +12577,7 @@
   "bab": 19,
   "kata": "遊ぶ",
   "kana": "あそぶ",
-  "arti": "Bermain; bersenang-senang",
+  "arti": "Bersenang-senang, bermain",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -12605,7 +12605,7 @@
   "bab": 19,
   "kata": "混む",
   "kana": "こむ",
-  "arti": "Ramai; penuh",
+  "arti": "Penuh, ramai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -12647,7 +12647,7 @@
   "bab": 19,
   "kata": "寄る",
   "kana": "よる",
-  "arti": "Mampir; singgah",
+  "arti": "Singgah, mampir",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -12689,7 +12689,7 @@
   "bab": 19,
   "kata": "調べる",
   "kana": "しらべる",
-  "arti": "Mengecek; mencari tahu",
+  "arti": "Mencari tahu, mengecek",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -12703,7 +12703,7 @@
   "bab": 19,
   "kata": "旅行する",
   "kana": "りょこうする",
-  "arti": "Berwisata; bepergian",
+  "arti": "Bepergian, berwisata",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -12901,7 +12901,7 @@
   "bab": 19,
   "kata": "お土産",
   "kana": "おみやげ",
-  "arti": "Oleh-oleh; buah tangan",
+  "arti": "Buah tangan, oleh-oleh",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -12982,7 +12982,7 @@
   "bab": 19,
   "kata": "ジャングル",
   "kana": "ジャングル",
-  "arti": "Hutan rimba; hutan belantara",
+  "arti": "Hutan belantara, hutan rimba",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13034,7 +13034,7 @@
   "bab": 19,
   "kata": "観光地",
   "kana": "かんこうち",
-  "arti": "Destinasi wisata; tempat wisata",
+  "arti": "Tempat wisata, destinasi wisata",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13060,7 +13060,7 @@
   "bab": 19,
   "kata": "観光客",
   "kana": "かんこうきゃく",
-  "arti": "Turis; wisatawan",
+  "arti": "Wisatawan, turis",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13151,7 +13151,7 @@
   "bab": 19,
   "kata": "ウニ",
   "kana": "ウニ",
-  "arti": "Landak lauk / bulu babi",
+  "arti": "Bulu babi, landak lauk",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13203,7 +13203,7 @@
   "bab": 19,
   "kata": "水族館",
   "kana": "すいぞくかん",
-  "arti": "Akuarium raksasa; seaworld",
+  "arti": "Seaworld, akuarium raksasa",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13255,7 +13255,7 @@
   "bab": 19,
   "kata": "行き先",
   "kana": "いきさき",
-  "arti": "Tujuan / tempat tujuan",
+  "arti": "Tempat tujuan, tujuan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13281,7 +13281,7 @@
   "bab": 19,
   "kata": "レンタサイクル",
   "kana": "レンタサイクル",
-  "arti": "Renta l / persewaan sepeda",
+  "arti": "Persewaan sepeda, renta l",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13333,7 +13333,7 @@
   "bab": 19,
   "kata": "民宿",
   "kana": "みんしゅく",
-  "arti": "Penginapan kecil; losmen (akomodasi yang dikelola oleh suatu keluarga)",
+  "arti": "Penginapan kecil, losmen (akomodasi yang dikelola oleh suatu keluarga)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13411,7 +13411,7 @@
   "bab": 19,
   "kata": "サングラス",
   "kana": "サングラス",
-  "arti": "Sunglasses; kacamata hitam",
+  "arti": "Kacamata hitam, sunglasses",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13567,7 +13567,7 @@
   "bab": 19,
   "kata": "スキー場",
   "kana": "スキーじょう",
-  "arti": "Tempat ski; resor ski",
+  "arti": "Resor ski, tempat ski",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13658,7 +13658,7 @@
   "bab": 19,
   "kata": "〜泊（1泊）",
   "kana": "〜はく（いっぱく）",
-  "arti": "Menginap 〜 malam (cth: menginap semalam / 1 malam)",
+  "arti": "Menginap … malam (misal: menginap semalam / 1 malam)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -13892,7 +13892,7 @@
   "bab": 19,
   "kata": "厚い",
   "kana": "あつい",
-  "arti": "Tebal / berat",
+  "arti": "Berat, tebal",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -13918,7 +13918,7 @@
   "bab": 19,
   "kata": "まったく〜ない",
   "kana": "まったく〜ない",
-  "arti": "Sama sekali tidak ~",
+  "arti": "Sama sekali tidak …",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -13985,7 +13985,7 @@
   "bab": 19,
   "kata": "どうして",
   "kana": "どうして",
-  "arti": "Mengapa; kenapa",
+  "arti": "Kenapa, mengapa",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -14038,7 +14038,7 @@
   "bab": 19,
   "kata": "行って",
   "kana": "いって",
-  "arti": "Anda harus pergi; Pergilah.",
+  "arti": "Pergilah., anda harus pergi",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -14257,7 +14257,7 @@
   "bab": 20,
   "kata": "不在",
   "kana": "ふざい",
-  "arti": "Tidak hadir; absen",
+  "arti": "Absen, tidak hadir",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -14633,7 +14633,7 @@
   "bab": 20,
   "kata": "そうですねえ",
   "kana": "そうですねえ",
-  "arti": "Apa, ya...? (Ungkapan yang digunakan ketika pembicara sedang berpikir)",
+  "arti": "Apa, ya...? (Ungkapan yang dipakai saat pembicara sedang berpikir)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -14647,7 +14647,7 @@
   "bab": 20,
   "kata": "たいてい",
   "kana": "たいてい",
-  "arti": "Umumnya; kebanyakan",
+  "arti": "Kebanyakan, umumnya",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -14689,7 +14689,7 @@
   "bab": 20,
   "kata": "〜かなあ",
   "kana": "〜かなあ",
-  "arti": "〜 kali, ya. (menunjukkan bahwa pembicara berbicara sambil berpikir)",
+  "arti": "… kali, ya. (menunjukkan bahwa pembicara berbicara sambil berpikir)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -14749,7 +14749,7 @@
   "bab": 21,
   "kata": "かかる",
   "kana": "かかる",
-  "arti": "Memakan (waktu); membutuhkan (waktu)",
+  "arti": "Membutuhkan (waktu), memakan (waktu)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -14765,7 +14765,7 @@
   "bab": 21,
   "kata": "困る",
   "kana": "こまる",
-  "arti": "Menyulitkan; membuat susah / jengkel",
+  "arti": "Membuat susah / jengkel, menyulitkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -14793,7 +14793,7 @@
   "bab": 21,
   "kata": "乗り換える",
   "kana": "のりかえる",
-  "arti": "Transit; berganti kendaraan",
+  "arti": "Berganti kendaraan, transit",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -14823,7 +14823,7 @@
   "bab": 21,
   "kata": "疲れる",
   "kana": "つかれる",
-  "arti": "Lelah; ca pek / ca pai",
+  "arti": "Ca pek / ca pai, lelah",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -14851,7 +14851,7 @@
   "bab": 21,
   "kata": "タッチする",
   "kana": "タッチする",
-  "arti": "Menempelkan; menyentuhkan",
+  "arti": "Menyentuhkan, menempelkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -15007,7 +15007,7 @@
   "bab": 21,
   "kata": "〜番線",
   "kana": "〜ばんせん",
-  "arti": "Peron nomor 〜",
+  "arti": "Peron nomor …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15021,7 +15021,7 @@
   "bab": 21,
   "kata": "〜番乗り場",
   "kana": "〜ばんのりば",
-  "arti": "Dermaga nomor 〜",
+  "arti": "Dermaga nomor …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15063,7 +15063,7 @@
   "bab": 21,
   "kata": "反対側",
   "kana": "はんたいがわ",
-  "arti": "Sisi sebaliknya; sisi yang berlawanan",
+  "arti": "Sisi yang berlawanan, sisi sebaliknya",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15091,7 +15091,7 @@
   "bab": 21,
   "kata": "先",
   "kana": "さき",
-  "arti": "Setelahnya; sesudahnya",
+  "arti": "Sesudahnya, setelahnya",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15133,7 +15133,7 @@
   "bab": 21,
   "kata": "〜線（武蔵山線）",
   "kana": "〜せん（むさしやません）",
-  "arti": "Jalur 〜; rute 〜 (contoh: Jalur Musashiyama)",
+  "arti": "Rute … (misal: Jalur Musashiyama), jalur …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15175,7 +15175,7 @@
   "bab": 21,
   "kata": "〜時間",
   "kana": "〜じかん",
-  "arti": "〜 jam",
+  "arti": "… jam",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15385,7 +15385,7 @@
   "bab": 21,
   "kata": "タクシー乗り場",
   "kana": "タクシーのりば",
-  "arti": "Pangkalan taksi; tempat naik taksi",
+  "arti": "Tempat naik taksi, pangkalan taksi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15399,7 +15399,7 @@
   "bab": 21,
   "kata": "Suica",
   "kana": "スイカ",
-  "arti": "Suica (kartu prabayar yang digunakan untuk membayar biaya transportasi seperti kereta dan bus, serta untuk berbelanja)",
+  "arti": "Suica (kartu prabayar yang dipakai untuk membayar biaya transportasi seperti kereta dan bus, serta untuk berbelanja)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15454,7 +15454,7 @@
   "bab": 21,
   "kata": "〜行き",
   "kana": "〜いき",
-  "arti": "Tujuan (ke) 〜",
+  "arti": "Tujuan (ke) …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15467,7 +15467,7 @@
   "bab": 21,
   "kata": "〜発",
   "kana": "〜はつ",
-  "arti": "Berangkat pada ~",
+  "arti": "Berangkat pada …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15480,7 +15480,7 @@
   "bab": 21,
   "kata": "〜着",
   "kana": "〜ちゃく",
-  "arti": "Tiba di ~",
+  "arti": "Tiba di …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15493,7 +15493,7 @@
   "bab": 21,
   "kata": "〜号",
   "kana": "〜ごう",
-  "arti": "Nomor ~",
+  "arti": "Nomor …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15506,7 +15506,7 @@
   "bab": 21,
   "kata": "〜号車",
   "kana": "〜ごうしゃ",
-  "arti": "Gerbong nomor ~",
+  "arti": "Gerbong nomor …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15519,7 +15519,7 @@
   "bab": 21,
   "kata": "〜席",
   "kana": "〜せき",
-  "arti": "Tempat duduk nomor ~",
+  "arti": "Tempat duduk nomor …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15545,7 +15545,7 @@
   "bab": 21,
   "kata": "約（約10分）",
   "kana": "やく（やく△じゅっぷん）",
-  "arti": "Sekitar ~ / kira-kira ~ (cth: kira-kira 10 menit)",
+  "arti": "Sekitar … / kira-kira … (misal: kira-kira 10 menit)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15558,7 +15558,7 @@
   "bab": 21,
   "kata": "運転見合わせ",
   "kana": "うんてんみあわせ",
-  "arti": "Dihentikan sementara waktu; ditunda",
+  "arti": "Ditunda, dihentikan sementara waktu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15597,7 +15597,7 @@
   "bab": 21,
   "kata": "〜方面",
   "kana": "〜ほうめん",
-  "arti": "Arah 〜",
+  "arti": "Arah …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15623,7 +15623,7 @@
   "bab": 21,
   "kata": "〜両（9両）",
   "kana": "〜りょう（きゅうりょう）",
-  "arti": "〜 gerbong (cth: sembilan gerbong)",
+  "arti": "… gerbong (misal: sembilan gerbong)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15727,7 +15727,7 @@
   "bab": 21,
   "kata": "人身事故",
   "kana": "じんしんじこ",
-  "arti": "Kecelakaan fatal / serius",
+  "arti": "Serius, kecelakaan fatal",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -15753,7 +15753,7 @@
   "bab": 21,
   "kata": "気持ちいい",
   "kana": "きもちいい",
-  "arti": "Menyegarkan perasaan / suasana hati",
+  "arti": "Suasana hati, menyegarkan perasaan",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -15808,7 +15808,7 @@
   "bab": 21,
   "kata": "〜ぐらい",
   "kana": "〜ぐらい",
-  "arti": "Sekitar 〜; kurang lebih 〜 (contoh: sekitar 10 menit)",
+  "arti": "Sekitar …, kurang lebih … (misal: sekitar 10 menit)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -15835,7 +15835,7 @@
   "bab": 21,
   "kata": "乗ってください",
   "kana": "のってください",
-  "arti": "Silakan naik 〜.",
+  "arti": "Silakan naik ….",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -15849,7 +15849,7 @@
   "bab": 21,
   "kata": "〜に乗ります",
   "kana": "〜にのります",
-  "arti": "Saya naik 〜.",
+  "arti": "Saya naik ….",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -15979,7 +15979,7 @@
   "bab": 22,
   "kata": "ねぼうする",
   "kana": "ねぼうする",
-  "arti": "Terlambat bangun; kesiangan",
+  "arti": "Kesiangan, terlambat bangun",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -16077,7 +16077,7 @@
   "bab": 22,
   "kata": "〜時",
   "kana": "〜じ",
-  "arti": "Pukul / jam 〜",
+  "arti": "Jam …, pukul",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16091,7 +16091,7 @@
   "bab": 22,
   "kata": "1時",
   "kana": "いちじ",
-  "arti": "Pukul satu; jam satu",
+  "arti": "Jam satu, pukul satu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16105,7 +16105,7 @@
   "bab": 22,
   "kata": "2時",
   "kana": "にじ",
-  "arti": "Pukul dua; jam dua",
+  "arti": "Jam dua, pukul dua",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16119,7 +16119,7 @@
   "bab": 22,
   "kata": "3時",
   "kana": "さんじ",
-  "arti": "Pukul tiga; jam tiga",
+  "arti": "Jam tiga, pukul tiga",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16133,7 +16133,7 @@
   "bab": 22,
   "kata": "4時",
   "kana": "よじ",
-  "arti": "Pukul empat; jam empat",
+  "arti": "Jam empat, pukul empat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16147,7 +16147,7 @@
   "bab": 22,
   "kata": "5時",
   "kana": "ごじ",
-  "arti": "Pukul lima; jam lima",
+  "arti": "Jam lima, pukul lima",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16161,7 +16161,7 @@
   "bab": 22,
   "kata": "6時",
   "kana": "ろくじ",
-  "arti": "Pukul enam; jam enam",
+  "arti": "Jam enam, pukul enam",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16175,7 +16175,7 @@
   "bab": 22,
   "kata": "7時",
   "kana": "しちじ",
-  "arti": "Pukul tujuh; jam tujuh",
+  "arti": "Jam tujuh, pukul tujuh",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16189,7 +16189,7 @@
   "bab": 22,
   "kata": "8時",
   "kana": "はちじ",
-  "arti": "Pukul delapan; jam delapan",
+  "arti": "Jam delapan, pukul delapan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16203,7 +16203,7 @@
   "bab": 22,
   "kata": "9時",
   "kana": "くじ",
-  "arti": "Pukul sembilan; jam sembilan",
+  "arti": "Jam sembilan, pukul sembilan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16217,7 +16217,7 @@
   "bab": 22,
   "kata": "10時",
   "kana": "じゅうじ",
-  "arti": "Pukul sepuluh; jam sepuluh",
+  "arti": "Jam sepuluh, pukul sepuluh",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16231,7 +16231,7 @@
   "bab": 22,
   "kata": "11時",
   "kana": "じゅういちじ",
-  "arti": "Pukul sebelas; jam sebelas",
+  "arti": "Jam sebelas, pukul sebelas",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16245,7 +16245,7 @@
   "bab": 22,
   "kata": "12時",
   "kana": "じゅうにじ",
-  "arti": "Pukul dua belas; jam dua belas",
+  "arti": "Jam dua belas, pukul dua belas",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16259,7 +16259,7 @@
   "bab": 22,
   "kata": "〜分",
   "kana": "〜ふん",
-  "arti": "〜 menit (menunjukkan waktu)",
+  "arti": "… menit (menunjukkan waktu)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16273,7 +16273,7 @@
   "bab": 22,
   "kata": "15分",
   "kana": "じゅうごふん",
-  "arti": "〜:15 / 〜 lewat seperempat",
+  "arti": "… lewat seperempat, …:15",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16287,7 +16287,7 @@
   "bab": 22,
   "kata": "30分",
   "kana": "さんじゅっぷん",
-  "arti": "〜:30 / setengah 〜",
+  "arti": "Setengah …, …:30",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16301,7 +16301,7 @@
   "bab": 22,
   "kata": "45分",
   "kana": "よんじゅう△ごふん",
-  "arti": "〜:45 / 〜 kurang lima belas menit",
+  "arti": "… kurang lima belas menit, …:45",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16315,7 +16315,7 @@
   "bab": 22,
   "kata": "半",
   "kana": "はん",
-  "arti": "〜:30 / setengah 〜",
+  "arti": "Setengah …, …:30",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16371,7 +16371,7 @@
   "bab": 22,
   "kata": "〜ごろ",
   "kana": "〜ごろ",
-  "arti": "Sekitar 〜",
+  "arti": "Sekitar …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -16749,7 +16749,7 @@
   "bab": 22,
   "kata": "早い",
   "kana": "はやい",
-  "arti": "Awal; dini; cepat",
+  "arti": "Dini, cepat, awal",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -16777,7 +16777,7 @@
   "bab": 22,
   "kata": "いい",
   "kana": "いい",
-  "arti": "Bisa; boleh",
+  "arti": "Boleh, bisa",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -16874,7 +16874,7 @@
   "bab": 22,
   "kata": "早いですね",
   "kana": "はやいですね",
-  "arti": "Pagi sekali; Cepat sekali.",
+  "arti": "Cepat sekali., pagi sekali",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -16902,7 +16902,7 @@
   "bab": 22,
   "kata": "〜にしましょう",
   "kana": "〜にしましょう",
-  "arti": "Ayo kita lakukan pada 〜!",
+  "arti": "Ayo kita lakukan pada …!",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -16932,7 +16932,7 @@
   "bab": 23,
   "kata": "話す",
   "kana": "はなす",
-  "arti": "Berbicara; bercakap-cakap",
+  "arti": "Bercakap-cakap, berbicara",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -16948,7 +16948,7 @@
   "bab": 23,
   "kata": "着く",
   "kana": "つく",
-  "arti": "Tiba; sampai",
+  "arti": "Sampai, tiba",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -17010,7 +17010,7 @@
   "bab": 23,
   "kata": "ジム",
   "kana": "ジム",
-  "arti": "Gym; pusat kebugaran",
+  "arti": "Pusat kebugaran, gym",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -17262,7 +17262,7 @@
   "bab": 23,
   "kata": "ブース",
   "kana": "ブース",
-  "arti": "Stan; ruangan bersekat",
+  "arti": "Ruangan bersekat, stan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -17332,7 +17332,7 @@
   "bab": 23,
   "kata": "ネットで",
   "kana": "ネットで",
-  "arti": "Online; daring",
+  "arti": "Daring, online",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -17542,7 +17542,7 @@
   "bab": 24,
   "kata": "できる（店ができる）",
   "kana": "できる（みせができる）",
-  "arti": "Dibuka; rampung (cth: tokonya telah dibuka)",
+  "arti": "Rampung (misal: tokonya telah dibuka), dibuka",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -17556,7 +17556,7 @@
   "bab": 24,
   "kata": "つける（たれにつける）",
   "kana": "つける（たれにつける）",
-  "arti": "Mencelupkan (cth: mencelupkan ke saus)",
+  "arti": "Mencelupkan (misal: mencelupkan ke saus)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -17584,7 +17584,7 @@
   "bab": 24,
   "kata": "のせる",
   "kana": "のせる",
-  "arti": "Menambahkan; menaruh (di atas sesuatu)",
+  "arti": "Menaruh (di atas sesuatu), menambahkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -17598,7 +17598,7 @@
   "bab": 24,
   "kata": "煮る",
   "kana": "にる",
-  "arti": "Me nggodok; me rebus",
+  "arti": "Me rebus, me nggodok",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -17723,7 +17723,7 @@
   "bab": 24,
   "kata": "本物",
   "kana": "ほんもの",
-  "arti": "Asli; autentik",
+  "arti": "Autentik, asli",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -17736,7 +17736,7 @@
   "bab": 24,
   "kata": "量",
   "kana": "りょう",
-  "arti": "Jumlah; porsi",
+  "arti": "Porsi, jumlah",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -17749,7 +17749,7 @@
   "bab": 24,
   "kata": "彼女",
   "kana": "かのじょ",
-  "arti": "Pacar; kekasih (perempuan)",
+  "arti": "Kekasih (perempuan), pacar",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -17801,7 +17801,7 @@
   "bab": 24,
   "kata": "おれ",
   "kana": "おれ",
-  "arti": "Aku (umumnya digunakan pria)",
+  "arti": "Aku (umumnya dipakai pria)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -17853,7 +17853,7 @@
   "bab": 24,
   "kata": "このあたり",
   "kana": "このあたり",
-  "arti": "Sekitar; dekat sini",
+  "arti": "Dekat sini, sekitar",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -17957,7 +17957,7 @@
   "bab": 24,
   "kata": "皮（トマトの皮）",
   "kana": "かわ（トマトのかわ）",
-  "arti": "Kulit (cth: kulit tomat)",
+  "arti": "Kulit (misal: kulit tomat)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -18022,7 +18022,7 @@
   "bab": 24,
   "kata": "調味料",
   "kana": "ちょうみりょう",
-  "arti": "Bumbu; rempah",
+  "arti": "Rempah, bumbu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -18191,7 +18191,7 @@
   "bab": 24,
   "kata": "中国",
   "kana": "ちゅうごく",
-  "arti": "Cina; Tiongkok",
+  "arti": "Tiongkok, cina",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -18217,7 +18217,7 @@
   "bab": 24,
   "kata": "小麦粉",
   "kana": "こむぎこ",
-  "arti": "Tepung gandum; tepung terigu",
+  "arti": "Tepung terigu, tepung gandum",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -18256,7 +18256,7 @@
   "bab": 24,
   "kata": "〜屋（定食屋）",
   "kana": "〜や（ていしょくや）",
-  "arti": "〜 toko / restoran (cth: restoran yang khusus menyediakan menu paket khas Jepang)",
+  "arti": "… toko / restoran (misal: restoran yang khusus menyediakan menu paket khas Jepang)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -18438,7 +18438,7 @@
   "bab": 24,
   "kata": "〜など",
   "kana": "〜など",
-  "arti": "〜 dan lain-lain",
+  "arti": "… dan lain-lain",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -18491,7 +18491,7 @@
   "bab": 25,
   "kata": "道に迷う",
   "kana": "みちにまよう",
-  "arti": "Tersesat di jalan; salah jalan",
+  "arti": "Salah jalan, tersesat di jalan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -18533,7 +18533,7 @@
   "bab": 25,
   "kata": "始める",
   "kana": "はじめる",
-  "arti": "Mulai; memulai",
+  "arti": "Memulai, mulai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -18869,7 +18869,7 @@
   "bab": 25,
   "kata": "受付",
   "kana": "うけつけ",
-  "arti": "Resepsionis; meja informasi",
+  "arti": "Meja informasi, resepsionis",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -18921,7 +18921,7 @@
   "bab": 25,
   "kata": "〜前（30分前）",
   "kana": "〜まえ（さんじゅっぷんまえ）",
-  "arti": "〜 sebelum (30 menit sebelum)",
+  "arti": "… sebelum (30 menit sebelum)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -18986,7 +18986,7 @@
   "bab": 25,
   "kata": "だいじょうぶ（な）",
   "kana": "だいじょうぶ（な）",
-  "arti": "Bisa; oke",
+  "arti": "Oke, bisa",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -19014,7 +19014,7 @@
   "bab": 25,
   "kata": "そうですね",
   "kana": "そうですね",
-  "arti": "Ya, benar; Saya setuju (digunakan ketika pembicara setuju dengan ucapan lawan bicaranya)",
+  "arti": "Ya, benar, saya setuju (dipakai saat pembicara setuju dengan ucapan lawan bicaranya)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -19123,7 +19123,7 @@
   "bab": 25,
   "kata": "それ、何ですか？",
   "kana": "それ、なんですか？",
-  "arti": "Apa itu? (Ungkapan konfirmasi yang digunakan untuk bertanya sebaliknya kepada pembicara ketika kita tidak memahami apa yang diucapkan olehnya)",
+  "arti": "Apa itu? (Ungkapan konfirmasi yang dipakai untuk bertanya sebaliknya kepada pembicara saat kita tidak memahami apa yang diucapkan olehnya)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -19164,7 +19164,7 @@
   "bab": 26,
   "kata": "油を差す",
   "kana": "あぶらをさす",
-  "arti": "Meminyaki; mengolesi minyak",
+  "arti": "Mengolesi minyak, meminyaki",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -19206,7 +19206,7 @@
   "bab": 26,
   "kata": "洗う",
   "kana": "あらう",
-  "arti": "Membasuh; mencuci",
+  "arti": "Mencuci, membasuh",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -19234,7 +19234,7 @@
   "bab": 26,
   "kata": "助かる",
   "kana": "たすかる",
-  "arti": "Terbantu; tertolong",
+  "arti": "Tertolong, terbantu",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -19248,7 +19248,7 @@
   "bab": 26,
   "kata": "暮らす",
   "kana": "くらす",
-  "arti": "Hidup; tinggal",
+  "arti": "Tinggal, hidup",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -19262,7 +19262,7 @@
   "bab": 26,
   "kata": "落ちる（汚れが落ちる）",
   "kana": "おちる（よごれがおちる）",
-  "arti": "Hilang (cth: nodanya hilang)",
+  "arti": "Hilang (misal: nodanya hilang)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -19386,7 +19386,7 @@
   "bab": 26,
   "kata": "香典袋",
   "kana": "こうでんぶくろ",
-  "arti": "Amplop untuk uang duka / belasungkawa",
+  "arti": "Belasungkawa, amplop untuk uang duka",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19438,7 +19438,7 @@
   "bab": 26,
   "kata": "理髪店",
   "kana": "りはつてん",
-  "arti": "Barbershop; layanan pangkas rambut",
+  "arti": "Layanan pangkas rambut, barbershop",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19451,7 +19451,7 @@
   "bab": 26,
   "kata": "床屋",
   "kana": "とこや",
-  "arti": "Barbershop; layanan pangkas rambut",
+  "arti": "Layanan pangkas rambut, barbershop",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19529,7 +19529,7 @@
   "bab": 26,
   "kata": "携帯ショップ",
   "kana": "けいたいショップ",
-  "arti": "Pusat penjualan ponsel / handphone",
+  "arti": "Handphone, pusat penjualan ponsel",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19555,7 +19555,7 @@
   "bab": 26,
   "kata": "リサイクルショップ",
   "kana": "リサイクルショップ",
-  "arti": "Layanan recycle / daur ulang",
+  "arti": "Daur ulang, layanan recycle",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19672,7 +19672,7 @@
   "bab": 26,
   "kata": "キャッシュカード",
   "kana": "キャッシュカード",
-  "arti": "Kartu ATM; kartu debet",
+  "arti": "Kartu debet, kartu ATM",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19711,7 +19711,7 @@
   "bab": 26,
   "kata": "〜桁（4桁）",
   "kana": "〜けた（よんけた）",
-  "arti": "〜 digit (cth: 4 digit)",
+  "arti": "… digit (misal: 4 digit)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19737,7 +19737,7 @@
   "bab": 26,
   "kata": "金額",
   "kana": "きんがく",
-  "arti": "Besaran; nominal uang",
+  "arti": "Nominal uang, besaran",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19750,7 +19750,7 @@
   "bab": 26,
   "kata": "〜円札（1万円札）",
   "kana": "〜えんさつ（いちまんえんさつ）",
-  "arti": "Uang pecahan 〜 yen (cth: uang pecahan 10. 000 yen)",
+  "arti": "Uang pecahan … yen (misal: uang pecahan 10. 000 yen)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19802,7 +19802,7 @@
   "bab": 26,
   "kata": "窓口",
   "kana": "まどぐち",
-  "arti": "Loket; konter",
+  "arti": "Konter, loket",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19841,7 +19841,7 @@
   "bab": 26,
   "kata": "〜mm",
   "kana": "〜ミリ",
-  "arti": "〜 milimeter",
+  "arti": "… milimeter",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19919,7 +19919,7 @@
   "bab": 26,
   "kata": "洗面台",
   "kana": "せんめんだい",
-  "arti": "Wastafel; bak cuci rambut",
+  "arti": "Bak cuci rambut, wastafel",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19958,7 +19958,7 @@
   "bab": 26,
   "kata": "シャンプー台",
   "kana": "シャンプーだい",
-  "arti": "Tempat mencuci rambut; tempat sampo",
+  "arti": "Tempat sampo, tempat mencuci rambut",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -19984,7 +19984,7 @@
   "bab": 26,
   "kata": "外国人",
   "kana": "がいこくじん",
-  "arti": "Penduduk asing; orang asing",
+  "arti": "Orang asing, penduduk asing",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20023,7 +20023,7 @@
   "bab": 26,
   "kata": "通訳",
   "kana": "つうやく",
-  "arti": "Penerjemah lisan; alih bahasa",
+  "arti": "Alih bahasa, penerjemah lisan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20062,7 +20062,7 @@
   "bab": 26,
   "kata": "交流イベント",
   "kana": "こうりゅうイベント",
-  "arti": "Acara / kegiatan sosial",
+  "arti": "Kegiatan sosial, acara",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20153,7 +20153,7 @@
   "bab": 26,
   "kata": "ついでに",
   "kana": "ついでに",
-  "arti": "Sekalian; sekaligus",
+  "arti": "Sekaligus, sekalian",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -20231,7 +20231,7 @@
   "bab": 26,
   "kata": "〜による",
   "kana": "〜による",
-  "arti": "Dengan 〜 / menggunakan 〜 (cth: konsultasi menggunakan bahasa asing)",
+  "arti": "Dengan … / menggunakan … (misal: konsultasi menggunakan bahasa asing)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -20244,7 +20244,7 @@
   "bab": 26,
   "kata": "ほかにも",
   "kana": "ほかにも",
-  "arti": "Ada juga / selain itu",
+  "arti": "Selain itu, ada juga",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -20298,7 +20298,7 @@
   "bab": 27,
   "kata": "濁る（水が濁る）",
   "kana": "にごる（みずがにごる）",
-  "arti": "Keruh (cth: airnya keruh)",
+  "arti": "Keruh (misal: airnya keruh)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -20354,7 +20354,7 @@
   "bab": 27,
   "kata": "出る（水が出る）",
   "kana": "でる（みずがでる）",
-  "arti": "Mengalir (cth: air mengalir)",
+  "arti": "Mengalir (misal: air mengalir)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -20410,7 +20410,7 @@
   "bab": 27,
   "kata": "延期する",
   "kana": "えんきする",
-  "arti": "Ditunda; diundur",
+  "arti": "Diundur, ditunda",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -20466,7 +20466,7 @@
   "bab": 27,
   "kata": "見学（する）",
   "kana": "けんがくする",
-  "arti": "Men gamati; mengobservasi; meninjau",
+  "arti": "Mengobservasi, meninjau, men gamati",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -20480,7 +20480,7 @@
   "bab": 27,
   "kata": "〜たち（娘たち）",
   "kana": "〜たち（むすめたち）",
-  "arti": "Pengungkapan jamak dari orang / manusia (cth: putri-putriku)",
+  "arti": "Pengungkapan jamak dari orang / manusia (misal: putri-putriku)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20610,7 +20610,7 @@
   "bab": 27,
   "kata": "条件",
   "kana": "じょうけん",
-  "arti": "Kondisi; syarat",
+  "arti": "Syarat, kondisi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20662,7 +20662,7 @@
   "bab": 27,
   "kata": "希望",
   "kana": "きぼう",
-  "arti": "Harapan; keinginan",
+  "arti": "Keinginan, harapan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20714,7 +20714,7 @@
   "bab": 27,
   "kata": "点検",
   "kana": "てんけん",
-  "arti": "Inspeksi; pengecekan",
+  "arti": "Pengecekan, inspeksi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20844,7 +20844,7 @@
   "bab": 27,
   "kata": "間（14時から15時の間）",
   "kana": "あいだ（じゅうよじからじゅうごじのあいだ）",
-  "arti": "Antara (cth: antara pukul 14:00 - 15:00)",
+  "arti": "Antara (misal: antara pukul 14:00 - 15:00)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20883,7 +20883,7 @@
   "bab": 27,
   "kata": "〜回目（2回目）",
   "kana": "〜かいめ（にかいめ）",
-  "arti": "(yang) ke 〜 (cth: yang ke-2 / kedua)",
+  "arti": "(yang) ke … (misal: yang ke-2 / kedua)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -20922,7 +20922,7 @@
   "bab": 27,
   "kata": "販売会",
   "kana": "はんばいかい",
-  "arti": "Acara pemasaran / penjualan",
+  "arti": "Penjualan, acara pemasaran",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21013,7 +21013,7 @@
   "bab": 27,
   "kata": "公民館",
   "kana": "こうみんかん",
-  "arti": "Pusat / aula komunitas lokal",
+  "arti": "Aula komunitas lokal, pusat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21039,7 +21039,7 @@
   "bab": 27,
   "kata": "販売中",
   "kana": "はんばいちゅう",
-  "arti": "Sedang dijual; dalam masa penjualan",
+  "arti": "Dalam masa penjualan, sedang dijual",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21143,7 +21143,7 @@
   "bab": 27,
   "kata": "親切（な）",
   "kana": "しんせつ（な）",
-  "arti": "Ramah; baik hati",
+  "arti": "Baik hati, ramah",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -21156,7 +21156,7 @@
   "bab": 27,
   "kata": "〜だけ",
   "kana": "〜だけ",
-  "arti": "Hanya 〜",
+  "arti": "Hanya …",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -21169,7 +21169,7 @@
   "bab": 27,
   "kata": "〜において",
   "kana": "〜において",
-  "arti": "Di 〜",
+  "arti": "Di …",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -21182,7 +21182,7 @@
   "bab": 27,
   "kata": "〜について",
   "kana": "〜について",
-  "arti": "Tentang; mengenai",
+  "arti": "Mengenai, tentang",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -21195,7 +21195,7 @@
   "bab": 27,
   "kata": "〜に合わせて",
   "kana": "〜にあわせて",
-  "arti": "Mengikuti 〜 (cth: mengikuti iringan musik)",
+  "arti": "Mengikuti … (misal: mengikuti iringan musik)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -21263,7 +21263,7 @@
   "bab": 28,
   "kata": "描く",
   "kana": "かく",
-  "arti": "Menggambar; melukis",
+  "arti": "Melukis, menggambar",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -21291,7 +21291,7 @@
   "bab": 28,
   "kata": "参加する",
   "kana": "さんかする",
-  "arti": "Ikut serta; berpartisipasi",
+  "arti": "Berpartisipasi, ikut serta",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -21305,7 +21305,7 @@
   "bab": 28,
   "kata": "もの（おいしいもの）",
   "kana": "もの（おいしいもの）",
-  "arti": "Makanan; sesuatu (yang enak)",
+  "arti": "Sesuatu (yang enak), makanan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21357,7 +21357,7 @@
   "bab": 28,
   "kata": "おしゃべり",
   "kana": "おしゃべり",
-  "arti": "Bincang-bincang; obrolan",
+  "arti": "Obrolan, bincang-bincang",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21370,7 +21370,7 @@
   "bab": 28,
   "kata": "こと（好きなこと）",
   "kana": "こと（すきなこと）",
-  "arti": "Hal; sesuatu (cth: hal yang disukai)",
+  "arti": "Sesuatu (misal: hal yang disukai), hal",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21396,7 +21396,7 @@
   "bab": 28,
   "kata": "野球",
   "kana": "やきゅう",
-  "arti": "Bisbol; kasti",
+  "arti": "Kasti, bisbol",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21474,7 +21474,7 @@
   "bab": 28,
   "kata": "そのあと",
   "kana": "そのあと",
-  "arti": "Setelah itu; kemudian",
+  "arti": "Kemudian, setelah itu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21487,7 +21487,7 @@
   "bab": 28,
   "kata": "ぼく",
   "kana": "ぼく",
-  "arti": "Aku (umumnya digunakan oleh laki-laki)",
+  "arti": "Aku (umumnya dipakai oleh laki-laki)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21539,7 +21539,7 @@
   "bab": 28,
   "kata": "〜語（中国語）",
   "kana": "〜ご（ちゅうごくご）",
-  "arti": "Bahasa 〜 (bahasa Mandarin)",
+  "arti": "Bahasa … (bahasa Mandarin)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21565,7 +21565,7 @@
   "bab": 28,
   "kata": "〜人（フィリピン人）",
   "kana": "〜じん（フィリピンじん）",
-  "arti": "Orang 〜 (orang Filipina)",
+  "arti": "Orang … (orang Filipina)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21578,7 +21578,7 @@
   "bab": 28,
   "kata": "〜人",
   "kana": "〜にん",
-  "arti": "〜 orang",
+  "arti": "… orang",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21773,7 +21773,7 @@
   "bab": 28,
   "kata": "第〜（第3木曜日）",
   "kana": "だい〜（だいさんもくようび）",
-  "arti": "Ke~ (menyatakan urutan ke-1, ke-2, ke-3 dan seterusnya. Misalnya: hari Kamis ke-3 (ketiga) setiap bulannya)",
+  "arti": "Ke… (menyatakan urutan ke-1, ke-2, ke-3 dan seterusnya. Misalnya: hari Kamis ke-3 (ketiga) setiap bulannya)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21825,7 +21825,7 @@
   "bab": 28,
   "kata": "〜代（テキスト代）",
   "kana": "〜だい（テキストだい）",
-  "arti": "Biaya 〜 (biaya buku)",
+  "arti": "Biaya … (biaya buku)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21890,7 +21890,7 @@
   "bab": 28,
   "kata": "クラス",
   "kana": "クラス",
-  "arti": "Kelas; kursus",
+  "arti": "Kursus, kelas",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21929,7 +21929,7 @@
   "bab": 28,
   "kata": "週",
   "kana": "しゅう",
-  "arti": "Pekan; minggu",
+  "arti": "Minggu, pekan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21955,7 +21955,7 @@
   "bab": 28,
   "kata": "〜回（１回）",
   "kana": "〜かい（いっかい",
-  "arti": "〜 kali (satu kali)",
+  "arti": "… kali (satu kali)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -21994,7 +21994,7 @@
   "bab": 28,
   "kata": "意味",
   "kana": "いみ",
-  "arti": "Arti; makna",
+  "arti": "Makna, arti",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22047,7 +22047,7 @@
   "bab": 28,
   "kata": "上手（な）",
   "kana": "じょうず（な）",
-  "arti": "Mahir; pandai",
+  "arti": "Pandai, mahir",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -22060,7 +22060,7 @@
   "bab": 28,
   "kata": "下手（な）",
   "kana": "へた（な）",
-  "arti": "Tidak pandai; tidak mahir",
+  "arti": "Tidak mahir, tidak pandai",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -22151,7 +22151,7 @@
   "bab": 28,
   "kata": "前に",
   "kana": "まえに",
-  "arti": "Sebelum; sebelumnya",
+  "arti": "Sebelumnya, sebelum",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -22164,7 +22164,7 @@
   "bab": 28,
   "kata": "〜の？",
   "kana": "〜の？",
-  "arti": "(bentuk ungkapan pertanyaan yang digunakan dalam percakapan)",
+  "arti": "(bentuk ungkapan pertanyaan yang dipakai dalam percakapan)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -22300,7 +22300,7 @@
   "bab": 29,
   "kata": "ぶつける",
   "kana": "ぶつける",
-  "arti": "Terantuk; terbentur; menabrak",
+  "arti": "Terbentur, menabrak, terantuk",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -22314,7 +22314,7 @@
   "bab": 29,
   "kata": "下げる（熱を下げる）",
   "kana": "さげる（ねつをさげる）",
-  "arti": "Menurunkan (contoh: menurunkan demam)",
+  "arti": "Menurunkan (misal: menurunkan demam)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -22342,7 +22342,7 @@
   "bab": 29,
   "kata": "間をあける",
   "kana": "あいだをあける",
-  "arti": "Berselang; memberi jarak antar waktu",
+  "arti": "Memberi jarak antar waktu, berselang",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -22398,7 +22398,7 @@
   "bab": 29,
   "kata": "がまんする",
   "kana": "がまんする",
-  "arti": "Bertahan; menahan diri",
+  "arti": "Menahan diri, bertahan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -22412,7 +22412,7 @@
   "bab": 29,
   "kata": "運転する",
   "kana": "うんてんする",
-  "arti": "Berkendara; mengemudi",
+  "arti": "Mengemudi, berkendara",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -22531,7 +22531,7 @@
   "bab": 29,
   "kata": "吐き気",
   "kana": "はきけ",
-  "arti": "Mual; rasa ingin muntah",
+  "arti": "Rasa ingin muntah, mual",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22557,7 +22557,7 @@
   "bab": 29,
   "kata": "おととい",
   "kana": "おととい",
-  "arti": "Kemarin lusa; 2 hari lalu",
+  "arti": "2 hari lalu, kemarin lusa",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22583,7 +22583,7 @@
   "bab": 29,
   "kata": "〜週間（1週間）",
   "kana": "〜しゅうかん（いっしゅうかん）",
-  "arti": "〜 minggu / pekan (seminggu / sepekan)",
+  "arti": "… minggu / pekan (seminggu / sepekan)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22622,7 +22622,7 @@
   "bab": 29,
   "kata": "問診票",
   "kana": "もんしんひょう",
-  "arti": "Kuesioner; daftar pertanyaan (seputar pemeriksaan)",
+  "arti": "Daftar pertanyaan (seputar pemeriksaan), kuesioner",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22687,7 +22687,7 @@
   "bab": 29,
   "kata": "〜度〜分（38度5分）",
   "kana": "〜ど〜ぶ（さんじゅう△はちどごぶ）",
-  "arti": "〜 derajat (38,5 derajat)",
+  "arti": "… derajat (38,5 derajat)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22752,7 +22752,7 @@
   "bab": 29,
   "kata": "フリガナ",
   "kana": "フリガナ",
-  "arti": "Cara baca dalam huruf Hiragana / Katakana",
+  "arti": "Katakana, cara baca dalam huruf Hiragana",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22830,7 +22830,7 @@
   "bab": 29,
   "kata": "〜以上（38度5分以上）",
   "kana": "〜いじょう（さんじゅう△はちどごぶいじょう）",
-  "arti": "〜 atau lebih (38,5 derajat atau lebih)",
+  "arti": "… atau lebih (38,5 derajat atau lebih)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22869,7 +22869,7 @@
   "bab": 29,
   "kata": "解熱剤",
   "kana": "げねつざい",
-  "arti": "Obat penurun panas / demam",
+  "arti": "Demam, obat penurun panas",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -22973,7 +22973,7 @@
   "bab": 29,
   "kata": "かぜ薬",
   "kana": "かぜぐすり",
-  "arti": "Obat flu; obat pilek",
+  "arti": "Obat pilek, obat flu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23025,7 +23025,7 @@
   "bab": 29,
   "kata": "やわらかい",
   "kana": "やわらかい",
-  "arti": "Empuk; lunak",
+  "arti": "Lunak, empuk",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -23038,7 +23038,7 @@
   "bab": 29,
   "kata": "つらい",
   "kana": "つらい",
-  "arti": "Merasa berat; payah",
+  "arti": "Payah, merasa berat",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -23077,7 +23077,7 @@
   "bab": 29,
   "kata": "こう",
   "kana": "こう",
-  "arti": "Begini; seperti ini",
+  "arti": "Seperti ini, begini",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -23117,7 +23117,7 @@
   "bab": 29,
   "kata": "どうしましたか？",
   "kana": "どうしましたか？",
-  "arti": "Kenapa?; Ada masalah apa?",
+  "arti": "Ada masalah apa?, kenapa?",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -23143,7 +23143,7 @@
   "bab": 29,
   "kata": "がまんできない",
   "kana": "がまんできない",
-  "arti": "Tidak mampu bertahan; menahan diri",
+  "arti": "Menahan diri, tidak mampu bertahan",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -23170,7 +23170,7 @@
   "bab": 30,
   "kata": "預ける",
   "kana": "あずける",
-  "arti": "Menitipkan; menyimpan",
+  "arti": "Menyimpan, menitipkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -23316,7 +23316,7 @@
   "bab": 30,
   "kata": "汚れ",
   "kana": "よごれ",
-  "arti": "Bercak; noda",
+  "arti": "Noda, bercak",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23329,7 +23329,7 @@
   "bab": 30,
   "kata": "〜込み（送料込み）",
   "kana": "〜こみ（そうりょうこみ）",
-  "arti": "Termasuk 〜 (cth: termasuk ongkos kirim)",
+  "arti": "Termasuk … (misal: termasuk ongkos kirim)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23355,7 +23355,7 @@
   "bab": 30,
   "kata": "消費税",
   "kana": "しょうひぜい",
-  "arti": "Pajak konsumen; pajak konsumsi",
+  "arti": "Pajak konsumsi, pajak konsumen",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23368,7 +23368,7 @@
   "bab": 30,
   "kata": "〜抜き（消費税抜き）",
   "kana": "〜ぬき（しょうひぜい△ぬき）",
-  "arti": "Tanpa 〜 (cth: tanpa pajak konsum e n)",
+  "arti": "Tanpa … (misal: tanpa pajak konsum e n)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23381,7 +23381,7 @@
   "bab": 30,
   "kata": "〜引き（2000円引き）",
   "kana": "〜びき（にせんえんびき）",
-  "arti": "Diskon 〜 (cth: diskon sebesar 2.000 yen)",
+  "arti": "Diskon … (misal: diskon sebesar 2.000 yen)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23433,7 +23433,7 @@
   "bab": 30,
   "kata": "着払い",
   "kana": "ちゃくばらい",
-  "arti": "Cashondelivery (COD); pembayaran oleh penerima paket",
+  "arti": "Pembayaran oleh penerima paket, cashondelivery (COD)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23446,7 +23446,7 @@
   "bab": 30,
   "kata": "元払い",
   "kana": "もとばらい",
-  "arti": "Pembayaran di muka; pembayaran oleh pengirim paket",
+  "arti": "Pembayaran oleh pengirim paket, pembayaran di muka",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23511,7 +23511,7 @@
   "bab": 30,
   "kata": "簡単（な）",
   "kana": "かんたん（な）",
-  "arti": "Mudah; gampang",
+  "arti": "Gampang, mudah",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -23538,7 +23538,7 @@
   "bab": 31,
   "kata": "なる（休みになる）",
   "kana": "なる（やすみになる）",
-  "arti": "Menjadi (cth: menjadi hari libur)",
+  "arti": "Menjadi (misal: menjadi hari libur)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -23749,7 +23749,7 @@
   "bab": 31,
   "kata": "〜度（40度）",
   "kana": "〜ど（よんじゅうど）",
-  "arti": "〜 derajat (40 derajat)",
+  "arti": "… derajat (40 derajat)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23827,7 +23827,7 @@
   "bab": 31,
   "kata": "〜フェア（北海道フェア）",
   "kana": "〜フェア（ほっかいどうフェア）",
-  "arti": "〜 fair; pameran; pekan raya 〜 (cth: HokkaidoFair)",
+  "arti": "Pameran, pekan raya … (misal: HokkaidoFair), … fair",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23840,7 +23840,7 @@
   "bab": 31,
   "kata": "海の幸",
   "kana": "うみのさち",
-  "arti": "Boga bahari; makanan / hidangan laut",
+  "arti": "Makanan / hidangan laut, boga bahari",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23853,7 +23853,7 @@
   "bab": 31,
   "kata": "スイーツ",
   "kana": "スイーツ",
-  "arti": "Aneka makanan / camilan manis",
+  "arti": "Camilan manis, aneka makanan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23866,7 +23866,7 @@
   "bab": 31,
   "kata": "秋の味覚",
   "kana": "あきのみかく",
-  "arti": "Makanan / masakan khas musim gugur",
+  "arti": "Masakan khas musim gugur, makanan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -23918,7 +23918,7 @@
   "bab": 31,
   "kata": "蒸し暑い",
   "kana": "むしあつい",
-  "arti": "Panas dan pengap / gerah",
+  "arti": "Gerah, panas dan pengap",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -23970,7 +23970,7 @@
   "bab": 31,
   "kata": "ずっと",
   "kana": "ずっと",
-  "arti": "Sepanjang waktu; terus menerus",
+  "arti": "Terus menerus, sepanjang waktu",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -23996,7 +23996,7 @@
   "bab": 31,
   "kata": "どの",
   "kana": "どの",
-  "arti": "Yang mana 〜 (lebih dari tiga)",
+  "arti": "Yang mana … (lebih dari tiga)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -24009,7 +24009,7 @@
   "bab": 31,
   "kata": "〜よね",
   "kana": "〜よね",
-  "arti": "~ya, kan? (akhiran kalimat yang digunakan untuk memastikan bahwa lawan bicara berpendapat sama dengan pembicara)",
+  "arti": "…ya, kan? (akhiran kalimat yang dipakai untuk memastikan bahwa lawan bicara berpendapat sama dengan pembicara)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -24064,7 +24064,7 @@
   "bab": 32,
   "kata": "休む",
   "kana": "やすむ",
-  "arti": "Cuti; tidak masuk kerja; libur",
+  "arti": "Tidak masuk kerja, libur, cuti",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -24078,7 +24078,7 @@
   "bab": 32,
   "kata": "吸う（たばこを吸う）",
   "kana": "すう（たばこをすう）",
-  "arti": "Merokok; mengisap (rokok)",
+  "arti": "Mengisap (rokok), merokok",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -24134,7 +24134,7 @@
   "bab": 32,
   "kata": "出す",
   "kana": "だす",
-  "arti": "Mengumpulkan; menyerahkan",
+  "arti": "Menyerahkan, mengumpulkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -24232,7 +24232,7 @@
   "bab": 32,
   "kata": "休憩（する）",
   "kana": "きゅうけい（する）",
-  "arti": "Rehat; istirahat sejenak",
+  "arti": "Istirahat sejenak, rehat",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -24259,7 +24259,7 @@
   "bab": 32,
   "kata": "お祈り",
   "kana": "おいのり",
-  "arti": "Sembahyang; doa",
+  "arti": "Doa, sembahyang",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -24337,7 +24337,7 @@
   "bab": 32,
   "kata": "所属",
   "kana": "しょぞく",
-  "arti": "Tempat kerja; bagian; divisi",
+  "arti": "Bagian, divisi, tempat kerja",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -24428,7 +24428,7 @@
   "bab": 32,
   "kata": "〜中（休み中）",
   "kana": "〜ちゅう（やすみちゅう）",
-  "arti": "Sedang 〜 (sedang cuti)",
+  "arti": "Sedang … (sedang cuti)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -24467,7 +24467,7 @@
   "bab": 32,
   "kata": "ルール",
   "kana": "ルール",
-  "arti": "Peraturan; aturan",
+  "arti": "Aturan, peraturan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -24480,7 +24480,7 @@
   "bab": 32,
   "kata": "貼り紙",
   "kana": "はりがみ",
-  "arti": "Tanda; petunjuk",
+  "arti": "Petunjuk, tanda",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -24506,7 +24506,7 @@
   "bab": 32,
   "kata": "これから",
   "kana": "これから",
-  "arti": "Sekarang; setelah ini",
+  "arti": "Setelah ini, sekarang",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -24558,7 +24558,7 @@
   "bab": 32,
   "kata": "できたら",
   "kana": "できたら",
-  "arti": "Kalau memungkinkan; kalau bisa",
+  "arti": "Kalau bisa, kalau memungkinkan",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -24571,7 +24571,7 @@
   "bab": 32,
   "kata": "で",
   "kana": "で",
-  "arti": "Maka; jadi; oleh karena itu (bentuk informal untuk mengatakan それで)",
+  "arti": "Maka, jadi, oleh karena itu (bentuk informal untuk mengatakan それで)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -24623,7 +24623,7 @@
   "bab": 33,
   "kata": "〜になる（1年になる）",
   "kana": "〜になる（いちねんになる）",
-  "arti": "Sudah 〜 tahun/bulan (Sudah setahun saya di Jepang.)",
+  "arti": "Sudah … tahun/bulan (Sudah setahun saya di Jepang.)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -24637,7 +24637,7 @@
   "bab": 33,
   "kata": "通う",
   "kana": "かよう",
-  "arti": "Pergi; menjalani pendidikan (sekolah)",
+  "arti": "Menjalani pendidikan (sekolah), pergi",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -24784,7 +24784,7 @@
   "bab": 33,
   "kata": "〜か月",
   "kana": "〜かげつ",
-  "arti": "〜 bulan",
+  "arti": "… bulan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -25136,7 +25136,7 @@
   "bab": 33,
   "kata": "ちょうど",
   "kana": "ちょうど",
-  "arti": "Pas; tepat",
+  "arti": "Tepat, pas",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -25301,7 +25301,7 @@
   "bab": 34,
   "kata": "息子",
   "kana": "むすこ",
-  "arti": "Putra; anak laki-laki",
+  "arti": "Anak laki-laki, putra",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -25379,7 +25379,7 @@
   "bab": 34,
   "kata": "写真集",
   "kana": "しゃしんしゅう",
-  "arti": "Album foto; kumpulan foto",
+  "arti": "Kumpulan foto, album foto",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -25392,7 +25392,7 @@
   "bab": 34,
   "kata": "飾り",
   "kana": "かざり",
-  "arti": "Dekorasi; hiasan",
+  "arti": "Hiasan, dekorasi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -25522,7 +25522,7 @@
   "bab": 34,
   "kata": "お宅",
   "kana": "おたく",
-  "arti": "Rumah; kediaman",
+  "arti": "Kediaman, rumah",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -25548,7 +25548,7 @@
   "bab": 34,
   "kata": "悪い",
   "kana": "わるい",
-  "arti": "Buruk; jahat",
+  "arti": "Jahat, buruk",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -25587,7 +25587,7 @@
   "bab": 34,
   "kata": "よろしくお伝えください",
   "kana": "よろしくおつたえください",
-  "arti": "Tolong sampaikan salam saya.",
+  "arti": "Mohon sampaikan salam saya.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -25665,7 +25665,7 @@
   "bab": 34,
   "kata": "〜といいます",
   "kana": "〜といいます",
-  "arti": "Disebut~; dinamakan~",
+  "arti": "Dinamakan…, disebut…",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -25678,7 +25678,7 @@
   "bab": 34,
   "kata": "いいでしょう？",
   "kana": "いいでしょう？",
-  "arti": "Bagus / indah, kan?",
+  "arti": "Indah, kan?, bagus",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -25691,7 +25691,7 @@
   "bab": 35,
   "kata": "曲がる",
   "kana": "まがる",
-  "arti": "Belok; berbelok",
+  "arti": "Berbelok, belok",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -25763,7 +25763,7 @@
   "bab": 35,
   "kata": "横断歩道",
   "kana": "おうだんほどう",
-  "arti": "Penyeberangan pejalan kaki; zebracross",
+  "arti": "Zebracross, penyeberangan pejalan kaki",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -25867,7 +25867,7 @@
   "bab": 35,
   "kata": "〜つ目",
   "kana": "〜つめ",
-  "arti": "Yang~ (menyatakan urutan; angka)",
+  "arti": "Yang… (menyatakan urutan; angka)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -25906,7 +25906,7 @@
   "bab": 35,
   "kata": "バス停",
   "kana": "バスてい",
-  "arti": "Pemberhentian bus; halte bus",
+  "arti": "Halte bus, pemberhentian bus",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -26023,7 +26023,7 @@
   "bab": 35,
   "kata": "〜町（小島町）",
   "kana": "〜ちょう（こじまちょう）",
-  "arti": "Kota~ (pembagian geografis dalam suatu distrik, mis. Kojima-cho / Kota Kojima)",
+  "arti": "Kota… (pembagian geografis dalam suatu distrik, mis. Kojima-cho / Kota Kojima)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -26179,7 +26179,7 @@
   "bab": 36,
   "kata": "持って行く",
   "kana": "もっていく",
-  "arti": "Membawa; pergi dengan membawa~",
+  "arti": "Pergi dengan membawa…, membawa",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -26305,7 +26305,7 @@
   "bab": 36,
   "kata": "とれる",
   "kana": "とれる",
-  "arti": "Petik; memetik",
+  "arti": "Memetik, petik",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -26347,7 +26347,7 @@
   "bab": 36,
   "kata": "食べられる",
   "kana": "たべられる",
-  "arti": "Dapat memakan; dapat mengonsumsi",
+  "arti": "Dapat mengonsumsi, dapat memakan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -26444,7 +26444,7 @@
   "bab": 36,
   "kata": "フードコート",
   "kana": "フードコート",
-  "arti": "Foodcourt; pujasera (pusat jajanan serbaada)",
+  "arti": "Pujasera (pusat jajanan serbaada), foodcourt",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -26483,7 +26483,7 @@
   "bab": 36,
   "kata": "バーベキュー",
   "kana": "バーベキュー",
-  "arti": "Barbeku; BBQ",
+  "arti": "BBQ, barbeku",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -26548,7 +26548,7 @@
   "bab": 36,
   "kata": "シーフード",
   "kana": "シーフード",
-  "arti": "Makanan laut; seafood",
+  "arti": "Seafood, makanan laut",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -26587,7 +26587,7 @@
   "bab": 36,
   "kata": "ホタテ",
   "kana": "ホタテ",
-  "arti": "Kerang; simping",
+  "arti": "Simping, kerang",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -26652,7 +26652,7 @@
   "bab": 36,
   "kata": "ソフトドリンク",
   "kana": "ソフトドリンク",
-  "arti": "Softdrink; minuman ringan (tanpa alkohol)",
+  "arti": "Minuman ringan (tanpa alkohol), softdrink",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -26964,7 +26964,7 @@
   "bab": 36,
   "kata": "コーナー",
   "kana": "コーナー",
-  "arti": "Bagian; pojok",
+  "arti": "Pojok, bagian",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27354,7 +27354,7 @@
   "bab": 36,
   "kata": "ホット",
   "kana": "ホット",
-  "arti": "Hot; panas; hangat",
+  "arti": "Panas, hangat, hot",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27367,7 +27367,7 @@
   "bab": 36,
   "kata": "アイス",
   "kana": "アイス",
-  "arti": "Iced; dingin (menggunakan es)",
+  "arti": "Dingin (menggunakan es), iced",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27432,7 +27432,7 @@
   "bab": 36,
   "kata": "〜上（宗教上）",
   "kana": "〜じょう（しゅうきょうじょう）",
-  "arti": "Dalam hal~ (cth: karena (dalam hal) agama saya)",
+  "arti": "Dalam hal… (misal: karena (dalam hal) agama saya)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27510,7 +27510,7 @@
   "bab": 36,
   "kata": "会計／お会計",
   "kana": "かいけい",
-  "arti": "Kasir; pembayaran",
+  "arti": "Pembayaran, kasir",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27523,7 +27523,7 @@
   "bab": 36,
   "kata": "レジ",
   "kana": "レジ",
-  "arti": "Kasir; mesin kasir",
+  "arti": "Mesin kasir, kasir",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27549,7 +27549,7 @@
   "bab": 36,
   "kata": "〜名（2名）",
   "kana": "〜めい（にめい）",
-  "arti": "~ orang (cth: 2 orang)",
+  "arti": "… orang (misal: 2 orang)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27562,7 +27562,7 @@
   "bab": 36,
   "kata": "当店",
   "kana": "とうてん",
-  "arti": "Restoran kami; restoran ini",
+  "arti": "Restoran ini, restoran kami",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27640,7 +27640,7 @@
   "bab": 36,
   "kata": "次回",
   "kana": "じかい",
-  "arti": "Lain kali; kedatangan berikutnya",
+  "arti": "Kedatangan berikutnya, lain kali",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -27744,7 +27744,7 @@
   "bab": 36,
   "kata": "こい（味がこい）",
   "kana": "こい（あじがこい）",
-  "arti": "Kental; kuat (contoh: rasanya kental / kuat / kaya rasa)",
+  "arti": "Kental, kuat (misal: rasanya kental / kuat / kaya rasa)",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -27757,7 +27757,7 @@
   "bab": 36,
   "kata": "うすい（味がうすい）",
   "kana": "うすい",
-  "arti": "Hambar (contoh: rasanya hambar)",
+  "arti": "Hambar (misal: rasanya hambar)",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -27770,7 +27770,7 @@
   "bab": 36,
   "kata": "まずい",
   "kana": "まずい",
-  "arti": "Tidak enak; tidak lezat",
+  "arti": "Tidak lezat, tidak enak",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -27861,7 +27861,7 @@
   "bab": 36,
   "kata": "〜のみ（平日のみ）",
   "kana": "〜のみ（へいじつのみ）",
-  "arti": "Hanya ~ (cth: hanya pada hari kerja)",
+  "arti": "Hanya … (misal: hanya pada hari kerja)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -27926,7 +27926,7 @@
   "bab": 36,
   "kata": "お会計、お願いします",
   "kana": "おかいけい、おねがいします",
-  "arti": "Bisakah kami meminta bon / tagihannya?",
+  "arti": "Tagihannya?, bisakah kami meminta bon",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -27979,7 +27979,7 @@
   "bab": 37,
   "kata": "がんばる",
   "kana": "がんばる",
-  "arti": "Berusaha; bekerja keras",
+  "arti": "Bekerja keras, berusaha",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -27993,7 +27993,7 @@
   "bab": 37,
   "kata": "片付ける",
   "kana": "かたづける",
-  "arti": "Membereskan; merapikan",
+  "arti": "Merapikan, membereskan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28023,7 +28023,7 @@
   "bab": 37,
   "kata": "のんびりしている",
   "kana": "のんびりしている",
-  "arti": "Santai; bersantai",
+  "arti": "Bersantai, santai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28149,7 +28149,7 @@
   "bab": 37,
   "kata": "〜部（100部）",
   "kana": "〜ぶ（ひゃくぶ）",
-  "arti": "〜 eksemplar; lembar (contoh: 100 eksemplar; 100 lembar)",
+  "arti": "… eksemplar, lembar (misal: 100 eksemplar; 100 lembar)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -28205,7 +28205,7 @@
   "bab": 37,
   "kata": "主任",
   "kana": "しゅにん",
-  "arti": "Ketua; kepala",
+  "arti": "Kepala, ketua",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -28244,7 +28244,7 @@
   "bab": 37,
   "kata": "担当",
   "kana": "たんとう",
-  "arti": "Bertanggung jawab; penanggung jawab",
+  "arti": "Penanggung jawab, bertanggung jawab",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -28270,7 +28270,7 @@
   "bab": 37,
   "kata": "J-POP",
   "kana": "ジェーポップ",
-  "arti": "Musik pop Jepang; japanesepopmusic",
+  "arti": "Japanesepopmusic, musik pop Jepang",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -28309,7 +28309,7 @@
   "bab": 37,
   "kata": "〜までに",
   "kana": "〜までに",
-  "arti": "Sampai 〜",
+  "arti": "Sampai …",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -28350,7 +28350,7 @@
   "bab": 37,
   "kata": "〜でよかったら",
   "kana": "〜でよかったら",
-  "arti": "Jika~ berkenan / tidak masalah (cth: jika saya diperkenankan)",
+  "arti": "Jika… berkenan / tidak masalah (misal: jika saya diperkenankan)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -28376,7 +28376,7 @@
   "bab": 37,
   "kata": "来てください",
   "kana": "きてください",
-  "arti": "Tolong datang.",
+  "arti": "Mohon datang.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28390,7 +28390,7 @@
   "bab": 37,
   "kata": "電話してください",
   "kana": "でんわしてください",
-  "arti": "Tolong telepon; Tolong hubungi.",
+  "arti": "Mohon hubungi., mohon telepon",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28404,7 +28404,7 @@
   "bab": 37,
   "kata": "置いて（ください）",
   "kana": "おいて（ください）",
-  "arti": "(Tolong) letakkan.",
+  "arti": "(Mohon) letakkan.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28418,7 +28418,7 @@
   "bab": 37,
   "kata": "取って（ください）",
   "kana": "とって（ください）",
-  "arti": "(Tolong) ambilkan.",
+  "arti": "(Mohon) ambilkan.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28432,7 +28432,7 @@
   "bab": 37,
   "kata": "並べて（ください）",
   "kana": "ならべて（ください）",
-  "arti": "(Tolong) susun.",
+  "arti": "(Mohon) susun.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28446,7 +28446,7 @@
   "bab": 37,
   "kata": "片付けて（ください）",
   "kana": "かたづけて（ください）",
-  "arti": "(Tolong) rapikan.",
+  "arti": "(Mohon) rapikan.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28460,7 +28460,7 @@
   "bab": 37,
   "kata": "捨てて（ください）",
   "kana": "すてて（ください）",
-  "arti": "(Tolong) buang.",
+  "arti": "(Mohon) buang.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28474,7 +28474,7 @@
   "bab": 37,
   "kata": "持って来て（ください）",
   "kana": "もってきて（ください）",
-  "arti": "(Tolong) bawakan ke sini.",
+  "arti": "(Mohon) bawakan ke sini.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28488,7 +28488,7 @@
   "bab": 37,
   "kata": "持って行って",
   "kana": "もっていって",
-  "arti": "(Tolong) bawakan ke sana.",
+  "arti": "(Mohon) bawakan ke sana.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28502,7 +28502,7 @@
   "bab": 37,
   "kata": "閉めて（ください）",
   "kana": "しめて（ください）",
-  "arti": "(Tolong) tutup.",
+  "arti": "(Mohon) tutup.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28516,7 +28516,7 @@
   "bab": 37,
   "kata": "手伝って（ください）",
   "kana": "てつだって（ください）",
-  "arti": "(Tolong) bantu.",
+  "arti": "(Mohon) bantu.",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28585,7 +28585,7 @@
   "bab": 37,
   "kata": "がんばります",
   "kana": "がんばります",
-  "arti": "Saya akan berusaha / bekerja keras sebaik mungkin",
+  "arti": "Bekerja keras sebaik mungkin, saya akan berusaha",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -28640,7 +28640,7 @@
   "bab": 38,
   "kata": "走る",
   "kana": "はしる",
-  "arti": "Lari; berlari",
+  "arti": "Berlari, lari",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28682,7 +28682,7 @@
   "bab": 38,
   "kata": "飲みすぎる",
   "kana": "のみすぎる",
-  "arti": "Terlalu banyak minum; kebanyakan minum",
+  "arti": "Kebanyakan minum, terlalu banyak minum",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28710,7 +28710,7 @@
   "bab": 38,
   "kata": "気をつける",
   "kana": "きをつける",
-  "arti": "Berhati-hati; memperhatikan",
+  "arti": "Memperhatikan, berhati-hati",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28752,7 +28752,7 @@
   "bab": 38,
   "kata": "ウォーキングする",
   "kana": "ウォーキングする",
-  "arti": "Jalan santai; walking",
+  "arti": "Walking, jalan santai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28780,7 +28780,7 @@
   "bab": 38,
   "kata": "発生する",
   "kana": "はっせいする",
-  "arti": "Muncul; terjadi",
+  "arti": "Terjadi, muncul",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28794,7 +28794,7 @@
   "bab": 38,
   "kata": "感染する",
   "kana": "かんせんする",
-  "arti": "Terinfeksi; tertular",
+  "arti": "Tertular, terinfeksi",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -28901,7 +28901,7 @@
   "bab": 38,
   "kata": "顔",
   "kana": "かお",
-  "arti": "Muka; wajah",
+  "arti": "Wajah, muka",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29278,7 +29278,7 @@
   "bab": 38,
   "kata": "うがい",
   "kana": "うがい",
-  "arti": "Berkumur; kumur-kumur",
+  "arti": "Kumur-kumur, berkumur",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29317,7 +29317,7 @@
   "bab": 38,
   "kata": "だるい",
   "kana": "だるい",
-  "arti": "Lemas; terlalu letih dan lesu",
+  "arti": "Terlalu letih dan lesu, lemas",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -29343,7 +29343,7 @@
   "bab": 38,
   "kata": "ぬるい",
   "kana": "ぬるい",
-  "arti": "Hangat; suam kuku",
+  "arti": "Suam kuku, hangat",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -29408,7 +29408,7 @@
   "bab": 39,
   "kata": "やっている",
   "kana": "やっている",
-  "arti": "Berlangsung; dilaksanakan",
+  "arti": "Dilaksanakan, berlangsung",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29422,7 +29422,7 @@
   "bab": 39,
   "kata": "たたく",
   "kana": "たたく",
-  "arti": "Menabuh; memukul",
+  "arti": "Memukul, menabuh",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29436,7 +29436,7 @@
   "bab": 39,
   "kata": "盛り上がる",
   "kana": "もりあがる",
-  "arti": "Meriah; semarak",
+  "arti": "Semarak, meriah",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29548,7 +29548,7 @@
   "bab": 39,
   "kata": "味わう",
   "kana": "あじわう",
-  "arti": "Merasakan; menikmati",
+  "arti": "Menikmati, merasakan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29576,7 +29576,7 @@
   "bab": 39,
   "kata": "限られている",
   "kana": "かぎられている",
-  "arti": "Dibatasi; terbatas",
+  "arti": "Terbatas, dibatasi",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29604,7 +29604,7 @@
   "bab": 39,
   "kata": "優勝する",
   "kana": "ゆうしょうする",
-  "arti": "Memenangkan (kompetisi); pemenang pertama",
+  "arti": "Pemenang pertama, memenangkan (kompetisi)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29618,7 +29618,7 @@
   "bab": 39,
   "kata": "設定する",
   "kana": "せっていする",
-  "arti": "Mengeset; mengatur",
+  "arti": "Mengatur, mengeset",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29632,7 +29632,7 @@
   "bab": 39,
   "kata": "終了する",
   "kana": "しゅうりょうする",
-  "arti": "Berakhir; selesai",
+  "arti": "Selesai, berakhir",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29660,7 +29660,7 @@
   "bab": 39,
   "kata": "デートする",
   "kana": "デートする",
-  "arti": "Berkencan; kencan",
+  "arti": "Kencan, berkencan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29688,7 +29688,7 @@
   "bab": 39,
   "kata": "おしゃれをする",
   "kana": "おしゃれをする",
-  "arti": "Berdandan; berpakaian indah",
+  "arti": "Berpakaian indah, berdandan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -29716,7 +29716,7 @@
   "bab": 39,
   "kata": "つきあたり",
   "kana": "つきあたり",
-  "arti": "Di ujung ~ (jalan; lorong)",
+  "arti": "Di ujung … (jalan; lorong)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29729,7 +29729,7 @@
   "bab": 39,
   "kata": "イベント会場",
   "kana": "イベントかいじょう",
-  "arti": "Tempat acara / kegiatan",
+  "arti": "Kegiatan, tempat acara",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29742,7 +29742,7 @@
   "bab": 39,
   "kata": "屋台",
   "kana": "やたい",
-  "arti": "Warung; pedagang kaki lima (PKL)",
+  "arti": "Pedagang kaki lima (PKL), warung",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29781,7 +29781,7 @@
   "bab": 39,
   "kata": "観光紹介",
   "kana": "かんこうしょうかい",
-  "arti": "Gerai / konter informasi wisata",
+  "arti": "Konter informasi wisata, gerai",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29794,7 +29794,7 @@
   "bab": 39,
   "kata": "〜コーナー",
   "kana": "〜コーナー",
-  "arti": "Gerai / konter 〜",
+  "arti": "Konter …, gerai",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29807,7 +29807,7 @@
   "bab": 39,
   "kata": "スピーチコンテスト",
   "kana": "スピーチコンテスト",
-  "arti": "Kontes / lomba pidato",
+  "arti": "Lomba pidato, kontes",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29820,7 +29820,7 @@
   "bab": 39,
   "kata": "〜コンテスト",
   "kana": "〜コンテスト",
-  "arti": "Kontes / lomba 〜",
+  "arti": "Lomba …, kontes",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29846,7 +29846,7 @@
   "bab": 39,
   "kata": "〜大会",
   "kana": "〜たいかい",
-  "arti": "Kompetisi 〜",
+  "arti": "Kompetisi …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29859,7 +29859,7 @@
   "bab": 39,
   "kata": "〜デモンストレーション",
   "kana": "〜デモンストレーション",
-  "arti": "Peragaan 〜",
+  "arti": "Peragaan …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29898,7 +29898,7 @@
   "bab": 39,
   "kata": "〜体験",
   "kana": "〜たいけん",
-  "arti": "Mencoba ~ (sesuatu)",
+  "arti": "Mencoba … (sesuatu)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -29924,7 +29924,7 @@
   "bab": 39,
   "kata": "〜ショー",
   "kana": "〜ショー",
-  "arti": "Pertunjukan; peragaan 〜",
+  "arti": "Peragaan …, pertunjukan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30067,7 +30067,7 @@
   "bab": 39,
   "kata": "申し込み",
   "kana": "もうしこみ",
-  "arti": "Pendaftaran; registrasi",
+  "arti": "Registrasi, pendaftaran",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30106,7 +30106,7 @@
   "bab": 39,
   "kata": "撮影",
   "kana": "さつえい",
-  "arti": "Fotografi / pembuatan video",
+  "arti": "Pembuatan video, fotografi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30145,7 +30145,7 @@
   "bab": 39,
   "kata": "〜内（公園内）",
   "kana": "〜ない（こうえんない）",
-  "arti": "Dalam 〜 (cth: dalam taman)",
+  "arti": "Dalam … (misal: dalam taman)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30158,7 +30158,7 @@
   "bab": 39,
   "kata": "電源",
   "kana": "でんげん",
-  "arti": "Power; sumber daya (listrik)",
+  "arti": "Sumber daya (listrik), power",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30236,7 +30236,7 @@
   "bab": 39,
   "kata": "個数",
   "kana": "こすう",
-  "arti": "Jumlah; kuantitas",
+  "arti": "Kuantitas, jumlah",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30262,7 +30262,7 @@
   "bab": 39,
   "kata": "太鼓",
   "kana": "たいこ",
-  "arti": "Drums / beduk khas Jepang",
+  "arti": "Beduk khas Jepang, drums",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30288,7 +30288,7 @@
   "bab": 39,
   "kata": "飾りつけ",
   "kana": "かざりつけ",
-  "arti": "Dekorasi; hiasan",
+  "arti": "Hiasan, dekorasi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30301,7 +30301,7 @@
   "bab": 39,
   "kata": "行事",
   "kana": "ぎょうじ",
-  "arti": "Acara; kegiatan",
+  "arti": "Kegiatan, acara",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30470,7 +30470,7 @@
   "bab": 39,
   "kata": "短冊",
   "kana": "たんざく",
-  "arti": "Tanzaku (lembaran kertas yang digunakan saat perayaan Tanabata)",
+  "arti": "Tanzaku (lembaran kertas yang dipakai saat perayaan Tanabata)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30483,7 +30483,7 @@
   "bab": 39,
   "kata": "願い事",
   "kana": "ねがいごと",
-  "arti": "Harapan; keinginan",
+  "arti": "Keinginan, harapan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30704,7 +30704,7 @@
   "bab": 39,
   "kata": "〜明け（断食明け）",
   "kana": "〜あけ（だんじきあけ）",
-  "arti": "Setelah 〜 (cth: setelah berpuasa)",
+  "arti": "Setelah … (misal: setelah berpuasa)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -30938,7 +30938,7 @@
   "bab": 39,
   "kata": "感想",
   "kana": "かんそう",
-  "arti": "Impresi; kesan",
+  "arti": "Kesan, impresi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -31016,7 +31016,7 @@
   "bab": 39,
   "kata": "〜によって（年によって）",
   "kana": "〜によって（としによって）",
-  "arti": "Bergantung pada 〜 (cth: bergantung pada tahun)",
+  "arti": "Bergantung pada … (misal: bergantung pada tahun)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -31094,7 +31094,7 @@
   "bab": 39,
   "kata": "遊ぼう",
   "kana": "あそぼう",
-  "arti": "Ayo nongkrong / hangout",
+  "arti": "Hangout, ayo nongkrong",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -31107,7 +31107,7 @@
   "bab": 40,
   "kata": "作る（会社を作る）",
   "kana": "つくる（かいしゃをつくる）",
-  "arti": "Membuat; memulai (cth: memulai perusahaan)",
+  "arti": "Memulai (misal: memulai perusahaan), membuat",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31121,7 +31121,7 @@
   "bab": 40,
   "kata": "稼ぐ（お金を稼ぐ）",
   "kana": "かせぐ（おかねをかせぐ）",
-  "arti": "Mengumpulkan; mendapatkan (cth: mengumpulkan uang)",
+  "arti": "Mendapatkan (misal: mengumpulkan uang), mengumpulkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31135,7 +31135,7 @@
   "bab": 40,
   "kata": "役に立つ",
   "kana": "やくにたつ",
-  "arti": "Berguna; bermanfaat",
+  "arti": "Bermanfaat, berguna",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31149,7 +31149,7 @@
   "bab": 40,
   "kata": "うまくいく",
   "kana": "うまくいく",
-  "arti": "Berjalan lancar; sukses",
+  "arti": "Sukses, berjalan lancar",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31177,7 +31177,7 @@
   "bab": 40,
   "kata": "建てる（家を建てる）",
   "kana": "たてる（いえをたてる）",
-  "arti": "Membangun; mendirikan (cth: membangun rumah)",
+  "arti": "Mendirikan (misal: membangun rumah), membangun",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31205,7 +31205,7 @@
   "bab": 40,
   "kata": "〜始める（働き始める）",
   "kana": "〜はじめる（はたらきはじめる）",
-  "arti": "Mulai 〜 (cth: mulai bekerja)",
+  "arti": "Mulai … (misal: mulai bekerja)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31219,7 +31219,7 @@
   "bab": 40,
   "kata": "助ける",
   "kana": "たすける",
-  "arti": "Menolong; membantu",
+  "arti": "Membantu, menolong",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31317,7 +31317,7 @@
   "bab": 40,
   "kata": "失敗する",
   "kana": "しっぱいする",
-  "arti": "Gagal; berbuat salah",
+  "arti": "Berbuat salah, gagal",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31331,7 +31331,7 @@
   "bab": 40,
   "kata": "親切にする",
   "kana": "しんせつにする",
-  "arti": "Bersikap baik hati; memperlakukan (seseorang) dengan ramah",
+  "arti": "Memperlakukan (seseorang) dengan ramah, bersikap baik hati",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31371,7 +31371,7 @@
   "bab": 40,
   "kata": "職人",
   "kana": "しょくにん",
-  "arti": "(seorang) ahli; profesional; perajin",
+  "arti": "Profesional, perajin, (seorang) ahli",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -31397,7 +31397,7 @@
   "bab": 40,
   "kata": "日本語教師",
   "kana": "にほんごきょうし",
-  "arti": "Guru / pengajar bahasa Jepang",
+  "arti": "Pengajar bahasa Jepang, guru",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -31566,7 +31566,7 @@
   "bab": 40,
   "kata": "そのために",
   "kana": "そのために",
-  "arti": "Untuk mencapai itu; untuk itu",
+  "arti": "Untuk itu, untuk mencapai itu",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -31579,7 +31579,7 @@
   "bab": 40,
   "kata": "別の",
   "kana": "べつの",
-  "arti": "〜 yang lain",
+  "arti": "… yang lain",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -31592,7 +31592,7 @@
   "bab": 40,
   "kata": "もともと",
   "kana": "もともと",
-  "arti": "Aslinya; awalnya",
+  "arti": "Awalnya, aslinya",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -31605,7 +31605,7 @@
   "bab": 40,
   "kata": "とにかく",
   "kana": "とにかく",
-  "arti": "Pokoknya; bagaimanapun juga",
+  "arti": "Bagaimanapun juga, pokoknya",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -31632,7 +31632,7 @@
   "bab": 41,
   "kata": "動く",
   "kana": "うごく",
-  "arti": "Bergerak; beroperasi",
+  "arti": "Beroperasi, bergerak",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31688,7 +31688,7 @@
   "bab": 41,
   "kata": "置く",
   "kana": "おく",
-  "arti": "Meletakkan; menaruh",
+  "arti": "Menaruh, meletakkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31702,7 +31702,7 @@
   "bab": 41,
   "kata": "頼む",
   "kana": "たのむ",
-  "arti": "Meminta; memesan",
+  "arti": "Memesan, meminta",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31730,7 +31730,7 @@
   "bab": 41,
   "kata": "並べる",
   "kana": "ならべる",
-  "arti": "Menata; menyusun",
+  "arti": "Menyusun, menata",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31772,7 +31772,7 @@
   "bab": 41,
   "kata": "再起動する",
   "kana": "さいきどうする",
-  "arti": "To restart; me mulai ulang",
+  "arti": "Menyalakan ulang (perangkat)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31842,7 +31842,7 @@
   "bab": 41,
   "kata": "移動する",
   "kana": "いどうする",
-  "arti": "Memindahkan; berpindah",
+  "arti": "Berpindah, memindahkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -31856,7 +31856,7 @@
   "bab": 41,
   "kata": "電気",
   "kana": "でんき",
-  "arti": "Lampu; listrik",
+  "arti": "Listrik, lampu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -31882,7 +31882,7 @@
   "bab": 41,
   "kata": "業者",
   "kana": "ぎょうしゃ",
-  "arti": "Dealer; vendor",
+  "arti": "Vendor, dealer",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -31895,7 +31895,7 @@
   "bab": 41,
   "kata": "管理室",
   "kana": "かんりしつ",
-  "arti": "Ruang manajemen; ruang kontrol",
+  "arti": "Ruang kontrol, ruang manajemen",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -31934,7 +31934,7 @@
   "bab": 41,
   "kata": "原稿",
   "kana": "げんこう",
-  "arti": "Naskah; dokumen",
+  "arti": "Dokumen, naskah",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -31960,7 +31960,7 @@
   "bab": 41,
   "kata": "数字",
   "kana": "すうじ",
-  "arti": "Bilangan; angka",
+  "arti": "Angka, bilangan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32064,7 +32064,7 @@
   "bab": 41,
   "kata": "〜列（3列）",
   "kana": "〜れつ（さんれつ）",
-  "arti": "〜 baris (tiga baris)",
+  "arti": "… baris (tiga baris)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32077,7 +32077,7 @@
   "bab": 41,
   "kata": "スペース",
   "kana": "スペース",
-  "arti": "Ruang; jarak",
+  "arti": "Jarak, ruang",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32155,7 +32155,7 @@
   "bab": 41,
   "kata": "とりあえず",
   "kana": "とりあえず",
-  "arti": "Untuk saat ini; sementara ini",
+  "arti": "Sementara ini, untuk saat ini",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -32181,7 +32181,7 @@
   "bab": 42,
   "kata": "残る",
   "kana": "のこる",
-  "arti": "Tetap tinggal; tetap ada",
+  "arti": "Tetap ada, tetap tinggal",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32251,7 +32251,7 @@
   "bab": 42,
   "kata": "ごちそうする",
   "kana": "ごちそうする",
-  "arti": "Menjamu; mentraktir",
+  "arti": "Mentraktir, menjamu",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32279,7 +32279,7 @@
   "bab": 42,
   "kata": "大切にする",
   "kana": "たいせつにする",
-  "arti": "Jaga; rawat dengan baik",
+  "arti": "Rawat dengan baik, jaga",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32361,7 +32361,7 @@
   "bab": 42,
   "kata": "私たち",
   "kana": "わたしたち",
-  "arti": "Kami; kita",
+  "arti": "Kita, kami",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32374,7 +32374,7 @@
   "bab": 42,
   "kata": "相手",
   "kana": "あいて",
-  "arti": "Pasangan; suami / istri",
+  "arti": "Suami / istri, pasangan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32452,7 +32452,7 @@
   "bab": 42,
   "kata": "ギフトカード",
   "kana": "ギフトカード",
-  "arti": "Voucer; kartu diskon",
+  "arti": "Kartu diskon, voucer",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32530,7 +32530,7 @@
   "bab": 42,
   "kata": "あいさつ",
   "kana": "あいさつ",
-  "arti": "Sambutan; salam (perpisahan)",
+  "arti": "Salam (perpisahan), sambutan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32556,7 +32556,7 @@
   "bab": 42,
   "kata": "〜のこと（私のこと）",
   "kana": "〜のこと（わたしのこと）",
-  "arti": "Tentang 〜 (tentang saya)",
+  "arti": "Tentang … (tentang saya)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32595,7 +32595,7 @@
   "bab": 42,
   "kata": "家庭",
   "kana": "かてい",
-  "arti": "Rumah tangga; keluarga",
+  "arti": "Keluarga, rumah tangga",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -32803,7 +32803,7 @@
   "bab": 43,
   "kata": "起こる（地震が起こる）",
   "kana": "おこる（じしんがおこる）",
-  "arti": "Terjadi (cth: terjadi gempa bumi)",
+  "arti": "Terjadi (misal: terjadi gempa bumi)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32831,7 +32831,7 @@
   "bab": 43,
   "kata": "積もる（雪が積もる）",
   "kana": "つもる（ゆきがつもる）",
-  "arti": "Menumpuk (cth: salju menumpuk)",
+  "arti": "Menumpuk (misal: salju menumpuk)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32873,7 +32873,7 @@
   "bab": 43,
   "kata": "従う（指示に従う）",
   "kana": "したがう（しじにしたがう）",
-  "arti": "Mematuhi (cth: mematuhi instruksi)",
+  "arti": "Mematuhi (misal: mematuhi instruksi)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32887,7 +32887,7 @@
   "bab": 43,
   "kata": "〜のおそれがある",
   "kana": "〜のおそれがある",
-  "arti": "Dikhawatirkan adanya ~",
+  "arti": "Dikhawatirkan adanya …",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32901,7 +32901,7 @@
   "bab": 43,
   "kata": "消す（火を消す）",
   "kana": "けす（ひをけす）",
-  "arti": "Memadamkan; mematikan (cth: memadamkan api)",
+  "arti": "Mematikan (misal: memadamkan api), memadamkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32929,7 +32929,7 @@
   "bab": 43,
   "kata": "おさまる",
   "kana": "おさまる（ゆれがおさまる）",
-  "arti": "Reda; berhenti (cth: getaran berhenti)",
+  "arti": "Berhenti (misal: getaran berhenti), reda",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32971,7 +32971,7 @@
   "bab": 43,
   "kata": "声をかけ合う",
   "kana": "こえをかけあう",
-  "arti": "Saling berbicara satu sama lain; saling memanggil satu sama lain",
+  "arti": "Saling memanggil satu sama lain, saling berbicara satu sama lain",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -32985,7 +32985,7 @@
   "bab": 43,
   "kata": "抜く",
   "kana": "ぬく",
-  "arti": "Menarik; melepas",
+  "arti": "Melepas, menarik",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33013,7 +33013,7 @@
   "bab": 43,
   "kata": "狙う",
   "kana": "ねらう",
-  "arti": "Membidik; mengarahkan",
+  "arti": "Mengarahkan, membidik",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33027,7 +33027,7 @@
   "bab": 43,
   "kata": "ゆがむ",
   "kana": "ゆがむ",
-  "arti": "Miring (gedung; bangunan); melengkung",
+  "arti": "Melengkung, miring (gedung; bangunan)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33041,7 +33041,7 @@
   "bab": 43,
   "kata": "〜必要がある／ない",
   "kana": "〜ひつようがある",
-  "arti": "Perlu / tidak perlu untuk 〜",
+  "arti": "Tidak perlu untuk …, perlu",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33083,7 +33083,7 @@
   "bab": 43,
   "kata": "揺れる",
   "kana": "ゆれる",
-  "arti": "Bergetar; bergoncang",
+  "arti": "Bergoncang, bergetar",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33125,7 +33125,7 @@
   "bab": 43,
   "kata": "隠れる",
   "kana": "かくれる",
-  "arti": "Berlindung; bersembunyi",
+  "arti": "Bersembunyi, berlindung",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33153,7 +33153,7 @@
   "bab": 43,
   "kata": "やめる",
   "kana": "やめる",
-  "arti": "Menghentikan; berhenti",
+  "arti": "Berhenti, menghentikan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33209,7 +33209,7 @@
   "bab": 43,
   "kata": "向ける",
   "kana": "むける",
-  "arti": "Menghadap; mengarahkan",
+  "arti": "Mengarahkan, menghadap",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33237,7 +33237,7 @@
   "bab": 43,
   "kata": "切れる（電池が切れる）",
   "kana": "きれる（でんちがきれる）",
-  "arti": "Habis (cth: baterainya habis)",
+  "arti": "Habis (misal: baterainya habis)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33251,7 +33251,7 @@
   "bab": 43,
   "kata": "避難する",
   "kana": "ひなんする",
-  "arti": "Mengungsi; evakuasi",
+  "arti": "Evakuasi, mengungsi",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33447,7 +33447,7 @@
   "bab": 43,
   "kata": "充電（する）",
   "kana": "じゅうでん（する）",
-  "arti": "Mengecas; mengisi daya",
+  "arti": "Mengisi daya, mengecas",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -33526,7 +33526,7 @@
   "bab": 43,
   "kata": "様子",
   "kana": "ようす",
-  "arti": "Kondisi; keadaan",
+  "arti": "Keadaan, kondisi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -33578,7 +33578,7 @@
   "bab": 43,
   "kata": "優先",
   "kana": "ゆうせん",
-  "arti": "Diutamakan; diprioritaskan",
+  "arti": "Diprioritaskan, diutamakan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -33591,7 +33591,7 @@
   "bab": 43,
   "kata": "揺れ",
   "kana": "ゆれ",
-  "arti": "Getaran; goncangan",
+  "arti": "Goncangan, getaran",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -33604,7 +33604,7 @@
   "bab": 43,
   "kata": "家具",
   "kana": "かぐ",
-  "arti": "Furnitur; mebel",
+  "arti": "Mebel, furnitur",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -33747,7 +33747,7 @@
   "bab": 43,
   "kata": "姿勢",
   "kana": "しせい",
-  "arti": "Postur / posisi tubuh",
+  "arti": "Posisi tubuh, postur",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -33812,7 +33812,7 @@
   "bab": 43,
   "kata": "〜ごと（チームごと）",
   "kana": "〜ごと（チームごと）",
-  "arti": "Tiap 〜 (cth: tiap tim)",
+  "arti": "Tiap … (misal: tiap tim)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -33903,7 +33903,7 @@
   "bab": 43,
   "kata": "声",
   "kana": "こえ",
-  "arti": "Suara; panggil",
+  "arti": "Panggil, suara",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -33994,7 +33994,7 @@
   "bab": 43,
   "kata": "〜m（4m）",
   "kana": "〜メートル（よんメートル）",
-  "arti": "〜 meter (cth: 4 meter)",
+  "arti": "… meter (misal: 4 meter)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34007,7 +34007,7 @@
   "bab": 43,
   "kata": "〜秒（20秒）",
   "kana": "〜びょう（にじゅうびょう）",
-  "arti": "〜 detik (cth: 20 detik)",
+  "arti": "… detik (misal: 20 detik)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34033,7 +34033,7 @@
   "bab": 43,
   "kata": "天井",
   "kana": "てんじょう",
-  "arti": "Atap; langit-langit; plafon",
+  "arti": "Langit-langit, plafon, atap",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34046,7 +34046,7 @@
   "bab": 43,
   "kata": "町中",
   "kana": "まちなか",
-  "arti": "Di jalan; di kota",
+  "arti": "Di kota, di jalan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34137,7 +34137,7 @@
   "bab": 43,
   "kata": "炊き出し",
   "kana": "たきだし",
-  "arti": "Distribusi makanan darurat; dapur umum",
+  "arti": "Dapur umum, distribusi makanan darurat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34215,7 +34215,7 @@
   "bab": 43,
   "kata": "ポリタンク",
   "kana": "ポリタンク",
-  "arti": "Tangki / wadah plastik",
+  "arti": "Wadah plastik, tangki",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34267,7 +34267,7 @@
   "bab": 43,
   "kata": "レベル",
   "kana": "レベル",
-  "arti": "Level; tingkat",
+  "arti": "Tingkat, level",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34280,7 +34280,7 @@
   "bab": 43,
   "kata": "一人暮らし",
   "kana": "ひとりぐらし",
-  "arti": "Hidup; tinggal sendiri",
+  "arti": "Tinggal sendiri, hidup",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34332,7 +34332,7 @@
   "bab": 43,
   "kata": "力",
   "kana": "ちから",
-  "arti": "Tenaga; kekuatan",
+  "arti": "Kekuatan, tenaga",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34410,7 +34410,7 @@
   "bab": 43,
   "kata": "ばんそうこう",
   "kana": "ばんそうこう",
-  "arti": "Plester; perban (untuk menutup luka)",
+  "arti": "Perban (untuk menutup luka), plester",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34436,7 +34436,7 @@
   "bab": 43,
   "kata": "モバイルバッテリー",
   "kana": "モバイルバッテリー",
-  "arti": "Charger / pengisi daya portabel",
+  "arti": "Pengisi daya portabel, charger",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34664,7 +34664,7 @@
   "bab": 44,
   "kata": "声をかける",
   "kana": "こえをかける",
-  "arti": "Menyapa; berbicara kepada",
+  "arti": "Berbicara kepada, menyapa",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -34733,7 +34733,7 @@
   "bab": 44,
   "kata": "発音",
   "kana": "はつおん",
-  "arti": "Pelafalan; pengucapan",
+  "arti": "Pengucapan, pelafalan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -34863,7 +34863,7 @@
   "bab": 44,
   "kata": "〜方（読み方）",
   "kana": "〜かた（よみかた）",
-  "arti": "Cara 〜 (cara membaca)",
+  "arti": "Cara … (cara membaca)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35019,7 +35019,7 @@
   "bab": 44,
   "kata": "インフォメーションコー",
   "kana": "インフォメーションコーナー",
-  "arti": "Pojok / ruang layanan informasi",
+  "arti": "Ruang layanan informasi, pojok",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35045,7 +35045,7 @@
   "bab": 44,
   "kata": "物産コーナー",
   "kana": "ぶっさんコーナー",
-  "arti": "Pojok atau ruang berbagai produk / barang jadi",
+  "arti": "Barang jadi, pojok atau ruang berbagai produk",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35110,7 +35110,7 @@
   "bab": 44,
   "kata": "昔",
   "kana": "むかし",
-  "arti": "Dahulu; masa lalu",
+  "arti": "Masa lalu, dahulu",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35188,7 +35188,7 @@
   "bab": 44,
   "kata": "オリエンテーション",
   "kana": "オリエンテーション",
-  "arti": "Orientasi; pengenalan",
+  "arti": "Pengenalan, orientasi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35240,7 +35240,7 @@
   "bab": 44,
   "kata": "トレーナー",
   "kana": "トレーナー",
-  "arti": "Pelatih; trainer",
+  "arti": "Trainer, pelatih",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35292,7 +35292,7 @@
   "bab": 44,
   "kata": "フラッシュ",
   "kana": "フラッシュ",
-  "arti": "Lampu kilat; blitz",
+  "arti": "Blitz, lampu kilat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35318,7 +35318,7 @@
   "bab": 44,
   "kata": "休憩室",
   "kana": "きゅうけいしつ",
-  "arti": "Lounge; ruang santai",
+  "arti": "Ruang santai, lounge",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35331,7 +35331,7 @@
   "bab": 44,
   "kata": "IT",
   "kana": "アイティー",
-  "arti": "IT; teknologi informasi",
+  "arti": "Teknologi informasi, IT",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35357,7 +35357,7 @@
   "bab": 44,
   "kata": "プリントアウト",
   "kana": "プリントアウト",
-  "arti": "Print-out; hasil cetak",
+  "arti": "Hasil cetak, print-out",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35370,7 +35370,7 @@
   "bab": 44,
   "kata": "プリンター",
   "kana": "プリンター",
-  "arti": "Printer; mesin cetak",
+  "arti": "Mesin cetak, printer",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35396,7 +35396,7 @@
   "bab": 44,
   "kata": "〜冊（10冊）",
   "kana": "〜さつ（じゅっさつ）",
-  "arti": "〜 jilid (buku) (cth: 10 jilid buku)",
+  "arti": "… jilid (buku) (misal: 10 jilid buku)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35409,7 +35409,7 @@
   "bab": 44,
   "kata": "〜点（3点）",
   "kana": "〜てん（さんてん）",
-  "arti": "〜 item; 〜 b uah (b arang) (cth: 3 buah b arang)",
+  "arti": "… item, … b uah (b arang) (misal: 3 buah b arang)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35461,7 +35461,7 @@
   "bab": 44,
   "kata": "〜のうち（15点のうち）",
   "kana": "〜のうち（じゅうごてんのうち）",
-  "arti": "Dalam 〜 (cth: dalam 15 buah barang)",
+  "arti": "Dalam … (misal: dalam 15 buah barang)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35474,7 +35474,7 @@
   "bab": 44,
   "kata": "〜禁止（撮影禁止）",
   "kana": "〜きんし（さつえいきんし）",
-  "arti": "Larangan (untuk) 〜 (cth: larangan (untuk) mengambil foto)",
+  "arti": "Larangan (untuk) … (misal: larangan (untuk) mengambil foto)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35513,7 +35513,7 @@
   "bab": 44,
   "kata": "入館",
   "kana": "にゅうかん",
-  "arti": "Masuk ke gedung / ruangan; memasuki suatu tempat",
+  "arti": "Memasuki suatu tempat, masuk ke gedung / ruangan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35578,7 +35578,7 @@
   "bab": 44,
   "kata": "難しい",
   "kana": "むずかしい",
-  "arti": "Susah; sulit",
+  "arti": "Sulit, susah",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -35604,7 +35604,7 @@
   "bab": 44,
   "kata": "何回も",
   "kana": "なんかいも",
-  "arti": "Berulang kali; berkali-kali",
+  "arti": "Berkali-kali, berulang kali",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -35630,7 +35630,7 @@
   "bab": 44,
   "kata": "〜につき（30分につき）",
   "kana": "〜につき（さんじゅっぷんにつき）",
-  "arti": "Untuk setiap 〜 (cth: untuk setiap 30 menit)",
+  "arti": "Untuk setiap … (misal: untuk setiap 30 menit)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -35643,7 +35643,7 @@
   "bab": 44,
   "kata": "〜ほど（30分ほど）",
   "kana": "〜ほど（さんじゅっぷんほど）",
-  "arti": "Sekitar 〜 (cth: sekitar 30 menit)",
+  "arti": "Sekitar … (misal: sekitar 30 menit)",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -35669,7 +35669,7 @@
   "bab": 44,
   "kata": "合わせて",
   "kana": "あわせて",
-  "arti": "Secara keseluruhan; total",
+  "arti": "Total, secara keseluruhan",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -35709,7 +35709,7 @@
   "bab": 45,
   "kata": "動かす",
   "kana": "うごかす",
-  "arti": "Memindahkan; menggerakkan",
+  "arti": "Menggerakkan, memindahkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -35723,7 +35723,7 @@
   "bab": 45,
   "kata": "貯まる",
   "kana": "たまる",
-  "arti": "Terakumulasi; terkumpul",
+  "arti": "Terkumpul, terakumulasi",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -35751,7 +35751,7 @@
   "bab": 45,
   "kata": "売れる",
   "kana": "うれる",
-  "arti": "Bisa / dapat menjual",
+  "arti": "Dapat menjual, bisa",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -35793,7 +35793,7 @@
   "bab": 45,
   "kata": "電気製品",
   "kana": "でんきせいひん",
-  "arti": "Alat elektronik; pera l a ta n ele k tronik",
+  "arti": "Pera l a ta n ele k tronik, alat elektronik",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35806,7 +35806,7 @@
   "bab": 45,
   "kata": "掃除機",
   "kana": "そうじき",
-  "arti": "Vacuum cleaner; penyedot debu",
+  "arti": "Penyedot debu, vacuum cleaner",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35858,7 +35858,7 @@
   "bab": 45,
   "kata": "イヤホン",
   "kana": "イヤホン",
-  "arti": "Earphone; penyuara telinga",
+  "arti": "Penyuara telinga, earphone",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35884,7 +35884,7 @@
   "bab": 45,
   "kata": "ストーブ",
   "kana": "ストーブ",
-  "arti": "Penghangat ruangan; pemanas (stove)",
+  "arti": "Pemanas (stove), penghangat ruangan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35923,7 +35923,7 @@
   "bab": 45,
   "kata": "モデル",
   "kana": "モデル",
-  "arti": "Model; tipe",
+  "arti": "Tipe, model",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -35988,7 +35988,7 @@
   "bab": 45,
   "kata": "ワイヤレス",
   "kana": "ワイヤレス",
-  "arti": "Wireless; nirkabel",
+  "arti": "Nirkabel, wireless",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36079,7 +36079,7 @@
   "bab": 45,
   "kata": "連続",
   "kana": "れんぞく",
-  "arti": "Terus menerus; tanpa henti",
+  "arti": "Tanpa henti, terus menerus",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36092,7 +36092,7 @@
   "bab": 45,
   "kata": "充電",
   "kana": "じゅうでん",
-  "arti": "Pengecasan; isi ulang daya",
+  "arti": "Isi ulang daya, pengecasan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36105,7 +36105,7 @@
   "bab": 45,
   "kata": "機能",
   "kana": "きのう",
-  "arti": "Fitur; fungsi",
+  "arti": "Fungsi, fitur",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36144,7 +36144,7 @@
   "bab": 45,
   "kata": "エコモード",
   "kana": "エコモード",
-  "arti": "Ecomode; mode hemat daya",
+  "arti": "Mode hemat daya, ecomode",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36183,7 +36183,7 @@
   "bab": 45,
   "kata": "パワフル（な）",
   "kana": "パワフル（な）",
-  "arti": "Powerful; kuat",
+  "arti": "Kuat, powerful",
   "jenis": "KSな",
   "pos": [
    "KS"
@@ -36209,7 +36209,7 @@
   "bab": 45,
   "kata": "しっかり",
   "kana": "しっかり",
-  "arti": "Se penuhnya; sampai tuntas; secara menyeluruh",
+  "arti": "Sampai tuntas, secara menyeluruh, se penuhnya",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -36305,7 +36305,7 @@
   "bab": 46,
   "kata": "苦労する",
   "kana": "くろうする",
-  "arti": "Menjalani saat-saat yang berat; kesulitan",
+  "arti": "Kesulitan, menjalani saat-saat yang berat",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -36319,7 +36319,7 @@
   "bab": 46,
   "kata": "感謝する",
   "kana": "かんしゃする",
-  "arti": "Menghargai; berterima kasih",
+  "arti": "Berterima kasih, menghargai",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -36388,7 +36388,7 @@
   "bab": 46,
   "kata": "携帯電話",
   "kana": "けいたいでんわ",
-  "arti": "Telepon genggam; handphone",
+  "arti": "Handphone, telepon genggam",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36401,7 +36401,7 @@
   "bab": 46,
   "kata": "スマートフォン／スマホ",
   "kana": "スマートフォン",
-  "arti": "Smartphone; ponsel pintar",
+  "arti": "Ponsel pintar, smartphone",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36427,7 +36427,7 @@
   "bab": 46,
   "kata": "和太鼓",
   "kana": "わだいこ",
-  "arti": "Taiko; beduk khas Jepang",
+  "arti": "Beduk khas Jepang, taiko",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36466,7 +36466,7 @@
   "bab": 46,
   "kata": "SNS",
   "kana": "エスエヌエス",
-  "arti": "Socialnetworkingservice / media sosial",
+  "arti": "Media sosial, socialnetworkingservice",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36479,7 +36479,7 @@
   "bab": 46,
   "kata": "やりとり",
   "kana": "やりとり",
-  "arti": "Interaksi; komunikasi",
+  "arti": "Komunikasi, interaksi",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36492,7 +36492,7 @@
   "bab": 46,
   "kata": "〜以外（仕事以外）",
   "kana": "〜いがい（しごといがい）",
-  "arti": "Selain 〜; di luar 〜 (cth: selain / di luar pekerjaan)",
+  "arti": "Selain …, di luar … (misal: selain / di luar pekerjaan)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36505,7 +36505,7 @@
   "bab": 46,
   "kata": "ドラマ",
   "kana": "ドラマ",
-  "arti": "Drama; sinetron",
+  "arti": "Sinetron, drama",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36531,7 +36531,7 @@
   "bab": 46,
   "kata": "〜のころ（最初のころ）",
   "kana": "〜のころ（さいしょのころ）",
-  "arti": "Saat; waktu 〜 (cth: saat awal-awal)",
+  "arti": "Waktu … (misal: saat awal-awal), saat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36544,7 +36544,7 @@
   "bab": 46,
   "kata": "締め日",
   "kana": "しめび",
-  "arti": "Tenggat; batas waktu penyelesaian transaksi",
+  "arti": "Batas waktu penyelesaian transaksi, tenggat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36557,7 +36557,7 @@
   "bab": 46,
   "kata": "納期",
   "kana": "のうき",
-  "arti": "Tenggat; batas waktu pe ngiriman",
+  "arti": "Batas waktu pe ngiriman, tenggat",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36583,7 +36583,7 @@
   "bab": 46,
   "kata": "授業",
   "kana": "じゅぎょう",
-  "arti": "Kuliah; pelajaran",
+  "arti": "Pelajaran, kuliah",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36596,7 +36596,7 @@
   "bab": 46,
   "kata": "うまい",
   "kana": "うまい",
-  "arti": "Terampil; pintar",
+  "arti": "Pintar, terampil",
   "jenis": "KSい",
   "pos": [
    "KS"
@@ -36609,7 +36609,7 @@
   "bab": 46,
   "kata": "おかげで",
   "kana": "おかげで",
-  "arti": "Berkat 〜; berkat itu",
+  "arti": "Berkat itu, berkat …",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -36622,7 +36622,7 @@
   "bab": 46,
   "kata": "ほとんど",
   "kana": "ほとんど",
-  "arti": "Kebanyakan; umumnya",
+  "arti": "Umumnya, kebanyakan",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -36648,7 +36648,7 @@
   "bab": 47,
   "kata": "折る（骨を折る）",
   "kana": "おる（ほねをおる）",
-  "arti": "Patah (cth: patah tulang)",
+  "arti": "Patah (misal: patah tulang)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -36690,7 +36690,7 @@
   "bab": 47,
   "kata": "守る（ルールを守る）",
   "kana": "る（ルールをまもる）",
-  "arti": "Menaati; mematuhi (cth: menaati peraturan)",
+  "arti": "Mematuhi (misal: menaati peraturan), menaati",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -36718,7 +36718,7 @@
   "bab": 47,
   "kata": "〜終わる（食べ終わる）",
   "kana": "〜おわる（たべおわる）",
-  "arti": "Selesai 〜 (cth: selesai makan)",
+  "arti": "Selesai … (misal: selesai makan)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -36802,7 +36802,7 @@
   "bab": 47,
   "kata": "入院する",
   "kana": "にゅういんする",
-  "arti": "Dirawat di rumah sakit; opname",
+  "arti": "Opname, dirawat di rumah sakit",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -36856,7 +36856,7 @@
   "bab": 47,
   "kata": "香典／お香典",
   "kana": "こうでん",
-  "arti": "Uang duka / belasungkawa",
+  "arti": "Belasungkawa, uang duka",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36869,7 +36869,7 @@
   "bab": 47,
   "kata": "〜用（お葬式用）",
   "kana": "〜よう（おそうしきよう）",
-  "arti": "Untuk 〜 (cth: untuk upacara pemakaman)",
+  "arti": "Untuk … (misal: untuk upacara pemakaman)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36908,7 +36908,7 @@
   "bab": 47,
   "kata": "感じ",
   "kana": "かんじ",
-  "arti": "Yang tampak; tampilan",
+  "arti": "Tampilan, yang tampak",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36921,7 +36921,7 @@
   "bab": 47,
   "kata": "花嫁",
   "kana": "はなよめ",
-  "arti": "Pengantin; mempelai wanita",
+  "arti": "Mempelai wanita, pengantin",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36973,7 +36973,7 @@
   "bab": 47,
   "kata": "イメージ",
   "kana": "イメージ",
-  "arti": "Gambaran; imaji",
+  "arti": "Imaji, gambaran",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -36999,7 +36999,7 @@
   "bab": 47,
   "kata": "本人",
   "kana": "ほんにん",
-  "arti": "Orang itu sendiri; orangnya",
+  "arti": "Orangnya, orang itu sendiri",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -37064,7 +37064,7 @@
   "bab": 47,
   "kata": "掃除の人",
   "kana": "そうじのひと",
-  "arti": "Orang atau petugas yang membereskan / merapikan",
+  "arti": "Merapikan, orang atau petugas yang membereskan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -37142,7 +37142,7 @@
   "bab": 47,
   "kata": "〜杯",
   "kana": "〜はい",
-  "arti": "〜 gelas (untuk menyatakan satuan)",
+  "arti": "… gelas (untuk menyatakan satuan)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -37285,7 +37285,7 @@
   "bab": 47,
   "kata": "そうしたら",
   "kana": "そうしたら",
-  "arti": "Lalu; dan kemudian",
+  "arti": "Dan kemudian, lalu",
   "jenis": "KET",
   "pos": [
    "KET"
@@ -37376,7 +37376,7 @@
   "bab": 47,
   "kata": "〜かな？",
   "kana": "〜かな？",
-  "arti": "(Saya) penasaran / bertanya-tanya kenapa ~? (ekspresi ketika pembicara merasa penasaran dan bertanya pada dirinya sendiri)",
+  "arti": "(Saya) penasaran / bertanya-tanya kenapa …? (ekspresi saat pembicara merasa penasaran dan bertanya pada dirinya sendiri)",
   "jenis": "UNG",
   "pos": [
    "UNG"
@@ -37498,7 +37498,7 @@
   "bab": 48,
   "kata": "感じる",
   "kana": "かんじる",
-  "arti": "Merasa; merasa kan",
+  "arti": "Merasa kan, merasa",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -37591,7 +37591,7 @@
   "bab": 48,
   "kata": "市民体育館",
   "kana": "しみんたいいくかん",
-  "arti": "Gimnasium / gedung olahraga publik",
+  "arti": "Gedung olahraga publik, gimnasium",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -37630,7 +37630,7 @@
   "bab": 48,
   "kata": "ゲームコーナー",
   "kana": "ゲームコーナー",
-  "arti": "Gamearcade; pusat permainan arkade",
+  "arti": "Pusat permainan arkade, gamearcade",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -37682,7 +37682,7 @@
   "bab": 48,
   "kata": "このあと",
   "kana": "このあと",
-  "arti": "Setelah ini; kemudian",
+  "arti": "Kemudian, setelah ini",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -37882,7 +37882,7 @@
   "bab": 49,
   "kata": "水を切る",
   "kana": "みずをきる",
-  "arti": "Dikeringkan; mengeringkan",
+  "arti": "Mengeringkan, dikeringkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -37910,7 +37910,7 @@
   "bab": 49,
   "kata": "使い切る",
   "kana": "つかいきる",
-  "arti": "Menghabiskan; habis digunakan",
+  "arti": "Habis dipakai, menghabiskan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -37938,7 +37938,7 @@
   "bab": 49,
   "kata": "まとめる",
   "kana": "まとめる",
-  "arti": "Dikumpulkan; mengumpulkan",
+  "arti": "Mengumpulkan, dikumpulkan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -37952,7 +37952,7 @@
   "bab": 49,
   "kata": "止める（水を止める）",
   "kana": "とめる（みずをとめる）",
-  "arti": "Mematikan (air); menutup (keran)",
+  "arti": "Menutup (keran), mematikan (air)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -37966,7 +37966,7 @@
   "bab": 49,
   "kata": "分ける",
   "kana": "わける",
-  "arti": "Memilah; membagi",
+  "arti": "Membagi, memilah",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -37980,7 +37980,7 @@
   "bab": 49,
   "kata": "しみこませる",
   "kana": "しみこませる",
-  "arti": "Dibiarkan terendam; diserap",
+  "arti": "Diserap, dibiarkan terendam",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -38022,7 +38022,7 @@
   "bab": 49,
   "kata": "燃える（燃えるごみ）",
   "kana": "もえる（もえるごみ）",
-  "arti": "Dapat dibakar (cth: sampah yang dapat dibakar)",
+  "arti": "Dapat dibakar (misal: sampah yang dapat dibakar)",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -38064,7 +38064,7 @@
   "bab": 49,
   "kata": "節約する",
   "kana": "せつやくする",
-  "arti": "Menghemat; melakukan penghematan",
+  "arti": "Melakukan penghematan, menghemat",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -38186,7 +38186,7 @@
   "bab": 49,
   "kata": "設定温度",
   "kana": "せっていおんど",
-  "arti": "Pengaturan / setelan temperatur",
+  "arti": "Setelan temperatur, pengaturan",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -38212,7 +38212,7 @@
   "bab": 49,
   "kata": "洗剤",
   "kana": "せんざい",
-  "arti": "Detergen; sabun pembersih",
+  "arti": "Sabun pembersih, detergen",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -38238,7 +38238,7 @@
   "bab": 49,
   "kata": "マイ〜（マイストロー）",
   "kana": "マイ〜（マイストロー）",
-  "arti": "My 〜; 〜 pribadi (cth: sedotan pribadi)",
+  "arti": "… pribadi (misal: sedotan pribadi), my …",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -38290,7 +38290,7 @@
   "bab": 49,
   "kata": "〜種類（4種類）",
   "kana": "〜しゅるい（よんしゅるい）",
-  "arti": "〜 jenis (cth: 4 jenis)",
+  "arti": "… jenis (misal: 4 jenis)",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -38498,7 +38498,7 @@
   "bab": 49,
   "kata": "大きさ",
   "kana": "おおきさ",
-  "arti": "Ukuran; besarnya",
+  "arti": "Besarnya, ukuran",
   "jenis": "KB",
   "pos": [
    "KB"
@@ -38537,7 +38537,7 @@
   "bab": 50,
   "kata": "言う",
   "kana": "いう",
-  "arti": "Mengatakan; mengucapkan",
+  "arti": "Mengucapkan, mengatakan",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -38551,7 +38551,7 @@
   "bab": 50,
   "kata": "思う",
   "kana": "おもう",
-  "arti": "Mengira; berpikir",
+  "arti": "Berpikir, mengira",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -38607,7 +38607,7 @@
   "bab": 50,
   "kata": "承認する",
   "kana": "しょうにんする",
-  "arti": "Menyetujui; menerima",
+  "arti": "Menerima, menyetujui",
   "jenis": "KK",
   "pos": [
    "KK"
@@ -38674,7 +38674,7 @@
   "bab": 50,
   "kata": "お知らせ",
   "kana": "おしらせ",
-  "arti": "Pemberitahuan; notifikasi",
+  "arti": "Notifikasi, pemberitahuan",
   "jenis": "KB",
   "pos": [
    "KB"

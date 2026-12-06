@@ -56,6 +56,11 @@ def web_excluded(rel):
     return False
 
 
+def never_published(rel):
+    """Disimpan di repo sebagai arsip/acuan, tapi tidak pernah ikut ke proyek mana pun."""
+    return any(rel.startswith(p) if p.endswith("/") else rel == p for p in CONF.get("never_publish", []))
+
+
 def all_files():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         rel_dir = os.path.relpath(dirpath, ROOT)
@@ -113,7 +118,7 @@ def main():
 
     count, size, too_big = 0, 0, []
     for rel in all_files():
-        if owner(rel) != target:
+        if never_published(rel) or owner(rel) != target:
             continue
         if target == "web" and web_excluded(rel):
             continue

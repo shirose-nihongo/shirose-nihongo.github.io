@@ -6,6 +6,12 @@ from plan import MERGE, ASSIGN
 from vocab50 import build as build_vocab, ORD, NAMA, norm
 import ex_a, ex_b, ex_c
 from partikel import PARTIKEL
+from tulis_a import TULIS as _TA
+from tulis_b import TULIS as _TB
+from tulis_c import TULIS as _TC
+from ubah_arti import ubah
+from arti_kanji import A as ARTI_K
+TULIS = {**_TA, **_TB, **_TC}
 EX = {**ex_a.EX, **ex_b.EX, **ex_c.EX}
 R = os.path.join(H, '..', '..', 'irodori-rapi', 'data')
 OUT = os.path.join(H, '..')
@@ -79,6 +85,9 @@ for bab in range(1, 51):
         if k in PENJ: penj = PENJ[k]
         if k in NOTE: note = NOTE[k]
         if bab <= 25 and k in POLA_A1: pola = kata = kana = POLA_A1[k]
+        TW = TULIS.get(k)
+        if TW:
+            penj, rumus, note, tabel = TW['p'], list(TW['r']), TW.get('n', ''), list(TW.get('t', []))
         penj = penj.replace('トンです lebih natural daripada 私はトンです', 'サリです lebih natural daripada 私はサリです')
         ex = EX[k]
         bunpou.append(dict(no=bab * 100 + i, bab=bab, tahap=TAHAP(bab), pola=pola, kata=kata, kana=kana, arti=x['arti'], asal='',
@@ -92,7 +101,7 @@ kos = []
 for bab in range(1, 51):
     for i, w in enumerate(vocab[bab], 1):
         j = w['jenis']
-        d = dict(no=bab * 1000 + i, bab=bab, kata=w['kata'], kana=w['kana'], arti=w['arti'],
+        d = dict(no=bab * 1000 + i, bab=bab, kata=w['kata'], kana=w['kana'], arti=ubah(w['arti']),
                  jenis='KK' if j.startswith('KK') else j, pos=['KK' if j.startswith('KK') else j[:2] if j.startswith('KS') else j],
                  contoh='', arti_contoh='')
         if j.startswith('KK'): d['grup'] = int(j[2])
@@ -120,7 +129,7 @@ for k in KJ:
     else:  # kanji angka: di kosakata ditulis dengan digit (3つ, 300円), jadi contohnya dari daftar kanji
         c = [dict(k=x['k'], r=x['r'], a=x['a'], j=x.get('j', '')) for x in k.get('c', [])]
         sumber = 'daftar kanji'
-    kanji.append(dict(k=k['k'], on=k.get('on', ''), kun=k.get('kun', ''), a=k.get('a', ''), lv=k.get('lv', ''),
+    kanji.append(dict(k=k['k'], on=k.get('on', ''), kun=k.get('kun', ''), a=ARTI_K.get(k['k'], k.get('a', '')), lv=k.get('lv', ''),
                       goresan=STROKE.get(k['k'], 0), c=c, contoh_dari=sumber))
 kanji.sort(key=lambda k: (LVR.get(k['lv'], 3), k['goresan'], -len(k['c']), k['k']))
 PER_BAB = -(-len(kanji) // 50)
@@ -161,7 +170,8 @@ for b in range(1, 51):
         if x['penjelasan']: L += [x['penjelasan'], '']
         L += ['**Rumus:**', ''] + [f'- {r}' for r in x['rumus']] + ['']
         if x['tabel']:
-            L += ['| | | |', '|---|---|---|'] + [f"| {t.get('j','')} | {t.get('h','')} | {t.get('r','')} |" for t in x['tabel']] + ['']
+            for t in x['tabel']:
+                L += [f"**{t['j']}**", '', '| ' + ' | '.join(t['h']) + ' |', '|' + '---|' * len(t['h'])] + ['| ' + ' | '.join(b) + ' |' for b in t['r']] + ([t['c']] if t.get('c') else []) + ['']
         L += ['**Contoh:**', '']
         L += [f"- {st(x['contoh'])}  \n  *{x['arti_contoh']}*"] + [f"- {st(c['j'])}  \n  *{c['a']}*" for c in x['contoh_lain']]
         if x['note']: L += ['', f"> {x['note']}"]
@@ -204,3 +214,20 @@ for b in range(1, 51):
         L.append(f"| {k['no']} | **{k['k']}** | {k['lv']} | {k['goresan']} | {k['on']} | {k['kun']} | {k['a']} | {ex} |")
 open(os.path.join(OUT, 'KANJI-50.md'), 'w').write('\n'.join(L) + '\n')
 print('kosakata', len(kos), 'dup dibuang', dup, '| bunpou', len(bunpou), '| kanji', len(kanji))
+
+# ---------- ekspor ke web: satu jalur 50 bab (kunci level internal "ir0") ----------
+WEB = os.path.abspath(os.path.join(OUT, '..', '..', 'data'))
+def nomori(arr):
+    out = []
+    for i, x in enumerate(arr, 1):
+        y = dict(x); y['no'] = i; out.append(y)
+    return out
+web_kos = nomori([{k: w[k] for k in ('kata', 'kana', 'arti', 'contoh', 'arti_contoh', 'pos', 'bab', 'jenis') if k in w} | ({'grup': w['grup']} if 'grup' in w else {}) for w in kos])
+web_kj = nomori([dict(bab=k['bab'], n=k['n'], k=k['k'], on=k['on'], kun=k['kun'], a=k['a'], lv=k['lv'], goresan=k['goresan'],
+                      c=[dict(k=c['k'], r=c['r'], a=c['a']) for c in k['c']]) for k in kanji])
+web_bp = nomori([{k: b[k] for k in ('bab', 'pola', 'kata', 'kana', 'arti', 'penjelasan', 'rumus', 'note', 'contoh', 'arti_contoh', 'tabel', 'kk')} | {'asal': '', 'contoh_lain': [dict(jp=c['j'], id=c['a']) for c in b['contoh_lain']]} for b in bunpou])
+for t, d in (('kosakata', web_kos), ('kanji', web_kj), ('bunpou', web_bp)):
+    json.dump(d, open(os.path.join(WEB, f'{t}-ir0.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump([dict(bab=i + 1, judul=t[0], jp=t[1], tahap=TAHAP(i + 1)) for i, t in enumerate(TEMA)],
+          open(os.path.join(WEB, 'jft', 'tema.json'), 'w'), ensure_ascii=False, indent=0)
+print('web:', WEB, len(web_kos), len(web_kj), len(web_bp))

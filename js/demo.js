@@ -37,7 +37,7 @@
     const t = (C.langganan && C.langganan.teks) || "Halo admin Shirose Nihongo, saya mau tanya harga paket berlangganan.";
     return u + (u.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(t + " (dari akun Demo)");
   };
-  const progIdx = () => { const h = (location.hash || "") + " " + (window.__rute || ""); return /ssw/i.test(h) ? 2 : /jft|^ir|irodori/i.test(h) ? 1 : 0; };
+  const progIdx = () => { const h = (location.hash || "") + " " + (window.__rute || ""); return /ssw/i.test(h) ? 2 : /jft|^ir/i.test(h) ? 1 : 0; };
   const rp = (n) => "Rp" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const hargaRows = (i) => {
     const M = (window.LANDING_CONFIG || {}).membership; if (!M) return "";

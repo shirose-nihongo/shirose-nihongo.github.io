@@ -1,4 +1,5 @@
 /* Service worker: network-first, cache fallback */
+// v629 — JFT-Basic satu jalur kurikulum 50 bab (data/*-ir0.json, data/jft/tema.json); slide & audio buku sumber tidak ditayangkan.
 // v596 — Kaiwa 会話 (js/kaiwa.js, css/kaiwa.css, data/kaiwa/kaiwa.json + kaiwa-ssw.json): percakapan bergambar, umum dan SSW (terpisah).
 // v620 — merge main + Kaiwa SSW 60 adegan (teks) untuk penginapan, peternakan, perikanan, truk, logistik, penerbangan.
 // v613 — Kaiwa SSW: 180 foto baru (Gedung, Pabrik Makanan, Restoran; 60 adegan tiap bidang).
@@ -24,7 +25,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v628";
+const CACHE = "shirose-nihongo-v629";
 const AUDIO = "shirose-audio-v1";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
@@ -72,7 +73,7 @@ const CORE = [
   "./js/ssw.js",
   "./js/jft.js",
   "./js/jft-adegan.js?v=20261129h",
-  "./js/jft-istilah.js?v=20261129h",
+  "./js/jft-istilah.js?v=20261212a",
   "./js/login-reward.js",
   "./js/character-pet.js", "./js/character-set.js",
   "./cloudflare/gacha-core.js",

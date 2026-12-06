@@ -10,7 +10,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 申す | もうす | Bernama; dipanggil sebagai (nama) |
+| 申す | もうす | Dipanggil sebagai (nama), bernama |
 
 **Kata kerja grup 2** (1)
 
@@ -45,7 +45,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 元気（な） | げんき（な） | Sehat; bugar |
+| 元気（な） | げんき（な） | Bugar, sehat |
 
 **Keterangan** (9)
 
@@ -54,7 +54,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | どうも | どうも | Makasih. |
 | よく | よく | Dengan baik |
 | もう少し | もうすこし | Sedikit lagi |
-| ゆっくり | ゆっくり | Perlahan; pelan |
+| ゆっくり | ゆっくり | Pelan, perlahan |
 | 少し | すこし | Sedikit |
 | はい、どうぞ | はい、どうぞ | Silakan. |
 | じゃあ | じゃあ | Kalau begitu... |
@@ -65,13 +65,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 失礼します | しつれいします | Saya permisi; Saya pamit. |
+| 失礼します | しつれいします | Saya pamit., saya permisi |
 | お先に失礼します | おさきにしつれいします | Permisi, saya duluan. |
 | おはよう（ございます） | おはよう（ございます） | Selamat pagi. |
 | こんにちは | こんにちは | Selamat siang. |
 | こんばんは | こんばんは | Selamat malam. |
 | じゃあ、また | じゃあ、また | Sampai jumpa. |
-| おやすみ（なさい） | おやすみ（なさい） | Selamat tidur; Selamat beristirahat. |
+| おやすみ（なさい） | おやすみ（なさい） | Selamat beristirahat., selamat tidur |
 | お疲れさま（でした） | おつかれさま（でした） | Sampai jumpa, terima kasih atas kerja kerasnya. |
 | ありがとうございます | ありがとうございます | Terima kasih. |
 | すみません | すみません | Terima kasih. |
@@ -81,18 +81,18 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | いいえ | いいえ | Sama-sama. |
 | わあ | わあ | Wah! (menunjukkan rasa terkejut) |
 | ごめん | ごめん | Maaf. |
-| お願いします | おねがいします | Tolong. |
-| 言ってください | いってください | Tolong katakan / ucapkan. |
-| 見せてください | みせてください | Tolong tunjukkan. |
-| 書いてください | かいてください | Tolong tulis. |
+| お願いします | おねがいします | Mohon. |
+| 言ってください | いってください | Mohon katakan / ucapkan. |
+| 見せてください | みせてください | Mohon tunjukkan. |
+| 書いてください | かいてください | Mohon tulis. |
 | わかりません | わかりません | Saya tidak mengert i / paham. |
 | わかりました | わかりました | Saya mengerti / paham. |
 | はい | はい | Ya |
-| わかりますか？ | わかりますか？ | Apakah Anda paham / mengerti? |
+| わかりますか？ | わかりますか？ | Mengerti?, apakah Anda paham |
 | できますか？ | できますか？ | Apakah Anda bisa? |
 | できます | できます | Saya bisa. |
 | わかります | わかります | Saya paham/mengerti. |
-| あのう | あのう | Emm... (ungkapan yang digunakan saat pembicara ingin mulai berbicara dengan seseorang) |
+| あのう | あのう | Emm... (ungkapan yang dipakai saat pembicara ingin mulai berbicara dengan seseorang) |
 | 何ですか？ | なんですか？ | Apa? |
 | 何と言いますか？ | なんといいますか？ | Apakah penyebutannya? |
 | え？ | え? | Hah? |
@@ -124,9 +124,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 西暦 | せいれき | Penanggalan Masehi |
-| 〜年 | 〜ねん | Tahun 〜 |
-| 〜月（12月） | 〜がつ（じゅうにがつ） | Bulan 〜 (contoh: 12 月 = bulan ke-12 = Desember) |
-| 〜日 | 〜にち | Tanggal 〜 |
+| 〜年 | 〜ねん | Tahun … |
+| 〜月（12月） | 〜がつ（じゅうにがつ） | Bulan … (misal: 12 月 = bulan ke-12 = Desember) |
+| 〜日 | 〜にち | Tanggal … |
 | 誕生日 | たんじょうび | Ulang tahun |
 | 何曜日 | なんようび | Hari apa |
 | 月曜日／月 | げつようび | Senin |
@@ -183,7 +183,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 何日 | なんにち | Tanggal berapa |
 | カレンダー | カレンダー | Kalender |
 | 1日 | いちにち | Sepanjang hari |
-| いつか | いつか | Suatu hari nanti |
+| いつか | いつか | Sebuah hari nanti |
 
 **Kata sifat い** (1)
 
@@ -195,7 +195,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 特別（な） | とくべつ（な） | Spesial; khusus |
+| 特別（な） | とくべつ（な） | Khusus, spesial |
 
 ## Bab 3. Isi tasku: barang pribadi（かばんの中）
 
@@ -217,7 +217,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 持って来る | もってくる | Membawakan; membawa |
+| 持って来る | もってくる | Membawa, membawakan |
 
 **Kata benda** (19)
 
@@ -265,9 +265,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 座る | すわる | Duduk |
 | 立つ | たつ | Berdiri |
-| かぶる（帽子をかぶる） | かぶる（ぼうしをかぶる） | Memakai; mengenakan (cth: memakai topi) |
-| はく（くつをはく） | はく（くつをはく） | Memakai; mengenakan (cth: memakai sepatu) |
-| はやす（ひげをはやす） | はやす（ひげをはやす） | Menumbuhkan (cth: menumbuhkan jenggot) |
+| かぶる（帽子をかぶる） | かぶる（ぼうしをかぶる） | Mengenakan (misal: memakai topi), memakai |
+| はく（くつをはく） | はく（くつをはく） | Mengenakan (misal: memakai sepatu), memakai |
+| はやす（ひげをはやす） | はやす（ひげをはやす） | Menumbuhkan (misal: menumbuhkan jenggot) |
 | 泣く | なく | Menangis |
 | 驚く | おどろく | Terkejut |
 
@@ -281,7 +281,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| する（ピアスをする） | する（ピアスをする） | Memakai; mengenakan (cth: mengenakan anting-anting) |
+| する（ピアスをする） | する（ピアスをする） | Memakai, mengenakan (misal: mengenakan anting-anting) |
 | 引退する | いんたいする | Pensiun |
 
 **Kata benda** (27)
@@ -289,8 +289,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 友だち | ともだち | Teman |
-| 先輩 | せんぱい | Kakak tingkat; senior |
-| 後輩 | こうはい | Adik tingkat; junior |
+| 先輩 | せんぱい | Senior, kakak tingkat |
+| 後輩 | こうはい | Junior, adik tingkat |
 | 背 | せ | Tinggi badan |
 | ピアス | ピアス | Anting-anting |
 | ワンピース | ワンピース | Baju terusan |
@@ -300,19 +300,19 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | ズボン | ズボン | Celana panjang |
 | 男の人 | おとこのひと | Pria |
 | ジャンパー | ジャンパー | Jaket |
-| 恋人 | こいびと | Pacar; kekasih |
+| 恋人 | こいびと | Kekasih, pacar |
 | この間 | このあいだ | Beberapa waktu lalu |
 | 今度 | こんど | Kali ini |
 | 見た目 | みため | Penampilan |
 | 歌 | うた | Menyanyi |
 | 演技 | えんぎ | Berakting |
-| ダンス | ダンス | Berdansa; menari |
+| ダンス | ダンス | Menari, berdansa |
 | 歌手 | かしゅ | Penyanyi |
 | 俳優 | はいゆう | Aktor |
 | きっかけ | きっかけ | Hal yang memicu /mendorong / membuat jadi (suka) |
 | 映画祭 | えいがさい | Festival film |
 | 世界中 | せかいじゅう | Seluruh dunia |
-| ファン | ファン | Fan; penggemar |
+| ファン | ファン | Penggemar, fan |
 | ハイキング | ハイキング | Hiking |
 | 同僚 | どうりょう | Rekan kerja |
 
@@ -358,7 +358,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 足りない | たりない | Tidak cukup; kurang |
+| 足りない | たりない | Kurang, tidak cukup |
 
 **Kata kerja grup 3** (1)
 
@@ -408,9 +408,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 7つ | ななつ | Tujuh (untuk benda) |
 | 8つ | やっつ | Delapan (untuk benda) |
 | 9つ | ここのつ | Sembilan (untuk benda) |
-| 〜枚 | 〜まい | 〜 lembar |
-| 〜円 | 〜えん | 〜 yen |
-| 〜番 | 〜ばん | Nomor 〜 |
+| 〜枚 | 〜まい | … lembar |
+| 〜円 | 〜えん | … yen |
+| 〜番 | 〜ばん | Nomor … |
 | 100円ショップ | ひゃくえんショップ | Toko serba 100-yen |
 | 1円 | いちえん | 1 yen |
 | 5円 | ごえん | 5 yen |
@@ -455,8 +455,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 9,000円 | きゅうせんえん | 9,000 yen |
 | 10,000円 | いちまんえん | 10,000 yen |
 | いくら | いくら | Berapa (menanyakan harga) |
-| 〜個 | 〜こ | 〜 buah (untuk menghitung benda kecil) |
-| 〜g | 〜グラム | 〜 g (gram) |
+| 〜個 | 〜こ | … buah (untuk menghitung benda kecil) |
+| 〜g | 〜グラム | … g (gram) |
 | 1個 | いっこ | 1 buah |
 | 2個 | にこ | 2 buah |
 | 3個 | さんこ | 3 buah |
@@ -468,12 +468,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 9個 | きゅうこ | 9 buah |
 | 10個 | じゅっこ | 10 buah |
 | 何個 | なんこ | Berapa buah |
-| 〜割引（二割引き） | 〜わりびき（にわりびき） | 〜 diskon sepersepuluh (contoh: diskon 20%) |
-| 〜％引（10％引） | 〜パーセントびき（じゅっパーセントびき） | 〜 diskon % (contoh: diskon 10%) |
-| 〜円引（50円引） | 〜えんびき（ごじゅうえんびき） | Diskon 〜 yen (contoh: diskon 50 yen) |
+| 〜割引（二割引き） | 〜わりびき（にわりびき） | … diskon sepersepuluh (misal: diskon 20%) |
+| 〜％引（10％引） | 〜パーセントびき（じゅっパーセントびき） | … diskon % (misal: diskon 10%) |
+| 〜円引（50円引） | 〜えんびき（ごじゅうえんびき） | Diskon … yen (misal: diskon 50 yen) |
 | 値下価格 | ねさげかかく | Harga setelah diskon |
 | 半額 | はんがく | Setengah harga |
-| 〜円均一 | 〜えんきんいつ | Semua 〜 yen (contoh: semua 50 yen) |
+| 〜円均一 | 〜えんきんいつ | Semua … yen (misal: semua 50 yen) |
 
 **Kata sifat い** (2)
 
@@ -492,19 +492,19 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| その | その | 〜 itu (di dekat pendengar) |
-| この | この | 〜 ini (dekat pembicara) |
-| あの | あの | 〜 itu (jauh dari pembicara dan pendengar) |
-| 〜ずつ | 〜ずつ | Masing-masing 〜 |
+| その | その | … itu (di dekat pendengar) |
+| この | この | … ini (dekat pembicara) |
+| あの | あの | … itu (jauh dari pembicara dan pendengar) |
+| 〜ずつ | 〜ずつ | Masing-masing … |
 
 **Ungkapan** (6)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜でお願いします | 〜でおねがいします | Saya ingin bayar dengan 〜 |
+| 〜でお願いします | 〜でおねがいします | Saya ingin bayar dengan … |
 | あれ | あれ | Itu (jauh dari pembicara dan pendengar) |
-| いいです | いいです | Tidak, terima kasih. (Digunakan ketika menolak sesuatu. Sama seperti けっこうです) |
-| 〜は、どうしますか？ | 〜は、どうしますか？ | Bagaimana dengan 〜 ? |
+| いいです | いいです | Tidak, terima kasih. (Digunakan saat menolak sesuatu. Sama seperti けっこうです) |
+| 〜は、どうしますか？ | 〜は、どうしますか？ | Bagaimana dengan … ? |
 | だいじょうぶです | だいじょうぶです | Tidak usah. (Ungkapan untuk menolak suatu tawaran) |
 | タッチしてくださいた | タッチしてくださいた | Terima kasih banyak. (Digunakan untuk menyatakan terima kasih atas sesuatu yang telah selesai dilakukan) |
 
@@ -543,16 +543,16 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | タイ | タイ | Thailand |
 | ブラジル | ブラジル | Brazil |
 | インドネシア | インドネシア | Indonesia |
-| 出身／ご出身 | しゅっしん | Daerah asal; daerah asal (orang lain) |
+| 出身／ご出身 | しゅっしん | Daerah asal (orang lain), daerah asal |
 | ベトナム | ベトナム | Vietnam |
 | ハノイ | ハノイ | Hanoi |
-| 国／お国 | くに | Negara; negara (orang lain) |
+| 国／お国 | くに | Negara (orang lain), negara |
 | どちら | どちら | Mana (bentuk sopan) |
 | フエ | フエ | Hue |
 | カンボジア | カンボジア | Kamboja |
 | フィリピン | フィリピン | Filipina |
 | 日本 | にほん | Jepang |
-| 〜出身（中国出身） | 〜しゅっしん（ちゅうごくしゅっしん） | Berasal dari ~ (cth: berasal dari Tiongkok) |
+| 〜出身（中国出身） | 〜しゅっしん（ちゅうごくしゅっしん） | Berasal dari … (misal: berasal dari Tiongkok) |
 
 **Kata sifat な** (1)
 
@@ -573,10 +573,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜から来ました | 〜からきました | Berasal dari 〜 / datang dari 〜 |
-| はじめまして | はじめまして | Halo; Perkenalkan. (diucapkan ketika bertemu seseorang untuk pertama kalinya) |
+| 〜から来ました | 〜からきました | Datang dari …, berasal dari … |
+| はじめまして | はじめまして | Halo, perkenalkan. (diucapkan saat bertemu seseorang untuk pertama kalinya) |
 | どちらからですか？ | どちらからですか？ | Anda berasal dari mana? |
-| 〜からですか？ | 〜からですか？ | Apakah Anda dari 〜 ? |
+| 〜からですか？ | 〜からですか？ | Apakah Anda dari … ? |
 
 ## Bab 7. Foto keluarga（家族の写真）
 
@@ -592,7 +592,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 似ている | にている | Serupa; mirip |
+| 似ている | にている | Mirip, serupa |
 
 **Kata kerja grup 3** (1)
 
@@ -613,13 +613,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 夫 | おっと | Suami (saya) |
 | 妻 | つま | Istri (saya) |
 | 子ども | こども | Anak |
-| こちら | こちら | Ini (digunakan ketika memperkenalkan orang lain) |
-| 家族／ご家族 | かぞく | Keluarga; keluarga (orang lain) |
+| こちら | こちら | Ini (dipakai saat memperkenalkan orang lain) |
+| 家族／ご家族 | かぞく | Keluarga (orang lain), keluarga |
 | どこ | どこ | Di mana |
 | おじいさん | おじいさん | Kakek-kakek |
 | お子さん | おこさん | Anak (orang lain) |
 | 娘 | むすめ | Anak perempuan |
-| 〜人家族（3人家族） | 〜にんかぞく（さんにんかぞく） | Keluarga dengan 〜 anggota (keluarga dengan tiga anggota) |
+| 〜人家族（3人家族） | 〜にんかぞく（さんにんかぞく） | Keluarga dengan … anggota (keluarga dengan tiga anggota) |
 | 奥さん | おくさん | Istri |
 | お母さん | おかあさん | Ibu (orang lain) |
 | お兄さん | おにいさん | Kakak laki-laki (orang lain) |
@@ -646,13 +646,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 大切（な） | たいせつ（な） | Penting; berharga |
+| 大切（な） | たいせつ（な） | Berharga, penting |
 
 **Keterangan** (3)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| うちの | うちの | 〜 saya; 〜 kami |
+| うちの | うちの | … kami, … saya |
 | それから | それから | Kemudian |
 | そう | そう | Begitu... (bentuk informal dari そうですか) |
 
@@ -661,10 +661,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 紹介します | しょうかいします | Akan saya perkenalkan. |
-| 住んでいます | すんでいます | Bertempat tinggal; berdomisili |
+| 住んでいます | すんでいます | Berdomisili, bertempat tinggal |
 | あれ？ | あれ？ | Lho? (mengungkapkan keterkejutan) |
 | へー | へー | Waah... (mengungkapkan sedikit ketertarikan) |
-| かわいいですね | かわいいですね | Manis, ya; Imut, ya. |
+| かわいいですね | かわいいですね | Imut, ya., manis, ya |
 
 ## Bab 8. Ini punya siapa? Benda milik orang（だれのですか）
 
@@ -688,7 +688,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 確認する | かくにんする | Mengecek; memastikan |
+| 確認する | かくにんする | Memastikan, mengecek |
 
 **Kata benda** (9)
 
@@ -698,24 +698,24 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | だれ | だれ | Siapa |
 | それ | それ | Itu (dekat pembicara) |
 | 特徴 | とくちょう | Ciri-ciri |
-| 機種 | きしゅ | Model; tipe |
-| カバー | カバー | Cover; penutup |
+| 機種 | きしゅ | Tipe, model |
+| カバー | カバー | Penutup, cover |
 | 遺失物届 | いしつぶつとどけ | Laporan mengenai barang hilang |
 | 落とし物 | おとしもの | Barang hilang dan temuan |
-| 心当たり | こころあたり | Mengetahui; mempunyai informasi |
+| 心当たり | こころあたり | Mempunyai informasi, mengetahui |
 
 **Kata sifat い** (2)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | 新しい | あたらしい | Baru |
-| 古い | ふるい | Tua; lama |
+| 古い | ふるい | Lama, tua |
 
 **Kata sifat な** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| シンプル（な） | シンプル（な） | Simpel; sederhana |
+| シンプル（な） | シンプル（な） | Sederhana, simpel |
 
 ## Bab 9. Kartu identitas: umur, nomor HP & alamat（わたしのプロフィール）
 
@@ -731,7 +731,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 教える | おしえる | Mengajar; mengajarkan |
+| 教える | おしえる | Mengajarkan, mengajar |
 
 **Kata kerja grup 3** (1)
 
@@ -744,16 +744,16 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 在留カード | ざいりゅうカード | Kartu izin tinggal |
-| 免許証 | めんきょしょう | Surat izin; lisensi |
+| 免許証 | めんきょしょう | Lisensi, surat izin |
 | 国籍 | こくせき | Kewarganegaraan |
 | 生年月日 | せいねんがっぴ | Tanggal lahir |
 | 住所 | じゅうしょ | Alamat |
 | 電話番号 | でんわばんごう | Nomor telepon |
 | 何歳 | なんさい | Berapa usianya? |
-| 〜歳 | 〜さい | 〜 tahun (usia) |
+| 〜歳 | 〜さい | … tahun (usia) |
 | 20歳 | にじゅっさい | Dua puluh tahun (usia) |
-| 〜区（南区） | 〜く（みなみく） | Distrik 〜 (contoh: Distrik Minami) |
-| 〜歳以上 | 〜さいいじょう | Usia 〜 tahun ke atas (contoh: usia 12 tahun ke atas) |
+| 〜区（南区） | 〜く（みなみく） | Distrik … (misal: Distrik Minami) |
+| 〜歳以上 | 〜さいいじょう | Usia … tahun ke atas (misal: usia 12 tahun ke atas) |
 | 申込書 | もうしこみしょ | Formulir pendaftaran |
 | 必要事項 | ひつようじこう | Informasi yang dibutuhkan |
 | パスポート | パスポート | Paspor |
@@ -763,7 +763,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 得意（な） | とくい（な） | Mahir; pandai |
+| 得意（な） | とくい（な） | Pandai, mahir |
 
 ## Bab 10. Profesi & tempat kerja/sekolah（仕事と職場）
 
@@ -794,15 +794,15 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| お客さん | おきゃくさん | Pelanggan; pembeli (digunakan untuk memanggil pelanggan yang tidak diketahui namanya) |
+| お客さん | おきゃくさん | Pelanggan, pembeli (dipakai untuk memanggil pelanggan yang tidak diketahui namanya) |
 | 会社 | かいしゃ | Perusahaan |
-| 〜先生 | 〜せんせい | 〜 sensee (kata sa paan untuk guru) |
+| 〜先生 | 〜せんせい | … sensee (kata sa paan untuk guru) |
 | 管理人室 | かんりにんしつ | Kantor/ruang pengawas gedung |
 | 学校 | がっこう | Sekolah |
 | 更衣室 | こういしつ | Ruang ganti |
 | 食堂 | しょくどう | Kantin |
 | 給湯室 | きゅうとうしつ | Pantri (pantry) |
-| 喫煙所 | きつえんじょ | Ruang merokok; area merokok |
+| 喫煙所 | きつえんじょ | Area merokok, ruang merokok |
 | 倉庫 | そうこ | Gudang |
 | 男性 | だんせい | Pria |
 | FAX | ファックス | Faksimile |
@@ -810,10 +810,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 机 | つくえ | Meja |
 | ごみ箱 | ごみばこ | Tempat sampah |
 | 応接室 | おうせつしつ | Ruang penerimaan tamu |
-| 事務室 | じむしつ | Ruang administrasi; ruang tata usaha |
+| 事務室 | じむしつ | Ruang tata usaha, ruang administrasi |
 | 仕事 | しごと | Pekerjaan |
 | 工場 | こうじょう | Pabrik |
-| 介護 | かいご | Pengasuhan; perawatan (lansia) |
+| 介護 | かいご | Perawatan (lansia), pengasuhan |
 | 建設 | けんせつ | Konstruksi |
 | 専門学校 | せんもんがっこう | Sekolah kejuruan |
 | 主婦 | しゅふ | Ibu rumah tangga |
@@ -831,7 +831,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 大変（な） | たいへん（な） | Sulit; berat |
+| 大変（な） | たいへん（な） | Berat, sulit |
 
 **Keterangan** (1)
 
@@ -843,10 +843,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜よ（いるよ） | 〜よ（いるよ） | Digunakan ketika memberitahukan informasi yang tidak diketahui lawan bicara |
-| 〜ね（いませんね） | 〜ね（いませんね） | Digunakan ketika berbagi informasi dengan lawan bicara |
+| 〜よ（いるよ） | 〜よ（いるよ） | Digunakan saat memberitahukan informasi yang tidak diketahui lawan bicara |
+| 〜ね（いませんね） | 〜ね（いませんね） | Digunakan saat berbagi informasi dengan lawan bicara |
 | 探してみます | さがしてみます | Saya akan mencoba mencarinya. |
-| ありました | ありました | Ada. (digunakan ketika menemukan benda yang dicari) |
+| ありました | ありました | Ada. (dipakai saat menemukan benda yang dicari) |
 
 ## Bab 11. Langit hari ini: cuaca & suhu（今日の天気）
 
@@ -856,11 +856,11 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| くもる | くもる | Berawan; mendung |
+| くもる | くもる | Mendung, berawan |
 | 降る | ふる | Turun (hujan; salju dll.) |
-| 吹く | ふく | (angin) bertiup; meniup |
+| 吹く | ふく | Meniup, (angin) bertiup |
 | 鳴る | なる | (guntur) bergemuruh |
-| 嫌になる | いやになる | Mengganggu; mengesalkan |
+| 嫌になる | いやになる | Mengesalkan, mengganggu |
 | やむ | やむ | Berhenti |
 | 死ぬ | しぬ | Mati |
 | 触る | さわる | Menyentuh |
@@ -869,7 +869,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 晴れる | はれる | Cerah; menjadi cerah |
+| 晴れる | はれる | Menjadi cerah, cerah |
 
 **Kata kerja grup 3** (1)
 
@@ -883,12 +883,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 天気／お天気 | てんき | Cuaca |
 | 温度 | おんど | Suhu |
-| 雨の日 | あめのひ | Ketika hujan; di hari hujan |
+| 雨の日 | あめのひ | Di hari hujan, ketika hujan |
 | 雪 | ゆき | Salju |
 | 雨 | あめ | Hujan |
 | くもり | くもり | Berawan |
-| 晴れ | はれ | Cerah; baik (cuaca) |
-| いい天気 | いいてんき | Cuacanya cerah; cuacanya baik |
+| 晴れ | はれ | Baik (cuaca), cerah |
+| いい天気 | いいてんき | Cuacanya baik, cuacanya cerah |
 | 風 | かぜ | Angin |
 | 雷 | かみなり | Guntur |
 | 今 | いま | Sekarang |
@@ -900,7 +900,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 外 | そと | Di luar |
 | 町 | まち | Kota |
 | 雨天 | うてん | Hujan |
-| 空気 | くうき | Angin; udara |
+| 空気 | くうき | Udara, angin |
 | 台風 | たいふう | Angin topan |
 | 大雪 | おおゆき | Salju lebat |
 
@@ -908,7 +908,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| すごい | すごい | Deras (hujan); hebat |
+| すごい | すごい | Hebat, deras (hujan) |
 | 強い | つよい | Kuat |
 
 **Kata sifat な** (1)
@@ -921,7 +921,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| だいぶ | だいぶ | Banyak; cukup |
+| だいぶ | だいぶ | Cukup, banyak |
 | ただ | ただ | Tapi |
 
 **Ungkapan** (1)
@@ -941,14 +941,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 押す | おす | Dorong |
 | 引く | ひく | Tarik |
 | 開く | ひらく | Buka |
-| とる | とる | Mengambil / mencuri |
-| ついている | ついている | Dengan 〜 |
+| とる | とる | Mencuri, mengambil |
+| ついている | ついている | Dengan … |
 
 **Kata kerja grup 2** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 着る | きる | Memakai; mengenakan (pakaian) |
+| 着る | きる | Mengenakan (pakaian), memakai |
 
 **Kata kerja grup 3** (2)
 
@@ -961,7 +961,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 浴衣 | ゆかた | Yukata (kimono berbahan katun yang digunakan saat musim panas) |
+| 浴衣 | ゆかた | Yukata (kimono berbahan katun yang dipakai saat musim panas) |
 | スカート | スカート | Rok |
 | 暮らし | くらし | (perlengkapan) rumah |
 | 服 | ふく | Pakaian |
@@ -987,32 +987,32 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 黄色 | きいろ | Kuning |
 | 黒 | くろ | Hitam |
 | ベージュ | ベージュ | Krem |
-| ピンク | ピンク | Pink; merah muda; merah jambu |
+| ピンク | ピンク | Merah muda, merah jambu, pink |
 | 茶色 | ちゃいろ | Cokelat |
 | グレー | グレー | Abu-abu |
-| カーキ | カーキ | Khaki; cokelat muda |
-| S | エス | Small; ukuran kecil |
-| M | エム | Medium; ukuran sedang |
-| L | エル | Large; ukuran besar |
-| XL | エックスエル | Extralarge; ukuran ekstra besar |
-| フリー | フリー | Satu ukuran / satu ukuran cocok untuk semua |
-| 〜cm（24.5cm） | 〜センチ（にじゅう△よんてん△ごセンチ） | 〜 cm (cth: 24,5 cm) |
+| カーキ | カーキ | Cokelat muda, khaki |
+| S | エス | Ukuran kecil, small |
+| M | エム | Ukuran sedang, medium |
+| L | エル | Ukuran besar, large |
+| XL | エックスエル | Ukuran ekstra besar, extralarge |
+| フリー | フリー | Satu ukuran cocok untuk semua, satu ukuran |
+| 〜cm（24.5cm） | 〜センチ（にじゅう△よんてん△ごセンチ） | … cm (misal: 24,5 cm) |
 | 全品 | ぜんぴん | Semua produk |
-| 〜％オフ（10%オフ） | 〜パーセントオフ（じゅっパーセントオフ） | Diskon / potongan 〜 % (cth: potongan 10%) |
+| 〜％オフ（10%オフ） | 〜パーセントオフ（じゅっパーセントオフ） | Diskon / potongan … % (misal: potongan 10%) |
 | セーター | セーター | Sweter |
-| 試着室 | しちゃくしつ | Ruang ganti; kamar pas |
+| 試着室 | しちゃくしつ | Kamar pas, ruang ganti |
 | さっき | さっき | Tadi |
 | ポイントカード | ポイントカード | Kartu poin |
-| スタンプ | スタンプ | Cap; stempel |
+| スタンプ | スタンプ | Stempel, cap |
 | 案内 | あんない | Informasi |
 | 呼び出し | よびだし | Panggilan |
-| 営業時間 | えいぎょうじかん | Jam buka; jam operasional |
-| セール | セール | Sale; obral |
-| 先ほど | さきほど | Tadi; baru saja |
+| 営業時間 | えいぎょうじかん | Jam operasional, jam buka |
+| セール | セール | Obral, sale |
+| 先ほど | さきほど | Baru saja, tadi |
 | 婦人服 | ふじんふく | Pakaian wanita |
-| 〜売り場（婦人服売り場） | 〜うりば（ふじんふくうりば） | Area penjualan (cth: area penjualan pakaian wanita) |
+| 〜売り場（婦人服売り場） | 〜うりば（ふじんふくうりば） | Area penjualan (misal: area penjualan pakaian wanita) |
 | 男性用 | だんせいよう | (untuk) laki-laki |
-| 〜限り（1週間限り） | 〜かぎり（いっしゅうかんかぎり） | Hanya ~ (saja) (cth: hanya untuk 1 minggu) |
+| 〜限り（1週間限り） | 〜かぎり（いっしゅうかんかぎり） | Hanya … (saja) (misal: hanya untuk 1 minggu) |
 
 **Kata sifat い** (6)
 
@@ -1029,9 +1029,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| きれい（な） | きれい（な） | Bersih; rapi |
-| すてき（な） | すてき（な） | Sangat bagus; luar biasa |
-| おしゃれ（な） | おしゃれ（な） | Modis; bergaya |
+| きれい（な） | きれい（な） | Rapi, bersih |
+| すてき（な） | すてき（な） | Luar biasa, sangat bagus |
+| おしゃれ（な） | おしゃれ（な） | Bergaya, modis |
 | 地味（な） | じみ（な） | Tidak mencolok (yang berwarna gelap) |
 | カジュアル（な） | カジュアル（な） | Kasual |
 | 派手（な） | はで（な） | Mencolok |
@@ -1040,12 +1040,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜とか | 〜とか | Misalnya (digunakan ketika memberikan contoh) |
+| 〜とか | 〜とか | Misalnya (dipakai saat memberikan contoh) |
 | それに | それに | Selain itu |
 | ただいま | ただいま | Saat ini |
 | 急に | きゅうに | Tiba-tiba |
 | もしかしたら | もしかしたら | Mungkin |
-| そのような | そのような | Seperti itu; demikian |
+| そのような | そのような | Demikian, seperti itu |
 
 **Ungkapan** (2)
 
@@ -1065,13 +1065,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 入る | はいる | Masuk |
 | 脱ぐ | ぬぐ | Melepas |
 | 使う | つかう | Menggunakan |
-| 切る | きる | Mematikan / OFF |
+| 切る | きる | OFF, mematikan |
 
 **Kata kerja grup 2** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 入れる | いれる | Menyalakan / ON |
+| 入れる | いれる | ON, menyalakan |
 
 **Kata kerja grup 3** (1)
 
@@ -1083,24 +1083,24 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 部屋 | へや | Kamar; ruangan |
+| 部屋 | へや | Ruangan, kamar |
 | ふとん | ふとん | Futon (kasur lipat tradisional Jepang) |
 | 除湿 | じょしつ | Menghilangkan kelembapan |
 | 玄関 | げんかん | Pintu/jalan masuk |
 | お風呂 | おふろ | Kamar mandi |
 | トイレ | トイレ | Toilet |
 | 階段 | かいだん | Tangga |
-| ベランダ | ベランダ | Beranda; serambi |
+| ベランダ | ベランダ | Serambi, beranda |
 | バルコニー | バルコニー | Balkon |
 | 台所 | だいどころ | Dapur |
 | キッチン | キッチン | Dapur |
-| 庭 | にわ | Halaman; pekarangan |
-| 居間 | いま | Ruang keluarga; ruang tamu |
-| リビング | リビング | Ruang keluarga; ruang tamu |
+| 庭 | にわ | Pekarangan, halaman |
+| 居間 | いま | Ruang tamu, ruang keluarga |
+| リビング | リビング | Ruang tamu, ruang keluarga |
 | 1階 | いっかい | Lantai satu |
 | 2階 | にかい | Lantai dua |
 | くつ | くつ | Sepatu |
-| 冷蔵庫 | れいぞうこ | Kulkas; lemari pendingin |
+| 冷蔵庫 | れいぞうこ | Lemari pendingin, kulkas |
 | 電子レンジ | でんしレンジ | Microwave |
 | 炊飯器 | すいはんき | Penanak nasi |
 | トースター | トースター | Pemanggang roti |
@@ -1117,7 +1117,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 寮 | りょう | Asrama |
 | シェアハウス | シェアハウス | Sharedhouse |
 | 一戸建て | いっこだて | Rumah tapak |
-| スタート | スタート | Mulai; start |
+| スタート | スタート | Start, mulai |
 | コース | コース | Mode cuci |
 | 冷房 | れいぼう | Sejuk |
 | 暖房 | だんぼう | Hangat |
@@ -1150,14 +1150,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | せまい | せまい | Sempit |
 | 大きい | おおきい | Besar |
 | 小さい | ちいさい | Kecil |
-| うるさい | うるさい | Bising; berisik |
-| きたない | きたない | Kotor; berantakan |
+| うるさい | うるさい | Berisik, bising |
+| きたない | きたない | Berantakan, kotor |
 
 **Kata sifat な** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 静か（な） | しずか（な） | Sepi; tenang |
+| 静か（な） | しずか（な） | Tenang, sepi |
 
 **Keterangan** (5)
 
@@ -1176,7 +1176,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 入ってください | はいってください | Silakan masuk. |
 | 脱いでください | ぬいでください | Mohon dilepas. |
 | 使ってください | つかってください | Silakan pakai. |
-| お世話になります | おせわになります | Mohon bantuannya. (ungkapan halus yang digunakan ketika bertemu dengan orang yang akan membantu kita) |
+| お世話になります | おせわになります | Mohon bantuannya. (ungkapan halus yang dipakai saat bertemu dengan orang yang akan membantu kita) |
 | いいですね | いいですね | Bagus, ya. |
 | どう？ | どう？ | Gimana? (bentuk informal dari どうですか？) |
 | ふーん | ふーん | Hmm… (respon informal untuk menunjukkan bahwa pembicara mendengarkan ucapan lawan bicara) |
@@ -1228,7 +1228,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| かわいい | かわいい | Lucu; imut |
+| かわいい | かわいい | Imut, lucu |
 
 **Kata sifat な** (1)
 
@@ -1284,7 +1284,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | ジュース | ジュース | Jus |
 | コーラ | コーラ | Kola |
 | ビール | ビール | Bir |
-| お酒 | おさけ | Sake; minuman beralkohol |
+| お酒 | おさけ | Minuman beralkohol, sake |
 | ご飯 | ごはん | Nasi |
 | パン | パン | Roti |
 | 卵 | たまご | Telur |
@@ -1304,7 +1304,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | ナイフ | ナイフ | Pisau |
 | スプーン | スプーン | Sendok |
 | はし | はし | Sumpit |
-| お菓子 | おかし | Kue; kudapan |
+| お菓子 | おかし | Kudapan, kue |
 | たい焼き | たいやき | Taiyaki (kue panggang berbentuk ikan kakap) |
 | コロッケ | コロッケ | Korokke (kroket) |
 | シュウマイ | シュウマイ | Shumai (dimsum / pangsit kukus) |
@@ -1319,7 +1319,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| おいしい | おいしい | Enak; lezat |
+| おいしい | おいしい | Lezat, enak |
 | 甘い | あまい | Manis |
 | 辛い | からい | Pedas |
 
@@ -1333,16 +1333,16 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜はちょっと… | 〜はちょっと… | Saya tidak begitu suka 〜. |
+| 〜はちょっと… | 〜はちょっと… | Saya tidak begitu suka …. |
 | いつも | いつも | Selalu |
-| あまり | あまり | Jarang; tidak terlalu sering |
+| あまり | あまり | Tidak terlalu sering, jarang |
 
 **Ungkapan** (9)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | はい、お願いします | はい、おねがいします | Ya, saya mau. |
-| 〜お願いします | 〜おねがいします | Saya mau 〜 |
+| 〜お願いします | 〜おねがいします | Saya mau … |
 | 好きです | すきです | Saya suka. |
 | すごい！ | すごい！ | Wah, hebat! |
 | だいじょうぶですか？ | だいじょうぶですか？ | Apa Anda bisa (makan)? |
@@ -1369,7 +1369,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 慣れる | なれる | Terbiasa; betah |
+| 慣れる | なれる | Betah, terbiasa |
 
 **Kata kerja grup 3** (1)
 
@@ -1385,13 +1385,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 海 | うみ | Laut |
 | お寺 | おてら | Kuil Buddha |
 | 公園 | こうえん | Taman |
-| 田舎 | いなか | Desa; pedesaan |
+| 田舎 | いなか | Pedesaan, desa |
 | 都会 | とかい | Kota |
-| 店 | みせ | Toko / restoran |
+| 店 | みせ | Restoran, toko |
 | ところ | ところ | Tempat |
-| スポーツセンター | スポーツセンター | Sportscenter; pusat olahraga |
+| スポーツセンター | スポーツセンター | Pusat olahraga, sportscenter |
 | 建物 | たてもの | Bangunan |
-| 一度 | いちど | Sekali; satu kali |
+| 一度 | いちど | Satu kali, sekali |
 | 場所 | ばしょ | Tempat |
 | おすすめ | おすすめ | Direkomendasikan |
 | 休憩所 | きゅうけいじょ | Tempat istirahat |
@@ -1421,10 +1421,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | どんな | どんな | Bagaimana |
 | 確かに | たしかに | Pastinya |
-| どこか | どこか | Suatu tempat |
-| ぜひ | ぜひ | Pastikan; jangan sampai tidak |
-| そうね…… | そうね…… | Hmm... (digunakan saat pembicara sedang berpikir) |
-| そうだなあ | そうだなあ | Hmm..apa ya.. (digunakan saat pembicara sedang berpikir) |
+| どこか | どこか | Sebuah tempat |
+| ぜひ | ぜひ | Jangan sampai tidak, pastikan |
+| そうね…… | そうね…… | Hmm... (dipakai saat pembicara sedang berpikir) |
+| そうだなあ | そうだなあ | Hmm..apa ya.. (dipakai saat pembicara sedang berpikir) |
 
 ## Bab 17. Peta lingkungan: minimarket, stasiun, ATM（近所の地図）
 
@@ -1446,7 +1446,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 営業する | えいぎょうする | Membuka; beroperasi |
+| 営業する | えいぎょうする | Beroperasi, membuka |
 
 **Kata benda** (62)
 
@@ -1458,7 +1458,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 市場 | いちば | Pasar |
 | 市役所 | しやくしょ | Balai kota |
 | バスセンター | バスセンター | Terminal bus |
-| 〜モール | 〜モール | Mal 〜 (contoh: Mal Sakura) |
+| 〜モール | 〜モール | Mal … (misal: Mal Sakura) |
 | コインロッカー | コインロッカー | Loker koin |
 | 自動販売機 | じどうはんばいき | Mesin penjual otomatis |
 | コンビニ | コンビニ | Minimarket (pasar swalayan kecil) |
@@ -1475,13 +1475,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 野球場 | やきゅうじょう | Stadion bisbol |
 | 川 | かわ | Sungai |
 | 通り | とおり | Jalan |
-| （札幌ドーム） | （さっぽろドーム） | 〜 Dome (sebutan untuk bangunan berkubah. Contoh: Sapporo Dome) |
+| （札幌ドーム） | （さっぽろドーム） | … Dome (sebutan untuk bangunan berkubah. Contoh: Sapporo Dome) |
 | たくさん | たくさん | Banyak |
 | 注意 | ちゅうい | Perhatian! |
 | 通行止 | つうこうどめ | Jalan ditutup |
 | 工事中 | こうじちゅう | Sedang ada pekerjaan/ pembangunan |
 | たばこ | たばこ | Rokok |
-| 定休日 | ていきゅうび | Hari libur tetap; Tutup setiap hari 〜 |
+| 定休日 | ていきゅうび | Tutup setiap hari …, hari libur tetap |
 | 準備中 | じゅんびちゅう | Dalam persiapan |
 | 営業中 | えいぎょうちゅう | Buka |
 | 祭（日） | さい（じつ） | Hari raya |
@@ -1495,7 +1495,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | ホームセンター | ホームセンター | Homecenter (toko perlengkapan rumah tangga) |
 | デパート | デパート | Departmentstore (pasaraya) |
 | 駅前 | えきまえ | Di depan stasiun |
-| 〜階 | 〜かい | Lantai 〜 |
+| 〜階 | 〜かい | Lantai … |
 | フロア | フロア | Lantai |
 | 何階 | なんかい | Lantai berapa |
 | 3階 | さんかい | Lantai tiga |
@@ -1541,11 +1541,11 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 待っててください | まっててください | Tolong tunggu. |
+| 待っててください | まっててください | Mohon tunggu. |
 | すいません | すいません | Sori. (bentuk informal dari すみません) |
 | ちょっと、わからない | ちょっと、わからない | Saya kurang tahu. |
 | わかった | わかった | Baik, saya mengerti. (bentuk kasual dari わかりました) |
-| 〜でしょう？ | 〜でしょう？ | 〜 ya, kan? (ungkapan yang digunakan untuk mendapatkan persetujuan/ kesamaan pendapat dari lawan bicara) |
+| 〜でしょう？ | 〜でしょう？ | … ya, kan? (ungkapan yang dipakai untuk mendapatkan persetujuan/ kesamaan pendapat dari lawan bicara) |
 | 見て | みて | Lihat itu! |
 | そうだね | そうだね | Iya, ya./ Benar juga. (bentuk kasual dari そうですね) |
 
@@ -1579,14 +1579,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | あめ | あめ | Permen |
 | てりやき | てりやき | Teriyaki |
 | ハンバーガー | ハンバーガー | Burger |
-| 〜バーガー | 〜バーガー | Burger 〜 (contoh: burger dobel) |
+| 〜バーガー | 〜バーガー | Burger … (misal: burger dobel) |
 | ダブル | ダブル | Dobel |
 | チーズ | チーズ | Keju |
 | フィッシュ | フィッシュ | Ikan |
 | 単品 | たんぴん | Menu satuan |
-| セット | セット | Menu set; menu paket |
+| セット | セット | Menu paket, menu set |
 | フライドポテト | フライドポテト | Kentang goreng |
-| デザート | デザート | Hidangan penutup; pencuci mulut |
+| デザート | デザート | Pencuci mulut, hidangan penutup |
 | アイスクリーム | アイスクリーム | Es krim |
 | アップルパイ | アップルパイ | Pai apel |
 | ドリンク | ドリンク | Minuman |
@@ -1594,10 +1594,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | アイスコーヒー | アイスコーヒー | Es kopi |
 | ウーロン茶 | ウーロンちゃ | Teh oolong |
 | 唐揚げ | からあげ | Karage |
-| あと | あと | Selain itu; juga |
+| あと | あと | Juga, selain itu |
 | マヨネーズ | マヨネーズ | Mayones |
 | 食品 | しょくひん | Makanan |
-| 袋 | ふくろ | Kantong belanja; tas belanja |
+| 袋 | ふくろ | Tas belanja, kantong belanja |
 | チョコレート | チョコレート | Cokelat |
 
 **Kata sifat い** (2)
@@ -1617,15 +1617,15 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| テイクアウトで | テイクアウトで | Takeout; untuk dibawa pulang |
+| テイクアウトで | テイクアウトで | Untuk dibawa pulang, takeout |
 | ここで | ここで | Makan di tempat |
 
 **Ungkapan** (6)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜ください | 〜ください | Saya pesan/ minta 〜. |
-| 〜にします | 〜にします | Saya pilih 〜. |
+| 〜ください | 〜ください | Saya pesan/ minta …. |
+| 〜にします | 〜にします | Saya pilih …. |
 | うーん | うーん | Hmm... (pembicara sedang mempertimbangkan sesuatu yang agak membingungkan) |
 | ここ、いいですか？ | ここ、いいですか？ | Bolehkah saya duduk di sini? |
 | どうですか？ | どうですか？ | Bagaimana (rasanya)? |
@@ -1642,12 +1642,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 会う | あう | Bertemu |
 | 登る | のぼる | Mendaki |
 | 混んでいる | こんでいる | Penuh sesak |
-| 遊ぶ | あそぶ | Bermain; bersenang-senang |
+| 遊ぶ | あそぶ | Bersenang-senang, bermain |
 | 泊まる | とまる | Menginap |
-| 混む | こむ | Ramai; penuh |
+| 混む | こむ | Penuh, ramai |
 | 並ぶ | ならぶ | Berbaris, mengantri |
 | 撮る | とる | Mengambil (foto, video) |
-| 寄る | よる | Mampir; singgah |
+| 寄る | よる | Singgah, mampir |
 | 楽しむ | たのしむ | Menikmati |
 
 **Kata kerja grup 2** (2)
@@ -1655,13 +1655,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 立てる（計画を立てる） | たてる（けいかくをたてる） | Membuat rencana |
-| 調べる | しらべる | Mengecek; mencari tahu |
+| 調べる | しらべる | Mencari tahu, mengecek |
 
 **Kata kerja grup 3** (3)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 旅行する | りょこうする | Berwisata; bepergian |
+| 旅行する | りょこうする | Bepergian, berwisata |
 | 出発する | しゅっぱつする | Berangkat |
 | 準備する | じゅんびする | Mempersiapkan |
 
@@ -1680,46 +1680,46 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 神社 | じんじゃ | Kuil Shinto |
 | どら焼き | どらやき | Dorayaki (kue yang berisi pasta kacang merah) |
 | 温泉 | おんせん | Onsen (kolam pemandian air panas) |
-| お土産 | おみやげ | Oleh-oleh; buah tangan |
+| お土産 | おみやげ | Buah tangan, oleh-oleh |
 | 露天風呂 | ろてんぶろ | Kolam berendam di alam terbuka (onsen outdoor) |
 | 景色 | けしき | Pemandangan |
 | つり | つり | Memancing |
 | 島 | しま | Pulau |
 | 森 | もり | Hutan |
-| ジャングル | ジャングル | Hutan rimba; hutan belantara |
+| ジャングル | ジャングル | Hutan belantara, hutan rimba |
 | 草原 | そうげん | Padang rumput |
 | 砂漠 | さばく | Padang pasir |
 | 高原 | こうげん | Dataran tinggi |
-| 観光地 | かんこうち | Destinasi wisata; tempat wisata |
+| 観光地 | かんこうち | Tempat wisata, destinasi wisata |
 | モンゴル | モンゴル | Mongolia |
-| 観光客 | かんこうきゃく | Turis; wisatawan |
+| 観光客 | かんこうきゃく | Wisatawan, turis |
 | テント | テント | Tenda |
 | 自然 | しぜん | Kekayaan alam |
 | 海外 | かいがい | Luar negeri |
 | 北海道 | ほっかいどう | Hokkaido |
 | 沖縄 | おきなわ | Okinawa |
 | 一日中 | いちにちじゅう | Seharian penuh |
-| ウニ | ウニ | Landak lauk / bulu babi |
+| ウニ | ウニ | Bulu babi, landak lauk |
 | シュノーケリング | シュノーケリング | Snorkeling (selam permukaan) |
 | 番組 | ばんぐみ | Acara TV |
 | ラッシュ | ラッシュ | Jam sibuk |
-| 水族館 | すいぞくかん | Akuarium raksasa; seaworld |
+| 水族館 | すいぞくかん | Seaworld, akuarium raksasa |
 | ボート | ボート | Perahu |
 | サイクリング | サイクリング | Bersepeda |
 | 遊園地 | ゆうえんち | Taman hiburan |
-| 行き先 | いきさき | Tujuan / tempat tujuan |
+| 行き先 | いきさき | Tempat tujuan, tujuan |
 | 湖 | みずうみ | Danau |
-| レンタサイクル | レンタサイクル | Renta l / persewaan sepeda |
+| レンタサイクル | レンタサイクル | Persewaan sepeda, renta l |
 | 旅行 | りょこう | Wisata |
 | ホテル | ホテル | Hotel |
 | 旅館 | りょかん | Penginapan ala Jepang |
-| 民宿 | みんしゅく | Penginapan kecil; losmen (akomodasi yang dikelola oleh suatu keluarga) |
+| 民宿 | みんしゅく | Penginapan kecil, losmen (akomodasi yang dikelola oleh suatu keluarga) |
 | 交通手段 | こうつうしゅだん | Alat transportasi |
 | 車 | くるま | Mobil |
 | スキー板 | スキーいた | Papan ski |
 | スキーウェア | スキーウェア | Pakaian ski |
 | 手袋 | てぶくろ | Sarung tangan |
-| サングラス | サングラス | Sunglasses; kacamata hitam |
+| サングラス | サングラス | Kacamata hitam, sunglasses |
 | 水着 | みずぎ | Pakaian renang |
 | 日光 | にっこう | Nikko |
 | 紅葉 | こうよう | Daun maple yang memerah |
@@ -1731,14 +1731,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 回転ずし | かいてんずし | Restoran sushi modern dengan meja konveyor |
 | 長野 | ながの | Nagano |
 | スキー | スキー | Ski |
-| スキー場 | スキーじょう | Tempat ski; resor ski |
+| スキー場 | スキーじょう | Resor ski, tempat ski |
 | こっち | こっち | Di sini (bentuk informal dari こちら) |
 | オルゴール | オルゴール | Kotak musik |
 | 美術館 | びじゅつかん | Museum seni |
 | 日帰り | ひがえり | Perjalanan sehari |
 | ゆば | ゆば | Yuba (kulit tahu khas Jepang) |
 | 外国 | がいこく | Luar negeri |
-| 〜泊（1泊） | 〜はく（いっぱく） | Menginap 〜 malam (cth: menginap semalam / 1 malam) |
+| 〜泊（1泊） | 〜はく（いっぱく） | Menginap … malam (misal: menginap semalam / 1 malam) |
 | 名物 | めいぶつ | Kuliner khas lokal |
 | 大阪 | おおさか | Osaka |
 | 串カツ | くしカツ | Kushi-katsu (masakan campuran daging, sayuran dan seafood yang ditusukkan seperti sate) takoyaki (masakan dengan isian gurita yang dipanggang berbentuk bola-bola) |
@@ -1761,9 +1761,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 暖かい | あたたかい | Hangat |
-| 厚い | あつい | Tebal / berat |
+| 厚い | あつい | Berat, tebal |
 | くわしい | くわしい | Rinci, mendetail |
-| まったく〜ない | まったく〜ない | Sama sekali tidak ~ |
+| まったく〜ない | まったく〜ない | Sama sekali tidak … |
 
 **Kata sifat な** (2)
 
@@ -1778,7 +1778,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | もうすぐ | もうすぐ | Sebentar lagi |
 | ほかに | ほかに | Selain itu |
-| どうして | どうして | Mengapa; kenapa |
+| どうして | どうして | Kenapa, mengapa |
 | やっぱり | やっぱり | Ternyata (sesuai dugaan) |
 | かなり | かなり | Cukup |
 | 意外に | いがいに | Di luar dugaan |
@@ -1787,7 +1787,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 行って | いって | Anda harus pergi; Pergilah. |
+| 行って | いって | Pergilah., anda harus pergi |
 | それは、よかったです | それは、よかったです | Wah, boleh juga. / Kedengarannya bagus, ya. |
 | ごめんなさい | ごめんなさい | Maaf. |
 
@@ -1826,7 +1826,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 休み時間 | やすみじかん | Waktu istirahat |
 | 残業 | ざんぎょう | Lembur |
 | 在 | ざい | Hadir |
-| 不在 | ふざい | Tidak hadir; absen |
+| 不在 | ふざい | Absen, tidak hadir |
 | 遅刻 | ちこく | Terlambat |
 | 休み | やすみ | Cuti |
 | 外出 | がいしゅつ | Tugas luar |
@@ -1868,11 +1868,11 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| そうですねえ | そうですねえ | Apa, ya...? (Ungkapan yang digunakan ketika pembicara sedang berpikir) |
-| たいてい | たいてい | Umumnya; kebanyakan |
+| そうですねえ | そうですねえ | Apa, ya...? (Ungkapan yang dipakai saat pembicara sedang berpikir) |
+| たいてい | たいてい | Kebanyakan, umumnya |
 | ぜんぜん | ぜんぜん | Sama sekali |
 | 1人で | ひとりで | Sendirian |
-| 〜かなあ | 〜かなあ | 〜 kali, ya. (menunjukkan bahwa pembicara berbicara sambil berpikir) |
+| 〜かなあ | 〜かなあ | … kali, ya. (menunjukkan bahwa pembicara berbicara sambil berpikir) |
 
 **Ungkapan** (1)
 
@@ -1890,24 +1890,24 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 止まる | とまる | Berhenti |
 | 乗る | のる | Naik (kendaraan) |
-| かかる | かかる | Memakan (waktu); membutuhkan (waktu) |
-| 困る | こまる | Menyulitkan; membuat susah / jengkel |
+| かかる | かかる | Membutuhkan (waktu), memakan (waktu) |
+| 困る | こまる | Membuat susah / jengkel, menyulitkan |
 | 光る | ひかる | Bercahaya |
 
 **Kata kerja grup 2** (4)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 乗り換える | のりかえる | Transit; berganti kendaraan |
+| 乗り換える | のりかえる | Berganti kendaraan, transit |
 | 壊れる | こわれる | Rusak |
-| 疲れる | つかれる | Lelah; ca pek / ca pai |
+| 疲れる | つかれる | Ca pek / ca pai, lelah |
 | あきらめる | あきらめる | Menyerah |
 
 **Kata kerja grup 3** (3)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| タッチする | タッチする | Menempelkan; menyentuhkan |
+| タッチする | タッチする | Menyentuhkan, menempelkan |
 | 発車する | はっしゃする | Berangkat |
 | 到着する | とうちゃくする | Tiba |
 
@@ -1923,19 +1923,19 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 船 | ふね | Kapal |
 | 空港 | くうこう | Bandara |
 | 駅 | えき | Stasiun |
-| 〜番線 | 〜ばんせん | Peron nomor 〜 |
-| 〜番乗り場 | 〜ばんのりば | Dermaga nomor 〜 |
+| 〜番線 | 〜ばんせん | Peron nomor … |
+| 〜番乗り場 | 〜ばんのりば | Dermaga nomor … |
 | 快速 | かいそく | (kereta) ekspres |
 | 各駅停車／各停 | かくえきていしゃ | (kereta) lokal (berhenti di setiap stasiun) |
-| 反対側 | はんたいがわ | Sisi sebaliknya; sisi yang berlawanan |
+| 反対側 | はんたいがわ | Sisi yang berlawanan, sisi sebaliknya |
 | 何番線 | なんばんせん | Peron berapa |
-| 先 | さき | Setelahnya; sesudahnya |
+| 先 | さき | Sesudahnya, setelahnya |
 | 次 | つぎ | Berikutnya |
 | 終点 | しゅうてん | Pemberhentian terakhir |
-| 〜線（武蔵山線） | 〜せん（むさしやません） | Jalur 〜; rute 〜 (contoh: Jalur Musashiyama) |
+| 〜線（武蔵山線） | 〜せん（むさしやません） | Rute … (misal: Jalur Musashiyama), jalur … |
 | 乗り換え／お乗換え | のりかえ | Transit |
 | 右側 | みぎがわ | Sebelah kanan |
-| 〜時間 | 〜じかん | 〜 jam |
+| 〜時間 | 〜じかん | … jam |
 | 1時間 | いちじかん | Satu jam |
 | 1時間半 | いちじかんはん | 1,5 jam |
 | 2時間 | にじかん | Dua jam |
@@ -1950,25 +1950,25 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | エレベーター | エレベーター | Lift |
 | 待合室 | まちあいしつ | Ruang tunggu |
 | バス乗り場 | バスのりば | Halte bus |
-| タクシー乗り場 | タクシーのりば | Pangkalan taksi; tempat naik taksi |
-| Suica | スイカ | Suica (kartu prabayar yang digunakan untuk membayar biaya transportasi seperti kereta dan bus, serta untuk berbelanja) |
+| タクシー乗り場 | タクシーのりば | Tempat naik taksi, pangkalan taksi |
+| Suica | スイカ | Suica (kartu prabayar yang dipakai untuk membayar biaya transportasi seperti kereta dan bus, serta untuk berbelanja) |
 | チケット | チケット | Tiket |
 | 新幹線 | しんかんせん | Shinkansen (kereta peluru) |
 | ロープウェイ | ロープウェイ | Kereta gantung |
-| 〜行き | 〜いき | Tujuan (ke) 〜 |
-| 〜発 | 〜はつ | Berangkat pada ~ |
-| 〜着 | 〜ちゃく | Tiba di ~ |
-| 〜号 | 〜ごう | Nomor ~ |
-| 〜号車 | 〜ごうしゃ | Gerbong nomor ~ |
-| 〜席 | 〜せき | Tempat duduk nomor ~ |
+| 〜行き | 〜いき | Tujuan (ke) … |
+| 〜発 | 〜はつ | Berangkat pada … |
+| 〜着 | 〜ちゃく | Tiba di … |
+| 〜号 | 〜ごう | Nomor … |
+| 〜号車 | 〜ごうしゃ | Gerbong nomor … |
+| 〜席 | 〜せき | Tempat duduk nomor … |
 | 遅れ | おくれ | Terlambat |
-| 約（約10分） | やく（やく△じゅっぷん） | Sekitar ~ / kira-kira ~ (cth: kira-kira 10 menit) |
-| 運転見合わせ | うんてんみあわせ | Dihentikan sementara waktu; ditunda |
+| 約（約10分） | やく（やく△じゅっぷん） | Sekitar … / kira-kira … (misal: kira-kira 10 menit) |
+| 運転見合わせ | うんてんみあわせ | Ditunda, dihentikan sementara waktu |
 | 指定席 | していせき | Tempat duduk sesuai pesanan |
 | 自由席 | じゆうせき | Tempat duduk bebas |
-| 〜方面 | 〜ほうめん | Arah 〜 |
+| 〜方面 | 〜ほうめん | Arah … |
 | 特急 | とっきゅう | Kereta ekspres (limited express) |
-| 〜両（9両） | 〜りょう（きゅうりょう） | 〜 gerbong (cth: sembilan gerbong) |
+| 〜両（9両） | 〜りょう（きゅうりょう） | … gerbong (misal: sembilan gerbong) |
 | 順 | じゅん | Urutan |
 | グリーン車 | グリーンしゃ | Greencar (gerbong eksekutif; gerbong kelas utama) |
 | 乗車／ご乗車 | じょうしゃ | Naik ke kereta |
@@ -1976,14 +1976,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 信号 | しんごう | Lampu lalu lintas |
 | 信号故障 | しんごうこしょう | Kerusakan lampu lalu lintas |
 | アナウンス | アナウンス | Pengumuman |
-| 人身事故 | じんしんじこ | Kecelakaan fatal / serius |
+| 人身事故 | じんしんじこ | Serius, kecelakaan fatal |
 | インスタントラーメン | インスタントラーメン | Mi instan |
 
 **Kata sifat い** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 気持ちいい | きもちいい | Menyegarkan perasaan / suasana hati |
+| 気持ちいい | きもちいい | Suasana hati, menyegarkan perasaan |
 
 **Keterangan** (5)
 
@@ -1992,15 +1992,15 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | どうやって | どうやって | Bagaimana |
 | 歩いて | あるいて | Jalan kaki |
 | どのぐらい | どのぐらい | Berapa lama |
-| 〜ぐらい | 〜ぐらい | Sekitar 〜; kurang lebih 〜 (contoh: sekitar 10 menit) |
+| 〜ぐらい | 〜ぐらい | Sekitar …, kurang lebih … (misal: sekitar 10 menit) |
 | だから | だから | Karena itulah |
 
 **Ungkapan** (7)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 乗ってください | のってください | Silakan naik 〜. |
-| 〜に乗ります | 〜にのります | Saya naik 〜. |
+| 乗ってください | のってください | Silakan naik …. |
+| 〜に乗ります | 〜にのります | Saya naik …. |
 | 止まりません | とまりません | Tidak berhenti. |
 | はい、そうです | はい、そうです | Ya, benar. |
 | 大変ですね | たいへんですね | Berat juga, ya. |
@@ -2028,7 +2028,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| ねぼうする | ねぼうする | Terlambat bangun; kesiangan |
+| ねぼうする | ねぼうする | Kesiangan, terlambat bangun |
 
 **Kata benda** (54)
 
@@ -2040,28 +2040,28 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 夜 | よる | Malam |
 | 午前 | ごぜん | A.m. (Ante Meridiem: 00:00 – 11:59) |
 | 午後 | ごご | P.m. (Post Meridiem: 12:00-23:59) |
-| 〜時 | 〜じ | Pukul / jam 〜 |
-| 1時 | いちじ | Pukul satu; jam satu |
-| 2時 | にじ | Pukul dua; jam dua |
-| 3時 | さんじ | Pukul tiga; jam tiga |
-| 4時 | よじ | Pukul empat; jam empat |
-| 5時 | ごじ | Pukul lima; jam lima |
-| 6時 | ろくじ | Pukul enam; jam enam |
-| 7時 | しちじ | Pukul tujuh; jam tujuh |
-| 8時 | はちじ | Pukul delapan; jam delapan |
-| 9時 | くじ | Pukul sembilan; jam sembilan |
-| 10時 | じゅうじ | Pukul sepuluh; jam sepuluh |
-| 11時 | じゅういちじ | Pukul sebelas; jam sebelas |
-| 12時 | じゅうにじ | Pukul dua belas; jam dua belas |
-| 〜分 | 〜ふん | 〜 menit (menunjukkan waktu) |
-| 15分 | じゅうごふん | 〜:15 / 〜 lewat seperempat |
-| 30分 | さんじゅっぷん | 〜:30 / setengah 〜 |
-| 45分 | よんじゅう△ごふん | 〜:45 / 〜 kurang lima belas menit |
-| 半 | はん | 〜:30 / setengah 〜 |
+| 〜時 | 〜じ | Jam …, pukul |
+| 1時 | いちじ | Jam satu, pukul satu |
+| 2時 | にじ | Jam dua, pukul dua |
+| 3時 | さんじ | Jam tiga, pukul tiga |
+| 4時 | よじ | Jam empat, pukul empat |
+| 5時 | ごじ | Jam lima, pukul lima |
+| 6時 | ろくじ | Jam enam, pukul enam |
+| 7時 | しちじ | Jam tujuh, pukul tujuh |
+| 8時 | はちじ | Jam delapan, pukul delapan |
+| 9時 | くじ | Jam sembilan, pukul sembilan |
+| 10時 | じゅうじ | Jam sepuluh, pukul sepuluh |
+| 11時 | じゅういちじ | Jam sebelas, pukul sebelas |
+| 12時 | じゅうにじ | Jam dua belas, pukul dua belas |
+| 〜分 | 〜ふん | … menit (menunjukkan waktu) |
+| 15分 | じゅうごふん | … lewat seperempat, …:15 |
+| 30分 | さんじゅっぷん | Setengah …, …:30 |
+| 45分 | よんじゅう△ごふん | … kurang lima belas menit, …:45 |
+| 半 | はん | Setengah …, …:30 |
 | 毎日 | まいにち | Setiap hari |
 | 毎朝 | まいあさ | Setiap pagi |
 | ジョギング | ジョギング | Joging |
-| 〜ごろ | 〜ごろ | Sekitar 〜 |
+| 〜ごろ | 〜ごろ | Sekitar … |
 | いつ | いつ | Kapan |
 | 13時 | じゅうさんじ | Pukul 13:00 (1:00 p.m.) |
 | 14時 | じゅうよじ | Pukul 14:00 (2:00 p.m.) |
@@ -2093,9 +2093,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 早い | はやい | Awal; dini; cepat |
+| 早い | はやい | Dini, cepat, awal |
 | 遅い | おそい | Larut |
-| いい | いい | Bisa; boleh |
+| いい | いい | Boleh, bisa |
 | 眠い | ねむい | Mengantuk |
 
 **Kata sifat な** (1)
@@ -2117,9 +2117,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | ええ | ええ | Ya |
-| 早いですね | はやいですね | Pagi sekali; Cepat sekali. |
+| 早いですね | はやいですね | Cepat sekali., pagi sekali |
 | 遅いですね | おそいですね | Larut sekali. |
-| 〜にしましょう | 〜にしましょう | Ayo kita lakukan pada 〜! |
+| 〜にしましょう | 〜にしましょう | Ayo kita lakukan pada …! |
 
 ## Bab 23. Hari libur kemarin（きのうの休み）
 
@@ -2130,8 +2130,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 飲みに行く | のみにいく | Pergi minum (minuman beralkohol) |
-| 話す | はなす | Berbicara; bercakap-cakap |
-| 着く | つく | Tiba; sampai |
+| 話す | はなす | Bercakap-cakap, berbicara |
+| 着く | つく | Sampai, tiba |
 
 **Kata kerja grup 2** (1)
 
@@ -2150,7 +2150,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | コンサート | コンサート | Konser |
-| ジム | ジム | Gym; pusat kebugaran |
+| ジム | ジム | Pusat kebugaran, gym |
 | 週末 | しゅうまつ | Akhir pekan |
 | オーケストラ | オーケストラ | Orkestra |
 | 土日 | どにち | Sabtu dan Minggu |
@@ -2168,7 +2168,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 料金 | りょうきん | Tarif |
 | 食べ放題 | たべほうだい | Makan sepuasnya |
 | 飲み放題 | のみほうだい | Minum sepuasnya |
-| ブース | ブース | Stan; ruangan bersekat |
+| ブース | ブース | Ruangan bersekat, stan |
 | 個室 | こしつ | Ruangan privat |
 
 **Kata sifat い** (1)
@@ -2188,7 +2188,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 何も | なにも | Apa pun |
-| ネットで | ネットで | Online; daring |
+| ネットで | ネットで | Daring, online |
 | どこにも | どこにも | Mana pun |
 | 家族で | かぞくで | Dengan keluarga |
 | そして | そして | Kemudian |
@@ -2222,11 +2222,11 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| できる（店ができる） | できる（みせができる） | Dibuka; rampung (cth: tokonya telah dibuka) |
-| つける（たれにつける） | つける（たれにつける） | Mencelupkan (cth: mencelupkan ke saus) |
+| できる（店ができる） | できる（みせができる） | Rampung (misal: tokonya telah dibuka), dibuka |
+| つける（たれにつける） | つける（たれにつける） | Mencelupkan (misal: mencelupkan ke saus) |
 | 混ぜる | まぜる | Mencampurkan |
-| のせる | のせる | Menambahkan; menaruh (di atas sesuatu) |
-| 煮る | にる | Me nggodok; me rebus |
+| のせる | のせる | Menaruh (di atas sesuatu), menambahkan |
+| 煮る | にる | Me rebus, me nggodok |
 | ゆでる | ゆでる | Merebus |
 | いためる | いためる | Menumis |
 | 揚げる | あげる | Menggoreng |
@@ -2245,17 +2245,17 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | ココナッツミルク | ココナッツミルク | Santan |
 | しょうゆ | しょうゆ | Shoyu (kecap asin) |
 | たれ | たれ | Tare (saus celup; saus cocol) |
-| 本物 | ほんもの | Asli; autentik |
-| 量 | りょう | Jumlah; porsi |
-| 彼女 | かのじょ | Pacar; kekasih (perempuan) |
+| 本物 | ほんもの | Autentik, asli |
+| 量 | りょう | Porsi, jumlah |
+| 彼女 | かのじょ | Kekasih (perempuan), pacar |
 | 食事 | しょくじ | Makan |
 | ベトナム料理 | ベトナムりょうり | Masakan khas Vietnam |
 | 土地 | とち | Lokal |
-| おれ | おれ | Aku (umumnya digunakan pria) |
+| おれ | おれ | Aku (umumnya dipakai pria) |
 | 看板 | かんばん | Papan nama |
 | この辺 | このへん | Sekitar sini |
 | 地図 | ちず | Peta |
-| このあたり | このあたり | Sekitar; dekat sini |
+| このあたり | このあたり | Dekat sini, sekitar |
 | 夫婦 | ふうふ | Pasangan suami istri |
 | 食べ方 | たべかた | Cara makan |
 | 混ぜそば | まぜそば | Mixedsoba (hidangan mie kering yang dibuat dengan saus kecap dan lemak babi) |
@@ -2263,12 +2263,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 手巻きずし | てまきずし | Temaki-zushi (sushi gulung) |
 | 焼きいも | やきいも | Yaki-imo (ubi manis panggang) |
 | つゆ | つゆ | Saus kaldu (saus celup) |
-| 皮（トマトの皮） | かわ（トマトのかわ） | Kulit (cth: kulit tomat) |
+| 皮（トマトの皮） | かわ（トマトのかわ） | Kulit (misal: kulit tomat) |
 | しゃぶしゃぶ | しゃぶしゃぶ | Shabu - shabu (hidangan khas Jepang) |
 | ポン酢 | ポンず | Cuka ponzu (saus berbasis lemon) |
 | ごまだれ | ごまだれ | Saus wijen |
 | 白菜 | はくさい | Sawi putih |
-| 調味料 | ちょうみりょう | Bumbu; rempah |
+| 調味料 | ちょうみりょう | Rempah, bumbu |
 | 砂糖 | さとう | Gula |
 | こしょう | こしょう | Lada |
 | スパイス | スパイス | Rempah-rempah |
@@ -2281,12 +2281,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | モモ | モモ | Momo (masakan khas Nepal) |
 | ガドガド | ガドガド | Gado-gado (masakan khas Indonesia) |
 | 麻花 | マーホア | Mahua (penganan / kudapan khas Tiongkok) |
-| 中国 | ちゅうごく | Cina; Tiongkok |
+| 中国 | ちゅうごく | Tiongkok, cina |
 | 豆 | まめ | Kacang |
-| 小麦粉 | こむぎこ | Tepung gandum; tepung terigu |
+| 小麦粉 | こむぎこ | Tepung terigu, tepung gandum |
 | ピーナッツソース | ピーナッツソース | Saus kacang |
 | ゆで卵 | ゆでたまご | Telur rebus |
-| 〜屋（定食屋） | 〜や（ていしょくや） | 〜 toko / restoran (cth: restoran yang khusus menyediakan menu paket khas Jepang) |
+| 〜屋（定食屋） | 〜や（ていしょくや） | … toko / restoran (misal: restoran yang khusus menyediakan menu paket khas Jepang) |
 | ボリューム | ボリューム | Porsi (banyaknya) |
 | おばちゃん | おばちゃん | Wanita paruh baya |
 | 値段 | ねだん | Harga |
@@ -2315,7 +2315,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 一度に | いちどに | Sekaligus |
 | そんなに | そんなに | Sebegitu (banyak) |
 | こうやって | こうやって | Seperti ini |
-| 〜など | 〜など | 〜 dan lain-lain |
+| 〜など | 〜など | … dan lain-lain |
 | どれも | どれも | Yang mana pun |
 
 **Ungkapan** (1)
@@ -2333,7 +2333,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 急ぐ | いそぐ | Bergegas |
-| 道に迷う | みちにまよう | Tersesat di jalan; salah jalan |
+| 道に迷う | みちにまよう | Salah jalan, tersesat di jalan |
 | 待つ | まつ | Menunggu |
 | 連絡をとる | れんらくをとる | Menghubungi |
 
@@ -2341,7 +2341,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 始める | はじめる | Mulai; memulai |
+| 始める | はじめる | Memulai, mulai |
 | 遅れる | おくれる | Terlambat |
 | まちがえる | まちがえる | Salah (salah paham) |
 
@@ -2375,11 +2375,11 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 飲み会 | のみかい | Pesta minum |
 | 今晩 | こんばん | Malam ini |
 | また今度 | またこんど | Mungkin lain kali. |
-| 受付 | うけつけ | Resepsionis; meja informasi |
+| 受付 | うけつけ | Meja informasi, resepsionis |
 | 門 | もん | Gerbang |
 | 待ち合わせ | まちあわせ | Janjian bertemu |
 | スタッフ | スタッフ | Staf |
-| 〜前（30分前） | 〜まえ（さんじゅっぷんまえ） | 〜 sebelum (30 menit sebelum) |
+| 〜前（30分前） | 〜まえ（さんじゅっぷんまえ） | … sebelum (30 menit sebelum) |
 | 平和 | へいわ | Perdamaian |
 | 像 | ぞう | Patung |
 | 時間 | じかん | Waktu |
@@ -2394,14 +2394,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| だいじょうぶ（な） | だいじょうぶ（な） | Bisa; oke |
+| だいじょうぶ（な） | だいじょうぶ（な） | Oke, bisa |
 
 **Keterangan** (6)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | もちろん | もちろん | Tentu saja |
-| そうですね | そうですね | Ya, benar; Saya setuju (digunakan ketika pembicara setuju dengan ucapan lawan bicaranya) |
+| そうですね | そうですね | Ya, benar, saya setuju (dipakai saat pembicara setuju dengan ucapan lawan bicaranya) |
 | いっしょに | いっしょに | Bersama-sama |
 | では | では | Jadi |
 | 今から | いまから | Dari sekarang |
@@ -2414,7 +2414,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 楽しみですね | たのしみですね | Saya menantikannya. |
 | まだわかりません | まだわかりません | Saya belum tahu. |
 | 残念です | ざんねんです | Sayang sekali. |
-| それ、何ですか？ | それ、なんですか？ | Apa itu? (Ungkapan konfirmasi yang digunakan untuk bertanya sebaliknya kepada pembicara ketika kita tidak memahami apa yang diucapkan olehnya) |
+| それ、何ですか？ | それ、なんですか？ | Apa itu? (Ungkapan konfirmasi yang dipakai untuk bertanya sebaliknya kepada pembicara saat kita tidak memahami apa yang diucapkan olehnya) |
 
 ## Bab 26. Bank, kantor pos & tagihan（銀行・郵便局・支払い）
 
@@ -2426,19 +2426,19 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | はずす | はずす | Melepas |
 | はさむ | はさむ | Menjepit |
-| 油を差す | あぶらをさす | Meminyaki; mengolesi minyak |
+| 油を差す | あぶらをさす | Mengolesi minyak, meminyaki |
 | 受け取る | うけとる | Menerima |
 | 申し込む | もうしこむ | Mendaftar |
-| 洗う | あらう | Membasuh; mencuci |
+| 洗う | あらう | Mencuci, membasuh |
 | 預かる | あずかる | Menerima |
-| 助かる | たすかる | Terbantu; tertolong |
-| 暮らす | くらす | Hidup; tinggal |
+| 助かる | たすかる | Tertolong, terbantu |
+| 暮らす | くらす | Tinggal, hidup |
 
 **Kata kerja grup 2** (3)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 落ちる（汚れが落ちる） | おちる（よごれがおちる） | Hilang (cth: nodanya hilang) |
+| 落ちる（汚れが落ちる） | おちる（よごれがおちる） | Hilang (misal: nodanya hilang) |
 | かぶせる | かぶせる | Menutup |
 | ポストに入れる | ポストにいれる | Mengirim via pos |
 
@@ -2457,20 +2457,20 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 銀行 | ぎんこう | Bank |
 | 郵便局 | ゆうびんきょく | Kantor pos |
 | 封筒 | ふうとう | Amplop |
-| 香典袋 | こうでんぶくろ | Amplop untuk uang duka / belasungkawa |
+| 香典袋 | こうでんぶくろ | Belasungkawa, amplop untuk uang duka |
 | ひげ剃り | ひげそり | Cukur jenggot |
 | サービス | サービス | Layanan |
 | 不動産屋 | ふどうさんや | Agen real estat |
-| 理髪店 | りはつてん | Barbershop; layanan pangkas rambut |
-| 床屋 | とこや | Barbershop; layanan pangkas rambut |
+| 理髪店 | りはつてん | Layanan pangkas rambut, barbershop |
+| 床屋 | とこや | Layanan pangkas rambut, barbershop |
 | 美容院 | びよういん | Salon kecantikan |
 | クリーニング店 | クリーニングてん | Layanan drycleaning (cuci kering) |
 | コインランドリー | コインランドリー | Layanan laundry koin |
 | 中古車店 | ちゅうこしゃてん | Pusat mobil bekas |
 | 自転車店 | じてんしゃてん | Toko sepeda |
-| 携帯ショップ | けいたいショップ | Pusat penjualan ponsel / handphone |
+| 携帯ショップ | けいたいショップ | Handphone, pusat penjualan ponsel |
 | スマホ修理店 | スマホしゅうりてん | Layanan perbaikan ponsel |
-| リサイクルショップ | リサイクルショップ | Layanan recycle / daur ulang |
+| リサイクルショップ | リサイクルショップ | Daur ulang, layanan recycle |
 | クリーニング | クリーニング | Layanan laundry drycleaning (cuci kering) |
 | シミ | シミ | Noda |
 | シミ抜き | シミぬき | Menghilangkan noda |
@@ -2479,37 +2479,37 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | タイヤ | タイヤ | Ban |
 | キャップ | キャップ | Penutup |
 | 午前中 | ごぜんちゅう | Pagi hari |
-| キャッシュカード | キャッシュカード | Kartu ATM; kartu debet |
+| キャッシュカード | キャッシュカード | Kartu debet, kartu ATM |
 | お引き出し | おひきだし | Penarikan uang (ungkapan bentuk sopan) |
 | 暗証番号 | あんしょうばんごう | Personalidentificationnumber (PIN) |
-| 〜桁（4桁） | 〜けた（よんけた） | 〜 digit (cth: 4 digit) |
+| 〜桁（4桁） | 〜けた（よんけた） | … digit (misal: 4 digit) |
 | 緑色 | みどりいろ | (ber warna) hijau |
-| 金額 | きんがく | Besaran; nominal uang |
-| 〜円札（1万円札） | 〜えんさつ（いちまんえんさつ） | Uang pecahan 〜 yen (cth: uang pecahan 10. 000 yen) |
+| 金額 | きんがく | Nominal uang, besaran |
+| 〜円札（1万円札） | 〜えんさつ（いちまんえんさつ） | Uang pecahan … yen (misal: uang pecahan 10. 000 yen) |
 | 一部 | いちぶ | Sebagian |
 | 利用明細／ご利用明細 | りようめいさい | Setruk transaksi |
 | 紙幣 | しへい | Uang kertas |
-| 窓口 | まどぐち | Loket; konter |
+| 窓口 | まどぐち | Konter, loket |
 | 勤め先／お勤め先 | つとめさき | Alamat tempat kerja |
 | 近所 | きんじょ | Tetangga |
-| 〜mm | 〜ミリ | 〜 milimeter |
+| 〜mm | 〜ミリ | … milimeter |
 | まわり | まわり | Sekitarnya |
 | バリカン | バリカン | Mesin pencukur rambut (hairclippers) |
 | 鏡 | かがみ | Cermin |
 | 後ろのほう | うしろのほう | Bagian belakang |
 | こんな感じ | こんなかんじ | Seperti ini |
-| 洗面台 | せんめんだい | Wastafel; bak cuci rambut |
+| 洗面台 | せんめんだい | Bak cuci rambut, wastafel |
 | カット | カット | Potong rambut |
 | 長さ | ながさ | Panjangnya |
-| シャンプー台 | シャンプーだい | Tempat mencuci rambut; tempat sampo |
+| シャンプー台 | シャンプーだい | Tempat sampo, tempat mencuci rambut |
 | 前髪 | まえがみ | Poni |
-| 外国人 | がいこくじん | Penduduk asing; orang asing |
+| 外国人 | がいこくじん | Orang asing, penduduk asing |
 | 相談 | そうだん | Konsultasi |
 | 翻訳 | ほんやく | Terjemahan |
-| 通訳 | つうやく | Penerjemah lisan; alih bahasa |
+| 通訳 | つうやく | Alih bahasa, penerjemah lisan |
 | 健康診断 | けんこうしんだん | Pemeriksaan kesehatan |
 | 生活ガイドブック | せいかつガイドブック | Buku pedoman kehidupan |
-| 交流イベント | こうりゅうイベント | Acara / kegiatan sosial |
+| 交流イベント | こうりゅうイベント | Kegiatan sosial, acara |
 | 質問 | しつもん | Pertanyaan |
 | ビザ | ビザ | Visa |
 | 情報 | じょうほう | Informasi |
@@ -2526,14 +2526,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| ついでに | ついでに | Sekalian; sekaligus |
+| ついでに | ついでに | Sekaligus, sekalian |
 | 最も | もっとも | Paling |
 | 次に | つぎに | Selanjutnya |
 | どのように | どのように | Bagaimana |
 | 全体的に | ぜんたいてきに | Secara keseluruhan |
 | どのような | どのような | Bagaimana |
-| 〜による | 〜による | Dengan 〜 / menggunakan 〜 (cth: konsultasi menggunakan bahasa asing) |
-| ほかにも | ほかにも | Ada juga / selain itu |
+| 〜による | 〜による | Dengan … / menggunakan … (misal: konsultasi menggunakan bahasa asing) |
+| ほかにも | ほかにも | Selain itu, ada juga |
 | 楽に | らくに | Dengan mudah |
 
 ## Bab 27. Tetangga & sopan santun di lingkungan（近所の人とマナー）
@@ -2546,7 +2546,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | かつぐ | かつぐ | Mengusung (di bahu / pundak) |
 | 拾う | ひろう | Memungut |
-| 濁る（水が濁る） | にごる（みずがにごる） | Keruh (cth: airnya keruh) |
+| 濁る（水が濁る） | にごる（みずがにごる） | Keruh (misal: airnya keruh) |
 | 行う | おこなう | Menyelenggarakan |
 | 輪になる | わになる | Membuat lingkaran |
 | 盗む | ぬすむ | Mencuri |
@@ -2555,7 +2555,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 出る（水が出る） | でる（みずがでる） | Mengalir (cth: air mengalir) |
+| 出る（水が出る） | でる（みずがでる） | Mengalir (misal: air mengalir) |
 | 汚れる | よごれる | Menjadi kotor |
 | 停める | とめる | Memarkir |
 
@@ -2564,17 +2564,17 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 使用する | しようする | Menggunakan |
-| 延期する | えんきする | Ditunda; diundur |
+| 延期する | えんきする | Diundur, ditunda |
 | 開催する | かいさいする | Mengadakan |
 | 生産する | せいさんする | Memproduksi |
 | 断水（する） | だんすい（する） | Pemadaman air |
-| 見学（する） | けんがくする | Men gamati; mengobservasi; meninjau |
+| 見学（する） | けんがくする | Mengobservasi, meninjau, men gamati |
 
 **Kata benda** (50)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜たち（娘たち） | 〜たち（むすめたち） | Pengungkapan jamak dari orang / manusia (cth: putri-putriku) |
+| 〜たち（娘たち） | 〜たち（むすめたち） | Pengungkapan jamak dari orang / manusia (misal: putri-putriku) |
 | おみこし | おみこし | Kuil portabel (semacam kuil yang bisa dibawa dan dipindahkan) |
 | 海岸 | かいがん | Pantai |
 | 火事 | かじ | Keba kara n |
@@ -2584,15 +2584,15 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 小学校 | しょうがっこう | Sekolah Dasar (SD) |
 | 校庭 | こうてい | Halaman sekolah |
 | 場合 | ばあい | Apabila |
-| 条件 | じょうけん | Kondisi; syarat |
+| 条件 | じょうけん | Syarat, kondisi |
 | 運動靴 | うんどうぐつ | Sepatu olahraga |
 | はっぴ | はっぴ | Rompi happi |
 | 貸し出し | かしだし | Rental |
-| 希望 | きぼう | Harapan; keinginan |
+| 希望 | きぼう | Keinginan, harapan |
 | 持ち物 | もちもの | Bawaan (barang yang perlu dibawa) |
 | 軍手 | ぐんて | Sarung tangan kerja |
 | ガス | ガス | Gas |
-| 点検 | てんけん | Inspeksi; pengecekan |
+| 点検 | てんけん | Pengecekan, inspeksi |
 | フリーマーケット | フリーマーケット | Fleamarket (semacam pasar kaget; pasar loak) |
 | 祭り／お祭り | まつり | Festival |
 | 寄付 | きふ | Donasi |
@@ -2602,22 +2602,22 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 来月 | らいげつ | Bulan depan |
 | ポスト | ポスト | Kotak pos |
 | ガス会社 | ガスがいしゃ | Perusahaan gas |
-| 間（14時から15時の間） | あいだ（じゅうよじからじゅうごじのあいだ） | Antara (cth: antara pukul 14:00 - 15:00) |
+| 間（14時から15時の間） | あいだ（じゅうよじからじゅうごじのあいだ） | Antara (misal: antara pukul 14:00 - 15:00) |
 | 手紙 | てがみ | Surat |
 | 中止 | ちゅうし | Batal |
-| 〜回目（2回目） | 〜かいめ（にかいめ） | (yang) ke 〜 (cth: yang ke-2 / kedua) |
+| 〜回目（2回目） | 〜かいめ（にかいめ） | (yang) ke … (misal: yang ke-2 / kedua) |
 | 食器 | しょっき | Alat makan |
 | おもちゃ | おもちゃ | Mainan |
-| 販売会 | はんばいかい | Acara pemasaran / penjualan |
+| 販売会 | はんばいかい | Penjualan, acara pemasaran |
 | カラオケ大会 | カラオケたいかい | Kompetisi karaoke |
 | ブラスバンド | ブラスバンド | Orkes alat musik tiup (brassband) |
 | 演奏 | えんそう | Pertunjukan musik |
 | 踊り | おどり | Tarian |
 | 練習 | れんしゅう | Latihan |
 | 道の駅 | みちのえき | Michi-no-eki (stasiun tepi jalan) |
-| 公民館 | こうみんかん | Pusat / aula komunitas lokal |
+| 公民館 | こうみんかん | Aula komunitas lokal, pusat |
 | 市民センター | しみんセンター | Balai warga |
-| 販売中 | はんばいちゅう | Sedang dijual; dalam masa penjualan |
+| 販売中 | はんばいちゅう | Dalam masa penjualan, sedang dijual |
 | 明日 | あす | Besok |
 | 本日 | ほんじつ | Hari ini |
 | 地元 | じもと | Lokal |
@@ -2635,16 +2635,16 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 親切（な） | しんせつ（な） | Ramah; baik hati |
+| 親切（な） | しんせつ（な） | Baik hati, ramah |
 
 **Keterangan** (5)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜だけ | 〜だけ | Hanya 〜 |
-| 〜において | 〜において | Di 〜 |
-| 〜について | 〜について | Tentang; mengenai |
-| 〜に合わせて | 〜にあわせて | Mengikuti 〜 (cth: mengikuti iringan musik) |
+| 〜だけ | 〜だけ | Hanya … |
+| 〜において | 〜において | Di … |
+| 〜について | 〜について | Mengenai, tentang |
+| 〜に合わせて | 〜にあわせて | Mengikuti … (misal: mengikuti iringan musik) |
 | だれでも | だれでも | Siapapun |
 
 ## Bab 28. Hobi baru di Jepang（新しい趣味）
@@ -2658,7 +2658,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 弾く | ひく | Bermain (alat musik) |
 | 習う | ならう | Mempelajari |
 | 興味がある | きょうみがある | Tertarik |
-| 描く | かく | Menggambar; melukis |
+| 描く | かく | Melukis, menggambar |
 
 **Kata kerja grup 2** (1)
 
@@ -2670,34 +2670,34 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 参加する | さんかする | Ikut serta; berpartisipasi |
+| 参加する | さんかする | Berpartisipasi, ikut serta |
 
 **Kata benda** (55)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| もの（おいしいもの） | もの（おいしいもの） | Makanan; sesuatu (yang enak) |
+| もの（おいしいもの） | もの（おいしいもの） | Sesuatu (yang enak), makanan |
 | 写真 | しゃしん | Foto |
 | ピアノ | ピアノ | Piano |
 | ギター | ギター | Gitar |
-| おしゃべり | おしゃべり | Bincang-bincang; obrolan |
-| こと（好きなこと） | こと（すきなこと） | Hal; sesuatu (cth: hal yang disukai) |
+| おしゃべり | おしゃべり | Obrolan, bincang-bincang |
+| こと（好きなこと） | こと（すきなこと） | Sesuatu (misal: hal yang disukai), hal |
 | 人 | ひと | Orang |
-| 野球 | やきゅう | Bisbol; kasti |
+| 野球 | やきゅう | Kasti, bisbol |
 | バドミントン | バドミントン | Bulu tangkis |
 | 市 | し | Kota |
 | 体育館 | たいいくかん | Gedung olah raga |
 | 毎週 | まいしゅう | Setiap minggu |
 | 夕方 | ゆうがた | Sore hari |
-| そのあと | そのあと | Setelah itu; kemudian |
-| ぼく | ぼく | Aku (umumnya digunakan oleh laki-laki) |
+| そのあと | そのあと | Kemudian, setelah itu |
+| ぼく | ぼく | Aku (umumnya dipakai oleh laki-laki) |
 | キャッチボール | キャッチボール | Permainan lempar - tangkap bola bisbol |
 | キャンプ | キャンプ | Berkemah |
 | 山 | やま | Gunung |
-| 〜語（中国語） | 〜ご（ちゅうごくご） | Bahasa 〜 (bahasa Mandarin) |
+| 〜語（中国語） | 〜ご（ちゅうごくご） | Bahasa … (bahasa Mandarin) |
 | ことば | ことば | Bahasa |
-| 〜人（フィリピン人） | 〜じん（フィリピンじん） | Orang 〜 (orang Filipina) |
-| 〜人 | 〜にん | 〜 orang |
+| 〜人（フィリピン人） | 〜じん（フィリピンじん） | Orang … (orang Filipina) |
+| 〜人 | 〜にん | … orang |
 | 何人 | なんにん | Berapa (banyak) orang |
 | 1人 | ひとり | Satu orang |
 | 2人 | ふたり | Dua orang |
@@ -2712,24 +2712,24 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 曜日 | ようび | Hari |
 | 費用 | ひよう | Biaya |
 | 毎月 | まいつき | Setiap bulan |
-| 第〜（第3木曜日） | だい〜（だいさんもくようび） | Ke~ (menyatakan urutan ke-1, ke-2, ke-3 dan seterusnya. Misalnya: hari Kamis ke-3 (ketiga) setiap bulannya) |
+| 第〜（第3木曜日） | だい〜（だいさんもくようび） | Ke… (menyatakan urutan ke-1, ke-2, ke-3 dan seterusnya. Misalnya: hari Kamis ke-3 (ketiga) setiap bulannya) |
 | 問い合わせ | といあわせ | Informasi lebih lanjut |
 | 書道 | しょどう | Kaligrafi Jepang |
 | 日時 | にちじ | Tanggal, hari dan waktu |
-| 〜代（テキスト代） | 〜だい（テキストだい） | Biaya 〜 (biaya buku) |
+| 〜代（テキスト代） | 〜だい（テキストだい） | Biaya … (biaya buku) |
 | 外国人向け | がいこくじんむけ | Bagi orang asing |
 | 体験教室 | たいけんきょうしつ | Kelas percobaan |
 | 合気道 | あいきどう | Aikido |
 | 道具 | どうぐ | Alat |
-| クラス | クラス | Kelas; kursus |
+| クラス | クラス | Kursus, kelas |
 | 最初 | さいしょ | Awalnya |
 | 全部 | ぜんぶ | Semua |
-| 週 | しゅう | Pekan; minggu |
+| 週 | しゅう | Minggu, pekan |
 | 何回 | なんかい | Berapa kali |
-| 〜回（１回） | 〜かい（いっかい | 〜 kali (satu kali) |
+| 〜回（１回） | 〜かい（いっかい | … kali (satu kali) |
 | チラシ | チラシ | Selebaran |
 | 母語 | ぼご | Bahasa ibu |
-| 意味 | いみ | Arti; makna |
+| 意味 | いみ | Makna, arti |
 | どんなこと | どんなこと | Hal seperti apa |
 
 **Kata sifat い** (2)
@@ -2743,8 +2743,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 上手（な） | じょうず（な） | Mahir; pandai |
-| 下手（な） | へた（な） | Tidak pandai; tidak mahir |
+| 上手（な） | じょうず（な） | Pandai, mahir |
+| 下手（な） | へた（な） | Tidak mahir, tidak pandai |
 
 **Keterangan** (7)
 
@@ -2756,13 +2756,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | それとも | それとも | Atau |
 | もっと | もっと | Lebih |
 | どういう | どういう | Apa |
-| 前に | まえに | Sebelum; sebelumnya |
+| 前に | まえに | Sebelumnya, sebelum |
 
 **Ungkapan** (4)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜の？ | 〜の？ | (bentuk ungkapan pertanyaan yang digunakan dalam percakapan) |
+| 〜の？ | 〜の？ | (bentuk ungkapan pertanyaan yang dipakai dalam percakapan) |
 | まだ空いていますか？ | まだあいていますか？ | Apakah masih ada tempat? |
 | もういっぱいです | もういっぱいです | Sudah penuh |
 | ちょっといいですか？ | ちょっといいですか？ | Bisa minta waktu sebentar? |
@@ -2786,10 +2786,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| ぶつける | ぶつける | Terantuk; terbentur; menabrak |
-| 下げる（熱を下げる） | さげる（ねつをさげる） | Menurunkan (contoh: menurunkan demam) |
+| ぶつける | ぶつける | Terbentur, menabrak, terantuk |
+| 下げる（熱を下げる） | さげる（ねつをさげる） | Menurunkan (misal: menurunkan demam) |
 | 抑える | おさえる | Meredakan |
-| 間をあける | あいだをあける | Berselang; memberi jarak antar waktu |
+| 間をあける | あいだをあける | Memberi jarak antar waktu, berselang |
 
 **Kata kerja grup 3** (5)
 
@@ -2798,8 +2798,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 吐き気がする | はきけがする | Merasa mual |
 | 検査する | けんさする | Memeriksa |
 | 妊娠する | にんしんする | Hamil |
-| がまんする | がまんする | Bertahan; menahan diri |
-| 運転する | うんてんする | Berkendara; mengemudi |
+| がまんする | がまんする | Menahan diri, bertahan |
+| 運転する | うんてんする | Mengemudi, berkendara |
 
 **Kata benda** (44)
 
@@ -2813,33 +2813,33 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 症状 | しょうじょう | Gejala penyakit |
 | のど | のど | Tenggorokan |
 | 鼻水 | はなみず | Ingus (pada saat pilek) |
-| 吐き気 | はきけ | Mual; rasa ingin muntah |
+| 吐き気 | はきけ | Rasa ingin muntah, mual |
 | 食欲 | しょくよく | Nafsu makan |
-| おととい | おととい | Kemarin lusa; 2 hari lalu |
+| おととい | おととい | 2 hari lalu, kemarin lusa |
 | レントゲン | レントゲン | Rontgen |
-| 〜週間（1週間） | 〜しゅうかん（いっしゅうかん） | 〜 minggu / pekan (seminggu / sepekan) |
+| 〜週間（1週間） | 〜しゅうかん（いっしゅうかん） | … minggu / pekan (seminggu / sepekan) |
 | 花粉症 | かふんしょう | Alergi polen (serbuk sari) |
 | 保険証 | ほけんしょう | Kartu asuransi kesehatan |
-| 問診票 | もんしんひょう | Kuesioner; daftar pertanyaan (seputar pemeriksaan) |
+| 問診票 | もんしんひょう | Daftar pertanyaan (seputar pemeriksaan), kuesioner |
 | 薬 | くすり | Obat |
 | 診察券 | しんさつけん | Kartu registrasi pasien (pada klinik / rumah sakit) |
 | 処方せん | しょほうせん | Resep obat |
 | 医者 | いしゃ | Dokter |
-| 〜度〜分（38度5分） | 〜ど〜ぶ（さんじゅう△はちどごぶ） | 〜 derajat (38,5 derajat) |
+| 〜度〜分（38度5分） | 〜ど〜ぶ（さんじゅう△はちどごぶ） | … derajat (38,5 derajat) |
 | インフルエンザ | インフルエンザ | Influenza |
 | A型 | エーがた | Tipe A |
 | おかゆ | おかゆ | Bubur nasi |
 | 薬局 | やっきょく | Apotek |
-| フリガナ | フリガナ | Cara baca dalam huruf Hiragana / Katakana |
+| フリガナ | フリガナ | Katakana, cara baca dalam huruf Hiragana |
 | 性別 | せいべつ | Jenis kelamin |
 | 現在 | げんざい | Saat ini |
 | 女性 | じょせい | Wanita |
 | 痛み止め | いたみどめ | Obat penghilang rasa sakit |
 | くしゃみ | くしゃみ | Bersin |
-| 〜以上（38度5分以上） | 〜いじょう（さんじゅう△はちどごぶいじょう） | 〜 atau lebih (38,5 derajat atau lebih) |
+| 〜以上（38度5分以上） | 〜いじょう（さんじゅう△はちどごぶいじょう） | … atau lebih (38,5 derajat atau lebih) |
 | 胃 | い | Lambung |
 | 食後 | しょくご | Sesudah makan |
-| 解熱剤 | げねつざい | Obat penurun panas / demam |
+| 解熱剤 | げねつざい | Demam, obat penurun panas |
 | 寝る前／寝前 | ねるまえ | Sebelum tidur |
 | 用法 | ようほう | Cara penggunaan |
 | 用量 | ようりょう | Dosis |
@@ -2847,7 +2847,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | マスク | マスク | Masker |
 | 救急車 | きゅうきゅうしゃ | Ambulans |
 | けが | けが | Luka |
-| かぜ薬 | かぜぐすり | Obat flu; obat pilek |
+| かぜ薬 | かぜぐすり | Obat pilek, obat flu |
 | 健康保険証 | けんこうほけんしょう | Kartu asuransi kesehatan |
 
 **Kata sifat い** (5)
@@ -2856,8 +2856,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 痛い | いたい | Sakit |
 | かゆい | かゆい | Gatal |
-| やわらかい | やわらかい | Empuk; lunak |
-| つらい | つらい | Merasa berat; payah |
+| やわらかい | やわらかい | Lunak, empuk |
+| つらい | つらい | Payah, merasa berat |
 | 熱が高い | ねつがたかい | Demam tinggi |
 
 **Kata sifat な** (1)
@@ -2870,7 +2870,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| こう | こう | Begini; seperti ini |
+| こう | こう | Seperti ini, begini |
 | それと | それと | Dan |
 
 **Ungkapan** (4)
@@ -2878,9 +2878,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 痛い！ | いたい！ | Aduh! |
-| どうしましたか？ | どうしましたか？ | Kenapa?; Ada masalah apa? |
+| どうしましたか？ | どうしましたか？ | Ada masalah apa?, kenapa? |
 | お大事に | おだいじに | Semoga lekas sembuh. (Ungkapan untuk menyatakan simpati kepada orang yang sedang sakit) |
-| がまんできない | がまんできない | Tidak mampu bertahan; menahan diri |
+| がまんできない | がまんできない | Menahan diri, tidak mampu bertahan |
 
 ## Bab 30. Belanja online & paket（ネットショッピング・荷物）
 
@@ -2896,7 +2896,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 預ける | あずける | Menitipkan; menyimpan |
+| 預ける | あずける | Menyimpan, menitipkan |
 
 **Kata kerja grup 3** (1)
 
@@ -2917,17 +2917,17 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 状態 | じょうたい | Kondisi |
 | 配送料 | はいそうりょう | Ongkir (ongkos kirim) |
 | 傷 | きず | Goresan |
-| 汚れ | よごれ | Bercak; noda |
-| 〜込み（送料込み） | 〜こみ（そうりょうこみ） | Termasuk 〜 (cth: termasuk ongkos kirim) |
+| 汚れ | よごれ | Noda, bercak |
+| 〜込み（送料込み） | 〜こみ（そうりょうこみ） | Termasuk … (misal: termasuk ongkos kirim) |
 | 税別 | ぜいべつ | Harga belum termasuk pajak |
-| 消費税 | しょうひぜい | Pajak konsumen; pajak konsumsi |
-| 〜抜き（消費税抜き） | 〜ぬき（しょうひぜい△ぬき） | Tanpa 〜 (cth: tanpa pajak konsum e n) |
-| 〜引き（2000円引き） | 〜びき（にせんえんびき） | Diskon 〜 (cth: diskon sebesar 2.000 yen) |
+| 消費税 | しょうひぜい | Pajak konsumsi, pajak konsumen |
+| 〜抜き（消費税抜き） | 〜ぬき（しょうひぜい△ぬき） | Tanpa … (misal: tanpa pajak konsum e n) |
+| 〜引き（2000円引き） | 〜びき（にせんえんびき） | Diskon … (misal: diskon sebesar 2.000 yen) |
 | 配送 | はいそう | Pengiriman |
 | ポイント | ポイント | Poin |
 | 宅配便 | たくはいびん | Jasa layanan pengiriman paket |
-| 着払い | ちゃくばらい | Cashondelivery (COD); pembayaran oleh penerima paket |
-| 元払い | もとばらい | Pembayaran di muka; pembayaran oleh pengirim paket |
+| 着払い | ちゃくばらい | Pembayaran oleh penerima paket, cashondelivery (COD) |
+| 元払い | もとばらい | Pembayaran oleh pengirim paket, pembayaran di muka |
 | 伝票 | でんぴょう | Slip pengiriman |
 | 指定 | してい | Tertentu |
 | 郵便物 | ゆうびんぶつ | Paket |
@@ -2937,7 +2937,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 簡単（な） | かんたん（な） | Mudah; gampang |
+| 簡単（な） | かんたん（な） | Gampang, mudah |
 
 ## Bab 31. Musim di Jepang: hanami sampai salju（日本の季節）
 
@@ -2948,7 +2948,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 咲く | さく | Mekar |
-| なる（休みになる） | なる（やすみになる） | Menjadi (cth: menjadi hari libur) |
+| なる（休みになる） | なる（やすみになる） | Menjadi (misal: menjadi hari libur) |
 
 **Kata kerja grup 2** (1)
 
@@ -2979,16 +2979,16 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 雨季 | うき | Musim hujan |
 | 乾季 | かんき | Musim kemarau |
 | 四季 | しき | Empat musim |
-| 〜度（40度） | 〜ど（よんじゅうど） | 〜 derajat (40 derajat) |
+| 〜度（40度） | 〜ど（よんじゅうど） | … derajat (40 derajat) |
 | マイナス | マイナス | Minus |
 | いちばん | いちばん | Paling |
 | ぶどう | ぶどう | Anggur |
 | 梨 | なし | Pir |
 | 時期 | じき | Musim |
-| 〜フェア（北海道フェア） | 〜フェア（ほっかいどうフェア） | 〜 fair; pameran; pekan raya 〜 (cth: HokkaidoFair) |
-| 海の幸 | うみのさち | Boga bahari; makanan / hidangan laut |
-| スイーツ | スイーツ | Aneka makanan / camilan manis |
-| 秋の味覚 | あきのみかく | Makanan / masakan khas musim gugur |
+| 〜フェア（北海道フェア） | 〜フェア（ほっかいどうフェア） | Pameran, pekan raya … (misal: HokkaidoFair), … fair |
+| 海の幸 | うみのさち | Makanan / hidangan laut, boga bahari |
+| スイーツ | スイーツ | Camilan manis, aneka makanan |
+| 秋の味覚 | あきのみかく | Masakan khas musim gugur, makanan |
 
 **Kata sifat い** (6)
 
@@ -2997,7 +2997,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 暑い | あつい | Panas |
 | すずしい | すずしい | Sejuk |
 | 寒い | さむい | Dingin |
-| 蒸し暑い | むしあつい | Panas dan pengap / gerah |
+| 蒸し暑い | むしあつい | Gerah, panas dan pengap |
 | 長い | ながい | Panjang |
 | 短い | みじかい | Pendek |
 
@@ -3011,15 +3011,15 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| ずっと | ずっと | Sepanjang waktu; terus menerus |
+| ずっと | ずっと | Terus menerus, sepanjang waktu |
 | そうなんですか | そうなんですか | Oh, begitu |
-| どの | どの | Yang mana 〜 (lebih dari tiga) |
+| どの | どの | Yang mana … (lebih dari tiga) |
 
 **Ungkapan** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜よね | 〜よね | ~ya, kan? (akhiran kalimat yang digunakan untuk memastikan bahwa lawan bicara berpendapat sama dengan pembicara) |
+| 〜よね | 〜よね | …ya, kan? (akhiran kalimat yang dipakai untuk memastikan bahwa lawan bicara berpendapat sama dengan pembicara) |
 
 ## Bab 32. Aturan asrama & tempat kerja（寮と職場のルール）
 
@@ -3032,12 +3032,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 熱がある | ねつがある | Demam |
 | 取る | とる | Mengambil |
 | 遅くなる | おそくなる | Terlambat |
-| 休む | やすむ | Cuti; tidak masuk kerja; libur |
-| 吸う（たばこを吸う） | すう（たばこをすう） | Merokok; mengisap (rokok) |
+| 休む | やすむ | Tidak masuk kerja, libur, cuti |
+| 吸う（たばこを吸う） | すう（たばこをすう） | Mengisap (rokok), merokok |
 | 戻る | もどる | Kembali |
 | 休みを取る | やすみをとる | Mengambil cuti |
 | 済む | すむ | Selesai |
-| 出す | だす | Mengumpulkan; menyerahkan |
+| 出す | だす | Menyerahkan, mengumpulkan |
 | 持っている | もっている | Memiliki |
 | 持つ | もつ | Memiliki |
 
@@ -3054,31 +3054,31 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 遅刻する | ちこくする | Terlambat |
 | 行って来る | いってくる | Pergi (dan kembali lagi ke tempat tersebut setelahnya) |
 | 早退する | そうたいする | Pulang lebih awal |
-| 休憩（する） | きゅうけい（する） | Rehat; istirahat sejenak |
+| 休憩（する） | きゅうけい（する） | Istirahat sejenak, rehat |
 
 **Kata benda** (19)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | 財布 | さいふ | Dompet |
-| お祈り | おいのり | Sembahyang; doa |
+| お祈り | おいのり | Doa, sembahyang |
 | 社長 | しゃちょう | Direktur utama |
 | 役所 | やくしょ | Balai kota |
 | 用事 | ようじ | Urusan |
 | 休暇届 | きゅうかとどけ | Formulir cuti |
 | フォーム | フォーム | Formulir |
-| 所属 | しょぞく | Tempat kerja; bagian; divisi |
+| 所属 | しょぞく | Bagian, divisi, tempat kerja |
 | チーム | チーム | Tim |
 | 総務 | そうむ | Bagian umum |
 | 氏名 | しめい | Nama lengkap |
 | ハンコ | ハンコ | Stempel |
 | 期間 | きかん | Durasi waktu |
 | 私用 | しよう | Urusan pribadi |
-| 〜中（休み中） | 〜ちゅう（やすみちゅう） | Sedang 〜 (sedang cuti) |
+| 〜中（休み中） | 〜ちゅう（やすみちゅう） | Sedang … (sedang cuti) |
 | 連絡先 | れんらくさき | Alamat yang dapat dihubungi |
 | 備考 | びこう | Catatan |
-| ルール | ルール | Peraturan; aturan |
-| 貼り紙 | はりがみ | Tanda; petunjuk |
+| ルール | ルール | Aturan, peraturan |
+| 貼り紙 | はりがみ | Petunjuk, tanda |
 
 **Kata sifat い** (1)
 
@@ -3090,12 +3090,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| これから | これから | Sekarang; setelah ini |
+| これから | これから | Setelah ini, sekarang |
 | それで | それで | Oleh karena itu |
 | あとで | あとで | Nanti |
 | 早く | はやく | Lebih awal |
-| できたら | できたら | Kalau memungkinkan; kalau bisa |
-| で | で | Maka; jadi; oleh karena itu (bentuk informal untuk mengatakan それで) |
+| できたら | できたら | Kalau bisa, kalau memungkinkan |
+| で | で | Maka, jadi, oleh karena itu (bentuk informal untuk mengatakan それで) |
 
 **Ungkapan** (3)
 
@@ -3113,8 +3113,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜になる（1年になる） | 〜になる（いちねんになる） | Sudah 〜 tahun/bulan (Sudah setahun saya di Jepang.) |
-| 通う | かよう | Pergi; menjalani pendidikan (sekolah) |
+| 〜になる（1年になる） | 〜になる（いちねんになる） | Sudah … tahun/bulan (Sudah setahun saya di Jepang.) |
+| 通う | かよう | Menjalani pendidikan (sekolah), pergi |
 | 勉強になる | べんきょうになる | Belajar banyak hal |
 
 **Kata kerja grup 2** (1)
@@ -3140,7 +3140,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 先月 | せんげつ | Bulan lalu |
 | 去年 | きょねん | Tahun lalu |
 | 生活 | せいかつ | Kehidupan |
-| 〜か月 | 〜かげつ | 〜 bulan |
+| 〜か月 | 〜かげつ | … bulan |
 | 1か月 | いっかげつ | Satu bulan |
 | 2か月 | にかげつ | Dua bulan |
 | 3か月 | さんかげつ | Tiga bulan |
@@ -3177,7 +3177,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | おかげさまで | おかげさまで | Terima kasih. |
 | もう | もう | Sudah |
-| ちょうど | ちょうど | Pas; tepat |
+| ちょうど | ちょうど | Tepat, pas |
 | なんとか | なんとか | Lumayan |
 | まだ | まだ | Belum |
 
@@ -3213,14 +3213,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | プレゼント | プレゼント | Hadiah |
-| 息子 | むすこ | Putra; anak laki-laki |
+| 息子 | むすこ | Anak laki-laki, putra |
 | いらっしゃい | いらっしゃい | Selamat datang. / Silakan masuk. |
 | カップ | カップ | Cangkir |
 | キーホルダー | キーホルダー | Gantungan kunci |
 | お守り | おまもり | Omamori (Azimat) |
 | 絵葉書 | えはがき | Kartu pos bergambar |
-| 写真集 | しゃしんしゅう | Album foto; kumpulan foto |
-| 飾り | かざり | Dekorasi; hiasan |
+| 写真集 | しゃしんしゅう | Kumpulan foto, album foto |
+| 飾り | かざり | Hiasan, dekorasi |
 | 人形 | にんぎょう | Boneka |
 | 魔よけ | まよけ | Azimat (benda yang diyakini memiliki kekuatan magis tertentu) |
 | ネパール | ネパール | Nepal |
@@ -3230,14 +3230,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 壁 | かべ | Dinding |
 | 米／お米 | こめ | Beras |
 | マグカップ | マグカップ | Cangkir |
-| お宅 | おたく | Rumah; kediaman |
+| お宅 | おたく | Kediaman, rumah |
 | 経験 | けいけん | Pengalaman |
 
 **Kata sifat い** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 悪い | わるい | Buruk; jahat |
+| 悪い | わるい | Jahat, buruk |
 
 **Keterangan** (1)
 
@@ -3250,14 +3250,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | おじゃまします | おじゃまします | Permisi, mohon maaf mengganggu Anda. |
-| よろしくお伝えください | よろしくおつたえください | Tolong sampaikan salam saya. |
+| よろしくお伝えください | よろしくおつたえください | Mohon sampaikan salam saya. |
 | ごめんください | ごめんください | Permisi. |
 | ようこそ | ようこそ | Selamat datang. |
 | お世話になっています | おせわになっています | Terima kasih untuk semua bantuannya selama ini. |
 | ごちそうさまでした | ごちそうさまでした | Terima kasih untuk hidangannya. |
 | おじゃましました | おじゃましました | Maaf saya telah mengganggu / merepotkan Anda. |
-| 〜といいます | 〜といいます | Disebut~; dinamakan~ |
-| いいでしょう？ | いいでしょう？ | Bagus / indah, kan? |
+| 〜といいます | 〜といいます | Dinamakan…, disebut… |
+| いいでしょう？ | いいでしょう？ | Indah, kan?, bagus |
 
 ## Bab 35. Tersesat: tanya jalan & menjelaskan rute（道をたずねる）
 
@@ -3267,7 +3267,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 曲がる | まがる | Belok; berbelok |
+| 曲がる | まがる | Berbelok, belok |
 | 渡る | わたる | Menyeberang |
 | 帰る | かえる | Pulang |
 
@@ -3287,7 +3287,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 横断歩道 | おうだんほどう | Penyeberangan pejalan kaki; zebracross |
+| 横断歩道 | おうだんほどう | Zebracross, penyeberangan pejalan kaki |
 | 角 | かど | Sudut |
 | 交差点 | こうさてん | Persimpangan |
 | 道 | みち | Jalan |
@@ -3295,10 +3295,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 道案内 | みちあんない | Petunjuk arah |
 | 左 | ひだり | Kiri |
 | 右 | みぎ | Kanan |
-| 〜つ目 | 〜つめ | Yang~ (menyatakan urutan; angka) |
+| 〜つ目 | 〜つめ | Yang… (menyatakan urutan; angka) |
 | 1つ目 | ひとつめ | Pertama |
 | 2つ目 | ふたつめ | Kedua |
-| バス停 | バスてい | Pemberhentian bus; halte bus |
+| バス停 | バスてい | Halte bus, pemberhentian bus |
 | 科学 | かがく | Ilmu pengetahuan |
 | 博物館 | はくぶつかん | Museum |
 | 市立 | しりつ | (milik) kota |
@@ -3307,7 +3307,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 交番 | こうばん | Pos polisi |
 | アジア食材 | アジアしょくざい | Bahan makanan khas Asia |
 | そちら | そちら | Di situ |
-| 〜町（小島町） | 〜ちょう（こじまちょう） | Kota~ (pembagian geografis dalam suatu distrik, mis. Kojima-cho / Kota Kojima) |
+| 〜町（小島町） | 〜ちょう（こじまちょう） | Kota… (pembagian geografis dalam suatu distrik, mis. Kojima-cho / Kota Kojima) |
 | 高校 | こうこう | SMA |
 | 方角 | ほうがく | Arah |
 | 北 | きた | Utara |
@@ -3343,7 +3343,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 持って行く | もっていく | Membawa; pergi dengan membawa~ |
+| 持って行く | もっていく | Pergi dengan membawa…, membawa |
 | 手伝う | てつだう | Membantu |
 | 売る | うる | Menjual |
 | 入っている | はいっている | Mengandung |
@@ -3357,10 +3357,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| とれる | とれる | Petik; memetik |
+| とれる | とれる | Memetik, petik |
 | 捨てる | すてる | Membuang |
 | 飲める | のめる | Dapat meminum |
-| 食べられる | たべられる | Dapat memakan; dapat mengonsumsi |
+| 食べられる | たべられる | Dapat mengonsumsi, dapat memakan |
 
 **Kata kerja grup 3** (1)
 
@@ -3377,23 +3377,23 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 生ビール | なまビール | Draftbeer |
 | 居酒屋 | いざかや | Izakaya (kedai minum khas Jepang) |
 | レストラン | レストラン | Restoran |
-| フードコート | フードコート | Foodcourt; pujasera (pusat jajanan serbaada) |
+| フードコート | フードコート | Pujasera (pusat jajanan serbaada), foodcourt |
 | からあげ | からあげ | Karaage (ayam goreng khas Jepang) |
 | わりばし | わりばし | Sumpit kayu sekali pakai |
-| バーベキュー | バーベキュー | Barbeku; BBQ |
+| バーベキュー | バーベキュー | BBQ, barbeku |
 | 牛肉 | ぎゅうにく | Daging sapi |
 | 豚肉 | ぶたにく | Daging babi |
 | 鶏肉 | とりにく | Daging ayam |
 | ソーセージ | ソーセージ | Sosis |
-| シーフード | シーフード | Makanan laut; seafood |
+| シーフード | シーフード | Seafood, makanan laut |
 | エビ | エビ | Udang |
 | イカ | イカ | Cumi-cumi |
-| ホタテ | ホタテ | Kerang; simping |
+| ホタテ | ホタテ | Simping, kerang |
 | りんご | りんご | Apel |
 | バナナ | バナナ | Pisang |
 | 焼きそば | やきそば | Yakisoba (mie goreng) |
 | おにぎり | おにぎり | Onigiri (riceball; nasi kepal) |
-| ソフトドリンク | ソフトドリンク | Softdrink; minuman ringan (tanpa alkohol) |
+| ソフトドリンク | ソフトドリンク | Minuman ringan (tanpa alkohol), softdrink |
 | ワイン | ワイン | Anggur |
 | 日本酒 | にほんしゅ | Sake (minuman beralkohol khas Jepang hasil fermentasi beras) |
 | 焼酎 | しょうちゅう | Shochu (minuman beralkohol khas Jepang yang dibuat dengan proses penyulingan) |
@@ -3417,7 +3417,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | ハラル | ハラル | Halal (bahan makanan dan masakan yang boleh dikonsumsi oleh orang muslim) |
 | 消費期限 | しょうひきげん | Tanggal kedaluwarsa |
 | ピザ | ピザ | Piza |
-| コーナー | コーナー | Bagian; pojok |
+| コーナー | コーナー | Pojok, bagian |
 | 商品 | しょうひん | Produk |
 | すべて | すべて | Semua |
 | レトルト | レトルト | Makanan siap santap dalam kemasan (dapat disantap setelah dipanaskan atau dimasak di dalam air mendidih) |
@@ -3447,29 +3447,29 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 大盛り | おおもり | Porsi besar |
 | おかわり自由 | おかわり△じゆう | Bebas tambah porsi |
 | 平日 | へいじつ | Hari kerja |
-| ホット | ホット | Hot; panas; hangat |
-| アイス | アイス | Iced; dingin (menggunakan es) |
+| ホット | ホット | Panas, hangat, hot |
+| アイス | アイス | Dingin (menggunakan es), iced |
 | ナッツ | ナッツ | Kacang-kacangan |
 | ねぎ | ねぎ | Daun bawang |
 | みりん | みりん | Mirin (sake manis untuk keperluan memasak) |
 | 宗教 | しゅうきょう | Agama |
-| 〜上（宗教上） | 〜じょう（しゅうきょうじょう） | Dalam hal~ (cth: karena (dalam hal) agama saya) |
+| 〜上（宗教上） | 〜じょう（しゅうきょうじょう） | Dalam hal… (misal: karena (dalam hal) agama saya) |
 | ベジタリアン | ベジタリアン | Vegetarian |
 | 豆腐 | とうふ | Tofu (tahu khas Jepang) |
 | メニュー | メニュー | Menu |
 | カウンター | カウンター | Meja bar restoran |
 | 座敷 | ざしき | Zashiki / ruang tatami (ruang untuk duduk berlesehan) |
-| 会計／お会計 | かいけい | Kasir; pembayaran |
-| レジ | レジ | Kasir; mesin kasir |
+| 会計／お会計 | かいけい | Pembayaran, kasir |
+| レジ | レジ | Mesin kasir, kasir |
 | 禁煙 | きんえん | Larangan merokok |
-| 〜名（2名） | 〜めい（にめい） | ~ orang (cth: 2 orang) |
-| 当店 | とうてん | Restoran kami; restoran ini |
+| 〜名（2名） | 〜めい（にめい） | … orang (misal: 2 orang) |
+| 当店 | とうてん | Restoran ini, restoran kami |
 | 全面 | ぜんめん | Secara keseluruhan |
 | フライ | フライ | Furai (lauk berupa gorengan) |
 | ミックスフライ | ミックスフライ | Aneka lauk goreng |
 | 別々 | べつべつ | Bayar masing-masing |
 | クーポン | クーポン | Voucer, kupon |
-| 次回 | じかい | Lain kali; kedatangan berikutnya |
+| 次回 | じかい | Kedatangan berikutnya, lain kali |
 | 日にち／お日にち | ひにち | Tanggal |
 | まちがい | まちがい | Kesalahan |
 | 有効期限 | ゆうこうきげん | Masa berlaku |
@@ -3482,9 +3482,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | すっぱい | すっぱい | Asam |
 | しょっぱい | しょっぱい | Asin |
 | 苦い | にがい | Pahit |
-| こい（味がこい） | こい（あじがこい） | Kental; kuat (contoh: rasanya kental / kuat / kaya rasa) |
-| うすい（味がうすい） | うすい | Hambar (contoh: rasanya hambar) |
-| まずい | まずい | Tidak enak; tidak lezat |
+| こい（味がこい） | こい（あじがこい） | Kental, kuat (misal: rasanya kental / kuat / kaya rasa) |
+| うすい（味がうすい） | うすい | Hambar (misal: rasanya hambar) |
+| まずい | まずい | Tidak lezat, tidak enak |
 | そんなことない | そんなことない | Sebenarnya tidak begitu |
 
 **Kata sifat な** (1)
@@ -3501,7 +3501,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 今日中に | きょうじゅうに | Hari ini |
 | もう1つ | もうひとつ | Satu lagi |
 | どんどん | どんどん | Tambah lagi |
-| 〜のみ（平日のみ） | 〜のみ（へいじつのみ） | Hanya ~ (cth: hanya pada hari kerja) |
+| 〜のみ（平日のみ） | 〜のみ（へいじつのみ） | Hanya … (misal: hanya pada hari kerja) |
 | ほかの | ほかの | Lainnya |
 | そっか | そっか | Gitu ya. (bentuk informasi dari そうですか) |
 
@@ -3511,7 +3511,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | まあ | まあ | (hmmm) ya mungkin |
 | それにします | それにします | Saya memilih / memesan yang itu. |
-| お会計、お願いします | おかいけい、おねがいします | Bisakah kami meminta bon / tagihannya? |
+| お会計、お願いします | おかいけい、おねがいします | Tagihannya?, bisakah kami meminta bon |
 | 別々でお願いします | べつべつでおねがいします | Kami ingin membayarnya masing-masing. |
 | 失礼しました | しつれいしました | Saya mohon maaf. |
 
@@ -3524,20 +3524,20 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 呼ぶ | よぶ | Memanggil |
-| がんばる | がんばる | Berusaha; bekerja keras |
+| がんばる | がんばる | Bekerja keras, berusaha |
 
 **Kata kerja grup 2** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 片付ける | かたづける | Membereskan; merapikan |
+| 片付ける | かたづける | Merapikan, membereskan |
 
 **Kata kerja grup 3** (2)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | 電話する | でんわする | Menelepon |
-| のんびりしている | のんびりしている | Santai; bersantai |
+| のんびりしている | のんびりしている | Bersantai, santai |
 
 **Kata benda** (19)
 
@@ -3551,16 +3551,16 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | リモコン | リモコン | Alat kendali jarak jauh (remote control) |
 | コピー | コピー | Fotokopi |
 | 隣 | となり | Sebelah |
-| 〜部（100部） | 〜ぶ（ひゃくぶ） | 〜 eksemplar; lembar (contoh: 100 eksemplar; 100 lembar) |
+| 〜部（100部） | 〜ぶ（ひゃくぶ） | … eksemplar, lembar (misal: 100 eksemplar; 100 lembar) |
 | カッター | カッター | Pisau cutter |
 | 充電器 | じゅうでんき | Pengisi daya (charger) |
 | ミルク | ミルク | Susu |
-| 主任 | しゅにん | Ketua; kepala |
+| 主任 | しゅにん | Kepala, ketua |
 | パート | パート | Pekerja paruh waktu |
 | 手続き | てつづき | Prosedur |
-| 担当 | たんとう | Bertanggung jawab; penanggung jawab |
+| 担当 | たんとう | Penanggung jawab, bertanggung jawab |
 | 一生懸命 | いっしょうけんめい | Bekerja keras |
-| J-POP | ジェーポップ | Musik pop Jepang; japanesepopmusic |
+| J-POP | ジェーポップ | Japanesepopmusic, musik pop Jepang |
 | 大勢 | おおぜい | Banyak |
 
 **Kata sifat な** (1)
@@ -3573,32 +3573,32 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 〜までに | 〜までに | Sampai 〜 |
+| 〜までに | 〜までに | Sampai … |
 | すぐに | すぐに | Segera |
 | 何でも | なんでも | Apapun |
-| 〜でよかったら | 〜でよかったら | Jika~ berkenan / tidak masalah (cth: jika saya diperkenankan) |
+| 〜でよかったら | 〜でよかったら | Jika… berkenan / tidak masalah (misal: jika saya diperkenankan) |
 | いつでも | いつでも | Kapanpun |
 
 **Ungkapan** (16)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 来てください | きてください | Tolong datang. |
-| 電話してください | でんわしてください | Tolong telepon; Tolong hubungi. |
-| 置いて（ください） | おいて（ください） | (Tolong) letakkan. |
-| 取って（ください） | とって（ください） | (Tolong) ambilkan. |
-| 並べて（ください） | ならべて（ください） | (Tolong) susun. |
-| 片付けて（ください） | かたづけて（ください） | (Tolong) rapikan. |
-| 捨てて（ください） | すてて（ください） | (Tolong) buang. |
-| 持って来て（ください） | もってきて（ください） | (Tolong) bawakan ke sini. |
-| 持って行って | もっていって | (Tolong) bawakan ke sana. |
-| 閉めて（ください） | しめて（ください） | (Tolong) tutup. |
-| 手伝って（ください） | てつだって（ください） | (Tolong) bantu. |
+| 来てください | きてください | Mohon datang. |
+| 電話してください | でんわしてください | Mohon hubungi., mohon telepon |
+| 置いて（ください） | おいて（ください） | (Mohon) letakkan. |
+| 取って（ください） | とって（ください） | (Mohon) ambilkan. |
+| 並べて（ください） | ならべて（ください） | (Mohon) susun. |
+| 片付けて（ください） | かたづけて（ください） | (Mohon) rapikan. |
+| 捨てて（ください） | すてて（ください） | (Mohon) buang. |
+| 持って来て（ください） | もってきて（ください） | (Mohon) bawakan ke sini. |
+| 持って行って | もっていって | (Mohon) bawakan ke sana. |
+| 閉めて（ください） | しめて（ください） | (Mohon) tutup. |
+| 手伝って（ください） | てつだって（ください） | (Mohon) bantu. |
 | もしもし | もしもし | Halo (untuk di telepon) |
 | いいよ | いいよ | Oke. (Bentuk informal dari い いですよ (Boleh)) |
 | ありますよ／あるよ | ありますよ | Saya punya/ Ada, kok. |
 | 違います | ちがいます | Berbeda |
-| がんばります | がんばります | Saya akan berusaha / bekerja keras sebaik mungkin |
+| がんばります | がんばります | Bekerja keras sebaik mungkin, saya akan berusaha |
 
 ## Bab 38. Tubuh sehat: tidur, olahraga & makan（健康な体）
 
@@ -3611,7 +3611,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 肩がこる | かたがこる | Bahu kaku |
 | お風呂に入る | おふろにはいる | Mandi |
 | 試す | ためす | Mencoba |
-| 走る | はしる | Lari; berlari |
+| 走る | はしる | Berlari, lari |
 | うつす | うつす | Menularkan |
 
 **Kata kerja grup 2** (4)
@@ -3619,9 +3619,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 眠れない | ねむれない | Tidak bisa tidur |
-| 飲みすぎる | のみすぎる | Terlalu banyak minum; kebanyakan minum |
+| 飲みすぎる | のみすぎる | Kebanyakan minum, terlalu banyak minum |
 | 食べすぎる | たべすぎる | Terlalu banyak makan |
-| 気をつける | きをつける | Berhati-hati; memperhatikan |
+| 気をつける | きをつける | Memperhatikan, berhati-hati |
 
 **Kata kerja grup 3** (7)
 
@@ -3629,10 +3629,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | マッサージする | マッサージする | Memijat |
 | ジョギングする | ジョギングする | Joging |
-| ウォーキングする | ウォーキングする | Jalan santai; walking |
+| ウォーキングする | ウォーキングする | Walking, jalan santai |
 | ダイエットする | ダイエットする | Melakukan diet |
-| 発生する | はっせいする | Muncul; terjadi |
-| 感染する | かんせんする | Terinfeksi; tertular |
+| 発生する | はっせいする | Terjadi, muncul |
+| 感染する | かんせんする | Tertular, terinfeksi |
 | 予防する | よぼうする | Mencegah |
 
 **Kata benda** (38)
@@ -3645,7 +3645,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 足 | あし | Kaki |
 | 頭 | あたま | Kepala |
 | 口 | くち | Mulut |
-| 顔 | かお | Muka; wajah |
+| 顔 | かお | Wajah, muka |
 | 体 | からだ | Badan |
 | 鼻 | はな | Hidung |
 | 歯 | は | Gigi |
@@ -3674,7 +3674,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 下痢 | げり | Diare |
 | 手洗い | てあらい | Cuci tangan |
 | 貝 | かい | Kerang |
-| うがい | うがい | Berkumur; kumur-kumur |
+| うがい | うがい | Kumur-kumur, berkumur |
 | 予防接種 | よぼうせっしゅ | Vaksinasi |
 | 髪 | かみ | Rambut |
 
@@ -3682,9 +3682,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| だるい | だるい | Lemas; terlalu letih dan lesu |
+| だるい | だるい | Terlalu letih dan lesu, lemas |
 | 調子が悪い | ちょうしがわるい | Dalam kondisi tidak baik |
-| ぬるい | ぬるい | Hangat; suam kuku |
+| ぬるい | ぬるい | Suam kuku, hangat |
 
 **Keterangan** (1)
 
@@ -3708,9 +3708,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| やっている | やっている | Berlangsung; dilaksanakan |
-| たたく | たたく | Menabuh; memukul |
-| 盛り上がる | もりあがる | Meriah; semarak |
+| やっている | やっている | Dilaksanakan, berlangsung |
+| たたく | たたく | Memukul, menabuh |
+| 盛り上がる | もりあがる | Semarak, meriah |
 | 過ごす | すごす | Menghabiskan waktu |
 | 集まる | あつまる | Berkumpul |
 | 飾る | かざる | Menghias |
@@ -3718,50 +3718,50 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 踊る | おどる | Menari |
 | かけ合う | かけあう | Saling melempar / mencipratkan (air) |
 | 祝う | いわう | Merayakan |
-| 味わう | あじわう | Merasakan; menikmati |
+| 味わう | あじわう | Menikmati, merasakan |
 | 語る | かたる | Bercerita |
 
 **Kata kerja grup 2** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 限られている | かぎられている | Dibatasi; terbatas |
+| 限られている | かぎられている | Terbatas, dibatasi |
 
 **Kata kerja grup 3** (9)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | 遠慮する | えんりょする | Diharapkan tidak melakukan (sesuatu) |
-| 優勝する | ゆうしょうする | Memenangkan (kompetisi); pemenang pertama |
-| 設定する | せっていする | Mengeset; mengatur |
-| 終了する | しゅうりょうする | Berakhir; selesai |
+| 優勝する | ゆうしょうする | Pemenang pertama, memenangkan (kompetisi) |
+| 設定する | せっていする | Mengatur, mengeset |
+| 終了する | しゅうりょうする | Selesai, berakhir |
 | 通話（する） | つうわ（する） | Berbicara di telepon |
-| デートする | デートする | Berkencan; kencan |
+| デートする | デートする | Kencan, berkencan |
 | お祝いする | おいわいする | Merayakan |
-| おしゃれをする | おしゃれをする | Berdandan; berpakaian indah |
+| おしゃれをする | おしゃれをする | Berpakaian indah, berdandan |
 | ごろごろする | ごろごろする | Bermalas-malasan |
 
 **Kata benda** (96)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| つきあたり | つきあたり | Di ujung ~ (jalan; lorong) |
-| イベント会場 | イベントかいじょう | Tempat acara / kegiatan |
-| 屋台 | やたい | Warung; pedagang kaki lima (PKL) |
+| つきあたり | つきあたり | Di ujung … (jalan; lorong) |
+| イベント会場 | イベントかいじょう | Kegiatan, tempat acara |
+| 屋台 | やたい | Pedagang kaki lima (PKL), warung |
 | ステージ | ステージ | Panggung |
 | パフォーマンス | パフォーマンス | Penampilan |
-| 観光紹介 | かんこうしょうかい | Gerai / konter informasi wisata |
-| 〜コーナー | 〜コーナー | Gerai / konter 〜 |
-| スピーチコンテスト | スピーチコンテスト | Kontes / lomba pidato |
-| 〜コンテスト | 〜コンテスト | Kontes / lomba 〜 |
+| 観光紹介 | かんこうしょうかい | Konter informasi wisata, gerai |
+| 〜コーナー | 〜コーナー | Konter …, gerai |
+| スピーチコンテスト | スピーチコンテスト | Lomba pidato, kontes |
+| 〜コンテスト | 〜コンテスト | Lomba …, kontes |
 | カラオケ | カラオケ | Karaoke |
-| 〜大会 | 〜たいかい | Kompetisi 〜 |
-| 〜デモンストレーション | 〜デモンストレーション | Peragaan 〜 |
+| 〜大会 | 〜たいかい | Kompetisi … |
+| 〜デモンストレーション | 〜デモンストレーション | Peragaan … |
 | 世界 | せかい | Dunia |
 | 遊び | あそび | Permainan |
-| 〜体験 | 〜たいけん | Mencoba ~ (sesuatu) |
+| 〜体験 | 〜たいけん | Mencoba … (sesuatu) |
 | ファッションショー | ファッションショー | Fashionshow (peragaan busana) |
-| 〜ショー | 〜ショー | Pertunjukan; peragaan 〜 |
+| 〜ショー | 〜ショー | Peragaan …, pertunjukan |
 | スタンプラリー | スタンプラリー | Mengoleksi stempel |
 | 国際交流 | こくさいこうりゅう | Pertukaran budaya internasional |
 | 民族衣装 | みんぞくいしょう | Pakaian tradisional |
@@ -3772,25 +3772,25 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 賞品 | しょうひん | Hadiah |
 | 楽器 | がっき | Alat musik |
 | 曲 | きょく | Lagu |
-| 申し込み | もうしこみ | Pendaftaran; registrasi |
+| 申し込み | もうしこみ | Registrasi, pendaftaran |
 | 先着順 | せんちゃくじゅん | Berdasarkan urutan tiba (siapa cepat dia dapat) |
 | 動画 | どうが | Video |
-| 撮影 | さつえい | Fotografi / pembuatan video |
+| 撮影 | さつえい | Pembuatan video, fotografi |
 | 飲食 | いんしょく | Makan dan minum |
 | 販売 | はんばい | Penjualan |
-| 〜内（公園内） | 〜ない（こうえんない） | Dalam 〜 (cth: dalam taman) |
-| 電源 | でんげん | Power; sumber daya (listrik) |
+| 〜内（公園内） | 〜ない（こうえんない） | Dalam … (misal: dalam taman) |
+| 電源 | でんげん | Sumber daya (listrik), power |
 | マナーモード | マナーモード | Mode senyap (silentmode) |
 | 持ち込み | もちこみ | Membawa |
 | 禁止 | きんし | Dilarang |
 | ロビー | ロビー | Lobi |
 | ロールケーキ | ロールケーキ | Kue bolu gulung |
-| 個数 | こすう | Jumlah; kuantitas |
+| 個数 | こすう | Kuantitas, jumlah |
 | 列 | れつ | Antrean |
-| 太鼓 | たいこ | Drums / beduk khas Jepang |
+| 太鼓 | たいこ | Beduk khas Jepang, drums |
 | 来年 | らいねん | Tahun depan |
-| 飾りつけ | かざりつけ | Dekorasi; hiasan |
-| 行事 | ぎょうじ | Acara; kegiatan |
+| 飾りつけ | かざりつけ | Hiasan, dekorasi |
+| 行事 | ぎょうじ | Kegiatan, acara |
 | 正月／お正月 | しょうがつ | Hari Tahun Baru |
 | 成人の日 | せいじんのひ | Hari Kedewasaan |
 | ひな祭り | ひなまつり | Hinamatsuri (Festival Boneka) |
@@ -3803,8 +3803,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 笹の葉 | ささのは | Daun bambu |
 | 着物 | きもの | Kimono (pakaian tradisional Jepang) |
 | ちらしずし | ちらしずし | Chirashi-zushi (hidangan yang terbuat dari nasi sushi dengan hiasan berbagai topping) |
-| 短冊 | たんざく | Tanzaku (lembaran kertas yang digunakan saat perayaan Tanabata) |
-| 願い事 | ねがいごと | Harapan; keinginan |
+| 短冊 | たんざく | Tanzaku (lembaran kertas yang dipakai saat perayaan Tanabata) |
+| 願い事 | ねがいごと | Keinginan, harapan |
 | 甘酒 | あまざけ | Amazake (minuman manis yang terbuat dari beras) |
 | お米 | おこめ | Beras |
 | アルコール | アルコール | Alkohol |
@@ -3821,7 +3821,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 姪 | めい | Keponakan perempuan |
 | お金 | おかね | Uang |
 | 断食 | だんじき | Berpuasa |
-| 〜明け（断食明け） | 〜あけ（だんじきあけ） | Setelah 〜 (cth: setelah berpuasa) |
+| 〜明け（断食明け） | 〜あけ（だんじきあけ） | Setelah … (misal: setelah berpuasa) |
 | 旧暦 | きゅうれき | Kalender lunar Tiongkok |
 | キリスト教 | キリストきょう | Agama Kristen |
 | 水かけ祭り | みずかけまつり | Festival Air (festival khas Thailand) |
@@ -3839,7 +3839,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 餅つき | もちつき | Menumbuk kue Mochi (kue beras khas Jepang) |
 | 当日 | とうじつ | Pada hari itu |
 | 文化 | ぶんか | Kebudayaan |
-| 感想 | かんそう | Impresi; kesan |
+| 感想 | かんそう | Kesan, impresi |
 | 昨年 | さくねん | Tahun lalu |
 
 **Kata sifat な** (1)
@@ -3855,7 +3855,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 順番に | じゅんばんに | Secara berurutan |
 | こうして | こうして | Seperti ini |
 | 必ず | かならず | Selalu |
-| 〜によって（年によって） | 〜によって（としによって） | Bergantung pada 〜 (cth: bergantung pada tahun) |
+| 〜によって（年によって） | 〜によって（としによって） | Bergantung pada … (misal: bergantung pada tahun) |
 | どんなふうに | どんなふうに | Bagaimana |
 | 例えば | たとえば | Misalnya |
 
@@ -3866,7 +3866,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 無理ですか？ | むりですか？ | Apakah tidak memungkinkan (lagi)? |
 | さあ | さあ | Hmmm.. (ekspresi saat Anda menyatakan tidak begitu yakin tentang sesuatu) |
 | あけましておめでとう | あけまして△おめでとう | Selamat Tahun Baru |
-| 遊ぼう | あそぼう | Ayo nongkrong / hangout |
+| 遊ぼう | あそぼう | Hangout, ayo nongkrong |
 
 ## Bab 40. Lima tahun lagi: cita-cita & rencana（5年後の夢）
 
@@ -3876,20 +3876,20 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 作る（会社を作る） | つくる（かいしゃをつくる） | Membuat; memulai (cth: memulai perusahaan) |
-| 稼ぐ（お金を稼ぐ） | かせぐ（おかねをかせぐ） | Mengumpulkan; mendapatkan (cth: mengumpulkan uang) |
-| 役に立つ | やくにたつ | Berguna; bermanfaat |
-| うまくいく | うまくいく | Berjalan lancar; sukses |
+| 作る（会社を作る） | つくる（かいしゃをつくる） | Memulai (misal: memulai perusahaan), membuat |
+| 稼ぐ（お金を稼ぐ） | かせぐ（おかねをかせぐ） | Mendapatkan (misal: mengumpulkan uang), mengumpulkan |
+| 役に立つ | やくにたつ | Bermanfaat, berguna |
+| うまくいく | うまくいく | Sukses, berjalan lancar |
 | 知り合う | しりあう | Berkenalan |
 
 **Kata kerja grup 2** (4)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 建てる（家を建てる） | たてる（いえをたてる） | Membangun; mendirikan (cth: membangun rumah) |
+| 建てる（家を建てる） | たてる（いえをたてる） | Mendirikan (misal: membangun rumah), membangun |
 | 広げる | ひろげる | Memperluas |
-| 〜始める（働き始める） | 〜はじめる（はたらきはじめる） | Mulai 〜 (cth: mulai bekerja) |
-| 助ける | たすける | Menolong; membantu |
+| 〜始める（働き始める） | 〜はじめる（はたらきはじめる） | Mulai … (misal: mulai bekerja) |
+| 助ける | たすける | Membantu, menolong |
 
 **Kata kerja grup 3** (8)
 
@@ -3901,8 +3901,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 留学する | りゅうがくする | Belajar di luar negeri |
 | 卒業する | そつぎょうする | Lulus |
 | 応募する | おうぼする | Melamar (pekerjaan) |
-| 失敗する | しっぱいする | Gagal; berbuat salah |
-| 親切にする | しんせつにする | Bersikap baik hati; memperlakukan (seseorang) dengan ramah |
+| 失敗する | しっぱいする | Berbuat salah, gagal |
+| 親切にする | しんせつにする | Memperlakukan (seseorang) dengan ramah, bersikap baik hati |
 
 **Kata benda** (15)
 
@@ -3910,9 +3910,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 将来 | しょうらい | Masa depan |
 | 夢 | ゆめ | Mimpi |
-| 職人 | しょくにん | (seorang) ahli; profesional; perajin |
+| 職人 | しょくにん | Profesional, perajin, (seorang) ahli |
 | ガイド | ガイド | Pemandu |
-| 日本語教師 | にほんごきょうし | Guru / pengajar bahasa Jepang |
+| 日本語教師 | にほんごきょうし | Pengajar bahasa Jepang, guru |
 | 自動車 | じどうしゃ | Mobil |
 | 整備 | せいび | Perawatan |
 | 技術 | ぎじゅつ | Teknik |
@@ -3935,10 +3935,10 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | のんびり | のんびり | Dengan santai |
-| そのために | そのために | Untuk mencapai itu; untuk itu |
-| 別の | べつの | 〜 yang lain |
-| もともと | もともと | Aslinya; awalnya |
-| とにかく | とにかく | Pokoknya; bagaimanapun juga |
+| そのために | そのために | Untuk itu, untuk mencapai itu |
+| 別の | べつの | … yang lain |
+| もともと | もともと | Awalnya, aslinya |
+| とにかく | とにかく | Bagaimanapun juga, pokoknya |
 
 ## Bab 41. Laporan kerja: masalah alat & kesalahan（仕事のトラブル報告）
 
@@ -3949,19 +3949,19 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | つく（電気がつく） | つく（でんきがつく） | Menyala (lampu menyala) |
-| 動く | うごく | Bergerak; beroperasi |
+| 動く | うごく | Beroperasi, bergerak |
 | なくなる | なくなる | Habis |
 | 終わる | おわる | Selesai |
 | 戻す | もどす | Mengembalikan |
-| 置く | おく | Meletakkan; menaruh |
-| 頼む | たのむ | Meminta; memesan |
+| 置く | おく | Menaruh, meletakkan |
+| 頼む | たのむ | Memesan, meminta |
 
 **Kata kerja grup 2** (3)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | 開ける | あける | Membuka |
-| 並べる | ならべる | Menata; menyusun |
+| 並べる | ならべる | Menyusun, menata |
 | あける | あける | Menyediakan (ruang; jarak) |
 
 **Kata kerja grup 3** (7)
@@ -3969,26 +3969,26 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 音がする | おとがする | Berbunyi |
-| 再起動する | さいきどうする | To restart; me mulai ulang |
+| 再起動する | さいきどうする | Menyalakan ulang (perangkat) |
 | 連絡する | れんらくする | Menghubungi |
 | 取って来る | とってくる | Mengambil (lalu kembali ke tempat semula) |
 | セットする | セットする | Mengeset |
 | 注意（する） | ちゅうい（する） | Memperhatikan |
-| 移動する | いどうする | Memindahkan; berpindah |
+| 移動する | いどうする | Berpindah, memindahkan |
 
 **Kata benda** (21)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 電気 | でんき | Lampu; listrik |
+| 電気 | でんき | Listrik, lampu |
 | 音 | おと | Bunyi |
-| 業者 | ぎょうしゃ | Dealer; vendor |
-| 管理室 | かんりしつ | Ruang manajemen; ruang kontrol |
+| 業者 | ぎょうしゃ | Vendor, dealer |
+| 管理室 | かんりしつ | Ruang kontrol, ruang manajemen |
 | コーヒーマシーン | コーヒーマシーン | Mesin pembuat kopi |
 | やり方 | やりかた | Cara melakukan (sesuatu) |
-| 原稿 | げんこう | Naskah; dokumen |
+| 原稿 | げんこう | Dokumen, naskah |
 | 枚数 | まいすう | Jumlah lembar |
-| 数字 | すうじ | Bilangan; angka |
+| 数字 | すうじ | Angka, bilangan |
 | ボタン | ボタン | Tombol |
 | 両面 | りょうめん | Dua sisi |
 | 片面 | かためん | Satu sisi |
@@ -3996,8 +3996,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | キャビネット | キャビネット | Lemari (dengan rak / laci untuk menyimpan dokumen) |
 | 扉 | とびら | Pintu |
 | 棚 | たな | Rak |
-| 〜列（3列） | 〜れつ（さんれつ） | 〜 baris (tiga baris) |
-| スペース | スペース | Ruang; jarak |
+| 〜列（3列） | 〜れつ（さんれつ） | … baris (tiga baris) |
+| スペース | スペース | Jarak, ruang |
 | セッティング | セッティング | Penataan |
 | コの字 | コのじ | Berbentuk huruf-U |
 | 人数分 | にんずうぶん | Sebanyak jumlah orang |
@@ -4013,7 +4013,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| とりあえず | とりあえず | Untuk saat ini; sementara ini |
+| とりあえず | とりあえず | Sementara ini, untuk saat ini |
 | できるだけ | できるだけ | Sedapat mungkin |
 
 ## Bab 42. Kabar dari kampung halaman（ふるさとのニュース）
@@ -4024,7 +4024,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 残る | のこる | Tetap tinggal; tetap ada |
+| 残る | のこる | Tetap ada, tetap tinggal |
 | 選ぶ | えらぶ | Memilih |
 | いなくなる | いなくなる | Pergi meninggalkan |
 
@@ -4039,9 +4039,9 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| ごちそうする | ごちそうする | Menjamu; mentraktir |
+| ごちそうする | ごちそうする | Mentraktir, menjamu |
 | 予約する | よやくする | Memesan |
-| 大切にする | たいせつにする | Jaga; rawat dengan baik |
+| 大切にする | たいせつにする | Rawat dengan baik, jaga |
 | 結婚（する） | けっこん（する） | Menikah |
 | 合格（する） | ごうかく（する） | Lulus |
 | 帰国（する） | きこく（する） | Pulang ke negara asal |
@@ -4052,25 +4052,25 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 出産 | しゅっさん | Melahirkan |
 | ご結婚 | ごけっこん | Pernikahan |
-| 私たち | わたしたち | Kami; kita |
-| 相手 | あいて | Pasangan; suami / istri |
+| 私たち | わたしたち | Kita, kami |
+| 相手 | あいて | Suami / istri, pasangan |
 | フォトフレーム | フォトフレーム | Bingkai foto |
 | 時計 | とけい | Jam |
 | アクセサリー | アクセサリー | Aksesori |
 | ハンカチ | ハンカチ | Saputangan |
 | ケーキ | ケーキ | Kue |
-| ギフトカード | ギフトカード | Voucer; kartu diskon |
+| ギフトカード | ギフトカード | Kartu diskon, voucer |
 | 送別会 | そうべつかい | Pesta perpisahan |
 | 思い出 | おもいで | Kenangan |
 | 予算 | よさん | Anggaran |
 | 参加者 | さんかしゃ | Peserta |
 | デジタルフォトフレーム | デジタルフォトフレーム | Bingkai foto digital |
-| あいさつ | あいさつ | Sambutan; salam (perpisahan) |
+| あいさつ | あいさつ | Salam (perpisahan), sambutan |
 | はじめ | はじめ | Pertama-tama |
-| 〜のこと（私のこと） | 〜のこと（わたしのこと） | Tentang 〜 (tentang saya) |
+| 〜のこと（私のこと） | 〜のこと（わたしのこと） | Tentang … (tentang saya) |
 | 乾杯 | かんぱい | Bersulang |
 | メッセージ | メッセージ | Pesan |
-| 家庭 | かてい | Rumah tangga; keluarga |
+| 家庭 | かてい | Keluarga, rumah tangga |
 | 畑 | はたけ | Ladang |
 | ニュース | ニュース | Berita |
 | 最新 | さいしん | Terbaru |
@@ -4110,24 +4110,24 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 起こる（地震が起こる） | おこる（じしんがおこる） | Terjadi (cth: terjadi gempa bumi) |
+| 起こる（地震が起こる） | おこる（じしんがおこる） | Terjadi (misal: terjadi gempa bumi) |
 | 火事になる | かじになる | Berubah menjadi kebakaran |
-| 積もる（雪が積もる） | つもる（ゆきがつもる） | Menumpuk (cth: salju menumpuk) |
+| 積もる（雪が積もる） | つもる（ゆきがつもる） | Menumpuk (misal: salju menumpuk) |
 | 近づく | ちかづく | Mendekati |
 | 落ち着く | おちつく | Tenang |
-| 従う（指示に従う） | したがう（しじにしたがう） | Mematuhi (cth: mematuhi instruksi) |
-| 〜のおそれがある | 〜のおそれがある | Dikhawatirkan adanya ~ |
-| 消す（火を消す） | けす（ひをけす） | Memadamkan; mematikan (cth: memadamkan api) |
+| 従う（指示に従う） | したがう（しじにしたがう） | Mematuhi (misal: mematuhi instruksi) |
+| 〜のおそれがある | 〜のおそれがある | Dikhawatirkan adanya … |
+| 消す（火を消す） | けす（ひをけす） | Mematikan (misal: memadamkan api), memadamkan |
 | しゃがむ | しゃがむ | Berjongkok |
-| おさまる | おさまる（ゆれがおさまる） | Reda; berhenti (cth: getaran berhenti) |
+| おさまる | おさまる（ゆれがおさまる） | Berhenti (misal: getaran berhenti), reda |
 | 見て回る | みてまわる | Berkeliling memeriksa |
 | 進む | すすむ | Maju |
-| 声をかけ合う | こえをかけあう | Saling berbicara satu sama lain; saling memanggil satu sama lain |
-| 抜く | ぬく | Menarik; melepas |
+| 声をかけ合う | こえをかけあう | Saling memanggil satu sama lain, saling berbicara satu sama lain |
+| 抜く | ぬく | Melepas, menarik |
 | 握る | にぎる | Menggenggam |
-| 狙う | ねらう | Membidik; mengarahkan |
-| ゆがむ | ゆがむ | Miring (gedung; bangunan); melengkung |
-| 〜必要がある／ない | 〜ひつようがある | Perlu / tidak perlu untuk 〜 |
+| 狙う | ねらう | Mengarahkan, membidik |
+| ゆがむ | ゆがむ | Melengkung, miring (gedung; bangunan) |
+| 〜必要がある／ない | 〜ひつようがある | Tidak perlu untuk …, perlu |
 | 続く | つづく | Berlanjut |
 | 持ち出す | もちだす | Membawa keluar |
 
@@ -4135,24 +4135,24 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 揺れる | ゆれる | Bergetar; bergoncang |
+| 揺れる | ゆれる | Bergoncang, bergetar |
 | 火が出る | ひがでる | Terbakar |
 | 倒れる | たおれる | Jatuh |
-| 隠れる | かくれる | Berlindung; bersembunyi |
+| 隠れる | かくれる | Bersembunyi, berlindung |
 | あわてる | あわてる | Panik |
-| やめる | やめる | Menghentikan; berhenti |
+| やめる | やめる | Berhenti, menghentikan |
 | 知らせる | しらせる | Menginformasikan |
 | 口に当てる | くちにあてる | Menutupi bagian mulut |
 | 逃げ遅れる | にげおくれる | Terlambat evakuasi |
-| 向ける | むける | Menghadap; mengarahkan |
+| 向ける | むける | Mengarahkan, menghadap |
 | 消える | きえる | Padam |
-| 切れる（電池が切れる） | きれる（でんちがきれる） | Habis (cth: baterainya habis) |
+| 切れる（電池が切れる） | きれる（でんちがきれる） | Habis (misal: baterainya habis) |
 
 **Kata kerja grup 3** (15)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 避難する | ひなんする | Mengungsi; evakuasi |
+| 避難する | ひなんする | Evakuasi, mengungsi |
 | 行動する | こうどうする | Bertindak |
 | 上陸する | じょうりくする | Mencapai daratan |
 | 警戒する | けいかいする | Mewaspadai |
@@ -4166,7 +4166,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 無理をする | むりをする | Memaksakan diri |
 | 断水する | だんすいする | Pemadaman air |
 | 停電する | ていでんする | Pemadaman listrik |
-| 充電（する） | じゅうでん（する） | Mengecas; mengisi daya |
+| 充電（する） | じゅうでん（する） | Mengisi daya, mengecas |
 
 **Kata benda** (80)
 
@@ -4177,13 +4177,13 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 火災 | かさい | Kebakaran |
 | 津波 | つなみ | Tsunami |
 | 緊急速報 | きんきゅうそくほう | Laporan darurat |
-| 様子 | ようす | Kondisi; keadaan |
+| 様子 | ようす | Keadaan, kondisi |
 | 係員 | かかりいん | Petugas |
 | 指示 | しじ | Instruksi |
 | 年寄り／お年寄り | としより | Lansia |
-| 優先 | ゆうせん | Diutamakan; diprioritaskan |
-| 揺れ | ゆれ | Getaran; goncangan |
-| 家具 | かぐ | Furnitur; mebel |
+| 優先 | ゆうせん | Diprioritaskan, diutamakan |
+| 揺れ | ゆれ | Goncangan, getaran |
+| 家具 | かぐ | Mebel, furnitur |
 | 震源 | しんげん | Pusat gempa |
 | 海底 | かいてい | Dasar laut |
 | 防災訓練 | ぼうさいくんれん | Latihan mitigasi bencana |
@@ -4194,60 +4194,60 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 火 | ひ | Api |
 | 消防署 | しょうぼうしょ | Pemadam kebakaran |
 | 119番 | ひゃくじゅうきゅうばん | Nomor telepon darurat 119 untuk pemadam kebakaran |
-| 姿勢 | しせい | Postur / posisi tubuh |
+| 姿勢 | しせい | Posisi tubuh, postur |
 | 火災報知器 | かさいほうちき | Alarm kebakaran |
 | 震度 | しんど | Intensitas seismik gempa |
 | 避難 | ひなん | Evakuasi |
 | 中庭 | なかにわ | Taman gedung |
-| 〜ごと（チームごと） | 〜ごと（チームごと） | Tiap 〜 (cth: tiap tim) |
+| 〜ごと（チームごと） | 〜ごと（チームごと） | Tiap … (misal: tiap tim) |
 | 初期消火 | しょきしょうか | Memadamkam api pada tahap awal |
 | 消火器 | しょうかき | Alat pemadam api |
 | 一つ一つ | ひとつひとつ | Satu per satu |
 | 煙体験 | けむりたいけん | Simulasi kondisi berasap |
 | 煙 | けむり | Asap |
 | 注意点 | ちゅういてん | Hal yang perlu diperhatikan |
-| 声 | こえ | Suara; panggil |
+| 声 | こえ | Panggil, suara |
 | 床 | ゆか | Lantai |
 | 安全ピン | あんぜんピン | Pin pengaman |
 | レバー | レバー | Tuas |
 | ホース | ホース | Selang |
 | 途中 | とちゅう | Tengah |
 | 左右 | さゆう | Kiri dan kanan |
-| 〜m（4m） | 〜メートル（よんメートル） | 〜 meter (cth: 4 meter) |
-| 〜秒（20秒） | 〜びょう（にじゅうびょう） | 〜 detik (cth: 20 detik) |
+| 〜m（4m） | 〜メートル（よんメートル） | … meter (misal: 4 meter) |
+| 〜秒（20秒） | 〜びょう（にじゅうびょう） | … detik (misal: 20 detik) |
 | ガスコンロ | ガスコンロ | Kompor gas |
-| 天井 | てんじょう | Atap; langit-langit; plafon |
-| 町中 | まちなか | Di jalan; di kota |
+| 天井 | てんじょう | Langit-langit, plafon, atap |
+| 町中 | まちなか | Di kota, di jalan |
 | 屋外 | おくがい | Di luar ruangan |
 | ガラス | ガラス | Kaca |
 | 影響 | えいきょう | Dampak |
 | 通行止め | つうこうどめ | Jalan tertutup |
 | 避難所 | ひなんじょ | Tempat evakuasi |
 | 給水車 | きゅうすいしゃ | Truk tangki air |
-| 炊き出し | たきだし | Distribusi makanan darurat; dapur umum |
+| 炊き出し | たきだし | Dapur umum, distribusi makanan darurat |
 | 非常食 | ひじょうしょく | Makanan darurat |
 | ろうそく | ろうそく | Lilin |
 | ラジオ | ラジオ | Radio |
 | 毛布 | もうふ | Selimut |
 | 寝袋 | ねぶくろ | Kantong tidur |
-| ポリタンク | ポリタンク | Tangki / wadah plastik |
+| ポリタンク | ポリタンク | Wadah plastik, tangki |
 | 総合福祉センター | そうごうふくしセンター | Pusat kesejahteraan sosial |
 | ショップ | ショップ | Toko |
 | 今回 | こんかい | Kali ini |
-| レベル | レベル | Level; tingkat |
-| 一人暮らし | ひとりぐらし | Hidup; tinggal sendiri |
+| レベル | レベル | Tingkat, level |
+| 一人暮らし | ひとりぐらし | Tinggal sendiri, hidup |
 | 早め | はやめ | Lebih awal |
 | 容器 | ようき | Wadah |
 | 仮設 | かせつ | Sementara |
-| 力 | ちから | Tenaga; kekuatan |
+| 力 | ちから | Kekuatan, tenaga |
 | 賞味期限 | しょうみきげん | Masa kedaluwarsa untuk dikonsumsi |
 | 使用期限 | しようきげん | Masa kedaluwarsa untuk dipakai |
 | 貴重品 | きちょうひん | Barang berharga |
 | 電灯 | でんとう | Lampu listrik |
 | 携帯ラジオ | けいたいラジオ | Radio portabel |
-| ばんそうこう | ばんそうこう | Plester; perban (untuk menutup luka) |
+| ばんそうこう | ばんそうこう | Perban (untuk menutup luka), plester |
 | 消毒液 | しょうどくえき | Larutan antiseptik |
-| モバイルバッテリー | モバイルバッテリー | Charger / pengisi daya portabel |
+| モバイルバッテリー | モバイルバッテリー | Pengisi daya portabel, charger |
 | 現金 | げんきん | Uang tunai |
 | 預金通帳 | よきんつうちょう | Buku tabungan rekening bank |
 | 缶づめ | かんづめ | Makanan kaleng |
@@ -4293,7 +4293,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 下りる | おりる | Turun |
 | 受ける | うける | Menerima |
-| 声をかける | こえをかける | Menyapa; berbicara kepada |
+| 声をかける | こえをかける | Berbicara kepada, menyapa |
 
 **Kata kerja grup 3** (3)
 
@@ -4308,7 +4308,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 文法 | ぶんぽう | Tata bahasa |
-| 発音 | はつおん | Pelafalan; pengucapan |
+| 発音 | はつおん | Pengucapan, pelafalan |
 | 文字 | もじ | Huruf |
 | ひらがな | ひらがな | Hiragana |
 | カタカナ | カタカナ | Katakana |
@@ -4318,7 +4318,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | ベトナム語 | ベトナムご | Bahasa Vietnam |
 | 辞書 | じしょ | Kamus |
 | 紙 | かみ | Kertas |
-| 〜方（読み方） | 〜かた（よみかた） | Cara 〜 (cara membaca) |
+| 〜方（読み方） | 〜かた（よみかた） | Cara … (cara membaca) |
 | 書類 | しょるい | Dokumen |
 | 教科書 | きょうかしょ | Buku pelajaran |
 | 教室 | きょうしつ | Ruang kelas |
@@ -4330,45 +4330,45 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 民俗資料館 | みんぞくしりょうかん | Museum rakyat |
 | スポーツジム | スポーツジム | Pusat kebugaran |
 | 入浴施設 | にゅうよくしせつ | Ruang mandi |
-| インフォメーションコー | インフォメーションコーナー | Pojok / ruang layanan informasi |
+| インフォメーションコー | インフォメーションコーナー | Ruang layanan informasi, pojok |
 | プラネタリウム | プラネタリウム | Planetarium |
-| 物産コーナー | ぶっさんコーナー | Pojok atau ruang berbagai produk / barang jadi |
+| 物産コーナー | ぶっさんコーナー | Barang jadi, pojok atau ruang berbagai produk |
 | 市内 | しない | Dalam kota |
 | パンフレット | パンフレット | Pamflet |
 | 外国語 | がいこくご | Bahasa asing |
 | CD | シーディー | CD |
-| 昔 | むかし | Dahulu; masa lalu |
+| 昔 | むかし | Masa lalu, dahulu |
 | 文化施設 | ぶんかしせつ | Pusat kebudayaan |
 | メイン | メイン | Utama |
 | PC | ピーシー | Personalcomputer |
 | 歴史 | れきし | Sejarah |
 | 室内用 | しつないよう | Untuk (penggunaan) dalam ruangan |
-| オリエンテーション | オリエンテーション | Orientasi; pengenalan |
+| オリエンテーション | オリエンテーション | Pengenalan, orientasi |
 | 延長料金 | えんちょうりょうきん | Biaya perpanjangan |
 | シューズ | シューズ | Sepatu |
 | マシン | マシン | Mesin |
-| トレーナー | トレーナー | Pelatih; trainer |
+| トレーナー | トレーナー | Trainer, pelatih |
 | 絵 | え | Lukisan |
 | 彫刻 | ちょうこく | Ukiran |
 | 画家 | がか | Pelukis |
-| フラッシュ | フラッシュ | Lampu kilat; blitz |
+| フラッシュ | フラッシュ | Blitz, lampu kilat |
 | 券売機 | けんばいき | Mesin penjualan tiket |
-| 休憩室 | きゅうけいしつ | Lounge; ruang santai |
-| IT | アイティー | IT; teknologi informasi |
+| 休憩室 | きゅうけいしつ | Ruang santai, lounge |
+| IT | アイティー | Teknologi informasi, IT |
 | 利用者カード | りようしゃカード | Kartu pengguna |
-| プリントアウト | プリントアウト | Print-out; hasil cetak |
-| プリンター | プリンター | Printer; mesin cetak |
+| プリントアウト | プリントアウト | Hasil cetak, print-out |
+| プリンター | プリンター | Mesin cetak, printer |
 | 何冊 | なんさつ | Berapa banyak (jilid) buku |
-| 〜冊（10冊） | 〜さつ（じゅっさつ） | 〜 jilid (buku) (cth: 10 jilid buku) |
-| 〜点（3点） | 〜てん（さんてん） | 〜 item; 〜 b uah (b arang) (cth: 3 buah b arang) |
+| 〜冊（10冊） | 〜さつ（じゅっさつ） | … jilid (buku) (misal: 10 jilid buku) |
+| 〜点（3点） | 〜てん（さんてん） | … item, … b uah (b arang) (misal: 3 buah b arang) |
 | 飲食禁止 | いんしょくきんし | Larangan makan dan minum |
 | 返却ポスト | へんきゃくポスト | Kotak pengembalian |
 | 返却 | へんきゃく | Pengembalian |
-| 〜のうち（15点のうち） | 〜のうち（じゅうごてんのうち） | Dalam 〜 (cth: dalam 15 buah barang) |
-| 〜禁止（撮影禁止） | 〜きんし（さつえいきんし） | Larangan (untuk) 〜 (cth: larangan (untuk) mengambil foto) |
+| 〜のうち（15点のうち） | 〜のうち（じゅうごてんのうち） | Dalam … (misal: dalam 15 buah barang) |
+| 〜禁止（撮影禁止） | 〜きんし（さつえいきんし） | Larangan (untuk) … (misal: larangan (untuk) mengambil foto) |
 | 立入禁止 | たちいりきんし | Larangan masuk |
 | 館内 | かんない | (di) dalam gedung |
-| 入館 | にゅうかん | Masuk ke gedung / ruangan; memasuki suatu tempat |
+| 入館 | にゅうかん | Memasuki suatu tempat, masuk ke gedung / ruangan |
 | 日本語教室 | にほんごきょうしつ | Kelas bahasa Jepang |
 | 入門 | にゅうもん | Tingkat pemula |
 | 上級 | じょうきゅう | Tingkat mahir |
@@ -4378,7 +4378,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 難しい | むずかしい | Susah; sulit |
+| 難しい | むずかしい | Sulit, susah |
 
 **Kata sifat な** (1)
 
@@ -4390,12 +4390,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 何回も | なんかいも | Berulang kali; berkali-kali |
+| 何回も | なんかいも | Berkali-kali, berulang kali |
 | 自由に | じゆうに | Dengan bebas |
-| 〜につき（30分につき） | 〜につき（さんじゅっぷんにつき） | Untuk setiap 〜 (cth: untuk setiap 30 menit) |
-| 〜ほど（30分ほど） | 〜ほど（さんじゅっぷんほど） | Sekitar 〜 (cth: sekitar 30 menit) |
+| 〜につき（30分につき） | 〜につき（さんじゅっぷんにつき） | Untuk setiap … (misal: untuk setiap 30 menit) |
+| 〜ほど（30分ほど） | 〜ほど（さんじゅっぷんほど） | Sekitar … (misal: sekitar 30 menit) |
 | 〜を中心に | 〜をちゅうしんに | Utamanya |
-| 合わせて | あわせて | Secara keseluruhan; total |
+| 合わせて | あわせて | Total, secara keseluruhan |
 
 **Ungkapan** (1)
 
@@ -4412,15 +4412,15 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | Kata | Kana | Arti |
 |---|---|---|
 | 車を出す | くるまをだす | Memberi tumpangan |
-| 動かす | うごかす | Memindahkan; menggerakkan |
-| 貯まる | たまる | Terakumulasi; terkumpul |
+| 動かす | うごかす | Menggerakkan, memindahkan |
+| 貯まる | たまる | Terkumpul, terakumulasi |
 | 変わる | かわる | Berubah |
 
 **Kata kerja grup 2** (2)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 売れる | うれる | Bisa / dapat menjual |
+| 売れる | うれる | Dapat menjual, bisa |
 | 比べる | くらべる | Membandingkan |
 
 **Kata kerja grup 3** (1)
@@ -4433,34 +4433,34 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 電気製品 | でんきせいひん | Alat elektronik; pera l a ta n ele k tronik |
-| 掃除機 | そうじき | Vacuum cleaner; penyedot debu |
+| 電気製品 | でんきせいひん | Pera l a ta n ele k tronik, alat elektronik |
+| 掃除機 | そうじき | Penyedot debu, vacuum cleaner |
 | ポット | ポット | Dispenser air panas |
 | パソコン | パソコン | Personalcomputer(PC) |
 | タブレット | タブレット | Tablet |
-| イヤホン | イヤホン | Earphone; penyuara telinga |
+| イヤホン | イヤホン | Penyuara telinga, earphone |
 | 扇風機 | せんぷうき | Kipas angin |
-| ストーブ | ストーブ | Penghangat ruangan; pemanas (stove) |
+| ストーブ | ストーブ | Pemanas (stove), penghangat ruangan |
 | ヒーター | ヒーター | Pemanas (heater) |
 | アイロン | アイロン | Setrika |
-| モデル | モデル | Model; tipe |
+| モデル | モデル | Tipe, model |
 | デザイン | デザイン | Desain |
 | お店の人 | おみせのひと | Staf toko |
 | 店員 | てんいん | Staf toko |
 | メーカー | メーカー | Produsen |
-| ワイヤレス | ワイヤレス | Wireless; nirkabel |
+| ワイヤレス | ワイヤレス | Nirkabel, wireless |
 | 手元 | てもと | (sampai ke) padaku |
 | 電気屋 | でんきや | Toko elektronik |
 | 国道沿い | こくどうぞい | Di sepanjang jalur nasional |
 | 開店（開店セール） | かいてん（かいてんセール） | Pembukaan toko (obral saat pembukaan toko) |
 | 家電 | かでん | Perlengkapan rumah tangga |
 | 重さ | おもさ | Berat |
-| 連続 | れんぞく | Terus menerus; tanpa henti |
-| 充電 | じゅうでん | Pengecasan; isi ulang daya |
-| 機能 | きのう | Fitur; fungsi |
+| 連続 | れんぞく | Tanpa henti, terus menerus |
+| 充電 | じゅうでん | Isi ulang daya, pengecasan |
+| 機能 | きのう | Fungsi, fitur |
 | カーペット | カーペット | Karpet |
 | 畳 | たたみ | Tatami |
-| エコモード | エコモード | Ecomode; mode hemat daya |
+| エコモード | エコモード | Mode hemat daya, ecomode |
 | 予算オーバー | よさんオーバー | Melebihi anggaran |
 
 **Kata sifat い** (1)
@@ -4473,14 +4473,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| パワフル（な） | パワフル（な） | Powerful; kuat |
+| パワフル（な） | パワフル（な） | Kuat, powerful |
 
 **Keterangan** (3)
 
 | Kata | Kana | Arti |
 |---|---|---|
 | 高く | たかく | Harga tinggi |
-| しっかり | しっかり | Se penuhnya; sampai tuntas; secara menyeluruh |
+| しっかり | しっかり | Sampai tuntas, secara menyeluruh, se penuhnya |
 | ですから | ですから | Karena itu |
 
 **Ungkapan** (1)
@@ -4511,8 +4511,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 苦労する | くろうする | Menjalani saat-saat yang berat; kesulitan |
-| 感謝する | かんしゃする | Menghargai; berterima kasih |
+| 苦労する | くろうする | Kesulitan, menjalani saat-saat yang berat |
+| 感謝する | かんしゃする | Berterima kasih, menghargai |
 
 **Kata benda** (20)
 
@@ -4522,35 +4522,35 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | メール | メール | Surel (surat elektronik; e-mail) |
 | Wi-Fi | ワイファイ | Wi-Fi |
 | 件名 | けんめい | Perihal |
-| 携帯電話 | けいたいでんわ | Telepon genggam; handphone |
-| スマートフォン／スマホ | スマートフォン | Smartphone; ponsel pintar |
+| 携帯電話 | けいたいでんわ | Handphone, telepon genggam |
+| スマートフォン／スマホ | スマートフォン | Ponsel pintar, smartphone |
 | インターネット | インターネット | Internet |
-| 和太鼓 | わだいこ | Taiko; beduk khas Jepang |
+| 和太鼓 | わだいこ | Beduk khas Jepang, taiko |
 | サークル | サークル | Klub |
 | ゲストハウス | ゲストハウス | Guesthouse (penginapan berupa rumah dengan beberapa kamar untuk disewakan untuk umum) |
-| SNS | エスエヌエス | Socialnetworkingservice / media sosial |
-| やりとり | やりとり | Interaksi; komunikasi |
-| 〜以外（仕事以外） | 〜いがい（しごといがい） | Selain 〜; di luar 〜 (cth: selain / di luar pekerjaan) |
-| ドラマ | ドラマ | Drama; sinetron |
+| SNS | エスエヌエス | Media sosial, socialnetworkingservice |
+| やりとり | やりとり | Komunikasi, interaksi |
+| 〜以外（仕事以外） | 〜いがい（しごといがい） | Selain …, di luar … (misal: selain / di luar pekerjaan) |
+| ドラマ | ドラマ | Sinetron, drama |
 | セリフ | セリフ | Dialog |
-| 〜のころ（最初のころ） | 〜のころ（さいしょのころ） | Saat; waktu 〜 (cth: saat awal-awal) |
-| 締め日 | しめび | Tenggat; batas waktu penyelesaian transaksi |
-| 納期 | のうき | Tenggat; batas waktu pe ngiriman |
+| 〜のころ（最初のころ） | 〜のころ（さいしょのころ） | Waktu … (misal: saat awal-awal), saat |
+| 締め日 | しめび | Batas waktu penyelesaian transaksi, tenggat |
+| 納期 | のうき | Batas waktu pe ngiriman, tenggat |
 | 友だちリクエスト | ともだちリクエスト | Permintaan pertemanan |
-| 授業 | じゅぎょう | Kuliah; pelajaran |
+| 授業 | じゅぎょう | Pelajaran, kuliah |
 
 **Kata sifat い** (1)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| うまい | うまい | Terampil; pintar |
+| うまい | うまい | Pintar, terampil |
 
 **Keterangan** (3)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| おかげで | おかげで | Berkat 〜; berkat itu |
-| ほとんど | ほとんど | Kebanyakan; umumnya |
+| おかげで | おかげで | Berkat itu, berkat … |
+| ほとんど | ほとんど | Umumnya, kebanyakan |
 | そろそろ | そろそろ | Sudah hampir |
 
 ## Bab 47. Acara penting: nikahan, melayat & menjenguk（結婚式・お葬式・お見舞い）
@@ -4561,12 +4561,12 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 折る（骨を折る） | おる（ほねをおる） | Patah (cth: patah tulang) |
+| 折る（骨を折る） | おる（ほねをおる） | Patah (misal: patah tulang) |
 | くり返す | くりかえす | Mengulang |
 | 流す | ながす | Mengalirkan |
-| 守る（ルールを守る） | る（ルールをまもる） | Menaati; mematuhi (cth: menaati peraturan) |
+| 守る（ルールを守る） | る（ルールをまもる） | Mematuhi (misal: menaati peraturan), menaati |
 | つまる | つまる | Menyumbat |
-| 〜終わる（食べ終わる） | 〜おわる（たべおわる） | Selesai 〜 (cth: selesai makan) |
+| 〜終わる（食べ終わる） | 〜おわる（たべおわる） | Selesai … (misal: selesai makan) |
 | のどが渇く | のどがかわく | Merasa haus |
 | 怒る | おこる | Marah |
 | 気に入る | きにいる | Menyukai |
@@ -4582,7 +4582,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 入院する | にゅういんする | Dirawat di rumah sakit; opname |
+| 入院する | にゅういんする | Opname, dirawat di rumah sakit |
 | まねをする | まねをする | Meniru |
 
 **Kata benda** (26)
@@ -4591,29 +4591,29 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 葬式／お葬式 | そうしき | Upacara pemakaman |
 | スーツ | スーツ | Setelan jas |
-| 香典／お香典 | こうでん | Uang duka / belasungkawa |
-| 〜用（お葬式用） | 〜よう（おそうしきよう） | Untuk 〜 (cth: untuk upacara pemakaman) |
+| 香典／お香典 | こうでん | Belasungkawa, uang duka |
+| 〜用（お葬式用） | 〜よう（おそうしきよう） | Untuk … (misal: untuk upacara pemakaman) |
 | 披露宴 | ひろうえん | Resepsi |
 | 招待状 | しょうたいじょう | Surat undangan |
-| 感じ | かんじ | Yang tampak; tampilan |
-| 花嫁 | はなよめ | Pengantin; mempelai wanita |
+| 感じ | かんじ | Tampilan, yang tampak |
+| 花嫁 | はなよめ | Mempelai wanita, pengantin |
 | 見舞い／お見舞い | みまい | Menjenguk orang sakit |
 | 骨 | ほね | Tulang |
 | 鉢植え | はちうえ | Tanaman dalam pot |
-| イメージ | イメージ | Gambaran; imaji |
+| イメージ | イメージ | Imaji, gambaran |
 | 花束 | はなたば | Karangan bunga |
-| 本人 | ほんにん | Orang itu sendiri; orangnya |
+| 本人 | ほんにん | Orangnya, orang itu sendiri |
 | 新築祝い | しんちくいわい | Syukuran rumah baru |
 | 習慣 | しゅうかん | Kebiasaan |
 | 全員 | ぜんいん | Semuanya |
 | 電話 | でんわ | Telepon |
-| 掃除の人 | そうじのひと | Orang atau petugas yang membereskan / merapikan |
+| 掃除の人 | そうじのひと | Merapikan, orang atau petugas yang membereskan |
 | 席 | せき | Tempat duduk |
 | かご | かご | Keranjang |
 | ボトル | ボトル | Botol |
 | 店長 | てんちょう | Manajer toko |
 | 直接 | ちょくせつ | Secara langsung |
-| 〜杯 | 〜はい | 〜 gelas (untuk menyatakan satuan) |
+| 〜杯 | 〜はい | … gelas (untuk menyatakan satuan) |
 | チップ | チップ | Tip |
 
 **Kata sifat い** (4)
@@ -4634,7 +4634,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 普通に | ふつうに | Biasanya |
 | 確かにねえ | たしかにねえ | Benar juga, ya. |
 | どうしてかなあ | どうしてかなあ | Kenapa ya? |
-| そうしたら | そうしたら | Lalu; dan kemudian |
+| そうしたら | そうしたら | Dan kemudian, lalu |
 | ちゃんと | ちゃんと | Sebagaimana mestinya |
 | あとから | あとから | Setelahnya |
 | そうかなあ | そうかなあ | (Saya) tidak begitu yakin. (Ekspresi bahwa pembicara merasa kurang setuju dengan orang lain) |
@@ -4646,7 +4646,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | あら | あら | Ya ampun (mengungkapkan keterkejutan ringan) |
 | どうすればいいですか？ | どうすればいいですか？ | Apa yang harus saya lakukan? |
-| 〜かな？ | 〜かな？ | (Saya) penasaran / bertanya-tanya kenapa ~? (ekspresi ketika pembicara merasa penasaran dan bertanya pada dirinya sendiri) |
+| 〜かな？ | 〜かな？ | (Saya) penasaran / bertanya-tanya kenapa …? (ekspresi saat pembicara merasa penasaran dan bertanya pada dirinya sendiri) |
 | どうしたの？ | どうしたの？ | Ada apa? |
 | そうなの？ | そうなの？ | Benarkah itu? |
 | 信じられない | しんじられない | Tak dapat dipercaya |
@@ -4669,7 +4669,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 感じる | かんじる | Merasa; merasa kan |
+| 感じる | かんじる | Merasa kan, merasa |
 
 **Kata kerja grup 3** (1)
 
@@ -4686,14 +4686,14 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | プロレス | プロレス | Gulat profesional |
 | タワー | タワー | Menara |
 | アジア | アジア | Asia |
-| 市民体育館 | しみんたいいくかん | Gimnasium / gedung olahraga publik |
+| 市民体育館 | しみんたいいくかん | Gedung olahraga publik, gimnasium |
 | メンバー | メンバー | Anggota |
 | ジョギングシューズ | ジョギングシューズ | Sepatu joging |
-| ゲームコーナー | ゲームコーナー | Gamearcade; pusat permainan arkade |
+| ゲームコーナー | ゲームコーナー | Pusat permainan arkade, gamearcade |
 | カフェ | カフェ | Kafe |
 | 映画館 | えいがかん | Bioskop |
 | スポーツ店 | スポーツてん | Toko peralatan olahraga |
-| このあと | このあと | Setelah ini; kemudian |
+| このあと | このあと | Kemudian, setelah ini |
 | 展覧会 | てんらんかい | Pameran |
 | 現代 | げんだい | Modern |
 | 作品 | さくひん | Karya seni |
@@ -4732,22 +4732,22 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 持ち歩く | もちあるく | Membawa |
 | しばる | しばる | Mengikat |
 | つぶす | つぶす | Menghancurkan |
-| 水を切る | みずをきる | Dikeringkan; mengeringkan |
+| 水を切る | みずをきる | Mengeringkan, dikeringkan |
 | 包む | つつむ | Membungkus |
-| 使い切る | つかいきる | Menghabiskan; habis digunakan |
+| 使い切る | つかいきる | Habis dipakai, menghabiskan |
 | 貼る | はる | Menempel |
 
 **Kata kerja grup 2** (7)
 
 | Kata | Kana | Arti |
 |---|---|---|
-| まとめる | まとめる | Dikumpulkan; mengumpulkan |
-| 止める（水を止める） | とめる（みずをとめる） | Mematikan (air); menutup (keran) |
-| 分ける | わける | Memilah; membagi |
-| しみこませる | しみこませる | Dibiarkan terendam; diserap |
+| まとめる | まとめる | Mengumpulkan, dikumpulkan |
+| 止める（水を止める） | とめる（みずをとめる） | Menutup (keran), mematikan (air) |
+| 分ける | わける | Membagi, memilah |
+| しみこませる | しみこませる | Diserap, dibiarkan terendam |
 | 固める | かためる | Dipadatkan |
 | 割れる | われる | Pecah |
-| 燃える（燃えるごみ） | もえる（もえるごみ） | Dapat dibakar (cth: sampah yang dapat dibakar) |
+| 燃える（燃えるごみ） | もえる（もえるごみ） | Dapat dibakar (misal: sampah yang dapat dibakar) |
 
 **Kata kerja grup 3** (5)
 
@@ -4755,7 +4755,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 節電する | せつでんする | Menghemat listrik |
 | 節水する | せっすいする | Menghemat air |
-| 節約する | せつやくする | Menghemat; melakukan penghematan |
+| 節約する | せつやくする | Melakukan penghematan, menghemat |
 | リサイクルする | リサイクルする | Mendaur ulang |
 | 分別する | ぶんべつする | Memilah |
 
@@ -4769,15 +4769,15 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | マイバッグ | マイバッグ | Mybag (tas belanja ramah lingkungan) |
 | 環境 | かんきょう | Lingkungan |
 | エコ | エコ | Ramah lingkungan |
-| 設定温度 | せっていおんど | Pengaturan / setelan temperatur |
+| 設定温度 | せっていおんど | Setelan temperatur, pengaturan |
 | 缶 | かん | Kaleng |
-| 洗剤 | せんざい | Detergen; sabun pembersih |
+| 洗剤 | せんざい | Sabun pembersih, detergen |
 | ストロー | ストロー | Sedotan |
-| マイ〜（マイストロー） | マイ〜（マイストロー） | My 〜; 〜 pribadi (cth: sedotan pribadi) |
+| マイ〜（マイストロー） | マイ〜（マイストロー） | … pribadi (misal: sedotan pribadi), my … |
 | マイボトル | マイボトル | Botol pribadi |
 | ペットボトル | ペットボトル | Botol plastik |
 | 資源ごみ | しげんごみ | Sampah yang dapat didaur ulang |
-| 〜種類（4種類） | 〜しゅるい（よんしゅるい） | 〜 jenis (cth: 4 jenis) |
+| 〜種類（4種類） | 〜しゅるい（よんしゅるい） | … jenis (misal: 4 jenis) |
 | ひも | ひも | Tali |
 | 新聞 | しんぶん | Koran |
 | 雑誌 | ざっし | Majalah |
@@ -4793,7 +4793,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 粗大ごみ | そだいごみ | Sampah ukuran besar |
 | 牛乳パック | ぎゅうにゅうパック | Karton kemasan susu |
 | 粗大ごみ受付センター | そだいごみ△うけつけセンター | Pusat penerimaan sampah ukuran besar |
-| 大きさ | おおきさ | Ukuran; besarnya |
+| 大きさ | おおきさ | Besarnya, ukuran |
 | シール | シール | Stiker |
 
 **Kata sifat い** (1)
@@ -4810,8 +4810,8 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 
 | Kata | Kana | Arti |
 |---|---|---|
-| 言う | いう | Mengatakan; mengucapkan |
-| 思う | おもう | Mengira; berpikir |
+| 言う | いう | Mengucapkan, mengatakan |
+| 思う | おもう | Berpikir, mengira |
 
 **Kata kerja grup 2** (1)
 
@@ -4825,7 +4825,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 |---|---|---|
 | 相談する | そうだんする | Berkonsultasi |
 | 協力（する） | きょうりょく（する） | Bekerja sama |
-| 承認する | しょうにんする | Menyetujui; menerima |
+| 承認する | しょうにんする | Menerima, menyetujui |
 
 **Kata benda** (8)
 
@@ -4835,7 +4835,7 @@ Setiap kata hanya muncul **sekali**, di bab pertama yang temanya paling cocok. K
 | 資料 | しりょう | Dokumen |
 | 会議 | かいぎ | Rapat |
 | 変更 | へんこう | Perubahan |
-| お知らせ | おしらせ | Pemberitahuan; notifikasi |
+| お知らせ | おしらせ | Notifikasi, pemberitahuan |
 | 理由 | りゆう | Alasan |
 | アイディア | アイディア | Ide |
 | 問題 | もんだい | Masalah |

@@ -26,5 +26,6 @@
       "paths": ["assets/ssw/", "data/ssw/", "ssw-materials/"]
     }
   },
+  "never_publish": ["data/jft/ppt/", "data/jft/slide/", "js/jft-slide.js", "docs/"],
   "web_exclude": ["backup/", "tools/", ".github/", ".claude/", "CNAME", "firestore.rules.example", "*.md", "SSW_SOURCE_REGISTRY.json", "audio/vv/test/"]
 }
