@@ -78,7 +78,9 @@ function simpanProgres(lv, p) {
 const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
-    _cache[url] = fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+    // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261213b" : "";
+    _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
 }

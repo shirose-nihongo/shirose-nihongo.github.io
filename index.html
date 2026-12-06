@@ -1610,7 +1610,7 @@ import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAk
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261213a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
-import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261213a";
+import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261213b";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261212a";
 import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261205a";
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
@@ -2363,11 +2363,15 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
+const MATERI_JFT_V = "20261213b";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
-    const r = await fetch(`./data/${tipe}-${lvl}.json`);
+    // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
+    const r = await fetch(`./data/${tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : ""}`);
     const d = await r.json();
     if (tipe === "kosakata") {
+      // Kata sifat bertanda "KS" saja (data lama) → pisah い / な supaya filter kelas kata tetap terisi.
+      d.forEach(it => { if (Array.isArray(it.pos)) it.pos = it.pos.map(p => p !== "KS" ? p : (/[（(]な[）)]|な$/.test(String(it.kata || "")) || !/い$/.test(String(it.kana || "").replace(/[（(][^）)]*[）)]/g, "")) ? "KSな" : "KSい")); });
       // Override kelas kata dari guru (Firestore) dipasang di memori; file data asli tidak diubah.
       try {
         const ov = (state.user && FB.getPosOverride) ? await FB.getPosOverride(lvl) : {};
