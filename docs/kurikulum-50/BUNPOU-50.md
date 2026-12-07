@@ -42,17 +42,17 @@ Partikel yang dipakai di bab-bab awal. Kolom "Bab" = bab pertama partikel itu di
 
 *A1*
 
-### 101. あいさつ（salam）／ことばの ～てください（ungkapan kelas）
+### 101. あいさつ（salam）／きょうしつの ことば（ungkapan di kelas）
 
 **Arti:** Salam sehari-hari
 
-Salam dipakai sesuai waktu dan sesuai siapa lawan bicaramu. Ke atasan, guru, atau orang yang baru dikenal, pakai versi panjang (ございます／ます). Ke teman dekat, versi pendek sudah cukup. Di kelas juga ada beberapa kalimat siap pakai berakhiran ～てください untuk minta guru mengulang atau memperlambat; hafalkan saja sebagai satu paket.
+Salam dipakai sesuai waktu dan sesuai siapa lawan bicaramu. Ke atasan, guru, atau orang yang baru dikenal, pakai versi panjang (ございます／ます). Ke teman dekat, versi pendek sudah cukup. Di kelas ada beberapa ungkapan siap pakai untuk minta diulang atau bilang paham/tidak paham; hafalkan sebagai satu paket, tidak perlu diurai.
 
 **Rumus:**
 
 - Sopan: おはようございます／ありがとうございます／お疲れさまです
 - Akrab: おはよう／ありがとう／お疲れ
-- Kelas: もう一度お願いします／ゆっくり言ってください
+- Kelas: もう一度お願いします／わかりました／わかりません
 
 **Salam per waktu**
 
@@ -72,16 +72,16 @@ Salam dipakai sesuai waktu dan sesuai siapa lawan bicaramu. Ke atasan, guru, ata
   *Salam kenal. Saya Budi. Mohon bantuannya.*
 - すみません、もう一度お願いします。  
   *Maaf, tolong sekali lagi.*
-- ゆっくり言ってください。  
-  *Tolong ucapkan pelan-pelan.*
+- はい、わかりました。  
+  *Ya, saya mengerti.*
 
 > こんにちは dan こんばんは tidak punya versi panjang; ke siapa pun bentuknya sama.
 
-### 102. N です／N1 は N2 です
+### 102. KB です／KB1 は KB2 です
 
-**Arti:** Saya N / N1 adalah N2
+**Arti:** Saya KB / KB1 adalah KB2
 
-です adalah "penutup sopan" untuk kalimat kata benda, artinya kira-kira "adalah". Untuk menyebut sesuatu tentang sebuah topik, pakai pola N1 は N2 です: N1 jadi topik, N2 jadi keterangannya. Kalau topiknya sudah jelas (misalnya saat memperkenalkan diri), topik boleh tidak diucapkan.
+です adalah "penutup sopan" untuk kalimat kata benda, artinya kira-kira "adalah". Untuk menyebut sesuatu tentang sebuah topik, pakai pola KB1 は KB2 です: KB1 jadi topik, KB2 jadi keterangannya. Kalau topiknya sudah jelas (misalnya saat memperkenalkan diri), topik boleh tidak diucapkan.
 
 **Rumus:**
 
@@ -154,9 +154,9 @@ Pola untuk menjawab "kapan kamu bisa?". Hari atau jam yang cocok ditandai が la
 
 *A1*
 
-### 301. N は 何ですか？
+### 301. KB は 何ですか？
 
-**Arti:** N-nya apa?
+**Arti:** KB-nya apa?
 
 Cara paling dasar menanyakan "apa". Benda atau hal yang ditanyakan dijadikan topik dengan は, lalu ditutup 何ですか. 何 dibaca なん sebelum です, satuan hitung, atau bunyi t/d/n; selain itu biasanya なに.
 
@@ -176,7 +176,7 @@ Cara paling dasar menanyakan "apa". Benda atau hal yang ditanyakan dijadikan top
 
 > Contoh baca: 何ですか (なん), 何時 (なん), 何が (なに).
 
-### 302. N や N など
+### 302. KB や KB など
 
 **Arti:** ... dan ... dan lain-lain
 
@@ -222,9 +222,9 @@ Cara paling dasar menanyakan "apa". Benda atau hal yang ditanyakan dijadikan top
 
 *A1*
 
-### 401. N は？
+### 401. KB は？
 
-**Arti:** Kalau N? / N-nya?
+**Arti:** Kalau KB? / KB-nya?
 
 Pertanyaan singkat: cukup sebut topiknya lalu は dengan nada naik. Dipakai saat menanyakan balik ("kalau kamu?") atau menanyakan data seperti nama dan pekerjaan. Tambah お／ご di depan kata benda supaya lebih sopan.
 
@@ -244,7 +244,7 @@ Pertanyaan singkat: cukup sebut topiknya lalu は dengan nada naik. Dipakai saat
 
 > Jangan pakai お／ご untuk hal milik sendiri.
 
-### 402. S か？
+### 402.  か？
 
 **Arti:** Kalimat tanya ...?
 
@@ -266,9 +266,9 @@ Kalimat tanya dibuat sangat gampang: tambahkan か di akhir kalimat sopan dan na
 
 > さん tidak dipakai untuk nama sendiri.
 
-### 403. N も
+### 403. KB も
 
-**Arti:** N juga
+**Arti:** KB juga
 
 も artinya "juga". も menggantikan は (atau が) di kalimat. Untuk menjawab "saya juga" cukup 私もです.
 
@@ -307,10 +307,10 @@ Kalimat tanya dibuat sangat gampang: tambahkan か di akhir kalimat sopan dan na
 
 |  | Benda | Di depan KB | Tempat |
 |---|---|---|---|
-| こ (dekat saya) | これ | この N | ここ |
-| そ (dekat kamu) | それ | その N | そこ |
-| あ (jauh dari kita) | あれ | あの N | あそこ |
-| ど (tanya) | どれ | どの N | どこ |
+| こ (dekat saya) | これ | この KB | ここ |
+| そ (dekat kamu) | それ | その KB | そこ |
+| あ (jauh dari kita) | あれ | あの KB | あそこ |
+| ど (tanya) | どれ | どの KB | どこ |
 
 **Contoh:**
 
@@ -391,9 +391,9 @@ Ungkapan hafalan untuk menyebut asal. Tempat asal ditandai から ("dari"), lalu
 
 > どちら lebih sopan daripada どこ.
 
-### 602. N1 じゃなくて N2
+### 602. KB1 じゃなくて KB2
 
-**Arti:** Bukan N1, tapi N2
+**Arti:** Bukan KB1, tapi KB2
 
 Untuk membetulkan informasi: "bukan A, tapi B". Kata benda yang salah diikuti じゃなくて, lalu sebut yang benar.
 
@@ -416,9 +416,9 @@ Untuk membetulkan informasi: "bukan A, tapi B". Kata benda yang salah diikuti �
 
 *A1*
 
-### 701. N1 と N2
+### 701. KB1 と KB2
 
-**Arti:** N1 dan N2
+**Arti:** KB1 dan KB2
 
 と menghubungkan dua kata benda atau lebih: "A dan B". Hanya untuk kata benda, bukan untuk menyambung kalimat.
 
@@ -472,9 +472,9 @@ Kata tanya (siapa, di mana, berapa, umur berapa) langsung diikuti ですか. Unt
 
 *A1*
 
-### 801. N1 の N2
+### 801. KB1 の KB2
 
-**Arti:** N2 milik/dari N1
+**Arti:** KB2 milik/dari KB1
 
 の menyambung dua kata benda: kata benda depan menjelaskan kata benda belakang. Paling sering artinya "milik", tapi bisa juga asal, isi, atau jenis. Kalau kata benda belakangnya sudah jelas, boleh dihilangkan: ブディさんのです.
 
@@ -494,9 +494,9 @@ Kata tanya (siapa, di mana, berapa, umur berapa) langsung diikuti ですか. Unt
 
 > Urutan Indonesia terbalik: "tas Budi" = ブディさんのかばん.
 
-### 802. この／その／あの N
+### 802. この／その／あの KB
 
-**Arti:** N ini / itu / yang di sana
+**Arti:** KB ini / itu / yang di sana
 
 Kalau kata tunjuk langsung diikuti kata benda, pakai この／その／あの (bukan これ／それ／あれ). Tanyanya: どの.
 
@@ -520,9 +520,9 @@ Kalau kata tunjuk langsung diikuti kata benda, pakai この／その／あの (b
 
 *A1*
 
-### 901. N じゃないです
+### 901. KB じゃないです
 
-**Arti:** Bukan N
+**Arti:** Bukan KB
 
 Bentuk negatif kalimat kata benda: です menjadi じゃないです. Ada versi yang lebih rapi, じゃありません, dan versi tulisan ではありません.
 
@@ -543,9 +543,9 @@ Bentuk negatif kalimat kata benda: です menjadi じゃないです. Ada versi 
 
 > Jawaban "bukan": いいえ、～じゃないです.
 
-### 902. N ですね（konfirmasi 確認）
+### 902. KB ですね（konfirmasi 確認）
 
-**Arti:** N, ya? (memastikan)
+**Arti:** KB, ya? (memastikan)
 
 ね di akhir kalimat dipakai untuk memastikan informasi yang baru didengar, misalnya nomor, alamat, atau tanggal. Ulangi bagian pentingnya lalu tambah ですね.
 
@@ -596,7 +596,7 @@ Bentuk negatif kalimat kata benda: です menjadi じゃないです. Ada versi 
 
 *A1*
 
-### 1101. ナA-です／イA-いです
+### 1101. KSな-です／KSい-いです
 
 **Arti:** (Kondisi) ... (kata sifat)
 
@@ -618,7 +618,7 @@ Kata sifat Jepang ada dua jenis. Kata sifat い berakhiran い (暑い, 寒い) 
 
 > きれい dan 有名 adalah kata sifat な walaupun bunyinya berakhiran い.
 
-### 1102. ナA-じゃないです／イA-くないです
+### 1102. KSな-じゃないです／KSい-くないです
 
 **Arti:** Tidak ... (kata sifat negatif)
 
@@ -697,9 +697,9 @@ Pertanyaan negatif untuk minta persetujuan, seperti "dingin, nggak sih?". Pembic
 
 *A1*
 
-### 1201. ナA-な N／イA-い N ですね
+### 1201. KSな-な KB／KSい-い KB ですね
 
-**Arti:** N yang ..., ya (kesan)
+**Arti:** KB yang ..., ya (kesan)
 
 Kata sifat yang menerangkan kata benda ditaruh di depannya. Kata sifat い langsung, kata sifat な perlu な. Tambahkan ですね untuk mengungkapkan kesan.
 
@@ -763,9 +763,9 @@ Akhiran さ mengubah kata sifat jadi kata benda yang menyatakan ukuran atau ting
 
 > Sering dipakai di label produk: 重さ (berat), 長さ (panjang), 高さ (tinggi).
 
-### 1204. N が ほしいんですが
+### 1204. KB が ほしいんですが
 
-**Arti:** Saya ingin/perlu N, ...
+**Arti:** Saya ingin/perlu KB, ...
 
 Kalimat setengah jadi untuk meminta bantuan di toko: sebut barang yang dicari, lalu んですが…. Kalimatnya sengaja digantung supaya lawan bicara yang melanjutkan (menunjukkan atau menjelaskan).
 
@@ -785,7 +785,7 @@ Kalimat setengah jadi untuk meminta bantuan di toko: sebut barang yang dicari, l
 
 > ほしい hanya untuk keinginan sendiri, bukan orang lain.
 
-### 1205. N（の中）で どれが いちばん KS ですか
+### 1205. KB（の中）で どれが いちばん KS ですか
 
 **Arti:** Di antara (banyak), mana yang paling ...?
 
@@ -810,9 +810,9 @@ Untuk memilih yang "paling" dari tiga hal atau lebih. Kelompoknya ditandai で (
 
 *A1*
 
-### 1301. 【tempat】に N が あります／【tempat】に N が【jumlah】あります
+### 1301. 【tempat】に KB が あります／【tempat】に KB が【jumlah】あります
 
-**Arti:** Di ... ada N / ada N sebanyak ...
+**Arti:** Di ... ada KB / ada KB sebanyak ...
 
 あります menyatakan adanya benda mati atau tumbuhan. Tempatnya ditandai に, bendanya ditandai が. Kalau mau sebut jumlah, taruh angka tepat sebelum あります.
 
@@ -832,9 +832,9 @@ Untuk memilih yang "paling" dari tiga hal atau lebih. Kelompoknya ditandai で (
 
 > Untuk orang dan hewan pakai います.
 
-### 1302. （N は）ありません／ないです
+### 1302. （KB は）ありません／ないです
 
-**Arti:** Tidak ada N
+**Arti:** Tidak ada KB
 
 Negatif dari あります adalah ありません (atau ないです dalam obrolan). Untuk orang/hewan: いません. Di kalimat negatif, が biasanya berubah jadi は.
 
@@ -876,7 +876,7 @@ Untuk menderetkan dua sifat atau lebih dalam satu kalimat. Kata sifat い: い �
 
 > いい → よくて. Biasanya sifat yang dideretkan searah (sama-sama baik atau sama-sama buruk).
 
-### 1304. ナA-ですね／イA-いですね／ナA！／イA-い！
+### 1304. KSな-ですね／KSい-いですね／KSな！／KSい-い！
 
 **Arti:** ... ya! / ...! (kesan)
 
@@ -925,9 +925,9 @@ Untuk menyebut di mana sesuatu berada. Yang dicari jadi topik dengan は, tempat
 
 > Bedakan: に～があります (memperkenalkan sesuatu baru) vs ～は～にあります (mencari lokasi).
 
-### 1402. N1 は N2 が KS
+### 1402. KB1 は KB2 が KS
 
-**Arti:** N1 itu N2-nya ...
+**Arti:** KB1 itu KB2-nya ...
 
 Untuk menjelaskan ciri sesuatu lewat salah satu bagiannya. Benda utama jadi topik (は), bagiannya ditandai が, lalu sifatnya.
 
@@ -946,9 +946,9 @@ Untuk menjelaskan ciri sesuatu lewat salah satu bagiannya. Benda utama jadi topi
 
 > Pola yang sama dipakai untuk orang: リナさんは髪が長いです.
 
-### 1403. どんな N
+### 1403. どんな KB
 
-**Arti:** N yang seperti apa?
+**Arti:** KB yang seperti apa?
 
 どんな artinya "yang seperti apa". Ditaruh sebelum kata benda untuk menanyakan jenis atau ciri.
 
@@ -968,7 +968,7 @@ Untuk menjelaskan ciri sesuatu lewat salah satu bagiannya. Benda utama jadi topi
 
 > Jawabannya biasanya kata sifat ＋ kata benda: 小さい犬です.
 
-### 1404. N（の中）で いちばん ～ は 何／だれ／どこ ですか
+### 1404. KB（の中）で いちばん ～ は 何／だれ／どこ ですか
 
 **Arti:** Di antara ..., yang paling ... apa/siapa/di mana?
 
@@ -993,9 +993,9 @@ Untuk menanyakan "yang paling …" di dalam suatu kelompok, dengan jawaban berup
 
 *A1*
 
-### 1501. N が 好きです／N は 好きじゃないです
+### 1501. KB が 好きです／KB は 好きじゃないです
 
-**Arti:** Suka N / tidak suka N
+**Arti:** Suka KB / tidak suka KB
 
 好き (suka) adalah kata sifat な. Hal yang disukai ditandai が. Negatifnya 好きじゃないです; di kalimat negatif が biasanya jadi は.
 
@@ -1016,9 +1016,9 @@ Untuk menanyakan "yang paling …" di dalam suatu kelompok, dengan jawaban berup
 
 > Lebih kuat: 大好きです. Tidak kuat menghadapi sesuatu: 苦手です.
 
-### 1502. N は、ちょっと…
+### 1502. KB は、ちょっと…
 
-**Arti:** N agak... (menolak halus)
+**Arti:** KB agak... (menolak halus)
 
 Cara menolak atau bilang "kurang suka" tanpa menyakiti. Sebut bendanya, lalu gantung kalimat dengan ちょっと…. Orang Jepang jarang menolak terang-terangan.
 
@@ -1059,11 +1059,11 @@ Cara menolak atau bilang "kurang suka" tanpa menyakiti. Sebut bendanya, lalu gan
 
 > Pengecualian: いい → よさそうです. かわいい dan きれい biasanya tidak dipakai dengan そう karena sudah terlihat langsung.
 
-### 1504. ～そうな N
+### 1504. ～そうな KB
 
-**Arti:** N yang kelihatannya ...
+**Arti:** KB yang kelihatannya ...
 
-Versi そう yang menerangkan kata benda: "N yang kelihatan …". そう diubah menjadi そうな sebelum kata benda.
+Versi そう yang menerangkan kata benda: "KB yang kelihatan …". そう diubah menjadi そうな sebelum kata benda.
 
 **Rumus:**
 
@@ -1080,9 +1080,9 @@ Versi そう yang menerangkan kata benda: "N yang kelihatan …". そう diubah 
 
 > Contoh: おいしそうなケーキ, 元気そうな人.
 
-### 1505. S1。あと、S2。
+### 1505. 。あと、。
 
-**Arti:** S1. Satu lagi / juga S2.
+**Arti:** [Kalimat 1]. Satu lagi / juga [Kalimat 2].
 
 あと di awal kalimat artinya "terus, satu lagi". Dipakai untuk menambahkan hal yang kepikiran belakangan dalam obrolan.
 
@@ -1105,9 +1105,9 @@ Versi そう yang menerangkan kata benda: "N yang kelihatan …". そう diubah 
 
 *A1*
 
-### 1601. N1 は N2 より KS／N2 より N1 の ほうが KS
+### 1601. KB1 は KB2 より KS／KB2 より KB1 の ほうが KS
 
-**Arti:** N1 lebih ... daripada N2
+**Arti:** KB1 lebih ... daripada KB2
 
 より artinya "daripada". Ada dua susunan: (1) topik は pembanding より sifat; (2) pembanding より, topik のほうが sifat. Susunan kedua menekankan pilihan.
 
@@ -1127,9 +1127,9 @@ Versi そう yang menerangkan kata benda: "N yang kelihatan …". そう diubah 
 
 > Arti dua pola sama: A lebih … daripada B.
 
-### 1602. N1 と N2 と どっちが KS ですか
+### 1602. KB1 と KB2 と どっちが KS ですか
 
-**Arti:** N1 dan N2, mana yang lebih ...?
+**Arti:** KB1 dan KB2, mana yang lebih ...?
 
 Untuk menanyakan mana yang lebih … dari dua pilihan. Kedua pilihan disambung と. Jawabannya pakai のほうが.
 
@@ -1149,7 +1149,7 @@ Untuk menanyakan mana yang lebih … dari dua pilihan. Kedua pilihan disambung �
 
 > どちら adalah versi sopan dari どっち.
 
-### 1603. N は いちばん KS です
+### 1603. KB は いちばん KS です
 
 **Arti:** ... paling ...
 
@@ -1171,7 +1171,7 @@ Untuk menanyakan mana yang lebih … dari dua pilihan. Kedua pilihan disambung �
 
 > Dalam bahasa lisan bisa juga 一番.
 
-### 1604. あまり ナA-じゃないです／イA-くないです（tingkatan 程度）
+### 1604. あまり KSな-じゃないです／KSい-くないです（tingkatan 程度）
 
 **Arti:** Tidak begitu ...
 
@@ -1194,7 +1194,7 @@ Kata keterangan tingkat. とても (sangat) dipakai dengan kalimat positif. あ�
 
 > Dalam obrolan anak muda, ぜんぜん kadang dipakai dengan positif, tapi untuk belajar pakai negatif dulu.
 
-### 1605. S1。それに、S2。／S1。でも、S2。
+### 1605. 。それに、。／。でも、。
 
 **Arti:** Selain itu ... / tetapi ...
 
@@ -1243,9 +1243,9 @@ Dua kata sambung untuk komentar. それに menambah poin yang searah ("selain it
 
 *A1*
 
-### 1701. 【tempat】に N（は）ありますか？／N（は）ありますか？
+### 1701. 【tempat】に KB（は）ありますか？／KB（は）ありますか？
 
-**Arti:** Di ... ada N?
+**Arti:** Di ... ada KB?
 
 Untuk menanyakan ada atau tidaknya sesuatu, misalnya fasilitas di dekat sini. Tempatnya boleh disebut dengan に; hal yang ditanyakan ditandai は (atau が).
 
@@ -1266,9 +1266,9 @@ Untuk menanyakan ada atau tidaknya sesuatu, misalnya fasilitas di dekat sini. Te
 
 > この近くに = di dekat sini.
 
-### 1702. N の【posisi 位置】に あります／N の【posisi 位置】に います
+### 1702. KB の【posisi 位置】に あります／KB の【posisi 位置】に います
 
-**Arti:** Ada di (atas/dalam/bawah) N
+**Arti:** Ada di (atas/dalam/bawah) KB
 
 Untuk menjelaskan posisi persis, gabungkan benda patokan ＋ の ＋ kata posisi ＋ に. Benda memakai あります, orang memakai います.
 
@@ -1304,9 +1304,9 @@ Untuk menjelaskan posisi persis, gabungkan benda patokan ＋ の ＋ kata posisi
 
 *A1*
 
-### 1801. N、お願いします／ください
+### 1801. KB、お願いします／ください
 
-**Arti:** Minta / pesan N
+**Arti:** Minta / pesan KB
 
 Cara memesan atau meminta barang: sebut bendanya, lalu お願いします atau ください. お願いします terdengar lebih halus.
 
@@ -1326,9 +1326,9 @@ Cara memesan atau meminta barang: sebut bendanya, lalu お願いします atau �
 
 > Di kasir, cukup tunjuk barang lalu これ、お願いします.
 
-### 1802. N、【jumlah 数】お願いします／ください
+### 1802. KB、【jumlah 数】お願いします／ください
 
-**Arti:** Minta N sebanyak ...
+**Arti:** Minta KB sebanyak ...
 
 Saat memesan dengan jumlah, angka diletakkan SETELAH nama barang. Untuk benda umum pakai hitungan ひとつ、ふたつ、みっつ…; benda panjang/botol pakai 本, benda tipis pakai 枚.
 
@@ -1357,9 +1357,9 @@ Saat memesan dengan jumlah, angka diletakkan SETELAH nama barang. Untuk benda um
 
 > Urutan Jepang: おにぎり2つ (bukan 2つおにぎり).
 
-### 1803. N に します
+### 1803. KB に します
 
-**Arti:** Pilih N / saya ambil N
+**Arti:** Pilih KB / saya ambil KB
 
 Untuk menyatakan pilihan atau keputusan: "saya pilih …". Pilihannya ditandai に lalu します.
 
@@ -1379,7 +1379,7 @@ Untuk menyatakan pilihan atau keputusan: "saya pilih …". Pilihannya ditandai �
 
 > Sering dipakai di restoran, konbini, dan saat menentukan rencana.
 
-### 1804. N で（お願いします／いいです）
+### 1804. KB で（お願いします／いいです）
 
 **Arti:** Pilih ... saja
 
@@ -1422,7 +1422,7 @@ Kata tanya ＋ でも artinya "… pun boleh": 何でも (apa saja), どれで�
 
 > 何でも dibaca なんでも.
 
-### 1806. V-ますか？
+### 1806. KK-ますか？
 
 **Arti:** Mau ...? / Apakah ...?
 
@@ -1443,7 +1443,7 @@ Kata kerja bentuk ます ＋ か menjadi pertanyaan, termasuk untuk menawarkan s
 
 > けっこうです di sini artinya "tidak usah, terima kasih".
 
-### 1807. Vましょうか
+### 1807. KKましょうか
 
 **Arti:** Mau saya ...? (menawarkan bantuan)
 
@@ -1470,7 +1470,7 @@ Kata kerja bentuk ます ＋ か menjadi pertanyaan, termasuk untuk menawarkan s
 
 *A1*
 
-### 1901. V-たいです
+### 1901. KK-たいです
 
 **Arti:** Ingin ...
 
@@ -1492,7 +1492,7 @@ Kata kerja bentuk ます ＋ か menjadi pertanyaan, termasuk untuk menawarkan s
 
 > Untuk keinginan orang lain dipakai bentuk lain (たがっています), jangan たい.
 
-### 1902. どこか V-ます
+### 1902. どこか KK-ます
 
 **Arti:** (Pergi) ke suatu tempat
 
@@ -1535,9 +1535,9 @@ Kata tanya ＋ か = "suatu …" (どこか = ke suatu tempat, 何か = sesuatu)
 
 > 帰ります dipakai untuk pulang ke rumah atau negara sendiri.
 
-### 1904. N に 行きます
+### 1904. KB に 行きます
 
-**Arti:** Pergi ke (acara) N
+**Arti:** Pergi ke (acara) KB
 
 Selain tempat, に juga bisa diikuti acara atau kegiatan: "pergi ke (acara) …".
 
@@ -1556,7 +1556,7 @@ Selain tempat, に juga bisa diikuti acara atau kegiatan: "pergi ke (acara) …"
 
 > Contoh kegiatan: 旅行, 買い物, お花見, スキー.
 
-### 1905. V-ましょう
+### 1905. KK-ましょう
 
 **Arti:** Ayo ... / mari ...
 
@@ -1582,9 +1582,9 @@ Selain tempat, に juga bisa diikuti acara atau kegiatan: "pergi ke (acara) …"
 
 *A1*
 
-### 2001. N を V-ます
+### 2001. KB を KK-ます
 
-**Arti:** (Melakukan) ... N
+**Arti:** (Melakukan) ... KB
 
 を menandai objek: benda yang dikenai kegiatan. Kata kerja selalu di akhir kalimat.
 
@@ -1603,7 +1603,7 @@ Selain tempat, に juga bisa diikuti acara atau kegiatan: "pergi ke (acara) …"
 
 > を dibaca "o".
 
-### 2002. （N は）V-ません
+### 2002. （KB は）KK-ません
 
 **Arti:** Tidak ...
 
@@ -1624,7 +1624,7 @@ Negatif kata kerja sopan: ます → ません. Di kalimat negatif, を sering d
 
 > Contoh: テレビは見ません.
 
-### 2003. いつも／たいてい／よく／ときどき V-ます、あまり／ぜんぜん V-ません（frekuensi 頻度）
+### 2003. いつも／たいてい／よく／ときどき KK-ます、あまり／ぜんぜん KK-ません（frekuensi 頻度）
 
 **Arti:** Selalu / biasanya / sering / kadang / jarang / tidak pernah
 
@@ -1646,7 +1646,7 @@ Kata keterangan frekuensi menunjukkan seberapa sering. Yang tinggi dipakai denga
 
 > Urutan dari paling sering: いつも > たいてい > よく > ときどき > あまり～ない > ぜんぜん～ない.
 
-### 2004. 【orang】と／【tempat】で V-ます
+### 2004. 【orang】と／【tempat】で KK-ます
 
 **Arti:** (Melakukan) bersama ... / di ...
 
@@ -1668,7 +1668,7 @@ Kata keterangan frekuensi menunjukkan seberapa sering. Yang tinggi dipakai denga
 
 > Urutan keterangan cukup bebas, asal kata kerja tetap di akhir.
 
-### 2005. 【tempat】で V-ます
+### 2005. 【tempat】で KK-ます
 
 **Arti:** Melakukan ... di (tempat)
 
@@ -1785,7 +1785,7 @@ Tiga kata kerja penting di stasiun. Partikelnya berbeda: naik → kendaraan に;
 
 *A1*
 
-### 2201. 【waktu】に／【waktu】ごろ V-ます
+### 2201. 【waktu】に／【waktu】ごろ KK-ます
 
 **Arti:** (Melakukan) pada jam ... / sekitar jam ...
 
@@ -1808,9 +1808,9 @@ Untuk waktu yang tepat, pakai に. Untuk waktu kira-kira, pakai ごろ (tanpa �
 
 > Kata waktu relatif (今日, 毎朝, 明日) tidak pakai に.
 
-### 2202. S1。それから、S2。
+### 2202. 。それから、。
 
-**Arti:** S1. Kemudian S2.
+**Arti:** [Kalimat 1]. Kemudian [Kalimat 2].
 
 それから = "lalu, setelah itu". Menyambung dua kegiatan sesuai urutan waktu.
 
@@ -1855,7 +1855,7 @@ Untuk frekuensi dalam periode tertentu: "… kali dalam (sehari/seminggu)". Peri
 
 *A1*
 
-### 2301. V-ました／V-ませんでした
+### 2301. KK-ました／KK-ませんでした
 
 **Arti:** Sudah ... / tidak ... (lampau)
 
@@ -1884,7 +1884,7 @@ Bentuk lampau sopan: ます → ました, ません → ませんでした.
 
 > Keterangan waktu lampau (昨日, 先週) membantu memperjelas.
 
-### 2302. 何も／どこにも V-ませんでした
+### 2302. 何も／どこにも KK-ませんでした
 
 **Arti:** Tidak ... apa pun / tidak ke mana pun
 
@@ -1907,7 +1907,7 @@ Untuk menegaskan "tidak … sama sekali" di masa lampau: 何も (tidak apa pun),
 
 > Jawaban santai cukup: 何も.
 
-### 2303. ナA-でした／イA-かったです
+### 2303. KSな-でした／KSい-かったです
 
 **Arti:** (Kesan) ... (lampau)
 
@@ -1930,9 +1930,9 @@ Lampau kata sifat. Kata sifat い: い → かったです. Kata sifat な: tamb
 
 > いい → よかったです.
 
-### 2304. N でした
+### 2304. KB でした
 
-**Arti:** (Waktu itu) N
+**Arti:** (Waktu itu) KB
 
 Lampau kalimat kata benda: です → でした.
 
@@ -1951,7 +1951,7 @@ Lampau kalimat kata benda: です → でした.
 
 > Sering dipakai untuk cuaca dan acara: 雨でした, 休みでした.
 
-### 2305. N／ナA-じゃなかったです、イA-くなかったです
+### 2305. KB／KSな-じゃなかったです、KSい-くなかったです
 
 **Arti:** Tidak ... (lampau negatif)
 
@@ -1986,7 +1986,7 @@ Lampau negatif. Kata sifat い: い → くなかったです. Kata sifat な da
 
 *A1*
 
-### 2401. Vながら V
+### 2401. KKながら KK
 
 **Arti:** Sambil ...
 
@@ -2007,7 +2007,7 @@ Lampau negatif. Kata sifat い: い → くなかったです. Kata sifat な da
 
 > Kegiatan sampingan di depan, kegiatan utama di belakang.
 
-### 2402. Vます＋方
+### 2402. KKます＋方
 
 **Arti:** Cara ...
 
@@ -2053,7 +2053,7 @@ Untuk memberi tahu ada acara. Waktunya ditandai に, tempatnya ditandai で (buk
 
 > Untuk acara pakai で; untuk benda pakai に (部屋にテレビがあります).
 
-### 2502. V-ませんか？
+### 2502. KK-ませんか？
 
 **Arti:** Maukah ...? (mengajak)
 
@@ -2076,7 +2076,7 @@ Untuk memberi tahu ada acara. Waktunya ditandai に, tempatnya ditandai で (buk
 
 > Nada akhir naik.
 
-### 2503. V-に 行きます
+### 2503. KK-に 行きます
 
 **Arti:** Pergi untuk ...
 
@@ -2098,7 +2098,7 @@ Untuk menyebut tujuan pergi: "pergi untuk …". Buang ます lalu tambah に行�
 
 > Tempat tujuan ditandai へ／に: 駅前にラーメンを食べに行きます.
 
-### 2504. N で も いいですか
+### 2504. KB で も いいですか
 
 **Arti:** Boleh tidak kalau ...?
 
@@ -2119,7 +2119,7 @@ Untuk menawarkan alternatif dengan sopan: "kalau … boleh?". Sering dipakai saa
 
 > Jawab: はい、大丈夫です／いいですよ.
 
-### 2505. (tempat)へ N を Vに 行きませんか
+### 2505. (tempat)へ KB を KKに 行きませんか
 
 **Arti:** Mau tidak pergi ke ... untuk ...?
 
@@ -2145,7 +2145,7 @@ Gabungan ajakan dan tujuan: "mau pergi ke (tempat) untuk (kegiatan)?".
 
 *A2 awal*
 
-### 2601. V-てください／V-て／V-てくれる？
+### 2601. KK-てください／KK-て／KK-てくれる？
 
 **Arti:** Tolong ... (permintaan)
 
@@ -2180,7 +2180,7 @@ Bentuk て ＋ ください untuk meminta orang lain melakukan sesuatu. Di antar
 
 > Cara membuat bentuk て ada di tabel.
 
-### 2602. Vて、Vて、Vて ください（道案内）
+### 2602. KKて、KKて、KKて ください（道案内）
 
 **Arti:** Silakan ... lalu ... (petunjuk arah)
 
@@ -2244,7 +2244,7 @@ Semakin panjang kalimat permintaan, semakin sopan. Bentuk ～ませんか lebih 
 
 *A2 awal*
 
-### 2701. Vて も いいですか
+### 2701. KKて も いいですか
 
 **Arti:** Bolehkah saya ...?
 
@@ -2267,7 +2267,7 @@ Untuk minta izin: "bolehkah saya …?". Bentuk て ＋ もいいですか. Makin
 
 > Jawab mengizinkan: どうぞ／いいですよ.
 
-### 2702. N、貸してください／借りてもいいですか？／いいですか？／ありますか？
+### 2702. KB、貸してください／借りてもいいですか？／いいですか？／ありますか？
 
 **Arti:** Meminjam sesuatu
 
@@ -2291,7 +2291,7 @@ Beberapa cara meminjam barang, dari yang langsung sampai yang paling singkat. Pi
 
 > 貸す = meminjamkan (memberi pinjaman), 借りる = meminjam (menerima pinjaman).
 
-### 2703. Vて ありがとう／すみません
+### 2703. KKて ありがとう／すみません
 
 **Arti:** Terima kasih/maaf karena sudah ...
 
@@ -2348,7 +2348,7 @@ Bentuk ない grup 1: bunyi akhir う → あ ＋ ない (買う → 買わな�
 
 > だ di akhir kalimat terdengar tegas; dalam obrolan sering dihilangkan.
 
-### 2802. Vる＋こと
+### 2802. KKる＋こと
 
 **Arti:** Hal berupa ... (mengubah KK jadi KB)
 
@@ -2370,7 +2370,7 @@ Bentuk ない grup 1: bunyi akhir う → あ ＋ ない (買う → 買わな�
 
 > Contoh: 写真を撮ること = memotret.
 
-### 2803. N が＋KS／Vる＋のが＋KS
+### 2803. KB が＋KS／KKる＋のが＋KS
 
 **Arti:** ... -nya (sifat) / suka-pandai melakukan ...
 
@@ -2392,7 +2392,7 @@ Bentuk ない grup 1: bunyi akhir う → あ ＋ ない (買う → 買わな�
 
 > 上手 untuk orang lain; untuk diri sendiri pakai 得意.
 
-### 2804. N が できます／Vる こと が できます
+### 2804. KB が できます／KKる こと が できます
 
 **Arti:** Bisa ...
 
@@ -2484,7 +2484,7 @@ Untuk menyatakan suka atau tidak kuat terhadap suatu keadaan. Kata sifat ＋ の
 
 > Hati-hati: dengan nada keras bisa terdengar menuduh.
 
-### 2903. Vないで ください
+### 2903. KKないで ください
 
 **Arti:** Tolong jangan ...
 
@@ -2505,7 +2505,7 @@ Untuk melarang dengan halus atau memberi peringatan: "jangan …". Bentuk ない
 
 > Cara membuat bentuk ない: lihat tabel di pola bentuk biasa (bab 28).
 
-### 2904. Vて／Vなくて（理由）
+### 2904. KKて／KKなくて（理由）
 
 **Arti:** Karena ..., ... (urutan kejadian)
 
@@ -2552,7 +2552,7 @@ Bentuk て (atau なくて untuk negatif) bisa menunjukkan sebab yang menimbulka
 
 *A2 awal*
 
-### 3001. Vて みます
+### 3001. KKて みます
 
 **Arti:** Mencoba ...
 
@@ -2574,7 +2574,7 @@ Bentuk て (atau なくて untuk negatif) bisa menunjukkan sebab yang menimbulka
 
 > Bedakan dengan 試す (menguji).
 
-### 3002. Vて しまいました
+### 3002. KKて しまいました
 
 **Arti:** (Tidak sengaja) sudah ... / sudah habis ...
 
@@ -2595,7 +2595,7 @@ Bentuk て (atau なくて untuk negatif) bisa menunjukkan sebab yang menimbulka
 
 > Versi santai: ～ちゃった／～じゃった.
 
-### 3003. Vちゃった／Vじゃった
+### 3003. KKちゃった／KKじゃった
 
 **Arti:** (Tidak sengaja) ... (santai)
 
@@ -2617,7 +2617,7 @@ Versi santai dari てしまった. ～てしまった → ～ちゃった, ～�
 
 > Hanya untuk obrolan dengan teman.
 
-### 3004. Vる まで
+### 3004. KKる まで
 
 **Arti:** Sampai ...
 
@@ -2639,7 +2639,7 @@ Versi santai dari てしまった. ～てしまった → ～ちゃった, ～�
 
 > Bentuk kamus dipakai walaupun kejadiannya di masa depan.
 
-### 3005. Vた ところです
+### 3005. KKた ところです
 
 **Arti:** Baru saja ... (barusan banget)
 
@@ -2660,7 +2660,7 @@ Versi santai dari てしまった. ～てしまった → ～ちゃった, ～�
 
 > Sering dengan 今 atau ちょうど.
 
-### 3006. Vて みても いいですか
+### 3006. KKて みても いいですか
 
 **Arti:** Boleh saya coba ...?
 
@@ -2778,7 +2778,7 @@ Minta izin untuk mencoba sesuatu: gabungan てみる dan てもいいですか.
 
 > Bentuk た sebelum とき = sesudah terjadi; bentuk kamus = sebelum terjadi.
 
-### 3105. Vたり、Vたり します
+### 3105. KKたり、KKたり します
 
 **Arti:** Melakukan ... dan ... (antara lain)
 
@@ -2871,7 +2871,7 @@ Untuk menyatakan "tidak perlu …" (tidak wajib). Dari bentuk ない: ない →
 
 > Kebalikan dari ～なければなりません.
 
-### 3203. Vちゃ だめ／Vじゃ だめ
+### 3203. KKちゃ だめ／KKじゃ だめ
 
 **Arti:** Tidak boleh ... (santai)
 
@@ -3101,7 +3101,7 @@ Di obrolan santai, pertanyaan cukup memakai bentuk biasa dengan nada naik, atau 
 
 > Salah umum: 私は友だちにくれました. Kalau penerimanya saya, pakai くれる atau もらう.
 
-### 3404. Vて あげます／もらいます／くれます
+### 3404. KKて あげます／もらいます／くれます
 
 **Arti:** Memberi/menerima bantuan (aksi)
 
@@ -3172,7 +3172,7 @@ Memberi dan menerima juga berlaku untuk perbuatan (bantuan). Gabungkan bentuk �
 
 > Kelanjutan yang umum: どうすればいいですか／～てもいいですか.
 
-### 3502. Vる と、～
+### 3502. KKる と、～
 
 **Arti:** Kalau ..., (pasti) ...
 
@@ -3215,7 +3215,7 @@ Pertanyaan bisa disisipkan di dalam kalimat lain. Pakai bentuk biasa ＋ か, la
 
 > Tanpa kata tanya pakai ～かどうか (bab 43).
 
-### 3504. Vて、Vて、～
+### 3504. KKて、KKて、～
 
 **Arti:** ... lalu ... lalu ... (berurutan)
 
@@ -3284,7 +3284,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 > Contoh: 一番好きなのは、夏です.
 
-### 3603. N なら／Vる なら
+### 3603. KB なら／KKる なら
 
 **Arti:** Kalau (soal) ...
 
@@ -3306,7 +3306,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 > Sering dipakai untuk rekomendasi: 温泉なら、箱根がいいですよ.
 
-### 3604. Vないで V
+### 3604. KKないで KK
 
 **Arti:** Melakukan ... tanpa ...
 
@@ -3327,7 +3327,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 > Bedakan dengan なくて (sebab): 薬を飲まないで寝ました (tidur tanpa minum obat).
 
-### 3605. N は どうですか
+### 3605. KB は どうですか
 
 **Arti:** Kalau ... bagaimana? (usul)
 
@@ -3353,7 +3353,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 *A2 awal*
 
-### 3701. Vて います
+### 3701. KKて います
 
 **Arti:** Sedang ... / sudah (dalam status) ... / rutin ...
 
@@ -3374,7 +3374,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 > Santai: ～てる (食べてる、住んでる).
 
-### 3702. Vて から、～
+### 3702. KKて から、～
 
 **Arti:** Setelah ... (selesai), baru ...
 
@@ -3395,7 +3395,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 > Lebih tegas urutannya daripada sekadar ～て、～.
 
-### 3703. Vて あります
+### 3703. KKて あります
 
 **Arti:** Sudah di-... (dan masih begitu)
 
@@ -3416,7 +3416,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 > 窓が開いています (terbuka, keadaan) vs 窓が開けてあります (sudah dibuka seseorang dengan sengaja).
 
-### 3704. Vて いきます
+### 3704. KKて いきます
 
 **Arti:** Pergi dengan ... / akan terus ...
 
@@ -3437,7 +3437,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 > 持っていきます = membawa (pergi).
 
-### 3705. Vて きます
+### 3705. KKて きます
 
 **Arti:** Pergi ... lalu kembali / datang dengan ...
 
@@ -3462,7 +3462,7 @@ Pola のは～です menyorot satu bagian kalimat sebagai jawaban inti: "yang �
 
 *A2 awal*
 
-### 3801. Vる と いいです（よ）
+### 3801. KKる と いいです（よ）
 
 **Arti:** Sebaiknya ... loh (saran ringan)
 
@@ -3528,7 +3528,7 @@ Untuk memberi saran ringan: "sebaiknya … saja, enak lho". Bentuk kamus ＋ と
 
 > いい → よすぎます.
 
-### 3804. Vる／Vない ように して います
+### 3804. KKる／KKない ように して います
 
 **Arti:** Berusaha (tidak) ... (kebiasaan)
 
@@ -3582,7 +3582,7 @@ Bentuk pasif menunjukkan subjek dikenai tindakan. Pelaku ditandai に.
 
 > Cara membuat bentuk pasif ada di tabel.
 
-### 3902. N は (bahan) で／から 作られます
+### 3902. KB は (bahan) で／から 作られます
 
 **Arti:** Dibuat dari ...
 
@@ -3604,7 +3604,7 @@ Untuk menyebut bahan pembuatan. で = bahan yang masih terlihat; から = bahan 
 
 > 紙は木から作られます; この箱は木で作られています.
 
-### 3903. N に よって
+### 3903. KB に よって
 
 **Arti:** Tergantung ...
 
@@ -3626,7 +3626,7 @@ Untuk menyebut bahan pembuatan. で = bahan yang masih terlihat; から = bahan 
 
 > Contoh: 人によって考え方がちがいます.
 
-### 3904. N に よって Vられました
+### 3904. KB に よって KKられました
 
 **Arti:** Dibuat/didirikan oleh ...
 
@@ -3680,7 +3680,7 @@ Bentuk kehendak = versi biasa dari ましょう: "ayo …" (ke teman) atau "mau 
 
 > Lihat tabel cara membuatnya.
 
-### 4002. Vよう と 思っています
+### 4002. KKよう と 思っています
 
 **Arti:** Berencana/berniat ... (belum pasti)
 
@@ -3701,7 +3701,7 @@ Bentuk kehendak = versi biasa dari ましょう: "ayo …" (ke teman) atau "mau 
 
 > と思います: keputusan saat ini juga; と思っています: niat yang sudah lama.
 
-### 4003. Vる／Vない つもりです
+### 4003. KKる／KKない つもりです
 
 **Arti:** Berencana (tidak) ...
 
@@ -3723,7 +3723,7 @@ Bentuk kehendak = versi biasa dari ましょう: "ayo …" (ke teman) atau "mau 
 
 > Ke atasan, つもり bisa terdengar terlalu tegas; ～予定です lebih netral.
 
-### 4004. Vる つもり／Vる 予定／N の 予定
+### 4004. KKる つもり／KKる 予定／KB の 予定
 
 **Arti:** Berencana / sudah dijadwalkan
 
@@ -3771,7 +3771,7 @@ Bentuk kehendak = versi biasa dari ましょう: "ayo …" (ke teman) atau "mau 
 
 *A2*
 
-### 4101. Vます＋そうです
+### 4101. KKます＋そうです
 
 **Arti:** Sepertinya akan ...
 
@@ -3794,7 +3794,7 @@ Bentuk kehendak = versi biasa dari ましょう: "ayo …" (ke teman) atau "mau 
 
 > いい → よさそう, ない → なさそう. Jangan pakai untuk hal yang sudah jelas terlihat (きれいそう untuk orang yang jelas cantik terdengar aneh).
 
-### 4102. Vて／N で、(akibat)
+### 4102. KKて／KB で、(akibat)
 
 **Arti:** Karena ..., ... (sebab-akibat)
 
@@ -3838,7 +3838,7 @@ Jawaban untuk pertanyaan negatif dalam bahasa Jepang mengikuti "apakah tebakan p
 
 > Berbeda dengan bahasa Indonesia, jadi latih pelan-pelan.
 
-### 4104. Vた まま
+### 4104. KKた まま
 
 **Arti:** Masih dalam keadaan ... (dibiarkan)
 
@@ -3860,7 +3860,7 @@ Jawaban untuk pertanyaan negatif dalam bahasa Jepang mengikuti "apakah tebakan p
 
 > Sering untuk hal yang kurang tepat: 電気をつけたまま寝ました.
 
-### 4105. Vて いました
+### 4105. KKて いました
 
 **Arti:** Dulu (pernah) ... (sekarang tidak lagi)
 
@@ -3950,7 +3950,7 @@ Untuk menyampaikan pertanyaan yang pernah kita dengar: "dia bertanya …".
 
 > 聞く = bertanya/mendengar; tanda に = kepada siapa bertanya.
 
-### 4204. Nに「～」と 伝えてください
+### 4204. KBに「～」と 伝えてください
 
 **Arti:** Tolong sampaikan ke ... bahwa ...
 
@@ -3972,7 +3972,7 @@ Untuk menitip pesan kepada seseorang.
 
 > Jawab saat dititipi: はい、伝えておきます.
 
-### 4205. Vた ばかりです
+### 4205. KKた ばかりです
 
 **Arti:** Baru ... (belum lama)
 
@@ -3993,7 +3993,7 @@ Untuk menitip pesan kepada seseorang.
 
 > たところ: benar-benar baru detik itu; たばかり: terasa masih baru.
 
-### 4206. Vて＋から＋durasi＋に なります
+### 4206. KKて＋から＋durasi＋に なります
 
 **Arti:** Sudah ... (lamanya) sejak ...
 
@@ -4094,7 +4094,7 @@ Larangan cukup tambah な: 入るな、走るな.
 
 > いくら～ても = "seberapa pun …".
 
-### 4304. Vる／Vない ように、～
+### 4304. KKる／KKない ように、～
 
 **Arti:** Agar (tidak) ...
 
@@ -4115,7 +4115,7 @@ Larangan cukup tambah な: 入るな、走るな.
 
 > Untuk tujuan yang dikendalikan sendiri pakai ために (bab 47).
 
-### 4305. 疑問詞＋Vたら いいですか
+### 4305. 疑問詞＋KKたら いいですか
 
 **Arti:** Sebaiknya ... apa/di mana/bagaimana?
 
@@ -4192,9 +4192,9 @@ Dalam obrolan, grup 2 sering jadi ～れる (見れる).
 
 > Contoh: 漢字が読めるようになりました.
 
-### 4403. N1 は N2 という 意味です
+### 4403. KB1 は KB2 という 意味です
 
-**Arti:** N1 artinya N2
+**Arti:** KB1 artinya KB2
 
 Untuk menanyakan atau menjelaskan arti kata.
 
@@ -4214,9 +4214,9 @@ Untuk menanyakan atau menjelaskan arti kata.
 
 > Juga: ～は、[bahasa]で何と言いますか.
 
-### 4404. N1 という N2
+### 4404. KB1 という KB2
 
-**Arti:** N2 yang bernama/disebut N1
+**Arti:** KB2 yang bernama/disebut KB1
 
 という = "yang namanya …". Dipakai untuk menyebut nama sesuatu yang mungkin belum dikenal lawan bicara.
 
@@ -4283,7 +4283,7 @@ Beberapa cara menanyakan alasan, dari santai sampai halus.
 
 > Bukan 住みます untuk menyatakan tempat tinggal sekarang.
 
-### 4502. Vやすい／Vにくい
+### 4502. KKやすい／KKにくい
 
 **Arti:** Mudah ... / sulit ...
 
@@ -4328,7 +4328,7 @@ Dalam bahasa Jepang, keterangan kata benda selalu diletakkan DI DEPAN kata benda
 
 > Bahasa Indonesia "buku yang saya beli" = 私が買った本.
 
-### 4504. N だけじゃなくて、N も
+### 4504. KB だけじゃなくて、KB も
 
 **Arti:** Bukan hanya ..., ... juga
 
@@ -4418,7 +4418,7 @@ Kata tanya ＋ ても／でも = "apa pun/kapan pun …, tetap …".
 
 > Contoh: 何を食べてもおいしいです.
 
-### 4602. ～く／～に V（副詞的）
+### 4602. ～く／～に KK（副詞的）
 
 **Arti:** Melakukan ... dengan (cara) ...
 
@@ -4486,9 +4486,9 @@ Kata sifat bisa dijadikan kata keterangan untuk menjelaskan cara melakukan sesua
 
 *A2*
 
-### 4701. N に「～」と 言われます／注意されます
+### 4701. KB に「～」と 言われます／注意されます
 
-**Arti:** Dibilangi/ditegur ... oleh N
+**Arti:** Dibilangi/ditegur ... oleh KB
 
 Pasif juga dipakai untuk menyampaikan ucapan atau teguran yang kita terima.
 
@@ -4510,7 +4510,7 @@ Pasif juga dipakai untuk menyampaikan ucapan atau teguran yang kita terima.
 
 ### 4702. 迷惑の受身
 
-**Arti:** Pasif kerugian: ～を Vられました
+**Arti:** Pasif kerugian: ～を KKられました
 
 Pasif "kena": menyatakan kita dirugikan atau terganggu oleh tindakan orang lain atau kejadian.
 
@@ -4530,7 +4530,7 @@ Pasif "kena": menyatakan kita dirugikan atau terganggu oleh tindakan orang lain 
 
 > Contoh: 電車で足を踏まれました; 雨に降られました.
 
-### 4703. Vる ために／N の ために
+### 4703. KKる ために／KB の ために
 
 **Arti:** Demi / untuk ...
 
@@ -4578,7 +4578,7 @@ Pasif "kena": menyatakan kita dirugikan atau terganggu oleh tindakan orang lain 
 
 *A2*
 
-### 4801. Vた こと が あります
+### 4801. KKた こと が あります
 
 **Arti:** Pernah ...
 
@@ -4623,7 +4623,7 @@ Pasif "kena": menyatakan kita dirugikan atau terganggu oleh tindakan orang lain 
 
 > Jawaban "belum" yang benar: まだです／まだ～ていません (bukan まだ～ませんでした).
 
-### 4803. Vる こと に しました
+### 4803. KKる こと に しました
 
 **Arti:** Memutuskan untuk ...
 
@@ -4690,7 +4690,7 @@ Untuk mengungkapkan rasa sayang/kecewa karena tidak bisa melakukan sesuatu.
 
 *A2*
 
-### 4901. Vたり して
+### 4901. KKたり して
 
 **Arti:** (misalnya) ... dan lain-lain
 
@@ -4711,7 +4711,7 @@ Untuk mengungkapkan rasa sayang/kecewa karena tidak bisa melakukan sesuatu.
 
 > Bentuk lengkap ～たり～たりする ada di bab 31.
 
-### 4902. Vて V
+### 4902. KKて KK
 
 **Arti:** Melakukan ... dengan (cara) ...
 
@@ -4799,7 +4799,7 @@ Bentuk て juga bisa menyatakan cara melakukan kegiatan berikutnya: "dengan (car
 
 > Bentuk kamus dipakai walau kejadian sudah lampau.
 
-### 4906. 疑問詞＋Vば いいですか
+### 4906. 疑問詞＋KKば いいですか
 
 **Arti:** Seharusnya ... apa/bagaimana?
 
@@ -4900,7 +4900,7 @@ Kata sambung membantu cerita lebih runtut: そして (dan), それで (karena it
 
 > すみません、ちょっといいですか。聞きたいことがあるんですけど…
 
-### 5004. Vる のが KS／Vる のを V
+### 5004. KKる のが KS／KKる のを KK
 
 **Arti:** (Aktivitas) itu ... / lupa melakukan ...
 
@@ -4922,7 +4922,7 @@ Kata sambung membantu cerita lebih runtut: そして (dan), それで (karena it
 
 > Contoh: 鍵をかけるのを忘れました.
 
-### 5005. N で V
+### 5005. KB で KK
 
 **Arti:** Dengan (memakai) ...
 

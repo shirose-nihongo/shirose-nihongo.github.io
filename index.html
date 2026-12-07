@@ -1375,10 +1375,12 @@ html{overflow-x:hidden;}
 .topik-chip.on{background:var(--pink);color:#fff;box-shadow:0 0 0 2px rgba(240,98,146,.35);}
 .pos-info{margin-top:6px;font-size:13px;color:var(--gray);}
 .bp-sec{text-align:left; margin:12px 0;}
-.bp-h{font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--gold,#fbbf24); text-transform:uppercase; margin-bottom:4px;}
-.bp-b{font-size:15px; line-height:1.6;}
+.bp-h{font-size:15px; font-weight:800; letter-spacing:.06em; color:var(--gold,#fbbf24); text-transform:uppercase; margin-bottom:4px;}
+.bp-b{font-size:22px; line-height:1.6;}   /* penjelasan & arti sebesar terjemahan contoh kalimat */
 .bp-rumus{margin:0; padding-left:0; list-style:none; display:grid; gap:6px;}
-.bp-rumus li{background:rgba(255,255,255,.05); border-left:3px solid var(--pink,#ec4899); border-radius:8px; padding:8px 10px; font-size:14px; line-height:1.5; font-family:var(--font-jp,inherit);}
+.bp-rumus li{background:rgba(255,255,255,.05); border-left:3px solid var(--pink,#ec4899); border-radius:8px; padding:10px 12px; font-size:22px; line-height:1.5; font-family:var(--font-jp,inherit);}
+.bp-tbl .kk-t{font-size:18px;} .bp-tbl .kk-t th{font-size:14px;} .bp-tbl .kk-inl-h{font-size:18px;}
+@media (max-width:640px){ .bp-b,.bp-rumus li{font-size:19px;} .bp-h{font-size:14px;} .bp-tbl .kk-t,.bp-tbl .kk-inl-h{font-size:16px;} }
 .bp-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 12px; padding-right:34px;}
 .bp-nav button{flex:0 0 auto; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:inherit; border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer;}
 .bp-nav button:disabled{opacity:.3; cursor:default;}
@@ -1613,7 +1615,7 @@ import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAk
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261213a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
-import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261214b";
+import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261215a";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261212a";
 import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261205a";
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
@@ -2366,7 +2368,7 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
-const MATERI_JFT_V = "20261214b";   // naikkan setiap data/*-ir0.json berubah
+const MATERI_JFT_V = "20261215a";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
@@ -2623,6 +2625,7 @@ window.route = (path) => {
   if (path !== window._curPath && window._exitGuard && window._exitGuard(() => route(path))) return;
   window._curPath = path;
   window._materiDetail = null;
+  if (path !== "sylabus-materi") window._mvScope = null;   // lingkup materi silabus hanya berlaku di halaman materi silabus
   if (location.hash.slice(1) !== path) window._navByRoute = true;   // hashchange ini dari route(), bukan tombol back
   { const _n = path.split("/")[0], _h = location.hash.slice(1) || "";
     if (/^(shop|gacha|profile)$/.test(_n)){ if (/^ssw/.test(_h)) window.__sswBack = _h; }
@@ -3297,6 +3300,7 @@ function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null)
       </div>`;
 }
 async function renderMateriList(tipe){
+  window._mvScope = null;   // daftar materi biasa: navigasi detail memakai filter bab/kelas kata
   // Akun demo: semua item tampil (jumlah sama), hanya 10% pertama yang bisa dibuka; sisanya terkunci.
   const data = await loadMateri(tipe, state.level, { full: true });
   const _dm = !!(window.DEMO && window.DEMO.on());
@@ -3412,6 +3416,9 @@ window.toggleBab = (tipe, b) => {
   renderMateriList(tipe).then(h => { document.getElementById("app").innerHTML = h; window.scrollTo(0, y); });
 };
 function _mvOrder(tipe, data){
+  // Dibuka dari Silabus: Sebelum/Lanjut hanya berputar di materi jadwal hari itu, bukan daftar penuh.
+  const sc = window._mvScope;
+  if (sc && sc.tipe === tipe && sc.level === state.level) return sc.idxs.filter(i => data[i]);
   let all = data.map((_, i) => i);
   if (_isBabMode(data)) { const s = _babSel(tipe, data); if (s.length) all = all.filter(i => s.includes(data[i].bab)); }
   if (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) return all.filter(i => posHas(data[i], state.posFilter) && subHas(data[i], subCur()));
@@ -3535,7 +3542,7 @@ window.showMateri = async (tipe, idx, vno) => {
     const _kk = (Array.isArray(it.kk) ? it.kk : []).filter(Boolean);
     const _kkBtn = _kk.length ? `<button class="kk-open" onclick="openKK('${_kk.join(",")}')">📋 Perubahan Kata Kerja (${_kk.length}) — ketuk untuk lihat tabel</button>` : "";
     const _bn = data.length;
-    const _nav = `<div class="bp-nav"><button onclick="bpNav(-1)" ${idx <= 0 ? "disabled" : ""}>‹ Sebelum</button><span class="bp-cnt">${idx + 1} / ${_bn}</span><button onclick="bpNav(1)" ${idx >= _bn - 1 ? "disabled" : ""}>Lanjut ›</button></div>`;
+    const _nav = _mvNav("bunpou", idx, data);
     body = `
       <div class="kanji-detail bp-card" data-bp="1">
         ${_nav}
@@ -3550,7 +3557,7 @@ window.showMateri = async (tipe, idx, vno) => {
         <div class="bp-sec"><div class="bp-h">Rumus Bunpou</div><ul class="bp-rumus">${rumus.map(r => `<li>${_ruby(r)}</li>`).join("")}</ul>${_kk.length ? `<div class="kk-inline" data-kk="${_kk.join(",")}"></div>` : ""}${_kkBtn}</div>
         ${_bpTabel(it)}
         <div class="bp-sec"><div class="bp-h">Contoh</div>${contohHtml}</div>` : `
-        <div style="font-size:14px; margin:12px 0; line-height:1.6; text-align:left; background:rgba(255,255,255,.04); padding:14px; border-radius:10px; white-space:pre-wrap;">${_ruby(penjelasan)}</div>
+        <div class="bp-b" style="margin:12px 0; text-align:left; background:rgba(255,255,255,.04); padding:14px; border-radius:10px; white-space:pre-wrap;">${_ruby(penjelasan)}</div>
         ${_kk.length ? `<div class="bp-sec"><div class="bp-h">Perubahan Kata Kerja</div><div class="kk-inline" data-kk="${_kk.join(",")}"></div>${_kkBtn}</div>` : ""}
         ${contohHtml}`}
         <div style="margin-top:14px; text-align:center;">
@@ -4758,6 +4765,7 @@ window.silabusHafalanUlang = () => { const L = state._silabusLangkah; if (L) win
 /* Daftar materi hari ini dengan tampilan & detail yang sama seperti #kosakata/#kanji/#bunpou. */
 window.silabusMateriHtml = async (tipe, idxs) => {
   const data = await loadMateri(tipe, state.level, { full: true });
+  window._mvScope = { tipe, level: state.level, idxs: idxs.slice() };
   if (tipe === "kanji") { try { await window.KC?.ensure?.(); } catch (_) {} }
   return `${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
     <div class="search-bar"><input type="text" id="search-${tipe}" placeholder="Cari di materi hari ini..." oninput="filterMateri('${tipe}', this.value)"/></div>

@@ -95,6 +95,37 @@ for bab in range(1, 51):
         bunpou.append(dict(no=bab * 100 + i, bab=bab, tahap=TAHAP(bab), pola=pola, kata=kata, kana=kana, arti=x['arti'], asal='',
             penjelasan=penj, rumus=rumus, note=note, contoh=ex[0][0], arti_contoh=ex[0][1],
             contoh_lain=[dict(j=j, a=a) for j, a in ex[1:]], tabel=tabel, kk=[]))
+# ---------- notasi seragam: KB (kata benda), KK (kata kerja), KSい / KSな (kata sifat), Kalimat ----------
+# Tidak ada lagi N / V / ナA / イA / S dari format lama.
+def notasi(t):
+    if not isinstance(t, str): return t
+    t = re.sub(r'ナA', 'KSな', t); t = re.sub(r'イA', 'KSい', t)
+    t = re.sub(r'(?<![A-Za-z])N(\d?)(?![A-Za-z])', r'KB\1', t)
+    t = re.sub(r'(?<![A-Za-z])V(\d?)(?![A-Za-z])', r'KK\1', t)
+    t = re.sub(r'(?<![A-Za-z])S(\d)(?![A-Za-z])', r'[Kalimat \1]', t)
+    t = re.sub(r'(?<![A-Za-z])S(?=\s*か)', '[Kalimat]', t)
+    return t
+def notasi_dalam(o):
+    if isinstance(o, str): return notasi(o)
+    if isinstance(o, list): return [notasi_dalam(x) for x in o]
+    if isinstance(o, dict): return {k: notasi_dalam(v) for k, v in o.items()}
+    return o
+for b in bunpou:
+    for f in ('pola', 'kata', 'kana', 'arti', 'penjelasan', 'rumus', 'note', 'tabel'):
+        b[f] = notasi_dalam(b[f])
+
+# ---------- bab 1 あいさつ: salam & ungkapan kelas saja, tanpa pola ～てください ----------
+for b in bunpou:
+    if b['bab'] == 1 and b['pola'].startswith('あいさつ'):
+        b['pola'] = b['kata'] = b['kana'] = 'あいさつ（salam）／きょうしつの ことば（ungkapan di kelas）'
+        b['penjelasan'] = ('Salam dipakai sesuai waktu dan sesuai siapa lawan bicaramu. Ke atasan, guru, atau orang yang baru dikenal, '
+                           'pakai versi panjang (ございます／ます). Ke teman dekat, versi pendek sudah cukup. Di kelas ada beberapa ungkapan '
+                           'siap pakai untuk minta diulang atau bilang paham/tidak paham; hafalkan sebagai satu paket, tidak perlu diurai.')
+        b['rumus'] = ['Sopan: おはようございます／ありがとうございます／お疲れさまです', 'Akrab: おはよう／ありがとう／お疲れ',
+                      'Kelas: もう一度お願いします／わかりました／わかりません']
+        b['contoh_lain'] = [dict(j='はじめまして。ブディです。よろしくお願[ねが]いします。', a='Salam kenal. Saya Budi. Mohon bantuannya.'),
+                            dict(j='すみません、もう一度[いちど]お願[ねが]いします。', a='Maaf, tolong sekali lagi.'),
+                            dict(j='はい、わかりました。', a='Ya, saya mengerti.')]
 json.dump(bunpou, open(os.path.join(OUT, 'data', 'bunpou-50.json'), 'w'), ensure_ascii=False, indent=1)
 
 # ---------- kosakata ----------

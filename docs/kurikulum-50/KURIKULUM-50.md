@@ -69,8 +69,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. あいさつ（salam）／ことばの ～てください（ungkapan kelas） — Salam sehari-hari
-2. N です／N1 は N2 です — Saya N / N1 adalah N2
+1. あいさつ（salam）／きょうしつの ことば（ungkapan di kelas） — Salam sehari-hari
+2. KB です／KB1 は KB2 です — Saya KB / KB1 adalah KB2
 
 **Kanji:** 私、元気、少し、何曜日、月曜日、火曜日、もう少し、何、名前
 
@@ -91,8 +91,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N は 何ですか？ — N-nya apa?
-2. N や N など — ... dan ... dan lain-lain
+1. KB は 何ですか？ — KB-nya apa?
+2. KB や KB など — ... dan ... dan lain-lain
 3. ～とか、～とか — Misalnya ... atau ...
 
 **Kanji:** 男の人、兄、姉、弟、妹、家族、古い、有名、大切、新しい、お兄さん、お姉さん
@@ -103,9 +103,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N は？ — Kalau N? / N-nya?
-2. S か？ — Kalimat tanya ...?
-3. N も — N juga
+1. KB は？ — Kalau KB? / KB-nya?
+2.  か？ — Kalimat tanya ...?
+3. KB も — KB juga
 
 **Kanji:** 国、父、母、来る、日本、日本語、子ども、男の子、お母さん、お父さん、町
 
@@ -128,7 +128,7 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. 【tempat】から 来ました — Saya datang dari ...
-2. N1 じゃなくて N2 — Bukan N1, tapi N2
+2. KB1 じゃなくて KB2 — Bukan KB1, tapi KB2
 
 **Kanji:** 今、外、書く、学校、学生、天気、白い、くつ下、家、犬、魚
 
@@ -138,7 +138,7 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N1 と N2 — N1 dan N2
+1. KB1 と KB2 — KB1 dan KB2
 2. 【kata tanya 疑問表現】ですか？ — ... berapa / siapa / di mana?
 
 **Kanji:** 肉、飲む、近く、お茶、広い、好き、食べ物、上、下、中、水、食べる
@@ -149,8 +149,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N1 の N2 — N2 milik/dari N1
-2. この／その／あの N — N ini / itu / yang di sana
+1. KB1 の KB2 — KB2 milik/dari KB1
+2. この／その／あの KB — KB ini / itu / yang di sana
 
 **Kanji:** 天ぷら、大きい、小さい、海、店、歩く、ご飯、東京、建物、一度、多い
 
@@ -160,8 +160,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N じゃないです — Bukan N
-2. N ですね（konfirmasi 確認） — N, ya? (memastikan)
+1. KB じゃないです — Bukan KB
+2. KB ですね（konfirmasi 確認） — KB, ya? (memastikan)
 
 **Kanji:** 朝ご飯、飲み物、少ない、前、川、今日、後ろ、空、買う、会う、京都、旅行
 
@@ -181,8 +181,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. ナA-です／イA-いです — (Kondisi) ... (kata sifat)
-2. ナA-じゃないです／イA-くないです — Tidak ... (kata sifat negatif)
+1. KSな-です／KSい-いです — (Kondisi) ... (kata sifat)
+2. KSな-じゃないです／KSい-くないです — Tidak ... (kata sifat negatif)
 3. ～でしょう — Diperkirakan ... (prakiraan)
 4. ～くないですか／～じゃないですか — Apa tidak ...? (pertanyaan negatif)
 
@@ -194,11 +194,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. ナA-な N／イA-い N ですね — N yang ..., ya (kesan)
+1. KSな-な KB／KSい-い KB ですね — KB yang ..., ya (kesan)
 2. KS＋の（もの） — Yang ... (benda)
 3. KS＋さ — Tingkat ... (KS → KB)
-4. N が ほしいんですが — Saya ingin/perlu N, ...
-5. N（の中）で どれが いちばん KS ですか — Di antara (banyak), mana yang paling ...?
+4. KB が ほしいんですが — Saya ingin/perlu KB, ...
+5. KB（の中）で どれが いちばん KS ですか — Di antara (banyak), mana yang paling ...?
 
 **Kanji:** 午前、午後、立つ、歌手、英語、特別、始まる、世界中、持って来る、この間、中国語
 
@@ -208,10 +208,10 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. 【tempat】に N が あります／【tempat】に N が【jumlah】あります — Di ... ada N / ada N sebanyak ...
-2. （N は）ありません／ないです — Tidak ada N
+1. 【tempat】に KB が あります／【tempat】に KB が【jumlah】あります — Di ... ada KB / ada KB sebanyak ...
+2. （KB は）ありません／ないです — Tidak ada KB
 3. ～くて／～で、～ — ... dan ... (menyambung keterangan)
-4. ナA-ですね／イA-いですね／ナA！／イA-い！ — ... ya! / ...! (kesan)
+4. KSな-ですね／KSい-いですね／KSな！／KSい-い！ — ... ya! / ...! (kesan)
 
 **Kanji:** 今でも、生まれる、インドネシア語、風、住む、貸す、死ぬ、同じ、借りる、教える、弟さん、妹さん
 
@@ -222,9 +222,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. 【orang】は【tempat】に います／【benda】は ここ／そこ／あそこ に あります — (Orang) ada di ...
-2. N1 は N2 が KS — N1 itu N2-nya ...
-3. どんな N — N yang seperti apa?
-4. N（の中）で いちばん ～ は 何／だれ／どこ ですか — Di antara ..., yang paling ... apa/siapa/di mana?
+2. KB1 は KB2 が KS — KB1 itu KB2-nya ...
+3. どんな KB — KB yang seperti apa?
+4. KB（の中）で いちばん ～ は 何／だれ／どこ ですか — Di antara ..., yang paling ... apa/siapa/di mana?
 
 **Kanji:** 赤ちゃん、女の子、雨の日、見つかる、お子さん、いい天気、赤、色、青、黒、引く
 
@@ -234,11 +234,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N が 好きです／N は 好きじゃないです — Suka N / tidak suka N
-2. N は、ちょっと… — N agak... (menolak halus)
+1. KB が 好きです／KB は 好きじゃないです — Suka KB / tidak suka KB
+2. KB は、ちょっと… — KB agak... (menolak halus)
 3. ～そうです（様態） — Kelihatannya ...
-4. ～そうな N — N yang kelihatannya ...
-5. S1。あと、S2。 — S1. Satu lagi / juga S2.
+4. ～そうな KB — KB yang kelihatannya ...
+5. 。あと、。 — [Kalimat 1]. Satu lagi / juga [Kalimat 2].
 
 **Kanji:** 開く、使う、切る、着る、夜中、空気、台風、白黒、金色、茶色、台所、地味
 
@@ -248,11 +248,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N1 は N2 より KS／N2 より N1 の ほうが KS — N1 lebih ... daripada N2
-2. N1 と N2 と どっちが KS ですか — N1 dan N2, mana yang lebih ...?
-3. N は いちばん KS です — ... paling ...
-4. あまり ナA-じゃないです／イA-くないです（tingkatan 程度） — Tidak begitu ...
-5. S1。それに、S2。／S1。でも、S2。 — Selain itu ... / tetapi ...
+1. KB1 は KB2 より KS／KB2 より KB1 の ほうが KS — KB1 lebih ... daripada KB2
+2. KB1 と KB2 と どっちが KS ですか — KB1 dan KB2, mana yang lebih ...?
+3. KB は いちばん KS です — ... paling ...
+4. あまり KSな-じゃないです／KSい-くないです（tingkatan 程度） — Tidak begitu ...
+5. 。それに、。／。でも、。 — Selain itu ... / tetapi ...
 6. ～し、～し — Sudah ..., lagi pula ... (menyebut alasan)
 
 **Kanji:** 急に、試着室、白、雨天、入れる、鳥、自動、ひき肉、大好き、用意する、引き出し
@@ -263,8 +263,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. 【tempat】に N（は）ありますか？／N（は）ありますか？ — Di ... ada N?
-2. N の【posisi 位置】に あります／N の【posisi 位置】に います — Ada di (atas/dalam/bawah) N
+1. 【tempat】に KB（は）ありますか？／KB（は）ありますか？ — Di ... ada KB?
+2. KB の【posisi 位置】に あります／KB の【posisi 位置】に います — Ada di (atas/dalam/bawah) KB
 
 **Kanji:** 知る、都会、場所、夕日、首都、通り、注意、駅前、入口、出口、買い物する、住みやすい
 
@@ -274,13 +274,13 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N、お願いします／ください — Minta / pesan N
-2. N、【jumlah 数】お願いします／ください — Minta N sebanyak ...
-3. N に します — Pilih N / saya ambil N
-4. N で（お願いします／いいです） — Pilih ... saja
+1. KB、お願いします／ください — Minta / pesan KB
+2. KB、【jumlah 数】お願いします／ください — Minta KB sebanyak ...
+3. KB に します — Pilih KB / saya ambil KB
+4. KB で（お願いします／いいです） — Pilih ... saja
 5. Kata tanya＋でも いいです — Apa pun/siapa pun/kapan pun boleh
-6. V-ますか？ — Mau ...? / Apakah ...?
-7. Vましょうか — Mau saya ...? (menawarkan bantuan)
+6. KK-ますか？ — Mau ...? / Apakah ...?
+7. KKましょうか — Mau saya ...? (menawarkan bantuan)
 
 **Kanji:** 上り、下り、見える、大きな、小さな、食品、海外、旅館、水着、計画、長野
 
@@ -290,11 +290,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. V-たいです — Ingin ...
-2. どこか V-ます — (Pergi) ke suatu tempat
+1. KK-たいです — Ingin ...
+2. どこか KK-ます — (Pergi) ke suatu tempat
 3. 【tempat】へ 行きます — Pergi ke ...
-4. N に 行きます — Pergi ke (acara) N
-5. V-ましょう — Ayo ... / mari ...
+4. KB に 行きます — Pergi ke (acara) KB
+5. KK-ましょう — Ayo ... / mari ...
 
 **Kanji:** 楽しむ、立てる、夏休み、お土産、水族館、日帰り、旅行する、出発する、回転ずし、スキー場、ウーロン茶、一日中
 
@@ -304,11 +304,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N を V-ます — (Melakukan) ... N
-2. （N は）V-ません — Tidak ...
-3. いつも／たいてい／よく／ときどき V-ます、あまり／ぜんぜん V-ません（frekuensi 頻度） — Selalu / biasanya / sering / kadang / jarang / tidak pernah
-4. 【orang】と／【tempat】で V-ます — (Melakukan) bersama ... / di ...
-5. 【tempat】で V-ます — Melakukan ... di (tempat)
+1. KB を KK-ます — (Melakukan) ... KB
+2. （KB は）KK-ません — Tidak ...
+3. いつも／たいてい／よく／ときどき KK-ます、あまり／ぜんぜん KK-ません（frekuensi 頻度） — Selalu / biasanya / sering / kadang / jarang / tidak pernah
+4. 【orang】と／【tempat】で KK-ます — (Melakukan) bersama ... / di ...
+5. 【tempat】で KK-ます — Melakukan ... di (tempat)
 
 **Kanji:** 乗る、光る、東口、西口、南口、北口、止まる、待合室、意外に、勉強する、バス乗り場
 
@@ -331,8 +331,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. 【waktu】に／【waktu】ごろ V-ます — (Melakukan) pada jam ... / sekitar jam ...
-2. S1。それから、S2。 — S1. Kemudian S2.
+1. 【waktu】に／【waktu】ごろ KK-ます — (Melakukan) pada jam ... / sekitar jam ...
+2. 。それから、。 — [Kalimat 1]. Kemudian [Kalimat 2].
 3. (periode)に ～回 — ... kali dalam (periode)
 
 **Kanji:** 料金、早い、楽しい、歩いて、運動する、気持ちいい、半、話す、見る、毎日、土日
@@ -343,11 +343,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. V-ました／V-ませんでした — Sudah ... / tidak ... (lampau)
-2. 何も／どこにも V-ませんでした — Tidak ... apa pun / tidak ke mana pun
-3. ナA-でした／イA-かったです — (Kesan) ... (lampau)
-4. N でした — (Waktu itu) N
-5. N／ナA-じゃなかったです、イA-くなかったです — Tidak ... (lampau negatif)
+1. KK-ました／KK-ませんでした — Sudah ... / tidak ... (lampau)
+2. 何も／どこにも KK-ませんでした — Tidak ... apa pun / tidak ke mana pun
+3. KSな-でした／KSい-かったです — (Kesan) ... (lampau)
+4. KB でした — (Waktu itu) KB
+5. KB／KSな-じゃなかったです、KSい-くなかったです — Tidak ... (lampau negatif)
 
 **Kanji:** 大人、何も、送る、急ぐ、待つ、集合、本物、食事、地図、会場、広場、今週
 
@@ -357,8 +357,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vながら V — Sambil ...
-2. Vます＋方 — Cara ...
+1. KKながら KK — Sambil ...
+2. KKます＋方 — Cara ...
 
 **Kanji:** 来週、始める、食べ方、入場料、新しく、ベトナム料理、中国、洗う、空手、試合、銀行
 
@@ -369,10 +369,10 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. 【tanggal/waktu】に【tempat】で【acara】が あります — Ada acara ... pada ... di ...
-2. V-ませんか？ — Maukah ...? (mengajak)
-3. V-に 行きます — Pergi untuk ...
-4. N で も いいですか — Boleh tidak kalau ...?
-5. (tempat)へ N を Vに 行きませんか — Mau tidak pergi ke ... untuk ...?
+2. KK-ませんか？ — Maukah ...? (mengajak)
+3. KK-に 行きます — Pergi untuk ...
+4. KB で も いいですか — Boleh tidak kalau ...?
+5. (tempat)へ KB を KKに 行きませんか — Mau tidak pergi ke ... untuk ...?
 
 **Kanji:** 近所、質問、別料金、入力する、また今度、不動産屋、中古車店、自転車店、空気入れ、お引き出し、シャンプー台、クリーニング店
 
@@ -382,8 +382,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. V-てください／V-て／V-てくれる？ — Tolong ... (permintaan)
-2. Vて、Vて、Vて ください（道案内） — Silakan ... lalu ... (petunjuk arah)
+1. KK-てください／KK-て／KK-てくれる？ — Tolong ... (permintaan)
+2. KKて、KKて、KKて ください（道案内） — Silakan ... lalu ... (petunjuk arah)
 3. Tingkat kesopanan meminta tolong — Dari kasar → paling sopan
 
 **Kanji:** 時間、長さ、先に、午前中、外国人、今から、後ろのほう、習う、有料、火事、場合、手紙
@@ -394,9 +394,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vて も いいですか — Bolehkah saya ...?
-2. N、貸してください／借りてもいいですか？／いいですか？／ありますか？ — Meminjam sesuatu
-3. Vて ありがとう／すみません — Terima kasih/maaf karena sudah ...
+1. KKて も いいですか — Bolehkah saya ...?
+2. KB、貸してください／借りてもいいですか？／いいですか？／ありますか？ — Meminjam sesuatu
+3. KKて ありがとう／すみません — Terima kasih/maaf karena sudah ...
 
 **Kanji:** 中止、写真、親切、楽に、道の駅、公民館、使用する、水道工事、貸し出し、花火大会、ガス会社
 
@@ -407,9 +407,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. 丁寧形 → 普通形 — Bentuk sopan → bentuk biasa
-2. Vる＋こと — Hal berupa ... (mengubah KK jadi KB)
-3. N が＋KS／Vる＋のが＋KS — ... -nya (sifat) / suka-pandai melakukan ...
-4. N が できます／Vる こと が できます — Bisa ...
+2. KKる＋こと — Hal berupa ... (mengubah KK jadi KB)
+3. KB が＋KS／KKる＋のが＋KS — ... -nya (sifat) / suka-pandai melakukan ...
+4. KB が できます／KKる こと が できます — Bisa ...
 5. KS＋のが 好き／苦手です — Suka/tidak kuat dengan keadaan ...
 
 **Kanji:** 動きやすい、カラオケ大会、市民センター、間、行う、出る、見学、今月、来月、本日、小学校、週
@@ -422,8 +422,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 1. ～んです — (penegasan / penjelasan)
 2. ～んですか — (bertanya dengan rasa ingin tahu)
-3. Vないで ください — Tolong jangan ...
-4. Vて／Vなくて（理由） — Karena ..., ... (urutan kejadian)
+3. KKないで ください — Tolong jangan ...
+4. KKて／KKなくて（理由） — Karena ..., ... (urutan kejadian)
 5. それで — Oleh karena itu
 
 **Kanji:** 転ぶ、毎週、夕方、曜日、書道、何回、意味、上手、下手、特に、合気道
@@ -434,12 +434,12 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vて みます — Mencoba ...
-2. Vて しまいました — (Tidak sengaja) sudah ... / sudah habis ...
-3. Vちゃった／Vじゃった — (Tidak sengaja) ... (santai)
-4. Vる まで — Sampai ...
-5. Vた ところです — Baru saja ... (barusan banget)
-6. Vて みても いいですか — Boleh saya coba ...?
+1. KKて みます — Mencoba ...
+2. KKて しまいました — (Tidak sengaja) sudah ... / sudah habis ...
+3. KKちゃった／KKじゃった — (Tidak sengaja) ... (santai)
+4. KKる まで — Sampai ...
+5. KKた ところです — Baru saja ... (barusan banget)
+6. KKて みても いいですか — Boleh saya coba ...?
 
 **Kanji:** 体験教室、特にない、人、山、何人、毎月、母語、前に、下げる、薬、春、夏
 
@@ -453,7 +453,7 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 2. ～から、～ — Karena ..., ...
 3. ～かもしれません — Mungkin ...
 4. ～とき — Saat/ketika ...
-5. Vたり、Vたり します — Melakukan ... dan ... (antara lain)
+5. KKたり、KKたり します — Melakukan ... dan ... (antara lain)
 6. ～くて／～で（理由） — Karena ... (sebab ringan)
 
 **Kanji:** 秋、冬、病院、医者、送料、寒い、かぜ薬、運転する、市民病院、食後、長い
@@ -466,7 +466,7 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 1. ～なければなりません／～ないといけません — Harus ...
 2. ～なくても いいです — Tidak perlu ...
-3. Vちゃ だめ／Vじゃ だめ — Tidak boleh ... (santai)
+3. KKちゃ だめ／KKじゃ だめ — Tidak boleh ... (santai)
 4. ～なくちゃ（なりません） — Harus ... (santai)
 
 **Kanji:** 一年中、持つ、通う、社長、用事、私用、去年、先週、早く、休む、出す、半年
@@ -494,7 +494,7 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 1. あげます — Memberi (ke orang lain)
 2. もらいます — Menerima
 3. くれます — Memberi (ke saya/orang dekat saya)
-4. Vて あげます／もらいます／くれます — Memberi/menerima bantuan (aksi)
+4. KKて あげます／もらいます／くれます — Memberi/menerima bantuan (aksi)
 5. ぜひ — Pasti/sangat ingin ...
 
 **Kanji:** 飲める、写真集、説明する、注文する、持って行く、左、右、北、東、南、西、高校
@@ -506,9 +506,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. ～たいんですが、～ — Saya ingin ..., (bagaimana/apa ...?)
-2. Vる と、～ — Kalau ..., (pasti) ...
+2. KKる と、～ — Kalau ..., (pasti) ...
 3. ～か、～（間接疑問） — (pertanyaan di dalam kalimat)
-4. Vて、Vて、～ — ... lalu ... lalu ... (berurutan)
+4. KKて、KKて、～ — ... lalu ... lalu ... (berurutan)
 
 **Kanji:** 生ビール、食べられる、味、牛肉、別々、バーベキュー場、日にち、目、足、頭、口
 
@@ -520,9 +520,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 1. ～ので、～ — Karena ... (lebih sopan dari から)
 2. ～のは ～です — Yang ... adalah ...
-3. N なら／Vる なら — Kalau (soal) ...
-4. Vないで V — Melakukan ... tanpa ...
-5. N は どうですか — Kalau ... bagaimana? (usul)
+3. KB なら／KKる なら — Kalau (soal) ...
+4. KKないで KK — Melakukan ... tanpa ...
+5. KB は どうですか — Kalau ... bagaimana? (usul)
 
 **Kanji:** 試す、走る、飲みすぎる、何でも、電話する、今日中に、食べすぎる、顔、体、首、手、歌う
 
@@ -532,11 +532,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vて います — Sedang ... / sudah (dalam status) ... / rutin ...
-2. Vて から、～ — Setelah ... (selesai), baru ...
-3. Vて あります — Sudah di-... (dan masih begitu)
-4. Vて いきます — Pergi dengan ... / akan terus ...
-5. Vて きます — Pergi ... lalu kembali / datang dengan ...
+1. KKて います — Sedang ... / sudah (dalam status) ... / rutin ...
+2. KKて から、～ — Setelah ... (selesai), baru ...
+3. KKて あります — Sudah di-... (dan masih begitu)
+4. KKて いきます — Pergi dengan ... / akan terus ...
+5. KKて きます — Pergi ... lalu kembali / datang dengan ...
 
 **Kanji:** 通話、運動、屋台、世界、動画、飲食、集まる、味わう、手洗い、かけ合う、イベント会場
 
@@ -546,10 +546,10 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vる と いいです（よ） — Sebaiknya ... loh (saran ringan)
+1. KKる と いいです（よ） — Sebaiknya ... loh (saran ringan)
 2. ～た ほうが いいです／～ない ほうが いいです — Lebih baik (tidak) ...
 3. ～すぎます — Terlalu ...
-4. Vる／Vない ように して います — Berusaha (tidak) ... (kebiasaan)
+4. KKる／KKない ように して います — Berusaha (tidak) ... (kebiasaan)
 
 **Kanji:** 耳、語る、作る、正月、七夕、市長、着物、工業、建てる、広げる、乗り物、自動車
 
@@ -560,9 +560,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. 受身形 — Bentuk pasif (di-...)
-2. N は (bahan) で／から 作られます — Dibuat dari ...
-3. N に よって — Tergantung ...
-4. N に よって Vられました — Dibuat/didirikan oleh ...
+2. KB は (bahan) で／から 作られます — Dibuat dari ...
+3. KB に よって — Tergantung ...
+4. KB に よって KKられました — Dibuat/didirikan oleh ...
 
 **Kanji:** 明るい、知り合う、進学する、キリスト教、イスラム教、話、年、来年、今年、毎年、お金
 
@@ -573,9 +573,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. 意向形 — Bentuk ajakan santai (～よう)
-2. Vよう と 思っています — Berencana/berniat ... (belum pasti)
-3. Vる／Vない つもりです — Berencana (tidak) ...
-4. Vる つもり／Vる 予定／N の 予定 — Berencana / sudah dijadwalkan
+2. KKよう と 思っています — Berencana/berniat ... (belum pasti)
+3. KKる／KKない つもりです — Berencana (tidak) ...
+4. KKる つもり／KKる 予定／KB の 予定 — Berencana / sudah dijadwalkan
 5. ～と 思います — Saya pikir/menurut saya ...
 
 **Kanji:** 半分、中学校、こどもの日、音、動く、帰国、業者、時計、別の、終わる、開ける、やり方
@@ -586,11 +586,11 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vます＋そうです — Sepertinya akan ...
-2. Vて／N で、(akibat) — Karena ..., ... (sebab-akibat)
+1. KKます＋そうです — Sepertinya akan ...
+2. KKて／KB で、(akibat) — Karena ..., ... (sebab-akibat)
 3. Jawaban untuk pertanyaan negatif — はい／いいえ terbalik
-4. Vた まま — Masih dalam keadaan ... (dibiarkan)
-5. Vて いました — Dulu (pernah) ... (sekarang tidak lagi)
+4. KKた まま — Masih dalam keadaan ... (dibiarkan)
+5. KKて いました — Dulu (pernah) ... (sekarang tidak lagi)
 
 **Kanji:** コの字、私たち、思い出、電気、声、力、進む、町中、屋外、今回、早め
 
@@ -603,9 +603,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 1. ～そうです（伝聞） — Katanya / dengar-dengar ...
 2. 「～」と／って 言いました — Berkata '...' / katanya
 3. 「～」と／って 聞きました — Saya dengar (bahwa) ...
-4. Nに「～」と 伝えてください — Tolong sampaikan ke ... bahwa ...
-5. Vた ばかりです — Baru ... (belum lama)
-6. Vて＋から＋durasi＋に なります — Sudah ... (lamanya) sejak ...
+4. KBに「～」と 伝えてください — Tolong sampaikan ke ... bahwa ...
+5. KKた ばかりです — Baru ... (belum lama)
+6. KKて＋から＋durasi＋に なります — Sudah ... (lamanya) sejak ...
 
 **Kanji:** 起こる、近づく、切れる、見て回る、持ち出す、知らせる、インスタント食品、火、下りる、一つ一つ、紙、発音
 
@@ -618,8 +618,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 1. 命令形／禁止形 — Bentuk perintah kasar / larangan kasar
 2. ～か どうか — Apakah ... atau tidak
 3. ～ても／～くても／～でも（逆接） — Meskipun ..., (tetapi) ...
-4. Vる／Vない ように、～ — Agar (tidak) ...
-5. 疑問詞＋Vたら いいですか — Sebaiknya ... apa/di mana/bagaimana?
+4. KKる／KKない ように、～ — Agar (tidak) ...
+5. 疑問詞＋KKたら いいですか — Sebaiknya ... apa/di mana/bagaimana?
 
 **Kanji:** 漢字、会話、教室、画家、入館、動かす、売れる、図書館、何回も、合わせて、日本語教室
 
@@ -631,8 +631,8 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 1. 可能形 — Bentuk bisa (potensial)
 2. ～ように なります — Menjadi (bisa) ...
-3. N1 は N2 という 意味です — N1 artinya N2
-4. N1 という N2 — N2 yang bernama/disebut N1
+3. KB1 は KB2 という 意味です — KB1 artinya KB2
+4. KB1 という KB2 — KB2 yang bernama/disebut KB1
 5. Kata tanya alasan — Kenapa?
 
 **Kanji:** 物産コーナー、先生、外国語、モンゴル語、ベトナム語、店員、開店、家電、重さ、店長、暗い、電気屋
@@ -644,9 +644,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. 【tempat】に 住んでいます — Tinggal di ...
-2. Vやすい／Vにくい — Mudah ... / sulit ...
+2. KKやすい／KKにくい — Mudah ... / sulit ...
 3. Anak kalimat (名詞修飾) — KB yang ... (penjelas kata benda)
-4. N だけじゃなくて、N も — Bukan hanya ..., ... juga
+4. KB だけじゃなくて、KB も — Bukan hanya ..., ... juga
 5. ～のに／～に（いい・便利・役に立つ・使う） — Bagus/praktis/berguna/dipakai untuk ...
 6. Keterangan waktu＋に 来ました — Datang pada (saat) ...
 
@@ -659,7 +659,7 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 **Bunpou:**
 
 1. ～ても／～でも — Meskipun ... / ... pun
-2. ～く／～に V（副詞的） — Melakukan ... dengan (cara) ...
+2. ～く／～に KK（副詞的） — Melakukan ... dengan (cara) ...
 3. 可能形＋し、～し — Bisa ..., bisa juga ...
 4. なかなか～ない — Tidak kunjung ...
 
@@ -671,9 +671,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. N に「～」と 言われます／注意されます — Dibilangi/ditegur ... oleh N
-2. 迷惑の受身 — Pasif kerugian: ～を Vられました
-3. Vる ために／N の ために — Demi / untuk ...
+1. KB に「～」と 言われます／注意されます — Dibilangi/ditegur ... oleh KB
+2. 迷惑の受身 — Pasif kerugian: ～を KKられました
+3. KKる ために／KB の ために — Demi / untuk ...
 4. だけ／しか～ない — Hanya ...
 
 **Kanji:** お知らせ、大きさ、通行止、工事中、入る、電子レンジ、上着、乗車、発車する、高校生、飲み会
@@ -684,9 +684,9 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vた こと が あります — Pernah ...
+1. KKた こと が あります — Pernah ...
 2. もう／まだ — Sudah / belum / masih
-3. Vる こと に しました — Memutuskan untuk ...
+3. KKる こと に しました — Memutuskan untuk ...
 4. 可能形＋て よかったです — Syukurlah bisa ...
 5. 可能形＋なくて 残念です — Sayang sekali tidak bisa ...
 
@@ -698,12 +698,12 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 
 **Bunpou:**
 
-1. Vたり して — (misalnya) ... dan lain-lain
-2. Vて V — Melakukan ... dengan (cara) ...
+1. KKたり して — (misalnya) ... dan lain-lain
+2. KKて KK — Melakukan ... dengan (cara) ...
 3. ～ところ — Tempat (yang) ...
 4. ～後で — Setelah ...
 5. ～前に — Sebelum ...
-6. 疑問詞＋Vば いいですか — Seharusnya ... apa/bagaimana?
+6. 疑問詞＋KKば いいですか — Seharusnya ... apa/bagaimana?
 
 **Kanji:** 先ほど、生年月日、市場、名物、行き先、土地、外出、市、地元、持ち物、生産する
 
@@ -716,7 +716,7 @@ Total: 2869 kosakata · 208 pola bunpou · 576 kanji.
 1. Kata sambung そして・それで・それに・それから — Kemudian / oleh karena itu / selain itu / setelah itu
 2. ～たら — Kalau/jika ...
 3. ～が、～／～けど、～ — ..., tetapi ...
-4. Vる のが KS／Vる のを V — (Aktivitas) itu ... / lupa melakukan ...
-5. N で V — Dengan (memakai) ...
+4. KKる のが KS／KKる のを KK — (Aktivitas) itu ... / lupa melakukan ...
+5. KB で KK — Dengan (memakai) ...
 
 **Kanji:** 日時、会計、発生する、生、行事、出産、行動する、開始する、左右、手元、作品、分別する
