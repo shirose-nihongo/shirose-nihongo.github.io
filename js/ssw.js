@@ -1042,16 +1042,17 @@ const SSW = window.SSW = {
       if (!isScroll) { const im = root.querySelector("img"); if (im) im.style.width = (BOOK.z * 100) + "%"; }
       label();
     };
-    const setZ = (nz, fx, fy) => {
+    // (fx,fy) = titik di layar yang dijadikan jangkar; (toX,toY) = di mana titik konten itu harus berakhir (default sama → jari diam)
+    const setZ = (nz, fx, fy, toX = fx, toY = fy) => {
       nz = Math.min(MAXZ, Math.max(1, nz)); if (nz < 1.04) nz = 1;
-      if (nz === BOOK.z) return;
+      if (nz === BOOK.z && toX === fx && toY === fy) return;
       const t = target(fx, fy), r0 = t && t.getBoundingClientRect();
       const fxr = r0 && r0.width ? (fx - r0.left) / r0.width : 0.5, fyr = r0 && r0.height ? (fy - r0.top) / r0.height : 0.5;
       BOOK.z = nz; paint();
       if (nz === 1) { root.scrollLeft = 0; }
       if (t && r0) {
         const r1 = t.getBoundingClientRect();
-        const dx = r1.left + fxr * r1.width - fx, dy = r1.top + fyr * r1.height - fy;
+        const dx = r1.left + fxr * r1.width - toX, dy = r1.top + fyr * r1.height - toY;
         if (BOOK.z > 1) root.scrollLeft += dx;
         const vs = vScroller(); if (vs) vs.scrollTop += dy; else window.scrollBy(0, dy);
       }
@@ -1074,19 +1075,19 @@ const SSW = window.SSW = {
     const mid = (a, b) => ({ x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }), dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     let d0 = 0, z0 = 1, pinch = false, raf = 0, pend = null, lastTap = 0, tapX = 0, tapY = 0, moved = false;
     // Selama pinch/Ctrl+scroll: hanya transform scale (GPU, tanpa layout 275 halaman). Zoom asli di-commit sekali saat gesture selesai.
-    let gz = null, gx = 0, gy = 0, gRect = null, gT = 0;
+    let gz = null, gx = 0, gy = 0, gx0 = 0, gy0 = 0, gRect = null, gT = 0;
     const commit = () => {
       clearTimeout(gT); if (gz == null) return;
       const nz = gz; gz = null; gRect = null;
       root.style.transform = ""; root.style.transformOrigin = ""; root.style.willChange = "";
-      setZ(nz, gx, gy);
+      setZ(nz, gx0, gy0, gx, gy);   // titik konten di bawah jari saat awal → mendarat di bawah jari saat akhir
     };
     const preview = (nz, fx, fy) => {
       nz = Math.min(MAXZ, Math.max(1, nz)); if (nz < 1.04) nz = 1;
-      if (gz == null) { gRect = root.getBoundingClientRect(); root.style.willChange = "transform"; }
+      // titik fokus DIKUNCI di awal gesture (mengubah transform-origin saat scale≠1 membuat konten melompat)
+      if (gz == null) { gRect = root.getBoundingClientRect(); gx0 = fx; gy0 = fy; root.style.willChange = "transform"; root.style.transformOrigin = `${fx - gRect.left}px ${fy - gRect.top}px`; }
       gz = nz; gx = fx; gy = fy;
-      root.style.transformOrigin = `${fx - gRect.left}px ${fy - gRect.top}px`;
-      root.style.transform = `scale(${(nz / BOOK.z).toFixed(4)})`;
+      root.style.transform = `translate(${(fx - gx0).toFixed(1)}px,${(fy - gy0).toFixed(1)}px) scale(${(nz / BOOK.z).toFixed(4)})`;
       const v = document.getElementById("bk-zv"); if (v) v.textContent = Math.round(nz * 100) + "%";
       clearTimeout(gT); gT = setTimeout(commit, 180);
     };
