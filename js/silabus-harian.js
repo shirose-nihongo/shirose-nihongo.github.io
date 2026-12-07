@@ -79,7 +79,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261215a" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261215b" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -574,8 +574,7 @@ async function tandaiLangkah(lv, idx, kat, l) {
 let _langkahKat = null;
 async function kartuLatihan(h, kat) {
   const ids = h.materi[kat];
-  if (kat === "kanji") return (await anakKanji(ids)).map(a => ({ tipe: "kanji", card: vocabToCard(a.v) }));
-  const items = await muatItems(ids);
+  const items = await muatItems(ids);   // hanya yang ada di jadwal hari itu (tanpa kosakata turunan kanji)
   return ids.filter(id => items[id]).map(id => ({ tipe: TIPE_MATERI[kat], it: items[id], idx: +id.split("#")[1] }));
 }
 
@@ -935,7 +934,6 @@ async function susunHafalan(lv, R, idx, kat) {
     const ss = soalSederhana(kat, id, items[id], kolam, kset).filter(q => SUKA[kat].includes(q.tipe_jp));
     if (ss.length) qs.push(acak(ss)[0]);
   }
-  if (kat === "kanji") for (const a of await anakKanji(h.materi.kanji)) { const q = soalAnak(a, kolam, kset)[0]; if (q) qs.push(q); }
   return acak(qs);
 }
 
@@ -1143,13 +1141,12 @@ async function viewHafalanMenu() {
   const pos = Math.min(p.pos, R.hari.length - 1);
   const kumpul = async (idxs) => {
     const ids = idsHari(R, idxs);
-    const semua = [...ids.kosakata, ...ids.bunpo];
+    const semua = [...ids.kosakata, ...ids.kanji, ...ids.bunpo];
     const items = await muatItems(semua);
-    const anak = (await anakKanji(ids.kanji)).map(a => ({ tipe: "kanji", card: vocabToCard(a.v) }));
-    return anak.concat(semua.filter(id => items[id]).map(id => {
+    return semua.filter(id => items[id]).map(id => {
       const kat = id.startsWith("kosakata") ? "kosakata" : id.startsWith("kanji") ? "kanji" : "bunpo";
       return { tipe: TIPE_MATERI[kat], it: items[id], idx: +id.split("#")[1] };
-    }));
+    });
   };
   const h = R.hari[pos];
   const hariIdx = h && h.materi ? [pos] : (h && h.dari) || [];

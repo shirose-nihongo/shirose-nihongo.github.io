@@ -473,9 +473,9 @@
   "arti_contoh": "Saya suka bermain sepak bola."
  },
  {
-  "pola": "V[て]もいい",
-  "kata": "V[て]もいい",
-  "kana": "V[て]もいい",
+  "pola": "KK[て]もいい",
+  "kata": "KK[て]もいい",
+  "kana": "KK[て]もいい",
   "arti": "Boleh ... (meminta izin)",
   "penjelasan": "Dipakai untuk meminta atau memberi izin.",
   "rumus": [
@@ -651,9 +651,9 @@
   "arti_contoh": "Orang itu adalah Tom."
  },
  {
-  "pola": "V + にいく",
-  "kata": "V + にいく",
-  "kana": "V + にいく",
+  "pola": "KK + にいく",
+  "kata": "KK + にいく",
+  "kana": "KK + にいく",
   "arti": "Pergi untuk ... (tujuan)",
   "penjelasan": "Bentuk ます dicoret + に menyatakan tujuan perjalanan.",
   "rumus": [
@@ -1312,9 +1312,9 @@
   "arti_contoh": "Tidak usah, terima kasih."
  },
  {
-  "pola": "V + まで",
-  "kata": "V + まで",
-  "kana": "V + まで",
+  "pola": "KK + まで",
+  "kata": "KK + まで",
+  "kana": "KK + まで",
   "arti": "Sampai ... (kegiatan berlangsung)",
   "penjelasan": "〜まで: sampai kegiatan lain terjadi.",
   "rumus": [
