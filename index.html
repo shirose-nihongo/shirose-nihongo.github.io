@@ -454,6 +454,9 @@ html{overflow-x:hidden;}
   border-radius:12px; margin-bottom:12px;
 }
 .shop-char svg{width:70%; height:100%; transition:transform .25s;}
+/* Shop 100% statis: semua animasi CSS dimatikan selama halaman Shop terbuka (glow rarity, widget melayang, pet, aura).
+   Animasi karakter/senjata hanya tampil di lobby setelah item dipakai. SMIL dibekukan lewat JS (__shopHydrate). */
+body:has(.shop-layout) *, body:has(.shop-layout) *::before, body:has(.shop-layout) *::after{animation:none !important}
 @media (max-width:640px){ .shop-char{max-height:300px;} .shop-char svg{width:60%;} }
 
 .shop-info{text-align:center; margin-bottom:12px;}
@@ -5971,9 +5974,12 @@ async function renderShop(){
 
   // Thumbnail digambar malas: hanya tile yang masuk layar (ratusan SVG sekaligus = lag di HP)
   const _byId = new Map([noneItem, ...freeItems, ...items].map(it => [it.id, it]));
+  // Animasi SMIL (aura/sayap/senjata, repeatCount=indefinite) jalan di main thread tiap frame → bekukan semuanya di Shop
+  const freeze = (root) => root.querySelectorAll("svg").forEach((s) => { try { s.pauseAnimations(); } catch (e) {} });
   window.__shopHydrate = () => {
+    const lay = document.querySelector(".shop-layout"); if (lay) freeze(lay);
     const els = [...document.querySelectorAll(".shop-tile-thumb[data-tid]")]; if (!els.length) return;
-    const fill = (el) => { const it = _byId.get(el.dataset.tid); el.removeAttribute("data-tid"); if (it) el.innerHTML = thumbFor(it); };
+    const fill = (el) => { const it = _byId.get(el.dataset.tid); el.removeAttribute("data-tid"); if (it) { el.innerHTML = thumbFor(it); freeze(el); } };
     if (!("IntersectionObserver" in window)) { els.forEach(fill); return; }
     if (window.__shopIO) window.__shopIO.disconnect();
     const io = window.__shopIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.dataset.tid) fill(e.target); } }), { rootMargin: "900px 0px" });
@@ -6075,7 +6081,7 @@ let _bkT = null;
 window.shopBentuk = (k, v, live) => {
   const b = { ...getBentuk(), [k]: v }; setBentuk(b); window.__thumbCache && window.__thumbCache.clear();
   if (state.siswa) { state.siswa.karakter = state.siswa.karakter || {}; state.siswa.karakter.bentuk = getBentuk(); }
-  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "idle" }); }
+  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "idle" }); window.__shopHydrate && window.__shopHydrate(); }
   clearTimeout(_bkT); _bkT = setTimeout(() => { try { FB.setBentukKarakter && state.user && FB.setBentukKarakter(getBentuk()); } catch (e) {} }, 600);
   if (!live) renderShop().then(h => document.getElementById("app").innerHTML = h);
 };
