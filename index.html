@@ -457,6 +457,8 @@ html{overflow-x:hidden;}
 /* Shop 100% statis: semua animasi CSS dimatikan selama halaman Shop terbuka (glow rarity, widget melayang, pet, aura).
    Animasi karakter/senjata hanya tampil di lobby setelah item dipakai. SMIL dibekukan lewat JS (__shopHydrate). */
 body:has(.shop-layout) *, body:has(.shop-layout) *::before, body:has(.shop-layout) *::after{animation:none !important}
+/* Tab tersembunyi / sedang scroll → animasi CSS dijeda (js/perf.js) */
+html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-state:paused !important}
 @media (max-width:640px){ .shop-char{max-height:300px;} .shop-char svg{width:60%;} }
 
 .shop-info{text-align:center; margin-bottom:12px;}
@@ -1582,6 +1584,7 @@ body:has(.shop-layout) *, body:has(.shop-layout) *::before, body:has(.shop-layou
 <script src="./js/demo.js?v=20261212a"></script>
 <script src="./js/membership.js?v=20261212a"></script>
 <script src="./js/mobile-bar.js?v=20261212a"></script>
+<script src="./js/perf.js?v=20261213a"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
 <div class="levelup-overlay" id="levelup">
