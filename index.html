@@ -1610,7 +1610,7 @@ import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261205a";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261213a";
+import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261213b";
 import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212a";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261213a";
@@ -5932,7 +5932,7 @@ async function renderShop(){
 
   // Character with the previewed slot swapped in
   const previewEq = { ...DEFAULT_EQUIPPED, ...eq, ...(lihatBadan ? { pakaian: "shirtless" } : {}), [activeCat]: eqVal(preview) };
-  const charaSvg = renderCharacter(previewEq, skin, { hairColor, wstate: "showcase" });
+  const charaSvg = renderCharacter(previewEq, skin, { hairColor, wstate: "idle" });   // statis: animasi senjata baru jalan setelah item dipakai (bukan di Shop)
 
   const previewItem = preview === NK ? noneItem : (items.find(it => it.id === preview) || freeItems.find(it => it.id === preview));
   const isOwned = preview && (preview === NK || inv.includes(preview) || !!previewItem?.free);
@@ -5968,6 +5968,18 @@ async function renderShop(){
   // Thumbnail for each item (character SVG with just that slot populated)
   const _tc = (window.__thumbCache = window.__thumbCache || new Map());
   const thumbFor = (it) => { const ck = activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || ""); let v = _tc.get(ck); if (v === undefined) { v = renderCharacter({ ...DEFAULT_EQUIPPED, ...(activeCat === "poni" ? { rambut: body === "female" ? "fh_lurus_panjang" : "mh_cepak" } : {}), ...(lihatBadan ? { pakaian: "shirtless", otot: activeCat === "tato" ? (eq.otot || "none") : "none" } : {}), [activeCat]: eqVal(it.id) }, skin, { hairColor, wide: true, body }); if (_tc.size > 600) _tc.clear(); _tc.set(ck, v); } return v; };
+
+  // Thumbnail digambar malas: hanya tile yang masuk layar (ratusan SVG sekaligus = lag di HP)
+  const _byId = new Map([noneItem, ...freeItems, ...items].map(it => [it.id, it]));
+  window.__shopHydrate = () => {
+    const els = [...document.querySelectorAll(".shop-tile-thumb[data-tid]")]; if (!els.length) return;
+    const fill = (el) => { const it = _byId.get(el.dataset.tid); el.removeAttribute("data-tid"); if (it) el.innerHTML = thumbFor(it); };
+    if (!("IntersectionObserver" in window)) { els.forEach(fill); return; }
+    if (window.__shopIO) window.__shopIO.disconnect();
+    const io = window.__shopIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.dataset.tid) fill(e.target); } }), { rootMargin: "900px 0px" });
+    els.forEach(el => io.observe(el));
+  };
+  setTimeout(() => window.__shopHydrate && window.__shopHydrate(), 0);
 
   const bt = getBentuk();
   const slider = (k, lbl) => `<label style="display:block;margin:10px 0 2px;font-weight:700">${lbl} <small style="color:var(--gray)">(${Math.round(bt[k] * 100)}%)</small></label><input type="range" min="75" max="135" step="1" value="${Math.round(bt[k] * 100)}" style="width:100%" oninput="shopBentuk('${k}',this.value/100,true)" onchange="shopBentuk('${k}',this.value/100)"/><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray)"><span>← Kurus</span><span>Gemuk →</span></div>`;
@@ -6024,7 +6036,7 @@ async function renderShop(){
                 return `
                   <div class="shop-tile ${selected?'sel':''} ${equipped?'equipped':''} ${owned?'owned':''} ${locked?'locked':''}"
                        onclick="shopPreview('${activeCat}','${it.id}')">
-                    <div class="shop-tile-thumb">${thumbFor(it)}</div>
+                    <div class="shop-tile-thumb"${_tc.has(activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || "")) ? "" : ` data-tid="${it.id}"`}>${_tc.has(activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || "")) ? thumbFor(it) : ""}</div>
                     <div class="shop-tile-name">${it.nama}</div>
                     <div class="shop-tile-price">
                       ${equipped ? "✓ Dipakai" : it.none ? "Lepas item ini" : it.free ? "Gratis" : owned ? "Dimiliki · bisa dipakai" : locked ? `🔒 Lv ${it.unlock_lv}` : `🪙 ${it.harga.toLocaleString("id-ID")}`}
@@ -6063,7 +6075,7 @@ let _bkT = null;
 window.shopBentuk = (k, v, live) => {
   const b = { ...getBentuk(), [k]: v }; setBentuk(b); window.__thumbCache && window.__thumbCache.clear();
   if (state.siswa) { state.siswa.karakter = state.siswa.karakter || {}; state.siswa.karakter.bentuk = getBentuk(); }
-  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "showcase" }); }
+  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "idle" }); }
   clearTimeout(_bkT); _bkT = setTimeout(() => { try { FB.setBentukKarakter && state.user && FB.setBentukKarakter(getBentuk()); } catch (e) {} }, 600);
   if (!live) renderShop().then(h => document.getElementById("app").innerHTML = h);
 };

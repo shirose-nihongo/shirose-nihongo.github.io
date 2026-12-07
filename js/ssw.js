@@ -1073,7 +1073,24 @@ const SSW = window.SSW = {
     BOOK.setZ = setZ;
     const mid = (a, b) => ({ x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }), dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     let d0 = 0, z0 = 1, pinch = false, raf = 0, pend = null, lastTap = 0, tapX = 0, tapY = 0, moved = false;
-    const flush = () => { raf = 0; if (pend) { setZ(pend.z, pend.x, pend.y); pend = null; } };
+    // Selama pinch/Ctrl+scroll: hanya transform scale (GPU, tanpa layout 275 halaman). Zoom asli di-commit sekali saat gesture selesai.
+    let gz = null, gx = 0, gy = 0, gRect = null, gT = 0;
+    const commit = () => {
+      clearTimeout(gT); if (gz == null) return;
+      const nz = gz; gz = null; gRect = null;
+      root.style.transform = ""; root.style.transformOrigin = ""; root.style.willChange = "";
+      setZ(nz, gx, gy);
+    };
+    const preview = (nz, fx, fy) => {
+      nz = Math.min(MAXZ, Math.max(1, nz)); if (nz < 1.04) nz = 1;
+      if (gz == null) { gRect = root.getBoundingClientRect(); root.style.willChange = "transform"; }
+      gz = nz; gx = fx; gy = fy;
+      root.style.transformOrigin = `${fx - gRect.left}px ${fy - gRect.top}px`;
+      root.style.transform = `scale(${(nz / BOOK.z).toFixed(4)})`;
+      const v = document.getElementById("bk-zv"); if (v) v.textContent = Math.round(nz * 100) + "%";
+      clearTimeout(gT); gT = setTimeout(commit, 180);
+    };
+    const flush = () => { raf = 0; if (pend) { preview(pend.z, pend.x, pend.y); pend = null; } };
     root.addEventListener("touchstart", (e) => {
       if (e.touches.length === 2) { pinch = true; d0 = dist(e.touches[0], e.touches[1]) || 1; z0 = BOOK.z; moved = true; }
       else if (e.touches.length === 1) { moved = false; tapX = e.touches[0].clientX; tapY = e.touches[0].clientY; }
@@ -1083,14 +1100,14 @@ const SSW = window.SSW = {
       else if (e.touches.length === 1 && Math.hypot(e.touches[0].clientX - tapX, e.touches[0].clientY - tapY) > 10) moved = true;
     }, { passive: false });
     root.addEventListener("touchend", (e) => {
-      if (e.touches.length < 2) pinch = false;
+      if (e.touches.length < 2) { pinch = false; if (pend) { preview(pend.z, pend.x, pend.y); pend = null; } commit(); }
       if (e.touches.length === 0 && e.changedTouches.length === 1 && !moved) {   // ketuk 2× = zoom di titik itu / kembali pas
         const now = Date.now(), t = e.changedTouches[0];
         if (now - lastTap < 320) { lastTap = 0; setZ(BOOK.z > 1.2 ? 1 : 2.5, t.clientX, t.clientY); } else lastTap = now;
       }
     }, { passive: true });
     root.addEventListener("dblclick", (e) => { if (e.pointerType === "touch") return; setZ(BOOK.z > 1.2 ? 1 : 2.5, e.clientX, e.clientY); });
-    root.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); pend = { z: BOOK.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12), x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(flush); }, { passive: false });
+    root.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); pend = { z: (pend ? pend.z : gz != null ? gz : BOOK.z) * (e.deltaY < 0 ? 1.12 : 1 / 1.12), x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(flush); }, { passive: false });
     const bar = document.getElementById("bk-zbar");
     if (bar) bar.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.z; if (!a) return; const cx = window.innerWidth / 2, cy = window.innerHeight / 2; setZ(a === "0" ? 1 : a === "+" ? BOOK.z * 1.4 : BOOK.z / 1.4, cx, cy); });
     paint();
