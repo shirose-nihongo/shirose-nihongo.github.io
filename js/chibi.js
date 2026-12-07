@@ -199,7 +199,7 @@ function ensureCss() { if (document.getElementById("cb-css")) return; const st =
 
 export function unmount() {
   if (!C) return;
-  C.timers.forEach(clearTimeout); cancelAnimationFrame(C.raf); clearTimeout(C.sayT); clearInterval(C.platT); C.unscroll && C.unscroll();
+  C.timers.forEach(clearTimeout); cancelAnimationFrame(C.raf); clearTimeout(C.sayT); clearInterval(C.platT); clearInterval(C.calmT); C.mo && C.mo.disconnect(); C.unscroll && C.unscroll();
   window.removeEventListener("pointermove", C.mv); window.removeEventListener("pointerup", C.up); window.removeEventListener("pointercancel", C.up);
   if (C.docDown) document.removeEventListener("pointerdown", C.docDown, true);
   C.el.remove(); C = null; removeChip();
@@ -239,7 +239,15 @@ function startLife() {
   const ground = () => ({ el: null, ground: true, left: -1e4, right: 1e4, top: window.innerHeight - 6 });
   // HP/perangkat lemah atau mode hemat data → karakter diam di lantai (tanpa fisika per frame)
   const weak = (() => { try { const n = navigator; return (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) || (n.connection && n.connection.saveData); } catch (e) { return false; } })();
-  const calm = reduce() || weak;
+  // layar sentuh/HP (banyak HP melapor 8 core, jadi deteksi 'lemah' tidak cukup) → karakter diam di lantai, tanpa loop per frame
+  const touchy = (() => { try { return matchMedia("(pointer: coarse)").matches || window.innerWidth < 820; } catch (e) { return false; } })();
+  const calm = reduce() || weak || touchy;
+
+  // mode diam: bekukan animasi SMIL di SVG chibi (jalan di main thread tiap frame) — termasuk SVG baru setelah ganti ekspresi
+  if (calm) {
+    const frz = () => { if (!C) return; C.el.querySelectorAll("svg").forEach((v) => { try { if (!v.animationsPaused()) { v.setCurrentTime(0.04); v.pauseAnimations(); } } catch (e) {} }); };
+    frz(); C.mo = new MutationObserver(frz); C.mo.observe(C.el, { childList: true, subtree: true });
+  }
 
   const scan = () => {
     if (!C || document.hidden || calm) return;
@@ -307,7 +315,7 @@ function startLife() {
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     const vw = window.innerWidth;
     if (C.held) { C.raf = requestAnimationFrame(step); return; }
-    if (calm) { const g = ground(); C.y = g.top; C.on = gnd; put(); C.raf = requestAnimationFrame(step); return; }
+    if (calm) { const g = ground(); C.y = g.top; C.on = gnd; put(); if (!C.calmT) C.calmT = setInterval(() => { if (!C || C.held) return; C.y = ground().top; C.on = gnd; put(); }, 1500); return; }   // tanpa requestAnimationFrame: cukup rapikan posisi tiap 1,5 dtk (rotasi/resize)
 
     if (C.st === "stun") {
       if (t > C.stunUntil) { C.el.classList.remove("hop", "droop"); paint(C.mode === "ujian" ? "cheer" : "netral"); setSt("idle"); think = t + 800; say(pick(["Fuh, sudah lega.", "Oke lanjut!", "Aku baik-baik aja~"]), 1800); }
