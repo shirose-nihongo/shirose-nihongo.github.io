@@ -1091,7 +1091,7 @@ const SSW = window.SSW = {
       const v = document.getElementById("bk-zv"); if (v) v.textContent = Math.round(nz * 100) + "%";
       clearTimeout(gT); gT = setTimeout(commit, 180);
     };
-    const flush = () => { raf = 0; if (pend) { preview(pend.z, pend.x, pend.y); pend = null; } };
+    const flush = () => { raf = 0; if (pend) { const q = pend; pend = null; if (q.w) setZ(q.z, q.x, q.y); else preview(q.z, q.x, q.y); } };   // wheel (laptop/mouse) = zoom langsung (tidak ada layer transform raksasa → tidak berkedip); pinch sentuh = preview transform
     root.addEventListener("touchstart", (e) => {
       if (e.touches.length === 2) { pinch = true; d0 = dist(e.touches[0], e.touches[1]) || 1; z0 = BOOK.z; moved = true; }
       else if (e.touches.length === 1) { moved = false; tapX = e.touches[0].clientX; tapY = e.touches[0].clientY; }
@@ -1108,7 +1108,7 @@ const SSW = window.SSW = {
       }
     }, { passive: true });
     root.addEventListener("dblclick", (e) => { if (e.pointerType === "touch") return; setZ(BOOK.z > 1.2 ? 1 : 2.5, e.clientX, e.clientY); });
-    root.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); pend = { z: (pend ? pend.z : gz != null ? gz : BOOK.z) * (e.deltaY < 0 ? 1.12 : 1 / 1.12), x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(flush); }, { passive: false });
+    root.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); pend = { z: (pend ? pend.z : BOOK.z) * (e.deltaY < 0 ? 1.12 : 1 / 1.12), x: e.clientX, y: e.clientY, w: 1 }; if (!raf) raf = requestAnimationFrame(flush); }, { passive: false });
     const bar = document.getElementById("bk-zbar");
     if (bar) bar.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.z; if (!a) return; const cx = window.innerWidth / 2, cy = window.innerHeight / 2; setZ(a === "0" ? 1 : a === "+" ? BOOK.z * 1.4 : BOOK.z / 1.4, cx, cy); });
     paint();
