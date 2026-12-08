@@ -15,8 +15,8 @@ Resolusi setinggi mungkin (4K bila ada). Plastik injeksi molding (i01–i20): `d
 | [`fm`](fm.md) | Pabrik Makanan (飲食料品製造) | 60 | 15 | 15 |
 | [`fs`](fs.md) | Restoran (外食) | 60 | 15 | 15 |
 | [`ag`](ag.md) | Pertanian (農業) | 60 | 15 | 0 |
-| [`ac`](ac.md) | Penginapan (宿泊) | 60 | 15 | 0 |
-| [`lv`](lv.md) | Peternakan (畜産) | 60 | 15 | 0 |
+| [`ac`](ac.md) | Penginapan (宿泊) | 60 | 15 | 15 |
+| [`lv`](lv.md) | Peternakan (畜産) | 60 | 15 | 11 |
 | [`fi`](fi.md) | Perikanan (漁業) | 60 | 15 | 0 |
 | [`au`](au.md) | Otomotif / Perawatan Mobil (自動車整備) | 8 | 2 | 0 |
 | [`el`](el.md) | Perakitan Elektronik (電気電子機器組立て) | 8 | 2 | 0 |
@@ -31,5 +31,5 @@ Resolusi setinggi mungkin (4K bila ada). Plastik injeksi molding (i01–i20): `d
 | [`lg`](lg.md) | Logistik / Gudang (物流倉庫) | 60 | 15 | 0 |
 | [`rc`](rc.md) | Daur Ulang (資源循環) | 8 | 2 | 0 |
 | [`av`](av.md) | Penerbangan / Bandara (航空) | 60 | 15 | 0 |
-| [`kg`](kg.md) | Kaigo (介護) | 0 | 0 | 0 |
-| [`kn`](kn.md) | Konstruksi (建設) | 0 | 0 | 0 |
+| [`kg`](kg.md) | Kaigo (介護) | 20 | 5 | 0 |
+| [`kn`](kn.md) | Konstruksi (建設) | 20 | 5 | 0 |
