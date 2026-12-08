@@ -1032,7 +1032,7 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
     const ph = eq.poni && eq.poni !== "none" ? CATALOG.poni?.[eq.poni] : null, hi = HAIR_STYLES[eq.rambut];
     let isi = hairSvg ? hairSvg.replace(/^<g data-slot="rambut">|<\/g>$/g, "") : "";
     if (ph && ph.g === "m") {
-      const hc = opts.hairColor || (isi.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1] || undefined;
+      const hc = (isi.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1] || opts.hairColor || undefined;   // poni ikut warna rambut yang dipakai
       isi = isi.replace(/<(path|circle|rect|ellipse)\b[^>]*data-fr="1"[^>]*\/>/g, "") + ph.svg(hc);
     }
     if (isi && ((hi && hi.tex) || (ph && ph.g === "m"))) isi = hairTex(isi);
@@ -1062,7 +1062,7 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
   // Jepit & anting (slot baru)
   let jepitSvg = "", antingSvg = "", poniSvg = "";
   if (eq.jepit && eq.jepit !== "none" && CATALOG.jepit?.[eq.jepit]?.svg) jepitSvg = `<g data-slot="jepit">${CATALOG.jepit[eq.jepit].svg()}</g>`;
-  if (fem && eq.poni && eq.poni !== "none" && CATALOG.poni?.[eq.poni]?.svg && CATALOG.poni[eq.poni].g === "f") { const hc = opts.hairColor || ((hairSvg.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1]) || undefined; poniSvg = `<g data-slot="poni">${CATALOG.poni[eq.poni].svg(hc)}</g>`; }
+  if (fem && eq.poni && eq.poni !== "none" && CATALOG.poni?.[eq.poni]?.svg && CATALOG.poni[eq.poni].g === "f") { const hc = ((hairSvg.match(/fill="(#[0-9a-fA-F]{6})"/) || [])[1]) || opts.hairColor || undefined; poniSvg = `<g data-slot="poni">${CATALOG.poni[eq.poni].svg(hc)}</g>`; }   // poni ikut warna rambut yang dipakai (rambut pink/pirang tidak lagi dapat poni cokelat)
   if (eq.anting && eq.anting !== "none" && CATALOG.anting?.[eq.anting]?.svg) antingSvg = `<g data-slot="anting">${CATALOG.anting[eq.anting].svg()}</g>`;
   const skinC = (SKIN_TONES[skinKey] || SKIN_TONES.light).skin;
   if (skinC !== SKIN_TONES.light.skin) { const fix = (x) => x ? x.split("#f5d4b3").join(skinC) : x; base = fix(base); pakaianOverlay = fix(pakaianOverlay); sepatuOverlay = fix(sepatuOverlay); celanaOverlay = fix(celanaOverlay); }
