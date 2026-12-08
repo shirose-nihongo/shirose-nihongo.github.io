@@ -81,7 +81,8 @@ body{
 .hscroll > *{scroll-snap-align:start; flex:0 0 auto;}
 
 /* ===== Leaderboard: profil karakter ===== */
-.lb-tap{cursor:pointer;transition:background .12s,transform .12s;} .lb-tap:hover{background:rgba(255,255,255,.07);} .lb-tap:active{transform:scale(.99);}
+.lb-tap{cursor:pointer;} .lb-tap:active{background:rgba(255,255,255,.07);}
+body:has(.lb-list) *,body:has(.lb-list) *::before,body:has(.lb-list) *::after{animation:none !important;transition:none !important}
 .lbp-ov{position:fixed;inset:0;z-index:300;background:rgba(10,8,28,.72);display:flex;align-items:center;justify-content:center;padding:16px;animation:lbpIn .15s ease-out;}
 @keyframes lbpIn{from{opacity:0}to{opacity:1}}
 .lbp-card{position:relative;width:min(380px,100%);max-height:92vh;overflow:auto;background:linear-gradient(160deg,#3b2f78,#251c52);border:2px solid var(--border);border-radius:20px;padding:18px 16px 16px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);}
@@ -529,10 +530,10 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
   display:flex; align-items:center; gap:14px;
   padding:14px 16px; border-radius:14px;
   background:rgba(42,50,112,.4); border:1px solid var(--border);
-  transition:transform .12s;
+  content-visibility:auto; contain-intrinsic-size:auto 76px;
 }
 .lb-row.me{border-color:var(--pink); background:rgba(239,106,154,.1);}
-.lb-row:hover{transform:translateX(4px);}
+.lb-row:hover{transform:none;}
 .lb-rank{font-family:var(--font-jp); font-size:26px; font-weight:800; min-width:48px; text-align:center;}
 .lb-user{flex:1; min-width:0;}
 .lb-av{flex:none; width:46px; height:46px; border-radius:50%; overflow:hidden; background:rgba(255,255,255,.08); border:2px solid var(--border); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:22px;}
@@ -1502,7 +1503,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261204a"/>
-<link rel="stylesheet" href="./css/ssw.css?v=20261204b"/>
+<link rel="stylesheet" href="./css/ssw.css?v=20261215c"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261124h"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261126c"/>
@@ -6787,7 +6788,8 @@ async function renderLeaderboard(){
   const kind = "global";   // satu leaderboard gabungan: JLPT + JFT + SSW + mensetsu
 
   // Fetch list for the chosen kind (robust).
-  await FB.syncMyLeaderboard?.();
+  // jangan menahan tampilan: sinkron XP sendiri maksimal 2,5 detik (HP/iPhone dengan koneksi lambat tidak 'menggantung')
+  await Promise.race([Promise.resolve(FB.syncMyLeaderboard?.()).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
   const myKelas = state.siswa?.kelas || "";
   const scope = (state._lbScope || (myKelas ? "kelas" : "all")) === "kelas" && myKelas ? "kelas" : "all";
   const list = await FB.leaderboardAdvanced(kind, 20, scope === "kelas" ? myKelas : "").catch(() => []);
@@ -6846,7 +6848,9 @@ window.lbAvatar = (u) => {
     let a = u && u.av;
     if (u && u.uid === state.user?.uid) { const k = state.siswa?.karakter || {}; a = { eq: k.equipped, sk: k.skinTone, hc: k.hairColor, b: k.body || getBody(), bt: k.bentuk || getBentuk() }; }
     if (!a) return "";
-    return Chibi.chibiSvg({ equipped: a.eq, skinTone: a.sk, hairColor: a.hc, body: a.b || "male", bentuk: a.bt }, "netral").replace('viewBox="0 -52 220 376"', 'viewBox="6 -18 208 208"');
+    // statis: buang semua animasi SMIL/CSS di dalam SVG supaya 20 avatar tidak membebani HP
+    return Chibi.chibiSvg({ equipped: a.eq, skinTone: a.sk, hairColor: a.hc, body: a.b || "male", bentuk: a.bt }, "netral").replace('viewBox="0 -52 220 376"', 'viewBox="6 -18 208 208"')
+      .replace(/<animate[A-Za-z]*\b[^>]*\/>/g, "").replace(/<animate[A-Za-z]*\b[^>]*>[\s\S]*?<\/animate[A-Za-z]*>/g, "").replace(/<set\b[^>]*\/>/g, "");
   } catch (e) { return ""; }
 };
 window.lbSetList = (list) => { state._lbList = list || []; };
