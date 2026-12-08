@@ -252,7 +252,7 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261215g";
+import * as FB from "./js/firebase-sync.js?v=20261215h";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261128a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261211a";
 import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261212a";
@@ -560,7 +560,7 @@ async function renderSiswaTab(){
     <div class="panel">
       <h2>👥 Siswa <span style="color:var(--gray); font-size:14px; font-weight:400;">(${state.siswaList.length} terdaftar)</span></h2>
       ${renderDemoPanel()}
-      <div style="margin-bottom:12px;"><button class="btn" id="btn-lap-level" onclick="unduhLaporanLevel()">📊 Unduh laporan level siswa (CSV)</button> <span style="color:var(--gray); font-size:12px;">Level = XP tertinggi di satu level ÷ 1.000. Membaca data tiap siswa, tunggu sebentar.</span></div>
+      <div style="margin-bottom:12px;"><button class="btn" id="btn-lap-level" onclick="unduhLaporanLevel()">📊 Unduh laporan level siswa (CSV)</button> <span style="color:var(--gray); font-size:12px;">Level = XP total semua level ÷ 1.000. Membaca data tiap siswa, tunggu sebentar.</span></div>
       <p style="color:var(--gray); font-size:13px; margin-bottom:10px;">Akun siswa hanya dibuat di sini (pendaftaran mandiri ditutup). Klik N5–N1 untuk buka/tutup akses — dicek juga oleh Firestore Rules di server.</p>
       <details style="margin-bottom:14px; padding:12px; border:1px solid var(--pink); border-radius:10px;" ${state.siswaList.length <= 1 ? "open" : ""}>
         <summary style="cursor:pointer; font-weight:700; color:var(--pink);">➕ Buat akun baru</summary>
@@ -845,7 +845,7 @@ async function statsRingkas(s){
   ]);
   const g = Object.values(gami).filter(Boolean);
   const xp = g.reduce((a, x) => a + (x.xp || 0), 0);
-  const lvk = Math.max(1, ...g.map(x => Math.floor((Number(x.xp) || 0) / 1000) + 1));
+  const lvk = Math.floor(xp / 1000) + 1;
   const streak = Math.max(0, ...g.map(x => x.streak || 0));
   const rata = nilai.length ? Math.round(nilai.reduce((a, n) => a + (n.skor || 0), 0) / nilai.length) : null;
   const terakhir = nilai[0]?.tgl?.toDate ? nilai[0].tgl.toDate().toLocaleDateString("id-ID") : "";
@@ -957,7 +957,7 @@ window.pnAkses = async (uid, kind, arg) => {
 };
 async function _panelProfil(s){
   const gami = await FB.getSiswaGami(s.uid).catch(() => ({}));
-  const lv = Math.max(1, ...Object.values(gami).filter(Boolean).map(x => Math.floor((Number(x.xp) || 0) / 1000) + 1));
+  const lv = Math.floor(Object.values(gami).filter(Boolean).reduce((a, x) => a + (Number(x.xp) || 0), 0) / 1000) + 1;
   const k = s.karakter || {};
   let svg = "";
   try { setBody(k.body || "male"); setBentuk(k.bentuk || BENTUK_DEFAULT); svg = renderCharacter({ ...DEFAULT_EQUIPPED, ...(k.equipped || {}) }, k.skinTone || "light", { hairColor: k.hairColor, body: k.body || "male" }); } catch(e){ console.warn("avatar:", e); }
@@ -2543,7 +2543,7 @@ async function renderLaporanTab(){
     const totals = Object.values(g).filter(Boolean).reduce((acc, x) => ({
       xp: acc.xp + (x.xp||0), koin: acc.koin + (x.koin||0),
       maxStreak: Math.max(acc.maxStreak, x.streak||0),
-      maxLvl: Math.max(acc.maxLvl, (Math.floor((Number(x.xp)||0)/1000)+1)),
+      maxLvl: Math.floor((acc.xp + (x.xp||0)) / 1000) + 1,
     }), { xp:0, koin:0, maxStreak:0, maxLvl:1 });
     rows.push({ ...s, totals });
   }
