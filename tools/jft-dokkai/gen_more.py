@@ -239,7 +239,7 @@ def build(g):
         return item(R, f"{rl}いつに しますか。", fl, (dj(days[i]), di(days[i])), wrongs[:3], f"{dj(days[i])}だけ 条件に 合う.")
 
     # ---------------- F29 flyer batas beli
-    GD = [('たまご（１パック）', 'telur', 148, 238), ('牛乳（１本）', 'susu', 128, 198), ('食パン（１ふくろ）', 'roti tawar', 98, 168), ('トマト（１こ）', 'tomat', 58, 98), ('とうふ（１丁）', 'tahu', 48, 88)]
+    GD = [('たまご（１パック）', 'telur', 150, 240), ('牛乳（１本）', 'susu', 130, 200), ('食パン（１ふくろ）', 'roti tawar', 100, 170), ('トマト（１こ）', 'tomat', 60, 100), ('とうふ（１丁）', 'tahu', 50, 90)]
     def f29(R):
         it, itid, sp, np_ = R.choice(GD); lim = R.choice([1, 2, 3]); n = lim + R.randint(1, 2)
         fl = {'k': 'poster', 'c': 'red', 'h': '大 特売', 'big': f'{it}\n特価 {sp}円', 'p': f'お一人様 {lim}こ まで。（それ以上は ふだんの ねだん {np_}円です。）\n＊１日だけ！ 午前 ９時〜午後 ８時', 'rows': []}

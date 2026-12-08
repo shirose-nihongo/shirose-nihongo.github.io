@@ -222,7 +222,7 @@ def build(g):
     # ===== F10 tarif: diskon hari biasa + anak + grup
     FAC = [('動物園', 'kebun binatang'), ('水族館', 'akuarium'), ('遊園地', 'taman bermain'), ('美術館', 'museum seni'), ('プール', 'kolam renang'), ('温泉', 'pemandian air panas')]
     def f10(R):
-        fac, _ = R.choice(FAC); a = R.choice([1000, 1200, 1500, 1800, 2000]); c = a // 2; d = rdate(R); na, nk = R.choice([(1, 2), (2, 3), (2, 2), (1, 3), (3, 2)])
+        fac, _ = R.choice(FAC); a = R.choice([1000, 1200, 1600, 2000]); c = a // 2; d = rdate(R); na, nk = R.choice([(1, 2), (2, 3), (2, 2), (1, 3), (3, 2)])
         wk = d.weekday() < 5; free = min(na, nk)
         fl = {'k': 'table', 'h': f'{fac}の ご入場料金', 'th': ['区分', '料金（税込）'], 'rows': [['大人（中学生以上）', yen(a)], ['小学生', yen(c)], ['3歳以下', '無料'], ['＊', '大人 1名に つき、小学生 1名まで 無料に なります。'], ['＊', '平日（月〜金）は 全て の 料金が 1割引です。']]}
         base = na * a + (nk - free) * c; tot = int(base * (0.9 if wk else 1))
@@ -274,15 +274,15 @@ def build(g):
     H[11] = f12
 
     # ===== F13 menu: pajak (makan di tempat 10% / bawa pulang 8%) + harga makan siang
-    DISH = [('カレー', 'kari', 800), ('ラーメン', 'ramen', 750), ('ハンバーグ', 'hamburg', 1000), ('パスタ', 'pasta', 850), ('定食', 'set menu', 900), ('うどん', 'udon', 650)]
+    DISH = [('カレー', 'kari', 800), ('ラーメン', 'ramen', 700), ('ハンバーグ', 'hamburg', 1000), ('パスタ', 'pasta', 900), ('定食', 'set menu', 900), ('うどん', 'udon', 600)]
     def f13(R):
-        dsh = R.choice(DISH); h = R.choice([(11, 40), (12, 30), (13, 15), (15, 0), (16, 30), (18, 0)]); lunch = 11 <= h[0] < 14; eat = R.choice(['店内', '持ち帰り']); dr, drl = 250, 100
+        dsh = R.choice(DISH); h = R.choice([(11, 40), (12, 30), (13, 15), (15, 0), (16, 30), (18, 0)]); lunch = 11 <= h[0] < 14; eat = R.choice(['店内', '持ち帰り']); dr, drl = 300, 100
         rows = [[d[0], yen(d[2])] for d in R.sample(DISH, 4)]
         if not any(r[0] == dsh[0] for r in rows): rows[0] = [dsh[0], yen(dsh[2])]
         rows += [['ドリンク', yen(dr)]]
-        fl = {'k': 'table', 'h': 'メニュー（価格は すべて 税抜）', 'th': ['', '価格'], 'rows': rows, 'note': f'＊ランチタイム（11:00〜14:00）は ドリンクが {drl}円（税抜）に なります。\n＊消費税は 店内飲食 10%、持ち帰り 8%です。'}
-        rate = 1.10 if eat == '店内' else 1.08; pre = dsh[2] + (drl if lunch else dr); tot = round(pre * rate)
-        wr = [(round(pre * (1.08 if eat == '店内' else 1.10)), 'tarif pajak tertukar'), (pre, 'tanpa pajak'), (round((dsh[2] + (dr if lunch else drl)) * rate), 'tarif minuman terbalik'), (round((dsh[2] + dr) * rate), 'minuman harga biasa')]
+        fl = {'k': 'table', 'h': 'メニュー（価格は すべて 税抜）', 'th': ['', '価格'], 'rows': rows, 'note': f'＊ランチタイム（11:00〜14:00）は ドリンクが {drl}円（税抜）に なります。\n＊店内で 食べる ときは 消費税 10%が かかります。持ち帰りは 合計から 10%引きです（消費税は かかりません）。'}
+        rate = 1.10 if eat == '店内' else 0.90; pre = dsh[2] + (drl if lunch else dr); tot = round(pre * rate)
+        wr = [(round(pre * (0.90 if eat == '店内' else 1.10)), 'aturan 店内/持ち帰り tertukar'), (pre, 'tanpa pajak'), (round((dsh[2] + (dr if lunch else drl)) * rate), 'tarif minuman terbalik'), (round((dsh[2] + dr) * rate), 'minuman harga biasa')]
         ws = uniq([(yen(v), yeni(v), y + '.') for v, y in wr], {yen(tot)})
         if len(ws) < 3: raise ValueError
         return item(R, f"{tj(*h)}に {eat}で {dsh[0]}と ドリンクを 注文します。支払いは いくらですか。", fl, (yen(tot), yeni(tot)), ws[:3], f"({dsh[2]} + {drl if lunch else dr}) × {rate} = {tot}円.")
@@ -430,25 +430,20 @@ def build(g):
 
     # ===== F24 stiker: pajak + jam
     def f24(R):
-        f = R.choice(['お弁当', 'おすし', 'サンドイッチ', 'てんぷら']); p = R.choice([300, 400, 500, 600, 800]); t1 = R.choice([17, 18]); var = R.choice(['two', 'cut'])
+        f = R.choice(['お弁当', 'おすし', 'サンドイッチ', 'てんぷら']); p = R.choice([400, 500, 600, 800]); t1 = R.choice([17, 18]); var = R.choice(['two', 'cut'])
         if var == 'two':
-            h = R.choice([t1 - 3, t1 - 1, t1 + 1]); price = int(p * .8) if h < t1 else p // 2; lbl = f"{f}\n定価 {p}円（税抜）\n\n【シール】{t1}時までは ２割引、{t1}時から 半額\n＊レジで 消費税 10%が 加算されます。"
-            wr = [(p, 'harga normal'), (p // 2 if h < t1 else int(p * .8), 'aturan jam terbalik'), (p * 1.1, 'tanpa diskon, hanya pajak'), (price, 'tanpa pajak'), (int(p * .8 * 1.1) if h >= t1 else p // 2 * 1.1, 'aturan diskon terbalik')]
+            h = R.choice([t1 - 3, t1 - 1, t1 + 1]); price = int(p * .8) if h < t1 else p // 2; lbl = f"{f}\n定価 {p}円（税込）\n\n【シール】{t1}時までは ２割引、{t1}時から 半額"
+            wr = [(p, 'harga normal'), (p // 2 if h < t1 else int(p * .8), 'aturan jam terbalik'), (p - 100, 'dikurangi 100 yen saja'), (p - 200, 'dikurangi 200 yen saja')]
         else:
-            cut = R.choice([100, 150]) if p >= 400 else 100; h = R.choice([t1 - 2, t1 + 2]); price = p - cut if h < t1 + 1 else (p - cut) // 2
-            lbl = f"{f}\n定価 {p}円（税抜）\n\n【シール】{cut}円 引き\n＊さらに {t1 + 1}時以降は シールの 価格の 半額に なります。\n＊レジで 消費税 10%が 加算されます。"
-            wr = [(p, 'harga normal'), (p - cut, 'hanya diskon tetap'), ((p - cut) // 2 if h < t1 + 1 else p - cut, 'aturan jam terbalik'), (p // 2, 'setengah harga normal'), (price, 'tanpa pajak')]
-        tot = round(price * 1.1); ws = uniq([(yen(round(v if i == 3 or (var == 'cut' and i == 4) else v * 1.1) if False else round(v * (1 if y_ == 'tanpa pajak' else 1.1) if not isinstance(v, float) else v)), '-', y_ + '.') for i, (v, y_) in enumerate(wr)], {yen(tot)})
-        # perbaiki: nilai float sudah ber-pajak; int tanpa pajak ditampilkan apa adanya
-        ws = []; seen = {tot}
+            cut = 100; h = R.choice([t1 - 2, t1 + 2]); price = p - cut if h < t1 + 1 else (p - cut) // 2
+            lbl = f"{f}\n定価 {p}円（税込）\n\n【シール】{cut}円 引き\n＊さらに {t1 + 1}時以降は シールの 価格の 半額に なります。"
+            wr = [(p, 'harga normal'), (p - cut, 'hanya diskon tetap'), ((p - cut) // 2 if h < t1 + 1 else p - cut, 'aturan jam terbalik'), (p // 2, 'setengah harga normal'), (p - cut - 50, 'salah hitung (−50 yen)')]
+        tot = price; ws = []; seen = {tot}
         for v, y_ in wr:
             vv = round(v)
-            if y_ in ('harga normal', 'tanpa pajak', 'hanya diskon tetap'): vv = round(v)
-            elif isinstance(v, float): vv = round(v)
-            else: vv = round(v * 1.1)
             if vv not in seen and vv > 0: seen.add(vv); ws.append((yen(vv), yeni(vv), y_ + '.'))
         if len(ws) < 3: raise ValueError
-        return item(R, f"午後{h - 12}時に この {f}を 買います。レジで 支払う 金額は いくらですか。", {'k': 'label', 'p': lbl, 'c': 'red'}, (yen(tot), yeni(tot)), ws[:3], f"値引き後 {price}円 × 1.1 = {tot}円.")
+        return item(R, f"午後{h - 12}時に この {f}を 買います。レジで 支払う 金額は いくらですか。", {'k': 'label', 'p': lbl, 'c': 'red'}, (yen(tot), yeni(tot)), ws[:3], f"値引き後 {price}円 = {tot}円.")
     H[23] = f24
 
     # ===== F25 dua profil: kesamaan
@@ -514,7 +509,7 @@ def build(g):
     H[27] = f28
 
     # ===== F29 selebaran: batas beli + kupon belanja
-    GD = [('卵（1パック）', 'telur', 148, 238), ('牛乳（1本）', 'susu', 128, 198), ('食パン（1袋）', 'roti tawar', 98, 168), ('トマト（1個）', 'tomat', 58, 98), ('豆腐（1丁）', 'tahu', 48, 88), ('納豆（1パック）', 'natto', 78, 128)]
+    GD = [('卵（1パック）', 'telur', 150, 240), ('牛乳（1本）', 'susu', 130, 200), ('食パン（1袋）', 'roti tawar', 100, 170), ('トマト（1個）', 'tomat', 60, 100), ('豆腐（1丁）', 'tahu', 50, 90), ('納豆（1パック）', 'natto', 80, 130)]
     def f29(R):
         it1, it2 = R.sample(GD, 2); l1, l2 = R.randint(1, 2), R.randint(1, 3); n1, n2 = l1 + R.randint(1, 2), l2 + R.randint(0, 2); cp = R.choice([200, 300]); th = R.choice([500, 600, 700])
         fl = {'k': 'table', 'c': 'red', 'h': '本日限りの 特売', 'th': ['商品', '特価', '通常価格', '購入制限'], 'rows': [[it1[0], yen(it1[2]), yen(it1[3]), f'お一人様 {l1}点まで'], [it2[0], yen(it2[2]), yen(it2[3]), f'お一人様 {l2}点まで']], 'note': f"＊制限を 超えた 分は 通常価格です。\n＊お会計（割引前の 合計）が {th}円 以上の 場合、合計から {cp}円 引きます。"}
@@ -616,9 +611,9 @@ def build(g):
     # ===== F36 tarif listrik: bulanan
     def f36(R):
         for _ in range(60):
-            cost = [[R.randint(30, 400) / 10, R.randint(30, 400) / 10] for _ in range(3)]
+            cost = [[R.randint(3, 40) * 5, R.randint(3, 40) * 5] for _ in range(3)]
             if len({c[0] for c in cost}) == 3 and len({c[1] for c in cost}) == 3: break
-        nm = ['縦型', 'ドラム式（ヒーター）', 'ドラム式（ヒートポンプ）']; row = R.randrange(2); lab = ['強', '弱'][row]; i = R.randrange(3); h = R.choice([1, 2, 3]); days = R.choice([20, 30])
+        nm = ['縦型', 'ドラム式（ヒーター）', 'ドラム式（ヒートポンプ）']; row = R.randrange(2); lab = ['強', '弱'][row]; i = R.randrange(3); h = R.choice([1, 2, 3]); days = R.choice([10, 20])
         fl = {'k': 'table', 'c': 'orange', 'h': '洗濯乾燥機の 電気料金（1時間あたり）', 'th': ['', '①' + nm[0], '②' + nm[1], '③' + nm[2]], 'rows': [[f"{['強', '弱'][r]}モード"] + [f"{cost[k][r]}円" for k in range(3)] for r in range(2)], 'note': f'＊電気料金は 使用時間に 比例します。'}
         tot = round(cost[i][row] * h * days)
         wr = [(round(cost[i][row] * h), '1ヶ月ではなく 1日分'), (round(cost[i][1 - row] * h * days), 'mode lain'), (round(cost[(i + 1) % 3][row] * h * days), 'mesin lain'), (round(cost[i][row] * days), 'jam tidak dikalikan'), (round(cost[i][row] * h * (days + 10)), 'hari salah')]

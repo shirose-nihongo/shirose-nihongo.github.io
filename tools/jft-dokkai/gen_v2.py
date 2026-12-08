@@ -445,10 +445,17 @@ FAM = [f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15]
 
 import gen_more
 FAM += gen_more.build(globals())
+FAM_MID = list(FAM)   # tingkat SEDANG: pengecoh tetap licin, tapi 1–2 langkah saja (dipakai 9 dari 12 soal per paket)
 import gen_hard
-for _k, _f in gen_hard.build(globals()).items(): FAM[_k] = _f
+for _k, _f in gen_hard.build(globals()).items(): FAM[_k] = _f   # FAM = tingkat SULIT (berlapis); dipakai 3 dari 12 soal per paket
 import gen_extra
-FAM += gen_extra.build(globals())   # indeks 38+
+_ex = gen_extra.build(globals())   # indeks 38+ (sama untuk kedua tingkat)
+FAM += _ex; FAM_MID += _ex
+
+HARD_N = 3
+def hard_slots(n):
+    """3 dari 12 slot tiap paket memakai soal SULIT (berlapis); 9 lainnya tingkat sedang. Slot sulit digilir antar paket (jarak 4 slot)."""
+    return {(n * 5 + k * 4) % 12 for k in range(HARD_N)}
 
 # 12 slot tema TETAP (soal 39–50). Tiap Full Test punya susunan tema yang sama; isi pamfletnya beda (keluarga dirotasi per paket).
 SLOTS = [[0, 7, 19, 36],      # 39 poster/pengumuman jam, tanggal, sebab-akibat, acara, hari diskon
@@ -468,9 +475,9 @@ def build_all(upto=45):
     """Kembalikan {ft_no: [12 soal]}; seed tetap. Slot tema sama di tiap paket, keluarga dirotasi, pamflet unik (kunci = isi fl+q; fl unik per paket)."""
     R = random.Random(20261204); use = [0] * len(FAM); seen = set(); out = {}; p9 = 0
     for n in range(1, upto + 1):
-        soal = []; pk = set()
+        soal = []; pk = set(); hs = hard_slots(n)
         for si, grp in enumerate(SLOTS):
-            ok = None
+            ok = None; tbl = FAM if si in hs else FAM_MID
             for off in range(len(grp)):
                 i = grp[(n - 1 + si + off) % len(grp)]
                 for _ in range(80):
@@ -479,7 +486,7 @@ def build_all(upto=45):
                             x = f9(R, p9)
                             if x is None: break
                             p9 += 1
-                        else: x = FAM[i](R)
+                        else: x = tbl[i](R)
                     except (ValueError, AssertionError, IndexError): continue
                     key = json.dumps([x['fl'], x['q']], ensure_ascii=False); fk = json.dumps(x['fl'], ensure_ascii=False)
                     if key in seen or fk in pk: continue
@@ -491,11 +498,11 @@ def build_all(upto=45):
     return out, use
 
 if __name__ == '__main__':
-    out, use = build_all(56)
+    out, use = build_all(111)
     print('pemakaian per keluarga', dict(zip([f.__name__ for f in FAM], use)))
     if '--dry' in sys.argv: print(json.dumps(out[1][:3], ensure_ascii=False, indent=1)[:3000]); sys.exit()
     path = os.path.join(root, 'data/jft/tryout.json'); T = json.load(open(path, encoding='utf-8'))
-    peta = {f'ft{n:02d}': n for n in range(1, 46)}; peta.update({'try0': 46, 'try1': 47, 'try2': 48, 'sulit01': 49})
+    peta = {f'ft{n:02d}': n for n in range(1, 46)}; peta.update({'try0': 46, 'try1': 47, 'try2': 48, 'sulit01': 49}); peta.update({f'ft{n:02d}': n + 11 for n in range(46, 101)})   # ft46–100 = out[n+11] (sama seperti tools/jft-baru2/build.py)
     for p in T['paket']:
         if p['id'] not in peta: continue
         baru = [copy.deepcopy(x) for x in out[peta[p['id']]]]; it = iter(baru)
