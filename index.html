@@ -5985,8 +5985,16 @@ async function renderShop(){
     const fill = (el) => { const it = _byId.get(el.dataset.tid); el.removeAttribute("data-tid"); if (it) { el.innerHTML = thumbFor(it); freeze(el); } };
     if (!("IntersectionObserver" in window)) { els.forEach(fill); return; }
     if (window.__shopIO) window.__shopIO.disconnect();
-    const io = window.__shopIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.dataset.tid) fill(e.target); } }), { rootMargin: "900px 0px" });
+    const io = window.__shopIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.dataset.tid) fill(e.target); } }), { rootMargin: "2000px 0px" });
     els.forEach(el => io.observe(el));
+    // isi sisanya bertahap di latar (4 tile / 40ms) supaya saat scroll cepat tile sudah siap → tidak ada tile kosong yang "berkedip"
+    const tok = window.__shopTick = {}, queue = els.slice();
+    const tick = () => {
+      if (window.__shopTick !== tok) return;
+      for (let n = 0; n < 4 && queue.length;) { const el = queue.shift(); if (el.isConnected && el.dataset.tid) { io.unobserve(el); fill(el); n++; } }
+      if (queue.length) setTimeout(tick, 40);
+    };
+    setTimeout(tick, 250);
   };
   setTimeout(() => window.__shopHydrate && window.__shopHydrate(), 0);
 
