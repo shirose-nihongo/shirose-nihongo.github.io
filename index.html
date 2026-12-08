@@ -5978,7 +5978,7 @@ async function renderShop(){
   // Thumbnail digambar malas: hanya tile yang masuk layar (ratusan SVG sekaligus = lag di HP)
   const _byId = new Map([noneItem, ...freeItems, ...items].map(it => [it.id, it]));
   // Animasi SMIL (aura/sayap/senjata, repeatCount=indefinite) jalan di main thread tiap frame → bekukan semuanya di Shop
-  const freeze = (root) => root.querySelectorAll("svg").forEach((s) => { try { s.setCurrentTime(0.04); s.pauseAnimations(); } catch (e) {} });   // setCurrentTime: paksa SMIL menghitung pose senjata dulu, kalau tidak senjata nyangkut di posisi dasar (pojok atas)
+  const freeze = (root) => root.querySelectorAll("svg").forEach((s) => { try { if (!s.animationsPaused()) { s.setCurrentTime(0.04); s.pauseAnimations(); } } catch (e) {} });   // hanya SVG yang belum beku (setCurrentTime mahal); setCurrentTime: paksa SMIL menghitung pose senjata dulu, kalau tidak senjata nyangkut di posisi dasar (pojok atas)
   window.__shopHydrate = () => {
     const lay = document.querySelector(".shop-layout"); if (lay) freeze(lay);
     const els = [...document.querySelectorAll(".shop-tile-thumb[data-tid]")]; if (!els.length) return;
