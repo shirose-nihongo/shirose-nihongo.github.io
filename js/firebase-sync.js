@@ -966,6 +966,8 @@ export async function listWalletLogOf(uid, n = 30) {
 }
 
 /* ========== GAMI (XP / Streak per level; koin → dompet tunggal) ========== */
+/* Level karakter dihitung dari XP: 2.000 XP per level (rata). */
+const lvXp = (xp) => Math.floor((Number(xp) || 0) / 2000) + 1;
 export async function getGami(level) {
   if (!currentUser) return null;
   try {
@@ -982,6 +984,10 @@ export async function getGami(level) {
     g.koin = k !== null ? k : _koinFallback(g.koin) + _koinAntrean();
     _gamiServer[level] = { ...g };
     // Level karakter = level TERTINGGI di semua level JLPT/JFT (dulu hanya dokumen level aktif -> tampak "turun" saat pindah level)
+    if (g.level_karakter !== lvXp(g.xp)) {   // hitung ulang dari XP; simpan ke dokumen bila berbeda
+      g.level_karakter = lvXp(g.xp);
+      if (!segar && snap && snap.exists()) setDoc(doc(db, "siswa", currentUser.uid, "gami", level), { level_karakter: g.level_karakter }, { merge: true }).catch(() => {});
+    }
     g.level_level_ini = g.level_karakter || 1;
     g.level_karakter = Math.max(g.level_karakter || 1, lvMax || 1);
     _lvSet(g.level_karakter);
@@ -990,16 +996,15 @@ export async function getGami(level) {
   } catch (e) { console.warn("getGami failed:", e.message); return { xp:0, koin:_koinFallback(0) + _koinAntrean(), streak:0, level_karakter:Math.max(1, _lvGet()) }; }
 }
 // Level akun: cache 6 jam di perangkat; baca dokumen level lain hanya bila cache kedaluwarsa (hemat kuota Firestore).
-const _lvKey = () => "shirose-lvakun-" + (currentUser?.uid || "x");
+const _lvKey = () => "shirose-lvakun2-" + (currentUser?.uid || "x");
 function _lvGet() { try { return (JSON.parse(localStorage.getItem(_lvKey()) || "{}").v) || 0; } catch (e) { return 0; } }
-function _lvSet(v) { try { const o = JSON.parse(localStorage.getItem(_lvKey()) || "{}"); localStorage.setItem(_lvKey(), JSON.stringify({ v: Math.max(v || 0, o.v || 0), t: o.t || 0 })); } catch (e) {} }
+function _lvSet(v) { try { const o = JSON.parse(localStorage.getItem(_lvKey()) || "{}"); localStorage.setItem(_lvKey(), JSON.stringify({ v: v || 0, t: o.t || 0 })); } catch (e) {} }
 async function _levelAkun(aktif) {
   let o = {}; try { o = JSON.parse(localStorage.getItem(_lvKey()) || "{}"); } catch (e) {}
   if (o.t && Date.now() - o.t < 24 * 3600e3) return o.v || 0;
   const uid = currentUser.uid, lvls = WALLET_LVLS.filter(l => l !== aktif);
   const snaps = await Promise.all(lvls.map(l => getDoc(doc(db, "siswa", uid, "gami", l)).catch(() => null)));
-  let mx = 0; snaps.forEach(sn => { if (sn && sn.exists()) mx = Math.max(mx, sn.data().level_karakter || 1); });
-  mx = Math.max(mx, o.v || 0);
+  let mx = 0; snaps.forEach(sn => { if (sn && sn.exists()) mx = Math.max(mx, lvXp(sn.data().xp)); });
   try { localStorage.setItem(_lvKey(), JSON.stringify({ v: mx, t: Date.now() })); } catch (e) {}
   return mx;
 }
@@ -2393,7 +2398,7 @@ async function _lbPush(xpMap, lvVal){
       if (!_ditolak(e)) throw e;
       // XP di perangkat beda dengan server → pakai XP asli dari gami/{level}
       const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", currentUser.uid, "gami", l)).catch(() => null)));
-      const asli = {}; let lv = 1; gs.forEach((g, i) => { if (g && g.exists()) { asli[LVLS[i]] = Number(g.data().xp) || 0; lv = Math.max(lv, Number(g.data().level_karakter) || 1); } });
+      const asli = {}; let lv = 1; gs.forEach((g, i) => { if (g && g.exists()) { asli[LVLS[i]] = Number(g.data().xp) || 0; lv = Math.max(lv, lvXp(g.data().xp)); } });
       d = _lbBuild(asli, Math.min(500, lv));
       await setDoc(doc(db, "lb", currentUser.uid), d);
     }
@@ -2428,7 +2433,7 @@ export async function syncMyLeaderboard(){
   try {
     const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", currentUser.uid, "gami", l)).catch(() => null)));
     const xp = {}; let lv = 1;
-    gs.forEach((g, i) => { if (g && g.exists()){ const d = g.data(); xp[LVLS[i]] = d.xp || 0; lv = Math.max(lv, d.level_karakter || 1); } });
+    gs.forEach((g, i) => { if (g && g.exists()){ const d = g.data(); xp[LVLS[i]] = d.xp || 0; lv = Math.max(lv, lvXp(d.xp)); } });
     const d = _lbBuild(xp, lv);
     if (d.total === 0) return;
     await setDoc(doc(db, "lb", currentUser.uid), d);
@@ -2446,7 +2451,7 @@ export async function backfillLeaderboard(){
     if ((sd.role || "student") !== "student") return;
     const gs = await Promise.all(LVLS.map(l => getDoc(doc(db, "siswa", d.id, "gami", l)).catch(() => null)));
     const xp = {}; let lv = 1;
-    gs.forEach((g, i) => { if (g && g.exists()){ const x = g.data(); xp[LVLS[i]] = x.xp || 0; lv = Math.max(lv, x.level_karakter || 1); } });
+    gs.forEach((g, i) => { if (g && g.exists()){ const x = g.data(); xp[LVLS[i]] = x.xp || 0; lv = Math.max(lv, lvXp(x.xp)); } });
     const total = LVLS.reduce((t,l) => t + (xp[l]||0), 0);
     if (!total) return;
     await setDoc(doc(db, "lb", d.id), { uid: d.id, nama: sd.nama || "Anonim", kelas: sd.kelas || "", xp, total, lv, upd: Date.now() });
@@ -2725,7 +2730,7 @@ export async function saveSaveData(ui = {}) {
   const uid = currentUser.uid, gami = {};
   const snaps = await Promise.all(WALLET_LVLS.map(l => getDoc(doc(db, "siswa", uid, "gami", l)).catch(() => null)));
   let mx = 1;
-  snaps.forEach((s, i) => { if (s && s.exists()) { const d = s.data(); const lv = d.level_karakter || 1; mx = Math.max(mx, lv); gami[WALLET_LVLS[i]] = { xp: d.xp || 0, level_karakter: lv, streak: d.streak || 0 }; } });
+  snaps.forEach((s, i) => { if (s && s.exists()) { const d = s.data(); const lv = lvXp(d.xp); mx = Math.max(mx, lv); gami[WALLET_LVLS[i]] = { xp: d.xp || 0, level_karakter: lv, streak: d.streak || 0 }; } });
   const sd = currentSiswaDoc || {}, k = sd.karakter || {};
   const data = { savedAt: Date.now(), ts: serverTimestamp(), levelAkun: mx, gami,
     karakter: { equipped: k.equipped || {}, inventory: k.inventory || [], skinTone: k.skinTone || null, hairColor: k.hairColor || null, body: k.body || null, bentuk: k.bentuk || null }, ui };
