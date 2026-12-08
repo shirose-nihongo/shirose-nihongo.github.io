@@ -62,7 +62,7 @@ function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => 
 
 /* ---------- data ---------- */
 const _cache = {};
-const DATA_V = "20261214b";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
+const DATA_V = "20261215a";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
 async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + DATA_V)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
 const bank = () => dat("./data/jft/bank.json");
 const tryoutD = async () => { const d = await dat("./data/jft/tryout.json"); return d && d.paket ? d : { paket: [] }; };
@@ -367,7 +367,7 @@ async function paketSim(p) {
 
 /* ---------- skor (estimasi) ---------- */
 // JFT asli memakai skala 10–250 hasil equating (IRT). Di sini dipakai pemetaan linear bertahap:
-// 0%→10, 50%→145, 70%→200, 100%→250.
+// 0%→10, 50%→145, 70%→200, 100%→250. Persen yang dimasukkan sudah berbobot (Dokkai & Choukai 2x).
 export function skalaJft(pct) {
   const p = Math.max(0, Math.min(1, pct));
   const seg = [[0, 10], [0.5, 145], [0.7, 200], [1, 250]];
@@ -626,7 +626,10 @@ function selesaiSesi() {
   const per = {};
   J.daftar.forEach(s => { const gi = rentang(s); per[s] = { benar: gi.filter(i => bener(J.qs[i], J.ans[i])).length, total: gi.length }; });
   const benar = Object.values(per).reduce((a, x) => a + x.benar, 0), total = J.qs.length;
-  const pct = total ? benar / total : 0;
+  // Bobot nilai: Dokkai (reading) & Choukai (listening) 2x lebih besar daripada Kotoba/Bunpou/Ekspresi.
+  const BOBOT = { reading: 2, listening: 2 };
+  let wB = 0, wT = 0; Object.keys(per).forEach(k => { const w = BOBOT[k] || 1; wB += w * (per[k].total ? per[k].benar / per[k].total : 0) * per[k].total; wT += w * per[k].total; });
+  const pct = wT ? wB / wT : 0;
   const rec = { t: Date.now(), kur: 50, mode: J.mode, kode: J.kode, lv: J.lv, judul: J.judul, per, benar, total, pct, skor: J.mode === "sim" ? skalaJft(pct) : null, detik: Math.max(0, Math.round((Date.now() - J.mulai - (J.jedaTotal || 0)) / 1000)) };
   rec.review = J.qs.map((q, i) => ({ sec: q.sec, tipe: q.tipe || "mc", alt: q.alt || [], ref: q.ref || "", q: q.q, o: q.o || [], a: q.a, u: J.ans[i] ?? null, n: q.n || "", p: q.p || "", fl: q.fl || null, emo: q.emo || "", say: q.say || "", pre: q.pre || "", g: q.g || "", img: q.img || "", penjelasan: q.penjelasan || null }));
   if (J.mode !== "latihan") {
@@ -830,7 +833,7 @@ async function renderTryout() {
       <li>Dalam satu bagian kamu boleh meninjau dan mengubah jawaban. Setelah pindah ke bagian berikutnya, bagian sebelumnya <b>terkunci</b>.</li>
       <li>Bagian Listening: audio hanya dua kali putar dan tidak bisa kembali ke soal sebelumnya.</li>
       <li>Timer 60 menit terus berjalan walau halaman ditutup. Waktu habis = otomatis dikumpulkan.</li>
-      <li>Hasil: skor estimasi, benar/salah per bagian, kunci, pembahasan, dan rekomendasi belajar.</li></ul>
+      <li>Bobot nilai: Dokkai &amp; Choukai 2x lebih besar daripada Kotoba, Kanji, Bunpou, dan Ekspresi.</li><li>Hasil: skor estimasi, benar/salah per bagian, kunci, pembahasan, dan rekomendasi belajar.</li></ul>
       <div class="jft-hint">Suara: VOICEVOX:青山龍星・玄野武宏・麒ヶ島宗麟・もち子(cv 明日葉よもぎ)・後鬼・九州そら</div>
       <div class="jft-note">⚠ Soal dibuat orisinal oleh Shirose Nihongo untuk latihan. Skor adalah <b>estimasi</b>, bukan sertifikasi atau skor resmi JFT-Basic dari Japan Foundation.</div></div>
     ${his.length ? `<div class="panel" style="margin-top:12px"><h3>Riwayat tryout</h3>${his.map(h => `<div class="jft-his"><span>${new Date(h.t).toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</span><b>${h.skor ?? Math.round(h.pct * 100) + "%"}</b><small>${esc(h.judul)}</small></div>`).join("")}</div>` : ""}

@@ -429,9 +429,9 @@ def build(g):
         else: raise ValueError
         s = [x for x in spec if x[0] == n][0]; pct = 10 if s[1] is None else (20 if s[1] == c else 0)
         if s[1] is None: pct = 10
-        wr = [(f"{v}パーセント", f"{v}%", '') for v in (20, 10, 0, 40)]
-        reasons = {20: 'itu diskon kategori lain / minggu lain.', 10: 'itu diskon semua produk di minggu ke-3 (atau tak berlaku di hari ini).', 0: 'hari ini ada diskon untuk kategori tersebut.', 40: 'diskon tidak ditumpuk.'}
-        ng = [(f"{v}パーセント" if v else '割引は ありません', f"{v}%" if v else 'tidak ada diskon', reasons[v]) for v in (20, 10, 0, 40) if v != pct]
+        wr = [(f"{v}パーセント", f"{v}%", '') for v in (20, 10, 0, 50)]
+        reasons = {20: 'itu diskon kategori lain / minggu lain.', 10: 'itu diskon semua produk di minggu ke-3 (atau tak berlaku di hari ini).', 0: 'hari ini ada diskon untuk kategori tersebut.', 50: 'diskon tidak ditumpuk.'}
+        ng = [(f"{v}パーセント" if v else '割引は ありません', f"{v}%" if v else 'tidak ada diskon', reasons[v]) for v in (20, 10, 0, 50) if v != pct]
         return item(R, f"{dj(d)}に {c[0]}を 買ったら、何パーセント 割引ですか。", fl, (f"{pct}パーセント" if pct else '割引は ありません', f"{pct}%" if pct else 'tidak ada diskon'), ng, f"{dj(d)} = 第{n} {WJ[wd]}曜日 → {pct}%.")
 
     # ---------------- F38 deskripsi jual-beli

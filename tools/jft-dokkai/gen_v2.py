@@ -50,7 +50,7 @@ DEC = ['※ 参考：昨年度は「{w}」でした（今年度は 変更され�
 def item(R, q, fl, ok, ng, why):
     """ok=(jp,id); ng=[(jp,id,alasan)]; 4 opsi, posisi jawaban acak."""
     if fl.get('k') in ('poster', 'table', 'label'):
-        ex = [x.replace('{ext}', str(R.randint(100, 399))) for x in R.sample(NOISE, 2)]
+        ex = [x.replace('{ext}', str(R.randint(100, 399))) for x in R.sample(NOISE, 0)]
         dec = [w for w in ng if len(w[0]) <= 16 and not w[0].endswith(('す', 'い', 'る', 'た'))]
         if dec and R.random() < .75: ex.append(R.choice(DEC).format(w=R.choice(dec)[0]))
         R.shuffle(ex); fl = dict(fl); fl['note'] = (fl['note'] + '\n' if fl.get('note') else '') + '\n'.join(ex)
@@ -342,7 +342,7 @@ def f10(R):
 def f11(R):
     t0 = R.choice([(7, 40), (8, 5), (8, 20), (9, 10), (17, 35)]); w = R.choice([8, 10, 12]); start = R.choice([(7, 30), (8, 0), (9, 0), (17, 30)])
     cur = start[0] * 60 + start[1]; rows = []; kinds = ['各停', '急行']
-    for i in range(7):
+    for i in range(5):
         k = R.choice(kinds) if i else '各停'; dur = 32 if k == '各停' else 21
         rows.append((cur, k, cur + dur)); cur += R.choice([8, 10, 12, 15])
     now = t0[0] * 60 + t0[1]; avail = [r for r in rows if r[0] >= now + w]; late = [r for r in rows if r[0] < now + w]
@@ -451,8 +451,10 @@ for _k, _f in gen_hard.build(globals()).items(): FAM[_k] = _f   # FAM = tingkat 
 import gen_extra
 _ex = gen_extra.build(globals())   # indeks 38+ (sama untuk kedua tingkat)
 FAM += _ex; FAM_MID += _ex
+_nm = [f.__name__ for f in FAM]
+FAM_MID[_nm.index('x6')] = FAM_MID[10]; FAM_MID[_nm.index('x5')] = FAM_MID[9]   # bus+kereta & ongkir berlapis -> versi sederhana
 
-HARD_N = 3
+HARD_N = 1
 def hard_slots(n):
     """3 dari 12 slot tiap paket memakai soal SULIT (berlapis); 9 lainnya tingkat sedang. Slot sulit digilir antar paket (jarak 4 slot)."""
     return {(n * 5 + k * 4) % 12 for k in range(HARD_N)}
