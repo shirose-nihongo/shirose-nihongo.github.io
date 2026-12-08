@@ -98,7 +98,7 @@ async function tabProfil() {
   const gami = {};
   await Promise.all(buka.map(async l => { try { gami[l] = await FB.getGami(l); } catch (e) {} }));
   const g = state.gami || { xp: 0, koin: 0, level_karakter: 1, streak: 0 };
-  const xpMod = (g.xp || 0) % 2000;
+  const xpMod = (g.xp || 0) % 1000;
   const perLevel = buka.length ? `<h3 class="hub-grp">Progres per Level</h3><div class="hub-grid">${buka.map(l => { const x = gami[l] || { xp: 0, level_karakter: 1 }; return `<div class="hub-tile" style="cursor:default"><b>${l.toUpperCase()}</b><small>Lv ${x.level_karakter || 1} · ${x.xp || 0} XP</small></div>`; }).join("")}</div>` : "";
   const guruBox = FB.userIsGuru() ? `<div class="kc-guru-box" style="margin-top:14px"><div><b>🛠️ Akun ${peran()} terdaftar</b><br><small>Akses Dashboard Guru: kelola siswa, bank soal, hasil ujian, dan laporan.</small></div><a class="btn" href="./teacher.html">Buka Dashboard Guru</a></div>` : "";
   return `
@@ -108,8 +108,8 @@ async function tabProfil() {
         <h3 style="margin:0 0 2px">${esc(s.nama || "Siswa")}</h3>
         <div style="color:var(--gray); font-size:13px; margin-bottom:8px">${esc(state.user.email || "")}</div>
         <span class="hub-badge">${peran()}</span> ${s.kelas ? `<span class="hub-badge">Kelas ${esc(s.kelas)}</span>` : ""}
-        <div style="margin-top:12px; font-size:13px; color:var(--gray)">Level ${g.level_karakter || 1} · ${xpMod}/2.000 XP menuju level berikutnya</div>
-        <div class="hub-bar"><i style="width:${xpMod / 20}%"></i></div>
+        <div style="margin-top:12px; font-size:13px; color:var(--gray)">Level ${g.level_karakter || 1} · ${xpMod}/1.000 XP menuju level berikutnya</div>
+        <div class="hub-bar"><i style="width:${xpMod / 10}%"></i></div>
       </div>
     </div>
     <div class="hub-stat">

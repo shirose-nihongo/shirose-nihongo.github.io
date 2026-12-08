@@ -967,7 +967,7 @@ export async function listWalletLogOf(uid, n = 30) {
 
 /* ========== GAMI (XP / Streak per level; koin → dompet tunggal) ========== */
 /* Level karakter dihitung dari XP: 2.000 XP per level (rata). */
-const lvXp = (xp) => Math.floor((Number(xp) || 0) / 2000) + 1;
+const lvXp = (xp) => Math.floor((Number(xp) || 0) / 1000) + 1;
 export async function getGami(level) {
   if (!currentUser) return null;
   try {
@@ -1038,7 +1038,7 @@ function _terapkanAntreanXP(level, cur) {
   const px = Number((_qGet().gami || {})[level]?.xp) || 0;
   if (!px) return cur;
   cur.xp = (cur.xp || 0) + px;
-  cur.level_karakter = Math.floor(cur.xp / 2000) + 1;
+  cur.level_karakter = Math.floor(cur.xp / 1000) + 1;
   _hitungStreak(cur);
   cur.level_level_ini = cur.level_karakter; cur.level_karakter = Math.max(cur.level_karakter, _lvGet()); _lvSet(cur.level_karakter);
   return cur;
@@ -1092,7 +1092,7 @@ async function _kirimAntrean() {
     let cur = _lcGet(_gamiKey(lv));   // data server terakhir yang diketahui → tanpa baca
     if (!cur) { const snap = await getDoc(ref); cur = snap.exists() ? snap.data() : { xp:0, koin:0, streak:0, level_karakter:1 }; }
     cur = { ...cur, xp: (cur.xp || 0) + px };
-    cur.level_karakter = Math.floor(cur.xp / 2000) + 1;
+    cur.level_karakter = Math.floor(cur.xp / 1000) + 1;
     _hitungStreak(cur);
     try { await setDoc(ref, { xp: increment(px), level_karakter: cur.level_karakter, streak: cur.streak, lastDate: cur.lastDate, harian: { [_hk()]: increment(px) } }, { merge: true }); }
     catch (e) {
@@ -2161,7 +2161,7 @@ export async function assignSiswaKeKelas(uids, namaKelas) {
   await b.commit();
   return uids.length;
 }
-/* Laporan level semua siswa (guru): baca XP tiap level langsung dari Firestore, level = floor(XP/2000)+1 (tertinggi di semua level). */
+/* Laporan level semua siswa (guru): baca XP tiap level langsung dari Firestore, level = floor(XP/1000)+1 (tertinggi di semua level). */
 export async function laporanLevelSiswa(daftar) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   const lvls = WALLET_LVLS, out = [];
@@ -2768,7 +2768,7 @@ export async function restoreSaveData(d) {
     if (!WALLET_LVLS.includes(lvl) || !g || typeof g.xp !== "number") continue;
     const ref = doc(db, "siswa", uid, "gami", lvl), cur = await getDoc(ref);
     const curXp = cur.exists() ? (cur.data().xp || 0) : 0;
-    if (g.xp > curXp) { try { await setDoc(ref, { xp: g.xp, level_karakter: Math.floor(g.xp / 2000) + 1, harian: { [_hk()]: increment(g.xp - curXp) } }, { merge: true }); naik++; } catch (e) { if (!_ditolak(e)) throw e; } }
+    if (g.xp > curXp) { try { await setDoc(ref, { xp: g.xp, level_karakter: Math.floor(g.xp / 1000) + 1, harian: { [_hk()]: increment(g.xp - curXp) } }, { merge: true }); naik++; } catch (e) { if (!_ditolak(e)) throw e; } }
   }
   const k = d.karakter || {}, sd = currentSiswaDoc || {}, cur = sd.karakter || {};
   const akun = new Set(cur.gachaInv || []);

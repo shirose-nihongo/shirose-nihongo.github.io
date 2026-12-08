@@ -252,7 +252,7 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261215e";
+import * as FB from "./js/firebase-sync.js?v=20261215f";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261128a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261211a";
 import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261212a";
@@ -560,7 +560,7 @@ async function renderSiswaTab(){
     <div class="panel">
       <h2>👥 Siswa <span style="color:var(--gray); font-size:14px; font-weight:400;">(${state.siswaList.length} terdaftar)</span></h2>
       ${renderDemoPanel()}
-      <div style="margin-bottom:12px;"><button class="btn" id="btn-lap-level" onclick="unduhLaporanLevel()">📊 Unduh laporan level siswa (CSV)</button> <span style="color:var(--gray); font-size:12px;">Level = XP tertinggi di satu level ÷ 2.000. Membaca data tiap siswa, tunggu sebentar.</span></div>
+      <div style="margin-bottom:12px;"><button class="btn" id="btn-lap-level" onclick="unduhLaporanLevel()">📊 Unduh laporan level siswa (CSV)</button> <span style="color:var(--gray); font-size:12px;">Level = XP tertinggi di satu level ÷ 1.000. Membaca data tiap siswa, tunggu sebentar.</span></div>
       <p style="color:var(--gray); font-size:13px; margin-bottom:10px;">Akun siswa hanya dibuat di sini (pendaftaran mandiri ditutup). Klik N5–N1 untuk buka/tutup akses — dicek juga oleh Firestore Rules di server.</p>
       <details style="margin-bottom:14px; padding:12px; border:1px solid var(--pink); border-radius:10px;" ${state.siswaList.length <= 1 ? "open" : ""}>
         <summary style="cursor:pointer; font-weight:700; color:var(--pink);">➕ Buat akun baru</summary>
@@ -1373,7 +1373,7 @@ window.lihatGami = async (uid, nama) => {
       <tbody>
         ${["n5","n4","n3","n2","n1"].map(l => {
           const d = g[l] || {};
-          return `<tr><td>${l.toUpperCase()}</td><td>${d.xp||0}</td><td>${d.koin||0}</td><td>${Math.floor((Number(d.xp)||0)/2000)+1}</td><td>${d.streak||0}</td></tr>`;
+          return `<tr><td>${l.toUpperCase()}</td><td>${d.xp||0}</td><td>${d.koin||0}</td><td>${Math.floor((Number(d.xp)||0)/1000)+1}</td><td>${d.streak||0}</td></tr>`;
         }).join("")}
       </tbody>
     </table>
