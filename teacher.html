@@ -845,7 +845,7 @@ async function statsRingkas(s){
   ]);
   const g = Object.values(gami).filter(Boolean);
   const xp = g.reduce((a, x) => a + (x.xp || 0), 0);
-  const lvk = Math.max(1, ...g.map(x => x.level_karakter || 1));
+  const lvk = Math.max(1, ...g.map(x => Math.floor((Number(x.xp) || 0) / 1000) + 1));
   const streak = Math.max(0, ...g.map(x => x.streak || 0));
   const rata = nilai.length ? Math.round(nilai.reduce((a, n) => a + (n.skor || 0), 0) / nilai.length) : null;
   const terakhir = nilai[0]?.tgl?.toDate ? nilai[0].tgl.toDate().toLocaleDateString("id-ID") : "";
@@ -957,7 +957,7 @@ window.pnAkses = async (uid, kind, arg) => {
 };
 async function _panelProfil(s){
   const gami = await FB.getSiswaGami(s.uid).catch(() => ({}));
-  const lv = Math.max(1, ...Object.values(gami).filter(Boolean).map(x => x.level_karakter || 1));
+  const lv = Math.max(1, ...Object.values(gami).filter(Boolean).map(x => Math.floor((Number(x.xp) || 0) / 1000) + 1));
   const k = s.karakter || {};
   let svg = "";
   try { setBody(k.body || "male"); setBentuk(k.bentuk || BENTUK_DEFAULT); svg = renderCharacter({ ...DEFAULT_EQUIPPED, ...(k.equipped || {}) }, k.skinTone || "light", { hairColor: k.hairColor, body: k.body || "male" }); } catch(e){ console.warn("avatar:", e); }
@@ -2276,7 +2276,7 @@ window.studentProfile = async (uid) => {
     return `<tr>
       <td><b>${l.toUpperCase()}</b></td>
       <td>${akses?'<span style="color:var(--green);">✓ Terbuka</span>':'<span style="color:var(--gray-dim);">🔒 Kunci</span>'}</td>
-      <td>Lv ${g.level_karakter||1}</td>
+      <td>Lv ${(Math.floor((Number(g.xp)||0)/1000)+1)}</td>
       <td>${g.xp||0}</td>
       <td>${g.koin||0}</td>
       <td>${g.streak||0}</td>
@@ -2358,7 +2358,7 @@ window.studentActivity = async (uid, tab) => {
       const [gami, srs, nilai, hasil] = await Promise.all([FB.getSiswaGami(uid).catch(()=>({})), FB.getSiswaSrsAll(uid).catch(()=>({})), FB.listNilaiOf(uid, 100).catch(()=>[]), FB.listHasilJLPTOf(uid, 100).catch(()=>[])]);
       const lv = ["n5","n4","n3","n2","n1"];
       const rows = lv.map(l => { const g = gami[l] || {}, k = _kartuInfo(srs[l]), tot = Object.keys(srs[l]||{}).length;
-        return `<tr><td><b>${l.toUpperCase()}</b></td><td>${siswa.aksesLevel?.[l] ? "✓" : "🔒"}</td><td>Lv ${g.level_karakter||1} · ${g.xp||0} XP</td><td>🔥 ${g.streak||0}</td><td>${k.k[0]}/${k.k[1]}</td><td>${k.b[0]}/${k.b[1]}</td><td>${k.r[0]}/${k.r[1]}</td><td>${tot}</td><td>${_tglId(g.lastAktivitas?.seconds ? g.lastAktivitas.seconds*1000 : (typeof g.lastAktivitas === "number" ? g.lastAktivitas : Date.parse(g.lastAktivitas||"")||0))}</td></tr>`; }).join("");
+        return `<tr><td><b>${l.toUpperCase()}</b></td><td>${siswa.aksesLevel?.[l] ? "✓" : "🔒"}</td><td>Lv ${(Math.floor((Number(g.xp)||0)/1000)+1)} · ${g.xp||0} XP</td><td>🔥 ${g.streak||0}</td><td>${k.k[0]}/${k.k[1]}</td><td>${k.b[0]}/${k.b[1]}</td><td>${k.r[0]}/${k.r[1]}</td><td>${tot}</td><td>${_tglId(g.lastAktivitas?.seconds ? g.lastAktivitas.seconds*1000 : (typeof g.lastAktivitas === "number" ? g.lastAktivitas : Date.parse(g.lastAktivitas||"")||0))}</td></tr>`; }).join("");
       const jenis = {}; hasil.forEach(h => { const k = (h.lv||"?").toUpperCase() + " · " + (h.jenis||"?"); (jenis[k] = jenis[k] || []).push(h); });
       const jr = Object.entries(jenis).map(([k, a]) => { const sk = a.map(h => h.persen ?? h.skor ?? h.pct ?? null).filter(x => typeof x === "number"); return `<tr><td>${_mxEsc(k)}</td><td>${a.length}×</td><td>${sk.length ? Math.round(sk[0]) : "–"}</td><td>${sk.length ? Math.round(Math.max(...sk)) : "–"}</td><td>${_tglId(_msOf(a[0]))}</td></tr>`; }).join("") || '<tr><td colspan="5" style="color:var(--gray); text-align:center;">Belum ada ujian JLPT Center</td></tr>';
       const nr = nilai.slice(0, 15).map(n => `<tr><td>${_tglId(_msOf(n))}</td><td>${_mxEsc(n.level||n.lvl||"")} ${_mxEsc(n.tipe||n.jenis||"")}</td><td><b>${n.skor||0}</b></td><td>${n.benar||0}/${(n.benar||0)+(n.salah||0)}</td></tr>`).join("") || '<tr><td colspan="4" style="color:var(--gray); text-align:center;">Belum ada riwayat nilai</td></tr>';
@@ -2543,7 +2543,7 @@ async function renderLaporanTab(){
     const totals = Object.values(g).filter(Boolean).reduce((acc, x) => ({
       xp: acc.xp + (x.xp||0), koin: acc.koin + (x.koin||0),
       maxStreak: Math.max(acc.maxStreak, x.streak||0),
-      maxLvl: Math.max(acc.maxLvl, x.level_karakter||1),
+      maxLvl: Math.max(acc.maxLvl, (Math.floor((Number(x.xp)||0)/1000)+1)),
     }), { xp:0, koin:0, maxStreak:0, maxLvl:1 });
     rows.push({ ...s, totals });
   }
@@ -2573,7 +2573,7 @@ window.exportLaporan = async () => {
     for (const lvl of ["n5","n4","n3","n2","n1"]) {
       row[`${lvl.toUpperCase()}_XP`] = g[lvl]?.xp || 0;
       row[`${lvl.toUpperCase()}_Koin`] = g[lvl]?.koin || 0;
-      row[`${lvl.toUpperCase()}_Lv`] = g[lvl]?.level_karakter || 1;
+      row[`${lvl.toUpperCase()}_Lv`] = Math.floor((Number(g[lvl]?.xp) || 0) / 1000) + 1;
       row[`${lvl.toUpperCase()}_Streak`] = g[lvl]?.streak || 0;
       row[`${lvl.toUpperCase()}_Akses`] = s.aksesLevel?.[lvl] ? "Ya" : "Tidak";
     }
