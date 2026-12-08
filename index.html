@@ -537,7 +537,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 .lb-rank{font-family:var(--font-jp); font-size:26px; font-weight:800; min-width:48px; text-align:center;}
 .lb-user{flex:1; min-width:0;}
 .lb-av{flex:none; width:46px; height:46px; border-radius:50%; overflow:hidden; background:rgba(255,255,255,.08); border:2px solid var(--border); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:22px;}
-.lb-av svg{width:100%; height:100%; display:block;}
+.lb-av svg,.lb-av img{width:100%; height:100%; display:block;}
 .lb-name{font-weight:800; font-size:15px; color:var(--white); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .lb-meta{font-size:11px; color:var(--gray); margin-top:2px;}
 .lb-score{text-align:right; min-width:80px;}
@@ -1585,7 +1585,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 <script src="./js/demo.js?v=20261212a"></script>
 <script src="./js/membership.js?v=20261212a"></script>
 <script src="./js/mobile-bar.js?v=20261212a"></script>
-<script src="./js/perf.js?v=20261213b"></script>
+<script src="./js/perf.js?v=20261215a"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
 <div class="levelup-overlay" id="levelup">
@@ -6806,7 +6806,7 @@ async function renderLeaderboard(){
     return `
       <div class="lb-row lb-tap ${isMe?'me':''}" onclick="lbProfil('${u.uid}')" role="button" tabindex="0" title="Lihat karakter">
         <div class="lb-rank" style="color:${rankColor};">#${i+1}</div>
-        <span class="lb-av">${window.lbAvatar(u) || "👤"}</span>
+        <span class="lb-av" data-lbi="${i}">👤</span>
         <div class="lb-user">
           <div class="lb-name">${_escapeHtml(u.nama)}${isMe?' <span style="color:var(--pink); font-size:11px;">(Kamu)</span>':''}</div>
           <div class="lb-meta">${u.kelas?`${_escapeHtml(u.kelas)} · `:''}${_escapeHtml(u.meta||'')}</div>
@@ -6816,6 +6816,15 @@ async function renderLeaderboard(){
     `;
   };
 
+  // Avatar diisi bertahap setelah daftar tampil (3 per giliran) supaya halaman langsung bisa dibuka & di-scroll, terutama di HP/iPhone.
+  clearTimeout(window.__lbFill);
+  const _isiAvatar = () => {
+    const ph = [...document.querySelectorAll(".lb-av[data-lbi]")]; if (!ph.length) return;
+    const vh = innerHeight; ph.sort((x, y) => Math.abs(x.getBoundingClientRect().top - vh / 2) - Math.abs(y.getBoundingClientRect().top - vh / 2));
+    ph.slice(0, 3).forEach(el => { const u = (state._lbList || [])[+el.dataset.lbi]; const h = u && window.lbAvatar(u); if (h) el.innerHTML = h; el.removeAttribute("data-lbi"); });
+    window.__lbFill = setTimeout(_isiAvatar, 60);
+  };
+  window.__lbFill = setTimeout(_isiAvatar, 80);
   return `
     <div class="panel">
       <h2>🏆 Leaderboard</h2>
@@ -6848,9 +6857,11 @@ window.lbAvatar = (u) => {
     let a = u && u.av;
     if (u && u.uid === state.user?.uid) { const k = state.siswa?.karakter || {}; a = { eq: k.equipped, sk: k.skinTone, hc: k.hairColor, b: k.body || getBody(), bt: k.bentuk || getBentuk() }; }
     if (!a) return "";
-    // statis: buang semua animasi SMIL/CSS di dalam SVG supaya 20 avatar tidak membebani HP
-    return Chibi.chibiSvg({ equipped: a.eq, skinTone: a.sk, hairColor: a.hc, body: a.b || "male", bentuk: a.bt }, "netral").replace('viewBox="0 -52 220 376"', 'viewBox="6 -18 208 208"')
+    // Avatar jadi <img> (gambar statis): browser merender SVG sekali di luar DOM, tanpa ~250 node per avatar & tanpa animasi
+    let svg = Chibi.chibiSvg({ equipped: a.eq, skinTone: a.sk, hairColor: a.hc, body: a.b || "male", bentuk: a.bt }, "netral").replace('viewBox="0 -52 220 376"', 'viewBox="6 -18 208 208"')
       .replace(/<animate[A-Za-z]*\b[^>]*\/>/g, "").replace(/<animate[A-Za-z]*\b[^>]*>[\s\S]*?<\/animate[A-Za-z]*>/g, "").replace(/<set\b[^>]*\/>/g, "");
+    if (!/xmlns=/.test(svg.slice(0, 200))) svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"');
+    return `<img alt="" width="46" height="46" decoding="async" draggable="false" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
   } catch (e) { return ""; }
 };
 window.lbSetList = (list) => { state._lbList = list || []; };
