@@ -2559,7 +2559,7 @@ export async function leaderboardAdvanced(kind = "global", topN = 20, kelas = ""
   if (me) { const r = all.find(x => x.uid === me), av = _avMine(); if (r && !r.a && av) r.a = av; }
   const result = all
     .filter(r => !kelas || r.k === kelas)
-    .map(r => ({ uid: r.uid, nama: r.n || "Anonim", kelas: r.k || "", score: Number(r.t) || 0, meta: "Lv " + (r.lv || 1),
+    .map(r => ({ uid: r.uid, nama: r.n || "Anonim", kelas: r.k || "", score: Number(r.t) || 0, meta: "Lv " + lvXp(Math.max(0, ...Object.values(r.x || {}).map(Number))),
       av: r.a ? { eq: r.a.e || {}, sk: r.a.s, hc: r.a.h || undefined, b: r.a.b || "male", bt: r.a.t || undefined } : null }))
     .filter(r => r.score > 0 && !isDemoKelas(r.kelas))
     .sort((a, b) => b.score - a.score)
