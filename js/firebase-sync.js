@@ -2161,6 +2161,22 @@ export async function assignSiswaKeKelas(uids, namaKelas) {
   await b.commit();
   return uids.length;
 }
+/* Laporan level semua siswa (guru): baca XP tiap level langsung dari Firestore, level = floor(XP/2000)+1 (tertinggi di semua level). */
+export async function laporanLevelSiswa(daftar) {
+  if (!userIsGuru()) throw new Error("Hanya guru");
+  const lvls = WALLET_LVLS, out = [];
+  for (let i = 0; i < daftar.length; i += 8) {
+    const grup = daftar.slice(i, i + 8);
+    const hasil = await Promise.all(grup.map(async (sw) => {
+      const snaps = await Promise.all(lvls.map(l => getDoc(doc(db, "siswa", sw.uid, "gami", l)).catch(() => null)));
+      const xp = {}; let mx = 0, tot = 0;
+      snaps.forEach((sn, k) => { const v = sn && sn.exists() ? Number(sn.data().xp) || 0 : 0; xp[lvls[k]] = v; mx = Math.max(mx, v); tot += v; });
+      return { uid: sw.uid, nama: sw.nama || "", email: sw.email || "", kelas: sw.kelas || "", xp, xpTertinggi: mx, xpTotal: tot, level: lvXp(mx) };
+    }));
+    out.push(...hasil);
+  }
+  return out.sort((a, b) => b.level - a.level || b.xpTertinggi - a.xpTertinggi);
+}
 export async function getSiswaGami(uid) {
   if (!userIsGuru() && uid !== currentUser?.uid) throw new Error("Tidak diizinkan");
   const lain = _guruLihatOrangLain(uid), key = "gami:" + uid;

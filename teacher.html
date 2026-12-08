@@ -252,7 +252,7 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261215c";
+import * as FB from "./js/firebase-sync.js?v=20261215d";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261128a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261211a";
 import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261212a";
@@ -560,6 +560,7 @@ async function renderSiswaTab(){
     <div class="panel">
       <h2>👥 Siswa <span style="color:var(--gray); font-size:14px; font-weight:400;">(${state.siswaList.length} terdaftar)</span></h2>
       ${renderDemoPanel()}
+      <div style="margin-bottom:12px;"><button class="btn" id="btn-lap-level" onclick="unduhLaporanLevel()">📊 Unduh laporan level siswa (CSV)</button> <span style="color:var(--gray); font-size:12px;">Level = XP tertinggi di satu level ÷ 2.000. Membaca data tiap siswa, tunggu sebentar.</span></div>
       <p style="color:var(--gray); font-size:13px; margin-bottom:10px;">Akun siswa hanya dibuat di sini (pendaftaran mandiri ditutup). Klik N5–N1 untuk buka/tutup akses — dicek juga oleh Firestore Rules di server.</p>
       <details style="margin-bottom:14px; padding:12px; border:1px solid var(--pink); border-radius:10px;" ${state.siswaList.length <= 1 ? "open" : ""}>
         <summary style="cursor:pointer; font-weight:700; color:var(--pink);">➕ Buat akun baru</summary>
@@ -1347,6 +1348,21 @@ window.updateKelas = async (uid, kls) => {
   const sl = state.siswaList.find(x => x.uid === uid);
   if (sl) sl.kelas = (kls || "").trim();
   toast("Kelas disimpan");
+};
+window.unduhLaporanLevel = async () => {
+  const b = document.getElementById("btn-lap-level"); if (b) { b.disabled = true; b.textContent = "⏳ Menghitung..."; }
+  try {
+    const sl = (state.siswaList || []).filter(x => (x.role || "student") === "student");
+    const r = await FB.laporanLevelSiswa(sl);
+    const kol = Object.keys(r[0] ? r[0].xp : {});
+    const esc = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const csv = [["Nama", "Email", "Kelas", "Level", "XP tertinggi", "XP total", ...kol.map(k => "XP " + k.toUpperCase())].map(esc).join(",")]
+      .concat(r.map(x => [x.nama, x.email, x.kelas, x.level, x.xpTertinggi, x.xpTotal, ...kol.map(k => x.xp[k])].map(esc).join(","))).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = "laporan-level-siswa.csv"; a.click();
+    const dist = {}; r.forEach(x => dist[x.level] = (dist[x.level] || 0) + 1);
+    toast(`Laporan ${r.length} siswa diunduh. Sebaran level: ` + Object.keys(dist).sort((p, q) => p - q).map(k => `Lv${k}: ${dist[k]}`).join(", "));
+  } catch (e) { toast("Gagal: " + (e.message || e)); }
+  if (b) { b.disabled = false; b.textContent = "📊 Unduh laporan level siswa (CSV)"; }
 };
 window.lihatGami = async (uid, nama) => {
   const g = await FB.getSiswaGami(uid);
