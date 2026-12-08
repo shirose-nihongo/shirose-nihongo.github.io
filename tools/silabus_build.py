@@ -82,7 +82,7 @@ def materi(lv):
     """Kembalikan daftar (kosakata, kanji, bunpo) berurutan, tiap item punya id."""
     if lv == "jft":
         kos, kan, bun = [], [], []
-        for b in ("ir0", "ir1", "ir2"):
+        for b in ("ir0",):
             for i, x in enumerate(load(f"kosakata-{b}.json")):
                 kos.append({"id": f"kosakata-{b}#{i}", "w": x["kata"], "bab": f"{b}-{x.get('bab', 0)}"})
             for i, x in enumerate(load(f"kanji-{b}.json")):
@@ -127,10 +127,26 @@ def susun_kosakata(kos, kan_hari, n_hari):
     return hasil
 
 
+def posisi_bab(items):
+    """JFT: posisi tiap item di kurikulum (0..1) menurut babnya: bab b, urutan r dari n → (b-1 + r/n)/50.
+    Semua kategori memakai skala yang sama, jadi hari ke-x selalu berisi bab yang sama untuk kosakata, kanji & bunpo."""
+    babs = [int(x["bab"].split("-")[1]) for x in items]
+    n_bab = max(babs)
+    per = {}
+    for b in babs: per[b] = per.get(b, 0) + 1
+    seen, out = {}, []
+    for b in babs:
+        r = seen.get(b, 0); seen[b] = r + 1
+        out.append((b - 1 + r / per[b]) / n_bab)
+    return out, babs
+
+
 def bangun(lv, tempo):
     kos, kan, bun = materi(lv)
     k_rate, j_rate, b_rate = tempo
     n_hari = max(math.ceil(len(kos) / k_rate), math.ceil(len(kan) / j_rate), math.ceil(len(bun) / b_rate))
+    if lv == "jft":
+        return bangun_bab(lv, tempo, kos, kan, bun, n_hari)
 
     # Kanji diselesaikan di 80% awal (tanpa melewati tempo kanji) supaya kosakata berkanji
     # lebih sering datang setelah kanjinya diajarkan.
@@ -148,6 +164,41 @@ def bangun(lv, tempo):
     for i, d in enumerate(bun_d):
         belajar[d]["bunpo"].append(bun[i]["id"])
 
+    return susun_hari(lv, tempo, belajar, n_hari, kos, kan, bun)
+
+
+def bangun_bab(lv, tempo, kos, kan, bun, n_hari):
+    """JFT 50 bab: hari mengikuti urutan bab (kosakata, kata kanji, bunpo bab yang sama di hari yang sama).
+    Kata kanji tidak pernah dijadwalkan sebelum kata itu muncul di kosakata."""
+    pk, bk = posisi_bab(kos)
+    pj, bj = posisi_bab(kan)
+    pb, bb = posisi_bab(bun)
+    bersih = lambda w: re.sub(r"[（(][^）)]*[）)]", "", w.split("／")[0]).strip()
+    pos_kata = {}
+    for x, t in zip(kos, pk): pos_kata.setdefault(bersih(x["w"]), t)
+    pj = [max(t, pos_kata.get(x["w"], 0)) for x, t in zip(kan, pj)]
+    # kata kanji yang dimundurkan: urutkan ulang supaya urutan tetap naik
+    o = sorted(range(len(kan)), key=lambda i: (pj[i], i))
+    kan, pj, bj = [kan[i] for i in o], [pj[i] for i in o], [bj[i] for i in o]
+    hari_ke = lambda t: min(n_hari - 1, int(t * n_hari))
+    belajar = [{"kosakata": [], "kanji": [], "bunpo": []} for _ in range(n_hari)]
+    for x, t in zip(kos, pk): belajar[hari_ke(t)]["kosakata"].append(x["id"])
+    for x, t in zip(kan, pj): belajar[hari_ke(t)]["kanji"].append(x["id"])
+    for x, t in zip(bun, pb): belajar[hari_ke(t)]["bunpo"].append(x["id"])
+    s = susun_hari(lv, tempo, belajar, n_hari, kos, kan, bun)
+    # dipakai web untuk membagi ulang saat siswa memilih tempo lain (js/silabus-harian.js bangunRencana)
+    s["posisi"] = {"kosakata": [round(t, 5) for t in pk], "kanji": [round(t, 5) for t in pj], "bunpo": [round(t, 5) for t in pb]}
+    s["bab_item"] = {"kosakata": bk, "kanji": bj, "bunpo": bb}
+    bab_id = {x["id"]: b for x, b in zip(kos + kan + bun, bk + bj + bb)}
+    for h in s["hari"]:
+        if h["jenis"] == "belajar":
+            bs = sorted({bab_id[i] for k in ("kosakata", "kanji", "bunpo") for i in h["materi"][k]})
+            h["bab"] = [bs[0], bs[-1]] if bs else []
+    return s
+
+
+def susun_hari(lv, tempo, belajar, n_hari, kos, kan, bun):
+    k_rate, j_rate, b_rate = tempo
     std = STANDAR[lv]
     skala = max(t / s for t, s in zip(tempo, std))  # >1 = lebih cepat dari standar
 

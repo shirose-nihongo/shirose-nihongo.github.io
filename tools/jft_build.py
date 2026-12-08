@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Shirose Nihongo — pembuat soal Choukai JFT-Basic (Irodori).
+Shirose Nihongo — pembuat soal Choukai JFT-Basic.
 
 Naskah : tools/jft-src/{ir0,ir1,ir2}.txt (== 1..3 = blok bab 1-6, 7-12, 13-18; 9 soal/blok → 3 paket × 3 soal)
          tools/jft-src/sim_old.txt + sim_new.txt (kolam 24 soal simulasi JFT penuh)
@@ -57,7 +57,7 @@ def build(pk):
         out_items.append(item)
     secs.append({"mondai": 1, "type": "kadai", "jp": "課題理解", "romaji": "JFT Listening", "desc": "JFT-Basic Listening",
                  "instr": INSTR, "instrVoice": "aoyama", "instrAudio": "audio/choukai/jft/instr-c2.mp3", "items": out_items})
-    data = {"level": "n5", "paket": pk, "jft": lv, "title": f"JFT {lv} (Irodori) · Choukai", "karakter": "JFT-Basic Listening", "sections": secs}
+    data = {"level": "n5", "paket": pk, "jft": lv, "title": f"JFT {lv} · Choukai", "karakter": "JFT-Basic Listening", "sections": secs}
     return data, errs
 
 def main():

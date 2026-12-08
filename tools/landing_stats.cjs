@@ -5,7 +5,7 @@ const root = path.join(__dirname, "..");
 const J = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const len = (d) => Array.isArray(d) ? d.length : Object.values(d).filter(Array.isArray).reduce((a, x) => a + x.length, 0);
 
-const lv = ["n5", "n4", "n3", "n2", "n1"], ir = ["ir0", "ir1", "ir2"];
+const lv = ["n5", "n4", "n3", "n2", "n1"], ir = ["ir0"];
 const S = { jlpt: {}, ssw: {}, total: {} };
 let kosa = 0, kanji = 0, bunpou = 0;
 for (const l of lv) {

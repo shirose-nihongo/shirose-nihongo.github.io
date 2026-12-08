@@ -9,15 +9,15 @@
  * Route: #profile, #profile/akses, #profile/nilai
  * Hanya MEMBACA data yang sudah ada (tidak mengubah aturan akses).
  * ===================================================================== */
-import { initSswCore, loadBidang, sswAllowed, loadKelasAkses, loadPack, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261211a";
+import { initSswCore, loadBidang, sswAllowed, loadKelasAkses, loadPack, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261212a";
 
 const LOADERS = {};
 let C = null;   // { FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }
 export function initHub(ctx) { C = ctx; try { initSswCore(ctx.FB); } catch (e) {} }   // jaga-jaga bila versi modul ssw-core beda dengan ssw.js
 
 const LVS = ["n5", "n4", "n3", "n2", "n1"];
-const JFT_LV = { ir0: { nama: "Nyuumon · A1", jp: "入門" }, ir1: { nama: "Shokyuu 1 · A2.1", jp: "初級1" }, ir2: { nama: "Shokyuu 2 · A2.2", jp: "初級2" } };
-const BLOK = [[1, 6], [7, 12], [13, 18]];
+const JFT_LV = { ir0: { nama: "JFT-Basic · 50 Bab", jp: "50課" } };
+const BLOK = Array.from({ length: 10 }, (_, i) => [i * 5 + 1, i * 5 + 5]);
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } } };
 const uid = () => C.state.user?.uid || "guest";
 
@@ -223,7 +223,7 @@ async function bestJft() {
   // Skor terbaik per paket: gabungan hasil di akun (jft_hasil, juga dilihat guru) + cadangan lokal perangkat ini.
   const out = {};
   const taruh = (k, v) => { if (v && typeof v.pct === "number" && (!out[k] || v.pct > out[k].pct)) out[k] = { pct: v.pct, skor: v.skor ?? null }; };
-  for (const [k, v] of Object.entries(LS.get(`shirose-jft-best:${uid()}`, {}))) taruh(k.replace(":", "_"), v);
+  for (const [k, v] of Object.entries(LS.get(`shirose-jft-best50:${uid()}`, {}))) taruh(k.replace(":", "_"), v);
   try { for (const r of await C.FB.listHasilJftOf(uid(), 300)) if (r.mode !== "latihan" && r.lv && r.kode) taruh(`${r.lv}_${r.kode}`, r); } catch (e) { console.warn("hub: hasil JFT gagal dimuat", e.message || e); }
   return out;
 }
@@ -235,7 +235,7 @@ async function detailJft(lv) {
     html += `<div class="hub-h">Bab ${r[0]}–${r[1]}</div><div class="hub-full">${[0, 1, 2].map(p => { const x = best[`${lv}_b${b}p${p}`]; if (x) done++; return `<div>Paket ${p + 1}<b style="color:${warna(x ? x.pct * 100 : null)}">${x ? Math.round(x.pct * 100) + "/100" : "–/100"}</b></div>`; }).join("")}</div>`;
   });
   let simInfo = "";
-  if (lv === "ir2") {
+  if (lv === "ir0") {
     html += `<div class="hub-h">JFT Akhir · Simulasi Penuh (skor 10–250 · lulus A2 ≥ 200)</div><div class="hub-full">${[0, 1, 2, 3, 4].map(p => { const x = best[`${lv}_sim${p}`]; if (x) done++; return `<div>Paket ${p + 1}<b style="color:${x ? (x.skor >= 200 ? "var(--green)" : x.skor >= 175 ? "var(--orange)" : "var(--red)") : "var(--gray-dim)"}">${x ? x.skor + "/250" : "–/250"}</b></div>`; }).join("")}</div><p style="font-size:11px; color:var(--gray); margin-top:8px">Skor simulasi hanya estimasi latihan, bukan skor resmi JFT-Basic.</p>`;
   }
   return { ringkas: `${done} paket sudah dikerjakan`, html: html || '<div class="empty">Belum ada data.</div>' };

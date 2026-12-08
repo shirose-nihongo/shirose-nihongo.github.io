@@ -10,7 +10,7 @@
  * Furigana memakai tanda 漢字[かんじ] seperti modul lain.
  * ===================================================================== */
 
-import { kaiwaUmumBoleh, kaiwaBidangBoleh, loadKelasAkses } from "./ssw-core.js?v=20261211a";
+import { kaiwaUmumBoleh, kaiwaBidangBoleh, loadKelasAkses } from "./ssw-core.js?v=20261212a";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rb = (s) => esc(s).replace(/([一-鿿々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>").replace(/\[([^\]]+)\]/g, "");
@@ -225,7 +225,7 @@ export const renderKaiwaSswLihat = (p) => renderLihat("ssw", p);
 
 /* ---------------- suara (TTS browser) ---------------- */
 let antri = 0;
-function say(teks, selesai) {
+function sayTTS(teks, selesai) {
   const ss = window.speechSynthesis;
   if (!ss || !window.SpeechSynthesisUtterance) { (window.toast || console.log)("Suara tidak didukung di perangkat ini"); if (selesai) selesai(); return; }
   ss.cancel();
@@ -236,6 +236,15 @@ function say(teks, selesai) {
   if (selesai) { u.onend = selesai; u.onerror = selesai; }
   ss.speak(u);
 }
+// Suara VOICEVOX (voice pack audio/vv/kaiwa-*): 3 pasang suara dewasa dipilih dari angka id adegan; cadangan = suara browser.
+const pasang = (id) => (parseInt(String(id).replace(/\D/g, ""), 10) || 0) % 3;
+function say(teks, selesai, opt) {
+  const o = opt || {};
+  const p = Promise.resolve(window.SV ? window.SV.speak(teks, { role: o.role || "kosakata", level: o.level }) : sayTTS(teks, selesai));
+  if (window.SV) p.then(() => selesai && selesai(), () => selesai && selesai());
+}
+const rolDlg = (id, w) => "kaiwa-" + "abcdef"[pasang(id) * 2 + (w === "A" ? 0 : 1)];
+const lvlOf = (k) => (k === "ssw" ? "kaiwa-ssw" : "kaiwa-umum");
 function nyalakan(n) {
   document.querySelectorAll(".kw-line.on").forEach(e => e.classList.remove("on"));
   const el = document.querySelectorAll(".kw-line")[n];
@@ -259,14 +268,14 @@ window.KW = {
     const d = document.getElementById("kw-detail");
     if (d) { d.classList.toggle("kw-nofuri", !panel.furi); d.classList.toggle("kw-notr", !panel.id); }
   },
-  sayV(k, id, n) { const s = ST[k].by && ST[k].by.get(id); if (s) say(s.vocab[n][0]); },
-  sayD(k, id, n) { const s = ST[k].by && ST[k].by.get(id); if (!s) return; antri++; nyalakan(n); say(s.dialog[n][1], () => nyalakan(-1)); },
+  sayV(k, id, n) { const s = ST[k].by && ST[k].by.get(id); if (s) say(s.vocab[n][0], null, { role: "kosakata", level: lvlOf(k) }); },
+  sayD(k, id, n) { const s = ST[k].by && ST[k].by.get(id); if (!s) return; antri++; nyalakan(n); say(s.dialog[n][1], () => nyalakan(-1), { role: rolDlg(id, s.dialog[n][0]), level: lvlOf(k) }); },
   semua(k, id) {
     const s = ST[k].by && ST[k].by.get(id); if (!s) return;
     const mine = ++antri;
     const putar = (n) => {
       if (mine !== antri || n >= s.dialog.length) { nyalakan(-1); return; }
-      nyalakan(n); say(s.dialog[n][1], () => setTimeout(() => putar(n + 1), 350));
+      nyalakan(n); say(s.dialog[n][1], () => setTimeout(() => putar(n + 1), 350), { role: rolDlg(id, s.dialog[n][0]), level: lvlOf(k) });
     };
     putar(0);
   },

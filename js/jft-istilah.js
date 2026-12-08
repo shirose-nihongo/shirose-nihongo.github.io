@@ -1,9 +1,9 @@
 /* Istilah di pembahasan JFT bisa diketuk -> rangkuman singkat (bunpou / kosakata / kanji) + simpan ke Rangkuman JFT.
- * Sumber hanya JSON statis ir0-ir2; tidak ada baca Firestore. */
+ * Sumber hanya JSON statis kurikulum 50 bab (data/*-ir0.json); tidak ada baca Firestore. */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rb = (s) => esc(s).replace(/([㐀-鿿々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>");
 const polos = (s) => String(s ?? "").replace(/\[[^\]]*\]/g, "");
-const NAMA = { ir0: "Nyuumon", ir1: "Shokyuu 1", ir2: "Shokyuu 2" };
+const NAMA = { ir0: "JFT" };
 const JENIS = { bunpou: "Bunpou", kosakata: "Kosakata", kanji: "Kanji" };
 const KJ = /[㐀-鿿々]/, HIRA = /^[ぁ-ゖー]+$/, KATA = /^[ァ-ヺー]+$/, JP = /[ぁ-ゖァ-ヺ㐀-鿿]/;
 const getJ = (u) => fetch(u).then(r => r.ok ? r.json() : []).catch(() => []);
@@ -23,7 +23,7 @@ export function muatKamus() {
   return _kamus || (_kamus = (async () => {
     const M = new Map(), stem = new Map(); let maks = 1;
     const tambah = (key, e, m = M) => { if (!key) return; const a = m.get(key) || []; if (a.length < 3 && !a.some(x => x.jp === e.jp && x.arti === e.arti)) a.push(e); m.set(key, a); maks = Math.max(maks, key.length); };
-    for (const lv of ["ir0", "ir1", "ir2"]) {
+    for (const lv of ["ir0"]) {
       const [bun, kos, kan] = await Promise.all(["bunpou", "kosakata", "kanji"].map(t => getJ(`./data/${t}-${lv}.json`)));
       bun.forEach(b => { const e = { t: "bunpou", lv, bab: b.bab, no: b.no, jp: polos(b.kata || b.pola), judul: b.pola, arti: b.arti, ket: b.penjelasan, rumus: b.rumus || [], contoh: b.contoh, ct: b.arti_contoh }; potonganPola(b.kata || b.pola).forEach(f => tambah(f, e)); });
       kos.forEach(k => {

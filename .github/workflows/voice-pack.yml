@@ -1,7 +1,7 @@
 name: Voice pack VOICEVOX (otomatis)
 
-# Semua audio Shirose Nihongo dibuat OTOMATIS dengan 7 karakter VOICEVOX
-# (青山龍星・もち子さん・後鬼・No.7・麒ヶ島宗麟・春歌ナナ・栗田まろん, lihat audio/vv/voices.json).
+# Semua audio Shirose Nihongo dibuat OTOMATIS dengan 6 suara dewasa VOICEVOX
+# (青山龍星・もち子さん・後鬼・九州そら・玄野武宏・麒ヶ島宗麟, lihat audio/vv/voices.json). Suara anak/remaja dipensiunkan.
 #
 # Cukup masukkan konten ke repo, sisanya otomatis:
 #   • Naskah Choukai baru   → tools/choukai-src/{level}-p{paket}.txt  (JSON soal + MP3 dibuat)
@@ -19,6 +19,7 @@ on:
       - "data/bunpou-*.json"
       - "data/kana*.json"
       - "data/ssw/**"
+      - "data/kaiwa/kaiwa*.json"
       - "js/kana-center.js"
       - "tools/vv_build.py"
       - "audio/vv/voices.json"
@@ -69,7 +70,7 @@ jobs:
           ma = []
           if "${{ github.event_name }}" == "push" or "${{ github.event.inputs.materi }}" == "true":
               import vv_build
-              for lvl in ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2"]:
+              for lvl in ["n5", "n4", "n3", "n2", "n1", "ssw-bc", "kana", "ir0", "ir1", "ir2", "kaiwa-umum", "kaiwa-ssw"] + vv_build.ssw_levels():
                   try: jobs = vv_build.materi_jobs(lvl)
                   except Exception: continue
                   for cat, (vkey, items) in jobs.items():
@@ -189,4 +190,38 @@ jobs:
           git add audio
           if git diff --cached --quiet; then echo "Tidak ada audio baru"; exit 0; fi
           git commit -m "audio: materi VOICEVOX otomatis"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin main && git push origin HEAD:main && exit 0; sleep 10; done; exit 1
+
+  sampel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: vp-sampel, cancel-in-progress: false }
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Cek contoh suara
+        id: cek
+        run: |
+          missing=0
+          for k in $(python3 -c "import json;print(' '.join(json.load(open('audio/vv/voices.json'))['voices']))"); do [ -f "audio/vv/test/$k.mp3" ] || missing=1; done
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+      - name: Pasang ffmpeg
+        if: steps.cek.outputs.missing == '1'
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || command -v ffmpeg
+      - name: Tunggu VOICEVOX
+        if: steps.cek.outputs.missing == '1'
+        run: for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 5; done; exit 1
+      - name: Buat & commit contoh suara
+        if: steps.cek.outputs.missing == '1'
+        run: |
+          python3 tools/vv_build.py test
+          git config user.name "shirose-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add audio/vv/test
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "audio: contoh suara VOICEVOX otomatis"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin main && git push origin HEAD:main && exit 0; sleep 10; done; exit 1

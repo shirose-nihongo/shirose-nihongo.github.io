@@ -3,3 +3,7 @@ exclude:
   - backup/
   - tools/
   - node_modules/
+  - docs/
+  - data/jft/ppt/
+  - data/jft/slide/
+  - js/jft-slide.js

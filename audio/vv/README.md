@@ -1,16 +1,20 @@
 # Voice pack VOICEVOX — Shirose Nihongo
 
-Semua suara di website memakai **7 karakter VOICEVOX** (daftar dan pengaturannya ada di `voices.json`):
+Semua suara di website memakai **6 suara dewasa pilihan** (daftar dan pengaturannya di `voices.json`).
+Suara anak/remaja (**No.7, 春歌ナナ, 栗田まろん**) sudah **dipensiunkan** dan tidak boleh dipakai lagi.
 
 | Kunci | Karakter | Dipakai untuk |
 |---|---|---|
-| aoyama | 青山龍星 | narator & instruksi Choukai, guru, contoh kalimat |
+| aoyama | 青山龍星 | narator & instruksi (suara bapak-bapak), guru, contoh kalimat |
 | mochiko | もち子さん | perempuan umum, kosakata |
 | goki | 後鬼 | ibu / perempuan dewasa, guru perempuan |
-| no7 | No.7 | TIDAK dipakai untuk konten baru (hanya audio lama) |
+| sora | 九州そら | perempuan dewasa |
+| kurono | 玄野武宏 | laki-laki dewasa |
 | sourin | 麒ヶ島宗麟 | bapak tua / tokoh senior |
-| nana | 春歌ナナ | TIDAK dipakai untuk konten baru (hanya audio lama) |
-| kurita | 栗田まろん | cowok / siswa laki-laki |
+
+Intonasi: semua soal Choukai (JLPT & JFT) disintesis per kalimat dengan emosi (`tools/vv_build.py` → `synth_jft`),
+kalimat tanya (`〜か。`) otomatis `？` sehingga nada naik, bukan datar.
+Nama MP3 Choukai JLPT berakhiran `.v3.mp3` (suara standar baru); file lama tanpa `.v2` tidak dipakai lagi (boleh dihapus setelah semua `.v2` selesai dibuat).
 
 ## Cara kerja di website
 1. Website mencari file voice pack (`audio/choukai/...` dan `audio/vv/{level}/...`).
@@ -28,7 +32,7 @@ Semua suara di website memakai **7 karakter VOICEVOX** (daftar dan pengaturannya
 
 File yang sudah ada dilewati, jadi aman dijalankan ulang.
 
-Kredit wajib: `VOICEVOX:青山龍星`, `VOICEVOX:もち子さん`, `VOICEVOX:後鬼`, `VOICEVOX:No.7`, `VOICEVOX:麒ヶ島宗麟`, `VOICEVOX:春歌ナナ`, `VOICEVOX:栗田まろん` (sudah ditampilkan di halaman Choukai).
+Kredit wajib: `VOICEVOX:青山龍星`, `VOICEVOX:もち子さん`, `VOICEVOX:後鬼`, `VOICEVOX:九州そら`, `VOICEVOX:玄野武宏`, `VOICEVOX:麒ヶ島宗麟` (sudah ditampilkan di halaman Choukai).
 
 ## ⚡ Otomatis lewat GitHub (tanpa install apa pun)
 Workflow `.github/workflows/voice-pack.yml` menjalankan VOICEVOX ENGINE (Docker, karakter yang sama)
@@ -41,7 +45,7 @@ di GitHub Actions setiap ada konten baru yang masuk ke `main`:
 | `data/kosakata-*.json`, `data/kanji-*.json`, `data/bunpou-*.json` | audio materi `audio/vv/{level}/…` |
 
 Aturan suara Choukai: **青山龍星 (aoyama) = narator**; dialog & pilihan dibacakan acak oleh
-もち子さん/後鬼/No.7/春歌ナナ (perempuan) dan 栗田まろん/麒ヶ島宗麟 (laki-laki).
+もち子さん/後鬼/九州そら (perempuan) dan 玄野武宏/麒ヶ島宗麟 (laki-laki).
 Hasil 5–60 menit kemudian sudah ter-commit dan tampil di website. Bisa juga dijalankan manual:
 tab **Actions → Voice pack VOICEVOX (otomatis) → Run workflow**.
 

@@ -15,8 +15,8 @@ FORMAT NASKAH
   == 1                  ← mulai 問題1 (tipe soal diambil dari paket 1 level tsb.)
   S 教室で先生と学生が話しています。   ← situasi (hatsuwa: kalimat situasi + 何と言いますか)
   Q 学生は明日何を持ってきますか。     ← pertanyaan (統合理解 2 soal: "Q 質問1　…=1" dst.)
-  V F=goki M=kurita     ← (opsional) petunjuk suara. Narator N selalu aoyama; pembicara lain
-                          diacak dari mochiko/goki (F) dan kurita/sourin (M)
+  V F=goki M=kurono     ← (opsional) petunjuk suara. Narator N selalu aoyama; pembicara lain
+                          diacak dari mochiko/goki/sora (F) dan kurono/sourin (M)
   C Kamu ingin …         ← (hatsuwa) keterangan gambar dalam bahasa Indonesia
   R M                   ← (opsional) siapa yang membacakan pilihan (hatsuwa / sokuji)
   F: …  M: …  F2: …  M2: …  N: …       ← baris percakapan
@@ -31,19 +31,33 @@ import json, os, re, sys, glob, collections, hashlib, random
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "tools", "choukai-src")
 OUT = os.path.join(ROOT, "choukai", "paket")
-DEF_V = {"N": "aoyama", "M": "kurita", "F": "mochiko", "M2": "sourin", "F2": "goki"}
+DEF_V = {"N": "aoyama", "M": "kurono", "F": "mochiko", "M2": "sourin", "F2": "goki"}
 SPK = re.compile(r"^(N|M2|F2|M|F)[:：]\s*(.+)$")
 ROMAN = {"kadai", "point"}
 NUMERIC = re.compile(r"[0-9０-９一二三四五六七八九十百千万]|時|分|円|曜日|階|番|ページ|歳|年|月")
 
 
-FEMALE = ["mochiko", "goki"]   # nana & no7 tidak dipakai lagi untuk choukai baru (audio lama tetap)
-MALE = ["kurita", "sourin"]
+# STANDAR SUARA (sama dengan JFT): hanya suara dewasa pilihan pemilik. TIDAK dipakai: no7, nana (suara anak), kurita (remaja).
+FEMALE = ["mochiko", "goki", "sora"]
+MALE = ["kurono", "sourin"]
+GANTI = {"no7": FEMALE, "nana": FEMALE, "kurita": MALE}   # suara lama -> kolam pengganti (jenis kelamin sama)
+AUDIO_VER = ".v3"   # akhiran nama MP3: file baru (suara standar + intonasi) tidak bentrok dengan cache lama
+
+
+def fix_voices(seed, voices):
+    """Ganti suara terlarang dengan suara standar (jenis kelamin sama, tidak dobel dalam satu soal)."""
+    rnd = random.Random("fix-" + seed)
+    out = dict(voices); used = {v for v in out.values() if v not in GANTI}
+    for k in sorted(out):
+        if out[k] in GANTI:
+            pool = GANTI[out[k]]; free = [x for x in pool if x not in used] or pool
+            out[k] = rnd.choice(free); used.add(out[k])
+    return out
 
 
 def assign_voices(seed, it):
     """Narator (N) SELALU aoyama. Pembicara lain diacak dari karakter lain
-    (perempuan: mochiko/goki, laki-laki: kurita/sourin), tidak dobel dalam satu soal.
+    (perempuan: mochiko/goki/sora, laki-laki: kurono/sourin), tidak dobel dalam satu soal.
     Baris V hanya dipakai sebagai petunjuk peran bila suaranya bukan aoyama."""
     rnd = random.Random(seed)
     hint = {}
@@ -142,6 +156,7 @@ def build(lvl, pk):
             voices = assign_voices(f"{lvl}-{pk}-{mn}-{no}", it)
             _old = _EXISTING.get(f"{lvl}-p{pk}-m{mn}-{no:02d}")   # soal yang MP3-nya sudah ada: jangan ganti suara
             if _old: voices = dict(voices, **_old)
+            voices = fix_voices(f"{lvl}-{pk}-{mn}-{no}", voices)
             dialog = it["lines"]
             set_ = it.get("S", "")
             q0 = qs[0]["q"]
@@ -178,7 +193,7 @@ def build(lvl, pk):
             sec["items"].append({
                 "id": iid, "no": no, "set": set_, "scene": it.get("C", ""),
                 "dialog": dialog, "opts": opts, "qs": qs, "printed": printed,
-                "audio": f"audio/choukai/{lvl}/p{pk}/m{mn}_{no:02d}.mp3",
+                "audio": f"audio/choukai/{lvl}/p{pk}/m{mn}_{no:02d}{AUDIO_VER}.mp3",
                 "script": script, "voices": {s: voices[s] for s in used if s in voices},
                 "exp": it.get("E", ""),
             })

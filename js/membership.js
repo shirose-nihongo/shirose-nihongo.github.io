@@ -230,7 +230,7 @@
       if (key === "bab" && c[4]) ul2.insertBefore(el("li", null, c[4].bab + " bab, " + c[4].sub + " subbab."), ul2.firstChild);
       if (key === "mensetsu") ul2.insertBefore(el("li", null, c[1] + " pertanyaan wawancara kerja."), ul2.firstChild);
       box.appendChild(ul2);
-      if ((key === "kosa" || key === "kanji" || key === "bunpou") && /Nyuumon/.test(st.T)) {
+      if ((key === "kosa" || key === "kanji" || key === "bunpou") && /^(A1|A2)[^:]*: [\d.]+ kosakata/m.test(st.T)) {
         var per = el("ul", "mb-sl"); st.lines.forEach(function (l) { var mm = /^(Nyuumon|Shokyuu \d): ([\d.]+) kosakata · ([\d.]+) kanji · ([\d.]+) pola bunpou/.exec(l); if (mm) { var li = el("li"); li.appendChild(el("span", null, mm[1])); li.appendChild(el("b", null, key === "kosa" ? mm[2] : key === "kanji" ? mm[3] : mm[4])); per.appendChild(li); } });
         box.appendChild(el("div", "mb-pan-s", "Per level")); box.appendChild(per);
       }

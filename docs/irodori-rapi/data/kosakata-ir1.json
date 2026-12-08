@@ -1,0 +1,12378 @@
+[
+ {
+  "kata": "〜になる（1年になる）",
+  "kana": "〜になる（いちねんになる）",
+  "arti": "Sudah 〜 tahun/bulan (Sudah setahun saya di Jepang.)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "no": 1,
+  "grup": 1
+ },
+ {
+  "kata": "働く",
+  "kana": "はたらく",
+  "arti": "Bekerja",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "grup": 1,
+  "no": 2
+ },
+ {
+  "kata": "通う",
+  "kana": "かよう",
+  "arti": "Pergi; menjalani pendidikan (sekolah)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "grup": 1,
+  "no": 3
+ },
+ {
+  "kata": "勉強になる",
+  "kana": "べんきょうになる",
+  "arti": "Belajar banyak hal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "grup": 1,
+  "no": 4
+ },
+ {
+  "kata": "慣れる",
+  "kana": "なれる",
+  "arti": "Terbiasa; betah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "grup": 2,
+  "no": 5
+ },
+ {
+  "kata": "疲れる",
+  "kana": "つかれる",
+  "arti": "Capek; lelah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "grup": 2,
+  "no": 6
+ },
+ {
+  "kata": "仕事をする",
+  "kana": "しごとをする",
+  "arti": "Bekerja",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "grup": 3,
+  "no": 7
+ },
+ {
+  "kata": "勉強する",
+  "kana": "べんきょうする",
+  "arti": "Belajar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 1,
+  "grup": 3,
+  "no": 8
+ },
+ {
+  "kata": "先輩",
+  "kana": "せんぱい",
+  "arti": "Kakak tingkat; senior",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 9
+ },
+ {
+  "kata": "後輩",
+  "kana": "こうはい",
+  "arti": "Adik tingkat; junior",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 10
+ },
+ {
+  "kata": "知り合い",
+  "kana": "しりあい",
+  "arti": "Kenalan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 11
+ },
+ {
+  "kata": "久しぶり",
+  "kana": "ひさしぶり",
+  "arti": "Sudah lama tidak berjumpa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 12
+ },
+ {
+  "kata": "半年",
+  "kana": "はんとし",
+  "arti": "Setengah tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 13
+ },
+ {
+  "kata": "1年",
+  "kana": "いちねん",
+  "arti": "Satu tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 14
+ },
+ {
+  "kata": "先月",
+  "kana": "せんげつ",
+  "arti": "Bulan lalu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 15
+ },
+ {
+  "kata": "去年",
+  "kana": "きょねん",
+  "arti": "Tahun lalu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 16
+ },
+ {
+  "kata": "生活",
+  "kana": "せいかつ",
+  "arti": "Kehidupan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 17
+ },
+ {
+  "kata": "〜か月",
+  "kana": "〜かげつ",
+  "arti": "〜 bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 18
+ },
+ {
+  "kata": "1か月",
+  "kana": "いっかげつ",
+  "arti": "Satu bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 19
+ },
+ {
+  "kata": "2か月",
+  "kana": "にかげつ",
+  "arti": "Dua bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 20
+ },
+ {
+  "kata": "3か月",
+  "kana": "さんかげつ",
+  "arti": "Tiga bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 21
+ },
+ {
+  "kata": "4か月",
+  "kana": "よんかげつ",
+  "arti": "Empat bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 22
+ },
+ {
+  "kata": "5か月",
+  "kana": "ごかげつ",
+  "arti": "Lima bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 23
+ },
+ {
+  "kata": "6か月",
+  "kana": "ろっかげつ",
+  "arti": "Enam bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 24
+ },
+ {
+  "kata": "7か月",
+  "kana": "ななかげつ",
+  "arti": "Tujuh bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 25
+ },
+ {
+  "kata": "8か月",
+  "kana": "はちかげつ",
+  "arti": "Delapan bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 26
+ },
+ {
+  "kata": "9か月",
+  "kana": "きゅうかげつ",
+  "arti": "Sembilan bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 27
+ },
+ {
+  "kata": "10か月",
+  "kana": "じゅっかげつ",
+  "arti": "Sepuluh bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 28
+ },
+ {
+  "kata": "11か月",
+  "kana": "じゅういっかげつ",
+  "arti": "Sebelas bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 29
+ },
+ {
+  "kata": "12か月",
+  "kana": "じゅうにかげつ",
+  "arti": "Dua belas bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 30
+ },
+ {
+  "kata": "〜年",
+  "kana": "〜ねん",
+  "arti": "〜 tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 31
+ },
+ {
+  "kata": "2年",
+  "kana": "にねん",
+  "arti": "Dua tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 32
+ },
+ {
+  "kata": "3年",
+  "kana": "さんねん",
+  "arti": "Tiga tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 33
+ },
+ {
+  "kata": "4年",
+  "kana": "よねん",
+  "arti": "Empat tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 34
+ },
+ {
+  "kata": "5年",
+  "kana": "ごねん",
+  "arti": "Lima tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 35
+ },
+ {
+  "kata": "6年",
+  "kana": "ろくねん",
+  "arti": "Enam tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 36
+ },
+ {
+  "kata": "7年",
+  "kana": "ななねん",
+  "arti": "Tujuh tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 37
+ },
+ {
+  "kata": "8年",
+  "kana": "はちねん",
+  "arti": "Delapan tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 38
+ },
+ {
+  "kata": "9年",
+  "kana": "きゅうねん",
+  "arti": "Sembilan tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 39
+ },
+ {
+  "kata": "10年",
+  "kana": "じゅうねん",
+  "arti": "Sepuluh tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 40
+ },
+ {
+  "kata": "先週",
+  "kana": "せんしゅう",
+  "arti": "Minggu lalu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 41
+ },
+ {
+  "kata": "仕事",
+  "kana": "しごと",
+  "arti": "Pekerjaan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 42
+ },
+ {
+  "kata": "レストラン",
+  "kana": "レストラン",
+  "arti": "Restoran",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 43
+ },
+ {
+  "kata": "ホテル",
+  "kana": "ホテル",
+  "arti": "Hotel",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 44
+ },
+ {
+  "kata": "工場",
+  "kana": "こうじょう",
+  "arti": "Pabrik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 45
+ },
+ {
+  "kata": "介護",
+  "kana": "かいご",
+  "arti": "Pengasuhan; perawatan (lansia)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 46
+ },
+ {
+  "kata": "建設",
+  "kana": "けんせつ",
+  "arti": "Konstruksi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 47
+ },
+ {
+  "kata": "専門学校",
+  "kana": "せんもんがっこう",
+  "arti": "Sekolah kejuruan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 48
+ },
+ {
+  "kata": "主婦",
+  "kana": "しゅふ",
+  "arti": "Ibu rumah tangga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 49
+ },
+ {
+  "kata": "主夫",
+  "kana": "しゅふ",
+  "arti": "Bapak rumah tangga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 50
+ },
+ {
+  "kata": "みんな",
+  "kana": "みんな",
+  "arti": "Semua orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 51
+ },
+ {
+  "kata": "毎日",
+  "kana": "まいにち",
+  "arti": "Setiap hari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 52
+ },
+ {
+  "kata": "学生",
+  "kana": "がくせい",
+  "arti": "Siswa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 53
+ },
+ {
+  "kata": "プログラミング",
+  "kana": "プログラミング",
+  "arti": "Pemrograman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 1,
+  "no": 54
+ },
+ {
+  "kata": "忙しい",
+  "kana": "いそがしい",
+  "arti": "Sibuk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 1,
+  "no": 55
+ },
+ {
+  "kata": "楽しい",
+  "kana": "たのしい",
+  "arti": "Menyenangkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 1,
+  "no": 56
+ },
+ {
+  "kata": "元気（な）",
+  "kana": "げんき（な）",
+  "arti": "Sehat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 1,
+  "no": 57
+ },
+ {
+  "kata": "大変（な）",
+  "kana": "たいへん（な）",
+  "arti": "Sulit; berat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 1,
+  "no": 58
+ },
+ {
+  "kata": "まあまあ（な）",
+  "kana": "まあまあ（な）",
+  "arti": "Lumayan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 1,
+  "no": 59
+ },
+ {
+  "kata": "親切（な）",
+  "kana": "しんせつ（な）",
+  "arti": "Ramah; baik hati",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 1,
+  "no": 60
+ },
+ {
+  "kata": "おかげさまで",
+  "kana": "おかげさまで",
+  "arti": "Terima kasih.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 1,
+  "no": 61
+ },
+ {
+  "kata": "もう",
+  "kana": "もう",
+  "arti": "Sudah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 1,
+  "no": 62
+ },
+ {
+  "kata": "ちょうど",
+  "kana": "ちょうど",
+  "arti": "Pas; tepat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 1,
+  "no": 63
+ },
+ {
+  "kata": "なんとか",
+  "kana": "なんとか",
+  "arti": "Lumayan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 1,
+  "no": 64
+ },
+ {
+  "kata": "まだ",
+  "kana": "まだ",
+  "arti": "Belum",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 1,
+  "no": 65
+ },
+ {
+  "kata": "聞く",
+  "kana": "きく",
+  "arti": "Mendengar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 1,
+  "no": 66
+ },
+ {
+  "kata": "読む",
+  "kana": "よむ",
+  "arti": "Membaca",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 1,
+  "no": 67
+ },
+ {
+  "kata": "撮る",
+  "kana": "とる",
+  "arti": "Mengambil (foto; video)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 1,
+  "no": 68
+ },
+ {
+  "kata": "弾く",
+  "kana": "ひく",
+  "arti": "Bermain (alat musik)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 1,
+  "no": 69
+ },
+ {
+  "kata": "話す",
+  "kana": "はなす",
+  "arti": "Berbicara",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 1,
+  "no": 70
+ },
+ {
+  "kata": "習う",
+  "kana": "ならう",
+  "arti": "Mempelajari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 1,
+  "no": 71
+ },
+ {
+  "kata": "出かける",
+  "kana": "でかける",
+  "arti": "Pergi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 2,
+  "no": 72
+ },
+ {
+  "kata": "できる",
+  "kana": "できる",
+  "arti": "Sesuatu yang bisa / dapat dilakukan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 2,
+  "grup": 2,
+  "no": 73
+ },
+ {
+  "kata": "趣味",
+  "kana": "しゅみ",
+  "arti": "Hobi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 74
+ },
+ {
+  "kata": "音楽",
+  "kana": "おんがく",
+  "arti": "Musik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 75
+ },
+ {
+  "kata": "本",
+  "kana": "ほん",
+  "arti": "Buku",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 76
+ },
+ {
+  "kata": "もの（おいしいもの）",
+  "kana": "もの（おいしいもの）",
+  "arti": "Makanan; sesuatu (yang enak)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 77
+ },
+ {
+  "kata": "写真",
+  "kana": "しゃしん",
+  "arti": "Foto",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 78
+ },
+ {
+  "kata": "ピアノ",
+  "kana": "ピアノ",
+  "arti": "Piano",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 79
+ },
+ {
+  "kata": "ギター",
+  "kana": "ギター",
+  "arti": "Gitar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 80
+ },
+ {
+  "kata": "おしゃべり",
+  "kana": "おしゃべり",
+  "arti": "Bincang-bincang; obrolan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 81
+ },
+ {
+  "kata": "料理",
+  "kana": "りょうり",
+  "arti": "Masak; masakan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 82
+ },
+ {
+  "kata": "旅行",
+  "kana": "りょこう",
+  "arti": "Perjalanan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 83
+ },
+ {
+  "kata": "テニス",
+  "kana": "テニス",
+  "arti": "Tenis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 84
+ },
+ {
+  "kata": "こと（好きなこと）",
+  "kana": "こと（すきなこと）",
+  "arti": "Hal; sesuatu (cth: hal yang disukai)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 85
+ },
+ {
+  "kata": "人",
+  "kana": "ひと",
+  "arti": "Orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 86
+ },
+ {
+  "kata": "野球",
+  "kana": "やきゅう",
+  "arti": "Bisbol; kasti",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 87
+ },
+ {
+  "kata": "バドミントン",
+  "kana": "バドミントン",
+  "arti": "Bulu tangkis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 88
+ },
+ {
+  "kata": "アニメ",
+  "kana": "アニメ",
+  "arti": "Anime (animasi)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 89
+ },
+ {
+  "kata": "市",
+  "kana": "し",
+  "arti": "Kota",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 90
+ },
+ {
+  "kata": "体育館",
+  "kana": "たいいくかん",
+  "arti": "Gedung olah raga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 91
+ },
+ {
+  "kata": "毎週",
+  "kana": "まいしゅう",
+  "arti": "Setiap minggu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 92
+ },
+ {
+  "kata": "夕方",
+  "kana": "ゆうがた",
+  "arti": "Sore hari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 93
+ },
+ {
+  "kata": "そのあと",
+  "kana": "そのあと",
+  "arti": "Setelah itu; kemudian",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 94
+ },
+ {
+  "kata": "ぼく",
+  "kana": "ぼく",
+  "arti": "Aku (umumnya digunakan oleh laki-laki)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 95
+ },
+ {
+  "kata": "キャッチボール",
+  "kana": "キャッチボール",
+  "arti": "Permainan lempar - tangkap bola bisbol",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 96
+ },
+ {
+  "kata": "お子さん",
+  "kana": "おこさん",
+  "arti": "Anak (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 97
+ },
+ {
+  "kata": "娘",
+  "kana": "むすめ",
+  "arti": "Anak perempuan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 98
+ },
+ {
+  "kata": "〜人家族（3人家族）",
+  "kana": "〜にんかぞく（さんにんかぞく）",
+  "arti": "Keluarga dengan 〜 anggota (keluarga dengan tiga anggota)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 99
+ },
+ {
+  "kata": "犬",
+  "kana": "いぬ",
+  "arti": "Anjing",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 100
+ },
+ {
+  "kata": "キャンプ",
+  "kana": "キャンプ",
+  "arti": "Berkemah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 101
+ },
+ {
+  "kata": "つり",
+  "kana": "つり",
+  "arti": "Memancing",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 102
+ },
+ {
+  "kata": "海",
+  "kana": "うみ",
+  "arti": "Laut",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 103
+ },
+ {
+  "kata": "山",
+  "kana": "やま",
+  "arti": "Gunung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 104
+ },
+ {
+  "kata": "〜語（中国語）",
+  "kana": "〜ご（ちゅうごくご）",
+  "arti": "Bahasa 〜 (bahasa Mandarin)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 105
+ },
+ {
+  "kata": "ことば",
+  "kana": "ことば",
+  "arti": "Bahasa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 106
+ },
+ {
+  "kata": "〜人（フィリピン人）",
+  "kana": "〜じん（フィリピンじん）",
+  "arti": "Orang 〜 (orang Filipina)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 107
+ },
+ {
+  "kata": "英語",
+  "kana": "えいご",
+  "arti": "Bahasa Inggris",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 108
+ },
+ {
+  "kata": "〜人",
+  "kana": "〜にん",
+  "arti": "〜 orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 109
+ },
+ {
+  "kata": "何人",
+  "kana": "なんにん",
+  "arti": "Berapa (banyak) orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 110
+ },
+ {
+  "kata": "1人",
+  "kana": "ひとり",
+  "arti": "Satu orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 111
+ },
+ {
+  "kata": "2人",
+  "kana": "ふたり",
+  "arti": "Dua orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 112
+ },
+ {
+  "kata": "3人",
+  "kana": "さんにん",
+  "arti": "Tiga orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 113
+ },
+ {
+  "kata": "4人",
+  "kana": "よにん",
+  "arti": "Empat orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 114
+ },
+ {
+  "kata": "5人",
+  "kana": "ごにん",
+  "arti": "Lima orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 115
+ },
+ {
+  "kata": "6人",
+  "kana": "ろくにん",
+  "arti": "Enam orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 116
+ },
+ {
+  "kata": "7人",
+  "kana": "ななにん",
+  "arti": "Tujuh orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 117
+ },
+ {
+  "kata": "8人",
+  "kana": "はちにん",
+  "arti": "Delapan orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 118
+ },
+ {
+  "kata": "9人",
+  "kana": "きゅうにん",
+  "arti": "Sembilan orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 119
+ },
+ {
+  "kata": "10人",
+  "kana": "じゅうにん",
+  "arti": "Sepuluh orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 2,
+  "no": 120
+ },
+ {
+  "kata": "特にない",
+  "kana": "とくにない",
+  "arti": "Tidak ada yang khusus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 2,
+  "no": 121
+ },
+ {
+  "kata": "いろいろ（な）",
+  "kana": "いろいろ（な）",
+  "arti": "Bermacam-macam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 2,
+  "no": 122
+ },
+ {
+  "kata": "本当に",
+  "kana": "ほんとうに",
+  "arti": "Sangat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 2,
+  "no": 123
+ },
+ {
+  "kata": "特に",
+  "kana": "とくに",
+  "arti": "Terutama",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 2,
+  "no": 124
+ },
+ {
+  "kata": "〜の？",
+  "kana": "〜の？",
+  "arti": "(bentuk ungkapan pertanyaan yang digunakan dalam percakapan)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 2,
+  "no": 125
+ },
+ {
+  "kata": "降る",
+  "kana": "ふる",
+  "arti": "Turun (hujan, salju, dll.)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 3,
+  "grup": 1,
+  "no": 126
+ },
+ {
+  "kata": "咲く",
+  "kana": "さく",
+  "arti": "Mekar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 3,
+  "grup": 1,
+  "no": 127
+ },
+ {
+  "kata": "鳴く",
+  "kana": "なく",
+  "arti": "Bersuara (hewan; serangga)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 3,
+  "grup": 1,
+  "no": 128
+ },
+ {
+  "kata": "なる（休みになる）",
+  "kana": "なる（やすみになる）",
+  "arti": "Menjadi (cth: menjadi hari libur)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 3,
+  "grup": 1,
+  "no": 129
+ },
+ {
+  "kata": "遊ぶ",
+  "kana": "あそぶ",
+  "arti": "Bermain",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 3,
+  "grup": 1,
+  "no": 130
+ },
+ {
+  "kata": "じめじめする",
+  "kana": "じめじめする",
+  "arti": "Panas dan lembab",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 3,
+  "grup": 3,
+  "no": 131
+ },
+ {
+  "kata": "季節",
+  "kana": "きせつ",
+  "arti": "Musim",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 132
+ },
+ {
+  "kata": "ことば",
+  "kana": "ことば",
+  "arti": "Kata; kosakata",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 133
+ },
+ {
+  "kata": "雨",
+  "kana": "あめ",
+  "arti": "Hujan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 134
+ },
+ {
+  "kata": "雪",
+  "kana": "ゆき",
+  "arti": "Salju",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 135
+ },
+ {
+  "kata": "桜",
+  "kana": "さくら",
+  "arti": "Bunga sakura",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 136
+ },
+ {
+  "kata": "花",
+  "kana": "はな",
+  "arti": "Bunga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 137
+ },
+ {
+  "kata": "もみじ",
+  "kana": "もみじ",
+  "arti": "Daun yang berubah warna pada musim gugur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 138
+ },
+ {
+  "kata": "セミ",
+  "kana": "セミ",
+  "arti": "Tonggeret",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 139
+ },
+ {
+  "kata": "春",
+  "kana": "はる",
+  "arti": "Musim semi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 140
+ },
+ {
+  "kata": "梅雨",
+  "kana": "つゆ",
+  "arti": "Musim hujan pada akhir Mei s.d. pertengahan Juli sebelum memasuki musim panas di Jepang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 141
+ },
+ {
+  "kata": "夏",
+  "kana": "なつ",
+  "arti": "Musim panas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 142
+ },
+ {
+  "kata": "秋",
+  "kana": "あき",
+  "arti": "Musim gugur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 143
+ },
+ {
+  "kata": "冬",
+  "kana": "ふゆ",
+  "arti": "Musim dingin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 144
+ },
+ {
+  "kata": "たくさん",
+  "kana": "たくさん",
+  "arti": "Banyak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 145
+ },
+ {
+  "kata": "学校",
+  "kana": "がっこう",
+  "arti": "Sekolah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 146
+ },
+ {
+  "kata": "一年中",
+  "kana": "いちねんじゅう",
+  "arti": "Sepanjang tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 147
+ },
+ {
+  "kata": "雨季",
+  "kana": "うき",
+  "arti": "Musim hujan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 148
+ },
+ {
+  "kata": "乾季",
+  "kana": "かんき",
+  "arti": "Musim kemarau",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 149
+ },
+ {
+  "kata": "四季",
+  "kana": "しき",
+  "arti": "Empat musim",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 150
+ },
+ {
+  "kata": "〜度（40度）",
+  "kana": "〜ど（よんじゅうど）",
+  "arti": "〜 derajat (40 derajat)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 151
+ },
+ {
+  "kata": "マイナス",
+  "kana": "マイナス",
+  "arti": "Minus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 152
+ },
+ {
+  "kata": "果物",
+  "kana": "くだもの",
+  "arti": "Buah-buahan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 153
+ },
+ {
+  "kata": "景色",
+  "kana": "けしき",
+  "arti": "Pemandangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 154
+ },
+ {
+  "kata": "いちばん",
+  "kana": "いちばん",
+  "arti": "Paling",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 155
+ },
+ {
+  "kata": "ぶどう",
+  "kana": "ぶどう",
+  "arti": "Anggur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 156
+ },
+ {
+  "kata": "梨",
+  "kana": "なし",
+  "arti": "Pir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 3,
+  "no": 157
+ },
+ {
+  "kata": "暑い",
+  "kana": "あつい",
+  "arti": "Panas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 158
+ },
+ {
+  "kata": "すずしい",
+  "kana": "すずしい",
+  "arti": "Sejuk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 159
+ },
+ {
+  "kata": "寒い",
+  "kana": "さむい",
+  "arti": "Dingin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 160
+ },
+ {
+  "kata": "暖かい",
+  "kana": "あたたかい",
+  "arti": "Hangat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 161
+ },
+ {
+  "kata": "蒸し暑い",
+  "kana": "むしあつい",
+  "arti": "Panas dan pengap / gerah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 162
+ },
+ {
+  "kata": "長い",
+  "kana": "ながい",
+  "arti": "Panjang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 163
+ },
+ {
+  "kata": "短い",
+  "kana": "みじかい",
+  "arti": "Pendek",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 164
+ },
+ {
+  "kata": "おいしい",
+  "kana": "おいしい",
+  "arti": "Enak; lezat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 3,
+  "no": 165
+ },
+ {
+  "kata": "きれい（な）",
+  "kana": "きれい（な）",
+  "arti": "Indah; cantik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 3,
+  "no": 166
+ },
+ {
+  "kata": "好き（な）",
+  "kana": "すき（な）",
+  "arti": "Favorit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 3,
+  "no": 167
+ },
+ {
+  "kata": "苦手（な）",
+  "kana": "にがて（な）",
+  "arti": "Tidak suka",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 3,
+  "no": 168
+ },
+ {
+  "kata": "ずっと",
+  "kana": "ずっと",
+  "arti": "Sepanjang waktu; terus menerus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 3,
+  "no": 169
+ },
+ {
+  "kata": "同じ",
+  "kana": "おなじ",
+  "arti": "Sama",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 3,
+  "no": 170
+ },
+ {
+  "kata": "そうなんですか",
+  "kana": "そうなんですか",
+  "arti": "Oh, begitu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 3,
+  "no": 171
+ },
+ {
+  "kata": "どうして",
+  "kana": "どうして",
+  "arti": "Mengapa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 3,
+  "no": 172
+ },
+ {
+  "kata": "どの",
+  "kana": "どの",
+  "arti": "Yang mana 〜 (lebih dari tiga)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 3,
+  "no": 173
+ },
+ {
+  "kata": "〜よね",
+  "kana": "〜よね",
+  "arti": "~ya, kan? (akhiran kalimat yang digunakan untuk memastikan bahwa lawan bicara berpendapat sama dengan pembicara)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 3,
+  "no": 174
+ },
+ {
+  "kata": "くもる",
+  "kana": "くもる",
+  "arti": "Berawan; mendung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 175
+ },
+ {
+  "kata": "降る",
+  "kana": "ふる",
+  "arti": "Turun (hujan; salju dll.)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 176
+ },
+ {
+  "kata": "吹く",
+  "kana": "ふく",
+  "arti": "(angin) bertiup; meniup",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 177
+ },
+ {
+  "kata": "鳴る",
+  "kana": "なる",
+  "arti": "(guntur) bergemuruh",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 178
+ },
+ {
+  "kata": "嫌になる",
+  "kana": "いやになる",
+  "arti": "Mengganggu; mengesalkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 179
+ },
+ {
+  "kata": "やむ",
+  "kana": "やむ",
+  "arti": "Berhenti",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 180
+ },
+ {
+  "kata": "死ぬ",
+  "kana": "しぬ",
+  "arti": "Mati",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 181
+ },
+ {
+  "kata": "触る",
+  "kana": "さわる",
+  "arti": "Menyentuh",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 1,
+  "no": 182
+ },
+ {
+  "kata": "晴れる",
+  "kana": "はれる",
+  "arti": "Cerah; menjadi cerah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 4,
+  "grup": 2,
+  "no": 183
+ },
+ {
+  "kata": "くもり",
+  "kana": "くもり",
+  "arti": "Berawan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 184
+ },
+ {
+  "kata": "天気",
+  "kana": "てんき",
+  "arti": "Cuaca",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 185
+ },
+ {
+  "kata": "晴れ",
+  "kana": "はれ",
+  "arti": "Cerah; baik (cuaca)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 186
+ },
+ {
+  "kata": "いい天気",
+  "kana": "いいてんき",
+  "arti": "Cuacanya cerah; cuacanya baik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 187
+ },
+ {
+  "kata": "風",
+  "kana": "かぜ",
+  "arti": "Angin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 188
+ },
+ {
+  "kata": "雷",
+  "kana": "かみなり",
+  "arti": "Guntur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 189
+ },
+ {
+  "kata": "今",
+  "kana": "いま",
+  "arti": "Sekarang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 190
+ },
+ {
+  "kata": "昨日",
+  "kana": "きのう",
+  "arti": "Kemarin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 191
+ },
+ {
+  "kata": "ゆうべ",
+  "kana": "ゆうべ",
+  "arti": "Tadi malam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 192
+ },
+ {
+  "kata": "夜中",
+  "kana": "よなか",
+  "arti": "Tengah malam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 193
+ },
+ {
+  "kata": "明日",
+  "kana": "あした",
+  "arti": "Besok",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 194
+ },
+ {
+  "kata": "1日",
+  "kana": "いちにち",
+  "arti": "Sepanjang hari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 195
+ },
+ {
+  "kata": "服装",
+  "kana": "ふくそう",
+  "arti": "Pakaian",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 196
+ },
+ {
+  "kata": "台風",
+  "kana": "たいふう",
+  "arti": "Topan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 197
+ },
+ {
+  "kata": "外",
+  "kana": "そと",
+  "arti": "Di luar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 198
+ },
+ {
+  "kata": "町",
+  "kana": "まち",
+  "arti": "Kota",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 4,
+  "no": 199
+ },
+ {
+  "kata": "すごい",
+  "kana": "すごい",
+  "arti": "Deras (hujan); hebat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 4,
+  "no": 200
+ },
+ {
+  "kata": "強い",
+  "kana": "つよい",
+  "arti": "Kuat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 4,
+  "no": 201
+ },
+ {
+  "kata": "冷たい",
+  "kana": "つめたい",
+  "arti": "Dingin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 4,
+  "no": 202
+ },
+ {
+  "kata": "だいぶ",
+  "kana": "だいぶ",
+  "arti": "Banyak; cukup",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 4,
+  "no": 203
+ },
+ {
+  "kata": "ただ",
+  "kana": "ただ",
+  "arti": "Tapi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 4,
+  "no": 204
+ },
+ {
+  "kata": "本当ですね",
+  "kana": "ほんとうですね",
+  "arti": "Benar sekali",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 4,
+  "no": 205
+ },
+ {
+  "kata": "行ってみる",
+  "kana": "いってみる",
+  "arti": "Mencoba pergi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 5,
+  "grup": 1,
+  "no": 206
+ },
+ {
+  "kata": "知っている",
+  "kana": "しっている",
+  "arti": "Mengetahui",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 5,
+  "no": 207,
+  "grup": 1
+ },
+ {
+  "kata": "知る",
+  "kana": "しる",
+  "arti": "Mengetahui",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 5,
+  "grup": 1,
+  "no": 208
+ },
+ {
+  "kata": "泳ぐ",
+  "kana": "およぐ",
+  "arti": "Berenang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 5,
+  "grup": 1,
+  "no": 209
+ },
+ {
+  "kata": "見渡す",
+  "kana": "みわたす",
+  "arti": "Memandang/melihat ke sekeliling",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 5,
+  "grup": 1,
+  "no": 210
+ },
+ {
+  "kata": "緑",
+  "kana": "みどり",
+  "arti": "Pepohonan; tanaman hijau",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 211
+ },
+ {
+  "kata": "田舎",
+  "kana": "いなか",
+  "arti": "Desa; pedesaan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 212
+ },
+ {
+  "kata": "都会",
+  "kana": "とかい",
+  "arti": "Kota",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 213
+ },
+ {
+  "kata": "店",
+  "kana": "みせ",
+  "arti": "Toko / restoran",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 214
+ },
+ {
+  "kata": "ところ",
+  "kana": "ところ",
+  "arti": "Tempat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 215
+ },
+ {
+  "kata": "スポーツセンター",
+  "kana": "スポーツセンター",
+  "arti": "Sportscenter; pusat olahraga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 216
+ },
+ {
+  "kata": "建物",
+  "kana": "たてもの",
+  "arti": "Bangunan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 217
+ },
+ {
+  "kata": "ショッピングモール",
+  "kana": "ショッピングモール",
+  "arti": "Pusat perbelanjaan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 218
+ },
+ {
+  "kata": "一度",
+  "kana": "いちど",
+  "arti": "Sekali; satu kali",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 219
+ },
+ {
+  "kata": "場所",
+  "kana": "ばしょ",
+  "arti": "Tempat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 220
+ },
+ {
+  "kata": "おすすめ",
+  "kana": "おすすめ",
+  "arti": "Direkomendasikan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 221
+ },
+ {
+  "kata": "休憩所",
+  "kana": "きゅうけいじょ",
+  "arti": "Tempat istirahat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 222
+ },
+ {
+  "kata": "砂浜",
+  "kana": "すなはま",
+  "arti": "Pantai berpasir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 223
+ },
+ {
+  "kata": "丘",
+  "kana": "おか",
+  "arti": "Bukit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 224
+ },
+ {
+  "kata": "夕日",
+  "kana": "ゆうひ",
+  "arti": "Matahari terbenam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 5,
+  "no": 225
+ },
+ {
+  "kata": "多い",
+  "kana": "おおい",
+  "arti": "Banyak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 226
+ },
+ {
+  "kata": "少ない",
+  "kana": "すくない",
+  "arti": "Sedikit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 227
+ },
+ {
+  "kata": "やさしい",
+  "kana": "やさしい",
+  "arti": "Ramah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 228
+ },
+ {
+  "kata": "冷たい",
+  "kana": "つめたい",
+  "arti": "Dingin (sikap); tidak peduli",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 229
+ },
+ {
+  "kata": "住みやすい",
+  "kana": "すみやすい",
+  "arti": "Nyaman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 230
+ },
+ {
+  "kata": "安い",
+  "kana": "やすい",
+  "arti": "Murah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 231
+ },
+ {
+  "kata": "おもしろい",
+  "kana": "おもしろい",
+  "arti": "Menarik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 232
+ },
+ {
+  "kata": "遠い",
+  "kana": "とおい",
+  "arti": "Jauh",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 233
+ },
+ {
+  "kata": "美しい",
+  "kana": "うつくしい",
+  "arti": "Indah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 5,
+  "no": 234
+ },
+ {
+  "kata": "便利（な）",
+  "kana": "べんり（な）",
+  "arti": "Praktis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 5,
+  "no": 235
+ },
+ {
+  "kata": "不便（な）",
+  "kana": "ふべん（な）",
+  "arti": "Tidak praktis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 5,
+  "no": 236
+ },
+ {
+  "kata": "にぎやか（な）",
+  "kana": "にぎやか（な）",
+  "arti": "Ramai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 5,
+  "no": 237
+ },
+ {
+  "kata": "親切（な）",
+  "kana": "しんせつ（な）",
+  "arti": "Baik hati",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 5,
+  "no": 238
+ },
+ {
+  "kata": "きれい（な）",
+  "kana": "きれい（な）",
+  "arti": "Indah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 5,
+  "no": 239
+ },
+ {
+  "kata": "有名（な）",
+  "kana": "ゆうめい（な）",
+  "arti": "Terkenal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 5,
+  "no": 240
+ },
+ {
+  "kata": "どんな",
+  "kana": "どんな",
+  "arti": "Bagaimana",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 5,
+  "no": 241
+ },
+ {
+  "kata": "確かに",
+  "kana": "たしかに",
+  "arti": "Pastinya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 5,
+  "no": 242
+ },
+ {
+  "kata": "どこか",
+  "kana": "どこか",
+  "arti": "Suatu tempat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 5,
+  "no": 243
+ },
+ {
+  "kata": "ぜひ",
+  "kana": "ぜひ",
+  "arti": "Pastikan; jangan sampai tidak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 5,
+  "no": 244
+ },
+ {
+  "kata": "そうね……",
+  "kana": "そうね……",
+  "arti": "Hmm... (digunakan saat pembicara sedang berpikir)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 5,
+  "no": 245
+ },
+ {
+  "kata": "そうだなあ",
+  "kana": "そうだなあ",
+  "arti": "Hmm..apa ya.. (digunakan saat pembicara sedang berpikir)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 5,
+  "no": 246
+ },
+ {
+  "kata": "ある（町にあるもの）",
+  "kana": "ある（まちにあるもの）",
+  "arti": "Ada (berbagai hal / sesuatu yang ada di kota)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 6,
+  "grup": 1,
+  "no": 247
+ },
+ {
+  "kata": "曲がる",
+  "kana": "まがる",
+  "arti": "Belok; berbelok",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 6,
+  "grup": 1,
+  "no": 248
+ },
+ {
+  "kata": "渡る",
+  "kana": "わたる",
+  "arti": "Menyeberang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 6,
+  "grup": 1,
+  "no": 249
+ },
+ {
+  "kata": "帰る",
+  "kana": "かえる",
+  "arti": "Pulang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 6,
+  "grup": 1,
+  "no": 250
+ },
+ {
+  "kata": "送る",
+  "kana": "おくる",
+  "arti": "Mengantar (orang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 6,
+  "grup": 1,
+  "no": 251
+ },
+ {
+  "kata": "入る",
+  "kana": "はいる",
+  "arti": "Masuk; berbelok",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 6,
+  "grup": 1,
+  "no": 252
+ },
+ {
+  "kata": "見える",
+  "kana": "みえる",
+  "arti": "Terlihat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 6,
+  "grup": 2,
+  "no": 253
+ },
+ {
+  "kata": "もの",
+  "kana": "もの",
+  "arti": "Hal / sesuatu; benda",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 254
+ },
+ {
+  "kata": "信号",
+  "kana": "しんごう",
+  "arti": "Lampu lalu lintas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 255
+ },
+ {
+  "kata": "横断歩道",
+  "kana": "おうだんほどう",
+  "arti": "Penyeberangan pejalan kaki; zebracross",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 256
+ },
+ {
+  "kata": "角",
+  "kana": "かど",
+  "arti": "Sudut",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 257
+ },
+ {
+  "kata": "交差点",
+  "kana": "こうさてん",
+  "arti": "Persimpangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 258
+ },
+ {
+  "kata": "道",
+  "kana": "みち",
+  "arti": "Jalan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 259
+ },
+ {
+  "kata": "橋",
+  "kana": "はし",
+  "arti": "Jembatan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 260
+ },
+ {
+  "kata": "道案内",
+  "kana": "みちあんない",
+  "arti": "Petunjuk arah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 261
+ },
+ {
+  "kata": "左",
+  "kana": "ひだり",
+  "arti": "Kiri",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 262
+ },
+ {
+  "kata": "右",
+  "kana": "みぎ",
+  "arti": "Kanan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 263
+ },
+ {
+  "kata": "〜つ目",
+  "kana": "〜つめ",
+  "arti": "Yang~ (menyatakan urutan; angka)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 264
+ },
+ {
+  "kata": "1つ目",
+  "kana": "ひとつめ",
+  "arti": "Pertama",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 265
+ },
+ {
+  "kata": "2つ目",
+  "kana": "ふたつめ",
+  "arti": "Kedua",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 266
+ },
+ {
+  "kata": "バス停",
+  "kana": "バスてい",
+  "arti": "Pemberhentian bus; halte bus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 267
+ },
+ {
+  "kata": "郵便局",
+  "kana": "ゆうびんきょく",
+  "arti": "Kantor pos",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 268
+ },
+ {
+  "kata": "デパート",
+  "kana": "デパート",
+  "arti": "Toserba; pasaraya; departmentstore",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 269
+ },
+ {
+  "kata": "科学",
+  "kana": "かがく",
+  "arti": "Ilmu pengetahuan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 270
+ },
+ {
+  "kata": "博物館",
+  "kana": "はくぶつかん",
+  "arti": "Museum",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 271
+ },
+ {
+  "kata": "市立",
+  "kana": "しりつ",
+  "arti": "(milik) kota",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 272
+ },
+ {
+  "kata": "曲がったところ",
+  "kana": "まがったところ",
+  "arti": "Setelah berbelok",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 273
+ },
+ {
+  "kata": "銀行",
+  "kana": "ぎんこう",
+  "arti": "Bank",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 274
+ },
+ {
+  "kata": "神社",
+  "kana": "じんじゃ",
+  "arti": "Kuil Shinto",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 275
+ },
+ {
+  "kata": "駐車場",
+  "kana": "ちゅうしゃじょう",
+  "arti": "Tempat parkir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 276
+ },
+ {
+  "kata": "交番",
+  "kana": "こうばん",
+  "arti": "Pos polisi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 277
+ },
+ {
+  "kata": "病院",
+  "kana": "びょういん",
+  "arti": "Rumah sakit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 278
+ },
+ {
+  "kata": "ビル",
+  "kana": "ビル",
+  "arti": "Bangunan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 279
+ },
+ {
+  "kata": "アジア食材",
+  "kana": "アジアしょくざい",
+  "arti": "Bahan makanan khas Asia",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 280
+ },
+ {
+  "kata": "そちら",
+  "kana": "そちら",
+  "arti": "Di situ",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 281
+ },
+ {
+  "kata": "北口",
+  "kana": "きたぐち",
+  "arti": "Pintu utara",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 282
+ },
+ {
+  "kata": "間（〜と〜の間）",
+  "kana": "あいだ（〜と〜のあいだ）",
+  "arti": "Di antara 〜 dan 〜",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 283
+ },
+ {
+  "kata": "〜町（小島町）",
+  "kana": "〜ちょう（こじまちょう）",
+  "arti": "Kota~ (pembagian geografis dalam suatu distrik, mis. Kojima-cho / Kota Kojima)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 284
+ },
+ {
+  "kata": "高校",
+  "kana": "こうこう",
+  "arti": "SMA",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 6,
+  "no": 285
+ },
+ {
+  "kata": "黒い",
+  "kana": "くろい",
+  "arti": "Hitam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 6,
+  "no": 286
+ },
+ {
+  "kata": "白い",
+  "kana": "しろい",
+  "arti": "Putih",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 6,
+  "no": 287
+ },
+ {
+  "kata": "青い",
+  "kana": "あおい",
+  "arti": "Biru",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 6,
+  "no": 288
+ },
+ {
+  "kata": "まっすぐ",
+  "kana": "まっすぐ",
+  "arti": "Lurus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 6,
+  "no": 289
+ },
+ {
+  "kata": "ずっと",
+  "kana": "ずっと",
+  "arti": "(lurus) terus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 6,
+  "no": 290
+ },
+ {
+  "kata": "すぐ",
+  "kana": "すぐ",
+  "arti": "Langsung; tepat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 6,
+  "no": 291
+ },
+ {
+  "kata": "そうすると",
+  "kana": "そうすると",
+  "arti": "Setelah itu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 6,
+  "no": 292
+ },
+ {
+  "kata": "大きな",
+  "kana": "おおきな",
+  "arti": "Besar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 6,
+  "no": 293
+ },
+ {
+  "kata": "どの辺？",
+  "kana": "どのへん？",
+  "arti": "Di daerah mana?",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 6,
+  "no": 294
+ },
+ {
+  "kata": "ここでいいです",
+  "kana": "ここでいいです",
+  "arti": "Di sini saja.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 6,
+  "no": 295
+ },
+ {
+  "kata": "始まる",
+  "kana": "はじまる",
+  "arti": "Mulai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 1,
+  "no": 296
+ },
+ {
+  "kata": "急ぐ",
+  "kana": "いそぐ",
+  "arti": "Bergegas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 1,
+  "no": 297
+ },
+ {
+  "kata": "道に迷う",
+  "kana": "みちにまよう",
+  "arti": "Tersesat di jalan; salah jalan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 1,
+  "no": 298
+ },
+ {
+  "kata": "着く",
+  "kana": "つく",
+  "arti": "Tiba",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 1,
+  "no": 299
+ },
+ {
+  "kata": "待つ",
+  "kana": "まつ",
+  "arti": "Menunggu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 1,
+  "no": 300
+ },
+ {
+  "kata": "始める",
+  "kana": "はじめる",
+  "arti": "Mulai; memulai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 2,
+  "no": 301
+ },
+ {
+  "kata": "遅れる",
+  "kana": "おくれる",
+  "arti": "Terlambat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 2,
+  "no": 302
+ },
+ {
+  "kata": "まちがえる",
+  "kana": "まちがえる",
+  "arti": "Salah (salah paham)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 2,
+  "no": 303
+ },
+ {
+  "kata": "案内する",
+  "kana": "あんないする",
+  "arti": "Memandu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 3,
+  "no": 304
+ },
+ {
+  "kata": "待ち合わせする",
+  "kana": "まちあわせする",
+  "arti": "Bertemu (satu sama lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 3,
+  "no": 305
+ },
+ {
+  "kata": "ねぼうする",
+  "kana": "ねぼうする",
+  "arti": "Terlambat bangun; kesiangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "grup": 3,
+  "no": 306
+ },
+ {
+  "kata": "集合（する）",
+  "kana": "しゅうごう（する）",
+  "arti": "Berkumpul",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 7,
+  "no": 307,
+  "grup": 3
+ },
+ {
+  "kata": "駅",
+  "kana": "えき",
+  "arti": "Stasiun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 308
+ },
+ {
+  "kata": "受付",
+  "kana": "うけつけ",
+  "arti": "Resepsionis; meja informasi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 309
+ },
+ {
+  "kata": "ホール",
+  "kana": "ホール",
+  "arti": "Aula",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 310
+ },
+ {
+  "kata": "会社",
+  "kana": "かいしゃ",
+  "arti": "Perusahaan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 311
+ },
+ {
+  "kata": "門",
+  "kana": "もん",
+  "arti": "Gerbang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 312
+ },
+ {
+  "kata": "待ち合わせ",
+  "kana": "まちあわせ",
+  "arti": "Janjian bertemu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 313
+ },
+ {
+  "kata": "イベント",
+  "kana": "イベント",
+  "arti": "Acara",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 314
+ },
+ {
+  "kata": "スタッフ",
+  "kana": "スタッフ",
+  "arti": "Staf",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 315
+ },
+ {
+  "kata": "〜前（30分前）",
+  "kana": "〜まえ（さんじゅっぷんまえ）",
+  "arti": "〜 sebelum (30 menit sebelum)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 316
+ },
+ {
+  "kata": "平和",
+  "kana": "へいわ",
+  "arti": "Perdamaian",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 317
+ },
+ {
+  "kata": "鳥",
+  "kana": "とり",
+  "arti": "Burung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 318
+ },
+ {
+  "kata": "像",
+  "kana": "ぞう",
+  "arti": "Patung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 319
+ },
+ {
+  "kata": "事故",
+  "kana": "じこ",
+  "arti": "Kecelakaan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 320
+ },
+ {
+  "kata": "時間",
+  "kana": "じかん",
+  "arti": "Waktu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 7,
+  "no": 321
+ },
+ {
+  "kata": "では",
+  "kana": "では",
+  "arti": "Jadi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 7,
+  "no": 322
+ },
+ {
+  "kata": "今から",
+  "kana": "いまから",
+  "arti": "Dari sekarang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 7,
+  "no": 323
+ },
+ {
+  "kata": "先に",
+  "kana": "さきに",
+  "arti": "Lebih dulu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 7,
+  "no": 324
+ },
+ {
+  "kata": "それ、何ですか？",
+  "kana": "それ、なんですか？",
+  "arti": "Apa itu? (Ungkapan konfirmasi yang digunakan untuk bertanya sebaliknya kepada pembicara ketika kita tidak memahami apa yang diucapkan olehnya)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 7,
+  "no": 325
+ },
+ {
+  "kata": "やる",
+  "kana": "やる",
+  "arti": "Melakukan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 8,
+  "grup": 1,
+  "no": 326
+ },
+ {
+  "kata": "わかる",
+  "kana": "わかる",
+  "arti": "Mengerti",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 8,
+  "grup": 1,
+  "no": 327
+ },
+ {
+  "kata": "おろす",
+  "kana": "おろす",
+  "arti": "Menarik / mengambil (uang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 8,
+  "grup": 1,
+  "no": 328
+ },
+ {
+  "kata": "休む",
+  "kana": "やすむ",
+  "arti": "Istirahat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 8,
+  "grup": 1,
+  "no": 329
+ },
+ {
+  "kata": "お腹がすく",
+  "kana": "おなかがすく",
+  "arti": "Merasa lapar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 8,
+  "grup": 1,
+  "no": 330
+ },
+ {
+  "kata": "足りない",
+  "kana": "たりない",
+  "arti": "Tidak cukup; kurang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 8,
+  "no": 331,
+  "grup": 2
+ },
+ {
+  "kata": "感動する",
+  "kana": "かんどうする",
+  "arti": "Terkesan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 8,
+  "grup": 3,
+  "no": 332
+ },
+ {
+  "kata": "動物園",
+  "kana": "どうぶつえん",
+  "arti": "Kebun binatang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 333
+ },
+ {
+  "kata": "お城",
+  "kana": "おしろ",
+  "arti": "Istana",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 334
+ },
+ {
+  "kata": "アウトレットモール",
+  "kana": "アウトレットモール",
+  "arti": "Outletmall",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 335
+ },
+ {
+  "kata": "プロレス",
+  "kana": "プロレス",
+  "arti": "Gulat profesional",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 336
+ },
+ {
+  "kata": "タワー",
+  "kana": "タワー",
+  "arti": "Menara",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 337
+ },
+ {
+  "kata": "野球",
+  "kana": "やきゅう",
+  "arti": "Bisbol",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 338
+ },
+ {
+  "kata": "アジア",
+  "kana": "アジア",
+  "arti": "Asia",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 339
+ },
+ {
+  "kata": "市民体育館",
+  "kana": "しみんたいいくかん",
+  "arti": "Gimnasium / gedung olahraga publik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 340
+ },
+ {
+  "kata": "試合",
+  "kana": "しあい",
+  "arti": "Pertandingan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 341
+ },
+ {
+  "kata": "メンバー",
+  "kana": "メンバー",
+  "arti": "Anggota",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 342
+ },
+ {
+  "kata": "お金",
+  "kana": "おかね",
+  "arti": "Uang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 343
+ },
+ {
+  "kata": "食事",
+  "kana": "しょくじ",
+  "arti": "Makan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 344
+ },
+ {
+  "kata": "ジョギングシューズ",
+  "kana": "ジョギングシューズ",
+  "arti": "Sepatu joging",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 345
+ },
+ {
+  "kata": "ATM",
+  "kana": "エーティーエム",
+  "arti": "ATM (Anjungan Tunai Mandiri)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 346
+ },
+ {
+  "kata": "ゲームコーナー",
+  "kana": "ゲームコーナー",
+  "arti": "Gamearcade; pusat permainan arkade",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 347
+ },
+ {
+  "kata": "フードコート",
+  "kana": "フードコート",
+  "arti": "Foodcourt; pujasera (pusat jajanan serbaada)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 348
+ },
+ {
+  "kata": "カフェ",
+  "kana": "カフェ",
+  "arti": "Kafe",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 349
+ },
+ {
+  "kata": "映画館",
+  "kana": "えいがかん",
+  "arti": "Bioskop",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 350
+ },
+ {
+  "kata": "スポーツ店",
+  "kana": "スポーツてん",
+  "arti": "Toko peralatan olahraga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 351
+ },
+ {
+  "kata": "このあと",
+  "kana": "このあと",
+  "arti": "Setelah ini; kemudian",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 352
+ },
+ {
+  "kata": "展覧会",
+  "kana": "てんらんかい",
+  "arti": "Pameran",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 353
+ },
+ {
+  "kata": "パンダ",
+  "kana": "パンダ",
+  "arti": "Panda",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 354
+ },
+ {
+  "kata": "サル",
+  "kana": "サル",
+  "arti": "Kera",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 355
+ },
+ {
+  "kata": "現代",
+  "kana": "げんだい",
+  "arti": "Modern",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 356
+ },
+ {
+  "kata": "作品",
+  "kana": "さくひん",
+  "arti": "Karya seni",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 357
+ },
+ {
+  "kata": "ホラー映画",
+  "kana": "ホラーえいが",
+  "arti": "Film horor",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 8,
+  "no": 358
+ },
+ {
+  "kata": "すばらしい",
+  "kana": "すばらしい",
+  "arti": "Bagus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 8,
+  "no": 359
+ },
+ {
+  "kata": "難しい",
+  "kana": "むずかしい",
+  "arti": "Sukar; sulit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 8,
+  "no": 360
+ },
+ {
+  "kata": "かわいい",
+  "kana": "かわいい",
+  "arti": "Lucu; manis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 8,
+  "no": 361
+ },
+ {
+  "kata": "無理（な）",
+  "kana": "むり（な）",
+  "arti": "Tidak mungkin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 8,
+  "no": 362
+ },
+ {
+  "kata": "すごく",
+  "kana": "すごく",
+  "arti": "Sangat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 8,
+  "no": 363
+ },
+ {
+  "kata": "ちょっと",
+  "kana": "ちょっと",
+  "arti": "Sedikit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 8,
+  "no": 364
+ },
+ {
+  "kata": "何か",
+  "kana": "なにか",
+  "arti": "Sesuatu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 8,
+  "no": 365
+ },
+ {
+  "kata": "その前に",
+  "kana": "そのまえに",
+  "arti": "Sebelum itu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 8,
+  "no": 366
+ },
+ {
+  "kata": "違う",
+  "kana": "ちがう",
+  "arti": "Berbeda",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 1,
+  "no": 367
+ },
+ {
+  "kata": "貸す",
+  "kana": "かす",
+  "arti": "Meminjamkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 1,
+  "no": 368
+ },
+ {
+  "kata": "書く",
+  "kana": "かく",
+  "arti": "Menulis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 1,
+  "no": 369
+ },
+ {
+  "kata": "言う",
+  "kana": "いう",
+  "arti": "Mengatakan; mengucapkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 1,
+  "no": 370
+ },
+ {
+  "kata": "探す",
+  "kana": "さがす",
+  "arti": "Mencari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 1,
+  "no": 371
+ },
+ {
+  "kata": "似ている",
+  "kana": "にている",
+  "arti": "Serupa; mirip",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "no": 372,
+  "grup": 2
+ },
+ {
+  "kata": "覚える",
+  "kana": "おぼえる",
+  "arti": "Menghafal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 2,
+  "no": 373
+ },
+ {
+  "kata": "教える",
+  "kana": "おしえる",
+  "arti": "Mengajar; mengajarkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 2,
+  "no": 374
+ },
+ {
+  "kata": "見せる",
+  "kana": "みせる",
+  "arti": "Memperlihatkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 2,
+  "no": 375
+ },
+ {
+  "kata": "チェックする",
+  "kana": "チェックする",
+  "arti": "Memeriksa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 3,
+  "no": 376
+ },
+ {
+  "kata": "説明する",
+  "kana": "せつめいする",
+  "arti": "Menjelaskan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 9,
+  "grup": 3,
+  "no": 377
+ },
+ {
+  "kata": "勉強",
+  "kana": "べんきょう",
+  "arti": "Belajar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 378
+ },
+ {
+  "kata": "文法",
+  "kana": "ぶんぽう",
+  "arti": "Tata bahasa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 379
+ },
+ {
+  "kata": "発音",
+  "kana": "はつおん",
+  "arti": "Pelafalan; pengucapan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 380
+ },
+ {
+  "kata": "文字",
+  "kana": "もじ",
+  "arti": "Huruf",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 381
+ },
+ {
+  "kata": "ひらがな",
+  "kana": "ひらがな",
+  "arti": "Hiragana",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 382
+ },
+ {
+  "kata": "カタカナ",
+  "kana": "カタカナ",
+  "arti": "Katakana",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 383
+ },
+ {
+  "kata": "漢字",
+  "kana": "かんじ",
+  "arti": "Kanji",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 384
+ },
+ {
+  "kata": "会話",
+  "kana": "かいわ",
+  "arti": "Percakapan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 385
+ },
+ {
+  "kata": "モンゴル語",
+  "kana": "モンゴルご",
+  "arti": "Bahasa Mongolia",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 386
+ },
+ {
+  "kata": "ベトナム語",
+  "kana": "ベトナムご",
+  "arti": "Bahasa Vietnam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 387
+ },
+ {
+  "kata": "辞書",
+  "kana": "じしょ",
+  "arti": "Kamus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 388
+ },
+ {
+  "kata": "紙",
+  "kana": "かみ",
+  "arti": "Kertas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 389
+ },
+ {
+  "kata": "〜方（読み方）",
+  "kana": "〜かた（よみかた）",
+  "arti": "Cara 〜 (cara membaca)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 390
+ },
+ {
+  "kata": "メール",
+  "kana": "メール",
+  "arti": "Surel (surat elektronik)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 391
+ },
+ {
+  "kata": "書類",
+  "kana": "しょるい",
+  "arti": "Dokumen",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 392
+ },
+ {
+  "kata": "教科書",
+  "kana": "きょうかしょ",
+  "arti": "Buku pelajaran",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 393
+ },
+ {
+  "kata": "練習",
+  "kana": "れんしゅう",
+  "arti": "Latihan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 394
+ },
+ {
+  "kata": "教室",
+  "kana": "きょうしつ",
+  "arti": "Ruang kelas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 395
+ },
+ {
+  "kata": "無料",
+  "kana": "むりょう",
+  "arti": "Gratis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 396
+ },
+ {
+  "kata": "先生",
+  "kana": "せんせい",
+  "arti": "Guru",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 9,
+  "no": 397
+ },
+ {
+  "kata": "難しい",
+  "kana": "むずかしい",
+  "arti": "Susah; sulit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 9,
+  "no": 398
+ },
+ {
+  "kata": "簡単（な）",
+  "kana": "かんたん（な）",
+  "arti": "Mudah; gampang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 9,
+  "no": 399
+ },
+ {
+  "kata": "得意（な）",
+  "kana": "とくい（な）",
+  "arti": "Mahir; pandai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 9,
+  "no": 400
+ },
+ {
+  "kata": "苦手（な）",
+  "kana": "にがて（な）",
+  "arti": "Tidak mahir; tidak pandai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 9,
+  "no": 401
+ },
+ {
+  "kata": "ゆっくり",
+  "kana": "ゆっくり",
+  "arti": "Pelan-pelan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 9,
+  "no": 402
+ },
+ {
+  "kata": "何回も",
+  "kana": "なんかいも",
+  "arti": "Berulang kali; berkali-kali",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 9,
+  "no": 403
+ },
+ {
+  "kata": "自信がありません",
+  "kana": "じしんがありません",
+  "arti": "Tidak percaya diri",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 9,
+  "no": 404
+ },
+ {
+  "kata": "聞く",
+  "kana": "きく",
+  "arti": "Bertanya; menanyakan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 10,
+  "grup": 1,
+  "no": 405
+ },
+ {
+  "kata": "払う",
+  "kana": "はらう",
+  "arti": "Membayar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 10,
+  "grup": 1,
+  "no": 406
+ },
+ {
+  "kata": "興味がある",
+  "kana": "きょうみがある",
+  "arti": "Tertarik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 10,
+  "grup": 1,
+  "no": 407
+ },
+ {
+  "kata": "使う",
+  "kana": "つかう",
+  "arti": "Menggunakan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 10,
+  "grup": 1,
+  "no": 408
+ },
+ {
+  "kata": "参加する",
+  "kana": "さんかする",
+  "arti": "Ikut serta; berpartisipasi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 10,
+  "grup": 3,
+  "no": 409
+ },
+ {
+  "kata": "用意する",
+  "kana": "よういする",
+  "arti": "Menyediakan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 10,
+  "grup": 3,
+  "no": 410
+ },
+ {
+  "kata": "持って来る",
+  "kana": "もってくる",
+  "arti": "Membawakan; membawa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 10,
+  "grup": 3,
+  "no": 411
+ },
+ {
+  "kata": "曜日",
+  "kana": "ようび",
+  "arti": "Hari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 412
+ },
+ {
+  "kata": "時間",
+  "kana": "じかん",
+  "arti": "Waktu; jam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 413
+ },
+ {
+  "kata": "費用",
+  "kana": "ひよう",
+  "arti": "Biaya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 414
+ },
+ {
+  "kata": "毎月",
+  "kana": "まいつき",
+  "arti": "Setiap bulan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 415
+ },
+ {
+  "kata": "第〜（第3木曜日）",
+  "kana": "だい〜（だいさんもくようび）",
+  "arti": "Ke~ (menyatakan urutan ke-1, ke-2, ke-3 dan seterusnya. Misalnya: hari Kamis ke-3 (ketiga) setiap bulannya)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 416
+ },
+ {
+  "kata": "公民館",
+  "kana": "こうみんかん",
+  "arti": "Balai kegiatan publik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 417
+ },
+ {
+  "kata": "問い合わせ",
+  "kana": "といあわせ",
+  "arti": "Informasi lebih lanjut",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 418
+ },
+ {
+  "kata": "書道",
+  "kana": "しょどう",
+  "arti": "Kaligrafi Jepang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 419
+ },
+ {
+  "kata": "日時",
+  "kana": "にちじ",
+  "arti": "Tanggal, hari dan waktu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 420
+ },
+ {
+  "kata": "〜代（テキスト代）",
+  "kana": "〜だい（テキストだい）",
+  "arti": "Biaya 〜 (biaya buku)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 421
+ },
+ {
+  "kata": "外国人向け",
+  "kana": "がいこくじんむけ",
+  "arti": "Bagi orang asing",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 422
+ },
+ {
+  "kata": "体験教室",
+  "kana": "たいけんきょうしつ",
+  "arti": "Kelas percobaan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 423
+ },
+ {
+  "kata": "合気道",
+  "kana": "あいきどう",
+  "arti": "Aikido",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 424
+ },
+ {
+  "kata": "道具",
+  "kana": "どうぐ",
+  "arti": "Alat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 425
+ },
+ {
+  "kata": "クラス",
+  "kana": "クラス",
+  "arti": "Kelas; kursus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 426
+ },
+ {
+  "kata": "最初",
+  "kana": "さいしょ",
+  "arti": "Awalnya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 427
+ },
+ {
+  "kata": "コース",
+  "kana": "コース",
+  "arti": "Kursus; program",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 428
+ },
+ {
+  "kata": "全部",
+  "kana": "ぜんぶ",
+  "arti": "Semua",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 429
+ },
+ {
+  "kata": "週",
+  "kana": "しゅう",
+  "arti": "Pekan; minggu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 430
+ },
+ {
+  "kata": "何回",
+  "kana": "なんかい",
+  "arti": "Berapa kali",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 431
+ },
+ {
+  "kata": "〜回（１回）",
+  "kana": "〜かい（いっかい",
+  "arti": "〜 kali (satu kali)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 432
+ },
+ {
+  "kata": "チラシ",
+  "kana": "チラシ",
+  "arti": "Selebaran",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 433
+ },
+ {
+  "kata": "母語",
+  "kana": "ぼご",
+  "arti": "Bahasa ibu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 434
+ },
+ {
+  "kata": "意味",
+  "kana": "いみ",
+  "arti": "Arti; makna",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 435
+ },
+ {
+  "kata": "どんなこと",
+  "kana": "どんなこと",
+  "arti": "Hal seperti apa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 10,
+  "no": 436
+ },
+ {
+  "kata": "必要（な）",
+  "kana": "ひつよう（な）",
+  "arti": "Perlu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 10,
+  "no": 437
+ },
+ {
+  "kata": "あとは",
+  "kana": "あとは",
+  "arti": "Setelah itu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 10,
+  "no": 438
+ },
+ {
+  "kata": "それとも",
+  "kana": "それとも",
+  "arti": "Atau",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 10,
+  "no": 439
+ },
+ {
+  "kata": "もっと",
+  "kana": "もっと",
+  "arti": "Lebih",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 10,
+  "no": 440
+ },
+ {
+  "kata": "ただ",
+  "kana": "ただ",
+  "arti": "Gratis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 10,
+  "no": 441
+ },
+ {
+  "kata": "どういう",
+  "kana": "どういう",
+  "arti": "Apa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 10,
+  "no": 442
+ },
+ {
+  "kata": "前に",
+  "kana": "まえに",
+  "arti": "Sebelum; sebelumnya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 10,
+  "no": 443
+ },
+ {
+  "kata": "まだ空いていますか？",
+  "kana": "まだあいていますか？",
+  "arti": "Apakah masih ada tempat?",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 10,
+  "no": 444
+ },
+ {
+  "kata": "もういっぱいです",
+  "kana": "もういっぱいです",
+  "arti": "Sudah penuh",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 10,
+  "no": 445
+ },
+ {
+  "kata": "ちょっといいですか？",
+  "kana": "ちょっといいですか？",
+  "arti": "Bisa minta waktu sebentar?",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 10,
+  "no": 446
+ },
+ {
+  "kata": "持って行く",
+  "kana": "もっていく",
+  "arti": "Membawa; pergi dengan membawa~",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 11,
+  "grup": 1,
+  "no": 447
+ },
+ {
+  "kata": "手伝う",
+  "kana": "てつだう",
+  "arti": "Membantu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 11,
+  "grup": 1,
+  "no": 448
+ },
+ {
+  "kata": "焼く",
+  "kana": "やく",
+  "arti": "Bakar; panggang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 11,
+  "grup": 1,
+  "no": 449
+ },
+ {
+  "kata": "売る",
+  "kana": "うる",
+  "arti": "Menjual",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 11,
+  "grup": 1,
+  "no": 450
+ },
+ {
+  "kata": "入っている",
+  "kana": "はいっている",
+  "arti": "Mengandung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 11,
+  "no": 451,
+  "grup": 1
+ },
+ {
+  "kata": "もつ",
+  "kana": "もつ",
+  "arti": "Tahan, awet",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 11,
+  "grup": 1,
+  "no": 452
+ },
+ {
+  "kata": "たれ",
+  "kana": "たれ",
+  "arti": "Tare (saus celup; saus cocol)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 453
+ },
+ {
+  "kata": "からあげ",
+  "kana": "からあげ",
+  "arti": "Karaage (ayam goreng khas Jepang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 454
+ },
+ {
+  "kata": "わりばし",
+  "kana": "わりばし",
+  "arti": "Sumpit kayu sekali pakai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 455
+ },
+ {
+  "kata": "バーベキュー",
+  "kana": "バーベキュー",
+  "arti": "Barbeku; BBQ",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 456
+ },
+ {
+  "kata": "肉",
+  "kana": "にく",
+  "arti": "Daging",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 457
+ },
+ {
+  "kata": "牛肉",
+  "kana": "ぎゅうにく",
+  "arti": "Daging sapi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 458
+ },
+ {
+  "kata": "豚肉",
+  "kana": "ぶたにく",
+  "arti": "Daging babi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 459
+ },
+ {
+  "kata": "鶏肉",
+  "kana": "とりにく",
+  "arti": "Daging ayam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 460
+ },
+ {
+  "kata": "ソーセージ",
+  "kana": "ソーセージ",
+  "arti": "Sosis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 461
+ },
+ {
+  "kata": "シーフード",
+  "kana": "シーフード",
+  "arti": "Makanan laut; seafood",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 462
+ },
+ {
+  "kata": "魚",
+  "kana": "さかな",
+  "arti": "Ikan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 463
+ },
+ {
+  "kata": "エビ",
+  "kana": "エビ",
+  "arti": "Udang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 464
+ },
+ {
+  "kata": "イカ",
+  "kana": "イカ",
+  "arti": "Cumi-cumi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 465
+ },
+ {
+  "kata": "ホタテ",
+  "kana": "ホタテ",
+  "arti": "Kerang; simping",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 466
+ },
+ {
+  "kata": "りんご",
+  "kana": "りんご",
+  "arti": "Apel",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 467
+ },
+ {
+  "kata": "バナナ",
+  "kana": "バナナ",
+  "arti": "Pisang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 468
+ },
+ {
+  "kata": "焼きそば",
+  "kana": "やきそば",
+  "arti": "Yakisoba (mie goreng)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 469
+ },
+ {
+  "kata": "おにぎり",
+  "kana": "おにぎり",
+  "arti": "Onigiri (riceball; nasi kepal)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 470
+ },
+ {
+  "kata": "焼肉",
+  "kana": "やきにく",
+  "arti": "Yakiniku (daging panggang khas Jepang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 471
+ },
+ {
+  "kata": "ソース",
+  "kana": "ソース",
+  "arti": "Saus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 472
+ },
+ {
+  "kata": "お菓子",
+  "kana": "おかし",
+  "arti": "Kue",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 473
+ },
+ {
+  "kata": "ソフトドリンク",
+  "kana": "ソフトドリンク",
+  "arti": "Softdrink; minuman ringan (tanpa alkohol)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 474
+ },
+ {
+  "kata": "お茶",
+  "kana": "おちゃ",
+  "arti": "Teh; teh khas Jepang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 475
+ },
+ {
+  "kata": "ジュース",
+  "kana": "ジュース",
+  "arti": "Jus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 476
+ },
+ {
+  "kata": "お酒",
+  "kana": "おさけ",
+  "arti": "Alkohol",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 477
+ },
+ {
+  "kata": "ビール",
+  "kana": "ビール",
+  "arti": "Bir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 478
+ },
+ {
+  "kata": "ワイン",
+  "kana": "ワイン",
+  "arti": "Anggur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 479
+ },
+ {
+  "kata": "日本酒",
+  "kana": "にほんしゅ",
+  "arti": "Sake (minuman beralkohol khas Jepang hasil fermentasi beras)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 480
+ },
+ {
+  "kata": "焼酎",
+  "kana": "しょうちゅう",
+  "arti": "Shochu (minuman beralkohol khas Jepang yang dibuat dengan proses penyulingan)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 481
+ },
+ {
+  "kata": "コップ",
+  "kana": "コップ",
+  "arti": "Cangkir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 482
+ },
+ {
+  "kata": "お皿",
+  "kana": "おさら",
+  "arti": "Piring",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 483
+ },
+ {
+  "kata": "ごみ袋",
+  "kana": "ごみぶくろ",
+  "arti": "Kantong sampah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 484
+ },
+ {
+  "kata": "準備",
+  "kana": "じゅんび",
+  "arti": "Persiapan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 485
+ },
+ {
+  "kata": "飲み物",
+  "kana": "のみもの",
+  "arti": "Minuman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 486
+ },
+ {
+  "kata": "バーベキュー場",
+  "kana": "バーベキューじょう",
+  "arti": "Area pesta barbeku",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 487
+ },
+ {
+  "kata": "デザート",
+  "kana": "デザート",
+  "arti": "Makanan pencuci mulut",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 488
+ },
+ {
+  "kata": "焼き鳥",
+  "kana": "やきとり",
+  "arti": "Yakitori (sate ayam khas Jepang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 489
+ },
+ {
+  "kata": "塩",
+  "kana": "しお",
+  "arti": "Garam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 490
+ },
+ {
+  "kata": "紅茶",
+  "kana": "こうちゃ",
+  "arti": "Teh hitam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 491
+ },
+ {
+  "kata": "ウーロン茶",
+  "kana": "ウーロンちゃ",
+  "arti": "Teh oolong",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 492
+ },
+ {
+  "kata": "チョコレートケーキ",
+  "kana": "チョコレートケーキ",
+  "arti": "Kue cokelat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 493
+ },
+ {
+  "kata": "チーズケーキ",
+  "kana": "チーズケーキ",
+  "arti": "Kue keju",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 494
+ },
+ {
+  "kata": "どっち",
+  "kana": "どっち",
+  "arti": "Yang mana (kata tanya bentuk informal untuk memilih antara 2 pilihan)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 495
+ },
+ {
+  "kata": "どれ",
+  "kana": "どれ",
+  "arti": "Yang mana (kata tanya untuk memilih antara 3 pilihan atau lebih)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 496
+ },
+ {
+  "kata": "両方",
+  "kana": "りょうほう",
+  "arti": "Keduanya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 497
+ },
+ {
+  "kata": "アレルギー",
+  "kana": "アレルギー",
+  "arti": "Alergi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 498
+ },
+ {
+  "kata": "カニ",
+  "kana": "カニ",
+  "arti": "Kepiting",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 499
+ },
+ {
+  "kata": "卵",
+  "kana": "たまご",
+  "arti": "Telur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 500
+ },
+ {
+  "kata": "ピーナッツ",
+  "kana": "ピーナッツ",
+  "arti": "Kacang-kacangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 501
+ },
+ {
+  "kata": "落花生",
+  "kana": "らっかせい",
+  "arti": "Kacang tanah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 502
+ },
+ {
+  "kata": "そば粉",
+  "kana": "そばこ",
+  "arti": "Tepung soba",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 503
+ },
+ {
+  "kata": "小麦",
+  "kana": "こむぎ",
+  "arti": "Gandum",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 504
+ },
+ {
+  "kata": "小麦粉",
+  "kana": "こむぎこ",
+  "arti": "Tepung gandum; tepung terigu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 505
+ },
+ {
+  "kata": "乳製品",
+  "kana": "にゅうせいひん",
+  "arti": "Produk susu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 506
+ },
+ {
+  "kata": "牛乳",
+  "kana": "ぎゅうにゅう",
+  "arti": "Susu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 507
+ },
+ {
+  "kata": "バター",
+  "kana": "バター",
+  "arti": "Mentega",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 508
+ },
+ {
+  "kata": "チーズ",
+  "kana": "チーズ",
+  "arti": "Keju",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 509
+ },
+ {
+  "kata": "ヨーグルト",
+  "kana": "ヨーグルト",
+  "arti": "Yoghurt",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 510
+ },
+ {
+  "kata": "材料",
+  "kana": "ざいりょう",
+  "arti": "Bahan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 511
+ },
+ {
+  "kata": "ハラル",
+  "kana": "ハラル",
+  "arti": "Halal (bahan makanan dan masakan yang boleh dikonsumsi oleh orang muslim)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 512
+ },
+ {
+  "kata": "消費期限",
+  "kana": "しょうひきげん",
+  "arti": "Tanggal kedaluwarsa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 513
+ },
+ {
+  "kata": "ピザ",
+  "kana": "ピザ",
+  "arti": "Piza",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 514
+ },
+ {
+  "kata": "コーナー",
+  "kana": "コーナー",
+  "arti": "Bagian; pojok",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 515
+ },
+ {
+  "kata": "商品",
+  "kana": "しょうひん",
+  "arti": "Produk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 516
+ },
+ {
+  "kata": "すべて",
+  "kana": "すべて",
+  "arti": "Semua",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 517
+ },
+ {
+  "kata": "レトルト",
+  "kana": "レトルト",
+  "arti": "Makanan siap santap dalam kemasan (dapat disantap setelah dipanaskan atau dimasak di dalam air mendidih)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 518
+ },
+ {
+  "kata": "乳成分",
+  "kana": "にゅうせいぶん",
+  "arti": "Kandungan susu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 519
+ },
+ {
+  "kata": "大豆",
+  "kana": "だいず",
+  "arti": "Kedelai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 520
+ },
+ {
+  "kata": "おにぎり",
+  "kana": "おにぎり",
+  "arti": "Onigiri (nasi kepal khas Jepang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 521
+ },
+ {
+  "kata": "チョコレート",
+  "kana": "チョコレート",
+  "arti": "Cokelat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 11,
+  "no": 522
+ },
+ {
+  "kata": "よかったら",
+  "kana": "よかったら",
+  "arti": "Kalau (Anda) mau",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 11,
+  "no": 523
+ },
+ {
+  "kata": "今日中に",
+  "kana": "きょうじゅうに",
+  "arti": "Hari ini",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 11,
+  "no": 524
+ },
+ {
+  "kata": "取り出す",
+  "kana": "とりだす",
+  "arti": "Mengeluarkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 12,
+  "grup": 1,
+  "no": 525
+ },
+ {
+  "kata": "注ぐ",
+  "kana": "そそぐ",
+  "arti": "Menuangkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 12,
+  "grup": 1,
+  "no": 526
+ },
+ {
+  "kata": "とれる",
+  "kana": "とれる",
+  "arti": "Petik; memetik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 12,
+  "grup": 2,
+  "no": 527
+ },
+ {
+  "kata": "入れる",
+  "kana": "いれる",
+  "arti": "Memasukkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 12,
+  "grup": 2,
+  "no": 528
+ },
+ {
+  "kata": "捨てる",
+  "kana": "すてる",
+  "arti": "Membuang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 12,
+  "grup": 2,
+  "no": 529
+ },
+ {
+  "kata": "かける",
+  "kana": "かける",
+  "arti": "Menaburkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 12,
+  "grup": 2,
+  "no": 530
+ },
+ {
+  "kata": "混ぜる",
+  "kana": "まぜる",
+  "arti": "Mengaduk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 12,
+  "grup": 2,
+  "no": 531
+ },
+ {
+  "kata": "味",
+  "kana": "あじ",
+  "arti": "Rasa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 532
+ },
+ {
+  "kata": "お弁当",
+  "kana": "おべんとう",
+  "arti": "Bekal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 533
+ },
+ {
+  "kata": "チョコレートバニラ",
+  "kana": "チョコレートバニラクリームラテ",
+  "arti": "Minuman chocolatevanillacreamlatte",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 534
+ },
+ {
+  "kata": "みかん",
+  "kana": "みかん",
+  "arti": "Jeruk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 535
+ },
+ {
+  "kata": "庭",
+  "kana": "にわ",
+  "arti": "Halaman; pekarangan; taman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 536
+ },
+ {
+  "kata": "卵焼き",
+  "kana": "たまごやき",
+  "arti": "Tamago-yaki (telur dadar gulung)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 537
+ },
+ {
+  "kata": "お好み焼き",
+  "kana": "おこのみやき",
+  "arti": "Okonomiyaki (panekuk khas Jepang yang isiannya berbagai macam jenis sayur, daging, dan seafood)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 538
+ },
+ {
+  "kata": "梅干し",
+  "kana": "うめぼし",
+  "arti": "Umeboshi (asinan buah prem Jepang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 539
+ },
+ {
+  "kata": "すき焼き",
+  "kana": "すきやき",
+  "arti": "Sukiyaki (hidangan rebus yang berisi irisan tipis daging sapi, daun bawang, sayur, dll yang dimasak dalam panci)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 540
+ },
+ {
+  "kata": "生",
+  "kana": "なま",
+  "arti": "Mentah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 541
+ },
+ {
+  "kata": "バインセオ",
+  "kana": "バインセオ",
+  "arti": "Banhxeo (panekuk gurih khas Vietnam)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 542
+ },
+ {
+  "kata": "茶碗蒸し",
+  "kana": "ちゃわんむし",
+  "arti": "Chawanmushi (telur kukus khas Jepang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 543
+ },
+ {
+  "kata": "プリン",
+  "kana": "プリン",
+  "arti": "Puding",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 544
+ },
+ {
+  "kata": "だし",
+  "kana": "だし",
+  "arti": "Dashi (kaldu)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 545
+ },
+ {
+  "kata": "スープ",
+  "kana": "スープ",
+  "arti": "Sup",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 546
+ },
+ {
+  "kata": "きのこ",
+  "kana": "きのこ",
+  "arti": "Jamur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 547
+ },
+ {
+  "kata": "銀杏",
+  "kana": "ぎんなん",
+  "arti": "Kacang gingko",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 548
+ },
+ {
+  "kata": "いいにおい",
+  "kana": "いいにおい",
+  "arti": "Aroma yang lezat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 549
+ },
+ {
+  "kata": "調理方法",
+  "kana": "ちょうりほうほう",
+  "arti": "Cara memasak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 550
+ },
+ {
+  "kata": "フタ",
+  "kana": "フタ",
+  "arti": "Tutup",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 551
+ },
+ {
+  "kata": "めん",
+  "kana": "めん",
+  "arti": "Mie",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 552
+ },
+ {
+  "kata": "熱湯",
+  "kana": "ねっとう",
+  "arti": "Air mendidih",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 553
+ },
+ {
+  "kata": "お湯",
+  "kana": "おゆ",
+  "arti": "Air panas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 12,
+  "no": 554
+ },
+ {
+  "kata": "甘い",
+  "kana": "あまい",
+  "arti": "Manis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 555
+ },
+ {
+  "kata": "辛い",
+  "kana": "からい",
+  "arti": "Pedas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 556
+ },
+ {
+  "kata": "すっぱい",
+  "kana": "すっぱい",
+  "arti": "Asam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 557
+ },
+ {
+  "kata": "しょっぱい",
+  "kana": "しょっぱい",
+  "arti": "Asin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 558
+ },
+ {
+  "kata": "苦い",
+  "kana": "にがい",
+  "arti": "Pahit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 559
+ },
+ {
+  "kata": "こい（味がこい）",
+  "kana": "こい（あじがこい）",
+  "arti": "Kental; kuat (contoh: rasanya kental / kuat / kaya rasa)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 560
+ },
+ {
+  "kata": "うすい（味がうすい）",
+  "kana": "うすい",
+  "arti": "Hambar (contoh: rasanya hambar)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 561
+ },
+ {
+  "kata": "まずい",
+  "kana": "まずい",
+  "arti": "Tidak enak; tidak lezat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 562
+ },
+ {
+  "kata": "そんなことない",
+  "kana": "そんなことない",
+  "arti": "Sebenarnya tidak begitu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 12,
+  "no": 563
+ },
+ {
+  "kata": "お腹がいっぱい（な）",
+  "kana": "おなかがいっぱい（な）",
+  "arti": "Kenyang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 12,
+  "no": 564
+ },
+ {
+  "kata": "もう1つ",
+  "kana": "もうひとつ",
+  "arti": "Satu lagi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 12,
+  "no": 565
+ },
+ {
+  "kata": "どんどん",
+  "kana": "どんどん",
+  "arti": "Tambah lagi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 12,
+  "no": 566
+ },
+ {
+  "kata": "まあ",
+  "kana": "まあ",
+  "arti": "(hmmm) ya mungkin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 12,
+  "no": 567
+ },
+ {
+  "kata": "つく（電気がつく）",
+  "kana": "つく（でんきがつく）",
+  "arti": "Menyala (lampu menyala)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 568
+ },
+ {
+  "kata": "動く",
+  "kana": "うごく",
+  "arti": "Bergerak; beroperasi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 569
+ },
+ {
+  "kata": "なくなる",
+  "kana": "なくなる",
+  "arti": "Habis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 570
+ },
+ {
+  "kata": "終わる",
+  "kana": "おわる",
+  "arti": "Selesai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 571
+ },
+ {
+  "kata": "押す",
+  "kana": "おす",
+  "arti": "Menekan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 572
+ },
+ {
+  "kata": "戻す",
+  "kana": "もどす",
+  "arti": "Mengembalikan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 573
+ },
+ {
+  "kata": "出す",
+  "kana": "だす",
+  "arti": "Mengeluarkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 574
+ },
+ {
+  "kata": "置く",
+  "kana": "おく",
+  "arti": "Meletakkan; menaruh",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 575
+ },
+ {
+  "kata": "頼む",
+  "kana": "たのむ",
+  "arti": "Meminta; memesan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 1,
+  "no": 576
+ },
+ {
+  "kata": "できる",
+  "kana": "できる",
+  "arti": "Selesai; rampung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 2,
+  "no": 577
+ },
+ {
+  "kata": "開ける",
+  "kana": "あける",
+  "arti": "Membuka",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 2,
+  "no": 578
+ },
+ {
+  "kata": "並べる",
+  "kana": "ならべる",
+  "arti": "Menata; menyusun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 2,
+  "no": 579
+ },
+ {
+  "kata": "あける",
+  "kana": "あける",
+  "arti": "Menyediakan (ruang; jarak)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 2,
+  "no": 580
+ },
+ {
+  "kata": "音がする",
+  "kana": "おとがする",
+  "arti": "Berbunyi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 3,
+  "no": 581
+ },
+ {
+  "kata": "電話する",
+  "kana": "でんわする",
+  "arti": "Menelepon",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 3,
+  "no": 582
+ },
+ {
+  "kata": "再起動する",
+  "kana": "さいきどうする",
+  "arti": "To restart; me mulai ulang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 3,
+  "no": 583
+ },
+ {
+  "kata": "連絡する",
+  "kana": "れんらくする",
+  "arti": "Menghubungi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 3,
+  "no": 584
+ },
+ {
+  "kata": "取って来る",
+  "kana": "とってくる",
+  "arti": "Mengambil (lalu kembali ke tempat semula)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 3,
+  "no": 585
+ },
+ {
+  "kata": "セットする",
+  "kana": "セットする",
+  "arti": "Mengeset",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 3,
+  "no": 586
+ },
+ {
+  "kata": "準備する",
+  "kana": "じゅんびする",
+  "arti": "Mempersiapkan; menyiapkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "grup": 3,
+  "no": 587
+ },
+ {
+  "kata": "注意（する）",
+  "kana": "ちゅうい（する）",
+  "arti": "Memperhatikan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 13,
+  "no": 588,
+  "grup": 3
+ },
+ {
+  "kata": "電気",
+  "kana": "でんき",
+  "arti": "Lampu; listrik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 589
+ },
+ {
+  "kata": "音",
+  "kana": "おと",
+  "arti": "Bunyi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 590
+ },
+ {
+  "kata": "トイレットペーパー",
+  "kana": "トイレットペーパー",
+  "arti": "Tisu toilet",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 591
+ },
+ {
+  "kata": "業者",
+  "kana": "ぎょうしゃ",
+  "arti": "Dealer; vendor",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 592
+ },
+ {
+  "kata": "管理室",
+  "kana": "かんりしつ",
+  "arti": "Ruang manajemen; ruang kontrol",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 593
+ },
+ {
+  "kata": "倉庫",
+  "kana": "そうこ",
+  "arti": "Gudang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 594
+ },
+ {
+  "kata": "コーヒーマシーン",
+  "kana": "コーヒーマシーン",
+  "arti": "Mesin pembuat kopi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 595
+ },
+ {
+  "kata": "パソコン",
+  "kana": "パソコン",
+  "arti": "PC; komputer",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 596
+ },
+ {
+  "kata": "やり方",
+  "kana": "やりかた",
+  "arti": "Cara melakukan (sesuatu)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 597
+ },
+ {
+  "kata": "コピー機",
+  "kana": "コピーき",
+  "arti": "Mesin fotokopi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 598
+ },
+ {
+  "kata": "原稿",
+  "kana": "げんこう",
+  "arti": "Naskah; dokumen",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 599
+ },
+ {
+  "kata": "枚数",
+  "kana": "まいすう",
+  "arti": "Jumlah lembar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 600
+ },
+ {
+  "kata": "数字",
+  "kana": "すうじ",
+  "arti": "Bilangan; angka",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 601
+ },
+ {
+  "kata": "スタート",
+  "kana": "スタート",
+  "arti": "Mulai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 602
+ },
+ {
+  "kata": "ボタン",
+  "kana": "ボタン",
+  "arti": "Tombol",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 603
+ },
+ {
+  "kata": "両面",
+  "kana": "りょうめん",
+  "arti": "Dua sisi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 604
+ },
+ {
+  "kata": "片面",
+  "kana": "かためん",
+  "arti": "Satu sisi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 605
+ },
+ {
+  "kata": "カラー",
+  "kana": "カラー",
+  "arti": "Berwarna",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 606
+ },
+ {
+  "kata": "白黒",
+  "kana": "しろくろ",
+  "arti": "Hitam putih",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 607
+ },
+ {
+  "kata": "資料",
+  "kana": "しりょう",
+  "arti": "Dokumen",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 608
+ },
+ {
+  "kata": "キャビネット",
+  "kana": "キャビネット",
+  "arti": "Lemari (dengan rak / laci untuk menyimpan dokumen)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 609
+ },
+ {
+  "kata": "扉",
+  "kana": "とびら",
+  "arti": "Pintu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 610
+ },
+ {
+  "kata": "棚",
+  "kana": "たな",
+  "arti": "Rak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 611
+ },
+ {
+  "kata": "〜列（3列）",
+  "kana": "〜れつ（さんれつ）",
+  "arti": "〜 baris (tiga baris)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 612
+ },
+ {
+  "kata": "後ろ",
+  "kana": "うしろ",
+  "arti": "Belakang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 613
+ },
+ {
+  "kata": "スペース",
+  "kana": "スペース",
+  "arti": "Ruang; jarak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 614
+ },
+ {
+  "kata": "入口",
+  "kana": "いりぐち",
+  "arti": "Pintu masuk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 615
+ },
+ {
+  "kata": "会議",
+  "kana": "かいぎ",
+  "arti": "Rapat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 616
+ },
+ {
+  "kata": "セッティング",
+  "kana": "セッティング",
+  "arti": "Penataan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 617
+ },
+ {
+  "kata": "コの字",
+  "kana": "コのじ",
+  "arti": "Berbentuk huruf-U",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 618
+ },
+ {
+  "kata": "人数分",
+  "kana": "にんずうぶん",
+  "arti": "Sebanyak jumlah orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 619
+ },
+ {
+  "kata": "〜部（1部）",
+  "kana": "〜ぶ（いちぶ）",
+  "arti": "〜 bundel fotokopi (1 berkas / bundel fotokopi)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 620
+ },
+ {
+  "kata": "件名",
+  "kana": "けんめい",
+  "arti": "Perihal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 621
+ },
+ {
+  "kata": "変更",
+  "kana": "へんこう",
+  "arti": "Perubahan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 622
+ },
+ {
+  "kata": "お知らせ",
+  "kana": "おしらせ",
+  "arti": "Pemberitahuan; notifikasi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 13,
+  "no": 623
+ },
+ {
+  "kata": "丸い",
+  "kana": "まるい",
+  "arti": "Bundar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 13,
+  "no": 624
+ },
+ {
+  "kata": "四角い",
+  "kana": "しかくい",
+  "arti": "Persegi empat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 13,
+  "no": 625
+ },
+ {
+  "kata": "都合が悪い",
+  "kana": "つごうがわるい",
+  "arti": "Berhalangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 13,
+  "no": 626
+ },
+ {
+  "kata": "変（な）",
+  "kana": "へん（な）",
+  "arti": "Aneh",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 13,
+  "no": 627
+ },
+ {
+  "kata": "とりあえず",
+  "kana": "とりあえず",
+  "arti": "Untuk saat ini; sementara ini",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 13,
+  "no": 628
+ },
+ {
+  "kata": "もうすぐ",
+  "kana": "もうすぐ",
+  "arti": "Segera; sebentar lagi; hampir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 13,
+  "no": 629
+ },
+ {
+  "kata": "できるだけ",
+  "kana": "できるだけ",
+  "arti": "Sedapat mungkin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 13,
+  "no": 630
+ },
+ {
+  "kata": "いいです",
+  "kana": "いいです",
+  "arti": "Tidak usah; tidak perlu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 13,
+  "no": 631
+ },
+ {
+  "kata": "混んでいる",
+  "kana": "こんでいる",
+  "arti": "Macet",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "no": 632,
+  "grup": 1
+ },
+ {
+  "kata": "熱がある",
+  "kana": "ねつがある",
+  "arti": "Demam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 633
+ },
+ {
+  "kata": "取る",
+  "kana": "とる",
+  "arti": "Mengambil",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 634
+ },
+ {
+  "kata": "遅くなる",
+  "kana": "おそくなる",
+  "arti": "Terlambat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 635
+ },
+ {
+  "kata": "休む",
+  "kana": "やすむ",
+  "arti": "Cuti; tidak masuk kerja; libur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 636
+ },
+ {
+  "kata": "吸う（たばこを吸う）",
+  "kana": "すう（たばこをすう）",
+  "arti": "Merokok; mengisap (rokok)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 637
+ },
+ {
+  "kata": "戻る",
+  "kana": "もどる",
+  "arti": "Kembali",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 638
+ },
+ {
+  "kata": "休みを取る",
+  "kana": "やすみをとる",
+  "arti": "Mengambil cuti",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 639
+ },
+ {
+  "kata": "済む",
+  "kana": "すむ",
+  "arti": "Selesai",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 640
+ },
+ {
+  "kata": "出す",
+  "kana": "だす",
+  "arti": "Mengumpulkan; menyerahkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 641
+ },
+ {
+  "kata": "持っている",
+  "kana": "もっている",
+  "arti": "Memiliki",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "no": 642,
+  "grup": 1
+ },
+ {
+  "kata": "持つ",
+  "kana": "もつ",
+  "arti": "Memiliki",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 643
+ },
+ {
+  "kata": "いる",
+  "kana": "いる",
+  "arti": "Perlu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 1,
+  "no": 644
+ },
+ {
+  "kata": "忘れる",
+  "kana": "わすれる",
+  "arti": "Lupa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 2,
+  "no": 645
+ },
+ {
+  "kata": "伝える",
+  "kana": "つたえる",
+  "arti": "Menyampaikan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 2,
+  "no": 646
+ },
+ {
+  "kata": "遅刻する",
+  "kana": "ちこくする",
+  "arti": "Terlambat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 3,
+  "no": 647
+ },
+ {
+  "kata": "行って来る",
+  "kana": "いってくる",
+  "arti": "Pergi (dan kembali lagi ke tempat tersebut setelahnya)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 3,
+  "no": 648
+ },
+ {
+  "kata": "早退する",
+  "kana": "そうたいする",
+  "arti": "Pulang lebih awal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "grup": 3,
+  "no": 649
+ },
+ {
+  "kata": "休憩（する）",
+  "kana": "きゅうけい（する）",
+  "arti": "Rehat; istirahat sejenak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 14,
+  "no": 650,
+  "grup": 3
+ },
+ {
+  "kata": "せき",
+  "kana": "せき",
+  "arti": "Batuk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 651
+ },
+ {
+  "kata": "熱",
+  "kana": "ねつ",
+  "arti": "Demam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 652
+ },
+ {
+  "kata": "財布",
+  "kana": "さいふ",
+  "arti": "Dompet",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 653
+ },
+ {
+  "kata": "家",
+  "kana": "いえ",
+  "arti": "Rumah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 654
+ },
+ {
+  "kata": "みなさん",
+  "kana": "みなさん",
+  "arti": "Semua orang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 655
+ },
+ {
+  "kata": "お祈り",
+  "kana": "おいのり",
+  "arti": "Sembahyang; doa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 656
+ },
+ {
+  "kata": "たばこ",
+  "kana": "たばこ",
+  "arti": "Rokok",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 657
+ },
+ {
+  "kata": "社長",
+  "kana": "しゃちょう",
+  "arti": "Direktur utama",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 658
+ },
+ {
+  "kata": "役所",
+  "kana": "やくしょ",
+  "arti": "Balai kota",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 659
+ },
+ {
+  "kata": "用事",
+  "kana": "ようじ",
+  "arti": "Urusan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 660
+ },
+ {
+  "kata": "主任",
+  "kana": "しゅにん",
+  "arti": "Kepala; ketua (staf)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 661
+ },
+ {
+  "kata": "来月",
+  "kana": "らいげつ",
+  "arti": "Bulan depan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 662
+ },
+ {
+  "kata": "休暇届",
+  "kana": "きゅうかとどけ",
+  "arti": "Formulir cuti",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 663
+ },
+ {
+  "kata": "フォーム",
+  "kana": "フォーム",
+  "arti": "Formulir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 664
+ },
+ {
+  "kata": "所属",
+  "kana": "しょぞく",
+  "arti": "Tempat kerja; bagian; divisi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 665
+ },
+ {
+  "kata": "チーム",
+  "kana": "チーム",
+  "arti": "Tim",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 666
+ },
+ {
+  "kata": "総務",
+  "kana": "そうむ",
+  "arti": "Bagian umum",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 667
+ },
+ {
+  "kata": "氏名",
+  "kana": "しめい",
+  "arti": "Nama lengkap",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 668
+ },
+ {
+  "kata": "ハンコ",
+  "kana": "ハンコ",
+  "arti": "Stempel",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 669
+ },
+ {
+  "kata": "期間",
+  "kana": "きかん",
+  "arti": "Durasi waktu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 670
+ },
+ {
+  "kata": "理由",
+  "kana": "りゆう",
+  "arti": "Alasan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 671
+ },
+ {
+  "kata": "私用",
+  "kana": "しよう",
+  "arti": "Urusan pribadi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 672
+ },
+ {
+  "kata": "〜中（休み中）",
+  "kana": "〜ちゅう（やすみちゅう）",
+  "arti": "Sedang 〜 (sedang cuti)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 673
+ },
+ {
+  "kata": "連絡先",
+  "kana": "れんらくさき",
+  "arti": "Alamat yang dapat dihubungi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 674
+ },
+ {
+  "kata": "備考",
+  "kana": "びこう",
+  "arti": "Catatan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 14,
+  "no": 675
+ },
+ {
+  "kata": "ひどい",
+  "kana": "ひどい",
+  "arti": "Parah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 14,
+  "no": 676
+ },
+ {
+  "kata": "普通",
+  "kana": "ふつう",
+  "arti": "Biasa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 14,
+  "no": 677
+ },
+ {
+  "kata": "これから",
+  "kana": "これから",
+  "arti": "Sekarang; setelah ini",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 14,
+  "no": 678
+ },
+ {
+  "kata": "それで",
+  "kana": "それで",
+  "arti": "Oleh karena itu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 14,
+  "no": 679
+ },
+ {
+  "kata": "あとで",
+  "kana": "あとで",
+  "arti": "Nanti",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 14,
+  "no": 680
+ },
+ {
+  "kata": "早く",
+  "kana": "はやく",
+  "arti": "Lebih awal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 14,
+  "no": 681
+ },
+ {
+  "kata": "できたら",
+  "kana": "できたら",
+  "arti": "Kalau memungkinkan; kalau bisa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 14,
+  "no": 682
+ },
+ {
+  "kata": "で",
+  "kana": "で",
+  "arti": "Maka; jadi; oleh karena itu (bentuk informal untuk mengatakan それで)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 14,
+  "no": 683
+ },
+ {
+  "kata": "申し訳ありません",
+  "kana": "もうしわけありません",
+  "arti": "Saya mohon maaf.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 14,
+  "no": 684
+ },
+ {
+  "kata": "ちょっと、いいでしょう",
+  "kana": "ちょっと、いいでしょうか？",
+  "arti": "Maaf, bisa minta waktunya sebentar?",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 14,
+  "no": 685
+ },
+ {
+  "kata": "別にかまいません",
+  "kana": "べつにかまいません",
+  "arti": "Tidak masalah.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 14,
+  "no": 686
+ },
+ {
+  "kata": "くじく",
+  "kana": "くじく",
+  "arti": "Keseleo",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 687
+ },
+ {
+  "kata": "転ぶ",
+  "kana": "ころぶ",
+  "arti": "Jatuh",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 688
+ },
+ {
+  "kata": "飲む（薬を飲む）",
+  "kana": "のむ（くすりをのむ）",
+  "arti": "Minum (minum obat)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 689
+ },
+ {
+  "kata": "会う",
+  "kana": "あう",
+  "arti": "Bertemu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 690
+ },
+ {
+  "kata": "下がる（熱が下がる）",
+  "kana": "さがる（ねつがさがる）",
+  "arti": "Turun (demam turun)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 691
+ },
+ {
+  "kata": "もらう",
+  "kana": "もらう",
+  "arti": "Menerima",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 692
+ },
+ {
+  "kata": "病気にかかる",
+  "kana": "びょうきにかかる",
+  "arti": "Menderita penyakit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 693
+ },
+ {
+  "kata": "守る",
+  "kana": "まもる",
+  "arti": "Melindungi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 1,
+  "no": 694
+ },
+ {
+  "kata": "出る",
+  "kana": "でる",
+  "arti": "Keluar; sedang mengalami (batuk / pilek)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 2,
+  "no": 695
+ },
+ {
+  "kata": "ぶつける",
+  "kana": "ぶつける",
+  "arti": "Terantuk; terbentur; menabrak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 2,
+  "no": 696
+ },
+ {
+  "kata": "下げる（熱を下げる）",
+  "kana": "さげる（ねつをさげる）",
+  "arti": "Menurunkan (contoh: menurunkan demam)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 2,
+  "no": 697
+ },
+ {
+  "kata": "抑える",
+  "kana": "おさえる",
+  "arti": "Meredakan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 2,
+  "no": 698
+ },
+ {
+  "kata": "間をあける",
+  "kana": "あいだをあける",
+  "arti": "Berselang; memberi jarak antar waktu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 2,
+  "no": 699
+ },
+ {
+  "kata": "吐き気がする",
+  "kana": "はきけがする",
+  "arti": "Merasa mual",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 3,
+  "no": 700
+ },
+ {
+  "kata": "記入する",
+  "kana": "きにゅうする",
+  "arti": "Mengisi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 3,
+  "no": 701
+ },
+ {
+  "kata": "検査する",
+  "kana": "けんさする",
+  "arti": "Memeriksa",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 3,
+  "no": 702
+ },
+ {
+  "kata": "妊娠する",
+  "kana": "にんしんする",
+  "arti": "Hamil",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 3,
+  "no": 703
+ },
+ {
+  "kata": "がまんする",
+  "kana": "がまんする",
+  "arti": "Bertahan; menahan diri",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 3,
+  "no": 704
+ },
+ {
+  "kata": "運転する",
+  "kana": "うんてんする",
+  "arti": "Berkendara; mengemudi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 15,
+  "grup": 3,
+  "no": 705
+ },
+ {
+  "kata": "症状",
+  "kana": "しょうじょう",
+  "arti": "Gejala penyakit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 706
+ },
+ {
+  "kata": "のど",
+  "kana": "のど",
+  "arti": "Tenggorokan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 707
+ },
+ {
+  "kata": "お腹",
+  "kana": "おなか",
+  "arti": "Perut",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 708
+ },
+ {
+  "kata": "鼻水",
+  "kana": "はなみず",
+  "arti": "Ingus (pada saat pilek)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 709
+ },
+ {
+  "kata": "吐き気",
+  "kana": "はきけ",
+  "arti": "Mual; rasa ingin muntah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 710
+ },
+ {
+  "kata": "食欲",
+  "kana": "しょくよく",
+  "arti": "Nafsu makan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 711
+ },
+ {
+  "kata": "目",
+  "kana": "め",
+  "arti": "Mata",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 712
+ },
+ {
+  "kata": "足",
+  "kana": "あし",
+  "arti": "Kaki",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 713
+ },
+ {
+  "kata": "頭",
+  "kana": "あたま",
+  "arti": "Kepala",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 714
+ },
+ {
+  "kata": "おととい",
+  "kana": "おととい",
+  "arti": "Kemarin lusa; 2 hari lalu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 715
+ },
+ {
+  "kata": "レントゲン",
+  "kana": "レントゲン",
+  "arti": "Rontgen",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 716
+ },
+ {
+  "kata": "〜週間（1週間）",
+  "kana": "〜しゅうかん（いっしゅうかん）",
+  "arti": "〜 minggu / pekan (seminggu / sepekan)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 717
+ },
+ {
+  "kata": "花粉症",
+  "kana": "かふんしょう",
+  "arti": "Alergi polen (serbuk sari)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 718
+ },
+ {
+  "kata": "保険証",
+  "kana": "ほけんしょう",
+  "arti": "Kartu asuransi kesehatan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 719
+ },
+ {
+  "kata": "問診票",
+  "kana": "もんしんひょう",
+  "arti": "Kuesioner; daftar pertanyaan (seputar pemeriksaan)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 720
+ },
+ {
+  "kata": "薬",
+  "kana": "くすり",
+  "arti": "Obat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 721
+ },
+ {
+  "kata": "診察券",
+  "kana": "しんさつけん",
+  "arti": "Kartu registrasi pasien (pada klinik / rumah sakit)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 722
+ },
+ {
+  "kata": "処方せん",
+  "kana": "しょほうせん",
+  "arti": "Resep obat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 723
+ },
+ {
+  "kata": "医者",
+  "kana": "いしゃ",
+  "arti": "Dokter",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 724
+ },
+ {
+  "kata": "〜度〜分（38度5分）",
+  "kana": "〜ど〜ぶ（さんじゅう△はちどごぶ）",
+  "arti": "〜 derajat (38,5 derajat)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 725
+ },
+ {
+  "kata": "口",
+  "kana": "くち",
+  "arti": "Mulut",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 726
+ },
+ {
+  "kata": "インフルエンザ",
+  "kana": "インフルエンザ",
+  "arti": "Influenza",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 727
+ },
+ {
+  "kata": "A型",
+  "kana": "エーがた",
+  "arti": "Tipe A",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 728
+ },
+ {
+  "kata": "おかゆ",
+  "kana": "おかゆ",
+  "arti": "Bubur nasi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 729
+ },
+ {
+  "kata": "薬局",
+  "kana": "やっきょく",
+  "arti": "Apotek",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 730
+ },
+ {
+  "kata": "フリガナ",
+  "kana": "フリガナ",
+  "arti": "Cara baca dalam huruf Hiragana / Katakana",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 731
+ },
+ {
+  "kata": "性別",
+  "kana": "せいべつ",
+  "arti": "Jenis kelamin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 732
+ },
+ {
+  "kata": "現在",
+  "kana": "げんざい",
+  "arti": "Saat ini",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 733
+ },
+ {
+  "kata": "女性",
+  "kana": "じょせい",
+  "arti": "Wanita",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 734
+ },
+ {
+  "kata": "痛み止め",
+  "kana": "いたみどめ",
+  "arti": "Obat penghilang rasa sakit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 735
+ },
+ {
+  "kata": "くしゃみ",
+  "kana": "くしゃみ",
+  "arti": "Bersin",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 736
+ },
+ {
+  "kata": "〜以上（38度5分以上）",
+  "kana": "〜いじょう（さんじゅう△はちどごぶいじょう）",
+  "arti": "〜 atau lebih (38,5 derajat atau lebih)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 737
+ },
+ {
+  "kata": "胃",
+  "kana": "い",
+  "arti": "Lambung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 738
+ },
+ {
+  "kata": "食後",
+  "kana": "しょくご",
+  "arti": "Sesudah makan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 739
+ },
+ {
+  "kata": "解熱剤",
+  "kana": "げねつざい",
+  "arti": "Obat penurun panas / demam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 740
+ },
+ {
+  "kata": "こっち",
+  "kana": "こっち",
+  "arti": "Ini; yang ini",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 741
+ },
+ {
+  "kata": "夕方／夕",
+  "kana": "ゆうがた",
+  "arti": "Sore; sore hari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 742
+ },
+ {
+  "kata": "寝る前／寝前",
+  "kana": "ねるまえ",
+  "arti": "Sebelum tidur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 743
+ },
+ {
+  "kata": "用法",
+  "kana": "ようほう",
+  "arti": "Cara penggunaan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 744
+ },
+ {
+  "kata": "用量",
+  "kana": "ようりょう",
+  "arti": "Dosis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 15,
+  "no": 745
+ },
+ {
+  "kata": "痛い",
+  "kana": "いたい",
+  "arti": "Sakit",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 15,
+  "no": 746
+ },
+ {
+  "kata": "かゆい",
+  "kana": "かゆい",
+  "arti": "Gatal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 15,
+  "no": 747
+ },
+ {
+  "kata": "やわらかい",
+  "kana": "やわらかい",
+  "arti": "Empuk; lunak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 15,
+  "no": 748
+ },
+ {
+  "kata": "つらい",
+  "kana": "つらい",
+  "arti": "Merasa berat; payah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 15,
+  "no": 749
+ },
+ {
+  "kata": "眠い",
+  "kana": "ねむい",
+  "arti": "Mengantuk",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 15,
+  "no": 750
+ },
+ {
+  "kata": "熱が高い",
+  "kana": "ねつがたかい",
+  "arti": "Demam tinggi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 15,
+  "no": 751
+ },
+ {
+  "kata": "こう",
+  "kana": "こう",
+  "arti": "Begini; seperti ini",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 15,
+  "no": 752
+ },
+ {
+  "kata": "それと",
+  "kana": "それと",
+  "arti": "Dan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 15,
+  "no": 753
+ },
+ {
+  "kata": "どうしましたか？",
+  "kana": "どうしましたか？",
+  "arti": "Kenapa?; Ada masalah apa?",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 15,
+  "no": 754
+ },
+ {
+  "kata": "お大事に",
+  "kana": "おだいじに",
+  "arti": "Semoga lekas sembuh. (Ungkapan untuk menyatakan simpati kepada orang yang sedang sakit)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 15,
+  "no": 755
+ },
+ {
+  "kata": "がまんできない",
+  "kana": "がまんできない",
+  "arti": "Tidak mampu bertahan; menahan diri",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 15,
+  "no": 756
+ },
+ {
+  "kata": "肩がこる",
+  "kana": "かたがこる",
+  "arti": "Bahu kaku",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 1,
+  "no": 757
+ },
+ {
+  "kata": "お風呂に入る",
+  "kana": "おふろにはいる",
+  "arti": "Mandi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 1,
+  "no": 758
+ },
+ {
+  "kata": "飲む",
+  "kana": "のむ",
+  "arti": "Minum",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 1,
+  "no": 759
+ },
+ {
+  "kata": "試す",
+  "kana": "ためす",
+  "arti": "Mencoba",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 1,
+  "no": 760
+ },
+ {
+  "kata": "走る",
+  "kana": "はしる",
+  "arti": "Lari; berlari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 1,
+  "no": 761
+ },
+ {
+  "kata": "歩く",
+  "kana": "あるく",
+  "arti": "Berjalan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 1,
+  "no": 762
+ },
+ {
+  "kata": "うつす",
+  "kana": "うつす",
+  "arti": "Menularkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 1,
+  "no": 763
+ },
+ {
+  "kata": "眠れない",
+  "kana": "ねむれない",
+  "arti": "Tidak bisa tidur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "no": 764,
+  "grup": 2
+ },
+ {
+  "kata": "温める",
+  "kana": "あたためる",
+  "arti": "Menghangatkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 2,
+  "no": 765
+ },
+ {
+  "kata": "飲みすぎる",
+  "kana": "のみすぎる",
+  "arti": "Terlalu banyak minum; kebanyakan minum",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 2,
+  "no": 766
+ },
+ {
+  "kata": "食べすぎる",
+  "kana": "たべすぎる",
+  "arti": "Terlalu banyak makan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 2,
+  "no": 767
+ },
+ {
+  "kata": "起きる",
+  "kana": "おきる",
+  "arti": "Bangun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 2,
+  "no": 768
+ },
+ {
+  "kata": "気をつける",
+  "kana": "きをつける",
+  "arti": "Berhati-hati; memperhatikan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 2,
+  "no": 769
+ },
+ {
+  "kata": "増える",
+  "kana": "ふえる",
+  "arti": "Bertambah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 2,
+  "no": 770
+ },
+ {
+  "kata": "マッサージする",
+  "kana": "マッサージする",
+  "arti": "Memijat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 3,
+  "no": 771
+ },
+ {
+  "kata": "ジョギングする",
+  "kana": "ジョギングする",
+  "arti": "Joging",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 3,
+  "no": 772
+ },
+ {
+  "kata": "ウォーキングする",
+  "kana": "ウォーキングする",
+  "arti": "Jalan santai; walking",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 3,
+  "no": 773
+ },
+ {
+  "kata": "ダイエットする",
+  "kana": "ダイエットする",
+  "arti": "Melakukan diet",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 3,
+  "no": 774
+ },
+ {
+  "kata": "発生する",
+  "kana": "はっせいする",
+  "arti": "Muncul; terjadi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 3,
+  "no": 775
+ },
+ {
+  "kata": "感染する",
+  "kana": "かんせんする",
+  "arti": "Terinfeksi; tertular",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 3,
+  "no": 776
+ },
+ {
+  "kata": "予防する",
+  "kana": "よぼうする",
+  "arti": "Mencegah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "grup": 3,
+  "no": 777
+ },
+ {
+  "kata": "加熱（する）",
+  "kana": "かねつ（する）",
+  "arti": "Memanaskan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "no": 778,
+  "grup": 3
+ },
+ {
+  "kata": "調理（する）",
+  "kana": "ちょうり（する）",
+  "arti": "Memasak",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 16,
+  "no": 779,
+  "grup": 3
+ },
+ {
+  "kata": "顔",
+  "kana": "かお",
+  "arti": "Muka; wajah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 780
+ },
+ {
+  "kata": "体",
+  "kana": "からだ",
+  "arti": "Badan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 781
+ },
+ {
+  "kata": "鼻",
+  "kana": "はな",
+  "arti": "Hidung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 782
+ },
+ {
+  "kata": "歯",
+  "kana": "は",
+  "arti": "Gigi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 783
+ },
+ {
+  "kata": "首",
+  "kana": "くび",
+  "arti": "Leher",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 784
+ },
+ {
+  "kata": "耳",
+  "kana": "みみ",
+  "arti": "Telinga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 785
+ },
+ {
+  "kata": "肩",
+  "kana": "かた",
+  "arti": "Bahu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 786
+ },
+ {
+  "kata": "胸",
+  "kana": "むね",
+  "arti": "Dada",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 787
+ },
+ {
+  "kata": "背中",
+  "kana": "せなか",
+  "arti": "Punggung",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 788
+ },
+ {
+  "kata": "腰",
+  "kana": "こし",
+  "arti": "Pinggang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 789
+ },
+ {
+  "kata": "腕",
+  "kana": "うで",
+  "arti": "Lengan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 790
+ },
+ {
+  "kata": "手",
+  "kana": "て",
+  "arti": "Tangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 791
+ },
+ {
+  "kata": "指",
+  "kana": "ゆび",
+  "arti": "Jari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 792
+ },
+ {
+  "kata": "二日酔い",
+  "kana": "ふつかよい",
+  "arti": "Keadaan tidak nyaman setelah bangun tidur, akibat terlalu banyak mengonsumsi minuman beralkohol",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 793
+ },
+ {
+  "kata": "最近",
+  "kana": "さいきん",
+  "arti": "Akhir-akhir ini",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 794
+ },
+ {
+  "kata": "健康",
+  "kana": "けんこう",
+  "arti": "Kesehatan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 795
+ },
+ {
+  "kata": "運動",
+  "kana": "うんどう",
+  "arti": "Olahraga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 796
+ },
+ {
+  "kata": "ジム",
+  "kana": "ジム",
+  "arti": "Gimnasium; pusat latihan kebugaran",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 797
+ },
+ {
+  "kata": "プール",
+  "kana": "プール",
+  "arti": "Kolam renang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 798
+ },
+ {
+  "kata": "ヨガ",
+  "kana": "ヨガ",
+  "arti": "Yoga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 799
+ },
+ {
+  "kata": "食生活",
+  "kana": "しょくせいかつ",
+  "arti": "Kebiasaan dalam mengonsumsi makanan atau minuman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 800
+ },
+ {
+  "kata": "睡眠",
+  "kana": "すいみん",
+  "arti": "Tidur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 801
+ },
+ {
+  "kata": "チキンサラダ",
+  "kana": "チキンサラダ",
+  "arti": "Selada ayam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 802
+ },
+ {
+  "kata": "トマトジュース",
+  "kana": "トマトジュース",
+  "arti": "Jus tomat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 803
+ },
+ {
+  "kata": "ノロウイルス",
+  "kana": "ノロウイルス",
+  "arti": "Norovirus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 804
+ },
+ {
+  "kata": "食中毒",
+  "kana": "しょくちゅうどく",
+  "arti": "Keracunan makanan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 805
+ },
+ {
+  "kata": "原因",
+  "kana": "げんいん",
+  "arti": "Penyebab",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 806
+ },
+ {
+  "kata": "予防法",
+  "kana": "よぼうほう",
+  "arti": "Cara pencegahan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 807
+ },
+ {
+  "kata": "腹痛",
+  "kana": "ふくつう",
+  "arti": "Sakit perut",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 808
+ },
+ {
+  "kata": "おう吐",
+  "kana": "おうと",
+  "arti": "Muntah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 809
+ },
+ {
+  "kata": "下痢",
+  "kana": "げり",
+  "arti": "Diare",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 810
+ },
+ {
+  "kata": "手洗い",
+  "kana": "てあらい",
+  "arti": "Cuci tangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 811
+ },
+ {
+  "kata": "貝",
+  "kana": "かい",
+  "arti": "Kerang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 812
+ },
+ {
+  "kata": "マスク",
+  "kana": "マスク",
+  "arti": "Masker",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 813
+ },
+ {
+  "kata": "うがい",
+  "kana": "うがい",
+  "arti": "Berkumur; kumur-kumur",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 814
+ },
+ {
+  "kata": "予防接種",
+  "kana": "よぼうせっしゅ",
+  "arti": "Vaksinasi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 16,
+  "no": 815
+ },
+ {
+  "kata": "だるい",
+  "kana": "だるい",
+  "arti": "Lemas; terlalu letih dan lesu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 16,
+  "no": 816
+ },
+ {
+  "kata": "調子が悪い",
+  "kana": "ちょうしがわるい",
+  "arti": "Dalam kondisi tidak baik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 16,
+  "no": 817
+ },
+ {
+  "kata": "温かい",
+  "kana": "あたたかい",
+  "arti": "Hangat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 16,
+  "no": 818
+ },
+ {
+  "kata": "ぬるい",
+  "kana": "ぬるい",
+  "arti": "Hangat; suam kuku",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 16,
+  "no": 819
+ },
+ {
+  "kata": "けっこう",
+  "kana": "けっこう",
+  "arti": "Cukup",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 16,
+  "no": 820
+ },
+ {
+  "kata": "早く",
+  "kana": "はやく",
+  "arti": "Cepat; awal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 16,
+  "no": 821
+ },
+ {
+  "kata": "だいたい",
+  "kana": "だいたい",
+  "arti": "Kira-kira",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 16,
+  "no": 822
+ },
+ {
+  "kata": "それはいけませんね",
+  "kana": "それはいけませんね",
+  "arti": "Itu tidak baik.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 16,
+  "no": 823
+ },
+ {
+  "kata": "どうしていますか？",
+  "kana": "どうしていますか？",
+  "arti": "Bagaimana menanganinya?",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 16,
+  "no": 824
+ },
+ {
+  "kata": "なるほど",
+  "kana": "なるほど",
+  "arti": "Oh, begitu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 16,
+  "no": 825
+ },
+ {
+  "kata": "上がる",
+  "kana": "あがる",
+  "arti": "Masuk ke rumah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 1,
+  "no": 826
+ },
+ {
+  "kata": "足をくずす",
+  "kana": "あしをくずす",
+  "arti": "Duduk lebih rileks dan nyaman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 1,
+  "no": 827
+ },
+ {
+  "kata": "もらう",
+  "kana": "もらう",
+  "arti": "Mendapatkan; menerima",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 1,
+  "no": 828
+ },
+ {
+  "kata": "かける（壁にかける）",
+  "kana": "かける（かべにかける）",
+  "arti": "Menggantung (cth: menggantung di dinding)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 2,
+  "no": 829
+ },
+ {
+  "kata": "かける",
+  "kana": "かける",
+  "arti": "Menyiram",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 2,
+  "no": 830
+ },
+ {
+  "kata": "くれる",
+  "kana": "くれる",
+  "arti": "Menerima (diberikan oleh orang lain untuk diri pembicara)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 2,
+  "no": 831
+ },
+ {
+  "kata": "楽にする",
+  "kana": "らくにする",
+  "arti": "Anggap saja seperti di rumah sendiri",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 3,
+  "no": 832
+ },
+ {
+  "kata": "遊びに来る",
+  "kana": "あそびにくる",
+  "arti": "Datang berkunjung (main)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 3,
+  "no": 833
+ },
+ {
+  "kata": "入って来る",
+  "kana": "はいってくる",
+  "arti": "Memasuki",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 3,
+  "no": 834
+ },
+ {
+  "kata": "おじゃまする",
+  "kana": "おじゃまする",
+  "arti": "Mengunjungi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 17,
+  "grup": 3,
+  "no": 835
+ },
+ {
+  "kata": "奥さん",
+  "kana": "おくさん",
+  "arti": "Istri",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 836
+ },
+ {
+  "kata": "息子",
+  "kana": "むすこ",
+  "arti": "Putra; anak laki-laki",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 837
+ },
+ {
+  "kata": "お茶",
+  "kana": "おちゃ",
+  "arti": "Teh khas Jepang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 838
+ },
+ {
+  "kata": "いらっしゃい",
+  "kana": "いらっしゃい",
+  "arti": "Selamat datang. / Silakan masuk.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 839
+ },
+ {
+  "kata": "お土産",
+  "kana": "おみやげ",
+  "arti": "Oleh-oleh; cendera mata",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 840
+ },
+ {
+  "kata": "コーヒー",
+  "kana": "コーヒー",
+  "arti": "Kopi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 841
+ },
+ {
+  "kata": "調味料",
+  "kana": "ちょうみりょう",
+  "arti": "Bumbu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 842
+ },
+ {
+  "kata": "カップ",
+  "kana": "カップ",
+  "arti": "Cangkir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 843
+ },
+ {
+  "kata": "キーホルダー",
+  "kana": "キーホルダー",
+  "arti": "Gantungan kunci",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 844
+ },
+ {
+  "kata": "ペン",
+  "kana": "ペン",
+  "arti": "Pena",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 845
+ },
+ {
+  "kata": "お守り",
+  "kana": "おまもり",
+  "arti": "Omamori (Azimat)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 846
+ },
+ {
+  "kata": "絵葉書",
+  "kana": "えはがき",
+  "arti": "Kartu pos bergambar",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 847
+ },
+ {
+  "kata": "写真集",
+  "kana": "しゃしんしゅう",
+  "arti": "Album foto; kumpulan foto",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 848
+ },
+ {
+  "kata": "飾り",
+  "kana": "かざり",
+  "arti": "Dekorasi; hiasan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 849
+ },
+ {
+  "kata": "人形",
+  "kana": "にんぎょう",
+  "arti": "Boneka",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 850
+ },
+ {
+  "kata": "かばん",
+  "kana": "かばん",
+  "arti": "Tas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 851
+ },
+ {
+  "kata": "バッグ",
+  "kana": "バッグ",
+  "arti": "Tas",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 852
+ },
+ {
+  "kata": "魔よけ",
+  "kana": "まよけ",
+  "arti": "Azimat (benda yang diyakini memiliki kekuatan magis tertentu)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 853
+ },
+ {
+  "kata": "ネパール",
+  "kana": "ネパール",
+  "arti": "Nepal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 854
+ },
+ {
+  "kata": "ナンプラー",
+  "kana": "ナンプラー",
+  "arti": "Nampla (bumbu khas Thailand)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 855
+ },
+ {
+  "kata": "タイ",
+  "kana": "タイ",
+  "arti": "Thailand",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 856
+ },
+ {
+  "kata": "トゥロン",
+  "kana": "トゥロン",
+  "arti": "Turon (penganan khas Filipina)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 857
+ },
+ {
+  "kata": "フィリピン",
+  "kana": "フィリピン",
+  "arti": "Filipina",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 858
+ },
+ {
+  "kata": "スラーソー",
+  "kana": "スラーソー",
+  "arti": "Srasor (minuman beralkohol khas Kamboja)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 859
+ },
+ {
+  "kata": "カンボジア",
+  "kana": "カンボジア",
+  "arti": "Kamboja",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 860
+ },
+ {
+  "kata": "壁",
+  "kana": "かべ",
+  "arti": "Dinding",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 861
+ },
+ {
+  "kata": "プレゼント",
+  "kana": "プレゼント",
+  "arti": "Hadiah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 862
+ },
+ {
+  "kata": "米／お米",
+  "kana": "こめ",
+  "arti": "Beras",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 863
+ },
+ {
+  "kata": "ピアス",
+  "kana": "ピアス",
+  "arti": "Anting-anting",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 864
+ },
+ {
+  "kata": "マグカップ",
+  "kana": "マグカップ",
+  "arti": "Cangkir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 865
+ },
+ {
+  "kata": "帽子",
+  "kana": "ぼうし",
+  "arti": "Topi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 866
+ },
+ {
+  "kata": "お母さん",
+  "kana": "おかあさん",
+  "arti": "Ibu (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 867
+ },
+ {
+  "kata": "お兄さん",
+  "kana": "おにいさん",
+  "arti": "Kakak laki-laki (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 868
+ },
+ {
+  "kata": "誕生日",
+  "kana": "たんじょうび",
+  "arti": "Hari ulang tahun",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 869
+ },
+ {
+  "kata": "両親",
+  "kana": "りょうしん",
+  "arti": "Orang tua",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 870
+ },
+ {
+  "kata": "お父さん",
+  "kana": "おとうさん",
+  "arti": "Ayah (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 871
+ },
+ {
+  "kata": "お姉さん",
+  "kana": "おねえさん",
+  "arti": "Kakak perempuan (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 872
+ },
+ {
+  "kata": "弟さん",
+  "kana": "おとうとさん",
+  "arti": "Adik laki-laki (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 873
+ },
+ {
+  "kata": "妹さん",
+  "kana": "いもうとさん",
+  "arti": "Adik perempuan (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 874
+ },
+ {
+  "kata": "息子さん",
+  "kana": "むすこさん",
+  "arti": "Anak laki-laki (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 875
+ },
+ {
+  "kata": "娘さん",
+  "kana": "むすめさん",
+  "arti": "Anak perempuan (orang lain)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 876
+ },
+ {
+  "kata": "お宅",
+  "kana": "おたく",
+  "arti": "Rumah; kediaman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 877
+ },
+ {
+  "kata": "経験",
+  "kana": "けいけん",
+  "arti": "Pengalaman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 17,
+  "no": 878
+ },
+ {
+  "kata": "悪い",
+  "kana": "わるい",
+  "arti": "Buruk; jahat",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 17,
+  "no": 879
+ },
+ {
+  "kata": "おしゃれ（な）",
+  "kana": "おしゃれ（な）",
+  "arti": "Keren; stylish",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 17,
+  "no": 880
+ },
+ {
+  "kata": "すてき（な）",
+  "kana": "すてき（な）",
+  "arti": "Indah; bagus; cantik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSな"
+  ],
+  "jenis": "KSな",
+  "bab": 17,
+  "no": 881
+ },
+ {
+  "kata": "うちの",
+  "kana": "うちの",
+  "arti": "~saya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 17,
+  "no": 882
+ },
+ {
+  "kata": "こちらこそ",
+  "kana": "こちらこそ",
+  "arti": "Sama-sama.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 17,
+  "no": 883
+ },
+ {
+  "kata": "おじゃまします",
+  "kana": "おじゃまします",
+  "arti": "Permisi, mohon maaf mengganggu Anda.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 884
+ },
+ {
+  "kata": "よろしくお伝えください",
+  "kana": "よろしくおつたえください",
+  "arti": "Tolong sampaikan salam saya.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 885
+ },
+ {
+  "kata": "ごめんください",
+  "kana": "ごめんください",
+  "arti": "Permisi.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 886
+ },
+ {
+  "kata": "ようこそ",
+  "kana": "ようこそ",
+  "arti": "Selamat datang.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 887
+ },
+ {
+  "kata": "お世話になっています",
+  "kana": "おせわになっています",
+  "arti": "Terima kasih untuk semua bantuannya selama ini.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 888
+ },
+ {
+  "kata": "ごちそうさまでした",
+  "kana": "ごちそうさまでした",
+  "arti": "Terima kasih untuk hidangannya.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 889
+ },
+ {
+  "kata": "おじゃましました",
+  "kana": "おじゃましました",
+  "arti": "Maaf saya telah mengganggu / merepotkan Anda.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 890
+ },
+ {
+  "kata": "〜といいます",
+  "kana": "〜といいます",
+  "arti": "Disebut~; dinamakan~",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 891
+ },
+ {
+  "kata": "いいでしょう？",
+  "kana": "いいでしょう？",
+  "arti": "Bagus / indah, kan?",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 17,
+  "no": 892
+ },
+ {
+  "kata": "呼ぶ",
+  "kana": "よぶ",
+  "arti": "Memanggil (mengundang)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 893
+ },
+ {
+  "kata": "残る",
+  "kana": "のこる",
+  "arti": "Tetap tinggal; tetap ada",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 894
+ },
+ {
+  "kata": "思う",
+  "kana": "おもう",
+  "arti": "Mengira; berpikir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 895
+ },
+ {
+  "kata": "選ぶ",
+  "kana": "えらぶ",
+  "arti": "Memilih",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 896
+ },
+ {
+  "kata": "飾る",
+  "kana": "かざる",
+  "arti": "Memajang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 897
+ },
+ {
+  "kata": "歌う",
+  "kana": "うたう",
+  "arti": "Menyanyi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 898
+ },
+ {
+  "kata": "踊る",
+  "kana": "おどる",
+  "arti": "Menari",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 899
+ },
+ {
+  "kata": "いなくなる",
+  "kana": "いなくなる",
+  "arti": "Pergi meninggalkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 1,
+  "no": 900
+ },
+ {
+  "kata": "生まれる",
+  "kana": "うまれる",
+  "arti": "Lahir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 2,
+  "no": 901
+ },
+ {
+  "kata": "決める",
+  "kana": "きめる",
+  "arti": "Memutuskan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 2,
+  "no": 902
+ },
+ {
+  "kata": "考える",
+  "kana": "かんがえる",
+  "arti": "Berpikir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 2,
+  "no": 903
+ },
+ {
+  "kata": "あげる",
+  "kana": "あげる",
+  "arti": "Memberi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 2,
+  "no": 904
+ },
+ {
+  "kata": "友だちができる",
+  "kana": "ともだちができる",
+  "arti": "Mendapat teman",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 2,
+  "no": 905
+ },
+ {
+  "kata": "ごちそうする",
+  "kana": "ごちそうする",
+  "arti": "Menjamu; mentraktir",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 3,
+  "no": 906
+ },
+ {
+  "kata": "予約する",
+  "kana": "よやくする",
+  "arti": "Memesan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 3,
+  "no": 907
+ },
+ {
+  "kata": "大切にする",
+  "kana": "たいせつにする",
+  "arti": "Jaga; rawat dengan baik",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "grup": 3,
+  "no": 908
+ },
+ {
+  "kata": "結婚（する）",
+  "kana": "けっこん（する）",
+  "arti": "Menikah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "no": 909,
+  "grup": 3
+ },
+ {
+  "kata": "合格（する）",
+  "kana": "ごうかく（する）",
+  "arti": "Lulus",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "no": 910,
+  "grup": 3
+ },
+ {
+  "kata": "帰国（する）",
+  "kana": "きこく（する）",
+  "arti": "Pulang ke negara asal",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KK"
+  ],
+  "jenis": "KK",
+  "bab": 18,
+  "no": 911,
+  "grup": 3
+ },
+ {
+  "kata": "出産",
+  "kana": "しゅっさん",
+  "arti": "Melahirkan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 912
+ },
+ {
+  "kata": "男の子",
+  "kana": "おとこのこ",
+  "arti": "Anak laki-laki",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 913
+ },
+ {
+  "kata": "女の子",
+  "kana": "おんなのこ",
+  "arti": "Anak perempuan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 914
+ },
+ {
+  "kata": "ご結婚",
+  "kana": "ごけっこん",
+  "arti": "Pernikahan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 915
+ },
+ {
+  "kata": "私たち",
+  "kana": "わたしたち",
+  "arti": "Kami; kita",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 916
+ },
+ {
+  "kata": "相手",
+  "kana": "あいて",
+  "arti": "Pasangan; suami / istri",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 917
+ },
+ {
+  "kata": "お祝い",
+  "kana": "おいわい",
+  "arti": "Perayaan; hadiah",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 918
+ },
+ {
+  "kata": "フォトフレーム",
+  "kana": "フォトフレーム",
+  "arti": "Bingkai foto",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 919
+ },
+ {
+  "kata": "時計",
+  "kana": "とけい",
+  "arti": "Jam",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 920
+ },
+ {
+  "kata": "ネクタイ",
+  "kana": "ネクタイ",
+  "arti": "Dasi",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 921
+ },
+ {
+  "kata": "アクセサリー",
+  "kana": "アクセサリー",
+  "arti": "Aksesori",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 922
+ },
+ {
+  "kata": "ハンカチ",
+  "kana": "ハンカチ",
+  "arti": "Saputangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 923
+ },
+ {
+  "kata": "ケーキ",
+  "kana": "ケーキ",
+  "arti": "Kue",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 924
+ },
+ {
+  "kata": "ギフトカード",
+  "kana": "ギフトカード",
+  "arti": "Voucer; kartu diskon",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 925
+ },
+ {
+  "kata": "送別会",
+  "kana": "そうべつかい",
+  "arti": "Pesta perpisahan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 926
+ },
+ {
+  "kata": "思い出",
+  "kana": "おもいで",
+  "arti": "Kenangan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 927
+ },
+ {
+  "kata": "予算",
+  "kana": "よさん",
+  "arti": "Anggaran",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 928
+ },
+ {
+  "kata": "参加者",
+  "kana": "さんかしゃ",
+  "arti": "Peserta",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 929
+ },
+ {
+  "kata": "デジタルフォトフレーム",
+  "kana": "デジタルフォトフレーム",
+  "arti": "Bingkai foto digital",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 930
+ },
+ {
+  "kata": "あいさつ",
+  "kana": "あいさつ",
+  "arti": "Sambutan; salam (perpisahan)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 931
+ },
+ {
+  "kata": "はじめ",
+  "kana": "はじめ",
+  "arti": "Pertama-tama",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 932
+ },
+ {
+  "kata": "〜のこと（私のこと）",
+  "kana": "〜のこと（わたしのこと）",
+  "arti": "Tentang 〜 (tentang saya)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 933
+ },
+ {
+  "kata": "乾杯",
+  "kana": "かんぱい",
+  "arti": "Bersulang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 934
+ },
+ {
+  "kata": "メッセージ",
+  "kana": "メッセージ",
+  "arti": "Pesan",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 935
+ },
+ {
+  "kata": "〜代（30代）",
+  "kana": "〜だい（さんじゅうだい）",
+  "arti": "〜 an (usia 30-an)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 936
+ },
+ {
+  "kata": "サービス",
+  "kana": "サービス",
+  "arti": "Layanan; layanan gratis",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 937
+ },
+ {
+  "kata": "家庭",
+  "kana": "かてい",
+  "arti": "Rumah tangga; keluarga",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KB"
+  ],
+  "jenis": "KB",
+  "bab": 18,
+  "no": 938
+ },
+ {
+  "kata": "うれしい",
+  "kana": "うれしい",
+  "arti": "Senang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 18,
+  "no": 939
+ },
+ {
+  "kata": "さびしい",
+  "kana": "さびしい",
+  "arti": "Sepi (dirindukan)",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [
+   "KSい"
+  ],
+  "jenis": "KSい",
+  "bab": 18,
+  "no": 940
+ },
+ {
+  "kata": "きっと",
+  "kana": "きっと",
+  "arti": "Pasti",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 18,
+  "no": 941
+ },
+ {
+  "kata": "それなら",
+  "kana": "それなら",
+  "arti": "Kalau begitu",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 18,
+  "no": 942
+ },
+ {
+  "kata": "それでは",
+  "kana": "それでは",
+  "arti": "Sekarang",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 18,
+  "no": 943
+ },
+ {
+  "kata": "お元気で",
+  "kana": "おげんきで",
+  "arti": "Jaga diri baik-baik. / Sehat selalu.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 18,
+  "no": 944
+ },
+ {
+  "kata": "とうとう",
+  "kana": "とうとう",
+  "arti": "Akhirnya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 18,
+  "no": 945
+ },
+ {
+  "kata": "いつまでも",
+  "kana": "いつまでも",
+  "arti": "Selamanya",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "KET",
+  "bab": 18,
+  "no": 946
+ },
+ {
+  "kata": "元気でいてください",
+  "kana": "げんきでいてください",
+  "arti": "Semoga sehat selalu.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 18,
+  "no": 947
+ },
+ {
+  "kata": "がんばってください",
+  "kana": "がんばってください",
+  "arti": "Sukses selalu dan tetap semangat.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 18,
+  "no": 948
+ },
+ {
+  "kata": "楽しみですね",
+  "kana": "たのしみですね",
+  "arti": "Wah, menyenangkan, ya.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 18,
+  "no": 949
+ },
+ {
+  "kata": "おめでとう（ございます）",
+  "kana": "おめでとう（ございます）",
+  "arti": "Selamat.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 18,
+  "no": 950
+ },
+ {
+  "kata": "お幸せに",
+  "kana": "おしあわせに",
+  "arti": "Semoga bahagia.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 18,
+  "no": 951
+ },
+ {
+  "kata": "お世話になりました",
+  "kana": "おせわになりました",
+  "arti": "Terima kasih untuk segala bantuannya.",
+  "contoh": "",
+  "arti_contoh": "",
+  "pos": [],
+  "jenis": "UNG",
+  "bab": 18,
+  "no": 952
+ }
+]

@@ -74,3 +74,22 @@ class V:
     def mis_pot(s):
         if s.g == 2: return sorted({s.base + 'れる', s.d + 'れる', s.base + 'える'} - {s.pot()})
         return sorted({s._g1(0) + 'れる', s._g1(1) + 'られる', s.d + 'られる', s.base + 'れる' if s.g == 1 else s.stem() + 'れる'} - {s.pot()})
+    # ---- tambahan: volisional, pasif, たり, なくちゃ
+    def vol(s):
+        if s.g == 2: return s.base + 'よう'
+        if s.g == 3: return s.d[:-2] + 'しよう' if s.d.endswith('する') else '来[こ]よう'
+        return s.base + G1[s.d[-1]][3] + 'う'
+    def pas(s):
+        if s.g == 2: return s.base + 'られる'
+        if s.g == 3: return s.d[:-2] + 'される' if s.d.endswith('する') else '来[こ]られる'
+        return s._g1(0) + 'れる'
+    def tari(s): return s.ta() + 'り'
+    def nakucha(s): return s.nai()[:-1] + 'くちゃ'
+    def mis_vol(s):
+        o = {s.d + 'よう', s.stem() + 'よう', s.base + 'おう' if s.g == 2 else s._g1(0) + 'よう', s.nai()[:-2] + 'おう' if s.g != 2 else s.base + 'ろう'}
+        o.discard(s.vol()); return sorted(o)
+    def mis_pas(s):
+        o = {s.base + 'れる', s.stem() + 'れる', s.d + 'れる', s.base + 'あれる' if s.g == 1 else s.base + 'れる'}
+        o.discard(s.pas()); return sorted(o)
+    def mis_tari(s): return sorted({x + 'り' for x in s.mis_te('た')} | {s.d + 'り', s.stem() + 'り'} - {s.tari()})
+    def mis_ta(s): return s.mis_te('た')

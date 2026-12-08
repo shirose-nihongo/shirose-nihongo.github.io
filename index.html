@@ -454,6 +454,11 @@ html{overflow-x:hidden;}
   border-radius:12px; margin-bottom:12px;
 }
 .shop-char svg{width:70%; height:100%; transition:transform .25s;}
+/* Shop 100% statis: semua animasi CSS dimatikan selama halaman Shop terbuka (glow rarity, widget melayang, pet, aura).
+   Animasi karakter/senjata hanya tampil di lobby setelah item dipakai. SMIL dibekukan lewat JS (__shopHydrate). */
+body:has(.shop-layout) *, body:has(.shop-layout) *::before, body:has(.shop-layout) *::after{animation:none !important}
+/* Tab tersembunyi / sedang scroll → animasi CSS dijeda (js/perf.js) */
+html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-state:paused !important}
 @media (max-width:640px){ .shop-char{max-height:300px;} .shop-char svg{width:60%;} }
 
 .shop-info{text-align:center; margin-bottom:12px;}
@@ -1370,12 +1375,17 @@ html{overflow-x:hidden;}
 .pos-chip{background:rgba(42,50,112,.4);border:1px solid var(--border);color:inherit;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;}
 .pos-chip small{opacity:.7;font-size:11px;}
 .pos-chip.on{background:var(--gold,#f5b83d);color:#1a1d3a;border-color:transparent;font-weight:700;box-shadow:0 0 0 2px rgba(245,184,61,.35);}
+.topik-bar{margin:6px 0 4px;padding-left:10px;border-left:3px solid var(--pink);}
+.sub-lbl{font-size:12px;opacity:.75;align-self:center;margin-right:2px;}
+.topik-chip.on{background:var(--pink);color:#fff;box-shadow:0 0 0 2px rgba(240,98,146,.35);}
 .pos-info{margin-top:6px;font-size:13px;color:var(--gray);}
 .bp-sec{text-align:left; margin:12px 0;}
-.bp-h{font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--gold,#fbbf24); text-transform:uppercase; margin-bottom:4px;}
-.bp-b{font-size:15px; line-height:1.6;}
+.bp-h{font-size:15px; font-weight:800; letter-spacing:.06em; color:var(--gold,#fbbf24); text-transform:uppercase; margin-bottom:4px;}
+.bp-b{font-size:22px; line-height:1.6;}   /* penjelasan & arti sebesar terjemahan contoh kalimat */
 .bp-rumus{margin:0; padding-left:0; list-style:none; display:grid; gap:6px;}
-.bp-rumus li{background:rgba(255,255,255,.05); border-left:3px solid var(--pink,#ec4899); border-radius:8px; padding:8px 10px; font-size:14px; line-height:1.5; font-family:var(--font-jp,inherit);}
+.bp-rumus li{background:rgba(255,255,255,.05); border-left:3px solid var(--pink,#ec4899); border-radius:8px; padding:10px 12px; font-size:22px; line-height:1.5; font-family:var(--font-jp,inherit);}
+.bp-tbl .kk-t{font-size:18px;} .bp-tbl .kk-t th{font-size:14px;} .bp-tbl .kk-inl-h{font-size:18px;}
+@media (max-width:640px){ .bp-b,.bp-rumus li{font-size:19px;} .bp-h{font-size:14px;} .bp-tbl .kk-t,.bp-tbl .kk-inl-h{font-size:16px;} }
 .bp-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 12px; padding-right:34px;}
 .bp-nav button{flex:0 0 auto; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:inherit; border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer;}
 .bp-nav button:disabled{opacity:.3; cursor:default;}
@@ -1571,9 +1581,10 @@ html{overflow-x:hidden;}
 <div class="toast-wrap" id="toasts"></div>
 <script src="./js/themes.js?v=20261129a"></script>
 <script src="./js/landing-config.js"></script>
-<script src="./js/demo.js?v=20261128c"></script>
-<script src="./js/membership.js?v=20261129b"></script>
-<script src="./js/mobile-bar.js?v=20261129b"></script>
+<script src="./js/demo.js?v=20261212a"></script>
+<script src="./js/membership.js?v=20261212a"></script>
+<script src="./js/mobile-bar.js?v=20261212a"></script>
+<script src="./js/perf.js?v=20261213b"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
 <div class="levelup-overlay" id="levelup">
@@ -1586,37 +1597,38 @@ html{overflow-x:hidden;}
 <script type="module">
 import { panduanRute, pilihPanduan } from "./js/panduan.js";
 window.pilihPanduan = pilihPanduan;
-import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261202a";
-import Chibi from "./js/chibi.js?v=20261125h";
+import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261205b";
+import Chibi from "./js/chibi.js?v=20261213b";
 window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
-import { allShopItems } from "./js/shop-seed.js?v=20261119i";
+import { allShopItems } from "./js/shop-seed.js?v=20261205b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261202b";
-import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261129a";
-import SV from "./js/voice.js?v=20261109c";
+import * as FB from "./js/firebase-sync.js?v=20261213a";
+import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
+import SV from "./js/voice.js?v=20261205c";
 import { initSaveData } from "./js/save-data.js?v=20261118a";
 import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTerakhir } from "./js/jlpt-center.js?v=20261128d";
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
-import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261211a";
+import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261205a";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261211a";
-import { kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261211a";
-import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261210c";
+import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261213d";
+import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212a";
+initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
+import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261213a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
-import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261129b";
-import { initHub, renderHub } from "./js/siswa-hub.js?v=20261211a";
-import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261211a";
-import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261126b";
+import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261215b";
+import { initHub, renderHub } from "./js/siswa-hub.js?v=20261212a";
+import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261205a";
+import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
 window.bukaPelajaran = async () => { if (await bolehPelajaran()) route("pelajaran"); else toast("Menu Pelajaran tidak tersedia untuk akunmu."); };
 window.bukaHafalan = window.bukaPelajaran;
 const GACHA_ON = false;   // gacha DIHAPUS (Nov 2026) — barang langka kini dari Peti Reward Login
-import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261130a";
+import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261205b";
 initJlpt(FB);
 initKana(FB);
 initSsw(FB);
@@ -2253,7 +2265,7 @@ function canAccessLevel(lvl){
   if (!lvl) return false;
   if (!state.user) return false;
   if (FB.userIsGuru()) return true;
-  if (String(lvl).startsWith("ir")) return state.siswa?.aksesJft !== false && state.siswa?.aksesJftLevel?.[lvl] !== false;   // JFT (Irodori): terbuka kecuali guru menutup (siswa.aksesJft === false)
+  if (String(lvl).startsWith("ir")) return state.siswa?.aksesJft !== false && state.siswa?.aksesJftLevel?.[lvl] !== false;   // JFT: terbuka kecuali guru menutup (siswa.aksesJft === false)
   const akses = state.siswa?.aksesLevel;
   return !!(akses && akses[lvl]);
 }
@@ -2362,11 +2374,15 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
+const MATERI_JFT_V = "20261215a";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
-    const r = await fetch(`./data/${tipe}-${lvl}.json`);
+    // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
+    const r = await fetch(`./data/${tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : ""}`);
     const d = await r.json();
     if (tipe === "kosakata") {
+      // Kata sifat bertanda "KS" saja (data lama) → pisah い / な supaya filter kelas kata tetap terisi.
+      d.forEach(it => { if (Array.isArray(it.pos)) it.pos = it.pos.map(p => p !== "KS" ? p : (/[（(]な[）)]|な$/.test(String(it.kata || "")) || !/い$/.test(String(it.kana || "").replace(/[（(][^）)]*[）)]/g, "")) ? "KSな" : "KSい")); });
       // Override kelas kata dari guru (Firestore) dipasang di memori; file data asli tidak diubah.
       try {
         const ov = (state.user && FB.getPosOverride) ? await FB.getPosOverride(lvl) : {};
@@ -2431,7 +2447,7 @@ const routes = {
   // HAFALAN / ANKI: #anki (deck dari guru untuk kelas siswa, hanya baca)
   ...DECK_ROUTES,
   gacha: () => { setTimeout(() => route("shop"), 0); return '<div class="loading">Memuat…</div>'; },
-  // JFT-Basic / Irodori (js/jft.js)
+  // JFT-Basic 50 bab (js/jft.js)
   ...JFT_ROUTES,
 };
 
@@ -2486,8 +2502,7 @@ const _parentOf = (path) => {
   if (n === "ujian-riwayat") return "ujian";
   if (n === "sylabus-ujian" || n === "sylabus-hafal" || n === "sylabus-jadwal" || n === "sylabus-materi" || n === "sylabus-hafalan" || n === "sylabus-peta") return "sylabus";
   if (n === "jft") return "pilih-level";
-  if (n === "jft-dengar" || n === "jft-slide" || n === "jft-rangkuman") return "home";
-  if (n === "jft-ppt") return `jft-slide/${slug.slice(0, 3)}`;
+  if (n === "jft-rangkuman") return "home";
   if (n === "jft-ujian" || n === "jft-tryout") return "jft";
   if (n === "jft-paket" && /^(try|sim)/.test(slug)) return "jft-tryout";
   if (n.startsWith("jft-")) return "jft-ujian";
@@ -2616,6 +2631,7 @@ window.route = (path) => {
   if (path !== window._curPath && window._exitGuard && window._exitGuard(() => route(path))) return;
   window._curPath = path;
   window._materiDetail = null;
+  if (path !== "sylabus-materi") window._mvScope = null;   // lingkup materi silabus hanya berlaku di halaman materi silabus
   if (location.hash.slice(1) !== path) window._navByRoute = true;   // hashchange ini dari route(), bukan tombol back
   { const _n = path.split("/")[0], _h = location.hash.slice(1) || "";
     if (/^(shop|gacha|profile)$/.test(_n)){ if (/^ssw/.test(_h)) window.__sswBack = _h; }
@@ -2659,7 +2675,7 @@ window.route = (path) => {
     const unlocked = Object.entries(state.siswa?.aksesLevel || {}).filter(([,v]) => v).map(([k]) => k.toUpperCase());
     app.innerHTML = `
       <div class="panel">
-        <h2>🔒 Level ${state.level.toUpperCase()} belum terbuka</h2>
+        <h2>🔒 Level ${_lvTag()} belum terbuka</h2>
         <div class="empty">
           <div class="emoji">🔒</div>
           Guru belum memberimu akses ke level ini.<br>
@@ -2728,8 +2744,7 @@ function renderCharaOrbital(){
   if (String(state.level).startsWith("ir")){
     NAV.find(n => n.route === "ujian").route = "jft-ujian";
     NAV.find(n => n.route === "rangkuman").route = "jft-rangkuman";
-    NAV.splice(3, 0, { icon:"🎧", jp:"聴解", lbl:"CHOUKAI", route:`jft-dengar/${state.level}` },
-                     { icon:"📽️", jp:"資料", lbl:"SLIDE", route:`jft-slide/${state.level}` });
+    // Slide & audio buku sumber tidak ditayangkan lagi (kurikulum 50 bab Shirose); latihan choukai ada di menu Ujian.
   }
   else NAV.splice(3, 0, { icon:"🎧", jp:"聴解", lbl:"CHOUKAI", route:"choukai" });
   // Sesi Hiragana & Katakana (berdiri sendiri) → 10 node, jarak dihitung ulang di bawah.
@@ -2750,7 +2765,7 @@ function renderCharaOrbital(){
     <div class="herobar">
       <div class="avatar-mini">${state.user ? "🧑" : "👤"}</div>
       <div class="info">
-        <div class="nama">${_escapeHtml(state.siswa?.nama || "Tamu")} — ${state.level.toUpperCase()}</div>
+        <div class="nama">${_escapeHtml(state.siswa?.nama || "Tamu")} — ${_lvTag()}</div>
         <div class="meta">Lv ${state.gami.level_karakter} · ${state.gami.xp} XP · ${state.gami.koin} 🪙 · 🔥 ${state.gami.streak}</div>
         <div class="xp-bar"><div class="xp-fill" style="width:${(state.gami.xp % 500)/5}%"></div></div>
       </div>
@@ -2833,8 +2848,10 @@ function levelSudahDipilih(){
 function _lupakanPilihanLevel(){ try { sessionStorage.removeItem(_KEY_PILIH); localStorage.removeItem("shirose-level-uid"); } catch(_){} }
 window.levelSudahDipilih = levelSudahDipilih;
 
-// Label level: JLPT N5..N1 atau JFT (Irodori) ir0/ir1/ir2.
-const IR_NAMA = { ir0:["入門","Nyuumon A1","JFT 入門"], ir1:["初級1","Shokyuu 1 A2","JFT 初級1"], ir2:["初級2","Shokyuu 2 A2","JFT 初級2"] };
+// Label level: JLPT N5..N1 atau JFT-Basic (satu jalur 50 bab, kunci internal ir0).
+const IR_NAMA = { ir0:["50課","50 Bab","JFT 50 Bab"] };
+/* Label level yang tampil ke siswa: JLPT → "N5", JFT (kunci internal ir0) → "JFT". */
+function _lvTag(l = state.level){ return String(l).startsWith("ir") ? "JFT" : String(l).toUpperCase(); }
 window.levelLabel = (l, panjang) => IR_NAMA[l] ? (panjang ? "JFT · " + IR_NAMA[l][1] : "JFT " + IR_NAMA[l][1]) : "JLPT " + String(l).toUpperCase();
 const JLPT_INFO = {
   n5: { jp:"入門", kanji:"五", nama:"Dasar",          desc:"Hiragana, katakana, ±100 kanji, kalimat sederhana sehari-hari." },
@@ -2887,18 +2904,18 @@ function renderPilihLevel(){
       </button>`;
   const kartuKaiwaSsw = "";
   // JFT: bila tidak ada akses sama sekali → kartu gelap & terkunci sejak awal (tidak bisa dibuka). SSW tetap bisa dimasuki (siswa bisa melihat pulau-pulaunya).
-  const jftBuka = state.siswa?.aksesJft !== false && ["ir0","ir1","ir2"].some(l => state.siswa?.aksesJftLevel?.[l] !== false);
+  const jftBuka = state.siswa?.aksesJft !== false && state.siswa?.aksesJftLevel?.ir0 !== false;
   const kartuJft = !jftBuka ? `
       <button class="jlpt-card jft locked" data-kanji="日" aria-disabled="true" onclick="openPricing(1)">
         <span class="lv">JFT</span>
         <span class="jpname">JFT-Basic A2</span>
-        <span class="desc">Nyuumon, Shokyuu 1 &amp; Shokyuu 2: kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
+        <span class="desc">Kurikulum 50 bab (A1 → A2): kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
         <span class="st">🔒 Berlangganan →</span>
       </button>` : `
       <button class="jlpt-card jft" data-kanji="日" onclick="route('jft')">
         <span class="lv">JFT</span>
         <span class="jpname">JFT-Basic A2</span>
-        <span class="desc">Nyuumon, Shokyuu 1 &amp; Shokyuu 2: kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
+        <span class="desc">Kurikulum 50 bab (A1 → A2): kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
         <span class="st">Terbuka</span>
       </button>`;
   const kartuSsw = gate.ssw ? `
@@ -3217,7 +3234,32 @@ const POS_DEF = [
   { k:"KSい", jp:"い形容詞", id:"Kata Sifat い" },
   { k:"KSな", jp:"な形容詞", id:"Kata Sifat な" },
 ];
-const posHas = (it, k) => Array.isArray(it?.pos) && it.pos.includes(k);
+// Topik kosakata (data JFT: field `topik`, lihat docs/kurikulum-50/scripts/topik.py)
+const TOPIK_DEF = [
+  { k:"makan", e:"🍙", id:"Makanan & Minuman" }, { k:"orang", e:"👨‍👩‍👧", id:"Keluarga & Orang" },
+  { k:"waktu", e:"📅", id:"Waktu & Kalender" }, { k:"angka", e:"💴", id:"Angka & Uang" },
+  { k:"rumah", e:"🏠", id:"Rumah & Barang" }, { k:"baju", e:"👕", id:"Pakaian & Warna" },
+  { k:"sehat", e:"🩺", id:"Tubuh & Kesehatan" }, { k:"alam", e:"🌦️", id:"Cuaca, Alam & Hewan" },
+  { k:"jalan", e:"🚃", id:"Transportasi & Arah" }, { k:"tempat", e:"🏙️", id:"Tempat & Kota" },
+  { k:"kerja", e:"💼", id:"Kerja & Sekolah" }, { k:"hobi", e:"🎮", id:"Hobi, Acara & Internet" },
+];
+/* Sub-bab Kata Benda: topik + Ungkapan + Kata Keterangan + Lainnya. Hanya muncul saat Kata Benda dipilih. */
+const SUB_DEF = [...TOPIK_DEF, { k:"UNG", e:"💬", id:"Ungkapan" }, { k:"KET", e:"🔁", id:"Kata Keterangan" }, { k:"lain", e:"📦", id:"Lainnya" }];
+const _isPos = (it, k) => Array.isArray(it?.pos) && it.pos.includes(k);
+const subCur = () => state.posFilter === "KB" && SUB_DEF.some(d => d.k === state.subFilter) ? state.subFilter : "all";
+const subHas = (it, k) => k === "all" ? true : k === "UNG" || k === "KET" ? _isPos(it, k)
+  : k === "lain" ? !it?.topik && !_isPos(it, "UNG") && !_isPos(it, "KET") : it?.topik === k && !_isPos(it, "UNG") && !_isPos(it, "KET");
+function subBar(arr, cur){
+  const benda = arr.filter(it => posHas(it, "KB"));
+  if (!benda.some(it => it.topik)) return "";
+  const btn = (k, lbl, c) => `<button class="pos-chip topik-chip ${cur === k ? "on" : ""}" onclick="setSubFilter('${k}')">${lbl}<small>${c}</small></button>`;
+  return `<div class="pos-bar topik-bar"><div class="pos-row"><span class="sub-lbl">Sub-bab kata benda:</span>${btn("all", "Semua kata benda", benda.length)}${SUB_DEF.map(d => [d, benda.filter(it => subHas(it, d.k)).length]).filter(([, c]) => c).map(([d, c]) => btn(d.k, `${d.e} ${d.id}`, c)).join("")}</div></div>`;
+}
+window.setSubFilter = (k) => { state.subFilter = k; const y = window.scrollY; renderMateriList("kosakata").then(h => { document.getElementById("app").innerHTML = h; window.scrollTo(0, y); }); };
+const _bukanBenda = ["KK", "KSい", "KSな", "KS"];
+const posHas = (it, k) => k === "KB"
+  ? Array.isArray(it?.pos) && it.pos.length > 0 && !it.pos.some(p => _bukanBenda.includes(p))   // kata benda + ungkapan, keterangan, dll.
+  : _isPos(it, k);
 function posCounts(arr){
   const c = {}; POS_DEF.forEach(d => c[d.k] = arr.filter(it => posHas(it, d.k)).length); return c;
 }
@@ -3228,7 +3270,7 @@ function posBar(arr, cur, fn){
     : (() => { const d = POS_DEF.find(x => x.k === cur); return `${d.id} (${d.jp}) — ${c[cur]} kosakata`; })();
   return `<div class="pos-bar"><div class="pos-row">${btn("all", "SEMUA", arr.length)}${POS_DEF.map(d => btn(d.k, `${d.jp} ${d.id}`, c[d.k])).join("")}</div><div class="pos-info">${info}</div></div>`;
 }
-window.setPosFilter = (k) => { state.posFilter = k; state.materiChunk = state.materiChunk || {}; state.materiChunk[`kosakata-${state.level}`] = 0; renderMateriList("kosakata").then(h => { document.getElementById("app").innerHTML = h; }); };
+window.setPosFilter = (k) => { state.posFilter = k; state.subFilter = "all"; state.materiChunk = state.materiChunk || {}; state.materiChunk[`kosakata-${state.level}`] = 0; renderMateriList("kosakata").then(h => { document.getElementById("app").innerHTML = h; }); };
 
 /* Satu kartu di daftar materi (kosakata/kanji/bunpou). Dipakai #kosakata/#kanji/#bunpou dan Silabus Harian. */
 function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null){
@@ -3264,6 +3306,7 @@ function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null)
       </div>`;
 }
 async function renderMateriList(tipe){
+  window._mvScope = null;   // daftar materi biasa: navigasi detail memakai filter bab/kelas kata
   // Akun demo: semua item tampil (jumlah sama), hanya 10% pertama yang bisa dibuka; sisanya terkunci.
   const data = await loadMateri(tipe, state.level, { full: true });
   const _dm = !!(window.DEMO && window.DEMO.on());
@@ -3273,45 +3316,65 @@ async function renderMateriList(tipe){
   const label = {kosakata:"Kosakata", kanji:"Kanji", bunpou:"Bunpou"}[tipe];
   if (!data.length) return `<div class="panel"><h2>${label}</h2><div class="empty"><div class="emoji">📭</div>Belum ada data untuk level ini.</div></div>`;
 
+  // JFT (kurikulum 50 bab): pilih satu atau beberapa bab sekaligus (atau Semua); filter kelas kata ikut bab yang dipilih.
+  const _babMode = _isBabMode(data);
+  const ALLBABS = _babMode ? _babList(data) : [];
+  const sel = _babMode ? _babSel(tipe, data) : [];
+  const inBab = (it) => !_babMode || !sel.length || sel.includes(it.bab);
+  const dataB = _babMode ? data.filter(inBab) : data;
   // Filter kelas kata (kosakata): tampilan saja; nomor dihitung ulang dari daftar terfilter.
   const posCur = (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) ? state.posFilter : "all";
-  const view = data.map((it, i) => ({ it, i })).filter(o => posCur === "all" || posHas(o.it, posCur));
-  const posUI = tipe === "kosakata" ? posBar(data, posCur, "setPosFilter") : "";
-  const emptyPos = tipe === "kosakata" && !view.length ? `<div class="empty"><div class="emoji">📭</div>Belum ada kosakata untuk kategori ini.</div>` : "";
-  // Bagi materi per 50 item: 1–50, 51–100, dst.
+  const tpCur = tipe === "kosakata" ? subCur() : "all";
+  const view = data.map((it, i) => ({ it, i })).filter(o => inBab(o.it) && (posCur === "all" || posHas(o.it, posCur)) && subHas(o.it, tpCur));
+  const posUI = tipe === "kosakata" ? posBar(dataB, posCur, "setPosFilter") + (posCur === "KB" ? subBar(dataB, tpCur) : "") : "";
+  const emptyPos = tipe === "kosakata" && !view.length ? `<div class="empty"><div class="emoji">📭</div>Belum ada kosakata untuk kategori ini di bab yang dipilih.</div>` : "";
+  // Bagi materi per 50 item: 1–50, 51–100, dst. (JLPT). JFT: daftar bab di atas, bisa pilih beberapa.
   const PER = 50;
-  const nChunk = Math.max(1, Math.ceil(view.length / PER));
+  if (_babMode && !window.__babTema) { try { window.__babTema = await (await fetch("./data/jft/tema.json")).json(); } catch (_) { window.__babTema = []; } }
+  const temaBab = (b) => { const t = (window.__babTema || []).find(x => x.bab === b); return t ? `${t.judul}（${t.jp}）` : ""; };
+  const _satuan = tipe === "kanji" ? "kata kanji" : tipe === "kosakata" ? "kata" : "pola";
+  const chunkOf = (i) => Math.floor(i / PER);
+  const nChunk = _babMode ? 1 : Math.max(1, Math.ceil(view.length / PER));
   state.materiChunk = state.materiChunk || {};
   const ck = `${tipe}-${state.level}`;
   const aktif = Math.min(state.materiChunk[ck] || 0, nChunk - 1);
-  const chunkAttr = (idx) => `data-chunk="${Math.floor(idx / PER)}" style="${Math.floor(idx / PER) === aktif ? "" : "display:none"}"`;
-  const tabs = nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
+  const chunkAttr = (idx) => _babMode ? "" : `data-chunk="${chunkOf(idx)}" style="${chunkOf(idx) === aktif ? "" : "display:none"}"`;
+  const babHead = !_babMode ? "" : sel.length === 1
+    ? `<b>Bab ${sel[0]}</b> · ${tipe === "bunpou" ? temaBab(sel[0]) : dataB.length + " " + _satuan}`
+    : `<b>${sel.length ? "Bab " + sel.join(", ") : "Semua bab"}</b> · ${dataB.length} ${_satuan}`;
+  const tabs = _babMode
+    ? `<div class="chunk-tabs bab-tabs" id="chunk-tabs-${tipe}">${ALLBABS.map(b =>
+        `<button class="${sel.includes(b) ? "on" : ""}" onclick="toggleBab('${tipe}', ${b})"${tipe === "bunpou" ? ` title="${temaBab(b)}"` : ""}>Bab ${b}</button>`).join("")}<button class="bab-semua ${sel.length ? "" : "on"}" onclick="toggleBab('${tipe}', 0)">Semua</button></div>
+       <div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${babHead} <small style="color:var(--gray-dim)">· ketuk beberapa bab untuk digabung</small></div>`
+    : nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
       `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})">${c*PER + 1}–${Math.min((c+1)*PER, view.length)}</button>`).join("")}</div>` : "";
   const list = view.map((o, vi) => {
     const it = o.it, idx = o.i;
-    const no = fmtNo(posCur === "all" ? itemNo(it, idx) : vi + 1);
-    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "kosakata" ? vi : idx), _lk(idx), posCur === "all" ? null : vi + 1);
+    const _f = posCur !== "all" || tpCur !== "all";
+    const no = fmtNo(!_f ? itemNo(it, idx) : vi + 1);
+    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "kosakata" ? vi : idx), _lk(idx), !_f ? null : vi + 1);
   }).join("");
 
   const kanjiBar = tipe !== "kanji" ? "" : (() => {
     const c = (window.KC && window.KC.kanjiCounts(state.level)) || { studied: 0, mastered: 0 };
     const _jft = String(state.level).startsWith("ir");   // JFT: tanpa pilihan level JLPT N5–N1
-    return `<div class="kc-kwrap"><span class="lv">${String(state.level).toUpperCase()}</span><span class="lv">· ${c.studied}/${data.length} dipelajari · ${c.mastered} hafal</span></div>
+    return `<div class="kc-kwrap"><span class="lv">${_lvTag()}</span><span class="lv">· ${c.studied}/${data.length} dipelajari · ${c.mastered} hafal</span></div>
       <div class="kc-note" style="margin:0 0 8px;">Klik kanji untuk detail, lalu <b>書き順を見る</b> (animasi urutan goresan) atau <b>書いてみよう</b> (latihan menulis).</div>`;
   })();
   return `
     <div class="panel">
-      <h2>${label === "Kosakata" ? "📖" : label === "Kanji" ? "🈷️" : "📐"} ${label} ${state.level.toUpperCase()}</h2>
+      <h2>${label === "Kosakata" ? "📖" : label === "Kanji" ? "🈷️" : "📐"} ${label} ${_lvTag()}</h2>
       ${kanjiBar}
       <div class="search-bar">
         <input type="text" id="search-${tipe}" placeholder="Cari di semua nomor..." oninput="filterMateri('${tipe}', this.value)"/>
       </div>
       ${window.DEMO && window.DEMO.on() ? window.DEMO.note(_capN, data.length, label) : ""}
+      ${_babMode ? tabs : ""}
       ${posUI}
       ${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
       ${displayBar("materi")}
-      ${tipe === "bunpou" && ["n5", "n4", "ir0", "ir1", "ir2"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT · Starter A1", ir1: "JFT · Shokyuu 1", ir2: "JFT · Shokyuu 2" })[state.level] || state.level.toUpperCase()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
-      ${tabs}
+      ${tipe === "bunpou" && ["n5", "n4", "ir0"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT-Basic · 50 Bab" })[state.level] || _lvTag()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
+      ${_babMode ? "" : tabs}
       <div class="materi-list" id="materi-list-${tipe}">${list}</div>${emptyPos}
     </div>
   `;
@@ -3336,12 +3399,35 @@ window.setMateriChunk = (tipe, c) => {
   const inp = document.getElementById(`search-${tipe}`);
   if (inp) inp.value = "";
   document.querySelectorAll(`#chunk-tabs-${tipe} button`).forEach((b, i) => b.classList.toggle("on", i === c));
+ 
   filterMateri(tipe, "");
   document.getElementById(`chunk-tabs-${tipe}`)?.scrollIntoView({ block:"start", behavior:"smooth" });
 };
+/* Pilihan bab JFT: [] = semua bab; bawaan = bab pertama. Dipakai daftar materi dan tombol Sebelum/Lanjut. */
+const _isBabMode = (data) => String(state.level).startsWith("ir") && Array.isArray(data) && data.length > 0 && data.every(x => x.bab);
+const _babList = (data) => [...new Set(data.map(x => x.bab))].sort((a, b) => a - b);
+function _babSel(tipe, data){
+  state.babSel = state.babSel || {};
+  const all = _babList(data), s = state.babSel[`${tipe}-${state.level}`];
+  return (Array.isArray(s) ? s : [all[0]]).filter(b => all.includes(b)).sort((a, b) => a - b);
+}
+window.toggleBab = (tipe, b) => {
+  const data = state.materi[tipe][state.level];
+  let s = _babSel(tipe, data);
+  if (!b) s = [];                                   // Semua
+  else if (s.includes(b)) s = s.filter(x => x !== b);
+  else s = [...s, b];
+  state.babSel[`${tipe}-${state.level}`] = s;
+  const y = window.scrollY;
+  renderMateriList(tipe).then(h => { document.getElementById("app").innerHTML = h; window.scrollTo(0, y); });
+};
 function _mvOrder(tipe, data){
-  const all = data.map((_, i) => i);
-  if (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) return all.filter(i => posHas(data[i], state.posFilter));
+  // Dibuka dari Silabus: Sebelum/Lanjut hanya berputar di materi jadwal hari itu, bukan daftar penuh.
+  const sc = window._mvScope;
+  if (sc && sc.tipe === tipe && sc.level === state.level) return sc.idxs.filter(i => data[i]);
+  let all = data.map((_, i) => i);
+  if (_isBabMode(data)) { const s = _babSel(tipe, data); if (s.length) all = all.filter(i => s.includes(data[i].bab)); }
+  if (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) return all.filter(i => posHas(data[i], state.posFilter) && subHas(data[i], subCur()));
   return all;
 }
 function _mvNav(tipe, idx, data){
@@ -3368,13 +3454,19 @@ window.showMateri = async (tipe, idx, vno) => {
       <div class="kanji-detail bp-card" data-bp="1">
         ${_mvNav(tipe, idx, data)}
         <div class="bp-hint" style="margin:-6px 0 8px;">⟵ geser kiri / kanan ⟶</div>
-        <div class="no-pill">${no} · ${state.level.toUpperCase()}</div>
+        <div class="no-pill">${no} · ${_lvTag()}</div>
         <div class="big-k">${k}</div>
         <div class="readings">
+          ${it.kata && bagikana ? `<div class="r"><span class="lbl">Bacaan</span>${bagikana}</div>` : ""}
           ${on ? `<div class="r"><span class="lbl">Onyomi</span>${on}</div>` : ""}
           ${kun ? `<div class="r"><span class="lbl">Kunyomi</span>${kun}</div>` : ""}
         </div>
         <div style="font-size:16px; margin:12px 0;"><b>${arti}</b></div>
+        ${Array.isArray(it.komponen) && it.komponen.length ? `<details class="contoh-list">
+          <summary style="cursor:pointer; font-weight:700; font-size:15px; padding:8px 0;">🔍 Kanji di kata ini (${it.komponen.length}) <small style="color:var(--gray-dim); font-weight:400;">· ketuk untuk lihat on/kun</small></summary>
+          ${it.komponen.map(c => `<div class="contoh-item"><div><div class="jp" style="font-size:26px">${c.k}</div></div>
+            <div class="id"><b>${c.a || ""}</b><br><small>On: ${c.on || "-"}<br>Kun: ${c.kun || "-"}</small></div></div>`).join("")}
+        </details>` : ""}
         ${kvList ? (kvList.length === 1 && kvList[0].fallback ? `<p class="kv-note">Kanji <b>${k}</b> belum punya kosakata di database, jadi kartu hafalannya berisi <b>Kanji ini sendiri</b> (bacaan + arti).</p>` : `<p class="kv-note">Kanji <b>${k}</b> adalah <b>kategori</b>. Yang dihafalkan adalah <b>kosakata</b> di bawah (ketuk untuk belajar).</p>`) : ""}
         ${kvList ? (kvList.length ? `<details class="contoh-list">
           <summary style="cursor:pointer; font-weight:700; font-size:15px; padding:8px 0;">📖 ${kvList.length === 1 && kvList[0].fallback ? "Kartu hafalan" : "Kosakata dengan Kanji ini"} <small style="color:var(--gray-dim); font-weight:400;">(${kvList.length}) · klik untuk buka</small></summary>
@@ -3418,7 +3510,7 @@ window.showMateri = async (tipe, idx, vno) => {
       <div class="kanji-detail bp-card" data-bp="1">
         ${_mvNav(tipe, idx, data)}
         <div class="bp-hint" style="margin:-6px 0 8px;">⟵ geser kiri / kanan ⟶</div>
-        <div class="no-pill">${no} · ${state.level.toUpperCase()}</div>
+        <div class="no-pill">${no} · ${_lvTag()}</div>
         <div class="big-k" style="font-size:72px;">${_cleanKata(kata)}</div>
         <div class="readings"><div class="r">${kana}</div></div>
         ${_vinfo}<div style="font-size:16px; margin:12px 0;"><b>${arti}</b></div>
@@ -3456,11 +3548,11 @@ window.showMateri = async (tipe, idx, vno) => {
     const _kk = (Array.isArray(it.kk) ? it.kk : []).filter(Boolean);
     const _kkBtn = _kk.length ? `<button class="kk-open" onclick="openKK('${_kk.join(",")}')">📋 Perubahan Kata Kerja (${_kk.length}) — ketuk untuk lihat tabel</button>` : "";
     const _bn = data.length;
-    const _nav = `<div class="bp-nav"><button onclick="bpNav(-1)" ${idx <= 0 ? "disabled" : ""}>‹ Sebelum</button><span class="bp-cnt">${idx + 1} / ${_bn}</span><button onclick="bpNav(1)" ${idx >= _bn - 1 ? "disabled" : ""}>Lanjut ›</button></div>`;
+    const _nav = _mvNav("bunpou", idx, data);
     body = `
       <div class="kanji-detail bp-card" data-bp="1">
         ${_nav}
-        <div class="no-pill">${no} · ${state.level.toUpperCase()}</div>
+        <div class="no-pill">${no} · ${_lvTag()}</div>
         <div class="big-k" style="font-size:${_cleanKata(pola).length > 12 ? 34 : 60}px;">${_ruby(pola)}</div>
         ${kana && kana !== pola ? `<div class="readings"><div class="r">${kana}</div></div>` : ""}
         ${baru ? `
@@ -3471,7 +3563,7 @@ window.showMateri = async (tipe, idx, vno) => {
         <div class="bp-sec"><div class="bp-h">Rumus Bunpou</div><ul class="bp-rumus">${rumus.map(r => `<li>${_ruby(r)}</li>`).join("")}</ul>${_kk.length ? `<div class="kk-inline" data-kk="${_kk.join(",")}"></div>` : ""}${_kkBtn}</div>
         ${_bpTabel(it)}
         <div class="bp-sec"><div class="bp-h">Contoh</div>${contohHtml}</div>` : `
-        <div style="font-size:14px; margin:12px 0; line-height:1.6; text-align:left; background:rgba(255,255,255,.04); padding:14px; border-radius:10px; white-space:pre-wrap;">${_ruby(penjelasan)}</div>
+        <div class="bp-b" style="margin:12px 0; text-align:left; background:rgba(255,255,255,.04); padding:14px; border-radius:10px; white-space:pre-wrap;">${_ruby(penjelasan)}</div>
         ${_kk.length ? `<div class="bp-sec"><div class="bp-h">Perubahan Kata Kerja</div><div class="kk-inline" data-kk="${_kk.join(",")}"></div>${_kkBtn}</div>` : ""}
         ${contohHtml}`}
         <div style="margin-top:14px; text-align:center;">
@@ -3996,7 +4088,7 @@ window.kvAddCard = async () => {
 window.kvStudy = async (ki, mode) => {
   const idx = await _kvIndex(); const list = idx.perKanji[ki] || [];
   if (!list.length) { toast("Belum ada kosakata untuk Kanji ini"); return; }
-  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null;
+  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null; _silMark(null);
   await _loadSrs();
   state.hafalan = { tipe: "kanji", mode: mode || "flashcard", range: "all", filter: "all", pos: "all" };
   const q = list.map(KV.vocabToCard);
@@ -4012,8 +4104,8 @@ function _srsKey(tipe, it, idx){ if (it && it.skey) return it.skey; return tipe[
 
 /* ===== KOSAKATA BERBASIS KANJI (N3) =====
  * Kanji utama = indeks/kategori. Kartu hafalan = kosakata contoh (js/kanji-vocab.js). Berlaku untuk N5-N1 (struktur data sama). */
-const _kvOn = () => ["n5", "n4", "n3", "n2", "n1", "ir0", "ir1", "ir2"].includes(state.level);   // JLPT N5-N1 + JFT (Irodori) A1/A2.1/A2.2
-const _kvLv = () => ({ ir0: "A1", ir1: "A2.1", ir2: "A2.2" })[state.level] || String(state.level).toUpperCase();
+const _kvOn = () => ["n5", "n4", "n3", "n2", "n1"].includes(state.level);   // JLPT N5-N1 (JFT 50 bab: kanji sudah berupa kata, tidak perlu dipetakan)
+const _kvLv = () => _lvTag();
 async function _kvIndex(){
   const lvl = state.level, c = window.__kvCache;
   if (c && c.lvl === lvl) return c.idx;
@@ -4136,7 +4228,7 @@ function _normalizeItem(tipe, it, idx){
 function _posPool(pool, cfg){
   const k = cfg.tipe === "kosakata" ? cfg.pos : "all";
   if (!POS_DEF.some(d => d.k === k)) { pool.forEach(p => { p.dno = p.no; }); return pool; }
-  const out = pool.filter(p => Array.isArray(p.pos) && p.pos.includes(k));
+  const out = pool.filter(p => posHas(p, k));
   out.forEach((p, i) => { p.dno = i + 1; });
   return out;
 }
@@ -4165,6 +4257,8 @@ async function renderHafalan(params){
   if (sub === "go") return renderHafalanSession();
   // Reset the rangkuman-context flag when navigating to the normal /#hafalan.
   state._rangkumanContext = false;
+  if (state.hafalan_ctx === "silabus") state.hafalan_ctx = null;
+  _silMark(null);   // masuk menu Hafalan umum = keluar dari konteks silabus
   if (state._srsLevel) { state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null; state.hafalan_queue = []; state.srs = {}; }
   return renderHafalanSelect();
 }
@@ -4382,7 +4476,7 @@ window.hafCfg = (field, value) => {
 };
 
 window.hafStart = async () => {
-  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null;
+  state._srsLevel = null; state.hafalan_ctx = null; state.hafalan_back = null; _silMark(null);
   const cfg = state.hafalan;
   const promises = [
     loadMateri("kosakata", state.level),
@@ -4448,9 +4542,14 @@ const _hafDir = () => { try { return localStorage.getItem("shirose-haf-dir") ===
 window.hafSetDir = (d) => { try { localStorage.setItem("shirose-haf-dir", d === "id2jp" ? "id2jp" : "jp2id"); } catch (_) {} state.hafalan = state.hafalan || {}; state.hafalan.dir = _hafDir(); document.querySelectorAll("[data-hafdir]").forEach(b => b.classList.toggle("on", b.dataset.hafdir === _hafDir())); };
 window.hafToggleDir = () => { hafSetDir(_hafDir() === "id2jp" ? "jp2id" : "id2jp"); if (/^#\/?hafalan\/go/.test(location.hash)) renderHafalanSession().then(h => { document.getElementById("app").innerHTML = h; }); };
 const _hafDirBtn = () => `<button class="btn ghost sm" onclick="hafToggleDir()" title="Ganti arah kartu">${_hafDir() === "id2jp" ? "🇮🇩→🇯🇵" : "🇯🇵→🇮🇩"}</button>`;
-const _hafSil = () => state.hafalan_ctx === "silabus";   // sesi flashcard/cocokkan dari Silabus Harian
-const _hafMenu = () => ((_hafSSW() || _hafSil()) && state.hafalan_back) || ((state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkRoute) ? state._rkRoute : "hafalan");
-const _hafHome = () => ((_hafSSW() || _hafSil()) && state.hafalan_back) || "home";
+/* Sesi dari Silabus Harian ditandai juga di sessionStorage, supaya setelah muat ulang / state hilang
+   tombol "Sesi lagi" & antrean kosong tetap kembali ke Silabus (bukan ke menu Hafalan 2000 kosakata). */
+const _SIL_SESS = "shirose-sil-hafsess";
+const _silMark = (back) => { try { back ? sessionStorage.setItem(_SIL_SESS, back) : sessionStorage.removeItem(_SIL_SESS); } catch (_) {} };
+const _silBack = () => { if (state.hafalan_back && state.hafalan_ctx === "silabus") return state.hafalan_back; try { return sessionStorage.getItem(_SIL_SESS) || ""; } catch (_) { return ""; } };
+const _hafSil = () => state.hafalan_ctx === "silabus" || (state.hafalan_ctx == null && !!_silBack());   // sesi flashcard/cocokkan dari Silabus Harian
+const _hafMenu = () => (_hafSil() && _silBack()) || (_hafSSW() && state.hafalan_back) || ((state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkRoute) ? state._rkRoute : "hafalan");
+const _hafHome = () => (_hafSil() && _silBack()) || (_hafSSW() && state.hafalan_back) || "home";
 const _hafHomeLbl = () => _hafSSW() ? "↩ Kembali" : _hafSil() ? "↩ Silabus" : "🏠 Home";
 
 /* ===== Konfirmasi keluar sesi hafalan / latihan (anti salah pencet) =====
@@ -4518,7 +4617,7 @@ window.confirmExit = (info, proceed) => {
 window.addEventListener("beforeunload", (e) => { if (!window._exitOk && _exitActive()) { e.preventDefault(); e.returnValue = ""; } });
 // Dokumen SRS per bidang SSW: Building Cleaning tetap "ssw-bc" (data lama), bidang lain "ssw-<slug>".
 const _sswLvl = (slug) => { slug = slug || (window.__sswSlug && window.__sswSlug()) || "building-cleaning"; return slug === "building-cleaning" ? "ssw-bc" : "ssw-" + slug; };
-const _hafBadge = (it) => it.tipe === "ssw" ? "SSW · " + String((window.__sswSlug && window.__sswSlug()) || "").replace(/-/g, " ").toUpperCase() : `${it.fb ? "KANJI (belum ada kosakata)" : it.kv ? "KOSAKATA KANJI" : it.tipe === "kanji" ? "KANJI" : it.tipe === "bunpou" ? "BUNPOU" : it.tipe === "rangkuman" ? "RANGKUMAN" : "KOSAKATA"} · ${(it.kv || it.fb) ? _kvLv() : state.level.toUpperCase()}`;
+const _hafBadge = (it) => it.tipe === "ssw" ? "SSW · " + String((window.__sswSlug && window.__sswSlug()) || "").replace(/-/g, " ").toUpperCase() : `${it.fb ? "KANJI (belum ada kosakata)" : it.kv ? "KOSAKATA KANJI" : it.tipe === "kanji" ? "KANJI" : it.tipe === "bunpou" ? "BUNPOU" : it.tipe === "rangkuman" ? "RANGKUMAN" : "KOSAKATA"} · ${(it.kv || it.fb) ? _kvLv() : _lvTag()}`;
 function _sswSaveSess(){ try { sessionStorage.setItem(_SSW_SESS, JSON.stringify({ lvl: state._srsLevel, q: state.hafalan_queue, pos: state.hafalan_pos, mode: (state.hafalan||{}).mode, dir: (state.hafalan||{}).dir, back: state.hafalan_back, score: state.hafalan_score })); } catch(e){} }
 /* Item SSW tidak membawa km/ms: turunkan dari kata kerjanya agar tombol 辞書形/ます形 sama seperti JLPT & JFT. */
 function _sswVerbize(it){
@@ -4530,7 +4629,7 @@ function _sswVerbize(it){
 window.sswHafalStart = async ({ items, mode, back, dir }) => {
   if (!items || !items.length) { toast("Tidak ada kosakata untuk sesi ini"); return false; }
   items.forEach(_sswVerbize);
-  state._srsLevel = _sswLvl(); state.hafalan_ctx = "ssw"; state.hafalan_back = back || "ssw";
+  _silMark(null); state._srsLevel = _sswLvl(); state.hafalan_ctx = "ssw"; state.hafalan_back = back || "ssw";
   await _loadSrs();
   if (dir === "id2jp") { try { localStorage.setItem("shirose-haf-dir", "id2jp"); } catch (_) {} }
   state.hafalan = { tipe: "ssw", mode: mode || "flashcard", dir: _hafDir(), range: "all", filter: "all" };
@@ -4549,7 +4648,7 @@ window.sswAddCard = async (no, idx) => {
 async function _sswRestore(){
   try {
     const d = JSON.parse(sessionStorage.getItem(_SSW_SESS) || "null"); if (!d || !d.q || !d.q.length) return false;
-    state._srsLevel = d.lvl || "ssw-bc"; state.hafalan_ctx = "ssw"; state.hafalan_back = d.back || "ssw";
+    _silMark(null); state._srsLevel = d.lvl || "ssw-bc"; state.hafalan_ctx = "ssw"; state.hafalan_back = d.back || "ssw";
     await _loadSrs();
     state.hafalan = { tipe: "ssw", mode: d.mode || "flashcard", dir: d.dir || "jp2id", range: "all", filter: "all" };
     state.hafalan_queue = d.q; state.hafalan_pos = d.pos || 0; state.hafalan_score = d.score || { benar: 0, salah: 0 };
@@ -4559,7 +4658,8 @@ async function _sswRestore(){
 /* ===== Jembatan Silabus Harian → materi & mesin hafalan yang sama (flashcard, cocokkan) =====
  * kartu: [{ tipe:"kosakata"|"kanji"|"bunpou", it, idx }] — idx = posisi di data/<tipe>-<level>.json. */
 function _silNorm(kartu, lv) {
-  return kartu.map(({ tipe, it, idx }) => {
+  return kartu.map(({ tipe, it, idx, card }) => {
+    if (card) return card;   // anak kanji: kartu kosakata-berbasis-kanji sudah jadi (js/kanji-vocab.js)
     if (tipe === "bunpou") {
       const pola = String(it.pola || it.kata || "");
       return { tipe: "bunpou", idx, no: itemNo(it, idx), skey: `b:${lv}:${itemNo(it, idx)}`,
@@ -4573,7 +4673,7 @@ function _silNorm(kartu, lv) {
 window.silabusHafalan = (kartu, mode, info) => {
   const q = _silNorm(kartu, info.lv);
   if (!q.length) { toast("Belum ada materi untuk langkah ini."); return; }
-  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus";
+  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus"; _silMark("sylabus");
   state._silabusLangkah = { ...info, mode, kartu };
   state.hafalan = { tipe: q[0].tipe === "bunpou" ? "kosakata" : q[0].tipe, mode, dir: _hafDir(), range: "all", filter: "all", pos: "all" };
   state.hafalan_queue = q.slice().sort(() => Math.random() - 0.5);
@@ -4659,7 +4759,7 @@ window.silHafStart = () => {
   const q = _silHafPool();
   if (!q.length) { toast("Tidak ada item yang cocok dengan filter ini"); return; }
   const cfg = state.silHaf;
-  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus-hafalan";
+  state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus-hafalan"; _silMark("sylabus-hafalan");
   state._silabusLangkah = null;
   state.hafalan = { tipe: "kosakata", mode: cfg.mode, dir: _hafDir(), range: "all", filter: cfg.filter, pos: "all" };
   state.hafalan_queue = q.sort(() => Math.random() - 0.5);
@@ -4671,6 +4771,7 @@ window.silabusHafalanUlang = () => { const L = state._silabusLangkah; if (L) win
 /* Daftar materi hari ini dengan tampilan & detail yang sama seperti #kosakata/#kanji/#bunpou. */
 window.silabusMateriHtml = async (tipe, idxs) => {
   const data = await loadMateri(tipe, state.level, { full: true });
+  window._mvScope = { tipe, level: state.level, idxs: idxs.slice() };
   if (tipe === "kanji") { try { await window.KC?.ensure?.(); } catch (_) {} }
   return `${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
     <div class="search-bar"><input type="text" id="search-${tipe}" placeholder="Cari di materi hari ini..." oninput="filterMateri('${tipe}', this.value)"/></div>
@@ -4682,6 +4783,7 @@ async function renderHafalanSession(){
   const cfg = state.hafalan || {};
   const mode = cfg.mode || "flashcard";
   const q = state.hafalan_queue || [];
+  if (!q.length && _hafSil() && _silBack()) return `<div class="panel"><h2>Sesi hafalan selesai / kedaluwarsa</h2><p style="color:var(--gray);">Sesi silabus ini sudah tidak aktif. Mulai lagi dari Silabus.</p><button class="btn" onclick="route('${_silBack()}')">↩ Kembali ke Silabus</button></div>`;
   if (!q.length) { if (_hafSSW() || sessionStorage.getItem(_SSW_SESS)) return `<div class="panel"><h2>Sesi hafalan selesai / kedaluwarsa</h2><button class="btn" onclick="route('${state.hafalan_back || "ssw"}')">↩ Kembali ke hafalan</button></div>`; return renderHafalanSelect(); }
 
   if (mode === "flashcard") return renderHafalanFlashcard();
@@ -5208,7 +5310,7 @@ window.mcNext = () => {
 
 /* ========== PEMBAHASAN sesi hafalan (pilihan ganda & matching) ==========
  * Setiap jawaban dicatat di state.hafalan_score.log: { i: indeks kartu di antrean, ok: true|false|null(dilewati), p: jawaban yang dipilih }.
- * Berlaku untuk semua level (N5–N1, JFT/Irodori, SSW) karena memakai mesin hafalan yang sama. Flashcard tidak dicatat. */
+ * Berlaku untuk semua level (N5–N1, JFT, SSW) karena memakai mesin hafalan yang sama. Flashcard tidak dicatat. */
 function _hafLog(i, ok, picked){
   const sc = state.hafalan_score; if (!sc) return;
   (sc.log = sc.log || []).push({ i, ok, p: picked == null ? null : String(picked) });
@@ -5332,7 +5434,7 @@ async function renderUjianRiwayat(){
   const rata = list.length ? Math.round(list.reduce((a, x) => a + (x.skor || 0), 0) / list.length) : 0;
   const terbaik = list.length ? Math.max(...list.map(x => x.skor || 0)) : 0;
   const rows = list.map(x => { const t = ms(x); return `<tr><td>${t ? new Date(t).toLocaleString("id-ID", { day:"2-digit", month:"short", year:"2-digit", hour:"2-digit", minute:"2-digit" }) : "-"}</td><td>${esc(nama(x.kategoriId))}</td><td><b>${x.skor}%</b></td><td>${x.benar ?? "-"}/${(x.benar ?? 0) + (x.salah ?? 0)}</td><td>${x.waktu ? Math.floor(x.waktu / 60) + "m " + (x.waktu % 60) + "s" : "-"}</td></tr>`; }).join("");
-  return `<div class="panel"><h2>📊 Riwayat Ujian ${state.level.toUpperCase()}</h2>
+  return `<div class="panel"><h2>📊 Riwayat Ujian ${_lvTag()}</h2>
     ${list.length ? `<p style="color:var(--gray); font-size:13px;">${list.length} ujian · rata-rata <b>${rata}%</b> · terbaik <b>${terbaik}%</b></p>
       <div style="overflow-x:auto"><table style="width:100%; font-size:13px; border-collapse:collapse;"><thead><tr style="text-align:left; color:var(--gray)"><th>Tanggal</th><th>Ujian</th><th>Nilai</th><th>Benar</th><th>Durasi</th></tr></thead><tbody>${rows}</tbody></table></div>
       `
@@ -5346,11 +5448,11 @@ async function renderUjianList(){
 
   return `
     <div class="panel">
-      <h2>📝 Ujian ${state.level.toUpperCase()}</h2>
+      <h2>📝 Ujian ${_lvTag()}</h2>
       ${window.DEMO ? window.DEMO.note(pub.length, pubAll.length, "kategori ujian") : ""}
       ${String(state.level).startsWith("ir") ? "" : `<div class="hub-card jx-home" onclick="route('jlpt/${state.level}')" style="margin-bottom:14px;">
         <div class="ico">🏯</div>
-        <div class="info"><div class="ttl">JLPT Center ${state.level.toUpperCase()}</div><div class="sub">10 Full Exam + 60 paket latihan (Kanji · Kotoba · Bunpou) dengan timer &amp; pembahasan lengkap</div></div>
+        <div class="info"><div class="ttl">JLPT Center ${_lvTag()}</div><div class="sub">10 Full Exam + 60 paket latihan (Kanji · Kotoba · Bunpou) dengan timer &amp; pembahasan lengkap</div></div>
       </div>`}
       <p style="color:var(--gray); font-size:13px; margin-bottom:12px;">Pilih kategori ujian untuk mulai mengerjakan.</p>
       ${pub.length ? `
@@ -5368,7 +5470,7 @@ async function renderUjianList(){
       ` : `
         <div class="empty">
           <div class="emoji">📭</div>
-          Belum ada kategori ujian untuk level ${state.level.toUpperCase()}.<br>
+          Belum ada kategori ujian untuk level ${_lvTag()}.<br>
           ${FB.userIsGuru() ? "<a href='./teacher.html' style='color:var(--pink);'>Buka Dashboard Guru untuk menambah soal.</a>" : "Silakan tunggu guru mengunggah soal."}
         </div>
       `}
@@ -5788,13 +5890,16 @@ async function renderShop(){
     { key: "aura",        label: "✨ Aura" },
     { key: "celana",      label: "👖 Celana / Rok" },
     { key: "poni",        label: "🎀 Poni" },
+    { key: "otot",        label: "💪 Badan Berotot" },
+    { key: "tato",        label: "🐉 Tato" },
     { key: "jepit",       label: "📎 Jepit Rambut" },
     { key: "anting",      label: "💎 Anting" },
     { key: "sayap",       label: "🪽 Sayap (Epic+)" },
     { key: "pet",         label: "🐾 Pet" },
     { key: "bentuk",      label: "🪞 Bentuk & Mata (GRATIS)" },
   ];
-  if (getBody() !== "female") CAT_TABS.splice(0, CAT_TABS.length, ...CAT_TABS.filter(t => t.key !== "jepit" && t.key !== "anting" && t.key !== "poni"));
+  if (getBody() !== "female") CAT_TABS.splice(0, CAT_TABS.length, ...CAT_TABS.filter(t => t.key !== "jepit" && t.key !== "anting"));
+  else CAT_TABS.splice(0, CAT_TABS.length, ...CAT_TABS.filter(t => t.key !== "otot" && t.key !== "tato"));   // badan berotot & tato khusus cowok
   const activeCat = state._shopCat && CAT_TABS.some(t => t.key === state._shopCat) ? state._shopCat : "rambut";
   state._shopCat = activeCat;
 
@@ -5816,24 +5921,27 @@ async function renderShop(){
   // Pilihan "Tidak memakai" (kosongkan slot) — selalu tersedia di tiap kategori
   const NONE_MAP = { rambut: "none", pakaian: "seragam_default", sepatu: "shoes_default" };
   const noneId = activeCat in NONE_MAP ? NONE_MAP[activeCat] : "none", NK = "__none";
-  const noneLabel = { rambut: "Botak (tanpa rambut)", pakaian: "Tanpa baju tambahan (kaos polos)", sepatu: "Sepatu polos bawaan", celana: "Tanpa celana / rok", sayap: "Tanpa sayap", set: "Lepas paket kostum", item_tangan: "Tangan kosong" }[activeCat] || "Tidak memakai";
+  const noneLabel = { otot: "Badan biasa", tato: "Tanpa tato", poni: "Poni bawaan rambut", rambut: "Botak (tanpa rambut)", pakaian: "Tanpa baju tambahan (kaos polos)", sepatu: "Sepatu polos bawaan", celana: "Tanpa celana / rok", sayap: "Tanpa sayap", set: "Lepas paket kostum", item_tangan: "Tangan kosong" }[activeCat] || "Tidak memakai";
   const noneItem = { kategori: activeCat, id: NK, nama: "🚫 " + noneLabel, harga: 0, rarity: null, unlock_lv: 0, none: true };
   const noneEquipped = (eq[activeCat] ?? null) === noneId || (activeCat === "rambut" && !eq.rambut && body === "male") || (activeCat === "pakaian" && !eq.pakaian) || (activeCat === "sepatu" && !eq.sepatu) || (noneId === "none" && activeCat !== "rambut" && !eq[activeCat]);
   const eqVal = (id) => id === NK ? noneId : id;
+  // Cowok bisa LEPAS BAJU (gratis) → badan berotot & tato kelihatan
+  const freeItems = activeCat === "pakaian" && body === "male" ? [{ kategori: "pakaian", id: "shirtless", nama: "🔥 Lepas baju (bertelanjang dada)", harga: 0, rarity: null, unlock_lv: 0, free: true }] : [];
+  const lihatBadan = activeCat === "otot" || activeCat === "tato";   // preview otot/tato otomatis tanpa baju
 
   // Per-category preview: user's choice, or equipped, or first available.
   const prevKey = `shopPrev_${activeCat}`;
-  const preview = state[prevKey] && (state[prevKey] === NK || items.some(it => it.id === state[prevKey]))
+  const preview = state[prevKey] && (state[prevKey] === NK || items.some(it => it.id === state[prevKey]) || freeItems.some(it => it.id === state[prevKey]))
     ? state[prevKey]
     : (items.some(it => it.id === eq[activeCat]) ? eq[activeCat] : (items[0]?.id || null));
   state[prevKey] = preview;
 
   // Character with the previewed slot swapped in
-  const previewEq = { ...DEFAULT_EQUIPPED, ...eq, [activeCat]: eqVal(preview) };
-  const charaSvg = renderCharacter(previewEq, skin, { hairColor, wstate: "showcase" });
+  const previewEq = { ...DEFAULT_EQUIPPED, ...eq, ...(lihatBadan ? { pakaian: "shirtless" } : {}), [activeCat]: eqVal(preview) };
+  const charaSvg = renderCharacter(previewEq, skin, { hairColor, wstate: "idle" });   // statis: animasi senjata baru jalan setelah item dipakai (bukan di Shop)
 
-  const previewItem = preview === NK ? noneItem : items.find(it => it.id === preview);
-  const isOwned = preview && (preview === NK || inv.includes(preview));
+  const previewItem = preview === NK ? noneItem : (items.find(it => it.id === preview) || freeItems.find(it => it.id === preview));
+  const isOwned = preview && (preview === NK || inv.includes(preview) || !!previewItem?.free);
   const isEquipped = preview === NK ? noneEquipped : eq[activeCat] === preview;
   const locked = previewItem && !isOwned && state.gami.level_karakter < previewItem.unlock_lv;
   const unlimitedCoins = FB.hasUnlimitedCoins && FB.hasUnlimitedCoins();
@@ -5865,7 +5973,30 @@ async function renderShop(){
 
   // Thumbnail for each item (character SVG with just that slot populated)
   const _tc = (window.__thumbCache = window.__thumbCache || new Map());
-  const thumbFor = (it) => { const ck = activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || ""); let v = _tc.get(ck); if (v === undefined) { v = renderCharacter({ ...DEFAULT_EQUIPPED, ...(activeCat === "poni" ? { rambut: "fh_lurus_panjang" } : {}), [activeCat]: eqVal(it.id) }, skin, { hairColor, wide: true, body }); if (_tc.size > 600) _tc.clear(); _tc.set(ck, v); } return v; };
+  const thumbFor = (it) => { const ck = activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || ""); let v = _tc.get(ck); if (v === undefined) { v = renderCharacter({ ...DEFAULT_EQUIPPED, ...(activeCat === "poni" ? { rambut: body === "female" ? "fh_lurus_panjang" : "mh_cepak" } : {}), ...(lihatBadan ? { pakaian: "shirtless", otot: activeCat === "tato" ? (eq.otot || "none") : "none" } : {}), [activeCat]: eqVal(it.id) }, skin, { hairColor, wide: true, body }); if (_tc.size > 600) _tc.clear(); _tc.set(ck, v); } return v; };
+
+  // Thumbnail digambar malas: hanya tile yang masuk layar (ratusan SVG sekaligus = lag di HP)
+  const _byId = new Map([noneItem, ...freeItems, ...items].map(it => [it.id, it]));
+  // Animasi SMIL (aura/sayap/senjata, repeatCount=indefinite) jalan di main thread tiap frame → bekukan semuanya di Shop
+  const freeze = (root) => root.querySelectorAll("svg").forEach((s) => { try { if (!s.animationsPaused()) { s.setCurrentTime(0.04); s.pauseAnimations(); } } catch (e) {} });   // hanya SVG yang belum beku (setCurrentTime mahal); setCurrentTime: paksa SMIL menghitung pose senjata dulu, kalau tidak senjata nyangkut di posisi dasar (pojok atas)
+  window.__shopHydrate = () => {
+    const lay = document.querySelector(".shop-layout"); if (lay) freeze(lay);
+    const els = [...document.querySelectorAll(".shop-tile-thumb[data-tid]")]; if (!els.length) return;
+    const fill = (el) => { const it = _byId.get(el.dataset.tid); el.removeAttribute("data-tid"); if (it) { el.innerHTML = thumbFor(it); freeze(el); } };
+    if (!("IntersectionObserver" in window)) { els.forEach(fill); return; }
+    if (window.__shopIO) window.__shopIO.disconnect();
+    const io = window.__shopIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.dataset.tid) fill(e.target); } }), { rootMargin: "2000px 0px" });
+    els.forEach(el => io.observe(el));
+    // isi sisanya bertahap di latar (4 tile / 40ms) supaya saat scroll cepat tile sudah siap → tidak ada tile kosong yang "berkedip"
+    const tok = window.__shopTick = {}, queue = els.slice();
+    const tick = () => {
+      if (window.__shopTick !== tok) return;
+      for (let n = 0; n < 4 && queue.length;) { const el = queue.shift(); if (el.isConnected && el.dataset.tid) { io.unobserve(el); fill(el); n++; } }
+      if (queue.length) setTimeout(tick, 40);
+    };
+    setTimeout(tick, 250);
+  };
+  setTimeout(() => window.__shopHydrate && window.__shopHydrate(), 0);
 
   const bt = getBentuk();
   const slider = (k, lbl) => `<label style="display:block;margin:10px 0 2px;font-weight:700">${lbl} <small style="color:var(--gray)">(${Math.round(bt[k] * 100)}%)</small></label><input type="range" min="75" max="135" step="1" value="${Math.round(bt[k] * 100)}" style="width:100%" oninput="shopBentuk('${k}',this.value/100,true)" onchange="shopBentuk('${k}',this.value/100)"/><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray)"><span>← Kurus</span><span>Gemuk →</span></div>`;
@@ -5915,17 +6046,17 @@ async function renderShop(){
           ${activeCat === "bentuk" ? "" : items.length ? `
             ${(() => {
               const tile = (it) => {
-                const owned = it.none || inv.includes(it.id);
+                const owned = it.none || it.free || inv.includes(it.id);
                 const equipped = it.none ? noneEquipped : eq[activeCat] === it.id;
                 const locked = !owned && state.gami.level_karakter < it.unlock_lv;   // item yang sudah dimiliki tidak terkunci level
                 const selected = it.id === preview;
                 return `
                   <div class="shop-tile ${selected?'sel':''} ${equipped?'equipped':''} ${owned?'owned':''} ${locked?'locked':''}"
                        onclick="shopPreview('${activeCat}','${it.id}')">
-                    <div class="shop-tile-thumb">${thumbFor(it)}</div>
+                    <div class="shop-tile-thumb"${_tc.has(activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || "")) ? "" : ` data-tid="${it.id}"`}>${_tc.has(activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || "")) ? thumbFor(it) : ""}</div>
                     <div class="shop-tile-name">${it.nama}</div>
                     <div class="shop-tile-price">
-                      ${equipped ? "✓ Dipakai" : it.none ? "Lepas item ini" : owned ? "Dimiliki · bisa dipakai" : locked ? `🔒 Lv ${it.unlock_lv}` : `🪙 ${it.harga.toLocaleString("id-ID")}`}
+                      ${equipped ? "✓ Dipakai" : it.none ? "Lepas item ini" : it.free ? "Gratis" : owned ? "Dimiliki · bisa dipakai" : locked ? `🔒 Lv ${it.unlock_lv}` : `🪙 ${it.harga.toLocaleString("id-ID")}`}
                     </div>
                     ${it.rarity && it.rarity !== "common" ? `<span class="shop-tile-rarity rarity-${it.rarity}"></span>` : ""}
                   </div>`;
@@ -5945,7 +6076,10 @@ async function renderShop(){
                 body = RAR_ORD.map(r => (pick === "all" || pick === r) ? sec(RL[r] + (ownOnly ? " · dimiliki" : ""), base.filter(it => it.rarity === r)) : "").join("");
                 if (!body) body = `<div class="empty" style="padding:18px 0;color:var(--gray)">Tidak ada item${ownOnly ? " yang kamu miliki" : ""} di pilihan ini.</div>`;
               }
-              return `<h4 class="shop-sec">Tidak memakai</h4><div class="shop-items-grid">${tile(noneItem)}</div>` + chips + body;
+              const hint = activeCat === "tato" ? `<div class="shop-hint" style="margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:rgba(251,146,60,.12);font-size:13px">🐉 Tato hanya <b>kelihatan saat lepas baju</b> (Pakaian → 🔥 Lepas baju). Biar makin keren, pakai juga <b>💪 Badan Berotot</b>.</div>`
+                : activeCat === "otot" ? `<div class="shop-hint" style="margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:rgba(56,189,248,.12);font-size:13px">💪 Otot <b>kelihatan saat lepas baju</b> (Pakaian → 🔥 Lepas baju). Makin berotot makin mahal!</div>`
+                : activeCat === "pakaian" && body === "male" ? `<div class="shop-hint" style="margin:6px 0 10px;font-size:13px;color:var(--gray)">🔥 Lepas baju gratis — badan berotot & tato baru kelihatan kalau tidak pakai baju.</div>` : "";
+              return hint + `<h4 class="shop-sec">Tidak memakai</h4><div class="shop-items-grid">${tile(noneItem)}${freeItems.map(tile).join("")}</div>` + chips + body;
             })()}
           ` : `<div class="empty"><div class="emoji">📭</div>Kategori ini masih kosong.</div>`}
         </div>
@@ -5958,7 +6092,7 @@ let _bkT = null;
 window.shopBentuk = (k, v, live) => {
   const b = { ...getBentuk(), [k]: v }; setBentuk(b); window.__thumbCache && window.__thumbCache.clear();
   if (state.siswa) { state.siswa.karakter = state.siswa.karakter || {}; state.siswa.karakter.bentuk = getBentuk(); }
-  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "showcase" }); }
+  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "idle" }); window.__shopHydrate && window.__shopHydrate(); }
   clearTimeout(_bkT); _bkT = setTimeout(() => { try { FB.setBentukKarakter && state.user && FB.setBentukKarakter(getBentuk()); } catch (e) {} }, 600);
   if (!live) renderShop().then(h => document.getElementById("app").innerHTML = h);
 };
@@ -5978,7 +6112,15 @@ window.shopSetCat = (cat) => {
 window.shopPreview = (cat, id) => {
   state._shopCat = cat;
   state[`shopPrev_${cat}`] = id;
-  renderShop().then(h => document.getElementById("app").innerHTML = h);
+  // Update parsial: ganti panel preview + penanda tile terpilih saja (tanpa membangun ulang ratusan SVG tile)
+  renderShop().then(h => {
+    const op = document.querySelector(".shop-preview"), a = h.indexOf('<div class="shop-preview">'), b = h.indexOf('<div class="shop-items">');
+    if (!op || a < 0 || b < a) { document.getElementById("app").innerHTML = h; return; }
+    op.outerHTML = h.slice(a, b);
+    document.querySelectorAll(".shop-tile.sel").forEach(e => e.classList.remove("sel"));
+    const t = [...document.querySelectorAll(".shop-tile")].find(e => e.getAttribute("onclick") === `shopPreview('${cat}','${id}')`);
+    if (t) t.classList.add("sel");
+  });
 };
 window.shopConfirmBeli = (cat, id, harga, unlock) => {
   if (!state.user) return toast("Login dulu untuk berbelanja");
@@ -6114,10 +6256,10 @@ async function renderWardrobe(){
           </div>
         </div>
         <div style="flex:1; min-width:280px;">
-          ${Object.keys(CATALOG).filter(k => getBody() === "female" || (k !== "jepit" && k !== "anting" && k !== "poni")).map(kat => {
+          ${Object.keys(CATALOG).filter(k => getBody() === "female" ? (k !== "otot" && k !== "tato") : (k !== "jepit" && k !== "anting")).map(kat => {
             const items = inv.filter(id => CATALOG[kat][id] && itemOk(kat, id, getBody()));
             const NONE = { rambut: "none", pakaian: "seragam_default", sepatu: "shoes_default" }, noneId = kat in NONE ? NONE[kat] : "none";
-            const noneNama = { rambut: "Botak (Default)", pakaian: "Kaos Putih (Default)", sepatu: "Sepatu Sekolah (Default)", celana: "Tanpa celana (Default)", sayap: "Tanpa sayap (Default)" }[kat] || "Tidak memakai (Default)";
+            const noneNama = { otot: "Badan biasa (Default)", tato: "Tanpa tato (Default)", rambut: "Botak (Default)", pakaian: "Kaos Putih (Default)", sepatu: "Sepatu Sekolah (Default)", celana: "Tanpa celana (Default)", sayap: "Tanpa sayap (Default)" }[kat] || "Tidak memakai (Default)";
             const noneEq = (eq[kat] ?? null) === noneId || (noneId === null && !eq[kat]) || (kat === "rambut" && !eq.rambut && getBody() === "male");
             const arg = noneId === null ? "null" : `'${noneId}'`;
             return `
@@ -6128,10 +6270,15 @@ async function renderWardrobe(){
                   <div class="nama">🚫 ${noneNama}</div>
                   <div class="harga">${noneEq?"✓ Dipakai":"Klik pakai"}</div>
                 </div>
+                ${kat === "pakaian" && getBody() !== "female" ? `<div class="item-card ${eq.pakaian === "shirtless" ? 'equipped' : ''}" onclick="equipThenWardrobe('pakaian','shirtless')">
+                  <div class="icon-wrap">${renderCharacter({ ...DEFAULT_EQUIPPED, pakaian: "shirtless", otot: eq.otot || "none", tato: eq.tato || "none" }, "light", { wide: true })}</div>
+                  <div class="nama">🔥 Lepas baju (gratis)</div>
+                  <div class="harga">${eq.pakaian === "shirtless" ? "✓ Dipakai" : "Klik pakai"}</div>
+                </div>` : ""}
                 ${items.map(id => {
                   const it = CATALOG[kat][id];
                   const isEq = eq[kat] === id;
-                  const prevCh = renderCharacter({ ...DEFAULT_EQUIPPED, [kat]: id }, "light", { wide: true });
+                  const prevCh = renderCharacter({ ...DEFAULT_EQUIPPED, ...(kat === "otot" || kat === "tato" ? { pakaian: "shirtless" } : {}), [kat]: id }, "light", { wide: true });
                   return `<div class="item-card owned ${isEq?'equipped':''}" onclick="equipThenWardrobe('${kat}','${id}')">
                     <div class="icon-wrap">${prevCh}</div>
                     <div class="nama">${it.nama}</div>

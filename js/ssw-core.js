@@ -212,7 +212,7 @@ export const KAIWA_BIDANG_SLUG = {
 const _bebas = () => { if (isGuru()) return true; if (window.DEMO && window.DEMO.on()) return true; try { if (FB && FB.hasFullAccess && FB.hasFullAccess()) return true; } catch (e) {} return false; };
 const _doc = () => { try { return (FB && FB.getSiswaDoc && FB.getSiswaDoc()) || null; } catch (e) { return null; } };
 export function jlptAdaAkses(d = _doc()) { return !!(d && d.aksesLevel && Object.values(d.aksesLevel).some(v => v === true)); }
-export function jftAdaAkses(d = _doc()) { return !!d && d.aksesJft !== false && ["ir0", "ir1", "ir2"].some(l => d.aksesJftLevel?.[l] !== false); }
+export function jftAdaAkses(d = _doc()) { return !!d && d.aksesJft !== false && d.aksesJftLevel?.ir0 !== false; }
 export function kaiwaUmumBoleh() {
   if (_bebas()) return true;
   const d = _doc(); if (!d) return false;
