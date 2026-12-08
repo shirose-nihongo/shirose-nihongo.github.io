@@ -2408,7 +2408,7 @@ async function _lbPush(xpMap, lvVal){
     if (o.hari === _ymdLocal()) { _lbHariSet(o); return; }   // sudah update hari ini
     if (!_lbMine){ const g = await getDoc(doc(db, "lb", currentUser.uid)); _lbMine = g.exists() ? g.data() : { xp:{}, lv:1 }; }
     const xp = { ...(_lbMine.xp||{}), ...o.xp };
-    let d = _lbBuild(xp, Math.max(_lbMine.lv||1, o.lv));
+    let d = _lbBuild(xp, lvXp(Math.max(0, ...Object.values(xp).map(Number))));
     try { await setDoc(doc(db, "lb", currentUser.uid), d); }
     catch (e) {
       if (!_ditolak(e)) throw e;
@@ -2507,7 +2507,7 @@ function _avRingkas(k) {
   return { e, s: k.skinTone || "light", h: k.hairColor || null, b: k.body || "male", t: k.bentuk || null };
 }
 const _avMine = () => (currentUser && currentSiswaDoc && !isDemoKelas(currentSiswaDoc.kelas)) ? _avRingkas(currentSiswaDoc.karakter) : null;
-const _lbRow = (d, av) => { const r = { n: String(d.nama || "Anonim").slice(0, 60), k: String(d.kelas || "").slice(0, 40), t: Number(d.total) || 0, x: d.xp || {}, lv: Number(d.lv) || 1 }; const a = av === undefined ? _avMine() : av; if (a) r.a = JSON.parse(JSON.stringify(a)); return r; };
+const _lbRow = (d, av) => { const r = { n: String(d.nama || "Anonim").slice(0, 60), k: String(d.kelas || "").slice(0, 40), t: Number(d.total) || 0, x: d.xp || {}, lv: lvXp(Math.max(0, ...Object.values(d.xp || {}).map(Number))) }; const a = av === undefined ? _avMine() : av; if (a) r.a = JSON.parse(JSON.stringify(a)); return r; };
 /** Guru: isi dokumen gabungan dari data lama (lb/* dan ssw_rank/*). Sekali jalan; aman diulang. */
 export async function bangunLeaderboardGabungan() {
   if (!userIsGuru()) throw new Error("Hanya guru");
