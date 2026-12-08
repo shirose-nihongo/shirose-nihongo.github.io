@@ -361,7 +361,7 @@ async function renderBaca([slug, subId, mode, lang]) {
       </div>
     </article>
     ${pack.idx.nobook ? `<div class="sw-panel"><p class="sw-muted">Sumber: buku Jepang hal. ${p1 === p2 ? p1 : p1 + "–" + p2} (tampilan halaman buku tidak tersedia untuk bidang ini).</p></div>` : `<div class="sw-panel"><h2>📖 Halaman buku (${p1 === p2 ? "hal. " + p1 : `hal. ${p1}–${p2}`})</h2>
-      <div class="sw-thumbs">${thumbs.map(p => `<a onclick="route('ssw-buku/${slug}/${lang}/${p}')"><img loading="lazy" src="${pageFile(slug, lang, p + 1)}" alt="Halaman ${p}"><span>${p}</span></a>`).join("")}</div>
+      <div class="sw-thumbs">${thumbs.map(p => `<a onclick="route('ssw-buku/${slug}/${lang}/${p}')"><img loading="lazy" decoding="async" src="${pageFile(slug, lang, p + 1)}" alt="Halaman ${p}"><span>${p}</span></a>`).join("")}</div>
     </div>`}
     ${words.length ? `<div class="sw-panel"><h2>📚 Kosakata subbab ini (${words.length})</h2>
       <details class="sw-vdet" open><summary>Ketuk kata untuk arti & bacaan</summary><div class="sw-vchips">${words.map(v => `<button class="sw-vc" onclick="SSW.vsheet('${slug}','${v.id}')"><span class="jp">${esc(v.kata)}</span><small>${esc(v.arti)}</small></button>`).join("")}</div></details>
@@ -1042,16 +1042,17 @@ const SSW = window.SSW = {
       if (!isScroll) { const im = root.querySelector("img"); if (im) im.style.width = (BOOK.z * 100) + "%"; }
       label();
     };
-    const setZ = (nz, fx, fy) => {
+    // (fx,fy) = titik di layar yang dijadikan jangkar; (toX,toY) = di mana titik konten itu harus berakhir (default sama → jari diam)
+    const setZ = (nz, fx, fy, toX = fx, toY = fy) => {
       nz = Math.min(MAXZ, Math.max(1, nz)); if (nz < 1.04) nz = 1;
-      if (nz === BOOK.z) return;
+      if (nz === BOOK.z && toX === fx && toY === fy) return;
       const t = target(fx, fy), r0 = t && t.getBoundingClientRect();
       const fxr = r0 && r0.width ? (fx - r0.left) / r0.width : 0.5, fyr = r0 && r0.height ? (fy - r0.top) / r0.height : 0.5;
       BOOK.z = nz; paint();
       if (nz === 1) { root.scrollLeft = 0; }
       if (t && r0) {
         const r1 = t.getBoundingClientRect();
-        const dx = r1.left + fxr * r1.width - fx, dy = r1.top + fyr * r1.height - fy;
+        const dx = r1.left + fxr * r1.width - toX, dy = r1.top + fyr * r1.height - toY;
         if (BOOK.z > 1) root.scrollLeft += dx;
         const vs = vScroller(); if (vs) vs.scrollTop += dy; else window.scrollBy(0, dy);
       }
@@ -1073,7 +1074,24 @@ const SSW = window.SSW = {
     BOOK.setZ = setZ;
     const mid = (a, b) => ({ x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }), dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     let d0 = 0, z0 = 1, pinch = false, raf = 0, pend = null, lastTap = 0, tapX = 0, tapY = 0, moved = false;
-    const flush = () => { raf = 0; if (pend) { setZ(pend.z, pend.x, pend.y); pend = null; } };
+    // Selama pinch/Ctrl+scroll: hanya transform scale (GPU, tanpa layout 275 halaman). Zoom asli di-commit sekali saat gesture selesai.
+    let gz = null, gx = 0, gy = 0, gx0 = 0, gy0 = 0, gRect = null, gT = 0;
+    const commit = () => {
+      clearTimeout(gT); if (gz == null) return;
+      const nz = gz; gz = null; gRect = null;
+      root.style.transform = ""; root.style.transformOrigin = ""; root.style.willChange = "";
+      setZ(nz, gx0, gy0, gx, gy);   // titik konten di bawah jari saat awal → mendarat di bawah jari saat akhir
+    };
+    const preview = (nz, fx, fy) => {
+      nz = Math.min(MAXZ, Math.max(1, nz)); if (nz < 1.04) nz = 1;
+      // titik fokus DIKUNCI di awal gesture (mengubah transform-origin saat scale≠1 membuat konten melompat)
+      if (gz == null) { gRect = root.getBoundingClientRect(); gx0 = fx; gy0 = fy; root.style.willChange = "transform"; root.style.transformOrigin = `${fx - gRect.left}px ${fy - gRect.top}px`; }
+      gz = nz; gx = fx; gy = fy;
+      root.style.transform = `translate(${(fx - gx0).toFixed(1)}px,${(fy - gy0).toFixed(1)}px) scale(${(nz / BOOK.z).toFixed(4)})`;
+      const v = document.getElementById("bk-zv"); if (v) v.textContent = Math.round(nz * 100) + "%";
+      clearTimeout(gT); gT = setTimeout(commit, 180);
+    };
+    const flush = () => { raf = 0; if (pend) { preview(pend.z, pend.x, pend.y); pend = null; } };
     root.addEventListener("touchstart", (e) => {
       if (e.touches.length === 2) { pinch = true; d0 = dist(e.touches[0], e.touches[1]) || 1; z0 = BOOK.z; moved = true; }
       else if (e.touches.length === 1) { moved = false; tapX = e.touches[0].clientX; tapY = e.touches[0].clientY; }
@@ -1083,14 +1101,14 @@ const SSW = window.SSW = {
       else if (e.touches.length === 1 && Math.hypot(e.touches[0].clientX - tapX, e.touches[0].clientY - tapY) > 10) moved = true;
     }, { passive: false });
     root.addEventListener("touchend", (e) => {
-      if (e.touches.length < 2) pinch = false;
+      if (e.touches.length < 2) { pinch = false; if (pend) { preview(pend.z, pend.x, pend.y); pend = null; } commit(); }
       if (e.touches.length === 0 && e.changedTouches.length === 1 && !moved) {   // ketuk 2× = zoom di titik itu / kembali pas
         const now = Date.now(), t = e.changedTouches[0];
         if (now - lastTap < 320) { lastTap = 0; setZ(BOOK.z > 1.2 ? 1 : 2.5, t.clientX, t.clientY); } else lastTap = now;
       }
     }, { passive: true });
     root.addEventListener("dblclick", (e) => { if (e.pointerType === "touch") return; setZ(BOOK.z > 1.2 ? 1 : 2.5, e.clientX, e.clientY); });
-    root.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); pend = { z: BOOK.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12), x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(flush); }, { passive: false });
+    root.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); pend = { z: (pend ? pend.z : gz != null ? gz : BOOK.z) * (e.deltaY < 0 ? 1.12 : 1 / 1.12), x: e.clientX, y: e.clientY }; if (!raf) raf = requestAnimationFrame(flush); }, { passive: false });
     const bar = document.getElementById("bk-zbar");
     if (bar) bar.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.z; if (!a) return; const cx = window.innerWidth / 2, cy = window.innerHeight / 2; setZ(a === "0" ? 1 : a === "+" ? BOOK.z * 1.4 : BOOK.z / 1.4, cx, cy); });
     paint();
@@ -1114,7 +1132,7 @@ const SSW = window.SSW = {
   bookTo(n) {
     const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`);
     if (t) { BOOK.pg = n; const el = document.getElementById("bk-n"); if (el) el.textContent = n; const r = document.getElementById("bk-range"); if (r) r.value = n; t.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    else route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`);
+    else { [n + 1, n + 2].forEach(p => { if (p >= 0 && p < BOOK.total) { const im = new Image(); im.decoding = "async"; im.src = pageFile(BOOK.slug, BOOK.lang, p + 1); } }); route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`); }
   },
   bookLang(l) { route(`ssw-buku/${BOOK.slug}/${l}/${BOOK.pg}`); },
   bookMode(m) { try { localStorage.setItem("shirose-ssw-bookmode", m); } catch (e) {} route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${BOOK.pg}`); },

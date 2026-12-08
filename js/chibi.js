@@ -199,7 +199,7 @@ function ensureCss() { if (document.getElementById("cb-css")) return; const st =
 
 export function unmount() {
   if (!C) return;
-  C.timers.forEach(clearTimeout); cancelAnimationFrame(C.raf); clearTimeout(C.sayT); clearInterval(C.platT); C.unscroll && C.unscroll();
+  C.timers.forEach(clearTimeout); cancelAnimationFrame(C.raf); clearTimeout(C.sayT); clearInterval(C.platT); clearInterval(C.calmT); C.mo && C.mo.disconnect(); C.unscroll && C.unscroll();
   window.removeEventListener("pointermove", C.mv); window.removeEventListener("pointerup", C.up); window.removeEventListener("pointercancel", C.up);
   if (C.docDown) document.removeEventListener("pointerdown", C.docDown, true);
   C.el.remove(); C = null; removeChip();
@@ -237,10 +237,20 @@ function startLife() {
   const el = C.el;
   const W = () => el.offsetWidth || 66, H = () => el.offsetHeight || 83;
   const ground = () => ({ el: null, ground: true, left: -1e4, right: 1e4, top: window.innerHeight - 6 });
-  const calm = reduce();
+  // HP/perangkat lemah atau mode hemat data → karakter diam di lantai (tanpa fisika per frame)
+  const weak = (() => { try { const n = navigator; return (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) || (n.connection && n.connection.saveData); } catch (e) { return false; } })();
+  // layar sentuh/HP (banyak HP melapor 8 core, jadi deteksi 'lemah' tidak cukup) → karakter diam di lantai, tanpa loop per frame
+  const touchy = (() => { try { return matchMedia("(pointer: coarse)").matches || window.innerWidth < 820; } catch (e) { return false; } })();
+  const calm = reduce() || weak || touchy;
+
+  // mode diam: bekukan animasi SMIL di SVG chibi (jalan di main thread tiap frame) — termasuk SVG baru setelah ganti ekspresi
+  if (calm) {
+    const frz = () => { if (!C) return; C.el.querySelectorAll("svg").forEach((v) => { try { if (!v.animationsPaused()) { v.setCurrentTime(0.04); v.pauseAnimations(); } } catch (e) {} }); };
+    frz(); C.mo = new MutationObserver(frz); C.mo.observe(C.el, { childList: true, subtree: true });
+  }
 
   const scan = () => {
-    if (!C) return;
+    if (!C || document.hidden || calm) return;
     const vh = window.innerHeight, vw = window.innerWidth, out = [];
     document.querySelectorAll(SEL).forEach((n) => {
       if (el.contains(n) || n === el) return;
@@ -252,7 +262,9 @@ function startLife() {
     // buang elemen yang bersarang (ambil yang terluar tetapi tidak raksasa)
     C.plats = out.filter((p, i) => !out.some((q, j) => j !== i && q.el !== p.el && q.el.contains(p.el))).slice(0, 40);
   };
-  const rectOf = (p) => { if (p.ground) return { left: -1e4, right: 1e4, top: window.innerHeight - 6 }; if (!p.el || !p.el.isConnected) return null; const r = p.el.getBoundingClientRect(); if (r.top < 60 || r.top > window.innerHeight - 30 || r.width < 40) return null; return r; };
+  // cache rect per frame: hindari layout thrashing (puluhan getBoundingClientRect per frame)
+  let _rcT = -1; const _rc = new Map();
+  const rectOf = (p) => { if (p.ground) return { left: -1e4, right: 1e4, top: window.innerHeight - 6 }; if (!p.el || !p.el.isConnected) return null; const nowT = performance.now(); if (nowT - _rcT > 30) { _rc.clear(); _rcT = nowT; } let r = _rc.get(p.el); if (!r) { r = p.el.getBoundingClientRect(); _rc.set(p.el, r); } if (r.top < 60 || r.top > window.innerHeight - 30 || r.width < 40) return null; return r; };
   const gnd = ground();
   const allPlats = () => [gnd, ...C.plats];
 
@@ -262,8 +274,8 @@ function startLife() {
   };
   // awal: di lantai, kiri bawah
   C.x = Math.min(window.innerWidth - W(), 16 + W() / 2); C.y = gnd.top; C.on = gnd; put();
-  scan(); C.platT = setInterval(scan, 450);
-  const onScroll = () => scan(); window.addEventListener("scroll", onScroll, { passive: true, capture: true }); C.unscroll = () => window.removeEventListener("scroll", onScroll, { capture: true });
+  scan(); C.platT = setInterval(scan, 1500);
+  let scT = 0; const onScroll = () => { if (scT) return; scT = setTimeout(() => { scT = 0; scan(); }, 250); }; window.addEventListener("scroll", onScroll, { passive: true, capture: true }); C.unscroll = () => window.removeEventListener("scroll", onScroll, { capture: true });
   if (C.mode === "ujian") later(() => say(pick(SAY_UJ), 2400), 900);
 
   const tgtSay = () => pick(C.mode === "ujian" ? SAY_UJ : SAY_BL);
@@ -303,7 +315,7 @@ function startLife() {
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     const vw = window.innerWidth;
     if (C.held) { C.raf = requestAnimationFrame(step); return; }
-    if (calm) { const g = ground(); C.y = g.top; C.on = gnd; put(); C.raf = requestAnimationFrame(step); return; }
+    if (calm) { const g = ground(); C.y = g.top; C.on = gnd; put(); if (!C.calmT) C.calmT = setInterval(() => { if (!C || C.held) return; C.y = ground().top; C.on = gnd; put(); }, 1500); return; }   // tanpa requestAnimationFrame: cukup rapikan posisi tiap 1,5 dtk (rotasi/resize)
 
     if (C.st === "stun") {
       if (t > C.stunUntil) { C.el.classList.remove("hop", "droop"); paint(C.mode === "ujian" ? "cheer" : "netral"); setSt("idle"); think = t + 800; say(pick(["Fuh, sudah lega.", "Oke lanjut!", "Aku baik-baik aja~"]), 1800); }

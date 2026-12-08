@@ -454,6 +454,11 @@ html{overflow-x:hidden;}
   border-radius:12px; margin-bottom:12px;
 }
 .shop-char svg{width:70%; height:100%; transition:transform .25s;}
+/* Shop 100% statis: semua animasi CSS dimatikan selama halaman Shop terbuka (glow rarity, widget melayang, pet, aura).
+   Animasi karakter/senjata hanya tampil di lobby setelah item dipakai. SMIL dibekukan lewat JS (__shopHydrate). */
+body:has(.shop-layout) *, body:has(.shop-layout) *::before, body:has(.shop-layout) *::after{animation:none !important}
+/* Tab tersembunyi / sedang scroll → animasi CSS dijeda (js/perf.js) */
+html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-state:paused !important}
 @media (max-width:640px){ .shop-char{max-height:300px;} .shop-char svg{width:60%;} }
 
 .shop-info{text-align:center; margin-bottom:12px;}
@@ -1579,6 +1584,7 @@ html{overflow-x:hidden;}
 <script src="./js/demo.js?v=20261212a"></script>
 <script src="./js/membership.js?v=20261212a"></script>
 <script src="./js/mobile-bar.js?v=20261212a"></script>
+<script src="./js/perf.js?v=20261213b"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
 <div class="levelup-overlay" id="levelup">
@@ -1592,7 +1598,7 @@ html{overflow-x:hidden;}
 import { panduanRute, pilihPanduan } from "./js/panduan.js";
 window.pilihPanduan = pilihPanduan;
 import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261205b";
-import Chibi from "./js/chibi.js?v=20261205b";
+import Chibi from "./js/chibi.js?v=20261213b";
 window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
@@ -1600,7 +1606,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261205b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261212a";
+import * as FB from "./js/firebase-sync.js?v=20261213a";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 import SV from "./js/voice.js?v=20261205c";
 import { initSaveData } from "./js/save-data.js?v=20261118a";
@@ -1610,7 +1616,7 @@ import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261205a";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261205b";
+import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261213c";
 import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212a";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261213a";
@@ -5932,7 +5938,7 @@ async function renderShop(){
 
   // Character with the previewed slot swapped in
   const previewEq = { ...DEFAULT_EQUIPPED, ...eq, ...(lihatBadan ? { pakaian: "shirtless" } : {}), [activeCat]: eqVal(preview) };
-  const charaSvg = renderCharacter(previewEq, skin, { hairColor, wstate: "showcase" });
+  const charaSvg = renderCharacter(previewEq, skin, { hairColor, wstate: "idle" });   // statis: animasi senjata baru jalan setelah item dipakai (bukan di Shop)
 
   const previewItem = preview === NK ? noneItem : (items.find(it => it.id === preview) || freeItems.find(it => it.id === preview));
   const isOwned = preview && (preview === NK || inv.includes(preview) || !!previewItem?.free);
@@ -5968,6 +5974,29 @@ async function renderShop(){
   // Thumbnail for each item (character SVG with just that slot populated)
   const _tc = (window.__thumbCache = window.__thumbCache || new Map());
   const thumbFor = (it) => { const ck = activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || ""); let v = _tc.get(ck); if (v === undefined) { v = renderCharacter({ ...DEFAULT_EQUIPPED, ...(activeCat === "poni" ? { rambut: body === "female" ? "fh_lurus_panjang" : "mh_cepak" } : {}), ...(lihatBadan ? { pakaian: "shirtless", otot: activeCat === "tato" ? (eq.otot || "none") : "none" } : {}), [activeCat]: eqVal(it.id) }, skin, { hairColor, wide: true, body }); if (_tc.size > 600) _tc.clear(); _tc.set(ck, v); } return v; };
+
+  // Thumbnail digambar malas: hanya tile yang masuk layar (ratusan SVG sekaligus = lag di HP)
+  const _byId = new Map([noneItem, ...freeItems, ...items].map(it => [it.id, it]));
+  // Animasi SMIL (aura/sayap/senjata, repeatCount=indefinite) jalan di main thread tiap frame → bekukan semuanya di Shop
+  const freeze = (root) => root.querySelectorAll("svg").forEach((s) => { try { if (!s.animationsPaused()) { s.setCurrentTime(0.04); s.pauseAnimations(); } } catch (e) {} });   // hanya SVG yang belum beku (setCurrentTime mahal); setCurrentTime: paksa SMIL menghitung pose senjata dulu, kalau tidak senjata nyangkut di posisi dasar (pojok atas)
+  window.__shopHydrate = () => {
+    const lay = document.querySelector(".shop-layout"); if (lay) freeze(lay);
+    const els = [...document.querySelectorAll(".shop-tile-thumb[data-tid]")]; if (!els.length) return;
+    const fill = (el) => { const it = _byId.get(el.dataset.tid); el.removeAttribute("data-tid"); if (it) { el.innerHTML = thumbFor(it); freeze(el); } };
+    if (!("IntersectionObserver" in window)) { els.forEach(fill); return; }
+    if (window.__shopIO) window.__shopIO.disconnect();
+    const io = window.__shopIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); if (e.target.dataset.tid) fill(e.target); } }), { rootMargin: "2000px 0px" });
+    els.forEach(el => io.observe(el));
+    // isi sisanya bertahap di latar (4 tile / 40ms) supaya saat scroll cepat tile sudah siap → tidak ada tile kosong yang "berkedip"
+    const tok = window.__shopTick = {}, queue = els.slice();
+    const tick = () => {
+      if (window.__shopTick !== tok) return;
+      for (let n = 0; n < 4 && queue.length;) { const el = queue.shift(); if (el.isConnected && el.dataset.tid) { io.unobserve(el); fill(el); n++; } }
+      if (queue.length) setTimeout(tick, 40);
+    };
+    setTimeout(tick, 250);
+  };
+  setTimeout(() => window.__shopHydrate && window.__shopHydrate(), 0);
 
   const bt = getBentuk();
   const slider = (k, lbl) => `<label style="display:block;margin:10px 0 2px;font-weight:700">${lbl} <small style="color:var(--gray)">(${Math.round(bt[k] * 100)}%)</small></label><input type="range" min="75" max="135" step="1" value="${Math.round(bt[k] * 100)}" style="width:100%" oninput="shopBentuk('${k}',this.value/100,true)" onchange="shopBentuk('${k}',this.value/100)"/><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray)"><span>← Kurus</span><span>Gemuk →</span></div>`;
@@ -6024,7 +6053,7 @@ async function renderShop(){
                 return `
                   <div class="shop-tile ${selected?'sel':''} ${equipped?'equipped':''} ${owned?'owned':''} ${locked?'locked':''}"
                        onclick="shopPreview('${activeCat}','${it.id}')">
-                    <div class="shop-tile-thumb">${thumbFor(it)}</div>
+                    <div class="shop-tile-thumb"${_tc.has(activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || "")) ? "" : ` data-tid="${it.id}"`}>${_tc.has(activeCat + "|" + it.id + "|" + skin + "|" + body + "|" + (hairColor || "")) ? thumbFor(it) : ""}</div>
                     <div class="shop-tile-name">${it.nama}</div>
                     <div class="shop-tile-price">
                       ${equipped ? "✓ Dipakai" : it.none ? "Lepas item ini" : it.free ? "Gratis" : owned ? "Dimiliki · bisa dipakai" : locked ? `🔒 Lv ${it.unlock_lv}` : `🪙 ${it.harga.toLocaleString("id-ID")}`}
@@ -6063,7 +6092,7 @@ let _bkT = null;
 window.shopBentuk = (k, v, live) => {
   const b = { ...getBentuk(), [k]: v }; setBentuk(b); window.__thumbCache && window.__thumbCache.clear();
   if (state.siswa) { state.siswa.karakter = state.siswa.karakter || {}; state.siswa.karakter.bentuk = getBentuk(); }
-  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "showcase" }); }
+  if (live) { const el = document.querySelector(".shop-char"); if (el) el.innerHTML = renderCharacter({ ...DEFAULT_EQUIPPED, ...(state.siswa?.karakter?.equipped || {}) }, state.siswa?.karakter?.skinTone || "light", { hairColor: state.siswa?.karakter?.hairColor, wstate: "idle" }); window.__shopHydrate && window.__shopHydrate(); }
   clearTimeout(_bkT); _bkT = setTimeout(() => { try { FB.setBentukKarakter && state.user && FB.setBentukKarakter(getBentuk()); } catch (e) {} }, 600);
   if (!live) renderShop().then(h => document.getElementById("app").innerHTML = h);
 };
@@ -6083,7 +6112,15 @@ window.shopSetCat = (cat) => {
 window.shopPreview = (cat, id) => {
   state._shopCat = cat;
   state[`shopPrev_${cat}`] = id;
-  renderShop().then(h => document.getElementById("app").innerHTML = h);
+  // Update parsial: ganti panel preview + penanda tile terpilih saja (tanpa membangun ulang ratusan SVG tile)
+  renderShop().then(h => {
+    const op = document.querySelector(".shop-preview"), a = h.indexOf('<div class="shop-preview">'), b = h.indexOf('<div class="shop-items">');
+    if (!op || a < 0 || b < a) { document.getElementById("app").innerHTML = h; return; }
+    op.outerHTML = h.slice(a, b);
+    document.querySelectorAll(".shop-tile.sel").forEach(e => e.classList.remove("sel"));
+    const t = [...document.querySelectorAll(".shop-tile")].find(e => e.getAttribute("onclick") === `shopPreview('${cat}','${id}')`);
+    if (t) t.classList.add("sel");
+  });
 };
 window.shopConfirmBeli = (cat, id, harga, unlock) => {
   if (!state.user) return toast("Login dulu untuk berbelanja");

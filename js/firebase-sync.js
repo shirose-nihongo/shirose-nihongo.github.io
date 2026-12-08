@@ -25,7 +25,7 @@ import {
   indexedDBLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-  getFirestore, doc, getDoc, setDoc as _setDoc0, updateDoc as _updateDoc0, deleteDoc as _deleteDoc0,
+  getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc as _setDoc0, updateDoc as _updateDoc0, deleteDoc as _deleteDoc0,
   collection, collectionGroup, getDocs, getDocFromServer, onSnapshot, query, orderBy, limit, addDoc as _addDoc0, Timestamp,
   where, writeBatch, serverTimestamp, FieldPath, deleteField, documentId, runTransaction, increment, arrayUnion
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -184,7 +184,16 @@ function _pasangAppCheck(a){
 const app = initializeApp(firebaseConfig);
 _pasangAppCheck(app);
 const auth = getAuth(app);
-const db = getFirestore(app);
+// Performa: cache lokal persisten (baca ulang dari IndexedDB, bukan jaringan) + auto-detect long-polling
+// agar koneksi di jaringan/HP lemah tidak macet. Jatuh balik ke getFirestore() bila gagal.
+const db = (() => {
+  try {
+    return initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+      experimentalAutoDetectLongPolling: true,
+    });
+  } catch (e) { return getFirestore(app); }
+})();
 
 // Make sign-in persist across reloads and tabs. We try the strongest option
 // first (indexedDB) and fall back when the browser blocks it (Safari private
