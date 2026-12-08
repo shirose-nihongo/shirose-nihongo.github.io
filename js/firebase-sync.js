@@ -2563,7 +2563,7 @@ export async function leaderboardAdvanced(kind = "global", topN = 20, kelas = ""
   if (me) { const r = all.find(x => x.uid === me), av = _avMine(); if (r && !r.a && av) r.a = av; }
   const result = all
     .filter(r => !kelas || r.k === kelas)
-    .map(r => ({ uid: r.uid, nama: r.n || "Anonim", kelas: r.k || "", score: Number(r.t) || 0, meta: "Lv " + lvXp(xpSum(r.x)),
+    .map(r => ({ uid: r.uid, nama: r.n || "Anonim", kelas: r.k || "", score: Number(r.t) || 0, meta: "Lv " + lvXp(Number(r.t) || 0),   // level selalu = XP total yang tampil ÷ 1.000
       av: r.a ? { eq: r.a.e || {}, sk: r.a.s, hc: r.a.h || undefined, b: r.a.b || "male", bt: r.a.t || undefined } : null }))
     .filter(r => r.score > 0 && !isDemoKelas(r.kelas))
     .sort((a, b) => b.score - a.score)
