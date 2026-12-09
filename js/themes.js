@@ -2,7 +2,7 @@
 (function(){
   var KEY="shirose-theme";
   /* [id, ikon, nama, warna-bar, level-minimal]. Level = level karakter (XP). Guru/admin bebas. */
-  var TH=[["putih","🤍","Putih","#f4f0ff",1],["mono","⚫","Monokrom","#111111",1],["ungu","🟣","Ungu (bawaan)","#161b36",1],["cerah","☀️","Cerah","#12345f",15],["hujan","🌧️","Hujan","#1c2733",20],["salju","❄️","Salju / Dingin","#243a52",40],["panas","🌊","Musim Panas","#0b3b5c",50],["badai","⛈️","Badai","#1a1a24",50],["gugur","🍁","Gugur","#2d1a14",75],["semi","🌸","Semi","#2e1f4a",75]];
+  var TH=[["putih","🤍","Putih","#f4f0ff",1],["mono","⚫","Monokrom","#111111",1],["ungu","🟣","Ungu (bawaan)","#161b36",1],["cerah","☀️","Cerah","#12345f",15],["hujan","🌧️","Hujan","#1c2733",20],["salju","❄️","Salju / Dingin","#243a52",40],["panas","🌊","Musim Panas","#0b3b5c",50],["badai","⛈️","Badai","#1a1a24",50],["gugur","🍁","Gugur","#2d1a14",75],["semi","🌸","Semi","#2e1f4a",75],["hutan","🌿","Hutan Hijau","#0f2e1a",25],["akuarium","🫧","Dalam Air","#06406e",25]];
   var DEF="ungu", OWNED={};  /* OWNED: tema dari gacha (id tanpa awalan theme_) → terbuka tanpa syarat level */
   function myLevel(){var s=window.__SHIROSE_STATE||{};if(window.SHIROSE_THEME_FREE)return 999;return (s.gami&&s.gami.level_karakter)||1}
   function locked(t){if(OWNED[t])return false;for(var i=0;i<TH.length;i++)if(TH[i][0]===t)return myLevel()<TH[i][4];return false}
@@ -40,6 +40,9 @@
     if(t==="hujan"||t==="badai"){for(i=0;i<(t==="badai"?55:40);i++)h+='<i class="drop" style="left:'+r(0,100).toFixed(1)+'%;animation-duration:'+r(.7,1.3).toFixed(2)+'s;animation-delay:-'+r(0,2).toFixed(2)+'s;opacity:'+r(.35,.8).toFixed(2)+'"></i>'}
     if(t==="badai")h+='<i class="flash"></i>';
     if(t==="salju"){for(i=0;i<36;i++){var s=r(3,7).toFixed(1);h+='<i class="flake" style="left:'+r(0,100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+r(7,14).toFixed(1)+'s;animation-delay:-'+r(0,12).toFixed(1)+'s"></i>'}}
+    if(t==="hutan"){var lv=["🍃","🌿","🍀","🍃"];for(i=0;i<26;i++)h+='<i class="leaf" style="left:'+r(0,100).toFixed(1)+'%;font-size:'+r(14,28).toFixed(0)+'px;animation-duration:'+r(8,16).toFixed(1)+'s;animation-delay:-'+r(0,16).toFixed(1)+'s;opacity:.9">'+lv[i%4]+'</i>'}
+    if(t==="akuarium"){h+='<i class="rays2"></i>';for(i=0;i<34;i++){var d=r(6,26).toFixed(0);h+='<i class="bubble" style="left:'+r(0,100).toFixed(1)+'%;width:'+d+'px;height:'+d+'px;animation-duration:'+r(5,13).toFixed(1)+'s;animation-delay:-'+r(0,13).toFixed(1)+'s"></i>'}
+      ["🐟","🐠","🐡"].forEach(function(f,k){h+='<i class="fish" style="top:'+(20+k*22)+'vh;font-size:'+(22+k*6)+'px;animation-duration:'+(26+k*9)+'s;animation-delay:-'+(k*8)+'s">'+f+'</i>'})}
     if(t==="gugur"||t==="semi"){var ch=t==="gugur"?["🍁","🍂"]:["",""];for(i=0;i<22;i++)h+='<i class="leaf'+(t==="gugur"?"":" petal p"+(i%2))+'" style="left:'+r(0,100).toFixed(1)+'%;font-size:'+r(14,26).toFixed(0)+'px;animation-duration:'+r(8,15).toFixed(1)+'s;animation-delay:-'+r(0,14).toFixed(1)+'s;opacity:.85">'+ch[i%2]+'</i>'}
         if(t==="cerah")h+='<i class="sun"></i>';
     w.innerHTML=h;
@@ -114,13 +117,13 @@
   function cfRun(){
     var t=document.documentElement.getAttribute("data-theme");if(t!=="putih"&&t!=="mono"){if(cfSet.length)cfClear();return}
     var light=t==="putih",def=light?{r:255,g:255,b:255}:{r:20,g:20,b:20};
-    var root=document.getElementById("app");if(!root)return;
+    var root=document.body;if(!root)return;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),seen=[],n;
     while((n=w.nextNode())){if(/\S/.test(n.nodeValue)){var e=n.parentElement;if(e&&seen.indexOf(e)<0&&!e.__cf)seen.push(e)}}
     seen.forEach(function(e){
-      if(/^(SCRIPT|STYLE|SVG|TEXT|TSPAN)$/i.test(e.tagName)||e.closest("svg"))return;
+      if(/^(SCRIPT|STYLE|SVG|TEXT|TSPAN)$/i.test(e.tagName)||e.closest("svg,#wx"))return;
       var cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")return;
-      var fg=rgba(cs.color),bg=effBg(e,def);if(!fg||!bg)return;
+      var fg=rgba(cs.color),bg=effBg(e,def)||def;if(!fg)return;
       var r=ratio(fg,bg),gray=Math.max(fg.r,fg.g,fg.b)-Math.min(fg.r,fg.g,fg.b)<45,bgLight=lum(bg)>.4,want=bgLight?"#000":"#fff";
       var need=r<4.5||(gray&&((bgLight&&lum(fg)>.02)||(!bgLight&&lum(fg)<.9)));
       /* tema Putih: abu-abu di latar terang → hitam; tema Mono: abu-abu di latar gelap → putih */
