@@ -226,3 +226,14 @@ html[data-theme="akuarium"] body{background:linear-gradient(to bottom,#0d8ad0 0%
 #wx .rays2{top:0;left:0;right:0;height:70vh;background:repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 40px,transparent 40px 120px);-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent);animation:wxwave 6s ease-in-out infinite alternate}
 #wx .fish{left:-10vw;font-style:normal;line-height:1;opacity:.75;animation:wxfish linear infinite}
 @keyframes wxfish{to{transform:translateX(120vw)}}
+
+#wx .gleaf{width:1em;height:1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b9f27a'/%3E%3Cstop offset='1' stop-color='%232fa84a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 21C3 9 10 3 21 3c0 11-6 18-18 18z' fill='url%28%23g%29'/%3E%3Cpath d='M3 21L15 9' stroke='%23fff' stroke-opacity='.5' stroke-width='.9' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,30,0,.35))}
+#wx .gleaf.g1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237fe08a'/%3E%3Cstop offset='1' stop-color='%231e7a3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 21C3 9 10 3 21 3c0 11-6 18-18 18z' fill='url%28%23g%29'/%3E%3Cpath d='M3 21L15 9' stroke='%23fff' stroke-opacity='.5' stroke-width='.9' fill='none'/%3E%3C/svg%3E")}
+#wx .gleaf.g2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d4f58a'/%3E%3Cstop offset='1' stop-color='%235cb83e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 21C3 9 10 3 21 3c0 11-6 18-18 18z' fill='url%28%23g%29'/%3E%3Cpath d='M3 21L15 9' stroke='%23fff' stroke-opacity='.5' stroke-width='.9' fill='none'/%3E%3C/svg%3E")}
+/* Footer sosmed untuk Mono & Putih */
+html[data-theme="mono"]{--sm-a:#fff;--sm-b:#bdbdbd;--sm-l:#fff;--sm-bg1:#1c1c1c;--sm-bg2:#050505;--sm-rgb:255,255,255}
+html[data-theme="putih"]{--sm-a:#111;--sm-b:#444;--sm-l:#fff;--sm-bg1:#2a2a2a;--sm-bg2:#111;--sm-rgb:0,0,0}
+html[data-theme="mono"] .sosmed a svg,html[data-theme="mono"] .sosmed .sm-tt svg{fill:#000}
+html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg{fill:#fff}
+html[data-theme="putih"] .sosmed .sm-id{color:#fff}
+html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg{background:#fff;fill:#111;box-shadow:0 2px 8px rgba(255,255,255,.25)}
