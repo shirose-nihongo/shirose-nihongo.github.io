@@ -1590,8 +1590,22 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
     <img src="./icon-192.png" alt="" width="84" height="84" style="border-radius:20px;animation:bootpulse 1.4s ease-in-out infinite">
     <div style="font-weight:700;font-size:18px">Menyiapkan Shirose Nihongo…</div>
     <div id="boot-hint" style="font-size:13px;opacity:.7;max-width:280px">Memuat pertama kali bisa agak lama di HP. Berikutnya langsung cepat.</div>
+    <form id="boot-login" hidden onsubmit="return window.__bootSubmit(event)" style="width:100%;max-width:340px;text-align:left;display:flex;flex-direction:column;gap:10px">
+      <label style="font-size:13px">Email<input type="email" id="boot-email" autocomplete="email" placeholder="contoh@email.com" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-light);background:rgba(255,255,255,.06);color:inherit;font-size:16px"></label>
+      <label style="font-size:13px">Password<input type="password" id="boot-pwd" autocomplete="current-password" placeholder="Password" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-light);background:rgba(255,255,255,.06);color:inherit;font-size:16px"></label>
+      <button class="btn" id="boot-go" type="submit">Masuk</button>
+      <div id="boot-msg" style="font-size:12px;opacity:.75;text-align:center">Aplikasi masih dimuat di latar belakang. Kamu sudah bisa isi email &amp; password dulu, nanti otomatis masuk.</div>
+    </form>
   </div>
-  <script>setTimeout(function(){var h=document.getElementById("boot-hint");if(h&&document.getElementById("boot-splash"))h.innerHTML="Koneksi ke server (Firebase) terasa lambat. Tunggu sebentar, atau <button onclick=\"location.reload()\" style=\"padding:6px 12px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;font:inherit\">Muat ulang</button>"},7000)</script>
+  <script>
+  /* Login instan: tampilkan form segera (tanpa menunggu ±750 KB JS + Firebase). Modul utama membaca window.__boot dan melanjutkan. */
+  window.__boot={email:"",pwd:"",go:false};
+  window.__bootSubmit=function(e){e.preventDefault();var b=window.__boot;b.email=document.getElementById("boot-email").value;b.pwd=document.getElementById("boot-pwd").value;
+    if(!b.email||!b.pwd){document.getElementById("boot-msg").textContent="Email dan password wajib diisi.";return false}
+    b.go=true;var g=document.getElementById("boot-go");g.disabled=true;g.textContent="Menunggu aplikasi siap…";return false};
+  (function(){if(!location.hash||location.hash.length<2){var f=document.getElementById("boot-login");if(f)f.hidden=false;var h=document.getElementById("boot-hint");if(h)h.style.display="none"}})();
+  </script>
+  <script>setTimeout(function(){var h=document.getElementById("boot-hint");if(h&&document.getElementById("boot-splash")){h.style.display="block";h.innerHTML="Koneksi ke server (Firebase) terasa lambat. Tunggu sebentar, atau <button onclick=\"location.reload()\" style=\"padding:6px 12px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;font:inherit\">Muat ulang</button>"}},7000)</script>
   <style>@keyframes bootpulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}</style>
   <!-- Content dynamically swapped by route() -->
 </div>
@@ -7134,6 +7148,15 @@ updateChips();
     if (location.hash && location.hash.length > 1) return;
     document.body.classList.add("auth-mode");
     app.innerHTML = renderLogin();
+    // Lanjutkan form login instan (yang diketik saat aplikasi masih dimuat)
+    try {
+      const bt = window.__boot;
+      if (bt && (bt.email || bt.pwd)) {
+        const e1 = document.getElementById("auth-page-email"), p1 = document.getElementById("auth-page-pwd");
+        if (e1) e1.value = bt.email || ""; if (p1) p1.value = bt.pwd || "";
+        if (bt.go) { bt.go = false; setTimeout(() => { try { window.submitAuthPage(); } catch (_) {} }, 0); }
+      }
+    } catch (_) {}
   } catch(e){ /* best-effort; onAuth will render properly */ }
 })();
 window.addEventListener("hashchange", () => {
