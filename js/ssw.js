@@ -13,8 +13,8 @@
  * ===================================================================== */
 import {
   initSswCore, esc, rich, plain, spoken, shuffle, seeded, isGuru, loadBidang, bidangBySlug, loadPack, getProgress, touch, flush, logAct,
-  babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
-} from "./ssw-core.js?v=20261212a";
+  babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, loadQuiz, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
+} from "./ssw-core.js?v=20261210q";
 import { islandSVG, buildingSVG, bldFor } from "./ssw-art.js?v=20261118k";
 
 
@@ -82,14 +82,14 @@ const msgPage = (emoji, title, text, back = "route('ssw')") => wrap(`
 
 const noAccess = () => msgPage("🔒", "Akses SSW belum dibuka", "Guru belum membuka akses SSW untuk akunmu. Hubungi gurumu. Progres belajarmu tetap tersimpan.", "route('pilih-level')");
 /** Cek akses bidang. Konfigurasi dibaca dari Firestore (dilindungi rules), bukan sekadar menyembunyikan tombol. */
-async function gate(slug) {
+async function gate(slug, perluKuis) {
   if (!sswAllowed()) return { err: noAccess() };
   const [, b] = await Promise.all([loadKelasAkses(), bidangBySlug(slug)]);
   if (!b) return { err: msgPage("🧭", "Bidang tidak ditemukan", "Bidang SSW ini belum terdaftar.") };
   if (!sswAllowed(slug)) return { err: msgPage("🔒", `Akses ${esc(b.nama)} belum dibuka`, "Guru belum membuka bidang ini untuk akun atau kelasmu. Hubungi gurumu. Progres belajarmu tetap tersimpan.") };
   if (!b.aktif && !isGuru()) return { err: msgPage("🔒", `${esc(b.nama)} belum tersedia`, "Materi bidang ini sedang ditutup guru atau belum dibuka. Progres belajarmu tidak hilang dan tetap tersimpan.") };
   let pack;
-  try { pack = await loadPack(slug); }
+  try { pack = perluKuis ? await loadQuiz(slug) : await loadPack(slug); }
   catch (e) { return { err: msgPage("🚧", `${esc(b.nama)} belum tersedia`, "Materi untuk bidang ini belum diunggah.") }; }
   BK[slug] = { dir: pack.idx.assets || slug, one: pack.idx.book || null }; CUR = slug;
   const P = await getProgress(slug);
@@ -216,7 +216,7 @@ async function renderPeta([slug]) {
 /* ============================== PENGANTAR BAB ============================== */
 async function renderBab([slug, babId]) {
   applyRuby();
-  const g = await gate(slug); if (g.err) return g.err;
+  const g = await gate(slug, true); if (g.err) return g.err;
   const { b, pack, P } = g;
   let c = pack.chapters.find(x => x.id === babId);
   if (!c) return msgPage("🧭", "Bab tidak ditemukan", "Bab ini tidak ada.", `route('ssw-peta/${slug}')`);
@@ -310,6 +310,8 @@ window.__swLangFloat = (slug, subId, mode, lang, book) => {
   window.__swLfOff = () => clearInterval(iv);
   upd();
 };
+/* Panel "Latihan soal subbab" — butuh kuis; kalau kuis belum diunduh, diisi setelah loadQuiz selesai (halaman baca tidak menunggu). */
+function latihanSub(pack, P, slug, c, s) { const qs = (pack.quiz.bab?.[c.id] || []).filter(q => q.id === s.id + "-q" || q.id === s.id + "-q2"); return qs.length ? `<div class="sw-panel"><h2>📝 Latihan soal subbab ini</h2>${qs.map((sq, i) => `<p class="sw-muted">${qs.length > 1 ? `<b>Paket ${i + 1}</b> · ` : ""}${sq.items.length} soal dengan kunci jawaban dan pembahasan${P.quiz[sq.id] ? ` · skor terbaik ${P.quiz[sq.id].best}%` : ""}.</p><div class="sw-actions left"><button class="btn" onclick="route('ssw-kuis/${slug}/${sq.id}')">Kerjakan ${qs.length > 1 ? "paket " + (i + 1) : "latihan"} ›</button></div>`).join("")}</div>` : ""; }
 async function renderBaca([slug, subId, mode, lang]) {
   const g = await gate(slug); if (g.err) return g.err;
   const { b, pack, P } = g;
@@ -320,6 +322,7 @@ async function renderBaca([slug, subId, mode, lang]) {
   if (idx < 0) return _dm() ? msgPage("🔒", "Subbab terkunci (Demo)", window.DEMO.MSG, `ssw-peta/${slug}`) : msgPage("🧭", "Subbab tidak ditemukan", "Subbab ini tidak ada atau belum dipublikasikan.", `route('ssw-peta/${slug}')`);
   if (_dm() && !subOpen(pack, subId)) return msgPage("🔒", "Subbab terkunci (Demo)", window.DEMO.MSG, `ssw-peta/${slug}`);
   const { c, s } = flat[idx], prev = flat[idx - 1], next = flat[idx + 1];
+  if (pack.quiz._belum) loadQuiz(slug).then(pk => { const isi = (n) => { const el = document.getElementById("sw-latsub"); if (el && el.dataset.sub === s.id) el.innerHTML = latihanSub(pk, P, slug, c, s); else if (n) setTimeout(() => isi(n - 1), 250); }; isi(8); }).catch(() => {});
   const link = (x) => `SSW.go('${slug}','${x.s.id}')`;
   P.last = { route: `ssw-baca/${slug}/${subId}/${mode}/${lang}`, label: `BAB ${c.no} · ${plain(L(s.title, "id"))}`, t: Date.now() };
   touch(slug);
@@ -366,7 +369,7 @@ async function renderBaca([slug, subId, mode, lang]) {
     ${words.length ? `<div class="sw-panel"><h2>📚 Kosakata subbab ini (${words.length})</h2>
       <details class="sw-vdet" open><summary>Ketuk kata untuk arti & bacaan</summary><div class="sw-vchips">${words.map(v => `<button class="sw-vc" onclick="SSW.vsheet('${slug}','${v.id}')"><span class="jp">${esc(v.kata)}</span><small>${esc(v.arti)}</small></button>`).join("")}</div></details>
       <div class="sw-actions left"><button class="btn" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 Hafalkan kosakata ini</button><button class="btn ghost" onclick="route('ssw-kosa/${slug}/${c.id}')">Buka bank kosakata</button></div></div>` : ""}
-    ${(() => { const qs = (pack.quiz.bab?.[c.id] || []).filter(q => q.id === s.id + "-q" || q.id === s.id + "-q2"); return qs.length ? `<div class="sw-panel"><h2>📝 Latihan soal subbab ini</h2>${qs.map((sq, i) => `<p class="sw-muted">${qs.length > 1 ? `<b>Paket ${i + 1}</b> · ` : ""}${sq.items.length} soal dengan kunci jawaban dan pembahasan${P.quiz[sq.id] ? ` · skor terbaik ${P.quiz[sq.id].best}%` : ""}.</p><div class="sw-actions left"><button class="btn" onclick="route('ssw-kuis/${slug}/${sq.id}')">Kerjakan ${qs.length > 1 ? "paket " + (i + 1) : "latihan"} ›</button></div>`).join("")}</div>` : ""; })()}
+    <div id="sw-latsub" data-sub="${s.id}">${pack.quiz._belum ? "" : latihanSub(pack, P, slug, c, s)}</div>
     <div class="sw-nav">
       ${prev ? `<button class="btn ghost" onclick="${link(prev)}">‹ ${plain(L(prev.s.title, "id")).slice(0, 26)}</button>` : `<button class="btn ghost" onclick="route('ssw-bab/${slug}/${c.id}')">‹ Pengantar bab</button>`}
       ${next ? `<button class="btn" onclick="SSW.finish('${slug}','${s.id}','${next.s.id}')">Selesai & lanjut ›</button>` : `<button class="btn" onclick="SSW.finish('${slug}','${s.id}',null)">Selesai bab ✓</button>`}
@@ -552,7 +555,7 @@ function qImage(slug, lang, im) {
 }
 async function renderKuis([slug, quizId]) {
   applyRuby();
-  const g = await gate(slug); if (g.err) return g.err;
+  const g = await gate(slug, true); if (g.err) return g.err;
   const { b, pack, P } = g;
   const chs = visibleChapters(b, pack);
   const full = fullQuizzes(pack);
