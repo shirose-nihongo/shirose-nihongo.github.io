@@ -395,7 +395,7 @@ async function renderBaca([slug, subId, mode, lang]) {
 /* ============================== BUKU INTERAKTIF ============================== */
 const BOOK = { zoom: 1 };
 window.addEventListener("hashchange", () => { if (document.body.classList.contains("bk-focus") && !/ssw-buku/.test(location.hash)) window.SSW.bookFocus(false); });
-const bookMode = () => { try { return localStorage.getItem("shirose-ssw-bookmode") === "page" ? "page" : "scroll"; } catch (e) { return "scroll"; } };
+const bookMode = () => { try { const m = localStorage.getItem("shirose-ssw-bookmode"); return m === "h" || m === "page" ? "h" : "scroll"; } catch (e) { return "scroll"; } };   // "h" = geser ke samping tanpa batas
 async function renderBuku([slug, lang, page]) {
   const g = await gate(slug); if (g.err) return g.err;
   if (_dm()) return msgPage("🔒", "Buku interaktif terkunci (Demo)", window.DEMO.MSG, `ssw-peta/${slug}`);
@@ -414,12 +414,12 @@ async function renderBuku([slug, lang, page]) {
     <div class="sw-book-top">
       <button class="sw-back" onclick="goBack()">← Kembali</button>
       <div class="sw-seg sm"><button class="${lang === "jp" ? "on" : ""}" onclick="SSW.bookLang('jp')">日本語</button><button class="${lang === "id" ? "on" : ""}" onclick="SSW.bookLang('id')">ID</button></div>
-      <div class="sw-seg sm" title="Cara membaca buku"><button class="${mode === "page" ? "on" : ""}" onclick="SSW.bookMode('page')">📖 Geser</button><button class="${mode === "scroll" ? "on" : ""}" onclick="SSW.bookMode('scroll')">📜 Scroll</button></div>
+      <div class="sw-seg sm" title="Cara membaca buku"><button class="${mode === "h" ? "on" : ""}" onclick="SSW.bookMode('h')">📖 Geser</button><button class="${mode === "scroll" ? "on" : ""}" onclick="SSW.bookMode('scroll')">📜 Scroll</button></div>
       <button type="button" class="sw-focus-btn" onclick="SSW.bookFocus()" title="Sembunyikan bar atas, Aa, zoom &amp; tombol melayang" aria-label="Mode fokus baca">⛶ Fokus</button>
       <span class="sw-pg">Hal. <b id="bk-n">${pg}</b> / ${total - 1}</span>
     </div>
     <div class="sw-book-chips">${chips}</div>
-    ${mode === "scroll" ? `<div class="sw-book-scroll" id="bk-scroll">${Array.from({ length: total }, (_, n) => `<div class="bk-pgw" data-p="${n}" style="${pageAR(slug, lang, n + 1)}"><img loading="lazy" decoding="async" alt="Halaman ${n}" src="${pageFile(slug, lang, n + 1)}" draggable="false"><span class="bk-pgno">${n}</span></div>`).join("")}</div>
+    ${mode !== "page" ? `<div class="sw-book-scroll ${mode === "h" ? "bk-h" : ""}" id="bk-scroll">${Array.from({ length: total }, (_, n) => `<div class="bk-pgw" data-p="${n}" style="${pageAR(slug, lang, n + 1)}"><img loading="lazy" decoding="async" alt="Halaman ${n}" src="${pageFile(slug, lang, n + 1)}" draggable="false"><span class="bk-pgno">${n}</span></div>`).join("")}</div>
     <div class="sw-book-nav"><button class="btn ghost" onclick="SSW.bookGo(-1)">‹</button>
       <input id="bk-range" type="range" min="0" max="${total - 1}" value="${pg}" aria-label="Halaman" oninput="SSW.bookJump(this.value)">
       <button class="btn" onclick="SSW.bookGo(1)">›</button></div>` : `<div class="sw-book-stage" id="bk-stage"><span class="sw-zhint">🔍 Cubit / Ctrl+scroll untuk zoom · ketuk 2×</span><img id="bk-img" style="${pageAR(slug, lang, pg + 1)}" alt="Halaman ${pg}" src="${pageFile(slug, lang, pg + 1)}" draggable="false"></div>
@@ -1023,6 +1023,15 @@ const SSW = window.SSW = {
     const sc = document.getElementById("bk-scroll");
     if (sc) {   // mode SCROLL: semua halaman berurutan ke bawah
       const wr = [...sc.querySelectorAll(".bk-pgw")];
+      if (sc.classList.contains("bk-h")) {   // mode GESER: halaman berjajar ke samping, digeser bebas tanpa tombol berikutnya
+        const curH = () => Math.max(0, Math.min(wr.length - 1, Math.round(sc.scrollLeft / Math.max(1, wr[0].getBoundingClientRect().width + 10))));
+        let rafH = 0;
+        sc.onscroll = () => { if (rafH) return; rafH = requestAnimationFrame(() => { rafH = 0; const k = curH(); if (k !== BOOK.pg) { BOOK.pg = k; const el = document.getElementById("bk-n"); if (el) el.textContent = k; const r = document.getElementById("bk-range"); if (r) r.value = k; } }); };
+        const goH = () => { const w = wr[0].getBoundingClientRect().width + 10; sc.style.scrollSnapType = "none"; sc.scrollLeft = pg * w; requestAnimationFrame(() => { sc.style.scrollSnapType = ""; }); };
+        goH(); setTimeout(goH, 350);
+        window.onkeydown = (e) => { if (!document.getElementById("bk-scroll")) { window.onkeydown = null; return; } if (SSW.bookPanKey && SSW.bookPanKey(e)) return; if (e.key === "ArrowRight") SSW.bookGo(1); if (e.key === "ArrowLeft") SSW.bookGo(-1); };
+        return;
+      }
       const cur = () => { const y = window.innerHeight * 0.4; let k = 0; for (let i = 0; i < wr.length; i++) { const r = wr[i].getBoundingClientRect(); if (r.top <= y) k = i; else break; } return k; };
       let raf = 0;
       const upd = () => { raf = 0; if (!document.getElementById("bk-scroll")) { window.removeEventListener("scroll", onS, true); return; } const k = cur(); if (k !== BOOK.pg) { BOOK.pg = k; const el = document.getElementById("bk-n"); if (el) el.textContent = k; const r = document.getElementById("bk-range"); if (r) r.value = k; } };
@@ -1151,13 +1160,13 @@ const SSW = window.SSW = {
   bookGo(d) { const n = Math.max(0, Math.min(BOOK.total - 1, BOOK.pg + d)); if (n !== BOOK.pg) SSW.bookTo(n); },
   bookTo(n) {
     const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`);
-    if (t) { BOOK.pg = n; const el = document.getElementById("bk-n"); if (el) el.textContent = n; const r = document.getElementById("bk-range"); if (r) r.value = n; t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (t) { BOOK.pg = n; const el = document.getElementById("bk-n"); if (el) el.textContent = n; const r = document.getElementById("bk-range"); if (r) r.value = n; t.scrollIntoView(t.parentElement.classList.contains("bk-h") ? { behavior: "smooth", block: "nearest", inline: "start" } : { behavior: "smooth", block: "start" }); }
     else { [n + 1, n + 2].forEach(p => { if (p >= 0 && p < BOOK.total) { const im = new Image(); im.decoding = "async"; im.src = pageFile(BOOK.slug, BOOK.lang, p + 1); } }); route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`); }
   },
   bookLang(l) { route(`ssw-buku/${BOOK.slug}/${l}/${BOOK.pg}`); },
   bookMode(m) { try { localStorage.setItem("shirose-ssw-bookmode", m); } catch (e) {} route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${BOOK.pg}`); },
   bookJump(v) { const n = parseInt(v, 10);
-    if (document.getElementById("bk-scroll")) { const el = document.getElementById("bk-n"); if (el) el.textContent = n; const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`); if (t) { BOOK.pg = n; t.scrollIntoView({ block: "start" }); } return; } const el = document.getElementById("bk-n"); if (el) el.textContent = n; clearTimeout(BOOK._t); BOOK._t = setTimeout(() => route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`), 350); },
+    if (document.getElementById("bk-scroll")) { const el = document.getElementById("bk-n"); if (el) el.textContent = n; const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`); if (t) { BOOK.pg = n; t.scrollIntoView(t.parentElement.classList.contains("bk-h") ? { block: "nearest", inline: "start" } : { block: "start" }); } return; } const el = document.getElementById("bk-n"); if (el) el.textContent = n; clearTimeout(BOOK._t); BOOK._t = setTimeout(() => route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`), 350); },
   /* --- kosakata --- */
   vChip(el) {
     const g = el.dataset.g, vf = (window.__swVF = window.__swVF || {}); vf[g] = el.dataset.v;
