@@ -14,6 +14,7 @@ const want = {
   kaiwa: keysOf("js/kaiwa.js", "KAIWA_ROUTES"),
   ssw: keysOf("js/ssw.js", "SSW_ROUTES"),
   jft: keysOf("js/jft.js", "JFT_ROUTES"),
+  silabus: keysOf("js/silabus-harian.js", "SILABUS_ROUTES"),
   mensetsu: [...keysOf("js/mensetsu.js", "MENSETSU_ROUTES"), ...keysOf("js/mensetsu-prep.js", "PREP_ROUTES"), ...keysOf("js/mensetsu-flash.js", "FLASH_ROUTES")],
 };
 let bad = 0;
