@@ -30,3 +30,6 @@ jobs:
 
       - name: Cek rute lazy-load (index.html vs modul)
         run: node tools/check-lazy-routes.mjs
+
+      - name: Cek indeks Tryout JFT sesuai tryout.json
+        run: node tools/build-tryout-index.mjs --check
