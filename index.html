@@ -2668,7 +2668,9 @@ window.route = (path) => {
       </div>`;
     return;
   }
-  if (LEVEL_SCOPED_ROUTES.has(name) && !canAccessLevel(state.level)){
+  // Hafalan dari SSW tidak terikat level JLPT/JFT: jangan dilempar ke #pilih-level / JFT.
+  const _hafSswBebas = name === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess"));
+  if (LEVEL_SCOPED_ROUTES.has(name) && !_hafSswBebas && !canAccessLevel(state.level)){
     // Pindah otomatis ke level pertama yang dibuka bila ada.
     // Level yang dipilih sudah tidak dibuka guru → kembali ke pemilihan JLPT.
     if (state.user){ _lupakanPilihanLevel(); return route("pilih-level"); }
