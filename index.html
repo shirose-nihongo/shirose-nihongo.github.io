@@ -6983,6 +6983,7 @@ window.resetAkunSekarang = async () => {
 FB.onAuth(async (user, siswa) => {
   const firstFire = !_authFiredOnce;
   _authFiredOnce = true;
+  const _sameUser = !!(user && state.user && state.user.uid === user.uid);   // verifikasi ulang profil di latar belakang, bukan login baru
 
   state.user = user; state.siswa = siswa; try { setTimeout(() => FB.publishKarakter && FB.publishKarakter(), 1500); } catch (e) {}
   if (window.DEMO) window.DEMO.bar();   // pita "MODE DEMO" (hanya tampil untuk akun demo)
@@ -7044,6 +7045,8 @@ FB.onAuth(async (user, siswa) => {
     route("pilih-level");
   } else if (!user && firstFire && (currentHash === "" || currentHash === "home")){
     route("login");
+  } else if (_sameUser && !firstFire && (() => { try { return !!_exitActive(); } catch (_) { return false; } })()) {
+    // Sedang di tengah hafalan/ujian: data siswa sudah diperbarui di state, JANGAN render ulang halaman.
   } else {
     if (!user) _lupakanPilihanLevel();
     route(location.hash.slice(1) || (user ? "pilih-level" : "login"));
