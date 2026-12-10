@@ -7,7 +7,7 @@
   var inShop = function () { return !!document.querySelector(".shop-layout"); };
   var smil = function (pause) {
     var list = document.querySelectorAll("svg");
-    for (var i = 0; i < list.length; i++) { try { pause ? list[i].pauseAnimations() : (list[i].__gov ? 0 : list[i].unpauseAnimations()); } catch (e) {} }
+    for (var i = 0; i < list.length; i++) { try { pause ? list[i].pauseAnimations() : ((list[i].__gov || list[i].__frozen) ? 0 : list[i].unpauseAnimations()); } catch (e) {} }
   };
   var apply = function () {
     var off = hidden || scrolling;
@@ -17,11 +17,14 @@
   /* Gubernur SMIL: SVG berat (karakter lobby, 100+ <animate>) di-update ~12x/detik, bukan 60x/detik.
      Animasi tetap tampil, tapi beban CPU turun jauh (HP kelas menengah tidak patah-patah). */
   var heavy = [];
+  /* HP / layar sentuh: animasi karakter maks ~8 fps & ~12% CPU (desktop tetap ~12 fps & ~25%). */
+  var LEMAH = (function () { try { var n = navigator; return matchMedia("(pointer: coarse)").matches || innerWidth < 820 || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4); } catch (e) { return false; } })();
   var scan = function () {
     heavy = [];
     var list = document.querySelectorAll("svg");
     for (var i = 0; i < list.length; i++) {
       var sv = list[i];
+      if (sv.__frozen) continue;   // sengaja dibekukan (mis. teman belajar chibi di HP): jangan digerakkan lagi
       if (sv.__gov === undefined) sv.__gov = sv.querySelectorAll("animate,animateTransform,animateMotion").length > 12;
       if (sv.__gov) heavy.push(sv);
     }
@@ -34,7 +37,7 @@
     if (!hidden && !inShop() && heavy.length) {
       var dt = (t0 - last) / 1000; last = t0;
       for (var i = 0; i < heavy.length; i++) {
-        var sv = heavy[i]; if (!sv.isConnected) continue;
+        var sv = heavy[i]; if (!sv.isConnected || sv.__frozen) continue;
         try {
           var r = sv.getBoundingClientRect();
           if (r.bottom < 0 || r.top > innerHeight) continue;       // di luar layar: tidak digerakkan
@@ -42,7 +45,7 @@
           sv.__t += dt; sv.setCurrentTime(sv.__t);
         } catch (e) {}
       }
-      wait = Math.min(700, Math.max(83, (performance.now() - t0) * 4));
+      wait = Math.min(700, Math.max(LEMAH ? 125 : 83, (performance.now() - t0) * (LEMAH ? 8 : 4)));
     } else last = t0;
     setTimeout(tick, wait);
   };
