@@ -172,11 +172,11 @@
     }
     if(tr&&!document.getElementById("fn-menu")){
       var f=document.createElement("div");f.className="th-wrap";
-      f.innerHTML='<button class="th-btn" id="fn-btn" title="Ganti font Jepang" aria-label="Ganti font Jepang">あ <span class="th-txt">Font</span></button><div class="th-menu fn-menu" id="fn-menu">'+FN.map(function(x){return '<button data-f="'+x[0]+'"><span class="fn-s" style="font-family:'+x[3]+'">さきあ</span><span class="fn-n">'+x[1]+'<small>'+x[2]+'</small></span></button>'}).join("")+'</div>';
+      f.innerHTML='<button class="th-btn" id="fn-btn" title="Ganti font Jepang" aria-label="Ganti font Jepang">あ <span class="th-txt">Font</span></button><div class="th-menu fn-menu" id="fn-menu">'+FN.map(function(x){return '<button data-f="'+x[0]+'"><span class="fn-s" style="font-family:'+x[3]+'">さきあ</span><span class="fn-n">'+x[1]+'<small>'+x[2]+'</small></span></button>'}).join("")+'<button data-ssw="1" id="fn-ssw" hidden style="border-top:1px solid rgba(128,128,128,.3);margin-top:4px"><span class="fn-n">Aa Ukuran &amp; tampilan tulisan SSW</span></button></div>';
       var anchor=document.querySelector(".th-wrap");
       tr.insertBefore(f,anchor?anchor.nextSibling:tr.firstChild);
-      f.querySelector("#fn-btn").onclick=function(e){e.stopPropagation();var t=document.getElementById("th-menu");if(t)t.classList.remove("open");document.getElementById("fn-menu").classList.toggle("open")};
-      f.querySelector("#fn-menu").onclick=function(e){var b=e.target.closest("button");if(b){fset(b.dataset.f);document.getElementById("fn-menu").classList.remove("open")}};
+      f.querySelector("#fn-btn").onclick=function(e){e.stopPropagation();var t=document.getElementById("th-menu");if(t)t.classList.remove("open");var sb=document.getElementById("fn-ssw");if(sb)sb.hidden=!(/ssw/i.test(location.hash)&&window.SSW);document.getElementById("fn-menu").classList.toggle("open")};
+      f.querySelector("#fn-menu").onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.ssw){document.getElementById("fn-menu").classList.remove("open");if(window.SSW&&window.SSW.prefs)window.SSW.prefs();return}if(b){fset(b.dataset.f);document.getElementById("fn-menu").classList.remove("open")}};
       document.addEventListener("click",function(){var m=document.getElementById("fn-menu");if(m)m.classList.remove("open")});
       var tb=document.getElementById("th-btn");if(tb)tb.addEventListener("click",function(){document.getElementById("fn-menu").classList.remove("open")},true);
       fapply(fget());

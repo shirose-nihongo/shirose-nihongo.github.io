@@ -445,3 +445,6 @@ body.bk-focus .sw-book-top{top:0!important}
 /* iOS/Safari: content-visibility:auto membuat halaman buku berkedip saat dibuka/di-scroll */
 @supports (-webkit-touch-callout:none){.bk-pgw,#bk-scroll.bk-zoomed .bk-pgw{content-visibility:visible !important}}
 @media (hover:none){.bk-pgw{content-visibility:visible !important}.bk-pgw img{will-change:auto}}
+
+/* tombol melayang "Aa" dipindah ke menu Pengaturan / Font di topbar */
+#sw-aa{display:none!important}
