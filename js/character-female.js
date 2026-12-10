@@ -4,7 +4,7 @@
      Semua item (baju/rambut/aksesori) ikut ter-warp otomatis sehingga tetap pas.
    - "Tidak memakai" = kosongkan slot (tidak ada item), bukan telanjang.
    ======================================================================== */
-import { H } from "./character-more.js";
+import { H } from "./character-more.js?v=20261116m";
 const { build, SK } = H;
 
 /* ---------- profil lebar (skala X terhadap sumbu x=200) per tinggi y ---------- */
