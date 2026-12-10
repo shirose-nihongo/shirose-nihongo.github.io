@@ -135,7 +135,7 @@ html[data-theme]:not([data-theme="ungu"]) .sosmed a:hover svg{background:linear-
 @media (max-width:420px){.th-btn{padding:7px 8px}.th-btn .th-txt{font-size:11px}}
 
 /* Monokrom (bawaan Lv1): hitam-putih, aksen putih */
-html[data-theme="mono"]{--navy:#141414;--navy-2:#1f1f1f;--navy-3:#2b2b2b;--navy-4:#0b0b0b;--pink:#f2f2f2;--pink-light:#ffffff;--pink-dark:#bdbdbd;--purple:#9e9e9e;--border:#333;--border-light:#4a4a4a;--shadow-glow:0 0 24px rgba(255,255,255,.12)}
+html[data-theme="mono"]{--white:#fff;--off:#fff;--gray:#d6d6d6;--gray-dim:#a8a8a8;--gold:#fff;--cyan:#fff;--navy:#141414;--navy-2:#1f1f1f;--navy-3:#2b2b2b;--navy-4:#0b0b0b;--pink:#f2f2f2;--pink-light:#ffffff;--pink-dark:#bdbdbd;--purple:#9e9e9e;--border:#333;--border-light:#4a4a4a;--shadow-glow:0 0 24px rgba(255,255,255,.12)}
 html[data-theme="mono"] body{background:linear-gradient(to bottom,var(--navy-4),var(--navy))}
 .th-menu button.lock{opacity:.55}.th-lk{margin-left:auto;font-size:11px;color:var(--gray)}
 
@@ -198,3 +198,24 @@ html[data-theme="putih"] .flash-card .fungsi,html[data-theme="putih"] .flash-car
 html[data-theme="mono"]{--logo-leaf:var(--gray)}
 html[data-theme="putih"]{--logo-leaf:var(--gray)}
 
+
+/* Mono: latar hitam + teks putih. Putih: latar putih + teks hitam */
+html[data-theme="mono"] body,html[data-theme="mono"] .panel,html[data-theme="mono"] .modal-box{color:#fff}
+html[data-theme="mono"] input,html[data-theme="mono"] select,html[data-theme="mono"] textarea{background:#1a1a1a;color:#fff;border-color:#555}
+html[data-theme="putih"] body{color:#000}
+
+/* Footer sosmed untuk Mono & Putih */
+html[data-theme="mono"]{--sm-a:#fff;--sm-b:#bdbdbd;--sm-l:#fff;--sm-bg1:#1c1c1c;--sm-bg2:#050505;--sm-rgb:255,255,255}
+html[data-theme="putih"]{--sm-a:#111;--sm-b:#444;--sm-l:#111;--sm-bg1:#fff;--sm-bg2:#f2f2f2;--sm-rgb:0,0,0}
+html[data-theme="mono"] .sosmed a svg,html[data-theme="mono"] .sosmed .sm-tt svg{fill:#000}
+
+/* Putih: footer sosmed terang, teks & ikon hitam */
+html[data-theme="putih"] .sosmed{background:#fff;border:1px solid #d8d8d8;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+html[data-theme="putih"] .sosmed::before{display:none}
+html[data-theme="putih"] .sosmed::after{background:#fff}
+html[data-theme="putih"] .sosmed .sm-lead,html[data-theme="putih"] .sosmed .sm-id{color:#111}
+html[data-theme="putih"] .sosmed a{background:#fff;color:#111;border:1px solid #111;box-shadow:none}
+html[data-theme="putih"] .sosmed a:hover,html[data-theme="putih"] .sosmed a:focus-visible{background:#f0f0f0;border-color:#000;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg,html[data-theme="putih"] .sosmed a:hover svg{background:#111;fill:#fff;box-shadow:none}
+
+html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg,html[data-theme="putih"] .sosmed a:hover svg{fill:#fff!important;background:#111!important}

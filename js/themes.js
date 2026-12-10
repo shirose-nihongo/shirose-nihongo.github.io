@@ -114,13 +114,13 @@
   function cfRun(){
     var t=document.documentElement.getAttribute("data-theme");if(t!=="putih"&&t!=="mono"){if(cfSet.length)cfClear();return}
     var light=t==="putih",def=light?{r:255,g:255,b:255}:{r:20,g:20,b:20};
-    var root=document.getElementById("app");if(!root)return;
+    var root=document.body;if(!root)return;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),seen=[],n;
     while((n=w.nextNode())){if(/\S/.test(n.nodeValue)){var e=n.parentElement;if(e&&seen.indexOf(e)<0&&!e.__cf)seen.push(e)}}
     seen.forEach(function(e){
-      if(/^(SCRIPT|STYLE|SVG|TEXT|TSPAN)$/i.test(e.tagName)||e.closest("svg"))return;
+      if(/^(SCRIPT|STYLE|SVG|TEXT|TSPAN)$/i.test(e.tagName)||e.closest("svg,#wx"))return;
       var cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")return;
-      var fg=rgba(cs.color),bg=effBg(e,def);if(!fg||!bg)return;
+      var fg=rgba(cs.color),bg=effBg(e,def)||def;if(!fg)return;
       var r=ratio(fg,bg),gray=Math.max(fg.r,fg.g,fg.b)-Math.min(fg.r,fg.g,fg.b)<45,bgLight=lum(bg)>.4,want=bgLight?"#000":"#fff";
       var need=r<4.5||(gray&&((bgLight&&lum(fg)>.02)||(!bgLight&&lum(fg)<.9)));
       /* tema Putih: abu-abu di latar terang → hitam; tema Mono: abu-abu di latar gelap → putih */
