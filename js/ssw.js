@@ -61,6 +61,25 @@ let PDIMS = null;   // ukuran halaman buku (assets/ssw/page-dims.json) → tingg
 const loadPageDims = async () => { if (PDIMS) return PDIMS; try { PDIMS = await (await fetch("./assets/ssw/page-dims.json?v=1")).json(); } catch (e) { PDIMS = {}; } return PDIMS; };
 const pageAR = (slug, lang, n) => { const d = PDIMS && PDIMS[`${BK[slug]?.dir || slug}/${BK[slug]?.one || lang}`]; if (!d) return ""; const x = d.x && d.x[n]; return `aspect-ratio:${x ? x[0] : d.w}/${x ? x[1] : d.h}`; };
 const pageFile = (slug, lang, n) => `./assets/ssw/${BK[slug]?.dir || slug}/${BK[slug]?.one || lang}/p${String(n).padStart(2, "0")}.webp`;
+
+/* Halaman buku jangan terlambat muncul: setelah buku terbuka, unduh halaman lain DI LATAR BELAKANG, dari yang terdekat ke halaman
+   yang sedang dibaca (maks 2 unduhan sekaligus, berhenti kalau pindah buku/keluar). Tidak memblokir tampilan, hemat saat HP sibuk. */
+let _warmId = 0;
+function warmBook(slug, lang, pg, total) {
+  const id = ++_warmId;
+  try { const cn = navigator.connection || {}; if (cn.saveData) return; } catch (e) {}
+  const order = []; for (let d = 1; d < total; d++) { if (pg + d < total) order.push(pg + d); if (pg - d >= 0 && d <= 4) order.push(pg - d); }
+  let i = 0, run = 0;
+  const next = () => {
+    if (id !== _warmId || !document.querySelector(".sw-book")) return;
+    while (run < 2 && i < order.length) {
+      const im = new Image(); im.decoding = "async"; try { im.fetchPriority = "low"; } catch (e) {}
+      run++; im.onload = im.onerror = () => { run--; setTimeout(next, 60); };
+      im.src = pageFile(slug, lang, order[i++] + 1);
+    }
+  };
+  next();
+}
 const AUDIO_LEVEL = { "building-cleaning": "ssw-bc" };
 let CUR = "building-cleaning";   // bidang yang sedang dibuka (dipakai jembatan hafalan)
 window.__sswSlug = () => CUR;
@@ -392,6 +411,7 @@ async function renderBuku([slug, lang, page]) {
   const other = lang === "jp" ? "id" : "jp";
   const chips = flatSubs(b, pack).map(({ c, s }) => `<button class="sw-chip ${pg >= spages(s, lang)[0] && pg <= spages(s, lang)[1] ? "on" : ""}" onclick="SSW.bookTo(${spages(s, lang)[0]})">${c.no}.${s.no}</button>`).join("");
   setTimeout(() => window.SSW.bookInit(slug, lang, pg, total), 0);
+  setTimeout(() => warmBook(slug, lang, pg, total), 400);
   return `<div class="sw-book">
     <div class="sw-book-top">
       <button class="sw-back" onclick="goBack()">← Kembali</button>
