@@ -1701,6 +1701,18 @@ function _lazyLoad(k){
   return _lazyP[k];
 }
 window.__lazyMod = _lazyLoad;
+// Unduh (tanpa menjalankan) modul program saat browser sedang menganggur, supaya masuk SSW/JFT/Silabus tidak menunggu unduhan.
+// Dilewati di mode hemat data / koneksi 2G-3G. URL diambil dari _LAZY di atas (versi ?v= selalu sinkron).
+(function(){
+  try {
+    const cn = navigator.connection || {};
+    if (cn.saveData || /^(slow-2g|2g|3g)$/.test(cn.effectiveType || "")) return;
+    const urls = ["jft", "ssw", "silabus", "kana", "kaiwa", "mensetsu", "profil"].map(k => (String(_LAZY[k].load).match(/import\("([^"]+)"\)/) || [])[1]).filter(Boolean);
+    const go = () => { urls.forEach((u, i) => setTimeout(() => { const l = document.createElement("link"); l.rel = "modulepreload"; l.href = u; document.head.appendChild(l); }, i * 700)); };
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 6000 }) : setTimeout(go, 4000));
+    if (document.readyState === "complete") setTimeout(idle, 2500); else addEventListener("load", () => setTimeout(idle, 2500));
+  } catch (_) {}
+})();
 // Tombol "書いてみよう" di detail kanji/kosakata JLPT memakai latihan menulis milik modul Kana.
 window.kcBuka = (fn, ...a) => _lazyLoad("kana").then(() => window.KC[fn](...a)).catch(() => toast("Gagal memuat latihan menulis. Coba lagi."));
 function _lazyRoutes(k){
