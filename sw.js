@@ -27,7 +27,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v670";
+const CACHE = "shirose-nihongo-v671";
 const FBC = "shirose-firebase-sdk-v1";   // SDK Firebase (URL bernomor versi, tidak berubah) — cache-first
 const AUDIO = "shirose-audio-v2";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
@@ -116,8 +116,10 @@ self.addEventListener("fetch", (e) => {
     }));
     return;
   }
+  // Halaman HTML: selalu cek ke server (304 bila sama) supaya versi baru langsung terambil, tidak tertahan cache HTTP ±10 menit GitHub Pages
+  const isDoc = e.request.mode === "navigate" || (e.request.headers.get("accept") || "").includes("text/html");
   e.respondWith(
-    fetch(e.request).then(r => {
+    fetch(isDoc && u.origin === location.origin ? new Request(e.request, { cache: "no-cache" }) : e.request).then(r => {
       if (r.ok && e.request.method === "GET" && u.origin === location.origin) {
         const clone = r.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone).catch(()=>{}));
