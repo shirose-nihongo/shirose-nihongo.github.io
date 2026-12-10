@@ -241,7 +241,9 @@ function startLife() {
   const weak = (() => { try { const n = navigator; return (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) || (n.connection && n.connection.saveData); } catch (e) { return false; } })();
   // layar sentuh/HP (banyak HP melapor 8 core, jadi deteksi 'lemah' tidak cukup) → karakter diam di lantai, tanpa loop per frame
   const touchy = (() => { try { return matchMedia("(pointer: coarse)").matches || window.innerWidth < 820; } catch (e) { return false; } })();
-  const calm = reduce() || weak || touchy;
+  // pilihan manual dari menu Ganti tema: "1" = selalu jalan/terbang, "0" = selalu diam, kosong = otomatis
+  const pref = (() => { try { return localStorage.getItem("shirose-chibi-move"); } catch (e) { return null; } })();
+  const calm = pref === "1" ? false : pref === "0" ? true : (reduce() || weak || touchy);
 
   // mode diam: bekukan animasi SMIL di SVG chibi (jalan di main thread tiap frame) — termasuk SVG baru setelah ganti ekspresi
   if (calm) {

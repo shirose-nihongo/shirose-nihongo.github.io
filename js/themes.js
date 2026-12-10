@@ -62,6 +62,8 @@
     if(bc)bc.innerHTML=c?"🧍 Animasi karakter: <b>ON</b>":"🧍 Animasi karakter: <b>OFF</b>";
     if(bt)bt.innerHTML=t?"🌦️ Animasi tema: <b>ON</b>":"🌦️ Animasi tema: <b>OFF</b>";
   }
+  function chibiPref(){try{var v=localStorage.getItem("shirose-chibi-move");return v==="1"||v==="0"?v:"auto"}catch(e){return "auto"}}
+  function chibiLabel(){var v=chibiPref(),b=document.getElementById("th-chibi");if(b)b.innerHTML="🏃 Chibi jalan &amp; terbang: <b>"+(v==="1"?"ON":v==="0"?"OFF":"AUTO")+"</b>"}
   function setAnim(k,on){
     try{localStorage.setItem("shirose-anim-"+k,on?"1":"0")}catch(e){}
     applyAnim();
@@ -159,14 +161,14 @@
     var tr=document.querySelector(".topbar-right");
     if(tr&&!document.getElementById("th-menu")){
       var d=document.createElement("div");d.className="th-wrap";
-      d.innerHTML='<button class="th-btn" id="th-btn" title="Ganti tema" aria-label="Ganti tema">🎨 <span class="th-txt">Ganti tema</span></button><div class="th-menu" id="th-menu">'+TH.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+' '+t[2]+'<small class="th-lk"></small></button>'}).join("")+'<button data-anim="char" id="th-anim-c" class="th-anim"></button><button data-anim="theme" id="th-anim-t" class="th-anim"></button></div>';
+      d.innerHTML='<button class="th-btn" id="th-btn" title="Ganti tema" aria-label="Ganti tema">🎨 <span class="th-txt">Ganti tema</span></button><div class="th-menu" id="th-menu">'+TH.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+' '+t[2]+'<small class="th-lk"></small></button>'}).join("")+'<button data-anim="char" id="th-anim-c" class="th-anim"></button><button data-anim="theme" id="th-anim-t" class="th-anim"></button><button data-chibi="1" id="th-chibi" class="th-anim"></button></div>';
       tr.insertBefore(d,tr.firstChild);
       d.querySelector("#th-btn").onclick=function(e){e.stopPropagation();document.getElementById("th-menu").classList.toggle("open")};
       function mark(){[].forEach.call(document.querySelectorAll("#th-menu button"),function(b){if(!b.dataset.t)return;var L=locked(b.dataset.t),r=TH.filter(function(t){return t[0]===b.dataset.t})[0];if(!r)return;var m=r[4],lk=b.querySelector(".th-lk");b.classList.toggle("lock",L);if(lk)lk.textContent=L?"🔒 Lv "+m:""})}
       d.querySelector("#th-btn").addEventListener("click",mark);
-      d.querySelector("#th-menu").onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.anim){var kk=b.dataset.anim;setAnim(kk,!(kk==="char"?animChar():animTheme()));return}if(b){if(locked(b.dataset.t)){preview(b.dataset.t);document.getElementById("th-menu").classList.remove("open");return}clearPrev();set(b.dataset.t);document.getElementById("th-menu").classList.remove("open")}};
+      d.querySelector("#th-menu").onclick=function(e){var b=e.target.closest("button");if(b&&(b.dataset.anim||b.dataset.chibi)){if(b.dataset.chibi){var cv=chibiPref(),nx=cv==="auto"?"1":cv==="1"?"0":"auto";try{if(nx==="auto")localStorage.removeItem("shirose-chibi-move");else localStorage.setItem("shirose-chibi-move",nx)}catch(e){}location.reload();return}var kk=b.dataset.anim;setAnim(kk,!(kk==="char"?animChar():animTheme()));return}if(b){if(locked(b.dataset.t)){preview(b.dataset.t);document.getElementById("th-menu").classList.remove("open");return}clearPrev();set(b.dataset.t);document.getElementById("th-menu").classList.remove("open")}};
       document.addEventListener("click",function(){var m=document.getElementById("th-menu");if(m)m.classList.remove("open")});
-      applyAnim();apply(get());
+      applyAnim();chibiLabel();apply(get());
     }
     if(tr&&!document.getElementById("fn-menu")){
       var f=document.createElement("div");f.className="th-wrap";
