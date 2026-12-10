@@ -1207,12 +1207,18 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 
 /* ========== Loading ========== */
 .loading{
-  display:flex; align-items:center; justify-content:center; padding:40px;
-  color:var(--gray); font-size:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:40px;
+  color:var(--gray); font-size:14px; text-align:center;
 }
-.loading::before{content:"⏳"; margin-right:8px; font-size:20px; animation:spin 1.5s linear infinite;}
+.loading::before{content:"⏳"; font-size:22px; animation:spin 1.5s linear infinite;}
+/* bar loading otomatis untuk SEMUA .loading di semua modul (kecuali yang sudah punya .lbar sendiri) */
+.loading::after{content:""; width:min(260px,70vw); height:6px; border-radius:6px; flex:none;
+  background:linear-gradient(90deg,var(--pink),var(--pink-light)) -70% 0/40% 100% no-repeat, rgba(255,255,255,.15); animation:lbarpos 1.1s ease-in-out infinite;}
+.loading:has(.lbar)::after{display:none}
+@keyframes lbarpos{to{background-position:170% 0}}
+@media (prefers-reduced-motion:reduce){.loading::after{animation:none;background-position:0 0;background-size:100% 100%;opacity:.6}}
 .loading .lt{display:block}
-.lbar{margin:14px auto 0;width:min(260px,70vw);height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+.lbar{margin:0 auto;width:min(260px,70vw);height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
 .lbar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,var(--pink),var(--pink-light));animation:lbarmove 1.1s ease-in-out infinite}
 @keyframes lbarmove{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.lbar i{animation:none;width:100%;opacity:.6}}
