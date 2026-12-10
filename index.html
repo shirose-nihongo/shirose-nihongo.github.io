@@ -1613,31 +1613,56 @@ import SV from "./js/voice.js?v=20261205c";
 import { initSaveData } from "./js/save-data.js?v=20261118a";
 import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTerakhir } from "./js/jlpt-center.js?v=20261128d";
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
-import { KANA_ROUTES, initKana } from "./js/kana-center.js?v=20261128b";
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
-import { KAIWA_ROUTES } from "./js/kaiwa.js?v=20261205a";
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261213d";
 import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212a";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
-import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261215a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261215b";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261215f";
-import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261205a";
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
 window.bukaPelajaran = async () => { if (await bolehPelajaran()) route("pelajaran"); else toast("Menu Pelajaran tidak tersedia untuk akunmu."); };
 window.bukaHafalan = window.bukaPelajaran;
+/* ===== LAZY-LOAD per program (perf) =====
+ * Modul Kana, Kaiwa, SSW, Mensetsu, JFT TIDAK dimuat saat web dibuka. Modul baru diunduh & dijalankan
+ * saat rute programnya pertama kali dibuka (mis. siswa JLPT tidak pernah memuat ~500 KB JS SSW/JFT).
+ * Daftar `names` HARUS sama dengan kunci *_ROUTES yang diekspor modul: dicek oleh tools/check-lazy-routes.mjs (CI).
+ * Versi ?v= sama dengan import lama supaya instance modul tidak dobel. */
+const _LAZY = {
+  kana: { names: ["kana-baca","kana-aturan","kana","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres"],
+    load: () => import("./js/kana-center.js?v=20261128b").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
+  kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
+    load: () => import("./js/kaiwa.js?v=20261205a").then(m => m.KAIWA_ROUTES) },
+  ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
+    load: () => import("./js/ssw.js?v=20261213d").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
+  mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
+    load: () => import("./js/mensetsu.js?v=20261205a").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
+  jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
+    load: () => import("./js/jft.js?v=20261215a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
+};
+const _lazyP = {};
+function _lazyLoad(k){
+  if (!_lazyP[k]) _lazyP[k] = _LAZY[k].load().catch(e => { delete _lazyP[k]; throw e; });   // gagal (jaringan) → boleh dicoba lagi
+  return _lazyP[k];
+}
+window.__lazyMod = _lazyLoad;
+// Tombol "書いてみよう" di detail kanji/kosakata JLPT memakai latihan menulis milik modul Kana.
+window.kcBuka = (fn, ...a) => _lazyLoad("kana").then(() => window.KC[fn](...a)).catch(() => toast("Gagal memuat latihan menulis. Coba lagi."));
+function _lazyRoutes(k){
+  const o = {};
+  for (const n of _LAZY[k].names) o[n] = (p) => _lazyLoad(k).then(R => {
+    if (!R[n]) throw new Error("Halaman " + n + " tidak ditemukan");
+    return R[n](p);
+  }, () => { throw new Error("Gagal memuat halaman. Periksa koneksi internet lalu coba lagi."); });
+  return o;
+}
+const MENSETSU_PUBLIC = _LAZY.mensetsu.names;
 const GACHA_ON = false;   // gacha DIHAPUS (Nov 2026) — barang langka kini dari Peti Reward Login
 import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261205b";
 initJlpt(FB);
-initKana(FB);
-initSsw(FB);
 // MENSETSU 面接: simulasi wawancara kerja Jepang 20 bidang SSW (js/mensetsu.js)
-initMensetsu(FB);
 initDeckSiswa(FB);   // HAFALAN 暗記: deck kosakata buatan guru per kelas (js/deck-siswa.js → js/deck-teacher.js)
 initLoginReward(FB);
-initJft(FB, (t, l) => loadMateri(t, l));
 initSilabus(FB);
 
 /* ========== STATE ========== */
@@ -2438,18 +2463,18 @@ const routes = {
   "jlpt-riwayat": () => _bukanJft(() => renderJlpt([])),   // halaman Riwayat JLPT dihapus (hemat kuota) → ke JLPT Center
   "jlpt-review": (params) => renderReviewJlpt(params),
   // Hiragana & Katakana (js/kana-center.js): #kana, #kana-tabel, #kana-order, #kana-tulis, #kana-hafalan, #kana-tes, #kana-progres
-  ...KANA_ROUTES,
+  ..._lazyRoutes("kana"),
   // Kaiwa (js/kaiwa.js): #kaiwa, #kaiwa-lihat/{id}
-  ...KAIWA_ROUTES,
+  ..._lazyRoutes("kaiwa"),
   // SSW 特定技能 (js/ssw.js)
-  ...SSW_ROUTES,
+  ..._lazyRoutes("ssw"),
   // MENSETSU: #mensetsu, #mensetsu-bidang/{key}, #mensetsu-bank/{key}, #mensetsu-sesi/{key}, #mensetsu-hasil/{id}, #mensetsu-riwayat
-  ...MENSETSU_ROUTES,
+  ..._lazyRoutes("mensetsu"),
   // HAFALAN / ANKI: #anki (deck dari guru untuk kelas siswa, hanya baca)
   ...DECK_ROUTES,
   gacha: () => { setTimeout(() => route("shop"), 0); return '<div class="loading">Memuat…</div>'; },
   // JFT-Basic 50 bab (js/jft.js)
-  ...JFT_ROUTES,
+  ..._lazyRoutes("jft"),
 };
 
 // Routes that depend on state.level (and therefore on aksesLevel).
@@ -3491,7 +3516,7 @@ window.showMateri = async (tipe, idx, vno) => {
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
           <button class="btn" data-say="${SV.escAttr(k)}" data-role="kanji" onclick="SV.btn(this)">🔊 Dengar</button>
           <button class="btn ghost" onclick="showStrokeOrder('${(k||"").replace(/'/g,"")}')">書き順を見る</button>
-          <button class="btn" onclick="KC.openKanji(${idx},'latihan')">書いてみよう ✍️</button>
+          <button class="btn" onclick="kcBuka('openKanji',${idx},'latihan')">書いてみよう ✍️</button>
           <button class="btn gold" onclick='rangkumCepat({jp:"${(k||"").replace(/"/g,"\\&quot;")}",kana:"${(bagikana||"").replace(/"/g,"\\&quot;")}",arti:"${(arti||"").replace(/"/g,"\\&quot;")}"}, "Kanji ${no}")'>➕ Masukkan ke rangkuman</button>
           <button class="btn ghost" onclick="route('rangkuman')">📒 Buka rangkuman</button>
         </div>
@@ -3527,7 +3552,7 @@ window.showMateri = async (tipe, idx, vno) => {
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
           <button class="btn" data-say="${SV.escAttr(kata)}" data-read="${SV.escAttr(kana||kata)}" data-role="kosakata" onclick="SV.btn(this)">🔊 Dengar</button>
           <button class="btn ghost" onclick="showStrokeOrder('${(kata||"").replace(/'/g,"")}')">✍️ Urutan Goresan</button>
-          ${/[\u3400-\u9fff]/.test(kata) ? `<button class="btn" onclick="KC.openWord(${idx},'latihan')">書いてみよう ✍️</button>` : ""}
+          ${/[\u3400-\u9fff]/.test(kata) ? `<button class="btn" onclick="kcBuka('openWord',${idx},'latihan')">書いてみよう ✍️</button>` : ""}
           <button class="btn gold" onclick='rangkumCepat({jp:"${(kata||"").replace(/"/g,"\\&quot;")}",kana:"${(kana||"").replace(/"/g,"\\&quot;")}",arti:"${(arti||"").replace(/"/g,"\\&quot;")}"}, "Kosakata ${no}")'>➕ Masukkan ke rangkuman</button>
           <button class="btn ghost" onclick="route('rangkuman')">📒 Buka rangkuman</button>
         </div>
@@ -4070,7 +4095,7 @@ async function _kvPaint(){
     <div class="kv-btns">
       <button class="btn" data-say="${sayK}" data-read="${sayR}" data-role="kosakata" onclick="SV.btn(this)">🔊 Dengar</button>
       <button class="btn ghost" onclick="showStrokeOrder('${v.kata.replace(/'/g, "")}')">書き順 Urutan goresan</button>
-      <button class="btn" onclick="KC.openVocab('${v.kata.replace(/'/g, "")}','${(v.kana || "").replace(/'/g, "")}','${(v.arti || "").replace(/'/g, "").replace(/"/g, "")}',${_kvLatNo(v)},'latihan')">書いてみよう ✍️</button>
+      <button class="btn" onclick="kcBuka('openVocab','${v.kata.replace(/'/g, "")}','${(v.kana || "").replace(/'/g, "")}','${(v.arti || "").replace(/'/g, "").replace(/"/g, "")}',${_kvLatNo(v)},'latihan')">書いてみよう ✍️</button>
       <button class="btn ${window._kvRk && window._kvRk[v.key] ? "ghost" : "gold"}" onclick="kvAddCard()">${window._kvRk && window._kvRk[v.key] ? "✓ Sudah di rangkuman" : "➕ Masukkan ke rangkuman"}</button>
       <button class="btn ghost" onclick="kvClose();route('rangkuman')">📒 Buka rangkuman</button>
     </div>
@@ -4650,6 +4675,7 @@ window.sswAddCard = async (no, idx) => {
 };
 async function _sswRestore(){
   try {
+    try { _lazyLoad("ssw").catch(() => {}); } catch (_) {}
     const d = JSON.parse(sessionStorage.getItem(_SSW_SESS) || "null"); if (!d || !d.q || !d.q.length) return false;
     _silMark(null); state._srsLevel = d.lvl || "ssw-bc"; state.hafalan_ctx = "ssw"; state.hafalan_back = d.back || "ssw";
     await _loadSrs();
