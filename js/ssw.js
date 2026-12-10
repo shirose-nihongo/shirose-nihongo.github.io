@@ -44,12 +44,10 @@ function applyPrefs() {
   if (!onSsw()) { const sh = document.getElementById("sw-prefs"); if (sh) sh.hidden = true; }
 }
 function ensurePrefsUI() {
-  if (document.getElementById("sw-aa")) return;
-  const fab = document.createElement("button");
-  fab.id = "sw-aa"; fab.type = "button"; fab.setAttribute("aria-label", "Pengaturan tampilan"); fab.innerHTML = "Aa";
-  fab.onclick = () => window.SSW.prefs();
+  if (document.getElementById("sw-prefs")) return;
+  const old = document.getElementById("sw-aa"); if (old) old.remove();   // tombol Aa melayang sudah dihapus (dibuka lewat menu Pengaturan/Font)
   const sh = document.createElement("div"); sh.id = "sw-prefs"; sh.hidden = true;
-  document.body.append(fab, sh);
+  document.body.append(sh);
   window.addEventListener("hashchange", applyPrefs);
 }
 const applyRuby = () => { document.body.classList.toggle("sw-noruby", !ruby()); applyPrefs(); };
@@ -64,6 +62,23 @@ const pageFile = (slug, lang, n) => `./assets/ssw/${BK[slug]?.dir || slug}/${BK[
 
 /* Halaman buku jangan terlambat muncul: setelah buku terbuka, unduh halaman lain DI LATAR BELAKANG, dari yang terdekat ke halaman
    yang sedang dibaca (maks 2 unduhan sekaligus, berhenti kalau pindah buku/keluar). Tidak memblokir tampilan, hemat saat HP sibuk. */
+/* Mode Scroll: semua halaman diunduh DI AWAL (ada layar progres), supaya begitu tampil semuanya langsung muncul tanpa kosong saat di-scroll. */
+function loadAllPages(total) {
+  const sc = document.getElementById("bk-scroll"); if (!sc) return;
+  const imgs = [...sc.querySelectorAll("img")]; if (!imgs.length) return;
+  const ov = document.createElement("div"); ov.id = "bk-loading";
+  ov.style.cssText = "position:fixed;inset:0;z-index:2000;background:rgba(10,12,28,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px";
+  ov.innerHTML = '<div style="font-size:42px">📖</div><div style="font-weight:700;font-size:18px">Memuat semua halaman buku…</div><div style="width:min(300px,80vw);height:10px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden"><div id="bk-lbar" style="height:100%;width:0;background:#f58bb0;transition:width .2s"></div></div><div id="bk-lnum" style="font-size:14px;opacity:.8">0 / ' + imgs.length + '</div><button id="bk-lskip" type="button" hidden style="margin-top:6px;padding:8px 16px;border-radius:10px;border:1px solid #fff;background:none;color:#fff;font:inherit">Lewati, buka dulu</button>';
+  document.body.appendChild(ov);
+  let done = 0, closed = false;
+  const close = () => { if (closed) return; closed = true; ov.remove(); };
+  ov.querySelector("#bk-lskip").onclick = close;
+  const sk = setTimeout(() => { const b = ov.querySelector("#bk-lskip"); if (b) b.hidden = false; }, 6000);
+  const tick = () => { done++; const bar = ov.querySelector("#bk-lbar"), num = ov.querySelector("#bk-lnum"); if (bar) bar.style.width = (done / imgs.length * 100) + "%"; if (num) num.textContent = done + " / " + imgs.length; if (done >= imgs.length) { clearTimeout(sk); setTimeout(close, 150); } };
+  imgs.forEach(im => { if (im.complete && im.naturalWidth) tick(); else { im.addEventListener("load", tick, { once: true }); im.addEventListener("error", tick, { once: true }); } });
+  window.addEventListener("hashchange", close, { once: true });
+}
+
 let _warmId = 0;
 function warmBook(slug, lang, pg, total) {
   const id = ++_warmId;
@@ -411,7 +426,7 @@ async function renderBuku([slug, lang, page]) {
   const other = lang === "jp" ? "id" : "jp";
   const chips = flatSubs(b, pack).map(({ c, s }) => `<button class="sw-chip ${pg >= spages(s, lang)[0] && pg <= spages(s, lang)[1] ? "on" : ""}" onclick="SSW.bookTo(${spages(s, lang)[0]})">${c.no}.${s.no}</button>`).join("");
   setTimeout(() => window.SSW.bookInit(slug, lang, pg, total), 0);
-  setTimeout(() => warmBook(slug, lang, pg, total), 400);
+  setTimeout(() => (mode === "scroll" ? loadAllPages(total) : warmBook(slug, lang, pg, total)), 50);
   return `<div class="sw-book">
     <div class="sw-book-top">
       <button class="sw-back" onclick="goBack()">← Kembali</button>
@@ -421,7 +436,7 @@ async function renderBuku([slug, lang, page]) {
       <span class="sw-pg">Hal. <b id="bk-n">${pg}</b> / ${total - 1}</span>
     </div>
     <div class="sw-book-chips">${chips}</div>
-    ${mode === "scroll" ? `<div class="sw-book-scroll" id="bk-scroll">${Array.from({ length: total }, (_, n) => `<div class="bk-pgw" data-p="${n}" style="${pageAR(slug, lang, n + 1)}"><img loading="lazy" decoding="async" alt="Halaman ${n}" src="${pageFile(slug, lang, n + 1)}" draggable="false"><span class="bk-pgno">${n}</span></div>`).join("")}</div>
+    ${mode === "scroll" ? `<div class="sw-book-scroll" id="bk-scroll">${Array.from({ length: total }, (_, n) => `<div class="bk-pgw" data-p="${n}" style="${pageAR(slug, lang, n + 1)}"><img loading="eager" decoding="async" alt="Halaman ${n}" src="${pageFile(slug, lang, n + 1)}" draggable="false"><span class="bk-pgno">${n}</span></div>`).join("")}</div>
     <div class="sw-book-nav"><button class="btn ghost" onclick="SSW.bookGo(-1)">‹</button>
       <input id="bk-range" type="range" min="0" max="${total - 1}" value="${pg}" aria-label="Halaman" oninput="SSW.bookJump(this.value)">
       <button class="btn" onclick="SSW.bookGo(1)">›</button></div>` : `<div class="sw-book-stage" id="bk-stage"><span class="sw-zhint">🔍 Cubit / Ctrl+scroll untuk zoom · ketuk 2×</span><img id="bk-img" style="${pageAR(slug, lang, pg + 1)}" alt="Halaman ${pg}" src="${pageFile(slug, lang, pg + 1)}" draggable="false"></div>
