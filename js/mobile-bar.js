@@ -3,7 +3,7 @@
    dan tombol di panel ini meneruskan klik ke tombol aslinya, sehingga menu tema/font/simpan tetap sama. */
 (function () {
   "use strict";
-  var ITEMS = [["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__fitur", "✨ Fitur"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"]];
+  var ITEMS = [["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__fitur", "✨ Fitur"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"], ["__sswaa", "Aa Ukuran & tampilan tulisan SSW"]];
   // Teman belajar (karakter siswa): tampil / sembunyi dari pengaturan
   function temanOff() { try { return !!(window.Chibi && window.Chibi.chibiOff()); } catch (e) { return false; } }
   function temanLabel() { return temanOff() ? "🙂 Munculkan teman belajar" : "🙈 Sembunyikan teman belajar"; }
@@ -75,6 +75,7 @@
         if (it[0] === "__fitur") { openNote(); return; }
         if (it[0] === "__saran") { if (window.bukaSaran) window.bukaSaran(); return; }
         if (it[0] === "__teman") { temanToggle(); return; }
+        if (it[0] === "__sswaa") { if (window.SSW && window.SSW.prefs) window.SSW.prefs(); return; }
         var real = document.getElementById(it[0]); if (real) real.click();
       });
       panel.appendChild(b);
@@ -83,7 +84,7 @@
     btn.addEventListener("click", function () {
       // tidak stopPropagation: klik ini ikut menutup menu tema/font yang sedang terbuka
       var open = !panel.classList.contains("open");
-      ITEMS.forEach(function (it) { var b = panel.querySelector('[data-t="' + it[0] + '"]'); if (b) b.hidden = (it[0] === "__fitur" || it[0] === "__saran" || it[0] === "__teman") ? false : !document.getElementById(it[0]); if (b && it[0] === "__teman") b.textContent = temanLabel(); });
+      ITEMS.forEach(function (it) { var b = panel.querySelector('[data-t="' + it[0] + '"]'); if (b) b.hidden = it[0] === "__sswaa" ? !(/ssw/i.test(location.hash) && window.SSW) : (it[0] === "__fitur" || it[0] === "__saran" || it[0] === "__teman") ? false : !document.getElementById(it[0]); if (b && it[0] === "__teman") b.textContent = temanLabel(); });
       panel.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
     document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });

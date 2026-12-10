@@ -348,8 +348,7 @@ async function renderBaca([slug, subId, mode, lang]) {
         <div class="sw-seg sm"><button class="${mode === "lengkap" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/lengkap/${lang}')">Lengkap</button><button class="${mode === "ringkas" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/ringkas/${lang}')">Ringkas</button></div>
         <div class="sw-seg sm"><button class="${lang === "jp" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/${mode}/jp')">日本語</button><button class="${lang === "id" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/${mode}/id')">ID</button></div>
         <button class="sw-chip" onclick="SSW.toggleRuby()">${ruby() ? "ふりがな ON" : "ふりがな OFF"}</button>
-        <button class="sw-chip" onclick="SSW.pref('size',-10)" aria-label="Perkecil tulisan">A−</button><button class="sw-chip" onclick="SSW.pref('size',10)" aria-label="Perbesar tulisan">A＋</button>
-        <button class="sw-chip" onclick="route('ssw-kosa/${slug}/${c.id}')">📚 Kosakata</button>
+                <button class="sw-chip" onclick="route('ssw-kosa/${slug}/${c.id}')">📚 Kosakata</button>
         <button class="sw-chip" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 Hafalan</button>
         <button class="sw-chip" onclick="route('ssw-bab/${slug}/${c.id}')">☰ Daftar isi</button>
       </div>
