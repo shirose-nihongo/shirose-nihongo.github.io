@@ -66,6 +66,14 @@ const DATA_V = "20261215a";   // naikkan setiap data/jft/*.json berubah, supaya 
 async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + DATA_V)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
 const bank = () => dat("./data/jft/bank.json");
 const tryoutD = async () => { const d = await dat("./data/jft/tryout.json"); return d && d.paket ? d : { paket: [] }; };
+/* Daftar paket tanpa soal (data/jft/tryout-index.json, dibuat tools/build-tryout-index.mjs) — hub & daftar Tryout tidak perlu
+   mengunduh tryout.json 6 MB. Kalau indeks gagal dimuat, jatuh ke tryout.json lengkap. */
+const tryoutIdx = async () => { const d = await dat("./data/jft/tryout-index.json"); return d && Array.isArray(d.paket) && d.paket.length ? d : tryoutD(); };
+/* Satu paket (data/jft/tryout/p{i}.json, dibangun dari tryout.json) — diunduh hanya saat ujian paket itu dimulai.
+   File tidak ada / gagal → jatuh ke tryout.json lengkap. */
+const paketD = async (i) => { const d = await dat(`./data/jft/tryout/p${i}.json`); return d && Array.isArray(d.soal) ? d : (await tryoutD()).paket[i]; };
+/* Paket hyougen (hyo-*) untuk tes per bab: ±160 KB, bukan 6 MB. Urutan sama dengan tryout.json. */
+const hyoD = async () => { const ix = (await tryoutIdx()).paket.map((p, i) => String(p.id).startsWith("hyo-") ? i : -1).filter(i => i >= 0); return (await Promise.all(ix.map(paketD))).filter(Boolean); };
 const isiD = async () => { const d = await dat("./data/jft/isi.json"); return d && !Array.isArray(d) ? d : {}; };
 /* soal isian: normalisasi (spasi, huruf lebar, kapital) lalu cocok ke kunci / alternatif */
 const normIsi = (t) => String(t ?? "").normalize("NFKC").replace(/[\s　]+/g, "").toLowerCase();
@@ -204,7 +212,7 @@ async function tesBunpou(lv, bab, n) {
 const PETA_HYO = { ir0: [0, 25], ir1: [25, 13], ir2: [38, 12] };
 const babHyougen = (q) => { const m = PETA_HYO[q.lv]; if (!m || !q.bab) return null; return { ...q, lv: "ir0", bab: m[0] + Math.max(1, Math.ceil(q.bab * m[1] / 18)) }; };
 async function tesHyougen(lv, bab, n) {
-  const qs = (await tryoutD()).paket.filter(p => String(p.id).startsWith("hyo-")).flatMap(p => p.soal).map(babHyougen).filter(Boolean);
+  const qs = (await hyoD()).flatMap(p => p.soal || []).map(babHyougen).filter(Boolean);
   let dlm = diCakupan(qs, bab);
   if (satuBab(bab) && dlm.length < n) dlm = diCakupan(qs, "r" + Math.floor((bab - 1) / 5));   // soal hyougen belum ada di tiap bab: pakai blok 5 bab-nya
   return giliran(satuBab(bab) ? [dlm] : shuffle(perBab(dlm)), n).map(q => {
@@ -232,7 +240,7 @@ export async function paketPenuh(lv, jenis, ke) {
   if (!_penuhCache[kunci]) {
     const sek = TES_JENIS[jenis][0];
     const buat = { kotoba: tesKotoba, kanji: tesKanji, bunpou: tesBunpou, hyougen: tesHyougen };
-    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), tryoutD(), fotoD()]);
+    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), hyoD(), fotoD()]);
     setSeed(`penuh|${kunci}`);
     const semua = await buat[sek](lv, 0, N_PENUH * 3 + (sek === "hyougen" ? 12 : 8));
     unseed();
@@ -247,7 +255,7 @@ export async function paketTes(lv, bab, jenis) {
   if (jenis === "c" || jenis === "d") return satuBab(bab) || bab === 0 ? [] : (jenis === "c" ? tesChoukai : tesDokkai)(lv, bab);
   if (!_tesCache[kunci]) {
     const buat = { kotoba: tesKotoba, kanji: tesKanji, bunpou: tesBunpou, hyougen: tesHyougen };
-    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), tryoutD(), fotoD()]);   // muat dulu supaya acakan berbenih tidak terputus
+    await Promise.all([kosOf(lv), kanjiOf(lv), bunOf(lv), gambarD(), hyoD(), fotoD()]);   // muat dulu supaya acakan berbenih tidak terputus
     const out = [];
     for (const sek of TES_JENIS[jenis]) { setSeed(`${kunci}|${sek}`); out.push(...await buat[sek](lv, bab, jumlahTes(bab, jenis, sek))); }
     unseed(); _tesCache[kunci] = out;
@@ -447,7 +455,7 @@ const STANDAR = (p) => /^ft(\d+)$/.test(p.id) && (!!p.standar || +p.id.slice(2) 
 function daftarTryout(T) {
   const out = { standar: [], lama: [], latihan: [] };
   T.paket.forEach((p, i) => {
-    const x = { kode: `try${i}`, ket: p.judul.replace(/^(Paket|Full Test) \d+ · /, ""), audioKurang: p.soal.some(q => q.sec === "listening" && !q.audio) };
+    const x = { kode: `try${i}`, ket: p.judul.replace(/^(Paket|Full Test) \d+ · /, ""), audioKurang: p.audioKurang != null ? !!p.audioKurang : (p.soal || []).some(q => q.sec === "listening" && !q.audio) };
     const g = p.latihan ? "latihan" : STANDAR(p) ? "standar" : "lama";
     const ft = /^ft(\d+)$/.exec(p.id);
     x.nama = g === "latihan" ? `Hyougen ${out.latihan.length + 1}` : ft ? `Full Test ${+ft[1]}` : p.id === "sulit01" ? "Tes Sulit" : `Paket Awal ${i + 1}`;
@@ -459,7 +467,7 @@ function daftarTryout(T) {
 }
 const urutLama = (x) => { const m = /^Full Test (\d+)$/.exec(x.nama); return m ? +m[1] : x.nama === "Tes Sulit" ? 100 : x.kode.startsWith("sim") ? -10 - +x.kode.slice(3) : -+x.kode.slice(3); };
 async function namaPaket(k) {
-  const L = daftarTryout(await tryoutD()), kode = (k.jenis === "sim" ? "sim" : "try") + k.p;
+  const L = daftarTryout(await tryoutIdx()), kode = (k.jenis === "sim" ? "sim" : "try") + k.p;
   const x = [...L.standar, ...L.lama, ...L.latihan].find(y => y.kode === kode);
   return { nama: x ? x.nama : `Paket ${k.p + 1}`, ket: x ? x.ket : "" };
 }
@@ -486,7 +494,7 @@ async function mulaiPaket(kode, menit) {
   const k = parseKode(kode); const lv = k && diTryout(k) ? "tryout" : S().level;
   if (!k || (!diTryout(k) && !LV[lv])) return false;
   let qs, daftar, flat, mode, judulT;
-  if (k.jenis === "try") { const pk = (await tryoutD()).paket[k.p]; if (!pk) return false; qs = pk.soal.map(x => ({ ...x })); daftar = pk.latihan ? ["conv"] : URUT; flat = !!pk.latihan; mode = pk.latihan ? "latihan" : "sim"; menit = pk.menit || 60; judulT = `Tryout JFT-Basic · ${pk.judul}`; }
+  if (k.jenis === "try") { const pk = await paketD(k.p); if (!pk) return false; qs = pk.soal.map(x => ({ ...x })); daftar = pk.latihan ? ["conv"] : URUT; flat = !!pk.latihan; mode = pk.latihan ? "latihan" : "sim"; menit = pk.menit || 60; judulT = `Tryout JFT-Basic · ${pk.judul}`; }
   else if (k.jenis === "penuh") { qs = await paketPenuh(lv, k.j, k.ke); if (!qs.length) return false; daftar = TES_JENIS[k.j]; flat = true; mode = "bab"; menit = MENIT_PENUH; }
   else if (k.jenis === "tes") { qs = await paketTes(lv, k.bab, k.j); if (!qs.length) return false; daftar = TES_JENIS[k.j].filter(s => qs.some(q => q.sec === s)); flat = true; mode = "bab"; menit = menit || menitTes(qs.length); }
   else if (k.jenis === "bab") { qs = await paketBab(lv, k.blok, k.p); daftar = ["kotoba", "kanji", "bunpou", "choukai", "reading"]; flat = true; mode = "bab"; menit = menit || 25; }
@@ -727,7 +735,8 @@ async function renderHub() {
   const st = S();
   if (!st.user) { setTimeout(() => route("login"), 0); return '<div class="loading">Memuat…</div>'; }
   const cnt = {};
-  for (const l of Object.keys(LV)) cnt[l] = [(await kosOf(l)).length, (await kanjiOf(l)).length, (await bunOf(l)).length];
+  const jml = (await tryoutIdx()).jumlah || {};   // jumlah dari indeks (tools/build-tryout-index.mjs) — tidak mengunduh data materi
+  for (const l of Object.keys(LV)) cnt[l] = Array.isArray(jml[l]) ? jml[l] : [(await kosOf(l)).length, (await kanjiOf(l)).length, (await bunOf(l)).length];
   const info = {
     ir0: "Satu jalur 50 bab: bab 1–25 (A1) salam, keluarga, belanja, makan, jadwal; bab 26–50 (A2) kerja, kesehatan, aturan, informasi publik, hidup di Jepang.",
   };
@@ -745,7 +754,7 @@ async function renderHub() {
     <div class="jlpt-grid">${kartu}
       <div class="jlpt-card jft jft-tryoutcard" data-kanji="試" role="button" tabindex="0" onclick="route('jft-tryout')">
         <span class="lv">TRYOUT</span><span class="jpname">模擬試験</span>
-        <span class="desc">Simulasi ujian penuh JFT-Basic: 50 soal · 60 menit · 4 bagian, tanpa kembali ke bagian sebelumnya.<br><small>${(await tryoutD()).paket.filter(p => !p.latihan).length} paket orisinal</small></span>
+        <span class="desc">Simulasi ujian penuh JFT-Basic: 50 soal · 60 menit · 4 bagian, tanpa kembali ke bagian sebelumnya.<br><small>${(await tryoutIdx()).paket.filter(p => !p.latihan).length} paket orisinal</small></span>
         <span class="st">Mulai tryout →</span>
       </div></div>
     <div class="foot"><small style="color:var(--gray-dim)">Skor di sini hanya perkiraan latihan, bukan skor resmi JFT-Basic.</small></div>
@@ -814,7 +823,7 @@ async function renderUjian() {
 async function renderTryout() {
   const st = S();
   if (!st.user) { setTimeout(() => route("login"), 0); return '<div class="loading">Memuat…</div>'; }
-  const T = await tryoutD(); const sesi = pulihSesi();
+  const T = await tryoutIdx(); const sesi = pulihSesi();
   const his = LS.get(HIS_KEY(), []).filter(h => h.lv === "tryout").slice(0, 8);
   const tombol = (x) => (demoOk(x.kode) ? `<button class="jft-pk" onclick="route('jft-paket/${x.kode}')"><b>${x.nama}</b><small>${esc(x.ket)}</small>${x.audioKurang ? "<small>⚠ audio belum</small>" : ""}${lencana("tryout", x.kode, true)}</button>`
     : `<button class="jft-pk demo-lock" onclick="DEMO.lockToast()"><b>${x.nama}</b><small>🔒 Demo</small></button>`);
@@ -844,7 +853,7 @@ async function renderTryout() {
 async function renderPaket(params) {
   const st = S(); const kode = (params || [])[0]; const k = parseKode(kode); const lv = k && diTryout(k) ? "tryout" : st.level;
   if (!st.user || !k || (!diTryout(k) && !LV[lv])) { setTimeout(() => route(k && diTryout(k) ? "jft-tryout" : "jft-ujian"), 0); return '<div class="loading">Memuat…</div>'; }
-  if (k.jenis === "try" && !(await tryoutD()).paket[k.p]) { setTimeout(() => route("jft-tryout"), 0); return '<div class="loading">Memuat…</div>'; }
+  if (k.jenis === "try" && !(await tryoutIdx()).paket[k.p]) { setTimeout(() => route("jft-tryout"), 0); return '<div class="loading">Memuat…</div>'; }
   if (!demoOk(kode)) return window.DEMO.lockedPanel("Paket JFT terkunci (Demo)", "jft-ujian", "Akun Demo hanya membuka 2 paket ujian JFT (Bab 1–6, Paket 1 & 2).");
   const qTes = k.jenis === "tes" ? await paketTes(lv, k.bab, k.j) : null;
   if (qTes && !qTes.length) return `<div class="jft-wrap"><div class="panel"><h3>Belum ada soal</h3><div class="jft-sub">${labelTes(k.bab)} belum punya data ${TES_NAMA[k.j]}.</div><button class="btn" onclick="route('jft-ujian')">← Daftar ujian</button></div></div>`;
@@ -857,8 +866,8 @@ async function renderPaket(params) {
   else if (qTes) isi = TES_JENIS[k.j].map(s => `<li>${SEK[s].jp} ${SEK[s].nama} (${qTes.filter(q => q.sec === s).length})</li>`).join("") + `<li>Total <b>${qTes.length} soal</b> · ${labelTes(k.bab).toLowerCase()}</li>`;
   else if (k.jenis === "bab") isi = `<li>語彙 Kotoba (8)</li><li>漢字 Kanji (6)</li><li>文法 Bunpou (6)</li><li>聴解 Choukai (5) — suara VOICEVOX</li><li>読解 Dokkai (4) — panflet</li><li>Total <b>29 soal</b> dari bab ${BLOK[k.blok][0]}–${BLOK[k.blok][1]}</li>`;
   else isi = URUT.map(s => `<li>${SEK[s].jp} ${SEK[s].nama} (${SEK[s].n})</li>`).join("") + "<li>Total <b>50 soal</b></li>";
-  const pkL = k.jenis === "try" ? (await tryoutD()).paket[k.p] : null; const latihanPk = !!(pkL && pkL.latihan);
-  if (latihanPk) isi = `<li>会話・表現 Ungkapan dalam percakapan</li><li>3 pilihan jawaban</li><li>Total <b>${pkL.soal.length} soal</b></li>`;
+  const pkL = k.jenis === "try" ? (await tryoutIdx()).paket[k.p] : null; const latihanPk = !!(pkL && pkL.latihan);
+  if (latihanPk) isi = `<li>会話・表現 Ungkapan dalam percakapan</li><li>3 pilihan jawaban</li><li>Total <b>${pkL.n != null ? pkL.n : (pkL.soal || []).length} soal</b></li>`;
   const namaLv = lv === "tryout" ? "Tryout" : LV[lv].nama;
   const bebas = k.jenis === "bab" || k.jenis === "tes";
   const waktu = bebas ? `<h3>⏱ Pengaturan waktu</h3><div class="jft-sub">Rekomendasi: <b>${rekom} menit</b>. Kamu boleh memilih sendiri.</div>

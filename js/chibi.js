@@ -7,7 +7,7 @@
    Dipakai bersama oleh Hafalan, Matching, Pilihan Ganda, JLPT, JFT, SSW. API: window.Chibi
    ======================================================================== */
 import { renderCharacter, DEFAULT_EQUIPPED, SKIN_TONES, AURAS, SAYAP, CATALOG } from "./character.js?v=20261208a";
-import { PET } from "./character-pet.js";
+import { PET } from "./character-pet.js?v=20261119u";
 
 let _src = () => ({});
 export const setSource = (fn) => { _src = fn; };
@@ -247,7 +247,7 @@ function startLife() {
 
   // mode diam: bekukan animasi SMIL di SVG chibi (jalan di main thread tiap frame) — termasuk SVG baru setelah ganti ekspresi
   if (calm) {
-    const frz = () => { if (!C) return; C.el.querySelectorAll("svg").forEach((v) => { try { if (!v.animationsPaused()) { v.setCurrentTime(0.04); v.pauseAnimations(); } } catch (e) {} }); };
+    const frz = () => { if (!C) return; C.el.querySelectorAll("svg").forEach((v) => { try { v.__frozen = 1; if (!v.animationsPaused()) { v.setCurrentTime(0.04); v.pauseAnimations(); } } catch (e) {} }); };
     frz(); C.mo = new MutationObserver(frz); C.mo.observe(C.el, { childList: true, subtree: true });
   }
 

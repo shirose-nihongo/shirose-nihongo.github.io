@@ -1,5 +1,5 @@
 /* Koleksi tambahan ke-2: RAMBUT baru + lebih banyak baju, celana, sepatu, aksesori, senjata, aura, sayap. */
-import { H } from "./character-more.js";
+import { H } from "./character-more.js?v=20261116m";
 const { SK, build, U, outfit, pants, shoe, aura, blade, gl, orb, staff, PAIR, wingFeather, wingBat, wingLeaf, wingCrystal, wingWind, wingFlame, buildWings, tier, angel, phoenix, dragon, spirit, crystal } = H;
 
 /* ---------- RAMBUT (svg menerima warna dasar c; yang punya warna tetap mengabaikannya) ---------- */

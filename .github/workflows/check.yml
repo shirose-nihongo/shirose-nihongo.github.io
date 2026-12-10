@@ -27,3 +27,9 @@ jobs:
           echo "✅ All required files present"
           echo "=== File count ==="
           find . -type f -not -path "./.git/*" -not -path "./node_modules/*" -not -path "./backup/*" | wc -l
+
+      - name: Cek rute lazy-load (index.html vs modul)
+        run: node tools/check-lazy-routes.mjs
+
+      - name: Cek indeks Tryout JFT sesuai tryout.json
+        run: node tools/build-tryout-index.mjs --check

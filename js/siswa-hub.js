@@ -9,7 +9,7 @@
  * Route: #profile, #profile/akses, #profile/nilai
  * Hanya MEMBACA data yang sudah ada (tidak mengubah aturan akses).
  * ===================================================================== */
-import { initSswCore, loadBidang, sswAllowed, loadKelasAkses, loadPack, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261212a";
+import { initSswCore, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261210q";
 
 const LOADERS = {};
 let C = null;   // { FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }
@@ -242,7 +242,7 @@ async function detailJft(lv) {
 }
 
 async function detailSsw(slug) {
-  const pack = await loadPack(slug);
+  const pack = await loadQuiz(slug);   // detail memakai daftar kuis
   let P = null;
   try { P = await C.FB.loadSswProgres(slug); } catch (e) {}
   const lokal = LS.get(`shirose-ssw:${uid()}:${slug}`, null);
