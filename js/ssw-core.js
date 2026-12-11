@@ -433,8 +433,8 @@ function paketKuis(pool, spec, slug, count) {
   }
   return out;
 }
-/** 10 ujian penuh = sampel deterministik dari seluruh bank soal; komposisi mengikuti ujian resmi bidangnya. */
-export function fullQuizzes(pack, perQuizArg, count = 10) {
+/** 20 ujian penuh = sampel deterministik dari seluruh bank soal; komposisi mengikuti ujian resmi bidangnya. */
+export function fullQuizzes(pack, perQuizArg, count = 20) {
   const spec = EXAM_SPEC[pack.slug] || {};
   const perQuiz = perQuizArg || spec.n || 20;
   const pool = [];
