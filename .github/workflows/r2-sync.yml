@@ -1,0 +1,46 @@
+name: Sinkron media ke Cloudflare R2
+
+# audio/ dan assets/ssw/ disajikan dari R2 (bucket shirose-media) lewat Pages Functions.
+# Hanya file baru/berubah yang dikirim (aws s3 sync). TIDAK memakai --delete: file di R2 tidak pernah terhapus otomatis.
+#
+# Secret yang harus diisi di GitHub (Settings -> Secrets and variables -> Actions):
+#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY   (bucket: variabel R2_BUCKET, default shirose-media)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audio/**"
+      - "assets/ssw/**"
+      - ".github/workflows/r2-sync.yml"
+  # push oleh GITHUB_TOKEN (workflow voice-pack) tidak memicu workflow lain, jadi dengarkan selesainya.
+  workflow_run:
+    workflows: ["Voice pack VOICEVOX (otomatis)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: r2-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      BUCKET: ${{ vars.R2_BUCKET || 'shirose-media' }}
+      ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Cek secret
+        run: |
+          [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ] && [ -n "${{ secrets.R2_ACCOUNT_ID }}" ] || { echo "Secret R2 belum diisi"; exit 1; }
+      - name: Sync audio/
+        run: aws s3 sync audio "s3://$BUCKET/audio" --endpoint-url "$ENDPOINT" --size-only --only-show-errors
+      - name: Sync assets/ssw/
+        run: aws s3 sync assets/ssw "s3://$BUCKET/assets/ssw" --endpoint-url "$ENDPOINT" --size-only --only-show-errors
