@@ -95,5 +95,9 @@
 "止まっ":["どまっ", "berhenti (立ち止まる = berhenti sejenak di tempat)"],
 "視覚障がい":["しかくしょうがい", "gangguan penglihatan (tamu tunanetra / penyandang disabilitas netra)"],
 "視覚障害":["しかくしょうがい", "gangguan penglihatan"],
-"未然防止策":["みぜんぼうしさく", "langkah pencegahan sebelum terjadi (mis. mencegah kecelakaan)"]
+"未然防止策":["みぜんぼうしさく", "langkah pencegahan sebelum terjadi (mis. mencegah kecelakaan)"],
+"機首近":["きしゅちか", "dekat bagian hidung pesawat"],
+"人工透析機":["じんこうとうせきき", "mesin cuci darah (dialisis)"],
+"銃砲刀剣類":["じゅうほうとうけんるい", "senjata api dan senjata tajam"],
+"誘導路横断待機区域":["ゆうどうろおうだんたいきくいき", "area tunggu penyeberangan taxiway"]
 }
