@@ -13,6 +13,8 @@ for bab, pl in q["bab"].items():
             if i.get("mb") or len(i["opts"]) < 3: continue
             it = copy.deepcopy(i); it["bab"] = bab
             (imgs if it.get("img") else pool.setdefault(bab, [])).append(it)
+for it in q.get("bank", []):  # bank tambahan (soal baru, termasuk bergambar)
+    (imgs if it.get("img") else pool.setdefault(it["bab"], [])).append(copy.deepcopy(it))
 for b in pool: rnd.shuffle(pool[b])
 stock = {b: list(v) for b, v in pool.items()}
 def take(b, k):
@@ -37,8 +39,8 @@ for n in range(1, 21):
     for b, k in Q.items(): items += take(b, k)
     flex = sorted(stock, key=lambda b: -len(stock[b]))[:3]
     for b in flex: items += take(b, 1)
-    if n % 4 == 1 and imgs:  # 1 soal bergambar menggantikan satu soal, disebar ke 5 ujian pertama pola
-        im = imgs[(n // 4) % len(imgs)]; items[-1] = copy.deepcopy(im)
+    for k in range(1):  # 1 soal bergambar per ujian (praktik berbasis gambar), dari ' + str(len(imgs)) + ' gambar
+        if imgs: items[-1 - k] = copy.deepcopy(imgs[(2 * n + k) % len(imgs)])
     rnd.shuffle(items)
     out = []
     for it in items:
