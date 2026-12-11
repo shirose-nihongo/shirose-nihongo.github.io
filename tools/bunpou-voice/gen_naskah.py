@@ -5,7 +5,13 @@ Jalankan dari root repo: python3 tools/bunpou-voice/gen_naskah.py   (TIDAK meman
 import json, re, random, os
 OUT = os.path.dirname(os.path.abspath(__file__))
 OUTRO = "Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!"
-MAX_SEC = 36  # batas aman, plafon user 40 dtk
+MAX_SEC = 36
+# Semua pembukaan (hook) MERIAH. Tag nada gaya eleven_v4, diputar supaya tiap hook tidak monoton.
+HOOK_TONES = [("[excited]", "semangat tinggi, naik di kata pola"), ("[cheerful]", "ceria, senyum terdengar"),
+              ("[energetic]", "cepat, bertenaga, seperti MC"), ("[upbeat]", "riang, ringan, antusias")]
+TONE_INTI = ("[cheerful]", "tetap ceria tapi lebih tenang, jelas, tempo sedang")
+TONE_CONTOH = ("[warm]", "hangat, pelan sedikit di kalimat Jepang supaya jelas")
+TONE_OUTRO = ("[excited]", "meriah lagi, ajakan naik di 'Demo gratis ada di bio'")  # batas aman, plafon user 40 dtk
 
 HOOKS = [
  "Stop scroll! {p} itu gampang kalau kamu tahu triknya.",
@@ -124,7 +130,12 @@ def build(it, i, tag):
     if est_sec(join(parts)) > MAX_SEC: parts['rumus'] = ''
     if est_sec(join(parts)) > MAX_SEC: parts['inti'] = f"Artinya, {endp(arti)}"
     text = join(parts)
+    ht = HOOK_TONES[i % len(HOOK_TONES)]
+    tagged = ' '.join(x for x in [ht[0] + ' ' + parts['hook'], TONE_INTI[0] + ' ' + parts['inti'],
+        (parts['rumus'] and TONE_INTI[0] + ' ' + parts['rumus']), TONE_CONTOH[0] + ' ' + parts['contoh'],
+        TONE_OUTRO[0] + ' ' + parts['outro']] if x)
     return {'id': f"{tag}-{i+1:03d}", 'pola': it['pola'], 'hook': hook, 'teks': text,
+            'nada_hook': ht[0] + ' ' + ht[1], 'teks_eleven': tagged,
             'est_detik': round(est_sec(text), 1)}
 
 def main():
@@ -150,8 +161,11 @@ def main():
     print('hook unik penuh:', len(set(hooks)), '/', len(hooks), '| template:', len(HOOKS))
     with open(os.path.join(OUT, 'NASKAH.md'), 'w') as m:
         m.write('# Naskah voice bunpou (DRAFT, belum dirender)\n\n')
+        m.write('## Panduan nada (semua pembukaan MERIAH)\n\n| Bagian | Tag | Arahan |\n|---|---|---|\n')
+        for t, a in HOOK_TONES: m.write(f'| Hook | `{t}` | {a} (diputar antar video) |\n')
+        m.write(f'| Inti + rumus | `{TONE_INTI[0]}` | {TONE_INTI[1]} |\n| Contoh | `{TONE_CONTOH[0]}` | {TONE_CONTOH[1]} |\n| Outro | `{TONE_OUTRO[0]}` | {TONE_OUTRO[1]} |\n\nSatu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.\n\n')
         for tag, t in (('jft', 'JFT (Irodori)'), ('n3', 'JLPT N3')):
             m.write(f'## {t} — {len(res[tag])} naskah\n\n')
             for r in res[tag]:
-                m.write(f"**{r['id']}** · {r['pola']} · ~{r['est_detik']} dtk\n> {r['teks']}\n\n")
+                m.write(f"**{r['id']}** · {r['pola']} · ~{r['est_detik']} dtk · nada hook: {r['nada_hook']}\n> Eleven: {r['teks_eleven']}\n\n")
 main()
