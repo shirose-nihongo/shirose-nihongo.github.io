@@ -4,7 +4,7 @@ import json, sys, random, copy
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from furi_janome import furi, set_lex
-import gh_q2_bab1_4, gh_q2_bab5_8
+import gh_q2_bab1_4, gh_q2_bab5_8, gh_bank
 R = Path(__file__).resolve().parents[2]
 P = R / "data/ssw/aviation-gh/quiz.json"
 q = json.load(open(P, encoding="utf8"))
@@ -50,6 +50,21 @@ for sid, rows in D.items():
     at = ids.index(sid + "-q") + 1 if sid + "-q" in ids else (ids.index(bab + "-q1") + 1 if bab + "-q1" in ids else 0)
     pkgs.insert(at, new); tot += len(items)
 print("paket -q2 soal:", tot)
+# ---- bank (hanya untuk ujian) ----
+bank = []
+for bab, rows in gh_bank.B.items():
+    for (qi, qj, ok, w1, w2, ei, ej, pg) in rows:
+        pos = GN % 3; GN += 1
+        w1, w2 = balance(ok, w1, w2)
+        opts = [opt(w1), opt(w2)]; opts.insert(pos, opt(ok))
+        bank.append({"q": {"id": qi, "jp": furi(qj)}, "opts": opts, "a": pos, "exp": {"id": ei, "jp": furi(ej)}, "ref": {"p": pg}, "bab": bab})
+for bab, im, (qi, qj, ok, w1, w2, ei, ej, pg) in gh_bank.IMG:
+    pos = GN % 3; GN += 1
+    w1, w2 = balance(ok, w1, w2)
+    opts = [opt(w1), opt(w2)]; opts.insert(pos, opt(ok))
+    bank.append({"q": {"id": qi, "jp": furi(qj)}, "opts": opts, "a": pos, "exp": {"id": ei, "jp": furi(ej)}, "ref": {"p": pg}, "bab": bab, "img": {"src": f"./assets/ssw/aviation-gh/fig/{im}.webp"}})
+q["bank"] = bank
+print("bank:", len(bank))
 # ---- ujian ----
 rnd = random.Random("aviation-gh-ujian-1go")
 pool = {}; imgs = []
