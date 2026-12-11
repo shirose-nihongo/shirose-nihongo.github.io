@@ -15,13 +15,14 @@ for f in sorted(glob.glob(str(Path(__file__).parent / "acc_q2_bab*.py"))):
 def opt(s):
     i, j = s.split("||"); return {"id": i, "jp": furi(j)}
 tot = 0
+GN = 0
 for bab, pkgs in q["bab"].items():
     for idx, p in enumerate(list(pkgs)):
         sid = p["id"][:-2] if p["id"].endswith("-q") else None
         if not sid or sid not in D: continue
         items = []
         for n, (qi, qj, ok, w1, w2, ei, ej, pg) in enumerate(D[sid]):
-            pos = (n + len(sid)) % 3  # posisi jawaban benar diputar
+            pos = GN % 3; GN += 1  # posisi jawaban benar diputar global (merata)
             opts = [opt(w1), opt(w2)]; opts.insert(pos, opt(ok))
             items.append({"q": {"id": qi, "jp": furi(qj)}, "opts": opts, "a": pos, "exp": {"id": ei, "jp": furi(ej)}, "ref": {"p": pg}})
         new = {"id": sid + "-q2", "sub": sid, "title": {"id": p["title"]["id"] + " · Paket 2 (sulit)", "jp": p["title"]["jp"] + "（2・むずかしい）"}, "items": items}
