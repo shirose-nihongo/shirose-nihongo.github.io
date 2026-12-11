@@ -1623,7 +1623,7 @@ initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau v
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261215a";
 import { BUKU1_ROUTES } from "./js/buku1.js?v=20261216a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
-import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261215b";
+import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261216b";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261215f";
 import { MENSETSU_ROUTES, MENSETSU_PUBLIC, initMensetsu } from "./js/mensetsu.js?v=20261205a";
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
@@ -2376,7 +2376,7 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
-const MATERI_JFT_V = "20261215a";   // naikkan setiap data/*-ir0.json berubah
+const MATERI_JFT_V = "20261216b";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
