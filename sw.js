@@ -30,7 +30,6 @@
 const CACHE = "shirose-nihongo-v671";
 const FBC = "shirose-firebase-sdk-v1";   // SDK Firebase (URL bernomor versi, tidak berubah) — cache-first
 const AUDIO = "shirose-audio-v2";   // voice pack offline (tidak dihapus saat update)
-const SSWP = "shirose-ssw-pages-v1"; // halaman Buku Interaktif SSW (webp dari R2) — cache-first, hemat request & kuota Workers
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
   "./",
@@ -82,7 +81,7 @@ self.addEventListener("install", (e) => {
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO && k !== SSWP && k !== KVG && k !== FBC).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO && k !== KVG && k !== FBC).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener("fetch", (e) => {
@@ -107,11 +106,6 @@ self.addEventListener("fetch", (e) => {
       if (r.ok) c.put(e.request, r.clone()).catch(()=>{});
       return r;
     }))));
-    return;
-  }
-  // Halaman buku SSW (assets/ssw/**.webp): isi tidak berubah untuk path yang sama → cache-first.
-  if (u.origin === location.origin && e.request.method === "GET" && !e.request.headers.has("range") && /^\/assets\/ssw\/.+\.webp$/i.test(u.pathname)) {
-    e.respondWith(caches.open(SSWP).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()).catch(()=>{}); return r; }))));
     return;
   }
   // MP3 voice pack: ambil dari cache offline dulu (file audio tidak pernah berubah isinya)

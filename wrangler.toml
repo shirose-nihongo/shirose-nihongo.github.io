@@ -1,9 +1,0 @@
-# Cloudflare Pages (Git integration). Situs statis = folder dist/ hasil tools/pages-build.sh.
-# Folder berat (audio/) ada di R2 dan disajikan lewat functions/ dengan path yang sama.
-name = "shirose-nihongo"
-compatibility_date = "2026-12-01"
-pages_build_output_dir = "dist"
-
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "shirose-media"
