@@ -82,13 +82,20 @@ def clean(s):
     s = s.replace('〜', '').replace('～', '').replace('~', '')
     s = re.sub(r'（[^）]*）|\([^)]*\)', '', s)    # buang keterangan kurung
     s = s.replace('【', '').replace('】', '').replace('：', ', ').replace('→', ' jadi ')
-    s = re.sub(r'\bKSい\b', 'kata sifat i', s); s = re.sub(r'\bKSな\b', 'kata sifat na', s)
+    s = re.sub(r'\bKS\b', 'kata sifat', s); s = re.sub(r'\bKSい\b', 'kata sifat i', s); s = re.sub(r'\bKSな\b', 'kata sifat na', s)
     s = re.sub(r'\bKB\d?\b', 'kata benda', s); s = re.sub(r'\bKK\b', 'kata kerja', s)
     s = re.sub(r'\s*[＋+]\s*', ' lalu ', s).replace('／', ', ').replace('/', ', ')
     s = re.sub(r'^(lalu\s+)+|(\s+lalu)+$', '', s.strip())
     s = re.sub(r'\s*(,\s*)+', ', ', s)
     s = re.sub(r'([A-Za-z])([\u3040-\u30ff\u4e00-\u9fff])', r'\1 \2', s)
     s = re.sub(r'([\u3040-\u30ff\u4e00-\u9fff])([A-Za-z])', r'\1 \2', s)
+    s = re.sub(r'(?<=\d),\s(?=\d{3}(?!\d))', '', s)           # 1, 200 -> 1200
+    s = re.sub(r'(?<![A-Za-z])[AB]\s*[,:]\s*', '', s)       # buang label dialog A, B,
+    s = re.sub(r'(?<=\d),\s(?=\d{1,2}(?!\d))', ',', s)
+    s = re.sub(r'[？?]{2,}', '?', s).replace('？', '?').replace('！', '!')
+    s = re.sub(r',\s*\.{2,}', '.', s)
+    s = re.sub(r'\.{3,}|…{1,}', '…', s) if False else s
+    s = re.sub(r'\s+([,?!.])', r'\1', s)
     s = re.sub(r'\s+,', ',', s)
     return re.sub(r'\s+', ' ', s).strip(' ・,;。')
 
@@ -102,9 +109,35 @@ def est_sec(t):
     idn = len(re.sub(r'[぀-ヿ一-鿿]', ' ', t).split())
     return idn / 2.6 + jp / 6.5
 
+PLACE = r'kata benda|kata kerja|kata sifat i|kata sifat na|kata sifat|waktu|tempat|hari dan waktu'
+def hook_name(pola):
+    # nama pola untuk hook: hanya bagian Jepang yang bermakna, tanpa placeholder
+    p = re.sub(PLACE, ' ', pola)
+    p = re.sub(r'\b(lalu|bentuk|kamus|biasa)\b', ' ', p)
+    p = re.sub(r'[?？]', ' ', p)
+    p = re.sub(r'\s+', ' ', p).strip(' ,・')
+    return p if re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', p) else pola
+
+def arti_clean(a):
+    a = re.sub(r'\([^)]*\)', '', a).split(';')[0]
+    ph = iter('XYZWV')
+    a = re.sub(r'\b(KB|KK|KS[いな]?)\d?\b|\.\.\.|…', lambda m: next(ph, 'X'), a)
+    a = re.sub(r'\s*/\s*', ' atau ', a)
+    a = re.sub(r'\s+([?!.,])', r'\1', a)
+    return re.sub(r'\s+', ' ', a).strip(' .,')
+
+def rumus_text(it, pola):
+    cand = []
+    for r in (it.get('rumus') or []):
+        r = clean(r)
+        if re.match(r'^[A-Za-z ]{2,12}:', r): continue      # baris berlabel (Jawab:, Sopan:) dilewati
+        if good_rumus(r): cand.append(r)
+    if cand: return cand[0]
+    return pola                                            # fallback: pola dari data apa adanya
+
 def endp(t):
     t = t.strip()
-    return t if t[-1:] in '.?!' else t + '.'
+    return t if t[-1:] in '.?!？！…' else t + '.'
 
 def good_rumus(r):
     if not r or re.search(r'lalu\s+lalu|^jadi\b|,\s*,', r): return False
@@ -117,27 +150,31 @@ def short_arti(a):
 
 def build(it, i, tag):
     pola = clean(it['pola']) or clean(it['kata'])
-    hook = HOOKS[i % len(HOOKS)].format(p=pola)
-    arti = short_arti(it['arti'])
-    if re.search(r'kata benda|kata kerja|kata sifat', arti): arti = ''
+    arti = arti_clean(it['arti'])
+    if not arti: arti = clean(it['arti_contoh'])
+    hn = hook_name(pola)
+    weak = len(re.findall(r'[\u3040-\u30ff\u4e00-\u9fff]', hn)) < 2 or ',' in hn or hn.count(' ') >= 3
+    hook = HOOKS[i % len(HOOKS)].format(p=(f"pola \"{arti}\"" if weak else hn))
     penj = first_sentence(it['penjelasan'])
-    rum = clean(it['rumus'][0]) if it.get('rumus') else ''
+    rum = rumus_text(it, pola)
     cj = clean(it['contoh']); ac = clean(it['arti_contoh'])
     parts = {
         'hook': hook,
-        'inti': (f"Artinya, {endp(arti)} " if arti else "") + endp(penj),
-        'rumus': f"Rumusnya: {endp(rum)}" if good_rumus(rum) else '',
+        'arti': f"Artinya, {endp(arti)}",
+        'penj': endp(penj),
+        'rumus': f"Rumusnya: {endp(rum)}",
         'contoh': f"Contoh: {endp(cj)} Artinya, {endp(ac)}",
         'outro': OUTRO,
     }
-    def join(p): return ' '.join(x for x in [p['hook'], p['inti'], p['rumus'], p['contoh'], p['outro']] if x)
-    if est_sec(join(parts)) > MAX_SEC: parts['rumus'] = ''
-    if est_sec(join(parts)) > MAX_SEC: parts['inti'] = f"Artinya, {endp(arti)}" if arti else endp(penj)
+    order = ['hook', 'arti', 'penj', 'rumus', 'contoh', 'outro']
+    def join(p): return ' '.join(p[k] for k in order if p.get(k))
+    if est_sec(join(parts)) > MAX_SEC:
+        parts['penj'] = ''          # arti + rumus + contoh + outro TIDAK boleh hilang
     text = join(parts)
     ht = HOOK_TONES[i % len(HOOK_TONES)]
-    tagged = ' '.join(x for x in [ht[0] + ' ' + parts['hook'], TONE_INTI[0] + ' ' + parts['inti'],
-        (parts['rumus'] and TONE_INTI[0] + ' ' + parts['rumus']), TONE_CONTOH[0] + ' ' + parts['contoh'],
-        TONE_OUTRO[0] + ' ' + parts['outro']] if x)
+    tagged = ' '.join(x for x in [ht[0] + ' ' + parts['hook'], TONE_INTI[0] + ' ' + parts['arti'],
+        parts['penj'] and TONE_INTI[0] + ' ' + parts['penj'], TONE_INTI[0] + ' ' + parts['rumus'],
+        TONE_CONTOH[0] + ' ' + parts['contoh'], TONE_OUTRO[0] + ' ' + parts['outro']] if x)
     return {'id': f"{tag}-{i+1:03d}", 'pola': it['pola'], 'hook': hook, 'teks': text,
             'nada_hook': ht[0] + ' ' + ht[1], 'teks_eleven': tagged,
             'est_detik': round(est_sec(text), 1)}
