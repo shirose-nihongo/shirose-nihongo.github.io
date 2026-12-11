@@ -1621,6 +1621,7 @@ import { SSW_ROUTES, initSsw } from "./js/ssw.js?v=20261213d";
 import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212a";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 import { JFT_ROUTES, initJft } from "./js/jft.js?v=20261215a";
+import { BUKU1_ROUTES } from "./js/buku1.js?v=20261216a";
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { SILABUS_ROUTES, initSilabus } from "./js/silabus-harian.js?v=20261215b";
 import { initHub, renderHub } from "./js/siswa-hub.js?v=20261215f";
@@ -2450,6 +2451,8 @@ const routes = {
   gacha: () => { setTimeout(() => route("shop"), 0); return '<div class="loading">Memuat…</div>'; },
   // JFT-Basic 50 bab (js/jft.js)
   ...JFT_ROUTES,
+  // Buku 1 digital: Pulau Pelajaran JFT (js/buku1.js)
+  ...BUKU1_ROUTES,
 };
 
 // Routes that depend on state.level (and therefore on aksesLevel).
@@ -2503,6 +2506,9 @@ const _parentOf = (path) => {
   if (n === "ujian-riwayat") return "ujian";
   if (n === "sylabus-ujian" || n === "sylabus-hafal" || n === "sylabus-jadwal" || n === "sylabus-materi" || n === "sylabus-hafalan" || n === "sylabus-peta") return "sylabus";
   if (n === "jft") return "pilih-level";
+  if (n === "jft-belajar") return "home";
+  if (n === "jft-bab") return "jft-belajar";
+  if (n === "jft-buku") return "jft-bab/" + ((window.__b1 && window.__b1.bab) || 1);
   if (n === "jft-rangkuman") return "home";
   if (n === "jft-ujian" || n === "jft-tryout") return "jft";
   if (n === "jft-paket" && /^(try|sim)/.test(slug)) return "jft-tryout";
@@ -2742,9 +2748,14 @@ function renderCharaOrbital(){
     { icon:"🎰", jp:"抽選",  lbl:"GACHA",     route:"gacha",       deg:0   },
   ].filter(n => GACHA_ON || n.route !== "gacha");
   // Choukai JLPT ditambahkan → 9 node, jarak dihitung ulang supaya orbit tetap simetris.
-  if (String(state.level).startsWith("ir")){
-    NAV.find(n => n.route === "ujian").route = "jft-ujian";
-    NAV.find(n => n.route === "rangkuman").route = "jft-rangkuman";
+  const _isJft = String(state.level).startsWith("ir");
+  if (_isJft){
+    // JFT: Materi, Hafalan & Ujian diganti satu tombol "Mulai belajar" (Pulau Pelajaran, Buku 1 digital);
+    // Kalender & Peringkat turun ke bawah panggung (lihat .home-lower).
+    const keep = NAV.filter(n => !["materi","hafalan","ujian","kalender","leaderboard"].includes(n.route));
+    keep.forEach(n => { if (n.route === "rangkuman") n.route = "jft-rangkuman"; });
+    NAV.length = 0;
+    NAV.push({ icon:"🏝️", jp:"学習", lbl:"MULAI BELAJAR", route:"jft-belajar", deg:0 }, ...keep);
     // Slide & audio buku sumber tidak ditayangkan lagi (kurikulum 50 bab Shirose); latihan choukai ada di menu Ujian.
   }
   else NAV.splice(3, 0, { icon:"🎧", jp:"聴解", lbl:"CHOUKAI", route:"choukai" });
@@ -2778,6 +2789,7 @@ function renderCharaOrbital(){
       <div class="jp-subtitle">YOUR LEARNING JOURNEY</div>
     </div>
 
+    ${_isJft ? `<div class="home-mulai"><button class="btn b1-go" onclick="route('jft-belajar')">🏝️ Mulai belajar sekarang<small>Pulau Pelajaran JFT · Buku Kosakata &amp; Kanji</small></button></div>` : ""}
     <div class="rpg-stage">
       <div class="orbit"><div class="ring"></div>${nodes}</div>
       <div class="side-col kiri">${kiri}</div>
@@ -2785,6 +2797,10 @@ function renderCharaOrbital(){
       <div class="side-col kanan">${kanan}</div>
     </div>
     <div class="home-disp">${displayBar("home")}</div>
+    ${_isJft ? `<div class="home-lower">
+      <div class="hub-card" onclick="route('kalender')"><div class="ico">📅</div><div class="info"><div class="ttl">Kalender</div><div class="sub">暦 · jadwal &amp; streak belajar</div></div></div>
+      <div class="hub-card" onclick="route('leaderboard')"><div class="ico">🏆</div><div class="info"><div class="ttl">Peringkat</div><div class="sub">順位 · leaderboard</div></div></div>
+    </div>` : ""}
 
     <div class="panel">
       <h2>Aktivitas cepat</h2>
