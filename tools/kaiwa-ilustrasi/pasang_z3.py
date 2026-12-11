@@ -10,7 +10,7 @@ kw = json.load(open(jf,encoding='utf-8')); box = {'tl':(0,0),'tr':(1,0),'bl':(0,
 for g in sorted({k[:5] for k in M}):
     f = os.path.join(src, g + '.png')
     if not os.path.exists(f): print('lewati (belum ada):', g); continue
-    im = Image.open(f).convert('RGB'); W, H = im.size; m = int(W*0.006)
+    im = Image.open(f).convert('RGB'); W, H = im.size; m = int(W*0.01)
     for k, d in M.items():
         if not k.startswith(g): continue
         cx, cy = box[k[-2:]]; w, h = W//2, H//2
