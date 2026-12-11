@@ -106,8 +106,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-030** · KB が ほしいんですが · ~25.5 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Biasanya orang lupa soal が ほしいんですが. Kita ingat-ingat lagi. [cheerful] Artinya, Saya ingin atau perlu X, Y. [cheerful] Kalimat setengah jadi untuk meminta bantuan di toko: sebut barang yang dicari, lalu んですが…. [cheerful] Rumusnya: が lalu ほしいんですが… [warm] Contoh: 黒いくつ下がほしいんですが… Artinya, Saya mau kaus kaki hitam. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-031** · KB（の中[なか]）で どれが いちばん KS ですか · ~26.8 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Ayo naik level bareng pola "Di antara, mana yang paling X?". [cheerful] Artinya, Di antara, mana yang paling X? [cheerful] Untuk memilih yang "paling" dari tiga hal atau lebih. [cheerful] Rumusnya: KB で どれが いちばん kata sifat ですか. [warm] Contoh: この3つの中で、どれがいちばん安いですか. Artinya, Di antara tiga ini, mana yang paling murah? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-031** · KB（の中[なか]）で どれが いちばん KS ですか · ~27.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Ayo naik level bareng pola "Di antara, mana yang paling X?". [cheerful] Artinya, Di antara, mana yang paling X? [cheerful] Untuk memilih yang "paling" dari tiga hal atau lebih. [cheerful] Rumusnya: kata benda で どれが いちばん kata sifat ですか. [warm] Contoh: この3つの中で、どれがいちばん安いですか. Artinya, Di antara tiga ini, mana yang paling murah? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-032** · 【tempat】に KB が あります／【tempat】に KB が【jumlah】あります · ~28.0 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Dengar baik-baik, ini penting: pola "Di X ada Y atau ada Z sebanyak W". [cheerful] Artinya, Di X ada Y atau ada Z sebanyak W. [cheerful] あります menyatakan adanya benda mati atau tumbuhan. [cheerful] Rumusnya: tempat に kata benda が あります, tempat に kata benda が jumlah あります. [warm] Contoh: 部屋に、ベッドがあります. Artinya, Di kamar ada tempat tidur. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -130,8 +130,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-038** · どんな KB · ~19.8 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Perhatian! Pola どんな bakal keluar lagi. [cheerful] Artinya, X yang seperti apa? [cheerful] どんな artinya "yang seperti apa". [cheerful] Rumusnya: どんな kata benda. [warm] Contoh: どんな動物が好きですか。犬が好きです. Artinya, Suka hewan yang seperti apa? Suka anjing. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-039** · KB（の中[なか]）で いちばん ～ は 何[なん]／だれ／どこ ですか · ~35.5 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Waktunya belajar pola "Di antara X, yang paling Y apa atau siapa atau di mana?", simpel kok. [cheerful] Artinya, Di antara X, yang paling Y apa atau siapa atau di mana? [cheerful] Untuk menanyakan "yang paling …" di dalam suatu kelompok, dengan jawaban berupa satu benda, orang, atau tempat. [cheerful] Rumusnya: KB で いちばん は 何, だれ, どこ ですか. [warm] Contoh: 動物の中で、いちばん好きな動物は何ですか. Artinya, Di antara semua hewan, hewan yang paling kamu suka apa? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-039** · KB（の中[なか]）で いちばん ～ は 何[なん]／だれ／どこ ですか · ~35.8 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Waktunya belajar pola "Di antara X, yang paling Y apa atau siapa atau di mana?", simpel kok. [cheerful] Artinya, Di antara X, yang paling Y apa atau siapa atau di mana? [cheerful] Untuk menanyakan "yang paling …" di dalam suatu kelompok, dengan jawaban berupa satu benda, orang, atau tempat. [cheerful] Rumusnya: kata benda で いちばん は 何, だれ, どこ ですか. [warm] Contoh: 動物の中で、いちばん好きな動物は何ですか. Artinya, Di antara semua hewan, hewan yang paling kamu suka apa? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-040** · KB が 好[す]きです／KB は 好[す]きじゃないです · ~21.3 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Mau jawab soal lebih cepat? Pahami pola "Suka X atau tidak suka Y" dulu. [cheerful] Artinya, Suka X atau tidak suka Y. [cheerful] 好き adalah kata sifat な. [cheerful] Rumusnya: が lalu 好きです. [warm] Contoh: 卵焼きが好きです. Artinya, Saya suka telur dadar Jepang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -166,8 +166,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-050** · ～し、～し · ~26.0 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Kamu belajar し、し dengan cara yang salah? Cek dulu. [cheerful] Artinya, Sudah X, lagi pula Y. [cheerful] し dipakai untuk menderetkan beberapa alasan atau ciri sekaligus, seperti "udah …, … juga". [cheerful] Rumusnya: だ lalu し. [warm] Contoh: この町は静かだし、公園も多いし、いい町です. Artinya, Kota ini tenang, tamannya juga banyak, kota yang bagus. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-051** · 【tempat】に KB（は）ありますか？／KB（は）ありますか？ · ~25.7 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Ini bukan hafalan biasa, ini pola "Di X ada Y?". [cheerful] Artinya, Di X ada Y? [cheerful] Untuk menanyakan ada atau tidaknya sesuatu, misalnya fasilitas di dekat sini. [cheerful] Rumusnya: tempat に KB ありますか?, KB ありますか? [warm] Contoh: すみません、この近くに、ATM はありますか. Artinya, Permisi, di dekat sini ada ATM? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-051** · 【tempat】に KB（は）ありますか？／KB（は）ありますか？ · ~26.5 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Ini bukan hafalan biasa, ini pola "Di X ada Y?". [cheerful] Artinya, Di X ada Y? [cheerful] Untuk menanyakan ada atau tidaknya sesuatu, misalnya fasilitas di dekat sini. [cheerful] Rumusnya: tempat に kata benda ありますか?, kata benda ありますか? [warm] Contoh: すみません、この近くに、ATM はありますか. Artinya, Permisi, di dekat sini ada ATM? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-052** · KB の【posisi 位置】に あります／KB の【posisi 位置】に います · ~27.3 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Bagi yang lagi siap-siap ujian, pola "Ada di X" nih. [cheerful] Artinya, Ada di X. [cheerful] Untuk menjelaskan posisi persis, gabungkan benda patokan lalu の lalu kata posisi lalu に. [cheerful] Rumusnya: kata benda の posisi 位置に あります, kata benda の posisi 位置に います. [warm] Contoh: 郵便局は、銀行の隣にあります. Artinya, Kantor pos ada di sebelah bank. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -190,8 +190,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-058** · KK-ますか？ · ~20.3 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Tebak-tebakan dulu: apa arti -ますか? [cheerful] Artinya, Mau X? atau Apakah Y? [cheerful] Kata kerja bentuk ます lalu か menjadi pertanyaan, termasuk untuk menawarkan sesuatu. [cheerful] Rumusnya: kata kerja-ますか? [warm] Contoh: お弁当、温めますか. Artinya, Bentonya mau dihangatkan? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-059** · KKましょうか · ~20.6 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Ada pola yang bikin kalimatmu langsung terdengar pintar: KK ましょうか. [cheerful] Artinya, Mau saya X? [cheerful] ましょうか dipakai untuk menawarkan bantuan: "mau saya …-kan?". [cheerful] Rumusnya: ましょうか. [warm] Contoh: 袋に入れましょうか. Artinya, Mau saya masukkan ke kantong? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-059** · KKましょうか · ~20.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Ada pola yang bikin kalimatmu langsung terdengar pintar: ましょうか. [cheerful] Artinya, Mau saya X? [cheerful] ましょうか dipakai untuk menawarkan bantuan: "mau saya …-kan?". [cheerful] Rumusnya: ましょうか. [warm] Contoh: 袋に入れましょうか. Artinya, Mau saya masukkan ke kantong? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-060** · KK-たいです · ~18.1 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Ingat satu kalimat ini, langsung paham -たいです. [cheerful] Artinya, Ingin X. [cheerful] たい menyatakan keinginan pembicara: "ingin …". [cheerful] Rumusnya: たいです. [warm] Contoh: 北海道へ行きたいです. Artinya, Saya ingin pergi ke Hokkaido. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -259,11 +259,11 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-081** · KB／KSな-じゃなかったです、KSい-くなかったです · ~20.0 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Siapa bilang -じゃなかったです、 -くなかったです susah? Dengerin dulu. [cheerful] Artinya, Tidak X. [cheerful] Lampau negatif. [cheerful] Rumusnya: じゃなかったです. [warm] Contoh: 映画は、あまりおもしろくなかったです. Artinya, Filmnya tidak begitu seru. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-082** · KKながら KK · ~17.0 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Catat nih! KK ながら wajib kamu kuasai. [cheerful] Artinya, Sambil X. [cheerful] ながら = "sambil". [cheerful] Rumusnya: ながら、. [warm] Contoh: 音楽を聞きながら、料理をします. Artinya, Saya memasak sambil mendengarkan musik. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-082** · KKながら KK · ~16.6 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Catat nih! ながら wajib kamu kuasai. [cheerful] Artinya, Sambil X. [cheerful] ながら = "sambil". [cheerful] Rumusnya: ながら、. [warm] Contoh: 音楽を聞きながら、料理をします. Artinya, Saya memasak sambil mendengarkan musik. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-083** · KKます＋方[かた] · ~21.8 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Ngobrol sama orang Jepang? Pola KK ます 方 bakal kepakai. [cheerful] Artinya, Cara X. [cheerful] 方 setelah bentuk ます tanpa ます artinya "cara …". [cheerful] Rumusnya: KK ます lalu 方. [warm] Contoh: この炊飯器の使い方が、わかりません. Artinya, Saya tidak tahu cara pakai rice cooker ini. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [energetic] Ngobrol sama orang Jepang? Pola ます 方 bakal kepakai. [cheerful] Artinya, Cara X. [cheerful] 方 setelah bentuk ます tanpa ます artinya "cara …". [cheerful] Rumusnya: kata kerja ます lalu 方. [warm] Contoh: この炊飯器の使い方が、わかりません. Artinya, Saya tidak tahu cara pakai rice cooker ini. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-084** · 【tanggal/waktu】に【tempat】で【acara】が あります · ~24.9 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Salah satu pola favorit penguji: pola "Ada acara X pada Y di Z". [cheerful] Artinya, Ada acara X pada Y di Z. [cheerful] Untuk memberi tahu ada acara. [cheerful] Rumusnya: tanggal, waktu に tempat で acara が あります. [warm] Contoh: 土曜日に、駅前でお祭りがあります. Artinya, Hari Sabtu ada festival di depan stasiun. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -277,8 +277,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-087** · KB で も いいですか · ~22.8 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
 > Eleven: [energetic] Bayangin kamu lagi ujian, lalu muncul で も いいですか. Siap? [cheerful] Artinya, Boleh tidak kalau X? [cheerful] Untuk menawarkan alternatif dengan sopan: "kalau … boleh?". [cheerful] Rumusnya: でもいいですか. [warm] Contoh: 6時は、ちょっと…。7時でもいいですか. Artinya, Jam 6 agak... Jam 7 boleh? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-088** · (tempat)へ KB を KKに 行[い]きませんか · ~26.4 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Kenalan sama pola "Mau tidak pergi ke X untuk Y?" yuk! [cheerful] Artinya, Mau tidak pergi ke X untuk Y? [cheerful] Gabungan ajakan dan tujuan: "mau pergi ke untuk?". [cheerful] Rumusnya: へ kata benda を KK に 行きませんか. [warm] Contoh: 駅前のカフェへ、ケーキを食べに行きませんか. Artinya, Mau pergi makan kue ke kafe depan stasiun? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-088** · (tempat)へ KB を KKに 行[い]きませんか · ~26.8 dtk · nada hook: [upbeat] riang, ringan, antusias
+> Eleven: [upbeat] Kenalan sama pola "Mau tidak pergi ke X untuk Y?" yuk! [cheerful] Artinya, Mau tidak pergi ke X untuk Y? [cheerful] Gabungan ajakan dan tujuan: "mau pergi ke untuk?". [cheerful] Rumusnya: へ kata benda を kata kerja に 行きませんか. [warm] Contoh: 駅前のカフェへ、ケーキを食べに行きませんか. Artinya, Mau pergi makan kue ke kafe depan stasiun? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-089** · KK-てください／KK-て／KK-てくれる？ · ~21.8 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Tes cepat: kamu bisa pakai pola "Tolong X" nggak? [cheerful] Artinya, Tolong X. [cheerful] Bentuk て lalu ください untuk meminta orang lain melakukan sesuatu. [cheerful] Rumusnya: ください. [warm] Contoh: すみません、この荷物の重さを量ってください. Artinya, Permisi, tolong timbang berat paket ini. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -290,7 +290,7 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 > Eleven: [energetic] Biasanya orang lupa soal pola "Dari kasar → paling sopan". Kita ingat-ingat lagi. [cheerful] Artinya, Dari kasar → paling sopan. [cheerful] Semakin panjang kalimat permintaan, semakin sopan. [cheerful] Rumusnya: Tingkat kesopanan meminta tolong. [warm] Contoh: すみません、振込の仕方を教えていただけませんか. Artinya, Maaf, bisakah Anda mengajari saya cara transfer? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-092** · KKて も いいですか · ~19.5 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Ayo naik level bareng pola "Bolehkah saya X?". [cheerful] Artinya, Bolehkah saya X? [cheerful] Untuk minta izin: "bolehkah saya …?". [cheerful] Rumusnya: もいいですか. [warm] Contoh: ここに自転車を停めてもいいですか. Artinya, Boleh saya parkir sepeda di sini? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [upbeat] Ayo naik level bareng て も いいですか. [cheerful] Artinya, Bolehkah saya X? [cheerful] Untuk minta izin: "bolehkah saya …?". [cheerful] Rumusnya: もいいですか. [warm] Contoh: ここに自転車を停めてもいいですか. Artinya, Boleh saya parkir sepeda di sini? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-093** · KB、貸[か]してください／借[か]りてもいいですか？／いいですか？／ありますか？ · ~21.1 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Dengar baik-baik, ini penting: pola "Meminjam sesuatu". [cheerful] Artinya, Meminjam sesuatu. [cheerful] Beberapa cara meminjam barang, dari yang langsung sampai yang paling singkat. [cheerful] Rumusnya: 、貸してください. [warm] Contoh: すみません、はしご、貸してください. Artinya, Permisi, tolong pinjami tangga. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -302,10 +302,10 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 > Eleven: [energetic] Kalau mau cepat paham, mulai dari 丁寧形 jadi 普通形. [cheerful] Artinya, Bentuk sopan → bentuk biasa. [cheerful] Bahasa Jepang punya bentuk sopan dan bentuk biasa. [cheerful] Rumusnya: kata sifat na, kata benda: です jadi だ, でした jadi だった, じゃないです jadi じゃない. [warm] Contoh: 週末は、ヨガに行く. Artinya, Akhir pekan aku ke yoga. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-096** · KKる＋こと · ~21.8 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Sering salah baca soal? Mungkin gara-gara KK る こと. [cheerful] Artinya, Hal berupa X. [cheerful] こと setelah bentuk kamus mengubah kegiatan jadi kata benda: "hal ber…, kegiatan …". [cheerful] Rumusnya: KK る lalu こと. [warm] Contoh: 私の趣味は、写真を撮ることです. Artinya, Hobi saya memotret. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [upbeat] Sering salah baca soal? Mungkin gara-gara る こと. [cheerful] Artinya, Hal berupa X. [cheerful] こと setelah bentuk kamus mengubah kegiatan jadi kata benda: "hal ber…, kegiatan …". [cheerful] Rumusnya: kata kerja る lalu こと. [warm] Contoh: 私の趣味は、写真を撮ることです. Artinya, Hobi saya memotret. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-097** · KB が＋KS／KKる＋のが＋KS · ~27.1 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Gimana cara pakai pola "X -nya atau suka-pandai melakukan Y" dengan benar? Ini jawabannya. [cheerful] Artinya, X -nya atau suka-pandai melakukan Y. [cheerful] のが mengubah kegiatan jadi bahan penilaian: "pandai, suka, cepat melakukan …". [cheerful] Rumusnya: kata benda が lalu kata sifat, KK る lalu のが lalu kata sifat. [warm] Contoh: 田中さんは、絵を描くのが上手です. Artinya, Tanaka-san pandai menggambar. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-097** · KB が＋KS／KKる＋のが＋KS · ~27.5 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
+> Eleven: [excited] Gimana cara pakai pola "X -nya atau suka-pandai melakukan Y" dengan benar? Ini jawabannya. [cheerful] Artinya, X -nya atau suka-pandai melakukan Y. [cheerful] のが mengubah kegiatan jadi bahan penilaian: "pandai, suka, cepat melakukan …". [cheerful] Rumusnya: kata benda が lalu kata sifat, kata kerja る lalu のが lalu kata sifat. [warm] Contoh: 田中さんは、絵を描くのが上手です. Artinya, Tanaka-san pandai menggambar. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-098** · KB が できます／KKる こと が できます · ~18.2 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Hafal rumusnya, ketemu soalnya langsung jawab: pola "Bisa X". [cheerful] Artinya, Bisa X. [cheerful] できます = bisa. [cheerful] Rumusnya: が lalu できます. [warm] Contoh: 私は、ピアノが少しできます. Artinya, Saya bisa main piano sedikit. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -319,32 +319,32 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-101** · ～んですか · ~21.7 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Mau jawab soal lebih cepat? Pahami んですか dulu. [cheerful] Artinya, Bagian mana yang sakit? [cheerful] んですか dipakai untuk bertanya sambil menunjukkan rasa ingin tahu atau perhatian, misalnya setelah melihat sesuatu. [cheerful] Rumusnya: んですか. [warm] Contoh: どこが痛いんですか. Artinya, Bagian mana yang sakit? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-102** · KKないで ください · ~22.0 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Ini jebakan klasik di soal: KK ないで ください. [cheerful] Artinya, Tolong jangan X. [cheerful] Untuk melarang dengan halus atau memberi peringatan: "jangan …". [cheerful] Rumusnya: でください. [warm] Contoh: 今日は、お風呂に入らないでください. Artinya, Hari ini jangan berendam, mandi di bak. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-102** · KKないで ください · ~21.6 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Ini jebakan klasik di soal: ないで ください. [cheerful] Artinya, Tolong jangan X. [cheerful] Untuk melarang dengan halus atau memberi peringatan: "jangan …". [cheerful] Rumusnya: でください. [warm] Contoh: 今日は、お風呂に入らないでください. Artinya, Hari ini jangan berendam, mandi di bak. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-103** · KKて／KKなくて（理由） · ~22.5 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Tanpa ribet, begini cara paham pola "Karena X, Y". [cheerful] Artinya, Karena X, Y. [cheerful] Bentuk て bisa menunjukkan sebab yang menimbulkan perasaan atau keadaan. [cheerful] Rumusnya: KK て, KK なくて. [warm] Contoh: 風邪を引いて、会社を休みました. Artinya, Saya masuk angin, jadi tidak masuk kerja. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-103** · KKて／KKなくて（理由） · ~23.3 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Tanpa ribet, begini cara paham pola "Karena X, Y". [cheerful] Artinya, Karena X, Y. [cheerful] Bentuk て bisa menunjukkan sebab yang menimbulkan perasaan atau keadaan. [cheerful] Rumusnya: kata kerja て, kata kerja なくて. [warm] Contoh: 風邪を引いて、会社を休みました. Artinya, Saya masuk angin, jadi tidak masuk kerja. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-104** · それで · ~22.5 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Jujur, kamu sering ketuker それで, kan? [cheerful] Artinya, Oleh karena itu. [cheerful] それで = "karena itu, jadinya". [cheerful] Rumusnya: それで、. [warm] Contoh: 昨日、雨の中を歩きました。それで、風邪を引きました. Artinya, Kemarin saya jalan di tengah hujan. Karena itu saya masuk angin. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-105** · KKて みます · ~21.5 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Dalam hitungan detik, kamu akan paham KK て みます. [cheerful] Artinya, Mencoba X. [cheerful] てみる = mencoba melakukan sesuatu untuk melihat hasilnya. [cheerful] Rumusnya: みます. [warm] Contoh: フリマサイトで、服を買ってみます. Artinya, Saya mau coba beli baju di situs barang bekas. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-105** · KKて みます · ~21.2 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
+> Eleven: [excited] Dalam hitungan detik, kamu akan paham て みます. [cheerful] Artinya, Mencoba X. [cheerful] てみる = mencoba melakukan sesuatu untuk melihat hasilnya. [cheerful] Rumusnya: みます. [warm] Contoh: フリマサイトで、服を買ってみます. Artinya, Saya mau coba beli baju di situs barang bekas. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-106** · KKて しまいました · ~26.2 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Mulai hari ini, KK て しまいました bukan musuh lagi. [cheerful] Artinya, sudah X atau sudah habis Y. [cheerful] てしまう menyatakan sesuatu terjadi tanpa sengaja atau disesali, atau sesuatu sudah habis, selesai seluruhnya. [cheerful] Rumusnya: しまいました. [warm] Contoh: 同じ商品を、2回注文してしまいました. Artinya, Saya tidak sengaja memesan barang yang sama dua kali. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-106** · KKて しまいました · ~25.8 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Mulai hari ini, て しまいました bukan musuh lagi. [cheerful] Artinya, sudah X atau sudah habis Y. [cheerful] てしまう menyatakan sesuatu terjadi tanpa sengaja atau disesali, atau sesuatu sudah habis, selesai seluruhnya. [cheerful] Rumusnya: しまいました. [warm] Contoh: 同じ商品を、2回注文してしまいました. Artinya, Saya tidak sengaja memesan barang yang sama dua kali. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-107** · KKちゃった／KKじゃった · ~19.4 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Contoh nyata dulu ya, baru teorinya: pola "X". [cheerful] Artinya, X. [cheerful] Versi santai dari てしまった. [cheerful] Rumusnya: KK ちゃった, KK じゃった. [warm] Contoh: あ、サイズをまちがえちゃった. Artinya, Aduh, salah pilih ukuran. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-107** · KKちゃった／KKじゃった · ~20.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Contoh nyata dulu ya, baru teorinya: pola "X". [cheerful] Artinya, X. [cheerful] Versi santai dari てしまった. [cheerful] Rumusnya: kata kerja ちゃった, kata kerja じゃった. [warm] Contoh: あ、サイズをまちがえちゃった. Artinya, Aduh, salah pilih ukuran. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-108** · KKる まで · ~19.8 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Kalimat Jepang terdengar natural berkat KK る まで. [cheerful] Artinya, Sampai X. [cheerful] まで setelah bentuk kamus = "sampai …". [cheerful] Rumusnya: KK る まで. [warm] Contoh: 荷物が届くまで、家で待ちます. Artinya, Saya menunggu di rumah sampai paketnya datang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [upbeat] Kalimat Jepang terdengar natural berkat る まで. [cheerful] Artinya, Sampai X. [cheerful] まで setelah bentuk kamus = "sampai …". [cheerful] Rumusnya: kata kerja る まで. [warm] Contoh: 荷物が届くまで、家で待ちます. Artinya, Saya menunggu di rumah sampai paketnya datang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-109** · KKた ところです · ~21.5 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Gara-gara pola ini banyak yang gagal: KK た ところです. [cheerful] Artinya, Baru saja X. [cheerful] たところ = baru saja selesai, beberapa detik atau menit yang lalu. [cheerful] Rumusnya: ところです. [warm] Contoh: 今、荷物が届いたところです. Artinya, Paketnya baru saja datang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-109** · KKた ところです · ~21.1 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
+> Eleven: [excited] Gara-gara pola ini banyak yang gagal: た ところです. [cheerful] Artinya, Baru saja X. [cheerful] たところ = baru saja selesai, beberapa detik atau menit yang lalu. [cheerful] Rumusnya: ところです. [warm] Contoh: 今、荷物が届いたところです. Artinya, Paketnya baru saja datang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-110** · KKて みても いいですか · ~23.7 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Pelan tapi pasti, kita kuasai pola "Boleh saya coba X?". [cheerful] Artinya, Boleh saya coba X? [cheerful] Minta izin untuk mencoba sesuatu: gabungan てみる dan てもいいですか. [cheerful] Rumusnya: みてもいいですか. [warm] Contoh: 箱を開けてみてもいいですか。どうぞ. Artinya, Boleh saya coba buka kotaknya? Silakan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-110** · KKて みても いいですか · ~23.5 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Pelan tapi pasti, kita kuasai て みても いいですか. [cheerful] Artinya, Boleh saya coba X? [cheerful] Minta izin untuk mencoba sesuatu: gabungan てみる dan てもいいですか. [cheerful] Rumusnya: みてもいいですか. [warm] Contoh: 箱を開けてみてもいいですか。どうぞ. Artinya, Boleh saya coba buka kotaknya? Silakan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-111** · ～に／～く なります · ~19.0 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
 > Eleven: [energetic] Kamu belajar pola "Menjadi X" dengan cara yang salah? Cek dulu. [cheerful] Artinya, Menjadi X. [cheerful] なる = menjadi. [cheerful] Rumusnya: に lalu なります. [warm] Contoh: 春になりました。桜がきれいです. Artinya, Sudah musim semi. Sakuranya indah. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -358,8 +358,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-114** · ～とき · ~19.8 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Satu pola lagi buat modal ujianmu: とき. [cheerful] Artinya, Saat atau ketika X. [cheerful] とき = "saat, ketika". [cheerful] Rumusnya: な lalu とき. [warm] Contoh: 桜が咲いたとき、公園でお花見をします. Artinya, Ketika sakura mekar, kami hanami di taman. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-115** · KKたり、KKたり します · ~28.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Kalau kamu ngerti ini, kamu ngerti pola "Melakukan X dan Y". [cheerful] Artinya, Melakukan X dan Y. [cheerful] たりたりする menyebut beberapa contoh kegiatan, tanpa urutan waktu dan tanpa menyebut semuanya. [cheerful] Rumusnya: り、 lalu り lalu します. [warm] Contoh: 夏は、海で泳いだり、花火を見たりします. Artinya, Di musim panas, saya berenang di laut, menonton kembang api, dan lain-lain. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-115** · KKたり、KKたり します · ~28.1 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Kalau kamu ngerti ini, kamu ngerti たり、 たり します. [cheerful] Artinya, Melakukan X dan Y. [cheerful] たりたりする menyebut beberapa contoh kegiatan, tanpa urutan waktu dan tanpa menyebut semuanya. [cheerful] Rumusnya: り、 lalu り lalu します. [warm] Contoh: 夏は、海で泳いだり、花火を見たりします. Artinya, Di musim panas, saya berenang di laut, menonton kembang api, dan lain-lain. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-116** · ～くて／～で（理由[りゆう]） · ~21.8 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Teman-teman, pola "Karena X" itu penting banget lho. [cheerful] Artinya, Karena X. [cheerful] Bentuk くて, で dari kata sifat bisa menyatakan sebab ringan, biasanya diikuti perasaan atau keadaan. [cheerful] Rumusnya: くて, で. [warm] Contoh: 夏は蒸し暑くて、大変です. Artinya, Musim panas gerah, jadi berat. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -370,8 +370,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-118** · ～なくても いいです · ~20.7 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Lagi cari cara ingat なくても いいです? Pas banget. [cheerful] Artinya, Tidak perlu X. [cheerful] Untuk menyatakan "tidak perlu …". [cheerful] Rumusnya: なくても いいです. [warm] Contoh: 土曜日は、制服を着なくてもいいです. Artinya, Hari Sabtu tidak perlu memakai seragam. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-119** · KKちゃ だめ／KKじゃ だめ · ~21.5 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Tebak-tebakan dulu: apa arti pola "Tidak boleh X"? [cheerful] Artinya, Tidak boleh X. [cheerful] Larangan santai antarteman: "nggak boleh …". [cheerful] Rumusnya: KK ちゃ だめ, KK じゃ だめ. [warm] Contoh: 寮の部屋で、料理しちゃだめだよ. Artinya, Di kamar asrama nggak boleh masak, lho. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-119** · KKちゃ だめ／KKじゃ だめ · ~22.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Tebak-tebakan dulu: apa arti pola "Tidak boleh X"? [cheerful] Artinya, Tidak boleh X. [cheerful] Larangan santai antarteman: "nggak boleh …". [cheerful] Rumusnya: kata kerja ちゃ だめ, kata kerja じゃ だめ. [warm] Contoh: 寮の部屋で、料理しちゃだめだよ. Artinya, Di kamar asrama nggak boleh masak, lho. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-120** · ～なくちゃ（なりません） · ~21.8 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Ada pola yang bikin kalimatmu langsung terdengar pintar: なくちゃ. [cheerful] Artinya, Harus X. [cheerful] Versi santai dari なければならない. [cheerful] Rumusnya: なくちゃ. [warm] Contoh: あ、もう9時だ。寮に帰らなくちゃ. Artinya, Wah, sudah jam 9. Harus pulang ke asrama. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -410,13 +410,13 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 > Eleven: [energetic] Cuma setengah menit buat paham たいんですが、. [cheerful] Artinya, Saya ingin X. [cheerful] たいんですが dipakai untuk membuka permintaan atau pertanyaan dengan halus: "saya ingin …, ". [cheerful] Rumusnya: たいんですが、. [warm] Contoh: 市役所に行きたいんですが、道を教えてくれませんか. Artinya, Saya mau ke balai kota, bisa tolong tunjukkan jalannya? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-132** · KKる と、～ · ~23.5 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Banyak yang keliru soal KK る と、. Kamu juga? [cheerful] Artinya, Kalau X, Y. [cheerful] と setelah bentuk kamus = "kalau …, pasti, otomatis …". [cheerful] Rumusnya: KK る と、. [warm] Contoh: この道をまっすぐ行くと、右に銀行があります. Artinya, Kalau jalan lurus di jalan ini, di kanan ada bank. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [upbeat] Banyak yang keliru soal る と、. Kamu juga? [cheerful] Artinya, Kalau X, Y. [cheerful] と setelah bentuk kamus = "kalau …, pasti, otomatis …". [cheerful] Rumusnya: kata kerja る と、. [warm] Contoh: この道をまっすぐ行くと、右に銀行があります. Artinya, Kalau jalan lurus di jalan ini, di kanan ada bank. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-133** · ～か、～（間接疑問[かんせつぎもん]） · ~22.8 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Hayo, masih ingat arti pola "Tolong beri tahu stasiunnya ada di mana."? [cheerful] Artinya, Tolong beri tahu stasiunnya ada di mana. [cheerful] Pertanyaan bisa disisipkan di dalam kalimat lain. [cheerful] Rumusnya: か、. [warm] Contoh: 駅がどこにあるか、教えてください. Artinya, Tolong beri tahu stasiunnya ada di mana. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-134** · KKて、KKて、～ · ~23.9 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Biar nggak salah lagi, dengerin KK て、KK て、 ini. [cheerful] Artinya, X lalu Y lalu Z. [cheerful] Bentuk て bisa menyambung beberapa kegiatan berurutan. [cheerful] Rumusnya: KK て、KK て、. [warm] Contoh: 駅を出て、信号を渡って、右に曲がりました. Artinya, Saya keluar stasiun, menyeberang di lampu merah, lalu belok kanan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-134** · KKて、KKて、～ · ~24.3 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Biar nggak salah lagi, dengerin て、 て、 ini. [cheerful] Artinya, X lalu Y lalu Z. [cheerful] Bentuk て bisa menyambung beberapa kegiatan berurutan. [cheerful] Rumusnya: kata kerja て、kata kerja て、. [warm] Contoh: 駅を出て、信号を渡って、右に曲がりました. Artinya, Saya keluar stasiun, menyeberang di lampu merah, lalu belok kanan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-135** · ～ので、～ · ~20.0 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
 > Eleven: [energetic] Ada yang tahu bedanya ので、 sama pola mirip lainnya? [cheerful] Artinya, Karena X. [cheerful] ので = "karena". [cheerful] Rumusnya: な lalu ので、. [warm] Contoh: この店は安いので、学生に人気があります. Artinya, Karena murah, restoran ini populer di kalangan pelajar. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -424,32 +424,32 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-136** · ～のは ～です · ~24.9 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Bunpou hari ini: のは です. Simak ya! [cheerful] Artinya, Yang X adalah Y. [cheerful] Pola のはです menyorot satu bagian kalimat sebagai jawaban inti: "yang …, adalah …". [cheerful] Rumusnya: な lalu のは lalu です. [warm] Contoh: この店でいちばんおいしいのは、焼き鳥です. Artinya, Yang paling enak di restoran ini adalah yakitori. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-137** · KB なら／KKる なら · ~23.9 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Pernah dengar pola "Kalau X" tapi nggak yakin pakainya? [cheerful] Artinya, Kalau X. [cheerful] なら = "kalau soal, kalau memang …". [cheerful] Rumusnya: kata benda なら, KK る なら. [warm] Contoh: どこで食べる?焼肉なら、駅前の店がおすすめだよ. Artinya, Makan di mana? Kalau yakiniku, rekomendasiku tempat depan stasiun. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-137** · KB なら／KKる なら · ~24.3 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
+> Eleven: [excited] Pernah dengar pola "Kalau X" tapi nggak yakin pakainya? [cheerful] Artinya, Kalau X. [cheerful] なら = "kalau soal, kalau memang …". [cheerful] Rumusnya: kata benda なら, kata kerja る なら. [warm] Contoh: どこで食べる?焼肉なら、駅前の店がおすすめだよ. Artinya, Makan di mana? Kalau yakiniku, rekomendasiku tempat depan stasiun. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-138** · KKないで KK · ~21.1 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Bocoran materi: KK ないで sering dipakai orang Jepang. [cheerful] Artinya, Melakukan X tanpa Y. [cheerful] ないで = "tanpa …" atau "alih-alih …". [cheerful] Rumusnya: KK ないで kata kerja. [warm] Contoh: わさびを入れないで、すしを注文しました. Artinya, Saya memesan sushi tanpa wasabi. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [cheerful] Bocoran materi: ないで sering dipakai orang Jepang. [cheerful] Artinya, Melakukan X tanpa Y. [cheerful] ないで = "tanpa …" atau "alih-alih …". [cheerful] Rumusnya: kata kerja ないで kata kerja. [warm] Contoh: わさびを入れないで、すしを注文しました. Artinya, Saya memesan sushi tanpa wasabi. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-139** · KB は どうですか · ~23.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
 > Eleven: [energetic] Nih, jurus kilat buat は どうですか. [cheerful] Artinya, Kalau X bagaimana? [cheerful] はどうですか dipakai untuk mengusulkan atau menanyakan pendapat tentang suatu pilihan. [cheerful] Rumusnya: は lalu どうですか. [warm] Contoh: 晩ご飯、何がいい?お好み焼きはどうですか. Artinya, Makan malam enaknya apa? Bagaimana kalau okonomiyaki? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-140** · KKて います · ~26.6 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Kalau ketemu KK て います di soal, jangan panik. [cheerful] Artinya, Sedang X atau sudah Y atau rutin Z. [cheerful] ている punya dua fungsi utama: kegiatan yang sedang berlangsung, keadaan hasil suatu perubahan yang masih bertahan. [cheerful] Rumusnya: います. [warm] Contoh: 佐藤さんは、今、倉庫で荷物を運んでいます. Artinya, Sato-san sekarang sedang mengangkut barang di gudang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-140** · KKて います · ~26.2 dtk · nada hook: [upbeat] riang, ringan, antusias
+> Eleven: [upbeat] Kalau ketemu て います di soal, jangan panik. [cheerful] Artinya, Sedang X atau sudah Y atau rutin Z. [cheerful] ている punya dua fungsi utama: kegiatan yang sedang berlangsung, keadaan hasil suatu perubahan yang masih bertahan. [cheerful] Rumusnya: います. [warm] Contoh: 佐藤さんは、今、倉庫で荷物を運んでいます. Artinya, Sato-san sekarang sedang mengangkut barang di gudang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-141** · KKて から、～ · ~20.5 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Pola kecil, dampak besar: KK て から、. [cheerful] Artinya, Setelah X, baru Y. [cheerful] てから = "setelah …, baru …". [cheerful] Rumusnya: KK て から、. [warm] Contoh: 手を洗ってから、工場に入ってください. Artinya, Cuci tangan dulu, baru masuk ke pabrik. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [excited] Pola kecil, dampak besar: て から、. [cheerful] Artinya, Setelah X, baru Y. [cheerful] てから = "setelah …, baru …". [cheerful] Rumusnya: kata kerja て から、. [warm] Contoh: 手を洗ってから、工場に入ってください. Artinya, Cuci tangan dulu, baru masuk ke pabrik. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-142** · KKて あります · ~20.8 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Siapa bilang KK て あります susah? Dengerin dulu. [cheerful] Artinya, Sudah di-X. [cheerful] てある menyatakan keadaan yang sengaja disiapkan seseorang. [cheerful] Rumusnya: KK て あります. [warm] Contoh: 机の上に、マニュアルが置いてあります. Artinya, Di atas meja sudah ditaruh buku manual. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+> Eleven: [cheerful] Siapa bilang て あります susah? Dengerin dulu. [cheerful] Artinya, Sudah di-X. [cheerful] てある menyatakan keadaan yang sengaja disiapkan seseorang. [cheerful] Rumusnya: kata kerja て あります. [warm] Contoh: 机の上に、マニュアルが置いてあります. Artinya, Di atas meja sudah ditaruh buku manual. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-143** · KKて いきます · ~24.4 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Catat nih! KK て いきます wajib kamu kuasai. [cheerful] Artinya, Pergi dengan X atau akan terus Y. [cheerful] ていく = gerak atau perubahan menjauh dari pembicara, ke masa depan: "pergi sambil …", "akan terus …". [cheerful] Rumusnya: いきます. [warm] Contoh: 明日は、お弁当を持っていきます. Artinya, Besok saya bawa bekal. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-143** · KKて いきます · ~24.0 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Catat nih! て いきます wajib kamu kuasai. [cheerful] Artinya, Pergi dengan X atau akan terus Y. [cheerful] ていく = gerak atau perubahan menjauh dari pembicara, ke masa depan: "pergi sambil …", "akan terus …". [cheerful] Rumusnya: いきます. [warm] Contoh: 明日は、お弁当を持っていきます. Artinya, Besok saya bawa bekal. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-144** · KKて きます · ~24.7 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Ngobrol sama orang Jepang? Pola KK て きます bakal kepakai. [cheerful] Artinya, Pergi X lalu kembali atau datang dengan Y. [cheerful] てくる = gerak atau perubahan mendekat ke pembicara, sampai sekarang: "datang sambil …", "mulai …". [cheerful] Rumusnya: きます. [warm] Contoh: ちょっと、倉庫に行ってきます. Artinya, Saya ke gudang sebentar, ya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-144** · KKて きます · ~24.3 dtk · nada hook: [upbeat] riang, ringan, antusias
+> Eleven: [upbeat] Ngobrol sama orang Jepang? Pola て きます bakal kepakai. [cheerful] Artinya, Pergi X lalu kembali atau datang dengan Y. [cheerful] てくる = gerak atau perubahan mendekat ke pembicara, sampai sekarang: "datang sambil …", "mulai …". [cheerful] Rumusnya: きます. [warm] Contoh: ちょっと、倉庫に行ってきます. Artinya, Saya ke gudang sebentar, ya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-145** · KKる と いいです（よ） · ~22.2 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Salah satu pola favorit penguji: pola "Sebaiknya X loh". [cheerful] Artinya, Sebaiknya X loh. [cheerful] Untuk memberi saran ringan: "sebaiknya … saja, enak lho". [cheerful] Rumusnya: と lalu いいです. [warm] Contoh: 肩がこったときは、ストレッチをするといいですよ. Artinya, Kalau bahu kaku, sebaiknya peregangan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-145** · KKる と いいです（よ） · ~22.0 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
+> Eleven: [excited] Salah satu pola favorit penguji: る と いいです. [cheerful] Artinya, Sebaiknya X loh. [cheerful] Untuk memberi saran ringan: "sebaiknya … saja, enak lho". [cheerful] Rumusnya: と lalu いいです. [warm] Contoh: 肩がこったときは、ストレッチをするといいですよ. Artinya, Kalau bahu kaku, sebaiknya peregangan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-146** · ～た ほうが いいです／～ない ほうが いいです · ~21.8 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Yuk bedah pola "Lebih baik X" dalam sekali napas. [cheerful] Artinya, Lebih baik X. [cheerful] ほうがいい = saran yang lebih kuat: "lebih baik …". [cheerful] Rumusnya: ほうがいいです. [warm] Contoh: 毎日、少し運動したほうがいいです. Artinya, Lebih baik olahraga sedikit setiap hari. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -469,14 +469,14 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-151** · KB に よって · ~20.9 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
 > Eleven: [energetic] Satu hal yang harus kamu tahu tentang に よって. [cheerful] Artinya, Tergantung X. [cheerful] によって = "tergantung …" atau "oleh …". [cheerful] Rumusnya: によって lalu ちがいます. [warm] Contoh: 祭りの日は、町によって違います. Artinya, Tanggal festivalnya berbeda-beda tergantung kotanya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-152** · KB に よって KKられました · ~28.4 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Biasanya orang lupa soal pola "Dibuat atau didirikan oleh X". Kita ingat-ingat lagi. [cheerful] Artinya, Dibuat atau didirikan oleh X. [cheerful] Untuk karya, penemuan, atau bangunan, pelaku pasif ditandai によって, bukan に. [cheerful] Rumusnya: kata benda に よって KK られました. [warm] Contoh: このお寺は、有名なお坊さんによって建てられました. Artinya, Kuil ini dibangun oleh seorang biksu terkenal. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-152** · KB に よって KKられました · ~28.2 dtk · nada hook: [upbeat] riang, ringan, antusias
+> Eleven: [upbeat] Biasanya orang lupa soal に よって られました. Kita ingat-ingat lagi. [cheerful] Artinya, Dibuat atau didirikan oleh X. [cheerful] Untuk karya, penemuan, atau bangunan, pelaku pasif ditandai によって, bukan に. [cheerful] Rumusnya: kata benda に よって kata kerja られました. [warm] Contoh: このお寺は、有名なお坊さんによって建てられました. Artinya, Kuil ini dibangun oleh seorang biksu terkenal. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-153** · 意向形[いこうけい] · ~22.9 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Ayo naik level bareng 意向形. [cheerful] Artinya, Bentuk ajakan santai. [cheerful] Bentuk kehendak = versi biasa dari ましょう: "ayo …" atau "mau …". [cheerful] Rumusnya: 意向形. [warm] Contoh: 5年後、いっしょに国で店を開こう. Artinya, Lima tahun lagi, ayo buka toko bareng di kampung. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-154** · KKよう と 思[おも]っています · ~26.8 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Dengar baik-baik, ini penting: pola "Berencana atau berniat X". [cheerful] Artinya, Berencana atau berniat X. [cheerful] ようと思っています = rencana yang sudah dipikirkan beberapa waktu: "saya berniat …". [cheerful] Rumusnya: と lalu 思っています. [warm] Contoh: 将来、国で日本語の先生になろうと思っています. Artinya, Ke depannya saya berniat jadi guru bahasa Jepang di negara saya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-154** · KKよう と 思[おも]っています · ~26.7 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Dengar baik-baik, ini penting: よう と 思っています. [cheerful] Artinya, Berencana atau berniat X. [cheerful] ようと思っています = rencana yang sudah dipikirkan beberapa waktu: "saya berniat …". [cheerful] Rumusnya: と lalu 思っています. [warm] Contoh: 将来、国で日本語の先生になろうと思っています. Artinya, Ke depannya saya berniat jadi guru bahasa Jepang di negara saya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-155** · KKる／KKない つもりです · ~20.8 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
 > Eleven: [energetic] pola "Berencana X" lagi, pola "Berencana X" lagi? Tenang, ini penjelasan singkatnya. [cheerful] Artinya, Berencana X. [cheerful] つもり = niat yang sudah mantap. [cheerful] Rumusnya: つもりです. [warm] Contoh: 5年後に、結婚するつもりです. Artinya, Saya berencana menikah lima tahun lagi. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -487,20 +487,20 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-157** · ～と 思[おも]います · ~24.3 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Sering salah baca soal? Mungkin gara-gara と 思います. [cheerful] Artinya, Saya pikir atau menurut saya X. [cheerful] と思います dipakai untuk menyampaikan pendapat atau dugaan. [cheerful] Rumusnya: と lalu 思います. [warm] Contoh: 日本での経験は、国で役に立つと思います. Artinya, Menurut saya pengalaman di Jepang akan berguna di negara saya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-158** · KKます＋そうです · ~21.6 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Gimana cara pakai KK ます そうです dengan benar? Ini jawabannya. [cheerful] Artinya, Sepertinya akan X. [cheerful] そうです setelah bentuk ます tanpa ます = "kelihatannya akan …" berdasarkan apa yang dilihat. [cheerful] Rumusnya: そうです. [warm] Contoh: 機械が止まりそうです. Artinya, Sepertinya mesinnya akan berhenti. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-158** · KKます＋そうです · ~21.2 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Gimana cara pakai ます そうです dengan benar? Ini jawabannya. [cheerful] Artinya, Sepertinya akan X. [cheerful] そうです setelah bentuk ます tanpa ます = "kelihatannya akan …" berdasarkan apa yang dilihat. [cheerful] Rumusnya: そうです. [warm] Contoh: 機械が止まりそうです. Artinya, Sepertinya mesinnya akan berhenti. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-159** · KKて／KB で、(akibat) · ~22.8 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Hafal rumusnya, ketemu soalnya langsung jawab: pola "Karena X, Y". [cheerful] Artinya, Karena X, Y. [cheerful] Bentuk て, で menyatakan sebab yang menimbulkan akibat yang tidak bisa dikendalikan. [cheerful] Rumusnya: KK て, kata benda で、. [warm] Contoh: 停電で、機械が止まりました. Artinya, Karena listrik padam, mesinnya berhenti. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-159** · KKて／KB で、(akibat) · ~23.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Hafal rumusnya, ketemu soalnya langsung jawab: pola "Karena X, Y". [cheerful] Artinya, Karena X, Y. [cheerful] Bentuk て, で menyatakan sebab yang menimbulkan akibat yang tidak bisa dikendalikan. [cheerful] Rumusnya: kata kerja て, kata benda で、. [warm] Contoh: 停電で、機械が止まりました. Artinya, Karena listrik padam, mesinnya berhenti. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-160** · Jawaban untuk pertanyaan negatif · ~26.8 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Perhatian! Pola pola "はい／いいえ terbalik" bakal keluar lagi. [cheerful] Artinya, はい／いいえ terbalik. [cheerful] Jawaban untuk pertanyaan negatif dalam bahasa Jepang mengikuti "apakah tebakan penanya benar". [cheerful] Rumusnya: ないんですか jadi はい、ないです. [warm] Contoh: 電源、入っていないですか。はい、入っていません. Artinya, Listriknya belum nyala? Iya, belum nyala. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-161** · KKた まま · ~22.5 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Waktunya belajar KK た まま, simpel kok. [cheerful] Artinya, Masih dalam keadaan X. [cheerful] たまま = "dalam keadaan masih …": keadaan yang seharusnya berubah, tapi dibiarkan. [cheerful] Rumusnya: の lalu まま. [warm] Contoh: 電気をつけたまま、帰ってしまいました. Artinya, Saya pulang dengan lampu masih menyala. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-161** · KKた まま · ~22.1 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
+> Eleven: [excited] Waktunya belajar た まま, simpel kok. [cheerful] Artinya, Masih dalam keadaan X. [cheerful] たまま = "dalam keadaan masih …": keadaan yang seharusnya berubah, tapi dibiarkan. [cheerful] Rumusnya: の lalu まま. [warm] Contoh: 電気をつけたまま、帰ってしまいました. Artinya, Saya pulang dengan lampu masih menyala. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-162** · KKて いました · ~23.4 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Mau jawab soal lebih cepat? Pahami KK て いました dulu. [cheerful] Artinya, Dulu X. [cheerful] ていました = ている dalam bentuk lampau: kegiatan yang sedang berlangsung atau keadaan di masa lalu. [cheerful] Rumusnya: いました. [warm] Contoh: さっきまで、機械は動いていました. Artinya, Sampai tadi mesinnya masih jalan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-162** · KKて いました · ~23.0 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Mau jawab soal lebih cepat? Pahami て いました dulu. [cheerful] Artinya, Dulu X. [cheerful] ていました = ている dalam bentuk lampau: kegiatan yang sedang berlangsung atau keadaan di masa lalu. [cheerful] Rumusnya: いました. [warm] Contoh: さっきまで、機械は動いていました. Artinya, Sampai tadi mesinnya masih jalan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-163** · ～そうです（伝聞[でんぶん]） · ~24.9 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
 > Eleven: [energetic] Ini jebakan klasik di soal: そうです. [cheerful] Artinya, Katanya atau dengar-dengar X. [cheerful] そうです setelah bentuk biasa = "katanya …", menyampaikan informasi yang didengar atau dibaca. [cheerful] Rumusnya: によると、 lalu そうです. [warm] Contoh: 母の話では、ジャカルタは今とても暑いそうです. Artinya, Kata ibu, Jakarta sekarang panas sekali. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -511,14 +511,14 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-165** · 「～」と／って 聞[き]きました · ~25.5 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Jujur, kamu sering ketuker pola "Saya dengar X", kan? [cheerful] Artinya, Saya dengar X. [cheerful] Untuk menyampaikan pertanyaan yang pernah kita dengar: "dia bertanya …". [cheerful] Rumusnya: に lalu 「」と lalu 聞きました. [warm] Contoh: 友だちから、地元に新しいモールができたと聞きました. Artinya, Saya dengar dari teman, di kampung ada mal baru. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-166** · KBに「～」と 伝[つた]えてください · ~24.4 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Dalam hitungan detik, kamu akan paham KB に「」と 伝えてください. [cheerful] Artinya, Tolong sampaikan ke X bahwa Y. [cheerful] Untuk menitip pesan kepada seseorang. [cheerful] Rumusnya: に lalu 「」と lalu 伝えてください. [warm] Contoh: お母さんに「おめでとう」と伝えてください. Artinya, Tolong sampaikan "selamat" ke ibumu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-166** · KBに「～」と 伝[つた]えてください · ~24.0 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Dalam hitungan detik, kamu akan paham に「」と 伝えてください. [cheerful] Artinya, Tolong sampaikan ke X bahwa Y. [cheerful] Untuk menitip pesan kepada seseorang. [cheerful] Rumusnya: に lalu 「」と lalu 伝えてください. [warm] Contoh: お母さんに「おめでとう」と伝えてください. Artinya, Tolong sampaikan "selamat" ke ibumu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-167** · KKた ばかりです · ~23.5 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Mulai hari ini, KK た ばかりです bukan musuh lagi. [cheerful] Artinya, Baru X. [cheerful] たばかり = "baru saja …", dari sudut pandang pembicara, waktunya bisa beberapa hari atau bulan. [cheerful] Rumusnya: ばかりです. [warm] Contoh: 姉は、先月結婚したばかりです. Artinya, Kakak perempuan saya baru menikah bulan lalu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-167** · KKた ばかりです · ~23.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Mulai hari ini, た ばかりです bukan musuh lagi. [cheerful] Artinya, Baru X. [cheerful] たばかり = "baru saja …", dari sudut pandang pembicara, waktunya bisa beberapa hari atau bulan. [cheerful] Rumusnya: ばかりです. [warm] Contoh: 姉は、先月結婚したばかりです. Artinya, Kakak perempuan saya baru menikah bulan lalu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-168** · KKて＋から＋durasi＋に なります · ~24.6 dtk · nada hook: [upbeat] riang, ringan, antusias
-> Eleven: [upbeat] Contoh nyata dulu ya, baru teorinya: pola "Sudah X sejak Y". [cheerful] Artinya, Sudah X sejak Y. [cheerful] Untuk menyebut sudah berapa lama sejak suatu kejadian. [cheerful] Rumusnya: KK て lalu から lalu durasi lalu に なります. [warm] Contoh: 国を出てから、2年になります. Artinya, Sudah dua tahun sejak saya meninggalkan negara saya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-168** · KKて＋から＋durasi＋に なります · ~25.0 dtk · nada hook: [upbeat] riang, ringan, antusias
+> Eleven: [upbeat] Contoh nyata dulu ya, baru teorinya: pola "Sudah X sejak Y". [cheerful] Artinya, Sudah X sejak Y. [cheerful] Untuk menyebut sudah berapa lama sejak suatu kejadian. [cheerful] Rumusnya: kata kerja て lalu から lalu durasi lalu に なります. [warm] Contoh: 国を出てから、2年になります. Artinya, Sudah dua tahun sejak saya meninggalkan negara saya. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-169** · 命令形[めいれいけい]／禁止形[きんしけい] · ~20.3 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Kalimat Jepang terdengar natural berkat pola "Bentuk perintah kasar atau larangan kasar". [cheerful] Artinya, Bentuk perintah kasar atau larangan kasar. [cheerful] Bentuk perintah dan larangan terdengar kasar. [cheerful] Rumusnya: 命令形, 禁止形. [warm] Contoh: 机の下に入れ! Artinya, Masuk ke bawah meja! [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -532,8 +532,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-172** · KKる／KKない ように、～ · ~21.2 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Kamu belajar pola "Agar X" dengan cara yang salah? Cek dulu. [cheerful] Artinya, Agar X. [cheerful] ように di sini = "supaya …". [cheerful] Rumusnya: ように、. [warm] Contoh: 家具が倒れないように、壁に固定します. Artinya, Agar perabot tidak roboh, saya mengikatnya ke dinding. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-173** · 疑問詞[ぎもんし]＋KKたら いいですか · ~26.2 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
-> Eleven: [excited] Ini bukan hafalan biasa, ini pola "Sebaiknya X apa atau di mana atau bagaimana?". [cheerful] Artinya, Sebaiknya X apa atau di mana atau bagaimana? [cheerful] Untuk minta saran: "sebaiknya saya … bagaimana, apa, ke mana?". [cheerful] Rumusnya: ら lalu いいですか. [warm] Contoh: 地震のとき、どこに逃げたらいいですか. Artinya, Saat gempa, sebaiknya lari ke mana? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-173** · 疑問詞[ぎもんし]＋KKたら いいですか · ~24.7 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
+> Eleven: [excited] Ini bukan hafalan biasa, ini 疑問詞 たら いいですか. [cheerful] Artinya, Sebaiknya X apa atau di mana atau bagaimana? [cheerful] Untuk minta saran: "sebaiknya saya … bagaimana, apa, ke mana?". [cheerful] Rumusnya: ら lalu いいですか. [warm] Contoh: 地震のとき、どこに逃げたらいいですか. Artinya, Saat gempa, sebaiknya lari ke mana? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-174** · 可能形[かのうけい] · ~17.6 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Bagi yang lagi siap-siap ujian, 可能形 nih. [cheerful] Artinya, Bentuk bisa. [cheerful] Bentuk potensial = "bisa …". [cheerful] Rumusnya: 可能形. [warm] Contoh: 漢字が300字ぐらい読めます. Artinya, Saya bisa membaca sekitar 300 kanji. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -607,11 +607,11 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-197** · 可能形＋なくて 残念[ざんねん]です · ~25.3 dtk · nada hook: [excited] semangat tinggi, naik di kata pola
 > Eleven: [excited] Bunpou hari ini: 可能形 なくて 残念です. Simak ya! [cheerful] Artinya, Sayang sekali tidak bisa X. [cheerful] Untuk mengungkapkan rasa sayang, kecewa karena tidak bisa melakukan sesuatu. [cheerful] Rumusnya: 可能形 lalu なくて 残念です. [warm] Contoh: 忙しくて、お花見に行けなくて残念です. Artinya, Sayang sekali karena sibuk, saya tidak bisa ikut hanami. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-198** · KKたり して · ~24.0 dtk · nada hook: [cheerful] ceria, senyum terdengar
-> Eleven: [cheerful] Pernah dengar KK たり して tapi nggak yakin pakainya? [cheerful] Artinya, X dan lain-lain. [cheerful] たりして dipakai untuk menyebut contoh kegiatan di tengah kalimat, lalu kalimat dilanjutkan. [cheerful] Rumusnya: り lalu して、. [warm] Contoh: 電気をこまめに消したりして、節電しています. Artinya, Saya hemat listrik, misalnya dengan rajin mematikan lampu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-198** · KKたり して · ~23.6 dtk · nada hook: [cheerful] ceria, senyum terdengar
+> Eleven: [cheerful] Pernah dengar たり して tapi nggak yakin pakainya? [cheerful] Artinya, X dan lain-lain. [cheerful] たりして dipakai untuk menyebut contoh kegiatan di tengah kalimat, lalu kalimat dilanjutkan. [cheerful] Rumusnya: り lalu して、. [warm] Contoh: 電気をこまめに消したりして、節電しています. Artinya, Saya hemat listrik, misalnya dengan rajin mematikan lampu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-199** · KKて KK · ~24.0 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Bocoran materi: pola "Melakukan X dengan Y" sering dipakai orang Jepang. [cheerful] Artinya, Melakukan X dengan Y. [cheerful] Bentuk て juga bisa menyatakan cara melakukan kegiatan berikutnya: "dengan …". [cheerful] Rumusnya: KK て kata kerja. [warm] Contoh: ペットボトルは、ラベルをはがして捨てます. Artinya, Botol plastik dibuang dengan melepas labelnya dulu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-199** · KKて KK · ~24.4 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Bocoran materi: pola "Melakukan X dengan Y" sering dipakai orang Jepang. [cheerful] Artinya, Melakukan X dengan Y. [cheerful] Bentuk て juga bisa menyatakan cara melakukan kegiatan berikutnya: "dengan …". [cheerful] Rumusnya: kata kerja て kata kerja. [warm] Contoh: ペットボトルは、ラベルをはがして捨てます. Artinya, Botol plastik dibuang dengan melepas labelnya dulu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-200** · ～ところ · ~19.8 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Nih, jurus kilat buat ところ. [cheerful] Artinya, Tempat X. [cheerful] ところ menunjukkan tahap kegiatan: akan, sedang, baru selesai. [cheerful] Rumusnya: ところです. [warm] Contoh: ここは、粗大ごみを出すところです. Artinya, Di sini tempat mengeluarkan sampah berukuran besar. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -622,8 +622,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-202** · ～前[まえ]に · ~16.8 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Pola kecil, dampak besar: 前に. [cheerful] Artinya, Sebelum X. [cheerful] 前に = "sebelum …". [cheerful] Rumusnya: まえに、. [warm] Contoh: 出かける前に、エアコンを消します. Artinya, Sebelum pergi, saya matikan AC. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-203** · 疑問詞＋KKば いいですか · ~23.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Siapa bilang pola "Seharusnya X apa atau bagaimana?" susah? Dengerin dulu. [cheerful] Artinya, Seharusnya X apa atau bagaimana? [cheerful] Minta saran dengan bentuk ば: "sebaiknya saya … bagaimana?". [cheerful] Rumusnya: いいですか. [warm] Contoh: 古い電池は、どこに捨てればいいですか. Artinya, Baterai bekas sebaiknya dibuang di mana? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-203** · 疑問詞＋KKば いいですか · ~22.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Siapa bilang 疑問詞 ば いいですか susah? Dengerin dulu. [cheerful] Artinya, Seharusnya X apa atau bagaimana? [cheerful] Minta saran dengan bentuk ば: "sebaiknya saya … bagaimana?". [cheerful] Rumusnya: いいですか. [warm] Contoh: 古い電池は、どこに捨てればいいですか. Artinya, Baterai bekas sebaiknya dibuang di mana? [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-204** · Kata sambung そして・それで・それに・それから · ~32.3 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Catat nih! Kata sambung そして・それで・それに・それから wajib kamu kuasai. [cheerful] Artinya, Kemudian atau oleh karena itu atau selain itu atau setelah itu. [cheerful] Kata sambung membantu cerita lebih runtut: そして, それで, それに, それから. [cheerful] Rumusnya: そして, それで, それに, それから、. [warm] Contoh: この案は安いです。それに、すぐにできます. Artinya, Usulan ini murah. Selain itu, bisa segera dilakukan. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
@@ -634,8 +634,8 @@ Satu take per naskah; teks yang dikirim ke ElevenLabs = baris `Eleven`.
 **jft-206** · ～が、～／～けど、～ · ~21.3 dtk · nada hook: [cheerful] ceria, senyum terdengar
 > Eleven: [cheerful] Salah satu pola favorit penguji: pola "X, tetapi Y". [cheerful] Artinya, X, tetapi Y. [cheerful] が, けど = "tetapi". [cheerful] Rumusnya: が、, けど、. [warm] Contoh: いい案だと思いますが、少し時間がかかります. Artinya, Menurut saya usulan yang bagus, tapi butuh sedikit waktu. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
-**jft-207** · KKる のが KS／KKる のを KK · ~25.2 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
-> Eleven: [energetic] Yuk bedah pola "itu X atau lupa melakukan Y" dalam sekali napas. [cheerful] Artinya, itu X atau lupa melakukan Y. [cheerful] の mengubah kegiatan jadi kata benda. [cheerful] Rumusnya: KK る のが kata sifat, KK る のを kata kerja. [warm] Contoh: みんなの前で意見を言うのが苦手です. Artinya, Saya tidak pandai menyampaikan pendapat di depan semua orang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
+**jft-207** · KKる のが KS／KKる のを KK · ~26.0 dtk · nada hook: [energetic] cepat, bertenaga, seperti MC
+> Eleven: [energetic] Yuk bedah pola "itu X atau lupa melakukan Y" dalam sekali napas. [cheerful] Artinya, itu X atau lupa melakukan Y. [cheerful] の mengubah kegiatan jadi kata benda. [cheerful] Rumusnya: kata kerja る のが kata sifat, kata kerja る のを kata kerja. [warm] Contoh: みんなの前で意見を言うのが苦手です. Artinya, Saya tidak pandai menyampaikan pendapat di depan semua orang. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!
 
 **jft-208** · KB で KK · ~20.9 dtk · nada hook: [upbeat] riang, ringan, antusias
 > Eleven: [upbeat] Eits, jangan lewatin pola "Dengan X" ini. [cheerful] Artinya, Dengan X. [cheerful] で bisa menunjukkan alat, bahan, cara, atau bahasa yang dipakai. [cheerful] Rumusnya: kata benda で kata kerja. [warm] Contoh: 会議の結果は、メールで送ります. Artinya, Hasil rapat akan saya kirim lewat email. [excited] Mau latihan soalnya? Demo gratis ada di bio. Shirose Nihongo, belajar jadi gampang!

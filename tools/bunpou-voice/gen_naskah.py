@@ -83,7 +83,7 @@ def clean(s):
     s = re.sub(r'（[^）]*）|\([^)]*\)', '', s)    # buang keterangan kurung
     s = s.replace('【', '').replace('】', '').replace('：', ', ').replace('→', ' jadi ')
     s = re.sub(r'\bKS\b', 'kata sifat', s); s = re.sub(r'\bKSい\b', 'kata sifat i', s); s = re.sub(r'\bKSな\b', 'kata sifat na', s)
-    s = re.sub(r'\bKB\d?\b', 'kata benda', s); s = re.sub(r'\bKK\b', 'kata kerja', s)
+    s = re.sub(r'KB\d?', 'kata benda', s); s = re.sub(r'KK', 'kata kerja', s)
     s = re.sub(r'\s*[＋+]\s*', ' lalu ', s).replace('／', ', ').replace('/', ', ')
     s = re.sub(r'^(lalu\s+)+|(\s+lalu)+$', '', s.strip())
     s = re.sub(r'\s*(,\s*)+', ', ', s)
