@@ -87,6 +87,9 @@ def clean(s):
     s = re.sub(r'\s*[＋+]\s*', ' lalu ', s).replace('／', ', ').replace('/', ', ')
     s = re.sub(r'^(lalu\s+)+|(\s+lalu)+$', '', s.strip())
     s = re.sub(r'\s*(,\s*)+', ', ', s)
+    s = re.sub(r'([A-Za-z])([\u3040-\u30ff\u4e00-\u9fff])', r'\1 \2', s)
+    s = re.sub(r'([\u3040-\u30ff\u4e00-\u9fff])([A-Za-z])', r'\1 \2', s)
+    s = re.sub(r'\s+,', ',', s)
     return re.sub(r'\s+', ' ', s).strip(' ・,;。')
 
 def first_sentence(s):
@@ -116,19 +119,20 @@ def build(it, i, tag):
     pola = clean(it['pola']) or clean(it['kata'])
     hook = HOOKS[i % len(HOOKS)].format(p=pola)
     arti = short_arti(it['arti'])
+    if re.search(r'kata benda|kata kerja|kata sifat', arti): arti = ''
     penj = first_sentence(it['penjelasan'])
     rum = clean(it['rumus'][0]) if it.get('rumus') else ''
     cj = clean(it['contoh']); ac = clean(it['arti_contoh'])
     parts = {
         'hook': hook,
-        'inti': f"Artinya, {endp(arti)} {endp(penj)}",
+        'inti': (f"Artinya, {endp(arti)} " if arti else "") + endp(penj),
         'rumus': f"Rumusnya: {endp(rum)}" if good_rumus(rum) else '',
         'contoh': f"Contoh: {endp(cj)} Artinya, {endp(ac)}",
         'outro': OUTRO,
     }
     def join(p): return ' '.join(x for x in [p['hook'], p['inti'], p['rumus'], p['contoh'], p['outro']] if x)
     if est_sec(join(parts)) > MAX_SEC: parts['rumus'] = ''
-    if est_sec(join(parts)) > MAX_SEC: parts['inti'] = f"Artinya, {endp(arti)}"
+    if est_sec(join(parts)) > MAX_SEC: parts['inti'] = f"Artinya, {endp(arti)}" if arti else endp(penj)
     text = join(parts)
     ht = HOOK_TONES[i % len(HOOK_TONES)]
     tagged = ' '.join(x for x in [ht[0] + ' ' + parts['hook'], TONE_INTI[0] + ' ' + parts['inti'],
