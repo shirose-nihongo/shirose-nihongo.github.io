@@ -6,8 +6,8 @@
    chibiSvg() (kepala besar) tetap dipakai untuk profil leaderboard.
    Dipakai bersama oleh Hafalan, Matching, Pilihan Ganda, JLPT, JFT, SSW. API: window.Chibi
    ======================================================================== */
-import { renderCharacter, DEFAULT_EQUIPPED, SKIN_TONES, AURAS, SAYAP, CATALOG } from "./character.js?v=20261205b";
-import { PET } from "./character-pet.js";
+import { renderCharacter, DEFAULT_EQUIPPED, SKIN_TONES, AURAS, SAYAP, CATALOG } from "./character.js?v=20261208a";
+import { PET } from "./character-pet.js?v=20261119u";
 
 let _src = () => ({});
 export const setSource = (fn) => { _src = fn; };
@@ -241,11 +241,13 @@ function startLife() {
   const weak = (() => { try { const n = navigator; return (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) || (n.connection && n.connection.saveData); } catch (e) { return false; } })();
   // layar sentuh/HP (banyak HP melapor 8 core, jadi deteksi 'lemah' tidak cukup) → karakter diam di lantai, tanpa loop per frame
   const touchy = (() => { try { return matchMedia("(pointer: coarse)").matches || window.innerWidth < 820; } catch (e) { return false; } })();
-  const calm = reduce() || weak || touchy;
+  // pilihan manual dari menu Ganti tema: "1" = selalu jalan/terbang, "0" = selalu diam, kosong = otomatis
+  const pref = (() => { try { return localStorage.getItem("shirose-chibi-move"); } catch (e) { return null; } })();
+  const calm = pref === "1" ? false : pref === "0" ? true : (reduce() || weak || touchy);
 
   // mode diam: bekukan animasi SMIL di SVG chibi (jalan di main thread tiap frame) — termasuk SVG baru setelah ganti ekspresi
   if (calm) {
-    const frz = () => { if (!C) return; C.el.querySelectorAll("svg").forEach((v) => { try { if (!v.animationsPaused()) { v.setCurrentTime(0.04); v.pauseAnimations(); } } catch (e) {} }); };
+    const frz = () => { if (!C) return; C.el.querySelectorAll("svg").forEach((v) => { try { v.__frozen = 1; if (!v.animationsPaused()) { v.setCurrentTime(0.04); v.pauseAnimations(); } } catch (e) {} }); };
     frz(); C.mo = new MutationObserver(frz); C.mo.observe(C.el, { childList: true, subtree: true });
   }
 

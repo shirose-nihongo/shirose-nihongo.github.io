@@ -22,10 +22,10 @@
 
 /* ---------- langit & awan ---------- */
 .sw-sky{position:absolute; inset:-6px; border-radius:26px; overflow:hidden; z-index:0; background:linear-gradient(180deg,#14224f 0%,#2a4c9a 38%,#6aa3e6 72%,#bfe0ff 100%); opacity:.96;}
-.sw-cloud{position:absolute; left:-30%; height:26px; width:90px; background:#fff; border-radius:99px; opacity:.55; filter:blur(.4px); animation:swCloud 60s linear infinite;}
+.sw-cloud{position:absolute; left:0; will-change:transform; height:26px; width:90px; background:#fff; border-radius:99px; opacity:.55; filter:blur(.4px); animation:swCloud 60s linear infinite;}
 .sw-cloud:before,.sw-cloud:after{content:""; position:absolute; background:#fff; border-radius:50%;} .sw-cloud:before{width:42px; height:42px; left:12px; top:-20px;} .sw-cloud:after{width:30px; height:30px; left:46px; top:-12px;}
-.sw-cloud.c1{top:12%; animation-duration:70s;} .sw-cloud.c2{top:44%; animation-duration:95s; animation-delay:-30s; transform:scale(.8);} .sw-cloud.c3{top:72%; animation-duration:80s; animation-delay:-55s; transform:scale(1.2); opacity:.4;}
-@keyframes swCloud{from{left:-30%} to{left:112%}}
+.sw-cloud.c1{top:12%; animation-duration:70s;} .sw-cloud.c2{top:44%; animation-duration:95s; animation-delay:-30s; scale:.8;} .sw-cloud.c3{top:72%; animation-duration:80s; animation-delay:-55s; scale:1.2; opacity:.4;}
+@keyframes swCloud{from{transform:translateX(-140px)} to{transform:translateX(calc(100vw + 20px))}}   /* transform (GPU), bukan left: tidak memicu layout tiap frame */
 
 /* ---------- hub pulau ---------- */
 .sw-hub{overflow:hidden; border-radius:24px; padding:12px 12px 24px; min-height:78vh;}
@@ -445,3 +445,12 @@ body.bk-focus .sw-book-top{top:0!important}
 /* iOS/Safari: content-visibility:auto membuat halaman buku berkedip saat dibuka/di-scroll */
 @supports (-webkit-touch-callout:none){.bk-pgw,#bk-scroll.bk-zoomed .bk-pgw{content-visibility:visible !important}}
 @media (hover:none){.bk-pgw{content-visibility:visible !important}.bk-pgw img{will-change:auto}}
+
+/* tombol melayang "Aa" dipindah ke menu Pengaturan / Font di topbar */
+#sw-aa{display:none!important}
+
+/* Mode GESER: halaman berjajar ke samping, geser bebas tanpa tombol berikutnya (scroll-snap) */
+#bk-scroll.bk-h{flex-direction:row; align-items:flex-start; justify-content:flex-start; gap:10px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain}
+#bk-scroll.bk-h .bk-pgw{flex:0 0 100%; width:100%; max-width:none; scroll-snap-align:start; margin-inline:0}
+#bk-scroll.bk-h.bk-zoomed{scroll-snap-type:none}
+#bk-scroll.bk-h.bk-zoomed .bk-pgw{flex:0 0 calc(100% * var(--bkz,1)); width:calc(100% * var(--bkz,1)); max-width:none}

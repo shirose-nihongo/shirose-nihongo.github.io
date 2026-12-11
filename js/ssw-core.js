@@ -125,18 +125,19 @@ export async function loadBidang(force = false) {
 }
 export const bidangBySlug = async (slug) => (await loadBidang()).find(b => b.slug === slug) || null;
 
-/** Manifest + semua bab + kosakata + kuis untuk satu bidang. */
-const _pack = {};
+/** Manifest + semua bab + kosakata untuk satu bidang. Kuis (quiz.json, file terbesar ±0,5 MB/bidang)
+ *  TIDAK ikut: dimuat terpisah oleh loadQuiz() hanya saat halaman Bab/Kuis dibuka. Sampai itu pack.quiz kosong. */
+const _pack = {}, _quiz = {};
 export async function loadPack(slug) {
   if (_pack[slug]) return _pack[slug];
   _pack[slug] = (async () => {
     const base = `./data/ssw/${slug}`;
     const idx = await getJSON(`${base}/index.json`);
     const opt = (f, fb) => f ? getJSON(`${base}/${f}`).catch(() => fb) : Promise.resolve(fb);
-    const [babs, vocab, quiz, figsR, kanji, bunpouR] = await Promise.all([
+    const quiz = { bab: {}, full: [], _belum: true };   // diisi loadQuiz()
+    const [babs, vocab, figsR, kanji, bunpouR] = await Promise.all([
       Promise.all(idx.bab.map(b => getJSON(`${base}/${b.file}`))),
       opt(idx.vocab || "vocab.json", []),
-      opt(idx.quiz || "quiz.json", { bab: {}, full: [] }),
       opt(idx.figs, { figs: [] }),
       opt(idx.kanji, null),
       opt(idx.bunpou, null),
@@ -147,6 +148,14 @@ export async function loadPack(slug) {
     return { slug, idx, chapters, vocab: vocab.items || vocab, quiz, figs, kanji, bunpou };
   })();
   try { return await _pack[slug]; } catch (e) { delete _pack[slug]; throw e; }
+}
+/** Muat kuis bidang (sekali), lalu tempel ke pack.quiz. Gagal → pack.quiz tetap kosong, halaman tetap jalan. */
+export async function loadQuiz(slug) {
+  const pack = await loadPack(slug);
+  if (!_quiz[slug]) _quiz[slug] = getJSON(`./data/ssw/${slug}/${pack.idx.quiz || "quiz.json"}`)
+    .then(q => { pack.quiz = q || { bab: {}, full: [] }; return pack; })
+    .catch(() => { delete _quiz[slug]; pack.quiz = { bab: {}, full: [] }; return pack; });
+  return _quiz[slug];
 }
 
 /** Status bab yang berlaku: konfigurasi guru > bawaan "published". */

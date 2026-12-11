@@ -1,4 +1,6 @@
 /* Service worker: network-first, cache fallback */
+// v669 — JS & data program lazy (Kana, Kaiwa, SSW, JFT, Mensetsu, Profil) TIDAK di-precache lagi: diunduh saat programnya dibuka
+//        (lalu otomatis masuk cache lewat handler fetch). Sebelumnya ±1 MB ikut terunduh di latar belakang saat pertama buka web.
 // v629 — JFT-Basic satu jalur kurikulum 50 bab (data/*-ir0.json, data/jft/tema.json); slide & audio buku sumber tidak ditayangkan.
 // v596 — Kaiwa 会話 (js/kaiwa.js, css/kaiwa.css, data/kaiwa/kaiwa.json + kaiwa-ssw.json): percakapan bergambar, umum dan SSW (terpisah).
 // v620 — merge main + Kaiwa SSW 60 adegan (teks) untuk penginapan, peternakan, perikanan, truk, logistik, penerbangan.
@@ -25,7 +27,8 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v665";
+const CACHE = "shirose-nihongo-v671";
+const FBC = "shirose-firebase-sdk-v1";   // SDK Firebase (URL bernomor versi, tidak berubah) — cache-first
 const AUDIO = "shirose-audio-v2";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
 const CORE = [
@@ -39,7 +42,6 @@ const CORE = [
   "./js/mobile-bar.js",
   "./js/perf.js",
   "./js/landing-stats.js",
-  "./teacher.html",
   "./manifest.webmanifest",
   "./css/logo.css",
   "./icon-192.png",
@@ -61,50 +63,41 @@ const CORE = [
   "./js/demo.js",
   "./js/jlpt-center.js",
   "./css/jlpt-center.css",
-  "./js/writer.js",
-  "./js/kana-center.js",
   "./css/kana-center.css",
-  "./js/kaiwa.js",
   "./css/kaiwa.css",
-  "./data/kaiwa/kaiwa.json",
-  "./data/kaiwa/kaiwa-ssw.json",
-  "./data/kana.json",
-  "./data/kana-baca.json",
-  "./data/kana-strokes.json",
-  "./js/ssw.js",
-  "./js/jft.js",
-  "./js/jft-adegan.js?v=20261129h",
-  "./js/jft-istilah.js?v=20261212a",
   "./js/login-reward.js",
   "./js/character-pet.js", "./js/character-set.js",
   "./cloudflare/gacha-core.js",
   "./cloudflare/gacha-items.js",
   "./css/jft.css",
-  "./data/jft/tryout.json",
-  "./data/jft/isi.json",
   "./css/themes.css",
   "./js/themes.js",
   "./js/ssw-core.js",
-  "./js/siswa-hub.js",
-  "./js/ssw-art.js",
   "./css/ssw.css",
-  "./js/mensetsu.js",
-  "./js/mensetsu-engine.js", "./js/mensetsu-flash.js", "./js/mensetsu-prep.js", "./js/mensetsu-furi-skrip.js",
   "./css/mensetsu.css",
-  "./data/mensetsu/index.json",
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(()=>{}));
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO && k !== KVG).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO && k !== KVG && k !== FBC).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   // Fungsi AI Mensetsu: selalu jaringan, jangan pernah di-cache.
   if (u.pathname.startsWith("/.netlify/functions/")) return;
+  // SDK Firebase (gstatic, URL ber-versi 10.x.x): cache-first → kunjungan berikutnya tidak mengunduh ±500 KB lagi
+  if (u.hostname === "www.gstatic.com" && /\/firebasejs\/\d+\.\d+\.\d+\//.test(u.pathname) && e.request.method === "GET") {
+    e.respondWith(caches.open(FBC).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()).catch(()=>{}); return r; }))));
+    return;
+  }
+  // JS/CSS lokal ber-versi (?v=...): isi tidak berubah untuk URL yang sama → cache-first (instan), simpan bila belum ada
+  if (u.origin === location.origin && e.request.method === "GET" && /[?&]v=/.test(u.search) && /\.(js|css)$/i.test(u.pathname)) {
+    e.respondWith(caches.open(CACHE).then(c => c.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()).catch(()=>{}); return r; }))));
+    return;
+  }
   // Don't cache firebase or external APIs
   if (u.hostname.includes("firebase") || u.hostname.includes("googleapis") || u.hostname.includes("gstatic")) return;
   // Goresan KanjiVG (CDN): cache-first — file SVG ini tidak pernah berubah untuk commit yang sama.

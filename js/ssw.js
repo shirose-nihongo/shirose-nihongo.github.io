@@ -13,8 +13,8 @@
  * ===================================================================== */
 import {
   initSswCore, esc, rich, plain, spoken, shuffle, seeded, isGuru, loadBidang, bidangBySlug, loadPack, getProgress, touch, flush, logAct,
-  babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
-} from "./ssw-core.js?v=20261212a";
+  babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, loadQuiz, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
+} from "./ssw-core.js?v=20261210q";
 import { islandSVG, buildingSVG, bldFor } from "./ssw-art.js?v=20261118k";
 
 
@@ -44,12 +44,10 @@ function applyPrefs() {
   if (!onSsw()) { const sh = document.getElementById("sw-prefs"); if (sh) sh.hidden = true; }
 }
 function ensurePrefsUI() {
-  if (document.getElementById("sw-aa")) return;
-  const fab = document.createElement("button");
-  fab.id = "sw-aa"; fab.type = "button"; fab.setAttribute("aria-label", "Pengaturan tampilan"); fab.innerHTML = "Aa";
-  fab.onclick = () => window.SSW.prefs();
+  if (document.getElementById("sw-prefs")) return;
+  const old = document.getElementById("sw-aa"); if (old) old.remove();   // tombol Aa melayang sudah dihapus (dibuka lewat menu Pengaturan/Font)
   const sh = document.createElement("div"); sh.id = "sw-prefs"; sh.hidden = true;
-  document.body.append(fab, sh);
+  document.body.append(sh);
   window.addEventListener("hashchange", applyPrefs);
 }
 const applyRuby = () => { document.body.classList.toggle("sw-noruby", !ruby()); applyPrefs(); };
@@ -61,6 +59,25 @@ let PDIMS = null;   // ukuran halaman buku (assets/ssw/page-dims.json) → tingg
 const loadPageDims = async () => { if (PDIMS) return PDIMS; try { PDIMS = await (await fetch("./assets/ssw/page-dims.json?v=1")).json(); } catch (e) { PDIMS = {}; } return PDIMS; };
 const pageAR = (slug, lang, n) => { const d = PDIMS && PDIMS[`${BK[slug]?.dir || slug}/${BK[slug]?.one || lang}`]; if (!d) return ""; const x = d.x && d.x[n]; return `aspect-ratio:${x ? x[0] : d.w}/${x ? x[1] : d.h}`; };
 const pageFile = (slug, lang, n) => `./assets/ssw/${BK[slug]?.dir || slug}/${BK[slug]?.one || lang}/p${String(n).padStart(2, "0")}.webp`;
+
+/* Halaman buku jangan terlambat muncul: setelah buku terbuka, unduh halaman lain DI LATAR BELAKANG, dari yang terdekat ke halaman
+   yang sedang dibaca (maks 2 unduhan sekaligus, berhenti kalau pindah buku/keluar). Tidak memblokir tampilan, hemat saat HP sibuk. */
+let _warmId = 0;
+function warmBook(slug, lang, pg, total) {
+  const id = ++_warmId;
+  try { const cn = navigator.connection || {}; if (cn.saveData) return; } catch (e) {}
+  const order = []; for (let d = 1; d < total; d++) { if (pg + d < total) order.push(pg + d); if (pg - d >= 0 && d <= 4) order.push(pg - d); }
+  let i = 0, run = 0;
+  const next = () => {
+    if (id !== _warmId || !document.querySelector(".sw-book")) return;
+    while (run < 2 && i < order.length) {
+      const im = new Image(); im.decoding = "async"; try { im.fetchPriority = "low"; } catch (e) {}
+      run++; im.onload = im.onerror = () => { run--; setTimeout(next, 60); };
+      im.src = pageFile(slug, lang, order[i++] + 1);
+    }
+  };
+  next();
+}
 const AUDIO_LEVEL = { "building-cleaning": "ssw-bc" };
 let CUR = "building-cleaning";   // bidang yang sedang dibuka (dipakai jembatan hafalan)
 window.__sswSlug = () => CUR;
@@ -82,14 +99,14 @@ const msgPage = (emoji, title, text, back = "route('ssw')") => wrap(`
 
 const noAccess = () => msgPage("🔒", "Akses SSW belum dibuka", "Guru belum membuka akses SSW untuk akunmu. Hubungi gurumu. Progres belajarmu tetap tersimpan.", "route('pilih-level')");
 /** Cek akses bidang. Konfigurasi dibaca dari Firestore (dilindungi rules), bukan sekadar menyembunyikan tombol. */
-async function gate(slug) {
+async function gate(slug, perluKuis) {
   if (!sswAllowed()) return { err: noAccess() };
   const [, b] = await Promise.all([loadKelasAkses(), bidangBySlug(slug)]);
   if (!b) return { err: msgPage("🧭", "Bidang tidak ditemukan", "Bidang SSW ini belum terdaftar.") };
   if (!sswAllowed(slug)) return { err: msgPage("🔒", `Akses ${esc(b.nama)} belum dibuka`, "Guru belum membuka bidang ini untuk akun atau kelasmu. Hubungi gurumu. Progres belajarmu tetap tersimpan.") };
   if (!b.aktif && !isGuru()) return { err: msgPage("🔒", `${esc(b.nama)} belum tersedia`, "Materi bidang ini sedang ditutup guru atau belum dibuka. Progres belajarmu tidak hilang dan tetap tersimpan.") };
   let pack;
-  try { pack = await loadPack(slug); }
+  try { pack = perluKuis ? await loadQuiz(slug) : await loadPack(slug); }
   catch (e) { return { err: msgPage("🚧", `${esc(b.nama)} belum tersedia`, "Materi untuk bidang ini belum diunggah.") }; }
   BK[slug] = { dir: pack.idx.assets || slug, one: pack.idx.book || null }; CUR = slug;
   const P = await getProgress(slug);
@@ -216,7 +233,7 @@ async function renderPeta([slug]) {
 /* ============================== PENGANTAR BAB ============================== */
 async function renderBab([slug, babId]) {
   applyRuby();
-  const g = await gate(slug); if (g.err) return g.err;
+  const g = await gate(slug, true); if (g.err) return g.err;
   const { b, pack, P } = g;
   let c = pack.chapters.find(x => x.id === babId);
   if (!c) return msgPage("🧭", "Bab tidak ditemukan", "Bab ini tidak ada.", `route('ssw-peta/${slug}')`);
@@ -310,6 +327,8 @@ window.__swLangFloat = (slug, subId, mode, lang, book) => {
   window.__swLfOff = () => clearInterval(iv);
   upd();
 };
+/* Panel "Latihan soal subbab" — butuh kuis; kalau kuis belum diunduh, diisi setelah loadQuiz selesai (halaman baca tidak menunggu). */
+function latihanSub(pack, P, slug, c, s) { const qs = (pack.quiz.bab?.[c.id] || []).filter(q => q.id === s.id + "-q" || q.id === s.id + "-q2"); return qs.length ? `<div class="sw-panel"><h2>📝 Latihan soal subbab ini</h2>${qs.map((sq, i) => `<p class="sw-muted">${qs.length > 1 ? `<b>Paket ${i + 1}</b> · ` : ""}${sq.items.length} soal dengan kunci jawaban dan pembahasan${P.quiz[sq.id] ? ` · skor terbaik ${P.quiz[sq.id].best}%` : ""}.</p><div class="sw-actions left"><button class="btn" onclick="route('ssw-kuis/${slug}/${sq.id}')">Kerjakan ${qs.length > 1 ? "paket " + (i + 1) : "latihan"} ›</button></div>`).join("")}</div>` : ""; }
 async function renderBaca([slug, subId, mode, lang]) {
   const g = await gate(slug); if (g.err) return g.err;
   const { b, pack, P } = g;
@@ -320,6 +339,7 @@ async function renderBaca([slug, subId, mode, lang]) {
   if (idx < 0) return _dm() ? msgPage("🔒", "Subbab terkunci (Demo)", window.DEMO.MSG, `ssw-peta/${slug}`) : msgPage("🧭", "Subbab tidak ditemukan", "Subbab ini tidak ada atau belum dipublikasikan.", `route('ssw-peta/${slug}')`);
   if (_dm() && !subOpen(pack, subId)) return msgPage("🔒", "Subbab terkunci (Demo)", window.DEMO.MSG, `ssw-peta/${slug}`);
   const { c, s } = flat[idx], prev = flat[idx - 1], next = flat[idx + 1];
+  if (pack.quiz._belum) loadQuiz(slug).then(pk => { const isi = (n) => { const el = document.getElementById("sw-latsub"); if (el && el.dataset.sub === s.id) el.innerHTML = latihanSub(pk, P, slug, c, s); else if (n) setTimeout(() => isi(n - 1), 250); }; isi(8); }).catch(() => {});
   const link = (x) => `SSW.go('${slug}','${x.s.id}')`;
   P.last = { route: `ssw-baca/${slug}/${subId}/${mode}/${lang}`, label: `BAB ${c.no} · ${plain(L(s.title, "id"))}`, t: Date.now() };
   touch(slug);
@@ -345,8 +365,7 @@ async function renderBaca([slug, subId, mode, lang]) {
         <div class="sw-seg sm"><button class="${mode === "lengkap" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/lengkap/${lang}')">Lengkap</button><button class="${mode === "ringkas" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/ringkas/${lang}')">Ringkas</button></div>
         <div class="sw-seg sm"><button class="${lang === "jp" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/${mode}/jp')">日本語</button><button class="${lang === "id" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/${mode}/id')">ID</button></div>
         <button class="sw-chip" onclick="SSW.toggleRuby()">${ruby() ? "ふりがな ON" : "ふりがな OFF"}</button>
-        <button class="sw-chip" onclick="SSW.pref('size',-10)" aria-label="Perkecil tulisan">A−</button><button class="sw-chip" onclick="SSW.pref('size',10)" aria-label="Perbesar tulisan">A＋</button>
-        <button class="sw-chip" onclick="route('ssw-kosa/${slug}/${c.id}')">📚 Kosakata</button>
+                <button class="sw-chip" onclick="route('ssw-kosa/${slug}/${c.id}')">📚 Kosakata</button>
         <button class="sw-chip" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 Hafalan</button>
         <button class="sw-chip" onclick="route('ssw-bab/${slug}/${c.id}')">☰ Daftar isi</button>
       </div>
@@ -366,7 +385,7 @@ async function renderBaca([slug, subId, mode, lang]) {
     ${words.length ? `<div class="sw-panel"><h2>📚 Kosakata subbab ini (${words.length})</h2>
       <details class="sw-vdet" open><summary>Ketuk kata untuk arti & bacaan</summary><div class="sw-vchips">${words.map(v => `<button class="sw-vc" onclick="SSW.vsheet('${slug}','${v.id}')"><span class="jp">${esc(v.kata)}</span><small>${esc(v.arti)}</small></button>`).join("")}</div></details>
       <div class="sw-actions left"><button class="btn" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 Hafalkan kosakata ini</button><button class="btn ghost" onclick="route('ssw-kosa/${slug}/${c.id}')">Buka bank kosakata</button></div></div>` : ""}
-    ${(() => { const qs = (pack.quiz.bab?.[c.id] || []).filter(q => q.id === s.id + "-q" || q.id === s.id + "-q2"); return qs.length ? `<div class="sw-panel"><h2>📝 Latihan soal subbab ini</h2>${qs.map((sq, i) => `<p class="sw-muted">${qs.length > 1 ? `<b>Paket ${i + 1}</b> · ` : ""}${sq.items.length} soal dengan kunci jawaban dan pembahasan${P.quiz[sq.id] ? ` · skor terbaik ${P.quiz[sq.id].best}%` : ""}.</p><div class="sw-actions left"><button class="btn" onclick="route('ssw-kuis/${slug}/${sq.id}')">Kerjakan ${qs.length > 1 ? "paket " + (i + 1) : "latihan"} ›</button></div>`).join("")}</div>` : ""; })()}
+    <div id="sw-latsub" data-sub="${s.id}">${pack.quiz._belum ? "" : latihanSub(pack, P, slug, c, s)}</div>
     <div class="sw-nav">
       ${prev ? `<button class="btn ghost" onclick="${link(prev)}">‹ ${plain(L(prev.s.title, "id")).slice(0, 26)}</button>` : `<button class="btn ghost" onclick="route('ssw-bab/${slug}/${c.id}')">‹ Pengantar bab</button>`}
       ${next ? `<button class="btn" onclick="SSW.finish('${slug}','${s.id}','${next.s.id}')">Selesai & lanjut ›</button>` : `<button class="btn" onclick="SSW.finish('${slug}','${s.id}',null)">Selesai bab ✓</button>`}
@@ -376,7 +395,7 @@ async function renderBaca([slug, subId, mode, lang]) {
 /* ============================== BUKU INTERAKTIF ============================== */
 const BOOK = { zoom: 1 };
 window.addEventListener("hashchange", () => { if (document.body.classList.contains("bk-focus") && !/ssw-buku/.test(location.hash)) window.SSW.bookFocus(false); });
-const bookMode = () => { try { return localStorage.getItem("shirose-ssw-bookmode") === "page" ? "page" : "scroll"; } catch (e) { return "scroll"; } };
+const bookMode = () => { try { const m = localStorage.getItem("shirose-ssw-bookmode"); return m === "h" || m === "page" ? "h" : "scroll"; } catch (e) { return "scroll"; } };   // "h" = geser ke samping tanpa batas
 async function renderBuku([slug, lang, page]) {
   const g = await gate(slug); if (g.err) return g.err;
   if (_dm()) return msgPage("🔒", "Buku interaktif terkunci (Demo)", window.DEMO.MSG, `ssw-peta/${slug}`);
@@ -390,16 +409,17 @@ async function renderBuku([slug, lang, page]) {
   const other = lang === "jp" ? "id" : "jp";
   const chips = flatSubs(b, pack).map(({ c, s }) => `<button class="sw-chip ${pg >= spages(s, lang)[0] && pg <= spages(s, lang)[1] ? "on" : ""}" onclick="SSW.bookTo(${spages(s, lang)[0]})">${c.no}.${s.no}</button>`).join("");
   setTimeout(() => window.SSW.bookInit(slug, lang, pg, total), 0);
+  setTimeout(() => warmBook(slug, lang, pg, total), 400);
   return `<div class="sw-book">
     <div class="sw-book-top">
       <button class="sw-back" onclick="goBack()">← Kembali</button>
       <div class="sw-seg sm"><button class="${lang === "jp" ? "on" : ""}" onclick="SSW.bookLang('jp')">日本語</button><button class="${lang === "id" ? "on" : ""}" onclick="SSW.bookLang('id')">ID</button></div>
-      <div class="sw-seg sm" title="Cara membaca buku"><button class="${mode === "page" ? "on" : ""}" onclick="SSW.bookMode('page')">📖 Geser</button><button class="${mode === "scroll" ? "on" : ""}" onclick="SSW.bookMode('scroll')">📜 Scroll</button></div>
+      <div class="sw-seg sm" title="Cara membaca buku"><button class="${mode === "h" ? "on" : ""}" onclick="SSW.bookMode('h')">📖 Geser</button><button class="${mode === "scroll" ? "on" : ""}" onclick="SSW.bookMode('scroll')">📜 Scroll</button></div>
       <button type="button" class="sw-focus-btn" onclick="SSW.bookFocus()" title="Sembunyikan bar atas, Aa, zoom &amp; tombol melayang" aria-label="Mode fokus baca">⛶ Fokus</button>
       <span class="sw-pg">Hal. <b id="bk-n">${pg}</b> / ${total - 1}</span>
     </div>
     <div class="sw-book-chips">${chips}</div>
-    ${mode === "scroll" ? `<div class="sw-book-scroll" id="bk-scroll">${Array.from({ length: total }, (_, n) => `<div class="bk-pgw" data-p="${n}" style="${pageAR(slug, lang, n + 1)}"><img loading="lazy" decoding="async" alt="Halaman ${n}" src="${pageFile(slug, lang, n + 1)}" draggable="false"><span class="bk-pgno">${n}</span></div>`).join("")}</div>
+    ${mode !== "page" ? `<div class="sw-book-scroll ${mode === "h" ? "bk-h" : ""}" id="bk-scroll">${Array.from({ length: total }, (_, n) => `<div class="bk-pgw" data-p="${n}" style="${pageAR(slug, lang, n + 1)}"><img loading="lazy" decoding="async" alt="Halaman ${n}" src="${pageFile(slug, lang, n + 1)}" draggable="false"><span class="bk-pgno">${n}</span></div>`).join("")}</div>
     <div class="sw-book-nav"><button class="btn ghost" onclick="SSW.bookGo(-1)">‹</button>
       <input id="bk-range" type="range" min="0" max="${total - 1}" value="${pg}" aria-label="Halaman" oninput="SSW.bookJump(this.value)">
       <button class="btn" onclick="SSW.bookGo(1)">›</button></div>` : `<div class="sw-book-stage" id="bk-stage"><span class="sw-zhint">🔍 Cubit / Ctrl+scroll untuk zoom · ketuk 2×</span><img id="bk-img" style="${pageAR(slug, lang, pg + 1)}" alt="Halaman ${pg}" src="${pageFile(slug, lang, pg + 1)}" draggable="false"></div>
@@ -552,7 +572,7 @@ function qImage(slug, lang, im) {
 }
 async function renderKuis([slug, quizId]) {
   applyRuby();
-  const g = await gate(slug); if (g.err) return g.err;
+  const g = await gate(slug, true); if (g.err) return g.err;
   const { b, pack, P } = g;
   const chs = visibleChapters(b, pack);
   const full = fullQuizzes(pack);
@@ -1003,6 +1023,15 @@ const SSW = window.SSW = {
     const sc = document.getElementById("bk-scroll");
     if (sc) {   // mode SCROLL: semua halaman berurutan ke bawah
       const wr = [...sc.querySelectorAll(".bk-pgw")];
+      if (sc.classList.contains("bk-h")) {   // mode GESER: halaman berjajar ke samping, digeser bebas tanpa tombol berikutnya
+        const curH = () => Math.max(0, Math.min(wr.length - 1, Math.round(sc.scrollLeft / Math.max(1, wr[0].getBoundingClientRect().width + 10))));
+        let rafH = 0;
+        sc.onscroll = () => { if (rafH) return; rafH = requestAnimationFrame(() => { rafH = 0; const k = curH(); if (k !== BOOK.pg) { BOOK.pg = k; const el = document.getElementById("bk-n"); if (el) el.textContent = k; const r = document.getElementById("bk-range"); if (r) r.value = k; } }); };
+        const goH = () => { const w = wr[0].getBoundingClientRect().width + 10; sc.style.scrollSnapType = "none"; sc.scrollLeft = pg * w; requestAnimationFrame(() => { sc.style.scrollSnapType = ""; }); };
+        goH(); setTimeout(goH, 350);
+        window.onkeydown = (e) => { if (!document.getElementById("bk-scroll")) { window.onkeydown = null; return; } if (SSW.bookPanKey && SSW.bookPanKey(e)) return; if (e.key === "ArrowRight") SSW.bookGo(1); if (e.key === "ArrowLeft") SSW.bookGo(-1); };
+        return;
+      }
       const cur = () => { const y = window.innerHeight * 0.4; let k = 0; for (let i = 0; i < wr.length; i++) { const r = wr[i].getBoundingClientRect(); if (r.top <= y) k = i; else break; } return k; };
       let raf = 0;
       const upd = () => { raf = 0; if (!document.getElementById("bk-scroll")) { window.removeEventListener("scroll", onS, true); return; } const k = cur(); if (k !== BOOK.pg) { BOOK.pg = k; const el = document.getElementById("bk-n"); if (el) el.textContent = k; const r = document.getElementById("bk-range"); if (r) r.value = k; } };
@@ -1131,13 +1160,13 @@ const SSW = window.SSW = {
   bookGo(d) { const n = Math.max(0, Math.min(BOOK.total - 1, BOOK.pg + d)); if (n !== BOOK.pg) SSW.bookTo(n); },
   bookTo(n) {
     const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`);
-    if (t) { BOOK.pg = n; const el = document.getElementById("bk-n"); if (el) el.textContent = n; const r = document.getElementById("bk-range"); if (r) r.value = n; t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (t) { BOOK.pg = n; const el = document.getElementById("bk-n"); if (el) el.textContent = n; const r = document.getElementById("bk-range"); if (r) r.value = n; t.scrollIntoView(t.parentElement.classList.contains("bk-h") ? { behavior: "smooth", block: "nearest", inline: "start" } : { behavior: "smooth", block: "start" }); }
     else { [n + 1, n + 2].forEach(p => { if (p >= 0 && p < BOOK.total) { const im = new Image(); im.decoding = "async"; im.src = pageFile(BOOK.slug, BOOK.lang, p + 1); } }); route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`); }
   },
   bookLang(l) { route(`ssw-buku/${BOOK.slug}/${l}/${BOOK.pg}`); },
   bookMode(m) { try { localStorage.setItem("shirose-ssw-bookmode", m); } catch (e) {} route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${BOOK.pg}`); },
   bookJump(v) { const n = parseInt(v, 10);
-    if (document.getElementById("bk-scroll")) { const el = document.getElementById("bk-n"); if (el) el.textContent = n; const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`); if (t) { BOOK.pg = n; t.scrollIntoView({ block: "start" }); } return; } const el = document.getElementById("bk-n"); if (el) el.textContent = n; clearTimeout(BOOK._t); BOOK._t = setTimeout(() => route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`), 350); },
+    if (document.getElementById("bk-scroll")) { const el = document.getElementById("bk-n"); if (el) el.textContent = n; const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`); if (t) { BOOK.pg = n; t.scrollIntoView(t.parentElement.classList.contains("bk-h") ? { block: "nearest", inline: "start" } : { block: "start" }); } return; } const el = document.getElementById("bk-n"); if (el) el.textContent = n; clearTimeout(BOOK._t); BOOK._t = setTimeout(() => route(`ssw-buku/${BOOK.slug}/${BOOK.lang}/${n}`), 350); },
   /* --- kosakata --- */
   vChip(el) {
     const g = el.dataset.g, vf = (window.__swVF = window.__swVF || {}); vf[g] = el.dataset.v;
