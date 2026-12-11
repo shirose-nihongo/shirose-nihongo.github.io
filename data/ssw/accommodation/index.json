@@ -3,9 +3,9 @@
  "nama": "Accommodation (Penginapan)",
  "jp": "宿泊",
  "pages": {
-  "id": 53
+  "id": 53,
+  "jp": 53
  },
- "book": "id",
  "bab": [
   {
    "id": "bab1",
