@@ -1,6 +1,6 @@
 // Penyaji file dari bucket R2 (binding "MEDIA") dengan path SAMA seperti di repo.
-// Dipakai oleh Cloudflare Pages Functions: functions/audio/[[path]].js dan functions/assets/ssw/[[path]].js
-// Jadi URL di kode (audio/..., assets/ssw/...) tidak perlu diubah sama sekali.
+// Dipakai oleh Cloudflare Pages Functions: functions/audio/[[path]].js
+// Jadi URL di kode (audio/...) tidak perlu diubah sama sekali.
 
 const MIME = {
   mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", m4a: "audio/mp4",

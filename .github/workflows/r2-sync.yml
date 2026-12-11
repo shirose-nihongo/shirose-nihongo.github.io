@@ -1,6 +1,6 @@
 name: Sinkron media ke Cloudflare R2
 
-# audio/ dan assets/ssw/ disajikan dari R2 (bucket shirose-media) lewat Pages Functions.
+# audio/ disajikan dari R2 (bucket shirose-media) lewat Pages Functions.
 # Hanya file baru/berubah yang dikirim (aws s3 sync). TIDAK memakai --delete: file di R2 tidak pernah terhapus otomatis.
 #
 # Secret yang harus diisi di GitHub (Settings -> Secrets and variables -> Actions):
@@ -10,7 +10,6 @@ on:
     branches: [main]
     paths:
       - "audio/**"
-      - "assets/ssw/**"
       - ".github/workflows/r2-sync.yml"
   # push oleh GITHUB_TOKEN (workflow voice-pack) tidak memicu workflow lain, jadi dengarkan selesainya.
   workflow_run:
@@ -42,5 +41,3 @@ jobs:
           [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ] && [ -n "${{ secrets.R2_ACCOUNT_ID }}" ] || { echo "Secret R2 belum diisi"; exit 1; }
       - name: Sync audio/
         run: aws s3 sync audio "s3://$BUCKET/audio" --endpoint-url "$ENDPOINT" --size-only --only-show-errors
-      - name: Sync assets/ssw/
-        run: aws s3 sync assets/ssw "s3://$BUCKET/assets/ssw" --endpoint-url "$ENDPOINT" --size-only --only-show-errors
