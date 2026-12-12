@@ -187,7 +187,7 @@ function kanjiHtml(B, u) {
     const k = B.kanji[c];
     return `<div class="b1-k" role="button" tabindex="0" onclick="B1.kd('${c}',${u.u})" onkeydown="if(event.key==='Enter')B1.kd('${c}',${u.u})"><div class="h"><span class="no">${i + 1}</span><span class="ch">${esc(c)}</span><span class="a">${esc(k.a)}</span></div>
       <div class="on"><b>ON</b> ${esc(k.on || "-")} <b>KUN</b> ${esc(k.kun || "-")}</div>
-      <img class="st" loading="lazy" alt="Urutan goresan ${esc(c)}" src="${kanjiImg(c)}">
+      <img class="st" loading="lazy" alt="Urutan goresan ${esc(c)}" src="${kanjiImg(c)}" onload="B1.stSize(this)">
       <div class="ex">${k.ex.map(w => `<div><span class="w${w[3] ? " jf" : ""}">${esc(w[0])}</span> <span class="r">${esc(w[1])}</span> <span class="m">${esc(w[2])}</span></div>`).join("")}</div></div>`;
   }).join("")}</div>`;
 }
@@ -230,7 +230,7 @@ function showKanji(c) {
   const B = _book, k = B.kanji[c], no = 300000 + Object.keys(B.kanji).indexOf(c), kana = (k.kun || k.on || "").split(/[、,\s]/)[0] || "";
   openModal(`<div class="big">${esc(c)}</div><div class="am">${esc(k.a)}</div>
     <div class="rd"><div><span>Onyomi</span>${esc(k.on || "-")}</div><div><span>Kunyomi</span>${esc(k.kun || "-")}</div></div>
-    <img class="st" alt="Urutan goresan ${esc(c)}" src="${kanjiImg(c)}">
+    <img class="st" alt="Urutan goresan ${esc(c)}" src="${kanjiImg(c)}" onload="B1.stSize(this)">
     <details class="kd-kw"><summary>📖 <b>Kosakata dengan Kanji ini</b> <small>(${k.ex.length}) · klik untuk buka</small></summary><div class="ex">${k.ex.map(w => `<div><span class="w">${esc(w[0])}</span> <span class="r">${esc(w[1])}</span> <span class="m">${esc(w[2])}</span></div>`).join("")}</div></details>
     <div class="bt hf"><button class="btn gold" onclick="B1.hafEx('${qs(c)}','flashcard')">🃏 Flashcard kosakata Kanji ini</button><button class="btn ghost" onclick="B1.hafEx('${qs(c)}','multiple')">✅ Pilihan ganda</button></div>
     <div class="bt"><button class="btn" data-say="${qs(c)}" data-role="kanji" onclick="window.SV&&SV.btn(this)">🔊 Dengar</button>
@@ -252,6 +252,14 @@ function showWord(w) {
       <button class="btn gold" onclick='window.rangkumCepat&&rangkumCepat({jp:${JSON.stringify(clean)},kana:${JSON.stringify(kana)},arti:${JSON.stringify(w.arti)}},"JFT Bab ${w.unit.b}")'>➕ Rangkuman</button></div>`+HAF(w.unit.u, "kosakata", w.no), "w", _wi + 1, _wl.length);
 }
 window.B1 = {
+  /* Semua strip goresan memakai ukuran kotak yang SAMA (gambar asli ukurannya beda-beda: kanji sedikit goresan diperbesar). */
+  stSize(img) {
+    const W = img.naturalWidth, H = img.naturalHeight; if (!W || !H) return;
+    const cell = W >= 650 ? W / 7 : H * 0.97;          // lebar satu kotak di gambar asli
+    const box = img.parentElement ? img.parentElement.clientWidth : 0;
+    const target = Math.max(40, Math.min(img.closest(".kd") ? 96 : 84, box ? Math.floor((box - 4) / 7) : 84));
+    img.style.width = Math.round(W * target / cell) + "px"; img.style.maxWidth = "100%"; img.style.height = "auto";
+  },
   tab(t) { _tab = t; if (window._curPath) route(window._curPath); },
   kd(c, uid) {
     const B = _book; if (!B || !B.kanji[c]) return;
