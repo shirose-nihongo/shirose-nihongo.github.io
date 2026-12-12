@@ -123,7 +123,7 @@ async function renderPulau() {
     ${pulauGrid(B, dn)}
     <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit
       <span class="b1-lg"><i style="background:#2a3270"></i>belum <i style="background:#3fb5e6"></i>sebagian <i style="background:#2e9e5b"></i>selesai</span></div>
-    <p class="b1-note">Ketuk logo bab di pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
+    <p class="b1-note">Ketuk pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
   </div>`;
 }
 
