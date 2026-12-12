@@ -94,10 +94,12 @@ function subIslandHtml(b, dn) {
   return `<div class="b1-stage"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
 }
 /* ---------- Hafalan (memakai mesin hafalan lama: flashcard, cocokkan, pilihan ganda) ---------- */
+const THEME = { 1: ["#1c3d3a", "#2b5d55", "#8fe3bd"], 2: ["#1d2a4d", "#2e3f72", "#f5c963"], 3: ["#174a55", "#22707e", "#86dbe4"], 4: ["#4a2340", "#74385e", "#ffa6d2"], 5: ["#4a2a1a", "#74432a", "#ffb877"], 6: ["#173d5c", "#235e8a", "#96d4ff"], 7: ["#26324a", "#3a4c76", "#a9bcff"], 8: ["#4d3a22", "#745a34", "#ffd885"], 9: ["#2a4a2e", "#3f7448", "#c0f593"], 10: ["#1b4a4a", "#286f6f", "#94f2e3"], 11: ["#4b2a45", "#72406a", "#ffbbdd"], 12: ["#1f3355", "#2f4f82", "#98c9ff"], 13: ["#2e3d4a", "#455e72", "#c0daec"], 14: ["#4a3a22", "#725833", "#ffd593"] };
+const themeStyle = (b) => { const t = THEME[b] || THEME[1]; return `--ta:${t[2]};background:linear-gradient(160deg,${t[0]},${t[1]});`; };
 const CATKEY = "shirose-b1-cat";
 const catSel = () => { const v = LS.get(CATKEY, []); return Array.isArray(v) ? v.filter(c => CAT[c]) : []; };
 const catBar = (units) => { const sel = catSel(), cnt = {}; units.forEach(u => Object.keys(CAT).forEach(c => { cnt[c] = (cnt[c] || 0) + (u.v[c] || []).length; }));
-  return `<div class="b1-cats"><span class="l">Jenis kata:</span><button class="${sel.length ? "" : "on"}" onclick="B1.cat('')">Semua</button>${Object.entries(CAT).filter(([c]) => cnt[c]).map(([c, n]) => `<button class="${sel.includes(c) ? "on" : ""}" onclick="B1.cat('${c}')">${CAT[c]} <small>${n}</small></button>`).join("")}<small class="h">Berlaku untuk materi &amp; hafalan</small></div>`; };
+  return `<div class="b1-cats"><span class="l">Jenis kata:</span><button class="${sel.length ? "" : "on"}" onclick="B1.cat('')">Semua</button>${Object.entries(CAT).filter(([c]) => cnt[c]).map(([c, nm]) => `<button class="${sel.includes(c) ? "on" : ""}" onclick="B1.cat('${c}')">${nm} <small>${cnt[c]}</small></button>`).join("")}<small class="h">Berlaku untuk materi &amp; hafalan</small></div>`; };
 const gnoMap = (B) => { let n = 0; const m = {}; B.units.forEach(u => { m[u.u] = n; n += nkata(u); }); return m; };
 function wordsOf(B, u, base) {
   let no = base; const out = [];
@@ -128,6 +130,8 @@ async function renderPulau() {
 }
 
 /* ---------- Daftar subbab ---------- */
+const babNav = (B, n) => { const pv = B.babs[n - 2], nx = B.babs[n];
+  return `<div class="b1-babnav">${pv ? `<button onclick="route('jft-bab/${pv.no}')"><small>← Bab sebelumnya</small><b>Bab ${pv.no} · ${esc(pv.judul)}</b></button>` : "<span></span>"}${nx ? `<button class="r" onclick="route('jft-bab/${nx.no}')"><small>Bab berikutnya →</small><b>Bab ${nx.no} · ${esc(nx.judul)}</b></button>` : "<span></span>"}</div>`; };
 async function renderBab(params) {
   const B = await loadBook(); if (!B) return gagal;
   const n = +params[0] || 1, b = B.babs[n - 1]; if (!b) return gagal;
@@ -143,6 +147,7 @@ async function renderBab(params) {
       </div></div>`).join("");
   const prev = B.babs[n - 2], nxt = B.babs[n];
   return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
+    ${babNav(B, b.no)}
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <div class="b1-title"><div class="jp">BAB ${b.no}</div><h1>${esc(b.judul)}</h1><p class="tp2">${b.units.map(u => esc(u.j)).join(" · ")}</p><p>${b.units.length} subbab · ketuk nomor di pulau untuk belajar</p></div>
     ${subIslandHtml(b, dn)}
@@ -159,7 +164,7 @@ function kosHtml(B, u) {
   const vf = window.__vf, masu = !!(vf && vf.masu && vf.masu());
   const m = gnoMap(B), sel = catSel(), ws = wordsOf(B, u, m[u.u]).filter(w => !sel.length || sel.includes(w.c));
   const hasKK = ws.some(w => w.c === "KK");
-  const bar = `${catBar([u])}${hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}`;
+  
   let no = 0;
   const body = Object.entries(CAT).map(([c, nama]) => {
     const L = ws.filter(w => w.c === c); if (!L.length) return "";
@@ -169,7 +174,11 @@ function kosHtml(B, u) {
       return `<div class="materi-item"><span class="no-badge">${no}</span><div class="kanji">${esc(kata)}</div><div class="reading">${esc(kana)}</div><div class="meaning">${w.tag ? `<b class="tg">[${esc(w.tag)}]</b> ` : ""}${esc(w.arti)}</div></div>`;
     }).join("")}</div>`;
   }).join("");
-  return bar + body;
+  return body;
+}
+function toolHtml(B, u) {
+  const vf = window.__vf, hasKK = !!(u.v.KK && u.v.KK.length);
+  return `<div class="b1-tool">${hafBar("u" + u.u)}${catBar([u])}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${_tab === "kosakata" && window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
 }
 function kanjiHtml(B, u) {
   if (!u.k.length) return '<div class="empty">Subbab ini tidak punya kanji baru.</div>';
@@ -186,12 +195,13 @@ async function renderBuku(params) {
   const id = +params[0] || 1, u = B.units.find(x => x.u === id); if (!u) return gagal;
   const dn = done(), i = B.units.indexOf(u), prev = B.units[i - 1], nxt = B.units[i + 1];
   window.__b1 = { u: id, bab: u.b };
-  return `<div class="panel b1-wrap" id="b1-read">
+  return `<div class="panel b1-wrap b1-themed" id="b1-read" style="${themeStyle(u.b)}">
+    ${babNav(B, u.b)}
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-bab/${u.b}')">← Bab ${u.b}</button><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
     <div class="b1-lvn">${esc(u.bj)} · tingkat ${esc(LVN[u.lv] || u.lv)}</div>
     <div class="b1-tabs"><button class="${_tab === "kosakata" ? "on" : ""}" onclick="B1.tab('kosakata')">📖 Kosakata (${nkata(u)})</button><button class="${_tab === "kanji" ? "on" : ""}" onclick="B1.tab('kanji')">漢字 Kanji (${u.k.length})</button></div>
-    ${_tab === "kosakata" ? hafBar("u" + u.u) : ""}
+    ${_tab === "kosakata" ? toolHtml(B, u) : ""}
     <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : kanjiHtml(B, u)}</div>
     <div class="b1-foot"><button class="btn ${dn[u.u] ? "ghost" : ""}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai"}</button></div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-buku/${prev.u}')">← ${prev.b}.${prev.h} ${esc(prev.j)}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-buku/${nxt.u}')">${nxt.b}.${nxt.h} ${esc(nxt.j)} →</button>` : ""}</div>
