@@ -440,6 +440,7 @@ export function fullQuizzes(pack, perQuizArg, count = 20) {
   const pool = [];
   for (const ch of pack.chapters) for (const q of (pack.quiz.bab?.[ch.id] || [])) { if (q.rev) continue; for (const it of q.items) pool.push({ ...it, bab: ch.id }); }   // q.rev = kuis ulangan (soalnya sudah ada di kuis subbab)
   if (!pool.length) return [];
+  { const seenQ = new Set(); for (let i = pool.length - 1; i >= 0; i--) { const x = pool[i], k = `${x.q.id}|${x.opts[x.a] ? x.opts[x.a].id : ""}|${x.img ? JSON.stringify(x.img) : ""}`; if (seenQ.has(k)) pool.splice(i, 1); else seenQ.add(k); } }   // soal kembar (sama persis di paket berbeda) dibuang agar tak muncul dua kali dalam satu ujian
   // Bank soal kecil: perkecil jumlah soal per ujian (min. 15) supaya 20 ujian tidak saling mengulang soal; ujian resmi tetap memakai jumlah penuh bila bank cukup.
   if (!perQuizArg && !spec.paket) { const uq = new Set(pool.map(x => `${x.q.id}|${x.opts[x.a] ? x.opts[x.a].id : ""}`)).size; perQuiz = Math.min(perQuiz, Math.max(15, Math.floor(uq / count))); }
   if (spec.paket && spec.mix) return paketKuis(pool, spec, pack.slug, spec.paket);
