@@ -81,14 +81,13 @@ function pulauGrid(B, dn) {
       <span class="tt"><b>BAB ${b.no}</b><em>${esc(b.judul)}</em></span>
       <span class="tp">${b.units.map(u => esc(u.j)).join(" · ")}</span>
       <span class="pic"><img src="${pulauImg(b.no)}" alt="" loading="lazy" decoding="async"></span>
-      <span class="pg"><i style="width:${r.n ? Math.round(r.d * 100 / r.n) : 0}%"></i></span>
-      <span class="ct">${r.d}/${r.n} subbab</span></button>`; }).join("")}</div>`;
+      </button>`; }).join("")}</div>`;
 }
 // Pulau satu bab: gambar + logo subbab melayang di atas pedestal
-function subIslandHtml(b, dn) {
+function subIslandHtml(b, dn, sel) {
   const P = PEDESTAL[b.no] || [], bg = BG[b.no] || ["#3a4590", "#1f2650"];
   const pins = b.units.map((u, i) => { const pt = P[i] || [966, 700 + i * 80], ok = !!dn[u.u];
-    return `<button class="b1-pin${ok ? " ok" : ""}" style="left:${(pt[0] / 19.32).toFixed(2)}%;top:${(pt[1] / 19.32).toFixed(2)}%;--d:${(i * .35).toFixed(2)}s" onclick="route('jft-buku/${u.u}')" aria-label="Subbab ${u.h} ${esc(u.j)} ${esc(u.lv)}">
+    return `<button class="b1-pin${ok ? " ok" : ""}${sel === u.u ? " sel" : ""}" data-u="${u.u}" style="left:${(pt[0] / 19.32).toFixed(2)}%;top:${(pt[1] / 19.32).toFixed(2)}%;--d:${(i * .35).toFixed(2)}s" onclick="B1.pick(${u.u})" aria-label="Subbab ${u.h} ${esc(u.j)} ${esc(u.lv)}">
       <span class="bub"><em>${u.h}</em>${ok ? '<i class="ck">✓</i>' : ""}</span>
       <span class="nm">${esc(u.j)} ${badge(u.lv)}</span><span class="st"></span></button>`; }).join("");
   return `<div class="b1-stage"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
@@ -119,12 +118,9 @@ async function renderPulau() {
   const pct = Math.round(dcount * 100 / total);
   return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="b1-title"><div class="jp">日本語 · 学習島</div><h1>🏝️ PULAU JFT</h1><p>Buku 1 · Kosakata &amp; Kanji · 14 bab</p></div>
-    <div class="b1-prog"><div style="width:${pct}%"></div></div>
-    <div class="b1-prog-t">${dcount} dari ${total} subbab selesai · ${pct}%</div>
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>
     ${pulauGrid(B, dn)}
-    <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit
-      <span class="b1-lg"><i style="background:#2a3270"></i>belum <i style="background:#3fb5e6"></i>sebagian <i style="background:#2e9e5b"></i>selesai</span></div>
+    <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit</div>
     <p class="b1-note">Ketuk pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
   </div>`;
 }
@@ -132,29 +128,26 @@ async function renderPulau() {
 /* ---------- Daftar subbab ---------- */
 const babNav = (B, n) => { const pv = B.babs[n - 2], nx = B.babs[n];
   return `<div class="b1-babnav">${pv ? `<button onclick="route('jft-bab/${pv.no}')"><small>← Bab sebelumnya</small><b>Bab ${pv.no} · ${esc(pv.judul)}</b></button>` : "<span></span>"}${nx ? `<button class="r" onclick="route('jft-bab/${nx.no}')"><small>Bab berikutnya →</small><b>Bab ${nx.no} · ${esc(nx.judul)}</b></button>` : "<span></span>"}</div>`; };
+const _sel = {};
+function selHtml(B, u) {
+  const m = gnoMap(B), sl = catSel(), ws = wordsOf(B, u, m[u.u]).filter(w => !sl.length || sl.includes(w.c));
+  return `<div class="b1-sel"><div class="b1-sel-h"><span class="no">${u.h}</span><div><h3>Subbab ${u.h} · ${esc(u.j)} ${badge(u.lv)}</h3><small>${nkata(u)} kata · ${u.k.length} kanji · ${esc(LVN[u.lv] || u.lv)}</small></div></div>
+    ${catBar([u])}${hafBar("u" + u.u)}
+    <div class="b1-sel-list"><b>Daftar kata (${ws.length})</b><div>${ws.map(w => `<span title="${esc(w.arti)}"><em>${esc(w.kata)}</em> ${esc(w.arti)}</span>`).join("")}</div></div>
+    <button class="btn b1-mulai" onclick="route('jft-buku/${u.u}')">▶ Mulai belajar subbab ${u.h}</button></div>`;
+}
 async function renderBab(params) {
   const B = await loadBook(); if (!B) return gagal;
   const n = +params[0] || 1, b = B.babs[n - 1]; if (!b) return gagal;
   const dn = done();
-  const cards = b.units.map(u => `<div class="b1-house lv${u.lv.replace(".", "")}${dn[u.u] ? " ok" : ""}" onclick="route('jft-buku/${u.u}')" role="button" tabindex="0">
-      <div class="roof"><span class="no">${u.h}</span></div>
-      <div class="wall">
-        <div class="ic">${dn[u.u] ? "✅" : subIcon(u)}</div>
-        <div class="items">${subItems(u)}</div>
-        <div class="n">${esc(u.j)}</div>
-        <div class="lv">${badge(u.lv)} <span>${esc(LVN[u.lv] || u.lv)}</span></div>
-        <div class="m">${nkata(u)} kata · ${u.k.length} kanji${dn[u.u] ? " · ✓ selesai" : ""}</div>
-      </div></div>`).join("");
-  const prev = B.babs[n - 2], nxt = B.babs[n];
+  if (!b.units.some(u => u.u === _sel[n])) _sel[n] = (b.units.find(u => !dn[u.u]) || b.units[0]).u;
+  const cur = b.units.find(u => u.u === _sel[n]);
+  window.__b1 = { bab: n };
   return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
-    ${babNav(B, b.no)}
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
-    <div class="b1-title"><div class="jp">BAB ${b.no}</div><h1>${esc(b.judul)}</h1><p class="tp2">${b.units.map(u => esc(u.j)).join(" · ")}</p><p>${b.units.length} subbab · ketuk nomor di pulau untuk belajar</p></div>
-    ${subIslandHtml(b, dn)}
-    ${catBar(b.units)}
-    ${hafBar("b" + b.no)}
-    <div class="b1-kingdom">${cards}</div>
-    <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">← Bab ${n - 1}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${n + 1} →</button>` : ""}</div>
+    <div class="b1-title"><div class="jp">BAB ${b.no}</div><h1>${esc(b.judul)}</h1><p class="tp2">${b.units.map(u => esc(u.j)).join(" · ")}</p><p>${b.units.length} subbab · ketuk nomor di pulau, lalu tekan Mulai belajar</p></div>
+    ${subIslandHtml(b, dn, _sel[n])}
+    <div id="b1-selbox">${selHtml(B, cur)}</div>
   </div>`;
 }
 
@@ -197,7 +190,6 @@ async function renderBuku(params) {
   const dn = done(), i = B.units.indexOf(u), prev = B.units[i - 1], nxt = B.units[i + 1];
   window.__b1 = { u: id, bab: u.b };
   return `<div class="panel b1-wrap" id="b1-read">
-    ${babNav(B, u.b)}
     ${subNav(prev, nxt)}
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-bab/${u.b}')">← Bab ${u.b}</button><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
@@ -265,6 +257,12 @@ window.B1 = {
   nav(kind, d) {
     if (kind === "w") { if (!_wl.length) return; _wi = (_wi + d + _wl.length) % _wl.length; showWord(_wl[_wi]); }
     else { if (!_kl.length) return; _ki = (_ki + d + _kl.length) % _kl.length; showKanji(_kl[_ki]); }
+  },
+  pick(uid) {
+    const B = _book; if (!B) return; const u = B.units.find(x => x.u === +uid); if (!u) return;
+    _sel[u.b] = u.u;
+    document.querySelectorAll(".b1-pin").forEach(el => el.classList.toggle("sel", +el.dataset.u === u.u));
+    const box = document.getElementById("b1-selbox"); if (box) { box.innerHTML = selHtml(B, u); box.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
   },
   cat(c) { let v = catSel(); if (!c) v = []; else v = v.includes(c) ? v.filter(x => x !== c) : [...v, c]; LS.set(CATKEY, v); if (window._curPath) route(window._curPath); },
   vf(m) { window.setVerbForm && window.setVerbForm(m); if (window._curPath) route(window._curPath); },
