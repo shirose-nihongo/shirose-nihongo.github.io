@@ -573,3 +573,5 @@ body.on-ssw .topbar .king-logo{display:flex}
 .b1-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .b1-bnv{display:flex;gap:8px;margin-left:auto}
 .b1-bottom{margin-top:14px}
+/* Tema Putih: pulau Buku 1 dikasih back biru muda supaya halo putihnya kelihatan */
+html[data-theme="putih"] .b1-isle .pic{background:radial-gradient(closest-side,#bfe0f8 62%,#d6ecfb 85%,transparent 100%)}
