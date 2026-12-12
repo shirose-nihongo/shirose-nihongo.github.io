@@ -73,7 +73,7 @@ const PEDESTAL = {
 };
 // warna latar halaman tiap bab (diambil dari laut/latar gambar)
 const BG = { 1: ["#ece9de", "#c7e4e3"], 2: ["#27224a", "#222145"], 3: ["#87ccd3", "#57a4b6"], 4: ["#f9d5cd", "#eeb0ad"], 5: ["#f9c081", "#d67d58"], 6: ["#549ec4", "#458baf"], 7: ["#244b70", "#244c6e"], 8: ["#eed5a2", "#d1a36c"], 9: ["#4fa3ce", "#51a1c5"], 10: ["#c9e9e3", "#88c9ce"], 11: ["#f8d2cc", "#f4b8b6"], 12: ["#286290", "#2a658d"], 13: ["#6b9ab0", "#5e8ca2"], 14: ["#e5c695", "#deb57e"] };
-const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=15`;
+const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=16`;
 // Peta utama: 14 pulau melayang
 function pulauGrid(B, dn) {
   return `<div class="b1-isles">${B.babs.map((b, i) => { const r = babProg(b, dn);
@@ -174,7 +174,7 @@ function kosHtml(B, u) {
 }
 function toolHtml(B, u) {
   const vf = window.__vf, hasKK = !!(u.v.KK && u.v.KK.length);
-  return `<div class="b1-tool">${hafBar("u" + u.u, _tab)}${catBar([u])}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${_tab === "kosakata" && window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
+  return `<div class="b1-tool">${hafBar("u" + u.u, _tab)}${_tab === "kosakata" ? catBar([u]) : ""}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
 }
 function kanjiHtml(B, u) {
   if (!u.k.length) return '<div class="empty">Subbab ini tidak punya kanji baru.</div>';
@@ -198,7 +198,7 @@ async function renderBuku(params) {
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
     <div class="b1-lvn">${esc(u.bj)} · tingkat ${esc(LVN[u.lv] || u.lv)}</div>
     <div class="b1-tabs"><button class="${_tab === "kosakata" ? "on" : ""}" onclick="B1.tab('kosakata')">📖 Kosakata (${nkata(u)})</button><button class="${_tab === "kanji" ? "on" : ""}" onclick="B1.tab('kanji')">漢字 Kanji (${u.k.length})</button></div>
-    ${_tab === "kosakata" ? toolHtml(B, u) : ""}
+    ${toolHtml(B, u)}
     <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : kanjiHtml(B, u)}</div>
     <div class="b1-foot">${nxt && !dn[u.u] ? `<button class="btn b1-lanjut" onclick="B1.selesaiLanjut(${u.u},${nxt.u})">✅ Selesai &amp; lanjut ke subbab berikutnya →</button>` : ""}<button class="btn ${dn[u.u] ? "ghost" : (nxt ? "ghost" : "")}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai saja"}</button></div>
     ${subNav(prev, nxt)}
