@@ -234,15 +234,15 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-k{border:1px solid var(--border); border-radius:14px; padding:12px; background:rgba(31,38,80,.45);}
 .b1-k .h{display:flex; align-items:baseline; gap:10px;}
 .b1-k .no{color:var(--gray); font-size:.72em; font-weight:800;}
-.b1-k .ch{font-family:var(--font-jp); font-size:calc(46px * var(--fs, 1)); font-weight:800; color:#f0a15a; line-height:1.1;}
+.b1-k .ch{font-family:var(--font-jp); font-size:calc(46px * var(--fs, 1)); font-weight:800; color:var(--pink); line-height:1.1;}
 .b1-k .a{font-weight:800; font-size:calc(18px * var(--fs, 1));}
 .b1-k .on{font-family:var(--font-jp); margin:4px 0 6px; font-size:calc(15px * var(--fs, 1));}
-.b1-k .on b{color:#f0a15a; font-size:.72em; margin-left:6px;}
+.b1-k .on b{color:var(--pink-light); font-size:.72em; margin-left:6px;}
 .b1-k .st{display:block; max-width:100%; background:#fff; border-radius:8px; margin:6px 0;}
 .b1-k .ex{border-top:1px solid var(--border); padding-top:6px; font-size:calc(15px * var(--fs, 1)); line-height:1.9;}
 .b1-k .ex .w{font-family:var(--font-jp); font-size:1.15em;}
-.b1-k .ex .w.jf{background:#ffb04d; color:#1a1a1a; padding:0 4px; border-radius:3px;}
-.b1-k .ex .r{font-family:var(--font-jp); color:#f0a15a;} .b1-k .ex .m{color:var(--gray); font-size:.9em;}
+.b1-k .ex .w.jf{background:var(--pink); color:#fff; padding:0 4px; border-radius:3px;}
+.b1-k .ex .r{font-family:var(--font-jp); color:var(--pink-light);} .b1-k .ex .m{color:var(--gray); font-size:.9em;}
 .b1-foot{display:flex; justify-content:center; margin-top:16px;}
 @media (max-width:560px){ .b1-row{grid-template-columns:28px 1fr 1fr; } .b1-row .ar{grid-column:2 / -1;} }
 
@@ -455,3 +455,4 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-kd .st{max-width:100%;margin:8px auto;display:block;background:#fff;border-radius:12px}
 .b1-kd .ex{text-align:left;margin:8px 0}.b1-kd .ex .w{font-weight:800;font-size:1.15em}.b1-kd .ex .r{color:var(--pink-light)}.b1-kd .ex .m{color:var(--gray)}
 .b1-kd .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.b1-k .st,.b1-kd .st{filter:hue-rotate(270deg) saturate(1.1)}
