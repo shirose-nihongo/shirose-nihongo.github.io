@@ -371,3 +371,9 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-trail{display:none}
 .b1-isles{padding-bottom:90px}
 @media (max-width:480px){.b1-isle.kn{margin-top:60px;margin-bottom:-46px}.b1-isles{padding-bottom:60px}}
+
+/* gambar asli dipotong bulat halus (tanpa siluet bergerigi) */
+.b1-isle .pic::before,.b1-isle .pic::after,.b1-sbox::before,.b1-sbox::after{display:none!important}
+.b1-isle .pic,.b1-sbox>img{-webkit-mask-image:radial-gradient(closest-side,#000 90%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 90%,transparent 100%)!important;border-radius:0;overflow:visible}
+.b1-isle .pic img,.b1-sbox>img{filter:none!important}
+.b1-isle .pic img{object-fit:cover}
