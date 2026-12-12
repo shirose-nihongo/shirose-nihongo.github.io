@@ -245,3 +245,8 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-k .ex .r{font-family:var(--font-jp); color:#f0a15a;} .b1-k .ex .m{color:var(--gray); font-size:.9em;}
 .b1-foot{display:flex; justify-content:center; margin-top:16px;}
 @media (max-width:560px){ .b1-row{grid-template-columns:28px 1fr 1fr; } .b1-row .ar{grid-column:2 / -1;} }
+
+/* ==== Pulau Pelajaran JFT: hub 4 pulau + peta bangunan bab (memakai gaya .sw-* dari ssw.css) ==== */
+.b1-hub .b1-hubprog,.b1-pulau .b1-hubprog{position:relative; z-index:2; max-width:560px; margin:2px auto 0;}
+.b1-hub .b1-hubprog .b1-prog-t,.b1-pulau .b1-hubprog .b1-prog-t{color:#eaf1ff; text-shadow:0 1px 4px rgba(0,0,0,.6); text-align:center;}
+.b1-hub .b1-cta{position:relative; z-index:2;}

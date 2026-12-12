@@ -1,9 +1,10 @@
 /* =====================================================================
  * Buku 1 digital — "Kosakata & Kanji JFT" (pulau pelajaran JFT).
  * Isi buku dimuat mentah dari ./data/buku1/book.json (14 bab · 52 subbab · 2.632 kata · 444 kanji).
- * Route: #jft-belajar (peta pulau) · #jft-bab/{n} (daftar subbab) · #jft-buku/{unit} (baca kosakata + kanji)
+ * Route: #jft-belajar (hub 4 pulau) · #jft-pulau/{1-4} (peta bangunan bab) · #jft-bab/{n} (daftar subbab) · #jft-buku/{unit} (baca kosakata + kanji)
  * Progres tersimpan per akun di localStorage ("shirose-buku1:{uid}").
  * ===================================================================== */
+import { islandSVG, buildingSVG } from "./ssw-art.js?v=20261118k";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => S().user?.uid || "guest";
@@ -37,52 +38,87 @@ const nkata = (u) => Object.values(u.v).reduce((a, l) => a + l.length, 0);
 const loading = '<div class="loading">Memuat buku…</div>';
 const gagal = '<div class="panel"><div class="empty">Buku belum bisa dimuat. Periksa koneksi lalu coba lagi.</div></div>';
 
-/* ---------- Peta pulau ---------- */
-const POS = [  // 14 titik di sepanjang jalur pulau (viewBox 800×520)
-  [95, 420], [190, 365], [120, 285], [215, 225], [140, 150], [270, 105], [390, 150],
-  [470, 85], [575, 125], [520, 225], [635, 270], [540, 345], [650, 410], [455, 430],
+/* ---------- Pulau & bangunan (tampilan ala SSW) ---------- */
+// 14 bab Buku 1 dikelompokkan jadi 4 pulau tema; tiap bab = satu bangunan di peta pulaunya.
+const PULAU = [
+  { id: 1, nama: "Pulau Perkenalan", jp: "はじめの島", tema: "kaigo", bab: [1, 2, 3, 4], ket: "Perkenalan, waktu & angka, rumah, pakaian" },
+  { id: 2, nama: "Pulau Sehari-hari", jp: "毎日の島", tema: "restaurant", bab: [5, 6, 7, 8], ket: "Makanan, sekolah, hobi, belanja" },
+  { id: 3, nama: "Pulau Alam & Kota", jp: "自然と町の島", tema: "farm", bab: [9, 10, 11, 12], ket: "Alam, tubuh, perasaan, kota" },
+  { id: 4, nama: "Pulau Kerja", jp: "仕事の島", tema: "factory", bab: [13, 14], ket: "Dunia kerja, dokumen, gaji & sewa" },
 ];
-function pulauSvg(B, dn) {
-  const prog = (b) => { const n = b.units.length, d = b.units.filter(u => dn[u.u]).length; return [d, n]; };
-  const path = POS.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
-  const nodes = B.babs.map((b, i) => {
-    const [x, y] = POS[i] || [400, 260], [d, n] = prog(b), full = d === n && n > 0;
-    const ring = `<circle cx="${x}" cy="${y}" r="27" fill="${full ? "#2e9e5b" : d ? "#e8731a" : "#2a3270"}" stroke="#fff" stroke-width="3"/>`;
-    const lbl = b.judul.length > 22 ? b.judul.slice(0, 21) + "…" : b.judul;
-    return `<g class="b1-node" onclick="route('jft-bab/${b.no}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')route('jft-bab/${b.no}')">
-      ${ring}<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${full ? "✓" : b.no}</text>
-      <text x="${x}" y="${y + 47}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" stroke="#10163a" stroke-width="3" paint-order="stroke">${esc(lbl)}</text>
-      <text x="${x}" y="${y - 35}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" stroke="#10163a" stroke-width="3" paint-order="stroke">${d}/${n}</text></g>`;
-  }).join("");
-  return `<svg class="b1-island" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta pulau pelajaran JFT">
-    <defs>
-      <linearGradient id="b1sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4f9c"/><stop offset="1" stop-color="#0d2a5c"/></linearGradient>
-      <radialGradient id="b1land" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#8fd16b"/><stop offset="1" stop-color="#4f9d4a"/></radialGradient>
-    </defs>
-    <rect width="800" height="520" rx="22" fill="url(#b1sea)"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"><path d="M30 60q40-14 80 0t80 0"/><path d="M600 40q40-14 80 0t80 0"/><path d="M40 490q40-14 80 0t80 0"/><path d="M640 480q40-14 80 0t60 0"/></g>
-    <path d="M70 410C20 330 60 250 70 190c10-70 80-120 150-110 70-60 190-70 260-30 60-30 150-20 200 30 50 30 90 90 60 150 40 40 40 120-20 160-30 50-110 70-180 60-70 40-190 50-260 10-90 20-170-10-210-60z" fill="#f3dd9c"/>
-    <path d="M85 405C45 335 78 262 88 205c10-60 70-100 130-92 68-52 170-60 235-24 58-25 130-16 172 28 44 26 76 78 52 130 34 34 34 104-18 138-26 44-96 60-156 52-62 34-166 44-228 8-80 16-146-8-182-48z" fill="url(#b1land)"/>
-    <path d="M300 245l45-70 38 50 30-42 52 62z" fill="#7a8f6a" opacity=".75"/><path d="M345 175l12 16h-24z" fill="#fff" opacity=".85"/>
-    <g fill="#2f7d3a"><circle cx="330" cy="300" r="13"/><circle cx="352" cy="312" r="10"/><circle cx="385" cy="285" r="12"/><circle cx="420" cy="330" r="11"/><circle cx="235" cy="320" r="10"/><circle cx="600" cy="195" r="11"/></g>
-    <path d="${path}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" stroke-linejoin="round"/>
-    <g transform="translate(700 470)"><path d="M-30 0h60l-10 16h-40z" fill="#8b5a2b"/><path d="M0 -40v38l24-8z" fill="#fff"/></g>
-    ${nodes}</svg>`;
-}
+const BLD = { 1: "cn_house", 2: "hotel", 3: "ac_room", 4: "fs_shop", 5: "ac_dine", 6: "exam", 7: "ag_green", 8: "fs_serve", 9: "lv_pasture", 10: "kg_home", 11: "kg_heart", 12: "cn_crane", 13: "fm_plant", 14: "ac_safe" };
+const pulauOf = (babNo) => (PULAU.find(p => p.bab.includes(babNo)) || PULAU[0]).id;
+const babProg = (b, dn) => { const n = b.units.length, d = b.units.filter(u => dn[u.u]).length; return { d, n, pct: n ? Math.round(d * 100 / n) : 0, st: d === n && n ? "selesai" : d ? "proses" : "belum" }; };
+const pulauProg = (B, P, dn) => { let d = 0, n = 0; P.bab.forEach(no => { const r = babProg(B.babs[no - 1], dn); d += r.d; n += r.n; }); return { d, n, pct: n ? Math.round(d * 100 / n) : 0 }; };
+
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
   const dn = done(), total = B.units.length, dcount = B.units.filter(u => dn[u.u]).length;
   const next = B.units.find(u => !dn[u.u]) || B.units[0];
   const pct = Math.round(dcount * 100 / total);
-  return `<div class="panel b1-wrap">
-    <h2>🏝️ Pulau Pelajaran JFT <small class="b1-sub">Buku 1 · Kosakata &amp; Kanji</small></h2>
-    <div class="b1-prog"><div style="width:${pct}%"></div></div>
-    <div class="b1-prog-t">${dcount} dari ${total} subbab selesai · ${pct}%</div>
+  const isl = PULAU.map((P, i) => {
+    const r = pulauProg(B, P, dn);
+    const tag = r.pct === 100 ? "✓ Selesai" : r.d ? `${r.pct}% · ${r.d}/${r.n}` : `${r.n} subbab`;
+    return `<button class="sw-isl on pos${i % 4}" style="--d:${(i * 0.7).toFixed(1)}s" onclick="route('jft-pulau/${P.id}')" aria-label="${esc(P.nama)}">
+      ${islandSVG(P.tema)}<span class="sw-isl-name"><b>${esc(P.nama)}</b><i class="jp">${esc(P.jp)}</i></span>
+      <span class="sw-isl-tag ${r.pct === 100 ? "ok" : ""}">${tag}</span></button>`;
+  }).join("");
+  return `<div class="sw-wrap sw-hub b1-hub">
+    <div class="sw-sky" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
+    <div class="sw-top"><button class="sw-back" onclick="route('home')">← Beranda</button></div>
+    <div class="sw-head"><div class="jp">日本語 · 学習島</div><h1>🏝️ Pulau Pelajaran JFT</h1>
+      <p>Buku 1 · Kosakata &amp; Kanji. Ketuk sebuah pulau, lalu pilih bangunan babnya.</p></div>
+    <div class="b1-hubprog"><div class="b1-prog"><div style="width:${pct}%"></div></div><div class="b1-prog-t">${dcount} dari ${total} subbab selesai · ${pct}%</div></div>
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>
-    ${pulauSvg(B, dn)}
-    <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit
-      <span class="b1-lg"><i style="background:#2a3270"></i>belum <i style="background:#e8731a"></i>sebagian <i style="background:#2e9e5b"></i>selesai</span></div>
-    <p class="b1-note">Ketuk angka bab di pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
+    <div class="sw-world" id="sw-world">${isl}</div>
+  </div>`;
+}
+
+/* peta bangunan satu pulau: simpul = bab, jalur berkelok (sama dengan peta SSW) */
+function nodeSVG(bld, x, y, size, st, label, sub, pct, go) {
+  const col = { belum: "#8b93b5", proses: "#f5b83d", selesai: "#37c58a" }[st];
+  const w = size, h = size * 110 / 120;
+  return `<g class="sw-node st-${st}" onclick="${go}" role="button" tabindex="0" aria-label="${esc(label)}" onkeydown="if(event.key==='Enter')${go}">
+    <svg x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" viewBox="0 0 120 110">${buildingSVG(bld).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>
+    <g transform="translate(${x} ${y + h / 2 + 10})"><text class="sw-nl" text-anchor="middle" y="0">${esc(label)}</text><text class="sw-ns" text-anchor="middle" y="15">${esc(sub)}</text></g>
+    <g transform="translate(${x + w / 2 - 6} ${y - h / 2 + 4})"><circle r="15" fill="#161b36" stroke="${col}" stroke-width="3"/><text class="sw-np" text-anchor="middle" y="4" fill="${col}">${pct}%</text></g></g>`;
+}
+function mapSVG(nodes, vertical) {
+  const n = nodes.length;
+  let W, H, pts;
+  if (vertical) { W = 360; const step = 200; H = 90 + (n - 1) * step + 150; pts = nodes.map((_, i) => [i % 2 ? 250 : 110, 100 + i * step]); }
+  else { H = 420; const step = Math.min(250, 760 / Math.max(1, n - 1)); W = 140 + (n - 1) * step + 140; pts = nodes.map((_, i) => [120 + i * step, i % 2 ? 270 : 150]); }
+  let d = `M ${pts[0][0]} ${pts[0][1] + 40}`;
+  for (let i = 1; i < n; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    d += vertical ? ` C ${x0} ${y0 + 110}, ${x1} ${y1 - 110}, ${x1} ${y1 + 40}` : ` C ${x0 + 90} ${y0 + 40}, ${x1 - 90} ${y1 + 40}, ${x1} ${y1 + 40}`;
+  }
+  const flag = `<g class="sw-flag"><path d="M0 0 V-26" stroke="#e9e3d0" stroke-width="2"/><path class="wave" d="M0 -26 L16 -21 L0 -15Z" fill="#ef6a9a"/></g>`;
+  return `<svg class="sw-map-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
+    <path d="${d}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="14" stroke-linecap="round" transform="translate(0 4)"/>
+    <path d="${d}" fill="none" stroke="#f3e6b8" stroke-width="10" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#fff7d6" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 12" class="sw-dash"/>
+    ${nodes.map((nd, i) => nodeSVG(nd.bld, pts[i][0], pts[i][1], vertical ? 128 : 136, nd.st, nd.label, nd.sub, nd.pct, nd.go)).join("")}
+    <g transform="translate(${pts[0][0] - 74} ${pts[0][1] + 10})">${flag}</g></svg>`;
+}
+async function renderPulauDetail(params) {
+  const B = await loadBook(); if (!B) return gagal;
+  const P = PULAU.find(x => x.id === (+params[0] || 1)) || PULAU[0];
+  const dn = done(), r = pulauProg(B, P, dn);
+  const nodes = P.bab.map(no => {
+    const b = B.babs[no - 1], pr = babProg(b, dn);
+    const sub = b.judul.length > 24 ? b.judul.slice(0, 23) + "…" : b.judul;
+    return { bld: BLD[no] || "training", st: pr.st, label: `BAB ${no}`, sub, pct: pr.pct, go: `route('jft-bab/${no}')` };
+  });
+  const nxt = P.bab.map(no => B.babs[no - 1]).flatMap(b => b.units).find(u => !dn[u.u]);
+  return `<div class="sw-wrap sw-mapwrap b1-pulau">
+    <div class="sw-sky" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
+    <div class="sw-top"><button class="sw-back" onclick="route('jft-belajar')">← Semua pulau</button></div>
+    <div class="sw-head compact"><div class="jp">${esc(P.jp)}</div><h1>${esc(P.nama)}</h1><p>${esc(P.ket)}. Ketuk sebuah bangunan untuk masuk ke babnya.</p></div>
+    <div class="b1-hubprog"><div class="b1-prog"><div style="width:${r.pct}%"></div></div><div class="b1-prog-t">${r.d} dari ${r.n} subbab selesai · ${r.pct}%</div></div>
+    <div class="sw-map sw-map-p">${mapSVG(nodes, true)}</div>
+    <div class="sw-map sw-map-l">${mapSVG(nodes, false)}</div>
+    ${nxt ? `<div class="sw-actions"><button class="btn" onclick="route('jft-buku/${nxt.u}')">▶ Lanjut: Bab ${nxt.b} · ${esc(nxt.j)}</button></div>` : `<div class="sw-actions"><span class="b1-prog-t">✓ Semua bab di pulau ini selesai</span></div>`}
   </div>`;
 }
 
@@ -97,7 +133,7 @@ async function renderBab(params) {
       <div class="m">${nkata(u)} kata · ${u.k.length} kanji</div></div>`).join("");
   const prev = B.babs[n - 2], nxt = B.babs[n];
   return `<div class="panel b1-wrap">
-    <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
+    <div class="b1-top"><button class="btn ghost" onclick="route('jft-pulau/${pulauOf(b.no)}')">🏝️ ${esc(PULAU[pulauOf(b.no) - 1].nama)}</button></div>
     <h2>Bab ${b.no} <small class="b1-sub">${esc(b.judul)}</small></h2>
     <div class="b1-units">${cards}</div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">← Bab ${n - 1}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${n + 1} →</button>` : ""}</div>
@@ -148,6 +184,7 @@ window.B1 = {
 
 export const BUKU1_ROUTES = {
   "jft-belajar": () => { loadBook(); return renderPulau(); },
+  "jft-pulau": (p) => { loadBook(); return renderPulauDetail(p || []); },
   "jft-bab": (p) => renderBab(p || []),
   "jft-buku": (p) => renderBuku(p || []),
 };
