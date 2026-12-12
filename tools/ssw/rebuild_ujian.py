@@ -10,13 +10,13 @@ def cut3(i):
 hand = [i for u in q.get("ujian", []) for i in u["items"]]
 imgs, seen, tiers = [], set(), [[], [], [], []]
 for i in hand:
-    if i.get("img"):
+    if i.get("img") and not i.get("mb"):
         if key(i) not in seen: seen.add(key(i)); imgs.append(i)
 for ps in q["bab"].values():
     for p in ps:
         if p.get("rev"): continue
         for i in p["items"]:
-            if i.get("img") and key(i) not in seen: seen.add(key(i)); imgs.append(cut3(i))
+            if i.get("img") and not i.get("mb") and key(i) not in seen: seen.add(key(i)); imgs.append(cut3(i))
 for tier, pred in enumerate([lambda p: False, lambda p: p["id"].endswith("-q2"), lambda p: re.match(r"^[a-z]\d+s\d+-q$", p["id"]) or p["id"].startswith(("ex-", "gen-", "vk-")), lambda p: p["id"].startswith("xv-")]):
     if tier == 0:
         for i in hand:
