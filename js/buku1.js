@@ -118,9 +118,10 @@ function islandFrame(nodes, path, aria) {
 }
 
 // Pulau tiap bab: subbab = bangunan + barang-barangnya
-function subIslandSvg(b, dn) {
+function subIslandSvg(b, dn, sc) {
   const n = b.units.length, per = 3, rows = Math.ceil(n / per), y0 = rows > 2 ? 190 : 250, gy = rows > 2 ? 150 : 190;
   const pts = b.units.map((u, i) => { const r = Math.floor(i / per), c = i % per, inRow = Math.min(per, n - r * per), cx = 400 + (c - (inRow - 1) / 2) * 190 * (r % 2 ? -1 : 1); return [cx, y0 + r * gy]; });
+  if (sc && sc.pts) sc.pts.forEach((p, i) => { if (pts[i]) pts[i] = p; });
   const path = pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1] + 14}`).join(" ");
   const nodes = b.units.map((u, i) => {
     const [x, y] = pts[i], ok = !!dn[u.u], lc = { A1: "#4a8be0", "A2.1": "#f0902f", "A2.2": "#8d5fd6" }[u.lv] || "#4a8be0";
@@ -136,6 +137,11 @@ function subIslandSvg(b, dn) {
       <g transform="translate(${x + 30} ${y - 38})"><rect width="50" height="20" rx="10" fill="${lc}" stroke="#fff" stroke-width="2"/><text x="25" y="14.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${esc(u.lv)}</text></g>
       <text class="b1-lbl" x="${x}" y="${y + 66}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" stroke="#10163a" stroke-width="4" paint-order="stroke">${esc(u.j)}</text></g>`;
   }).join("");
+  if (sc) return `<svg class="b1-island" viewBox="0 0 800 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pulau bab ${b.no}">
+    <defs><linearGradient id="b1sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc.sea[0]}"/><stop offset="1" stop-color="${sc.sea[1]}"/></linearGradient><filter id="b1blur"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <rect width="800" height="720" rx="22" fill="url(#b1sc)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"><path d="M24 40q40-14 80 0t80 0"/><path d="M600 30q40-14 80 0t80 0"/><path d="M30 700q40-14 80 0t80 0"/><path d="M600 700q40-14 80 0t80 0"/></g>
+    ${sc.art}${nodes}</svg>`;
   return islandFrame(nodes, path, "Pulau bab " + b.no);
 }
 async function renderPulau() {
@@ -161,6 +167,7 @@ async function renderBab(params) {
   const B = await loadBook(); if (!B) return gagal;
   const n = +params[0] || 1, b = B.babs[n - 1]; if (!b) return gagal;
   const dn = done();
+  let sc = null; try { sc = (await import("./buku1-scenes.js?v=20261219b")).getScene(n); } catch (e) { sc = null; }
   const cards = b.units.map(u => `<div class="b1-house lv${u.lv.replace(".", "")}${dn[u.u] ? " ok" : ""}" onclick="route('jft-buku/${u.u}')" role="button" tabindex="0">
       <div class="roof"><span class="no">${u.h}</span></div>
       <div class="wall">
@@ -174,7 +181,7 @@ async function renderBab(params) {
   return `<div class="panel b1-wrap">
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <div class="b1-title"><div class="jp">島 · Bab ${b.no}</div><h1>${ICON[n - 1] || ""} ${esc(b.judul)}</h1><p>${b.units.length} subbab · ketuk bangunan untuk belajar</p></div>
-    ${subIslandSvg(b, dn)}
+    ${subIslandSvg(b, dn, sc)}
     <div class="b1-kingdom">${cards}</div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">← Bab ${n - 1}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${n + 1} →</button>` : ""}</div>
   </div>`;
