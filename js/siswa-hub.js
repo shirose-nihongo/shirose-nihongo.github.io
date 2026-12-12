@@ -9,7 +9,7 @@
  * Route: #profile, #profile/akses, #profile/nilai
  * Hanya MEMBACA data yang sudah ada (tidak mengubah aturan akses).
  * ===================================================================== */
-import { initSswCore, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261212a";
+import { initSswCore, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261212b";
 
 const LOADERS = {};
 let C = null;   // { FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }

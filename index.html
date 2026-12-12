@@ -40,7 +40,7 @@
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
 <link rel="modulepreload" href="./js/jlpt-center.js?v=20261128d"/>
-<link rel="modulepreload" href="./js/ssw-core.js?v=20261212a"/>
+<link rel="modulepreload" href="./js/ssw-core.js?v=20261212b"/>
 <link rel="modulepreload" href="./js/deck-siswa.js?v=20261205a"/>
 <link rel="modulepreload" href="./js/login-reward.js?v=20261205b"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
@@ -1646,8 +1646,8 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 <div class="toast-wrap" id="toasts"></div>
 <script src="./js/themes.js?v=20261213b"></script>
 <script src="./js/landing-config.js"></script>
-<script src="./js/demo.js?v=20261212a"></script>
-<script src="./js/membership.js?v=20261212a"></script>
+<script src="./js/demo.js?v=20261212b"></script>
+<script src="./js/membership.js?v=20261212b"></script>
 <script src="./js/mobile-bar.js?v=20261213a"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
@@ -1679,7 +1679,7 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212a";
+import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212b";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
@@ -1694,18 +1694,18 @@ const _LAZY = {
   kana: { names: ["kana-baca","kana-aturan","kana","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres"],
     load: () => import("./js/kana-center.js?v=20261128b").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
-    load: () => import("./js/kaiwa.js?v=20261212a").then(m => m.KAIWA_ROUTES) },
+    load: () => import("./js/kaiwa.js?v=20261212b").then(m => m.KAIWA_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
     load: () => import("./js/ssw.js?v=20261213d").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
-    load: () => import("./js/mensetsu.js?v=20261212a").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
+    load: () => import("./js/mensetsu.js?v=20261212b").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
-    load: () => import("./js/jft.js?v=20261212a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
+    load: () => import("./js/jft.js?v=20261212b").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
     load: () => import("./js/silabus-harian.js?v=20261215b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
-    load: () => import("./js/siswa-hub.js?v=20261212a").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
+    load: () => import("./js/siswa-hub.js?v=20261212b").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
 };
 const _lazyP = {};
 function _lazyLoad(k){

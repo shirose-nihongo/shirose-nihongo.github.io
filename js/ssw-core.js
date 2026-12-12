@@ -436,10 +436,12 @@ function paketKuis(pool, spec, slug, count) {
 /** 20 ujian penuh = sampel deterministik dari seluruh bank soal; komposisi mengikuti ujian resmi bidangnya. */
 export function fullQuizzes(pack, perQuizArg, count = 20) {
   const spec = EXAM_SPEC[pack.slug] || {};
-  const perQuiz = perQuizArg || spec.n || 20;
+  let perQuiz = perQuizArg || spec.n || 20;
   const pool = [];
   for (const ch of pack.chapters) for (const q of (pack.quiz.bab?.[ch.id] || [])) { if (q.rev) continue; for (const it of q.items) pool.push({ ...it, bab: ch.id }); }   // q.rev = kuis ulangan (soalnya sudah ada di kuis subbab)
   if (!pool.length) return [];
+  // Bank soal kecil: perkecil jumlah soal per ujian (min. 15) supaya 20 ujian tidak saling mengulang soal; ujian resmi tetap memakai jumlah penuh bila bank cukup.
+  if (!perQuizArg && !spec.paket) { const uq = new Set(pool.map(x => `${x.q.id}|${x.opts[x.a] ? x.opts[x.a].id : ""}`)).size; perQuiz = Math.min(perQuiz, Math.max(15, Math.floor(uq / count))); }
   if (spec.paket && spec.mix) return paketKuis(pool, spec, pack.slug, spec.paket);
   const out = [];
   const isImg = (x) => !!x.img, isMB = (x) => !!x.mb && !x.img, isMC = (x) => !x.mb && !x.img;
@@ -464,7 +466,7 @@ export function fullQuizzes(pack, perQuizArg, count = 20) {
     const rnd = seeded(`${pack.slug}-full-${n}`);
     const take = (arr, k, used) => lows(arr.filter(x => !used.has(x)), rnd).slice(0, k);
     const used = new Set(), pick = [];
-    const nImg = Math.min(spec.img ?? 4, pool.filter(isImg).length), nMB = spec.mb ?? 6;
+    const nImg = Math.min(spec.img ?? 4, pool.filter(isImg).length), nMB = Math.min(spec.mb ?? 6, Math.max(0, perQuiz - nImg));
     const mbReal = take(pool.filter(x => isMB(x) && !uses.get(x)), nMB, used);   // ○× asli yang belum pernah keluar dulu; kekurangan dibuat dari pilihan ganda (bukan mengulang)
     for (const grp of [take(pool.filter(isImg), nImg, used), mbReal]) for (const x of grp) { used.add(x); pick.push(x); }
     // kekurangan ○× dibuat dari pilihan ganda (setengah benar, setengah salah)
