@@ -409,3 +409,7 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-legend .b1-badge{font-size:.8em}
 .b1-isle .tp{font-size:calc(14px * var(--fs,1))!important;font-weight:600;color:#fff!important;max-height:3.9em!important;text-shadow:0 2px 5px rgba(0,25,70,.75)}
 .b1-isle .tt em{font-size:calc(19px * var(--fs,1))!important}
+
+/* teks peta JFT: oranye terang agar semua terbaca */
+.b1-prog-t,.b1-legend,.b1-note,.b1-isle .ct,.b1-isle .tp,.b1-isle .tt b,.b1-isle .tt em{color:#ffac3d!important;text-shadow:0 2px 4px rgba(0,20,60,.9),0 0 2px rgba(0,20,60,.9)}
+.b1-isle .tt b{color:#ffbf5e!important}
