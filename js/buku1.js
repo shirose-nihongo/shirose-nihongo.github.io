@@ -80,7 +80,7 @@ function pulauSvg(B, dn) {
   return `<svg class="b1-island" viewBox="0 0 800 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta pulau pelajaran JFT">
     <defs>
       <linearGradient id="b1sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33b6e8"/><stop offset=".55" stop-color="#1b78c4"/><stop offset="1" stop-color="#0c3b86"/></linearGradient>
-      <radialGradient id="b1land" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#b9ee7a"/><stop offset=".55" stop-color="#6cc24f"/><stop offset="1" stop-color="#3f9a45"/></radialGradient>
+      <radialGradient id="b1land" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#fbeec6"/><stop offset="1" stop-color="#efd89c"/></radialGradient>
       <linearGradient id="b1cliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a52"/><stop offset="1" stop-color="#6e4224"/></linearGradient>
       <radialGradient id="b1glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9ff0ff" stop-opacity=".85"/><stop offset="1" stop-color="#9ff0ff" stop-opacity="0"/></radialGradient>
       <filter id="b1blur"><feGaussianBlur stdDeviation="3"/></filter>
@@ -88,6 +88,8 @@ function pulauSvg(B, dn) {
     <rect width="800" height="720" rx="22" fill="url(#b1sea)"/>
     <ellipse cx="400" cy="380" rx="400" ry="330" fill="url(#b1glow)" opacity=".55"/>
     <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"><path d="M30 40q40-14 80 0t80 0"/><path d="M600 30q40-14 80 0t80 0"/><path d="M40 690q40-14 80 0t80 0"/><path d="M640 700q40-14 80 0t60 0"/></g>
+    <g transform="translate(400 330) scale(1.07 1.07) translate(-400 -330)"><path d="${LAND}" transform="translate(0 10) scale(1 1.25)" fill="#5fe0d6" opacity=".55"/></g>
+    <g transform="translate(400 330) scale(1.035 1.035) translate(-400 -330)"><path d="${LAND}" transform="translate(0 10) scale(1 1.25)" fill="#9cf3e6" opacity=".7"/></g>
     <g transform="translate(0 10) scale(1 1.25)">
     <g transform="translate(0 56)"><use href="#b1l" fill="rgba(0,20,60,.4)" filter="url(#b1blur)"/></g>
     <path id="b1l" d="${LAND}" transform="translate(0 46)" fill="#5a3418"/>
@@ -96,11 +98,12 @@ function pulauSvg(B, dn) {
     <path d="${LAND}" transform="translate(0 10)" fill="#e9cf8d"/>
     <path d="${LAND}" fill="#f6e5aa"/>
     <path d="${LAND}" transform="translate(400 260) scale(.955) translate(-400 -260)" fill="url(#b1land)"/>
-    <path d="${LAND}" transform="translate(400 260) scale(.955) translate(-400 -260)" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+    <path d="${LAND}" transform="translate(400 260) scale(.955) translate(-400 -260)" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"/>
     </g>
-    ${[[100,355],[700,355],[400,205],[400,350],[400,495],[110,500],[700,500],[690,200],[110,200]].map(([x,y])=>`<ellipse cx="${x+4}" cy="${y+10}" rx="13" ry="5" fill="rgba(0,0,0,.25)"/><circle cx="${x}" cy="${y}" r="12" fill="#2f8a3e"/><circle cx="${x-4}" cy="${y-4}" r="6" fill="#58c05a"/>`).join("")}
+    ${[[95,350,1],[705,350,1.05],[105,505,1],[700,505,1],[690,195,.95],[110,195,.95]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="6" cy="16" rx="26" ry="7" fill="rgba(120,80,20,.28)"/><path d="M-2 16Q-8 -6 4 -34" stroke="#8a5a2b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-2 16Q-8 -6 4 -34" stroke="#c28a4e" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="3 5"/><g fill="#2f9e4f" stroke="#1d7a38" stroke-width="1.2"><path d="M4 -34Q-18 -52 -38 -36Q-18 -42 4 -34z"/><path d="M4 -34Q-4 -60 -26 -66Q-10 -52 4 -34z"/><path d="M4 -34Q18 -62 40 -62Q22 -50 4 -34z"/><path d="M4 -34Q28 -48 46 -32Q26 -36 4 -34z"/><path d="M4 -34Q-10 -26 -30 -20Q-8 -22 4 -34z"/><path d="M4 -34Q20 -24 38 -16Q18 -20 4 -34z"/></g><circle cx="1" cy="-31" r="4.5" fill="#6b4423"/><circle cx="8" cy="-30" r="4.5" fill="#5a381b"/></g>`).join("")}
+    ${[[250,200],[560,205],[250,350],[560,350]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#f7c9d4"/><ellipse cx="${x}" cy="${y-1.5}" rx="6" ry="3" fill="#fff"/>`).join("")}
     <path d="${path}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="7" stroke-dasharray="2 12" stroke-linecap="round" transform="translate(0 3)"/>
-    <path d="${path}" fill="none" stroke="#fff6cf" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${path}" fill="none" stroke="#c58a3e" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>
     <g transform="translate(706 650)"><ellipse cx="0" cy="22" rx="40" ry="7" fill="rgba(0,0,0,.3)"/><path d="M-32 0h64l-12 20h-40z" fill="#8b5a2b"/><path d="M-32 0h64l-3 5h-58z" fill="#c98a52"/><path d="M0 -44v42l28-8z" fill="#fff"/><path d="M0 -44v42l-20-6z" fill="#e3ecf8"/></g>
     ${nodes}</svg>`;
 }
