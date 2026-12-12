@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; media-src 'self' blob: data: https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src https://media.shirosenihongo.com 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; media-src https://media.shirosenihongo.com 'self' blob: data: https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; connect-src https://media.shirosenihongo.com 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <script>
 /* Landing page publik: kunjungan pertama tanpa deep-link & tanpa riwayat login -> landing.html.
    Tidak mengubah auth/routing; PWA terpasang & pengguna yang pernah login tetap langsung ke aplikasi. */
@@ -1540,7 +1540,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 .kimg{display:block;max-width:min(100%,360px);max-height:240px;margin:10px auto;border-radius:12px;object-fit:contain}
 .vf-row{margin:8px 0;font-size:13px;color:var(--gray);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vf-sw{display:inline-flex;gap:6px}
 </style>
-<link rel="stylesheet" href="./css/shirose-extra.css?v=20261223d"/>
+<link rel="stylesheet" href="./css/shirose-extra.css?v=20261223g"/>
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261204a"/>
@@ -1703,7 +1703,7 @@ const _LAZY = {
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261210q").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
-    load: () => import("./js/buku1.js?v=20261223e").then(m => m.BUKU1_ROUTES) },
+    load: () => import("./js/buku1.js?v=20261223g").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
     load: () => import("./js/silabus-harian.js?v=20261216b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
@@ -2610,7 +2610,7 @@ const _parentOf = (path) => {
   if (n === "ujian-riwayat") return "ujian";
   if (n === "sylabus-ujian" || n === "sylabus-hafal" || n === "sylabus-jadwal" || n === "sylabus-materi" || n === "sylabus-hafalan" || n === "sylabus-peta") return "sylabus";
   if (n === "jft") return "pilih-level";
-  if (n === "jft-belajar") return "home";
+  if (n === "jft-belajar") return "pilih-level";
   if (n === "jft-bab") return "jft-belajar";
   if (n === "jft-hafal") return (window.__jftHaf && window.__jftHaf.back) || "jft-belajar";
   if (n === "jft-buku") return "jft-bab/" + ((window.__b1 && window.__b1.bab) || 1);
