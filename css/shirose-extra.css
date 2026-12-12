@@ -535,3 +535,5 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-isle .pic{-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent 99%)!important;mask-image:radial-gradient(closest-side,#000 76%,transparent 99%)!important;box-shadow:none!important;border-radius:0!important;overflow:hidden!important}
 .b1-sbox>img{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 98%)!important;mask-image:radial-gradient(closest-side,#000 74%,transparent 98%)!important;filter:none!important}
 .b1-isle .pic img{filter:none!important}
+body #b1-read .b1-kgrid{grid-template-columns:repeat(var(--cm,2),minmax(0,1fr))}
+#b1-read .b1-k{font-size:calc(14px * var(--fs,1))}
