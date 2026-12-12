@@ -460,3 +460,17 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-lanjut{font-size:calc(18px * var(--fs,1))!important;padding:14px 22px!important}
 .b1-subnav{margin-top:16px}
 .b1-subnav button b{font-size:calc(18px * var(--fs,1))}
+
+/* halaman subbab JFT: gaya SSW — panel mengikuti tema (navy), teks putih, aksen = warna tema */
+#b1-read{background:linear-gradient(180deg,var(--navy-2),var(--navy))!important;border:1px solid var(--border)!important;color:#fff}
+#b1-read h2{color:var(--pink-light)!important}
+#b1-read .b1-lvn{color:rgba(255,255,255,.75)}
+#b1-read .b1-tabs{background:transparent!important}
+#b1-read .b1-tabs button,#b1-read .b1-babnav button,#b1-read .b1-haf button,#b1-read .b1-cats button,#b1-read .b1-top .btn{background:var(--navy-3)!important;border:1px solid var(--border)!important;color:#fff!important}
+#b1-read .b1-tabs button.on,#b1-read .b1-cats button.on,#b1-read .haf-chip.on,#b1-read .disp-grp button.on{background:var(--pink-dark)!important;border-color:var(--pink)!important;color:#fff!important}
+#b1-read .b1-babnav button:hover,#b1-read .b1-haf button:hover,#b1-read .b1-cats button:hover{border-color:var(--pink)!important}
+#b1-read .b1-tool{background:color-mix(in srgb,var(--navy-4) 55%,transparent)!important;border:1px solid var(--border)!important}
+#b1-read .b1-cat{color:var(--pink-light)!important;border:0!important}
+#b1-read .b1-k,#b1-read .materi-item{background:color-mix(in srgb,var(--navy-3) 55%,transparent)!important;border:1px solid var(--border)!important}
+#b1-read .b1-lanjut{background:var(--pink-dark)!important;border:1px solid var(--pink)!important;color:#fff!important}
+#b1-read .b1-foot .btn.ghost{background:var(--navy-3)!important;border:1px solid var(--border)!important;color:#fff!important}
