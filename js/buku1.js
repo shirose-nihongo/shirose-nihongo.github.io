@@ -54,95 +54,44 @@ const ITEMS = { Perkenalan: "🤝📛🎓", Keluarga: "👨👩👧👴", Tunjuk
 const subItems = (u) => ITEMS[u.j] || "";
 const subIcon = (u) => SUBICON[u.j] || ICON[u.b - 1] || "📘";
 const ICON = ["🙋", "⏰", "🏠", "👕", "🍜", "🏫", "🎌", "🛍️", "🌳", "🏥", "💬", "🏙️", "💼", "📄"];
-const POS = [  // 14 titik, jalur ular 4 baris (viewBox 800×720)
-  [260, 135], [420, 135], [580, 135],
-  [630, 280], [480, 280], [330, 280], [180, 280],
-  [170, 425], [320, 425], [470, 425], [620, 425],
-  [560, 565], [410, 565], [260, 565],
-];
-function pulauSvg(B, dn) {
-  const prog = (b) => { const n = b.units.length, d = b.units.filter(u => dn[u.u]).length; return [d, n]; };
-  const path = POS.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
-  const nodes = B.babs.map((b, i) => {
-    const [x, y] = POS[i] || [400, 260], [d, n] = prog(b), full = d === n && n > 0;
-    const col = full ? "#2e9e5b" : d ? "#e8731a" : "#3a4590";
-    const lbl = b.judul.length > 19 ? b.judul.slice(0, 18) + "…" : b.judul;
-    const [top, side] = full ? ["#5fd68a", "#1f7a45"] : d ? ["#ffb35c", "#b5560f"] : ["#7d8cf0", "#2c3796"];
-    // pedestal silinder 3D + logo melayang berbayang
-    return `<g class="b1-node" onclick="route('jft-bab/${b.no}')" role="button" tabindex="0" aria-label="Bab ${b.no} ${esc(b.judul)}" onkeydown="if(event.key==='Enter')route('jft-bab/${b.no}')">
-      <ellipse cx="${x}" cy="${y + 34}" rx="44" ry="14" fill="rgba(0,0,0,.35)"/>
-      <path d="M${x - 38} ${y + 14}v14a38 13 0 0 0 76 0v-14z" fill="${side}"/>
-      <path d="M${x - 38} ${y + 14}v14a38 13 0 0 0 38 13v-27z" fill="rgba(0,0,0,.18)"/>
-      <ellipse cx="${x}" cy="${y + 14}" rx="38" ry="13" fill="${top}" stroke="#fff" stroke-width="2.5"/>
-      <ellipse cx="${x}" cy="${y + 12}" rx="26" ry="8" fill="rgba(255,255,255,.28)"/>
-      <ellipse cx="${x}" cy="${y + 10}" rx="19" ry="5" fill="rgba(0,0,0,.22)"/>
-      <text x="${x + 2}" y="${y + 6}" text-anchor="middle" font-size="46" opacity=".35" filter="url(#b1blur)">${full ? "✅" : ICON[i] || "📘"}</text>
-      <text class="b1-ic" x="${x}" y="${y - 2}" text-anchor="middle" font-size="46">${full ? "✅" : ICON[i] || "📘"}</text>
-      <g transform="translate(${x - 36} ${y - 24})"><circle r="13" fill="#10163a" stroke="#fff" stroke-width="2.2"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${b.no}</text></g>
-      <text class="b1-lbl" x="${x}" y="${y + 61}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff" stroke="#10163a" stroke-width="3.5" paint-order="stroke">${esc(lbl)}</text>
-      <text class="b1-lbl" x="${x}" y="${y + 74}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffe9a8" stroke="#10163a" stroke-width="3" paint-order="stroke">${d}/${n} subbab</text></g>`;
-  }).join("");
-  return islandFrame(nodes, path, "Peta pulau JFT");
+// Pulau tiap bab = gambar (img/jft-pulau/bN.webp); titik pedestal (px pada gambar 1932×1932) untuk menaruh logo subbab melayang
+const PEDESTAL = {
+  1: [[453, 970], [660, 1115], [965, 1215], [1268, 1118], [1475, 962]],
+  2: [[965, 720], [720, 985], [1210, 985]],
+  3: [[685, 960], [800, 750], [940, 1190], [1330, 1090], [1045, 835]],
+  4: [[900, 1030], [1100, 1160]],
+  5: [[757, 968], [965, 865], [1175, 985], [965, 1100], [742, 1225], [1190, 1195], [965, 1345]],
+  6: [[990, 1130], [1303, 938]],
+  7: [[540, 830], [965, 890], [950, 600], [1410, 975], [960, 1295]],
+  8: [[710, 1110], [965, 1265]],
+  9: [[965, 985], [620, 730], [1310, 730], [1310, 1140], [555, 1190]],
+  10: [[965, 720], [965, 1260], [1320, 1010]],
+  11: [[965, 985]],
+  12: [[1015, 925], [660, 1170], [1015, 1350]],
+  13: [[765, 1010], [965, 1010], [1170, 1010], [760, 1200], [965, 1200], [1170, 1200]],
+  14: [[640, 1010], [1295, 1020], [965, 590]],
+};
+// warna latar halaman tiap bab (diambil dari laut/latar gambar)
+const BG = { 1: ["#ece9de", "#c7e4e3"], 2: ["#27224a", "#222145"], 3: ["#87ccd3", "#57a4b6"], 4: ["#f9d5cd", "#eeb0ad"], 5: ["#f9c081", "#d67d58"], 6: ["#549ec4", "#458baf"], 7: ["#244b70", "#244c6e"], 8: ["#eed5a2", "#d1a36c"], 9: ["#4fa3ce", "#51a1c5"], 10: ["#c9e9e3", "#88c9ce"], 11: ["#f8d2cc", "#f4b8b6"], 12: ["#286290", "#2a658d"], 13: ["#6b9ab0", "#5e8ca2"], 14: ["#e5c695", "#deb57e"] };
+const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=1`;
+// Peta utama: 14 pulau melayang
+function pulauGrid(B, dn) {
+  return `<div class="b1-isles">${B.babs.map((b, i) => { const r = babProg(b, dn);
+    return `<button class="b1-isle ${r.st}" style="--d:${(i % 5) * .5}s" onclick="route('jft-bab/${b.no}')" aria-label="Bab ${b.no} ${esc(b.judul)}">
+      <span class="pic"><img src="${pulauImg(b.no)}" alt="" loading="lazy" decoding="async"></span>
+      <span class="ico">${r.st === "selesai" ? "✅" : ICON[i] || "📘"}</span>
+      <span class="tt"><b>Bab ${b.no}</b>${esc(b.judul)}</span>
+      <span class="pg"><i style="width:${r.n ? Math.round(r.d * 100 / r.n) : 0}%"></i></span>
+      <span class="ct">${r.d}/${r.n} subbab</span></button>`; }).join("")}</div>`;
 }
-function islandFrame(nodes, path, aria) {
-  const LAND = "M70 410C20 330 60 250 70 190c10-70 80-120 150-110 70-60 190-70 260-30 60-30 150-20 200 30 50 30 90 90 60 150 40 40 40 120-20 160-30 50-110 70-180 60-70 40-190 50-260 10-90 20-170-10-210-60z";
-  return `<svg class="b1-island" viewBox="0 0 800 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${aria}">
-    <defs>
-      <linearGradient id="b1sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33b6e8"/><stop offset=".55" stop-color="#1b78c4"/><stop offset="1" stop-color="#0c3b86"/></linearGradient>
-      <radialGradient id="b1land" cx=".42" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#fbeec6"/><stop offset="1" stop-color="#efd89c"/></radialGradient>
-      <linearGradient id="b1cliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a52"/><stop offset="1" stop-color="#6e4224"/></linearGradient>
-      <radialGradient id="b1glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9ff0ff" stop-opacity=".85"/><stop offset="1" stop-color="#9ff0ff" stop-opacity="0"/></radialGradient>
-      <filter id="b1blur"><feGaussianBlur stdDeviation="3"/></filter>
-    </defs>
-    <rect width="800" height="720" rx="22" fill="url(#b1sea)"/>
-    <ellipse cx="400" cy="380" rx="400" ry="330" fill="url(#b1glow)" opacity=".55"/>
-    <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"><path d="M30 40q40-14 80 0t80 0"/><path d="M600 30q40-14 80 0t80 0"/><path d="M40 690q40-14 80 0t80 0"/><path d="M640 700q40-14 80 0t60 0"/></g>
-    <g transform="translate(400 330) scale(1.07 1.07) translate(-400 -330)"><path d="${LAND}" transform="translate(0 10) scale(1 1.25)" fill="#5fe0d6" opacity=".55"/></g>
-    <g transform="translate(400 330) scale(1.035 1.035) translate(-400 -330)"><path d="${LAND}" transform="translate(0 10) scale(1 1.25)" fill="#9cf3e6" opacity=".7"/></g>
-    <g transform="translate(0 10) scale(1 1.25)">
-    <g transform="translate(0 56)"><use href="#b1l" fill="rgba(0,20,60,.4)" filter="url(#b1blur)"/></g>
-    <path id="b1l" d="${LAND}" transform="translate(0 46)" fill="#5a3418"/>
-    <path d="${LAND}" transform="translate(0 34)" fill="url(#b1cliff)"/>
-    <path d="${LAND}" transform="translate(0 22)" fill="#b87a45"/>
-    <path d="${LAND}" transform="translate(0 10)" fill="#e9cf8d"/>
-    <path d="${LAND}" fill="#f6e5aa"/>
-    <path d="${LAND}" transform="translate(400 260) scale(.955) translate(-400 -260)" fill="url(#b1land)"/>
-    <path d="${LAND}" transform="translate(400 260) scale(.955) translate(-400 -260)" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"/>
-    </g>
-    ${[[95,350,1],[705,350,1.05],[105,505,1],[700,505,1],[690,195,.95],[110,195,.95]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="6" cy="16" rx="26" ry="7" fill="rgba(120,80,20,.28)"/><path d="M-2 16Q-8 -6 4 -34" stroke="#8a5a2b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-2 16Q-8 -6 4 -34" stroke="#c28a4e" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="3 5"/><g fill="#2f9e4f" stroke="#1d7a38" stroke-width="1.2"><path d="M4 -34Q-18 -52 -38 -36Q-18 -42 4 -34z"/><path d="M4 -34Q-4 -60 -26 -66Q-10 -52 4 -34z"/><path d="M4 -34Q18 -62 40 -62Q22 -50 4 -34z"/><path d="M4 -34Q28 -48 46 -32Q26 -36 4 -34z"/><path d="M4 -34Q-10 -26 -30 -20Q-8 -22 4 -34z"/><path d="M4 -34Q20 -24 38 -16Q18 -20 4 -34z"/></g><circle cx="1" cy="-31" r="4.5" fill="#6b4423"/><circle cx="8" cy="-30" r="4.5" fill="#5a381b"/></g>`).join("")}
-    ${[[250,200],[560,205],[250,350],[560,350]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="#f7c9d4"/><ellipse cx="${x}" cy="${y-1.5}" rx="6" ry="3" fill="#fff"/>`).join("")}
-    <path d="${path}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="7" stroke-dasharray="2 12" stroke-linecap="round" transform="translate(0 3)"/>
-    <path d="${path}" fill="none" stroke="#c58a3e" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>
-    <g transform="translate(706 650)"><ellipse cx="0" cy="22" rx="40" ry="7" fill="rgba(0,0,0,.3)"/><path d="M-32 0h64l-12 20h-40z" fill="#8b5a2b"/><path d="M-32 0h64l-3 5h-58z" fill="#c98a52"/><path d="M0 -44v42l28-8z" fill="#fff"/><path d="M0 -44v42l-20-6z" fill="#e3ecf8"/></g>
-    ${nodes}</svg>`;
-}
-
-// Pulau tiap bab: subbab = bangunan + barang-barangnya
-function subIslandSvg(b, dn, sc) {
-  const n = b.units.length, per = 3, rows = Math.ceil(n / per), y0 = rows > 2 ? 190 : 250, gy = rows > 2 ? 150 : 190;
-  const pts = b.units.map((u, i) => { const r = Math.floor(i / per), c = i % per, inRow = Math.min(per, n - r * per), cx = 400 + (c - (inRow - 1) / 2) * 190 * (r % 2 ? -1 : 1); return [cx, y0 + r * gy]; });
-  if (sc && sc.pts) sc.pts.forEach((p, i) => { if (pts[i]) pts[i] = p; });
-  const path = pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1] + 14}`).join(" ");
-  const nodes = b.units.map((u, i) => {
-    const [x, y] = pts[i], ok = !!dn[u.u], lc = { A1: "#4a8be0", "A2.1": "#f0902f", "A2.2": "#8d5fd6" }[u.lv] || "#4a8be0";
-    const [top, side] = ok ? ["#5fd68a", "#1f7a45"] : ["#fff0cf", "#b98a4a"];
-    return `<g class="b1-node" onclick="route('jft-buku/${u.u}')" role="button" tabindex="0" aria-label="Subbab ${u.h} ${esc(u.j)}" onkeydown="if(event.key==='Enter')route('jft-buku/${u.u}')">
-      <ellipse cx="${x}" cy="${y + 40}" rx="62" ry="17" fill="rgba(90,60,20,.3)"/>
-      <path d="M${x - 56} ${y + 18}v16a56 17 0 0 0 112 0v-16z" fill="${side}"/>
-      <ellipse cx="${x}" cy="${y + 18}" rx="56" ry="17" fill="${top}" stroke="#fff" stroke-width="3"/>
-      <path d="M${x - 34} ${y - 4}L${x} ${y - 44}L${x + 34} ${y - 4}z" fill="${lc}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" opacity=".0"/>
-      <text x="${x}" y="${y + 8}" text-anchor="middle" font-size="52" class="b1-ic">${ok ? "✅" : subIcon(u)}</text>
-      <text x="${x}" y="${y + 36}" text-anchor="middle" font-size="19" letter-spacing="3">${subItems(u)}</text>
-      <g transform="translate(${x - 52} ${y - 22})"><circle r="14" fill="#10163a" stroke="#fff" stroke-width="2.2"/><text y="5.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${u.h}</text></g>
-      <g transform="translate(${x + 30} ${y - 38})"><rect width="50" height="20" rx="10" fill="${lc}" stroke="#fff" stroke-width="2"/><text x="25" y="14.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${esc(u.lv)}</text></g>
-      <text class="b1-lbl" x="${x}" y="${y + 66}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" stroke="#10163a" stroke-width="4" paint-order="stroke">${esc(u.j)}</text></g>`;
-  }).join("");
-  if (sc) return `<svg class="b1-island" viewBox="0 0 800 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pulau bab ${b.no}">
-    <defs><linearGradient id="b1sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc.sea[0]}"/><stop offset="1" stop-color="${sc.sea[1]}"/></linearGradient><filter id="b1blur"><feGaussianBlur stdDeviation="5"/></filter></defs>
-    <rect width="800" height="720" rx="22" fill="url(#b1sc)"/>
-    <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"><path d="M24 40q40-14 80 0t80 0"/><path d="M600 30q40-14 80 0t80 0"/><path d="M30 700q40-14 80 0t80 0"/><path d="M600 700q40-14 80 0t80 0"/></g>
-    ${sc.art}${nodes}</svg>`;
-  return islandFrame(nodes, path, "Pulau bab " + b.no);
+// Pulau satu bab: gambar + logo subbab melayang di atas pedestal
+function subIslandHtml(b, dn) {
+  const P = PEDESTAL[b.no] || [], bg = BG[b.no] || ["#3a4590", "#1f2650"];
+  const pins = b.units.map((u, i) => { const pt = P[i] || [966, 700 + i * 80], ok = !!dn[u.u];
+    return `<button class="b1-pin${ok ? " ok" : ""}" style="left:${(pt[0] / 19.32).toFixed(2)}%;top:${(pt[1] / 19.32).toFixed(2)}%;--d:${(i * .35).toFixed(2)}s" onclick="route('jft-buku/${u.u}')" aria-label="Subbab ${u.h} ${esc(u.j)} ${esc(u.lv)}">
+      <span class="bub"><em>${ok ? "✅" : subIcon(u)}</em><i class="no">${u.h}</i></span>
+      <span class="nm">${esc(u.j)} ${badge(u.lv)}</span><span class="st"></span></button>`; }).join("");
+  return `<div class="b1-stage" style="--bg1:${bg[0]};--bg2:${bg[1]}"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
 }
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
@@ -154,8 +103,7 @@ async function renderPulau() {
     <div class="b1-prog"><div style="width:${pct}%"></div></div>
     <div class="b1-prog-t">${dcount} dari ${total} subbab selesai · ${pct}%</div>
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>
-    ${pulauSvg(B, dn)}
-    <div class="b1-chips">${B.babs.map((b, i) => { const r = babProg(b, dn); return `<button class="b1-chip ${r.st}" onclick="route('jft-bab/${b.no}')"><span class="ic">${r.st === "selesai" ? "✅" : ICON[i] || "📘"}</span><span class="tx"><b>Bab ${b.no}</b> ${esc(b.judul)}</span><span class="pg">${r.d}/${r.n}</span></button>`; }).join("")}</div>
+    ${pulauGrid(B, dn)}
     <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit
       <span class="b1-lg"><i style="background:#2a3270"></i>belum <i style="background:#e8731a"></i>sebagian <i style="background:#2e9e5b"></i>selesai</span></div>
     <p class="b1-note">Ketuk logo bab di pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
@@ -167,7 +115,6 @@ async function renderBab(params) {
   const B = await loadBook(); if (!B) return gagal;
   const n = +params[0] || 1, b = B.babs[n - 1]; if (!b) return gagal;
   const dn = done();
-  let sc = null; try { sc = (await import("./buku1-scenes.js?v=20261219b")).getScene(n); } catch (e) { sc = null; }
   const cards = b.units.map(u => `<div class="b1-house lv${u.lv.replace(".", "")}${dn[u.u] ? " ok" : ""}" onclick="route('jft-buku/${u.u}')" role="button" tabindex="0">
       <div class="roof"><span class="no">${u.h}</span></div>
       <div class="wall">
@@ -181,7 +128,7 @@ async function renderBab(params) {
   return `<div class="panel b1-wrap">
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <div class="b1-title"><div class="jp">島 · Bab ${b.no}</div><h1>${ICON[n - 1] || ""} ${esc(b.judul)}</h1><p>${b.units.length} subbab · ketuk bangunan untuk belajar</p></div>
-    ${subIslandSvg(b, dn, sc)}
+    ${subIslandHtml(b, dn)}
     <div class="b1-kingdom">${cards}</div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">← Bab ${n - 1}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${n + 1} →</button>` : ""}</div>
   </div>`;
