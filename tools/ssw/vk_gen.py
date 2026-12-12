@@ -1,6 +1,6 @@
 """Soal kosakata baru (arti & istilah JP) untuk menambah kumpulan ujian. python3 vk_gen.py <slug> <maks>  Idempotent: paket id 'xv-<bab>-N'. ORIGINAL LEARNING CONTENT Shirose."""
 import json, re, sys, random, collections
-slug = sys.argv[1]; mx = int(sys.argv[2]) if len(sys.argv) > 2 else 200
+slug = sys.argv[1]; mx = int(sys.argv[2]) if len(sys.argv) > 2 else 200; NO = int(sys.argv[3]) if len(sys.argv) > 3 else 4
 Q = f"data/ssw/{slug}/quiz.json"; q = json.load(open(Q, encoding="utf8"))
 v = json.load(open(f"data/ssw/{slug}/vocab.json", encoding="utf8")); v = v.get("items", v)
 for b in q["bab"]:
@@ -14,7 +14,8 @@ ok = [x for x in ok if len(x["kata"]) >= 2 and not re.search(r"[ぁ-ん]$", x["k
 fresh = [x for x in ok if x["kata"] not in txt]; r.shuffle(fresh)
 def kk(x): return x["kata"] if re.fullmatch(r"[゠-ヿー・A-Za-z0-9 ]+", x["kata"]) else x["kata"] + "（" + x["kana"] + "）"
 def uniqarti(x): return x["arti"].strip().lower()
-def pick(x, key, n=3):
+def pick(x, key, n=None):
+    n = n or NO - 1
     pool = [y for y in ok if y is not x and key(y) != key(x) and (y.get("cat") == x.get("cat"))]
     if len(pool) < n + 4: pool = [y for y in ok if y is not x and key(y) != key(x)]
     pool.sort(key=lambda y: abs(len(key(y)) - len(key(x))) + r.random() * 6)
@@ -32,8 +33,8 @@ for k, x in enumerate(fresh[:mx]):
     else:
         ws = pick(x, lambda y: y["kata"])
         qq = f"Istilah Jepang mana yang berarti “{x['arti']}”?"; opts = [kk(x)] + [kk(w) for w in ws]
-    if len(set(opts)) < 4: continue
-    idx = list(range(4)); r.shuffle(idx)
+    if len(set(opts)) < NO: continue
+    idx = list(range(NO)); r.shuffle(idx)
     items.append({"q": {"id": qq}, "opts": [{"id": opts[i]} for i in idx], "a": idx.index(0),
                   "exp": {"id": f"{x['kata']}（{x['kana']}, {x['romaji']}）= {x['arti']}."}, "bab": x.get("bab")})
 by = collections.defaultdict(list)
