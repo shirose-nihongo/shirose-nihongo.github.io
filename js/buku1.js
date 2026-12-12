@@ -94,13 +94,17 @@ function subIslandHtml(b, dn) {
   return `<div class="b1-stage"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
 }
 /* ---------- Hafalan (memakai mesin hafalan lama: flashcard, cocokkan, pilihan ganda) ---------- */
+const CATKEY = "shirose-b1-cat";
+const catSel = () => { const v = LS.get(CATKEY, []); return Array.isArray(v) ? v.filter(c => CAT[c]) : []; };
+const catBar = (units) => { const sel = catSel(), cnt = {}; units.forEach(u => Object.keys(CAT).forEach(c => { cnt[c] = (cnt[c] || 0) + (u.v[c] || []).length; }));
+  return `<div class="b1-cats"><span class="l">Jenis kata:</span><button class="${sel.length ? "" : "on"}" onclick="B1.cat('')">Semua</button>${Object.entries(CAT).filter(([c]) => cnt[c]).map(([c, n]) => `<button class="${sel.includes(c) ? "on" : ""}" onclick="B1.cat('${c}')">${CAT[c]} <small>${n}</small></button>`).join("")}<small class="h">Berlaku untuk materi &amp; hafalan</small></div>`; };
 const gnoMap = (B) => { let n = 0; const m = {}; B.units.forEach(u => { m[u.u] = n; n += nkata(u); }); return m; };
 function wordsOf(B, u, base) {
   let no = base; const out = [];
   Object.keys(CAT).forEach(c => (u.v[c] || []).forEach(x => { no++; out.push({ no, c, kata: x[0], kana: x[1], arti: x[2], tag: x[3] || "" }); }));
   return out;
 }
-const hafItemsOf = (B, units) => { const m = gnoMap(B); return units.flatMap(u => wordsOf(B, u, m[u.u]).map(w => ({ tipe: "ssw", idx: w.no - 1, no: w.no, front: w.kata, fraw: w.kata, reading: w.kana, back: w.arti, vid: "b1-" + w.no, badge: `JFT · BAB ${u.b}.${u.h}` }))); };
+const hafItemsOf = (B, units) => { const m = gnoMap(B), sel = catSel(); return units.flatMap(u => wordsOf(B, u, m[u.u]).filter(w => !sel.length || sel.includes(w.c)).map(w => ({ tipe: "ssw", idx: w.no - 1, no: w.no, front: w.kata, fraw: w.kata, reading: w.kana, back: w.arti, vid: "b1-" + w.no, badge: `JFT · BAB ${u.b}.${u.h}` }))); };
 const hafBar = (scope) => `<div class="b1-haf"><b>🧠 Hafalan</b>
   <button onclick="B1.haf('${scope}','flashcard')">🃏 Flashcard</button>
   <button onclick="B1.haf('${scope}','matching')">🔗 Pilih-pilih (cocokkan)</button>
@@ -142,6 +146,7 @@ async function renderBab(params) {
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <div class="b1-title"><div class="jp">BAB ${b.no}</div><h1>${esc(b.judul)}</h1><p class="tp2">${b.units.map(u => esc(u.j)).join(" · ")}</p><p>${b.units.length} subbab · ketuk nomor di pulau untuk belajar</p></div>
     ${subIslandHtml(b, dn)}
+    ${catBar(b.units)}
     ${hafBar("b" + b.no)}
     <div class="b1-kingdom">${cards}</div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">← Bab ${n - 1}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${n + 1} →</button>` : ""}</div>
@@ -152,9 +157,9 @@ async function renderBab(params) {
 let _tab = "kosakata";
 function kosHtml(B, u) {
   const vf = window.__vf, masu = !!(vf && vf.masu && vf.masu());
-  const m = gnoMap(B), ws = wordsOf(B, u, m[u.u]);
+  const m = gnoMap(B), sel = catSel(), ws = wordsOf(B, u, m[u.u]).filter(w => !sel.length || sel.includes(w.c));
   const hasKK = ws.some(w => w.c === "KK");
-  const bar = `${hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}`;
+  const bar = `${catBar([u])}${hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}`;
   let no = 0;
   const body = Object.entries(CAT).map(([c, nama]) => {
     const L = ws.filter(w => w.c === c); if (!L.length) return "";
@@ -194,11 +199,12 @@ async function renderBuku(params) {
 }
 window.B1 = {
   tab(t) { _tab = t; if (window._curPath) route(window._curPath); },
+  cat(c) { let v = catSel(); if (!c) v = []; else v = v.includes(c) ? v.filter(x => x !== c) : [...v, c]; LS.set(CATKEY, v); if (window._curPath) route(window._curPath); },
   vf(m) { window.setVerbForm && window.setVerbForm(m); if (window._curPath) route(window._curPath); },
   async haf(scope, mode) {
     const B = await loadBook(); if (!B || !window.sswHafalStart) return;
     const units = scope[0] === "b" ? B.units.filter(u => u.b === +scope.slice(1)) : B.units.filter(u => u.u === +scope.slice(1));
-    const items = hafItemsOf(B, units); if (!items.length) return;
+    const items = hafItemsOf(B, units); if (!items.length) { if (window.toast) window.toast("Tidak ada kata untuk jenis kata yang dipilih"); return; }
     let md = mode; if (md === "mixed") md = ["flashcard", "multiple", "matching"][Math.floor(Math.random() * 3)];
     const prev = window.__sswSlug; window.__sswSlug = () => "jft-baru";
     await window.sswHafalStart({ items, mode: md, back: scope[0] === "b" ? "jft-bab/" + scope.slice(1) : "jft-buku/" + scope.slice(1) });
