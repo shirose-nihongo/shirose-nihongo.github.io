@@ -2610,7 +2610,7 @@ const _parentOf = (path) => {
   if (n === "ujian-riwayat") return "ujian";
   if (n === "sylabus-ujian" || n === "sylabus-hafal" || n === "sylabus-jadwal" || n === "sylabus-materi" || n === "sylabus-hafalan" || n === "sylabus-peta") return "sylabus";
   if (n === "jft") return "pilih-level";
-  if (n === "jft-belajar") return "home";
+  if (n === "jft-belajar") return "pilih-level";
   if (n === "jft-bab") return "jft-belajar";
   if (n === "jft-hafal") return (window.__jftHaf && window.__jftHaf.back) || "jft-belajar";
   if (n === "jft-buku") return "jft-bab/" + ((window.__b1 && window.__b1.bab) || 1);
