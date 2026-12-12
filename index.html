@@ -1540,7 +1540,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 .kimg{display:block;max-width:min(100%,360px);max-height:240px;margin:10px auto;border-radius:12px;object-fit:contain}
 .vf-row{margin:8px 0;font-size:13px;color:var(--gray);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vf-sw{display:inline-flex;gap:6px}
 </style>
-<link rel="stylesheet" href="./css/shirose-extra.css?v=20261222p"/>
+<link rel="stylesheet" href="./css/shirose-extra.css?v=20261222y"/>
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261204a"/>
@@ -1703,7 +1703,7 @@ const _LAZY = {
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261210q").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku"],
-    load: () => import("./js/buku1.js?v=20261222r").then(m => m.BUKU1_ROUTES) },
+    load: () => import("./js/buku1.js?v=20261222z").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
     load: () => import("./js/silabus-harian.js?v=20261216b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
@@ -2709,7 +2709,7 @@ function _updateFabNav(name){
 /* Chibi di halaman yang tidak punya pemasangan sendiri: hiragana/katakana (hafalan & tes ada benar/salah → belajar),
    mensetsu (latihan wawancara, tanpa benar/salah → jalan-jalan "ganbatte"; kartu hafalan mensetsu → belajar). */
 // Layar baca materi (SSW / JFT / JLPT / kana): teman belajar ikut menemani.
-const _CHIBI_BACA = new Set(["materi","kosakata","kanji","bunpou","rangkuman","ssw-rangkuman","jft-rangkuman","sylabus","syl",
+const _CHIBI_BACA = new Set(["jft-belajar","jft-bab","jft-buku","materi","kosakata","kanji","bunpou","rangkuman","ssw-rangkuman","jft-rangkuman","sylabus","syl",
   "pelajaran","anki","ssw-pustaka","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-diagram","ssw-progres","kana-baca","kana-aturan","kana-tabel","kana-order","kana-tulis"]);
 function _autoChibi(name){
   try {
@@ -2862,8 +2862,8 @@ function renderCharaOrbital(){
   const _isJft = String(state.level).startsWith("ir");
   if (_isJft){
     // JFT: Materi, Hafalan & Ujian diganti satu tombol "Mulai belajar" (Pulau Pelajaran, Buku 1 digital);
-    // Kalender & Peringkat turun ke bawah panggung (lihat .home-lower).
-    const keep = NAV.filter(n => !["materi","hafalan","ujian","kalender","leaderboard"].includes(n.route));
+    // Kalender & Peringkat tetap ada di menu JFT.
+    const keep = NAV.filter(n => !["materi","hafalan","ujian"].includes(n.route));
     keep.forEach(n => { if (n.route === "rangkuman") n.route = "jft-rangkuman"; });
     NAV.length = 0;
     NAV.push({ icon:"🏝️", jp:"学習", lbl:"MULAI BELAJAR", route:"jft-belajar", deg:0 }, ...keep);
@@ -3147,6 +3147,7 @@ function renderHome(){
     const h = await ringkasanTerakhir(); const el = document.getElementById("jx-home-last");
     if (h && el) el.textContent = `Nilai terakhir: ${h.skor}% · ${h.judul}`;
   }, 0);
+  if (String(state.level).startsWith("ir")) { setTimeout(() => route("jft-belajar"), 0); return '<div class="loading">Memuat…</div>'; }
   return renderCharaOrbital();
 }
 
