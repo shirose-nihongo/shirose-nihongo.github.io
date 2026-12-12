@@ -326,3 +326,11 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-pin .nm .b1-badge{font-size:.85em;padding:0 5px}
 .b1-pin .st{border-width:5px;border-top-width:8px}
 .b1-isle .pic{-webkit-mask-image:radial-gradient(closest-side,#000 94%,transparent 100%);mask-image:radial-gradient(closest-side,#000 94%,transparent 100%)}
+/* latar laut ala SSW */
+.b1-wrap{position:relative;overflow:hidden}.b1-wrap>*{position:relative;z-index:2}.b1-wrap>.b1-sea{position:absolute;z-index:0}
+.b1-sea{background:linear-gradient(180deg,#1b4f9c 0%,#2a86d0 35%,#3fb5e6 68%,#9fe6f0 100%)!important;border-radius:inherit;inset:0!important}
+.b1-stage{background:none!important;box-shadow:none!important;padding:6px;margin:6px -6px 0}
+.b1-sbox>img{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 98%);mask-image:radial-gradient(closest-side,#000 74%,transparent 98%)}
+.b1-isle .pic{-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent 99%);mask-image:radial-gradient(closest-side,#000 76%,transparent 99%);box-shadow:none}
+.b1-pin .bub em{font:800 clamp(18px,3.8vw,30px)/1 system-ui;color:#1c2766}
+.b1-pin .bub .ck{position:absolute;right:-5px;bottom:-3px;width:clamp(15px,3vw,21px);aspect-ratio:1;border-radius:50%;background:#2e9e5b;color:#fff;font:800 clamp(9px,1.8vw,13px)/1 system-ui;display:flex;align-items:center;justify-content:center;border:2px solid #fff}

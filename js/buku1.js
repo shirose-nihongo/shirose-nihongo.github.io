@@ -73,7 +73,7 @@ const PEDESTAL = {
 };
 // warna latar halaman tiap bab (diambil dari laut/latar gambar)
 const BG = { 1: ["#ece9de", "#c7e4e3"], 2: ["#27224a", "#222145"], 3: ["#87ccd3", "#57a4b6"], 4: ["#f9d5cd", "#eeb0ad"], 5: ["#f9c081", "#d67d58"], 6: ["#549ec4", "#458baf"], 7: ["#244b70", "#244c6e"], 8: ["#eed5a2", "#d1a36c"], 9: ["#4fa3ce", "#51a1c5"], 10: ["#c9e9e3", "#88c9ce"], 11: ["#f8d2cc", "#f4b8b6"], 12: ["#286290", "#2a658d"], 13: ["#6b9ab0", "#5e8ca2"], 14: ["#e5c695", "#deb57e"] };
-const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=1`;
+const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=2`;
 // Peta utama: 14 pulau melayang
 function pulauGrid(B, dn) {
   return `<div class="b1-isles">${B.babs.map((b, i) => { const r = babProg(b, dn);
@@ -89,16 +89,16 @@ function subIslandHtml(b, dn) {
   const P = PEDESTAL[b.no] || [], bg = BG[b.no] || ["#3a4590", "#1f2650"];
   const pins = b.units.map((u, i) => { const pt = P[i] || [966, 700 + i * 80], ok = !!dn[u.u];
     return `<button class="b1-pin${ok ? " ok" : ""}" style="left:${(pt[0] / 19.32).toFixed(2)}%;top:${(pt[1] / 19.32).toFixed(2)}%;--d:${(i * .35).toFixed(2)}s" onclick="route('jft-buku/${u.u}')" aria-label="Subbab ${u.h} ${esc(u.j)} ${esc(u.lv)}">
-      <span class="bub"><em>${ok ? "✅" : subIcon(u)}</em><i class="no">${u.h}</i></span>
+      <span class="bub"><em>${u.h}</em>${ok ? '<i class="ck">✓</i>' : ""}</span>
       <span class="nm">${esc(u.j)} ${badge(u.lv)}</span><span class="st"></span></button>`; }).join("");
-  return `<div class="b1-stage" style="--bg1:${bg[0]};--bg2:${bg[1]}"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
+  return `<div class="b1-stage"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
 }
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
   const dn = done(), total = B.units.length, dcount = B.units.filter(u => dn[u.u]).length;
   const next = B.units.find(u => !dn[u.u]) || B.units[0];
   const pct = Math.round(dcount * 100 / total);
-  return `<div class="panel b1-wrap">
+  return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="b1-title"><div class="jp">日本語 · 学習島</div><h1>🏝️ PULAU JFT</h1><p>Buku 1 · Kosakata &amp; Kanji · 14 bab</p></div>
     <div class="b1-prog"><div style="width:${pct}%"></div></div>
     <div class="b1-prog-t">${dcount} dari ${total} subbab selesai · ${pct}%</div>
@@ -125,7 +125,7 @@ async function renderBab(params) {
         <div class="m">${nkata(u)} kata · ${u.k.length} kanji${dn[u.u] ? " · ✓ selesai" : ""}</div>
       </div></div>`).join("");
   const prev = B.babs[n - 2], nxt = B.babs[n];
-  return `<div class="panel b1-wrap">
+  return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <div class="b1-title"><div class="jp">島 · Bab ${b.no}</div><h1>${ICON[n - 1] || ""} ${esc(b.judul)}</h1><p>${b.units.length} subbab · ketuk bangunan untuk belajar</p></div>
     ${subIslandHtml(b, dn)}
