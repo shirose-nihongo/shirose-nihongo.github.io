@@ -339,3 +339,12 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-isle .pic img{filter:drop-shadow(0 12px 8px rgba(0,25,70,.35))}
 .b1-sbox>img{filter:drop-shadow(0 14px 10px rgba(0,25,70,.35))}
 .b1-isle .pic{aspect-ratio:1}
+
+/* ombak putih baru di dasar pulau (tanpa aura air lama) */
+.b1-isle .pic,.b1-sbox{position:relative;isolation:isolate}
+.b1-isle .pic::before,.b1-sbox::before{content:"";position:absolute;left:12%;right:12%;top:60%;height:30%;z-index:-1;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(255,255,255,.0) 38%,rgba(255,255,255,.85) 52%,rgba(255,255,255,.35) 66%,rgba(255,255,255,0) 76%);
+ filter:blur(2px);animation:b1wv 3.6s ease-in-out infinite}
+.b1-isle .pic::after,.b1-sbox::after{content:"";position:absolute;left:20%;right:20%;top:66%;height:22%;z-index:-1;border-radius:50%;
+ border:3px solid rgba(255,255,255,.55);filter:blur(1px);animation:b1wv 3.6s ease-in-out -1.8s infinite}
+@keyframes b1wv{0%,100%{transform:scale(.96);opacity:.75}50%{transform:scale(1.06);opacity:1}}
