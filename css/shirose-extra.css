@@ -377,3 +377,5 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-isle .pic,.b1-sbox>img{-webkit-mask-image:radial-gradient(closest-side,#000 90%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 90%,transparent 100%)!important;border-radius:0;overflow:visible}
 .b1-isle .pic img,.b1-sbox>img{filter:none!important}
 .b1-isle .pic img{object-fit:cover}
+
+.b1-isle .pic,.b1-sbox>img{-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)!important;mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)!important}
