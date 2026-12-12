@@ -112,7 +112,10 @@ const hafBar = (scope, kind) => { kind = kind === "kanji" ? "kanji" : "kosakata"
   <button onclick="route('jft-hafal/${scope}/${kind}')">🔗 Pilih-pilih (cocokkan)</button>
   <button onclick="route('jft-hafal/${scope}/${kind}')">✅ Pilihan ganda</button>
   <button onclick="route('jft-hafal/${scope}/${kind}')">⚙️ Atur hafalan</button></div>`; };
-const kanjiItemsOf = (B, units) => { const ks = Object.keys(B.kanji); return units.flatMap(u => u.k.map(c => { const k = B.kanji[c], no = 300000 + ks.indexOf(c); return { tipe: "ssw", idx: no - 1, no, front: c, fraw: c, reading: (k.kun || k.on || "").split(/[、,\s]/)[0] || "", back: k.a, vid: "b1-k" + no, badge: `JFT · BAB ${u.b}.${u.h} · 漢字` }; })); };
+const kanjiItemsOf = (B, units) => { const ks = Object.keys(B.kanji), seen = new Set(), out = [];
+  /* Hafalan Kanji = semua "anak kanji": kosakata contoh tiap kanji (seperti hafalan Kanji JLPT, bukan kanji satuan). */
+  units.forEach(u => u.k.forEach(c => { const k = B.kanji[c], ki = ks.indexOf(c); (k.ex || []).forEach((w, j) => { if (seen.has(w[0])) return; seen.add(w[0]); const no = 500000 + ki * 10 + j; out.push({ tipe: "ssw", idx: no - 1, no, front: w[0], fraw: w[0], reading: w[1], back: w[2], vid: "b1-x" + no, badge: `JFT · BAB ${u.b}.${u.h} · 漢字 ${c}` }); }); }));
+  return out; };
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
   setTimeout(() => { try { window._fillHomeCalendar && window._fillHomeCalendar(); } catch (e) {} }, 60);
