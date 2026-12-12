@@ -117,7 +117,7 @@ async function renderPulau() {
   const next = B.units.find(u => !dn[u.u]) || B.units[0];
   const pct = Math.round(dcount * 100 / total);
   return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
-    <div class="b1-hub"><button class="b1-ul" onclick="route('jft-tryout')"><b>📝 ULANGAN · TRYOUT JFT</b><small>Simulasi JFT-Basic 50 soal · 60 menit</small></button>
+    <div class="b1-hub"><div class="b1-chara">${window.__chara ? window.__chara() : ""}</div><button class="b1-ul" onclick="route('jft-tryout')"><b>📝 ULANGAN · TRYOUT JFT</b><small>Simulasi JFT-Basic 50 soal · 60 menit</small></button>
       <div class="b1-menu">${[["🛒","Shop","shop"],["📋","Sylabus","sylabus"],["🏆","Leaderboard","leaderboard"],["🧠","Hafalan","hafalan"],["📅","Kalender","kalender"],["📒","Rangkuman","jft-rangkuman"]].map(m => `<button onclick="route('${m[2]}')"><i>${m[0]}</i>${m[1]}</button>`).join("")}</div></div>
     <div class="b1-title"><div class="jp">日本語 · 学習島</div><h1>BELAJAR JFT</h1><p>dari Buku Shirose · 14 bab</p></div>
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>

@@ -529,3 +529,4 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-subnav button,.b1-subnav button.r{max-width:none!important;flex:1 1 0!important;padding:8px 10px}
 .b1-subnav button small{font-size:calc(11px * var(--fs,1))}
 .b1-subnav button b{font-size:calc(14px * var(--fs,1))!important}
+.b1-chara{display:flex;justify-content:center;margin:-40px 0 8px}.b1-chara>*{transform:scale(.8);transform-origin:center top;max-height:260px}
