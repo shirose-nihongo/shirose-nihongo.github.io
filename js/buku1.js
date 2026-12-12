@@ -115,6 +115,7 @@ const hafBar = (scope, kind) => { kind = kind === "kanji" ? "kanji" : "kosakata"
 const kanjiItemsOf = (B, units) => { const ks = Object.keys(B.kanji); return units.flatMap(u => u.k.map(c => { const k = B.kanji[c], no = 300000 + ks.indexOf(c); return { tipe: "ssw", idx: no - 1, no, front: c, fraw: c, reading: (k.kun || k.on || "").split(/[、,\s]/)[0] || "", back: k.a, vid: "b1-k" + no, badge: `JFT · BAB ${u.b}.${u.h} · 漢字` }; })); };
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
+  setTimeout(() => { try { window._fillHomeCalendar && window._fillHomeCalendar(); } catch (e) {} }, 60);
   const dn = done(), total = B.units.length, dcount = B.units.filter(u => dn[u.u]).length;
   const next = B.units.find(u => !dn[u.u]) || B.units[0];
   const pct = Math.round(dcount * 100 / total);
@@ -125,6 +126,7 @@ async function renderPulau() {
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>
     ${pulauGrid(B, dn)}
     <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit</div>
+    <div class="panel" id="home-calendar-panel" style="margin-top:14px"><h2>📅 Kalender Belajar</h2><div id="home-cal-body"><div style="color:var(--gray);padding:20px;text-align:center">Memuat kalender...</div></div></div>
     <p class="b1-note">Ketuk pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
   </div>`;
 }
