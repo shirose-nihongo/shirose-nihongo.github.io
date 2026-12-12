@@ -1703,7 +1703,7 @@ const _LAZY = {
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261210q").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
-    load: () => import("./js/buku1.js?v=20261223c").then(m => m.BUKU1_ROUTES) },
+    load: () => import("./js/buku1.js?v=20261223f").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
     load: () => import("./js/silabus-harian.js?v=20261216b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
@@ -1849,6 +1849,7 @@ const RK_ROUTE = { jlpt: "rangkuman", ssw: "ssw-rangkuman", jft: "jft-rangkuman"
 window._rkBidangDari = (sumber) => {
   if (/ssw/i.test(String(sumber || ""))) return "ssw";
   const h = location.hash.slice(1);
+  if (/jft/i.test(String(sumber || "")) || (window.__sswSlug && window.__sswSlug() === "jft-baru" && state.hafalan_ctx === "ssw")) return "jft";   // hafalan Buku JFT memakai mesin SSW → jangan masuk Rangkuman SSW
   if (state.hafalan_ctx === "ssw" || h.startsWith("ssw")) return "ssw";
   if (String(state.level).startsWith("ir") || h.startsWith("jft")) return "jft";
   return "jlpt";
