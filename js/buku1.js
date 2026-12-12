@@ -190,6 +190,7 @@ function kanjiHtml(B, u) {
       <div class="ex">${k.ex.map(w => `<div><span class="w${w[3] ? " jf" : ""}">${esc(w[0])}</span> <span class="r">${esc(w[1])}</span> <span class="m">${esc(w[2])}</span></div>`).join("")}</div></div>`;
   }).join("")}</div>`;
 }
+const subNav = (prev, nxt) => `<div class="b1-babnav b1-subnav">${prev ? `<button onclick="route('jft-buku/${prev.u}');window.scrollTo(0,0)"><small>← Subbab sebelumnya</small><b>${prev.b}.${prev.h} · ${esc(prev.j)}</b></button>` : "<span></span>"}${nxt ? `<button class="r" onclick="route('jft-buku/${nxt.u}');window.scrollTo(0,0)"><small>Subbab berikutnya →</small><b>${nxt.b}.${nxt.h} · ${esc(nxt.j)}</b></button>` : "<span></span>"}</div>`;
 async function renderBuku(params) {
   const B = await loadBook(); if (!B) return gagal;
   const id = +params[0] || 1, u = B.units.find(x => x.u === id); if (!u) return gagal;
@@ -197,6 +198,7 @@ async function renderBuku(params) {
   window.__b1 = { u: id, bab: u.b };
   return `<div class="panel b1-wrap" id="b1-read">
     ${babNav(B, u.b)}
+    ${subNav(prev, nxt)}
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-bab/${u.b}')">← Bab ${u.b}</button><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
     <div class="b1-lvn">${esc(u.bj)} · tingkat ${esc(LVN[u.lv] || u.lv)}</div>
@@ -204,7 +206,7 @@ async function renderBuku(params) {
     ${_tab === "kosakata" ? toolHtml(B, u) : ""}
     <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : kanjiHtml(B, u)}</div>
     <div class="b1-foot">${nxt && !dn[u.u] ? `<button class="btn b1-lanjut" onclick="B1.selesaiLanjut(${u.u},${nxt.u})">✅ Selesai &amp; lanjut ke subbab berikutnya →</button>` : ""}<button class="btn ${dn[u.u] ? "ghost" : (nxt ? "ghost" : "")}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai saja"}</button></div>
-    <div class="b1-babnav b1-subnav">${prev ? `<button onclick="route('jft-buku/${prev.u}');window.scrollTo(0,0)"><small>← Subbab sebelumnya</small><b>${prev.b}.${prev.h} · ${esc(prev.j)}</b></button>` : "<span></span>"}${nxt ? `<button class="r" onclick="route('jft-buku/${nxt.u}');window.scrollTo(0,0)"><small>Subbab berikutnya →</small><b>${nxt.b}.${nxt.h} · ${esc(nxt.j)}</b></button>` : "<span></span>"}</div>
+    ${subNav(prev, nxt)}
   </div>`;
 }
 window.B1 = {

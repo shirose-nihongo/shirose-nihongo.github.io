@@ -1703,7 +1703,7 @@ const _LAZY = {
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261210q").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku"],
-    load: () => import("./js/buku1.js?v=20261222q").then(m => m.BUKU1_ROUTES) },
+    load: () => import("./js/buku1.js?v=20261222r").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
     load: () => import("./js/silabus-harian.js?v=20261216b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
