@@ -560,11 +560,11 @@ body #b1-read .b1-kgrid{grid-template-columns:repeat(var(--cm,2),minmax(0,1fr))}
 .topbar .king-logo{display:none;align-items:center;gap:8px;text-decoration:none;flex:none;position:relative}
 body.on-ssw .topbar .brand.logo{display:none}
 body.on-ssw .topbar .king-logo{display:flex}
-.king-logo .kl-crown{width:38px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 0 7px var(--pink)) drop-shadow(0 0 14px var(--pink))}
-.king-logo::before{content:"";position:absolute;left:-6px;top:50%;width:50px;height:50px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--pink) 0%,transparent 68%);opacity:.5;animation:klAura 3s ease-in-out infinite;pointer-events:none}
-@keyframes klAura{0%,100%{opacity:.35;transform:translateY(-50%) scale(.92)}50%{opacity:.7;transform:translateY(-50%) scale(1.08)}}
+.king-logo .kl-crown{width:38px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--pink) 45%,transparent))}
+.king-logo::before{content:"";position:absolute;left:-6px;top:50%;width:50px;height:50px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--pink) 55%,transparent) 0%,transparent 66%);opacity:.28;animation:klAura 4s ease-in-out infinite;pointer-events:none}
+@keyframes klAura{0%,100%{opacity:.2;transform:translateY(-50%) scale(.96)}50%{opacity:.34;transform:translateY(-50%) scale(1.04)}}
 .king-logo .kl-text{display:flex;flex-direction:column;line-height:1;position:relative;z-index:1}
 .king-logo .kl-king{font-size:11px;font-weight:900;letter-spacing:.34em;color:#fff;margin-bottom:2px;padding-left:1px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.king-logo .kl-ssw{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--pink);text-shadow:0 1px 2px rgba(0,0,0,.5),0 0 10px color-mix(in srgb,var(--pink) 55%,transparent)}
+.king-logo .kl-ssw{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--pink);text-shadow:0 1px 2px rgba(0,0,0,.5)}
 @media(max-width:560px){.king-logo .kl-crown{width:32px}.king-logo .kl-ssw{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.king-logo::before{animation:none}}
