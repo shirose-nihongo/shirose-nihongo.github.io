@@ -573,3 +573,8 @@ body.on-ssw .topbar .king-logo{display:flex}
 .b1-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .b1-bnv{display:flex;gap:8px;margin-left:auto}
 .b1-bottom{margin-top:14px}
+/* ===== Aura pulau (Buku 1): halo ikut warna tema, bagian putih tetap ada ===== */
+.b1-isle .pic{position:relative;isolation:isolate}
+.b1-isle .pic::after,.b1-isle .pic::before{content:""!important;display:block!important;position:absolute;left:0;top:0;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:1;transform:none;filter:none;box-shadow:none;pointer-events:none;border-radius:0}
+.b1-isle .pic::after{z-index:2;background:radial-gradient(closest-side,transparent 72%,color-mix(in srgb,var(--pink) 70%,transparent) 88%,var(--pink) 100%);mix-blend-mode:color}
+.b1-isle .pic::before{z-index:3;background:radial-gradient(closest-side,transparent 74%,rgba(255,255,255,.55) 86%,rgba(255,255,255,.15) 95%,transparent 100%);mix-blend-mode:screen}
