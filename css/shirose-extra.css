@@ -334,3 +334,8 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-isle .pic{-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent 99%);mask-image:radial-gradient(closest-side,#000 76%,transparent 99%);box-shadow:none}
 .b1-pin .bub em{font:800 clamp(18px,3.8vw,30px)/1 system-ui;color:#1c2766}
 .b1-pin .bub .ck{position:absolute;right:-5px;bottom:-3px;width:clamp(15px,3vw,21px);aspect-ratio:1;border-radius:50%;background:#2e9e5b;color:#fff;font:800 clamp(9px,1.8vw,13px)/1 system-ui;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+/* tanpa aura: gambar pulau berlatar transparan */
+.b1-isle .pic,.b1-sbox>img{-webkit-mask-image:none!important;mask-image:none!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.b1-isle .pic img{filter:drop-shadow(0 12px 8px rgba(0,25,70,.35))}
+.b1-sbox>img{filter:drop-shadow(0 14px 10px rgba(0,25,70,.35))}
+.b1-isle .pic{aspect-ratio:1}
