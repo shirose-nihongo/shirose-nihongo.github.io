@@ -38,51 +38,74 @@ const loading = '<div class="loading">Memuat buku…</div>';
 const gagal = '<div class="panel"><div class="empty">Buku belum bisa dimuat. Periksa koneksi lalu coba lagi.</div></div>';
 
 /* ---------- Peta pulau ---------- */
-const POS = [  // 14 titik di sepanjang jalur pulau (viewBox 800×520)
-  [95, 420], [190, 365], [120, 285], [215, 225], [140, 150], [270, 105], [390, 150],
-  [470, 85], [575, 125], [520, 225], [635, 270], [540, 345], [650, 410], [455, 430],
-];
-function pulauSvg(B, dn) {
-  const prog = (b) => { const n = b.units.length, d = b.units.filter(u => dn[u.u]).length; return [d, n]; };
-  const path = POS.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
-  const nodes = B.babs.map((b, i) => {
-    const [x, y] = POS[i] || [400, 260], [d, n] = prog(b), full = d === n && n > 0;
-    const ring = `<circle cx="${x}" cy="${y}" r="27" fill="${full ? "#2e9e5b" : d ? "#e8731a" : "#2a3270"}" stroke="#fff" stroke-width="3"/>`;
-    const lbl = b.judul.length > 22 ? b.judul.slice(0, 21) + "…" : b.judul;
-    return `<g class="b1-node" onclick="route('jft-bab/${b.no}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')route('jft-bab/${b.no}')">
-      ${ring}<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${full ? "✓" : b.no}</text>
-      <text x="${x}" y="${y + 47}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" stroke="#10163a" stroke-width="3" paint-order="stroke">${esc(lbl)}</text>
-      <text x="${x}" y="${y - 35}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" stroke="#10163a" stroke-width="3" paint-order="stroke">${d}/${n}</text></g>`;
-  }).join("");
-  return `<svg class="b1-island" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta pulau pelajaran JFT">
-    <defs>
-      <linearGradient id="b1sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4f9c"/><stop offset="1" stop-color="#0d2a5c"/></linearGradient>
-      <radialGradient id="b1land" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#8fd16b"/><stop offset="1" stop-color="#4f9d4a"/></radialGradient>
-    </defs>
-    <rect width="800" height="520" rx="22" fill="url(#b1sea)"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"><path d="M30 60q40-14 80 0t80 0"/><path d="M600 40q40-14 80 0t80 0"/><path d="M40 490q40-14 80 0t80 0"/><path d="M640 480q40-14 80 0t60 0"/></g>
-    <path d="M70 410C20 330 60 250 70 190c10-70 80-120 150-110 70-60 190-70 260-30 60-30 150-20 200 30 50 30 90 90 60 150 40 40 40 120-20 160-30 50-110 70-180 60-70 40-190 50-260 10-90 20-170-10-210-60z" fill="#f3dd9c"/>
-    <path d="M85 405C45 335 78 262 88 205c10-60 70-100 130-92 68-52 170-60 235-24 58-25 130-16 172 28 44 26 76 78 52 130 34 34 34 104-18 138-26 44-96 60-156 52-62 34-166 44-228 8-80 16-146-8-182-48z" fill="url(#b1land)"/>
-    <path d="M300 245l45-70 38 50 30-42 52 62z" fill="#7a8f6a" opacity=".75"/><path d="M345 175l12 16h-24z" fill="#fff" opacity=".85"/>
-    <g fill="#2f7d3a"><circle cx="330" cy="300" r="13"/><circle cx="352" cy="312" r="10"/><circle cx="385" cy="285" r="12"/><circle cx="420" cy="330" r="11"/><circle cx="235" cy="320" r="10"/><circle cx="600" cy="195" r="11"/></g>
-    <path d="${path}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" stroke-linejoin="round"/>
-    <g transform="translate(700 470)"><path d="M-30 0h60l-10 16h-40z" fill="#8b5a2b"/><path d="M0 -40v38l24-8z" fill="#fff"/></g>
-    ${nodes}</svg>`;
+// Logo perwakilan tiap bab (urut Bab 1-14)
+const babProg = (b, dn) => { const n = b.units.length, d = b.units.filter(u => dn[u.u]).length; return { d, n, st: d === n && n ? "selesai" : d ? "proses" : "belum" }; };
+// Logo tiap subbab (kunci = nama subbab); bila tak ada, pakai logo babnya
+const SUBICON = { Perkenalan: "🙋", Keluarga: "👨‍👩‍👧", Tunjuk: "👉", Ungkapan: "💬", Tanggapan: "🗣️", Kalender: "📅", Waktu: "⏰", Frekuensi: "🔁",
+  Rumah: "🏠", Elektronik: "📺", Perkakas: "🔧", Kendaraan: "🚗", Pakaian: "👕", Warna: "🎨", Segar: "🥬", Bahan: "🥚", Hidangan: "🍱", Minuman: "🥤",
+  Rasa: "😋", Dapur: "🍳", Restoran: "🍽️", Belajar: "📚", Hitungan: "🔢", Hobi: "🎮", Ponsel: "📱", Festival: "🎆", Wisata: "🧳", Belanja: "🛒",
+  Layanan: "🛎️", Cuaca: "⛅", Alam: "🏞️", Hewan: "🐶", Bencana: "🌪️", Sampah: "♻️", Tubuh: "🧍", Kesehatan: "🩺", Olahraga: "⚽", Perasaan: "😊",
+  Negara: "🌏", Kota: "🏙️", Jalan: "🛣️", Pekerjaan: "💼", Rapat: "👥", Shift: "🕘", Melamar: "📝", Penghubung: "🔗", Dokumen: "📄", Gaji: "💴", Sewa: "🔑" };
+const ITEMS = { Perkenalan: "🤝📛🎓", Keluarga: "👨👩👧👴", Tunjuk: "👈📍🔎", Ungkapan: "🙇💬🙏", Tanggapan: "👍❓😲", Kalender: "📆🗓️🎂", Waktu: "🕐⌚⏳", Frekuensi: "🔄📊☀️",
+  Rumah: "🛋️🚪🪟", Elektronik: "💡🔌📺", Perkakas: "🔨🪛🧹", Kendaraan: "🚌🚲🚄", Pakaian: "👔👖🧢", Warna: "🔴🔵🟡", Segar: "🍎🥕🐟", Bahan: "🧂🥚🌾", Hidangan: "🍚🍣🍜", Minuman: "☕🍵🧃",
+  Rasa: "🌶️🍬🍋", Dapur: "🍴🔪🍲", Restoran: "🧾🥢🍽️", Belajar: "✏️📖🎒", Hitungan: "1️⃣➕🧮", Hobi: "🎨🎸📷", Ponsel: "📲💬🔋", Festival: "🎎🏮🎇", Wisata: "🗻🏯🎫", Belanja: "🛒💴🏷️",
+  Layanan: "🏦📮💇", Cuaca: "☔❄️🌡️", Alam: "🌸⛰️🌊", Hewan: "🐱🐟🐦", Bencana: "🌋🌀🚨", Sampah: "🗑️🧴📦", Tubuh: "👀👂✋", Kesehatan: "💊🌡️😷", Olahraga: "🏃🏊🥋", Perasaan: "😢😠❤️",
+  Negara: "🇯🇵🇮🇩🗺️", Kota: "🏬🏦🚉", Jalan: "🚦🛣️➡️", Pekerjaan: "👷🧰📋", Rapat: "📊💻🗂️", Shift: "🌙☀️📅", Melamar: "📝📨🧑‍💼", Penghubung: "➕↔️🔗", Dokumen: "🪪📑🖋️", Gaji: "💰🧾🏧", Sewa: "🏘️🔑📃" };
+const subItems = (u) => ITEMS[u.j] || "";
+const subIcon = (u) => SUBICON[u.j] || ICON[u.b - 1] || "📘";
+const ICON = ["🙋", "⏰", "🏠", "👕", "🍜", "🏫", "🎌", "🛍️", "🌳", "🏥", "💬", "🏙️", "💼", "📄"];
+// Pulau tiap bab = gambar (img/jft-pulau/bN.webp); titik pedestal (px pada gambar 1932×1932) untuk menaruh logo subbab melayang
+const PEDESTAL = {
+  1: [[453, 970], [660, 1115], [965, 1215], [1268, 1118], [1475, 962]],
+  2: [[965, 720], [720, 985], [1210, 985]],
+  3: [[685, 960], [800, 750], [940, 1190], [1330, 1090], [1045, 835]],
+  4: [[900, 1030], [1100, 1160]],
+  5: [[757, 968], [965, 865], [1175, 985], [965, 1100], [742, 1225], [1190, 1195], [965, 1345]],
+  6: [[990, 1130], [1303, 938]],
+  7: [[540, 830], [965, 890], [950, 600], [1410, 975], [960, 1295]],
+  8: [[710, 1110], [965, 1265]],
+  9: [[965, 985], [620, 730], [1310, 730], [1310, 1140], [555, 1190]],
+  10: [[965, 720], [965, 1260], [1320, 1010]],
+  11: [[965, 985]],
+  12: [[1015, 925], [660, 1170], [1015, 1350]],
+  13: [[765, 1010], [965, 1010], [1170, 1010], [760, 1200], [965, 1200], [1170, 1200]],
+  14: [[640, 1010], [1295, 1020], [965, 590]],
+};
+// warna latar halaman tiap bab (diambil dari laut/latar gambar)
+const BG = { 1: ["#ece9de", "#c7e4e3"], 2: ["#27224a", "#222145"], 3: ["#87ccd3", "#57a4b6"], 4: ["#f9d5cd", "#eeb0ad"], 5: ["#f9c081", "#d67d58"], 6: ["#549ec4", "#458baf"], 7: ["#244b70", "#244c6e"], 8: ["#eed5a2", "#d1a36c"], 9: ["#4fa3ce", "#51a1c5"], 10: ["#c9e9e3", "#88c9ce"], 11: ["#f8d2cc", "#f4b8b6"], 12: ["#286290", "#2a658d"], 13: ["#6b9ab0", "#5e8ca2"], 14: ["#e5c695", "#deb57e"] };
+const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=11`;
+// Peta utama: 14 pulau melayang
+function pulauGrid(B, dn) {
+  return `<div class="b1-isles">${B.babs.map((b, i) => { const r = babProg(b, dn);
+    return `<button class="b1-isle ${i % 2 ? "kn" : "kr"} ${r.st}" style="--d:${(i % 5) * .5}s" onclick="route('jft-bab/${b.no}')" aria-label="Bab ${b.no} ${esc(b.judul)}">
+      <span class="pic"><img src="${pulauImg(b.no)}" alt="" loading="lazy" decoding="async"></span>
+      <span class="tt"><b>Bab ${b.no}</b>${esc(b.judul)}</span>
+      <span class="pg"><i style="width:${r.n ? Math.round(r.d * 100 / r.n) : 0}%"></i></span>
+      <span class="ct">${r.d}/${r.n} subbab</span></button>`; }).join("")}</div>`;
+}
+// Pulau satu bab: gambar + logo subbab melayang di atas pedestal
+function subIslandHtml(b, dn) {
+  const P = PEDESTAL[b.no] || [], bg = BG[b.no] || ["#3a4590", "#1f2650"];
+  const pins = b.units.map((u, i) => { const pt = P[i] || [966, 700 + i * 80], ok = !!dn[u.u];
+    return `<button class="b1-pin${ok ? " ok" : ""}" style="left:${(pt[0] / 19.32).toFixed(2)}%;top:${(pt[1] / 19.32).toFixed(2)}%;--d:${(i * .35).toFixed(2)}s" onclick="route('jft-buku/${u.u}')" aria-label="Subbab ${u.h} ${esc(u.j)} ${esc(u.lv)}">
+      <span class="bub"><em>${u.h}</em>${ok ? '<i class="ck">✓</i>' : ""}</span>
+      <span class="nm">${esc(u.j)} ${badge(u.lv)}</span><span class="st"></span></button>`; }).join("");
+  return `<div class="b1-stage"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
 }
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
   const dn = done(), total = B.units.length, dcount = B.units.filter(u => dn[u.u]).length;
   const next = B.units.find(u => !dn[u.u]) || B.units[0];
   const pct = Math.round(dcount * 100 / total);
-  return `<div class="panel b1-wrap">
-    <h2>🏝️ Pulau Pelajaran JFT <small class="b1-sub">Buku 1 · Kosakata &amp; Kanji</small></h2>
+  return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
+    <div class="b1-title"><div class="jp">日本語 · 学習島</div><h1>🏝️ PULAU JFT</h1><p>Buku 1 · Kosakata &amp; Kanji · 14 bab</p></div>
     <div class="b1-prog"><div style="width:${pct}%"></div></div>
     <div class="b1-prog-t">${dcount} dari ${total} subbab selesai · ${pct}%</div>
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>
-    ${pulauSvg(B, dn)}
+    ${pulauGrid(B, dn)}
     <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit
       <span class="b1-lg"><i style="background:#2a3270"></i>belum <i style="background:#e8731a"></i>sebagian <i style="background:#2e9e5b"></i>selesai</span></div>
-    <p class="b1-note">Ketuk angka bab di pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
+    <p class="b1-note">Ketuk logo bab di pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
   </div>`;
 }
 
@@ -91,15 +114,21 @@ async function renderBab(params) {
   const B = await loadBook(); if (!B) return gagal;
   const n = +params[0] || 1, b = B.babs[n - 1]; if (!b) return gagal;
   const dn = done();
-  const cards = b.units.map(u => `<div class="b1-unit${dn[u.u] ? " ok" : ""}" onclick="route('jft-buku/${u.u}')" role="button" tabindex="0">
-      <div class="t"><span class="no">Subbab ${u.h}</span> ${badge(u.lv)}${dn[u.u] ? '<span class="ck">✓ selesai</span>' : ""}</div>
-      <div class="n">${esc(u.j)}</div>
-      <div class="m">${nkata(u)} kata · ${u.k.length} kanji</div></div>`).join("");
+  const cards = b.units.map(u => `<div class="b1-house lv${u.lv.replace(".", "")}${dn[u.u] ? " ok" : ""}" onclick="route('jft-buku/${u.u}')" role="button" tabindex="0">
+      <div class="roof"><span class="no">${u.h}</span></div>
+      <div class="wall">
+        <div class="ic">${dn[u.u] ? "✅" : subIcon(u)}</div>
+        <div class="items">${subItems(u)}</div>
+        <div class="n">${esc(u.j)}</div>
+        <div class="lv">${badge(u.lv)} <span>${esc(LVN[u.lv] || u.lv)}</span></div>
+        <div class="m">${nkata(u)} kata · ${u.k.length} kanji${dn[u.u] ? " · ✓ selesai" : ""}</div>
+      </div></div>`).join("");
   const prev = B.babs[n - 2], nxt = B.babs[n];
-  return `<div class="panel b1-wrap">
+  return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
-    <h2>Bab ${b.no} <small class="b1-sub">${esc(b.judul)}</small></h2>
-    <div class="b1-units">${cards}</div>
+    <div class="b1-title"><div class="jp">島 · Bab ${b.no}</div><h1>${ICON[n - 1] || ""} ${esc(b.judul)}</h1><p>${b.units.length} subbab · ketuk bangunan untuk belajar</p></div>
+    ${subIslandHtml(b, dn)}
+    <div class="b1-kingdom">${cards}</div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">← Bab ${n - 1}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${n + 1} →</button>` : ""}</div>
   </div>`;
 }
