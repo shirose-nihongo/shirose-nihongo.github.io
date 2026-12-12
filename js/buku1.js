@@ -73,13 +73,14 @@ const PEDESTAL = {
 };
 // warna latar halaman tiap bab (diambil dari laut/latar gambar)
 const BG = { 1: ["#ece9de", "#c7e4e3"], 2: ["#27224a", "#222145"], 3: ["#87ccd3", "#57a4b6"], 4: ["#f9d5cd", "#eeb0ad"], 5: ["#f9c081", "#d67d58"], 6: ["#549ec4", "#458baf"], 7: ["#244b70", "#244c6e"], 8: ["#eed5a2", "#d1a36c"], 9: ["#4fa3ce", "#51a1c5"], 10: ["#c9e9e3", "#88c9ce"], 11: ["#f8d2cc", "#f4b8b6"], 12: ["#286290", "#2a658d"], 13: ["#6b9ab0", "#5e8ca2"], 14: ["#e5c695", "#deb57e"] };
-const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=11`;
+const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=12`;
 // Peta utama: 14 pulau melayang
 function pulauGrid(B, dn) {
   return `<div class="b1-isles">${B.babs.map((b, i) => { const r = babProg(b, dn);
     return `<button class="b1-isle ${i % 2 ? "kn" : "kr"} ${r.st}" style="--d:${(i % 5) * .5}s" onclick="route('jft-bab/${b.no}')" aria-label="Bab ${b.no} ${esc(b.judul)}">
+      <span class="tt"><b>BAB ${b.no}</b><em>${esc(b.judul)}</em></span>
+      <span class="tp">${b.units.map(u => esc(u.j)).join(" · ")}</span>
       <span class="pic"><img src="${pulauImg(b.no)}" alt="" loading="lazy" decoding="async"></span>
-      <span class="tt"><b>Bab ${b.no}</b>${esc(b.judul)}</span>
       <span class="pg"><i style="width:${r.n ? Math.round(r.d * 100 / r.n) : 0}%"></i></span>
       <span class="ct">${r.d}/${r.n} subbab</span></button>`; }).join("")}</div>`;
 }
@@ -92,6 +93,19 @@ function subIslandHtml(b, dn) {
       <span class="nm">${esc(u.j)} ${badge(u.lv)}</span><span class="st"></span></button>`; }).join("");
   return `<div class="b1-stage"><div class="b1-sbox"><img src="${pulauImg(b.no)}" alt="Pulau bab ${b.no}" decoding="async">${pins}</div></div>`;
 }
+/* ---------- Hafalan (memakai mesin hafalan lama: flashcard, cocokkan, pilihan ganda) ---------- */
+const gnoMap = (B) => { let n = 0; const m = {}; B.units.forEach(u => { m[u.u] = n; n += nkata(u); }); return m; };
+function wordsOf(B, u, base) {
+  let no = base; const out = [];
+  Object.keys(CAT).forEach(c => (u.v[c] || []).forEach(x => { no++; out.push({ no, c, kata: x[0], kana: x[1], arti: x[2], tag: x[3] || "" }); }));
+  return out;
+}
+const hafItemsOf = (B, units) => { const m = gnoMap(B); return units.flatMap(u => wordsOf(B, u, m[u.u]).map(w => ({ tipe: "ssw", idx: w.no - 1, no: w.no, front: w.kata, fraw: w.kata, reading: w.kana, back: w.arti, vid: "b1-" + w.no, badge: `JFT · BAB ${u.b}.${u.h}` }))); };
+const hafBar = (scope) => `<div class="b1-haf"><b>🧠 Hafalan</b>
+  <button onclick="B1.haf('${scope}','flashcard')">🃏 Flashcard</button>
+  <button onclick="B1.haf('${scope}','matching')">🔗 Pilih-pilih (cocokkan)</button>
+  <button onclick="B1.haf('${scope}','multiple')">✅ Pilihan ganda</button>
+  <button onclick="B1.haf('${scope}','mixed')">🎲 Acak</button></div>`;
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
   const dn = done(), total = B.units.length, dcount = B.units.filter(u => dn[u.u]).length;
@@ -104,7 +118,7 @@ async function renderPulau() {
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>
     ${pulauGrid(B, dn)}
     <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit
-      <span class="b1-lg"><i style="background:#2a3270"></i>belum <i style="background:#e8731a"></i>sebagian <i style="background:#2e9e5b"></i>selesai</span></div>
+      <span class="b1-lg"><i style="background:#2a3270"></i>belum <i style="background:#3fb5e6"></i>sebagian <i style="background:#2e9e5b"></i>selesai</span></div>
     <p class="b1-note">Ketuk logo bab di pulau untuk membuka subbab. Boleh belajar urut dari Bab 1, atau selesaikan semua subbab A1 dulu, lalu A2.1, lalu A2.2.</p>
   </div>`;
 }
@@ -126,8 +140,9 @@ async function renderBab(params) {
   const prev = B.babs[n - 2], nxt = B.babs[n];
   return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
-    <div class="b1-title"><div class="jp">島 · Bab ${b.no}</div><h1>${ICON[n - 1] || ""} ${esc(b.judul)}</h1><p>${b.units.length} subbab · ketuk bangunan untuk belajar</p></div>
+    <div class="b1-title"><div class="jp">BAB ${b.no}</div><h1>${esc(b.judul)}</h1><p class="tp2">${b.units.map(u => esc(u.j)).join(" · ")}</p><p>${b.units.length} subbab · ketuk nomor di pulau untuk belajar</p></div>
     ${subIslandHtml(b, dn)}
+    ${hafBar("b" + b.no)}
     <div class="b1-kingdom">${cards}</div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">← Bab ${n - 1}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${n + 1} →</button>` : ""}</div>
   </div>`;
@@ -135,15 +150,21 @@ async function renderBab(params) {
 
 /* ---------- Pembaca subbab ---------- */
 let _tab = "kosakata";
-function kosHtml(u) {
+function kosHtml(B, u) {
+  const vf = window.__vf, masu = !!(vf && vf.masu && vf.masu());
+  const m = gnoMap(B), ws = wordsOf(B, u, m[u.u]);
+  const hasKK = ws.some(w => w.c === "KK");
+  const bar = `${hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}`;
   let no = 0;
-  return Object.entries(CAT).map(([c, nama]) => {
-    const L = u.v[c]; if (!L) return "";
-    return `<h3 class="b1-cat">${nama} <small>(${L.length})</small></h3><div class="b1-list">${L.map(x => {
-      no++;
-      return `<div class="b1-row"><span class="no">${no}</span><span class="kt">${esc(x[0])}</span><span class="kn">${esc(x[1])}</span><span class="ar">${x[3] ? `<b class="tg">[${esc(x[3])}]</b> ` : ""}${esc(x[2])}</span></div>`;
+  const body = Object.entries(CAT).map(([c, nama]) => {
+    const L = ws.filter(w => w.c === c); if (!L.length) return "";
+    return `<h3 class="b1-cat">${nama} <small>(${L.length})</small></h3><div class="materi-list">${L.map(w => {
+      no++; let kata = w.kata, kana = w.kana;
+      if (masu && c === "KK" && vf.derive) { const d = vf.derive(kata, kana); if (d) { kata = d.km; kana = d.ms; } }
+      return `<div class="materi-item"><span class="no-badge">${no}</span><div class="kanji">${esc(kata)}</div><div class="reading">${esc(kana)}</div><div class="meaning">${w.tag ? `<b class="tg">[${esc(w.tag)}]</b> ` : ""}${esc(w.arti)}</div></div>`;
     }).join("")}</div>`;
   }).join("");
+  return bar + body;
 }
 function kanjiHtml(B, u) {
   if (!u.k.length) return '<div class="empty">Subbab ini tidak punya kanji baru.</div>';
@@ -165,13 +186,23 @@ async function renderBuku(params) {
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
     <div class="b1-lvn">${esc(u.bj)} · tingkat ${esc(LVN[u.lv] || u.lv)}</div>
     <div class="b1-tabs"><button class="${_tab === "kosakata" ? "on" : ""}" onclick="B1.tab('kosakata')">📖 Kosakata (${nkata(u)})</button><button class="${_tab === "kanji" ? "on" : ""}" onclick="B1.tab('kanji')">漢字 Kanji (${u.k.length})</button></div>
-    <div id="b1-body">${_tab === "kosakata" ? kosHtml(u) : kanjiHtml(B, u)}</div>
+    ${_tab === "kosakata" ? hafBar("u" + u.u) : ""}
+    <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : kanjiHtml(B, u)}</div>
     <div class="b1-foot"><button class="btn ${dn[u.u] ? "ghost" : ""}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai"}</button></div>
     <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-buku/${prev.u}')">← ${prev.b}.${prev.h} ${esc(prev.j)}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-buku/${nxt.u}')">${nxt.b}.${nxt.h} ${esc(nxt.j)} →</button>` : ""}</div>
   </div>`;
 }
 window.B1 = {
   tab(t) { _tab = t; if (window._curPath) route(window._curPath); },
+  vf(m) { window.setVerbForm && window.setVerbForm(m); if (window._curPath) route(window._curPath); },
+  async haf(scope, mode) {
+    const B = await loadBook(); if (!B || !window.sswHafalStart) return;
+    const units = scope[0] === "b" ? B.units.filter(u => u.b === +scope.slice(1)) : B.units.filter(u => u.u === +scope.slice(1));
+    const items = hafItemsOf(B, units); if (!items.length) return;
+    let md = mode; if (md === "mixed") md = ["flashcard", "multiple", "matching"][Math.floor(Math.random() * 3)];
+    const prev = window.__sswSlug; window.__sswSlug = () => "jft-baru";
+    await window.sswHafalStart({ items, mode: md, back: scope[0] === "b" ? "jft-bab/" + scope.slice(1) : "jft-buku/" + scope.slice(1) });
+  },
   selesai(u) { const d = done(); if (d[u]) delete d[u]; else d[u] = 1; LS.set(KEY(), d); route(window._curPath || "jft-belajar"); },
 };
 
