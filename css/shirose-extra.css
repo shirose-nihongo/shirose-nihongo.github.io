@@ -550,3 +550,9 @@ body #b1-read .b1-kgrid{grid-template-columns:repeat(var(--cm,2),minmax(0,1fr))}
 }
 /* laptop: 2 pulau per baris, jadi besar, scroll ke bawah */
 @media (min-width:1000px){.b1-isles{grid-template-columns:repeat(2,1fr)!important;max-width:1000px!important;gap:40px 30px!important}}
+/* laptop: 3 pulau per baris */
+@media (min-width:1000px){.b1-isles{grid-template-columns:repeat(3,1fr)!important;max-width:1240px!important;gap:36px 24px!important}
+  .b1-isle .tt b{font-size:calc(32px * var(--fs,1))!important}
+  .b1-isle .tt em{font-size:calc(23px * var(--fs,1))!important}
+  .b1-isle .tp{font-size:calc(16px * var(--fs,1))!important}}
+@media (min-width:1500px){.b1-isle .tt b{font-size:calc(36px * var(--fs,1))!important}.b1-isle .tt em{font-size:calc(26px * var(--fs,1))!important}.b1-isle .tp{font-size:calc(18px * var(--fs,1))!important}}
