@@ -328,7 +328,7 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-isle .pic{-webkit-mask-image:radial-gradient(closest-side,#000 94%,transparent 100%);mask-image:radial-gradient(closest-side,#000 94%,transparent 100%)}
 /* latar laut ala SSW */
 .b1-wrap{position:relative;overflow:hidden}.b1-wrap>*{position:relative;z-index:2}.b1-wrap>.b1-sea{position:absolute;z-index:0}
-.b1-sea{background:linear-gradient(180deg,#1b4f9c 0%,#2a86d0 35%,#3fb5e6 68%,#9fe6f0 100%)!important;border-radius:inherit;inset:0!important}
+.b1-sea{background:linear-gradient(180deg,#1b4f9c 0%,#2a86d0 35%,#2f9fdc 68%,#2b8fd2 100%)!important;border-radius:inherit;inset:0!important}
 .b1-stage{background:none!important;box-shadow:none!important;padding:6px;margin:6px -6px 0}
 .b1-sbox>img{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 98%);mask-image:radial-gradient(closest-side,#000 74%,transparent 98%)}
 .b1-isle .pic{-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent 99%);mask-image:radial-gradient(closest-side,#000 76%,transparent 99%);box-shadow:none}
@@ -398,3 +398,14 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-cats button small{opacity:.75;font-weight:600}
 .b1-cats button.on{background:#3fb5e6;color:#05294a}
 .b1-cats .h{flex-basis:100%;text-align:center;color:#cfe8fb;font-size:.8em}
+
+/* teks di peta JFT: besar, putih, kontras */
+.b1-prog-t,.b1-legend,.b1-note,.b1-isle .ct{color:#fff!important;text-shadow:0 2px 5px rgba(0,25,70,.75)}
+.b1-prog-t{font-size:calc(17px * var(--fs,1))!important;font-weight:700}
+.b1-legend{font-size:calc(17px * var(--fs,1))!important;font-weight:700;justify-content:center}
+.b1-note{font-size:calc(16px * var(--fs,1))!important;font-weight:600;text-align:center;max-width:760px;margin:10px auto 0}
+.b1-isle .ct{font-size:calc(15px * var(--fs,1))!important;font-weight:700;margin-top:5px}
+.b1-isle .pg{height:9px!important;background:rgba(255,255,255,.35)!important}
+.b1-legend .b1-badge{font-size:.8em}
+.b1-isle .tp{font-size:calc(14px * var(--fs,1))!important;font-weight:600;color:#fff!important;max-height:3.9em!important;text-shadow:0 2px 5px rgba(0,25,70,.75)}
+.b1-isle .tt em{font-size:calc(19px * var(--fs,1))!important}
