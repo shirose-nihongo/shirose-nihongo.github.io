@@ -44,3 +44,10 @@ Output directory semua proyek: `dist`.
 - Preview deployment dimatikan: push ke branch selain `main` tidak membangun apa pun.
 - Gabungkan beberapa perubahan dalam satu PR; satu PR yang menyentuh SSW + JLPT = 2–4 build.
 - Hanya 1 build berjalan sekaligus; sisanya antre.
+
+## Audio dari R2 (media.shirosenihongo.com)
+
+Semua file milik proyek `*-audio` (audio/choukai, audio/vv, data/jft/ppt/*/a/) sekarang disajikan dari bucket R2
+`shirose-audio` lewat `https://media.shirosenihongo.com` (CORS terbuka, cache 30 hari). Web me-redirect (302)
+path itu ke domain tersebut (lihat `base` di `projects.json`). Proyek Pages `*-audio-1` tetap ada sebagai cadangan.
+Audio baru harus diunggah ke bucket dengan key = path di repo (mis. `audio/choukai/n3/xx.mp3`).
