@@ -27,7 +27,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v706";
+const CACHE = "shirose-nihongo-v714";
 const FBC = "shirose-firebase-sdk-v1";   // SDK Firebase (URL bernomor versi, tidak berubah) — cache-first
 const AUDIO = "shirose-audio-v2";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
@@ -109,6 +109,9 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   // MP3 voice pack: ambil dari cache offline dulu (file audio tidak pernah berubah isinya)
+  // Audio yang dialihkan (302) ke R2 (media.shirosenihongo.com) TIDAK boleh lewat SW: respons lintas-origin dari fetch() SW
+  // menjadi "opaque" dan elemen <audio> menolaknya (request Range) -> semua audio gagal diputar. Biarkan browser mengambil langsung.
+  if (u.origin === location.origin && /^\/(audio\/(choukai|vv)\/|data\/jft\/ppt\/)/.test(u.pathname) && /\.mp3$/i.test(u.pathname)) return;
   if (u.origin === location.origin && /\.mp3$/i.test(u.pathname)) {
     e.respondWith(caches.match(e.request.url, { ignoreMethod: true, ignoreVary: true }).then(hit => {
       if (hit && !e.request.headers.has("range")) return hit;

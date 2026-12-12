@@ -29,7 +29,7 @@ const BEST_KEY = () => `shirose-jft-best50:${uid()}`;
 const REV_KEY = (t) => `shirose-jft-rev50:${uid()}:${t}`;
 const SESI_KEY = () => `shirose-jft-sesi50:${uid()}`;
 
-const LV = { ir0: { nama: "JFT-Basic · 50 Bab", jp: "50課", ke: "A2" } };
+const LV = { ir0: { nama: "JFT-Basic", jp: "学習", ke: "A2" } };
 const N_BAB = 50;
 const BLOK = Array.from({ length: 10 }, (_, i) => [i * 5 + 1, i * 5 + 5]);
 const SEK = {
