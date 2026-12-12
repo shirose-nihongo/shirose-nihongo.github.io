@@ -1701,9 +1701,9 @@ const _LAZY = {
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
     load: () => import("./js/mensetsu.js?v=20261210q").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
-    load: () => import("./js/jft.js?v=20261210q").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
+    load: () => import("./js/jft.js?v=20261223a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
-    load: () => import("./js/buku1.js?v=20261223h").then(m => m.BUKU1_ROUTES) },
+    load: () => import("./js/buku1.js?v=20261223j").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
     load: () => import("./js/silabus-harian.js?v=20261216b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
@@ -2980,7 +2980,7 @@ function _lupakanPilihanLevel(){ try { sessionStorage.removeItem(_KEY_PILIH); lo
 window.levelSudahDipilih = levelSudahDipilih;
 
 // Label level: JLPT N5..N1 atau JFT-Basic (satu jalur 50 bab, kunci internal ir0).
-const IR_NAMA = { ir0:["50課","50 Bab","JFT 50 Bab"] };
+const IR_NAMA = { ir0:["学習","Belajar JFT","Belajar JFT"] };
 /* Label level yang tampil ke siswa: JLPT → "N5", JFT (kunci internal ir0) → "JFT". */
 function _lvTag(l = state.level){ return String(l).startsWith("ir") ? "JFT" : String(l).toUpperCase(); }
 window.levelLabel = (l, panjang) => IR_NAMA[l] ? (panjang ? "JFT · " + IR_NAMA[l][1] : "JFT " + IR_NAMA[l][1]) : "JLPT " + String(l).toUpperCase();
@@ -3039,14 +3039,20 @@ function renderPilihLevel(){
   const kartuJft = !jftBuka ? `
       <button class="jlpt-card jft locked" data-kanji="日" aria-disabled="true" onclick="openPricing(1)">
         <span class="lv">JFT</span>
-        <span class="jpname">JFT-Basic A2</span>
-        <span class="desc">Kurikulum 50 bab (A1 → A2): kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
+        <span class="jpname">Belajar JFT · Buku Shirose</span>
+        <span class="desc">Belajar JFT dari Buku Shirose: 14 bab kosakata &amp; kanji, hafalan, dan Tryout JFT-Basic.</span>
         <span class="st">🔒 Berlangganan →</span>
       </button>` : `
-      <button class="jlpt-card jft" data-kanji="日" onclick="route('jft')">
+      <button class="jlpt-card jft" data-kanji="日" onclick="route('jft-belajar')">
         <span class="lv">JFT</span>
-        <span class="jpname">JFT-Basic A2</span>
-        <span class="desc">Kurikulum 50 bab (A1 → A2): kosakata, kanji, bunpou, hafalan, dan simulasi ujian CBT dengan skor 10–250.</span>
+        <span class="jpname">Belajar JFT · Buku Shirose</span>
+        <span class="desc">Belajar JFT dari Buku Shirose: 14 bab kosakata &amp; kanji, hafalan, rangkuman, dan kalender belajar.</span>
+        <span class="st">Terbuka</span>
+      </button>
+      <button class="jlpt-card jft" data-kanji="試" onclick="route('jft-tryout')">
+        <span class="lv">JFT</span>
+        <span class="jpname">Tryout JFT-Basic</span>
+        <span class="desc">Simulasi ujian CBT: 50 soal · 60 menit, skor 10–250.</span>
         <span class="st">Terbuka</span>
       </button>`;
   const kartuSsw = gate.ssw ? `
@@ -3194,6 +3200,7 @@ window.miniCalDay = (payload) => {
   document.body.appendChild(wrap.firstElementChild);
 };
 
+window._fillHomeCalendar = () => _fillHomeCalendar();
 async function _fillHomeCalendar(){
   const host = document.getElementById("home-cal-body");
   if (!host) return;
