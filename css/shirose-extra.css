@@ -289,3 +289,6 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-title h1{} 
 @media (max-width:700px){ .b1-island .b1-lbl{display:inline} .b1-chips{display:grid} }
 @media (max-width:700px){.b1-kingdom{grid-template-columns:1fr 1fr;gap:18px 10px;padding:14px 10px 18px}.b1-house{margin-top:28px}.b1-house .roof{height:34px}.b1-house .ic{font-size:34px}.b1-house .items{font-size:15px;letter-spacing:1px}.b1-house .n{font-size:calc(14px * var(--fs,1))}.b1-house .lv>span:last-child{display:none}.b1-house .wall{padding:8px 6px 10px}}
+.b1-island.b1-scroll{display:none}
+.b1-kingdom{margin-top:14px}
+@media (min-width:701px){.b1-kingdom{display:none}}
