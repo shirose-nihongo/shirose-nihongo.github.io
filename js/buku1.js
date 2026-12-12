@@ -106,12 +106,12 @@ function wordsOf(B, u, base) {
   return out;
 }
 const hafItemsOf = (B, units) => { const m = gnoMap(B), sel = catSel(); return units.flatMap(u => wordsOf(B, u, m[u.u]).filter(w => !sel.length || sel.includes(w.c)).map(w => ({ tipe: "ssw", idx: w.no - 1, no: w.no, front: w.kata, fraw: w.kata, reading: w.kana, back: w.arti, vid: "b1-" + w.no, badge: `JFT · BAB ${u.b}.${u.h}` }))); };
-const hafBar = (scope, kind) => { kind = kind || "kosakata"; const K = `'${kind}'`;
-  return `<div class="b1-haf"><b>🧠 Hafalan ${kind === "kanji" ? "漢字 Kanji" : "Kosakata"}</b>
-  <button onclick="B1.haf('${scope}','flashcard',${K})">🃏 Flashcard</button>
-  <button onclick="B1.haf('${scope}','matching',${K})">🔗 Pilih-pilih (cocokkan)</button>
-  <button onclick="B1.haf('${scope}','multiple',${K})">✅ Pilihan ganda</button>
-  <button onclick="B1.haf('${scope}','mixed',${K})">🎲 Acak</button></div>`; };
+const hafBar = (scope, kind) => { kind = kind === "kanji" ? "kanji" : "kosakata";
+  return `<div class="b1-haf"><b>🧠 Hafalan</b>
+  <button onclick="route('jft-hafal/${scope}/${kind}')">🃏 Flashcard</button>
+  <button onclick="route('jft-hafal/${scope}/${kind}')">🔗 Pilih-pilih (cocokkan)</button>
+  <button onclick="route('jft-hafal/${scope}/${kind}')">✅ Pilihan ganda</button>
+  <button onclick="route('jft-hafal/${scope}/${kind}')">⚙️ Atur hafalan</button></div>`; };
 const kanjiItemsOf = (B, units) => { const ks = Object.keys(B.kanji); return units.flatMap(u => u.k.map(c => { const k = B.kanji[c], no = 300000 + ks.indexOf(c); return { tipe: "ssw", idx: no - 1, no, front: c, fraw: c, reading: (k.kun || k.on || "").split(/[、,\s]/)[0] || "", back: k.a, vid: "b1-k" + no, badge: `JFT · BAB ${u.b}.${u.h} · 漢字` }; })); };
 async function renderPulau() {
   const B = await loadBook(); if (!B) return gagal;
@@ -227,10 +227,11 @@ function showKanji(c) {
   openModal(`<div class="big">${esc(c)}</div><div class="am">${esc(k.a)}</div>
     <div class="rd"><div><span>Onyomi</span>${esc(k.on || "-")}</div><div><span>Kunyomi</span>${esc(k.kun || "-")}</div></div>
     <img class="st" alt="Urutan goresan ${esc(c)}" src="${kanjiImg(c)}">
-    <div class="ex">${k.ex.map(w => `<div><span class="w">${esc(w[0])}</span> <span class="r">${esc(w[1])}</span> <span class="m">${esc(w[2])}</span></div>`).join("")}</div>
+    <details class="kd-kw"><summary>📖 <b>Kosakata dengan Kanji ini</b> <small>(${k.ex.length}) · klik untuk buka</small></summary><div class="ex">${k.ex.map(w => `<div><span class="w">${esc(w[0])}</span> <span class="r">${esc(w[1])}</span> <span class="m">${esc(w[2])}</span></div>`).join("")}</div></details>
+    <div class="bt hf"><button class="btn gold" onclick="B1.hafEx('${qs(c)}','flashcard')">🃏 Flashcard kosakata Kanji ini</button><button class="btn ghost" onclick="B1.hafEx('${qs(c)}','multiple')">✅ Pilihan ganda</button></div>
     <div class="bt"><button class="btn" data-say="${qs(c)}" data-role="kanji" onclick="window.SV&&SV.btn(this)">🔊 Dengar</button>
       <button class="btn ghost" onclick="document.getElementById('b1-kd').remove();showStrokeOrder('${qs(c)}')">書き順を見る</button>
-      <button class="btn" onclick="document.getElementById('b1-kd').remove();kcBuka('openVocab','${qs(c)}','${qs(kana)}','${qs(k.a)}',${no},'latihan')">書いてみよう ✍️</button></div>`+HAF(_ku, "kanji", c), "k", _ki + 1, _kl.length);
+      <button class="btn" onclick="document.getElementById('b1-kd').remove();kcBuka('openVocab','${qs(c)}','${qs(kana)}','${qs(k.a)}',${no},'latihan')">書いてみよう ✍️</button></div>`, "k", _ki + 1, _kl.length);
 }
 const hasKanji = (t) => /[\u3400-\u9fff]/.test(t || "");
 function showWord(w) {
@@ -292,6 +293,7 @@ window.B1 = {
     }
     B1._run(scope, mode, all);
   },
+  hafEx(c, mode) { const k = _book.kanji[c], ki = Object.keys(_book.kanji).indexOf(c); const items = k.ex.map((w, j) => { const no = 500000 + ki * 10 + j; return { tipe: "ssw", idx: no - 1, no, front: w[0], fraw: w[0], reading: w[1], back: w[2], vid: "b1-x" + no, badge: "JFT · 漢字 " + c }; }); const m = document.getElementById("b1-kd"); if (m) m.remove(); B1._run("u" + _ku, mode, items); },
   hafGo(one) { const el = document.getElementById("b1-pick"); if (el) el.remove(); const q = _pend; if (!q) return; B1._run(q.scope, q.mode, one ? [q.sat] : q.all); },
   async _run(scope, mode, items) {
     let md = mode; if (md === "mixed") md = ["flashcard", "multiple", "matching"][Math.floor(Math.random() * 3)];
@@ -302,8 +304,18 @@ window.B1 = {
   selesai(u) { const d = done(); if (d[u]) delete d[u]; else d[u] = 1; LS.set(KEY(), d); route(window._curPath || "jft-belajar"); },
 };
 
+async function renderHafal(params) {
+  const B = await loadBook(); if (!B) return gagal;
+  const scope = params[0] || "u1", tab = params[1] === "kanji" ? "kanji" : "kosakata";
+  const units = scope[0] === "b" ? B.units.filter(u => u.b === +scope.slice(1)) : B.units.filter(u => u.u === +scope.slice(1));
+  if (!units.length) return gagal;
+  const back = scope[0] === "b" ? "jft-bab/" + scope.slice(1) : "jft-buku/" + scope.slice(1);
+  const title = scope[0] === "b" ? "Bab " + scope.slice(1) : `Bab ${units[0].b}.${units[0].h} ${esc(units[0].j)}`;
+  return window.jftHafalMenu({ kos: hafItemsOf(B, units), knj: kanjiItemsOf(B, units), tipe: tab, title, back, route: "jft-hafal/" + scope + "/" + tab });
+}
 export const BUKU1_ROUTES = {
   "jft-belajar": () => { loadBook(); return renderPulau(); },
   "jft-bab": (p) => renderBab(p || []),
   "jft-buku": (p) => renderBuku(p || []),
+  "jft-hafal": (p) => renderHafal(p || []),
 };
