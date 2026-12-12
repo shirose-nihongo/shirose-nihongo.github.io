@@ -134,9 +134,8 @@ const babNav = (B, n) => { const pv = B.babs[n - 2], nx = B.babs[n];
   return `<div class="b1-babnav">${pv ? `<button onclick="route('jft-bab/${pv.no}')"><small>← Bab sebelumnya</small><b>Bab ${pv.no} · ${esc(pv.judul)}</b></button>` : "<span></span>"}${nx ? `<button class="r" onclick="route('jft-bab/${nx.no}')"><small>Bab berikutnya →</small><b>Bab ${nx.no} · ${esc(nx.judul)}</b></button>` : "<span></span>"}</div>`; };
 const _sel = {};
 function selHtml(B, u) {
-  const m = gnoMap(B), sl = catSel(), ws = wordsOf(B, u, m[u.u]).filter(w => !sl.length || sl.includes(w.c));
+  const m = gnoMap(B), ws = wordsOf(B, u, m[u.u]);
   return `<div class="b1-sel"><div class="b1-sel-h"><span class="no">${u.h}</span><div><h3>Subbab ${u.h} · ${esc(u.j)} ${badge(u.lv)}</h3><small>${nkata(u)} kata · ${u.k.length} kanji · ${esc(LVN[u.lv] || u.lv)}</small></div></div>
-    ${catBar([u])}${hafBar("u" + u.u)}
     <div class="b1-sel-list"><b>Daftar kata (${ws.length})</b><div>${ws.map(w => `<span title="${esc(w.arti)}"><em>${esc(w.kata)}</em> ${esc(w.arti)}</span>`).join("")}</div></div>
     <button class="btn b1-mulai" onclick="route('jft-buku/${u.u}')">▶ Mulai belajar subbab ${u.h}</button></div>`;
 }
