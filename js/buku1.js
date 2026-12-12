@@ -182,9 +182,9 @@ function toolHtml(B, u) {
 }
 function kanjiHtml(B, u) {
   if (!u.k.length) return '<div class="empty">Subbab ini tidak punya kanji baru.</div>';
-  return `<div class="b1-kgrid">${u.k.map((c, i) => {
+  return `<p class="b1-khint">Ketuk kanji untuk melihat cara menulis (書き順) dan latihan menulis (書いてみよう).</p><div class="b1-kgrid">${u.k.map((c, i) => {
     const k = B.kanji[c];
-    return `<div class="b1-k"><div class="h"><span class="no">${i + 1}</span><span class="ch">${esc(c)}</span><span class="a">${esc(k.a)}</span></div>
+    return `<div class="b1-k" role="button" tabindex="0" onclick="B1.kd('${c}')" onkeydown="if(event.key==='Enter')B1.kd('${c}')"><div class="h"><span class="no">${i + 1}</span><span class="ch">${esc(c)}</span><span class="a">${esc(k.a)}</span></div>
       <div class="on"><b>ON</b> ${esc(k.on || "-")} <b>KUN</b> ${esc(k.kun || "-")}</div>
       <img class="st" loading="lazy" alt="Urutan goresan ${esc(c)}" src="${kanjiImg(c)}">
       <div class="ex">${k.ex.map(w => `<div><span class="w${w[3] ? " jf" : ""}">${esc(w[0])}</span> <span class="r">${esc(w[1])}</span> <span class="m">${esc(w[2])}</span></div>`).join("")}</div></div>`;
@@ -195,7 +195,7 @@ async function renderBuku(params) {
   const id = +params[0] || 1, u = B.units.find(x => x.u === id); if (!u) return gagal;
   const dn = done(), i = B.units.indexOf(u), prev = B.units[i - 1], nxt = B.units[i + 1];
   window.__b1 = { u: id, bab: u.b };
-  return `<div class="panel b1-wrap b1-themed" id="b1-read" style="${themeStyle(u.b)}">
+  return `<div class="panel b1-wrap" id="b1-read">
     ${babNav(B, u.b)}
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-bab/${u.b}')">← Bab ${u.b}</button><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
@@ -209,6 +209,24 @@ async function renderBuku(params) {
 }
 window.B1 = {
   tab(t) { _tab = t; if (window._curPath) route(window._curPath); },
+  kd(c) {
+    const B = _book; const k = B && B.kanji[c]; if (!k) return;
+    const idx = Object.keys(B.kanji).indexOf(c), no = 300000 + idx;
+    const q = (t) => String(t || "").replace(/['"\\]/g, "");
+    const kana = (k.kun || k.on || "").split(/[、,\s]/)[0] || "";
+    const old = document.getElementById("b1-kd"); if (old) old.remove();
+    const el = document.createElement("div"); el.id = "b1-kd"; el.className = "b1-kd";
+    el.onclick = (e) => { if (e.target === el) el.remove(); };
+    el.innerHTML = `<div class="panel kd"><button class="x" onclick="document.getElementById('b1-kd').remove()" aria-label="Tutup">✕</button>
+      <div class="big">${esc(c)}</div><div class="am">${esc(k.a)}</div>
+      <div class="rd"><div><span>Onyomi</span>${esc(k.on || "-")}</div><div><span>Kunyomi</span>${esc(k.kun || "-")}</div></div>
+      <img class="st" alt="Urutan goresan ${esc(c)}" src="${kanjiImg(c)}">
+      <div class="ex">${k.ex.map(w => `<div><span class="w">${esc(w[0])}</span> <span class="r">${esc(w[1])}</span> <span class="m">${esc(w[2])}</span></div>`).join("")}</div>
+      <div class="bt"><button class="btn" data-say="${q(c)}" data-role="kanji" onclick="window.SV&&SV.btn(this)">🔊 Dengar</button>
+        <button class="btn ghost" onclick="document.getElementById('b1-kd').remove();showStrokeOrder('${q(c)}')">書き順を見る</button>
+        <button class="btn" onclick="document.getElementById('b1-kd').remove();kcBuka('openVocab','${q(c)}','${q(kana)}','${q(k.a)}',${no},'latihan')">書いてみよう ✍️</button></div></div>`;
+    document.body.appendChild(el);
+  },
   cat(c) { let v = catSel(); if (!c) v = []; else v = v.includes(c) ? v.filter(x => x !== c) : [...v, c]; LS.set(CATKEY, v); if (window._curPath) route(window._curPath); },
   vf(m) { window.setVerbForm && window.setVerbForm(m); if (window._curPath) route(window._curPath); },
   async haf(scope, mode) {

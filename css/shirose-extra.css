@@ -438,3 +438,20 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-babnav b{font-size:calc(17px * var(--fs,1))}
 .b1-babnav button:hover{background:rgba(255,255,255,.28)}
 @media (max-width:560px){.b1-babnav button{max-width:100%;flex-basis:100%}}
+
+/* pakai tema bawaan level; aksen mengikuti warna tema */
+.b1-tool .b1-cats button.on{background:var(--pink)!important;color:#fff!important}
+.b1-tool .b1-haf button,.b1-tool .b1-cats button{background:rgba(255,255,255,.1)}
+.b1-tool{background:rgba(255,255,255,.04);border:1px solid var(--border)}
+.b1-k{cursor:pointer;transition:transform .15s,border-color .15s}.b1-k:hover{transform:translateY(-2px);border-color:var(--pink)}
+.b1-khint{margin:4px 0 10px;color:var(--gray);font-size:calc(14px * var(--fs,1))}
+.b1-kd{position:fixed;inset:0;z-index:9999;background:rgba(5,8,25,.72);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.b1-kd .kd{position:relative;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.b1-kd .x{position:absolute;top:10px;right:12px;border:0;background:none;color:var(--white);font-size:22px;cursor:pointer}
+.b1-kd .big{font-size:110px;line-height:1.1;color:var(--pink-light)}
+.b1-kd .am{font-size:calc(20px * var(--fs,1));font-weight:800;margin-bottom:8px}
+.b1-kd .rd{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.b1-kd .rd span{display:block;font-size:12px;color:var(--gray)}
+.b1-kd .st{max-width:100%;margin:8px auto;display:block;background:#fff;border-radius:12px}
+.b1-kd .ex{text-align:left;margin:8px 0}.b1-kd .ex .w{font-weight:800;font-size:1.15em}.b1-kd .ex .r{color:var(--pink-light)}.b1-kd .ex .m{color:var(--gray)}
+.b1-kd .bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
