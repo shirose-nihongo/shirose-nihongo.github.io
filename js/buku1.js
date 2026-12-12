@@ -203,8 +203,8 @@ async function renderBuku(params) {
     <div class="b1-tabs"><button class="${_tab === "kosakata" ? "on" : ""}" onclick="B1.tab('kosakata')">📖 Kosakata (${nkata(u)})</button><button class="${_tab === "kanji" ? "on" : ""}" onclick="B1.tab('kanji')">漢字 Kanji (${u.k.length})</button></div>
     ${_tab === "kosakata" ? toolHtml(B, u) : ""}
     <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : kanjiHtml(B, u)}</div>
-    <div class="b1-foot"><button class="btn ${dn[u.u] ? "ghost" : ""}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai"}</button></div>
-    <div class="b1-nav">${prev ? `<button class="btn ghost" onclick="route('jft-buku/${prev.u}')">← ${prev.b}.${prev.h} ${esc(prev.j)}</button>` : "<span></span>"}${nxt ? `<button class="btn ghost" onclick="route('jft-buku/${nxt.u}')">${nxt.b}.${nxt.h} ${esc(nxt.j)} →</button>` : ""}</div>
+    <div class="b1-foot">${nxt && !dn[u.u] ? `<button class="btn b1-lanjut" onclick="B1.selesaiLanjut(${u.u},${nxt.u})">✅ Selesai &amp; lanjut ke subbab berikutnya →</button>` : ""}<button class="btn ${dn[u.u] ? "ghost" : (nxt ? "ghost" : "")}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai saja"}</button></div>
+    <div class="b1-babnav b1-subnav">${prev ? `<button onclick="route('jft-buku/${prev.u}');window.scrollTo(0,0)"><small>← Subbab sebelumnya</small><b>${prev.b}.${prev.h} · ${esc(prev.j)}</b></button>` : "<span></span>"}${nxt ? `<button class="r" onclick="route('jft-buku/${nxt.u}');window.scrollTo(0,0)"><small>Subbab berikutnya →</small><b>${nxt.b}.${nxt.h} · ${esc(nxt.j)}</b></button>` : "<span></span>"}</div>
   </div>`;
 }
 window.B1 = {
@@ -237,6 +237,7 @@ window.B1 = {
     const prev = window.__sswSlug; window.__sswSlug = () => "jft-baru";
     await window.sswHafalStart({ items, mode: md, back: scope[0] === "b" ? "jft-bab/" + scope.slice(1) : "jft-buku/" + scope.slice(1) });
   },
+  selesaiLanjut(u, nx) { const d = done(); d[u] = 1; LS.set(KEY(), d); route("jft-buku/" + nx); window.scrollTo(0, 0); },
   selesai(u) { const d = done(); if (d[u]) delete d[u]; else d[u] = 1; LS.set(KEY(), d); route(window._curPath || "jft-belajar"); },
 };
 
