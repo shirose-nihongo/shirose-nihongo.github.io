@@ -77,7 +77,7 @@ const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=8`;
 // Peta utama: 14 pulau melayang
 function pulauGrid(B, dn) {
   return `<div class="b1-isles">${B.babs.map((b, i) => { const r = babProg(b, dn);
-    return `${i ? `<i class="b1-trail ${i % 2 ? "ltr" : "rtl"}" aria-hidden="true"></i>` : ""}<button class="b1-isle ${i % 2 ? "kn" : "kr"} ${r.st}" style="--d:${(i % 5) * .5}s" onclick="route('jft-bab/${b.no}')" aria-label="Bab ${b.no} ${esc(b.judul)}">
+    return `<button class="b1-isle ${i % 2 ? "kn" : "kr"} ${r.st}" style="--d:${(i % 5) * .5}s" onclick="route('jft-bab/${b.no}')" aria-label="Bab ${b.no} ${esc(b.judul)}">
       <span class="pic"><img src="${pulauImg(b.no)}" alt="" loading="lazy" decoding="async"></span>
       <span class="tt"><b>Bab ${b.no}</b>${esc(b.judul)}</span>
       <span class="pg"><i style="width:${r.n ? Math.round(r.d * 100 / r.n) : 0}%"></i></span>

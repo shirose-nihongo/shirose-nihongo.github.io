@@ -361,3 +361,13 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-trail.rtl::before{right:34%;transform:scaleX(-1)}
 .b1-trail.ltr::before{transform:none}
 @media (max-width:480px){.b1-isle{width:70%}.b1-trail.ltr::before{left:26%}.b1-trail.rtl::before{right:26%}}
+
+/* 2 kolom zigzag */
+.b1-isles{display:grid!important;grid-template-columns:1fr 1fr;gap:0 10px;max-width:760px;align-items:start}
+.b1-isle,.b1-isle.kn{width:100%;align-self:start}
+.b1-isle.kn{margin-top:90px;margin-bottom:-90px}
+.b1-isle{margin-bottom:22px}
+.b1-isle.kn{margin-bottom:-68px}
+.b1-trail{display:none}
+.b1-isles{padding-bottom:90px}
+@media (max-width:480px){.b1-isle.kn{margin-top:60px;margin-bottom:-46px}.b1-isles{padding-bottom:60px}}
