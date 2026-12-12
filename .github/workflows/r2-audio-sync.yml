@@ -1,0 +1,49 @@
+name: Sinkron audio ke Cloudflare R2
+
+# Audio disajikan dari R2 (bucket shirose-audio -> https://media.shirosenihongo.com).
+# Hanya file baru/berubah yang diunggah; tidak pernah menghapus file di R2.
+#
+# Secret GitHub yang harus ada (Settings -> Secrets and variables -> Actions):
+#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audio/**"
+      - "data/jft/ppt/**/a/**"
+      - "tools/cf-pages/r2_sync.py"
+      - ".github/workflows/r2-audio-sync.yml"
+  # Push oleh GITHUB_TOKEN (workflow "Voice pack VOICEVOX") tidak memicu workflow push,
+  # jadi sinkron dijalankan setelah workflow itu selesai.
+  workflow_run:
+    workflows: ["Voice pack VOICEVOX (otomatis)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: r2-audio-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Cek secret
+        env:
+          A: ${{ secrets.R2_ACCOUNT_ID }}
+          B: ${{ secrets.R2_ACCESS_KEY_ID }}
+          C: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          [ -n "$A" ] && [ -n "$B" ] && [ -n "$C" ] || { echo "Secret R2 belum lengkap"; exit 1; }
+      - run: pip install -q boto3
+      - name: Sinkron audio ke R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 tools/cf-pages/r2_sync.py
