@@ -175,7 +175,7 @@ function kosHtml(B, u) {
 }
 function toolHtml(B, u) {
   const vf = window.__vf, hasKK = !!(u.v.KK && u.v.KK.length);
-  return `<div class="b1-tool">${hafBar("u" + u.u, _tab)}${catBar([u])}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${_tab === "kosakata" && window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
+  return `<div class="b1-tool">${hafBar("u" + u.u, _tab)}${_tab === "kosakata" ? catBar([u]) : ""}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
 }
 function kanjiHtml(B, u) {
   if (!u.k.length) return '<div class="empty">Subbab ini tidak punya kanji baru.</div>';
@@ -199,7 +199,7 @@ async function renderBuku(params) {
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
     <div class="b1-lvn">${esc(u.bj)} · tingkat ${esc(LVN[u.lv] || u.lv)}</div>
     <div class="b1-tabs"><button class="${_tab === "kosakata" ? "on" : ""}" onclick="B1.tab('kosakata')">📖 Kosakata (${nkata(u)})</button><button class="${_tab === "kanji" ? "on" : ""}" onclick="B1.tab('kanji')">漢字 Kanji (${u.k.length})</button></div>
-    ${_tab === "kosakata" ? toolHtml(B, u) : ""}
+    ${toolHtml(B, u)}
     <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : kanjiHtml(B, u)}</div>
     <div class="b1-foot">${nxt && !dn[u.u] ? `<button class="btn b1-lanjut" onclick="B1.selesaiLanjut(${u.u},${nxt.u})">✅ Selesai &amp; lanjut ke subbab berikutnya →</button>` : ""}<button class="btn ${dn[u.u] ? "ghost" : (nxt ? "ghost" : "")}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai saja"}</button></div>
     ${subNav(prev, nxt)}
