@@ -348,3 +348,16 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-isle .pic::after,.b1-sbox::after{content:"";position:absolute;left:20%;right:20%;top:66%;height:22%;z-index:-1;border-radius:50%;
  border:3px solid rgba(255,255,255,.55);filter:blur(1px);animation:b1wv 3.6s ease-in-out -1.8s infinite}
 @keyframes b1wv{0%,100%{transform:scale(.96);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+
+/* peta panjang zigzag + jalan batu (seperti referensi) */
+.b1-isles{display:flex;flex-direction:column;gap:0;max-width:560px;margin:14px auto 0}
+.b1-isle{width:64%;align-self:flex-start}
+.b1-isle.kn{align-self:flex-end}
+.b1-isle .tt{margin-top:-10px}
+.b1-trail{display:block;position:relative;height:64px;margin:10px 0 -26px;pointer-events:none;z-index:1}
+.b1-trail::before{content:"";position:absolute;top:6px;width:30px;height:13px;border-radius:50%;background:#d4dae0;
+ box-shadow:0 3px 0 #9aa5b1,44px 20px 0 #d4dae0,44px 23px 0 #9aa5b1,88px 40px 0 #d4dae0,88px 43px 0 #9aa5b1}
+.b1-trail.ltr::before{left:34%}
+.b1-trail.rtl::before{right:34%;transform:scaleX(-1)}
+.b1-trail.ltr::before{transform:none}
+@media (max-width:480px){.b1-isle{width:70%}.b1-trail.ltr::before{left:26%}.b1-trail.rtl::before{right:26%}}
