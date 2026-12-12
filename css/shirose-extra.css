@@ -487,3 +487,14 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-prog div{background:linear-gradient(90deg,var(--pink-dark),var(--pink))!important}
 .b1-isle .pg i{background:var(--pink)!important}
 .b1-go{background:linear-gradient(135deg,var(--pink),var(--pink-dark))!important}
+
+/* detail kotoba/kanji: geser & hafalan */
+.b1-kd .kd-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 6px;color:var(--gray)}
+.b1-kd .kd-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--navy-3,rgba(255,255,255,.1));color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.b1-kd .kd-nav button:hover{border-color:var(--pink)}
+.b1-kd .kd-tag{font-size:13px;color:var(--gray);margin-bottom:4px}
+.b1-kd .big.wd{font-size:clamp(44px,9vw,72px);word-break:keep-all}
+.b1-kd .rdg{font-size:22px;color:var(--pink-light);margin-bottom:4px}
+.b1-kd .hf{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.b1-kd .hf b{flex-basis:100%;font-size:14px}
+.b1-materi-click,.materi-item[role=button]{cursor:pointer}
