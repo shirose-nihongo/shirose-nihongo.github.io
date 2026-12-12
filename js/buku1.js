@@ -152,11 +152,17 @@ async function renderBab(params) {
   const cur = b.units.find(u => u.u === _sel[n]);
   window.__b1 = { bab: n };
   return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
-    <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
+    <div class="b1-top"><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button>${babPindah(B, n)}</div>
     <div class="b1-title"><div class="jp">BAB ${b.no}</div><h1>${esc(b.judul)}</h1><p class="tp2">${b.units.map(u => esc(u.j)).join(" · ")}</p><p>${b.units.length} subbab · ketuk nomor di pulau, lalu tekan Mulai belajar</p></div>
     ${subIslandHtml(b, dn, _sel[n])}
     <div id="b1-selbox">${selHtml(B, cur)}</div>
+    <div class="b1-top b1-bottom">${babPindah(B, n)}</div>
   </div>`;
+}
+/* tombol pindah bab: sebelumnya / berikutnya */
+function babPindah(B, n) {
+  const p = B.babs[n - 2], q = B.babs[n];
+  return `<span class="b1-bnv">${p ? `<button class="btn ghost" onclick="route('jft-bab/${n - 1}')">‹ Bab ${p.no}</button>` : ""}${q ? `<button class="btn ghost" onclick="route('jft-bab/${n + 1}')">Bab ${q.no} ›</button>` : ""}</span>`;
 }
 
 /* ---------- Pembaca subbab ---------- */
