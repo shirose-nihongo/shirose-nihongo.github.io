@@ -11,7 +11,7 @@
  * Route: #jft, #jft-ujian, #jft-tryout, #jft-paket/{b0p0|sim0|try0}, #jft-tes, #jft-hasil
  * ===================================================================== */
 import { adegan, tebakAdegan } from "./jft-adegan.js?v=20261201a";
-import { tautkanIstilah } from "./jft-istilah.js?v=20261212f";
+import { tautkanIstilah } from "./jft-istilah.js?v=20261212g";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

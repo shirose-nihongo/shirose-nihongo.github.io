@@ -114,6 +114,42 @@ for n, (scene, talk, want, ok, *wr) in enumerate(S, 1):
     q2jp = ruby(f"場面：{scene}\n利用者：「{talk}」") + "\n\n［" + ruby("問題") + "］" + ruby("利用者は、何について話していますか。")
     q2id = f"場面：{scene}\n利用者：「{talk}」\n\n［Soal］Apa yang dibicarakan lansia?"
     ITEMS.append({"q": {"jp": q2jp, "id": q2id}, "opts": [{"jp": ruby(o2[i]), "id": o2[i]} for i in i2], "a": i2.index(0), "exp": {"id": f"Inti ucapan: {want}."}, "img": {"src": f"./{OUT}/{fn}"}, "cat": "kw", "ref": "会話"})
+
+# ---- percakapan teks 2 giliran (pemahaman isi, banyak fakta, pengecoh = fakta lain di percakapan) ----
+NMS = ["佐藤", "田中", "鈴木", "高橋", "山田", "中村", "小林", "木村"]
+ACT2 = ["入浴", "リハビリ", "体操", "お花見", "音楽会", "健康チェック", "散髪", "買い物"]
+PLC = ["食堂", "ホール", "中庭", "二階の部屋", "会議室", "玄関", "リハビリ室"]
+TIME = ["九時", "十時", "十一時", "一時", "二時", "三時", "四時"]
+THG = ["帽子", "タオル", "上着", "財布", "お茶", "靴", "めがね"]
+FAM = ["息子さん", "娘さん", "お孫さん", "妹さん", "ご主人"]
+DAYW = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"]
+MEDS2 = ["白い薬", "青い薬", "粉薬", "胃の薬", "血圧の薬", "痛み止め"]
+def pickn(lst, ex, k=3):
+    c = [x for x in lst if x not in ex]; r.shuffle(c); return c[:k]
+def mk(txt, qs):
+    for (qq, ok, wr, ex) in qs:
+        o = [ok] + wr[:3]; idx = list(range(4)); r.shuffle(idx)
+        ITEMS.append({"q": {"jp": ruby(txt) + "\n\n［" + ruby("問題") + "］" + ruby(qq), "id": txt + "\n\n［Soal］" + qq}, "opts": [{"jp": ruby(o[i]), "id": o[i]} for i in idx], "a": idx.index(0), "exp": {"id": ex}, "cat": "kw", "ref": "会話"})
+for _ in range(34):
+    n = r.choice(NMS); a = r.choice(ACT2); t1, t2 = r.sample(TIME, 2); p1, p2 = r.sample(PLC, 2)
+    txt = f"介護職：{n}さん、{a}の予定が変わりました。{t1}からではなく、{t2}からです。\n{n}さん：{t2}ですね。場所は{p1}ですか。\n介護職：いいえ、{p1}ではなくて、{p2}です。\n{n}さん：わかりました。"
+    mk(txt, [(f"{a}は、何時からになりましたか。", t2, [t1] + pickn(TIME, [t1, t2], 2), "「Aではなく、B」のBが新しい時間です。"),
+             (f"{a}の場所は、どこになりましたか。", p2, [p1] + pickn(PLC, [p1, p2], 2), "「Aではなくて、B」のBが新しい場所です。")])
+for _ in range(33):
+    n = r.choice(NMS); a = r.choice(ACT2); x, y, z = r.sample(THG, 3); d = r.choice(DAYW)
+    txt = f"介護職：{n}さん、{d}の{a}には、{x}と{y}を持ってきてください。{z}は要りません。\n{n}さん：{x}と{y}ですね。{z}は持っていかなくていいですか。\n介護職：はい、大丈夫です。"
+    mk(txt, [(f"{n}さんが{d}に持っていくものは、どれですか。", f"{x}と{y}", [f"{x}と{z}", f"{y}と{z}", f"{z}だけ"], "持ってくるものは二つ。「要りません」と言われたものは持っていきません。"),
+             (f"{n}さんが持っていかなくていいものは、どれですか。", z, [x, y] + pickn(THG, [x, y, z], 1), "「〜は要りません」と言われたものです。")])
+for _ in range(33):
+    n = r.choice(NMS); f_ = r.choice(FAM); d = r.choice(DAYW); t = r.choice(TIME); th = r.choice(THG); d2 = r.choice([x for x in DAYW if x != d]); f2 = r.choice([x for x in FAM if x != f_])
+    txt = f"介護職：{n}さん、{f_}から電話がありました。{d2}に来る予定でしたが、{d}の{t}に変わったそうです。\n{n}さん：{d}の{t}ですか。\n介護職：はい。{th}を持ってくるそうですよ。\n{n}さん：うれしいです。{f2}にも伝えてください。"
+    mk(txt, [(f"{f_}は、いつ来ますか。", f"{d}の{t}", [f"{d2}の{t}", f"{d}の{r.choice([x for x in TIME if x != t])}", f"{d2}の{r.choice([x for x in TIME if x != t])}"], "予定が変わったので、新しい日にちと時間を選びます。"),
+             (f"{n}さんは、{f2}にどうしてほしいと言っていますか。", "来る日を伝えてほしい", ["電話をしてほしい", f"{th}を持ってきてほしい", "来ないでほしい"], "最後の{n}さんの言葉を読みます。".replace("{n}", n))])
+for _ in range(30):
+    n = r.choice(NMS); m1, m2 = r.sample(MEDS2, 2); w = r.choice(["朝ごはんの前", "朝ごはんのあと", "昼ごはんのあと", "夜ねる前", "夕ごはんのあと"]); w2 = r.choice([x for x in ["朝ごはんの前", "朝ごはんのあと", "昼ごはんのあと", "夜ねる前", "夕ごはんのあと"] if x != w])
+    txt = f"介護職：{n}さん、お薬が変わりました。{m1}はやめて、{m2}を{w}に飲んでください。\n{n}さん：{m1}はもう飲まないのですね。{m2}は{w2}ですか。\n介護職：いいえ、{w2}ではなくて、{w}です。"
+    mk(txt, [(f"{n}さんが、もう飲まなくなった薬は、どれですか。", m1, [m2] + pickn(MEDS2, [m1, m2], 2), "「Aはやめて、Bを〜」のAをやめます。"),
+             (f"{m2}は、いつ飲みますか。", w, [w2] + pickn(["朝ごはんの前", "朝ごはんのあと", "昼ごはんのあと", "夜ねる前", "夕ごはんのあと"], [w, w2], 2), "「Aではなくて、B」のBが正しい時間です。")])
 P = "data/ssw/kaigo-jp/quiz.json"; q = json.load(open(P, encoding="utf8"))
 for b in q["bab"]: q["bab"][b] = [p for p in q["bab"][b] if not p["id"].startswith(("xk-kw", "xe-"))]
 r.shuffle(ITEMS)
