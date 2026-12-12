@@ -576,7 +576,6 @@ body.on-ssw .topbar .king-logo{display:flex}
 /* ===== Aura pulau (Buku 1): halo ikut warna tema, bagian putih tetap ada ===== */
 .b1-isle .pic{position:relative;isolation:isolate}
 .b1-isle .pic::after,.b1-isle .pic::before{content:""!important;display:block!important;position:absolute;left:0;top:0;right:auto;bottom:auto;width:100%;height:auto;aspect-ratio:1;transform:none;filter:none;box-shadow:none;pointer-events:none;border-radius:0}
-.b1-isle .pic::after{z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--aura,var(--pink)) 50%,transparent) 55%,color-mix(in srgb,var(--aura,var(--pink)) 70%,transparent) 80%,transparent 100%)}
-.b1-isle .pic::before{z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.35) 40%,rgba(255,255,255,.55) 70%,transparent 96%)}
-.b1-isle .pic img{position:relative;z-index:1;-webkit-mask:none!important;mask:none!important}
+.b1-isle .pic::after{z-index:2;background:radial-gradient(closest-side,transparent 70%,color-mix(in srgb,var(--aura,var(--pink)) 80%,transparent) 84%,color-mix(in srgb,var(--aura,var(--pink)) 55%,transparent) 94%,transparent 100%)}
+.b1-isle .pic::before{z-index:3;background:radial-gradient(closest-side,transparent 76%,rgba(255,255,255,.5) 88%,transparent 98%);mix-blend-mode:soft-light}
 html[data-theme="putih"] .b1-isle{--aura:#7cc4f2}
