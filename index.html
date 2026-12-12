@@ -1540,7 +1540,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 .kimg{display:block;max-width:min(100%,360px);max-height:240px;margin:10px auto;border-radius:12px;object-fit:contain}
 .vf-row{margin:8px 0;font-size:13px;color:var(--gray);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vf-sw{display:inline-flex;gap:6px}
 </style>
-<link rel="stylesheet" href="./css/shirose-extra.css?v=20261223g"/>
+<link rel="stylesheet" href="./css/shirose-extra.css?v=20261223h"/>
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261204a"/>
@@ -1580,6 +1580,10 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
   <a href="./landing.html" class="brand logo" title="SHIROSE NIHONGO by SSW no Ou" aria-label="Shirose Nihongo">
     <span class="logo-rose logo-rose-img" aria-hidden="true"><img class="lr-leaf" src="./assets/logo-rose-leaf.png" alt="" width="34" height="37"/><img class="lr-pet" src="./assets/logo-rose-petal.png" alt="" width="34" height="37"/></span>
     <span class="logo-text l2"><span class="l2-jp">シロセ</span><span class="l2-en"><i></i>NIHONGO<i></i></span></span>
+  </a>
+  <a href="./index.html#ssw" class="brand king-logo" title="KING SSW" aria-label="KING SSW">
+    <svg class="kl-crown" viewBox="0 0 64 52" aria-hidden="true" focusable="false"><defs><linearGradient id="klg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".55" stop-color="#facc15"/><stop offset="1" stop-color="#d99a0b"/></linearGradient></defs><path d="M10 38 L5 14 L22 25 L32 6 L42 25 L59 14 L54 38 Z" fill="url(#klg)" stroke="#8a5a0b" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="37" width="46" height="9" rx="3" fill="url(#klg)" stroke="#8a5a0b" stroke-width="2.2"/><circle cx="5" cy="13" r="3.4" fill="#facc15" stroke="#8a5a0b" stroke-width="1.6"/><circle cx="32" cy="5.5" r="3.8" fill="#facc15" stroke="#8a5a0b" stroke-width="1.6"/><circle cx="59" cy="13" r="3.4" fill="#facc15" stroke="#8a5a0b" stroke-width="1.6"/></svg>
+    <span class="kl-text"><span class="kl-king">KING</span><span class="kl-ssw">SSW</span></span>
   </a>
   <div class="lvl-pill-group" id="lvl-pills">
     <!-- JS filled -->
@@ -2734,6 +2738,7 @@ function _renderRoute(name, rest){
   // Clean up transient overlays from previous page
   if (typeof _unmountCompanion === "function") _unmountCompanion();
   _stopUjianTimer && _stopUjianTimer();
+  try { document.body.classList.toggle("on-ssw", String(name).startsWith("ssw")); } catch (_) {}   // logo KING SSW hanya di area SSW
   Promise.resolve(fn(rest)).then(html => {
     if (typeof html === "string") app.innerHTML = html;
     window.scrollTo(0, 0);

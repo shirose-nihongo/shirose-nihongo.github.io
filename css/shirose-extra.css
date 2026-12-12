@@ -556,3 +556,15 @@ body #b1-read .b1-kgrid{grid-template-columns:repeat(var(--cm,2),minmax(0,1fr))}
   .b1-isle .tt em{font-size:calc(23px * var(--fs,1))!important}
   .b1-isle .tp{font-size:calc(16px * var(--fs,1))!important}}
 @media (min-width:1500px){.b1-isle .tt b{font-size:calc(36px * var(--fs,1))!important}.b1-isle .tt em{font-size:calc(26px * var(--fs,1))!important}.b1-isle .tp{font-size:calc(18px * var(--fs,1))!important}}
+/* ===== Logo KING SSW: hanya di area SSW; mahkota selalu kuning, aura & KING ikut tema, SSW berwarna ===== */
+.topbar .king-logo{display:none;align-items:center;gap:8px;text-decoration:none;flex:none;position:relative}
+body.on-ssw .topbar .brand.logo{display:none}
+body.on-ssw .topbar .king-logo{display:flex}
+.king-logo .kl-crown{width:38px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 0 7px var(--pink)) drop-shadow(0 0 14px var(--pink))}
+.king-logo::before{content:"";position:absolute;left:-6px;top:50%;width:50px;height:50px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--pink) 0%,transparent 68%);opacity:.5;animation:klAura 3s ease-in-out infinite;pointer-events:none}
+@keyframes klAura{0%,100%{opacity:.35;transform:translateY(-50%) scale(.92)}50%{opacity:.7;transform:translateY(-50%) scale(1.08)}}
+.king-logo .kl-text{display:flex;flex-direction:column;line-height:1;position:relative;z-index:1}
+.king-logo .kl-king{font-size:11px;font-weight:900;letter-spacing:.34em;color:var(--pink-light);margin-bottom:2px;padding-left:1px}
+.king-logo .kl-ssw{font-size:28px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#22d3ee,#a78bfa 50%,#ef6a9a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+@media(max-width:560px){.king-logo .kl-crown{width:32px}.king-logo .kl-ssw{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.king-logo::before{animation:none}}
