@@ -523,3 +523,4 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-menu button{padding:10px 4px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.12);color:#fff;font-weight:800;cursor:pointer}
 .b1-menu i{display:block;font-style:normal;font-size:22px}
 @media(min-width:700px){.b1-menu{grid-template-columns:repeat(6,1fr)}}
+.b1-wrap>.b1-sea{display:none!important}

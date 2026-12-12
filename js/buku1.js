@@ -73,7 +73,7 @@ const PEDESTAL = {
 };
 // warna latar halaman tiap bab (diambil dari laut/latar gambar)
 const BG = { 1: ["#ece9de", "#c7e4e3"], 2: ["#27224a", "#222145"], 3: ["#87ccd3", "#57a4b6"], 4: ["#f9d5cd", "#eeb0ad"], 5: ["#f9c081", "#d67d58"], 6: ["#549ec4", "#458baf"], 7: ["#244b70", "#244c6e"], 8: ["#eed5a2", "#d1a36c"], 9: ["#4fa3ce", "#51a1c5"], 10: ["#c9e9e3", "#88c9ce"], 11: ["#f8d2cc", "#f4b8b6"], 12: ["#286290", "#2a658d"], 13: ["#6b9ab0", "#5e8ca2"], 14: ["#e5c695", "#deb57e"] };
-const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=14`;
+const pulauImg = (n) => `img/jft-pulau/b${n}.webp?v=15`;
 // Peta utama: 14 pulau melayang
 function pulauGrid(B, dn) {
   return `<div class="b1-isles">${B.babs.map((b, i) => { const r = babProg(b, dn);
@@ -119,7 +119,7 @@ async function renderPulau() {
   return `<div class="panel b1-wrap"><div class="sw-sky b1-sea" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="b1-hub"><button class="b1-ul" onclick="route('jft-tryout')"><b>📝 ULANGAN · TRYOUT JFT</b><small>Simulasi JFT-Basic 50 soal · 60 menit</small></button>
       <div class="b1-menu">${[["🛒","Shop","shop"],["📋","Sylabus","sylabus"],["🏆","Leaderboard","leaderboard"],["🧠","Hafalan","hafalan"],["📅","Kalender","kalender"],["📒","Rangkuman","jft-rangkuman"]].map(m => `<button onclick="route('${m[2]}')"><i>${m[0]}</i>${m[1]}</button>`).join("")}</div></div>
-    <div class="b1-title"><div class="jp">日本語 · 学習島</div><h1>🏝️ PULAU JFT</h1><p>Buku 1 · Kosakata &amp; Kanji · 14 bab</p></div>
+    <div class="b1-title"><div class="jp">日本語 · 学習島</div><h1>BELAJAR JFT</h1><p>dari Buku Shirose · 14 bab</p></div>
     <div class="b1-cta"><button class="btn b1-go" onclick="route('jft-buku/${next.u}')">▶ ${dcount ? "Lanjut belajar" : "Mulai belajar sekarang"}<small>Bab ${next.b} · Subbab ${next.h} ${esc(next.j)}</small></button></div>
     ${pulauGrid(B, dn)}
     <div class="b1-legend">${badge("A1")} dasar ${badge("A2.1")} agak sulit ${badge("A2.2")} paling sulit</div>
