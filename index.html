@@ -1540,7 +1540,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 .kimg{display:block;max-width:min(100%,360px);max-height:240px;margin:10px auto;border-radius:12px;object-fit:contain}
 .vf-row{margin:8px 0;font-size:13px;color:var(--gray);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vf-sw{display:inline-flex;gap:6px}
 </style>
-<link rel="stylesheet" href="./css/shirose-extra.css?v=20261222y"/>
+<link rel="stylesheet" href="./css/shirose-extra.css?v=20261223b"/>
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261204a"/>
@@ -1702,8 +1702,8 @@ const _LAZY = {
     load: () => import("./js/mensetsu.js?v=20261210q").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261210q").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
-  buku1: { names: ["jft-belajar","jft-bab","jft-buku"],
-    load: () => import("./js/buku1.js?v=20261222z").then(m => m.BUKU1_ROUTES) },
+  buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
+    load: () => import("./js/buku1.js?v=20261223c").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
     load: () => import("./js/silabus-harian.js?v=20261216b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
@@ -2612,6 +2612,7 @@ const _parentOf = (path) => {
   if (n === "jft") return "pilih-level";
   if (n === "jft-belajar") return "home";
   if (n === "jft-bab") return "jft-belajar";
+  if (n === "jft-hafal") return (window.__jftHaf && window.__jftHaf.back) || "jft-belajar";
   if (n === "jft-buku") return "jft-bab/" + ((window.__b1 && window.__b1.bab) || 1);
   if (n === "jft-rangkuman") return "home";
   if (n === "jft-ujian" || n === "jft-tryout") return "jft";
@@ -2709,7 +2710,7 @@ function _updateFabNav(name){
 /* Chibi di halaman yang tidak punya pemasangan sendiri: hiragana/katakana (hafalan & tes ada benar/salah → belajar),
    mensetsu (latihan wawancara, tanpa benar/salah → jalan-jalan "ganbatte"; kartu hafalan mensetsu → belajar). */
 // Layar baca materi (SSW / JFT / JLPT / kana): teman belajar ikut menemani.
-const _CHIBI_BACA = new Set(["jft-belajar","jft-bab","jft-buku","materi","kosakata","kanji","bunpou","rangkuman","ssw-rangkuman","jft-rangkuman","sylabus","syl",
+const _CHIBI_BACA = new Set(["jft-bab","jft-buku","materi","kosakata","kanji","bunpou","rangkuman","ssw-rangkuman","jft-rangkuman","sylabus","syl",
   "pelajaran","anki","ssw-pustaka","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-diagram","ssw-progres","kana-baca","kana-aturan","kana-tabel","kana-order","kana-tulis"]);
 function _autoChibi(name){
   try {
@@ -2839,6 +2840,7 @@ window.sswCharaOpen = function(){
 window.__gachaOn = GACHA_ON;
 
 /* ========== HOME / RPG DASHBOARD ========== */
+window.__chara = () => { const eq = state.siswa?.karakter?.equipped || DEFAULT_EQUIPPED, skin = state.siswa?.karakter?.skinTone || "light"; return renderCharacter(eq, skin, { hairColor: state.siswa?.karakter?.hairColor }); };
 function renderCharaOrbital(){
   const eq = state.siswa?.karakter?.equipped || DEFAULT_EQUIPPED;
   const skin = state.siswa?.karakter?.skinTone || "light";
@@ -4769,6 +4771,60 @@ window.sswHafalStart = async ({ items, mode, back, dir }) => {
   route("hafalan/go");
   return true;
 };
+
+/* Menu Hafalan JFT (buku Shirose): sama seperti menu 🧠 Hafalan lama — materi, filter SRS, daftar kartu, mode, arah, audio. */
+window.jftHafalMenu = async (D) => {
+  window.__jftHaf = D;
+  const keep = state._srsLevel; window.__sswSlug = () => "jft-baru"; state._srsLevel = _sswLvl();
+  try { await _loadSrs(); } catch (e) { state.srs = state.srs || {}; }
+  state._srsLevel = keep;
+  const cfg = state.jftHaf = Object.assign({ tipe: D.tipe || "kosakata", filter: "all", mode: "flashcard" }, state.jftHaf || {}, D.tipe ? { tipe: D.tipe } : {});
+  D.tipe = null;
+  const all = cfg.tipe === "kanji" ? D.knj : cfg.tipe === "semua" ? D.kos.concat(D.knj) : D.kos;
+  const now = Date.now(), st = (p) => state.srs[_srsKey("ssw", p, p.idx)];
+  const pool = all.filter(p => { const c = st(p); if (cfg.filter === "new") return !c; if (cfg.filter === "due") return c && c.due <= now; if (cfg.filter === "notmastered") return !c || !c.mastered; if (cfg.filter === "mastered") return !!(c && c.mastered); return true; });
+  window.__jftHafPool = pool;
+  const counters = { mastered:0, review:0, learning:0, fresh:0, new:0 };
+  all.forEach(p => { counters[_cardStatus(st(p)).key]++; });
+  const chip = (f, v, l) => `<button class="haf-chip ${cfg[f]===v?'on':''}" onclick="jftHafCfg('${f}','${v}')">${l}</button>`;
+  const typeBtn = (v, l, n) => `<button class="haf-pick ${cfg.tipe===v?'on':''}" onclick="jftHafCfg('tipe','${v}')"><div class="lbl">${l}</div><div class="sub">${n} item</div></button>`;
+  const modeBtn = (v, ico, l, sub) => `<button class="haf-mode ${cfg.mode===v?'on':''}" onclick="jftHafCfg('mode','${v}')"><div class="ico">${ico}</div><div class="lbl">${l}</div><div class="sub">${sub}</div></button>`;
+  return `<div class="panel">
+    <button class="btn ghost sm" onclick="route('${D.back}')">← Kembali</button>
+    <h2 style="margin-top:10px;">🧠 Hafalan · ${D.title}</h2>
+    <p style="color:var(--gray); font-size:14px; margin-bottom:14px;">Sama seperti menu Hafalan: pilih materi, filter, lalu mode belajar. Progres hafalan (SRS) tersimpan.</p>
+    <h3 style="margin-bottom:8px;">1. Materi</h3>
+    <div class="haf-type-row">${typeBtn("kosakata","📖 Kosakata",D.kos.length)}${typeBtn("kanji","🈷️ Kanji",D.knj.length)}${typeBtn("semua","✨ Semua",D.kos.length + D.knj.length)}</div>
+    <h3 style="margin:16px 0 8px;">2. Filter</h3>
+    <div class="haf-chip-row">${chip("filter","all","Semua")}${chip("filter","new","Baru")}${chip("filter","due","Due hari ini")}${chip("filter","notmastered","Belum mastered")}${chip("filter","mastered","Sudah mastered")}</div>
+    <div class="status-legend">
+      <span class="stat-pill" style="background:rgba(16,185,129,.18); color:#10b981;">● Mastered ${counters.mastered}</span>
+      <span class="stat-pill" style="background:rgba(245,158,11,.18); color:#f59e0b;">● Review ${counters.review}</span>
+      <span class="stat-pill" style="background:rgba(234,179,8,.18); color:#eab308;">● Learning ${counters.learning}</span>
+      <span class="stat-pill" style="background:rgba(239,83,80,.18); color:#ef5350;">● Baru dipelajari ${counters.fresh}</span>
+      <span class="stat-pill" style="background:rgba(255,255,255,.08); color:#fff;">● Belum ${counters.new}</span>
+    </div>
+    ${pool.length ? `<details class="status-preview"><summary><b>Lihat daftar kartu (${pool.length})</b> · klik untuk buka/tutup</summary><div class="status-list">${pool.slice(0, 300).map((p, i) => { const k = _cardStatus(st(p));
+      return `<div class="status-item" style="background:${k.bg}; border-color:${k.color}44;"><span class="no-badge">${i + 1}</span><div class="status-jp">${p.front}</div><div class="status-mean">${p.back}</div></div>`; }).join("")}</div></details>` : `<p style="text-align:center; color:var(--gray-dim); margin:12px 0;">Tidak ada kartu dengan filter ini.</p>`}
+    <h3 style="margin:16px 0 8px;">3. Mode belajar</h3>
+    <div class="haf-mode-row">${modeBtn("flashcard","🃏","Flashcard","Lihat kartu, tandai hafal")}${modeBtn("matching","🔗","Matching","Pasangkan kata & arti")}${modeBtn("multiple","✅","Pilihan Ganda","Pilih arti yang benar")}</div>
+    <h3 style="margin:16px 0 8px;">4. Arah kartu</h3>
+    <div class="haf-chip-row">
+      <button class="haf-chip ${_hafDir()==='jp2id'?'on':''}" data-hafdir="jp2id" onclick="hafSetDir('jp2id')">🇯🇵 Jepang → 🇮🇩 Indonesia</button>
+      <button class="haf-chip ${_hafDir()==='id2jp'?'on':''}" data-hafdir="id2jp" onclick="hafSetDir('id2jp')">🇮🇩 Indonesia → 🇯🇵 Jepang</button>
+    </div>
+    <h3 style="margin:16px 0 8px;">5. Audio</h3>
+    <label style="display:inline-flex; align-items:center; gap:10px; cursor:pointer; padding:10px 14px; background:rgba(42,50,112,.4); border:1px solid var(--border); border-radius:10px;">
+      <input type="checkbox" ${isAutoPlayAudio()?'checked':''} onchange="setAutoPlayAudio(this.checked)" style="width:20px; height:20px;"/>
+      <span>🔊 Auto-play pelafalan Jepang setelah tiap kartu</span>
+    </label>
+    <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
+      <button class="btn gold" style="flex:1; min-width:160px;" onclick="jftHafStart()">▶ Mulai Hafalan (${pool.length})</button>
+      <button class="btn ghost" onclick="route('${D.back}')">← Kembali</button>
+    </div></div>`;
+};
+window.jftHafCfg = (f, v) => { state.jftHaf = state.jftHaf || {}; state.jftHaf[f] = v; window.jftHafalMenu(window.__jftHaf).then(h => { document.getElementById("app").innerHTML = h; }); };
+window.jftHafStart = () => { const q = window.__jftHafPool || []; if (!q.length) { toast("Tidak ada item yang cocok dengan filter ini"); return; } window.sswHafalStart({ items: q.map(x => Object.assign({}, x)), mode: (state.jftHaf || {}).mode || "flashcard", back: window.__jftHaf.route }); };
 window.sswSrsLoad = async () => { const keep = state._srsLevel; state._srsLevel = _sswLvl(); const r = await _loadSrs(); state._srsLevel = keep; return r; };
 window.sswAddCard = async (no, idx) => {
   const keep = state._srsLevel, keepSrs = state.srs; state._srsLevel = _sswLvl(); await _loadSrs();

@@ -524,3 +524,10 @@ body[data-menu="side"] .chara-wrap{width:100%; max-width:300px; justify-self:cen
 .b1-menu i{display:block;font-style:normal;font-size:22px}
 @media(min-width:700px){.b1-menu{grid-template-columns:repeat(6,1fr)}}
 .b1-wrap>.b1-sea{display:none!important}
+.b1-subnav{flex-wrap:nowrap}
+.b1-subnav>*{flex:1 1 0;min-width:0;max-width:none}
+.b1-subnav button,.b1-subnav button.r{max-width:none!important;flex:1 1 0!important;padding:8px 10px}
+.b1-subnav button small{font-size:calc(11px * var(--fs,1))}
+.b1-subnav button b{font-size:calc(14px * var(--fs,1))!important}
+.b1-chara{display:flex;justify-content:center;margin:-40px 0 8px}.b1-chara>*{transform:scale(.8);transform-origin:center top;max-height:260px}
+.kd-kw{margin:10px 0;border:1px solid var(--border);border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.06)}.kd-kw summary{cursor:pointer}
