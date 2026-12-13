@@ -570,7 +570,7 @@ async function renderSiswaTab(){
           <div style="display:flex; gap:6px;"><input type="text" id="ba-pwd" placeholder="Password awal * (min. 6)" autocomplete="off" style="flex:1; min-width:0;"/><button type="button" class="btn sm ghost" onclick="baBuatPwd()" title="Buat password acak">🎲</button></div>
           <input type="text" id="ba-nama" placeholder="Nama lengkap *"/>
           <input type="text" id="ba-kelas" list="ba-kelas-list" placeholder="Kelas (kosong = otomatis Membership bulan ini)"/>
-          <select id="ba-member"><option value="">Membership: tanpa batas waktu</option><option value="1">Membership: 1 bulan</option><option value="3">Membership: 3 bulan</option><option value="12">Membership: 1 tahun</option><option value="permanen">Membership: permanen</option></select>
+          <select id="ba-member"><option value="">Membership: tanpa batas waktu</option><option value="1">Membership: 1 bulan</option><option value="3">Membership: 3 bulan</option><option value="12">Membership: 1 tahun</option></select>
           <datalist id="ba-kelas-list">${(state.kelasList || []).map(k => `<option value="${escHtml(k.nama || "")}">`).join("")}</datalist>
           ${FB.userIsAdmin() ? `<select id="ba-role"><option value="student">Role: Siswa</option><option value="guru">Role: Guru</option></select>` : ""}
         </div>
