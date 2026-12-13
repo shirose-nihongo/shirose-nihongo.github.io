@@ -1,0 +1,168 @@
+93|教室に入って、座ってください。|Silakan masuk ke kelas lalu duduk.
+93|教科書を開いて、読んでください。|Silakan buka buku pelajaran lalu bacalah.
+93|漢字を書いて、先生に見せてください。|Tulislah kanji lalu tunjukkan kepada guru.
+94|辞書を使ってもいいですか。|Bolehkah saya memakai kamus?
+94|ここに座ってもいいですか。|Bolehkah saya duduk di sini?
+94|教室で写真を撮ってもいいですか。|Bolehkah saya mengambil foto di kelas?
+95|すみません、辞書を貸してください。|Permisi, tolong pinjamkan kamus.
+95|先生、教科書を借りてもいいですか。|Bu/Pak guru, bolehkah saya meminjam buku pelajaran?
+95|このペン、借りてもいいですか。|Boleh saya pinjam pulpen ini?
+96|来てありがとうございます。|Terima kasih sudah datang.
+96|授業に遅れてすみません。|Maaf saya terlambat masuk kelas.
+96|宿題を忘れてすみません。|Maaf saya lupa PR.
+97|毎日、日本語を勉強する。|Saya belajar bahasa Jepang setiap hari.（biasa）
+97|漢字は難しい。|Kanji itu sulit.（biasa）
+97|昨日は試験だった。|Kemarin ada ujian.（biasa）
+98|漢字を覚えることは大切です。|Menghafal kanji itu penting.
+98|毎日、勉強することが大切です。|Belajar setiap hari itu penting.
+98|日本語を話すことが好きです。|Saya suka berbicara bahasa Jepang.
+99|漢字を書くのが難しいです。|Menulis kanji itu sulit.
+99|日本語を話すのが上手です。|Dia pandai berbicara bahasa Jepang.
+99|先生は教えるのが上手です。|Guru pandai mengajar.
+100|私は日本語ができます。|Saya bisa bahasa Jepang.
+100|漢字を読むことができます。|Saya bisa membaca kanji.
+100|日本語を話すことができます。|Saya bisa berbicara bahasa Jepang.
+101|静かなのが好きです。|Saya suka yang tenang.
+101|辛いのが苦手です。|Saya kurang suka yang pedas.
+101|楽しいのが好きです。|Saya suka yang menyenangkan.
+102|明日はコンサートがあるんです。|Besok ada konser (makanya…).
+102|私は音楽が好きなんです。|Saya itu suka musik (alasannya).
+102|今日はカラオケに行くんです。|Hari ini saya mau pergi karaoke (soalnya).
+103|A：どこでピアノを弾くんですか。B：学校です。|A: Di mana Anda main piano? B: Di sekolah.
+103|A：日曜日に何を見るんですか。B：映画です。|A: Hari Minggu Anda menonton apa? B: Film.
+103|A：楽しそうですね。コンサートに行くんですか。B：はい。|A: Kelihatannya senang, ya. Anda pergi ke konser? B: Ya.
+104|ここで歌わないでください。|Tolong jangan bernyanyi di sini.
+104|映画館で写真を撮らないでください。|Tolong jangan mengambil foto di bioskop.
+104|夜、ギターを弾かないでください。|Tolong jangan main gitar di malam hari.
+105|好きな歌を聞いて、うれしかったです。|Mendengar lagu favorit, saya senang.
+105|映画を見て、泣きました。|Menonton film itu, saya menangis.
+105|友だちが来なくて、さびしいです。|Teman tidak datang, jadi saya kesepian.
+106|このゲームをしてみます。|Saya coba main game ini.
+106|この歌を歌ってみます。|Saya coba menyanyikan lagu ini.
+106|ギターを弾いてみます。|Saya coba main gitar.
+107|ゲームを買ってしまいました。|Saya (terlanjur) membeli game.
+107|映画の途中で寝てしまいました。|Saya (terlanjur) tertidur di tengah film.
+107|スマホを忘れてしまいました。|Saya (terlanjur) lupa membawa ponsel.
+108|曲が終わるまで待ちます。|Saya menunggu sampai lagunya selesai.
+108|映画が終わるまで見ます。|Saya menonton sampai film selesai.
+108|眠くなるまで音楽を聞きます。|Saya mendengarkan musik sampai mengantuk.
+109|今、映画が始まったところです。|Sekarang filmnya baru saja dimulai.
+109|今、ゲームが終わったところです。|Sekarang gamenya baru saja selesai.
+109|今、友だちに電話したところです。|Saya baru saja menelepon teman.
+110|このピアノを弾いてみてもいいですか。|Bolehkah saya mencoba main piano ini?
+110|このゲームをしてみてもいいですか。|Bolehkah saya mencoba game ini?
+110|このギターを弾いてみてもいいですか。|Bolehkah saya mencoba gitar ini?
+111|歌が好きですから、毎日歌います。|Karena suka menyanyi, saya bernyanyi setiap hari.
+111|映画がおもしろいから、また見ます。|Karena filmnya seru, saya akan menontonnya lagi.
+111|明日はコンサートですから、今日は早く寝ます。|Karena besok konser, hari ini saya tidur lebih awal.
+112|明日はコンサートが中止になるかもしれません。|Mungkin besok konsernya dibatalkan.
+112|この映画はおもしろいかもしれません。|Film ini mungkin seru.
+112|今日は人が多いかもしれません。|Hari ini mungkin banyak orang.
+113|暇なとき、ゲームをします。|Saat senggang, saya main game.
+113|歌を歌うとき、うれしいです。|Saat bernyanyi, saya senang.
+113|映画を見るとき、静かにしてください。|Saat menonton film, tolong diam.
+114|休みの日は、映画を見たり、ゲームをしたりします。|Saat libur, saya menonton film, main game, dan sebagainya.
+114|日曜日は、歌ったり、踊ったりします。|Hari Minggu, saya bernyanyi, menari, dan sebagainya.
+114|休みの日は、音楽を聞いたり、本を読んだりします。|Saat libur, saya mendengarkan musik, membaca buku, dan sebagainya.
+115|このゲームは難しくて、やめました。|Game ini sulit, jadi saya berhenti.
+115|映画が長くて、疲れました。|Filmnya panjang, jadi saya lelah.
+115|コンサートが楽しくて、うれしかったです。|Konsernya menyenangkan, jadi saya senang.
+116|明日は雨でしょう。|Besok mungkin hujan.
+116|ライブは人が多いでしょう。|Konser langsung mungkin ramai.
+116|この歌は有名でしょう。|Lagu ini mungkin terkenal.
+117|明日までに曲を覚えなければなりません。|Saya harus menghafal lagunya sampai besok.
+117|毎日、ピアノの練習をしなければなりません。|Saya harus berlatih piano setiap hari.
+117|映画館では静かにしなければなりません。|Di bioskop kita harus tenang.
+118|今日は練習しなくてもいいです。|Hari ini tidak perlu berlatih.
+118|歌わなくてもいいです。|Tidak perlu bernyanyi.
+118|今日は来なくてもいいです。|Hari ini tidak perlu datang.
+119|今日、映画を見に行くの？|Hari ini mau nonton film?
+119|何を歌うの？|Mau menyanyi apa?
+119|明日、コンサートに行くの？|Besok pergi ke konser?
+120|この店は安いよね。|Toko ini murah, ya kan?
+120|このシャツ、いいよね。|Kemeja ini bagus, ya kan?
+120|明日、買い物に行くよね。|Besok kita pergi belanja, ya kan?
+121|安いですね。|Murah, ya.
+121|このスーパーは広いですね。|Supermarket ini luas, ya.
+121|今日は人が多いですね。|Hari ini ramai, ya.
+122|このスーパーは安いですよ。|Supermarket ini murah, lho.
+122|この店は日曜日も開きますよ。|Toko ini buka juga hari Minggu, lho.
+122|明日は割引ですよ。|Besok ada diskon, lho.
+123|A：駅の近くに店があります。B：そこは安いですか。|A: Dekat stasiun ada toko. B: Apakah di situ murah?
+123|A：このスーパーのポイントカードです。B：それはいいですね。|A: Ini kartu poin supermarket ini. B: Itu bagus, ya.
+123|A：コンビニで買い物をしました。B：そこは遠いですか。|A: Saya belanja di minimarket. B: Apakah di situ jauh?
+124|友だちに花をあげます。|Saya memberi bunga kepada teman.
+124|母にバッグをあげます。|Saya memberi tas kepada ibu.
+124|弟にゲームをあげます。|Saya memberi game kepada adik laki-laki.
+125|友だちに本をもらいます。|Saya menerima buku dari teman.
+125|母にお金をもらいます。|Saya menerima uang dari ibu.
+125|店の人に割引券をもらいます。|Saya menerima kupon diskon dari pegawai toko.
+126|友だちが私に花をくれます。|Teman memberi saya bunga.
+126|母が私にバッグをくれます。|Ibu memberi saya tas.
+126|店の人が割引券をくれます。|Pegawai toko memberi kupon diskon.
+127|友だちに店を教えてあげます。|Saya memberi tahu teman tentang toko (untuk teman).
+127|母に荷物を持ってもらいます。|Saya dibawakan barang oleh ibu.
+127|店の人が商品を選んでくれます。|Pegawai toko memilihkan barang untuk saya.
+128|桜を見たいんですが、いつがいいですか。|Saya ingin melihat sakura, kapan waktu yang bagus?
+128|海に行きたいんですが、天気はどうですか。|Saya ingin pergi ke laut, bagaimana cuacanya?
+128|雪を見たいんですが、どこがいいですか。|Saya ingin melihat salju, di mana yang bagus?
+129|春になると、桜が咲きます。|Kalau musim semi tiba, sakura mekar.
+129|雨が降ると、寒くなります。|Kalau hujan turun, jadi dingin.
+129|冬になると、雪が降ります。|Kalau musim dingin tiba, salju turun.
+130|桜がいつ咲くか、わかりません。|Saya tidak tahu kapan sakura akan mekar.
+130|明日、天気がどうなるか、天気予報を見ます。|Saya melihat ramalan cuaca untuk tahu besok cuacanya bagaimana.
+130|雨が何時にやむか、わかりません。|Saya tidak tahu jam berapa hujan berhenti.
+131|朝、起きて、窓を開けて、天気を見ます。|Pagi hari, saya bangun, membuka jendela, lalu melihat cuaca.
+131|雨が降って、風が吹いて、寒くなりました。|Hujan turun, angin bertiup, dan menjadi dingin.
+131|傘を持って、出かけます。|Saya membawa payung lalu keluar.
+132|雨が降るので、傘を持って行きます。|Karena hujan, saya membawa payung.
+132|寒いので、コートを着ます。|Karena dingin, saya memakai mantel.
+132|今日は暑いので、水をたくさん飲みます。|Karena hari ini panas, saya minum banyak air.
+133|寒いのは冬です。|Yang dingin itu musim dingin.
+133|桜が咲くのは春です。|Sakura mekar itu pada musim semi.
+133|雨が多いのは六月です。|Hujan banyak itu pada bulan Juni.
+134|天気がいいなら、海へ行きます。|Kalau cuacanya bagus, saya pergi ke laut.
+134|雨なら、家で休みます。|Kalau hujan, saya istirahat di rumah.
+134|桜なら、上野公園がいいですよ。|Kalau soal sakura, Taman Ueno bagus, lho.
+135|傘を持たないで出かけました。|Saya pergi tanpa membawa payung.
+135|コートを着ないで外へ行きます。|Saya pergi keluar tanpa memakai mantel.
+135|何も食べないで、寝ます。|Saya tidur tanpa makan apa pun.
+136|明日の天気はどうですか。|Bagaimana cuaca besok?
+136|桜はどうですか。|Bagaimana kalau sakura?
+136|今日の気温はどうですか。|Bagaimana suhu hari ini?
+137|雨が降っています。|Hujan sedang turun.
+137|雪が降っています。|Salju sedang turun.
+137|風が吹いています。|Angin sedang bertiup.
+138|雨がやんでから、出かけます。|Setelah hujan berhenti, saya baru keluar.
+138|天気予報を見てから、決めます。|Setelah melihat ramalan cuaca, saya baru memutuskan.
+138|朝ご飯を食べてから、散歩します。|Setelah sarapan, saya baru jalan-jalan.
+139|窓が開けてあります。|Jendelanya sudah dibuka (dan masih terbuka).
+139|傘が玄関に置いてあります。|Payung sudah ditaruh di pintu masuk.
+139|天気予報が書いてあります。|Ramalan cuaca sudah ditulis (tertulis).
+140|傘を持っていきます。|Saya akan membawa payung (pergi).
+140|寒いですから、コートを着ていきます。|Karena dingin, saya memakai mantel (pergi).
+140|水を買っていきます。|Saya membeli air (lalu pergi).
+141|雨が降ってきました。|Hujan mulai turun.
+141|空が暗くなってきました。|Langit mulai menjadi gelap.
+141|傘を取ってきます。|Saya ambil payung dulu (lalu kembali).
+142|雨の日は、家で本を読むといいですよ。|Di hari hujan, sebaiknya membaca buku di rumah.
+142|暑い日は、水をたくさん飲むといいですよ。|Di hari panas, sebaiknya minum banyak air.
+142|寒い日は、コートを着るといいですよ。|Di hari dingin, sebaiknya memakai mantel.
+143|傘を持ったほうがいいです。|Lebih baik membawa payung.
+143|暑い日は、水を飲んだほうがいいです。|Di hari panas, lebih baik minum air.
+143|雨の日は、出かけないほうがいいです。|Di hari hujan, lebih baik tidak keluar.
+144|今日は寒すぎます。|Hari ini terlalu dingin.
+144|水を飲みすぎました。|Saya minum air terlalu banyak.
+144|日差しが強すぎます。|Sinar mataharinya terlalu kuat.
+145|毎日、天気予報を見るようにしています。|Saya berusaha melihat ramalan cuaca setiap hari.
+145|雨の日は、早く出かけるようにしています。|Di hari hujan, saya berusaha berangkat lebih awal.
+145|寒い日は、水を飲みすぎないようにしています。|Di hari dingin, saya berusaha tidak minum terlalu banyak.
+146|今日の暑さはすごいです。|Panasnya hari ini luar biasa.
+146|冬の寒さは厳しいです。|Dinginnya musim dingin itu berat.
+146|雪の美しさに驚きました。|Saya terkejut oleh indahnya salju.
+147|雨が降りそうです。|Sepertinya akan hujan.
+147|雪が降りそうです。|Sepertinya akan turun salju.
+147|今日は暑そうです。|Sepertinya hari ini panas.
+148|傘が風で飛ばされました。|Payung diterbangkan angin.
+148|洗濯物が雨でぬらされました。|Cucian dibasahi oleh hujan.
+148|この桜はみんなに愛されています。|Sakura ini dicintai semua orang.

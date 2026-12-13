@@ -1,0 +1,57 @@
+1|私はインドネシア人です。|Saya orang Indonesia.
+1|山田さんは日本人です。|Pak Yamada orang Jepang.
+1|リンさんは友だちです。|Lin adalah teman saya.
+2|A：お名前は何ですか。B：デウィです。|A: Siapa namanya? B: Dewi.
+2|A：お仕事は何ですか。B：学生です。|A: Pekerjaannya apa? B: Pelajar.
+2|A：ご家族は何人ですか。B：四人です。|A: Keluarganya ada berapa orang? B: Empat orang.
+3|A：私は学生です。B：リンさんは？|A: Saya pelajar. B: Kalau Lin?
+3|A：父は先生です。B：お母さんは？|A: Ayah saya guru. B: Kalau ibumu?
+3|A：私は中国人です。B：山田さんは？|A: Saya orang Tiongkok. B: Kalau Pak Yamada?
+4|あなたはベトナム人ですか。|Apakah Anda orang Vietnam?
+4|お父さんは先生ですか。|Apakah ayahmu seorang guru?
+4|ご家族は元気ですか。|Apakah keluarga Anda sehat?
+5|私は学生です。リンさんも学生です。|Saya pelajar. Lin juga pelajar.
+5|父は日本人です。母も日本人です。|Ayah saya orang Jepang. Ibu juga orang Jepang.
+5|A：私はインドネシア人です。B：私もです。|A: Saya orang Indonesia. B: Saya juga.
+6|これは私の名前です。|Ini nama saya.
+6|山田さんは日本語の先生です。|Pak Yamada adalah guru bahasa Jepang.
+6|リンさんは私の友だちです。|Lin adalah teman saya.
+7|父と母は日本人です。|Ayah dan ibu saya orang Jepang.
+7|兄と弟は学生です。|Kakak dan adik laki-laki saya pelajar.
+7|私とリンさんは友だちです。|Saya dan Lin berteman.
+8|A：ご家族は何人ですか。B：五人です。|A: Keluarganya ada berapa orang? B: Lima orang.
+8|A：お母さんはだれですか。B：あの人です。|A: Ibumu yang mana? B: Orang itu.
+8|A：ご出身はどこですか。B：インドネシアです。|A: Asalnya dari mana? B: Indonesia.
+9|A：これはいくらですか。B：五百円です。|A: Ini berapa harganya? B: Lima ratus yen.
+9|A：それはいくらですか。B：千円です。|A: Itu berapa harganya? B: Seribu yen.
+9|A：あれはいくらですか。B：三百円です。|A: Yang di sana berapa harganya? B: Tiga ratus yen.
+10|この人は私の兄です。|Orang ini kakak laki-laki saya.
+10|その人はだれですか。|Siapa orang itu?
+10|あの人は日本人です。|Orang itu orang Jepang.
+11|ここは日本です。|Di sini adalah Jepang.
+11|そこは私の家です。|Di situ adalah rumah saya.
+11|あそこは学校です。|Di sana adalah sekolah.
+12|私は日本人じゃないです。|Saya bukan orang Jepang.
+12|リンさんは先生じゃないです。|Lin bukan guru.
+12|これは私の名前じゃないです。|Ini bukan nama saya.
+13|はじめまして。デウィです。よろしくお願いします。|Salam kenal. Saya Dewi. Mohon bantuannya.
+13|A：おはようございます。B：おはようございます。|A: Selamat pagi. B: Selamat pagi.
+13|A：ありがとうございます。B：どういたしまして。|A: Terima kasih. B: Sama-sama.
+14|私はインドネシアから来ました。|Saya datang dari Indonesia.
+14|リンさんはベトナムから来ました。|Lin datang dari Vietnam.
+14|A：どこから来ましたか。B：フィリピンから来ました。|A: Anda datang dari mana? B: Saya datang dari Filipina.
+15|私は中国人じゃなくて、台湾人です。|Saya bukan orang Tiongkok, tetapi orang Taiwan.
+15|これは兄じゃなくて、弟です。|Ini bukan kakak laki-laki, tetapi adik laki-laki.
+15|あの人は先生じゃなくて、学生です。|Orang itu bukan guru, tetapi pelajar.
+16|私は学生です。リンさんも学生です。山田さんは先生です。|Saya pelajar. Lin juga pelajar. Pak Yamada guru.
+16|父と母の家は日本です。|Rumah ayah dan ibu ada di Jepang.
+16|A：リンさんはどこから来ましたか。B：ベトナムからです。|A: Lin datang dari mana? B: Dari Vietnam.
+17|A：日本人ですね。B：はい、日本人です。|A: Anda orang Jepang, ya? B: Ya, saya orang Jepang.
+17|A：ご家族は四人ですね。B：はい、そうです。|A: Keluarganya empat orang, ya? B: Ya, benar.
+17|A：山田さんの国は日本ですね。B：はい、そうです。|A: Negara Pak Yamada Jepang, ya? B: Ya, benar.
+18|私の家族は父や母や兄などです。|Keluarga saya terdiri dari ayah, ibu, kakak, dan lainnya.
+18|友だちはリンさんやデウィさんなどです。|Teman saya antara lain Lin dan Dewi.
+18|私はベトナム人やタイ人などの友だちがいます。|Saya punya teman orang Vietnam, Thailand, dan lainnya.
+19|友だちはリンさんとか、デウィさんとかです。|Temannya misalnya Lin atau Dewi.
+19|兄とか、弟とか、家族は五人です。|Kakak, adik, dan sebagainya, keluarga saya lima orang.
+19|アジアの国は、日本とか、中国とかです。|Negara Asia misalnya Jepang atau Tiongkok.

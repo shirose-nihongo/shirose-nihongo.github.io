@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Bunpou JFT — Buku 2</title>
+<style>
+@page{size:6in 9in;margin:0}
+:root{--pk:#d6457a;--pk2:#f7d3e0;--pk3:#fff1f6;--gr:#6b6b6b;--ink:#222}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:'Carlito','IPAGothic','IPAPGothic',sans-serif;color:var(--ink);font-size:11px;line-height:1.45}
+.page{position:relative;width:576px;height:864px;overflow:hidden;page-break-after:always;break-after:page;background:#fff}
+.page.img img{width:576px;height:864px;display:block}
+.hd{position:absolute;left:40px;right:40px;top:34px;height:24px;border-bottom:1px solid var(--pk);display:flex;align-items:baseline;gap:10px}
+.hd b{color:var(--pk);font-size:17px;letter-spacing:.3px}.hd span{color:#999;font-size:9px}
+.hd .lv{margin-left:auto}.hd .lv .badge{color:#fff;font-size:8.5px}
+.tr{position:absolute;left:40px;right:40px;top:72px;height:46px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--pk2)}
+.tr .bab{color:var(--pk);font-size:27px;font-weight:700}.tr .tt{color:var(--pk);font-weight:700;font-size:12.5px;flex:1;text-align:center}
+.tr img{height:34px}
+.badge{display:inline-block;border-radius:9px;color:#fff;font-weight:700;font-size:8.5px;padding:1px 7px;vertical-align:middle}
+.A1{background:#2f6fdb}.A21{background:#f08a24}.A22{background:#d93a3a}
+.body{position:absolute;left:40px;right:40px;top:126px;height:672px;overflow:hidden}
+.ft{position:absolute;left:40px;right:40px;top:818px;height:40px;border-top:1px solid #b9a24a;text-align:center}
+.ft img{height:24px;margin-top:5px}.ft .pnum{position:absolute;right:0;top:13px;font-size:10px;color:#444}
+/* kartu pola */
+.card{padding:8px 0 9px;border-bottom:1px solid var(--pk2);break-inside:avoid}
+.ch{display:flex;align-items:center;gap:9px}
+.no{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;border-radius:12px;background:var(--pk);color:#fff;font-weight:700;font-size:11px;padding:0 5px;flex:none}
+.pt{font-size:16.5px;font-weight:700;color:#2a1a22;line-height:1.35;flex:1}
+.kons{font-size:7.5px;background:var(--pk3);color:var(--pk);border:1px solid var(--pk);border-radius:6px;padding:1px 5px;font-weight:700;letter-spacing:.5px;flex:none}
+.ar{color:var(--pk);font-weight:700;font-size:11px;margin:1px 0 3px 32px}
+.pn{margin:2px 0 4px 32px;font-size:10.3px;color:#333}
+.rm{margin:3px 0 4px 32px;background:var(--pk3);border-left:3px solid var(--pk);border-radius:3px;padding:3px 8px;font-size:10.8px;line-height:1.75}
+.note{margin:3px 0 4px 32px;font-size:9.3px;color:var(--gr)}
+.ex{margin:5px 0 0 32px}.s{display:flex;gap:6px;margin-bottom:4px}
+.s .e{flex:none;width:14px;height:14px;border-radius:7px;background:var(--pk2);color:var(--pk);font-size:8.5px;font-weight:700;text-align:center;line-height:14px;margin-top:3px}
+.jp{font-size:12.6px;line-height:1.9}.id{font-size:9.6px;color:var(--gr);margin-top:-1px}
+ruby{ruby-align:center}ruby rt{font-size:6.4px;color:#555;font-weight:400}
+.tb{margin:5px 0 5px 32px}.tbj{font-size:9.8px;font-weight:700;color:var(--pk);margin-bottom:2px}
+.tb table{border-collapse:collapse;width:100%;font-size:9.4px}.tb th{background:var(--pk3);color:var(--pk);border:1px solid var(--pk2);padding:2px 4px;text-align:left}
+.tb td{border:1px solid var(--pk2);padding:2px 4px;vertical-align:top;line-height:1.7}.tbc{font-size:8.8px;color:var(--gr);margin-top:2px}
+.card.star{background:#fffafc}
+/* halaman depan */
+h1.pg{color:var(--pk);font-size:25px;margin:0 0 12px}.txt{position:absolute;left:46px;right:46px;top:64px}
+.txt p{margin:0 0 9px;font-size:11.2px;line-height:1.75}.txt .jpn{font-size:11.5px;line-height:2}
+.sig{text-align:right;margin-top:20px}.sig b{display:block}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:9.8px;margin-top:8px}.legend div{display:flex;gap:6px}.legend .badge{align-self:flex-start;margin-top:1px}
+.co{display:inline-flex;width:15px;height:15px;border-radius:8px;background:var(--pk);color:#fff;font-size:9px;font-weight:700;align-items:center;justify-content:center;flex:none}
+.lvl{display:flex;gap:8px;align-items:center;font-size:9.3px;color:var(--gr);margin:2px 0}
+.tocbab{margin-top:9px;display:flex;align-items:baseline;color:var(--pk);font-weight:700;font-size:13.5px}
+.tocbab .d,.tocsub .d{flex:1;border-bottom:1px dotted #aaa;margin:0 5px;height:7px}.tocbab .p,.tocsub .p{color:var(--ink);font-weight:400;font-size:11px}
+.tocsub{margin:3px 0 0 18px;display:flex;align-items:baseline;font-size:11.2px}.tocmeta{margin:0 0 2px 18px;font-size:8.8px;color:#999}
+.idx{display:flex;gap:22px}.idx .col{flex:1;height:100%;overflow:hidden}.ix{display:flex;align-items:baseline;font-size:9.4px;line-height:1.55;padding:1.5px 0;border-bottom:1px dotted #e3d3da}
+.ix i{font-style:normal;color:var(--pk);font-weight:700;width:24px;flex:none}.ix span{flex:1}.ix b{font-weight:400;color:#555;margin-left:4px}
+.samplebox{position:absolute;left:40px;right:40px;top:150px}
+.sample{border:1.5px dashed var(--pk);border-radius:8px;padding:2px 10px}
+.sample .callouts{position:relative}
+</style></head><body>
+<div id="book"></div>
+<template id="sample"><!--SAMPLE--></template>
+<script>
+/*DATA*/
+const A='file://ASSETDIR';
+const LV=l=>l.replace('.','');
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild;};
+const book=document.getElementById('book');const pages=[];
+function page(cls,inner){const p=document.createElement('div');p.className='page '+cls;p.innerHTML=inner||'';book.appendChild(p);pages.push(p);return p;}
+const foot=`<div class="ft"><img src="${A}/logo-foot.png"><span class="pnum"></span></div>`;
+const FOOT=foot;
+function hdr(u){return `<div class="hd"><b>BUNPOU</b><span>BAB ${u.b} · SUBBAB ${u.h} · ${u.j}</span><span class="lv"><span class="badge ${LV(u.lv)}">${u.lv}</span></span></div>
+<div class="tr"><span class="bab">BAB ${u.b}</span><span class="tt">${u.j}  ·  Subbab ${u.h}</span><span class="badge ${LV(u.lv)}">${u.lv}</span><img src="${A}/logo-foot.png"></div>`;}
+// ---- sampul
+page('img',`<img src="${A}/cover-front-2.png">`);
+page('img',`<img src="${A}/cover-front-gray.png">`);
+// ---- はじめに
+page('ptxt',`<div class="txt"><h1 class="pg">はじめに</h1>
+<p class="jpn">本書『JFT 学習シリーズ 第2巻 文法・会話』は、日本で働くことを目指すインドネシアの皆さんが、JFT-Basic（国際交流基金日本語基礎テスト）に合格できるよう、Shirose Nihongo のアプリのデータをもとにまとめた学習書です。第1部は「文法」です。</p>
+<p class="jpn">第1巻と同じ14章・52小節の順番で、各小節にその段階にふさわしい文型を入れました。名詞・形容詞・動詞の基本、助詞、ます形、辞書形、ない形、た形、て形を先に学び、そのあとで、それらを使う文型へ進みます。</p>
+<p class="jpn">文型ごとに、14の章それぞれの場面に合わせた例文があります。本書には、その中から、その章に合う3つの例文をのせました。残りの例文は、アプリで学べます。</p>
+<p class="jpn">本書が、皆さんの合格と、日本での新しい生活への第一歩を支えられることを心から願っています。</p>
+<p class="sig">2026年12月13日<b>Shirose Nihongo　代表　Muhammad Raditya</b></p></div>${FOOT}`);
+page('ptxt',`<div class="txt"><h1 class="pg">Kata Pengantar</h1>
+<p>Buku "Seri Belajar JFT, Buku 2: Bunpou &amp; Kaiwa" ini disusun untuk teman-teman Indonesia yang ingin bekerja di Jepang dan sedang berjuang lulus JFT-Basic (Japan Foundation Test for Basic Japanese). Isinya diambil dari data aplikasi Shirose Nihongo. Edisi ini memuat <b>Bagian 1: Bunpou</b>.</p>
+<p>Ke-14 bab dan 52 subbab mengikuti urutan Buku 1 (Kosakata &amp; Kanji), supaya kosakata dan tata bahasa bisa dipelajari berdampingan. Tema subbab tidak selalu sama dengan pola yang dibahas: yang terpenting adalah pola itu <i>wajar dan cocok</i> dipelajari pada tahap tersebut.</p>
+<p>Urutannya dari dasar ke atas. Konsep dasar (kata sifat, kelompok kata kerja, bentuk ます, bentuk kamus, ない, た, て) dan tabel semua partikel dipelajari lebih dulu, baru kemudian pola-pola yang memakainya. Pola santai seperti ちゃった dan pola yang dipakai bersamaan seperti ながら sengaja diletakkan di bagian akhir.</p>
+<p>Setiap pola punya 14 contoh kalimat, satu untuk tiap bab. Buku ini menampilkan 3 contoh yang paling nyambung dengan tema bab tempat pola itu muncul; contoh lainnya bisa dipelajari di aplikasi. Di bagian belakang ada daftar semua pola beserta halamannya.</p>
+<p>Semoga buku ini menjadi langkah yang menyenangkan menuju kelulusan dan kehidupan baru di Jepang. Ganbatte kudasai!</p>
+<p class="sig">13 Desember 2026<b>Muhammad Raditya</b>Owner Shirose Nihongo</p></div>${FOOT}`);
+// ---- cara membaca
+page('ptxt',`<div class="txt"><h1 class="pg">Cara membaca halaman</h1><p style="color:#888;font-size:10px">Setiap pola punya satu kotak. Ikuti angka merah muda ke penjelasan di bawahnya.</p>
+<div class="sample" id="sbox"></div>
+<div class="legend">
+<div><span class="co">1</span><span><b>Nomor</b> — urutan pola dalam buku.</span></div>
+<div><span class="co">2</span><span><b>Pola</b> — bentuk kalimat yang dipelajari (KB = kata benda, KS = kata sifat, KK = kata kerja).</span></div>
+<div><span class="co">3</span><span><b>Arti</b> — arti singkat pola dalam bahasa Indonesia.</span></div>
+<div><span class="co">4</span><span><b>Penjelasan</b> — kapan dan bagaimana pola dipakai.</span></div>
+<div><span class="co">5</span><span><b>Rumus</b> — cara menyusun kalimat dengan pola ini.</span></div>
+<div><span class="co">6</span><span><b>Contoh</b> — 3 kalimat yang cocok dengan tema bab (furigana di atas kanji).</span></div>
+<div><span class="kons" style="align-self:flex-start">KONSEP DASAR</span><span>— tanda bagian yang wajib dipahami dulu (tabel perubahan bentuk).</span></div>
+<div><span class="badge A1">A1</span><span><b>Lencana level</b> — A1 dasar, A2.1 agak sulit, A2.2 paling sulit; sama dengan Buku 1.</span></div></div>
+<p style="margin-top:12px;font-size:9.8px;color:#555"><b>Catatan:</b> bentuk <b>biasa</b> (普通形) = bentuk kamus・ない・た; bentuk <b>sopan</b> (丁寧形) = bentuk ます・です.</p></div>${FOOT}`);
+document.getElementById('sbox').innerHTML=document.getElementById('sample').innerHTML;
+[['.no',1],['.pt',2],['.ar',3],['.pn',4],['.rm',5],['.ex',6]].forEach(([q,n])=>{const el=document.querySelector('#sbox '+q);if(el){el.style.position='relative';el.insertAdjacentHTML('beforeend',`<span class="co" style="position:absolute;right:-9px;top:-3px;z-index:2">${n}</span>`);}});
+// ---- daftar isi (paginasi)
+const TOC=[];
+const lvl=`<div class="lvl"><span class="badge A1">A1</span> 入門 (nyuumon): dasar, dipelajari paling awal.</div><div class="lvl"><span class="badge A21">A2.1</span> 初級1 (shokyuu 1): lanjutan awal, mulai agak sulit.</div><div class="lvl"><span class="badge A22">A2.2</span> 初級2 (shokyuu 2): lanjutan, paling sulit di buku ini.</div>`;
+function ovfl(b){return b.scrollHeight>b.clientHeight+1;}
+function fill(mk,items,hdrHTML,cls,wrap){ // paginasi daftar item ke halaman
+  let p=page(cls,`${hdrHTML}<div class="body ${wrap||''}"></div>${FOOT}`),b=p.querySelector('.body');
+  for(const it of items){const el=$(it.html);b.appendChild(el);if(ovfl(b)&&b.children.length>1){b.removeChild(el);p=page(cls,`${hdrHTML}<div class="body ${wrap||''}"></div>${FOOT}`);b=p.querySelector('.body');b.appendChild(el);}}
+}
+const tocItems=[{html:`<div>${lvl}</div>`}];
+let lastB=0;
+for(const u of DATA.units){
+  if(u.b!==lastB){lastB=u.b;tocItems.push({html:`<div class="tocbab"><span>Bab ${u.b}&nbsp;&nbsp;${u.bj}</span><span class="d"></span><span class="p" data-bab="${u.b}"></span></div>`});}
+  tocItems.push({html:`<div><div class="tocsub"><span>Subbab ${u.h}&nbsp;&nbsp;${u.j}&nbsp;<span class="badge ${LV(u.lv)}">${u.lv}</span></span><span class="d"></span><span class="p" data-sub="${u.u}"></span></div><div class="tocmeta">${u.ns.length} pola bunpou (no. ${u.ns[0]}–${u.ns[u.ns.length-1]}) · kosakata buku: ${u.kc}</div></div>`});
+}
+fill(null,[{html:`<h1 class="pg" style="margin:0 0 6px">Daftar isi</h1>`},...tocItems],'', 'toc');
+// ---- isi
+const firstPage={},cardPage={};
+for(const u of DATA.units){
+  let p=page('content',hdr(u)+`<div class="body"></div>${FOOT}`),b=p.querySelector('.body');firstPage[u.u]=pages.indexOf(p);
+  u.cards.forEach((h,k)=>{const el=$(h);b.appendChild(el);
+    if(ovfl(b)&&b.children.length>1){b.removeChild(el);p=page('content',hdr(u)+`<div class="body"></div>${FOOT}`);b=p.querySelector('.body');b.appendChild(el);}
+    if(u.cn[k])cardPage[u.cn[k]]=pages.indexOf(p);});
+}
+// ---- indeks pola (2 kolom, urut ke bawah)
+const idxItems=[];
+for(const u of DATA.units)u.ns.forEach((n,k)=>idxItems.push(`<div class="ix"><i>${n}</i><span>${u.pola[k].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span><b data-n="${n}"></b></div>`));
+{const mk=(first)=>page('toc',`<div class="txt" style="position:static;padding:34px 40px 0"><h1 class="pg" style="margin:0 0 4px">Daftar pola</h1><div style="font-size:9.5px;color:#888">${first?'Semua pola menurut urutan buku, dengan nomor halaman.':'(lanjutan)'}</div></div><div class="body idx" style="top:112px;height:690px"><div class="col"></div><div class="col"></div></div>${FOOT}`);
+ let p=mk(true),cols=p.querySelectorAll('.col'),ci=0;
+ for(const h of idxItems){const el=$(h);let c=cols[ci];c.appendChild(el);
+  if(c.scrollHeight>c.clientHeight+1&&c.children.length>1){c.removeChild(el);ci++;if(ci>1){p=mk(false);cols=p.querySelectorAll('.col');ci=0;}cols[ci].appendChild(el);}}}
+// ---- sampul belakang
+page('img',`<img src="${A}/cover-back-5.png">`);
+// ---- nomor halaman
+const lab=i=>i; // pdf hal. 3 = nomor 2 (sama seperti Buku 1)
+pages.forEach((p,i)=>{const s=p.querySelector('.pnum');if(s&&i>=2)s.textContent=lab(i);});
+document.querySelectorAll('[data-sub]').forEach(e=>e.textContent=lab(firstPage[+e.dataset.sub]));
+document.querySelectorAll('[data-bab]').forEach(e=>{const u=DATA.units.find(x=>x.b===+e.dataset.bab);e.textContent=lab(firstPage[u.u]);});
+document.querySelectorAll('b[data-n]').forEach(e=>e.textContent=lab(cardPage[+e.dataset.n]));
+window.__done={pages:pages.length,firstPage,cardPage};
+</script></body></html>

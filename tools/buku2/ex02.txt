@@ -1,0 +1,102 @@
+20|A：何曜日がいいですか。B：土曜日がいいです。|A: Hari apa yang cocok? B: Hari Sabtu cocok.
+20|来週の日曜日がいいです。|Hari Minggu depan cocok.
+20|A：今日がいいですか、明日がいいですか。B：明日がいいです。|A: Hari ini atau besok yang cocok? B: Besok yang cocok.
+21|月曜日から金曜日まで学校です。|Dari Senin sampai Jumat ada sekolah.
+21|毎日、九時から五時までです。|Setiap hari dari jam 9 sampai jam 5.
+21|休みは土曜日から日曜日までです。|Libur dari hari Sabtu sampai hari Minggu.
+22|私は毎朝、水を飲みます。|Setiap pagi saya minum air.（飲む = Gol.1）
+22|兄は毎晩、ドラマを見ます。|Kakak setiap malam menonton drama.（見る = Gol.2）
+22|弟は毎日、勉強します。|Adik laki-laki belajar setiap hari.（する = Gol.3）
+23|私は毎日、日本語を勉強します。|Saya belajar bahasa Jepang setiap hari.
+23|弟は毎晩、早く寝ます。|Adik laki-laki tidur lebih awal setiap malam.
+23|兄は毎朝、新聞を読みます。|Kakak laki-laki membaca koran setiap pagi.
+24|毎朝、パンを食べます。|Setiap pagi saya makan roti.
+24|毎晩、テレビを見ます。|Setiap malam saya menonton TV.
+24|毎日、日本語を勉強します。|Setiap hari saya belajar bahasa Jepang.
+25|日曜日は仕事をしません。|Hari Minggu saya tidak bekerja.
+25|土曜日は早く起きません。|Hari Sabtu saya tidak bangun pagi.
+25|今日は学校に行きません。|Hari ini saya tidak pergi ke sekolah.
+26|毎朝、六時に起きます。|Setiap pagi saya bangun jam 6.
+26|毎晩、十一時ごろ寝ます。|Setiap malam saya tidur sekitar jam 11.
+26|仕事は八時に始まります。|Pekerjaan dimulai jam 8.
+27|私はいつも六時に起きます。|Saya selalu bangun jam 6.
+27|土曜日はよく友だちに会います。|Hari Sabtu saya sering bertemu teman.
+27|日曜日はあまり早く起きません。|Hari Minggu saya tidak begitu bangun pagi.
+28|一週間に二回、日本語を勉強します。|Saya belajar bahasa Jepang dua kali seminggu.
+28|一か月に一回、友だちに会います。|Saya bertemu teman sebulan sekali.
+28|一日に三回、ご飯を食べます。|Saya makan nasi tiga kali sehari.
+29|毎朝、何時に起きますか。|Setiap pagi Anda bangun jam berapa?
+29|日曜日は休みますか。|Apakah hari Minggu Anda libur?
+29|毎晩、遅く寝ますか。|Apakah Anda tidur larut setiap malam?
+30|友だちと日曜日に会います。|Hari Minggu saya bertemu teman.
+30|学校で日本語を勉強します。|Saya belajar bahasa Jepang di sekolah.
+30|家族と家で食事をします。|Saya makan bersama keluarga di rumah.
+31|部屋にテーブルがあります。|Di kamar ada meja.
+31|家に庭があります。|Rumah saya ada halamannya.
+31|玄関に傘があります。|Di pintu masuk ada payung.
+32|私の部屋にソファはありません。|Di kamar saya tidak ada sofa.
+32|アパートに庭はありません。|Di apartemen tidak ada halaman.
+32|この家にベランダはありません。|Rumah ini tidak ada beranda.
+33|弟は部屋にいます。|Adik laki-laki ada di kamar.
+33|父は庭にいます。|Ayah ada di halaman.
+33|私のかばんはここにあります。|Tas saya ada di sini.
+34|A：家にトイレはありますか。B：はい、あります。|A: Apakah di rumah ada toilet? B: Ya, ada.
+34|A：部屋にベッドはありますか。B：いいえ、ありません。|A: Apakah di kamar ada tempat tidur? B: Tidak, tidak ada.
+34|A：寮にお風呂はありますか。B：はい、あります。|A: Apakah di asrama ada bak mandi? B: Ya, ada.
+35|机の上に本があります。|Di atas meja ada buku.
+35|ベッドの下にかばんがあります。|Di bawah tempat tidur ada tas.
+35|窓の前にいすがあります。|Di depan jendela ada kursi.
+36|すみません、お水をください。|Permisi, minta air putih.
+36|シャンプーをお願いします。|Tolong (berikan) sampo.
+36|部屋のカギをください。|Tolong berikan kunci kamar.
+37|コンディショナーを二つお願いします。|Tolong (berikan) dua kondisioner.
+37|いすを三つください。|Minta tiga kursi.
+37|箱を五つお願いします。|Tolong (berikan) lima kotak.
+38|A：どの部屋にしますか。B：この部屋にします。|A: Kamar yang mana yang Anda ambil? B: Saya ambil kamar ini.
+38|私はこのいすにします。|Saya pilih kursi ini.
+38|私はこのソファにします。|Saya ambil sofa ini.
+39|A：どの部屋がいいですか。B：その部屋でいいです。|A: Kamar mana yang bagus? B: Kamar itu saja cukup.
+39|このいすでお願いします。|Kursi ini saja, tolong.
+39|ベッドはこれでいいです。|Untuk tempat tidur, yang ini saja sudah cukup.
+40|部屋はどこでもいいです。|Kamar di mana saja boleh.
+40|掃除は何時でもいいです。|Bersih-bersih jam berapa pun boleh.
+40|いすはどれでもいいです。|Kursi yang mana pun boleh.
+41|私は日曜日に店へ行きます。|Hari Minggu saya pergi ke toko.
+41|友だちの家へ行きます。|Saya pergi ke rumah teman.
+41|明日、学校へ行きます。|Besok saya pergi ke sekolah.
+42|日曜日に買い物に行きます。|Hari Minggu saya pergi berbelanja.
+42|友だちと映画に行きます。|Saya pergi menonton film bersama teman.
+42|明日、旅行に行きます。|Besok saya pergi bepergian.
+43|A：今度の日曜日、どこか行きますか。B：はい、行きます。|A: Hari Minggu nanti, apakah Anda pergi ke suatu tempat? B: Ya, pergi.
+43|休みの日にどこか行きます。|Saat libur saya pergi ke suatu tempat.
+43|週末はどこか行きますか。|Akhir pekan apakah Anda pergi ke suatu tempat?
+44|いっしょに行きましょう。|Ayo pergi bersama.
+44|部屋を掃除しましょう。|Ayo bersihkan kamar.
+44|少し休みましょう。|Ayo istirahat sebentar.
+45|窓を開けましょうか。|Mau saya bukakan jendelanya?
+45|荷物を持ちましょうか。|Mau saya bawakan barangnya?
+45|部屋を片付けましょうか。|Mau saya rapikan kamarnya?
+46|このバスは駅に行きますか。|Apakah bus ini pergi ke stasiun?
+46|この電車は東京に行きますか。|Apakah kereta ini pergi ke Tokyo?
+46|このタクシーは空港へ行きますか。|Apakah taksi ini pergi ke bandara?
+47|駅でバスに乗ります。|Saya naik bus di stasiun.
+47|次の駅で電車を降ります。|Saya turun dari kereta di stasiun berikutnya.
+47|新宿で電車を乗り換えます。|Saya ganti kereta di Shinjuku.
+48|私は自転車で来ます。|Saya datang naik sepeda.
+48|兄は電車で来ます。|Kakak datang naik kereta.
+48|学校へバスで来ます。|Saya datang ke sekolah naik bus.
+49|家から学校まで三十分かかります。|Dari rumah ke sekolah memakan waktu 30 menit.
+49|電車で一時間かかります。|Naik kereta memakan waktu satu jam.
+49|バスで十分かかります。|Naik bus memakan waktu 10 menit.
+50|見せて。|Tunjukkan. （kasar／akrab）
+50|見せてください。|Tolong tunjukkan. （sopan）
+50|見せてくださいませんか。|Bisakah Anda menunjukkannya? （paling sopan）
+51|私は日本で働きたいです。|Saya ingin bekerja di Jepang.
+51|週末は家でゆっくり休みたいです。|Akhir pekan saya ingin istirahat santai di rumah.
+51|新しい部屋に引っ越したいです。|Saya ingin pindah ke kamar yang baru.
+52|いっしょにお茶を飲みませんか。|Mau minum teh bersama?
+52|日曜日に映画を見ませんか。|Maukah menonton film hari Minggu?
+52|明日、いっしょに買い物に行きませんか。|Besok mau pergi berbelanja bersama?
+53|駅へ友だちに会いに行きます。|Saya pergi ke stasiun untuk bertemu teman.
+53|日本語を勉強しに行きます。|Saya pergi untuk belajar bahasa Jepang.
+53|部屋を探しに行きます。|Saya pergi untuk mencari kamar.

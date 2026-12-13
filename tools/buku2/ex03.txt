@@ -1,0 +1,117 @@
+54|この服は白いです。|Baju ini putih.（KSい）
+54|このシャツはきれいです。|Kemeja ini bersih/bagus.（KSな）
+54|この帽子は新しいです。|Topi ini baru.（KSい）
+55|このコートは黒いです。|Mantel ini hitam.
+55|このスカートはかわいいです。|Rok ini lucu.
+55|この服はシンプルです。|Baju ini sederhana.
+56|このシャツは派手じゃないです。|Kemeja ini tidak mencolok.
+56|この帽子は黒くないです。|Topi ini tidak hitam.
+56|このくつは高くないです。|Sepatu ini tidak mahal.
+57|かわいい服ですね。|Bajunya lucu, ya.
+57|おしゃれなスカートですね。|Roknya modis, ya.
+57|白いシャツですね。|Kemejanya putih, ya.
+58|どんな服が好きですか。|Anda suka baju yang seperti apa?
+58|どんなくつがいいですか。|Sepatu yang seperti apa yang bagus?
+58|どんなバッグですか。|Tasnya yang seperti apa?
+59|白いのがいいです。|Yang putih lebih bagus.
+59|黒いのをください。|Minta yang hitam.
+59|地味なのがいいです。|Saya mau yang sederhana (tidak mencolok).
+60|この服は派手じゃないですか。|Bukankah baju ini mencolok?
+60|この帽子は高くないですか。|Bukankah topi ini mahal?
+60|この色は暗くないですか。|Bukankah warna ini gelap?
+61|この服は古くなりました。|Baju ini sudah menjadi lama/using.
+61|弟は大きくなりました。|Adik laki-laki sudah menjadi besar.
+61|この服は私に小さくなりました。|Baju ini sudah jadi kecil buat saya.
+62|かわいいですね。|Lucu, ya.
+62|そのシャツ、かっこいいですね。|Kemeja itu keren, ya.
+62|すてきなジャケットですね。|Jaketnya bagus sekali, ya.
+63|A：この服はどうですか。B：ちょっと…。|A: Bagaimana baju ini? B: Agak… (kurang cocok).
+63|A：この色はどうですか。B：色はちょっと…。|A: Bagaimana dengan warna ini? B: Warnanya agak… .
+63|A：派手な服はどうですか。B：派手なのはちょっと…。|A: Bagaimana baju yang mencolok? B: Yang mencolok agak… .
+64|シャツとズボンで三千円です。|Kemeja dan celana totalnya 3.000 yen.
+64|くつ下は三足で五百円です。|Kaus kaki tiga pasang 500 yen.
+64|三人で服を買いに行きます。|Kami bertiga pergi membeli baju.
+65|シャツを二枚ずつ買います。|Saya membeli kemeja masing-masing dua helai.
+65|白いのと黒いのを一つずつください。|Minta yang putih dan yang hitam masing-masing satu.
+65|一人一つずつ選びます。|Setiap orang memilih satu-satu.
+66|このコートは軽くて、暖かいです。|Mantel ini ringan dan hangat.
+66|このシャツは安くて、かわいいです。|Kemeja ini murah dan lucu.
+66|この服は地味で、シンプルです。|Baju ini sederhana dan polos.
+67|このシャツは色がきれいです。|Kemeja ini warnanya bagus.
+67|弟はくつが大きいです。|Adik laki-laki sepatunya besar.
+67|この服はデザインがすてきです。|Baju ini desainnya bagus.
+68|私は果物が好きです。|Saya suka buah.
+68|魚は好きじゃないです。|Saya tidak suka ikan.
+68|辛い料理が好きです。|Saya suka masakan pedas.
+69|おいしそうな魚ですね。|Ikannya kelihatan enak, ya.
+69|甘そうなりんごです。|Apelnya kelihatan manis.
+69|辛そうなカレーですね。|Kari-nya kelihatan pedas, ya.
+70|りんごをください。あと、バナナもください。|Minta apel. Satu lagi, minta juga pisang.
+70|果物を買います。あと、魚も買います。|Saya membeli buah. Selain itu, saya juga membeli ikan.
+70|ラーメンをお願いします。あと、お水もください。|Tolong ramen. Satu lagi, minta juga air putih.
+71|魚より野菜が好きです。|Saya lebih suka sayur daripada ikan.
+71|りんごよりバナナのほうが甘いです。|Pisang lebih manis daripada apel.
+71|肉より魚のほうが安いです。|Ikan lebih murah daripada daging.
+72|A：りんごとみかんと、どっちが好きですか。B：みかんです。|A: Apel dan jeruk, mana yang lebih Anda suka? B: Jeruk.
+72|A：魚と肉と、どっちがおいしいですか。B：魚です。|A: Ikan dan daging, mana yang lebih enak? B: Ikan.
+72|A：コーヒーとお茶と、どっちがいいですか。B：お茶です。|A: Kopi dan teh, mana yang lebih baik? B: Teh.
+73|このメロンはいちばん甘いです。|Melon ini yang paling manis.
+73|この店はいちばん安いです。|Toko ini yang paling murah.
+73|魚の中で、サケはいちばんおいしいです。|Di antara ikan, salmon yang paling enak.
+74|A：果物の中で、どれがいちばん好きですか。B：いちごです。|A: Di antara buah, mana yang paling Anda suka? B: Stroberi.
+74|A：この中で、どれがいちばん辛いですか。B：これです。|A: Di antara ini, mana yang paling pedas? B: Yang ini.
+74|A：野菜の中で、どれがいちばん安いですか。B：ねぎです。|A: Di antara sayur, mana yang paling murah? B: Daun bawang.
+75|A：果物の中でいちばん好きなのは何ですか。B：メロンです。|A: Di antara buah, yang paling Anda suka apa? B: Melon.
+75|A：クラスの中でいちばん料理が上手なのはだれですか。B：リンさんです。|A: Di kelas, siapa yang paling pandai memasak? B: Lin.
+75|A：日本でいちばん有名な市場はどこですか。B：築地です。|A: Pasar paling terkenal di Jepang di mana? B: Tsukiji.
+76|このカレーはあまり辛くないです。|Kari ini tidak begitu pedas.
+76|この魚はあまりおいしくないです。|Ikan ini tidak begitu enak.
+76|この野菜はあまり新鮮じゃないです。|Sayur ini tidak begitu segar.
+77|お茶がほしいんですが、ありますか。|Saya mau teh, apakah ada?
+77|冷たい水がほしいんですが…。|Saya butuh air dingin, tapi…
+77|甘くないジュースがほしいんですが、ありますか。|Saya ingin jus yang tidak manis, apakah ada?
+78|台所でご飯を作ります。|Saya memasak nasi di dapur.
+78|店でジュースを飲みます。|Saya minum jus di kafe/toko.
+78|市場で野菜を買います。|Saya membeli sayur di pasar.
+79|昨日、魚を焼きました。|Kemarin saya memanggang ikan.
+79|今朝、果物を食べませんでした。|Tadi pagi saya tidak makan buah.
+79|昨日、友だちとジュースを飲みました。|Kemarin saya minum jus bersama teman.
+80|私は毎日、野菜を食べる。|Saya makan sayur setiap hari.
+80|弟はジュースを飲む。|Adik laki-laki minum jus.
+80|母は魚を焼く。|Ibu memanggang ikan.
+81|私は魚を食べない。|Saya tidak makan ikan.
+81|弟は野菜を食べない。|Adik laki-laki tidak makan sayur.
+81|今日はお酒を飲まない。|Hari ini saya tidak minum alkohol.
+82|昨日、魚を焼いた。|Kemarin saya memanggang ikan.
+82|朝ご飯を食べた。|Saya sudah makan sarapan.
+82|友だちとジュースを飲んだ。|Saya minum jus bersama teman.
+83|今日は何も食べませんでした。|Hari ini saya tidak makan apa pun.
+83|昨日はどこにも行きませんでした。|Kemarin saya tidak pergi ke mana pun.
+83|朝は何も飲みませんでした。|Tadi pagi saya tidak minum apa pun.
+84|この魚は新しかったです。|Ikan ini segar.（lampau）
+84|昨日のカレーは辛かったです。|Kari kemarin pedas.
+84|このスープはおいしかったです。|Sup ini enak.
+85|昨日の晩ご飯は魚でした。|Makan malam kemarin adalah ikan.
+85|昨日のデザートはいちごでした。|Makanan penutup kemarin adalah stroberi.
+85|昨日は休みでした。|Kemarin libur.
+86|昨日のカレーは辛くなかったです。|Kari kemarin tidak pedas.
+86|この魚は新鮮じゃなかったです。|Ikan ini tidak segar.
+86|昨日は休みじゃなかったです。|Kemarin bukan hari libur.
+87|カレーの作り方は簡単です。|Cara membuat kari itu mudah.
+87|この魚の食べ方は難しいです。|Cara makan ikan ini sulit.
+87|野菜の洗い方を教えます。|Saya ajarkan cara mencuci sayur.
+88|土曜日に市場でフリーマーケットがあります。|Hari Sabtu ada pasar loak di pasar.
+88|日曜日にここで料理教室があります。|Hari Minggu ada kelas memasak di sini.
+88|明日、レストランでパーティーがあります。|Besok ada pesta di restoran.
+89|水でもいいですか。|Air putih pun boleh?
+89|お茶でもいいですか。|Teh pun boleh?
+89|明日でもいいですか。|Besok pun boleh?
+90|市場へ魚を買いに行きませんか。|Mau pergi ke pasar untuk membeli ikan?
+90|レストランへ昼ご飯を食べに行きませんか。|Mau pergi ke restoran untuk makan siang?
+90|店へ果物を買いに行きませんか。|Mau pergi ke toko untuk membeli buah?
+91|野菜を洗って、切ります。|Saya mencuci sayur lalu memotongnya.
+91|魚を焼いて、食べます。|Saya memanggang ikan lalu memakannya.
+91|果物を買って、帰ります。|Saya membeli buah lalu pulang.
+92|野菜を洗ってください。|Tolong cuci sayurnya.
+92|魚をもう少し焼いてください。|Tolong panggang ikannya sedikit lagi.
+92|ゆっくり食べてください。|Silakan makan pelan-pelan.

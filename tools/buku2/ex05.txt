@@ -1,0 +1,204 @@
+149|この薬は草から作られます。|Obat ini dibuat dari tumbuhan.
+149|このマスクは紙で作られています。|Masker ini dibuat dari kertas.
+149|骨はカルシウムで作られます。|Tulang dibentuk dari kalsium.
+150|人によって、体の強さはちがいます。|Tergantung orangnya, kekuatan tubuh berbeda.
+150|病気によって、薬はちがいます。|Tergantung penyakitnya, obatnya berbeda.
+150|年齢によって、必要な睡眠時間はちがいます。|Tergantung usia, waktu tidur yang dibutuhkan berbeda.
+151|この薬は医者によって発明されました。|Obat ini ditemukan oleh seorang dokter.
+151|この病院は有名な医者によって建てられました。|Rumah sakit ini didirikan oleh seorang dokter terkenal.
+151|この体操はある医者によって考えられました。|Senam ini dipikirkan oleh seorang dokter.
+152|運動しよう。|Ayo berolahraga.
+152|今日は早く寝よう。|Hari ini ayo tidur lebih awal.
+152|いっしょに歩こう。|Ayo berjalan bersama.
+153|運動しようと思っています。|Saya berencana berolahraga.
+153|毎朝、歩こうと思っています。|Saya berpikir untuk berjalan kaki setiap pagi.
+153|来週、病院へ行こうと思っています。|Saya berencana pergi ke rumah sakit minggu depan.
+154|毎日、運動するつもりです。|Saya berniat berolahraga setiap hari.
+154|お酒を飲まないつもりです。|Saya berniat tidak minum alkohol.
+154|今日は早く寝るつもりです。|Hari ini saya berencana tidur lebih awal.
+155|明日、病院へ行く予定です。|Besok saya dijadwalkan pergi ke rumah sakit.
+155|来週の月曜日は検査の予定です。|Senin depan ada jadwal pemeriksaan.
+155|来月、入院する予定です。|Bulan depan saya dijadwalkan masuk rumah sakit.
+156|運動は体にいいと思います。|Menurut saya olahraga baik untuk tubuh.
+156|早く寝たほうがいいと思います。|Menurut saya sebaiknya tidur lebih awal.
+156|風邪だと思います。|Saya pikir ini masuk angin/flu.
+157|今日は熱が出そうです。|Sepertinya hari ini akan demam.
+157|眠くなりそうです。|Sepertinya saya akan mengantuk.
+157|倒れそうです。|Sepertinya saya akan pingsan.
+158|風邪で学校を休みました。|Saya tidak masuk sekolah karena flu.
+158|熱で仕事を休みました。|Saya tidak masuk kerja karena demam.
+158|歩きすぎて、足が痛いです。|Karena terlalu banyak berjalan, kaki saya sakit.
+159|A：熱はありませんか。B：はい、ありません。|A: Tidak demam? B: Ya (benar), tidak demam.
+159|A：薬を飲みませんか。B：いいえ、飲みます。|A: Tidak minum obat? B: Tidak (salah), saya minum.
+159|A：痛くないですか。B：いいえ、痛いです。|A: Tidak sakit? B: Tidak (salah), sakit.
+160|窓を開けたまま、寝ました。|Saya tidur dengan jendela tetap terbuka.
+160|電気をつけたまま、寝ました。|Saya tidur dengan lampu tetap menyala.
+160|髪がぬれたまま、寝ました。|Saya tidur dengan rambut masih basah.
+161|前は毎日、ジョギングをしていました。|Dulu saya jogging setiap hari.
+161|若いとき、スポーツをしていました。|Waktu muda, saya dulu berolahraga.
+161|去年まで、薬を飲んでいました。|Sampai tahun lalu, saya dulu minum obat.
+162|山田さんはさびしいそうです。|Katanya Pak Yamada kesepian.
+162|友だちは来月結婚するそうです。|Katanya teman saya akan menikah bulan depan.
+162|あの映画は悲しいそうです。|Katanya film itu sedih.
+163|友だちは「ありがとう」と言いました。|Teman saya berkata, "Terima kasih."
+163|母は「心配しないで」と言いました。|Ibu berkata, "Jangan khawatir."
+163|彼女は「うれしい」と言いました。|Dia berkata, "Saya senang."
+164|友だちが結婚すると聞きました。|Saya dengar teman saya akan menikah.
+164|田中さんが入院したと聞きました。|Saya dengar Pak Tanaka dirawat di rumah sakit.
+164|彼女が泣いたと聞きました。|Saya dengar dia menangis.
+165|田中さんに「ありがとう」と伝えてください。|Tolong sampaikan kepada Pak Tanaka, "Terima kasih."
+165|友だちに「ごめんなさい」と伝えてください。|Tolong sampaikan kepada teman saya, "Maaf."
+165|母に「心配しないで」と伝えてください。|Tolong sampaikan kepada ibu, "Jangan khawatir."
+166|日本に来たばかりです。|Saya baru saja datang ke Jepang.
+166|国に帰ったばかりです。|Saya baru saja pulang ke negara asal.
+166|今、駅に着いたばかりです。|Saya baru saja sampai di stasiun.
+167|日本に来てから三年になります。|Sudah tiga tahun sejak saya datang ke Jepang.
+167|国を出てから五年になります。|Sudah lima tahun sejak saya meninggalkan negara asal.
+167|結婚してから十年になります。|Sudah sepuluh tahun sejak saya menikah.
+168|道に「止まれ」と書いてあります。|Di jalan tertulis "Berhenti".
+168|この道は「入るな」です。|Jalan ini "Dilarang masuk".
+168|「行け！」と先生が言いました。|Guru berkata, "Pergi!"
+169|この道が正しいかどうか、わかりません。|Saya tidak tahu apakah jalan ini benar atau tidak.
+169|この電車が東京に行くかどうか、聞いてください。|Tolong tanyakan apakah kereta ini ke Tokyo atau tidak.
+169|店が開いているかどうか、見てきます。|Saya akan melihat apakah tokonya buka atau tidak.
+170|雨が降っても、行きます。|Meskipun hujan, saya tetap pergi.
+170|道が遠くても、歩きます。|Meskipun jalannya jauh, saya tetap berjalan.
+170|高くても、買います。|Meskipun mahal, saya tetap membeli.
+171|道に迷わないように、地図を見ます。|Supaya tidak tersesat, saya melihat peta.
+171|遅れないように、早く出ます。|Supaya tidak terlambat, saya berangkat lebih awal.
+171|国の家族が心配しないように、電話します。|Supaya keluarga di kampung tidak khawatir, saya menelepon.
+172|駅へどう行ったらいいですか。|Bagaimana sebaiknya pergi ke stasiun?
+172|どこで曲がったらいいですか。|Di mana sebaiknya saya berbelok?
+172|何番の電車に乗ったらいいですか。|Sebaiknya naik kereta nomor berapa?
+173|日本語で道を聞けます。|Saya bisa menanyakan jalan dalam bahasa Jepang.
+173|ひとりで電車に乗れます。|Saya bisa naik kereta sendiri.
+173|地図が読めます。|Saya bisa membaca peta.
+174|日本語が話せるようになりました。|Saya sudah menjadi bisa berbicara bahasa Jepang.
+174|ひとりで電車に乗れるようになります。|Saya akan menjadi bisa naik kereta sendiri.
+174|道に迷わないようになりました。|Saya sudah menjadi tidak tersesat lagi.
+175|「止まれ」は「berhenti」という意味です。|"Tomare" artinya "berhenti".
+175|「出口」は「pintu keluar」という意味です。|"Deguchi" artinya "pintu keluar".
+175|「禁止」は「dilarang」という意味です。|"Kinshi" artinya "dilarang".
+176|「新宿」という駅に行きます。|Saya pergi ke stasiun bernama "Shinjuku".
+176|ハノイという町から来ました。|Saya datang dari kota bernama Hanoi.
+176|「フエ」という名前の町です。|Itu kota bernama "Hue".
+177|A：なぜ日本に来ましたか。B：働きたいからです。|A: Kenapa Anda datang ke Jepang? B: Karena ingin bekerja.
+177|A：どうして道に迷いましたか。B：地図がなかったからです。|A: Kenapa Anda tersesat? B: Karena tidak ada peta.
+177|A：なぜ国へ帰りますか。B：家族に会いたいからです。|A: Kenapa pulang ke negara asal? B: Karena ingin bertemu keluarga.
+178|私は東京に住んでいます。|Saya tinggal di Tokyo.
+178|工場の近くに住んでいます。|Saya tinggal dekat pabrik.
+178|兄は寮に住んでいます。|Kakak laki-laki saya tinggal di asrama.
+179|この工場は働きやすいです。|Pabrik ini enak untuk bekerja.
+179|この機械は使いにくいです。|Mesin ini sulit dipakai.
+179|先生の説明はわかりやすいです。|Penjelasan guru mudah dipahami.
+180|私が働いている会社は大きいです。|Perusahaan tempat saya bekerja itu besar.
+180|昨日会った人は社長です。|Orang yang saya temui kemarin adalah direktur.
+180|これは私が作った料理です。|Ini adalah masakan yang saya buat.
+181|工場だけじゃなくて、店でも働きます。|Bukan hanya di pabrik, saya juga bekerja di toko.
+181|日本語だけじゃなくて、英語も話します。|Bukan hanya bahasa Jepang, saya juga berbicara bahasa Inggris.
+181|給料だけじゃなくて、休みも大切です。|Bukan hanya gaji, libur juga penting.
+182|この機械は荷物を運ぶのに使います。|Mesin ini dipakai untuk mengangkut barang.
+182|このアプリは仕事に便利です。|Aplikasi ini praktis untuk pekerjaan.
+182|このかばんは通勤に役に立ちます。|Tas ini berguna untuk berangkat kerja.
+183|朝八時に会社に来ました。|Saya datang ke kantor jam 8 pagi.
+183|昨日、九時に工場へ来ました。|Kemarin saya datang ke pabrik jam 9.
+183|先週の月曜日に、面接に来ました。|Senin minggu lalu saya datang untuk wawancara.
+184|忙しくても、休みは取ります。|Meskipun sibuk, saya tetap mengambil libur.
+184|疲れても、仕事を続けます。|Meskipun lelah, saya tetap melanjutkan pekerjaan.
+184|日曜日でも、働きます。|Meskipun hari Minggu, saya tetap bekerja.
+185|速く仕事をします。|Saya bekerja dengan cepat.
+185|きれいに掃除します。|Saya membersihkan dengan rapi/bersih.
+185|丁寧に説明します。|Saya menjelaskan dengan teliti.
+186|給料も高いし、人もやさしいです。|Gajinya tinggi, orangnya juga baik.
+186|日本語もできるし、英語もできます。|Bisa bahasa Jepang, bisa juga bahasa Inggris.
+186|工場は近いし、安全です。|Pabriknya dekat, dan juga aman.
+187|仕事がなかなか終わりません。|Pekerjaan tidak kunjung selesai.
+187|日本語がなかなか上手になりません。|Bahasa Jepang saya tidak kunjung mahir.
+187|面接の結果がなかなか来ません。|Hasil wawancara tidak kunjung datang.
+188|社長に「早く来て」と言われました。|Saya dibilangi direktur, "Datanglah lebih awal."
+188|先生に「がんばって」と言われました。|Saya dibilangi guru, "Semangat!"
+188|主任に注意されました。|Saya ditegur kepala bagian.
+189|同僚に先に帰られました。|Saya ditinggal pulang duluan oleh rekan kerja (dan itu merepotkan).
+189|雨に降られて、仕事ができませんでした。|Kehujanan, jadi saya tidak bisa bekerja.
+189|夜、隣の人に歌われて、眠れませんでした。|Malam hari tetangga bernyanyi, jadi saya tidak bisa tidur.
+190|日本で働くために、日本語を勉強します。|Untuk bekerja di Jepang, saya belajar bahasa Jepang.
+190|家族のために、お金を稼ぎます。|Demi keluarga, saya mencari uang.
+190|合格するために、毎日勉強します。|Untuk lulus, saya belajar setiap hari.
+191|休みは日曜日だけです。|Liburnya hanya hari Minggu.
+191|休みは日曜日しかありません。|Liburnya cuma hari Minggu.
+191|今日は一人しか来ませんでした。|Hari ini hanya satu orang yang datang.
+192|日本で働いたことがあります。|Saya pernah bekerja di Jepang.
+192|工場で働いたことがあります。|Saya pernah bekerja di pabrik.
+192|面接を受けたことがあります。|Saya pernah mengikuti wawancara.
+193|もう仕事は終わりましたか。|Apakah pekerjaan sudah selesai?
+193|まだ終わっていません。|Belum selesai.
+193|もう昼ご飯を食べましたか。|Sudah makan siang?
+194|日本で働くことにしました。|Saya memutuskan untuk bekerja di Jepang.
+194|毎日、残業しないことにしました。|Saya memutuskan untuk tidak lembur setiap hari.
+194|この会社に応募することにしました。|Saya memutuskan melamar ke perusahaan ini.
+195|日本で働けてよかったです。|Syukurlah saya bisa bekerja di Jepang.
+195|面接に合格できてよかったです。|Syukurlah saya bisa lulus wawancara.
+195|友だちに会えてよかったです。|Syukurlah saya bisa bertemu teman.
+196|給料が高いです。それに、人もやさしいです。|Gajinya tinggi. Selain itu, orangnya juga baik.
+196|この会社は近いです。それに、安全です。|Perusahaan ini dekat. Selain itu, juga aman.
+196|仕事は大変です。でも、楽しいです。|Pekerjaannya berat. Tetapi, menyenangkan.
+197|給料も高いし、休みも多いし、いい会社です。|Gajinya tinggi, liburnya banyak, perusahaan yang bagus.
+197|仕事は大変だし、給料も安いです。|Pekerjaannya berat, dan gajinya juga murah.
+197|社長もやさしいし、同僚も親切です。|Direktur baik, dan rekan kerja juga ramah.
+198|朝、掃除をします。それから、朝礼があります。|Pagi hari saya bersih-bersih. Setelah itu, ada apel pagi.
+198|九時に出勤します。それから、仕事を始めます。|Saya masuk kerja jam 9. Lalu, saya mulai bekerja.
+198|履歴書を書きます。それから、面接を受けます。|Saya menulis CV. Lalu, saya mengikuti wawancara.
+199|電車が遅れました。それで、遅刻しました。|Kereta terlambat. Karena itu, saya terlambat.
+199|仕事が多かったです。それで、残業しました。|Pekerjaan banyak. Karena itu, saya lembur.
+199|道がわかりませんでした。それで、遅くなりました。|Saya tidak tahu jalan. Karena itu, saya jadi terlambat.
+200|朝は朝礼です。そして、仕事が始まります。|Pagi ada apel. Kemudian, pekerjaan dimulai.
+200|雨でした。それで、遅れました。|Hujan. Karena itu, saya terlambat.
+200|給料が安いです。それに、残業も多いです。|Gajinya kecil. Selain itu, lemburnya juga banyak.
+201|面接に行けなくて残念です。|Sayang sekali saya tidak bisa pergi wawancara.
+201|日曜日に会えなくて残念です。|Sayang sekali tidak bisa bertemu hari Minggu.
+201|試験に合格できなくて残念でした。|Sayang sekali saya tidak bisa lulus ujian.
+202|休みの日は、掃除したりして過ごします。|Saat libur, saya menghabiskan waktu dengan bersih-bersih dan semacamnya.
+202|日曜日は、買い物に行ったりして過ごします。|Hari Minggu, saya pergi berbelanja dan semacamnya.
+202|昼休みは、寝たりして休みます。|Saat istirahat siang, saya tidur-tiduran dan semacamnya.
+203|ぜひ、一度来てください。|Silakan sekali waktu datang, ya.
+203|ぜひ、この会社で働きたいです。|Saya sangat ingin bekerja di perusahaan ini.
+203|ぜひ、日本で働きたいです。|Saya sangat ingin bekerja di Jepang.
+204|歩いて役所へ行きます。|Saya pergi ke kantor pemerintah dengan berjalan kaki.
+204|書類を持って来てください。|Tolong bawa dokumennya.
+204|立って申請書を書きます。|Saya menulis formulir pengajuan sambil berdiri.
+205|ここは書類を出すところです。|Ini tempat untuk menyerahkan dokumen.
+205|ここは手続きをするところです。|Ini tempat untuk mengurus prosedur.
+205|役所は証明書をもらうところです。|Kantor pemerintah adalah tempat untuk mendapatkan surat keterangan.
+206|仕事の後で、役所へ行きます。|Setelah kerja, saya pergi ke kantor pemerintah.
+206|書類を出した後で、お金を払います。|Setelah menyerahkan dokumen, saya membayar.
+206|食事の後で、薬を飲みます。|Setelah makan, saya minum obat.
+207|書類を出す前に、名前を書きます。|Sebelum menyerahkan dokumen, saya menulis nama.
+207|部屋を借りる前に、契約書を読みます。|Sebelum menyewa kamar, saya membaca kontrak.
+207|寝る前に、薬を飲みます。|Sebelum tidur, saya minum obat.
+208|書類をどこで出せばいいですか。|Di mana sebaiknya saya menyerahkan dokumen?
+208|何を書けばいいですか。|Apa yang sebaiknya saya tulis?
+208|いつまでに払えばいいですか。|Sampai kapan sebaiknya saya membayar?
+209|書類を出したら、お金を払います。|Kalau sudah menyerahkan dokumen, saya membayar.
+209|給料をもらったら、国に送ります。|Kalau sudah menerima gaji, saya kirim ke negara asal.
+209|部屋が決まったら、契約します。|Kalau kamarnya sudah ditentukan, saya akan menandatangani kontrak.
+210|給料は安いですが、仕事は楽しいです。|Gajinya kecil, tetapi pekerjaannya menyenangkan.
+210|部屋は広いけど、家賃が高いです。|Kamarnya luas, tetapi sewanya mahal.
+210|書類は多いですが、難しくありません。|Dokumennya banyak, tetapi tidak sulit.
+211|書類を書くのが大変です。|Menulis dokumen itu berat.
+211|家賃を払うのを忘れました。|Saya lupa membayar uang sewa.
+211|毎月貯金するのが大切です。|Menabung setiap bulan itu penting.
+212|ペンで名前を書きます。|Saya menulis nama dengan pulpen.
+212|現金で家賃を払います。|Saya membayar sewa dengan uang tunai.
+212|銀行のカードでお金を引き出します。|Saya menarik uang dengan kartu bank.
+213|書類を忘れちゃった。|Aduh, saya lupa membawa dokumen.
+213|家賃を払うのを忘れちゃった。|Aduh, saya lupa bayar sewa.
+213|印鑑を落としちゃった。|Aduh, stempel saya jatuh/hilang.
+214|ここで寝ちゃだめ。|Tidak boleh tidur di sini.
+214|期限を過ぎちゃだめ。|Tidak boleh melewati batas waktu.
+214|契約書をなくしちゃだめ。|Tidak boleh menghilangkan surat kontrak.
+215|早く書類を出さなくちゃ。|Harus cepat menyerahkan dokumen.
+215|今日、家賃を払わなくちゃ。|Hari ini harus bayar sewa.
+215|引っ越しの荷造りをしなくちゃ。|Harus mengemas barang untuk pindahan.
+216|歩きながら、書類を読みます。|Sambil berjalan, saya membaca dokumen.
+216|音楽を聞きながら、荷造りをします。|Sambil mendengarkan musik, saya berkemas.
+216|電話をしながら、契約書を見ます。|Sambil menelepon, saya melihat surat kontrak.
