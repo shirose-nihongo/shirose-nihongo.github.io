@@ -191,7 +191,7 @@ export async function loadKelasAkses() {
 }
 export function sswAllowed(slug) {
   if (isGuru()) return true;
-  if (window.DEMO && window.DEMO.on()) return true;   // demo: semua bidang aktif terbuka, tapi isinya dibatasi 10% (ssw.js)
+  if (window.DEMO && window.DEMO.active && window.DEMO.active()) return true;   // demo: semua bidang aktif terbuka, tapi isinya dibatasi 10% (ssw.js)
   try { if (FB && FB.hasFullAccess && FB.hasFullAccess()) return true; } catch (e) {}   // grup demo: semua bidang SSW terbuka
   let d = null; try { d = FB && FB.getSiswaDoc && FB.getSiswaDoc(); } catch (e) {}
   if (d && d.aksesSsw === false) return false;
@@ -218,7 +218,7 @@ export const KAIWA_BIDANG_SLUG = {
   kayu: ["wood-industry"], truk: ["auto-transport"], kehutanan: ["forestry"], linen: ["linen-supply"], kereta: ["railway", "railway-track", "railway-electrical", "railway-vehicle"],
   kapal: ["shipbuilding"], logistik: ["logistics"], daurulang: ["recycling"], penerbangan: ["aviation", "aviation-gh", "aviation-am"],
 };
-const _bebas = () => { if (isGuru()) return true; if (window.DEMO && window.DEMO.on()) return true; try { if (FB && FB.hasFullAccess && FB.hasFullAccess()) return true; } catch (e) {} return false; };
+const _bebas = () => { if (isGuru()) return true; if (window.DEMO && window.DEMO.active && window.DEMO.active()) return true; try { if (FB && FB.hasFullAccess && FB.hasFullAccess()) return true; } catch (e) {} return false; };
 const _doc = () => { try { return (FB && FB.getSiswaDoc && FB.getSiswaDoc()) || null; } catch (e) { return null; } };
 export function jlptAdaAkses(d = _doc()) { return !!(d && d.aksesLevel && Object.values(d.aksesLevel).some(v => v === true)); }
 export function jftAdaAkses(d = _doc()) { return !!d && d.aksesJft !== false && d.aksesJftLevel?.ir0 !== false; }

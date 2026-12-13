@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src https://media.shirosenihongo.com 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; media-src https://media.shirosenihongo.com 'self' blob: data: https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; connect-src https://media.shirosenihongo.com 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <title>SHIROSE NIHONGO — Belajar bahasa Jepang, buka lebih banyak kesempatan</title>
-<meta name="description" content="Shirose Nihongo: platform belajar bahasa Jepang untuk pelajar Indonesia — JLPT N5–N1, flashcard, kanji, SSW dengan buku interaktif, JFT-Basic dan persiapan MENSETSU. Klaim akun demo 7 hari gratis."/>
+<meta name="description" content="Shirose Nihongo: platform belajar bahasa Jepang untuk pelajar Indonesia — JLPT N5–N1, flashcard, kanji, SSW dengan buku interaktif, JFT-Basic dan persiapan MENSETSU. Coba akun demo 1 hari gratis."/>
 <meta name="theme-color" content="#161b36"/>
 <meta property="og:title" content="SHIROSE NIHONGO"/>
-<meta property="og:description" content="日本語を学び、未来を広げよう。 Klaim akun demo 7 hari gratis lewat grup WhatsApp Shirose Nihongo."/>
+<meta property="og:description" content="日本語を学び、未来を広げよう。 Coba akun demo 1 hari gratis: masuk dengan Google atau email asli."/>
 <link rel="manifest" href="./manifest.webmanifest"/>
 <link rel="icon" href="./icon-192.png"/>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png"/>
@@ -438,6 +438,21 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 .logo-rose-img{position:relative}
 .logo-rose-img img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .logo-rose-img .lr-pet{filter:hue-rotate(var(--rose-hue,0deg)) saturate(var(--rose-sat,1)) brightness(var(--rose-br,1))}
+
+/* ===== JFT unggulan (hard selling) ===== */
+#jft-unggulan{padding-top:50px}
+.jftx-badge{display:inline-block;background:#ffd60a;color:#2a2200;font-weight:800;font-size:12px;letter-spacing:.06em;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.jftx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.jftx-card{background:linear-gradient(160deg,rgba(42,50,112,.55),rgba(31,38,80,.55));border:1px solid var(--border);border-radius:18px;padding:22px}
+.jftx-card .ic{font-size:32px}.jftx-card h3{font-family:var(--font-jp);font-size:20px;margin:6px 0}
+.jftx-card .big{font-size:34px;font-weight:800;color:var(--pink-light);line-height:1.1;margin:4px 0}
+.jftx-card p{color:var(--gray);font-size:15px;margin:6px 0 0}
+.jftx-isl{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:26px}
+.jftx-isl figure{margin:0;text-align:center}
+.jftx-isl img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#1b2250;border:2px solid rgba(255,255,255,.12)}
+.jftx-isl figcaption{font-size:12px;color:var(--gray);margin-top:4px}
+.jftx-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+@media(max-width:820px){.jftx-grid{grid-template-columns:1fr}.jftx-isl{grid-template-columns:repeat(4,1fr)}}
 </style>
 <link rel="stylesheet" href="./css/themes.css?v=20261209e"/>
 </head>
@@ -470,7 +485,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     <a class="brand logo" href="#top" aria-label="Shirose Nihongo"><span class="logo-rose logo-rose-img" aria-hidden="true"><img class="lr-leaf" src="./assets/logo-rose-leaf.png" alt="" width="34" height="37"/><img class="lr-pet" src="./assets/logo-rose-petal.png" alt="" width="34" height="37"/></span>
     <span class="logo-text l2"><span class="l2-jp">シロセ</span><span class="l2-en"><i></i>NIHONGO<i></i></span></span></a>
     <div class="links">
-      <a href="#fitur">Fitur</a><a href="#silabus">Silabus</a><a href="#level">Level JLPT</a><a href="#ssw">SSW</a><a href="#karakter">Karakter</a><a href="#harga">Harga</a><a href="#demo">Coba Gratis</a><a href="#mulai">Cara Mulai</a><a href="#faq">FAQ</a>
+      <a href="#jft-unggulan">JFT</a><a href="#fitur">Fitur</a><a href="#silabus">Silabus</a><a href="#level">Level JLPT</a><a href="#ssw">SSW</a><a href="#karakter">Karakter</a><a href="#harga">Harga</a><a href="#demo">Coba Gratis</a><a href="#mulai">Cara Mulai</a><a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
       <button type="button" class="btn primary sm" data-open-pricing>💳 Berlangganan</button>
@@ -489,7 +504,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
       <div class="cta-row">
         <a class="btn wa big" data-wa href="#demo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.200-3.4-8.300ZM12 21.700c-1.800 0-3.500-.5-5-1.400l-.4-.2-3.800 1 1-3.700-.2-.4a9.800 9.800 0 0 1-1.500-5.200C2.100 6.500 6.600 2 12 2c2.600 0 5.100 1 6.900 2.900a9.700 9.700 0 0 1 2.900 6.900c0 5.400-4.400 9.900-9.800 9.900Zm5.400-7.400c-.3-.1-1.800-.9-2-1-.3-.1-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100-1.700-.8-2.800-1.500-3.900-3.400-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.100c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.1.200 2.200 3.400 5.300 4.700 2 .8 2.700.9 3.700.7.600-.1 1.800-.7 2.100-1.500.3-.7.300-1.300.2-1.500-.1-.1-.3-.2-.6-.3Z"/></svg>Komunitas Shirose Nihongo</a>
         <a class="btn ghost" href="./index.html#login">Login</a>
-        <a class="btn primary" href="./index.html#login">🎁 Join Akun Demo 7 Hari</a>
+        <a class="btn primary" href="./index.html#login">🎁 Join Akun Demo 1 Hari</a>
         <button type="button" class="btn big hero-sub" data-open-pricing>💳 Berlangganan</button>
       </div>
       <div class="cta-sub">Join grup WhatsApp <b>Shirose Nihongo</b> → dapat akun demo, coba semua fitur.</div>
@@ -538,6 +553,27 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
   </div>
 </section>
 
+
+<section id="jft-unggulan">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="jftx-badge">🏆 BEST SELLER · JFT-Basic</span>
+      <div class="eyebrow">日本語基礎テスト</div>
+      <h2>Mau lulus JFT-Basic?<br><span class="grad">Belajar dari buku yang kami tulis sendiri.</span></h2>
+      <p class="lead">Bukan kumpulan soal asal comot. Shirose punya buku kosakata &amp; kanji JFT sendiri, peta pulau belajar, dan ratusan paket latihan.</p>
+    </div>
+    <div class="jftx-grid">
+      <div class="jftx-card rv"><div class="ic">📘</div><h3>Buku JFT buatan Shirose</h3><div class="big">14 bab</div><p>52 subbab, <b>2.685</b> entri kosakata dan <b>444</b> kanji, disusun bertahap dari dasar. Baca, hafalkan, lalu uji.</p></div>
+      <div class="jftx-card rv" style="transition-delay:.1s"><div class="ic">🏝️</div><h3>Satu bab, satu pulau</h3><div class="big">14 pulau</div><p>Belajar jadi seperti menjelajah peta: selesaikan satu pulau, buka pulau berikutnya. Progres tersimpan di akunmu.</p></div>
+      <div class="jftx-card rv" style="transition-delay:.2s"><div class="ic">📝</div><h3>Tryout JFT buatan Shirose</h3><div class="big">100+ paket</div><p>113 paket latihan (±5.300 soal) dengan pembahasan tiap pilihan jawaban dan estimasi skor. Soal orisinal Shirose untuk latihan, bukan soal resmi JFT-Basic.</p></div>
+    </div>
+    <div class="jftx-isl rv" aria-label="14 pulau belajar JFT"><figure><img src="./img/jft-pulau/b1.webp" alt="Pulau Bab 1 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 1</figcaption></figure><figure><img src="./img/jft-pulau/b2.webp" alt="Pulau Bab 2 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 2</figcaption></figure><figure><img src="./img/jft-pulau/b3.webp" alt="Pulau Bab 3 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 3</figcaption></figure><figure><img src="./img/jft-pulau/b4.webp" alt="Pulau Bab 4 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 4</figcaption></figure><figure><img src="./img/jft-pulau/b5.webp" alt="Pulau Bab 5 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 5</figcaption></figure><figure><img src="./img/jft-pulau/b6.webp" alt="Pulau Bab 6 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 6</figcaption></figure><figure><img src="./img/jft-pulau/b7.webp" alt="Pulau Bab 7 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 7</figcaption></figure><figure><img src="./img/jft-pulau/b8.webp" alt="Pulau Bab 8 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 8</figcaption></figure><figure><img src="./img/jft-pulau/b9.webp" alt="Pulau Bab 9 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 9</figcaption></figure><figure><img src="./img/jft-pulau/b10.webp" alt="Pulau Bab 10 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 10</figcaption></figure><figure><img src="./img/jft-pulau/b11.webp" alt="Pulau Bab 11 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 11</figcaption></figure><figure><img src="./img/jft-pulau/b12.webp" alt="Pulau Bab 12 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 12</figcaption></figure><figure><img src="./img/jft-pulau/b13.webp" alt="Pulau Bab 13 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 13</figcaption></figure><figure><img src="./img/jft-pulau/b14.webp" alt="Pulau Bab 14 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 14</figcaption></figure></div>
+    <div class="jftx-cta rv">
+      <button type="button" class="btn primary big" data-open-pricing="1">💳 Berlangganan JFT-Basic · mulai Rp50.000/bulan</button>
+      <a class="btn big" href="./index.html#login">🎁 Coba demo 1 hari gratis</a>
+    </div>
+  </div>
+</section>
 
 <section id="fitur">
   <div class="wrap">
@@ -788,19 +824,19 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     <div class="cta-box rv">
       <div class="eyebrow">HARGA PROMO · 価格</div>
       <h2>Belajar sampai lulus,<br><span class="grad">bayarnya cuma seharga beberapa gorengan.</span></h2>
-      <p>Harga normal paket kami lima kali lipat. Sekarang kamu cukup bayar <b>Rp20.000 per bulan</b>, atau ambil <b>3 bulan</b> supaya per bulannya lebih murah, atau <b>Lifetime</b> sekali bayar.</p>
+      <p>Harga normal paket kami lima kali lipat. Sekarang kamu cukup bayar <b>Rp20.000 per bulan</b>, atau ambil <b>3 bulan</b> supaya per bulannya lebih murah, atau <b>1 Tahun</b> (12 bulan).</p>
       <ul class="hg-list">
         <li>✅ Ribuan soal latihan &amp; ujian lengkap, format seperti ujian asli</li>
         <li>✅ Kosakata, kanji (animasi goresan), dan bunpou lengkap contoh</li>
         <li>✅ Audio choukai dengan banyak suara karakter</li>
         <li>✅ Buku interaktif SSW + simulasi wawancara kerja (Mensetsu)</li>
         <li>✅ Progres tersimpan, bisa di HP maupun laptop</li>
-        <li>✅ Coba demo 7 hari gratis dulu sebelum bayar</li>
+        <li>✅ Coba demo 1 hari gratis dulu sebelum bayar</li>
       </ul>
       <div class="hg-urg">🔥 <b>Harga promo, bisa naik sewaktu-waktu.</b> Pilih paketnya sekarang, harga yang kamu bayar hari ini tidak berubah untuk masa langgananmu.</div>
       <div id="harga-teaser"></div>
       <button type="button" class="btn primary big" data-open-pricing style="margin-top:22px">💳 Lihat Semua Paket &amp; Harga</button>
-      <div class="cta-note">Belum yakin? <a href="#demo" style="color:var(--pink-light)">Coba akun demo 7 hari gratis</a> dulu.</div>
+      <div class="cta-note">Belum yakin? <a href="#demo" style="color:var(--pink-light)">Coba akun demo 1 hari gratis</a> dulu.</div>
     </div>
   </div>
 </section>
@@ -861,11 +897,11 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
   <div class="wrap">
     <div class="cta-box rv">
       <div class="eyebrow">無料デモ · 7日間</div>
-      <h2>Mau coba semua fitur?<br><span class="grad">Klaim akun demo 7 hari gratis.</span></h2>
-      <p>Join grup WhatsApp <b>Shirose Nihongo</b> untuk mengklaim akun demo gratis selama 7 hari dan mencoba semua fitur di atas.</p>
+      <h2>Mau coba semua fitur?<br><span class="grad">Coba akun demo 1 hari gratis.</span></h2>
+      <p>Buat akun demo dengan Google atau email asli, gratis 1 hari, dan coba semua fitur di atas.</p>
       <a class="btn wa big" data-wa href="#demo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.200-3.4-8.300ZM12 21.700c-1.800 0-3.500-.5-5-1.400l-.4-.2-3.800 1 1-3.700-.2-.4a9.800 9.800 0 0 1-1.500-5.200C2.100 6.500 6.600 2 12 2c2.600 0 5.100 1 6.900 2.900a9.700 9.700 0 0 1 2.900 6.900c0 5.400-4.400 9.900-9.800 9.900Zm5.400-7.400c-.3-.1-1.800-.9-2-1-.3-.1-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100-1.700-.8-2.800-1.500-3.900-3.400-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.100c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.1.200 2.200 3.400 5.300 4.700 2 .8 2.700.9 3.700.7.600-.1 1.800-.7 2.100-1.500.3-.7.300-1.300.2-1.500-.1-.1-.3-.2-.6-.3Z"/></svg><span data-wa-label>Join Grup WhatsApp</span></a>
-      <a class="btn primary big" href="./index.html#login" style="margin-left:8px;min-height:56px;padding:14px 34px;font-size:18px">🎁 Join Akun Demo 7 Hari</a>
-      <div class="cta-pills"><span>🆓 Gratis 7 hari, otomatis berakhir</span><span>🔓 Semua fitur terbuka</span><span>📱 Bisa di HP</span></div>
+      <a class="btn primary big" href="./index.html#login" style="margin-left:8px;min-height:56px;padding:14px 34px;font-size:18px">🎁 Join Akun Demo 1 Hari</a>
+      <div class="cta-pills"><span>🆓 Gratis 1 hari, setelah itu terkunci</span><span>🔓 Semua fitur terbuka</span><span>📱 Bisa di HP</span></div>
       <div class="cta-note" id="wa-note"></div>
     </div>
   </div>
@@ -886,7 +922,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     <ul class="tick" style="max-width:560px;margin:22px auto 0">
       <li>Buka/tutup akses N5–N1, SSW, dan JFT per siswa</li>
       <li>Kelompokkan siswa per kelas, import banyak siswa dari Excel</li>
-      <li>Kelas Demo: akun otomatis berakhir 7 hari, bisa diperpanjang guru</li>
+      <li>Akun demo: akses penuh 1 hari, setelah itu terkunci sampai berlangganan</li>
       <li>Atur role dan hak akses pengelola</li>
     </ul>
   </div>
@@ -895,20 +931,19 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 <section id="klaim-demo">
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">無料デモ · 7日間</div><h2>Klaim akun demo <span class="grad">langsung dari web</span></h2>
-      <p class="lead">Nggak perlu lewat grup WhatsApp lagi. Cukup isi nama, akun demo 7 harimu langsung jadi dan kamu otomatis masuk.</p></div>
+      <p class="lead">Nggak perlu lewat grup WhatsApp lagi. Pilih “Buat akun demo”, lalu masuk dengan Google atau email asli. Akun demo 1 harimu langsung jadi.</p></div>
     <div class="dguide">
-      <figure class="dg rv"><img src="./assets/landing/demo-1-tombol.png" alt="Tombol Join Akun Demo 7 Hari di beranda" loading="lazy"/>
-        <figcaption><b><span class="dg-n">1</span>Klik “Join Akun Demo 7 Hari”</b><span>Tombol pink ada di beranda, di bawah tombol Komunitas dan Login. Kamu langsung dibawa ke halaman login.</span></figcaption></figure>
-      <figure class="dg rv"><img src="./assets/landing/demo-2-klaim.png" alt="Form Coba gratis 7 hari: isi nama lalu Klaim Akun Demo 7 Hari" loading="lazy"/>
-        <figcaption><b><span class="dg-n">2</span>Isi nama, lalu klaim</b><span>Di kotak “Coba gratis 7 hari”, ketik namamu (mis. budi) dan tekan “Klaim Akun Demo 7 Hari”. Akun dibuat otomatis dan kamu langsung masuk.</span></figcaption></figure>
+      <figure class="dg rv"><img src="./assets/landing/demo-1-tombol.png" alt="Tombol Join Akun Demo 1 Hari di beranda" loading="lazy"/>
+        <figcaption><b><span class="dg-n">1</span>Klik “Join Akun Demo 1 Hari”</b><span>Tombol pink ada di beranda, di bawah tombol Komunitas dan Login. Kamu langsung dibawa ke halaman login.</span></figcaption></figure>
+      <figure class="dg rv"><img src="./assets/landing/demo-2-klaim.png" alt="Pilihan: buat akun demo 1 hari atau masuk ke akunmu" loading="lazy"/>
+        <figcaption><b><span class="dg-n">2</span>Pilih akun demo, lalu masuk</b><span>Di halaman login pilih “Buat akun demo (1 hari)”, lalu lanjut dengan Google atau email asli. Akun dibuat otomatis dan kamu langsung masuk.</span></figcaption></figure>
     </div>
     <ul class="drules rv">
-      <li>⏳ <b>Berlaku 7 hari</b> sejak klaim. Setelah itu akun demo otomatis berakhir dan dihapus.</li>
-      <li>🔓 <b>Semua materi terbuka</b>: JLPT N5–N1, JFT-Basic, dan SSW.</li>
-      <li>✍️ <b>Nama minimal 2 huruf/angka</b>, tanpa spasi atau simbol. Kalau namamu sudah dipakai orang lain, tambahkan angka, mis. <i>budi2</i>.</li>
-      <li>🔑 <b>Catat akunmu</b>: email <i>namamudemo1234@gmail.com</i>, password <i>namamu1234</i>. Pakai ini untuk login lagi di hari berikutnya.</li>
+      <li>⏳ <b>Berlaku 1 hari</b> sejak dibuat. Setelah itu akun terkunci: berlangganan dulu kalau mau lanjut belajar.</li>
+      <li>🔓 <b>Semua materi terbuka penuh</b> selama 1 hari (tanpa batas 10%): JLPT N5–N1, JFT-Basic, dan SSW.</li>
+      <li>🔑 <b>Login lagi</b> dengan akun Google atau email yang sama.</li>
       <li>🎁 <b>Reward login harian</b> muncul setelah kamu masuk, jadi klaim hadiahnya dari dalam aplikasi.</li>
-      <li>🧑‍🏫 Mau lanjut setelah 7 hari? Hubungi guru untuk akun siswa.</li>
+      <li>🧑‍🏫 Mau lanjut setelah 1 hari? Berlangganan lewat tombol harga, lalu aktifkan dengan kode dari admin.</li>
     </ul>
     <div class="center" style="margin-top:28px"><a class="btn primary" href="./index.html#login">🎁 Klaim akun demo sekarang</a></div>
   </div>
@@ -918,7 +953,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
   <div class="wrap">
     <div class="center rv"><div class="eyebrow">始め方</div><h2>Cara memulai</h2></div>
     <div class="steps">
-      <div class="step rv"><div class="ic">💬</div><h3>Join grup WhatsApp</h3><p>Masuk ke grup Shirose Nihongo lalu klaim akun demo 7 harimu.</p></div>
+      <div class="step rv"><div class="ic">💬</div><h3>Buat akun demo</h3><p>Buat akun demo 1 harimu dengan Google atau email asli.</p></div>
       <div class="step rv"><div class="ic">🔑</div><h3>Login &amp; pilih program</h3><p>Masuk dengan akun demo, pilih JLPT, JFT-Basic, SSW, atau MENSETSU.</p></div>
       <div class="step rv"><div class="ic">🚀</div><h3>Belajar &amp; kumpulkan koin</h3><p>Hafalkan, kerjakan soal, jaga streak, dan dandani karaktermu.</p></div>
     </div>
@@ -959,7 +994,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     <div class="center"><div class="eyebrow">FAQ</div><h2>Pertanyaan umum</h2></div>
     <div class="faq">
       <details><summary>Apa itu Shirose Nihongo?</summary><p>Platform pembelajaran bahasa Jepang untuk pelajar Indonesia dengan materi terstruktur dan fitur interaktif: JLPT, JFT-Basic, Hiragana/Katakana, SSW, dan MENSETSU.</p></details>
-      <details><summary>Bagaimana cara klaim akun demo 7 hari?</summary><p>Join grup WhatsApp Shirose Nihongo lewat tombol di halaman ini, lalu ikuti petunjuk di grup untuk mengklaim akun demo gratis selama 7 hari dan mencoba semua fitur. Akun demo otomatis berakhir setelah 7 hari.</p></details>
+      <details><summary>Bagaimana cara mencoba akun demo 1 hari?</summary><p>Klik “Join Akun Demo 1 Hari”, pilih Buat akun demo, lalu masuk dengan Google atau email asli. Semua fitur terbuka penuh selama 1 hari. Setelah itu akun terkunci sampai kamu berlangganan.</p></details>
       <details><summary>Apakah tersedia flashcard?</summary><p>Ya. Flashcard tersedia untuk kosakata JLPT N5–N1 dan JFT-Basic, lengkap dengan cara baca, arti, contoh kalimat, dan audio.</p></details>
       <details><summary>Apa itu Buku Interaktif SSW?</summary><p>Halaman buku teks SSW yang dipindai dan bisa dibaca langsung di aplikasi, dilengkapi ringkasan, kosakata, dan kuis di tiap subbab.</p></details>
       <details><summary>Apakah Shirose Nihongo dapat digunakan melalui smartphone?</summary><p>Ya. Tampilannya responsif dan dapat dipasang seperti aplikasi (PWA) di Android maupun iOS lewat browser.</p></details>
@@ -1067,7 +1102,7 @@ if(ti&&!sa){setTimeout(function(){ti.hidden=false;setTimeout(function(){ti.class
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();</script>
 <script src="./js/landing-config.js"></script>
-<script src="./js/membership.js?v=20261212i"></script>
+<script src="./js/membership.js?v=20261213a"></script>
 <script src="./js/landing-stats.js"></script>
 <script>
 (function(){

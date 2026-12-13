@@ -252,10 +252,10 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261215i";
-import { renderMemberTab } from "./js/teacher-member.js?v=20261128a";
+import * as FB from "./js/firebase-sync.js?v=20261215k";
+import { renderMemberTab } from "./js/teacher-member.js?v=20261213a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261212i";
-import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261212i";
+import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261213a";
 import { renderCharacter, DEFAULT_EQUIPPED, setBody, setBentuk, BENTUK_DEFAULT } from "./js/character.js?v=20261208a";
 import { CATALOG as _KATALOG } from "./js/character.js?v=20261208a";
 import { allShopItems as _barangToko } from "./js/shop-seed.js?v=20261205b";
@@ -570,7 +570,7 @@ async function renderSiswaTab(){
           <div style="display:flex; gap:6px;"><input type="text" id="ba-pwd" placeholder="Password awal * (min. 6)" autocomplete="off" style="flex:1; min-width:0;"/><button type="button" class="btn sm ghost" onclick="baBuatPwd()" title="Buat password acak">🎲</button></div>
           <input type="text" id="ba-nama" placeholder="Nama lengkap *"/>
           <input type="text" id="ba-kelas" list="ba-kelas-list" placeholder="Kelas (kosong = otomatis Membership bulan ini)"/>
-          <select id="ba-member"><option value="">Membership: tanpa batas waktu</option><option value="1">Membership: 1 bulan</option><option value="3">Membership: 3 bulan</option><option value="permanen">Membership: permanen</option></select>
+          <select id="ba-member"><option value="">Membership: tanpa batas waktu</option><option value="1">Membership: 1 bulan</option><option value="3">Membership: 3 bulan</option><option value="12">Membership: 1 tahun</option></select>
           <datalist id="ba-kelas-list">${(state.kelasList || []).map(k => `<option value="${escHtml(k.nama || "")}">`).join("")}</datalist>
           ${FB.userIsAdmin() ? `<select id="ba-role"><option value="student">Role: Siswa</option><option value="guru">Role: Guru</option></select>` : ""}
         </div>
@@ -982,7 +982,7 @@ async function _panelProgres(s){
   }
   const sb = await _sswAktif(s);
   if (sb.length){
-    const core = await import("./js/ssw-core.js?v=20261212i");
+    const core = await import("./js/ssw-core.js?v=20261213a");
     const rows = await Promise.all(sb.map(async b => {
       let P = null; try { P = await FB.loadSswProgres(b.slug, s.uid); } catch(e){}
       let pk = null; try { pk = await _sswPack(b.slug); } catch(e){}
@@ -2367,7 +2367,7 @@ window.studentActivity = async (uid, tab) => {
         <h3 style="margin-top:12px;">Ujian JLPT Center (per level &amp; jenis)</h3><div class="table-wrap"><table><thead><tr><th>Ujian</th><th>Dikerjakan</th><th>Terakhir</th><th>Terbaik</th><th>Tanggal terakhir</th></tr></thead><tbody>${jr}</tbody></table></div>
         <h3 style="margin-top:12px;">Riwayat nilai (15 terakhir)</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Ujian</th><th>Nilai</th><th>Benar</th></tr></thead><tbody>${nr}</tbody></table></div>`;
     } else if (tab === "ssw") {
-      const core = await import("./js/ssw-core.js?v=20261212i");
+      const core = await import("./js/ssw-core.js?v=20261213a");
       const kls = state.kelasList || [];
       const items = await Promise.all(_SSW_8.map(async ([slug, nama]) => {
         const blokTotal = siswa.aksesSsw === false;

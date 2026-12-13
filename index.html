@@ -35,12 +35,12 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261215i"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261215k"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
 <link rel="modulepreload" href="./js/jlpt-center.js?v=20261128d"/>
-<link rel="modulepreload" href="./js/ssw-core.js?v=20261212i"/>
+<link rel="modulepreload" href="./js/ssw-core.js?v=20261213a"/>
 <link rel="modulepreload" href="./js/deck-siswa.js?v=20261205a"/>
 <link rel="modulepreload" href="./js/login-reward.js?v=20261205b"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
@@ -1650,8 +1650,8 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 <div class="toast-wrap" id="toasts"></div>
 <script src="./js/themes.js?v=20261213b"></script>
 <script src="./js/landing-config.js"></script>
-<script src="./js/demo.js?v=20261212i"></script>
-<script src="./js/membership.js?v=20261212i"></script>
+<script src="./js/demo.js?v=20261213a"></script>
+<script src="./js/membership.js?v=20261213a"></script>
 <script src="./js/mobile-bar.js?v=20261213a"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
@@ -1675,7 +1675,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261205b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261215i";
+import * as FB from "./js/firebase-sync.js?v=20261215k";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -1684,7 +1684,7 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261212i";
+import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261213a";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261205a";
@@ -2120,12 +2120,53 @@ function renderLogin(){
   // Pendaftaran mandiri & mode tamu ditutup — akun dibuat guru/moderator.
   state.authMode = "login";
   const denied = FB.getLastAuthDenied ? FB.getLastAuthDenied() : null;
-  if (denied === "member_expired") state.akMode = "aktifkan";
+  if (denied === "member_expired" || denied === "demo_expired") state.akMode = "aktifkan";
   const akMode = state.akMode || "masuk";          // masuk | daftar (pakai kode) | aktifkan (kode baru)
-  const isDaftar = akMode === "daftar", perlukode = akMode !== "masuk";
+  const isBuat = akMode === "buat", isDaftar = akMode === "daftar" || isBuat, perlukode = akMode !== "masuk" && !isBuat;
   const deniedMsg = denied === "not_registered"
     ? "Akun ini belum terdaftar sebagai siswa. Minta guru/moderator mendaftarkan akunmu."
-    : denied === "disabled" ? "Akun ini sedang dinonaktifkan. Hubungi guru/moderator." : denied === "member_expired" ? "Membership kamu sudah berakhir. Akun dan progresmu aman: isi email, password, dan kode membership baru di bawah untuk mengaktifkan lagi." : denied === "demo_expired" ? "Masa akun demo (7 hari) sudah habis dan akun telah dihapus. Hubungi guru untuk akun baru." : "";
+    : denied === "disabled" ? "Akun ini sedang dinonaktifkan. Hubungi guru/moderator." : denied === "member_expired" ? "Membership kamu sudah berakhir. Akun dan progresmu aman: isi email, password, dan kode membership baru di bawah untuk mengaktifkan lagi." : denied === "demo_expired" ? "Akun demo 1 harimu sudah habis. Akunmu terkunci: silakan berlangganan kalau ingin lanjut belajar. Setelah dapat kode dari admin, isi di bawah untuk mengaktifkan lagi." : "";
+  if (denied) state.loginStep = "masuk";
+  const step = state.loginStep || "pilih";
+  const brandHtml = `<div class="brand-row"><span class="logo logo-lg" role="img" aria-label="Shirose Nihongo"><svg class="logo-rose" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
+              <path class="r-leaf" d="M24 39C16 38 10 42 7 49c9 1 16-3 17-10Z"/>
+              <path class="r-leaf" d="M24 39c8-1 14 3 17 10-9 1-16-3-17-10Z"/>
+              <path class="r-line" d="M24 33v17"/>
+              <path class="r-body" d="M7.5 19C6 10 14 3 24 3s18 7 16.5 16C42 29 34 37 24 37S6 29 7.5 19Z"/>
+              <path class="r-dark" d="M9 24c4 7 9 11 15 11s11-4 15-11c-4 3-9 4-15 2-6 2-11 1-15-2Z" opacity=".55"/>
+              <path class="r-light" d="M13 14c2-5 7-8 13-8-6 2-10 5-12 10Z"/>
+              <path class="r-line" d="M24 12c6 0 9 5 6 9s-10 2-10-3c0-4 6-4 7-1"/>
+              <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
+            </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>`;
+  const gBtn = (fn, label) => `<button type="button" class="btn ghost" id="g-btn" onclick="${fn}()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.300 0 11.600-2.100 15.500-5.700l-7.600-5.900c-2.100 1.400-4.800 2.300-7.900 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>${label}</button>`;
+  if (step === "pilih") return `
+    <div class="auth-page">
+      <div class="auth-card">
+        ${brandHtml}
+        <h2>Selamat datang</h2>
+        <p class="sub">Pilih salah satu untuk mulai.</p>
+        <button class="btn" onclick="setLoginStep('demo')" style="width:100%;margin-top:6px">🎁 Buat akun demo (gratis 1 hari)</button>
+        <button class="btn ghost" onclick="setLoginStep('masuk')" style="width:100%;margin-top:10px">🔑 Login ke akunmu</button>
+        <button class="btn ghost" onclick="location.href='./landing.html'" style="margin-top:16px;">← Kembali ke beranda</button>
+      </div>
+    </div>`;
+  if (step === "demo") return `
+    <div class="auth-page">
+      <div class="auth-card">
+        ${brandHtml}
+        <h2>Akun demo 1 hari</h2>
+        <p class="sub">Semua materi terbuka penuh selama 1 hari, tanpa batas. Setelah itu akun terkunci sampai kamu berlangganan.</p>
+        ${gBtn("demoGoogleNow", "Lanjut dengan Google")}
+        <div style="text-align:center;font-size:12px;color:var(--gray);margin:12px 0 6px">atau pakai email asli</div>
+        <div class="form-group"><label>Nama</label><input type="text" id="demo-nama" placeholder="Nama kamu" maxlength="30" autocomplete="name"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="demo-email" placeholder="contoh@email.com" autocomplete="email"/></div>
+        <div class="form-group"><label>Password</label><input type="password" id="demo-pwd" placeholder="Minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') demoEmailNow()"/></div>
+        <button class="btn" id="demo-btn" onclick="demoEmailNow()">Buat Akun Demo</button>
+        <div id="demo-info" class="auth-err" style="margin-top:8px"></div>
+        <button class="btn ghost" onclick="setLoginStep('masuk')" style="font-size:12px;margin-top:8px">Sudah punya akun? Login</button>
+        <button class="btn ghost" onclick="setLoginStep('pilih')" style="font-size:12px">← Kembali</button>
+      </div>
+    </div>`;
   return `
     <div class="auth-page">
       <div class="auth-card">
@@ -2139,8 +2180,8 @@ function renderLogin(){
               <path class="r-line" d="M24 12c6 0 9 5 6 9s-10 2-10-3c0-4 6-4 7-1"/>
               <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
             </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>
-        <h2 id="auth-page-title">${isDaftar ? "Buat akun baru" : akMode === "aktifkan" ? "Membership berakhir" : "Masuk ke akunmu"}</h2>
-        <p class="sub" id="auth-page-sub">${isDaftar
+        <h2 id="auth-page-title">${isBuat ? "Buat akun" : isDaftar ? "Buat akun baru" : akMode === "aktifkan" ? "Membership berakhir" : "Masuk ke akunmu"}</h2>
+        <p class="sub" id="auth-page-sub">${isBuat ? "Buat akun dengan email asli. Awalnya semua materi terkunci: setelah masuk kamu bisa mulai demo 1 hari (sekali) atau berlangganan." : isDaftar
           ? "Pakai email dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
           : akMode === "aktifkan" ? "Masukkan email &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
           : "Masuk dengan akunmu. Progres tersimpan & tersinkron di semua perangkat."}</p>
@@ -2163,22 +2204,19 @@ function renderLogin(){
           <div style="font-size:12px;color:var(--gray);margin-top:4px;">Belum punya kode? Beli membership lewat tombol Berlangganan di beranda, kode dikirim admin.</div>
         </div>
 
-        <button class="btn" id="auth-page-submit" onclick="submitAuthPage()">${isDaftar ? "Daftar Sekarang" : akMode === "aktifkan" ? "Aktifkan Membership" : "Masuk"}</button>
+        <button class="btn" id="auth-page-submit" onclick="submitAuthPage()">${isBuat ? "Buat Akun" : isDaftar ? "Daftar Sekarang" : akMode === "aktifkan" ? "Aktifkan Membership" : "Masuk"}</button>
         <button class="btn ghost" onclick="kirimResetPassword()" style="font-size:12px;">Lupa password?</button>
-        <div class="seg" style="justify-content:center;margin:10px 0 0">${[["masuk","Masuk"],["daftar","Buat akun dengan kode unik"]].map(m => `<button type="button" class="chip btn-chip ${(akMode === m[0] || (m[0] === "masuk" && akMode === "aktifkan")) ? "on" : ""}" onclick="setAkMode('${m[0]}')">${m[1]}</button>`).join("")}</div>
+        <div class="seg" style="justify-content:center;margin:10px 0 0">${[["masuk","Masuk"],["buat","Buat akun"],["daftar","Daftar dengan kode"]].map(m => `<button type="button" class="chip btn-chip ${(akMode === m[0] || (m[0] === "masuk" && akMode === "aktifkan")) ? "on" : ""}" onclick="setAkMode('${m[0]}')">${m[1]}</button>`).join("")}</div>
         <div id="auth-page-err" class="auth-err">${deniedMsg}</div>
 
-        <div style="margin-top:16px; padding:14px; border:1px dashed var(--pink); border-radius:12px; text-align:left;">
-          <b>🎁 Coba gratis 7 hari</b>
-          <p style="font-size:12px; color:var(--gray); margin:6px 0 10px;">Semua materi terbuka. Isi namamu, akun demo dibuat otomatis lalu kamu langsung masuk.</p>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label>Nama</label>
-            <input type="text" id="demo-nama" placeholder="Nama kamu (mis. budi)" maxlength="30" autocomplete="given-name" onkeydown="if(event.key==='Enter') klaimDemoNow()"/>
-          </div>
-          <button class="btn" id="demo-btn" onclick="klaimDemoNow()" style="margin-top:8px;">Klaim Akun Demo 7 Hari</button>
-          <div id="demo-info" style="font-size:12px; margin-top:8px;"></div>
+        ${gBtn("googleLoginNow", akMode === "buat" ? "Buat akun dengan Google" : akMode === "daftar" ? "Daftar dengan Google + kode" : akMode === "aktifkan" ? "Aktifkan dengan Google + kode" : "Masuk dengan Google")}
+        ${(denied === "demo_expired" || denied === "member_expired") ? `<a class="btn" href="#" data-open-pricing="2" style="display:block;text-align:center;margin-top:10px">💳 Berlangganan sekarang</a>` : ""}
+        <div style="margin-top:14px; padding:12px; border:1px dashed var(--pink); border-radius:12px; text-align:left;">
+          <b>🎁 Belum punya akun?</b>
+          <p style="font-size:12px; color:var(--gray); margin:6px 0 8px;">Coba dulu gratis 1 hari, semua materi terbuka penuh.</p>
+          <button class="btn" onclick="setLoginStep('demo')">Buat akun demo (1 hari)</button>
         </div>
-        <button class="btn ghost" onclick="location.href='./landing.html'" style="margin-top:12px;">← Kembali ke beranda</button>
+        <button class="btn ghost" onclick="setLoginStep('pilih')" style="margin-top:12px;">← Kembali</button>
 
       </div>
     </div>
@@ -2210,24 +2248,51 @@ window.masukTamuNow = async () => {
   }
 };
 
-// Klaim akun demo 7 hari: buat akun otomatis (<nama>demo1234@gmail.com /
-// <nama>1234) lalu langsung login.
-window.klaimDemoNow = async () => {
-  const info = document.getElementById("demo-info");
-  const btn = document.getElementById("demo-btn");
-  const nama = document.getElementById("demo-nama")?.value || "";
+window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
+function _gagalGoogle(e, el) {
+  const c = e && e.code || "";
+  let m;
+  if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") m = "Login Google dibatalkan.";
+  else if (c === "auth/popup-blocked") m = "Popup Google diblokir browser. Izinkan popup lalu coba lagi (atau buka situs di Chrome/Safari, bukan di dalam aplikasi lain).";
+  else if (c === "auth/unauthorized-domain") m = "Domain ini belum diizinkan untuk login Google. Admin perlu menambahkannya di Firebase Console → Authentication → Settings → Authorized domains.";
+  else if (c === "auth/operation-not-allowed" || c === "auth/admin-restricted-operation") m = "Login Google belum diaktifkan admin (Firebase Console → Authentication → Sign-in method → Google).";
+  else m = e && e.code && String(e.code).startsWith("demo-") ? e.message : (c === "belum-terdaftar" ? e.message : friendlyAuthError(e));
+  if (el) { el.style.color = "var(--red)"; el.textContent = m; }
+}
+window.demoGoogleNow = async () => {
+  const info = document.getElementById("demo-info"); if (info) info.textContent = "";
+  const b = document.getElementById("g-btn"); if (b) b.disabled = true;
+  try { await FB.demoGoogle(); toast("Akun demo 1 hari aktif 🎉"); }
+  catch (e) { console.error("Demo Google:", e); _gagalGoogle(e, info); if (b) b.disabled = false; }
+};
+window.demoEmailNow = async () => {
+  const info = document.getElementById("demo-info"), btn = document.getElementById("demo-btn");
   if (info) info.textContent = "";
-  try { FB.demoKredensial(nama); }
-  catch (e) { if (info) { info.style.color = "var(--red)"; info.textContent = e.message; } return; }
-  if (btn){ btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
-  try {
-    await FB.klaimAkunDemo(nama);
-    toast("Akun demo aktif 7 hari 🎉");
-    // onAuth listener memindahkan ke home setelah login.
-  } catch (e) {
+  const email = (document.getElementById("demo-email")?.value || "").trim(), password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
+  if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi email dan password."; } return; }
+  if (btn) { btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
+  try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); }
+  catch (e) {
     console.error("Demo error:", e);
-    if (info){ info.style.color = "var(--red)"; info.textContent = e.code?.startsWith("demo-") ? e.message : friendlyAuthError(e); }
-    if (btn){ btn.disabled = false; btn.textContent = "Klaim Akun Demo 7 Hari"; }
+    if (info) { info.style.color = "var(--red)"; info.textContent = e.code && String(e.code).startsWith("demo-") ? e.message : friendlyAuthError(e); }
+    if (btn) { btn.disabled = false; btn.textContent = "Buat Akun Demo"; }
+  }
+};
+window.googleLoginNow = async () => {
+  const err = document.getElementById("auth-page-err"); if (err) { err.innerHTML = ""; err.style.color = ""; }
+  const b = document.getElementById("g-btn"); if (b) b.disabled = true;
+  const kodeIn = (document.getElementById("auth-page-kode")?.value || "").trim();
+  try {
+    if (state.akMode === "buat") { await FB.buatAkunKosong({ google: true }); toast("Akun dibuat 🎉"); }
+    else if (state.akMode === "daftar") { if (!kodeIn) throw new Error("Isi kode unik membership dulu."); await FB.daftarDenganKode({ google: true, kode: kodeIn }); toast("Akun dibuat! 🎉"); }
+    else if (state.akMode === "aktifkan") { if (!kodeIn) throw new Error("Isi kode membership baru dulu."); await FB.perpanjangDenganKode({ google: true, kode: kodeIn }); toast("Membership aktif lagi! 🎉"); }
+    else { await FB.loginGoogle(); toast("Selamat datang! 👋"); }
+  } catch (e) {
+    console.error("Google login:", e);
+    if (e && e.code === "belum-terdaftar" && err) {
+      err.innerHTML = `Akun Google ini belum terdaftar. <button class="btn" style="margin-top:8px" onclick="setLoginStep('demo')">Coba demo 1 hari gratis</button>`;
+    } else _gagalGoogle(e, err);
+    if (b) b.disabled = false;
   }
 };
 
@@ -2317,7 +2382,10 @@ window.submitAuthPage = async () => {
   if (btn){ btn.disabled = true; btn.textContent = "Memproses…"; }
   try {
     const kodeIn = (document.getElementById("auth-page-kode")?.value || "").trim();
-    if (state.akMode === "daftar") {
+    if (state.akMode === "buat") {
+      await FB.buatAkunKosong({ email, password: pwd, nama });
+      toast("Akun dibuat! 🎉");
+    } else if (state.akMode === "daftar") {
       if (!kodeIn) throw new Error("Isi kode unik membership.");
       await FB.daftarDenganKode({ email, password: pwd, nama, kode: kodeIn });
       toast("Akun dibuat! 🎉");
@@ -2512,7 +2580,38 @@ window.__SHIROSE_STATE = state;
 // Hub siswa (#profile): 3 tab Profil / Akses / Nilai — js/siswa-hub.js
 try { initSaveData(FB, state); } catch (e) { console.warn("save-data", e); }
 /* ========== ROUTES ========== */
+function renderKunci(){
+  const st = FB.akunStatus ? FB.akunStatus(state.siswa) : "kosong";
+  const habis = st === "demo_habis";
+  return `
+    <div class="auth-page"><div class="auth-card">
+      <div style="font-size:44px;text-align:center">🔒</div>
+      <h2 style="text-align:center">${habis ? "Demo 1 hari sudah habis" : "Akunmu belum aktif"}</h2>
+      <p class="sub" style="text-align:center">${habis ? "Terima kasih sudah mencoba. Semua materi terkunci. Berlangganan untuk lanjut belajar." : "Semua materi terkunci. Coba demo gratis 1 hari (cuma sekali), atau langsung berlangganan."}</p>
+      ${habis ? "" : `<button class="btn" id="kunci-demo" onclick="mulaiDemoKunci()" style="width:100%;margin-top:6px">▶ Mulai demo 1 hari</button>`}
+      <button class="btn ${habis ? "" : "ghost"}" onclick="openPricing(2)" style="width:100%;margin-top:10px">💳 Berlangganan</button>
+      <div style="margin-top:16px;padding:12px;border:1px dashed var(--pink);border-radius:12px">
+        <b>Sudah punya kode membership?</b>
+        <div class="form-group" style="margin:8px 0"><input type="text" id="kunci-kode" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px"/></div>
+        <button class="btn ghost" onclick="aktifkanKodeKunci()" style="width:100%">Aktifkan</button>
+      </div>
+      <div id="kunci-info" class="auth-err" style="margin-top:8px"></div>
+      <button class="btn ghost" onclick="keluarKunci()" style="margin-top:12px;font-size:12px">Keluar</button>
+    </div></div>`;
+}
+window.mulaiDemoKunci = async () => {
+  const b = document.getElementById("kunci-demo"), i = document.getElementById("kunci-info"); if (b) b.disabled = true; if (i) i.textContent = "";
+  try { await FB.mulaiDemoSaya(); toast("Demo 1 hari dimulai 🎉"); setTimeout(() => route("pilih-level"), 300); }
+  catch (e) { console.error(e); if (i) i.textContent = e.message || "Gagal memulai demo."; if (b) b.disabled = false; }
+};
+window.aktifkanKodeKunci = async () => {
+  const i = document.getElementById("kunci-info"), k = document.getElementById("kunci-kode")?.value || ""; if (i) i.textContent = "";
+  try { await FB.aktifkanKodeSaya(k); toast("Membership aktif! 🎉"); setTimeout(() => route("pilih-level"), 300); }
+  catch (e) { console.error(e); if (i) i.textContent = e.message || "Gagal mengaktifkan kode."; }
+};
+window.keluarKunci = async () => { try { await FB.keluar(); } catch (_) {} route("login"); };
 const routes = {
+  kunci: renderKunci,
   "pilih-level": renderPilihLevel,
   home: renderHome,
   login: renderLogin,
@@ -2761,6 +2860,9 @@ window.route = (path) => {
     else if (_n !== "hafalan") window.__sswBack = null; }
   location.hash = path;
   const [name, ...rest] = path.split("/");
+  // Akun kosong (belum berlangganan / demo habis) → semua halaman dikunci kecuali halaman "kunci".
+  { const _lk = FB.akunStatus ? FB.akunStatus(state.siswa) : "ok";
+    if (state.user && (_lk === "kosong" || _lk === "demo_habis") && name !== "kunci" && name !== "login") return route("kunci"); }
 
   // Track in history stack unless it's a duplicate of the top.
   const top = window._routeStack[window._routeStack.length - 1];
@@ -3000,7 +3102,7 @@ function renderPilihLevel(){
   if (!state.user){ setTimeout(() => route("login"), 0); return '<div class="loading">Memuat…</div>'; }
   const sudah = levelSudahDipilih();
   const nama = state.siswa?.nama || "";
-  const cards = ["n5","n4","n3","n2","n1"].map(l => {
+  const cardsArr = ["n5","n4","n3","n2","n1"].map(l => {
     const info = JLPT_INFO[l];
     const buka = canAccessLevel(l);
     const cur = sudah && state.level === l;
@@ -3012,8 +3114,9 @@ function renderPilihLevel(){
         <span class="desc">${info.desc}</span>
         <span class="st">${buka ? (cur ? "✓ Sedang dipelajari" : "Terbuka") : "🔒 Berlangganan →"}</span>
       </button>`;
-  }).join("");
+  });
   const adaYangBuka = ["n5","n4","n3","n2","n1"].some(l => canAccessLevel(l));
+  const cards = "";   // diganti urutan dinamis di bawah (yang terbuka di atas)
   // Sesi dasar (tanpa level JLPT) + pintu Dashboard Guru untuk akun guru/admin terdaftar.
   const kartuKana = `
       <button class="jlpt-card kana" data-kanji="あ" onclick="route('kana')">
@@ -3106,6 +3209,11 @@ function renderPilihLevel(){
   // Kartu Pelajaran baru ditampilkan bila siswa diberi akses (cek async karena bisa mengikuti pengaturan kelas).
   if (!window.__gateKelasOk) { const g0 = JSON.stringify(gate); setTimeout(() => { loadKelasAkses().catch(() => {}).then(() => { window.__gateKelasOk = true; const g1 = JSON.stringify({ kaiwa: kaiwaUmumBoleh() || _kwBid.some(kaiwaBidangBoleh), ssw: sswAdaAkses() }); if (g1 !== g0 && (location.hash.slice(1) || "") === "pilih-level") route("pilih-level"); }); }, 0); }
   setTimeout(() => { bolehPelajaran().then(ok => { const el = document.querySelector(".jlpt-card.pelajaran"); if (el && ok) el.style.display = ""; }).catch(() => {}); }, 0);
+  // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
+  const urutanKartu = [
+    ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
+    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
+  ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
   return `
     <div class="jlpt-pick">
       <div class="head">
@@ -3113,7 +3221,7 @@ function renderPilihLevel(){
         <h1>${nama ? `Halo, ${nama}! ` : ""}Pilih level JLPT</h1>
         <p>Semua materi, hafalan, dan ujian akan mengikuti level yang kamu pilih.</p>
       </div>
-      <div class="jlpt-grid">${cards}${kartuJft}${kartuKana}${kartuKaiwa}${kartuKaiwaSsw}${kartuSsw}${kartuMensetsu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
+      <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
         <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>

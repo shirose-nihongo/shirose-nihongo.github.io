@@ -19,7 +19,7 @@ import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com
 import {
   getAuth, onAuthStateChanged,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  signInAnonymously,
+  signInAnonymously, GoogleAuthProvider, signInWithPopup,
   signOut, sendPasswordResetEmail,
   setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence,
   indexedDBLocalPersistence
@@ -307,6 +307,16 @@ async function _tolakAkun(u){
   try { await signOut(auth); } catch(_) {}
 }
 export function clearAuthDenied() { lastAuthDenied = null; }
+/* Akun demo yang sedang dipakai: saat 1 hari habis, muat ulang supaya langsung terkunci. */
+let _demoTimer = null;
+function _jadwalDemoHabis(){
+  clearTimeout(_demoTimer);
+  const d = currentSiswaDoc;
+  if (!d || !isDemoKelas(d.kelas) || (d.role || "student") !== "student") return;
+  const sisa = demoSisaMs(d);
+  if (sisa === null || sisa <= 0) return;
+  _demoTimer = setTimeout(() => { try { location.reload(); } catch(_){} }, Math.min(sisa + 1500, 2147000000));
+}
 export function onAuth(cb) {
   if (!authListenerSet) {
     authListenerSet = true;
@@ -333,6 +343,7 @@ async function _prosesAuthUser(u) {
     onReadyCallbacks.forEach(c => c(u, currentSiswaDoc));
     const before = JSON.stringify([cached.aksesLevel, cached.role, cached.status]);
     await ensureSiswaDoc(u);
+    _jadwalDemoHabis();
     if (_siswaDitolak()) return _tolakAkun(u);
     if (currentSiswaDoc) _simpanCacheSiswa(u.uid, currentSiswaDoc);
     const after = currentSiswaDoc ? JSON.stringify([currentSiswaDoc.aksesLevel, currentSiswaDoc.role, currentSiswaDoc.status]) : "";
@@ -340,6 +351,7 @@ async function _prosesAuthUser(u) {
     return;
   }
   await ensureSiswaDoc(u);
+  _jadwalDemoHabis();
   // Pendaftaran ditutup: akun tanpa profil / dinonaktifkan langsung dikeluarkan
   // (Firestore Rules juga menolak akses datanya).
   if (_siswaDitolak()) return _tolakAkun(u);
@@ -375,6 +387,156 @@ async function _demoTandaTulis(email) {
   try { localStorage.setItem(DEMO_TANDA, str); } catch (e) {}
   try { document.cookie = `${DEMO_TANDA}=${encodeURIComponent(str)}; max-age=${60 * 60 * 24 * 400}; path=/; SameSite=Lax`; } catch (e) {}
   try { const d = await _idbPerangkat(); await new Promise(res => { const t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, DEMO_TANDA); t.oncomplete = res; t.onerror = res; }); } catch (e) {}
+}
+/* ===== Login Google & akun demo dengan email asli (demo 1 hari, tanpa batas 10%) ===== */
+async function _masukGoogle() {
+  const prov = new GoogleAuthProvider();
+  prov.setCustomParameters({ prompt: "select_account" });
+  return (await signInWithPopup(auth, prov)).user;
+}
+const _emailOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+async function _cekPerangkatDemo(email) {
+  const tanda = await _demoTandaBaca();
+  if (tanda && tanda.email !== email) {
+    await _demoTandaTulis(tanda.email);
+    const err = new Error(`HP/browser ini sudah pernah dipakai mencoba demo 1 hari (akun: ${String(tanda.email).replace(/^(.{2}).*(@.*)$/, "$1***$2")}). Satu perangkat hanya boleh 1 akun demo. Masuk lagi dengan akun itu, atau berlangganan.`);
+    err.code = "demo-perangkat-sudah"; throw err;
+  }
+}
+async function _buatProfilDemo(user, nama) {
+  const email = String(user.email || "").toLowerCase();
+  const nm = String(nama || user.displayName || "").replace(/[<>"`]/g, "").trim().slice(0, 30) || email.split("@")[0];
+  try {
+    await setDoc(doc(db, "siswa", user.uid), {
+      ..._profilBaru(user.uid, email, nm, "demo", { n5:true, n4:true, n3:true, n2:true, n1:true }, "student"),
+      aksesJft: true, aksesSsw: true, dibuatOleh: user.uid, demoPakai: true, kosong: false,
+    });
+  } catch (e) {
+    const err = new Error("Gagal menyimpan profil demo (" + (e.code || e.message) + "). Aturan Firestore untuk demo mungkin belum dipublikasikan.");
+    err.code = "demo-profil-gagal"; throw err;
+  }
+}
+/** Masuk dengan Google ke akun yang SUDAH terdaftar. Belum terdaftar → error code "belum-terdaftar" (UI menawarkan demo 1 hari). */
+export async function loginGoogle() {
+  _demoCreating = true;
+  let user = null;
+  try {
+    user = await _masukGoogle();
+    const ada = await getDoc(doc(db, "siswa", user.uid));
+    if (!ada.exists() && !_isOwnerEmail(String(user.email || "").toLowerCase())) {
+      try { await user.delete(); } catch (_) { try { await signOut(auth); } catch (__) {} }
+      const err = new Error("Akun Google ini belum terdaftar."); err.code = "belum-terdaftar"; throw err;
+    }
+  } finally { _demoCreating = false; }
+  await _prosesAuthUser(user);
+  return true;
+}
+/** Demo 1 hari dengan Google. Kalau akun sudah pernah demo, hanya masuk (bila habis → terkunci). */
+export async function demoGoogle() {
+  _demoCreating = true;
+  let user = null;
+  try {
+    user = await _masukGoogle();
+    const ada = await getDoc(doc(db, "siswa", user.uid));
+    if (!ada.exists()) {
+      try { await _cekPerangkatDemo(String(user.email || "").toLowerCase()); await _buatProfilDemo(user); }
+      catch (e) { try { await user.delete(); } catch (_) { try { await signOut(auth); } catch (__) {} } throw e; }
+      await _demoTandaTulis(String(user.email || "").toLowerCase());
+    }
+  } finally { _demoCreating = false; }
+  await _prosesAuthUser(user);
+  return true;
+}
+/** Demo 1 hari dengan email asli + password pilihan sendiri. */
+export async function demoEmail({ email, password, nama }) {
+  email = String(email || "").trim().toLowerCase();
+  if (!_emailOk(email)) throw new Error("Email tidak valid.");
+  if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
+  await _cekPerangkatDemo(email);
+  _demoCreating = true;
+  let user = null;
+  try {
+    try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
+    catch (e) {
+      if (e.code === "auth/email-already-in-use") { const er = new Error("Email ini sudah terdaftar. Pilih Masuk."); er.code = "demo-email-ada"; throw er; }
+      throw e;
+    }
+    try { await _buatProfilDemo(user, nama); } catch (e) { try { await user.delete(); } catch (_) {} throw e; }
+  } finally { _demoCreating = false; }
+  await _demoTandaTulis(email);
+  await _prosesAuthUser(user);
+  return true;
+}
+/* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
+/** "ok" | "demo" (aktif) | "demo_habis" (terkunci) | "kosong" (terkunci, belum pernah demo). */
+export function akunStatus(d) {
+  if (!d || (d.role || "student") !== "student") return "ok";
+  if (isDemoKelas(d.kelas)) { const s = demoSisaMs(d); return (s !== null && s <= 0) ? "demo_habis" : "demo"; }
+  if (d.kosong === true) return d.demoPakai === true ? "demo_habis" : "kosong";
+  return "ok";
+}
+const _SEMUA_TUTUP = { n5:false, n4:false, n3:false, n2:false, n1:false };
+export async function buatAkunKosong({ email, password, nama, google }) {
+  _demoCreating = true;
+  let user = null;
+  try {
+    if (google) {
+      user = await _masukGoogle();
+      const ada = await getDoc(doc(db, "siswa", user.uid));
+      if (ada.exists()) { _demoCreating = false; await _prosesAuthUser(user); return true; }   // sudah punya akun: cukup masuk
+    } else {
+      email = String(email || "").trim().toLowerCase();
+      if (!_emailOk(email)) throw new Error("Email tidak valid.");
+      if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
+      try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
+      catch (e) { if (e.code === "auth/email-already-in-use") throw new Error("Email ini sudah terdaftar. Pilih Masuk."); throw e; }
+    }
+    const em = String(user.email || email || "").toLowerCase();
+    const nm = String(nama || user.displayName || "").replace(/[<>"`]/g, "").trim().slice(0, 40) || em.split("@")[0];
+    try {
+      await setDoc(doc(db, "siswa", user.uid), {
+        ..._profilBaru(user.uid, em, nm, "Belum aktif", _SEMUA_TUTUP, "student"),
+        aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false, kosong: true, demoPakai: false, dibuatOleh: user.uid,
+      });
+    } catch (e) {
+      try { google ? await signOut(auth) : await user.delete(); } catch (_) {}
+      throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Aturan Firestore baru mungkin belum dipublikasikan.");
+    }
+  } finally { _demoCreating = false; }
+  await _prosesAuthUser(user);
+  return true;
+}
+/** Dari halaman kunci: mulai demo 1 hari (hanya sekali). */
+export async function mulaiDemoSaya() {
+  if (!currentUser || !currentSiswaDoc) throw new Error("Belum login");
+  if (akunStatus(currentSiswaDoc) !== "kosong") throw new Error("Demo sudah pernah dipakai. Silakan berlangganan.");
+  await _cekPerangkatDemo(String(currentUser.email || "").toLowerCase());
+  const upd = { kelas: "demo", demoSejak: Date.now(), demoPakai: true, kosong: false, aksesLevel: { n5:true, n4:true, n3:true, n2:true, n1:true }, aksesJft: true, aksesSsw: true };
+  await updateDoc(doc(db, "siswa", currentUser.uid), upd);
+  await _demoTandaTulis(String(currentUser.email || "").toLowerCase());
+  currentSiswaDoc = { ...currentSiswaDoc, ...upd };
+  _simpanCacheSiswa(currentUser.uid, currentSiswaDoc);
+  _jadwalDemoHabis();
+  onReadyCallbacks.forEach(c => c(currentUser, currentSiswaDoc));
+  return true;
+}
+/** Dari halaman kunci: aktifkan membership dengan kode (akun sudah login). */
+export async function aktifkanKodeSaya(kodeRaw) {
+  if (!currentUser) throw new Error("Belum login");
+  const uid = currentUser.uid;
+  const ps = await getDoc(doc(db, "siswa", uid)); if (!ps.exists()) throw new Error("Akun belum terdaftar. Hubungi admin.");
+  const prof = ps.data(); if ((prof.role || "student") !== "student") throw new Error("Hanya untuk akun siswa.");
+  const kd = await _bacaKode(kodeRaw);
+  const mf = _memberFields(kd.d.paket, prof.memberSampai);
+  const b = writeBatch(db);
+  b.update(doc(db, "siswa", uid), {
+    memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai,
+    kelas: kelasMembership(), status: "aktif", kodeTerakhir: kd.kode, ..._aksesDariKode(kd.d), demoSejak: deleteField(), kosong: false,
+  });
+  b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: uid, terpakaiPada: Date.now() });
+  await b.commit();
+  await _prosesAuthUser(currentUser);
+  return true;
 }
 export async function klaimAkunDemo(namaRaw) {
   const { email, password } = demoKredensial(namaRaw);
@@ -520,13 +682,7 @@ async function ensureSiswaDoc(u, extra = {}) {
       if (!isOwner && (currentSiswaDoc.role || "student") === "student" && memberKadaluarsa(currentSiswaDoc)) {
         currentSiswaDoc = null; lastSiswaDocStatus = "member_expired"; return;   // membership habis; aktif lagi dengan kode baru (akun & progres sama)
       }
-      if (isDemoKelas(currentSiswaDoc.kelas) && (currentSiswaDoc.role || "student") === "student" && Number(currentSiswaDoc.demoSejak) && demoSisaMs(currentSiswaDoc) <= 0 && !isOwner) {
-        // Masa demo 7 hari habis → hapus profil + akun login sendiri (data lain disapu guru).
-        currentSiswaDoc = null; lastSiswaDocStatus = "demo_expired";
-        try { await deleteDoc(ref); } catch(_){}
-        try { await currentUser.delete(); } catch(_){}
-        return;
-      }
+      // Demo habis: TIDAK ditolak/dihapus. Akun tetap login tapi terkunci (lihat akunStatus → halaman "kunci").
       lastSiswaDocStatus = "ok";
       updateDoc(ref, { aktif: serverTimestamp() }).catch(()=>{});
       // aksesLevel dibaca apa adanya dari database — TIDAK di-upgrade
@@ -2002,13 +2158,13 @@ export async function hapusSiswa(uid) {
   return n + 1;
 }
 /* ======================= MEMBERSHIP & KODE UNIK =======================
- * siswa/{uid}: memberPaket "1" | "3" | "permanen", memberSampai (epoch ms; kosong = permanen / akun lama).
+ * siswa/{uid}: memberPaket "1" | "3" | "12" (1 tahun) | "permanen" (lama), memberSampai (epoch ms; kosong = permanen / akun lama).
  * Rules menolak akses data kalau memberSampai lewat (tanpa read tambahan); akun & progres tetap utuh,
  * aktif lagi dengan kode baru atau diperpanjang guru. kode/{KODE}: dibuat guru, dipakai sekali. */
 const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 export const kelasMembership = (d) => { d = d || new Date(); return "Membership " + BULAN_ID[d.getMonth()] + " " + d.getFullYear(); };
-export const MEMBER_HARI = { "1": 30, "3": 90 };
-export const memberLabel = (p) => p === "permanen" ? "Permanen" : (p === "3" ? "3 Bulan" : "1 Bulan");
+export const MEMBER_HARI = { "1": 30, "3": 90, "12": 365 };
+export const memberLabel = (p) => p === "permanen" ? "Permanen" : (p === "12" ? "1 Tahun" : (p === "3" ? "3 Bulan" : "1 Bulan"));
 /** Sisa waktu (ms) membership siswa; null = tidak dibatasi. */
 export const memberSisaMs = (s) => { const t = Number(s && s.memberSampai); return t > 0 ? t - Date.now() : null; };
 export const memberKadaluarsa = (s) => { const x = memberSisaMs(s); return x !== null && x <= 0; };
@@ -2023,7 +2179,7 @@ const _normKode = (k) => String(k || "").toUpperCase().replace(/[^A-Z0-9-]/g, ""
 /** Guru: buat n kode unik dengan paket & akses tertentu. akses = { aksesLevel, aksesJft, aksesSsw, aksesSswBidang }. */
 export async function buatKode({ paket, akses, jumlah = 1, catatan = "" }) {
   if (!userIsGuru()) throw new Error("Hanya guru/moderator");
-  if (!["1", "3", "permanen"].includes(paket)) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau permanen");
+  if (!["1", "3", "12", "permanen"].includes(paket)) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau 1 tahun");
   jumlah = Math.max(1, Math.min(20, Number(jumlah) || 1));
   const ak = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSsw: !!akses?.aksesSsw };
   const sb = {}; Object.keys(akses?.aksesSswBidang || {}).forEach(k => { if (akses.aksesSswBidang[k]) sb[k] = true; });
@@ -2054,17 +2210,25 @@ async function _bacaKode(kodeRaw) {
 }
 const _aksesDariKode = (d) => ({ aksesLevel: d.aksesLevel || {}, aksesJft: !!d.aksesJft, aksesSsw: !!d.aksesSsw, ...(d.aksesSswBidang ? { aksesSswBidang: d.aksesSswBidang } : {}) });
 /** Siswa: buat akun sendiri (email + password pilihan) dengan kode unik. */
-export async function daftarDenganKode({ email, password, nama, kode: kodeRaw }) {
+export async function daftarDenganKode({ email, password, nama, kode: kodeRaw, google }) {
   email = String(email || "").trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Email tidak valid");
-  if (!password || password.length < 6) throw new Error("Password minimal 6 karakter");
-  const nm = String(nama || "").trim().replace(/[<>"`]/g, "").slice(0, 40) || email.split("@")[0];
+  if (!google) {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Email tidak valid");
+    if (!password || password.length < 6) throw new Error("Password minimal 6 karakter");
+  }
+  let nm = String(nama || "").trim().replace(/[<>"`]/g, "").slice(0, 40) || email.split("@")[0];
   _demoCreating = true;
   let user = null;
   try {
-    user = (await createUserWithEmailAndPassword(auth, email, password)).user;   // login dulu supaya boleh membaca kode
+    if (google) {
+      user = await _masukGoogle();
+      email = String(user.email || "").toLowerCase();
+      if (!nama) nm = String(user.displayName || "").replace(/[<>"`]/g, "").slice(0, 40) || email.split("@")[0];
+      const ada = await getDoc(doc(db, "siswa", user.uid));
+      if (ada.exists()) { try { await signOut(auth); } catch (_) {} throw new Error("Akun Google ini sudah terdaftar. Pilih Masuk (atau Aktifkan membership kalau sudah habis)."); }
+    } else user = (await createUserWithEmailAndPassword(auth, email, password)).user;   // login dulu supaya boleh membaca kode
     let kd;
-    try { kd = await _bacaKode(kodeRaw); } catch (e) { try { await user.delete(); } catch (_) {} throw e; }
+    try { kd = await _bacaKode(kodeRaw); } catch (e) { try { google ? await signOut(auth) : await user.delete(); } catch (_) {} throw e; }
     const mf = _memberFields(kd.d.paket);
     try {
       const b = writeBatch(db);
@@ -2076,7 +2240,7 @@ export async function daftarDenganKode({ email, password, nama, kode: kodeRaw })
       b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: user.uid, terpakaiPada: Date.now() });
       await b.commit();
     } catch (e) {
-      try { await user.delete(); } catch (_) {}
+      try { google ? await signOut(auth) : await user.delete(); } catch (_) {}
       throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Pastikan kode benar dan belum dipakai; hubungi admin jika berulang. [paket " + kd.d.paket + " · akses " + JSON.stringify(kd.d.aksesLevel || {}) + " · jft " + !!kd.d.aksesJft + " · ssw " + !!kd.d.aksesSsw + "]");
     }
   } catch (e) {
@@ -2088,10 +2252,10 @@ export async function daftarDenganKode({ email, password, nama, kode: kodeRaw })
   return true;
 }
 /** Siswa lama (aktif/habis): aktifkan / perpanjang dengan kode baru; akun & progres sama. */
-export async function perpanjangDenganKode({ email, password, kode: kodeRaw }) {
+export async function perpanjangDenganKode({ email, password, kode: kodeRaw, google }) {
   _demoCreating = true;   // tahan onAuth supaya akun yang habis tidak langsung dikeluarkan sebelum kode diproses
   let cred;
-  try { cred = await signInWithEmailAndPassword(auth, String(email || "").trim(), password || ""); } catch (e) { _demoCreating = false; throw e; }
+  try { cred = google ? { user: await _masukGoogle() } : await signInWithEmailAndPassword(auth, String(email || "").trim(), password || ""); } catch (e) { _demoCreating = false; throw e; }
   const uid = cred.user.uid;
   try {
     const ps = await getDoc(doc(db, "siswa", uid)); if (!ps.exists()) throw new Error("Akun ini belum terdaftar. Hubungi admin.");
@@ -2101,7 +2265,7 @@ export async function perpanjangDenganKode({ email, password, kode: kodeRaw }) {
     const b = writeBatch(db);
     b.update(doc(db, "siswa", uid), {
       memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai,
-      kelas: kelasMembership(), status: "aktif", kodeTerakhir: kd.kode, ..._aksesDariKode(kd.d),
+      kelas: kelasMembership(), status: "aktif", kodeTerakhir: kd.kode, ..._aksesDariKode(kd.d), demoSejak: deleteField(), kosong: false,
     });
     b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: uid, terpakaiPada: Date.now() });
     await b.commit();
@@ -2129,8 +2293,8 @@ export async function updateAksesSiswa(uid, aksesLevel) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   await updateDoc(doc(db, "siswa", uid), { aksesLevel: _normAkses(aksesLevel) });
 }
-/* ===== Kelas DEMO: akun otomatis terhapus 7 hari setelah masuk kelas "demo" ===== */
-export const DEMO_HARI = 7;
+/* ===== Kelas DEMO: akses penuh 1 hari sejak dibuat; setelah itu terkunci sampai berlangganan (akun tidak dihapus) ===== */
+export const DEMO_HARI = 1;
 export const isDemoKelas = (k) => String(k || "").trim().toLowerCase() === "demo";
 /** Sisa waktu (ms) sebelum akun demo dihapus; null jika belum dimulai / bukan demo. */
 export const demoSisaMs = (s) => { if (!s || !isDemoKelas(s.kelas)) return null; const t = Number(s.demoSejak); return t ? t + DEMO_HARI * 86400000 - Date.now() : null; };

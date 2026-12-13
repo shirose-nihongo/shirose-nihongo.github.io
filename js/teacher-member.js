@@ -36,7 +36,7 @@ export async function renderMemberTab(FB, ctx, bidang) {
     <details open style="margin:12px 0;padding:12px;border:1px solid var(--pink);border-radius:10px">
       <summary style="cursor:pointer;font-weight:700;color:var(--pink)">➕ Buat kode unik</summary>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px">
-        <select id="mb-paket"><option value="1">Durasi: 1 bulan</option><option value="3">Durasi: 3 bulan</option><option value="permanen">Durasi: Permanen</option></select>
+        <select id="mb-paket"><option value="1">Durasi: 1 bulan</option><option value="3">Durasi: 3 bulan</option><option value="12">Durasi: 1 tahun</option></select>
         <input type="number" id="mb-jml" min="1" max="20" value="1" placeholder="Jumlah kode (maks 20)"/>
         <input type="text" id="mb-cat" maxlength="60" placeholder="Catatan (mis. nama pembeli)"/>
       </div>
@@ -66,7 +66,7 @@ export async function renderMemberTab(FB, ctx, bidang) {
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
           <button class="btn sm" onclick="mbAtur('${s.uid}','1')">+1 bulan</button>
           <button class="btn sm" onclick="mbAtur('${s.uid}','3')">+3 bulan</button>
-          <button class="btn sm ghost" onclick="mbAtur('${s.uid}','permanen')">♾️ Permanen</button>
+          <button class="btn sm ghost" onclick="mbAtur('${s.uid}','12')">📆 1 Tahun</button>
           ${s.status === "nonaktif" ? "" : `<button class="btn sm ghost" onclick="toggleStatus('${s.uid}', false)">Nonaktifkan</button>`}
         </div></div>`).join("")}</div>`
       : '<div style="color:var(--gray);font-size:13px">Belum ada siswa dengan masa membership di kelompok ini.</div>'}
