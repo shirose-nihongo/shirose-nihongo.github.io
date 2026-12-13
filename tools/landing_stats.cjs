@@ -21,7 +21,8 @@ for (const l of lv) for (const [jenis, arr] of Object.entries(idx.level[l] || {}
   soal += e.jumlah || 0; paket++; if (jenis === "full") ujian++;
 }
 let jftK = 0, jftKj = 0;
-for (const l of ir) { jftK += len(J(`data/kosakata-${l}.json`)); jftKj += len(J(`data/kanji-${l}.json`)); }
+// JFT sekarang = Buku Shirose (14 bab): hitung dari data/buku1/book.json (bukan kurikulum 50 bab lama).
+{ const bk = J("data/buku1/book.json"); for (const u of bk.units) for (const l of Object.values(u.v || {})) jftK += l.length; jftKj = (bk.kanji ? Object.keys(bk.kanji).length : 0); }
 const bank = J("data/jft/bank.json");
 const jftSoal = ["conv", "read", "listen"].reduce((a, k) => a + (bank[k] || []).length, 0);
 

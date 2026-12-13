@@ -453,6 +453,19 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
 .jftx-isl figcaption{font-size:12px;color:var(--gray);margin-top:4px}
 .jftx-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 @media(max-width:820px){.jftx-grid{grid-template-columns:1fr}.jftx-isl{grid-template-columns:repeat(4,1fr)}}
+
+.jftx-pulau{background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:center;transition:transform .18s}
+.jftx-pulau:hover,.jftx-pulau:focus-visible{transform:translateY(-4px) scale(1.04)}
+.jftx-pulau:hover img,.jftx-pulau:focus-visible img{border-color:var(--pink)}
+.jftx-pulau span{display:block;font-size:12px;color:var(--gray);margin-top:4px}
+#jftx-modal{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.66);display:none;align-items:center;justify-content:center;padding:14px}
+#jftx-modal.on{display:flex}
+.jftx-box{background:#1b2250;border:1px solid var(--border);border-radius:18px;max-width:460px;width:100%;max-height:86vh;overflow:auto;padding:20px}
+.jftx-box h3{font-family:var(--font-jp);font-size:20px;margin:2px 0 4px}
+.jftx-box .meta{color:var(--gray);font-size:14px;margin-bottom:10px}
+.jftx-box ol{margin:8px 0 14px 20px;padding:0;font-size:15px;line-height:1.7}
+.jftx-box ol small{color:var(--gray)}
+.jftx-box .row{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 <link rel="stylesheet" href="./css/themes.css?v=20261209e"/>
 </head>
@@ -567,7 +580,8 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
       <div class="jftx-card rv" style="transition-delay:.1s"><div class="ic">🏝️</div><h3>Satu bab, satu pulau</h3><div class="big">14 pulau</div><p>Belajar jadi seperti menjelajah peta: selesaikan satu pulau, buka pulau berikutnya. Progres tersimpan di akunmu.</p></div>
       <div class="jftx-card rv" style="transition-delay:.2s"><div class="ic">📝</div><h3>Tryout JFT buatan Shirose</h3><div class="big">100+ paket</div><p>113 paket latihan (±5.300 soal) dengan pembahasan tiap pilihan jawaban dan estimasi skor. Soal orisinal Shirose untuk latihan, bukan soal resmi JFT-Basic.</p></div>
     </div>
-    <div class="jftx-isl rv" aria-label="14 pulau belajar JFT"><figure><img src="./img/jft-pulau/b1.webp" alt="Pulau Bab 1 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 1</figcaption></figure><figure><img src="./img/jft-pulau/b2.webp" alt="Pulau Bab 2 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 2</figcaption></figure><figure><img src="./img/jft-pulau/b3.webp" alt="Pulau Bab 3 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 3</figcaption></figure><figure><img src="./img/jft-pulau/b4.webp" alt="Pulau Bab 4 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 4</figcaption></figure><figure><img src="./img/jft-pulau/b5.webp" alt="Pulau Bab 5 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 5</figcaption></figure><figure><img src="./img/jft-pulau/b6.webp" alt="Pulau Bab 6 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 6</figcaption></figure><figure><img src="./img/jft-pulau/b7.webp" alt="Pulau Bab 7 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 7</figcaption></figure><figure><img src="./img/jft-pulau/b8.webp" alt="Pulau Bab 8 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 8</figcaption></figure><figure><img src="./img/jft-pulau/b9.webp" alt="Pulau Bab 9 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 9</figcaption></figure><figure><img src="./img/jft-pulau/b10.webp" alt="Pulau Bab 10 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 10</figcaption></figure><figure><img src="./img/jft-pulau/b11.webp" alt="Pulau Bab 11 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 11</figcaption></figure><figure><img src="./img/jft-pulau/b12.webp" alt="Pulau Bab 12 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 12</figcaption></figure><figure><img src="./img/jft-pulau/b13.webp" alt="Pulau Bab 13 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 13</figcaption></figure><figure><img src="./img/jft-pulau/b14.webp" alt="Pulau Bab 14 JFT" loading="lazy" width="120" height="120"/><figcaption>Bab 14</figcaption></figure></div>
+    <p class="center rv" style="margin:22px 0 -8px;color:var(--gray);font-size:14px">👆 Ketuk pulau untuk melihat isi babnya</p>
+    <div class="jftx-isl rv" aria-label="14 pulau belajar JFT"><button type="button" class="jftx-pulau" data-bab="1" aria-label="Lihat isi Bab 1"><img src="./img/jft-pulau/b1.webp" alt="Pulau Bab 1 JFT" loading="lazy" width="120" height="120"/><span>Bab 1</span></button><button type="button" class="jftx-pulau" data-bab="2" aria-label="Lihat isi Bab 2"><img src="./img/jft-pulau/b2.webp" alt="Pulau Bab 2 JFT" loading="lazy" width="120" height="120"/><span>Bab 2</span></button><button type="button" class="jftx-pulau" data-bab="3" aria-label="Lihat isi Bab 3"><img src="./img/jft-pulau/b3.webp" alt="Pulau Bab 3 JFT" loading="lazy" width="120" height="120"/><span>Bab 3</span></button><button type="button" class="jftx-pulau" data-bab="4" aria-label="Lihat isi Bab 4"><img src="./img/jft-pulau/b4.webp" alt="Pulau Bab 4 JFT" loading="lazy" width="120" height="120"/><span>Bab 4</span></button><button type="button" class="jftx-pulau" data-bab="5" aria-label="Lihat isi Bab 5"><img src="./img/jft-pulau/b5.webp" alt="Pulau Bab 5 JFT" loading="lazy" width="120" height="120"/><span>Bab 5</span></button><button type="button" class="jftx-pulau" data-bab="6" aria-label="Lihat isi Bab 6"><img src="./img/jft-pulau/b6.webp" alt="Pulau Bab 6 JFT" loading="lazy" width="120" height="120"/><span>Bab 6</span></button><button type="button" class="jftx-pulau" data-bab="7" aria-label="Lihat isi Bab 7"><img src="./img/jft-pulau/b7.webp" alt="Pulau Bab 7 JFT" loading="lazy" width="120" height="120"/><span>Bab 7</span></button><button type="button" class="jftx-pulau" data-bab="8" aria-label="Lihat isi Bab 8"><img src="./img/jft-pulau/b8.webp" alt="Pulau Bab 8 JFT" loading="lazy" width="120" height="120"/><span>Bab 8</span></button><button type="button" class="jftx-pulau" data-bab="9" aria-label="Lihat isi Bab 9"><img src="./img/jft-pulau/b9.webp" alt="Pulau Bab 9 JFT" loading="lazy" width="120" height="120"/><span>Bab 9</span></button><button type="button" class="jftx-pulau" data-bab="10" aria-label="Lihat isi Bab 10"><img src="./img/jft-pulau/b10.webp" alt="Pulau Bab 10 JFT" loading="lazy" width="120" height="120"/><span>Bab 10</span></button><button type="button" class="jftx-pulau" data-bab="11" aria-label="Lihat isi Bab 11"><img src="./img/jft-pulau/b11.webp" alt="Pulau Bab 11 JFT" loading="lazy" width="120" height="120"/><span>Bab 11</span></button><button type="button" class="jftx-pulau" data-bab="12" aria-label="Lihat isi Bab 12"><img src="./img/jft-pulau/b12.webp" alt="Pulau Bab 12 JFT" loading="lazy" width="120" height="120"/><span>Bab 12</span></button><button type="button" class="jftx-pulau" data-bab="13" aria-label="Lihat isi Bab 13"><img src="./img/jft-pulau/b13.webp" alt="Pulau Bab 13 JFT" loading="lazy" width="120" height="120"/><span>Bab 13</span></button><button type="button" class="jftx-pulau" data-bab="14" aria-label="Lihat isi Bab 14"><img src="./img/jft-pulau/b14.webp" alt="Pulau Bab 14 JFT" loading="lazy" width="120" height="120"/><span>Bab 14</span></button></div>
     <div class="jftx-cta rv">
       <button type="button" class="btn primary big" data-open-pricing="1">💳 Berlangganan JFT-Basic · mulai Rp50.000/bulan</button>
       <a class="btn big" href="./index.html#login">🎁 Coba demo 1 hari gratis</a>
@@ -575,6 +589,35 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
   </div>
 </section>
 
+<div id="jftx-modal" role="dialog" aria-modal="true" aria-label="Isi bab JFT"><div class="jftx-box" id="jftx-box"></div></div>
+<script>
+(function(){
+  var modal=document.getElementById("jftx-modal"),box=document.getElementById("jftx-box"),book=null;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+  function show(n){
+    var us=book.units.filter(function(u){return u.b===n});if(!us.length)return;
+    var kata=0,kanji=0;us.forEach(function(u){Object.keys(u.v||{}).forEach(function(k){kata+=u.v[k].length});kanji+=(u.k||[]).length});
+    var lv=us.map(function(u){return u.lv}).filter(function(x,i,a){return a.indexOf(x)===i}).sort().join(" · ");
+    box.innerHTML='<img src="./img/jft-pulau/b'+n+'.webp" alt="" style="width:100%;border-radius:14px;aspect-ratio:2/1;object-fit:cover"/>'+
+      '<h3>Bab '+n+' · '+esc(us[0].bj)+'</h3><div class="meta">'+us.length+' subbab · <b>'+fmt(kata)+'</b> kosakata · <b>'+fmt(kanji)+'</b> kanji · level '+esc(lv)+'</div>'+
+      '<ol>'+us.map(function(u){return'<li>'+esc(u.j)+' <small>('+esc(u.lv)+')</small></li>'}).join("")+'</ol>'+
+      '<div class="row"><button type="button" class="btn primary" data-open-pricing="1">💳 Berlangganan JFT-Basic</button><a class="btn" href="./index.html#login">🎁 Coba demo 1 hari</a><button type="button" class="btn" data-x>Tutup</button></div>';
+    modal.classList.add("on");
+  }
+  function open(n){
+    if(book)return show(n);
+    box.innerHTML='<p>Memuat…</p>';modal.classList.add("on");
+    fetch("./data/buku1/book.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(b){book=b;show(n)}).catch(function(){box.innerHTML='<p>Gagal memuat isi bab. Coba lagi nanti.</p><button type="button" class="btn" data-x>Tutup</button>'});
+  }
+  document.addEventListener("click",function(e){
+    var p=e.target.closest&&e.target.closest(".jftx-pulau");if(p){open(parseInt(p.getAttribute("data-bab"),10));return}
+    if(e.target===modal||(e.target.closest&&e.target.closest("[data-x]"))){modal.classList.remove("on");return}
+    if(e.target.closest&&e.target.closest("#jftx-box [data-open-pricing]"))modal.classList.remove("on");
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")modal.classList.remove("on")});
+})();
+</script>
 <section id="fitur">
   <div class="wrap">
     <div class="center rv">
@@ -617,7 +660,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
         <h3>Flashcard kosakata yang bikin nempel</h3>
         <p>Lihat kata, tebak dulu, lalu ketuk untuk membuka cara baca, arti, dan contoh kalimat. Tersedia untuk semua level JLPT dan JFT-Basic.</p>
         <ul class="tick">
-          <li><span><b data-count="total.kosakataJlpt">6.860</b> kosakata JLPT + <b data-count="total.kosakataJft">2.869</b> kosakata JFT-Basic</span></li>
+          <li><span><b data-count="total.kosakataJlpt">6.860</b> kosakata JLPT + <b data-count="total.kosakataJft">2.685</b> kosakata JFT-Basic</span></li>
           <li>Ulangan terjadwal (spaced repetition) untuk kata yang sering lupa</li>
           <li>Audio pengucapan dan contoh kalimat berfurigana</li>
         </ul>
@@ -865,7 +908,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     <div class="cards c4">
       <div class="card rv"><div class="ic">✍️</div><h3>Kanji &amp; goresan</h3><p>Pelajari urutan goresan, bacaan on/kun, dan contoh kalimat.</p><span class="num"><b data-count="total.kanjiJlpt">2.256</b> kanji</span></div>
       <div class="card rv"><div class="ic">あ</div><h3>Hiragana &amp; Katakana</h3><p>Tabel huruf, latihan menulis, dan tes membaca.</p></div>
-      <div class="card rv"><div class="ic">🏠</div><h3>JFT-Basic</h3><p>Kurikulum 50 bab (A1 → A2) lengkap dengan ujian per bab dan tryout.</p><span class="num"><b data-count="total.kosakataJft">2.869</b> kosakata</span></div>
+      <div class="card rv"><div class="ic">🏠</div><h3>JFT-Basic</h3><p>Buku Shirose 14 bab (A1 → A2) dengan 14 pulau belajar, hafalan, dan tryout.</p><span class="num"><b data-count="total.kosakataJft">2.685</b> kosakata</span></div>
       <div class="card rv"><div class="ic">🎤</div><h3>Persiapan MENSETSU</h3><p>Pertanyaan wawancara per bidang SSW, koreksi jawaban, dan audio.</p><span class="num"><b data-count="total.mensetsu">320</b> pertanyaan</span></div>
       <div class="card rv"><div class="ic">🎧</div><h3>Audio &amp; Choukai</h3><p>Latihan listening JLPT dan audio kosakata untuk melatih telinga.</p></div>
       <div class="card rv"><div class="ic">📈</div><h3>Progress &amp; streak</h3><p>Pantau perkembangan, bangun kebiasaan lewat streak harian.</p></div>
@@ -999,7 +1042,7 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
       <details><summary>Apa itu Buku Interaktif SSW?</summary><p>Halaman buku teks SSW yang dipindai dan bisa dibaca langsung di aplikasi, dilengkapi ringkasan, kosakata, dan kuis di tiap subbab.</p></details>
       <details><summary>Apakah Shirose Nihongo dapat digunakan melalui smartphone?</summary><p>Ya. Tampilannya responsif dan dapat dipasang seperti aplikasi (PWA) di Android maupun iOS lewat browser.</p></details>
       <details><summary>Apakah tersedia materi JLPT?</summary><p>Ya, JLPT N5 sampai N1: kosakata, kanji, bunpou, latihan, dan simulasi ujian. Akses level dapat diatur oleh guru per siswa.</p></details>
-      <details><summary>Apakah tersedia materi JFT-Basic?</summary><p>Ya, kurikulum 50 bab dari A1 sampai A2 dengan latihan dan tryout. Program JFT-Basic terpisah dari JLPT.</p></details>
+      <details><summary>Apakah tersedia materi JFT-Basic?</summary><p>Ya, Buku JFT Shirose 14 bab dari A1 sampai A2 dengan latihan dan tryout. Program JFT-Basic terpisah dari JLPT.</p></details>
       <details><summary>Apa fungsi MENSETSU?</summary><p>Membantu persiapan wawancara kerja (面接): memilih pertanyaan, menulis dan memeriksa jawaban bahasa Jepang, mendengarkan audionya, lalu berlatih. Simulasi wawancara AI di dalam situs masih Coming Soon.</p></details>
       <details><summary>Apakah progress belajar tersimpan?</summary><p>Ya. Progress, XP, koin, dan streak tersimpan pada akunmu dan tersinkron antar perangkat saat login.</p></details>
       <details><summary>Bagaimana cara membuat akun?</summary><p>Pendaftaran mandiri belum dibuka. Mulai dengan akun demo lewat grup WhatsApp; akun siswa selanjutnya dibuat oleh guru/pengelola.</p></details>
