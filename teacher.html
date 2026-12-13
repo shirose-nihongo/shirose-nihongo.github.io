@@ -252,7 +252,7 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261213q";
+import * as FB from "./js/firebase-sync.js?v=20261213r";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261213a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261212i";
 import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261213a";
@@ -768,7 +768,7 @@ window.pindahKelas = async (uid, kls) => {
 /* ===== Kelas DEMO: hitung mundur 7 hari lalu akun otomatis terhapus ===== */
 const _DEMO_MS = (FB.DEMO_HARI || 7) * 86400000;
 function _fmtSisa(ms){
-  if (ms <= 0) return "habis — dihapus otomatis";
+  if (ms <= 0) return "habis — dikembalikan ke kelas Akun (terkunci)";
   const d = Math.floor(ms / 86400000), j = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000), dt = Math.floor(ms % 60000 / 1000);
   return d > 0 ? `${d} hari ${j} jam` : j > 0 ? `${j} jam ${m} mnt` : `${m} mnt ${dt} dtk`;
 }

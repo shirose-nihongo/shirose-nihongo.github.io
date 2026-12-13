@@ -420,7 +420,7 @@ async function _cekPerangkatDemo(email) {
   const tanda = await _demoTandaBaca();
   if (tanda && tanda.email !== email) {
     await _demoTandaTulis(tanda.email);
-    const err = new Error(`HP/browser ini sudah pernah dipakai mencoba demo 1 hari (akun: ${String(tanda.email).replace(/^(.{2}).*(@.*)$/, "$1***$2")}). Satu perangkat hanya boleh 1 akun demo. Masuk lagi dengan akun itu, atau berlangganan.`);
+    const err = new Error(`HP/browser ini sudah pernah dipakai membuat akun (username: ${String(tanda.email).replace(/@.*$/, "").replace(/^(.{2}).*$/, "$1***")}). Satu perangkat hanya boleh 1 akun. Silakan Masuk dengan akun itu. Kalau lupa password, chat admin.`);
     err.code = "demo-perangkat-sudah"; throw err;
   }
 }
@@ -499,8 +499,9 @@ export async function buatAkunKosong({ email, password, nama, google }) {
       if (ada.exists()) { _demoCreating = false; await _prosesAuthUser(user); return true; }   // sudah punya akun: cukup masuk
     } else {
       email = String(email || "").trim().toLowerCase();
-      if (!_emailOk(email)) throw new Error("Email tidak valid.");
+      if (!_emailOk(email)) throw new Error("Username tidak valid.");
       if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
+      await _cekPerangkatDemo(email);   // 1 perangkat = 1 akun
       try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
       catch (e) { if (e.code === "auth/email-already-in-use") { user = await _masukKalauAda(email, password); _demoCreating = false; await _prosesAuthUser(user); return true; } throw e; }
     }
@@ -516,6 +517,7 @@ export async function buatAkunKosong({ email, password, nama, google }) {
       throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Aturan Firestore baru mungkin belum dipublikasikan.");
     }
   } finally { _demoCreating = false; }
+  _demoTandaTulis(String(user.email || email || "").toLowerCase()).catch(() => {});
   await _prosesAuthUser(user);
   return true;
 }
