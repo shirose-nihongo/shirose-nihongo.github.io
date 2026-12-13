@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261215n"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261215o"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -1675,7 +1675,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261205b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261215n";
+import * as FB from "./js/firebase-sync.js?v=20261215o";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -2141,7 +2141,7 @@ function renderLogin(){
               <path class="r-light" d="M13 14c2-5 7-8 13-8-6 2-10 5-12 10Z"/>
               <path class="r-line" d="M24 12c6 0 9 5 6 9s-10 2-10-3c0-4 6-4 7-1"/>
               <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
-            </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>`;
+            </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>${(FB.diagTeks && FB.diagTeks()) ? `<details style="font-size:10px;opacity:.7;margin:4px 0"><summary>info teknis</summary><pre style="white-space:pre-wrap;margin:4px 0">${String(FB.diagTeks()).replace(/[<>&]/g, "")}</pre></details>` : ""}`;
   const gBtn = (fn, label) => `<button type="button" class="btn ghost" id="g-btn" onclick="${fn}()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.300 0 11.600-2.100 15.500-5.700l-7.600-5.900c-2.100 1.400-4.800 2.300-7.900 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>${label}</button>`;
   if (step === "pilih") return `
     <div class="auth-page">
@@ -2278,7 +2278,7 @@ window.demoEmailNow = async () => {
   if (btn) { btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
   _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
   catch (e) {
-    console.error("Demo error:", e);
+    console.error("Demo error:", e); try { FB.catatDiag && FB.catatDiag("gagal demo: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {}
     if (info) { info.style.color = "var(--red)"; info.textContent = e.code && String(e.code).startsWith("demo-") ? e.message : friendlyAuthError(e); }
     if (btn) { btn.disabled = false; btn.textContent = "Buat Akun Demo"; }
   }
@@ -2295,7 +2295,7 @@ window.googleLoginNow = async () => {
     else { await FB.loginGoogle(); toast("Selamat datang! 👋"); }
     _pastikanKeluarLogin();
   } catch (e) {
-    console.error("Google login:", e);
+    console.error("Google login:", e); try { FB.catatDiag && FB.catatDiag("gagal google: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {}
     if (e && e.code === "belum-terdaftar" && err) {
       err.innerHTML = `Akun Google ini belum terdaftar. <button class="btn" style="margin-top:8px" onclick="setLoginStep('demo')">Coba demo 1 hari gratis</button>`;
     } else _gagalGoogle(e, err);
@@ -2409,7 +2409,7 @@ window.submitAuthPage = async () => {
     // onAuth listener yang memindahkan ke home (kalau akun terdaftar & aktif)
     // atau kembali ke halaman login dengan pesan (kalau akun ditolak).
   } catch(e){
-    console.error("Auth error:", e);
+    console.error("Auth error:", e); try { FB.catatDiag && FB.catatDiag("gagal: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {}
     // Kasus khusus: akun tercipta di Auth tapi siswa doc gagal — kasih panduan
     // konkret alih-alih error cryptic.
     if (e.code === "siswa-doc-create-blocked"){

@@ -331,7 +331,12 @@ export function onAuth(cb) {
   onReadyCallbacks.push(cb);
 }
 
+const _DIAG = [];
+function _diag(t) { try { _DIAG.push(new Date().toLocaleTimeString("id-ID") + " " + t); while (_DIAG.length > 8) _DIAG.shift(); sessionStorage.setItem("shirose-diag", JSON.stringify(_DIAG)); } catch (_) {} }
+export function diagTeks() { try { const r = JSON.parse(sessionStorage.getItem("shirose-diag") || "[]"); return r.concat(_DIAG.filter(x => r.indexOf(x) < 0)).slice(-8).join("\n"); } catch (_) { return _DIAG.join("\n"); } }
+export function catatDiag(t) { _diag(t); }
 async function _prosesAuthUser(u) {
+  _diag("auth: " + (u ? (u.email || u.uid) : "keluar"));
   currentUser = u;
   if (!u) { currentSiswaDoc = null; onReadyCallbacks.forEach(c => c(u, null)); return; }
   // Cepat: kalau profil terakhir tersimpan di perangkat, tampilkan langsung (tanpa menunggu Firestore),
@@ -351,6 +356,7 @@ async function _prosesAuthUser(u) {
     return;
   }
   await ensureSiswaDoc(u);
+  _diag("profil: " + lastSiswaDocStatus + (lastSiswaDocError ? " (" + (lastSiswaDocError.code || lastSiswaDocError.message) + ")" : "") + (currentSiswaDoc ? " kelas=" + (currentSiswaDoc.kelas || "-") + " status=" + akunStatus(currentSiswaDoc) : ""));
   _jadwalDemoHabis();
   // Pendaftaran ditutup: akun tanpa profil / dinonaktifkan langsung dikeluarkan
   // (Firestore Rules juga menolak akses datanya).
