@@ -129,6 +129,7 @@ TB = {
 }
 
 _t=TB[7][0]; TB[7][0:1]=[T("Tabel utama partikel (1/2)",_t["h"],_t["r"][:11]),T("Tabel utama partikel (2/2)",_t["h"],_t["r"][11:])]
+from extra_tables import XT
 # ---------- komponen HTML ----------
 def pola_html(t):
     t = re.sub(r"^\s+|\s+$", "", t)
@@ -143,7 +144,7 @@ def tabel_html(tb):
 def card_html(o):
     i = o["i"]; x = ALL[i]; star = i >= 208
     rum = "".join(f"<div>▸ {rb(r)}</div>" for r in x.get("rumus", []) if r)
-    tl = [tabel_html(t) for t in (TB[i - 208] if star else x.get("tabel", []))]
+    tl = [tabel_html(t) for t in ((TB[i - 208] if star else x.get("tabel", [])) + XT.get(o["n"], []))]
     exs = "".join(f'<div class="s"><span class="e">{k+1}</span><div><div class="jp">{rb(j)}</div><div class="id">{_esc(d)}</div></div></div>' for k, (j, d) in enumerate(EX[o["n"]]))
     note = f'<div class="note">{rb(x["note"])}</div>' if x.get("note") and not star else ""
     head = (f'<div class="ch"><span class="no">{o["n"]}</span><div class="pt">{pola_html(x["pola"])}</div>'
@@ -152,7 +153,7 @@ def card_html(o):
             f'{"<div class=rm>"+rum+"</div>" if rum else ""}')
     exh = f'<div class="ex">{exs}</div>'
     cls = "card star" if star else "card"
-    if not star or len(tl) <= 1:
+    if len(tl) <= 1:
         return [f'<div class="{cls}" data-n="{o["n"]}">{head}{"".join(tl)}{note}{exh}</div>']
     parts = [f'<div class="{cls}" data-n="{o["n"]}">{head}{tl[0]}</div>']
     for t in tl[1:-1]: parts.append(f'<div class="{cls}">{t}</div>')
