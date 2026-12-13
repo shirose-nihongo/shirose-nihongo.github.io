@@ -11,7 +11,7 @@ XT = {
     ["When", "いつ", "kapan", "いつ日本に来ましたか。", "去年の四月です。"],
     ["Why", "どうして／なぜ／なんで", "kenapa", "どうして遅れましたか。", "電車が止まったからです。"],
     ["How", "どう／どうやって／いかが", "bagaimana", "駅へどうやって行きますか。", "バスで行きます。"]],
-    "どうして＝netral; なぜ＝formal／tulisan; なんで＝santai (hindari ke atasan); いかが＝sopan dari どう."),
+    "どうして (netral)、なぜ (formal／tulisan)、なんで (santai, hindari ke atasan)、いかが (sopan dari どう)."),
   T("Kata tanya pilihan & jenis", ["Kata tanya", "Arti", "Cara pakai", "Contoh"], [
     ["どれ", "yang mana (≥3 pilihan)", "berdiri sendiri", "どれがいいですか。"],
     ["どの＋KB", "KB yang mana", "diikuti kata benda", "どの本ですか。"],

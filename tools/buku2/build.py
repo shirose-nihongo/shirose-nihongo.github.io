@@ -130,6 +130,21 @@ TB = {
 
 _t=TB[7][0]; TB[7][0:1]=[T("Tabel utama partikel (1/2)",_t["h"],_t["r"][:11]),T("Tabel utama partikel (2/2)",_t["h"],_t["r"][11:])]
 from extra_tables import XT
+PJ={8:'Kata tanya 5W+1H: apa, siapa, di mana, kapan, kenapa, bagaimana. Di akhir kalimat tambah か (ですか). Kata tanya yang jadi subjek memakai が (だれが来ましたか). Selain itu ada kata tanya pilihan, jumlah, dan pola 何か／何も／何でも (lihat rumus di bawah).'}; AR={8:'apa / siapa / di mana / kapan / kenapa / bagaimana?'}
+LINES={
+8:["Pilihan: どれ (yang mana, ≥3)／どの＋KB／どちら (2 pilihan)／どんな＋KB (seperti apa)",
+   "Jumlah: いくつ (benda／umur)・いくら (harga)・何人・何歳 (おいくつ)・何時・何曜日・何回・どのくらい (lama／jarak)",
+   "＋か = \"sesuatu\": 何か食べます／だれか来ます／どこか行きます",
+   "＋も～ない = \"tidak … pun\": 何も食べません／だれも来ません／どこにも行きません",
+   "＋でも = \"… saja\": 何でもいいです／だれでもいいです／いつでもいいです",
+   "Sopan: だれ→どなた／どこ→どちら／何歳→おいくつ／どう→いかが"],
+20:["曜日: 日(にち)月(げつ)火(か)水(すい)木(もく)金(きん)土(ど)＋曜日",
+    "Tanggal khusus: 1日 ついたち・2日 ふつか・3日 みっか・4日 よっか・5日 いつか・6日 むいか・7日 なのか・8日 ようか・9日 ここのか・10日 とおか・14日 じゅうよっか・20日 はつか・24日 にじゅうよっか"],
+61:["い-adj: い→く＋なります（寒くなりました）／な-adj: な→に＋なります（静かになりました）／KB＋に＋なります（春になりました）",
+    "なる = berubah sendiri; する = mengubah（部屋を大きくします）"],
+117:["Langkah: 書く → 書かない → 書かなければ → 書かなければなりません／いけません",
+     "Santai: 書かなきゃ／書かなくちゃ。Lawan: 書かなくてもいいです (tidak perlu)"]}
+KEEP={8:1,9:1,20:0,26:1,61:0,117:0}; REPL={8}
 # ---------- komponen HTML ----------
 def pola_html(t):
     t = re.sub(r"^\s+|\s+$", "", t)
@@ -143,17 +158,22 @@ def tabel_html(tb):
 
 def card_html(o):
     i = o["i"]; x = ALL[i]; star = i >= 208
-    rum = "".join(f"<div>▸ {rb(r)}</div>" for r in x.get("rumus", []) if r)
-    tl = [tabel_html(t) for t in ((TB[i - 208] if star else x.get("tabel", [])) + XT.get(o["n"], []))]
+    base = (TB[i - 208] if star else x.get("tabel", []))
+    xs = XT.get(o["n"], []); keep = KEEP.get(o["n"], len(xs))
+    if o["n"] in REPL: base = []
+    rl = list(x.get("rumus", []))
+    rl += LINES.get(o["n"], [])
+    rum = "".join(f"<div>▸ {rb(r)}</div>" for r in rl if r)
+    tl = [tabel_html(t) for t in (base + xs[:keep])]
     exs = "".join(f'<div class="s"><span class="e">{k+1}</span><div><div class="jp">{rb(j)}</div><div class="id">{_esc(d)}</div></div></div>' for k, (j, d) in enumerate(EX[o["n"]]))
     note = f'<div class="note">{rb(x["note"])}</div>' if x.get("note") and not star else ""
     head = (f'<div class="ch"><span class="no">{o["n"]}</span><div class="pt">{pola_html(x["pola"])}</div>'
             f'{"<span class=kons>KONSEP DASAR</span>" if star else ""}</div>'
-            f'<div class="ar">{_esc(x["arti"])}</div><p class="pn">{_esc(x["penjelasan"])}</p>'
+            f'<div class="ar">{_esc(AR.get(o["n"], x["arti"]))}</div><p class="pn">{_esc(PJ.get(o["n"], x["penjelasan"]))}</p>'
             f'{"<div class=rm>"+rum+"</div>" if rum else ""}')
     exh = f'<div class="ex">{exs}</div>'
     cls = "card star" if star else "card"
-    if len(tl) <= 1:
+    if len(tl) <= 1 and o["n"] != 8:
         return [f'<div class="{cls}" data-n="{o["n"]}">{head}{"".join(tl)}{note}{exh}</div>']
     parts = [f'<div class="{cls}" data-n="{o["n"]}">{head}{tl[0]}</div>']
     for t in tl[1:-1]: parts.append(f'<div class="{cls}">{t}</div>')
