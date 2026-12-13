@@ -1,0 +1,366 @@
+{
+ "v": 1,
+ "catatan": "Pilot subbab 1.1: 14 contoh per pola, 1 per bab (konteks bab 1-14).",
+ "pola": [
+  {
+   "pola": "KB1 は KB2 です",
+   "arti": "Saya KB / KB1 adalah KB2",
+   "contoh": [
+    {
+     "bab": 1,
+     "tema": "Keseharian awal",
+     "jp": "私[わたし]は インドネシア人[じん]です。",
+     "id": "Saya orang Indonesia."
+    },
+    {
+     "bab": 2,
+     "tema": "Waktu & angka",
+     "jp": "今日[きょう]は 月曜日[げつようび]です。",
+     "id": "Hari ini hari Senin."
+    },
+    {
+     "bab": 3,
+     "tema": "Rumah, benda sehari-hari & kendaraan",
+     "jp": "冷蔵庫[れいぞうこ]は 家電[かでん]です。",
+     "id": "Kulkas adalah barang elektronik rumah tangga."
+    },
+    {
+     "bab": 4,
+     "tema": "Pakaian & warna",
+     "jp": "ジーンズは ズボンです。",
+     "id": "Jeans adalah celana panjang."
+    },
+    {
+     "bab": 5,
+     "tema": "Makanan & minuman",
+     "jp": "てんぷらは 日本料理[にほんりょうり]です。",
+     "id": "Tempura adalah masakan Jepang."
+    },
+    {
+     "bab": 6,
+     "tema": "Sekolah & belajar",
+     "jp": "ケンさんは 学生[がくせい]です。",
+     "id": "Ken adalah pelajar."
+    },
+    {
+     "bab": 7,
+     "tema": "Hobi, media, festival & wisata",
+     "jp": "カラオケは 趣味[しゅみ]です。",
+     "id": "Karaoke adalah hobi saya."
+    },
+    {
+     "bab": 8,
+     "tema": "Belanja sehari-hari",
+     "jp": "スーパーは 店[みせ]です。",
+     "id": "Supermarket adalah toko."
+    },
+    {
+     "bab": 9,
+     "tema": "Alam, hewan & musim",
+     "jp": "ねこは 動物[どうぶつ]です。",
+     "id": "Kucing adalah hewan."
+    },
+    {
+     "bab": 10,
+     "tema": "Tubuh & kesehatan",
+     "jp": "高橋[たかはし]さんは 看護師[かんごし]です。",
+     "id": "Bu/Pak Takahashi adalah perawat."
+    },
+    {
+     "bab": 11,
+     "tema": "Perasaan & hubungan",
+     "jp": "サラさんは 友[とも]だちです。",
+     "id": "Sara adalah teman."
+    },
+    {
+     "bab": 12,
+     "tema": "Kota, jalan & negara",
+     "jp": "ベトナムは 国[くに]です。",
+     "id": "Vietnam adalah sebuah negara."
+    },
+    {
+     "bab": 13,
+     "tema": "Dunia kerja",
+     "jp": "リンさんは 技能実習生[ぎのうじっしゅうせい]です。",
+     "id": "Lin adalah peserta magang teknis."
+    },
+    {
+     "bab": 14,
+     "tema": "Dokumen, gaji & sewa",
+     "jp": "在留[ざいりゅう]カードは 身分証[みぶんしょう]です。",
+     "id": "Kartu residen adalah tanda pengenal."
+    }
+   ]
+  },
+  {
+   "pola": "KB は 何ですか？",
+   "arti": "KB-nya apa?",
+   "contoh": [
+    {
+     "bab": 1,
+     "tema": "Keseharian awal",
+     "jp": "お名前[なまえ]は 何[なん]ですか。",
+     "id": "Namanya siapa? (lit. apa)"
+    },
+    {
+     "bab": 2,
+     "tema": "Waktu & angka",
+     "jp": "今日[きょう]は 何曜日[なんようび]ですか。",
+     "id": "Hari ini hari apa?"
+    },
+    {
+     "bab": 3,
+     "tema": "Rumah, benda sehari-hari & kendaraan",
+     "jp": "部屋[へや]は 何号室[なんごうしつ]ですか。",
+     "id": "Kamarnya nomor berapa?"
+    },
+    {
+     "bab": 4,
+     "tema": "Pakaian & warna",
+     "jp": "シャツは 何色[なにいろ]ですか。",
+     "id": "Kemejanya warna apa?"
+    },
+    {
+     "bab": 5,
+     "tema": "Makanan & minuman",
+     "jp": "晩[ばん]ご飯[はん]は 何ですか。",
+     "id": "Makan malamnya apa?"
+    },
+    {
+     "bab": 6,
+     "tema": "Sekolah & belajar",
+     "jp": "宿題[しゅくだい]は 何ですか。",
+     "id": "PR-nya apa?"
+    },
+    {
+     "bab": 7,
+     "tema": "Hobi, media, festival & wisata",
+     "jp": "趣味[しゅみ]は 何ですか。",
+     "id": "Hobinya apa?"
+    },
+    {
+     "bab": 8,
+     "tema": "Belanja sehari-hari",
+     "jp": "合計[ごうけい]は 何円[なんえん]ですか。",
+     "id": "Totalnya berapa yen?"
+    },
+    {
+     "bab": 9,
+     "tema": "Alam, hewan & musim",
+     "jp": "春[はる]は 何月[なんがつ]ですか。",
+     "id": "Musim semi itu bulan apa?"
+    },
+    {
+     "bab": 10,
+     "tema": "Tubuh & kesehatan",
+     "jp": "体温[たいおん]は 何度[なんど]ですか。",
+     "id": "Suhu badannya berapa derajat?"
+    },
+    {
+     "bab": 11,
+     "tema": "Perasaan & hubungan",
+     "jp": "ケンさんは 何人[なにじん]ですか。",
+     "id": "Ken orang mana?"
+    },
+    {
+     "bab": 12,
+     "tema": "Kota, jalan & negara",
+     "jp": "次[つぎ]は 何駅[なにえき]ですか。",
+     "id": "Berikutnya stasiun apa?"
+    },
+    {
+     "bab": 13,
+     "tema": "Dunia kerja",
+     "jp": "仕事[しごと]は 何ですか。",
+     "id": "Pekerjaannya apa?"
+    },
+    {
+     "bab": 14,
+     "tema": "Dokumen, gaji & sewa",
+     "jp": "給料日[きゅうりょうび]は 何日[なんにち]ですか。",
+     "id": "Hari gajian tanggal berapa?"
+    }
+   ]
+  },
+  {
+   "pola": "KB は？",
+   "arti": "Kalau KB?",
+   "contoh": [
+    {
+     "bab": 1,
+     "tema": "Keseharian awal",
+     "jp": "A：私[わたし]は インドネシア人です。B：ケンさんは？",
+     "id": "A: Saya orang Indonesia. B: Kalau Ken?"
+    },
+    {
+     "bab": 2,
+     "tema": "Waktu & angka",
+     "jp": "A：今日[きょう]は 月曜日[げつようび]です。B：明日[あした]は？",
+     "id": "A: Hari ini Senin. B: Kalau besok?"
+    },
+    {
+     "bab": 3,
+     "tema": "Rumah, benda sehari-hari & kendaraan",
+     "jp": "A：テレビは 家電[かでん]です。B：パソコンは？",
+     "id": "A: TV adalah barang elektronik. B: Kalau komputer?"
+    },
+    {
+     "bab": 4,
+     "tema": "Pakaian & warna",
+     "jp": "A：シャツは 服[ふく]です。B：くつは？",
+     "id": "A: Kemeja adalah pakaian. B: Kalau sepatu?"
+    },
+    {
+     "bab": 5,
+     "tema": "Makanan & minuman",
+     "jp": "A：私は ラーメンです。B：ケンさんは？",
+     "id": "A: Saya ramen. B: Kalau Ken?"
+    },
+    {
+     "bab": 6,
+     "tema": "Sekolah & belajar",
+     "jp": "A：私は 学生[がくせい]です。B：先生[せんせい]は？",
+     "id": "A: Saya pelajar. B: Kalau guru?"
+    },
+    {
+     "bab": 7,
+     "tema": "Hobi, media, festival & wisata",
+     "jp": "A：サッカーは スポーツです。B：ゲームは？",
+     "id": "A: Sepak bola itu olahraga. B: Kalau game?"
+    },
+    {
+     "bab": 8,
+     "tema": "Belanja sehari-hari",
+     "jp": "A：コンビニは 店[みせ]です。B：銀行[ぎんこう]は？",
+     "id": "A: Minimarket itu toko. B: Kalau bank?"
+    },
+    {
+     "bab": 9,
+     "tema": "Alam, hewan & musim",
+     "jp": "A：犬[いぬ]は 動物[どうぶつ]です。B：花[はな]は？",
+     "id": "A: Anjing itu hewan. B: Kalau bunga?"
+    },
+    {
+     "bab": 10,
+     "tema": "Tubuh & kesehatan",
+     "jp": "A：山本[やまもと]さんは 看護師[かんごし]です。B：ケンさんは？",
+     "id": "A: Pak/Bu Yamamoto perawat. B: Kalau Ken?"
+    },
+    {
+     "bab": 11,
+     "tema": "Perasaan & hubungan",
+     "jp": "A：ケンさんは 友[とも]だちです。B：サラさんは？",
+     "id": "A: Ken adalah teman. B: Kalau Sara?"
+    },
+    {
+     "bab": 12,
+     "tema": "Kota, jalan & negara",
+     "jp": "A：日本[にほん]は 国[くに]です。B：東京[とうきょう]は？",
+     "id": "A: Jepang adalah negara. B: Kalau Tokyo?"
+    },
+    {
+     "bab": 13,
+     "tema": "Dunia kerja",
+     "jp": "A：私は 作業員[さぎょういん]です。B：リンさんは？",
+     "id": "A: Saya pekerja lapangan. B: Kalau Lin?"
+    },
+    {
+     "bab": 14,
+     "tema": "Dokumen, gaji & sewa",
+     "jp": "A：パスポートは 書類[しょるい]です。B：在留[ざいりゅう]カードは？",
+     "id": "A: Paspor adalah dokumen. B: Kalau kartu residen?"
+    }
+   ]
+  },
+  {
+   "pola": "Kalimat か？",
+   "arti": "Kalimat tanya ...?",
+   "contoh": [
+    {
+     "bab": 1,
+     "tema": "Keseharian awal",
+     "jp": "あなたは インドネシア人[じん]ですか。",
+     "id": "Apakah Anda orang Indonesia?"
+    },
+    {
+     "bab": 2,
+     "tema": "Waktu & angka",
+     "jp": "今日[きょう]は 日曜日[にちようび]ですか。",
+     "id": "Apakah hari ini hari Minggu?"
+    },
+    {
+     "bab": 3,
+     "tema": "Rumah, benda sehari-hari & kendaraan",
+     "jp": "洗濯機[せんたくき]は 家電[かでん]ですか。",
+     "id": "Apakah mesin cuci itu barang elektronik?"
+    },
+    {
+     "bab": 4,
+     "tema": "Pakaian & warna",
+     "jp": "ジーンズは ズボンですか。",
+     "id": "Apakah jeans itu celana panjang?"
+    },
+    {
+     "bab": 5,
+     "tema": "Makanan & minuman",
+     "jp": "お茶[ちゃ]は 飲[の]み物[もの]ですか。",
+     "id": "Apakah teh itu minuman?"
+    },
+    {
+     "bab": 6,
+     "tema": "Sekolah & belajar",
+     "jp": "田中[たなか]さんは 先生[せんせい]ですか。",
+     "id": "Apakah Pak/Bu Tanaka seorang guru?"
+    },
+    {
+     "bab": 7,
+     "tema": "Hobi, media, festival & wisata",
+     "jp": "サッカーは スポーツですか。",
+     "id": "Apakah sepak bola itu olahraga?"
+    },
+    {
+     "bab": 8,
+     "tema": "Belanja sehari-hari",
+     "jp": "コンビニは 店[みせ]ですか。",
+     "id": "Apakah minimarket itu toko?"
+    },
+    {
+     "bab": 9,
+     "tema": "Alam, hewan & musim",
+     "jp": "犬[いぬ]は 動物[どうぶつ]ですか。",
+     "id": "Apakah anjing itu hewan?"
+    },
+    {
+     "bab": 10,
+     "tema": "Tubuh & kesehatan",
+     "jp": "山本[やまもと]さんは 医者[いしゃ]ですか。",
+     "id": "Apakah Pak/Bu Yamamoto dokter?"
+    },
+    {
+     "bab": 11,
+     "tema": "Perasaan & hubungan",
+     "jp": "ケンさんは 友[とも]だちですか。",
+     "id": "Apakah Ken itu temanmu?"
+    },
+    {
+     "bab": 12,
+     "tema": "Kota, jalan & negara",
+     "jp": "東京[とうきょう]は 町[まち]ですか。",
+     "id": "Apakah Tokyo itu sebuah kota?"
+    },
+    {
+     "bab": 13,
+     "tema": "Dunia kerja",
+     "jp": "あなたは 作業員[さぎょういん]ですか。",
+     "id": "Apakah Anda pekerja lapangan?"
+    },
+    {
+     "bab": 14,
+     "tema": "Dokumen, gaji & sewa",
+     "jp": "パスポートは 書類[しょるい]ですか。",
+     "id": "Apakah paspor itu dokumen?"
+    }
+   ]
+  }
+ ]
+}
