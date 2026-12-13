@@ -140,18 +140,18 @@ html[data-theme="mono"] body{background:linear-gradient(to bottom,var(--navy-4),
 .th-menu button.lock{opacity:.55}.th-lk{margin-left:auto;font-size:11px;color:var(--gray)}
 
 /* Putih (bawaan): web biasa — putih + hitam, minimalis. */
-html[data-theme="putih"]{--navy:#d2d5d9;--navy-2:#c9cdd2;--navy-3:#c0c4ca;--navy-4:#dcdfe3;--pink:#111111;--pink-light:#333333;--pink-dark:#000000;--purple:#444444;--gold:#8a6d00;--cyan:#0b7285;--white:#111111;--off:#111111;--gray:#555555;--gray-dim:#8a8a8a;--border:#dddddd;--border-light:#c8c8c8;--shadow-glow:0 0 0 rgba(0,0,0,0)}
-html[data-theme="putih"] body{background:#d2d5d9;color:#111}
-html[data-theme="putih"] .topbar{background:rgba(222,225,229,.96);border-bottom:1px solid #e3e3e3}
-html[data-theme="putih"] .orbit-node,html[data-theme="putih"] .side-node{background:#e3e5e8;color:#111;border:2px solid #111;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+html[data-theme="putih"]{--navy:#b3b7bd;--navy-2:#a9adb4;--navy-3:#9fa3aa;--navy-4:#bec2c8;--pink:#111111;--pink-light:#333333;--pink-dark:#000000;--purple:#444444;--gold:#8a6d00;--cyan:#0b7285;--white:#111111;--off:#111111;--gray:#555555;--gray-dim:#8a8a8a;--border:#dddddd;--border-light:#c8c8c8;--shadow-glow:0 0 0 rgba(0,0,0,0)}
+html[data-theme="putih"] body{background:#b3b7bd;color:#111}
+html[data-theme="putih"] .topbar{background:rgba(190,194,200,.97);border-bottom:1px solid #e3e3e3}
+html[data-theme="putih"] .orbit-node,html[data-theme="putih"] .side-node{background:#c6cacf;color:#111;border:2px solid #111;box-shadow:0 3px 12px rgba(0,0,0,.12)}
 html[data-theme="putih"] .orbit-node:hover,html[data-theme="putih"] .side-node:hover{border-color:#000;box-shadow:0 6px 18px rgba(0,0,0,.22);filter:none}
-html[data-theme="putih"] .btn:not(.ghost):not(.gold){background:#111;color:#e3e5e8;border-color:#111}
-html[data-theme="putih"] .btn.ghost{color:#111;border-color:#bdbdbd;background:#e3e5e8}
-html[data-theme="putih"] .panel,html[data-theme="putih"] .hub-card,html[data-theme="putih"] .materi-item,html[data-theme="putih"] .jlpt-card,html[data-theme="putih"] .modal-box{background:#e3e5e8;color:#111;border:1px solid #ddd;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-html[data-theme="putih"] .chip{background:#d8dbdf;color:#111;border-color:#ddd}
-html[data-theme="putih"] input,html[data-theme="putih"] select,html[data-theme="putih"] textarea{background:#e3e5e8;color:#111;border-color:#c8c8c8}
-html[data-theme="putih"] .th-menu{background:#e3e5e8;border-color:#ccc}
-html[data-theme="putih"] .th-menu button{color:#111}html[data-theme="putih"] .th-menu button:hover,html[data-theme="putih"] .th-menu button.on{background:#cfd2d6}
+html[data-theme="putih"] .btn:not(.ghost):not(.gold){background:#111;color:#c6cacf;border-color:#111}
+html[data-theme="putih"] .btn.ghost{color:#111;border-color:#bdbdbd;background:#c6cacf}
+html[data-theme="putih"] .panel,html[data-theme="putih"] .hub-card,html[data-theme="putih"] .materi-item,html[data-theme="putih"] .jlpt-card,html[data-theme="putih"] .modal-box{background:#c6cacf;color:#111;border:1px solid #ddd;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+html[data-theme="putih"] .chip{background:#aeb2b9;color:#111;border-color:#ddd}
+html[data-theme="putih"] input,html[data-theme="putih"] select,html[data-theme="putih"] textarea{background:#c6cacf;color:#111;border-color:#c8c8c8}
+html[data-theme="putih"] .th-menu{background:#c6cacf;border-color:#ccc}
+html[data-theme="putih"] .th-menu button{color:#111}html[data-theme="putih"] .th-menu button:hover,html[data-theme="putih"] .th-menu button.on{background:#a3a7ae}
 
 /* IG & TikTok selalu terlihat di topbar (footer sosmed sering tertutup konten) */
 .tb-sm{display:inline-flex;gap:6px;align-items:center;margin-right:4px}
@@ -187,12 +187,12 @@ html[data-theme="putih"] .fn-menu .fn-s{color:#111}
 @media (max-width:520px){.fn-menu{position:fixed;left:8px;right:8px;top:60px;min-width:0}}
 
 /* Tema Putih: kartu hafalan terang (sebelumnya latar gelap + teks hitam → tak terbaca) */
-html[data-theme="putih"] .flash-card{background:#e3e5e8;border-color:#cfcfcf;box-shadow:0 8px 28px rgba(0,0,0,.12)}
-html[data-theme="putih"] .flash-card .reading{background:#d4d7db;color:#111}
+html[data-theme="putih"] .flash-card{background:#c6cacf;border-color:#cfcfcf;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+html[data-theme="putih"] .flash-card .reading{background:#aaaeb5;color:#111}
 html[data-theme="putih"] .flash-card .front{color:#111}
 html[data-theme="putih"] .flash-card .contoh{background:rgba(0,0,0,.04);color:#333}
 html[data-theme="putih"] .flash-card .tap-hint{color:#666}
-html[data-theme="putih"] .flash-card .no-pill{background:#d4d7db;color:#111}
+html[data-theme="putih"] .flash-card .no-pill{background:#aaaeb5;color:#111}
 html[data-theme="putih"] .flash-card .fungsi,html[data-theme="putih"] .flash-card .jpname{color:#222}
 /* logo: daun ikut warna tema untuk tema monokrom */
 html[data-theme="mono"]{--logo-leaf:var(--gray)}
@@ -206,16 +206,16 @@ html[data-theme="putih"] body{color:#000}
 
 /* Footer sosmed untuk Mono & Putih */
 html[data-theme="mono"]{--sm-a:#fff;--sm-b:#bdbdbd;--sm-l:#fff;--sm-bg1:#1c1c1c;--sm-bg2:#050505;--sm-rgb:255,255,255}
-html[data-theme="putih"]{--sm-a:#111;--sm-b:#444;--sm-l:#111;--sm-bg1:#e3e5e8;--sm-bg2:#d2d5d9;--sm-rgb:0,0,0}
+html[data-theme="putih"]{--sm-a:#111;--sm-b:#444;--sm-l:#111;--sm-bg1:#c6cacf;--sm-bg2:#b3b7bd;--sm-rgb:0,0,0}
 html[data-theme="mono"] .sosmed a svg,html[data-theme="mono"] .sosmed .sm-tt svg{fill:#000}
 
 /* Putih: footer sosmed terang, teks & ikon hitam */
-html[data-theme="putih"] .sosmed{background:#e3e5e8;border:1px solid #d8d8d8;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+html[data-theme="putih"] .sosmed{background:#c6cacf;border:1px solid #d8d8d8;box-shadow:0 6px 24px rgba(0,0,0,.08)}
 html[data-theme="putih"] .sosmed::before{display:none}
-html[data-theme="putih"] .sosmed::after{background:#e3e5e8}
+html[data-theme="putih"] .sosmed::after{background:#c6cacf}
 html[data-theme="putih"] .sosmed .sm-lead,html[data-theme="putih"] .sosmed .sm-id{color:#111}
-html[data-theme="putih"] .sosmed a{background:#e3e5e8;color:#111;border:1px solid #111;box-shadow:none}
-html[data-theme="putih"] .sosmed a:hover,html[data-theme="putih"] .sosmed a:focus-visible{background:#d4d7db;border-color:#000;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg,html[data-theme="putih"] .sosmed a:hover svg{background:#111;fill:#e3e5e8;box-shadow:none}
+html[data-theme="putih"] .sosmed a{background:#c6cacf;color:#111;border:1px solid #111;box-shadow:none}
+html[data-theme="putih"] .sosmed a:hover,html[data-theme="putih"] .sosmed a:focus-visible{background:#aaaeb5;border-color:#000;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg,html[data-theme="putih"] .sosmed a:hover svg{background:#111;fill:#c6cacf;box-shadow:none}
 
-html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg,html[data-theme="putih"] .sosmed a:hover svg{fill:#e3e5e8!important;background:#111!important}
+html[data-theme="putih"] .sosmed a svg,html[data-theme="putih"] .sosmed .sm-tt svg,html[data-theme="putih"] .sosmed a:hover svg{fill:#c6cacf!important;background:#111!important}

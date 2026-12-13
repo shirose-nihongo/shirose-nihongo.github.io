@@ -24,10 +24,10 @@ service cloud.firestore {
     function profilPath(u){ return /databases/$(database)/documents/siswa/$(u); }
     function adaProfil()  { return signedIn() && exists(profilPath(me())); }
     function profil()     { return get(profilPath(me())).data; }
-    // Akun demo (kelas "demo"): demoSejak = epoch ms mulai; lewat 7 hari → ditolak semua.
+    // Akun demo (kelas "demo"): demoSejak = epoch ms mulai; lewat 1 hari → ditolak semua (akun tidak dihapus; aktif lagi dengan kode).
     function demoMasihAktif(){
       let t = profil().get('demoSejak', null);
-      return t == null || !(t is number) || request.time.toMillis() < t + 604800000;
+      return profil().get('kelas', '') != 'demo' || t == null || !(t is number) || request.time.toMillis() < t + 86400000;
     }
     // Membership siswa: memberSampai (epoch ms) lewat → semua akses ditolak (akun & progres tetap; aktif lagi dengan kode / diperpanjang guru).
     function memberMasihAktif(){
@@ -37,7 +37,7 @@ service cloud.firestore {
     function aktif()      { return adaProfil() && profil().get('status', 'aktif') != 'nonaktif' && demoMasihAktif() && memberMasihAktif(); }
     // ----- Kode unik membership (koleksi kode/{KODE}, dibuat guru, sekali pakai) -----
     function kodePath(k)  { return /databases/$(database)/documents/kode/$(k); }
-    function hariPaket(p) { return p == '1' ? 30 : (p == '3' ? 90 : 0); }
+    function hariPaket(p) { return p == '1' ? 30 : (p == '3' ? 90 : (p == '12' ? 365 : 0)); }
     // (Rules TIDAK punya math.max → pakai pembandingan manual.)
     function dasarWaktu(dasar) { return dasar > request.time.toMillis() ? dasar : request.time.toMillis(); }
     function sampaiSesuai(d, p, dasar) {
@@ -79,7 +79,7 @@ service cloud.firestore {
       let d = request.resource.data;
       let kd = d.get('kodeTerakhir', '');
       return signedIn() && me() == sid && adaProfil() && resource.data.get('role', 'student') == 'student'
-        && diubah().hasOnly(['memberPaket', 'memberSampai', 'kelas', 'status', 'kodeTerakhir', 'aksesLevel', 'aksesJft', 'aksesSsw', 'aksesSswBidang'])
+        && diubah().hasOnly(['memberPaket', 'memberSampai', 'kelas', 'status', 'kodeTerakhir', 'aksesLevel', 'aksesJft', 'aksesSsw', 'aksesSswBidang', 'demoSejak'])
         && kodeDipakaiSaya(kd)
         // akun yang dinonaktifkan guru tidak bisa membuka sendiri; hanya yang membership-nya memang sudah habis
         && (resource.data.get('status', 'aktif') != 'nonaktif' || (resource.data.get('memberSampai', null) is number && resource.data.memberSampai < request.time.toMillis()))
@@ -93,7 +93,6 @@ service cloud.firestore {
     function demoBaru(sid) {
       let d = request.resource.data;
       return signedIn() && me() == sid
-        && request.auth.token.email.matches('.*demo1234@gmail[.]com')
         && d.get('email', '') == request.auth.token.email
         && d.get('role', 'student') == 'student'
         && d.get('status', 'aktif') == 'aktif'
@@ -193,7 +192,7 @@ service cloud.firestore {
       allow create: if (isGuru() && request.resource.data.get('role', 'student') == 'student')
                     || (isAdmin() && request.resource.data.get('role', 'student') in ['student', 'guru'])
                     || (me() == sid && ownerEmail())
-                    // Klaim akun demo 7 hari (lihat demoBaru).
+                    // Klaim akun demo 1 hari (lihat demoBaru).
                     || demoBaru(sid)
                     // Daftar mandiri dengan kode unik membership (lihat daftarKode).
                     || daftarKode(sid);
@@ -254,7 +253,7 @@ service cloud.firestore {
     match /kode/{k} {
       allow get: if signedIn();                       // kode panjang & acak: tidak bisa ditebak; daftar kode hanya guru
       allow list: if isGuru();
-      allow create: if isGuru() && request.resource.data.paket in ['1', '3', 'permanen']
+      allow create: if isGuru() && request.resource.data.paket in ['1', '3', '12', 'permanen']
                     && request.resource.data.get('terpakai', true) == false;
       // Siswa menandai kode terpakai (sekali) bersamaan dengan membuat/memperpanjang profilnya.
       allow update: if isGuru() || (signedIn() && resource.data.terpakai == false

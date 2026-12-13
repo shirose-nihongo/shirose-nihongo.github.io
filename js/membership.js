@@ -279,7 +279,7 @@
     var o = el("div", "mb-opts");
     o.appendChild(optCell(nama, "1 Bulan", p.bulanan));
     o.appendChild(optCell(nama, "3 Bulan", tigaOf(p), tigaOf(p) !== undefined ? "⭐ REKOMENDASI" : ""));
-    o.appendChild(optCell(nama, "Lifetime", p.lifetime, hasPrice(p.lifetime) && !hasPrice(p.bulanan) ? "♾️ SEKALI BAYAR" : ""));
+    o.appendChild(optCell(nama, "1 Tahun", p.tahun, hasPrice(p.tahun) && !hasPrice(p.bulanan) ? "📆 12 BULAN" : ""));
     k.appendChild(o);
     return k;
   }
@@ -343,7 +343,7 @@
   }
   var N = M.catatan || {};
   var TABS = [
-    ["JLPT N5–N1", function () { return pamflet("PAMFLET HARGA", "JLPT N5–N1", "Pilih level atau paket bundling: 1 bulan, 3 bulan, atau lifetime.", M.jlpt, "", N.jlpt); }],
+    ["JLPT N5–N1", function () { return pamflet("PAMFLET HARGA", "JLPT N5–N1", "Pilih level atau paket bundling: 1 bulan, 3 bulan, atau 1 tahun.", M.jlpt, "", N.jlpt); }],
     ["JFT-Basic", function () { return pamflet("PAMFLET HARGA", "JFT-Basic", "Satu membership untuk seluruh materi JFT-Basic.", M.jft, "", N.jft); }],
     ["SSW 特定技能", function () { return pamfletSsw("PAMFLET HARGA", "SSW 特定技能", "Pilih kelompok, lalu bidangmu. Sudah termasuk bonus latihan Mensetsu.", M.ssw, "SSW – ", N.ssw); }]
   ];
@@ -355,7 +355,7 @@
     back.onclick = function () { closePricing(); };
     bar.appendChild(back); bar.appendChild(el("div", "mb-ttl", "Berlangganan Shirose Nihongo")); root.appendChild(bar);
     var wrap = el("div", "mb-wrap");
-    var pr = el("div", "mb-promo"); pr.innerHTML = "🔥 <b>Harga promo, jauh di bawah harga normal.</b> Pilih 1 bulan, <b>3 bulan</b> (lebih hemat per bulan), atau <b>Lifetime</b> sekali bayar. Harga promo bisa naik sewaktu-waktu."; wrap.appendChild(pr);
+    var pr = el("div", "mb-promo"); pr.innerHTML = "🔥 <b>Harga promo, jauh di bawah harga normal.</b> Pilih 1 bulan, <b>3 bulan</b> (lebih hemat per bulan), atau <b>1 Tahun</b> (12 bulan). Harga promo bisa naik sewaktu-waktu."; wrap.appendChild(pr);
     wrap.appendChild(el("p", "mb-lead", "Pilih kategori, pilih paket dan durasi, lalu ketuk Berlangganan Sekarang. Ketuk angka di tiap paket untuk melihat isinya. Pesanmu terisi otomatis di WhatsApp admin."));
     if (!waBase()) wrap.appendChild(el("div", "mb-off-note", "Nomor WhatsApp admin belum diisi (js/landing-config.js → langganan.url). Tombol berlangganan nonaktif sementara."));
     var tabs = el("div", "mb-tabs"); tabs.setAttribute("role", "tablist");
@@ -427,7 +427,7 @@
       var o = el("div", "mb-opts");
       o.appendChild(optCell(p.nama, "1 Bulan", p.bulanan));
       o.appendChild(optCell(p.nama, "3 Bulan", tigaOf(p), "⭐ REKOMENDASI"));
-      o.appendChild(optCell(p.nama, "Lifetime", p.lifetime));
+      o.appendChild(optCell(p.nama, "1 Tahun", p.tahun));
       k.appendChild(o);
       var more = el("button", "mb-buy", "Lihat semua paket " + c[0]); more.type = "button"; more.style.background = "transparent"; more.style.border = "1.5px solid " + c[4]; more.setAttribute("data-open-pricing", String(c[3]));
       k.appendChild(more); grid.appendChild(k);

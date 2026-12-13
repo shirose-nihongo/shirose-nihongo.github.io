@@ -1,5 +1,5 @@
 /* ============================================================
-   SHIROSE NIHONGO — AKUN DEMO (batas 10% materi)
+   SHIROSE NIHONGO — AKUN DEMO (1 hari, akses penuh; pembatas 10% lama dimatikan lewat on() = false)
    Script klasik (bukan module) supaya bisa dipakai semua modul lewat window.DEMO.
 
    Aturan demo (siswa/{uid}.isDemo === true):
@@ -14,14 +14,16 @@
 (function () {
   const PCT = 0.1;
   const state = () => (window.__SHIROSE_STATE || {});
-  const on = () => { const s = state(); const k = s.siswa && String(s.siswa.kelas || "").trim().toLowerCase(); return !!(s.user && s.siswa && (s.siswa.isDemo === true || k === "demo") && (s.siswa.role || "student") === "student"); };
+  const active = () => { const s = state(); const k = s.siswa && String(s.siswa.kelas || "").trim().toLowerCase(); return !!(s.user && s.siswa && (s.siswa.isDemo === true || k === "demo") && (s.siswa.role || "student") === "student"); };
+  /* Demo 1 hari = akses PENUH (tanpa batas 10%). on() sengaja selalu false supaya semua pembatas lama nonaktif; active() = akun demo yang sedang dipakai. */
+  const on = () => false;
   const cap = (n) => Math.max(1, Math.ceil((Number(n) || 0) * PCT));
   const slice = (arr) => (on() && Array.isArray(arr)) ? arr.slice(0, cap(arr.length)) : arr;
   const MSG = "Fitur ini terkunci di akun Demo. Silakan hubungi admin untuk membeli akses penuh (WhatsApp), atau lihat daftar harga akses.";
   const ADMIN_WA = "https://wa.me/6285173269876";   // chat pribadi admin (bukan grup)
   const PAKET_DEFAULT = [
     { id: "bulanan",  label: "📅 Paket Bulanan",  teks: "Halo admin Shirose Nihongo, saya mau membeli Paket BULANAN. Mohon info harga dan cara pembayarannya." },
-    { id: "lifetime", label: "♾️ Paket Lifetime", teks: "Halo admin Shirose Nihongo, saya mau membeli Paket LIFETIME. Mohon info harga dan cara pembayarannya." }
+    { id: "tahun", label: "📆 Paket 1 Tahun", teks: "Halo admin Shirose Nihongo, saya mau membeli Paket 1 TAHUN. Mohon info harga dan cara pembayarannya." }
   ];
   const paketList = () => { const C = window.LANDING_CONFIG || {}; return (Array.isArray(C.paket) && C.paket.length) ? C.paket : PAKET_DEFAULT; };
   const adminUrl = () => { const C = window.LANDING_CONFIG || {}; return String((C.langganan && C.langganan.url) || ADMIN_WA).trim(); };
@@ -51,7 +53,7 @@
     const tiga = typeof it.tiga === "number" && it.tiga > 0 ? it.tiga : it.bulanan * k3;
     const row = (lbl, h, rek) => `<a class="demo-hg${rek ? " rek" : ""}" href="#" data-open-pricing="${i}"><span>${lbl}</span><b><s>${rp(coret(h))}</s> ${rp(h)}</b></a>`;
     return `<div class="demo-hgs"><div class="demo-hg-t">${esc(it.nama)}${mulai ? " · mulai dari" : ""}</div>` +
-      row("1 Bulan", it.bulanan) + row("⭐ 3 Bulan (Rekomendasi)", tiga, true) + (it.lifetime ? row("♾️ Lifetime", it.lifetime) : "") + `</div>`;
+      row("1 Bulan", it.bulanan) + row("⭐ 3 Bulan (Rekomendasi)", tiga, true) + (it.tahun ? row("📆 1 Tahun", it.tahun) : "") + `</div>`;
   };
   const ctaHtml = () => { const i = progIdx();
     return hargaRows(i) + `<div class="demo-cta"><a class="btn gold" href="#" data-open-pricing="${i}" style="font-size:16px;padding:12px 20px">💳 Berlangganan sekarang</a></div>`; };
@@ -81,14 +83,15 @@
   /** Pita DEMO tetap di atas halaman (dipanggil dari onAuth). */
   function bar() {
     let el = document.getElementById("demo-bar");
-    if (!on()) { if (el) el.remove(); return; }
+    if (!active()) { if (el) el.remove(); return; }
     if (!el) {
       el = document.createElement("div");
       el.id = "demo-bar";
       const app = document.getElementById("app");
       if (app && app.parentNode) app.parentNode.insertBefore(el, app); else document.body.prepend(el);
     }
-    el.innerHTML = `🎁 <b>MODE DEMO</b> · semua materi dibuka sebatas 10% — <span>hubungi admin untuk membeli akses penuh · <a href="#" data-open-pricing="${progIdx()}" rel="noopener" style="color:#fff;text-decoration:underline">lihat harga</a></span>`;
+    const sd = state().siswa || {}, t = Number(sd.demoSejak), sisa = t ? t + 86400000 - Date.now() : 0, jam = Math.max(0, Math.ceil(sisa / 3600000));
+    el.innerHTML = `🎁 <b>AKUN DEMO 1 HARI</b> · semua materi terbuka penuh${t ? ` · sisa ±${jam} jam` : ""} — <span>setelah itu terkunci sampai berlangganan · <a href="#" data-open-pricing="${progIdx()}" rel="noopener" style="color:#fff;text-decoration:underline">lihat harga</a></span>`;
   }
 
   // Gaya (disuntik sekali; tidak perlu mengubah file CSS lain).
@@ -110,5 +113,5 @@
     document.head.appendChild(st);
   }
 
-  window.DEMO = { PCT, on, cap, slice, MSG, lockToast, note, lockedPanel, bar, waUrl };
+  window.DEMO = { PCT, on, active, cap, slice, MSG, lockToast, note, lockedPanel, bar, waUrl };
 })();
