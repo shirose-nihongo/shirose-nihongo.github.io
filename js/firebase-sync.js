@@ -422,7 +422,7 @@ export async function loginGoogle() {
   let user = null;
   try {
     user = await _masukGoogle();
-    const ada = await getDoc(doc(db, "siswa", user.uid));
+    let ada; try { ada = await getDoc(doc(db, "siswa", user.uid)); } catch (e) { ada = { exists: () => true }; }   // rules menolak baca = jangan blokir; _prosesAuthUser yang memutuskan
     if (!ada.exists() && !_isOwnerEmail(String(user.email || "").toLowerCase())) {
       try { await user.delete(); } catch (_) { try { await signOut(auth); } catch (__) {} }
       const err = new Error("Akun Google ini belum terdaftar."); err.code = "belum-terdaftar"; throw err;
