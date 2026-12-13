@@ -471,21 +471,13 @@ export async function demoGoogle() {
 /** Demo 1 hari dengan email asli + password pilihan sendiri. */
 export async function demoEmail({ email, password, nama }) {
   email = String(email || "").trim().toLowerCase();
-  if (!_emailOk(email)) throw new Error("Email tidak valid.");
+  if (!_emailOk(email)) throw new Error("Username tidak valid.");
   if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
-  await _cekPerangkatDemo(email);
-  _demoCreating = true;
-  let user = null;
-  try {
-    try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
-    catch (e) {
-      if (e.code === "auth/email-already-in-use") { user = await _masukKalauAda(email, password); _demoCreating = false; await _prosesAuthUser(user); return true; }
-      throw e;
-    }
-    try { await _buatProfilDemo(user, nama); } catch (e) { try { await user.delete(); } catch (_) {} throw e; }
-  } finally { _demoCreating = false; }
-  await _prosesAuthUser(user);
-  _demoTandaTulis(email).catch(() => {});
+  // 1) akun dibuat di kelas "Akun <Bulan> <Tahun>" (terkunci); 2) otomatis pindah ke kelas "demo".
+  // Kalau langkah 2 gagal, akun tetap ada & bisa masuk: tombol "Mulai demo" ada di halaman kunci.
+  await buatAkunKosong({ email, password, nama });
+  try { await mulaiDemoSaya(); }
+  catch (e) { try { catatDiag("demo tidak mulai: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {} }
   return true;
 }
 /* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
@@ -516,7 +508,7 @@ export async function buatAkunKosong({ email, password, nama, google }) {
     const nm = String(nama || user.displayName || "").replace(/[<>"`]/g, "").trim().slice(0, 40) || em.split("@")[0];
     try {
       await setDoc(doc(db, "siswa", user.uid), {
-        ..._profilBaru(user.uid, em, nm, "Belum aktif", _SEMUA_TUTUP, "student"),
+        ..._profilBaru(user.uid, em, nm, kelasAkun(), _SEMUA_TUTUP, "student"),
         aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false, kosong: true, demoPakai: false, dibuatOleh: user.uid,
       });
     } catch (e) {
@@ -2183,6 +2175,7 @@ export async function hapusSiswa(uid) {
  * Rules menolak akses data kalau memberSampai lewat (tanpa read tambahan); akun & progres tetap utuh,
  * aktif lagi dengan kode baru atau diperpanjang guru. kode/{KODE}: dibuat guru, dipakai sekali. */
 const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+export const kelasAkun = (d) => { d = d || new Date(); return "Akun " + BULAN_ID[d.getMonth()] + " " + d.getFullYear(); };
 export const kelasMembership = (d) => { d = d || new Date(); return "Membership " + BULAN_ID[d.getMonth()] + " " + d.getFullYear(); };
 export const MEMBER_HARI = { "1": 30, "3": 90, "12": 365 };
 export const memberLabel = (p) => p === "permanen" ? "Permanen" : (p === "12" ? "1 Tahun" : (p === "3" ? "3 Bulan" : "1 Bulan"));
@@ -2331,14 +2324,21 @@ export async function mulaiDemo(uid) {
 }
 /** Dipanggil dashboard guru: beri tanggal mulai pada akun demo yang belum punya, hapus yang sudah lewat 7 hari. */
 export async function sapuDemoKadaluarsa(list) {
-  if (!userIsGuru()) return { dihapus: [], dimulai: 0 };
-  const dihapus = []; let dimulai = 0;
+  if (!userIsGuru()) return { dihapus: [], dimulai: 0, dipindah: [] };
+  const dipindah = []; let dimulai = 0;
   for (const s of list || []) {
     if (!isDemoKelas(s.kelas) || (s.role || "student") !== "student") continue;
     if (!Number(s.demoSejak)) { try { s.demoSejak = await mulaiDemo(s.uid); dimulai++; } catch (_) {} continue; }
-    if (demoSisaMs(s) <= 0) { try { await hapusSiswa(s.uid); dihapus.push(s.uid); } catch (e) { console.warn("sapuDemo gagal", s.uid, e && e.message); } }
+    if (demoSisaMs(s) <= 0) {
+      try {
+        const kelas = kelasAkun(new Date(Number(s.demoSejak)));
+        await updateDoc(doc(db, "siswa", s.uid), { kelas, kosong: true, demoPakai: true, demoSejak: deleteField(), aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false });
+        Object.assign(s, { kelas, kosong: true, demoPakai: true, demoSejak: null, aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false });
+        dipindah.push(s.uid);
+      } catch (e) { console.warn("sapuDemo gagal", s.uid, e && e.message); }
+    }
   }
-  return { dihapus, dimulai };
+  return { dihapus: [], dimulai, dipindah };
 }
 // Bulk-assign: put each uid into the given kelas (or "" to unassign).
 export async function assignSiswaKeKelas(uids, namaKelas) {
