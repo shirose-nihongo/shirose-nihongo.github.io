@@ -696,11 +696,21 @@ async function ensureSiswaDoc(u, extra = {}) {
   try {
     const snap = await getDoc(ref);
     if (!snap.exists() && !isOwner) {
-      // Pendaftaran ditutup: profil siswa HANYA dibuat oleh guru/moderator
-      // lewat teacher.html (buatAkunSiswa). Akun Auth tanpa profil = belum
-      // terdaftar → ditolak (lihat onAuth).
-      currentSiswaDoc = null;
-      lastSiswaDocStatus = "not_registered";
+      // Akun login ada tapi profilnya hilang (mis. terhapus sapuan demo lama): PULIHKAN otomatis sebagai
+      // akun kosong terkunci (kelas "Akun <Bulan> <Tahun>"), supaya siswa tidak buntu "belum terdaftar".
+      // Aturan Firestore (kosongBaru) mengizinkan pembuatan profil terkunci ini oleh pemiliknya sendiri.
+      try {
+        const em = String(u.email || "").toLowerCase();
+        const pf = { ..._profilBaru(u.uid, em, extra.nama || u.displayName || em.split("@")[0], kelasAkun(), _SEMUA_TUTUP, "student"), aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false, kosong: true, demoPakai: false, dibuatOleh: u.uid };
+        await setDoc(ref, pf);
+        const lk = { ...pf }; delete lk.created;
+        currentSiswaDoc = lk; lastSiswaDocStatus = "ok";
+        _diag("profil dipulihkan (akun kosong)");
+      } catch (pe) {
+        currentSiswaDoc = null;
+        lastSiswaDocStatus = "not_registered";
+        _diag("pulihkan profil gagal: " + (pe.code || pe.message));
+      }
       return;
     }
     if (!snap.exists()) {
