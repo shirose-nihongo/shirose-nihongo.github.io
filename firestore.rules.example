@@ -79,7 +79,7 @@ service cloud.firestore {
       let d = request.resource.data;
       let kd = d.get('kodeTerakhir', '');
       return signedIn() && me() == sid && adaProfil() && resource.data.get('role', 'student') == 'student'
-        && diubah().hasOnly(['memberPaket', 'memberSampai', 'kelas', 'status', 'kodeTerakhir', 'aksesLevel', 'aksesJft', 'aksesSsw', 'aksesSswBidang', 'demoSejak'])
+        && diubah().hasOnly(['memberPaket', 'memberSampai', 'kelas', 'status', 'kodeTerakhir', 'aksesLevel', 'aksesJft', 'aksesSsw', 'aksesSswBidang', 'demoSejak', 'kosong'])
         && kodeDipakaiSaya(kd)
         // akun yang dinonaktifkan guru tidak bisa membuka sendiri; hanya yang membership-nya memang sudah habis
         && (resource.data.get('status', 'aktif') != 'nonaktif' || (resource.data.get('memberSampai', null) is number && resource.data.memberSampai < request.time.toMillis()))
@@ -101,6 +101,30 @@ service cloud.firestore {
         && d.demoSejak >= request.time.toMillis() - 3600000
         && d.demoSejak <= request.time.toMillis() + 3600000
         && !d.keys().hasAny(['permissions']);
+    }
+    // Akun KOSONG: daftar tanpa kode & tanpa demo → semua akses tertutup; boleh mulai demo 1 hari sekali (mulaiDemoSaya).
+    function kosongBaru(sid) {
+      let d = request.resource.data;
+      return signedIn() && me() == sid
+        && d.get('email', '') == request.auth.token.email
+        && d.get('role', 'student') == 'student'
+        && d.get('status', 'aktif') == 'aktif'
+        && d.get('kosong', false) == true && d.get('demoPakai', false) == false
+        && d.get('aksesJft', false) == false && d.get('aksesSsw', false) == false
+        && !d.keys().hasAny(['permissions', 'demoSejak', 'memberPaket', 'memberSampai'])
+        && d.get('aksesLevel', {}).get('n5', false) == false && d.get('aksesLevel', {}).get('n4', false) == false
+        && d.get('aksesLevel', {}).get('n3', false) == false && d.get('aksesLevel', {}).get('n2', false) == false
+        && d.get('aksesLevel', {}).get('n1', false) == false
+        && teksAman(d.get('nama', ''), 60);
+    }
+    function mulaiDemoSaya(sid) {
+      let d = request.resource.data;
+      return signedIn() && me() == sid && adaProfil() && resource.data.get('role', 'student') == 'student'
+        && resource.data.get('kosong', false) == true && resource.data.get('demoPakai', false) == false
+        && diubah().hasOnly(['kosong', 'kelas', 'demoSejak', 'demoPakai', 'aksesLevel', 'aksesJft', 'aksesSsw'])
+        && d.get('kelas', '') == 'demo' && d.get('demoPakai', false) == true && d.get('kosong', true) == false
+        && d.get('demoSejak', null) is number
+        && d.demoSejak >= request.time.toMillis() - 3600000 && d.demoSejak <= request.time.toMillis() + 3600000;
     }
     function role()       { return profil().get('role', 'student'); }
     function isAdmin()    { return ownerEmail() || (aktif() && role() in ['admin', 'developer']); }
@@ -194,6 +218,7 @@ service cloud.firestore {
                     || (me() == sid && ownerEmail())
                     // Klaim akun demo 1 hari (lihat demoBaru).
                     || demoBaru(sid)
+                    || kosongBaru(sid)
                     // Daftar mandiri dengan kode unik membership (lihat daftarKode).
                     || daftarKode(sid);
 
@@ -205,6 +230,8 @@ service cloud.firestore {
              && (!diubah().hasAny(['karakter']) || karakterOk()))
           // Siswa: aktifkan / perpanjang membership dengan kode baru.
           || perpanjangKode(sid)
+          // Akun kosong: mulai demo 1 hari (sekali).
+          || mulaiDemoSaya(sid)
           // Moderator boleh memperbaiki profilnya sendiri.
           || (me() == sid && ownerEmail())
           // Guru: atur akses/kelas/status/nama siswa (bukan role, bukan akun guru lain).

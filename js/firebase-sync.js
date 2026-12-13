@@ -409,7 +409,7 @@ async function _buatProfilDemo(user, nama) {
   try {
     await setDoc(doc(db, "siswa", user.uid), {
       ..._profilBaru(user.uid, email, nm, "demo", { n5:true, n4:true, n3:true, n2:true, n1:true }, "student"),
-      aksesJft: true, aksesSsw: true, dibuatOleh: user.uid,
+      aksesJft: true, aksesSsw: true, dibuatOleh: user.uid, demoPakai: true, kosong: false,
     });
   } catch (e) {
     const err = new Error("Gagal menyimpan profil demo (" + (e.code || e.message) + "). Aturan Firestore untuk demo mungkin belum dipublikasikan.");
@@ -465,6 +465,77 @@ export async function demoEmail({ email, password, nama }) {
   } finally { _demoCreating = false; }
   await _demoTandaTulis(email);
   await _prosesAuthUser(user);
+  return true;
+}
+/* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
+/** "ok" | "demo" (aktif) | "demo_habis" (terkunci) | "kosong" (terkunci, belum pernah demo). */
+export function akunStatus(d) {
+  if (!d || (d.role || "student") !== "student") return "ok";
+  if (isDemoKelas(d.kelas)) { const s = demoSisaMs(d); return (s !== null && s <= 0) ? "demo_habis" : "demo"; }
+  if (d.kosong === true) return d.demoPakai === true ? "demo_habis" : "kosong";
+  return "ok";
+}
+const _SEMUA_TUTUP = { n5:false, n4:false, n3:false, n2:false, n1:false };
+export async function buatAkunKosong({ email, password, nama, google }) {
+  _demoCreating = true;
+  let user = null;
+  try {
+    if (google) {
+      user = await _masukGoogle();
+      const ada = await getDoc(doc(db, "siswa", user.uid));
+      if (ada.exists()) { _demoCreating = false; await _prosesAuthUser(user); return true; }   // sudah punya akun: cukup masuk
+    } else {
+      email = String(email || "").trim().toLowerCase();
+      if (!_emailOk(email)) throw new Error("Email tidak valid.");
+      if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
+      try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
+      catch (e) { if (e.code === "auth/email-already-in-use") throw new Error("Email ini sudah terdaftar. Pilih Masuk."); throw e; }
+    }
+    const em = String(user.email || email || "").toLowerCase();
+    const nm = String(nama || user.displayName || "").replace(/[<>"`]/g, "").trim().slice(0, 40) || em.split("@")[0];
+    try {
+      await setDoc(doc(db, "siswa", user.uid), {
+        ..._profilBaru(user.uid, em, nm, "Belum aktif", _SEMUA_TUTUP, "student"),
+        aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false, kosong: true, demoPakai: false, dibuatOleh: user.uid,
+      });
+    } catch (e) {
+      try { google ? await signOut(auth) : await user.delete(); } catch (_) {}
+      throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Aturan Firestore baru mungkin belum dipublikasikan.");
+    }
+  } finally { _demoCreating = false; }
+  await _prosesAuthUser(user);
+  return true;
+}
+/** Dari halaman kunci: mulai demo 1 hari (hanya sekali). */
+export async function mulaiDemoSaya() {
+  if (!currentUser || !currentSiswaDoc) throw new Error("Belum login");
+  if (akunStatus(currentSiswaDoc) !== "kosong") throw new Error("Demo sudah pernah dipakai. Silakan berlangganan.");
+  await _cekPerangkatDemo(String(currentUser.email || "").toLowerCase());
+  const upd = { kelas: "demo", demoSejak: Date.now(), demoPakai: true, kosong: false, aksesLevel: { n5:true, n4:true, n3:true, n2:true, n1:true }, aksesJft: true, aksesSsw: true };
+  await updateDoc(doc(db, "siswa", currentUser.uid), upd);
+  await _demoTandaTulis(String(currentUser.email || "").toLowerCase());
+  currentSiswaDoc = { ...currentSiswaDoc, ...upd };
+  _simpanCacheSiswa(currentUser.uid, currentSiswaDoc);
+  _jadwalDemoHabis();
+  onReadyCallbacks.forEach(c => c(currentUser, currentSiswaDoc));
+  return true;
+}
+/** Dari halaman kunci: aktifkan membership dengan kode (akun sudah login). */
+export async function aktifkanKodeSaya(kodeRaw) {
+  if (!currentUser) throw new Error("Belum login");
+  const uid = currentUser.uid;
+  const ps = await getDoc(doc(db, "siswa", uid)); if (!ps.exists()) throw new Error("Akun belum terdaftar. Hubungi admin.");
+  const prof = ps.data(); if ((prof.role || "student") !== "student") throw new Error("Hanya untuk akun siswa.");
+  const kd = await _bacaKode(kodeRaw);
+  const mf = _memberFields(kd.d.paket, prof.memberSampai);
+  const b = writeBatch(db);
+  b.update(doc(db, "siswa", uid), {
+    memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai,
+    kelas: kelasMembership(), status: "aktif", kodeTerakhir: kd.kode, ..._aksesDariKode(kd.d), demoSejak: deleteField(), kosong: false,
+  });
+  b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: uid, terpakaiPada: Date.now() });
+  await b.commit();
+  await _prosesAuthUser(currentUser);
   return true;
 }
 export async function klaimAkunDemo(namaRaw) {
@@ -611,12 +682,7 @@ async function ensureSiswaDoc(u, extra = {}) {
       if (!isOwner && (currentSiswaDoc.role || "student") === "student" && memberKadaluarsa(currentSiswaDoc)) {
         currentSiswaDoc = null; lastSiswaDocStatus = "member_expired"; return;   // membership habis; aktif lagi dengan kode baru (akun & progres sama)
       }
-      if (isDemoKelas(currentSiswaDoc.kelas) && (currentSiswaDoc.role || "student") === "student" && Number(currentSiswaDoc.demoSejak) && demoSisaMs(currentSiswaDoc) <= 0 && !isOwner) {
-        // Masa demo 1 hari habis → akun TERKUNCI (tidak dihapus): login ditolak dengan ajakan berlangganan.
-        // Aktif lagi dengan kode membership (akun & progres sama).
-        currentSiswaDoc = null; lastSiswaDocStatus = "demo_expired";
-        return;
-      }
+      // Demo habis: TIDAK ditolak/dihapus. Akun tetap login tapi terkunci (lihat akunStatus → halaman "kunci").
       lastSiswaDocStatus = "ok";
       updateDoc(ref, { aktif: serverTimestamp() }).catch(()=>{});
       // aksesLevel dibaca apa adanya dari database — TIDAK di-upgrade
@@ -2199,7 +2265,7 @@ export async function perpanjangDenganKode({ email, password, kode: kodeRaw, goo
     const b = writeBatch(db);
     b.update(doc(db, "siswa", uid), {
       memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai,
-      kelas: kelasMembership(), status: "aktif", kodeTerakhir: kd.kode, ..._aksesDariKode(kd.d), demoSejak: deleteField(),
+      kelas: kelasMembership(), status: "aktif", kodeTerakhir: kd.kode, ..._aksesDariKode(kd.d), demoSejak: deleteField(), kosong: false,
     });
     b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: uid, terpakaiPada: Date.now() });
     await b.commit();
