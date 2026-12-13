@@ -2114,6 +2114,8 @@ function friendlyAuthError(e){
   if (code === "auth/too-many-requests")
     return "Terlalu banyak percobaan. Coba lagi beberapa menit.";
   if (code === "auth/internal-error") { const det = e && e.customData && e.customData._serverResponse && e.customData._serverResponse.error && e.customData._serverResponse.error.message; return "Layanan login Google/Firebase menolak permintaan" + (det ? " (" + det + ")" : "") + ". Coba muat ulang halaman; kalau tetap, kabari admin."; }
+  if (code === "permission-denied" || /insufficient permissions/i.test((e && e.message) || ""))
+    return "Ditolak aturan server (permission-denied). Kemungkinan: kode sudah terpakai/tidak cocok, akun belum terdaftar/nonaktif, atau aturan Firestore terbaru belum dipublikasikan admin. Kabari admin dengan screenshot ini.";
   return (e && e.message) || "Gagal masuk. Coba lagi.";
 }
 
