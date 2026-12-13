@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261215l"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261215m"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -1675,7 +1675,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261205b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261215l";
+import * as FB from "./js/firebase-sync.js?v=20261215m";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -2120,6 +2120,7 @@ function friendlyAuthError(e){
 }
 
 function renderLogin(){
+  if (state.user && !(FB.lastAuthDenied)) { setTimeout(() => { try { _lupakanPilihanLevel(); route("pilih-level"); } catch (_) {} }, 0); }
   // Pendaftaran mandiri & mode tamu ditutup — akun dibuat guru/moderator.
   state.authMode = "login";
   const denied = FB.getLastAuthDenied ? FB.getLastAuthDenied() : null;
@@ -2251,7 +2252,7 @@ window.masukTamuNow = async () => {
   }
 };
 
-window._pastikanKeluarLogin = () => { setTimeout(() => { try { if (state.user && /^(login|masuk|daftar)$/.test((location.hash.slice(1) || "").split("/")[0])) { _lupakanPilihanLevel(); route("pilih-level"); } } catch (_) {} }, 1200); };
+window._pastikanKeluarLogin = () => { let n = 0; const t = setInterval(() => { n++; try { if (state.user && /^(login|masuk|daftar)$/.test((location.hash.slice(1) || "").split("/")[0]) && !FB.lastAuthDenied) { clearInterval(t); _lupakanPilihanLevel(); route("pilih-level"); } } catch (_) {} if (n > 50) clearInterval(t); }, 400); };
 window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
 function _gagalGoogle(e, el) {
   const c = e && e.code || "";
@@ -2266,7 +2267,7 @@ function _gagalGoogle(e, el) {
 window.demoGoogleNow = async () => {
   const info = document.getElementById("demo-info"); if (info) info.textContent = "";
   const b = document.getElementById("g-btn"); if (b) b.disabled = true;
-  try { await FB.demoGoogle(); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
+  _pastikanKeluarLogin(); try { await FB.demoGoogle(); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
   catch (e) { console.error("Demo Google:", e); _gagalGoogle(e, info); if (b) b.disabled = false; }
 };
 window.demoEmailNow = async () => {
@@ -2275,7 +2276,7 @@ window.demoEmailNow = async () => {
   const email = (document.getElementById("demo-email")?.value || "").trim(), password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
   if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi email dan password."; } return; }
   if (btn) { btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
-  try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
+  _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
   catch (e) {
     console.error("Demo error:", e);
     if (info) { info.style.color = "var(--red)"; info.textContent = e.code && String(e.code).startsWith("demo-") ? e.message : friendlyAuthError(e); }
@@ -2286,6 +2287,7 @@ window.googleLoginNow = async () => {
   const err = document.getElementById("auth-page-err"); if (err) { err.innerHTML = ""; err.style.color = ""; }
   const b = document.getElementById("g-btn"); if (b) b.disabled = true;
   const kodeIn = (document.getElementById("auth-page-kode")?.value || "").trim();
+  _pastikanKeluarLogin();
   try {
     if (state.akMode === "buat") { await FB.buatAkunKosong({ google: true }); toast("Akun dibuat 🎉"); }
     else if (state.akMode === "daftar") { if (!kodeIn) throw new Error("Isi kode unik membership dulu."); await FB.daftarDenganKode({ google: true, kode: kodeIn }); toast("Akun dibuat! 🎉"); }
@@ -2385,6 +2387,7 @@ window.submitAuthPage = async () => {
   }
   const btn = document.getElementById("auth-page-submit");
   if (btn){ btn.disabled = true; btn.textContent = "Memproses…"; }
+  _pastikanKeluarLogin();
   try {
     const kodeIn = (document.getElementById("auth-page-kode")?.value || "").trim();
     if (state.akMode === "buat") {
@@ -2615,7 +2618,7 @@ window.aktifkanKodeKunci = async () => {
   try { await FB.aktifkanKodeSaya(k); toast("Membership aktif! 🎉"); setTimeout(() => route("pilih-level"), 300); }
   catch (e) { console.error(e); if (i) i.textContent = e.message || "Gagal mengaktifkan kode."; }
 };
-window.keluarKunci = async () => { try { await FB.keluar(); } catch (_) {} route("login"); };
+window.keluarKunci = async () => { try { await FB.keluar(); } catch (_) {} state.user = null; state.siswa = null; _lupakanPilihanLevel(); route("login"); };
 const routes = {
   kunci: renderKunci,
   "pilih-level": renderPilihLevel,

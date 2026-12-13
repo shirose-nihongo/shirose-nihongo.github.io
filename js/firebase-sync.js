@@ -376,13 +376,20 @@ export function demoKredensial(namaRaw) {
 const DEMO_TANDA = "shirose-demo-perangkat";
 function _idbPerangkat() { return new Promise((res, rej) => { try { const r = indexedDB.open("shirose-perangkat", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
 async function _demoTandaBaca() {
+  return _batasi(_demoTandaBaca0(), 1500).then(v => v || null);
+}
+async function _demoTandaBaca0() {
   let v = null;
   try { v = JSON.parse(localStorage.getItem(DEMO_TANDA) || "null"); } catch (e) {}
   if (!v) { try { const m = document.cookie.match(new RegExp("(?:^|; )" + DEMO_TANDA + "=([^;]*)")); if (m) v = JSON.parse(decodeURIComponent(m[1])); } catch (e) {} }
   if (!v) { try { const d = await _idbPerangkat(); v = await new Promise(res => { const t = d.transaction("kv").objectStore("kv").get(DEMO_TANDA); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); }); } catch (e) {} }
   return v && v.email ? v : null;
 }
+const _batasi = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
 async function _demoTandaTulis(email) {
+  return _batasi(_demoTandaTulis0(email), 1500);
+}
+async function _demoTandaTulis0(email) {
   const v = { email, t: Date.now() }, str = JSON.stringify(v);
   try { localStorage.setItem(DEMO_TANDA, str); } catch (e) {}
   try { document.cookie = `${DEMO_TANDA}=${encodeURIComponent(str)}; max-age=${60 * 60 * 24 * 400}; path=/; SameSite=Lax`; } catch (e) {}
@@ -441,10 +448,10 @@ export async function demoGoogle() {
     if (!ada.exists()) {
       try { await _cekPerangkatDemo(String(user.email || "").toLowerCase()); await _buatProfilDemo(user); }
       catch (e) { try { await user.delete(); } catch (_) { try { await signOut(auth); } catch (__) {} } throw e; }
-      await _demoTandaTulis(String(user.email || "").toLowerCase());
     }
   } finally { _demoCreating = false; }
   await _prosesAuthUser(user);
+  _demoTandaTulis(String(user.email || "").toLowerCase()).catch(() => {});
   return true;
 }
 /** Demo 1 hari dengan email asli + password pilihan sendiri. */
@@ -463,8 +470,8 @@ export async function demoEmail({ email, password, nama }) {
     }
     try { await _buatProfilDemo(user, nama); } catch (e) { try { await user.delete(); } catch (_) {} throw e; }
   } finally { _demoCreating = false; }
-  await _demoTandaTulis(email);
   await _prosesAuthUser(user);
+  _demoTandaTulis(email).catch(() => {});
   return true;
 }
 /* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
