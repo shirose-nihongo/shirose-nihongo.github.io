@@ -469,15 +469,43 @@ export async function demoGoogle() {
   return true;
 }
 /** Demo 1 hari dengan email asli + password pilihan sendiri. */
-export async function demoEmail({ email, password, nama }) {
+export async function demoEmail({ email, password, nama }) { return _daftarCepat({ email, password, nama, demo: true }); }
+/** Daftar CEPAT: akun Auth dibuat, siswa LANGSUNG masuk (profil lokal); profil ke Firestore disimpan di latar belakang.
+ *  Akun baru: kelas "Akun <Bulan> <Tahun>" (terkunci); demo:true → langsung pindah ke kelas "demo" (1 hari). */
+async function _daftarCepat({ email, password, nama, demo }) {
   email = String(email || "").trim().toLowerCase();
   if (!_emailOk(email)) throw new Error("Username tidak valid.");
   if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
-  // 1) akun dibuat di kelas "Akun <Bulan> <Tahun>" (terkunci); 2) otomatis pindah ke kelas "demo".
-  // Kalau langkah 2 gagal, akun tetap ada & bisa masuk: tombol "Mulai demo" ada di halaman kunci.
-  await buatAkunKosong({ email, password, nama });
-  try { await mulaiDemoSaya(); }
-  catch (e) { try { catatDiag("demo tidak mulai: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {} }
+  await _cekPerangkatDemo(email);   // 1 perangkat = 1 akun
+  _demoCreating = true;
+  let user = null;
+  try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
+  catch (e) {
+    if (e.code === "auth/email-already-in-use") { try { user = await _masukKalauAda(email, password); } catch (e2) { _demoCreating = false; throw e2; } _demoCreating = false; await _prosesAuthUser(user); return true; }
+    _demoCreating = false; throw e;
+  }
+  const nm = String(nama || "").replace(/[<>"`]/g, "").trim().slice(0, 40) || email.split("@")[0];
+  const prof = { ..._profilBaru(user.uid, email, nm, kelasAkun(), _SEMUA_TUTUP, "student"), aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false, kosong: true, demoPakai: false, dibuatOleh: user.uid };
+  const upd = demo ? { kelas: "demo", demoSejak: Date.now(), demoPakai: true, kosong: false, aksesLevel: { n5:true, n4:true, n3:true, n2:true, n1:true }, aksesJft: true, aksesSsw: true } : null;
+  const lokal = { ...prof, ...(upd || {}) }; delete lokal.created;
+  // Tampilkan aplikasi SEKARANG, tanpa menunggu Firestore.
+  currentUser = user; currentSiswaDoc = lokal; lastSiswaDocStatus = "ok";
+  _simpanCacheSiswa(user.uid, lokal);
+  _demoTandaTulis(email).catch(() => {});
+  if (upd) _jadwalDemoHabis();
+  onReadyCallbacks.forEach(c => c(user, currentSiswaDoc));
+  // Simpan profil di latar belakang (ulang bila jaringan lambat). Gagal total → batalkan akun supaya bisa daftar ulang.
+  (async () => {
+    const coba = async (fn) => { let err; for (let i = 0; i < 4; i++) { try { return await fn(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); } } throw err; };
+    try {
+      await coba(() => setDoc(doc(db, "siswa", user.uid), prof));
+      if (upd) await coba(() => updateDoc(doc(db, "siswa", user.uid), upd));
+    } catch (e) {
+      _diag("simpan profil gagal: " + (e.code || e.message));
+      try { localStorage.removeItem(_CS + user.uid); } catch (_) {}
+      try { await user.delete(); } catch (_) { try { await signOut(auth); } catch (__) {} }
+    } finally { _demoCreating = false; }
+  })();
   return true;
 }
 /* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
@@ -490,6 +518,7 @@ export function akunStatus(d) {
 }
 const _SEMUA_TUTUP = { n5:false, n4:false, n3:false, n2:false, n1:false };
 export async function buatAkunKosong({ email, password, nama, google }) {
+  if (!google) return _daftarCepat({ email, password, nama, demo: false });
   _demoCreating = true;
   let user = null;
   try {
@@ -667,11 +696,21 @@ async function ensureSiswaDoc(u, extra = {}) {
   try {
     const snap = await getDoc(ref);
     if (!snap.exists() && !isOwner) {
-      // Pendaftaran ditutup: profil siswa HANYA dibuat oleh guru/moderator
-      // lewat teacher.html (buatAkunSiswa). Akun Auth tanpa profil = belum
-      // terdaftar → ditolak (lihat onAuth).
-      currentSiswaDoc = null;
-      lastSiswaDocStatus = "not_registered";
+      // Akun login ada tapi profilnya hilang (mis. terhapus sapuan demo lama): PULIHKAN otomatis sebagai
+      // akun kosong terkunci (kelas "Akun <Bulan> <Tahun>"), supaya siswa tidak buntu "belum terdaftar".
+      // Aturan Firestore (kosongBaru) mengizinkan pembuatan profil terkunci ini oleh pemiliknya sendiri.
+      try {
+        const em = String(u.email || "").toLowerCase();
+        const pf = { ..._profilBaru(u.uid, em, extra.nama || u.displayName || em.split("@")[0], kelasAkun(), _SEMUA_TUTUP, "student"), aksesLevel: { ..._SEMUA_TUTUP }, aksesJft: false, aksesSsw: false, kosong: true, demoPakai: false, dibuatOleh: u.uid };
+        await setDoc(ref, pf);
+        const lk = { ...pf }; delete lk.created;
+        currentSiswaDoc = lk; lastSiswaDocStatus = "ok";
+        _diag("profil dipulihkan (akun kosong)");
+      } catch (pe) {
+        currentSiswaDoc = null;
+        lastSiswaDocStatus = "not_registered";
+        _diag("pulihkan profil gagal: " + (pe.code || pe.message));
+      }
       return;
     }
     if (!snap.exists()) {
