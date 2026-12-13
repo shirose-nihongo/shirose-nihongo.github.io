@@ -331,7 +331,12 @@ export function onAuth(cb) {
   onReadyCallbacks.push(cb);
 }
 
+const _DIAG = [];
+function _diag(t) { try { _DIAG.push(new Date().toLocaleTimeString("id-ID") + " " + t); while (_DIAG.length > 8) _DIAG.shift(); sessionStorage.setItem("shirose-diag", JSON.stringify(_DIAG)); } catch (_) {} }
+export function diagTeks() { try { const r = JSON.parse(sessionStorage.getItem("shirose-diag") || "[]"); return r.concat(_DIAG.filter(x => r.indexOf(x) < 0)).slice(-8).join("\n"); } catch (_) { return _DIAG.join("\n"); } }
+export function catatDiag(t) { _diag(t); }
 async function _prosesAuthUser(u) {
+  _diag("auth: " + (u ? (u.email || u.uid) : "keluar"));
   currentUser = u;
   if (!u) { currentSiswaDoc = null; onReadyCallbacks.forEach(c => c(u, null)); return; }
   // Cepat: kalau profil terakhir tersimpan di perangkat, tampilkan langsung (tanpa menunggu Firestore),
@@ -351,6 +356,7 @@ async function _prosesAuthUser(u) {
     return;
   }
   await ensureSiswaDoc(u);
+  _diag("profil: " + lastSiswaDocStatus + (lastSiswaDocError ? " (" + (lastSiswaDocError.code || lastSiswaDocError.message) + ")" : "") + (currentSiswaDoc ? " kelas=" + (currentSiswaDoc.kelas || "-") + " status=" + akunStatus(currentSiswaDoc) : ""));
   _jadwalDemoHabis();
   // Pendaftaran ditutup: akun tanpa profil / dinonaktifkan langsung dikeluarkan
   // (Firestore Rules juga menolak akses datanya).
@@ -376,13 +382,20 @@ export function demoKredensial(namaRaw) {
 const DEMO_TANDA = "shirose-demo-perangkat";
 function _idbPerangkat() { return new Promise((res, rej) => { try { const r = indexedDB.open("shirose-perangkat", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
 async function _demoTandaBaca() {
+  return _batasi(_demoTandaBaca0(), 1500).then(v => v || null);
+}
+async function _demoTandaBaca0() {
   let v = null;
   try { v = JSON.parse(localStorage.getItem(DEMO_TANDA) || "null"); } catch (e) {}
   if (!v) { try { const m = document.cookie.match(new RegExp("(?:^|; )" + DEMO_TANDA + "=([^;]*)")); if (m) v = JSON.parse(decodeURIComponent(m[1])); } catch (e) {} }
   if (!v) { try { const d = await _idbPerangkat(); v = await new Promise(res => { const t = d.transaction("kv").objectStore("kv").get(DEMO_TANDA); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); }); } catch (e) {} }
   return v && v.email ? v : null;
 }
+const _batasi = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
 async function _demoTandaTulis(email) {
+  return _batasi(_demoTandaTulis0(email), 1500);
+}
+async function _demoTandaTulis0(email) {
   const v = { email, t: Date.now() }, str = JSON.stringify(v);
   try { localStorage.setItem(DEMO_TANDA, str); } catch (e) {}
   try { document.cookie = `${DEMO_TANDA}=${encodeURIComponent(str)}; max-age=${60 * 60 * 24 * 400}; path=/; SameSite=Lax`; } catch (e) {}
@@ -393,6 +406,14 @@ async function _masukGoogle() {
   const prov = new GoogleAuthProvider();
   prov.setCustomParameters({ prompt: "select_account" });
   return (await signInWithPopup(auth, prov)).user;
+}
+/** Email sudah punya akun: kalau passwordnya cocok, langsung masuk (tanpa buat baru). */
+async function _masukKalauAda(email, password) {
+  try { return (await signInWithEmailAndPassword(auth, email, password)).user; }
+  catch (e) {
+    if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password") { const er = new Error("Email ini sudah punya akun, tapi password-nya beda. Masukkan password akunmu yang lama, atau pilih Lupa password."); er.code = "demo-email-ada"; throw er; }
+    throw e;
+  }
 }
 const _emailOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 async function _cekPerangkatDemo(email) {
@@ -441,10 +462,10 @@ export async function demoGoogle() {
     if (!ada.exists()) {
       try { await _cekPerangkatDemo(String(user.email || "").toLowerCase()); await _buatProfilDemo(user); }
       catch (e) { try { await user.delete(); } catch (_) { try { await signOut(auth); } catch (__) {} } throw e; }
-      await _demoTandaTulis(String(user.email || "").toLowerCase());
     }
   } finally { _demoCreating = false; }
   await _prosesAuthUser(user);
+  _demoTandaTulis(String(user.email || "").toLowerCase()).catch(() => {});
   return true;
 }
 /** Demo 1 hari dengan email asli + password pilihan sendiri. */
@@ -458,13 +479,13 @@ export async function demoEmail({ email, password, nama }) {
   try {
     try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
     catch (e) {
-      if (e.code === "auth/email-already-in-use") { const er = new Error("Email ini sudah terdaftar. Pilih Masuk."); er.code = "demo-email-ada"; throw er; }
+      if (e.code === "auth/email-already-in-use") { user = await _masukKalauAda(email, password); _demoCreating = false; await _prosesAuthUser(user); return true; }
       throw e;
     }
     try { await _buatProfilDemo(user, nama); } catch (e) { try { await user.delete(); } catch (_) {} throw e; }
   } finally { _demoCreating = false; }
-  await _demoTandaTulis(email);
   await _prosesAuthUser(user);
+  _demoTandaTulis(email).catch(() => {});
   return true;
 }
 /* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
@@ -489,7 +510,7 @@ export async function buatAkunKosong({ email, password, nama, google }) {
       if (!_emailOk(email)) throw new Error("Email tidak valid.");
       if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
       try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
-      catch (e) { if (e.code === "auth/email-already-in-use") throw new Error("Email ini sudah terdaftar. Pilih Masuk."); throw e; }
+      catch (e) { if (e.code === "auth/email-already-in-use") { user = await _masukKalauAda(email, password); _demoCreating = false; await _prosesAuthUser(user); return true; } throw e; }
     }
     const em = String(user.email || email || "").toLowerCase();
     const nm = String(nama || user.displayName || "").replace(/[<>"`]/g, "").trim().slice(0, 40) || em.split("@")[0];
