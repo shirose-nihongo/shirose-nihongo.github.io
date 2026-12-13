@@ -2853,15 +2853,16 @@ window.route = (path) => {
     else if (_n !== "hafalan") window.__sswBack = null; }
   location.hash = path;
   const [name, ...rest] = path.split("/");
-  // Akun kosong (belum berlangganan / demo habis) → semua halaman dikunci kecuali halaman "kunci".
+  // Akun terkunci (belum berlangganan / demo habis): TETAP masuk aplikasi, tapi semua halaman terkunci kecuali Hiragana/Katakana (kana*),
+  // pilih-level, profil, dan login. Membuka yang lain → "Silakan berlangganan".
   { const _lk = FB.akunStatus ? FB.akunStatus(state.siswa) : "ok";
-    // Akun baru/pulihan yang belum pernah demo: JANGAN tahan di layar "belum aktif" — langsung mulai demo 1 hari & masuk.
-    if (state.user && _lk === "kosong" && name !== "kunci" && !window.__autoDemoCoba) {
-      window.__autoDemoCoba = true;
-      FB.mulaiDemoSaya().then(() => { toast("Demo 1 hari dimulai 🎉"); route("pilih-level"); }).catch(() => route("kunci"));
+    if (state.user && (_lk === "kosong" || _lk === "demo_habis") && !/^(kana|login|masuk|daftar|pilih-level|profile|profil|kunci)/.test(name)) {
+      if (name === "home" || name === "") return route("pilih-level");   // beranda otomatis ke menu, tanpa pop-up
+      toast("🔒 Terkunci. Silakan berlangganan untuk membuka materi ini.");
+      try { openPricing(2); } catch (_) {}
+      if (!/^(kana|pilih-level|profile|profil)/.test((location.hash.slice(1) || "").split("/")[0])) return route("pilih-level");
       return;
-    }
-    if (state.user && (_lk === "kosong" || _lk === "demo_habis") && name !== "kunci" && name !== "login") return route("kunci"); }
+    } }
 
   // Track in history stack unless it's a duplicate of the top.
   const top = window._routeStack[window._routeStack.length - 1];
