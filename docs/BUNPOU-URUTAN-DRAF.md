@@ -43,235 +43,235 @@ Konsep: urut dari dasar ke atas (bukan menurut tema). Tiap subbab kebagian pola 
 ## Bab 2: Waktu & angka
 
 
-**2.1 Kalender** (6)
+**2.1 Kalender** (5)
 
 20. ここは【tempat】です — Di sini (adalah) ...
 21. KSな-です／KSい-いです — (Kondisi) ... (kata sifat)
 22. KSな-じゃないです／KSい-くないです — Tidak ... (kata sifat negatif)
 23. ～くないですか／～じゃないですか — Apa tidak ...? (pertanyaan negatif)
 24. 【hari dan waktu】が いいです — (Hari/jam) ... saya bisa
-25. ～た ほうが いいです／～ない ほうが いいです — Lebih baik (tidak) ...
 
 **2.2 Waktu** (5)
 
-26. KS＋の（もの） — Yang ... (benda)
-27. KB が ほしいんですが — Saya ingin/perlu KB, ...
-28. KB（の中）で どれが いちばん KS ですか — Di antara (banyak), mana yang paling ...?
-29. 【tempat】に KB が あります／【tempat】に KB が【jumlah】あります — Di ... ada KB / ada KB sebanyak ...
-30. 【waktu】から【waktu】まで／【tempat】から【tempat】まで — Dari jam ... sampai jam ...
+25. KS＋の（もの） — Yang ... (benda)
+26. KB が ほしいんですが — Saya ingin/perlu KB, ...
+27. KB（の中）で どれが いちばん KS ですか — Di antara (banyak), mana yang paling ...?
+28. 【tempat】に KB が あります／【tempat】に KB が【jumlah】あります — Di ... ada KB / ada KB sebanyak ...
+29. 【waktu】から【waktu】まで／【tempat】から【tempat】まで — Dari jam ... sampai jam ...
 
 **2.3 Frekuensi** (4)
 
-31. （KB は）ありません／ないです — Tidak ada KB
-32. ～くて／～で、～ — ... dan ... (menyambung keterangan)
-33. KSな-ですね／KSい-いですね／KSな！／KSい-い！ — ... ya! / ...! (kesan)
-34. 【orang】は【tempat】に います／【benda】は ここ／そこ／あそこ に あります — (Orang) ada di ...
+30. （KB は）ありません／ないです — Tidak ada KB
+31. ～くて／～で、～ — ... dan ... (menyambung keterangan)
+32. KSな-ですね／KSい-いですね／KSな！／KSい-い！ — ... ya! / ...! (kesan)
+33. 【orang】は【tempat】に います／【benda】は ここ／そこ／あそこ に あります — (Orang) ada di ...
 
 ## Bab 3: Rumah, benda sehari-hari & kendaraan
 
 
 **3.1 Rumah** (4)
 
-35. KB1 は KB2 が KS — KB1 itu KB2-nya ...
-36. どんな KB — KB yang seperti apa?
-37. KB（の中）で いちばん ～ は 何／だれ／どこ ですか — Di antara ..., yang paling ... apa/siapa/di mana?
-38. KB が 好きです／KB は 好きじゃないです — Suka KB / tidak suka KB
+34. KB1 は KB2 が KS — KB1 itu KB2-nya ...
+35. どんな KB — KB yang seperti apa?
+36. KB（の中）で いちばん ～ は 何／だれ／どこ ですか — Di antara ..., yang paling ... apa/siapa/di mana?
+37. KB が 好きです／KB は 好きじゃないです — Suka KB / tidak suka KB
 
 **3.2 Elektronik** (4)
 
-39. KB は、ちょっと… — KB agak... (menolak halus)
-40. ～そうな KB — KB yang kelihatannya ...
-41. [Kalimat 1]。あと、[Kalimat 2]。 — [Kalimat 1]. Satu lagi / juga [Kalimat 2].
-42. KB1 は KB2 より KS／KB2 より KB1 の ほうが KS — KB1 lebih ... daripada KB2
+38. KB は、ちょっと… — KB agak... (menolak halus)
+39. ～そうな KB — KB yang kelihatannya ...
+40. [Kalimat 1]。あと、[Kalimat 2]。 — [Kalimat 1]. Satu lagi / juga [Kalimat 2].
+41. KB1 は KB2 より KS／KB2 より KB1 の ほうが KS — KB1 lebih ... daripada KB2
 
 **3.3 Perkakas** (4)
 
-43. KB1 と KB2 と どっちが KS ですか — KB1 dan KB2, mana yang lebih ...?
-44. KB は いちばん KS です — ... paling ...
-45. あまり KSな-じゃないです／KSい-くないです（tingkatan 程度） — Tidak begitu ...
-46. 【tempat】に KB（は）ありますか？／KB（は）ありますか？ — Di ... ada KB?
+42. KB1 と KB2 と どっちが KS ですか — KB1 dan KB2, mana yang lebih ...?
+43. KB は いちばん KS です — ... paling ...
+44. あまり KSな-じゃないです／KSい-くないです（tingkatan 程度） — Tidak begitu ...
+45. 【tempat】に KB（は）ありますか？／KB（は）ありますか？ — Di ... ada KB?
 
 **3.4 Kendaraan** (4)
 
-47. KB の【posisi 位置】に あります／KB の【posisi 位置】に います — Ada di (atas/dalam/bawah) KB
-48. KB、お願いします／ください — Minta / pesan KB
-49. KB、【jumlah 数】お願いします／ください — Minta KB sebanyak ...
-50. KB に します — Pilih KB / saya ambil KB
+46. KB の【posisi 位置】に あります／KB の【posisi 位置】に います — Ada di (atas/dalam/bawah) KB
+47. KB、お願いします／ください — Minta / pesan KB
+48. KB、【jumlah 数】お願いします／ください — Minta KB sebanyak ...
+49. KB に します — Pilih KB / saya ambil KB
 
 **3.5 Ungkapan** (3)
 
-51. KB で（お願いします／いいです） — Pilih ... saja
-52. Kata tanya＋でも いいです — Apa pun/siapa pun/kapan pun boleh
-53. Tingkat kesopanan meminta tolong — Dari kasar → paling sopan
+50. KB で（お願いします／いいです） — Pilih ... saja
+51. Kata tanya＋でも いいです — Apa pun/siapa pun/kapan pun boleh
+52. Tingkat kesopanan meminta tolong — Dari kasar → paling sopan
 
 ## Bab 4: Pakaian & warna
 
 
 **4.1 Pakaian** (4)
 
-54. KK-ますか？ — Mau ...? / Apakah ...?
-55. KKましょうか — Mau saya ...? (menawarkan bantuan)
-56. KK-たいです — Ingin ...
-57. どこか KK-ます — (Pergi) ke suatu tempat
+53. KK-ますか？ — Mau ...? / Apakah ...?
+54. KKましょうか — Mau saya ...? (menawarkan bantuan)
+55. KK-たいです — Ingin ...
+56. どこか KK-ます — (Pergi) ke suatu tempat
 
 **4.2 Warna** (4)
 
-58. 【tempat】へ 行きます — Pergi ke ...
-59. KB に 行きます — Pergi ke (acara) KB
-60. KK-ましょう — Ayo ... / mari ...
-61. KB を KK-ます — (Melakukan) ... KB
+57. 【tempat】へ 行きます — Pergi ke ...
+58. KB に 行きます — Pergi ke (acara) KB
+59. KK-ましょう — Ayo ... / mari ...
+60. KB を KK-ます — (Melakukan) ... KB
 
 ## Bab 5: Makanan & minuman
 
 
 **5.1 Segar** (4)
 
-62. （KB は）KK-ません — Tidak ...
-63. いつも／たいてい／よく／ときどき KK-ます、あまり／ぜんぜん KK-ません（frekuensi 頻度） — Selalu / biasanya / sering / kadang / jarang / tidak pernah
-64. 【orang】と／【tempat】で KK-ます — (Melakukan) bersama ... / di ...
-65. 【tempat】で KK-ます — Melakukan ... di (tempat)
+61. （KB は）KK-ません — Tidak ...
+62. いつも／たいてい／よく／ときどき KK-ます、あまり／ぜんぜん KK-ません（frekuensi 頻度） — Selalu / biasanya / sering / kadang / jarang / tidak pernah
+63. 【orang】と／【tempat】で KK-ます — (Melakukan) bersama ... / di ...
+64. 【tempat】で KK-ます — Melakukan ... di (tempat)
 
 **5.2 Bahan** (4)
 
-66. この【kendaraan】は【tempat】に 行きますか？ — Apakah (kendaraan) ini ke ...?
-67. 【kendaraan】に 乗ります／【tempat】で 降ります／乗り換えます — Naik / turun / pindah (kendaraan)
-68. 【kendaraan】で 来ます — Datang naik ...
-69. 【waktu/periode】かかります — Makan waktu ...
+65. この【kendaraan】は【tempat】に 行きますか？ — Apakah (kendaraan) ini ke ...?
+66. 【kendaraan】に 乗ります／【tempat】で 降ります／乗り換えます — Naik / turun / pindah (kendaraan)
+67. 【kendaraan】で 来ます — Datang naik ...
+68. 【waktu/periode】かかります — Makan waktu ...
 
 **5.3 Hidangan** (4)
 
-70. 【waktu】に／【waktu】ごろ KK-ます — (Melakukan) pada jam ... / sekitar jam ...
-71. (periode)に ～回 — ... kali dalam (periode)
-72. KK-ました／KK-ませんでした — Sudah ... / tidak ... (lampau)
-73. 何も／どこにも KK-ませんでした — Tidak ... apa pun / tidak ke mana pun
+69. 【waktu】に／【waktu】ごろ KK-ます — (Melakukan) pada jam ... / sekitar jam ...
+70. (periode)に ～回 — ... kali dalam (periode)
+71. KK-ました／KK-ませんでした — Sudah ... / tidak ... (lampau)
+72. 何も／どこにも KK-ませんでした — Tidak ... apa pun / tidak ke mana pun
 
 **5.4 Minuman** (4)
 
-74. KSな-でした／KSい-かったです — (Kesan) ... (lampau)
-75. KB でした — (Waktu itu) KB
-76. KB／KSな-じゃなかったです、KSい-くなかったです — Tidak ... (lampau negatif)
-77. KKます＋方 — Cara ...
+73. KSな-でした／KSい-かったです — (Kesan) ... (lampau)
+74. KB でした — (Waktu itu) KB
+75. KB／KSな-じゃなかったです、KSい-くなかったです — Tidak ... (lampau negatif)
+76. KKます＋方 — Cara ...
 
 **5.5 Rasa** (4)
 
-78. 【tanggal/waktu】に【tempat】で【acara】が あります — Ada acara ... pada ... di ...
-79. KK-ませんか？ — Maukah ...? (mengajak)
-80. KK-に 行きます — Pergi untuk ...
-81. KB で も いいですか — Boleh tidak kalau ...?
+77. 【tanggal/waktu】に【tempat】で【acara】が あります — Ada acara ... pada ... di ...
+78. KK-ませんか？ — Maukah ...? (mengajak)
+79. KK-に 行きます — Pergi untuk ...
+80. KB で も いいですか — Boleh tidak kalau ...?
 
 **5.6 Dapur** (4)
 
-82. (tempat)へ KB を KKに 行きませんか — Mau tidak pergi ke ... untuk ...?
-83. KK-てください／KK-て／KK-てくれる？ — Tolong ... (permintaan)
-84. KKて、KKて、KKて ください（道案内） — Silakan ... lalu ... (petunjuk arah)
-85. KKて も いいですか — Bolehkah saya ...?
+81. (tempat)へ KB を KKに 行きませんか — Mau tidak pergi ke ... untuk ...?
+82. KK-てください／KK-て／KK-てくれる？ — Tolong ... (permintaan)
+83. KKて、KKて、KKて ください（道案内） — Silakan ... lalu ... (petunjuk arah)
+84. KKて も いいですか — Bolehkah saya ...?
 
 **5.7 Restoran** (4)
 
-86. KB、貸してください／借りてもいいですか？／いいですか？／ありますか？ — Meminjam sesuatu
-87. KKて ありがとう／すみません — Terima kasih/maaf karena sudah ...
-88. 丁寧形 → 普通形 — Bentuk sopan → bentuk biasa
-89. KKる＋こと — Hal berupa ... (mengubah KK jadi KB)
+85. KB、貸してください／借りてもいいですか？／いいですか？／ありますか？ — Meminjam sesuatu
+86. KKて ありがとう／すみません — Terima kasih/maaf karena sudah ...
+87. 丁寧形 → 普通形 — Bentuk sopan → bentuk biasa
+88. KKる＋こと — Hal berupa ... (mengubah KK jadi KB)
 
 ## Bab 6: Sekolah & belajar
 
 
 **6.1 Belajar** (4)
 
-90. KB が＋KS／KKる＋のが＋KS — ... -nya (sifat) / suka-pandai melakukan ...
-91. KB が できます／KKる こと が できます — Bisa ...
-92. KS＋のが 好き／苦手です — Suka/tidak kuat dengan keadaan ...
-93. ～んです — (penegasan / penjelasan)
+89. KB が＋KS／KKる＋のが＋KS — ... -nya (sifat) / suka-pandai melakukan ...
+90. KB が できます／KKる こと が できます — Bisa ...
+91. KS＋のが 好き／苦手です — Suka/tidak kuat dengan keadaan ...
+92. ～んです — (penegasan / penjelasan)
 
 **6.2 Hitungan** (4)
 
-94. ～んですか — (bertanya dengan rasa ingin tahu)
-95. KKないで ください — Tolong jangan ...
-96. KKて／KKなくて（理由） — Karena ..., ... (urutan kejadian)
-97. 【kuantitas】ずつ — Masing-masing ...
+93. ～んですか — (bertanya dengan rasa ingin tahu)
+94. KKないで ください — Tolong jangan ...
+95. KKて／KKなくて（理由） — Karena ..., ... (urutan kejadian)
+96. 【kuantitas】ずつ — Masing-masing ...
 
 ## Bab 7: Hobi, media, festival & wisata
 
 
 **7.1 Hobi** (4)
 
-98. KKて みます — Mencoba ...
-99. KKて しまいました — (Tidak sengaja) sudah ... / sudah habis ...
-100. KKちゃった／KKじゃった — (Tidak sengaja) ... (santai)
-101. KKる まで — Sampai ...
+97. KKて みます — Mencoba ...
+98. KKて しまいました — (Tidak sengaja) sudah ... / sudah habis ...
+99. KKちゃった／KKじゃった — (Tidak sengaja) ... (santai)
+100. KKる まで — Sampai ...
 
-**7.2 Ponsel** (4)
+**7.2 Ponsel** (5)
 
-102. KKた ところです — Baru saja ... (barusan banget)
-103. KKて みても いいですか — Boleh saya coba ...?
-104. ～に／～く なります — Menjadi ...
-105. ～から、～ — Karena ..., ...
+101. KKた ところです — Baru saja ... (barusan banget)
+102. KKて みても いいですか — Boleh saya coba ...?
+103. ～に／～く なります — Menjadi ...
+104. ～から、～ — Karena ..., ...
+105. ～かもしれません — Mungkin ...
 
 **7.3 Festival** (4)
 
-106. ～かもしれません — Mungkin ...
-107. ～とき — Saat/ketika ...
-108. KKたり、KKたり します — Melakukan ... dan ... (antara lain)
-109. ～くて／～で（理由） — Karena ... (sebab ringan)
+106. ～とき — Saat/ketika ...
+107. KKたり、KKたり します — Melakukan ... dan ... (antara lain)
+108. ～くて／～で（理由） — Karena ... (sebab ringan)
+109. ～でしょう — Diperkirakan ... (prakiraan)
 
 **7.4 Wisata** (4)
 
-110. ～でしょう — Diperkirakan ... (prakiraan)
-111. ～なければなりません／～ないといけません — Harus ...
-112. ～なくても いいです — Tidak perlu ...
-113. KKちゃ だめ／KKじゃ だめ — Tidak boleh ... (santai)
+110. ～なければなりません／～ないといけません — Harus ...
+111. ～なくても いいです — Tidak perlu ...
+112. KKちゃ だめ／KKじゃ だめ — Tidak boleh ... (santai)
+113. ～なくちゃ（なりません） — Harus ... (santai)
 
 **7.5 Ungkapan** (2)
 
-114. ～なくちゃ（なりません） — Harus ... (santai)
-115. (普通形)＋の？ — Pertanyaan santai
+114. (普通形)＋の？ — Pertanyaan santai
+115. ～よね — ..., ya kan?
 
 ## Bab 8: Belanja sehari-hari
 
 
 **8.1 Belanja** (4)
 
-116. ～よね — ..., ya kan?
-117. ～ね — ..., ya (kesan/konfirmasi)
-118. ～よ — ... loh (memberi info)
-119. それ・そこ（話題を指す） — Itu/di situ (merujuk topik tadi)
+116. ～ね — ..., ya (kesan/konfirmasi)
+117. ～よ — ... loh (memberi info)
+118. それ・そこ（話題を指す） — Itu/di situ (merujuk topik tadi)
+119. あげます — Memberi (ke orang lain)
 
 **8.2 Layanan** (4)
 
-120. あげます — Memberi (ke orang lain)
-121. もらいます — Menerima
-122. くれます — Memberi (ke saya/orang dekat saya)
-123. KKて あげます／もらいます／くれます — Memberi/menerima bantuan (aksi)
+120. もらいます — Menerima
+121. くれます — Memberi (ke saya/orang dekat saya)
+122. KKて あげます／もらいます／くれます — Memberi/menerima bantuan (aksi)
+123. ～たいんですが、～ — Saya ingin ..., (bagaimana/apa ...?)
 
 ## Bab 9: Alam, hewan & musim
 
 
 **9.1 Cuaca** (4)
 
-124. ～たいんですが、～ — Saya ingin ..., (bagaimana/apa ...?)
-125. KKる と、～ — Kalau ..., (pasti) ...
-126. ～か、～（間接疑問） — (pertanyaan di dalam kalimat)
-127. KKて、KKて、～ — ... lalu ... lalu ... (berurutan)
+124. KKる と、～ — Kalau ..., (pasti) ...
+125. ～か、～（間接疑問） — (pertanyaan di dalam kalimat)
+126. KKて、KKて、～ — ... lalu ... lalu ... (berurutan)
+127. ～ので、～ — Karena ... (lebih sopan dari から)
 
 **9.2 Alam** (4)
 
-128. ～ので、～ — Karena ... (lebih sopan dari から)
-129. ～のは ～です — Yang ... adalah ...
-130. KB なら／KKる なら — Kalau (soal) ...
-131. KKないで KK — Melakukan ... tanpa ...
+128. ～のは ～です — Yang ... adalah ...
+129. KB なら／KKる なら — Kalau (soal) ...
+130. KKないで KK — Melakukan ... tanpa ...
+131. KB は どうですか — Kalau ... bagaimana? (usul)
 
 **9.3 Hewan** (4)
 
-132. KB は どうですか — Kalau ... bagaimana? (usul)
-133. KKて います — Sedang ... / sudah (dalam status) ... / rutin ...
-134. KKて から、～ — Setelah ... (selesai), baru ...
-135. KKて あります — Sudah di-... (dan masih begitu)
+132. KKて います — Sedang ... / sudah (dalam status) ... / rutin ...
+133. KKて から、～ — Setelah ... (selesai), baru ...
+134. KKて あります — Sudah di-... (dan masih begitu)
+135. KKて いきます — Pergi dengan ... / akan terus ...
 
 **9.4 Bencana** (4)
 
-136. KKて いきます — Pergi dengan ... / akan terus ...
-137. KKて きます — Pergi ... lalu kembali / datang dengan ...
-138. KKる と いいです（よ） — Sebaiknya ... loh (saran ringan)
+136. KKて きます — Pergi ... lalu kembali / datang dengan ...
+137. KKる と いいです（よ） — Sebaiknya ... loh (saran ringan)
+138. ～た ほうが いいです／～ない ほうが いいです — Lebih baik (tidak) ...
 139. ～すぎます — Terlalu ...
 
 **9.5 Sampah** (4)
