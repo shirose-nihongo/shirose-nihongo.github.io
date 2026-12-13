@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src https://media.shirosenihongo.com 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; media-src https://media.shirosenihongo.com 'self' blob: data: https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; connect-src https://media.shirosenihongo.com 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src https://media.shirosenihongo.com 'self' data: blob: https://www.gstatic.com https://cdn.jsdelivr.net https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; media-src https://media.shirosenihongo.com 'self' blob: data: https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; connect-src https://media.shirosenihongo.com 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://content-firebaseappcheck.googleapis.com https://shirose-nihongo.firebaseapp.com https://mensetsu-ai.shirose-nihongo.workers.dev https://shirose-admin.shirose-nihongo.workers.dev https://cdn.jsdelivr.net https://raw.githubusercontent.com https://shirose-jft-audio-1.pages.dev https://shirose-jft-soal-1.pages.dev https://shirose-jlpt-audio-1.pages.dev https://shirose-jlpt-soal-1.pages.dev https://shirose-ssw-audio-1.pages.dev https://shirose-ssw-soal-1.pages.dev; frame-src 'self' https://shirose-nihongo.firebaseapp.com https://www.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <title>Teacher Dashboard · SHIROSE NIHONGO</title>
 <meta name="description" content="Teacher Dashboard SHIROSE NIHONGO — kelola kategori ujian, bank soal, import Excel, dan monitoring siswa."/>
 <link rel="manifest" href="./manifest.webmanifest"/>
@@ -252,7 +252,7 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261215k";
+import * as FB from "./js/firebase-sync.js?v=20261213r";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261213a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261212i";
 import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261213a";
@@ -537,7 +537,7 @@ async function renderSiswaTab(){
       state.siswaLoaded = true; state.siswaStale = false;
       try {
         const sw = await FB.sapuDemoKadaluarsa(state.siswaList);
-        if (sw.dihapus.length) { state.siswaList = state.siswaList.filter(x => !sw.dihapus.includes(x.uid)); toast(`🗑️ ${sw.dihapus.length} akun demo kedaluwarsa (7 hari) otomatis dihapus`); }
+        if (sw.dipindah && sw.dipindah.length) toast(`⏱️ ${sw.dipindah.length} akun demo selesai, dipindah kembali ke kelas Akun bulan-tahun (terkunci)`);
       } catch (_) {}
     }
   } catch(e){
@@ -660,6 +660,7 @@ function renderSiswaDaftarTabel(){
                 <td data-label="Kelas"><input type="text" placeholder="Kelas" value="${_e(s.kelas||"")}" onchange="updateKelas('${s.uid}', this.value)" style="width:100px;"/></td>
                 <td class="aksi">
                   ${role === "student" ? `${_btnDetail(s.uid)}` : ""}
+                  ${_bolehGantiPw(s) ? `<button class="btn sm ghost" onclick="gantiPassword('${s.uid}')">🔑 Ganti password</button>` : ""}
                   ${_bolehHapus(s) ? `<button class="btn sm danger" onclick="hapusSiswa('${s.uid}')">🗑️ Hapus</button>` : ""}
                 </td>
               </tr>
@@ -695,6 +696,7 @@ function _barisSiswaKelas(s){
     <div class="who"><b>${escHtml(s.nama || "(tanpa nama)")}</b><span class="em">${escHtml(s.email || "")}</span>${_demoBadge(s)}</div>
     ${_chipStatus(s)}
     ${_btnDetail(s.uid)}
+    ${_bolehGantiPw(s) ? `<button class="btn sm ghost" onclick="gantiPassword('${s.uid}')">🔑 Ganti password</button>` : ""}
     <button class="btn sm ghost" onclick="pindahKelas('${s.uid}', '')">↩︎ Keluarkan</button>
     ${_bolehHapus(s) ? `<button class="btn sm danger" onclick="hapusSiswa('${s.uid}')">🗑️ Hapus</button>` : ""}
     <div class="sg-stats stat-slot" data-uid="${s.uid}" style="display:none;"></div>
@@ -722,6 +724,7 @@ function renderSiswaPerKelas(){
           <td data-label="Kelas">${nama.length ? `<select onchange="pindahKelas('${s.uid}', this.value)"><option value="">— pilih kelas —</option>${opsiKelas}</select>` : `<span style="color:var(--gray); font-size:12px;">Belum ada kelas</span>`}</td>
           <td class="aksi">
             ${_btnDetail(s.uid)}
+            ${_bolehGantiPw(s) ? `<button class="btn sm ghost" onclick="gantiPassword('${s.uid}')">🔑 Ganti password</button>` : ""}
             ${_bolehHapus(s) ? `<button class="btn sm danger" onclick="hapusSiswa('${s.uid}')">🗑️ Hapus</button>` : ""}
           </td>
         </tr>
@@ -765,7 +768,7 @@ window.pindahKelas = async (uid, kls) => {
 /* ===== Kelas DEMO: hitung mundur 7 hari lalu akun otomatis terhapus ===== */
 const _DEMO_MS = (FB.DEMO_HARI || 7) * 86400000;
 function _fmtSisa(ms){
-  if (ms <= 0) return "habis — dihapus otomatis";
+  if (ms <= 0) return "habis — dikembalikan ke kelas Akun (terkunci)";
   const d = Math.floor(ms / 86400000), j = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000), dt = Math.floor(ms % 60000 / 1000);
   return d > 0 ? `${d} hari ${j} jam` : j > 0 ? `${j} jam ${m} mnt` : `${m} mnt ${dt} dtk`;
 }
@@ -798,6 +801,20 @@ setInterval(() => {
     el.textContent = (el.tagName === "SPAN" ? "⏳ " : "") + _fmtSisa(sisa);
   });
 }, 1000);
+const _bolehGantiPw = (s) => (s.role || "student") === "student" || FB.userIsAdmin();
+window.gantiPassword = async (uid) => {
+  const s = state.siswaList.find(x => x.uid === uid); if (!s) return;
+  const pw = (prompt(`Password baru untuk "${s.nama || s.email}" (${s.email || ""}).\nMinimal 6 karakter:`) || "").trim();
+  if (!pw) return;
+  if (pw.length < 6) return toast("Password minimal 6 karakter");
+  try {
+    const tok = await FB.getIdToken();
+    const r = await fetch("https://shirose-admin.shirose-nihongo.workers.dev", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: JSON.stringify({ uid, password: pw }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+    toast("Password diganti ✓ Kirim ke siswa lewat chat.");
+  } catch (e) { toast("Gagal ganti password: " + (e.message || e)); }
+};
 window.hapusSiswa = async (uid) => {
   const s = state.siswaList.find(x => x.uid === uid);
   if (!s) return;
