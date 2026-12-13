@@ -20,6 +20,10 @@ async function loadBook() {
     const r = await fetch("./data/buku1/book.json?v=20261216a");
     if (!r.ok) throw new Error(r.status);
     _book = await r.json();
+    try { // bunpou lama (208 pola) dipetakan ke subbab buku baru
+      const [bp, mp] = await Promise.all([fetch("./data/bunpou-ir0.json").then(r => r.json()), fetch("./data/buku1/bunpou.json?v=20261216a").then(r => r.json())]);
+      _book.bun = {}; for (const [u, ix] of Object.entries(mp.unit)) _book.bun[u] = ix.map(i => bp[i]).filter(Boolean);
+    } catch (e) { _book.bun = {}; }
     _book.babs = [];
     for (const u of _book.units) {
       let b = _book.babs[u.b - 1];
@@ -140,7 +144,7 @@ const babNav = (B, n) => { const pv = B.babs[n - 2], nx = B.babs[n];
 const _sel = {};
 function selHtml(B, u) {
   const m = gnoMap(B), ws = wordsOf(B, u, m[u.u]);
-  return `<div class="b1-sel"><div class="b1-sel-h"><span class="no">${u.h}</span><div><h3>Subbab ${u.h} · ${esc(u.j)} ${badge(u.lv)}</h3><small>${nkata(u)} kata · ${u.k.length} kanji · ${esc(LVN[u.lv] || u.lv)}</small></div></div>
+  return `<div class="b1-sel"><div class="b1-sel-h"><span class="no">${u.h}</span><div><h3>Subbab ${u.h} · ${esc(u.j)} ${badge(u.lv)}</h3><small>${nkata(u)} kata · ${u.k.length} kanji · ${bunOf(B, u).length} pola bunpou · ${esc(LVN[u.lv] || u.lv)}</small></div></div>
     <div class="b1-sel-list"><b>Daftar kata (${ws.length})</b><div>${ws.map(w => `<span title="${esc(w.arti)}"><em>${esc(w.kata)}</em> ${esc(w.arti)}</span>`).join("")}</div></div>
     <button class="btn b1-mulai" onclick="route('jft-buku/${u.u}')">▶ Mulai belajar subbab ${u.h}</button></div>`;
 }
@@ -183,7 +187,17 @@ function kosHtml(B, u) {
   }).join("");
   return body;
 }
+const rubyBr = (t) => esc(t).replace(/([\u3400-\u9fff々〆]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>");
+const bunOf = (B, u) => (B.bun && B.bun[u.u]) || [];
+function bunpouHtml(B, u) {
+  const L = bunOf(B, u);
+  if (!L.length) return '<div class="empty">Subbab ini fokus ke kosakata &amp; kanji — belum ada pola bunpou yang dikaitkan.</div>';
+  return `<p class="b1-khint">Pola bunpou yang dipakai di tema <b>${esc(u.j)}</b> (dari materi bunpou Shirose, sudah disesuaikan dengan bab ini).</p>` + L.map((b, i) => `<div class="panel b1-bun"><div class="h"><span class="no-badge">${i + 1}</span><div><div class="kanji b1-bp">${rubyBr(b.pola)}</div><div class="meaning"><b>${esc(b.arti)}</b></div></div></div>
+    <p>${esc(b.penjelasan)}</p>${(b.rumus || []).length ? `<div class="b1-rumus">${b.rumus.map(r => `<div>▸ ${rubyBr(r)}</div>`).join("")}</div>` : ""}${b.note ? `<p><small>${esc(b.note)}</small></p>` : ""}
+    <div class="b1-ct"><div class="jp">${rubyBr(b.contoh)}</div><div class="id">${esc(b.arti_contoh)}</div>${(b.contoh_lain || []).map(c => `<div class="jp">${rubyBr(c.jp)}</div><div class="id">${esc(c.id)}</div>`).join("")}</div></div>`).join("");
+}
 function toolHtml(B, u) {
+  if (_tab === "bunpou") return "";
   const vf = window.__vf, hasKK = !!(u.v.KK && u.v.KK.length);
   return `<div class="b1-tool">${hafBar("u" + u.u, _tab)}${_tab === "kosakata" ? catBar([u]) : ""}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
 }
@@ -208,9 +222,9 @@ async function renderBuku(params) {
     <div class="b1-top"><button class="btn ghost" onclick="route('jft-bab/${u.b}')">← Bab ${u.b}</button><button class="btn ghost" onclick="route('jft-belajar')">🏝️ Pulau</button></div>
     <h2>Bab ${u.b} · Subbab ${u.h}: ${esc(u.j)} ${badge(u.lv)}</h2>
     <div class="b1-lvn">${esc(u.bj)} · tingkat ${esc(LVN[u.lv] || u.lv)}</div>
-    <div class="b1-tabs"><button class="${_tab === "kosakata" ? "on" : ""}" onclick="B1.tab('kosakata')">📖 Kosakata (${nkata(u)})</button><button class="${_tab === "kanji" ? "on" : ""}" onclick="B1.tab('kanji')">漢字 Kanji (${u.k.length})</button></div>
+    <div class="b1-tabs"><button class="${_tab === "kosakata" ? "on" : ""}" onclick="B1.tab('kosakata')">📖 Kosakata (${nkata(u)})</button><button class="${_tab === "kanji" ? "on" : ""}" onclick="B1.tab('kanji')">漢字 Kanji (${u.k.length})</button><button class="${_tab === "bunpou" ? "on" : ""}" onclick="B1.tab('bunpou')">文法 Bunpou (${bunOf(B, u).length})</button></div>
     ${toolHtml(B, u)}
-    <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : kanjiHtml(B, u)}</div>
+    <div id="b1-body">${_tab === "kosakata" ? kosHtml(B, u) : _tab === "bunpou" ? bunpouHtml(B, u) : kanjiHtml(B, u)}</div>
     <div class="b1-foot">${nxt && !dn[u.u] ? `<button class="btn b1-lanjut" onclick="B1.selesaiLanjut(${u.u},${nxt.u})">✅ Selesai &amp; lanjut ke subbab berikutnya →</button>` : ""}<button class="btn ${dn[u.u] ? "ghost" : (nxt ? "ghost" : "")}" onclick="B1.selesai(${u.u})">${dn[u.u] ? "✓ Sudah selesai (ketuk untuk batal)" : "✅ Tandai selesai saja"}</button></div>
     ${subNav(prev, nxt)}
   </div>`;
