@@ -155,7 +155,8 @@ PJ.update({10:"これ／それ／あれ menunjuk benda tanpa menyebut namanya, t
 LINES.update({10:["Contoh isi kalimat: これは本です／それは何ですか／あれはいくらですか — bebas",
    "Kata benda: この／その／あの KB (pola berikut). Tempat: ここ／そこ／あそこ, arah／sopan: こちら／そちら／あちら (pola ここは～です)"],
  21:["Arah／sopan: こちら (sini)・そちら・あちら・どちら; こちらは～です = \"Ini adalah …\" (memperkenalkan)"],
- 64:["Urutan keterangan boleh bolak-balik, asal kata kerja di akhir: 毎朝パンを食べます = パンを毎朝食べます"],
+ 64:["Arti を: (1) objek — パンを食べます = makan roti; (2) lintasan — 道を歩きます = berjalan di jalan; (3) titik berangkat — 家を出ます = keluar dari rumah",
+   "Urutan keterangan boleh bolak-balik, asal kata kerja di akhir: 毎朝パンを食べます = パンを毎朝食べます"],
  70:["で = alat／cara (バスで来ます); に = naik (バスに乗ります); を = titik berangkat (バスを降ります)"]})
 KEEP={16:1,37:1,3:0,73:1,110:0,116:0}; REPL={16,10}
 # ---------- komponen HTML ----------

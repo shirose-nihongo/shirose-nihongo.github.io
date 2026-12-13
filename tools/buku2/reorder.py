@@ -4,7 +4,7 @@ import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 old = json.load(open(f"{H}/order_old.json"))
 seq = [o["i"] for o in old]; U = {o["i"]: o["u"] for o in old}
-DEL = {124, 87, 69, 67}   # それ・そこ / 〜へ〜に行きませんか / このXは〜に行きますか / と・でKK-ます
+DEL = {124, 87, 69, 67, 159}   # それ・そこ / 〜へ〜に行きませんか / このXは〜に行きますか / と・でKK-ます
 for d in DEL: seq.remove(d)
 def mv(i, after):
     seq.remove(i); seq.insert(seq.index(after) + 1, i); U[i] = U[after]
@@ -17,6 +17,7 @@ chain([77], 66)
 chain([68], 73)                     # 【tempat】で KK-ます naik
 chain([84], 58)                     # ませんか sesudah ましょう／ましょうか
 chain([79, 78, 80], 23)             # でした dkk dekat kata sifat
+chain([59], 84)                     # たいです sebelum blok kendaraan
 chain([83], 51)                     # に〜が あります (acara)
 chain([82, 157], 85)                # ます+方, ます+そうです (stem) dekat たい／に行きます
 chain([138], 37)                    # は どうですか
