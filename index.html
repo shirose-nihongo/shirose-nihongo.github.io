@@ -2251,6 +2251,7 @@ window.masukTamuNow = async () => {
   }
 };
 
+window._pastikanKeluarLogin = () => { setTimeout(() => { try { if (state.user && /^(login|masuk|daftar)$/.test((location.hash.slice(1) || "").split("/")[0])) { _lupakanPilihanLevel(); route("pilih-level"); } } catch (_) {} }, 1200); };
 window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
 function _gagalGoogle(e, el) {
   const c = e && e.code || "";
@@ -2265,7 +2266,7 @@ function _gagalGoogle(e, el) {
 window.demoGoogleNow = async () => {
   const info = document.getElementById("demo-info"); if (info) info.textContent = "";
   const b = document.getElementById("g-btn"); if (b) b.disabled = true;
-  try { await FB.demoGoogle(); toast("Akun demo 1 hari aktif 🎉"); }
+  try { await FB.demoGoogle(); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
   catch (e) { console.error("Demo Google:", e); _gagalGoogle(e, info); if (b) b.disabled = false; }
 };
 window.demoEmailNow = async () => {
@@ -2274,7 +2275,7 @@ window.demoEmailNow = async () => {
   const email = (document.getElementById("demo-email")?.value || "").trim(), password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
   if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi email dan password."; } return; }
   if (btn) { btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
-  try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); }
+  try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
   catch (e) {
     console.error("Demo error:", e);
     if (info) { info.style.color = "var(--red)"; info.textContent = e.code && String(e.code).startsWith("demo-") ? e.message : friendlyAuthError(e); }
@@ -2290,6 +2291,7 @@ window.googleLoginNow = async () => {
     else if (state.akMode === "daftar") { if (!kodeIn) throw new Error("Isi kode unik membership dulu."); await FB.daftarDenganKode({ google: true, kode: kodeIn }); toast("Akun dibuat! 🎉"); }
     else if (state.akMode === "aktifkan") { if (!kodeIn) throw new Error("Isi kode membership baru dulu."); await FB.perpanjangDenganKode({ google: true, kode: kodeIn }); toast("Membership aktif lagi! 🎉"); }
     else { await FB.loginGoogle(); toast("Selamat datang! 👋"); }
+    _pastikanKeluarLogin();
   } catch (e) {
     console.error("Google login:", e);
     if (e && e.code === "belum-terdaftar" && err) {
@@ -7319,15 +7321,14 @@ FB.onAuth(async (user, siswa) => {
   }
 
   // Snap to an allowed level before loading gami / rendering routes
-  if (user && siswa) enforceLevelAccess();
+  if (user && siswa) { try { enforceLevelAccess(); } catch (e) { console.error("enforceLevelAccess", e); } }
   // Jangan biarkan UI menunggu jaringan: tunggu data XP/koin paling lama 1,2 dtk, sisanya dimuat di latar belakang.
   const _gp = loadGami();
   const _hashNow = (location.hash.slice(1) || "").split("/")[0];
   const _barusLogin = user && (_hashNow === "login" || _hashNow === "masuk" || _hashNow === "daftar");
   // Baru login → halaman pilih level tidak butuh data XP: tampil sekarang, data menyusul di latar belakang.
   await Promise.race([_gp.catch(() => {}), new Promise(r => setTimeout(r, _barusLogin ? 0 : 500))]);
-  renderLevelPills();
-  updateChips();
+  try { renderLevelPills(); updateChips(); } catch (e) { console.error("chips", e); }
   _gp.then(() => {
     try { updateChips(); renderLevelPills(); } catch (_) {}
     if ((location.hash.slice(1) || "home") === "home" && state.user) { try { route("home"); } catch (_) {} }
