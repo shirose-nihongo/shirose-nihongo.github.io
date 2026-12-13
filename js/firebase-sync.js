@@ -401,6 +401,14 @@ async function _masukGoogle() {
   prov.setCustomParameters({ prompt: "select_account" });
   return (await signInWithPopup(auth, prov)).user;
 }
+/** Email sudah punya akun: kalau passwordnya cocok, langsung masuk (tanpa buat baru). */
+async function _masukKalauAda(email, password) {
+  try { return (await signInWithEmailAndPassword(auth, email, password)).user; }
+  catch (e) {
+    if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password") { const er = new Error("Email ini sudah punya akun, tapi password-nya beda. Masukkan password akunmu yang lama, atau pilih Lupa password."); er.code = "demo-email-ada"; throw er; }
+    throw e;
+  }
+}
 const _emailOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 async function _cekPerangkatDemo(email) {
   const tanda = await _demoTandaBaca();
@@ -465,7 +473,7 @@ export async function demoEmail({ email, password, nama }) {
   try {
     try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
     catch (e) {
-      if (e.code === "auth/email-already-in-use") { const er = new Error("Email ini sudah terdaftar. Pilih Masuk."); er.code = "demo-email-ada"; throw er; }
+      if (e.code === "auth/email-already-in-use") { user = await _masukKalauAda(email, password); _demoCreating = false; await _prosesAuthUser(user); return true; }
       throw e;
     }
     try { await _buatProfilDemo(user, nama); } catch (e) { try { await user.delete(); } catch (_) {} throw e; }
@@ -496,7 +504,7 @@ export async function buatAkunKosong({ email, password, nama, google }) {
       if (!_emailOk(email)) throw new Error("Email tidak valid.");
       if (!password || password.length < 6) throw new Error("Password minimal 6 karakter.");
       try { user = (await createUserWithEmailAndPassword(auth, email, password)).user; }
-      catch (e) { if (e.code === "auth/email-already-in-use") throw new Error("Email ini sudah terdaftar. Pilih Masuk."); throw e; }
+      catch (e) { if (e.code === "auth/email-already-in-use") { user = await _masukKalauAda(email, password); _demoCreating = false; await _prosesAuthUser(user); return true; } throw e; }
     }
     const em = String(user.email || email || "").toLowerCase();
     const nm = String(nama || user.displayName || "").replace(/[<>"`]/g, "").trim().slice(0, 40) || em.split("@")[0];
