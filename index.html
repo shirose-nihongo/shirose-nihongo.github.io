@@ -2873,6 +2873,13 @@ window.route = (path) => {
   _updateFabNav(name);
   window._curName = name;
 
+  // Masuk halaman JFT langsung dari kartu JFT (tanpa pilih level JLPT): tandai JFT sebagai "level terpilih"
+  // supaya tombol Shop / Sylabus / Leaderboard / Hafalan / Kalender di halaman JFT tidak dilempar ke menu utama.
+  if (state.user && String(name).startsWith("jft") && canAccessLevel("ir0") && !levelSudahDipilih()) {
+    state.level = "ir0";
+    try { localStorage.setItem("shirose-lvl", "ir0"); sessionStorage.setItem(_KEY_PILIH, state.user.uid); localStorage.setItem("shirose-level-uid", state.user.uid); } catch (_) {}
+    try { updateChips(); renderLevelPills(); } catch (_) {}
+  }
   // Alur wajib: LOGIN → PEMILIHAN JLPT → CHARACTER → fitur. Selama siswa
   // belum memilih level di sesi ini, semua halaman diarahkan ke #pilih-level.
   if (state.user && !BEBAS_PILIH_LEVEL.has(name) && !String(name).startsWith("ssw") && !String(name).startsWith("jft") && !(window.__sswBack && /^(shop|gacha|profile)$/.test(name)) && !(name === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess") || (state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkBidang && state._rkBidang !== "jlpt"))) && !levelSudahDipilih()){
