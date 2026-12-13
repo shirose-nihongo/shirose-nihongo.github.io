@@ -197,6 +197,7 @@
     }
     var mb = /([\d.]+) bab · ([\d.]+) subbab/.exec(T), mz = /(\d+) pertanyaan wawancara/.exec(T);
     if (mb) st.chips.push(["📖", mb[1] + " bab", "materi", "bab", { bab: mb[1], sub: mb[2] }]);
+    if (/14 pulau/.test(T)) st.chips.push(["🏝️", "14", "pulau", "pulau", null]);
     if (kk) st.chips.push(["📚", kk[1], "kosakata", "kosa", null]);
     if (kj) st.chips.push(["🈶", kj[1], "kanji", "kanji", null]);
     if (bp) st.chips.push(["📐", bp[1], "pola bunpou", "bunpou", null]);
@@ -217,7 +218,12 @@
     var c = st.chips.filter(function (x) { return x[3] === key; })[0];
     var box = el("div", "mb-pan"), h = el("div", "mb-pan-h");
     h.appendChild(el("b", null, c[0] + " " + c[1] + " " + c[2])); box.appendChild(h);
-    if (key === "soal") {
+    if (key === "pulau") {
+      box.appendChild(el("div", "mb-pan-n", "Tiap pulau = 1 bab di Buku Shirose. Belajar berurutan dari pulau 1 sampai 14."));
+      var gr = el("div"); gr.style.cssText = "display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:8px";
+      for (var i = 1; i <= 14; i++) { var f = el("div"); f.style.cssText = "text-align:center;font-size:11px"; var im = el("img"); im.src = "./img/jft-pulau/b" + i + ".webp"; im.alt = "Pulau bab " + i; im.loading = "lazy"; im.width = 64; im.height = 64; im.style.cssText = "width:100%;height:auto;border-radius:12px"; f.appendChild(im); f.appendChild(el("div", null, "Bab " + i)); gr.appendChild(f); }
+      box.appendChild(gr);
+    } else if (key === "soal") {
       var ul = el("ul", "mb-sl"); c[4].forEach(function (r) { var li = el("li"); li.appendChild(el("span", null, r[0] + (r[2] ? " · " + r[2] : ""))); li.appendChild(el("b", null, fmt(r[1]) + " soal")); ul.appendChild(li); });
       box.appendChild(ul);
       var tipe = /Tipe soal Full Exam: ([^\n]+)/.exec(st.T);

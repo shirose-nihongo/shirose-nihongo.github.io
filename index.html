@@ -1649,9 +1649,9 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 <!-- ============ TOASTS ============ -->
 <div class="toast-wrap" id="toasts"></div>
 <script src="./js/themes.js?v=20261213b"></script>
-<script src="./js/landing-config.js"></script>
+<script src="./js/landing-config.js?v=20261215b"></script>
 <script src="./js/demo.js?v=20261213a"></script>
-<script src="./js/membership.js?v=20261213a"></script>
+<script src="./js/membership.js?v=20261215b"></script>
 <script src="./js/mobile-bar.js?v=20261213a"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
@@ -2402,6 +2402,7 @@ window.submitAuthPage = async () => {
       await FB.login(email, pwd);
       toast("Selamat datang! 👋");
     }
+    _pastikanKeluarLogin();
     // onAuth listener yang memindahkan ke home (kalau akun terdaftar & aktif)
     // atau kembali ke halaman login dengan pesan (kalau akun ditolak).
   } catch(e){
