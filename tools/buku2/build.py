@@ -15,17 +15,20 @@ book = json.load(open(f"{ROOT}/data/buku1/book.json"))["units"]
 urut = json.load(open(f"{ROOT}/data/buku1/bunpou-urut.json"))
 DASAR = urut["dasar"]
 ALL = bp + DASAR
-order = json.load(open(f"{SCR}/order.json"))
+order = json.load(open(f"{HERE}/order.json"))
+order_old = json.load(open(f"{HERE}/order_old.json"))
+N2I = {o["n"]: o["i"] for o in order_old}
 
 # ---------- contoh (3 per pola) ----------
-EX = {}
+EXI = {}
 for f in sorted(glob.glob(f"{HERE}/ex0*.txt")):
     for ln in open(f, encoding="utf-8"):
         ln = ln.rstrip("\n")
         if not ln.strip(): continue
         n, jp, idn = ln.split("|", 2)
-        EX.setdefault(int(n), []).append((jp, idn))
-assert all(len(EX.get(o["n"], [])) == 3 for o in order), [o["n"] for o in order if len(EX.get(o["n"], [])) != 3]
+        EXI.setdefault(N2I[int(n)], []).append((jp, idn))
+assert all(len(EXI.get(o["i"], [])) == 3 for o in order)
+EX = {o["n"]: EXI[o["i"]] for o in order}
 
 # ---------- furigana ----------
 kks = pykakasi.kakasi()
@@ -130,21 +133,31 @@ TB = {
 
 _t=TB[7][0]; TB[7][0:1]=[T("Tabel utama partikel (1/2)",_t["h"],_t["r"][:11]),T("Tabel utama partikel (2/2)",_t["h"],_t["r"][11:])]
 from extra_tables import XT
-PJ={8:'Kata tanya 5W+1H: apa, siapa, di mana, kapan, kenapa, bagaimana. Di akhir kalimat tambah か (ですか). Kata tanya yang jadi subjek memakai が (だれが来ましたか). Selain itu ada kata tanya pilihan, jumlah, dan pola 何か／何も／何でも (lihat rumus di bawah).'}; AR={8:'apa / siapa / di mana / kapan / kenapa / bagaimana?'}
+PJ={16:'Kata tanya 5W+1H: apa, siapa, di mana, kapan, kenapa, bagaimana. Di akhir kalimat tambah か (ですか). Kata tanya yang jadi subjek memakai が (だれが来ましたか). Selain itu ada kata tanya pilihan, jumlah, dan pola 何か／何も／何でも (lihat rumus di bawah).'}; AR={16:'apa / siapa / di mana / kapan / kenapa / bagaimana?'}
 LINES={
-8:["Pilihan: どれ (yang mana, ≥3)／どの＋KB／どちら (2 pilihan)／どんな＋KB (seperti apa)",
+16:["Pilihan: どれ (yang mana, ≥3)／どの＋KB／どちら (2 pilihan)／どんな＋KB (seperti apa)",
    "Jumlah: いくつ (benda／umur)・いくら (harga)・何人・何歳 (おいくつ)・何時・何曜日・何回・どのくらい (lama／jarak)",
    "＋か = \"sesuatu\": 何か食べます／だれか来ます／どこか行きます",
    "＋も～ない = \"tidak … pun\": 何も食べません／だれも来ません／どこにも行きません",
    "＋でも = \"… saja\": 何でもいいです／だれでもいいです／いつでもいいです",
    "Sopan: だれ→どなた／どこ→どちら／何歳→おいくつ／どう→いかが"],
-20:["曜日: 日(にち)月(げつ)火(か)水(すい)木(もく)金(きん)土(ど)＋曜日",
+3:["曜日: 日(にち)月(げつ)火(か)水(すい)木(もく)金(きん)土(ど)＋曜日",
     "Tanggal khusus: 1日 ついたち・2日 ふつか・3日 みっか・4日 よっか・5日 いつか・6日 むいか・7日 なのか・8日 ようか・9日 ここのか・10日 とおか・14日 じゅうよっか・20日 はつか・24日 にじゅうよっか"],
-61:["い-adj: い→く＋なります（寒くなりました）／な-adj: な→に＋なります（静かになりました）／KB＋に＋なります（春になりました）",
+110:["い-adj: い→く＋なります（寒くなりました）／な-adj: な→に＋なります（静かになりました）／KB＋に＋なります（春になりました）",
     "なる = berubah sendiri; する = mengubah（部屋を大きくします）"],
-117:["Langkah: 書く → 書かない → 書かなければ → 書かなければなりません／いけません",
+116:["Langkah: 書く → 書かない → 書かなければ → 書かなければなりません／いけません",
      "Santai: 書かなきゃ／書かなくちゃ。Lawan: 書かなくてもいいです (tidak perlu)"]}
-KEEP={8:1,9:1,20:0,26:1,61:0,117:0}; REPL={8}
+TITLE={10:"これ／それ／あれ（は）～です（か）", 65:"KB を KK-ません", 73:"【waktu】に KK-ます"}
+AR.update({10:"Ini / itu / yang di sana adalah …", 65:"Tidak (melakukan) … KB"})
+PJ.update({10:"これ／それ／あれ menunjuk benda tanpa menyebut namanya, tergantung jarak benda dari pembicara dan lawan bicara. Kata di belakangnya bebas: bisa nama benda (本です), kata tanya (何ですか), atau harga (いくらですか); いくら hanya salah satu contoh.",
+ 65:"Negatif kata kerja sopan: ます → ません. Kata benda yang tadinya を tetap pakai を (パンを食べません); boleh diganti は untuk menegaskan (パンは食べません), tapi を adalah bentuk dasarnya.",
+ 73:"Titik waktu yang tepat ditandai に (7時に起きます). Untuk waktu kira-kira, tambahkan ごろ／ぐらい di belakang jam tanpa に — itu opsional dan tidak perlu dihafal sebagai pola tersendiri (7時ごろ起きます)."})
+LINES.update({10:["Contoh isi kalimat: これは本です／それは何ですか／あれはいくらですか — bebas",
+   "Kata benda: この／その／あの KB (pola berikut). Tempat: ここ／そこ／あそこ, arah／sopan: こちら／そちら／あちら (pola ここは～です)"],
+ 21:["Arah／sopan: こちら (sini)・そちら・あちら・どちら; こちらは～です = \"Ini adalah …\" (memperkenalkan)"],
+ 64:["Urutan keterangan boleh bolak-balik, asal kata kerja di akhir: 毎朝パンを食べます = パンを毎朝食べます"],
+ 70:["で = alat／cara (バスで来ます); に = naik (バスに乗ります); を = titik berangkat (バスを降ります)"]})
+KEEP={16:1,37:1,3:0,73:1,110:0,116:0}; REPL={16,10}
 # ---------- komponen HTML ----------
 def pola_html(t):
     t = re.sub(r"^\s+|\s+$", "", t)
@@ -159,21 +172,23 @@ def tabel_html(tb):
 def card_html(o):
     i = o["i"]; x = ALL[i]; star = i >= 208
     base = (TB[i - 208] if star else x.get("tabel", []))
-    xs = XT.get(o["n"], []); keep = KEEP.get(o["n"], len(xs))
-    if o["n"] in REPL: base = []
+    xs = XT.get(o["i"], []); keep = KEEP.get(o["i"], len(xs))
+    if o["i"] in REPL: base = []
     rl = list(x.get("rumus", []))
-    rl += LINES.get(o["n"], [])
+    rl += LINES.get(o["i"], [])
     rum = "".join(f"<div>▸ {rb(r)}</div>" for r in rl if r)
     tl = [tabel_html(t) for t in (base + xs[:keep])]
     exs = "".join(f'<div class="s"><span class="e">{k+1}</span><div><div class="jp">{rb(j)}</div><div class="id">{_esc(d)}</div></div></div>' for k, (j, d) in enumerate(EX[o["n"]]))
     note = f'<div class="note">{rb(x["note"])}</div>' if x.get("note") and not star else ""
-    head = (f'<div class="ch"><span class="no">{o["n"]}</span><div class="pt">{pola_html(x["pola"])}</div>'
+    head = (f'<div class="ch"><span class="no">{o["n"]}</span><div class="pt">{pola_html(TITLE.get(o["i"], x["pola"]))}</div>'
             f'{"<span class=kons>KONSEP DASAR</span>" if star else ""}</div>'
-            f'<div class="ar">{_esc(AR.get(o["n"], x["arti"]))}</div><p class="pn">{_esc(PJ.get(o["n"], x["penjelasan"]))}</p>'
+            f'<div class="ar">{_esc(AR.get(o["i"], x["arti"]))}</div><p class="pn">{_esc(PJ.get(o["i"], x["penjelasan"]))}</p>'
             f'{"<div class=rm>"+rum+"</div>" if rum else ""}')
     exh = f'<div class="ex">{exs}</div>'
     cls = "card star" if star else "card"
-    if len(tl) <= 1 and o["n"] != 8:
+    if len(tl) == 1 and o["i"] == 16:
+        return [f'<div class="{cls}" data-n="{o["n"]}">{head}{tl[0]}</div>', f'<div class="{cls}">{note}{exh}</div>']
+    if len(tl) <= 1:
         return [f'<div class="{cls}" data-n="{o["n"]}">{head}{"".join(tl)}{note}{exh}</div>']
     parts = [f'<div class="{cls}" data-n="{o["n"]}">{head}{tl[0]}</div>']
     for t in tl[1:-1]: parts.append(f'<div class="{cls}">{t}</div>')
@@ -189,14 +204,14 @@ for u in book:
     units.append({"u": u["u"], "b": u["b"], "h": u["h"], "j": u["j"], "bj": u["bj"], "lv": u["lv"],
                   "kc": ", ".join(f"{k} {len(v)}" for k, v in u["v"].items()),
                   "cards": cards, "cn": cn, "ns": [o["n"] for o in cs],
-                  "pola": [re.sub(r"\[[^\]]*\]", "", ALL[o["i"]]["pola"]) for o in cs]})
+                  "pola": [re.sub(r"\[[^\]]*\]", "", TITLE.get(o["i"], ALL[o["i"]]["pola"])) for o in cs]})
 
 # daftar isi / indeks dikirim sebagai data, halaman diisi JS
 data = {"units": units}
 open(f"{OUT}/data.json", "w").write(json.dumps(data, ensure_ascii=False))
 
 # contoh untuk halaman "Cara membaca"
-sample_o = [o for o in order if o["n"] == 51][0]
+sample_o = [o for o in order if o["i"] == 59][0]
 sample_card = card_html(sample_o)[0]
 tpl = open(f"{HERE}/template.html", encoding="utf-8").read()
 tpl = tpl.replace("/*DATA*/", "const DATA=" + json.dumps(data, ensure_ascii=False) + ";")
