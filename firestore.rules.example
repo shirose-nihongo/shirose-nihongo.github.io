@@ -460,6 +460,7 @@ service cloud.firestore {
     // ---------- /saran/{id} : kotak saran (login boleh kirim, hanya guru yang baca/hapus) ----------
     match /saran/{sid} {
       allow create: if signedIn()
+                    && sid.matches('[A-Za-z0-9]{20}')
                     && request.resource.data.keys().hasOnly(['pesan', 'nama', 'kontak', 'kelas', 'uid', 'tgl'])
                     && request.resource.data.uid == me()
                     && request.resource.data.pesan is string
