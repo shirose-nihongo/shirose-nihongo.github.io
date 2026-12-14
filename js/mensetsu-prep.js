@@ -4,7 +4,7 @@
  * Simpan: Firestore siswa/{uid}/mensetsu_persiapan/{bidang} (+ cadangan localStorage)
  * Suara : speechSynthesis ja-JP milik browser/HP (gratis, tanpa API)
  * ===================================================================== */
-import * as EN from "./mensetsu-engine.js?v=20261120cv3";
+import * as EN from "./mensetsu-engine.js?v=20261214c";
 
 let X = null;   // konteks dari mensetsu.js
 export function initPrep(ctx) { X = ctx; }
@@ -86,7 +86,7 @@ export function furiHtml(markup) {
 const hasKanji = (t) => /[㐀-鿿]/.test(t);
 /* Furigana pertanyaan & contoh jawaban: data statis (jf/ajf), tanpa AI. Bawaan: HIDUP. */
 export const furiQ = () => X.LS.get("shirose-mensetsu-furi", true) !== false;
-export const qj = (q) => (furiQ() && q.jf ? furiHtml(q.jf) : esc(q.ja));
+export const qj = (q) => (q.no ? `<span class="ms-no">${q.no}.</span> ` : "") + (furiQ() && q.jf ? furiHtml(q.jf) : esc(q.ja));
 /** Teks bermarkup furigana (kanji[baca]) bila ada & furigana hidup; selain itu teks polos. */
 export const fz = (m, plain) => (furiQ() && m ? furiHtml(m) : esc(plain ?? stripFuri(m || "")));
 export const ajh = (q) => (furiQ() && q.ajf ? furiHtml(q.ajf) : esc(q.aj || "—"));

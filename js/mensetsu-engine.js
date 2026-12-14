@@ -45,6 +45,7 @@ export async function loadBank(key) {
   const r = await fetch(`./data/mensetsu/${encodeURIComponent(key)}.json`, { cache: "no-cache" });
   if (!r.ok) throw new Error("Bank soal bidang ini belum tersedia");
   const b = await r.json();
+  b.soal.forEach((q, n) => { q.no = n + 1; });   // nomor tetap = urutan di bank penuh (juga dipakai di tampilan per kategori)
   b.byId = Object.fromEntries(b.soal.map(q => [q.i, q]));
   return (_bank[key] = b);
 }
