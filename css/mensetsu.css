@@ -167,4 +167,4 @@
 
 .jlpt-card.hafalan{--acc:#34d399; border-color:rgba(52,211,153,.55);} .jlpt-card.hafalan .lv{color:#6ee7b7;} .jlpt-card.hafalan:hover{border-color:#34d399 !important; box-shadow:0 14px 36px rgba(52,211,153,.3) !important;}
 
-.ms-no{display:inline-block;min-width:1.9em;margin-right:4px;font-family:var(--font-ui,inherit);font-size:.85em;font-weight:800;color:var(--accent,#2563eb);opacity:.85}
+span.ms-no,.pp-ck span.ms-no{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;margin-right:10px;box-sizing:border-box;vertical-align:middle;border-radius:10px;border:1.5px solid var(--pink);background:rgba(239,106,154,.14);color:var(--pink);font-family:var(--font-ui,inherit);font-size:18px;font-weight:900;line-height:1;letter-spacing:0}
