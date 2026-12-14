@@ -103,9 +103,9 @@
    "aj": "アリ・プラセティョと申します。アリと呼んでください。",
    "ai": "Nama saya Ali Prasetyo. Silakan panggil saya Ali.",
    "c": "Sebut nama pelan dan jelas. Gunakan 〜と申します, bukan 〜です, di wawancara resmi.",
+   "b": "welding",
    "jf": "お名前[なまえ]を教[おし]えてください。",
-   "ajf": "アリ・プラセティョと申[もう]します。アリと呼[よ]んでください。",
-   "b": "welding"
+   "ajf": "アリ・プラセティョと申[もう]します。アリと呼[よ]んでください。"
   },
   {
    "i": "welding-jiko-03",
@@ -131,9 +131,9 @@
    "aj": "二十四歳です。来月、二十五歳になります。",
    "ai": "Saya 24 tahun. Bulan depan saya genap 25 tahun.",
    "c": "Latih angka dan hitungan usia (〜歳). Usia khusus: 20歳 = はたち.",
+   "b": "welding",
    "jf": "何歳[なんさい]ですか。",
-   "ajf": "二十四歳[にじゅうよんさい]です。来月[らいげつ]、二十五歳[にじゅうごさい]になります。",
-   "b": "welding"
+   "ajf": "二十四歳[にじゅうよんさい]です。来月[らいげつ]、二十五歳[にじゅうごさい]になります。"
   },
   {
    "i": "welding-jiko-04",
@@ -159,9 +159,9 @@
    "aj": "インドネシアの中部ジャワのスマランです。海に近い町です。",
    "ai": "Saya dari Semarang, Jawa Tengah, Indonesia. Kotanya dekat laut.",
    "c": "Boleh tambah satu kalimat tentang daerah asal. Pewawancara sering menanggapinya.",
+   "b": "welding",
    "jf": "出身[しゅっしん]はどこですか。",
-   "ajf": "インドネシアの中部[ちゅうぶ]ジャワのスマランです。海[うみ]に近[ちか]い町[まち]です。",
-   "b": "welding"
+   "ajf": "インドネシアの中部[ちゅうぶ]ジャワのスマランです。海[うみ]に近[ちか]い町[まち]です。"
   },
   {
    "i": "welding-jiko-05",
@@ -187,16 +187,16 @@
    "aj": "趣味はサッカーです。週末に友達とサッカーをします。体を動かすのが好きです。",
    "ai": "Hobi saya sepak bola. Di akhir pekan saya bermain bola dengan teman. Saya suka bergerak.",
    "c": "Hindari jawaban yang terkesan malas atau begadang (mis. main game sampai malam). Pilih hobi sehat.",
+   "b": "welding",
    "jf": "趣味[しゅみ]は何[なん]ですか。",
-   "ajf": "趣味[しゅみ]はサッカーです。週末[しゅうまつ]に友達[ともだち]とサッカーをします。体[からだ]を動[うご]かすのが好[す]きです。",
-   "b": "welding"
+   "ajf": "趣味[しゅみ]はサッカーです。週末[しゅうまつ]に友達[ともだち]とサッカーをします。体[からだ]を動[うご]かすのが好[す]きです。"
   },
   {
    "i": "welding-jiko-06",
    "k": "jiko",
    "l": 3,
-   "ja": "自分の長所と短所を教えてください。",
-   "id": "Sebutkan kelebihan dan kekurangan Anda.",
+   "ja": "溶接の仕事に向いている長所と、短所を教えてください。",
+   "id": "Sebutkan kelebihan Anda yang cocok untuk pekerjaan pengelasan, dan kekurangan Anda.",
    "v": [
     [
      "長所",
@@ -207,85 +207,85 @@
      "kekurangan"
     ],
     [
-     "まじめ",
-     "rajin/serius"
+     "集中力",
+     "daya konsentrasi"
     ],
     [
-     "心配しすぎる",
-     "terlalu khawatir"
+     "細かい",
+     "detail/halus"
     ]
    ],
-   "m": "Menilai kejujuran dan kesadaran diri, serta usaha memperbaiki kekurangan.",
-   "aj": "長所はまじめなところです。短所は、少し心配しすぎるところです。でも、メモを取ってミスを減らすようにしています。",
-   "ai": "Kelebihan saya rajin. Kekurangan saya agak terlalu khawatir. Tetapi saya mencatat supaya mengurangi kesalahan.",
-   "c": "Selalu sebut kekurangan + usaha memperbaikinya. Jangan sebut kekurangan fatal (mis. malas, tidak disiplin).",
-   "jf": "自分[じぶん]の長所[ちょうしょ]と短所[たんしょ]を教[おし]えてください。",
-   "ajf": "長所[ちょうしょ]はまじめなところです。短所[たんしょ]は、少[すこ]し心配[しんぱい]しすぎるところです。でも、メモを取[と]ってミスを減[へ]らすようにしています。",
-   "b": "welding"
+   "m": "Melihat apakah kandidat bisa memperkenalkan diri dengan sopan dan jelas.",
+   "aj": "長所は、集中力があって、細かい作業が好きなところです。短所は、少し心配しすぎるところです。でも、作業の前にしっかり確認して、ミスを減らします。",
+   "ai": "Kelebihan saya punya konsentrasi dan suka pekerjaan detail. Kekurangan saya terlalu khawatir. Tetapi saya memeriksa dengan teliti sebelum bekerja untuk mengurangi kesalahan.",
+   "c": "Suara jelas, sopan, nama-asal-usia-motivasi singkat.",
+   "b": "welding",
+   "jf": "溶接[ようせつ]の仕事[しごと]に向[む]いている長所[ちょうしょ]と、短所[たんしょ]を教[おし]えてください。",
+   "ajf": "長所[ちょうしょ]は、集中力[しゅうちゅうりょく]があって、細[こま]かい作業[さぎょう]が好[す]きなところです。短所[たんしょ]は、少[すこ]し心配[しんぱい]しすぎるところです。でも、作業[さぎょう]の前[まえ]にしっかり確認[かくにん]して、ミスを減[へ]らします。"
   },
   {
    "i": "welding-jiko-07",
    "k": "jiko",
    "l": 2,
-   "ja": "日本語はどのくらい勉強しましたか。",
-   "id": "Sudah berapa lama Anda belajar bahasa Jepang?",
+   "ja": "溶接の経験や、勉強したことはありますか。",
+   "id": "Apakah Anda punya pengalaman atau pernah belajar pengelasan?",
    "v": [
     [
-     "勉強する",
-     "belajar"
+     "経験",
+     "pengalaman"
     ],
     [
-     "毎日",
-     "setiap hari"
+     "アーク溶接",
+     "las busur listrik"
     ],
     [
-     "単語",
-     "kosakata"
+     "練習",
+     "latihan"
     ],
     [
-     "練習する",
-     "berlatih"
+     "板",
+     "pelat"
     ]
    ],
-   "m": "Memperkirakan kemampuan bahasa dan kesungguhan belajar.",
-   "aj": "八か月勉強しました。毎日一時間、単語と会話を練習しています。",
-   "ai": "Saya belajar 8 bulan. Setiap hari saya berlatih kosakata dan percakapan selama satu jam.",
-   "c": "Sebut lama belajar dan cara belajar. Jawaban jujur lebih baik daripada melebih-lebihkan.",
-   "jf": "日本語[にほんご]はどのくらい勉強[べんきょう]しましたか。",
-   "ajf": "八[はち]か月[がつ]勉強[べんきょう]しました。毎日[まいにち]一時間[いちじかん]、単語[たんご]と会話[かいわ]を練習[れんしゅう]しています。",
-   "b": "welding"
+   "m": "Melihat apakah kandidat bisa memperkenalkan diri dengan sopan dan jelas.",
+   "aj": "はい、学校で三か月、溶接の練習をしました。アーク溶接で、板をつなぐ練習をしました。まだ経験は少ないですが、がんばって覚えます。",
+   "ai": "Ya, saya berlatih pengelasan selama tiga bulan di sekolah. Saya berlatih menyambung pelat dengan las busur listrik. Pengalaman saya masih sedikit, tetapi saya akan berusaha belajar.",
+   "c": "Suara jelas, sopan, nama-asal-usia-motivasi singkat.",
+   "b": "welding",
+   "jf": "溶接[ようせつ]の経験[けいけん]や、勉強[べんきょう]したことはありますか。",
+   "ajf": "はい、学校[がっこう]で三[さん]か月[げつ]、溶接[ようせつ]の練習[れんしゅう]をしました。アーク溶接[ようせつ]で、板[いた]をつなぐ練習[れんしゅう]をしました。まだ経験[けいけん]は少[すこ]ないですが、がんばって覚[おぼ]えます。"
   },
   {
    "i": "welding-jiko-08",
    "k": "jiko",
    "l": 1,
-   "ja": "健康状態はどうですか。",
-   "id": "Bagaimana kondisi kesehatan Anda?",
+   "ja": "健康状態はどうですか。目や手は大丈夫ですか。",
+   "id": "Bagaimana kondisi kesehatan Anda? Apakah mata dan tangan Anda baik?",
    "v": [
     [
-     "健康",
-     "sehat"
+     "健康状態",
+     "kondisi kesehatan"
     ],
     [
-     "丈夫",
-     "kuat"
+     "目",
+     "mata"
     ],
     [
-     "大きな病気",
-     "penyakit berat"
+     "手",
+     "tangan"
     ],
     [
-     "運動",
-     "olahraga"
+     "休ませる",
+     "mengistirahatkan"
     ]
    ],
-   "m": "Memastikan kandidat sanggup bekerja secara fisik.",
-   "aj": "はい、元気です。大きな病気はありません。毎朝、軽い運動をしています。",
-   "ai": "Ya, saya sehat. Tidak ada penyakit berat. Setiap pagi saya berolahraga ringan.",
-   "c": "Jawab jujur. Perusahaan khawatir soal cuti panjang karena sakit.",
-   "jf": "健康状態[けんこうじょうたい]はどうですか。",
-   "ajf": "はい、元気[げんき]です。大[おお]きな病気[びょうき]はありません。毎朝[まいあさ]、軽[かる]い運動[うんどう]をしています。",
-   "b": "welding"
+   "m": "Melihat apakah kandidat bisa memperkenalkan diri dengan sopan dan jelas.",
+   "aj": "はい、元気です。目も手も大丈夫です。溶接は目と手が大切なので、毎日、休むときは目を休ませます。",
+   "ai": "Ya, saya sehat. Mata dan tangan saya baik. Dalam pengelasan mata dan tangan itu penting, jadi saya mengistirahatkan mata setiap hari.",
+   "c": "Suara jelas, sopan, nama-asal-usia-motivasi singkat.",
+   "b": "welding",
+   "jf": "健康状態[けんこうじょうたい]はどうですか。目[め]や手[て]は大丈夫[だいじょうぶ]ですか。",
+   "ajf": "はい、元気[げんき]です。目[め]も手[て]も大丈夫[だいじょうぶ]です。溶接[ようせつ]は目[め]と手[て]が大切[たいせつ]なので、毎日[まいにち]、休[やす]むときは目[め]を休[やす]ませます。"
   },
   {
    "i": "welding-shibou-01",
@@ -855,143 +855,143 @@
    "i": "welding-seikatsu-01",
    "k": "seikatsu",
    "l": 1,
-   "ja": "日本で行ってみたい場所はどこですか。",
-   "id": "Tempat mana di Jepang yang ingin Anda kunjungi?",
+   "ja": "日本で行ってみたい溶接の工場や場所はありますか。",
+   "id": "Adakah pabrik atau tempat pengelasan di Jepang yang ingin Anda kunjungi?",
    "v": [
     [
-     "行ってみたい",
-     "ingin mencoba pergi"
+     "橋",
+     "jembatan"
     ],
     [
-     "富士山",
-     "Gunung Fuji"
+     "建物",
+     "bangunan"
     ],
     [
-     "休みの日",
-     "hari libur"
+     "見てみたい",
+     "ingin melihat"
     ],
     [
-     "電車",
-     "kereta"
+     "すごい",
+     "hebat"
     ]
    ],
-   "m": "Mengobrol ringan; melihat ketertarikan pada Jepang.",
-   "aj": "富士山に行ってみたいです。写真で見て、とてもきれいだと思いました。休みの日に電車で行きたいです。",
-   "ai": "Saya ingin pergi ke Gunung Fuji. Saya melihat fotonya dan menurut saya sangat indah. Saya ingin pergi naik kereta di hari libur.",
-   "c": "Tambahkan alasan (なぜなら / 〜からです). Jawaban satu kata terlalu singkat.",
-   "jf": "日本[にほん]で行[い]ってみたい場所[ばしょ]はどこですか。",
-   "ajf": "富士山[ふじさん]に行[い]ってみたいです。写真[しゃしん]で見[み]て、とてもきれいだと思[おも]いました。休[やす]みの日[にち]に電車[でんしゃ]で行[い]きたいです。",
-   "b": "welding"
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "日本の大きい橋や、高い建物を見てみたいです。あの中に、たくさんの溶接があると思うと、すごいと思います。",
+   "ai": "Saya ingin melihat jembatan besar dan gedung tinggi di Jepang. Membayangkan banyak lasan di dalamnya, saya kagum.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "welding",
+   "jf": "日本[にほん]で行[い]ってみたい溶接[ようせつ]の工場[こうじょう]や場所[ばしょ]はありますか。",
+   "ajf": "日本[にほん]の大[おお]きい橋[はし]や、高[たか]い建物[たてもの]を見[み]てみたいです。あの中[なか]に、たくさんの溶接[ようせつ]があると思[おも]うと、すごいと思[おも]います。"
   },
   {
    "i": "welding-seikatsu-02",
    "k": "seikatsu",
    "l": 1,
-   "ja": "日本で何をしたいですか。",
-   "id": "Apa yang ingin Anda lakukan di Jepang?",
+   "ja": "日本で溶接のほかに、何をしたいですか。",
+   "id": "Selain pengelasan, apa yang ingin Anda lakukan di Jepang?",
    "v": [
     [
-     "がんばる",
-     "berusaha keras"
+     "上手",
+     "mahir"
     ],
     [
-     "上手になる",
-     "menjadi mahir"
+     "説明",
+     "penjelasan"
     ],
     [
-     "いろいろな",
-     "bermacam-macam"
+     "図面",
+     "gambar kerja"
     ],
     [
-     "町",
-     "kota"
+     "休みの日",
+     "hari libur"
     ]
    ],
-   "m": "Melihat motivasi di luar pekerjaan; apakah kandidat realistis.",
-   "aj": "仕事をがんばって、日本語も上手になりたいです。休みの日には、いろいろな町を見たいです。",
-   "ai": "Saya ingin bekerja keras dan juga mahir berbahasa Jepang. Di hari libur saya ingin melihat berbagai kota.",
-   "c": "Utamakan pekerjaan dan belajar, baru hiburan.",
-   "jf": "日本[にほん]で何[なに]をしたいですか。",
-   "ajf": "仕事[しごと]をがんばって、日本語[にほんご]も上手[じょうず]になりたいです。休[やす]みの日[にち]には、いろいろな町[まち]を見[み]たいです。",
-   "b": "welding"
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "仕事をがんばって、日本語も上手になりたいです。図面や、先輩の説明が分かるようになりたいです。",
+   "ai": "Saya ingin giat bekerja dan menguasai bahasa Jepang. Saya ingin bisa memahami gambar kerja dan penjelasan senior.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "welding",
+   "jf": "日本[にほん]で溶接[ようせつ]のほかに、何[なに]をしたいですか。",
+   "ajf": "仕事[しごと]をがんばって、日本語[にほんご]も上手[じょうず]になりたいです。図面[ずめん]や、先輩[せんぱい]の説明[せつめい]が分[わ]かるようになりたいです。"
   },
   {
    "i": "welding-seikatsu-03",
    "k": "seikatsu",
    "l": 2,
-   "ja": "日本の生活についてどう思いますか。",
-   "id": "Bagaimana pendapat Anda tentang kehidupan di Jepang?",
+   "ja": "日本の溶接の現場の、ルールについてどう思いますか。",
+   "id": "Bagaimana pendapat Anda tentang aturan di tempat kerja pengelasan di Jepang?",
    "v": [
     [
      "ルール",
      "aturan"
     ],
     [
-     "ごみの分け方",
-     "cara memilah sampah"
+     "現場",
+     "lokasi kerja"
     ],
     [
-     "きれい",
-     "bersih"
+     "守る",
+     "menaati/melindungi"
     ],
     [
-     "覚える",
-     "menghafal"
+     "命",
+     "nyawa"
     ]
    ],
-   "m": "Melihat kesiapan beradaptasi dengan budaya dan aturan Jepang.",
-   "aj": "ルールが多くて、とてもきれいな国だと思います。ごみの分け方など、早く覚えたいです。",
-   "ai": "Menurut saya Jepang punya banyak aturan dan sangat bersih. Saya ingin cepat menghafal hal seperti cara memilah sampah.",
-   "c": "Tunjukkan kemauan mengikuti aturan. Jangan hanya mengeluh soal biaya hidup/cuaca.",
-   "jf": "日本[にほん]の生活[せいかつ]についてどう思[おも]いますか。",
-   "ajf": "ルールが多[おお]くて、とてもきれいな国[くに]だと思[おも]います。ごみの分[わ]け方[ほう]など、早[はや]く覚[おぼ]えたいです。",
-   "b": "welding"
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "安全のルールが、とても細かいと聞きました。命を守るために、大切だと思います。ルールを早く覚えて、守ります。",
+   "ai": "Saya dengar aturan keselamatannya sangat rinci. Menurut saya itu penting untuk melindungi nyawa. Saya akan cepat menghafalnya dan menaatinya.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "welding",
+   "jf": "日本[にほん]の溶接[ようせつ]の現場[げんば]の、ルールについてどう思[おも]いますか。",
+   "ajf": "安全[あんぜん]のルールが、とても細[こま]かいと聞[き]きました。命[いのち]を守[まも]るために、大切[たいせつ]だと思[おも]います。ルールを早[はや]く覚[おぼ]えて、守[まも]ります。"
   },
   {
    "i": "welding-seikatsu-04",
    "k": "seikatsu",
    "l": 1,
-   "ja": "日本の文化で興味があることは何ですか。",
-   "id": "Apa budaya Jepang yang Anda minati?",
+   "ja": "日本の職人さんについて、どう思いますか。",
+   "id": "Bagaimana pendapat Anda tentang para pengrajin (shokunin) di Jepang?",
    "v": [
     [
-     "文化",
-     "budaya"
+     "職人",
+     "pengrajin"
     ],
     [
-     "お辞儀",
-     "membungkuk (salam)"
+     "責任感",
+     "rasa tanggung jawab"
     ],
     [
-     "あいさつ",
-     "salam"
+     "仕上げる",
+     "menyelesaikan"
     ],
     [
-     "すばらしい",
-     "luar biasa"
+     "尊敬",
+     "hormat"
     ]
    ],
-   "m": "Melihat apakah kandidat menghargai budaya Jepang.",
-   "aj": "お辞儀と、あいさつの文化に興味があります。みんなが丁寧に話すので、すばらしいと思います。",
-   "ai": "Saya tertarik pada budaya membungkuk dan salam. Semua orang berbicara dengan sopan, menurut saya itu luar biasa.",
-   "c": "Budaya kerja (salam, tepat waktu) lebih disukai daripada hanya anime atau game.",
-   "jf": "日本[にほん]の文化[ぶんか]で興味[きょうみ]があることは何[なん]ですか。",
-   "ajf": "お辞儀[じぎ]と、あいさつの文化[ぶんか]に興味[きょうみ]があります。みんなが丁寧[ていねい]に話[はな]すので、すばらしいと思[おも]います。",
-   "b": "welding"
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "日本の職人さんは、仕事が丁寧で、とても責任感があると思います。溶接も、きれいに仕上げる技術を学びたいです。",
+   "ai": "Menurut saya para pengrajin Jepang teliti dan sangat bertanggung jawab. Dalam pengelasan pun saya ingin belajar teknik menyelesaikan dengan rapi.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "welding",
+   "jf": "日本[にほん]の職人[しょくにん]さんについて、どう思[おも]いますか。",
+   "ajf": "日本[にほん]の職人[しょくにん]さんは、仕事[しごと]が丁寧[ていねい]で、とても責任感[せきにんかん]があると思[おも]います。溶接[ようせつ]も、きれいに仕上[しあ]げる技術[ぎじゅつ]を学[まな]びたいです。"
   },
   {
    "i": "welding-seikatsu-05",
    "k": "seikatsu",
    "l": 2,
-   "ja": "家族は日本で働くことに賛成していますか。",
-   "id": "Apakah keluarga Anda setuju Anda bekerja di Jepang?",
+   "ja": "ご家族は、溶接の仕事で日本に行くことに賛成していますか。",
+   "id": "Apakah keluarga Anda setuju Anda pergi ke Jepang untuk bekerja di bidang pengelasan?",
    "v": [
     [
-     "賛成する",
+     "賛成",
      "setuju"
     ],
     [
-     "応援する",
+     "応援",
      "mendukung"
     ],
     [
@@ -1003,45 +1003,45 @@
      "telepon"
     ]
    ],
-   "m": "Memastikan kandidat tidak akan pulang cepat karena tekanan keluarga.",
-   "aj": "はい、賛成しています。両親は私の夢を応援してくれています。毎週、電話で話すつもりです。",
-   "ai": "Ya, mereka setuju. Orang tua saya mendukung impian saya. Saya berencana menelepon mereka setiap minggu.",
-   "c": "Jawaban 'ya, mendukung' paling aman. Jika keluarga ragu, jelaskan dengan tenang.",
-   "jf": "家族[かぞく]は日本[にほん]で働[はたら]くことに賛成[さんせい]していますか。",
-   "ajf": "はい、賛成[さんせい]しています。両親[りょうしん]は私[わたし]の夢[ゆめ]を応援[おうえん]してくれています。毎週[まいしゅう]、電話[でんわ]で話[はな]すつもりです。",
-   "b": "welding"
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "はい、賛成しています。両親は、技術を身につけることは大切だと言って、応援してくれています。毎週、電話で話すつもりです。",
+   "ai": "Ya, mereka setuju. Orang tua saya bilang menguasai keterampilan itu penting, dan mereka mendukung saya. Saya berencana menelepon setiap minggu.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "welding",
+   "jf": "ご家族[かぞく]は、溶接[ようせつ]の仕事[しごと]で日本[にほん]に行[い]くことに賛成[さんせい]していますか。",
+   "ajf": "はい、賛成[さんせい]しています。両親[りょうしん]は、技術[ぎじゅつ]を身[み]につけることは大切[たいせつ]だと言[い]って、応援[おうえん]してくれています。毎週[まいしゅう]、電話[でんわ]で話[はな]すつもりです。"
   },
   {
    "i": "welding-seikatsu-06",
    "k": "seikatsu",
    "l": 2,
-   "ja": "日本で困ったことがあったら、どうしますか。",
-   "id": "Kalau mengalami kesulitan di Jepang, apa yang akan Anda lakukan?",
+   "ja": "作業で困ったことがあったら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau ada kesulitan dalam pekerjaan?",
    "v": [
     [
-     "困る",
-     "kesulitan"
-    ],
-    [
-     "相談する",
+     "相談",
      "berkonsultasi"
     ],
     [
-     "担当者",
+     "責任者",
      "penanggung jawab"
     ],
     [
-     "先輩",
-     "senior"
+     "判断",
+     "menilai/memutuskan"
+    ],
+    [
+     "危ない",
+     "berbahaya"
     ]
    ],
-   "m": "Menilai apakah kandidat tahu cara meminta bantuan, bukan memendam masalah.",
-   "aj": "まず、会社の担当者や先輩に相談します。わからないままにしないようにします。",
-   "ai": "Pertama, saya akan berkonsultasi dengan penanggung jawab perusahaan atau senior. Saya tidak akan membiarkannya tanpa dipahami.",
-   "c": "Kata kunci: 相談する (konsultasi). Pewawancara suka kandidat yang melapor lebih awal.",
-   "jf": "日本[にほん]で困[こま]ったことがあったら、どうしますか。",
-   "ajf": "まず、会社[かいしゃ]の担当者[たんとうしゃ]や先輩[せんぱい]に相談[そうだん]します。わからないままにしないようにします。",
-   "b": "welding"
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "まず、先輩や責任者に相談します。溶接は、一人で判断すると危ないので、わからないままにしないようにします。",
+   "ai": "Pertama saya berkonsultasi dengan senior atau penanggung jawab. Mengelas dengan keputusan sendiri itu berbahaya, jadi saya tidak membiarkan hal yang tidak jelas.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "welding",
+   "jf": "作業[さぎょう]で困[こま]ったことがあったら、どうしますか。",
+   "ajf": "まず、先輩[せんぱい]や責任者[せきにんしゃ]に相談[そうだん]します。溶接[ようせつ]は、一人[ひとり]で判断[はんだん]すると危[あぶ]ないので、わからないままにしないようにします。"
   },
   {
    "i": "welding-seikatsu-07",
@@ -1073,7 +1073,7 @@
    "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
    "b": "welding",
    "jf": "工場[こうじょう]の近[ちか]くの町[まち]での生活[せいかつ]に、不便[ふべん]なことがあっても大丈夫[だいじょうぶ]ですか。",
-   "ajf": "大丈夫[だいじょうぶ]です。寮[りょう]から会社[かいしゃ]までの行[い]き方[ほう]を、調[しら]べておきます。休[やす]みの日[ひ]は、買[か]い物[もの]や勉強[べんきょう]をします。"
+   "ajf": "大丈夫[だいじょうぶ]です。寮[りょう]から会社[かいしゃ]までの行[い]き方[かた]を、調[しら]べておきます。休[やす]みの日[ひ]は、買[か]い物[もの]や勉強[べんきょう]をします。"
   },
   {
    "i": "welding-seikatsu-08",
@@ -1111,8 +1111,8 @@
    "i": "welding-mokuhyou-01",
    "k": "mokuhyou",
    "l": 2,
-   "ja": "将来の目標は何ですか。",
-   "id": "Apa tujuan Anda di masa depan?",
+   "ja": "溶接の仕事で、将来の目標は何ですか。",
+   "id": "Apa tujuan masa depan Anda di bidang pengelasan?",
    "v": [
     [
      "目標",
@@ -1125,111 +1125,115 @@
     [
      "家族を支える",
      "menopang keluarga"
+    ],
+    [
+     "将来",
+     "masa depan"
     ]
    ],
    "m": "Melihat tujuan jangka panjang yang realistis.",
-   "aj": "溶接の仕事の技術をしっかり身につけて、仕事に自信を持てる人になりたいです。そして、将来は家族を支えたいです。",
-   "ai": "Saya ingin menguasai keterampilan di bidang Welding dan menjadi orang yang percaya diri dalam bekerja. Lalu di masa depan saya ingin menopang keluarga.",
+   "aj": "溶接の技術をしっかり身につけて、いろいろな溶接ができる人になりたいです。そして、将来は家族を支えたいです。",
+   "ai": "Saya ingin menguasai teknik las dan menjadi orang yang bisa berbagai jenis pengelasan. Lalu di masa depan saya ingin menopang keluarga.",
    "c": "Sebut target konkret dan realistis.",
    "b": "welding",
-   "jf": "将来[しょうらい]の目標[もくひょう]は何[なん]ですか。",
-   "ajf": "溶接[ようせつ]の仕事[しごと]の技術[ぎじゅつ]をしっかり身[み]につけて、仕事[しごと]に自信[じしん]を持[も]てる人[ひと]になりたいです。そして、将来[しょうらい]は家族[かぞく]を支[ささ]えたいです。"
+   "jf": "溶接[ようせつ]の仕事[しごと]で、将来[しょうらい]の目標[もくひょう]は何[なん]ですか。",
+   "ajf": "溶接[ようせつ]の技術[ぎじゅつ]をしっかり身[み]につけて、いろいろな溶接[ようせつ]ができる人[ひと]になりたいです。そして、将来[しょうらい]は家族[かぞく]を支[ささ]えたいです。"
   },
   {
    "i": "welding-mokuhyou-02",
    "k": "mokuhyou",
    "l": 2,
-   "ja": "日本で何年間働きたいですか。",
-   "id": "Berapa tahun Anda ingin bekerja di Jepang?",
+   "ja": "日本で何年間、溶接の仕事をしたいですか。",
+   "id": "Berapa tahun Anda ingin bekerja di bidang pengelasan di Jepang?",
    "v": [
     [
-     "〜年間",
-     "selama ... tahun"
-    ],
-    [
-     "まず",
-     "pertama"
+     "五年間",
+     "lima tahun"
     ],
     [
      "チャンス",
      "kesempatan"
     ],
     [
+     "難しい",
+     "sulit"
+    ],
+    [
      "長く",
      "lama"
     ]
    ],
-   "m": "Perusahaan ingin tenaga kerja yang bertahan lama dan tidak berhenti di tengah jalan.",
-   "aj": "まず五年間、がんばりたいです。その後、チャンスがあれば、もっと長く働きたいと思っています。",
-   "ai": "Pertama, saya ingin berusaha selama lima tahun. Setelah itu, jika ada kesempatan, saya ingin bekerja lebih lama.",
-   "c": "Jawaban 'sebentar saja' memberi kesan buruk. Tunjukkan komitmen.",
-   "jf": "日本[にほん]で何年間[なんねんかん]働[はたら]きたいですか。",
-   "ajf": "まず五年間[ごねんかん]、がんばりたいです。その後[のち]、チャンスがあれば、もっと長[なが]く働[はたら]きたいと思[おも]っています。",
-   "b": "welding"
+   "m": "Melihat tujuan jangka panjang yang realistis.",
+   "aj": "まず五年間、がんばりたいです。その後、チャンスがあれば、もっと長く働いて、もっと難しい溶接もしたいです。",
+   "ai": "Pertama saya ingin berusaha selama lima tahun. Setelah itu bila ada kesempatan, saya ingin bekerja lebih lama dan mengerjakan pengelasan yang lebih sulit.",
+   "c": "Sebut target konkret dan realistis.",
+   "b": "welding",
+   "jf": "日本[にほん]で何年間[なんねんかん]、溶接[ようせつ]の仕事[しごと]をしたいですか。",
+   "ajf": "まず五年間[ごねんかん]、がんばりたいです。その後[あと]、チャンスがあれば、もっと長[なが]く働[はたら]いて、もっと難[むずか]しい溶接[ようせつ]もしたいです。"
   },
   {
    "i": "welding-mokuhyou-03",
    "k": "mokuhyou",
    "l": 2,
-   "ja": "日本で働いて何を学びたいですか。",
-   "id": "Apa yang ingin Anda pelajari dengan bekerja di Jepang?",
+   "ja": "日本で溶接について、何を学びたいですか。",
+   "id": "Apa yang ingin Anda pelajari tentang pengelasan di Jepang?",
    "v": [
     [
-     "学ぶ",
-     "belajar"
+     "種類",
+     "jenis"
     ],
     [
-     "やり方",
+     "方法",
      "cara"
     ],
     [
-     "時間を守る",
-     "tepat waktu"
+     "きれいに",
+     "dengan rapi"
     ],
     [
-     "習慣",
-     "kebiasaan"
+     "学ぶ",
+     "belajar"
     ]
    ],
-   "m": "Melihat sikap belajar dan penghargaan pada etos kerja Jepang.",
-   "aj": "日本の仕事のやり方と、時間を守る習慣を学びたいです。日本語ももっと上手になりたいです。",
-   "ai": "Saya ingin belajar cara kerja Jepang dan kebiasaan menepati waktu. Saya juga ingin lebih mahir berbahasa Jepang.",
-   "c": "Jawaban tentang uang saja kurang baik. Tonjolkan skill dan sikap kerja.",
-   "jf": "日本[にほん]で働[はたら]いて何[なに]を学[まな]びたいですか。",
-   "ajf": "日本[にほん]の仕事[しごと]のやり方[かた]と、時間[じかん]を守[まも]る習慣[しゅうかん]を学[まな]びたいです。日本語[にほんご]ももっと上手[じょうず]になりたいです。",
-   "b": "welding"
+   "m": "Melihat tujuan jangka panjang yang realistis.",
+   "aj": "安全な溶接の方法と、きれいに仕上げる技術を学びたいです。いろいろな溶接の種類も、できるようになりたいです。",
+   "ai": "Saya ingin belajar cara mengelas dengan aman dan teknik menyelesaikan dengan rapi. Saya juga ingin bisa berbagai jenis las.",
+   "c": "Sebut target konkret dan realistis.",
+   "b": "welding",
+   "jf": "日本[にほん]で溶接[ようせつ]について、何[なに]を学[まな]びたいですか。",
+   "ajf": "安全[あんぜん]な溶接[ようせつ]の方法[ほうほう]と、きれいに仕上[しあ]げる技術[ぎじゅつ]を学[まな]びたいです。いろいろな溶接[ようせつ]の種類[しゅるい]も、できるようになりたいです。"
   },
   {
    "i": "welding-mokuhyou-04",
    "k": "mokuhyou",
    "l": 3,
-   "ja": "5年後、どうなりたいですか。",
-   "id": "Lima tahun lagi, Anda ingin menjadi seperti apa?",
+   "ja": "五年後、どうなりたいですか。溶接の資格はとりたいですか。",
+   "id": "Ingin menjadi seperti apa lima tahun lagi? Apakah Anda ingin mengambil sertifikat las?",
    "v": [
     [
-     "五年後",
-     "lima tahun lagi"
-    ],
-    [
-     "慣れる",
-     "terbiasa"
+     "資格",
+     "sertifikat"
     ],
     [
      "後輩",
      "junior"
     ],
     [
-     "合格する",
+     "慣れる",
+     "terbiasa"
+    ],
+    [
+     "合格",
      "lulus"
     ]
    ],
-   "m": "Melihat rencana karier realistis dan keinginan berkembang.",
-   "aj": "五年後は、仕事に慣れて、後輩に教えられるようになりたいです。日本語もN3に合格したいです。",
-   "ai": "Lima tahun lagi saya ingin terbiasa dengan pekerjaan dan bisa mengajari junior. Saya juga ingin lulus JLPT N3.",
-   "c": "Pakai target konkret (mis. lulus N3, jadi senior yang dipercaya).",
-   "jf": "5年後[ねんご]、どうなりたいですか。",
-   "ajf": "五年[ごねん]後[のち]は、仕事[しごと]に慣[な]れて、後輩[こうはい]に教[おし]えられるようになりたいです。日本語[にほんご]もN3に合格[ごうかく]したいです。",
-   "b": "welding"
+   "m": "Melihat tujuan jangka panjang yang realistis.",
+   "aj": "五年後は、仕事に慣れて、後輩に教えられるようになりたいです。溶接の資格もとって、日本語もN3に合格したいです。",
+   "ai": "Lima tahun lagi saya ingin terbiasa bekerja dan bisa mengajar junior. Saya juga ingin mengambil sertifikat las dan lulus N3.",
+   "c": "Sebut target konkret dan realistis.",
+   "b": "welding",
+   "jf": "五年後[ごねんご]、どうなりたいですか。溶接[ようせつ]の資格[しかく]はとりたいですか。",
+   "ajf": "五年後[ごねんご]は、仕事[しごと]に慣[な]れて、後輩[こうはい]に教[おし]えられるようになりたいです。溶接[ようせつ]の資格[しかく]もとって、日本語[にほんご]もN3に合格[ごうかく]したいです。"
   },
   {
    "i": "welding-mokuhyou-05",
@@ -1267,29 +1271,33 @@
    "i": "welding-taiou-01",
    "k": "taiou",
    "l": 2,
-   "ja": "先輩や上司から注意されたら、どうしますか。",
-   "id": "Apa yang Anda lakukan kalau ditegur senior atau atasan?",
+   "ja": "溶接のやり方について、先輩から注意されたら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau ditegur senior soal cara mengelas?",
    "v": [
     [
      "注意される",
      "ditegur"
     ],
     [
-     "素直",
-     "terbuka"
+     "素直に",
+     "dengan terbuka"
     ],
     [
      "メモ",
      "catatan"
+    ],
+    [
+     "やり方",
+     "cara"
     ]
    ],
    "m": "Menilai sikap dan respons kandidat di tempat kerja.",
-   "aj": "素直に聞いて、「はい、わかりました」と言います。やり方をメモして、次から気をつけます。",
-   "ai": "Saya mendengarkan dengan terbuka dan berkata \"Ya, saya mengerti\". Saya mencatat caranya dan lebih berhati-hati berikutnya.",
+   "aj": "素直に聞いて、「はい、わかりました」と言います。やり方をメモして、次の溶接から気をつけます。",
+   "ai": "Saya mendengarkan dengan terbuka dan berkata \"Ya, saya mengerti\". Saya mencatat caranya dan berhati-hati mulai pengelasan berikutnya.",
    "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
    "b": "welding",
-   "jf": "先輩[せんぱい]や上司[じょうし]から注意[ちゅうい]されたら、どうしますか。",
-   "ajf": "素直[すなお]に聞[き]いて、「はい、わかりました」と言[い]います。やり方[かた]をメモして、次[つぎ]から気[き]をつけます。"
+   "jf": "溶接[ようせつ]のやり方[かた]について、先輩[せんぱい]から注意[ちゅうい]されたら、どうしますか。",
+   "ajf": "素直[すなお]に聞[き]いて、「はい、わかりました」と言[い]います。やり方[かた]をメモして、次[つぎ]の溶接[ようせつ]から気[き]をつけます。"
   },
   {
    "i": "welding-taiou-02",
@@ -1327,72 +1335,72 @@
    "i": "welding-taiou-03",
    "k": "taiou",
    "l": 3,
-   "ja": "同僚と作業の方法で意見が合わなかったら、どうしますか。",
-   "id": "Jika pendapat Anda berbeda dengan rekan soal cara kerja, apa yang Anda lakukan?",
+   "ja": "溶接の方法で、同僚と意見が合わなかったら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau pendapat Anda berbeda dengan rekan soal metode pengelasan?",
    "v": [
     [
      "意見",
      "pendapat"
     ],
     [
-     "責任者",
-     "penanggung jawab"
-    ],
-    [
-     "やり方",
-     "cara"
+     "合わない",
+     "tidak cocok"
     ],
     [
      "従う",
      "mengikuti"
+    ],
+    [
+     "勝手に",
+     "semaunya"
     ]
    ],
-   "m": "Menilai kerja sama dan kepatuhan.",
-   "aj": "まず相手の意見を聞きます。決まらないときは、責任者に聞いて、その指示に従います。",
-   "ai": "Pertama saya mendengar pendapat rekan. Jika tidak selesai, saya bertanya pada penanggung jawab dan mengikuti instruksinya.",
-   "c": "Ikuti instruksi penanggung jawab.",
-   "jf": "同僚[どうりょう]と作業[さぎょう]の方法[ほうほう]で意見[いけん]が合[あ]わなかったら、どうしますか。",
-   "ajf": "まず相手[あいて]の意見[いけん]を聞[き]きます。決[き]まらないときは、責任者[せきにんしゃ]に聞[き]いて、その指示[しじ]に従[したが]います。",
-   "b": "welding"
+   "m": "Menilai sikap dan respons kandidat di tempat kerja.",
+   "aj": "まず相手の意見を聞きます。決まらないときは、責任者に聞いて、その指示に従います。溶接の方法は、勝手に変えません。",
+   "ai": "Pertama saya mendengar pendapat lawan bicara. Kalau tidak sepakat, saya bertanya kepada penanggung jawab dan mengikuti instruksinya. Saya tidak mengubah metode las sembarangan.",
+   "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
+   "b": "welding",
+   "jf": "溶接[ようせつ]の方法[ほうほう]で、同僚[どうりょう]と意見[いけん]が合[あ]わなかったら、どうしますか。",
+   "ajf": "まず相手[あいて]の意見[いけん]を聞[き]きます。決[き]まらないときは、責任者[せきにんしゃ]に聞[き]いて、その指示[しじ]に従[したが]います。溶接[ようせつ]の方法[ほうほう]は、勝手[かって]に変[か]えません。"
   },
   {
    "i": "welding-taiou-04",
    "k": "taiou",
    "l": 1,
-   "ja": "やり方が分からないとき、どうしますか。",
-   "id": "Jika Anda tidak tahu caranya, apa yang Anda lakukan?",
+   "ja": "溶接の機械の使い方が分からないとき、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau tidak tahu cara memakai mesin las?",
    "v": [
     [
-     "やり方",
-     "cara"
+     "使い方",
+     "cara pakai"
     ],
     [
-     "確認",
-     "memastikan"
-    ],
-    [
-     "勝手",
-     "sembarangan"
+     "勝手に",
+     "semaunya"
     ],
     [
      "メモ",
      "catatan"
+    ],
+    [
+     "すぐに",
+     "segera"
     ]
    ],
-   "m": "Memastikan kandidat bertanya, tidak asal bekerja.",
-   "aj": "勝手にやらないで、すぐに聞きます。教えてもらったことはメモして、次は自分でできるようにします。",
-   "ai": "Saya tidak bekerja sembarangan dan segera bertanya. Yang diajarkan saya catat agar lain kali bisa sendiri.",
-   "c": "Kata kunci: 質問・メモ.",
-   "jf": "やり方[かた]が分[わ]からないとき、どうしますか。",
-   "ajf": "勝手[かって]にやらないで、すぐに聞[き]きます。教[おし]えてもらったことはメモして、次[つぎ]は自分[じぶん]でできるようにします。",
-   "b": "welding"
+   "m": "Menilai sikap dan respons kandidat di tempat kerja.",
+   "aj": "勝手に使わないで、すぐに聞きます。教えてもらったことはメモして、次は自分でできるようにします。",
+   "ai": "Saya tidak memakainya sembarangan, tetapi segera bertanya. Apa yang diajarkan saya catat agar lain kali bisa sendiri.",
+   "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
+   "b": "welding",
+   "jf": "溶接[ようせつ]の機械[きかい]の使[つか]い方[かた]が分[わ]からないとき、どうしますか。",
+   "ajf": "勝手[かって]に使[つか]わないで、すぐに聞[き]きます。教[おし]えてもらったことはメモして、次[つぎ]は自分[じぶん]でできるようにします。"
   },
   {
    "i": "welding-taiou-05",
    "k": "taiou",
    "l": 2,
-   "ja": "体調が悪いときは、どうしますか。",
-   "id": "Apa yang Anda lakukan kalau kondisi badan buruk?",
+   "ja": "体調が悪いまま、溶接の作業をしてもいいですか。",
+   "id": "Bolehkah mengelas dalam kondisi badan tidak sehat?",
    "v": [
     [
      "体調",
@@ -1405,15 +1413,19 @@
     [
      "連絡",
      "menghubungi"
+    ],
+    [
+     "事故",
+     "kecelakaan"
     ]
    ],
    "m": "Menilai sikap dan respons kandidat di tempat kerja.",
-   "aj": "無理をしないで、すぐに上司に連絡します。体調が悪いまま作業すると、事故やミスにつながるからです。",
-   "ai": "Saya tidak memaksakan diri dan segera menghubungi atasan. Bekerja dalam kondisi buruk bisa menyebabkan kecelakaan atau kesalahan.",
+   "aj": "いいえ、だめです。無理をしないで、すぐに上司に連絡します。目や手がふらふらすると、やけどや事故につながるからです。",
+   "ai": "Tidak, tidak boleh. Saya tidak memaksakan diri dan segera menghubungi atasan. Kalau mata atau tangan goyah, bisa menyebabkan luka bakar atau kecelakaan.",
    "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
    "b": "welding",
-   "jf": "体調[たいちょう]が悪[わる]いときは、どうしますか。",
-   "ajf": "無理[むり]をしないで、すぐに上司[じょうし]に連絡[れんらく]します。体調[たいちょう]が悪[わる]いまま作業[さぎょう]すると、事故[じこ]やミスにつながるからです。"
+   "jf": "体調[たいちょう]が悪[わる]いまま、溶接[ようせつ]の作業[さぎょう]をしてもいいですか。",
+   "ajf": "いいえ、だめです。無理[むり]をしないで、すぐに上司[じょうし]に連絡[れんらく]します。目[め]や手[て]がふらふらすると、やけどや事故[じこ]につながるからです。"
   },
   {
    "i": "welding-taiou-06",
@@ -1451,29 +1463,33 @@
    "i": "welding-taiou-07",
    "k": "taiou",
    "l": 2,
-   "ja": "日本人の同僚と、うまく話せなかったらどうしますか。",
-   "id": "Apa yang Anda lakukan kalau tidak bisa berbicara lancar dengan rekan kerja orang Jepang?",
+   "ja": "日本人の先輩の指示が早くて、聞き取れなかったら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau instruksi senior Jepang terlalu cepat dan tidak tertangkap?",
    "v": [
     [
-     "うまく",
-     "dengan baik"
+     "聞き取る",
+     "menangkap (suara)"
     ],
     [
-     "もう一度",
-     "sekali lagi"
+     "指示",
+     "instruksi"
     ],
     [
-     "ゆっくり",
-     "pelan-pelan"
+     "指さす",
+     "menunjuk"
+    ],
+    [
+     "確認",
+     "memastikan"
     ]
    ],
    "m": "Menilai sikap dan respons kandidat di tempat kerja.",
-   "aj": "もう一度ゆっくり話してもらうようにお願いします。わからなかった言葉は、メモして勉強します。",
-   "ai": "Saya minta mereka mengulang lebih pelan. Kata yang tidak saya pahami saya catat dan pelajari.",
+   "aj": "もう一度ゆっくり話してもらうようにお願いします。溶接の作業の前に、図面を指さして、確認します。",
+   "ai": "Saya minta beliau mengulang lebih pelan. Sebelum mengelas, saya menunjuk gambar kerja dan memastikannya.",
    "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
    "b": "welding",
-   "jf": "日本人[にほんじん]の同僚[どうりょう]と、うまく話[はな]せなかったらどうしますか。",
-   "ajf": "もう一度[いちど]ゆっくり話[はな]してもらうようにお願[ねが]いします。わからなかった言葉[ことば]は、メモして勉強[べんきょう]します。"
+   "jf": "日本人[にほんじん]の先輩[せんぱい]の指示[しじ]が早[はや]くて、聞[き]き取[と]れなかったら、どうしますか。",
+   "ajf": "もう一度[いちど]ゆっくり話[はな]してもらうようにお願[ねが]いします。溶接[ようせつ]の作業[さぎょう]の前[まえ]に、図面[ずめん]を指[ゆび]さして、確認[かくにん]します。"
   },
   {
    "i": "welding-taiou-08",
@@ -1511,57 +1527,65 @@
    "i": "welding-taiou-09",
    "k": "taiou",
    "l": 2,
-   "ja": "作業のペースが遅いと言われたら、どうしますか。",
-   "id": "Apa yang Anda lakukan kalau dibilang kerja Anda lambat?",
+   "ja": "溶接のスピードが遅いと言われたら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau dikatakan pengelasan Anda lambat?",
    "v": [
     [
-     "ペース",
-     "kecepatan"
+     "遅い",
+     "lambat"
     ],
     [
      "コツ",
      "trik"
     ],
     [
-     "練習",
-     "latihan"
+     "急ぐ",
+     "terburu-buru"
+    ],
+    [
+     "品質",
+     "kualitas"
     ]
    ],
-   "m": "Menerima kritik.",
-   "aj": "まず、「すみません」と言って、早い人のやり方をよく見ます。コツを教えてもらって、毎日練習します。",
-   "ai": "Pertama saya bilang \"maaf\" dan mengamati cara orang yang cepat. Saya minta diajari triknya dan berlatih tiap hari.",
-   "c": "Terima kritik dengan baik.",
-   "jf": "作業[さぎょう]のペースが遅[おそ]いと言[い]われたら、どうしますか。",
-   "ajf": "まず、「すみません」と言[い]って、早[はや]い人[にん]のやり方[かた]をよく見[み]ます。コツを教[おし]えてもらって、毎日[まいにち]練習[れんしゅう]します。",
-   "b": "welding"
+   "m": "Menilai sikap dan respons kandidat di tempat kerja.",
+   "aj": "まず、「すみません」と言って、早い人のやり方をよく見ます。急ぎすぎて、品質が悪くならないように、コツを聞いて、毎日練習します。",
+   "ai": "Pertama saya minta maaf dan mengamati cara orang yang cepat. Agar kualitas tidak menurun karena terburu-buru, saya menanyakan triknya dan berlatih setiap hari.",
+   "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
+   "b": "welding",
+   "jf": "溶接[ようせつ]のスピードが遅[おそ]いと言[い]われたら、どうしますか。",
+   "ajf": "まず、「すみません」と言[い]って、早[はや]い人[ひと]のやり方[かた]をよく見[み]ます。急[きゅう]ぎすぎて、品質[ひんしつ]が悪[わる]くならないように、コツを聞[き]いて、毎日[まいにち]練習[れんしゅう]します。"
   },
   {
    "i": "welding-taiou-10",
    "k": "taiou",
    "l": 2,
-   "ja": "機械や道具を壊してしまったら、どうしますか。",
-   "id": "Apa yang Anda lakukan kalau merusak mesin atau alat?",
+   "ja": "溶接機や、道具を壊してしまったら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau merusak mesin las atau alat?",
    "v": [
+    [
+     "電源",
+     "sumber listrik"
+    ],
+    [
+     "切る",
+     "mematikan"
+    ],
     [
      "壊す",
      "merusak"
     ],
     [
-     "正直に",
-     "dengan jujur"
-    ],
-    [
-     "報告",
-     "melapor"
+     "謝る",
+     "meminta maaf"
     ]
    ],
    "m": "Menilai sikap dan respons kandidat di tempat kerja.",
-   "aj": "すぐに作業を止めて、正直に責任者に報告します。隠さないで、謝って、どうすればいいか聞きます。",
-   "ai": "Saya segera menghentikan pekerjaan dan melapor jujur kepada penanggung jawab. Saya tidak menyembunyikannya, meminta maaf, dan bertanya apa yang harus dilakukan.",
+   "aj": "すぐに作業を止めて、電源を切ります。正直に責任者に報告して、隠さないで、謝って、どうすればいいか聞きます。",
+   "ai": "Saya segera menghentikan pekerjaan dan mematikan listrik. Saya melapor jujur kepada penanggung jawab, tidak menyembunyikan, meminta maaf, dan bertanya apa yang harus dilakukan.",
    "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
    "b": "welding",
-   "jf": "機械[きかい]や道具[どうぐ]を壊[こわ]してしまったら、どうしますか。",
-   "ajf": "すぐに作業[さぎょう]を止[と]めて、正直[しょうじき]に責任者[せきにんしゃ]に報告[ほうこく]します。隠[かく]さないで、謝[あやま]って、どうすればいいか聞[き]きます。"
+   "jf": "溶接機[ようせつき]や、道具[どうぐ]を壊[こわ]してしまったら、どうしますか。",
+   "ajf": "すぐに作業[さぎょう]を止[と]めて、電源[でんげん]を切[き]ります。正直[しょうじき]に責任者[せきにんしゃ]に報告[ほうこく]して、隠[かく]さないで、謝[あやま]って、どうすればいいか聞[き]きます。"
   },
   {
    "i": "welding-taiou-11",
@@ -1888,92 +1912,96 @@
    "k": "saigo",
    "l": 2,
    "ja": "最後に何か質問はありますか。",
-   "id": "Terakhir, apakah ada yang ingin Anda tanyakan?",
+   "id": "Apakah ada pertanyaan terakhir?",
    "v": [
     [
-     "最後に",
-     "terakhir"
+     "入社前",
+     "sebelum masuk kerja"
+    ],
+    [
+     "勉強",
+     "belajar"
+    ],
+    [
+     "覚える",
+     "menguasai/menghafal"
     ],
     [
      "質問",
      "pertanyaan"
-    ],
-    [
-     "入社前",
-     "sebelum bergabung"
-    ],
-    [
-     "勉強しておく",
-     "belajar lebih dulu"
     ]
    ],
-   "m": "Melihat antusiasme dan kemampuan bertanya dengan sopan.",
-   "aj": "はい、一つあります。仕事を早く覚えるために、入社前に勉強しておいたほうがいいことはありますか。",
-   "ai": "Ya, ada satu. Agar cepat menguasai pekerjaan, apakah ada hal yang sebaiknya saya pelajari sebelum bergabung?",
-   "c": "Jangan menjawab 'tidak ada' begitu saja. Bertanya tentang belajar menunjukkan semangat. Hindari bertanya soal gaji di awal.",
+   "m": "Memberi kesempatan bertanya; menilai antusiasme.",
+   "aj": "はい、一つあります。溶接の仕事を早く覚えるために、入社前に勉強しておいたほうがいいことはありますか。",
+   "ai": "Ya, ada satu. Agar cepat menguasai pekerjaan las, adakah hal yang sebaiknya saya pelajari sebelum masuk?",
+   "c": "Siapkan satu pertanyaan sopan tentang pekerjaan.",
+   "b": "welding",
    "jf": "最後[さいご]に何[なに]か質問[しつもん]はありますか。",
-   "ajf": "はい、一[ひと]つあります。仕事[しごと]を早[はや]く覚[おぼ]えるために、入社前[にゅうしゃまえ]に勉強[べんきょう]しておいたほうがいいことはありますか。",
-   "b": "welding"
+   "ajf": "はい、一[ひと]つあります。溶接[ようせつ]の仕事[しごと]を早[はや]く覚[おぼ]えるために、入社前[にゅうしゃまえ]に勉強[べんきょう]しておいたほうがいいことはありますか。"
   },
   {
    "i": "welding-saigo-02",
    "k": "saigo",
    "l": 2,
-   "ja": "当社について何か聞きたいことはありますか。",
-   "id": "Adakah yang ingin Anda ketahui tentang perusahaan kami?",
+   "ja": "当社の溶接の仕事について、何か聞きたいことはありますか。",
+   "id": "Adakah yang ingin Anda tanyakan tentang pekerjaan las di perusahaan kami?",
    "v": [
     [
-     "当社",
-     "perusahaan kami"
+     "主に",
+     "terutama"
     ],
     [
-     "寮",
-     "asrama"
+     "資格",
+     "sertifikat"
     ],
     [
-     "通勤",
-     "pergi-pulang kerja"
+     "教えてもらう",
+     "diajari"
     ],
     [
-     "教えていただけますか",
-     "boleh tolong beritahu saya?"
+     "会社",
+     "perusahaan"
     ]
    ],
-   "m": "Melihat apakah kandidat sudah mencari tahu tentang perusahaan.",
-   "aj": "寮や通勤の方法について、教えていただけますか。",
-   "ai": "Boleh tolong beritahu saya tentang asrama dan cara pergi ke tempat kerja?",
-   "c": "Tanyakan hal praktis dan sopan (asrama, pelatihan). AI tidak akan mengarang info perusahaan.",
-   "jf": "当社[とうしゃ]について何[なに]か聞[き]きたいことはありますか。",
-   "ajf": "寮[りょう]や通勤[つうきん]の方法[ほうほう]について、教[おし]えていただけますか。",
-   "b": "welding"
+   "m": "Memberi kesempatan bertanya; menilai antusiasme.",
+   "aj": "どんな溶接を、主にしますか。また、資格をとるための勉強は、会社で教えてもらえますか。",
+   "ai": "Jenis pengelasan apa yang utama dikerjakan? Lalu, apakah perusahaan membimbing belajar untuk memperoleh sertifikat?",
+   "c": "Siapkan satu pertanyaan sopan tentang pekerjaan.",
+   "b": "welding",
+   "jf": "当社[とうしゃ]の溶接[ようせつ]の仕事[しごと]について、何[なに]か聞[き]きたいことはありますか。",
+   "ajf": "どんな溶接[ようせつ]を、主[おも]にしますか。また、資格[しかく]をとるための勉強[べんきょう]は、会社[かいしゃ]で教[おし]えてもらえますか。"
   },
   {
    "i": "welding-saigo-03",
    "k": "saigo",
    "l": 1,
-   "ja": "仕事の前に、どんな服や持ち物を用意したらいいですか。",
-   "id": "Pakaian dan barang apa yang sebaiknya saya siapkan sebelum bekerja?",
+   "ja": "溶接の仕事の前に、どんな服や持ち物を用意したらいいですか。",
+   "id": "Pakaian dan barang apa yang sebaiknya saya siapkan sebelum bekerja las?",
    "v": [
     [
      "持ち物",
      "barang bawaan"
     ],
     [
-     "準備する",
-     "menyiapkan"
+     "準備",
+     "persiapan"
     ],
     [
-     "服",
-     "pakaian"
+     "保護めん",
+     "topeng las"
+    ],
+    [
+     "手袋",
+     "sarung tangan"
     ]
    ],
    "m": "Memberi kesempatan bertanya; menilai antusiasme.",
-   "aj": "はい、仕事の前に、どんな服や靴、持ち物を準備したらいいか、教えてください。",
-   "ai": "Ya, tolong beri tahu pakaian, sepatu, dan barang apa yang sebaiknya saya siapkan sebelum bekerja.",
+   "aj": "はい、仕事の前に、どんな服や靴、持ち物を準備したらいいか、教えてください。保護めんや手袋は、会社で用意してもらえますか。",
+   "ai": "Ya, tolong beri tahu pakaian, sepatu, dan barang apa yang sebaiknya saya siapkan. Apakah topeng las dan sarung tangan disediakan perusahaan?",
    "c": "Siapkan satu pertanyaan sopan tentang pekerjaan.",
    "b": "welding",
-   "jf": "仕事[しごと]の前[まえ]に、どんな服[ふく]や持[も]ち物[もの]を用意[ようい]したらいいですか。",
-   "ajf": "はい、仕事[しごと]の前[まえ]に、どんな服[ふく]や靴[くつ]、持[も]ち物[もの]を準備[じゅんび]したらいいか、教[おし]えてください。"
+   "jf": "溶接[ようせつ]の仕事[しごと]の前[まえ]に、どんな服[ふく]や持[も]ち物[もの]を用意[ようい]したらいいですか。",
+   "ajf": "はい、仕事[しごと]の前[まえ]に、どんな服[ふく]や靴[くつ]、持[も]ち物[もの]を準備[じゅんび]したらいいか、教[おし]えてください。保護[ほご]めんや手袋[てぶくろ]は、会社[かいしゃ]で用意[ようい]してもらえますか。"
   }
  ]
 }
