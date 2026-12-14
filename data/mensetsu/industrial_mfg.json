@@ -1854,6 +1854,958 @@
    "b": "industrial_mfg",
    "jf": "仕事[しごと]の前[まえ]に、どんな服[ふく]や持[も]ち物[もの]を用意[ようい]したらいいですか。",
    "ajf": "はい、仕事[しごと]の前[まえ]に、どんな服[ふく]や靴[くつ]、持[も]ち物[もの]を準備[じゅんび]したらいいか、教[おし]えてください。"
+  },
+  {
+   "i": "industrial_mfg-las-shibou-01",
+   "k": "shibou",
+   "l": 1,
+   "ja": "なぜ溶接の仕事を選びましたか。",
+   "id": "Mengapa Anda memilih pekerjaan pengelasan?",
+   "v": [
+    [
+     "溶接",
+     "pengelasan"
+    ],
+    [
+     "金属",
+     "logam"
+    ],
+    [
+     "技術",
+     "keterampilan"
+    ],
+    [
+     "身につける",
+     "menguasai"
+    ]
+   ],
+   "m": "Menggali motivasi dan alasan yang tulus untuk bidang ini.",
+   "aj": "金属をつなげて、いろいろな物を作ることに興味があります。技術を身につけて、ずっと使える仕事がしたいです。",
+   "ai": "Saya tertarik menyambung logam untuk membuat berbagai benda. Saya ingin menguasai keterampilan dan bekerja di bidang yang bisa dipakai seumur hidup.",
+   "c": "Jujur dan spesifik; hubungkan dengan bidang ini, bukan hanya gaji.",
+   "b": "industrial_mfg",
+   "jf": "なぜ溶接[ようせつ]の仕事[しごと]を選[えら]びましたか。",
+   "ajf": "金属[きんぞく]をつなげて、いろいろな物[もの]を作[つく]ることに興味[きょうみ]があります。技術[ぎじゅつ]を身[み]につけて、ずっと使[つか]える仕事[しごと]がしたいです。"
+  },
+  {
+   "i": "industrial_mfg-las-shibou-02",
+   "k": "shibou",
+   "l": 2,
+   "ja": "なぜ日本で溶接を学びたいですか。",
+   "id": "Mengapa Anda ingin belajar pengelasan di Jepang?",
+   "v": [
+    [
+     "品質",
+     "kualitas"
+    ],
+    [
+     "技術",
+     "teknik"
+    ],
+    [
+     "学ぶ",
+     "belajar"
+    ],
+    [
+     "生かす",
+     "memanfaatkan"
+    ]
+   ],
+   "m": "Menggali motivasi dan alasan yang tulus untuk bidang ini.",
+   "aj": "日本の溶接は、技術が高くて、品質がとても良いと聞きました。その技術を学んで、将来に生かしたいです。",
+   "ai": "Saya dengar pengelasan Jepang berteknik tinggi dan berkualitas sangat baik. Saya ingin mempelajari teknik itu dan memanfaatkannya di masa depan.",
+   "c": "Jujur dan spesifik; hubungkan dengan bidang ini, bukan hanya gaji.",
+   "b": "industrial_mfg",
+   "jf": "なぜ日本[にほん]で溶接[ようせつ]を学[まな]びたいですか。",
+   "ajf": "日本[にほん]の溶接[ようせつ]は、技術[ぎじゅつ]が高[たか]くて、品質[ひんしつ]がとても良[よ]いと聞[き]きました。その技術[ぎじゅつ]を学[まな]んで、将来[しょうらい]に生[い]かしたいです。"
+  },
+  {
+   "i": "industrial_mfg-las-shibou-05",
+   "k": "shibou",
+   "l": 2,
+   "ja": "溶接の仕事で、一番楽しみなことは何ですか。",
+   "id": "Apa yang paling Anda nantikan dari pekerjaan pengelasan?",
+   "v": [
+    [
+     "ビード",
+     "jalur las (bead)"
+    ],
+    [
+     "喜び",
+     "kegembiraan"
+    ],
+    [
+     "方法",
+     "metode"
+    ],
+    [
+     "楽しみ",
+     "dinantikan"
+    ]
+   ],
+   "m": "Menggali motivasi dan alasan yang tulus untuk bidang ini.",
+   "aj": "きれいなビードができたときの喜びです。先輩の技術を見て、いろいろな溶接の方法も学びたいです。",
+   "ai": "Kegembiraan saat berhasil membuat jalur las (bead) yang rapi. Saya juga ingin belajar berbagai metode las dengan melihat teknik senior.",
+   "c": "Jujur dan spesifik; hubungkan dengan bidang ini, bukan hanya gaji.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]の仕事[しごと]で、一番[いちばん]楽[たの]しみなことは何[なん]ですか。",
+   "ajf": "きれいなビードができたときの喜[よろこ]びです。先輩[せんぱい]の技術[ぎじゅつ]を見[み]て、いろいろな溶接[ようせつ]の方法[ほうほう]も学[まな]びたいです。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-01",
+   "k": "shigoto",
+   "l": 1,
+   "ja": "溶接の主な仕事は何だと思いますか。",
+   "id": "Menurut Anda, apa pekerjaan utama pengelasan?",
+   "v": [
+    [
+     "溶接",
+     "pengelasan"
+    ],
+    [
+     "熱",
+     "panas"
+    ],
+    [
+     "つなぐ",
+     "menyambung"
+    ],
+    [
+     "組み立てる",
+     "merakit"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "熱で金属をとかして、つなげる仕事だと思います。図面を見て、金属の部品を組み立てて、溶接します。",
+   "ai": "Saya kira pekerjaannya menyambung logam dengan melelehkannya memakai panas. Melihat gambar kerja, merakit komponen logam, lalu mengelasnya.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]の主[おも]な仕事[しごと]は何[なん]だと思[おも]いますか。",
+   "ajf": "熱[あつ]で金属[きんぞく]をとかして、つなげる仕事[しごと]だと思[おも]います。図面[ずめん]を見[み]て、金属[きんぞく]の部品[ぶひん]を組[く]み立[た]てて、溶接[ようせつ]します。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-02",
+   "k": "shigoto",
+   "l": 1,
+   "ja": "朝早くから働くことはできますか。",
+   "id": "Apakah Anda bisa bekerja dari pagi buta?",
+   "v": [
+    [
+     "朝早く",
+     "pagi-pagi sekali"
+    ],
+    [
+     "準備",
+     "persiapan"
+    ],
+    [
+     "早く寝る",
+     "tidur lebih awal"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "はい、できます。早く寝て、朝の準備をしっかりします。",
+   "ai": "Ya, bisa. Saya tidur lebih awal dan bersiap dengan baik di pagi hari.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "朝早[あさはや]くから働[はたら]くことはできますか。",
+   "ajf": "はい、できます。早[はや]く寝[ね]て、朝[あさ]の準備[じゅんび]をしっかりします。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-03",
+   "k": "shigoto",
+   "l": 2,
+   "ja": "夏の暑い日に、熱い所で作業できますか。",
+   "id": "Bisakah Anda bekerja di tempat panas pada hari musim panas yang terik?",
+   "v": [
+    [
+     "暑い",
+     "panas (cuaca)"
+    ],
+    [
+     "熱い",
+     "panas (benda)"
+    ],
+    [
+     "休けい",
+     "istirahat"
+    ],
+    [
+     "体調",
+     "kondisi badan"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "はい、大丈夫です。こまめに水を飲んで、休けいをとります。体調が悪いときは、すぐに言います。",
+   "ai": "Ya, tidak masalah. Saya sering minum air dan beristirahat. Kalau kondisi badan buruk, saya segera mengatakannya.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "夏[なつ]の暑[あつ]い日[ひ]に、熱[あつ]い所[ところ]で作業[さぎょう]できますか。",
+   "ajf": "はい、大丈夫[だいじょうぶ]です。こまめに水[みず]を飲[の]んで、休[やす]けいをとります。体調[たいちょう]が悪[わる]いときは、すぐに言[い]います。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-04",
+   "k": "shigoto",
+   "l": 2,
+   "ja": "高い所や、せまい所で作業することがありますが、大丈夫ですか。",
+   "id": "Ada pekerjaan di tempat tinggi atau sempit, apakah Anda baik-baik saja?",
+   "v": [
+    [
+     "高い所",
+     "tempat tinggi"
+    ],
+    [
+     "せまい所",
+     "tempat sempit"
+    ],
+    [
+     "安全帯",
+     "sabuk pengaman"
+    ],
+    [
+     "決まり",
+     "aturan"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "はい、大丈夫です。安全帯などをつけて、安全の決まりを守って作業します。",
+   "ai": "Ya, tidak masalah. Saya memakai sabuk pengaman dan bekerja sesuai aturan keselamatan.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "高[たか]い所[ところ]や、せまい所[ところ]で作業[さぎょう]することがありますが、大丈夫[だいじょうぶ]ですか。",
+   "ajf": "はい、大丈夫[だいじょうぶ]です。安全帯[あんぜんたい]などをつけて、安全[あんぜん]の決[き]まりを守[まも]って作業[さぎょう]します。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-05",
+   "k": "shigoto",
+   "l": 2,
+   "ja": "体力が必要な仕事ですが、大丈夫ですか。",
+   "id": "Pekerjaan ini butuh stamina, apakah Anda baik-baik saja?",
+   "v": [
+    [
+     "体力",
+     "stamina"
+    ],
+    [
+     "重い",
+     "berat"
+    ],
+    [
+     "運動",
+     "olahraga"
+    ],
+    [
+     "持つ",
+     "membawa/mengangkat"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "はい、大丈夫です。毎日運動をして、体力をつけています。重いものは、一人で持たないようにします。",
+   "ai": "Ya, tidak masalah. Saya berolahraga setiap hari untuk membangun stamina. Barang berat tidak saya angkat sendirian.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "体力[たいりょく]が必要[ひつよう]な仕事[しごと]ですが、大丈夫[だいじょうぶ]ですか。",
+   "ajf": "はい、大丈夫[だいじょうぶ]です。毎日運動[まいにちうんどう]をして、体力[たいりょく]をつけています。重[おも]いものは、一人[ひとり]で持[も]たないようにします。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-06",
+   "k": "shigoto",
+   "l": 2,
+   "ja": "忙しいとき、残業があっても大丈夫ですか。",
+   "id": "Apakah Anda baik-baik saja dengan lembur saat sedang sibuk?",
+   "v": [
+    [
+     "忙しい",
+     "sibuk"
+    ],
+    [
+     "残業",
+     "lembur"
+    ],
+    [
+     "時期",
+     "periode"
+    ],
+    [
+     "がんばる",
+     "berusaha keras"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "はい、大丈夫です。忙しい時期は、チームでがんばります。体調にも気をつけます。",
+   "ai": "Ya, tidak masalah. Saat sibuk saya berusaha bersama tim. Saya juga menjaga kondisi badan.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "忙[いそが]しいとき、残業[ざんぎょう]があっても大丈夫[だいじょうぶ]ですか。",
+   "ajf": "はい、大丈夫[だいじょうぶ]です。忙[いそが]しい時期[じき]は、チームでがんばります。体調[たいちょう]にも気[き]をつけます。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-07",
+   "k": "shigoto",
+   "l": 3,
+   "ja": "溶接機を使うとき、何に気をつけますか。",
+   "id": "Apa yang Anda perhatikan saat memakai mesin las?",
+   "v": [
+    [
+     "溶接機",
+     "mesin las"
+    ],
+    [
+     "保護めん",
+     "topeng las"
+    ],
+    [
+     "手袋",
+     "sarung tangan"
+    ],
+    [
+     "燃えやすい",
+     "mudah terbakar"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "必ず使い方を教えてもらってから使います。保護めんや手袋をつけて、まわりに燃えやすいものがないか確認します。",
+   "ai": "Saya memakainya hanya setelah diajari caranya. Saya memakai topeng las dan sarung tangan, lalu memastikan tidak ada benda mudah terbakar di sekitar.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "溶接機[ようせつき]を使[つか]うとき、何[なに]に気[き]をつけますか。",
+   "ajf": "必[かなら]ず使[つか]い方[かた]を教[おし]えてもらってから使[つか]います。保護[ほご]めんや手袋[てぶくろ]をつけて、まわりに燃[も]えやすいものがないか確認[かくにん]します。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-08",
+   "k": "shigoto",
+   "l": 1,
+   "ja": "火花や、大きい音、においがある環境でも大丈夫ですか。",
+   "id": "Apakah Anda baik-baik saja di lingkungan dengan percikan api, suara keras, dan bau?",
+   "v": [
+    [
+     "火花",
+     "percikan api"
+    ],
+    [
+     "騒音",
+     "kebisingan"
+    ],
+    [
+     "マスク",
+     "masker"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "はい、大丈夫です。必要なときは、耳せんやマスクをつけます。",
+   "ai": "Ya, tidak masalah. Bila perlu saya memakai penyumbat telinga dan masker.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "火花[ひばな]や、大[おお]きい音[おと]、においがある環境[かんきょう]でも大丈夫[だいじょうぶ]ですか。",
+   "ajf": "はい、大丈夫[だいじょうぶ]です。必要[ひつよう]なときは、耳[みみ]せんやマスクをつけます。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-09",
+   "k": "shigoto",
+   "l": 3,
+   "ja": "溶接の仕事で、大切なことは何だと思いますか。",
+   "id": "Menurut Anda, apa yang penting dalam pekerjaan pengelasan?",
+   "v": [
+    [
+     "丁寧",
+     "teliti"
+    ],
+    [
+     "事故",
+     "kecelakaan"
+    ],
+    [
+     "壊れる",
+     "rusak/patah"
+    ],
+    [
+     "安全",
+     "keselamatan"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "安全と、丁寧さだと思います。溶接が悪いと、あとで壊れて、大きい事故になることがあります。",
+   "ai": "Menurut saya keselamatan dan ketelitian. Jika lasannya buruk, bisa patah kemudian dan menyebabkan kecelakaan besar.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]の仕事[しごと]で、大切[たいせつ]なことは何[なん]だと思[おも]いますか。",
+   "ajf": "安全[あんぜん]と、丁寧[ていねい]さだと思[おも]います。溶接[ようせつ]が悪[わる]いと、あとで壊[こわ]れて、大[おお]きい事故[じこ]になることがあります。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-10",
+   "k": "shigoto",
+   "l": 1,
+   "ja": "溶接の作業は、どんな順番でしますか。",
+   "id": "Dalam urutan apa pekerjaan pengelasan dilakukan?",
+   "v": [
+    [
+     "図面",
+     "gambar kerja"
+    ],
+    [
+     "材料",
+     "bahan"
+    ],
+    [
+     "仮付け",
+     "las titik (tack)"
+    ],
+    [
+     "検査",
+     "pemeriksaan"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "まず、図面を見て、材料を準備します。次に、仮付けをして、本溶接をします。そのあと、検査をします。",
+   "ai": "Pertama melihat gambar kerja dan menyiapkan bahan. Lalu melakukan las titik (tack), kemudian las utama. Setelah itu dilakukan pemeriksaan.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]の作業[さぎょう]は、どんな順番[じゅんばん]でしますか。",
+   "ajf": "まず、図面[ずめん]を見[み]て、材料[ざいりょう]を準備[じゅんび]します。次[つぎ]に、仮付[かりづ]けをして、本溶接[ほんようせつ]をします。そのあと、検査[けんさ]をします。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-11",
+   "k": "shigoto",
+   "l": 2,
+   "ja": "図面を見て、作業することはできますか。",
+   "id": "Apakah Anda bisa bekerja sambil membaca gambar kerja?",
+   "v": [
+    [
+     "図面",
+     "gambar kerja"
+    ],
+    [
+     "記号",
+     "simbol"
+    ],
+    [
+     "難しい",
+     "sulit"
+    ],
+    [
+     "先輩",
+     "senior"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "まだ難しいところもありますが、勉強しています。分からないところは、すぐに先輩に聞きます。",
+   "ai": "Masih ada bagian yang sulit, tetapi saya sedang belajar. Bagian yang tidak saya mengerti langsung saya tanyakan kepada senior.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "図面[ずめん]を見[み]て、作業[さぎょう]することはできますか。",
+   "ajf": "まだ難[むずか]しいところもありますが、勉強[べんきょう]しています。分[わ]からないところは、すぐに先輩[せんぱい]に聞[き]きます。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-12",
+   "k": "shigoto",
+   "l": 2,
+   "ja": "ガスのボンベを使うとき、何に気をつけますか。",
+   "id": "Apa yang Anda perhatikan saat memakai tabung gas?",
+   "v": [
+    [
+     "ボンベ",
+     "tabung gas"
+    ],
+    [
+     "倒れる",
+     "roboh"
+    ],
+    [
+     "ガスもれ",
+     "kebocoran gas"
+    ],
+    [
+     "確認",
+     "memeriksa"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "ボンベは倒れないように、くさりでしっかり止めます。火の近くには置きません。ガスもれがないか、確認します。",
+   "ai": "Tabung saya ikat kuat dengan rantai supaya tidak roboh. Tidak saya taruh di dekat api. Saya memeriksa apakah ada kebocoran gas.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "ガスのボンベを使[つか]うとき、何[なに]に気[き]をつけますか。",
+   "ajf": "ボンベは倒[たお]れないように、くさりでしっかり止[と]めます。火[ひ]の近[ちか]くには置[お]きません。ガスもれがないか、確認[かくにん]します。"
+  },
+  {
+   "i": "industrial_mfg-las-shigoto-13",
+   "k": "shigoto",
+   "l": 3,
+   "ja": "寸法や、数を測ったり、確認したりする作業は、得意ですか。",
+   "id": "Apakah Anda pandai mengukur dan memeriksa ukuran dan jumlah?",
+   "v": [
+    [
+     "寸法",
+     "ukuran"
+    ],
+    [
+     "測る",
+     "mengukur"
+    ],
+    [
+     "確認",
+     "memeriksa"
+    ],
+    [
+     "得意",
+     "mahir"
+    ]
+   ],
+   "m": "Memeriksa pemahaman dasar dan kesiapan kandidat terhadap pekerjaan.",
+   "aj": "はい、得意です。ミスをしないように、二回確認します。分からないときは、先輩に聞きます。",
+   "ai": "Ya, saya pandai. Agar tidak salah, saya memeriksa dua kali. Kalau tidak paham, saya bertanya kepada senior.",
+   "c": "Jawab singkat dan jujur; tidak perlu jargon teknis.",
+   "b": "industrial_mfg",
+   "jf": "寸法[すんぽう]や、数[かず]を測[はか]ったり、確認[かくにん]したりする作業[さぎょう]は、得意[とくい]ですか。",
+   "ajf": "はい、得意[とくい]です。ミスをしないように、二回[にかい]確認[かくにん]します。分[わ]からないときは、先輩[せんぱい]に聞[き]きます。"
+  },
+  {
+   "i": "industrial_mfg-las-seikatsu-07",
+   "k": "seikatsu",
+   "l": 1,
+   "ja": "工場の近くの町での生活に、不便なことがあっても大丈夫ですか。",
+   "id": "Apakah Anda baik-baik saja dengan ketidaknyamanan hidup di kota dekat pabrik?",
+   "v": [
+    [
+     "不便",
+     "tidak praktis"
+    ],
+    [
+     "寮",
+     "asrama"
+    ],
+    [
+     "調べる",
+     "mencari tahu"
+    ],
+    [
+     "買い物",
+     "belanja"
+    ]
+   ],
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "大丈夫です。寮から会社までの行き方を、調べておきます。休みの日は、買い物や勉強をします。",
+   "ai": "Tidak masalah. Saya akan mencari tahu rute dari asrama ke perusahaan. Di hari libur saya berbelanja dan belajar.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "industrial_mfg",
+   "jf": "工場[こうじょう]の近[ちか]くの町[まち]での生活[せいかつ]に、不便[ふべん]なことがあっても大丈夫[だいじょうぶ]ですか。",
+   "ajf": "大丈夫[だいじょうぶ]です。寮[りょう]から会社[かいしゃ]までの行[い]き方[ほう]を、調[しら]べておきます。休[やす]みの日[ひ]は、買[か]い物[もの]や勉強[べんきょう]をします。"
+  },
+  {
+   "i": "industrial_mfg-las-seikatsu-08",
+   "k": "seikatsu",
+   "l": 2,
+   "ja": "日本の溶接について、知っていることはありますか。",
+   "id": "Apa yang Anda ketahui tentang pengelasan di Jepang?",
+   "v": [
+    [
+     "資格",
+     "sertifikat"
+    ],
+    [
+     "技能",
+     "keterampilan"
+    ],
+    [
+     "経験を積む",
+     "menimba pengalaman"
+    ],
+    [
+     "取る",
+     "mengambil/memperoleh"
+    ]
+   ],
+   "m": "Melihat kesiapan hidup di Jepang.",
+   "aj": "日本には、溶接の技能の資格があると聞きました。経験を積んで、いつか資格を取りたいです。",
+   "ai": "Saya dengar di Jepang ada sertifikasi keterampilan las. Saya ingin menimba pengalaman dan suatu hari mengambil sertifikat itu.",
+   "c": "Tunjukkan sikap terbuka dan siap beradaptasi.",
+   "b": "industrial_mfg",
+   "jf": "日本[にほん]の溶接[ようせつ]について、知[し]っていることはありますか。",
+   "ajf": "日本[にほん]には、溶接[ようせつ]の技能[ぎのう]の資格[しかく]があると聞[き]きました。経験[けいけん]を積[つ]んで、いつか資格[しかく]を取[と]りたいです。"
+  },
+  {
+   "i": "industrial_mfg-las-mokuhyou-05",
+   "k": "mokuhyou",
+   "l": 2,
+   "ja": "日本で溶接を学んだあと、自分の国でどんなことをしたいですか。",
+   "id": "Setelah belajar pengelasan di Jepang, apa yang ingin Anda lakukan di negara sendiri?",
+   "v": [
+    [
+     "工場",
+     "pabrik"
+    ],
+    [
+     "建設",
+     "konstruksi"
+    ],
+    [
+     "役に立つ",
+     "berguna"
+    ],
+    [
+     "自分の国",
+     "negara sendiri"
+    ]
+   ],
+   "m": "Melihat tujuan jangka panjang yang realistis.",
+   "aj": "日本で学んだ溶接や、安全の方法を使って、自分の国の工場や建設の仕事で、役に立ちたいです。",
+   "ai": "Dengan memanfaatkan pengelasan dan cara keselamatan yang dipelajari di Jepang, saya ingin berguna di pabrik atau pekerjaan konstruksi di negara saya.",
+   "c": "Sebut target konkret dan realistis.",
+   "b": "industrial_mfg",
+   "jf": "日本[にほん]で溶接[ようせつ]を学[まな]んだあと、自分[じぶん]の国[くに]でどんなことをしたいですか。",
+   "ajf": "日本[にほん]で学[まな]んだ溶接[ようせつ]や、安全[あんぜん]の方法[ほうほう]を使[つか]って、自分[じぶん]の国[くに]の工場[こうじょう]や建設[けんせつ]の仕事[しごと]で、役[やく]に立[た]ちたいです。"
+  },
+  {
+   "i": "industrial_mfg-las-taiou-02",
+   "k": "taiou",
+   "l": 2,
+   "ja": "溶接する場所を、間違えてしまったら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau keliru bagian yang dilas?",
+   "v": [
+    [
+     "間違える",
+     "keliru"
+    ],
+    [
+     "報告",
+     "melapor"
+    ],
+    [
+     "正直に",
+     "dengan jujur"
+    ],
+    [
+     "図面",
+     "gambar kerja"
+    ]
+   ],
+   "m": "Menilai sikap dan respons kandidat di tempat kerja.",
+   "aj": "すぐに正直に報告します。どうして間違えたか考えて、次は図面を二回確認します。",
+   "ai": "Saya segera melapor dengan jujur. Saya memikirkan mengapa keliru, dan lain kali memeriksa gambar kerja dua kali.",
+   "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]する場所[ばしょ]を、間違[まちが]えてしまったら、どうしますか。",
+   "ajf": "すぐに正直[しょうじき]に報告[ほうこく]します。どうして間違[まちが]えたか考[かんが]えて、次[つぎ]は図面[ずめん]を二回[にかい]確認[かくにん]します。"
+  },
+  {
+   "i": "industrial_mfg-las-taiou-06",
+   "k": "taiou",
+   "l": 3,
+   "ja": "雨や風で、仕事の予定が急に変わったら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau rencana kerja mendadak berubah karena hujan atau angin?",
+   "v": [
+    [
+     "予定",
+     "rencana"
+    ],
+    [
+     "急に",
+     "mendadak"
+    ],
+    [
+     "指示",
+     "instruksi"
+    ],
+    [
+     "第一",
+     "yang utama"
+    ]
+   ],
+   "m": "Menilai sikap dan respons kandidat di tempat kerja.",
+   "aj": "責任者の指示をよく聞いて、安全を第一に動きます。わからないときは、すぐに聞きます。",
+   "ai": "Saya mendengarkan instruksi penanggung jawab dengan baik dan bertindak dengan mengutamakan keselamatan. Kalau tidak paham, langsung bertanya.",
+   "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
+   "b": "industrial_mfg",
+   "jf": "雨[あめ]や風[かぜ]で、仕事[しごと]の予定[よてい]が急[きゅう]に変[か]わったら、どうしますか。",
+   "ajf": "責任者[せきにんしゃ]の指示[しじ]をよく聞[き]いて、安全[あんぜん]を第一[だいいち]に動[うご]きます。わからないときは、すぐに聞[き]きます。"
+  },
+  {
+   "i": "industrial_mfg-las-taiou-08",
+   "k": "taiou",
+   "l": 2,
+   "ja": "溶接のあとで、不良に気づいたら、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau menyadari cacat setelah pengelasan?",
+   "v": [
+    [
+     "不良",
+     "cacat"
+    ],
+    [
+     "気づく",
+     "menyadari"
+    ],
+    [
+     "勝手に",
+     "semaunya"
+    ],
+    [
+     "直す",
+     "memperbaiki"
+    ]
+   ],
+   "m": "Menilai sikap dan respons kandidat di tempat kerja.",
+   "aj": "勝手に直さないで、すぐに先輩に報告します。やり方を教えてもらって、直します。",
+   "ai": "Saya tidak memperbaikinya sendiri, tetapi segera melapor kepada senior. Setelah diajari caranya, baru saya perbaiki.",
+   "c": "Kata kunci: 報告・連絡・相談, jujur, dan utamakan keselamatan.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]のあとで、不良[ふりょう]に気[き]づいたら、どうしますか。",
+   "ajf": "勝手[かって]に直[なお]さないで、すぐに先輩[せんぱい]に報告[ほうこく]します。やり方[かた]を教[おし]えてもらって、直[なお]します。"
+  },
+  {
+   "i": "industrial_mfg-las-tim-01",
+   "k": "tim",
+   "l": 1,
+   "ja": "重い材料を運ぶとき、チームの人と、どのように作業しますか。",
+   "id": "Saat memindahkan bahan berat, bagaimana Anda bekerja dengan tim?",
+   "v": [
+    [
+     "材料",
+     "bahan"
+    ],
+    [
+     "運ぶ",
+     "mengangkat/membawa"
+    ],
+    [
+     "合図",
+     "isyarat"
+    ],
+    [
+     "声をかけ合う",
+     "saling memanggil"
+    ]
+   ],
+   "m": "Menilai kerja sama dan komunikasi dalam tim.",
+   "aj": "声をかけ合って、合図を決めてから運びます。一人で無理に持たないで、みんなで運びます。",
+   "ai": "Kami saling memanggil dan menentukan isyarat sebelum mengangkat. Saya tidak memaksa mengangkat sendirian, tetapi bersama-sama.",
+   "c": "Tunjukkan kerja sama, bertanya, dan berterima kasih.",
+   "b": "industrial_mfg",
+   "jf": "重[おも]い材料[ざいりょう]を運[はこ]ぶとき、チームの人[ひと]と、どのように作業[さぎょう]しますか。",
+   "ajf": "声[こえ]をかけ合[あ]って、合図[あいず]を決[き]めてから運[はこ]びます。一人[ひとり]で無理[むり]に持[も]たないで、みんなで運[はこ]びます。"
+  },
+  {
+   "i": "industrial_mfg-las-tim-02",
+   "k": "tim",
+   "l": 2,
+   "ja": "先輩の指示が分からなかったとき、どうしますか。",
+   "id": "Apa yang Anda lakukan kalau tidak paham instruksi senior?",
+   "v": [
+    [
+     "指示",
+     "instruksi"
+    ],
+    [
+     "もう一度",
+     "sekali lagi"
+    ],
+    [
+     "危ない",
+     "berbahaya"
+    ],
+    [
+     "作業",
+     "pekerjaan"
+    ]
+   ],
+   "m": "Menilai kerja sama dan komunikasi dalam tim.",
+   "aj": "すぐに「もう一度お願いします」と聞きます。分からないまま作業すると、とても危ないからです。",
+   "ai": "Saya segera meminta, \"Tolong ulangi sekali lagi.\" Bekerja tanpa paham sangat berbahaya.",
+   "c": "Tunjukkan kerja sama, bertanya, dan berterima kasih.",
+   "b": "industrial_mfg",
+   "jf": "先輩[せんぱい]の指示[しじ]が分[わ]からなかったとき、どうしますか。",
+   "ajf": "すぐに「もう一度[いちど]お願[ねが]いします」と聞[き]きます。分[わ]からないまま作業[さぎょう]すると、とても危[あぶ]ないからです。"
+  },
+  {
+   "i": "industrial_mfg-las-tim-03",
+   "k": "tim",
+   "l": 2,
+   "ja": "ほかの作業をしている人と、どのようにコミュニケーションをとりますか。",
+   "id": "Bagaimana Anda berkomunikasi dengan orang yang mengerjakan pekerjaan lain?",
+   "v": [
+    [
+     "あいさつ",
+     "salam"
+    ],
+    [
+     "まわり",
+     "sekitar"
+    ],
+    [
+     "声をかける",
+     "memberi tahu/menyapa"
+    ],
+    [
+     "火花",
+     "percikan api"
+    ]
+   ],
+   "m": "Menilai kerja sama dan komunikasi dalam tim.",
+   "aj": "元気にあいさつをします。溶接をするときは、まわりの人に声をかけて、火花に気をつけてもらいます。",
+   "ai": "Saya menyapa dengan semangat. Saat mengelas, saya memberi tahu orang di sekitar agar waspada terhadap percikan api.",
+   "c": "Tunjukkan kerja sama, bertanya, dan berterima kasih.",
+   "b": "industrial_mfg",
+   "jf": "ほかの作業[さぎょう]をしている人[ひと]と、どのようにコミュニケーションをとりますか。",
+   "ajf": "元気[げんき]にあいさつをします。溶接[ようせつ]をするときは、まわりの人[ひと]に声[こえ]をかけて、火花[ひばな]に気[き]をつけてもらいます。"
+  },
+  {
+   "i": "industrial_mfg-las-tim-04",
+   "k": "tim",
+   "l": 1,
+   "ja": "会社の仲間と、どのように仲良くなりたいですか。",
+   "id": "Bagaimana Anda ingin akrab dengan rekan di perusahaan?",
+   "v": [
+    [
+     "仲間",
+     "rekan"
+    ],
+    [
+     "仲良く",
+     "akrab"
+    ],
+    [
+     "あいさつ",
+     "salam"
+    ],
+    [
+     "ありがとうございます",
+     "terima kasih"
+    ]
+   ],
+   "m": "Menilai kerja sama dan komunikasi dalam tim.",
+   "aj": "毎日、元気にあいさつをします。教えてもらったときは、「ありがとうございます」と言います。",
+   "ai": "Saya menyapa dengan semangat setiap hari. Saat diajari, saya mengucapkan \"Terima kasih\".",
+   "c": "Tunjukkan kerja sama, bertanya, dan berterima kasih.",
+   "b": "industrial_mfg",
+   "jf": "会社[かいしゃ]の仲間[なかま]と、どのように仲良[なかよ]くなりたいですか。",
+   "ajf": "毎日[まいにち]、元気[げんき]にあいさつをします。教[おし]えてもらったときは、「ありがとうございます」と言[い]います。"
+  },
+  {
+   "i": "industrial_mfg-las-anzen-01",
+   "k": "anzen",
+   "l": 1,
+   "ja": "溶接の作業で、必ず身につけるものは何ですか。",
+   "id": "Apa yang wajib dikenakan saat pekerjaan pengelasan?",
+   "v": [
+    [
+     "保護めん",
+     "topeng las"
+    ],
+    [
+     "手袋",
+     "sarung tangan"
+    ],
+    [
+     "安全靴",
+     "sepatu pengaman"
+    ],
+    [
+     "作業服",
+     "baju kerja"
+    ]
+   ],
+   "m": "Menilai kesadaran keselamatan dan kebersihan.",
+   "aj": "保護めん、手袋、安全靴、長そでの作業服を必ず着けます。ヘルメットも使います。",
+   "ai": "Saya wajib memakai topeng las, sarung tangan, sepatu pengaman, dan baju kerja lengan panjang. Helm juga saya pakai.",
+   "c": "Sebut APD/aturan keselamatan dan lapor bila ada bahaya.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]の作業[さぎょう]で、必[かなら]ず身[み]につけるものは何[なん]ですか。",
+   "ajf": "保護[ほご]めん、手袋[てぶくろ]、安全靴[あんぜんぐつ]、長[なが]そでの作業服[さぎょうふく]を必[かなら]ず着[つ]けます。ヘルメットも使[つか]います。"
+  },
+  {
+   "i": "industrial_mfg-las-anzen-02",
+   "k": "anzen",
+   "l": 2,
+   "ja": "溶接をするとき、火事ややけどを防ぐために、何をしますか。",
+   "id": "Apa yang Anda lakukan saat mengelas untuk mencegah kebakaran dan luka bakar?",
+   "v": [
+    [
+     "火事",
+     "kebakaran"
+    ],
+    [
+     "やけど",
+     "luka bakar"
+    ],
+    [
+     "防ぐ",
+     "mencegah"
+    ],
+    [
+     "燃えやすい",
+     "mudah terbakar"
+    ]
+   ],
+   "m": "Menilai kesadaran keselamatan dan kebersihan.",
+   "aj": "まわりに燃えやすいものがないか、確認します。保護めんと手袋をつけます。作業のあとで、火が残っていないか見ます。",
+   "ai": "Saya memastikan tidak ada benda mudah terbakar di sekitar. Saya memakai topeng las dan sarung tangan. Setelah selesai, saya cek apakah masih ada api yang tersisa.",
+   "c": "Sebut APD/aturan keselamatan dan lapor bila ada bahaya.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]をするとき、火事[かじ]ややけどを防[ふせ]ぐために、何[なに]をしますか。",
+   "ajf": "まわりに燃[も]えやすいものがないか、確認[かくにん]します。保護[ほご]めんと手袋[てぶくろ]をつけます。作業[さぎょう]のあとで、火[ひ]が残[のこ]っていないか見[み]ます。"
+  },
+  {
+   "i": "industrial_mfg-las-anzen-03",
+   "k": "anzen",
+   "l": 2,
+   "ja": "溶接のとき、目や体を守るために、何に気をつけますか。",
+   "id": "Saat mengelas, apa yang Anda perhatikan untuk melindungi mata dan tubuh?",
+   "v": [
+    [
+     "光",
+     "cahaya"
+    ],
+    [
+     "直接",
+     "langsung"
+    ],
+    [
+     "肌",
+     "kulit"
+    ],
+    [
+     "伝える",
+     "menyampaikan"
+    ]
+   ],
+   "m": "Menilai kesadaran keselamatan dan kebersihan.",
+   "aj": "光を直接見ないで、必ず保護めんをつけます。肌を出さないで、長そでの服を着ます。まわりの人にも、光を見ないように伝えます。",
+   "ai": "Saya tidak melihat cahaya las secara langsung dan selalu memakai topeng las. Saya tidak membiarkan kulit terbuka dan memakai baju lengan panjang. Orang di sekitar pun saya ingatkan agar tidak melihat cahayanya.",
+   "c": "Sebut APD/aturan keselamatan dan lapor bila ada bahaya.",
+   "b": "industrial_mfg",
+   "jf": "溶接[ようせつ]のとき、目[め]や体[からだ]を守[まも]るために、何[なに]に気[き]をつけますか。",
+   "ajf": "光[ひかり]を直接[ちょくせつ]見[み]ないで、必[かなら]ず保護[ほご]めんをつけます。肌[はだ]を出[だ]さないで、長[なが]そでの服[ふく]を着[つ]ます。まわりの人[ひと]にも、光[ひかり]を見[み]ないように伝[つた]えます。"
+  },
+  {
+   "i": "industrial_mfg-las-anzen-04",
+   "k": "anzen",
+   "l": 3,
+   "ja": "せまい所や、風通しの悪い所で溶接するとき、何に気をつけますか。",
+   "id": "Apa yang Anda perhatikan saat mengelas di tempat sempit atau berventilasi buruk?",
+   "v": [
+    [
+     "換気",
+     "ventilasi"
+    ],
+    [
+     "けむり",
+     "asap"
+    ],
+    [
+     "吸う",
+     "menghirup"
+    ],
+    [
+     "二人以上",
+     "dua orang atau lebih"
+    ]
+   ],
+   "m": "Menilai kesadaran keselamatan dan kebersihan.",
+   "aj": "ガスやけむりを吸わないように、換気をします。必ず二人以上で作業して、外の人と声をかけ合います。",
+   "ai": "Saya melakukan ventilasi agar tidak menghirup gas dan asap. Saya selalu bekerja minimal berdua dan saling memanggil dengan orang di luar.",
+   "c": "Sebut APD/aturan keselamatan dan lapor bila ada bahaya.",
+   "b": "industrial_mfg",
+   "jf": "せまい所[ところ]や、風通[かぜとお]しの悪[わる]い所[ところ]で溶接[ようせつ]するとき、何[なに]に気[き]をつけますか。",
+   "ajf": "ガスやけむりを吸[す]わないように、換気[かんき]をします。必[かなら]ず二人[ふたり]以上[いじょう]で作業[さぎょう]して、外[そと]の人[ひと]と声[こえ]をかけ合[あ]います。"
   }
  ]
 }

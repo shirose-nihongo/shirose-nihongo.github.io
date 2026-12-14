@@ -55,7 +55,6 @@ const BIDANG = {
   logistics: { jp: "物流倉庫", id: "Logistics", emoji: "📦", co: "物流会社・倉庫", c: ["#fb923c", "#c2410c"] },
   recycling: { jp: "資源循環", id: "Recycling", emoji: "♻️", co: "リサイクル会社", c: ["#4ade80", "#14532d"] },
   aviation: { jp: "航空", id: "Aviation", emoji: "✈️", co: "空港・航空会社", c: ["#7dd3fc", "#0c4a6e"] },
-  welding: { jp: "溶接", id: "Welding", emoji: "🔥", co: "溶接・金属加工の会社", c: ["#fb923c", "#b91c1c"] },
   // Bukan bidang SSW: pertanyaan seputar isi CV (履歴書) — berlaku untuk semua bidang, selalu terbuka.
   rirekisho: { jp: "履歴書", id: "Pertanyaan CV (Rirekisho)", emoji: "📄", co: "受け入れ企業", c: ["#f9a8d4", "#be185d"], umum: true, jf: "履歴書[りれきしょ]" },
 };
@@ -130,8 +129,7 @@ async function refresh() {
 /* ---------------- akses: Mensetsu mengikuti akses SSW per bidang ----------------
  * Sumber aturan: siswa/{uid}.aksesSswBidang[slug] → kelas → bawaan (js/ssw-core.js sswAllowed). Tamu & guru tidak berubah.
  * Mengunci hanya menyembunyikan latihan; riwayat (mensetsu_hasil), persiapan & transkrip tidak dihapus dan kembali tersedia saat dibuka. */
-// Welding (溶接) bukan slug SSW sendiri: akses mengikuti Industrial Manufacturing.
-const slugOf = (key) => key === "welding" ? "industrial-mfg" : String(key).replace(/_/g, "-");
+const slugOf = (key) => String(key).replace(/_/g, "-");
 async function bolehBidang(key) {
   if (isGuest() || BIDANG[key]?.umum) return true;
   try { await loadKelasAkses(); return sswAllowed(slugOf(key)); } catch (e) { console.warn("mensetsu: cek akses gagal:", e.message || e); return false; }
