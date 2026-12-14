@@ -55,10 +55,13 @@ const BIDANG = {
   logistics: { jp: "物流倉庫", id: "Logistics", emoji: "📦", co: "物流会社・倉庫", c: ["#fb923c", "#c2410c"] },
   recycling: { jp: "資源循環", id: "Recycling", emoji: "♻️", co: "リサイクル会社", c: ["#4ade80", "#14532d"] },
   aviation: { jp: "航空", id: "Aviation", emoji: "✈️", co: "空港・航空会社", c: ["#7dd3fc", "#0c4a6e"] },
+  // Sub-bidang: tidak tampil di daftar utama, muncul di dalam halaman bidang induk. Akses mengikuti induk.
+  welding: { jp: "溶接", id: "Pengelasan (Welding)", emoji: "🔥", co: "溶接・金属加工の会社", c: ["#fb923c", "#b91c1c"], induk: "industrial_mfg" },
   // Bukan bidang SSW: pertanyaan seputar isi CV (履歴書) — berlaku untuk semua bidang, selalu terbuka.
   rirekisho: { jp: "履歴書", id: "Pertanyaan CV (Rirekisho)", emoji: "📄", co: "受け入れ企業", c: ["#f9a8d4", "#be185d"], umum: true, jf: "履歴書[りれきしょ]" },
 };
-const ORDER = Object.keys(BIDANG).filter(k => !BIDANG[k].umum);
+const ORDER = Object.keys(BIDANG).filter(k => !BIDANG[k].umum && !BIDANG[k].induk);
+const SUBS = (k) => Object.keys(BIDANG).filter(x => BIDANG[x].induk === k);
 const MODE = {
   latihan: { jp: "練習モード", nm: "Practice", d: "AI membantu: boleh pakai bahasa Indonesia, ada contoh jawaban & koreksi singkat." },
   nyata: { jp: "本番モード", nm: "Real Interview", d: "Seperti perusahaan sungguhan: tanpa bantuan & koreksi. Penilaian di akhir." },
@@ -129,7 +132,7 @@ async function refresh() {
 /* ---------------- akses: Mensetsu mengikuti akses SSW per bidang ----------------
  * Sumber aturan: siswa/{uid}.aksesSswBidang[slug] → kelas → bawaan (js/ssw-core.js sswAllowed). Tamu & guru tidak berubah.
  * Mengunci hanya menyembunyikan latihan; riwayat (mensetsu_hasil), persiapan & transkrip tidak dihapus dan kembali tersedia saat dibuka. */
-const slugOf = (key) => String(key).replace(/_/g, "-");
+const slugOf = (key) => String(BIDANG[key]?.induk || key).replace(/_/g, "-");
 async function bolehBidang(key) {
   if (isGuest() || BIDANG[key]?.umum) return true;
   try { await loadKelasAkses(); return sswAllowed(slugOf(key)); } catch (e) { console.warn("mensetsu: cek akses gagal:", e.message || e); return false; }
@@ -185,13 +188,15 @@ async function renderBidang(p) {
   setPage(renderBidang, p);
   const bank = await EN.loadBank(key).catch(() => null);
   if (!bank) return `<div class="ms-wrap"><div class="ms-panel"><h2>Bank soal belum tersedia</h2><button class="btn" onclick="route('mensetsu')">← Kembali</button></div></div>`;
+  const subs = SUBS(key);
   const card = (ico, t, d, r, big) => `<button class="ms-mode" onclick="route('${r}/${key}')"><b>${ico} ${t}</b><small>${d}</small></button>`;
   return `<div class="ms-wrap">
-    <div class="ms-crumbs"><a onclick="route('mensetsu')">MENSETSU</a> › <b>${b.id}</b></div>
+    <div class="ms-crumbs"><a onclick="route('mensetsu')">MENSETSU</a> › ${b.induk ? `<a onclick="route('mensetsu-bidang/${b.induk}')">${BIDANG[b.induk].id}</a> › ` : ""}<b>${b.id}</b></div>
     <div class="ms-bhead" style="--c1:${b.c[0]};--c2:${b.c[1]}">
       <span class="ms-isl-art sm">${islandSvg(key)}</span>
       <div><div class="ms-isl-jp">${fz(b.jf, b.jp)}</div><h1>${b.id}</h1><p>${bank.soal.length} ${b.umum ? "pertanyaan wawancara tentang isi CV (履歴書) — cocok untuk semua bidang" : "pertanyaan wawancara khusus bidang ini"}</p></div>
     </div>
+    ${subs.length ? `<section class="ms-panel"><h2>Sub-bidang</h2><div class="ms-modes">${subs.map(x => `<button class="ms-mode" onclick="route('mensetsu-bidang/${x}')"><b>${BIDANG[x].emoji} ${BIDANG[x].id} (${fz("", BIDANG[x].jp)})</b><small>Soal wawancara khusus ${BIDANG[x].id}: alat las, keselamatan, gambar kerja, dan lainnya.</small></button>`).join("")}</div></section>` : ""}
     <section class="ms-panel"><h2>Pilih yang ingin kamu lakukan</h2>
       <div class="ms-modes">
         ${card("✍️", "Persiapan jawaban", "Pilih pertanyaan, tulis jawaban Jepang, periksa dengan AI (benar/salah + perbaikan), dengarkan audionya.", "mensetsu-persiapan")}
