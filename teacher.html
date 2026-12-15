@@ -242,8 +242,18 @@ tr.stat-row td{padding-top:0; border-top:none;}
 .pn-t{width:100%; border-collapse:collapse; margin:4px 0; font-size:12.5px;} .pn-t th,.pn-t td{padding:3px 6px; text-align:left; border-bottom:1px solid rgba(255,255,255,.08);}
 .pn-btns{display:inline-flex; gap:4px; flex-wrap:wrap;} .pn-btns .btn.on{background:var(--pink); color:#fff;}
 .ba-sec{margin-top:14px; padding-bottom:4px; border-bottom:1px solid rgba(255,255,255,.12); font-size:13px;} .ba-row{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px; font-size:13px;} .ba-row label{cursor:pointer;}</style>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+/* SheetJS (~900 KB) + JSZip dimuat HANYA saat guru import/export Excel, bukan saat dashboard dibuka.
+ * Setiap fungsi yang memakai XLSX/JSZip memanggil `await ensureXlsx()` dulu. */
+window.ensureXlsx = (() => {
+  let p = null;
+  const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Gagal memuat " + src)); document.head.appendChild(s); });
+  return () => p || (p = Promise.all([
+    window.XLSX ? 0 : load("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"),
+    window.JSZip ? 0 : load("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"),
+  ]).catch(e => { p = null; try { (window.toast || alert)("❌ Library Excel gagal dimuat. Cek koneksi lalu coba lagi."); } catch (_) {} throw e; }));
+})();
+</script>
 <script type="module">
 window.aturKoinSiswa = async (uid, lama) => {
   const v = prompt("Atur saldo koin siswa ini menjadi (angka):", String(lama || 5000)); if (v === null) return;
@@ -1194,7 +1204,8 @@ for (const slug of SSW_SLUGS) if (!SSW_KOLOM.some(k => k[0] === "SSW " + slug)) 
 const _tri = (v) => _ya(v) ? true : _tidak(v) ? false : undefined;
 const _tidak = (v) => /^(tidak|t|no|n|0|false|blokir)$/i.test(String(v ?? "").trim());
 function _bacaSsw(r){ const o = {}; if (/^(semua|all)$/i.test(String(r.SSW ?? r.ssw ?? r.Ssw ?? "").trim())) SSW_SLUGS.forEach(sl => o[sl] = true); for (const [kol, slug] of SSW_KOLOM){ const v = r[kol] ?? r[kol.toLowerCase()]; if (_ya(v)) o[slug] = true; else if (_tidak(v)) o[slug] = false; } return o; }
-window.downloadFormatSiswa = () => {
+window.downloadFormatSiswa = async () => {
+  await ensureXlsx();
   const kolSsw = SSW_SLUGS.map(sl => "SSW " + sl);
   const baris = (o) => { const r = { ...o }; kolSsw.forEach(k => { if (!(k in r)) r[k] = ""; }); return r; };
   const data = [
@@ -1229,6 +1240,7 @@ window.downloadFormatSiswa = () => {
   XLSX.writeFile(wb, "format-import-siswa-shirose.xlsx");
 };
 window.bacaExcelSiswa = async (file) => {
+  await ensureXlsx();
   if (!file) return;
   try {
     const wb = XLSX.read(await file.arrayBuffer(), { type:"array" });
@@ -1651,6 +1663,7 @@ window.hapusSoalRow = async (katId, soalId) => {
   renderTab();
 };
 window.exportSoal = async (katId) => {
+  await ensureXlsx();
   const list = await FB.listSoal(katId);
   const ws = XLSX.utils.json_to_sheet(list.map((s,i) => ({
     No: i+1,
@@ -1710,7 +1723,8 @@ async function renderImportTab(){
     </div>
   `;
 }
-window.downloadTemplate = () => {
+window.downloadTemplate = async () => {
+  await ensureXlsx();
   // Template Nov 2026 — revisi permintaan guru:
   //  - Tidak ada kolom Gambar_URL / link eksternal: gambar HARUS di-embed
   //    langsung ke sel di Excel (Insert > Pictures).
@@ -1819,6 +1833,7 @@ window.downloadTemplate = () => {
  * map ke baris Excel berdasarkan anchor <xdr:from><xdr:row>N</xdr:row>.
  * ========================================================================== */
 async function extractImagesFromXlsx(buf){
+  await ensureXlsx();
   // Hasil: Map<rowIndex0Based, base64DataUrl> — rowIndex sudah dikurangin 1 header.
   const byRow = new Map();
   try {
@@ -1909,6 +1924,7 @@ async function resizeImageDataUrl(dataUrl, maxW, maxH, quality){
 }
 
 window.handleFile = async (file) => {
+  await ensureXlsx();
   if (!file) return;
   const prev = document.getElementById("imp-preview");
   prev.innerHTML = '<div style="color:var(--gray);">Membaca file dan mengekstrak gambar…</div>';
@@ -2543,7 +2559,8 @@ async function renderSaranTab(){
     ${rows || '<div style="color:var(--gray);">Belum ada saran masuk.</div>'}</div>`;
 }
 window.hapusSaranUI = async (id) => { if (!confirm("Hapus saran ini?")) return; try { await FB.hapusSaran(id); toast("Saran dihapus"); renderTab(); } catch (e) { toast("Gagal: " + (e.message || e)); } };
-window.unduhSaran = (fmt) => {
+window.unduhSaran = async (fmt) => {
+  await ensureXlsx();
   const data = _saranList.map(x => ({ Tanggal: _saranTgl(x), Nama: x.nama || "", Kelas: x.kelas || "", Kontak: x.kontak || "", Saran: x.pesan || "" }));
   const nama = `kotak-saran-${new Date().toISOString().slice(0, 10)}`;
   const ws = XLSX.utils.json_to_sheet(data); ws["!cols"] = [{ wch: 20 }, { wch: 18 }, { wch: 16 }, { wch: 18 }, { wch: 80 }];
@@ -2582,6 +2599,7 @@ async function renderLaporanTab(){
   `;
 }
 window.exportLaporan = async () => {
+  await ensureXlsx();
   const siswa = await FB.listSiswa();
   const rows = [];
   for (const s of siswa) {
@@ -2682,7 +2700,8 @@ window.jlptDetail = async (uid, id) => {
     <div class="table-wrap" style="max-height:45vh; overflow:auto;"><table><thead><tr><th>No</th><th>Mondai</th><th>Jawaban</th><th>Kunci</th><th></th><th></th></tr></thead><tbody>${per}</tbody></table></div>
     <button class="btn ghost" style="margin-top:10px;" onclick="closeModal()">Tutup</button>`);
 };
-window.exportJlpt = () => {
+window.exportJlpt = async () => {
+  await ensureXlsx();
   const rows = (state.jx.data || []).map(h => ({
     Tanggal: new Date(_jxMs(h)).toLocaleString("id-ID"), Siswa: h._nama, Kelas: h._kelas, Level: h.lv.toUpperCase(), Paket: h.judul,
     Nilai: h.skor, Benar: h.benar, Salah: h.salah, Kosong: h.kosong, Total: h.total,

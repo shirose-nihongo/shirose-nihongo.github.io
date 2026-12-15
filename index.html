@@ -3591,7 +3591,8 @@ async function renderMateriList(tipe){
   state.materiChunk = state.materiChunk || {};
   const ck = `${tipe}-${state.level}`;
   const aktif = Math.min(state.materiChunk[ck] || 0, nChunk - 1);
-  const chunkAttr = (idx) => _babMode ? "" : `data-chunk="${chunkOf(idx)}" style="${chunkOf(idx) === aktif ? "" : "display:none"}"`;
+  // Hanya bagian aktif (50 item) yang masuk DOM; semua item disimpan di memori untuk ganti bagian & pencarian.
+  const chunkAttr = (idx) => _babMode ? "" : `data-chunk="${chunkOf(idx)}"`;
   const babHead = !_babMode ? "" : sel.length === 1
     ? `<b>Bab ${sel[0]}</b> · ${tipe === "bunpou" ? temaBab(sel[0]) : dataB.length + " " + _satuan}`
     : `<b>${sel.length ? "Bab " + sel.join(", ") : "Semua bab"}</b> · ${dataB.length} ${_satuan}`;
@@ -3601,12 +3602,17 @@ async function renderMateriList(tipe){
        <div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${babHead} <small style="color:var(--gray-dim)">· ketuk beberapa bab untuk digabung</small></div>`
     : nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
       `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})">${c*PER + 1}–${Math.min((c+1)*PER, view.length)}</button>`).join("")}</div>` : "";
-  const list = view.map((o, vi) => {
+  const entries = view.map((o, vi) => {
     const it = o.it, idx = o.i;
     const _f = posCur !== "all" || tpCur !== "all";
     const no = fmtNo(!_f ? itemNo(it, idx) : vi + 1);
-    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "kosakata" ? vi : idx), _lk(idx), !_f ? null : vi + 1);
-  }).join("");
+    const pos = tipe === "kosakata" ? vi : idx;
+    return { html: _materiItemHtml(tipe, it, idx, no, chunkAttr(pos), _lk(idx), !_f ? null : vi + 1), chunk: _babMode ? -1 : chunkOf(pos) };
+  });
+  window.__materiAll = window.__materiAll || {};
+  if (_babMode) delete window.__materiAll[tipe];
+  else window.__materiAll[tipe] = { key: ck, entries };
+  const list = entries.filter(e => _babMode || e.chunk === aktif).map(e => e.html).join("");
 
   const kanjiBar = tipe !== "kanji" ? "" : (() => {
     const c = (window.KC && window.KC.kanjiCounts(state.level)) || { studied: 0, mastered: 0 };
@@ -3628,18 +3634,34 @@ async function renderMateriList(tipe){
       ${displayBar("materi")}
       ${tipe === "bunpou" && ["n5", "n4", "ir0"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT-Basic · 50 Bab" })[state.level] || _lvTag()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
       ${_babMode ? "" : tabs}
-      <div class="materi-list" id="materi-list-${tipe}">${list}</div>${emptyPos}
+      <div class="materi-list" id="materi-list-${tipe}"${_babMode ? "" : ' data-lazy="1"'}>${list}</div>${emptyPos}
     </div>
   `;
 }
+// Teks polos dari HTML item (setara textContent) untuk pencarian tanpa DOM.
+const _htmlTxt = (h) => h.replace(/<[^>]*>/g, "").replace(/&(lt|gt|quot|#39|amp);/g, (m, k) => ({ lt: "<", gt: ">", quot: '"', "#39": "'", amp: "&" })[k]).toLowerCase();
+let _filterT = null;
 window.filterMateri = (tipe, q) => {
   const container = document.getElementById(`materi-list-${tipe}`);
   if (!container) return;
-  const items = container.querySelectorAll(".materi-item");
   const query = q.toLowerCase().trim();
   const aktif = String((state.materiChunk || {})[`${tipe}-${state.level}`] || 0);
   const tabs = document.getElementById(`chunk-tabs-${tipe}`);
   if (tabs) tabs.style.opacity = query ? ".4" : "";
+  // Daftar materi JLPT: cari di data (semua bagian), tampilkan hanya yang cocok; tanpa kata kunci → bagian aktif.
+  const store = (window.__materiAll || {})[tipe];
+  if (container.dataset.lazy === "1" && store && store.key === `${tipe}-${state.level}`) {
+    clearTimeout(_filterT);
+    const paint = () => {
+      const pilih = query
+        ? store.entries.filter(e => (e.txt || (e.txt = _htmlTxt(e.html))).includes(query))
+        : store.entries.filter(e => String(e.chunk) === aktif);
+      container.innerHTML = pilih.map(e => e.html).join("");
+    };
+    if (query) _filterT = setTimeout(paint, 150); else paint();
+    return;
+  }
+  const items = container.querySelectorAll(".materi-item");
   items.forEach(el => {
     // Saat mencari: cari di SEMUA bagian. Tanpa kata kunci: tampilkan bagian aktif.
     if (query) el.style.display = el.textContent.toLowerCase().includes(query) ? "" : "none";
@@ -4487,7 +4509,17 @@ function _posPool(pool, cfg){
   return out;
 }
 
+// Tamu (belum login): peta SRS ditulis ke localStorage ~1,5 detik setelah geseran terakhir, dan langsung saat tab disembunyikan/ditutup.
+let _srsGuest = null, _srsGuestT = null;
+function _srsGuestFlush(){
+  clearTimeout(_srsGuestT); _srsGuestT = null;
+  const g = _srsGuest; _srsGuest = null; if (!g) return;
+  try { localStorage.setItem(g.k, JSON.stringify(g.srs)); } catch (e) { console.warn("_saveSrs:", e.message); }
+}
+window.addEventListener("pagehide", _srsGuestFlush);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") _srsGuestFlush(); });
 async function _loadSrs(){
+  _srsGuestFlush();   // tulis dulu yang tertunda supaya yang dibaca adalah versi terbaru
   let srs = {};
   try {
     if (state.user) srs = await FB.loadSRS(state._srsLevel || state.level);
@@ -4499,7 +4531,12 @@ async function _loadSrs(){
 async function _saveSrs(){
   try {
     if (state.user) await FB.saveSRS(state._srsLevel || state.level, state.srs);
-    else localStorage.setItem(`shirose-srs-${state._srsLevel || state.level}`, JSON.stringify(state.srs));
+    else {
+      const k = `shirose-srs-${state._srsLevel || state.level}`;
+      if (_srsGuest && _srsGuest.k !== k) _srsGuestFlush();   // level lain → tulis yang lama dulu
+      _srsGuest = { k, srs: state.srs };
+      clearTimeout(_srsGuestT); _srsGuestT = setTimeout(_srsGuestFlush, 1500);
+    }
   } catch (e) { console.warn("_saveSrs:", e.message); }
   // Progres SSW (poin & peringkat) langsung dihitung tiap kartu digeser, tidak menunggu sesi selesai.
   if (String(state._srsLevel || "").startsWith("ssw-") && window.sswOnProgress) window.sswOnProgress();
