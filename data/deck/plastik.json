@@ -1,0 +1,1525 @@
+{
+ "nama": "Pabrik Plastik — Kosakata Bergambar",
+ "cards": [
+  {
+   "k": "工場",
+   "y": "こうじょう",
+   "a": "Pabrik",
+   "n": "Tempat memproduksi barang dengan mesin dan pekerja.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/001.webp"
+  },
+  {
+   "k": "入ります",
+   "y": "はいります",
+   "a": "Masuk",
+   "n": "Masuk ke ruangan atau area kerja, misalnya 「工場に入ります」.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/002.webp"
+  },
+  {
+   "k": "作業",
+   "y": "さぎょう",
+   "a": "Pekerjaan",
+   "n": "Pekerjaan atau tugas yang dikerjakan di lini produksi.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/003.webp"
+  },
+  {
+   "k": "始めます",
+   "y": "はじめます",
+   "a": "Memulai",
+   "n": "Memulai pekerjaan atau menjalankan mesin, misalnya 「作業を始めます」.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/004.webp"
+  },
+  {
+   "k": "作業員",
+   "y": "さぎょういん",
+   "a": "Pekerja",
+   "n": "Orang yang mengerjakan tugas di pabrik.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/005.webp"
+  },
+  {
+   "k": "集まります",
+   "y": "あつまります",
+   "a": "Berkumpul",
+   "n": "Berkumpul bersama, misalnya untuk apel pagi.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/006.webp"
+  },
+  {
+   "k": "班長",
+   "y": "はんちょう",
+   "a": "Kepala regu",
+   "n": "Pemimpin satu regu kerja yang memberi instruksi dan mengawasi anggota.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/007.webp"
+  },
+  {
+   "k": "相談します",
+   "y": "そうだんします",
+   "a": "Berkonsultasi",
+   "n": "Bertanya atau meminta saran kepada atasan atau rekan saat ragu atau ada masalah.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/008.webp"
+  },
+  {
+   "k": "工場長",
+   "y": "こうじょうちょう",
+   "a": "Kepala pabrik",
+   "n": "Pimpinan tertinggi di pabrik.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/009.webp"
+  },
+  {
+   "k": "巡回します",
+   "y": "じゅんかいします",
+   "a": "Berpatroli",
+   "n": "Berkeliling memeriksa kondisi lini dan mesin.",
+   "t": "1. Pekerja & tempat kerja",
+   "g": "assets/deck/plastik/010.webp"
+  },
+  {
+   "k": "機械",
+   "y": "きかい",
+   "a": "Mesin",
+   "n": "Peralatan yang menjalankan proses produksi, misalnya mesin injeksi.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/011.webp"
+  },
+  {
+   "k": "音",
+   "y": "おと",
+   "a": "Suara",
+   "n": "Suara mesin yang tidak biasa bisa jadi tanda ada masalah; segera lapor.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/012.webp"
+  },
+  {
+   "k": "変",
+   "y": "へん",
+   "a": "Aneh",
+   "n": "Dipakai saat ada yang tidak biasa, misalnya 「音が変です」 (suaranya aneh).",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/013.webp"
+  },
+  {
+   "k": "製品",
+   "y": "せいひん",
+   "a": "Produk",
+   "n": "Barang hasil produksi pabrik.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/014.webp"
+  },
+  {
+   "k": "箱",
+   "y": "はこ",
+   "a": "Kotak",
+   "n": "Kotak untuk menaruh dan mengemas produk.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/015.webp"
+  },
+  {
+   "k": "入れます",
+   "y": "いれます",
+   "a": "Memasukkan",
+   "n": "Memasukkan produk ke dalam kotak atau wadah.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/016.webp"
+  },
+  {
+   "k": "朝礼",
+   "y": "ちょうれい",
+   "a": "Apel pagi",
+   "n": "Pertemuan singkat sebelum kerja untuk instruksi, jadwal, dan keselamatan.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/017.webp"
+  },
+  {
+   "k": "参加します",
+   "y": "さんかします",
+   "a": "Mengikuti",
+   "n": "Ikut serta dalam kegiatan, misalnya apel pagi.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/018.webp"
+  },
+  {
+   "k": "タイムカード",
+   "y": "タイムカード",
+   "a": "Kartu absen",
+   "n": "Kartu untuk mencatat jam masuk dan pulang kerja.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/019.webp"
+  },
+  {
+   "k": "押します",
+   "y": "おします",
+   "a": "Menekan",
+   "n": "Menekan tombol, misalnya tombol start mesin.",
+   "t": "2. Mesin, produk & absen",
+   "g": "assets/deck/plastik/020.webp"
+  },
+  {
+   "k": "作業着",
+   "y": "さぎょうぎ",
+   "a": "Pakaian kerja",
+   "n": "Seragam kerja pabrik yang dipakai selama bekerja.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/021.webp"
+  },
+  {
+   "k": "着替えます",
+   "y": "きがえます",
+   "a": "Berganti pakaian",
+   "n": "Mengganti baju biasa dengan seragam kerja di ruang ganti.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/022.webp"
+  },
+  {
+   "k": "手洗い",
+   "y": "てあらい",
+   "a": "Cuci tangan",
+   "n": "Mencuci tangan sebelum kerja untuk menjaga kebersihan produk.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/023.webp"
+  },
+  {
+   "k": "消毒",
+   "y": "しょうどく",
+   "a": "Disinfeksi",
+   "n": "Membersihkan tangan atau alat dengan cairan pembunuh kuman.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/024.webp"
+  },
+  {
+   "k": "今日",
+   "y": "きょう",
+   "a": "Hari ini",
+   "n": "Hari ini; dipakai saat membicarakan jadwal kerja hari itu.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/025.webp"
+  },
+  {
+   "k": "予定",
+   "y": "よてい",
+   "a": "Jadwal",
+   "n": "Rencana kerja atau jadwal yang akan dikerjakan.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/026.webp"
+  },
+  {
+   "k": "確認します",
+   "y": "かくにんします",
+   "a": "Mengecek",
+   "n": "Memastikan sesuatu sudah benar sebelum atau sesudah bekerja.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/027.webp"
+  },
+  {
+   "k": "日勤",
+   "y": "にっきん",
+   "a": "Shift siang",
+   "n": "Jam kerja di siang hari.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/028.webp"
+  },
+  {
+   "k": "夜勤",
+   "y": "やきん",
+   "a": "Shift malam",
+   "n": "Jam kerja di malam hari.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/029.webp"
+  },
+  {
+   "k": "交代します",
+   "y": "こうたいします",
+   "a": "Berganti shift",
+   "n": "Bertukar tugas dengan orang yang menggantikan pada shift berikutnya.",
+   "t": "3. Pakaian kerja & jadwal",
+   "g": "assets/deck/plastik/030.webp"
+  },
+  {
+   "k": "休憩時間",
+   "y": "きゅうけいじかん",
+   "a": "Waktu istirahat",
+   "n": "Waktu untuk beristirahat di sela jam kerja.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/031.webp"
+  },
+  {
+   "k": "そろそろ",
+   "y": "そろそろ",
+   "a": "Sebentar lagi",
+   "n": "Sebentar lagi akan terjadi, misalnya 「そろそろ休憩です」.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/032.webp"
+  },
+  {
+   "k": "残業",
+   "y": "ざんぎょう",
+   "a": "Lembur",
+   "n": "Kerja tambahan di luar jam kerja biasa.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/033.webp"
+  },
+  {
+   "k": "終わります",
+   "y": "おわります",
+   "a": "Selesai",
+   "n": "Pekerjaan atau waktu kerja berakhir.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/034.webp"
+  },
+  {
+   "k": "日報",
+   "y": "にっぽう",
+   "a": "Laporan harian",
+   "n": "Catatan tertulis tentang hasil kerja hari itu.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/035.webp"
+  },
+  {
+   "k": "書きます",
+   "y": "かきます",
+   "a": "Menulis",
+   "n": "Menulis laporan atau catatan kerja.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/036.webp"
+  },
+  {
+   "k": "次",
+   "y": "つぎ",
+   "a": "Berikutnya",
+   "n": "Yang selanjutnya, misalnya 「次の作業」 (pekerjaan berikutnya).",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/037.webp"
+  },
+  {
+   "k": "担当者",
+   "y": "たんとうしゃ",
+   "a": "Penanggung jawab",
+   "n": "Orang yang bertanggung jawab atas pekerjaan atau bagian tertentu.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/038.webp"
+  },
+  {
+   "k": "引き継ぎます",
+   "y": "ひきつぎます",
+   "a": "Serah terima",
+   "n": "Menyerahkan informasi pekerjaan kepada pekerja shift berikutnya.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/039.webp"
+  },
+  {
+   "k": "職場",
+   "y": "しょくば",
+   "a": "Tempat kerja",
+   "n": "Lokasi atau lingkungan tempat bekerja.",
+   "t": "4. Shift & serah terima",
+   "g": "assets/deck/plastik/040.webp"
+  },
+  {
+   "k": "ルール",
+   "y": "ルール",
+   "a": "Aturan",
+   "n": "Peraturan yang harus ditaati di pabrik.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/041.webp"
+  },
+  {
+   "k": "守ります",
+   "y": "まもります",
+   "a": "Mematuhi",
+   "n": "Menaati aturan dan prosedur kerja.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/042.webp"
+  },
+  {
+   "k": "お疲れ様でした",
+   "y": "おつかれさまでした",
+   "a": "Terima kasih kerja kerasnya",
+   "n": "Ucapan setelah selesai kerja atau saat berpisah dengan rekan.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/043.webp"
+  },
+  {
+   "k": "お先に失礼します",
+   "y": "おさきにしつれいします",
+   "a": "Permisi pulang duluan",
+   "n": "Ucapan sopan saat pulang lebih dulu dari rekan kerja.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/044.webp"
+  },
+  {
+   "k": "射出成形機",
+   "y": "しゃしゅつせいけいき",
+   "a": "Mesin injeksi",
+   "n": "Mesin yang melelehkan plastik lalu menyuntikkannya ke cetakan untuk membuat produk.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/045.webp"
+  },
+  {
+   "k": "使います",
+   "y": "つかいます",
+   "a": "Menggunakan",
+   "n": "Memakai mesin atau alat.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/046.webp"
+  },
+  {
+   "k": "電源",
+   "y": "でんげん",
+   "a": "Sumber listrik",
+   "n": "Aliran listrik yang menghidupkan mesin.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/047.webp"
+  },
+  {
+   "k": "電源を入れます",
+   "y": "でんげんをいれます",
+   "a": "Menyalakan mesin",
+   "n": "Menyalakan listrik mesin dengan menekan tombol ON.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/048.webp"
+  },
+  {
+   "k": "金型",
+   "y": "かながた",
+   "a": "Cetakan logam",
+   "n": "Cetakan baja tempat plastik cair diisi dan dibentuk menjadi produk.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/049.webp"
+  },
+  {
+   "k": "取り付けます",
+   "y": "とりつけます",
+   "a": "Memasang",
+   "n": "Memasang cetakan atau komponen ke mesin.",
+   "t": "5. Aturan & mesin injeksi",
+   "g": "assets/deck/plastik/050.webp"
+  },
+  {
+   "k": "交換します",
+   "y": "こうかんします",
+   "a": "Mengganti",
+   "n": "Mengganti cetakan, komponen, atau bahan dengan yang lain.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/051.webp"
+  },
+  {
+   "k": "材料",
+   "y": "ざいりょう",
+   "a": "Bahan baku",
+   "n": "Bahan mentah yang dibutuhkan untuk membuat produk.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/052.webp"
+  },
+  {
+   "k": "準備します",
+   "y": "じゅんびします",
+   "a": "Menyiapkan",
+   "n": "Menyiapkan bahan dan alat sebelum mulai bekerja.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/053.webp"
+  },
+  {
+   "k": "プラスチック",
+   "y": "プラスチック",
+   "a": "Plastik",
+   "n": "Bahan utama produk di pabrik plastik; dilelehkan lalu dicetak.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/054.webp"
+  },
+  {
+   "k": "ペレット",
+   "y": "ペレット",
+   "a": "Biji plastik",
+   "n": "Butiran kecil plastik yang menjadi bahan baku mesin injeksi.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/055.webp"
+  },
+  {
+   "k": "運びます",
+   "y": "はこびます",
+   "a": "Mengangkut",
+   "n": "Memindahkan bahan atau produk dari satu tempat ke tempat lain.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/056.webp"
+  },
+  {
+   "k": "ホッパー",
+   "y": "ホッパー",
+   "a": "Corong penampung",
+   "n": "Corong di atas mesin tempat biji plastik dituang sebelum masuk ke dalam mesin.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/057.webp"
+  },
+  {
+   "k": "樹脂",
+   "y": "じゅし",
+   "a": "Resin",
+   "n": "Nama lain bahan plastik; saat dipanaskan meleleh dan bisa dibentuk.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/058.webp"
+  },
+  {
+   "k": "乾燥させます",
+   "y": "かんそうさせます",
+   "a": "Mengeringkan",
+   "n": "Mengeringkan biji plastik sebelum dilelehkan agar tidak ada bintik atau gelembung pada produk.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/059.webp"
+  },
+  {
+   "k": "温度設定",
+   "y": "おんどせってい",
+   "a": "Pengaturan suhu",
+   "n": "Mengatur suhu pemanasan mesin sesuai jenis plastik.",
+   "t": "6. Bahan baku & cetakan",
+   "g": "assets/deck/plastik/060.webp"
+  },
+  {
+   "k": "圧力",
+   "y": "あつりょく",
+   "a": "Tekanan",
+   "n": "Kekuatan dorong plastik cair ke cetakan; dibaca dari alat ukur tekanan.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/061.webp"
+  },
+  {
+   "k": "調整します",
+   "y": "ちょうせいします",
+   "a": "Menyetel",
+   "n": "Menyetel nilai mesin seperti tekanan dan suhu agar sesuai.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/062.webp"
+  },
+  {
+   "k": "自動運転",
+   "y": "じどううんてん",
+   "a": "Operasi otomatis",
+   "n": "Mode mesin berjalan sendiri secara otomatis.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/063.webp"
+  },
+  {
+   "k": "手動操作",
+   "y": "しゅどうそうさ",
+   "a": "Pengoperasian manual",
+   "n": "Mengoperasikan mesin dengan tangan, misalnya saat menyetel atau membuka cetakan.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/064.webp"
+  },
+  {
+   "k": "切り替えます",
+   "y": "きりかえます",
+   "a": "Mengubah mode",
+   "n": "Memindah mode mesin, misalnya dari otomatis ke manual.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/065.webp"
+  },
+  {
+   "k": "加熱",
+   "y": "かねつ",
+   "a": "Pemanasan",
+   "n": "Memanaskan plastik hingga meleleh.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/066.webp"
+  },
+  {
+   "k": "冷却時間",
+   "y": "れいきゃくじかん",
+   "a": "Waktu pendinginan",
+   "n": "Waktu menunggu produk di dalam cetakan agar mengeras sebelum dikeluarkan.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/067.webp"
+  },
+  {
+   "k": "測ります",
+   "y": "はかります",
+   "a": "Mengukur",
+   "n": "Mengukur ukuran, berat, atau suhu produk.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/068.webp"
+  },
+  {
+   "k": "取り出します",
+   "y": "とりだします",
+   "a": "Mengeluarkan",
+   "n": "Mengeluarkan produk dari cetakan.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/069.webp"
+  },
+  {
+   "k": "ランナー",
+   "y": "ランナー",
+   "a": "Saluran plastik",
+   "n": "Bagian plastik penghubung antar produk hasil cetakan yang kemudian dipotong dan dibuang.",
+   "t": "7. Setelan mesin",
+   "g": "assets/deck/plastik/070.webp"
+  },
+  {
+   "k": "ニッパー",
+   "y": "ニッパー",
+   "a": "Tang potong",
+   "n": "Tang kecil untuk memotong sisa plastik (gate) atau kawat dari produk hasil cetakan.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/071.webp"
+  },
+  {
+   "k": "切ります",
+   "y": "きります",
+   "a": "Memotong",
+   "n": "Memotong plastik atau bahan dengan gunting atau cutter.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/072.webp"
+  },
+  {
+   "k": "端材",
+   "y": "はざい",
+   "a": "Sisa potongan",
+   "n": "Potongan sisa bahan yang tidak terpakai setelah pemotongan.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/073.webp"
+  },
+  {
+   "k": "粉砕機",
+   "y": "ふんさいき",
+   "a": "Mesin penghancur",
+   "n": "Mesin yang menghancurkan sisa plastik menjadi serpihan agar bisa didaur ulang.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/074.webp"
+  },
+  {
+   "k": "ロボットアーム",
+   "y": "ロボットアーム",
+   "a": "Lengan robot",
+   "n": "Lengan mekanik yang mengambil produk dari cetakan dan memindahkannya.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/075.webp"
+  },
+  {
+   "k": "動きます",
+   "y": "うごきます",
+   "a": "Bergerak",
+   "n": "Mesin atau bagian mesin bergerak, misalnya 「機械が動きます」.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/076.webp"
+  },
+  {
+   "k": "コンベア",
+   "y": "コンベア",
+   "a": "Ban berjalan",
+   "n": "Sabuk berjalan yang memindahkan produk dari satu proses ke proses berikutnya.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/077.webp"
+  },
+  {
+   "k": "上",
+   "y": "うえ",
+   "a": "Atas",
+   "n": "Arah atau posisi di atas.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/078.webp"
+  },
+  {
+   "k": "流れます",
+   "y": "ながれます",
+   "a": "Mengalir",
+   "n": "Produk atau bahan bergerak mengalir di lini produksi.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/079.webp"
+  },
+  {
+   "k": "生産数",
+   "y": "せいさんすう",
+   "a": "Jumlah produksi",
+   "n": "Banyaknya produk yang dihasilkan; dilihat di penghitung produksi.",
+   "t": "8. Memotong & ban berjalan",
+   "g": "assets/deck/plastik/080.webp"
+  },
+  {
+   "k": "数えます",
+   "y": "かぞえます",
+   "a": "Menghitung",
+   "n": "Menghitung jumlah produk atau bahan.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/081.webp"
+  },
+  {
+   "k": "足りなくなります",
+   "y": "たりなくなります",
+   "a": "Menjadi kurang",
+   "n": "Stok bahan atau produk hampir habis; segera lapor atau tambah.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/082.webp"
+  },
+  {
+   "k": "色",
+   "y": "いろ",
+   "a": "Warna",
+   "n": "Warna produk; harus sesuai dengan standar atau sampel.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/083.webp"
+  },
+  {
+   "k": "変えます",
+   "y": "かえます",
+   "a": "Mengubah",
+   "n": "Mengganti, misalnya mengganti warna bahan atau pengaturan.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/084.webp"
+  },
+  {
+   "k": "掃除します",
+   "y": "そうじします",
+   "a": "Membersihkan",
+   "n": "Membersihkan mesin dan area kerja agar bersih dan aman.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/085.webp"
+  },
+  {
+   "k": "一時停止します",
+   "y": "いちじていしします",
+   "a": "Berhenti sementara",
+   "n": "Menghentikan mesin sementara dengan tombol berhenti.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/086.webp"
+  },
+  {
+   "k": "エラーランプ",
+   "y": "エラーランプ",
+   "a": "Lampu error",
+   "n": "Lampu merah yang menyala saat mesin bermasalah; segera lapor ke atasan.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/087.webp"
+  },
+  {
+   "k": "つきます",
+   "y": "つきます",
+   "a": "Menyala",
+   "n": "Lampu atau indikator menyala.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/088.webp"
+  },
+  {
+   "k": "点検します",
+   "y": "てんけんします",
+   "a": "Memeriksa",
+   "n": "Memeriksa kondisi mesin atau alat secara berkala.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/089.webp"
+  },
+  {
+   "k": "外観検査",
+   "y": "がいかんけんさ",
+   "a": "Pemeriksaan visual",
+   "n": "Memeriksa tampilan luar produk dengan mata, mencari cacat atau kotoran.",
+   "t": "9. Menghitung & memeriksa",
+   "g": "assets/deck/plastik/090.webp"
+  },
+  {
+   "k": "良品",
+   "y": "りょうひん",
+   "a": "Produk bagus",
+   "n": "Produk yang lolos pemeriksaan (OK).",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/091.webp"
+  },
+  {
+   "k": "不良品",
+   "y": "ふりょうひん",
+   "a": "Produk cacat",
+   "n": "Produk yang gagal pemeriksaan (NG) karena rusak atau cacat.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/092.webp"
+  },
+  {
+   "k": "分けます",
+   "y": "わけます",
+   "a": "Memisahkan",
+   "n": "Memisahkan produk bagus (OK) dari produk cacat (NG).",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/093.webp"
+  },
+  {
+   "k": "バリ",
+   "y": "バリ",
+   "a": "Sirip / burr",
+   "n": "Plastik tipis berlebih di tepi produk akibat cetakan; harus dibuang.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/094.webp"
+  },
+  {
+   "k": "カッター",
+   "y": "カッター",
+   "a": "Pisau cutter",
+   "n": "Pisau untuk memotong atau membuang sirip plastik.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/095.webp"
+  },
+  {
+   "k": "削ります",
+   "y": "けずります",
+   "a": "Menyerut",
+   "n": "Menghilangkan bagian berlebih dengan menyerut, misalnya membuang burr.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/096.webp"
+  },
+  {
+   "k": "表面",
+   "y": "ひょうめん",
+   "a": "Permukaan",
+   "n": "Bagian luar produk; harus rata dan mulus.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/097.webp"
+  },
+  {
+   "k": "傷",
+   "y": "きず",
+   "a": "Goresan",
+   "n": "Garis atau lecet pada permukaan produk; termasuk cacat.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/098.webp"
+  },
+  {
+   "k": "汚れ",
+   "y": "よごれ",
+   "a": "Kotoran",
+   "n": "Noda atau kotoran di produk yang harus dibersihkan.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/099.webp"
+  },
+  {
+   "k": "拭き取ります",
+   "y": "ふきとります",
+   "a": "Mengelap",
+   "n": "Mengelap kotoran dari produk dengan kain.",
+   "t": "10. Produk bagus & cacat",
+   "g": "assets/deck/plastik/100.webp"
+  },
+  {
+   "k": "変形します",
+   "y": "へんけいします",
+   "a": "Berubah bentuk",
+   "n": "Produk melengkung atau tidak sesuai bentuk aslinya; termasuk cacat.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/101.webp"
+  },
+  {
+   "k": "中",
+   "y": "なか",
+   "a": "Bagian dalam",
+   "n": "Bagian dalam produk; ikut diperiksa.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/102.webp"
+  },
+  {
+   "k": "気泡",
+   "y": "きほう",
+   "a": "Gelembung udara",
+   "n": "Gelembung udara di dalam produk plastik; termasuk cacat.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/103.webp"
+  },
+  {
+   "k": "色むら",
+   "y": "いろむら",
+   "a": "Warna belang",
+   "n": "Warna produk tidak merata; termasuk cacat.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/104.webp"
+  },
+  {
+   "k": "端",
+   "y": "はし",
+   "a": "Ujung",
+   "n": "Tepi atau sudut produk.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/105.webp"
+  },
+  {
+   "k": "少し",
+   "y": "すこし",
+   "a": "Sedikit",
+   "n": "Sedikit; dipakai saat melaporkan tingkat cacat.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/106.webp"
+  },
+  {
+   "k": "欠けます",
+   "y": "かけます",
+   "a": "Cuil / gompal",
+   "n": "Bagian tepi produk pecah atau terkikis.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/107.webp"
+  },
+  {
+   "k": "寸法",
+   "y": "すんぽう",
+   "a": "Ukuran",
+   "n": "Panjang, lebar, dan tinggi produk; harus sesuai standar.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/108.webp"
+  },
+  {
+   "k": "ノギス",
+   "y": "ノギス",
+   "a": "Jangka sorong",
+   "n": "Alat ukur presisi untuk mengukur panjang, lebar, tebal, atau diameter produk.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/109.webp"
+  },
+  {
+   "k": "重さ",
+   "y": "おもさ",
+   "a": "Berat",
+   "n": "Berat produk; diperiksa dengan timbangan.",
+   "t": "11. Kondisi & ukuran produk",
+   "g": "assets/deck/plastik/110.webp"
+  },
+  {
+   "k": "秤",
+   "y": "はかり",
+   "a": "Timbangan",
+   "n": "Alat untuk menimbang berat produk atau bahan.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/111.webp"
+  },
+  {
+   "k": "チェックします",
+   "y": "チェックします",
+   "a": "Mengecek",
+   "n": "Memeriksa dan memastikan sesuai daftar periksa (checklist).",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/112.webp"
+  },
+  {
+   "k": "焦げ跡",
+   "y": "こげあと",
+   "a": "Bekas gosong",
+   "n": "Bagian produk yang hangus karena suhu terlalu tinggi; termasuk cacat.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/113.webp"
+  },
+  {
+   "k": "黒点",
+   "y": "くろてん",
+   "a": "Bintik hitam",
+   "n": "Titik hitam kecil di produk, biasanya dari kotoran atau bahan terbakar.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/114.webp"
+  },
+  {
+   "k": "見つかります",
+   "y": "みつかります",
+   "a": "Ditemukan",
+   "n": "Cacat atau masalah terlihat saat pemeriksaan.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/115.webp"
+  },
+  {
+   "k": "ヒケ",
+   "y": "ヒケ",
+   "a": "Cekungan / sink mark",
+   "n": "Cekungan di permukaan karena plastik menyusut saat mendingin.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/116.webp"
+  },
+  {
+   "k": "ショートショット",
+   "y": "ショートショット",
+   "a": "Cetakan kurang",
+   "n": "Plastik tidak memenuhi cetakan sehingga produk tidak lengkap.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/117.webp"
+  },
+  {
+   "k": "起きます",
+   "y": "おきます",
+   "a": "Terjadi",
+   "n": "Masalah atau kejadian muncul, misalnya 「不良が起きます」.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/118.webp"
+  },
+  {
+   "k": "ウェルドライン",
+   "y": "ウェルドライン",
+   "a": "Garis sambung",
+   "n": "Garis di produk tempat dua aliran plastik bertemu; bisa melemahkan produk.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/119.webp"
+  },
+  {
+   "k": "見えます",
+   "y": "みえます",
+   "a": "Terlihat",
+   "n": "Sesuatu terlihat atau tampak.",
+   "t": "12. Jenis cacat",
+   "g": "assets/deck/plastik/120.webp"
+  },
+  {
+   "k": "白く",
+   "y": "しろく",
+   "a": "Menjadi putih",
+   "n": "Produk berubah menjadi putih; biasanya tanda cacat.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/121.webp"
+  },
+  {
+   "k": "濁ります",
+   "y": "にごります",
+   "a": "Keruh",
+   "n": "Bagian bening menjadi keruh atau tidak jernih.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/122.webp"
+  },
+  {
+   "k": "赤い",
+   "y": "あかい",
+   "a": "Merah",
+   "n": "Warna merah.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/123.webp"
+  },
+  {
+   "k": "不良",
+   "y": "ふりょう",
+   "a": "Cacat",
+   "n": "Kondisi produk yang tidak memenuhi standar kualitas.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/124.webp"
+  },
+  {
+   "k": "数",
+   "y": "かず",
+   "a": "Jumlah",
+   "n": "Jumlah atau angka; dicatat di laporan.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/125.webp"
+  },
+  {
+   "k": "記録します",
+   "y": "きろくします",
+   "a": "Mencatat",
+   "n": "Mencatat hasil kerja atau pemeriksaan di buku atau lembar kerja.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/126.webp"
+  },
+  {
+   "k": "見本",
+   "y": "みほん",
+   "a": "Sampel",
+   "n": "Contoh produk standar sebagai pembanding.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/127.webp"
+  },
+  {
+   "k": "比べます",
+   "y": "くらべます",
+   "a": "Membandingkan",
+   "n": "Membandingkan produk dengan sampel untuk memastikan sama.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/128.webp"
+  },
+  {
+   "k": "原因",
+   "y": "げんいん",
+   "a": "Penyebab",
+   "n": "Alasan terjadinya cacat atau masalah.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/129.webp"
+  },
+  {
+   "k": "調べます",
+   "y": "しらべます",
+   "a": "Menyelidiki",
+   "n": "Menyelidiki penyebab masalah.",
+   "t": "13. Penyebab cacat",
+   "g": "assets/deck/plastik/130.webp"
+  },
+  {
+   "k": "再検査",
+   "y": "さいけんさ",
+   "a": "Pemeriksaan ulang",
+   "n": "Memeriksa produk sekali lagi untuk memastikan tidak ada cacat.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/131.webp"
+  },
+  {
+   "k": "お願いします",
+   "y": "おねがいします",
+   "a": "Tolong / mohon",
+   "n": "Ungkapan sopan untuk meminta bantuan atau meminta tolong rekan atau atasan.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/132.webp"
+  },
+  {
+   "k": "品質",
+   "y": "ひんしつ",
+   "a": "Kualitas",
+   "n": "Mutu produk; hal terpenting di pabrik.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/133.webp"
+  },
+  {
+   "k": "問題ありません",
+   "y": "もんだいありません",
+   "a": "Tidak ada masalah",
+   "n": "Dipakai saat melapor bahwa pemeriksaan hasilnya baik (OK).",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/134.webp"
+  },
+  {
+   "k": "検査記録",
+   "y": "けんさきろく",
+   "a": "Catatan inspeksi",
+   "n": "Lembar catatan hasil pemeriksaan produk.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/135.webp"
+  },
+  {
+   "k": "サインします",
+   "y": "サインします",
+   "a": "Menandatangani",
+   "n": "Menandatangani lembar catatan sebagai bukti sudah memeriksa.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/136.webp"
+  },
+  {
+   "k": "梱包作業",
+   "y": "こんぽうさぎょう",
+   "a": "Pengemasan",
+   "n": "Pekerjaan mengemas produk ke dalam kotak sebelum dikirim.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/137.webp"
+  },
+  {
+   "k": "ダンボール",
+   "y": "ダンボール",
+   "a": "Kardus",
+   "n": "Kotak kardus untuk mengemas produk.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/138.webp"
+  },
+  {
+   "k": "組み立てます",
+   "y": "くみたてます",
+   "a": "Merakit",
+   "n": "Merakit kardus yang masih datar menjadi kotak.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/139.webp"
+  },
+  {
+   "k": "ビニール袋",
+   "y": "ビニールぶくろ",
+   "a": "Kantong plastik",
+   "n": "Kantong plastik untuk membungkus produk agar bersih dan terlindung.",
+   "t": "14. Kualitas & pengemasan",
+   "g": "assets/deck/plastik/140.webp"
+  },
+  {
+   "k": "数量",
+   "y": "すうりょう",
+   "a": "Kuantitas",
+   "n": "Jumlah produk dalam satu kotak; harus sesuai tulisan.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/141.webp"
+  },
+  {
+   "k": "ガムテープ",
+   "y": "ガムテープ",
+   "a": "Lakban",
+   "n": "Pita perekat untuk menutup kardus.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/142.webp"
+  },
+  {
+   "k": "閉じます",
+   "y": "とじます",
+   "a": "Menutup",
+   "n": "Menutup kardus dengan lakban.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/143.webp"
+  },
+  {
+   "k": "ラベル",
+   "y": "ラベル",
+   "a": "Label",
+   "n": "Stiker berisi informasi produk, misalnya nama dan barcode.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/144.webp"
+  },
+  {
+   "k": "貼ります",
+   "y": "はります",
+   "a": "Menempelkan",
+   "n": "Menempelkan label ke kardus.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/145.webp"
+  },
+  {
+   "k": "ロット番号",
+   "y": "ロットばんごう",
+   "a": "Nomor lot",
+   "n": "Nomor kelompok produksi untuk melacak kapan dan di mana produk dibuat.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/146.webp"
+  },
+  {
+   "k": "パレット",
+   "y": "パレット",
+   "a": "Palet",
+   "n": "Alas kayu atau plastik untuk menumpuk kardus agar mudah diangkat forklift.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/147.webp"
+  },
+  {
+   "k": "積みます",
+   "y": "つみます",
+   "a": "Menumpuk",
+   "n": "Menumpuk kardus di atas palet.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/148.webp"
+  },
+  {
+   "k": "ラップ",
+   "y": "ラップ",
+   "a": "Plastik wrap",
+   "n": "Plastik pembungkus tipis untuk mengikat tumpukan barang.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/149.webp"
+  },
+  {
+   "k": "巻きます",
+   "y": "まきます",
+   "a": "Melilitkan",
+   "n": "Melilitkan plastik wrap mengelilingi tumpukan di palet agar tidak jatuh.",
+   "t": "15. Label & palet",
+   "g": "assets/deck/plastik/150.webp"
+  },
+  {
+   "k": "固定します",
+   "y": "こていします",
+   "a": "Mengunci / mengamankan",
+   "n": "Mengikat tumpukan barang agar tidak bergeser atau jatuh.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/151.webp"
+  },
+  {
+   "k": "台車",
+   "y": "だいしゃ",
+   "a": "Troli barang",
+   "n": "Troli dorong untuk memindahkan barang.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/152.webp"
+  },
+  {
+   "k": "倉庫",
+   "y": "そうこ",
+   "a": "Gudang",
+   "n": "Tempat menyimpan bahan dan produk.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/153.webp"
+  },
+  {
+   "k": "ハンドリフト",
+   "y": "ハンドリフト",
+   "a": "Hand pallet",
+   "n": "Alat dorong manual untuk mengangkat dan memindahkan palet.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/154.webp"
+  },
+  {
+   "k": "フォークリフト",
+   "y": "フォークリフト",
+   "a": "Forklift",
+   "n": "Kendaraan pengangkat palet; hanya boleh dikendarai oleh pemegang lisensi.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/155.webp"
+  },
+  {
+   "k": "通ります",
+   "y": "とおります",
+   "a": "Lewat",
+   "n": "Melewati jalur; berjalan di jalur khusus pejalan kaki demi keselamatan.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/156.webp"
+  },
+  {
+   "k": "気をつけます",
+   "y": "きをつけます",
+   "a": "Berhati-hati",
+   "n": "Berhati-hati, terutama di sekitar forklift dan mesin.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/157.webp"
+  },
+  {
+   "k": "在庫",
+   "y": "ざいこ",
+   "a": "Stok barang",
+   "n": "Jumlah barang yang tersedia di gudang.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/158.webp"
+  },
+  {
+   "k": "出荷",
+   "y": "しゅっか",
+   "a": "Pengiriman keluar",
+   "n": "Mengirim produk dari pabrik ke pelanggan.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/159.webp"
+  },
+  {
+   "k": "準備ができます",
+   "y": "じゅんびができます",
+   "a": "Persiapan selesai",
+   "n": "Pengiriman atau pekerjaan sudah siap.",
+   "t": "16. Gudang & forklift",
+   "g": "assets/deck/plastik/160.webp"
+  },
+  {
+   "k": "トラック",
+   "y": "トラック",
+   "a": "Truk",
+   "n": "Kendaraan pengangkut barang pengiriman.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/161.webp"
+  },
+  {
+   "k": "荷物",
+   "y": "にもつ",
+   "a": "Barang",
+   "n": "Kardus atau barang bawaan yang akan dikirim.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/162.webp"
+  },
+  {
+   "k": "積み込みます",
+   "y": "つみこみます",
+   "a": "Memuat barang",
+   "n": "Menaikkan barang ke dalam truk.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/163.webp"
+  },
+  {
+   "k": "安全靴",
+   "y": "あんぜんぐつ",
+   "a": "Sepatu safety",
+   "n": "Sepatu kerja dengan ujung pengeras untuk melindungi kaki dari benda berat.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/164.webp"
+  },
+  {
+   "k": "履きます",
+   "y": "はきます",
+   "a": "Memakai sepatu",
+   "n": "Memakai sepatu atau sepatu safety.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/165.webp"
+  },
+  {
+   "k": "保護メガネ",
+   "y": "ほごメガネ",
+   "a": "Kacamata pelindung",
+   "n": "Kacamata untuk melindungi mata dari percikan atau serpihan.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/166.webp"
+  },
+  {
+   "k": "かけます",
+   "y": "かけます",
+   "a": "Memakai kacamata",
+   "n": "Memakai kacamata (kata kerja untuk kacamata).",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/167.webp"
+  },
+  {
+   "k": "軍手",
+   "y": "ぐんて",
+   "a": "Sarung tangan",
+   "n": "Sarung tangan kerja untuk melindungi tangan.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/168.webp"
+  },
+  {
+   "k": "はめます",
+   "y": "はめます",
+   "a": "Memakai sarung tangan",
+   "n": "Memakai sarung tangan (kata kerja untuk sarung tangan).",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/169.webp"
+  },
+  {
+   "k": "耳栓",
+   "y": "みみせん",
+   "a": "Penyumbat telinga",
+   "n": "Penyumbat telinga untuk mengurangi suara bising mesin.",
+   "t": "17. Truk & APD",
+   "g": "assets/deck/plastik/170.webp"
+  },
+  {
+   "k": "つけます",
+   "y": "つけます",
+   "a": "Memasang",
+   "n": "Memasang penyumbat telinga atau alat pelindung.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/171.webp"
+  },
+  {
+   "k": "ヘルメット",
+   "y": "ヘルメット",
+   "a": "Helm keselamatan",
+   "n": "Helm pelindung kepala dari benturan atau benda jatuh.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/172.webp"
+  },
+  {
+   "k": "かぶります",
+   "y": "かぶります",
+   "a": "Memakai helm",
+   "n": "Memakai topi atau helm di kepala.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/173.webp"
+  },
+  {
+   "k": "手",
+   "y": "て",
+   "a": "Tangan",
+   "n": "Tangan; bagian tubuh yang paling sering terluka di area mesin.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/174.webp"
+  },
+  {
+   "k": "手を入れないでください",
+   "y": "てをいれないでください",
+   "a": "Jangan masukkan tangan",
+   "n": "Peringatan jangan memasukkan tangan ke mesin yang sedang menyala.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/175.webp"
+  },
+  {
+   "k": "熱い",
+   "y": "あつい",
+   "a": "Panas",
+   "n": "Permukaan atau bagian mesin sangat panas; jangan disentuh.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/176.webp"
+  },
+  {
+   "k": "非常停止ボタン",
+   "y": "ひじょうていしボタン",
+   "a": "Tombol berhenti darurat",
+   "n": "Tombol merah untuk menghentikan mesin seketika saat bahaya.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/177.webp"
+  },
+  {
+   "k": "床",
+   "y": "ゆか",
+   "a": "Lantai",
+   "n": "Lantai pabrik; harus selalu bersih dan kering.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/178.webp"
+  },
+  {
+   "k": "濡れます",
+   "y": "ぬれます",
+   "a": "Basah",
+   "n": "Menjadi basah; lantai basah bisa membuat terpeleset.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/179.webp"
+  },
+  {
+   "k": "滑りやすい",
+   "y": "すべりやすい",
+   "a": "Licin",
+   "n": "Mudah tergelincir; hati-hati.",
+   "t": "18. APD & bahaya",
+   "g": "assets/deck/plastik/180.webp"
+  },
+  {
+   "k": "通路",
+   "y": "つうろ",
+   "a": "Lorong / jalur",
+   "n": "Jalur jalan; harus selalu bebas dari barang agar aman.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/181.webp"
+  },
+  {
+   "k": "物",
+   "y": "もの",
+   "a": "Barang / benda",
+   "n": "Benda atau barang.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/182.webp"
+  },
+  {
+   "k": "置かないでください",
+   "y": "おかないでください",
+   "a": "Jangan diletakkan",
+   "n": "Larangan menaruh barang di tempat tertentu, misalnya di lorong.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/183.webp"
+  },
+  {
+   "k": "整理・整頓",
+   "y": "せいり・せいとん",
+   "a": "Ringkas & rapi (5S)",
+   "n": "Dua dari 5S: memilah barang yang perlu dan menata agar mudah ditemukan.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/184.webp"
+  },
+  {
+   "k": "道具",
+   "y": "どうぐ",
+   "a": "Perkakas / alat",
+   "n": "Perkakas kerja seperti kunci pas dan palu.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/185.webp"
+  },
+  {
+   "k": "元の場所に戻します",
+   "y": "もとのばしょにもどします",
+   "a": "Mengembalikan",
+   "n": "Mengembalikan alat ke tempat semula setelah dipakai.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/186.webp"
+  },
+  {
+   "k": "ゴミ / ほうき",
+   "y": "ゴミ / ほうき",
+   "a": "Sampah / sapu",
+   "n": "Tempat sampah dan sapu untuk menjaga kebersihan area kerja.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/187.webp"
+  },
+  {
+   "k": "すぐ聞きます",
+   "y": "すぐききます",
+   "a": "Segera bertanya",
+   "n": "Langsung bertanya kepada atasan jika tidak tahu atau ragu.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/188.webp"
+  },
+  {
+   "k": "報告",
+   "y": "ほうこく",
+   "a": "Melapor",
+   "n": "Melaporkan hasil kerja atau masalah kepada atasan.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/189.webp"
+  },
+  {
+   "k": "連絡・相談",
+   "y": "れんらく・そうだん",
+   "a": "Menghubungi & konsultasi",
+   "n": "Menghubungi dan berkonsultasi; bersama 報告 membentuk 「ほうれんそう」.",
+   "t": "19. 5S & lapor",
+   "g": "assets/deck/plastik/190.webp"
+  }
+ ]
+}

@@ -1,0 +1,1445 @@
+{
+ "nama": "Tobi — Kosakata Konstruksi Bergambar",
+ "cards": [
+  {
+   "k": "足場",
+   "y": "あしば",
+   "a": "Perancah",
+   "n": "Struktur sementara dari pipa baja dan papan untuk berdiri dan bekerja di ketinggian saat membangun atau memperbaiki gedung.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/001.webp"
+  },
+  {
+   "k": "建枠",
+   "y": "たてわく",
+   "a": "Rangka Utama",
+   "n": "Rangka berbentuk gerbang yang berdiri tegak sebagai tiang utama perancah tipe rangka (frame).",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/002.webp"
+  },
+  {
+   "k": "筋交い",
+   "y": "すじかい",
+   "a": "Bracing Silang",
+   "n": "Batang diagonal bersilang yang dipasang di antara rangka agar perancah kaku dan tidak goyang.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/003.webp"
+  },
+  {
+   "k": "ジョイントピン",
+   "y": "ジョイントピン",
+   "a": "Pin Sambung",
+   "n": "Pin yang menyambung rangka bawah dengan rangka atas ketika perancah ditumpuk ke atas.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/004.webp"
+  },
+  {
+   "k": "ジャッキベース",
+   "y": "ジャッキベース",
+   "a": "Kaki Penyetel Bawah",
+   "n": "Alas berulir di dasar perancah untuk menyetel tinggi dan menjaga perancah tetap rata di tanah.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/005.webp"
+  },
+  {
+   "k": "布板",
+   "y": "ぬのいた",
+   "a": "Papan Pijakan",
+   "n": "Papan baja berlubang yang dipasang mendatar sebagai lantai tempat pekerja berdiri.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/006.webp"
+  },
+  {
+   "k": "手すり",
+   "y": "てすり",
+   "a": "Pagar Pengaman",
+   "n": "Pagar di sisi lantai kerja agar pekerja tidak terjatuh dari ketinggian.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/007.webp"
+  },
+  {
+   "k": "幅木",
+   "y": "はばき",
+   "a": "Papan Pengaman Kaki",
+   "n": "Papan rendah di tepi lantai kerja yang mencegah alat atau material jatuh ke bawah.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/008.webp"
+  },
+  {
+   "k": "単管パイプ",
+   "y": "たんかんパイプ",
+   "a": "Pipa Tunggal",
+   "n": "Pipa baja bulat yang dirangkai dengan klem menjadi perancah sederhana atau pagar.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/009.webp"
+  },
+  {
+   "k": "キャスター",
+   "y": "キャスター",
+   "a": "Roda Perancah",
+   "n": "Roda yang dipasang di kaki perancah beroda (menara) supaya mudah dipindahkan.",
+   "t": "1. Komponen perancah",
+   "g": "assets/deck/tobi/010.webp"
+  },
+  {
+   "k": "ヘルメット",
+   "y": "ヘルメット",
+   "a": "Helm Proyek",
+   "n": "Melindungi kepala dari benturan dan benda jatuh; wajib dipakai di area proyek.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/011.webp"
+  },
+  {
+   "k": "フルハーネス",
+   "y": "フルハーネス",
+   "a": "Sabuk Pengaman Seluruh Tubuh",
+   "n": "Sabuk yang menahan seluruh tubuh saat jatuh; wajib untuk kerja di ketinggian.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/012.webp"
+  },
+  {
+   "k": "ランヤード",
+   "y": "ランヤード",
+   "a": "Tali Pengait",
+   "n": "Tali yang menghubungkan harness ke titik tambat; mengait di tempat kokoh agar tidak jatuh.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/013.webp"
+  },
+  {
+   "k": "安全靴",
+   "y": "あんぜんぐつ",
+   "a": "Sepatu Safety",
+   "n": "Sepatu berujung baja yang melindungi kaki dari tertimpa benda berat dan tertusuk paku.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/014.webp"
+  },
+  {
+   "k": "軍手",
+   "y": "ぐんて",
+   "a": "Sarung Tangan Kerja",
+   "n": "Sarung tangan katun untuk melindungi tangan dari lecet dan goresan.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/015.webp"
+  },
+  {
+   "k": "保護メガネ",
+   "y": "ほごメガネ",
+   "a": "Kacamata Pelindung",
+   "n": "Melindungi mata dari debu, serpihan, dan percikan saat bekerja.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/016.webp"
+  },
+  {
+   "k": "安全ベスト",
+   "y": "あんぜんベスト",
+   "a": "Rompi Keselamatan",
+   "n": "Rompi mencolok dengan pita pantul agar pekerja mudah terlihat oleh operator alat berat.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/017.webp"
+  },
+  {
+   "k": "安全ネット",
+   "y": "あんぜんネット",
+   "a": "Jaring Pengaman",
+   "n": "Jaring yang dipasang untuk menangkap pekerja atau benda yang jatuh.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/018.webp"
+  },
+  {
+   "k": "防塵マスク",
+   "y": "ぼうじんマスク",
+   "a": "Masker Debu",
+   "n": "Menyaring debu halus agar tidak terhirup, misalnya saat memotong atau mengampelas.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/019.webp"
+  },
+  {
+   "k": "警告標識",
+   "y": "けいこくひょうしき",
+   "a": "Rambu Peringatan",
+   "n": "Tanda segitiga kuning yang memperingatkan bahaya di area kerja.",
+   "t": "2. Perlengkapan K3",
+   "g": "assets/deck/tobi/020.webp"
+  },
+  {
+   "k": "水平器",
+   "y": "すいへいき",
+   "a": "Waterpass",
+   "n": "Mengecek apakah permukaan benar-benar rata (datar) atau tegak lurus dengan gelembung udara.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/021.webp"
+  },
+  {
+   "k": "下げ振り",
+   "y": "さげふり",
+   "a": "Unting-unting",
+   "n": "Beban yang digantung dengan tali untuk memeriksa garis tegak lurus (vertikal).",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/022.webp"
+  },
+  {
+   "k": "メジャー",
+   "y": "メジャー",
+   "a": "Meteran",
+   "n": "Mengukur panjang material atau jarak antar titik.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/023.webp"
+  },
+  {
+   "k": "ハンマー",
+   "y": "ハンマー",
+   "a": "Palu",
+   "n": "Memukul paku atau memasang dan melepas pin dan sambungan.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/024.webp"
+  },
+  {
+   "k": "スパナ",
+   "y": "スパナ",
+   "a": "Kunci Pas",
+   "n": "Mengencangkan atau mengendurkan baut dan mur dengan ukuran yang pas.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/025.webp"
+  },
+  {
+   "k": "ペンチ",
+   "y": "ペンチ",
+   "a": "Tang",
+   "n": "Menjepit, memegang, dan memotong kawat atau benda kecil.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/026.webp"
+  },
+  {
+   "k": "クランプ",
+   "y": "クランプ",
+   "a": "Klem Pipa",
+   "n": "Penjepit yang menyambung dua pipa perancah secara bersilang atau sejajar.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/027.webp"
+  },
+  {
+   "k": "滑車",
+   "y": "かっしゃ",
+   "a": "Katrol",
+   "n": "Roda bertali untuk mengangkat material ke atas dengan tenaga lebih ringan.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/028.webp"
+  },
+  {
+   "k": "ロープ",
+   "y": "ロープ",
+   "a": "Tali",
+   "n": "Mengikat, menarik, atau menurunkan material dan alat.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/029.webp"
+  },
+  {
+   "k": "一輪車",
+   "y": "いちりんしゃ",
+   "a": "Gerobak Dorong",
+   "n": "Mengangkut tanah, pasir, atau semen dalam jumlah kecil di area proyek.",
+   "t": "3. Alat kerja perancah",
+   "g": "assets/deck/tobi/030.webp"
+  },
+  {
+   "k": "組立て",
+   "y": "くみたて",
+   "a": "Pemasangan",
+   "n": "Pekerjaan merakit komponen perancah hingga berdiri sesuai urutan.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/031.webp"
+  },
+  {
+   "k": "解体",
+   "y": "かいたい",
+   "a": "Pembongkaran",
+   "n": "Membongkar perancah setelah pekerjaan selesai, dari atas ke bawah.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/032.webp"
+  },
+  {
+   "k": "点検",
+   "y": "てんけん",
+   "a": "Pemeriksaan",
+   "n": "Memeriksa perancah sebelum dipakai dan secara berkala agar aman.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/033.webp"
+  },
+  {
+   "k": "積載荷重",
+   "y": "せきさいかじゅう",
+   "a": "Kapasitas Beban",
+   "n": "Batas berat maksimal yang boleh ditaruh di lantai kerja perancah.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/034.webp"
+  },
+  {
+   "k": "高所作業",
+   "y": "こうしょさぎょう",
+   "a": "Kerja di Ketinggian",
+   "n": "Pekerjaan di tempat tinggi (2 m ke atas) yang wajib memakai pengaman jatuh.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/035.webp"
+  },
+  {
+   "k": "壁つなぎ",
+   "y": "かべつなぎ",
+   "a": "Pengikat ke Dinding",
+   "n": "Penahan yang mengikat perancah ke dinding gedung agar tidak roboh.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/036.webp"
+  },
+  {
+   "k": "敷板",
+   "y": "しきいた",
+   "a": "Alas Dasar",
+   "n": "Papan di bawah kaki perancah untuk menyebar beban dan mencegah amblas.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/037.webp"
+  },
+  {
+   "k": "作業床",
+   "y": "さぎょうゆか",
+   "a": "Lantai Kerja",
+   "n": "Lantai (papan pijakan) tempat pekerja berdiri saat bekerja di perancah.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/038.webp"
+  },
+  {
+   "k": "墜落",
+   "y": "ついらく",
+   "a": "Jatuh dari Ketinggian",
+   "n": "Kecelakaan terjatuh dari tempat tinggi; penyebab kecelakaan fatal terbanyak di konstruksi.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/039.webp"
+  },
+  {
+   "k": "安全第一",
+   "y": "あんぜんだいいち",
+   "a": "Keselamatan Nomor Satu",
+   "n": "Semboyan utama di proyek: keselamatan lebih penting daripada kecepatan kerja.",
+   "t": "4. Istilah perancah",
+   "g": "assets/deck/tobi/040.webp"
+  },
+  {
+   "k": "油圧ショベル",
+   "y": "ゆあつショベル",
+   "a": "Ekskavator",
+   "n": "Menggali tanah dan memuat material dengan lengan hidrolik.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/041.webp"
+  },
+  {
+   "k": "ブルドーザー",
+   "y": "ブルドーザー",
+   "a": "Buldoser",
+   "n": "Mendorong dan meratakan tanah dengan bilah di depan.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/042.webp"
+  },
+  {
+   "k": "ダンプトラック",
+   "y": "ダンプトラック",
+   "a": "Truk Dump",
+   "n": "Mengangkut tanah atau material lalu menumpahkannya dengan bak yang dimiringkan.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/043.webp"
+  },
+  {
+   "k": "クレーン車",
+   "y": "クレーンしゃ",
+   "a": "Mobil Crane",
+   "n": "Truk dengan lengan crane untuk mengangkat dan memindahkan beban berat.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/044.webp"
+  },
+  {
+   "k": "ホイールローダー",
+   "y": "ホイールローダー",
+   "a": "Wheel Loader",
+   "n": "Mengeruk dan memuat tanah atau pasir ke truk dengan bucket besar.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/045.webp"
+  },
+  {
+   "k": "ロードローラー",
+   "y": "ロードローラー",
+   "a": "Mesin Gilas",
+   "n": "Memadatkan tanah atau aspal dengan roda silinder yang berat.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/046.webp"
+  },
+  {
+   "k": "ミキサー車",
+   "y": "ミキサーしゃ",
+   "a": "Truk Molen Beton",
+   "n": "Membawa beton cair sambil diputar agar tidak mengeras sampai lokasi.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/047.webp"
+  },
+  {
+   "k": "フォークリフト",
+   "y": "フォークリフト",
+   "a": "Forklift",
+   "n": "Mengangkat dan memindahkan barang di atas palet dengan garpu.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/048.webp"
+  },
+  {
+   "k": "タワークレーン",
+   "y": "タワークレーン",
+   "a": "Tower Crane",
+   "n": "Crane tinggi permanen di lokasi gedung untuk mengangkat material ke lantai atas.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/049.webp"
+  },
+  {
+   "k": "高所作業車",
+   "y": "こうしょさぎょうしゃ",
+   "a": "Mobil Tangga Hidrolik",
+   "n": "Kendaraan dengan keranjang yang naik-turun agar pekerja bisa mencapai tempat tinggi.",
+   "t": "5. Alat berat",
+   "g": "assets/deck/tobi/050.webp"
+  },
+  {
+   "k": "木材",
+   "y": "もくざい",
+   "a": "Kayu",
+   "n": "Sebutan umum untuk kayu bahan bangunan.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/051.webp"
+  },
+  {
+   "k": "角材",
+   "y": "かくざい",
+   "a": "Kayu Balok",
+   "n": "Kayu berpenampang persegi untuk rangka dan penopang.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/052.webp"
+  },
+  {
+   "k": "板材",
+   "y": "いたざい",
+   "a": "Papan Kayu",
+   "n": "Kayu pipih untuk lantai, dinding, atau bekisting.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/053.webp"
+  },
+  {
+   "k": "合板",
+   "y": "ごうはん",
+   "a": "Triplek",
+   "n": "Lembaran dari beberapa lapis kayu tipis yang direkatkan, dipakai untuk bekisting dan dinding.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/054.webp"
+  },
+  {
+   "k": "垂木",
+   "y": "たるき",
+   "a": "Kasau / Usuk",
+   "n": "Kayu kecil yang dipasang miring dari puncak ke tepi atap untuk menopang penutup atap.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/055.webp"
+  },
+  {
+   "k": "柱",
+   "y": "はしら",
+   "a": "Tiang",
+   "n": "Kayu tegak yang menopang beban bangunan ke bawah.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/056.webp"
+  },
+  {
+   "k": "梁",
+   "y": "はり",
+   "a": "Balok",
+   "n": "Kayu mendatar yang menopang lantai atau atap dan menyalurkan beban ke tiang.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/057.webp"
+  },
+  {
+   "k": "土台",
+   "y": "どだい",
+   "a": "Sloof Kayu",
+   "n": "Kayu mendatar di atas pondasi sebagai dasar tempat tiang berdiri.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/058.webp"
+  },
+  {
+   "k": "丸太",
+   "y": "まるた",
+   "a": "Kayu Gelondongan",
+   "n": "Batang pohon bulat yang belum dibelah, dipakai sebagai tiang atau penopang.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/059.webp"
+  },
+  {
+   "k": "集成材",
+   "y": "しゅうせいざい",
+   "a": "Kayu Laminasi",
+   "n": "Kayu rekayasa dari bilah kecil yang direkatkan; lebih kuat dan stabil bentuknya.",
+   "t": "6. Kayu",
+   "g": "assets/deck/tobi/060.webp"
+  },
+  {
+   "k": "セメント",
+   "y": "セメント",
+   "a": "Semen",
+   "n": "Bahan pengikat yang jika dicampur air mengeras menjadi beton atau mortar.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/061.webp"
+  },
+  {
+   "k": "砂",
+   "y": "すな",
+   "a": "Pasir",
+   "n": "Bahan campuran halus untuk beton dan mortar.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/062.webp"
+  },
+  {
+   "k": "砂利",
+   "y": "じゃり",
+   "a": "Kerikil",
+   "n": "Batu kecil sebagai campuran beton agar kuat.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/063.webp"
+  },
+  {
+   "k": "レンガ",
+   "y": "レンガ",
+   "a": "Bata Merah",
+   "n": "Balok tanah liat bakar untuk menyusun dinding.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/064.webp"
+  },
+  {
+   "k": "ブロック",
+   "y": "ブロック",
+   "a": "Batako",
+   "n": "Balok beton berongga untuk dinding atau pagar.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/065.webp"
+  },
+  {
+   "k": "タイル",
+   "y": "タイル",
+   "a": "Keramik",
+   "n": "Lempengan untuk menutup lantai atau dinding agar rapi dan tahan air.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/066.webp"
+  },
+  {
+   "k": "石膏ボード",
+   "y": "せっこうボード",
+   "a": "Papan Gipsum",
+   "n": "Papan dari gipsum untuk dinding dan plafon bagian dalam ruangan.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/067.webp"
+  },
+  {
+   "k": "断熱材",
+   "y": "だんねつざい",
+   "a": "Bahan Isolasi",
+   "n": "Menahan panas atau dingin agar suhu dalam ruangan stabil.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/068.webp"
+  },
+  {
+   "k": "ガラス",
+   "y": "ガラス",
+   "a": "Kaca",
+   "n": "Bahan tembus cahaya untuk jendela dan pintu.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/069.webp"
+  },
+  {
+   "k": "鉄骨",
+   "y": "てっこつ",
+   "a": "Rangka Baja",
+   "n": "Baja profil (mis. H-beam) sebagai kerangka utama gedung.",
+   "t": "7. Material bangunan",
+   "g": "assets/deck/tobi/070.webp"
+  },
+  {
+   "k": "ドライバー",
+   "y": "ドライバー",
+   "a": "Obeng",
+   "n": "Alat memutar sekrup; sebutan umum obeng.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/071.webp"
+  },
+  {
+   "k": "プラスドライバー",
+   "y": "プラスドライバー",
+   "a": "Obeng Plus",
+   "n": "Obeng berujung tanda tambah (+) untuk sekrup berkepala plus.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/072.webp"
+  },
+  {
+   "k": "マイナスドライバー",
+   "y": "マイナスドライバー",
+   "a": "Obeng Minus",
+   "n": "Obeng berujung pipih (−) untuk sekrup berkepala garis lurus.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/073.webp"
+  },
+  {
+   "k": "ノコギリ",
+   "y": "ノコギリ",
+   "a": "Gergaji",
+   "n": "Memotong kayu dengan tangan.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/074.webp"
+  },
+  {
+   "k": "カンナ",
+   "y": "カンナ",
+   "a": "Ketam",
+   "n": "Menghaluskan dan meratakan permukaan kayu.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/075.webp"
+  },
+  {
+   "k": "ノミ",
+   "y": "ノミ",
+   "a": "Pahat",
+   "n": "Memahat atau membuat lubang dan alur pada kayu.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/076.webp"
+  },
+  {
+   "k": "金槌",
+   "y": "かなづち",
+   "a": "Palu Besi",
+   "n": "Memukul paku atau benda keras.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/077.webp"
+  },
+  {
+   "k": "バール",
+   "y": "バール",
+   "a": "Linggis Pencabut Paku",
+   "n": "Mencabut paku dan membongkar kayu atau bekisting.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/078.webp"
+  },
+  {
+   "k": "モンキーレンチ",
+   "y": "モンキーレンチ",
+   "a": "Kunci Inggris",
+   "n": "Kunci yang lebarnya bisa diatur untuk berbagai ukuran baut.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/079.webp"
+  },
+  {
+   "k": "ニッパー",
+   "y": "ニッパー",
+   "a": "Tang Potong",
+   "n": "Memotong kawat atau kabel kecil.",
+   "t": "8. Alat tangan",
+   "g": "assets/deck/tobi/080.webp"
+  },
+  {
+   "k": "電動ドリル",
+   "y": "でんどうドリル",
+   "a": "Bor Listrik",
+   "n": "Membuat lubang pada kayu atau logam dengan mata bor yang berputar.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/081.webp"
+  },
+  {
+   "k": "インパクトドライバー",
+   "y": "インパクトドライバー",
+   "a": "Impact Driver",
+   "n": "Mengencangkan sekrup dan baut dengan cepat memakai tenaga putar bertumbukan.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/082.webp"
+  },
+  {
+   "k": "丸ノコ",
+   "y": "まるノコ",
+   "a": "Gergaji Piringan",
+   "n": "Memotong kayu atau papan lurus dengan mata gergaji bulat.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/083.webp"
+  },
+  {
+   "k": "グラインダー",
+   "y": "グラインダー",
+   "a": "Gerinda",
+   "n": "Memotong atau menghaluskan logam dan beton dengan cakram berputar.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/084.webp"
+  },
+  {
+   "k": "サンダー",
+   "y": "サンダー",
+   "a": "Amplas Listrik",
+   "n": "Mengampelas permukaan agar halus secara mekanis.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/085.webp"
+  },
+  {
+   "k": "ジグソー",
+   "y": "ジグソー",
+   "a": "Gergaji Jigsaw",
+   "n": "Memotong bentuk melengkung atau pola pada papan.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/086.webp"
+  },
+  {
+   "k": "ハンマードリル",
+   "y": "ハンマードリル",
+   "a": "Bor Beton",
+   "n": "Mengebor beton dan dinding batu dengan putaran dan pukulan.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/087.webp"
+  },
+  {
+   "k": "電動カンナ",
+   "y": "でんどうカンナ",
+   "a": "Ketam Listrik",
+   "n": "Menghaluskan dan meratakan permukaan kayu dengan mesin.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/088.webp"
+  },
+  {
+   "k": "溶接機",
+   "y": "ようせつき",
+   "a": "Mesin Las",
+   "n": "Menyambung logam dengan panas listrik.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/089.webp"
+  },
+  {
+   "k": "コンプレッサー",
+   "y": "コンプレッサー",
+   "a": "Kompresor",
+   "n": "Menghasilkan udara bertekanan untuk menggerakkan alat pneumatik.",
+   "t": "9. Alat listrik",
+   "g": "assets/deck/tobi/090.webp"
+  },
+  {
+   "k": "巻尺",
+   "y": "まきじゃく",
+   "a": "Meteran Gulung",
+   "n": "Mengukur panjang; pitanya bisa digulung kembali.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/091.webp"
+  },
+  {
+   "k": "レーザー距離計",
+   "y": "レーザーきょりけい",
+   "a": "Laser Meter",
+   "n": "Mengukur jarak dengan sinar laser secara cepat dan akurat.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/092.webp"
+  },
+  {
+   "k": "墨つぼ",
+   "y": "すみつぼ",
+   "a": "Benang Marking",
+   "n": "Membuat garis lurus panjang dengan benang berwarna yang dipetik pada permukaan.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/093.webp"
+  },
+  {
+   "k": "差し金",
+   "y": "さしがね",
+   "a": "Siku Tukang",
+   "n": "Membuat dan mengecek sudut siku-siku (90°).",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/094.webp"
+  },
+  {
+   "k": "スケール",
+   "y": "スケール",
+   "a": "Penggaris Baja",
+   "n": "Mengukur dan menarik garis lurus dengan penggaris logam.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/095.webp"
+  },
+  {
+   "k": "ノギス",
+   "y": "ノギス",
+   "a": "Jangka Sorong",
+   "n": "Mengukur diameter, tebal, dan kedalaman dengan ketelitian tinggi.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/096.webp"
+  },
+  {
+   "k": "トランシット",
+   "y": "トランシット",
+   "a": "Theodolit",
+   "n": "Mengukur sudut horizontal dan vertikal untuk penentuan posisi bangunan.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/097.webp"
+  },
+  {
+   "k": "オートレベル",
+   "y": "オートレベル",
+   "a": "Waterpass Optik",
+   "n": "Mengukur beda tinggi dan kerataan area dengan teropong.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/098.webp"
+  },
+  {
+   "k": "コンパス",
+   "y": "コンパス",
+   "a": "Jangka",
+   "n": "Menggambar lingkaran atau memindahkan ukuran jarak.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/099.webp"
+  },
+  {
+   "k": "傾斜計",
+   "y": "けいしゃけい",
+   "a": "Pengukur Kemiringan",
+   "n": "Mengukur sudut kemiringan suatu permukaan.",
+   "t": "10. Alat ukur",
+   "g": "assets/deck/tobi/100.webp"
+  },
+  {
+   "k": "ボルト",
+   "y": "ボルト",
+   "a": "Baut",
+   "n": "Batang berulir berkepala yang dipasangkan dengan mur untuk menyambung bagian.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/101.webp"
+  },
+  {
+   "k": "ナット",
+   "y": "ナット",
+   "a": "Mur",
+   "n": "Pasangan baut berlubang ulir yang mengunci sambungan.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/102.webp"
+  },
+  {
+   "k": "ワッシャー",
+   "y": "ワッシャー",
+   "a": "Ring / Washer",
+   "n": "Cincin pipih di bawah baut atau mur untuk menyebar tekanan dan mencegah kendur.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/103.webp"
+  },
+  {
+   "k": "ネジ",
+   "y": "ネジ",
+   "a": "Sekrup",
+   "n": "Pengencang berulir yang diputar masuk ke material.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/104.webp"
+  },
+  {
+   "k": "釘",
+   "y": "くぎ",
+   "a": "Paku",
+   "n": "Pengencang runcing yang dipukul masuk untuk menyambung kayu.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/105.webp"
+  },
+  {
+   "k": "アンカーボルト",
+   "y": "アンカーボルト",
+   "a": "Baut Angkur",
+   "n": "Baut yang ditanam di beton untuk mengikat struktur ke pondasi.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/106.webp"
+  },
+  {
+   "k": "蝶番",
+   "y": "ちょうつがい",
+   "a": "Engsel",
+   "n": "Penghubung pintu atau jendela agar bisa membuka dan menutup.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/107.webp"
+  },
+  {
+   "k": "針金",
+   "y": "はりがね",
+   "a": "Kawat",
+   "n": "Kawat logam untuk mengikat besi tulangan atau benda lain.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/108.webp"
+  },
+  {
+   "k": "ビス",
+   "y": "ビス",
+   "a": "Sekrup Kayu",
+   "n": "Sekrup panjang yang kuat untuk menyambung kayu atau papan.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/109.webp"
+  },
+  {
+   "k": "リベット",
+   "y": "リベット",
+   "a": "Paku Keling",
+   "n": "Pengencang yang dikeling untuk menyambung plat logam tipis secara permanen.",
+   "t": "11. Baut, mur & perintilan",
+   "g": "assets/deck/tobi/110.webp"
+  },
+  {
+   "k": "コンクリート",
+   "y": "コンクリート",
+   "a": "Beton",
+   "n": "Campuran semen, pasir, kerikil, dan air yang mengeras menjadi struktur kuat.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/111.webp"
+  },
+  {
+   "k": "型枠",
+   "y": "かたわく",
+   "a": "Bekisting",
+   "n": "Cetakan sementara yang menahan beton cair sampai mengeras.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/112.webp"
+  },
+  {
+   "k": "打設",
+   "y": "だせつ",
+   "a": "Pengecoran",
+   "n": "Menuangkan beton cair ke dalam bekisting.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/113.webp"
+  },
+  {
+   "k": "養生",
+   "y": "ようじょう",
+   "a": "Perawatan Beton",
+   "n": "Menjaga beton tetap lembap dan terlindung setelah dicor agar mengeras sempurna.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/114.webp"
+  },
+  {
+   "k": "鉄筋",
+   "y": "てっきん",
+   "a": "Besi Tulangan",
+   "n": "Batang baja dalam beton yang memberi kekuatan tarik.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/115.webp"
+  },
+  {
+   "k": "基礎",
+   "y": "きそ",
+   "a": "Pondasi",
+   "n": "Bagian paling bawah bangunan yang menyalurkan beban ke tanah.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/116.webp"
+  },
+  {
+   "k": "モルタル",
+   "y": "モルタル",
+   "a": "Mortar / Spesi",
+   "n": "Campuran semen dan pasir (tanpa kerikil) untuk plester dan perekat bata.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/117.webp"
+  },
+  {
+   "k": "スランプ",
+   "y": "スランプ",
+   "a": "Slump Beton",
+   "n": "Ukuran kekentalan beton cair; diuji dengan kerucut slump.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/118.webp"
+  },
+  {
+   "k": "バイブレーター",
+   "y": "バイブレーター",
+   "a": "Vibrator Beton",
+   "n": "Menggetarkan beton cair agar padat dan tidak berongga.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/119.webp"
+  },
+  {
+   "k": "コテ",
+   "y": "コテ",
+   "a": "Cetok / Sendok Plester",
+   "n": "Meratakan dan menghaluskan permukaan beton atau plesteran.",
+   "t": "12. Pekerjaan beton",
+   "g": "assets/deck/tobi/120.webp"
+  },
+  {
+   "k": "鋼材",
+   "y": "こうざい",
+   "a": "Baja",
+   "n": "Sebutan umum bahan baja untuk struktur bangunan.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/121.webp"
+  },
+  {
+   "k": "H形鋼",
+   "y": "エイチがたこう",
+   "a": "Baja H",
+   "n": "Baja berpenampang huruf H untuk kolom dan balok gedung.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/122.webp"
+  },
+  {
+   "k": "溶接",
+   "y": "ようせつ",
+   "a": "Pengelasan",
+   "n": "Menyambung logam dengan melelehkan sambungannya memakai panas.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/123.webp"
+  },
+  {
+   "k": "溶接棒",
+   "y": "ようせつぼう",
+   "a": "Elektroda Las",
+   "n": "Batang logam yang meleleh jadi bahan pengisi sambungan saat mengelas.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/124.webp"
+  },
+  {
+   "k": "溶接面",
+   "y": "ようせつめん",
+   "a": "Topeng Las",
+   "n": "Pelindung wajah dan mata dari cahaya dan percikan api las.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/125.webp"
+  },
+  {
+   "k": "ガスバーナー",
+   "y": "ガスバーナー",
+   "a": "Pembakar Gas",
+   "n": "Nyala api gas untuk memanaskan atau memotong logam.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/126.webp"
+  },
+  {
+   "k": "切断",
+   "y": "せつだん",
+   "a": "Pemotongan",
+   "n": "Memotong baja dengan gerinda atau pemotong gas sesuai ukuran.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/127.webp"
+  },
+  {
+   "k": "曲げ加工",
+   "y": "まげかこう",
+   "a": "Pembengkokan",
+   "n": "Membengkokkan besi atau pipa menjadi bentuk yang dibutuhkan.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/128.webp"
+  },
+  {
+   "k": "錆止め",
+   "y": "さびどめ",
+   "a": "Anti Karat",
+   "n": "Cat pelapis untuk mencegah baja berkarat.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/129.webp"
+  },
+  {
+   "k": "角パイプ",
+   "y": "かくパイプ",
+   "a": "Pipa Kotak",
+   "n": "Pipa berpenampang persegi untuk rangka dan pagar.",
+   "t": "13. Baja & las",
+   "g": "assets/deck/tobi/130.webp"
+  },
+  {
+   "k": "屋根",
+   "y": "やね",
+   "a": "Atap",
+   "n": "Penutup bagian atas bangunan yang melindungi dari hujan dan panas.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/131.webp"
+  },
+  {
+   "k": "壁",
+   "y": "かべ",
+   "a": "Dinding",
+   "n": "Bidang tegak yang membatasi ruangan dan menyangga bangunan.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/132.webp"
+  },
+  {
+   "k": "床",
+   "y": "ゆか",
+   "a": "Lantai",
+   "n": "Permukaan datar di dalam ruangan tempat berpijak.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/133.webp"
+  },
+  {
+   "k": "天井",
+   "y": "てんじょう",
+   "a": "Plafon",
+   "n": "Penutup bagian atas ruangan di bawah atap.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/134.webp"
+  },
+  {
+   "k": "窓",
+   "y": "まど",
+   "a": "Jendela",
+   "n": "Bukaan di dinding untuk cahaya dan sirkulasi udara.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/135.webp"
+  },
+  {
+   "k": "ドア",
+   "y": "ドア",
+   "a": "Pintu",
+   "n": "Bukaan untuk keluar masuk ruangan.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/136.webp"
+  },
+  {
+   "k": "階段",
+   "y": "かいだん",
+   "a": "Tangga",
+   "n": "Jalur bertingkat untuk naik-turun antar lantai.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/137.webp"
+  },
+  {
+   "k": "ベランダ",
+   "y": "ベランダ",
+   "a": "Balkon",
+   "n": "Ruang terbuka bagian luar lantai atas dengan pagar pengaman.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/138.webp"
+  },
+  {
+   "k": "玄関",
+   "y": "げんかん",
+   "a": "Teras Masuk",
+   "n": "Pintu masuk utama rumah tempat melepas sepatu.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/139.webp"
+  },
+  {
+   "k": "外壁",
+   "y": "がいへき",
+   "a": "Dinding Luar",
+   "n": "Dinding sisi luar bangunan yang kena cuaca langsung.",
+   "t": "14. Bagian bangunan",
+   "g": "assets/deck/tobi/140.webp"
+  },
+  {
+   "k": "配管",
+   "y": "はいかん",
+   "a": "Perpipaan",
+   "n": "Sistem pipa yang mengalirkan air, gas, atau cairan.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/141.webp"
+  },
+  {
+   "k": "塩ビ管",
+   "y": "えんビかん",
+   "a": "Pipa PVC",
+   "n": "Pipa plastik ringan dan tahan karat untuk air bersih dan pembuangan.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/142.webp"
+  },
+  {
+   "k": "水道",
+   "y": "すいどう",
+   "a": "Air Bersih",
+   "n": "Jaringan penyaluran air bersih ke gedung.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/143.webp"
+  },
+  {
+   "k": "排水",
+   "y": "はいすい",
+   "a": "Pembuangan Air",
+   "n": "Mengalirkan air kotor keluar dari gedung.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/144.webp"
+  },
+  {
+   "k": "電線",
+   "y": "でんせん",
+   "a": "Kabel",
+   "n": "Penghantar arus listrik.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/145.webp"
+  },
+  {
+   "k": "配電盤",
+   "y": "はいでんばん",
+   "a": "Panel Listrik",
+   "n": "Kotak pusat yang membagi listrik dan memuat pemutus arus.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/146.webp"
+  },
+  {
+   "k": "コンセント",
+   "y": "コンセント",
+   "a": "Stop Kontak",
+   "n": "Lubang tempat mencolokkan steker alat listrik.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/147.webp"
+  },
+  {
+   "k": "スイッチ",
+   "y": "スイッチ",
+   "a": "Saklar",
+   "n": "Menyalakan dan mematikan aliran listrik ke lampu atau alat.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/148.webp"
+  },
+  {
+   "k": "ブレーカー",
+   "y": "ブレーカー",
+   "a": "MCB / Pemutus Arus",
+   "n": "Otomatis memutus listrik saat beban berlebih atau korsleting.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/149.webp"
+  },
+  {
+   "k": "照明",
+   "y": "しょうめい",
+   "a": "Lampu",
+   "n": "Memberi penerangan di dalam dan luar ruangan.",
+   "t": "15. Pipa & listrik",
+   "g": "assets/deck/tobi/150.webp"
+  },
+  {
+   "k": "ペンキ",
+   "y": "ペンキ",
+   "a": "Cat",
+   "n": "Pelapis warna yang melindungi dan memperindah permukaan.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/151.webp"
+  },
+  {
+   "k": "刷毛",
+   "y": "はけ",
+   "a": "Kuas",
+   "n": "Mengecat bagian sempit, sudut, dan tepi.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/152.webp"
+  },
+  {
+   "k": "ローラー",
+   "y": "ローラー",
+   "a": "Rol Cat",
+   "n": "Mengecat bidang luas dengan cepat dan rata.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/153.webp"
+  },
+  {
+   "k": "パテ",
+   "y": "パテ",
+   "a": "Dempul",
+   "n": "Menambal lubang dan meratakan permukaan sebelum dicat.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/154.webp"
+  },
+  {
+   "k": "サンドペーパー",
+   "y": "サンドペーパー",
+   "a": "Amlas",
+   "n": "Menghaluskan permukaan kayu, dempul, atau cat.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/155.webp"
+  },
+  {
+   "k": "左官",
+   "y": "さかん",
+   "a": "Plesteran",
+   "n": "Pekerjaan melapisi dinding dengan mortar; juga sebutan tukang plester.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/156.webp"
+  },
+  {
+   "k": "シーラー",
+   "y": "シーラー",
+   "a": "Cat Dasar",
+   "n": "Lapisan dasar yang menutup pori agar cat tahan lama dan merata.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/157.webp"
+  },
+  {
+   "k": "防水",
+   "y": "ぼうすい",
+   "a": "Waterproofing",
+   "n": "Lapisan anti air untuk atap, kamar mandi, dan balkon.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/158.webp"
+  },
+  {
+   "k": "養生テープ",
+   "y": "ようじょうテープ",
+   "a": "Masking Tape",
+   "n": "Lakban mudah dilepas untuk melindungi area yang tidak boleh terkena cat.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/159.webp"
+  },
+  {
+   "k": "シーリング",
+   "y": "シーリング",
+   "a": "Sealant",
+   "n": "Pengisi celah sambungan agar kedap air dan udara.",
+   "t": "16. Cat & finishing",
+   "g": "assets/deck/tobi/160.webp"
+  },
+  {
+   "k": "現場監督",
+   "y": "げんばかんとく",
+   "a": "Mandor / Pengawas",
+   "n": "Mengawasi pekerjaan, jadwal, dan keselamatan di lokasi proyek.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/161.webp"
+  },
+  {
+   "k": "大工",
+   "y": "だいく",
+   "a": "Tukang Kayu",
+   "n": "Mengerjakan konstruksi kayu: rangka, atap, lantai, dan bekisting.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/162.webp"
+  },
+  {
+   "k": "鳶",
+   "y": "とび",
+   "a": "Pekerja Ketinggian",
+   "n": "Pekerja perancah dan struktur di ketinggian; memasang perancah, rangka baja, dan mengangkat material.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/163.webp"
+  },
+  {
+   "k": "職人",
+   "y": "しょくにん",
+   "a": "Tukang / Pengrajin",
+   "n": "Pekerja terampil yang menguasai satu keahlian tangan.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/164.webp"
+  },
+  {
+   "k": "電気工事士",
+   "y": "でんきこうじし",
+   "a": "Teknisi Listrik",
+   "n": "Memasang dan memperbaiki instalasi listrik; butuh lisensi.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/165.webp"
+  },
+  {
+   "k": "配管工",
+   "y": "はいかんこう",
+   "a": "Tukang Pipa",
+   "n": "Memasang dan memperbaiki pipa air dan gas.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/166.webp"
+  },
+  {
+   "k": "溶接工",
+   "y": "ようせつこう",
+   "a": "Tukang Las",
+   "n": "Menyambung baja dan logam dengan pengelasan.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/167.webp"
+  },
+  {
+   "k": "塗装工",
+   "y": "とそうこう",
+   "a": "Tukang Cat",
+   "n": "Mengecat dinding, atap, dan struktur baja.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/168.webp"
+  },
+  {
+   "k": "設計士",
+   "y": "せっけいし",
+   "a": "Perancang / Arsitek",
+   "n": "Merancang bangunan dan membuat gambar kerjanya.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/169.webp"
+  },
+  {
+   "k": "施主",
+   "y": "せしゅ",
+   "a": "Pemilik Proyek",
+   "n": "Pihak yang memesan dan membiayai pembangunan.",
+   "t": "17. Profesi konstruksi",
+   "g": "assets/deck/tobi/170.webp"
+  },
+  {
+   "k": "瓦",
+   "y": "かわら",
+   "a": "Genteng",
+   "n": "Penutup atap dari tanah liat bakar atau keramik.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/171.webp"
+  },
+  {
+   "k": "トタン",
+   "y": "トタン",
+   "a": "Seng",
+   "n": "Lembaran baja bergelombang berlapis seng untuk atap sederhana.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/172.webp"
+  },
+  {
+   "k": "野地板",
+   "y": "のじいた",
+   "a": "Papan Alas Atap",
+   "n": "Papan di atas kasau sebagai alas tempat penutup atap dipasang.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/173.webp"
+  },
+  {
+   "k": "棟",
+   "y": "むね",
+   "a": "Bubungan",
+   "n": "Garis puncak pertemuan dua sisi atap.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/174.webp"
+  },
+  {
+   "k": "雨どい",
+   "y": "あまどい",
+   "a": "Talang Air",
+   "n": "Menampung air hujan dari atap dan mengalirkannya ke bawah.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/175.webp"
+  },
+  {
+   "k": "サッシ",
+   "y": "サッシ",
+   "a": "Kusen Aluminium",
+   "n": "Rangka aluminium untuk jendela atau pintu kaca.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/176.webp"
+  },
+  {
+   "k": "サイディング",
+   "y": "サイディング",
+   "a": "Panel Dinding",
+   "n": "Papan atau panel pelapis dinding luar.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/177.webp"
+  },
+  {
+   "k": "防水シート",
+   "y": "ぼうすいシート",
+   "a": "Membran Waterproof",
+   "n": "Lembaran anti air di bawah atap atau dinding agar tidak bocor.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/178.webp"
+  },
+  {
+   "k": "軒",
+   "y": "のき",
+   "a": "Tritisan",
+   "n": "Bagian atap yang menjorok keluar dari dinding untuk melindungi dari hujan.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/179.webp"
+  },
+  {
+   "k": "漆喰",
+   "y": "しっくい",
+   "a": "Plester Kapur",
+   "n": "Plester dari kapur untuk dinding yang tahan api dan menyerap lembap.",
+   "t": "18. Atap & dinding luar",
+   "g": "assets/deck/tobi/180.webp"
+  }
+ ]
+}

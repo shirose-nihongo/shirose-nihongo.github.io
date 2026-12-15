@@ -61,7 +61,7 @@ const simpan = async () => {
 /* hash kecil: id kartu stabil (kunci progres siswa) + tanda tangan isi deck (deteksi "belum diterbitkan ulang") */
 const hash = str => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + str.length.toString(36); };
 const cid = c => "c" + hash([c.k, c.y, c.a].join("\u0001"));
-const sigOf = d => hash(d.nama + "\u0002" + d.cards.filter(c => !c.x).map(c => [c.k, c.y, c.a, c.c, c.ca, c.n, c.t].join("\u0001")).join("\u0002"));
+const sigOf = d => hash(d.nama + "\u0002" + d.cards.filter(c => !c.x).map(c => [c.k, c.y, c.a, c.c, c.ca, c.n, c.t, c.g].join("\u0001")).join("\u0002"));
 
 /* ---------- Impor / ekspor Excel ---------- */
 const norm = s => String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -282,6 +282,7 @@ function viewList() {
       <button class="btn" onclick="DK.baru()">➕ Deck baru</button>
       <label class="btn gold" style="cursor:pointer;">⬆ Impor Excel / CSV<input type="file" accept=".xlsx,.xls,.csv" multiple style="display:none" onchange="DK.pilihFile(this)"></label>
       <button class="btn ghost" onclick="DK.template()">⬇ Template Excel</button>
+      <button class="btn ghost" onclick="DK.bawaan()">🖼️ Impor deck bergambar (Pabrik Plastik + Tobi)</button>
     </div></div>${lokal}${mig}${V.stage ? viewStage() : ""}
     ${decks ? `<div class="dk-grid">${decks}</div>` : `<div class="panel" style="color:var(--gray);">Belum ada deck. Klik <b>➕ Deck baru</b> atau <b>⬆ Impor Excel</b>. Unduh <b>Template Excel</b> dulu untuk format kolomnya.</div>`}`;
 }
@@ -420,8 +421,9 @@ function viewStudy() {
     const rev = it.ar === "id", ada = c.y && c.y !== pk(c);
     const reading = ada ? `<div class="reading">${esc(c.y)}</div>` : "";
     const extra = `${c.c ? `<div class="contoh dk-furi">${rubyBr(c.c)}${c.ca ? `<br><i style="font-family:var(--font-sans);">${esc(c.ca)}</i>` : ""}</div>` : ""}${c.n ? `<div class="dk-sm" style="margin-top:8px;">📝 ${esc(c.n)}</div>` : ""}`;
-    const front = rev ? `<div class="front" style="font-size:clamp(26px,7vw,48px);font-family:var(--font-sans);">${esc(c.a)}</div>` : `<div class="front f-jp dk-furi">${furi(c)}</div>`;
-    const back = rev ? `<div class="front f-jp dk-furi" style="font-size:clamp(34px,10vw,64px);margin-top:0;">${furi(c)}</div>${reading}${extra}` : `${reading}<div class="arti">${esc(c.a)}</div>${extra}`;
+    const gam = !rev && c.g;   // kartu bergambar: depan = gambar, belakang = Jepang + arti + fungsi (kolom catatan)
+    const front = gam ? `<div class="front"><img src="${esc(c.g)}" alt="" style="max-width:100%;max-height:230px;border-radius:12px;background:#fff;"></div>` : rev ? `<div class="front" style="font-size:clamp(26px,7vw,48px);font-family:var(--font-sans);">${esc(c.a)}</div>` : `<div class="front f-jp dk-furi">${furi(c)}</div>`;
+    const back = gam ? `<div class="front f-jp dk-furi" style="font-size:clamp(28px,8vw,44px);margin-top:0;">${furi(c)}</div>${reading}<div class="arti">${esc(c.a)}</div>${extra}` : rev ? `<div class="front f-jp dk-furi" style="font-size:clamp(34px,10vw,64px);margin-top:0;">${furi(c)}</div>${reading}${extra}` : `${reading}<div class="arti">${esc(c.a)}</div>${extra}`;
     const kembali = S.hist && S.hist.length ? `<button class="flash-btn back" onclick="DK.undo()" title="Kembali ke kartu sebelumnya">↶ Kembali</button>` : `<button class="flash-btn back" disabled>↶ Kembali</button>`;
     return top + `<div class="flash-stage"><span class="flash-badge left" id="badge-lupa">✕ LUPA</span><span class="flash-badge right" id="badge-ingat">✓ INGAT</span>
       <div class="flash-card enter ${S.flip ? "revealed" : ""}" id="flash-card" data-say="${esc(pk(c) || c.y)}" onclick="DK.tap(event)">
@@ -629,6 +631,21 @@ function buatDK() {
       V.busy = false; V.stage = sisa.length ? sisa : null;
       paint(); toast(`✓ ${nk} kartu masuk ke ${nd} deck` + (gagal ? ` · ${gagal} gagal` : ""));
     },
+    // deck bergambar bawaan (data/deck/*.json): masuk sebagai DRAFT; terbitkan sendiri ke kelas yang diinginkan
+    async bawaan() {
+      if (!confirm("Buat 2 deck bergambar (Pabrik Plastik 190 kartu + Tobi 180 kartu) sebagai draft? Deck dengan nama sama tidak dibuat dobel.")) return;
+      V.busy = true; paint(); let n = 0;
+      try {
+        for (const f of ["plastik", "tobi"]) {
+          const j = await (await fetch(`./data/deck/${f}.json?v=20261215b`)).json();
+          if (IDX.some(x => x.nama === j.nama)) continue;
+          const d = { id: newId(), nama: j.nama, cards: j.cards };
+          await ST.put(d); IDX = [...IDX, meta(d)]; n++;
+        }
+        await ST.setIndex(IDX); toast(n ? `✓ ${n} deck bergambar dibuat (draft)` : "Deck bergambar sudah ada");
+      } catch (e) { toast("❌ " + (e.message || e)); }
+      V.busy = false; paint();
+    },
     async migrasi() {
       try { const ids = new Set(IDX.map(x => x.id)); let n = 0; for (const d of (await IDB.all())) if (!ids.has(d.id)) { await FB.deckPut(d); IDX.push(meta(d)); n++; } await FB.deckSetIndex(IDX); LOKALN = 0; paint(); toast(`☁️ ${n} deck dipindahkan ke cloud`); } catch (e) { toast("❌ " + (e.message || e)); }
     },
@@ -698,7 +715,7 @@ function buatDK() {
       const d = V.deck, pd = V.pubDraft;
       if (!pd.semua && !pd.kelas.length && !(pd.siswa || []).length) return toast("Pilih minimal satu kelas atau siswa, atau centang Semua siswa");
       const act = d.cards.filter(c => !c.x); if (!act.length) return toast("Tidak ada kartu yang dicentang untuk diterbitkan");
-      const used = new Set(), cards = act.map(c => { let id = cid(c); while (used.has(id)) id += "_"; used.add(id); const o = { id, k: c.k }; ["y", "a", "c", "ca", "n", "t"].forEach(f => { if (c[f]) o[f] = c[f]; }); return o; });
+      const used = new Set(), cards = act.map(c => { let id = cid(c); while (used.has(id)) id += "_"; used.add(id); const o = { id, k: c.k }; ["y", "a", "c", "ca", "n", "t", "g"].forEach(f => { if (c[f]) o[f] = c[f]; }); return o; });
       if (JSON.stringify(cards).length > MAXB) return toast("Deck terlalu besar untuk diterbitkan. Pecah jadi beberapa deck.");
       const info = { nama: d.nama, kelas: [...pd.kelas], siswa: [...(pd.siswa || [])], semua: !!pd.semua, aktif: pd.aktif !== false };
       V.busy = true; paint();
