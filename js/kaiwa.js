@@ -35,7 +35,7 @@ const BIDANG = {
   otomotif: ["🔧", "Otomotif 自動車整備"], truk: ["🚚", "Truk & Bus 運送"], kereta: ["🚆", "Kereta 鉄道"], kapal: ["🚢", "Kapal 造船"], penerbangan: ["✈️", "Penerbangan 航空"],
   logistik: ["📦", "Logistik 物流"], daurulang: ["♻️", "Daur Ulang 資源循環"], linen: ["🧺", "Linen リネン"],
 };
-const SUB = { pagi: "Pagi hari", "cek-kesehatan": "Cek kesehatan", berpindah: "Berpindah", makan: "Makan", kebersihan: "Kebersihan", kesehatan: "Kesehatan", rekreasi: "Rekreasi", komunikasi: "Komunikasi", laporan: "Laporan", persiapan: "Persiapan", pekerjaan: "Pekerjaan", keselamatan: "Keselamatan", pengemasan: "Pengemasan", istirahat: "Istirahat", makanan: "Makanan", dapur: "Dapur", "alur-kerja": "Alur kerja harian", "mesin-injeksi": "Mesin injeksi molding", "kontrol-kualitas": "Cek kualitas & cacat", pelayanan: "Pelayanan", penutupan: "Penutupan", pemeriksaan: "Pemeriksaan", panen: "Panen", pengiriman: "Pengiriman" };
+const SUB = { pagi: "Pagi hari", "cek-kesehatan": "Cek kesehatan", berpindah: "Berpindah", makan: "Makan", kebersihan: "Kebersihan", kesehatan: "Kesehatan", rekreasi: "Rekreasi", komunikasi: "Komunikasi", laporan: "Laporan", persiapan: "Persiapan", pekerjaan: "Pekerjaan", keselamatan: "Keselamatan", pengemasan: "Pengemasan", istirahat: "Istirahat", makanan: "Makanan", dapur: "Dapur", "alur-kerja": "Alur kerja harian", "mesin-injeksi": "Mesin injeksi molding", "kontrol-kualitas": "Cek kualitas & cacat", pelayanan: "Pelayanan", penutupan: "Penutupan", pemeriksaan: "Pemeriksaan", panen: "Panen", pengiriman: "Pengiriman", poster: "Poster kosakata" };
 
 /** Dua set konten. grup = [kunci, label, daftar nilai field `by`]. */
 const SETS = {
@@ -77,6 +77,9 @@ async function load(k) {
   const r = await fetch(SETS[k].url);
   if (!r.ok) throw new Error("Data Kaiwa belum tersedia (" + SETS[k].url + ")");
   st.data = await r.json();
+  if (k === "ssw") {   // poster kosakata bergambar: satu kartu per bidang, isinya galeri poster (data/kaiwa/poster-ssw.json)
+    try { const pr = await fetch("./data/kaiwa/poster-ssw.json"); if (pr.ok) st.data.scenes = [...(await pr.json()).scenes, ...st.data.scenes]; } catch (e) {}
+  }
   st.by = new Map(st.data.scenes.map(s => [s.id, s]));
   return st.data;
 }
@@ -98,8 +101,8 @@ function daftar(k) {
 function kartu(k, s) {
   const S = SETS[k], sub = S.sub(s);
   return `<a class="kw-card" onclick="route('${S.lihat}/${s.id}')">
-    <div class="kw-thumb"><img src="${foto(s.id)}" alt="${esc(s.judul)}" loading="lazy" decoding="async"/></div>
-    <div class="kw-card-b"><span class="kw-tag">${esc(S.tag(s))}</span><h3>${esc(s.judul)}</h3><p>${sub ? esc(sub) + " · " : ""}${s.vocab.length} kosakata · ${s.dialog.length} baris</p></div>
+    <div class="kw-thumb${s.galeri ? " kw-poster" : ""}"><img src="${s.cover || foto(s.id)}" alt="${esc(s.judul)}" loading="lazy" decoding="async"/></div>
+    <div class="kw-card-b"><span class="kw-tag">${esc(S.tag(s))}</span><h3>${esc(s.judul)}</h3><p>${s.galeri ? `${s.galeri.length} poster · kosakata bergambar` : `${sub ? esc(sub) + " · " : ""}${s.vocab.length} kosakata · ${s.dialog.length} baris`}</p></div>
   </a>`;
 }
 function isiDaftar(k) {
@@ -189,6 +192,7 @@ async function renderLihat(k, [id]) {
       <button class="kw-say" aria-label="Dengarkan" onclick="KW.sayD('${k}','${id}',${n})">🔊</button>
     </div>`).join("");
   const sub = S.sub(s);
+  if (s.galeri) return renderPoster(k, s, balik, sub, prev, next);
   const il = (await ilusMap())[id] || [];
   const ilus = il.length ? `<section class="kw-sec"><h2>🖼️ Ilustrasi situasi <small>situasi serupa</small></h2><div class="kw-ilus">${il.map(u => `<img src="${u}" alt="${esc(s.judul)}" loading="lazy" decoding="async"/>`).join("")}</div></section>` : "";
   return `
@@ -210,6 +214,25 @@ async function renderLihat(k, [id]) {
         </div>
       </div>
       <div class="kw-dlg">${dlg}</div>
+    </section>
+    <div class="kw-nav">
+      ${prev ? `<button class="btn sm ghost" onclick="route('${S.lihat}/${prev.id}')">‹ ${esc(prev.judul)}</button>` : "<span></span>"}
+      ${next ? `<button class="btn sm" onclick="route('${S.lihat}/${next.id}')">${esc(next.judul)} ›</button>` : "<span></span>"}
+    </div>
+  </div>`;
+}
+
+/** Halaman poster kosakata: daftar poster bergambar (ketuk untuk memperbesar), tanpa dialog. */
+function renderPoster(k, s, balik, sub, prev, next) {
+  const S = SETS[k];
+  const poster = s.galeri.map(([f, t], n) => `<figure class="kw-pfig"><button type="button" class="kw-pimg" onclick="KW.zoom('${f}')" aria-label="Perbesar poster ${n + 1}"><img src="./data/kaiwa/poster/${f}" alt="${esc(t)}" loading="lazy" decoding="async"/></button><figcaption><b>${n + 1}.</b> ${esc(t)}</figcaption></figure>`).join("");
+  return `
+  <div class="kw-wrap kw-detail${S.kelas}" id="kw-detail">
+    <div class="kw-crumbs">${balik} · <b>${esc(S.tag(s))}</b>${sub ? ` · ${esc(sub)}` : ""}</div>
+    <h1 class="kw-title">${esc(s.judul)}</h1>
+    <section class="kw-sec"><h2>🖼️ Daftar kosakata <small>${s.galeri.length} poster · ketuk untuk memperbesar</small></h2>
+      ${s.catatan ? `<p class="kw-pcat">${esc(s.catatan)}</p>` : ""}
+      <div class="kw-pgrid">${poster}</div>
     </section>
     <div class="kw-nav">
       ${prev ? `<button class="btn sm ghost" onclick="route('${S.lihat}/${prev.id}')">‹ ${esc(prev.judul)}</button>` : "<span></span>"}
@@ -261,6 +284,14 @@ window.KW = {
     segar(k);
   },
   kunci(k) { (window.toast || alert)(KUNCI_TXT[k][1]); },
+  /** poster kosakata: tampilkan satu poster layar penuh, ketuk di mana saja untuk menutup */
+  zoom(f) {
+    const old = document.getElementById("kw-lb"); if (old) old.remove();
+    const lb = document.createElement("div"); lb.id = "kw-lb";
+    lb.innerHTML = `<button type="button" class="x" aria-label="Tutup">✕</button><img src="./data/kaiwa/poster/${f}" alt="">`;
+    lb.onclick = () => lb.remove();
+    document.body.append(lb);
+  },
   cari(k, v) { ST[k].q = v || ""; segar(k); },
   tog(key, btn) {
     panel[key] = !panel[key]; LS.set(key === "furi" ? "shirose-kaiwa-furi" : "shirose-kaiwa-id", panel[key]);

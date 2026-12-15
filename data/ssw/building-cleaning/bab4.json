@@ -1,0 +1,599 @@
+{
+ "schema": 1,
+ "bidang": "building-cleaning",
+ "source": "Infografis Bab 6 Kamar Tamu & Bed Making (sementara, sampai modul asli tersedia)",
+ "bab": {
+  "id": "bab4",
+  "no": 4,
+  "title": {
+   "id": "Kamar Tamu dan Bed Making",
+   "jp": "{客室清掃|きゃくしつせいそう}とベッドメイク"
+  },
+  "pages": [
+   1,
+   5
+  ],
+  "intro": {
+   "id": "Alur pembersihan kamar tamu, cara bed making, kamar mandi & toilet, cek akhir, dan keselamatan kerja.",
+   "jp": "客室清掃の流れ、ベッドメイク、浴室・トイレ、最終点検と安全。"
+  },
+  "subs": [
+   {
+    "id": "b4s1",
+    "no": 1,
+    "title": {
+     "id": "Alur Pembersihan Kamar Tamu (6.1)",
+     "jp": "{客室清掃|きゃくしつせいそう}の{流|なが}れ"
+    },
+    "pages": [
+     1,
+     1
+    ],
+    "nobook": true,
+    "full": {
+     "id": [
+      {
+       "h": "Alur 10 langkah"
+      },
+      {
+       "p": "Pembersihan kamar tamu (客室清掃) dilakukan berurutan agar tidak ada yang terlewat dan kamar tidak kotor lagi."
+      },
+      {
+       "ol": [
+        "入室 (Masuk kamar): ketuk, ucapkan 「ハウスキーピングです」 (Housekeeping!).",
+        "換気 (Ventilasi): buka jendela.",
+        "ごみの回収 (Ambil sampah): sambil cek barang tertinggal (忘れ物).",
+        "リネンを外す (Lepas linen): masukkan linen kotor ke troli, jangan taruh di lantai.",
+        "浴室・トイレの掃除 (Kamar mandi & toilet).",
+        "ベッドメイク (Bed making).",
+        "拭き掃除 (Lap debu): dari atas ke bawah (上から下へ).",
+        "掃除機 (Sedot debu): dari dalam ke arah pintu (奥から出口へ).",
+        "アメニティの補充 (Isi ulang amenities).",
+        "最終点検・報告 (Cek akhir & lapor)."
+       ]
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-01.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "Alur pembersihan kamar tamu (10 langkah)"
+      },
+      {
+       "h": "Aturan utama (基本のルール)"
+      },
+      {
+       "ul": [
+        "上から下へ — atas ke bawah.",
+        "奥から出口へ — dari dalam ke pintu.",
+        "乾いた作業が先、濡れた作業があと — pekerjaan kering dulu, basah kemudian.",
+        "リネンは床に置かない — linen tidak boleh ditaruh di lantai."
+       ]
+      }
+     ],
+     "jp": [
+      {
+       "h": "{客室清掃|きゃくしつせいそう}の{流|なが}れ（10ステップ）"
+      },
+      {
+       "ol": [
+        "{入室|にゅうしつ}：ノックして「ハウスキーピングです」と{言|い}う。",
+        "{換気|かんき}：{窓|まど}を{開|あ}ける。",
+        "ごみの{回収|かいしゅう}：{忘|わす}れ{物|もの}がないか{確認|かくにん}する。",
+        "リネンを{外|はず}す：{床|ゆか}に{置|お}かない。",
+        "{浴室|よくしつ}・トイレの{掃除|そうじ}。",
+        "ベッドメイク。",
+        "{拭|ふ}き{掃除|そうじ}：{上|うえ}から{下|した}へ。",
+        "{掃除機|そうじき}：{奥|おく}から{出口|でぐち}へ。",
+        "アメニティの{補充|ほじゅう}。",
+        "{最終点検|さいしゅうてんけん}・{報告|ほうこく}。"
+       ]
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-01.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "客室清掃の流れ"
+      },
+      {
+       "h": "{基本|きほん}のルール"
+      },
+      {
+       "ul": [
+        "{上|うえ}から{下|した}へ。",
+        "{奥|おく}から{出口|でぐち}へ。",
+        "{乾|かわ}いた{作業|さぎょう}が{先|さき}、{濡|ぬ}れた{作業|さぎょう}があと。",
+        "リネンは{床|ゆか}に{置|お}かない。"
+       ]
+      }
+     ]
+    },
+    "summary": {
+     "id": {
+      "core": "Kamar tamu dibersihkan dalam 10 langkah: masuk → ventilasi → sampah → lepas linen → kamar mandi → bed making → lap → sedot → amenities → cek & lapor.",
+      "points": [
+       "Ucapkan 「ハウスキーピングです」 sebelum masuk.",
+       "Atas ke bawah, dalam ke pintu, kering dulu baru basah."
+      ],
+      "avoid": [
+       "Menaruh linen di lantai."
+      ],
+      "exam": [
+       "Urutan 10 langkah.",
+       "Empat aturan utama."
+      ]
+     },
+     "jp": {
+      "core": "{客室清掃|きゃくしつせいそう}は10ステップ。{上|うえ}から{下|した}、{奥|おく}から{出口|でぐち}、{乾|かわ}いた{作業|さぎょう}が{先|さき}。",
+      "points": [
+       "「ハウスキーピングです」と{声|こえ}をかける。",
+       "{基本|きほん}のルールを{守|まも}る。"
+      ],
+      "avoid": [
+       "リネンを{床|ゆか}に{置|お}く。"
+      ],
+      "exam": [
+       "{作業|さぎょう}の{順番|じゅんばん}。"
+      ]
+     }
+    }
+   },
+   {
+    "id": "b4s2",
+    "no": 2,
+    "title": {
+     "id": "Cara Bed Making dan Ujian Praktik Kadai 2 (6.2–6.3)",
+     "jp": "ベッドメイクの{手順|てじゅん}と{課題|かだい}2"
+    },
+    "pages": [
+     1,
+     1
+    ],
+    "nobook": true,
+    "full": {
+     "id": [
+      {
+       "h": "Langkah bed making (6.2)"
+      },
+      {
+       "ol": [
+        "準備 (Persiapan): cuci tangan, siapkan troli linen.",
+        "点検 (Cek kasur): bersihkan kasur.",
+        "シーツを広げる (Bentangkan seprai).",
+        "角を折り込む・ぴんと張る (Selipkan sudut & tarik kencang).",
+        "掛け布団 (Duvet / selimut).",
+        "枕 (Bantal).",
+        "最終点検 (Cek akhir)."
+       ]
+      },
+      {
+       "h": "Sudut segitiga (ホスピタルコーナー / 三角折り)"
+      },
+      {
+       "ol": [
+        "Foot end tuck: selipkan seprai di bagian kaki ke bawah kasur.",
+        "Lift triangle: angkat seprai samping hingga membentuk sudut segitiga.",
+        "Tuck bottom: selipkan bagian bawah segitiga ke bawah kasur.",
+        "Fold down & tuck: turunkan segitiga lalu selipkan rata ke bawah kasur."
+       ]
+      },
+      {
+       "note": "四角形 (sudut persegi) juga boleh dipakai dalam ujian."
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-02.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "Cara bed making dan ujian praktik Kadai 2"
+      },
+      {
+       "h": "Jaga punggung (腰を守る)"
+      },
+      {
+       "ul": [
+        "ひざを曲げる — tekuk lutut.",
+        "腰だけで持たない — jangan angkat hanya dengan punggung."
+       ]
+      },
+      {
+       "h": "Ujian praktik JBMA 課題2 (6.3)"
+      },
+      {
+       "p": "シーツの扱い方: waktu standar 2 menit (maksimal 3 menit), jarak start 90 cm."
+      }
+     ],
+     "jp": [
+      {
+       "h": "ベッドメイクの{手順|てじゅん}"
+      },
+      {
+       "ol": [
+        "{準備|じゅんび}：{手|て}を{洗|あら}い、リネンカートを{用意|ようい}する。",
+        "{点検|てんけん}：マットレスを{確認|かくにん}する。",
+        "シーツを{広|ひろ}げる。",
+        "{角|かど}を{折|お}り{込|こ}む・ぴんと{張|は}る。",
+        "{掛|か}け{布団|ぶとん}。",
+        "{枕|まくら}。",
+        "{最終点検|さいしゅうてんけん}。"
+       ]
+      },
+      {
+       "h": "{三角折|さんかくお}り（ホスピタルコーナー）"
+      },
+      {
+       "ul": [
+        "{足元|あしもと}を{入|い}れる。",
+        "{三角|さんかく}に{持|も}ち{上|あ}げる。",
+        "{下|した}の{部分|ぶぶん}を{入|い}れ{込|こ}む。",
+        "{三角|さんかく}を{下|お}ろして{入|い}れ{込|こ}む。"
+       ]
+      },
+      {
+       "note": "{四角形|しかくけい}でも{試験|しけん}ではよい。"
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-02.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "ベッドメイクの手順と課題2"
+      },
+      {
+       "h": "{腰|こし}を{守|まも}る"
+      },
+      {
+       "ul": [
+        "ひざを{曲|ま}げる。",
+        "{腰|こし}だけで{持|も}たない。"
+       ]
+      },
+      {
+       "h": "{課題|かだい}2：シーツの{扱|あつか}い{方|かた}"
+      },
+      {
+       "p": "{標準時間|ひょうじゅんじかん}2{分|ふん}（{最大|さいだい}3{分|ふん}）、スタート{位置|いち}は90cm。"
+      }
+     ]
+    },
+    "summary": {
+     "id": {
+      "core": "Bed making 7 tahap; sudut segitiga 4 gerakan; ujian Kadai 2 standar 2 menit (maks 3), start 90 cm.",
+      "points": [
+       "Segitiga: foot end tuck → lift triangle → tuck bottom → fold down & tuck.",
+       "Tekuk lutut, jaga punggung."
+      ],
+      "avoid": [
+       "Mengangkat kasur hanya dengan punggung."
+      ],
+      "exam": [
+       "Waktu 2 menit / maks 3 menit.",
+       "Jarak start 90 cm."
+      ]
+     },
+     "jp": {
+      "core": "ベッドメイクは7{段階|だんかい}。{三角折|さんかくお}りは4{動作|どうさ}。{課題|かだい}2は{標準|ひょうじゅん}2{分|ふん}（{最大|さいだい}3{分|ふん}）。",
+      "points": [
+       "{三角折|さんかくお}りの{順番|じゅんばん}。",
+       "ひざを{曲|ま}げる。"
+      ],
+      "avoid": [
+       "{腰|こし}だけで{持|も}つ。"
+      ],
+      "exam": [
+       "{標準時間|ひょうじゅんじかん}と{位置|いち}。"
+      ]
+     }
+    }
+   },
+   {
+    "id": "b4s3",
+    "no": 3,
+    "title": {
+     "id": "Pembersihan Kamar Mandi dan Toilet (6.4)",
+     "jp": "{浴室|よくしつ}・トイレの{掃除|そうじ}"
+    },
+    "pages": [
+     1,
+     1
+    ],
+    "nobook": true,
+    "full": {
+     "id": [
+      {
+       "h": "Langkah pembersihan (6.4)"
+      },
+      {
+       "ol": [
+        "準備 (Persiapan): pakai masker & sarung tangan, pasang papan 「清掃中」.",
+        "ごみ回収 & 補充 (Ambil sampah & isi ulang).",
+        "洗面台・鏡 (Wastafel & cermin): kran juga dilap.",
+        "浴槽の掃除 (Bak mandi): gosok lalu bilas dengan air.",
+        "便器の掃除 (Kloset): sikat, lap juga bagian luar.",
+        "排水口の髪の毛 (Lubang pembuangan): ambil rambut.",
+        "床を拭く (Pel lantai): dari dalam ke arah pintu.",
+        "道具の片付け (Merapikan alat): alat toilet tidak dipakai di tempat lain."
+       ]
+      },
+      {
+       "note": "混ぜるな危険！ Jangan campur pembersih berbasis klorin (塩素系洗剤) dengan pembersih lain — menghasilkan gas beracun. Baca label sebelum memakai (ラベルをよく読む)."
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-03.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "Pembersihan kamar mandi dan toilet"
+      },
+      {
+       "p": "Urutan: 洗面台 (wastafel) → 便器 (kloset) → 浴槽 (bak mandi) → 床 (lantai)."
+      }
+     ],
+     "jp": [
+      {
+       "h": "{浴室|よくしつ}・トイレの{掃除|そうじ}の{手順|てじゅん}"
+      },
+      {
+       "ol": [
+        "{準備|じゅんび}：マスクと{手袋|てぶくろ}、「{清掃中|せいそうちゅう}」の{表示|ひょうじ}。",
+        "ごみ{回収|かいしゅう}と{補充|ほじゅう}。",
+        "{洗面台|せんめんだい}・{鏡|かがみ}（{蛇口|じゃぐち}も{拭|ふ}く）。",
+        "{浴槽|よくそう}の{掃除|そうじ}（{水|みず}で{流|なが}す）。",
+        "{便器|べんき}の{掃除|そうじ}（{外側|そとがわ}も{拭|ふ}く）。",
+        "{排水口|はいすいこう}の{髪|かみ}の{毛|け}を{取|と}る。",
+        "{床|ゆか}を{拭|ふ}く（{奥|おく}から{出口|でぐち}に{向|む}かって）。",
+        "{道具|どうぐ}の{片付|かたづ}け（トイレの{道具|どうぐ}はほかで{使|つか}わない）。"
+       ]
+      },
+      {
+       "note": "{混|ま}ぜるな{危険|きけん}！ {塩素系洗剤|えんそけいせんざい}は{有毒|ゆうどく}ガスが{発生|はっせい}する。ラベルをよく{読|よ}む。"
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-03.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "浴室・トイレの掃除"
+      },
+      {
+       "p": "{順番|じゅんばん}：{洗面台|せんめんだい}→{便器|べんき}→{浴槽|よくそう}→{床|ゆか}。"
+      }
+     ]
+    },
+    "summary": {
+     "id": {
+      "core": "Kamar mandi: wastafel → kloset → bak mandi → lantai. Jangan campur pembersih klorin (gas beracun).",
+      "points": [
+       "Pakai masker & sarung tangan, pasang papan 「清掃中」.",
+       "Alat toilet tidak dipakai di tempat lain."
+      ],
+      "avoid": [
+       "Mencampur pembersih klorin dengan pembersih lain."
+      ],
+      "exam": [
+       "Urutan wastafel → kloset → bak → lantai.",
+       "混ぜるな危険."
+      ]
+     },
+     "jp": {
+      "core": "{洗面台|せんめんだい}→{便器|べんき}→{浴槽|よくそう}→{床|ゆか}。{塩素系|えんそけい}は{混|ま}ぜるな{危険|きけん}。",
+      "points": [
+       "マスクと{手袋|てぶくろ}を{着用|ちゃくよう}。",
+       "トイレの{道具|どうぐ}は{専用|せんよう}。"
+      ],
+      "avoid": [
+       "{洗剤|せんざい}を{混|ま}ぜる。"
+      ],
+      "exam": [
+       "{順番|じゅんばん}。",
+       "{混|ま}ぜるな{危険|きけん}。"
+      ]
+     }
+    }
+   },
+   {
+    "id": "b4s4",
+    "no": 4,
+    "title": {
+     "id": "Cek Akhir dan Keselamatan Kerja (6.5–6.6)",
+     "jp": "{最終点検|さいしゅうてんけん}・{安全|あんぜん}と{心得|こころえ}"
+    },
+    "pages": [
+     1,
+     1
+    ],
+    "nobook": true,
+    "full": {
+     "id": [
+      {
+       "h": "Poin cek akhir (6.5)"
+      },
+      {
+       "ol": [
+        "Amenities terpasang dengan benar.",
+        "Seprai tidak berkerut dan tidak ada noda.",
+        "Tidak ada rambut/sampah di atas kasur.",
+        "Duvet dan bantal tertata lurus.",
+        "Jumlah bantal sudah benar.",
+        "Tidak ada sampah/barang tertinggal di bawah tempat tidur.",
+        "Lantai, meja, rak, wastafel bebas debu dan kerak air.",
+        "Tempat sampah sudah kosong."
+       ]
+      },
+      {
+       "h": "Keselamatan dan sikap kerja (6.6)"
+      },
+      {
+       "ul": [
+        "**リネンの扱い:** jangan taruh di lantai.",
+        "**忘れ物:** jangan dibuang atau dibawa pulang sendiri → laporkan ke atasan.",
+        "**プライバシー:** jangan ceritakan apa yang dilihat di kamar, jangan sentuh barang tamu.",
+        "**危険物:** jangan sentuh langsung dengan tangan (mis. jarum suntik).",
+        "**濡れた床:** lantai kamar mandi licin, lantai basah segera dilap."
+       ]
+      },
+      {
+       "note": "終わったら上の人に報告する — lapor ke atasan setelah selesai kerja."
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-04.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "Cek akhir dan keselamatan kerja"
+      }
+     ],
+     "jp": [
+      {
+       "h": "{最終点検|さいしゅうてんけん}のチェックポイント"
+      },
+      {
+       "ol": [
+        "アメニティが{正|ただ}しくセットされているか。",
+        "シーツにしわや{汚|よご}れがない。",
+        "ベッドの{上|うえ}に{髪|かみ}の{毛|け}やごみがない。",
+        "{掛|か}け{布団|ぶとん}と{枕|まくら}が{整|ととの}っている。",
+        "{枕|まくら}の{数|かず}が{正|ただ}しい。",
+        "ベッドの{下|した}に{忘|わす}れ{物|もの}がない。",
+        "{床|ゆか}・{机|つくえ}・{棚|たな}・{洗面台|せんめんだい}。",
+        "ごみ{箱|ばこ}が{空|から}。"
+       ]
+      },
+      {
+       "h": "{安全|あんぜん}と{心得|こころえ}"
+      },
+      {
+       "ul": [
+        "リネンは{床|ゆか}に{置|お}かない。",
+        "{忘|わす}れ{物|もの}は{自分|じぶん}で{捨|す}てない・{持|も}ち{帰|かえ}らない→{上|うえ}の{人|ひと}に{報告|ほうこく}する。",
+        "プライバシー：{客室|きゃくしつ}で{見|み}たものを{話|はな}さない、{客|きゃく}の{物|もの}に{触|さわ}らない。",
+        "{危険物|きけんぶつ}は{手|て}で{直接|ちょくせつ}{触|さわ}らない。",
+        "{浴室|よくしつ}の{床|ゆか}は{滑|すべ}りやすい。"
+       ]
+      },
+      {
+       "note": "{終|お}わったら{上|うえ}の{人|ひと}に{報告|ほうこく}する。"
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-04.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "最終点検・安全と心得"
+      }
+     ]
+    },
+    "summary": {
+     "id": {
+      "core": "Cek akhir 8 poin; keselamatan: linen, barang tertinggal, privasi, benda berbahaya, lantai basah.",
+      "points": [
+       "Barang tertinggal → lapor atasan.",
+       "Jangan ceritakan rahasia tamu."
+      ],
+      "avoid": [
+       "Membuang atau membawa pulang barang tertinggal.",
+       "Menyentuh benda tajam langsung."
+      ],
+      "exam": [
+       "Poin cek akhir.",
+       "報告 setelah selesai."
+      ]
+     },
+     "jp": {
+      "core": "{最終点検|さいしゅうてんけん}は8{項目|こうもく}。{忘|わす}れ{物|もの}は{報告|ほうこく}。{客|きゃく}のプライバシーを{守|まも}る。",
+      "points": [
+       "{忘|わす}れ{物|もの}は{上|うえ}の{人|ひと}へ。",
+       "{見|み}たものを{話|はな}さない。"
+      ],
+      "avoid": [
+       "{忘|わす}れ{物|もの}を{捨|す}てる。"
+      ],
+      "exam": [
+       "{報告|ほうこく}の{習慣|しゅうかん}。"
+      ]
+     }
+    }
+   },
+   {
+    "id": "b4s5",
+    "no": 5,
+    "title": {
+     "id": "Kamus Visual Kosakata dan Ringkasan Kamar Tamu",
+     "jp": "{客室|きゃくしつ}{清掃|せいそう}の{単語|たんご}まとめ"
+    },
+    "pages": [
+     1,
+     1
+    ],
+    "nobook": true,
+    "full": {
+     "id": [
+      {
+       "p": "Kamus visual kosakata kamar tamu: kamar & perabot, tempat tidur & linen, kamar mandi & toilet, amenities, alat & bahan, kata kerja, kondisi, dan kalimat praktis."
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-05.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "Kamus visual kosakata dan ringkasan"
+      },
+      {
+       "h": "Kalimat praktis (客室で使う言葉)"
+      },
+      {
+       "ul": [
+        "ハウスキーピングです。 — Housekeeping!",
+        "失礼します。 — Permisi!",
+        "終わりました。 — Sudah selesai.",
+        "確認をお願いします。 — Mohon dicek.",
+        "忘れ物がありました。 — Ada barang tertinggal.",
+        "壊れている所があります。 — Ada yang rusak.",
+        "わかりません。もう一度お願いします。 — Saya tidak mengerti, tolong sekali lagi."
+       ]
+      }
+     ],
+     "jp": [
+      {
+       "p": "{客室|きゃくしつ}の{単語|たんご}を{絵|え}で{覚|おぼ}える。"
+      },
+      {
+       "img": "./assets/ssw/building-cleaning/fig/kamartamu-05.webp",
+       "iw": 1500,
+       "ih": 2000,
+       "cap": "単語・客室清掃まとめ"
+      },
+      {
+       "h": "{客室|きゃくしつ}で{使|つか}う{言葉|ことば}"
+      },
+      {
+       "ul": [
+        "ハウスキーピングです。",
+        "{失礼|しつれい}します。",
+        "{終|お}わりました。",
+        "{確認|かくにん}をお{願|ねが}いします。",
+        "{忘|わす}れ{物|もの}がありました。",
+        "{壊|こわ}れている{所|ところ}があります。",
+        "わかりません。もう{一度|いちど}お{願|ねが}いします。"
+       ]
+      }
+     ]
+    },
+    "summary": {
+     "id": {
+      "core": "Kosakata visual kamar tamu + 7 kalimat praktis untuk di kamar.",
+      "points": [
+       "Hafal kalimat: ハウスキーピングです / 失礼します / 終わりました."
+      ],
+      "avoid": [],
+      "exam": [
+       "Nama perabot, linen, dan amenities."
+      ]
+     },
+     "jp": {
+      "core": "{客室|きゃくしつ}の{単語|たんご}と{会話|かいわ}フレーズ。",
+      "points": [
+       "「{失礼|しつれい}します」「{終|お}わりました」。"
+      ],
+      "avoid": [],
+      "exam": [
+       "{単語|たんご}。"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

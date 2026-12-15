@@ -1,0 +1,176 @@
+{
+ "scenes": [
+  {
+   "id": "pk-konstruksi",
+   "bidang": "konstruksi",
+   "tema": "poster",
+   "judul": "Poster Kosakata Konstruksi 建設",
+   "catatan": "Kosakata konstruksi Jepang–Indonesia: perancah, K3, alat, material, beton, baja & las, finishing, dan profesi. Ketuk poster untuk memperbesar.",
+   "cover": "./data/kaiwa/poster/konstruksi-01.webp",
+   "galeri": [
+    [
+     "konstruksi-01.webp",
+     "足場 Ashiba — Komponen Perancah"
+    ],
+    [
+     "konstruksi-02.webp",
+     "安全装備 Anzen Soubi — Perlengkapan K3"
+    ],
+    [
+     "konstruksi-03.webp",
+     "工具 Kougu — Alat Kerja Perancah"
+    ],
+    [
+     "konstruksi-04.webp",
+     "工事用語 Kouji Yougo — Istilah Perancah"
+    ],
+    [
+     "konstruksi-05.webp",
+     "重機 Juuki — Alat Berat"
+    ],
+    [
+     "konstruksi-06.webp",
+     "木材 Mokuzai — Kayu"
+    ],
+    [
+     "konstruksi-07.webp",
+     "建築材料 Kenchiku Zairyou — Material Bangunan"
+    ],
+    [
+     "konstruksi-08.webp",
+     "手工具 Tekougu — Alat Tangan"
+    ],
+    [
+     "konstruksi-09.webp",
+     "電動工具 Dendou Kougu — Alat Listrik"
+    ],
+    [
+     "konstruksi-10.webp",
+     "測定器具 Sokutei Kigu — Alat Ukur"
+    ],
+    [
+     "konstruksi-11.webp",
+     "金物 Kanamono — Baut, Mur & Perintilan"
+    ],
+    [
+     "konstruksi-12.webp",
+     "コンクリート工事 — Pekerjaan Beton"
+    ],
+    [
+     "konstruksi-13.webp",
+     "鉄骨・溶接 Tekkotsu Yousetsu — Baja & Las"
+    ],
+    [
+     "konstruksi-14.webp",
+     "建物の部位 Tatemono no Bui — Bagian Bangunan"
+    ],
+    [
+     "konstruksi-15.webp",
+     "配管・電気 Haikan Denki — Pipa & Listrik"
+    ],
+    [
+     "konstruksi-16.webp",
+     "塗装・仕上げ Tosou Shiage — Cat & Finishing"
+    ],
+    [
+     "konstruksi-17.webp",
+     "職種 Shokushu — Profesi Konstruksi"
+    ],
+    [
+     "konstruksi-18.webp",
+     "屋根・外装 Yane Gaisou — Atap & Dinding Luar"
+    ]
+   ],
+   "vocab": [],
+   "dialog": []
+  },
+  {
+   "id": "pk-pabrik",
+   "bidang": "pabrik",
+   "tema": "poster",
+   "judul": "Poster Kosakata Pabrik Plastik 工場",
+   "catatan": "Kosakata pabrik bergambar No. 1-190 (19 grid × 10 kata): furigana + arti Indonesia. Ketuk poster untuk memperbesar.",
+   "cover": "./data/kaiwa/poster/pabrik-01.webp",
+   "galeri": [
+    [
+     "pabrik-01.webp",
+     "工場のことば Grid 1 · No. 1-10"
+    ],
+    [
+     "pabrik-02.webp",
+     "工場のことば Grid 2 · No. 11-20"
+    ],
+    [
+     "pabrik-03.webp",
+     "工場のことば Grid 3 · No. 21-30"
+    ],
+    [
+     "pabrik-04.webp",
+     "工場のことば Grid 4 · No. 31-40"
+    ],
+    [
+     "pabrik-05.webp",
+     "工場のことば Grid 5 · No. 41-50"
+    ],
+    [
+     "pabrik-06.webp",
+     "工場のことば Grid 6 · No. 51-60"
+    ],
+    [
+     "pabrik-07.webp",
+     "工場のことば Grid 7 · No. 61-70"
+    ],
+    [
+     "pabrik-08.webp",
+     "工場のことば Grid 8 · No. 71-80"
+    ],
+    [
+     "pabrik-09.webp",
+     "工場のことば Grid 9 · No. 81-90"
+    ],
+    [
+     "pabrik-10.webp",
+     "工場のことば Grid 10 · No. 91-100"
+    ],
+    [
+     "pabrik-11.webp",
+     "工場のことば Grid 11 · No. 101-110"
+    ],
+    [
+     "pabrik-12.webp",
+     "工場のことば Grid 12 · No. 111-120"
+    ],
+    [
+     "pabrik-13.webp",
+     "工場のことば Grid 13 · No. 121-130"
+    ],
+    [
+     "pabrik-14.webp",
+     "工場のことば Grid 14 · No. 131-140"
+    ],
+    [
+     "pabrik-15.webp",
+     "工場のことば Grid 15 · No. 141-150"
+    ],
+    [
+     "pabrik-16.webp",
+     "工場のことば Grid 16 · No. 151-160"
+    ],
+    [
+     "pabrik-17.webp",
+     "工場のことば Grid 17 · No. 161-170"
+    ],
+    [
+     "pabrik-18.webp",
+     "工場のことば Grid 18 · No. 171-180"
+    ],
+    [
+     "pabrik-19.webp",
+     "工場のことば Grid 19 · No. 181-190"
+    ]
+   ],
+   "vocab": [],
+   "dialog": []
+  }
+ ]
+}

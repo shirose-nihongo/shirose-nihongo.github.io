@@ -256,11 +256,11 @@ async function renderBab([slug, babId]) {
       <button class="btn sw-big" onclick="${(() => { const o = c.subs.find(x => subOpen(pack, x.id)); return o ? `SSW.go('${slug}','${o.id}')` : "DEMO.lockToast()"; })()}">Mulai belajar ›</button>
     </div>
     <div class="sw-panel"><h2>Subbab</h2><ol class="sw-subs">${subs}</ol></div>
-    <div class="sw-panel"><h2>Latihan bab ini</h2><div class="sw-actions left"><button class="btn" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 HAFALAN KOSAKATA · 単語暗記</button>
+    ${words.length || qz.length ? `<div class="sw-panel"><h2>Latihan bab ini</h2><div class="sw-actions left">${words.length ? `<button class="btn" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 HAFALAN KOSAKATA · 単語暗記</button>
       <button class="btn ghost" onclick="route('ssw-kosa/${slug}/${c.id}')">📚 Kosakata BAB ${c.no} (${words.length})</button>
-      <button class="btn ghost" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 Flashcard BAB ${c.no}</button>
+      <button class="btn ghost" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 Flashcard BAB ${c.no}</button>` : ""}
       ${qz.map((q, i) => `<button class="btn ghost" onclick="route('ssw-kuis/${slug}/${q.id}')">📝 Kuis ${i + 1}${P.quiz[q.id] ? ` · ${P.quiz[q.id].best}%` : ""}</button>`).join("")}
-    </div></div>`);
+    </div></div>` : ""}`);
 }
 
 /* ============================== BACA MATERI ============================== */
@@ -274,6 +274,7 @@ function blockOne(b) {
     if (b.ul) return `<ul>${b.ul.map(x => `<li>${rich(x)}</li>`).join("")}</ul>`;
     if (b.ol) return `<ol>${b.ol.map(x => `<li>${rich(x)}</li>`).join("")}</ol>`;
     if (b.note) return `<div class="sw-note">${rich(b.note)}</div>`;
+    if (b.img) return `<figure class="sw-ifig"><button type="button" onclick="SSW.figZoom('${esc(b.img)}')" aria-label="Perbesar gambar"><img src="${esc(b.img)}"${b.iw ? ` width="${b.iw}" height="${b.ih}"` : ""} alt="${esc(b.cap || "")}" loading="lazy" decoding="async"></button>${b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : ""}</figure>`;
     return "";
   }).join("");
 }
@@ -379,7 +380,7 @@ async function renderBaca([slug, subId, mode, lang]) {
         ${mode === "lengkap" ? figsBar(fg.pick).replace("CUR_SLUG_PLACEHOLDER", `'${slug}'`) : ""}
       </div>
     </article>
-    ${pack.idx.nobook ? `<div class="sw-panel"><p class="sw-muted">Sumber: buku Jepang hal. ${p1 === p2 ? p1 : p1 + "–" + p2} (tampilan halaman buku tidak tersedia untuk bidang ini).</p></div>` : `<div class="sw-panel"><h2>📖 Halaman buku (${p1 === p2 ? "hal. " + p1 : `hal. ${p1}–${p2}`})</h2>
+    ${s.nobook ? "" : pack.idx.nobook ? `<div class="sw-panel"><p class="sw-muted">Sumber: buku Jepang hal. ${p1 === p2 ? p1 : p1 + "–" + p2} (tampilan halaman buku tidak tersedia untuk bidang ini).</p></div>` : `<div class="sw-panel"><h2>📖 Halaman buku (${p1 === p2 ? "hal. " + p1 : `hal. ${p1}–${p2}`})</h2>
       <div class="sw-thumbs">${thumbs.map(p => `<a onclick="route('ssw-buku/${slug}/${lang}/${p}')"><img loading="lazy" decoding="async" src="${pageFile(slug, lang, p + 1)}" alt="Halaman ${p}"><span>${p}</span></a>`).join("")}</div>
     </div>`}
     ${words.length ? `<div class="sw-panel"><h2>📚 Kosakata subbab ini (${words.length})</h2>

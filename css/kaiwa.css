@@ -78,3 +78,14 @@
 .kw-big.lock b,.kw-big.lock .kw-big-jp,.kw-big.lock .kw-big-e{opacity:.55;} .kw-big.lock .kw-big-st{background:rgba(255,255,255,.07); color:var(--gray);}
 
 .kw-ilus{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px;} .kw-ilus img{width:100%; border-radius:14px; border:1px solid var(--border); background:#e9e4d8; display:block;}
+
+/* poster kosakata: kartu = 1 gambar sampul; isi = galeri poster */
+.kw-thumb.kw-poster img{object-position:top center;}
+.kw-pcat{color:var(--gray); font-size:13px; margin:0 0 10px;}
+.kw-pgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px;}
+.kw-pfig{margin:0;}
+.kw-pimg{display:block; width:100%; padding:0; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#e9e4d8; cursor:zoom-in;} .kw-pimg img{width:100%; display:block;}
+.kw-pfig figcaption{font-size:13px; padding:6px 2px;}
+#kw-lb{position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.92); overflow:auto; display:flex; align-items:flex-start; justify-content:center; padding:48px 8px 24px; cursor:zoom-out;}
+#kw-lb img{width:min(100%,1100px); height:auto; display:block;}
+#kw-lb .x{position:fixed; top:10px; right:12px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.18); color:#fff; font-size:18px;}
