@@ -5200,7 +5200,8 @@ function _hafPostRender(){
   _hafFit();
   // font Jepang bisa baru selesai dimuat setelah render → ukur ulang (penyebab teks nabrak tepi di HP)
   try { document.fonts && document.fonts.ready.then(() => _hafFit()); } catch (e) {}
-  [120, 400, 1000, 2200].forEach(ms => setTimeout(_hafFit, ms));
+  (window.__hafT || []).forEach(clearTimeout);   // batalkan ukur-ulang milik kartu sebelumnya
+  window.__hafT = [120, 400, 1000, 2200].map(ms => setTimeout(_hafFit, ms));
   try { if (window.ResizeObserver) { if (window.__hafRO) window.__hafRO.disconnect(); window.__hafRO = new ResizeObserver(() => _hafFit()); window.__hafRO.observe(card); } } catch (e) {}
 }
 // Ukuran huruf otomatis: kata panjang / banyak furigana dikecilkan sampai muat di kartu (HP).
@@ -5209,10 +5210,10 @@ window._hafFit = function(){
   f.style.fontSize = "";                                   // mulai dari ukuran CSS
   const maxW = card.clientWidth - 40, maxH = Math.max(120, Math.min(window.innerHeight * 0.42, 300));
   let fs = parseFloat(getComputedStyle(f).fontSize) || 72, n = 0;
-  const lim = () => card.getBoundingClientRect().right - 26, lim0 = () => card.getBoundingClientRect().left + 26;
   const over = () => {   // ada baris/ruby yang keluar dari kartu?
+    const cr = card.getBoundingClientRect(), lim = cr.right - 26, lim0 = cr.left + 26;
     const r = document.createRange(); r.selectNodeContents(f);
-    for (const q of r.getClientRects()) if (q.right > lim() || q.left < lim0()) return true;
+    for (const q of r.getClientRects()) if (q.right > lim || q.left < lim0) return true;
     return f.scrollWidth > maxW || f.scrollHeight > maxH || card.scrollHeight > card.clientHeight + 1;
   };
   while (n++ < 40 && fs > 18 && over()) { fs *= 0.88; f.style.fontSize = fs + "px"; }
@@ -5319,8 +5320,15 @@ function _bindFlashSwipe(card){
   card.addEventListener("touchcancel", cancel);
   // Mouse (desktop)
   card.addEventListener("mousedown",  (e) => { onDown(e.clientX, e.clientY); });
-  window.addEventListener("mousemove", (e) => { if (dragging) onMove(e.clientX, e.clientY); });
-  window.addEventListener("mouseup",   () => { if (dragging) onUp(); });
+  // Listener window dipasang SEKALI saja; tiap kartu baru hanya mengganti handler aktif (dulu bertambah 2 listener per kartu).
+  const W = window.__flashWin || (window.__flashWin = {});
+  W.move = (e) => { if (dragging) onMove(e.clientX, e.clientY); };
+  W.up = () => { if (dragging) onUp(); };
+  if (!W.bound) {
+    W.bound = true;
+    window.addEventListener("mousemove", (e) => W.move(e));
+    window.addEventListener("mouseup",   (e) => W.up(e));
+  }
 }
 
 let _hafBusy = false, _hafBg = Promise.resolve();
@@ -5799,6 +5807,8 @@ function _fmtTime(sec){
 function _stopUjianTimer(){
   if (_ujianTimerId){ clearInterval(_ujianTimerId); _ujianTimerId = null; }
 }
+// Ganti isi teks tanpa membuat node baru (tidak memicu MutationObserver childList tiap detik).
+window._setTxt = (el, s) => { const n = el.firstChild; if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== s) n.nodeValue = s; } else el.textContent = s; };
 function _startUjianTimer(){
   _stopUjianTimer();
   const tick = () => {
@@ -5806,7 +5816,7 @@ function _startUjianTimer(){
     const el = document.getElementById("timer");
     if (!u || !el){ _stopUjianTimer(); return; }
     const remaining = Math.max(0, Math.floor((u.endTime - Date.now()) / 1000));
-    el.textContent = "⏱ " + _fmtTime(remaining);
+    window._setTxt(el, "⏱ " + _fmtTime(remaining));
     if (remaining <= 60) el.classList.add("time-danger");
     else el.classList.remove("time-danger");
     if (remaining === 0 && !u.autoSubmitted){
@@ -7388,6 +7398,8 @@ updateChips();
 window.addEventListener("hashchange", () => {
   const h = location.hash.slice(1) || "home";
   const byRoute = window._navByRoute; window._navByRoute = false;
+  // Perubahan hash ini berasal dari route() untuk halaman yang SUDAH dirender → jangan render ulang (dulu tiap klik menu = 2x render).
+  if (byRoute && h === window._curPath) return;
   if (state.user && !byRoute) {
     // Tombol back bawaan HP/browser: dari lobby (pilih-level) → Profil; dari Profil → keluar ke web penjelasan.
     if (window._curName === "pilih-level" && h !== "pilih-level") { try { history.replaceState(null, "", "#profile"); } catch (_) {} route("profile"); return; }

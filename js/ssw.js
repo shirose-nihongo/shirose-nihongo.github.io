@@ -1429,7 +1429,8 @@ export const SSW_ROUTES = {
 
 // tinggi topbar → --tbh (agar toolbar sticky tidak separuh tertutup topbar)
 (() => {
-  const set = () => { const t = document.querySelector(".topbar"); const h = t && t.offsetParent !== null ? Math.round(t.getBoundingClientRect().height) : 0; document.documentElement.style.setProperty("--tbh", h + "px"); };
+  let last = null;
+  const set = () => { const t = document.querySelector(".topbar"); const h = t && t.offsetParent !== null ? Math.round(t.getBoundingClientRect().height) : 0; if (h === last) return; last = h; document.documentElement.style.setProperty("--tbh", h + "px"); };
   set(); addEventListener("resize", set); addEventListener("load", set);
   try { const t = document.querySelector(".topbar"); if (t && window.ResizeObserver) new ResizeObserver(set).observe(t); } catch (e) {}
   setInterval(set, 1500);

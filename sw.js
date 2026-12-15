@@ -1,4 +1,5 @@
 /* Service worker: network-first, cache fallback */
+// v769 — perf: halaman tidak dirender 2x per klik menu, timer tidak membangunkan MutationObserver, listener kartu tidak menumpuk.
 // v669 — JS & data program lazy (Kana, Kaiwa, SSW, JFT, Mensetsu, Profil) TIDAK di-precache lagi: diunduh saat programnya dibuka
 //        (lalu otomatis masuk cache lewat handler fetch). Sebelumnya ±1 MB ikut terunduh di latar belakang saat pertama buka web.
 // v629 — JFT-Basic satu jalur kurikulum 50 bab (data/*-ir0.json, data/jft/tema.json); slide & audio buku sumber tidak ditayangkan.
@@ -28,7 +29,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v768";
+const CACHE = "shirose-nihongo-v769";
 const FBC = "shirose-firebase-sdk-v1";   // SDK Firebase (URL bernomor versi, tidak berubah) — cache-first
 const AUDIO = "shirose-audio-v2";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)

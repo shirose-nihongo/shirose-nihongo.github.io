@@ -916,7 +916,8 @@ function mulaiTimer() {
     const el = document.getElementById("sh-timer");
     if (!el) { stopTimer(); return; }
     const s = sisaWaktu();
-    el.textContent = `⏱ ${fmt(s)}`;
+    const t = `⏱ ${fmt(s)}`, n = el.firstChild;   // ganti teks tanpa node baru (tidak memicu MutationObserver tiap detik)
+    if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== t) n.nodeValue = t; } else el.textContent = t;
     if (s <= 0) { stopTimer(); toast("Waktu habis — jawaban dikumpulkan."); window.SH.kumpul(true); }
   }, 1000);
 }
