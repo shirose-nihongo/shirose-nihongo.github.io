@@ -513,13 +513,15 @@ async function mulaiLatihan(sek) {
   J = { mode: "latihan", kode: "latihan-" + sek, lv: S().level, judul: "Latihan " + SEK[sek].nama, daftar: [sek], flat: false, qs, ans: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: 0, menit: 0, selesai: false, konfirm: false };
 }
 
+// Ganti isi teks tanpa membuat node baru (tidak memicu MutationObserver childList tiap detik).
+const setTxt = (el, s) => { const n = el.firstChild; if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== s) n.nodeValue = s; } else el.textContent = s; };
 function startTick() {
   clearInterval(_tick);
   if (!J || !J.endAt || J.paused) return;
   _tick = setInterval(() => {
     if (!J || J.selesai) { clearInterval(_tick); return; }
     const el = $("jft-timer"); const s = sisaDetik();
-    if (el) { el.textContent = mmss(s); el.classList.toggle("warn", s <= 300); }
+    if (el) { setTxt(el, mmss(s)); el.classList.toggle("warn", s <= 300); }
     if (s <= 0) { clearInterval(_tick); selesaiSesi(); }
   }, 1000);
 }

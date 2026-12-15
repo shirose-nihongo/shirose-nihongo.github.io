@@ -341,13 +341,15 @@ async function mulaiAtauLanjut(sesi) {
 }
 function mulaiTimer() {
   stopTimer();
+  // Ganti isi teks tanpa membuat node baru (tidak memicu MutationObserver childList tiap detik).
+  const setTxt = (el, s) => { const n = el.firstChild; if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== s) n.nodeValue = s; } else el.textContent = s; };
   const tick = () => {
     if (!E) return stopTimer();
     const now = Date.now(), s = E.sesi;
     const sisa = Math.max(0, (s.endAt - now) / 1000), pakai = (now - s.startAt) / 1000;
     const a = document.getElementById("jx-sisa"), b = document.getElementById("jx-pakai");
     if (!a) return stopTimer();     // halaman sudah pindah
-    a.textContent = fmt(sisa); b.textContent = fmt(pakai);
+    setTxt(a, fmt(sisa)); if (b) setTxt(b, fmt(pakai));
     a.parentElement.classList.toggle("danger", sisa <= 60);
     a.parentElement.classList.toggle("warn", sisa > 60 && sisa <= 300);
     if (sisa <= 0) { stopTimer(); toast("⏰ Waktu habis — jawaban dikumpulkan otomatis"); kumpulkan(true); }

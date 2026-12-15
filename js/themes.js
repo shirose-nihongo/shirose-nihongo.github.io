@@ -117,8 +117,8 @@
     var t=document.documentElement.getAttribute("data-theme");if(t!=="putih"&&t!=="mono"){if(cfSet.length)cfClear();return}
     var light=t==="putih",def=light?{r:255,g:255,b:255}:{r:20,g:20,b:20};
     var root=document.body;if(!root)return;
-    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),seen=[],n;
-    while((n=w.nextNode())){if(/\S/.test(n.nodeValue)){var e=n.parentElement;if(e&&seen.indexOf(e)<0&&!e.__cf)seen.push(e)}}
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),seenS=new Set(),seen=[],n;
+    while((n=w.nextNode())){if(/\S/.test(n.nodeValue)){var e=n.parentElement;if(e&&!e.__cf&&!seenS.has(e)){seenS.add(e);seen.push(e)}}}
     seen.forEach(function(e){
       if(/^(SCRIPT|STYLE|SVG|TEXT|TSPAN)$/i.test(e.tagName)||e.closest("svg,#wx"))return;
       var cs=getComputedStyle(e);if(cs.visibility==="hidden"||cs.display==="none")return;

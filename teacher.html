@@ -834,11 +834,11 @@ window.hapusSiswa = async (uid) => {
   }
 };
 const _materiLen = {};
-async function _jumlahMateri(lvl){
+function _jumlahMateri(lvl){
+  // Simpan PROMISE-nya (bukan hasil) supaya 3 pekerja paralel tidak mengunduh JSON yang sama 3x.
   if (_materiLen[lvl]) return _materiLen[lvl];
   const len = async (f) => { try { const d = await fetch(`./data/${f}-${lvl}.json`).then(r => r.json()); return Array.isArray(d) ? d.length : (d.items?.length || 0); } catch(_) { return 0; } };
-  const [kos, knj] = await Promise.all([len("kosakata"), len("kanji")]);
-  return (_materiLen[lvl] = { kos, knj });
+  return (_materiLen[lvl] = Promise.all([len("kosakata"), len("kanji")]).then(([kos, knj]) => ({ kos, knj })));
 }
 // Rumus SAMA dengan halaman Sylabus siswa: bagian = 50 item, % = dikuasai / jumlah item,
 // bagian dianggap selesai bila ≥80%.

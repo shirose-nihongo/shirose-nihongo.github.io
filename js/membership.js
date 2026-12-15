@@ -166,7 +166,7 @@
     return c;
   }
   var ART = null;   // modul gambar pulau SSW (js/ssw-art.js), dimuat sekali dan hanya untuk tab SSW
-  function loadArt() { if (!ART) { try { ART = import("./ssw-art.js").catch(function () { return null; }); } catch (e) { ART = Promise.resolve(null); } } return ART; }
+  function loadArt() { if (!ART) { try { ART = import("./ssw-art.js?v=20261118k").catch(function () { return null; }); } catch (e) { ART = Promise.resolve(null); } } return ART; }
 
   /* ---------- ringkasan kartu: 4 angka utama (ketuk = detail), dihitung dari teks rincian ---------- */
   function num(x) { return parseInt(String(x).replace(/\./g, ""), 10) || 0; }
