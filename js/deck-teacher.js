@@ -95,6 +95,7 @@ function parseRows(aoa) {
   return { cards, skip, header: start > 0 };
 }
 async function bacaFile(f) {
+  await window.ensureXlsx();
   const base = f.name.replace(/\.[^.]+$/, "");
   const wb = /\.csv$/i.test(f.name) ? XLSX.read(await f.text(), { type: "string" }) : XLSX.read(await f.arrayBuffer(), { type: "array" });
   const names = wb.SheetNames.filter(n => !/^(petunjuk|readme|info|panduan)$/i.test(n.trim()));
@@ -107,7 +108,8 @@ async function bacaFile(f) {
   return out;
 }
 const HEAD = ["Kata", "Kana", "Arti", "Contoh", "Arti Contoh", "Catatan", "Tag"];
-function buatTemplate() {
+async function buatTemplate() {
+  await window.ensureXlsx();
   const ws = XLSX.utils.aoa_to_sheet([HEAD,
     ["食べる", "たべる", "makan", "毎日ごはんを食べる。", "Setiap hari makan nasi.", "KK golongan 2", "N5 bab1"],
     ["学校", "がっこう", "sekolah", "学校へ行きます。", "Pergi ke sekolah.", "", "N5 bab1"],
@@ -124,8 +126,9 @@ function buatTemplate() {
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Kosakata"); XLSX.utils.book_append_sheet(wb, pt, "Petunjuk");
   XLSX.writeFile(wb, "format-deck-shirose.xlsx");
 }
-function ekspor() {
+async function ekspor() {
   const d = V.deck; if (!d) return;
+  await window.ensureXlsx();
   const ws = XLSX.utils.aoa_to_sheet([HEAD, ...d.cards.map(c => [c.k, c.y, c.a, c.c || "", c.ca || "", c.n || "", c.t || ""])]);
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Kosakata");
   XLSX.writeFile(wb, (d.nama.replace(/[\\/:*?"<>|]+/g, "_") || "deck") + ".xlsx");
@@ -606,7 +609,7 @@ function buatDK() {
     // --- impor ---
     async pilihFile(el) {
       const fs = [...el.files]; el.value = ""; if (!fs.length) return;
-      if (typeof XLSX === "undefined") return toast("❌ Library Excel (SheetJS) belum termuat. Cek koneksi lalu muat ulang.");
+      try { await window.ensureXlsx(); } catch (e) { return; }   // ensureXlsx sudah menampilkan pesan gagal
       const st = [];
       for (const f of fs) { try { st.push(...await bacaFile(f)); } catch (e) { toast(`❌ ${f.name}: ${e.message || e}`); } }
       if (!st.length) return toast("Tidak ada baris kartu yang terbaca. Pakai Template Excel.");

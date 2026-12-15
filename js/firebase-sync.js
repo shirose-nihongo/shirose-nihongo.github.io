@@ -1354,8 +1354,8 @@ async function _kirimAntrean() {
   if (Object.keys(lbXp).length) await _lbPush(lbXp, lbLv);
 }
 if (typeof window !== "undefined") {
-  window.addEventListener("pagehide", () => simpanSekarang());
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") simpanSekarang(); });
+  window.addEventListener("pagehide", () => { _srsLsFlushAll(); simpanSekarang(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { _srsLsFlushAll(); simpanSekarang(); } });
 }
 
 /* ========== SRS (hafalan) ========== */
@@ -1367,10 +1367,20 @@ export async function saveSRS(level, kartu, { segera = false } = {}) {
   if (!currentUser) return;
   const p = _srsPend[level] || (_srsPend[level] = { n: 0, kartu: null });
   p.kartu = kartu; p.n++;
-  try { localStorage.setItem(_srsLsKey(level), JSON.stringify(kartu)); } catch (e) {}
+  // Salinan lokal ditulis ~1,5 detik setelah geseran terakhir (dulu tiap kartu: JSON.stringify seluruh peta SRS di main thread).
+  // Saat tab disembunyikan/ditutup langsung ditulis (_srsLsFlushAll), jadi yang berisiko hanya crash di jeda itu.
+  p.lsKey = _srsLsKey(level);
+  clearTimeout(_srsLsT[level]); _srsLsT[level] = setTimeout(() => _srsLsFlush(level), 1500);
   _jadwalSimpan();
   if (segera || p.n >= 100) await _srsTulis(level);
 }
+const _srsLsT = {};   // level -> timer tulis localStorage yang tertunda
+function _srsLsFlush(level) {
+  clearTimeout(_srsLsT[level]); delete _srsLsT[level];
+  const p = _srsPend[level]; if (!p || !p.kartu || !p.n || !p.lsKey) return;
+  try { localStorage.setItem(p.lsKey, JSON.stringify(p.kartu)); } catch (e) {}
+}
+function _srsLsFlushAll() { for (const lv of Object.keys(_srsLsT)) _srsLsFlush(lv); }
 async function _srsTulis(level) {
   const p = _srsPend[level]; if (!p || !p.n || !currentUser) return;
   let kartu = p.kartu;
@@ -1379,7 +1389,7 @@ async function _srsTulis(level) {
   const n = p.n; p.n = 0;
   try {
     await setDoc(doc(db, "siswa", currentUser.uid, "srs", level), { kartu, updated: serverTimestamp() }, { merge: true });
-    if (!p.n) { try { localStorage.removeItem(_srsLsKey(level)); } catch (e) {} }
+    if (!p.n) { clearTimeout(_srsLsT[level]); delete _srsLsT[level]; try { localStorage.removeItem(_srsLsKey(level)); } catch (e) {} }
   } catch (e) { p.n += n; console.warn("saveSRS failed:", e.message); }
 }
 export async function loadSRS(level) {
