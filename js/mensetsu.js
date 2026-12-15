@@ -12,7 +12,7 @@ import * as EN from "./mensetsu-engine.js?v=20261214c";
 import { initPrep, PREP_ROUTES, qj, ajh, furiHtml, furiToggleHtml, furiQ, fz } from "./mensetsu-prep.js?v=20261214c";
 import { FLASH_ROUTES } from "./mensetsu-flash.js?v=20261214c";
 // Akses Mensetsu = akses SSW bidang yang sama (satu sumber aturan: ssw-core.js). Versi ?v= harus sama dengan yang dipakai ssw.js.
-import { initSswCore, sswAllowed, loadKelasAkses } from "./ssw-core.js?v=20261213a";
+import { initSswCore, sswAllowed, loadKelasAkses } from "./ssw-core.js?v=20261215b";
 
 let FB = null;
 export function initMensetsu(fb) {

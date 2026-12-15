@@ -66,6 +66,8 @@ export const DEFAULT_BIDANG = [
   { slug: "kaigo", nama: "Kaigo", jp: "介護", aktif: true, urut: 2, tema: "kaigo", hasContent: true },
   { slug: "kaigo-jp", nama: "Kaigo (Bahasa Jepang)", jp: "介護の日本語", induk: "kaigo", aktif: true, urut: 2.5, tema: "kaigo", hasContent: true },
   { slug: "food-manufacturing", nama: "Food Manufacturing", jp: "飲食料品製造業", aktif: true, urut: 3, tema: "factory", hasContent: true },
+  { slug: "plastic-molding", nama: "Pabrik Plastik (Kosakata Bergambar)", jp: "プラスチック工場", aktif: true, urut: 3.5, tema: "factory", hasContent: true },
+  { slug: "tobi", nama: "Tobi (Konstruksi Perancah)", jp: "鳶", aktif: false, urut: 6.5, tema: "construction", hasContent: true },   // aktif:false = tertutup untuk siswa; hanya guru yang bisa membuka (sampai isinya dicek)
   { slug: "food-service", nama: "Food Service (Jasa Boga)", jp: "外食業", aktif: true, urut: 4, tema: "restaurant", hasContent: true },
   { slug: "agriculture", nama: "Agriculture (Pertanian)", jp: "農業", aktif: true, urut: 5, tema: "farm", hasContent: true },
   { slug: "construction", nama: "Construction", jp: "建設", label: "🏗️ Sipil (Doboku) ›", aktif: true, urut: 6, tema: "construction", hasContent: true },
@@ -212,7 +214,7 @@ export function sswAllowed(slug) {
  *  - Kaiwa SSW     : per bidang, mengikuti akses SSW bidang itu (paket SSW = SSW + Mensetsu + Kaiwa bidangnya).
  *  - Mensetsu/SSW  : kartu terkunci bila siswa tidak punya akses bidang SSW sama sekali. */
 export const KAIWA_BIDANG_SLUG = {
-  kaigo: ["kaigo"], pabrik: ["food-manufacturing", "industrial-mfg"], konstruksi: ["construction", "construction-bangunan", "construction-lifeline"], restoran: ["food-service"], pertanian: ["agriculture"],
+  kaigo: ["kaigo"], pabrik: ["food-manufacturing", "industrial-mfg", "plastic-molding"], konstruksi: ["construction", "construction-bangunan", "construction-lifeline"], restoran: ["food-service"], pertanian: ["agriculture"],
   gedung: ["building-cleaning"], makanan: ["food-manufacturing"], penginapan: ["accommodation"], peternakan: ["livestock"], perikanan: ["fishery"], otomotif: ["auto-maintenance"],
   mesin: ["industrial-mfg", "jaim-machine-metal"], elektronik: ["industrial-mfg", "jaim-elec-electronic"], "logam-permukaan": ["industrial-mfg", "jaim-metal-surface"],
   kayu: ["wood-industry"], truk: ["auto-transport"], kehutanan: ["forestry"], linen: ["linen-supply"], kereta: ["railway", "railway-track", "railway-electrical", "railway-vehicle"],
