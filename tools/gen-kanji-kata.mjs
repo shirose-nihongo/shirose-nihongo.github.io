@@ -4,6 +4,7 @@
 // Jalankan: node tools/gen-kanji-kata.mjs
 import fs from "node:fs";
 import { buildKanjiVocab, isKanjiChar } from "../js/kanji-vocab.js";
+import { junk } from "./kanji-junk.mjs";
 
 const rd = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const LV = ["n5", "n4", "n3", "n2", "n1"];
@@ -20,7 +21,7 @@ for (const lv of LV) {
   kj.forEach((k, ki) => {
     const mine = [];
     for (const v of idx.perKanji[ki] || []) {
-      if (v.extra) continue;
+      if (v.extra || junk(v.kata)) continue;
       let fi = flatOf.get(v.kata);
       if (fi === undefined) {
         fi = flat.length; flatOf.set(v.kata, fi);
