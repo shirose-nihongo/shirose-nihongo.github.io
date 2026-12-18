@@ -1714,7 +1714,7 @@ const _LAZY = {
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20261218d").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20261218e").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20261212i").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -2557,7 +2557,7 @@ async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
     const _kt = tipe === "kanji" && ["n5", "n4", "n3", "n2", "n1"].includes(lvl);   // N5-N1: tiap kata kanji = 1 item (data/kanji-kata-<lv>.json)
-    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : _kt ? "?v=20261218d" : ""}`);
+    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : _kt ? "?v=20261218e" : ""}`);
     const d = await r.json();
     if (tipe === "kosakata") {
       // Kata sifat bertanda "KS" saja (data lama) → pisah い / な supaya filter kelas kata tetap terisi.
@@ -3765,7 +3765,7 @@ window.showMateri = async (tipe, idx, vno) => {
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
           <button class="btn" data-say="${SV.escAttr(k)}" data-role="kanji" onclick="SV.btn(this)">🔊 Dengar</button>
           <button class="btn ghost" onclick="showStrokeOrder('${(k||"").replace(/'/g,"")}')">書き順を見る</button>
-          ${it.kt ? "" : `<button class="btn" onclick="kcBuka('openKanji',${idx},'latihan')">書いてみよう ✍️</button>`}
+          ${it.kt ? `<button class="btn" data-k="${SV.escAttr(k)}" data-kana="${SV.escAttr(it.kana || "")}" data-arti="${SV.escAttr(arti)}" onclick="kcBuka('openVocab',this.dataset.k,this.dataset.kana,this.dataset.arti,${it.satuan ? (it.pno || 0) : 300000 + itemNo(it, idx)},'latihan')">書いてみよう ✍️</button>` : `<button class="btn" onclick="kcBuka('openKanji',${idx},'latihan')">書いてみよう ✍️</button>`}
           <button class="btn gold" onclick='rangkumCepat({jp:"${(k||"").replace(/"/g,"\\&quot;")}",kana:"${(bagikana||"").replace(/"/g,"\\&quot;")}",arti:"${(arti||"").replace(/"/g,"\\&quot;")}"}, "Kanji ${no}")'>➕ Masukkan ke rangkuman</button>
           <button class="btn ghost" onclick="route('rangkuman')">📒 Buka rangkuman</button>
         </div>

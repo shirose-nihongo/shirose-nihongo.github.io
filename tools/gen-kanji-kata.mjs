@@ -39,7 +39,7 @@ for (const lv of LV) {
     if (!mine.length && k.k) {
       const fi = flat.length;
       flat.push({
-        n: fi + 1, no: fi + 1, k: k.k, kana: "", a: k.a || "", skey: "kj:" + k.k, kt: 1, satuan: 1,
+        n: fi + 1, no: fi + 1, k: k.k, kana: "", a: k.a || "", skey: "kj:" + k.k, kt: 1, satuan: 1, pno: k.no,
         on: k.on || "", kun: k.kun || "", c: [], komponen: [], kal: (k.kal || []).slice(0, 2), st: k.st || 0,
       });
       mine.push(fi);
@@ -60,6 +60,12 @@ for (const lv of LV) {
     else if (o[key] && typeof o[key] === "object") tiapKey(o[key]);
   });
   tiapKey(sil.hari);
+  // Item yang belum dijadwalkan (kanji induk yang dulu tidak masuk silabus) disebar merata ke hari belajar: semua kanji ikut.
+  const terjadwal = new Set(); const kumpul = (o) => { for (const key in o) { if (key === "kanji" && Array.isArray(o[key])) o[key].forEach((x) => terjadwal.add(x)); else if (o[key] && typeof o[key] === "object") kumpul(o[key]); } };
+  kumpul(sil.hari);
+  const sisa = flat.map((_, i) => `kanji-kata-${lv}#${i}`).filter((id) => !terjadwal.has(id));
+  const hariBelajar = sil.hari.filter((h) => h.jenis === "belajar" && h.materi && Array.isArray(h.materi.kanji));
+  sisa.forEach((id, i) => hariBelajar[Math.floor((i * hariBelajar.length) / sisa.length)].materi.kanji.push(id));
   if (sil.total) sil.total.kanji = flat.length;
   // Jumlah item kanji per hari ikut membesar (1 kanji induk → ±3 kata) supaya panjang jadwal tetap sama.
   const rasio = flat.length / kj.length;
