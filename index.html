@@ -1714,7 +1714,7 @@ const _LAZY = {
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20261218a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20261218b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20261212i").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -3748,7 +3748,7 @@ window.showMateri = async (tipe, idx, vno) => {
           <summary style="cursor:pointer; font-weight:700; font-size:15px; padding:8px 0;">📖 ${kvList.length === 1 && kvList[0].fallback ? "Kartu hafalan" : "Kosakata dengan Kanji ini"} <small style="color:var(--gray-dim); font-weight:400;">(${kvList.length}) · klik untuk buka</small></summary>
           ${kvList.map((v, vi) => `<div class="contoh-item kv-item" role="button" tabindex="0" onclick="kvOpen(${idx},${vi})" onkeydown="if(event.key==='Enter')kvOpen(${idx},${vi})">
             <div><div class="jp">${_kvEsc(v.kata)} <button class="say-mini" title="Dengarkan" data-say="${SV.escAttr(v.kata)}" data-read="${SV.escAttr(v.kana||v.kata)}" data-role="kanji-contoh" onclick="event.stopPropagation();SV.btn(this)">🔊</button></div><div class="r">${_kvEsc(v.kana)}</div></div>
-            <div class="id">${_kvEsc(v.arti)} <span class="kv-go">›</span></div>
+            <div class="id">${_kvEsc(v.arti)} <button class="say-mini" title="Tambah ke Rangkuman" data-jp="${SV.escAttr(v.kata)}" data-kana="${SV.escAttr(v.kana||"")}" data-arti="${SV.escAttr(v.arti||"")}" data-src="Kanji ${SV.escAttr(k)}" onclick="event.stopPropagation();rangkumPopup({jp:this.dataset.jp,kana:this.dataset.kana,arti:this.dataset.arti},this.dataset.src)">➕</button> <span class="kv-go">›</span></div>
           </div>`).join("")}
         </details>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
@@ -4381,8 +4381,7 @@ function _srsKey(tipe, it, idx){ if (it && it.skey) return it.skey; return tipe[
 
 /* ===== KOSAKATA BERBASIS KANJI (N3) =====
  * Kanji utama = indeks/kategori. Kartu hafalan = kosakata contoh (js/kanji-vocab.js). Berlaku untuk N5-N1 (struktur data sama). */
-// Dimatikan: Kanji N5-N1 kembali jadi kanji satuan (detail, hafalan, silabus), tanpa "anak" kosakata. Kode kv dibiarkan agar mudah dihidupkan lagi.
-const _kvOn = () => false;
+const _kvOn = () => ["n5", "n4", "n3", "n2", "n1"].includes(state.level);   // JLPT N5-N1 (JFT 50 bab: kanji sudah berupa kata)
 const _kvLv = () => _lvTag();
 async function _kvIndex(){
   const lvl = state.level, c = window.__kvCache;
