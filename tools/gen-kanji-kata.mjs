@@ -35,6 +35,15 @@ for (const lv of LV) {
         mine.push(fi);
       }
     }
+    // Kanji tanpa anak (semua katanya sudah dipakai induk lain / tidak punya kata): berdiri sendiri sebagai kanji satuan.
+    if (!mine.length && k.k) {
+      const fi = flat.length;
+      flat.push({
+        n: fi + 1, no: fi + 1, k: k.k, kana: "", a: k.a || "", skey: "kj:" + k.k, kt: 1, satuan: 1,
+        on: k.on || "", kun: k.kun || "", c: [], komponen: [], kal: (k.kal || []).slice(0, 2), st: k.st || 0,
+      });
+      mine.push(fi);
+    }
     perInduk[ki] = mine;
   });
   fs.writeFileSync(`data/kanji-kata-${lv}.json`, JSON.stringify(flat));
