@@ -129,11 +129,13 @@ function urutanStandar(std) {
 const sebar = (n, hari) => Array.from({ length: n }, (_, i) => Math.min(hari - 1, Math.floor(i * hari / n)));
 const bulat = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
-function bangunRencana(std, tempo) {
+function bangunRencana(std, tempo, lv) {
   const { urut, blok } = urutanStandar(std);
   const nHari = Math.max(...KAT.map(k => Math.ceil(urut[k].length / tempo[k])));
   // Tanpa anak kanji, kanji ringan: tiap hari benar-benar membawa `tempo.kanji` kanji (bukan disebar tipis ke 80% hari).
-  const hariKanji = Math.max(1, Math.min(nHari, Math.ceil(urut.kanji.length / tempo.kanji)));
+  const hariKanji = lv === "jft"
+    ? Math.min(nHari, Math.max(Math.ceil(urut.kanji.length / tempo.kanji), Math.ceil(0.8 * nHari))) // JFT: sebaran lama sudah bagus
+    : Math.max(1, Math.min(nHari, Math.ceil(urut.kanji.length / tempo.kanji)));
   const belajar = Array.from({ length: nHari }, () => ({ kosakata: [], kanji: [], bunpo: [] }));
   const pos = std.posisi;   // JFT 50 bab: posisi tiap item di kurikulum (0..1) → hari mengikuti urutan bab untuk semua kategori
   if (pos && KAT.every(k => (pos[k] || []).length === urut[k].length)) {
@@ -175,7 +177,7 @@ async function rencana(lv, tempo) {
   if (!_rencana[k]) {
     const std = await dat(`./data/silabus/${lv}.json`);
     if (!std) throw new Error("Data silabus belum tersedia.");
-    _rencana[k] = { std, ...bangunRencana(std, tempo) };
+    _rencana[k] = { std, ...bangunRencana(std, tempo, lv) };
   }
   return _rencana[k];
 }
