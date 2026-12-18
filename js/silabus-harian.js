@@ -79,7 +79,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : /kanji-kata-|silabus\/n[1-5]\.json/.test(url) ? "?v=20261218c" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -112,6 +112,7 @@ async function anakKanji(ids) {
   const seen = new Set(), out = [];
   for (const id of ids) {
     const [f, n] = id.split("#");
+    if (f.startsWith("kanji-kata")) continue;   // kanji sudah berupa kata utuh (datar), tidak ada anak lagi
     const idx = await indeksAnak(f);
     for (const v of (idx.perKanji[+n] || [])) { if (seen.has(v.key)) continue; seen.add(v.key); out.push({ v, id }); }
   }

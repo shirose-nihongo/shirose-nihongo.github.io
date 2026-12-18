@@ -1714,7 +1714,7 @@ const _LAZY = {
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20261218b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20261218c").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20261212i").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -2556,7 +2556,8 @@ const MATERI_JFT_V = "20261216b";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
-    const r = await fetch(`./data/${tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : ""}`);
+    const _kt = tipe === "kanji" && ["n5", "n4", "n3", "n2", "n1"].includes(lvl);   // N5-N1: tiap kata kanji = 1 item (data/kanji-kata-<lv>.json)
+    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : _kt ? "?v=20261218c" : ""}`);
     const d = await r.json();
     if (tipe === "kosakata") {
       // Kata sifat bertanda "KS" saja (data lama) → pisah い / な supaya filter kelas kata tetap terisi.
@@ -3564,7 +3565,7 @@ function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null)
     const k = it.kanji || it.k || "";
     const kana = it.kana || `${it.on || ""} ${it.kun || ""}`.trim();
     const arti = it.arti || it.a || "";
-    const ks = (window.KC && window.KC.kanjiState(state.level, itemNo(it, idx))) || "";
+    const ks = (!it.kt && window.KC && window.KC.kanjiState(state.level, itemNo(it, idx))) || "";
     return `<div class="materi-item ${ks === "mastered" ? "kc-m" : ""}${lock ? " demo-lock" : ""}" ${attr} onclick="${klik}">
         <span class="no-badge">${no}</span>${ks ? `<i class="kc-kbadge" title="${ks === "mastered" ? "Sudah hafal" : "Sudah dipelajari"}">${ks === "mastered" ? "★" : "●"}</i>` : ""}
         <div class="kanji">${k}</div>
@@ -3764,7 +3765,7 @@ window.showMateri = async (tipe, idx, vno) => {
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
           <button class="btn" data-say="${SV.escAttr(k)}" data-role="kanji" onclick="SV.btn(this)">🔊 Dengar</button>
           <button class="btn ghost" onclick="showStrokeOrder('${(k||"").replace(/'/g,"")}')">書き順を見る</button>
-          <button class="btn" onclick="kcBuka('openKanji',${idx},'latihan')">書いてみよう ✍️</button>
+          ${it.kt ? "" : `<button class="btn" onclick="kcBuka('openKanji',${idx},'latihan')">書いてみよう ✍️</button>`}
           <button class="btn gold" onclick='rangkumCepat({jp:"${(k||"").replace(/"/g,"\\&quot;")}",kana:"${(bagikana||"").replace(/"/g,"\\&quot;")}",arti:"${(arti||"").replace(/"/g,"\\&quot;")}"}, "Kanji ${no}")'>➕ Masukkan ke rangkuman</button>
           <button class="btn ghost" onclick="route('rangkuman')">📒 Buka rangkuman</button>
         </div>
@@ -4381,7 +4382,8 @@ function _srsKey(tipe, it, idx){ if (it && it.skey) return it.skey; return tipe[
 
 /* ===== KOSAKATA BERBASIS KANJI (N3) =====
  * Kanji utama = indeks/kategori. Kartu hafalan = kosakata contoh (js/kanji-vocab.js). Berlaku untuk N5-N1 (struktur data sama). */
-const _kvOn = () => ["n5", "n4", "n3", "n2", "n1"].includes(state.level);   // JLPT N5-N1 (JFT 50 bab: kanji sudah berupa kata)
+// Mode induk→anak dimatikan: Kanji N5-N1 sudah datar (tiap item = kata kanji, data/kanji-kata-<lv>.json). Kode kv dibiarkan.
+const _kvOn = () => false;
 const _kvLv = () => _lvTag();
 async function _kvIndex(){
   const lvl = state.level, c = window.__kvCache;
@@ -4485,7 +4487,7 @@ window.hafToggleForm = function hafToggleForm(){
 function _normalizeItem(tipe, it, idx){
   if (tipe === "kanji"){
     return {
-      tipe, idx, no: itemNo(it, idx),
+      tipe, idx, no: itemNo(it, idx), skey: it.skey,
       front: it.kanji || it.k || "", fraw: it.kanji || it.k || "",
       reading: it.kana || `${it.on || ""} ${it.kun || ""}`.trim() || "",
       back: it.arti || it.a || "",
