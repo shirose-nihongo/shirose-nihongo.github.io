@@ -55,6 +55,9 @@
 .sh-qnav button.benar{border-color:var(--green);}
 .sh-qnav button.salah{border-color:var(--red);}
 .sh-qmeta{color:var(--gray); font-size:12.5px; margin-bottom:6px;}
+.sh-krow{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px;}
+.sh-krow .jp{font-size:26px; padding:2px 8px; border:1px solid var(--border); border-radius:8px; opacity:.6;}
+.sh-krow .jp.on{opacity:1; border-color:var(--pink); background:rgba(255,255,255,.08);}
 .sh-q .txt{font-family:var(--font-jp); font-size:19px; line-height:1.7; margin:6px 0 12px;}
 .sh-q .huge-q{font-size:44px;}
 .sh-opts{display:grid; gap:8px;}

@@ -178,14 +178,15 @@ function kosHtml(B, u) {
     return `<h3 class="b1-cat">${nama} <small>(${L.length})</small></h3><div class="materi-list">${L.map(w => {
       no++; let kata = w.kata, kana = w.kana;
       if (masu && c === "KK" && vf.derive) { const d = vf.derive(kata, kana); if (d) { kata = d.km; kana = d.ms; } }
-      return `<div class="materi-item" role="button" tabindex="0" onclick="B1.wd(${w.no},${u.u})" onkeydown="if(event.key==='Enter')B1.wd(${w.no},${u.u})"><span class="no-badge">${no}</span><div class="kanji">${esc(kata)}</div><div class="reading">${esc(kana)}</div><div class="meaning">${w.tag ? `<b class="tg">[${esc(w.tag)}]</b> ` : ""}${esc(w.arti)}</div></div>`;
+      const rb = window.ktRuby && window.ktRuby(kata, kana);
+      return `<div class="materi-item" role="button" tabindex="0" onclick="B1.wd(${w.no},${u.u})" onkeydown="if(event.key==='Enter')B1.wd(${w.no},${u.u})"><span class="no-badge">${no}</span><div class="kanji">${rb || esc(kata)}</div>${rb ? "" : `<div class="reading">${esc(kana)}</div>`}<div class="meaning">${w.tag ? `<b class="tg">[${esc(w.tag)}]</b> ` : ""}${esc(w.arti)}</div></div>`;
     }).join("")}</div>`;
   }).join("");
   return body;
 }
 function toolHtml(B, u) {
   const vf = window.__vf, hasKK = !!(u.v.KK && u.v.KK.length);
-  return `<div class="b1-tool">${hafBar("u" + u.u, _tab)}${_tab === "kosakata" ? catBar([u]) : ""}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
+  return `<div class="b1-tool">${hafBar("u" + u.u, _tab)}${_tab === "kosakata" ? catBar([u]) : ""}${_tab === "kosakata" && window.ktFuriBtn ? `<div class="kt-row">${window.ktFuriBtn()}</div>` : ""}${_tab === "kosakata" && hasKK && vf ? `<div class="vf-row">Bentuk kata kerja: ${vf.btn("B1.vf")}</div>` : ""}${window.__displayBar ? window.__displayBar("materi") : ""}</div>`;
 }
 function kanjiHtml(B, u) {
   if (!u.k.length) return '<div class="empty">Subbab ini tidak punya kanji baru.</div>';
@@ -250,8 +251,9 @@ function showWord(w) {
   if (w.c === "KK" && vf && vf.derive) { const d = vf.derive(w.kata, w.kana); if (d) ex = `<div class="rd"><div><span>辞書形</span>${esc(w.kata)} <small>${esc(w.kana)}</small></div><div><span>ます形</span>${esc(d.km)} <small>${esc(d.ms)}</small></div></div>`; if (masu && d) { kata = d.km; kana = d.ms; } }
   const clean = String(kata).replace(/（[^）]*）|\([^)]*\)/g, "");
   const no = 400000 + w.no;
+  const rbw = window.ktRuby && window.ktRuby(kata, kana);
   openModal(`<div class="kd-tag">${esc(CAT[w.c])} · Bab ${w.unit.b}.${w.unit.h} ${esc(w.unit.j)} · No. ${w.no}${w.tag ? " · " + esc(w.tag) : ""}</div>
-    <div class="big wd">${esc(kata)}</div><div class="rdg">${esc(kana)}</div><div class="am">${esc(w.arti)}</div>${ex}
+    <div class="big wd">${rbw || esc(kata)}</div>${window.ktFuriBtn ? `<div class="kt-row">${window.ktFuriBtn()}</div>` : ""}${rbw ? "" : `<div class="rdg">${esc(kana)}</div>`}<div class="am">${esc(w.arti)}</div>${ex}
     <div class="bt"><button class="btn" data-say="${qs(clean)}" data-read="${qs(kana)}" data-role="kosakata" onclick="window.SV&&SV.btn(this)">🔊 Dengar</button>
       ${hasKanji(kata) ? `<button class="btn ghost" onclick="document.getElementById('b1-kd').remove();showStrokeOrder('${qs(clean)}')">書き順を見る</button>
       <button class="btn" onclick="document.getElementById('b1-kd').remove();kcBuka('openVocab','${qs(clean)}','${qs(kana)}','${qs(w.arti)}',${no},'latihan')">書いてみよう ✍️</button>` : ""}

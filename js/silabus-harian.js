@@ -18,7 +18,6 @@
  * Route: #sylabus (beranda), #sylabus-ujian (ujian hari aktif), #sylabus-hafal (tes hafalan),
  *        #sylabus-jadwal (jadwal bertanggal + target hafalan kumulatif)
  * ===================================================================== */
-import { buildKanjiVocab, vocabToCard, cleanKata } from "./kanji-vocab.js?v=20261116n";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safe = (s) => String(s ?? "").replace(/<(?!\/?(u|br|small|b|table|tr|th|td|ruby|rt)\b)[^>]*>/gi, "");
@@ -97,42 +96,7 @@ async function muatItems(ids) {
   for (const id of ids) out[id] = await item(id);
   return out;
 }
-/* ---------- anak kanji: kosakata yang memuat kanji itu (sama dengan menu Kanji → kosakata berbasis kanji) ----------
-   Satu kanji silabus (mis. 日) membawa SEMUA kosakata turunannya: kartu flashcard/cocokkan, tes hafalan, dan ujian harian. */
-const _kvIdx = {};
-async function indeksAnak(file) {
-  if (!_kvIdx[file]) {
-    const lvf = file.replace(/^kanji-/, "");
-    const [kj, ks] = await Promise.all([dat(`./data/${file}.json`), dat(`./data/kosakata-${lvf}.json`)]);
-    _kvIdx[file] = buildKanjiVocab(kj || [], ks || []);
-  }
-  return _kvIdx[file];
-}
-async function anakKanji(ids) {
-  const seen = new Set(), out = [];
-  for (const id of ids) {
-    const [f, n] = id.split("#");
-    const idx = await indeksAnak(f);
-    for (const v of (idx.perKanji[+n] || [])) { if (seen.has(v.key)) continue; seen.add(v.key); out.push({ v, id }); }
-  }
-  return out;
-}
-/* Anak kanji yang diujikan di ujian harian: kata yang sudah jadi materi kosakata hari itu tidak diuji dua kali. */
-async function anakUjian(h) {
-  const anak = await anakKanji(h.materi.kanji);
-  if (!anak.length || !h.materi.kosakata.length) return anak;
-  const ks = await muatItems(h.materi.kosakata);
-  const sudah = new Set(h.materi.kosakata.map(id => ks[id] && cleanKata(ks[id].kata)).filter(Boolean));
-  return anak.filter(a => !sudah.has(a.v.kata));
-}
-/* Soal pengenalan untuk satu anak kanji: daftar alternatif (arti, bacaan, arti → kata), format sama dengan kosakata biasa. */
-function soalAnak(a, kolam, kset) {
-  const it = { kata: a.v.kata, kana: a.v.kana, arti: a.v.arti };
-  const alt = soalSederhana("kosakata", a.id, it, kolam, kset)
-    .filter(q => a.v.fallback ? q.tipe_jp === "語彙の意味" : ["語彙の意味", "意味から語へ", "漢字読み"].includes(q.tipe_jp))
-    .map(q => ({ ...q, cat: "kanji" }));
-  return acak(alt);
-}
+/* Tanpa "anak kanji": yang dipelajari dan diujikan hanya kanji yang ada di silabus hari itu (bukan kosakata turunannya). */
 let _kanjiJlpt = null;
 async function kanjiJlpt() {
   if (_kanjiJlpt) return _kanjiJlpt;
@@ -168,7 +132,8 @@ const bulat = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 function bangunRencana(std, tempo) {
   const { urut, blok } = urutanStandar(std);
   const nHari = Math.max(...KAT.map(k => Math.ceil(urut[k].length / tempo[k])));
-  const hariKanji = Math.min(nHari, Math.max(Math.ceil(urut.kanji.length / tempo.kanji), Math.ceil(0.8 * nHari)));
+  // Tanpa anak kanji, kanji ringan: tiap hari benar-benar membawa `tempo.kanji` kanji (bukan disebar tipis ke 80% hari).
+  const hariKanji = Math.max(1, Math.min(nHari, Math.ceil(urut.kanji.length / tempo.kanji)));
   const belajar = Array.from({ length: nHari }, () => ({ kosakata: [], kanji: [], bunpo: [] }));
   const pos = std.posisi;   // JFT 50 bab: posisi tiap item di kurikulum (0..1) → hari mengikuti urutan bab untuk semua kategori
   if (pos && KAT.every(k => (pos[k] || []).length === urut[k].length)) {
@@ -328,13 +293,12 @@ function bacaanKanji(it) {
   String(it.kun || "").split(/[、,]/).forEach(r => tambah("kun", r));
   return out;
 }
-/* Jumlah soal ujian hari belajar = 1 per kosakata + 1 per cara baca kanji + 1 per kosakata anak kanji + 1 per bunpo. Tanpa dokkai (bacaan tidak terkait materi). */
+/* Jumlah soal ujian hari belajar = 1 per kosakata + (1 arti + 1 per cara baca) per kanji + 1 per bunpo. Tanpa dokkai (bacaan tidak terkait materi). */
 async function jumlahSoal(h) {
   if (h.jenis !== "belajar") return { ...h.soal };
   const items = await muatItems(h.materi.kanji);
-  const kanji = h.materi.kanji.reduce((s, id) => s + Math.max(1, bacaanKanji(items[id] || {}).length), 0);
-  const anak = (await anakUjian(h)).length;
-  return { kosakata: h.materi.kosakata.length, kanji: kanji + anak, bunpo: h.materi.bunpo.length, dokkai: h.soal.dokkai };
+  const kanji = h.materi.kanji.reduce((s, id) => s + 1 + Math.max(1, bacaanKanji(items[id] || {}).length), 0);
+  return { kosakata: h.materi.kosakata.length, kanji, bunpo: h.materi.bunpo.length, dokkai: h.soal.dokkai };
 }
 const totalSoal = (j) => KAT.reduce((s, c) => s + (j[c] || 0), 0) + (j.dokkai || 0);
 /* Per bacaan kanji → daftar alternatif soal (kata contoh berbeda-beda, lalu soal langsung 音読み/訓読み).
@@ -451,17 +415,13 @@ async function susunUjian(lv, R, p, idx) {
     for (const id of h.materi.kanji) {
       const it = items[id]; if (!it) continue;
       const dipakai = new Set(qs.map(sidikSoal));
+      // Tiap kanji silabus diujikan langsung: 1 soal arti + 1 soal per cara baca.
+      const arti = soalSederhana("kanji", id, it, kolam, kset).find(q => q.tipe_jp === "漢字の意味");
+      if (arti && !pernah.has(sidikSoal(arti)) && !dipakai.has(sidikSoal(arti))) { qs.push(arti); dipakai.add(sidikSoal(arti)); }
       for (const alt of soalBacaKanji(id, it, kolam)) {
         const q = alt.find(q => !pernah.has(sidikSoal(q)) && !dipakai.has(sidikSoal(q)));
         if (q) { qs.push(q); dipakai.add(sidikSoal(q)); }
       }
-    }
-    // Anak kanji (kosakata yang memuat kanji hari ini): semuanya diujikan, 1 soal per kata.
-    const kset2 = kset;
-    for (const a of await anakUjian(h)) {
-      const dipakai = new Set(qs.map(sidikSoal));
-      const q = soalAnak(a, kolam, kset2).find(q => !pernah.has(sidikSoal(q)) && !dipakai.has(sidikSoal(q)) && !stem.has(kunciSoal(q)));
-      if (q) { qs.push(q); stem.add(kunciSoal(q)); }
     }
     const pb = await baru(h.materi.bunpo);
     qs.push(...ambilMerata(pb, h.materi.bunpo, h.materi.bunpo.length, salah, stem));
@@ -844,6 +804,15 @@ function judulSesi() {
   return U.mode === "hafal" ? `🧠 Tes hafalan ${KAT_NAMA[U.kat]} · Hari ${U.idx + 1}` : `${IKON[U.jenis]} Hari ${U.idx + 1} · ${JENIS[U.jenis]}`;
 }
 
+/* Kanji hari ini berderet dalam satu baris (kanji sama hanya muncul sekali), kanji soal aktif disorot. */
+async function kanjiHari(h) {
+  if (!h || !h.materi) return [];
+  const items = await muatItems(h.materi.kanji);
+  return [...new Set(h.materi.kanji.map(id => items[id] && items[id].k).filter(Boolean))];
+}
+const htmlKanjiBaris = (ks, aktif) => ks && ks.length
+  ? `<div class="sh-krow" aria-label="Kanji hari ini">${ks.map(k => `<span class="jp ${aktif && aktif.includes(k) ? "on" : ""}">${esc(k)}</span>`).join("")}</div>` : "";
+
 function htmlUjian() {
   if (!U) return "";
   if (U.selesai) return htmlHasil();
@@ -864,6 +833,7 @@ function htmlUjian() {
     <div class="sh-head"><b>${judulSesi()}</b>${s !== null ? `<span class="sh-timer" id="sh-timer">⏱ ${fmt(s)}</span>` : ""}</div>
     <div class="sh-qnav">${nav}</div>
     <div class="sh-qmeta">${U.pos + 1}/${U.qs.length} · ${KAT_NAMA[q.cat] || ""} · ${esc(q.tipe_jp || "")}${q.ulang ? " · 復習 materi sebelumnya" : ""}</div>
+    ${q.cat === "kanji" ? htmlKanjiBaris(U.kanjiHari, String(q.q || "").replace(/<[^>]+>/g, "")) : ""}
     ${bacaan}
     <div class="jx-q sh-q"><div class="txt">${safe(q.q)}</div></div>
     <div class="sh-opts">${opts}</div>
@@ -952,7 +922,7 @@ async function mulaiHafal() {
       p.hafal = p.hafal || {}; p.hafal[p.pos] = { ...hafalHari(p, p.pos), [kat]: { b: 0, t: 0, lulus: true, terbaik: 100 } };
       simpanProgres(lv, p); return tungguRoute();
     }
-    U = { mode: "hafal", kat, lv, idx: p.pos, jenis: h.jenis, qs, pos: 0, jawab: [], lihat: [], mulai: Date.now(), menit: null, nDokkai: 0 };
+    U = { mode: "hafal", kat, lv, idx: p.pos, jenis: h.jenis, qs, pos: 0, jawab: [], lihat: [], mulai: Date.now(), menit: null, nDokkai: 0, kanjiHari: await kanjiHari(h) };
   }
   stopTimer();
   return `<div id="sh-root">${htmlUjian()}</div>`;
@@ -970,7 +940,7 @@ async function mulaiUjian() {
   if (!U || U.mode !== "ujian" || U.lv !== lv || U.idx !== p.pos || U.selesai) {
     const { qs, nDokkai, dokkaiLalu } = await susunUjian(lv, R, p, p.pos);
     if (!qs.length) return `<div class="panel sh"><div class="empty">Soal untuk hari ini belum tersedia.</div><button class="btn" onclick="SH.lewati('${lv}')">Lewati hari ini</button></div>`;
-    U = { mode: "ujian", lv, idx: p.pos, jenis: h.jenis, qs, pos: 0, jawab: [], lihat: [], mulai: Date.now(), menit: h.menit ? Math.max(h.menit, Math.ceil(qs.length * 1.2)) : null, nDokkai, dokkaiLalu };
+    U = { mode: "ujian", lv, idx: p.pos, jenis: h.jenis, qs, pos: 0, jawab: [], lihat: [], mulai: Date.now(), menit: h.menit ? Math.max(h.menit, Math.ceil(qs.length * 1.2)) : null, nDokkai, dokkaiLalu, kanjiHari: await kanjiHari(h) };
   }
   mulaiTimer();
   return `<div id="sh-root">${htmlUjian()}</div>`;

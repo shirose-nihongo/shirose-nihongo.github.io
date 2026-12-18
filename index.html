@@ -1486,6 +1486,11 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
   font-size:12px; font-weight:700;
 }
 .furi-toggle.on{background:var(--pink); border-color:var(--pink); color:white;}
+/* Furigana Kotoba: ruby di atas kata berkanji; OFF = bacaan disembunyikan (latihan baca) */
+.materi-item .kanji rt{font-size:.3em; font-weight:600; color:var(--gray);}
+.big-k rt,.b1-kd .big rt{font-size:.3em; font-weight:600; color:var(--gray);}
+body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-off .b1-kd .big rt{display:none;}
+.kt-row{margin:8px 0; display:flex; justify-content:center;}
 
 /* ========== Dashboard home grid ========== */
 .hub-grid{
@@ -1547,7 +1552,7 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
-<link rel="stylesheet" href="./css/silabus.css?v=20261126c"/>
+<link rel="stylesheet" href="./css/silabus.css?v=20261218a"/>
 <link rel="stylesheet" href="./css/logo.css?v=20261122c"/>
 <link rel="stylesheet" href="./css/themes.css?v=20261213d"/>
 </head>
@@ -1707,9 +1712,9 @@ const _LAZY = {
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261223a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
-    load: () => import("./js/buku1.js?v=20261223n").then(m => m.BUKU1_ROUTES) },
+    load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20261216b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20261218a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20261212i").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -3525,16 +3530,33 @@ function posBar(arr, cur, fn){
 }
 window.setPosFilter = (k) => { state.posFilter = k; state.subFilter = "all"; state.materiChunk = state.materiChunk || {}; state.materiChunk[`kosakata-${state.level}`] = 0; renderMateriList("kosakata").then(h => { document.getElementById("app").innerHTML = h; }); };
 
+/* ===== Furigana Kotoba (kosakata, semua level + pelajaran): kata berkanji tampil sebagai <ruby>; tombol ふりがな ON/OFF ===== */
+const _ktOn = () => { try { return localStorage.getItem("shirose-kt-furi") !== "0"; } catch(_) { return true; } };
+const _ktLbl = () => (_ktOn() ? "ふりがな ON" : "ふりがな OFF");
+// Hanya kata yang berkanji dan bacaannya beda dari tulisannya yang diberi ruby; selain itu kembalikan null (pemanggil tampilkan apa adanya).
+window.ktRuby = (kata, kana) => {
+  const k = String(kata || ""), r = String(kana || "");
+  return r && r !== k && /[\u3400-\u9fff々]/.test(k) ? `<ruby>${k}<rt>${r}</rt></ruby>` : null;
+};
+window.ktFuriBtn = () => `<button class="btn ghost sm kt-furi-btn" onclick="ktFuriToggle()" aria-pressed="${_ktOn()}">${_ktLbl()}</button>`;
+window.ktFuriToggle = () => {
+  try { localStorage.setItem("shirose-kt-furi", _ktOn() ? "0" : "1"); } catch(_) {}
+  document.body.classList.toggle("kt-furi-off", !_ktOn());
+  document.querySelectorAll(".kt-furi-btn").forEach(b => { b.textContent = _ktLbl(); b.setAttribute("aria-pressed", String(_ktOn())); });
+};
+document.body.classList.toggle("kt-furi-off", !_ktOn());
+
 /* Satu kartu di daftar materi (kosakata/kanji/bunpou). Dipakai #kosakata/#kanji/#bunpou dan Silabus Harian. */
 function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null){
   const klik = lock ? "DEMO.lockToast()" : `showMateri('${tipe}', ${idx}${vno ? ", " + vno : ""})`;
   if (tipe === "kosakata") {
     const _v = _vfPick(it);
     const arti = it.arti || it.a || "";
+    const _kt = _cleanKata(_v.kata), _rb = window.ktRuby(_kt, _v.kana);
     return `<div class="materi-item${lock ? " demo-lock" : ""}" ${attr} onclick="${klik}">
         <span class="no-badge">${no}</span>
-        <div class="kanji">${_cleanKata(_v.kata)}</div>
-        <div class="reading">${_v.kana}</div>
+        <div class="kanji">${_rb || _kt}</div>
+        ${_rb ? "" : `<div class="reading">${_v.kana}</div>`}
         <div class="meaning">${arti}</div>
       </div>`;
   }
@@ -3625,6 +3647,7 @@ async function renderMateriList(tipe){
       ${_babMode ? tabs : ""}
       ${posUI}
       ${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
+      ${tipe === "kosakata" ? `<div class="kt-row">${window.ktFuriBtn()}</div>` : ""}
       ${displayBar("materi")}
       ${tipe === "bunpou" && ["n5", "n4", "ir0"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT-Basic · 50 Bab" })[state.level] || _lvTag()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
       ${_babMode ? "" : tabs}
@@ -3764,8 +3787,9 @@ window.showMateri = async (tipe, idx, vno) => {
         ${_mvNav(tipe, idx, data)}
         <div class="bp-hint" style="margin:-6px 0 8px;">⟵ geser kiri / kanan ⟶</div>
         <div class="no-pill">${no} · ${_lvTag()}</div>
-        <div class="big-k" style="font-size:72px;">${_cleanKata(kata)}</div>
-        <div class="readings"><div class="r">${kana}</div></div>
+        <div class="big-k" style="font-size:72px;">${window.ktRuby(_cleanKata(kata), kana) || _cleanKata(kata)}</div>
+        <div class="kt-row">${window.ktFuriBtn()}</div>
+        ${window.ktRuby(_cleanKata(kata), kana) ? "" : `<div class="readings"><div class="r">${kana}</div></div>`}
         ${_vinfo}<div style="font-size:16px; margin:12px 0;"><b>${arti}</b></div>
         ${it.img ? `<img class="kimg" src="${it.img}" alt="" loading="lazy">` : ""}
         ${contoh ? `<div class="contoh-item" style="justify-content:flex-start; flex-direction:column; text-align:left; position:relative;">
@@ -4357,7 +4381,8 @@ function _srsKey(tipe, it, idx){ if (it && it.skey) return it.skey; return tipe[
 
 /* ===== KOSAKATA BERBASIS KANJI (N3) =====
  * Kanji utama = indeks/kategori. Kartu hafalan = kosakata contoh (js/kanji-vocab.js). Berlaku untuk N5-N1 (struktur data sama). */
-const _kvOn = () => ["n5", "n4", "n3", "n2", "n1"].includes(state.level);   // JLPT N5-N1 (JFT 50 bab: kanji sudah berupa kata, tidak perlu dipetakan)
+// Dimatikan: Kanji N5-N1 kembali jadi kanji satuan (detail, hafalan, silabus), tanpa "anak" kosakata. Kode kv dibiarkan agar mudah dihidupkan lagi.
+const _kvOn = () => false;
 const _kvLv = () => _lvTag();
 async function _kvIndex(){
   const lvl = state.level, c = window.__kvCache;
@@ -5083,6 +5108,7 @@ window.silabusMateriHtml = async (tipe, idxs) => {
   window._mvScope = { tipe, level: state.level, idxs: idxs.slice() };
   if (tipe === "kanji") { try { await window.KC?.ensure?.(); } catch (_) {} }
   return `${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
+    ${tipe === "kosakata" ? `<div class="kt-row">${window.ktFuriBtn()}</div>` : ""}
     <div class="search-bar"><input type="text" id="search-${tipe}" placeholder="Cari di materi hari ini..." oninput="filterMateri('${tipe}', this.value)"/></div>
     ${displayBar("materi")}
     <div class="materi-list" id="materi-list-${tipe}">${idxs.filter(i => data[i]).map(i => _materiItemHtml(tipe, data[i], i, fmtNo(itemNo(data[i], i)))).join("")}</div>`;
