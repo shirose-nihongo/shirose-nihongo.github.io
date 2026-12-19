@@ -6,7 +6,7 @@
  * Progres         : localStorage `shirose-duel:{uid}` ; hadiah awardXP sekali per lawan (kemenangan pertama)
  * Route           : #duel
  * ===================================================================== */
-import { chibiSvg } from "./chibi.js";
+import { charSvg } from "./chibi.js";
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const uid = () => S().user?.uid || "guest";
@@ -58,11 +58,14 @@ const stop = () => { if (D) { clearTimeout(D.tAI); clearTimeout(D.tLim); D.seles
 
 function avatar() {
   // versi chibi (kepala kecil, proporsi sama dengan lawan) dari sistem karakter repo
-  try { return chibiSvg(S().siswa?.karakter || {}, "netral"); } catch (e) { return "🙂"; }
+  try { return charSvg(S().siswa?.karakter || {}, "netral"); } catch (e) { return "🙂"; }
 }
 
 export async function renderDuel() {
   const p = prog().menang || {};
+  // dari Kerajaan: "Tantang duel" pada NPC langsung memulai duel dengannya
+  const langsung = window.__duelLawan; window.__duelLawan = null;
+  if (langsung) setTimeout(() => window.DU && window.DU.mulai(langsung), 400);
   const bosTerbuka = (i) => i === 0 || p[LAWAN[i - 1].id];
   const kartu = (l, i) => {
     const kunci = l.bos && !bosTerbuka(i);

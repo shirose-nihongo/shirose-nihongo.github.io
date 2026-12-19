@@ -28,7 +28,7 @@
 // benar/salah/kosong, navigasi pembahasan per-soal dengan grid jump dan
 // tombol prev/next, tombol "Ulangi Ujian".
 // v405 — Konfirmasi keluar sesi hafalan (JLPT/JFT/SSW, Kana, Mensetsu flashcard).
-const CACHE = "shirose-nihongo-v786";   // v786 — kartu Lainnya;   // v785 — Dunia Kerajaan Shirose;   // v784 — Arena Duel + aset dunia;   // v782 — Peta Jepang nyata (47 prefektur, pin, Google Maps); v781 — Peta Wisata; v780 — Cerita jadi Cerita & Berita (N5-N1, kata bisa diketuk); v779 — tombol Google login kembali; v778 — Cerita, Sertifikat simulasi; v777 — Dialek, Info Jepang (kalkulator), Tur awal (js lazy + css/pintu.css); v776 — Ruang Game
+const CACHE = "shirose-nihongo-v790";   // v787 — rute fitur baru terdaftar, pilihan tujuan, tur dihapus;   // v786 — kartu Lainnya;   // v785 — Dunia Kerajaan Shirose;   // v784 — Arena Duel + aset dunia;   // v782 — Peta Jepang nyata (47 prefektur, pin, Google Maps); v781 — Peta Wisata; v780 — Cerita jadi Cerita & Berita (N5-N1, kata bisa diketuk); v779 — tombol Google login kembali; v778 — Cerita, Sertifikat simulasi; v777 — Dialek, Info Jepang (kalkulator), Tur awal (js lazy + css/pintu.css); v776 — Ruang Game
 const FBC = "shirose-firebase-sdk-v1";   // SDK Firebase (URL bernomor versi, tidak berubah) — cache-first
 const AUDIO = "shirose-audio-v2";   // voice pack offline (tidak dihapus saat update)
 const KVG = "shirose-kvg-v1";       // goresan KanjiVG yang pernah dibuka (offline; tidak dihapus saat update)
