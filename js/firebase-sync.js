@@ -526,6 +526,8 @@ export async function buatAkunKosong({ email, password, nama, google }) {
       user = await _masukGoogle();
       const ada = await getDoc(doc(db, "siswa", user.uid));
       if (ada.exists()) { _demoCreating = false; await _prosesAuthUser(user); return true; }   // sudah punya akun: cukup masuk
+      try { await _cekPerangkatDemo(String(user.email || "").toLowerCase()); }   // 1 perangkat = 1 akun, sama seperti jalur email
+      catch (e) { try { await user.delete(); } catch (_) { try { await signOut(auth); } catch (__) {} } throw e; }
     } else {
       email = String(email || "").trim().toLowerCase();
       if (!_emailOk(email)) throw new Error("Username tidak valid.");

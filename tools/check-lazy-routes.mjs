@@ -12,6 +12,11 @@ const keysOf = (file, exp) => {
 const want = {
   kana: keysOf("js/kana-center.js", "KANA_ROUTES"),
   kaiwa: keysOf("js/kaiwa.js", "KAIWA_ROUTES"),
+  game: keysOf("js/game-center.js", "GAME_ROUTES"),
+  dialek: keysOf("js/dialek.js", "DIALEK_ROUTES"),
+  peta: keysOf("js/peta.js", "PETA_ROUTES"),
+  cerita: keysOf("js/cerita.js", "CERITA_ROUTES"),
+  info: keysOf("js/info-jepang.js", "INFO_ROUTES"),
   ssw: keysOf("js/ssw.js", "SSW_ROUTES"),
   jft: keysOf("js/jft.js", "JFT_ROUTES"),
   silabus: keysOf("js/silabus-harian.js", "SILABUS_ROUTES"),

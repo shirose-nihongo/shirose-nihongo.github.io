@@ -1549,6 +1549,10 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
+<link rel="stylesheet" href="./css/game-center.css?v=20261219a"/>
+<link rel="stylesheet" href="./css/pintu.css?v=20261219a"/>
+<link rel="stylesheet" href="./css/duel.css?v=20261219a"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261219a"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1705,6 +1709,22 @@ const _LAZY = {
     load: () => import("./js/kana-center.js?v=20261128b").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
+  game: { names: ["game"],
+    load: () => import("./js/game-center.js?v=20261219a").then(m => m.GAME_ROUTES) },
+  dialek: { names: ["dialek"],
+    load: () => import("./js/dialek.js?v=20261219a").then(m => m.DIALEK_ROUTES) },
+  lainnya: { names: ["lainnya"],
+    load: () => import("./js/lainnya.js?v=20261219a").then(m => m.LAINNYA_ROUTES) },
+  dunia: { names: ["dunia"],
+    load: () => import("./js/dunia.js?v=20261219a").then(m => m.DUNIA_ROUTES) },
+  duel: { names: ["duel"],
+    load: () => import("./js/duel.js?v=20261219a").then(m => m.DUEL_ROUTES) },
+  peta: { names: ["peta"],
+    load: () => import("./js/peta.js?v=20261219a").then(m => m.PETA_ROUTES) },
+  cerita: { names: ["cerita"],
+    load: () => import("./js/cerita.js?v=20261219b").then(m => m.CERITA_ROUTES) },
+  info: { names: ["info-jepang","info-gaji","info-nenkin"],
+    load: () => import("./js/info-jepang.js?v=20261219a").then(m => m.INFO_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
     load: () => import("./js/ssw.js?v=20261215b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
@@ -2170,7 +2190,7 @@ function renderLogin(){
         <div class="form-group"><label>Password</label><input type="password" id="demo-pwd" placeholder="Minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') demoEmailNow()"/></div>
         <button class="btn" id="demo-btn" onclick="demoEmailNow()">Buat Akun Demo</button>
         <div id="demo-info" class="auth-err" style="margin-top:8px"></div>
-        <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;line-height:1.5;text-align:left">🔒 <b>Kenapa tidak login pakai Google?</b> Demi keamanan akun Google kamu. Shirose tidak meminta atau menyimpan akun Google siapa pun: cukup username dan password khusus Shirose. Lupa password? Chat admin untuk diganti.</div>
+        ${gBtn("demoGoogleNow", "Lanjut dengan Google")}
         <button class="btn ghost" onclick="setLoginStep('masuk')" style="font-size:12px;margin-top:8px">Sudah punya akun? Login</button>
         <button class="btn ghost" onclick="setLoginStep('pilih')" style="font-size:12px">← Kembali</button>
       </div>
@@ -2223,7 +2243,7 @@ function renderLogin(){
           <p style="font-size:12px; color:var(--gray); margin:6px 0 8px;">Coba dulu gratis 1 hari, semua materi terbuka penuh.</p>
           <button class="btn" onclick="setLoginStep('demo')">Buat akun demo (1 hari)</button>
         </div>
-        <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;line-height:1.5;text-align:left">🔒 <b>Kenapa tidak login pakai Google?</b> Demi keamanan akun Google kamu. Shirose tidak meminta atau menyimpan akun Google siapa pun: cukup username dan password khusus Shirose. Lupa password? Chat admin untuk diganti.</div>
+        ${gBtn("googleLoginNow", "Masuk dengan Google")}
         <button class="btn ghost" onclick="setLoginStep('pilih')" style="margin-top:12px;">← Kembali</button>
 
       </div>
@@ -3155,6 +3175,62 @@ function renderPilihLevel(){
         <span class="st">🔒 Berlangganan →</span>
       </button>`;
   const kartuKaiwaSsw = "";
+  const kartuGame = `
+      <button class="jlpt-card kana" data-kanji="遊" onclick="route('game')">
+        <span class="lv">ゲーム</span>
+        <span class="jpname">Ruang Game</span>
+        <span class="desc">Mini game kosakata: Kilat Arti, Kartu Kembar, dan Tebak Bacaan. Dapat XP &amp; koin tiap hari.</span>
+        <span class="st">Semua level</span>
+      </button>`;
+  const kartuDialek = `
+      <button class="jlpt-card kana" data-kanji="方" onclick="route('dialek')">
+        <span class="lv">方言</span>
+        <span class="jpname">Dialek Jepang</span>
+        <span class="desc">Kata standar vs. Kansai, Hakata, Nagoya, Hiroshima, Tohoku, dan Okinawa. Ketuk untuk mendengar.</span>
+        <span class="st">Semua level</span>
+      </button>`;
+  const kartuCerita = `
+      <button class="jlpt-card kana" data-kanji="話" onclick="route('cerita')">
+        <span class="lv">物語</span>
+        <span class="jpname">Cerita</span>
+        <span class="desc">Cerita pendek bergambar dengan furigana, suara, dan kuis.</span>
+        <span class="st">N5–N4</span>
+      </button>`;
+  const kartuLainnya = `
+      <button class="jlpt-card kana" data-kanji="他" onclick="route('lainnya')">
+        <span class="lv">その他</span>
+        <span class="jpname">Lainnya</span>
+        <span class="desc">Info Jepang, Kerajaan Shirose, Arena Duel, Ruang Game, Cerita &amp; Berita, Peta Wisata, dan Dialek.</span>
+        <span class="st">Semua level</span>
+      </button>`;
+  const kartuDunia = `
+      <button class="jlpt-card kana" data-kanji="城" onclick="route('dunia')">
+        <span class="lv">王国</span>
+        <span class="jpname">Kerajaan Shirose</span>
+        <span class="desc">Jalan-jalan di kerajaan: masuk toko, akademi, kuil, istana, dan arena bos.</span>
+        <span class="st">Semua level</span>
+      </button>`;
+  const kartuDuel = `
+      <button class="jlpt-card kana" data-kanji="闘" onclick="route('duel')">
+        <span class="lv">決闘</span>
+        <span class="jpname">Arena Duel</span>
+        <span class="desc">Adu cepat tebak arti kata melawan bos dan warga kerajaan. Menang dapat XP &amp; koin.</span>
+        <span class="st">Semua level</span>
+      </button>`;
+  const kartuPeta = `
+      <button class="jlpt-card kana" data-kanji="旅" onclick="route('peta')">
+        <span class="lv">旅行</span>
+        <span class="jpname">Peta Wisata</span>
+        <span class="desc">Ketuk kota di peta, lihat tempat wisata dan kata berguna, lalu susun rencana perjalanan.</span>
+        <span class="st">Semua level</span>
+      </button>`;
+  const kartuInfo = `
+      <button class="jlpt-card kana" data-kanji="日" onclick="route('info-jepang')">
+        <span class="lv">日本ガイド</span>
+        <span class="jpname">Info Jepang</span>
+        <span class="desc">Kalkulator perkiraan gaji bersih dan uang nenkin untuk calon pekerja di Jepang.</span>
+        <span class="st">Perkiraan, bukan slip gaji</span>
+      </button>`;
   // JFT: bila tidak ada akses sama sekali → kartu gelap & terkunci sejak awal (tidak bisa dibuka). SSW tetap bisa dimasuki (siswa bisa melihat pulau-pulaunya).
   const jftBuka = state.siswa?.aksesJft !== false && state.siswa?.aksesJftLevel?.ir0 !== false;
   const kartuJft = !jftBuka ? `
@@ -3221,9 +3297,11 @@ function renderPilihLevel(){
       </button>` : "";
   // Kartu Pelajaran baru ditampilkan bila siswa diberi akses (cek async karena bisa mengikuti pengaturan kelas).
   if (!window.__gateKelasOk) { const g0 = JSON.stringify(gate); setTimeout(() => { loadKelasAkses().catch(() => {}).then(() => { window.__gateKelasOk = true; const g1 = JSON.stringify({ kaiwa: kaiwaUmumBoleh() || _kwBid.some(kaiwaBidangBoleh), ssw: sswAdaAkses() }); if (g1 !== g0 && (location.hash.slice(1) || "") === "pilih-level") route("pilih-level"); }); }, 0); }
+  setTimeout(() => { import("./js/tour.js?v=20261219a").then(m => m.mulaiTurKalauBaru()).catch(() => {}); }, 0);   // tur awal: sekali per perangkat
   setTimeout(() => { bolehPelajaran().then(ok => { const el = document.querySelector(".jlpt-card.pelajaran"); if (el && ok) el.style.display = ""; }).catch(() => {}); }, 0);
   // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
   const urutanKartu = [
+    [kartuLainnya, true],
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
     [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
@@ -3237,7 +3315,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/tour.js?v=20261219a').then(m => m.mulaiTur())">❓ Tur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }

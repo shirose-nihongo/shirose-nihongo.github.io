@@ -1,0 +1,32 @@
+/* Game Center — mini game kosakata. Semua selector berawalan .gc- */
+.gc-wrap{max-width:760px; margin:0 auto; padding:4px 0 40px;}
+.gc-head{text-align:center; padding:18px 8px 10px;}
+.gc-head .jp{font-family:var(--font-jp); font-size:20px; letter-spacing:6px; color:var(--pink-light); font-weight:800;}
+.gc-head h1{margin:6px 0; font-size:clamp(24px,5vw,34px);}
+.gc-head p{margin:0 auto; max-width:560px; color:var(--gray); font-size:15px; line-height:1.55;}
+.gc-lv{display:flex; justify-content:center; gap:6px; margin:10px 0 14px; flex-wrap:wrap;}
+.gc-lv button{background:var(--navy-2); color:var(--white); border:1px solid var(--border); border-radius:999px; padding:6px 16px; font-weight:700; cursor:pointer;}
+.gc-lv button.on{background:var(--pink); border-color:var(--pink); color:#fff;}
+.gc-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;}
+.gc-card{display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; background:var(--navy-2); border:1px solid var(--border); border-radius:20px; padding:16px; color:var(--white); cursor:pointer; transition:border-color .2s, transform .15s;}
+.gc-card:hover{border-color:var(--pink); transform:translateY(-2px);}
+.gc-ik{font-size:34px; line-height:1;} .gc-jp{font-family:var(--font-jp); color:var(--pink-light); font-size:13px; letter-spacing:2px;}
+.gc-card b{font-size:18px;} .gc-ds{color:var(--gray); font-size:13.5px; line-height:1.45;} .gc-bs{margin-top:4px; font-size:13px; color:var(--gray);}
+.gc-play,.gc-end{background:linear-gradient(180deg,var(--navy-2),var(--navy)); border:1px solid var(--border); border-radius:20px; padding:16px; min-height:320px;}
+.gc-bar{display:flex; align-items:center; gap:12px; font-size:14px; color:var(--gray);}
+.gc-bar b{color:var(--white); margin-right:auto;} .gc-t{color:var(--pink-light); font-weight:800;}
+.gc-x{background:none; border:1px solid var(--border); color:var(--white); border-radius:10px; width:34px; height:34px; cursor:pointer;}
+.gc-q{text-align:center; padding:22px 0 14px;}
+.gc-big{font-size:clamp(40px,12vw,72px); font-weight:800; line-height:1.15; color:var(--white);}
+.gc-sub{color:var(--gray); font-size:14px; margin-top:4px;}
+.gc-opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.gc-opts button{background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:14px; padding:14px 10px; font:inherit; font-weight:700; cursor:pointer; min-height:54px;}
+.gc-opts button:active{border-color:var(--pink); background:var(--navy-2);}
+.gc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px;}
+.gc-k{aspect-ratio:1/1; background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:14px; font:inherit; font-weight:700; font-size:15px; padding:4px; cursor:pointer; word-break:break-word;}
+.gc-k.jp{font-size:20px;} .gc-k.up{border-color:var(--pink); background:var(--navy-2);} .gc-k.ok{border-color:#3ddc97; opacity:.6; cursor:default;}
+.gc-end{text-align:center;} .gc-jpbig{font-size:22px; color:var(--pink-light); font-weight:800;}
+.gc-skor{font-size:64px; font-weight:800; color:var(--white); line-height:1.1;} .gc-baru{color:#ffd166; font-weight:800; margin:4px 0;}
+.gc-btns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
+.gc-msg{padding:40px 10px; text-align:center; color:var(--gray);}
+@media (min-width:600px){.gc-grid{grid-template-columns:repeat(4,1fr);}}

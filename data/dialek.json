@@ -1,0 +1,40 @@
+{
+  "schema": "dialek/1",
+  "catatan": "Disusun dari kosakata dialek yang umum dikenal. Ejaan dan pemakaian bisa berbeda antar kota dan generasi; verifikasi dengan penutur asli sebelum dipakai untuk ujian.",
+  "wilayah": [
+    { "id": "kansai", "nama": "Kansai", "kota": "Osaka · Kyoto" },
+    { "id": "hakata", "nama": "Hakata", "kota": "Fukuoka" },
+    { "id": "nagoya", "nama": "Nagoya", "kota": "Aichi" },
+    { "id": "hiroshima", "nama": "Hiroshima", "kota": "Hiroshima" },
+    { "id": "tohoku", "nama": "Tohoku", "kota": "Aomori · Tohoku" },
+    { "id": "okinawa", "nama": "Okinawa", "kota": "Uchinaaguchi" }
+  ],
+  "kata": [
+    { "std": "ありがとう", "arti": "terima kasih", "lv": "N5", "d": { "kansai": "おおきに", "okinawa": "ニフェーデービル" } },
+    { "std": "こんにちは", "arti": "halo / selamat siang", "lv": "N5", "d": { "okinawa": "はいさい（pria）/ はいたい（wanita）" } },
+    { "std": "こんばんは", "arti": "selamat malam", "lv": "N5", "d": { "tohoku": "おばんです" } },
+    { "std": "いらっしゃいませ", "arti": "selamat datang", "lv": "N4", "d": { "kansai": "おいでやす（Kyoto）", "okinawa": "めんそーれ" } },
+    { "std": "とても", "arti": "sangat", "lv": "N5", "d": { "kansai": "めっちゃ", "hakata": "ばり", "nagoya": "でら", "hiroshima": "ぶち", "okinawa": "でーじ" } },
+    { "std": "本当に", "arti": "benar-benar", "lv": "N4", "d": { "kansai": "ほんま", "hakata": "ほんなこつ" } },
+    { "std": "だめ", "arti": "tidak boleh / jangan", "lv": "N5", "d": { "kansai": "あかん", "hiroshima": "いけん" } },
+    { "std": "おいしい", "arti": "enak", "lv": "N5", "d": { "hakata": "うまか", "nagoya": "うみゃあ", "okinawa": "まーさん" } },
+    { "std": "かわいい", "arti": "imut", "lv": "N5", "d": { "hakata": "むぞらしか", "tohoku": "めんこい" } },
+    { "std": "美しい", "arti": "indah / cantik", "lv": "N4", "d": { "okinawa": "ちゅらさん" } },
+    { "std": "疲れた", "arti": "lelah", "lv": "N4", "d": { "kansai": "しんどい", "nagoya": "えらい", "hiroshima": "たいぎい", "tohoku": "こわい" } },
+    { "std": "面白い", "arti": "lucu / menarik", "lv": "N4", "d": { "kansai": "おもろい" } },
+    { "std": "ばか", "arti": "bodoh", "lv": "N4", "d": { "kansai": "あほ", "nagoya": "たわけ" } },
+    { "std": "〜だ", "arti": "adalah (akhiran kalimat)", "lv": "N5", "d": { "kansai": "〜や", "hakata": "〜ばい / 〜たい", "nagoya": "〜だがね", "hiroshima": "〜じゃ" } },
+    { "std": "〜から", "arti": "karena / jadi", "lv": "N5", "d": { "kansai": "〜さかい", "hakata": "〜けん", "hiroshima": "〜じゃけえ" } },
+    { "std": "〜ない（行かない）", "arti": "tidak (bentuk negatif)", "lv": "N4", "d": { "kansai": "〜へん（行かへん）", "hakata": "〜ん（行かん）", "hiroshima": "〜ん（行かん）" } },
+    { "std": "〜ている（食べている）", "arti": "sedang (berlangsung)", "lv": "N4", "d": { "hakata": "〜よる（食べよる）", "hiroshima": "〜よる（食べよる）" } },
+    { "std": "そうだ", "arti": "benar / iya", "lv": "N5", "d": { "kansai": "せや", "tohoku": "んだ", "hakata": "そうたい", "hiroshima": "そうじゃ" } },
+    { "std": "違う", "arti": "beda / bukan", "lv": "N5", "d": { "kansai": "ちゃう" } },
+    { "std": "捨てる", "arti": "membuang", "lv": "N4", "d": { "kansai": "ほかす", "tohoku": "なげる" } },
+    { "std": "好き", "arti": "suka", "lv": "N5", "d": { "hakata": "好いとう（すいとう）" } },
+    { "std": "あなた", "arti": "kamu", "lv": "N5", "d": { "kansai": "自分（じぶん）", "nagoya": "おみゃあ", "okinawa": "やー" } },
+    { "std": "どこへ行くの？", "arti": "mau ke mana?", "lv": "N4", "d": { "tohoku": "どさ？" } },
+    { "std": "お風呂へ（行く）", "arti": "(pergi) ke pemandian", "lv": "N4", "d": { "tohoku": "ゆさ" } },
+    { "std": "何をしているの？", "arti": "sedang apa?", "lv": "N4", "d": { "kansai": "なにしてんねん？", "hakata": "なんしよっと？", "hiroshima": "なにしよるん？" } },
+    { "std": "なんとかなる", "arti": "pasti ada jalan", "lv": "N3", "d": { "okinawa": "なんくるないさー" } }
+  ]
+}
