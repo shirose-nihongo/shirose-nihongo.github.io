@@ -40,7 +40,7 @@ Bottom-left: a tavern game hall: round tables with stools, a bar counter at the 
 Bottom-right: a mystic temple room: a glowing magic circle in the center of the floor, an altar at the top with candles, hanging lanterns, stone floor.
 ```
 
-## Render 4 — NPC, satu lembar (`npc-sheet.png`, 2:1)
+## Render 4 — DIBATALKAN: NPC dibuat dari sistem karakter SVG di repo, tidak dirender (prompt di bawah diabaikan)
 
 ```
 A character sheet of eight different friendly chibi RPG townsfolk in a 4x2 grid, each full body, standing, facing the camera in a top-down RPG three-quarter view, same size and same flat 2D game art style (crisp vector-like shapes, solid flat colors, subtle shading), all on one perfectly flat solid pure green (#00ff00) background with generous green space between them, no shadows, no ground, no text. Top row: (1) a kind elderly king with short white beard, gold crown and red cape; (2) a cheerful tailor woman with a measuring tape around her neck; (3) a strong blacksmith man in a leather apron with a small hammer; (4) a calm bookkeeper with round spectacles and a long green robe holding books. Bottom row: (5) a stylish hairdresser with comb and scissors and a lavender apron; (6) a kind teacher in a blue academic robe with a wooden pointer; (7) a jolly tavern cook with a white hat and a big ladle; (8) a mystic priestess in a purple hooded robe holding a glowing orb.
