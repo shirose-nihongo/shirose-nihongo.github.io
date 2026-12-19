@@ -24,6 +24,8 @@ ok(await pg.locator(".du-card.kunci").count() === 5, "bos ke-2..6 terkunci");
 const v = await (await fetch(B + "data/kosakata-n5.json")).json();
 await pg.evaluate(() => { const l = window.__m.LAWAN.find(x => x.id === "slime"); l.wait = 1e6; });
 await pg.evaluate(() => DU.mulai("slime"));
+await pg.waitForSelector(".du-opt");
+await pg.screenshot({ path: "/tmp/duel-mulai.png" });
 for (let i = 0; i < 12; i++) {
   await pg.waitForSelector(".du-opt:not([disabled]), .du-end", { timeout: 4000 }).catch(() => {});
   if (await pg.locator(".du-end").count()) break;

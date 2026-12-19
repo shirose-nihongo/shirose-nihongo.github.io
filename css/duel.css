@@ -17,7 +17,7 @@
 .du-bar span{position:absolute;inset:0;direction:ltr;color:#fff;font-size:.7rem;font-weight:800;line-height:18px;padding:0 8px;text-shadow:0 1px 2px #000}
 .du-bar.l span{text-align:right}
 .du-fighter{position:absolute;bottom:6%;width:26%;transition:transform .25s;z-index:2}
-.du-fighter.p{left:12%}.du-fighter.l{right:12%}
+.du-fighter.p{left:14%;width:17%}.du-fighter.l{right:12%}
 .du-av svg{width:100%;height:auto;display:block;overflow:visible}
 .du-fighter.l img{width:100%;height:auto;display:block;max-height:60%;margin-left:auto}
 .du-fighter.p,.du-fighter.l{animation:du-idle 1.6s ease-in-out infinite}
@@ -31,7 +31,7 @@
 @keyframes du-hit{0%,100%{filter:none}20%{filter:brightness(2.2) saturate(0);transform:translateX(-6%)}40%{transform:translateX(5%)}60%{transform:translateX(-3%);filter:none}}
 .du-fighter.menang{animation:du-win .7s ease-in-out infinite}
 @keyframes du-win{50%{transform:translateY(-14%)}}
-.du-fighter.kalah{animation:none;transform:rotate(-14deg) translateY(10%);opacity:.55;filter:grayscale(.8)}
+.du-fighter.kalah{animation:none;transform:rotate(-14deg) translateY(10%)}
 .du-fx{position:absolute;inset:0;pointer-events:none;z-index:4}
 .du-dmg{position:absolute;top:30%;font-size:2rem;font-weight:900;color:#fff;-webkit-text-stroke:2px #c22;animation:du-up .9s ease-out forwards}
 .du-dmg.kanan{right:22%}.du-dmg.kiri{left:22%}
