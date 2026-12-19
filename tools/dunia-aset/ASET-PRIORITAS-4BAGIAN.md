@@ -23,3 +23,23 @@ Use the uploaded image as the exact reference map. Redraw ONLY the [AREA] part o
 
 Jika sambungan terlihat: ulangi bagian itu dengan tambahan "Match the reference exactly like tracing paper."
 Setelah dikirim: saya sambung dengan blend di area tumpang tindih, simpan webp.
+
+## Tambahan: pelabuhan, pulau SSW, arena, bos
+
+- Pelabuhan dan arena: sama persis, 4 bagian (templat di atas). Referensi arena: `assets/dunia/arena-bos.webp`.
+- Pulau SSW: 20 pulau x 4 bagian = 80 render, terlalu boros. Cukup SATU render HD per pulau (20), memakai gambar pulau itu sebagai referensi.
+- Bos: satu render HD per bos (6), memakai lembar bos sebagai referensi.
+
+### Pulau (1 render per pulau, 3:2)
+Upload gambar pulaunya + tempel:
+```
+Use the uploaded image as the exact reference. Redraw this single island at much higher resolution and with finer detail (crisper outlines, richer textures, clearer small objects), keeping the exact same layout, positions, shapes, colors, art style and flat top-down view. Do not add, remove or move any building, dock, path or tree. Keep the dock, the path and the main hall door in the same places. No text, no letters, no watermark, no characters. Output only this island, 3:2 landscape.
+```
+
+### Bos (1 render per bos, persegi, latar hijau)
+Upload lembar bos + tempel (ganti [BOS]: the green slime king with a crown / the mossy stone golem / the red oni with a spiked club / the tengu with black wings and a fan / the blue dragon with a pearl / the shadow samurai with a glowing purple sword):
+```
+Use the uploaded character sheet as the exact reference. Redraw ONLY [BOS] at much higher resolution and with finer detail (crisp outline, richer shading and texture), keeping the exact same design, pose, proportions, colors and flat 2D game art style. Full body, centered, on a perfectly flat solid pure green (#00ff00) background, no shadow, no ground, no text. For the slime: opaque solid body, thick dark outline, no translucency. Square 1:1.
+```
+
+Total render HD: kerajaan 4 + desa 4 + pelabuhan 4 + arena 4 + pulau 20 + bos 6 = 42.
