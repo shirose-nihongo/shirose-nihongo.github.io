@@ -70,17 +70,27 @@ button.dk-cap{cursor:pointer;} button.dk-cap:active{border-color:var(--pink);}
 .cr-bar .btn{min-height:0; padding:8px 14px; font-size:15px;}
 
 /* ---- Peta Wisata (.pt-) ---- */
-.pt-svg{width:100%; max-width:380px; display:block; margin:8px auto; background:linear-gradient(160deg,var(--navy-4,#0d1024),var(--navy)); border:1px solid var(--border); border-radius:16px;}
-.pt-pulau{fill:var(--navy-3,#2a3270); stroke:var(--border); stroke-width:1.5;} .pt-gar{stroke:var(--border); stroke-dasharray:3 3; fill:none;}
-.pt-kota{cursor:pointer;} .pt-kota circle{fill:var(--pink); transition:r .15s;} .pt-kota .pt-hit{fill:transparent;}
-.pt-kota text{fill:var(--white); font-size:10px; font-weight:700; paint-order:stroke; stroke:var(--navy); stroke-width:3px;}
-.pt-kota.plan circle:not(.pt-hit){fill:#2ecc71;} .pt-kota.on circle:not(.pt-hit){r:8; stroke:#fff; stroke-width:2;}
+.pt-chips{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0;}
+.pt-chips button{background:var(--navy-2); color:var(--white); border:1px solid var(--border); border-radius:999px; padding:6px 14px; font-weight:700; cursor:pointer; font-size:14px;}
+.pt-chips button.on{background:var(--pink); border-color:var(--pink);}
+.pt-svg{width:100%; display:block; border-radius:16px; border:1px solid var(--border); background:#a8d4e6; touch-action:manipulation; aspect-ratio:.9;}
+.pt-air{fill:#a8d4e6;}
+.pt-pref{fill:#bfe3a8; stroke:#6f9a5d; stroke-width:1.1; vector-effect:non-scaling-stroke; cursor:pointer; transition:fill .2s, opacity .3s;}
+.pt-pref:hover{fill:#a9d68e;} .pt-pref.aktif{fill:#cfeab9;} .pt-pref.redup{opacity:.5;}
+.pt-wl{cursor:pointer;} .pt-wl text{fill:#17301a; font-weight:800; text-anchor:middle; paint-order:stroke; stroke:#fff; stroke-width:4px; stroke-linejoin:round;}
+.pt-wl circle{fill:#d9534f; stroke:#fff; stroke-width:3;} .pt-wl text.n{fill:#fff; stroke:none; font-weight:700;}
+.pt-pn,.pt-sn{fill:#2b4a2a; text-anchor:middle; paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round; pointer-events:none; font-weight:600; opacity:.85;}
+.pt-sn{text-anchor:start; fill:#1b1b1b; font-weight:700; opacity:1;}
+.pt-pin{cursor:pointer; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));} .pt-pin.on{filter:drop-shadow(0 0 3px #fff);}
 .pt-info,.pt-plan{background:var(--navy-2); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:12px;}
-.pt-kosong{color:var(--gray); font-size:14px;} .pt-info h3,.pt-plan h3{margin:0 0 6px;} .pt-info h3 small{color:var(--gray); font-weight:400; font-size:13px;}
-.pt-info ul{margin:6px 0 10px; padding-left:20px; line-height:1.6;} .pt-musim{color:var(--gray); font-size:13.5px; margin:4px 0;}
-.pt-kata{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
-.pt-kata button{background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:999px; padding:5px 12px; cursor:pointer; font-size:14px;}
-.pt-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);} .pt-row b{flex:1 1 120px;}
+.pt-kosong{color:var(--gray); font-size:14px;} .pt-info h3,.pt-plan h3{margin:0 0 6px; line-height:1.4;}
+.pt-foto{width:100%; max-height:240px; object-fit:cover; border-radius:12px; margin-bottom:8px;}
+.pt-kat{display:inline-block; color:#fff; font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; margin-bottom:6px;}
+.pt-tips{color:var(--gray); font-size:14px;} .pt-aksi{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px;} .pt-aksi .btn{min-height:0; padding:9px 14px; font-size:15px; text-decoration:none;}
+.pt-daftar{display:flex; flex-direction:column; gap:6px; margin-top:8px;}
+.pt-daftar button{display:flex; align-items:center; gap:8px; text-align:left; background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:12px; padding:9px 12px; cursor:pointer;}
+.pt-daftar i{width:10px; height:10px; border-radius:50%; flex:none;} .pt-daftar small{margin-left:auto; color:var(--gray);}
+.pt-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);} .pt-row b{flex:1 1 140px;}
 .pt-row label{font-size:12px; color:var(--gray); display:flex; align-items:center; gap:4px;} .pt-row input{width:72px; background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:8px; padding:4px 6px;}
 .pt-row button,.pt-ctl button{background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:8px; padding:4px 9px; cursor:pointer;}
 .pt-total{margin-top:10px; font-size:15px;}

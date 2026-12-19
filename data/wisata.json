@@ -1,73 +1,875 @@
-{"catatan":"Deskripsi disusun sendiri dari pengetahuan umum (bukan salinan ulasan Google). Tombol 'Buka di Google Maps' membuka pencarian Google Maps — ulasan, foto, dan jam buka dibaca di sana. Koordinat x,y (persen pada gambar peta) diisi setelah peta dirender.",
-"wilayah":[
-{"id":"hokkaido","nama":"Hokkaido","jp":"北海道","ringkas":"Pulau utara: musim dingin bersalju, musim panas sejuk, ladang bunga, dan makanan laut.","spot":[
- {"id":"sapporo-odori","nama":"Taman Odori, Sapporo","jp":"大通公園","kat":"kota","ket":"Taman memanjang di tengah Sapporo. Februari: Festival Salju; musim panas: festival bir.","tips":"Dekat stasiun subway Odori.","cari":"Odori Park Sapporo"},
- {"id":"otaru","nama":"Kanal Otaru","jp":"小樽運河","kat":"kota","ket":"Kanal tua dengan gudang bata dan lampu gas; indah saat senja.","tips":"Sekitar 30–40 menit naik kereta dari Sapporo.","cari":"Otaru Canal"},
- {"id":"hakodate","nama":"Pemandangan malam Gunung Hakodate","jp":"函館山夜景","kat":"alam","ket":"Pemandangan kota di antara dua teluk, terkenal sebagai salah satu pemandangan malam terbaik Jepang.","tips":"Naik ropeway menjelang matahari terbenam.","cari":"Mount Hakodate Observation Deck"},
- {"id":"furano","nama":"Ladang lavender Furano/Biei","jp":"富良野・美瑛","kat":"alam","ket":"Hamparan ladang bunga dan perbukitan; puncak lavender sekitar Juli.","tips":"Lebih mudah dijelajahi dengan mobil sewaan.","cari":"Farm Tomita Furano"},
- {"id":"noboribetsu","nama":"Onsen Noboribetsu","jp":"登別温泉","kat":"onsen","ket":"Kawasan pemandian air panas dengan lembah belerang \"Jigokudani\".","tips":"Cek aturan tato di tiap pemandian.","cari":"Noboribetsu Jigokudani"},
- {"id":"shiretoko","nama":"Taman Nasional Shiretoko","jp":"知床","kat":"alam","ket":"Semenanjung liar yang diakui UNESCO; terkenal dengan beruang cokelat dan hamparan es laut di musim dingin.","tips":"Ikuti aturan keselamatan satwa liar.","cari":"Shiretoko National Park"}]},
-{"id":"tohoku","nama":"Tohoku","jp":"東北","ringkas":"Jepang timur laut: festival musim panas, onsen di pegunungan, kastel, dan pemandangan salju.","spot":[
- {"id":"matsushima","nama":"Teluk Matsushima","jp":"松島","kat":"alam","ket":"Teluk dengan sekitar dua ratus pulau kecil berpohon pinus; salah satu \"tiga pemandangan terindah Jepang\".","tips":"Dekat Sendai, bisa pulang-pergi sehari.","cari":"Matsushima Bay"},
- {"id":"chusonji","nama":"Kuil Chusonji, Hiraizumi","jp":"中尊寺","kat":"kuil","ket":"Kuil bersejarah dengan Aula Emas (Konjikido); bagian dari situs warisan dunia Hiraizumi.","tips":"Siapkan waktu setengah hari.","cari":"Chusonji Hiraizumi"},
- {"id":"hirosaki","nama":"Kastel Hirosaki","jp":"弘前城","kat":"kastel","ket":"Kastel kecil dikelilingi parit; terkenal dengan sakura awal-pertengahan musim semi.","tips":"Sakura di sini mekar lebih lambat daripada Tokyo.","cari":"Hirosaki Castle"},
- {"id":"nebuta","nama":"Festival Nebuta, Aomori","jp":"ねぶた祭","kat":"festival","ket":"Parade lentera raksasa berbentuk pahlawan dan makhluk mitos, awal Agustus.","tips":"Penginapan penuh jauh hari.","cari":"Aomori Nebuta Museum Warasse"},
- {"id":"ginzan","nama":"Ginzan Onsen","jp":"銀山温泉","kat":"onsen","ket":"Desa onsen bergaya Taisho dengan penginapan kayu tepi sungai, sangat indah saat bersalju.","tips":"Ramai di sore hari; menginap di sana lebih tenang.","cari":"Ginzan Onsen"},
- {"id":"kakunodate","nama":"Distrik samurai Kakunodate","jp":"角館","kat":"kota","ket":"Jalan rumah samurai lama dengan pohon sakura menjuntai (shidare-zakura) di sepanjang jalan.","tips":"Musim semi dan musim gugur terbaik.","cari":"Kakunodate Samurai District"}]},
-{"id":"kanto","nama":"Kanto","jp":"関東","ringkas":"Kawasan Tokyo dan sekitarnya: kota besar, kuil tua, pantai Kamakura, gunung dan onsen Hakone.","spot":[
- {"id":"sensoji","nama":"Kuil Sensoji, Asakusa","jp":"浅草寺","kat":"kuil","ket":"Kuil tertua di Tokyo, dengan gerbang lentera merah Kaminarimon dan jalan toko Nakamise.","tips":"Pagi hari lebih sepi.","cari":"Senso-ji Temple Asakusa"},
- {"id":"shibuya","nama":"Perempatan Shibuya","jp":"渋谷スクランブル交差点","kat":"kota","ket":"Perempatan yang dilalui ribuan orang tiap kali lampu hijau; ikon wajah Tokyo modern.","tips":"Lihat dari lantai atas Shibuya Sky atau kafe sekitar.","cari":"Shibuya Crossing"},
- {"id":"meiji","nama":"Kuil Meiji Jingu","jp":"明治神宮","kat":"kuil","ket":"Kuil di tengah hutan kota dekat Harajuku, didedikasikan untuk Kaisar Meiji.","tips":"Jalan ke kuil teduh dan tenang.","cari":"Meiji Jingu"},
- {"id":"skytree","nama":"Tokyo Skytree","jp":"東京スカイツリー","kat":"kota","ket":"Menara penyiar tertinggi di Jepang dengan dek pemandangan dan pusat belanja di kakinya.","tips":"Beli tiket daring untuk menghindari antrean.","cari":"Tokyo Skytree"},
- {"id":"disney","nama":"Tokyo Disney Resort","jp":"東京ディズニーリゾート","kat":"hiburan","ket":"Dua taman hiburan di Chiba: Disneyland dan DisneySea.","tips":"Hari kerja biasanya lebih sepi.","cari":"Tokyo Disney Resort"},
- {"id":"kamakura-daibutsu","nama":"Patung Buddha Besar, Kamakura","jp":"鎌倉大仏(高徳院)","kat":"kuil","ket":"Patung Buddha perunggu setinggi sekitar 11 meter di kuil Kotokuin, simbol kota Kamakura.","tips":"Naik kereta Enoden dari Kamakura ke Hase.","cari":"Kotoku-in Great Buddha Kamakura"},
- {"id":"tsurugaoka","nama":"Tsurugaoka Hachimangu","jp":"鶴岡八幡宮","kat":"kuil","ket":"Kuil utama Kamakura, di ujung jalan lurus Wakamiya Oji dari pantai.","tips":"Gabungkan dengan jalan-jalan di Komachi-dori.","cari":"Tsurugaoka Hachimangu"},
- {"id":"enoshima","nama":"Pulau Enoshima","jp":"江の島","kat":"alam","ket":"Pulau kecil tersambung jembatan dari pantai Shonan; kuil, gua, dan pemandangan Gunung Fuji pada hari cerah.","tips":"Cocok disambung dengan Kamakura sehari penuh.","cari":"Enoshima Island"},
- {"id":"yokohama","nama":"Minato Mirai & Chinatown Yokohama","jp":"横浜みなとみらい・中華街","kat":"kota","ket":"Kawasan pelabuhan modern dengan kincir raksasa dan pecinan terbesar di Jepang.","tips":"Dekat; sekitar 30 menit dari Tokyo.","cari":"Yokohama Chinatown"},
- {"id":"hakone","nama":"Hakone","jp":"箱根","kat":"onsen","ket":"Daerah pegunungan dengan onsen, Danau Ashi, dan lembah vulkanik Owakudani; Gunung Fuji tampak pada hari cerah.","tips":"Jalur wisata Hakone Free Pass memudahkan perpindahan.","cari":"Hakone Owakudani"},
- {"id":"nikko","nama":"Nikko Toshogu","jp":"日光東照宮","kat":"kuil","ket":"Kuil megah penuh ukiran untuk Tokugawa Ieyasu; terkenal dengan ukiran \"tiga monyet bijak\".","tips":"Daun merah musim gugur sangat populer.","cari":"Nikko Toshogu"}]},
-{"id":"chubu","nama":"Chubu","jp":"中部","ringkas":"Jepang tengah: Gunung Fuji, Alpen Jepang, desa tradisional, dan kota kastel.","spot":[
- {"id":"fuji","nama":"Gunung Fuji & Danau Kawaguchiko","jp":"富士山・河口湖","kat":"alam","ket":"Gunung tertinggi Jepang (3.776 m). Danau Kawaguchiko adalah titik pandang favorit.","tips":"Pendakian resmi hanya sekitar Juli–awal September.","cari":"Lake Kawaguchiko"},
- {"id":"takayama","nama":"Kota tua Takayama","jp":"高山","kat":"kota","ket":"Jalan toko dan rumah kayu era Edo, pasar pagi, dan sake lokal.","tips":"Sering digabung dengan Shirakawa-go.","cari":"Takayama Old Town Sanmachi Suji"},
- {"id":"shirakawago","nama":"Shirakawa-go","jp":"白川郷","kat":"budaya","ket":"Desa dengan rumah beratap jerami curam (gassho-zukuri), warisan dunia UNESCO; indah saat bersalju.","tips":"Ada bus langsung dari Takayama dan Kanazawa.","cari":"Shirakawa-go"},
- {"id":"kenrokuen","nama":"Taman Kenrokuen, Kanazawa","jp":"兼六園","kat":"alam","ket":"Salah satu \"tiga taman terindah Jepang\"; pohon pinus disangga tali di musim dingin (yukitsuri).","tips":"Dekat Kastel Kanazawa dan distrik Higashi Chaya.","cari":"Kenrokuen Garden"},
- {"id":"matsumoto","nama":"Kastel Matsumoto","jp":"松本城","kat":"kastel","ket":"Kastel asli berwarna hitam, salah satu yang tertua di Jepang, dengan latar Alpen.","tips":"Sekitar 2,5–3 jam dari Tokyo dengan kereta ekspres.","cari":"Matsumoto Castle"},
- {"id":"nagoya-castle","nama":"Kastel Nagoya","jp":"名古屋城","kat":"kastel","ket":"Kastel dengan ikan emas (shachihoko) di atapnya, pusat kota Nagoya.","tips":"Coba makanan khas Nagoya: misokatsu, hitsumabushi.","cari":"Nagoya Castle"},
- {"id":"kamikochi","nama":"Kamikochi","jp":"上高地","kat":"alam","ket":"Lembah pegunungan dengan sungai jernih; hanya dapat dikunjungi sekitar pertengahan April sampai November.","tips":"Kendaraan pribadi dibatasi; naik bus.","cari":"Kamikochi"}]},
-{"id":"kansai","nama":"Kansai","jp":"関西","ringkas":"Kyoto, Osaka, Nara, dan Kobe: pusat budaya tradisional dan makanan.","spot":[
- {"id":"fushimi","nama":"Fushimi Inari Taisha","jp":"伏見稲荷大社","kat":"kuil","ket":"Ribuan gerbang torii merah yang menanjak di lereng gunung; kuil rubah (kitsune).","tips":"Berangkat pagi atau malam untuk menghindari keramaian.","cari":"Fushimi Inari Taisha"},
- {"id":"kinkakuji","nama":"Kinkakuji (Paviliun Emas)","jp":"金閣寺","kat":"kuil","ket":"Paviliun berlapis emas yang terpantul di kolam.","tips":"Kunjungan sekitar 30–45 menit.","cari":"Kinkaku-ji"},
- {"id":"kiyomizu","nama":"Kiyomizudera","jp":"清水寺","kat":"kuil","ket":"Kuil dengan panggung kayu besar menghadap kota Kyoto, warisan dunia.","tips":"Ramai; datang sebelum jam buka lebar.","cari":"Kiyomizu-dera"},
- {"id":"arashiyama","nama":"Hutan bambu Arashiyama","jp":"嵐山竹林","kat":"alam","ket":"Lorong bambu tinggi di barat Kyoto; dekat jembatan Togetsukyo.","tips":"Pagi lebih sepi dan cahayanya bagus.","cari":"Arashiyama Bamboo Grove"},
- {"id":"osaka-castle","nama":"Kastel Osaka","jp":"大阪城","kat":"kastel","ket":"Kastel besar dengan taman luas, simbol kota Osaka.","tips":"Taman sekelilingnya populer untuk sakura.","cari":"Osaka Castle"},
- {"id":"dotonbori","nama":"Dotonbori","jp":"道頓堀","kat":"kuliner","ket":"Jalan tepi kanal dengan papan neon dan makanan jalanan: takoyaki, okonomiyaki.","tips":"Paling hidup saat malam.","cari":"Dotonbori"},
- {"id":"usj","nama":"Universal Studios Japan","jp":"ユニバーサル・スタジオ・ジャパン","kat":"hiburan","ket":"Taman hiburan di Osaka dengan area bertema film dan permainan.","tips":"Pertimbangkan tiket ekspres di hari ramai.","cari":"Universal Studios Japan"},
- {"id":"nara","nama":"Todaiji & rusa Nara","jp":"東大寺・奈良公園","kat":"kuil","ket":"Todaiji menyimpan Buddha raksasa; di Taman Nara, ratusan rusa berkeliaran bebas.","tips":"Beli biskuit rusa resmi; hati-hati, rusa bisa menyundul.","cari":"Todai-ji Nara"},
- {"id":"himeji","nama":"Kastel Himeji","jp":"姫路城","kat":"kastel","ket":"Kastel putih \"Bangau Putih\", salah satu kastel asli terbaik dan warisan dunia.","tips":"Kunjungi saat sakura jika sempat.","cari":"Himeji Castle"},
- {"id":"koyasan","nama":"Koyasan","jp":"高野山","kat":"kuil","ket":"Pusat Buddhisme Shingon di pegunungan; bisa menginap di kuil (shukubo) dan berjalan di pemakaman Okunoin.","tips":"Pesan penginapan kuil jauh-jauh hari.","cari":"Koyasan Okunoin"}]},
-{"id":"chugoku-shikoku","nama":"Chugoku & Shikoku","jp":"中国・四国","ringkas":"Jepang barat dan pulau Shikoku: kuil di laut, bukit pasir, pulau seni, dan ziarah.","spot":[
- {"id":"hiroshima-peace","nama":"Taman Peringatan Perdamaian, Hiroshima","jp":"平和記念公園","kat":"budaya","ket":"Taman dan museum untuk mengenang bom atom 1945, dengan Kubah Genbaku.","tips":"Sisihkan waktu yang tenang untuk museum.","cari":"Hiroshima Peace Memorial Park"},
- {"id":"miyajima","nama":"Itsukushima & torii terapung, Miyajima","jp":"厳島神社","kat":"kuil","ket":"Gerbang torii yang tampak mengambang saat air pasang; pulau dengan rusa dan momiji manju.","tips":"Cek jadwal pasang untuk foto terbaik.","cari":"Itsukushima Shrine"},
- {"id":"izumo","nama":"Izumo Taisha","jp":"出雲大社","kat":"kuil","ket":"Salah satu kuil tertua, terkenal sebagai tempat dewa-dewa berkumpul dan berdoa untuk jodoh.","tips":"Terkenal dengan tali shimenawa raksasa.","cari":"Izumo Taisha"},
- {"id":"tottori","nama":"Bukit pasir Tottori","jp":"鳥取砂丘","kat":"alam","ket":"Bukit pasir terbesar di Jepang menghadap Laut Jepang.","tips":"Siapkan alas kaki nyaman.","cari":"Tottori Sand Dunes"},
- {"id":"kurashiki","nama":"Kurashiki Bikan","jp":"倉敷美観地区","kat":"kota","ket":"Kawasan kanal dengan rumah tradisional putih-hitam; pusat denim Jepang di dekatnya.","tips":"Gabungkan dengan Taman Korakuen di Okayama.","cari":"Kurashiki Bikan Historical Quarter"},
- {"id":"dogo","nama":"Dogo Onsen, Matsuyama","jp":"道後温泉","kat":"onsen","ket":"Salah satu onsen tertua Jepang dengan bangunan utama bergaya Meiji.","tips":"Bangunan utamanya sering direnovasi; cek bagian yang dibuka.","cari":"Dogo Onsen Honkan"},
- {"id":"naoshima","nama":"Pulau seni Naoshima","jp":"直島","kat":"budaya","ket":"Pulau di Laut Pedalaman dengan museum seni dan karya seni di ruang terbuka.","tips":"Naik feri dari Takamatsu atau Uno.","cari":"Naoshima Benesse House"},
- {"id":"awaodori","nama":"Awa Odori, Tokushima","jp":"阿波おどり","kat":"festival","ket":"Festival tari jalanan pertengahan Agustus, dengan teriakan khas \"yatto sa\".","tips":"Penonton boleh ikut menari di sesi tertentu.","cari":"Awa Odori Kaikan Tokushima"}]},
-{"id":"kyushu","nama":"Kyushu","jp":"九州","ringkas":"Pulau selatan: onsen dan kawah, kuil kuno, ramen, dan hutan Yakushima.","spot":[
- {"id":"hakata","nama":"Ramen Hakata & Yatai Fukuoka","jp":"博多ラーメン・屋台","kat":"kuliner","ket":"Ramen kuah tonkotsu dan warung tenda (yatai) tepi sungai pada malam hari.","tips":"Yatai buka sore hingga malam.","cari":"Nakasu Yatai Fukuoka"},
- {"id":"dazaifu","nama":"Dazaifu Tenmangu","jp":"太宰府天満宮","kat":"kuil","ket":"Kuil untuk dewa pelajar; banyak pelajar berdoa untuk ujian di sini.","tips":"Coba umegae mochi di jalan menuju kuil.","cari":"Dazaifu Tenmangu"},
- {"id":"nagasaki","nama":"Nagasaki Peace Park & Glover Garden","jp":"長崎平和公園","kat":"budaya","ket":"Taman peringatan bom atom 1945 dan kawasan rumah gaya Barat dari masa pembukaan pelabuhan.","tips":"Trem kota memudahkan berkeliling.","cari":"Nagasaki Peace Park"},
- {"id":"kumamoto","nama":"Kastel Kumamoto","jp":"熊本城","kat":"kastel","ket":"Kastel besar yang rusak gempa 2016 dan terus dipulihkan.","tips":"Cek area yang dibuka sebelum berkunjung.","cari":"Kumamoto Castle"},
- {"id":"aso","nama":"Gunung Aso","jp":"阿蘇山","kat":"alam","ket":"Kaldera vulkanik terbesar di Jepang; kawah aktif dan padang rumput luas.","tips":"Akses kawah bisa ditutup bila aktivitas vulkanik naik.","cari":"Mount Aso"},
- {"id":"beppu","nama":"Beppu & Yufuin","jp":"別府・湯布院","kat":"onsen","ket":"Kota onsen dengan \"neraka\" (jigoku) berwarna-warni; Yufuin lebih tenang dengan danau dan toko kerajinan.","tips":"Coba mandi pasir panas di Beppu.","cari":"Beppu Jigoku Meguri"},
- {"id":"sakurajima","nama":"Sakurajima, Kagoshima","jp":"桜島","kat":"alam","ket":"Gunung berapi aktif di teluk Kagoshima yang sering mengeluarkan abu.","tips":"Feri singkat dari pusat kota Kagoshima.","cari":"Sakurajima"},
- {"id":"yakushima","nama":"Yakushima","jp":"屋久島","kat":"alam","ket":"Pulau hutan lebat warisan dunia dengan pohon sugi berusia ribuan tahun, termasuk Jomon Sugi.","tips":"Hujan sangat sering; bawa jas hujan.","cari":"Yakushima Jomon Sugi"}]},
-{"id":"okinawa","nama":"Okinawa","jp":"沖縄","ringkas":"Kepulauan tropis di selatan: pantai, budaya Ryukyu, dan makanan khas.","spot":[
- {"id":"churaumi","nama":"Akuarium Churaumi","jp":"美ら海水族館","kat":"hiburan","ket":"Akuarium besar dengan bak raksasa berisi hiu paus.","tips":"Ada di utara pulau utama; sewa mobil memudahkan.","cari":"Okinawa Churaumi Aquarium"},
- {"id":"shuri","nama":"Kastel Shuri","jp":"首里城","kat":"kastel","ket":"Istana kerajaan Ryukyu; bangunan utama terbakar 2019 dan sedang dibangun kembali.","tips":"Cek area yang dibuka sebelum berkunjung.","cari":"Shuri Castle"},
- {"id":"kokusai","nama":"Jalan Kokusai-dori, Naha","jp":"国際通り","kat":"kuliner","ket":"Jalan utama Naha dengan toko oleh-oleh dan rumah makan Okinawa.","tips":"Coba soba Okinawa dan goya champuru.","cari":"Kokusai Street Naha"},
- {"id":"kerama","nama":"Kepulauan Kerama","jp":"慶良間諸島","kat":"alam","ket":"Pulau-pulau kecil dengan air laut sangat jernih, terkenal untuk snorkeling dan menyelam.","tips":"Naik feri dari Naha.","cari":"Kerama Islands"},
- {"id":"taketomi","nama":"Pulau Taketomi","jp":"竹富島","kat":"budaya","ket":"Desa dengan rumah beratap genteng merah dan jalan berpasir putih; dapat dikelilingi naik sepeda atau gerobak kerbau.","tips":"Dekat Pulau Ishigaki, naik feri.","cari":"Taketomi Island"},
- {"id":"manza","nama":"Tanjung Manzamo","jp":"万座毛","kat":"alam","ket":"Tebing karang dengan pemandangan laut luas di pantai barat Okinawa.","tips":"Terbaik saat matahari terbenam.","cari":"Cape Manzamo"}]}
-]}
+{
+ "catatan": "Deskripsi disusun sendiri dari pengetahuan umum (bukan salinan ulasan Google). Tombol 'Buka di Google Maps' membuka pencarian Google Maps — ulasan, foto, dan jam buka dibaca di sana. Koordinat x,y (persen pada gambar peta) diisi setelah peta dirender.",
+ "wilayah": [
+  {
+   "id": "hokkaido",
+   "nama": "Hokkaido",
+   "jp": "北海道",
+   "ringkas": "Pulau utara: musim dingin bersalju, musim panas sejuk, ladang bunga, dan makanan laut.",
+   "spot": [
+    {
+     "id": "sapporo-odori",
+     "nama": "Taman Odori, Sapporo",
+     "jp": "大通公園",
+     "kat": "kota",
+     "ket": "Taman memanjang di tengah Sapporo. Februari: Festival Salju; musim panas: festival bir.",
+     "tips": "Dekat stasiun subway Odori.",
+     "cari": "Odori Park Sapporo",
+     "ll": [
+      43.0605,
+      141.3545
+     ]
+    },
+    {
+     "id": "otaru",
+     "nama": "Kanal Otaru",
+     "jp": "小樽運河",
+     "kat": "kota",
+     "ket": "Kanal tua dengan gudang bata dan lampu gas; indah saat senja.",
+     "tips": "Sekitar 30–40 menit naik kereta dari Sapporo.",
+     "cari": "Otaru Canal",
+     "ll": [
+      43.1976,
+      141.0036
+     ]
+    },
+    {
+     "id": "hakodate",
+     "nama": "Pemandangan malam Gunung Hakodate",
+     "jp": "函館山夜景",
+     "kat": "alam",
+     "ket": "Pemandangan kota di antara dua teluk, terkenal sebagai salah satu pemandangan malam terbaik Jepang.",
+     "tips": "Naik ropeway menjelang matahari terbenam.",
+     "cari": "Mount Hakodate Observation Deck",
+     "ll": [
+      41.7595,
+      140.7048
+     ]
+    },
+    {
+     "id": "furano",
+     "nama": "Ladang lavender Furano/Biei",
+     "jp": "富良野・美瑛",
+     "kat": "alam",
+     "ket": "Hamparan ladang bunga dan perbukitan; puncak lavender sekitar Juli.",
+     "tips": "Lebih mudah dijelajahi dengan mobil sewaan.",
+     "cari": "Farm Tomita Furano",
+     "ll": [
+      43.3475,
+      142.4384
+     ]
+    },
+    {
+     "id": "noboribetsu",
+     "nama": "Onsen Noboribetsu",
+     "jp": "登別温泉",
+     "kat": "onsen",
+     "ket": "Kawasan pemandian air panas dengan lembah belerang \"Jigokudani\".",
+     "tips": "Cek aturan tato di tiap pemandian.",
+     "cari": "Noboribetsu Jigokudani",
+     "ll": [
+      42.4949,
+      141.1458
+     ]
+    },
+    {
+     "id": "shiretoko",
+     "nama": "Taman Nasional Shiretoko",
+     "jp": "知床",
+     "kat": "alam",
+     "ket": "Semenanjung liar yang diakui UNESCO; terkenal dengan beruang cokelat dan hamparan es laut di musim dingin.",
+     "tips": "Ikuti aturan keselamatan satwa liar.",
+     "cari": "Shiretoko National Park",
+     "ll": [
+      44.0742,
+      145.1237
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tohoku",
+   "nama": "Tohoku",
+   "jp": "東北",
+   "ringkas": "Jepang timur laut: festival musim panas, onsen di pegunungan, kastel, dan pemandangan salju.",
+   "spot": [
+    {
+     "id": "matsushima",
+     "nama": "Teluk Matsushima",
+     "jp": "松島",
+     "kat": "alam",
+     "ket": "Teluk dengan sekitar dua ratus pulau kecil berpohon pinus; salah satu \"tiga pemandangan terindah Jepang\".",
+     "tips": "Dekat Sendai, bisa pulang-pergi sehari.",
+     "cari": "Matsushima Bay",
+     "ll": [
+      38.3694,
+      141.0614
+     ]
+    },
+    {
+     "id": "chusonji",
+     "nama": "Kuil Chusonji, Hiraizumi",
+     "jp": "中尊寺",
+     "kat": "kuil",
+     "ket": "Kuil bersejarah dengan Aula Emas (Konjikido); bagian dari situs warisan dunia Hiraizumi.",
+     "tips": "Siapkan waktu setengah hari.",
+     "cari": "Chusonji Hiraizumi",
+     "ll": [
+      39.0,
+      141.1003
+     ]
+    },
+    {
+     "id": "hirosaki",
+     "nama": "Kastel Hirosaki",
+     "jp": "弘前城",
+     "kat": "kastel",
+     "ket": "Kastel kecil dikelilingi parit; terkenal dengan sakura awal-pertengahan musim semi.",
+     "tips": "Sakura di sini mekar lebih lambat daripada Tokyo.",
+     "cari": "Hirosaki Castle",
+     "ll": [
+      40.6077,
+      140.464
+     ]
+    },
+    {
+     "id": "nebuta",
+     "nama": "Festival Nebuta, Aomori",
+     "jp": "ねぶた祭",
+     "kat": "festival",
+     "ket": "Parade lentera raksasa berbentuk pahlawan dan makhluk mitos, awal Agustus.",
+     "tips": "Penginapan penuh jauh hari.",
+     "cari": "Aomori Nebuta Museum Warasse",
+     "ll": [
+      40.8245,
+      140.7403
+     ]
+    },
+    {
+     "id": "ginzan",
+     "nama": "Ginzan Onsen",
+     "jp": "銀山温泉",
+     "kat": "onsen",
+     "ket": "Desa onsen bergaya Taisho dengan penginapan kayu tepi sungai, sangat indah saat bersalju.",
+     "tips": "Ramai di sore hari; menginap di sana lebih tenang.",
+     "cari": "Ginzan Onsen",
+     "ll": [
+      38.5736,
+      140.5377
+     ]
+    },
+    {
+     "id": "kakunodate",
+     "nama": "Distrik samurai Kakunodate",
+     "jp": "角館",
+     "kat": "kota",
+     "ket": "Jalan rumah samurai lama dengan pohon sakura menjuntai (shidare-zakura) di sepanjang jalan.",
+     "tips": "Musim semi dan musim gugur terbaik.",
+     "cari": "Kakunodate Samurai District",
+     "ll": [
+      39.5976,
+      140.5636
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kanto",
+   "nama": "Kanto",
+   "jp": "関東",
+   "ringkas": "Kawasan Tokyo dan sekitarnya: kota besar, kuil tua, pantai Kamakura, gunung dan onsen Hakone.",
+   "spot": [
+    {
+     "id": "sensoji",
+     "nama": "Kuil Sensoji, Asakusa",
+     "jp": "浅草寺",
+     "kat": "kuil",
+     "ket": "Kuil tertua di Tokyo, dengan gerbang lentera merah Kaminarimon dan jalan toko Nakamise.",
+     "tips": "Pagi hari lebih sepi.",
+     "cari": "Senso-ji Temple Asakusa",
+     "ll": [
+      35.7148,
+      139.7967
+     ]
+    },
+    {
+     "id": "shibuya",
+     "nama": "Perempatan Shibuya",
+     "jp": "渋谷スクランブル交差点",
+     "kat": "kota",
+     "ket": "Perempatan yang dilalui ribuan orang tiap kali lampu hijau; ikon wajah Tokyo modern.",
+     "tips": "Lihat dari lantai atas Shibuya Sky atau kafe sekitar.",
+     "cari": "Shibuya Crossing",
+     "ll": [
+      35.6595,
+      139.7005
+     ]
+    },
+    {
+     "id": "meiji",
+     "nama": "Kuil Meiji Jingu",
+     "jp": "明治神宮",
+     "kat": "kuil",
+     "ket": "Kuil di tengah hutan kota dekat Harajuku, didedikasikan untuk Kaisar Meiji.",
+     "tips": "Jalan ke kuil teduh dan tenang.",
+     "cari": "Meiji Jingu",
+     "ll": [
+      35.6764,
+      139.6993
+     ]
+    },
+    {
+     "id": "skytree",
+     "nama": "Tokyo Skytree",
+     "jp": "東京スカイツリー",
+     "kat": "kota",
+     "ket": "Menara penyiar tertinggi di Jepang dengan dek pemandangan dan pusat belanja di kakinya.",
+     "tips": "Beli tiket daring untuk menghindari antrean.",
+     "cari": "Tokyo Skytree",
+     "ll": [
+      35.7101,
+      139.8107
+     ]
+    },
+    {
+     "id": "disney",
+     "nama": "Tokyo Disney Resort",
+     "jp": "東京ディズニーリゾート",
+     "kat": "hiburan",
+     "ket": "Dua taman hiburan di Chiba: Disneyland dan DisneySea.",
+     "tips": "Hari kerja biasanya lebih sepi.",
+     "cari": "Tokyo Disney Resort",
+     "ll": [
+      35.6329,
+      139.8804
+     ]
+    },
+    {
+     "id": "kamakura-daibutsu",
+     "nama": "Patung Buddha Besar, Kamakura",
+     "jp": "鎌倉大仏(高徳院)",
+     "kat": "kuil",
+     "ket": "Patung Buddha perunggu setinggi sekitar 11 meter di kuil Kotokuin, simbol kota Kamakura.",
+     "tips": "Naik kereta Enoden dari Kamakura ke Hase.",
+     "cari": "Kotoku-in Great Buddha Kamakura",
+     "ll": [
+      35.317,
+      139.5358
+     ]
+    },
+    {
+     "id": "tsurugaoka",
+     "nama": "Tsurugaoka Hachimangu",
+     "jp": "鶴岡八幡宮",
+     "kat": "kuil",
+     "ket": "Kuil utama Kamakura, di ujung jalan lurus Wakamiya Oji dari pantai.",
+     "tips": "Gabungkan dengan jalan-jalan di Komachi-dori.",
+     "cari": "Tsurugaoka Hachimangu",
+     "ll": [
+      35.3256,
+      139.5565
+     ]
+    },
+    {
+     "id": "enoshima",
+     "nama": "Pulau Enoshima",
+     "jp": "江の島",
+     "kat": "alam",
+     "ket": "Pulau kecil tersambung jembatan dari pantai Shonan; kuil, gua, dan pemandangan Gunung Fuji pada hari cerah.",
+     "tips": "Cocok disambung dengan Kamakura sehari penuh.",
+     "cari": "Enoshima Island",
+     "ll": [
+      35.2995,
+      139.4807
+     ]
+    },
+    {
+     "id": "yokohama",
+     "nama": "Minato Mirai & Chinatown Yokohama",
+     "jp": "横浜みなとみらい・中華街",
+     "kat": "kota",
+     "ket": "Kawasan pelabuhan modern dengan kincir raksasa dan pecinan terbesar di Jepang.",
+     "tips": "Dekat; sekitar 30 menit dari Tokyo.",
+     "cari": "Yokohama Chinatown",
+     "ll": [
+      35.4437,
+      139.638
+     ]
+    },
+    {
+     "id": "hakone",
+     "nama": "Hakone",
+     "jp": "箱根",
+     "kat": "onsen",
+     "ket": "Daerah pegunungan dengan onsen, Danau Ashi, dan lembah vulkanik Owakudani; Gunung Fuji tampak pada hari cerah.",
+     "tips": "Jalur wisata Hakone Free Pass memudahkan perpindahan.",
+     "cari": "Hakone Owakudani",
+     "ll": [
+      35.2324,
+      139.1069
+     ]
+    },
+    {
+     "id": "nikko",
+     "nama": "Nikko Toshogu",
+     "jp": "日光東照宮",
+     "kat": "kuil",
+     "ket": "Kuil megah penuh ukiran untuk Tokugawa Ieyasu; terkenal dengan ukiran \"tiga monyet bijak\".",
+     "tips": "Daun merah musim gugur sangat populer.",
+     "cari": "Nikko Toshogu",
+     "ll": [
+      36.7581,
+      139.5988
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chubu",
+   "nama": "Chubu",
+   "jp": "中部",
+   "ringkas": "Jepang tengah: Gunung Fuji, Alpen Jepang, desa tradisional, dan kota kastel.",
+   "spot": [
+    {
+     "id": "fuji",
+     "nama": "Gunung Fuji & Danau Kawaguchiko",
+     "jp": "富士山・河口湖",
+     "kat": "alam",
+     "ket": "Gunung tertinggi Jepang (3.776 m). Danau Kawaguchiko adalah titik pandang favorit.",
+     "tips": "Pendakian resmi hanya sekitar Juli–awal September.",
+     "cari": "Lake Kawaguchiko",
+     "ll": [
+      35.5155,
+      138.7637
+     ]
+    },
+    {
+     "id": "takayama",
+     "nama": "Kota tua Takayama",
+     "jp": "高山",
+     "kat": "kota",
+     "ket": "Jalan toko dan rumah kayu era Edo, pasar pagi, dan sake lokal.",
+     "tips": "Sering digabung dengan Shirakawa-go.",
+     "cari": "Takayama Old Town Sanmachi Suji",
+     "ll": [
+      36.1396,
+      137.2523
+     ]
+    },
+    {
+     "id": "shirakawago",
+     "nama": "Shirakawa-go",
+     "jp": "白川郷",
+     "kat": "budaya",
+     "ket": "Desa dengan rumah beratap jerami curam (gassho-zukuri), warisan dunia UNESCO; indah saat bersalju.",
+     "tips": "Ada bus langsung dari Takayama dan Kanazawa.",
+     "cari": "Shirakawa-go",
+     "ll": [
+      36.2574,
+      136.906
+     ]
+    },
+    {
+     "id": "kenrokuen",
+     "nama": "Taman Kenrokuen, Kanazawa",
+     "jp": "兼六園",
+     "kat": "alam",
+     "ket": "Salah satu \"tiga taman terindah Jepang\"; pohon pinus disangga tali di musim dingin (yukitsuri).",
+     "tips": "Dekat Kastel Kanazawa dan distrik Higashi Chaya.",
+     "cari": "Kenrokuen Garden",
+     "ll": [
+      36.5621,
+      136.6628
+     ]
+    },
+    {
+     "id": "matsumoto",
+     "nama": "Kastel Matsumoto",
+     "jp": "松本城",
+     "kat": "kastel",
+     "ket": "Kastel asli berwarna hitam, salah satu yang tertua di Jepang, dengan latar Alpen.",
+     "tips": "Sekitar 2,5–3 jam dari Tokyo dengan kereta ekspres.",
+     "cari": "Matsumoto Castle",
+     "ll": [
+      36.2386,
+      137.9689
+     ]
+    },
+    {
+     "id": "nagoya-castle",
+     "nama": "Kastel Nagoya",
+     "jp": "名古屋城",
+     "kat": "kastel",
+     "ket": "Kastel dengan ikan emas (shachihoko) di atapnya, pusat kota Nagoya.",
+     "tips": "Coba makanan khas Nagoya: misokatsu, hitsumabushi.",
+     "cari": "Nagoya Castle",
+     "ll": [
+      35.1856,
+      136.8993
+     ]
+    },
+    {
+     "id": "kamikochi",
+     "nama": "Kamikochi",
+     "jp": "上高地",
+     "kat": "alam",
+     "ket": "Lembah pegunungan dengan sungai jernih; hanya dapat dikunjungi sekitar pertengahan April sampai November.",
+     "tips": "Kendaraan pribadi dibatasi; naik bus.",
+     "cari": "Kamikochi",
+     "ll": [
+      36.248,
+      137.635
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kansai",
+   "nama": "Kansai",
+   "jp": "関西",
+   "ringkas": "Kyoto, Osaka, Nara, dan Kobe: pusat budaya tradisional dan makanan.",
+   "spot": [
+    {
+     "id": "fushimi",
+     "nama": "Fushimi Inari Taisha",
+     "jp": "伏見稲荷大社",
+     "kat": "kuil",
+     "ket": "Ribuan gerbang torii merah yang menanjak di lereng gunung; kuil rubah (kitsune).",
+     "tips": "Berangkat pagi atau malam untuk menghindari keramaian.",
+     "cari": "Fushimi Inari Taisha",
+     "ll": [
+      34.9671,
+      135.7727
+     ]
+    },
+    {
+     "id": "kinkakuji",
+     "nama": "Kinkakuji (Paviliun Emas)",
+     "jp": "金閣寺",
+     "kat": "kuil",
+     "ket": "Paviliun berlapis emas yang terpantul di kolam.",
+     "tips": "Kunjungan sekitar 30–45 menit.",
+     "cari": "Kinkaku-ji",
+     "ll": [
+      35.0394,
+      135.7292
+     ]
+    },
+    {
+     "id": "kiyomizu",
+     "nama": "Kiyomizudera",
+     "jp": "清水寺",
+     "kat": "kuil",
+     "ket": "Kuil dengan panggung kayu besar menghadap kota Kyoto, warisan dunia.",
+     "tips": "Ramai; datang sebelum jam buka lebar.",
+     "cari": "Kiyomizu-dera",
+     "ll": [
+      34.9949,
+      135.785
+     ]
+    },
+    {
+     "id": "arashiyama",
+     "nama": "Hutan bambu Arashiyama",
+     "jp": "嵐山竹林",
+     "kat": "alam",
+     "ket": "Lorong bambu tinggi di barat Kyoto; dekat jembatan Togetsukyo.",
+     "tips": "Pagi lebih sepi dan cahayanya bagus.",
+     "cari": "Arashiyama Bamboo Grove",
+     "ll": [
+      35.0094,
+      135.6717
+     ]
+    },
+    {
+     "id": "osaka-castle",
+     "nama": "Kastel Osaka",
+     "jp": "大阪城",
+     "kat": "kastel",
+     "ket": "Kastel besar dengan taman luas, simbol kota Osaka.",
+     "tips": "Taman sekelilingnya populer untuk sakura.",
+     "cari": "Osaka Castle",
+     "ll": [
+      34.6873,
+      135.5262
+     ]
+    },
+    {
+     "id": "dotonbori",
+     "nama": "Dotonbori",
+     "jp": "道頓堀",
+     "kat": "kuliner",
+     "ket": "Jalan tepi kanal dengan papan neon dan makanan jalanan: takoyaki, okonomiyaki.",
+     "tips": "Paling hidup saat malam.",
+     "cari": "Dotonbori",
+     "ll": [
+      34.6687,
+      135.5013
+     ]
+    },
+    {
+     "id": "usj",
+     "nama": "Universal Studios Japan",
+     "jp": "ユニバーサル・スタジオ・ジャパン",
+     "kat": "hiburan",
+     "ket": "Taman hiburan di Osaka dengan area bertema film dan permainan.",
+     "tips": "Pertimbangkan tiket ekspres di hari ramai.",
+     "cari": "Universal Studios Japan",
+     "ll": [
+      34.6654,
+      135.4323
+     ]
+    },
+    {
+     "id": "nara",
+     "nama": "Todaiji & rusa Nara",
+     "jp": "東大寺・奈良公園",
+     "kat": "kuil",
+     "ket": "Todaiji menyimpan Buddha raksasa; di Taman Nara, ratusan rusa berkeliaran bebas.",
+     "tips": "Beli biskuit rusa resmi; hati-hati, rusa bisa menyundul.",
+     "cari": "Todai-ji Nara",
+     "ll": [
+      34.6889,
+      135.8398
+     ]
+    },
+    {
+     "id": "himeji",
+     "nama": "Kastel Himeji",
+     "jp": "姫路城",
+     "kat": "kastel",
+     "ket": "Kastel putih \"Bangau Putih\", salah satu kastel asli terbaik dan warisan dunia.",
+     "tips": "Kunjungi saat sakura jika sempat.",
+     "cari": "Himeji Castle",
+     "ll": [
+      34.8394,
+      134.6939
+     ]
+    },
+    {
+     "id": "koyasan",
+     "nama": "Koyasan",
+     "jp": "高野山",
+     "kat": "kuil",
+     "ket": "Pusat Buddhisme Shingon di pegunungan; bisa menginap di kuil (shukubo) dan berjalan di pemakaman Okunoin.",
+     "tips": "Pesan penginapan kuil jauh-jauh hari.",
+     "cari": "Koyasan Okunoin",
+     "ll": [
+      34.2135,
+      135.5841
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chugoku-shikoku",
+   "nama": "Chugoku & Shikoku",
+   "jp": "中国・四国",
+   "ringkas": "Jepang barat dan pulau Shikoku: kuil di laut, bukit pasir, pulau seni, dan ziarah.",
+   "spot": [
+    {
+     "id": "hiroshima-peace",
+     "nama": "Taman Peringatan Perdamaian, Hiroshima",
+     "jp": "平和記念公園",
+     "kat": "budaya",
+     "ket": "Taman dan museum untuk mengenang bom atom 1945, dengan Kubah Genbaku.",
+     "tips": "Sisihkan waktu yang tenang untuk museum.",
+     "cari": "Hiroshima Peace Memorial Park",
+     "ll": [
+      34.3955,
+      132.4536
+     ]
+    },
+    {
+     "id": "miyajima",
+     "nama": "Itsukushima & torii terapung, Miyajima",
+     "jp": "厳島神社",
+     "kat": "kuil",
+     "ket": "Gerbang torii yang tampak mengambang saat air pasang; pulau dengan rusa dan momiji manju.",
+     "tips": "Cek jadwal pasang untuk foto terbaik.",
+     "cari": "Itsukushima Shrine",
+     "ll": [
+      34.296,
+      132.3198
+     ]
+    },
+    {
+     "id": "izumo",
+     "nama": "Izumo Taisha",
+     "jp": "出雲大社",
+     "kat": "kuil",
+     "ket": "Salah satu kuil tertua, terkenal sebagai tempat dewa-dewa berkumpul dan berdoa untuk jodoh.",
+     "tips": "Terkenal dengan tali shimenawa raksasa.",
+     "cari": "Izumo Taisha",
+     "ll": [
+      35.4019,
+      132.685
+     ]
+    },
+    {
+     "id": "tottori",
+     "nama": "Bukit pasir Tottori",
+     "jp": "鳥取砂丘",
+     "kat": "alam",
+     "ket": "Bukit pasir terbesar di Jepang menghadap Laut Jepang.",
+     "tips": "Siapkan alas kaki nyaman.",
+     "cari": "Tottori Sand Dunes",
+     "ll": [
+      35.5411,
+      134.229
+     ]
+    },
+    {
+     "id": "kurashiki",
+     "nama": "Kurashiki Bikan",
+     "jp": "倉敷美観地区",
+     "kat": "kota",
+     "ket": "Kawasan kanal dengan rumah tradisional putih-hitam; pusat denim Jepang di dekatnya.",
+     "tips": "Gabungkan dengan Taman Korakuen di Okayama.",
+     "cari": "Kurashiki Bikan Historical Quarter",
+     "ll": [
+      34.5937,
+      133.772
+     ]
+    },
+    {
+     "id": "dogo",
+     "nama": "Dogo Onsen, Matsuyama",
+     "jp": "道後温泉",
+     "kat": "onsen",
+     "ket": "Salah satu onsen tertua Jepang dengan bangunan utama bergaya Meiji.",
+     "tips": "Bangunan utamanya sering direnovasi; cek bagian yang dibuka.",
+     "cari": "Dogo Onsen Honkan",
+     "ll": [
+      33.8523,
+      132.7863
+     ]
+    },
+    {
+     "id": "naoshima",
+     "nama": "Pulau seni Naoshima",
+     "jp": "直島",
+     "kat": "budaya",
+     "ket": "Pulau di Laut Pedalaman dengan museum seni dan karya seni di ruang terbuka.",
+     "tips": "Naik feri dari Takamatsu atau Uno.",
+     "cari": "Naoshima Benesse House",
+     "ll": [
+      34.4603,
+      133.9964
+     ]
+    },
+    {
+     "id": "awaodori",
+     "nama": "Awa Odori, Tokushima",
+     "jp": "阿波おどり",
+     "kat": "festival",
+     "ket": "Festival tari jalanan pertengahan Agustus, dengan teriakan khas \"yatto sa\".",
+     "tips": "Penonton boleh ikut menari di sesi tertentu.",
+     "cari": "Awa Odori Kaikan Tokushima",
+     "ll": [
+      34.0709,
+      134.5516
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kyushu",
+   "nama": "Kyushu",
+   "jp": "九州",
+   "ringkas": "Pulau selatan: onsen dan kawah, kuil kuno, ramen, dan hutan Yakushima.",
+   "spot": [
+    {
+     "id": "hakata",
+     "nama": "Ramen Hakata & Yatai Fukuoka",
+     "jp": "博多ラーメン・屋台",
+     "kat": "kuliner",
+     "ket": "Ramen kuah tonkotsu dan warung tenda (yatai) tepi sungai pada malam hari.",
+     "tips": "Yatai buka sore hingga malam.",
+     "cari": "Nakasu Yatai Fukuoka",
+     "ll": [
+      33.5933,
+      130.4064
+     ]
+    },
+    {
+     "id": "dazaifu",
+     "nama": "Dazaifu Tenmangu",
+     "jp": "太宰府天満宮",
+     "kat": "kuil",
+     "ket": "Kuil untuk dewa pelajar; banyak pelajar berdoa untuk ujian di sini.",
+     "tips": "Coba umegae mochi di jalan menuju kuil.",
+     "cari": "Dazaifu Tenmangu",
+     "ll": [
+      33.5216,
+      130.5348
+     ]
+    },
+    {
+     "id": "nagasaki",
+     "nama": "Nagasaki Peace Park & Glover Garden",
+     "jp": "長崎平和公園",
+     "kat": "budaya",
+     "ket": "Taman peringatan bom atom 1945 dan kawasan rumah gaya Barat dari masa pembukaan pelabuhan.",
+     "tips": "Trem kota memudahkan berkeliling.",
+     "cari": "Nagasaki Peace Park",
+     "ll": [
+      32.7737,
+      129.8638
+     ]
+    },
+    {
+     "id": "kumamoto",
+     "nama": "Kastel Kumamoto",
+     "jp": "熊本城",
+     "kat": "kastel",
+     "ket": "Kastel besar yang rusak gempa 2016 dan terus dipulihkan.",
+     "tips": "Cek area yang dibuka sebelum berkunjung.",
+     "cari": "Kumamoto Castle",
+     "ll": [
+      32.8062,
+      130.7058
+     ]
+    },
+    {
+     "id": "aso",
+     "nama": "Gunung Aso",
+     "jp": "阿蘇山",
+     "kat": "alam",
+     "ket": "Kaldera vulkanik terbesar di Jepang; kawah aktif dan padang rumput luas.",
+     "tips": "Akses kawah bisa ditutup bila aktivitas vulkanik naik.",
+     "cari": "Mount Aso",
+     "ll": [
+      32.884,
+      131.104
+     ]
+    },
+    {
+     "id": "beppu",
+     "nama": "Beppu & Yufuin",
+     "jp": "別府・湯布院",
+     "kat": "onsen",
+     "ket": "Kota onsen dengan \"neraka\" (jigoku) berwarna-warni; Yufuin lebih tenang dengan danau dan toko kerajinan.",
+     "tips": "Coba mandi pasir panas di Beppu.",
+     "cari": "Beppu Jigoku Meguri",
+     "ll": [
+      33.2796,
+      131.4912
+     ]
+    },
+    {
+     "id": "sakurajima",
+     "nama": "Sakurajima, Kagoshima",
+     "jp": "桜島",
+     "kat": "alam",
+     "ket": "Gunung berapi aktif di teluk Kagoshima yang sering mengeluarkan abu.",
+     "tips": "Feri singkat dari pusat kota Kagoshima.",
+     "cari": "Sakurajima",
+     "ll": [
+      31.593,
+      130.657
+     ]
+    },
+    {
+     "id": "yakushima",
+     "nama": "Yakushima",
+     "jp": "屋久島",
+     "kat": "alam",
+     "ket": "Pulau hutan lebat warisan dunia dengan pohon sugi berusia ribuan tahun, termasuk Jomon Sugi.",
+     "tips": "Hujan sangat sering; bawa jas hujan.",
+     "cari": "Yakushima Jomon Sugi",
+     "ll": [
+      30.35,
+      130.53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "okinawa",
+   "nama": "Okinawa",
+   "jp": "沖縄",
+   "ringkas": "Kepulauan tropis di selatan: pantai, budaya Ryukyu, dan makanan khas.",
+   "spot": [
+    {
+     "id": "churaumi",
+     "nama": "Akuarium Churaumi",
+     "jp": "美ら海水族館",
+     "kat": "hiburan",
+     "ket": "Akuarium besar dengan bak raksasa berisi hiu paus.",
+     "tips": "Ada di utara pulau utama; sewa mobil memudahkan.",
+     "cari": "Okinawa Churaumi Aquarium",
+     "ll": [
+      26.6942,
+      127.8778
+     ]
+    },
+    {
+     "id": "shuri",
+     "nama": "Kastel Shuri",
+     "jp": "首里城",
+     "kat": "kastel",
+     "ket": "Istana kerajaan Ryukyu; bangunan utama terbakar 2019 dan sedang dibangun kembali.",
+     "tips": "Cek area yang dibuka sebelum berkunjung.",
+     "cari": "Shuri Castle",
+     "ll": [
+      26.217,
+      127.7195
+     ]
+    },
+    {
+     "id": "kokusai",
+     "nama": "Jalan Kokusai-dori, Naha",
+     "jp": "国際通り",
+     "kat": "kuliner",
+     "ket": "Jalan utama Naha dengan toko oleh-oleh dan rumah makan Okinawa.",
+     "tips": "Coba soba Okinawa dan goya champuru.",
+     "cari": "Kokusai Street Naha",
+     "ll": [
+      26.2148,
+      127.687
+     ]
+    },
+    {
+     "id": "kerama",
+     "nama": "Kepulauan Kerama",
+     "jp": "慶良間諸島",
+     "kat": "alam",
+     "ket": "Pulau-pulau kecil dengan air laut sangat jernih, terkenal untuk snorkeling dan menyelam.",
+     "tips": "Naik feri dari Naha.",
+     "cari": "Kerama Islands",
+     "ll": [
+      26.206,
+      127.317
+     ]
+    },
+    {
+     "id": "taketomi",
+     "nama": "Pulau Taketomi",
+     "jp": "竹富島",
+     "kat": "budaya",
+     "ket": "Desa dengan rumah beratap genteng merah dan jalan berpasir putih; dapat dikelilingi naik sepeda atau gerobak kerbau.",
+     "tips": "Dekat Pulau Ishigaki, naik feri.",
+     "cari": "Taketomi Island",
+     "ll": [
+      24.327,
+      124.09
+     ]
+    },
+    {
+     "id": "manza",
+     "nama": "Tanjung Manzamo",
+     "jp": "万座毛",
+     "kat": "alam",
+     "ket": "Tebing karang dengan pemandangan laut luas di pantai barat Okinawa.",
+     "tips": "Terbaik saat matahari terbenam.",
+     "cari": "Cape Manzamo",
+     "ll": [
+      26.5066,
+      127.8503
+     ]
+    }
+   ]
+  }
+ ]
+}

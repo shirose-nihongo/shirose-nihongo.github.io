@@ -1,78 +1,134 @@
 /* =====================================================================
- * PETA WISATA + RENCANA PERJALANAN — peta skematis buatan sendiri, ketuk kota untuk info,
- * lalu susun rencana (hari per kota, biaya perkiraan). Rencana tersimpan di localStorage `shirose-rencana:{uid}`.
- * Data : ./data/peta.json  ·  Route: #peta
+ * PETA WISATA — peta Jepang nyata (bentuk 47 prefektur dari Natural Earth, domain publik, proyeksi
+ * Web Mercator seperti Google Maps). Ketuk daerah → zoom → pin tempat wisata → kartu info + tombol
+ * "Buka di Google Maps". Rencana perjalanan tersimpan di localStorage `shirose-rencana2:{uid}`.
+ * Data : ./data/jepang-geo.json (tools/build-peta-geo.py) · ./data/wisata.json · Route: #peta
+ * Foto opsional: ./assets/wisata/<id>.webp (kalau ada tampil di kartu, kalau tidak disembunyikan)
  * ===================================================================== */
 const S = () => (typeof window !== "undefined" && (window.__SHIROSE_STATE || window.state)) || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const KEY = () => "shirose-rencana:" + (S().user?.uid || "guest");
-const ruby = (t) => esc(t).replace(/([\u4e00-\u9fff々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>");
-let DATA = null, pilih = null, rencana = [];   // rencana: [{id, hari, biaya}]
+const KEY = () => "shirose-rencana2:" + (S().user?.uid || "guest");
+const BIAYA_DEF = 12000;   // perkiraan kasar per orang per hari (penginapan hemat + makan + transport lokal)
+let GEO = null, WIS = null, wil = null, pilih = null, rencana = [];   // rencana: [{id, hari, biaya}]
+let cur = null, rafId = 0;
 
-/** Total hari & biaya dari rencana (biaya = hari × biaya per hari). Murni, dites. */
+/** Total hari & biaya dari rencana. Murni, dites. */
 export function hitungRencana(r) {
-  const hari = r.reduce((a, x) => a + (x.hari || 0), 0);
-  const biaya = r.reduce((a, x) => a + (x.hari || 0) * (x.biaya || 0), 0);
-  return { hari, biaya };
+  return { hari: r.reduce((a, x) => a + (x.hari || 0), 0), biaya: r.reduce((a, x) => a + (x.hari || 0) * (x.biaya || 0), 0) };
+}
+/** lon/lat → koordinat SVG (Web Mercator, sama dengan tools/build-peta-geo.py). */
+export function keSvg(lat, lon, P) {
+  const x = (lon * Math.PI / 180 - P.x0) * P.sc;
+  const y = (P.y1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI / 180) / 2))) * P.sc;
+  return [x, y];
 }
 const rp = (n) => "¥" + Math.round(n).toLocaleString("en-US");
 const simpan = () => { try { localStorage.setItem(KEY(), JSON.stringify(rencana)); } catch (e) { /* storage penuh: abaikan */ } };
-const muatRencana = () => { try { const r = JSON.parse(localStorage.getItem(KEY()) || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; } };
-async function muat() {
-  if (DATA) return DATA;
-  const r = await fetch("./data/peta.json"); if (!r.ok) throw new Error("Data peta belum tersedia");
-  DATA = await r.json(); rencana = muatRencana().filter(x => DATA.kota.some(k => k.id === x.id)); return DATA;
-}
-const kota = (id) => DATA.kota.find(k => k.id === id);
+const bacaRencana = () => { try { const r = JSON.parse(localStorage.getItem(KEY()) || "[]"); return Array.isArray(r) ? r : []; } catch (e) { return []; } };
+const semuaSpot = () => WIS.wilayah.flatMap(w => w.spot.map(s => ({ ...s, w: w.id })));
+const spot = (id) => semuaSpot().find(s => s.id === id);
 const root = () => document.getElementById("pt-root");
-function ucap(t) {
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\[[^\]]*\]/g, "")); u.lang = "ja-JP"; u.rate = 0.85; speechSynthesis.speak(u);
-}
+const gmaps = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
-const PULAU = [   // siluet skematis, bukan peta akurat
-  "M225 40 L270 25 L305 45 L290 85 L250 100 L230 85 Z",
-  "M262 130 L285 150 L275 200 L250 240 L225 270 L190 300 L130 320 L70 318 L60 300 L110 285 L150 262 L165 215 L190 185 L225 150 Z",
-  "M45 335 L85 330 L95 360 L80 400 L50 405 L35 375 Z",
-];
-function htmlPeta() {
-  return `<svg class="pt-svg" viewBox="0 0 360 470" role="img" aria-label="Peta skematis Jepang">
-    ${PULAU.map(d => `<path d="${d}" class="pt-pulau"/>`).join("")}
-    <ellipse cx="62" cy="438" rx="22" ry="9" class="pt-pulau"/><path d="M30 415 H100" class="pt-gar"/>
-    ${DATA.kota.map(k => `<g class="pt-kota ${pilih === k.id ? "on" : ""} ${rencana.some(r => r.id === k.id) ? "plan" : ""}" tabindex="0" role="button" aria-label="${esc(k.nama)}" onclick="PT.pilih('${k.id}')" onkeydown="if(event.key==='Enter')PT.pilih('${k.id}')">
-      <circle cx="${k.x}" cy="${k.y}" r="13" class="pt-hit"/><circle cx="${k.x}" cy="${k.y}" r="6"/>
-      <text x="${k.x + 10}" y="${k.y + 4}">${esc(k.nama)}</text></g>`).join("")}</svg>`;
+async function muat() {
+  if (GEO) return;
+  const [g, w] = await Promise.all(["jepang-geo", "wisata"].map(n => fetch(`./data/${n}.json`).then(r => { if (!r.ok) throw new Error("Data peta belum tersedia"); return r.json(); })));
+  GEO = g; WIS = w;
+  GEO.bb = {};
+  for (const p of GEO.pref) {
+    const n = (p.d.match(/-?\d+\.?\d*/g) || []).map(Number); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    for (let i = 0; i < n.length; i += 2) { a = Math.min(a, n[i]); c = Math.max(c, n[i]); b = Math.min(b, n[i + 1]); d = Math.max(d, n[i + 1]); }
+    p.bb = [a, b, c, d];
+  }
+  // kotak daerah dari posisi spot wisata (bukan prefektur: pulau terluar Kyushu/Okinawa membuat kotak terlalu lebar)
+  for (const w2 of WIS.wilayah) {
+    const pts = w2.spot.map(s => keSvg(s.ll[0], s.ll[1], GEO.proj));
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    GEO.bb[w2.id] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  rencana = bacaRencana().filter(x => spot(x.id));
+}
+const vbSemua = () => [40, 0, 1480, 1700];
+function vbWilayah(id) {
+  const [a, b, c, d] = GEO.bb[id]; const pad = Math.max(c - a, d - b) * 0.28 + 20;
+  let w = c - a + 2 * pad, h = d - b + 2 * pad; const asp = 0.9;   // lebar:tinggi, sama dengan aspect-ratio CSS
+  if (w / h < asp) w = h * asp; else h = w / asp;
+  return [(a + c) / 2 - w / 2, (b + d) / 2 - h / 2, w, h];
+}
+function animVB(to) {
+  const svg = document.getElementById("pt-svg"); if (!svg) return;
+  const from = cur || to; cancelAnimationFrame(rafId); const t0 = performance.now();
+  const f = (t) => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); cur = from.map((v, i) => v + (to[i] - v) * e); svg.setAttribute("viewBox", cur.join(" ")); if (k < 1) rafId = requestAnimationFrame(f); };
+  rafId = requestAnimationFrame(f);
+}
+const WARNA = { kuil: "#d9534f", alam: "#34a853", kota: "#4285f4", kastel: "#8d5a2b", onsen: "#f39c12", kuliner: "#d6458c", festival: "#8e44ad", budaya: "#16a2b3", hiburan: "#e0a800" };
+const NAMA_KAT = { kuil: "Kuil/Jinja", alam: "Alam", kota: "Kota", kastel: "Kastel", onsen: "Onsen", kuliner: "Kuliner", festival: "Festival", budaya: "Budaya", hiburan: "Hiburan" };
+
+function isiPeta() {
+  const vb = wil ? vbWilayah(wil) : vbSemua(), s = vb[2] / 40;   // s = satuan relatif zoom
+  const prefs = GEO.pref.map(p => `<path d="${p.d}" class="pt-pref ${wil && p.w !== wil ? "redup" : ""} ${wil === p.w ? "aktif" : ""}" onclick="PT.wilayah('${p.w}')"><title>${esc(p.nama)}</title></path>`).join("");
+  let atas = "";
+  if (!wil) {
+    atas = WIS.wilayah.map(w => { const [a, b, c, d] = GEO.bb[w.id]; const x = (a + c) / 2, y = (b + d) / 2, n = w.spot.length;
+      return `<g class="pt-wl" onclick="PT.wilayah('${w.id}')"><text x="${x}" y="${y}" font-size="${vb[2] / 52}">${esc(w.nama)}</text><circle cx="${x}" cy="${y + vb[2] / 40}" r="${vb[2] / 90}"/><text class="n" x="${x}" y="${y + vb[2] / 40 + vb[2] / 300}" font-size="${vb[2] / 90}">${n}</text></g>`; }).join("");
+  } else {
+    atas = GEO.pref.filter(p => p.w === wil).map(p => `<text class="pt-pn" x="${(p.bb[0] + p.bb[2]) / 2}" y="${(p.bb[1] + p.bb[3]) / 2}" font-size="${vb[2] / 70}">${esc(p.nama)}</text>`).join("");
+    const w = WIS.wilayah.find(x => x.id === wil);
+    atas += w.spot.map(sp => { const [x, y] = keSvg(sp.ll[0], sp.ll[1], GEO.proj), on = pilih === sp.id, ada = rencana.some(r => r.id === sp.id);
+      return `<g class="pt-pin ${on ? "on" : ""}" transform="translate(${x} ${y}) scale(${s * 0.1 * (on ? 1.4 : 1)})" onclick="PT.spot('${sp.id}')" tabindex="0" role="button" aria-label="${esc(sp.nama)}"><path d="M0 0C-8-10-11-17-11-21a11 11 0 1 1 22 0c0 4-3 11-11 21z" fill="${ada ? "#2e7d32" : WARNA[sp.kat] || "#d9534f"}" stroke="#fff" stroke-width="2"/><circle cy="-21" r="4.5" fill="#fff"/><title>${esc(sp.nama)}</title></g>`; }).join("");
+    atas += w.spot.filter(sp => sp.id === pilih).map(sp => { const [x, y] = keSvg(sp.ll[0], sp.ll[1], GEO.proj); return `<text class="pt-sn" x="${x + s * 2.6}" y="${y - s * 2.2}" font-size="${vb[2] / 85}">${esc(sp.nama.split(",")[0].split(" & ")[0])}</text>`; }).join("");
+  }
+  document.getElementById("pt-g").innerHTML = `<g id="pt-prefs">${prefs}</g>${atas}`;
+  if (!cur) cur = vb; animVB(vb);
+}
+function htmlChips() {
+  return `<div class="pt-chips"><button class="${wil ? "" : "on"}" onclick="PT.wilayah(null)">🗾 Jepang</button>${WIS.wilayah.map(w => `<button class="${wil === w.id ? "on" : ""}" onclick="PT.wilayah('${w.id}')">${esc(w.nama)}</button>`).join("")}</div>`;
 }
 function htmlInfo() {
-  const k = kota(pilih);
-  if (!k) return `<div class="pt-info pt-kosong">Ketuk sebuah kota di peta untuk melihat tempat wisata dan kata berguna.</div>`;
-  const ada = rencana.some(r => r.id === k.id);
-  return `<div class="pt-info"><h3><span class="jp">${esc(k.jp)}</span> ${esc(k.nama)} <small>${esc(k.wilayah)}</small></h3>
-    <p class="pt-musim">🗓 ${esc(k.musim)}</p>
-    <ul>${k.spot.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-    <div class="pt-kata">${k.kata.map(w => `<button onclick="PT.ucap('${w[0].replace(/'/g, "")}')"><b class="jp">${ruby(w[0])}</b> ${esc(w[1])}</button>`).join("")}</div>
-    <button class="btn ${ada ? "ghost" : ""}" onclick="PT.${ada ? "hapus" : "tambah"}('${k.id}')">${ada ? "✓ Ada di rencana (ketuk = hapus)" : "＋ Masukkan ke rencana"}</button></div>`;
+  const w = wil && WIS.wilayah.find(x => x.id === wil), sp = pilih && spot(pilih);
+  if (sp) {
+    const ada = rencana.some(r => r.id === sp.id);
+    return `<div class="pt-info"><img class="pt-foto" src="./assets/wisata/${esc(sp.id)}.webp" alt="" loading="lazy" onerror="this.remove()">
+      <h3><span class="jp">${esc(sp.jp)}</span><br>${esc(sp.nama)}</h3>
+      <span class="pt-kat" style="background:${WARNA[sp.kat] || "#999"}">${esc(NAMA_KAT[sp.kat] || sp.kat)}</span>
+      <p>${esc(sp.ket)}</p><p class="pt-tips">💡 ${esc(sp.tips)}</p>
+      <div class="pt-aksi"><a class="btn" href="${gmaps(sp.cari)}" target="_blank" rel="noopener">📍 Buka di Google Maps</a>
+      <button class="btn ${ada ? "ghost" : ""}" onclick="PT.${ada ? "hapus" : "tambah"}('${sp.id}')">${ada ? "✓ Ada di rencana (hapus)" : "＋ Masukkan ke rencana"}</button></div>
+      <p class="cr-sub">Ulasan, foto, dan jam buka dibaca di Google Maps.</p></div>`;
+  }
+  if (w) return `<div class="pt-info"><h3><span class="jp">${esc(w.jp)}</span> ${esc(w.nama)}</h3><p>${esc(w.ringkas)}</p>
+    <div class="pt-daftar">${w.spot.map(s => `<button onclick="PT.spot('${s.id}')"><i style="background:${WARNA[s.kat] || "#999"}"></i><b>${esc(s.nama)}</b><small>${esc(s.jp)}</small></button>`).join("")}</div></div>`;
+  return `<div class="pt-info pt-kosong">Ketuk sebuah daerah di peta (atau tombol di atas) untuk zoom dan melihat tempat wisatanya.</div>`;
 }
 const htmlTotal = (T) => `<b>${T.hari} hari</b> · perkiraan <b>${rp(T.biaya)}</b> <small>(di luar tiket pesawat dan antar kota)</small>`;
 const totalBaru = () => { const el = document.querySelector(".pt-total"); if (el) el.innerHTML = htmlTotal(hitungRencana(rencana)); };
 function htmlRencana() {
-  const T = hitungRencana(rencana);
-  if (!rencana.length) return `<div class="pt-plan pt-kosong">Rencana masih kosong. Pilih kota lalu "Masukkan ke rencana".</div>`;
-  return `<div class="pt-plan"><h3>🧳 Rencana perjalananmu</h3>
-    ${rencana.map((r, i) => { const k = kota(r.id); return `<div class="pt-row"><b>${i + 1}. ${esc(k.nama)}</b>
+  if (!rencana.length) return `<div class="pt-plan pt-kosong">Rencana masih kosong. Pilih tempat lalu "Masukkan ke rencana".</div>`;
+  return `<div class="pt-plan"><h3>🧳 Rencana perjalananmu</h3>${rencana.map((r, i) => { const s = spot(r.id); return `<div class="pt-row"><b>${i + 1}. ${esc(s.nama)}</b>
       <span class="pt-ctl"><button onclick="PT.geser(${i},-1)" aria-label="naik">↑</button><button onclick="PT.geser(${i},1)" aria-label="turun">↓</button></span>
       <label>hari <input type="number" min="1" max="30" value="${r.hari}" onchange="PT.hari(${i},this.value)"></label>
       <label>¥/hari <input type="number" min="0" step="500" value="${r.biaya}" onchange="PT.biaya(${i},this.value)"></label>
       <button onclick="PT.hapus('${r.id}')" aria-label="hapus">✕</button></div>`; }).join("")}
-    <div class="pt-total">${htmlTotal(T)}</div>
-    <p class="cr-sub">Biaya hanyalah perkiraan kasar, harga sebenarnya berbeda tiap musim.</p></div>`;
+    <div class="pt-total">${htmlTotal(hitungRencana(rencana))}</div><p class="cr-sub">Biaya hanyalah perkiraan kasar; harga sebenarnya berbeda tiap musim.</p></div>`;
 }
-const gambar = () => { if (root()) root().innerHTML = `<div class="panel pt"><h2>🗾 Peta Wisata</h2><p class="cr-sub">Peta skematis (bukan peta akurat). Ketuk kota, lalu susun rencana perjalananmu.</p>${htmlPeta()}${htmlInfo()}${htmlRencana()}</div>`; };
+function gambar() {
+  const r = root(); if (!r) return;
+  if (!document.getElementById("pt-svg")) {
+    cur = null;
+    r.innerHTML = `<div class="panel pt"><h2>🗾 Peta Wisata Jepang</h2><p class="cr-sub">Bentuk peta asli (data Natural Earth). Ketuk daerah untuk zoom, lalu ketuk pin untuk detail.</p>
+      <div id="pt-chips"></div><svg id="pt-svg" class="pt-svg" viewBox="${vbSemua().join(" ")}" role="img" aria-label="Peta Jepang"><rect x="-500" y="-500" width="3000" height="3000" class="pt-air" onclick="PT.wilayah(null)"/><g id="pt-g"></g></svg>
+      <div id="pt-info"></div><div id="pt-plan"></div></div>`;
+  }
+  document.getElementById("pt-chips").innerHTML = htmlChips();
+  isiPeta();
+  document.getElementById("pt-info").innerHTML = htmlInfo();
+  document.getElementById("pt-plan").innerHTML = htmlRencana();
+}
 
 if (typeof window !== "undefined") window.PT = {
-  pilih(id) { pilih = id; gambar(); },
-  ucap,
-  tambah(id) { if (!rencana.some(r => r.id === id)) { rencana.push({ id, hari: 2, biaya: kota(id).biaya }); simpan(); } gambar(); },
+  wilayah(id) { wil = id; pilih = null; gambar(); },
+  spot(id) { const s = spot(id); if (!s) return; if (wil !== s.w) { wil = s.w; } pilih = id; gambar(); document.getElementById("pt-info")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); },
+  tambah(id) { if (!rencana.some(r => r.id === id)) { rencana.push({ id, hari: 1, biaya: BIAYA_DEF }); simpan(); } gambar(); },
   hapus(id) { rencana = rencana.filter(r => r.id !== id); simpan(); gambar(); },
   geser(i, d) { const j = i + d; if (j < 0 || j >= rencana.length) return; [rencana[i], rencana[j]] = [rencana[j], rencana[i]]; simpan(); gambar(); },
   // hanya perbarui total (tanpa render ulang), supaya input yang sedang fokus tidak dicabut dari DOM
@@ -82,7 +138,7 @@ if (typeof window !== "undefined") window.PT = {
 
 export const PETA_ROUTES = {
   peta: () => {
-    pilih = null;
+    wil = null; pilih = null;
     setTimeout(() => muat().then(gambar).catch(e => { if (root()) root().innerHTML = `<div class="panel">${esc(e.message)}</div>`; }), 0);
     return `<div id="pt-root"><div class="loading">Memuat…</div></div>`;
   }
