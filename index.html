@@ -3110,6 +3110,8 @@ function renderCharaOrbital(){
 const BEBAS_PILIH_LEVEL = new Set(["pilih-level","jft","login","masuk","daftar","profile",
   "kana","kana-baca","kana-aturan","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres","kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat",
   "ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-progres",
+  // Seputar Jepang, Kerajaan Shirose, dan permainan tidak terikat level JLPT (kalau tidak masuk sini, setelah login selalu dilempar ke pilih-level)
+  "lainnya","info-jepang","peta","dialek","cerita","game","duel","dunia",
   ...MENSETSU_PUBLIC, ...DECK_PUBLIC]);
 const _KEY_PILIH = "shirose-level-dipilih";   // sessionStorage: uid yang sudah memilih di sesi ini
 function levelSudahDipilih(){
