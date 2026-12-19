@@ -52,3 +52,19 @@ button.dk-cap{cursor:pointer;} button.dk-cap:active{border-color:var(--pink);}
 .cr-teks.tanpa-furi rt{display:none;} .cr-id{color:var(--gray); font-size:13.5px;}
 .cr-voc{display:flex; flex-direction:column; gap:4px; font-size:14px;} .cr-kuis .btn{display:block; width:100%; margin:4px 0;}
 .cr-benar{color:#2ecc71;} .cr-salah{color:#ff6b6b;}
+
+/* ---- Cerita: berita, kata yang bisa diketuk, popup ---- */
+.cr-chips{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 4px;}
+.cr-chips button{background:var(--navy-2); color:var(--white); border:1px solid var(--border); border-radius:999px; padding:6px 16px; font-weight:700; cursor:pointer;}
+.cr-chips button.on{background:var(--pink); border-color:var(--pink);}
+.cr-kop{display:flex; justify-content:space-between; gap:8px; margin:14px 0 2px; padding-bottom:6px; border-bottom:2px solid var(--pink); font-size:12px; font-weight:800; letter-spacing:1px; color:var(--pink-light);}
+.cr-judul{font-size:clamp(22px,5vw,30px); line-height:1.5; margin:8px 0;}
+.cr-berita{margin:8px 0;} .cr-berita p.jp{font-family:var(--font-jp); font-size:19px; line-height:2.2; margin:12px 0 2px;}
+.cr-berita .cr-id{margin:0 0 10px; padding-left:10px; border-left:3px solid var(--border);}
+.cr-s{cursor:pointer;} .cr-s:active{background:rgba(255,255,255,.08);}
+.cr-w{border-bottom:2px dotted var(--pink-light); cursor:pointer;} .cr-w:hover{background:rgba(255,255,255,.1);}
+.cr-voc{flex-direction:row; flex-wrap:wrap; gap:6px;}
+.cr-vb{background:var(--navy-2); color:var(--white); border:1px solid var(--border); border-radius:999px; padding:6px 12px; cursor:pointer; font-size:14px;}
+.cr-pop{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:60; width:min(94vw,440px); display:flex; align-items:center; gap:10px; background:var(--navy-2); border:1px solid var(--pink); border-radius:16px; padding:12px 14px; box-shadow:0 10px 30px rgba(0,0,0,.5);}
+.cr-pop .jp{font-family:var(--font-jp); font-size:22px;} .cr-pop span{flex:1; color:var(--gray);} .cr-pop .btn{min-height:0; padding:8px 12px; font-size:15px;}
+.cr-bar .btn{min-height:0; padding:8px 14px; font-size:15px;}
