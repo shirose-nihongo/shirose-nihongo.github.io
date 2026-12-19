@@ -19,34 +19,35 @@ const dalam = (id, nama, npc, fitur) => ({
   ],
 });
 /* 16 kapal yang tergambar di peta pelabuhan (x%, y%, bidang SSW). 4 bidang lain belum punya kapal di gambar. Tujuan sementara: menu SSW umum. */
+/* [x%, y%, nama, ikon cadangan, slug]. Koin: ./assets/dunia/koin-<slug>.webp bila ada; kalau belum, koin perunggu CSS + ikon. */
 const KAPAL = [
-  [19.2, 89.9, "Kebersihan Gedung"], [20, 80.6, "Perawatan (Kaigo)"], [21.8, 74.3, "Manufaktur Makanan"], [23.1, 65.5, "Restoran"],
-  [26.3, 58.7, "Pertanian"], [29.4, 53, "Konstruksi"], [33.5, 47.8, "Akomodasi"], [37.7, 43.1, "Peternakan"],
-  [41.6, 39, "Perikanan"], [46.3, 34.8, "Perawatan Mobil"], [50.7, 32.2, "Manufaktur Industri"], [55.9, 32.2, "Industri Kayu"],
-  [60.8, 31.7, "Transportasi Mobil"], [65.3, 31.7, "Kehutanan"], [69.7, 36.4, "Linen"], [73.3, 40, "Kereta"],
+  [19.2, 89.9, "Kebersihan Gedung", "🧹", "kebersihan"], [20, 80.6, "Perawatan (Kaigo)", "🤝", "kaigo"], [21.8, 74.3, "Manufaktur Makanan", "🍞", "makanan"], [23.1, 65.5, "Restoran", "🍜", "restoran"],
+  [26.3, 58.7, "Pertanian", "🌾", "pertanian"], [29.4, 53, "Konstruksi", "🏗️", "konstruksi"], [33.5, 47.8, "Akomodasi", "🏨", "akomodasi"], [37.7, 43.1, "Peternakan", "🐄", "peternakan"],
+  [41.6, 39, "Perikanan", "🐟", "perikanan"], [46.3, 34.8, "Perawatan Mobil", "🔧", "mobil"], [50.7, 32.2, "Manufaktur Industri", "⚙️", "industri"], [55.9, 32.2, "Industri Kayu", "🪵", "kayu"],
+  [60.8, 31.7, "Transportasi Mobil", "🚚", "angkutan"], [65.3, 31.7, "Kehutanan", "🌲", "hutan"], [69.7, 36.4, "Linen", "🧺", "linen"], [73.3, 40, "Kereta", "🚆", "kereta"],
 ];
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
     bg: "peta-kerajaan-hd", ratio: "2155/1213", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 60],
     titik: [
-      { x: 50, y: 30.5, aksi: "masuk", ke: "istana", label: "Istana" },
-      { x: 24, y: 29, aksi: "masuk", ke: "senjata", label: "Toko Senjata" },
-      { x: 76.5, y: 29.5, aksi: "masuk", ke: "salon", label: "Salon" },
-      { x: 15, y: 52, aksi: "masuk", ke: "baju", label: "Toko Baju" },
-      { x: 85, y: 52, aksi: "masuk", ke: "buku", label: "Toko Buku" },
-      { x: 26, y: 77, aksi: "masuk", ke: "akademi", label: "Akademi" },
-      { x: 72, y: 74, aksi: "masuk", ke: "kedai", label: "Kedai Permainan" },
-      { x: 50, y: 87, aksi: "masuk", ke: "kuil", label: "Kuil" },
-      { x: 96, y: 38, aksi: "masuk", ke: "arena", label: "Arena Bos" },
-      { x: 25.5, y: 92, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan ⛵" },
+      { x: 50, y: 30.5, aksi: "masuk", ke: "istana", label: "Istana", desk: "Ujian simulasi" },
+      { x: 24, y: 29, aksi: "masuk", ke: "senjata", label: "Toko Senjata", desk: "Senjata & item" },
+      { x: 76.5, y: 29.5, aksi: "masuk", ke: "salon", label: "Salon", desk: "Ubah penampilan" },
+      { x: 15, y: 52, aksi: "masuk", ke: "baju", label: "Toko Baju", desk: "Pakaian & lemari" },
+      { x: 85, y: 52, aksi: "masuk", ke: "buku", label: "Toko Buku", desk: "Cerita & Berita" },
+      { x: 26, y: 77, aksi: "masuk", ke: "akademi", label: "Akademi", desk: "Kaiwa & pelajaran" },
+      { x: 72, y: 74, aksi: "masuk", ke: "kedai", label: "Kedai Permainan", desk: "Ruang Game" },
+      { x: 50, y: 87, aksi: "masuk", ke: "kuil", label: "Kuil", desk: "Misi harian" },
+      { x: 96, y: 38, aksi: "masuk", ke: "arena", label: "Arena Bos", desk: "Duel lawan bos" },
+      { x: 25.5, y: 92, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan", desk: "Berlayar ke bidang SSW" },
     ],
   },
   pelabuhan: {
     bg: "peta-pelabuhan-hd", ratio: "1923/962", luas: 1500, nama: "Pelabuhan SSW", spawn: [17, 18],
     titik: [
       { x: 8, y: 8, aksi: "keluar", label: "Ke Kerajaan" },
-      ...KAPAL.map(([x, y, nama]) => ({ x, y, aksi: "route", route: "ssw", label: "⛵ " + nama })),
+      ...KAPAL.map(([x, y, nama, ikon, slug]) => ({ x, y, aksi: "route", route: "ssw", label: "⛵ " + nama, nama, ikon, slug })),
     ],
   },
   istana: dalam("istana", "Istana", "raja", { label: "Ujian simulasi", route: "ujian" }),
@@ -81,6 +82,14 @@ export async function renderDunia() {
   return `<div class="dn-wrap" id="dn-root"><div class="dn-msg">Memuat…</div></div>`;
 }
 
+/* Penanda di peta: kapal = koin bidang; pintu keluar = label kecil; sisanya = spanduk besar berbingkai kerajaan + keterangan. */
+function penanda(t) {
+  const pos = `left:${t.x}%;top:${t.y}%`;
+  if (t.ikon) return `<span class="dn-koin" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
+  if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
+  return `<span class="dn-ban" style="${pos}"><strong>${esc(t.label)}</strong>${t.desk ? `<em>${esc(t.desk)}</em>` : ""}</span>`;
+}
+
 function masukScene(id, dariId) {
   const sc = SCENES[id]; if (!sc) return;
   const el = root(); if (!el) return;
@@ -90,7 +99,7 @@ function masukScene(id, dariId) {
   el.innerHTML = `<div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn" onclick="DN.keluarDunia()">Tutup</button></div>
     ${sc.luas ? `<div class="dn-view" id="dn-view">` : ""}<div class="dn-stage${sc.luas ? " luas" : ""}" id="dn-stage" style="aspect-ratio:${sc.ratio};${sc.luas ? `width:${sc.luas}px;` : ""}background-image:url(${IMG(sc.bg)})">
       ${sc.titik.filter(t => t.npc).map(t => `<img class="dn-npc" src="${IMG("npc-" + t.npc)}" alt="" style="left:${t.x}%;top:${t.y}%">`).join("")}
-      ${sc.titik.map((t, i) => `<span class="dn-tag" style="left:${t.x}%;top:${t.y}%">${esc(t.label)}</span>`).join("")}
+      ${sc.titik.map(penanda).join("")}
       <div class="dn-me" id="dn-me">${avatar()}</div>
     </div>${sc.luas ? `</div>` : ""}<div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;

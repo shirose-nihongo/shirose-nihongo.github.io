@@ -10,6 +10,17 @@
 .dn-view{position:relative;overflow:hidden;height:min(68vh,600px);border:2px solid var(--navy);border-radius:14px;background:#2d5a3d}
 .dn-stage.luas{position:absolute;left:0;top:0;max-width:none;border:0;border-radius:0;will-change:transform}
 .dn-stage.luas .dn-me{width:4.2%}
+/* spanduk kerajaan: bingkai emas ganda, sudut berhias */
+.dn-ban{position:absolute;transform:translate(-50%,-175%);z-index:4;pointer-events:none;text-align:center;min-width:120px;padding:8px 22px 7px;color:#fff3c4;background:linear-gradient(#6b2236,#3f1222);border:3px solid #e9c46a;border-radius:5px;box-shadow:0 0 0 2px #3f1222,0 0 0 4px #e9c46a,0 8px 16px rgba(0,0,0,.5);font-family:var(--font-jp),serif;line-height:1.15}
+.dn-ban::before,.dn-ban::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:#e9c46a;font-size:.8rem}
+.dn-ban::before{left:5px}.dn-ban::after{right:5px}
+.dn-ban strong{display:block;font-size:1.05rem;letter-spacing:.04em;text-shadow:0 1px 0 #000}
+.dn-ban em{display:block;font-style:normal;font-size:.74rem;color:#f6d98b;margin-top:2px}
+/* koin bidang SSW (kapal): perunggu + ikon; gambar koin asli menimpa kalau ada */
+.dn-koin{position:absolute;transform:translate(-50%,-125%);z-index:4;pointer-events:none;text-align:center}
+.dn-koin b{position:relative;display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto;border-radius:50%;font-size:1.35rem;font-weight:400;background:radial-gradient(circle at 35% 30%,#e8b676,#a8672e 60%,#6e3d18);border:3px solid #f3d27a;box-shadow:0 0 0 2px #6e3d18,0 4px 8px rgba(0,0,0,.5)}
+.dn-koin b img{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);border-radius:50%;object-fit:cover}
+.dn-koin small{display:block;margin-top:3px;background:rgba(63,18,34,.85);color:#fff3c4;font-size:.6rem;font-weight:700;padding:1px 7px;border-radius:8px;white-space:nowrap}
 .dn-act{min-height:48px;margin-top:8px;text-align:center}
 .dn-hint{text-align:center;color:var(--gray);font-size:.8rem;margin:4px 0}
 .dn-msg{padding:30px;text-align:center}
