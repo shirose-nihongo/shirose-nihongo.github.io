@@ -123,7 +123,7 @@ function masukScene(id, dariId) {
 function ukur() {
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage"); if (!v || !st || !W) return;
   const sc = SCENES[W.scene], [rw, rh] = sc.ratio.split("/").map(Number), r = rw / rh;
-  const w = Math.max(v.clientWidth, v.clientHeight * r, sc.luas || 0);
+  const w = Math.max(v.clientWidth, v.clientHeight * r);   // cover saja, tanpa pembesaran tambahan: gambar tidak diregangkan melebihi yang perlu agar tetap tajam
   st.style.width = w + "px"; st.style.height = (w / r) + "px";
   tampil();
 }
