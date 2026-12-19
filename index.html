@@ -3304,7 +3304,8 @@ function renderPilihLevel(){
   // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
   const urutanKartu = [
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
-    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
+    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw],
+    [kartuDunia, true], [kartuGame, true], [kartuDuel, true]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
   return `
     <div class="jlpt-pick">
@@ -3316,7 +3317,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261219c').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261219d').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7402,7 +7403,7 @@ FB.onAuth(async (user, siswa) => {
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
-  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261219c").then(m => m.tampilkanPilihan()).catch(() => {}); }
+  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261219d").then(m => m.tampilkanPilihan()).catch(() => {}); }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
