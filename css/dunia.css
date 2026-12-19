@@ -16,6 +16,23 @@ body.dn-aktif{overflow:hidden}
 .dn-act .btn{pointer-events:auto;font-size:1rem;padding:12px 22px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .dn-hint{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;text-align:center;color:#fff;font-size:.72rem;margin:0 auto;width:max-content;max-width:90%;padding:3px 12px;border-radius:999px;background:rgba(10,20,50,.6);pointer-events:none}
 @media (max-width:600px){.dn-ban{transform:translate(-50%,-175%) scale(.72)}.dn-koin{transform:translate(-50%,-125%) scale(.8)}.dn-hint{display:none}}
+/* HP: tanpa kotak biru saat ketuk / tahan gambar */
+.dn-wrap,.dn-wrap *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.dn-wrap img{pointer-events:none}
+.dn-wrap :focus{outline:none}
+/* animasi hidup: langkah, tabrakan, tanda tujuan, warga */
+.dn-av{display:block;transform-origin:50% 100%}
+.dn-me.jalan .dn-av{animation:dn-langkah .34s ease-in-out infinite}
+.dn-me.tabrak .dn-av{animation:dn-tabrak .26s ease-out}
+@keyframes dn-langkah{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7%) rotate(4deg)}}
+@keyframes dn-tabrak{0%{transform:translateX(0)}25%{transform:translateX(-9%) rotate(-5deg)}60%{transform:translateX(7%) rotate(4deg)}100%{transform:translateX(0)}}
+.dn-tuju{position:absolute;z-index:2;width:3.2%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #ffd166;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 12px #ffd166;pointer-events:none;animation:dn-denyut 1s ease-out infinite}
+.dn-tuju[hidden]{display:none}
+@keyframes dn-denyut{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.dn-warga{height:9%}
+.dn-warga.flip{transform:translate(-50%,-92%) scaleX(-1)}
+.dn-warga.jalan{animation:dn-bob .4s ease-in-out infinite}
+@keyframes dn-bob{0%,100%{margin-top:0}50%{margin-top:-.5%}}
 /* spanduk kerajaan: bingkai emas ganda, sudut berhias */
 .dn-ban{position:absolute;transform:translate(-50%,-175%);z-index:4;pointer-events:none;text-align:center;min-width:120px;padding:8px 22px 7px;color:#fff3c4;background:linear-gradient(#6b2236,#3f1222);border:3px solid #e9c46a;border-radius:5px;box-shadow:0 0 0 2px #3f1222,0 0 0 4px #e9c46a,0 8px 16px rgba(0,0,0,.5);font-family:var(--font-jp),serif;line-height:1.15}
 .dn-ban::before,.dn-ban::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:#e9c46a;font-size:.8rem}
