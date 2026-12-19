@@ -1,96 +1,124 @@
-# Paket aset "Kota Shirose" (dunia yang bisa dijalani) — untuk dirender di Gemini
+# Paket aset "Kerajaan Shirose" — dunia flat dari atas (untuk dirender di Gemini)
 
-Konsep: kota kecil Jepang, tampak dari atas miring. Karakter Shirose berjalan, ketuk bangunan → membuka latihan **Kaiwa** dengan foto adegan yang sudah ada (tidak perlu gambar interior baru).
-Tanpa multiplayer/chat/duel. Semua teks di peta (stasiun, konbini, dll.) saya tambahkan lewat HTML, jadi **jangan minta Gemini menulis teks apa pun** (hasilnya suka salah).
+Konsep: kerajaan fantasi kecil, **flat, tampak dari atas** (seperti game RPG 2D klasik/modern flat). Karakter Shirose berjalan di peta kerajaan. Ketuk/masuk pintu bangunan → **pindah dunia**: layar berganti ke ruangan dalam (peta interior terpisah). Keluar lewat pintu → kembali ke peta kerajaan.
 
-## Aturan umum (berlaku untuk semua prompt)
+Teks (nama toko, tombol) saya tambahkan lewat HTML, jadi **jangan minta Gemini menulis huruf apa pun**.
 
-- **Gaya** (samakan dengan foto Kaiwa/JFT yang sudah ada): `soft ink-and-watercolor storybook illustration, thin clean outlines, warm pastel colors, gentle lighting, Japanese slice-of-life`.
-- **Tanpa teks, huruf, logo, watermark, atau UI** di semua gambar.
-- Hasilkan beberapa varian per aset (4–6), pilih yang paling bersih. Simpan PNG.
-- Simpan semua di folder `assets/dunia/` dengan **nama persis** seperti di tabel, lalu beri saya (push ke repo atau kirim). Saya yang memotong background, mengecilkan ukuran (webp), dan memasang titik ketuk.
+## Bangunan → fungsi (sebagian memakai fitur yang sudah ada di web)
 
-## Ringkasan (8 aset wajib, 2 opsional)
+| Bangunan | Isi ruangan | Terhubung ke |
+|---|---|---|
+| Istana | aula tahta, raja/ratu | Ujian simulasi + sertifikat |
+| Toko Baju | rak pakaian, cermin | Lemari/skin karakter (sistem karakter yang ada) |
+| Toko Senjata | rak pedang, tongkat, buku sihir | Senjata karakter (sistem senjata yang ada) |
+| Toko Buku | rak buku, meja baca | Cerita & Berita, kosakata |
+| Salon Wajah | kursi rias, cermin besar | Edit wajah/penampilan |
+| Akademi | kelas dengan papan tulis | Pelajaran & Kaiwa |
+| Kedai Permainan | meja makan, papan skor | Ruang Game |
+| Kuil Keberuntungan | altar, lingkaran sihir | Gacha |
 
-| # | File | Rasio / ukuran | Referensi yang diunggah ke Gemini |
-|---|------|----------------|------------------------------------|
-| 1 | `peta-kota.png` | 3:2, minimal 2048×1365 | tidak ada |
-| 2 | `shirose-jalan.png` | 1:1, minimal 2048×2048 | `assets/characters/shirose/ref/shirose-idle-master.png` |
-| 3–8 | `npc-penjaga-konbini.png`, `npc-petugas-stasiun.png`, `npc-dokter.png`, `npc-pustakawan.png`, `npc-nenek.png`, `npc-anak.png` | 1:1, 1024×1024 per file | `shirose-idle-master.png` (hanya untuk **gaya** chibi, bukan wajah) |
-| opsional | `peta-kota-malam.png` | sama dengan #1 | `peta-kota.png` |
-| opsional | `awan-dan-daun.png` | 3:2 | tidak ada |
+Catatan jujur: saya belum memastikan rute tiap fitur (lemari, senjata, edit wajah) bisa dipanggil langsung. Itu saya cek saat memasang; fitur yang belum ada (mis. edit wajah) saya buat versi sederhana atau tandai "segera hadir".
 
----
-
-## 1. `peta-kota.png` — peta kota (aset terpenting)
-
-Unggah tanpa referensi. Prompt:
+## Gaya (tempel di awal SEMUA prompt)
 
 ```
-A single illustrated map of a small, cozy Japanese town seen from above at a slight angle (about 60 degrees, bird's-eye view), soft ink-and-watercolor storybook illustration, thin clean outlines, warm pastel colors, gentle morning light. No text, no letters, no signs with writing, no people, no vehicles on the roads, no UI.
-
-Layout (this is important, keep every building clearly separated by wide, flat, empty streets so a game character can walk between them):
-- Top-left: a small train station building with a platform and two railway tracks running along the very top edge of the image.
-- Top-center: a public library, a two-story brick building with big windows.
-- Top-right: a small clinic, white building with a green cross-free neutral entrance and a bicycle rack.
-- Center: an open plaza with one large blooming cherry blossom tree and a small stone fountain. Plaza floor is plain paving stones.
-- Middle-left: a convenience store with a bright awning and a vending machine beside it.
-- Middle-right: a supermarket with a wide entrance and shopping carts outside.
-- Bottom-left: a small apartment building (3 floors) with a bicycle parking area.
-- Bottom-right: a little park with a bench, a pond, and a tiny Shinto shrine with a red torii gate.
-
-Streets: wide flat grey-beige streets forming a plus shape through the center, connecting all buildings, uniform and uncluttered. Keep the streets and plaza free of objects. Edges of the image: gentle greenery and hedges as a natural border. Even lighting, no strong shadows crossing the streets. The image must be a flat, complete map filling the whole canvas.
+STYLE: clean flat 2D game art, top-down view, crisp vector-like shapes, solid flat colors with only very subtle shading, a limited cohesive palette (royal blue, cream, warm gold, soft green, brick red), clear readable silhouettes, like a polished modern flat-design RPG tile map. No painterly noise, no photo-realism, no heavy gradients, no glossy 3D, no text, no letters, no logos, no watermark, no UI.
 ```
 
-Cek setelah jadi: (a) 8 bangunan terlihat jelas, (b) jalan lebar & kosong, (c) tidak ada teks. Kalau Gemini memindahkan bangunan, tidak masalah — saya yang menyesuaikan titik ketuknya, asal semua 8 ada dan jalannya jelas.
+## Ringkasan file (simpan di `assets/dunia/`)
 
-## 2. `shirose-jalan.png` — sprite berjalan Shirose
+| # | File | Rasio | Referensi |
+|---|------|-------|-----------|
+| 1 | `peta-kerajaan.png` | 3:2 (min 2048 px lebar) | tidak ada |
+| 2–9 | `dalam-istana.png`, `dalam-baju.png`, `dalam-senjata.png`, `dalam-buku.png`, `dalam-salon.png`, `dalam-akademi.png`, `dalam-kedai.png`, `dalam-kuil.png` | 3:2 | tidak ada |
+| 10 | `shirose-jalan.png` | 1:1 | `assets/characters/shirose/ref/shirose-idle-master.png` |
+| 11–18 | `npc-raja.png`, `npc-penjahit.png`, `npc-pandai-besi.png`, `npc-penjaga-buku.png`, `npc-penata-rias.png`, `npc-guru.png`, `npc-juru-masak.png`, `npc-pendeta.png` | 1:1 | `shirose-idle-master.png` (hanya gaya) |
 
-Unggah **`shirose-idle-master.png`** sebagai referensi, lalu prompt:
-
-```
-Use the uploaded character as the exact reference: same chibi proportions, same navy hair, pink round glasses, black gakuran-style uniform with gold trim and buttons, purple chest emblem, and the large golden feathered wings. Do not change any design detail.
-
-Create a 4x4 sprite sheet on a perfectly flat solid pure green (#00ff00) background, no shadows, no ground, no text. Each cell is the same size, the character is centered in the cell with the same scale and the feet at the same height in every cell.
-Row 1: walking toward the camera (front view), 4 frames of a walk cycle.
-Row 2: walking to the left (side view facing left), 4 frames.
-Row 3: walking to the right (side view facing right), 4 frames.
-Row 4: walking away from the camera (back view, wings clearly visible), 4 frames.
-Frames in each row are in order: contact, passing, contact (other foot), passing. Soft ink-and-watercolor storybook style with thin clean outlines, matching the reference.
-```
-
-Kalau hasil tidak konsisten (Gemini sering begitu): minta **per baris** (4 frame satu arah) lalu gabungkan. Cadangan jika tetap jelek: cukup 4 gambar diam (depan, kiri, kanan, belakang); saya animasikan dengan goyangan naik-turun.
-
-## 3–8. NPC (satu file per orang)
-
-Unggah `shirose-idle-master.png` sebagai referensi **gaya**. Templat prompt (ganti bagian `[...]`):
+## 1. `peta-kerajaan.png`
 
 ```
-Using the uploaded image only as a style reference (same chibi proportions, thin clean outlines, soft ink-and-watercolor storybook look), draw a NEW different character: [DESKRIPSI]. Full body, standing, front view, friendly expression, centered, on a perfectly flat solid pure green (#00ff00) background, no shadow, no ground, no text. Do NOT give this character wings, glasses, or the navy hair of the reference.
+[STYLE]
+
+A flat top-down map of a small fantasy kingdom town, like a 2D RPG overworld. A large royal castle sits at the top-center behind a stone wall with one gate opening toward the south. Below the castle, a wide central cobblestone plaza with a round fountain. Around the plaza, seven separate buildings seen from above, each with a distinct roof color and a clearly visible door on its south side:
+- left of plaza: a clothing shop (pink-and-white striped awning, a mannequin outside),
+- upper left: a weapon shop (grey roof, crossed sword-and-shield emblem shape without any letters, a weapon rack outside),
+- right of plaza: a bookshop (green roof, stacked crates of books outside),
+- upper right: a beauty salon (lavender roof, a round mirror shape above the door),
+- lower left: an academy school building (blue roof, a small bell tower),
+- lower right: a tavern-style game hall (red roof, a barrel and a table outside),
+- bottom center: a small mystic shrine-temple (purple roof, glowing circle on the ground in front).
+Wide, flat, empty cobblestone or dirt paths connect every door to the plaza so a game character can walk freely. Keep paths free of objects. Decorative trees, flower beds and a river with a small stone bridge only along the outer edges. Even lighting, no cast shadows across paths. The map fills the whole canvas edge to edge.
+```
+
+## 2–9. Ruangan dalam (satu render per ruangan)
+
+Templat (ganti `[RUANGAN]`):
+
+```
+[STYLE]
+
+A flat top-down interior room map for a 2D RPG: [RUANGAN]. The entrance door is at the bottom-center of the image with a doormat. The center of the room is a large open empty floor area for walking; all furniture is placed along the walls and edges. Room walls frame the image on all four sides. No characters, no text.
+```
+
+| File | `[RUANGAN]` |
+|---|---|
+| `dalam-istana.png` | a grand royal throne hall: long red carpet from the door to a golden throne at the top, tall stone pillars on both sides, banners shaped without letters, torches |
+| `dalam-baju.png` | a clothing boutique: clothing racks along the walls, a changing booth with curtain in a corner, a large standing mirror, folded clothes on a counter at the right |
+| `dalam-senjata.png` | a weapon shop: swords, spears and shields on wall racks, an anvil and small forge in a corner, a wooden counter at the right |
+| `dalam-buku.png` | a cozy bookshop: tall bookshelves along three walls, a reading table with candles, a ladder, a counter at the right |
+| `dalam-salon.png` | a beauty salon: two styling chairs facing large mirrors along the top wall, a shelf of bottles and brushes, a waiting sofa |
+| `dalam-akademi.png` | a classroom: a chalkboard at the top, rows of wooden desks on both sides leaving a clear center aisle, a teacher's desk, a globe |
+| `dalam-kedai.png` | a tavern game hall: round tables with stools, a bar counter at the top, a scoreboard on the wall, dartboard and board games on tables |
+| `dalam-kuil.png` | a mystic temple room: a glowing magic circle in the center of the floor, an altar at the top with candles, hanging lanterns, stone floor |
+
+## 10. `shirose-jalan.png` (sprite berjalan)
+
+Unggah `shirose-idle-master.png`.
+
+```
+[STYLE]
+
+Use the uploaded character as the exact identity reference: chibi proportions, navy hair, round pink glasses, black gakuran-style uniform with gold trim and buttons, purple chest emblem, large golden feathered wings. Redraw the same character in the flat style described above (a flat-vector adaptation, keeping every identity detail).
+
+A 4x4 sprite sheet on a perfectly flat solid pure green (#00ff00) background, no shadows, no ground. All cells are the same size; the character is centered with the same scale and feet at the same height in every cell. Top-down RPG three-quarter walking view.
+Row 1: walking down (toward the camera), 4 walk-cycle frames.
+Row 2: walking left, 4 frames.
+Row 3: walking right, 4 frames.
+Row 4: walking up (away from the camera, wings visible), 4 frames.
+```
+
+Kalau tidak konsisten, minta satu baris per render. Cadangan: 4 gambar diam (bawah, kiri, kanan, atas); saya animasikan sendiri.
+
+## 11–18. NPC (satu file tiap orang)
+
+Unggah `shirose-idle-master.png` hanya sebagai referensi gaya.
+
+```
+[STYLE]
+
+A NEW character (not the reference one, no wings, no glasses): [DESKRIPSI]. Chibi proportions, full body, standing, facing the camera in a top-down RPG three-quarter view, friendly expression, centered, on a perfectly flat solid pure green (#00ff00) background, no shadow, no ground.
 ```
 
 | File | `[DESKRIPSI]` |
-|------|----------------|
-| `npc-penjaga-konbini.png` | a young Japanese convenience-store clerk in a striped uniform shirt and cap with a name tag (blank), holding a basket |
-| `npc-petugas-stasiun.png` | a Japanese station attendant in a navy uniform, white gloves and a peaked cap, holding a small flag |
-| `npc-dokter.png` | a kind Japanese doctor in a white coat with a stethoscope, short black hair |
-| `npc-pustakawan.png` | a gentle Japanese librarian woman with round glasses and a cardigan, holding a few books |
-| `npc-nenek.png` | a smiling elderly Japanese neighbor grandmother with gray hair in a bun, wearing a light apron and holding a small paper bag |
-| `npc-anak.png` | a cheerful Japanese elementary-school child with a yellow safety hat and a red school backpack |
+|---|---|
+| `npc-raja.png` | a kind elderly king with a short white beard, a gold crown and a red royal cape |
+| `npc-penjahit.png` | a cheerful tailor woman with a measuring tape around her neck and a pincushion on her wrist |
+| `npc-pandai-besi.png` | a strong blacksmith man with a leather apron and a small hammer |
+| `npc-penjaga-buku.png` | a calm bookkeeper with round spectacles, a long green robe and a pile of books |
+| `npc-penata-rias.png` | a stylish hairdresser with a comb and scissors and a lavender apron |
+| `npc-guru.png` | a strict-but-kind teacher in a blue academic robe holding a wooden pointer |
+| `npc-juru-masak.png` | a jolly tavern cook with a white hat and a big ladle |
+| `npc-pendeta.png` | a mystic priestess in a purple hooded robe holding a glowing orb |
 
-## Opsional
+## Setelah gambar jadi (bagian saya)
 
-- `peta-kota-malam.png`: unggah `peta-kota.png`, prompt: `Redraw this exact same map layout and composition at night: dark blue sky tones, warm glowing windows and street lamps, same buildings in the same positions, same wide empty streets, no text.`
-- `awan-dan-daun.png`: `Soft watercolor clouds and drifting cherry blossom petals on a transparent-looking pale blue background, wide 3:2, no text.` (hanya hiasan)
-
-## Setelah gambar jadi, saya yang mengerjakan
-
-1. Potong background hijau (skrip `cut_bg.py` yang sudah ada di skill `shirose-character-art`), rapikan sprite, ubah ke webp ringan.
-2. Pasang peta, tentukan titik ketuk bangunan dan area yang tidak bisa dilewati.
-3. Hubungkan tiap bangunan ke adegan Kaiwa yang pas (konbini → c13, stasiun → c18, klinik → c09, perpustakaan → c28, supermarket → c12, taman → c22, apartemen → c23, kuil → h37, dst.).
-4. Kontrol: geser jari / tombol panah, jalan di peta, ketuk bangunan untuk masuk.
+1. Potong latar hijau (skrip `cut_bg.py` di skill `shirose-character-art`), kecilkan ke webp.
+2. Pasang peta, titik pintu tiap bangunan, area yang tidak bisa dilewati.
+3. Buat perpindahan dunia: masuk pintu → peta dalam, keluar → kembali ke posisi di depan pintu.
+4. Hubungkan NPC/meja kasir ke fitur di tabel atas. Kontrol: geser jari / tombol panah.
 
 ## Catatan
 
-- Kamu yang merender; semua hasil Gemini adalah gambar bikinan AI. Pastikan syarat penggunaan Gemini untuk pemakaian komersial sudah kamu cek.
-- Karakter Shirose harus tetap identik dengan master (aturan di `references/character-bible-shirose.md`). Kalau sayap/kacamata berubah di hasil render, buang dan ulangi.
+- Karakter Shirose harus tetap identik dengan master (`references/character-bible-shirose.md`). Kalau sayap/kacamata/rambut berubah, buang dan ulangi.
+- Hasil Gemini adalah gambar AI; cek syarat pemakaian komersialnya.
+- Peta bisa tidak persis sesuai layout. Tidak masalah, asal semua bangunan ada dan jalannya lebar dan kosong; titik pintu saya sesuaikan dari hasil gambarnya.
