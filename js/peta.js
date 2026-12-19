@@ -96,9 +96,9 @@ function htmlInfo() {
       <button class="btn ${ada ? "ghost" : ""}" onclick="PT.${ada ? "hapus" : "tambah"}('${sp.id}')">${ada ? "✓ Ada di rencana (hapus)" : "＋ Masukkan ke rencana"}</button></div>
       <p class="cr-sub">Ulasan, foto, dan jam buka dibaca di Google Maps.</p></div>`;
   }
-  if (w) return `<div class="pt-info"><h3><span class="jp">${esc(w.jp)}</span> ${esc(w.nama)}</h3><p>${esc(w.ringkas)}</p>
+  if (w) return `<div class="pt-info"><img class="pt-foto" src="./assets/peta/${esc(w.id)}.webp" alt="" loading="lazy" onerror="this.remove()"><h3><span class="jp">${esc(w.jp)}</span> ${esc(w.nama)}</h3><p>${esc(w.ringkas)}</p>
     <div class="pt-daftar">${w.spot.map(s => `<button onclick="PT.spot('${s.id}')"><i style="background:${WARNA[s.kat] || "#999"}"></i><b>${esc(s.nama)}</b><small>${esc(s.jp)}</small></button>`).join("")}</div></div>`;
-  return `<div class="pt-info pt-kosong">Ketuk sebuah daerah di peta (atau tombol di atas) untuk zoom dan melihat tempat wisatanya.</div>`;
+  return `<div class="pt-info pt-kosong"><img class="pt-foto" src="./assets/peta/jepang.webp" alt="" loading="lazy" onerror="this.remove()">Ketuk sebuah daerah di peta (atau tombol di atas) untuk zoom dan melihat tempat wisatanya.</div>`;
 }
 const htmlTotal = (T) => `<b>${T.hari} hari</b> · perkiraan <b>${rp(T.biaya)}</b> <small>(di luar tiket pesawat dan antar kota)</small>`;
 const totalBaru = () => { const el = document.querySelector(".pt-total"); if (el) el.innerHTML = htmlTotal(hitungRencana(rencana)); };
