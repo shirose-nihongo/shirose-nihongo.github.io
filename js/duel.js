@@ -63,6 +63,9 @@ function avatar() {
 
 export async function renderDuel() {
   const p = prog().menang || {};
+  // dari Kerajaan: "Tantang duel" pada NPC langsung memulai duel dengannya
+  const langsung = window.__duelLawan; window.__duelLawan = null;
+  if (langsung) setTimeout(() => window.DU && window.DU.mulai(langsung), 400);
   const bosTerbuka = (i) => i === 0 || p[LAWAN[i - 1].id];
   const kartu = (l, i) => {
     const kunci = l.bos && !bosTerbuka(i);

@@ -127,7 +127,7 @@ function loop(t0) {
     if (act.dataset.k !== kunci) {
       act.dataset.k = kunci;
       act.innerHTML = !t ? "" : t.aksi === "fitur"
-        ? `<button class="btn" onclick="DN.aksi()">${esc(t.label)}</button> <button class="btn" onclick="route('duel')">⚔️ Tantang duel</button>`
+        ? `<button class="btn" onclick="DN.aksi()">${esc(t.label)}</button> <button class="btn" onclick="window.__duelLawan='${esc(t.duel)}';route('duel')">⚔️ Tantang duel</button>`
         : `<button class="btn" onclick="DN.aksi()">${t.aksi === "keluar" ? "⬅ " : "➡ "}${esc(t.label)}</button>`;
     }
   }
