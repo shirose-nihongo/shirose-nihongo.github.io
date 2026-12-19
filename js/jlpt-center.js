@@ -665,6 +665,7 @@ function htmlHasil() {
     <h3>Selanjutnya?</h3>
     <div class="jx-row wrap">
       <button class="btn gold" onclick="JLPT.bukaReview()">📖 Lihat Pembahasan</button>
+      <button class="btn gold" data-d='${esc(JSON.stringify({ nama: h.nama || "", judul: `JLPT ${h.lv.toUpperCase()} — ${h.judul}`, hasil: J ? `${J.total} / 180 · ${J.lulus ? "Lulus (simulasi)" : "Belum lulus"}` : `Estimasi ${h.skor}%`, sub: `Benar ${h.benar} dari ${h.total} soal`, warna: (J ? J.lulus : h.skor >= 60) ? "#1b7f3b" : "#b00020" }))}' onclick="import('./js/sertifikat.js').then(m=>m.unduh(JSON.parse(this.dataset.d)))">🎓 Sertifikat simulasi</button>
       <button class="btn ghost" onclick="route('jlpt/${h.lv}/${h.jenis}/${h.pkgId}')">🔄 Ulangi ujian sekali lagi</button>
       <button class="btn ghost" onclick="route('jlpt/${h.lv}/${h.jenis}')">← Daftar paket</button>
     </div>

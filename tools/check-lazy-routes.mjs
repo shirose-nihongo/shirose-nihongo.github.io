@@ -14,6 +14,7 @@ const want = {
   kaiwa: keysOf("js/kaiwa.js", "KAIWA_ROUTES"),
   game: keysOf("js/game-center.js", "GAME_ROUTES"),
   dialek: keysOf("js/dialek.js", "DIALEK_ROUTES"),
+  cerita: keysOf("js/cerita.js", "CERITA_ROUTES"),
   info: keysOf("js/info-jepang.js", "INFO_ROUTES"),
   ssw: keysOf("js/ssw.js", "SSW_ROUTES"),
   jft: keysOf("js/jft.js", "JFT_ROUTES"),

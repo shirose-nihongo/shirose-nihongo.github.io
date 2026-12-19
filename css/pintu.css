@@ -41,3 +41,14 @@ button.dk-cap{cursor:pointer;} button.dk-cap:active{border-color:var(--pink);}
 .tr-box b{font-size:17px;} .tr-box p{margin:6px 0 12px; color:var(--gray); font-size:14.5px; line-height:1.5;} .tr-n{font-size:11px; color:var(--pink-light); margin-bottom:4px;}
 .tr-btn{display:flex; justify-content:space-between; align-items:center; gap:8px;} .tr-btn button{background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:10px; padding:8px 14px; font:inherit; cursor:pointer;}
 .tr-btn button.utama{background:var(--pink); border-color:var(--pink);} .tr-btn .tr-skip{background:none; border:0; color:var(--gray);}
+
+/* ---- Cerita (.cr-) ---- */
+.cr-sub{color:var(--gray); font-size:13.5px;} .cr-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:12px 0;}
+.cr-kartu{position:relative; background:var(--navy-2); border:1px solid var(--border); border-radius:14px; padding:0 0 8px; color:var(--white); text-align:left; cursor:pointer; overflow:hidden;}
+.cr-kartu img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; margin-bottom:6px;} .cr-kartu b{padding:0 10px; font-size:14px;}
+.cr-lv{background:var(--pink); color:#fff; font-size:11px; border-radius:8px; padding:1px 7px;} .cr-kartu .cr-lv,.cr-ok{position:absolute; top:6px; left:6px;} .cr-ok{left:auto; right:6px; background:#1b7f3b; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; font-size:13px;}
+.cr-foto{width:100%; max-height:300px; object-fit:cover; border-radius:14px; margin:8px 0;} .cr-bar{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;}
+.cr-k{padding:8px 10px; border-radius:10px; cursor:pointer; margin:4px 0; background:var(--navy-2);} .cr-k .jp{font-family:var(--font-jp); font-size:20px; line-height:2;}
+.cr-teks.tanpa-furi rt{display:none;} .cr-id{color:var(--gray); font-size:13.5px;}
+.cr-voc{display:flex; flex-direction:column; gap:4px; font-size:14px;} .cr-kuis .btn{display:block; width:100%; margin:4px 0;}
+.cr-benar{color:#2ecc71;} .cr-salah{color:#ff6b6b;}

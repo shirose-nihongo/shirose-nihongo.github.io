@@ -965,6 +965,7 @@ function renderHasil(params) {
       <div class="jft-aksi">
         ${r.review ? `<button class="btn" onclick="JFT.tampilReview();this.remove()">📋 Lihat kunci &amp; pembahasan</button>` : `<span class="jft-sub">Pembahasan ujian lama tidak tersimpan, hanya nilainya.</span>`}
         ${r.kode && (r.mode !== "latihan" || /^try/.test(r.kode)) ? `<button class="btn gold" onclick="JFT.ulangi('${esc(r.kode)}')">🔄 Ulangi ujian sekali lagi</button>` : ""}
+        ${sim ? `<button class="btn gold" data-d='${esc(JSON.stringify({ nama: window.__SHIROSE_STATE?.siswa?.nama || "", judul: r.judul, hasil: `Estimasi ${r.skor} / 250`, sub: `Level latihan ${b.k === "*" ? "di bawah 145" : b.k} · benar ${r.benar}/${r.total}`, warna: b.c }))}' onclick="import('./js/sertifikat.js').then(m=>m.unduh(JSON.parse(this.dataset.d)))">🎓 Sertifikat simulasi</button>` : ""}
         <button class="btn ghost" onclick="route('jft-riwayat')">📊 Riwayat nilai sebelumnya</button>
         <button class="btn ghost" onclick="route('${r.lv === "tryout" ? "jft-tryout" : "jft-ujian"}')">↩ ${r.lv === "tryout" ? "Daftar tryout" : "Daftar ujian"}</button>
       </div>
