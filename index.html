@@ -1549,10 +1549,10 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
-<link rel="stylesheet" href="./css/game-center.css?v=20261219a"/>
-<link rel="stylesheet" href="./css/pintu.css?v=20261219a"/>
-<link rel="stylesheet" href="./css/duel.css?v=20261219a"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261219a"/>
+<link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
+<link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
+<link rel="stylesheet" href="./css/duel.css?v=20261219b"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1710,21 +1710,21 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261219a").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261219b").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
-    load: () => import("./js/dialek.js?v=20261219a").then(m => m.DIALEK_ROUTES) },
+    load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya"],
-    load: () => import("./js/lainnya.js?v=20261219a").then(m => m.LAINNYA_ROUTES) },
+    load: () => import("./js/lainnya.js?v=20261219b").then(m => m.LAINNYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261219a").then(m => m.DUNIA_ROUTES) },
+    load: () => import("./js/dunia.js?v=20261219b").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=20261219a").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
-    load: () => import("./js/peta.js?v=20261219a").then(m => m.PETA_ROUTES) },
+    load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
     load: () => import("./js/cerita.js?v=20261219b").then(m => m.CERITA_ROUTES) },
   info: { names: ["info-jepang","info-gaji","info-nenkin"],
-    load: () => import("./js/info-jepang.js?v=20261219a").then(m => m.INFO_ROUTES) },
+    load: () => import("./js/info-jepang.js?v=20261219b").then(m => m.INFO_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
     load: () => import("./js/ssw.js?v=20261215b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
@@ -3316,7 +3316,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261219a').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261219b').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7402,7 +7402,7 @@ FB.onAuth(async (user, siswa) => {
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
-  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261219a").then(m => m.tampilkanPilihan()).catch(() => {}); }
+  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261219b").then(m => m.tampilkanPilihan()).catch(() => {}); }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
