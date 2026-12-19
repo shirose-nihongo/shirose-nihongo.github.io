@@ -1550,6 +1550,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/game-center.css?v=20261219a"/>
+<link rel="stylesheet" href="./css/pintu.css?v=20261219a"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1708,6 +1709,10 @@ const _LAZY = {
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
     load: () => import("./js/game-center.js?v=20261219a").then(m => m.GAME_ROUTES) },
+  dialek: { names: ["dialek"],
+    load: () => import("./js/dialek.js?v=20261219a").then(m => m.DIALEK_ROUTES) },
+  info: { names: ["info-jepang","info-gaji","info-nenkin"],
+    load: () => import("./js/info-jepang.js?v=20261219a").then(m => m.INFO_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
     load: () => import("./js/ssw.js?v=20261215b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
@@ -3165,6 +3170,20 @@ function renderPilihLevel(){
         <span class="desc">Mini game kosakata: Kilat Arti, Kartu Kembar, dan Tebak Bacaan. Dapat XP &amp; koin tiap hari.</span>
         <span class="st">Semua level</span>
       </button>`;
+  const kartuDialek = `
+      <button class="jlpt-card kana" data-kanji="方" onclick="route('dialek')">
+        <span class="lv">方言</span>
+        <span class="jpname">Dialek Jepang</span>
+        <span class="desc">Kata standar vs. Kansai, Hakata, Nagoya, Hiroshima, Tohoku, dan Okinawa. Ketuk untuk mendengar.</span>
+        <span class="st">Semua level</span>
+      </button>`;
+  const kartuInfo = `
+      <button class="jlpt-card kana" data-kanji="日" onclick="route('info-jepang')">
+        <span class="lv">日本ガイド</span>
+        <span class="jpname">Info Jepang</span>
+        <span class="desc">Kalkulator perkiraan gaji bersih dan uang nenkin untuk calon pekerja di Jepang.</span>
+        <span class="st">Perkiraan, bukan slip gaji</span>
+      </button>`;
   // JFT: bila tidak ada akses sama sekali → kartu gelap & terkunci sejak awal (tidak bisa dibuka). SSW tetap bisa dimasuki (siswa bisa melihat pulau-pulaunya).
   const jftBuka = state.siswa?.aksesJft !== false && state.siswa?.aksesJftLevel?.ir0 !== false;
   const kartuJft = !jftBuka ? `
@@ -3231,11 +3250,12 @@ function renderPilihLevel(){
       </button>` : "";
   // Kartu Pelajaran baru ditampilkan bila siswa diberi akses (cek async karena bisa mengikuti pengaturan kelas).
   if (!window.__gateKelasOk) { const g0 = JSON.stringify(gate); setTimeout(() => { loadKelasAkses().catch(() => {}).then(() => { window.__gateKelasOk = true; const g1 = JSON.stringify({ kaiwa: kaiwaUmumBoleh() || _kwBid.some(kaiwaBidangBoleh), ssw: sswAdaAkses() }); if (g1 !== g0 && (location.hash.slice(1) || "") === "pilih-level") route("pilih-level"); }); }, 0); }
+  setTimeout(() => { import("./js/tour.js?v=20261219a").then(m => m.mulaiTurKalauBaru()).catch(() => {}); }, 0);   // tur awal: sekali per perangkat
   setTimeout(() => { bolehPelajaran().then(ok => { const el = document.querySelector(".jlpt-card.pelajaran"); if (el && ok) el.style.display = ""; }).catch(() => {}); }, 0);
   // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
   const urutanKartu = [
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
-    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuGame, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
+    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuGame, true], [kartuDialek, true], [kartuInfo, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
   return `
     <div class="jlpt-pick">
@@ -3247,7 +3267,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/tour.js?v=20261219a').then(m => m.mulaiTur())">❓ Tur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
