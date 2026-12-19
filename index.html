@@ -1713,6 +1713,8 @@ const _LAZY = {
     load: () => import("./js/game-center.js?v=20261219a").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219a").then(m => m.DIALEK_ROUTES) },
+  lainnya: { names: ["lainnya"],
+    load: () => import("./js/lainnya.js?v=20261219a").then(m => m.LAINNYA_ROUTES) },
   dunia: { names: ["dunia"],
     load: () => import("./js/dunia.js?v=20261219a").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
@@ -3194,6 +3196,13 @@ function renderPilihLevel(){
         <span class="desc">Cerita pendek bergambar dengan furigana, suara, dan kuis.</span>
         <span class="st">N5–N4</span>
       </button>`;
+  const kartuLainnya = `
+      <button class="jlpt-card kana" data-kanji="他" onclick="route('lainnya')">
+        <span class="lv">その他</span>
+        <span class="jpname">Lainnya</span>
+        <span class="desc">Info Jepang, Kerajaan Shirose, Arena Duel, Ruang Game, Cerita &amp; Berita, Peta Wisata, dan Dialek.</span>
+        <span class="st">Semua level</span>
+      </button>`;
   const kartuDunia = `
       <button class="jlpt-card kana" data-kanji="城" onclick="route('dunia')">
         <span class="lv">王国</span>
@@ -3292,8 +3301,9 @@ function renderPilihLevel(){
   setTimeout(() => { bolehPelajaran().then(ok => { const el = document.querySelector(".jlpt-card.pelajaran"); if (el && ok) el.style.display = ""; }).catch(() => {}); }, 0);
   // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
   const urutanKartu = [
+    [kartuLainnya, true],
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
-    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuGame, true], [kartuDunia, true], [kartuDuel, true], [kartuCerita, true], [kartuPeta, true],[kartuDialek, true], [kartuInfo, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
+    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
   return `
     <div class="jlpt-pick">
