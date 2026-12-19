@@ -16,6 +16,7 @@ const ok = (c, m) => { if (!c) { console.error("GAGAL:", m); process.exitCode = 
 const r = await pg.locator("#tj-ov").boundingBox();
 ok(r && r.y === 0 && r.width === 420 && r.height === 800, "overlay menutupi layar penuh (" + JSON.stringify(r) + ")");
 ok(await pg.locator(".tj-card").count() === 3, "3 pilihan");
+for (let i = 0; i < 3; i++) { const c = await pg.locator(".tj-card").nth(i).boundingBox(); ok(c.width >= 380 && c.height >= 150, "kartu " + (i + 1) + " besar (" + Math.round(c.width) + "x" + Math.round(c.height) + ")"); }
 await pg.screenshot({ path: "/tmp/pilih-tujuan.png" });
 for (const [i, rute] of [[0, "home"], [1, "lainnya"], [2, "dunia"]]) {
   await pg.evaluate(async (B) => { document.getElementById("tj-ov")?.remove(); window.__rt = []; (await import(B + "js/pilih-tujuan.js")).tampilkanPilihan(true); }, B);
