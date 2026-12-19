@@ -4,7 +4,7 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { chibiSvg } from "./chibi.js";
+import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -75,7 +75,7 @@ let W = null;              // keadaan dunia yang sedang jalan
 const root = () => document.getElementById("dn-root");
 const stop = () => { if (W) { cancelAnimationFrame(W.raf); document.removeEventListener("keydown", W.kd); document.removeEventListener("keyup", W.ku); W = null; } };
 
-function avatar() { try { return chibiSvg(S().siswa?.karakter || {}, "netral"); } catch (e) { return "🙂"; } }
+function avatar() { try { return charSvg(S().siswa?.karakter || {}, "netral"); } catch (e) { return "🙂"; } }
 
 export async function renderDunia() {
   return `<div class="dn-wrap" id="dn-root"><div class="dn-msg">Memuat…</div></div>`;

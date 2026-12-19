@@ -9,7 +9,7 @@
 .dn-tag{position:absolute;transform:translate(-50%,-190%);background:rgba(10,20,50,.78);color:#fff;font-size:.62rem;font-weight:700;padding:1px 6px;border-radius:8px;white-space:nowrap;pointer-events:none;z-index:4}
 .dn-view{position:relative;overflow:hidden;height:min(68vh,600px);border:2px solid var(--navy);border-radius:14px;background:#2d5a3d}
 .dn-stage.luas{position:absolute;left:0;top:0;max-width:none;border:0;border-radius:0;will-change:transform}
-.dn-stage.luas .dn-me{width:3.4%}
+.dn-stage.luas .dn-me{width:4.2%}
 .dn-act{min-height:48px;margin-top:8px;text-align:center}
 .dn-hint{text-align:center;color:var(--gray);font-size:.8rem;margin:4px 0}
 .dn-msg{padding:30px;text-align:center}
