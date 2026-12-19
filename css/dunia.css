@@ -1,4 +1,4 @@
-/* Dunia Kerajaan Shirose (js/dunia.js) */
+/* Dunia Kerajaan Shirose (js/dunia.js) + pilihan tujuan (js/pilih-tujuan.js) */
 .dn-wrap{max-width:980px;margin:0 auto;padding:10px}
 .dn-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:var(--navy)}
 .dn-stage{position:relative;width:100%;background-size:100% 100%;border-radius:14px;overflow:hidden;border:2px solid var(--navy);touch-action:manipulation;cursor:pointer}
@@ -10,3 +10,10 @@
 .dn-act{min-height:48px;margin-top:8px;text-align:center}
 .dn-hint{text-align:center;color:var(--gray);font-size:.8rem;margin:4px 0}
 .dn-msg{padding:30px;text-align:center}
+#tj-ov{position:fixed;inset:0;z-index:9000;background:rgba(8,12,30,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.tj-box{background:var(--white);color:var(--navy);border-radius:18px;padding:18px;max-width:520px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.tj-box h2{margin:0 0 12px}
+.tj-grid{display:grid;gap:10px;margin-bottom:12px}
+.tj-card{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px;border:2px solid var(--border);border-radius:14px;background:var(--white);cursor:pointer;font:inherit;color:inherit}
+.tj-card:hover{border-color:var(--pink)}
+.tj-ik{font-size:2rem}.tj-ds{font-size:.8rem;color:var(--gray)}

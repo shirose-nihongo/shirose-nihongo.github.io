@@ -2680,6 +2680,9 @@ const routes = {
   ..._lazyRoutes("jft"),
   // Buku 1 digital: Pulau Pelajaran JFT (js/buku1.js)
   ..._lazyRoutes("buku1"),
+  // Fitur "Seputar Jepang" + Kerajaan Shirose (modul lazy; tanpa baris ini rutenya tidak terdaftar)
+  ..._lazyRoutes("game"), ..._lazyRoutes("dialek"), ..._lazyRoutes("peta"), ..._lazyRoutes("cerita"), ..._lazyRoutes("info"),
+  ..._lazyRoutes("lainnya"), ..._lazyRoutes("dunia"), ..._lazyRoutes("duel"),
 };
 
 // Routes that depend on state.level (and therefore on aksesLevel).
@@ -3297,11 +3300,9 @@ function renderPilihLevel(){
       </button>` : "";
   // Kartu Pelajaran baru ditampilkan bila siswa diberi akses (cek async karena bisa mengikuti pengaturan kelas).
   if (!window.__gateKelasOk) { const g0 = JSON.stringify(gate); setTimeout(() => { loadKelasAkses().catch(() => {}).then(() => { window.__gateKelasOk = true; const g1 = JSON.stringify({ kaiwa: kaiwaUmumBoleh() || _kwBid.some(kaiwaBidangBoleh), ssw: sswAdaAkses() }); if (g1 !== g0 && (location.hash.slice(1) || "") === "pilih-level") route("pilih-level"); }); }, 0); }
-  setTimeout(() => { import("./js/tour.js?v=20261219a").then(m => m.mulaiTurKalauBaru()).catch(() => {}); }, 0);   // tur awal: sekali per perangkat
   setTimeout(() => { bolehPelajaran().then(ok => { const el = document.querySelector(".jlpt-card.pelajaran"); if (el && ok) el.style.display = ""; }).catch(() => {}); }, 0);
   // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
   const urutanKartu = [
-    [kartuLainnya, true],
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
     [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
@@ -3315,7 +3316,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/tour.js?v=20261219a').then(m => m.mulaiTur())">❓ Tur</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261219a').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7400,7 +7401,8 @@ FB.onAuth(async (user, siswa) => {
   if (window.DEMO) window.DEMO.bar();   // pita "MODE DEMO" (hanya tampil untuk akun demo)
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
-  if (user) { try { cekLoginReward(); } catch(e) {} }   // reward login hanya muncul SESUDAH login
+  // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
+  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261219a").then(m => m.tampilkanPilihan()).catch(() => {}); }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
