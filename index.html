@@ -2180,7 +2180,7 @@ function renderLogin(){
         <div class="form-group"><label>Password</label><input type="password" id="demo-pwd" placeholder="Minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') demoEmailNow()"/></div>
         <button class="btn" id="demo-btn" onclick="demoEmailNow()">Buat Akun Demo</button>
         <div id="demo-info" class="auth-err" style="margin-top:8px"></div>
-        <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;line-height:1.5;text-align:left">🔒 <b>Kenapa tidak login pakai Google?</b> Demi keamanan akun Google kamu. Shirose tidak meminta atau menyimpan akun Google siapa pun: cukup username dan password khusus Shirose. Lupa password? Chat admin untuk diganti.</div>
+        ${gBtn("demoGoogleNow", "Lanjut dengan Google")}
         <button class="btn ghost" onclick="setLoginStep('masuk')" style="font-size:12px;margin-top:8px">Sudah punya akun? Login</button>
         <button class="btn ghost" onclick="setLoginStep('pilih')" style="font-size:12px">← Kembali</button>
       </div>
@@ -2233,7 +2233,7 @@ function renderLogin(){
           <p style="font-size:12px; color:var(--gray); margin:6px 0 8px;">Coba dulu gratis 1 hari, semua materi terbuka penuh.</p>
           <button class="btn" onclick="setLoginStep('demo')">Buat akun demo (1 hari)</button>
         </div>
-        <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;line-height:1.5;text-align:left">🔒 <b>Kenapa tidak login pakai Google?</b> Demi keamanan akun Google kamu. Shirose tidak meminta atau menyimpan akun Google siapa pun: cukup username dan password khusus Shirose. Lupa password? Chat admin untuk diganti.</div>
+        ${gBtn("googleLoginNow", "Masuk dengan Google")}
         <button class="btn ghost" onclick="setLoginStep('pilih')" style="margin-top:12px;">← Kembali</button>
 
       </div>
