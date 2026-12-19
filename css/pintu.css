@@ -68,3 +68,19 @@ button.dk-cap{cursor:pointer;} button.dk-cap:active{border-color:var(--pink);}
 .cr-pop{position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:60; width:min(94vw,440px); display:flex; align-items:center; gap:10px; background:var(--navy-2); border:1px solid var(--pink); border-radius:16px; padding:12px 14px; box-shadow:0 10px 30px rgba(0,0,0,.5);}
 .cr-pop .jp{font-family:var(--font-jp); font-size:22px;} .cr-pop span{flex:1; color:var(--gray);} .cr-pop .btn{min-height:0; padding:8px 12px; font-size:15px;}
 .cr-bar .btn{min-height:0; padding:8px 14px; font-size:15px;}
+
+/* ---- Peta Wisata (.pt-) ---- */
+.pt-svg{width:100%; max-width:380px; display:block; margin:8px auto; background:linear-gradient(160deg,var(--navy-4,#0d1024),var(--navy)); border:1px solid var(--border); border-radius:16px;}
+.pt-pulau{fill:var(--navy-3,#2a3270); stroke:var(--border); stroke-width:1.5;} .pt-gar{stroke:var(--border); stroke-dasharray:3 3; fill:none;}
+.pt-kota{cursor:pointer;} .pt-kota circle{fill:var(--pink); transition:r .15s;} .pt-kota .pt-hit{fill:transparent;}
+.pt-kota text{fill:var(--white); font-size:10px; font-weight:700; paint-order:stroke; stroke:var(--navy); stroke-width:3px;}
+.pt-kota.plan circle:not(.pt-hit){fill:#2ecc71;} .pt-kota.on circle:not(.pt-hit){r:8; stroke:#fff; stroke-width:2;}
+.pt-info,.pt-plan{background:var(--navy-2); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:12px;}
+.pt-kosong{color:var(--gray); font-size:14px;} .pt-info h3,.pt-plan h3{margin:0 0 6px;} .pt-info h3 small{color:var(--gray); font-weight:400; font-size:13px;}
+.pt-info ul{margin:6px 0 10px; padding-left:20px; line-height:1.6;} .pt-musim{color:var(--gray); font-size:13.5px; margin:4px 0;}
+.pt-kata{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+.pt-kata button{background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:999px; padding:5px 12px; cursor:pointer; font-size:14px;}
+.pt-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);} .pt-row b{flex:1 1 120px;}
+.pt-row label{font-size:12px; color:var(--gray); display:flex; align-items:center; gap:4px;} .pt-row input{width:72px; background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:8px; padding:4px 6px;}
+.pt-row button,.pt-ctl button{background:var(--navy); color:var(--white); border:1px solid var(--border); border-radius:8px; padding:4px 9px; cursor:pointer;}
+.pt-total{margin-top:10px; font-size:15px;}

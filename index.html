@@ -1711,6 +1711,8 @@ const _LAZY = {
     load: () => import("./js/game-center.js?v=20261219a").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219a").then(m => m.DIALEK_ROUTES) },
+  peta: { names: ["peta"],
+    load: () => import("./js/peta.js?v=20261219a").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
     load: () => import("./js/cerita.js?v=20261219b").then(m => m.CERITA_ROUTES) },
   info: { names: ["info-jepang","info-gaji","info-nenkin"],
@@ -3186,6 +3188,13 @@ function renderPilihLevel(){
         <span class="desc">Cerita pendek bergambar dengan furigana, suara, dan kuis.</span>
         <span class="st">N5–N4</span>
       </button>`;
+  const kartuPeta = `
+      <button class="jlpt-card kana" data-kanji="旅" onclick="route('peta')">
+        <span class="lv">旅行</span>
+        <span class="jpname">Peta Wisata</span>
+        <span class="desc">Ketuk kota di peta, lihat tempat wisata dan kata berguna, lalu susun rencana perjalanan.</span>
+        <span class="st">Semua level</span>
+      </button>`;
   const kartuInfo = `
       <button class="jlpt-card kana" data-kanji="日" onclick="route('info-jepang')">
         <span class="lv">日本ガイド</span>
@@ -3264,7 +3273,7 @@ function renderPilihLevel(){
   // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
   const urutanKartu = [
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
-    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuGame, true], [kartuCerita, true], [kartuDialek, true], [kartuInfo, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
+    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuGame, true], [kartuCerita, true], [kartuPeta, true],[kartuDialek, true], [kartuInfo, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
   return `
     <div class="jlpt-pick">
