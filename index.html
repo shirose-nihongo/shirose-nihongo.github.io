@@ -1549,6 +1549,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261109j"/>
 <link rel="stylesheet" href="./css/kana-center.css?v=20261114f"/>
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
+<link rel="stylesheet" href="./css/game-center.css?v=20261219a"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1705,6 +1706,8 @@ const _LAZY = {
     load: () => import("./js/kana-center.js?v=20261128b").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
+  game: { names: ["game"],
+    load: () => import("./js/game-center.js?v=20261219a").then(m => m.GAME_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
     load: () => import("./js/ssw.js?v=20261215b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
@@ -3155,6 +3158,13 @@ function renderPilihLevel(){
         <span class="st">🔒 Berlangganan →</span>
       </button>`;
   const kartuKaiwaSsw = "";
+  const kartuGame = `
+      <button class="jlpt-card kana" data-kanji="遊" onclick="route('game')">
+        <span class="lv">ゲーム</span>
+        <span class="jpname">Ruang Game</span>
+        <span class="desc">Mini game kosakata: Kilat Arti, Kartu Kembar, dan Tebak Bacaan. Dapat XP &amp; koin tiap hari.</span>
+        <span class="st">Semua level</span>
+      </button>`;
   // JFT: bila tidak ada akses sama sekali → kartu gelap & terkunci sejak awal (tidak bisa dibuka). SSW tetap bisa dimasuki (siswa bisa melihat pulau-pulaunya).
   const jftBuka = state.siswa?.aksesJft !== false && state.siswa?.aksesJftLevel?.ir0 !== false;
   const kartuJft = !jftBuka ? `
@@ -3225,7 +3235,7 @@ function renderPilihLevel(){
   // Urutan kartu: yang SUDAH terbuka di atas (urutan asli dijaga), yang terkunci di bawah. Akun akses penuh = urutan biasa.
   const urutanKartu = [
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
-    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
+    [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuGame, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
   return `
     <div class="jlpt-pick">
