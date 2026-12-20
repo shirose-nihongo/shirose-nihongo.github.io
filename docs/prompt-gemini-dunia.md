@@ -15,7 +15,7 @@ Layout (viewed from above, slight 3/4 angle):
 - RIGHT of plaza: a bookshop, a Japanese academy (school building with a big roof), and a small inn/kedai.
 - BOTTOM CENTER: a small Shinto shrine with a red torii gate and stone steps.
 - A wide dirt road leaves the plaza to the EAST edge of the map (it continues off-map to a village), with a wooden signpost at the edge.
-- Edges framed by cherry blossom trees, pines, and stone lanterns. A shallow stream with a small arched wooden bridge at the bottom-left.
+- Edges framed by cherry blossom trees, pines, and stone lanterns. A stream crosses the bottom-left; a wooden bridge crosses it, and a clear road from the plaza leads to the bridge and continues off the bottom edge of the map (the way to the harbor), with a wooden signpost.
 - All building doors face the plaza/road and are clearly visible. All roads are wide and continuous, nothing blocks a road.
 Style: Japanese Edo-period fantasy town, kawaii, clean vector-like painting, crisp edges, very high detail, sharp.
 ```
