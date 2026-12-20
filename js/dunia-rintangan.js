@@ -13,7 +13,7 @@ export const RINTANGAN = {
     r: [
       [0, 0, 100, 3.5],                                                 // pohon tepi atas
       [33.5, 5, 33.5, 28], [33.5, 33, 14, 6], [53, 33, 14, 6],          // istana + tembok (gerbang 47,5–53 terbuka)
-      [8, 6, 17, 20], [0, 18, 7, 20], [0, 44, 6, 16], [20, 3, 6, 9],    // bengkel senjata + pohon sakura kiri
+      [8, 6, 17, 20], [0, 18, 7, 20], [0, 44, 6, 16],    // bengkel senjata + pohon tepi kiri
       [8, 29, 17, 23],                                                  // toko baju
       [9, 55, 17, 23],                                                  // salon
       [76, 4, 17, 23],                                                  // toko buku
@@ -73,6 +73,18 @@ export const RINTANGAN = {
   rumah: RUANG([[37, 33, 26, 10], [62, 53, 17, 17], [8, 73, 17, 12]]),
   istana: { r: [[15, 70, 6, 16], [81, 70, 6, 16]], p: [], buka: [], lantai: [[[8, 48], [92, 48], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88]], [[43, 30], [57, 30], [57, 48], [43, 48]]] },
 };
+/* Pohon sakura (kanopi, [x, y, lebar, tinggi] persen gambar; terdeteksi dari warna di gambar). Batang di bawah kanopi = 30% tinggi kanopi.
+ * Hanya batangnya yang menghalangi; kanopi digambar ulang DI ATAS karakter yang berdiri di belakangnya (lihat dunia.js, lapisan .dn-occ). */
+export const OCC = {
+  kerajaan: [[20.9, 4.0, 5.8, 8.2], [72.9, 5.3, 4.8, 7.7], [94.3, 16.9, 5.7, 9.8], [0.0, 19.0, 6.7, 10.4], [36.8, 40.6, 5.5, 7.3], [58.6, 40.6, 5.3, 7.3], [0.0, 45.1, 6.5, 10.4], [37.6, 57.1, 5.9, 7.8], [57.2, 57.1, 6.0, 7.7], [50.1, 69.7, 5.7, 7.9], [92.9, 71.6, 7.1, 11.2], [84.3, 83.9, 9.0, 11.4]],
+  desa: [[31.0, 8.6, 6.3, 10.2], [13.0, 12.8, 7.4, 10.1], [83.1, 41.3, 8.4, 10.8], [32.8, 67.3, 7.5, 11.1]],
+  pelabuhan: [[93.3, 62.3, 6.7, 12.6], [0.0, 68.9, 5.7, 11.2], [10.9, 88.2, 12.6, 11.8], [76.9, 88.5, 12.4, 11.5]],
+};
+export const tinggiOcc = (h) => h * 1.3;   // kanopi + batang
+for (const [id, list] of Object.entries(OCC)) for (const [x, y, w, h] of list) {
+  const dasar = y + tinggiOcc(h), cx = x + w / 2;
+  RINTANGAN[id].r.push([cx - 1.3, dasar - 1.6, 2.6, 1.6]);   // batang pohon
+}
 /* ruangan dalam yang gambarnya belum diganti: dinding atas/kiri/kanan/bawah (pintu keluar di tengah bawah) + meja/altar di depan NPC */
 const DALAM = { r: [[0, 0, 100, 25], [0, 0, 6, 100], [94, 0, 6, 100], [0, 95.5, 41, 4.5], [59, 95.5, 41, 4.5], [45, 33, 10, 5]], p: [], buka: [] };
 for (const k of ["baju", "buku", "salon", "akademi", "kedai"]) RINTANGAN[k] = DALAM;

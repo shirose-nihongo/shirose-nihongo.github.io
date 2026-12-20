@@ -5,7 +5,12 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas } from "./dunia-rintangan.js?v=20261221a";   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221b";
+/* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
+const occ = (id, bg) => (OCC[id] || []).map(([x, y, w, h0]) => {
+  const h = tinggiOcc(h0);
+  return `<i class="dn-occ" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)};background-image:url(${IMG(bg)});background-size:${10000 / w}% ${10000 / h}%;background-position:${x / (100 - w) * 100}% ${y / (100 - h) * 100}%"></i>`;
+}).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
 const W5 = (n) => "npc-" + n, B5 = (n) => "bos-" + n;
 const WARGA_KOTA = ["guru", "juru-masak", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku", "penjahit", "guru", "juru-masak", "penjahit", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku"].map(W5);
 const WARGA_DESA = ["guru", "juru-masak", "penjahit", "penjaga-buku", "pendeta", "penata-rias", "pandai-besi", "guru", "juru-masak", "penjahit", "pendeta"].map(W5);
@@ -139,8 +144,9 @@ function masukScene(id, dariId) {
   W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   W.warga = (sc.warga || []).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, tunggu: Math.random() * 3, kec: 55 + Math.random() * 35 }));
   el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : ""} style="background-image:url(${IMG(sc.bg)})">
-      ${sc.titik.filter(t => t.npc).map(t => `<img class="dn-npc" src="${IMG("npc-" + t.npc)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y}%">`).join("")}
-      ${W.warga.map((w, i) => `<img class="dn-npc dn-warga${/^bos-/.test(w.n) ? " besar" : ""}" id="dn-w${i}" src="${IMG(w.n)}" alt="" draggable="false" style="left:${w.x}%;top:${w.y}%">`).join("")}
+      ${occ(id, sc.bg)}
+      ${sc.titik.filter(t => t.npc).map(t => `<img class="dn-npc" src="${IMG("npc-" + t.npc)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}">`).join("")}
+      ${W.warga.map((w, i) => `<img class="dn-npc dn-warga${/^bos-/.test(w.n) ? " besar" : ""}" id="dn-w${i}" src="${IMG(w.n)}" alt="" draggable="false" style="left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}">`).join("")}
       ${sc.titik.map(penanda).join("")}
       <span class="dn-tuju" id="dn-tuju" hidden></span>
       <div class="dn-me" id="dn-me"><span class="dn-av">${avatar()}</span></div>
@@ -176,7 +182,7 @@ function ukur() {
 
 function tampil() {
   const me = document.getElementById("dn-me"); if (!me) return;
-  me.style.left = W.pos.x + "%"; me.style.top = W.pos.y + "%";
+  me.style.left = W.pos.x + "%"; me.style.top = W.pos.y + "%"; me.style.zIndex = Math.round(W.pos.y * 10) + 1;
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage");
   if (!v || !st) return;
   const geser = (c, s, vs) => s <= vs ? (vs - s) / 2 : -Math.max(0, Math.min(s - vs, c - vs / 2));
@@ -199,7 +205,7 @@ function gerakWarga(dt) {
     if (d < .9) { w.jalur.shift(); if (!w.jalur.length) w.jalur = null; return; }
     const px = vx / kx, py = vy / ky, n = Math.hypot(px, py);   // arah dihitung dalam piksel agar lurus menuju titik (persen x ≠ persen y)
     w.x += px / n * w.kec * kx * dt; w.y += py / n * w.kec * ky * dt;
-    el.style.left = w.x + "%"; el.style.top = w.y + "%"; el.style.zIndex = 2;
+    el.style.left = w.x + "%"; el.style.top = w.y + "%"; el.style.zIndex = Math.round(w.y * 10);
     el.classList.add("jalan"); el.classList.toggle("flip", vx < 0);
   });
 }

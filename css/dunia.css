@@ -60,3 +60,5 @@ body.dn-aktif{overflow:hidden}
 .tj-card{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px;border:2px solid var(--border);border-radius:14px;background:var(--white);cursor:pointer;font:inherit;color:inherit}
 .tj-card:hover{border-color:var(--pink)}
 .tj-ik{font-size:2rem}.tj-ds{font-size:.8rem;color:var(--gray)}
+.dn-occ{position:absolute;pointer-events:none;background-repeat:no-repeat}
+.dn-tag,.dn-ban,.dn-koin,.dn-tuju{z-index:5000!important}
