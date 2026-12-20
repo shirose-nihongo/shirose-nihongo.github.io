@@ -5,9 +5,7 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261220c";   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { PETA, blokir } from "./dunia-peta.js?v=20261220c";
-import { gambar } from "./dunia-gambar.js?v=20261220c";
+import { terhalang, carijalan, bebas } from "./dunia-rintangan.js?v=20261221a";   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
 const W5 = (n) => "npc-" + n, B5 = (n) => "bos-" + n;
 const WARGA_KOTA = ["guru", "juru-masak", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku", "penjahit", "guru", "juru-masak", "penjahit", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku"].map(W5);
 const WARGA_DESA = ["guru", "juru-masak", "penjahit", "penjaga-buku", "pendeta", "penata-rias", "pandai-besi", "guru", "juru-masak", "penjahit", "pendeta"].map(W5);
@@ -25,30 +23,72 @@ const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
     { x: 50, y: 38, npc, aksi: "fitur", label: fitur.label, route: fitur.route, duel: npc },
   ],
 });
-/* 16 kapal yang tergambar di peta pelabuhan (x%, y%, bidang SSW). 4 bidang lain belum punya kapal di gambar. Tujuan sementara: menu SSW umum. */
-/* [x%, y%, nama, ikon cadangan, slug]. Koin: ./assets/dunia/koin-<slug>.webp bila ada; kalau belum, koin perunggu CSS + ikon. */
+/* 16 kapal di peta pelabuhan. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
+const KAPAL_X = [5.2, 11.2, 15.3, 21.6, 28.3, 35, 40.8, 47.4, 52.5, 59.3, 64.1, 70.8, 75.9, 80.7, 88.5, 95.2];
+const pierY = (x) => x <= 30 ? 72 - (x - 10) * 1.2 : 47.5;   // garis tengah dermaga: miring dari kiri bawah lalu mendatar
 const KAPAL = [
-  [19.2, 89.9, "Kebersihan Gedung", "🧹", "kebersihan"], [20, 80.6, "Perawatan (Kaigo)", "🤝", "kaigo"], [21.8, 74.3, "Manufaktur Makanan", "🍞", "makanan"], [23.1, 65.5, "Restoran", "🍜", "restoran"],
-  [26.3, 58.7, "Pertanian", "🌾", "pertanian"], [29.4, 53, "Konstruksi", "🏗️", "konstruksi"], [33.5, 47.8, "Akomodasi", "🏨", "akomodasi"], [37.7, 43.1, "Peternakan", "🐄", "peternakan"],
-  [41.6, 39, "Perikanan", "🐟", "perikanan"], [46.3, 34.8, "Perawatan Mobil", "🔧", "mobil"], [50.7, 32.2, "Manufaktur Industri", "⚙️", "industri"], [55.9, 32.2, "Industri Kayu", "🪵", "kayu"],
-  [60.8, 31.7, "Transportasi Mobil", "🚚", "angkutan"], [65.3, 31.7, "Kehutanan", "🌲", "hutan"], [69.7, 36.4, "Linen", "🧺", "linen"], [73.3, 40, "Kereta", "🚆", "kereta"],
-];
+  ["Kebersihan Gedung", "🧹", "kebersihan", "building-cleaning"], ["Perawatan (Kaigo)", "🤝", "kaigo", "kaigo", "pulau-kaigo"], ["Manufaktur Makanan", "🍞", "makanan", "food-manufacturing"], ["Restoran", "🍜", "restoran", "food-service", "pulau-restoran"],
+  ["Pertanian", "🌾", "pertanian", "agriculture", "pulau-pertanian"], ["Konstruksi", "🏗️", "konstruksi", "construction", "pulau-konstruksi"], ["Akomodasi", "🏨", "akomodasi", "accommodation"], ["Peternakan", "🐄", "peternakan", "livestock"],
+  ["Perikanan", "🐟", "perikanan", "fishery", "pulau-perikanan"], ["Perawatan Mobil", "🔧", "mobil", "auto-maintenance"], ["Manufaktur Industri", "⚙️", "industri", "industrial-mfg"], ["Industri Kayu", "🪵", "kayu", "wood-industry"],
+  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport"], ["Kehutanan", "🌲", "hutan", "forestry"], ["Linen", "🧺", "linen", "linen-supply"], ["Kereta", "🚆", "kereta", "railway-vehicle", "pulau-kereta"],
+].map(([nama, ikon, slug, ssw, pulau], i) => { const x = Math.min(97, KAPAL_X[i] + 3); return { x, y: pierY(x), nama, ikon, slug, ssw, pulau }; });
+/* pulau: lobby bidang di tengah pulau → modul SSW asli; dermaga di bawah → kembali ke pelabuhan */
+const pulau = (id, nama, ssw, lobi) => ({
+  bg: "pulau-" + id, ratio: "1344/756", luas: 1500, nama, spawn: [50, 90], induk: "pelabuhan",
+  titik: [
+    { x: 50, y: 96, aksi: "keluar", label: "Ke pelabuhan" },
+    { x: 50, y: lobi, aksi: "route", route: "ssw-peta/" + ssw, label: "Masuk lobi " + nama.replace("Pulau ", "") },
+  ],
+});
+const K = (id) => KAPAL.find(k => k.pulau === "pulau-" + id);
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
-  // Tiga area bertile digambar lewat kode (dunia-peta.js + dunia-gambar.js): pintu, rintangan & gambar berasal dari data yang sama.
-  kerajaan: { peta: "kerajaan", nama: "Kerajaan Shirose", spawn: [50, 66], spawnDari: { desa: [93, 60] }, warga: WARGA_KOTA },
-  desa: { peta: "desa", nama: "Desa Warga", spawn: [8, 60], spawnDari: { kerajaan: [8, 60], markas: [91, 24] }, warga: WARGA_DESA },
-  markas: { peta: "markas", nama: "Markas Oni", spawn: [10, 84], spawnDari: { desa: [10, 84] }, warga: WARGA_ONI },
-  rumah: dalam("rumah", "Rumah Pak Haru", "guru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa", "akademi"),
-  warung: dalam("warung", "Warung Sakura", "juru-masak", { label: "Ruang Game", route: "game" }, "desa", "kedai"),
-  dojo: dalam("dojo", "Dojo", "pandai-besi", { label: "Tantang duel", route: "duel" }, "desa", "senjata"),
-  pelabuhan: {
-    bg: "peta-pelabuhan-hd", ratio: "1923/962", luas: 1500, nama: "Pelabuhan SSW", spawn: [17, 18],
+  kerajaan: {
+    bg: "peta-kerajaan2", ratio: "1344/756", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 50], spawnDari: { desa: [80, 92], pelabuhan: [16, 92] }, warga: WARGA_KOTA,
     titik: [
-      { x: 8, y: 8, aksi: "keluar", label: "Ke Kerajaan" },
-      ...KAPAL.map(([x, y, nama, ikon, slug]) => ({ x, y, aksi: "route", route: "ssw", label: "⛵ " + nama, nama, ikon, slug })),
+      { x: 50, y: 37, aksi: "masuk", ke: "istana", label: "Istana" },
+      { x: 19, y: 29, aksi: "masuk", ke: "senjata", label: "Toko Senjata" },
+      { x: 17, y: 54, aksi: "masuk", ke: "baju", label: "Toko Baju" },
+      { x: 20, y: 81, aksi: "masuk", ke: "salon", label: "Salon" },
+      { x: 83, y: 29, aksi: "masuk", ke: "buku", label: "Toko Buku" },
+      { x: 82, y: 57, aksi: "masuk", ke: "akademi", label: "Akademi" },
+      { x: 83, y: 84, aksi: "masuk", ke: "kedai", label: "Kedai Permainan" },
+      { x: 58, y: 89, aksi: "masuk", ke: "kuil", label: "Kuil" },
+      { x: 15, y: 97, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan SSW" },
+      { x: 80, y: 97, aksi: "masuk", ke: "desa", label: "Desa Warga" },
     ],
   },
+  desa: {
+    bg: "peta-desa", ratio: "1344/756", luas: 1800, nama: "Desa Warga", spawn: [8, 49], spawnDari: { kerajaan: [7, 49], arena: [88, 26] }, warga: WARGA_DESA,
+    titik: [
+      { x: 3, y: 50, aksi: "masuk", ke: "kerajaan", label: "Kerajaan" },
+      { x: 31, y: 37, aksi: "masuk", ke: "rumah", label: "Rumah Pak Haru" },
+      { x: 60, y: 28, aksi: "masuk", ke: "onsen", label: "Onsen" },
+      { x: 25, y: 70, aksi: "route", route: "cerita", label: "Toko Buku" },
+      { x: 30, y: 94, aksi: "route", route: "shop", label: "Konbini" },
+      { x: 51, y: 96, aksi: "route", route: "game", label: "Toko Ramen · Ruang Game" },
+      { x: 50, y: 47, aksi: "route", route: "shop", label: "Pasar" },
+      { x: 74, y: 71, aksi: "route", route: "misi", label: "Kolam mancing · Misi" },
+      { x: 89, y: 22, aksi: "masuk", ke: "arena", label: "Arena Bos" },
+    ],
+  },
+  rumah: dalam("rumah", "Rumah Pak Haru", "guru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa"),
+  onsen: dalam("onsen", "Onsen", "pendeta", { label: "Profil & progres", route: "profile" }, "desa"),
+  pelabuhan: {
+    bg: "peta-pelabuhan2", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 88], spawnDari: { kerajaan: [50, 90] }, induk: "kerajaan",
+    titik: [
+      { x: 50, y: 97, aksi: "keluar", label: "Ke Kerajaan" },
+      ...KAPAL.map(k => k.pulau
+        ? { x: k.x, y: k.y, aksi: "masuk", ke: k.pulau, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }
+        : { x: k.x, y: k.y, aksi: "route", route: "ssw-peta/" + k.ssw, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }),
+    ],
+  },
+  "pulau-restoran": pulau("restoran", "Pulau Restoran", K("restoran").ssw, 52),
+  "pulau-kaigo": pulau("kaigo", "Pulau Perawatan (Kaigo)", K("kaigo").ssw, 45),
+  "pulau-kereta": pulau("kereta", "Pulau Kereta", K("kereta").ssw, 46),
+  "pulau-konstruksi": pulau("konstruksi", "Pulau Konstruksi", K("konstruksi").ssw, 42),
+  "pulau-perikanan": pulau("perikanan", "Pulau Perikanan", K("perikanan").ssw, 48),
+  "pulau-pertanian": pulau("pertanian", "Pulau Pertanian", K("pertanian").ssw, 37),
   istana: dalam("istana", "Istana", "raja", { label: "Ujian simulasi", route: "ujian" }),
   baju: dalam("baju", "Toko Baju", "penjahit", { label: "Toko & lemari", route: "shop" }),
   senjata: dalam("senjata", "Toko Senjata", "pandai-besi", { label: "Toko senjata", route: "shop" }),
@@ -58,19 +98,13 @@ export const SCENES = {
   kedai: dalam("kedai", "Kedai Permainan", "juru-masak", { label: "Ruang Game", route: "game" }),
   kuil: dalam("kuil", "Kuil", "pendeta", { label: "Misi harian", route: "misi" }),
   arena: {
-    bg: "arena-bos", ratio: "16/9", nama: "Arena Bos", spawn: [50, 88], induk: "markas",
+    bg: "arena-bos", ratio: "16/9", luas: 1300, nama: "Arena Bos", spawn: [50, 90], induk: "desa",
     titik: [
-      { x: 50, y: 97, aksi: "keluar", label: "Kembali ke kerajaan" },
-      { x: 50, y: 15, aksi: "route", route: "duel", label: "Tantang bos" },
+      { x: 50, y: 97, aksi: "keluar", label: "Kembali ke desa" },
+      { x: 50, y: 36, aksi: "route", route: "duel", label: "Tantang bos" },
     ],
   },
 };
-// data peta bertile → scene: ukuran, titik pintu, rintangan (GRID) dan lebar minimum agar 1 tile ≥ 38px (karakter proporsional)
-for (const id of ["kerajaan", "desa", "markas"]) {
-  const m = PETA[id], sc = SCENES[id];
-  Object.assign(sc, { w: m.w, h: m.h, ratio: `${m.w}/${m.h}`, luas: m.w * 38, titik: m.titik });
-  GRID[id] = (x, y) => blokir(m, x, y);
-}
 // pintu bangunan tempat keluar muncul: (scene tujuan → posisi pintunya di scene induk)
 const PINTU = {};
 Object.values(SCENES).forEach(sc => (sc.titik || []).forEach(t => { if (t.ke && !PINTU[t.ke]) PINTU[t.ke] = [t.x, t.y]; }));
@@ -91,7 +125,7 @@ export async function renderDunia() {
 function penanda(t) {
   const pos = `left:${t.x}%;top:${t.y}%`;
   if (t.ikon) return `<span class="dn-koin" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
-  if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
+  if (t.aksi !== "fitur") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
   return `<span class="dn-ban" style="${pos}"><strong>${esc(t.label)}</strong>${t.desk ? `<em>${esc(t.desk)}</em>` : ""}</span>`;
 }
 
@@ -100,11 +134,11 @@ function masukScene(id, dariId) {
   const el = root(); if (!el) return;
   let spawn = sc.spawn;
   if (dariId && sc.spawnDari && sc.spawnDari[dariId]) spawn = sc.spawnDari[dariId];   // lewat tepi peta
-  else if (dariId && sc.w && PINTU[dariId]) spawn = [PINTU[dariId][0], PINTU[dariId][1] + 4];   // keluar dari pintu bangunan
+  else if (dariId && PINTU[dariId] && SCENES[dariId]?.induk === id) spawn = [PINTU[dariId][0], PINTU[dariId][1] + 4];   // keluar dari pintu bangunan
   const p = bebas(id, spawn[0], spawn[1]);   // titik muncul selalu di tempat yang bisa dilewati
   W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   W.warga = (sc.warga || []).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, tunggu: Math.random() * 3, kec: 55 + Math.random() * 35 }));
-  el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.peta ? "" : ` style="background-image:url(${IMG(sc.bg)})"`}>
+  el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : ""} style="background-image:url(${IMG(sc.bg)})">
       ${sc.titik.filter(t => t.npc).map(t => `<img class="dn-npc" src="${IMG("npc-" + t.npc)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y}%">`).join("")}
       ${W.warga.map((w, i) => `<img class="dn-npc dn-warga${/^bos-/.test(w.n) ? " besar" : ""}" id="dn-w${i}" src="${IMG(w.n)}" alt="" draggable="false" style="left:${w.x}%;top:${w.y}%">`).join("")}
       ${sc.titik.map(penanda).join("")}
@@ -115,7 +149,6 @@ function masukScene(id, dariId) {
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
   const st = document.getElementById("dn-stage");
-  if (sc.peta) { const cv = peta(sc.peta); cv.className = "dn-kanvas"; st.prepend(cv); st.dataset.peta = "1"; }   // gambar dunia (canvas vektor) di lapisan paling bawah
   st.onclick = (e) => {
     const b = st.getBoundingClientRect();
     const x = (e.clientX - b.left) / b.width * 100, y = (e.clientY - b.top) / b.height * 100;
@@ -129,21 +162,14 @@ function masukScene(id, dariId) {
   ukur();
 }
 
-/* Canvas peta digambar sekali per area lalu dipakai ulang (menggambar 3840×2176 memakan ~100–300 ms). */
-const _kanvas = {};
-function peta(id) {
-  if (!_kanvas[id]) _kanvas[id] = gambar(PETA[id]);
-  const c = document.createElement("canvas"); c.width = _kanvas[id].width; c.height = _kanvas[id].height; c.getContext("2d").drawImage(_kanvas[id], 0, 0);
-  return c;
-}
-/* jarak dalam tile (bukan persen): peta bertile lebih lebar daripada tinggi, jadi 1% x ≠ 1% y */
-const jarak = (sc, dx, dy) => sc.w ? Math.hypot(dx * sc.w / 100, dy * sc.h / 100) : Math.hypot(dx, dy * 1.5) / 3;
+/* jarak untuk ketukan dekat pintu: persen y dibobot 1,5 karena peta lebih lebar daripada tinggi */
+const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;
 
 /* Peta menutupi seluruh layar: lebar = yang terbesar antara layar, "cover" rasio gambar, dan (peta bertile) 38px per tile. Kamera mengikuti karakter. */
 function ukur() {
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage"); if (!v || !st || !W) return;
   const sc = SCENES[W.scene], [rw, rh] = sc.ratio.split("/").map(Number), r = rw / rh;
-  const w = Math.max(v.clientWidth, v.clientHeight * r, sc.peta ? sc.luas : 0);
+  const w = Math.max(v.clientWidth, v.clientHeight * r, sc.luas || 0);
   st.style.width = w + "px"; st.style.height = (w / r) + "px";
   tampil();
 }
@@ -180,13 +206,13 @@ function gerakWarga(dt) {
 
 function dekat() {
   const sc = SCENES[W.scene];
-  return sc.titik.find(t => sc.w ? jarak(sc, t.x - W.pos.x, t.y - W.pos.y) < 2.6 : Math.hypot(t.x - W.pos.x, t.y - W.pos.y) < R) || null;   // peta bertile: 2,6 tile
+  return sc.titik.find(t => Math.hypot(t.x - W.pos.x, (t.y - W.pos.y) * 1.3) < R) || null;
 }
 
 function aksi(t) {
   if (!t) return;
   if (t.aksi === "masuk" || t.aksi === "keluar") window.__duniaScene = null;
-  if (t.aksi === "masuk") masukScene(t.ke);
+  if (t.aksi === "masuk") masukScene(t.ke, W.scene);
   else if (t.aksi === "keluar") masukScene(SCENES[W.scene].induk || "kerajaan", W.scene);
   else if (t.aksi === "route" || t.aksi === "fitur") {
     if (/^ssw/.test(t.route)) { window.__duniaAsal = true; window.__duniaScene = W.scene; }   // SSW tahu harus kembali ke sini (dan ke scene mana)

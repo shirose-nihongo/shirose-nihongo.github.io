@@ -1,54 +1,81 @@
 /* =====================================================================
  * RINTANGAN dunia: area yang tidak boleh ditembus (bangunan, pohon, sungai, laut).
  * Semua koordinat dalam persen gambar peta (x kanan, y bawah). Diukur dari gambar di assets/dunia.
- *   r = [x, y, lebar, tinggi]   p = [[x,y],...] poligon   buka = lingkaran [x,y,radius] yang DIBOLEHKAN (menimpa blok)
+ *   r = [x, y, lebar, tinggi]   p = [[x,y],...] poligon   buka = elips [x,y,rx,ry] yang DIBOLEHKAN (menimpa blok)
+ *   lantai = [poligon,...] daerah yang boleh dijalani (di luarnya otomatis terhalang)
  * ===================================================================== */
-const KAPAL_BUKA = [   // dermaga kapal di pelabuhan: dilubangi dari laut supaya kapal bisa dijangkau
-  [19.2, 89.9], [20, 80.6], [21.8, 74.3], [23.1, 65.5], [26.3, 58.7], [29.4, 53], [33.5, 47.8], [37.7, 43.1],
-  [41.6, 39], [46.3, 34.8], [50.7, 32.2], [55.9, 32.2], [60.8, 31.7], [65.3, 31.7], [69.7, 36.4], [73.3, 40],
-].map(([x, y]) => [x, y, 6.5, 7.5]);   // elips: rx, ry
+const PULAU_LANTAI = [[[10, 45], [14, 28], [26, 14], [50, 8], [74, 14], [88, 30], [92, 52], [84, 72], [70, 82], [62, 86], [62, 100], [38, 100], [38, 86], [22, 80], [12, 66]]];
+const pulau = (r) => ({ r, p: [], buka: [], lantai: PULAU_LANTAI });
+const RUANG = (r) => ({ r, p: [], buka: [], lantai: [[[22, 36], [78, 36], [92, 82], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88], [8, 80]]] });
 
 export const RINTANGAN = {
   kerajaan: {
     r: [
-      [32, 0, 16, 33], [52.7, 0, 15.3, 33], [48, 0, 4.7, 26],          // istana + tembok (gerbang 48–52.7 terbuka)
-      [0, 0, 14, 32], [14, 0, 16, 10], [27, 3, 4, 10],                  // hutan kiri atas (titik pintu digeser keluar dari badan bangunan di dunia.js)
-      [86, 0, 14, 32], [69, 2, 4.5, 8],                                 // hutan kanan atas
-      [15, 11, 14, 21],                                                 // toko senjata
-      [72, 11, 14, 22],                                                 // salon
-      [5.8, 33, 13.5, 21.5], [0, 33, 4.5, 22],                          // toko baju + pohon kiri
-      [81, 34, 13.5, 22.5], [97, 46, 3, 22],                        // toko buku + pohon kanan
-      [21.5, 53.5, 10.5, 12.5], [14.6, 66, 17.4, 14], [0, 53, 12, 19],                          // akademi + pohon kiri
-      [43.6, 66, 13.2, 22], [40, 76, 3.8, 10], [57, 76, 3.3, 10],       // kuil + cemara
-      [69, 60, 12, 17.5], [79, 66, 7.3, 11.5],[75.6, 79.5, 4.7, 5.8], [67.3, 72.5, 1.8, 4.2], // kedai + meja + tong
-      [46, 43, 8, 12],                                                  // air mancur
-      [34.5, 42.5, 3, 6], [34.5, 54, 3, 5.5], [63, 42.5, 3, 6], [62.7, 54, 3.2, 5.5],   // pagar tanaman
-      [40, 32.5, 4.4, 3.5], [56, 32.5, 4.4, 3.5],
-      [22, 36.5, 4, 8.5], [74.5, 36.5, 3.8, 8],                          // pohon tengah
+      [0, 0, 100, 3.5],                                                 // pohon tepi atas
+      [33.5, 5, 33.5, 28], [33.5, 33, 14, 6], [53, 33, 14, 6],          // istana + tembok (gerbang 47,5–53 terbuka)
+      [8, 6, 17, 20], [0, 18, 7, 20], [0, 44, 6, 16], [20, 3, 6, 9],    // bengkel senjata + pohon sakura kiri
+      [8, 29, 17, 23],                                                  // toko baju
+      [9, 55, 17, 23],                                                  // salon
+      [76, 4, 17, 23],                                                  // toko buku
+      [77, 29, 17, 26],                                                 // akademi (halaman berpagar)
+      [77, 59, 17, 23], [94, 14, 6, 17], [94, 70, 6, 22],               // kedai + pohon kanan
+      [47.5, 52, 3.5, 8],                                               // lentera plaza
+      [54, 68, 13, 19], [60, 82, 12, 8],                                // kuil + pagar
+      [32, 66, 5, 8], [35, 75, 6, 8], [40, 72, 5, 8], [43, 82, 7, 8],   // cemara
     ],
     p: [
-      [[0, 66], [5.6, 67.2], [9, 73.4], [10.7, 81.2], [15.3, 87.4], [22.7, 89.4], [22.7, 100], [0, 100]],            // sungai kiri
-      [[27.8, 92.7], [34.3, 93.6], [40.8, 96.5], [41.8, 100], [27.8, 100]],                                          // sungai kiri (setelah jembatan)
-      [[100, 65.1], [95.6, 68.4], [92.3, 72.5], [90, 77.5], [88.2, 83.3], [83.5, 87.4], [78.9, 89.9], [68.7, 93.2], [65, 95.6], [61.7, 100], [100, 100]],   // sungai kanan
+      [[0, 81], [17, 84], [17, 93], [0, 94]],                           // sungai kiri
+      [[28, 88], [35, 85], [44, 80], [53, 75], [56, 80], [48, 88], [38, 93], [28, 96]],   // sungai sebelah kuil
     ],
     buka: [],
   },
-  pelabuhan: {
+  desa: {
     r: [
-      [22.9, 8.8, 13.2, 21], [36.1, 8.3, 8.6, 14], [46, 5.2, 8.6, 13],   // balai + 2 gudang
-      [7, 36.4, 10.4, 23.4], [2.9, 62.9, 7, 20.3],                       // gudang kayu + rumah kecil kiri
+      [0, 0, 100, 1.5],
+      [0, 0, 22, 22], [0, 80, 18, 20], [28, 0, 22, 8],                  // sawah
+      [19, 8, 17, 25], [8, 29, 20, 14],                                 // rumah jerami + kebun berpagar
+      [41, 5, 12, 19], [52, 2, 18, 24],                                 // kolam onsen + rumah pemandian
+      [12, 40, 3, 4],                                                   // papan
+      [34, 31, 15, 14], [55, 32, 9, 13], [48, 35, 6, 7], [33, 52, 15, 16], [53, 50, 14, 13],   // kios pasar + sumur
+      [5, 52, 18, 26],                                                  // toko buku
+      [20, 69, 19, 23], [43, 71, 17, 22],                               // konbini + ramen
+      [83, 82, 11, 15],                                                 // gubuk pancing
+      [60, 0, 40, 8], [72, 0, 10, 16], [82, 42, 6, 16], [94, 52, 6, 16],   // tebing atas + pohon
     ],
     p: [
-      [[14, 100], [14.3, 90.4], [15.6, 79], [18.2, 66.5], [22.4, 56.1], [27.6, 46.8], [33.8, 38.5], [40.6, 32.2], [46.8, 27.5],
-       [54.6, 24.4], [62.4, 25.5], [70.2, 27], [77, 30.5], [81.5, 36.5], [83.5, 37], [83.5, 31], [69.2, 19.2], [59, 16.6], [59, 0], [100, 0], [100, 100]],   // laut + mercusuar
+      [[64, 75], [70, 68], [90, 68], [97, 76], [96, 90], [84, 94], [70, 92], [64, 84]],   // kolam pancing
     ],
-    buka: KAPAL_BUKA,
+    buka: [[74, 73, 6, 7]],                                             // dermaga pancing
   },
+  pelabuhan: {
+    r: [[63, 59, 17, 22], [29, 66, 12, 14], [53, 66, 7, 12], [86, 67, 12, 14]],   // kantor pelabuhan + peti
+    p: [],
+    buka: [],
+    lantai: [
+      [[0, 100], [0, 76], [9, 78], [18, 70], [27, 69], [100, 69], [100, 100]],   // plaza batu
+      [[9, 80], [10, 68], [17, 58], [27, 48], [33, 43], [100, 43], [100, 53], [40, 54], [35, 57], [24, 66], [18, 74], [14, 79]],   // dermaga melengkung
+    ],
+  },
+  arena: {
+    r: [[12, 45, 9, 35], [79, 45, 9, 35], [47, 28, 6, 6]],
+    p: [], buka: [],
+    lantai: [[[14, 48], [22, 35], [40, 30], [60, 30], [78, 35], [86, 48], [86, 70], [72, 82], [58, 84], [58, 100], [42, 100], [42, 84], [28, 82], [14, 70]]],
+  },
+  "pulau-restoran": pulau([[25, 3, 50, 46]]),
+  "pulau-kaigo": pulau([[29, 5, 42, 38]]),
+  "pulau-kereta": pulau([[37, 18, 26, 24]]),
+  "pulau-konstruksi": pulau([[37, 4, 26, 36], [18, 20, 12, 22], [22, 38, 13, 20]]),
+  "pulau-perikanan": pulau([[35, 7, 30, 38]]),
+  "pulau-pertanian": pulau([[35, 6, 28, 27], [13, 40, 23, 28], [62, 40, 24, 30]]),
+  onsen: RUANG([[37, 30, 26, 16], [10, 48, 14, 19]]),
+  senjata: RUANG([[36, 37, 28, 14], [24, 53, 13, 10], [63, 53, 13, 10], [69, 40, 8, 10], [10, 72, 10, 13], [80, 72, 10, 13]]),
+  kuil: RUANG([[46, 38, 8, 5], [19, 45, 6, 35], [76, 45, 6, 35], [23, 55, 7, 12], [70, 55, 7, 12]]),
+  rumah: RUANG([[37, 33, 26, 10], [62, 53, 17, 17], [8, 73, 17, 12]]),
+  istana: { r: [[15, 70, 6, 16], [81, 70, 6, 16]], p: [], buka: [], lantai: [[[8, 48], [92, 48], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88]], [[43, 30], [57, 30], [57, 48], [43, 48]]] },
 };
-/* ruangan dalam: dinding atas/kiri/kanan/bawah (pintu keluar di tengah bawah) + meja/altar di depan NPC */
+/* ruangan dalam yang gambarnya belum diganti: dinding atas/kiri/kanan/bawah (pintu keluar di tengah bawah) + meja/altar di depan NPC */
 const DALAM = { r: [[0, 0, 100, 25], [0, 0, 6, 100], [94, 0, 6, 100], [0, 95.5, 41, 4.5], [59, 95.5, 41, 4.5], [45, 33, 10, 5]], p: [], buka: [] };
-Object.assign(RINTANGAN, Object.fromEntries(["istana", "baju", "senjata", "buku", "salon", "akademi", "kedai", "kuil"].map(k => [k, DALAM])));
-RINTANGAN.arena = { r: [[0, 0, 100, 14], [0, 0, 5, 100], [95, 0, 5, 100], [0, 96, 40, 4], [60, 96, 40, 4]], p: [], buka: [] };
+for (const k of ["baju", "buku", "salon", "akademi", "kedai"]) RINTANGAN[k] = DALAM;
 
 const dalamPoli = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
 
@@ -57,6 +84,7 @@ export const GRID = {};   // scene bertile (dunia-peta.js) mendaftarkan fungsi t
 export function terhalang(scene, x, y) {
   if (GRID[scene]) return GRID[scene](x, y);
   const o = RINTANGAN[scene]; if (!o) return false;
+  if (o.lantai && !o.lantai.some(p => dalamPoli(p, x, y))) return true;
   if (o.buka.some(([cx, cy, rx, ry]) => ((cx - x) / rx) ** 2 + ((cy - y) / ry) ** 2 < 1)) return false;
   return o.r.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h) || o.p.some(p => dalamPoli(p, x, y));
 }
