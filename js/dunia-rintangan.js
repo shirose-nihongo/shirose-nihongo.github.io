@@ -91,6 +91,7 @@ export const RINTANGAN = {
 };
 /* Pohon sakura (kanopi, [x, y, lebar, tinggi] persen gambar; terdeteksi dari warna di gambar). Batang di bawah kanopi = 30% tinggi kanopi.
  * Hanya batangnya yang menghalangi; kanopi digambar ulang DI ATAS karakter yang berdiri di belakangnya (lihat dunia.js, lapisan .dn-occ). */
+import { RUMPUT } from "./dunia-rumput.js?v=20261221d";
 export const OCC = {
   kerajaan: [[20.9, 4.0, 5.8, 8.2], [72.9, 5.3, 4.8, 7.7], [94.3, 16.9, 5.7, 9.8], [0.0, 19.0, 6.7, 10.4], [36.8, 40.6, 5.5, 7.3], [58.6, 40.6, 5.3, 7.3], [0.0, 45.1, 6.5, 10.4], [37.6, 57.1, 5.9, 7.8], [57.2, 57.1, 6.0, 7.7], [50.1, 69.7, 5.7, 7.9], [92.9, 71.6, 7.1, 11.2], [84.3, 83.9, 9.0, 11.4]],
   desa: [[31.0, 8.6, 6.3, 10.2], [13.0, 12.8, 7.4, 10.1], [83.1, 41.3, 8.4, 10.8], [32.8, 67.3, 7.5, 11.1]],
@@ -99,7 +100,7 @@ export const OCC = {
 export const tinggiOcc = (h) => h * 1.3;   // kanopi + batang
 for (const [id, list] of Object.entries(OCC)) for (const [x, y, w, h] of list) {
   const dasar = y + tinggiOcc(h), cx = x + w / 2;
-  RINTANGAN[id].r.push([cx - 1.3, dasar - 1.6, 2.6, 1.6]);   // batang pohon
+  (RINTANGAN[id].t ??= []).push([cx - 1.3, dasar - 1.6, 2.6, 1.6]);   // batang pohon
 }
 
 const dalamPoli = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
@@ -111,6 +112,9 @@ export function terhalang(scene, x, y) {
   const o = RINTANGAN[scene]; if (!o) return false;
   if (o.lantai && !o.lantai.some(p => dalamPoli(p, x, y))) return true;
   if (o.buka.some(([cx, cy, rx, ry]) => ((cx - x) / rx) ** 2 + ((cy - y) / ry) ** 2 < 1)) return false;
+  if (o.t?.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)) return true;
+  const g = RUMPUT[scene];   // sel rumput terang tidak pernah terblokir oleh persegi → merah mengikuti siluet
+  if (g && x > 3 && x < 97 && y > 4 && y < 96 && g.d[Math.floor(y / 100 * g.h) * g.w + Math.floor(x / 100 * g.w)] === "1") return false;
   return o.r.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h) || o.p.some(p => dalamPoli(p, x, y));
 }
 
