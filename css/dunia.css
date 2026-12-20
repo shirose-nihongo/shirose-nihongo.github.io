@@ -29,6 +29,12 @@ body.dn-aktif{overflow:hidden}
 .dn-tuju{position:absolute;z-index:2;width:3.2%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #ffd166;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 12px #ffd166;pointer-events:none;animation:dn-denyut 1s ease-out infinite}
 .dn-tuju[hidden]{display:none}
 @keyframes dn-denyut{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.dn-kanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.dn-stage[data-peta] .dn-me{width:2.7%}
+.dn-stage[data-peta] .dn-ban{transform:translate(-50%,-165%) scale(.78)}
+.dn-stage[data-peta] .dn-tuju{width:2%}
+.dn-stage[data-peta] .dn-npc{height:6.5%}
+.dn-stage[data-peta] .dn-npc.besar{height:9.5%}
 .dn-warga{height:9%}
 .dn-warga.flip{transform:translate(-50%,-92%) scaleX(-1)}
 .dn-warga.jalan{animation:dn-bob .4s ease-in-out infinite}

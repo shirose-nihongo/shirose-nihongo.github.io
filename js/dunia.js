@@ -5,15 +5,21 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas } from "./dunia-rintangan.js?v=20261219c";   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
+import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261220c";   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
+import { PETA, blokir } from "./dunia-peta.js?v=20261220c";
+import { gambar } from "./dunia-gambar.js?v=20261220c";
+const W5 = (n) => "npc-" + n, B5 = (n) => "bos-" + n;
+const WARGA_KOTA = ["guru", "juru-masak", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku", "penjahit", "guru", "juru-masak", "penjahit", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku"].map(W5);
+const WARGA_DESA = ["guru", "juru-masak", "penjahit", "penjaga-buku", "pendeta", "penata-rias", "pandai-besi", "guru", "juru-masak", "penjahit", "pendeta"].map(W5);
+const WARGA_ONI = ["oni", "oni", "oni", "tengu", "tengu", "golem", "slime", "slime", "samurai"].map(B5);
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const IMG = (n) => `./assets/dunia/${n}.webp`;
 
 /* Koordinat dalam persen gambar (x kanan, y bawah). Tempat pintu diperkirakan dari gambar; geser di sini kalau meleset. */
-const dalam = (id, nama, npc, fitur) => ({
-  bg: "dalam-" + id, ratio: "3/2", nama, spawn: [50, 86],
+const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
+  bg: "dalam-" + bg, ratio: "3/2", nama, spawn: [50, 86], induk,   // induk = scene tempat pintu keluar membawa pemain kembali
   titik: [
     { x: 50, y: 97, aksi: "keluar", label: "Keluar" },
     { x: 50, y: 38, npc, aksi: "fitur", label: fitur.label, route: fitur.route, duel: npc },
@@ -29,23 +35,13 @@ const KAPAL = [
 ];
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
-  kerajaan: {
-    bg: "peta-kerajaan-hd", ratio: "2155/1213", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 60],
-    warga: ["guru", "juru-masak", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku", "penjahit", "guru", "juru-masak", "penjahit", "pandai-besi", "penata-rias"],   // 12 warga berkeliaran
-    titik: [
-      // titik pintu = tempat berdiri di depan pintu (di luar badan bangunan yang diblok di dunia-rintangan.js); spanduk ikut titik ini
-      { x: 50, y: 30.5, aksi: "masuk", ke: "istana", label: "Istana", desk: "Ujian simulasi" },
-      { x: 24, y: 34, aksi: "masuk", ke: "senjata", label: "Toko Senjata", desk: "Senjata & item" },
-      { x: 76.5, y: 35, aksi: "masuk", ke: "salon", label: "Salon", desk: "Ubah penampilan" },
-      { x: 15, y: 57, aksi: "masuk", ke: "baju", label: "Toko Baju", desk: "Pakaian & lemari" },
-      { x: 85.5, y: 59.5, aksi: "masuk", ke: "buku", label: "Toko Buku", desk: "Cerita & Berita" },
-      { x: 26, y: 81.5, aksi: "masuk", ke: "akademi", label: "Akademi", desk: "Kaiwa & pelajaran" },
-      { x: 72, y: 80, aksi: "masuk", ke: "kedai", label: "Kedai Permainan", desk: "Ruang Game" },
-      { x: 50, y: 90.5, aksi: "masuk", ke: "kuil", label: "Kuil", desk: "Misi harian" },
-      { x: 96, y: 38, aksi: "masuk", ke: "arena", label: "Arena Bos", desk: "Duel lawan bos" },
-      { x: 25.5, y: 92, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan", desk: "Berlayar ke bidang SSW" },
-    ],
-  },
+  // Tiga area bertile digambar lewat kode (dunia-peta.js + dunia-gambar.js): pintu, rintangan & gambar berasal dari data yang sama.
+  kerajaan: { peta: "kerajaan", nama: "Kerajaan Shirose", spawn: [50, 66], spawnDari: { desa: [93, 60] }, warga: WARGA_KOTA },
+  desa: { peta: "desa", nama: "Desa Warga", spawn: [8, 60], spawnDari: { kerajaan: [8, 60], markas: [91, 24] }, warga: WARGA_DESA },
+  markas: { peta: "markas", nama: "Markas Oni", spawn: [10, 84], spawnDari: { desa: [10, 84] }, warga: WARGA_ONI },
+  rumah: dalam("rumah", "Rumah Pak Haru", "guru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa", "akademi"),
+  warung: dalam("warung", "Warung Sakura", "juru-masak", { label: "Ruang Game", route: "game" }, "desa", "kedai"),
+  dojo: dalam("dojo", "Dojo", "pandai-besi", { label: "Tantang duel", route: "duel" }, "desa", "senjata"),
   pelabuhan: {
     bg: "peta-pelabuhan-hd", ratio: "1923/962", luas: 1500, nama: "Pelabuhan SSW", spawn: [17, 18],
     titik: [
@@ -62,16 +58,22 @@ export const SCENES = {
   kedai: dalam("kedai", "Kedai Permainan", "juru-masak", { label: "Ruang Game", route: "game" }),
   kuil: dalam("kuil", "Kuil", "pendeta", { label: "Misi harian", route: "misi" }),
   arena: {
-    bg: "arena-bos", ratio: "16/9", nama: "Arena Bos", spawn: [50, 88],
+    bg: "arena-bos", ratio: "16/9", nama: "Arena Bos", spawn: [50, 88], induk: "markas",
     titik: [
       { x: 50, y: 97, aksi: "keluar", label: "Kembali ke kerajaan" },
       { x: 50, y: 15, aksi: "route", route: "duel", label: "Tantang bos" },
     ],
   },
 };
-// pintu bangunan tempat keluar muncul: (scene asal → posisi di kerajaan)
-const PINTU = { arena: [96, 38] };
-Object.values(SCENES.kerajaan.titik).forEach(t => { if (t.ke) PINTU[t.ke] = [t.x, t.y]; });
+// data peta bertile → scene: ukuran, titik pintu, rintangan (GRID) dan lebar minimum agar 1 tile ≥ 38px (karakter proporsional)
+for (const id of ["kerajaan", "desa", "markas"]) {
+  const m = PETA[id], sc = SCENES[id];
+  Object.assign(sc, { w: m.w, h: m.h, ratio: `${m.w}/${m.h}`, luas: m.w * 38, titik: m.titik });
+  GRID[id] = (x, y) => blokir(m, x, y);
+}
+// pintu bangunan tempat keluar muncul: (scene tujuan → posisi pintunya di scene induk)
+const PINTU = {};
+Object.values(SCENES).forEach(sc => (sc.titik || []).forEach(t => { if (t.ke && !PINTU[t.ke]) PINTU[t.ke] = [t.x, t.y]; }));
 
 const R = 5.5, KEC = 28;   // R: jarak (persen) untuk memicu tombol aksi; KEC: kecepatan persen/detik
 let W = null;              // keadaan dunia yang sedang jalan
@@ -97,13 +99,14 @@ function masukScene(id, dariId) {
   const sc = SCENES[id]; if (!sc) return;
   const el = root(); if (!el) return;
   let spawn = sc.spawn;
-  if (dariId && id === "kerajaan" && PINTU[dariId]) spawn = [PINTU[dariId][0], Math.min(92, PINTU[dariId][1] + 9)];
+  if (dariId && sc.spawnDari && sc.spawnDari[dariId]) spawn = sc.spawnDari[dariId];   // lewat tepi peta
+  else if (dariId && sc.w && PINTU[dariId]) spawn = [PINTU[dariId][0], PINTU[dariId][1] + 4];   // keluar dari pintu bangunan
   const p = bebas(id, spawn[0], spawn[1]);   // titik muncul selalu di tempat yang bisa dilewati
   W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
-  W.warga = (sc.warga || []).map(n => ({ n, ...bebas(id, 25 + Math.random() * 50, 38 + Math.random() * 35), jalur: null, tunggu: Math.random() * 3, kec: 55 + Math.random() * 35 }));
-  el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage" style="background-image:url(${IMG(sc.bg)})">
+  W.warga = (sc.warga || []).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, tunggu: Math.random() * 3, kec: 55 + Math.random() * 35 }));
+  el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.peta ? "" : ` style="background-image:url(${IMG(sc.bg)})"`}>
       ${sc.titik.filter(t => t.npc).map(t => `<img class="dn-npc" src="${IMG("npc-" + t.npc)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y}%">`).join("")}
-      ${W.warga.map((w, i) => `<img class="dn-npc dn-warga" id="dn-w${i}" src="${IMG("npc-" + w.n)}" alt="" draggable="false" style="left:${w.x}%;top:${w.y}%">`).join("")}
+      ${W.warga.map((w, i) => `<img class="dn-npc dn-warga${/^bos-/.test(w.n) ? " besar" : ""}" id="dn-w${i}" src="${IMG(w.n)}" alt="" draggable="false" style="left:${w.x}%;top:${w.y}%">`).join("")}
       ${sc.titik.map(penanda).join("")}
       <span class="dn-tuju" id="dn-tuju" hidden></span>
       <div class="dn-me" id="dn-me"><span class="dn-av">${avatar()}</span></div>
@@ -112,10 +115,11 @@ function masukScene(id, dariId) {
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
   const st = document.getElementById("dn-stage");
+  if (sc.peta) { const cv = peta(sc.peta); cv.className = "dn-kanvas"; st.prepend(cv); st.dataset.peta = "1"; }   // gambar dunia (canvas vektor) di lapisan paling bawah
   st.onclick = (e) => {
     const b = st.getBoundingClientRect();
     const x = (e.clientX - b.left) / b.width * 100, y = (e.clientY - b.top) / b.height * 100;
-    const pintu = sc.titik.find(t => t.aksi !== "fitur" && Math.hypot(t.x - x, (t.y - y) * 1.5) < 8);   // ketuk dekat pintu = jalan ke pintunya
+    const pintu = sc.titik.find(t => t.aksi !== "fitur" && jarak(sc, t.x - x, t.y - y) < 2.6);   // ketuk dekat pintu = jalan ke pintunya
     const tuju = pintu ? { x: pintu.x, y: pintu.y } : { x: Math.max(2, Math.min(98, x)), y: Math.max(4, Math.min(98, y)) };
     W.jalur = carijalan(W.scene, W.pos, tuju);   // jalan memutar menghindari rintangan
     W.tujuan = null; W.tiba = !W.jalur.length;
@@ -125,11 +129,21 @@ function masukScene(id, dariId) {
   ukur();
 }
 
-/* Peta menutupi seluruh layar: lebar = yang terbesar antara layar, "cover" rasio gambar, dan lebar minimum scene. Kamera mengikuti karakter. */
+/* Canvas peta digambar sekali per area lalu dipakai ulang (menggambar 3840×2176 memakan ~100–300 ms). */
+const _kanvas = {};
+function peta(id) {
+  if (!_kanvas[id]) _kanvas[id] = gambar(PETA[id]);
+  const c = document.createElement("canvas"); c.width = _kanvas[id].width; c.height = _kanvas[id].height; c.getContext("2d").drawImage(_kanvas[id], 0, 0);
+  return c;
+}
+/* jarak dalam tile (bukan persen): peta bertile lebih lebar daripada tinggi, jadi 1% x ≠ 1% y */
+const jarak = (sc, dx, dy) => sc.w ? Math.hypot(dx * sc.w / 100, dy * sc.h / 100) : Math.hypot(dx, dy * 1.5) / 3;
+
+/* Peta menutupi seluruh layar: lebar = yang terbesar antara layar, "cover" rasio gambar, dan (peta bertile) 38px per tile. Kamera mengikuti karakter. */
 function ukur() {
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage"); if (!v || !st || !W) return;
   const sc = SCENES[W.scene], [rw, rh] = sc.ratio.split("/").map(Number), r = rw / rh;
-  const w = Math.max(v.clientWidth, v.clientHeight * r);   // cover saja, tanpa pembesaran tambahan: gambar tidak diregangkan melebihi yang perlu agar tetap tajam
+  const w = Math.max(v.clientWidth, v.clientHeight * r, sc.peta ? sc.luas : 0);
   st.style.width = w + "px"; st.style.height = (w / r) + "px";
   tampil();
 }
@@ -157,7 +171,8 @@ function gerakWarga(dt) {
     }
     const p = w.jalur[0], vx = p.x - w.x, vy = p.y - w.y, d = Math.hypot(vx, vy);
     if (d < .9) { w.jalur.shift(); if (!w.jalur.length) w.jalur = null; return; }
-    w.x += vx / d * w.kec * kx * dt; w.y += vy / d * w.kec * ky * dt;
+    const px = vx / kx, py = vy / ky, n = Math.hypot(px, py);   // arah dihitung dalam piksel agar lurus menuju titik (persen x ≠ persen y)
+    w.x += px / n * w.kec * kx * dt; w.y += py / n * w.kec * ky * dt;
     el.style.left = w.x + "%"; el.style.top = w.y + "%"; el.style.zIndex = 2;
     el.classList.add("jalan"); el.classList.toggle("flip", vx < 0);
   });
@@ -165,14 +180,14 @@ function gerakWarga(dt) {
 
 function dekat() {
   const sc = SCENES[W.scene];
-  return sc.titik.find(t => Math.hypot(t.x - W.pos.x, t.y - W.pos.y) < R) || null;
+  return sc.titik.find(t => sc.w ? jarak(sc, t.x - W.pos.x, t.y - W.pos.y) < 2.6 : Math.hypot(t.x - W.pos.x, t.y - W.pos.y) < R) || null;   // peta bertile: 2,6 tile
 }
 
 function aksi(t) {
   if (!t) return;
   if (t.aksi === "masuk" || t.aksi === "keluar") window.__duniaScene = null;
   if (t.aksi === "masuk") masukScene(t.ke);
-  else if (t.aksi === "keluar") masukScene(W.scene === "arena" ? "kerajaan" : "kerajaan", W.scene);
+  else if (t.aksi === "keluar") masukScene(SCENES[W.scene].induk || "kerajaan", W.scene);
   else if (t.aksi === "route" || t.aksi === "fitur") {
     if (/^ssw/.test(t.route)) { window.__duniaAsal = true; window.__duniaScene = W.scene; }   // SSW tahu harus kembali ke sini (dan ke scene mana)
     stop(); window.route && window.route(t.route);
@@ -187,12 +202,13 @@ function loop(t0) {
   if (W.keys.left) dx -= 1; if (W.keys.right) dx += 1; if (W.keys.up) dy -= 1; if (W.keys.down) dy += 1;
   if (dx || dy) { W.jalur = null; const n = Math.hypot(dx, dy); dx /= n; dy /= n; }
   else if (W.jalur && W.jalur.length) {   // ikuti titik-titik jalan yang menghindari rintangan
-    const w = W.jalur[0], vx = w.x - W.pos.x, vy = w.y - W.pos.y, d = Math.hypot(vx, vy);
-    if (d < .9) { W.jalur.shift(); if (!W.jalur.length) { W.jalur = null; W.tiba = true; } } else { dx = vx / d; dy = vy / d; }
+    const w = W.jalur[0], vx = w.x - W.pos.x, vy = w.y - W.pos.y, d = Math.hypot(vx, vy), s0 = document.getElementById("dn-stage");
+    if (d < .9) { W.jalur.shift(); if (!W.jalur.length) { W.jalur = null; W.tiba = true; } }
+    else { const px = vx * s0.offsetWidth, py = vy * s0.offsetHeight, n = Math.hypot(px, py); dx = px / n; dy = py / n; }   // arah dalam piksel, bukan persen
   }
   if (dx || dy) {
     const st = document.getElementById("dn-stage");   // kecepatan tetap dalam px (dikalibrasi dengan lebar peta di layar)
-    const kx = 230 / st.offsetWidth * 100, ky = 230 / st.offsetHeight * 100;
+    const kx = 200 / st.offsetWidth * 100, ky = 200 / st.offsetHeight * 100;
     const nx = Math.max(2, Math.min(98, W.pos.x + dx * kx * dt)), ny = Math.max(4, Math.min(98, W.pos.y + dy * ky * dt));
     const bx = terhalang(W.scene, nx, W.pos.y), by = terhalang(W.scene, W.pos.x, ny);   // geser menyusuri rintangan, tidak menembus
     if (!bx) W.pos.x = nx; if (!by) W.pos.y = ny;

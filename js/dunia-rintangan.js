@@ -53,7 +53,9 @@ RINTANGAN.arena = { r: [[0, 0, 100, 14], [0, 0, 5, 100], [95, 0, 5, 100], [0, 96
 const dalamPoli = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
 
 /* true bila titik kaki (x%, y%) menabrak rintangan di scene itu */
+export const GRID = {};   // scene bertile (dunia-peta.js) mendaftarkan fungsi tabrakannya di sini
 export function terhalang(scene, x, y) {
+  if (GRID[scene]) return GRID[scene](x, y);
   const o = RINTANGAN[scene]; if (!o) return false;
   if (o.buka.some(([cx, cy, rx, ry]) => ((cx - x) / rx) ** 2 + ((cy - y) / ry) ** 2 < 1)) return false;
   return o.r.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h) || o.p.some(p => dalamPoli(p, x, y));
