@@ -39,6 +39,13 @@ Layout (viewed from above, slight 3/4 angle):
 Style: Japanese countryside fantasy, kawaii, clean vector-like painting, crisp edges, very high detail, sharp.
 ```
 
+## Sketsa tata letak (upload bareng prompt)
+File: `docs/sketsa-kerajaan.png` dan `docs/sketsa-desa.png`. Tambahkan ke prompt:
+
+```
+Use the attached sketch ONLY as a composition guide: keep the same positions of buildings, roads, pond and gate. Do NOT draw any text, labels, or flat colored boxes; replace each box with the real building described. Keep roads wide and continuous.
+```
+
 ## Setelah lu kirim gambarnya, ini yang gw kerjain
 1. Pasang sebagai latar `kerajaan` dan `desa` (gambar HD, tajam).
 2. Gambar collision: bangunan, pohon, kolam, air tidak bisa ditembus; jalan bebas.
