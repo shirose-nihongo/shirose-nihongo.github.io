@@ -5,7 +5,7 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221b";
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221c";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id, bg) => (OCC[id] || []).map(([x, y, w, h0]) => {
   const h = tinggiOcc(h0);
@@ -21,21 +21,23 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const IMG = (n) => `./assets/dunia/${n}.webp`;
 
 /* Koordinat dalam persen gambar (x kanan, y bawah). Tempat pintu diperkirakan dari gambar; geser di sini kalau meleset. */
+/* tempat NPC berdiri di tiap ruangan: tepat di depan meja/altar supaya pemain bisa mendekat */
+const NPC_Y = { baju: 45, buku: 46, salon: 45, akademi: 45, kedai: 46, ramen: 51, onsen: 38, senjata: 50, kuil: 42, rumah: 42, istana: 36 };
 const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
   bg: "dalam-" + bg, ratio: "3/2", nama, spawn: [50, 86], induk,   // induk = scene tempat pintu keluar membawa pemain kembali
   titik: [
     { x: 50, y: 97, aksi: "keluar", label: "Keluar" },
-    { x: 50, y: 38, npc, aksi: "fitur", label: fitur.label, route: fitur.route, duel: npc },
+    { x: 50, y: NPC_Y[id] || 38, npc, aksi: "fitur", label: fitur.label, route: fitur.route, duel: npc },
   ],
 });
 /* 16 kapal di peta pelabuhan. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
 const KAPAL_X = [5.2, 11.2, 15.3, 21.6, 28.3, 35, 40.8, 47.4, 52.5, 59.3, 64.1, 70.8, 75.9, 80.7, 88.5, 95.2];
 const pierY = (x) => x <= 30 ? 72 - (x - 10) * 1.2 : 47.5;   // garis tengah dermaga: miring dari kiri bawah lalu mendatar
 const KAPAL = [
-  ["Kebersihan Gedung", "🧹", "kebersihan", "building-cleaning"], ["Perawatan (Kaigo)", "🤝", "kaigo", "kaigo", "pulau-kaigo"], ["Manufaktur Makanan", "🍞", "makanan", "food-manufacturing"], ["Restoran", "🍜", "restoran", "food-service", "pulau-restoran"],
-  ["Pertanian", "🌾", "pertanian", "agriculture", "pulau-pertanian"], ["Konstruksi", "🏗️", "konstruksi", "construction", "pulau-konstruksi"], ["Akomodasi", "🏨", "akomodasi", "accommodation"], ["Peternakan", "🐄", "peternakan", "livestock"],
-  ["Perikanan", "🐟", "perikanan", "fishery", "pulau-perikanan"], ["Perawatan Mobil", "🔧", "mobil", "auto-maintenance"], ["Manufaktur Industri", "⚙️", "industri", "industrial-mfg"], ["Industri Kayu", "🪵", "kayu", "wood-industry"],
-  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport"], ["Kehutanan", "🌲", "hutan", "forestry"], ["Linen", "🧺", "linen", "linen-supply"], ["Kereta", "🚆", "kereta", "railway-vehicle", "pulau-kereta"],
+  ["Kebersihan Gedung", "🧹", "kebersihan", "building-cleaning", "pulau-kebersihan"], ["Perawatan (Kaigo)", "🤝", "kaigo", "kaigo", "pulau-kaigo"], ["Manufaktur Makanan", "🍞", "makanan", "food-manufacturing", "pulau-makanan"], ["Restoran", "🍜", "restoran", "food-service", "pulau-restoran"],
+  ["Pertanian", "🌾", "pertanian", "agriculture", "pulau-pertanian"], ["Konstruksi", "🏗️", "konstruksi", "construction", "pulau-konstruksi"], ["Akomodasi", "🏨", "akomodasi", "accommodation", "pulau-akomodasi"], ["Peternakan", "🐄", "peternakan", "livestock", "pulau-peternakan"],
+  ["Perikanan", "🐟", "perikanan", "fishery", "pulau-perikanan"], ["Perawatan Mobil", "🔧", "mobil", "auto-maintenance", "pulau-mobil"], ["Manufaktur Industri", "⚙️", "industri", "industrial-mfg", "pulau-industri"], ["Industri Kayu", "🪵", "kayu", "wood-industry", "pulau-kayu"],
+  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway-vehicle", "pulau-kereta"],
 ].map(([nama, ikon, slug, ssw, pulau], i) => { const x = Math.min(97, KAPAL_X[i] + 3); return { x, y: pierY(x), nama, ikon, slug, ssw, pulau }; });
 /* pulau: lobby bidang di tengah pulau → modul SSW asli; dermaga di bawah → kembali ke pelabuhan */
 const pulau = (id, nama, ssw, lobi) => ({
@@ -71,7 +73,7 @@ export const SCENES = {
       { x: 60, y: 28, aksi: "masuk", ke: "onsen", label: "Onsen" },
       { x: 25, y: 70, aksi: "route", route: "cerita", label: "Toko Buku" },
       { x: 30, y: 94, aksi: "route", route: "shop", label: "Konbini" },
-      { x: 51, y: 96, aksi: "route", route: "game", label: "Toko Ramen · Ruang Game" },
+      { x: 51, y: 96, aksi: "masuk", ke: "ramen", label: "Toko Ramen" },
       { x: 50, y: 47, aksi: "route", route: "shop", label: "Pasar" },
       { x: 74, y: 71, aksi: "route", route: "misi", label: "Kolam mancing · Misi" },
       { x: 89, y: 22, aksi: "masuk", ke: "arena", label: "Arena Bos" },
@@ -94,6 +96,17 @@ export const SCENES = {
   "pulau-konstruksi": pulau("konstruksi", "Pulau Konstruksi", K("konstruksi").ssw, 42),
   "pulau-perikanan": pulau("perikanan", "Pulau Perikanan", K("perikanan").ssw, 48),
   "pulau-pertanian": pulau("pertanian", "Pulau Pertanian", K("pertanian").ssw, 37),
+  "pulau-kebersihan": pulau("kebersihan", "Pulau Kebersihan Gedung", K("kebersihan").ssw, 50),
+  "pulau-makanan": pulau("makanan", "Pulau Manufaktur Makanan", K("makanan").ssw, 53),
+  "pulau-akomodasi": pulau("akomodasi", "Pulau Akomodasi", K("akomodasi").ssw, 47),
+  "pulau-peternakan": pulau("peternakan", "Pulau Peternakan", K("peternakan").ssw, 47),
+  "pulau-mobil": pulau("mobil", "Pulau Perawatan Mobil", K("mobil").ssw, 49),
+  "pulau-industri": pulau("industri", "Pulau Manufaktur Industri", K("industri").ssw, 54),
+  "pulau-kayu": pulau("kayu", "Pulau Industri Kayu", K("kayu").ssw, 50),
+  "pulau-angkutan": pulau("angkutan", "Pulau Transportasi Mobil", K("angkutan").ssw, 47),
+  "pulau-hutan": pulau("hutan", "Pulau Kehutanan", K("hutan").ssw, 52),
+  "pulau-linen": pulau("linen", "Pulau Linen", K("linen").ssw, 48),
+  ramen: dalam("ramen", "Toko Ramen", "juru-masak", { label: "Ruang Game", route: "game" }, "desa"),
   istana: dalam("istana", "Istana", "raja", { label: "Ujian simulasi", route: "ujian" }),
   baju: dalam("baju", "Toko Baju", "penjahit", { label: "Toko & lemari", route: "shop" }),
   senjata: dalam("senjata", "Toko Senjata", "pandai-besi", { label: "Toko senjata", route: "shop" }),
