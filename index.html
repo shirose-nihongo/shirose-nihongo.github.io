@@ -1552,7 +1552,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261219b"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261219d"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261220b"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1716,7 +1716,7 @@ const _LAZY = {
   lainnya: { names: ["lainnya"],
     load: () => import("./js/lainnya.js?v=20261219b").then(m => m.LAINNYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261219d").then(m => m.DUNIA_ROUTES) },
+    load: () => import("./js/dunia.js?v=20261220b").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -1726,7 +1726,7 @@ const _LAZY = {
   info: { names: ["info-jepang","info-gaji","info-nenkin"],
     load: () => import("./js/info-jepang.js?v=20261219b").then(m => m.INFO_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
-    load: () => import("./js/ssw.js?v=20261215b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
+    load: () => import("./js/ssw.js?v=20261220a").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
     load: () => import("./js/mensetsu.js?v=20261214c").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
@@ -2874,6 +2874,8 @@ window.route = (path) => {
   // Sesi hafalan/latihan sedang berjalan → minta konfirmasi dulu sebelum pindah halaman (anti salah pencet).
   if (path !== window._curPath && window._exitGuard && window._exitGuard(() => route(path))) return;
   window._curPath = path;
+  if (/^(home|pilih-level|dunia)$/.test(path.split("/")[0])) window.__duniaAsal = false;   // asal Kerajaan hanya berlaku selama di dalam SSW
+  if (/^(home|pilih-level)$/.test(path.split("/")[0])) window.__duniaScene = null;
   window._materiDetail = null;
   if (path !== "sylabus-materi") window._mvScope = null;   // lingkup materi silabus hanya berlaku di halaman materi silabus
   if (location.hash.slice(1) !== path) window._navByRoute = true;   // hashchange ini dari route(), bukan tombol back

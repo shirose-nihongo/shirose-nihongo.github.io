@@ -170,9 +170,13 @@ function dekat() {
 
 function aksi(t) {
   if (!t) return;
+  if (t.aksi === "masuk" || t.aksi === "keluar") window.__duniaScene = null;
   if (t.aksi === "masuk") masukScene(t.ke);
   else if (t.aksi === "keluar") masukScene(W.scene === "arena" ? "kerajaan" : "kerajaan", W.scene);
-  else if (t.aksi === "route" || t.aksi === "fitur") window.route && window.route(t.route);
+  else if (t.aksi === "route" || t.aksi === "fitur") {
+    if (/^ssw/.test(t.route)) { window.__duniaAsal = true; window.__duniaScene = W.scene; }   // SSW tahu harus kembali ke sini (dan ke scene mana)
+    stop(); window.route && window.route(t.route);
+  }
 }
 
 function loop(t0) {
@@ -229,7 +233,8 @@ const DN = window.DN = {
     document.addEventListener("keydown", W.kd); document.addEventListener("keyup", W.ku);
     W.rs = () => ukur(); window.addEventListener("resize", W.rs);
     document.body.classList.add("dn-aktif");
-    masukScene("kerajaan");
+    const balik = window.__duniaScene;   // pulang dari SSW → muncul lagi di pelabuhan; dihapus saat pemain pindah scene sendiri (route bisa merender dua kali)
+    masukScene(balik && SCENES[balik] ? balik : "kerajaan");
     W.raf = requestAnimationFrame(loop);
   },
   aksi() { aksi(dekat()); },

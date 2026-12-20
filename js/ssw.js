@@ -97,7 +97,9 @@ const msgPage = (emoji, title, text, back = "route('ssw')") => wrap(`
   <div class="sw-panel sw-center"><div class="sw-emoji">${emoji}</div><h2>${title}</h2><p class="sw-muted">${text}</p>
   <button class="btn" onclick="${back}">← Kembali</button></div>`);
 
-const noAccess = () => msgPage("🔒", "Akses SSW belum dibuka", "Guru belum membuka akses SSW untuk akunmu. Hubungi gurumu. Progres belajarmu tetap tersimpan.", "route('pilih-level')");
+// Asal masuk: dari Kerajaan (pelabuhan) → tombol kembali ke Kerajaan; selain itu → menu pilih mode seperti biasa. Bendera dihapus di route() saat ke home/pilih-level/dunia.
+const dariDunia = () => !!window.__duniaAsal;
+const noAccess = () => msgPage("🔒", "Akses SSW belum dibuka", "Guru belum membuka akses SSW untuk akunmu. Hubungi gurumu. Progres belajarmu tetap tersimpan.", dariDunia() ? "route('dunia')" : "route('pilih-level')");
 /** Cek akses bidang. Konfigurasi dibaca dari Firestore (dilindungi rules), bukan sekadar menyembunyikan tombol. */
 async function gate(slug, perluKuis) {
   if (!sswAllowed()) return { err: noAccess() };
@@ -151,7 +153,7 @@ async function renderHub() {
   return `<div class="sw-wrap sw-hub">
     <div class="sw-sky" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="sw-top">
-      <button class="sw-back" onclick="route('pilih-level')">← Pilih mode belajar</button>
+      <button class="sw-back" onclick="route('${dariDunia() ? "dunia" : "pilih-level"}')">${dariDunia() ? "← Kembali ke Kerajaan" : "← Pilih mode belajar"}</button>
       ${guru ? `<button class="sw-back" onclick="location.href='./teacher.html#ssw'">師 Kelola SSW</button>` : ""}
     </div>
     ${charaPanel()}
