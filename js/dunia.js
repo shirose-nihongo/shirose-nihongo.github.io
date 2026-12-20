@@ -5,16 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221c";
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221d";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
-const occ = (id, bg) => (OCC[id] || []).map(([x, y, w, h0]) => {
+const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<i class="dn-occ" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)};background-image:url(${IMG(bg)});background-size:${10000 / w}% ${10000 / h}%;background-position:${x / (100 - w) * 100}% ${y / (100 - h) * 100}%"></i>`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221d" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-const W5 = (n) => "npc-" + n, B5 = (n) => "bos-" + n;
-const WARGA_KOTA = ["guru", "juru-masak", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku", "penjahit", "guru", "juru-masak", "penjahit", "pandai-besi", "penata-rias", "pendeta", "penjaga-buku"].map(W5);
-const WARGA_DESA = ["guru", "juru-masak", "penjahit", "penjaga-buku", "pendeta", "penata-rias", "pandai-besi", "guru", "juru-masak", "penjahit", "pendeta"].map(W5);
-const WARGA_ONI = ["oni", "oni", "oni", "tengu", "tengu", "golem", "slime", "slime", "samurai"].map(B5);
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221d";
+/* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
+const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
+  ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
+  : `<div class="dn-npc dn-ni ${kelas}"${idEl} data-n="${id}" style="${gaya}"><span class="dn-av">${svgNpc(id)}</span></div>`;
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,7 +28,7 @@ const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
   bg: "dalam-" + bg, ratio: "3/2", nama, spawn: [50, 86], induk,   // induk = scene tempat pintu keluar membawa pemain kembali
   titik: [
     { x: 50, y: 97, aksi: "keluar", label: "Keluar" },
-    { x: 50, y: NPC_Y[id] || 38, npc, aksi: "fitur", label: fitur.label, route: fitur.route, duel: npc },
+    { x: 50, y: NPC_Y[id] || 38, npc, aksi: "fitur", label: fitur.label, route: fitur.route },
   ],
 });
 /* 16 kapal di peta pelabuhan. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
@@ -51,7 +52,7 @@ const K = (id) => KAPAL.find(k => k.pulau === "pulau-" + id);
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "peta-kerajaan2", ratio: "1344/756", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 50], spawnDari: { desa: [80, 92], pelabuhan: [16, 92] }, warga: WARGA_KOTA,
+    bg: "peta-kerajaan2", ratio: "1344/756", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 50], spawnDari: { desa: [80, 92], pelabuhan: [16, 92] }, warga: WARGA.kerajaan,
     titik: [
       { x: 50, y: 37, aksi: "masuk", ke: "istana", label: "Istana" },
       { x: 19, y: 29, aksi: "masuk", ke: "senjata", label: "Toko Senjata" },
@@ -66,7 +67,7 @@ export const SCENES = {
     ],
   },
   desa: {
-    bg: "peta-desa", ratio: "1344/756", luas: 1800, nama: "Desa Warga", spawn: [8, 49], spawnDari: { kerajaan: [7, 49], arena: [88, 26] }, warga: WARGA_DESA,
+    bg: "peta-desa", ratio: "1344/756", luas: 1800, nama: "Desa Warga", spawn: [8, 49], spawnDari: { kerajaan: [7, 49], arena: [88, 26] }, warga: WARGA.desa,
     titik: [
       { x: 3, y: 50, aksi: "masuk", ke: "kerajaan", label: "Kerajaan" },
       { x: 31, y: 37, aksi: "masuk", ke: "rumah", label: "Rumah Pak Haru" },
@@ -79,8 +80,8 @@ export const SCENES = {
       { x: 89, y: 22, aksi: "masuk", ke: "arena", label: "Arena Bos" },
     ],
   },
-  rumah: dalam("rumah", "Rumah Pak Haru", "guru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa"),
-  onsen: dalam("onsen", "Onsen", "pendeta", { label: "Profil & progres", route: "profile" }, "desa"),
+  rumah: dalam("rumah", "Rumah Pak Haru", "haru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa"),
+  onsen: dalam("onsen", "Onsen", "sumire", { label: "Profil & progres", route: "profile" }, "desa"),
   pelabuhan: {
     bg: "peta-pelabuhan2", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 88], spawnDari: { kerajaan: [50, 90] }, induk: "kerajaan",
     titik: [
@@ -106,7 +107,7 @@ export const SCENES = {
   "pulau-angkutan": pulau("angkutan", "Pulau Transportasi Mobil", K("angkutan").ssw, 47),
   "pulau-hutan": pulau("hutan", "Pulau Kehutanan", K("hutan").ssw, 52),
   "pulau-linen": pulau("linen", "Pulau Linen", K("linen").ssw, 48),
-  ramen: dalam("ramen", "Toko Ramen", "juru-masak", { label: "Ruang Game", route: "game" }, "desa"),
+  ramen: dalam("ramen", "Toko Ramen", "gen", { label: "Ruang Game", route: "game" }, "desa"),
   istana: dalam("istana", "Istana", "raja", { label: "Ujian simulasi", route: "ujian" }),
   baju: dalam("baju", "Toko Baju", "penjahit", { label: "Toko & lemari", route: "shop" }),
   senjata: dalam("senjata", "Toko Senjata", "pandai-besi", { label: "Toko senjata", route: "shop" }),
@@ -154,12 +155,12 @@ function masukScene(id, dariId) {
   if (dariId && sc.spawnDari && sc.spawnDari[dariId]) spawn = sc.spawnDari[dariId];   // lewat tepi peta
   else if (dariId && PINTU[dariId] && SCENES[dariId]?.induk === id) spawn = [PINTU[dariId][0], PINTU[dariId][1] + 4];   // keluar dari pintu bangunan
   const p = bebas(id, spawn[0], spawn[1]);   // titik muncul selalu di tempat yang bisa dilewati
-  W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
+  W.dialog = null; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   W.warga = (sc.warga || []).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, tunggu: Math.random() * 3, kec: 55 + Math.random() * 35 }));
   el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : ""} style="background-image:url(${IMG(sc.bg)})">
-      ${occ(id, sc.bg)}
-      ${sc.titik.filter(t => t.npc).map(t => `<img class="dn-npc" src="${IMG("npc-" + t.npc)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}">`).join("")}
-      ${W.warga.map((w, i) => `<img class="dn-npc dn-warga${/^bos-/.test(w.n) ? " besar" : ""}" id="dn-w${i}" src="${IMG(w.n)}" alt="" draggable="false" style="left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}">`).join("")}
+      ${occ(id)}
+      ${sc.titik.filter(t => t.npc).map(t => npcEl(t.npc, "", `left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}`)).join("")}
+      ${W.warga.map((w, i) => npcEl(w.n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="dn-w${i}"`)).join("")}
       ${sc.titik.map(penanda).join("")}
       <span class="dn-tuju" id="dn-tuju" hidden></span>
       <div class="dn-me" id="dn-me"><span class="dn-av">${avatar()}</span></div>
@@ -205,7 +206,7 @@ function tampil() {
 
 /* Warga berkeliaran: tiap warga memilih titik acak yang bisa dilewati, berjalan memutar rintangan, berhenti sebentar, lalu ulang. */
 function gerakWarga(dt) {
-  const st = document.getElementById("dn-stage"); if (!st || !W.warga) return;
+  const st = document.getElementById("dn-stage"); if (!st || !W.warga || W.dialog) return;
   const kx = 100 / st.offsetWidth, ky = 100 / st.offsetHeight;
   W.warga.forEach((w, i) => {
     const el = document.getElementById("dn-w" + i); if (!el) return;
@@ -223,6 +224,13 @@ function gerakWarga(dt) {
   });
 }
 
+/* warga berkeliaran yang berada dekat pemain */
+function wargaDekat() {
+  if (!W.warga) return null;
+  let b = null, bd = R;
+  W.warga.forEach(w => { const d = Math.hypot(w.x - W.pos.x, (w.y - W.pos.y) * 1.3); if (d < bd) { bd = d; b = w; } });
+  return b;
+}
 function dekat() {
   const sc = SCENES[W.scene];
   return sc.titik.find(t => Math.hypot(t.x - W.pos.x, (t.y - W.pos.y) * 1.3) < R) || null;
@@ -268,14 +276,15 @@ function loop(t0) {
   const meA = document.getElementById("dn-me"); if (meA) meA.classList.toggle("jalan", !!(dx || dy) && !(W.tbk > now));   // animasi langkah hanya saat bergerak
   if (!W.jalur && !(dx || dy)) { const m = document.getElementById("dn-tuju"); if (m && !m.hidden) m.hidden = true; }
   gerakWarga(dt);
-  const t = dekat(), act = document.getElementById("dn-act");
+  const t = dekat(), wd = wargaDekat(), act = document.getElementById("dn-act");
   if (act) {
-    const kunci = t ? t.label + "|" + t.aksi : "";
+    const kunci = (t ? t.label + "|" + t.aksi : "") + "#" + (wd ? wd.n : "");
     if (act.dataset.k !== kunci) {
       act.dataset.k = kunci;
-      act.innerHTML = !t ? "" : t.aksi === "fitur"
-        ? `<button class="btn" onclick="DN.aksi()">${esc(t.label)}</button> <button class="btn" onclick="window.__duelLawan='${esc(t.duel)}';route('duel')">⚔️ Tantang duel</button>`
-        : `<button class="btn" onclick="DN.aksi()">${t.aksi === "keluar" ? "⬅ " : "➡ "}${esc(t.label)}</button>`;
+      const bicara = (id) => `<button class="btn" onclick="DN.bicara('${id}')">💬 ${esc(NPC[id].nama)}</button>`;
+      act.innerHTML = (t ? (t.aksi === "fitur"
+        ? bicara(t.npc) + ` <button class="btn" onclick="DN.aksi()">${esc(t.label)}</button>`
+        : `<button class="btn" onclick="DN.aksi()">${t.aksi === "keluar" ? "⬅ " : "➡ "}${esc(t.label)}</button>`) : "") + (wd ? " " + bicara(wd.n) : "");
     }
   }
   // masuk otomatis hanya saat tiba di tujuan ketukan yang ada pintunya (bukan sekadar lewat)
@@ -284,6 +293,15 @@ function loop(t0) {
 }
 
 const DN = window.DN = {
+  bicara(id) {
+    const n = NPC[id], el = root(); if (!n || !el) return;
+    W.dialog = id; document.getElementById("dn-dlg")?.remove();
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><div class="dn-dlg-k"><div class="dn-dlg-av">${n.img ? `<img src="${IMG("npc-" + n.img)}" alt="">` : svgNpc(id)}</div>
+      <div><b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small><p>${esc(n.cerita)}</p>
+      <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Tantang duel</button> <button class="btn" onclick="DN.tutupDlg()">Tutup</button></div></div></div>`);
+  },
+  tutupDlg() { if (W) W.dialog = null; document.getElementById("dn-dlg")?.remove(); },
+  duelNpc(id) { window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
     stop();
     const el = root(); if (!el) return;

@@ -60,5 +60,28 @@ body.dn-aktif{overflow:hidden}
 .tj-card{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px;border:2px solid var(--border);border-radius:14px;background:var(--white);cursor:pointer;font:inherit;color:inherit}
 .tj-card:hover{border-color:var(--pink)}
 .tj-ik{font-size:2rem}.tj-ds{font-size:.8rem;color:var(--gray)}
-.dn-occ{position:absolute;pointer-events:none;background-repeat:no-repeat}
+.dn-occ{position:absolute;pointer-events:none;user-select:none}
 .dn-tag,.dn-ban,.dn-koin,.dn-tuju{z-index:5000!important}
+/* ---- langkah lebih detail: kontak → turun → lewat → naik, miring, bayangan berdenyut ---- */
+.dn-me.jalan .dn-av,.dn-ni.jalan .dn-av{animation:dn-jalan .56s linear infinite}
+@keyframes dn-jalan{
+ 0%{transform:translateY(0) rotate(-5deg) scale(1.04,.94)}
+ 25%{transform:translateY(-9%) rotate(-1deg) scale(.97,1.05)}
+ 50%{transform:translateY(0) rotate(5deg) scale(1.04,.94)}
+ 75%{transform:translateY(-9%) rotate(1deg) scale(.97,1.05)}
+ 100%{transform:translateY(0) rotate(-5deg) scale(1.04,.94)}}
+.dn-me:not(.jalan):not(.tabrak) .dn-av,.dn-ni:not(.jalan) .dn-av{animation:dn-napas 2.8s ease-in-out infinite}
+@keyframes dn-napas{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+.dn-me::after,.dn-ni::after{content:"";position:absolute;left:14%;right:14%;bottom:-5%;height:11%;border-radius:50%;background:rgba(20,10,0,.34);filter:blur(1.5px);z-index:-1}
+.dn-me.jalan::after,.dn-ni.jalan::after{animation:dn-bayang .28s ease-in-out infinite}
+@keyframes dn-bayang{0%,100%{transform:scaleX(1);opacity:.34}50%{transform:scaleX(.8);opacity:.2}}
+.dn-ni{height:auto!important;width:4.2%}
+.dn-ni svg{width:100%;height:auto;display:block;overflow:visible}
+.dn-stage[data-peta] .dn-ni{width:2.7%}
+.dn-ni.dn-warga.jalan{animation:none}
+.dn-warga.dn-ni.flip{transform:translate(-50%,-92%) scaleX(-1)}
+/* dialog NPC */
+.dn-dlg{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);z-index:6000;width:min(92%,560px);background:#fff8ea;border:3px solid #8b5a2b;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.45);padding:12px;font-size:14px;color:#3b2a14}
+.dn-dlg-k{display:flex;gap:12px;align-items:flex-start}
+.dn-dlg-av{flex:0 0 72px}.dn-dlg-av img,.dn-dlg-av svg{width:100%;height:auto;display:block}
+.dn-dlg p{margin:6px 0 10px;line-height:1.45}.dn-dlg small{color:#8b5a2b}

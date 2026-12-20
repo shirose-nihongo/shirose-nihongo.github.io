@@ -47,3 +47,4 @@
 .du-end h2{margin:4px 0}.du-hadiah{color:var(--navy);font-weight:700}
 .du-foot{text-align:center;margin-top:8px}.du-msg{padding:30px;text-align:center}
 @media (prefers-reduced-motion:reduce){.du-fighter,.du-dmg{animation:none!important}}
+.du-fighter.l .du-av{width:62%;margin-left:auto;transform:scaleX(-1)}

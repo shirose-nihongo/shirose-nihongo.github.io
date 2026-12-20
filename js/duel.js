@@ -86,14 +86,14 @@ const DU = window.DU = {
   async mulai(id) {
     stop();
     const el = root(); if (!el) return;
-    const l = LAWAN.find(x => x.id === id); if (!l) return;
+    const l = (id === "__npc" && window.__duelNpc) || LAWAN.find(x => x.id === id); if (!l) return;
     el.innerHTML = `<div class="du-msg">Memuat…</div>`;
     let v; try { v = await vocab(l.lv); } catch (e) { el.innerHTML = `<div class="du-msg">${esc(e.message)}</div><button class="btn" onclick="DU.menu()">Kembali</button>`; return; }
     D = { l, v, hpP: HP, hpL: HP, no: 0, kunci: false, selesai: false };
     el.innerHTML = `<div class="du-stage" id="du-stage" style="background-image:url(./assets/dunia/arena-bos.webp)">
       <div class="du-hud"><div class="du-bar"><i id="du-hp-p"></i><span>Kamu</span></div><div class="du-bar l"><i id="du-hp-l"></i><span>${esc(l.nama)}</span></div></div>
       <div class="du-fighter p" id="du-p"><div class="du-av">${avatar()}</div></div>
-      <div class="du-fighter l" id="du-l"><img src="./assets/dunia/${l.img}.webp" alt=""></div>
+      <div class="du-fighter l" id="du-l">${l.svg ? `<div class="du-av">${l.svg}</div>` : `<img src="./assets/dunia/${l.img}.webp" alt="">`}</div>
       <div class="du-fx" id="du-fx"></div>
     </div>
     <div class="du-card-q" id="du-q"></div>
