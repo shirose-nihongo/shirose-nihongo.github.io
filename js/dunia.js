@@ -5,16 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261221s";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221s";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221s";
+import { Musik, GAYA } from "./musik.js?v=20261221t";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221t";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221t";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221s" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221t" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221s";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221s";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221t";
+import { pasangKaki } from "./kaki.js?v=20261221t";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221t";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -161,11 +162,14 @@ export async function renderDunia() {
   return `<div class="dn-wrap" id="dn-root"><div class="dn-msg">Memuat…</div></div>`;
 }
 
+const SEGEL = [[/istana/i, "城"], [/senjata/i, "武"], [/baju/i, "服"], [/salon/i, "髪"], [/buku/i, "本"], [/akademi/i, "学"], [/permainan|game/i, "遊"], [/kuil/i, "社"], [/pelabuhan/i, "港"], [/desa/i, "村"], [/kerajaan/i, "国"], [/rumah/i, "家"], [/onsen/i, "湯"], [/konbini/i, "店"], [/ramen/i, "麺"], [/pasar/i, "市"], [/kolam|mancing/i, "釣"], [/arena|bos/i, "闘"]];
+const segel = (l) => (SEGEL.find(([r]) => r.test(l)) || [0, "店"])[1];
 /* Penanda di peta: kapal = koin bidang; pintu keluar = label kecil; sisanya = spanduk besar berbingkai kerajaan + keterangan. */
 function penanda(t) {
   const pos = `left:${t.x}%;top:${t.y}%`;
   if (t.ikon) return `<span class="dn-koin" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
-  if (t.aksi !== "fitur") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
+  if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
+  if (t.aksi !== "fitur") return `<span class="dn-pl" style="${pos}"><b>${segel(t.label)}</b><span>${esc(String(t.label).replace(/^[^\p{L}\p{N}]+/u, ""))}</span></span>`;   // papan nama bergaya Jepang: segel kanji + bingkai emas-merah
   return `<span class="dn-ban" style="${pos}"><strong>${esc(t.label)}</strong>${t.desk ? `<em>${esc(t.desk)}</em>` : ""}</span>`;
 }
 
@@ -190,7 +194,7 @@ function masukScene(id, dariId) {
     <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></div>
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
-  const st = document.getElementById("dn-stage");
+  const st = document.getElementById("dn-stage"); pasangKaki(st);
   st.onclick = (e) => {
     const b = st.getBoundingClientRect();
     const x = (e.clientX - b.left) / b.width * 100, y = (e.clientY - b.top) / b.height * 100;

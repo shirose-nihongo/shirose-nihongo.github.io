@@ -65,11 +65,16 @@ body.dn-aktif{overflow:hidden}
 /* ---- langkah lebih detail: kontak → turun → lewat → naik, miring, bayangan berdenyut ---- */
 .dn-me.jalan .dn-av,.dn-ni.jalan .dn-av{animation:dn-jalan .56s linear infinite}
 @keyframes dn-jalan{
- 0%{transform:translateY(0) rotate(-5deg) scale(1.04,.94)}
- 25%{transform:translateY(-9%) rotate(-1deg) scale(.97,1.05)}
- 50%{transform:translateY(0) rotate(5deg) scale(1.04,.94)}
- 75%{transform:translateY(-9%) rotate(1deg) scale(.97,1.05)}
- 100%{transform:translateY(0) rotate(-5deg) scale(1.04,.94)}}
+ 0%{transform:translateY(0) rotate(-5deg) scale(1.01,.99)}
+ 25%{transform:translateY(-2.8%) rotate(-1deg) scale(.99,1.01)}
+ 50%{transform:translateY(0) rotate(5deg) scale(1.01,.99)}
+ 75%{transform:translateY(-2.8%) rotate(1deg) scale(.99,1.01)}
+ 100%{transform:translateY(0) rotate(-5deg) scale(1.01,.99)}}
+/* ayunan kaki kiri-kanan dari pinggul (kaki.js) */
+.kk{transform-origin:181px 336px}.kk-r{transform-origin:219px 336px}
+.jalan .kk-l{animation:kk-a .56s ease-in-out infinite}.jalan .kk-r{animation:kk-b .56s ease-in-out infinite}
+@keyframes kk-a{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes kk-b{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
 .dn-me:not(.jalan):not(.tabrak) .dn-av,.dn-ni:not(.jalan) .dn-av{animation:dn-napas 2.8s ease-in-out infinite}
 @keyframes dn-napas{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
 .dn-me::after,.dn-ni::after{content:"";position:absolute;left:14%;right:14%;bottom:-5%;height:11%;border-radius:50%;background:rgba(20,10,0,.34);filter:blur(1.5px);z-index:-1}
@@ -115,6 +120,13 @@ body.dn-aktif{overflow:hidden}
 .dn-stage.dn-zoom{animation:dn-zoom .9s cubic-bezier(.2,.8,.2,1) backwards}   /* TANPA fill forwards & pakai "scale" (bukan transform): kalau tidak, kamera yang mengikuti karakter terkunci */
 @keyframes dn-zoom{from{scale:.9;opacity:.4}}
 .dn-tag{display:none!important}
+/* papan nama bangunan bergaya Jepang */
+.dn-pl{position:absolute;transform:translate(-50%,-190%);z-index:5000;pointer-events:none;display:flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;white-space:nowrap;color:#fff3c4;font-family:var(--font-jp),serif;font-weight:800;font-size:.8rem;letter-spacing:.04em;
+ background:linear-gradient(#34201a,#1b100c);border:2px solid #e2b64a;border-radius:3px;outline:2px solid #8f1d2c;outline-offset:1px;box-shadow:inset 0 0 0 2px #1b100c,inset 0 0 0 3px rgba(226,182,74,.55),0 5px 12px rgba(0,0,0,.55)}
+.dn-pl b{display:grid;place-items:center;width:1.9em;height:1.9em;background:radial-gradient(circle at 35% 30%,#d8323f,#8f1d2c);border:1.5px solid #f2d27a;border-radius:2px;color:#fff;font-size:1rem;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.dn-pl::before,.dn-pl::after{content:"";position:absolute;bottom:-9px;width:2px;height:9px;background:#e2b64a}
+.dn-pl::before{left:18%}.dn-pl::after{right:18%}
+.dn-stage[data-hp] .dn-pl{font-size:.62rem}
 /* obrolan & shiritori */
 .dn-dlg .dn-jp{font-size:1.05rem;font-weight:700;color:#6b2236}
 .dn-sr-log{max-height:120px;overflow:auto;margin:6px 0;padding:6px;background:#fff;border:1px solid #d9c7a0;border-radius:8px}
@@ -150,12 +162,12 @@ body.dn-aktif{overflow:hidden}
 .dn-me.jalan.k-berat .dn-av{animation:dn-lari-berat .62s ease-in-out infinite}
 .dn-me.jalan.k-sihir .dn-av{animation:dn-melayang .9s ease-in-out infinite}
 .dn-me.jalan.k-lincah .dn-av{animation:dn-lari-lincah .34s ease-in-out infinite}
-@keyframes dn-lari{0%,100%{transform:translateY(0) rotate(4deg) scale(1.03,.96)}25%{transform:translateY(-7%) rotate(7deg)}50%{transform:translateY(0) rotate(4deg) scale(1.03,.96)}75%{transform:translateY(-7%) rotate(1deg)}}
-@keyframes dn-lari-pedang{0%,100%{transform:translateY(0) rotate(9deg) scale(1.02,.97)}30%{transform:translateY(-6%) rotate(5deg)}60%{transform:translateY(0) rotate(10deg) scale(1.03,.96)}85%{transform:translateY(-6%) rotate(6deg)}}
-@keyframes dn-lari-tegak{0%,100%{transform:translateY(0) rotate(-2deg)}25%{transform:translateY(-6%) rotate(1deg)}50%{transform:translateY(0) rotate(2deg)}75%{transform:translateY(-6%) rotate(-1deg)}}
-@keyframes dn-lari-berat{0%,100%{transform:translateY(0) rotate(-4deg) scale(1.06,.93)}35%{transform:translateY(-4%) rotate(2deg) scale(.98,1.03)}50%{transform:translateY(0) rotate(4deg) scale(1.06,.93)}85%{transform:translateY(-4%) rotate(-2deg)}}
+@keyframes dn-lari{0%,100%{transform:translateY(0) rotate(4deg) scale(1.01,.99)}25%{transform:translateY(-2.2%) rotate(7deg)}50%{transform:translateY(0) rotate(4deg) scale(1.01,.99)}75%{transform:translateY(-2.2%) rotate(1deg)}}
+@keyframes dn-lari-pedang{0%,100%{transform:translateY(0) rotate(9deg) scale(1.01,.99)}30%{transform:translateY(-1.9%) rotate(5deg)}60%{transform:translateY(0) rotate(10deg) scale(1.01,.99)}85%{transform:translateY(-1.9%) rotate(6deg)}}
+@keyframes dn-lari-tegak{0%,100%{transform:translateY(0) rotate(-2deg)}25%{transform:translateY(-1.9%) rotate(1deg)}50%{transform:translateY(0) rotate(2deg)}75%{transform:translateY(-1.9%) rotate(-1deg)}}
+@keyframes dn-lari-berat{0%,100%{transform:translateY(0) rotate(-4deg) scale(1.01,.99)}35%{transform:translateY(-1.2%) rotate(2deg) scale(.99,1.01)}50%{transform:translateY(0) rotate(4deg) scale(1.01,.99)}85%{transform:translateY(-1.2%) rotate(-2deg)}}
 @keyframes dn-melayang{0%,100%{transform:translateY(-3%) rotate(-2deg)}50%{transform:translateY(-9%) rotate(2deg)}}
-@keyframes dn-lari-lincah{0%,100%{transform:translateY(0) rotate(11deg) scale(1.02,.96)}50%{transform:translateY(-8%) rotate(8deg)}}
+@keyframes dn-lari-lincah{0%,100%{transform:translateY(0) rotate(11deg) scale(1.01,.99)}50%{transform:translateY(-2.5%) rotate(8deg)}}
 /* ===== efek serangan per senjata (duel) ===== */
 .fx{position:absolute;top:18%;width:36%;aspect-ratio:1;pointer-events:none}
 .fx.kanan{right:10%}.fx.kiri{left:10%}

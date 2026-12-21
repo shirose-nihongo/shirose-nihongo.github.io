@@ -107,7 +107,7 @@ export function chibiSvg(kar = {}, exp = "netral") {
 export function charSvg(kar = {}, exp = "netral") {
   const skin = kar.skinTone || "light", s = (SKIN_TONES[skin] || SKIN_TONES.light).skin;
   const eqp = { ...DEFAULT_EQUIPPED, ...(kar.equipped || {}) };
-  const opt = { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk };
+  const opt = { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk, wstate: kar.wstate };   // wstate: idle | ready | attack (pose senjata)
   let inner = "";
   try { inner = renderCharacter(eqp, skin, opt).replace(/^\s*<svg[^>]*>/, "").replace(/<\/svg>\s*$/, ""); }
   catch (e) { try { inner = renderCharacter({ ...DEFAULT_EQUIPPED }, "light", {}).replace(/^\s*<svg[^>]*>/, "").replace(/<\/svg>\s*$/, ""); } catch (e2) { return ""; } }
