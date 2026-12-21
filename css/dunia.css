@@ -146,6 +146,7 @@ body.dn-aktif{overflow:hidden}
 .dn-nm{position:absolute;transform:translate(-50%,-100%);z-index:4990;pointer-events:none;white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:.62rem;font-weight:700;color:#fff3c4;background:rgba(18,32,58,.86);border:1.5px solid #e9c46a;border-radius:6px;padding:1px 6px}
 .dn-nm i{font-style:normal;font-size:.8em;font-weight:800;color:#7ad1ff;letter-spacing:.06em}
 .dn-stage[data-hp] .dn-nm{font-size:.55rem;padding:0 4px}
+.dn-nm-me{background:rgba(120,30,50,.9);border-color:#ffd166;z-index:5000}.dn-nm-me i{color:#ffe08a}
 /* ===== di dalam ruangan (gambar 3:2, karakter jauh lebih besar) ===== */
 .dn-stage[data-dalam] .dn-me,.dn-stage[data-dalam] .dn-ni,.dn-stage[data-dalam][data-hp] .dn-me,.dn-stage[data-dalam][data-hp] .dn-ni{width:9%}
 .dn-stage[data-dalam] .dn-npc:not(.dn-ni),.dn-stage[data-dalam][data-hp] .dn-npc:not(.dn-ni){height:34%}

@@ -5,17 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261221x";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221x";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221x";
+import { Musik, GAYA } from "./musik.js?v=20261221y";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221y";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221y";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221x" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221y" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221x";
-import { pasangKaki } from "./kaki.js?v=20261221x";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221x";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221y";
+import { pasangKaki } from "./kaki.js?v=20261221y";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221y";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -25,6 +25,8 @@ const nm = (id, x, y, elId) => NPC[id] ? `<span class="dn-nm" id="nm-${elId}" st
 /* label nama menempel tepat di atas kepala NPC: tinggi NPC diukur langsung (sprite lukisan dan karakter SVG tingginya beda) */
 const letakNm = (elId, x, y) => { const el = document.getElementById(elId), tg = document.getElementById("nm-" + elId); if (!el || !tg) return; tg.style.left = x + "%"; tg.style.top = `calc(${y}% - ${el.offsetHeight * .92 + 2}px)`; };
 const S = () => window.__SHIROSE_STATE || window.state || {};
+const namaSaya = () => { const s = S(), u = s.user || {}; return String(s.siswa?.nama || s.siswa?.name || u.displayName || "Kamu").split(" ").slice(0, 2).join(" "); };
+const levelSaya = () => { const l = String(S().level || ""); return /^n[1-5]$/i.test(l) ? l.toUpperCase() : l ? l.toUpperCase() : "N5"; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const IMG = (n) => `./assets/dunia/${n}.webp`;
 
@@ -192,6 +194,7 @@ function masukScene(id, dariId) {
       ${sc.titik.map(penanda).join("")}
       <span class="dn-tuju" id="dn-tuju" hidden></span>
       <div class="dn-me ${GAYA_JALAN()}" id="dn-me"><span class="dn-av">${avatar()}</span></div>
+      <span class="dn-nm dn-nm-me" id="nm-dn-me"><b>${esc(namaSaya())}</b><i>${esc(levelSaya())}</i></span>
     </div></div>
     <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></div>
     <div class="dn-act" id="dn-act"></div>
@@ -240,6 +243,7 @@ function ukur() {
 function tampil() {
   const me = document.getElementById("dn-me"); if (!me) return;
   me.style.left = W.pos.x + "%"; me.style.top = W.pos.y + "%"; me.style.zIndex = Math.round(W.pos.y * 10) + 1;
+  letakNm("dn-me", W.pos.x, W.pos.y);
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage");
   if (!v || !st) return;
   const geser = (c, s, vs) => s <= vs ? (vs - s) / 2 : -Math.max(0, Math.min(s - vs, c - vs / 2));
