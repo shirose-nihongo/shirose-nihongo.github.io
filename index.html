@@ -1552,7 +1552,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261219b"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261221j"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261221k"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1717,7 +1717,7 @@ const _LAZY = {
   lainnya: { names: ["lainnya"],
     load: () => import("./js/lainnya.js?v=20261219b").then(m => m.LAINNYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261221j").then(m => m.DUNIA_ROUTES) },
+    load: () => import("./js/dunia.js?v=20261221k").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -2912,6 +2912,11 @@ window.route = (path) => {
     state.level = "ir0";
     try { localStorage.setItem("shirose-lvl", "ir0"); sessionStorage.setItem(_KEY_PILIH, state.user.uid); localStorage.setItem("shirose-level-uid", state.user.uid); } catch (_) {}
     try { updateChips(); renderLevelPills(); } catch (_) {}
+  }
+  // Dari peta Kerajaan: kalau level belum dipilih di sesi ini, pakai level terakhir/yang boleh diakses (jangan dilempar balik ke peta, pintu terasa mati).
+  if (state.user && window.__duniaAsal && !levelSudahDipilih()) {
+    const lv = canAccessLevel(state.level) ? state.level : ["n5", "n4", "n3", "n2", "n1", "ir0"].find(l => canAccessLevel(l));
+    if (lv) { state.level = lv; try { sessionStorage.setItem(_KEY_PILIH, state.user.uid); localStorage.setItem("shirose-level-uid", state.user.uid); } catch (_) {} try { updateChips(); renderLevelPills(); } catch (_) {} }
   }
   // Alur wajib: LOGIN → PEMILIHAN JLPT → CHARACTER → fitur. Selama siswa
   // belum memilih level di sesi ini, semua halaman diarahkan ke #pilih-level.
