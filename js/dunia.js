@@ -5,17 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261221y";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221y";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221y";
+import { Musik, GAYA } from "./musik.js?v=20261221z";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221z";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221z";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221y" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221z" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221y";
-import { pasangKaki } from "./kaki.js?v=20261221y";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221y";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221z";
+import { pasangKaki } from "./kaki.js?v=20261221z";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221z";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -187,7 +187,7 @@ function masukScene(id, dariId) {
   const p = bebas(id, spawn[0], spawn[1]);   // titik muncul selalu di tempat yang bisa dilewati
   W.dialog = null; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   W.warga = [...(sc.warga || [])].sort(() => Math.random() - .5).slice(0, 12).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .6, tunggu: 4 + Math.random() * 14, kec: 55 + Math.random() * 35 }));
-  el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="background-image:url(${IMG(sc.bg)})">
+  el.innerHTML = `<div class="dn-view" id="dn-view" style="--bgimg:url('${new URL(IMG(sc.bg), location.href).href}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="background-image:url(${IMG(sc.bg)})">
       ${occ(id)}
       ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.x, t.y, "dn-s" + n)).join("")}
       ${W.warga.map((w, i) => npcEl(w.n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="dn-w${i}"`) + nm(w.n, w.x, w.y, "dn-w" + i)).join("")}
@@ -233,7 +233,9 @@ function ukur() {
   const sc = SCENES[W.scene], [rw, rh] = sc.ratio.split("/").map(Number), r = rw / rh;
   const hp = v.clientWidth < 700;   // HP: peta selebar 800px + kamera mengikuti karakter; laptop/layar lebar: SELURUH peta muat dalam satu layar
   const utuh = !sc.luas || /^(pulau|pelabuhan|arena)/.test(W.scene);
-  const w = hp && !utuh ?Math.max(v.clientWidth, 800) : Math.min(v.clientWidth, v.clientHeight * r);   // ruangan & pulau: selalu terlihat utuh dalam satu layar (HP juga)
+  const penuh = Math.max(v.clientWidth, v.clientHeight * r);   // "cover": peta memenuhi seluruh layar tanpa bar kosong
+  const w = utuh ? Math.min(v.clientWidth, v.clientHeight * r)   // ruangan & pulau: terlihat utuh dalam satu layar (sisi kosong diisi gambar buram)
+    : hp ? Math.max(v.clientWidth, Math.min(penuh, 900)) : penuh;   // HP: zoom sedang + kamera ikut karakter; laptop: layar penuh
   if (hp) st.dataset.hp = 1; else delete st.dataset.hp;
   st.style.width = w + "px"; st.style.height = (w / r) + "px";
   tampil();
