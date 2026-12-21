@@ -5,13 +5,13 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221i";
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221j";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221i" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221j" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221i";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221j";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -61,7 +61,7 @@ const K = (id) => KAPAL.find(k => k.pulau === "pulau-" + id);
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "peta-kerajaan2", ratio: "1344/756", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 50], spawnDari: { desa: [80, 92], pelabuhan: [16, 92] }, warga: WARGA.kerajaan,
+    bg: "peta-kerajaan2", ratio: "1344/756", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 50], spawnDari: { desa: [92, 55], pelabuhan: [16, 92] }, warga: WARGA.kerajaan,
     titik: [
       { x: 50, y: 37, aksi: "masuk", ke: "istana", label: "Istana" },
       { x: 19, y: 29, aksi: "masuk", ke: "senjata", label: "Toko Senjata" },
@@ -72,7 +72,7 @@ export const SCENES = {
       { x: 83, y: 84, aksi: "masuk", ke: "kedai", label: "Kedai Permainan" },
       { x: 58, y: 89, aksi: "masuk", ke: "kuil", label: "Kuil" },
       { x: 15, y: 97, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan SSW" },
-      { x: 80, y: 97, aksi: "masuk", ke: "desa", label: "Desa Warga" },
+      { x: 96, y: 55, aksi: "masuk", ke: "desa", label: "Desa Warga" },
     ],
   },
   desa: {
