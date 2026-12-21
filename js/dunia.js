@@ -4,14 +4,15 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221k";
+import { charSvg } from "./chibi.js";
+import { Musik, GAYA } from "./musik.js?v=20261221l";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221l";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221k" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221l" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221k";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221l";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -145,7 +146,7 @@ const R = 5.5, KEC = 28;   // R: jarak (persen) untuk memicu tombol aksi; KEC: k
 let W = null;              // keadaan dunia yang sedang jalan
 
 const root = () => document.getElementById("dn-root");
-const stop = () => { if (W) { cancelAnimationFrame(W.raf); document.removeEventListener("keydown", W.kd); document.removeEventListener("keyup", W.ku); window.removeEventListener("resize", W.rs); W = null; } document.body.classList.remove("dn-aktif"); };
+const stop = () => { if (W) { cancelAnimationFrame(W.raf); document.removeEventListener("keydown", W.kd); document.removeEventListener("keyup", W.ku); window.removeEventListener("resize", W.rs); W = null; } document.body.classList.remove("dn-aktif"); Musik.berhenti(); };
 
 function avatar() { try { return charSvg(S().siswa?.karakter || {}, "netral"); } catch (e) { return "🙂"; } }
 
@@ -194,10 +195,15 @@ function masukScene(id, dariId) {
   };
   ukur();
   // layar "Memuat…" sampai gambar peta selesai dimuat, supaya tidak ada kilatan kosong saat pindah dunia
-  const tut = document.createElement("div"); tut.className = "dn-muat"; tut.textContent = "Memuat " + sc.nama + "…"; st.appendChild(tut);
-  const im = new Image(), beres = () => { tut.classList.add("selesai"); setTimeout(() => tut.remove(), 400); };
-  im.onload = im.onerror = beres; im.src = IMG(sc.bg); if (im.complete) beres(); setTimeout(beres, 4000);
+  const kj = KANJI[id] || (id.startsWith("pulau") ? "島" : "世");
+  const tut = document.createElement("div"); tut.className = "dn-muat";
+  tut.innerHTML = `<div class="dn-kartu"><i>${kj}</i><b class="jp">${kj}</b><h3>${esc(sc.nama)}</h3><span class="dn-garis"></span></div>`; document.body.appendChild(tut);
+  let gambar = false, waktu = false, selesai = false;
+  const beres = () => { if (selesai || !gambar || !waktu) return; selesai = true; tut.classList.add("selesai"); st.classList.add("dn-zoom"); setTimeout(() => tut.remove(), 800); };
+  const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); }; im.src = IMG(sc.bg); if (im.complete) gambar = true;
+  setTimeout(() => { waktu = true; beres(); }, 1100); setTimeout(() => { gambar = waktu = true; beres(); }, 4000);
 }
+const KANJI = { kerajaan: "王国", desa: "村", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "武", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺" };
 
 /* jarak untuk ketukan dekat pintu: persen y dibobot 1,5 karena peta lebih lebar daripada tinggi */
 const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;
@@ -347,6 +353,10 @@ const DN = window.DN = {
     if (document.getElementById("dn-set")) { DN.tutupDlg(); return; }
     DN.tutupDlg(); W.dialog = "menu";
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-set" id="dn-set"><b>Pengaturan</b>
+      <div class="dn-mus"><b>🎵 Musik</b> <button class="btn ghost" onclick="DN.musik('aktif')">${Musik.aktif() ? "Nyala" : "Mati"}</button>
+        <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
+        ${GAYA.map(g => `<button class="btn ${Musik.gaya() === g.id ? "" : "ghost"}" onclick="DN.musik('${g.id}')">${g.nama}<small>${g.ket}</small></button>`).join("")}
+        <small>Musik saat duel/bos selalu tegang dan tidak bisa diganti.</small></div>
       <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Kerajaan Shirose</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
@@ -361,12 +371,13 @@ const DN = window.DN = {
     W.ku = (e) => { const k = map[e.key]; if (k && W) W.keys[k] = false; };
     document.addEventListener("keydown", W.kd); document.addEventListener("keyup", W.ku);
     W.rs = () => ukur(); window.addEventListener("resize", W.rs);
-    document.body.classList.add("dn-aktif");
+    document.body.classList.add("dn-aktif"); Musik.lobi();
     const balik = window.__duniaScene;   // pulang dari SSW → muncul lagi di pelabuhan; dihapus saat pemain pindah scene sendiri (route bisa merender dua kali)
     masukScene(balik && SCENES[balik] ? balik : "kerajaan");
     W.raf = requestAnimationFrame(loop);
   },
   aksi() { aksi(dekat()); },
+  musik(k) { if (k === 'aktif') Musik.setAktif(!Musik.aktif()); else Musik.setGaya(k); document.getElementById('dn-set')?.remove(); DN.menu(); },
   keluarDunia() { stop(); window.route && window.route("home"); },
   pergi(id) { if (W) masukScene(id, W.scene); },
 };

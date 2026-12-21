@@ -7,6 +7,7 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
+import { Musik } from "./musik.js?v=20261221l";
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const uid = () => S().user?.uid || "guest";
@@ -54,7 +55,7 @@ export function buatKartu(v) {
 /* ------------------------------ tampilan ------------------------------ */
 const root = () => document.getElementById("du-root");
 let D = null;   // duel yang sedang jalan
-const stop = () => { if (D) { clearTimeout(D.tAI); clearTimeout(D.tLim); D.selesai = true; D = null; } };
+const stop = () => { if (D) { clearTimeout(D.tAI); clearTimeout(D.tLim); D.selesai = true; D = null; } Musik.berhenti(); };
 
 function avatar() {
   // versi chibi (kepala kecil, proporsi sama dengan lawan) dari sistem karakter repo
@@ -89,6 +90,7 @@ const DU = window.DU = {
     const l = (id === "__npc" && window.__duelNpc) || LAWAN.find(x => x.id === id); if (!l) return;
     el.innerHTML = `<div class="du-msg">Memuat…</div>`;
     let v; try { v = await vocab(l.lv); } catch (e) { el.innerHTML = `<div class="du-msg">${esc(e.message)}</div><button class="btn" onclick="DU.menu()">Kembali</button>`; return; }
+    Musik.tempur();
     D = { l, v, hpP: HP, hpL: HP, no: 0, kunci: false, selesai: false };
     el.innerHTML = `<div class="du-stage" id="du-stage" style="background-image:url(./assets/dunia/arena-bos.webp)">
       <div class="du-hud"><div class="du-bar"><i id="du-hp-p"></i><span>Kamu</span></div><div class="du-bar l"><i id="du-hp-l"></i><span>${esc(l.nama)}</span></div></div>
@@ -144,7 +146,7 @@ const DU = window.DU = {
   },
   async akhir(menang) {
     if (!D) return;
-    D.selesai = true; const l = D.l;
+    D.selesai = true; Musik.berhenti(); const l = D.l;
     document.getElementById("du-p")?.classList.add(menang ? "menang" : "kalah");
     document.getElementById("du-l")?.classList.add(menang ? "kalah" : "menang");
     let hadiah = "";

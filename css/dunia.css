@@ -100,5 +100,18 @@ body.dn-aktif{overflow:hidden}
 .dn-stage[data-peta] .dn-npc{height:8.6%}.dn-stage[data-peta] .dn-npc.besar{height:11.5%}
 .dn-stage[data-hp] .dn-me,.dn-stage[data-hp][data-peta] .dn-me,.dn-stage[data-hp] .dn-ni,.dn-stage[data-hp][data-peta] .dn-ni{width:5%}
 .dn-stage[data-hp] .dn-npc:not(.dn-ni),.dn-stage[data-hp][data-peta] .dn-npc:not(.dn-ni){height:11%}
-.dn-muat{position:absolute;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:#1c3527;color:#fff;font-weight:700;transition:opacity .3s}
-.dn-muat.selesai{opacity:0;pointer-events:none}
+.dn-mus{display:flex;flex-direction:column;gap:6px;margin:8px 0}.dn-mus .btn{text-align:left}.dn-mus .btn small{display:block;font-weight:400;opacity:.75;font-size:.7rem}.dn-mus>small{opacity:.7;font-size:.7rem}
+.dn-set{max-height:86%;overflow:auto}
+/* layar masuk dunia: kartu bergaya "Belajar" membesar pelan, lalu zoom-in ke peta */
+.dn-muat{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#25406a,#0b1426 70%);overflow:hidden;transition:opacity .7s ease .1s,transform .8s cubic-bezier(.5,0,.9,.4)}
+.dn-muat.selesai{opacity:0;transform:scale(2.6);pointer-events:none}
+.dn-kartu{position:relative;width:min(270px,70vw);padding:26px 24px 30px;border-radius:22px;background:linear-gradient(160deg,#27456d,#162844);border:2px solid #7a5a98;box-shadow:0 20px 60px rgba(0,0,0,.55);color:#cfe3ff;overflow:hidden;animation:dn-kartu 1s cubic-bezier(.2,.8,.2,1) both}
+.dn-kartu b{display:block;font-size:3.6rem;line-height:1.1;color:#a6dcff;font-weight:800;letter-spacing:.04em}
+.dn-kartu h3{margin:8px 0 18px;font-family:Georgia,serif;font-size:1.3rem;color:#fff}
+.dn-kartu i{position:absolute;right:-8px;bottom:-30px;font-style:normal;font-size:9rem;line-height:1;color:rgba(160,200,255,.12);font-family:var(--font-jp),serif;font-weight:800}
+.dn-garis{display:block;height:4px;width:60%;border-radius:4px;background:linear-gradient(90deg,#4de2a8,#7ad1ff);transform-origin:left;animation:dn-garis 1s ease-out both}
+@keyframes dn-kartu{from{opacity:0;transform:scale(.55) translateY(20px)}to{opacity:1;transform:scale(1)}}
+@keyframes dn-garis{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.dn-stage.dn-zoom{animation:dn-zoom .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dn-zoom{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
+.dn-tag{display:none!important}
