@@ -99,7 +99,8 @@ export const RINTANGAN = {
 };
 /* Pohon sakura (kanopi, [x, y, lebar, tinggi] persen gambar; terdeteksi dari warna di gambar). Batang di bawah kanopi = 30% tinggi kanopi.
  * Hanya batangnya yang menghalangi; kanopi digambar ulang DI ATAS karakter yang berdiri di belakangnya (lihat dunia.js, lapisan .dn-occ). */
-import { RUMPUT } from "./dunia-rumput.js?v=20261221f";
+import { RUMPUT } from "./dunia-rumput.js?v=20261221g";
+import { KECIL } from "./dunia-kecil.js?v=20261221g";
 export const OCC = {
   kerajaan: [[20.9, 4.0, 5.8, 8.2], [72.9, 5.3, 4.8, 7.7], [94.3, 16.9, 5.7, 9.8], [0.0, 19.0, 6.7, 10.4], [36.8, 40.6, 5.5, 7.3], [58.6, 40.6, 5.3, 7.3], [0.0, 45.1, 6.5, 10.4], [37.6, 57.1, 5.9, 7.8], [57.2, 57.1, 6.0, 7.7], [50.1, 69.7, 5.7, 7.9], [92.9, 71.6, 7.1, 11.2], [84.3, 83.9, 9.0, 11.4], [30.7, 7.1, 4.9, 7.94, 33.3], [65.4, 9.2, 4.8, 7.58, 67.6], [66.8, 21.8, 4.7, 7.48, 68.8], [32.0, 68.9, 6.4, 10.53, 34.8], [42.4, 73.3, 6.0, 10.43, 45.8], [35.3, 86.8, 7.4, 7.63, 39.3], [61.9, 86.3, 9.5, 10.53, 65.6]],
   desa: [[31.0, 8.6, 6.3, 10.2], [13.0, 12.8, 7.4, 10.1], [83.1, 41.3, 8.4, 10.8], [32.8, 67.3, 7.5, 11.1]]
@@ -120,6 +121,8 @@ export function terhalang(scene, x, y) {
   if (o.lantai && !o.lantai.some(p => dalamPoli(p, x, y))) return true;
   if (o.buka.some(([cx, cy, rx, ry]) => ((cx - x) / rx) ** 2 + ((cy - y) / ry) ** 2 < 1)) return false;
   if (o.t?.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)) return true;
+  const k = KECIL[scene];   // lentera, bangku, batu, semak, kios: terblokir persis sesuai siluet
+  if (k && k.d[Math.floor(y / 100 * k.h) * k.w + Math.floor(x / 100 * k.w)] === "1") return true;
   const g = RUMPUT[scene];   // sel rumput terang tidak pernah terblokir oleh persegi → merah mengikuti siluet
   if (g && x > 3 && x < 97 && y > 4 && y < 96 && g.d[Math.floor(y / 100 * g.h) * g.w + Math.floor(x / 100 * g.w)] === "1") return false;
   return o.r.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h) || o.p.some(p => dalamPoli(p, x, y));
