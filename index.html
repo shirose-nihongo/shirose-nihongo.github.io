@@ -2778,6 +2778,7 @@ window.closeTopOverlay = () => {
 window.goBack = () => {
   if (!state.user) { location.href = "./landing.html"; return; }   // belum login: kembali = web penjelasan Shirose Nihongo
   if (window.closeTopOverlay()) return;   // popup terbuka: tutup popup-nya saja, halaman di belakang tetap
+  if (window.__duniaAsal && window.__duniaRoot && (location.hash.slice(1) || "") === window.__duniaRoot) { route("dunia"); return; }   // dari peta, halaman fitur paling atas → kembali ke peta
   if (window._exitGuard && window._exitGuard(() => window.goBack())) return;   // konfirmasi dulu, sebelum _routeStack diubah
   if (window._materiDetail && (location.hash.slice(1) || "") === window._materiDetail.back){ window.backFromDetail(); return; }
   const here = location.hash.slice(1) || "home";
@@ -2872,6 +2873,7 @@ function _renderRoute(name, rest){
 }
 
 window.route = (path) => {
+  if (window.__duniaAsal && path === "pilih-level") path = "dunia";   // dibuka dari peta Kerajaan: "kembali ke pilihan materi" = kembali ke peta
   // Sesi hafalan/latihan sedang berjalan → minta konfirmasi dulu sebelum pindah halaman (anti salah pencet).
   if (path !== window._curPath && window._exitGuard && window._exitGuard(() => route(path))) return;
   window._curPath = path;

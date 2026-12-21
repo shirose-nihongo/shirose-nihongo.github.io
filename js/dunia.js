@@ -242,7 +242,7 @@ function aksi(t) {
   if (t.aksi === "masuk") masukScene(t.ke, W.scene);
   else if (t.aksi === "keluar") masukScene(SCENES[W.scene].induk || "kerajaan", W.scene);
   else if (t.aksi === "route" || t.aksi === "fitur") {
-    if (/^ssw/.test(t.route)) { window.__duniaAsal = true; window.__duniaScene = W.scene; }   // SSW tahu harus kembali ke sini (dan ke scene mana)
+    window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = t.route.split("/")[0];   // halaman tujuan tahu harus kembali ke sini (dan ke scene mana)
     stop(); window.route && window.route(t.route);
   }
 }
@@ -301,7 +301,7 @@ const DN = window.DN = {
       <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Tantang duel</button> <button class="btn" onclick="DN.tutupDlg()">Tutup</button></div></div></div>`);
   },
   tutupDlg() { if (W) W.dialog = null; document.getElementById("dn-dlg")?.remove(); },
-  duelNpc(id) { window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
+  duelNpc(id) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
     stop();
     const el = root(); if (!el) return;
