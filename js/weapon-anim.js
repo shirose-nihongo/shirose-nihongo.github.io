@@ -62,7 +62,7 @@ const SPEC = {
     attack: (() => { const R = K({ wx: 282, wy: 296, wr: 38, fx: 130, fy: 268 }), E = K({ wx: 292, wy: 318, wr: 150, fx: 125, fy: 250 });
       return ST(1.25, [[0, R], [.22, K({ wx: 262, wy: 215, wr: -70, fx: 128, fy: 262 })], [.38, E], [.58, E], [1, R]]); })() },
   katana: { side: "R", win: [.2, .52],
-    idle: ST(3.4, loop2(K({ wx: 236, wy: 310, wr: -80, two: 1, g2: 16 }), K({ wx: 236, wy: 306, wr: -78, two: 1, g2: 16 }))),
+    idle: ST(3.4, loop2(K({ wx: 262, wy: 322, wr: 128, fx: 132, fy: 300 }), K({ wx: 262, wy: 320, wr: 130, fx: 132, fy: 298 }))),   // jalan/berdiri: katana dibawa satu tangan, mata pedang menunjuk ke bawah (bukan diangkat di dada)
     ready: ST(1.8, loop2(K({ wx: 232, wy: 300, wr: -70, two: 1, g2: 16 }), K({ wx: 232, wy: 300, wr: -66, two: 1, g2: 16 }))),
     attack: (() => { const R = K({ wx: 232, wy: 300, wr: -70, two: 1, g2: 16 }), E = K({ wx: 176, wy: 292, wr: 105, two: 1, g2: 16 });
       return ST(1.3, [[0, R], [.18, K({ wx: 246, wy: 316, wr: -104, two: 1, g2: 16 })], [.34, K({ wx: 215, wy: 255, wr: -10, two: 1, g2: 16 })], [.46, E], [.62, E], [1, R]]); })() },
