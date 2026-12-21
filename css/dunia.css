@@ -68,8 +68,8 @@ body.dn-aktif{overflow:hidden}
 /* ayunan kaki kiri-kanan dari pinggul (kaki.js) */
 .kk{transform-origin:181px 336px}.kk-r{transform-origin:219px 336px}
 .jalan .kk-l{animation:kk-a .56s ease-in-out infinite}.jalan .kk-r{animation:kk-b .56s ease-in-out infinite}
-@keyframes kk-a{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
-@keyframes kk-b{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes kk-a{0%,100%{transform:rotate(32deg)}50%{transform:rotate(-32deg)}}
+@keyframes kk-b{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(32deg)}}
 .dn-me:not(.jalan):not(.tabrak) .dn-av,.dn-ni:not(.jalan) .dn-av{animation:dn-napas 2.8s ease-in-out infinite}
 @keyframes dn-napas{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
 .dn-me::after,.dn-ni::after{content:"";position:absolute;left:14%;right:14%;bottom:-5%;height:11%;border-radius:50%;background:rgba(20,10,0,.34);filter:blur(1.5px);z-index:-1}
@@ -134,6 +134,12 @@ body.dn-aktif{overflow:hidden}
 .dn-bar{left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;justify-content:center;background:linear-gradient(#1b2a4a,#12203a);border-bottom:3px solid #e9c46a;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .dn-bar b{background:none;backdrop-filter:none;font-size:1.1rem;letter-spacing:.06em;color:#fff3c4;font-family:var(--font-jp),serif;padding:0}
 .dn-bar .dn-hamb{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 6px)}
+.dn-view,.dn-bar{transition:top .4s ease,height .4s ease,background .4s ease,border-color .4s ease,box-shadow .4s ease}
+.dn-judul-off .dn-view{top:0}
+.dn-judul-off .dn-bar{height:0;padding:0;background:none;border-bottom-color:transparent;box-shadow:none;pointer-events:none}
+.dn-bar b{transition:opacity .35s ease}
+.dn-judul-off .dn-bar b{opacity:0}
+.dn-judul-off .dn-bar .dn-hamb{pointer-events:auto;top:calc(env(safe-area-inset-top) + 8px)}
 /* ===== nama NPC di atas kepala ===== */
 .dn-stage{--nh:13%}
 .dn-stage[data-peta]{--nh:8.6%}.dn-stage[data-hp]{--nh:11%}.dn-stage[data-peta][data-hp]{--nh:11%}
