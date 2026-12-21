@@ -85,3 +85,10 @@ body.dn-aktif{overflow:hidden}
 .dn-dlg-k{display:flex;gap:12px;align-items:flex-start}
 .dn-dlg-av{flex:0 0 72px}.dn-dlg-av img,.dn-dlg-av svg{width:100%;height:auto;display:block}
 .dn-dlg p{margin:6px 0 10px;line-height:1.45}.dn-dlg small{color:#8b5a2b}
+/* HP: peta utuh terlihat, jadi karakter & NPC diperbesar supaya tetap jelas */
+.dn-stage[data-hp] .dn-me,.dn-stage[data-hp][data-peta] .dn-me,.dn-stage[data-hp] .dn-ni,.dn-stage[data-hp][data-peta] .dn-ni{width:5.6%}
+.dn-stage[data-hp] .dn-npc:not(.dn-ni),.dn-stage[data-hp][data-peta] .dn-npc:not(.dn-ni){height:11%}
+.dn-stage[data-hp][data-peta] .dn-tuju{width:3.4%}
+.dn-stage[data-hp] .dn-tag{font-size:.46rem;padding:0 4px;border-radius:6px}
+.dn-stage[data-hp] .dn-ban{transform:translate(-50%,-175%) scale(.5)}
+.dn-stage[data-hp] .dn-koin{width:3.4%}

@@ -9,15 +9,18 @@ Di app ada **20 bidang SSW**. Pelabuhan baru punya 16 kapal + 16 pulau. Yang bel
 | 19 | Daur Ulang (資源循環) | `recycling` | pusat daur ulang, bak pemilahan botol/kaleng/kertas berwarna, timbangan |
 | 20 | Penerbangan (航空) | `aviation` | landasan kecil + hangar + pesawat baling-baling kartun, menara kontrol mungil |
 
-## A. Pelabuhan baru (20 kapal)
+## A. Pelabuhan baru (20 kapal, dirender ulang lebih bagus)
 
-Upload `docs/upscale-gemini/peta-pelabuhan2.png` sebagai acuan, lalu:
+Pelabuhan yang sekarang dinilai jelek: dermaga datar, kapal mirip semua, plaza kosong. Upload `docs/upscale-gemini/peta-pelabuhan2.png` HANYA sebagai acuan gaya (jangan ditiru tata letaknya), lalu:
 
 ```
-Gambar ulang pelabuhan ini dengan gaya, warna, dan sudut pandang yang PERSIS sama (kartun top-down 3/4, garis tegas, palet hangat).
-Bedanya hanya satu: jumlah kapal di dermaga menjadi 20 (sekarang 16). Tambahkan 4 kapal baru di deretan dermaga, tiap kapal dengan layar warna berbeda (hijau muda, jingga, ungu muda, abu-biru), jarak antar kapal rata.
-Dermaga boleh dipanjangkan sedikit supaya 20 kapal muat. Plaza, gerbang, pohon sakura, dan semua objek lain tetap sama dan di posisi yang sama.
-Tanpa teks, tanpa karakter, rasio 16:9, resolusi 2688 x 1512.
+Gambar pelabuhan kerajaan Jepang bergaya kartun top-down 3/4 (garis tegas, palet hangat, sama dengan gambar acuan), tapi lebih indah dan lebih detail:
+- Satu dermaga kayu lurus panjang di tengah gambar, mendatar dari kiri ke kanan, lebar dan rapi (BUKAN miring/melengkung), dengan tiang kayu dan tali.
+- Tepat 20 kapal kayu bersandar di sisi atas dermaga, berjejer rata dengan jarak sama, semuanya menghadap ke atas. Tiap kapal punya layar dan bendera WARNA BERBEDA (20 warna/motif berbeda) supaya mudah dibedakan.
+- Laut biru jernih berombak di atas dan di bawah dermaga, beberapa pulau kecil di cakrawala.
+- Di bawah dermaga: plaza batu luas dengan gerbang torii/gerbang kayu di tengah bawah, lentera batu, peti, tong, gerobak, kios nelayan, dan beberapa pohon sakura di sudut. Jalan batu lebar dari gerbang bawah ke dermaga, bersih tanpa penghalang.
+- Plaza di tengah harus lapang (tempat karakter berjalan), objek hanya di tepi.
+Tanpa teks, tanpa karakter, tanpa UI. Rasio 16:9, resolusi 2688 x 1512.
 ```
 
 Kirim ke Claude hasilnya. Posisi kapal dan area merah dermaga akan dihitung ulang dari gambar baru.

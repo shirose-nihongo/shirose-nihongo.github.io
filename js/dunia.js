@@ -197,7 +197,9 @@ const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;
 function ukur() {
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage"); if (!v || !st || !W) return;
   const sc = SCENES[W.scene], [rw, rh] = sc.ratio.split("/").map(Number), r = rw / rh;
-  const w = Math.max(v.clientWidth, v.clientHeight * r, sc.luas || 0);
+  const hp = v.clientWidth < 700;   // HP: tampilkan SELURUH peta sekaligus (jarak jauh) supaya pemula tidak tersesat; layar lebar: peta besar + kamera mengikuti
+  const w = hp ? Math.min(v.clientWidth, v.clientHeight * r) : Math.max(v.clientWidth, v.clientHeight * r, sc.luas || 0);
+  if (hp) st.dataset.hp = 1; else delete st.dataset.hp;
   st.style.width = w + "px"; st.style.height = (w / r) + "px";
   tampil();
 }
