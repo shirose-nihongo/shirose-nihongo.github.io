@@ -5,15 +5,15 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261221o";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221o";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221o";
+import { Musik, GAYA } from "./musik.js?v=20261221p";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221p";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221p";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221o" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221p" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221o";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221p";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -96,7 +96,7 @@ export const SCENES = {
   rumah: dalam("rumah", "Rumah Pak Haru", "haru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa"),
   onsen: dalam("onsen", "Onsen", "sumire", { label: "Profil & progres", route: "profile" }, "desa"),
   pelabuhan: {
-    bg: "peta-pelabuhan3", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 76], spawnDari: { kerajaan: [50, 76] }, induk: "kerajaan",
+    bg: "peta-pelabuhan4", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 76], spawnDari: { kerajaan: [50, 76] }, induk: "kerajaan",
     titik: [
       { x: 50, y: 97, aksi: "keluar", label: "Ke Kerajaan" },
       ...KAPAL.map(k => k.pulau
