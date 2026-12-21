@@ -23,6 +23,12 @@ export const NPC = {
   kaito: N("Dimas", "ディマス", "Penjaga gerbang istana yang selalu berdiri tegak. Rahasianya: dia sebenarnya takut ketinggian, jadi dia memilih jaga di tanah.", "n4", 4500, .66, { rupa: ["medium", "#2b2b2b", "spiky", "o_armor_samurai", { item_tangan: "hh_yari" }] }),
   yuna: N("Yuni", "ユニ", "Pedagang keliling yang menjual apa saja asal bisa dijelaskan dalam satu kalimat bahasa Jepang. Dagangannya sering habis karena pembelinya sibuk ngobrol.", "n5", 5000, .6, { rupa: ["light", "#6b3e26", "fh_lurus_panjang", "o_yukata_biru"] }),
   ren: N("Rendi", "レンディ", "Murid akademi yang tidur tiga jam semalam demi mengejar N3. Dia bisa tidur sambil berdiri dan jawabannya tetap benar.", "n3", 3800, .72, { rupa: ["light", "#1f2a44", "hr_kfluffy", "o_hoodie_abu"] }),
+  dewi: N("Dewi", "デウィ", "Penjual kue yang menamai tiap kuenya dengan satu kata kerja bahasa Jepang. Kalau pembeli bisa menebak artinya, kuenya gratis.", "n5", 4300, .66, { rupa: ["light", "#2b1d16", "fh_lurus_panjang", "o2_yukata_hijau"] }),
+  fitri: N("Fitri", "フィトリ", "Penjaga perpustakaan keliling yang menyimpan buku di dalam keranjang sepeda. Dia hafal 300 kanji dan selalu mengingatkan: pelan-pelan, jangan lompat bab.", "n4", 4300, .66, { rupa: ["tan", "#3b2a20", "hr_ponytail", "o2_kemeja_putih"] }),
+  anggun: N("Anggun", "アングン", "Penari yang berlatih di tepi sungai tiap pagi. Katanya, kosakata baru paling cepat nempel kalau diucapkan sambil bergerak.", "n3", 4300, .66, { rupa: ["light", "#1d1d2b", "hr_long", "o_sweater_krem"] }),
+  citra: N("Citra", "チトラ", "Pelukis kaligrafi yang menulis satu kanji besar tiap fajar. Hari ini dia menulis 「楽」 dan menolak menjelaskan alasannya.", "n3", 4300, .66, { rupa: ["light", "#4a2c1a", "fh_hime", "o2_yukata_hijau"] }),
+  laras: N("Laras", "ララス", "Petani teh muda yang membaca soal JLPT sambil memetik pucuk daun. Bacaannya N2 tapi tangannya secepat kilat.", "n2", 4300, .66, { rupa: ["tan", "#2b1d16", "hr_twin", "o2_pelaut"] }),
+  bunga: N("Bunga", "ブンガ", "Gadis penjual bunga yang kenal nama semua bunga dalam tiga bahasa. Dia suka menantang pelancong main shiritori bunga.", "n5", 4300, .66, { rupa: ["light", "#5a3b1f", "fh_pixie", "o_sweater_krem"] }),
   hana: N("Hani", "ハニ", "Pelayan istana yang tahu semua gosip tapi tidak pernah membocorkan satu pun. Satu-satunya yang bisa membuatnya bicara hanyalah kue manju.", "n4", 4600, .64, { rupa: ["light", "#3b2a20", "hr_bob", "o2_pelaut"] }),
   sota: N("Satria", "サトリア", "Kurir kerajaan yang berlari ke mana-mana. Pernah mengantar surat ke pulau SSW dan kembali dengan 14 kosakata baru dan satu sandal hilang.", "n4", 4000, .68, { rupa: ["tan", "#7a4a1e", "hr_kcomma", "o_jaket_denim"] }),
   mei: N("Melati", "ムラティ", "Pelukis jalanan yang menggambar peta kerajaan dari ingatan. Peta buatannya selalu benar, kecuali bagian kuil: katanya terlalu indah untuk digambar.", "n3", 4200, .7, { rupa: ["light", "#4a2c5a", "fh_cepol_atas", "o_sweater_krem"] }),
@@ -65,11 +71,12 @@ export const NPC = {
 
 export const WARGA = {
   istana: ["daiki", "ryu", "seiya", "tsubasa"],
-  kerajaan: ["kaito", "yuna", "ren", "hana", "sota", "mei", "daichi", "rika", "ayame", "kaede", "hayate", "joon", "minho", "mio", "reina", "kazuki"],
-  desa: ["takumi", "sakura", "haruto", "nao", "jiro", "emi", "kenta", "tomoe", "sakurako", "haneul", "seojun", "rei", "daehyun", "yuto", "taeyang"],
+  kerajaan: ["dewi", "fitri", "anggun", "kaito", "yuna", "ren", "hana", "sota", "mei", "daichi", "rika", "ayame", "kaede", "hayate", "joon", "minho", "mio", "reina", "kazuki"],
+  desa: ["citra", "laras", "bunga", "takumi", "sakura", "haruto", "nao", "jiro", "emi", "kenta", "tomoe", "sakurako", "haneul", "seojun", "rei", "daehyun", "yuto", "taeyang"],
 };
 
-const kar = (r) => ({ skinTone: r[0], hairColor: r[1], equipped: { rambut: r[2], pakaian: r[3], ...(r[4] || {}) } });   // r[4] = perlengkapan: senjata (item_tangan), sayap, aura
+const CEWEK = /^(fh_|hr_(long|ponytail|bob|twin|bun|kputri)$)/;
+const kar = (r) => ({ skinTone: r[0], hairColor: r[1], ...(CEWEK.test(r[2]) ? { body: "female" } : {}), equipped: { rambut: r[2], pakaian: r[3], ...(r[4] || {}) } });   // r[4] = perlengkapan: senjata (item_tangan), sayap, aura
 /** Gambar SVG karakter NPC (hanya untuk NPC yang punya rupa) */
 export const svgNpc = (id) => { const r = NPC[id]?.rupa; return r ? charSvg(kar(r)) : ""; };
 /** Data lawan untuk duel (dipakai duel.js lewat window.__duelNpc) */

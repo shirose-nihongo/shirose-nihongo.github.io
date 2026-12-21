@@ -5,17 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261222c";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261222c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261222c";
+import { Musik, GAYA } from "./musik.js?v=20261222d";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261222d";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261222d";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261222c" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261222d" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261222c";
-import { pasangKaki } from "./kaki.js?v=20261222c";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261222c";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261222d";
+import { pasangKaki } from "./kaki.js?v=20261222d";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261222d";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -184,9 +184,15 @@ function masukScene(id, dariId) {
   let spawn = sc.spawn;
   if (dariId && sc.spawnDari && sc.spawnDari[dariId]) spawn = sc.spawnDari[dariId];   // lewat tepi peta
   else if (dariId && PINTU[dariId] && SCENES[dariId]?.induk === id) spawn = [PINTU[dariId][0], PINTU[dariId][1] + 4];   // keluar dari pintu bangunan
-  const p = bebas(id, spawn[0], spawn[1]);   // titik muncul selalu di tempat yang bisa dilewati
+  const hub = bebas(id, sc.spawn[0], sc.spawn[1]);
+  const nyambung = (q) => { const j = carijalan(id, q, hub), e = j && j.length ? j.at(-1) : null; return !!e && Math.hypot(e.x - hub.x, e.y - hub.y) <= 3; };
+  let p = bebas(id, Math.min(97, spawn[0]), Math.min(96, spawn[1]));   // titik muncul selalu di tempat yang bisa dilewati
+  if (!nyambung(p)) outer: for (let r = 2; r < 50; r += 2) for (let a = 0; a < 360; a += 20) {   // jangan muncul di kantong buntu: cari titik terdekat yang tersambung ke jalan utama
+    const q = { x: spawn[0] + Math.cos(a * Math.PI / 180) * r, y: spawn[1] + Math.sin(a * Math.PI / 180) * r * .8 };
+    if (q.x > 3 && q.x < 97 && q.y > 4 && q.y < 96 && !terhalang(id, q.x, q.y) && nyambung(q)) { p = q; break outer; }
+  }
   W.dialog = null; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
-  W.warga = [...(sc.warga || [])].sort(() => Math.random() - .5).slice(0, 12).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .6, tunggu: 4 + Math.random() * 14, kec: 55 + Math.random() * 35 }));
+  W.warga = [...(sc.warga || [])].sort(() => Math.random() - .5).slice(0, 19).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .75, tunggu: 4 + Math.random() * 14, kec: 55 + Math.random() * 35 }));
   el.innerHTML = `<div class="dn-view" id="dn-view" style="--bgimg:url('${new URL(IMG(sc.bg), location.href).href}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="background-image:url(${IMG(sc.bg)})">
       ${occ(id)}
       ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.x, t.y, "dn-s" + n)).join("")}

@@ -7,9 +7,9 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261222c";
-import { pasangKaki } from "./kaki.js?v=20261222c";
-import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261222c";
+import { Musik } from "./musik.js?v=20261222d";
+import { pasangKaki } from "./kaki.js?v=20261222d";
+import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261222d";
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const uid = () => S().user?.uid || "guest";
