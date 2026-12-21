@@ -112,8 +112,8 @@ body.dn-aktif{overflow:hidden}
 .dn-garis{display:block;height:4px;width:60%;border-radius:4px;background:linear-gradient(90deg,#4de2a8,#7ad1ff);transform-origin:left;animation:dn-garis 1s ease-out both}
 @keyframes dn-kartu{from{opacity:0;transform:scale(.55) translateY(20px)}to{opacity:1;transform:scale(1)}}
 @keyframes dn-garis{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.dn-stage.dn-zoom{animation:dn-zoom .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes dn-zoom{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
+.dn-stage.dn-zoom{animation:dn-zoom .9s cubic-bezier(.2,.8,.2,1) backwards}   /* TANPA fill forwards & pakai "scale" (bukan transform): kalau tidak, kamera yang mengikuti karakter terkunci */
+@keyframes dn-zoom{from{scale:.9;opacity:.4}}
 .dn-tag{display:none!important}
 /* ===== judul di luar peta (header atas) ===== */
 .dn-view{top:calc(52px + env(safe-area-inset-top))}
@@ -123,7 +123,8 @@ body.dn-aktif{overflow:hidden}
 /* ===== nama NPC di atas kepala ===== */
 .dn-stage{--nh:13%}
 .dn-stage[data-peta]{--nh:8.6%}.dn-stage[data-hp]{--nh:11%}.dn-stage[data-peta][data-hp]{--nh:11%}
-.dn-nm{position:absolute;transform:translate(-50%,calc(-100% - 2px));margin-top:calc(var(--nh) * -1);z-index:4990;pointer-events:none;white-space:nowrap;font-size:.62rem;font-weight:700;color:#fff3c4;background:rgba(18,32,58,.82);border:1.5px solid #e9c46a;border-radius:6px;padding:0 6px}
+.dn-nm{position:absolute;transform:translate(-50%,-100%);z-index:4990;pointer-events:none;white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:.62rem;font-weight:700;color:#fff3c4;background:rgba(18,32,58,.86);border:1.5px solid #e9c46a;border-radius:6px;padding:1px 6px}
+.dn-nm i{font-style:normal;font-size:.8em;font-weight:800;color:#7ad1ff;letter-spacing:.06em}
 .dn-stage[data-hp] .dn-nm{font-size:.55rem;padding:0 4px}
 /* ===== di dalam ruangan (gambar 3:2, karakter jauh lebih besar) ===== */
 .dn-stage[data-dalam] .dn-me,.dn-stage[data-dalam] .dn-ni,.dn-stage[data-dalam][data-hp] .dn-me,.dn-stage[data-dalam][data-hp] .dn-ni{width:9%}
