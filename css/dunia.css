@@ -115,6 +115,13 @@ body.dn-aktif{overflow:hidden}
 .dn-stage.dn-zoom{animation:dn-zoom .9s cubic-bezier(.2,.8,.2,1) backwards}   /* TANPA fill forwards & pakai "scale" (bukan transform): kalau tidak, kamera yang mengikuti karakter terkunci */
 @keyframes dn-zoom{from{scale:.9;opacity:.4}}
 .dn-tag{display:none!important}
+/* obrolan & shiritori */
+.dn-dlg .dn-jp{font-size:1.05rem;font-weight:700;color:#6b2236}
+.dn-sr-log{max-height:120px;overflow:auto;margin:6px 0;padding:6px;background:#fff;border:1px solid #d9c7a0;border-radius:8px}
+.dn-sr{padding:2px 0}.dn-sr.npc b{color:#6b2236}.dn-sr.kamu b{color:#1d4ed8}.dn-sr small{color:#8b5a2b}
+.dn-sr-in{display:flex;gap:6px;margin:6px 0}.dn-sr-in input{flex:1;min-width:0;font-size:16px;padding:7px 9px;border:2px solid #8b5a2b;border-radius:8px}
+.dn-salah{color:#b91c1c;font-weight:700}
+.dn-dlg{max-height:62%;overflow:auto}
 /* ===== judul di luar peta (header atas) ===== */
 .dn-view{top:calc(52px + env(safe-area-inset-top))}
 .dn-bar{left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;justify-content:center;background:linear-gradient(#1b2a4a,#12203a);border-bottom:3px solid #e9c46a;box-shadow:0 4px 14px rgba(0,0,0,.4)}

@@ -5,15 +5,16 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261221r";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221r";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221r";
+import { Musik, GAYA } from "./musik.js?v=20261221s";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221s";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221s";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221r" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221s" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221r";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221s";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221s";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -339,9 +340,35 @@ const DN = window.DN = {
     const n = NPC[id], el = root(); if (!n || !el) return;
     W.dialog = id; document.getElementById("dn-dlg")?.remove();
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><div class="dn-dlg-k"><div class="dn-dlg-av">${n.img ? `<img src="${IMG("npc-" + n.img)}" alt="">` : svgNpc(id)}</div>
-      <div><b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small><p>${esc(n.cerita)}</p>
-      <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Tantang duel</button> <button class="btn" onclick="DN.tutupDlg()">Tutup</button></div></div></div>`);
+      <div id="dn-dlg-isi"></div></div></div>`);
+    W.obn = 0; W.shiri = null; DN.menu0(id);
   },
+  /* menu utama NPC: cerita + pilihan duel / shiritori / ngobrol */
+  menu0(id) {
+    const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; W.shiri = null;
+    b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small><p>${esc(n.cerita)}</p>
+      <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Duel</button> <button class="btn" onclick="DN.shiri('${id}')">🔤 Shiritori</button> <button class="btn" onclick="DN.ngobrol('${id}')">💬 Ngobrol</button> <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button>`;
+  },
+  ngobrol(id) {
+    const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; const [jp, indo] = obrol(id, W.obn++);
+    b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.lv.toUpperCase())}</small><p class="dn-jp">「${esc(jp)}」</p><p>${esc(indo)}</p>
+      <button class="btn" onclick="DN.ngobrol('${id}')">💬 Lanjut ngobrol</button> <button class="btn ghost" onclick="DN.menu0('${id}')">Kembali</button>`;
+  },
+  shiri(id) { W.shiri = { id, S: mulaiShiri(NPC[id].lv), pesan: "" }; DN.shiriTampil(); },
+  shiriTampil() {
+    const b = document.getElementById("dn-dlg-isi"), Z = W.shiri; if (!b || !Z) return; const { S, id } = Z, n = NPC[id];
+    const baris = S.log.map(l => `<div class="dn-sr ${l.dari}"><b>${l.dari === "npc" ? esc(n.nama) : "Kamu"}</b> ${esc(l.k)} <small>${esc(arti(l.k))}</small></div>`).join("");
+    const akhirnya = S.tamat
+      ? `<p><b>${S.hasil === "menang" ? "🎉 Kamu menang!" : "😵 Kamu kalah."}</b> ${esc(S.alasan)}</p><button class="btn" onclick="DN.shiri('${id}')">Main lagi</button> <button class="btn ghost" onclick="DN.menu0('${id}')">Kembali</button>`
+      : `<p>Sambung kata dengan 「<b>${esc(S.perlu)}</b>」 (${S.skor}/${S.target})${Z.pesan ? ` <span class="dn-salah">${esc(Z.pesan)}</span>` : ""}</p>
+         <div class="dn-sr-in"><input id="dn-sr-i" type="text" autocomplete="off" autocapitalize="off" placeholder="hiragana / romaji" onkeydown="if(event.key==='Enter')DN.shiriKirim()"><button class="btn" onclick="DN.shiriKirim()">Kirim</button></div>
+         <button class="btn ghost" onclick="DN.shiriPetunjuk()">💡 Petunjuk</button> <button class="btn ghost" onclick="DN.menu0('${id}')">Menyerah</button>`;
+    b.innerHTML = `<b>🔤 Shiritori dengan ${esc(n.nama)}</b><small> · aturan: sambung huruf terakhir, tidak boleh berakhiran 「ん」, tidak boleh mengulang</small><div class="dn-sr-log" id="dn-sr-log">${baris}</div>${akhirnya}`;
+    const lg = document.getElementById("dn-sr-log"); if (lg) lg.scrollTop = lg.scrollHeight;
+    const i = document.getElementById("dn-sr-i"); if (i) i.focus({ preventScroll: true });
+  },
+  shiriKirim() { const Z = W.shiri, i = document.getElementById("dn-sr-i"); if (!Z || !i) return; Z.pesan = jawabShiri(Z.S, i.value) || ""; DN.shiriTampil(); },
+  shiriPetunjuk() { const Z = W.shiri; if (!Z) return; const k = petunjuk(Z.S); Z.pesan = k ? `Petunjuk: ${k} (${arti(k)})` : "Tidak ada petunjuk, kamu bisa menang!"; DN.shiriTampil(); },
   pilih(ssw) {
     const el = root(), a = ANAK[ssw]; if (!el || !a) return;
     W.dialog = "pilih"; document.getElementById("dn-dlg")?.remove();
@@ -378,7 +405,7 @@ const DN = window.DN = {
     const el = root(); if (!el) return;
     W = { scene: "kerajaan", pos: { x: 50, y: 62 }, keys: {}, tujuan: null, mati: 0, t: 0 };
     const map = { ArrowLeft: "left", a: "left", ArrowRight: "right", d: "right", ArrowUp: "up", w: "up", ArrowDown: "down", s: "down" };
-    W.kd = (e) => { const k = map[e.key]; if (k && root()) { W.keys[k] = true; e.preventDefault(); } };
+    W.kd = (e) => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; const k = map[e.key]; if (k && root()) { W.keys[k] = true; e.preventDefault(); } };
     W.ku = (e) => { const k = map[e.key]; if (k && W) W.keys[k] = false; };
     document.addEventListener("keydown", W.kd); document.addEventListener("keyup", W.ku);
     W.rs = () => ukur(); window.addEventListener("resize", W.rs);
