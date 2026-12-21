@@ -92,3 +92,6 @@ body.dn-aktif{overflow:hidden}
 .dn-stage[data-hp] .dn-tag{font-size:.55rem;padding:0 5px}
 .dn-stage[data-hp] .dn-ban{transform:translate(-50%,-175%) scale(.7)}
 .dn-stage[data-hp] .dn-koin{width:3.4%}
+.dn-hamb{font-size:1.4rem;line-height:1;padding:6px 14px}
+.dn-set{top:64px;right:10px;left:auto;bottom:auto;transform:none;width:min(88%,300px)}
+.dn-dlg .btn.ghost{background:transparent;border:2px solid #8b5a2b;color:#5a3a1a}

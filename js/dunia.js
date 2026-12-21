@@ -5,13 +5,13 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221d";
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221e";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221d" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221e" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221d";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221e";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -32,14 +32,14 @@ const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
   ],
 });
 /* 16 kapal di peta pelabuhan. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
-const KAPAL_X = [5.2, 11.2, 15.3, 21.6, 28.3, 35, 40.8, 47.4, 52.5, 59.3, 64.1, 70.8, 75.9, 80.7, 88.5, 95.2];
-const pierY = (x) => x <= 30 ? 72 - (x - 10) * 1.2 : 47.5;   // garis tengah dermaga: miring dari kiri bawah lalu mendatar
+const KAPAL_X = Array.from({ length: 20 }, (_, i) => +((50 + i * 65.5) / 13.44).toFixed(1));   // 20 kapal berjejer rata di dermaga lurus
+const pierY = () => 48;   // garis tengah dermaga: miring dari kiri bawah lalu mendatar
 const KAPAL = [
   ["Kebersihan Gedung", "🧹", "kebersihan", "building-cleaning", "pulau-kebersihan"], ["Perawatan (Kaigo)", "🤝", "kaigo", "kaigo", "pulau-kaigo"], ["Manufaktur Makanan", "🍞", "makanan", "food-manufacturing", "pulau-makanan"], ["Restoran", "🍜", "restoran", "food-service", "pulau-restoran"],
   ["Pertanian", "🌾", "pertanian", "agriculture", "pulau-pertanian"], ["Konstruksi", "🏗️", "konstruksi", "construction", "pulau-konstruksi"], ["Akomodasi", "🏨", "akomodasi", "accommodation", "pulau-akomodasi"], ["Peternakan", "🐄", "peternakan", "livestock", "pulau-peternakan"],
   ["Perikanan", "🐟", "perikanan", "fishery", "pulau-perikanan"], ["Perawatan Mobil", "🔧", "mobil", "auto-maintenance", "pulau-mobil"], ["Manufaktur Industri", "⚙️", "industri", "industrial-mfg", "pulau-industri"], ["Industri Kayu", "🪵", "kayu", "wood-industry", "pulau-kayu"],
-  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway", "pulau-kereta"],
-].map(([nama, ikon, slug, ssw, pulau], i) => { const x = Math.min(97, KAPAL_X[i] + 3); return { x, y: pierY(x), nama, ikon, slug, ssw, pulau }; });
+  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway", "pulau-kereta"], ["Perkapalan", "🚢", "perkapalan", "shipbuilding", "pulau-perkapalan"], ["Logistik", "📦", "logistik", "logistics", "pulau-logistik"], ["Daur Ulang", "♻️", "daurulang", "recycling", "pulau-daurulang"], ["Penerbangan", "✈️", "penerbangan", "aviation", "pulau-penerbangan"],
+].map(([nama, ikon, slug, ssw, pulau], i) => { const x = KAPAL_X[i]; return { x, y: pierY(x), nama, ikon, slug, ssw, pulau }; });
 /* pulau: lobby bidang di tengah pulau → modul SSW asli; dermaga di bawah → kembali ke pelabuhan */
 /* bidang yang punya beberapa buku/kategori: bukan satu peta belajar, jadi di lobi pemain memilih dulu */
 const ANAK = {
@@ -47,13 +47,14 @@ const ANAK = {
   railway: [["🛤️ Jalur Rel", "railway-track"], ["⚡ Kelistrikan", "railway-electrical"], ["🚆 Manufaktur Kereta", "railway-vehicle"]],
   construction: [["🏗️ Sipil (Doboku)", "construction"], ["🏢 Bangunan (Kenchiku)", "construction-bangunan"], ["🔧 Lifeline & Peralatan", "construction-lifeline"]],
   kaigo: [["🇮🇩 Bahasa Indonesia", "kaigo"], ["🇯🇵 Bahasa Jepang", "kaigo-jp"]],
+  aviation: [["🛫 Ground Handling", "aviation-gh"], ["🔧 Aircraft Maintenance", "aviation-am"]],
   "food-service": [["🇮🇩 Bahasa Indonesia", "food-service"], ["🇯🇵 Bahasa Jepang", "food-service-jp"]],
 };
-const pulau = (id, nama, ssw, lobi) => ({
+const pulau = (id, nama, ssw, lobi, lx = 50) => ({
   bg: "pulau-" + id, ratio: "1344/756", luas: 1500, nama, spawn: [50, 90], induk: "pelabuhan",
   titik: [
     { x: 50, y: 96, aksi: "keluar", label: "Ke pelabuhan" },
-    { x: 50, y: lobi, ...(ANAK[ssw] ? { aksi: "pilih", ssw } : { aksi: "route", route: "ssw-peta/" + ssw }), label: "Masuk lobi " + nama.replace("Pulau ", "") },
+    { x: lx, y: lobi, ...(ANAK[ssw] ? { aksi: "pilih", ssw } : { aksi: "route", route: "ssw-peta/" + ssw }), label: "Masuk lobi " + nama.replace("Pulau ", "") },
   ],
 });
 const K = (id) => KAPAL.find(k => k.pulau === "pulau-" + id);
@@ -91,7 +92,7 @@ export const SCENES = {
   rumah: dalam("rumah", "Rumah Pak Haru", "haru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa"),
   onsen: dalam("onsen", "Onsen", "sumire", { label: "Profil & progres", route: "profile" }, "desa"),
   pelabuhan: {
-    bg: "peta-pelabuhan2", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 88], spawnDari: { kerajaan: [50, 90] }, induk: "kerajaan",
+    bg: "peta-pelabuhan3", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 76], spawnDari: { kerajaan: [50, 76] }, induk: "kerajaan",
     titik: [
       { x: 50, y: 97, aksi: "keluar", label: "Ke Kerajaan" },
       ...KAPAL.map(k => k.pulau
@@ -114,6 +115,10 @@ export const SCENES = {
   "pulau-kayu": pulau("kayu", "Pulau Industri Kayu", K("kayu").ssw, 50),
   "pulau-angkutan": pulau("angkutan", "Pulau Transportasi Mobil", K("angkutan").ssw, 47),
   "pulau-hutan": pulau("hutan", "Pulau Kehutanan", K("hutan").ssw, 52),
+  "pulau-perkapalan": pulau("perkapalan", "Pulau Perkapalan", K("perkapalan").ssw, 56, 45),
+  "pulau-logistik": pulau("logistik", "Pulau Logistik", K("logistik").ssw, 57),
+  "pulau-daurulang": pulau("daurulang", "Pulau Daur Ulang", K("daurulang").ssw, 50),
+  "pulau-penerbangan": pulau("penerbangan", "Pulau Penerbangan", K("penerbangan").ssw, 62, 47),
   "pulau-linen": pulau("linen", "Pulau Linen", K("linen").ssw, 48),
   ramen: dalam("ramen", "Toko Ramen", "gen", { label: "Ruang Game", route: "game" }, "desa"),
   istana: dalam("istana", "Istana", "raja", { label: "Ujian simulasi", route: "ujian" }),
@@ -173,7 +178,7 @@ function masukScene(id, dariId) {
       <span class="dn-tuju" id="dn-tuju" hidden></span>
       <div class="dn-me" id="dn-me"><span class="dn-av">${avatar()}</span></div>
     </div></div>
-    <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn" onclick="DN.keluarDunia()">Tutup</button></div>
+    <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></div>
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
   const st = document.getElementById("dn-stage");
@@ -248,6 +253,11 @@ function dekat() {
 
 function aksi(t) {
   if (!t) return;
+  if ((t.aksi === "masuk" || t.aksi === "keluar") && !W.dialog) { DN.tanya(t); return; }   // pindah tempat: konfirmasi dulu
+  if (W.dialog) return;
+  jalankan(t);
+}
+function jalankan(t) {
   if (t.aksi === "masuk" || t.aksi === "keluar") window.__duniaScene = null;
   if (t.aksi === "masuk") masukScene(t.ke, W.scene);
   else if (t.aksi === "keluar") masukScene(SCENES[W.scene].induk || "kerajaan", W.scene);
@@ -319,7 +329,24 @@ const DN = window.DN = {
       <button class="btn" onclick="DN.tutupDlg()">Tutup</button></div>`);
   },
   ke(slug) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "ssw-peta/" + slug; stop(); window.route("ssw-peta/" + slug); },
-  tutupDlg() { if (W) W.dialog = null; document.getElementById("dn-dlg")?.remove(); },
+  tanya(t) {
+    const el = root(); if (!el) return;
+    W.dialog = "tanya"; W.tanyaT = t; document.getElementById("dn-dlg")?.remove();
+    const nama = String(t.label || "").replace("⛵ ", "");
+    const q = t.aksi === "keluar" ? `${nama}?` : `Masuk ke ${nama}?`;
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${esc(q)}</b><p>${t.aksi === "keluar" ? "Kamu akan meninggalkan tempat ini." : "Kamu akan pindah ke sana."}</p>
+      <button class="btn" onclick="DN.yakin()">${t.aksi === "keluar" ? "Ya, pergi" : "Ya, masuk"}</button> <button class="btn ghost" onclick="DN.tutupDlg()">Batal</button></div>`);
+  },
+  yakin() { const t = W && W.tanyaT; DN.tutupDlg(); if (t) jalankan(t); },
+  menu() {
+    const el = root(); if (!el) return;
+    if (document.getElementById("dn-set")) { DN.tutupDlg(); return; }
+    DN.tutupDlg(); W.dialog = "menu";
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-set" id="dn-set"><b>Pengaturan</b>
+      <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Kerajaan Shirose</button>
+      <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
+  },
+  tutupDlg() { if (W) W.dialog = null; document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove(); },
   duelNpc(id) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
     stop();
