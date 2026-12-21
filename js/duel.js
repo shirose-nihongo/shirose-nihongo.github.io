@@ -7,8 +7,9 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261221t";
-import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261221t";
+import { Musik } from "./musik.js?v=20261221u";
+import { pasangKaki } from "./kaki.js?v=20261221u";
+import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261221u";
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const uid = () => S().user?.uid || "guest";
@@ -178,7 +179,9 @@ function animSerang(siapa, dmg) {
   pen?.classList.add("serang");
   // pose menyerang sesuai senjata (tebas / tusuk / hantam / sihir…): ganti gambar karakter dengan versi "attack" dari weapon-anim, lalu kembalikan
   const av = pen?.querySelector(".du-av"), kar = siapa === "p" ? S().siswa?.karakter : D?.l?.kar;
-  if (av && kar) { try { const asli = av.innerHTML, svg = charSvg({ ...kar, wstate: "attack" }, "netral"); if (svg) { av.innerHTML = svg; setTimeout(() => { if (av.isConnected) av.innerHTML = asli; }, 1500); } } catch (e) {} }
+  const bersenjata = kar?.equipped?.item_tangan && kar.equipped.item_tangan !== "none";
+  if (av && kar && !bersenjata) { pasangKaki(pen); av.classList.add("pukul"); setTimeout(() => av.classList.remove("pukul"), 700); }   // tanpa senjata: meninju (kedua lengan)
+  else if (av && kar) { try { const asli = av.innerHTML, svg = charSvg({ ...kar, wstate: "attack" }, "netral"); if (svg) { av.innerHTML = svg; setTimeout(() => { if (av.isConnected) av.innerHTML = asli; }, 1500); } } catch (e) {} }
   const f =siapa === "p" ? senjataFx(S().siswa?.karakter?.equipped?.item_tangan) : { tipe: "kosong", w: "#fecaca", w2: "#ef4444", tier: 1 };
   Musik.serang(f.tipe, f.tier);
   setTimeout(() => { kor?.classList.add("kena"); Musik.kena(); if (fx) fx.innerHTML = htmlSerang(f, siapa === "p" ? "kanan" : "kiri") + `<span class="du-dmg ${siapa === "p" ? "kanan" : "kiri"}">-${dmg}</span>`; }, 260);

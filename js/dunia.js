@@ -5,17 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261221t";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221t";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221t";
+import { Musik, GAYA } from "./musik.js?v=20261221u";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261221u";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261221u";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221t" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261221u" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221t";
-import { pasangKaki } from "./kaki.js?v=20261221t";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221t";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261221u";
+import { pasangKaki } from "./kaki.js?v=20261221u";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261221u";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -36,7 +36,8 @@ const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
   bg: "dalam-" + bg, ratio: "3/2", nama, spawn: [50, 86], induk,   // induk = scene tempat pintu keluar membawa pemain kembali
   titik: [
     { x: 50, y: 97, aksi: "keluar", label: "Keluar" },
-    { x: 50, y: NPC_Y[id] || 38, npc, aksi: "fitur", label: fitur.label, route: fitur.route },
+    { x: 50, y: NPC_Y[id] || 38, npc, aksi: "fitur", dalam: 1, label: [].concat(fitur)[0].label, route: [].concat(fitur)[0].route },
+    ...[].concat(fitur).slice(1).map((f, i) => ({ x: [18, 82, 32, 68][i], y: (NPC_Y[id] || 38) + 6, aksi: "fitur", dalam: 1, label: f.label, route: f.route })),   // fitur tambahan: pintu di kiri/kanan ruangan
   ],
 });
 /* 16 kapal di peta pelabuhan. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
@@ -97,7 +98,7 @@ export const SCENES = {
       { x: 89, y: 22, aksi: "masuk", ke: "arena", label: "Arena Bos" },
     ],
   },
-  rumah: dalam("rumah", "Rumah Pak Haru", "haru", { label: "Kaiwa & percakapan", route: "kaiwa" }, "desa"),
+  rumah: dalam("rumah", "Rumah Pak Haru", "haru", [{ label: "Kaiwa & percakapan", route: "kaiwa" }, { label: "Seputar Jepang", route: "lainnya" }, { label: "Wisata Jepang", route: "peta" }], "desa"),
   onsen: dalam("onsen", "Onsen", "sumire", { label: "Profil & progres", route: "profile" }, "desa"),
   pelabuhan: {
     bg: "peta-pelabuhan4", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 76], spawnDari: { kerajaan: [50, 76] }, induk: "kerajaan",
@@ -170,6 +171,7 @@ function penanda(t) {
   if (t.ikon) return `<span class="dn-koin" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
   if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
   if (t.aksi !== "fitur") return `<span class="dn-pl" style="${pos}"><b>${segel(t.label)}</b><span>${esc(String(t.label).replace(/^[^\p{L}\p{N}]+/u, ""))}</span></span>`;   // papan nama bergaya Jepang: segel kanji + bingkai emas-merah
+  if (t.dalam) return `<span class="dn-ban dn-ban-d" style="left:${t.x}%;top:calc(${t.y}% - ${t.npc ? 30 : 12}%)"><strong>${esc(t.label)}</strong></span>`;   // di ruangan: spanduk kecil di atas kepala NPC, tidak menutupi
   return `<span class="dn-ban" style="${pos}"><strong>${esc(t.label)}</strong>${t.desk ? `<em>${esc(t.desk)}</em>` : ""}</span>`;
 }
 

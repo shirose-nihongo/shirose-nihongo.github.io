@@ -64,12 +64,7 @@ body.dn-aktif{overflow:hidden}
 .dn-tag,.dn-ban,.dn-koin,.dn-tuju{z-index:5000!important}
 /* ---- langkah lebih detail: kontak → turun → lewat → naik, miring, bayangan berdenyut ---- */
 .dn-me.jalan .dn-av,.dn-ni.jalan .dn-av{animation:dn-jalan .56s linear infinite}
-@keyframes dn-jalan{
- 0%{transform:translateY(0) rotate(-5deg) scale(1.01,.99)}
- 25%{transform:translateY(-2.8%) rotate(-1deg) scale(.99,1.01)}
- 50%{transform:translateY(0) rotate(5deg) scale(1.01,.99)}
- 75%{transform:translateY(-2.8%) rotate(1deg) scale(.99,1.01)}
- 100%{transform:translateY(0) rotate(-5deg) scale(1.01,.99)}}
+@keyframes dn-jalan{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-1.6%)}}
 /* ayunan kaki kiri-kanan dari pinggul (kaki.js) */
 .kk{transform-origin:181px 336px}.kk-r{transform-origin:219px 336px}
 .jalan .kk-l{animation:kk-a .56s ease-in-out infinite}.jalan .kk-r{animation:kk-b .56s ease-in-out infinite}
@@ -189,3 +184,18 @@ body.dn-aktif{overflow:hidden}
 .fx-tembak b{inset:40%;border-radius:50%;background:radial-gradient(var(--w),var(--w2));box-shadow:0 0 14px var(--w2);animation:fx-bintang .4s ease-out calc(var(--k) * 70ms) forwards}
 @keyframes fx-bintang{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(3.2)}}
 .fx-kosong b{border-radius:50%;border:8px solid var(--w2);animation:fx-cincin .4s ease-out forwards}
+
+/* ===== jalan manusiawi: badan tegak, kaki & tangan bergantian ===== */
+.dn-me.jalan .dn-av,.dn-ni.jalan .dn-av{animation:dn-jalan .56s linear infinite!important}
+.ar{transform-origin:146px 218px}.ar-r{transform-origin:254px 218px}
+.jalan .ar-l{animation:kk-b .56s ease-in-out infinite}.jalan .ar-r{animation:kk-a .56s ease-in-out infinite}
+.pukul .ar-r{animation:pukul .5s ease-out 1!important}.pukul .ar-l{animation:pukul-k .5s ease-out .12s 1!important}
+@keyframes pukul{0%{transform:rotate(0)}30%{transform:rotate(-120deg)}55%{transform:rotate(-95deg) translateX(8px)}100%{transform:rotate(0)}}
+@keyframes pukul-k{0%{transform:rotate(0)}30%{transform:rotate(-100deg)}100%{transform:rotate(0)}}
+/* ruangan: NPC sama tinggi dengan karakter, spanduk & papan kecil */
+.dn-stage[data-dalam] .dn-npc:not(.dn-ni),.dn-stage[data-dalam][data-hp] .dn-npc:not(.dn-ni){height:19%}
+.dn-stage[data-dalam]{--nh:19%}
+.dn-stage[data-dalam] .dn-ban,.dn-stage[data-dalam][data-hp] .dn-ban{transform:translate(-50%,-100%) scale(.6);transform-origin:50% 100%;min-width:0;padding:5px 16px 4px}
+.dn-stage[data-dalam] .dn-nm{font-size:.7rem}
+.dn-pl{font-size:.64rem;gap:5px;padding:2px 9px 2px 2px}.dn-pl b{font-size:.85rem}
+.dn-stage[data-hp] .dn-pl{font-size:.52rem}
