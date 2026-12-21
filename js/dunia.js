@@ -38,14 +38,22 @@ const KAPAL = [
   ["Kebersihan Gedung", "🧹", "kebersihan", "building-cleaning", "pulau-kebersihan"], ["Perawatan (Kaigo)", "🤝", "kaigo", "kaigo", "pulau-kaigo"], ["Manufaktur Makanan", "🍞", "makanan", "food-manufacturing", "pulau-makanan"], ["Restoran", "🍜", "restoran", "food-service", "pulau-restoran"],
   ["Pertanian", "🌾", "pertanian", "agriculture", "pulau-pertanian"], ["Konstruksi", "🏗️", "konstruksi", "construction", "pulau-konstruksi"], ["Akomodasi", "🏨", "akomodasi", "accommodation", "pulau-akomodasi"], ["Peternakan", "🐄", "peternakan", "livestock", "pulau-peternakan"],
   ["Perikanan", "🐟", "perikanan", "fishery", "pulau-perikanan"], ["Perawatan Mobil", "🔧", "mobil", "auto-maintenance", "pulau-mobil"], ["Manufaktur Industri", "⚙️", "industri", "industrial-mfg", "pulau-industri"], ["Industri Kayu", "🪵", "kayu", "wood-industry", "pulau-kayu"],
-  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway-vehicle", "pulau-kereta"],
+  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway", "pulau-kereta"],
 ].map(([nama, ikon, slug, ssw, pulau], i) => { const x = Math.min(97, KAPAL_X[i] + 3); return { x, y: pierY(x), nama, ikon, slug, ssw, pulau }; });
 /* pulau: lobby bidang di tengah pulau → modul SSW asli; dermaga di bawah → kembali ke pelabuhan */
+/* bidang yang punya beberapa buku/kategori: bukan satu peta belajar, jadi di lobi pemain memilih dulu */
+const ANAK = {
+  "industrial-mfg": [["⚙️ Mesin & Logam", "jaim-machine-metal"], ["🔌 Elektrik & Elektronik", "jaim-elec-electronic"], ["🧪 Perlakuan Permukaan Logam", "jaim-metal-surface"]],
+  railway: [["🛤️ Jalur Rel", "railway-track"], ["⚡ Kelistrikan", "railway-electrical"], ["🚆 Manufaktur Kereta", "railway-vehicle"]],
+  construction: [["🏗️ Sipil (Doboku)", "construction"], ["🏢 Bangunan (Kenchiku)", "construction-bangunan"], ["🔧 Lifeline & Peralatan", "construction-lifeline"]],
+  kaigo: [["🇮🇩 Bahasa Indonesia", "kaigo"], ["🇯🇵 Bahasa Jepang", "kaigo-jp"]],
+  "food-service": [["🇮🇩 Bahasa Indonesia", "food-service"], ["🇯🇵 Bahasa Jepang", "food-service-jp"]],
+};
 const pulau = (id, nama, ssw, lobi) => ({
   bg: "pulau-" + id, ratio: "1344/756", luas: 1500, nama, spawn: [50, 90], induk: "pelabuhan",
   titik: [
     { x: 50, y: 96, aksi: "keluar", label: "Ke pelabuhan" },
-    { x: 50, y: lobi, aksi: "route", route: "ssw-peta/" + ssw, label: "Masuk lobi " + nama.replace("Pulau ", "") },
+    { x: 50, y: lobi, ...(ANAK[ssw] ? { aksi: "pilih", ssw } : { aksi: "route", route: "ssw-peta/" + ssw }), label: "Masuk lobi " + nama.replace("Pulau ", "") },
   ],
 });
 const K = (id) => KAPAL.find(k => k.pulau === "pulau-" + id);
@@ -241,6 +249,7 @@ function aksi(t) {
   if (t.aksi === "masuk" || t.aksi === "keluar") window.__duniaScene = null;
   if (t.aksi === "masuk") masukScene(t.ke, W.scene);
   else if (t.aksi === "keluar") masukScene(SCENES[W.scene].induk || "kerajaan", W.scene);
+  else if (t.aksi === "pilih") DN.pilih(t.ssw);
   else if (t.aksi === "route" || t.aksi === "fitur") {
     window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = t.route.split("/")[0];   // halaman tujuan tahu harus kembali ke sini (dan ke scene mana)
     stop(); window.route && window.route(t.route);
@@ -300,6 +309,14 @@ const DN = window.DN = {
       <div><b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small><p>${esc(n.cerita)}</p>
       <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Tantang duel</button> <button class="btn" onclick="DN.tutupDlg()">Tutup</button></div></div></div>`);
   },
+  pilih(ssw) {
+    const el = root(), a = ANAK[ssw]; if (!el || !a) return;
+    W.dialog = "pilih"; document.getElementById("dn-dlg")?.remove();
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>Pilih buku / kategori</b><p>Bidang ini punya beberapa materi. Mau belajar yang mana?</p>
+      ${a.map(([n, sl]) => `<button class="btn" style="display:block;width:100%;margin:6px 0" onclick="DN.ke('${sl}')">${esc(n)}</button>`).join("")}
+      <button class="btn" onclick="DN.tutupDlg()">Tutup</button></div>`);
+  },
+  ke(slug) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "ssw-peta/" + slug; stop(); window.route("ssw-peta/" + slug); },
   tutupDlg() { if (W) W.dialog = null; document.getElementById("dn-dlg")?.remove(); },
   duelNpc(id) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
