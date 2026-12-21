@@ -99,8 +99,8 @@ export const RINTANGAN = {
 };
 /* Pohon sakura (kanopi, [x, y, lebar, tinggi] persen gambar; terdeteksi dari warna di gambar). Batang di bawah kanopi = 30% tinggi kanopi.
  * Hanya batangnya yang menghalangi; kanopi digambar ulang DI ATAS karakter yang berdiri di belakangnya (lihat dunia.js, lapisan .dn-occ). */
-import { RUMPUT } from "./dunia-rumput.js?v=20261221h";
-import { KECIL } from "./dunia-kecil.js?v=20261221h";
+import { RUMPUT } from "./dunia-rumput.js?v=20261221i";
+import { KECIL } from "./dunia-kecil.js?v=20261221i";
 export const OCC = {
   kerajaan: [[20.9, 4.0, 5.8, 8.2], [72.9, 5.3, 4.8, 7.7], [94.3, 16.9, 5.7, 9.8], [0.0, 19.0, 6.7, 10.4], [36.8, 40.6, 5.5, 7.3], [58.6, 40.6, 5.3, 7.3], [0.0, 45.1, 6.5, 10.4], [37.6, 57.1, 5.9, 7.8], [57.2, 57.1, 6.0, 7.7], [50.1, 69.7, 5.7, 7.9], [92.9, 71.6, 7.1, 11.2], [84.3, 83.9, 9.0, 11.4], [30.7, 7.1, 4.9, 7.94, 33.3], [65.4, 9.2, 4.8, 7.58, 67.6], [66.8, 21.8, 4.7, 7.48, 68.8], [32.0, 68.9, 6.4, 10.53, 34.8], [42.4, 73.3, 6.0, 10.43, 45.8], [35.3, 86.8, 7.4, 7.63, 39.3], [61.9, 86.3, 9.5, 10.53, 65.6]],
   desa: [[31.0, 8.6, 6.3, 10.2], [13.0, 12.8, 7.4, 10.1], [83.1, 41.3, 8.4, 10.8], [32.8, 67.3, 7.5, 11.1]]
@@ -108,7 +108,7 @@ export const OCC = {
 export const tinggiOcc = (h) => h * 1.3;   // kanopi + batang
 for (const [id, list] of Object.entries(OCC)) for (const [x, y, w, h, c] of list) {
   const dasar = y + tinggiOcc(h), cx = c ?? x + w / 2;
-  (RINTANGAN[id].t ??= []).push([cx - 1.3, dasar - 1.6, 2.6, 1.6]);   // batang pohon
+  (RINTANGAN[id].t ??= []).push(c == null ? [cx - 0.9, dasar - 1.0, 1.8, 1.3] : [cx - 1.3, dasar - 1.6, 2.6, 1.6]);   // batang: sakura lebih ramping dan lebih rendah
 }
 
 const dalamPoli = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
