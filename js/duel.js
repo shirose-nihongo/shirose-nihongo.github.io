@@ -7,7 +7,8 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261221l";
+import { Musik } from "./musik.js?v=20261221m";
+import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261221m";
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const uid = () => S().user?.uid || "guest";
@@ -175,7 +176,9 @@ function animSerang(siapa, dmg) {
   const pen = document.getElementById(siapa === "p" ? "du-p" : "du-l"), kor = document.getElementById(siapa === "p" ? "du-l" : "du-p"), fx = document.getElementById("du-fx");
   pen?.classList.remove("serang"); kor?.classList.remove("kena"); void pen?.offsetWidth;
   pen?.classList.add("serang");
-  setTimeout(() => { kor?.classList.add("kena"); if (fx) fx.innerHTML = `<span class="du-dmg ${siapa === "p" ? "kanan" : "kiri"}">-${dmg}</span>`; }, 260);
+  const f = siapa === "p" ? senjataFx(S().siswa?.karakter?.equipped?.item_tangan) : { tipe: "kosong", w: "#fecaca", w2: "#ef4444", tier: 1 };
+  Musik.serang(f.tipe, f.tier);
+  setTimeout(() => { kor?.classList.add("kena"); Musik.kena(); if (fx) fx.innerHTML = htmlSerang(f, siapa === "p" ? "kanan" : "kiri") + `<span class="du-dmg ${siapa === "p" ? "kanan" : "kiri"}">-${dmg}</span>`; }, 260);
   setTimeout(() => { pen?.classList.remove("serang"); kor?.classList.remove("kena"); }, 900);
 }
 

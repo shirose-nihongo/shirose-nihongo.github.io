@@ -115,3 +115,57 @@ body.dn-aktif{overflow:hidden}
 .dn-stage.dn-zoom{animation:dn-zoom .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes dn-zoom{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
 .dn-tag{display:none!important}
+/* ===== judul di luar peta (header atas) ===== */
+.dn-view{top:calc(52px + env(safe-area-inset-top))}
+.dn-bar{left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;justify-content:center;background:linear-gradient(#1b2a4a,#12203a);border-bottom:3px solid #e9c46a;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.dn-bar b{background:none;backdrop-filter:none;font-size:1.1rem;letter-spacing:.06em;color:#fff3c4;font-family:var(--font-jp),serif;padding:0}
+.dn-bar .dn-hamb{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 6px)}
+/* ===== nama NPC di atas kepala ===== */
+.dn-stage{--nh:13%}
+.dn-stage[data-peta]{--nh:8.6%}.dn-stage[data-hp]{--nh:11%}.dn-stage[data-peta][data-hp]{--nh:11%}
+.dn-nm{position:absolute;transform:translate(-50%,calc(-100% - 2px));margin-top:calc(var(--nh) * -1);z-index:4990;pointer-events:none;white-space:nowrap;font-size:.62rem;font-weight:700;color:#fff3c4;background:rgba(18,32,58,.82);border:1.5px solid #e9c46a;border-radius:6px;padding:0 6px}
+.dn-stage[data-hp] .dn-nm{font-size:.55rem;padding:0 4px}
+/* ===== di dalam ruangan (gambar 3:2, karakter jauh lebih besar) ===== */
+.dn-stage[data-dalam] .dn-me,.dn-stage[data-dalam] .dn-ni,.dn-stage[data-dalam][data-hp] .dn-me,.dn-stage[data-dalam][data-hp] .dn-ni{width:9%}
+.dn-stage[data-dalam] .dn-npc:not(.dn-ni),.dn-stage[data-dalam][data-hp] .dn-npc:not(.dn-ni){height:34%}
+.dn-stage[data-dalam]{--nh:34%}
+.dn-stage[data-dalam] .dn-nm{font-size:.8rem;padding:1px 9px}
+.dn-stage[data-dalam] .dn-ban{transform:translate(-50%,-175%) scale(.95)}
+/* ===== pulau SSW & pelabuhan: peta ilustrasi dekat, karakter menyesuaikan ===== */
+.dn-stage[data-pulau] .dn-me,.dn-stage[data-pulau] .dn-ni,.dn-stage[data-pulau][data-hp] .dn-me{width:5.6%}
+.dn-stage[data-pulau]{--nh:12%}
+.dn-stage[data-pelabuhan] .dn-me,.dn-stage[data-pelabuhan][data-hp] .dn-me{width:4.6%}
+/* ===== gaya jalan menurut senjata (lari, bukan mengangkang) ===== */
+.dn-me.jalan.k-kosong .dn-av{animation:dn-lari .42s ease-in-out infinite}
+.dn-me.jalan.k-pedang .dn-av{animation:dn-lari-pedang .46s ease-in-out infinite}
+.dn-me.jalan.k-tombak .dn-av{animation:dn-lari-tegak .5s ease-in-out infinite}
+.dn-me.jalan.k-berat .dn-av{animation:dn-lari-berat .62s ease-in-out infinite}
+.dn-me.jalan.k-sihir .dn-av{animation:dn-melayang .9s ease-in-out infinite}
+.dn-me.jalan.k-lincah .dn-av{animation:dn-lari-lincah .34s ease-in-out infinite}
+@keyframes dn-lari{0%,100%{transform:translateY(0) rotate(4deg) scale(1.03,.96)}25%{transform:translateY(-7%) rotate(7deg)}50%{transform:translateY(0) rotate(4deg) scale(1.03,.96)}75%{transform:translateY(-7%) rotate(1deg)}}
+@keyframes dn-lari-pedang{0%,100%{transform:translateY(0) rotate(9deg) scale(1.02,.97)}30%{transform:translateY(-6%) rotate(5deg)}60%{transform:translateY(0) rotate(10deg) scale(1.03,.96)}85%{transform:translateY(-6%) rotate(6deg)}}
+@keyframes dn-lari-tegak{0%,100%{transform:translateY(0) rotate(-2deg)}25%{transform:translateY(-6%) rotate(1deg)}50%{transform:translateY(0) rotate(2deg)}75%{transform:translateY(-6%) rotate(-1deg)}}
+@keyframes dn-lari-berat{0%,100%{transform:translateY(0) rotate(-4deg) scale(1.06,.93)}35%{transform:translateY(-4%) rotate(2deg) scale(.98,1.03)}50%{transform:translateY(0) rotate(4deg) scale(1.06,.93)}85%{transform:translateY(-4%) rotate(-2deg)}}
+@keyframes dn-melayang{0%,100%{transform:translateY(-3%) rotate(-2deg)}50%{transform:translateY(-9%) rotate(2deg)}}
+@keyframes dn-lari-lincah{0%,100%{transform:translateY(0) rotate(11deg) scale(1.02,.96)}50%{transform:translateY(-8%) rotate(8deg)}}
+/* ===== efek serangan per senjata (duel) ===== */
+.fx{position:absolute;top:18%;width:36%;aspect-ratio:1;pointer-events:none}
+.fx.kanan{right:10%}.fx.kiri{left:10%}
+.fx b{position:absolute;inset:6%;display:block;opacity:0}
+.fx i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;background:var(--w);box-shadow:0 0 10px var(--w2);opacity:0;animation:fx-pecah .7s ease-out var(--d) forwards}
+@keyframes fx-pecah{0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateX(110%) scale(.2)}}
+.fx-tebas b{border-radius:50%;border:0;border-right:13px solid var(--w);filter:drop-shadow(0 0 10px var(--w2)) drop-shadow(0 0 4px var(--w));transform:rotate(calc(-80deg + var(--k) * 28deg)) scale(.5);animation:fx-tebas .42s ease-out calc(var(--k) * 90ms) forwards}
+.fx.kiri.fx-tebas b{border-right:0;border-left:13px solid var(--w);animation-name:fx-tebas-k}
+@keyframes fx-tebas{0%{opacity:0;transform:rotate(calc(-95deg + var(--k) * 28deg)) scale(.5)}40%{opacity:1}100%{opacity:0;transform:rotate(calc(40deg + var(--k) * 28deg)) scale(1.15)}}
+@keyframes fx-tebas-k{0%{opacity:0;transform:rotate(calc(95deg - var(--k) * 28deg)) scale(.5)}40%{opacity:1}100%{opacity:0;transform:rotate(calc(-40deg - var(--k) * 28deg)) scale(1.15)}}
+.fx-tusuk b{inset:46% -10% 46% -10%;border-radius:8px;background:linear-gradient(90deg,transparent,var(--w) 55%,var(--w2));filter:drop-shadow(0 0 8px var(--w2));transform:translateX(-80%) rotate(calc(var(--k) * 9deg - 6deg));animation:fx-tusuk .35s ease-out calc(var(--k) * 80ms) forwards}
+.fx.kiri.fx-tusuk b{transform:translateX(80%) scaleX(-1);animation-name:fx-tusuk-k}
+@keyframes fx-tusuk{0%{opacity:0;transform:translateX(-80%) rotate(calc(var(--k) * 9deg - 6deg))}30%{opacity:1}100%{opacity:0;transform:translateX(25%) rotate(calc(var(--k) * 9deg - 6deg))}}
+@keyframes fx-tusuk-k{0%{opacity:0;transform:translateX(80%) scaleX(-1)}30%{opacity:1}100%{opacity:0;transform:translateX(-25%) scaleX(-1)}}
+.fx-hantam b{border-radius:50%;border:10px solid var(--w2);box-shadow:0 0 18px var(--w),inset 0 0 18px var(--w);animation:fx-cincin .55s ease-out calc(var(--k) * 110ms) forwards}
+@keyframes fx-cincin{0%{opacity:1;transform:scale(.15)}100%{opacity:0;transform:scale(1.25)}}
+.fx-sihir b{border-radius:50%;border:5px dashed var(--w);filter:drop-shadow(0 0 8px var(--w2));animation:fx-pusar .7s ease-out calc(var(--k) * 120ms) forwards}
+@keyframes fx-pusar{0%{opacity:1;transform:rotate(0) scale(.2)}100%{opacity:0;transform:rotate(300deg) scale(1.2)}}
+.fx-tembak b{inset:40%;border-radius:50%;background:radial-gradient(var(--w),var(--w2));box-shadow:0 0 14px var(--w2);animation:fx-bintang .4s ease-out calc(var(--k) * 70ms) forwards}
+@keyframes fx-bintang{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(3.2)}}
+.fx-kosong b{border-radius:50%;border:8px solid var(--w2);animation:fx-cincin .4s ease-out forwards}

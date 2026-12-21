@@ -74,14 +74,14 @@ const BPM = { seruling: 60, koto: 78, hujan: 54, zen: 46, matsuri: 96, tempur: 1
 
 function tick() {
   if (!ctx || !mode) return;
-  const id = mode === "tempur" ? "tempur" : P.gaya, spb = 60 / BPM[id];
+  const id = mode === "tempur" || mode === "laut" ? mode : P.gaya, spb = 60 / BPM[id];
   while (nextT < ctx.currentTime + 0.4) { try { BIRAMA[id](nextT, spb, bar++); } catch (e) {} nextT += spb * 4; }
 }
 function jalan(m) {
   const c = siap(); if (!c) return;
   if (mode === m && timer) return;
   berhenti(true); mode = m; bar = 0;
-  const lanjut = () => { if (mode !== m || timer) return; nextT = ctx.currentTime + 0.15; if ((m === "tempur" ? "tempur" : P.gaya) === "hujan") hujan(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 1.2); timer = setInterval(tick, 120); tick(); };
+  const lanjut = () => { if (mode !== m || timer) return; nextT = ctx.currentTime + 0.15; if (m === "lobi" && P.gaya === "hujan") hujan(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 1.2); timer = setInterval(tick, 120); tick(); };
   if (ctx.state === "running") lanjut(); else { ctx.resume().then(lanjut).catch(() => {}); }
 }
 export function berhenti(cepat) {
@@ -102,3 +102,39 @@ export const Musik = {
 if (typeof window !== "undefined") window.Musik = Musik;
 // pindah ke halaman selain Dunia/duel → musik berhenti
 if (typeof window !== "undefined") window.addEventListener("hashchange", () => { if (!/^#(dunia|duel)/.test(location.hash)) berhenti(); });
+
+/* ---------- suasana laut (pelabuhan & pulau): tanpa lagu, hanya ombak dan burung camar ---------- */
+function ombak(t, dur, v) {
+  const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; s.loop = true; b.type = "lowpass"; b.frequency.setValueAtTime(380, t); b.frequency.linearRampToValueAtTime(1500, t + dur * 0.45); b.frequency.linearRampToValueAtTime(420, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + dur * 0.45); g.gain.linearRampToValueAtTime(0.0001, t + dur); s.connect(b); b.connect(g); keluar(g, 0.1); s.start(t); s.stop(t + dur + 0.1);
+}
+function camar(t, v = 0.05) {
+  const f0 = 1500 + Math.random() * 500, o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine";
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 1.6, t + 0.12); o.frequency.exponentialRampToValueAtTime(f0 * 0.8, t + 0.5);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.06); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55); o.connect(g); keluar(g, 0.5); o.start(t); o.stop(t + 0.6);
+}
+function kicau(t, v = 0.03) { const f = 2600 + Math.random() * 1400; for (let i = 0; i < 3; i++) osc("sine", f * (1 + i * 0.12), t + i * 0.09, 0.04, v, { a: 0.005, r: 0.05, kirim: 0.4 }); }
+BIRAMA.laut = (t, spb, n) => { ombak(t, spb * 4.5, 0.13); if (n % 2) ombak(t + spb * 2, spb * 3.5, 0.08); if (Math.random() < 0.45) { camar(t + Math.random() * spb * 3); if (Math.random() < 0.4) camar(t + spb * 3 + Math.random()); } if (Math.random() < 0.7) kicau(t + Math.random() * spb * 4); };
+BPM.laut = 60;
+export const laut = () => { mode = "laut"; jalan("laut"); };
+Musik.laut = laut;
+
+/* ---------- efek suara (SFX) ---------- */
+function bisaSfx() { return ctx && ctx.state === "running" && P.aktif; }
+let tLangkah = 0;
+Musik.langkah = (pasir) => {
+  if (!bisaSfx()) return; const t = ctx.currentTime; if (t - tLangkah < 0.28) return; tLangkah = t;
+  derau(t, 0.06, 0.09 * P.vol * 2, pasir ? 1400 : 700, "bandpass", 1.5);
+};
+/* tipe: tebas | hantam | tusuk | sihir | tembak | kosong; tier 0 (biasa) – 5 (mitos): makin mahal, makin berlapis */
+Musik.serang = (tipe = "kosong", tier = 0) => {
+  if (!ctx || ctx.state !== "running" || !P.aktif) return; const t = ctx.currentTime + 0.02, v = 0.9;
+  if (tipe === "tebas" || tipe === "tusuk") { derau(t, 0.18, 0.28 * v, 3200 + tier * 500, "highpass"); osc("sawtooth", 900 + tier * 120, t, 0.05, 0.05 * v, { a: 0.002, r: 0.12, geser: 2.2, lp: 4000, kirim: 0.3 }); }
+  else if (tipe === "hantam") { taiko(t, 0.7 * v, 70); derau(t, 0.3, 0.3 * v, 400, "lowpass"); }
+  else if (tipe === "sihir") { [0, 4, 7, 12].forEach((s, i) => osc("sine", frek(72 + s + tier), t + i * 0.05, 0.08, 0.08 * v, { a: 0.005, r: 0.5, kirim: 0.8 })); derau(t, 0.4, 0.06 * v, 5000, "highpass"); }
+  else if (tipe === "tembak") { derau(t, 0.12, 0.22 * v, 2400, "bandpass", 2); osc("triangle", 1400, t, 0.04, 0.05 * v, { a: 0.002, r: 0.1, geser: 0.4, kirim: 0.2 }); }
+  else { derau(t, 0.1, 0.3 * v, 900, "lowpass"); taiko(t, 0.3 * v, 120); }
+  if (tier >= 3) osc("sine", frek(84 + tier * 2), t + 0.08, 0.1, 0.06 * v, { a: 0.003, r: 0.9, kirim: 0.8 });   // senjata mahal: dentingan berkilau
+  if (tier >= 5) [0, 7, 12].forEach((s, i) => lonceng(t + 0.12 + i * 0.06, 91 + s, 0.05));
+};
+Musik.kena = () => { if (!bisaSfx()) return; const t = ctx.currentTime; taiko(t, 0.5, 80); derau(t, 0.15, 0.2, 1200, "bandpass"); };
