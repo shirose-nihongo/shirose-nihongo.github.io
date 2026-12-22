@@ -230,3 +230,9 @@ body.dn-aktif{overflow:hidden}
 .dn-mini-me{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#22d3ee;border:2px solid #fff;box-shadow:0 0 0 3px rgba(34,211,238,.4)}
 .dn-mini-flag{position:absolute;margin:-18px 0 0 -4px;font-size:1.05rem;line-height:1}
 .dn-mini-flag[hidden]{display:none}
+
+/* ringan saat jalan: tanpa filter di sprite yang bergerak, lapisan peta sendiri */
+.dn-me{filter:none!important}
+.dn-me::after,.dn-ni::after{filter:none!important}
+.dn-stage{will-change:transform}
+.dn-view{contain:layout paint style}

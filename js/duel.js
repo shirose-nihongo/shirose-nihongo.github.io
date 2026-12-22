@@ -7,9 +7,9 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261222d";
-import { pasangKaki } from "./kaki.js?v=20261222d";
-import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261222d";
+import { Musik } from "./musik.js?v=20261222e";
+import { pasangKaki } from "./kaki.js?v=20261222e";
+import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261222e";
 
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const uid = () => S().user?.uid || "guest";
@@ -94,6 +94,7 @@ const DU = window.DU = {
     let v; try { v = await vocab(l.lv); } catch (e) { el.innerHTML = `<div class="du-msg">${esc(e.message)}</div><button class="btn" onclick="DU.menu()">Kembali</button>`; return; }
     Musik.tempur();
     D = { l, v, hpP: HP, hpL: HP, no: 0, kunci: false, selesai: false };
+    el.classList.add("du-penuh");   // duel memenuhi seluruh layar
     el.innerHTML = `<div class="du-stage" id="du-stage" style="background-image:url(./assets/dunia/arena-bos.webp)">
       <div class="du-hud"><div class="du-bar"><i id="du-hp-p"></i><span>Kamu</span></div><div class="du-bar l"><i id="du-hp-l"></i><span>${esc(l.nama)}</span></div></div>
       <div class="du-fighter p" id="du-p"><div class="du-av">${avatar()}</div></div>

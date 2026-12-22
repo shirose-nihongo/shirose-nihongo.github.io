@@ -48,3 +48,14 @@
 .du-foot{text-align:center;margin-top:8px}.du-msg{padding:30px;text-align:center}
 @media (prefers-reduced-motion:reduce){.du-fighter,.du-dmg{animation:none!important}}
 .du-fighter.l .du-av{width:62%;margin-left:auto;transform:scaleX(-1)}
+
+/* duel layar penuh */
+.du-wrap.du-penuh{position:fixed;inset:0;z-index:8000;max-width:none;margin:0;padding:0;background:#000;display:block}
+.du-penuh .du-stage{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;border:0}
+.du-penuh .du-hud{top:calc(10px + env(safe-area-inset-top));left:12px;right:12px}
+.du-penuh .du-fighter{bottom:34%}.du-penuh .du-fighter.p{width:17%;left:12%}.du-penuh .du-fighter.l{width:26%;right:10%}
+.du-penuh .du-card-q{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(8,12,30,.88) 18%);color:#fff}
+.du-penuh .du-card-q>*{max-width:720px;margin-left:auto;margin-right:auto}
+.du-penuh .du-word,.du-penuh .du-kana{color:#fff;text-align:center}
+.du-penuh .du-foot{position:absolute;top:calc(36px + env(safe-area-inset-top));right:12px;z-index:7}
+@media (max-width:700px) and (orientation:portrait){.du-penuh .du-fighter{bottom:42%}.du-penuh .du-fighter.p{width:30%;left:4%}.du-penuh .du-fighter.l{width:42%;right:3%}}
