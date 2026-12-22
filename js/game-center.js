@@ -27,7 +27,7 @@ let SSWK = null;   // ssw-core (akses bidang dari guru), dimuat sekali
 const bidangBuka = (slug) => { try { return !SSWK || SSWK.sswAllowed(slug); } catch (e) { return true; } };
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222t";
+import * as LAIN from "./game-lain.js?v=20261222u";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -76,7 +76,7 @@ OPT.waktu = LS.get("shirose-game-waktu", "normal");
 const WK = { santai: 1.7, normal: 1, cepat: 0.65, tanpa: 0 };
 const mWaktu = () => WK[OPT.waktu] || 1.7;   // game berhitung mundur / Rain: "tanpa batas" dianggap santai
 const musikAktif = () => LS.get("shirose-musik", {}).aktif !== false;
-const musik = (id) => import("./musik.js?v=20261222t").then(m => { if (id) m.Musik.tema(id); return m.Musik; }).catch(() => null);
+const musik = (id) => import("./musik.js?v=20261222u").then(m => { if (id) m.Musik.tema(id); return m.Musik; }).catch(() => null);
 const ADA_KANJI = /[\u4e00-\u9fff]/;
 const rbStr = (kata, kana) => (OPT.furi && kana && kana !== kata && ADA_KANJI.test(kata)) ? `<ruby>${esc(kata)}<rt>${esc(kana)}</rt></ruby>` : esc(kata);
 const optMini = () => `<span class="gc-om"><button class="${OPT.furi ? "on" : ""}" data-k="furi" onclick="GC.optIn('furi')" title="Furigana">あ</button><button class="${OPT.arti ? "on" : ""}" data-k="arti" onclick="GC.optIn('arti')" title="Arti">ID</button><button class="${musikAktif() ? "on" : ""}" data-k="musik" onclick="GC.optIn('musik')" title="Musik">♪</button></span>`;
@@ -93,7 +93,7 @@ const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lv
 
 /* ============================== hub ============================== */
 export async function renderGameHub() {
-  if (!SSWK) { try { SSWK = await import("./ssw-core.js?v=20261222t"); await SSWK.loadKelasAkses(); } catch (e) {} }
+  if (!SSWK) { try { SSWK = await import("./ssw-core.js?v=20261222u"); await SSWK.loadKelasAkses(); } catch (e) {} }
   musik("ruanggame");
   const kartu = Object.entries(GAMES).map(([id, g]) => `
     <div class="gc-row">
@@ -140,7 +140,7 @@ const GC = window.GC = {
   /* YouTube belajar: daftar video per bidang + subtitle yang bisa diketuk (js/youtube-belajar.js) */
   async yt(bidang = "jlpt") {
     const el = root(); if (!el) return;
-    const M = await import("./youtube-belajar.js?v=20261222t"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
+    const M = await import("./youtube-belajar.js?v=20261222u"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
     const tab = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
     const isi = GC._yt.daftar.map((v, i) => `<div class="gc-vid"><button class="gc-vp" onclick="GC.ytPutar(${i})"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}${v.sub || v.subTeks ? " · subtitle" : ""}</small></button>${v.bawaan ? "" : `<button class="gc-x" title="Hapus" onclick="GC.ytHapus('${esc(v.id)}')">🗑</button>`}</div>`).join("");
     el.innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>YouTube</b></div>

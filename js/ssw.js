@@ -14,7 +14,7 @@
 import {
   initSswCore, esc, rich, plain, spoken, shuffle, seeded, isGuru, loadBidang, bidangBySlug, loadPack, getProgress, touch, flush, logAct,
   babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, loadQuiz, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, sswAlasan, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
-} from "./ssw-core.js?v=20261222t";
+} from "./ssw-core.js?v=20261222u";
 import { islandSVG, buildingSVG, bldFor } from "./ssw-art.js?v=20261118k";
 
 
@@ -938,7 +938,7 @@ const SSW = window.SSW = {
     const rows = Object.keys(P.pick || {}).map(i => pack.vocab.find(v => v.id === i)).filter(Boolean);
     if (!rows.length) return toast("Belum ada kata di Rangkuman SSW");
     let m = mode; if (mode === "mixed") { const ms = ["flashcard", "multiple", "matching"]; m = ms[Math.floor(Math.random() * ms.length)]; toast("Mode acak: " + { flashcard: "Flashcard", multiple: "Pilihan ganda", matching: "Matching" }[m]); }
-    await window.sswHafalStart({ items: hafItems(rows), mode: m, back: `ssw-hafal/${slug}` });
+    await window.sswHafalStart({ items: hafItems(rows), mode: m, back: `ssw-hafal/${slug}`, sudahPilih: true });
   },
   async rk(b) { if (!window.rangkumCepat) return toast("Rangkuman belum siap"); const ok = await window.rangkumCepat({ jp: b.dataset.f, arti: b.dataset.b }, "SSW", "ssw"); if (ok) { b.textContent = "✓"; b.classList.add("on"); } },
   async rkAll(b) { if (!window.rangkumCepat) return toast("Rangkuman belum siap"); let rows = []; try { rows = JSON.parse(b.dataset.j || "[]"); } catch (_) {} const t = b.dataset.t || ""; let n = 0; for (const [l, i, x] of rows) { if (!x) continue; if (await window.rangkumCepat({ jp: (t ? t + " · " : "") + l + (i ? " " + i : ""), arti: x }, "SSW", "ssw")) n++; } b.textContent = "✓ " + n + " kartu masuk Rangkuman SSW"; },
@@ -980,7 +980,7 @@ const SSW = window.SSW = {
     if (!HF.sel.length) return toast("Pilih minimal 1 subbab");
     const sel = HF.sel; const vocab = filterByState(HF.P, HF.vocab.filter(w => (w.src || []).some(x => sel.includes(x))), HF.f);
     if (!vocab.length) return toast("Tidak ada kosakata dengan filter ini");
-    { const m0 = HF.mode || "flashcard"; await window.sswHafalStart({ items: hafItems(vocab), mode: m0 === "multiple-jp" ? "multiple" : m0, dir: m0 === "multiple-jp" ? "id2jp" : "jp2id", back: `ssw-hafal/${HF.slug}` }); }
+    { const m0 = HF.mode || "flashcard"; await window.sswHafalStart({ items: hafItems(vocab), mode: m0 === "multiple-jp" ? "multiple" : m0, dir: m0 === "multiple-jp" ? "id2jp" : "jp2id", back: `ssw-hafal/${HF.slug}`, sudahPilih: true }); }
   },
   rankScope(slug, sc) { RANK_SCOPE = sc; route(`ssw-rank/${slug}`); },
   /* --- hub --- */

@@ -1,4 +1,4 @@
-import * as FSRS from "./fsrs.js?v=20261222t";
+import * as FSRS from "./fsrs.js?v=20261222u";
 /* =====================================================================
  * SSW (特定技能) — CORE: data, progres, spaced repetition (SM-2), util.
  * Tanpa UI. Dipakai oleh js/ssw.js.
