@@ -20,6 +20,7 @@ const BAGIAN = [
     ["kuliah", "🎓", "Kuliah sambil kerja di Jepang", "Belajar daring sambil bekerja", "#1e3a8a,#2563eb"]]],
   ["🗾", "Jelajah Jepang", [
     ["peta", "🗺️", "Peta Wisata", "Peta Jepang, tempat wisata, rencana perjalanan", "#0891b2,#0d9488", "peta"],
+    ["budaya", "🎎", "Budaya Jepang", "Festival, etiket, makanan, tradisi, dan kehidupan sehari-hari", "", "budaya"],
     ["dialek", "🗣️", "Dialek", "Kenali dialek Jepang di berbagai daerah", "#c026d3,#9333ea", "dialek"],
     ["cerita", "📖", "Cerita & Berita", "Bacaan N5–N1, kata bisa diketuk", "#e11d48,#f97316", "cerita"]]],
 ];

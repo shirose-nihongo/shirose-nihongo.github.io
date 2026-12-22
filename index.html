@@ -1551,8 +1551,8 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
-<link rel="stylesheet" href="./css/duel.css?v=20261222l"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261222l"/>
+<link rel="stylesheet" href="./css/duel.css?v=20261222m"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261222m"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1711,13 +1711,15 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261222l").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261222m").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
-    load: () => import("./js/seputar.js?v=20261222l").then(m => m.LAINNYA_ROUTES) },
+    load: () => import("./js/seputar.js?v=20261222m").then(m => m.LAINNYA_ROUTES) },
+  budaya: { names: ["budaya"],
+    load: () => import("./js/budaya.js?v=20261222m").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261222l").then(m => m.DUNIA_ROUTES) },
+    load: () => import("./js/dunia.js?v=20261222m").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -2683,7 +2685,7 @@ const routes = {
   ..._lazyRoutes("buku1"),
   // Fitur "Seputar Jepang" + Kerajaan Shirose (modul lazy; tanpa baris ini rutenya tidak terdaftar)
   ..._lazyRoutes("game"), ..._lazyRoutes("dialek"), ..._lazyRoutes("peta"), ..._lazyRoutes("cerita"), ..._lazyRoutes("info"),
-  ..._lazyRoutes("lainnya"), ..._lazyRoutes("dunia"), ..._lazyRoutes("duel"),
+  ..._lazyRoutes("lainnya"), ..._lazyRoutes("dunia"), ..._lazyRoutes("duel"), ..._lazyRoutes("budaya"),
 };
 
 // Routes that depend on state.level (and therefore on aksesLevel).
@@ -3121,7 +3123,7 @@ const BEBAS_PILIH_LEVEL = new Set(["pilih-level","jft","login","masuk","daftar",
   "kana","kana-baca","kana-aturan","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres","kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat",
   "ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-progres",
   // Seputar Jepang, Kerajaan Shirose, dan permainan tidak terikat level JLPT (kalau tidak masuk sini, setelah login selalu dilempar ke pilih-level)
-  "lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah","info-jepang","info-gaji","info-nenkin","peta","dialek","cerita","game","duel","dunia",
+  "lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah","info-jepang","info-gaji","info-nenkin","peta","dialek","cerita","game","duel","dunia","budaya",
   ...MENSETSU_PUBLIC, ...DECK_PUBLIC]);
 const _KEY_PILIH = "shirose-level-dipilih";   // sessionStorage: uid yang sudah memilih di sesi ini
 function levelSudahDipilih(){
@@ -7518,7 +7520,7 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/transisi.js?v=20261222l").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
+import("./js/transisi.js?v=20261222m").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW
 if ("serviceWorker" in navigator) {
