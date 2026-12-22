@@ -20,7 +20,7 @@ const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 let lvl = LS.get("shirose-game-lv", "n5");
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222g";
+import * as LAIN from "./game-lain.js?v=20261222h";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -33,6 +33,7 @@ const GAMES = {
   partikel: { judul: "Partikel", jp: "助詞", desk: "Isi kalimat dengan partikel yang tepat", ikon: "は", warna: "#06b6d4" },
   trans: { judul: "Transitif ⇔ Intransitif", jp: "自動詞・他動詞", desk: "Pilih pasangan kata kerja 自動詞/他動詞", ikon: "⇄", warna: "#a855f7" },
   ulang: { judul: "Ulangi yang Salah", jp: "復習", desk: "Latih ulang kata yang pernah kamu salah", ikon: "🔁", warna: "#22c55e" },
+  yt: { judul: "YouTube", jp: "動画で学ぶ", desk: "Belajar dari video dengan subtitle yang bisa diketuk (JLPT, JFT, SSW). Segera hadir.", ikon: "▶️", segera: true },
   baca: { judul: "Tebak Bacaan", jp: "読みクイズ", desk: "Lihat kanji, pilih cara bacanya yang benar. 10 soal, nyawa 3.", ikon: "📖", warna: "#eab308" },
 };
 
@@ -72,7 +73,7 @@ export async function renderGameHub() {
         <span class="gc-tx"><b>${g.judul}</b><span class="gc-jp">${g.jp}</span><span class="gc-ds">${g.desk}</span></span>
         <span class="gc-go">›</span>
       </button>
-      <button class="gc-skorbtn" onclick="GC.skor('${id}')">🏆 Skor</button>
+      ${g.segera ? `<span class="gc-segera">Segera</span>` : `<button class="gc-skorbtn" onclick="GC.skor('${id}')">🏆 Skor</button>`}
     </div>`).join("");
   return `<div class="gc-wrap" id="gc-root">
     <div class="gc-head"><div class="jp">ゲームの部屋</div><h1>Ruang Game</h1>
@@ -87,6 +88,7 @@ const GC = window.GC = {
   async mulai(id) {
     stop();
     const el = root(); if (!el) return;
+    if (id === "yt") return GC.yt();
     el.innerHTML = `<div class="gc-msg">Memuat…</div>`;
     let v;
     try { v = await vocab(lvl); } catch (e) { el.innerHTML = `<div class="gc-msg">${esc(e.message)}</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
@@ -97,6 +99,16 @@ const GC = window.GC = {
   jawab(i) { G && G.jawab && G.jawab(i); },
   flip(i) { G && G.flip && G.flip(i); },
   aksi(n, i) { G && G.aksi && G.aksi(n, i); },
+  /* wadah YouTube: daftar video per bidang (data/youtube.json). Subtitle yang bisa diketuk menyusul. */
+  async yt(bidang = "jlpt") {
+    const el = root(); if (!el) return;
+    let d = {}; try { d = await (await fetch("./data/youtube.json")).json(); } catch (e) {}
+    const tab = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
+    const isi = (d[bidang] || []).map(v => `<a class="gc-vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}</small></a>`).join("");
+    el.innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>YouTube</b></div>
+      <div class="gc-lv" style="margin-top:12px">${tab.map(([k, n]) => `<button class="${k === bidang ? "on" : ""}" onclick="GC.yt('${k}')">${n}</button>`).join("")}</div>
+      ${isi || `<div class="gc-msg">🎬 Belum ada video untuk ${bidang.toUpperCase()}.<br>Wadahnya sudah siap, videonya segera diisi.</div>`}</div>`;
+  },
   skor(id) {   // skor terbaik per level untuk game ini
     const g = GAMES[id], d = LS.get(KEY(), {});
     document.getElementById("gc-pop")?.remove();

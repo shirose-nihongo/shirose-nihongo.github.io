@@ -56,3 +56,7 @@
 .gc-sr b{font-size:.7rem;color:var(--gray);margin-right:6px}.gc-sr small{color:var(--gray)}
 .gc-sr-in{display:flex;gap:8px;margin:8px 0}.gc-sr-in input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--navy);color:var(--white);font:inherit}
 @media (max-width:520px){.gc-skorbtn{padding:8px 12px;font-size:.85rem}.gc-main .gc-ik{width:50px;height:50px;font-size:26px}}
+
+.gc-segera{flex:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.8rem;color:var(--pink-light);border:1px dashed var(--pink)}
+.gc-vid{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;border-radius:14px;background:var(--navy);border:1px solid var(--border);color:var(--white);text-decoration:none}
+.gc-vid b{flex:1}.gc-vid small{color:var(--gray)}
