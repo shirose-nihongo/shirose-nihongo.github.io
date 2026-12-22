@@ -30,3 +30,29 @@
 .gc-btns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
 .gc-msg{padding:40px 10px; text-align:center; color:var(--gray);}
 @media (min-width:600px){.gc-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* daftar game bergaya Shirose: kartu kaca navy, ubin ikon, aksen per game, tombol Skor emas */
+.gc-list{display:flex;flex-direction:column;gap:12px}
+.gc-row{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 10px;border-radius:22px;border:1px solid color-mix(in srgb,var(--w) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--w) 14%,var(--navy-2)),var(--navy-2) 70%);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.gc-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--white);text-align:left;cursor:pointer;font:inherit;padding:0}
+.gc-main .gc-ik{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;line-height:1;background:linear-gradient(145deg,var(--w),color-mix(in srgb,var(--w) 40%,#000));box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.35)}
+.gc-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.gc-tx b{font-size:1.1rem}.gc-tx .gc-jp{font-size:.72rem;letter-spacing:.14em;color:var(--pink-light)}
+.gc-tx .gc-ds{font-size:.82rem;color:var(--gray);line-height:1.35}
+.gc-go{margin-left:auto;font-size:1.6rem;color:var(--gray);padding:0 4px}
+.gc-skorbtn{flex:none;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;color:#3a2200;background:linear-gradient(#ffd166,#f59e0b);cursor:pointer;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+.gc-pop{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:rgba(5,10,25,.65)}
+.gc-pb{width:min(86vw,340px);background:var(--navy-2);border:1px solid var(--border);border-radius:20px;padding:18px;text-align:center;color:var(--white)}
+.gc-pr{display:flex;justify-content:space-between;padding:7px 12px;margin:4px 0;border-radius:10px;background:var(--navy)}
+.gc-pr span{color:#ffd166;font-weight:800}
+.gc-rain{position:relative;height:300px;margin:10px 0;border-radius:16px;overflow:hidden;background:linear-gradient(#10204a,#0b1230);border:1px solid var(--border)}
+.gc-rain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8%;background:linear-gradient(transparent,rgba(255,80,120,.35))}
+.gc-jatuh{position:absolute;transform:translateY(-50%);padding:4px 12px;border-radius:12px;background:var(--navy-2);border:1px solid var(--pink);color:var(--white);font-size:1.5rem;font-weight:800;white-space:nowrap}
+.gc-susun{min-height:56px;margin:10px 0;padding:10px 12px;border-radius:14px;border:2px dashed var(--border);font-size:1.3rem;line-height:1.5;color:var(--white);cursor:pointer}
+.gc-chip{display:flex;flex-wrap:wrap;justify-content:center}.gc-chip button{min-height:46px}
+.gc-salah{color:#ff9aa8;font-size:.9rem;margin-top:6px}
+.gc-sr-log{max-height:240px;overflow:auto;background:var(--navy);border-radius:14px;padding:8px;margin-bottom:8px}
+.gc-sr{padding:4px 8px;margin:3px 0;border-radius:10px;font-size:1.05rem}.gc-sr.npc{background:rgba(255,255,255,.06)}.gc-sr.kamu{background:rgba(236,72,153,.18);text-align:right}
+.gc-sr b{font-size:.7rem;color:var(--gray);margin-right:6px}.gc-sr small{color:var(--gray)}
+.gc-sr-in{display:flex;gap:8px;margin:8px 0}.gc-sr-in input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--navy);color:var(--white);font:inherit}
+@media (max-width:520px){.gc-skorbtn{padding:8px 12px;font-size:.85rem}.gc-main .gc-ik{width:50px;height:50px;font-size:26px}}

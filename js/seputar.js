@@ -83,8 +83,10 @@ const ISI = {
 
 const STYLE = `<style>
 .sj{max-width:640px;margin:0 auto;padding:14px 14px 60px}.sj h2{font-size:1.15rem;margin:22px 0 10px;color:inherit}
-.sj-k{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:16px 20px;margin:0 0 12px;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.14)}
-.sj-k b{display:block;font-size:1.1rem;font-weight:500}.sj-k span{font-size:.95rem;opacity:.95}
+.sj-k{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--border);border-left:4px solid var(--pink);border-radius:18px;padding:12px 14px;margin:0 0 10px;color:var(--white);cursor:pointer;font:inherit;background:linear-gradient(135deg,rgba(255,255,255,.07),var(--navy-2) 70%);box-shadow:0 5px 14px rgba(0,0,0,.22)}
+.sj-k i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--navy);border:1px solid var(--border)}
+.sj-k span.t{display:flex;flex-direction:column;gap:2px;min-width:0}.sj-k b{font-size:1.02rem;font-weight:700}.sj-k small{font-size:.82rem;color:var(--gray)}.sj-k em{margin-left:auto;font-style:normal;font-size:1.5rem;color:var(--gray)}
+.sj-k:hover{border-color:var(--pink)}
 .sj-isi h3{margin:18px 0 6px;color:#b45309}.sj-isi ul{padding-left:20px;line-height:1.6}.sj-isi li{margin:3px 0}
 .sj-isi table{width:100%;border-collapse:collapse;margin:8px 0}.sj-isi th,.sj-isi td{padding:8px 10px;border-bottom:1px solid rgba(128,140,170,.3);text-align:left;vertical-align:top}
 .sj-isi th{width:38%;color:inherit}.sj-cek{background:rgba(245,158,11,.14);border-left:4px solid #f59e0b;padding:10px 12px;border-radius:8px;font-size:.88rem;margin-top:18px}
@@ -93,7 +95,7 @@ const STYLE = `<style>
 const hub = () => `${STYLE}<div class="sj"><div class="head" style="text-align:center"><div class="jp" style="font-size:2rem">日本</div><h1>Seputar Jepang</h1>
   <button class="btn" onclick="route('home')">← Beranda</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button></div>
   ${BAGIAN.map(([ik, jd, k]) => `<h2>${ik} ${jd}</h2>${k.map(([id, e, n, d, g, r]) => `
-    <button class="sj-k" style="background:linear-gradient(135deg,${g.replace(",", ",")})" onclick="route('${r || "sj-" + id}')"><b>${e} ${n}</b><span>${d}</span></button>`).join("")}`).join("")}</div>`;
+    <button class="sj-k" onclick="route('${r || "sj-" + id}')"><i>${e}</i><span class="t"><b>${n}</b><small>${d}</small></span><em>›</em></button>`).join("")}`).join("")}</div>`;
 
 const halaman = (id) => { const [j, isi] = ISI[id]; return `${STYLE}<div class="sj"><button class="btn" onclick="route('lainnya')">← Seputar Jepang</button><h1 style="margin:14px 0">${j}</h1><div class="sj-isi">${isi}</div></div>`; };
 
