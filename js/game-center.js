@@ -18,9 +18,16 @@ const LS = {
 const KEY = () => "shirose-game:" + uid();
 const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);   // WIB (UTC+7)
 let lvl = LS.get("shirose-game-lv", "n5");
+/* materi: JLPT (level N5-N1), JFT (kosakata Basic) atau SSW (satu bidang kerja). Kunci sumber dipakai untuk data & skor terbaik. */
+let mat = LS.get("shirose-game-materi", "jlpt"), bid = LS.get("shirose-game-bidang", "building-cleaning");
+const BIDANG = [["building-cleaning", "🧹 Kebersihan Gedung"], ["kaigo", "🤝 Kaigo"], ["kaigo-jp", "🤝 Kaigo (JP)"], ["food-manufacturing", "🍞 Manufaktur Makanan"], ["food-service", "🍜 Restoran"], ["food-service-jp", "🍜 Restoran (JP)"], ["agriculture", "🌾 Pertanian"], ["construction", "🏗️ Konstruksi"], ["construction-bangunan", "🏢 Bangunan"], ["construction-lifeline", "🔧 Lifeline"], ["accommodation", "🏨 Akomodasi"], ["livestock", "🐄 Peternakan"], ["fishery", "🐟 Perikanan"], ["auto-maintenance", "🔧 Perawatan Mobil"], ["jaim-machine-metal", "⚙️ Mesin & Logam"], ["jaim-elec-electronic", "🔌 Elektrik"], ["jaim-metal-surface", "🧪 Permukaan Logam"], ["wood-industry", "🪵 Industri Kayu"], ["auto-transport", "🚚 Transportasi Mobil"], ["forestry", "🌲 Kehutanan"], ["linen-supply", "🧺 Linen"], ["railway-track", "🛤️ Kereta: Rel"], ["railway-electrical", "⚡ Kereta: Listrik"], ["railway-vehicle", "🚆 Kereta: Manufaktur"], ["shipbuilding", "🚢 Perkapalan"], ["logistics", "📦 Logistik"], ["recycling", "♻️ Daur Ulang"], ["aviation-gh", "🛫 Ground Handling"], ["aviation-am", "✈️ Aircraft Maintenance"]];
+const sumber = () => mat === "jft" ? "ir0" : mat === "ssw" ? "ssw-" + bid : lvl;
+const namaSumber = () => mat === "jft" ? "JFT" : mat === "ssw" ? (BIDANG.find(b => b[0] === bid) || [0, bid])[1].replace(/^\S+\s/, "") : lvl.toUpperCase();
+let SSWK = null;   // ssw-core (akses bidang dari guru), dimuat sekali
+const bidangBuka = (slug) => { try { return !SSWK || SSWK.sswAllowed(slug); } catch (e) { return true; } };
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222n";
+import * as LAIN from "./game-lain.js?v=20261222p";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -40,15 +47,18 @@ const GAMES = {
 const cache = {};
 async function vocab(l) {
   if (cache[l]) return cache[l];
-  const r = await fetch(`./data/kosakata-${l}.json`);
+  const ssw = l.startsWith("ssw-");
+  const r = await fetch(ssw ? `./data/ssw/${l.slice(4)}/vocab.json` : `./data/kosakata-${l}.json`);
   if (!r.ok) throw new Error("Data kosakata " + l.toUpperCase() + " belum tersedia");
+  let d = await r.json(); if (d && d.items) d = d.items;
   // hanya kata sederhana: ada arti, tidak terlalu panjang, bukan frasa
-  cache[l] = (await r.json()).filter(w => w.kata && w.kana && w.arti && w.kata.length <= 6 && w.arti.length <= 40 && !/[\s、。]/.test(w.kata));
+  const mk = ssw ? 8 : 6;
+  cache[l] = (d || []).filter(w => w.kata && w.kana && w.arti && w.kata.length <= mk && w.arti.length <= 40 && !/[\s、。]/.test(w.kata));
   return cache[l];
 }
-const best = (g) => LS.get(KEY(), {})[g + ":" + lvl] || 0;
+const best = (g) => LS.get(KEY(), {})[g + ":" + sumber()] || 0;
 function simpanBest(g, skor) {
-  const d = LS.get(KEY(), {}); const k = g + ":" + lvl;
+  const d = LS.get(KEY(), {}); const k = g + ":" + sumber();
   if (skor > (d[k] || 0)) { d[k] = skor; LS.set(KEY(), d); return true; }
   return false;
 }
@@ -66,7 +76,7 @@ OPT.waktu = LS.get("shirose-game-waktu", "normal");
 const WK = { santai: 1.7, normal: 1, cepat: 0.65, tanpa: 0 };
 const mWaktu = () => WK[OPT.waktu] || 1.7;   // game berhitung mundur / Rain: "tanpa batas" dianggap santai
 const musikAktif = () => LS.get("shirose-musik", {}).aktif !== false;
-const musik = (id) => import("./musik.js?v=20261222n").then(m => { if (id) m.Musik.tema(id); return m.Musik; }).catch(() => null);
+const musik = (id) => import("./musik.js?v=20261222p").then(m => { if (id) m.Musik.tema(id); return m.Musik; }).catch(() => null);
 const ADA_KANJI = /[\u4e00-\u9fff]/;
 const rbStr = (kata, kana) => (OPT.furi && kana && kana !== kata && ADA_KANJI.test(kata)) ? `<ruby>${esc(kata)}<rt>${esc(kana)}</rt></ruby>` : esc(kata);
 const optMini = () => `<span class="gc-om"><button class="${OPT.furi ? "on" : ""}" data-k="furi" onclick="GC.optIn('furi')" title="Furigana">あ</button><button class="${OPT.arti ? "on" : ""}" data-k="arti" onclick="GC.optIn('arti')" title="Arti">ID</button><button class="${musikAktif() ? "on" : ""}" data-k="musik" onclick="GC.optIn('musik')" title="Musik">♪</button></span>`;
@@ -75,10 +85,15 @@ const root = () => document.getElementById("gc-root");
 const opsiBar = () => `<div class="gc-lv gc-opt"><button class="${OPT.furi ? "on" : ""}" onclick="GC.opt('furi')">あ Furigana ${OPT.furi ? "ON" : "OFF"}</button><button class="${OPT.arti ? "on" : ""}" onclick="GC.opt('arti')">🇮🇩 Arti ${OPT.arti ? "ON" : "OFF"}</button><button class="${musikAktif() ? "on" : ""}" onclick="GC.opt('musik')">🎵 Musik ${musikAktif() ? "ON" : "OFF"}</button></div>`;
 const WAKTU = [["santai", "🐢 Santai"], ["normal", "⏱ Normal"], ["cepat", "⚡ Cepat"], ["tanpa", "∞ Tanpa batas"]];
 const waktuBar = () => `<div class="gc-lv gc-opt gc-wk"><small>Waktu per soal:</small>${WAKTU.map(([k, n]) => `<button class="${OPT.waktu === k ? "on" : ""}" onclick="GC.setWaktu('${k}')">${n}</button>`).join("")}</div>`;
+const MATERI = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
+const materiBar = () => `<div class="gc-lv gc-mat"><small>Pilih materi:</small>${MATERI.map(([k, n]) => `<button class="${k === mat ? "on" : ""}" onclick="GC.setMateri('${k}')">${n}</button>`).join("")}</div>`;
+const bidangBar = () => `<div class="gc-lv gc-bid">${BIDANG.map(([k, n]) => { const b = bidangBuka(k); return `<button class="${k === bid ? "on" : ""}${b ? "" : " kunci"}" onclick="GC.setBidang('${k}')">${b ? "" : "🔒 "}${n}</button>`; }).join("")}</div>`;
+const tingkatBar = () => mat === "jlpt" ? lvBar() : mat === "ssw" ? bidangBar() : `<p class="gc-sub" style="text-align:center;margin:0 0 10px">Kosakata JFT-Basic (A1–A2)</p>`;
 const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lvl ? "on" : ""}" onclick="GC.lv('${l}')">${l.toUpperCase()}</button>`).join("")}</div>`;
 
 /* ============================== hub ============================== */
 export async function renderGameHub() {
+  if (!SSWK) { try { SSWK = await import("./ssw-core.js?v=20261215b"); await SSWK.loadKelasAkses(); } catch (e) {} }
   musik("ruanggame");
   const kartu = Object.entries(GAMES).map(([id, g]) => `
     <div class="gc-row">
@@ -92,13 +107,15 @@ export async function renderGameHub() {
   return `<div class="gc-wrap" id="gc-root">
     <div class="gc-head"><div class="jp">ゲームの部屋</div><h1>Ruang Game</h1>
     <p>Main sambil mengulang kosakata. Atur furigana &amp; arti di bawah (berlaku untuk semua game). Atur waktu per soal sebelum main. Hadiah XP &amp; koin diberikan untuk ${HADIAH_MAKS} permainan pertama tiap hari.</p></div>
-    ${lvBar()}${opsiBar()}${waktuBar()}<div class="gc-list">${kartu}</div></div>`;
+    ${materiBar()}${tingkatBar()}${opsiBar()}${waktuBar()}<div class="gc-list">${kartu}</div></div>`;
 }
 
 /* ============================== kontrol ============================== */
 const GC = window.GC = {
+  setMateri(m) { mat = m; LS.set("shirose-game-materi", m); this.hub(); },
+  setBidang(b) { if (!bidangBuka(b)) { if (window.toast) window.toast("🔒 Bidang ini belum dibuka guru untuk akunmu"); return; } bid = b; LS.set("shirose-game-bidang", b); this.hub(); },
   setWaktu(w) { OPT.waktu = w; LS.set("shirose-game-waktu", w); this.hub(); },
-  optIn(k) { if (k === "musik") { musik().then(M => { if (!M) return; M.setAktif(!M.aktif()); document.querySelectorAll(".gc-om [data-k=musik]").forEach(b => b.classList.toggle("on", M.aktif())); }); return; } OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); document.querySelectorAll(`.gc-om [data-k=${k}]`).forEach(b => b.classList.toggle("on", OPT[k])); },
+  optIn(k) { if (k === "musik") { musik().then(M => { if (!M) return; M.setAktif(!M.aktif()); if (window.__musikSync) window.__musikSync(); document.querySelectorAll(".gc-om [data-k=musik]").forEach(b => b.classList.toggle("on", M.aktif())); }); return; } OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); document.querySelectorAll(`.gc-om [data-k=${k}]`).forEach(b => b.classList.toggle("on", OPT[k])); },
   opt(k) { if (k === "musik") { musik().then(M => { if (M) M.setAktif(!M.aktif()); this.hub(); }); return; } OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); this.hub(); },
   lv(l) { lvl = l; LS.set("shirose-game-lv", l); this.hub(); },
   async hub() { stop(); const el = root(); if (el) el.outerHTML = await renderGameHub(); },
@@ -108,9 +125,11 @@ const GC = window.GC = {
     if (id === "yt") return GC.yt();
     el.innerHTML = `<div class="gc-msg">Memuat…</div>`;
     let v;
-    try { v = await vocab(lvl); } catch (e) { el.innerHTML = `<div class="gc-msg">${esc(e.message)}</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
+    if (mat === "ssw" && !bidangBuka(bid)) { el.innerHTML = `<div class="gc-msg">🔒 Bidang ${esc(namaSumber())} belum dibuka guru untuk akunmu. Pilih bidang lain.</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
+    try { v = await vocab(sumber()); } catch (e) { el.innerHTML = `<div class="gc-msg">${esc(e.message)}</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
     if (v.length < 12) { el.innerHTML = `<div class="gc-msg">Kosakata level ini terlalu sedikit untuk game.</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
     if (OPT.furi && KANA.size === 0) { try { for (const l of LV) for (const w of await vocab(l)) if (!KANA.has(w.kata)) KANA.set(w.kata, w.kana); } catch (e) {} }
+    for (const w of v) if (!KANA.has(w.kata)) KANA.set(w.kata, w.kana);
     G = { id, v, skor: 0, combo: 0, maks: 0, benar: 0, salah: 0, noQT: id === "kilat" || id === "rain" || id === "kartu", qdetik: ({ lawan: 10, sinonim: 12, partikel: 15, trans: 12, dengar: 12, baca: 12, ulang: 12 })[id] || 12 };
     musik("maingame");
     ({ kilat: mulaiKilat, kartu: mulaiKartu, baca: mulaiBaca, rain: () => LAIN.rain(C), shiri: () => LAIN.shiritori(C), susun: () => LAIN.susun(C), lawan: () => LAIN.lawan(C), sinonim: () => LAIN.sinonim(C), dengar: () => LAIN.dengar(C), partikel: () => LAIN.partikel(C), trans: () => LAIN.trans(C), ulang: () => LAIN.ulang(C) })[id]();
@@ -121,7 +140,7 @@ const GC = window.GC = {
   /* YouTube belajar: daftar video per bidang + subtitle yang bisa diketuk (js/youtube-belajar.js) */
   async yt(bidang = "jlpt") {
     const el = root(); if (!el) return;
-    const M = await import("./youtube-belajar.js?v=20261222n"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
+    const M = await import("./youtube-belajar.js?v=20261222p"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
     const tab = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
     const isi = GC._yt.daftar.map((v, i) => `<div class="gc-vid"><button class="gc-vp" onclick="GC.ytPutar(${i})"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}${v.sub || v.subTeks ? " · subtitle" : ""}</small></button>${v.bawaan ? "" : `<button class="gc-x" title="Hapus" onclick="GC.ytHapus('${esc(v.id)}')">🗑</button>`}</div>`).join("");
     el.innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>YouTube</b></div>
@@ -149,14 +168,14 @@ const GC = window.GC = {
   },  skor(id) {   // skor terbaik per level untuk game ini
     const g = GAMES[id], d = LS.get(KEY(), {});
     document.getElementById("gc-pop")?.remove();
-    const baris = LV.map(l => `<div class="gc-pr"><b>${l.toUpperCase()}</b><span>${d[id + ":" + l] || 0}</span></div>`).join("");
+    const baris = [...LV, "ir0", ...Object.keys(d).filter(k => k.startsWith(id + ":ssw-")).map(k => k.slice(id.length + 1))].map(l => `<div class="gc-pr"><b>${l === "ir0" ? "JFT" : l.startsWith("ssw-") ? "SSW " + l.slice(4) : l.toUpperCase()}</b><span>${d[id + ":" + l] || 0}</span></div>`).join("");
     document.body.insertAdjacentHTML("beforeend", `<div class="gc-pop" id="gc-pop" onclick="if(event.target===this)this.remove()"><div class="gc-pb"><h3>🏆 ${g.judul}</h3><p class="gc-sub">Skor terbaikmu per level</p>${baris}<button class="btn" onclick="document.getElementById('gc-pop').remove()">Tutup</button></div></div>`);
   },
 };
 /* alat untuk game-lain.js */
 const SALAH = () => KEY() + ":salah";
 const C = {
-  wk: mWaktu, optMini, qt, qtbar, rb: (k, n) => ({ html: rbStr(k, n || KANA.get(k)) }), rbStr: (k, n) => rbStr(k, n || KANA.get(k)), furi: () => OPT.furi, arti: () => OPT.arti, subArti: (t) => OPT.arti ? t : "", G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => lvl,
+  wk: mWaktu, optMini, qt, qtbar, rb: (k, n) => ({ html: rbStr(k, n || KANA.get(k)) }), rbStr: (k, n) => rbStr(k, n || KANA.get(k)), furi: () => OPT.furi, arti: () => OPT.arti, subArti: (t) => OPT.arti ? t : "", G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => mat === "jlpt" ? lvl : "n5",
   catat(w) { const l = LS.get(SALAH(), []).filter(x => x.kata !== w.kata); l.unshift({ kata: w.kata, kana: w.kana, arti: w.arti }); LS.set(SALAH(), l.slice(0, 60)); },
   lupakan(w) { LS.set(SALAH(), LS.get(SALAH(), []).filter(x => x.kata !== w.kata)); },
   salahList: () => LS.get(SALAH(), []),

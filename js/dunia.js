@@ -5,17 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261222n";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261222n";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261222n";
+import { Musik, GAYA } from "./musik.js?v=20261222p";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261222p";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261222p";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261222n" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261222p" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261222n";
-import { pasangKaki } from "./kaki.js?v=20261222n";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261222n";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261222p";
+import { pasangKaki } from "./kaki.js?v=20261222p";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261222p";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -172,7 +172,7 @@ const segel = (l) => (SEGEL.find(([r]) => r.test(l)) || [0, "店"])[1];
 /* Penanda di peta: kapal = koin bidang; pintu keluar = label kecil; sisanya = spanduk besar berbingkai kerajaan + keterangan. */
 function penanda(t) {
   const pos = `left:${t.x}%;top:${t.y}%`;
-  if (t.ikon) return `<span class="dn-koin" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
+  if (t.ikon) return `<span class="dn-koin" data-s="${esc(t.slug)}" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
   if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
   if (t.aksi === "npc") return "";
   if (t.aksi !== "fitur") return `<span class="dn-pl" style="${pos}"><b>${segel(t.label)}</b><span>${esc(String(t.label).replace(/^[^\p{L}\p{N}]+/u, ""))}</span></span>`;   // papan nama bergaya Jepang: segel kanji + bingkai emas-merah
@@ -210,6 +210,12 @@ function masukScene(id, dariId) {
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
+  /* pelabuhan: bidang yang belum dibuka guru untuk akunmu diberi gembok (aturan akses sama dengan halaman SSW) */
+  if (id === "pelabuhan") import("./ssw-core.js?v=20261215b").then(async m => {
+    try { await m.loadKelasAkses(); } catch (e) {}
+    if (!W || W.scene !== "pelabuhan") return;
+    KAPAL.forEach(k => { if (!m.sswAllowed(k.ssw)) document.querySelector(`.dn-koin[data-s="${k.slug}"]`)?.classList.add("kunci"); });
+  }).catch(() => {});
   document.querySelectorAll("#dn-stage .dn-ni svg").forEach(s => { try { s.pauseAnimations(); } catch (e) {} });   // animasi SMIL aksesori NPC dihentikan: tiap frame mengubah atribut SVG dan membuat jalan tersendat
   const jalanKe = (x, y) => {
     const pintu = sc.titik.find(t => jarak(sc, t.x - x, t.y - y) < 2.6);   // ketuk dekat pintu = jalan ke pintunya
@@ -459,7 +465,7 @@ const DN = window.DN = {
     W.raf = requestAnimationFrame(loop);
   },
   aksi() { aksi(dekat()); },
-  musik(k) { if (k === 'aktif') Musik.setAktif(!Musik.aktif()); else Musik.setGaya(k); document.getElementById('dn-set')?.remove(); DN.menu(); },
+  musik(k) { if (k === 'aktif') Musik.setAktif(!Musik.aktif()); else Musik.setGaya(k); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
   keluarDunia() { stop(); window.route && window.route("home"); },
   pergi(id) { if (W) masukScene(id, W.scene); },
 };

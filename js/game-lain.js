@@ -227,7 +227,7 @@ export const rain = (C) => {
 
 /* ---------- Shiritori ---------- */
 export const shiritori = async (C) => {
-  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222n");
+  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222p");
   G.S = m.mulaiShiri(C.lvl()); G.pesan = "";
   const gambar = () => {
     const S = G.S;

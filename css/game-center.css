@@ -81,3 +81,6 @@
 .gc-om button.on{background:var(--pink);border-color:var(--pink);color:#fff}
 
 .gc-wk{margin:-6px 0 14px;align-items:center}.gc-wk small{flex:none;width:100%;text-align:center;color:var(--gray);font-weight:700;margin-bottom:4px}
+
+.gc-mat{margin-bottom:8px;align-items:center}.gc-mat small{flex:none;width:100%;text-align:center;color:var(--gray);font-weight:700;margin-bottom:4px}
+.gc-bid{max-height:132px;overflow-y:auto;gap:6px;padding:2px}.gc-bid button{font-size:.78rem;padding:5px 10px}.gc-bid button.kunci{opacity:.55}

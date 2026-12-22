@@ -3,11 +3,21 @@
    dan tombol di panel ini meneruskan klik ke tombol aslinya, sehingga menu tema/font/simpan tetap sama. */
 (function () {
   "use strict";
-  var ITEMS = [["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__fitur", "✨ Fitur"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"], ["__sswaa", "Aa Ukuran & tampilan tulisan SSW"]];
+  var ITEMS = [["fn-btn", "あ Font"], ["sv-btn", "💾 Simpan"], ["__fitur", "✨ Fitur"], ["__saran", "💬 Kotak Saran"], ["__teman", "🙂 Teman belajar"], ["__musik", "🎵 Musik"], ["__sswaa", "Aa Ukuran & tampilan tulisan SSW"]];
   // Teman belajar (karakter siswa): tampil / sembunyi dari pengaturan
   function temanOff() { try { return !!(window.Chibi && window.Chibi.chibiOff()); } catch (e) { return false; } }
   function temanLabel() { return temanOff() ? "🙂 Munculkan teman belajar" : "🙈 Sembunyikan teman belajar"; }
   function temanToggle() { try { if (window.Chibi) window.Chibi.chibiToggle(); } catch (e) {} var t = document.getElementById("teman-btn"); if (t) t.textContent = temanOff() ? "🙂 Teman" : "🙈 Teman"; }
+
+  // Musik: saklar nyala/mati global (disimpan di shirose-musik, sama dengan pengaturan di Kerajaan & Ruang Game)
+  function musikOn() { try { if (window.Musik) return window.Musik.aktif(); return (JSON.parse(localStorage.getItem("shirose-musik") || "{}")).aktif !== false; } catch (e) { return true; } }
+  function musikLabel() { return musikOn() ? "🎵 Musik: nyala" : "🔇 Musik: mati"; }
+  function musikSync() { var t = document.getElementById("musik-btn"); if (t) t.textContent = musikOn() ? "🎵 Musik" : "🔇 Musik"; var p = document.querySelector('[data-t="__musik"]'); if (p) p.textContent = musikLabel(); }
+  function musikToggle() {
+    try { if (window.Musik) window.Musik.setAktif(!window.Musik.aktif()); else { var s = JSON.parse(localStorage.getItem("shirose-musik") || "{}"); s.aktif = s.aktif === false; localStorage.setItem("shirose-musik", JSON.stringify(s)); } } catch (e) {}
+    musikSync();
+  }
+  window.__musikSync = musikSync;
 
   /* Fitur: penjelasan fitur (bergambar), 3 bagian JLPT / JFT / SSW. Tidak buka otomatis; hanya saat menu "Fitur" diketuk. */
   var FJ = [["silabus","Silabus harian","Jadwal belajar otomatis, per hari."],["flashcard","Flashcard (Hafalan)","Hafal kosakata dengan sistem ulang pintar (SRS)."],["buku","Materi interaktif","Buku scan asli + ringkasan + kuis per bab."],["soal","Soal & ujian","Soal per subbab, ujian penuh tiap level (JLPT Center)."],["bahasa","Dua bahasa","Indonesia ⇄ Jepang, ketuk kata untuk artinya."],["choukai","Choukai","Dengar audionya, jawab soalnya."],["kanji","Kanji","Lihat urutan goresan, lalu tulis."],["rangkuman","Rangkuman","Ringkasan belajar dan progresmu."],["kalender","Kalender","Pantau hari belajar dan target."],["peringkat","Peringkat","Bersaing sehat dengan siswa lain."],["shop","Shop","Beli item dan hiasan dengan poin."]];
@@ -75,6 +85,7 @@
         if (it[0] === "__fitur") { openNote(); return; }
         if (it[0] === "__saran") { if (window.bukaSaran) window.bukaSaran(); return; }
         if (it[0] === "__teman") { temanToggle(); return; }
+        if (it[0] === "__musik") { musikToggle(); return; }
         if (it[0] === "__sswaa") { if (window.SSW && window.SSW.prefs) window.SSW.prefs(); return; }
         var real = document.getElementById(it[0]); if (real) real.click();
       });
@@ -84,7 +95,7 @@
     btn.addEventListener("click", function () {
       // tidak stopPropagation: klik ini ikut menutup menu tema/font yang sedang terbuka
       var open = !panel.classList.contains("open");
-      ITEMS.forEach(function (it) { var b = panel.querySelector('[data-t="' + it[0] + '"]'); if (b) b.hidden = it[0] === "__sswaa" ? !(/ssw/i.test(location.hash) && window.SSW) : (it[0] === "__fitur" || it[0] === "__saran" || it[0] === "__teman") ? false : !document.getElementById(it[0]); if (b && it[0] === "__teman") b.textContent = temanLabel(); });
+      ITEMS.forEach(function (it) { var b = panel.querySelector('[data-t="' + it[0] + '"]'); if (b) b.hidden = it[0] === "__sswaa" ? !(/ssw/i.test(location.hash) && window.SSW) : (it[0] === "__fitur" || it[0] === "__saran" || it[0] === "__teman" || it[0] === "__musik") ? false : !document.getElementById(it[0]); if (b && it[0] === "__teman") b.textContent = temanLabel(); if (b && it[0] === "__musik") b.textContent = musikLabel(); });
       panel.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
     document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
@@ -100,6 +111,11 @@
       var tb = document.createElement("button"); tb.type = "button"; tb.id = "teman-btn"; tb.className = "th-btn"; tb.title = "Tampilkan / sembunyikan teman belajar"; tb.textContent = temanOff() ? "🙂 Teman" : "🙈 Teman";
       tb.addEventListener("click", temanToggle);
       tr.insertBefore(tb, wrap.nextSibling);
+    }
+    if (!document.getElementById("musik-btn")) {   // desktop: tombol musik di samping Teman
+      var mb = document.createElement("button"); mb.type = "button"; mb.id = "musik-btn"; mb.className = "th-btn"; mb.title = "Musik nyala / mati"; mb.textContent = musikOn() ? "🎵 Musik" : "🔇 Musik";
+      mb.addEventListener("click", musikToggle);
+      var tt = document.getElementById("teman-btn"); tr.insertBefore(mb, tt ? tt.nextSibling : wrap.nextSibling);
     }
     return true;
   }

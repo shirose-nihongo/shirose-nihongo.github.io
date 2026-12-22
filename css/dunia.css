@@ -236,3 +236,5 @@ body.dn-aktif{overflow:hidden}
 .dn-me::after,.dn-ni::after{filter:none!important}
 .dn-stage{will-change:transform}
 .dn-view{contain:layout paint style}
+
+.dn-koin.kunci b{filter:grayscale(.85) brightness(.8)}.dn-koin.kunci b::after{content:"🔒";position:absolute;right:-8px;bottom:-8px;font-size:.95rem;filter:none}
