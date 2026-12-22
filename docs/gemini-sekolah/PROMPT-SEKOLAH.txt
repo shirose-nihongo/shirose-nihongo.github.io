@@ -1,0 +1,93 @@
+PROMPT GEMINI: SEKOLAH SHIROSE (FUTURISTIK)
+============================================
+
+Ada 11 gambar, dibagi tiga bagian:
+  A. LUAR SEKOLAH         (1 gambar, peta luar 16:9)
+  B. DALAM SEKOLAH        (1 gambar, halaman/aula luas dengan pintu ke 9 ruangan, 16:9)
+  C. PER RUANGAN          (9 gambar interior 3:2): N5, N4, N3, N2, N1, JFT, KAIWA, MENSETSU, HIRAGANA-KATAKANA
+
+Cara pakai (Gemini mode gambar / Nano Banana):
+  - Satu gambar per chat. Tempel "BLOK GAYA" dulu, lalu prompt gambarnya.
+  - Lampirkan gambar acuan: untuk A dan B pakai peta-kerajaan2.png (hanya untuk sudut kamera dan tingkat detail), untuk C pakai dalam-akademi.png (hanya untuk sudut kamera dan tata letak lorong keluar). Keduanya ada di folder docs/upscale-gemini/ di repo. GAYA ARSITEKTURNYA JANGAN DITIRU, sekolah ini futuristik, bukan kayu atau kerajaan.
+  - Simpan hasilnya dengan nama file yang tertulis di tiap prompt, lalu kirim ke Claude. Claude yang memasang ke game (pintu, area tabrakan, label, NPC).
+  - Kalau Gemini menggeser objek penting atau salah menaruh pintu, ulangi (regenerate) sebelum dikirim.
+
+
+BLOK GAYA (tempel di awal SETIAP prompt)
+----------------------------------------
+Ilustrasi game 2D bergaya kartun, sudut pandang miring dari atas (top-down tiga perempat) seperti gambar acuan, garis tepi tegas berwarna gelap, warna cerah dan bersih, detail rapi. TEMA: sekolah FUTURISTIK (sci-fi bersih ala kota masa depan Jepang). Bahan: panel putih mengilap, kaca biru bening, logam perak, lantai beton halus dengan garis cahaya. Aksen cahaya neon cyan, magenta, dan kuning. Papan hologram melayang, kubah kaca, panel surya, lampu LED, drone kecil. BUKAN gaya kayu, bukan genteng, bukan kuil, bukan kastil. Jangan ada watermark. Jangan ada karakter manusia kecuali disebut di prompt. Jangan ada teks kecuali yang disebut di prompt.
+
+
+======================================================================
+A. LUAR SEKOLAH   (nama file: luar-sekolah.png, 2688 x 1512 px, rasio 16:9)
+======================================================================
+Peta luar sekolah futuristik, tampak miring dari atas, 16:9, resolusi 2688 x 1512.
+
+Komposisi:
+- Satu bangunan sekolah besar dan modern di tengah gambar: gedung putih dan kaca berlapis, atap datar dengan panel surya dan satu kubah kaca di tengah, lampu neon cyan di tepi atap.
+- Di tengah muka gedung (sisi bawah) ada pintu masuk besar: pintu kaca otomatis ganda, lebar jelas dan mudah dikenali, tepat di tengah-bawah gedung (sekitar 50% lebar gambar, 55% tinggi gambar). Di atas pintu ada papan hologram melayang KOSONG berbentuk persegi panjang (tanpa huruf).
+- Depan gedung: plaza luas berlantai paving abu muda dengan garis cahaya cyan, tiang bendera, beberapa bangku melayang, dua pot besar dengan pohon sakura (pink) sebagai aksen warna.
+- Jalan masuk: jalur paving yang masuk dari tepi ATAS gambar di sisi kanan (sekitar 80% lebar), turun melintasi taman lalu belok ke plaza depan gedung. Ujung jalur di tepi atas harus tampak menerus (seolah berlanjut ke luar gambar).
+- Sekeliling: taman rapi, rumput hijau, jalur lampu taman, sedikit pohon, pagar rendah dari logam putih. Ruang kosong yang bisa dilewati di kiri dan kanan gedung. Jangan menaruh objek di tengah plaza supaya mudah dilewati.
+- Tidak ada karakter manusia. Tidak ada teks.
+
+
+======================================================================
+B. DALAM SEKOLAH   (nama file: dalam-sekolah.png, 2688 x 1512 px, rasio 16:9)
+======================================================================
+Halaman/aula utama di dalam sekolah futuristik, tampak miring dari atas (seperti peta), 16:9, resolusi 2688 x 1512. Ruang luas dan lapang. Latar di luar bangunan tidak perlu: gambar penuh berupa aula yang memenuhi seluruh bingkai.
+
+Komposisi (posisi pintu penting, ikuti persentase):
+- Lantai putih mengilap yang sangat luas di tengah, dengan garis cahaya cyan membentuk pola melingkar di tengah. Area tengah dibiarkan kosong supaya mudah dilewati. Di sekitar tengah boleh ada beberapa tanaman hias di pot, bangku melayang, dan satu pilar hologram kecil.
+- Dinding BELAKANG (atas): LIMA pintu geser kaca berjajar rata, pusat pintu pada sekitar 14%, 32%, 50%, 68%, 86% lebar gambar. Tiap pintu punya garis neon warna berbeda dan papan hologram melayang di atasnya bertuliskan huruf besar yang jelas dan terbaca: N5, N4, N3, N2, N1 (urut dari kiri ke kanan).
+- Dinding KIRI: DUA pintu, pusat pada sekitar 40% dan 70% tinggi gambar. Papan hologram di atasnya: "HIRAGANA・KATAKANA" (pintu atas) dan "KAIWA" (pintu bawah).
+- Dinding KANAN: DUA pintu, pusat pada sekitar 40% dan 70% tinggi gambar. Papan hologram di atasnya: "JFT" (pintu atas) dan "MENSETSU" (pintu bawah).
+- Pintu KELUAR ke luar sekolah: di tengah-bawah (sekitar 50% lebar, dekat tepi bawah), pintu kaca besar yang jelas berbeda dari pintu ruangan, dengan panah cahaya kecil di lantai.
+- Semua pintu harus tampak jelas terpisah dan mudah ditekan. Tidak ada karakter manusia.
+- Teks hanya pada sembilan papan hologram di atas. Tulisan harus tepat seperti di atas. Kalau tulisannya salah atau berantakan, ulangi. Cadangan: minta papan hologramnya KOSONG saja (tanpa huruf), nanti tulisannya Claude tambahkan lewat game.
+
+
+======================================================================
+C. PER RUANGAN   (9 gambar, rasio 3:2, 2496 x 1664 px)
+======================================================================
+Semua ruangan memakai KERANGKA YANG SAMA (ikuti gambar acuan dalam-akademi.png untuk kerangkanya saja):
+
+KERANGKA INTERIOR (tempel setelah BLOK GAYA di setiap ruangan):
+Interior satu ruangan tampak miring dari atas (isometrik), rasio 3:2, resolusi 2496 x 1664. Ruangan berbentuk kotak yang terpotong sehingga lantai dan tiga dinding terlihat. Di luar ruangan, latar polos biru navy gelap. Di TENGAH-BAWAH ruangan ada lorong keluar selebar sekitar 12% lebar gambar yang menerus sampai tepi bawah gambar (tempat pemain masuk dan keluar). Lantai di tengah dibiarkan kosong sebagai jalur dari lorong keluar ke meja pengajar. Satu orang pengajar/petugas duduk atau berdiri di meja depan tengah-atas. Tidak ada karakter lain. Teks hanya yang disebut di prompt ruangan.
+
+Nama file dan isi tiap ruangan:
+
+C1. dalam-n5.png : RUANG N5 (pemula)
+Aksen warna: hijau. Ruang belajar cerah dan ramah. Dinding belakang: layar hologram besar menampilkan deretan huruf hiragana dan katakana besar, serta kartu gambar sederhana (apel, kucing, rumah) tanpa teks tambahan. Meja belajar bulat rendah dengan tablet dan kursi bulat berwarna hijau muda, enam sampai delapan buah. Rak mainan edukasi kecil di pojok. Pengajar: instruktur ramah di meja depan.
+
+C2. dalam-n4.png : RUANG N4
+Aksen warna: cyan. Ruang kelas tertata: meja panjang berpasangan menghadap papan hologram yang menampilkan diagram partikel tata bahasa (panah dan kotak, tanpa teks panjang). Tiap meja punya layar tablet. Rak buku logam kecil di pojok. Pengajar: instruktur di meja depan.
+
+C3. dalam-n3.png : RUANG N3
+Aksen warna: biru tua. Ruang kelas lebih canggih: dinding belakang berisi layar hologram melengkung berisi kanji besar dan teks ringan. Meja ergonomis dengan layar tertanam. Satu papan tulis kaca di sisi kiri. Pengajar: instruktur di meja depan.
+
+C4. dalam-n2.png : RUANG N2
+Aksen warna: ungu. Ruang seminar: meja berbentuk huruf U menghadap layar dinding besar yang menampilkan grafik, koran digital, dan diagram. Lampu gantung bulat. Rak data dengan kristal penyimpan cahaya. Pengajar: dosen di podium depan.
+
+C5. dalam-n1.png : RUANG N1 (tertinggi)
+Aksen warna: merah dan emas. Aula amfiteater kecil: tiga tingkat kursi melengkung menghadap podium. Di udara melayang rasi kanji hologram besar berwarna emas. Perpustakaan digital di dinding. Kesan elit dan megah tapi tetap futuristik (bukan kayu). Pengajar: profesor di podium depan.
+
+C6. dalam-jft.png : RUANG JFT (tes berbasis komputer)
+Aksen warna: kuning. Ruang tes: dua baris stasiun komputer dengan sekat kecil, tiap stasiun punya monitor dan headset. Di dinding belakang tiga layar besar menampilkan adegan kehidupan sehari-hari (minimarket, kereta, rumah sakit) berupa gambar saja. Jam digital di dinding tanpa angka yang terbaca. Petugas pengawas di meja depan.
+
+C7. dalam-kaiwa.png : RUANG KAIWA (percakapan)
+Aksen warna: oranye. Studio percakapan: beberapa bilik berpasangan dengan dua kursi saling berhadapan dan mikrofon kecil di meja. Satu meja bundar besar di tengah belakang. Layar dinding menampilkan ikon gelembung percakapan (tanpa teks). Sofa melingkar di pojok. Pengajar: instruktur dengan hologram gelembung bicara di atas mejanya.
+
+C8. dalam-mensetsu.png : RUANG MENSETSU (wawancara kerja)
+Aksen warna: biru kehijauan (teal) dan abu. Ruang wawancara resmi: satu meja panjang dengan tiga kursi pewawancara menghadap SATU kursi kandidat di seberangnya. Bendera Jepang di sudut. Panel kaca buram di belakang, jam dinding, map dokumen di meja. Suasana formal dan tenang. Pewawancara: satu orang berpakaian formal duduk di tengah meja depan.
+
+C9. dalam-kana.png : RUANG HIRAGANA・KATAKANA
+Aksen warna: merah muda. Ruang latihan menulis: meja miring dengan tablet berpanduan goresan, tiap meja menampilkan huruf besar dengan garis arah goresan. Di udara melayang hologram besar huruf あ dan ア berputar pelan. Dinding berisi panel tabel kana (a i u e o). Tanaman hias kecil. Pengajar: instruktur di meja depan.
+
+
+CATATAN UNTUK HASIL AKHIR
+-------------------------
+- Posisi pintu pada gambar B sangat penting: pintu, area tabrakan, dan label dihitung dari gambar. Jangan terima hasil yang pintunya bergeser dari persentase di atas.
+- Rasio wajib tetap: A dan B 16:9, interior 3:2. Kalau terpotong atau berubah rasio, ulangi.
+- Lorong keluar di tengah-bawah tiap interior wajib ada dan menerus sampai tepi bawah gambar.
+- Setelah semua jadi, kirim ke Claude beserta nama file. Claude akan: menambahkan jalan dari Kerajaan (jalan tanah kanan-bawah) ke luar sekolah, memasang pintu ke dalam sekolah, lalu 9 pintu ke ruangan dengan menu belajar masing-masing (N5 sampai N1, JFT, Kaiwa, Mensetsu, Hiragana dan Katakana).

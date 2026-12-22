@@ -240,3 +240,11 @@ body.dn-aktif{overflow:hidden}
 
 /* karakter & warga punya lapisan sendiri: bergerak tidak menggambar ulang peta besar di belakangnya */
 .dn-me,.dn-warga,.dn-nm{will-change:transform}
+
+/* tombol aksi & pop-up bergaya papan Kerajaan: merah anggur, bingkai emas ganda, huruf serif */
+.dn-act .btn,.dn-dlg .btn:not(.ghost){position:relative;background:linear-gradient(180deg,#6a1d31,#3a0f1d);color:#fff3c4;font-family:var(--font-jp),serif;font-weight:800;letter-spacing:.04em;border:2px solid #f2d27a;border-radius:5px;box-shadow:0 0 0 2px #5a1427,0 0 0 4px #d9ac45,0 8px 18px rgba(0,0,0,.5);text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.dn-act .btn::before,.dn-act .btn::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;background:#f2d27a;transform:rotate(45deg);box-shadow:0 0 0 1px #5a1427}
+.dn-act .btn::before{left:7px}.dn-act .btn::after{right:7px}
+.dn-act .btn{padding:12px 30px;margin:0 3px}
+.dn-act .btn:active,.dn-dlg .btn:not(.ghost):active{transform:translateY(1px);filter:brightness(1.12)}
+.dn-dlg .btn.ghost{border:2px solid #b98a3e;color:#5a3a12;background:#fff3d1;font-family:var(--font-jp),serif;font-weight:700}
