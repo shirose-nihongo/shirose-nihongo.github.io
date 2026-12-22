@@ -101,7 +101,7 @@ export const dengar = (C) => {
   const next = () => {
     if (G.no >= TOT || G.nyawa <= 0) return C.selesai("Dengar", G.skor, `Benar ${G.benar} dari ${G.no} soal`);
     const w = rand(G.v); soal = { w, o: C.opsi(w.arti, G.v, x => x.arti) };
-    C.root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Dengar</b><span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span></div>
+    C.root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Dengar</b>${C.optMini()}<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span></div>
       <div class="gc-q"><button class="btn" id="gc-putar" onclick="GC.aksi('putar')" style="font-size:2rem;padding:16px 28px">🔊</button><div class="gc-sub">Dengarkan, lalu pilih artinya</div></div>
       <div class="gc-opts">${soal.o.map((p, i) => `<button onclick="GC.jawab(${i})">${esc(p)}</button>`).join("")}</div></div>`;
     setTimeout(ucap, 250);
@@ -160,7 +160,7 @@ export const susun = (C) => {
   let soal = null;
   const gambar = (info) => {
     const sisa = soal.bank.map((t, i) => soal.pakai.includes(i) ? "" : `<button onclick="GC.aksi('ambil',${i})">${soal.h[i]}</button>`).join("");
-    C.root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Susun Kalimat</b><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span></div>
+    C.root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Susun Kalimat</b>${C.optMini()}<span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span></div>
       <div class="gc-q"><div class="gc-sub">${C.arti() ? esc(soal.arti || "") : ""}</div><div class="gc-susun jp" onclick="GC.aksi('lepas')">${soal.pakai.map(i => soal.h[i]).join("") || "<span class='gc-sub'>Ketuk potongan di bawah sesuai urutan</span>"}</div>${info ? `<div class="gc-salah">${info}</div>` : ""}</div>
       <div class="gc-opts gc-chip">${sisa}</div><div class="gc-btns"><button class="btn ghost" onclick="GC.aksi('lepas')">↩ Hapus terakhir</button></div></div>`;
     C.qtbar();
@@ -189,7 +189,7 @@ export const susun = (C) => {
 /* ---------- Rain ---------- */
 export const rain = (C) => {
   const G = C.G(); Object.assign(G, { nyawa: 3, item: [], seq: 0, tgt: 0, tSpawn: 0 }); let rendah = null;
-  C.root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Rain</b><span id="gc-ny"></span><span id="gc-sk"></span></div><div class="gc-rain" id="gc-rain"></div><div class="gc-opts" id="gc-ro"></div></div>`;
+  C.root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Rain</b>${C.optMini()}<span id="gc-ny"></span><span id="gc-sk"></span></div><div class="gc-rain" id="gc-rain"></div><div class="gc-opts" id="gc-ro"></div></div>`;
   const hud = () => { const a = document.getElementById("gc-ny"), b = document.getElementById("gc-sk"); if (a) a.textContent = "❤".repeat(Math.max(0, G.nyawa)); if (b) b.textContent = "Skor " + G.skor; };
   const opsiBawah = () => {
     const l = [...G.item].sort((a, b) => b.y - a.y)[0];
@@ -227,7 +227,7 @@ export const rain = (C) => {
 
 /* ---------- Shiritori ---------- */
 export const shiritori = async (C) => {
-  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222k");
+  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222l");
   G.S = m.mulaiShiri(C.lvl()); G.pesan = "";
   const gambar = () => {
     const S = G.S;

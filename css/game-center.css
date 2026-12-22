@@ -75,3 +75,7 @@
 .gc-qt i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5a7a,#ffd166 40%,#3ddc97)}
 .gc-big ruby rt{font-size:.32em;color:var(--pink-light);font-weight:600}
 .gc-k ruby rt,.gc-jatuh ruby rt,.gc-susun ruby rt,.gc-chip ruby rt,.yt-l ruby rt{font-size:.5em}
+
+.gc-om{display:inline-flex;gap:4px;margin-left:8px}
+.gc-om button{min-width:30px;height:26px;padding:0 6px;border-radius:8px;border:1px solid var(--border);background:var(--navy);color:var(--gray);font-size:.72rem;font-weight:800;cursor:pointer}
+.gc-om button.on{background:var(--pink);border-color:var(--pink);color:#fff}

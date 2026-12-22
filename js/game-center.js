@@ -20,7 +20,7 @@ const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 let lvl = LS.get("shirose-game-lv", "n5");
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222k";
+import * as LAIN from "./game-lain.js?v=20261222l";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -64,6 +64,7 @@ async function hadiah(skor) {
 const OPT = { furi: LS.get("shirose-game-furi", true), arti: LS.get("shirose-game-arti", true) };
 const ADA_KANJI = /[\u4e00-\u9fff]/;
 const rbStr = (kata, kana) => (OPT.furi && kana && kana !== kata && ADA_KANJI.test(kata)) ? `<ruby>${esc(kata)}<rt>${esc(kana)}</rt></ruby>` : esc(kata);
+const optMini = () => `<span class="gc-om"><button class="${OPT.furi ? "on" : ""}" data-k="furi" onclick="GC.optIn('furi')" title="Furigana">あ</button><button class="${OPT.arti ? "on" : ""}" data-k="arti" onclick="GC.optIn('arti')" title="Arti">ID</button></span>`;
 const KANA = new Map();   // kata → kana (diisi saat game mulai), dipakai game yang datanya tidak membawa bacaan
 const root = () => document.getElementById("gc-root");
 const opsiBar = () => `<div class="gc-lv gc-opt"><button class="${OPT.furi ? "on" : ""}" onclick="GC.opt('furi')">あ Furigana ${OPT.furi ? "ON" : "OFF"}</button><button class="${OPT.arti ? "on" : ""}" onclick="GC.opt('arti')">🇮🇩 Arti ${OPT.arti ? "ON" : "OFF"}</button></div>`;
@@ -88,6 +89,7 @@ export async function renderGameHub() {
 
 /* ============================== kontrol ============================== */
 const GC = window.GC = {
+  optIn(k) { OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); document.querySelectorAll(`.gc-om [data-k=${k}]`).forEach(b => b.classList.toggle("on", OPT[k])); },
   opt(k) { OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); this.hub(); },
   lv(l) { lvl = l; LS.set("shirose-game-lv", l); this.hub(); },
   async hub() { stop(); const el = root(); if (el) el.outerHTML = await renderGameHub(); },
@@ -109,7 +111,7 @@ const GC = window.GC = {
   /* YouTube belajar: daftar video per bidang + subtitle yang bisa diketuk (js/youtube-belajar.js) */
   async yt(bidang = "jlpt") {
     const el = root(); if (!el) return;
-    const M = await import("./youtube-belajar.js?v=20261222k"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
+    const M = await import("./youtube-belajar.js?v=20261222l"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
     const tab = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
     const isi = GC._yt.daftar.map((v, i) => `<div class="gc-vid"><button class="gc-vp" onclick="GC.ytPutar(${i})"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}${v.sub || v.subTeks ? " · subtitle" : ""}</small></button>${v.bawaan ? "" : `<button class="gc-x" title="Hapus" onclick="GC.ytHapus('${esc(v.id)}')">🗑</button>`}</div>`).join("");
     el.innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>YouTube</b></div>
@@ -144,7 +146,7 @@ const GC = window.GC = {
 /* alat untuk game-lain.js */
 const SALAH = () => KEY() + ":salah";
 const C = {
-  qt, qtbar, rb: (k, n) => ({ html: rbStr(k, n || KANA.get(k)) }), rbStr: (k, n) => rbStr(k, n || KANA.get(k)), furi: () => OPT.furi, arti: () => OPT.arti, subArti: (t) => OPT.arti ? t : "", G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => lvl,
+  optMini, qt, qtbar, rb: (k, n) => ({ html: rbStr(k, n || KANA.get(k)) }), rbStr: (k, n) => rbStr(k, n || KANA.get(k)), furi: () => OPT.furi, arti: () => OPT.arti, subArti: (t) => OPT.arti ? t : "", G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => lvl,
   catat(w) { const l = LS.get(SALAH(), []).filter(x => x.kata !== w.kata); l.unshift({ kata: w.kata, kana: w.kana, arti: w.arti }); LS.set(SALAH(), l.slice(0, 60)); },
   lupakan(w) { LS.set(SALAH(), LS.get(SALAH(), []).filter(x => x.kata !== w.kata)); },
   salahList: () => LS.get(SALAH(), []),
@@ -172,7 +174,7 @@ function opsi(benarVal, pool, ambil, n = 4) {
   return shuffle(set);
 }
 function layarSoal(judul, kepala, soal, sub, pilihan) {
-  root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>${judul}</b>${kepala}</div>
+  root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>${judul}</b>${optMini()}${kepala}</div>
     <div class="gc-q"><div class="gc-big jp">${soal && soal.html ? soal.html : esc(soal)}</div><div class="gc-sub">${esc(sub || "")}</div></div>
     <div class="gc-opts">${pilihan.map((p, i) => `<button onclick="GC.jawab(${i})">${esc(p)}</button>`).join("")}</div></div>`;
   if (G && !G.noQT) qt(G.qdetik || 12, () => G.jawab && G.jawab(-1));
@@ -227,7 +229,7 @@ function mulaiKartu() {
     if (G.sisa <= 0) { clearInterval(G.timer); selesai("Memory Match", G.cocok * 20, `Waktu habis · ${G.cocok}/6 pasang · ${G.langkah} langkah`); }
   }, 1000);
   const gambar = () => {
-    root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Memory Match</b><span class="gc-t" id="gc-t">⏱ ${G.sisa}</span><span>Langkah ${G.langkah}</span><span>${G.cocok}/6</span></div>
+    root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Memory Match</b>${optMini()}<span class="gc-t" id="gc-t">⏱ ${G.sisa}</span><span>Langkah ${G.langkah}</span><span>${G.cocok}/6</span></div>
       <div class="gc-grid">${G.kartu.map((k, i) => `<button class="gc-k ${k.up ? "up" : ""} ${k.ok ? "ok" : ""} ${k.jp ? "jp" : ""}" onclick="GC.flip(${i})">${k.up || k.ok ? (k.h || esc(k.t)) : "？"}</button>`).join("")}</div></div>`;
   };
   G.flip = (i) => {
