@@ -20,7 +20,7 @@ const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 let lvl = LS.get("shirose-game-lv", "n5");
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222i";
+import * as LAIN from "./game-lain.js?v=20261222k";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -61,7 +61,12 @@ async function hadiah(skor) {
   try { if (window.awardXP) await window.awardXP(xp, koin); } catch (e) {}
   return { xp, koin, sisa: HADIAH_MAKS - d.n };
 }
+const OPT = { furi: LS.get("shirose-game-furi", true), arti: LS.get("shirose-game-arti", true) };
+const ADA_KANJI = /[\u4e00-\u9fff]/;
+const rbStr = (kata, kana) => (OPT.furi && kana && kana !== kata && ADA_KANJI.test(kata)) ? `<ruby>${esc(kata)}<rt>${esc(kana)}</rt></ruby>` : esc(kata);
+const KANA = new Map();   // kata → kana (diisi saat game mulai), dipakai game yang datanya tidak membawa bacaan
 const root = () => document.getElementById("gc-root");
+const opsiBar = () => `<div class="gc-lv gc-opt"><button class="${OPT.furi ? "on" : ""}" onclick="GC.opt('furi')">あ Furigana ${OPT.furi ? "ON" : "OFF"}</button><button class="${OPT.arti ? "on" : ""}" onclick="GC.opt('arti')">🇮🇩 Arti ${OPT.arti ? "ON" : "OFF"}</button></div>`;
 const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lvl ? "on" : ""}" onclick="GC.lv('${l}')">${l.toUpperCase()}</button>`).join("")}</div>`;
 
 /* ============================== hub ============================== */
@@ -77,12 +82,13 @@ export async function renderGameHub() {
     </div>`).join("");
   return `<div class="gc-wrap" id="gc-root">
     <div class="gc-head"><div class="jp">ゲームの部屋</div><h1>Ruang Game</h1>
-    <p>Main sambil mengulang kosakata. Pilih level, lalu pilih game. Hadiah XP &amp; koin diberikan untuk ${HADIAH_MAKS} permainan pertama tiap hari.</p></div>
-    ${lvBar()}<div class="gc-list">${kartu}</div></div>`;
+    <p>Main sambil mengulang kosakata. Atur furigana &amp; arti di bawah (berlaku untuk semua game). Tiap soal ada batas waktunya. Hadiah XP &amp; koin diberikan untuk ${HADIAH_MAKS} permainan pertama tiap hari.</p></div>
+    ${lvBar()}${opsiBar()}<div class="gc-list">${kartu}</div></div>`;
 }
 
 /* ============================== kontrol ============================== */
 const GC = window.GC = {
+  opt(k) { OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); this.hub(); },
   lv(l) { lvl = l; LS.set("shirose-game-lv", l); this.hub(); },
   async hub() { stop(); const el = root(); if (el) el.outerHTML = await renderGameHub(); },
   async mulai(id) {
@@ -93,7 +99,8 @@ const GC = window.GC = {
     let v;
     try { v = await vocab(lvl); } catch (e) { el.innerHTML = `<div class="gc-msg">${esc(e.message)}</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
     if (v.length < 12) { el.innerHTML = `<div class="gc-msg">Kosakata level ini terlalu sedikit untuk game.</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
-    G = { id, v, skor: 0, combo: 0, maks: 0, benar: 0, salah: 0 };
+    if (OPT.furi && KANA.size === 0) { try { for (const l of LV) for (const w of await vocab(l)) if (!KANA.has(w.kata)) KANA.set(w.kata, w.kana); } catch (e) {} }
+    G = { id, v, skor: 0, combo: 0, maks: 0, benar: 0, salah: 0, noQT: id === "kilat" || id === "rain" || id === "kartu", qdetik: ({ lawan: 10, sinonim: 12, partikel: 15, trans: 12, dengar: 12, baca: 12, ulang: 12 })[id] || 12 };
     ({ kilat: mulaiKilat, kartu: mulaiKartu, baca: mulaiBaca, rain: () => LAIN.rain(C), shiri: () => LAIN.shiritori(C), susun: () => LAIN.susun(C), lawan: () => LAIN.lawan(C), sinonim: () => LAIN.sinonim(C), dengar: () => LAIN.dengar(C), partikel: () => LAIN.partikel(C), trans: () => LAIN.trans(C), ulang: () => LAIN.ulang(C) })[id]();
   },
   jawab(i) { G && G.jawab && G.jawab(i); },
@@ -102,7 +109,7 @@ const GC = window.GC = {
   /* YouTube belajar: daftar video per bidang + subtitle yang bisa diketuk (js/youtube-belajar.js) */
   async yt(bidang = "jlpt") {
     const el = root(); if (!el) return;
-    const M = await import("./youtube-belajar.js?v=20261222i"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
+    const M = await import("./youtube-belajar.js?v=20261222k"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
     const tab = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
     const isi = GC._yt.daftar.map((v, i) => `<div class="gc-vid"><button class="gc-vp" onclick="GC.ytPutar(${i})"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}${v.sub || v.subTeks ? " · subtitle" : ""}</small></button>${v.bawaan ? "" : `<button class="gc-x" title="Hapus" onclick="GC.ytHapus('${esc(v.id)}')">🗑</button>`}</div>`).join("");
     el.innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>YouTube</b></div>
@@ -137,12 +144,25 @@ const GC = window.GC = {
 /* alat untuk game-lain.js */
 const SALAH = () => KEY() + ":salah";
 const C = {
-  G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => lvl,
+  qt, qtbar, rb: (k, n) => ({ html: rbStr(k, n || KANA.get(k)) }), rbStr: (k, n) => rbStr(k, n || KANA.get(k)), furi: () => OPT.furi, arti: () => OPT.arti, subArti: (t) => OPT.arti ? t : "", G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => lvl,
   catat(w) { const l = LS.get(SALAH(), []).filter(x => x.kata !== w.kata); l.unshift({ kata: w.kata, kana: w.kana, arti: w.arti }); LS.set(SALAH(), l.slice(0, 60)); },
   lupakan(w) { LS.set(SALAH(), LS.get(SALAH(), []).filter(x => x.kata !== w.kata)); },
   salahList: () => LS.get(SALAH(), []),
 };
-function stop() { if (G && G.timer) clearInterval(G.timer); G = null; }
+function stop() { if (G && G.timer) clearInterval(G.timer); if (G && G.qtimer) clearTimeout(G.qtimer); G = null; }
+/* batas waktu tiap soal: bar menyusut; habis = dianggap salah */
+function qtbar() {
+  if (!G || !G.qdl) return;
+  const play = root() && root().querySelector(".gc-play"); if (!play) return;
+  let bar = play.querySelector(".gc-qt"); if (!bar) { play.insertAdjacentHTML("afterbegin", '<div class="gc-qt"><i></i></div>'); bar = play.querySelector(".gc-qt"); }
+  const sisa = Math.max(0, G.qdl - Date.now()), el = bar.firstChild;
+  el.style.transition = "none"; el.style.width = (sisa / G.qtot * 100) + "%"; void el.offsetWidth; el.style.transition = `width ${sisa / 1000}s linear`; el.style.width = "0%";
+}
+function qt(detik, habis) {
+  if (!G) return; clearTimeout(G.qtimer);
+  G.qtot = detik * 1000; G.qdl = Date.now() + G.qtot; qtbar();
+  const g = G; G.qtimer = setTimeout(() => { if (G === g && root()) habis(); }, G.qtot);
+}
 const alive = () => G && root();
 
 function opsi(benarVal, pool, ambil, n = 4) {
@@ -153,10 +173,12 @@ function opsi(benarVal, pool, ambil, n = 4) {
 }
 function layarSoal(judul, kepala, soal, sub, pilihan) {
   root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>${judul}</b>${kepala}</div>
-    <div class="gc-q"><div class="gc-big jp">${esc(soal)}</div><div class="gc-sub">${esc(sub || "")}</div></div>
+    <div class="gc-q"><div class="gc-big jp">${soal && soal.html ? soal.html : esc(soal)}</div><div class="gc-sub">${esc(sub || "")}</div></div>
     <div class="gc-opts">${pilihan.map((p, i) => `<button onclick="GC.jawab(${i})">${esc(p)}</button>`).join("")}</div></div>`;
+  if (G && !G.noQT) qt(G.qdetik || 12, () => G.jawab && G.jawab(-1));
 }
 async function selesai(judul, skor, ringkas) {
+  if (G) clearTimeout(G.qtimer);
   const baru = simpanBest(G.id, skor);
   const h = await hadiah(skor);
   const id = G.id;
@@ -176,7 +198,7 @@ function mulaiKilat() {
     const o = opsi(w.arti, G.v, x => x.arti);
     soal = { w, o };
     const kepala = `<span class="gc-t" id="gc-t">⏱ ${G.sisa}</span><span>Skor ${G.skor}</span><span>Combo ${G.combo}</span>`;
-    layarSoal("Speed Round", kepala, w.kata, w.kana, o);
+    layarSoal("Speed Round", kepala, { html: rbStr(w.kata, w.kana) }, "", o);
   };
   G.jawab = (i) => {
     if (!soal) return;
@@ -197,7 +219,7 @@ function mulaiKilat() {
 /* ============================== 2. Kartu Kembar ============================== */
 function mulaiKartu() {
   const pasang = shuffle(G.v).slice(0, 6);
-  const kartu = shuffle(pasang.flatMap((w, n) => [{ n, t: w.kata, jp: true }, { n, t: w.arti.length > 22 ? w.arti.slice(0, 20) + "…" : w.arti }]));
+  const kartu = shuffle(pasang.flatMap((w, n) => [{ n, t: w.kata, h: rbStr(w.kata, w.kana), jp: true }, { n, t: w.arti.length > 22 ? w.arti.slice(0, 20) + "…" : w.arti }]));
   Object.assign(G, { kartu, buka: [], cocok: 0, langkah: 0, kunci: false, t0: Date.now(), sisa: 90 });
   G.timer = setInterval(() => {
     if (!alive()) return stop();
@@ -206,7 +228,7 @@ function mulaiKartu() {
   }, 1000);
   const gambar = () => {
     root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Memory Match</b><span class="gc-t" id="gc-t">⏱ ${G.sisa}</span><span>Langkah ${G.langkah}</span><span>${G.cocok}/6</span></div>
-      <div class="gc-grid">${G.kartu.map((k, i) => `<button class="gc-k ${k.up ? "up" : ""} ${k.ok ? "ok" : ""} ${k.jp ? "jp" : ""}" onclick="GC.flip(${i})">${k.up || k.ok ? esc(k.t) : "？"}</button>`).join("")}</div></div>`;
+      <div class="gc-grid">${G.kartu.map((k, i) => `<button class="gc-k ${k.up ? "up" : ""} ${k.ok ? "ok" : ""} ${k.jp ? "jp" : ""}" onclick="GC.flip(${i})">${k.up || k.ok ? (k.h || esc(k.t)) : "？"}</button>`).join("")}</div></div>`;
   };
   G.flip = (i) => {
     const k = G.kartu[i];
@@ -236,7 +258,7 @@ function mulaiBaca() {
     if (G.no >= 10 || G.nyawa <= 0) return selesai("Tebak Bacaan", G.skor, `Benar ${G.benar} dari ${G.no} soal`);
     const w = G.bank[G.no];
     soal = { w, o: opsi(w.kana, pool, x => x.kana) };
-    layarSoal("Tebak Bacaan", `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/10</span>`, w.kata, w.arti, soal.o);
+    layarSoal("Tebak Bacaan", `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/10</span>`, w.kata, OPT.arti ? w.arti : "", soal.o);
   };
   G.jawab = (i) => {
     if (!soal) return;

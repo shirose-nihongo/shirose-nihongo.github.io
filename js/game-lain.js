@@ -45,6 +45,13 @@ const TRANS = [
 
 const rand = (a) => a[Math.floor(Math.random() * a.length)];
 const bersih = (s) => String(s || "").replace(/\[[^\]]*\]/g, "").replace(/\s+/g, "");
+/* "電車[でんしゃ]は…" → [{c, r, n}] sejajar dengan bersih(); r = bacaan di huruf pertama deretan kanji, n = panjang deretan */
+function parseF(contoh) {
+  const t = String(contoh || "").replace(/\s+/g, ""), out = [], re = /([\u4e00-\u9fff々]+)\[([^\]]+)\]|([^\[])/g; let m;
+  while ((m = re.exec(t))) { if (m[1]) [...m[1]].forEach((c, k) => out.push({ c, r: k ? "" : m[2], n: k ? 0 : m[1].length })); else out.push({ c: m[3], r: "", n: 0 }); }
+  return out.map(x => x.c).join("") === bersih(contoh) ? out : null;
+}
+const ruby = (F, a, b, on) => { let h = ""; for (let i = a; i < b; i++) { const x = F[i]; if (on && x.r && i + x.n <= b) { h += `<ruby>${esc(F.slice(i, i + x.n).map(y => y.c).join(""))}<rt>${esc(x.r)}</rt></ruby>`; i += x.n - 1; } else h += esc(x.c); } return h; };
 const PART = "はがをにでともへの";
 
 /* ---------- kuis pilihan ganda dari pasangan data ---------- */
@@ -56,7 +63,7 @@ function kuisPasangan(C, judul, data, tanya, arah) {
     const q = kebalik ? [b, bb, a, aa] : [a, aa, b, bb];
     const salah = C.shuffle(data.flatMap(x => [x[0], x[2]])).filter(x => x !== q[0] && x !== q[2]).slice(0, 3);
     soal = { q, o: C.shuffle([q[2], ...salah]) };
-    C.layarSoal(judul, `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, q[0], tanya(q, kebalik), soal.o);
+    C.layarSoal(judul, `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, C.rb(q[0]), tanya(q, kebalik), soal.o);
   };
   G.jawab = (i) => {
     if (!soal) return;
@@ -66,8 +73,8 @@ function kuisPasangan(C, judul, data, tanya, arah) {
   };
   next();
 }
-export const lawan = (C) => kuisPasangan(C, "Lawan Kata", LAWAN, (q) => `${q[1]} · pilih lawan katanya (対義語)`);
-export const sinonim = (C) => kuisPasangan(C, "Persamaan Kata", SINONIM, (q) => `${q[1]} · pilih kata yang artinya mirip (類義語)`);
+export const lawan = (C) => kuisPasangan(C, "Lawan Kata", LAWAN, (q) => `${C.subArti(q[1] + " · ")}pilih lawan katanya (対義語)`);
+export const sinonim = (C) => kuisPasangan(C, "Persamaan Kata", SINONIM, (q) => `${C.subArti(q[1] + " · ")}pilih kata yang artinya mirip (類義語)`);
 export const trans = (C) => {
   const G = C.G(); let soal = null; G.nyawa = 3; G.no = 0; const TOT = 12;
   const next = () => {
@@ -76,7 +83,7 @@ export const trans = (C) => {
     const [soalK, soalA, jawab] = tr ? [p[0], p[1], p[2]] : [p[2], p[3], p[0]];
     const salah = C.shuffle(TRANS.map(x => tr ? x[2] : x[0])).filter(x => x !== jawab).slice(0, 3);
     soal = { jawab, o: C.shuffle([jawab, ...salah]) };
-    C.layarSoal("Transitif ⇔ Intransitif", `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, soalK, `${soalA} · ${tr ? "他動詞 → pilih 自動詞-nya" : "自動詞 → pilih 他動詞-nya"}`, soal.o);
+    C.layarSoal("Transitif ⇔ Intransitif", `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, C.rb(soalK), `${C.subArti(soalA + " · ")}${tr ? "他動詞 → pilih 自動詞-nya" : "自動詞 → pilih 他動詞-nya"}`, soal.o);
   };
   G.jawab = (i) => {
     if (!soal) return;
@@ -98,6 +105,7 @@ export const dengar = (C) => {
       <div class="gc-q"><button class="btn" id="gc-putar" onclick="GC.aksi('putar')" style="font-size:2rem;padding:16px 28px">🔊</button><div class="gc-sub">Dengarkan, lalu pilih artinya</div></div>
       <div class="gc-opts">${soal.o.map((p, i) => `<button onclick="GC.jawab(${i})">${esc(p)}</button>`).join("")}</div></div>`;
     setTimeout(ucap, 250);
+    C.qt(15, () => G.jawab(-1));
   };
   G.aksi = (n) => { if (n === "putar") ucap(); };
   G.jawab = (i) => {
@@ -116,7 +124,7 @@ export const partikel = (C) => {
   for (const w of G.v) {
     const s = bersih(w.contoh); if (s.length < 6 || s.length > 28) continue;
     const pos = [...s].map((c, i) => (PART.includes(c) && i > 0 && /[\u4e00-\u9fff\u30a0-\u30ff]/.test(s[i - 1]) && i < s.length - 1) ? i : -1).filter(i => i >= 0);
-    if (pos.length) bank.push({ s, pos, arti: w.arti_contoh });
+    if (pos.length) bank.push({ s, pos, arti: w.arti_contoh, F: parseF(w.contoh) });
   }
   if (bank.length < 10) { C.root().innerHTML = `<div class="gc-msg">Kalimat contoh level ini kurang untuk game ini. Coba level lain.</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
   const next = () => {
@@ -124,7 +132,7 @@ export const partikel = (C) => {
     const b = rand(bank), i = rand(b.pos), jawab = b.s[i];
     const pool = [...PART].filter(c => c !== jawab && !(BUKAN[jawab] || "").includes(c));
     soal = { jawab, o: C.shuffle([jawab, ...C.shuffle(pool).slice(0, 3)]) };
-    C.layarSoal("Partikel", `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, b.s.slice(0, i) + "（　）" + b.s.slice(i + 1), b.arti || "Isi partikel yang tepat", soal.o);
+    C.layarSoal("Partikel", `<span>${"❤".repeat(G.nyawa)}</span><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, { html: b.F ? ruby(b.F, 0, i, C.furi()) + "（　）" + ruby(b.F, i + 1, b.s.length, C.furi()) : esc(b.s.slice(0, i) + "（　）" + b.s.slice(i + 1)) }, C.arti() ? (b.arti || "Isi partikel yang tepat") : "Isi partikel yang tepat", soal.o);
   };
   G.jawab = (i) => {
     if (!soal) return;
@@ -139,7 +147,7 @@ function potong(s) {   // kalimat → potongan (setelah partikel / koma)
   const out = []; let cur = "";
   [...s.replace(/[。！？!?]$/, "")].forEach((c, i, a) => {
     cur += c;
-    if ((c === "は" || c === "が") && cur.length >= 2 && i < a.length - 1 && !PART.includes(a[i + 1])) { out.push(cur.slice(0, -1), c); cur = ""; return; }   // は・が jadi kepingan sendiri, tidak menempel ke kata
+    if ((c === "は" || c === "が") && cur.length >= 2 && i < a.length - 1 && !PART.includes(a[i + 1]) && a[i + 1] !== "、") { out.push(cur.slice(0, -1), c); cur = ""; return; }   // は・が jadi kepingan sendiri, tidak menempel ke kata
     if (c === "、" || (PART.includes(c) && cur.length >= 2 && !/^(この|その|あの|どの)$/.test(cur) && i < a.length - 1 && !PART.includes(a[i + 1]) && !(c === "で" && "すしき".includes(a[i + 1])))) { out.push(cur); cur = ""; }
   });
   if (cur) out.push(cur);
@@ -147,22 +155,26 @@ function potong(s) {   // kalimat → potongan (setelah partikel / koma)
 }
 export const susun = (C) => {
   const G = C.G(); G.no = 0; const TOT = 8;
-  const bank = G.v.map(w => ({ s: bersih(w.contoh), arti: w.arti_contoh })).filter(x => x.s.length >= 8 && x.s.length <= 30).map(x => ({ ...x, p: potong(x.s) })).filter(x => x.p.length >= 3 && x.p.length <= 7 && x.p.every(c => c.length <= 12));
+  const bank = G.v.map(w => ({ s: bersih(w.contoh), arti: w.arti_contoh, F: parseF(w.contoh) })).filter(x => x.s.length >= 8 && x.s.length <= 30).map(x => ({ ...x, p: potong(x.s) })).filter(x => x.p.length >= 3 && x.p.length <= 7 && x.p.every(c => c.length <= 12));
   if (bank.length < 10) { C.root().innerHTML = `<div class="gc-msg">Kalimat contoh level ini kurang untuk game ini. Coba level lain.</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
   let soal = null;
   const gambar = (info) => {
-    const sisa = soal.bank.map((t, i) => soal.pakai.includes(i) ? "" : `<button onclick="GC.aksi('ambil',${i})">${esc(t)}</button>`).join("");
+    const sisa = soal.bank.map((t, i) => soal.pakai.includes(i) ? "" : `<button onclick="GC.aksi('ambil',${i})">${soal.h[i]}</button>`).join("");
     C.root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>Susun Kalimat</b><span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span></div>
-      <div class="gc-q"><div class="gc-sub">${esc(soal.arti || "")}</div><div class="gc-susun jp" onclick="GC.aksi('lepas')">${soal.pakai.map(i => esc(soal.bank[i])).join("") || "<span class='gc-sub'>Ketuk potongan di bawah sesuai urutan</span>"}</div>${info ? `<div class="gc-salah">${info}</div>` : ""}</div>
+      <div class="gc-q"><div class="gc-sub">${C.arti() ? esc(soal.arti || "") : ""}</div><div class="gc-susun jp" onclick="GC.aksi('lepas')">${soal.pakai.map(i => soal.h[i]).join("") || "<span class='gc-sub'>Ketuk potongan di bawah sesuai urutan</span>"}</div>${info ? `<div class="gc-salah">${info}</div>` : ""}</div>
       <div class="gc-opts gc-chip">${sisa}</div><div class="gc-btns"><button class="btn ghost" onclick="GC.aksi('lepas')">↩ Hapus terakhir</button></div></div>`;
+    C.qtbar();
   };
   const baru = () => {
     if (G.no >= TOT) return C.selesai("Susun Kalimat", G.skor, `Benar ${G.benar} dari ${G.no} kalimat`);
-    const b = rand(bank); let acak = C.shuffle(b.p); if (acak.join("") === b.p.join("") && b.p.length > 1) acak = acak.reverse();
-    soal = { ...b, bank: acak, pakai: [] }; gambar();
+    const b = rand(bank); let off = 0;
+    const item = b.p.map(t => { const o = { t, h: b.F ? ruby(b.F, off, off + t.length, C.furi()) : esc(t) }; off += t.length; return o; });
+    let acak = C.shuffle(item); if (acak.map(x => x.t).join("") === b.p.join("") && b.p.length > 1) acak = acak.reverse();
+    soal = { ...b, bank: acak.map(x => x.t), h: acak.map(x => x.h), pakai: [] }; gambar();
+    C.qt(45, () => { G.combo = 0; G.no++; soal.beku = true; gambar("⏰ Waktu habis. Jawaban: " + soal.p.join(" ")); const g = G; setTimeout(() => { if (G === g && C.alive()) baru(); }, 2000); });
   };
   G.aksi = (n, i) => {
-    if (!soal) return;
+    if (!soal || soal.beku) return;
     if (n === "ambil") soal.pakai.push(i); else if (n === "lepas") soal.pakai.pop();
     if (soal.pakai.length === soal.bank.length) {
       const jadi = soal.pakai.map(k => soal.bank[k]).join("");
@@ -200,7 +212,7 @@ export const rain = (C) => {
     const area = document.getElementById("gc-rain"); if (!area) return;
     G.tSpawn -= 50; if (G.tSpawn <= 0 && G.item.length < 5) {
       G.tSpawn = Math.max(1500, 3200 - G.benar * 60);
-      const w = rand(G.v), el = document.createElement("div"); el.className = "gc-jatuh jp"; el.textContent = w.kata; el.style.left = (6 + Math.random() * 68) + "%";
+      const w = rand(G.v), el = document.createElement("div"); el.className = "gc-jatuh jp"; el.innerHTML = C.rbStr(w.kata, w.kana); el.style.left = (6 + Math.random() * 68) + "%";
       area.appendChild(el); G.item.push({ id: ++G.seq, w, y: -8, el });
     }
     const v = (.5 + Math.min(G.benar, 30) * .02) * 1;   // % per tick
@@ -215,7 +227,7 @@ export const rain = (C) => {
 
 /* ---------- Shiritori ---------- */
 export const shiritori = async (C) => {
-  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222i");
+  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222k");
   G.S = m.mulaiShiri(C.lvl()); G.pesan = "";
   const gambar = () => {
     const S = G.S;
@@ -229,6 +241,7 @@ export const shiritori = async (C) => {
       <div class="gc-sub" style="margin:8px 0">Sambung huruf terakhir. Tidak boleh berakhiran 「ん」 dan tidak boleh mengulang.</div><div class="gc-sr-log" id="gc-sr-log">${log}</div>${bawah}</div>`;
     const lg = document.getElementById("gc-sr-log"); if (lg) lg.scrollTop = lg.scrollHeight;
     const i = document.getElementById("gc-sr-i"); if (i) i.focus({ preventScroll: true });
+    if (!S.tamat) { if (G.lenLog !== S.log.length) { G.lenLog = S.log.length; C.qt(25, () => { if (S.tamat) return; S.tamat = true; S.hasil = "kalah"; S.alasan = "Waktu habis ⏰"; gambar(); }); } else C.qtbar(); }
     if (S.tamat) { const skor = S.skor * 15 + (S.hasil === "menang" ? 40 : 0); setTimeout(() => { if (C.alive() && G.S === S) C.selesai("Shiritori", skor, S.alasan); }, 1800); }
   };
   G.aksi = (n) => {
@@ -247,7 +260,7 @@ export const ulang = (C) => {
   const next = () => {
     if (G.no >= TOT) return C.selesai("Ulangi yang Salah", G.skor, `Benar ${G.benar} dari ${G.no} kata (${C.salahList().length} kata masih tersimpan)`);
     const w = bank[G.no]; soal = { w, o: C.opsi(w.arti, [...G.v, ...daftar], x => x.arti) };
-    C.layarSoal("Ulangi yang Salah", `<span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, w.kata, w.kana, soal.o);
+    C.layarSoal("Ulangi yang Salah", `<span>Skor ${G.skor}</span><span>${G.no + 1}/${TOT}</span>`, { html: C.rbStr(w.kata, w.kana) }, "", soal.o);
   };
   G.jawab = (i) => {
     if (!soal) return;

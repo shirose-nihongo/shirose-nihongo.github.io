@@ -69,3 +69,9 @@
 .yt-k{font-weight:inherit;border-bottom:1px dotted var(--pink-light);cursor:pointer}
 .yt-form{display:flex;flex-direction:column;gap:10px;margin-top:12px}.yt-form label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--gray)}
 .yt-form input,.yt-form textarea{padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--navy);color:var(--white);font:inherit}
+
+.gc-opt{margin:0 0 14px}.gc-opt button{font-size:.85rem}
+.gc-qt{height:7px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin:-4px 0 10px}
+.gc-qt i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5a7a,#ffd166 40%,#3ddc97)}
+.gc-big ruby rt{font-size:.32em;color:var(--pink-light);font-weight:600}
+.gc-k ruby rt,.gc-jatuh ruby rt,.gc-susun ruby rt,.gc-chip ruby rt,.yt-l ruby rt{font-size:.5em}
