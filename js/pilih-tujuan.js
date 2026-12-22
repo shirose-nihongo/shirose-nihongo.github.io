@@ -2,12 +2,11 @@
  * Muncul tiap login baru (sekali per sesi tab); bisa dibuka lagi dari tombol Tujuan. */
 const PILIHAN = [
   ["belajar", "学", "勉強", "Belajar", "JLPT, JFT, Kana, Kaiwa, SSW, dan Mensetsu. Pilih level dan mulai.", "home"],
-  ["jepang", "日", "日本", "Seputar Jepang", "Info Jepang, Peta Wisata, Dialek, Cerita & Berita.", "lainnya"],
+  ["jepang", "日", "日本", "Seputar Jepang", "Info Jepang, Budaya, Peta Wisata, Dialek, Cerita & Berita.", "lainnya"],
   ["kerajaan", "城", "王国", "Kerajaan Shirose", "Jalan-jalan di kerajaan: toko, akademi, kuil, pelabuhan SSW, dan arena bos.", "dunia"],
   ["game", "遊", "ゲーム", "Ruang Game", "Mini game kosakata: Kilat Arti, Kartu Kembar, dan Tebak Bacaan.", "game"],
-  ["duel", "闘", "決闘", "Arena Duel", "Adu cepat tebak arti kata melawan bos dan warga kerajaan.", "duel"],
 ];
-const CSS = `#tj-ov{position:fixed;inset:0;z-index:9000;overflow:auto;padding:24px 16px;background:linear-gradient(to bottom,var(--navy-4,#16213a),var(--navy,#0b1426))}
+const CSS = `#tj-ov{display:block!important;position:fixed;inset:0;z-index:9000;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:24px 16px;background:linear-gradient(to bottom,var(--navy-4,#16213a),var(--navy,#0b1426))}
 #tj-ov .foot{text-align:center;margin-top:14px}`;
 
 export function tampilkanPilihan(paksa = false) {

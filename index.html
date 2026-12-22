@@ -1551,8 +1551,8 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
-<link rel="stylesheet" href="./css/duel.css?v=20261222p"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261222p"/>
+<link rel="stylesheet" href="./css/duel.css?v=20261222q"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261222q"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1662,7 +1662,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <script src="./js/landing-config.js?v=20261215b"></script>
 <script src="./js/demo.js?v=20261213a"></script>
 <script src="./js/membership.js?v=20261215b"></script>
-<script src="./js/mobile-bar.js?v=20261222p"></script>
+<script src="./js/mobile-bar.js?v=20261222q"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
@@ -1711,15 +1711,15 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261222p").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261222q").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
-    load: () => import("./js/seputar.js?v=20261222p").then(m => m.LAINNYA_ROUTES) },
+    load: () => import("./js/seputar.js?v=20261222q").then(m => m.LAINNYA_ROUTES) },
   budaya: { names: ["budaya"],
-    load: () => import("./js/budaya.js?v=20261222p").then(m => m.BUDAYA_ROUTES) },
+    load: () => import("./js/budaya.js?v=20261222q").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261222p").then(m => m.DUNIA_ROUTES) },
+    load: () => import("./js/dunia.js?v=20261222q").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -2720,7 +2720,7 @@ window.addEventListener("popstate", () => {
 });
 
 // Mapel dipisah: JLPT, Kana, dan SSW tidak saling terhubung. Pindah mapel hanya lewat layar "pilih-level".
-const _subjectOf = (path) => { const n = String(path || "").split("/")[0]; if (n.startsWith("ssw")) return "ssw"; if (n.startsWith("kana")) return "kana"; if (n.startsWith("kaiwa")) return "kaiwa"; if (n === "jft" || n.startsWith("jft-")) return "jft";
+const _subjectOf = (path) => { const n = String(path || "").split("/")[0]; if (n.startsWith("ssw")) return "ssw"; if (n.startsWith("kana")) return "kana"; if (n === "game") return "game"; if (n.startsWith("kaiwa")) return "kaiwa"; if (n === "jft" || n.startsWith("jft-")) return "jft";
   if (n === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess"))) return "ssw";
   if (n === "hafalan" && state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkBidang && state._rkBidang !== "jlpt") return state._rkBidang;
   return "jlpt"; };
@@ -2817,7 +2817,7 @@ window.goHomeFab = () => {
   const cur = here.split("/")[0];
   const sub = _subjectOf(here);
   if (window.__sswBack && /^(shop|gacha|profile)$/.test(cur)){ const b = window.__sswBack; window.__sswBack = null; route(b); return; }
-  const awal = sub === "ssw" ? "ssw" : sub === "kana" ? "kana" : sub === "kaiwa" ? "kaiwa" : sub === "jft" ? "jft" : "home";
+  const awal = sub === "game" ? "pilih-level" : sub === "ssw" ? "ssw" : sub === "kana" ? "kana" : sub === "kaiwa" ? "kaiwa" : sub === "jft" ? "jft" : "home";
   route(cur === awal ? "pilih-level" : awal);
 };
 
@@ -3227,6 +3227,13 @@ function renderPilihLevel(){
         <span class="desc">Jalan-jalan di kerajaan: masuk toko, akademi, kuil, istana, dan arena bos.</span>
         <span class="st">Semua level</span>
       </button>`;
+  const kartuSeputar = `
+      <button class="jlpt-card kana" data-kanji="日" onclick="route('lainnya')">
+        <span class="lv">日本</span>
+        <span class="jpname">Seputar Jepang</span>
+        <span class="desc">Cara ke Jepang, gaji, biaya, aturan, halal, Budaya Jepang, Peta Wisata, Dialek, serta Cerita &amp; Berita.</span>
+        <span class="st">Semua level</span>
+      </button>`;
   const kartuDuel = `
       <button class="jlpt-card kana" data-kanji="闘" onclick="route('duel')">
         <span class="lv">決闘</span>
@@ -3319,7 +3326,7 @@ function renderPilihLevel(){
   const urutanKartu = [
     ...["n5","n4","n3","n2","n1"].map((l, i) => [cardsArr[i], canAccessLevel(l)]),
     [kartuJft, jftBuka], [kartuKana, true], [kartuKaiwa, !!gate.kaiwa], [kartuKaiwaSsw, true], [kartuSsw, !!gate.ssw], [kartuMensetsu, !!gate.ssw],
-    [kartuDunia, true], [kartuGame, true], [kartuDuel, true]
+    [kartuSeputar, true], [kartuDunia, true], [kartuGame, true]
   ].map((x, i) => ({ h: x[0], b: x[1], i })).sort((a, b) => (b.b - a.b) || (a.i - b.i)).map(x => x.h).join("");
   return `
     <div class="jlpt-pick">
@@ -3331,7 +3338,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261219d').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261222q').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7417,7 +7424,7 @@ FB.onAuth(async (user, siswa) => {
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
-  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261219d").then(m => m.tampilkanPilihan()).catch(() => {}); }
+  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261222q").then(m => m.tampilkanPilihan()).catch(() => {}); }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
@@ -7520,7 +7527,7 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/transisi.js?v=20261222p").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
+import("./js/transisi.js?v=20261222q").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW
 if ("serviceWorker" in navigator) {
