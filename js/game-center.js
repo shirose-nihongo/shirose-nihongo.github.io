@@ -20,7 +20,7 @@ const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 let lvl = LS.get("shirose-game-lv", "n5");
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222m";
+import * as LAIN from "./game-lain.js?v=20261222n";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -62,16 +62,24 @@ async function hadiah(skor) {
   return { xp, koin, sisa: HADIAH_MAKS - d.n };
 }
 const OPT = { furi: LS.get("shirose-game-furi", true), arti: LS.get("shirose-game-arti", true) };
+OPT.waktu = LS.get("shirose-game-waktu", "normal");
+const WK = { santai: 1.7, normal: 1, cepat: 0.65, tanpa: 0 };
+const mWaktu = () => WK[OPT.waktu] || 1.7;   // game berhitung mundur / Rain: "tanpa batas" dianggap santai
+const musikAktif = () => LS.get("shirose-musik", {}).aktif !== false;
+const musik = (id) => import("./musik.js?v=20261222n").then(m => { if (id) m.Musik.tema(id); return m.Musik; }).catch(() => null);
 const ADA_KANJI = /[\u4e00-\u9fff]/;
 const rbStr = (kata, kana) => (OPT.furi && kana && kana !== kata && ADA_KANJI.test(kata)) ? `<ruby>${esc(kata)}<rt>${esc(kana)}</rt></ruby>` : esc(kata);
-const optMini = () => `<span class="gc-om"><button class="${OPT.furi ? "on" : ""}" data-k="furi" onclick="GC.optIn('furi')" title="Furigana">あ</button><button class="${OPT.arti ? "on" : ""}" data-k="arti" onclick="GC.optIn('arti')" title="Arti">ID</button></span>`;
+const optMini = () => `<span class="gc-om"><button class="${OPT.furi ? "on" : ""}" data-k="furi" onclick="GC.optIn('furi')" title="Furigana">あ</button><button class="${OPT.arti ? "on" : ""}" data-k="arti" onclick="GC.optIn('arti')" title="Arti">ID</button><button class="${musikAktif() ? "on" : ""}" data-k="musik" onclick="GC.optIn('musik')" title="Musik">♪</button></span>`;
 const KANA = new Map();   // kata → kana (diisi saat game mulai), dipakai game yang datanya tidak membawa bacaan
 const root = () => document.getElementById("gc-root");
-const opsiBar = () => `<div class="gc-lv gc-opt"><button class="${OPT.furi ? "on" : ""}" onclick="GC.opt('furi')">あ Furigana ${OPT.furi ? "ON" : "OFF"}</button><button class="${OPT.arti ? "on" : ""}" onclick="GC.opt('arti')">🇮🇩 Arti ${OPT.arti ? "ON" : "OFF"}</button></div>`;
+const opsiBar = () => `<div class="gc-lv gc-opt"><button class="${OPT.furi ? "on" : ""}" onclick="GC.opt('furi')">あ Furigana ${OPT.furi ? "ON" : "OFF"}</button><button class="${OPT.arti ? "on" : ""}" onclick="GC.opt('arti')">🇮🇩 Arti ${OPT.arti ? "ON" : "OFF"}</button><button class="${musikAktif() ? "on" : ""}" onclick="GC.opt('musik')">🎵 Musik ${musikAktif() ? "ON" : "OFF"}</button></div>`;
+const WAKTU = [["santai", "🐢 Santai"], ["normal", "⏱ Normal"], ["cepat", "⚡ Cepat"], ["tanpa", "∞ Tanpa batas"]];
+const waktuBar = () => `<div class="gc-lv gc-opt gc-wk"><small>Waktu per soal:</small>${WAKTU.map(([k, n]) => `<button class="${OPT.waktu === k ? "on" : ""}" onclick="GC.setWaktu('${k}')">${n}</button>`).join("")}</div>`;
 const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lvl ? "on" : ""}" onclick="GC.lv('${l}')">${l.toUpperCase()}</button>`).join("")}</div>`;
 
 /* ============================== hub ============================== */
 export async function renderGameHub() {
+  musik("ruanggame");
   const kartu = Object.entries(GAMES).map(([id, g]) => `
     <div class="gc-row">
       <button class="gc-main" onclick="GC.mulai('${id}')">
@@ -83,14 +91,15 @@ export async function renderGameHub() {
     </div>`).join("");
   return `<div class="gc-wrap" id="gc-root">
     <div class="gc-head"><div class="jp">ゲームの部屋</div><h1>Ruang Game</h1>
-    <p>Main sambil mengulang kosakata. Atur furigana &amp; arti di bawah (berlaku untuk semua game). Tiap soal ada batas waktunya. Hadiah XP &amp; koin diberikan untuk ${HADIAH_MAKS} permainan pertama tiap hari.</p></div>
-    ${lvBar()}${opsiBar()}<div class="gc-list">${kartu}</div></div>`;
+    <p>Main sambil mengulang kosakata. Atur furigana &amp; arti di bawah (berlaku untuk semua game). Atur waktu per soal sebelum main. Hadiah XP &amp; koin diberikan untuk ${HADIAH_MAKS} permainan pertama tiap hari.</p></div>
+    ${lvBar()}${opsiBar()}${waktuBar()}<div class="gc-list">${kartu}</div></div>`;
 }
 
 /* ============================== kontrol ============================== */
 const GC = window.GC = {
-  optIn(k) { OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); document.querySelectorAll(`.gc-om [data-k=${k}]`).forEach(b => b.classList.toggle("on", OPT[k])); },
-  opt(k) { OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); this.hub(); },
+  setWaktu(w) { OPT.waktu = w; LS.set("shirose-game-waktu", w); this.hub(); },
+  optIn(k) { if (k === "musik") { musik().then(M => { if (!M) return; M.setAktif(!M.aktif()); document.querySelectorAll(".gc-om [data-k=musik]").forEach(b => b.classList.toggle("on", M.aktif())); }); return; } OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); document.querySelectorAll(`.gc-om [data-k=${k}]`).forEach(b => b.classList.toggle("on", OPT[k])); },
+  opt(k) { if (k === "musik") { musik().then(M => { if (M) M.setAktif(!M.aktif()); this.hub(); }); return; } OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); this.hub(); },
   lv(l) { lvl = l; LS.set("shirose-game-lv", l); this.hub(); },
   async hub() { stop(); const el = root(); if (el) el.outerHTML = await renderGameHub(); },
   async mulai(id) {
@@ -103,6 +112,7 @@ const GC = window.GC = {
     if (v.length < 12) { el.innerHTML = `<div class="gc-msg">Kosakata level ini terlalu sedikit untuk game.</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
     if (OPT.furi && KANA.size === 0) { try { for (const l of LV) for (const w of await vocab(l)) if (!KANA.has(w.kata)) KANA.set(w.kata, w.kana); } catch (e) {} }
     G = { id, v, skor: 0, combo: 0, maks: 0, benar: 0, salah: 0, noQT: id === "kilat" || id === "rain" || id === "kartu", qdetik: ({ lawan: 10, sinonim: 12, partikel: 15, trans: 12, dengar: 12, baca: 12, ulang: 12 })[id] || 12 };
+    musik("maingame");
     ({ kilat: mulaiKilat, kartu: mulaiKartu, baca: mulaiBaca, rain: () => LAIN.rain(C), shiri: () => LAIN.shiritori(C), susun: () => LAIN.susun(C), lawan: () => LAIN.lawan(C), sinonim: () => LAIN.sinonim(C), dengar: () => LAIN.dengar(C), partikel: () => LAIN.partikel(C), trans: () => LAIN.trans(C), ulang: () => LAIN.ulang(C) })[id]();
   },
   jawab(i) { G && G.jawab && G.jawab(i); },
@@ -111,7 +121,7 @@ const GC = window.GC = {
   /* YouTube belajar: daftar video per bidang + subtitle yang bisa diketuk (js/youtube-belajar.js) */
   async yt(bidang = "jlpt") {
     const el = root(); if (!el) return;
-    const M = await import("./youtube-belajar.js?v=20261222m"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
+    const M = await import("./youtube-belajar.js?v=20261222n"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
     const tab = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
     const isi = GC._yt.daftar.map((v, i) => `<div class="gc-vid"><button class="gc-vp" onclick="GC.ytPutar(${i})"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}${v.sub || v.subTeks ? " · subtitle" : ""}</small></button>${v.bawaan ? "" : `<button class="gc-x" title="Hapus" onclick="GC.ytHapus('${esc(v.id)}')">🗑</button>`}</div>`).join("");
     el.innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>YouTube</b></div>
@@ -119,7 +129,7 @@ const GC = window.GC = {
       ${isi || `<div class="gc-msg">🎬 Belum ada video untuk ${bidang.toUpperCase()}.<br>Tambahkan video pertamamu di bawah.</div>`}
       <div class="gc-btns"><button class="btn" onclick="GC.ytForm()">➕ Tambah video</button></div></div>`;
   },
-  ytPutar(i) { const y = GC._yt; if (y) y.M.putar(root(), y.daftar[i], () => GC.yt(y.bidang)); },
+  ytPutar(i) { const y = GC._yt; musik().then(M => M && M.berhenti()); if (y) y.M.putar(root(), y.daftar[i], () => GC.yt(y.bidang)); },
   ytHapus(id) { const y = GC._yt; if (y && confirm("Hapus video ini dari daftarmu?")) { y.M.hapusSaya(id); GC.yt(y.bidang); } },
   ytForm() {
     const y = GC._yt; if (!y) return;
@@ -146,7 +156,7 @@ const GC = window.GC = {
 /* alat untuk game-lain.js */
 const SALAH = () => KEY() + ":salah";
 const C = {
-  optMini, qt, qtbar, rb: (k, n) => ({ html: rbStr(k, n || KANA.get(k)) }), rbStr: (k, n) => rbStr(k, n || KANA.get(k)), furi: () => OPT.furi, arti: () => OPT.arti, subArti: (t) => OPT.arti ? t : "", G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => lvl,
+  wk: mWaktu, optMini, qt, qtbar, rb: (k, n) => ({ html: rbStr(k, n || KANA.get(k)) }), rbStr: (k, n) => rbStr(k, n || KANA.get(k)), furi: () => OPT.furi, arti: () => OPT.arti, subArti: (t) => OPT.arti ? t : "", G: () => G, root, alive: () => alive(), stop: () => stop(), shuffle, opsi, layarSoal, selesai, lvl: () => lvl,
   catat(w) { const l = LS.get(SALAH(), []).filter(x => x.kata !== w.kata); l.unshift({ kata: w.kata, kana: w.kana, arti: w.arti }); LS.set(SALAH(), l.slice(0, 60)); },
   lupakan(w) { LS.set(SALAH(), LS.get(SALAH(), []).filter(x => x.kata !== w.kata)); },
   salahList: () => LS.get(SALAH(), []),
@@ -162,6 +172,8 @@ function qtbar() {
 }
 function qt(detik, habis) {
   if (!G) return; clearTimeout(G.qtimer);
+  const m = WK[OPT.waktu]; if (!m) { G.qdl = 0; const b0 = root() && root().querySelector(".gc-qt"); if (b0) b0.remove(); return; }   // tanpa batas waktu
+  detik = Math.max(4, Math.round(detik * m));
   G.qtot = detik * 1000; G.qdl = Date.now() + G.qtot; qtbar();
   const g = G; G.qtimer = setTimeout(() => { if (G === g && root()) habis(); }, G.qtot);
 }
@@ -181,6 +193,7 @@ function layarSoal(judul, kepala, soal, sub, pilihan) {
 }
 async function selesai(judul, skor, ringkas) {
   if (G) clearTimeout(G.qtimer);
+  musik("ruanggame");
   const baru = simpanBest(G.id, skor);
   const h = await hadiah(skor);
   const id = G.id;
@@ -194,7 +207,7 @@ async function selesai(judul, skor, ringkas) {
 
 /* ============================== 1. Kilat Arti ============================== */
 function mulaiKilat() {
-  G.sisa = 60; let soal = null;
+  G.sisa = Math.round(60 * mWaktu()); let soal = null;
   const next = () => {
     const w = G.v[Math.floor(Math.random() * G.v.length)];
     const o = opsi(w.arti, G.v, x => x.arti);
@@ -222,7 +235,7 @@ function mulaiKilat() {
 function mulaiKartu() {
   const pasang = shuffle(G.v).slice(0, 6);
   const kartu = shuffle(pasang.flatMap((w, n) => [{ n, t: w.kata, h: rbStr(w.kata, w.kana), jp: true }, { n, t: w.arti.length > 22 ? w.arti.slice(0, 20) + "…" : w.arti }]));
-  Object.assign(G, { kartu, buka: [], cocok: 0, langkah: 0, kunci: false, t0: Date.now(), sisa: 90 });
+  Object.assign(G, { kartu, buka: [], cocok: 0, langkah: 0, kunci: false, t0: Date.now(), sisa: Math.round(90 * mWaktu()) });
   G.timer = setInterval(() => {
     if (!alive()) return stop();
     G.sisa--; const t = document.getElementById("gc-t"); if (t) t.textContent = "⏱ " + G.sisa;

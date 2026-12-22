@@ -3,6 +3,7 @@
  * Autoplay diblokir browser sampai ada ketukan pertama, jadi musik menunggu gestur lalu mulai sendiri. */
 const KUNCI = "shirose-musik";
 export const GAYA = [
+  { id: "otomatis", nama: "Lagu Kerajaan (otomatis)", ket: "Tema Kerajaan & Desa yang digubah" },
   { id: "seruling", nama: "Seruling Sakura", ket: "Seruling pelan, damai" },
   { id: "koto", nama: "Koto Senja", ket: "Petikan koto yang mengalir" },
   { id: "hujan", nama: "Hujan di Kedai Teh", ket: "Hujan lembut dan lonceng" },
@@ -10,7 +11,7 @@ export const GAYA = [
   { id: "matsuri", nama: "Festival Senja", ket: "Shamisen ringan, riang" },
 ];
 const PRIORITAS = { yo: [0, 2, 5, 7, 9], miyako: [0, 1, 5, 7, 8] };
-const baca = () => { try { return { aktif: true, vol: 0.5, gaya: "seruling", ...JSON.parse(localStorage.getItem(KUNCI) || "{}") }; } catch (e) { return { aktif: true, vol: 0.5, gaya: "seruling" }; } };
+const baca = () => { let s = {}; try { s = JSON.parse(localStorage.getItem(KUNCI) || "{}"); } catch (e) {} return { aktif: true, vol: 0.5, ...s, gaya: s.v === 2 && s.gaya ? s.gaya : "otomatis", v: 2 }; };
 let P = baca(), ctx = null, master = null, mode = null, timer = null, nextT = 0, bar = 0, noiseBuf = null, sumber = [];
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(P)); } catch (e) {} };
 const frek = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -105,9 +106,100 @@ const BIRAMA = {
 };
 const BPM = { seruling: 60, koto: 78, hujan: 54, zen: 46, matsuri: 96, tempur: 164 };
 
+/* ---------- lagu bertema yang DIGUBAH (bukan acak): kerajaan, desa, ruanggame, maingame, tempur (bos) ----------
+ * Tiap lagu = progresi akor + melodi tetap per birama (16 birama, berulang). Nama nada: C4 = do tengah, # = kres, b = mol. Durasi dalam ketukan. */
+let tema = "kerajaan";
+const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const geser = (a) => (a === "#" ? 1 : a === "b" ? -1 : 0);
+const midi = (n) => { const m = /^([A-G])([#b]?)(\d)$/.exec(n); return 12 * (+m[3] + 1) + PC[m[1]] + geser(m[2]); };
+const baris = (str) => str.trim().split(/\s+/).map(x => { const [n, d] = x.split(":"); return { m: n === "r" ? null : midi(n), d: +d }; });
+const akor = (n) => { const m = /^([A-G])([#b]?)(m?)$/.exec(n), r = PC[m[1]] + geser(m[2]); return { bas: 36 + r, t: (m[3] ? [0, 3, 7] : [0, 4, 7]).map(x => 60 + r + x) }; };
+const lead = (inst, t, spb, M, v, rel = 0.92) => { let b = 0; M.forEach(x => { if (x.m != null) inst(t + b * spb, x.m, x.d * spb * rel, v); b += x.d; }); };
+function lagu(id, bpm, ch, mel, main) {
+  const C = ch.trim().split(/\s+/).map(akor), M = mel.map(baris);
+  if (C.length !== M.length) throw new Error("lagu " + id + ": akor dan melodi tidak sama panjang");
+  M.forEach((b, i) => { if (Math.abs(b.reduce((a, x) => a + x.d, 0) - 4) > 1e-6) throw new Error("lagu " + id + ": birama " + (i + 1) + " bukan 4 ketukan"); });
+  BPM[id] = bpm; BIRAMA[id] = (t, spb, n) => { const i = n % C.length; main(t, spb, i, C[i], M[i]); };
+}
+const arp = (t, spb, a, pola, v) => pola.forEach((k, q) => petik(t + q * spb * 0.5, k < 3 ? a.t[k] : a.t[k - 3] + 12, 0.7, v));
+
+/* KERAJAAN — megah tapi hangat (D mayor): seruling memimpin, koto berarpeggio, bass petik, taiko lembut */
+lagu("kerajaan", 100, "D A Bm G D A G A Bm G D A Bm G A D", [
+  "A4:1 D5:1 F#5:1 A5:1", "G5:1.5 F#5:.5 E5:2", "D5:1 F#5:1 B5:1 A5:1", "G5:2 F#5:1 E5:1",
+  "A4:1 D5:1 F#5:1 A5:1", "C#6:1.5 B5:.5 A5:2", "B5:1 A5:1 G5:1 B5:1", "A5:2 E5:1 C#5:1",
+  "D6:1.5 C#6:.5 B5:2", "B5:1.5 A5:.5 G5:2", "F#5:1 A5:1 D6:2", "C#6:1 E6:1 A5:2",
+  "D6:1 B5:1 F#5:1 B5:1", "G5:1.5 A5:.5 B5:2", "A5:1 G5:1 F#5:1 E5:1", "D5:4"],
+(t, spb, i, a, M) => {
+  pad(t, a.t, spb * 4, 0.03); petik(t, a.bas, spb * 2, 0.17); petik(t + spb * 2, a.bas + 7, spb * 2, 0.12);
+  arp(t, spb, a, [0, 1, 2, 3, 2, 1, 2, 1], 0.06);
+  lead(seruling, t, spb, M, 0.13); if (i >= 8) lead(petik, t, spb, M, 0.07);
+  if (i % 2 === 0) taiko(t, 0.14, 70); if (i % 8 === 0) lonceng(t, a.t[0] + 24, 0.05);
+});
+
+/* DESA — damai, pastoral (G mayor, 84 BPM): koto memimpin, seruling di nada panjang */
+lagu("desa", 84, "G Em C D G Em C D C G D Em C G D G", [
+  "B4:1 D5:1 G5:2", "E5:1.5 D5:.5 B4:2", "C5:1 E5:1 G5:1 E5:1", "D5:1.5 E5:.5 F#5:2",
+  "G5:1 B5:1 D6:2", "B5:1.5 A5:.5 G5:2", "E5:1 G5:1 C6:1 B5:1", "A5:2 F#5:1 D5:1",
+  "C6:1.5 B5:.5 G5:2", "B5:1 D6:1 B5:1 G5:1", "A5:1.5 F#5:.5 D5:2", "G5:1 B5:1 E6:2",
+  "C6:1 B5:1 A5:1 G5:1", "G5:1 B5:1 D6:1 B5:1", "A5:2 F#5:1 A5:1", "G5:3 r:1"],
+(t, spb, i, a, M) => {
+  pad(t, a.t, spb * 4, 0.028); petik(t, a.bas + 12, spb * 2, 0.1); petik(t + spb * 2, a.bas + 19, spb * 2, 0.07);
+  arp(t, spb, a, [0, 2, 1, 2, 0, 2, 1, 2], 0.045);
+  lead(petik, t, spb, M, 0.14, 1.15); let b = 0; M.forEach(x => { if (x.m != null && x.d >= 2) seruling(t + b * spb, x.m, x.d * spb * 0.9, 0.08); b += x.d; });
+  if (i % 4 === 0) lonceng(t, a.t[0] + 24, 0.04);
+});
+
+/* RUANG GAME — riang, melompat (C mayor, 112 BPM): shamisen, bass bergoyang, taiko ringan */
+lagu("ruanggame", 112, "C G Am F C G F G Am F C G Am F G C", [
+  "E5:.5 G5:.5 C6:1 G5:.5 E5:.5 G5:1", "D6:1 B5:.5 G5:.5 B5:1 D6:1", "C6:1 A5:.5 E5:.5 A5:1 C6:1", "A5:1 F5:.5 A5:.5 C6:1 A5:1",
+  "E5:.5 G5:.5 C6:1 E6:1 D6:.5 C6:.5", "B5:1 D6:1 G5:1 B5:1", "A5:1 C6:1 F6:1 E6:1", "D6:2 B5:1 G5:1",
+  "E6:1 D6:.5 C6:.5 A5:1 C6:1", "C6:1 A5:.5 F5:.5 A5:1 C6:1", "E6:1.5 D6:.5 C6:1 G5:1", "D6:1 B5:1 D6:2",
+  "A5:.5 C6:.5 E6:1 C6:.5 A5:.5 C6:1", "A5:.5 C6:.5 F6:1 C6:1 A5:1", "B5:1 D6:1 G6:1 D6:1", "C6:3 r:1"],
+(t, spb, i, a, M) => {
+  lead(shami, t, spb, M, 0.19, 0.85);
+  [0, 1.5, 2, 3.5].forEach(p => petik(t + p * spb, a.bas + 12, 0.35, 0.22));
+  [1.5, 3.5].forEach(p => a.t.forEach(x => petik(t + p * spb, x, 0.25, 0.06)));
+  taiko(t, 0.16, 85); taiko(t + spb * 2, 0.1, 85);
+  for (let q = 1; q < 8; q += 2) derau(t + q * spb * 0.5, 0.03, 0.045, 7000, "highpass");
+  if (i % 4 === 0) lonceng(t, a.t[0] + 24, 0.04);
+});
+
+/* MAIN GAME — fokus dan berpacu waktu (A minor, 124 BPM): bass 8-an berdenyut, melodi pendek, tik-tak hi-hat */
+lagu("maingame", 124, "Am F C G Am F G E Dm G C Am Dm G E E", [
+  "A4:.5 C5:.5 E5:1 C5:.5 E5:.5 A5:1", "A4:.5 C5:.5 F5:1 E5:.5 C5:.5 A4:1", "G4:.5 C5:.5 E5:1 G5:1 E5:1", "B4:1 D5:1 G5:1 D5:1",
+  "A4:.5 C5:.5 E5:1 A5:1 G5:.5 E5:.5", "F5:1 E5:.5 C5:.5 A4:1 C5:1", "D5:1 G5:1 B5:1 G5:1", "B4:1 G#4:1 B4:1 E5:1",
+  "D5:.5 F5:.5 A5:1 F5:.5 A5:.5 D6:1", "D5:.5 G5:.5 B5:1 G5:.5 B5:.5 D6:1", "E5:.5 G5:.5 C6:1 G5:.5 E5:.5 C5:1", "C5:.5 E5:.5 A5:1 E5:.5 C5:.5 A4:1",
+  "F5:1 A5:1 D6:1 A5:1", "G5:1 B5:1 D6:1 B5:1", "G#5:1 B5:1 E6:1 B5:1", "E6:2 B5:1 G#5:1"],
+(t, spb, i, a, M) => {
+  const q = spb / 2;
+  for (let k = 0; k < 8; k++) shami(t + k * q, a.bas + (k % 2 ? 24 : 12), q * 0.8, k % 2 ? 0.1 : 0.17);
+  lead(shami, t, spb, M, 0.16, 0.9);
+  taiko(t, 0.2, 85); taiko(t + spb * 2, 0.14, 85); derau(t + spb, 0.06, 0.07, 1800); derau(t + spb * 3, 0.06, 0.07, 1800);
+  for (let k = 0; k < 8; k++) derau(t + k * q, 0.025, k % 2 ? 0.035 : 0.05, 8000, "highpass");
+  if (i % 8 === 0) lonceng(t, a.t[0] + 24, 0.04);
+});
+
+/* TEMPUR (bos) — gelap, cepat, menekan (D minor, 168 BPM): bass menggedor, taiko berat, riff shamisen, seruling tajam menyusul */
+lagu("tempur", 168, "Dm Dm Bb C Dm Bb A A Gm Gm F C Dm Bb A A", [
+  "D5:.5 D5:.5 F5:.5 D5:.5 A5:1 G5:.5 F5:.5", "F5:.5 F5:.5 A5:.5 F5:.5 D6:1 C6:.5 A5:.5", "F5:.5 F5:.5 A5:.5 F5:.5 Bb5:1 A5:.5 F5:.5", "G5:.5 G5:.5 C6:.5 G5:.5 E6:1 D6:.5 C6:.5",
+  "D6:1 A5:.5 D6:.5 F6:1 E6:.5 D6:.5", "D6:1 Bb5:.5 D6:.5 F6:1 D6:1", "C#6:.5 E6:.5 A6:1 G6:.5 E6:.5 C#6:1", "A5:.5 C#6:.5 E6:.5 C#6:.5 A5:2",
+  "G5:.5 G5:.5 Bb5:.5 G5:.5 D6:1 C6:.5 Bb5:.5", "Bb5:.5 Bb5:.5 D6:.5 Bb5:.5 G6:1 F6:.5 D6:.5", "A5:.5 A5:.5 C6:.5 A5:.5 F6:1 E6:.5 C6:.5", "G5:.5 G5:.5 C6:.5 G5:.5 E6:1 G6:.5 E6:.5",
+  "F6:1 D6:.5 A5:.5 D6:1 F6:1", "D6:.5 F6:.5 Bb6:1 A6:.5 F6:.5 D6:1", "E6:1 C#6:.5 A5:.5 E6:1 A6:1", "A5:.5 C#6:.5 E6:.5 A6:.5 E6:1 C#6:1"],
+(t, spb, i, a, M) => {
+  const q = spb / 2, s = spb / 4;
+  for (let k = 0; k < 8; k++) shami(t + k * q, a.bas + 12 + (k % 4 === 3 ? 7 : 0), q * 0.8, k % 2 ? 0.1 : 0.17);
+  pad(t, a.t.map(x => x - 12), spb * 4, 0.035);
+  lead(shami, t, spb, M, 0.15, 0.9); if (i >= 4) lead(seruling, t, spb, M, 0.09);
+  taiko(t, 0.75, 70); taiko(t + spb * 2, 0.55, 75); taiko(t + spb * 3.5, 0.26, 100);
+  derau(t + spb, 0.12, 0.22, 1700); derau(t + spb * 3, 0.12, 0.22, 1700);
+  for (let k = 1; k < 16; k += 2) derau(t + k * s, 0.03, 0.04, 7500, "highpass");
+  if (i % 8 === 0) lonceng(t, a.t[0] + 24, 0.09);
+  if (i % 8 === 7) for (let k = 0; k < 8; k++) taiko(t + spb * 3 + k * spb * 0.125, 0.2 + k * 0.06, 110);
+});
+
 function tick() {
   if (!ctx || !mode) return;
-  const id = mode === "tempur" || mode === "laut" ? mode : P.gaya, spb = 60 / BPM[id];
+  const id = mode === "lobi" ? (P.gaya === "otomatis" ? tema : P.gaya) : mode, spb = 60 / BPM[id];
   while (nextT < ctx.currentTime + 0.4) { try { BIRAMA[id](nextT, spb, bar++); } catch (e) { console.warn("musik", id, e); } nextT += spb * 4; }
 }
 function jalan(m) {
@@ -124,17 +216,17 @@ export function berhenti(cepat) {
 }
 const buka = () => { if (mode && ctx && ctx.state !== "running") ctx.resume().then(() => { if (mode) { const m = mode; mode = null; jalan(m); } }).catch(() => {}); };
 if (typeof window !== "undefined") ["pointerdown", "keydown", "touchend"].forEach(e => window.addEventListener(e, buka, { passive: true }));
-export const lobi = () => { mode = "lobi"; jalan("lobi"); };
+export const lobi = (t) => { if (t && t !== tema) { tema = t; if (timer && P.gaya === "otomatis") berhenti(true); } mode = "lobi"; jalan("lobi"); };
 export const tempur = () => jalan("tempur");
 export const Musik = {
-  lobi, tempur, berhenti, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
-  setGaya(id) { if (!BIRAMA[id] || id === "tempur") return; P.gaya = id; simpan(); if (mode === "lobi") { mode = null; jalan("lobi"); } },
+  lobi, tempur, berhenti, tema: (id) => { if (BIRAMA[id]) jalan(id); }, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
+  setGaya(id) { if ((!BIRAMA[id] && id !== "otomatis") || ["tempur", "kerajaan", "desa", "ruanggame", "maingame"].includes(id)) return; P.gaya = id; simpan(); if (mode === "lobi") { mode = null; jalan("lobi"); } },
   setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); },
   setVol(v) { P.vol = Math.max(0, Math.min(1, v)); simpan(); if (master && P.aktif) master.gain.linearRampToValueAtTime(P.vol, ctx.currentTime + 0.1); },
 };
 if (typeof window !== "undefined") window.Musik = Musik;
 // pindah ke halaman selain Dunia/duel → musik berhenti
-if (typeof window !== "undefined") window.addEventListener("hashchange", () => { if (!/^#(dunia|duel)/.test(location.hash)) berhenti(); });
+if (typeof window !== "undefined") window.addEventListener("hashchange", () => { if (!/^#(dunia|duel|game)/.test(location.hash)) berhenti(); });
 
 /* ---------- suasana laut (pelabuhan & pulau): tanpa lagu, hanya ombak dan burung camar ---------- */
 function ombak(t, dur, v) {

@@ -79,3 +79,5 @@
 .gc-om{display:inline-flex;gap:4px;margin-left:8px}
 .gc-om button{min-width:30px;height:26px;padding:0 6px;border-radius:8px;border:1px solid var(--border);background:var(--navy);color:var(--gray);font-size:.72rem;font-weight:800;cursor:pointer}
 .gc-om button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.gc-wk{margin:-6px 0 14px;align-items:center}.gc-wk small{flex:none;width:100%;text-align:center;color:var(--gray);font-weight:700;margin-bottom:4px}

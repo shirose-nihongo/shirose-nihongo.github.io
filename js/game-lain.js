@@ -211,11 +211,11 @@ export const rain = (C) => {
     if (!C.alive()) return C.stop();
     const area = document.getElementById("gc-rain"); if (!area) return;
     G.tSpawn -= 50; if (G.tSpawn <= 0 && G.item.length < 5) {
-      G.tSpawn = Math.max(1500, 3200 - G.benar * 60);
+      G.tSpawn = Math.max(1500, 3200 - G.benar * 60) * C.wk();
       const w = rand(G.v), el = document.createElement("div"); el.className = "gc-jatuh jp"; el.innerHTML = C.rbStr(w.kata, w.kana); el.style.left = (6 + Math.random() * 68) + "%";
       area.appendChild(el); G.item.push({ id: ++G.seq, w, y: -8, el });
     }
-    const v = (.5 + Math.min(G.benar, 30) * .02) * 1;   // % per tick
+    const v = (.5 + Math.min(G.benar, 30) * .02) / C.wk();   // % per tick
     for (const it of [...G.item]) {
       it.y += v; it.el.style.top = it.y + "%";
       if (it.y >= 92) { it.el.remove(); G.item = G.item.filter(x => x !== it); G.nyawa--; G.combo = 0; C.catat(it.w); rendah = null; hud(); if (G.nyawa <= 0) return fin(); }
@@ -227,7 +227,7 @@ export const rain = (C) => {
 
 /* ---------- Shiritori ---------- */
 export const shiritori = async (C) => {
-  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222m");
+  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222n");
   G.S = m.mulaiShiri(C.lvl()); G.pesan = "";
   const gambar = () => {
     const S = G.S;

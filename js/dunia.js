@@ -5,17 +5,17 @@
  * Route    : #dunia
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261222m";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261222m";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261222m";
+import { Musik, GAYA } from "./musik.js?v=20261222n";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261222n";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261222n";
 /* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
 const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
   const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261222m" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
+  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261222n" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
 }).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261222m";
-import { pasangKaki } from "./kaki.js?v=20261222m";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261222m";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261222n";
+import { pasangKaki } from "./kaki.js?v=20261222n";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261222n";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -210,6 +210,7 @@ function masukScene(id, dariId) {
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
+  document.querySelectorAll("#dn-stage .dn-ni svg").forEach(s => { try { s.pauseAnimations(); } catch (e) {} });   // animasi SMIL aksesori NPC dihentikan: tiap frame mengubah atribut SVG dan membuat jalan tersendat
   const jalanKe = (x, y) => {
     const pintu = sc.titik.find(t => jarak(sc, t.x - x, t.y - y) < 2.6);   // ketuk dekat pintu = jalan ke pintunya
     const tuju = pintu ? { x: pintu.x, y: pintu.y } : { x: Math.max(2, Math.min(98, x)), y: Math.max(4, Math.min(98, y)) };
@@ -231,7 +232,7 @@ function masukScene(id, dariId) {
   };
   mini.onclick = (e) => { if (e.target === mini) mini.classList.remove("buka"); };
   ukur();
-  if (id === "pelabuhan" || id.startsWith("pulau")) Musik.laut(); else Musik.lobi();
+  if (id === "pelabuhan" || id.startsWith("pulau")) Musik.laut(); else Musik.lobi(id.startsWith("desa") ? "desa" : "kerajaan");
   // layar "Memuat…" sampai gambar peta selesai dimuat, supaya tidak ada kilatan kosong saat pindah dunia
   const kj = KANJI[id] || (id.startsWith("pulau") ? "島" : "世");
   const tut = document.createElement("div"); tut.className = "dn-muat";
@@ -265,20 +266,22 @@ function ukur() {
 
 function tampil(ukurUlang) {
   const me = document.getElementById("dn-me"); if (!me) return;
-  me.style.left = W.pos.x + "%"; me.style.top = W.pos.y + "%"; me.style.zIndex = Math.round(W.pos.y * 10) + 1;
+  me.style.left = W.pos.x + "%"; me.style.top = W.pos.y + "%"; const zz = Math.round(W.pos.y * 10) + 1; if (me._z !== zz) { me._z = zz; me.style.zIndex = zz; }
   letakNm("dn-me", W.pos.x, W.pos.y, ukurUlang);
   const md = document.getElementById("dn-mini-me"); if (md) { md.style.left = W.pos.x + "%"; md.style.top = W.pos.y + "%"; }
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage");
   if (!v || !st) return;
   const geser = (c, s, vs) => s <= vs ? (vs - s) / 2 : -Math.max(0, Math.min(s - vs, c - vs / 2));
   const d = W.d || (W.d = { sw: st.offsetWidth, sh: st.offsetHeight, vw: v.clientWidth, vh: v.clientHeight });
-  st.style.transform = `translate(${geser(W.pos.x / 100 * d.sw, d.sw, d.vw)}px,${geser(W.pos.y / 100 * d.sh, d.sh, d.vh)}px)`;
+  const tx = geser(W.pos.x / 100 * d.sw, d.sw, d.vw), ty = geser(W.pos.y / 100 * d.sh, d.sh, d.vh); W.cam = { tx, ty };
+  st.style.transform = `translate(${tx}px,${ty}px)`;
 }
 
 /* Warga berkeliaran: tiap warga memilih titik acak yang bisa dilewati, berjalan memutar rintangan, berhenti sebentar, lalu ulang. */
 function gerakWarga(dt) {
   const st = document.getElementById("dn-stage"); if (!st || !W.warga || W.dialog) return;
-  const kx = 100 / W.d.sw, ky = 100 / W.d.sh;
+  const kx = 100 / W.d.sw, ky = 100 / W.d.sh, cam = W.cam, d = W.d, mx = d.vw * .2, my = d.vh * .2;
+  const lihat = (x, y) => { if (!cam) return true; const px = x / 100 * d.sw + cam.tx, py = y / 100 * d.sh + cam.ty; return px > -mx && px < d.vw + mx && py > -my - 60 && py < d.vh + my + 100; };
   W.warga.forEach((w, i) => {
     const el = document.getElementById("dn-w" + i); if (!el) return;
     if (!w.jalur) {
@@ -290,7 +293,8 @@ function gerakWarga(dt) {
     if (d < .9) { w.jalur.shift(); if (!w.jalur.length) w.jalur = null; return; }
     const px = vx / kx, py = vy / ky, n = Math.hypot(px, py);   // arah dihitung dalam piksel agar lurus menuju titik (persen x ≠ persen y)
     w.x += px / n * w.kec * kx * dt; w.y += py / n * w.kec * ky * dt;
-    el.style.left = w.x + "%"; el.style.top = w.y + "%"; el.style.zIndex = Math.round(w.y * 10);
+    if (!lihat(w.x, w.y)) return;   // di luar layar: tidak perlu menggambar
+    el.style.left = w.x + "%"; el.style.top = w.y + "%"; const zz = Math.round(w.y * 10); if (w._z !== zz) { w._z = zz; el.style.zIndex = zz; }
     letakNm("dn-w" + i, w.x, w.y);
     if (!w.kaki) { w.kaki = 1; pasangKaki(el); }   // animasi kaki baru dipasang saat warga mulai jalan (hemat render)
     el.classList.add("jalan"); el.classList.toggle("flip", vx < 0);
