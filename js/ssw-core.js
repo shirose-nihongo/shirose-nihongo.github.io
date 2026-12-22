@@ -1,4 +1,4 @@
-import * as FSRS from "./fsrs.js?v=20261222r";
+import * as FSRS from "./fsrs.js?v=20261222s";
 /* =====================================================================
  * SSW (特定技能) — CORE: data, progres, spaced repetition (SM-2), util.
  * Tanpa UI. Dipakai oleh js/ssw.js.
@@ -207,6 +207,17 @@ export function sswAllowed(slug) {
   let r = cek(slug);
   if (r === undefined) { const _b = DEFAULT_BIDANG.find(b => b.slug === slug) || {}, ind = _b.induk || _b.aksesDari; if (ind) r = cek(ind); }
   return typeof r === "boolean" ? r : (slug === BIDANG_BAWAAN_BUKA);
+}
+/** Penjelasan singkat kenapa bidang terkunci untuk akun ini (dipakai di halaman terkunci supaya siswa & guru tahu harus mengubah apa). */
+export function sswAlasan(slug) {
+  let d = null; try { d = FB && FB.getSiswaDoc && FB.getSiswaDoc(); } catch (e) {}
+  if (!d) return "Kamu belum masuk dengan akun siswa, atau data akunmu belum termuat. Coba masuk ulang.";
+  if (d.aksesSsw === false) return "Paket akunmu belum termasuk SSW (aksesSsw dimatikan), jadi semua bidang SSW terkunci, termasuk Building Cleaning. Guru perlu menambahkan paket SSW.";
+  const a = d.aksesSswBidang ? d.aksesSswBidang[slug] : undefined;
+  if (a === false) return "Guru menutup bidang ini khusus untuk akunmu.";
+  const k = _kelasAkses && _kelasAkses.uid === uidNow() ? _kelasAkses.map[slug] : undefined;
+  if (k === false) return "Guru menutup bidang ini untuk kelasmu (" + (d.kelas || "-") + ").";
+  return "Belum ada izin untuk bidang ini. Bawaannya hanya Building Cleaning yang terbuka; bidang lain dibuka guru per akun atau per kelas.";
 }
 /* ---- Akses turunan untuk menu Kaiwa / SSW / Mensetsu (tanpa field baru, kecuali override opsional aksesKaiwa) ----
  *  - Kaiwa UMUM    : dibuka oleh langganan JLPT (salah satu N5–N1) ATAU JFT (salah satu level). Guru bisa menimpa lewat siswa.aksesKaiwa (true/false).
