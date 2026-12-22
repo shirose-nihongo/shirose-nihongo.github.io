@@ -20,7 +20,7 @@ const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 let lvl = LS.get("shirose-game-lv", "n5");
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222h";
+import * as LAIN from "./game-lain.js?v=20261222i";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -99,17 +99,35 @@ const GC = window.GC = {
   jawab(i) { G && G.jawab && G.jawab(i); },
   flip(i) { G && G.flip && G.flip(i); },
   aksi(n, i) { G && G.aksi && G.aksi(n, i); },
-  /* wadah YouTube: daftar video per bidang (data/youtube.json). Subtitle yang bisa diketuk menyusul. */
+  /* YouTube belajar: daftar video per bidang + subtitle yang bisa diketuk (js/youtube-belajar.js) */
   async yt(bidang = "jlpt") {
     const el = root(); if (!el) return;
-    let d = {}; try { d = await (await fetch("./data/youtube.json")).json(); } catch (e) {}
+    const M = await import("./youtube-belajar.js?v=20261222i"); GC._yt = { M, bidang, daftar: await M.daftar(bidang) };
     const tab = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
-    const isi = (d[bidang] || []).map(v => `<a class="gc-vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}</small></a>`).join("");
+    const isi = GC._yt.daftar.map((v, i) => `<div class="gc-vid"><button class="gc-vp" onclick="GC.ytPutar(${i})"><span>▶️</span><b>${esc(v.judul)}</b><small>${esc((v.level || "").toUpperCase())}${v.sub || v.subTeks ? " · subtitle" : ""}</small></button>${v.bawaan ? "" : `<button class="gc-x" title="Hapus" onclick="GC.ytHapus('${esc(v.id)}')">🗑</button>`}</div>`).join("");
     el.innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.hub()">✕</button><b>YouTube</b></div>
       <div class="gc-lv" style="margin-top:12px">${tab.map(([k, n]) => `<button class="${k === bidang ? "on" : ""}" onclick="GC.yt('${k}')">${n}</button>`).join("")}</div>
-      ${isi || `<div class="gc-msg">🎬 Belum ada video untuk ${bidang.toUpperCase()}.<br>Wadahnya sudah siap, videonya segera diisi.</div>`}</div>`;
+      ${isi || `<div class="gc-msg">🎬 Belum ada video untuk ${bidang.toUpperCase()}.<br>Tambahkan video pertamamu di bawah.</div>`}
+      <div class="gc-btns"><button class="btn" onclick="GC.ytForm()">➕ Tambah video</button></div></div>`;
   },
-  skor(id) {   // skor terbaik per level untuk game ini
+  ytPutar(i) { const y = GC._yt; if (y) y.M.putar(root(), y.daftar[i], () => GC.yt(y.bidang)); },
+  ytHapus(id) { const y = GC._yt; if (y && confirm("Hapus video ini dari daftarmu?")) { y.M.hapusSaya(id); GC.yt(y.bidang); } },
+  ytForm() {
+    const y = GC._yt; if (!y) return;
+    root().innerHTML = `<div class="gc-play"><div class="gc-bar"><button class="gc-x" onclick="GC.yt('${y.bidang}')">✕</button><b>Tambah video (${y.bidang.toUpperCase()})</b></div>
+      <div class="yt-form"><label>Link YouTube<input id="yt-u" placeholder="https://www.youtube.com/watch?v=..."></label>
+      <label>Judul<input id="yt-j" placeholder="mis. Percakapan di restoran"></label>
+      <label>Level (opsional)<input id="yt-l" placeholder="n5 / n4 / ..."></label>
+      <label>Subtitle Jepang<textarea id="yt-s" rows="8" placeholder="Tempel SRT, atau tulis per baris:&#10;0:05 いらっしゃいませ | Selamat datang&#10;0:08 二人です | Berdua"></textarea></label>
+      <div id="yt-e" class="gc-salah"></div><div class="gc-btns"><button class="btn" onclick="GC.ytSimpan()">Simpan</button></div></div></div>`;
+  },
+  ytSimpan() {
+    const y = GC._yt, g = (id) => document.getElementById(id).value.trim(), e = document.getElementById("yt-e");
+    const id = y.M.ambilId(g("yt-u")); if (!id) { e.textContent = "Link YouTube tidak dikenali."; return; }
+    if (!g("yt-j")) { e.textContent = "Isi judulnya dulu."; return; }
+    y.M.simpanSaya({ id, judul: g("yt-j"), level: g("yt-l").toLowerCase(), bidang: y.bidang, subTeks: g("yt-s") });
+    GC.yt(y.bidang);
+  },  skor(id) {   // skor terbaik per level untuk game ini
     const g = GAMES[id], d = LS.get(KEY(), {});
     document.getElementById("gc-pop")?.remove();
     const baris = LV.map(l => `<div class="gc-pr"><b>${l.toUpperCase()}</b><span>${d[id + ":" + l] || 0}</span></div>`).join("");
