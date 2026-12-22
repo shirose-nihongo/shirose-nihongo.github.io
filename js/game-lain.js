@@ -139,14 +139,15 @@ function potong(s) {   // kalimat → potongan (setelah partikel / koma)
   const out = []; let cur = "";
   [...s.replace(/[。！？!?]$/, "")].forEach((c, i, a) => {
     cur += c;
-    if (c === "、" || (PART.includes(c) && cur.length >= 2 && i < a.length - 1 && !PART.includes(a[i + 1]) && !(c === "で" && "すしき".includes(a[i + 1])))) { out.push(cur); cur = ""; }
+    if ((c === "は" || c === "が") && cur.length >= 2 && i < a.length - 1 && !PART.includes(a[i + 1])) { out.push(cur.slice(0, -1), c); cur = ""; return; }   // は・が jadi kepingan sendiri, tidak menempel ke kata
+    if (c === "、" || (PART.includes(c) && cur.length >= 2 && !/^(この|その|あの|どの)$/.test(cur) && i < a.length - 1 && !PART.includes(a[i + 1]) && !(c === "で" && "すしき".includes(a[i + 1])))) { out.push(cur); cur = ""; }
   });
   if (cur) out.push(cur);
   return out;
 }
 export const susun = (C) => {
   const G = C.G(); G.no = 0; const TOT = 8;
-  const bank = G.v.map(w => ({ s: bersih(w.contoh), arti: w.arti_contoh })).filter(x => x.s.length >= 8 && x.s.length <= 30).map(x => ({ ...x, p: potong(x.s) })).filter(x => x.p.length >= 3 && x.p.length <= 6 && x.p.every(c => c.length <= 12));
+  const bank = G.v.map(w => ({ s: bersih(w.contoh), arti: w.arti_contoh })).filter(x => x.s.length >= 8 && x.s.length <= 30).map(x => ({ ...x, p: potong(x.s) })).filter(x => x.p.length >= 3 && x.p.length <= 7 && x.p.every(c => c.length <= 12));
   if (bank.length < 10) { C.root().innerHTML = `<div class="gc-msg">Kalimat contoh level ini kurang untuk game ini. Coba level lain.</div><button class="btn" onclick="GC.hub()">Kembali</button>`; return; }
   let soal = null;
   const gambar = (info) => {
@@ -214,7 +215,7 @@ export const rain = (C) => {
 
 /* ---------- Shiritori ---------- */
 export const shiritori = async (C) => {
-  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222f");
+  const G = C.G(); const m = await import("./dunia-obrol.js?v=20261222g");
   G.S = m.mulaiShiri(C.lvl()); G.pesan = "";
   const gambar = () => {
     const S = G.S;

@@ -20,7 +20,7 @@ const hari = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 let lvl = LS.get("shirose-game-lv", "n5");
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261222f";
+import * as LAIN from "./game-lain.js?v=20261222g";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -66,7 +66,7 @@ const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lv
 /* ============================== hub ============================== */
 export async function renderGameHub() {
   const kartu = Object.entries(GAMES).map(([id, g]) => `
-    <div class="gc-row" style="--w:${g.warna}">
+    <div class="gc-row">
       <button class="gc-main" onclick="GC.mulai('${id}')">
         <span class="gc-ik">${g.ikon}</span>
         <span class="gc-tx"><b>${g.judul}</b><span class="gc-jp">${g.jp}</span><span class="gc-ds">${g.desk}</span></span>
