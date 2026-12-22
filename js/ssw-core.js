@@ -1,3 +1,4 @@
+import * as FSRS from "./fsrs.js?v=20261222r";
 /* =====================================================================
  * SSW (特定技能) — CORE: data, progres, spaced repetition (SM-2), util.
  * Tanpa UI. Dipakai oleh js/ssw.js.
@@ -339,21 +340,14 @@ export function cardState(c, now = Date.now()) {
   if (c.reps >= 3 && c.iv >= 7) return "kuasa";
   return "hafal";
 }
-/** SM-2 disesuaikan dua tombol. grade: 1=belum hafal (again), 4=hafal (good). */
+/** Jadwal ulang FSRS (js/fsrs.js), dua tombol. grade: 1=belum hafal (again), 4=hafal (good). */
 export function schedule(card, grade, now = Date.now()) {
   const c = { ...newCard(), ...card };
-  c.last = now;
-  if (grade >= 3) {
-    c.ok++; c.lg = 1;
-    c.iv = c.reps === 0 ? 1 : c.reps === 1 ? 3 : Math.round(c.iv * c.ef);
-    c.reps++;
-    c.ef = Math.max(1.3, c.ef + (0.1 - (5 - grade) * (0.08 + (5 - grade) * 0.02)));
-    c.due = now + c.iv * DAY;
-  } else {
-    c.ng++; c.lapses++; c.lg = 0; c.reps = 0; c.iv = 0;
-    c.ef = Math.max(1.3, c.ef - 0.2);
-    c.due = now + 10 * MIN;   // muncul lagi di sesi yang sama / segera
-  }
+  const f = { s: c.s, d: c.d, lr: c.lr, interval: c.iv, n: c.reps, due: c.due };   // tampilan FSRS dari kartu (kartu lama dimigrasi otomatis)
+  FSRS.review(f, grade >= 3 ? 3 : 1, now);
+  c.s = f.s; c.d = f.d; c.lr = f.lr; c.last = now; c.due = f.due;
+  if (grade >= 3) { c.ok++; c.lg = 1; c.reps++; c.iv = f.interval; }
+  else { c.ng++; c.lapses++; c.lg = 0; c.reps = 0; c.iv = 0; }   // lupa: muncul lagi ±10 menit
   return c;
 }
 export function cardStats(P, vocab, now = Date.now()) {

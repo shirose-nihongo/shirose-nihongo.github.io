@@ -40,7 +40,7 @@
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
 <link rel="modulepreload" href="./js/jlpt-center.js?v=20261128d"/>
-<link rel="modulepreload" href="./js/ssw-core.js?v=20261215b"/>
+<link rel="modulepreload" href="./js/ssw-core.js?v=20261222r"/>
 <link rel="modulepreload" href="./js/deck-siswa.js?v=20261215b"/>
 <link rel="modulepreload" href="./js/login-reward.js?v=20261205b"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
@@ -1551,8 +1551,8 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
-<link rel="stylesheet" href="./css/duel.css?v=20261222q"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261222q"/>
+<link rel="stylesheet" href="./css/duel.css?v=20261222r"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261222r"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1662,7 +1662,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <script src="./js/landing-config.js?v=20261215b"></script>
 <script src="./js/demo.js?v=20261213a"></script>
 <script src="./js/membership.js?v=20261215b"></script>
-<script src="./js/mobile-bar.js?v=20261222q"></script>
+<script src="./js/mobile-bar.js?v=20261222r"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
@@ -1694,9 +1694,11 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261215b";
+import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261222r";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
+import * as FSRS from "./js/fsrs.js?v=20261222r";   // jadwal ulang flashcard
+window.FSRS = FSRS;
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261215b";
 window.bukaPelajaran = async () => { if (await bolehPelajaran()) route("pelajaran"); else toast("Menu Pelajaran tidak tersedia untuk akunmu."); };
 window.bukaHafalan = window.bukaPelajaran;
@@ -1711,15 +1713,15 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261222q").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261222r").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
-    load: () => import("./js/seputar.js?v=20261222q").then(m => m.LAINNYA_ROUTES) },
+    load: () => import("./js/seputar.js?v=20261222r").then(m => m.LAINNYA_ROUTES) },
   budaya: { names: ["budaya"],
-    load: () => import("./js/budaya.js?v=20261222q").then(m => m.BUDAYA_ROUTES) },
+    load: () => import("./js/budaya.js?v=20261222r").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261222q").then(m => m.DUNIA_ROUTES) },
+    load: () => import("./js/dunia.js?v=20261222r").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -3338,7 +3340,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261222q').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261222r').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -4813,6 +4815,7 @@ async function _renderHafalanSelectImpl(){
         </details>
       ` : `<p style="text-align:center; color:var(--gray-dim); margin:12px 0;">${cfg.tipe === "kosakata" && POS_DEF.some(d => d.k === cfg.pos) && !pool.length ? "Belum ada kosakata untuk kategori ini." : "Tidak ada kartu dengan filter ini."}</p>`}
 
+      ${hafPrefHtml()}
       <h3 style="margin:16px 0 8px;">4. Mode belajar</h3>
       <div class="haf-mode-row">
         <button class="haf-mode ${cfg.mode==='flashcard'?'on':''}" onclick="hafCfg('mode','flashcard')">
@@ -4839,7 +4842,7 @@ async function _renderHafalanSelectImpl(){
       </label>
 
       <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
-        <button class="btn gold" style="flex:1; min-width:160px;" onclick="hafStart()">▶ Mulai Hafalan (${preview.length})</button>
+        <button class="btn gold" style="flex:1; min-width:160px;" onclick="hafStart()">▶ Mulai Hafalan (<b class="haf-n" data-t="${preview.length}">${_hafJml(preview.length)}</b>)</button>
         ${state._rangkumanContext ? `<button class="btn ghost" onclick="openRangkumanManage()">🗑 Kelola kata</button>` : ""}
         <button class="btn ghost" onclick="route('home')">← Kembali</button>
       </div>
@@ -4907,8 +4910,7 @@ window.hafStart = async () => {
 
   // Shuffle + cap
   // Jumlah kartu = SEMUA item di rentang yang dipilih (1–50 → 50 kartu), tidak dipotong 20.
-  const cap = filtered.length;
-  state.hafalan_queue = filtered.sort(() => Math.random() - 0.5).slice(0, cap);
+  state.hafalan_queue = hafSusun(filtered);   // diacak / sesuai urutan, dipotong sesuai jumlah pilihan (0 = semua)
   state.hafalan_pos = 0;
   state.hafalan_score = { benar:0, salah:0 };
 
@@ -4918,6 +4920,38 @@ window.hafStart = async () => {
 /* ===== Jembatan SSW → mesin hafalan JLPT (3 mode yang sama; progres di dokumen SRS terpisah "ssw-bc") ===== */
 const _SSW_SESS = "shirose-ssw-hafsess";
 const _hafSSW = () => state.hafalan_ctx === "ssw";
+/* ===== FSRS + urutan & jumlah kartu (berlaku untuk flashcard JLPT, JFT, SSW) =====
+ * Jadwal ulang memakai FSRS (js/fsrs.js). Kartu yang dijawab "lupa" / salah muncul lagi beberapa kartu kemudian di sesi yang sama. */
+const _HAF_PREF = "shirose-haf-pref";
+window.hafPref = () => { let p = {}; try { p = JSON.parse(localStorage.getItem(_HAF_PREF) || "{}") || {}; } catch (_) {} return { urut: p.urut === "urut" ? "urut" : "acak", jml: Math.max(0, parseInt(p.jml, 10) || 0) }; };
+/* susun antrean: diacak atau sesuai urutan, lalu dipotong sesuai jumlah yang dipilih (0 = semua). semuaJumlah=true: hanya atur urutan */
+window.hafSusun = (list, hanyaUrutan) => { const p = hafPref(), a = list.slice(); if (p.urut === "acak") a.sort(() => Math.random() - 0.5); return !hanyaUrutan && p.jml > 0 ? a.slice(0, p.jml) : a; };
+const _hafJml = (t) => { const j = hafPref().jml; return j > 0 ? Math.min(j, t) : t; };
+function _hafPrefPaint(){
+  const p = hafPref(), PRE = [10, 20, 30, 50];
+  document.querySelectorAll(".haf-pref [data-u]").forEach(b => b.classList.toggle("on", b.dataset.u === p.urut));
+  document.querySelectorAll(".haf-pref [data-j]").forEach(b => b.classList.toggle("on", +b.dataset.j === p.jml));
+  document.querySelectorAll(".haf-pref .haf-jml").forEach(i => { if (document.activeElement !== i) i.value = p.jml && !PRE.includes(p.jml) ? p.jml : ""; });
+  document.querySelectorAll(".haf-n").forEach(e => { e.textContent = _hafJml(+e.dataset.t); });
+}
+window.hafPrefSet = (k, v) => { const p = hafPref(); p[k] = k === "jml" ? Math.max(0, Math.min(9999, parseInt(v, 10) || 0)) : (v === "urut" ? "urut" : "acak"); try { localStorage.setItem(_HAF_PREF, JSON.stringify(p)); } catch (_) {} _hafPrefPaint(); };
+window.hafPrefHtml = () => {
+  const p = hafPref(), PRE = [10, 20, 30, 50];
+  const u = (v, l) => `<button class="haf-chip ${p.urut === v ? "on" : ""}" data-u="${v}" onclick="hafPrefSet('urut','${v}')">${l}</button>`;
+  const j = (v, l) => `<button class="haf-chip ${p.jml === v ? "on" : ""}" data-j="${v}" onclick="hafPrefSet('jml',${v})">${l}</button>`;
+  return `<div class="haf-pref">
+    <h3 style="margin:16px 0 8px;">Urutan &amp; jumlah kartu</h3>
+    <div class="haf-chip-row">${u("acak", "🔀 Diacak")}${u("urut", "🔢 Sesuai urutan")}</div>
+    <div class="haf-chip-row" style="margin-top:8px; align-items:center;"><small style="color:var(--gray);">Jumlah kartu:</small>${PRE.map(n => j(n, n)).join("")}${j(0, "Semua")}
+      <input class="haf-jml" type="number" min="1" max="9999" inputmode="numeric" placeholder="angka" value="${p.jml && !PRE.includes(p.jml) ? p.jml : ""}" oninput="hafPrefSet('jml',this.value)" style="width:92px; padding:10px 12px; font-size:1rem; border-radius:10px; border:1px solid var(--border); background:rgba(42,50,112,.4); color:inherit;"/></div>
+    <p style="color:var(--gray-dim); font-size:12px; margin-top:8px;">🧠 Pengulangan memakai <b>FSRS</b>: kartu yang belum hafal muncul lagi beberapa kartu kemudian, dan jadwal ulangnya menyesuaikan daya ingatmu. Berlaku baik diacak maupun berurutan.</p>
+  </div>`;
+};
+function _hafUlangi(it){   // kartu yang lupa / salah diselipkan lagi 3–4 kartu kemudian (maks 3 kali per sesi)
+  const q = state.hafalan_queue; if (!q || !it) return;
+  it._re = (it._re || 0) + 1; if (it._re > 3) return;
+  q.splice(Math.min(q.length, (state.hafalan_pos || 0) + 4 + Math.floor(Math.random() * 2)), 0, it);
+}
 /* Arah hafalan (JLPT, JFT, SSW): jp2id = Jepang → Indonesia (default), id2jp = Indonesia → Jepang. Disimpan di perangkat. */
 const _hafDir = () => { try { return localStorage.getItem("shirose-haf-dir") === "id2jp" ? "id2jp" : "jp2id"; } catch (_) { return "jp2id"; } };
 window.hafSetDir = (d) => { try { localStorage.setItem("shirose-haf-dir", d === "id2jp" ? "id2jp" : "jp2id"); } catch (_) {} state.hafalan = state.hafalan || {}; state.hafalan.dir = _hafDir(); document.querySelectorAll("[data-hafdir]").forEach(b => b.classList.toggle("on", b.dataset.hafdir === _hafDir())); };
@@ -5014,7 +5048,7 @@ window.sswHafalStart = async ({ items, mode, back, dir }) => {
   await _loadSrs();
   if (dir === "id2jp") { try { localStorage.setItem("shirose-haf-dir", "id2jp"); } catch (_) {} }
   state.hafalan = { tipe: "ssw", mode: mode || "flashcard", dir: _hafDir(), range: "all", filter: "all" };
-  state.hafalan_queue = items.slice().sort(() => Math.random() - 0.5);
+  state.hafalan_queue = hafSusun(items);
   state.hafalan_pos = 0; state.hafalan_score = { benar: 0, salah: 0 };
   _sswSaveSess();
   route("hafalan/go");
@@ -5055,6 +5089,7 @@ window.jftHafalMenu = async (D) => {
     </div>
     ${pool.length ? `<details class="status-preview"><summary><b>Lihat daftar kartu (${pool.length})</b> · klik untuk buka/tutup</summary><div class="status-list">${pool.slice(0, 300).map((p, i) => { const k = _cardStatus(st(p));
       return `<div class="status-item" style="background:${k.bg}; border-color:${k.color}44;"><span class="no-badge">${i + 1}</span><div class="status-jp">${p.front}</div><div class="status-mean">${p.back}</div></div>`; }).join("")}</div></details>` : `<p style="text-align:center; color:var(--gray-dim); margin:12px 0;">Tidak ada kartu dengan filter ini.</p>`}
+    ${hafPrefHtml()}
     <h3 style="margin:16px 0 8px;">3. Mode belajar</h3>
     <div class="haf-mode-row">${modeBtn("flashcard","🃏","Flashcard","Lihat kartu, tandai hafal")}${modeBtn("matching","🔗","Matching","Pasangkan kata & arti")}${modeBtn("multiple","✅","Pilihan Ganda","Pilih arti yang benar")}</div>
     <h3 style="margin:16px 0 8px;">4. Arah kartu</h3>
@@ -5068,7 +5103,7 @@ window.jftHafalMenu = async (D) => {
       <span>🔊 Auto-play pelafalan Jepang setelah tiap kartu</span>
     </label>
     <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
-      <button class="btn gold" style="flex:1; min-width:160px;" onclick="jftHafStart()">▶ Mulai Hafalan (${pool.length})</button>
+      <button class="btn gold" style="flex:1; min-width:160px;" onclick="jftHafStart()">▶ Mulai Hafalan (<b class="haf-n" data-t="${pool.length}">${_hafJml(pool.length)}</b>)</button>
       <button class="btn ghost" onclick="route('${D.back}')">← Kembali</button>
     </div></div>`;
 };
@@ -5112,7 +5147,7 @@ window.silabusHafalan = (kartu, mode, info) => {
   state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus"; _silMark("sylabus");
   state._silabusLangkah = { ...info, mode, kartu };
   state.hafalan = { tipe: q[0].tipe === "bunpou" ? "kosakata" : q[0].tipe, mode, dir: _hafDir(), range: "all", filter: "all", pos: "all" };
-  state.hafalan_queue = q.slice().sort(() => Math.random() - 0.5);
+  state.hafalan_queue = hafSusun(q, true);   // target harian: semua kartu tetap dipakai, hanya urutan yang diatur
   state.hafalan_pos = 0;
   state.hafalan_score = { benar: 0, salah: 0 };
   _loadSrs().finally(() => route("hafalan/go"));
@@ -5167,8 +5202,9 @@ window.silabusHafalanMenuHtml = async (data) => {
         <input type="checkbox" ${isAutoPlayAudio()?'checked':''} onchange="setAutoPlayAudio(this.checked)" style="width:20px; height:20px;"/>
         <span>🔊 Auto-play pelafalan Jepang setelah tiap kartu</span>
       </label>
+      ${hafPrefHtml()}
       <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
-        <button class="btn gold" style="flex:1; min-width:160px;" onclick="silHafStart()">▶ Mulai Hafalan (${preview.length})</button>
+        <button class="btn gold" style="flex:1; min-width:160px;" onclick="silHafStart()">▶ Mulai Hafalan (<b class="haf-n" data-t="${preview.length}">${_hafJml(preview.length)}</b>)</button>
         <button class="btn ghost" onclick="route('sylabus')">← Silabus</button>
       </div>
     </div>`;
@@ -5198,7 +5234,7 @@ window.silHafStart = () => {
   state._srsLevel = null; state.hafalan_ctx = "silabus"; state.hafalan_back = "sylabus-hafalan"; _silMark("sylabus-hafalan");
   state._silabusLangkah = null;
   state.hafalan = { tipe: "kosakata", mode: cfg.mode, dir: _hafDir(), range: "all", filter: cfg.filter, pos: "all" };
-  state.hafalan_queue = q.sort(() => Math.random() - 0.5);
+  state.hafalan_queue = hafSusun(q);
   state.hafalan_pos = 0;
   state.hafalan_score = { benar: 0, salah: 0 };
   route("hafalan/go");
@@ -5469,14 +5505,8 @@ window.hafRate = async (rate) => {
   const now = Date.now();
   const card = state.srs[key] || { n:0, interval:1, due:now };
   const dayMs = 86400000;
+  FSRS.review(card, normalized === "lupa" ? 1 : rate === "mudah" ? 4 : rate === "ragu" ? 2 : 3, now);   // FSRS: s, d, interval, due
   card.n = (card.n || 0) + 1;
-  if (normalized === "lupa"){
-    card.interval = 1;
-  } else {
-    // "ingat" doubles the interval (bounded reasonable minimum)
-    card.interval = Math.max(2, Math.round((card.interval || 1) * 2));
-  }
-  card.due = now + card.interval * dayMs;
   card.last = normalized;
   const justMastered = FB.detectNewMastery(card);
   state.srs[key] = card;
@@ -5488,6 +5518,7 @@ window.hafRate = async (rate) => {
   sc.xp = (sc.xp || 0) + (ingat ? 3 : 1);
   sc.koin = (sc.koin || 0) + (ingat ? (justMastered ? 2 : 1) : 0);
 
+  if (!ingat) _hafUlangi(it);   // lupa: muncul lagi sebentar lagi di sesi ini
   // Kartu berikutnya LANGSUNG tampil; simpan progres & XP berjalan di belakang (berurutan).
   state.hafalan_pos++;
   if (_hafSSW()) _sswSaveSess();
@@ -5587,10 +5618,8 @@ async function matchAfterPair(correct, iInBatch){
   const key = _srsKey(it.tipe, {no:it.no, skey:it.skey}, it.idx);
   const now = Date.now();
   const card = state.srs[key] || { n:0, interval:1, due:now };
-  const mult = correct ? 2 : 1;
+  FSRS.review(card, correct ? 3 : 1, now);
   card.n = (card.n || 0) + 1;
-  card.interval = correct ? Math.max(1, Math.round((card.interval||1) * mult)) : 1;
-  card.due = now + card.interval * 86400000;
   card.last = correct ? "benar" : "salah";
   const justMastered = FB.detectNewMastery(card);
   state.srs[key] = card;
@@ -5722,10 +5751,10 @@ window.mcPick = async (encoded, btn) => {
   const key = _srsKey(it.tipe, {no:it.no, skey:it.skey}, it.idx);
   const now = Date.now();
   const card = state.srs[key] || { n:0, interval:1, due:now };
+  FSRS.review(card, correct ? 3 : 1, now);
   card.n = (card.n || 0) + 1;
-  card.interval = correct ? Math.max(1, Math.round((card.interval||1) * 2)) : 1;
-  card.due = now + card.interval * 86400000;
   card.last = correct ? "benar" : "salah";
+  if (!correct) _hafUlangi(it);   // salah: pertanyaan ini muncul lagi sebentar lagi
   const justMastered = FB.detectNewMastery(card);
   state.srs[key] = card;
   await _saveSrs();
@@ -7424,7 +7453,7 @@ FB.onAuth(async (user, siswa) => {
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
-  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261222q").then(m => m.tampilkanPilihan()).catch(() => {}); }
+  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261222r").then(m => m.tampilkanPilihan()).catch(() => {}); }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
@@ -7527,7 +7556,7 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/transisi.js?v=20261222q").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
+import("./js/transisi.js?v=20261222r").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW
 if ("serviceWorker" in navigator) {

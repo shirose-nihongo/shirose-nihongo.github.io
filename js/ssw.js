@@ -14,7 +14,7 @@
 import {
   initSswCore, esc, rich, plain, spoken, shuffle, seeded, isGuru, loadBidang, bidangBySlug, loadPack, getProgress, touch, flush, logAct,
   babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, loadQuiz, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
-} from "./ssw-core.js?v=20261215b";
+} from "./ssw-core.js?v=20261222r";
 import { islandSVG, buildingSVG, bldFor } from "./ssw-art.js?v=20261118k";
 
 
@@ -534,6 +534,7 @@ async function renderHafal([slug, pre]) {
     <div class="sw-seg sm" style="border-radius:18px;margin-bottom:10px" title="Arah kartu hafalan">${[["jp2id", "🇯🇵 Jepang → 🇮🇩 Indonesia"], ["id2jp", "🇮🇩 Indonesia → 🇯🇵 Jepang"]].map(([k, t]) => `<button data-hafdir="${k}" class="${(LSget("shirose-haf-dir", "jp2id") === "id2jp" ? "id2jp" : "jp2id") === k ? "on" : ""}" onclick="hafSetDir('${k}')">${t}</button>`).join("")}</div>
     <div class="hf-m sw-seg sm" style="border-radius:18px;margin-bottom:10px">${[["flashcard", "🃏 Flashcard"], ["matching", "🔗 Matching"], ["multiple", "✅ Jepang → Arti"], ["multiple-jp", "🈶 Arti → Jepang"]].map(([k, t]) => `<button data-m="${k}" class="${k === "flashcard" ? "on" : ""}" onclick="SSW.hafalMode('${k}')">${t}</button>`).join("")}</div>
     <div id="hf-list">${groups}</div>
+    ${window.hafPrefHtml ? window.hafPrefHtml() : ""}
     <div class="hf-bar"><span>Total kosakata unik: <b id="hf-n">0</b> kata</span><button class="btn sw-big" onclick="SSW.hafalGo()">MULAI HAFALAN ›</button></div>
     <div class="sw-attr">Hafalan memakai mesin yang sama dengan JLPT (Flashcard, Matching, Pilihan Ganda); progres SSW tersimpan terpisah di akunmu.</div>`);
 }
