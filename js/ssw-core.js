@@ -1,4 +1,4 @@
-import * as FSRS from "./fsrs.js?v=20261222u";
+import * as FSRS from "./fsrs.js?v=20261222w";
 /* =====================================================================
  * SSW (特定技能) — CORE: data, progres, spaced repetition (SM-2), util.
  * Tanpa UI. Dipakai oleh js/ssw.js.
@@ -195,7 +195,7 @@ export function sswAllowed(slug) {
   if (window.DEMO && window.DEMO.active && window.DEMO.active()) return true;   // demo: semua bidang aktif terbuka, tapi isinya dibatasi 10% (ssw.js)
   try { if (FB && FB.hasFullAccess && FB.hasFullAccess()) return true; } catch (e) {}   // grup demo: semua bidang SSW terbuka
   let d = null; try { d = FB && FB.getSiswaDoc && FB.getSiswaDoc(); } catch (e) {}
-  if (d && d.aksesSsw === false && slug !== BIDANG_BAWAAN_BUKA) return false;   // Building Cleaning terbuka untuk semua akun (kecuali guru menutupnya khusus)
+  if (d && d.aksesSsw === false) return false;
   if (!slug) return true;
   // Bidang "turunan" (mis. Kaigo Bahasa Jepang) mengikuti bidang induknya (Kaigo) kecuali diatur sendiri.
   const cek = (sl) => {
@@ -212,7 +212,7 @@ export function sswAllowed(slug) {
 export function sswAlasan(slug) {
   let d = null; try { d = FB && FB.getSiswaDoc && FB.getSiswaDoc(); } catch (e) {}
   if (!d) return "Kamu belum masuk dengan akun siswa, atau data akunmu belum termuat. Coba masuk ulang.";
-  if (d.aksesSsw === false) return "Paket akunmu belum termasuk SSW, jadi bidang ini terkunci. Hanya Building Cleaning yang terbuka untuk semua akun. Guru perlu menambahkan paket SSW.";
+  if (d.aksesSsw === false) return "Paket akunmu belum termasuk SSW, jadi semua bidang SSW terkunci, termasuk Building Cleaning. Guru perlu memberi akses.";
   const a = d.aksesSswBidang ? d.aksesSswBidang[slug] : undefined;
   if (a === false) return "Guru menutup bidang ini khusus untuk akunmu.";
   const k = _kelasAkses && _kelasAkses.uid === uidNow() ? _kelasAkses.map[slug] : undefined;

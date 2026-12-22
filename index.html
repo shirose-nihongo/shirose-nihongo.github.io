@@ -40,7 +40,7 @@
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
 <link rel="modulepreload" href="./js/jlpt-center.js?v=20261128d"/>
-<link rel="modulepreload" href="./js/ssw-core.js?v=20261222u"/>
+<link rel="modulepreload" href="./js/ssw-core.js?v=20261222w"/>
 <link rel="modulepreload" href="./js/deck-siswa.js?v=20261215b"/>
 <link rel="modulepreload" href="./js/login-reward.js?v=20261205b"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
@@ -214,6 +214,7 @@ body:has(.lb-list) *,body:has(.lb-list) *::before,body:has(.lb-list) *::after{an
 .fab-nav .fab:hover{transform:translateY(-2px); box-shadow:0 8px 22px rgba(239,106,154,.5);}
 .fab-nav .fab:active{transform:translateY(0);}
 .fab-nav .fab.home{background:linear-gradient(135deg,#ffd700,#c89300); color:#2a1810;}
+.fab-nav .fab.kerajaan{background:linear-gradient(135deg,#8b5cf6,#4c1d95); color:#fff; box-shadow:0 6px 18px rgba(139,92,246,.45);}
 @media (max-width:640px){
   .fab-nav{bottom:calc(14px + env(safe-area-inset-bottom)); right:14px;}
   .fab-nav .fab{width:48px; height:48px; font-size:18px;}
@@ -1551,8 +1552,8 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/kaiwa.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
-<link rel="stylesheet" href="./css/duel.css?v=20261222u"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261222u"/>
+<link rel="stylesheet" href="./css/duel.css?v=20261222w"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261222w"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
@@ -1651,6 +1652,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <div class="fab-nav hidden" id="fab-nav">
   <button class="fab" onclick="goBack()" title="Kembali">←</button>
   <button class="fab home" onclick="goHomeFab()" title="Beranda mapel">🏠</button>
+  <button class="fab kerajaan" id="fab-kerajaan" onclick="goKerajaan()" title="Kembali ke Kerajaan" aria-label="Kembali ke Kerajaan" style="display:none">🏰</button>
 </div>
 
 <!-- ============ AUTH: now a dedicated page at route('login'); modal removed ============ -->
@@ -1662,7 +1664,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <script src="./js/landing-config.js?v=20261215b"></script>
 <script src="./js/demo.js?v=20261213a"></script>
 <script src="./js/membership.js?v=20261215b"></script>
-<script src="./js/mobile-bar.js?v=20261222u"></script>
+<script src="./js/mobile-bar.js?v=20261222w"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
 <!-- ============ LEVEL UP OVERLAY ============ -->
@@ -1694,10 +1696,10 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261222u";
+import { initSswCore, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261222w";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
-import * as FSRS from "./js/fsrs.js?v=20261222u";   // jadwal ulang flashcard
+import * as FSRS from "./js/fsrs.js?v=20261222w";   // jadwal ulang flashcard
 window.FSRS = FSRS;
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261215b";
 window.bukaPelajaran = async () => { if (await bolehPelajaran()) route("pelajaran"); else toast("Menu Pelajaran tidak tersedia untuk akunmu."); };
@@ -1713,15 +1715,15 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261222u").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261222w").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
-    load: () => import("./js/seputar.js?v=20261222u").then(m => m.LAINNYA_ROUTES) },
+    load: () => import("./js/seputar.js?v=20261222w").then(m => m.LAINNYA_ROUTES) },
   budaya: { names: ["budaya"],
-    load: () => import("./js/budaya.js?v=20261222u").then(m => m.BUDAYA_ROUTES) },
+    load: () => import("./js/budaya.js?v=20261222w").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261222u").then(m => m.DUNIA_ROUTES) },
+    load: () => import("./js/dunia.js?v=20261222w").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -2779,6 +2781,7 @@ window.closeTopOverlay = () => {
   try { cand[0].close(cand[0].el); } catch (e) { try { cand[0].el.remove(); } catch (_) {} }
   return true;
 };
+window.goKerajaan = () => { for (let i = 0; i < 6 && window.closeTopOverlay(); i++) {} route("dunia"); };   // dunia.js memulihkan scene & posisi terakhir (window.__duniaScene / __duniaPos)
 window.goBack = () => {
   if (!state.user) { location.href = "./landing.html"; return; }   // belum login: kembali = web penjelasan Shirose Nihongo
   if (window.closeTopOverlay()) return;   // popup terbuka: tutup popup-nya saja, halaman di belakang tetap
@@ -2830,6 +2833,7 @@ function _updateFabNav(name){
   // Halaman character (home) tetap punya tombol ← untuk kembali ke pemilihan.
   const isRoot = name === "pilih-level" || (!state.user && (!name || name === "home"));
   fab.classList.toggle("hidden", isRoot);
+  const fk = document.getElementById("fab-kerajaan"); if (fk) fk.style.display = window.__duniaAsal && state.user && name !== "dunia" ? "" : "none";   // dibuka dari peta Kerajaan: tombol 🏰 pulang ke tempat terakhir di Kerajaan
   document.body.classList.toggle("pick-mode", name === "pilih-level");
   // Auth mode: hide topbar / fab / companion on the dedicated login page.
   const isAuth = name === "login" || name === "masuk" || name === "daftar";
@@ -3340,7 +3344,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${urutanKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${adaYangBuka ? "Level bergembok dibuka oleh guru." : "Belum ada level yang dibuka untukmu — hubungi guru."}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261222u').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261222w').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7468,7 +7472,7 @@ FB.onAuth(async (user, siswa) => {
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
-  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261222u").then(m => m.tampilkanPilihan()).catch(() => {}); }
+  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261222w").then(m => m.tampilkanPilihan()).catch(() => {}); }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
@@ -7571,7 +7575,7 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/transisi.js?v=20261222u").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
+import("./js/transisi.js?v=20261222w").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW
 if ("serviceWorker" in navigator) {

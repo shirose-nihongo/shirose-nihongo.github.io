@@ -14,7 +14,7 @@
 import {
   initSswCore, esc, rich, plain, spoken, shuffle, seeded, isGuru, loadBidang, bidangBySlug, loadPack, getProgress, touch, flush, logAct,
   babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, loadQuiz, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, sswAlasan, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
-} from "./ssw-core.js?v=20261222u";
+} from "./ssw-core.js?v=20261222w";
 import { islandSVG, buildingSVG, bldFor } from "./ssw-art.js?v=20261118k";
 
 
@@ -102,7 +102,7 @@ const dariDunia = () => !!window.__duniaAsal;
 const noAccess = () => msgPage("🔒", "Akses SSW belum dibuka", "Guru belum membuka akses SSW untuk akunmu. " + esc(sswAlasan()) + " Progres belajarmu tetap tersimpan.", dariDunia() ? "route('dunia')" : "route('pilih-level')");
 /** Cek akses bidang. Konfigurasi dibaca dari Firestore (dilindungi rules), bukan sekadar menyembunyikan tombol. */
 async function gate(slug, perluKuis) {
-  if (!sswAllowed(slug)) return { err: noAccess() };
+  if (!sswAllowed()) return { err: noAccess() };
   const [, b] = await Promise.all([loadKelasAkses(), bidangBySlug(slug)]);
   if (!b) return { err: msgPage("🧭", "Bidang tidak ditemukan", "Bidang SSW ini belum terdaftar.") };
   if (!sswAllowed(slug)) return { err: msgPage("🔒", `Akses ${esc(b.nama)} belum dibuka`, esc(sswAlasan(slug)) + " Progres belajarmu tetap tersimpan.") };

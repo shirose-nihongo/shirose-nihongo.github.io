@@ -99,8 +99,8 @@ export const RINTANGAN = {
 };
 /* Pohon sakura (kanopi, [x, y, lebar, tinggi] persen gambar; terdeteksi dari warna di gambar). Batang di bawah kanopi = 30% tinggi kanopi.
  * Hanya batangnya yang menghalangi; kanopi digambar ulang DI ATAS karakter yang berdiri di belakangnya (lihat dunia.js, lapisan .dn-occ). */
-import { RUMPUT } from "./dunia-rumput.js?v=20261222u";
-import { KECIL } from "./dunia-kecil.js?v=20261222u";
+import { RUMPUT } from "./dunia-rumput.js?v=20261222w";
+import { KECIL } from "./dunia-kecil.js?v=20261222w";
 export const OCC = {
   kerajaan: [[20.9, 4.0, 5.8, 8.2], [72.9, 5.3, 4.8, 7.7], [94.3, 16.9, 5.7, 9.8], [0.0, 19.0, 6.7, 10.4], [36.8, 40.6, 5.5, 7.3], [58.6, 40.6, 5.3, 7.3], [0.0, 45.1, 6.5, 10.4], [37.6, 57.1, 5.9, 7.8], [57.2, 57.1, 6.0, 7.7], [50.1, 69.7, 5.7, 7.9], [92.9, 71.6, 7.1, 11.2], [84.3, 83.9, 9.0, 11.4], [30.7, 7.1, 4.9, 7.94, 33.3], [65.4, 9.2, 4.8, 7.58, 67.6], [66.8, 21.8, 4.7, 7.48, 68.8], [32.0, 68.9, 6.4, 10.53, 34.8], [42.4, 73.3, 6.0, 10.43, 45.8], [35.3, 86.8, 7.4, 7.63, 39.3], [61.9, 86.3, 9.5, 10.53, 65.6]],
   desa: [[31.0, 8.6, 6.3, 10.2], [13.0, 12.8, 7.4, 10.1], [83.1, 41.3, 8.4, 10.8], [32.8, 67.3, 7.5, 11.1]]
@@ -137,27 +137,42 @@ export function bebas(scene, x, y) {
   }
   return { x, y };
 }
-const lurus = (scene, a, b) => { const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / .5); for (let i = 1; i < n; i++) if (terhalang(scene, a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n)) return false; return true; };
+/* Peta tidak berubah, jadi hasil terhalang() disimpan: kisi kasar 1% untuk BFS, kisi halus 0,5% untuk cek garis lurus. */
+const _M = {};
+const memo = (scene) => _M[scene] ??= { c: new Int8Array(101 * 101), f: new Int8Array(201 * 201) };
+const bebasKasar = (scene, cx, cy) => { const m = memo(scene), k = cy * 101 + cx; return m.c[k] || (m.c[k] = terhalang(scene, cx, cy) ? 2 : 1); };
+const lurus = (scene, a, b) => {
+  const m = memo(scene), n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / .5);
+  for (let i = 1; i < n; i++) {
+    const fx = Math.max(0, Math.min(200, Math.round((a.x + (b.x - a.x) * i / n) * 2))), fy = Math.max(0, Math.min(200, Math.round((a.y + (b.y - a.y) * i / n) * 2))), k = fy * 201 + fx;
+    if ((m.f[k] || (m.f[k] = terhalang(scene, fx / 2, fy / 2) ? 2 : 1)) === 2) return false;
+  }
+  return true;
+};
 
 /* Cari jalan memutar (BFS grid 1%) dari a ke b. Mengembalikan daftar titik, atau null bila tak terjangkau → ambil titik terdekat. */
 export function carijalan(scene, a, b) {
-  const N = 100, id = (cx, cy) => cy * (N + 1) + cx, ok = (cx, cy) => cx >= 2 && cx <= 98 && cy >= 3 && cy <= 98 && !terhalang(scene, cx, cy);
+  const N = 100, W1 = N + 1, id = (cx, cy) => cy * W1 + cx, ok = (cx, cy) => cx >= 2 && cx <= 98 && cy >= 3 && cy <= 98 && bebasKasar(scene, cx, cy) === 1;
   const s = [Math.round(a.x), Math.round(a.y)];
   let t = [Math.round(b.x), Math.round(b.y)];
-  const prev = new Map([[id(...s), -1]]), q = [s];
+  const prev = new Int32Array(W1 * W1).fill(-2), q = new Int32Array(W1 * W1);
+  let qh = 0, qt = 0; prev[id(...s)] = -1; q[qt++] = id(...s);
   let best = s, bd = Math.hypot(s[0] - b.x, s[1] - b.y);
-  for (let i = 0; i < q.length; i++) {
-    const [cx, cy] = q[i], d = Math.hypot(cx - b.x, cy - b.y);
+  const ARAH = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+  while (qh < qt) {
+    const kk = q[qh++], cx = kk % W1, cy = (kk / W1) | 0, d = Math.hypot(cx - b.x, cy - b.y);
     if (d < bd) { bd = d; best = [cx, cy]; }
     if (cx === t[0] && cy === t[1]) { best = t; break; }
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-      const nx = cx + dx, ny = cy + dy, k = id(nx, ny);
-      if (prev.has(k) || !ok(nx, ny)) continue;
+    for (const [dx, dy] of ARAH) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 0 || nx > N || ny < 0 || ny > N) continue;
+      const k = id(nx, ny);
+      if (prev[k] !== -2 || !ok(nx, ny)) continue;
       if (dx && dy && (!ok(cx + dx, cy) || !ok(cx, cy + dy))) continue;   // jangan memotong sudut rintangan
-      prev.set(k, id(cx, cy)); q.push([nx, ny]);
+      prev[k] = kk; q[qt++] = k;
     }
   }
-  const out = []; for (let k = id(...best); k !== -1 && k !== undefined; k = prev.get(k)) out.push({ x: k % (N + 1), y: Math.floor(k / (N + 1)) });
+  const out = []; for (let k = id(...best); k >= 0; k = prev[k]) out.push({ x: k % W1, y: Math.floor(k / W1) });
   out.reverse(); out.shift();
   if (best === t && terhalang(scene, b.x, b.y) === false) out.push({ x: b.x, y: b.y });
   // rapikan: lewati titik perantara bila garis lurus ke titik berikutnya bebas rintangan

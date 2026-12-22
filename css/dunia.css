@@ -72,8 +72,7 @@ body.dn-aktif{overflow:hidden}
 @keyframes kk-b{0%,100%{transform:translateY(3px) scaleY(1.05)}50%{transform:translateY(-13px) scaleY(.9)}}
 .dn-me:not(.jalan):not(.tabrak) .dn-av{animation:dn-napas 2.8s ease-in-out infinite}
 @keyframes dn-napas{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
-.dn-me::after,.dn-ni::after{content:"";position:absolute;left:14%;right:14%;bottom:-5%;height:11%;border-radius:50%;background:rgba(20,10,0,.34);filter:blur(1.5px);z-index:-1}
-.dn-me.jalan::after,.dn-ni.jalan::after{animation:dn-bayang .28s ease-in-out infinite}
+.dn-me::after,.dn-ni::after{content:"";position:absolute;left:14%;right:14%;bottom:-5%;height:11%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(20,10,0,.42) 0,rgba(20,10,0,.26) 58%,rgba(20,10,0,0) 76%);z-index:-1}
 @keyframes dn-bayang{0%,100%{transform:scaleX(1);opacity:.34}50%{transform:scaleX(.8);opacity:.2}}
 .dn-ni{height:auto!important;width:4.2%}
 .dn-ni svg{width:100%;height:auto;display:block;overflow:visible}
