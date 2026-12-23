@@ -36,7 +36,7 @@ export const RINTANGAN = {
       [19, 8, 17, 25], [8, 29, 20, 14],                                 // rumah jerami + kebun berpagar
       [41, 5, 12, 19], [52, 2, 18, 24],                                 // kolam onsen + rumah pemandian
       [12, 40, 3, 4],                                                   // papan
-      [34, 31, 15, 14], [55, 32, 9, 13], [48, 35, 6, 7], [33, 52, 15, 16], [53, 50, 14, 13],   // kios pasar + sumur
+      // pasar (kios, sumur, peti): sengaja boleh ditembus
       [5, 52, 18, 26],                                                  // toko buku
       [20, 69, 19, 23], [43, 71, 17, 22],                               // konbini + ramen
       [83, 82, 11, 15],                                                 // gubuk pancing
@@ -111,8 +111,8 @@ export const RINTANGAN = {
 };
 /* Pohon sakura (kanopi, [x, y, lebar, tinggi] persen gambar; terdeteksi dari warna di gambar). Batang di bawah kanopi = 30% tinggi kanopi.
  * Hanya batangnya yang menghalangi; kanopi digambar ulang DI ATAS karakter yang berdiri di belakangnya (lihat dunia.js, lapisan .dn-occ). */
-import { RUMPUT } from "./dunia-rumput.js?v=20261223b";
-import { KECIL } from "./dunia-kecil.js?v=20261223b";
+import { RUMPUT } from "./dunia-rumput.js?v=20261223c";
+import { KECIL } from "./dunia-kecil.js?v=20261223c";
 export const OCC = {
   kerajaan: [[20.9, 4.0, 5.8, 8.2], [72.9, 5.3, 4.8, 7.7], [94.3, 16.9, 5.7, 9.8], [0.0, 19.0, 6.7, 10.4], [36.8, 40.6, 5.5, 7.3], [58.6, 40.6, 5.3, 7.3], [0.0, 45.1, 6.5, 10.4], [37.6, 57.1, 5.9, 7.8], [57.2, 57.1, 6.0, 7.7], [50.1, 69.7, 5.7, 7.9], [92.9, 71.6, 7.1, 11.2], [84.3, 83.9, 9.0, 11.4], [30.7, 7.1, 4.9, 7.94, 33.3], [65.4, 9.2, 4.8, 7.58, 67.6], [66.8, 21.8, 4.7, 7.48, 68.8], [32.0, 68.9, 6.4, 10.53, 34.8], [42.4, 73.3, 6.0, 10.43, 45.8], [35.3, 86.8, 7.4, 7.63, 39.3], [61.9, 86.3, 9.5, 10.53, 65.6]],
   desa: [[31.0, 8.6, 6.3, 10.2], [13.0, 12.8, 7.4, 10.1], [83.1, 41.3, 8.4, 10.8], [32.8, 67.3, 7.5, 11.1]]

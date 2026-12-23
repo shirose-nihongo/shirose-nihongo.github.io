@@ -1,5 +1,5 @@
 /* Budaya Jepang — route #budaya. Daftar + pencarian + halaman detail. Gambar: assets/budaya/<id>.webp (placeholder emoji bila belum ada). */
-import { BUDAYA, KATEGORI } from "./budaya-data.js?v=20261223b";
+import { BUDAYA, KATEGORI } from "./budaya-data.js?v=20261223c";
 
 const kat = Object.fromEntries(KATEGORI.map(([k, e, n]) => [k, { e, n }]));
 const ITEM = BUDAYA.map(([id, e, k, jp, ro, judul, ringkas, tips]) => ({ id, e, k, jp, ro, judul, ringkas, tips }));
