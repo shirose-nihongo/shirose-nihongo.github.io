@@ -47,3 +47,15 @@ Selesai: n1-31..32, n2-21..22, n3-21..22, n4-21..22, n5-21..22. Sisa 15: n1-33..
 ## Aturan tambahan (putaran 2)
 
 - ポイント理解: jangan selalu taruh jawaban di akhir dialog. Di separuh soal, tambahkan pengecoh yang ditolak SESUDAH jawaban.
+
+## Topik putaran 3
+
+- n5-23: beli roti; piknik gunung; angkat kursi; obat flu; jalan ke kantor pos; hari buang botol; kado cangkir; alasan belajar; hari berkunjung; kacamata guru; Hokkaido; nonton film; kulkas kosong; festival; kelas bahasa.
+- n4-23: koper liburan; mesin pinjam buku; toko roti; latihan gempa; kado perpisahan; resepsionis RS; titip ikan; ganti ruang rapat; parkir sepeda; bekal; konser; PR tertinggal; toko bento; masak di rumah; libur akhir pekan; dompet ditemukan; belajar renang; kelas memasak.
+- n3-23: presentasi kampus; janji dokter; pesta sambutan; bersih sungai; daftar tur; buku robek; kuliah Hokkaido; ponsel sebelum tidur; maraton panas; oven rusak; keigo; pindah meja; barang tertinggal; tidur sebelum ujian; perahu taman; menolak permintaan; kata hujan; buku catatan gagal; sewa sepeda; jalan satu stasiun.
+- n2-23: majalah; eksperimen; pesta hotel; panduan sampah; angket produk; tolak jabatan; toko roti; tema skripsi; relawan maraton; datang pagi; perbaikan furnitur; burung pipit; porsi nasi; surat tangan; antar kulkas; cahaya pagi; ruang rapat; kursus warga; delegasi; jalan permukiman; minta maaf; salah saat bicara; kerja dari rumah; kemampuan bertanya; pusat pelatihan.
+- n1-33: antologi; simposium; sistem reimburse; pameran cetak; laporan hibah; remake film; tidak buka cabang; bioskop kampung; teater; ganti dokter; guru les; pujian; kebisingan; cuti musim panas; teh pagi; editor; festival RT; pelatihan kantor; kerja sampingan; lupa; istilah ahli; buku bunga; label museum; riset dasar; penerjemahan; restorasi lukisan; batasan wisatawan; ilusi paham; hibah riset; pendengar baik.
+
+Selesai setelah putaran 3: n1-31..33, n2-21..23, n3-21..23, n4-21..23, n5-21..23. Sisa 10: n1-34..35, n2-24..25, n3-24..25, n4-24..25, n5-24..25.
+
+Catatan panjang: draf pertama N1/N2/N3 konsisten 15–25% lebih pendek dari target. Tulis paragraf 読解 3–4 kalimat lebih panjang dan dialog 2 giliran lebih banyak dari yang terasa cukup.
