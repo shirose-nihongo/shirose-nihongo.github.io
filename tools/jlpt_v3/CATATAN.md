@@ -43,3 +43,7 @@ Median huruf dialog (課題 / ポイント / 概要 / 統合) dan total 読解:
 ## Progres batch 1 (5 paket per level)
 
 Selesai: n1-31..32, n2-21..22, n3-21..22, n4-21..22, n5-21..22. Sisa 15: n1-33..35, n2-23..25, n3-23..25, n4-23..25, n5-23..25.
+
+## Aturan tambahan (putaran 2)
+
+- ポイント理解: jangan selalu taruh jawaban di akhir dialog. Di separuh soal, tambahkan pengecoh yang ditolak SESUDAH jawaban.
