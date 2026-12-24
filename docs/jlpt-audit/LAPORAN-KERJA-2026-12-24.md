@@ -17,6 +17,7 @@ Semua ada di branch `claude/jolly-johnson-2edxuy`. **Belum ada yang tayang di we
 | Alasan tipis | Sudah ditebalkan di 25 paket baru; sisa alasan pendek masih bermakna (contoh "Itu lama waktu.") |
 | 用法 paket lama | Pengecoh ditulis ulang: N4 100, N3 100, N2 60 soal (semua), N1 25 soal yang janggal; alasan menyebut kata yang pas |
 | 文の組み立て paket lama | 510 soal N5–N1 ditulis ulang dengan konteks kalimat dan terjemahan |
+| 統合理解 paket lama N2/N1 | 120 naskah baru (200 soal). Soal itu kini memakai TTS, belum ada rekaman |
 | Uji browser | 135 paket (25 baru + 110 lama) dikerjakan sampai keluar nilai dan pembahasan, lebar HP, tanpa error |
 
 ## Yang BELUM beres
@@ -35,6 +36,7 @@ Semua ada di branch `claude/jolly-johnson-2edxuy`. **Belum ada yang tayang di we
 - Pengecoh 用法 baru juga belum ditinjau penutur asli; sebagian kalimatnya agak dipaksakan.
 - 文の組み立て baru belum ditinjau penutur asli; sebagian mungkin punya urutan lain yang juga wajar.
 - Audio choukai memakai TTS dan belum didengarkan.
+- 統合理解 paket lama N2/N1: rekaman VOICEVOX lama tidak dipakai lagi (file tetap ada); naskah baru belum ditinjau penutur asli.
 - Simpan ke Rangkuman dengan akun login belum dicoba. Uji browser memakai halaman uji dengan CSS JLPT, bukan situs lengkap.
 - Pengecoh 漢字読み pengganti dibuat otomatis; sebagian terdengar kurang wajar, contoh とくうちょう.
 - `tools/jlpt_build.py` membuat ulang `index.json`; kalau dijalankan, paket baru dan semua versi perbaikan hilang dari daftar. **Jangan dijalankan** tanpa memulihkan `index.json` dari git.
@@ -42,5 +44,5 @@ Semua ada di branch `claude/jolly-johnson-2edxuy`. **Belum ada yang tayang di we
 ## Urutan lanjut yang disarankan
 
 1. Tinjau beberapa bacaan 文章の文法 dan beberapa paket baru, lalu merge ke `main`.
-2. Choukai.
+2. Panjang choukai tipe lain (課題, ポイント, 概要) dan rekaman untuk naskah baru.
 3. Tambah paket menuju 50 per level.
