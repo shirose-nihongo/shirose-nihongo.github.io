@@ -18,6 +18,7 @@ Semua ada di branch `claude/jolly-johnson-2edxuy`. **Belum ada yang tayang di we
 | 用法 paket lama | Pengecoh ditulis ulang: N4 100, N3 100, N2 60 soal (semua), N1 25 soal yang janggal; alasan menyebut kata yang pas |
 | 文の組み立て paket lama | 510 soal N5–N1 ditulis ulang dengan konteks kalimat dan terjemahan |
 | 統合理解 paket lama N2/N1 | 120 naskah baru (200 soal). Soal itu kini memakai TTS, belum ada rekaman |
+| Alat rekam Full Test | `vv_build.py jlpt` + job di voice-pack.yml; 810 rekaman menunggu dibuat (jalan setelah merge ke main) |
 | Uji browser | 135 paket (25 baru + 110 lama) dikerjakan sampai keluar nilai dan pembahasan, lebar HP, tanpa error |
 
 ## Yang BELUM beres
@@ -44,5 +45,5 @@ Semua ada di branch `claude/jolly-johnson-2edxuy`. **Belum ada yang tayang di we
 ## Urutan lanjut yang disarankan
 
 1. Tinjau beberapa bacaan 文章の文法 dan beberapa paket baru, lalu merge ke `main`.
-2. Panjang choukai tipe lain (課題, ポイント, 概要) dan rekaman untuk naskah baru.
+2. Panjang choukai tipe lain (課題, ポイント, 概要).
 3. Tambah paket menuju 50 per level.
