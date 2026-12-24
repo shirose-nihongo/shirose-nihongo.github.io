@@ -45,6 +45,32 @@ Pendapat, belum diuji dengar: suara VOICEVOX terdengar seperti karakter, beda de
 3. **Pengecoh bisa dibuang tanpa membaca.** 「公共交通は必要ない」, 「大きな店が増える」, 「リーダーがいないから」.
 4. **情報検索** harusnya kedua soal menggabungkan beberapa syarat; q60 hanya "mana yang benar".
 
+## Jenis pengecoh untuk penulisan ulang
+
+Dari riset web agent `tim-riset`. **Sebagian besar opini situs persiapan, bukan data ujian** (keyakinan rendah–sedang);
+halamannya dibaca lewat ringkasan alat, belum saya cek sendiri.
+
+| Mondai | Pengecoh yang dipakai | Sumber |
+|---|---|---|
+| 課題理解 | sudah dikerjakan; bukan langkah pertama (その前に); dibatalkan (〜じゃなくて) | [a][b][c] |
+| ポイント理解 | koreksi (やっぱり); fakta benar tapi bukan sebabnya | [b][c] |
+| 概要理解 | contoh dianggap inti; hanya satu sisi | [b][c] |
+| 即時応答 | mengulang kata; peran terbalik; kala atau positif/negatif salah | [d][b][a] |
+| 統合理解 | hanya memenuhi sebagian syarat; penolakan terlewat | [c][a] |
+| 読解 | contoh disamarkan jadi alasan; salah paragraf; pendapat A ditempel ke B; pendapat orang lain dijadikan pendapat penulis | [e][f][g] |
+
+Tidak ketemu: data topik yang sering keluar dan pola khusus soal rute. Isi video YouTube tidak bisa dibuka;
+kanal yang bisa kamu cek sendiri: [Midori Nakata](https://www.youtube.com/playlist?list=PLPPhAQRBmqPUQrmFLAwp5Uypqq27C_m9d),
+[JLPT ListenUp](https://www.youtube.com/watch?v=DhGmOcj8VJo).
+
+[a]: https://www.jlptpracticetest.com/n2/listening
+[b]: https://jpnotes.dev/n2-listening/
+[c]: https://kanjijo.com/blog/jlpt-listening-section.html
+[d]: https://nihongojouzu.jp/guide/n2-listening
+[e]: https://rakuyomi.net/en/reading/n2
+[f]: https://panduan-jepang.com/ja/blog/strategi-dokkai-jlpt-n2-n1
+[g]: https://yomimaru.app/learn/jlpt-n2-reading-strategies
+
 ## Contoh target 統合理解 3番
 
 Contoh buatan sendiri, bukan soal asli. Perlu ditinjau penutur asli.
