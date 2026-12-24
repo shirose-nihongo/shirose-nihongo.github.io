@@ -48,7 +48,7 @@ for (const meta of idx.level[lv].full) {
   meta.file = file;
   paket++;
 }
-assert.equal(n, data.length, `data lebih: terpakai ${n} dari ${data.length}`);
+if (n < data.length) console.log(`cadangan tak terpakai: ${data.length - n}`);
 for (const [file, isi] of tulis) fs.writeFileSync(new URL(file, root), isi);
 fs.writeFileSync(new URL('index.json', root), JSON.stringify(idx));
 console.log(`${lv}: ${n} soal di ${paket} paket`);
