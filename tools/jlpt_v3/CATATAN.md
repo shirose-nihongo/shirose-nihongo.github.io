@@ -59,3 +59,13 @@ Selesai: n1-31..32, n2-21..22, n3-21..22, n4-21..22, n5-21..22. Sisa 15: n1-33..
 Selesai setelah putaran 3: n1-31..33, n2-21..23, n3-21..23, n4-21..23, n5-21..23. Sisa 10: n1-34..35, n2-24..25, n3-24..25, n4-24..25, n5-24..25.
 
 Catatan panjang: draf pertama N1/N2/N3 konsisten 15–25% lebih pendek dari target. Tulis paragraf 読解 3–4 kalimat lebih panjang dan dialog 2 giliran lebih banyak dari yang terasa cukup.
+
+## Topik putaran 4
+
+- n5-24: toko roti libur; apel di toko buah; mandi sebelum makan; kirim paket/berangkat jam; kereta jalur; kembalikan buku; minum jus; pindah karena bising; bantu toko ayah; di depan taman; ulang tahun tanggal 8; diantar kakak; tas tak muat buku; kucing; salah beli gula; jadwal pusat olahraga; karangan sekolah.
+- n4-24: angkat kursi; kumpul laporan; jemput orang tua; ongkos paket; kunjungan pabrik; larangan alkohol; arang BBQ; formulir fotokopi; kantor pindah; kelas masak; tes menyimak; anjing tetangga; festival perahu; bus bandara; bank jauh; fotokopi rusak; surat teman; halte bus; surat kakek; lowongan paruh waktu; sayur di balkon.
+- n3-24: beasiswa; serah terima kerja; mesin cuci; studi wisata; ulang tahun kakek; loket pindah; bus berubah; dapur; konser batal; laporan hilang; lomba pidato; gitar ayah; buang makanan; memo; binatu; festival foto; lift; bangun pagi; kartu perpustakaan; tanya jalan; bekal anak; penerjemah RS; lomba foto; agenda kertas.
+- n2-24: brosur tur; salinan artikel; pindah meja; menu musim panas; bersih pantai; game ponsel; tukang taman; dinas kereta; perpustakaan malam; pabrik kecil; klub tenis; kamus kertas; pemandian umum; penempatan kerja; stok makanan; dokter gigi; kurang gerak; kegiatan relawan; penawaran cetak; parkir sepeda; garansi; baca keras; bosan; coretan buku; perajin wagashi; terjemahan otomatis; kebiasaan; pasar loak; memperbaiki tas.
+- n1-34: pesta hotel; data presentasi; relawan museum; tomat; gudang darurat; aktor panggung; ujian sertifikat; toko roti libur 2 hari; berhenti bersepeda; tanaman air; koki ke kebun; nama awan; berbagi kegagalan; taman bermain; pindah rumah tertunda; jeda musik; rapat panjang; kuliah warga; survei kantin; pemilik kafe; reservasi lab; diam di rapat; aplikasi peta; obrolan kantor; lukisan kesemek; nenek bidan; uang jajan; ahli dan warga; pusat pelatihan; papan nama tulisan tangan.
+
+Selesai setelah putaran 4: n1-31..34, n2-21..24, n3-21..24, n4-21..24, n5-21..24. Sisa 5: n1-35, n2-25, n3-25, n4-25, n5-25.
