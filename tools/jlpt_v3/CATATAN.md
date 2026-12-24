@@ -69,3 +69,13 @@ Catatan panjang: draf pertama N1/N2/N3 konsisten 15–25% lebih pendek dari targ
 - n1-34: pesta hotel; data presentasi; relawan museum; tomat; gudang darurat; aktor panggung; ujian sertifikat; toko roti libur 2 hari; berhenti bersepeda; tanaman air; koki ke kebun; nama awan; berbagi kegagalan; taman bermain; pindah rumah tertunda; jeda musik; rapat panjang; kuliah warga; survei kantin; pemilik kafe; reservasi lab; diam di rapat; aplikasi peta; obrolan kantor; lukisan kesemek; nenek bidan; uang jajan; ahli dan warga; pusat pelatihan; papan nama tulisan tangan.
 
 Selesai setelah putaran 4: n1-31..34, n2-21..24, n3-21..24, n4-21..24, n5-21..24. Sisa 5: n1-35, n2-25, n3-25, n4-25, n5-25.
+
+## Topik putaran 5
+
+- n5-25: belajar di perpustakaan; kamar kecil; nonton film + buku masak; jadwal bus RS; kemeja; bantu tamu; minuman ke taman; fotokopi; janji pesta; jadwal obat; jalan ke kantor pos; adik demam; renang; tas; bus kantor; telur murah; sepatu baru; jalan pagi.
+- n4-25: air mati asrama; gula vs garam; kartu pos toko kacamata; senam radio; kelas bahasa kota; bersepeda ke laut; bantu pindahan; bekal tamu; pelajaran masak; kartu asuransi; belanja roti; tur Hokkaido; pinjam buku; fotokopi dua sisi; berhenti kerja sambilan; klub nyanyi; keran bocor; cuaca; kacamata; toko roti baru; ajak teman tenis.
+- n3-25: pesta penyambutan; sumber grafik; air panas apartemen; relawan perbaiki buku; pilih penginapan; pesan kertas; belajar masak; les bimbel; kafe tutup; sopir bus; jemuran; karangan; bangun pagi; lampu istirahat siang; anak menumpahkan susu; rapat ganti jam; sampah plastik; hujan; barang tertinggal; foto makanan; bicara cepat; kotak surat pertokoan; kelas masak warga; kursi perpustakaan.
+- n2-25: sesi tanda tangan; pelatihan keselamatan lab; stan festival; peserta magang asing; pinjam di perpustakaan cabang; les piano; pelatihan komplain; toko bunga; pemandian; tema skripsi; bekal; bicara di rapat; turis desa; telepon pelanggan; tulis 3 hal baik; kurir; hemat kertas; tur sehari; kursi terlambat; lupa nama; donasi buku; cerita gagal; cek AC; api masak; musik sore; hadiah; keterangan museum; seragam; ragu-ragu; beasiswa; balasan lambat.
+- n1-35: katalog museum; kamp seminar; lighting teater; pesanan wagashi; migrasi sistem akuntansi; keramik; kelas masak akhir pekan; kembang api musim gugur; pendaki; mainan TK; proposal lolos; nama tempat lama; SIM lansia; cara bertanya; fotokopi antarperpustakaan; jendela; FAQ produk; kebun sewa; tarif balai budaya; pemoles sepatu; pesan kartu nama; "aku paham"; frasa klise; rak buku kembalian; catatan gagal; pelatih paduan suara; pohon jalan; kemudahan penjelasan; subsidi usaha; menanam benih.
+
+Batch 1 selesai: 25 paket (n1-31..35, n2..n5 full-21..25). Belum masuk jlpt/index.json.
