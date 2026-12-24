@@ -20,7 +20,7 @@ import {
   getAuth, onAuthStateChanged,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
   signInAnonymously, GoogleAuthProvider, signInWithPopup,
-  signOut, sendPasswordResetEmail,
+  signOut, sendPasswordResetEmail, sendEmailVerification,
   setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence,
   indexedDBLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -848,6 +848,16 @@ async function _daftarLamaTidakDipakai(email, pwd, nama) {
 }
 export async function keluar() { try { await simpanSekarang(); } catch (e) {} return await signOut(auth); }
 export async function resetPassword(email) { return await sendPasswordResetEmail(auth, email); }
+/** Kirim email verifikasi (maks. sekali sehari per perangkat). Akun username lama (@shirose.com) & akun terverifikasi dilewati. */
+export async function kirimVerifikasi() {
+  const u = auth.currentUser;
+  if (!u || !u.email || u.emailVerified || u.email.endsWith("@shirose.com")) return false;
+  const k = "verifKirim:" + u.uid, hari = new Date().toDateString();
+  try { if (localStorage.getItem(k) === hari) return false; } catch (e) {}
+  await sendEmailVerification(u);
+  try { localStorage.setItem(k, hari); } catch (e) {}
+  return true;
+}
 
 /**
  * Masuk sebagai Tamu (anonymous Firebase Auth user). Perlu Anonymous

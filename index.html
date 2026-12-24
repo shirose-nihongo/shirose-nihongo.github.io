@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261213t"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261224a"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -1687,7 +1687,7 @@ import { allShopItems } from "./js/shop-seed.js?v=20261205b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261213t";
+import * as FB from "./js/firebase-sync.js?v=20261224a";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -2132,15 +2132,15 @@ window.submitAuth = () => submitAuthPage();
 function friendlyAuthError(e){
   const code = e && e.code ? e.code : "";
   if (code === "auth/invalid-credential" || code === "auth/wrong-password")
-    return "Username atau password salah. Coba lagi.";
+    return "Email/username atau password salah. Coba lagi.";
   if (code === "auth/user-not-found")
     return "Akun belum terdaftar. Silakan buat akun baru.";
   if (code === "auth/email-already-in-use")
-    return "Username sudah dipakai. Silakan masuk, atau pilih username lain.";
+    return "Email sudah terdaftar. Silakan masuk, atau pakai Lupa password.";
   if (code === "auth/weak-password")
     return "Password terlalu pendek. Minimal 6 karakter.";
   if (code === "auth/invalid-email")
-    return "Username tidak valid (pakai huruf/angka, tanpa spasi).";
+    return "Email atau username tidak valid.";
   if (code === "auth/network-request-failed")
     return "Gagal konek ke server. Cek koneksi internet kamu.";
   if (code === "auth/too-many-requests")
@@ -2193,7 +2193,7 @@ function renderLogin(){
         <h2>Akun demo 1 hari</h2>
         <p class="sub">Semua materi terbuka penuh selama 1 hari, tanpa batas. Setelah itu akun terkunci sampai kamu berlangganan.</p>
         <div class="form-group"><label>Nama</label><input type="text" id="demo-nama" placeholder="Nama kamu" maxlength="30" autocomplete="name"/></div>
-        <div class="form-group"><label>Username (tanpa spasi)</label><input type="text" id="demo-email" placeholder="contoh: budi123" autocapitalize="none" autocomplete="username"/></div>
+        <div class="form-group"><label for="demo-email">Email asli</label><input type="email" id="demo-email" placeholder="contoh: budi@gmail.com" autocapitalize="none" autocomplete="email"/></div>
         <div class="form-group"><label>Password</label><input type="password" id="demo-pwd" placeholder="Minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') demoEmailNow()"/></div>
         <button class="btn" id="demo-btn" onclick="demoEmailNow()">Buat Akun Demo</button>
         <div id="demo-info" class="auth-err" style="margin-top:8px"></div>
@@ -2216,9 +2216,9 @@ function renderLogin(){
               <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
             </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>
         <h2 id="auth-page-title">${isBuat ? "Buat akun" : isDaftar ? "Buat akun baru" : akMode === "aktifkan" ? "Membership berakhir" : "Masuk ke akunmu"}</h2>
-        <p class="sub" id="auth-page-sub">${isBuat ? "Buat akun dengan username dan password. Awalnya semua materi terkunci: setelah masuk kamu bisa mulai demo 1 hari (sekali) atau berlangganan." : isDaftar
-          ? "Pakai username dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
-          : akMode === "aktifkan" ? "Masukkan username &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
+        <p class="sub" id="auth-page-sub">${isBuat ? "Buat akun dengan email asli dan password. Awalnya semua materi terkunci: setelah masuk kamu bisa mulai demo 1 hari (sekali) atau berlangganan." : isDaftar
+          ? "Pakai email asli dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
+          : akMode === "aktifkan" ? "Masukkan email/username &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
           : "Masuk dengan akunmu. Progres tersimpan & tersinkron di semua perangkat."}</p>
 
         <div class="form-group" id="auth-page-nama-grp" style="display:${isDaftar ? "block" : "none"};">
@@ -2226,8 +2226,8 @@ function renderLogin(){
           <input type="text" id="auth-page-nama" placeholder="Nama kamu" autocomplete="name"/>
         </div>
         <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="auth-page-email" placeholder="username kamu" autocapitalize="none" autocomplete="username"/>
+          <label for="auth-page-email">${(isBuat || isDaftar) ? "Email asli" : "Email atau username lama"}</label>
+          <input type="${(isBuat || isDaftar) ? "email" : "text"}" id="auth-page-email" placeholder="contoh: budi@gmail.com" autocapitalize="none" autocomplete="username"/>
         </div>
         <div class="form-group">
           <label>Password</label>
@@ -2304,10 +2304,11 @@ window.demoGoogleNow = async () => {
 window.demoEmailNow = async () => {
   const info = document.getElementById("demo-info"), btn = document.getElementById("demo-btn");
   if (info) info.textContent = "";
-  let email = (document.getElementById("demo-email")?.value || "").trim().toLowerCase(); if (email && email.indexOf("@") < 0) email = email.replace(/[^a-z0-9._-]/g, "") + "@shirose.com"; const password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
-  if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi username dan password."; } return; }
+  const email = (document.getElementById("demo-email")?.value || "").trim().toLowerCase(); const password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
+  if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi email dan password."; } return; }
+  if (!_emailBaruOk(email)) { if (info) { info.style.color = "var(--red)"; info.textContent = "Pakai email asli, contoh: budi@gmail.com."; } return; }
   if (btn) { btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
-  _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
+  _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _verifikasiEmail(); _pastikanKeluarLogin(); }
   catch (e) {
     console.error("Demo error:", e); try { FB.catatDiag && FB.catatDiag("gagal demo: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {}
     if (info) { info.style.color = "var(--red)"; info.textContent = e.code && String(e.code).startsWith("demo-") ? e.message : friendlyAuthError(e); }
@@ -2334,11 +2335,22 @@ window.googleLoginNow = async () => {
   }
 };
 
-// Kirim email reset password — dipakai user yang lupa password atau
-// mau ubah password akun yang tidak bisa login.
+const _emailBaruOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && !e.endsWith("@shirose.com");
+const _verifikasiEmail = () => FB.kirimVerifikasi()
+  .then(terkirim => { if (terkirim) toast("Cek email (juga folder Spam) lalu klik link verifikasinya 📧"); })
+  .catch(e => console.warn("verifikasi email:", e));
+
+// Lupa password: akun email asli dikirimi link reset; akun username lama tetap lewat admin.
 window.kirimResetPassword = async () => {
   const err = document.getElementById("auth-page-err");
-  if (err) { err.style.color = ""; err.innerHTML = `<div style="padding:10px;border:1px solid var(--pink);border-radius:8px;text-align:left;font-size:13px">🔑 <b>Lupa password?</b> Hubungi admin Shirose (WhatsApp) dan sebutkan <b>username</b> kamu. Admin akan mengatur ulang password-nya, progres belajarmu tetap aman.</div>`; }
+  const email = (document.getElementById("auth-page-email")?.value || "").trim().toLowerCase();
+  if (!err) return;
+  err.style.color = "";
+  if (!_emailBaruOk(email)) { err.textContent = "Isi email kamu di kolom atas, lalu tekan Lupa password. Akun username lama: hubungi admin Shirose (WhatsApp)."; return; }
+  try {
+    await FB.resetPassword(email);
+    err.textContent = "Kalau email itu terdaftar, link ganti password sudah dikirim. Cek juga folder Spam.";
+  } catch (e) { err.style.color = "var(--red)"; err.textContent = friendlyAuthError(e); }
 };
 
 // Login dulu lalu hapus akun — dipakai user yang orphan (ada di Auth
@@ -2394,7 +2406,11 @@ window.submitAuthPage = async () => {
   const err = document.getElementById("auth-page-err");
   if (err) err.innerHTML = "";
   if (!email || !pwd){
-    if (err) err.textContent = "Username dan password wajib diisi.";
+    if (err) err.textContent = "Email dan password wajib diisi.";
+    return;
+  }
+  if ((state.akMode === "buat" || state.akMode === "daftar") && !_emailBaruOk(email)){
+    if (err) err.textContent = "Pakai email asli, contoh: budi@gmail.com.";
     return;
   }
   if (pwd.length < 6){
@@ -2421,6 +2437,7 @@ window.submitAuthPage = async () => {
       await FB.login(email, pwd);
       toast("Selamat datang! 👋");
     }
+    _verifikasiEmail();
     _pastikanKeluarLogin();
     // onAuth listener yang memindahkan ke home (kalau akun terdaftar & aktif)
     // atau kembali ke halaman login dengan pesan (kalau akun ditolak).
