@@ -1,7 +1,8 @@
 # Audit ulang Choukai & Dokkai (N2 utama, N3 pembanding) — 24 Des 2026
 
 Hanya audit, **belum ada soal yang diubah**. Diukur dari 20 full exam yang live (`jlpt/index.json`).
-Angka "asli" diambil dari `benchmark.json` (audit 20 Nov, 101 paket soal asli).
+Angka "asli" diambil dari `benchmark.json` (audit 20 Nov: N2 dari 30 paket, N3 29 paket, hasil ekspor workbook
+soal asli yang tidak disimpan di repo). Workbook itu tidak saya buka hari ini.
 
 ## Kesimpulan
 
