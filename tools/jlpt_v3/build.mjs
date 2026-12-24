@@ -135,6 +135,13 @@ async function rakit(nama) {
 
   /* ---------- pemeriksaan ---------- */
   const semua = sections.flatMap((s) => s.items);
+  const rinci = fs.existsSync(path.join(root, `tools/jlpt_v3/${nama}/penjelasan.mjs`)) ? (await load("penjelasan")).default : {};
+  for (const [nomor, p] of Object.entries(rinci)) {
+    const it = semua[nomor - 1];
+    assert.equal(it?.opts[it.ans], p.k, `${nama}: penjelasan ${nomor} tidak cocok dengan kunci soalnya`);
+    assert.equal(p.opsi.length, it.opts.length, `${nama}: penjelasan ${nomor} harus satu per pilihan`);
+    Object.assign(it.ex, { terjemahan: p.tr, opsi: p.opsi.map((a, i) => `${it.ck ? i + 1 : "ABCD"[i]}. ${i === it.ans ? "✓ Benar" : "✗ Salah"} — ${a}`) });
+  }
   const besar = (s) => s.replace(/ゃ/g, "や").replace(/ゅ/g, "ゆ").replace(/ょ/g, "よ");
   for (const it of semua) {
     assert.equal(it.opts.length, ["即時応答", "発話表現"].includes(it.tipe_jp) ? 3 : 4, `${it.id}: jumlah pilihan`);
@@ -174,7 +181,8 @@ async function rakit(nama) {
 
 /* ---------- lembar tinjau (dibaca manusia) ---------- */
 function tinjau(pkg, nama) {
-  const bersih = (s) => String(s).replace(/<br>/g, "\n").replace(/<\/tr>/g, "\n").replace(/<\/t[dh]>/g, " | ").replace(/<small>.*?<\/small>/g, "").replace(/<u>(.*?)<\/u>/g, "**$1**").replace(/<[^>]+>/g, "").trim();
+  const tabel = (t) => "\n" + [...t.matchAll(/<tr>(.*?)<\/tr>/g)].map((r, i) => { const sel = [...r[1].matchAll(/<t[dh]>(.*?)<\/t[dh]>/g)].map((c) => c[1]); return `| ${sel.join(" | ")} |` + (i ? "" : `\n|${" --- |".repeat(sel.length)}`); }).join("\n") + "\n\n";
+  const bersih = (s) => String(s).replace(/<table>(.*?)<\/table>/g, (_, t) => tabel(t)).replace(/<br>/g, "\n").replace(/<\/tr>/g, "\n").replace(/<\/t[dh]>/g, " | ").replace(/<small>.*?<\/small>/g, "").replace(/<u>(.*?)<\/u>/g, "**$1**").replace(/<[^>]+>/g, "").trim();
   const md = [`# ${pkg.judul} — lembar tinjau`, "", "Dibuat otomatis dari `tools/jlpt_v3/` — jangan diedit langsung. ✓ = kunci. Belum ditinjau penutur asli.", ""];
   let terakhir = null, nomor = 0;
   for (const s of pkg.sections) {

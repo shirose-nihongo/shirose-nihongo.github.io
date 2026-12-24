@@ -788,9 +788,11 @@ function kwOpen(el) {
   const sh = document.createElement("div"); sh.id = "jx-kw";
   sh.innerHTML = `<div class="jx-kw-bg" onclick="JLPT.kwClose()"></div><div class="jx-kw-in" role="dialog" aria-label="Detail kanji">
     <button type="button" class="jx-kw-x" onclick="JLPT.kwClose()" aria-label="Tutup">✕</button>${body}
-    <div class="jx-row"><button class="btn" onclick="JLPT.kwSay()">🔊 Dengar</button><button class="btn ghost" onclick="JLPT.kwClose()">Tutup</button></div></div>`;
+    <div class="jx-row wrap"><button class="btn gold" data-rk>➕ Rangkuman</button><button class="btn" onclick="JLPT.kwSay()">🔊 Dengar</button><button class="btn ghost" onclick="JLPT.kwClose()">Tutup</button></div></div>`;
   sh.dataset.say = say; sh.dataset.read = read;
   document.body.append(sh);
+  const rk = ty === "w" ? D.words.get(key) : D.chars.get(key);
+  sh.querySelector("[data-rk]").onclick = () => { kwClose(); window.rangkumPopup?.({ jp: key, kana: read, arti: rk?.arti || "" }, "JLPT " + L + " Pembahasan"); };
 }
 function kwSay() {
   const sh = document.getElementById("jx-kw"); if (!sh) return;
