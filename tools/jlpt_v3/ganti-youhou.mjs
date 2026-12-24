@@ -21,6 +21,8 @@ for (const meta of idx.level[lv].full) {
   for (const q of pkg.sections.filter(s => s.tipe === 'youhou').flatMap(s => s.items)) {
     const kata = q.q.match(/<u>(.*?)<\/u>|「(.*?)」/).slice(1).find(Boolean);
     const d = data.get(kata);
+    // N1: hanya pengecoh yang janggal yang ditulis ulang, sisanya dibiarkan.
+    if (!d && lv === 'n1') continue;
     assert(d, `${meta.id}: belum ada data untuk ${kata}`);
     const benar = q.opts[q.ans];
     const salah = d.map(([s, k]) => {
