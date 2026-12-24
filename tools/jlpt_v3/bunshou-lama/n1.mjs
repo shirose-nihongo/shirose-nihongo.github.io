@@ -114,8 +114,8 @@ export default [
   ['わざわざ|さすがに|あながち|おいそれと', ['わざわざ望む = sengaja.', 'さすがに = memang sekalipun.', 'あながち butuh negatif.', 'おいそれと butuh negatif.']],
   ['だけ|ゆえ|そばから|かたがた', ['確かめて帰るだけなら.', 'ゆえなら salah.', 'そばから = berulang.', 'かたがた = sekaligus.']],
   ['なのである|たりとも ある|ならでは な|たるや', ['Penegasan.', 'Bentuk salah.', 'Bentuk salah.', 'たるや menandai topik, tidak menutup.']]] },
-{ t: '読まれない契約書', id: 'Menyetujui tanpa membaca.', jp: '新しいサービスを使うたびに、長い規約への同意を求められる。全文を読んでから画面を押す人がどれほどいるだろうか。恥ずかしながら、私もほとんど読まずに同意してきた一人である。事業者側は、同意を得た{1}には責任を果たしたと言うのかもしれない。だが、読まれないことを承知の上で長文を並べるのは、誠実な態度とは言い{2}。重要な点を冒頭に短くまとめる、不利な条件は色を変えて示すなど、工夫の仕方はあるはずだ。利用者の側も、面倒だからと目をつぶっていれば、いつの間にか思わぬ約束をさせられて{3}とも限らない。形だけの同意が積み重なる社会は危うい。理解できる形で示されて初めて、同意はその名に{4}ものになる。', q: [
-  ['以上|そばから|が早いか|ところで は', ['得た以上には... gunakan 以上 = selama sudah.', 'そばから tidak cocok.', 'が早いか tidak cocok.', 'ところで tidak cocok.']],
+{ t: '読まれない契約書', id: 'Menyetujui tanpa membaca.', jp: '新しいサービスを使うたびに、長い規約への同意を求められる。全文を読んでから画面を押す人がどれほどいるだろうか。恥ずかしながら、私もほとんど読まずに同意してきた一人である。事業者側は、同意を得た{1}、責任を果たしたと言うのかもしれない。だが、読まれないことを承知の上で長文を並べるのは、誠実な態度とは言い{2}。重要な点を冒頭に短くまとめる、不利な条件は色を変えて示すなど、工夫の仕方はあるはずだ。利用者の側も、面倒だからと目をつぶっていれば、いつの間にか思わぬ約束をさせられて{3}とも限らない。形だけの同意が積み重なる社会は危うい。理解できる形で示されて初めて、同意はその名に{4}ものになる。', q: [
+  ['以上|そばから|が早いか|ところで は', ['以上 = selama sudah (mendapat persetujuan).', 'そばから tidak cocok.', 'が早いか tidak cocok.', 'ところで tidak cocok.']],
   ['がたい|かねない|うる|抜く', ['言いがたい = sulit disebut.', '言いかねない = bisa saja berkata.', 'うる = mungkin, terbalik.', '言い抜く = berkata sampai tuntas.']],
   ['いない|いる|おく|しまう', ['いないとも限らない = bisa jadi.', 'いるとも限らない membalik makna.', 'おくとも限らない tidak cocok.', 'しまうとも限らない setelah させられて salah bentuk.']],
   ['値する|足らぬ|そぐわぬ|堪える', ['その名に値する = layak disebut.', 'Tidak cukup, terbalik.', 'Tidak sesuai, terbalik.', 'に堪える = sanggup menahan.']]] },
@@ -144,5 +144,10 @@ export default [
   ['ほか|まで|きり|しか も', ['任せるほかない = hanya bisa menyerahkan.', 'までない bermakna "tidak perlu", tidak cocok.', 'きりない bermakna "tanpa akhir".', 'Bentuk salah.']],
   ['ほう|そば|くせ|手前', ['便利なほうに身を任せる.', 'そばに = di samping.', 'くせに = padahal.', '手前に = di depan.']],
   ['である|でなし|たるや|なるまじ', ['よさそうである.', 'でなし = bukan.', 'たるや tidak menutup.', 'Bentuk salah.']]] },
+{ t: '聞き慣れない沈黙', id: 'Mematikan notifikasi.', jp: '休日に思い立って、通知をすべて切ってみた。最初の一時間は落ち着かなかった。大事な連絡を逃しているのではないかと、気が気で{1}のである。しかし昼を過ぎるころには、鳥の声や隣家の包丁の音が耳に入るようになった。ふだんは聞こえていても聞いていなかった音だ。夕方、端末を確認すると、急を要する用件は一つもなかった。私がいなくて{2}、世の中は滞りなく回っていたのである。拍子抜けすると同時に、肩の荷が下りた。常に応答できる状態でいることは、いつも半分だけどこかに気を取られていることを意味する。月に一日{3}いいから、誰にも呼ばれない時間を持ちたい。不便を覚悟してでも、そうする価値はあると思わずには{4}。', q: [
+  ['なかった|ならなかった|すまなかった|たまらなかった', ['気が気でない = sangat cemas.', '気が気でならない bukan idiom.', 'Tidak cocok.', 'Tidak cocok.']],
+  ['も|こそ|さえ|まで', ['いなくても = walau tidak ada.', 'こそ tidak cocok.', 'さえ tidak membentuk ても.', 'まで tidak cocok.']],
+  ['でも|こそ|しか|きり', ['一日でもいい = walau sehari pun.', 'こそいい salah.', 'しか butuh negatif.', 'きりいい salah.']],
+  ['いられない|おけない|すまない|たまらない', ['思わずにはいられない = tak bisa tidak berpikir.', 'ずにはおけない untuk efek pada pihak lain.', 'ずにはすまない = kewajiban.', 'Bentuk salah.']]] },
 //+
 ];
