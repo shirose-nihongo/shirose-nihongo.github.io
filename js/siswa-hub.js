@@ -9,7 +9,7 @@
  * Route: #profile, #profile/akses, #profile/nilai
  * Hanya MEMBACA data yang sudah ada (tidak mengubah aturan akses).
  * ===================================================================== */
-import { initSswCore, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261223c";
+import { initSswCore, kaiwaUmumBoleh, sswAdaAkses, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261226b";
 
 const LOADERS = {};
 let C = null;   // { FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }
@@ -144,15 +144,11 @@ async function tabAkses() {
   if (!state.user) return `<div class="empty">Masuk dulu.</div>`;
   const guru = FB.userIsGuru();
   const nonaktif = s.status === "nonaktif";
-  const jlpt = LVS.map(l => { const ok = C.canAccessLevel(l); return `<button class="hub-tile ${ok ? "" : "lock"}" onclick="${ok ? `pilihLevel('${l}')` : `toast('🔒 JLPT ${l.toUpperCase()} dikunci. Hubungi guru.')`}"><b>${ok ? "" : "🔒 "}JLPT ${l.toUpperCase()}</b><small>${ok ? "Terbuka · ketuk untuk belajar" : "Dikunci guru"}</small></button>`; }).join("");
-  const jft = Object.entries(JFT_LV).map(([l, v]) => { const ok = C.canAccessLevel(l); return `<button class="hub-tile ${ok ? "" : "lock"}" onclick="${ok ? "route('jft')" : `toast('🔒 JFT ${v.nama} dikunci. Hubungi guru.')`}"><b>${ok ? "" : "🔒 "}JFT ${v.jp}</b><small>${v.nama}${ok ? "" : " · dikunci"}</small></button>`; }).join("");
+  const jlpt = LVS.filter(C.canAccessLevel).map(l => `<button class="hub-tile" onclick="pilihLevel('${l}')"><b>JLPT ${l.toUpperCase()}</b><small>Terbuka · ketuk untuk belajar</small></button>`).join("");
+  const jft = Object.entries(JFT_LV).filter(([l]) => C.canAccessLevel(l)).map(([, v]) => `<button class="hub-tile" onclick="route('jft')"><b>JFT ${v.jp}</b><small>${v.nama}</small></button>`).join("");
   const bidang = await sswTersedia();
-  const sswUmumTutup = !guru && s.aksesSsw === false;
-  const ssw = bidang.map(b => {
-    const ok = !sswUmumTutup && sswAllowed(b.slug) && b.hasContent !== false;
-    const nama = esc(b.nama || b.slug);
-    return `<button class="hub-tile ${ok ? "" : "lock"}" onclick="${ok ? `route('ssw-peta/${b.slug}')` : `toast('🔒 SSW ${nama.replace(/'/g, "")} dikunci. Hubungi guru.')`}"><b>${ok ? "" : "🔒 "}${nama}</b><small>${esc(b.jp || "")} · ${ok ? "Terbuka" : "Dikunci"}</small></button>`;
-  }).join("");
+  const bidangBuka = bidang.filter(b => sswAllowed(b.slug) && b.hasContent !== false);
+  const ssw = bidangBuka.map(b => `<button class="hub-tile" onclick="route('ssw-peta/${b.slug}')"><b>${esc(b.nama || b.slug)}</b><small>${esc(b.jp || "")} · Terbuka</small></button>`).join("");
   const akunInfo = `<div class="hub-info">
       <span>Peran akun</span><span><span class="hub-badge">${peran()}</span></span>
       <span>Kelas</span><span>${s.kelas ? `<b>${esc(s.kelas)}</b>` : '<i style="color:var(--gray)">Belum masuk kelas</i>'}</span>
@@ -161,16 +157,16 @@ async function tabAkses() {
     <p style="font-size:12px; color:var(--gray); margin:10px 0 0">${guru ? "Peran, kelas, dan akses siswa diatur di Dashboard Guru." : "Kelas, peran, dan hak akses diatur oleh guru/admin supaya akunmu aman."}</p>
     ${guru ? `<a class="btn sm" style="margin-top:8px; display:inline-block" href="./teacher.html">🛠️ Atur kelas, status &amp; akses siswa</a>` : ""}`;
   const dasar = `<button class="hub-tile" onclick="route('kana')"><b>あ・ア Hiragana &amp; Katakana</b><small>Dasar menulis · tanpa pilih level</small></button>
-    <button class="hub-tile" onclick="route('kaiwa')"><b>会話 Kaiwa</b><small>Umum (langganan JLPT/JFT) &amp; Kaiwa SSW (per bidang)</small></button>
-    <button class="hub-tile" onclick="route('mensetsu')"><b>面接 Mensetsu</b><small>Wawancara kerja · mengikuti akses SSW</small></button>${guru ? `<button class="hub-tile" onclick="location.href='./teacher.html'"><b>師 Dashboard Guru</b><small>Bank soal, laporan, siswa</small></button>` : ""}`;
+    ${kaiwaUmumBoleh() || bidangBuka.length ? `<button class="hub-tile" onclick="route('kaiwa')"><b>会話 Kaiwa</b><small>Umum (langganan JLPT/JFT) &amp; Kaiwa SSW (per bidang)</small></button>` : ""}
+    ${sswAdaAkses() ? `<button class="hub-tile" onclick="route('mensetsu')"><b>面接 Mensetsu</b><small>Wawancara kerja · mengikuti akses SSW</small></button>` : ""}${guru ? `<button class="hub-tile" onclick="location.href='./teacher.html'"><b>師 Dashboard Guru</b><small>Bank soal, laporan, siswa</small></button>` : ""}`;
   LOADERS["kelola"] = kelolaLoader;
   const kelola = guru ? `<div class="hub-card" id="hc-kelola" style="margin-top:18px"><button onclick="hubNilai('kelola')"><span><b>⚙️ Kelola akses kelas &amp; siswa</b><small>Atur akses JLPT, JFT, tiap bidang SSW, kelas, status &amp; peran — langsung dari sini</small></span><span class="car">▶</span></button><div class="hub-body"></div></div>` : "";
   return `
     <h3 class="hub-grp" style="margin-top:4px">Akun</h3>${akunInfo}
     ${kelola}
-    <h3 class="hub-grp">🎌 JLPT</h3><div class="hub-grid">${jlpt}</div>
-    <h3 class="hub-grp">📘 JFT-Basic</h3><div class="hub-grid">${jft}</div>
-    <h3 class="hub-grp">🛠️ SSW 特定技能 <small style="color:var(--gray); font-weight:400">(${bidang.length} bidang, akses tiap bidang terpisah)</small> ${sswUmumTutup ? '<span class="hub-badge no">Semua SSW ditutup</span>' : ""}</h3><div class="hub-grid">${ssw || '<div class="empty">Belum ada bidang.</div>'}</div>
+    ${jlpt ? `<h3 class="hub-grp">🎌 JLPT</h3><div class="hub-grid">${jlpt}</div>` : ""}
+    ${jft ? `<h3 class="hub-grp">📘 JFT-Basic</h3><div class="hub-grid">${jft}</div>` : ""}
+    ${ssw ? `<h3 class="hub-grp">🛠️ SSW 特定技能</h3><div class="hub-grid">${ssw}</div>` : ""}
     <h3 class="hub-grp">🎴 Dasar &amp; Wawancara</h3><div class="hub-grid">${dasar}</div>`;
 }
 

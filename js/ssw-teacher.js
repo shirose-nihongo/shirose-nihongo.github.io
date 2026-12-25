@@ -1,6 +1,6 @@
 // Panel guru SSW: aktif/nonaktif bidang, urutan, tambah bidang, status bab (Draft/Published/Hidden), progres siswa.
 // Menonaktifkan bidang TIDAK menghapus progres siswa (dokumen progres tidak disentuh).
-import { DEFAULT_BIDANG, esc, STATUS_LABEL } from "./ssw-core.js?v=20261223c";
+import { DEFAULT_BIDANG, esc, STATUS_LABEL } from "./ssw-core.js?v=20261226b";
 
 const TEMA = ["building", "kaigo", "factory", "restaurant", "farm", "construction", "hotel", "generic"];
 const BAB_ST = { published: "Published (tampil untuk siswa)", draft: "Draft (hanya guru)", hidden: "Hidden (disembunyikan)" };
@@ -88,20 +88,19 @@ async function aksesHtml() {
       <button class="btn ghost sm" onclick="SSWT.massal(false)">🚫 Blokir yang tampil</button></div>
     ${rows ? `<div class="table-wrap" style="max-height:340px;overflow:auto"><table><tbody>${rows}</tbody></table></div>` : `<div style="color:var(--gray)">Tidak ada siswa.</div>`}</div>`;
 }
-/* ---- Akses per bidang: siswa (prioritas 1) → kelas (prioritas 2) → bawaan (hanya Building Cleaning terbuka) ---- */
+/* ---- Akses per bidang: siswa (prioritas 1) → kelas (prioritas 2) → bawaan (terkunci) ---- */
 const bidangSelect = () => `<select onchange="SSWT.filter('bidang',this.value)"><option value="">Semua SSW (blokir total)</option>${BID.filter(b => !b.induk).map(b => `<option value="${esc(b.slug)}" ${VIEW.bidang === b.slug ? "selected" : ""}>Bidang: ${esc(b.nama)}</option>`).join("")}</select>`;
 const tri = (v) => typeof v === "boolean" ? (v ? "1" : "0") : "";
 const triSel = (cur, fn) => `<select onchange="${fn}"><option value="" ${cur === "" ? "selected" : ""}>Ikut bawaan</option><option value="1" ${cur === "1" ? "selected" : ""}>Boleh</option><option value="0" ${cur === "0" ? "selected" : ""}>Blokir</option></select>`;
 async function aksesBidangHtml(kelas, vis) {
   const slug = VIEW.bidang, b = BID.find(x => x.slug === slug) || { nama: slug };
   try { KLS = await FB.listKelas(); } catch (e) { KLS = []; }
-  const bawaan = slug === "building-cleaning";
-  const efektif = (x) => { const a = (x.aksesSswBidang || {})[slug]; if (typeof a === "boolean") return a; const k = (KLS.find(k => k.nama === x.kelas)?.aksesSswBidang || {})[slug]; if (typeof k === "boolean") return k; return bawaan; };
+  const efektif = (x) => { const a = (x.aksesSswBidang || {})[slug]; if (typeof a === "boolean") return a; const k = (KLS.find(k => k.nama === x.kelas)?.aksesSswBidang || {})[slug]; if (typeof k === "boolean") return k; return false; };
   const kRows = KLS.map(k => `<tr><td>${esc(k.nama || k.id)}</td><td style="text-align:right">${triSel(tri((k.aksesSswBidang || {})[slug]), `SSWT.aksesKelas('${k.id}',this.value)`)}</td></tr>`).join("");
   const rows = vis.map(x => `<tr><td>${esc(x.nama || x.email || x.uid)}<div style="color:var(--gray);font-size:12px">${esc(x.kelas || "-")} · sekarang: <b style="color:${x.aksesSsw === false ? "var(--red)" : efektif(x) ? "var(--green,#10b981)" : "var(--red)"}">${x.aksesSsw === false ? "SSW diblokir total" : efektif(x) ? "boleh" : "terkunci"}</b></div></td>
     <td style="text-align:right">${triSel(tri((x.aksesSswBidang || {})[slug]), `SSWT.aksesBidang('${x.uid}',this.value)`)}</td></tr>`).join("");
   return `<div class="card" style="margin-bottom:14px"><b>🔑 Akses bidang: ${esc(b.nama)}</b>
-    <div style="color:var(--gray);font-size:12px;margin:4px 0 8px">Urutan: pengaturan siswa → pengaturan kelas → bawaan (${bawaan ? "terbuka" : "terkunci"}). Mengunci akses tidak menghapus progres.</div>
+    <div style="color:var(--gray);font-size:12px;margin:4px 0 8px">Urutan: pengaturan siswa → pengaturan kelas → bawaan (terkunci). Mengunci akses tidak menghapus progres.</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">${bidangSelect()}
       <select onchange="SSWT.filter('kelas',this.value)"><option value="">Semua kelas</option>${kelas.map(k => `<option ${VIEW.kelas === k ? "selected" : ""}>${esc(k)}</option>`).join("")}</select>
       <input placeholder="Cari nama/email" value="${esc(VIEW.cari)}" style="width:160px" onchange="SSWT.filter('cari',this.value)">
