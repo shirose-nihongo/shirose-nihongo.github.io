@@ -14,15 +14,17 @@ await pg.evaluate(async ([css, links, B]) => {
   const s = document.createElement("style"); s.textContent = css; document.head.append(s);
   links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
   window.route = () => {};
-  window.__m = await import(B + "js/dunia.js"); window.__r = await import(B + "js/dunia-rintangan.js?v=20261225c"); window.__a = await import(B + "js/arah.js?v=20261225a");
+  window.__m = await import(B + "js/dunia.js"); window.__r = await import(B + "js/dunia-rintangan.js?v=20261225e"); window.__a = await import(B + "js/arah.js?v=20261225a");
   document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
 }, [css, fs.readdirSync("css").filter(f => f.endsWith(".css")), B]);
 for (const id of ["kerajaan", "ueno", "sudou", "halaman", "kamar", "konbini", "klinik", "kafe", "desa", "pelabuhan", "sekolah"]) {
   const putus = await pg.evaluate((id) => {
-    const { SCENES } = window.__m, { carijalan, bebas } = window.__r, sc = SCENES[id];
+    const { SCENES } = window.__m, { carijalan, bebas, terhalang } = window.__r, sc = SCENES[id];
     const awal = [sc.spawn, ...Object.values(sc.spawnDari || {})].map(p => bebas(id, ...p)), out = [];
     for (const t of sc.titik) for (const a of awal) {   // harus sampai dalam jarak tombol aksi (R = 5,5; y dibobot 1,3)
-      const e = carijalan(id, a, t).at(-1) || a, d = Math.hypot(e.x - t.x, (e.y - t.y) * 1.3);
+      const j = carijalan(id, a, t), e = j.at(-1) || a;
+      [a, ...j].slice(0, -1).forEach((p, i) => { const q = j[i], n = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / .25); for (let k = 1; k < n; k++) if (terhalang(id, p.x + (q.x - p.x) * k / n, p.y + (q.y - p.y) * k / n)) { out.push(`${t.label}: rute menabrak di ${(p.x + (q.x - p.x) * k / n).toFixed(1)},${(p.y + (q.y - p.y) * k / n).toFixed(1)}`); break; } });
+      const d = Math.hypot(e.x - t.x, (e.y - t.y) * 1.3);
       if (d > 4.5) out.push(`${t.label} dari ${a.x.toFixed()},${a.y.toFixed()} (sisa ${d.toFixed(1)})`);
     }
     return out;
@@ -36,11 +38,13 @@ for (const m of ["semi", "panas", "gugur", "dingin"]) for (const j of ["", "-mal
 const arah = await pg.evaluate(() => [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]].map(p => window.__a.indeksArah(...p)).join(""));
 ok(arah === "01234567", "indeks 8 arah " + arah);
 await pg.evaluate(() => DN.pergi("sekolah")); await pg.waitForTimeout(1500);
-const lihat = () => pg.evaluate(() => { const s = document.querySelector("#dn-me svg"), t = q => { const e = s.querySelector(q); return e ? e.style.display !== "none" : null; }; return { mata: t('[data-slot="mata"]'), kepala: t('[data-arah="kepala"]'), flip: document.getElementById("dn-me").classList.contains("flip") }; });
+await pg.waitForFunction(() => document.getElementById("dn-me")?.__sprite, null, { timeout: 40000 });   // model 3D siap
+const lihat = () => pg.evaluate(() => { const me = document.getElementById("dn-me"), k = me.querySelector(".dn-3d"); return { arah: me.__hadap ?? 0, gambar: k.toDataURL() }; });
+const depan = (await lihat()).gambar;
 // tahan tombol sampai arahnya benar (paling lama 8 detik, untuk mesin yang sedang sibuk)
 const tahan = async (tombol, benar) => { await pg.keyboard.down(tombol); let v; for (let i = 0; i < 40 && !benar(v = await lihat()); i++) await pg.waitForTimeout(200); await pg.keyboard.up(tombol); return benar(v); };
-ok(await tahan("ArrowUp", v => v.mata === false && v.kepala === true), "jalan ke atas: terlihat punggung");
-ok(await tahan("ArrowDown", v => v.mata === true && v.kepala === false), "jalan ke bawah: terlihat muka");
-ok(await tahan("ArrowLeft", v => v.flip && v.mata), "jalan ke kiri: menyamping ke kiri");
+ok(await tahan("ArrowUp", v => v.arah === 4 && v.gambar !== depan), "jalan ke atas: terlihat punggung");
+ok(await tahan("ArrowDown", v => v.arah === 0), "jalan ke bawah: terlihat muka");
+ok(await tahan("ArrowLeft", v => v.arah === 6 && v.gambar !== depan), "jalan ke kiri: menyamping ke kiri");
 ok(!errs.length, "tanpa error halaman " + errs.join("|")); ok(!hilang.length, "tanpa berkas hilang " + hilang.join(" "));
 await br.close();

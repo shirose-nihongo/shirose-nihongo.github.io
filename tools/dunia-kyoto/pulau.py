@@ -89,8 +89,8 @@ def peti_kemas(x, y, warna, w=11, yaw=0):
             g.kotak(c, 0, 2.2, k * 4.4, w, 4.4, 4.2)
             for a in np.arange(-w / 2 + .6, w / 2, .95):
                 g.kotak(c, a, -.08, k * 4.4 + .3, .4, .3, 3.6)
-            for z in (0, 3.95):
-                g.kotak("besi", 0, 2.2, k * 4.4 + z, w + .15, 4.55, .25)
+            for z in (0, 4.05):
+                g.kotak("besi" if not z else c, 0, 2.2, k * 4.4 + z, w + .15, 4.55, .25)
     isi(x, y, f, yaw)
 
 

@@ -8,8 +8,8 @@ import { papanNama } from "./dunia-label.js?v=20261225d";
 import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261223c";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261225c";
-import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261225b";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
+import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261225e";
+import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261225c";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, KISI_KYOTO);
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
@@ -24,12 +24,12 @@ const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) => {
 export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][Math.floor((t.getMonth() + 1) % 12 / 3)] + (t.getHours() >= 6 && t.getHours() < 18 ? "" : "-malam");
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 import { pasangRumah } from "./dunia-rumah.js?v=20261225b";   // tidur, masak, kartu profil
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261225c";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261225d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261223c";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
-  ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
+  ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
   : `<div class="dn-npc dn-ni ${kelas}"${idEl} data-n="${id}" style="${gaya}"><span class="dn-av">${svgNpc(id)}</span></div>`;
 
 const nm = (id, x, y, elId) => NPC[id] ? `<span class="dn-nm" id="nm-${elId}" style="left:${x}%;top:${y}%"><b>${NPC[id].nama}</b><i>${NPC[id].lv.toUpperCase()}</i></span>` : "";
@@ -312,7 +312,7 @@ export async function renderDunia() {
 function penanda(t) {
   const pos = `left:${t.x}%;top:${t.y}%`, kotak = `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
   if (t.ikon) return `<span class="dn-koin" data-s="${esc(t.slug)}" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
-  if (t.bos) return `<img class="dn-npc dn-bos" src="${IMG("bos-" + t.bos)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y - 5}%;z-index:${Math.round(t.y * 10 - 50)}">${kotak}<span class="dn-lb dn-lb-npc" style="${pos}"><b lang="ja">${esc(t.jp)}</b><i>${esc(t.label)}</i></span>`;
+  if (t.bos) return `<img class="dn-npc dn-bos" src="${IMG("bos3d-" + t.bos)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y - 5}%;z-index:${Math.round(t.y * 10 - 50)}">${kotak}<span class="dn-lb dn-lb-npc" style="${pos}"><b lang="ja">${esc(t.jp)}</b><i>${esc(t.label)}</i></span>`;
   if (t.aksi === "keluar") return `${kotak}<span class="dn-lb dn-lb-pintu" style="${pos}">${papanNama(t.label)}</span>`;
   if (t.aksi === "npc" || t.polos) return "";
   return `${kotak}<span class="dn-lb${t.npc ? " dn-lb-npc" : ""}" style="${pos}">${papanNama(t.label)}</span>`;
@@ -354,7 +354,7 @@ function masukScene(id, dariId) {
   W.ro?.disconnect(); W.ro?.observe(document.getElementById("dn-view"));
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
   // karakter 3D menyusul di belakang layar: siswa dulu, lalu warga satu per satu; gambar 2D tampil sampai siap
-  import("./sprite-3d.js?v=20261225b").then(m => {
+  import("./sprite-3d.js?v=20261225c").then(m => {
     m.pasang3D(document.getElementById("dn-me"), karSaya(), .62).then(() => DN.kepingProfil());
     st.querySelectorAll(".dn-ni").forEach(e => { const k = lawanNpc(e.dataset.n)?.kar; if (k) m.pasang3D(e, k, sc.luas ? .3 : .5); });
   }).catch(() => {});
@@ -550,9 +550,10 @@ const DN = window.DN = {
   bicara(id) {
     const n = NPC[id], el = root(); if (!n || !el) return;
     W.dialog = id; document.getElementById("dn-dlg")?.remove();
-    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><div class="dn-dlg-k"><div class="dn-dlg-av">${n.img ? `<img src="${IMG("npc-" + n.img)}" alt="">` : svgNpc(id)}</div>
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><div class="dn-dlg-k"><div class="dn-dlg-av">${n.img ? `<img src="${IMG("npc3d-" + n.img)}" alt="">` : svgNpc(id)}</div>
       <div id="dn-dlg-isi"></div></div></div>`);
     W.obn = 0; W.shiri = null; DN.menu0(id);
+    if (!n.img) import("./sprite-3d.js?v=20261225c").then(m => m.potretDepan(lawanNpc(id).kar)).then(c => document.querySelector("#dn-dlg .dn-dlg-av")?.replaceChildren(c)).catch(() => {});   // gagal: gambar 2D tetap tampil
   },
   /* menu utama NPC: cerita + pilihan duel / shiritori / ngobrol */
   menu0(id) {

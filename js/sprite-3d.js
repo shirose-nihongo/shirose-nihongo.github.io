@@ -9,7 +9,20 @@ import { karakter3D, mutu, panggung, putar } from "./karakter-3d.js";
 const LEBAR = 700, TINGGI = 660, KAKI = 60, ELEV = 24 * Math.PI / 180;   // bidang potret (satuan SVG); telapak kaki 60 di atas tepi bawah
 const LANGKAH = [0, 1, -1], URUT = [1, 0, 2, 0], TEMPO = 125;
 const lembar = new Map();
-let P = null, antre = Promise.resolve();
+let P = null, sibuk = false;
+const antre = [];
+
+/* satu potret pada satu waktu, saat browser senggang; `dulu` = menyalip (dialog & duel yang sedang dilihat siswa) */
+const jadwal = (kerja, dulu) => new Promise((ok, gagal) => { antre[dulu ? "unshift" : "push"]({ kerja, ok, gagal }); if (!sibuk) proses(); });
+async function proses() {
+  sibuk = true;
+  while (antre.length) {
+    const t = antre.shift();
+    await new Promise(ok => (window.requestIdleCallback || setTimeout)(ok, { timeout: 400 }));
+    try { t.ok(await t.kerja()); } catch (e) { t.gagal(e); }
+  }
+  sibuk = false;
+}
 
 /* kaki diayun dari pinggul, tangan berlawanan dari bahu */
 function ayun(grup, s) {
@@ -46,15 +59,27 @@ async function potret(kar, px) {
   return { k, w, h };
 }
 
-/** Ganti gambar SVG di `me` (.dn-me/.dn-ni) dengan sprite 3D. Dikerjakan berurutan saat browser senggang. */
-export function pasang3D(me, kar, px = .48) {
-  const av = me?.querySelector(".dn-av"); if (!av) return Promise.resolve();
+function ambil(kar, px, dulu) {
   const kunci = JSON.stringify([px, kar.equipped, kar.skinTone, kar.hairColor, kar.body, kar.bentuk]);
   if (!lembar.has(kunci)) {
     if (lembar.size > 40) lembar.delete(lembar.keys().next().value);
-    lembar.set(kunci, antre = antre.catch(() => {}).then(() => new Promise(ok => (window.requestIdleCallback || setTimeout)(ok, { timeout: 400 }))).then(() => potret(kar, px)));
+    const p = jadwal(() => potret(kar, px), dulu);
+    p.catch(() => lembar.delete(kunci)); lembar.set(kunci, p);
   }
-  return lembar.get(kunci).then(({ k, w, h }) => {
+  return lembar.get(kunci);
+}
+
+/** Satu potret 3D (arah 0 = depan) sebagai kanvas. */
+export async function potretDepan(kar, px = .62, arah = 0) {
+  const { k, w, h } = await ambil(kar, px, true), c = document.createElement("canvas");
+  c.width = w; c.height = h; c.className = "dn-3d"; c.getContext("2d").drawImage(k, arah * w, 0, w, h, 0, 0, w, h);
+  return c;
+}
+
+/** Ganti gambar SVG di `me` (.dn-me/.dn-ni) dengan sprite 3D. Dikerjakan berurutan saat browser senggang. */
+export function pasang3D(me, kar, px = .48) {
+  const av = me?.querySelector(".dn-av"); if (!av) return Promise.resolve();
+  return ambil(kar, px).then(({ k, w, h }) => {
     if (!me.isConnected) return;
     const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = w; c.height = h; c.className = "dn-3d";
     let akhir = "", henti = 0;
@@ -66,5 +91,5 @@ export function pasang3D(me, kar, px = .48) {
       gambar(arah, jalan ? URUT[Math.floor(kini / TEMPO) % 4] : 0);
       clearTimeout(henti); if (jalan) henti = setTimeout(() => gambar(me.__hadap ?? 0, 0), 160);
     };
-  }).catch(e => { lembar.delete(kunci); console.warn("sprite 3D gagal, pakai gambar 2D:", e?.message || e); });
+  }).catch(e => console.warn("sprite 3D gagal, pakai gambar 2D:", e?.message || e));
 }

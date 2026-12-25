@@ -1,7 +1,7 @@
 /* =====================================================================
  * ARENA DUEL — adu cepat tebak arti kartu melawan bos & NPC.
  * Karakter pemain : sistem karakter SVG repo (renderCharacter), animasi CSS.
- * Lawan           : ./assets/dunia/{bos,npc}-*.webp   Latar: arena-bos.webp
+ * Lawan           : ./assets/dunia/{bos3d,npc3d}-*.webp   Latar: sendagi/arena.webp
  * Data soal       : ./data/kosakata-{n5..n1}.json (sudah ada)
  * Progres         : localStorage `shirose-duel:{uid}` ; hadiah awardXP sekali per lawan (kemenangan pertama)
  * Route           : #duel
@@ -21,20 +21,20 @@ const simpan = (p) => { try { localStorage.setItem(KEY(), JSON.stringify(p)); } 
 
 /* wait: jeda rata-rata lawan menjawab (ms); akurasi: peluang jawabannya benar */
 export const LAWAN = [
-  { id: "slime", nama: "Raja Slime", jp: "スライム王", img: "bos-slime", bos: 1, lv: "n5", wait: 4600, akurasi: .6 },
-  { id: "golem", nama: "Golem Lumut", jp: "ゴーレム", img: "bos-golem", bos: 1, lv: "n4", wait: 4000, akurasi: .68 },
-  { id: "oni", nama: "Oni Merah", jp: "赤鬼", img: "bos-oni", bos: 1, lv: "n3", wait: 3500, akurasi: .75 },
-  { id: "tengu", nama: "Tengu", jp: "天狗", img: "bos-tengu", bos: 1, lv: "n2", wait: 3000, akurasi: .82 },
-  { id: "ryu", nama: "Naga Biru", jp: "龍", img: "bos-ryu", bos: 1, lv: "n1", wait: 2600, akurasi: .88 },
-  { id: "samurai", nama: "Samurai Bayangan", jp: "影武者", img: "bos-samurai", bos: 1, lv: "n1", wait: 2000, akurasi: .94 },
-  { id: "raja", nama: "Raja Tua", jp: "王様", img: "npc-raja", lv: "n5", wait: 5200, akurasi: .6 },
-  { id: "penjahit", nama: "Penjahit", jp: "仕立て屋", img: "npc-penjahit", lv: "n5", wait: 5000, akurasi: .6 },
-  { id: "pandai-besi", nama: "Pandai Besi", jp: "鍛冶屋", img: "npc-pandai-besi", lv: "n4", wait: 4600, akurasi: .65 },
-  { id: "penjaga-buku", nama: "Penjaga Buku", jp: "司書", img: "npc-penjaga-buku", lv: "n3", wait: 4200, akurasi: .7 },
-  { id: "penata-rias", nama: "Penata Rias", jp: "美容師", img: "npc-penata-rias", lv: "n4", wait: 4600, akurasi: .65 },
-  { id: "guru", nama: "Guru", jp: "先生", img: "npc-guru", lv: "n2", wait: 3800, akurasi: .75 },
-  { id: "juru-masak", nama: "Juru Masak", jp: "料理人", img: "npc-juru-masak", lv: "n3", wait: 4200, akurasi: .7 },
-  { id: "pendeta", nama: "Pendeta", jp: "巫女", img: "npc-pendeta", lv: "n2", wait: 3800, akurasi: .75 },
+  { id: "slime", nama: "Raja Slime", jp: "スライム王", img: "bos3d-slime", bos: 1, lv: "n5", wait: 4600, akurasi: .6 },
+  { id: "golem", nama: "Golem Lumut", jp: "ゴーレム", img: "bos3d-golem", bos: 1, lv: "n4", wait: 4000, akurasi: .68 },
+  { id: "oni", nama: "Oni Merah", jp: "赤鬼", img: "bos3d-oni", bos: 1, lv: "n3", wait: 3500, akurasi: .75 },
+  { id: "tengu", nama: "Tengu", jp: "天狗", img: "bos3d-tengu", bos: 1, lv: "n2", wait: 3000, akurasi: .82 },
+  { id: "ryu", nama: "Naga Biru", jp: "龍", img: "bos3d-ryu", bos: 1, lv: "n1", wait: 2600, akurasi: .88 },
+  { id: "samurai", nama: "Samurai Bayangan", jp: "影武者", img: "bos3d-samurai", bos: 1, lv: "n1", wait: 2000, akurasi: .94 },
+  { id: "raja", nama: "Raja Tua", jp: "王様", img: "npc3d-raja", lv: "n5", wait: 5200, akurasi: .6 },
+  { id: "penjahit", nama: "Penjahit", jp: "仕立て屋", img: "npc3d-penjahit", lv: "n5", wait: 5000, akurasi: .6 },
+  { id: "pandai-besi", nama: "Pandai Besi", jp: "鍛冶屋", img: "npc3d-pandai-besi", lv: "n4", wait: 4600, akurasi: .65 },
+  { id: "penjaga-buku", nama: "Penjaga Buku", jp: "司書", img: "npc3d-penjaga-buku", lv: "n3", wait: 4200, akurasi: .7 },
+  { id: "penata-rias", nama: "Penata Rias", jp: "美容師", img: "npc3d-penata-rias", lv: "n4", wait: 4600, akurasi: .65 },
+  { id: "guru", nama: "Guru", jp: "先生", img: "npc3d-guru", lv: "n2", wait: 3800, akurasi: .75 },
+  { id: "juru-masak", nama: "Juru Masak", jp: "料理人", img: "npc3d-juru-masak", lv: "n3", wait: 4200, akurasi: .7 },
+  { id: "pendeta", nama: "Pendeta", jp: "巫女", img: "npc3d-pendeta", lv: "n2", wait: 3800, akurasi: .75 },
 ];
 const HP = 100, DMG = 20, BATAS = 9000;   // BATAS: waktu per kartu (ms)
 
@@ -95,7 +95,7 @@ const DU = window.DU = {
     Musik.tempur();
     D = { l, v, hpP: HP, hpL: HP, no: 0, kunci: false, selesai: false };
     el.classList.add("du-penuh");   // duel memenuhi seluruh layar
-    el.innerHTML = `<div class="du-stage" id="du-stage" style="background-image:url(./assets/dunia/arena-bos.webp)">
+    el.innerHTML = `<div class="du-stage" id="du-stage" style="background-image:url(./assets/dunia/sendagi/arena.webp)">
       <div class="du-hud"><div class="du-bar"><i id="du-hp-p"></i><span>Kamu</span></div><div class="du-bar l"><i id="du-hp-l"></i><span>${esc(l.nama)}</span></div></div>
       <div class="du-fighter p" id="du-p"><div class="du-av">${avatar()}</div></div>
       <div class="du-fighter l" id="du-l">${l.svg ? `<div class="du-av">${l.svg}</div>` : `<img src="./assets/dunia/${l.img}.webp" alt="">`}</div>
@@ -103,6 +103,8 @@ const DU = window.DU = {
     </div>
     <div class="du-card-q" id="du-q"></div>
     <div class="du-foot"><button class="btn" onclick="DU.menu()">Menyerah</button></div>`;
+    // petarung 3D: keduanya serong ke kanan, CSS mencerminkan lawan; gambar 2D tampil sampai siap
+    import("./sprite-3d.js?v=20261225c").then(m => [["du-p", S().siswa?.karakter || {}], ["du-l", l.kar]].forEach(([w, k]) => k && m.potretDepan(k, .62, 1).then(c => document.querySelector(`#${w} .du-av`)?.replaceChildren(c)).catch(() => {}))).catch(() => {});
     setTimeout(() => DU.kartu(), 700);
   },
   kartu() {
@@ -181,7 +183,8 @@ function animSerang(siapa, dmg) {
   // pose menyerang sesuai senjata (tebas / tusuk / hantam / sihir…): ganti gambar karakter dengan versi "attack" dari weapon-anim, lalu kembalikan
   const av = pen?.querySelector(".du-av"), kar = siapa === "p" ? S().siswa?.karakter : D?.l?.kar;
   const bersenjata = kar?.equipped?.item_tangan && kar.equipped.item_tangan !== "none";
-  if (av && kar && !bersenjata) { pasangKaki(pen); av.classList.add("pukul"); setTimeout(() => av.classList.remove("pukul"), 700); }   // tanpa senjata: meninju (kedua lengan)
+  if (av?.querySelector(".dn-3d")) { /* potret 3D: cukup gerakan menyerang + efek senjata, jangan diganti gambar 2D */ }
+  else if (av && kar && !bersenjata) { pasangKaki(pen); av.classList.add("pukul"); setTimeout(() => av.classList.remove("pukul"), 700); }   // tanpa senjata: meninju (kedua lengan)
   else if (av && kar) { try { const asli = av.innerHTML, svg = charSvg({ ...kar, wstate: "attack" }, "netral"); if (svg) { av.innerHTML = svg; setTimeout(() => { if (av.isConnected) av.innerHTML = asli; }, 1500); } } catch (e) {} }
   const f =siapa === "p" ? senjataFx(S().siswa?.karakter?.equipped?.item_tangan) : { tipe: "kosong", w: "#fecaca", w2: "#ef4444", tier: 1 };
   Musik.serang(f.tipe, f.tier);

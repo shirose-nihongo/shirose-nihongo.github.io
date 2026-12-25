@@ -87,4 +87,4 @@ const kar = (r) => ({ skinTone: r[0], hairColor: r[1], ...(CEWEK.test(r[2]) ? { 
 /** Gambar SVG karakter NPC (hanya untuk NPC yang punya rupa) */
 export const svgNpc = (id) => { const r = NPC[id]?.rupa; return r ? charSvg(kar(r)) : ""; };
 /** Data lawan untuk duel (dipakai duel.js lewat window.__duelNpc) */
-export const lawanNpc = (id) => { const n = NPC[id]; if (!n) return null; return { id: n.img ? id : "npc-" + id, nama: n.nama, jp: n.jp, lv: n.lv, wait: n.wait, akurasi: n.akurasi, ...(n.img ? { img: "npc-" + n.img } : { svg: svgNpc(id), kar: kar(n.rupa) }) }; };
+export const lawanNpc = (id) => { const n = NPC[id]; if (!n) return null; return { id: n.img ? id : "npc-" + id, nama: n.nama, jp: n.jp, lv: n.lv, wait: n.wait, akurasi: n.akurasi, ...(n.img ? { img: "npc3d-" + n.img } : { svg: svgNpc(id), kar: kar(n.rupa) }) }; };

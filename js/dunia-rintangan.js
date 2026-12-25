@@ -4,36 +4,9 @@
  *   r = [x, y, lebar, tinggi]   p = [[x,y],...] poligon   buka = elips [x,y,rx,ry] yang DIBOLEHKAN (menimpa blok)
  *   lantai = [poligon,...] daerah yang boleh dijalani (di luarnya otomatis terhalang)
  * ===================================================================== */
-const PULAU_LANTAI = [[[15, 46], [18, 30], [28, 16], [50, 10], [72, 16], [83, 30], [87, 50], [83, 70], [70, 80], [62, 86], [62, 100], [38, 100], [38, 86], [24, 80], [17, 66]]];
-const pulau = (r) => ({ r, p: [], buka: [], lantai: PULAU_LANTAI });
 const RUANG = (r) => ({ r, p: [], buka: [], lantai: [[[22, 36], [78, 36], [92, 82], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88], [8, 80]]] });
 
 export const RINTANGAN = {
-  arena: {
-    r: [[12, 45, 9, 35], [79, 45, 9, 35], [47, 28, 6, 6]],
-    p: [], buka: [],
-    lantai: [[[14, 48], [22, 35], [40, 30], [60, 30], [78, 35], [86, 48], [86, 70], [72, 82], [58, 84], [58, 100], [42, 100], [42, 84], [28, 82], [14, 70]]],
-  },
-  "pulau-restoran": pulau([[25, 3, 50, 46]]),
-  "pulau-kaigo": pulau([[29, 5, 42, 38]]),
-  "pulau-kereta": pulau([[37, 18, 26, 24]]),
-  "pulau-konstruksi": pulau([[37, 4, 26, 36], [18, 20, 12, 22], [22, 38, 13, 20]]),
-  "pulau-perikanan": pulau([[35, 7, 30, 38]]),
-  "pulau-pertanian": pulau([[35, 6, 28, 27], [13, 40, 23, 28], [62, 40, 24, 30]]),
-  "pulau-kebersihan": pulau([[33, 9, 31, 38]]),
-  "pulau-makanan": pulau([[36, 13, 34, 37]]),
-  "pulau-akomodasi": pulau([[34, 9, 40, 35], [24, 50, 16, 17], [23, 22, 10, 12]]),
-  "pulau-peternakan": pulau([[38, 12, 30, 32]]),
-  "pulau-mobil": pulau([[34, 9, 30, 38]]),
-  "pulau-industri": pulau([[33, 12, 34, 38]]),
-  "pulau-kayu": pulau([[36, 9, 27, 38], [25, 52, 15, 17], [64, 52, 12, 12]]),
-  "pulau-angkutan": pulau([[33, 9, 34, 35], [24, 36, 14, 16], [60, 52, 18, 14]]),
-  "pulau-hutan": pulau([[38, 14, 26, 34], [68, 12, 10, 28]]),
-  "pulau-linen": pulau([[36, 12, 28, 33]]),
-  "pulau-perkapalan": pulau([[22, 8, 36, 44], [58, 30, 18, 22], [68, 8, 12, 28], [68, 50, 12, 18], [26, 58, 13, 12]]),
-  "pulau-logistik": pulau([[32, 5, 36, 48], [17, 22, 10, 20], [33, 48, 7, 10], [61, 47, 9, 8], [17, 57, 17, 16], [72, 56, 14, 14]]),
-  "pulau-daurulang": pulau([[33, 8, 34, 36], [27, 50, 17, 9], [56, 46, 10, 12], [74, 28, 16, 24], [18, 22, 14, 16]]),
-  "pulau-penerbangan": pulau([[35, 34, 22, 24], [56, 24, 19, 22], [72, 12, 10, 24], [66, 38, 13, 12]]),
   onsen: { r: [[38, 26, 24, 13], [14, 60, 24, 22], [19, 40, 17, 20], [64, 40, 18, 20]], p: [], buka: [], lantai: [[[24, 27], [76, 27], [90, 60], [90, 88], [58, 88], [58, 100], [42, 100], [42, 88], [10, 88], [10, 70]]] },
   ramen: { r: [[34, 36, 32, 16], [13, 56, 17, 14], [70, 56, 17, 14]], p: [], buka: [], lantai: [[[17, 33], [83, 33], [92, 80], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88], [8, 80]]] },
   baju: RUANG([[38, 33, 24, 13], [26, 44, 12, 16], [21, 60, 12, 14], [17, 42, 10, 13], [7, 55, 8, 18], [77, 36, 6, 13], [70, 57, 14, 10], [85, 60, 6, 15]]),
@@ -79,23 +52,21 @@ export function bebas(scene, x, y) {
   }
   return { x, y };
 }
-/* Peta tidak berubah, jadi hasil terhalang() disimpan: kisi kasar 1% untuk BFS, kisi halus 0,5% untuk cek garis lurus. */
+/* Peta tidak berubah, jadi hasil terhalang() disimpan: kisi kasar 1% untuk BFS. */
 const _M = {};
-const memo = (scene) => _M[scene] ??= { c: new Int8Array(101 * 101), f: new Int8Array(201 * 201) };
+const memo = (scene) => _M[scene] ??= { c: new Int8Array(101 * 101) };
 const bebasKasar = (scene, cx, cy) => { const m = memo(scene), k = cy * 101 + cx; return m.c[k] || (m.c[k] = terhalang(scene, cx, cy) ? 2 : 1); };
-const lurus = (scene, a, b) => {
-  const m = memo(scene), n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / .5);
-  for (let i = 1; i < n; i++) {
-    const fx = Math.max(0, Math.min(200, Math.round((a.x + (b.x - a.x) * i / n) * 2))), fy = Math.max(0, Math.min(200, Math.round((a.y + (b.y - a.y) * i / n) * 2))), k = fy * 201 + fx;
-    if ((m.f[k] || (m.f[k] = terhalang(scene, fx / 2, fy / 2) ? 2 : 1)) === 2) return false;
-  }
+const lurus = (scene, a, b) => {   // tiap 0,1%: kotak kisi tabrakan selebar 0,5%, jadi tiang tertipis pun terdeteksi
+  const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / .1);
+  for (let i = 1; i < n; i++) if (terhalang(scene, a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n)) return false;
   return true;
 };
 
 /* Cari jalan memutar (BFS grid 1%) dari a ke b. Mengembalikan daftar titik, atau null bila tak terjangkau → ambil titik terdekat. */
 export function carijalan(scene, a, b) {
   const N = 100, W1 = N + 1, id = (cx, cy) => cy * W1 + cx, ok = (cx, cy) => cx >= 2 && cx <= 98 && cy >= 3 && cy <= 98 && bebasKasar(scene, cx, cy) === 1;
-  const s = [Math.round(a.x), Math.round(a.y)];
+  // mulai dari titik kisi terdekat yang benar-benar bisa didatangi dari posisi sekarang
+  const s = [[Math.round(a.x), Math.round(a.y)], ...[0, 1, 2, 3].map(i => [Math.floor(a.x) + (i & 1), Math.floor(a.y) + (i >> 1)])].find(([x, y]) => ok(x, y) && lurus(scene, a, { x, y })) || [Math.round(a.x), Math.round(a.y)];
   let t = [Math.round(b.x), Math.round(b.y)];
   const prev = new Int32Array(W1 * W1).fill(-2), q = new Int32Array(W1 * W1);
   let qh = 0, qt = 0; prev[id(...s)] = -1; q[qt++] = id(...s);
@@ -111,6 +82,7 @@ export function carijalan(scene, a, b) {
       const k = id(nx, ny);
       if (prev[k] !== -2 || !ok(nx, ny)) continue;
       if (dx && dy && (!ok(cx + dx, cy) || !ok(cx, cy + dy))) continue;   // jangan memotong sudut rintangan
+      if (!lurus(scene, { x: cx, y: cy }, { x: nx, y: ny })) continue;   // rintangan tipis (tiang) di antara dua titik kisi
       prev[k] = kk; q[qt++] = k;
     }
   }

@@ -256,6 +256,7 @@ body.dn-aktif{overflow:hidden}
 .dn-av{position:relative}
 .s3d .dn-av svg{visibility:hidden}
 .dn-3d{position:absolute;left:-37.5%;bottom:-6%;width:175%;height:auto;pointer-events:none}
+.dn-dlg-av .dn-3d{position:static;display:block;width:190%;margin:0 -45%}
 .s3d.jalan .dn-av{animation:none!important}
 
 /* halaman asrama: karakter lebih besar karena petanya lebih dekat */

@@ -19,6 +19,7 @@
 .du-fighter{position:absolute;bottom:6%;width:26%;transition:transform .25s;z-index:2}
 .du-fighter.p{left:14%;width:15%}.du-fighter.l{right:12%}
 .du-av svg{width:100%;height:auto;display:block;overflow:visible}
+.du-av .dn-3d{position:static;display:block;width:210%;height:auto;margin:0 -55% -12%}
 .du-fighter.l img{width:100%;height:auto;display:block;max-height:60%;margin-left:auto}
 .du-fighter.p,.du-fighter.l{animation:du-idle 1.6s ease-in-out infinite}
 .du-fighter.l{animation-delay:-.7s}

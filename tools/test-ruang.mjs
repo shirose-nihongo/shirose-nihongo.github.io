@@ -45,10 +45,10 @@ await pg.evaluate(() => DN.profil()); await pg.waitForTimeout(600);
 ok(await pg.locator("#dn-dlg h3").innerText() === "Kamu" && await pg.locator(".dn-pf-a svg").count() === 1, "kartu profil: nama + karakter");
 if (foto) { await pg.waitForFunction(() => document.getElementById("dn-me")?.__lembar, null, { timeout: 30000 }).catch(() => {}); await pg.evaluate(() => DN.profil()); await pg.screenshot({ path: `${foto}/ruang-profil.png` });
   await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(800); await pg.screenshot({ path: `${foto}/ruang-profil-hp.png` }); }
-// TV: dua pilihan. Dunia King SSW mengganti penampilan pemain; game dibuka langsung
+// TV: tiga pilihan (King SSW, lawan monster & bos, game lain). Dunia King SSW mengganti penampilan pemain; game dibuka langsung
 await pg.evaluate(() => { DN.tutupDlg(); DN.kelas(window.__m.SCENES.kamar.titik.find(t => /^TV/.test(t.label))); });
-ok(await pg.locator("#dn-dlg .btn:not(.ghost)").count() === 2, "TV: dua pilihan");
-await pg.evaluate(() => DN.buka(1));
+ok(await pg.locator("#dn-dlg .btn:not(.ghost)").count() === 3, "TV: tiga pilihan");
+await pg.evaluate(() => DN.buka(2));
 ok(await pg.locator("#dn-dlg .btn", { hasText: "Shiritori" }).count() === 1 && await pg.locator("#dn-dlg .btn", { hasText: "Rain" }).count() === 1, "TV: daftar game");
 await pg.evaluate(() => { DN.kelas(window.__m.SCENES.kamar.titik.find(t => /^TV/.test(t.label))); DN.buka(0); }); await pg.waitForTimeout(3000);
 ok(/KING SSW/.test(await pg.locator("#nm-dn-me").innerText()) && await pg.locator(".dn-koin").count() === 20, "dunia King SSW: 20 kapal, pemain jadi KING SSW");

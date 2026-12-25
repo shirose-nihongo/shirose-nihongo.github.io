@@ -15,7 +15,7 @@ from scipy.spatial import cKDTree
 
 ELEV = math.radians(40)
 SIN, COS = math.sin(ELEV), math.cos(ELEV)
-RW, RH = 3200, 1800   # cukup tajam untuk laptop layar penuh dan HP layar rapat
+RW, RH = 3840, 2160   # cukup tajam untuk laptop layar penuh dan HP layar rapat
 FONT = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"
 rng = np.random.default_rng(7)
 GRUP = []          # [kelas, x%, y%, jari-jari blok (persen)] per grup; indeks+1 = warna id
@@ -49,10 +49,10 @@ assert MUSIM in ("", "semi", "panas", "gugur", "dingin"), MUSIM
 SALJU = MUSIM == "dingin"
 # per kondisi [siang, malam]: langit, kuat langit, matahari (daya, warna, lebar sudut, kemiringan°, arah°)
 SUASANA = {
-    "semi": (("#cdd0fa", .82, (4.3, (1, .82, .6), .06, 52, -42)), ("#404690", .62, (.5, (.66, .7, 1), .08, 38, -30))),
-    "panas": (("#c4d2ff", .78, (4.9, (1, .87, .64), .05, 44, -36)), ("#24467f", .6, (.5, (.58, .76, 1), .08, 38, -30))),
-    "gugur": (("#c4b2d6", .68, (4.6, (1, .7, .42), .05, 58, -50)), ("#473f7c", .6, (.5, (.74, .68, 1), .08, 38, -30))),
-    "dingin": (("#cfd8fb", 1.0, (2.6, (1, .83, .66), .12, 52, -42)), ("#33498c", .62, (.5, (.62, .74, 1), .08, 38, -30))),
+    "semi": (("#cdd0fa", .82, (4.3, (1, .82, .6), .025, 52, -42)), ("#404690", .62, (.5, (.66, .7, 1), .08, 38, -30))),
+    "panas": (("#c4d2ff", .78, (4.9, (1, .87, .64), .025, 44, -36)), ("#24467f", .6, (.5, (.58, .76, 1), .08, 38, -30))),
+    "gugur": (("#c4b2d6", .68, (4.6, (1, .7, .42), .025, 58, -50)), ("#473f7c", .6, (.5, (.74, .68, 1), .08, 38, -30))),
+    "dingin": (("#cfd8fb", 1.0, (2.6, (1, .83, .66), .035, 52, -42)), ("#33498c", .62, (.5, (.62, .74, 1), .08, 38, -30))),
 }
 # pewarnaan akhir di ruang linear, sebelum ACES: pajanan, saturasi, rona bayangan, rona terang, bloom
 GRADASI = {
@@ -122,7 +122,7 @@ def selimut_salju():
         nt.links.new(n.outputs[0], tambah.inputs[0])
         tambah.inputs[1].default_value = .45
         nt.links.new(pisah.outputs[2], tambah.inputs[2])
-        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 1.2, 1.4
+        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 1.28, 1.31   # tepi salju tegas
         nt.links.new(tambah.outputs[0], r.inputs[0])
         nt.links.new(r.outputs[0], campur.inputs[0])
         if warna.is_linked:
@@ -424,10 +424,20 @@ class Tanah:
     def masker(s, jenis, rapi):
         if jenis not in s.m:
             return np.zeros((RH, RW))
-        a = np.asarray(s.m[jenis].filter(ImageFilter.GaussianBlur((3 if rapi else 9) * RW / 2016)), float) / 255
+        a = np.asarray(s.m[jenis].filter(ImageFilter.GaussianBlur((1.2 if rapi else 9) * RW / 2016)), float) / 255
         if not rapi:   # tepi organik
-            a = np.clip((a + (s.derau(5, 11) - .5) * .7 - .5) * 6 + .5, 0, 1) * (a > .02)
-        return a
+            a = (a + (s.derau(5, 11) - .5) * .7) * (a > .02)
+        return np.clip((a - .5) * (3 if rapi else 22) + .5, 0, 1)   # tepi tajam, peralihan sekitar 2 piksel
+
+    def serakan(s, peluang, n, seed):
+        """topeng kelopak/daun kecil yang tajam, lebih rapat di tempat `peluang` tinggi"""
+        r, im = np.random.default_rng(seed), Image.new("L", (RW, RH), 0)
+        d, p = ImageDraw.Draw(im), r.random((n, 2)) * [RW, RH]
+        for x, y in p[r.random(n) < peluang[p[:, 1].astype(int), p[:, 0].astype(int)]]:
+            a, l = r.uniform(0, 6.3), r.uniform(2.2, 4) * RW / 2016
+            u, v = np.array([math.cos(a), math.sin(a) * SIN]) * l, np.array([-math.sin(a), math.cos(a) * SIN]) * l * .55
+            d.polygon([tuple(np.array([x, y]) + q) for q in (u, v, -u, -v)], fill=255)
+        return np.asarray(im.filter(ImageFilter.GaussianBlur(.6)), float) / 255
 
     def bangun(s, tumbuh=9000):
         Y, X = np.mgrid[0:RH, 0:RW]
@@ -479,22 +489,22 @@ class Tanah:
                 warna = mix(warna, jenis[j](), t)
         if MUSIM in ("semi", "gugur") and s.dasar == "rumput" and not getattr(s, "polos", False):   # kelopak / daun kering berserakan
             serak = np.clip((s.derau(7, 21, 2) - .56) * 7, 0, 1) * np.clip((n1 - .3) * 2.2, 0, .8) * (1 - s.masker("aspal", True)) * (1 - air)
-            warna = mix(warna, C("#f9bfd2") * np.ones((RH, RW, 3)) if MUSIM == "semi" else mix(C("#d9772b") * np.ones((RH, RW, 3)), C("#a8432a"), n2), serak * .45)
+            warna = mix(warna, C("#f9bfd2") * np.ones((RH, RW, 3)) if MUSIM == "semi" else mix(C("#d9772b") * np.ones((RH, RW, 3)), C("#a8432a"), n2), s.serakan(serak, 26000, 31) * .9)
         if SALJU:   # salju menumpuk di luar badan jalan
             jalan = np.maximum(s.masker("aspal", True), air)
-            warna = mix(warna, mix(C("#f3f7ff") * np.ones((RH, RW, 3)), C("#d3deee"), n2 * .8), np.clip(-.32 + n1 * .6 + (n2 - .5) * 1.5 + (n3 - .5) * .4, 0, .8) * (1 - jalan))
+            warna = mix(warna, mix(C("#f3f7ff") * np.ones((RH, RW, 3)), C("#d3deee"), n2 * .8), np.clip((-.38 + n1 * .6 + (n2 - .5) * 1.5) * 90, 0, .85) * (1 - jalan))
         if air.any():
-            pinggir = np.clip(np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(14 * RW / 2016)), float) / 255 * 3, 0, 1)
+            pinggir = np.clip(np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(14 * RW / 2016)), float) / 255 * 28 - 4, 0, 1)
             warna = mix(warna, jenis["tepi"](), pinggir * (.85 if s.dasar == "rumput" else .12 if s.dasar == "pasir" else .4))
         im = bpy.data.images.new("tanah", RW, RH, float_buffer=True, is_data=True)
         im.pixels.foreach_set(np.concatenate([np.clip(warna, 0, 1), np.ones((RH, RW, 1))], 2)[::-1].astype("f4").ravel())
         im.update()
         im.pack()
         # jala tanah: air = cekungan; melebar sedikit melewati tepi gambar
-        nx, ny = 420, 250
+        nx, ny = 960, 560
         gx, gy = np.meshgrid(np.linspace(-4, 104, nx), np.linspace(-4, 104, ny))
         px, py = np.clip(gx / 100 * RW, 0, RW - 1).astype(int), np.clip(gy / 100 * RH, 0, RH - 1).astype(int)
-        dalam = air[py, px]
+        dalam = np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(3 * RW / 2016)), float)[py, px] / 255 if "air" in s.m else air[py, px]   # lereng tepi air tetap landai supaya garis pantainya tidak bergerigi
         z = -1.9 * dalam + (.22 * (n1[py, px] - .5) if s.dasar == "rumput" else 0)
         naik = np.vectorize(tinggi, otypes=[float])(gx, gy)
         v = np.stack([(gx - 50) * 1.6, ((50 - gy) * .9 - naik * COS) / SIN, z + naik], -1).reshape(-1, 3)
@@ -591,7 +601,7 @@ def warnai(folder, nama, musim, malam):
     im.pixels.foreach_get(x)
     x = x.reshape(h, w, 4)[::-1, :, :3].astype(float)
     pajanan, saturasi, bayang, terang, bloom = GRADASI[musim][malam]
-    ao = os.path.join(folder, nama.split("-")[0] + "-ao.png")
+    ao = os.path.join(folder, nama.removesuffix("-malam").rsplit("-", 1)[0] + "-ao.png")
     if os.path.exists(ao):
         a = np.asarray(Image.open(ao).convert("L").resize((w, h)), float)[..., None] / 255
         x = x * (1 - (.5 if not malam else .35) * (1 - a) * np.clip(1.4 - x.max(-1, keepdims=True), 0, 1))

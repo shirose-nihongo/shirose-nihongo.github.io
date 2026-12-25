@@ -3,7 +3,7 @@
 import fs from "fs";
 import { createRequire } from "module";
 const { chromium } = createRequire(import.meta.url)("playwright");   // require menghormati NODE_PATH, import tidak
-const B = "http://localhost:8765/";
+const B = process.env.B || "http://localhost:8765/";
 const css = [...fs.readFileSync("index.html", "utf8").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n");
 const links = fs.readdirSync("css").filter(f => f.endsWith(".css"));
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 420, height: 900 } });
