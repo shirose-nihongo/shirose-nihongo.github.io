@@ -23,7 +23,7 @@ ENGINE = os.environ.get("VOICEVOX_URL", "http://127.0.0.1:50021")
 CFG = json.load(open(os.path.join(ROOT, "audio", "vv", "voices.json"), encoding="utf-8"))
 VOICES = CFG["voices"]
 RATE = 24000
-LEVEL_SPEED = {"n5": .88, "n4": .93, "n3": .98, "n2": 1.0, "n1": 1.04}
+LEVEL_SPEED = {"n5": .94, "n4": 1.0, "n3": 1.07, "n2": 1.12, "n1": 1.18}
 
 def _req(path, data=None, ctype=None):
     for attempt in range(30):
@@ -78,7 +78,7 @@ EMOSI = [  # (nama, pola)  dicek berurutan
     ("senang", r"よかった|助か|うれし|ありがとう|いいですね|いいね|楽しみ|おめでと|もちろん|喜んで|いいですよ|いいわよ|大丈夫ですよ|だいじょうぶですよ|^あ、あった|安心|それはいい"),
 ]
 #            tempo  nada   intonasi(kali)
-ATUR = {"kaget": (1.04, 0.05, 1.22), "senang": (1.02, 0.03, 1.15), "sesal": (0.93, -0.025, 0.9), "tanya": (1.0, 0.02, 1.32), "ajak": (1.03, 0.04, 1.3), "minta": (0.98, 0.015, 1.18), "biasa": (1.0, 0.0, 1.0)}
+ATUR = {"kaget": (1.05, 0.07, 1.45), "senang": (1.03, 0.05, 1.35), "sesal": (0.93, -0.04, 0.85), "tanya": (1.0, 0.03, 1.45), "ajak": (1.04, 0.05, 1.45), "minta": (0.98, 0.025, 1.3), "biasa": (1.0, 0.0, 1.15)}
 
 def emosi(k):
     for nama, pola in EMOSI:
@@ -228,7 +228,8 @@ def cmd_jlpt_jalur(levels):
             for q in _jlpt_soal(d):
                 ck = q["ck"]
                 if ck.get("audio") and not ck["audio"].startswith(JLPT_AUDIO): continue
-                isi = json.dumps([ck["script"], ck["voices"]], ensure_ascii=False, sort_keys=True)
+                # tempo & ekspresi ikut di-hash: kalau diubah, rekaman lama tidak dipakai lagi
+                isi = json.dumps([ck["script"], ck["voices"], LEVEL_SPEED[lvl], ATUR], ensure_ascii=False, sort_keys=True)
                 baru = f"{JLPT_AUDIO}{lvl}/{hashlib.sha1(isi.encode()).hexdigest()[:16]}.mp3"
                 if ck.get("audio") != baru: ck["audio"] = baru; ubah += 1
             if ubah:
