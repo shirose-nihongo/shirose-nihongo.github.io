@@ -1,0 +1,100 @@
+1001|薬を飲んだら、熱は幾分下がったようだ。|Setelah minum obat, demamnya sepertinya agak turun.
+1002|十月に入って、朝晩がめっきり涼しくなった。|Masuk Oktober, pagi dan malam terasa jelas lebih sejuk.
+1003|値段が余りにも安いと、かえって心配になる。|Kalau harganya terlalu murah, saya malah khawatir.
+1004|昼と夜の気温の差が、十五度もある。|Selisih suhu siang dan malam sampai lima belas derajat.
+1005|祭りは本来、収穫に感謝する行事だった。|Festival itu pada dasarnya acara mensyukuri panen.
+1006|台風の接近に伴い、風が強まっている。|Seiring mendekatnya topan, angin menguat.
+1007|地震に備えて、三日分の水を用意している。|Untuk bersiap menghadapi gempa, saya menyediakan air untuk tiga hari.
+1008|靴の中に入った砂を、玄関で落とした。|Pasir di dalam sepatu saya buang di teras.
+1009|大雨で、用水路の水が道にまで溢れた。|Hujan lebat membuat air saluran meluap sampai ke jalan.
+1010|今年の六月の降水量は、平年の二倍だった。|Curah hujan Juni tahun ini dua kali rata-rata.
+1011|山の頂上の施設で、星の観測が続けられている。|Pengamatan bintang terus dilakukan di fasilitas puncak gunung.
+1012|雨のあとは大気が澄んで、遠くの山まで見える。|Sehabis hujan udara jernih, gunung jauh pun terlihat.
+1013|手入れをやめた畑は、すっかり荒れてしまった。|Ladang yang tak dirawat lagi jadi sangat terbengkalai.
+1014|冬は水仕事で、手がひどく荒れる。|Di musim dingin, tangan saya kasar parah karena kerja basah.
+1015|強い風で、看板が右に傾いた。|Angin kencang membuat papan nama miring ke kanan.
+1016|日が西に傾くと、影が長く伸びる。|Saat matahari condong ke barat, bayangan memanjang.
+1017|寝ている猫を跨いで、台所へ行った。|Saya melangkahi kucing yang tidur menuju dapur.
+1018|何度呼びかけても、無線の応答がなかった。|Dipanggil berkali-kali, radio tidak ada jawaban.
+1019|先生が教室に入ると、ざわめきが静まった。|Begitu guru masuk kelas, keriuhan mereda.
+1020|新しい道路は、町に多くの利益を齎した。|Jalan baru itu membawa banyak keuntungan bagi kota.
+1021|夜更かしは、翌日の集中力に影響を及ぼす。|Begadang berdampak pada konsentrasi keesokan harinya.
+1022|会議は深夜まで及んだが、結論は出なかった。|Rapat berlangsung sampai larut malam, tetapi tak ada kesimpulan.
+1023|嵐が去ると、鳥の声が戻ってきた。|Setelah badai berlalu, suara burung kembali.
+1024|熱が下がったので、一先ず安心した。|Demamnya sudah turun, untuk sementara saya lega.
+1025|食事の直後に激しい運動をするのはよくない。|Tidak baik berolahraga berat segera setelah makan.
+1026|悩んでいるだけでなく、まず行動に移そう。|Jangan hanya bimbang, mulailah bertindak.
+1027|万一火事になったら、この階段を使ってください。|Kalau sampai terjadi kebakaran, gunakan tangga ini.
+1028|最近、朝食を抜く人が増える傾向にある。|Belakangan cenderung makin banyak orang melewatkan sarapan.
+1029|署名の数は、ついに一万人に達した。|Jumlah tanda tangan akhirnya mencapai sepuluh ribu.
+1030|災害のときに頼れるのは、近所の人たちだ。|Saat bencana, yang bisa diandalkan adalah para tetangga.
+1031|冬の間眠っていた大地から、緑が顔を出した。|Dari tanah yang tidur sepanjang musim dingin, hijau bermunculan.
+1032|窓の外には、広大な麦畑が続いていた。|Di luar jendela terhampar ladang gandum yang amat luas.
+1033|砂漠では、昼と夜で気温が大きく変わる。|Di gurun, suhu siang dan malam berubah drastis.
+1034|深い谷に架かる橋を、恐る恐る渡った。|Saya menyeberangi jembatan di atas lembah dalam dengan takut-takut.
+1035|滝の近くに立つと、細かい水しぶきが涼しい。|Berdiri dekat air terjun, percikan halusnya terasa sejuk.
+1036|流された帽子は、向こうの岸に着いた。|Topi yang hanyut sampai ke tepi seberang.
+1037|朝の海辺を、犬と一緒に走った。|Pagi-pagi saya berlari di pantai bersama anjing.
+1038|透明な袋に入れれば、中身がすぐ分かる。|Kalau dimasukkan ke kantong bening, isinya langsung terlihat.
+1039|靴の底がすり減って、雨の日は滑る。|Sol sepatu aus sehingga licin di hari hujan.
+1040|この沼には、珍しい生き物がすんでいる。|Rawa ini dihuni makhluk hidup langka.
+1041|高校の生物の授業で、細胞を顕微鏡で見た。|Di pelajaran biologi SMA kami melihat sel lewat mikroskop.
+1042|窓際に、手のかからない植物を置いた。|Saya menaruh tanaman yang mudah dirawat di dekat jendela.
+1043|まいた種から、小さな芽が出た。|Dari benih yang disebar, muncul tunas kecil.
+1044|人間は、言葉によって経験を伝えてきた。|Manusia mewariskan pengalaman lewat bahasa.
+1045|この浜では、天然の塩が作られている。|Di pantai ini dibuat garam alami.
+1046|布団を日光に当てて干した。|Saya menjemur kasur di bawah sinar matahari.
+1047|太陽が昇る前に、漁師たちは海へ出る。|Sebelum matahari terbit, nelayan sudah melaut.
+1048|暑いので、木の日陰で弁当を食べた。|Karena panas, kami makan bekal di keteduhan pohon.
+1049|夕焼けを見ると、明日は晴れだと祖父は言う。|Kata Kakek, kalau langit senja merah, besok cerah.
+1050|花畑の上を、蜂が忙しく飛び回っている。|Lebah sibuk beterbangan di atas hamparan bunga.
+1051|彼は取材で、一年中世界を飛び回っている。|Ia sepanjang tahun keliling dunia untuk meliput.
+1052|夜になると、庭の虫がいっせいに鳴く。|Malam hari, serangga di halaman bersuara bersamaan.
+1053|深夜の校舎は、しんと静まり返っていた。|Gedung sekolah di tengah malam sunyi senyap.
+1054|長時間の運転では、二時間ごとに休息を取ろう。|Saat menyetir lama, beristirahatlah tiap dua jam.
+1055|よく噛んで、ゆっくり食べるようにしている。|Saya membiasakan mengunyah baik-baik dan makan pelan-pelan.
+1056|日曜は何もせず、家でごろごろしていた。|Hari Minggu saya cuma rebahan di rumah.
+1057|だらだらと続く会議は、疲れるだけだ。|Rapat yang berlarut-larut tanpa arah cuma melelahkan.
+1058|広い野原で、子供たちは伸び伸びと走り回った。|Di padang luas, anak-anak berlarian dengan leluasa.
+1059|風呂上がりに、縁側で寛ぐのが楽しみだ。|Bersantai di beranda sehabis mandi adalah kesenangan saya.
+1060|原稿を仕上げるため、三日間部屋に籠った。|Demi merampungkan naskah, saya mengurung diri di kamar tiga hari.
+1061|閉め切った車の中には、熱が籠っている。|Di dalam mobil yang tertutup rapat, panas terperangkap.
+1062|父はソファでぐうぐう眠っている。|Ayah tidur mendengkur di sofa.
+1063|静かな教室で、お腹がぐうぐう鳴った。|Di kelas yang hening, perut saya berbunyi keroncongan.
+1064|扉が開くと、待っていた客がどっと入った。|Pintu dibuka, pelanggan yang menunggu menyerbu masuk.
+1065|彼の失敗談に、会場はどっと沸いた。|Cerita kegagalannya membuat ruangan meledak tawa.
+1066|落ち込んでいないで、気持ちを切り替えよう。|Jangan terus murung, ubahlah suasana hati.
+1067|出発の前は、あれこれ心配になるものだ。|Sebelum berangkat, wajar saja mencemaskan ini dan itu.
+1068|芝生に寝転んで、雲を眺めた。|Saya berbaring di rumput memandangi awan.
+1069|坂の上から、みかんが次々と転がってきた。|Jeruk menggelinding satu demi satu dari atas tanjakan.
+1070|知らない人が近づくと、犬は低く唸った。|Saat orang asing mendekat, anjing itu menggeram rendah.
+1071|難しい問題を前に、彼は腕を組んで唸った。|Menghadapi soal sulit, ia bersedekap dan mengerang.
+1072|湖でボートを借りて、向こうの島まで行った。|Kami menyewa perahu di danau dan pergi ke pulau seberang.
+1073|二人で息を合わせて、オールを漕いだ。|Berdua dengan napas seirama, kami mengayuh dayung.
+1074|町の美術館で、陶器の展覧会が開かれている。|Pameran tembikar digelar di museum seni kota.
+1075|旅先で、昔の担任にばったり会った。|Saat bepergian, saya tak sengaja bertemu wali kelas dulu.
+1076|順調だった注文が、春からばったり途絶えた。|Pesanan yang lancar mendadak putus total sejak musim semi.
+1077|子供が高い枝に登るのを、はらはらしながら見ていた。|Saya deg-degan melihat anak itu memanjat dahan tinggi.
+1078|お盆には、家族で先祖の墓を掃除する。|Saat Obon, keluarga membersihkan makam leluhur.
+1079|彼は寒そうに、両手をポケットに突っ込んだ。|Karena kedinginan, ia menyusupkan kedua tangan ke saku.
+1080|展望台に上ると、町全体が見渡せる。|Dari menara pandang, seluruh kota terlihat.
+1081|祖父は縁側で、庭の梅を眺めている。|Kakek memandangi pohon plum di halaman dari beranda.
+1082|彼女は古い写真を、しばらく黙って眺めた。|Ia menatap foto lama itu beberapa saat tanpa bicara.
+1083|最上階の部屋は、眺めがすばらしい。|Pemandangan dari kamar lantai paling atas luar biasa.
+1084|遠くで、鐘の音が微かに聞こえる。|Di kejauhan sayup terdengar bunyi lonceng.
+1085|足をくじいた友達を負ぶって、山を下りた。|Saya menggendong teman yang keseleo menuruni gunung.
+1086|この季節は、ハイキングに最適だ。|Musim ini paling ideal untuk mendaki santai.
+1087|時間に余裕を持って、家を出るようにしている。|Saya membiasakan berangkat dengan waktu yang longgar.
+1088|今の収入では、車を持つ余裕はない。|Dengan penghasilan sekarang, saya tak sanggup punya mobil.
+1089|一人旅の途中で、親切な漁師に出会った。|Dalam perjalanan seorang diri, saya bertemu nelayan yang baik hati.
+1090|週末のレジャーに、キャンプを選ぶ家族が多い。|Banyak keluarga memilih berkemah sebagai rekreasi akhir pekan.
+1091|毎年秋に、恩師の家を訪れている。|Tiap musim gugur saya berkunjung ke rumah guru.
+1092|長い冬が終わり、この村にも春が訪れた。|Musim dingin panjang usai, musim semi pun datang ke desa ini.
+1093|農場で、乳しぼりの体験をした。|Di peternakan saya mencoba memerah susu.
+1094|少年たちは地図を手に、小さな冒険に出かけた。|Para bocah membawa peta dan berangkat bertualang kecil.
+1095|旅で見聞きしたことを、日記にまとめた。|Apa yang saya lihat dan dengar selama perjalanan saya rangkum di buku harian.
+1096|三日かけて、古い寺を巡った。|Selama tiga hari kami berkeliling kuil-kuil tua.
+1097|季節は巡り、また桜の咲くころになった。|Musim berputar, tibalah lagi saat sakura mekar.
+1098|旅行会社で、雨の日でも楽しめるプランを選んだ。|Di biro wisata saya memilih paket yang tetap asyik saat hujan.
+1099|ふと思い立って、海まで自転車を走らせた。|Tiba-tiba terlintas niat, saya pun bersepeda ke laut.
+1100|結婚三十年の記念に、両親は豪華な船旅をした。|Untuk tiga puluh tahun pernikahan, orang tua saya berlayar mewah.

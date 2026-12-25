@@ -1,0 +1,100 @@
+451|開館二十年を機に、博物館がリニューアルされた。|Menandai dua puluh tahun berdiri, museum itu diperbarui.
+452|よく見えるように、顔を画面に近づけた。|Saya mendekatkan wajah ke layar agar terlihat jelas.
+453|彼女は大学で福祉を学び、高齢者の力になりたいと考えている。|Ia belajar ilmu kesejahteraan sosial di universitas karena ingin membantu lansia.
+454|来年度から、ごみの出し方が変わる。|Mulai tahun fiskal depan, cara membuang sampah berubah.
+455|看護師は夜中の零時に勤務を交替する。|Perawat berganti giliran pada tengah malam.
+456|兄の趣味は、古い映画のポスターの収集だ。|Hobi kakak saya mengoleksi poster film lama.
+457|駅前で、新しい店の無料の試供品が配布されていた。|Di depan stasiun dibagikan sampel gratis dari toko baru.
+458|壊れた家電は、専門の会社が処理する。|Alat elektronik rusak diolah perusahaan khusus.
+459|暑さが続き、扇風機の需要が伸びている。|Panas berkepanjangan membuat permintaan kipas angin naik.
+460|このホールでは、来場者に飲み物を提供している。|Di aula ini disediakan minuman untuk pengunjung.
+461|この布は用途が広く、かばんにも敷物にもなる。|Kain ini serbaguna, bisa jadi tas maupun alas.
+462|故郷の山の形は、今でもはっきり覚えている。|Bentuk gunung di kampung halaman masih saya ingat jelas.
+463|大学を出たら、地元の銀行で働くつもりだ。|Setelah lulus, saya berniat bekerja di bank daerah asal.
+464|地元の高校生が、観光案内を手伝っている。|Siswa SMA setempat membantu memandu wisatawan.
+465|船が港を離れると、見送る人の姿が小さくなった。|Saat kapal meninggalkan pelabuhan, sosok para pengantar mengecil.
+466|進学で、親友と遠く離れることになった。|Karena melanjutkan studi, saya jadi berpisah jauh dengan sahabat.
+467|彼は練習を重ねて、泳ぎのこつを掴んだ。|Setelah berlatih berulang kali, ia menangkap kunci berenang.
+468|滑りそうになり、思わず手すりを掴んだ。|Hampir terpeleset, saya spontan mencengkeram pegangan tangga.
+469|正月の帰省で、新幹線はどれも満席だ。|Karena orang mudik tahun baru, semua shinkansen penuh.
+470|会員でないと、そのページにはアクセスできない。|Halaman itu tidak bisa diakses kalau bukan anggota.
+471|この宿は駅からのアクセスがとても便利だ。|Penginapan ini sangat mudah dijangkau dari stasiun.
+472|睡眠を見直したら、体調が改善した。|Setelah membenahi pola tidur, kondisi badan saya membaik.
+473|秋は運動会や文化祭など、学校の行事が多い。|Musim gugur banyak acara sekolah seperti pekan olahraga dan festival budaya.
+474|遥か昔、この辺りは海の底だったという。|Konon, dahulu kala daerah ini berada di dasar laut.
+475|町の伝統の織物を、人々は誇りにしている。|Warga bangga akan tenun tradisional kota mereka.
+476|弟の描いた絵が、市の広報誌に載った。|Gambar karya adik dimuat di majalah informasi kota.
+477|新しい映画の宣伝が、電車内に並んでいる。|Iklan film baru berderet di dalam kereta.
+478|来週の会議で使う資料を作成している。|Saya sedang menyusun bahan untuk rapat minggu depan.
+479|見慣れた景色も、雪が降ると別の場所のようだ。|Pemandangan yang biasa dilihat pun seperti tempat lain saat turun salju.
+480|東京の近郊には、畑が残る地域もある。|Di sekitar Tokyo masih ada daerah yang berladang.
+481|画家は晩年まで、海の絵を描き続けた。|Pelukis itu terus melukis laut sampai masa tuanya.
+482|高校生たちは、理想の町の姿を描いて発表した。|Para siswa SMA menggambarkan sosok kota idaman lalu mempresentasikannya.
+483|この町では、店を開く若者が増えている。|Di kota ini makin banyak anak muda membuka toko.
+484|道を間違えたので、次の角でUターンした。|Karena salah jalan, saya putar balik di tikungan berikutnya.
+485|都会で十年働いた後、彼は故郷にUターンした。|Setelah sepuluh tahun bekerja di kota besar, ia pulang menetap di kampung halaman.
+486|橋ができて、島と本土の行き来が楽になった。|Berkat jembatan, lalu-lalang antara pulau dan daratan utama jadi mudah.
+487|これからの地域を担うのは、今の子供たちだ。|Yang akan memikul masa depan daerah adalah anak-anak sekarang.
+488|バスに乗る前に、行き先を確かめてください。|Pastikan tujuan sebelum naik bus.
+489|空港方面の電車は、三番線から出ます。|Kereta arah bandara berangkat dari jalur tiga.
+490|行き帰りの電車で、単語を覚えている。|Saya menghafal kosakata di kereta saat pergi dan pulang.
+491|道路を横断するときは、信号を守りましょう。|Patuhilah lampu lalu lintas saat menyeberang jalan.
+492|この橋は、大型車の通行が禁止されている。|Kendaraan besar dilarang melintasi jembatan ini.
+493|歩行者のために、歩道が広げられた。|Trotoar diperlebar demi pejalan kaki.
+494|川の水は、絶えず海へ流れていく。|Air sungai tanpa henti mengalir ke laut.
+495|彼は目的のためには手段を選ばない人だ。|Ia orang yang menghalalkan segala cara demi tujuan.
+496|公共の場では、大声で電話をしないようにしたい。|Di tempat umum, sebaiknya tidak menelepon dengan suara keras.
+497|燃料代が上がり、バスの運賃も値上げされた。|Harga bahan bakar naik, tarif bus pun dinaikkan.
+498|逃げていた犯人が、空港で捕まった。|Pelaku yang kabur tertangkap di bandara.
+499|大雪のため、多くの便が運航を見合わせた。|Karena salju lebat, banyak penerbangan menangguhkan operasi.
+500|人身事故の影響で、朝のダイヤが乱れた。|Akibat kecelakaan di rel, jadwal pagi kacau.
+501|不規則な生活で、体のリズムが乱れている。|Gaya hidup tak teratur membuat ritme tubuh saya kacau.
+502|雨で中断していた試合が、一時間後に再開された。|Pertandingan yang terhenti karena hujan dilanjutkan satu jam kemudian.
+503|就職の前に、車の免許を取っておきたい。|Saya ingin punya SIM mobil sebelum mulai kerja.
+504|道を渡る前に、左右をよく見なさい。|Lihat baik-baik kiri dan kanan sebelum menyeberang.
+505|家から学校まで、直線で二キロほどある。|Jarak lurus dari rumah ke sekolah sekitar dua kilometer.
+506|傾らかな丘に、ぶどう畑が広がっている。|Di bukit yang landai terbentang kebun anggur.
+507|机は、間隔を空けて並べてください。|Susun meja dengan memberi jarak.
+508|時計の針が、ちょうど正午を指した。|Jarum jam menunjuk tepat pukul dua belas siang.
+509|渋滞で、車は鈍々[のろのろ]としか進まない。|Karena macet, mobil hanya maju pelan sekali.
+510|駅の出口が分からず、同じ通路をぐるぐる回った。|Tak tahu pintu keluar stasiun, saya berputar-putar di lorong yang sama.
+511|出かける途中で、自転車のタイヤがパンクした。|Di tengah jalan, ban sepeda saya bocor.
+512|大事な決断だから、慎重に考えたい。|Ini keputusan penting, jadi saya ingin memikirkannya dengan cermat.
+513|点差があっても、最後まで気を抜くな。|Walau unggul skor, jangan lengah sampai akhir.
+514|この工場では、一日に五百台の自転車を生産している。|Pabrik ini memproduksi lima ratus sepeda sehari.
+515|台風の後、水の供給が三日間止まった。|Setelah topan, pasokan air terhenti tiga hari.
+516|祖父は庭の一角で、いちごを栽培している。|Kakek membudidayakan stroberi di sudut halaman.
+517|後継ぎがいない農家が増えている。|Keluarga petani tanpa penerus makin banyak.
+518|日照りが続き、作物が十分に育たなかった。|Kemarau panjang membuat tanaman tidak tumbuh cukup.
+519|この島の人々は、古くから漁業で暮らしてきた。|Penduduk pulau ini sejak dulu hidup dari perikanan.
+520|かつて港町として栄えた面影が残っている。|Masih tersisa jejak masa ketika tempat ini jaya sebagai kota pelabuhan.
+521|携帯電話の普及で、公衆電話は減った。|Menyebarnya ponsel membuat telepon umum berkurang.
+522|テレビで紹介されて以来、観光客が急増した。|Sejak diliput televisi, wisatawan melonjak.
+523|石畳の道と古い家並みに、情緒を感じる。|Jalan batu dan deretan rumah tua menghadirkan suasana syahdu.
+524|会話力の向上には、毎日の練習が欠かせない。|Untuk meningkatkan kemampuan bicara, latihan harian tak bisa ditinggalkan.
+525|この小説は、三つの章で構成されている。|Novel ini tersusun atas tiga bab.
+526|当社は、学歴よりも経験を重視します。|Perusahaan kami lebih mengutamakan pengalaman daripada ijazah.
+527|彼の提案で、昼休みの時間をずらすことになった。|Atas usulnya, jam istirahat siang akan digeser.
+528|値上げについては、現在社内で検討しています。|Soal kenaikan harga, saat ini sedang dikaji di dalam perusahaan.
+529|植物の成長には、光と水が不可欠だ。|Cahaya dan air mutlak diperlukan bagi pertumbuhan tanaman.
+530|路上の駐車は、緊急車両の通行を妨げる。|Parkir di badan jalan menghalangi laju kendaraan darurat.
+531|雨のあと、庭に雑草がたくさん生えてきた。|Setelah hujan, banyak rumput liar tumbuh di halaman.
+532|この十年で、通信の技術は著しく進歩した。|Dalam sepuluh tahun ini teknologi komunikasi maju pesat.
+533|レポートを書くときに、この本を参考にした。|Saya menjadikan buku ini acuan saat menulis laporan.
+534|現地の天気は、出発前に調べておこう。|Cek cuaca di tempat tujuan sebelum berangkat.
+535|母から教わった漬物の作り方を、今も守っている。|Saya masih setia pada cara membuat acar yang diajarkan Ibu.
+536|願書は、今月末までに郵送してください。|Kirimkan formulir pendaftaran lewat pos paling lambat akhir bulan ini.
+537|担任の推薦で、奨学金に応募した。|Atas rekomendasi wali kelas, saya melamar beasiswa.
+538|彼は次の大会で優勝を狙っている。|Ia membidik juara di turnamen berikutnya.
+539|周囲に何と言われても、彼の意志は変わらなかった。|Apa pun kata orang, tekadnya tidak berubah.
+540|試合の開始を知らせる笛が鳴った。|Peluit tanda pertandingan dimulai berbunyi.
+541|この電車は、祝日は通常と違う時刻で走る。|Di hari libur nasional, kereta ini berjalan dengan jadwal berbeda dari biasa.
+542|今年の担任は、数学の若い先生だ。|Wali kelas tahun ini adalah guru matematika yang masih muda.
+543|彼女は一年生の英語の授業を受け持っている。|Ia memegang pelajaran bahasa Inggris kelas satu.
+544|彼はマンションの管理委員に選ばれた。|Ia terpilih menjadi anggota komite pengelola apartemen.
+545|転校生は、一週間もするとクラスに馴染んだ。|Siswa pindahan itu dalam seminggu sudah berbaur dengan kelas.
+546|ボランティアを始めて、休日が充実してきた。|Sejak jadi relawan, hari libur saya terasa berisi.
+547|人間は、高等な言語を使って考えを伝える。|Manusia menyampaikan pikiran dengan bahasa tingkat tinggi.
+548|この試験の合格は、夢への最初のステップだ。|Lulus ujian ini adalah langkah pertama menuju impian.
+549|軽いステップで踊る姿に、拍手が起きた。|Gerakannya menari dengan langkah ringan disambut tepuk tangan.
+550|結果だけでなく、そこに至る過程も評価したい。|Saya ingin menilai bukan hanya hasil, tetapi juga proses menuju ke sana.

@@ -1,0 +1,200 @@
+1101|出張の宿とタクシーの手配は、私がやります。|Penginapan dan taksi untuk dinas luar saya yang atur.
+1102|逃走した男は、全国に手配された。|Pria yang kabur itu dimasukkan dalam daftar buruan seluruh negeri.
+1103|欠席するなら、前もって知らせてください。|Kalau tidak bisa hadir, beri tahu jauh-jauh hari.
+1104|大阪へは、朝の便で向かう予定だ。|Saya berencana ke Osaka dengan penerbangan pagi.
+1105|連休中なので、空席はほとんどない。|Karena libur panjang, hampir tak ada kursi kosong.
+1106|荷物の重さが超過して、追加料金を取られた。|Bagasi saya kelebihan berat dan dikenai biaya tambahan.
+1107|強い風で、干していたタオルが飛んでしまった。|Handuk yang dijemur terbang tertiup angin kencang.
+1108|旅先で、思いがけず高校の後輩に会った。|Di perjalanan, saya tak disangka bertemu adik kelas SMA.
+1109|忘れ物に気づいて、駅から家へ引き返した。|Sadar ada yang tertinggal, saya berbalik dari stasiun ke rumah.
+1110|間もなく、二番線に電車が参ります。|Sebentar lagi kereta akan tiba di jalur dua.
+1111|宿泊の予約は、三日前まで取り消せる。|Pesanan menginap bisa dibatalkan sampai tiga hari sebelumnya.
+1112|路線の見直しで、通学時間が大幅に短くなった。|Penataan ulang rute memangkas besar waktu tempuh ke sekolah.
+1113|旅先から、両親に絵はがきを送った。|Saya mengirim kartu pos bergambar kepada orang tua dari tempat wisata.
+1114|夏になると、各地で花火大会が開かれる。|Di musim panas, pesta kembang api digelar di berbagai daerah.
+1115|この滝は、古くから知られる名所だ。|Air terjun ini tempat terkenal sejak dulu.
+1116|朝の市場で、とれたての野菜を買った。|Saya membeli sayur yang baru dipetik di pasar pagi.
+1117|出発までの時間、免税店で香水を見ていた。|Sambil menunggu berangkat, saya melihat parfum di toko bebas pajak.
+1118|車窓から見える田園の風景に、心が和んだ。|Pemandangan sawah dari jendela kereta menenteramkan hati.
+1119|今年の夏は、家族で海水浴に行きたい。|Musim panas ini saya ingin berenang di laut bersama keluarga.
+1120|海に潜ると、色とりどりの魚が泳いでいた。|Saat menyelam, ikan warna-warni berenang di sana.
+1121|雪の上に、うさぎの足の跡が残っていた。|Di atas salju tertinggal jejak kaki kelinci.
+1122|地図で、今いる位置を確かめよう。|Mari cek di peta posisi kita sekarang.
+1123|昼食は、銘々が好きなものを持ち寄った。|Untuk makan siang, masing-masing membawa makanan kesukaannya.
+1124|この地方では、春先に屡々強い風が吹く。|Di daerah ini, awal musim semi sering bertiup angin kencang.
+1125|今日あった出来事を、母に話した。|Saya menceritakan kejadian hari ini kepada Ibu.
+1126|川の水の温度を測定した結果を、表にまとめた。|Hasil pengukuran suhu air sungai saya susun dalam tabel.
+1127|水道の設備は、定期的に検査される。|Instalasi air diperiksa secara berkala.
+1128|祖父は毎朝、血圧を測って手帳に記録する。|Kakek mengukur tekanan darah tiap pagi dan mencatatnya.
+1129|体力をつけるために、駅まで歩くことにした。|Demi menambah stamina, saya memutuskan jalan kaki ke stasiun.
+1130|連日の残業で、心身ともに疲れ果てた。|Lembur berhari-hari membuat saya letih lahir batin.
+1131|子供が健やかに育つことを、親は願っている。|Orang tua berharap anaknya tumbuh sehat.
+1132|外食が続くと、栄養が偏りがちだ。|Kalau sering makan di luar, gizi cenderung tidak seimbang.
+1133|彼は小柄な体で、大きな荷物を軽々運ぶ。|Badannya kecil, tetapi ia enteng mengangkut barang besar.
+1134|この電球は寿命が長く、十年は使える。|Lampu ini umurnya panjang, bisa dipakai sepuluh tahun.
+1135|一般に、平日の午前は病院が混む。|Umumnya rumah sakit ramai pada pagi hari kerja.
+1136|転んで手をつき、手首を痛めた。|Saya jatuh bertumpu tangan dan pergelangan tangan saya cedera.
+1137|新しい靴で、踵の皮がむけてしまった。|Kulit tumit saya lecet gara-gara sepatu baru.
+1138|爪先で立って、棚の上の箱を取った。|Saya berjinjit mengambil kotak di atas rak.
+1139|たばこは、血管にも悪い影響を与える。|Rokok juga berdampak buruk pada pembuluh darah.
+1140|この粉は乾いていて、手からさらさら落ちる。|Bubuk ini kering dan meluncur halus dari tangan.
+1141|毎日泳いでいたら、肩の筋肉がついた。|Berenang setiap hari membuat otot bahu saya terbentuk.
+1142|通信の障害で、決済が一時できなくなった。|Gangguan komunikasi membuat pembayaran sempat tak bisa dilakukan.
+1143|家族の支えで、彼は大きな苦しみを乗り越えた。|Dengan dukungan keluarga, ia melewati penderitaan berat.
+1144|膝には、子供のころの傷跡が残っている。|Di lutut saya masih ada bekas luka dari masa kecil.
+1145|父の鼾がうるさくて、なかなか眠れなかった。|Dengkuran Ayah berisik sampai saya sulit tidur.
+1146|こんなに毎晩遅くては、体が持つはずがない。|Kalau tiap malam selarut ini, badan tak mungkin tahan.
+1147|大会の後は、一週間ほど休養を取る。|Setelah turnamen, saya istirahat sekitar seminggu.
+1148|長旅の疲労が、翌日になって出てきた。|Lelah perjalanan jauh baru terasa esok harinya.
+1149|胃の不調が続くので、病院へ行った。|Lambung tak kunjung beres, saya pergi ke rumah sakit.
+1150|季節の変わり目は、体調を崩しやすい。|Saat pergantian musim, kondisi badan mudah drop.
+1151|今年の冬は、例年よりやや暖かい。|Musim dingin tahun ini agak lebih hangat dari biasanya.
+1152|新しい布団は、寝心地がとてもいい。|Kasur lipat baru ini nyaman sekali ditiduri.
+1153|大した用事ではないので、後でもかまいません。|Bukan urusan penting, nanti saja tidak apa-apa.
+1154|一人で家を直すとは、大した腕前だ。|Memperbaiki rumah sendirian, kemampuannya hebat.
+1155|念のため、傘を持って出かけた。|Untuk jaga-jaga, saya pergi membawa payung.
+1156|祖母は週に一度、通院している。|Nenek rutin ke rumah sakit seminggu sekali.
+1157|胸のレントゲンを撮ったが、問題はなかった。|Dada saya dirontgen dan tak ada masalah.
+1158|駅まで十分、そこから更にバスで二十分かかる。|Sepuluh menit ke stasiun, dari sana masih dua puluh menit naik bus.
+1159|夜になって、風は更に強くなった。|Menjelang malam, angin makin kencang.
+1160|年を取ると、聞く力が衰えてくる。|Makin tua, daya dengar menurun.
+1161|山に登る前に、足腰を鍛えておこう。|Sebelum mendaki, mari latih kaki dan pinggang.
+1162|適度な運動は、眠りを深くする。|Olahraga secukupnya membuat tidur lebih lelap.
+1163|風邪の予防には、手洗いが効果的だ。|Cuci tangan efektif untuk mencegah pilek.
+1164|走っている途中で、こまめに水分を補給する。|Saat berlari, saya rajin mengisi ulang cairan.
+1165|睡眠が不足すると、判断を誤りやすくなる。|Kurang tidur membuat kita mudah salah menilai.
+1166|食事で足りない分を、サプリメントで補う。|Yang kurang dari makanan saya lengkapi dengan suplemen.
+1167|休んだおかげで、彼は元気を取り戻した。|Berkat istirahat, semangatnya pulih.
+1168|冬が来る前に、ワクチンを打っておいた。|Saya sudah divaksin sebelum musim dingin tiba.
+1169|引っ越しを機に、火災保険に加入した。|Bertepatan pindah rumah, saya ikut asuransi kebakaran.
+1170|手術の方法は、担当の医師と相談して決めた。|Metode operasinya diputuskan setelah berunding dengan dokter.
+1171|夜道の運転は、呉々もお気をつけください。|Mohon benar-benar hati-hati menyetir di jalan malam.
+1172|「頑張る」だけでなく、何をするか具体的に書こう。|Jangan cuma "berusaha", tulislah konkret apa yang akan dilakukan.
+1173|傷は軽く、三日程度で治るそうだ。|Lukanya ringan, katanya sembuh dalam tiga hari saja.
+1174|考え事をしてぼうっとしていて、駅を乗り過ごした。|Karena melamun, stasiun tujuan saya terlewat.
+1175|熱があるのか、朝から頭がぼうっとする。|Mungkin demam, sejak pagi kepala terasa mengawang.
+1176|寝不足のまま立ち上がったら、ふらふらした。|Berdiri dalam keadaan kurang tidur, saya limbung.
+1177|倒れた人は、すぐに意識を取り戻した。|Orang yang pingsan itu segera siuman.
+1178|子供の目の高さに合わせて、しゃがんで話した。|Saya berjongkok menyamai tinggi mata anak itu lalu bicara.
+1179|大きな帽子は、運転中の視野を狭くする。|Topi lebar mempersempit jangkauan pandang saat menyetir.
+1180|留学は、私の視野を大きく広げてくれた。|Belajar di luar negeri sangat memperluas cakrawala saya.
+1181|深い呼吸をすると、緊張が少し和らぐ。|Menarik napas dalam sedikit meredakan ketegangan.
+1182|髪の毛がたまって、排水口が詰まった。|Rambut menumpuk dan saluran pembuangan tersumbat.
+1183|今週は予定がぎっしり詰まっている。|Jadwal minggu ini padat sekali.
+1184|この建物は、大きな揺れにも耐えるように造られている。|Gedung ini dibangun agar tahan guncangan besar.
+1185|野菜を増やしたら、便秘が楽になった。|Setelah menambah sayur, sembelit saya membaik.
+1186|少し風邪気味なので、今夜は早く寝る。|Saya agak merasa mau pilek, malam ini tidur cepat.
+1187|急に寒気がして、熱を測った。|Tiba-tiba menggigil, saya mengukur suhu.
+1188|ふたが固くて、力を入れて捻じった。|Tutupnya keras, saya memuntirnya sekuat tenaga.
+1189|汗をかく季節は、首に湿疹ができやすい。|Di musim berkeringat, leher saya mudah kena eksim.
+1190|虫に刺された所が、赤く腫れてきた。|Bekas gigitan serangga memerah dan bengkak.
+1191|彼は腕時計を頻りに気にしていた。|Ia berkali-kali melirik jam tangannya.
+1192|検査の結果、特に異常は見つからなかった。|Hasil pemeriksaan tidak menemukan kelainan khusus.
+1193|登山には、常に危険が伴う。|Mendaki gunung selalu disertai bahaya.
+1194|それは単なるうわさで、根拠はない。|Itu sekadar desas-desus tanpa dasar.
+1195|手をよく洗えば、病気の伝染を抑えられる。|Mencuci tangan dengan baik bisa menekan penularan penyakit.
+1196|新しい案に対する客の反応は、上々だった。|Tanggapan pelanggan atas rancangan baru sangat bagus.
+1197|心を病む人が、安心して相談できる場所が必要だ。|Perlu tempat bagi yang sakit jiwanya untuk berkonsultasi dengan aman.
+1198|試合中に膝を負傷して、彼は退場した。|Lututnya cedera saat pertandingan dan ia keluar lapangan.
+1199|事故に遭った運転手は、今も重体だ。|Sopir korban kecelakaan itu masih kritis.
+1200|炎天下の作業では、熱中症に注意が必要だ。|Saat bekerja di bawah terik, waspadai sengatan panas.
+1201|まな板は、細菌が増えないようによく乾かす。|Talenan dikeringkan baik-baik agar bakteri tak berkembang.
+1202|暗い階段で、段に躓いて膝を打った。|Di tangga gelap saya tersandung anak tangga dan lutut terbentur.
+1203|玄関の靴に躓いて、荷物を落とした。|Saya tersandung sepatu di teras dan menjatuhkan barang.
+1204|離島では、医療を受けられる場所が限られる。|Di pulau terpencil, tempat berobat terbatas.
+1205|この部品の製造には、高度な技術が要る。|Pembuatan komponen ini butuh teknologi canggih.
+1206|過去の実績が評価され、大きな仕事を任された。|Rekam jejaknya dinilai baik dan ia dipercaya pekerjaan besar.
+1207|学費の負担を減らすために、寮に入った。|Untuk meringankan beban biaya kuliah, saya masuk asrama.
+1208|この割引は、学生にのみ適用される。|Potongan ini hanya berlaku bagi mahasiswa.
+1209|転んだ子の傷に、先生が手当てをした。|Guru merawat luka anak yang jatuh.
+1210|救助隊は、全力を尽くして捜し続けた。|Tim penolong mengerahkan segala daya untuk terus mencari.
+1211|理科室の薬品は、鍵のかかる棚に保管する。|Bahan kimia di lab disimpan dalam lemari terkunci.
+1212|この薬草には、胃を整える作用があるといわれる。|Konon tanaman obat ini berkhasiat menenangkan lambung.
+1213|一日に歩く目安は、八千歩ぐらいだ。|Patokan jalan kaki sehari sekitar delapan ribu langkah.
+1214|副作用が出たら、すぐ医者に相談してください。|Kalau muncul efek samping, segera konsultasikan ke dokter.
+1215|一人で食べるには、少し余計に作ってしまった。|Untuk dimakan sendiri, saya memasak agak berlebih.
+1216|余計な説明は省いて、要点だけ話そう。|Buang penjelasan yang tak perlu, sampaikan intinya saja.
+1217|隠されると、余計に知りたくなる。|Kalau disembunyikan, malah makin ingin tahu.
+1218|祖母の肩を揉むと、いつも喜んでくれる。|Nenek selalu senang kalau bahunya saya pijat.
+1219|鐘の音が、一日の終わりを告げる。|Bunyi lonceng menandai berakhirnya hari.
+1220|叱られる覚悟で、本当のことを話した。|Siap dimarahi, saya mengatakan yang sebenarnya.
+1221|熱を出した妹を、母は一晩中看病した。|Ibu merawat adik yang demam semalaman.
+1222|車いすの方への配慮が、設計に生かされている。|Pertimbangan bagi pengguna kursi roda diwujudkan dalam desain.
+1223|目の色は、遺伝によって決まる。|Warna mata ditentukan oleh keturunan.
+1224|彼は人前で話す苦手意識を克服した。|Ia berhasil menaklukkan rasa takut bicara di depan umum.
+1225|骨折した後、三か月リハビリを続けた。|Setelah patah tulang, saya menjalani rehabilitasi tiga bulan.
+1226|冬は肌が乾きやすいので、クリームを塗る。|Di musim dingin kulit mudah kering, jadi saya oles krim.
+1227|革の靴は、手入れをすれば長持ちする。|Sepatu kulit awet kalau dirawat.
+1228|退院後の心のケアも、忘れてはならない。|Perawatan batin setelah keluar rumah sakit pun jangan dilupakan.
+1229|今の体重を維持するのが、当面の目標だ。|Mempertahankan berat badan sekarang adalah target sementara.
+1230|この時計には、歩数を数える機能がある。|Jam ini punya fitur penghitung langkah.
+1231|急いだら、かえって時間がかかってしまった。|Terburu-buru malah membuat makan waktu lebih lama.
+1232|辛いものは胃に刺激を与える。|Makanan pedas mengiritasi lambung.
+1233|海外の学生との交流は、よい刺激になった。|Pergaulan dengan mahasiswa asing jadi pemacu yang baik.
+1234|暖房の部屋にいたら、唇がかさかさになった。|Lama di ruangan berpemanas, bibir saya pecah-pecah.
+1235|疲れがたまると、集中力が低下する。|Kalau lelah menumpuk, konsentrasi menurun.
+1236|空気が澄んで、山の形がくっきり見える。|Udara jernih, bentuk gunung terlihat tegas.
+1237|磨き上げた床に、美しい艶が出た。|Lantai yang digosok mengeluarkan kilap indah.
+1238|揚げ物を控えて、脂肪を減らすつもりだ。|Saya berniat mengurangi gorengan agar lemak berkurang.
+1239|運動不足は、肥満の原因になる。|Kurang gerak menjadi penyebab kegemukan.
+1240|大会に向けて、彼は三キロの減量に成功した。|Menyongsong turnamen, ia berhasil menurunkan tiga kilo.
+1241|気温の急激な変化に、体がついていけない。|Badan tak sanggup mengikuti perubahan suhu yang drastis.
+1242|薬を飲んでも、せきが一向に止まらない。|Sudah minum obat, batuk sama sekali tidak berhenti.
+1243|その安すぎる広告は、どうも疑わしい。|Iklan yang terlalu murah itu rasanya mencurigakan.
+1244|どんな仕事にも、前向きな姿勢で臨みたい。|Saya ingin menghadapi pekerjaan apa pun dengan sikap positif.
+1245|背中を伸ばして、正しい姿勢で座りなさい。|Luruskan punggung dan duduklah dengan postur benar.
+1246|せきが二週間続くなら、医者に掛かったほうがいい。|Kalau batuk dua minggu, sebaiknya ke dokter.
+1247|この国は、燃料の大部分を輸入に依存している。|Negara ini bergantung pada impor untuk sebagian besar bahan bakarnya.
+1248|静かな湖面が、周りの山を映している。|Permukaan danau yang tenang memantulkan gunung di sekitarnya.
+1249|工事の騒音で、電話の声が聞こえない。|Bising proyek membuat suara di telepon tak terdengar.
+1250|急な寒さで、体調を崩す人が続出した。|Dingin mendadak membuat orang jatuh sakit beruntun.
+1251|突然の大きな音に、思わず耳をふさいだ。|Mendengar bunyi keras tiba-tiba, saya spontan menutup telinga.
+1252|兄は社交的だ。一方、弟は一人を好む。|Si kakak supel. Sebaliknya, si adik lebih suka sendiri.
+1253|一方の意見だけ聞いて決めるのは、危険だ。|Memutuskan setelah mendengar pendapat satu pihak saja itu berbahaya.
+1254|開発をめぐって、二つの団体が対立している。|Dua organisasi berseberangan soal pembangunan.
+1255|彼は取材を受けることを拒否した。|Ia menolak diwawancarai.
+1256|彼女は会社を相手に、裁判所に訴えた。|Ia menggugat perusahaan ke pengadilan.
+1257|患者は、夜になると痛みが増すと訴えた。|Pasien mengeluh nyerinya bertambah saat malam.
+1258|裁判は、判決が出るまで三年かかった。|Sidang itu butuh tiga tahun sampai ada putusan.
+1259|私は、本の出版に関わる仕事がしたい。|Saya ingin pekerjaan yang terkait penerbitan buku.
+1260|水の汚れは、住民の命に関わる問題だ。|Pencemaran air adalah soal yang menyangkut nyawa warga.
+1261|トラックが泥を撥ねて、服が汚れた。|Truk mencipratkan lumpur dan baju saya kotor.
+1262|インターネットを使った犯罪が増えている。|Kejahatan lewat internet meningkat.
+1263|酒に酔った客が、店内で暴れた。|Tamu mabuk mengamuk di dalam toko.
+1264|荷物を乱暴に扱うと、中身が壊れる。|Kalau barang ditangani kasar, isinya rusak.
+1265|どんな場合でも、暴力で解決してはならない。|Dalam keadaan apa pun, jangan menyelesaikan dengan kekerasan.
+1266|後ろから急に声をかけて、友人を威かした。|Saya mengagetkan teman dengan menyapanya tiba-tiba dari belakang.
+1267|男はナイフで威かして、金を奪おうとした。|Pria itu mengancam dengan pisau untuk merampas uang.
+1268|何者かが、窓を割って倉庫に侵入した。|Seseorang memecahkan jendela dan menyusup ke gudang.
+1269|猫が、箱の中をそっと覗いている。|Kucing mengintip pelan ke dalam kotak.
+1270|見知らぬ番号からの電話には、出ないことにしている。|Saya berprinsip tidak mengangkat telepon dari nomor tak dikenal.
+1271|危ないので、工事現場に近寄らないでください。|Berbahaya, jangan mendekati lokasi proyek.
+1272|練習のおかげで、一位との差が縮まった。|Berkat latihan, jarak dengan peringkat satu menyempit.
+1273|嫌がる子に、無理矢理食べさせてはいけない。|Jangan memaksa anak yang tidak mau untuk makan.
+1274|警察は、盗難事件の捜査を続けている。|Polisi masih menyelidiki kasus pencurian.
+1275|候補者の当選が、深夜に確定した。|Kemenangan calon itu dipastikan larut malam.
+1276|調査によって、事故の原因が明らかになった。|Penyelidikan memperjelas penyebab kecelakaan.
+1277|二人の証言は、細かい点まで一致していた。|Kesaksian keduanya cocok sampai ke detail.
+1278|社長は自ら現場に立って、客を迎えた。|Direktur turun sendiri ke lapangan menyambut tamu.
+1279|転校したばかりのころは、教室に居場所がなかった。|Saat baru pindah, saya merasa tak punya tempat di kelas.
+1280|拾った鍵の持ち主が、すぐに現れた。|Pemilik kunci yang ditemukan segera muncul.
+1281|彼は飽く迄自分の無実を主張した。|Ia bersikukuh sampai akhir bahwa dirinya tak bersalah.
+1282|これは飽く迄私個人の考えです。|Ini semata-mata pendapat pribadi saya.
+1283|三十年ぶりの故郷は、実に静かだった。|Kampung halaman setelah tiga puluh tahun sungguh sunyi.
+1284|大雪で、物資の輸送は困難になった。|Salju lebat membuat pengiriman logistik sulit.
+1285|彼は多くの困難に出会っても、店を閉めなかった。|Meski menemui banyak kesulitan, ia tidak menutup tokonya.
+1286|悪い生活習慣は、早いうちに改めたい。|Kebiasaan hidup buruk ingin saya perbaiki sejak dini.
+1287|三時間並んで、漸く中に入れた。|Setelah antre tiga jam, akhirnya bisa masuk.
+1288|午後三時ごろ、山で火事が発生した。|Sekitar pukul tiga sore terjadi kebakaran di gunung.
+1289|この町では、空き巣の被害が相次いでいる。|Di kota ini pembobolan rumah terjadi beruntun.
+1290|ボールを追って、子供が道に飛び出した。|Anak itu melompat ke jalan mengejar bola.
+1291|一瞬の油断が、大きな事故につながる。|Lengah sekejap bisa berujung kecelakaan besar.
+1292|稲妻が光り、一瞬、庭が昼のようになった。|Kilat menyambar, sedetik halaman terang seperti siang.
+1293|あの慎重な人が寝坊するなんて、有り得ない。|Orang secermat dia bangun kesiangan, mustahil.
+1294|運転が荒っぽいので、乗っていて怖かった。|Cara menyetirnya kasar, saya ngeri menumpanginya.
+1295|少年は、釣った魚を得意そうに見せた。|Bocah itu dengan bangga memamerkan ikan tangkapannya.
+1296|年末は、飲酒運転の取り締まりが厳しくなる。|Menjelang akhir tahun, penindakan mengemudi mabuk diperketat.
+1297|事故の防止のために、鏡が設置された。|Cermin dipasang untuk mencegah kecelakaan.
+1298|家庭の事情で、彼は進学をあきらめた。|Karena keadaan keluarga, ia mengurungkan niat melanjutkan studi.
+1299|彼が急に帰国した事情は、誰も知らない。|Tak ada yang tahu alasan ia mendadak pulang ke negaranya.
+1300|経験の有無にかかわらず、応募できます。|Siapa pun boleh melamar, berpengalaman atau tidak.
