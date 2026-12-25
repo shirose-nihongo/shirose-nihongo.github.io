@@ -768,7 +768,14 @@
    "KB1 + の中[なか]で + KB2 + が一番[いちばん]"
   ],
   "contoh": "この 中[なか]で 一番[いちばん]好[す]きな 食[た]べ 物[もの]は 何[なに]？",
-  "arti_contoh": "Di antara ini, makanan apa yang paling kamu suka?"
+  "arti_contoh": "Di antara ini, makanan apa yang paling kamu suka?",
+  "skey": "b:n5:53",
+  "dari": [
+   [
+    "n4",
+    "b:n4:97"
+   ]
+  ]
  },
  {
   "pola": "どこ",
@@ -1623,7 +1630,14 @@
    "masu"
   ],
   "contoh": "私[わたし]は 晩[ばん]ご 飯[はん]を 食[た]べながら、 一番[いちばん]好[す]きな 番組[ばんぐみ]を 見[み]る。",
-  "arti_contoh": "Saya makan malam sambil menonton acara favorit saya."
+  "arti_contoh": "Saya makan malam sambil menonton acara favorit saya.",
+  "skey": "b:n5:110",
+  "dari": [
+   [
+    "n4",
+    "b:n4:63"
+   ]
+  ]
  },
  {
   "pola": "がほしい",
@@ -1637,7 +1651,14 @@
    "Orang ketiga: KB + を + ほしがっている"
   ],
   "contoh": "誕生[たんじょう]日[び]にお 金[かね]がほしい。",
-  "arti_contoh": "Saya ingin uang pada hari ulang tahun."
+  "arti_contoh": "Saya ingin uang pada hari ulang tahun.",
+  "skey": "b:n5:111",
+  "dari": [
+   [
+    "n4",
+    "b:n4:6"
+   ]
+  ]
  },
  {
   "pola": "やすい",
@@ -1654,7 +1675,14 @@
    "masu"
   ],
   "contoh": "ケーキは 作[つく]りやすい。",
-  "arti_contoh": "Kue ini mudah dibuat."
+  "arti_contoh": "Kue ini mudah dibuat.",
+  "skey": "b:n5:112",
+  "dari": [
+   [
+    "n4",
+    "b:n4:5"
+   ]
+  ]
  },
  {
   "pola": "など",
@@ -1668,7 +1696,14 @@
    "Lisan: KB + なんか"
   ],
   "contoh": "イタリアやアメリカなどに 行[い]きたい。",
-  "arti_contoh": "Saya ingin pergi ke Italia dan Amerika, dan lain-lain."
+  "arti_contoh": "Saya ingin pergi ke Italia dan Amerika, dan lain-lain.",
+  "skey": "b:n5:113",
+  "dari": [
+   [
+    "n4",
+    "b:n4:4"
+   ]
+  ]
  },
  {
   "pola": "ごろ",
@@ -1681,7 +1716,14 @@
    "例[れい]: 三[さん]時[じ]ごろ / 十[じゅう]月[がつ]ごろ"
   ],
   "contoh": "８ 時[じ]ごろに 帰[かえ]りました。",
-  "arti_contoh": "Saya pulang sekitar jam 8."
+  "arti_contoh": "Saya pulang sekitar jam 8.",
+  "skey": "b:n5:114",
+  "dari": [
+   [
+    "n4",
+    "b:n4:40"
+   ]
+  ]
  },
  {
   "pola": "はじめる",
@@ -1698,7 +1740,14 @@
    "masu"
   ],
   "contoh": "今朝[けさ]、 雪[ゆき]が 降[ふ]り 始[はじ]めた。",
-  "arti_contoh": "Tadi pagi, salju mulai turun."
+  "arti_contoh": "Tadi pagi, salju mulai turun.",
+  "skey": "b:n5:115",
+  "dari": [
+   [
+    "n4",
+    "b:n4:30"
+   ]
+  ]
  },
  {
   "pola": "という",
@@ -1711,7 +1760,14 @@
    "Kalimat bentuk biasa + という + KB (isi: 噂[うわさ], 話[はなし], 事実[じじつ])"
   ],
   "contoh": "ポケモンというゲームを知[し]っていますか。",
-  "arti_contoh": "Apakah kamu tahu permainan yang bernama Pokémon?"
+  "arti_contoh": "Apakah kamu tahu permainan yang bernama Pokémon?",
+  "skey": "b:n5:116",
+  "dari": [
+   [
+    "n3",
+    "b:n3:8"
+   ]
+  ]
  },
  {
   "pola": "なら",
@@ -1730,7 +1786,14 @@
    "nai"
   ],
   "contoh": "旅行[りょこう]に 行[い]くなら、おみやげを 買[か]ってきてください。",
-  "arti_contoh": "Jika pergi berwisata, tolong belikan oleh-oleh."
+  "arti_contoh": "Jika pergi berwisata, tolong belikan oleh-oleh.",
+  "skey": "b:n5:117",
+  "dari": [
+   [
+    "n4",
+    "b:n4:38"
+   ]
+  ]
  },
  {
   "pola": "そう",
@@ -1747,6 +1810,13 @@
    "masu"
   ],
   "contoh": "雪[ゆき]が 降[お]りそうです。",
-  "arti_contoh": "Sepertinya salju akan turun."
+  "arti_contoh": "Sepertinya salju akan turun.",
+  "skey": "b:n5:118",
+  "dari": [
+   [
+    "n4",
+    "b:n4:20"
+   ]
+  ]
  }
 ]

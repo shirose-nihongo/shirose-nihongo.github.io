@@ -79,7 +79,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : /(kanji-kata|kanji|kosakata)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20261225b" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : /(kanji-kata|kanji|kosakata|bunpou)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20261225c" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -444,7 +444,7 @@ function ambilMerata(per, ids, n, utama = [], stem = new Set()) {
 }
 async function kolamLevel(lv) {
   const files = lv === "jft" ? ["ir0"] : [lv];
-  const ambil = async (pre) => (await Promise.all(files.map(f => dat(`./data/${pre}-${f}.json`)))).flat().filter(Boolean);
+  const ambil = async (pre) => (await Promise.all(files.map(f => dat(`./data/${pre}-${f}.json`)))).flat().filter(x => x && !x.pindah);
   return { kosakata: await ambil("kosakata"), kanji: await ambil("kanji"), bunpo: await ambil("bunpou") };
 }
 function idsHari(R, idxs) { const o = { kosakata: [], kanji: [], bunpo: [] }; for (const i of idxs) { const h = R.hari[i]; if (h && h.materi) KAT.forEach(k => o[k].push(...h.materi[k])); } return o; }

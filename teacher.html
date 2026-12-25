@@ -989,7 +989,7 @@ async function _panelProgres(s){
     const srs = await FB.getSiswaSrsAll(s.uid).catch(() => ({}));
     const bag = await Promise.all(lvls.map(async l => {
       const { kos, knj } = await _jumlahMateri(l);
-      const bun = await _getJson(`./data/bunpou-${l}.json`).then(d => Array.isArray(d) ? d.length : (d.items?.length || 0)).catch(() => 0);
+      const bun = await _getJson(`./data/bunpou-${l}.json`).then(d => Array.isArray(d) ? d.filter(x => !x.pindah).length : (d.items?.length || 0)).catch(() => 0);
       const kartu = srs[l] || {};
       let mk = 0, mb = 0; for (const [key, c] of Object.entries(kartu)) if (c && c.mastered) { if (key[0] === "k") mk++; else if (key[0] === "b") mb++; }
       const tot = kos + knj + bun, p = _pct(mk + mb, tot);

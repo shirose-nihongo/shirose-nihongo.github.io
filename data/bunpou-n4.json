@@ -59,7 +59,8 @@
    "Lisan: KB + なんか"
   ],
   "contoh": "イタリアやアメリカなどに 行[い]きたい。",
-  "arti_contoh": "Saya ingin pergi ke Italia dan Amerika, dan lain-lain."
+  "arti_contoh": "Saya ingin pergi ke Italia dan Amerika, dan lain-lain.",
+  "pindah": "n5"
  },
  {
   "pola": "やすい",
@@ -76,7 +77,8 @@
    "masu"
   ],
   "contoh": "ケーキは 作[つく]りやすい。",
-  "arti_contoh": "Kue ini mudah dibuat."
+  "arti_contoh": "Kue ini mudah dibuat.",
+  "pindah": "n5"
  },
  {
   "pola": "がほしい",
@@ -90,7 +92,8 @@
    "Orang ketiga: KB + を + ほしがっている"
   ],
   "contoh": "誕生[たんじょう]日[び]にお 金[かね]がほしい。",
-  "arti_contoh": "Saya ingin uang pada hari ulang tahun."
+  "arti_contoh": "Saya ingin uang pada hari ulang tahun.",
+  "pindah": "n5"
  },
  {
   "pola": "てあげる",
@@ -335,7 +338,8 @@
    "masu"
   ],
   "contoh": "雪[ゆき]が 降[お]りそうです。",
-  "arti_contoh": "Sepertinya salju akan turun."
+  "arti_contoh": "Sepertinya salju akan turun.",
+  "pindah": "n5"
  },
  {
   "pola": "てすみません",
@@ -499,7 +503,8 @@
    "masu"
   ],
   "contoh": "今朝[けさ]、 雪[ゆき]が 降[ふ]り 始[はじ]めた。",
-  "arti_contoh": "Tadi pagi, salju mulai turun."
+  "arti_contoh": "Tadi pagi, salju mulai turun.",
+  "pindah": "n5"
  },
  {
   "pola": "あとで",
@@ -638,7 +643,8 @@
    "nai"
   ],
   "contoh": "旅行[りょこう]に 行[い]くなら、おみやげを 買[か]ってきてください。",
-  "arti_contoh": "Jika pergi berwisata, tolong belikan oleh-oleh."
+  "arti_contoh": "Jika pergi berwisata, tolong belikan oleh-oleh.",
+  "pindah": "n5"
  },
  {
   "pola": "たがる",
@@ -668,7 +674,8 @@
    "例[れい]: 三[さん]時[じ]ごろ / 十[じゅう]月[がつ]ごろ"
   ],
   "contoh": "８ 時[じ]ごろに 帰[かえ]りました。",
-  "arti_contoh": "Saya pulang sekitar jam 8."
+  "arti_contoh": "Saya pulang sekitar jam 8.",
+  "pindah": "n5"
  },
  {
   "pola": "おわる",
@@ -1069,7 +1076,8 @@
    "masu"
   ],
   "contoh": "私[わたし]は 晩[ばん]ご 飯[はん]を 食[た]べながら、 一番[いちばん]好[す]きな 番組[ばんぐみ]を 見[み]る。",
-  "arti_contoh": "Saya makan malam sambil menonton acara favorit saya."
+  "arti_contoh": "Saya makan malam sambil menonton acara favorit saya.",
+  "pindah": "n5"
  },
  {
   "pola": "ようだ",
@@ -1326,7 +1334,14 @@
    "ba"
   ],
   "contoh": "次[つぎ]の 電車[でんしゃ]を 待[ま]てばよかったです。",
-  "arti_contoh": "Seharusnya saya menunggu kereta berikutnya."
+  "arti_contoh": "Seharusnya saya menunggu kereta berikutnya.",
+  "skey": "b:n4:78",
+  "dari": [
+   [
+    "n3",
+    "b:n3:14"
+   ]
+  ]
  },
  {
   "pola": "Causative-Passive",
@@ -1645,7 +1660,8 @@
    "KB + の中[なか]で + どれ / だれ / 何[なん] + が + KS"
   ],
   "contoh": "この 三[みっ]つの 中[なか]で、 赤色[あかいろ]にしたらどう？",
-  "arti_contoh": "Di antara tiga ini, bagaimana jika kita menjadikannya merah?"
+  "arti_contoh": "Di antara tiga ini, bagaimana jika kita menjadikannya merah?",
+  "pindah": "n5"
  },
  {
   "pola": "といわれている",
@@ -1992,7 +2008,14 @@
    "nai"
   ],
   "contoh": "このケーキはあまり 美味[おい]しくない。",
-  "arti_contoh": "Kue ini tidak terlalu enak."
+  "arti_contoh": "Kue ini tidak terlalu enak.",
+  "skey": "b:n4:119",
+  "dari": [
+   [
+    "n3",
+    "b:n3:24"
+   ]
+  ]
  },
  {
   "pola": "ぜんぜん",
@@ -2097,7 +2120,14 @@
    "nai"
   ],
   "contoh": "私[わたし]だけでなく、 私[わたし]の 友達[ともだち]も 日本語[にほんご]が 喋[しゃべ]れる。",
-  "arti_contoh": "Tidak hanya saya, tetapi teman saya juga bisa berbicara bahasa Jepang."
+  "arti_contoh": "Tidak hanya saya, tetapi teman saya juga bisa berbicara bahasa Jepang.",
+  "skey": "b:n4:125",
+  "dari": [
+   [
+    "n3",
+    "b:n3:167"
+   ]
+  ]
  },
  {
   "pola": "すこしも～ない",
@@ -2554,7 +2584,14 @@
    "例[れい]: 朝[あさ]からずっと 忙[いそが]しい"
   ],
   "contoh": "朝[あさ]からずっと 忙[いそが]しいですよ。",
-  "arti_contoh": "Saya sibuk dari pagi hingga sekarang."
+  "arti_contoh": "Saya sibuk dari pagi hingga sekarang.",
+  "skey": "b:n4:156",
+  "dari": [
+   [
+    "n3",
+    "b:n3:213"
+   ]
+  ]
  },
  {
   "pola": "～代[だい]",
@@ -2882,6 +2919,13 @@
    "jisho",
    "ta",
    "nai"
+  ],
+  "skey": "b:n4:176",
+  "dari": [
+   [
+    "n3",
+    "b:n3:11"
+   ]
   ]
  },
  {
@@ -2902,6 +2946,13 @@
    "jisho",
    "ta",
    "nai"
+  ],
+  "skey": "b:n4:177",
+  "dari": [
+   [
+    "n3",
+    "b:n3:6"
+   ]
   ]
  },
  {
@@ -2919,6 +2970,13 @@
   "kk": [
    "jisho",
    "nai"
+  ],
+  "skey": "b:n4:178",
+  "dari": [
+   [
+    "n3",
+    "b:n3:100"
+   ]
   ]
  },
  {
@@ -2937,6 +2995,13 @@
   "kk": [
    "jisho",
    "nai"
+  ],
+  "skey": "b:n4:179",
+  "dari": [
+   [
+    "n3",
+    "b:n3:89"
+   ]
   ]
  },
  {
@@ -2957,6 +3022,13 @@
   "kk": [
    "ta",
    "nai"
+  ],
+  "skey": "b:n4:180",
+  "dari": [
+   [
+    "n3",
+    "b:n3:41"
+   ]
   ]
  }
 ]

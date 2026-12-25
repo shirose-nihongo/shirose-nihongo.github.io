@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Satu kanji / kata kanji / kosakata hanya tampil di satu level (termudah), tanpa menggeser posisi (progres siswa berbasis posisi).
+"""Satu kanji / kata kanji / pola bunpou hanya tampil di satu level (termudah; kosakata boleh dobel), tanpa menggeser posisi (progres siswa berbasis posisi).
 
 Entri tidak pernah dihapus/diurutkan ulang: yang tidak dipakai diberi "pindah":"nX" (disembunyikan aplikasi), salinan baru
 ditambahkan di AKHIR data level tujuan. "dari"/"dw" = [[level, kunci SRS / nomor latihan tulis]] untuk migrasi progres.
@@ -54,74 +54,15 @@ LV = (5, 4, 3, 2, 1)   # urut dari yang termudah
 # N5: >=7 dari 8 paket; N4/N3: >=70% paket.
 TURUN = {5: "会少店私駅作使同安持新曜物社言買近週", 4: "願達和最記予要緒授", 3: "的張村査希可減結絡案練驚"}
 
-# Entri kana dan entri berkanji yang sebenarnya satu kata: (tulisan kana, tulisan kanji).
-SAMA_KANA = dict(x.split("/") for x in (
-    "よく/良く かっこいい/格好いい とる/取る けっこう/結構 とても/迚も ぜひ/是非 まず/先ず あげる/上げる たいてい/大抵 "
-    "あさって/明後日 もし/若し まだ/未だ また/亦 だんだん/段々 おじ/叔父 おば/叔母 まじめ/真面目 えらい/偉い まとめる/纏める "
-    "ふた/蓋 けんかする/喧嘩する くちびる/唇 ふつう/普通 たまに/偶に とうとう/到頭 うなる/唸る あふれる/溢れる はげる/禿げる "
-    "のろのろ/鈍々 いずれ/何れ ふくらむ/脹らむ").split())
-
-# Arti gabungan untuk kata yang sama tetapi artinya dulu terpencar di beberapa entri.
-GABUNG = dict(x.split("=") for x in """日光=sinar matahari; Nikko (nama kota wisata)
-送る=mengirim; mengantar; mengiringi
-掛かる=memakan (waktu/biaya); tergantung; terpasang
-只今=saya pulang; saat ini, kini
-差す=membuka/memakai (payung); menyorot, menyinari; memasukkan, menusukkan
-通る=lewat, melintas; melalui; diteruskan; diterima, lulus
-注意する=berhati-hati; memperhatikan; menegur, memperingatkan
-危険=bahaya; berbahaya, berisiko
-破る=merobek; melanggar; menghancurkan, membobol
-切れる=putus; habis; kedaluwarsa; terputus (hubungan); tergores
-流し=bak cuci piring (sink); aliran air
-書き取る=mencatat (apa yang didengar); menyalin
-諄い=bertele-tele, membosankan; berlebihan (soal rasa)
-凭れる=bersandar; terasa berat di perut
-年代=dekade; periode, zaman, era
-処分=pembuangan; penanganan; hukuman (disiplin)
-草臥れる=lelah, capek; usang, aus
-こつこつ=dengan tekun sedikit demi sedikit; bunyi langkah atau ketukan
-複数=lebih dari satu; bentuk jamak
-ぐうぐう=bunyi mendengkur; bunyi perut keroncongan
-唸る=menggeram; mengerang (karena sakit atau kesulitan)
-大した=hebat, luar biasa; (dengan bentuk negatif) tidak seberapa
-詰まる=tersumbat; penuh terisi; terjebak
-義理=kewajiban moral terhadap orang lain; hubungan ipar atau mertua
-行き違い=salah paham; selisih jalan
-始末=pengurusan, penyelesaian; keadaan (biasanya buruk)
-練る=menguleni; mengolah; menyusun (rencana) dengan matang
-ブレイク=istirahat; mendadak sukses atau populer
-投げ出す=melemparkan; menyerah, meninggalkan (tugas)
-堪能=mahir, terampil; menikmati sepenuhnya, puas
-打ち込む=memukul masuk; mencurahkan diri pada; memasukkan (data)
-仰ぐ=menengadah; mengagumi; mengandalkan, meminta (petunjuk)
-踏み切る=memutuskan untuk melangkah; bertolak (saat melompat)
-突っ張る=menegang, kaku; bersikap keras kepala
-凌ぐ=melampaui, mengungguli; bertahan dari, menahan
-惜しむ=menyayangkan; merasa sayang; menghargai
-晒す=memaparkan (pada cuaca atau sinar matahari); membongkar
-意地=keras kepala, keteguhan hati; kemauan
-淀む=tergenang; terhenti, buntu
-遂げる=mencapai, menyelesaikan; melakukan
-寝かす=menidurkan; membaringkan; mendiamkan (agar matang)
-不味い=tidak enak; buruk, gawat (keadaan)
-弾く=memantulkan; menolak; memetik
-摘む=memetik, mengambil dengan ujung jari; mencapit
-ずるずる=berlarut-larut; bunyi menyeruput atau benda terseret
-ぴりぴり=rasa pedas atau perih; suasana tegang""".split("\n"))
-
-
-def norm(s):
-    s = re.split(r"[／/]", re.sub(r"\[[^\]]*\]|［[^］]*］|（[^）]*）|\([^)]*\)", "", s or ""))[0]
-    return s.replace("〜", "～").replace(" ", "").strip()
-
-
-def kunci_kosakata(e):
-    kata, kana = norm(e["kata"]), norm(e["kana"])
-    if kata.endswith("な") or "KSな" in e.get("pos", []):   # 駄目だ: まじめ / まじめな satu kata
-        kata, kana = kata.removesuffix("な"), kana.removesuffix("な")
-    if kata == kana and kata in SAMA_KANA:
-        kata = SAMA_KANA[kata]
-    return kata, kana
+# Pola bunpou yang benar-benar sama: {level disembunyikan: pola}. Daftar manual, sebab homonim beda fungsi
+# (と, という n1, まま n1, さ, のに ...) bukan dobel. Yang dipertahankan = pola sama di level termudah.
+BUNPOU_DOBEL = {
+    4: ["がほしい", "ごろ", "そう", "など", "なら", "ながら", "はじめる", "やすい", "のなかで"],
+    3: ["ことにする", "ことになる", "そうだ（伝聞）", "ため（に）", "ばよかった", "まま", "だけでなく～も", "という", "あまり～ない", "ずっと"],
+    2: ["ところだった②"],
+}
+# Pola yang tulisannya berbeda di level yang dipertahankan.
+BUNPOU_SAMA = {"だけでなく～も": "だけでなく", "ところだった②": "ところだった", "ずっと": "ずっと①"}
 
 
 def tambah_dari(tujuan, field, baru):
@@ -212,20 +153,19 @@ def kata_kanji(kj, kk, kosa, pindah):
             serap(u, n, w)
 
 
-def kosakata_tunggal(kosa):
-    utama = {}
-    for n in LV:
-        for i, e in enumerate(kosa[n]):
-            if e.get("pindah"):
-                continue
-            k = kunci_kosakata(e)
-            lv, u = utama.setdefault(k, (n, e))
-            if u is e:
-                continue
+def norm_pola(s):
+    return bersih(s).replace("〜", "～").replace(" ", "").removeprefix("～")
+
+
+def bunpou_tunggal(bp):
+    for n, daftar in BUNPOU_DOBEL.items():
+        for pola in daftar:
+            i, e = next((i, e) for i, e in enumerate(bp[n]) if norm_pola(e["pola"]) == pola)
+            tujuan = BUNPOU_SAMA.get(pola, pola)
+            lv, j, u = next((t, j, u) for t in LV if t > n for j, u in enumerate(bp[t]) if norm_pola(u["pola"]) == tujuan)
             e["pindah"] = f"n{lv}"
-            tambah_dari(u, "dari", [[f"n{n}", f"k:{e.get('no', i + 1)}"]] + e.get("dari", []))
-            if k[0] in GABUNG:
-                u["arti"] = GABUNG[k[0]]
+            u["skey"] = f"b:n{lv}:{u.get('no', j + 1)}"   # kunci SRS kartu tujuan (js/kanji-pindah.js)
+            tambah_dari(u, "dari", [[f"n{n}", f"b:n{n}:{e.get('no', i + 1)}"]])
 
 
 def silabus(n, kosa, kk, bunpou):
@@ -277,15 +217,17 @@ def main():
     for k, v in sembunyikan_kanji(kj).items():
         pindah.setdefault(k, {}).update(v)
 
-    kosakata_tunggal(kosa)
+    bp = {n: baca(f"bunpou-n{n}.json") for n in LV}
+    bunpou_tunggal(bp)
     kata_kanji(kj, kk, kosa, pindah)
 
     for n in LV:
         tulis(f"kanji-n{n}.json", kj[n])
         tulis(f"kanji-kata-n{n}.json", kk[n])
         tulis(f"kosakata-n{n}.json", kosa[n])
-        silabus(n, kosa, kk, baca(f"bunpou-n{n}.json"))
-    for nama, d in (("kosakata", kosa), ("kanji", kj), ("kanji-kata", kk)):
+        tulis(f"bunpou-n{n}.json", bp[n])
+        silabus(n, kosa, kk, bp[n])
+    for nama, d in (("kosakata", kosa), ("kanji", kj), ("kanji-kata", kk), ("bunpou", bp)):
         print(nama, "tampil:", {f"N{n}": sum(not e.get("pindah") for e in d[n]) for n in d})
 
 

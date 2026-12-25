@@ -92,7 +92,8 @@ def check(levels, old):
         if len(data) < len(before):
             errors.append(f'n{lv}: entri berkurang {len(before)} -> {len(data)}')
         for i, (a, b) in enumerate(zip(before, data)):
-            if any(a[k] != b.get(k) for k in ('pola', 'kata', 'kana')) or list(a) != list(b):
+            extra = ('pindah', 'dari', 'skey')   # tools/pindah_kanji.py
+            if any(a[k] != b.get(k) for k in ('pola', 'kata', 'kana')) or [k for k in a if k not in extra] != [k for k in b if k not in extra]:
                 errors.append(f'n{lv}#{i}: pola/kata/kana/susunan field berubah')
         for i, e in enumerate(data):
             where = f"n{lv}#{i} {plain(e.get('pola', ''))}"
@@ -100,7 +101,7 @@ def check(levels, old):
             if missing:
                 errors.append(f'{where}: field kosong {missing}')
                 continue
-            if set(e) - set(REQUIRED) - {'kk'} or set(e.get('kk', [])) - KK:
+            if set(e) - set(REQUIRED) - {'kk', 'pindah', 'dari', 'skey'} or set(e.get('kk', [])) - KK:
                 errors.append(f'{where}: field/kk tak dikenal')
             if not pattern_in(e['pola'], e['contoh']):
                 errors.append(f"{where}: pola tak terlihat di contoh: {plain(e['contoh'])}")

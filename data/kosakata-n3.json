@@ -96,8 +96,7 @@
    "KB"
   ],
   "contoh": "牛乳[ぎゅうにゅう]は冷蔵[れいぞう]庫[こ]に入[い]れておいてね。",
-  "arti_contoh": "Susunya taruh di kulkas, ya.",
-  "pindah": "n5"
+  "arti_contoh": "Susunya taruh di kulkas, ya."
  },
  {
   "no": 10,
@@ -111,18 +110,12 @@
   "no": 11,
   "kata": "流し",
   "kana": "ながし",
-  "arti": "bak cuci piring (sink); aliran air",
+  "arti": "bak cuci piring (sink)",
   "pos": [
    "KB"
   ],
   "contoh": "使[つか]ったお皿[さら]は流[なが]しに置[お]いておいてください。",
-  "arti_contoh": "Piring yang sudah dipakai taruh saja di bak cuci.",
-  "dari": [
-   [
-    "n2",
-    "k:339"
-   ]
-  ]
+  "arti_contoh": "Piring yang sudah dipakai taruh saja di bak cuci."
  },
  {
   "no": 12,
@@ -291,8 +284,7 @@
    "KB"
   ],
   "contoh": "暑[あつ]いから、エアコンの温度[おんど]を下[さ]げよう。",
-  "arti_contoh": "Panas, ayo turunkan suhu AC-nya.",
-  "pindah": "n5"
+  "arti_contoh": "Panas, ayo turunkan suhu AC-nya."
  },
  {
   "no": 26,
@@ -481,8 +473,7 @@
    "KB"
   ],
   "contoh": "部屋[へや]が暗[くら]いので、電気[でんき]のスイッチを入[い]れた。",
-  "arti_contoh": "Ruangannya gelap, jadi saya menekan sakelar lampu.",
-  "pindah": "n4"
+  "arti_contoh": "Ruangannya gelap, jadi saya menekan sakelar lampu."
  },
  {
   "no": 41,
@@ -537,8 +528,7 @@
    "KB"
   ],
   "contoh": "料理[りょうり]に酒[さけ]を少[すこ]し入[い]れると、おいしくなる。",
-  "arti_contoh": "Kalau masakan diberi sedikit sake, rasanya jadi enak.",
-  "pindah": "n5"
+  "arti_contoh": "Kalau masakan diberi sedikit sake, rasanya jadi enak."
  },
  {
   "no": 46,
@@ -818,8 +808,7 @@
    "KB"
   ],
   "contoh": "大[おお]きな鍋[なべ]でカレーをたくさん作[つく]った。",
-  "arti_contoh": "Saya membuat kari banyak-banyak dengan panci besar.",
-  "pindah": "n4"
+  "arti_contoh": "Saya membuat kari banyak-banyak dengan panci besar."
  },
  {
   "no": 69,
@@ -830,8 +819,7 @@
    "KB"
   ],
   "contoh": "鍋[なべ]にふたをして、十[じゅう]分[ふん]ぐらい煮[に]ます。",
-  "arti_contoh": "Tutup pancinya lalu rebus kira-kira sepuluh menit.",
-  "pindah": "n4"
+  "arti_contoh": "Tutup pancinya lalu rebus kira-kira sepuluh menit."
  },
  {
   "no": 70,
@@ -1017,8 +1005,7 @@
    "KK"
   ],
   "contoh": "卵[たまご]と砂糖[さとう]をよく混[ま]ぜてください。",
-  "arti_contoh": "Campur telur dan gula sampai rata.",
-  "pindah": "n4"
+  "arti_contoh": "Campur telur dan gula sampai rata."
  },
  {
   "no": 85,
@@ -1190,8 +1177,7 @@
    "KSい"
   ],
   "contoh": "私[わたし]は辛[から]い料理[りょうり]があまり得意[とくい]ではありません。",
-  "arti_contoh": "Saya kurang kuat makan masakan pedas.",
-  "pindah": "n5"
+  "arti_contoh": "Saya kurang kuat makan masakan pedas."
  },
  {
   "no": 99,
@@ -1341,8 +1327,7 @@
   "km": "片付きます",
   "ms": "かたづきます",
   "contoh": "やっと仕事[しごと]が片付[かたづ]いたので、家[いえ]に帰[かえ]ります。",
-  "arti_contoh": "Pekerjaan akhirnya beres, jadi saya pulang.",
-  "pindah": "n4"
+  "arti_contoh": "Pekerjaan akhirnya beres, jadi saya pulang."
  },
  {
   "no": 111,
@@ -1680,8 +1665,7 @@
   "km": "乾きます",
   "ms": "かわきます",
   "contoh": "天気[てんき]がいいから、洗濯[せんたく]物[もの]がすぐ乾[かわ]くだろう。",
-  "arti_contoh": "Cuacanya bagus, jadi cucian pasti cepat kering.",
-  "pindah": "n4"
+  "arti_contoh": "Cuacanya bagus, jadi cucian pasti cepat kering."
  },
  {
   "no": 136,
@@ -1776,8 +1760,7 @@
    "KB"
   ],
   "contoh": "雨[あめ]が降[ふ]りそうだから、洗濯[せんたく]物[もの]を中[なか]に入[い]れよう。",
-  "arti_contoh": "Sepertinya mau hujan, ayo masukkan cuciannya.",
-  "pindah": "n4"
+  "arti_contoh": "Sepertinya mau hujan, ayo masukkan cuciannya."
  },
  {
   "no": 143,
@@ -1970,7 +1953,7 @@
   "no": 157,
   "kata": "うなる",
   "kana": "うなる",
-  "arti": "menggeram; mengerang (karena sakit atau kesulitan)",
+  "arti": "menggeram",
   "pos": [
    "KK"
   ],
@@ -1978,17 +1961,7 @@
   "km": "うなります",
   "ms": "うなります",
   "contoh": "知[し]らない人[ひと]が来[く]ると、うちの犬[いぬ]はうなります。",
-  "arti_contoh": "Kalau ada orang tak dikenal datang, anjing kami menggeram.",
-  "dari": [
-   [
-    "n2",
-    "k:1070"
-   ],
-   [
-    "n2",
-    "k:1071"
-   ]
-  ]
+  "arti_contoh": "Kalau ada orang tak dikenal datang, anjing kami menggeram."
  },
  {
   "no": 158,
@@ -2263,8 +2236,7 @@
    "KSい"
   ],
   "contoh": "一人[ひとり]で宿題[しゅくだい]をしたの？えらいね。",
-  "arti_contoh": "Kamu mengerjakan PR sendiri? Hebat, ya.",
-  "pindah": "n4"
+  "arti_contoh": "Kamu mengerjakan PR sendiri? Hebat, ya."
  },
  {
   "no": 180,
@@ -2497,8 +2469,7 @@
    "KB"
   ],
   "contoh": "今日[きょう]は朝[あさ]から雨[あめ]が降[ふ]っている。",
-  "arti_contoh": "Hari ini hujan sejak pagi.",
-  "pindah": "n5"
+  "arti_contoh": "Hari ini hujan sejak pagi."
  },
  {
   "no": 199,
@@ -2509,8 +2480,7 @@
    "KB"
   ],
   "contoh": "明日[あす]の会議[かいぎ]は十[じゅう]時[じ]から始[はじ]まります。",
-  "arti_contoh": "Rapat besok dimulai pukul sepuluh.",
-  "pindah": "n4"
+  "arti_contoh": "Rapat besok dimulai pukul sepuluh."
  },
  {
   "no": 200,
@@ -2521,8 +2491,7 @@
    "KB"
   ],
   "contoh": "レポートの締[し]め切[き]りはあさってです。",
-  "arti_contoh": "Batas waktu laporan adalah lusa.",
-  "pindah": "n5"
+  "arti_contoh": "Batas waktu laporan adalah lusa."
  },
  {
   "no": 201,
@@ -2577,8 +2546,7 @@
    "KB"
   ],
   "contoh": "再来[さらい]年[ねん]、大学[だいがく]を卒業[そつぎょう]する予定[よてい]です。",
-  "arti_contoh": "Saya rencananya lulus kuliah dua tahun lagi.",
-  "pindah": "n4"
+  "arti_contoh": "Saya rencananya lulus kuliah dua tahun lagi."
  },
  {
   "no": 206,
@@ -2589,8 +2557,7 @@
    "KB"
   ],
   "contoh": "この店[みせ]は平日[へいじつ]の昼[ひる]はすいています。",
-  "arti_contoh": "Toko ini sepi pada siang hari kerja.",
-  "pindah": "n4"
+  "arti_contoh": "Toko ini sepi pada siang hari kerja."
  },
  {
   "no": 207,
@@ -2637,8 +2604,7 @@
    "KB"
   ],
   "contoh": "再来[さらい]週[しゅう]の月曜[げつよう]日[ひ]に試験[しけん]があります。",
-  "arti_contoh": "Ada ujian pada hari Senin dua minggu lagi.",
-  "pindah": "n4"
+  "arti_contoh": "Ada ujian pada hari Senin dua minggu lagi."
  },
  {
   "no": 211,
@@ -2649,13 +2615,7 @@
    "KK"
   ],
   "contoh": "急[きゅう]な用事[ようじ]ができたので、ホテルの予約[よやく]を取[と]り消[け]した。",
-  "arti_contoh": "Ada urusan mendadak, jadi saya membatalkan reservasi hotel.",
-  "dari": [
-   [
-    "n3",
-    "k:1122"
-   ]
-  ]
+  "arti_contoh": "Ada urusan mendadak, jadi saya membatalkan reservasi hotel."
  },
  {
   "no": 212,
@@ -2677,8 +2637,7 @@
    "KB"
   ],
   "contoh": "再[さい]来月[らいげつ]、引[ひ]っ越[こ]しをする予定[よてい]だ。",
-  "arti_contoh": "Dua bulan lagi saya berencana pindah rumah.",
-  "pindah": "n4"
+  "arti_contoh": "Dua bulan lagi saya berencana pindah rumah."
  },
  {
   "no": 214,
@@ -2700,8 +2659,7 @@
    "KB"
   ],
   "contoh": "週末[しゅうまつ]の予定[よてい]はもう決[き]まりましたか。",
-  "arti_contoh": "Rencana akhir pekan sudah ditentukan?",
-  "pindah": "n4"
+  "arti_contoh": "Rencana akhir pekan sudah ditentukan?"
  },
  {
   "no": 216,
@@ -2765,8 +2723,7 @@
    "KB"
   ],
   "contoh": "今月[こんげつ]はスケジュールがいっぱいで、休[やす]む時間[じかん]がない。",
-  "arti_contoh": "Jadwal bulan ini penuh, tidak ada waktu istirahat.",
-  "pindah": "n4"
+  "arti_contoh": "Jadwal bulan ini penuh, tidak ada waktu istirahat."
  },
  {
   "no": 221,
@@ -2990,8 +2947,7 @@
    "KB"
   ],
   "contoh": "時刻[じこく]表[ひょう]を見[み]ると、次[つぎ]のバスは十[じゅう]分[ふん]後[ご]だ。",
-  "arti_contoh": "Kalau lihat jadwal, bus berikutnya sepuluh menit lagi.",
-  "pindah": "n5"
+  "arti_contoh": "Kalau lihat jadwal, bus berikutnya sepuluh menit lagi."
  },
  {
   "no": 240,
@@ -3507,8 +3463,7 @@
    "KB"
   ],
   "contoh": "お年寄[としよ]りが重[おも]そうな荷物[にもつ]を持[も]っていたので、手伝[てつだ]った。",
-  "arti_contoh": "Ada lansia yang membawa barang yang tampak berat, jadi saya bantu.",
-  "pindah": "n4"
+  "arti_contoh": "Ada lansia yang membawa barang yang tampak berat, jadi saya bantu."
  },
  {
   "no": 282,
@@ -3966,8 +3921,7 @@
    "KB"
   ],
   "contoh": "交差[こうさ]点[てん]で事故[じこ]があったらしい。",
-  "arti_contoh": "Sepertinya ada kecelakaan di perempatan.",
-  "pindah": "n5"
+  "arti_contoh": "Sepertinya ada kecelakaan di perempatan."
  },
  {
   "no": 319,
@@ -3978,8 +3932,7 @@
    "KB"
   ],
   "contoh": "信号[しんごう]が赤[あか]のときは、止[と]まらなければならない。",
-  "arti_contoh": "Saat lampu lalu lintas merah, harus berhenti.",
-  "pindah": "n5"
+  "arti_contoh": "Saat lampu lalu lintas merah, harus berhenti."
  },
  {
   "no": 320,
@@ -4023,8 +3976,7 @@
    "KB"
   ],
   "contoh": "バス停[てい]で三十[さんじゅう]分[ふん]も待[ま]った。",
-  "arti_contoh": "Saya menunggu sampai tiga puluh menit di halte bus.",
-  "pindah": "n4"
+  "arti_contoh": "Saya menunggu sampai tiga puluh menit di halte bus."
  },
  {
   "no": 324,
@@ -4135,13 +4087,7 @@
    "KK"
   ],
   "contoh": "道[みち]が込[こ]んでいたので、遠回[とおまわ]りをして帰[かえ]った。",
-  "arti_contoh": "Jalannya macet, jadi saya pulang lewat jalan memutar.",
-  "dari": [
-   [
-    "n1",
-    "k:793"
-   ]
-  ]
+  "arti_contoh": "Jalannya macet, jadi saya pulang lewat jalan memutar."
  },
  {
   "no": 333,
@@ -4472,8 +4418,7 @@
    "KB"
   ],
   "contoh": "暗証[あんしょう]番号[ばんごう]を三[さん]回[かい]間違[まちが]えて、カードが使[つか]えなくなった。",
-  "arti_contoh": "Saya salah memasukkan PIN tiga kali, kartunya jadi tidak bisa dipakai.",
-  "pindah": "n5"
+  "arti_contoh": "Saya salah memasukkan PIN tiga kali, kartunya jadi tidak bisa dipakai."
  },
  {
   "no": 359,
@@ -4679,8 +4624,7 @@
   "km": "けんかします",
   "ms": "けんかします",
   "contoh": "小[ちい]さいことで、友達[ともだち]とけんかした。",
-  "arti_contoh": "Saya bertengkar dengan teman karena hal kecil.",
-  "pindah": "n4"
+  "arti_contoh": "Saya bertengkar dengan teman karena hal kecil."
  },
  {
   "no": 375,
@@ -4842,13 +4786,7 @@
   "km": "気があります",
   "ms": "きがあります",
   "contoh": "彼[かれ]はきっと君[きみ]に気[き]があると思[おも]うよ。",
-  "arti_contoh": "Saya rasa dia pasti ada hati padamu.",
-  "dari": [
-   [
-    "n1",
-    "k:93"
-   ]
-  ]
+  "arti_contoh": "Saya rasa dia pasti ada hati padamu."
  },
  {
   "no": 387,
@@ -5077,8 +5015,7 @@
    "KB"
   ],
   "contoh": "彼女[かのじょ]は来月[らいげつ]、国[くに]へ帰[かえ]るそうだ。",
-  "arti_contoh": "Katanya dia (perempuan) bulan depan pulang ke negaranya.",
-  "pindah": "n5"
+  "arti_contoh": "Katanya dia (perempuan) bulan depan pulang ke negaranya."
  },
  {
   "no": 404,
@@ -5114,8 +5051,7 @@
    "KB"
   ],
   "contoh": "頭[あたま]が痛[いた]いので、今日[きょう]は早[はや]く寝[ね]ます。",
-  "arti_contoh": "Kepala saya sakit, jadi hari ini saya tidur cepat.",
-  "pindah": "n5"
+  "arti_contoh": "Kepala saya sakit, jadi hari ini saya tidur cepat."
  },
  {
   "no": 407,
@@ -5159,8 +5095,7 @@
    "KB"
   ],
   "contoh": "冬[ふゆ]は空気[くうき]が乾[かわ]いて、くちびるが割[わ]れやすい。",
-  "arti_contoh": "Musim dingin udaranya kering, bibir mudah pecah-pecah.",
-  "pindah": "n4"
+  "arti_contoh": "Musim dingin udaranya kering, bibir mudah pecah-pecah."
  },
  {
   "no": 411,
@@ -5204,8 +5139,7 @@
    "KB"
   ],
   "contoh": "旅行[りょこう]の荷物[にもつ]に下着[したぎ]を入[い]れ忘[わす]れた。",
-  "arti_contoh": "Saya lupa memasukkan pakaian dalam ke barang bawaan perjalanan.",
-  "pindah": "n4"
+  "arti_contoh": "Saya lupa memasukkan pakaian dalam ke barang bawaan perjalanan."
  },
  {
   "no": 415,
@@ -5216,8 +5150,7 @@
    "KB"
   ],
   "contoh": "寒[さむ]いので、上着[うわぎ]を着[き]て出[で]かけた。",
-  "arti_contoh": "Dingin, jadi saya pergi memakai jaket.",
-  "pindah": "n4"
+  "arti_contoh": "Dingin, jadi saya pergi memakai jaket."
  },
  {
   "no": 416,
@@ -5253,8 +5186,7 @@
    "KB"
   ],
   "contoh": "新[あたら]しいパンツを三[さん]枚[まい]買[か]った。",
-  "arti_contoh": "Saya membeli tiga celana dalam baru.",
-  "pindah": "n5"
+  "arti_contoh": "Saya membeli tiga celana dalam baru."
  },
  {
   "no": 419,
@@ -5329,8 +5261,7 @@
    "KB"
   ],
   "contoh": "暑[あつ]いので、髪[かみ]を短[みじか]く切[き]った。",
-  "arti_contoh": "Karena panas, saya memotong rambut pendek.",
-  "pindah": "n5"
+  "arti_contoh": "Karena panas, saya memotong rambut pendek."
  },
  {
   "no": 425,
@@ -6055,8 +5986,7 @@
   "km": "注文します",
   "ms": "ちゅうもんします",
   "contoh": "ステーキとサラダを注文[ちゅうもん]した。",
-  "arti_contoh": "Saya memesan steak dan salad.",
-  "pindah": "n5"
+  "arti_contoh": "Saya memesan steak dan salad."
  },
  {
   "no": 486,
@@ -6117,8 +6047,7 @@
    "KSい"
   ],
   "contoh": "この町[まち]はバスの数[かず]が少[すく]ない。",
-  "arti_contoh": "Jumlah bus di kota ini sedikit.",
-  "pindah": "n5"
+  "arti_contoh": "Jumlah bus di kota ini sedikit."
  },
  {
   "no": 491,
@@ -6129,8 +6058,7 @@
    "KSな"
   ],
   "contoh": "子[こ]どもの入場[にゅうじょう]料[りょう]は無料[むりょう]です。",
-  "arti_contoh": "Tiket masuk anak-anak gratis.",
-  "pindah": "n4"
+  "arti_contoh": "Tiket masuk anak-anak gratis."
  },
  {
   "no": 492,
@@ -6246,8 +6174,7 @@
   "km": "乾杯します",
   "ms": "かんぱいします",
   "contoh": "全員[ぜんいん]がそろったので、乾杯[かんぱい]しましょう。",
-  "arti_contoh": "Semua sudah hadir, mari kita bersulang.",
-  "pindah": "n5"
+  "arti_contoh": "Semua sudah hadir, mari kita bersulang."
  },
  {
   "no": 502,
@@ -6341,8 +6268,7 @@
    "KB"
   ],
   "contoh": "食[た]べ放題[ほうだい]の店[みせ]で、食[た]べすぎてしまった。",
-  "arti_contoh": "Di restoran makan sepuasnya, saya makan kebanyakan.",
-  "pindah": "n4"
+  "arti_contoh": "Di restoran makan sepuasnya, saya makan kebanyakan."
  },
  {
   "no": 510,
@@ -6400,13 +6326,7 @@
   "km": "あふれます",
   "ms": "あふれます",
   "contoh": "大雨[おおあめ]で川[かわ]の水[みず]があふれた。",
-  "arti_contoh": "Air sungai meluap karena hujan lebat.",
-  "dari": [
-   [
-    "n2",
-    "k:1009"
-   ]
-  ]
+  "arti_contoh": "Air sungai meluap karena hujan lebat."
  },
  {
   "no": 515,
@@ -6431,17 +6351,7 @@
   "km": "盛り上がります",
   "ms": "もりあがります",
   "contoh": "パーティーはゲームで盛[も]り上[あ]がった。",
-  "arti_contoh": "Pestanya jadi seru berkat permainan.",
-  "dari": [
-   [
-    "n2",
-    "k:47"
-   ],
-   [
-    "n2",
-    "k:48"
-   ]
-  ]
+  "arti_contoh": "Pestanya jadi seru berkat permainan."
  },
  {
   "no": 517,
@@ -6513,13 +6423,7 @@
   "km": "暴れます",
   "ms": "あばれます",
   "contoh": "よっぱらいが店[みせ]で暴[あば]れて、警察[けいさつ]が来[き]た。",
-  "arti_contoh": "Orang mabuk mengamuk di toko, lalu polisi datang.",
-  "dari": [
-   [
-    "n2",
-    "k:1263"
-   ]
-  ]
+  "arti_contoh": "Orang mabuk mengamuk di toko, lalu polisi datang."
  },
  {
   "no": 523,
@@ -6761,8 +6665,7 @@
    "KB"
   ],
   "contoh": "レジの前[まえ]に長[なが]い列[れつ]ができていた。",
-  "arti_contoh": "Ada antrean panjang di depan kasir.",
-  "pindah": "n4"
+  "arti_contoh": "Ada antrean panjang di depan kasir."
  },
  {
   "no": 542,
@@ -6910,8 +6813,7 @@
    "KB"
   ],
   "contoh": "返品[へんぴん]するときは、レシートが必要[ひつよう]です。",
-  "arti_contoh": "Saat mengembalikan barang, perlu struk belanja.",
-  "pindah": "n4"
+  "arti_contoh": "Saat mengembalikan barang, perlu struk belanja."
  },
  {
   "no": 553,
@@ -7075,8 +6977,7 @@
   "km": "入学します",
   "ms": "にゅうがくします",
   "contoh": "弟[おとうと]は今年[ことし]、小[しょう]学校[がっこう]に入学[にゅうがく]した。",
-  "arti_contoh": "Adik saya tahun ini masuk SD.",
-  "pindah": "n4"
+  "arti_contoh": "Adik saya tahun ini masuk SD."
  },
  {
   "no": 566,
@@ -7087,8 +6988,7 @@
    "KB"
   ],
   "contoh": "昼休[ひるやす]みに友達[ともだち]とサッカーをした。",
-  "arti_contoh": "Saat istirahat siang saya main sepak bola dengan teman.",
-  "pindah": "n5"
+  "arti_contoh": "Saat istirahat siang saya main sepak bola dengan teman."
  },
  {
   "no": 567,
@@ -7245,8 +7145,7 @@
   "km": "出席します",
   "ms": "しゅっせきします",
   "contoh": "明日[あす]の会議[かいぎ]に出席[しゅっせき]できますか。",
-  "arti_contoh": "Apakah Anda bisa hadir di rapat besok?",
-  "pindah": "n4"
+  "arti_contoh": "Apakah Anda bisa hadir di rapat besok?"
  },
  {
   "no": 581,
@@ -7346,8 +7245,7 @@
   "km": "欠席します",
   "ms": "けっせきします",
   "contoh": "熱[ねつ]があったので、授業[じゅぎょう]を欠席[けっせき]した。",
-  "arti_contoh": "Saya demam, jadi tidak masuk kelas.",
-  "pindah": "n4"
+  "arti_contoh": "Saya demam, jadi tidak masuk kelas."
  },
  {
   "no": 589,
@@ -7488,8 +7386,7 @@
    "KB"
   ],
   "contoh": "兄[あに]は工学[こうがく]部[ぶ]の学生[がくせい]です。",
-  "arti_contoh": "Kakak saya mahasiswa fakultas teknik.",
-  "pindah": "n4"
+  "arti_contoh": "Kakak saya mahasiswa fakultas teknik."
  },
  {
   "no": 601,
@@ -7649,8 +7546,7 @@
   "km": "受けます",
   "ms": "うけます",
   "contoh": "来年[らいねん]、日本[にほん]語[ご]能力[のうりょく]試験[しけん]を受[う]けるつもりです。",
-  "arti_contoh": "Tahun depan saya berencana mengikuti ujian JLPT.",
-  "pindah": "n4"
+  "arti_contoh": "Tahun depan saya berencana mengikuti ujian JLPT."
  },
  {
   "no": 615,
@@ -7664,8 +7560,7 @@
   "km": "とります",
   "ms": "とります",
   "contoh": "今[こん]学期[がっき]は六[むっ]つの授業[じゅぎょう]をとっている。",
-  "arti_contoh": "Semester ini saya mengambil enam mata kuliah.",
-  "pindah": "n5"
+  "arti_contoh": "Semester ini saya mengambil enam mata kuliah."
  },
  {
   "no": 616,
@@ -7812,8 +7707,7 @@
   "km": "留学します",
   "ms": "りゅうがくします",
   "contoh": "来年[らいねん]、日本[にほん]に留学[りゅうがく]するつもりです。",
-  "arti_contoh": "Tahun depan saya berencana belajar ke Jepang.",
-  "pindah": "n5"
+  "arti_contoh": "Tahun depan saya berencana belajar ke Jepang."
  },
  {
   "no": 628,
@@ -7905,8 +7799,7 @@
   "km": "まとめます",
   "ms": "まとめます",
   "contoh": "会議[かいぎ]の内容[ないよう]を一[いち]枚[まい]の紙[かみ]にまとめた。",
-  "arti_contoh": "Saya merangkum isi rapat dalam satu lembar kertas.",
-  "pindah": "n4"
+  "arti_contoh": "Saya merangkum isi rapat dalam satu lembar kertas."
  },
  {
   "no": 635,
@@ -7959,8 +7852,7 @@
    "KK"
   ],
   "contoh": "計算[けいさん]を間違[まちが]えて、答[こた]えが違[ちが]ってしまった。",
-  "arti_contoh": "Saya salah menghitung, jadi jawabannya keliru.",
-  "pindah": "n5"
+  "arti_contoh": "Saya salah menghitung, jadi jawabannya keliru."
  },
  {
   "no": 639,
@@ -8033,18 +7925,12 @@
   "no": 644,
   "kata": "書き取る",
   "kana": "かきとる",
-  "arti": "mencatat (apa yang didengar); menyalin",
+  "arti": "mencatat (apa yang didengar)",
   "pos": [
    "KK"
   ],
   "contoh": "先生[せんせい]の話[はなし]を書[か]き取[と]って、あとで復習[ふくしゅう]した。",
-  "arti_contoh": "Saya mencatat penjelasan guru lalu mengulanginya nanti.",
-  "dari": [
-   [
-    "n2",
-    "k:567"
-   ]
-  ]
+  "arti_contoh": "Saya mencatat penjelasan guru lalu mengulanginya nanti."
  },
  {
   "no": 645,
@@ -8316,13 +8202,7 @@
    "KB"
   ],
   "contoh": "ホームヘルパーが週[しゅう]に三[さん]回[かい]、祖母[そぼ]の家[いえ]に来[き]てくれる。",
-  "arti_contoh": "Perawat lansia datang ke rumah nenek tiga kali seminggu.",
-  "dari": [
-   [
-    "n2",
-    "k:22"
-   ]
-  ]
+  "arti_contoh": "Perawat lansia datang ke rumah nenek tiga kali seminggu."
  },
  {
   "no": 667,
@@ -8358,8 +8238,7 @@
   "km": "翻訳します",
   "ms": "ほんやくします",
   "contoh": "この日本[にほん]語[ご]の手紙[てがみ]を英語[えいご]に翻訳[ほんやく]してください。",
-  "arti_contoh": "Tolong terjemahkan surat berbahasa Jepang ini ke bahasa Inggris.",
-  "pindah": "n4"
+  "arti_contoh": "Tolong terjemahkan surat berbahasa Jepang ini ke bahasa Inggris."
  },
  {
   "no": 670,
@@ -8373,8 +8252,7 @@
   "km": "通訳します",
   "ms": "つうやくします",
   "contoh": "社長[しゃちょう]の話[はなし]を、インドネシア語[ご]に通訳[つうやく]した。",
-  "arti_contoh": "Saya menerjemahkan secara lisan pembicaraan direktur ke bahasa Indonesia.",
-  "pindah": "n4"
+  "arti_contoh": "Saya menerjemahkan secara lisan pembicaraan direktur ke bahasa Indonesia."
  },
  {
   "no": 671,
@@ -8502,8 +8380,7 @@
    "KB"
   ],
   "contoh": "今月[こんげつ]の給料[きゅうりょう]は、先月[せんげつ]より少[すこ]し多[おお]かった。",
-  "arti_contoh": "Gaji bulan ini sedikit lebih banyak dari bulan lalu.",
-  "pindah": "n4"
+  "arti_contoh": "Gaji bulan ini sedikit lebih banyak dari bulan lalu."
  },
  {
   "no": 681,
@@ -8525,8 +8402,7 @@
    "KB"
   ],
   "contoh": "ボーナスで新[あたら]しいパソコンを買[か]った。",
-  "arti_contoh": "Saya membeli komputer baru dengan uang bonus.",
-  "pindah": "n4"
+  "arti_contoh": "Saya membeli komputer baru dengan uang bonus."
  },
  {
   "no": 683,
@@ -8615,13 +8491,7 @@
   "km": "首になります",
   "ms": "くびになります",
   "contoh": "大[おお]きなミスをして、首[くび]になってしまった。",
-  "arti_contoh": "Saya membuat kesalahan besar lalu dipecat.",
-  "dari": [
-   [
-    "n2",
-    "k:800"
-   ]
-  ]
+  "arti_contoh": "Saya membuat kesalahan besar lalu dipecat."
  },
  {
   "no": 690,
@@ -8760,13 +8630,7 @@
    "KB"
   ],
   "contoh": "この教室[きょうしつ]は初心[しょしん]者[しゃ]でも安心[あんしん]して参加[さんか]できます。",
-  "arti_contoh": "Kelas ini aman diikuti bahkan oleh pemula.",
-  "dari": [
-   [
-    "n2",
-    "k:953"
-   ]
-  ]
+  "arti_contoh": "Kelas ini aman diikuti bahkan oleh pemula."
  },
  {
   "no": 701,
@@ -8989,8 +8853,7 @@
   "km": "入力します",
   "ms": "にゅうりょくします",
   "contoh": "ここにパスワードを入力[にゅうりょく]してください。",
-  "arti_contoh": "Masukkan kata sandi di sini.",
-  "pindah": "n4"
+  "arti_contoh": "Masukkan kata sandi di sini."
  },
  {
   "no": 718,
@@ -9046,8 +8909,7 @@
   "km": "整理します",
   "ms": "せいりします",
   "contoh": "机[つくえ]の上[うえ]の書類[しょるい]を整理[せいり]した。",
-  "arti_contoh": "Saya merapikan dokumen di atas meja.",
-  "pindah": "n4"
+  "arti_contoh": "Saya merapikan dokumen di atas meja."
  },
  {
   "no": 722,
@@ -9117,8 +8979,7 @@
   "km": "チェックします",
   "ms": "チェックします",
   "contoh": "出[だ]す前[まえ]に、間違[まちが]いがないかチェックしてください。",
-  "arti_contoh": "Sebelum diserahkan, cek apakah ada kesalahan.",
-  "pindah": "n4"
+  "arti_contoh": "Sebelum diserahkan, cek apakah ada kesalahan."
  },
  {
   "no": 727,
@@ -9326,8 +9187,7 @@
    "KB"
   ],
   "contoh": "おじは北海道[ほっかいどう]で農業[のうぎょう]をしている。",
-  "arti_contoh": "Paman saya bertani di Hokkaido.",
-  "pindah": "n4"
+  "arti_contoh": "Paman saya bertani di Hokkaido."
  },
  {
   "no": 744,
@@ -9338,8 +9198,7 @@
    "KB"
   ],
   "contoh": "課長[かちょう]に会議[かいぎ]の資料[しりょう]を渡[わた]した。",
-  "arti_contoh": "Saya menyerahkan bahan rapat kepada kepala seksi.",
-  "pindah": "n5"
+  "arti_contoh": "Saya menyerahkan bahan rapat kepada kepala seksi."
  },
  {
   "no": 745,
@@ -9394,8 +9253,7 @@
    "KB"
   ],
   "contoh": "おばが毎年[まいとし]、手作[てづく]りのお菓子[かし]を送[おく]ってくれる。",
-  "arti_contoh": "Bibi saya setiap tahun mengirimkan kue buatan sendiri.",
-  "pindah": "n4"
+  "arti_contoh": "Bibi saya setiap tahun mengirimkan kue buatan sendiri."
  },
  {
   "no": 750,
@@ -9439,8 +9297,7 @@
    "KB"
   ],
   "contoh": "部長[ぶちょう]は今[いま]、会議[かいぎ]中[ちゅう]です。",
-  "arti_contoh": "Manajer sedang rapat sekarang.",
-  "pindah": "n5"
+  "arti_contoh": "Manajer sedang rapat sekarang."
  },
  {
   "no": 754,
@@ -9451,8 +9308,7 @@
    "KB"
   ],
   "contoh": "兄[あに]は大学[だいがく]生[せい]で、経済[けいざい]を勉強[べんきょう]している。",
-  "arti_contoh": "Kakak saya mahasiswa, belajar ekonomi.",
-  "pindah": "n4"
+  "arti_contoh": "Kakak saya mahasiswa, belajar ekonomi."
  },
  {
   "no": 755,
@@ -9474,8 +9330,7 @@
    "KB"
   ],
   "contoh": "父[ちち]は普通[ふつう]の会社[かいしゃ]員[いん]です。",
-  "arti_contoh": "Ayah saya pegawai kantor biasa.",
-  "pindah": "n5"
+  "arti_contoh": "Ayah saya pegawai kantor biasa."
  },
  {
   "no": 757,
@@ -9552,8 +9407,7 @@
    "KB"
   ],
   "contoh": "祖母[そぼ]は孫[まご]の写真[しゃしん]をいつも見[み]ている。",
-  "arti_contoh": "Nenek selalu melihat foto cucunya.",
-  "pindah": "n4"
+  "arti_contoh": "Nenek selalu melihat foto cucunya."
  },
  {
   "no": 764,
@@ -9652,8 +9506,7 @@
    "KB"
   ],
   "contoh": "兄弟[きょうだい]は何人[なんにん]いますか。",
-  "arti_contoh": "Anda punya berapa saudara kandung?",
-  "pindah": "n5"
+  "arti_contoh": "Anda punya berapa saudara kandung?"
  },
  {
   "no": 773,
@@ -9867,8 +9720,7 @@
    "KB"
   ],
   "contoh": "ご主人[しゅじん]はお元気[げんき]ですか。",
-  "arti_contoh": "Bagaimana kabar suami Anda?",
-  "pindah": "n5"
+  "arti_contoh": "Bagaimana kabar suami Anda?"
  },
  {
   "no": 793,
@@ -9901,8 +9753,7 @@
    "KB"
   ],
   "contoh": "この会社[かいしゃ]には社員[しゃいん]が三百[さんびゃく]人[にん]いる。",
-  "arti_contoh": "Perusahaan ini punya tiga ratus karyawan.",
-  "pindah": "n5"
+  "arti_contoh": "Perusahaan ini punya tiga ratus karyawan."
  },
  {
   "no": 796,
@@ -9982,8 +9833,7 @@
    "KSな"
   ],
   "contoh": "彼[かれ]はまじめな学生[がくせい]で、授業[じゅぎょう]を休[やす]んだことがない。",
-  "arti_contoh": "Dia mahasiswa yang rajin, tidak pernah bolos kuliah.",
-  "pindah": "n4"
+  "arti_contoh": "Dia mahasiswa yang rajin, tidak pernah bolos kuliah."
  },
  {
   "no": 803,
@@ -9994,13 +9844,7 @@
    "KSな"
   ],
   "contoh": "彼女[かのじょ]は積極[せっきょく]的[てき]な性格[せいかく]で、会議[かいぎ]でよく意見[いけん]を言[い]う。",
-  "arti_contoh": "Dia berkepribadian aktif, sering menyampaikan pendapat di rapat.",
-  "dari": [
-   [
-    "n3",
-    "k:1294"
-   ]
-  ]
+  "arti_contoh": "Dia berkepribadian aktif, sering menyampaikan pendapat di rapat."
  },
  {
   "no": 804,
@@ -10033,13 +9877,7 @@
    "KSな"
   ],
   "contoh": "子[こ]どもの純粋[じゅんすい]な質問[しつもん]に、うまく答[こた]えられなかった。",
-  "arti_contoh": "Saya tidak bisa menjawab dengan baik pertanyaan polos anak itu.",
-  "dari": [
-   [
-    "n1",
-    "k:1636"
-   ]
-  ]
+  "arti_contoh": "Saya tidak bisa menjawab dengan baik pertanyaan polos anak itu."
  },
  {
   "no": 807,
@@ -10133,8 +9971,7 @@
    "KSい"
   ],
   "contoh": "兄[あに]は新[あたら]しいスーツを着[き]て、かっこいい。",
-  "arti_contoh": "Kakak saya keren memakai jas baru.",
-  "pindah": "n5"
+  "arti_contoh": "Kakak saya keren memakai jas baru."
  },
  {
   "no": 815,
@@ -10156,17 +9993,7 @@
    "KSい"
   ],
   "contoh": "服装[ふくそう]がだらしないと、面接[めんせつ]で印象[いんしょう]が悪[わる]い。",
-  "arti_contoh": "Kalau penampilan tidak rapi, kesannya buruk saat wawancara.",
-  "dari": [
-   [
-    "n2",
-    "k:1451"
-   ],
-   [
-    "n2",
-    "k:1452"
-   ]
-  ]
+  "arti_contoh": "Kalau penampilan tidak rapi, kesannya buruk saat wawancara."
  },
  {
   "no": 817,
@@ -10282,8 +10109,7 @@
    "KSな"
   ],
   "contoh": "彼[かれ]はハンサムで、背[せ]も高[たか]い。",
-  "arti_contoh": "Dia tampan dan tinggi pula.",
-  "pindah": "n5"
+  "arti_contoh": "Dia tampan dan tinggi pula."
  },
  {
   "no": 827,
@@ -10424,8 +10250,7 @@
    "KSい"
   ],
   "contoh": "バスに酔[よ]って、気分[きぶん]が悪[わる]くなった。",
-  "arti_contoh": "Saya mabuk perjalanan di bus, jadi merasa tidak enak badan.",
-  "pindah": "n4"
+  "arti_contoh": "Saya mabuk perjalanan di bus, jadi merasa tidak enak badan."
  },
  {
   "no": 839,
@@ -10567,8 +10392,7 @@
    "KB"
   ],
   "contoh": "看護[かんご]師[し]さんがやさしく説明[せつめい]してくれた。",
-  "arti_contoh": "Perawat menjelaskan dengan ramah.",
-  "pindah": "n4"
+  "arti_contoh": "Perawat menjelaskan dengan ramah."
  },
  {
   "no": 850,
@@ -10973,8 +10797,7 @@
    "KB"
   ],
   "contoh": "うれしくて涙[なみだ]が出[で]た。",
-  "arti_contoh": "Saya meneteskan air mata karena bahagia.",
-  "pindah": "n4"
+  "arti_contoh": "Saya meneteskan air mata karena bahagia."
  },
  {
   "no": 883,
@@ -11167,8 +10990,7 @@
   "km": "年を取ります",
   "ms": "としをとります",
   "contoh": "年[とし]を取[と]ると、早[はや]く起[お]きるようになる。",
-  "arti_contoh": "Kalau sudah tua, orang jadi bangun lebih pagi.",
-  "pindah": "n5"
+  "arti_contoh": "Kalau sudah tua, orang jadi bangun lebih pagi."
  },
  {
   "no": 897,
@@ -11238,13 +11060,7 @@
   "km": "はげます",
   "ms": "はげます",
   "contoh": "父[ちち]は四十[よんじゅう]歳[さい]ごろからはげてきた。",
-  "arti_contoh": "Ayah mulai botak sejak sekitar usia empat puluh.",
-  "dari": [
-   [
-    "n1",
-    "k:992"
-   ]
-  ]
+  "arti_contoh": "Ayah mulai botak sejak sekitar usia empat puluh."
  },
  {
   "no": 902,
@@ -11436,8 +11252,7 @@
   "km": "腐ります",
   "ms": "くさります",
   "contoh": "夏[なつ]は食[た]べ物[もの]がすぐ腐[くさ]るので、気[き]をつけて。",
-  "arti_contoh": "Di musim panas makanan cepat basi, jadi hati-hati.",
-  "pindah": "n4"
+  "arti_contoh": "Di musim panas makanan cepat basi, jadi hati-hati."
  },
  {
   "no": 917,
@@ -11614,8 +11429,7 @@
    "KB"
   ],
   "contoh": "彼[かれ]とは小[しょう]学校[がっこう]からの親友[しんゆう]です。",
-  "arti_contoh": "Dia sahabat karib saya sejak SD.",
-  "pindah": "n4"
+  "arti_contoh": "Dia sahabat karib saya sejak SD."
  },
  {
   "no": 932,
@@ -11714,8 +11528,7 @@
   "kana": "やっと",
   "arti": "akhirnya",
   "contoh": "三[さん]時間[じかん]待[ま]って、やっとバスが来[き]た。",
-  "arti_contoh": "Setelah menunggu tiga jam, akhirnya bus datang.",
-  "pindah": "n4"
+  "arti_contoh": "Setelah menunggu tiga jam, akhirnya bus datang."
  },
  {
   "no": 941,
@@ -11753,8 +11566,7 @@
   "kana": "とうとう",
   "arti": "akhirnya (setelah lama)",
   "contoh": "ずっと待[ま]っていたのに、とうとう彼[かれ]は来[こ]なかった。",
-  "arti_contoh": "Saya terus menunggu, tapi akhirnya dia tidak datang.",
-  "pindah": "n4"
+  "arti_contoh": "Saya terus menunggu, tapi akhirnya dia tidak datang."
  },
  {
   "no": 945,
@@ -11836,8 +11648,7 @@
    "KB"
   ],
   "contoh": "急[きゅう]に雨[あめ]が降[ふ]ってきた。",
-  "arti_contoh": "Tiba-tiba hujan turun.",
-  "pindah": "n4"
+  "arti_contoh": "Tiba-tiba hujan turun."
  },
  {
   "no": 953,
@@ -11856,8 +11667,7 @@
   "kana": "たいてい",
   "arti": "biasanya; umumnya",
   "contoh": "週末[しゅうまつ]はたいてい家[いえ]でゆっくりしています。",
-  "arti_contoh": "Akhir pekan biasanya saya bersantai di rumah.",
-  "pindah": "n5"
+  "arti_contoh": "Akhir pekan biasanya saya bersantai di rumah."
  },
  {
   "no": 955,
@@ -11881,8 +11691,7 @@
   "kana": "よく",
   "arti": "sering; baik-baik (dengan baik)",
   "contoh": "子[こ]どものころ、よくこの公園[こうえん]で遊[あそ]んだ。",
-  "arti_contoh": "Waktu kecil saya sering bermain di taman ini.",
-  "pindah": "n5"
+  "arti_contoh": "Waktu kecil saya sering bermain di taman ini."
  },
  {
   "no": 958,
@@ -11920,8 +11729,7 @@
    "KB"
   ],
   "contoh": "ふつうは九[きゅう]時[じ]に始[はじ]まるが、今日[きょう]は十[じゅう]時[じ]からだ。",
-  "arti_contoh": "Biasanya mulai jam sembilan, tapi hari ini mulai jam sepuluh.",
-  "pindah": "n4"
+  "arti_contoh": "Biasanya mulai jam sembilan, tapi hari ini mulai jam sepuluh."
  },
  {
   "no": 962,
@@ -11929,8 +11737,7 @@
   "kana": "たまに",
   "arti": "sesekali; kadang-kadang",
   "contoh": "たまに家族[かぞく]で外食[がいしょく]をします。",
-  "arti_contoh": "Sesekali kami sekeluarga makan di luar.",
-  "pindah": "n4"
+  "arti_contoh": "Sesekali kami sekeluarga makan di luar."
  },
  {
   "no": 963,
@@ -11984,8 +11791,7 @@
   "kana": "けっこう",
   "arti": "cukup; lumayan",
   "contoh": "このレストランは安[やす]いけど、けっこうおいしい。",
-  "arti_contoh": "Restoran ini murah tapi lumayan enak.",
-  "pindah": "n5"
+  "arti_contoh": "Restoran ini murah tapi lumayan enak."
  },
  {
   "no": 969,
@@ -12015,8 +11821,7 @@
   "kana": "かなり",
   "arti": "cukup; lumayan (banyak/sangat)",
   "contoh": "日本[にほん]語[ご]がかなり上手[じょうず]になりましたね。",
-  "arti_contoh": "Bahasa Jepang Anda sudah cukup mahir, ya.",
-  "pindah": "n4"
+  "arti_contoh": "Bahasa Jepang Anda sudah cukup mahir, ya."
  },
  {
   "no": 972,
@@ -12065,8 +11870,7 @@
   "kana": "ぜひ",
   "arti": "pasti; sebisa mungkin (harapan kuat)",
   "contoh": "日本[にほん]に来[き]たら、ぜひ京都[きょうと]に行[い]ってみてください。",
-  "arti_contoh": "Kalau datang ke Jepang, cobalah pergi ke Kyoto.",
-  "pindah": "n5"
+  "arti_contoh": "Kalau datang ke Jepang, cobalah pergi ke Kyoto."
  },
  {
   "no": 977,
@@ -12112,13 +11916,7 @@
   "kana": "どうか",
   "arti": "mohon (dengan sangat)",
   "contoh": "どうか無事[ぶじ]に帰[かえ]ってきますように。",
-  "arti_contoh": "Semoga dia pulang dengan selamat.",
-  "dari": [
-   [
-    "n2",
-    "k:1623"
-   ]
-  ]
+  "arti_contoh": "Semoga dia pulang dengan selamat."
  },
  {
   "no": 982,
@@ -12134,8 +11932,7 @@
   "kana": "とても",
   "arti": "sangat",
   "contoh": "このケーキはとてもおいしい。",
-  "arti_contoh": "Kue ini sangat enak.",
-  "pindah": "n5"
+  "arti_contoh": "Kue ini sangat enak."
  },
  {
   "no": 984,
@@ -12146,13 +11943,7 @@
    "KB"
   ],
   "contoh": "先生[せんせい]は大事[だいじ]なところを何[なん]度[ど]も強調[きょうちょう]した。",
-  "arti_contoh": "Guru menekankan bagian penting berkali-kali.",
-  "dari": [
-   [
-    "n2",
-    "k:667"
-   ]
-  ]
+  "arti_contoh": "Guru menekankan bagian penting berkali-kali."
  },
  {
   "no": 985,
@@ -12171,8 +11962,7 @@
   "kana": "まず",
   "arti": "pertama-tama",
   "contoh": "家[いえ]に帰[かえ]ったら、まず手[て]を洗[あら]いなさい。",
-  "arti_contoh": "Setelah pulang, pertama-tama cuci tangan.",
-  "pindah": "n5"
+  "arti_contoh": "Setelah pulang, pertama-tama cuci tangan."
  },
  {
   "no": 987,
@@ -12183,13 +11973,7 @@
    "KB"
   ],
   "contoh": "遅刻[ちこく]したのに、言[い]い訳[わけ]ばかりしている。",
-  "arti_contoh": "Dia terlambat tapi terus saja beralasan.",
-  "dari": [
-   [
-    "n2",
-    "k:113"
-   ]
-  ]
+  "arti_contoh": "Dia terlambat tapi terus saja beralasan."
  },
  {
   "no": 988,
@@ -12209,13 +11993,7 @@
   "kana": "とにかく",
   "arti": "pokoknya; bagaimanapun",
   "contoh": "とにかく、一[いち]度[ど]やってみよう。",
-  "arti_contoh": "Pokoknya, ayo coba sekali.",
-  "dari": [
-   [
-    "n2",
-    "k:1629"
-   ]
-  ]
+  "arti_contoh": "Pokoknya, ayo coba sekali."
  },
  {
   "no": 990,
@@ -12242,8 +12020,7 @@
    "KB"
   ],
   "contoh": "宿題[しゅくだい]を終[お]わらせてから、遊[あそ]びに行[い]きなさい。",
-  "arti_contoh": "Selesaikan PR dulu, baru pergi bermain.",
-  "pindah": "n5"
+  "arti_contoh": "Selesaikan PR dulu, baru pergi bermain."
  },
  {
   "no": 993,
@@ -12257,8 +12034,7 @@
   "km": "片付けます",
   "ms": "かたづけます",
   "contoh": "遊[あそ]んだおもちゃは自分[じぶん]で片付[かたづ]けなさい。",
-  "arti_contoh": "Bereskan sendiri mainan yang sudah dipakai.",
-  "pindah": "n4"
+  "arti_contoh": "Bereskan sendiri mainan yang sudah dipakai."
  },
  {
   "no": 994,
@@ -12272,8 +12048,7 @@
   "km": "帰ります",
   "ms": "かえります",
   "contoh": "今日[きょう]は早[はや]く家[いえ]に帰[かえ]りたい。",
-  "arti_contoh": "Hari ini saya ingin cepat pulang.",
-  "pindah": "n5"
+  "arti_contoh": "Hari ini saya ingin cepat pulang."
  },
  {
   "no": 995,
@@ -12284,8 +12059,7 @@
    "KB"
   ],
   "contoh": "最初[さいしょ]は日本[にほん]語[ご]が全然[ぜんぜん]わからなかった。",
-  "arti_contoh": "Awalnya saya sama sekali tidak mengerti bahasa Jepang.",
-  "pindah": "n4"
+  "arti_contoh": "Awalnya saya sama sekali tidak mengerti bahasa Jepang."
  },
  {
   "no": 996,
@@ -12310,8 +12084,7 @@
   "km": "入ります",
   "ms": "はいります",
   "contoh": "部屋[へや]に入[はい]る前[まえ]に、ノックしてください。",
-  "arti_contoh": "Ketuk pintu sebelum masuk kamar.",
-  "pindah": "n5"
+  "arti_contoh": "Ketuk pintu sebelum masuk kamar."
  },
  {
   "no": 998,
@@ -12336,8 +12109,7 @@
   "km": "出ます",
   "ms": "でます",
   "contoh": "ご飯[はん]を食[た]べてから、家[いえ]を出[で]る。",
-  "arti_contoh": "Saya keluar rumah setelah makan.",
-  "pindah": "n5"
+  "arti_contoh": "Saya keluar rumah setelah makan."
  },
  {
   "no": 1000,
@@ -12409,8 +12181,7 @@
   "kana": "やはり",
   "arti": "sesuai dugaan; tetap saja",
   "contoh": "いろいろ考[かんが]えたが、やはり日本[にほん]へ行[い]くことにした。",
-  "arti_contoh": "Sudah banyak berpikir, tetap saja saya memutuskan pergi ke Jepang.",
-  "pindah": "n4"
+  "arti_contoh": "Sudah banyak berpikir, tetap saja saya memutuskan pergi ke Jepang."
  },
  {
   "no": 1006,
@@ -12459,8 +12230,7 @@
   "kana": "すっかり",
   "arti": "sepenuhnya; sama sekali",
   "contoh": "病気[びょうき]はもうすっかりよくなった。",
-  "arti_contoh": "Penyakitnya sudah sembuh sepenuhnya.",
-  "pindah": "n4"
+  "arti_contoh": "Penyakitnya sudah sembuh sepenuhnya."
  },
  {
   "no": 1011,
@@ -12576,25 +12346,7 @@
   "kana": "さっぱり",
   "arti": "sama sekali (tidak); segar (rasa)",
   "contoh": "この問題[もんだい]は難[むずか]しくて、さっぱりわからない。",
-  "arti_contoh": "Soal ini sulit, saya sama sekali tidak mengerti.",
-  "dari": [
-   [
-    "n2",
-    "k:610"
-   ],
-   [
-    "n1",
-    "k:1961"
-   ],
-   [
-    "n1",
-    "k:1962"
-   ],
-   [
-    "n1",
-    "k:1963"
-   ]
-  ]
+  "arti_contoh": "Soal ini sulit, saya sama sekali tidak mengerti."
  },
  {
   "no": 1021,
@@ -12652,8 +12404,7 @@
   "km": "はっきりします",
   "ms": "はっきりします",
   "contoh": "事故[じこ]の原因[げんいん]がはっきりした。",
-  "arti_contoh": "Penyebab kecelakaan sudah jelas.",
-  "pindah": "n4"
+  "arti_contoh": "Penyebab kecelakaan sudah jelas."
  },
  {
   "no": 1026,
@@ -12672,8 +12423,7 @@
    "KB"
   ],
   "contoh": "使[つか]った物[もの]はきちんと元[もと]の場所[ばしょ]に戻[もど]してください。",
-  "arti_contoh": "Kembalikan barang yang sudah dipakai ke tempatnya dengan rapi.",
-  "pindah": "n4"
+  "arti_contoh": "Kembalikan barang yang sudah dipakai ke tempatnya dengan rapi."
  },
  {
   "no": 1028,
@@ -13066,17 +12816,7 @@
   "kana": "はきはき",
   "arti": "lugas; jelas dan bersemangat (bicara)",
   "contoh": "彼[かれ]ははきはきしていて、印象[いんしょう]がいい。",
-  "arti_contoh": "Dia berbicara lugas, kesannya baik.",
-  "dari": [
-   [
-    "n2",
-    "k:1502"
-   ],
-   [
-    "n1",
-    "k:569"
-   ]
-  ]
+  "arti_contoh": "Dia berbicara lugas, kesannya baik."
  },
  {
   "no": 1061,
@@ -13178,13 +12918,7 @@
   "kana": "のろのろ",
   "arti": "pelan-pelan (lamban)",
   "contoh": "弟[おとうと]はのろのろ準備[じゅんび]をしていて、いつも遅[おく]れる。",
-  "arti_contoh": "Adik saya bersiap dengan lamban, selalu terlambat.",
-  "dari": [
-   [
-    "n2",
-    "k:509"
-   ]
-  ]
+  "arti_contoh": "Adik saya bersiap dengan lamban, selalu terlambat."
  },
  {
   "no": 1070,
@@ -13200,13 +12934,7 @@
   "kana": "ぺこぺこ",
   "arti": "lapar sekali; membungkuk-bungkuk",
   "contoh": "朝[あさ]から何[なん]も食[た]べていないので、おなかがぺこぺこだ。",
-  "arti_contoh": "Sejak pagi belum makan apa pun, perut lapar sekali.",
-  "dari": [
-   [
-    "n1",
-    "k:1750"
-   ]
-  ]
+  "arti_contoh": "Sejak pagi belum makan apa pun, perut lapar sekali."
  },
  {
   "no": 1072,
@@ -13275,8 +13003,7 @@
   "kana": "だんだん",
   "arti": "sedikit demi sedikit; berangsur-angsur",
   "contoh": "三[さん]月[がつ]になって、だんだん暖[あたた]かくなってきた。",
-  "arti_contoh": "Masuk bulan Maret, cuaca berangsur-angsur menghangat.",
-  "pindah": "n5"
+  "arti_contoh": "Masuk bulan Maret, cuaca berangsur-angsur menghangat."
  },
  {
   "no": 1079,
@@ -13317,8 +13044,7 @@
   "kana": "どんどん",
   "arti": "terus-menerus (dengan cepat); berturut-turut",
   "contoh": "遠慮[えんりょ]しないで、どんどん食[た]べてください。",
-  "arti_contoh": "Jangan sungkan, silakan makan terus.",
-  "pindah": "n4"
+  "arti_contoh": "Jangan sungkan, silakan makan terus."
  },
  {
   "no": 1083,
@@ -13326,8 +13052,7 @@
   "kana": "そろそろ",
   "arti": "sudah waktunya; sebentar lagi",
   "contoh": "もう十[じゅう]時[じ]だから、そろそろ帰[かえ]ります。",
-  "arti_contoh": "Sudah jam sepuluh, sebentar lagi saya pulang.",
-  "pindah": "n4"
+  "arti_contoh": "Sudah jam sepuluh, sebentar lagi saya pulang."
  },
  {
   "no": 1084,
@@ -13537,17 +13262,7 @@
   "km": "見送ります",
   "ms": "みおくります",
   "contoh": "空港[くうこう]で、留学[りゅうがく]する友達[ともだち]を見送[みおく]った。",
-  "arti_contoh": "Saya mengantar teman yang akan studi ke luar negeri di bandara.",
-  "dari": [
-   [
-    "n2",
-    "k:818"
-   ],
-   [
-    "n2",
-    "k:819"
-   ]
-  ]
+  "arti_contoh": "Saya mengantar teman yang akan studi ke luar negeri di bandara."
  },
  {
   "no": 1102,
@@ -13703,8 +13418,7 @@
    "KB"
   ],
   "contoh": "レポートの締[し]め切[き]りは金曜[きんよう]日[ひ]です。",
-  "arti_contoh": "Tenggat waktu laporan hari Jumat.",
-  "pindah": "n4"
+  "arti_contoh": "Tenggat waktu laporan hari Jumat."
  },
  {
   "no": 1114,
@@ -13759,8 +13473,7 @@
    "KB"
   ],
   "contoh": "受付[うけつけ]で名前[なまえ]を書[か]いてください。",
-  "arti_contoh": "Silakan tulis nama di meja resepsionis.",
-  "pindah": "n5"
+  "arti_contoh": "Silakan tulis nama di meja resepsionis."
  },
  {
   "no": 1119,
@@ -13813,8 +13526,7 @@
   "km": "予約を取り消します",
   "ms": "よやくをとりけします",
   "contoh": "急[きゅう]な仕事[しごと]で、ホテルの予約[よやく]を取[と]り消[け]した。",
-  "arti_contoh": "Karena ada pekerjaan mendadak, saya membatalkan pesanan hotel.",
-  "pindah": "n3"
+  "arti_contoh": "Karena ada pekerjaan mendadak, saya membatalkan pesanan hotel."
  },
  {
   "no": 1123,
@@ -14566,8 +14278,7 @@
   "km": "座ります",
   "ms": "すわります",
   "contoh": "どうぞ、こちらに座[すわ]ってください。",
-  "arti_contoh": "Silakan duduk di sini.",
-  "pindah": "n5"
+  "arti_contoh": "Silakan duduk di sini."
  },
  {
   "no": 1178,
@@ -15959,8 +15670,7 @@
   "arti_contoh": "Dia aktif bertanya di kelas.",
   "pos": [
    "KSな"
-  ],
-  "pindah": "n3"
+  ]
  },
  {
   "no": 1295,
@@ -17005,12 +16715,6 @@
   "arti_contoh": "Saya melengkapi alat tulis sebelum masuk sekolah.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n1",
-    "k:468"
-   ]
   ]
  },
  {
@@ -17262,13 +16966,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/28.webp",
-  "dari": [
-   [
-    "n2",
-    "k:28"
-   ]
-  ]
+  "img": "img/kosakata/n2/28.webp"
  },
  {
   "no": 1410,
@@ -17279,12 +16977,6 @@
   "arti_contoh": "Tanggal dan jam pertemuan akan kami beri tahukan lewat surel.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:267"
-   ]
   ]
  },
  {
@@ -17299,17 +16991,7 @@
   ],
   "g": 1,
   "km": "守ります[1]",
-  "ms": "まもります",
-  "dari": [
-   [
-    "n2",
-    "k:1428"
-   ],
-   [
-    "n2",
-    "k:1429"
-   ]
-  ]
+  "ms": "まもります"
  },
  {
   "no": 1412,
@@ -17320,16 +17002,6 @@
   "arti_contoh": "Pembayaran bisa dengan kartu selain tunai.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:586"
-   ],
-   [
-    "n2",
-    "k:587"
-   ]
   ]
  },
  {
@@ -17341,12 +17013,6 @@
   "arti_contoh": "Secara teori mudah, praktiknya sulit.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:931"
-   ]
   ]
  },
  {
@@ -17358,12 +17024,6 @@
   "arti_contoh": "Dengan akal dalam penyimpanan, dapur sempit saya buat nyaman dipakai.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:346"
-   ]
   ]
  },
  {
@@ -17376,13 +17036,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/1417.webp",
-  "dari": [
-   [
-    "n2",
-    "k:1417"
-   ]
-  ]
+  "img": "img/kosakata/n2/1417.webp"
  },
  {
   "no": 1416,
@@ -17394,12 +17048,6 @@
   "pos": [
    "KB",
    "KK"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:1420"
-   ]
   ]
  },
  {
@@ -17408,13 +17056,7 @@
   "kana": "つまり",
   "arti": "yaitu; dalam kata lain; dengan kata lain",
   "contoh": "彼[かれ]は父[ちち]の弟[おとうと]、つまり私[わたし]の叔父[おじ]だ。",
-  "arti_contoh": "Ia adik ayah saya, dengan kata lain paman saya.",
-  "dari": [
-   [
-    "n2",
-    "k:1639"
-   ]
-  ]
+  "arti_contoh": "Ia adik ayah saya, dengan kata lain paman saya."
  },
  {
   "no": 1418,
@@ -17425,12 +17067,6 @@
   "arti_contoh": "Manusia mewariskan pengalaman lewat bahasa.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:1044"
-   ]
   ]
  },
  {
@@ -17442,12 +17078,6 @@
   "arti_contoh": "Penginapannya kecil, tetapi semua tamu pulang dengan puas.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:807"
-   ]
   ]
  },
  {
@@ -17459,12 +17089,6 @@
   "arti_contoh": "Jangan hanya bimbang, mulailah bertindak.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:1026"
-   ]
   ]
  },
  {
@@ -17476,16 +17100,6 @@
   "arti_contoh": "Jasa dokter yang menyelamatkan nyawa saya tak akan saya lupakan seumur hidup.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:289"
-   ],
-   [
-    "n2",
-    "k:290"
-   ]
   ]
  },
  {
@@ -17498,13 +17112,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/420.webp",
-  "dari": [
-   [
-    "n2",
-    "k:420"
-   ]
-  ]
+  "img": "img/kosakata/n2/420.webp"
  },
  {
   "no": 1423,
@@ -17518,13 +17126,7 @@
   ],
   "g": 2,
   "km": "引き受けます",
-  "ms": "ひきうけます",
-  "dari": [
-   [
-    "n2",
-    "k:760"
-   ]
-  ]
+  "ms": "ひきうけます"
  },
  {
   "no": 1424,
@@ -17535,12 +17137,6 @@
   "arti_contoh": "Perpindahan antartempat acara menggunakan bus.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:771"
-   ]
   ]
  },
  {
@@ -17553,12 +17149,6 @@
   "pos": [
    "KB",
    "KK"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:540"
-   ]
   ]
  },
  {
@@ -17571,13 +17161,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/283.webp",
-  "dari": [
-   [
-    "n2",
-    "k:283"
-   ]
-  ]
+  "img": "img/kosakata/n2/283.webp"
  },
  {
   "no": 1427,
@@ -17589,17 +17173,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/1244.webp",
-  "dari": [
-   [
-    "n2",
-    "k:1244"
-   ],
-   [
-    "n2",
-    "k:1245"
-   ]
-  ]
+  "img": "img/kosakata/n2/1244.webp"
  },
  {
   "no": 1428,
@@ -17613,17 +17187,7 @@
   ],
   "g": 1,
   "km": "当たります[1]",
-  "ms": "あたります",
-  "dari": [
-   [
-    "n2",
-    "k:968"
-   ],
-   [
-    "n2",
-    "k:969"
-   ]
-  ]
+  "ms": "あたります"
  },
  {
   "no": 1429,
@@ -17635,12 +17199,6 @@
   "pos": [
    "KB",
    "KK"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:850"
-   ]
   ]
  },
  {
@@ -17653,17 +17211,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/932.webp",
-  "dari": [
-   [
-    "n2",
-    "k:932"
-   ],
-   [
-    "n2",
-    "k:933"
-   ]
-  ]
+  "img": "img/kosakata/n2/932.webp"
  },
  {
   "no": 1431,
@@ -17677,17 +17225,7 @@
   ],
   "g": 2,
   "km": "重ねます[1]",
-  "ms": "かさねます",
-  "dari": [
-   [
-    "n2",
-    "k:219"
-   ],
-   [
-    "n2",
-    "k:220"
-   ]
-  ]
+  "ms": "かさねます"
  },
  {
   "no": 1432,
@@ -17698,12 +17236,6 @@
   "arti_contoh": "Ia memberi sambutan di upacara sebagai wakil kelas.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:709"
-   ]
   ]
  },
  {
@@ -17715,12 +17247,6 @@
   "arti_contoh": "Peta ini tua, tetapi bernilai sebagai bahan rujukan.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:239"
-   ]
   ]
  },
  {
@@ -17732,12 +17258,6 @@
   "arti_contoh": "Kesamaan keduanya adalah sangat menyukai kucing.",
   "pos": [
    "KSな"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:956"
-   ]
   ]
  },
  {
@@ -17750,17 +17270,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/618.webp",
-  "dari": [
-   [
-    "n2",
-    "k:618"
-   ],
-   [
-    "n1",
-    "k:750"
-   ]
-  ]
+  "img": "img/kosakata/n2/618.webp"
  },
  {
   "no": 1436,
@@ -17775,13 +17285,7 @@
   "g": 1,
   "km": "学びます",
   "ms": "まなびます",
-  "img": "img/kosakata/n2/561.webp",
-  "dari": [
-   [
-    "n2",
-    "k:561"
-   ]
-  ]
+  "img": "img/kosakata/n2/561.webp"
  },
  {
   "no": 1437,
@@ -17793,13 +17297,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/1288.webp",
-  "dari": [
-   [
-    "n2",
-    "k:1288"
-   ]
-  ]
+  "img": "img/kosakata/n2/1288.webp"
  },
  {
   "no": 1438,
@@ -17813,29 +17311,7 @@
   ],
   "g": 1,
   "km": "飛びます",
-  "ms": "とびます",
-  "dari": [
-   [
-    "n2",
-    "k:1107"
-   ],
-   [
-    "n1",
-    "k:1994"
-   ],
-   [
-    "n1",
-    "k:1995"
-   ],
-   [
-    "n1",
-    "k:1996"
-   ],
-   [
-    "n1",
-    "k:1997"
-   ]
-  ]
+  "ms": "とびます"
  },
  {
   "no": 1439,
@@ -17847,13 +17323,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/1129.webp",
-  "dari": [
-   [
-    "n2",
-    "k:1129"
-   ]
-  ]
+  "img": "img/kosakata/n2/1129.webp"
  },
  {
   "no": 1440,
@@ -17864,16 +17334,6 @@
   "arti_contoh": "Porsi tidur dalam sehari sekitar tiga puluh persen.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:256"
-   ],
-   [
-    "n1",
-    "k:180"
-   ]
   ]
  },
  {
@@ -17885,12 +17345,6 @@
   "arti_contoh": "Saya mencetak seratus lembar surat undangan.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:672"
-   ]
   ]
  },
  {
@@ -17902,12 +17356,6 @@
   "arti_contoh": "Taman ini dikunjungi satu juta orang per tahun.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:270"
-   ]
   ]
  },
  {
@@ -17920,13 +17368,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/600.webp",
-  "dari": [
-   [
-    "n2",
-    "k:600"
-   ]
-  ]
+  "img": "img/kosakata/n2/600.webp"
  },
  {
   "no": 1444,
@@ -17937,12 +17379,6 @@
   "arti_contoh": "Target tahun ini membaca lima puluh buku.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:623"
-   ]
   ]
  },
  {
@@ -17954,20 +17390,6 @@
   "arti_contoh": "Percobaan sederhana bisa dilakukan dengan bahan sehari-hari.",
   "pos": [
    "KSな"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:973"
-   ],
-   [
-    "n2",
-    "k:974"
-   ],
-   [
-    "n1",
-    "k:759"
-   ]
   ]
  },
  {
@@ -17976,13 +17398,7 @@
   "kana": "ばらばら",
   "arti": "Terpisah-pisah; tidak teratur; berantakan",
   "contoh": "家族[かぞく]の 帰[かえ]る 時間[じかん]が、ばらばらになった。",
-  "arti_contoh": "Jam pulang anggota keluarga jadi tak seragam.",
-  "dari": [
-   [
-    "n1",
-    "k:1752"
-   ]
-  ]
+  "arti_contoh": "Jam pulang anggota keluarga jadi tak seragam."
  },
  {
   "no": 1447,
@@ -17993,12 +17409,6 @@
   "arti_contoh": "Pertemuan dengan guru itu memperkaya hidup saya.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:922"
-   ]
   ]
  },
  {
@@ -18010,12 +17420,6 @@
   "arti_contoh": "Kepala seksi tidak ada, jadi saya menitip pesan.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:750"
-   ]
   ]
  },
  {
@@ -18028,13 +17432,7 @@
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/477.webp",
-  "dari": [
-   [
-    "n2",
-    "k:477"
-   ]
-  ]
+  "img": "img/kosakata/n2/477.webp"
  },
  {
   "no": 1450,
@@ -18049,17 +17447,7 @@
   "g": 1,
   "km": "扱います[1]",
   "ms": "あつかいます",
-  "img": "img/kosakata/n2/245.webp",
-  "dari": [
-   [
-    "n2",
-    "k:245"
-   ],
-   [
-    "n2",
-    "k:246"
-   ]
-  ]
+  "img": "img/kosakata/n2/245.webp"
  },
  {
   "no": 1451,
@@ -18071,12 +17459,6 @@
   "pos": [
    "KB",
    "KK"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:617"
-   ]
   ]
  },
  {
@@ -18088,12 +17470,6 @@
   "arti_contoh": "Dengan memeriksa catatan masa lalu, saya tahu tempat yang rawan banjir.",
   "pos": [
    "KB"
-  ],
-  "dari": [
-   [
-    "n2",
-    "k:264"
-   ]
   ]
  },
  {
@@ -18107,13 +17483,7 @@
    "KB",
    "KK"
   ],
-  "img": "img/kosakata/n2/299.webp",
-  "dari": [
-   [
-    "n2",
-    "k:299"
-   ]
-  ]
+  "img": "img/kosakata/n2/299.webp"
  },
  {
   "no": 1454,
