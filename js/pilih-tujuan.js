@@ -16,7 +16,7 @@ export function tampilkanPilihan(paksa = false) {
   const ov = document.createElement("div"); ov.id = "tj-ov";
   ov.innerHTML = `<div class="jlpt-pick">
     <div class="head"><div class="jp">どこへ行く?</div><h1>Mau ke mana hari ini?</h1><p>Pilih tujuan. Kamu bisa kembali ke sini lewat tombol Tujuan di beranda.</p></div>
-    <div class="jlpt-grid">${PILIHAN.map(([id, kanji, lv, n, d]) =>
+    <div class="jlpt-grid">${PILIHAN.filter(p => p[0] !== "jepang" || !window.akunTerkunci?.()).map(([id, kanji, lv, n, d]) =>
       `<button class="jlpt-card kana" data-id="${id}" data-kanji="${kanji}"><span class="lv">${lv}</span><span class="jpname">${n}</span><span class="desc">${d}</span><span class="st">Buka</span></button>`).join("")}</div>
     <div class="foot"><button class="btn ghost tj-x">Lewati, ke beranda</button></div></div>`;
   document.body.append(ov);

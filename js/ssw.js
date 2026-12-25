@@ -14,7 +14,7 @@
 import {
   initSswCore, esc, rich, plain, spoken, shuffle, seeded, isGuru, loadBidang, bidangBySlug, loadPack, getProgress, touch, flush, logAct,
   babProgress, STATUS_LABEL, babStatus, siswaBolehBab, newCard, cardState, schedule, cardStats, buildQueue, fullQuizzes, loadQuiz, EXAM_SPEC, readingQuiz, recordQuiz, sswAllowed, sswAlasan, loadKelasAkses, points, syncRank, loadRank, uidNow, syncCards, vnum, DAY
-} from "./ssw-core.js?v=20261223c";
+} from "./ssw-core.js?v=20261226b";
 import { islandSVG, buildingSVG, bldFor } from "./ssw-art.js?v=20261118k";
 
 
@@ -138,9 +138,8 @@ async function renderHub() {
   if (!sswAllowed()) return noAccess();
   const [list] = await Promise.all([loadBidang(), loadKelasAkses()]);
   const guru = isGuru();
-  const mine = (b) => b.aktif && b.hasContent && sswAllowed(b.slug);
   const base = list.filter(b => !b.induk);
-  const ordered = guru ? base : [...base.filter(mine), ...base.filter(b => !mine(b))];   // siswa: bidang yang dipelajari tampil paling depan
+  const ordered = guru ? base : base.filter(b => b.aktif && (sswAllowed(b.slug) || list.some(x => x.induk === b.slug && sswAllowed(x.slug))));   // siswa: hanya bidang yang dibuka
   const isl = ordered.map((b, i) => {
     const open = b.aktif || guru;
     const tag = b.aktif ? (!b.hasContent ? "Segera" : sswAllowed(b.slug) ? "Tersedia" : "Terkunci") : (guru ? "Nonaktif · guru" : "Belum tersedia");
