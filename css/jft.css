@@ -238,3 +238,5 @@
 .jft-doc ruby{ruby-position:over}
 .jft-doc .dk-tw{max-width:100%;-webkit-overflow-scrolling:touch}
 @media(max-width:560px){.jft-doc .dk-h{font-size:16px;padding:8px 10px;letter-spacing:0}.jft-doc .dk-big{font-size:18px;padding:12px 8px}.jft-doc .dk-p{padding:8px 10px}.jft-doc .dk-tb td:not(:first-child){white-space:normal}.jft-doc .dk-tw{padding:0 6px 8px}}
+.jft-doc .dk-tb td,.jft-doc .dk-tb th{white-space:normal!important;overflow-wrap:anywhere;word-break:normal;min-width:0}
+@media(max-width:1100px){.jft-doc .dk-tb{font-size:12px}.jft-doc .dk-tb th,.jft-doc .dk-tb td{padding:4px 3px}}

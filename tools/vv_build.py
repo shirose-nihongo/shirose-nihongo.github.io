@@ -59,7 +59,10 @@ JFT_INTONASI = {"aoyama": 1.15, "mochiko": 1.3, "goki": 1.35, "sora": 1.35, "kur
 POLA_KATA = re.compile(r"(?<![夕両地味仕りい出使し方い])方(?=は|で|も|に|、|と|だけ|です)")
 def ucap(t):
     """Khusus mesin suara JFT: kalimat tanya dibuat naik nadanya (kecuali tanggapan seperti そうですか)."""
-    t = POLA_KATA.sub("かた", t).replace("表の階段", "おもての階段")
+    t = POLA_KATA.sub("かた", t)
+    for salah, benar in (("表の階段", "おもての階段"), ("市場", "いちば"), ("なおし方", "なおしかた"), ("あらい方", "あらいかた"),
+                         ("たくさんの方", "たくさんのかた"), ("いちばん上の", "いちばんうえの")):
+        t = t.replace(salah, benar)
     t = re.sub(r"か。", "か？", t)
     return re.sub(r"((?:そう(?:です|なん(?:です)?)?|わかりました|そう)か)？", r"\1。", t)
 
