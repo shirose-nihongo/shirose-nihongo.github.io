@@ -5,7 +5,7 @@
  * Route    : #dunia
  * ===================================================================== */
 import { papanNama, furi } from "./dunia-label.js?v=20261229a";
-import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261229a";   // benda yang bisa diketuk
+import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261229b";   // benda yang bisa diketuk
 import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261227a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
@@ -671,12 +671,13 @@ const DN = window.DN = {
       <div class="dn-kt-k"><h3 lang="ja">${furi(b.jp)}</h3><button class="dn-kt-s" onclick="DN.kataSuara()" aria-label="Dengarkan kata">🔊</button></div>
       <p class="dn-kt-a"><i>${esc(b.baca)}</i><strong>${esc(b.arti)}</strong></p>
       <p>${esc(b.apa)}</p>
-      <div class="dn-kt-c"><button class="dn-kt-s" onclick="DN.kataSuara(1)" aria-label="Dengarkan contoh kalimat">🔊</button><p><b lang="ja">${esc(jp)}</b><i>${esc(baca)}</i>${esc(arti)}</p></div>
+      <div class="dn-kt-c"><button class="dn-kt-s" onclick="DN.kataSuara(1)" aria-label="Dengarkan contoh kalimat">🔊</button><p><b lang="ja">${furi(jp)}</b>${baca ? `<i>${esc(baca)}</i>` : ""}${esc(arti)}</p></div>
+      ${b.kata ? `<ul class="dn-kt-l">${b.kata.map(([k, a]) => `<li><b lang="ja">${furi(k)}</b><small>${esc(a)}</small></li>`).join("")}</ul>` : ""}
       ${b.ke ? `<button class="btn dn-kt-j" onclick="DN.kataJalan()">🚶 Jalan ke sini</button>` : ""}
       <div class="dn-kt-n"><button class="btn ghost" onclick="DN.kata(${n - 1})" aria-label="Benda sebelumnya">◀</button><small>${n + 1} / ${semua.length}</small><button class="btn ghost" onclick="DN.kata(${n + 1})" aria-label="Benda berikutnya">▶</button></div></div>`);
     tampil();
   },
-  kataSuara(kalimat) { const b = KATA[W?.scene]?.[W.kataN]; if (b && window.speakJP) window.speakJP(kalimat ? b.contoh[0] : kana(b.jp)); },
+  kataSuara(kalimat) { const b = KATA[W?.scene]?.[W.kataN]; if (b && window.speakJP) window.speakJP(kana(kalimat ? b.contoh[0] : b.jp)); },
   kataJalan() { const b = KATA[W?.scene]?.[W.kataN], t = b && SCENES[W.scene].titik.find(t => t.label === b.ke); DN.tutupDlg(); if (t) W.jalanKe(t.x, t.y); },
   infoLagi() { if (W?.infoT) DN.info(W.infoT, W.infoI + 1); },
   buka(i) {

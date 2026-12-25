@@ -9,7 +9,7 @@ const links = fs.readdirSync("css").filter(f => f.endsWith(".css")), br = await 
 const ok = (c, msg) => { if (!c) { console.error("GAGAL:", msg); process.exitCode = 1; } else console.log("ok:", msg); };
 const LAYAR = { hp: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, "hp-miring": { viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, laptop: { viewport: { width: 1440, height: 900 } } };
 await Promise.all(Object.entries(LAYAR).map(async ([nama, atur], no) => {
-  const pg = await br.newPage(atur), errs = []; pg.on("pageerror", e => errs.push(e.message));
+  const pg = await br.newPage(atur), errs = []; pg.on("console", m => /^BELUM/.test(m.text()) && console.log(m.text())); pg.on("pageerror", e => errs.push(e.message));
   await pg.goto(B + "bio.html");
   await pg.evaluate(async ([css, links, B]) => {
     document.head.insertAdjacentHTML("beforeend", '<meta name="viewport" content="width=device-width,initial-scale=1">');
@@ -25,10 +25,13 @@ await Promise.all(Object.entries(LAYAR).map(async ([nama, atur], no) => {
     const salah = await pg.evaluate(() => {
       const out = [], { KATA, kataDi, kana } = window.__k, { SCENES } = window.__m;
       for (const [id, a] of Object.entries(KATA)) {
-        if (!SCENES[id]) { out.push("scene tidak ada: " + id); continue; }
+        if (!SCENES[id]) { console.log("BELUM ADA PETANYA: " + id + " (" + a.length + " benda menunggu)"); continue; }
         a.forEach((b, i) => {
           const n = id + "/" + b.jp;
-          if (![b.jp, b.baca, b.arti, b.apa, ...b.contoh].every(v => typeof v === "string" && v.trim()) || b.contoh.length !== 3) out.push(n + ": data kurang");
+          if (![b.jp, b.baca, b.arti, b.apa, b.contoh[0], b.contoh[2], ...(b.kata || []).flat()].every(v => typeof v === "string" && v.trim()) || b.contoh.length !== 3) out.push(n + ": data kurang");
+          if (!b.contoh[1] && /[\u4e00-\u9fff\[\]]/.test(kana(b.contoh[0]))) out.push(n + ": contoh tanpa romaji harus berfurigana");
+          if ((b.kata || []).some(([k]) => /[\u4e00-\u9fff\[\]]/.test(kana(k)))) out.push(n + ": kata terkait tanpa furigana");
+          if (/[^a-zāīūēō' -]/i.test(b.baca)) out.push(n + ": romaji " + b.baca);
           if (/[\u4e00-\u9fff\[\]]/.test(kana(b.jp))) out.push(n + ": kanji tanpa furigana");
           if (b.k.some(([l, t, w, h]) => l < 0 || t < 0 || w <= 0 || h <= 0 || l + w > 100 || t + h > 100)) out.push(n + ": kotak di luar gambar");
           if (b.ke && !SCENES[id].titik.some(t => t.label === b.ke)) out.push(n + ": titik tidak ada: " + b.ke);
@@ -42,8 +45,12 @@ await Promise.all(Object.entries(LAYAR).map(async ([nama, atur], no) => {
     ok(!salah.length, "data semua benda lengkap dan bisa diketuk " + salah.join("; "));
   }
   // tiap benda di tiap layar: terlihat utuh dan tidak tertutup kartunya
-  const buruk = await pg.evaluate(async () => {
-    const out = [], a = window.__k.KATA.kamar; document.head.insertAdjacentHTML("beforeend", "<style id=cepat>*{transition:none!important;animation:none!important}</style>");
+  for (const id of ["ueno", "sudou", "tokyotower", "kamar"]) {   // kamar terakhir: tes ketuk di bawah memakai kamar
+    if (!await pg.evaluate(id => !!window.__m.SCENES[id], id)) continue;
+    await pg.evaluate(id => DN.pergi(id), id); await pg.waitForFunction(() => document.querySelector(".dn-muat.selesai") || !document.querySelector(".dn-muat"), null, { timeout: 30000 }); await pg.waitForTimeout(900);
+    if (foto && id !== "kamar") { await pg.screenshot({ path: `${foto}/peta-${nama}-${id}.png` }); await pg.evaluate(() => DN.kata(1)); await pg.waitForTimeout(700); await pg.screenshot({ path: `${foto}/zoom-${nama}-${id}.png` }); await pg.evaluate(() => DN.tutupDlg()); }
+  const buruk = await pg.evaluate(async (id) => {
+    const out = [], a = window.__k.KATA[id]; document.head.insertAdjacentHTML("beforeend", "<style id=cepat>*{transition:none!important;animation:none!important}</style>");
     for (let i = 0; i < a.length; i++) {
       DN.kata(i); await new Promise(requestAnimationFrame);
       const s = document.querySelector(".dn-sorot").getBoundingClientRect(), k = document.getElementById("dn-dlg"), c = k.getBoundingClientRect();
@@ -52,8 +59,9 @@ await Promise.all(Object.entries(LAYAR).map(async ([nama, atur], no) => {
       if (c.top < 0 || c.bottom > innerHeight || k.scrollWidth > k.clientWidth + 1) out.push(a[i].jp + ": kartu tidak muat");
     }
     DN.tutupDlg(); document.getElementById("cepat").remove(); return out;
-  });
-  ok(!buruk.length, `${nama}: semua benda terlihat di samping kartunya ${buruk.join("; ")}`);
+  }, id);
+  ok(!buruk.length, `${nama} ${id}: semua benda terlihat di samping kartunya ${buruk.join("; ")}`);
+  }
   await pg.waitForTimeout(700);
   if (foto) await pg.screenshot({ path: `${foto}/kata-${nama}.png` });
   // ketuk sungguhan: benda, suara, benda berikutnya, tutup, papan nama, jalan

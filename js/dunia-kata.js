@@ -6,11 +6,15 @@
  *   k      : kotak benda dalam persen gambar peta [kiri, atas, lebar, tinggi]; boleh lebih dari satu (sepasang bantal, dll.)
  *   jp     : tulisan Jepang, furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]
  *   baca   : romaji;  arti : arti singkat;  apa : penjelasan 1-2 kalimat
- *   contoh : [kalimat Jepang, romaji, arti]
+ *   contoh : [kalimat Jepang, romaji, arti]; romaji boleh "" kalau kalimatnya sudah berfurigana
+ *   kata   : (opsional) kata terkait [[tulisan Jepang, arti], ...];  lantai : (opsional) 1 = diinjak, hanya titik penandanya yang bisa diketuk
  *   ke     : (opsional) label titik di SCENES: papan namanya membuka kartu ini, dan kartu diberi tombol jalan ke sana
  * Benda yang bertumpuk: yang kotaknya paling kecil yang terpilih. Sesudah menambah, jalankan tools/test-dunia-kata.mjs.
  * ===================================================================== */
+import { TAMAN } from "./dunia-kata-taman.js?v=20261229b";   // Ueno, Sudou Kouen, Tokyo Tower
+
 export const KATA = {
+  ...TAMAN,
   kamar: [
     { k: [[18.0, 6.9, 6.9, 7.5]], jp: "絵[え]", baca: "e", arti: "lukisan", apa: "Gambar Gunung Fuji (富士山, Fujisan) yang dipajang di dinding. 絵 dipakai untuk gambar atau lukisan, bukan foto.", contoh: ["壁に絵をかけます。", "Kabe ni e o kakemasu.", "Saya menggantung lukisan di dinding."] },
     { k: [[26.6, 6.3, 5.0, 8.7]], jp: "ポスター", baca: "posutā", arti: "poster", apa: "Tulisannya 合格 (gōkaku), artinya lulus. Target seperti ini sering ditempel di dinding supaya semangat belajar.", contoh: ["N2に合格したいです。", "Enu-tsū ni gōkaku shitai desu.", "Saya ingin lulus N2."] },
@@ -77,6 +81,7 @@ export const KATA = {
 export function kataDi(scene, x, y, minW = 0, minH = 0) {
   let hasil = null, luas = Infinity;
   (KATA[scene] || []).forEach((b, i) => b.k.forEach(([l, t, w, h], j) => {
+    if (b.lantai) { if (b.ke) return; l += w / 2; t += h / 2; w = h = 0; }   // lantai tetap untuk berjalan
     const px = Math.max(0, minW - w) / 2, py = Math.max(0, minH - h) / 2;
     if (x >= l - px && x <= l + w + px && y >= t - py && y <= t + h + py && w * h < luas) { luas = w * h; hasil = [i, j]; }
   }));
