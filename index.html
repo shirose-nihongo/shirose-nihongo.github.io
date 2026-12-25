@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261225a"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261225b"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -1639,7 +1639,10 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
   <script>
   /* Login instan: tampilkan form segera (tanpa menunggu ±750 KB JS + Firebase). Modul utama membaca window.__boot dan melanjutkan. */
   window.__boot={email:"",pwd:"",go:false};
-  window.__bootSubmit=function(e){e.preventDefault();var b=window.__boot;b.email=document.getElementById("boot-email").value.trim();if(b.email&&b.email.indexOf("@")<0)b.email=b.email.toLowerCase().replace(/[^a-z0-9._-]/g,"")+"@shirose.com";b.pwd=document.getElementById("boot-pwd").value;
+  window._idAkun=function(v){v=String(v||"").trim().toLowerCase();if(!v||v.indexOf("@")>=0)return v;var d=v.replace(/[\s().-]/g,"");
+    if(/^\+?\d{9,15}$/.test(d))return d.replace(/^(\+62|62(?=8))/,"0").replace(/^\+/,"")+"@shirose.com";
+    return v.replace(/[^a-z0-9._-]/g,"")+"@shirose.com"};
+  window.__bootSubmit=function(e){e.preventDefault();var b=window.__boot;b.email=window._idAkun(document.getElementById("boot-email").value);b.pwd=document.getElementById("boot-pwd").value;
     if(!b.email||!b.pwd){document.getElementById("boot-msg").textContent="Username dan password wajib diisi.";return false}
     b.go=true;var g=document.getElementById("boot-go");g.disabled=true;g.textContent="Menunggu aplikasi siap…";return false};
   (function(){if(!location.hash||location.hash.length<2){var f=document.getElementById("boot-login");if(f)f.hidden=false;var h=document.getElementById("boot-hint");if(h)h.style.display="none"}})();
@@ -1701,7 +1704,7 @@ import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261225a";
+import * as FB from "./js/firebase-sync.js?v=20261225b";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -2207,7 +2210,7 @@ function renderLogin(){
         <h2>Akun demo 1 hari</h2>
         <p class="sub">Semua materi terbuka penuh selama 1 hari, tanpa batas. Setelah itu akun terkunci sampai kamu berlangganan.</p>
         <div class="form-group"><label>Nama</label><input type="text" id="demo-nama" placeholder="Nama kamu" maxlength="30" autocomplete="name"/></div>
-        <div class="form-group"><label for="demo-email">Email asli</label><input type="email" id="demo-email" placeholder="contoh: budi@gmail.com" autocapitalize="none" autocomplete="email"/></div>
+        <div class="form-group"><label for="demo-email">Email atau nomor WhatsApp</label><input type="text" id="demo-email" placeholder="budi@gmail.com atau 081234567890" autocapitalize="none" autocomplete="username"/></div>
         <div class="form-group"><label>Password</label><input type="password" id="demo-pwd" placeholder="Minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') demoEmailNow()"/></div>
         <button class="btn" id="demo-btn" onclick="demoEmailNow()">Buat Akun Demo</button>
         <div id="demo-info" class="auth-err" style="margin-top:8px"></div>
@@ -2230,8 +2233,8 @@ function renderLogin(){
               <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
             </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>
         <h2 id="auth-page-title">${isBuat ? "Buat akun" : isDaftar ? "Buat akun baru" : akMode === "aktifkan" ? "Membership berakhir" : "Masuk ke akunmu"}</h2>
-        <p class="sub" id="auth-page-sub">${isBuat ? "Buat akun dengan email asli dan password. Awalnya semua materi terkunci: setelah masuk kamu bisa mulai demo 1 hari (sekali) atau berlangganan." : isDaftar
-          ? "Pakai email asli dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
+        <p class="sub" id="auth-page-sub">${isBuat ? "Buat akun dengan email atau nomor WhatsApp dan password. Awalnya semua materi terkunci: setelah masuk kamu bisa mulai demo 1 hari (sekali) atau berlangganan." : isDaftar
+          ? "Pakai email atau nomor WhatsApp dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
           : akMode === "aktifkan" ? "Masukkan email/username &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
           : "Masuk dengan akunmu. Progres tersimpan & tersinkron di semua perangkat."}</p>
 
@@ -2240,8 +2243,8 @@ function renderLogin(){
           <input type="text" id="auth-page-nama" placeholder="Nama kamu" autocomplete="name"/>
         </div>
         <div class="form-group">
-          <label for="auth-page-email">${(isBuat || isDaftar) ? "Email asli" : "Email atau username lama"}</label>
-          <input type="${(isBuat || isDaftar) ? "email" : "text"}" id="auth-page-email" placeholder="contoh: budi@gmail.com" autocapitalize="none" autocomplete="username"/>
+          <label for="auth-page-email">${(isBuat || isDaftar) ? "Email atau nomor WhatsApp" : "Email, nomor WhatsApp, atau username lama"}</label>
+          <input type="text" id="auth-page-email" placeholder="budi@gmail.com atau 081234567890" autocapitalize="none" autocomplete="username"/>
         </div>
         <div class="form-group">
           <label>Password</label>
@@ -2318,11 +2321,11 @@ window.demoGoogleNow = async () => {
 window.demoEmailNow = async () => {
   const info = document.getElementById("demo-info"), btn = document.getElementById("demo-btn");
   if (info) info.textContent = "";
-  const email = (document.getElementById("demo-email")?.value || "").trim().toLowerCase(); const password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
+  const email = window._idAkun(document.getElementById("demo-email")?.value); const password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
   if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi email dan password."; } return; }
-  if (!_emailBaruOk(email)) { if (info) { info.style.color = "var(--red)"; info.textContent = "Pakai email asli, contoh: budi@gmail.com."; } return; }
+  if (!_akunBaruOk(email)) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi email (budi@gmail.com) atau nomor WhatsApp (081234567890)."; } return; }
   if (btn) { btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
-  _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _verifikasiEmail(); _pastikanKeluarLogin(); }
+  _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
   catch (e) {
     console.error("Demo error:", e); try { FB.catatDiag && FB.catatDiag("gagal demo: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {}
     if (info) { info.style.color = "var(--red)"; info.textContent = e.code && String(e.code).startsWith("demo-") ? e.message : friendlyAuthError(e); }
@@ -2350,9 +2353,8 @@ window.googleLoginNow = async () => {
 };
 
 const _emailBaruOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && !e.endsWith("@shirose.com");
-const _verifikasiEmail = () => FB.kirimVerifikasi()
-  .then(terkirim => { if (terkirim) toast("Cek email (juga folder Spam) lalu klik link verifikasinya 📧"); })
-  .catch(e => console.warn("verifikasi email:", e));
+// Akun baru: email asli, atau nomor WhatsApp (reset password lewat admin).
+const _akunBaruOk = (e) => _emailBaruOk(e) || /^\d{9,15}@shirose\.com$/.test(e);
 
 // Lupa password: akun email asli dikirimi link reset; akun username lama tetap lewat admin.
 window.kirimResetPassword = async () => {
@@ -2360,7 +2362,7 @@ window.kirimResetPassword = async () => {
   const email = (document.getElementById("auth-page-email")?.value || "").trim().toLowerCase();
   if (!err) return;
   err.style.color = "";
-  if (!_emailBaruOk(email)) { err.textContent = "Isi email kamu di kolom atas, lalu tekan Lupa password. Akun username lama: hubungi admin Shirose (WhatsApp)."; return; }
+  if (!_emailBaruOk(email)) { err.textContent = "Isi email kamu di kolom atas, lalu tekan Lupa password. Daftar pakai nomor WhatsApp atau username: chat admin Shirose dari nomor WhatsApp kamu."; return; }
   try {
     await FB.resetPassword(email);
     err.textContent = "Kalau email itu terdaftar, link ganti password sudah dikirim. Cek juga folder Spam.";
@@ -2414,7 +2416,7 @@ window.toggleAuthPageMode = () => {
 
 window.setAkMode = (m) => { state.akMode = m; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
 window.submitAuthPage = async () => {
-  let email = (document.getElementById("auth-page-email")?.value || "").trim(); if (email && email.indexOf("@") < 0) email = email.toLowerCase().replace(/[^a-z0-9._-]/g, "") + "@shirose.com";
+  const email = window._idAkun(document.getElementById("auth-page-email")?.value);
   const pwd = document.getElementById("auth-page-pwd")?.value || "";
   const nama = (document.getElementById("auth-page-nama")?.value || "").trim();
   const err = document.getElementById("auth-page-err");
@@ -2423,8 +2425,8 @@ window.submitAuthPage = async () => {
     if (err) err.textContent = "Email dan password wajib diisi.";
     return;
   }
-  if ((state.akMode === "buat" || state.akMode === "daftar") && !_emailBaruOk(email)){
-    if (err) err.textContent = "Pakai email asli, contoh: budi@gmail.com.";
+  if ((state.akMode === "buat" || state.akMode === "daftar") && !_akunBaruOk(email)){
+    if (err) err.textContent = "Isi email (budi@gmail.com) atau nomor WhatsApp (081234567890).";
     return;
   }
   if (pwd.length < 6){
@@ -2451,7 +2453,6 @@ window.submitAuthPage = async () => {
       await FB.login(email, pwd);
       toast("Selamat datang! 👋");
     }
-    _verifikasiEmail();
     _pastikanKeluarLogin();
     // onAuth listener yang memindahkan ke home (kalau akun terdaftar & aktif)
     // atau kembali ke halaman login dengan pesan (kalau akun ditolak).
