@@ -16,7 +16,13 @@ Cara kerja:
    - Hasil akhir: `marketing-skills:copy-editing`, lalu `humanizer:humanizer` sebagai langkah terakhir
    - Video: `marketing-skills:video`, `shirose-premium-video-pipeline:shirose-premium-video-pipeline`, `remotion-best-practices:remotion-best-practices`, `media-production-craft:media-production-craft`
 5. Beri 3 variasi hook per ide supaya bisa diuji.
-6. Untuk produksi video, serahkan ke pipeline Remotion, FFmpeg, dan ElevenLabs yang sudah ada.
+6. Untuk produksi dan editing video, serahkan naskah, arahan visual, dan CTA ke Tim Video (`tim-video`).
+
+Skill Instagram (penilainya dibuat untuk bahasa Inggris, jadi skor teks Indonesia hanya petunjuk):
+- Reel dan hook: `ig-reel`; caption: `ig-caption`; carousel: `ig-carousel`; story: `ig-story`
+- Rencana mingguan: `ig-plan`; pecah materi panjang: `ig-repurpose`
+- Komentar dan DM: `ig-reply`, `ig-comment`, `ig-dm` (draf saja, pengguna yang mengirim)
+- Evaluasi: `ig-audit`, `ig-profile`; contoh reel yang sedang ramai: `ig-viral`
 
 Skill lokal tambahan untuk kuis bahasa Jepang: `mcq-maker` (kuis interaktif dan DOCX dari materi) dan `cognitively-diverse-multiple-choice-question` (soal dengan tingkat kesulitan terkontrol).
 
