@@ -8,6 +8,8 @@ Pemakaian (jalankan dari folder root repo):
     python tools/vv_build.py test                       # 10 contoh suara -> audio/vv/test/
     python tools/vv_build.py choukai n5 n4 n3 n2 n1     # audio Choukai (semua paket)
     python tools/vv_build.py choukai n5 --paket 2 3     # paket tertentu saja
+    python tools/vv_build.py jlpt-jalur n5              # pasang jalur MP3 soal Full Test (tanpa engine)
+    python tools/vv_build.py jlpt n5                    # buat MP3 Full Test yang belum ada
     python tools/vv_build.py materi n5                  # kosakata, kanji, bunpou N5
     python tools/vv_build.py materi n5 --only kosakata kanji kanji-contoh bunpou-contoh kosakata-contoh
 
@@ -169,20 +171,70 @@ def _choukai_file(lvl, d):
             if not os.path.exists(out):
                 to_mp3(silence(.2) + synth(rapat(sec["instr"]) if "/jft/" in sec["instrAudio"] else sec["instr"], sec.get("instrVoice", "aoyama"), sp, "/jft/" in sec["instrAudio"]) + silence(.4), out)
             for it in sec["items"]:
-                out = os.path.join(ROOT, it["audio"])
-                if os.path.exists(out): continue
-                try:
-                    jft = it["audio"].startswith("audio/choukai/jft/")   # JFT: tempo cepat, jeda pendek
-                    pcm = silence(.3)
-                    for i, l in enumerate(it["script"]):
-                        # semua soal (JFT & JLPT): intonasi ekspresif, kalimat tanya naik. Beda hanya di tempo.
-                        pcm += synth_jft(rapat(l["t"]), it["voices"][l["s"]], None if jft else sp)
-                        nxt = it["script"][i + 1]["s"] if i + 1 < len(it["script"]) else None
-                        pcm += silence((0.65 if jft else 1.0) if l["s"] == "N" or nxt == "N" else (0.4 if jft else 0.45))
-                except Exception as e:   # satu soal gagal jangan membuang audio soal lain
-                    log("GAGAL", it["id"], type(e).__name__, e); continue
-                to_mp3(pcm, out)
-                log("choukai", it["id"])
+                _soal(it, sp)
+
+def _soal(it, sp):
+    """Satu soal Choukai -> MP3 di it["audio"]. File yang sudah ada dilewati."""
+    out = os.path.join(ROOT, it["audio"])
+    if os.path.exists(out): return
+    try:
+        jft = it["audio"].startswith("audio/choukai/jft/")   # JFT: tempo cepat, jeda pendek
+        pcm = silence(.3)
+        for i, l in enumerate(it["script"]):
+            # semua soal (JFT & JLPT): intonasi ekspresif, kalimat tanya naik. Beda hanya di tempo.
+            pcm += synth_jft(rapat(l["t"]), it["voices"][l["s"]], None if jft else sp)
+            nxt = it["script"][i + 1]["s"] if i + 1 < len(it["script"]) else None
+            pcm += silence((0.65 if jft else 1.0) if l["s"] == "N" or nxt == "N" else (0.4 if jft else 0.45))
+    except Exception as e:   # satu soal gagal jangan membuang audio soal lain
+        log("GAGAL", it["id"], type(e).__name__, e); return
+    to_mp3(pcm, out)
+    log("choukai", it["id"])
+
+# ---------------- CHOUKAI di Full Test JLPT (jlpt/index.json) ----------------
+JLPT_AUDIO = "audio/choukai/jlpt/"
+
+def _jlpt_files(lvl):
+    idx = json.load(open(os.path.join(ROOT, "jlpt", "index.json"), encoding="utf-8"))
+    for m in idx["level"][lvl]["full"]:
+        path = os.path.join(ROOT, "jlpt", m["file"])
+        yield path, json.load(open(path, encoding="utf-8"))
+
+def _jlpt_soal(d):
+    return [q for s in d["sections"] for q in s["items"] if q.get("ck", {}).get("script")]
+
+def jlpt_kurang(lvl):
+    """Soal yang jalur rekamannya sudah dipasang tetapi MP3-nya belum ada, satu per file."""
+    kurang = {}
+    for _, d in _jlpt_files(lvl):
+        for q in _jlpt_soal(d):
+            a = q["ck"].get("audio") or ""
+            if a.startswith(JLPT_AUDIO) and not os.path.exists(os.path.join(ROOT, a)):
+                kurang[a] = {**q["ck"], "id": q["id"]}
+    return list(kurang.values())
+
+def cmd_jlpt(levels):
+    for lvl in levels:
+        soal = jlpt_kurang(lvl)
+        log(lvl, "rekaman JLPT yang kurang:", len(soal))
+        for it in soal: _soal(it, LEVEL_SPEED[lvl])
+
+def cmd_jlpt_jalur(levels):
+    """Pasang jalur MP3 pada soal tanpa rekaman. Nama file = hash naskah+suara, jadi naskah sama berbagi
+    satu file dan naskah yang diubah otomatis mendapat nama baru. Sebelum MP3 ada, pemutar memakai TTS."""
+    for lvl in levels:
+        n = 0
+        for path, d in _jlpt_files(lvl):
+            ubah = 0
+            for q in _jlpt_soal(d):
+                ck = q["ck"]
+                if ck.get("audio") and not ck["audio"].startswith(JLPT_AUDIO): continue
+                isi = json.dumps([ck["script"], ck["voices"]], ensure_ascii=False, sort_keys=True)
+                baru = f"{JLPT_AUDIO}{lvl}/{hashlib.sha1(isi.encode()).hexdigest()[:16]}.mp3"
+                if ck.get("audio") != baru: ck["audio"] = baru; ubah += 1
+            if ubah:
+                with open(path, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+                n += ubah
+        log(lvl, "jalur dipasang:", n)
 
 # ---------------- MATERI (sprite per 50 klip) ----------------
 import re
@@ -310,6 +362,7 @@ def cmd_materi(args):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2: print(__doc__); sys.exit(0)
+    if sys.argv[1] == "jlpt-jalur": cmd_jlpt_jalur(sys.argv[2:]); sys.exit(0)
     try: urllib.request.urlopen(ENGINE + "/version", timeout=5)
     except Exception: raise SystemExit(f"VOICEVOX belum jalan di {ENGINE}. Buka aplikasi VOICEVOX dulu.")
-    {"test": cmd_test, "choukai": cmd_choukai, "materi": cmd_materi}[sys.argv[1]](sys.argv[2:])
+    {"test": cmd_test, "choukai": cmd_choukai, "jlpt": cmd_jlpt, "materi": cmd_materi}[sys.argv[1]](sys.argv[2:])

@@ -6,6 +6,7 @@ name: Voice pack VOICEVOX (otomatis)
 # Cukup masukkan konten ke repo, sisanya otomatis:
 #   • Naskah Choukai baru   → tools/choukai-src/{level}-p{paket}.txt  (JSON soal + MP3 dibuat)
 #   • Soal Choukai (JSON)   → choukai/jlpt-*.json, choukai/paket/*.json
+#   • Full Test JLPT        → jlpt/**/*.json (jalur dipasang: vv_build.py jlpt-jalur)
 #   • Materi                → data/kosakata-*.json, data/kanji-*.json, data/bunpou-*.json
 # File audio yang sudah ada dilewati, jadi hanya yang baru yang dibuat.
 on:
@@ -14,6 +15,7 @@ on:
     paths:
       - "tools/choukai-src/**"
       - "choukai/**"
+      - "jlpt/**"
       - "data/kosakata-*.json"
       - "data/kanji-*.json"
       - "data/bunpou-*.json"
@@ -39,6 +41,7 @@ jobs:
     outputs:
       choukai: ${{ steps.plan.outputs.choukai }}
       materi: ${{ steps.plan.outputs.materi }}
+      jlpt: ${{ steps.plan.outputs.jlpt }}
     steps:
       - uses: actions/checkout@v4
       - name: Naskah → JSON soal
@@ -79,6 +82,8 @@ jobs:
                       if any(k not in have for k in items): ma.append({"level": lvl, "cat": cat})
           print("choukai=" + json.dumps(ch))
           print("materi=" + json.dumps(ma))
+          import vv_build
+          print("jlpt=" + json.dumps([l for l in ["n5", "n4", "n3", "n2", "n1"] if vv_build.jlpt_kurang(l)]))
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -135,6 +140,65 @@ jobs:
           git add audio
           if git diff --cached --quiet; then echo "Tidak ada audio baru"; exit 0; fi
           git commit -m "audio: Choukai VOICEVOX otomatis"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin main && git push origin HEAD:main && exit 0; sleep 10; done; exit 1
+
+  jlpt:
+    needs: prepare
+    if: needs.prepare.outputs.jlpt != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency: { group: "vpj-${{ matrix.level }}", cancel-in-progress: false }
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        level: ${{ fromJSON(needs.prepare.outputs.jlpt) }}
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Pasang ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || command -v ffmpeg
+      - name: Tunggu VOICEVOX
+        run: for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 5; done; exit 1
+      - name: Buat audio Full Test JLPT
+        # berhenti sebelum batas job, supaya rekaman yang sudah jadi tetap tersimpan; sisanya lewat run berikutnya
+        timeout-minutes: 320
+        run: python3 tools/vv_build.py jlpt ${{ matrix.level }}
+      - name: Kumpulkan audio baru
+        if: always()
+        run: mkdir -p _out && git ls-files --others --exclude-standard audio | while read f; do mkdir -p "_out/$(dirname "$f")"; cp "$f" "_out/$f"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vpj-${{ matrix.level }}
+          path: _out/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  commit-jlpt:
+    needs: jlpt
+    if: always() && needs.jlpt.result != 'skipped'
+    concurrency: { group: vp-commit-jlpt, cancel-in-progress: false }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { path: _vp, pattern: vpj-* }
+      - name: Gabung & commit
+        run: |
+          shopt -s nullglob
+          for d in _vp/vpj-*; do cp -rf "$d"/. ./; done
+          rm -rf _vp
+          git config user.name "shirose-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then echo "Tidak ada audio baru"; exit 0; fi
+          git commit -m "audio: Full Test JLPT VOICEVOX otomatis"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin main && git push origin HEAD:main && exit 0; sleep 10; done; exit 1
 
   materi:

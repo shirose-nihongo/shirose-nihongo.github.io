@@ -1,0 +1,20 @@
+この 町は <u>観光</u>で 有名です。|かんこう|かんこ|がんこう|かんごう|Kota ini terkenal dengan pariwisatanya.|「観光」 dibaca 「かんこう」.
+朝の 電車は とても <u>混雑</u>している。|こんざつして|こんさつして|ごんざつして|こんざっして|Kereta pagi sangat padat.|「混雑して」 dibaca 「こんざつして」.
+予定を <u>変更</u>します。|へんこう|へんこ|べんこう|へんごう|Saya mengubah jadwal.|「変更」 dibaca 「へんこう」.
+この 機械の 使い方は <u>複雑</u>だ。|ふくざつ|ふくさつ|ふくざっ|ぶくざつ|Cara pakai mesin ini rumit.|「複雑」 dibaca 「ふくざつ」.
+彼は <u>正直</u>な 人です。|しょうじき|せいじき|しょうちょく|しょじき|Dia orang yang jujur.|「正直」 dibaca 「しょうじき」.
+毎月の <u>家賃</u>を 払う。|やちん|いえちん|やじん|かちん|Membayar sewa rumah tiap bulan.|「家賃」 dibaca 「やちん」.
+<u>首都</u>は 東京です。|しゅと|しゅうと|しゅとう|しゅど|Ibu kotanya Tokyo.|「首都」 dibaca 「しゅと」.
+新しい 店が <u>開店</u>した。|かいてん|かいでん|あいてん|かいてい|Toko baru sudah buka.|「開店」 dibaca 「かいてん」.
+この 川は 水が <u>浅い</u>。|あさい|あまい|うすい|あらい|Sungai ini airnya dangkal.|「浅い」 dibaca 「あさい」.
+将来の <u>夢</u>を 話す。|ゆめ|ゆみ|ゆか|よめ|Bercerita tentang cita-cita.|「夢」 dibaca 「ゆめ」.
+<u>汗</u>を かきました。|あせ|あさ|あし|いき|Saya berkeringat.|「汗」 dibaca 「あせ」.
+先生に 作文を <u>直して</u>もらった。|なおして|なおうして|のこして|ならして|Karangan saya dibetulkan guru.|「直して」 dibaca 「なおして」.
+この 仕事は <u>単純</u>です。|たんじゅん|たんしゅん|だんじゅん|たんじゅう|Pekerjaan ini sederhana.|「単純」 dibaca 「たんじゅん」.
+駅の <u>出口</u>で 待ちます。|でぐち|でくち|しゅつぐち|でこう|Saya menunggu di pintu keluar stasiun.|「出口」 dibaca 「でぐち」.
+今年の 夏は <u>特に</u> 暑い。|とくに|どくに|とっくに|とくべつに|Musim panas tahun ini sangat panas.|「特に」 dibaca 「とくに」.
+<u>遅刻</u>しないように してください。|ちこく|じこく|ちごく|ちっこく|Jangan sampai terlambat.|「遅刻」 dibaca 「ちこく」.
+ここは <u>禁煙</u>です。|きんえん|きんねん|ぎんえん|きえん|Di sini dilarang merokok.|「禁煙」 dibaca 「きんえん」.
+来週 <u>引っ越し</u>ます。|ひっこし|ひきこし|ひっごし|ひこし|Minggu depan saya pindahan.|「引っ越し」 dibaca 「ひっこし」.
+母は <u>看護師</u>です。|かんごし|かんこし|がんごし|かんごうし|Ibu saya perawat.|「看護師」 dibaca 「かんごし」.
+空港まで <u>往復</u>で いくらですか。|おうふく|おふく|おうぷく|おうふっ|Ke bandara pulang-pergi berapa?|「往復」 dibaca 「おうふく」.
