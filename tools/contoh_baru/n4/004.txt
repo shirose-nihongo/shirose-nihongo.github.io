@@ -1,0 +1,190 @@
+572|先生が手で合図しました。|Guru memberi isyarat dengan tangan.
+573|つまらないことで弟と喧嘩しました。|Saya bertengkar dengan adik karena hal sepele.
+574|その話は嘘だと分かりました。|Ternyata cerita itu bohong.
+575|駅で友達と別れました。|Saya berpisah dengan teman di stasiun.
+576|勉強の邪魔をしないでください。|Jangan ganggu saya belajar.
+577|道に置いた自転車が邪魔です。|Sepeda yang ditaruh di jalan itu menghalangi.
+578|彼は私[わたし]の高校の友達です。|Dia teman SMA saya.
+579|彼は毎朝走っています。|Dia berlari setiap pagi.
+580|彼女は看護師をしています。|Dia bekerja sebagai perawat.
+581|弟に新しい彼女ができました。|Adik laki-laki saya punya pacar baru.
+582|君はどこの出身ですか。|Kamu asalnya dari mana?
+583|僕も一緒に行きたいです。|Aku juga mau ikut.
+584|叔父はまだ独身です。|Paman saya masih lajang.
+585|二つの国はいい関係にあります。|Kedua negara itu punya hubungan yang baik.
+586|明日は大事な試験があります。|Besok ada ujian penting.
+587|今日は私[わたし]にとって特別な日です。|Hari ini hari yang istimewa bagi saya.
+588|言葉が分からなくて困りました。|Saya kesulitan karena tidak mengerti bahasanya.
+589|電車に忘れ物をしました。|Ada barang saya yang tertinggal di kereta.
+590|しょうゆが無くなったので、買ってきます。|Kecap asinnya habis, saya beli dulu.
+591|大切な手帳を無くしてしまいました。|Saya menghilangkan agenda yang penting.
+592|階段で携帯を落としました。|Saya menjatuhkan ponsel di tangga.
+593|木からりんごが落ちました。|Apel jatuh dari pohon.
+594|古いテレビが壊れました。|Televisi lama itu rusak.
+595|先生が私[わたし]の作文を直してくれました。|Guru mengoreksi karangan saya.
+596|袋が破れて、米が出ました。|Kantongnya robek dan berasnya keluar.
+597|弟は約束を破ったことがありません。|Adik saya tidak pernah mengingkari janji.
+598|子供が新しい服を汚しました。|Anak itu mengotori baju barunya.
+599|雨の日は靴が汚れます。|Sepatu jadi kotor pada hari hujan.
+600|皿を一枚割ってしまいました。|Saya memecahkan satu piring.
+601|ボールが当たって、窓が割れました。|Jendela pecah kena bola.
+602|台所で大きい音がしました。|Terdengar suara keras di dapur.
+603|夜遅くに騒がないでください。|Jangan ribut larut malam.
+604|工事の音が煩いです。|Suara proyek bangunan itu berisik.
+605|昨日、近所に泥棒が入りました。|Kemarin ada pencuri masuk ke rumah tetangga.
+606|電車で財布を盗まれました。|Dompet saya dicuri di kereta.
+607|警察が泥棒を捕まえました。|Polisi menangkap pencuri itu.
+608|弱い人を虐めてはいけません。|Tidak boleh menindas orang yang lemah.
+609|熱いから、鍋に触らないでください。|Panas, jangan sentuh pancinya.
+610|電車の中で足を踏まれました。|Kaki saya terinjak di kereta.
+611|会社を休んだ理由を話しました。|Saya menjelaskan alasan tidak masuk kantor.
+612|火事の原因はたばこでした。|Penyebab kebakaran itu rokok.
+613|事故を見たら、１１０番してください。|Kalau melihat kecelakaan, teleponlah 110.
+614|ホテルに着いたら、非常口を確かめます。|Sesampai di hotel, saya mengecek pintu darurat.
+615|犬が庭から逃げました。|Anjing itu kabur dari halaman.
+616|台所で嫌なにおいがします。|Ada bau tidak enak di dapur.
+617|こんな駄目なやり方では終わりません。|Dengan cara yang buruk begini tidak akan selesai.
+618|ここに自転車を置いてはいけません。|Tidak boleh menaruh sepeda di sini.
+619|祖父と川で釣りをしました。|Saya memancing di sungai bersama kakek.
+620|父の趣味は山登りです。|Hobi ayah saya mendaki gunung.
+621|夏休みに湖のそばでキャンプしました。|Saat libur musim panas kami berkemah di tepi danau.
+622|漫画で日本語を勉強しています。|Saya belajar bahasa Jepang lewat komik.
+623|子供の時、このアニメが大好きでした。|Waktu kecil saya sangat suka anime ini.
+624|本のイラストを描く仕事をしています。|Pekerjaan saya menggambar ilustrasi buku.
+625|一日一時間だけゲームをします。|Saya bermain game hanya satu jam sehari.
+626|週に一度、茶道を習っています。|Saya belajar upacara minum teh seminggu sekali.
+627|東京で初めて歌舞伎を見ました。|Saya pertama kali menonton kabuki di Tokyo.
+628|祭りでみんなと踊りをおどりました。|Di festival saya menari bersama semua orang.
+629|夜はいつもドラマを見ています。|Malam hari saya selalu menonton drama.
+630|あの俳優は映画でよく見ます。|Aktor itu sering saya lihat di film.
+631|この曲を聞くと元気になります。|Mendengar lagu ini membuat saya bersemangat.
+632|母はクラシックの音楽が好きです。|Ibu saya suka musik klasik.
+633|コンサートのチケットが取れました。|Saya berhasil mendapat tiket konser.
+634|寝る前に小説を読みます。|Saya membaca novel sebelum tidur.
+635|姉は料理教室でパンの作り方を習っています。|Kakak perempuan saya belajar membuat roti di kelas memasak.
+636|歌のコンテストに出ました。|Saya ikut lomba menyanyi.
+637|旅行を楽しんでください。|Selamat menikmati perjalanan Anda.
+638|週末の映画が楽しみです。|Saya tidak sabar menonton film akhir pekan ini.
+639|祖母の楽しみは花を育てることです。|Kesenangan nenek adalah menanam bunga.
+640|私[わたし]は日本の歴史に興味があります。|Saya berminat pada sejarah Jepang.
+641|サッカーの試合を録画しました。|Saya merekam pertandingan sepak bola.
+642|兄は古い切手を集めています。|Kakak laki-laki saya mengoleksi perangko lama.
+643|健康のために毎日運動しています。|Saya berolahraga setiap hari demi kesehatan.
+644|バスに間に合うように走りました。|Saya berlari agar keburu naik bus.
+645|天気がいい日は駅まで歩きます。|Kalau cuacanya bagus, saya berjalan kaki ke stasiun.
+646|毎朝、川のそばをジョギングします。|Setiap pagi saya jogging di tepi sungai.
+647|娘は髪を長く伸ばしています。|Putri saya sedang memanjangkan rambutnya.
+648|雨で野球の試合がなくなりました。|Pertandingan bisbol batal karena hujan.
+649|来月、水泳の大会があります。|Bulan depan ada kejuaraan renang.
+650|ワールドカップを見るために早く起きました。|Saya bangun pagi untuk menonton Piala Dunia.
+651|来週、町で避難の練習を行います。|Minggu depan kota mengadakan latihan evakuasi.
+652|台風のため、祭りは中止します。|Festival dibatalkan karena topan.
+653|彼はプロのサッカー選手です。|Dia pemain sepak bola profesional.
+654|私[わたし]たちのチームは十一人です。|Tim kami sebelas orang.
+655|次の試合は絶対に勝ちたいです。|Saya benar-benar ingin menang di pertandingan berikutnya.
+656|弟のチームが大会で優勝しました。|Tim adik saya menjadi juara turnamen.
+657|じゃんけんで負けて、掃除をしました。|Saya kalah suit, jadi saya yang bersih-bersih.
+658|みんなで日本の選手を応援しました。|Kami semua menyemangati atlet Jepang.
+659|私[わたし]は初心者のコースを選びました。|Saya memilih kelas untuk pemula.
+660|会場は人でいっぱいでした。|Tempat acaranya penuh orang.
+661|マラソンは九時にスタートします。|Maraton dimulai pukul sembilan.
+662|ケーキを作るのに失敗しました。|Saya gagal membuat kue.
+663|兄は柔道がとても強いです。|Kakak laki-laki saya sangat jago judo.
+664|水泳は体にいい運動です。|Renang olahraga yang baik untuk tubuh.
+665|日曜日は友達と野球をします。|Hari Minggu saya bermain bisbol dengan teman.
+666|彼は速いボールを投げます。|Dia melempar bola yang cepat.
+667|駅前のスポーツクラブに入りました。|Saya bergabung dengan klub olahraga di depan stasiun.
+668|暑いので、髪を短くしました。|Karena panas, saya memendekkan rambut.
+669|熱があるか、お凸にさわってみます。|Saya meraba dahinya untuk mengecek demam.
+670|固い物を食べて、顎が疲れました。|Rahang saya pegal setelah makan makanan keras.
+671|父は毎朝、髭をそります。|Ayah bercukur setiap pagi.
+672|寒くて唇が青くなりました。|Bibir saya membiru karena kedinginan.
+673|首が痛くて、後ろが見られません。|Leher saya sakit sehingga tidak bisa menoleh ke belakang.
+674|喉が痛いので、あまり話せません。|Tenggorokan saya sakit, jadi tidak bisa banyak bicara.
+675|母の肩をもんであげました。|Saya memijat bahu ibu.
+676|重い物を持って、腕が痛いです。|Lengan saya sakit setelah mengangkat barang berat.
+677|机に肘をつかないでください。|Jangan bertumpu siku di meja.
+678|背中がかゆいです。|Punggung saya gatal.
+679|食べすぎて胃が痛いです。|Lambung saya sakit karena kebanyakan makan.
+680|長く座っていると、腰が痛くなります。|Kalau duduk lama, pinggang saya jadi sakit.
+681|転んで膝をけがしました。|Saya jatuh dan lutut saya terluka.
+682|子供が転んで尻を打ちました。|Anak itu jatuh dan pantatnya terbentur.
+683|結婚指輪を左手の指にはめます。|Cincin kawin dipakai di jari tangan kiri.
+684|週に一回、爪を切ります。|Saya memotong kuku seminggu sekali.
+685|スキーで足の骨を折りました。|Tulang kaki saya patah saat bermain ski.
+686|指を切って、血が出ました。|Jari saya teriris dan berdarah.
+687|ドアを力いっぱい押しました。|Saya mendorong pintu sekuat tenaga.
+688|身長はどのくらいですか。|Berapa tinggi badan Anda?
+689|最近、体重が増えました。|Akhir-akhir ini berat badan saya naik.
+690|あの女性は会社の社長です。|Wanita itu direktur perusahaan.
+691|受付に若い男性が立っています。|Seorang pria muda berdiri di resepsionis.
+692|健康が何より大切です。|Kesehatan lebih penting daripada apa pun.
+693|祖父はとても健康な人です。|Kakek saya orang yang sangat sehat.
+694|このかばんは丈夫で長く使えます。|Tas ini kuat dan awet dipakai.
+695|果物にはビタミンがたくさんあります。|Buah-buahan banyak mengandung vitamin.
+696|お菓子を食べすぎると太ります。|Kalau kebanyakan makan camilan, badan jadi gemuk.
+697|病気をして少し痩せました。|Saya agak kurus setelah sakit.
+698|姉は今、ダイエットしています。|Kakak perempuan saya sedang diet.
+699|父はお酒を止めました。|Ayah sudah berhenti minum alkohol.
+700|風邪を引かないように気を付けてください。|Jaga diri agar tidak masuk angin.
+701|暑くて喉が渇きました。|Saya haus karena panas.
+702|お腹が空いて、勉強できません。|Saya lapar sehingga tidak bisa belajar.
+703|インフルエンザで一週間休みました。|Saya izin seminggu karena influenza.
+704|雨に濡れて、風邪を引きました。|Saya kehujanan lalu masuk angin.
+705|夜になって、熱が下がりました。|Malam harinya demam saya turun.
+706|看護師さんが体温計をわたしてくれました。|Perawat menyodorkan termometer kepada saya.
+707|熱いお茶で舌を火傷しました。|Lidah saya melepuh kena teh panas.
+708|自転車で転んで怪我しました。|Saya terluka karena jatuh dari sepeda.
+709|手の傷はもう治りました。|Luka di tangan saya sudah sembuh.
+710|最近、胃の調子がよくないです。|Akhir-akhir ini kondisi lambung saya kurang baik.
+711|このパソコンは少し可笑しいです。|Komputer ini agak tidak beres.
+712|具合が悪いので、早く帰ります。|Saya kurang enak badan, jadi saya pulang lebih awal.
+713|バスに酔って気持ちが悪いです。|Saya mual karena mabuk bus.
+714|台風で大きい木が倒れました。|Pohon besar tumbang karena topan.
+715|暑さで人が駅で倒れました。|Seseorang pingsan di stasiun karena kepanasan.
+716|お医者さんに喉を診てもらいました。|Dokter memeriksa tenggorokan saya.
+717|疲れたので、少し横になります。|Saya lelah, mau berbaring sebentar.
+718|傷に薬を塗ります。|Saya mengoleskan obat pada luka.
+719|早く風邪を治したいです。|Saya ingin cepat menyembuhkan flu ini.
+720|けががすっかり治りました。|Cederanya sudah sembuh total.
+721|祖母は先週、入院しました。|Nenek masuk rumah sakit minggu lalu.
+722|来週には退院できるそうです。|Katanya minggu depan sudah boleh keluar rumah sakit.
+723|友達の見舞いに花を持って行きました。|Saya membawa bunga saat menjenguk teman.
+724|水がないと、人は生きることができません。|Tanpa air manusia tidak bisa hidup.
+725|祖父は去年、亡くなりました。|Kakek meninggal tahun lalu.
+726|だれか救急車を呼んでください。|Tolong seseorang panggilkan ambulans.
+727|三か月に一回、歯医者に行きます。|Saya ke dokter gigi tiga bulan sekali.
+728|娘は看護師になるために勉強しています。|Putri saya belajar untuk menjadi perawat.
+729|面接にはスーツを着て行きます。|Saya pergi wawancara memakai setelan jas.
+730|成人の日に着物を着ます。|Kimono dipakai pada Hari Kedewasaan.
+731|部屋では靴下をはかないで寝ます。|Di kamar saya tidur tanpa memakai kaus kaki.
+732|旅行には下着を多めに持って行きます。|Saya membawa pakaian dalam lebih banyak saat bepergian.
+733|寒い朝は手袋をします。|Saya memakai sarung tangan di pagi yang dingin.
+734|彼は彼女に指輪をあげました。|Dia memberi pacarnya sebuah cincin.
+735|夏はサンダルで出かけます。|Di musim panas saya keluar memakai sandal.
+736|リュックに水と地図を入れました。|Saya memasukkan air dan peta ke ransel.
+737|この店はかわいいアクセサリーを売っています。|Toko ini menjual aksesori yang lucu.
+738|鍵はズボンのポケットにあります。|Kuncinya ada di saku celana.
+739|靴の紐を結びます。|Saya mengikat tali sepatu.
+740|髪型を変えたら、みんなが驚きました。|Semua orang terkejut saat saya mengganti gaya rambut.
+741|土曜日に美容院を予約しました。|Saya sudah membuat janji di salon untuk hari Sabtu.
+742|前の髪を少しカットしてください。|Tolong potong sedikit poni saya.
+743|鏡の前でネクタイを直します。|Saya membetulkan dasi di depan cermin.
+744|あの赤い自転車はかっこいいですね。|Sepeda merah itu keren, ya.
+745|姉の赤ちゃんは本当に可愛いです。|Bayi kakak saya benar-benar lucu.
+746|お風呂の湯は丁度いいです。|Air mandinya pas.
+747|病院へ祖父の様子を見に行きます。|Saya pergi ke rumah sakit untuk melihat keadaan kakek.
+748|星の形のクッキーを焼きました。|Saya memanggang kue kering berbentuk bintang.
+749|今年は客が倍になりました。|Tahun ini tamunya jadi dua kali lipat.
+750|十八歳以上の人は車の免許が取れます。|Orang berusia 18 tahun ke atas bisa mengambil SIM mobil.
+751|六歳以下の子供は無料です。|Anak berusia 6 tahun ke bawah gratis.
+752|一週間以内に返事してください。|Harap balas dalam satu minggu.
+753|月曜日以外は毎日開いています。|Buka setiap hari kecuali Senin.
+754|道の両方に桜があります。|Ada pohon sakura di kedua sisi jalan.
+755|暇があれば、手紙を書いてください。|Kalau ada waktu luang, tulislah surat.
+756|今日は一日暇です。|Hari ini saya senggang seharian.
+757|普通の日は七時に起きます。|Pada hari biasa saya bangun pukul tujuh.
+758|これは普通の紙です。|Ini kertas biasa.
+759|子供にも意見を言う自由があります。|Anak-anak pun punya kebebasan berpendapat.
+760|週末は自由な時間が多いです。|Akhir pekan banyak waktu bebas.
+761|お客さんに丁寧な言葉で話します。|Saya berbicara dengan bahasa yang sopan kepada pelanggan.

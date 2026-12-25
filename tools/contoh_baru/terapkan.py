@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from n3_contoh import furigana  # noqa: E402
+from bacaan_n45 import koreksi  # noqa: E402
 
 # Salah baca unidic khusus di kalimat-kalimat ini.
 BACAAN = {
@@ -48,6 +49,15 @@ BACAAN_POSISI = {
 BUKAN_HITOTABI = 203
 # 市場 = いちば kalau yang dimaksud pasar tradisional.
 ICHIBA = (221, 421, 1116)
+
+
+# Kata yang sengaja ditulis beda dari field "kata" (katakana, angka, campuran
+# kana, konjugasi する/いけない), sudah diperiksa manual.
+BEDA_TULIS = {
+    "n5": {70, 71, *range(76, 80), *range(81, 96), 112, 125, 153, 158, 175, 177, 182, 186,
+           219, 233, 236, 237, 346, 351, 436, 437, 438, *range(757, 768), 780},
+    "n4": {618},
+}
 
 
 def polos(s):
@@ -104,7 +114,7 @@ def main():
             err.append(f"{no} {e['kata']}: belum diisi")
             continue
         ct, ac = isi[no]
-        if not memuat(e, ct):
+        if no not in BEDA_TULIS.get(level, ()) and not memuat(e, ct):
             err.append(f"{no} {e['kata']}: kata target tidak terlihat: {ct}")
         if re.search(r"[\[\]]", re.sub(r"[一-鿿々〆ヶ]+\[[ぁ-ゖー]+\]", "", ct)):
             err.append(f"{no}: furigana manual harus 漢字[ひらがな]: {ct}")
@@ -116,7 +126,9 @@ def main():
         hasil = furigana(ct)
         for a, b in BACAAN.items():
             hasil = hasil.replace(a, b)
-        if level == "n2":
+        if level != "n2":
+            hasil = koreksi(level, no, hasil.replace("一度[ひとたび]", "一度[いちど]"))
+        else:
             for a, b in BACAAN_POSISI.get(no, []):
                 hasil = hasil.replace(a, b)
             if no != BUKAN_HITOTABI:

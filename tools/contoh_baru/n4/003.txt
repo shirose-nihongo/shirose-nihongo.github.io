@@ -1,0 +1,191 @@
+381|好きな色を選んでください。|Silakan pilih warna yang Anda suka.
+382|店の人がプレゼントをきれいに包んでくれました。|Pegawai toko membungkus hadiahnya dengan cantik.
+383|出かける前に銀行でお金を下ろします。|Saya menarik uang di bank sebelum pergi.
+384|この本はとてもよく売れています。|Buku ini laris sekali.
+385|食料品は地下の売り場にあります。|Bahan makanan dijual di lantai bawah tanah.
+386|弟は車の玩具で遊んでいます。|Adik laki-laki saya bermain mobil-mobilan.
+387|旅行のパンフレットをもらいました。|Saya mendapat brosur wisata.
+388|この時計は日本製です。|Jam ini buatan Jepang.
+389|この花は本物みたいです。|Bunga ini seperti asli.
+390|会議の場所が変わりました。|Tempat rapatnya berubah.
+391|駅前に新しいスーパーができました。|Ada supermarket baru di depan stasiun.
+392|道が分からないので、交番で聞きました。|Karena tidak tahu jalan, saya bertanya di pos polisi.
+393|市役所は九時に開きます。|Balai kota buka pukul sembilan.
+394|バス停で十分待ちました。|Saya menunggu sepuluh menit di halte bus.
+395|駅の前の広場でイベントがあります。|Ada acara di lapangan depan stasiun.
+396|山の上に古い城があります。|Ada kastil tua di atas gunung.
+397|試験の前に神社でお願いしました。|Sebelum ujian saya berdoa di kuil Shinto.
+398|日曜日の朝、教会へ行きます。|Minggu pagi saya pergi ke gereja.
+399|港に大きい船が止まっています。|Kapal besar berlabuh di pelabuhan.
+400|動物園でライオンを見ました。|Saya melihat singa di kebun binatang.
+401|美術館の中では写真を撮れません。|Di dalam museum seni tidak boleh memotret.
+402|子供を遊園地へ連れて行きました。|Saya mengajak anak ke taman hiburan.
+403|冬は家族でスキー場へ行きます。|Di musim dingin kami sekeluarga pergi ke arena ski.
+404|温泉に入ると、疲れがとれます。|Berendam di pemandian air panas menghilangkan lelah.
+405|スーパーの駐車場は広いです。|Tempat parkir supermarket itu luas.
+406|屋上から町が全部見えます。|Seluruh kota terlihat dari atap gedung.
+407|レストランは地下一階にあります。|Restorannya ada di lantai B1.
+408|田舎の空気はおいしいです。|Udara desa segar.
+409|郊外に大きい家を買いました。|Saya membeli rumah besar di pinggiran kota.
+410|大阪の方言はおもしろいです。|Dialek Osaka itu menarik.
+411|父は今月から禁煙しています。|Ayah berhenti merokok sejak bulan ini.
+412|ここから先は立入禁止です。|Dari sini ke depan dilarang masuk.
+413|この通りには店がたくさんあります。|Di jalan ini banyak toko.
+414|日本では車は道の右側を走りません。|Di Jepang mobil tidak berjalan di sisi kanan jalan.
+415|三時と四時の間に電話します。|Saya akan menelepon antara pukul tiga dan empat.
+416|部屋の真ん中にテーブルを置きました。|Saya meletakkan meja di tengah ruangan.
+417|川の向こうに学校があります。|Di seberang sungai ada sekolah.
+418|知らない人に駅の場所を尋ねました。|Saya menanyakan letak stasiun kepada orang yang tidak saya kenal.
+419|帰りに本屋に寄ります。|Saya mampir ke toko buku dalam perjalanan pulang.
+420|晩ご飯が出来ましたよ。|Makan malamnya sudah siap, lho.
+421|天気予報によると、明日は雨です。|Menurut ramalan cuaca, besok hujan.
+422|今日は気持ちのいい青空です。|Hari ini langitnya biru dan menyenangkan.
+423|午後には晴れるでしょう。|Siang nanti mungkin akan cerah.
+424|明日は一日中曇りだそうです。|Katanya besok mendung seharian.
+425|窓からすずしい風が入ってきます。|Angin sejuk masuk dari jendela.
+426|今朝は強い風が吹いています。|Pagi ini angin bertiup kencang.
+427|雨が止んだら、出かけましょう。|Kalau hujan sudah berhenti, ayo kita pergi.
+428|台風で電車が止まりました。|Kereta berhenti karena topan.
+429|夜中に大きい雷が鳴りました。|Tengah malam petir menggelegar.
+430|自転車に乗る時はレインコートを着ます。|Saya memakai jas hujan saat bersepeda.
+431|雨が降ってきたので、傘を差しました。|Karena mulai hujan, saya membuka payung.
+432|急な雨で服が濡れました。|Baju saya basah kena hujan mendadak.
+433|今日は海の波が高いです。|Hari ini ombak laut tinggi.
+434|明日は気温が下がるそうです。|Katanya suhu udara besok turun.
+435|夜は冷えるので、上着を持って行きなさい。|Malam hari dingin, jadi bawalah jaket.
+436|二つの店の値段を比べます。|Saya membandingkan harga dua toko.
+437|地震の時は机の下に入ってください。|Saat gempa, berlindunglah di bawah meja.
+438|地震の後、津波のニュースがありました。|Setelah gempa, ada berita tsunami.
+439|太陽が出て、暖かくなりました。|Matahari muncul dan udara jadi hangat.
+440|夏の空は青くて高いです。|Langit musim panas biru dan tinggi.
+441|今夜の月は丸いです。|Bulan malam ini bulat.
+442|山では星がたくさん見えます。|Di gunung terlihat banyak bintang.
+443|暗い海で何かが光っています。|Ada sesuatu yang bercahaya di laut yang gelap.
+444|いつか宇宙へ行ってみたいです。|Suatu hari saya ingin pergi ke luar angkasa.
+445|窓を開けて、部屋の空気を入れかえます。|Saya membuka jendela untuk mengganti udara kamar.
+446|船で小さい島へ行きました。|Saya pergi ke pulau kecil naik kapal.
+447|朝、海岸を散歩しました。|Pagi hari saya berjalan-jalan di pantai.
+448|家の後ろに小さい林があります。|Di belakang rumah ada hutan kecil.
+449|この湖の水はとてもきれいです。|Air danau ini sangat jernih.
+450|公園の池に魚がいます。|Ada ikan di kolam taman.
+451|夜になると、虫の声が聞こえます。|Saat malam terdengar suara serangga.
+452|朝、鳥の声で起きました。|Pagi ini saya terbangun oleh suara burung.
+453|日本には四つの季節があります。|Jepang punya empat musim.
+454|秋の紅葉を見に京都へ行きます。|Saya pergi ke Kyoto untuk melihat daun merah musim gugur.
+455|会社の人と花見をしました。|Saya melihat bunga sakura bersama orang-orang kantor.
+456|庭にばらの花が咲きました。|Bunga mawar mekar di halaman.
+457|秋になると、葉が黄色くなります。|Saat musim gugur, daun-daun menguning.
+458|鳥が枝に止まっています。|Burung hinggap di dahan.
+459|台風で木の枝が折れました。|Dahan pohon patah karena topan.
+460|紙を折って、つるを作ります。|Saya melipat kertas menjadi burung bangau.
+461|春に野菜の苗を植えます。|Saya menanam bibit sayur di musim semi.
+462|新幹線の中で弁当を食べました。|Saya makan bekal di dalam Shinkansen.
+463|急行に乗れば二十分で着きます。|Kalau naik kereta ekspres, sampai dalam dua puluh menit.
+464|夜行バスで東京へ行きました。|Saya pergi ke Tokyo naik bus malam.
+465|この町では自動車を作っています。|Kota ini memproduksi mobil.
+466|兄はオートバイの免許を取りました。|Kakak laki-laki saya mendapat SIM motor.
+467|昔は船で外国へ行きました。|Dulu orang pergi ke luar negeri naik kapal.
+468|この辺りは交通が不便です。|Transportasi di daerah sini kurang praktis.
+469|通学にバスを利用しています。|Saya memakai bus untuk pergi sekolah.
+470|次の駅で電車を降りましょう。|Ayo turun dari kereta di stasiun berikutnya.
+471|名古屋で別の電車に乗り換えます。|Saya pindah ke kereta lain di Nagoya.
+472|朝のラッシュは大変です。|Jam sibuk pagi hari itu berat.
+473|週末のデパートはとても混みます。|Toserba sangat ramai pada akhir pekan.
+474|昼過ぎの電車は空いています。|Kereta lewat tengah hari lengang.
+475|このバスは病院の前を通ります。|Bus ini lewat depan rumah sakit.
+476|話していて、駅を過ぎてしまいました。|Karena asyik mengobrol, stasiunnya terlewat.
+477|電車のドアが開きました。|Pintu kereta terbuka.
+478|びんの蓋を開けてください。|Tolong buka tutup botolnya.
+479|この店の扉は自動で閉まります。|Pintu toko ini menutup otomatis.
+480|寒いので、窓を閉めましょう。|Dingin, ayo tutup jendelanya.
+481|タクシーの運転手は町にくわしいです。|Sopir taksi itu hafal seluk-beluk kota.
+482|お客さんにお茶を出します。|Saya menyuguhkan teh kepada tamu.
+483|窓のそばの席に座りたいです。|Saya ingin duduk di kursi dekat jendela.
+484|大人二枚と子供一枚ください。|Minta tiket dewasa dua dan anak satu.
+485|お年寄りに席をゆずりました。|Saya memberikan tempat duduk kepada orang lanjut usia.
+486|前の車がなかなか進みません。|Mobil di depan tidak kunjung maju.
+487|今、空港に向かっています。|Sekarang saya sedang menuju bandara.
+488|家の前に車を止めました。|Saya memarkir mobil di depan rumah.
+489|雪で電車が止まりました。|Kereta berhenti karena salju.
+490|トラックで家具を運びます。|Perabot diangkut dengan truk.
+491|この機械の操作するボタンはどれですか。|Mana tombol untuk mengoperasikan mesin ini?
+492|ハンドルを右に回します。|Putar setirnya ke kanan.
+493|交差点で事故がありました。|Ada kecelakaan di persimpangan.
+494|通勤の途中で事故に遭いました。|Saya mengalami kecelakaan dalam perjalanan ke kantor.
+495|自転車が電柱に打つかりました。|Sepeda itu menabrak tiang listrik.
+496|雪の道で滑って転びました。|Saya terpeleset dan jatuh di jalan bersalju.
+497|工場では安全が一番です。|Di pabrik, keselamatan nomor satu.
+498|地震の時は安全な場所へ行ってください。|Saat gempa, pergilah ke tempat yang aman.
+499|この標識は危険を知らせています。|Rambu ini memberi tahu adanya bahaya.
+500|夜に一人で山を歩くのは危険です。|Berjalan sendirian di gunung pada malam hari itu berbahaya.
+501|車に注意して道を渡りましょう。|Perhatikan mobil saat menyeberang jalan.
+502|図書館で騒いで、注意されました。|Saya ditegur karena ribut di perpustakaan.
+503|赤ちゃんが笑っています。|Bayi itu sedang tertawa.
+504|エレベーターが故障しています。|Lift-nya rusak.
+505|学校へ行く途中で先生に会いました。|Saya bertemu guru di tengah jalan ke sekolah.
+506|東京行きの切符を買いました。|Saya membeli tiket ke Tokyo.
+507|仕事の帰りに買い物をします。|Saya berbelanja sepulang kerja.
+508|車にガソリンを入れます。|Saya mengisi bensin mobil.
+509|寒い朝はエンジンがかかりにくいです。|Di pagi yang dingin mesin susah menyala.
+510|信号が赤の時は止まってください。|Berhentilah saat lampu merah.
+511|矢印の方へ進んでください。|Silakan jalan ke arah tanda panah.
+512|駅まで二キロあります。|Jarak ke stasiun dua kilometer.
+513|この町の人口は少しずつ減っています。|Jumlah penduduk kota ini berkurang sedikit demi sedikit.
+514|この橋を作るのに三億円かかりました。|Pembangunan jembatan ini menghabiskan tiga ratus juta yen.
+515|大学で経済を学んでいます。|Saya belajar ekonomi di universitas.
+516|この会社はアジアの国と貿易しています。|Perusahaan ini berdagang dengan negara-negara Asia.
+517|日本は車をたくさん輸出しています。|Jepang mengekspor banyak mobil.
+518|この肉は外国から輸入しています。|Daging ini diimpor dari luar negeri.
+519|ワインの原料はぶどうです。|Bahan baku anggur minuman adalah buah anggur.
+520|日本は石油を外国から買っています。|Jepang membeli minyak bumi dari luar negeri.
+521|最近、物価が上がりました。|Akhir-akhir ini harga barang naik.
+522|父はよく政治の話をします。|Ayah sering membicarakan politik.
+523|首相がテレビで話しました。|Perdana menteri berbicara di televisi.
+524|アメリカの大統領が日本に来ました。|Presiden Amerika datang ke Jepang.
+525|世界の平和を祈ります。|Saya mendoakan perdamaian dunia.
+526|この村の人は平和に暮らしています。|Warga desa ini hidup damai.
+527|祖父は戦争の話をしてくれました。|Kakek bercerita kepada saya tentang perang.
+528|国によって文化が違います。|Budaya berbeda-beda menurut negara.
+529|このお寺は世界遺産です。|Kuil ini warisan dunia.
+530|この建物は十七世紀に建てられました。|Bangunan ini dibangun pada abad ke-17.
+531|今はインターネットの時代です。|Sekarang zaman internet.
+532|駅で国際電話のカードを買いました。|Saya membeli kartu telepon internasional di stasiun.
+533|この歌手は世界中で有名です。|Penyanyi ini terkenal di seluruh dunia.
+534|メールアドレスを教えてください。|Tolong beri tahu alamat email Anda.
+535|メールを読んだら、返事してください。|Kalau sudah membaca email-nya, tolong balas.
+536|私[わたし]たちは旅行先で知り合いました。|Kami berkenalan di tempat wisata.
+537|両親に恋人を紹介しました。|Saya memperkenalkan pacar kepada orang tua.
+538|この靴は私[わたし]の足に合います。|Sepatu ini pas di kaki saya.
+539|進学について先生に相談しました。|Saya berkonsultasi dengan guru soal melanjutkan studi.
+540|私[わたし]はその意見に賛成します。|Saya setuju dengan pendapat itu.
+541|父は兄の計画に反対しました。|Ayah menentang rencana kakak.
+542|夏休みに昔の先生を訪ねました。|Saat libur musim panas saya mengunjungi guru lama.
+543|外国の友達に京都を案内しました。|Saya memandu teman asing berkeliling Kyoto.
+544|友達に旅行の写真を上げました。|Saya memberikan foto liburan kepada teman.
+545|友達が私[わたし]にお菓子を呉れました。|Teman memberi saya kue.
+546|先生に辞典を貰いました。|Saya menerima kamus dari guru.
+547|母の日に花を贈ります。|Saya mengirim bunga pada Hari Ibu.
+548|結婚の贈り物をえらんでいます。|Saya sedang memilih hadiah pernikahan.
+549|入学の祝いに時計をもらいました。|Saya mendapat jam sebagai hadiah masuk sekolah.
+550|この手紙を田中さんに渡してください。|Tolong serahkan surat ini kepada Pak Tanaka.
+551|母はプレゼントをとても喜びました。|Ibu sangat senang dengan hadiahnya.
+552|先生のお陰で合格できました。|Berkat Sensei, saya bisa lulus.
+553|手伝ってくれた皆さんに感謝します。|Saya berterima kasih kepada semua yang sudah membantu.
+554|お世話になった人にお礼する手紙を書きました。|Saya menulis surat ucapan terima kasih kepada orang yang telah berjasa.
+555|約束を忘れたので、友達に謝りました。|Saya lupa janji, jadi saya minta maaf kepada teman.
+556|遠慮しないで、たくさん食べてください。|Jangan sungkan, makanlah yang banyak.
+557|財布がないことに気付きました。|Saya menyadari dompet saya tidak ada.
+558|彼は子供の時からの親友です。|Dia sahabat saya sejak kecil.
+559|会社の先輩が仕事を教えてくれました。|Senior di kantor mengajari saya pekerjaan.
+560|彼らは同じ大学の学生です。|Mereka mahasiswa universitas yang sama.
+561|クラスの皆が来ました。|Semua teman sekelas datang.
+562|この店は若い人に人気があります。|Toko ini populer di kalangan anak muda.
+563|週末は公園でデートしました。|Akhir pekan saya berkencan di taman.
+564|二人は三年前から付き合っています。|Mereka berdua berpacaran sejak tiga tahun lalu.
+565|時々、父の買い物に付き合います。|Kadang-kadang saya menemani ayah berbelanja.
+566|犬を病院へ連れて行きました。|Saya membawa anjing ke rumah sakit hewan.
+567|パーティーに友達を連れて来てもいいですか。|Boleh saya mengajak teman ke pesta?
+568|姉は来週、見合いします。|Minggu depan kakak perempuan saya mengikuti pertemuan perjodohan.
+569|二人は先月、婚約しました。|Mereka berdua bertunangan bulan lalu.
+570|兄は大学の友達と結婚しました。|Kakak laki-laki saya menikah dengan teman kuliahnya.
+571|着いたら、すぐに知らせてください。|Kalau sudah sampai, segera kabari saya.

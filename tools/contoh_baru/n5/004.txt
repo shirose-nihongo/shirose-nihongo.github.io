@@ -1,0 +1,140 @@
+361|玄関でお客さんを迎えます。|Saya menyambut tamu di pintu depan.
+362|子供を病院へ連れていきます。|Saya membawa anak ke rumah sakit.
+363|友達がかわいい犬を連れて来ました。|Teman membawa anjing yang lucu ke sini.
+364|どんな動物が好きですか。|Anda suka hewan apa?
+365|日曜日に動物園へ行きました。|Hari Minggu saya pergi ke kebun binatang.
+366|パンダはささを食べます。|Panda memakan daun bambu.
+367|象はとても大きい動物です。|Gajah hewan yang sangat besar.
+368|牧場で馬に乗りました。|Saya menunggang kuda di peternakan.
+369|来週、町でお祭りがあります。|Minggu depan ada festival di kota.
+370|京都で古いお寺を見ました。|Saya melihat kuil Buddha tua di Kyoto.
+371|お正月に神社へ行きます。|Saya pergi ke kuil Shinto saat Tahun Baru.
+372|夏に北海道を旅行するつもりです。|Saya berencana berlibur ke Hokkaido musim panas ini.
+373|パーティーの料理を準備します。|Saya menyiapkan makanan untuk pesta.
+374|レストランの席を予約しました。|Saya sudah memesan tempat di restoran.
+375|このホテルは駅から近いです。|Hotel ini dekat dari stasiun.
+376|今夜は友達のうちに泊まります。|Malam ini saya menginap di rumah teman.
+377|ロビーで待っていてください。|Silakan menunggu di lobi.
+378|旅行のお土産を買いました。|Saya membeli oleh-oleh perjalanan.
+379|この店はサービスがいいです。|Pelayanan toko ini bagus.
+380|夏休みに日本の家でホームステイをしました。|Saat libur musim panas saya homestay di rumah keluarga Jepang.
+381|私[わたし]の町は静かです。|Kota saya tenang.
+382|静岡県はお茶で有名です。|Prefektur Shizuoka terkenal dengan tehnya.
+383|東京は人が多いです。|Tokyo banyak penduduknya.
+384|成田から飛行機に乗ります。|Saya naik pesawat dari Narita.
+385|上野で絵の展覧会を見ました。|Saya melihat pameran lukisan di Ueno.
+386|浅草には大きいお寺があります。|Di Asakusa ada kuil besar.
+387|新宿で電車を乗りかえます。|Saya ganti kereta di Shinjuku.
+388|秋葉原でカメラを買いました。|Saya membeli kamera di Akihabara.
+389|渋谷で友達と待ち合わせます。|Saya janjian bertemu teman di Shibuya.
+390|銀座には高い店が多いです。|Di Ginza banyak toko mahal.
+391|羽田空港は東京にあります。|Bandara Haneda ada di Tokyo.
+392|横浜の港を散歩しました。|Saya berjalan-jalan di pelabuhan Yokohama.
+393|鎌倉で大仏を見ました。|Saya melihat patung Buddha besar di Kamakura.
+394|北海道の冬は雪が多いです。|Musim dingin di Hokkaido banyak salju.
+395|札幌のラーメンはおいしいです。|Ramen Sapporo enak.
+396|仙台まで新幹線で行きました。|Saya pergi ke Sendai naik Shinkansen.
+397|日光は紅葉がきれいです。|Daun musim gugur di Nikko indah.
+398|いつか富士山に登りたいです。|Suatu hari saya ingin mendaki Gunung Fuji.
+399|金沢には有名なにわがあります。|Di Kanazawa ada taman yang terkenal.
+400|名古屋で一泊しました。|Saya menginap semalam di Nagoya.
+401|春の京都は人がたくさんいます。|Kyoto di musim semi penuh orang.
+402|奈良の公園にはしかがいます。|Di taman Nara ada rusa.
+403|大阪の人はよく話します。|Orang Osaka banyak bicara.
+404|神戸は海と山に近い町です。|Kobe kota yang dekat laut dan gunung.
+405|広島へ平和について学びに行きます。|Saya pergi ke Hiroshima untuk belajar tentang perdamaian.
+406|福岡は食べ物がおいしいです。|Makanan di Fukuoka enak.
+407|長崎には古い教会があります。|Di Nagasaki ada gereja tua.
+408|沖縄の海はきれいです。|Laut Okinawa indah.
+409|朝は公園が静かです。|Pagi hari taman sepi.
+410|昼はそばを食べました。|Siang tadi saya makan soba.
+411|夜になると星が見えます。|Saat malam, bintang terlihat.
+412|毎朝、コーヒーを飲みます。|Setiap pagi saya minum kopi.
+413|毎晩、家族に電話します。|Setiap malam saya menelepon keluarga.
+414|今朝は何も食べませんでした。|Pagi ini saya tidak makan apa-apa.
+415|今晩、いっしょに食事しませんか。|Maukah makan bersama malam ini?
+416|日曜日は九時に起きます。|Hari Minggu saya bangun pukul sembilan.
+417|赤ちゃんはよく寝ます。|Bayi banyak tidur.
+418|夜はテレビを見ます。|Malam hari saya menonton televisi.
+419|朝のニュースを聞きました。|Saya mendengar berita pagi.
+420|車の中でラジオを聞きます。|Saya mendengarkan radio di mobil.
+421|テレビをつけてください。|Tolong nyalakan televisi.
+422|姉は起きるのが早いです。|Kakak perempuan saya bangunnya pagi.
+423|今年は春が来るのが早いですね。|Tahun ini musim semi datang lebih cepat, ya.
+424|バスが遅いですね。|Busnya lama, ya.
+425|鏡を見て、かみをなおします。|Saya merapikan rambut sambil melihat cermin.
+426|つめたい水で顔をあらいます。|Saya membasuh muka dengan air dingin.
+427|食事の前に手を洗います。|Saya mencuci tangan sebelum makan.
+428|ねる前にお風呂に入ります。|Saya mandi berendam sebelum tidur.
+429|どうぞ、中に入ってください。|Silakan masuk ke dalam.
+430|うちに帰ってすぐシャワーをつかいました。|Sesampai di rumah saya langsung mandi pancuran.
+431|毎朝、シャワーを浴びます。|Setiap pagi saya mandi.
+432|歯がいたいです。|Gigi saya sakit.
+433|ごはんの後で歯を磨きます。|Saya menyikat gigi setelah makan.
+434|昼ごはんにうどんを食べます。|Saya makan udon untuk makan siang.
+435|好きな食べ物は何ですか。|Apa makanan kesukaan Anda?
+436|朝ご飯はパンとたまごです。|Sarapannya roti dan telur.
+437|昼ご飯は会社の食堂で食べます。|Saya makan siang di kantin kantor.
+438|晩ご飯の後、宿題をします。|Setelah makan malam saya mengerjakan PR.
+439|週末は沢山ねました。|Akhir pekan saya banyak tidur.
+440|スーパーは十時まで開いています。|Supermarket buka sampai pukul sepuluh.
+441|弟は肉が大好きです。|Adik laki-laki saya sangat suka daging.
+442|この牛肉はやわらかいです。|Daging sapi ini empuk.
+443|豚肉を食べない人もいます。|Ada juga orang yang tidak makan daging babi.
+444|鶏肉のスープを作ります。|Saya membuat sup ayam.
+445|夕食に魚を焼きました。|Saya membakar ikan untuk makan malam.
+446|朝、卵を二つ食べました。|Pagi tadi saya makan dua butir telur.
+447|もっと野菜を食べてください。|Makanlah sayur lebih banyak.
+448|果物の中で何が一番好きですか。|Buah apa yang paling Anda sukai?
+449|朝はバナナを一本食べます。|Pagi hari saya makan satu pisang.
+450|母が林檎をむいてくれました。|Ibu mengupaskan apel untuk saya.
+451|紅茶に檸檬を入れます。|Saya memasukkan lemon ke teh.
+452|冬はこたつで蜜柑を食べます。|Di musim dingin kami makan jeruk di kotatsu.
+453|このパン屋のパンはやわらかいです。|Roti toko ini lembut.
+454|お茶といっしょに菓子を出しました。|Saya menyajikan kue bersama teh.
+455|子供はチョコレートが好きです。|Anak-anak suka cokelat.
+456|寝る前に温かい牛乳を飲みます。|Saya minum susu hangat sebelum tidur.
+457|飲み物は何がいいですか。|Mau minum apa?
+458|水を一杯ください。|Minta segelas air.
+459|湯がわいたら、お茶を入れます。|Kalau air sudah mendidih, saya menyeduh teh.
+460|川の水は夏でも冷たいです。|Air sungai dingin bahkan di musim panas.
+461|私[わたし]は温かいお茶がいいです。|Saya lebih memilih teh hangat.
+462|コーヒーにさとうを入れます。|Saya memasukkan gula ke kopi.
+463|紅茶にミルクを入れてください。|Tolong tambahkan susu ke tehnya.
+464|自動販売機で水を買いました。|Saya membeli air di mesin penjual otomatis.
+465|毎朝、牛乳を一杯飲みます。|Setiap pagi saya minum segelas susu.
+466|オレンジのジュースをください。|Minta jus jeruk.
+467|食事の後で珈琲はいかがですか。|Bagaimana kalau minum kopi setelah makan?
+468|午後は紅茶を飲みます。|Sore hari saya minum teh hitam.
+469|お茶をどうぞ。|Silakan tehnya.
+470|父は酒をあまり飲みません。|Ayah tidak begitu banyak minum sake.
+471|暑い日はビールがおいしいです。|Di hari panas bir terasa enak.
+472|この肉には赤いワインが合います。|Anggur merah cocok dengan daging ini.
+473|きれいなカップを買いました。|Saya membeli cangkir yang cantik.
+474|コップに水を入れます。|Saya menuang air ke gelas.
+475|姉は料理が上手です。|Kakak perempuan saya pandai memasak.
+476|御飯をもう一杯ください。|Minta semangkuk nasi lagi.
+477|昼はサンドイッチにします。|Siang ini saya makan sandwich saja.
+478|遠足にお握りを持って行きます。|Saya membawa onigiri ke acara jalan-jalan sekolah.
+479|毎朝、弁当を作ります。|Setiap pagi saya membuat bekal makan siang.
+480|駅の前で拉麺を食べました。|Saya makan ramen di depan stasiun.
+481|今晩はパスタを作りましょう。|Malam ini ayo kita membuat pasta.
+482|寒い日は熱い饂飩が食べたいです。|Di hari dingin saya ingin makan udon panas.
+483|年の終わりに蕎麦を食べます。|Kami makan soba di akhir tahun.
+484|えびの天麩羅はおいしいです。|Tempura udang enak.
+485|家族で鋤焼きを食べました。|Kami sekeluarga makan sukiyaki.
+486|新しい魚の刺身はおいしいです。|Sashimi dari ikan segar enak.
+487|食堂で咖哩ライスを注文しました。|Saya memesan nasi kari di kantin.
+488|この店の牛丼は安いです。|Gyudon di toko ini murah.
+489|日本で寿司を食べてみたいです。|Saya ingin mencoba makan sushi di Jepang.
+490|たんじょうびにケーキを食べました。|Saya makan kue pada hari ulang tahun.
+491|アイスクリームがとけてしまいました。|Es krimnya keburu meleleh.
+492|そこのしょうゆを取ってください。|Tolong ambilkan kecap di situ.
+493|このコーヒーには砂糖が入っていません。|Kopi ini tidak pakai gula.
+494|スープに塩を少し入れます。|Saya menambahkan sedikit garam ke sup.
+495|刺身に醤油をつけて食べます。|Sashimi dimakan dengan dicocol kecap asin.
+496|ベトナムの料理にはニョクマムをよく使います。|Masakan Vietnam sering memakai saus ikan.
+497|タイのやきめしにナンプラーを入れます。|Saya memasukkan saus ikan ke nasi goreng Thailand.
+498|晩ご飯は何[なに]を食べますか。|Makan malam mau makan apa?
+499|何[なに]か飲みたいです。|Saya ingin minum sesuatu.
+500|週末に家族と食事する予定です。|Akhir pekan saya berencana makan bersama keluarga.

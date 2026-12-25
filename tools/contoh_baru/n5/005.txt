@@ -1,0 +1,126 @@
+501|ここは花火で有名な町です。|Ini kota yang terkenal dengan kembang apinya.
+502|くつをぬいで部屋に入ります。|Saya melepas sepatu lalu masuk ke ruangan.
+503|駅の近くのレストランで会いましょう。|Ayo bertemu di restoran dekat stasiun.
+504|学生は食堂で昼ご飯を食べます。|Mahasiswa makan siang di kantin.
+505|今日の定食は魚です。|Menu set hari ini ikan.
+506|喫茶店で本を読みました。|Saya membaca buku di kafe.
+507|公園でお弁当を食べます。|Saya makan bekal di taman.
+508|日本では箸でご飯を食べます。|Di Jepang orang makan nasi dengan sumpit.
+509|スプーンでスープを飲みます。|Saya menyantap sup dengan sendok.
+510|フォークでケーキを食べます。|Saya makan kue dengan garpu.
+511|ナイフで果物を切ります。|Saya memotong buah dengan pisau.
+512|いらっしゃいませ。何名様ですか。|Selamat datang. Untuk berapa orang?
+513|コーヒーを二つ注文しました。|Saya memesan dua kopi.
+514|お会計をお願いします。|Tolong tagihannya.
+515|他にほしい物はありますか。|Ada lagi yang Anda inginkan?
+516|お金は別々にはらいます。|Kami membayar sendiri-sendiri.
+517|新しい仕事はどうですか。|Bagaimana pekerjaan barunya?
+518|このいちごはとても甘いです。|Stroberi ini sangat manis.
+519|このカレーは辛すぎます。|Kari ini terlalu pedas.
+520|母が作ったスープは美味しいです。|Sup buatan ibu enak.
+521|宿題は全部終わりました。|PR saya sudah selesai semua.
+522|この服は自分で作りました。|Baju ini saya buat sendiri.
+523|お腹が空いたから、何か食べましょう。|Saya lapar, ayo makan sesuatu.
+524|走ったので、喉が渇きました。|Karena habis berlari, saya haus.
+525|寝る前に水を一杯[いっぱい]飲みます。|Saya minum segelas air sebelum tidur.
+526|お茶をもう少し如何ですか。|Bagaimana kalau tambah teh sedikit lagi?
+527|コーヒーをもう一杯[いっぱい]ください。|Minta secangkir kopi lagi.
+528|この店の料理は結構おいしいです。|Masakan toko ini lumayan enak.
+529|みんなでビールで乾杯しました。|Kami semua bersulang dengan bir.
+530|手を合わせて、「いただきます」と言います。|Kami menangkupkan tangan dan mengucapkan "itadakimasu".
+531|おいしかったです。ごちそうさまでした。|Enak sekali. Terima kasih atas hidangannya.
+532|私[わたし]の趣味は写真です。|Hobi saya fotografi.
+533|雨の日はうちにいます。|Pada hari hujan saya di rumah.
+534|きのうのパーティーは楽しかったです。|Pesta kemarin menyenangkan.
+535|私[わたし]は音楽が好きです。|Saya suka musik.
+536|弟はにんじんが嫌いです。|Adik laki-laki saya tidak suka wortel.
+537|テレビは余り見ません。|Saya tidak begitu sering menonton televisi.
+538|お手洗いは何方ですか。|Toiletnya di sebelah mana?
+539|赤と青と、どっちが好き？|Merah dan biru, kamu lebih suka yang mana?
+540|友達は絵が上手です。|Teman saya pandai menggambar.
+541|弟は字を書くのが下手です。|Adik laki-laki saya tidak pandai menulis huruf dengan rapi.
+542|私[わたし]の日本語は未だ未だです。|Bahasa Jepang saya masih jauh dari mahir.
+543|週に一回、ピアノを習います。|Saya les piano seminggu sekali.
+544|祖母は生け花の先生です。|Nenek saya guru ikebana.
+545|茶道を体験しました。|Saya mencoba upacara minum teh.
+546|この料理は簡単に作れます。|Masakan ini bisa dibuat dengan mudah.
+547|この本は易しい日本語で書いてあります。|Buku ini ditulis dalam bahasa Jepang yang mudah.
+548|漢字は難しいですが、おもしろいです。|Kanji itu sulit, tetapi menarik.
+549|友達に旅行の写真を見せました。|Saya memperlihatkan foto liburan kepada teman.
+550|ここで写真を撮ってもいいですか。|Boleh saya memotret di sini?
+551|旅行にカメラを持って行きます。|Saya membawa kamera saat berwisata.
+552|かべに海の絵があります。|Di dinding ada lukisan laut.
+553|娘はよく動物の絵を描きます。|Putri saya sering menggambar hewan.
+554|美術館は月曜日が休みです。|Museum seni tutup pada hari Senin.
+555|静かな音楽を聞きながら寝ます。|Saya tidur sambil mendengarkan musik yang tenang.
+556|仕事の後、空オケに行きました。|Sepulang kerja saya pergi karaoke.
+557|一緒に帰りませんか。|Mau pulang bersama?
+558|皆で部屋をそうじしました。|Kami membersihkan ruangan bersama-sama.
+559|この歌を知っていますか。|Apakah Anda tahu lagu ini?
+560|彼は大きい声で歌います。|Dia bernyanyi dengan suara keras.
+561|来月、コンサートに行きます。|Bulan depan saya pergi ke konser.
+562|肉も魚も何方も好きです。|Daging maupun ikan, saya suka dua-duanya.
+563|夜はジャズを聞きます。|Malam hari saya mendengarkan jazz.
+564|姉は韓国のポップスが好きです。|Kakak perempuan saya suka musik pop Korea.
+565|兄はロックのバンドをやっています。|Kakak laki-laki saya punya kegiatan band rock.
+566|子供のときからピアノを習っています。|Saya belajar piano sejak kecil.
+567|友達がギターをひいてくれました。|Teman memainkan gitar untuk saya.
+568|彼はギターを上手に弾きます。|Dia pandai memainkan gitar.
+569|週末に友達と映画を見ました。|Akhir pekan saya menonton film dengan teman.
+570|映画館の前で待っています。|Saya menunggu di depan bioskop.
+571|試合は二時に始まります。|Pertandingan mulai pukul dua.
+572|仕事は六時に終わります。|Pekerjaan selesai pukul enam.
+573|弟は漫画ばかり読んでいます。|Adik laki-laki saya baca komik terus.
+574|日本のアニメは人気があります。|Anime Jepang populer.
+575|夜おそくまでゲームをしました。|Saya bermain game sampai larut malam.
+576|パソコンに新しいソフトを入れました。|Saya memasang perangkat lunak baru di komputer.
+577|この漫画はとても面白いです。|Komik ini sangat seru.
+578|毎朝、ジョギングをしています。|Setiap pagi saya jogging.
+579|冬休みにスキーをしました。|Saya bermain ski saat libur musim dingin.
+580|学校でダンスを習いました。|Saya belajar menari di sekolah.
+581|夏は海で泳ぎます。|Saat musim panas saya berenang di laut.
+582|窓から海が見えます。|Laut terlihat dari jendela.
+583|暑いから、プールに行きましょう。|Panas, ayo ke kolam renang.
+584|川で子供たちが遊んでいます。|Anak-anak bermain di sungai.
+585|父の趣味は釣りです。|Hobi ayah saya memancing.
+586|週末に友達と山に登ります。|Akhir pekan saya mendaki gunung dengan teman.
+587|この町は山にかこまれています。|Kota ini dikelilingi pegunungan.
+588|明日はテニスの試合があります。|Besok ada pertandingan tenis.
+589|私[わたし]たちのチームが勝ちました。|Tim kami menang.
+590|一点の差で負けました。|Kami kalah selisih satu poin.
+591|さあ、始めましょう。|Nah, ayo kita mulai.
+592|今日は風が強いです。|Hari ini anginnya kencang.
+593|私[わたし]は体が弱いです。|Badan saya lemah.
+594|放課後、サッカーをします。|Sepulang sekolah saya bermain sepak bola.
+595|父とテレビで野球を見ます。|Saya menonton bisbol di televisi bersama ayah.
+596|日本で相撲を見たいです。|Saya ingin menonton sumo di Jepang.
+597|高校で柔道を習いました。|Saya belajar judo di SMA.
+598|毎週土曜日にテニスをします。|Saya bermain tenis setiap Sabtu.
+599|部長はゴルフが好きです。|Kepala departemen suka golf.
+600|明日の天気はどうですか。|Bagaimana cuaca besok?
+601|それはいい考えですね。|Itu ide yang bagus.
+602|田中さんはとてもいい人です。|Pak Tanaka orang yang sangat baik.
+603|今日は気分が悪いです。|Hari ini saya merasa tidak enak badan.
+604|うそをつくのは悪いことです。|Berbohong itu perbuatan buruk.
+605|良いお天気ですね。散歩しませんか。|Cuacanya bagus, ya. Mau jalan-jalan?
+606|午後から雨になりました。|Mulai siang turun hujan.
+607|朝起きると、雪がつもっていました。|Saat bangun pagi, salju sudah menumpuk.
+608|きのうは雨がたくさん降りました。|Kemarin hujan turun lebat.
+609|今年の夏はとても暑いです。|Musim panas tahun ini sangat panas.
+610|朝は涼しくて気持ちがいいです。|Pagi hari sejuk dan nyaman.
+611|寒いので、窓をしめてください。|Dingin, tolong tutup jendelanya.
+612|この部屋は暖かいです。|Ruangan ini hangat.
+613|日曜日の公園は人が多いです。|Taman pada hari Minggu ramai orang.
+614|この町は車が少ないです。|Di kota ini mobilnya sedikit.
+615|この映画はおもしろいと思います。|Menurut saya film ini menarik.
+616|明日は多分晴れるでしょう。|Besok mungkin akan cerah.
+617|あなたなら屹度できます。|Kalau kamu, pasti bisa.
+618|雨だから、傘を持って行きなさい。|Hujan, bawalah payung.
+619|明日はお弁当を持って来てください。|Besok harap bawa bekal makan siang.
+620|パーティーに飲み物を持っていきます。|Saya akan membawa minuman ke pesta.
+621|この番組は毎週見ています。|Saya menonton acara ini setiap minggu.
+622|何時国へ帰りますか。|Kapan Anda pulang ke negara asal?
+623|去年、日本語の勉強を始めました。|Saya mulai belajar bahasa Jepang tahun lalu.
+624|今年は旅行に行きたいです。|Tahun ini saya ingin berwisata.
+625|来年、妹は高校生になります。|Tahun depan adik perempuan saya menjadi siswi SMA.
+626|どの季節が一番好きですか。|Musim apa yang paling Anda sukai?

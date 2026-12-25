@@ -1,0 +1,153 @@
+762|庭に大きな木があります。|Ada pohon besar di halaman.
+763|娘が小さな声で歌っています。|Putri saya bernyanyi dengan suara kecil.
+764|冷蔵庫から変な音がします。|Ada suara aneh dari kulkas.
+765|駅まで行く十分な時間があります。|Ada cukup waktu untuk pergi ke stasiun.
+766|山の朝の景色は美しいです。|Pemandangan pagi di gunung indah.
+767|汚い手で顔を触らないでください。|Jangan sentuh wajah dengan tangan kotor.
+768|彼女は歌が本当に上手いです。|Dia benar-benar pandai menyanyi.
+769|焼きたてのパンは柔らかいです。|Roti yang baru dipanggang itu empuk.
+770|このいすは硬くて、お尻が痛くなります。|Kursi ini keras sampai pantat saya sakit.
+771|もっと詳しい地図がありますか。|Apakah ada peta yang lebih rinci?
+772|母は玉ねぎを細かく切りました。|Ibu mencincang bawang bombai halus-halus.
+773|夜の森は怖いです。|Hutan di malam hari menakutkan.
+774|昨日の台風は凄い風でした。|Topan kemarin anginnya luar biasa.
+775|素晴らしい演奏に感動しました。|Saya terharu mendengar permainan musik yang luar biasa.
+776|正しい答えを一つ選んでください。|Pilih satu jawaban yang benar.
+777|友達にそんな酷いことを言ってはいけません。|Tidak boleh berkata sekejam itu kepada teman.
+778|この木は太くて、手が回りません。|Pohon ini begitu besar sampai tidak bisa dipeluk.
+779|細い道を通って学校へ行きます。|Saya ke sekolah lewat jalan sempit.
+780|辞典はとても厚いです。|Kamus itu sangat tebal.
+781|浅い皿にスープを入れました。|Saya menuang sup ke piring ceper.
+782|深い海には不思議な魚がいます。|Di laut dalam ada ikan-ikan aneh.
+783|昼ご飯の後はいつも眠いです。|Sehabis makan siang saya selalu mengantuk.
+784|珍しい鳥を見ました。|Saya melihat burung langka.
+785|日本に来る外国人が増えています。|Orang asing yang datang ke Jepang bertambah.
+786|来年から授業の時間を増やします。|Mulai tahun depan jam pelajaran ditambah.
+787|この村の子供は減っています。|Anak-anak di desa ini berkurang.
+788|健康のために塩を減らしましょう。|Kurangi garam demi kesehatan.
+789|兄と私[わたし]は性格が全然違います。|Sifat saya dan kakak sama sekali berbeda.
+790|部屋のカーテンの色を変えました。|Saya mengganti warna tirai kamar.
+791|町の様子はすっかり変わりました。|Keadaan kota sudah berubah total.
+792|ここから海が見えます。|Laut terlihat dari sini.
+793|隣の部屋から笑う声が聞こえます。|Terdengar suara tawa dari kamar sebelah.
+794|前の席が空いています。|Kursi depan kosong.
+795|今日の天気予報は外れました。|Ramalan cuaca hari ini meleset.
+796|ひもが切れて、荷物が落ちました。|Talinya putus dan barangnya jatuh.
+797|叔父は新聞社で働いています。|Paman saya bekerja di perusahaan surat kabar.
+798|テレビ局を見学しました。|Saya berkunjung melihat-lihat stasiun televisi.
+799|子供のための番組が始まりました。|Acara untuk anak-anak sudah mulai.
+800|朝はネットニュースを読みます。|Pagi hari saya membaca berita daring.
+801|旅行の情報をインターネットで集めます。|Saya mengumpulkan informasi wisata di internet.
+802|大事なデータは別に保存してください。|Simpan data penting secara terpisah.
+803|キーワードを入力して検索します。|Masukkan kata kunci lalu cari.
+804|今夜、試合をテレビで放送します。|Malam ini pertandingannya disiarkan di televisi.
+805|先生に、私[わたし]が休むことを伝えてください。|Tolong sampaikan kepada Sensei bahwa saya tidak masuk.
+806|近くの家で火事がありました。|Ada kebakaran di rumah dekat sini.
+807|大きい地震はいつ起こるか分かりません。|Tidak ada yang tahu kapan gempa besar akan terjadi.
+808|科学者が新しい星を発見しました。|Ilmuwan menemukan bintang baru.
+809|なくした鍵が見付かりました。|Kunci yang hilang sudah ditemukan.
+810|いい部屋を見付けました。|Saya menemukan kamar yang bagus.
+811|会議で調査の結果を発表しました。|Saya mempresentasikan hasil survei di rapat.
+812|結婚式でスピーチすることになりました。|Saya diminta berpidato di pesta pernikahan.
+813|雨の日が一週間も続いています。|Hari-hari hujan sudah berlangsung seminggu.
+814|これからも日本語の勉強を続けます。|Saya akan terus melanjutkan belajar bahasa Jepang.
+815|また会おうと約束しました。|Kami berjanji akan bertemu lagi.
+816|彼はいつも約束を守ります。|Dia selalu menepati janji.
+817|約束を破って、友達を怒らせました。|Saya mengingkari janji dan membuat teman marah.
+818|走れば、まだ電車に間に合います。|Kalau lari, masih keburu naik kereta.
+819|事故でバスが遅れています。|Bus terlambat karena ada kecelakaan.
+820|熱が出たので、予約をキャンセルしました。|Karena demam, saya membatalkan reservasi.
+821|彼が怒っている訳が分かりません。|Saya tidak tahu alasan dia marah.
+822|友達を花見に誘いました。|Saya mengajak teman melihat bunga sakura.
+823|遅れる時は、必ず連絡してください。|Kalau akan terlambat, pastikan memberi kabar.
+824|さっき、お母さんから電話がありましたよ。|Tadi ada telepon dari ibumu, lho.
+825|久しぶりに家族と食事しました。|Setelah sekian lama, saya makan bersama keluarga.
+826|地域の掃除に参加しました。|Saya ikut bersih-bersih lingkungan.
+827|都合のいい日を教えてください。|Beri tahu saya hari yang Anda bisa.
+828|夏休みの予定はもう決まりましたか。|Apakah rencana libur musim panasmu sudah pasti?
+829|結婚の相手はどんな人ですか。|Calon pasangan Anda orangnya seperti apa?
+830|日本人と話す機会が増えました。|Kesempatan berbicara dengan orang Jepang jadi bertambah.
+831|合格の知らせを聞いて、嬉しかったです。|Saya senang mendengar kabar kelulusan.
+832|おもしろい話を聞いて、みんなが笑いました。|Semua tertawa mendengar cerita lucu.
+833|家族が元気なら、それが幸せです。|Asalkan keluarga sehat, itulah kebahagiaan.
+834|あなたに会えて、私[わたし]は幸せな人間です。|Saya orang yang beruntung bisa bertemu Anda.
+835|週末は楽な服で過ごします。|Akhir pekan saya memakai baju yang nyaman.
+836|母の声を聞くと安心します。|Saya merasa tenang kalau mendengar suara ibu.
+837|無事に着いたと聞いて、安心しました。|Saya lega mendengar kamu tiba dengan selamat.
+838|私[わたし]は友達の言葉を信じます。|Saya percaya pada kata-kata teman.
+839|試験の成功を祈っています。|Saya berdoa semoga ujianmu sukses.
+840|悲しい映画を見て、泣きました。|Saya menangis setelah menonton film sedih.
+841|友達が帰って、部屋が寂しくなりました。|Kamar jadi terasa sepi setelah teman pulang.
+842|転んだ子供が泣いています。|Anak yang jatuh itu sedang menangis.
+843|うれしくて涙が出ました。|Saya sampai meneteskan air mata karena bahagia.
+844|一人で旅行する娘が心配です。|Saya khawatir pada putri saya yang bepergian sendirian.
+845|試験の結果が心配で、眠れません。|Saya cemas soal hasil ujian sampai tidak bisa tidur.
+846|今日の映画は詰まらなかったです。|Film hari ini membosankan.
+847|試合が中止になって、がっかりしました。|Saya kecewa karena pertandingannya dibatalkan.
+848|最後まで夢を諦めないでください。|Jangan menyerah pada cita-citamu sampai akhir.
+849|面接の前はとても緊張しました。|Saya sangat gugup sebelum wawancara.
+850|みんなの前で転んで、恥ずかしかったです。|Saya malu karena jatuh di depan semua orang.
+851|急に大きい音がして、吃驚しました。|Saya kaget karena tiba-tiba ada suara keras.
+852|値段の高さに驚きました。|Saya terkejut melihat mahalnya harga.
+853|父は私[わたし]が遅く帰ると怒ります。|Ayah marah kalau saya pulang larut.
+854|今朝はとてもいい気分です。|Pagi ini suasana hati saya sangat baik.
+855|気分が悪いので、少し休ませてください。|Saya merasa tidak enak badan, izinkan saya istirahat sebentar.
+856|彼は心の温かい人です。|Dia orang yang berhati hangat.
+857|仕事のストレスで眠れません。|Saya tidak bisa tidur karena stres pekerjaan.
+858|日本に来たばかりの時、ホームシックになりました。|Waktu baru datang ke Jepang, saya rindu rumah.
+859|明日は必ず宿題を持って来てください。|Besok pastikan membawa PR.
+860|次は屹度うまくいきますよ。|Lain kali pasti berhasil, kok.
+861|もう大人なんだから、しっかりしなさい。|Kamu sudah dewasa, bersikaplah yang benar.
+862|使った道具はきちんと片付けます。|Alat yang sudah dipakai saya bereskan dengan rapi.
+863|人に会ったら、ちゃんとするようにしています。|Kalau bertemu orang, saya berusaha bersikap dengan pantas.
+864|この秘密は絶対に話しません。|Rahasia ini sama sekali tidak akan saya ceritakan.
+865|是非、私[わたし]の国にも来てください。|Datanglah juga ke negara saya.
+866|出来るだけ早く返事します。|Saya akan membalas secepat mungkin.
+867|行くかどうか、はっきりしてください。|Tolong pastikan, kamu pergi atau tidak.
+868|子供が随分大きくなりましたね。|Anaknya sudah tumbuh besar sekali, ya.
+869|駅はここからかなり遠いです。|Stasiun cukup jauh dari sini.
+870|熱が下がって、大分楽になりました。|Demamnya turun dan saya jauh lebih nyaman.
+871|もっとゆっくり歩いてください。|Tolong berjalan lebih pelan lagi.
+872|仕事は大体終わりました。|Pekerjaannya kira-kira sudah selesai.
+873|朝ご飯は大抵パンです。|Sarapan saya biasanya roti.
+874|偶に一人で映画を見ます。|Sesekali saya menonton film sendirian.
+875|今日のテストは全然できませんでした。|Tes hari ini sama sekali tidak bisa saya kerjakan.
+876|この恩は決して忘れません。|Budi baik ini tidak akan pernah saya lupakan.
+877|薬を飲んでも、ちっともよくなりません。|Sudah minum obat pun tidak membaik sama sekali.
+878|昼ご飯はまだ食べていません。|Saya belum makan siang.
+879|外はまだ明るいです。|Di luar masih terang.
+880|宿題は殆ど終わりました。|PR-nya hampir selesai semua.
+881|仕事が中々見つかりません。|Pekerjaan tidak kunjung saya dapatkan.
+882|急に雨が降り出しました。|Tiba-tiba hujan turun.
+883|ここで暫く待っていてください。|Tunggulah di sini sebentar.
+884|昨日はずっと寝ていました。|Kemarin saya tidur seharian.
+885|こちらの方がずっと安いです。|Yang ini jauh lebih murah.
+886|電気をつけたそのまま寝てしまいました。|Saya ketiduran dengan lampu masih menyala begitu saja.
+887|そろそろ帰らなければなりません。|Sudah waktunya saya pulang.
+888|到頭、雨が降り出しました。|Akhirnya hujan turun juga.
+889|三時間歩いて、やっと着きました。|Setelah berjalan tiga jam, akhirnya sampai juga.
+890|会議は確か三時からです。|Kalau tidak salah, rapatnya mulai pukul tiga.
+891|どうも体の調子がよくありません。|Entah kenapa badan saya kurang enak.
+892|例えば、すしや天ぷらが好きです。|Misalnya, saya suka sushi dan tempura.
+893|本人に直接聞いてください。|Tanyakan langsung kepada orangnya.
+894|今年の冬は特に寒いです。|Musim dingin tahun ini terutama dingin.
+895|日本語がどんどん上手になっていますね。|Bahasa Jepangmu makin lama makin mahir, ya.
+896|なるほど、そういう意味ですか。|Oh begitu, itu maksudnya.
+897|初めて雪を見た時は感動しました。|Saya terharu saat pertama kali melihat salju.
+898|はじめに、自分の名前を言ってください。|Pertama-tama, sebutkan nama Anda.
+899|もし時間があったら、手伝ってください。|Kalau ada waktu, tolong bantu saya.
+900|勿論、私[わたし]も行きます。|Tentu saja saya juga pergi.
+901|やはり彼は来ませんでした。|Seperti dugaan, dia tidak datang.
+902|実は、来月引っ越します。|Sebenarnya, bulan depan saya pindah.
+903|コーヒーをもう一杯如何ですか。|Bagaimana kalau secangkir kopi lagi?
+904|彼は一生懸命働いています。|Dia bekerja sekuat tenaga.
+905|祭りには大勢の人が来ます。|Banyak orang datang ke festival.
+906|明日は早いです。だから、もう寝ます。|Besok harus pagi. Makanya saya tidur sekarang.
+907|バスが来ませんでした。それで遅刻しました。|Busnya tidak datang. Karena itu saya terlambat.
+908|電話またはメールで連絡してください。|Hubungi lewat telepon atau email.
+909|この部屋は広いです。それに静かです。|Kamar ini luas. Selain itu tenang.
+910|彼は親切で、その上おもしろい人です。|Dia ramah, terlebih lagi orangnya lucu.
+911|窓を開けました。すると、鳥が入ってきました。|Saya membuka jendela. Lalu seekor burung masuk.
+912|何度も練習しました。けれども、失敗しました。|Saya sudah berkali-kali berlatih. Namun tetap gagal.
+913|雨ですか。それなら、うちで遊びましょう。|Hujan, ya? Kalau begitu, ayo main di rumah.
+914|ところで、お母さんはお元気ですか。|Ngomong-ngomong, apakah ibumu sehat?
