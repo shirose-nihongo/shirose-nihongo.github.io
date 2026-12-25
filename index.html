@@ -7493,7 +7493,7 @@ function hideOrphanBanner(){
 }
 function showOrphanBannerIfNeeded(){
   const status = FB.getLastSiswaDocStatus ? FB.getLastSiswaDocStatus() : null;
-  if (status === "ok" || status == null){ hideOrphanBanner(); return; }
+  if (status === "ok" || status == null || !(FB.userIsGuru && FB.userIsGuru())){ hideOrphanBanner(); return; }
   const b = _ensureOrphanBannerEl();
   const guruMode = FB.userIsGuru && FB.userIsGuru();
   // Guru email menang: untuk dia, orphan bisa diselesaikan dengan tombol reparasi.
