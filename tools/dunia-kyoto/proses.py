@@ -1,31 +1,41 @@
 """Hasil render -> aset game: gambar peta (garis tinta tipis), potongan benda depan (occ), dan kisi tabrakan.
-python proses.py <folder-render> <akar-repo>"""
+python proses.py <folder-render> <akar-repo> [nama peta...]   (tanpa nama = semua peta dibuat ulang)"""
 import json
+import multiprocessing
 import os
+import re
 import sys
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 
-src, repo = sys.argv[1:3]
+src, repo, *hanya = sys.argv[1:]
 PULAU = ("kebersihan", "kaigo", "makanan", "restoran", "pertanian", "konstruksi", "akomodasi", "peternakan", "perikanan", "mobil", "industri", "kayu", "angkutan", "hutan", "linen", "kereta", "perkapalan", "logistik", "daurulang", "penerbangan")
-PETA = {"sendagi": "kerajaan", "ueno": "ueno", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
+DALAM = ("aula", *("kelas-" + n for n in ("n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana")))   # bagian dalam sekolah
+PETA = {"sendagi": "kerajaan", "ueno": "ueno", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{n: n for n in DALAM}, **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
 GW, GH = 200, 112
 out = os.path.join(repo, "assets/dunia/kyoto")
-os.makedirs(out, exist_ok=True)
-for f in os.listdir(out):   # folder ini seluruhnya hasil generate
-    if f.endswith(".webp"):
-        os.remove(os.path.join(out, f))
 EMPAT = {m + j: m + j for m in ("semi", "panas", "gugur", "dingin") for j in ("", "-malam")}
-VARIAN = {"sendagi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan")}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
+VARIAN = {"sendagi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan", *DALAM)}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
 kota = os.path.join(repo, "assets/dunia/sendagi")   # tempat bervarian: satu gambar per suasana + satu set topeng benda depan
-os.makedirs(kota, exist_ok=True)
-for f in os.listdir(kota):
-    if f.endswith(".webp"):
-        os.remove(os.path.join(kota, f))
+js = os.path.join(repo, "js/dunia-kyoto.js")
+assert set(hanya) <= set(PETA), set(hanya) - set(PETA)
+kerja = {n: s for n, s in PETA.items() if not hanya or n in hanya}
+for d in (out, kota):   # kedua folder ini seluruhnya hasil generate
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        if f.endswith(".webp") and (not hanya or any(re.fullmatch(re.escape(s) + r"(-(\d+|siang|malam|(semi|panas|gugur|dingin)(-malam)?))?\.webp", f) for s in kerja.values())):
+            os.remove(os.path.join(d, f))
 grid, occ = {}, {}
-for nama, scene in PETA.items():
+if hanya:   # peta lain tetap memakai hasil sebelumnya
+    with open(js) as f:
+        lama = f.read()
+    grid, occ = (json.loads(re.search(p, lama, re.M)[1]) for p in (r"^const KISI = (.*);$", r"^export const DEPAN = (.*);$"))
+
+
+def olah(nama):
+    scene = kerja[nama]
     baca = lambda j: np.asarray(Image.open(os.path.join(src, f"{nama}-{j}.png")).convert("RGB"))
     ident, bermusim = baca("id")[..., 0].astype(int), nama in VARIAN
     with open(os.path.join(src, nama + ".json")) as f:
@@ -65,7 +75,6 @@ for nama, scene in PETA.items():
         a = (nd.gaussian_filter(nd.binary_dilation(m[y0:y1, x0:x1]).astype(float), .6) * 255).astype("u1")
         Image.fromarray(np.dstack([gambar[y0:y1, x0:x1].astype("u1"), a])).save(os.path.join(kota if bermusim else out, f"{scene}-{len(daftar)}.webp"), quality=80, method=6)
         daftar.append([round(float(v), 2) for v in (x0 / W * 100, y0 / H * 100, (x1 - x0) / W * 100, (y1 - y0) / H * 100, y)])
-    occ[scene] = daftar
     # kisi tabrakan: siluet bangunan & air memblokir; benda depan mengikuti tanah terdekat, lalu alasnya diblokir
     blok = np.isin(k, ["solid", "air"])
     ikut = np.isin(k, ["occ", "hias"])
@@ -77,7 +86,11 @@ for nama, scene in PETA.items():
     for kl, x, y, jari in grup:
         if kl != "occ" or not jari:
             continue
-        if isinstance(jari, dict) and "kotak" in jari:   # perabot: alas persegi di belakang garis depannya
+        if isinstance(jari, dict) and "poli" in jari:   # perabot dalam ruangan: alas dalam perspektif
+            topeng = Image.new("L", (W, H), 0)
+            ImageDraw.Draw(topeng).polygon([(a / 100 * W, b / 100 * H) for a, b in jari["poli"]], fill=1)
+            alas |= np.asarray(topeng) > 0
+        elif isinstance(jari, dict) and "kotak" in jari:   # perabot: alas persegi di belakang garis depannya
             alas |= (np.abs(px - x) < jari["kotak"][0] / 2) & (py < y + .4) & (py > y - jari["kotak"][1])
         elif isinstance(jari, dict):   # gerbang/torii: lorong di antara tiang terbuka
             tx, ty = [t[0] for t in jari["tiang"]], [t[1] for t in jari["tiang"]]
@@ -89,12 +102,20 @@ for nama, scene in PETA.items():
             alas |= ((px - x) / jari[0]) ** 2 + ((py - y + jari[1] * .5) / jari[1]) ** 2 < 1
     blok |= alas
     kecil = np.asarray(Image.fromarray((blok * 255).astype("u1")).resize((GW, GH), Image.BOX)) > 110
-    if nama in ("ueno", "sudou", "sekolah", "halaman", "kamar", "konbini", "klinik", "kafe"):   # tutup kantong yang tak tersambung (belakang kasir, luar dinding)
+    if nama in ("ueno", "sudou", "sekolah", "halaman", "kamar", "konbini", "klinik", "kafe", *DALAM):   # tutup kantong yang tak tersambung (belakang kasir, luar dinding)
         bagian, _ = nd.label(~kecil)
         kecil = bagian != np.bincount(bagian.ravel())[1:].argmax() + 1
-    grid[scene] = "".join("1" if v else "0" for v in kecil.ravel())
-    print(scene, len(daftar), "potongan, terblokir", round(kecil.mean() * 100), "%")
-with open(os.path.join(repo, "js/dunia-kyoto.js"), "w") as f:
+    print(scene, len(daftar), "potongan, terblokir", round(kecil.mean() * 100), "%", flush=True)
+    return scene, "".join("1" if v else "0" for v in kecil.ravel()), daftar
+
+
+with multiprocessing.get_context("fork").Pool(int(os.environ.get("PEKERJA", 3))) as kolam:
+    for scene, kisi, daftar in kolam.imap_unordered(olah, kerja, 1):
+        grid[scene] = kisi
+        occ.pop(scene, None)
+        if daftar:
+            occ[scene] = daftar
+with open(js, "w") as f:
     f.write("/* Dibuat otomatis oleh tools/dunia-kyoto/proses.py dari model Blender. JANGAN diedit manual.\n"
             " * KISI: 1 = terhalang. DEPAN: benda yang digambar di atas karakter di belakangnya [x, y, lebar, tinggi, dasar] dalam persen. */\n")
     f.write(f"const W = {GW}, H = {GH};\nconst KISI = {json.dumps(grid)};\n")

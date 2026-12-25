@@ -9,6 +9,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import benda as b
 import rakit as r
+import kelas
+import pelabuhan as teluk
 import pulau
 import ruang
 from rakit import G, Tanah, kain, rng
@@ -185,69 +187,10 @@ def pasar():
         b.bambu(x, 97 if x > 75 else 71.5, 4, .42)
 
 
-WARNA_KAPAL = ["#d8372c", "#a51d2d", "#ee6f22", "#f0902a", "#ecc62e", "#f3d62c", "#7fb92f", "#2f8f45", "#1e6b4a", "#3fae92",
-               "#35b9bd", "#66a9de", "#2c5bb8", "#2b3f92", "#7a3fae", "#b445b4", "#ec7fae", "#d8372c", "#2f6fc0", "#e0b52a"]
-
-
-def pelabuhan():
-    t = Tanah("ubin")
-    t.poli("air", [(-5, -5), (105, -5), (105, 59.2), (60, 59.2), (56, 57.6), (44, 57.6), (40, 59.2), (-5, 59.2)])
-    t.poli("batu", [(45.4, 56), (54.6, 56), (54.6, 104), (45.4, 104)])
-    t.poli("kerikil", [(-3, 80), (9, 80), (15, 104), (-3, 104)]), t.poli("kerikil", [(91, 80), (103, 80), (103, 104), (85, 104)])
-    t.bangun()
-    # dermaga lurus: garis tengah y=48 seperti KAPAL di dunia.js
-    g = G(50, 52.2, kelas="lantai")
-    p = 8.6 * .9 / r.SIN
-    for i in range(230):
-        g.kotak("papan", -86 + i * .75, p / 2, .55, .68, p, .35)
-    for yy in (0, p):
-        g.kotak("kayutua", 0, yy, .2, 175, .5, .75)
-        for i in range(34):
-            g.tiang("kayu", -82.5 + i * 5, yy, -2.6, .42, 4.6 if yy == 0 else 4)
-    g.selesai()
-    for x, w in ((17, 11.5), (50, 11.5), (83, 11.5)):   # titian ke daratan
-        b.jembatan(x, 61.2, w, 12.4, .5, merah=x == 50)
-    for i in range(19):   # jeti di antara kapal
-        x = (50 + i * 65.5 + 32.7) / 13.44
-        if i % 2 == 0:
-            g = G(x, 43.6, kelas="hias")
-            for j in range(9):
-                g.kotak("papan", 0, j * .8 + .4, .45, 1.9, .72, .28)
-            for a in (-1, 1):
-                g.tiang("kayu", a, 7.2, -2, .26, 3.8)
-            g.selesai()
-    for i, w in enumerate(WARNA_KAPAL):
-        b.kapal((50 + i * 65.5) / 13.44, 41.8, w, garis=i >= 17, yaw=rng.uniform(-4, 4))
-    # laut: pulau-pulau kecil & torii laut
-    for x, y, s in ((8, 8, 3.4), (91, 9, 3.8), (29, 6, 2.2), (72, 5, 2)):
-        g = G(x, y, kelas="hias", z=-1)
-        g.gumpal("tanahgelap", 0, 0, 0, 2.7 * s, .28, .16, 12), g.gumpal("rumput", 0, .3, .6, 2.4 * s, .42, .14, 12)
-        g.selesai()
-        for _ in range(int(s * 1.6)):
-            b.matsu(x + rng.uniform(-1, 1) * s * .75, y + rng.uniform(-.6, .6) * s * .7 - 1.4, .62)
-    b.torii(50, 17, 1.35), b.batu(42, 18, 1.1), b.batu(58.5, 13.5, .9)
-    for x, y, w in ((20, 16, "#fff6e6"), (80, 17, "#fff6e6"), (62.5, 8, "#e9dcc0")):
-        b.kapal(x, y, w, s=.62, yaw=60 if x < 50 else -70)
-    # gudang kura, kios, barang
-    b.kura(5, 77, 16, 11, papan="蔵"), b.kura(95, 77, 16, 11, papan="港")
-    b.kios(15.5, 72, "#e08a2a", "ikan", s=.9), b.kios(84.5, 72, "#2c5aa0", "ikan", s=.9)
-    b.kios(8, 90, "#2f7d5b", "gerabah", s=.9), b.kios(92, 90, "#c8402f", "kain", s=.9)
-    for x, y, s, j in ((23.5, 65.5, 1, 0), (28, 65, .9, 2), (73, 65, 1, 1), (77.5, 66, .9, 0), (24, 93, .9, 2), (29.5, 93, .9, 0), (71, 93, .9, 1), (76, 93, .9, 2)):
-        b.peti(x, y, s, j)
-    b.gerobak(20, 82), b.gerobak(79, 83)
-    for x, y in ((43.6, 62), (56.4, 62), (37, 91), (63, 91), (43.6, 76), (56.4, 76)):
-        b.lentera(x, y, 1)
-    b.tembok(-2, 99, 43.2, 99), b.tembok(56.8, 99, 102, 99)
-    b.gerbang(50, 97, 13.5, 8, H=4.8, papan="港", d=5)
-    for x, y in ((15, 97.6), (85, 97.6), (2.5, 97.5), (97.5, 97.5), (33.5, 97.8), (66.5, 97.8)):
-        b.pohon(x, y, "sakura", .95)
-    b.payung(33, 78), b.payung(67, 78), b.nobori(13, 86, "#2c5aa0", "魚"), b.nobori(86, 86, "#c8402f", "船")
-
-
 if __name__ == "__main__":
     keluar, nama = os.path.abspath(sys.argv[1]), sys.argv[2]
     r.siap()
-    {"kota": kota, "pasar": pasar, "pelabuhan": pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
+    {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
     assert len(r.GRUP) < 255, "terlalu banyak benda untuk id 8-bit"
     with open(os.path.join(keluar, nama + (r.MUSIM and "-" + r.MUSIM) + ".json"), "w") as f:
         json.dump(r.GRUP, f)

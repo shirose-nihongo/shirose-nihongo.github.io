@@ -444,9 +444,10 @@ def sudou():
     """Taman Sudo dua tingkat: lapangan bermain di dataran atas, tebing batu + air terjun + tangga, kolam dan kuil merah di bawah"""
     global SKALA
     SKALA = 2.0
+    rakit.KAMERA = rakit.RENDAH
     bahan_kota()
     H, TX, TW, LX, LW = 9., 83, 12., 9.5, 11.   # tinggi tebing, letak & lebar tangga, letak & lebar tanjakan
-    pita = H * rakit.COS / .9   # tebing tegak setinggi H menempati sekian persen gambar
+    pita = rakit.persen((0, 0, 0))[1] - rakit.persen((0, 0, H))[1]   # tebing tegak setinggi H menempati sekian persen gambar
     tepi = lambda x: 30 + 2 * math.sin(x / 100 * 6.28 + .6)
     rakit.TINGGI = lambda x, y: H * min(1, max(0, (tepi(x) + pita - y) / pita))
     t = Tanah("rumput")
@@ -777,6 +778,7 @@ def ueno():
     """Taman Ueno + Kolam Shinobazu: teratai, perahu angsa, balai Benten di pulau, patung, warung, halte bus"""
     global SKALA
     SKALA = 1.7
+    rakit.KAMERA = rakit.RENDAH
     bahan_kota()
     t = Tanah("rumput")
     t.elips("air", 36, 46, 36, 23)

@@ -29,12 +29,31 @@ def tinggi(x, y):
     return TINGGI(x, y) if TINGGI else 0
 
 
-def dunia(x, y):
+RENDAH = (33, 330)   # kamera lurus dari depan yang rendah: ruangan, Ueno, Sudou, pelabuhan
+KAMERA = None      # dalam ruangan: (sudut turun kamera dalam derajat, jarak); lurus dari depan, lebih rendah, dengan perspektif. None = kamera peta biasa
+
+
+def _kamera():
+    e, jarak = math.radians(KAMERA[0]), KAMERA[1]
+    return math.sin(e), math.cos(e), jarak
+
+
+def dunia(x, y, z=None):
+    """persen gambar -> titik di tanah (atau di bidang setinggi z)"""
+    if KAMERA:
+        s, c, D = _kamera()
+        cx, cy = (x - 50) * 1.6, (50 - y) * .9
+        t = ((tinggi(x, y) if z is None else z) - D * s) / (cy * c - D * s)   # sinar dari kamera lewat bidang layar yang memuat titik 0,0,0
+        return t * cx, -D * c + t * (cy * s + D * c)
     return (x - 50) * 1.6, ((50 - y) * .9 - tinggi(x, y) * COS) / SIN
 
 
 def persen(v):
     """titik dunia -> persen gambar"""
+    if KAMERA:
+        s, c, D = _kamera()
+        k = D / (D + v[1] * c - v[2] * s)
+        return v[0] * k / 1.6 + 50, 50 - (v[1] * s + v[2] * c) * k / .9
     return v[0] / 1.6 + 50, 50 - (v[1] * SIN + v[2] * COS) / .9
 
 
@@ -61,6 +80,9 @@ GRADASI = {
     "gugur": ((1.32, 1.08, (1, .96, 1.04), (1.05, 1, .93), .05), (2.1, 1.08, (1, .96, 1.08), (1.06, 1, .93), .24)),
     "dingin": ((1.14, 1.12, (.95, .95, 1.13), (1.03, 1, .97), .04), (1.9, 1.08, (.94, .99, 1.12), (1.04, 1, .95), .22)),
 }
+BULAT = 0   # lebar sudut tumpul (satuan benda); dipakai di dalam ruangan
+LUAR = False   # benda di luar dinding: bayangannya hanya jatuh di luar, tidak menggelapkan ruangan
+KOTAK_RUANG = None   # (4 sudut, tinggi) ruangan dalam satuan dunia
 ID_BERSAMA = None   # diisi nomor grup: benda berikutnya ikut grup itu (batas 255 id)
 LAMPU = []   # (x, y, z dunia, daya, warna): hanya menyala pada render malam
 
@@ -214,7 +236,7 @@ class G:
     def __init__(s, x, y, yaw=0, skala=1, kelas="solid", jari=None, z=0):
         X, Y = dunia(x, y)
         s.M = Matrix.Translation((X, Y, z + tinggi(x, y))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Scale(skala, 4)
-        s.isi = {}
+        s.isi, s.tanpa_bayangan = {}, False
         if not ID_BERSAMA:
             GRUP.append([kelas, x, y, jari or []])
         s.id = ID_BERSAMA or len(GRUP)
@@ -371,6 +393,12 @@ class G:
             o = bpy.data.objects.new(m, me)
             o.matrix_world = s.M
             o.color = (s.id / 255, 0, 0, 1)
+            if BULAT and not m.startswith("daun"):
+                me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+                t = o.modifiers.new("tumpul", "BEVEL")
+                t.width, t.segments, t.limit_method, t.angle_limit, t.harden_normals = BULAT, 2, "ANGLE", math.radians(50), True
+            o.visible_shadow = not s.tanpa_bayangan
+            o["luar"] = LUAR
             bpy.context.collection.objects.link(o)
         return s
 
@@ -442,6 +470,9 @@ class Tanah:
     def bangun(s, tumbuh=9000):
         Y, X = np.mgrid[0:RH, 0:RW]
         wx, wy = X / RW * 160, Y / RH * 90 / SIN
+        if KAMERA:   # pola ubin mengikuti perspektif
+            wx, wy = dunia(X / RW * 100, Y / RH * 100, 0)
+            wx, wy = wx + 500, 500 - wy
         n1, n2, n3 = s.derau(22, 1), .5 + (s.derau(9, 2, 2) - .5) * .35, np.full((RH, RW), .5)   # corak besar dan lembut saja, tanpa bintik halus
         C = lambda h: np.array(lin(h)[:3])
         mix = lambda a, b, t: a + (b - a) * t[..., None]
@@ -507,7 +538,8 @@ class Tanah:
         dalam = np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(3 * RW / 2016)), float)[py, px] / 255 if "air" in s.m else air[py, px]   # lereng tepi air tetap landai supaya garis pantainya tidak bergerigi
         z = -1.9 * dalam + (.22 * (n1[py, px] - .5) if s.dasar == "rumput" else 0)
         naik = np.vectorize(tinggi, otypes=[float])(gx, gy)
-        v = np.stack([(gx - 50) * 1.6, ((50 - gy) * .9 - naik * COS) / SIN, z + naik], -1).reshape(-1, 3)
+        X_, Y_ = dunia(gx, gy, naik) if KAMERA else ((gx - 50) * 1.6, ((50 - gy) * .9 - naik * COS) / SIN)
+        v = np.stack([X_, Y_, z + naik], -1).reshape(-1, 3)
         i = np.arange(nx * ny).reshape(ny, nx)
         q = np.stack([i[1:, :-1], i[1:, 1:], i[:-1, 1:], i[:-1, :-1]], -1).reshape(-1, 4)
         me = bpy.data.meshes.new("tanah")
@@ -640,6 +672,120 @@ def _penimpa(sumber):
     return m
 
 
+KAYU = ("lantaikayu", "kayumuda", "kayutua", "kayu", "papan", "anyam", "batang")
+KILAP = {"nasi": .4, "putih": .4, "biru": .42, "tomat": .38, "jingga": .4, "kuningcat": .4, "hijautoko": .42, "magenta": .4, "fuji": .45, "sakura": .45, "karet": .5, "ubinputih": .16, "ubinabu": .18, "ubinhangat": .18, "gerabah": .55, "jeruk": .4}
+
+
+def bahan_nyata():
+    """dalam ruangan: serat kayu, kain berjahit, plastik/keramik mengilap, logam, layar menyala"""
+    for nama, m in _mats.items():
+        nt = m.node_tree
+        p = nt.nodes.get("Principled BSDF")
+        if not p:
+            continue
+        N, L = nt.nodes.new, nt.links.new
+        warna = p.inputs["Base Color"]
+        if nama.startswith(KAYU):
+            geo, mp, nz, rm, mx, bp = N("ShaderNodeNewGeometry"), N("ShaderNodeMapping"), N("ShaderNodeTexNoise"), N("ShaderNodeValToRGB"), N("ShaderNodeMixRGB"), N("ShaderNodeBump")
+            tambah = N("ShaderNodeVectorMath")
+            kali = N("ShaderNodeMath")
+            kali.operation, kali.inputs[1].default_value = "MULTIPLY", 60
+            L(geo.outputs["Random Per Island"], kali.inputs[0]), L(geo.outputs["Position"], tambah.inputs[0]), L(kali.outputs[0], tambah.inputs[1])   # tiap papan punya serat sendiri
+            mp.inputs["Scale"].default_value = (.09, 1.5, 1.5)
+            nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value, nz.inputs["Distortion"].default_value = 1.5, 5, 1.1
+            rm.color_ramp.elements[0].position, rm.color_ramp.elements[1].position = .36, .6
+            rm.color_ramp.elements[0].color, rm.color_ramp.elements[1].color = (.62, .5, .42, 1), (1, 1, 1, 1)
+            mx.blend_type, mx.inputs["Fac"].default_value = "MULTIPLY", .62
+            if warna.links:
+                L(warna.links[0].from_socket, mx.inputs[1])
+            else:
+                mx.inputs[1].default_value = warna.default_value
+            L(tambah.outputs[0], mp.inputs[0]), L(mp.outputs[0], nz.inputs["Vector"]), L(nz.outputs[0], rm.inputs[0]), L(rm.outputs[0], mx.inputs[2]), L(mx.outputs[0], warna)
+            bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = .12, .06
+            L(nz.outputs[0], bp.inputs["Height"]), L(bp.outputs[0], p.inputs["Normal"])
+            p.inputs["Roughness"].default_value = .36
+        elif nama.startswith("kain"):   # tenunan halus + jahitan kotak-kotak
+            geo, w1, w2, ad, bp = N("ShaderNodeNewGeometry"), N("ShaderNodeTexWave"), N("ShaderNodeTexWave"), N("ShaderNodeMath"), N("ShaderNodeBump")
+            for w, arah in ((w1, "X"), (w2, "Y")):
+                w.bands_direction, w.inputs["Scale"].default_value = arah, .16
+                L(geo.outputs["Position"], w.inputs["Vector"])
+            ad.operation = "MAXIMUM"
+            L(w1.outputs["Fac"], ad.inputs[0]), L(w2.outputs["Fac"], ad.inputs[1])
+            bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = .5, .22
+            L(ad.outputs[0], bp.inputs["Height"]), L(bp.outputs[0], p.inputs["Normal"])
+            p.inputs["Sheen Weight"].default_value = .35
+        elif nama in KILAP:
+            p.inputs["Roughness"].default_value = KILAP[nama]
+            p.inputs["Coat Weight"].default_value, p.inputs["Coat Roughness"].default_value = .25, .18
+        elif nama in ("logam", "emas", "besi"):
+            p.inputs["Metallic"].default_value, p.inputs["Roughness"].default_value = .85 if nama != "besi" else .5, .28
+        elif nama == "layar":
+            p.inputs["Emission Strength"].default_value = 1.7
+        elif nama.startswith("daun"):
+            p.inputs["Subsurface Weight"].default_value, p.inputs["Subsurface Radius"].default_value = .15, (.3, .5, .1)
+
+
+def cahaya_jendela(sun, sc):
+    """berkas matahari berbentuk jendela di lantai: surya kedua yang hanya dihalangi topeng berlubang"""
+    q = bpy.data.lights.new("berkas", "SUN")
+    q.energy, q.color, q.angle = sun.data.energy * 1.7, (1, .8, .54), .007
+    q = bpy.data.objects.new("berkas", q)
+    q.rotation_euler = sun.rotation_euler
+    sc.collection.objects.link(q)
+    arah = sun.rotation_euler.to_matrix() @ Vector((0, 0, 1))
+    z = 90
+    lubang = [(x + a * 5.4, y + b * 5.4) for x, y in ((-30, 2), (22, -10)) for a in range(3) for b in range(3)]
+    xs = sorted({-260, 260} | {round(v, 2) for x, _ in lubang for v in (x - 2.2, x + 2.2)})
+    ys = sorted({-260, 260} | {round(v, 2) for _, y in lubang for v in (y - 2.2, y + 2.2)})
+    v = [(x, y, 0) for y in ys for x in xs]
+    f = []
+    for j in range(len(ys) - 1):
+        for i in range(len(xs) - 1):
+            cx, cy = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
+            if not any(abs(cx - x) < 2.1 and abs(cy - y) < 2.1 for x, y in lubang):
+                f.append((j * len(xs) + i, j * len(xs) + i + 1, (j + 1) * len(xs) + i + 1, (j + 1) * len(xs) + i))
+    me = bpy.data.meshes.new("topeng")
+    me.from_pydata(v, [], f)
+    o = bpy.data.objects.new("topeng", me)
+    o.location, o.rotation_euler = arah * (z / arah.z), (0, 0, math.radians(-14))
+    o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
+    kol = bpy.data.collections.new("penghalang")
+    sc.collection.children.link(kol)
+    kol.objects.link(o)
+    q.light_linking.blocker_collection, q.light_linking.receiver_collection = kol, bpy.data.collections["dalam"]
+
+
+def pisah_cahaya(sun, sc):
+    """matahari dalam dan matahari luar: bayangan tetangga tidak masuk ruangan, tetapi tetap jatuh di jalan dan rumput"""
+    dalam, halang, luar, semua = (bpy.data.collections.new(n) for n in ("dalam", "halang", "luar", "semua"))
+    for b in list(sc.collection.all_objects):
+        if b.type not in ("MESH", "FONT"):
+            continue
+        di_luar = b.get("luar") or b.name == "tanah"
+        (luar if di_luar else dalam).objects.link(b)
+        if b.visible_shadow:
+            semua.objects.link(b)
+            if not di_luar:
+                halang.objects.link(b)
+    sudut, h = KOTAK_RUANG   # bayangan gedungnya sendiri
+    me = bpy.data.meshes.new("gedung")
+    me.from_pydata([(x, y, z) for z in (-3, h) for x, y in sudut], [], [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+    o = bpy.data.objects.new("gedung", me)
+    o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
+    sc.collection.objects.link(o)
+    semua.objects.link(o)
+    s2 = bpy.data.objects.new("surya-luar", sun.data.copy())
+    s2.data.angle, s2.rotation_euler = .03, sun.rotation_euler
+    if not MALAM:
+        s2.data.energy *= 1.35
+    sc.collection.objects.link(s2)
+    s2.light_linking.receiver_collection, s2.light_linking.blocker_collection = luar, semua
+    sun.light_linking.receiver_collection = dalam
+    for b in list(sc.collection.all_objects):
+        if b.type == "LIGHT" and b is not s2:
+            b.light_linking.blocker_collection = halang
+
+
 def render(folder, nama, sampel=64, skala=1.0, langit="#bcd7f2", surya=3.7):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -652,6 +798,10 @@ def render(folder, nama, sampel=64, skala=1.0, langit="#bcd7f2", surya=3.7):
     cam.data.type, cam.data.ortho_scale, cam.data.clip_end = "ORTHO", 160, 900
     cam.location = (0, -300 * COS, 300 * SIN)
     cam.rotation_euler = (math.pi / 2 - ELEV, 0, 0)
+    if KAMERA:
+        s, c, D = _kamera()
+        cam.data.type, cam.data.angle = "PERSP", 2 * math.atan(80 / D)
+        cam.location, cam.rotation_euler = (0, -D * c, D * s), (math.pi / 2 - math.radians(KAMERA[0]), 0, 0)
     sun = bpy.data.objects.new("surya", bpy.data.lights.new("surya", "SUN"))
     sun.data.energy, sun.data.angle, sun.data.color = surya, .12, (1, .93, .8)
     sun.rotation_euler = (math.radians(42), math.radians(-28), 0)
@@ -660,10 +810,20 @@ def render(folder, nama, sampel=64, skala=1.0, langit="#bcd7f2", surya=3.7):
     if MUSIM:
         langit, kuat, (sun.data.energy, sun.data.color, sun.data.angle, miring, arah) = SUASANA[MUSIM][MALAM]
         sun.rotation_euler = (math.radians(miring) * .8, math.radians(arah), 0)
+        if BULAT:   # dalam ruangan: matahari lembut, cahaya langit lebih rata
+            sun.data.angle, kuat = .1, kuat * (1.05 if MALAM else .95)
+            bahan_nyata()
         for m in _mats.values():   # siang (sore): jendela dan lampu menyala lembut; malam penuh
             e = m.node_tree.nodes.get("Principled BSDF")
             if e and not MALAM:
                 e.inputs["Emission Strength"].default_value *= .55
+    if BULAT and MUSIM and not MALAM:   # lampu ruangan hangat tetap menyala tipis di siang hari
+        for i, (x, y, z, daya, warna) in enumerate(LAMPU):
+            q = bpy.data.lights.new(f"lampu{i}", "POINT")
+            q.energy, q.color, q.shadow_soft_size = daya * .3, (1, .74, .46), 1.6
+            q = bpy.data.objects.new(q.name, q)
+            q.location = (x, y, z)
+            bpy.context.collection.objects.link(q)
     if MALAM:
         for m in _mats.values():
             e = m.node_tree.nodes.get("Principled BSDF")
@@ -679,6 +839,11 @@ def render(folder, nama, sampel=64, skala=1.0, langit="#bcd7f2", surya=3.7):
             bpy.context.collection.objects.link(q)
     for o in (cam, sun):
         bpy.context.collection.objects.link(o)
+    if BULAT and MUSIM:
+        pisah_cahaya(sun, sc)
+        if not MALAM:
+            sun.data.energy *= .72
+            cahaya_jendela(sun, sc)
     sc.camera = cam
     w = bpy.data.worlds.new("langit")
     w.use_nodes = True
