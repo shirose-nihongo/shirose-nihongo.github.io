@@ -10,6 +10,7 @@
  *            #kana-hafalan, #kana-tes, #kana-progres
  * Global   : window.KC  (dipakai onclick di HTML + index.html untuk Kanji)
  * ===================================================================== */
+import { salinTulis } from "./kanji-pindah.js?v=20261225a";
 import { loadGlyph, writableChars, createPlayer, WriteCanvas, scoreWriting, compareSvg, glyphSvg, loadKanaStrokes, labelFor } from "./writer.js";
 
 let FB = null;
@@ -67,6 +68,9 @@ export async function ensureProgress() {
     const pick = !local ? remote : !remote ? local : ((remote.u || 0) >= (local.u || 0) ? remote : local);
     P = Object.assign(DEF(), pick || {}); Pid = id;
     for (const k of ["hira", "kata", "kanji"]) P[k] = P[k] || {};
+    if (Object.keys(P.kanji.n1 || {}).length) {   // latihan tulis kanji yang pindah N1 -> N2
+      try { salinTulis(await (await fetch("./data/kanji-kata-n2.json?v=20261225a")).json(), P.kanji); } catch (e) { console.warn("kana: migrasi N2:", e.message || e); }
+    }
     P.flash = P.flash || []; P.tes = P.tes || []; P.baca = P.baca || {}; P.baca.hira = P.baca.hira || {}; P.baca.kata = P.baca.kata || {};
     return P;
   })();

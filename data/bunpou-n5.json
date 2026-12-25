@@ -1608,5 +1608,145 @@
   ],
   "contoh": "りさは 背[せ]が 高[たか]くてかわいいです。",
   "arti_contoh": "Risa tinggi dan cantik."
+ },
+ {
+  "pola": "ながら",
+  "kata": "ながら",
+  "kana": "ながら",
+  "arti": "Sambil ...",
+  "penjelasan": "ながら: dua kegiatan berlangsung bersamaan oleh pelaku yang sama; kegiatan utama di belakang.",
+  "rumus": [
+   "KK bentuk ます dicoret + ながら + KK",
+   "例[れい]: 音楽[おんがく]を 聞[き]きながら 勉強[べんきょう]する"
+  ],
+  "kk": [
+   "masu"
+  ],
+  "contoh": "私[わたし]は 晩[ばん]ご 飯[はん]を 食[た]べながら、 一番[いちばん]好[す]きな 番組[ばんぐみ]を 見[み]る。",
+  "arti_contoh": "Saya makan malam sambil menonton acara favorit saya."
+ },
+ {
+  "pola": "がほしい",
+  "kata": "がほしい",
+  "kana": "がほしい",
+  "arti": "Ingin (benda) ...",
+  "penjelasan": "がほしい menyatakan keinginan memiliki benda; hanya untuk orang pertama (orang ketiga: ほしがる). Untuk perbuatan dipakai たい.",
+  "rumus": [
+   "KB + が + ほしい",
+   "Negatif: ほしくない",
+   "Orang ketiga: KB + を + ほしがっている"
+  ],
+  "contoh": "誕生[たんじょう]日[び]にお 金[かね]がほしい。",
+  "arti_contoh": "Saya ingin uang pada hari ulang tahun."
+ },
+ {
+  "pola": "やすい",
+  "kata": "やすい",
+  "kana": "やすい",
+  "arti": "Mudah ...",
+  "penjelasan": "やすい: sesuatu mudah dilakukan atau mudah terjadi. Berperilaku seperti KSい.",
+  "rumus": [
+   "KK bentuk ます dicoret + やすい",
+   "Negatif: やすくない / lampau: やすかった",
+   "例[れい]: 書[か]きやすい ペン / 壊[こわ]れやすい"
+  ],
+  "kk": [
+   "masu"
+  ],
+  "contoh": "ケーキは 作[つく]りやすい。",
+  "arti_contoh": "Kue ini mudah dibuat."
+ },
+ {
+  "pola": "など",
+  "kata": "など",
+  "kana": "など",
+  "arti": "... dan lain-lain; semacam ...",
+  "penjelasan": "など menyebut contoh dari beberapa hal; dapat merendahkan, tergantung konteks. Lisan: なんか.",
+  "rumus": [
+   "KB1 + や + KB2 + など",
+   "KB + など + を / が (menyebut contoh)",
+   "Lisan: KB + なんか"
+  ],
+  "contoh": "イタリアやアメリカなどに 行[い]きたい。",
+  "arti_contoh": "Saya ingin pergi ke Italia dan Amerika, dan lain-lain."
+ },
+ {
+  "pola": "ごろ",
+  "kata": "ごろ",
+  "kana": "ごろ",
+  "arti": "Sekitar (waktu)",
+  "penjelasan": "ごろ: perkiraan titik waktu; jangka waktu memakai くらい / ぐらい.",
+  "rumus": [
+   "KB (waktu) + ごろ",
+   "例[れい]: 三[さん]時[じ]ごろ / 十[じゅう]月[がつ]ごろ"
+  ],
+  "contoh": "８ 時[じ]ごろに 帰[かえ]りました。",
+  "arti_contoh": "Saya pulang sekitar jam 8."
+ },
+ {
+  "pola": "はじめる",
+  "kata": "はじめる",
+  "kana": "はじめる",
+  "arti": "Mulai ...",
+  "penjelasan": "はじめる: awal sebuah kegiatan.",
+  "rumus": [
+   "KK bentuk ます dicoret + はじめる",
+   "Sopan: はじめます",
+   "Lawan: おわる / つづける"
+  ],
+  "kk": [
+   "masu"
+  ],
+  "contoh": "今朝[けさ]、 雪[ゆき]が 降[ふ]り 始[はじ]めた。",
+  "arti_contoh": "Tadi pagi, salju mulai turun."
+ },
+ {
+  "pola": "という",
+  "kata": "という",
+  "kana": "という",
+  "arti": "Yang bernama ...; yang disebut ...",
+  "penjelasan": "Memperkenalkan nama atau sebutan suatu benda, tempat, atau orang kepada lawan bicara.",
+  "rumus": [
+   "KB (nama) + という + KB (jenis)",
+   "Kalimat bentuk biasa + という + KB (isi: 噂[うわさ], 話[はなし], 事実[じじつ])"
+  ],
+  "contoh": "ポケモンというゲームを知[し]っていますか。",
+  "arti_contoh": "Apakah kamu tahu permainan yang bernama Pokémon?"
+ },
+ {
+  "pola": "なら",
+  "kata": "なら",
+  "kana": "なら",
+  "arti": "Kalau memang ... (kalau begitu)",
+  "penjelasan": "なら: menanggapi topik yang dibawa lawan bicara atau kondisi yang ditetapkan.",
+  "rumus": [
+   "KK / KSい bentuk biasa + なら",
+   "KB / KSな + なら",
+   "例[れい]: 行[い]くなら 早[はや]く 行[い]って"
+  ],
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ],
+  "contoh": "旅行[りょこう]に 行[い]くなら、おみやげを 買[か]ってきてください。",
+  "arti_contoh": "Jika pergi berwisata, tolong belikan oleh-oleh."
+ },
+ {
+  "pola": "そう",
+  "kata": "そう",
+  "kana": "そう",
+  "arti": "Kelihatannya akan ...",
+  "penjelasan": "そう: dugaan dari penampilan atau tanda yang terlihat langsung.",
+  "rumus": [
+   "KK bentuk ます dicoret + そう",
+   "KSい (buang い) + そう / KSな (batang) + そう",
+   "Khusus: いい → よさそう / ない → なさそう"
+  ],
+  "kk": [
+   "masu"
+  ],
+  "contoh": "雪[ゆき]が 降[お]りそうです。",
+  "arti_contoh": "Sepertinya salju akan turun."
  }
 ]

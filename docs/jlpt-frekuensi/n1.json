@@ -75,7 +75,7 @@
   {
    "kata": "すべて",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "する",
@@ -100,7 +100,7 @@
   {
    "kata": "ため",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "つく",
@@ -115,7 +115,7 @@
   {
    "kata": "とき",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ところ",
@@ -215,7 +215,7 @@
   {
    "kata": "ページ",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "上",
@@ -270,7 +270,7 @@
   {
    "kata": "全体",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "前",
@@ -295,7 +295,7 @@
   {
    "kata": "同じ",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "問題",
@@ -305,7 +305,7 @@
   {
    "kata": "場合",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "多い",
@@ -315,7 +315,7 @@
   {
    "kata": "対する",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "後",
@@ -345,12 +345,12 @@
   {
    "kata": "文",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "文章",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "新しい",
@@ -370,7 +370,7 @@
   {
    "kata": "求める",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "知る",
@@ -390,7 +390,7 @@
   {
    "kata": "筆者",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "考える",
@@ -425,7 +425,7 @@
   {
    "kata": "話",
    "paket": 29,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "読む",
@@ -485,7 +485,7 @@
   {
    "kata": "なさる",
    "paket": 28,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "まず",
@@ -530,7 +530,7 @@
   {
    "kata": "内容",
    "paket": 28,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "十分",
@@ -555,7 +555,7 @@
   {
    "kata": "感ずる",
    "paket": 28,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "日",
@@ -605,17 +605,17 @@
   {
    "kata": "結果",
    "paket": 28,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "能力",
    "paket": 28,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "自身",
    "paket": 28,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "言葉",
@@ -670,7 +670,7 @@
   {
    "kata": "人々",
    "paket": 27,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "以上",
@@ -750,17 +750,17 @@
   {
    "kata": "気",
    "paket": 27,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "気持ち",
    "paket": 27,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "理解",
    "paket": 27,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "目",
@@ -770,7 +770,7 @@
   {
    "kata": "知識",
    "paket": 27,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "続ける",
@@ -785,7 +785,7 @@
   {
    "kata": "考え",
    "paket": 27,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "説明",
@@ -830,7 +830,7 @@
   {
    "kata": "はず",
    "paket": 26,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "まだ",
@@ -860,7 +860,7 @@
   {
    "kata": "企業",
    "paket": 26,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "変える",
@@ -925,7 +925,7 @@
   {
    "kata": "番号",
    "paket": 26,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "研究",
@@ -940,7 +940,7 @@
   {
    "kata": "重要",
    "paket": 26,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "開発",
@@ -975,12 +975,12 @@
   {
    "kata": "それぞれ",
    "paket": 25,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "とらえる",
    "paket": 25,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "先",
@@ -990,7 +990,7 @@
   {
    "kata": "全く",
    "paket": 25,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "出る",
@@ -1005,12 +1005,12 @@
   {
    "kata": "合わせる",
    "paket": 25,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "商品",
    "paket": 25,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "場所",
@@ -1020,7 +1020,7 @@
   {
    "kata": "変化",
    "paket": 25,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "始める",
@@ -1040,7 +1040,7 @@
   {
    "kata": "自然",
    "paket": 25,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "間",
@@ -1055,7 +1055,7 @@
   {
    "kata": "あるいは",
    "paket": 24,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "いただく",
@@ -1090,7 +1090,7 @@
   {
    "kata": "中略",
    "paket": 24,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "他人",
@@ -1105,7 +1105,7 @@
   {
    "kata": "会",
    "paket": 24,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "伝える",
@@ -1145,7 +1145,7 @@
   {
    "kata": "影響",
    "paket": 24,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "彼",
@@ -1175,7 +1175,7 @@
   {
    "kata": "異なる",
    "paket": 24,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "確か",
@@ -1215,7 +1215,7 @@
   {
    "kata": "部分",
    "paket": 24,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "長い",
@@ -1300,7 +1300,7 @@
   {
    "kata": "個人",
    "paket": 23,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "働く",
@@ -1325,7 +1325,7 @@
   {
    "kata": "思い",
    "paket": 23,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "悪い",
@@ -1350,7 +1350,7 @@
   {
    "kata": "現代",
    "paket": 23,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "現在",
@@ -1365,7 +1365,7 @@
   {
    "kata": "社",
    "paket": 23,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "程度",
@@ -1380,7 +1380,7 @@
   {
    "kata": "身",
    "paket": 23,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "選手",
@@ -1415,7 +1415,7 @@
   {
    "kata": "まま",
    "paket": 22,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "みんな",
@@ -1465,7 +1465,7 @@
   {
    "kata": "活動",
    "paket": 22,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "生まれる",
@@ -1485,7 +1485,7 @@
   {
    "kata": "限り",
    "paket": 22,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "せんたく",
@@ -1495,7 +1495,7 @@
   {
    "kata": "とも",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "もと",
@@ -1525,7 +1525,7 @@
   {
    "kata": "分",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "呼ぶ",
@@ -1550,12 +1550,12 @@
   {
    "kata": "失う",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "希望",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "帰る",
@@ -1565,12 +1565,12 @@
   {
    "kata": "常",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "役割",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "待つ",
@@ -1625,7 +1625,7 @@
   {
    "kata": "状態",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "示す",
@@ -1645,7 +1645,7 @@
   {
    "kata": "解決",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "話す",
@@ -1675,7 +1675,7 @@
   {
    "kata": "違い",
    "paket": 21,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "面白い",
@@ -1710,7 +1710,7 @@
   {
    "kata": "イメージ",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "インターネット",
@@ -1725,12 +1725,12 @@
   {
    "kata": "ホーム",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "一部",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "不足",
@@ -1745,7 +1745,7 @@
   {
    "kata": "今回",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "側",
@@ -1770,7 +1770,7 @@
   {
    "kata": "対象",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "小説",
@@ -1795,7 +1795,7 @@
   {
    "kata": "感",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "料理",
@@ -1835,12 +1835,12 @@
   {
    "kata": "親",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "進める",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "避ける",
@@ -1850,7 +1850,7 @@
   {
    "kata": "関心",
    "paket": 20,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "願う",
@@ -1905,17 +1905,17 @@
   {
    "kata": "上司",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "互い",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "以前",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "写真",
@@ -1930,7 +1930,7 @@
   {
    "kata": "努力",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "取り組む",
@@ -1945,7 +1945,7 @@
   {
    "kata": "向ける",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "好き",
@@ -1970,7 +1970,7 @@
   {
    "kata": "審査",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "将来",
@@ -1980,7 +1980,7 @@
   {
    "kata": "当然",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "提出",
@@ -1990,7 +1990,7 @@
   {
    "kata": "歴史",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "比べる",
@@ -2025,22 +2025,22 @@
   {
    "kata": "立場",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "者",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "記憶",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "豊か",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "進む",
@@ -2055,12 +2055,12 @@
   {
    "kata": "関する",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "際",
    "paket": 19,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "食べる",
@@ -2085,7 +2085,7 @@
   {
    "kata": "つもり",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ほしい",
@@ -2105,7 +2105,7 @@
   {
    "kata": "他者",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "体験",
@@ -2155,12 +2155,12 @@
   {
    "kata": "地域",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "変更",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "大人",
@@ -2175,12 +2175,12 @@
   {
    "kata": "姿",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "定期",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "忘れる",
@@ -2190,22 +2190,22 @@
   {
    "kata": "批判",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "日常",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "条件",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "検査",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "楽しい",
@@ -2225,7 +2225,7 @@
   {
    "kata": "決定",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "済む",
@@ -2275,7 +2275,7 @@
   {
    "kata": "色",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "表現",
@@ -2295,7 +2295,7 @@
   {
    "kata": "診断",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "読解",
@@ -2315,7 +2315,7 @@
   {
    "kata": "踏まえる",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "たつ",
@@ -2370,7 +2370,7 @@
   {
    "kata": "動き",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "収蔵",
@@ -2425,32 +2425,32 @@
   {
    "kata": "応ずる",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "応募",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "想像",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "感動",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "態度",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "成長",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "扱う",
@@ -2460,7 +2460,7 @@
   {
    "kata": "担当",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "捜一",
@@ -2495,12 +2495,12 @@
   {
    "kata": "期間",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "未来",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "本質",
@@ -2520,7 +2520,7 @@
   {
    "kata": "消費",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "生ずる",
@@ -2535,7 +2535,7 @@
   {
    "kata": "経営",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "肥松",
@@ -2560,7 +2560,7 @@
   {
    "kata": "証明",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "認識",
@@ -2570,7 +2570,7 @@
   {
    "kata": "販売",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "起こる",
@@ -2580,12 +2580,12 @@
   {
    "kata": "通す",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "高める",
    "paket": 17,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "高校",
@@ -2615,7 +2615,7 @@
   {
    "kata": "こんな",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "すでに",
@@ -2630,7 +2630,7 @@
   {
    "kata": "作り出す",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "価格",
@@ -2650,7 +2650,7 @@
   {
    "kata": "印象",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "向上",
@@ -2675,7 +2675,7 @@
   {
    "kata": "数",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "新聞",
@@ -2750,7 +2750,7 @@
   {
    "kata": "管理",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "絶対",
@@ -2765,7 +2765,7 @@
   {
    "kata": "育てる",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "自己",
@@ -2805,7 +2805,7 @@
   {
    "kata": "責任",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "走る",
@@ -2815,12 +2815,12 @@
   {
    "kata": "趣旨",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "通ずる",
    "paket": 16,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "選択",
@@ -2870,17 +2870,17 @@
   {
    "kata": "不安",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "世の中",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "中心",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "乗る",
@@ -2890,7 +2890,7 @@
   {
    "kata": "予想",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "予約",
@@ -2905,7 +2905,7 @@
   {
    "kata": "代わり",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "会場",
@@ -2920,7 +2920,7 @@
   {
    "kata": "共有",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "創造",
@@ -2930,17 +2930,17 @@
   {
    "kata": "効果",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "募集",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "単純",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "反対",
@@ -2985,17 +2985,17 @@
   {
    "kata": "市",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "年齢",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "広がる",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "弱い",
@@ -3005,7 +3005,7 @@
   {
    "kata": "感情",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "把握",
@@ -3020,7 +3020,7 @@
   {
    "kata": "方向",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "日々",
@@ -3035,7 +3035,7 @@
   {
    "kata": "時期",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "来月",
@@ -3050,7 +3050,7 @@
   {
    "kata": "次第",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "比較",
@@ -3065,7 +3065,7 @@
   {
    "kata": "特定",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "申請",
@@ -3100,7 +3100,7 @@
   {
    "kata": "自信",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "花",
@@ -3110,7 +3110,7 @@
   {
    "kata": "視点",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "課題",
@@ -3120,7 +3120,7 @@
   {
    "kata": "超える",
    "paket": 15,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "過去",
@@ -3200,7 +3200,7 @@
   {
    "kata": "伝わる",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "作成",
@@ -3220,7 +3220,7 @@
   {
    "kata": "効率",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "古い",
@@ -3255,7 +3255,7 @@
   {
    "kata": "声",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "大事",
@@ -3290,17 +3290,17 @@
   {
    "kata": "当日",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "心理",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "意外",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "意欲",
@@ -3380,7 +3380,7 @@
   {
    "kata": "現実",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "申し込む",
@@ -3410,17 +3410,17 @@
   {
    "kata": "種",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "種類",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "窓口",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "紹介",
@@ -3440,12 +3440,12 @@
   {
    "kata": "繰り返す",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "自体",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "若い",
@@ -3460,12 +3460,12 @@
   {
    "kata": "語る",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "課",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "質",
@@ -3505,12 +3505,12 @@
   {
    "kata": "食品",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "魅力",
    "paket": 14,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ああ",
@@ -3525,17 +3525,17 @@
   {
    "kata": "および",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "すなわち",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "たとえ",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "なす",
@@ -3555,7 +3555,7 @@
   {
    "kata": "わが",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "イベント",
@@ -3565,12 +3565,12 @@
   {
    "kata": "レベル",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "一人一人",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "一生",
@@ -3585,7 +3585,7 @@
   {
    "kata": "事件",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "例",
@@ -3600,7 +3600,7 @@
   {
    "kata": "優れる",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "優勝",
@@ -3640,17 +3640,17 @@
   {
    "kata": "含める",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "問う",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "喜び",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "回",
@@ -3660,7 +3660,7 @@
   {
    "kata": "報告",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "場面",
@@ -3710,22 +3710,22 @@
   {
    "kata": "役立つ",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "思考",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "悩む",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "意義",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "成果",
@@ -3775,12 +3775,12 @@
   {
    "kata": "特徴",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "現れる",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "生物",
@@ -3790,7 +3790,7 @@
   {
    "kata": "申し上げる",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "留学",
@@ -3805,7 +3805,7 @@
   {
    "kata": "職場",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "自覚",
@@ -3820,7 +3820,7 @@
   {
    "kata": "表す",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "設定",
@@ -3835,7 +3835,7 @@
   {
    "kata": "試験",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "語",
@@ -3845,12 +3845,12 @@
   {
    "kata": "費用",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "資格",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "起きる",
@@ -3865,7 +3865,7 @@
   {
    "kata": "近年",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "途中",
@@ -3885,7 +3885,7 @@
   {
    "kata": "適切",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "部屋",
@@ -3895,12 +3895,12 @@
   {
    "kata": "非常",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "題",
    "paket": 13,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "食事",
@@ -3950,7 +3950,7 @@
   {
    "kata": "つれる",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "どんどん",
@@ -3975,12 +3975,12 @@
   {
    "kata": "ゆえ",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "コミュニケーション",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "レストラン",
@@ -4010,7 +4010,7 @@
   {
    "kata": "主人",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "事前",
@@ -4020,7 +4020,7 @@
   {
    "kata": "以降",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "似る",
@@ -4045,17 +4045,17 @@
   {
    "kata": "個性",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "優先",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "光",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "公園",
@@ -4085,12 +4085,12 @@
   {
    "kata": "協力",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "単に",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "同時",
@@ -4120,7 +4120,7 @@
   {
    "kata": "基づく",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "売り上げ",
@@ -4140,12 +4140,12 @@
   {
    "kata": "導入",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "広げる",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "張る",
@@ -4185,7 +4185,7 @@
   {
    "kata": "採用",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "提案",
@@ -4200,12 +4200,12 @@
   {
    "kata": "支払う",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "料金",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "普段",
@@ -4220,7 +4220,7 @@
   {
    "kata": "最大",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "服",
@@ -4240,7 +4240,7 @@
   {
    "kata": "流れ",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "海",
@@ -4250,12 +4250,12 @@
   {
    "kata": "深める",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "無視",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "珍しい",
@@ -4275,7 +4275,7 @@
   {
    "kata": "発展",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "発想",
@@ -4290,7 +4290,7 @@
   {
    "kata": "目指す",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "直接",
@@ -4300,7 +4300,7 @@
   {
    "kata": "研修",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "範囲",
@@ -4325,27 +4325,27 @@
   {
    "kata": "自動",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "芸術",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "表情",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "見いだす",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "記事",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "試合",
@@ -4355,7 +4355,7 @@
   {
    "kata": "詳細",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "車",
@@ -4390,12 +4390,12 @@
   {
    "kata": "集まる",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "集中",
    "paket": 12,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "離れる",
@@ -4425,7 +4425,7 @@
   {
    "kata": "うん",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "かく",
@@ -4465,7 +4465,7 @@
   {
    "kata": "ちる",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "なくす",
@@ -4500,12 +4500,12 @@
   {
    "kata": "インタビュー",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "カード",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "システム",
@@ -4515,7 +4515,7 @@
   {
    "kata": "トラブル",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ルール",
@@ -4535,7 +4535,7 @@
   {
    "kata": "一種",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "中身",
@@ -4575,7 +4575,7 @@
   {
    "kata": "個々",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "借りる",
@@ -4605,7 +4605,7 @@
   {
    "kata": "加える",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "反応",
@@ -4620,12 +4620,12 @@
   {
    "kata": "名",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "回復",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "国内",
@@ -4645,7 +4645,7 @@
   {
    "kata": "嫌う",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "安い",
@@ -4660,22 +4660,22 @@
   {
    "kata": "客観",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "家庭",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "容易",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "市民",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "年度",
@@ -4695,12 +4695,12 @@
   {
    "kata": "性格",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "手続き",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "抑える",
@@ -4720,7 +4720,7 @@
   {
    "kata": "支える",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "政治",
@@ -4740,17 +4740,17 @@
   {
    "kata": "最新",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "本人",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "業務",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "構成",
@@ -4760,17 +4760,17 @@
   {
    "kata": "機械",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "次々",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "正確",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "母",
@@ -4790,7 +4790,7 @@
   {
    "kata": "激しい",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "番組",
@@ -4810,7 +4810,7 @@
   {
    "kata": "精神",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "細かい",
@@ -4840,7 +4840,7 @@
   {
    "kata": "苦労",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "見つかる",
@@ -4850,7 +4850,7 @@
   {
    "kata": "記録",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "議論",
@@ -4870,7 +4870,7 @@
   {
    "kata": "近代",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "通用",
@@ -4895,7 +4895,7 @@
   {
    "kata": "間違い",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "電車",
@@ -4915,7 +4915,7 @@
   {
    "kata": "高まる",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ありがとう",
@@ -4940,7 +4940,7 @@
   {
    "kata": "おそらく",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "かつ",
@@ -4950,7 +4950,7 @@
   {
    "kata": "きっかけ",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "しく",
@@ -4960,12 +4960,12 @@
   {
    "kata": "しょく",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "たどる",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "つかむ",
@@ -5020,7 +5020,7 @@
   {
    "kata": "スポーツ",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ビル",
@@ -5030,12 +5030,12 @@
   {
    "kata": "リスク",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "一言",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "丁寧",
@@ -5045,17 +5045,17 @@
   {
    "kata": "下げる",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "不思議",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "中学",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "事務",
@@ -5065,7 +5065,7 @@
   {
    "kata": "人数",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "人物",
@@ -5075,7 +5075,7 @@
   {
    "kata": "人類",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "以内",
@@ -5085,7 +5085,7 @@
   {
    "kata": "仲間",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "位置",
@@ -5095,7 +5095,7 @@
   {
    "kata": "作家",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "保つ",
@@ -5105,7 +5105,7 @@
   {
    "kata": "保護",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "先日",
@@ -5115,12 +5115,12 @@
   {
    "kata": "全員",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "全国",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "共感",
@@ -5140,12 +5140,12 @@
   {
    "kata": "助ける",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "勧める",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "包む",
@@ -5165,37 +5165,37 @@
   {
    "kata": "受け付ける",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "味わう",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "哲学",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "地",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "増加",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "外部",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "多少",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "契約",
@@ -5235,22 +5235,22 @@
   {
    "kata": "当時",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "形成",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "役所",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "感覚",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "成績",
@@ -5260,7 +5260,7 @@
   {
    "kata": "戦略",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "抱える",
@@ -5280,7 +5280,7 @@
   {
    "kata": "政府",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "教師",
@@ -5300,17 +5300,17 @@
   {
    "kata": "日頃",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "暮らし",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "期",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "木",
@@ -5320,12 +5320,12 @@
   {
    "kata": "木材",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "根本",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "植物",
@@ -5360,17 +5360,17 @@
   {
    "kata": "物語",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "現場",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "生命",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "生徒",
@@ -5380,7 +5380,7 @@
   {
    "kata": "産業",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "用いる",
@@ -5390,7 +5390,7 @@
   {
    "kata": "発達",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "監督",
@@ -5400,7 +5400,7 @@
   {
    "kata": "積む",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "突然",
@@ -5430,7 +5430,7 @@
   {
    "kata": "職人",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "若者",
@@ -5450,17 +5450,17 @@
   {
    "kata": "観察",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "解明",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "触れる",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "評判",
@@ -5490,12 +5490,12 @@
   {
    "kata": "農業",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "込む",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "都市",
@@ -5510,17 +5510,17 @@
   {
    "kata": "間違う",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "限定",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "面倒",
    "paket": 10,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "音",
@@ -5540,7 +5540,7 @@
   {
    "kata": "かかわり",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "かる",
@@ -5550,7 +5550,7 @@
   {
    "kata": "がん",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "きわめて",
@@ -5560,12 +5560,12 @@
   {
    "kata": "くずれる",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ごく",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "さて",
@@ -5590,7 +5590,7 @@
   {
    "kata": "つながり",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "とれる",
@@ -5600,7 +5600,7 @@
   {
    "kata": "なるべく",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "はたして",
@@ -5615,7 +5615,7 @@
   {
    "kata": "まるで",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "みたい",
@@ -5635,7 +5635,7 @@
   {
    "kata": "ケース",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ゴミ",
@@ -5650,27 +5650,27 @@
   {
    "kata": "ズレ",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "テーマ",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "バランス",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ファン",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ミス",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "世間",
@@ -5695,12 +5695,12 @@
   {
    "kata": "事柄",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "事項",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "交通",
@@ -5715,7 +5715,7 @@
   {
    "kata": "以来",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "任せる",
@@ -5750,12 +5750,12 @@
   {
    "kata": "働き",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "像",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "優しい",
@@ -5780,12 +5780,12 @@
   {
    "kata": "労働",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "勝手",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "占める",
@@ -5805,7 +5805,7 @@
   {
    "kata": "口座",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "向く",
@@ -5820,7 +5820,7 @@
   {
    "kata": "団体",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "報道",
@@ -5840,7 +5840,7 @@
   {
    "kata": "多数",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "夢",
@@ -5860,7 +5860,7 @@
   {
    "kata": "展示",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "川",
@@ -5870,7 +5870,7 @@
   {
    "kata": "工事",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "工夫",
@@ -5890,7 +5890,7 @@
   {
    "kata": "広告",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "建物",
@@ -5900,7 +5900,7 @@
   {
    "kata": "引き出す",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "彼女",
@@ -5910,12 +5910,12 @@
   {
    "kata": "徐々",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "思い出",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "思い込む",
@@ -5970,7 +5970,7 @@
   {
    "kata": "最終",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "有効",
@@ -5980,12 +5980,12 @@
   {
    "kata": "朝日",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "栄養",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "根拠",
@@ -5995,7 +5995,7 @@
   {
    "kata": "案",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "毎年",
@@ -6035,7 +6035,7 @@
   {
    "kata": "発揮",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "直す",
@@ -6045,7 +6045,7 @@
   {
    "kata": "真似",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "真義",
@@ -6070,7 +6070,7 @@
   {
    "kata": "競争",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "素晴らしい",
@@ -6085,7 +6085,7 @@
   {
    "kata": "結ぶ",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "習慣",
@@ -6105,12 +6105,12 @@
   {
    "kata": "職",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "育つ",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "菓子",
@@ -6125,12 +6125,12 @@
   {
    "kata": "観光",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "解消",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "言い換える",
@@ -6140,7 +6140,7 @@
   {
    "kata": "話題",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "誠",
@@ -6210,12 +6210,12 @@
   {
    "kata": "部下",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "長期",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "開始",
@@ -6225,12 +6225,12 @@
   {
    "kata": "防ぐ",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "限界",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "陥る",
@@ -6245,7 +6245,7 @@
   {
    "kata": "顧客",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "風景",
@@ -6270,7 +6270,7 @@
   {
    "kata": "高級",
    "paket": 9,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "あふれる",
@@ -6290,7 +6290,7 @@
   {
    "kata": "いろんな",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "いわば",
@@ -6350,7 +6350,7 @@
   {
    "kata": "ちょうど",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "てい",
@@ -6365,7 +6365,7 @@
   {
    "kata": "まさか",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "まじめ",
@@ -6405,7 +6405,7 @@
   {
    "kata": "センター",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "バス",
@@ -6420,17 +6420,17 @@
   {
    "kata": "マニュアル",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "メッセージ",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "メーカー",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "レポート",
@@ -6440,17 +6440,17 @@
   {
    "kata": "下がる",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "不満",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "不要",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "両方",
@@ -6490,17 +6490,17 @@
   {
    "kata": "何事",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "保存",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "保険",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "俳優",
@@ -6515,7 +6515,7 @@
   {
    "kata": "備わる",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "充実",
@@ -6525,12 +6525,12 @@
   {
    "kata": "共存",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "出会う",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "分担",
@@ -6550,7 +6550,7 @@
   {
    "kata": "区別",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "午後",
@@ -6595,7 +6595,7 @@
   {
    "kata": "営み",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "回答",
@@ -6605,7 +6605,7 @@
   {
    "kata": "囲む",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "図る",
@@ -6620,7 +6620,7 @@
   {
    "kata": "固定",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "国際",
@@ -6645,12 +6645,12 @@
   {
    "kata": "実感",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "実行",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "寝る",
@@ -6660,12 +6660,12 @@
   {
    "kata": "対話",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "就職",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "展開",
@@ -6675,12 +6675,12 @@
   {
    "kata": "差し上げる",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "店舗",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "形式",
@@ -6705,7 +6705,7 @@
   {
    "kata": "感じ",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "戻す",
@@ -6725,7 +6725,7 @@
   {
    "kata": "支払い",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "支持",
@@ -6755,7 +6755,7 @@
   {
    "kata": "映像",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "時々",
@@ -6765,7 +6765,7 @@
   {
    "kata": "時点",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "書き直す",
@@ -6790,27 +6790,27 @@
   {
    "kata": "柔軟",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "株式",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "検証",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "段階",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "母親",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "泣く",
@@ -6820,7 +6820,7 @@
   {
    "kata": "活性",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "消える",
@@ -6840,12 +6840,12 @@
   {
    "kata": "理念",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "理論",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "生",
@@ -6855,7 +6855,7 @@
   {
    "kata": "生存",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "痛い",
@@ -6865,7 +6865,7 @@
   {
    "kata": "発売",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "発行",
@@ -6875,12 +6875,12 @@
   {
    "kata": "登場",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "登録",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "眠る",
@@ -6935,7 +6935,7 @@
   {
    "kata": "職業",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "肝心",
@@ -6955,7 +6955,7 @@
   {
    "kata": "落ち着く",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "虫",
@@ -6995,27 +6995,27 @@
   {
    "kata": "許容",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "論理",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "講座",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "講演",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "象徴",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "買い物",
@@ -7030,7 +7030,7 @@
   {
    "kata": "距離",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "返す",
@@ -7045,17 +7045,17 @@
   {
    "kata": "進歩",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "運営",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "適する",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "邪魔",
@@ -7075,7 +7075,7 @@
   {
    "kata": "開催",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "間違える",
@@ -7095,7 +7095,7 @@
   {
    "kata": "雄",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "雨",
@@ -7120,12 +7120,12 @@
   {
    "kata": "驚き",
    "paket": 8,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "あいまい",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "いかが",
@@ -7135,7 +7135,7 @@
   {
    "kata": "いちいち",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "いでる",
@@ -7150,7 +7150,7 @@
   {
    "kata": "おそれ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "かく",
@@ -7190,7 +7190,7 @@
   {
    "kata": "ご覧",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "すごい",
@@ -7240,7 +7240,7 @@
   {
    "kata": "のせる",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "はがき",
@@ -7260,7 +7260,7 @@
   {
    "kata": "もる",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "やがて",
@@ -7295,12 +7295,12 @@
   {
    "kata": "グループ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "スタッフ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ストレス",
@@ -7310,12 +7310,12 @@
   {
    "kata": "ストーリー",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "タイプ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ニュース",
@@ -7325,17 +7325,17 @@
   {
    "kata": "ビデオ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ファッション",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "プラス",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ホテル",
@@ -7350,7 +7350,7 @@
   {
    "kata": "マイナス",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "マンガ",
@@ -7360,17 +7360,17 @@
   {
    "kata": "メカニズム",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "メリット",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ロボット",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "一日",
@@ -7390,7 +7390,7 @@
   {
    "kata": "下記",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "世話",
@@ -7410,7 +7410,7 @@
   {
    "kata": "交流",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "介護",
@@ -7420,7 +7420,7 @@
   {
    "kata": "他社",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "会話",
@@ -7490,7 +7490,7 @@
   {
    "kata": "内部",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "再現",
@@ -7510,7 +7510,7 @@
   {
    "kata": "列",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "初め",
@@ -7525,7 +7525,7 @@
   {
    "kata": "券",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "前提",
@@ -7540,7 +7540,7 @@
   {
    "kata": "励む",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "勝負",
@@ -7550,7 +7550,7 @@
   {
    "kata": "半ば",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "去る",
@@ -7560,7 +7560,7 @@
   {
    "kata": "反する",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "反論",
@@ -7590,7 +7590,7 @@
   {
    "kata": "同僚",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "品",
@@ -7600,17 +7600,17 @@
   {
    "kata": "問い合わせる",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "回数",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "基盤",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "夏",
@@ -7630,7 +7630,7 @@
   {
    "kata": "夢中",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "大幅",
@@ -7640,7 +7640,7 @@
   {
    "kata": "奪う",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "妹",
@@ -7665,12 +7665,12 @@
   {
    "kata": "巨大",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "市長",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "年代",
@@ -7685,7 +7685,7 @@
   {
    "kata": "幼い",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "店員",
@@ -7695,12 +7695,12 @@
   {
    "kata": "建設",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "当たり前",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "惑わす",
@@ -7715,7 +7715,7 @@
   {
    "kata": "感性",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "慎重",
@@ -7730,12 +7730,12 @@
   {
    "kata": "成し遂げる",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "押す",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "担う",
@@ -7745,12 +7745,12 @@
   {
    "kata": "指定",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "指示",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "挑む",
@@ -7765,7 +7765,7 @@
   {
    "kata": "排除",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "操作",
@@ -7780,7 +7780,7 @@
   {
    "kata": "整う",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "文学",
@@ -7790,7 +7790,7 @@
   {
    "kata": "新入",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "方針",
@@ -7805,7 +7805,7 @@
   {
    "kata": "昆虫",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "景気",
@@ -7815,7 +7815,7 @@
   {
    "kata": "最高",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "望ましい",
@@ -7830,7 +7830,7 @@
   {
    "kata": "森",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "植える",
@@ -7845,22 +7845,22 @@
   {
    "kata": "構築",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "構造",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "機器",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "機関",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "正直",
@@ -7880,32 +7880,32 @@
   {
    "kata": "注目",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "浮かぶ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "減少",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "温度",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "無事",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "焦る",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "特殊",
@@ -7920,12 +7920,12 @@
   {
    "kata": "率",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "理想",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "画",
@@ -7935,12 +7935,12 @@
   {
    "kata": "画家",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "番",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "病気",
@@ -7950,7 +7950,7 @@
   {
    "kata": "発信",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "発明",
@@ -7960,17 +7960,17 @@
   {
    "kata": "目立つ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "相互",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "真剣",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "真実",
@@ -7980,22 +7980,22 @@
   {
    "kata": "知らせ",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "知的",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "社内",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "票",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "穏やか",
@@ -8050,7 +8050,7 @@
   {
    "kata": "苦しい",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "苦手",
@@ -8075,12 +8075,12 @@
   {
    "kata": "表面",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "補う",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "要",
@@ -8125,7 +8125,7 @@
   {
    "kata": "解説",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "計る",
@@ -8155,7 +8155,7 @@
   {
    "kata": "誕生",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "誘う",
@@ -8165,7 +8165,7 @@
   {
    "kata": "説",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "説得",
@@ -8175,7 +8175,7 @@
   {
    "kata": "読書",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "課長",
@@ -8200,7 +8200,7 @@
   {
    "kata": "資源",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "踏む",
@@ -8210,7 +8210,7 @@
   {
    "kata": "身体",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "身近",
@@ -8235,7 +8235,7 @@
   {
    "kata": "進出",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "進行",
@@ -8245,27 +8245,27 @@
   {
    "kata": "遊び",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "適応",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "部署",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "郵送",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "都会",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "都合",
@@ -8275,7 +8275,7 @@
   {
    "kata": "配る",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "配布",
@@ -8295,7 +8295,7 @@
   {
    "kata": "錯誤",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "関連",
@@ -8305,7 +8305,7 @@
   {
    "kata": "面接",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "風邪",
@@ -8335,7 +8335,7 @@
   {
    "kata": "あんな",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "いっさい",
@@ -8360,7 +8360,7 @@
   {
    "kata": "こな",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "さら",
@@ -8380,12 +8380,12 @@
   {
    "kata": "すべ",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "せっかく",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "その",
@@ -8435,7 +8435,7 @@
   {
    "kata": "とらわれる",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "とりわけ",
@@ -8475,7 +8475,7 @@
   {
    "kata": "まし",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "まとまる",
@@ -8515,7 +8515,7 @@
   {
    "kata": "わざわざ",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "アクセス",
@@ -8525,7 +8525,7 @@
   {
    "kata": "アドバイス",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "アリ",
@@ -8535,7 +8535,7 @@
   {
    "kata": "アンケート",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "カカ",
@@ -8545,7 +8545,7 @@
   {
    "kata": "グローバル",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ゲーム",
@@ -8560,12 +8560,12 @@
   {
    "kata": "サイト",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "サークル",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ステップ",
@@ -8575,7 +8575,7 @@
   {
    "kata": "スムーズ",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "タイミング",
@@ -8585,67 +8585,67 @@
   {
    "kata": "タイム",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "テーブル",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ニュアンス",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "パッケージ",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ヒント",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "プレゼン",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "プロセス",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ペース",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "マス",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "マナー",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "マラソン",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "モデル",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "リーダー",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "一見",
@@ -8655,17 +8655,17 @@
   {
    "kata": "世",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "両者",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "主義",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "事例",
@@ -8685,7 +8685,7 @@
   {
    "kata": "人格",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "介入",
@@ -8735,17 +8735,17 @@
   {
    "kata": "信用",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "側面",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "優劣",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "先輩",
@@ -8765,7 +8765,7 @@
   {
    "kata": "再び",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "処分",
@@ -8775,7 +8775,7 @@
   {
    "kata": "分ける",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "削る",
@@ -8790,7 +8790,7 @@
   {
    "kata": "勤務",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "医療",
@@ -8810,7 +8810,7 @@
   {
    "kata": "原理",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "及ぶ",
@@ -8820,7 +8820,7 @@
   {
    "kata": "友",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "収集",
@@ -8840,12 +8840,12 @@
   {
    "kata": "同じく",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "命",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "喜ぶ",
@@ -8865,7 +8865,7 @@
   {
    "kata": "培う",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "境",
@@ -8880,12 +8880,12 @@
   {
    "kata": "壊す",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "夕刊",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "大勢",
@@ -8895,12 +8895,12 @@
   {
    "kata": "大好き",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "天候",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "夫",
@@ -8915,7 +8915,7 @@
   {
    "kata": "妥協",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "子育て",
@@ -8925,7 +8925,7 @@
   {
    "kata": "学",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "宇宙",
@@ -8935,12 +8935,12 @@
   {
    "kata": "実力",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "実用",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "宣伝",
@@ -8955,7 +8955,7 @@
   {
    "kata": "対面",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "尊重",
@@ -8965,7 +8965,7 @@
   {
    "kata": "導く",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "届ける",
@@ -8985,7 +8985,7 @@
   {
    "kata": "広報",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "座る",
@@ -9015,12 +9015,12 @@
   {
    "kata": "後悔",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "後者",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "怒り",
@@ -9050,12 +9050,12 @@
   {
    "kata": "愛する",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "愛情",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "感想",
@@ -9065,12 +9065,12 @@
   {
    "kata": "憧れ",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "成分",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "手紙",
@@ -9080,12 +9080,12 @@
   {
    "kata": "才能",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "抜ける",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "拡大",
@@ -9095,7 +9095,7 @@
   {
    "kata": "振り込む",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "振り返る",
@@ -9110,7 +9110,7 @@
   {
    "kata": "接触",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "掲げる",
@@ -9125,12 +9125,12 @@
   {
    "kata": "放置",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "敏感",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "普及",
@@ -9150,7 +9150,7 @@
   {
    "kata": "書店",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "最中",
@@ -9170,17 +9170,17 @@
   {
    "kata": "森林",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "極まりない",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "様式",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "欠ける",
@@ -9190,12 +9190,12 @@
   {
    "kata": "欲求",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "歌手",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "歯",
@@ -9205,12 +9205,12 @@
   {
    "kata": "治まる",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "治療",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "洗う",
@@ -9230,22 +9230,22 @@
   {
    "kata": "深み",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "混乱",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "父親",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "独創",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "狭い",
@@ -9260,7 +9260,7 @@
   {
    "kata": "生態",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "申し訳",
@@ -9270,7 +9270,7 @@
   {
    "kata": "留意",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "病院",
@@ -9280,7 +9280,7 @@
   {
    "kata": "発送",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "真事",
@@ -9300,7 +9300,7 @@
   {
    "kata": "知",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "祭り",
@@ -9310,7 +9310,7 @@
   {
    "kata": "立派",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "笑う",
@@ -9335,7 +9335,7 @@
   {
    "kata": "結びつける",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "結婚",
@@ -9345,7 +9345,7 @@
   {
    "kata": "結論",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "給料",
@@ -9355,7 +9355,7 @@
   {
    "kata": "絵画",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "絶大",
@@ -9385,7 +9385,7 @@
   {
    "kata": "薄れる",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "薬",
@@ -9425,7 +9425,7 @@
   {
    "kata": "親しい",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "解く",
@@ -9435,7 +9435,7 @@
   {
    "kata": "記者",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "設計",
@@ -9450,17 +9450,17 @@
   {
    "kata": "試行",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "認知",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "論",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "貢献",
@@ -9475,7 +9475,7 @@
   {
    "kata": "転換",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "軽い",
@@ -9490,12 +9490,12 @@
   {
    "kata": "追う",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "追加",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "退く",
@@ -9510,12 +9510,12 @@
   {
    "kata": "進展",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "遅れ",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "運転",
@@ -9525,7 +9525,7 @@
   {
    "kata": "道路",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "達する",
@@ -9545,7 +9545,7 @@
   {
    "kata": "鉄道",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "防止",
@@ -9565,7 +9565,7 @@
   {
    "kata": "高齢",
    "paket": 6,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "いか",
@@ -9660,7 +9660,7 @@
   {
    "kata": "じっくり",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "じっと",
@@ -9760,7 +9760,7 @@
   {
    "kata": "もる",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "もろい",
@@ -9795,7 +9795,7 @@
   {
    "kata": "アドレス",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "アニメ",
@@ -9830,7 +9830,7 @@
   {
    "kata": "コントロール",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "サイズ",
@@ -9880,7 +9880,7 @@
   {
    "kata": "トップ",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ネット",
@@ -9915,7 +9915,7 @@
   {
    "kata": "プロ",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "プロジェクト",
@@ -9935,7 +9935,7 @@
   {
    "kata": "ペン",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ホール",
@@ -9945,7 +9945,7 @@
   {
    "kata": "ボール",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ポスター",
@@ -10010,7 +10010,7 @@
   {
    "kata": "交換",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "人事",
@@ -10035,7 +10035,7 @@
   {
    "kata": "伺う",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "住まい",
@@ -10065,7 +10065,7 @@
   {
    "kata": "係",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "倍",
@@ -10150,12 +10150,12 @@
   {
    "kata": "到達",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "制作",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "制限",
@@ -10220,7 +10220,7 @@
   {
    "kata": "収穫",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "取り消す",
@@ -10240,7 +10240,7 @@
   {
    "kata": "各位",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "合理",
@@ -10285,7 +10285,7 @@
   {
    "kata": "地方",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "壊れる",
@@ -10295,7 +10295,7 @@
   {
    "kata": "夏休み",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "外出",
@@ -10325,7 +10325,7 @@
   {
    "kata": "大量",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "天気",
@@ -10345,7 +10345,7 @@
   {
    "kata": "定員",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "定着",
@@ -10355,7 +10355,7 @@
   {
    "kata": "実家",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "実態",
@@ -10440,7 +10440,7 @@
   {
    "kata": "常識",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "平凡",
@@ -10510,7 +10510,7 @@
   {
    "kata": "必着",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "思想",
@@ -10565,7 +10565,7 @@
   {
    "kata": "我慢",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "所定",
@@ -10640,7 +10640,7 @@
   {
    "kata": "掲示",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "支え",
@@ -10725,12 +10725,12 @@
   {
    "kata": "最低",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "有利",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "有力",
@@ -10740,7 +10740,7 @@
   {
    "kata": "服装",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "木々",
@@ -10775,7 +10775,7 @@
   {
    "kata": "欠点",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "歌う",
@@ -10825,7 +10825,7 @@
   {
    "kata": "決断",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "法則",
@@ -10850,7 +10850,7 @@
   {
    "kata": "演奏",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "漢字",
@@ -10885,7 +10885,7 @@
   {
    "kata": "独特",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "甘い",
@@ -10895,7 +10895,7 @@
   {
    "kata": "生き生き",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "生地",
@@ -10905,17 +10905,17 @@
   {
    "kata": "畑",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "疑う",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "登山",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "的確",
@@ -10930,7 +10930,7 @@
   {
    "kata": "盛ん",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "目線",
@@ -11010,7 +11010,7 @@
   {
    "kata": "終える",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "組み",
@@ -11095,7 +11095,7 @@
   {
    "kata": "英語",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "表",
@@ -11115,7 +11115,7 @@
   {
    "kata": "裏",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "要望",
@@ -11155,7 +11155,7 @@
   {
    "kata": "話し合う",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "誤解",
@@ -11165,7 +11165,7 @@
   {
    "kata": "読み取る",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "調子",
@@ -11175,7 +11175,7 @@
   {
    "kata": "調理",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "調達",
@@ -11190,7 +11190,7 @@
   {
    "kata": "警察",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "譲る",
@@ -11200,7 +11200,7 @@
   {
    "kata": "豊富",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "購買",
@@ -11250,7 +11250,7 @@
   {
    "kata": "通知",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "適当",
@@ -11310,12 +11310,12 @@
   {
    "kata": "集合",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "集団",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "音声",
@@ -11325,7 +11325,7 @@
   {
    "kata": "順番",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "領収",
@@ -11375,7 +11375,7 @@
   {
    "kata": "香り",
    "paket": 5,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "あえて",
@@ -11390,7 +11390,7 @@
   {
    "kata": "あげく",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "あざやか",
@@ -11510,7 +11510,7 @@
   {
    "kata": "ごめん",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "さく",
@@ -11545,7 +11545,7 @@
   {
    "kata": "じゅん",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "じん",
@@ -11665,7 +11665,7 @@
   {
    "kata": "ばん",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ひそか",
@@ -11790,7 +11790,7 @@
   {
    "kata": "オリンピック",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ガス",
@@ -11875,12 +11875,12 @@
   {
    "kata": "チャンス",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ツアー",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "テニス",
@@ -11925,7 +11925,7 @@
   {
    "kata": "パーティー",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ピアノ",
@@ -11960,7 +11960,7 @@
   {
    "kata": "メンバー",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "モチベーション",
@@ -11975,7 +11975,7 @@
   {
    "kata": "リスト",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "リーダーシップ",
@@ -12000,7 +12000,7 @@
   {
    "kata": "一人暮らし",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "一斉",
@@ -12070,12 +12070,12 @@
   {
    "kata": "予報",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "予算",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "事象",
@@ -12175,7 +12175,7 @@
   {
    "kata": "入場",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "全然",
@@ -12280,7 +12280,7 @@
   {
    "kata": "前日",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "創意",
@@ -12295,7 +12295,7 @@
   {
    "kata": "助かる",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "助け",
@@ -12340,7 +12340,7 @@
   {
    "kata": "半年",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "単語",
@@ -12350,7 +12350,7 @@
   {
    "kata": "参る",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "及ぼす",
@@ -12365,7 +12365,7 @@
   {
    "kata": "取り組み",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "取り除く",
@@ -12390,7 +12390,7 @@
   {
    "kata": "司会",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "各種",
@@ -12435,7 +12435,7 @@
   {
    "kata": "品物",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "器具",
@@ -12535,7 +12535,7 @@
   {
    "kata": "大げさ",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "大して",
@@ -12555,7 +12555,7 @@
   {
    "kata": "失礼",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "奇妙",
@@ -12675,7 +12675,7 @@
   {
    "kata": "工業",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "差別",
@@ -12840,7 +12840,7 @@
   {
    "kata": "思い切る",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "思い描く",
@@ -12855,12 +12855,12 @@
   {
    "kata": "恐ろしい",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "悔しい",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "悔やむ",
@@ -12870,7 +12870,7 @@
   {
    "kata": "悩み",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "悪化",
@@ -12910,7 +12910,7 @@
   {
    "kata": "懐かしい",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "戦い",
@@ -13020,7 +13020,7 @@
   {
    "kata": "新鮮",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "方式",
@@ -13040,7 +13040,7 @@
   {
    "kata": "早め",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "早急",
@@ -13100,7 +13100,7 @@
   {
    "kata": "期限",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "木曜",
@@ -13175,7 +13175,7 @@
   {
    "kata": "横",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "次元",
@@ -13215,7 +13215,7 @@
   {
    "kata": "氏名",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "気づかす",
@@ -13240,17 +13240,17 @@
   {
    "kata": "法",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "活躍",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "流れる",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "流行る",
@@ -13275,7 +13275,7 @@
   {
    "kata": "添付",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "渋滞",
@@ -13335,7 +13335,7 @@
   {
    "kata": "熱い",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "熱中",
@@ -13350,7 +13350,7 @@
   {
    "kata": "物質",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "特色",
@@ -13385,12 +13385,12 @@
   {
    "kata": "申す",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "男",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "画一",
@@ -13405,7 +13405,7 @@
   {
    "kata": "疑問",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "疲れ",
@@ -13455,7 +13455,7 @@
   {
    "kata": "直前",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "直面",
@@ -13470,7 +13470,7 @@
   {
    "kata": "相当",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "眉",
@@ -13485,7 +13485,7 @@
   {
    "kata": "睡眠",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "石",
@@ -13520,7 +13520,7 @@
   {
    "kata": "穴",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "究明",
@@ -13565,7 +13565,7 @@
   {
    "kata": "節約",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "簡潔",
@@ -13885,7 +13885,7 @@
   {
    "kata": "転ぶ",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "辞書",
@@ -13905,7 +13905,7 @@
   {
    "kata": "迷う",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "逃れる",
@@ -13985,7 +13985,7 @@
   {
    "kata": "部品",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "里山",
@@ -14040,12 +14040,12 @@
   {
    "kata": "雰囲気",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "電子",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "静か",
@@ -14060,7 +14060,7 @@
   {
    "kata": "順調",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "頑固",
@@ -14105,7 +14105,7 @@
   {
    "kata": "駐車",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "高速",
@@ -14195,7 +14195,7 @@
   {
    "kata": "うし",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "うっかり",
@@ -14210,7 +14210,7 @@
   {
    "kata": "うら",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "うるおい",
@@ -14225,7 +14225,7 @@
   {
    "kata": "うわさ",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "うー",
@@ -14570,7 +14570,7 @@
   {
    "kata": "つぶれる",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "つる",
@@ -14700,7 +14700,7 @@
   {
    "kata": "ぴったり",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ふく",
@@ -14845,7 +14845,7 @@
   {
    "kata": "わり",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "アパート",
@@ -14920,7 +14920,7 @@
   {
    "kata": "クッキー",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "クマ",
@@ -14965,7 +14965,7 @@
   {
    "kata": "ゴール",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "サポート",
@@ -15025,7 +15025,7 @@
   {
    "kata": "ゼミナール",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "タイヤ",
@@ -15035,7 +15035,7 @@
   {
    "kata": "チーズ",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "テクニック",
@@ -15110,7 +15110,7 @@
   {
    "kata": "プレゼント",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "プール",
@@ -15155,7 +15155,7 @@
   {
    "kata": "メートル",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ユーザー",
@@ -15310,7 +15310,7 @@
   {
    "kata": "争う",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "交付",
@@ -15330,7 +15330,7 @@
   {
    "kata": "人工",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "人手",
@@ -15365,7 +15365,7 @@
   {
    "kata": "休日",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "休暇",
@@ -15380,7 +15380,7 @@
   {
    "kata": "会員",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "会長",
@@ -15465,7 +15465,7 @@
   {
    "kata": "偶然",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "傷む",
@@ -15550,7 +15550,7 @@
   {
    "kata": "再度",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "再発",
@@ -15575,7 +15575,7 @@
   {
    "kata": "冷蔵",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "出国",
@@ -15640,7 +15640,7 @@
   {
    "kata": "別紙",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "制約",
@@ -15670,12 +15670,12 @@
   {
    "kata": "前回",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "前後",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "割り切る",
@@ -15720,7 +15720,7 @@
   {
    "kata": "動作",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "動向",
@@ -15870,7 +15870,7 @@
   {
    "kata": "台",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "台数",
@@ -15895,7 +15895,7 @@
   {
    "kata": "各自",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "合図",
@@ -15905,7 +15905,7 @@
   {
    "kata": "合計",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "同意",
@@ -16170,7 +16170,7 @@
   {
    "kata": "存ずる",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "学内",
@@ -16320,7 +16320,7 @@
   {
    "kata": "幅",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "幅広い",
@@ -16350,12 +16350,12 @@
   {
    "kata": "幸い",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "幼稚",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "広大",
@@ -16415,7 +16415,7 @@
   {
    "kata": "引越す",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "弱者",
@@ -16515,7 +16515,7 @@
   {
    "kata": "思い込み",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "思す",
@@ -16560,7 +16560,7 @@
   {
    "kata": "慌てる",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "慣れ親しむ",
@@ -16595,7 +16595,7 @@
   {
    "kata": "手間",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "打ち明ける",
@@ -16825,7 +16825,7 @@
   {
    "kata": "昼食",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "晴れる",
@@ -16885,7 +16885,7 @@
   {
    "kata": "本日",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "本書",
@@ -17010,7 +17010,7 @@
   {
    "kata": "残り",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "残業",
@@ -17040,7 +17040,7 @@
   {
    "kata": "気軽",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "気配",
@@ -17075,7 +17075,7 @@
   {
    "kata": "決勝",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "決意",
@@ -17105,7 +17105,7 @@
   {
    "kata": "洋服",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "活力",
@@ -17130,7 +17130,7 @@
   {
    "kata": "温暖",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "温泉",
@@ -17280,7 +17280,7 @@
   {
    "kata": "用件",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "由来",
@@ -17470,7 +17470,7 @@
   {
    "kata": "笑顔",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "箸",
@@ -17490,7 +17490,7 @@
   {
    "kata": "納品",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "納期",
@@ -17530,7 +17530,7 @@
   {
    "kata": "総務",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "締める",
@@ -17595,7 +17595,7 @@
   {
    "kata": "翌日",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "老朽",
@@ -17880,7 +17880,7 @@
   {
    "kata": "記念",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "訪ねる",
@@ -17920,7 +17920,7 @@
   {
    "kata": "話しかける",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "該当",
@@ -18095,7 +18095,7 @@
   {
    "kata": "送料",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "逃す",
@@ -18370,7 +18370,7 @@
   {
    "kata": "預ける",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "風潮",
@@ -18385,7 +18385,7 @@
   {
    "kata": "食器",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "食材",
@@ -18395,7 +18395,7 @@
   {
    "kata": "食欲",
    "paket": 3,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "館",
@@ -18475,7 +18475,7 @@
   {
    "kata": "あずかる",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "あた",
@@ -18485,7 +18485,7 @@
   {
    "kata": "あちこち",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "あらすじ",
@@ -18890,7 +18890,7 @@
   {
    "kata": "さっそく",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "さっぱり",
@@ -18970,7 +18970,7 @@
   {
    "kata": "しゃべる",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "しょっちゅう",
@@ -19080,7 +19080,7 @@
   {
    "kata": "そちら",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "そつ",
@@ -19115,7 +19115,7 @@
   {
    "kata": "たとえ",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "たとえる",
@@ -19590,7 +19590,7 @@
   {
    "kata": "ほう",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ほぐす",
@@ -19775,7 +19775,7 @@
   {
    "kata": "よろしい",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "らち",
@@ -19830,7 +19830,7 @@
   {
    "kata": "をんな",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "んと",
@@ -19960,7 +19960,7 @@
   {
    "kata": "クラブ",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "クル",
@@ -19975,7 +19975,7 @@
   {
    "kata": "グラフ",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ケーキ",
@@ -20005,7 +20005,7 @@
   {
    "kata": "コラム",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "コンクリート",
@@ -20055,7 +20055,7 @@
   {
    "kata": "コーチ",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "サイ",
@@ -20120,7 +20120,7 @@
   {
    "kata": "ジャム",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ジャンル",
@@ -20170,7 +20170,7 @@
   {
    "kata": "スピード",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "スペ",
@@ -20195,7 +20195,7 @@
   {
    "kata": "セット",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "センサー",
@@ -20370,7 +20370,7 @@
   {
    "kata": "バラ",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "バラエティ",
@@ -20510,7 +20510,7 @@
   {
    "kata": "プログラム",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "ベッド",
@@ -20555,7 +20555,7 @@
   {
    "kata": "マス",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "マネジメント",
@@ -20850,7 +20850,7 @@
   {
    "kata": "丸い",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "丹念",
@@ -21065,7 +21065,7 @@
   {
    "kata": "体操",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "体格",
@@ -21315,7 +21315,7 @@
   {
    "kata": "入門",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "入院",
@@ -21460,7 +21460,7 @@
   {
    "kata": "初心",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "初恋",
@@ -21945,7 +21945,7 @@
   {
    "kata": "四角",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "回覧",
@@ -22365,7 +22365,7 @@
   {
    "kata": "容赦",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "宿命",
@@ -22540,7 +22540,7 @@
   {
    "kata": "平均",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "平常",
@@ -22575,7 +22575,7 @@
   {
    "kata": "年寄",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "年金",
@@ -22910,7 +22910,7 @@
   {
    "kata": "感じ取る",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "感心",
@@ -23005,7 +23005,7 @@
   {
    "kata": "手伝",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "手分け",
@@ -23645,7 +23645,7 @@
   {
    "kata": "未満",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "未熟",
@@ -24485,7 +24485,7 @@
   {
    "kata": "画面",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "異動",
@@ -24570,7 +24570,7 @@
   {
    "kata": "省略",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "看護",
@@ -24625,7 +24625,7 @@
   {
    "kata": "知能",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "短",
@@ -24670,7 +24670,7 @@
   {
    "kata": "禁止",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "禁物",
@@ -24915,7 +24915,7 @@
   {
    "kata": "絞る",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "統合",
@@ -25305,7 +25305,7 @@
   {
    "kata": "衣装",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "衰弱",
@@ -25480,7 +25480,7 @@
   {
    "kata": "試す",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "試み",
@@ -25765,7 +25765,7 @@
   {
    "kata": "迷惑",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "迷路",
@@ -25815,12 +25815,12 @@
   {
    "kata": "通信",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "通学",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "通直",
@@ -25865,7 +25865,7 @@
   {
    "kata": "連続",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "連載",
@@ -25880,7 +25880,7 @@
   {
    "kata": "進学",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "遂行",
@@ -26085,7 +26085,7 @@
   {
    "kata": "関",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "閲覧",
@@ -26240,7 +26240,7 @@
   {
    "kata": "項目",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "順々",
@@ -26260,7 +26260,7 @@
   {
    "kata": "預かる",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "領域",
@@ -26285,7 +26285,7 @@
   {
    "kata": "願い",
    "paket": 2,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kata": "願望",
@@ -27692,7 +27692,7 @@
   {
    "kanji": "誰",
    "paket": 27,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kanji": "論",
@@ -29177,7 +29177,7 @@
   {
    "kanji": "頃",
    "paket": 18,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kanji": "顔",
@@ -30237,7 +30237,7 @@
   {
    "kanji": "捉",
    "paket": 11,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kanji": "損",
@@ -31392,7 +31392,7 @@
   {
    "kanji": "諦",
    "paket": 7,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kanji": "貴",
@@ -32607,7 +32607,7 @@
   {
    "kanji": "鍵",
    "paket": 4,
-   "sudah_ada": false
+   "sudah_ada": true
   },
   {
    "kanji": "鑑",
@@ -34094,6 +34094,12 @@
    "rawan": false
   },
   {
+   "pola": "べし",
+   "paket": 29,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
    "pola": "ものを",
    "paket": 29,
    "sudah_ada": true,
@@ -34232,6 +34238,12 @@
    "rawan": true
   },
   {
+   "pola": "を機[き]に",
+   "paket": 6,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
    "pola": "極[きわ]まりない・極[きわ]まる",
    "paket": 6,
    "sudah_ada": true,
@@ -34239,6 +34251,12 @@
   },
   {
    "pola": "なくして(は)",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "に値[あたい]する",
    "paket": 5,
    "sudah_ada": true,
    "rawan": false
@@ -34292,6 +34310,12 @@
    "rawan": false
   },
   {
+   "pola": "ことなしに",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
    "pola": "たところで",
    "paket": 3,
    "sudah_ada": true,
@@ -34326,6 +34350,12 @@
    "paket": 3,
    "sudah_ada": true,
    "rawan": true
+  },
+  {
+   "pola": "始末[しまつ]だ",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
   },
   {
    "pola": "飽[あ]くまで(も)",
@@ -34376,13 +34406,37 @@
    "rawan": false
   },
   {
+   "pola": "に限[かぎ]ったことではない",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ばこそ",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
    "pola": "ものと思[おも]う",
    "paket": 2,
    "sudah_ada": true,
    "rawan": false
   },
   {
+   "pola": "を前提[ぜんてい]に",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
    "pola": "相[あい]まって",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "羽目[はめ]になる",
    "paket": 2,
    "sudah_ada": true,
    "rawan": false
@@ -34447,6 +34501,67 @@
   "にもまして",
   "や否[いな]や",
   "次第[しだい]です",
-  "というところ"
+  "というところ",
+  "たはいいが",
+  "といったらない",
+  "ないまでも",
+  "をよそに",
+  "まじき",
+  "ようによっては",
+  "べくもない",
+  "に言[い]わせれば",
+  "には及[およ]ばない",
+  "ただ～のみ",
+  "に照[て]らして",
+  "を禁[きん]じ得[え]ない",
+  "に難[かた]くない",
+  "の至[いた]り",
+  "に堪[た]えない",
+  "に堪[た]える",
+  "にひきかえ",
+  "そばから",
+  "が早[はや]いか",
+  "とばかりに",
+  "ずくめ",
+  "に即[そく]して",
+  "てしかるべきだ",
+  "ずにはおかない",
+  "ずには済[す]まない",
+  "を余儀[よぎ]なくさせる",
+  "を控[ひか]えて",
+  "を境[さかい]に",
+  "を顧[かえり]みず",
+  "そっちのけで",
+  "にかこつけて",
+  "に鑑[かんが]みて",
+  "にかまけて",
+  "ともあろう",
+  "も同然[どうぜん]だ",
+  "ならいざしらず",
+  "ときたら",
+  "てかなわない",
+  "ことだし",
+  "こととて",
+  "とあれば",
+  "がましい",
+  "きっての",
+  "といい～といい",
+  "たりとも～ない",
+  "こと請[う]け合[あ]いだ",
+  "てはばからない",
+  "ばそれまでだ",
+  "に忍[しの]びない",
+  "ないものでもない",
+  "を押[お]して",
+  "かたがた",
+  "もそこそこに",
+  "とて",
+  "に恥[は]じない",
+  "ためしがない",
+  "た拍子[ひょうし]に",
+  "術[すべ]がない",
+  "なりとも",
+  "やれ～やれ",
+  "放題[ほうだい]"
  ]
 }

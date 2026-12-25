@@ -9,6 +9,9 @@ import { junk } from "./kanji-junk.mjs";
 const rd = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const LV = ["n5", "n4", "n3", "n2", "n1"];
 
+// Bangun ulang dari nol menggeser posisi (progres siswa) setelah ada pindahan: pakai tools/pindah_kanji.py.
+if (LV.some((lv) => rd(`data/kanji-${lv}.json`).some((k) => k.pindah))) throw new Error("Ada kanji pindah: jangan bangun ulang, pakai tools/pindah_kanji.py");
+
 for (const lv of LV) {
   const kj = rd(`data/kanji-${lv}.json`), ks = rd(`data/kosakata-${lv}.json`);
   const idx = buildKanjiVocab(kj, ks);

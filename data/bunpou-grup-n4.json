@@ -87,5 +87,10 @@
 {"judul":"ずっと ①","ringkasan":"","anggota":[{"i":155,"beda":""}]},
 {"judul":"～代[だい]","ringkasan":"","anggota":[{"i":156,"beda":""}]},
 {"judul":"かた","ringkasan":"","anggota":[{"i":164,"beda":""}]},
-{"judul":"て・で: sebab, cara, urutan","ringkasan":"Bentuk penyambung dengan tiga fungsi.","anggota":[{"i":168,"beda":"Menyatakan sebab."},{"i":169,"beda":"Menyatakan cara atau keadaan."},{"i":172,"beda":"Dua kegiatan berurutan atau bersamaan."}]}
+{"judul":"て・で: sebab, cara, urutan","ringkasan":"Bentuk penyambung dengan tiga fungsi.","anggota":[{"i":168,"beda":"Menyatakan sebab."},{"i":169,"beda":"Menyatakan cara atau keadaan."},{"i":172,"beda":"Dua kegiatan berurutan atau bersamaan."}]},
+{"judul": "ため（に）", "ringkasan": "", "anggota": [{"i": 175, "beda": ""}]},
+{"judul": "そうだ（伝聞）", "ringkasan": "", "anggota": [{"i": 176, "beda": ""}]},
+{"judul": "〜ことにする", "ringkasan": "", "anggota": [{"i": 177, "beda": ""}]},
+{"judul": "〜ことになる", "ringkasan": "", "anggota": [{"i": 178, "beda": ""}]},
+{"judul": "〜まま", "ringkasan": "", "anggota": [{"i": 179, "beda": ""}]}
 ]

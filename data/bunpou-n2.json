@@ -3708,5 +3708,17 @@
   ],
   "contoh": "雨[あめ]は 次第[しだい]に 小降[こぶ]りになった。",
   "arti_contoh": "Hujan lambat laun mereda."
+ },
+ {
+  "pola": "に限[かぎ]り",
+  "kata": "に限り",
+  "kana": "にかぎり",
+  "arti": "khusus; terbatas hanya untuk",
+  "penjelasan": "Menyatakan perlakuan khusus yang hanya berlaku untuk kelompok, waktu, atau syarat tertentu. Lazim dalam pengumuman.",
+  "rumus": [
+   "KB + に限[かぎ]り"
+  ],
+  "contoh": "本日[ほんじつ]に限[かぎ]り、全商品[ぜんしょうひん]が二割[にわり]引[び]きです。",
+  "arti_contoh": "Khusus hari ini, semua barang diskon dua puluh persen."
  }
 ]

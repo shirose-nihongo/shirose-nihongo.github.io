@@ -2861,5 +2861,102 @@
   ],
   "contoh": "姉[あね]が 弟[おとうと]に 言[い]う：「 頼[たの]むから、 親[おや]には 何[なに]も 言[い]わないで。」",
   "arti_contoh": "\"Kakak perempuan berkata kepada adiknya: \"\"Tolong, jangan katakan apa-apa kepada orang tua.\"\"\""
+ },
+ {
+  "pola": "ため（に）",
+  "kata": "ため（に）",
+  "kana": "ために",
+  "arti": "Demi ...; untuk ...; karena ...",
+  "penjelasan": "Menyatakan tujuan (untuk) atau alasan (karena). Tujuan dipakai dengan kata kerja yang disengaja (volitional). Alasan biasanya untuk hal yang objektif.",
+  "rumus": [
+   "Tujuan: KK bentuk kamus + ために",
+   "Tujuan: KB + の + ために",
+   "Alasan: KK bentuk biasa + ために",
+   "Alasan: KSい + ために",
+   "Alasan: KSな + な + ために",
+   "Alasan: KB + の + ために"
+  ],
+  "contoh": "日本[にほん]語[ご]が上手[じょうず]になるために、毎日[まいにち]勉強[べんきょう]しています。",
+  "arti_contoh": "Agar menjadi mahir bahasa Jepang, saya belajar setiap hari.",
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ]
+ },
+ {
+  "pola": "そうだ（伝聞[でんぶん]）",
+  "kata": "そうだ（伝聞）",
+  "kana": "そうだ",
+  "arti": "Katanya ...; kabarnya ... (mengabarkan informasi dari orang lain)",
+  "penjelasan": "Menyampaikan informasi yang didengar dari orang lain atau berita. Berbeda dengan そうだ (kelihatannya) yang memakai bentuk ます dicoret.",
+  "rumus": [
+   "KK bentuk biasa + そうだ (食[た]べる / 食[た]べた / 食[た]べない / 食[た]べなかった)",
+   "KSい bentuk biasa + そうだ (高[たか]い / 高[たか]かった / 高[たか]くない)",
+   "KSな bentuk biasa + そうだ (静[しず]かだ / 静[しず]かだった / 静[しず]かではない)",
+   "KB bentuk biasa + そうだ (学生[がくせい]だ / 学生[がくせい]だった / 学生[がくせい]ではない)"
+  ],
+  "contoh": "トムの彼女[かのじょ]は女優[じょゆう]だそうだ。",
+  "arti_contoh": "Katanya pacar Tom adalah seorang aktris.",
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ]
+ },
+ {
+  "pola": "〜ことにする",
+  "kata": "〜ことにする",
+  "kana": "ことにする",
+  "arti": "Memutuskan untuk ...",
+  "penjelasan": "Menyatakan keputusan atas kehendak sendiri.",
+  "rumus": [
+   "KK bentuk kamus + ことにする",
+   "KK bentuk ない + ことにする"
+  ],
+  "contoh": "健康[けんこう]のために、毎朝[まいあさ]走[はし]ることにした。",
+  "arti_contoh": "Demi kesehatan, saya memutuskan untuk berlari setiap pagi.",
+  "kk": [
+   "jisho",
+   "nai"
+  ]
+ },
+ {
+  "pola": "〜ことになる",
+  "kata": "〜ことになる",
+  "kana": "ことになる",
+  "arti": "Diputuskan bahwa ...; jadinya ...",
+  "penjelasan": "Menyatakan keputusan yang bukan dari kehendak pembicara sendiri (aturan, rencana organisasi), atau hasil alami.",
+  "rumus": [
+   "KK bentuk kamus + ことになる",
+   "KK bentuk ない + ことになる",
+   "KSい / KSな + ことになる"
+  ],
+  "contoh": "来月[らいげつ]から、大阪[おおさか]で働[はたら]くことになりました。",
+  "arti_contoh": "Mulai bulan depan, sudah diputuskan saya akan bekerja di Osaka.",
+  "kk": [
+   "jisho",
+   "nai"
+  ]
+ },
+ {
+  "pola": "〜まま",
+  "kata": "〜まま",
+  "kana": "まま",
+  "arti": "Dalam keadaan tetap ...; tanpa berubah ...",
+  "penjelasan": "Menyatakan bahwa suatu keadaan tetap berlangsung tanpa berubah, sementara hal lain dilakukan.",
+  "rumus": [
+   "KK bentuk た + まま",
+   "KK bentuk ない + まま",
+   "KSい + まま",
+   "KSな + な + まま",
+   "KB + の + まま"
+  ],
+  "contoh": "窓[まど]を開[あ]けたまま、寝[ね]てしまった。",
+  "arti_contoh": "Saya tertidur dengan jendela masih terbuka.",
+  "kk": [
+   "ta",
+   "nai"
+  ]
  }
 ]

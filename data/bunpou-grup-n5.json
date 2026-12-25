@@ -56,5 +56,14 @@
 {"judul":"Kata tanya + か・も: seseorang, sesuatu, tidak ada","ringkasan":"Kata tanya ditambah か menjadi \"seseorang / sesuatu\", ditambah も dengan negatif menjadi \"tidak ada\".","anggota":[{"i":97,"beda":"Untuk benda: なにか (sesuatu), なにも (tidak apa pun)."},{"i":100,"beda":"Untuk orang dan tempat: だれ dan どこ."}]},
 {"judul":"あげる","ringkasan":"","anggota":[{"i":101,"beda":""}]},
 {"judul":"くれる","ringkasan":"","anggota":[{"i":102,"beda":""}]},
-{"judul":"もらう","ringkasan":"","anggota":[{"i":103,"beda":""}]}
+{"judul":"もらう","ringkasan":"","anggota":[{"i":103,"beda":""}]},
+{"judul": "ながら", "ringkasan": "", "anggota": [{"i": 109, "beda": ""}]},
+{"judul": "がほしい", "ringkasan": "", "anggota": [{"i": 110, "beda": ""}]},
+{"judul": "やすい", "ringkasan": "", "anggota": [{"i": 111, "beda": ""}]},
+{"judul": "など", "ringkasan": "", "anggota": [{"i": 112, "beda": ""}]},
+{"judul": "ごろ", "ringkasan": "", "anggota": [{"i": 113, "beda": ""}]},
+{"judul": "はじめる", "ringkasan": "", "anggota": [{"i": 114, "beda": ""}]},
+{"judul": "という", "ringkasan": "", "anggota": [{"i": 115, "beda": ""}]},
+{"judul": "なら", "ringkasan": "", "anggota": [{"i": 116, "beda": ""}]},
+{"judul": "そう", "ringkasan": "", "anggota": [{"i": 117, "beda": ""}]}
 ]
