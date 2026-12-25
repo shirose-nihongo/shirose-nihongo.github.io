@@ -165,10 +165,14 @@ jobs:
       - name: Tunggu VOICEVOX
         run: for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 5; done; exit 1
       - name: Buat audio Full Test JLPT
-        run: |
-          python3 tools/vv_build.py jlpt ${{ matrix.level }}
-          mkdir -p _out && git ls-files --others --exclude-standard audio | while read f; do mkdir -p "_out/$(dirname "$f")"; cp "$f" "_out/$f"; done
+        # berhenti sebelum batas job, supaya rekaman yang sudah jadi tetap tersimpan; sisanya lewat run berikutnya
+        timeout-minutes: 320
+        run: python3 tools/vv_build.py jlpt ${{ matrix.level }}
+      - name: Kumpulkan audio baru
+        if: always()
+        run: mkdir -p _out && git ls-files --others --exclude-standard audio | while read f; do mkdir -p "_out/$(dirname "$f")"; cp "$f" "_out/$f"; done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: vpj-${{ matrix.level }}
           path: _out/
