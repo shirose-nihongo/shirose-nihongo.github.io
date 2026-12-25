@@ -1,0 +1,35 @@
+// Mutu grafik Dunia: tebakan awal menurut RAM, turun otomatis saat fps rendah, pilihan pemain dihormati, warga tampil 3D tanpa membuat model. node tools/test-grafik.mjs
+import { createRequire } from "module"; import fs from "fs";
+const { chromium } = createRequire(import.meta.url)("playwright"), B = process.env.B || "http://localhost:8765/";
+let gagal = 0; const ok = (y, n) => { console.log((y ? "ok - " : "GAGAL: ") + n); if (!y) gagal++; };
+const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const lembar = []; pg.on("response", r => { if (r.url().includes("/npc-lembar/")) lembar.push(r.status()); }); pg.on("pageerror", e => ok(false, e.message));
+await pg.goto(B + "bio.html");
+const t = await pg.evaluate(async B => {
+  const g = await import(B + "js/dunia-grafik.js"), h = { tebak: [g.tebak(4, true), g.tebak(8, true), g.tebak(undefined, true), g.tebak(4, false), g.tebak(8, false)] };
+  const jalan = (jeda) => { g.ulangPantau(); let turun = false; for (let k = 1e4; k < 14500; k += jeda) turun = g.pantau(k) || turun; return turun; };
+  localStorage.clear(); g.pilih("tinggi"); h.tetap = [jalan(100), g.tingkat()];
+  g.pilih("oto"); const awal = g.tingkat(); h.lancar = [jalan(16), g.tingkat() === awal]; localStorage.setItem("shirose-dunia-grafik-oto", "tinggi");
+  h.turun = [jalan(100), g.tingkat(), jalan(100), g.tingkat(), jalan(100), g.tingkat()]; localStorage.clear(); return h;
+}, B);
+ok(t.tebak.join() === "hemat,sedang,sedang,sedang,tinggi", "tebakan awal menurut RAM & ukuran layar");
+ok(t.tetap.join() === "false,tinggi", "pilihan pemain tidak diubah walau fps rendah");
+ok(t.lancar.join() === "false,true", "60 fps: mutu tetap");
+ok(t.turun.join() === "true,sedang,true,hemat,false,hemat", "10 fps: turun setingkat demi setingkat sampai hemat");
+const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8");
+await pg.evaluate(async ([B, css]) => { const s = document.createElement("style"); s.textContent = css; document.head.append(s); localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; const m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai(); }, [B, css]);
+const layar = await pg.evaluate(() => new Promise(ok => { const s = performance.now(), i = setInterval(() => { const m = document.querySelector(".dn-muat"); if (!m || m.classList.contains("selesai")) { clearInterval(i); ok({ ms: Math.round(performance.now() - s), warga: document.querySelectorAll(".dn-warga.s3d").length, saya: !!document.querySelector("#dn-me.s3d") }); } }, 30); }));
+ok(layar.warga === 12 && layar.saya, "layar Memuat (.dn-persen) baru terbuka setelah semua karakter siap: " + layar.ms + " ms");
+await pg.waitForFunction(() => document.querySelectorAll(".dn-warga.s3d").length === 12, null, { timeout: 60000 }).catch(() => {});
+ok(await pg.locator(".dn-warga.s3d").count() === 12, "sedang: 12 warga, semuanya 3D");
+ok(lembar.length >= 12 && lembar.every(s => s === 200), "gambar warga dibuka dari lembar jadi");
+ok(await pg.evaluate(() => document.querySelectorAll(".dn-warga svg *").length) === 0, "tidak ada SVG warga yang membebani layar");
+await pg.evaluate(() => { DN.menu(); DN.grafik("hemat"); });
+ok(await pg.locator(".dn-warga").count() === 6 && await pg.evaluate(() => /-kecil\.webp/.test(getComputedStyle(document.getElementById("dn-stage")).backgroundImage)), "menu Hemat: 6 warga & gambar ringan langsung terpasang");
+ok(await pg.evaluate(async () => (await fetch(getComputedStyle(document.getElementById("dn-stage")).backgroundImage.slice(5, -2))).ok), "gambar ringannya ada");
+const hilang = await pg.evaluate(async B => { const { NPC } = await import(B + "js/dunia-npc.js"), h = []; for (const i in NPC) if (NPC[i].rupa && !(await fetch(B + "assets/dunia/npc-lembar/" + i + ".webp", { method: "HEAD" })).ok) h.push(i); return h; }, B);
+ok(!hilang.length, "semua NPC punya lembar " + hilang);
+ok(await pg.evaluate(async () => (await (await caches.open("shirose-potret")).keys()).length) >= 1, "potret karakter siswa tersimpan di perangkat");
+const ke2 = await pg.evaluate(async B => { const m = await import(B + "js/sprite-3d.js?simpanan"), s = performance.now(), r = await m.ambil({}, .62); return [r.k instanceof ImageBitmap, r.w, Math.round(performance.now() - s)]; }, B);
+ok(ke2[0] && ke2[1] === 434, "kunjungan berikutnya memakai simpanan: " + ke2[2] + " ms");
+await br.close(); process.exit(gagal ? 1 : 0);

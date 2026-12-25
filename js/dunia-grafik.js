@@ -1,0 +1,24 @@
+/* Mutu grafik Dunia: pilihan pemain (menu ☰) atau otomatis menurut RAM perangkat, lalu turun sendiri bila fps rendah. */
+const K = "shirose-dunia-grafik", OTO = K + "-oto", URUT = ["hemat", "sedang", "tinggi"];
+const baca = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+export const WARGA_MAKS = { hemat: 6, sedang: 12, tinggi: 19 };
+export const pilihan = () => URUT.includes(baca(K)) ? baca(K) : "oto";
+export const pilih = (v) => { simpan(K, v); if (v === "oto") simpan(OTO, ""); };
+/** iPhone tidak memberi tahu RAM-nya: mulai dari sedang, penghitung fps yang menurunkan */
+export const tebak = (ram, hp) => ram && ram <= 4 ? (hp ? "hemat" : "sedang") : hp ? "sedang" : "tinggi";
+export function tingkat() {
+  const p = pilihan(), o = baca(OTO);
+  return p !== "oto" ? p : URUT.includes(o) ? o : tebak(navigator.deviceMemory, Math.min(innerWidth, innerHeight) < 700);
+}
+/** Dipanggil tiap frame (ms). true = fps di bawah 25 selama 4 detik dan mutu otomatis baru saja diturunkan. */
+let mulai = 0, akhir = 0, n = 0;
+export function pantau(kini) {
+  if (!mulai || kini - akhir > 1000) { mulai = akhir = kini; n = 0; return false; }   // baru mulai, atau tab baru dibuka lagi
+  akhir = kini; n++;
+  if (kini - mulai < 4000) return false;
+  const fps = n / (kini - mulai) * 1000, i = URUT.indexOf(tingkat()); mulai = 0;
+  if (fps >= 25 || !i || pilihan() !== "oto") return false;
+  simpan(OTO, URUT[i - 1]); return true;
+}
+export const ulangPantau = () => { mulai = 0; };

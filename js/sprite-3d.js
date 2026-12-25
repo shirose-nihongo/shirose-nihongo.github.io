@@ -59,27 +59,44 @@ async function potret(kar, px) {
   return { k, w, h };
 }
 
-function ambil(kar, px, dulu) {
-  const kunci = JSON.stringify([px, kar.equipped, kar.skinTone, kar.hairColor, kar.body, kar.bentuk]);
+/* NPC wajahnya tetap: lembarnya sudah dipotret di tools/dunia-kyoto/lembar-npc.mjs, HP tinggal membuka gambarnya */
+async function buka(id, px) {
+  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px), r = await fetch(`./assets/dunia/npc-lembar/${id}.webp?v=20261228a`);
+  if (!r.ok) throw new Error("lembar " + id + " " + r.status);
+  return { k: await createImageBitmap(await r.blob(), { resizeWidth: w * 8, resizeHeight: h * LANGKAH.length, resizeQuality: "high" }), w, h };   // dibuka di luar thread utama: jalan tidak tersendat
+}
+
+/* lembar karakter siswa disimpan di perangkat: memotretnya hanya sekali per baju. Service worker membuang simpanan ini tiap rilis baru, jadi gambar lama tidak tertinggal. */
+async function dariSimpanan(kunci, px, buat) {
+  const u = "./potret/" + encodeURIComponent(kunci), c = await window.caches?.open("shirose-potret").catch(() => null), w = Math.round(LEBAR * px), h = Math.round(TINGGI * px);
+  const r = await c?.match(u).catch(() => null);
+  if (r) try { return { k: await createImageBitmap(await r.blob()), w, h }; } catch (e) {}
+  const jadi = await buat();
+  if (c) jadi.k.toBlob(async b => { try { const lama = await c.keys(); if (lama.length > 7) await c.delete(lama[0]); if (b) await c.put(u, new Response(b)); } catch (e) {} }, "image/webp", .92);   // penyimpanan penuh: cukup dipotret lagi lain kali
+  return jadi;
+}
+
+export function ambil(kar, px, dulu, id) {
+  const kunci = id ? id + px : JSON.stringify([px, kar.equipped, kar.skinTone, kar.hairColor, kar.body, kar.bentuk]);
   if (!lembar.has(kunci)) {
     if (lembar.size > 40) lembar.delete(lembar.keys().next().value);
-    const p = jadwal(() => potret(kar, px), dulu);
+    const p = jadwal(() => id ? buka(id, px).catch(() => potret(kar, px)) : dariSimpanan(kunci, px, () => potret(kar, px)), dulu);
     p.catch(() => lembar.delete(kunci)); lembar.set(kunci, p);
   }
   return lembar.get(kunci);
 }
 
 /** Satu potret 3D (arah 0 = depan) sebagai kanvas. */
-export async function potretDepan(kar, px = .62, arah = 0) {
-  const { k, w, h } = await ambil(kar, px, true), c = document.createElement("canvas");
+export async function potretDepan(kar, px = .62, arah = 0, id) {
+  const { k, w, h } = await ambil(kar, px, true, id), c = document.createElement("canvas");
   c.width = w; c.height = h; c.className = "dn-3d"; c.getContext("2d").drawImage(k, arah * w, 0, w, h, 0, 0, w, h);
   return c;
 }
 
 /** Ganti gambar SVG di `me` (.dn-me/.dn-ni) dengan sprite 3D. Dikerjakan berurutan saat browser senggang. */
-export function pasang3D(me, kar, px = .48) {
+export function pasang3D(me, kar, px = .48, id) {
   const av = me?.querySelector(".dn-av"); if (!av) return Promise.resolve();
-  return ambil(kar, px).then(({ k, w, h }) => {
+  return ambil(kar, px, false, id).then(({ k, w, h }) => {
     if (!me.isConnected) return;
     const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = w; c.height = h; c.className = "dn-3d";
     let akhir = "", henti = 0;
