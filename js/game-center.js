@@ -305,5 +305,9 @@ function mulaiBaca() {
 }
 
 export const GAME_ROUTES = {
-  game: () => renderGameHub(),
+  game: async ([id] = []) => {   // #game/rain langsung memulai permainannya (dipakai TV di Dunia)
+    const h = await renderGameHub();
+    if (GAMES[id]) setTimeout(() => GC.mulai(id), 0);
+    return h;
+  },
 };

@@ -11,7 +11,7 @@ import benda as b
 import rakit as r
 import ruang
 from rakit import G, Tanah, kain, rng
-from sendagi import sendagi, sudou
+from sendagi import sekolah, sendagi, sudou, ueno
 
 
 def tepi_hutan(titik, jenis=("daun", "matsu", "daun")):
@@ -243,120 +243,11 @@ def pelabuhan():
     b.payung(33, 78), b.payung(67, 78), b.nobori(13, 86, "#2c5aa0", "魚"), b.nobori(86, 86, "#c8402f", "船")
 
 
-def sekolah():
-    """sekolah kayu era Meiji (gaya giyofu): sayap dua lantai + menara lonceng segi delapan"""
-    t = Tanah()
-    t.poli("tanah", [(14, 46), (86, 46), (89, 83), (11, 83)])
-    t.poli("ubin", [(46.6, 46), (53.4, 46), (53.4, 104), (46.6, 104)])
-    t.poli("batu", [(-4, 95.5), (104, 95.5), (104, 106), (-4, 106)])
-    t.jalan("tanah", [(4, 90), (4, 60), (6, 40)], 3)
-    t.elips("air", 90, 38, 6, 6)
-    t.bangun()
-    g = G(50, 45)
-    d, h = 12, 5.6
-
-    def jendela(x, y, z, w=2.5, t=3.1):
-        g.kotak("kaca", x, y - .1, z, w, .2, t)
-        g.kotak("kayu", x, y - .2, z - .25, w + .7, .4, .28), g.kotak("kayu", x, y - .2, z + t, w + .7, .4, .32)
-        for a in (-w / 2, 0, w / 2):
-            g.kotak("putih", x + a, y - .2, z, .2, .22, t)
-        for q in (1 / 3, 2 / 3):
-            g.kotak("putih", x, y - .2, z + t * q, w, .22, .14)
-
-    for sx in (-1, 1):   # dua sayap
-        cx, w = sx * 27, 38
-        g.kotak("batu", cx, d / 2 + 1, 0, w + .8, d + .8, 1.1)
-        g.kotak("putih", cx, d / 2 + 1, 1.1, w, d, h * 2 + 1)
-        g.kotak("papan", cx, .95, 1.1, w, .2, 1.3)
-        g.kotak("kayu", cx, .9, 1.1 + h, w + .3, .4, .5)
-        for a in np.linspace(-w / 2, w / 2, 8):
-            g.kotak("kayu", cx + a, .9, 1.1, .45, .4, h * 2 + 1)
-        for a in np.linspace(-w / 2, w / 2, 8)[:-1]:
-            for z in (2.7, 2.7 + h):
-                jendela(cx + a + w / 14, .9, z)
-        g.atap("limas", w + 4, d + 4, 5.6, h * 2 + 2, x=cx, y=d / 2 + 1, naik=.8)
-    W, D = 17, 15   # badan tengah menonjol
-    g.kotak("batu", 0, D / 2 - 2, 0, W + .8, D + .8, 1.1)
-    g.kotak("putih", 0, D / 2 - 2, 1.1, W, D, h * 2 + 1.8)
-    for a in (-W / 2, W / 2):
-        for k in range(9):
-            g.kotak("batu", a, -2, 1.1 + k * 1.35, 1.1 if k % 2 else .8, .5, 1.2)
-    g.kotak("kayu", 0, -2.1, 1.1 + h, W + .3, .4, .5)
-    for a in (-5.6, 5.6):
-        jendela(a, -2.05, 2.7)
-    for a in (-5.6, 0, 5.6):
-        jendela(a, -2.05, 2.9 + h, 2.7, 3)
-    g.atap("irimoya", W + 5, D + 4.5, 6, h * 2 + 2.8, y=D / 2 - 2, naik=1.1)
-    zc = h * 2 + 8   # menara lonceng
-    c = D / 2 - 2
-    g.tiang("putih", 0, c, zc - 2, 3.1, 6.4, n=8)
-    for k in range(8):
-        a = (k + .5) * math.pi / 4
-        g.tiang("kayu", math.cos(a) * 3.05, c + math.sin(a) * 3.05, zc - 1, .24, 5.4, n=6)
-        if math.sin(a) < 0:
-            q = k * math.pi / 4
-    for a in (-math.pi / 2, -math.pi / 4, -3 * math.pi / 4):
-        g.kotak("kaca", math.cos(a) * 2.9, c + math.sin(a) * 2.9, zc + 1, 1.5, .25, 2.4, rot=a + math.pi / 2)
-    g.tiang("merah", 0, c, zc + 4.3, 3.5, .35, n=8)
-    g.tiang("genteng", 0, c, zc + 4.6, 4.3, 3.4, .3, 8)
-    g.tiang("emas", 0, c, zc + 7.8, .18, 3), g.gumpal("emas", 0, c, zc + 9.2, .5, 1, 0, 6)
-    # serambi masuk beratap lengkung
-    for a in (-4.4, 4.4):
-        g.tiang("batu", a, -7, 0, .7, .8), g.tiang("putih", a, -7, .6, .42, 5.8)
-    g.kotak("kayu", 0, -7, 6, 10, .6, .7)
-    g.atap("pelana", 11.4, 7.4, 3.2, 6.6, x=0, y=-5.2, naik=.3, putar=False, m="genteng")
-    g.kotak("kayutua", 0, -2.15, 1.1, 5.4, .3, 4.6)
-    for a in (-1.3, 1.3):
-        g.kotak("kaca", a, -2.35, 2.2, 1.9, .2, 3)
-    g.kotak("batumuda", 0, -5, 0, 10, 6, .55)
-    g.kotak("kayutua", 0, -9.1, 6.4, 15.6, .3, 2.5), g.kotak("kayumuda", 0, -9.26, 6.6, 15.2, .2, 2.1)
-    g.tulis("SHIROSE NIHONGO", 0, -9.4, 7.65, 1.75)
-    g.selesai()
-    # pagar tembok + gerbang
-    b.tembok(-2, 93.5, 43.8, 93.5), b.tembok(56.2, 93.5, 102, 93.5)
-    b.gerbang(50, 93.5, 12, 7.6, H=4.2, papan="学校", d=5)
-    # halaman: jalan sakura, tiang bendera, sumur, ayunan bangku
-    for x in (42.6, 57.4):
-        for y in (63, 74, 85.5):
-            b.pohon(x, y, "sakura", .95)
-        for y in (57.5, 68.5, 80):
-            b.lentera(x, y, .8)
-    b.payung(30, 66), b.payung(70, 66), b.bangku(24, 78), b.bangku(76, 78), b.sumur(20, 61)
-    g = G(78, 60, kelas="occ", jari=(.5, .5))
-    g.tiang("batu", 0, 0, 0, .8, .6), g.tiang("kayumuda", 0, 0, 0, .18, 15)
-    g.kotak("putih", 2.5, 0, 11.4, 4.8, .06, 3.2)
-    g.tabung("merah", [(2.5, -.06, 13), (2.5, .06, 13)], .95, 20)
-    g.selesai()
-    # kebun sekolah + kolam koi
-    for x0 in (11.5, 18):
-        k = G(x0, 87.5, kelas="occ", jari=(2.6, 1.4))
-        for i in range(2):
-            k.kotak("tanahgelap", 0, i * 1.9, 0, 7.4, 1.1, .4)
-            for j in range(6):
-                k.gumpal("sayur" if x0 < 15 else "jeruk", -3.1 + j * 1.25, i * 1.9, .6, .5, .8, .1, 5)
-        k.selesai()
-    g = G(90, 38, kelas="hias")
-    for _ in range(9):
-        x, y = rng.uniform(-6, 6), rng.uniform(-4.5, 4.5)
-        g.gumpal(["jeruk", "putih", "merah"][int(rng.integers(3))], x, y, -.72, .55, .25, 0, 5)
-    g.selesai()
-    for x, y in ((84, 40), (96, 42), (90, 31.5), (85, 33)):
-        b.batu(x, y, .9)
-    # hutan & kota di belakang
-    b.pagoda(80, 24, s=.72), b.machiya(15, 24, 17, 10, "#7b3f8f", s=.85), b.machiya(27, 21, 15, 10, "#23456b", s=.85)
-    b.machiya(66, 19.5, 17, 10, "#8a3b2f", s=.85), b.machiya(39, 18, 13, 9, "#2f5d50", s=.85)
-    tepi_hutan([(3, 8), (10, 5), (18, 9), (26, 5), (34, 8), (42, 5), (58, 5), (66, 8), (74, 5), (82, 9), (90, 5), (97, 9), (2, 20), (8, 17), (92, 19), (98.5, 22), (7, 29), (1.5, 33), (97.5, 32), (22, 13), (78, 13)], ("daun", "matsu", "sakura", "daun"))
-    for x, y, m in ((9.5, 45, "sakura"), (3, 48, "daun"), (10, 58, "momiji"), (9, 72, "sakura"), (90, 52, "sakura"), (97, 55, "matsu"), (93, 66, "ginkgo"), (92, 79, "sakura"), (98, 88, "daun"), (1.5, 74, "matsu"), (84, 88, "sakura"), (1.5, 90, "sakura"), (26, 88, "sakura"), (74, 88, "sakura")):
-        b.matsu(x, y, .95) if m == "matsu" else b.pohon(x, y, m, .95)
-    for x in list(np.arange(18, 44, 3.4)) + list(np.arange(57.5, 84, 3.4)):
-        b.semak(float(x), 47.5, .72, "sakura")
-
-
 if __name__ == "__main__":
     keluar, nama = os.path.abspath(sys.argv[1]), sys.argv[2]
     r.siap()
-    {"kota": kota, "pasar": pasar, "pelabuhan": pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini}[nama]()
+    {"kota": kota, "pasar": pasar, "pelabuhan": pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini}[nama]()
     assert len(r.GRUP) < 255, "terlalu banyak benda untuk id 8-bit"
     with open(os.path.join(keluar, nama + (r.MUSIM and "-" + r.MUSIM) + ".json"), "w") as f:
         json.dump(r.GRUP, f)
-    r.render(keluar, nama, int(sys.argv[3]) if len(sys.argv) > 3 else 96, float(sys.argv[4]) if len(sys.argv) > 4 else 1, **({"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou") else {}))
+    r.render(keluar, nama, int(sys.argv[3]) if len(sys.argv) > 3 else 96, float(sys.argv[4]) if len(sys.argv) > 4 else 1, **({"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah") else {}))

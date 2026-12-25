@@ -16,7 +16,7 @@ await pg.evaluate(async ([css, links, B]) => {
   window.__m = await import(B + "js/dunia.js");
   document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
 }, [css, fs.readdirSync("css").filter(f => f.endsWith(".css")), B]);
-const rute = await pg.evaluate(() => ["halaman", "kamar", "konbini"].flatMap(id => window.__m.SCENES[id].titik.flatMap(t => [t.route, ...(t.menu || []).map(m => m.route)])).filter(Boolean));
+const rute = await pg.evaluate(() => { const isi = (t) => [t.route, ...(t.menu || []).flatMap(isi)]; return Object.values(window.__m.SCENES).flatMap(s => s.titik.flatMap(isi)).filter(r => r && !r.startsWith("ssw-peta/")).map(r => r.split("/")[0]); });
 const asing = rute.filter(r => !new RegExp(`(["'\`]${r}["'\`]|[\\s{,]${r}\\s*[:(,])`).test(html));
 ok(rute.length > 10 && !asing.length, `${rute.length} rute menu dikenal index.html ${asing}`);
 await pg.evaluate(() => DN.pergi("halaman")); await pg.waitForTimeout(1200);
@@ -45,5 +45,17 @@ await pg.evaluate(() => DN.profil()); await pg.waitForTimeout(600);
 ok(await pg.locator("#dn-dlg h3").innerText() === "Kamu" && await pg.locator(".dn-pf-a svg").count() === 1, "kartu profil: nama + karakter");
 if (foto) { await pg.waitForFunction(() => document.getElementById("dn-me")?.__lembar, null, { timeout: 30000 }).catch(() => {}); await pg.evaluate(() => DN.profil()); await pg.screenshot({ path: `${foto}/ruang-profil.png` });
   await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(800); await pg.screenshot({ path: `${foto}/ruang-profil-hp.png` }); }
+// TV: dua pilihan. Dunia King SSW mengganti penampilan pemain; game dibuka langsung
+await pg.evaluate(() => { DN.tutupDlg(); DN.kelas(window.__m.SCENES.kamar.titik.find(t => /^TV/.test(t.label))); });
+ok(await pg.locator("#dn-dlg .btn:not(.ghost)").count() === 2, "TV: dua pilihan");
+await pg.evaluate(() => DN.buka(1));
+ok(await pg.locator("#dn-dlg .btn", { hasText: "Shiritori" }).count() === 1 && await pg.locator("#dn-dlg .btn", { hasText: "Rain" }).count() === 1, "TV: daftar game");
+await pg.evaluate(() => { DN.kelas(window.__m.SCENES.kamar.titik.find(t => /^TV/.test(t.label))); DN.buka(0); }); await pg.waitForTimeout(3000);
+ok(/KING SSW/.test(await pg.locator("#nm-dn-me").innerText()) && await pg.locator(".dn-koin").count() === 20, "dunia King SSW: 20 kapal, pemain jadi KING SSW");
+if (foto) { await pg.waitForFunction(() => document.getElementById("dn-me")?.__lembar, null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(3000); await pg.screenshot({ path: `${foto}/ruang-king.png` }); }
+// loket sekolah membuka daftar harga yang sudah ada, di level yang dipilih
+await pg.evaluate(() => { DN.pergi("aula"); window.openPricing = (i) => { window.__harga = i; }; DN.kelas(window.__m.SCENES.aula.titik.find(t => /^Loket/.test(t.label))); });
+ok(await pg.locator("#dn-dlg .btn:not(.ghost)").count() === 5, "loket: N5 sampai N1"); await pg.evaluate(() => DN.buka(2));
+ok(await pg.evaluate(() => window.__harga) === 0, "loket membuka harga JLPT");
 ok(!errs.length, "tanpa error halaman " + errs.join("|"));
 await br.close();

@@ -3,7 +3,7 @@
 const PILIHAN = [
   ["belajar", "学", "勉強", "Belajar", "JLPT, JFT, Kana, Kaiwa, SSW, dan Mensetsu. Pilih level dan mulai.", "home"],
   ["jepang", "日", "日本", "Seputar Jepang", "Info Jepang, Budaya, Peta Wisata, Dialek, Cerita & Berita.", "lainnya"],
-  ["kerajaan", "都", "みやこ", "Shirose Sendagi", "Jalan-jalan di kota Sendagi, Tokyo: toko, akademi, kuil, pelabuhan SSW, dan arena bos.", "dunia"],
+  ["kerajaan", "都", "みやこ", "Shirose Sendagi", "Jalan-jalan di kota Sendagi, Tokyo: kamar sendiri, toko, kafe, klinik, sekolah, Taman Ueno, dan dunia King SSW.", "dunia"],
   ["game", "遊", "ゲーム", "Ruang Game", "Mini game kosakata: Kilat Arti, Kartu Kembar, dan Tebak Bacaan.", "game"],
 ];
 const CSS = `#tj-ov{display:block!important;position:fixed;inset:0;z-index:9000;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:24px 16px;background:linear-gradient(to bottom,var(--navy-4,#16213a),var(--navy,#0b1426))}

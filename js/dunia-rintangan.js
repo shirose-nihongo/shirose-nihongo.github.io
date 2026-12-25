@@ -57,6 +57,7 @@ export const RINTANGAN = {
   "kelas-mensetsu": { r: [], p: [], buka: [], lantai: [[[17.3,65],[50,39.6],[83,65],[57,87],[57,100],[43,100],[43,87]]] },
   "kelas-kana": { r: [], p: [], buka: [], lantai: [[[10.2,65],[50,36],[89.8,65],[58,88.5],[58,100],[42.7,100],[42.7,88.5]]] },
 };
+Object.assign(RINTANGAN, { lapakbuku: RINTANGAN.buku, serbaada: RINTANGAN.baju });   // toko di pasar memakai gambar ruangan yang sama
 const dalamPoli = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
 
 /* true bila titik kaki (x%, y%) menabrak rintangan di scene itu */

@@ -21,6 +21,11 @@ export const NPC = {
 
   kasir: N("Bang Ucup", "ウチュプ", "Kasir shift malam SHIROSE MART. Sudah mengucapkan 'irasshaimase' lebih dari sejuta kali, sampai pernah keceplosan bilang begitu ke pintu kulkasnya sendiri.", "n5", 5000, .62, { rupa: ["tan", "#2a2a2a", "hr_kcomma", "o2_kemeja_putih"] }),
 
+  dokter: N("Dokter Lestari", "レスタリ先生", "Dokter klinik Sendagi yang menulis resep dengan huruf paling rapi se-Tokyo. Katanya, tulisan yang terbaca sudah setengah obatnya.", "n3", 4000, .72, { rupa: ["light", "#2b1d16", "fh_ponytail", "o2_jas_putih"] }),
+  barista: N("Mas Galih", "ガリ", "Barista kafe yang hafal pesanan semua orang, tapi selalu lupa di mana menaruh kacamatanya sendiri.", "n4", 4400, .66, { rupa: ["tan", "#3b2a22", "hr_kmanbun", "o_kemeja_kotak"] }),
+  lapakbuku: N("Mbah Karso", "カルソ", "Penjual buku bekas di pasar. Dia selalu menyelipkan satu kartu kosakata di halaman terakhir, supaya pembelinya membaca sampai habis.", "n3", 4300, .7, { rupa: ["medium", "#c9c9d0", "short", "o_yukata_biru"] }),
+  serbaada: N("Ibu Tuti", "トゥティ", "Pemilik toko serba ada yang menjual segalanya kecuali kesabaran. Itu, katanya, harus dibawa sendiri dari rumah.", "n5", 5000, .6, { rupa: ["light", "#5a4636", "fh_cepol_atas", "o_yukata_biru"] }),
+
   // ---- warga kota (berkeliaran di Kerajaan) ----
   kaito: N("Dimas", "ディマス", "Penjaga gerbang istana yang selalu berdiri tegak. Rahasianya: dia sebenarnya takut ketinggian, jadi dia memilih jaga di tanah.", "n4", 4500, .66, { rupa: ["medium", "#2b2b2b", "spiky", "o_armor_samurai", { item_tangan: "hh_yari" }] }),
   yuna: N("Yuni", "ユニ", "Pedagang keliling yang menjual apa saja asal bisa dijelaskan dalam satu kalimat bahasa Jepang. Dagangannya sering habis karena pembelinya sibuk ngobrol.", "n5", 5000, .6, { rupa: ["light", "#6b3e26", "fh_lurus_panjang", "o_yukata_biru"] }),
