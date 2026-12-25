@@ -7,7 +7,7 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261223c";
+import { Musik } from "./musik.js?v=20261227a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261223c";
 
@@ -85,14 +85,14 @@ export async function renderDuel() {
 }
 
 const DU = window.DU = {
-  async menu() { stop(); const el = root(); if (el) el.outerHTML = await renderDuel(); },
+  async menu() { stop(); Musik.tema("ruanggame"); const el = root(); if (el) el.outerHTML = await renderDuel(); },
   async mulai(id) {
     stop();
     const el = root(); if (!el) return;
     const l = (id === "__npc" && window.__duelNpc) || LAWAN.find(x => x.id === id); if (!l) return;
     el.innerHTML = `<div class="du-msg">Memuat…</div>`;
     let v; try { v = await vocab(l.lv); } catch (e) { el.innerHTML = `<div class="du-msg">${esc(e.message)}</div><button class="btn" onclick="DU.menu()">Kembali</button>`; return; }
-    Musik.tempur();
+    Musik.tema(l.bos ? "bos" : "npc"); if (l.bos) Musik.sfx("bos");
     D = { l, v, hpP: HP, hpL: HP, no: 0, kunci: false, selesai: false };
     el.classList.add("du-penuh");   // duel memenuhi seluruh layar
     el.innerHTML = `<div class="du-stage" id="du-stage" style="background-image:url(./assets/dunia/sendagi/arena.webp)">
@@ -151,7 +151,7 @@ const DU = window.DU = {
   },
   async akhir(menang) {
     if (!D) return;
-    D.selesai = true; Musik.berhenti(); const l = D.l;
+    D.selesai = true; Musik.berhenti(); Musik.sfx(menang ? "menang" : "kalah"); const l = D.l;
     document.getElementById("du-p")?.classList.add(menang ? "menang" : "kalah");
     document.getElementById("du-l")?.classList.add(menang ? "kalah" : "menang");
     let hadiah = "";

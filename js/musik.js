@@ -1,4 +1,5 @@
-/* Musik latar Kerajaan Shirose — dibuat langsung oleh kode (Web Audio), tanpa file audio.
+/* Musik & SFX seluruh web. Halaman belajar, toko, game, dan duel memakai lagu rekaman di assets/musik/ (dibuat dengan skill shirose-musik,
+ * sampel instrumen FluidR3 GM oleh Frank Wen, lisensi MIT); peta Dunia memakai musik yang dibuat langsung oleh kode (Web Audio) di bawah ini.
  * 5 gaya santai untuk lobi/peta (bisa dipilih pemain) + 1 gaya tegang tempo cepat khusus duel/bos (tidak bisa diganti).
  * Autoplay diblokir browser sampai ada ketukan pertama, jadi musik menunggu gestur lalu mulai sendiri. */
 const KUNCI = "shirose-musik";
@@ -204,6 +205,7 @@ function tick() {
 }
 function jalan(m) {
   const c = siap(); if (!c) return;
+  hentiFile();
   if (mode === m && timer) return;
   berhenti(true); mode = m; bar = 0;
   const lanjut = () => { if (mode !== m || timer) return; nextT = ctx.currentTime + 0.15; if (m === "lobi" && P.gaya === "hujan") hujan(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 1.2); timer = setInterval(tick, 120); tick(); };
@@ -214,19 +216,111 @@ export function berhenti(cepat) {
   sumber.forEach(s => { try { s.stop(); } catch (e) {} }); sumber = [];
   if (ctx && master) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + (cepat ? 0.05 : 0.6)); }
 }
-const buka = () => { if (mode && ctx && ctx.state !== "running") ctx.resume().then(() => { if (mode) { const m = mode; mode = null; jalan(m); } }).catch(() => {}); };
-if (typeof window !== "undefined") ["pointerdown", "keydown", "touchend"].forEach(e => window.addEventListener(e, buka, { passive: true }));
+const buka = () => { if (!mode) return bukaFile(); if (ctx && ctx.state !== "running") ctx.resume().then(() => { if (mode) { const m = mode; mode = null; jalan(m); } }).catch(() => {}); };
+["pointerdown", "keydown", "touchend"].forEach(e => window.addEventListener(e, buka, { passive: true }));
 export const lobi = (t) => { if (t && t !== tema) { tema = t; if (timer && P.gaya === "otomatis") berhenti(true); } mode = "lobi"; jalan("lobi"); };
 export const tempur = () => jalan("tempur");
 export const Musik = {
-  lobi, tempur, berhenti, tema: (id) => { if (BIRAMA[id]) jalan(id); }, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
+  lobi, tempur, tema: pilihLagu, sfx, hampir, halaman, berhenti() { berhenti(); hentiFile(); }, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
   setGaya(id) { if ((!BIRAMA[id] && id !== "otomatis") || ["tempur", "kerajaan", "desa", "ruanggame", "maingame"].includes(id)) return; P.gaya = id; simpan(); if (mode === "lobi") { mode = null; jalan("lobi"); } },
-  setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); },
-  setVol(v) { P.vol = Math.max(0, Math.min(1, v)); simpan(); if (master && P.aktif) master.gain.linearRampToValueAtTime(P.vol, ctx.currentTime + 0.1); },
+  setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); if (mau) { if (P.aktif) bukaFile(); else matikan(); } },
+  setVol(v) { P.vol = Math.max(0, Math.min(1, v)); simpan(); if (master && P.aktif) master.gain.linearRampToValueAtTime(P.vol, ctx.currentTime + 0.1); aturBus(); },
 };
-if (typeof window !== "undefined") window.Musik = Musik;
-// pindah ke halaman selain Dunia/duel → musik berhenti
-if (typeof window !== "undefined") window.addEventListener("hashchange", () => { if (!/^#(dunia|duel|game)/.test(location.hash)) berhenti(); });
+window.Musik = Musik;
+
+/* ---------- lagu rekaman (assets/musik/*.mp3) ---------- */
+const LAGU = { belajar: ["belajar1", "belajar2", "belajar3"], toko: ["shop"], jelajah: ["jelajah"], ruanggame: ["game1"], maingame: ["game2"], mikir: ["game_mikir"], npc: ["duel_npc"], bos: ["bos_oni"] };
+const CADANGAN = { ruanggame: "ruanggame", maingame: "maingame", mikir: "maingame", npc: "tempur", bos: "tempur" };   // hemat data / lagu gagal diunduh → musik buatan kode
+// halaman → lagu; null = hening (ujian, latihan mendengar & bicara, login). Yang tidak tertulis = lagu belajar.
+const HALAMAN = [
+  [/^(ujian\/.+|jlpt\/[^/]+\/[^/]+\/.+|jft-tes|sylabus-ujian|choukai|kaiwa|mensetsu|login|masuk|daftar|kunci)/, null],
+  [/^(shop|gacha|inventory|wardrobe)/, "toko"],
+  [/^(cerita|peta|budaya|lainnya|sj-|info-|dialek)/, "jelajah"],
+  [/^duel/, "ruanggame"],
+];
+// mau = lagu yang diminta halaman; kini = lagu yang sedang diunduh/diputar; putaran = nomor urut supaya unduhan yang kedaluwarsa dibuang
+let mau = null, kini = null, putaran = 0, main = null, bus = null, suara = new Set(), tRedup = 0;
+const hemat = () => { const c = navigator.connection || {}; return !!c.saveData || /2g$/.test(c.effectiveType || ""); };
+const ambil = async (n) => {
+  const r = await fetch("./assets/musik/" + n + ".mp3"); if (!r.ok) throw new Error(n + " " + r.status);
+  const d = await r.arrayBuffer(); return new Promise((ok, no) => ctx.decodeAudioData(d, ok, no));
+};
+function aturBus(detik = 0.3) {
+  if (!bus) return; const t = ctx.currentTime;
+  bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(P.aktif ? P.vol * (tRedup ? 0.08 : 0.75) : 0, t + detik);
+}
+function matikan() {
+  putaran++; kini = null; if (!main) return;
+  const t = ctx.currentTime, { s, g } = main; main = null;
+  g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.6); s.stop(t + 0.65);
+}
+function hentiFile() { mau = null; matikan(); }
+/* MP3 punya jeda kosong di awal/akhir; dilewati supaya ulangannya mulus */
+function tepi(b) {
+  const d = b.getChannelData(0), n = d.length, k = Math.round(b.sampleRate * 0.12); let a = 0, z = n - 1;
+  while (a < k && Math.abs(d[a]) < 5e-4) a++; while (z > n - k && Math.abs(d[z]) < 5e-4) z--;
+  return [a === k ? 0 : a / b.sampleRate, (z + 1) / b.sampleRate];
+}
+async function putar(i) {
+  const id = mau, L = LAGU[id], no = ++putaran; let b;
+  try { b = await ambil(L[i % L.length]); }
+  catch (e) { console.warn("lagu", e); if (no === putaran) { mau = null; matikan(); if (CADANGAN[id]) jalan(CADANGAN[id]); } return; }
+  if (no !== putaran) return;
+  matikan(); kini = id; const ini = putaran;
+  if (!bus) { bus = ctx.createGain(); bus.gain.value = 0; bus.connect(ctx.destination); }
+  const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = b;
+  if (L.length === 1) { s.loop = true; [s.loopStart, s.loopEnd] = tepi(b); }
+  else s.onended = () => { if (ini === putaran) putar(i + 1); };
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 1); s.connect(g); g.connect(bus); s.start(); main = { s, g }; aturBus();
+  master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.setValueAtTime(P.vol, t + 0.7);   // efek senjata di duel lewat master
+}
+function pilihLagu(id) {
+  if (!LAGU[id]) return Musik.berhenti();
+  if (mau === id) return;
+  if (hemat()) { if (CADANGAN[id]) jalan(CADANGAN[id]); else Musik.berhenti(); return; }
+  if (mode) berhenti();
+  mau = id; putaran++; if (ctx && ctx.state === "running") bukaFile();
+}
+/* dipanggil tiap ketukan: browser baru mengizinkan suara setelah layar disentuh */
+function bukaFile() {
+  if (!P.aktif || !siap() || (ctx.state === "running" && siapSfx && (!mau || kini === mau))) return;
+  (ctx.state === "running" ? Promise.resolve() : ctx.resume()).then(() => {
+    if (!siapSfx) { siapSfx = true; if (!hemat()) ["balik", "hafal", "belum", "pilih", "benar", "salah"].forEach(n => muatSfx(n).catch(() => {})); }
+    if (mau && kini !== mau) { kini = mau; putar(Math.floor(Math.random() * LAGU[mau].length)); }
+  }).catch(() => {});
+}
+function halaman(h = location.hash.replace(/^#\/?/, "")) {
+  if (/^game/.test(h)) return;   // Ruang Game memilih lagunya sendiri
+  if (/^dunia/.test(h)) return hentiFile();   // peta memakai musiknya sendiri
+  const x = HALAMAN.find(([re]) => re.test(h)); pilihLagu(x ? x[1] : "belajar");
+}
+window.addEventListener("hashchange", () => halaman());
+document.addEventListener("visibilitychange", () => { if (ctx) (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {}); });   // HP dikunci / pindah aplikasi → diam
+
+/* Ada suara orang (audio soal, TTS) → musik mengecil sampai suaranya selesai */
+const bersuara = () => { for (const a of suara) if (a.paused || a.ended || a.error) suara.delete(a); return [...suara].some(a => !a.muted && a.volume > 0) || !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); };
+function redup() {
+  if (tRedup) return;
+  tRedup = setInterval(() => { if (bersuara()) return; clearInterval(tRedup); tRedup = 0; aturBus(0.8); }, 300); aturBus(0.15);
+}
+{ const asli = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { const p = asli.apply(this, arguments); suara.add(this); if (bersuara()) redup(); return p; }; }
+if (window.SpeechSynthesis) { const asli = SpeechSynthesis.prototype.speak; SpeechSynthesis.prototype.speak = function (u) { asli.call(this, u); redup(); }; }
+
+/* ---------- SFX rekaman (assets/musik/sfx/*.mp3) ---------- */
+const _sfx = new Map(), _akhir = {}; let siapSfx = false;
+function muatSfx(n) { if (!_sfx.has(n)) { const p = ambil("sfx/" + n); _sfx.set(n, p); p.catch(() => _sfx.delete(n)); } return _sfx.get(n); }
+async function sfx(n) {
+  const t0 = performance.now(); if (!P.aktif || !ctx || t0 - (_akhir[n] ?? -1e3) < 60) return; _akhir[n] = t0;
+  try {
+    if (ctx.state !== "running") await ctx.resume();
+    const b = await muatSfx(n); if (!P.aktif || performance.now() - t0 > 1200) return;   // terlambat (jaringan lambat) → jangan berbunyi di saat yang salah
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = Math.min(1, P.vol * 1.4); s.connect(g); g.connect(ctx.destination); s.start();
+  } catch (e) { console.warn("sfx", n, e); }
+}
+/* sisa waktu ujian (detik): berbunyi sekali saat tinggal 1 menit */
+let _sisa = Infinity;
+function hampir(s) { if (s <= 60 && s > 0 && _sisa > 60) sfx("waktu"); _sisa = s; }
+halaman();
 
 /* ---------- suasana laut (pelabuhan & pulau): tanpa lagu, hanya ombak dan burung camar ---------- */
 function ombak(t, dur, v) {

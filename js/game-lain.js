@@ -175,11 +175,11 @@ export const susun = (C) => {
   };
   G.aksi = (n, i) => {
     if (!soal || soal.beku) return;
-    if (n === "ambil") soal.pakai.push(i); else if (n === "lepas") soal.pakai.pop();
+    window.Musik?.sfx("pilih"); if (n === "ambil") soal.pakai.push(i); else if (n === "lepas") soal.pakai.pop();
     if (soal.pakai.length === soal.bank.length) {
       const jadi = soal.pakai.map(k => soal.bank[k]).join("");
-      if (jadi === soal.s.replace(/[。！？!?]$/, "")) { G.benar++; G.combo++; G.skor += 15 + Math.min(G.combo - 1, 5) * 3; G.no++; return baru(); }
-      G.combo = 0; soal.pakai = []; return gambar("Belum tepat, coba lagi. Jawaban: " + soal.p.join(" "));
+      if (jadi === soal.s.replace(/[。！？!?]$/, "")) { G.benar++; G.combo++; G.skor += 15 + Math.min(G.combo - 1, 5) * 3; G.no++; window.Musik?.sfx("benar"); return baru(); }
+      G.combo = 0; soal.pakai = []; window.Musik?.sfx("salah"); return gambar("Belum tepat, coba lagi. Jawaban: " + soal.p.join(" "));
     }
     gambar();
   };
@@ -245,7 +245,7 @@ export const shiritori = async (C) => {
     if (S.tamat) { const skor = S.skor * 15 + (S.hasil === "menang" ? 40 : 0); setTimeout(() => { if (C.alive() && G.S === S) C.selesai("Shiritori", skor, S.alasan); }, 1800); }
   };
   G.aksi = (n) => {
-    if (n === "kirim") { const i = document.getElementById("gc-sr-i"); if (!i) return; G.pesan = m.jawabShiri(G.S, i.value) || ""; gambar(); }
+    if (n === "kirim") { const i = document.getElementById("gc-sr-i"); if (!i) return; G.pesan = m.jawabShiri(G.S, i.value) || ""; window.Musik?.sfx(G.pesan ? "salah" : "benar"); gambar(); }
     else if (n === "petunjuk") { const k = m.petunjuk(G.S); G.pesan = k ? `Petunjuk: ${k} (${m.arti(k)})` : "Tidak ada petunjuk, kamu bisa menang!"; gambar(); }
   };
   gambar();

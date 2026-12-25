@@ -507,7 +507,7 @@ function fcFinish() {
     P.flash.push({ t: Date.now(), n: FC.ok + FC.ng, ok: FC.ok, ng: FC.ng, label: `${FC.script === "both" ? "Hiragana+Katakana" : SCRIPT_NAME[FC.script]} · ${Math.round((Date.now() - FC.t0) / 1000)} dtk` });
     P.flash = P.flash.slice(-40); touch(); flush();
   }
-  FC.phase = "done"; paintFlash();
+  FC.phase = "done"; window.Musik?.sfx("sesi"); paintFlash();
 }
 
 /* ============================== TES MEMBACA ============================== */
@@ -599,6 +599,7 @@ function paintTest() {
     </div>`;
 }
 function paintTestDone(host) {
+  window.Musik?.sfx("sesi");
   const total = TQ.qs.length, benar = TQ.answers.filter((a, i) => a === TQ.qs[i].correct).length, skor = Math.round(100 * benar / total);
   const wrong = TQ.qs.map((q, i) => ({ q, a: TQ.answers[i] })).filter(x => x.a !== x.q.correct);
   host.innerHTML = `<div class="kc-done"><div class="kc-score ${skor >= 80 ? "good" : skor >= 60 ? "fair" : "poor"} big"><div class="n">${skor}</div><div><b>${benar} dari ${total} benar</b><small>${skor >= 80 ? "Sangat baik!" : skor >= 60 ? "Cukup baik — terus berlatih." : "Ayo ulangi dan hafalkan lagi."}</small></div></div>
@@ -705,14 +706,14 @@ const KC = window.KC = {
   fcSet(k, v) { FC[k] = v; paintFlash(); },
   fcSec(id) { const i = FC.secs.indexOf(id); if (i >= 0) { if (FC.secs.length > 1) FC.secs.splice(i, 1); } else FC.secs.push(id); paintFlash(); },
   fcStart(mode) { FC.q = fcBuild(mode); if (!FC.q.length) { toast("Tidak ada kartu untuk set ini"); return; } Object.assign(FC, { i: 0, shown: false, ok: 0, ng: 0, rep: 0, t0: Date.now(), phase: "run", mode }); paintFlash(); },
-  fcShow() { FC.shown = true; paintFlash(); },
+  fcShow() { FC.shown = true; window.Musik?.sfx("balik"); paintFlash(); },
   fcSay() { const c = FC.q[FC.i]; if (c) say(info(c.t, c.k).w || c.k); },
   fcGrade(ok) {
     const c = FC.q[FC.i]; if (!c) return; const o = pk(c.t, c.k), now = Date.now();
     o.n++; o.s = 1; o.t = now;
     if (ok) { o.ok++; o.box = Math.min(5, o.box + 1); o.due = now + INTERVAL[o.box] * DAY; o.m = o.box >= 3 ? 1 : 0; FC.ok++; }
     else { o.ng++; o.box = 0; o.due = now; o.m = 0; FC.ng++; FC.q.splice(Math.min(FC.q.length, FC.i + 5), 0, { t: c.t, k: c.k, again: true }); }
-    touch(); FC.i++; FC.shown = false; paintFlash(); try { window.Chibi && window.Chibi.react(!!ok); } catch (e) {}
+    touch(); FC.i++; FC.shown = false; paintFlash(); try { window.Chibi && window.Chibi.react(!!ok, ok ? "hafal" : "belum"); } catch (e) {}
   },
   fcRepeat() { const c = FC.q[FC.i]; if (!c) return; FC.rep++; FC.q.splice(Math.min(FC.q.length, FC.i + 4), 0, { t: c.t, k: c.k, again: true }); FC.i++; FC.shown = false; paintFlash(); },
   fcNext() { FC.i++; FC.shown = false; paintFlash(); },

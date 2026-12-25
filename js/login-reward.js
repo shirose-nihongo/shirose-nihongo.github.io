@@ -72,7 +72,7 @@ function kalender(rw, bisaKlaim) {
 const CSS = `.lr-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0}.lr-d{border:1px solid var(--border,#444);border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;background:rgba(255,255,255,.04)}.lr-d b{display:block;font-size:12px}.lr-d span{font-size:20px;display:block}.lr-d.ok{opacity:.55}.lr-d.peti{border-color:#ffb703;background:rgba(255,183,3,.1)}.lr-d.now{outline:2px solid #ef6a9a;animation:lrp 1.2s infinite}@keyframes lrp{50%{transform:scale(1.07)}}.lr-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.lr-opt{cursor:pointer;border:2px solid;border-radius:14px;padding:10px;text-align:center;background:rgba(255,255,255,.05);transition:transform .15s}.lr-opt:hover{transform:translateY(-3px)}.lr-opt .n{font-weight:800;font-size:13px;margin-top:6px}.lr-opt .r{font-size:11px;font-weight:700}`;
 if (typeof document !== "undefined" && !document.getElementById("lr-css")) { const st = document.createElement("style"); st.id = "lr-css"; st.textContent = CSS; document.head.appendChild(st); }
 function tampilPilih(rw) {
-  const p = rw.pending, pt = PETI[p.peti];
+  const p = rw.pending, pt = PETI[p.peti]; window.Musik?.sfx("peti-" + p.peti);
   const m = modal(`<h2 style="margin:0">${pt.ikon} ${pt.nama} terbuka!</h2><p style="color:var(--gray)">Pilih <b>1</b> dari 5 hadiah acak. Yang tidak dipilih hangus.</p>
     <div class="lr-opts">${p.opsi.map(id => { const r = rarOf(id), c = RAR[r][1]; return `<div class="lr-opt" style="border-color:${c};box-shadow:0 0 14px ${c}55" onclick="LR.ambil('${id}')">${gambarItem(id, r, 84, true)}<div class="n">${esc(NAMA[id] || id)}</div><div class="r" style="color:${c}">${RAR[r][0]}</div></div>`; }).join("")}</div>`);
   m.dataset.kunci = "1";
@@ -99,7 +99,7 @@ const LR = window.LR = {
     try { window.awardXP && window.awardXP(d.xp, 0); } catch (e) {}
     try { window.awardKoin && await window.awardKoin(d.koin, "Reward login hari " + h); } catch (e) {}
     try { window.toast && window.toast(`🎁 Hari ${h}: +${d.koin} 🪙 +${d.xp} XP`); } catch (e) {}
-    if (baru.pending) tampilPilih(baru); else bukaLoginReward();
+    if (baru.pending) tampilPilih(baru); else { window.Musik?.sfx("koin"); bukaLoginReward(); }
   },
   async klaimHari(h) {   // khusus akun SEMUA_BUKA: hadiah hari h kapan saja, tanpa mengubah progres harian
     if (!bebas()) return; const d = hadiahHari(h), rw = await muat();

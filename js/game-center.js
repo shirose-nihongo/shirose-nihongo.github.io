@@ -27,7 +27,7 @@ let SSWK = null;   // ssw-core (akses bidang dari guru), dimuat sekali
 const bidangBuka = (slug) => { try { return !SSWK || SSWK.sswAllowed(slug); } catch (e) { return true; } };
 let G = null;   // permainan yang sedang jalan
 
-import * as LAIN from "./game-lain.js?v=20261223c";
+import * as LAIN from "./game-lain.js?v=20261227a";
 const GAMES = {
   rain: { judul: "Rain", jp: "言葉の雨", desk: "Kata jatuh dari atas, jawab arti yang paling bawah sebelum menyentuh tanah", ikon: "🌧️", warna: "#3b82f6" },
   kilat: { judul: "Speed Round", jp: "意味ダッシュ", desk: "60 detik, jawab sebanyak mungkin (salah = -3 detik)", ikon: "⚡", warna: "#f59e0b" },
@@ -77,7 +77,7 @@ OPT.waktu = LS.get("shirose-game-waktu", "normal");
 const WK = { santai: 1.7, normal: 1, cepat: 0.65, tanpa: 0 };
 const mWaktu = () => WK[OPT.waktu] || 1.7;   // game berhitung mundur / Rain: "tanpa batas" dianggap santai
 const musikAktif = () => LS.get("shirose-musik", {}).aktif !== false;
-const musik = (id) => import("./musik.js?v=20261223c").then(m => { if (id) m.Musik.tema(id); return m.Musik; }).catch(() => null);
+const musik = (id) => import("./musik.js?v=20261227a").then(m => { if (id !== undefined) m.Musik.tema(id); return m.Musik; }).catch(() => null);
 const ADA_KANJI = /[\u4e00-\u9fff]/;
 const rbStr = (kata, kana) => (OPT.furi && kana && kana !== kata && ADA_KANJI.test(kata)) ? `<ruby>${esc(kata)}<rt>${esc(kana)}</rt></ruby>` : esc(kata);
 const optMini = () => `<span class="gc-om"><button class="${OPT.furi ? "on" : ""}" data-k="furi" onclick="GC.optIn('furi')" title="Furigana">あ</button><button class="${OPT.arti ? "on" : ""}" data-k="arti" onclick="GC.optIn('arti')" title="Arti">ID</button><button class="${musikAktif() ? "on" : ""}" data-k="musik" onclick="GC.optIn('musik')" title="Musik">♪</button></span>`;
@@ -134,10 +134,13 @@ const GC = window.GC = {
     if (OPT.furi && KANA.size === 0) { try { for (const l of LV) for (const w of await vocab(l)) if (!KANA.has(w.kata)) KANA.set(w.kata, w.kana); } catch (e) {} }
     for (const w of v) if (!KANA.has(w.kata)) KANA.set(w.kata, w.kana);
     G = { id, v, skor: 0, combo: 0, maks: 0, benar: 0, salah: 0, noQT: id === "kilat" || id === "rain" || id === "kartu", qdetik: ({ lawan: 10, sinonim: 12, partikel: 15, trans: 12, dengar: 12, baca: 12, ulang: 12 })[id] || 12 };
-    musik("maingame");
+    musik(id === "dengar" ? null : id === "rain" || id === "kilat" ? "maingame" : "mikir");
     ({ kilat: mulaiKilat, kartu: mulaiKartu, baca: mulaiBaca, rain: () => LAIN.rain(C), shiri: () => LAIN.shiritori(C), susun: () => LAIN.susun(C), lawan: () => LAIN.lawan(C), sinonim: () => LAIN.sinonim(C), dengar: () => LAIN.dengar(C), partikel: () => LAIN.partikel(C), trans: () => LAIN.trans(C), ulang: () => LAIN.ulang(C) })[id]();
   },
-  jawab(i) { G && G.jawab && G.jawab(i); },
+  jawab(i) {
+    if (!G || !G.jawab) return; const g = G, b = g.benar; g.jawab(i);
+    if (!g.tamat) window.Musik?.sfx(g.benar === b ? "salah" : g.combo && g.combo % 5 === 0 ? "combo" : "benar");
+  },
   flip(i) { G && G.flip && G.flip(i); },
   aksi(n, i) { G && G.aksi && G.aksi(n, i); },
   /* YouTube belajar: daftar video per bidang + subtitle yang bisa diketuk (js/youtube-belajar.js) */
@@ -197,7 +200,7 @@ function qt(detik, habis) {
   const m = WK[OPT.waktu]; if (!m) { G.qdl = 0; const b0 = root() && root().querySelector(".gc-qt"); if (b0) b0.remove(); return; }   // tanpa batas waktu
   detik = Math.max(4, Math.round(detik * m));
   G.qtot = detik * 1000; G.qdl = Date.now() + G.qtot; qtbar();
-  const g = G; G.qtimer = setTimeout(() => { if (G === g && root()) habis(); }, G.qtot);
+  const g = G; G.qtimer = setTimeout(() => { if (G === g && root()) { window.Musik?.sfx("salah"); habis(); } }, G.qtot);
 }
 const alive = () => G && root();
 
@@ -214,7 +217,8 @@ function layarSoal(judul, kepala, soal, sub, pilihan) {
   if (G && !G.noQT) qt(G.qdetik || 12, () => G.jawab && G.jawab(-1));
 }
 async function selesai(judul, skor, ringkas) {
-  if (G) clearTimeout(G.qtimer);
+  if (G) { clearTimeout(G.qtimer); G.tamat = true; }
+  window.Musik?.sfx(skor >= 30 ? "menang" : "kalah");
   musik("ruanggame");
   const baru = simpanBest(G.id, skor);
   const h = await hadiah(skor);
@@ -270,10 +274,10 @@ function mulaiKartu() {
   G.flip = (i) => {
     const k = G.kartu[i];
     if (G.kunci || k.up || k.ok) return;
-    k.up = true; G.buka.push(i);
+    k.up = true; G.buka.push(i); window.Musik?.sfx("balik");
     if (G.buka.length === 2) {
       G.langkah++; const [a, b] = G.buka.map(x => G.kartu[x]);
-      if (a.n === b.n) { a.ok = b.ok = true; a.up = b.up = false; G.cocok++; G.buka = []; gambar();
+      if (a.n === b.n) { a.ok = b.ok = true; a.up = b.up = false; G.cocok++; G.buka = []; window.Musik?.sfx("benar"); gambar();
         if (G.cocok === 6) { const detik = Math.round((Date.now() - G.t0) / 1000); const skor = Math.max(0, 200 - (G.langkah - 6) * 8 - detik); /* 6 langkah = sempurna */ clearInterval(G.timer); selesai("Memory Match", skor + G.sisa, `${G.langkah} langkah · ${detik} detik`); }
         return; }
       G.kunci = true; gambar();

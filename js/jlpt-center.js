@@ -315,7 +315,7 @@ async function mulai(lv, jenis, pkgId) {
     durasiMenit: menit, startAt: now, endAt: now + menit * 60000,
     jawaban: {}, tandai: {}, pos: 0, putar: {}, selesai: false,
   };
-  LS.set(SESI_KEY(), sesi);
+  LS.set(SESI_KEY(), sesi); window.Musik?.sfx("mulai");
   window.route(`jlpt/${lv}/${jenis}/${pkgId}`);
 }
 function batalSesi() {
@@ -347,7 +347,7 @@ function mulaiTimer() {
     const sisa = Math.max(0, (s.endAt - now) / 1000), pakai = (now - s.startAt) / 1000;
     const a = document.getElementById("jx-sisa"), b = document.getElementById("jx-pakai");
     if (!a) return stopTimer();     // halaman sudah pindah
-    a.textContent = fmt(sisa); b.textContent = fmt(pakai);
+    a.textContent = fmt(sisa); b.textContent = fmt(pakai); window.Musik?.hampir(sisa);
     a.parentElement.classList.toggle("danger", sisa <= 60);
     a.parentElement.classList.toggle("warn", sisa > 60 && sisa <= 300);
     if (sisa <= 0) { stopTimer(); toast("⏰ Waktu habis — jawaban dikumpulkan otomatis"); kumpulkan(true); }
@@ -458,7 +458,7 @@ function rerender(keepScroll) {
 }
 function jawab(i) {
   if (!E) return;
-  E.sesi.jawaban[E.sesi.pos] = i; simpanSesi(); rerender(true);
+  E.sesi.jawaban[E.sesi.pos] = i; window.Musik?.sfx("pilih"); simpanSesi(); rerender(true);
 }
 function geser(d) {
   if (!E) return;
@@ -557,7 +557,7 @@ async function kumpulkan(timeout) {
     try { FB.recordActivity && FB.recordActivity("ujian", Math.max(1, n.benar + n.salah)).catch(() => {}); } catch (e) {}
     try { window.simpanProgres && window.simpanProgres(); } catch (e) {}
     R = { hasil, pkg, filter: "semua", pos: 0, tersimpan };
-    E = null;
+    E = null; window.Musik?.sfx((s.jenis === "full" ? hitungJLPT(hasil).lulus : n.skor >= 60) ? "lulus" : "selesai");
     document.getElementById("app").innerHTML = htmlHasil();
     toTop();
   } finally { _mengumpulkan = false; }
