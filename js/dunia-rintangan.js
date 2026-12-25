@@ -9,57 +9,6 @@ const pulau = (r) => ({ r, p: [], buka: [], lantai: PULAU_LANTAI });
 const RUANG = (r) => ({ r, p: [], buka: [], lantai: [[[22, 36], [78, 36], [92, 82], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88], [8, 80]]] });
 
 export const RINTANGAN = {
-  kerajaan: {
-    r: [
-      [0, 0, 100, 3.5],                                                 // pohon tepi atas
-      [33.5, 5, 33.5, 28], [33.5, 33, 14, 6], [53, 33, 14, 6],          // istana + tembok (gerbang 47,5–53 terbuka)
-      [8, 6, 17, 20],    // bengkel senjata + pohon tepi kiri
-      [8, 29, 17, 23],                                                  // toko baju
-      [9, 55, 17, 23],                                                  // salon
-      [76, 4, 17, 23],                                                  // toko buku
-      [77, 29, 17, 26],                                                 // akademi (halaman berpagar)
-      [77, 59, 17, 23],               // kedai + pohon kanan
-      [47.5, 52, 3.5, 8],                                               // lentera plaza
-      [54, 68, 13, 19], [60, 82, 12, 8],                                // kuil + pagar
-      [32, 66, 5, 8], [35, 75, 6, 8], [40, 72, 5, 8], [43, 82, 7, 8],   // cemara
-    ],
-    p: [
-      [[0, 81], [17, 84], [17, 93], [0, 94]],                           // sungai kiri
-      [[28, 88], [35, 85], [44, 80], [53, 75], [56, 80], [48, 88], [38, 93], [28, 96]],   // sungai sebelah kuil
-    ],
-    buka: [],
-  },
-  desa: {
-    r: [
-      [0, 0, 100, 1.5],
-      [0, 0, 22, 22], [0, 80, 18, 20], [28, 0, 22, 8],                  // sawah
-      [19, 8, 17, 25], [8, 29, 20, 14],                                 // rumah jerami + kebun berpagar
-      [41, 5, 12, 19], [52, 2, 18, 24],                                 // kolam onsen + rumah pemandian
-      [12, 40, 3, 4],                                                   // papan
-      // pasar (kios, sumur, peti): sengaja boleh ditembus
-      [5, 52, 18, 26],                                                  // toko buku
-      [20, 69, 19, 23], [43, 71, 17, 22],                               // konbini + ramen
-      [83, 82, 11, 15],                                                 // gubuk pancing
-      [60, 0, 40, 8], [72, 0, 10, 16], [82, 42, 6, 16], [94, 52, 6, 16],   // tebing atas + pohon
-    ],
-    p: [
-      [[64, 75], [70, 68], [90, 68], [97, 76], [96, 90], [84, 94], [70, 92], [64, 84]],   // kolam pancing
-    ],
-    buka: [[74, 73, 6, 7]],                                             // dermaga pancing
-  },
-  pelabuhan: {
-    // dermaga lurus (y 43-52) + 3 tangga/jembatan ke plaza batu; kios di kiri-kanan, peti, gerbang di bawah tengah
-    r: [[0, 53, 9, 28], [88, 53, 12, 27], [20, 56, 10, 10], [71, 57, 9, 9], [4, 83, 8, 8], [22, 88, 11, 6], [68, 88, 11, 6], [41.5, 80, 3.2, 20], [55.3, 80, 3.2, 20], [10, 90, 12, 10], [77, 90, 11, 10]],
-    p: [],
-    buka: [],
-    lantai: [
-      [[0, 43.5], [100, 43.5], [100, 51.8], [0, 51.8]],      // dermaga
-      [[13, 51], [21, 51], [21, 60.5], [13, 60.5]],          // tangga kiri
-      [[46, 51], [54, 51], [54, 60.5], [46, 60.5]],          // jembatan tengah
-      [[79, 51], [87, 51], [87, 60.5], [79, 60.5]],          // tangga kanan
-      [[1, 59], [99, 59], [99, 100], [1, 100]],              // plaza batu
-    ],
-  },
   arena: {
     r: [[12, 45, 9, 35], [79, 45, 9, 35], [47, 28, 6, 6]],
     p: [], buka: [],
@@ -96,8 +45,7 @@ export const RINTANGAN = {
   kuil: RUANG([[46, 38, 8, 5], [19, 45, 6, 35], [76, 45, 6, 35], [23, 55, 7, 12], [70, 55, 7, 12]]),
   rumah: RUANG([[37, 33, 26, 10], [62, 53, 17, 17], [8, 73, 17, 12]]),
   istana: { r: [[15, 70, 6, 16], [81, 70, 6, 16]], p: [], buka: [], lantai: [[[8, 48], [92, 48], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88]], [[43, 30], [57, 30], [57, 48], [43, 48]]] },
-  /* Sekolah Shirose (futuristik): luar, aula, 9 ruang kelas. Hanya tembok/gedung yang menghalangi; meja, kursi, dan perabot sengaja boleh ditembus. */
-  "sekolah": { r: [], p: [[[0,0],[76.5,0],[76.5,48.5],[70,52],[63,55.5],[62.5,61],[46,61],[45,66],[40,68.5],[10,74],[9.5,60],[9.5,27],[0,27]]], buka: [], lantai: [[[0,0],[100,0],[100,73],[83,84],[69.5,91.5],[54,100],[24,100],[17,92],[0,74]]] },
+  /* Sekolah Shirose: aula, 9 ruang kelas. Hanya tembok yang menghalangi; meja, kursi, dan perabot sengaja boleh ditembus. */
   "aula": { r: [], p: [], buka: [], lantai: [[[16.5,32.5],[84.5,32.5],[97,87.5],[64,87.5],[64,100],[36,100],[36,87.5],[3.5,87.5]]] },
   "kelas-n5": { r: [], p: [], buka: [], lantai: [[[10.5,65.5],[50,37],[89.5,65.5],[57,90],[57,100],[43,100],[43,90]]] },
   "kelas-n4": { r: [], p: [], buka: [], lantai: [[[12.3,64.5],[50,41],[87.7,65],[50,93.8],[47.7,92.6],[39.6,100],[21.3,100],[38.3,85.5]]] },
@@ -109,34 +57,15 @@ export const RINTANGAN = {
   "kelas-mensetsu": { r: [], p: [], buka: [], lantai: [[[17.3,65],[50,39.6],[83,65],[57,87],[57,100],[43,100],[43,87]]] },
   "kelas-kana": { r: [], p: [], buka: [], lantai: [[[10.2,65],[50,36],[89.8,65],[58,88.5],[58,100],[42.7,100],[42.7,88.5]]] },
 };
-/* Pohon sakura (kanopi, [x, y, lebar, tinggi] persen gambar; terdeteksi dari warna di gambar). Batang di bawah kanopi = 30% tinggi kanopi.
- * Hanya batangnya yang menghalangi; kanopi digambar ulang DI ATAS karakter yang berdiri di belakangnya (lihat dunia.js, lapisan .dn-occ). */
-import { RUMPUT } from "./dunia-rumput.js?v=20261223c";
-import { KECIL } from "./dunia-kecil.js?v=20261223c";
-export const OCC = {
-  kerajaan: [[20.9, 4.0, 5.8, 8.2], [72.9, 5.3, 4.8, 7.7], [94.3, 16.9, 5.7, 9.8], [0.0, 19.0, 6.7, 10.4], [36.8, 40.6, 5.5, 7.3], [58.6, 40.6, 5.3, 7.3], [0.0, 45.1, 6.5, 10.4], [37.6, 57.1, 5.9, 7.8], [57.2, 57.1, 6.0, 7.7], [50.1, 69.7, 5.7, 7.9], [92.9, 71.6, 7.1, 11.2], [84.3, 83.9, 9.0, 11.4], [30.7, 7.1, 4.9, 7.94, 33.3], [65.4, 9.2, 4.8, 7.58, 67.6], [66.8, 21.8, 4.7, 7.48, 68.8], [32.0, 68.9, 6.4, 10.53, 34.8], [42.4, 73.3, 6.0, 10.43, 45.8], [35.3, 86.8, 7.4, 7.63, 39.3], [61.9, 86.3, 9.5, 10.53, 65.6]],
-  desa: [[31.0, 8.6, 6.3, 10.2], [13.0, 12.8, 7.4, 10.1], [83.1, 41.3, 8.4, 10.8], [32.8, 67.3, 7.5, 11.1]]
-};
-export const tinggiOcc = (h) => h * 1.3;   // kanopi + batang
-for (const [id, list] of Object.entries(OCC)) for (const [x, y, w, h, c] of list) {
-  const dasar = y + tinggiOcc(h), cx = c ?? x + w / 2;
-  (RINTANGAN[id].t ??= []).push(c == null ? [cx - 0.9, dasar - 1.0, 1.8, 1.3] : [cx - 1.3, dasar - 1.6, 2.6, 1.6]);   // batang: sakura lebih ramping dan lebih rendah
-}
-
 const dalamPoli = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
 
 /* true bila titik kaki (x%, y%) menabrak rintangan di scene itu */
-export const GRID = {};   // scene bertile (dunia-peta.js) mendaftarkan fungsi tabrakannya di sini
+export const GRID = {};   // peta luar (dunia-kyoto.js) mendaftarkan fungsi tabrakannya di sini
 export function terhalang(scene, x, y) {
   if (GRID[scene]) return GRID[scene](x, y);
   const o = RINTANGAN[scene]; if (!o) return false;
   if (o.lantai && !o.lantai.some(p => dalamPoli(p, x, y))) return true;
   if (o.buka.some(([cx, cy, rx, ry]) => ((cx - x) / rx) ** 2 + ((cy - y) / ry) ** 2 < 1)) return false;
-  if (o.t?.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)) return true;
-  const k = KECIL[scene];   // lentera, bangku, batu, semak, kios: terblokir persis sesuai siluet
-  if (k && k.d[Math.floor(y / 100 * k.h) * k.w + Math.floor(x / 100 * k.w)] === "1") return true;
-  const g = RUMPUT[scene];   // sel rumput terang tidak pernah terblokir oleh persegi → merah mengikuti siluet
-  if (g && x > 3 && x < 97 && y > 4 && y < 96 && g.d[Math.floor(y / 100 * g.h) * g.w + Math.floor(x / 100 * g.w)] === "1") return false;
   return o.r.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h) || o.p.some(p => dalamPoli(p, x, y));
 }
 

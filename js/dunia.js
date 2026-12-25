@@ -1,5 +1,5 @@
 /* =====================================================================
- * DUNIA — Kerajaan Shirose: peta datar dari atas, jalan ke bangunan, masuk = pindah "dunia" (ruangan dalam).
+ * DUNIA — Miyako Shirose (Kyoto tempo dulu; id scene tetap "kerajaan"): peta datar dari atas, jalan ke bangunan, masuk = pindah "dunia" (ruangan dalam).
  * Karakter : chibi dari sistem karakter repo. Gambar: ./assets/dunia/*.webp
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
@@ -7,13 +7,14 @@
 import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261223c";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, OCC, tinggiOcc } from "./dunia-rintangan.js?v=20261223c";
-/* Kanopi pohon: potongan gambar peta yang digambar lagi di atas karakter bila kaki karakter ada di belakang batang pohon (z-index = y × 10). */
-const occ = (id) => (OCC[id] || []).map(([x, y, w, h0], i) => {
-  const h = tinggiOcc(h0);
-  return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/occ/${id}-${i}.webp?v=20261223c" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round((y + h) * 10)}">`;
-}).join("");   // rintangan: bangunan/pohon/sungai tidak bisa ditembus
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261223c";
+import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261225a";
+import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261225a";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
+import { hadap } from "./arah.js?v=20261225a";   // karakter menoleh 8 arah
+Object.assign(GRID, KISI_KYOTO);
+/* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
+const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) =>
+  `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20261225a" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round(dasar * 10)}">`).join("");
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261225a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261223c";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
@@ -71,7 +72,7 @@ const pulau = (id, nama, ssw, lobi, lx = 50) => ({
   ],
 });
 const K = (id) => KAPAL.find(k => k.pulau === "pulau-" + id);
-/* ===== SEKOLAH SHIROSE (futuristik): jalan tanah kanan-bawah Kerajaan → halaman sekolah → aula → ruang kelas ===== */
+/* ===== SEKOLAH SHIROSE (gedung kayu era Meiji): jalan batu kanan-bawah Miyako → halaman sekolah → aula → ruang kelas ===== */
 const JL = (lv) => [{ label: "📘 Materi", route: "materi" }, { label: "🧠 Hafalan", route: "hafalan" }, { label: "🗓️ Silabus", route: "sylabus" }, { label: "📝 Ujian (Shiken)", route: "ujian" }, { label: "🎧 Choukai (Listening)", route: "choukai" }].map(m => ({ ...m, level: lv }));
 const kelas = (id, nama, spawn, x, y, ex, ey, menu) => ({
   bg: "dalam-" + id, ratio: "3/2", nama, spawn, induk: "aula",
@@ -83,41 +84,41 @@ const PINTU_AULA = [["n5", 21.8, 36, "Ruang N5"], ["n4", 35.9, 36, "Ruang N4"], 
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "peta-kerajaan2", ratio: "1344/756", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 50], spawnDari: { desa: [92, 55], pelabuhan: [16, 92], sekolah: [80, 91] }, warga: WARGA.kerajaan,
+    bg: "kyoto/kerajaan", ratio: "1344/756", luas: 1800, nama: "Miyako Shirose", spawn: [50, 49], spawnDari: { desa: [92, 55.5], pelabuhan: [14.5, 93], sekolah: [77.5, 91] }, warga: WARGA.kerajaan,
     titik: [
-      { x: 50, y: 37, aksi: "masuk", ke: "istana", label: "Istana" },
-      { x: 19, y: 29, aksi: "masuk", ke: "senjata", label: "Dojo Shiken" },
-      { x: 17, y: 54, aksi: "masuk", ke: "baju", label: "Toko Baju" },
-      { x: 20, y: 81, aksi: "masuk", ke: "salon", label: "Salon" },
-      { x: 83, y: 29, aksi: "masuk", ke: "buku", label: "Perpustakaan" },
-      { x: 82, y: 57, aksi: "masuk", ke: "akademi", label: "Akademi" },
-      { x: 83, y: 84, aksi: "masuk", ke: "kedai", label: "Kedai Permainan" },
-      { x: 58, y: 89, aksi: "masuk", ke: "kuil", label: "Kuil Hafalan" },
-      { x: 15, y: 97, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan SSW" },
-      { x: 80, y: 96, aksi: "masuk", ke: "sekolah", label: "Sekolah Shirose" },
-      { x: 96, y: 55, aksi: "masuk", ke: "desa", label: "Desa Warga" },
+      { x: 50, y: 30.5, aksi: "masuk", ke: "istana", label: "Istana" },
+      { x: 16, y: 29, aksi: "masuk", ke: "senjata", label: "Dojo Shiken" },
+      { x: 17.5, y: 53, aksi: "masuk", ke: "baju", label: "Toko Kimono" },
+      { x: 16.5, y: 76, aksi: "masuk", ke: "salon", label: "Salon" },
+      { x: 82, y: 28, aksi: "masuk", ke: "buku", label: "Perpustakaan" },
+      { x: 84, y: 53, aksi: "masuk", ke: "akademi", label: "Akademi" },
+      { x: 82.5, y: 77, aksi: "masuk", ke: "kedai", label: "Kedai Permainan" },
+      { x: 54.5, y: 91.5, aksi: "masuk", ke: "kuil", label: "Kuil Hafalan" },
+      { x: 14.5, y: 97, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan SSW" },
+      { x: 79, y: 96.5, aksi: "masuk", ke: "sekolah", label: "Sekolah Shirose" },
+      { x: 96, y: 55.5, aksi: "masuk", ke: "desa", label: "Pasar Shirose" },
     ],
   },
   desa: {
-    bg: "peta-desa", ratio: "1344/756", luas: 1800, nama: "Desa Warga", spawn: [8, 49], spawnDari: { kerajaan: [7, 49], arena: [88, 26] }, warga: WARGA.desa,
+    bg: "kyoto/desa", ratio: "1344/756", luas: 1800, nama: "Pasar Shirose", spawn: [8, 50.5], spawnDari: { kerajaan: [7, 50.5], arena: [88, 28] }, warga: WARGA.desa,
     titik: [
-      { x: 3, y: 50, aksi: "masuk", ke: "kerajaan", label: "Kerajaan" },
-      { x: 31, y: 37, aksi: "masuk", ke: "rumah", label: "Rumah Pak Haryo" },
-      { x: 60, y: 28, aksi: "masuk", ke: "onsen", label: "Onsen (Santai)" },
-      { x: 25, y: 70, aksi: "route", route: "cerita", label: "Toko Buku" },
-      { x: 30, y: 94, aksi: "route", route: "shop", label: "Konbini" },
-      { x: 51, y: 96, aksi: "masuk", ke: "ramen", label: "Kedai Ramen" },
-      { x: 50, y: 47, aksi: "route", route: "shop", label: "Pasar" },
-      { x: 74, y: 71, aksi: "route", route: "misi", label: "Kolam mancing · Misi" },
-      { x: 89, y: 22, aksi: "masuk", ke: "arena", label: "Arena Bos" },
+      { x: 3, y: 50.5, aksi: "masuk", ke: "kerajaan", label: "Miyako" },
+      { x: 24, y: 34, aksi: "masuk", ke: "rumah", label: "Rumah Pak Haryo" },
+      { x: 58, y: 29, aksi: "masuk", ke: "onsen", label: "Onsen (Santai)" },
+      { x: 12, y: 73.5, aksi: "route", route: "cerita", label: "Toko Buku" },
+      { x: 30, y: 92.5, aksi: "route", route: "shop", label: "Toko Serba Ada" },
+      { x: 52, y: 93.5, aksi: "masuk", ke: "ramen", label: "Kedai Ramen" },
+      { x: 50.5, y: 47, aksi: "route", route: "shop", label: "Pasar" },
+      { x: 74.5, y: 74, aksi: "route", route: "misi", label: "Kolam mancing · Misi" },
+      { x: 88, y: 24, aksi: "masuk", ke: "arena", label: "Gerbang Oni · Arena Bos" },
     ],
   },
   rumah: dalam("rumah", "Rumah Pak Haryo", "haru", null, "desa"),
   onsen: dalam("onsen", "Onsen", "sumire", null, "desa"),
   pelabuhan: {
-    bg: "peta-pelabuhan4", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 76], spawnDari: { kerajaan: [50, 76] }, induk: "kerajaan",
+    bg: "kyoto/pelabuhan", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 76], spawnDari: { kerajaan: [50, 76] }, induk: "kerajaan",
     titik: [
-      { x: 50, y: 97, aksi: "keluar", label: "Ke Kerajaan" },
+      { x: 50, y: 97, aksi: "keluar", label: "Ke Miyako" },
       ...KAPAL.map(k => k.pulau
         ? { x: k.x, y: k.y, aksi: "masuk", ke: k.pulau, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }
         : { x: k.x, y: k.y, aksi: "route", route: "ssw-peta/" + k.ssw, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }),
@@ -153,10 +154,10 @@ export const SCENES = {
   kedai: dalam("kedai", "Kedai Permainan", "juru-masak", { label: "Ruang Game", route: "game" }),
   kuil: dalam("kuil", "Kuil Hafalan", "pendeta", [{ label: "Hafalan", route: "hafalan" }, { label: "Misi harian", route: "misi" }, { label: "Kalender", route: "kalender" }]),
   sekolah: {
-    bg: "luar-sekolah", ratio: "1344/756", luas: 1800, nama: "Sekolah Shirose", spawn: [52, 74], spawnDari: { kerajaan: [88, 17] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "kyoto/sekolah", ratio: "1344/756", luas: 1800, nama: "Sekolah Shirose", spawn: [50, 62], spawnDari: { kerajaan: [50, 88] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 97, y: 14, aksi: "keluar", label: "Ke Kerajaan" },
-      { x: 52, y: 66.5, aksi: "masuk", ke: "aula", label: "Sekolah Shirose", polos: 1 },   // papan "SHIROSE NIHONGO" sudah ada di gambar
+      { x: 50, y: 97, aksi: "keluar", label: "Ke Miyako" },
+      { x: 50, y: 53, aksi: "masuk", ke: "aula", label: "Sekolah Shirose", polos: 1 },   // papan "SHIROSE NIHONGO" sudah ada di gambar
     ],
   },
   aula: {
@@ -197,7 +198,7 @@ export async function renderDunia() {
   return `<div class="dn-wrap" id="dn-root"><div class="dn-msg">Memuat…</div></div>`;
 }
 
-const SEGEL = [[/sekolah|aula/i, "校"], [/istana/i, "城"], [/senjata|dojo|shiken/i, "試"], [/perpustakaan/i, "本"], [/baju/i, "服"], [/salon/i, "髪"], [/buku/i, "本"], [/akademi/i, "学"], [/permainan|game/i, "遊"], [/kuil/i, "社"], [/pelabuhan/i, "港"], [/desa/i, "村"], [/kerajaan/i, "国"], [/rumah/i, "家"], [/onsen/i, "湯"], [/konbini/i, "店"], [/ramen/i, "麺"], [/pasar/i, "市"], [/kolam|mancing/i, "釣"], [/arena|bos/i, "闘"]];
+const SEGEL = [[/sekolah|aula/i, "校"], [/istana/i, "城"], [/senjata|dojo|shiken/i, "試"], [/perpustakaan/i, "本"], [/baju|kimono/i, "服"], [/salon/i, "髪"], [/buku/i, "本"], [/akademi/i, "学"], [/permainan|game/i, "遊"], [/kuil/i, "社"], [/pelabuhan/i, "港"], [/desa/i, "村"], [/miyako/i, "都"], [/rumah/i, "家"], [/onsen/i, "湯"], [/serba/i, "店"], [/ramen/i, "麺"], [/pasar/i, "市"], [/kolam|mancing/i, "釣"], [/arena|bos/i, "闘"]];
 const segel = (l) => (SEGEL.find(([r]) => r.test(l)) || [0, "店"])[1];
 /* Penanda di peta: kapal = koin bidang; pintu keluar = label kecil; sisanya = spanduk besar berbingkai kerajaan + keterangan. */
 function penanda(t) {
@@ -280,7 +281,7 @@ function masukScene(id, dariId) {
   const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); }; im.src = IMG(sc.bg); if (im.complete) gambar = true;
   setTimeout(() => { waktu = true; beres(); }, 1100); setTimeout(() => { gambar = waktu = true; beres(); }, 4000);
 }
-const KANJI = { sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", kerajaan: "王国", desa: "村", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺" };
+const KANJI = { sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", kerajaan: "都", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺" };
 
 /* jarak untuk ketukan dekat pintu: persen y dibobot 1,5 karena peta lebih lebar daripada tinggi */
 const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;
@@ -334,7 +335,7 @@ function gerakWarga(dt) {
     el.style.left = w.x + "%"; el.style.top = w.y + "%"; const zz = Math.round(w.y * 10); if (w._z !== zz) { w._z = zz; el.style.zIndex = zz; }
     letakNm("dn-w" + i, w.x, w.y);
     if (!w.kaki) { w.kaki = 1; pasangKaki(el); }   // animasi kaki baru dipasang saat warga mulai jalan (hemat render)
-    el.classList.add("jalan"); el.classList.toggle("flip", vx < 0);
+    el.classList.add("jalan"); hadap(el, px, py);
   });
 }
 
@@ -393,7 +394,7 @@ function loop(t0) {
       W.jalur = null;
       if (me && now > (W.tbk || 0)) { W.tbk = now + 400; me.classList.add("tabrak"); setTimeout(() => me.classList.remove("tabrak"), 260); }
     }
-    if (me && dx) me.classList.toggle("flip", dx < 0);
+    if (me) hadap(me, dx, dy, now);
     tampil();
   }
   const meA = document.getElementById("dn-me"); if (meA) meA.classList.toggle("jalan", !!(dx || dy) && !(W.tbk > now));
@@ -494,7 +495,7 @@ const DN = window.DN = {
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
         ${GAYA.map(g => `<button class="btn ${Musik.gaya() === g.id ? "" : "ghost"}" onclick="DN.musik('${g.id}')">${g.nama}<small>${g.ket}</small></button>`).join("")}
         <small>Musik saat duel/bos selalu tegang dan tidak bisa diganti.</small></div>
-      <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Kerajaan Shirose</button>
+      <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Miyako Shirose</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
   tutupDlg() { if (W) W.dialog = null; document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove(); },
