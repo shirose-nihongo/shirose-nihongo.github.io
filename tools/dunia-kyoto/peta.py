@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import benda as b
 import rakit as r
+import ruang
 from rakit import G, Tanah, kain, rng
 from sendagi import sendagi, sudou
 
@@ -354,7 +355,7 @@ def sekolah():
 if __name__ == "__main__":
     keluar, nama = os.path.abspath(sys.argv[1]), sys.argv[2]
     r.siap()
-    {"kota": kota, "pasar": pasar, "pelabuhan": pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou}[nama]()
+    {"kota": kota, "pasar": pasar, "pelabuhan": pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini}[nama]()
     assert len(r.GRUP) < 255, "terlalu banyak benda untuk id 8-bit"
     with open(os.path.join(keluar, nama + (r.MUSIM and "-" + r.MUSIM) + ".json"), "w") as f:
         json.dump(r.GRUP, f)

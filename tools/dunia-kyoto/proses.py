@@ -9,15 +9,16 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 
 src, repo = sys.argv[1:3]
-PETA = {"sendagi": "kerajaan", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah"}   # nama render -> id scene
+PETA = {"sendagi": "kerajaan", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah"}   # nama render -> id scene
 GW, GH = 200, 112
 out = os.path.join(repo, "assets/dunia/kyoto")
 os.makedirs(out, exist_ok=True)
 for f in os.listdir(out):   # folder ini seluruhnya hasil generate
     if f.endswith(".webp"):
         os.remove(os.path.join(out, f))
-MUSIM = ("semi", "panas", "gugur", "dingin")
-kota = os.path.join(repo, "assets/dunia/sendagi")   # peta bermusim: 8 gambar + satu set topeng benda depan
+EMPAT = {m + j: m + j for m in ("semi", "panas", "gugur", "dingin") for j in ("", "-malam")}
+VARIAN = {"sendagi": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini")}}   # render -> akhiran gambar di game
+kota = os.path.join(repo, "assets/dunia/sendagi")   # tempat bervarian: satu gambar per suasana + satu set topeng benda depan
 os.makedirs(kota, exist_ok=True)
 for f in os.listdir(kota):
     if f.endswith(".webp"):
@@ -25,7 +26,7 @@ for f in os.listdir(kota):
 grid, occ = {}, {}
 for nama, scene in PETA.items():
     baca = lambda j: np.asarray(Image.open(os.path.join(src, f"{nama}-{j}.png")).convert("RGB"))
-    ident, bermusim = baca("id")[..., 0].astype(int), nama == "sendagi"
+    ident, bermusim = baca("id")[..., 0].astype(int), nama in VARIAN
     with open(os.path.join(src, nama + ".json")) as f:
         grup = json.load(f)
     H, W = ident.shape
@@ -34,9 +35,8 @@ for nama, scene in PETA.items():
         warna, normal = baca("warna").astype(float), baca("normal").astype(float)
     else:
         warna, normal = np.zeros((H, W, 3)), np.zeros((H, W, 3))
-        for m in MUSIM:
-            for jam in ("", "-malam"):
-                Image.open(os.path.join(src, f"{nama}-{m}{jam}-warna.png")).convert("RGB").save(os.path.join(kota, m + jam + ".webp"), quality=82, method=6)
+        for m, jadi in VARIAN[nama].items():
+            Image.open(os.path.join(src, f"{nama}-{m}-warna.png")).convert("RGB").save(os.path.join(kota, "-".join(filter(None, (scene, jadi))) + ".webp"), quality=82, method=6)
     n = np.asarray(Image.fromarray(normal.astype("u1")).filter(ImageFilter.GaussianBlur(.6)), float)
     beda = sum(np.abs(np.diff(n, axis=a, prepend=n.take([0], a))).max(2) for a in (0, 1))
     pecah = (np.diff(ident, axis=0, prepend=ident[:1]) != 0) | (np.diff(ident, axis=1, prepend=ident[:, :1]) != 0)
@@ -76,7 +76,9 @@ for nama, scene in PETA.items():
     for kl, x, y, jari in grup:
         if kl != "occ" or not jari:
             continue
-        if isinstance(jari, dict):   # gerbang/torii: lorong di antara tiang terbuka
+        if isinstance(jari, dict) and "kotak" in jari:   # perabot: alas persegi di belakang garis depannya
+            alas |= (np.abs(px - x) < jari["kotak"][0] / 2) & (py < y + .4) & (py > y - jari["kotak"][1])
+        elif isinstance(jari, dict):   # gerbang/torii: lorong di antara tiang terbuka
             tx, ty = [t[0] for t in jari["tiang"]], [t[1] for t in jari["tiang"]]
             buka = (px > min(tx)) & (px < max(tx)) & (py > min(ty) - 11) & (py < max(ty) + 3) & (k != "solid")
             blok[buka] = False
@@ -86,6 +88,9 @@ for nama, scene in PETA.items():
             alas |= ((px - x) / jari[0]) ** 2 + ((py - y + jari[1] * .5) / jari[1]) ** 2 < 1
     blok |= alas
     kecil = np.asarray(Image.fromarray((blok * 255).astype("u1")).resize((GW, GH), Image.BOX)) > 110
+    if nama in ("halaman", "kamar", "konbini"):   # tutup kantong yang tak tersambung (belakang kasir, luar dinding)
+        bagian, _ = nd.label(~kecil)
+        kecil = bagian != np.bincount(bagian.ravel())[1:].argmax() + 1
     grid[scene] = "".join("1" if v else "0" for v in kecil.ravel())
     print(scene, len(daftar), "potongan, terblokir", round(kecil.mean() * 100), "%")
 with open(os.path.join(repo, "js/dunia-kyoto.js"), "w") as f:

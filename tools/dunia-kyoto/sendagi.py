@@ -26,7 +26,7 @@ def bahan_kota():
         bahan(n, w, .85, .1)
     bahan("logam", "#c4c9cd", .38, .06, logam=.65)
     bahan("salju", "#f4f8ff", .7, .03)
-    bahan("daunbeku", "#d3dfe8", .8, .12, .5)
+    bahan("daunbeku", "#8fa893", .85, .2, .5)
     bahan("daunzamrud", "#3f8548", .9, .24, .5)
     bahan("momijitua", "#b93a26", .9, .22, .5)
     bahan("terang", "#ffe2a0", .6, 0, nyala=.75)
@@ -842,7 +842,7 @@ def sendagi():
             cakram(g, c, a, -.42, 8.9, .48, .12, 14)
         g.selesai()
     if rakit.SALJU:   # paling akhir: hiasan salju tidak menggeser acak & nomor id benda lain
-        for x, y, r in ((52, 280, 1), (68, 303, 1.2), (87, 277, .9), (125, 283.6, 1), (146, 268, .9), (178, 280.6, 1.1), (110, 252, 1), (104, 318, 1.2), (142, 325, 1), (100, 246, 1.1), (180, 315, 1), (60, 256, 1), (208, 281, 1.2)):
+        for x, y, r in ((68, 303, .8), (125, 283.6, .7), (142, 325, .8), (100, 246, .7)):
             g = G(*ps(x, y), kelas="hias")
             for k in range(4):
                 g.gumpal("salju", rng.uniform(-1.6, 1.6) * r, rng.uniform(-.5, .5), 0, rng.uniform(.7, 1.2) * r, .55, .1, 9)

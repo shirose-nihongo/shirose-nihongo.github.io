@@ -17,7 +17,7 @@ await pg.evaluate(async ([css, links, B]) => {
   window.__m = await import(B + "js/dunia.js"); window.__r = await import(B + "js/dunia-rintangan.js?v=20261225a"); window.__a = await import(B + "js/arah.js?v=20261225a");
   document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
 }, [css, fs.readdirSync("css").filter(f => f.endsWith(".css")), B]);
-for (const id of ["kerajaan", "desa", "pelabuhan", "sekolah"]) {
+for (const id of ["kerajaan", "halaman", "kamar", "konbini", "desa", "pelabuhan", "sekolah"]) {
   const putus = await pg.evaluate((id) => {
     const { SCENES } = window.__m, { carijalan, bebas } = window.__r, sc = SCENES[id];
     const awal = [sc.spawn, ...Object.values(sc.spawnDari || {})].map(p => bebas(id, ...p)), out = [];
@@ -32,7 +32,7 @@ for (const id of ["kerajaan", "desa", "pelabuhan", "sekolah"]) {
 }
 const musim = await pg.evaluate(() => [[0, 12], [2, 5], [3, 6], [6, 17], [9, 18], [11, 0]].map(([b, j]) => window.__m.suasana(new Date(2026, b, 10, j))).join());
 ok(musim === "dingin,semi-malam,semi,panas,gugur-malam,dingin-malam", "musim & siang/malam mengikuti tanggal dan jam: " + musim);
-for (const m of ["semi", "panas", "gugur", "dingin"]) for (const j of ["", "-malam"]) ok(fs.existsSync(`assets/dunia/sendagi/${m}${j}.webp`), `gambar ${m}${j} ada`);
+for (const m of ["semi", "panas", "gugur", "dingin"]) for (const j of ["", "-malam"]) ok(fs.existsSync(`assets/dunia/sendagi/kerajaan-${m}${j}.webp`) && fs.existsSync(`assets/dunia/sendagi/halaman-${m}${j}.webp`), `gambar ${m}${j} ada`);
 const arah = await pg.evaluate(() => [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]].map(p => window.__a.indeksArah(...p)).join(""));
 ok(arah === "01234567", "indeks 8 arah " + arah);
 await pg.evaluate(() => DN.pergi("sekolah")); await pg.waitForTimeout(1500);

@@ -19,6 +19,8 @@ export const NPC = {
   sumire: N("Bu Sri", "スリ", "Pengurus onsen. Dia percaya air panas melarutkan lelah dan juga lupa kosakata, jadi tiap tamu wajib ditanya satu kata sebelum berendam.", "n4", 4400, .66, { rupa: ["light", "#8a8f9b", "fh_cepol_atas", "o_yukata_biru"] }),
   gen: N("Juragan Gani", "ガニ", "Pemilik kedai ramen yang kuahnya direbus 18 jam. Gen menolak resep tertulis: 'Kalau kamu butuh catatan, kamu belum mengerti rasanya.'", "n3", 4000, .72, { rupa: ["tan", "#2a2a2a", "hr_topknot", "o2_kemeja_putih"] }),
 
+  kasir: N("Bang Ucup", "ウチュプ", "Kasir shift malam SHIROSE MART. Sudah mengucapkan 'irasshaimase' lebih dari sejuta kali, sampai pernah keceplosan bilang begitu ke pintu kulkasnya sendiri.", "n5", 5000, .62, { rupa: ["tan", "#2a2a2a", "hr_kcomma", "o2_kemeja_putih"] }),
+
   // ---- warga kota (berkeliaran di Kerajaan) ----
   kaito: N("Dimas", "ディマス", "Penjaga gerbang istana yang selalu berdiri tegak. Rahasianya: dia sebenarnya takut ketinggian, jadi dia memilih jaga di tanah.", "n4", 4500, .66, { rupa: ["medium", "#2b2b2b", "spiky", "o_armor_samurai", { item_tangan: "hh_yari" }] }),
   yuna: N("Yuni", "ユニ", "Pedagang keliling yang menjual apa saja asal bisa dijelaskan dalam satu kalimat bahasa Jepang. Dagangannya sering habis karena pembelinya sibuk ngobrol.", "n5", 5000, .6, { rupa: ["light", "#6b3e26", "fh_lurus_panjang", "o_yukata_biru"] }),

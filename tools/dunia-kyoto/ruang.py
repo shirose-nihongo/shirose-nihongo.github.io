@@ -1,0 +1,607 @@
+"""Tempat yang bisa dimasuki dari peta Sendagi: halaman SHIROSE HOUSE, kamar pemain, dan isi SHIROSE MART. Semua merek rekaan.
+
+Ukuran ditulis dalam satuan kota (orang ±6 satuan); K membesarkannya supaya ruangan memenuhi layar."""
+import math
+
+import numpy as np
+
+import benda as b
+import rakit
+import sendagi as kota
+from rakit import Tanah, bahan, kain, rng
+
+K = 2.2
+WARNA = ("tomat", "jingga", "hijautoko", "kuningcat", "biru", "sakura", "magenta", "fuji", "putih")
+
+
+def P(x, y):
+    """satuan ruangan (0,0 = tengah layar) -> persen gambar"""
+    return x * K / 1.6 + 50, 50 - y * K * rakit.SIN / .9
+
+
+def R(x, y, w=1, d=1, kelas="occ", yaw=0):
+    """benda dengan garis depan di y, alas w x d ke belakang"""
+    return rakit.G(*P(x, y), yaw, K, kelas, {"kotak": [w * K / 1.6, d * K * rakit.SIN / .9]})
+
+
+def cahaya(x, y, z, daya, warna=(1, .74, .46)):
+    rakit.LAMPU.append((x * K, y * K, z * K, daya, warna))
+
+
+def bahan_ruang():
+    kota.bahan_kota()
+    bahan("langit", "#1d2a5c" if rakit.MALAM else "#a8d8f6", .5, .06)
+    bahan("lantaikayu", "#c99a66", .28, .16, .8, regang=(.4, 4, 1))
+    bahan("lantaikayu2", "#bd8c58", .28, .16, .8, regang=(.4, 4, 1))
+    bahan("ubinputih", "#dfe4e6", .1, .03)
+    bahan("ubinabu", "#cfd6d9", .1, .03)
+    bahan("luar", "#2b2430", .95, .1)
+    bahan("tatami", "#b9b877", .9, .12, 1.4, regang=(.4, 5, 1))
+    bahan("nasi", "#fffdf4", .8, .03)
+    bahan("layar", "#7fc4e8", .4, .1, nyala=.6)
+    bahan("kopi", "#5a3522", .5, .1)
+    bahan("airjernih", "#6cc4dc", .03, .1, .5)
+    bahan("kerikilaku", "#d9c39a", .9, .3, 3)
+    bahan("strip", "#fff4de", .6, 0, nyala=1.5)
+    bahan("dingin", "#dff3ff", .6, 0, nyala=.9)
+    bahan("garisdinding", "#e6cfa8", .85, .06)
+    bahan("kacabening", "#cfeaf2", .08, 0)
+    rakit._mats["kacabening"].node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = .26
+
+
+def cangkang(w, y0, y1, h, lantai, dinding, lis, pintu):
+    """lantai papan/ubin, dinding belakang + samping, pinggiran depan dengan celah pintu"""
+    g = rakit.G(50, 50, kelas="solid")
+    g.kotak("luar", 0, 0, -1.4, 400, 400, .2)
+    g.selesai()
+    g = rakit.G(50, 50, 0, K, "lantai")
+    if lantai == "kayu":
+        for i, y in enumerate(np.arange(y0, y1, 1.6)):
+            g.kotak("lantaikayu" if i % 2 else "lantaikayu2", 0, y + .8, -.4, w, 1.56, .4)
+        g.kotak("kayutua", 0, (y0 + y1) / 2, -.5, w, y1 - y0, .3)
+    else:
+        for i, x in enumerate(np.arange(-w / 2, w / 2 - .1, 4)):
+            for j, y in enumerate(np.arange(y0, y1 - .1, 4)):
+                l = min(4, y1 - y)
+                g.kotak("ubinputih" if (i + j) % 2 else "ubinabu", x + 2, y + l / 2, -.4, 3.95, l - .05, .4)
+        g.kotak("abu", 0, (y0 + y1) / 2, -.5, w, y1 - y0, .3)
+    g.selesai()
+    g = rakit.G(50, 50, 0, K, "solid")
+    g.kotak(dinding, 0, y1 + .5, -.4, w + 2, 1, h + .4)
+    if lantai == "kayu":
+        for a in np.arange(-w / 2 + .6, w / 2, 1.2):
+            g.kotak("garisdinding", a, y1 - .02, 3.1, .36, .06, h - 3.4)
+        g.kotak("kayumuda", 0, y1 - .04, 0, w, .1, 2.9), g.kotak("kayutua", 0, y1 - .1, 2.9, w, .22, .22)
+        for a in np.arange(-w / 2 + 1.2, w / 2, 1.8):
+            g.kotak("papan", a, y1 - .1, .7, 1.4, .06, 2)
+    else:
+        for z in np.arange(1.2, h - 1.8, 1.1):
+            g.kotak("abu", 0, y1 - .02, z, w, .05, .05)
+        for a in np.arange(-w / 2 + 2, w / 2, 2):
+            g.kotak("abu", a, y1 - .02, .7, .05, .05, h - 2.4)
+    g.kotak(lis, 0, y1 - .08, 0, w, .2, .7)
+    g.kotak(lis, 0, y1 + .5, h, w + 2.2, 1.2, .3)
+    g.selesai()
+    for s in (-1, 1):
+        g = rakit.G(50, 50, 0, K, "solid")
+        g.kotak(dinding, s * (w / 2 + .5), (y0 + y1) / 2, -.4, 1, y1 - y0 + 1, h + .4)
+        g.kotak(lis, s * (w / 2 + .5), (y0 + y1) / 2 - .4, h, 1.2, y1 - y0 + .6, .28), g.kotak(lis, s * (w / 2 + .5), y0 - .6, -.4, 1.2, .3, h + .68)
+        l = w / 2 - pintu
+        g.kotak(lis, s * (pintu + l / 2), y0 - .4, -.4, l, .8, 1.1)
+        g.selesai()
+
+
+def buku(g, x, y, z, w, h=1.1):
+    a = x - w / 2
+    while a < x + w / 2 - .3:
+        t = rng.uniform(.2, .36)
+        g.kotak(WARNA[int(rng.integers(9))], a + t / 2, y, z, t * .92, .9, h * rng.uniform(.75, 1))
+        a += t
+
+
+# ---------------------------------------------------------------- kamar pemain
+def kamar():
+    bahan_ruang()
+    cangkang(54, -24, 17, 10, "kayu", "krem", "kayumuda", 4)
+    d = R(0, 16.9, kelas="solid")   # isi dinding belakang
+    # jendela besar + gorden, poster, papan catatan, lemari dapur atas
+    d.kotak("putih", 6, 0, 3.4, 11, .3, 5.6), d.kotak("langit", 6, -.2, 3.7, 10.2, .15, 5)
+    if rakit.MALAM:
+        for _ in range(26):
+            d.kotak("terang", rng.uniform(1.6, 10.4), -.3, 3.8 + abs(rng.normal(0, 1)), .22, .05, .22)
+        d.tabung("nasi", [(9, -.28, 7.6), (9, -.34, 7.6)], .55, 16)
+    else:
+        for a, z in ((3.4, 7), (4.2, 7.2), (8, 6.3), (8.8, 6.5)):
+            d.gumpal("nasi", a, -.25, z, .6, .6, .05, 6)
+    d.kotak("putih", 6, -.35, 3.7, .25, .15, 5)
+    for s in (-1, 1):
+        for i in range(4):
+            d.kotak(kain("#7fb8a4"), 6 + s * (5.7 - i * .42), -.55 - .12 * (i % 2), 2.9, .4, .3, 6)
+    d.tabung("kayutua", [(-.6, -.5, 9.1), (12.6, -.5, 9.1)], .13)
+    d.kotak("kayumuda", -8, -.1, 5.2, 7, .2, 3.6), d.kotak("anyam", -8, -.2, 5.4, 6.6, .1, 3.2)
+    for a, z, m in ((-10.3, 6.9, "putih"), (-8.6, 7.2, "sakura"), (-7, 6.8, "kuningcat"), (-9.7, 5.7, "langit"), (-7.7, 5.6, "putih"), (-5.9, 6.1, "jingga")):
+        d.kotak(m, a, -.3, z, 1.1, .06, 1.1)
+    d.kotak("nasi", -15.2, -.1, 4.6, 3.6, .12, 4.6), d.kotak("tomat", -15.2, -.18, 8.3, 3.6, .06, .5)
+    d.tulis("合格", -15.2, -.24, 7, 1.5, "tomat"), d.tulis("N2", -15.2, -.24, 5.5, 1.2, "hitam")
+    pigura(d, -20.8, -.1, 5, 5, 3.8, "fuji")
+    d.kotak("nasi", -1.9, -.1, 4.4, 2.3, .1, 3.2), d.kotak("tomat", -1.9, -.18, 6.9, 2.3, .05, .7), d.tulis("12月", -1.9, -.22, 7.25, .55, "nasi", tebal=.01)   # kalender dinding
+    for r_ in range(4):
+        for k in range(5):
+            d.kotak("jingga" if (r_, k) == (3, 1) else "abu", -2.74 + k * .42, -.18, 4.6 + r_ * .55, .3, .03, .36)
+    kota.cakram(d, "kayutua", -12.4, -.1, 8.4, .8, .12, 20), kota.cakram(d, "nasi", -12.4, -.24, 8.4, .64, .05, 20), d.kotak("hitam", -12.4, -.34, 8.4, .07, .04, .5), d.kotak("hitam", -12.25, -.34, 8.37, .36, .04, .07)
+    d.kotak("nasi", -8, -.8, 8.85, 5, 1.4, 1), d.kotak("abu", -8, -1.52, 8.95, 4.6, .06, .16)   # AC
+    d.kotak("strip", 19.5, -1.4, 6, 12, .5, .12)
+    for a in (-13.6, .3):
+        d.kotak("nasi", a, -.2, 1.2, .8, .06, .9), d.kotak("hitam", a - .15, -.25, 1.55, .07, .03, .24), d.kotak("hitam", a + .15, -.25, 1.55, .07, .03, .24)
+    d.kotak("kayumuda", 19.5, -1, 6.2, 13, 2, 2.9)
+    for a in (14.9, 18, 21, 24.1):
+        d.kotak("krem", a, -2.05, 6.4, 2.8, .1, 2.5), d.kotak("logam", a + 1, -2.15, 6.6, .12, .1, .8)
+    d.selesai()
+
+    g = R(-20.5, 4.5, 10, 12)   # ranjang
+    g.kotak("kayumuda", 0, 6, 0, 10, 12, 1.6), g.kotak("kayumuda", 0, 12, 0, 10, .5, 4)
+    g.kotak("putih", 0, 6, 1.6, 9.4, 11.4, .9)
+    g.kotak(kain("#4f8fc4"), 0, 4.3, 1.8, 9.9, 8.4, 1), g.kotak("putih", 0, 8.4, 2.1, 9.9, 1.3, .85)
+    for a in (-3, -1, 1, 3):
+        g.kotak(kain("#8fc0e4"), a, 4.2, 2.82, .7, 8.3, .03)
+    g.gumpal("nasi", -2.2, 10.4, 2.9, 1.7, .4, .05, 8), g.gumpal("nasi", 2.2, 10.4, 2.9, 1.7, .4, .05, 8)
+    g.gumpal("jingga", 3, 7.4, 3.5, .9, .7, .04, 8), g.gumpal("jingga", 3.9, 7, 3.8, .55, .9, .04, 8)   # kucing tidur
+    for a in (3.7, 4.1):
+        g.tiang("jingga", a, 7, 4.2, .16, .4, .03, 4)
+    g.tabung("jingga", [(2.3, 7.2, 3.2), (2, 6.4, 3.1), (2.8, 6, 3.1)], .2, 6)
+    g.selesai()
+
+    g = R(-8, 12.8, 9.6, 4)   # meja belajar
+    g.kotak("kayumuda", 0, 2, 3.3, 9.6, 4, .3)
+    for a in (-4.5, 4.5):
+        g.kotak("kayumuda", a, 2, 0, .4, 3.8, 3.3)
+    g.kotak("krem", 3, 1.9, .4, 2.6, 3.4, 2.8), g.kotak("logam", 3, .1, 2.4, .9, .15, .15), g.kotak("logam", 3, .1, 1.2, .9, .15, .15)
+    g.kotak("logam", -.8, 1.5, 3.6, 2.9, 1.9, .14), g.kotak("karet", -.8, 2.5, 3.7, 2.9, .15, 1.9), g.kotak("layar", -.8, 2.4, 3.85, 2.6, .1, 1.6)
+    buku(g, 3, 3, 3.6, 2.8, 1.5), g.kotak("nasi", -3.2, 1.3, 3.6, 1.6, 1.2, .08), g.kotak("tomat", -3, 1.2, 3.7, .12, 1, .1)
+    g.tabung("besi", [(-4, 3, 3.6), (-4, 3, 5.4), (-3.3, 2.4, 6)], .1), g.tiang("kuningcat", -3.1, 2.2, 5.4, .65, .7, .3, 12)
+    g.tiang("tomat", 1.4, 1, 3.6, .28, .6)
+    g.selesai()
+    cahaya(-11, 13.5, 5.2, 700)
+    g = R(-8.8, 9.6, 3, 2.6)   # kursi
+    g.kotak("biru", 0, 1.3, 1.7, 2.6, 2.4, .5), g.kotak("biru", 0, .2, 2.4, 2.5, .4, 2.3)
+    g.tiang("besi", 0, 1.3, .3, .2, 1.5)
+    for t in range(5):
+        g.tabung("besi", [(0, 1.3, .5), (math.cos(t * 1.257) * 1.2, 1.3 + math.sin(t * 1.257) * 1.2, .2)], .13, 6)
+    g.selesai()
+
+    g = R(6, 14.4, 9, 2.4)   # TV + rak di bawah jendela
+    g.kotak("kayutua", 0, 1.2, 0, 9, 2.4, 1.9)
+    for a in (-2.9, 0, 2.9):
+        g.kotak("kayumuda", a, -.05, .3, 2.6, .12, 1.3)
+    g.kotak("karet", 0, 1.4, 2.2, 5.6, .3, 3.3), g.kotak("layar", 0, 1.2, 2.4, 5.2, .1, 2.9), g.kotak("karet", 0, 1.3, 1.9, 1.8, 1.2, .3)
+    g.kotak("nasi", 3.7, 1, 1.9, 1.5, 1.5, .5), g.kotak("karet", 3.7, .22, 2.05, 1.1, .06, .14), g.gumpal("biru", 4.2, .22, 2.26, .08, 1, 0, 5)   # konsol game
+    for k in range(5):
+        g.kotak(WARNA[k], -4 + k * .24, 1.2, 1.9, .2, .9, 1.2)
+    g.kotak("hijautoko", 0, 1.14, 3.05, 5.2, .06, .5), g.kotak("tomat", -.9, 1.1, 3.5, .5, .05, .7), g.kotak("nasi", 1.4, 1.1, 4.4, 1.3, .05, .35), g.tulis("GAME", 1.2, 1.1, 5, .5, "nasi", tebal=.01)
+    g.selesai()
+    g = rakit.G(*P(6, 11.6), 0, K, "lantai")   # dua stik + kabelnya
+    for a, m in ((-1.6, "karet"), (1.7, "tomat")):
+        g.kotak(m, a, 0, .02, 1.5, .8, .28), g.gumpal(m, a - .75, -.25, .2, .42, .6, 0, 7), g.gumpal(m, a + .75, -.25, .2, .42, .6, 0, 7)
+        g.kotak("nasi", a - .5, 0, .3, .42, .13, .06), g.kotak("nasi", a - .5, 0, .3, .13, .42, .06)
+        for q, c in ((.4, "kuningcat"), (.7, "biru")):
+            g.tiang(c, a + q, 0, .3, .12, .08, n=8)
+        g.tabung("besi", [(a, .4, .1), (a + .5, 1.4, .08), (a * .4 + 2, 2.6, .08)], .05, 5)
+    g.selesai()
+
+    g = R(18, 12.6, 13, 4.3)   # dapur kecil
+    g.kotak("krempucat", 0, 2.2, 0, 13, 4.2, 3.5), g.kotak("dakterang", 0, 2.1, 3.5, 13.2, 4.5, .3)
+    for a in (-4.9, -1.7, 1.6, 4.8):
+        g.kotak("nasi", a, 0, .4, 2.9, .15, 2.8), g.kotak("logam", a, -.12, 2.7, 1.2, .12, .14)
+    g.kotak("logam", -4, 2.2, 3.72, 3.4, 2.6, .12), g.kotak("airjernih", -4, 2.2, 3.8, 2.8, 2, .08), g.tiang("nasi", -4.5, 2, 3.8, .55, .16, n=16), g.tabung("airjernih", [(-4, 2.7, 5), (-4, 2.7, 3.85)], .07), g.tabung("logam", [(-4, 3.8, 3.8), (-4, 3.8, 5.1), (-4, 2.7, 5)], .13)
+    g.kotak("karet", 1, 2.1, 3.8, 3.6, 2.8, .1), g.tiang("tomat", .1, 2.2, 3.9, .85, 1, n=14), g.tiang("kayutua", .1, 2.2, 4.9, .2, .25), g.tiang("besi", 2, 2, 3.9, .75, .25, n=14)
+    g.kotak("putih", 5, 2.4, 3.8, 2.8, 2.2, 1.8), g.kotak("karet", 4.7, 1.25, 4, 1.8, .1, 1.3)   # microwave
+    g.selesai()
+    g = R(25, 6.6, 3.8, 4)   # kulkas
+    g.kotak("nasi", 0, 2, 0, 3.6, 3.9, 7.2), g.kotak("abu", 0, .03, 4.4, 3.6, .1, .12)
+    for z, m in ((5.4, "tomat"), (6.2, "kuningcat"), (3.6, "biru")):
+        g.kotak(m, .7, 0, z, .5, .15, .5)
+    for z in (3, 4.9):
+        g.kotak("logam", -1.4, -.1, z, .2, .2, 1.2)
+    g.selesai()
+    g = R(24.8, -2, 4, 4)   # mesin cuci
+    g.kotak("nasi", 0, 2, 0, 3.8, 3.8, 4), g.kotak("abu", 0, 3.4, 4, 3.8, 1, .5)
+    kota.cakram(g, "logam", 0, .08, 2, 1.25), kota.cakram(g, "langit", 0, -.02, 2, .95)
+    g.gumpal("tomat", -.6, 1.6, 4.1, .7, .4, .2, 6), g.gumpal("biru", .5, 1.3, 4.1, .8, .4, .2, 6)
+    g.selesai()
+
+    g = rakit.G(50, 50, 0, K, "lantai")   # karpet tatami, karpet pintu
+    for a in (-3.4, 3.4):
+        g.kotak("tatami", 1 + a, -5.5, 0, 6.7, 13, .14)
+        for s in (-1, 1):
+            g.kotak("hijautoko", 1 + a + s * 3.2, -5.5, .02, .35, 13, .14)
+    g.kotak("abu", 0, -22, 0, 7.6, 3.8, .08), g.kotak("tomat", 0, -21.8, .06, 5.6, 2.4, .1)
+    g.tulis("おかえり", 0, -21.8, .18, 1.15, "nasi", 0)
+    g.selesai()
+    g = R(1, -9, 8, 7)   # kotatsu
+    g.kotak(kain("#c8543f"), 0, 3.5, .1, 9.4, 8.4, .5), g.kotak(kain("#c8543f"), 0, 3.5, .5, 8, 7, 1.7)
+    for a in np.arange(-3.4, 3.5, 1.7):
+        g.kotak(kain("#f0c56a"), a, -.03, .6, .5, .1, 1.5)
+    g.kotak("kayumuda", 0, 3.5, 2.2, 7.4, 6.4, .3)
+    g.tiang("anyam", -1.9, 4.3, 2.5, 1.1, .45, 1.3, 14)
+    for a, c in ((-2.4, 4), (-1.4, 4.1), (-1.9, 4.7), (-1.9, 4.2)):
+        g.gumpal("jeruk", a, c, 3.1 + .4 * (c == 4.2), .48, .85, .02, 7)
+    for a, c in ((2.2, 2.2), (-2.6, 1.6)):
+        g.tiang("hijautoko", a, c, 2.5, .35, .65, .42)
+    g.kotak("tomat", 1.3, 4.4, 2.5, 3.9, 2.7, .12)   # buku jadwal terbuka
+    for a in (.4, 2.2):
+        g.kotak("nasi", a, 4.4, 2.62, 1.72, 2.4, .08)
+        for r_ in range(4):
+            for k in range(4):
+                g.kotak(("langit", "kuningcat", "abu", "sakura", "abu")[(r_ * 3 + k) % 5], a - .57 + k * .38, 3.6 + r_ * .44, 2.7, .3, .32, .02)
+    g.tulis("予定", .4, 5.4, 2.73, .36, "tomat", 0, .01), g.tabung("biru", [(2.9, 3, 2.75), (3.4, 4.2, 2.75)], .08, 6)
+    g.selesai()
+    for x, y, m in ((-6.6, -7, "#3e6fa8"), (8.6, -7, "#3e9c86")):   # zabuton
+        g = rakit.G(*P(x, y), 0, K, "lantai")
+        g.kotak(kain(m), 0, 1.4, .05, 3.1, 3.1, .5)
+        g.selesai()
+
+    g = R(-23.5, -10, 5.6, 7)   # gantungan baju
+    for a in (.4, 6.6):
+        g.tabung("besi", [(-1.6, a, .2), (0, a, 6.6), (1.6, a, .2)], .14)
+    g.tabung("besi", [(0, .2, 6.6), (0, 6.8, 6.6)], .14)
+    for i, m in enumerate(("#4f8fc4", "#e4573d", "#f0b83a", "#3e9c86", "#7c5cc4", "#fff6e6", "#b8315f", "#2f3f66")):
+        g.kotak(kain(m), 0, .9 + i * .76, 3.3, 3.1, .42, 3), g.kotak(kain(m), 0, .9 + i * .76, 5, 4.4, .4, 1.2)
+    g.kotak("anyam", 0, 3.4, 0, 3.4, 5, 1.6)
+    g.selesai()
+    for x, y, s in ((-13, 14.6, 1.25), (12.2, 14.6, 1.1)):
+        g = R(x, y, 2, 2)
+        kota.pot(g, 0, .8, s)
+        g.selesai()
+    g = R(-20.5, -21, 4, 2.4)   # koper
+    g.kotak("magenta", 0, 1.2, .4, 3.6, 2, 4.6), g.tabung("logam", [(-.8, 1.6, 5), (-.8, 1.6, 6.4), (.8, 1.6, 6.4), (.8, 1.6, 5)], .1)
+    for a in (-1.1, 0, 1.1):
+        g.kotak("karet", a, .16, .7, .12, .1, 4)
+    g.selesai()
+    g = R(9, -22, 6, 2.6)   # rak sepatu + payung
+    g.kotak("kayumuda", 0, 1.3, 0, 6, 2.4, .3), g.kotak("kayumuda", 0, 1.3, 1.6, 6, 2.4, .3)
+    for i, m in enumerate(("tomat", "putih", "biru", "karet")):
+        for a in (0, .6):
+            g.kotak(m, -2.3 + i * 1.5 + a - .3, .9, 1.9 if i % 2 else .3, .5, 1.4, .5)
+    g.tabung("langit", [(3.6, 1, .2), (3.7, 1.2, 4)], [.1, .3]), g.tabung("kayutua", [(3.7, 1.2, 4), (3.7, 1.2, 4.8), (3.3, 1.2, 4.9)], .1)
+    g.selesai()
+    g = R(23, -11, 7, 2.6)   # rak foto Jepang
+    g.kotak("kayumuda", 0, 1.3, 0, 7, 2.6, 2.3), g.kotak("kayutua", 0, 1.3, 2.3, 7.3, 2.8, .2)
+    for a in (-1.75, 1.75):
+        g.kotak("krem", a, -.03, .3, 3.2, .08, 1.7), g.gumpal("logam", a, -.15, 1.2, .16, 1, 0, 6)
+    pigura(g, -1.8, 1, 2.5, 3.2, 2.7, "torii"), pigura(g, 1.8, 1, 2.5, 3.2, 2.7, "kota")
+    g.selesai()
+    g = R(22.6, -20, 6.4, 3)   # akuarium
+    g.kotak("kayutua", 0, 1.5, 0, 6.4, 3, 2), g.kotak("airjernih", 0, 1.5, 2.2, 5.9, 2.5, 2.5), g.kotak("kerikilaku", 0, 1.5, 2, 6, 2.6, .4), g.kotak("karet", 0, 1.5, 4.9, 6.2, 2.8, .2)
+    for a, z, m in ((-1.8, 3.7, "jingga"), (.4, 3.1, "tomat"), (1.9, 4, "kuningcat")):
+        g.gumpal(m, a, .2, z, .34, .7, 0, 6), g.mesh(m, [(a - .25, .18, z), (a - .75, .18, z + .28), (a - .75, .18, z - .28)], [(0, 1, 2)])
+    for a in (-2.5, 2.4, 1.2):
+        g.tabung("daun", [(a, .2, 2.4), (a + .15, .2, 3.1), (a - .1, .2, 3.8)], [.14, .12, .03], 5)
+    for a in (-2.95, 2.95):
+        g.kotak("logam", a, .22, 2, .12, .1, 3)
+    g.selesai()
+    g = rakit.G(50, 50, 0, K, "lantai")   # matras olahraga
+    g.kotak("fuji", -13.5, -11.5, 0, 9.4, 4.4, .16)
+    for a in (-17.7, -9.3):
+        g.kotak("nasi", a, -11.5, .03, .3, 4.4, .16)
+    g.selesai()
+    g = R(-15, -8.4, 4, 1)   # barbel + ketel
+    for a in (-1.5, 1.5):
+        g.tabung("logam", [(a - .8, .4, .5), (a + .8, .4, .5)], .13)
+        for q in (-.8, .8):
+            g.tabung("karet", [(a + q - .22, .4, .5), (a + q + .22, .4, .5)], .5, 12)
+    g.selesai()
+    for x, y in ((-13, -2), (10, -2), (0, -17), (19, 4)):
+        cahaya(x, y, 10, 6200, (1, .8, .56))
+
+
+# ---------------------------------------------------------------- isi konbini
+MEREK = {"botol": ("白茶", "水", "コラ", "緑", "ミカン", "麦茶"), "kotak": ("チョコ", "クキ", "ポキ", "ガム", "もち", "アメ"), "kantong": ("ポテ", "せん", "コーン", "のり", "エビ", "いも"),
+         "cup": ("ラメン", "みそ", "うどん", "カレー", "しお", "そば"), "es": ("バニラ", "イチゴ", "抹茶", "チョコ"), "rokok": ("白", "月", "風", "松")}
+GELAP = ("tomat", "hijautoko", "biru", "magenta")
+
+
+def barisan(g, x, y, z, w, jenis, harga=0):
+    """satu papan rak penuh barang bermerek (semua merek rekaan); harga = label di tepi rak"""
+    n = {"botol": 1.05, "kotak": 1.35, "kantong": 1.6, "onigiri": 1.6, "bento": 2.8, "cup": 1.45, "es": 1.45, "rokok": .85}[jenis]
+    m, t, blok = "tomat", "", 0
+    for i in range(int(w / n)):
+        a = x - w / 2 + (i + .5) * w / int(w / n)
+        if blok <= 0:
+            m, blok = WARNA[int(rng.integers(9))], int(rng.integers(2, 4))
+            t = MEREK.get(jenis, ("",))[int(rng.integers(len(MEREK.get(jenis, ("",)))))]
+        blok -= 1
+        tinta = "nasi" if m in GELAP else "hitam"
+        if jenis == "botol":
+            g.tiang(m, a, y, z, .4, .85, n=12), g.tiang(m, a, y, z + .85, .38, .3, .14, 12), g.tiang("nasi", a, y, z + 1.14, .17, .14, n=8), g.tiang("nasi", a, y, z + .2, .42, .52, n=12)
+            g.tulis(t, a, y - .45, z + .46, .86 / max(2, len(t)), "hitam", tebal=.01)
+        elif jenis in ("kotak", "rokok"):
+            l, h = n * .88, rng.uniform(1, 1.3) if jenis == "kotak" else 1
+            g.kotak(m, a, y, z, l, .8, h), g.kotak("nasi", a, y - .41, z + .12, l * .86, .03, .22), g.tulis(t, a, y - .43, z + h * .62, l * .82 / max(1.6, len(t)), tinta, tebal=.01)
+        elif jenis == "kantong":
+            g.gumpal(m, a, y, z + .62, .7, .92, .05, 7), g.kotak(m, a, y, z + 1.14, 1, .16, .14), g.kotak("nasi", a, y - .7, z + .42, .96, .05, .44), g.tulis(t, a, y - .74, z + .64, .9 / max(2, len(t)), "tomat", tebal=.01)
+        elif jenis in ("cup", "es"):
+            g.tiang(m, a, y, z, .48, 1, .62, 14), g.tiang("nasi", a, y, z + 1, .64, .07, n=14), g.kotak("nasi", a, y - .58, z + .28, .92, .06, .46), g.tulis(t, a, y - .63, z + .51, .88 / max(2, len(t)), "hitam", tebal=.01)
+        elif jenis == "onigiri":
+            p_ = [(-.72, 0), (.72, 0), (.16, 1.25), (-.16, 1.25)]
+            g.mesh("nasi", [(a + p, y + q, z + r) for q in (-.3, .3) for p, r in p_], [(0, 1, 2, 3), (7, 6, 5, 4), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
+            g.kotak("karet", a, y, z, .66, .66, .6), g.kotak(("jingga", "magenta", "daun")[i // 3 % 3], a, y - .34, z + .74, .62, .04, .32), g.tulis(("鮭", "梅", "昆布")[i // 3 % 3], a, y - .38, z + .9, .3, "nasi", tebal=.01)
+        else:
+            g.kotak("karet", a, y, z, 2.6, 1.7, .4), g.kotak("nasi", a - .6, y, z + .4, 1.2, 1.5, .1), g.gumpal("tomat", a - .6, y, z + .55, .2, 1, 0, 5), g.kotak("jingga", a + .6, y + .4, z + .4, 1, .7, .2), g.kotak("daun", a + .3, y - .4, z + .4, .5, .6, .16), g.kotak("kuningcat", a + .9, y - .4, z + .4, .5, .6, .16)
+        if harga and i % 2 == 0:
+            g.kotak("nasi", a, y - harga, z - .3, .95, .04, .3), g.tulis(f"¥{int(rng.integers(10, 40)) * 10 + 8}", a, y - harga - .03, z - .15, .28, "tomat", tebal=.01)
+
+
+def pop(g, teks, x, y, z, m="kuningcat"):
+    """kartu promosi kecil"""
+    g.kotak(m, x, y, z, 2.5, .06, 1), g.tulis(teks, x, y - .06, z + .5, .62, "tomat", tebal=.01)
+
+
+def pigura(g, x, y, z, w, h, gambar):
+    """foto berbingkai: fuji | torii | kota"""
+    g.kotak("kayutua", x, y, z, w, .2, h), g.kotak("nasi", x, y - .12, z + .15, w - .3, .05, h - .3), g.kotak("langit", x, y - .16, z + .35, w - .7, .05, h - .7)
+    q, l, t = y - .2, w - .7, h - .7
+    if gambar == "fuji":
+        for m, a, c in (("biru", 1, .7), ("nasi", .42, .7)):
+            b0 = z + .35 + t * .15 + t * c * (1 - a)
+            g.mesh(m, [(x - l * .45 * a, q, b0), (x + l * .45 * a, q, b0), (x + l * .06, q, z + .35 + t * .85), (x - l * .06, q, z + .35 + t * .85)], [(0, 1, 2, 3)])
+            q -= .02
+        g.kotak("sakura", x, q, z + .35, l, .03, t * .2)
+    elif gambar == "torii":
+        g.kotak("airjernih", x, q, z + .35, l, .03, t * .3)
+        for a in (-.22, .22):
+            g.kotak("tomat", x + a * l, q - .03, z + .45, l * .07, .03, t * .62)
+        g.kotak("tomat", x, q - .04, z + .35 + t * .72, l * .72, .03, t * .1), g.kotak("tomat", x, q - .04, z + .35 + t * .55, l * .5, .03, t * .06)
+    else:
+        for k in range(6):
+            tt = t * (.35 + .45 * ((k * 37) % 10) / 10)
+            g.kotak(("dindinggelap", "biru", "abu")[k % 3], x - l / 2 + (k + .5) * l / 6, q, z + .35, l / 6.4, .03, tt), g.kotak("strip", x - l / 2 + (k + .5) * l / 6, q - .03, z + .35 + tt * .5, l / 14, .02, tt * .3)
+        g.kotak("tomat", x + l * .2, q - .04, z + .35, .14, .03, t * .85)
+
+
+def papan_nama(g, teks, x, y, z, w, m="hijautoko"):
+    g.kotak(m, x, y, z, w, .3, 1.3), g.tulis(teks, x, y - .22, z + .65, .95, "nasi")
+
+
+def konbini():
+    bahan_ruang()
+    cangkang(64, -24, 17, 10.5, "ubin", "putih", "hijautoko", 5)
+    d = R(0, 16.9, kelas="solid")
+    d.kotak("jingga", 0, -.1, 9.3, 64, .1, .5), d.kotak("hijautoko", 0, -.1, 8.7, 64, .1, .5), d.kotak("strip", 0, -.3, 10, 62, .5, .16)
+    kota.cakram(d, "karet", 9.6, -.1, 7.9, .75, .1, 20), kota.cakram(d, "nasi", 9.6, -.2, 7.9, .62, .05, 20), d.kotak("hitam", 9.6, -.3, 7.88, .07, .05, .45), d.kotak("hitam", 9.78, -.3, 7.86, .36, .05, .07)
+    d.kotak("nasi", 30.6, -.3, 8.2, .5, .5, .4), d.gumpal("karet", 30.6, -.5, 8.1, .35, 1, 0, 8)
+    d.selesai()
+    g = R(-20, 12.4, 23.6, 4.4, "solid")   # lemari pendingin minuman
+    g.kotak("logam", 0, 2.4, 0, 23.6, 4, 8.4), g.kotak("nasi", 0, .5, .6, 22.8, .3, 6.6)
+    papan_nama(g, "飲み物  つめたい", 0, .2, 7.2, 23.6, "biru"), g.kotak("dingin", 0, .3, 6.95, 22.8, .3, .2)
+    for k in range(6):
+        g.kotak("dingin", -11.3 + k * 4.52, .28, .7, .12, .2, 6.2)
+    for z in (.8, 2.4, 4, 5.6):
+        g.kotak("logam", 0, .1, z - .12, 22.8, .9, .1)
+        for k in range(5):
+            barisan(g, -9.2 + k * 4.6, 0, z, 4.1, "botol", .5)
+    for k in range(6):
+        g.kotak("logam", -11.5 + k * 4.6, -.45, .4, .22, .25, 6.8)
+    for k in range(5):
+        g.kotak("karet", -7.5 + k * 4.6, -.55, 2.8, .14, .2, 1.8)
+    g.selesai()
+    g = R(.6, 11.8, 14.6, 5, "solid")   # onigiri & bento
+    g.kotak("nasi", 0, 2.7, 0, 14.6, 4.4, 1.3), g.kotak("nasi", 0, 4.4, 0, 14.6, 1, 8.2)
+    papan_nama(g, "おにぎり・弁当", 0, 3.6, 7, 14.6, "tomat")
+    for i, (z, j) in enumerate(((1.4, "bento"), (3, "onigiri"), (4.5, "onigiri"), (5.9, "kotak"))):
+        g.kotak("logam", 0, 2 + i * .55, z - .1, 14.2, 2.4 - i * .4, .1)
+        barisan(g, 0, 1.5 + i * .6, z, 13.8, j, .62)
+    g.selesai()
+    # rak tengah dua baris: tiap papan berisi satu jenis barang
+    for y, isi, teks, m in ((.6, ("kantong", "kotak", "kantong"), "お菓子", "jingga"), (-10.6, ("cup", "cup", "kotak"), "カップ麺", "magenta")):
+        g = R(-17, y, 25, 3)
+        g.kotak("logam", 0, 1.5, 0, 25, 2.8, .4), g.kotak("nasi", 0, 1.9, .4, 25, .3, 4.6)
+        for a in (-12.5, 12.5):
+            g.kotak("hijautoko", a, 1.5, 0, .3, 3, 5.2)
+        for i, j in enumerate(isi):
+            z = .5 + i * 1.55
+            g.kotak("logam", 0, .8, z - .1, 25, 1.7, .1)
+            for k in range(4):
+                barisan(g, -9.3 + k * 6.2, .5, z, 5.9, j, .56)
+        g.kotak("logam", 0, 1.9, 5, 25.4, 2.2, .15)
+        for k in range(4):
+            barisan(g, -9.3 + k * 6.2, 2, 5.15, 5.4, "kotak")
+        papan_nama(g, teks, 0, .2, 4.9, 6.4, m), pop(g, "新発売", -8, .1, 5.3), pop(g, "おすすめ", 8.4, .1, 5.3, "sakura")
+        g.selesai()
+    # kasir: meja, mesin kasir, oden, gorengan hangat, kopi; rak rokok di belakang kasir
+    d = R(21, 16.2, 21, 2.4, "solid")
+    d.kotak("kayutua", 0, -.4, 3.2, 20, 1.4, .2), papan_nama(d, "たばこ", -5, -1, 7.4, 9.6, "karet")
+    for z in (3.4, 4.7, 6):
+        d.kotak("logam", -5, -.5, z - .1, 9.6, 1, .1)
+        barisan(d, -5, -.7, z, 9.2, "rokok")
+    d.kotak("nasi", 5.6, -.5, 3.4, 8.4, .5, 4.4), d.tulis("ホットコーヒー", 5.6, -.85, 6.9, .95, "kopi"), d.tulis("120円", 5.6, -.85, 5.4, 1.4, "tomat"), d.tulis("SHIRO CAFE", 5.6, -.85, 4.2, .6, "hijautoko")
+    d.selesai()
+    g = R(21, 1.2, 21, 3.4)
+    g.kotak("nasi", 0, 1.7, 0, 21, 3.4, 3.5), g.kotak("hijautoko", 0, -.05, 1.3, 21, .15, .5), g.kotak("jingga", 0, -.05, .8, 21, .15, .4), g.kotak("kayumuda", 0, 1.7, 3.5, 21.4, 3.8, .25)
+    for a in (-5.6, 2.2):   # mesin kasir
+        g.kotak("karet", a, 2, 3.75, 2, 1.6, .5), g.kotak("karet", a, 2.4, 4.2, 2, .25, 1.5), g.kotak("layar", a, 2.25, 4.35, 1.75, .1, 1.2)
+        g.kotak("biru", a, .8, 3.76, 2.2, 1, .06)
+    g.kotak("logam", -1.8, 1.8, 3.75, 3.6, 2.4, .8), g.kotak("kopi", -1.8, 1.8, 4.5, 3.2, 2, .08)   # oden
+    for i in range(9):
+        g.gumpal(("nasi", "jingga", "kayumuda")[i % 3], -3 + (i % 5) * .6, 1.3 + (i // 5) * .9, 4.6, .3, .8, .05, 5)
+    g.kotak("logam", 6.6, 2, 3.75, 3.8, 2.4, .2), g.kotak("logam", 6.6, 2, 6.1, 3.8, 2.4, .25), g.kotak("kacabening", 6.6, .85, 3.9, 3.7, .08, 2.2), g.kotak("terang", 6.6, 3.1, 3.9, 3.6, .1, 2.2)
+    for z in (4, 5.05):
+        g.kotak("logam", 6.6, 2, z - .06, 3.6, 2, .08)
+        for i in range(5):
+            g.gumpal("jeruk" if z > 5 else "jingga", 5.2 + i * .7, 1.8, z + .28, .36, .75, .15, 5)
+    g.tulis("レジ", -5.6, -.2, 2.5, 1, "hijautoko"), g.tulis("おでん 98円", .4, -.2, 2.5, .8, "tomat"), g.tulis("からあげ", 7, -.2, 2.5, .8, "jingga")
+    g.selesai()
+    g = R(12.6, 4.8, 3.4, 8)   # sekat samping kasir + mesin kopi
+    g.kotak("nasi", 0, 4, 0, 3.2, 8, 3.5), g.kotak("kayumuda", 0, 4, 3.5, 3.5, 8.2, .25)
+    g.kotak("karet", 0, 2.2, 3.75, 2.4, 2, 3.2), g.kotak("layar", 0, 1.15, 5.6, 1.7, .1, 1), g.tiang("nasi", 0, 1, 3.8, .35, .9, .42)
+    for i in range(4):
+        g.tiang("nasi", -.9 + i * .6, 5.4, 3.75, .26, 1.5, .3)
+    g.selesai()
+    g = R(12.4, 14, 3.6, 2.8, "solid")   # ATM
+    g.kotak("biru", 0, 1.4, 0, 3.6, 2.8, 7.4), g.kotak("nasi", 0, -.03, 1, 3, .12, 5), g.kotak("layar", 0, -.12, 3.9, 2.2, .1, 1.6), g.kotak("karet", 0, -.4, 3, 2.4, .9, .3), g.tulis("ATM", 0, -.1, 6.7, 1, "nasi")
+    g.selesai()
+    g = R(4.4, -10.6, 9.6, 4.4)   # freezer es krim
+    g.kotak("nasi", 0, 2.2, 0, 9.4, 4.4, 2.9), g.kotak("biru", 0, -.03, 1.2, 9.4, .1, .8), g.tulis("アイス", 0, -.15, 1.6, .8, "nasi"), g.kotak("logam", 0, 2.2, 2.9, 9.6, 4.6, .15)
+    for j in (1.1, 2.3, 3.5):
+        barisan(g, 0, j, 2.6, 8.8, "es")
+    g.kotak("kacabening", 0, 2.2, 3.75, 9, 4, .08)
+    g.selesai()
+    g = R(23.5, -13, 15, 3)   # majalah
+    g.kotak("kayumuda", 0, 1.5, 0, 15, 2.8, .6), g.kotak("kayumuda", 0, 2.6, .6, 15, .4, 5)
+    for i, z in enumerate((.7, 2.3, 3.9)):
+        g.kotak("logam", 0, .8 + i * .55, z - .1, 14.6, 1.2, .1)
+        for k in range(9):
+            m = WARNA[int(rng.integers(9))]
+            g.kotak(m, -6.6 + k * 1.65, .7 + i * .55, z, 1.35, .16, 1.55), g.kotak("nasi", -6.6 + k * 1.65, .6 + i * .55, z + 1.05, 1, .05, .3), g.gumpal("salem", -6.6 + k * 1.65, .62 + i * .55, z + .55, .33, 1, 0, 4)
+    papan_nama(g, "雑誌・本", 0, 2.4, 5.3, 7)
+    g.selesai()
+    g = R(9.4, -20.4, 3, 2)   # keranjang belanja
+    for i in range(4):
+        g.kotak("hijautoko" if i % 2 else "jingga", 0, 1, i * .7, 3, 2, .6)
+    g.tabung("logam", [(-1.3, 1, 2.8), (-1.3, 1, 3.6), (1.3, 1, 3.6), (1.3, 1, 2.8)], .1)
+    g.selesai()
+    g = R(-10, -21.4, 6, 2)   # tempat sampah terpilah
+    for i, (m, t) in enumerate((("biru", "缶"), ("jingga", "燃"), ("hijautoko", "瓶"))):
+        g.kotak(m, -2 + i * 2, 1, 0, 1.8, 1.8, 3.3), g.kotak("karet", -2 + i * 2, .05, 2.4, 1.1, .1, .4), g.tulis(t, -2 + i * 2, 0, 1.4, .9, "nasi")
+    g.selesai()
+    g = rakit.G(50, 50, 0, K, "lantai")
+    g.kotak("hijautoko", 0, -21.6, 0, 9, 3.8, .1), g.tulis("いらっしゃいませ", 0, -21.6, .12, 1, "nasi", 0)
+    for x, y, r in ((-3.4, -17.6, 1.1), (-1.6, -18.2, .6)):   # tetesan air dari payung, memantulkan lampu
+        g.tiang("airjernih", x, y, 0, r, .04, n=18)
+    for i in range(3):   # jejak antre kasir
+        g.kotak("kuningcat", 15.4, -1.6 - i * 2.6, 0, 1.8, .3, .04)
+    g.selesai()
+    for x in (-22, 0, 22):
+        for y in (-14, 6):
+            cahaya(x, y, 11, 2600, (1, .93, .84))
+
+
+# ---------------------------------------------------------------- halaman SHIROSE HOUSE
+def halaman():
+    bahan_ruang()
+    t = Tanah("trotoar")
+    t.poli("rumput", [(-2, -2), (102, -2), (102, 46), (-2, 46)]), t.poli("rumput", [(-2, 46), (30, 46), (26, 64), (-2, 64)]), t.poli("rumput", [(70, 46), (102, 46), (102, 58), (74, 58)])
+    t.poli("ubin", [(43, 44), (57, 44), (57, 100), (43, 100)])
+    t.elips("air", 28.6, 58, 4.6, 4.2), t.elips("air", 71, 89.5, 1.5, .8), t.elips("air", 47, 71, 1.3, .6), t.elips("air", 53.6, 84, 1.6, .8)
+    t.poli("beton", [(65, 62), (97, 62), (97, 84), (65, 84)])
+    t.poli("aspal", [(-2, 95), (102, 95), (102, 102), (-2, 102)])
+    t.poli("kuning", [(65, 83), (97, 83), (97, 84.2), (65, 84.2)])
+    t.bangun(0)
+    # lingkungan belakang, lalu asrama
+    kota.ruko(13, 25, 16, 2, "krempucat", (), "花見荘", "#c8402f", 0, 1.7), kota.ruko(87, 24, 16, 3, "dindingputih", (), "", "#2f6a8a", 0, 1.7)
+    for x, y, m in ((28, 30, "sakura"), (72, 29, "momiji"), (3, 38, "momiji"), (97, 37, "ginkgo")):
+        b.pohon(x, y, kota.pohon_musim(m), 1.35)
+    kota.asrama(50, 45, 2.35)
+    for x, y, m in ((8, 56, "sakura"), (22, 54, "ginkgo"), (79, 53, "sakura"), (93, 55, "momiji"), (33, 88, "sakura"), (4, 84, "ginkgo")):
+        g = rakit.G(x, y, 0, 1.5, "hias")
+        g.kotak("dakabu", 0, 0, 0, 4, 4, .5), g.kotak("gentercokelat", 0, 0, .3, 3.5, 3.5, .3)
+        g.selesai()
+        b.pohon(x, y, kota.pohon_musim(m), 1.25 if x != 22 else .95)
+    for a in np.linspace(0, 2 * math.pi, 13)[:-1]:
+        b.batu(28.6 + math.cos(a) * 5.4, 58 + math.sin(a) * 5, .5)
+    g = rakit.G(28.6, 58, kelas="hias")
+    for x, y, m in ((-3, 1, "jingga"), (1, -1.6, "nasi"), (3.4, 1.4, "tomat"), (-1, 3, "jingga")):
+        g.gumpal(m, x, y, -.7, .8, .3, 0, 7)
+    g.selesai()
+    for x in (31, 36, 64, 69):
+        g = rakit.G(x, 48.5, 0, 1.6, "occ", (2, 1))
+        g.kotak("dakabu", 0, 0, 0, 4, 1.7, .6), g.daun("daun", [(-1.2, 0, 1), (0, 0, 1.15), (1.2, 0, 1)], [.85, .9, .85], 500, .22)
+        g.selesai()
+    # pojok merokok: sekat kaca, atap setengah, asbak berdiri, bangku
+    g = rakit.G(82, 66, 0, 1.6, "occ", {"kotak": [21, 1.4]})
+    for a in (-10, -5, 0, 5, 10):
+        g.kotak("logam", a, 0, 0, .3, .3, 8.2)
+    for a in (-7.5, -2.5, 2.5, 7.5):
+        g.kotak("kacabening", a, 0, .8, 4.7, .1, 6)
+    g.kotak("hijautoko", 0, -.6, 8.1, 21, 3.4, .4), g.kotak("nasi", 0, -2.35, 7.7, 21, .15, 1.7), g.tulis("喫煙所  SMOKING AREA", 1.2, -2.5, 8.5, 1.2, "hitam")
+    kota.cakram(g, "tomat", -8.8, -2.45, 8.55, .68), kota.cakram(g, "nasi", -8.8, -2.6, 8.55, .5), g.kotak("hitam", -8.8, -2.76, 8.47, .72, .05, .16), g.kotak("jingga", -8.5, -2.8, 8.47, .16, .05, .16)
+    g.selesai()
+    for x in (71.7, 92.3):
+        g = rakit.G(x, 76, 0, 1.6, "occ", {"kotak": [.8, 10]})
+        for a in (0, 4.2, 8.4):
+            g.kotak("logam", 0, a, 0, .3, .3, 5.4)
+        for a in (2.1, 6.3):
+            g.kotak("kacabening", 0, a, .8, .1, 3.9, 4.4)
+        g.selesai()
+    for x in (77, 87):
+        g = rakit.G(x, 68.6, 0, 1.6, "occ", {"kotak": [7.4, 1.8]})
+        g.kotak("kayumuda", 0, .7, 1.5, 7.2, 1.7, .3), g.kotak("kayumuda", 0, 1.6, 2.5, 7.2, .2, 1.1)
+        for a in (-3, 3):
+            g.kotak("besi", a, .8, 0, .3, 1.5, 1.6)
+        g.selesai()
+    for x, y in ((78, 77), (86, 77)):   # asbak berdiri
+        g = rakit.G(x, y, 0, 1.6, "occ", (1.4, 1))
+        g.tiang("besi", 0, 0, 0, .85, .25, n=16), g.tiang("logam", 0, 0, .25, .62, 2.9, n=16), g.tiang("karet", 0, 0, 3.1, .8, .3, n=16), g.tiang("krem", 0, 0, 3.35, .6, .08, n=16)
+        for a in (0, 2, 4):
+            g.tabung("nasi", [(math.cos(a) * .3, math.sin(a) * .3, 3.4), (math.cos(a) * .4, math.sin(a) * .4, 3.8)], .06, 5)
+        g.kotak("nasi", 0, -.66, 1.2, .8, .06, 1.1), g.tulis("灰皿", 0, -.72, 1.75, .38, "hitam")
+        g.selesai()
+    kota.SKALA = 1.55
+    kota.mesin_minum(67.6, 65.5, "tomat"), kota.mesin_minum(63.6, 65.5, "biru")
+    # parkir sepeda beratap di kiri
+    g = rakit.G(17, 68, 0, 1.6, "occ", {"kotak": [21, 1.2]})
+    for a in (-10, 0, 10):
+        g.tabung("logam", [(a, 0, 0), (a, 0, 6.6), (a, -2, 7.4)], .16)
+    g.kotak("genterabu", 0, -1, 7.2, 21, 3.4, .25), g.kotak("nasi", 0, -2.75, 6.6, 6.4, .12, 1.3), g.tulis("自転車", 0, -2.85, 7.2, 1.05, "biru")
+    g.selesai()
+    kota.SKALA = 1.45
+    for i, m in enumerate(("biru", "tomat", "kuningcat", "hijautoko", "magenta")):
+        kota.sepeda(8.6 + i * 4.3, 71.5, m)
+    kota.SKALA = 1
+    # papan info, kotak surat, tempat sampah asrama
+    g = rakit.G(37, 66, 0, 1.6, "occ", {"kotak": [8, 1.2]})
+    for a in (-3.6, 3.6):
+        g.kotak("kayutua", a, 0, 0, .4, .4, 6.8)
+    g.kotak("kayutua", 0, 0, 2.3, 7.6, .4, 4.3), g.kotak("anyam", 0, -.24, 2.6, 7, .1, 3.1), g.kotak("hijautoko", 0, -.3, 5.7, 7.6, .2, 1.1), g.tulis("掲示板", 0, -.45, 6.25, .85, "nasi")
+    for a, z, m in ((-2.6, 4, "nasi"), (-1, 4.2, "kuningcat"), (.8, 3.9, "nasi"), (2.5, 4.2, "sakura"), (-2.2, 2.7, "langit"), (0, 2.7, "nasi"), (2, 2.8, "jingga")):
+        g.kotak(m, a, -.34, z, 1.2, .06, 1.2)
+    g.kotak("genterabu", 0, 0, 6.8, 8.6, 1.8, .25)
+    g.selesai()
+    g = rakit.G(60.5, 53, 0, 1.6, "occ", {"kotak": [5, 1.6]})
+    g.kotak("logam", 0, .8, 1.4, 4.6, 1.4, 3.4)
+    for a in (-1.5, 0, 1.5):
+        for z in (1.6, 2.7, 3.8):
+            g.kotak("abu", a, .05, z, 1.35, .1, .9), g.kotak("karet", a, 0, z + .55, .9, .06, .14)
+    for a in (-2, 2):
+        g.kotak("besi", a, .8, 0, .25, 1, 1.4)
+    g.selesai()
+    for x, y in ((14, 81), (24, 81)):
+        b.bangku(x, y)
+    kota.bak_bunga(19, 85), kota.bak_bunga(40, 80), kota.bak_bunga(60, 80)
+    # pagar depan + gerbang
+    for x0, x1 in ((-2, 42), (58, 102)):
+        g = rakit.G((x0 + x1) / 2, 92, 0, 1, "solid")
+        l = (x1 - x0) * 1.6
+        g.kotak("bata", 0, .6, 0, l, 1.4, 3.6), g.kotak("dakterang", 0, .6, 3.6, l + .3, 1.9, .5)
+        for z in np.arange(.4, 3.5, .62):
+            g.kotak("siar", 0, -.12, z, l, .04, .08)
+        g.selesai()
+    for s, x in ((-1, 41.5), (1, 58.5)):
+        g = rakit.G(x, 92.3, 0, 1.6, "occ", {"kotak": [3, 2]})
+        g.kotak("bata", 0, .8, 0, 2.6, 2.4, 6), g.kotak("dakterang", 0, .8, 6, 3, 2.8, .4), g.tiang("besi", 0, .8, 6.4, .3, .4), g.gumpal("terang", 0, .8, 7.5, .8, 1, 0, 10)
+        g.kotak("nasi", 0, -.45, 1.4, 1.6, .1, 3.8)
+        for i, h in enumerate("国際寮" if s < 0 else "白瀬館"):
+            g.tulis(h, 0, -.55, 4.6 - i * 1.2, 1, "hitam")
+        g.selesai()
+        X, Y = rakit.dunia(x, 92.3)
+        rakit.LAMPU.append((X, Y - 2, 13, 900, (1, .7, .4)))
+    for x, y in ((40.5, 56), (59.5, 71), (27, 77)):   # lampu taman
+        g = rakit.G(x, y, 0, 1.6, "occ", (.7, .5))
+        g.tiang("besi", 0, 0, 0, .3, .5), g.tiang("besi", 0, 0, .5, .13, 6), g.gumpal("terang", 0, 0, 7, .75, 1, 0, 10), g.tiang("besi", 0, 0, 7.6, .85, .25, .1)
+        g.selesai()
+        X, Y = rakit.dunia(x, y)
+        rakit.LAMPU.append((X, Y - 1.5, 11, 1300, (1, .7, .4)))
+    for x, y, z, p in ((50, 49, 9, 1800), (82, 71, 11, 1900), (66, 69, 6, 700), (17, 72, 10, 900)):
+        X, Y = rakit.dunia(x, y)
+        rakit.LAMPU.append((X, Y, z, p, (1, .74, .46)))
+    if rakit.SALJU:   # terakhir, supaya letak benda lain sama di semua musim
+        for x, y, r in ((62, 88, 1), (12, 88, 1.2), (95, 88, 1.2)):
+            g = rakit.G(x, y, kelas="hias")
+            for _ in range(4):
+                g.gumpal("salju", rng.uniform(-1.8, 1.8) * r, rng.uniform(-.6, .6), 0, rng.uniform(.8, 1.3) * r, .55, .1, 9)
+            g.selesai()
+        g = rakit.G(31, 77, 0, 1.7, "hias")
+        g.gumpal("salju", 0, 0, .9, 1.25, .92, .03, 14), g.gumpal("salju", 0, 0, 2.7, .92, .95, .03, 14), g.tiang("tomat", 0, 0, 1.85, .95, .35, .9, 14)
+        for a in (-.3, .3):
+            g.gumpal("karet", a, -.82, 2.95, .1, 1, 0, 5)
+        g.tiang("biru", 0, 0, 3.4, .62, .75, .5, 12)
+        g.selesai()

@@ -251,10 +251,10 @@ body.dn-aktif{overflow:hidden}
 
 /* Sendagi: cuaca musim (salju, kelopak, daun) dan kredit data peta */
 .dn-cuaca{position:absolute;inset:0;pointer-events:none;z-index:4;background-repeat:repeat;animation:dn-jatuh 14s linear infinite}
-.dn-dingin{background-image:radial-gradient(circle,#fff 0 2.4px,transparent 3px),radial-gradient(circle,#ffffffd9 0 1.7px,transparent 2.3px),radial-gradient(circle,#ffffffb3 0 1.2px,transparent 1.8px);background-size:210px 210px,140px 140px,90px 90px;background-position:20px 30px,70px 10px,40px 60px}
+.dn-dingin{background-image:radial-gradient(circle,#ffffffb3 0 1.5px,transparent 2.1px),radial-gradient(circle,#ffffff80 0 1px,transparent 1.6px);background-size:310px 310px,230px 230px;background-position:20px 30px,150px 120px;animation-duration:22s}
 .dn-semi,.dn-gugur{--d:#f9bcd0;background-image:radial-gradient(ellipse 5px 3px,var(--d) 0 90%,transparent),radial-gradient(ellipse 3px 4px,var(--d) 0 90%,transparent);background-size:310px 310px,220px 220px;background-position:40px 30px,150px 120px;opacity:.8}
 .dn-gugur{--d:#d9702c}
-@keyframes dn-jatuh{to{background-position:230px 1290px,210px 710px,130px 420px}}
+@keyframes dn-jatuh{to{background-position:350px 1270px,265px 810px}}
 .dn-osm{position:absolute;left:8px;bottom:6px;z-index:5;font-size:10px;line-height:1.4;color:#fff;background:#0007;padding:2px 7px;border-radius:6px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.dn-cuaca{animation:none}}
 
@@ -263,3 +263,22 @@ body.dn-aktif{overflow:hidden}
 .s3d .dn-av svg{visibility:hidden}
 .dn-3d{position:absolute;left:-37.5%;bottom:-6%;width:175%;height:auto;pointer-events:none}
 .s3d.jalan .dn-av{animation:none!important}
+
+/* halaman asrama: karakter lebih besar karena petanya lebih dekat */
+.dn-stage[data-peta][data-dekat] .dn-me,.dn-stage[data-peta][data-dekat] .dn-ni{width:5.4%}
+/* titik benda yang bisa dilihat, dan asap di tempat merokok */
+.dn-ttk{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffd75e;border:2px solid #7a1f33;z-index:4;pointer-events:none;animation:dn-ttk 1.6s ease-in-out infinite}
+@keyframes dn-ttk{50%{transform:scale(1.45);opacity:.6}}
+.dn-asap{position:absolute;pointer-events:none}
+.dn-asap i{position:absolute;left:10px;bottom:46px;width:13px;height:13px;border-radius:50%;background:#f3f3f3cc;filter:blur(3px);opacity:0;animation:dn-asap 3.2s ease-out infinite}
+.dn-asap i:nth-child(2){animation-delay:.8s}.dn-asap i:nth-child(3){animation-delay:1.6s}.dn-asap i:nth-child(4){animation-delay:2.4s}
+@keyframes dn-asap{12%{opacity:.85}to{transform:translate(26px,-74px) scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dn-ttk,.dn-asap i{animation:none}.dn-asap i{opacity:.5}}
+
+/* olahraga di kamar */
+.dn-me.or-push .dn-av{animation:dn-push 1.2s ease-in-out infinite!important}
+.dn-me.or-squat .dn-av{animation:dn-squat 1.2s ease-in-out infinite!important}
+.dn-me.or-lompat .dn-av{animation:dn-lompat 1.2s ease-out infinite!important}
+@keyframes dn-push{0%,100%{transform:translateY(-6%) rotate(68deg)}50%{transform:translateY(0) rotate(82deg)}}
+@keyframes dn-squat{0%,100%{transform:none}50%{transform:scale(1.05,.74)}}
+@keyframes dn-lompat{0%,100%{transform:scale(1.04,.92)}45%{transform:translateY(-34%)}}

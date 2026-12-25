@@ -100,7 +100,7 @@ def selimut_salju():
     """bidang yang menghadap ke atas tertutup salju; bahan menyala dan tekstur tanah dilewati"""
     for m in _mats.values():
         b = m.node_tree.nodes.get("Principled BSDF")
-        if not b or m.name == "tanah" or b.inputs["Emission Strength"].default_value > 0:
+        if not b or m.name in ("tanah", "air", "langit") or b.inputs["Emission Strength"].default_value > 0:
             continue
         nt, warna = m.node_tree, b.inputs["Base Color"]
         baru = lambda jenis: nt.nodes.new("ShaderNode" + jenis)
@@ -112,7 +112,7 @@ def selimut_salju():
         nt.links.new(n.outputs[0], tambah.inputs[0])
         tambah.inputs[1].default_value = .45
         nt.links.new(pisah.outputs[2], tambah.inputs[2])
-        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 1.08, 1.2
+        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 1.2, 1.4
         nt.links.new(tambah.outputs[0], r.inputs[0])
         nt.links.new(r.outputs[0], campur.inputs[0])
         if warna.is_linked:
@@ -461,7 +461,7 @@ class Tanah:
         warna = jenis[s.dasar]()
         air = s.masker("air", True)
         if SALJU:
-            jenis["aspal"] = lambda: mix(C("#66656f") * np.ones((RH, RW, 3)), C("#dfe6f0"), np.clip((n2 - .58) * 2.6 + (n3 - .5) * .5, 0, .6))
+            jenis["aspal"] = lambda: mix(C("#66656f") * np.ones((RH, RW, 3)), C("#dfe6f0"), np.clip((n2 - .74) * 2.6 + (n3 - .5) * .3, 0, .35))
         for j in ("rumput", "tepi", "lumpur", "gelap", "tanah", "kerikil", "batu", "ubin", "trotoar", "aspal", "marka", "kuning"):
             if j in s.m:
                 t = s.masker(j, j not in ("rumput", "tepi", "gelap", "tanah"))
@@ -471,7 +471,7 @@ class Tanah:
             warna = mix(warna, C("#f9bfd2") * np.ones((RH, RW, 3)) if MUSIM == "semi" else mix(C("#d9772b") * np.ones((RH, RW, 3)), C("#a8432a"), n2), serak * .85)
         if SALJU:   # salju menumpuk di luar badan jalan
             jalan = np.maximum(s.masker("aspal", True), air)
-            warna = mix(warna, mix(C("#f3f7ff") * np.ones((RH, RW, 3)), C("#d3deee"), n2 * .8), np.clip(.45 + n1 * .5 + (n2 - .5) * .9 + (n3 - .5) * .4, .12, .97) * (1 - jalan))
+            warna = mix(warna, mix(C("#f3f7ff") * np.ones((RH, RW, 3)), C("#d3deee"), n2 * .8), np.clip(-.32 + n1 * .6 + (n2 - .5) * 1.5 + (n3 - .5) * .4, 0, .8) * (1 - jalan))
         if air.any():
             pinggir = np.clip(np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(14)), float) / 255 * 3, 0, 1)
             warna = mix(warna, jenis["tepi"](), pinggir * (.85 if s.dasar == "rumput" else .4))
