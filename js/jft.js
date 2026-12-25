@@ -62,7 +62,7 @@ function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => 
 
 /* ---------- data ---------- */
 const _cache = {};
-const DATA_V = "20261225k";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
+const DATA_V = "20261225l";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
 async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + DATA_V)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
 const tryoutD = async () => { const d = await dat("./data/jft/tryout.json"); return d && d.paket ? d : { paket: [] }; };
 /* Daftar paket tanpa soal (data/jft/tryout-index.json, dibuat tools/build-tryout-index.mjs) — hub & daftar Tryout tidak perlu
