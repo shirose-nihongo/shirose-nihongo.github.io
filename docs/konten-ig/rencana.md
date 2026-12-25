@@ -27,11 +27,11 @@ Evaluasi tiap Minggu malam, evaluasi akhir 25-26 Jan. Minggu 3 dan 4 berubah men
 - **Ajakan:** jawab di komentar
 - **Caption:** Ke bos: ご苦労様です ❌ お疲れ様です ✅ Simpan sebelum hari pertama kerja. Seniormu baru selesai lembur, kamu bilang apa?
 
-### 2. Seri "Pertama kali ke...": kedai ramen (target 20 detik)
+### 2. Seri "Pertama kali ke...": kedai ramen (31 detik)
 
 Arahan pemilik akun (25 Des): bukan kuis konbini. Alurnya: pertama kali ke suatu tempat, salah, akibatnya, lalu yang benar.
 
-- **Hook:** "Pertama kali makan ramen di Jepang, chashu-ku hilang gara-gara satu kata."
+- **Hook (dipakai):** "大丈夫(だいじょうぶ)です! Gara-gara satu kata ini, chashu-ku hilang."
 - **Hook lain:** "Aku bilang 'oke', yang datang malah ramen kosong." / "Jangan jawab daijoubu kalau kamu mau."
 - **Layar detik 0:** karakter melongo melihat mangkuk tanpa chashu + "KOK KOSONG?!"
 - **Adegan 1:** pelayan: チャーシュー、お付(つ)けしますか。 (Mau pakai chashu?)
@@ -39,7 +39,7 @@ Arahan pemilik akun (25 Des): bukan kuis konbini. Alurnya: pertama kali ke suatu
 - **Adegan 3, akibat:** ramen datang tanpa chashu.
 - **Adegan 4, benar:** waktu diputar balik. はい、お願(ねが)いします ✅ Chashu datang.
 - **Penutup:** "Kamu pernah salah ngomong apa di Jepang?"
-- **Gambar:** Kedai Ramen di game; mangkuk, ekspresi, dan balon kata ditambahkan saat edit
+- **Gambar:** animasi 3D buatan sendiri (bukan karakter web), sumber dan narasi di `reel-01-ramen/`. Suara cewek dipilih pemilik akun di ElevenLabs.
 - **Caption:** Ditawari dan kamu mau? Jangan jawab 大丈夫です, karena biasanya ditangkap "nggak usah". Bilang はい、お願いします. Simpan sebelum ke Jepang!
 
 Lanjutan seri (tempatnya ada di game):
