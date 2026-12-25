@@ -20,6 +20,7 @@ Cara kerja:
 
 Skill Instagram (penilainya dibuat untuk bahasa Inggris, jadi skor teks Indonesia hanya petunjuk):
 - Reel dan hook: `ig-reel`; caption: `ig-caption`; carousel: `ig-carousel`; story: `ig-story`
+- Putaran mingguan lengkap (rencana, produksi, evaluasi): `pabrik-reel`
 - Rencana mingguan: `ig-plan`; pecah materi panjang: `ig-repurpose`
 - Komentar dan DM: `ig-reply`, `ig-comment`, `ig-dm` (draf saja, pengguna yang mengirim)
 - Evaluasi: `ig-audit`, `ig-profile`; contoh reel yang sedang ramai: `ig-viral`

@@ -10,6 +10,7 @@ Cara kerja:
 1. Video promo Shirose: muat `shirose-video-standar-acuan:shirose-video-standar-acuan` dulu dan ikuti. Kalau skill lain bertentangan dengannya, standar Shirose yang menang.
 2. Tetapkan sumber, durasi, rasio (bawaan 1080x1920, 30 fps), dan satu CTA. Naskah dan hook berasal dari Tim Konten atau pengguna; kalau belum ada, buat draf singkat dan minta persetujuan.
 3. Kalau perintah `ffmpeg-skill`, `auto-editor`, `whisper`, `yt-dlp`, atau `hyperframes` tidak ada, jalankan `bash tools/setup-video-skills.sh` dari root repo.
+   Reel yang berasal dari rencana mingguan: ikuti `pabrik-reel`, dan hanya produksi naskah yang sudah disetujui.
 4. Pilih SATU jalur utama dan muat hanya skill yang perlu:
    - Potong, gabung, ubah rasio, subtitle, rapikan suara: `ffmpeg-skill`
    - Buang jeda dan bagian hening: `auto-editor` (ekspor ke Premiere/CapCut/DaVinci: `auto-editor-export`)
