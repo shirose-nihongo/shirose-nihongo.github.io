@@ -359,3 +359,4 @@ body.dn-aktif{overflow:hidden}
 .dn-persen{display:block;margin-top:10px;font-size:.85rem;color:#cfe3ff}
 .dn-grf{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dn-grf>b,.dn-grf>small{grid-column:1/-1}.dn-grf .btn{margin:0;width:100%;text-align:center;justify-content:center}
 .dn-mus .btn:not(.ghost) small{color:#fff}
+@media (max-width:700px){.dn-act{transition:bottom .25s}.dn-act.naik{bottom:27%}}

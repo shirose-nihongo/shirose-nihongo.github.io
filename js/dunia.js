@@ -226,9 +226,9 @@ export const SCENES = {
     ],
   },
   ueno: {
-    bg: "sendagi/ueno", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, jumlah: 9, nama: "Taman Ueno · Kolam Shinobazu", spawn: [22, 84], induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/ueno", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, jumlah: 9, nama: "Taman Ueno · Kolam Shinobazu", spawn: [21, 93], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 18, y: 87, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: [{ label: "🏠 Pulang ke Sendagi", ke: "kerajaan" }, { label: "🏫 Sekolah Shirose", ke: "sekolah" }] },
+      { x: 18, y: 92.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: [{ label: "🏠 Pulang ke Sendagi", ke: "kerajaan" }, { label: "🏫 Sekolah Shirose", ke: "sekolah" }] },
       { x: 38, y: 50, aksi: "info", label: "Balai Benten 弁天堂", kata: [["お寺でお参りをします。", "O-tera de omairi o shimasu.", "Saya berdoa di kuil."], ["弁天様は音楽と知恵の神様です。", "Benten-sama wa ongaku to chie no kamisama desu.", "Benten adalah dewi musik dan kebijaksanaan."]] },
       { x: 66, y: 71, aksi: "info", label: "Sewa perahu 貸ボート", kata: [["ボートに乗りましょう。", "Bōto ni norimashō.", "Ayo naik perahu."], ["一時間いくらですか。", "Ichijikan ikura desu ka.", "Satu jam berapa?"]] },
       { x: 16, y: 80, aksi: "info", label: "Teratai 蓮", kata: [["夏に蓮の花が咲きます。", "Natsu ni hasu no hana ga sakimasu.", "Bunga teratai mekar di musim panas."], ["不忍池はとても広いです。", "Shinobazu no ike wa totemo hiroi desu.", "Kolam Shinobazu sangat luas."]] },
@@ -245,9 +245,9 @@ export const SCENES = {
   kedai: dalam("kedai", "Kedai Permainan", "juru-masak", { label: "Ruang Game", route: "game" }),
   kuil: dalam("kuil", "Kuil Hafalan", "pendeta", [{ label: "Hafalan", route: "hafalan" }, { label: "Misi harian", route: "misi" }, { label: "Kalender", route: "kalender" }]),
   sekolah: {   // kampus di Hakusan
-    bg: "sendagi/sekolah", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, nama: "Sekolah Shirose · Hakusan", spawn: [50, 64], spawnDari: { kerajaan: [30, 90], ueno: [30, 90] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/sekolah", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, nama: "Sekolah Shirose · Hakusan", spawn: [50, 64], spawnDari: { kerajaan: [31, 94], ueno: [31, 94] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 25, y: 91, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: [{ label: "🏠 Pulang ke Sendagi", ke: "kerajaan" }, { label: "🌸 Taman Ueno & Kolam Shinobazu", ke: "ueno" }] },
+      { x: 25, y: 93.8, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: [{ label: "🏠 Pulang ke Sendagi", ke: "kerajaan" }, { label: "🌸 Taman Ueno & Kolam Shinobazu", ke: "ueno" }] },
       { x: 50, y: 54, aksi: "masuk", ke: "aula", label: "Sekolah Shirose", polos: 1 },   // papan "SHIROSE NIHONGO" sudah ada di gambar
       { x: 82, y: 58, aksi: "info", label: "Gedung 8 八号館", kata: [["八号館で授業があります。", "Hachi-gōkan de jugyō ga arimasu.", "Ada kuliah di gedung 8."], ["講義は何時に始まりますか。", "Kōgi wa nan-ji ni hajimarimasu ka.", "Kuliahnya mulai jam berapa?"]] },
       { x: 19, y: 84, aksi: "info", label: "Kantin 学生食堂", kata: [["学食で昼ご飯を食べます。", "Gakushoku de hirugohan o tabemasu.", "Saya makan siang di kantin kampus."], ["食券を買ってください。", "Shokken o katte kudasai.", "Silakan beli kupon makan."]] },
@@ -542,6 +542,7 @@ function loop(t0) {
   W.wdt = (W.wdt || 0) + dt; if ((W.wk = (W.wk || 0) + 1) % 2 === 0) { gerakWarga(W.wdt); W.wdt = 0; }   // warga digeser tiap 2 frame (30 fps cukup untuk langkah pelan, hemat render)
   const t = dekat(), wd = wargaDekat(), act = document.getElementById("dn-act");
   if (act) {
+    act.classList.toggle("naik", W.pos.y > 80);   // karakter di tepi bawah peta tidak tertutup tombol
     const kunci = (t ? t.label + "|" + t.aksi : "") + "#" + (wd ? wd.n : "");
     if (act.dataset.k !== kunci) {
       act.dataset.k = kunci;
