@@ -9,10 +9,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import benda as b
 import rakit as r
+import haneda
 import kelas
 import pelabuhan as teluk
 import pulau
 import ruang
+import tokyotower
 from rakit import G, Tanah, kain, rng
 from sendagi import sekolah, sendagi, sudou, ueno
 from shibuya import shibuya, shinjuku
@@ -191,7 +193,7 @@ def pasar():
 if __name__ == "__main__":
     keluar, nama = os.path.abspath(sys.argv[1]), sys.argv[2]
     r.siap()
-    {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
+    {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
     assert len(r.GRUP) < 255, "terlalu banyak benda untuk id 8-bit"
     with open(os.path.join(keluar, nama + (r.MUSIM and "-" + r.MUSIM) + ".json"), "w") as f:
         json.dump(r.GRUP, f)

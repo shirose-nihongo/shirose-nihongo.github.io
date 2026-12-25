@@ -372,9 +372,10 @@ class G:
                     a = sx * (ujung - .25)
                     s.tabung(nok, [(*tg(a, sy * D / 2 * (1 - q_)), z + dasar(q_) + (naik if jenis == "pelana" else 0) + .22) for q_ in np.linspace(q0, 1, 7)], rr * .6, 6)
 
-    def tulis(s, teks, x, y, z, ukuran, m="hitam", miring=90, tebal=.05):
+    def tulis(s, teks, x, y, z, ukuran, m="hitam", miring=90, tebal=.05, gemuk=0):
         c = bpy.data.curves.new("t", "FONT")
         c.body, c.size, c.extrude, c.align_x, c.align_y = teks, ukuran, tebal, "CENTER", "CENTER"
+        c.offset = gemuk
         c.font = bpy.data.fonts.load(FONT, check_existing=True)
         c.materials.append(_mats[m])
         o = bpy.data.objects.new("teks", c)
@@ -565,7 +566,7 @@ class Tanah:
         bpy.context.collection.objects.link(o)
         if air.any():
             a = G(50, 50, kelas="air", z=-.75)
-            a.kotak("air", 0, 0, -.01, 180, 180, .01)
+            a.kotak("air", 0, 0, -.01, 260, 260, .01)   # kamera perspektif melihat sampai sekitar 116 satuan ke belakang
             a.selesai()
         tumbuh //= 5   # cukup beberapa rumpun, bukan hamparan berbintik
         if s.dasar == "rumput" and tumbuh:   # rumpun rumput & bunga hanya di rumput polos

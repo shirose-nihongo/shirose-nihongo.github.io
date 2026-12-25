@@ -1,4 +1,4 @@
-"""20 pulau bidang SSW + arena bos. Satu kerangka (laut, pantai, dermaga, gedung lobi di tengah), isi berbeda tiap bidang.
+"""19 pulau bidang SSW (bidang penerbangan memakai peta Haneda, haneda.py) + arena bos. Satu kerangka (laut, pantai, dermaga, gedung lobi di tengah), isi berbeda tiap bidang.
 Pintu lobi selalu di (50, 45) dan dermaga di bawah (50, 96): cocok dengan `pulau()` di js/dunia.js."""
 import math
 
@@ -278,24 +278,6 @@ def rel(y, x0=16, x1=84):
     g.selesai()
 
 
-def pesawat(x, y, yaw=0, k=1):
-    def f(g):
-        g.tabung("putih", [(-13, 0, 5), (-9, 0, 4.4), (-4, 0, 4), (8, 0, 4), (11, 0, 3.9), (13, 0, 3.5)], [.5, 1.5, 2.1, 2.1, 1.6, .4], 18)
-        g.tabung("biru", [(-9, 0, 4.1), (-4, 0, 3.6), (8, 0, 3.6)], [1.52, 2.14, 2.14], 18)
-        g.tabung("putih", [(-9, 0, 4.75), (-4, 0, 4.45), (8, 0, 4.45)], [1.5, 2.16, 2.16], 18)
-        for q in (-1, 1):
-            g.mesh("logam", [(4, q * 1.5, 3.4), (-1, q * 1.5, 3.4), (-6, q * 14, 4.4), (-3.4, q * 14, 4.4), (4, q * 1.5, 3.8), (-1, q * 1.5, 3.8), (-6, q * 14, 4.6), (-3.4, q * 14, 4.6)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (1, 5, 6, 2), (2, 6, 7, 3)])
-            g.tabung("biru", [(-.4, q * 6, 2.9), (2.6, q * 6, 2.9)], [.8, 1], 14), g.tabung("hitam", [(2.6, q * 6, 2.9), (2.7, q * 6, 2.9)], .8, 14)
-            g.mesh("logam", [(-9.6, 0, 5), (-12, 0, 5), (-13.6, q * 5, 5.4), (-12.2, q * 5, 5.4)], [(0, 1, 2, 3), (3, 2, 1, 0)])
-        g.mesh("biru", [(-8.6, -.2, 5.6), (-12.8, -.2, 5.6), (-14.2, -.2, 10.4), (-12.2, -.2, 10.4), (-8.6, .2, 5.6), (-12.8, .2, 5.6), (-14.2, .2, 10.4), (-12.2, .2, 10.4)], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 4, 7, 3), (3, 7, 6, 2)])
-        for a in np.arange(-6, 9, 1.25):
-            g.kotak("kaca", a, -2.02, 4.5, .6, .3, .6)
-        g.kotak("kaca", 10.6, -.1, 4.5, 1, 2, .7)
-        for a, q in ((8, 0), (-1, -2), (-1, 2)):
-            g.tiang("besi", a, q, .6, .16, 2.2), s.cakram(g, "karet", a, q - .1, .7, .7, .4)
-    isi(x, y, f, yaw, k)
-
-
 def lambung(x, y):
     """kapal besar di galangan, disangga balok, dengan perancah"""
     def f(g):
@@ -493,12 +475,6 @@ def rambu_kereta(x, y):
     isi(x, y, f, 0, 1, "occ", (.8, .6))
 
 
-def menara_kontrol(x, y):
-    def f(g):
-        g.tiang("dindingputih", 0, 3, 0, 2.4, 15, 1.9, 16), g.tiang("biru", 0, 3, 15, 2.6, .9, 3.9, 16), g.tiang("kaca", 0, 3, 15.9, 3.7, 2.5, 4.2, 16), g.tiang("putih", 0, 3, 18.4, 4.5, .7, 3.6, 16), g.tiang("tomat", 0, 3, 19, .15, 3.4), s.cakram(g, "putih", 1.6, 2, 20.4, 1.1)
-    isi(x, y, f)
-
-
 # ------------------------------------------------------------ kerangka pulau
 BIDANG = {}
 
@@ -682,12 +658,6 @@ def _():
     for i, (w, h) in enumerate((("biru", "紙"), ("tomat", "缶"), ("hijautoko", "瓶"), ("kuningcat", "布"))):
         bak(68 + i * 4.6, 60, w, h)
     truk(76, 74, "hijautoko", "dakhijau"), drum(64, 72)
-
-
-@bidang("penerbangan", 20, "aspal", ("daun",))
-def _():
-    gedung(34, 11, 10, "dindingputih", "空港", aksen="biru", pintu=10)
-    pesawat(25, 64, 0, .85), pesawat(77, 72, 180, .7), menara_kontrol(76, 50), forklift(37, 77), kerucut((40, 56), (60, 56), (62, 66)), s.mobil(66, 60, "kuningcat")
 
 
 # ------------------------------------------------------------ arena bos
