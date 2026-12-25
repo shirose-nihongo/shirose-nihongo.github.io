@@ -1090,8 +1090,8 @@ def sendagi():
     klinik(*ps(89, 314.5), .95)
     # toko-toko pengisi: karangan, bukan bangunan asli
     for x, y, w, l, c, isi, nama, garis in (
-            (51, 273.4, 13, 2, "dindingputih", (), "くすり", "#2f7d5b"), (82, 270.6, 13, 2, "krempucat", ("biru", "tomat"), "本屋", "#2f6a8a"), (97.5, 268.8, 12, 3, "bata", (), "ラーメン", "#c8402f"),
-            (113, 266.4, 12, 2, "dindingputih", (), "洗濯", "#3f9cc4"), (47, 246, 14, 2, "salem", (), "銭湯", "#5a4a9c"), (63, 228, 13, 2, "krempucat", ("jingga", "daun"), "八百屋", "#4a9a4e"),
+            (51, 273.4, 13, 2, "dindingputih", (), "くすり", "#2f7d5b"), (82, 270.6, 13, 2, "krempucat", ("biru", "tomat"), "学院", "#2f6a8a"), (97.5, 268.8, 12, 3, "bata", (), "ラーメン", "#c8402f"),
+            (113, 266.4, 12, 2, "dindingputih", (), "服屋", "#3f9cc4"), (47, 246, 14, 2, "salem", (), "銭湯", "#5a4a9c"), (63, 228, 13, 2, "krempucat", ("jingga", "daun"), "八百屋", "#4a9a4e"),
             (137, 241, 12, 2, "salem", (), "美容室", "#d9822b"), (131, 217, 12, 3, "dindingputih", (), "図書館", "#2f6a8a"), (199, 236, 15, 3, "krempucat", (), "花見荘", "#c8402f"),
             (132, 303, 13, 2, "krempucat", ("anyam",), "カフェ", "#d9822b"), (149, 302.4, 12, 2, "salem", (), "ケーキ", "#e07aa0"), (166, 301.4, 13, 2, "dindingputih", ("magenta", "kuningcat", "daun"), "花屋", "#4a9a4e"),
             (190.6, 301, 8, 2, "bata", (), "寿司", "#2f4a8a"), (150, 337, 13, 2, "krempucat", (), "塾", "#5a4a9c")):
