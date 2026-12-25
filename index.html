@@ -847,6 +847,19 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
   .materi-item .reading{font-size:22px;}
   .materi-item .meaning{font-size:22px;}
 }
+.bp-grup{min-width:0;}
+.bp-grup[open]{grid-column:1/-1;}
+.bp-grup > summary{display:block; list-style:none; height:100%; box-sizing:border-box;}
+.bp-grup > summary::-webkit-details-marker{display:none;}
+.bp-grup[open] > summary{height:auto; margin-bottom:10px; border-color:var(--pink);}
+.bp-judul{font-family:var(--font-jp); font-size:20px; font-weight:800; color:var(--pink-light); line-height:1.35; margin-top:22px;}
+.bp-pola{font-family:var(--font-jp); font-size:16px; margin-top:8px;}
+.bp-ringkas{font-size:14px; color:var(--gray); margin-top:8px; line-height:1.5;}
+.bp-buka{font-size:13px; color:var(--gray-dim); margin-top:10px;}
+.bp-buka::before{content:"▸ ";} .bp-grup[open] .bp-buka::before{content:"▾ ";}
+.bp-beda{font-size:15px; margin-top:10px; line-height:1.5;}
+.bp-ex{font-family:var(--font-jp); font-size:16px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); line-height:1.9;}
+.bp-ex small{display:block; font-family:var(--font-sans); font-size:13px; color:var(--gray); line-height:1.5;}
 .no-pill{
   display:inline-block; padding:7px 18px; border-radius:999px;
   background:rgba(239,106,154,.14); color:var(--pink-light);
@@ -2713,7 +2726,7 @@ window.backFromDetail = async (fromPop) => {
   for (let i = 0; i < 40; i++){
     await new Promise(r => setTimeout(r, 60));
     const el = document.querySelector(`.materi-item[onclick="showMateri('${d.tipe}', ${d.idx})"]`);
-    if (el){ el.scrollIntoView({ block: "center" }); el.classList.add("just-viewed"); setTimeout(() => el.classList.remove("just-viewed"), 1500); return true; }
+    if (el){ const gr = el.closest("details"); if (gr) gr.open = true; el.scrollIntoView({ block: "center" }); el.classList.add("just-viewed"); setTimeout(() => el.classList.remove("just-viewed"), 1500); return true; }
   }
   window.scrollTo(0, d.scroll || 0);
   return true;
@@ -3669,7 +3682,7 @@ window.ktFuriToggle = () => {
 document.body.classList.toggle("kt-furi-off", !_ktOn());
 
 /* Satu kartu di daftar materi (kosakata/kanji/bunpou). Dipakai #kosakata/#kanji/#bunpou dan Silabus Harian. */
-function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null){
+function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null, tambahan = ""){
   const klik = lock ? "DEMO.lockToast()" : `showMateri('${tipe}', ${idx}${vno ? ", " + vno : ""})`;
   if (tipe === "kosakata") {
     const _v = _vfPick(it);
@@ -3699,8 +3712,33 @@ function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null)
   return `<div class="materi-item${lock ? " demo-lock" : ""}" ${attr} onclick="${klik}">
         <span class="no-badge">${no}</span>
         <div class="kanji" style="font-size:22px;">${_ruby(pola)}</div>
-        <div class="meaning">${arti.slice(0, 120)}${arti.length > 120 ? "…" : ""}</div>
+        <div class="meaning">${arti.slice(0, 120)}${arti.length > 120 ? "…" : ""}</div>${tambahan}
       </div>`;
+}
+/* Pengelompokan bunpou (data/bunpou-grup-<lv>.json): hanya lapisan tampilan, indeks asli tetap. null = pakai daftar lama. */
+const _bpGrupCache = {};
+async function _bpGrup(lvl, n){
+  if (_bpGrupCache[lvl]) return _bpGrupCache[lvl];
+  try {
+    const g = await (await fetch(`./data/bunpou-grup-${lvl}.json`)).json();
+    const idx = g.flatMap(x => x.anggota.map(a => a.i));
+    if (idx.length !== n || new Set(idx).size !== n || !idx.every(i => Number.isInteger(i) && i >= 0 && i < n)) return null;
+    return (_bpGrupCache[lvl] = g);
+  } catch (_) { return null; }
+}
+function _bpGrupHtml(g, data, attr, lock){
+  const kartu = (a, extra, at) => _materiItemHtml("bunpou", data[a.i], a.i, fmtNo(itemNo(data[a.i], a.i)), at, lock(a.i), null, extra);
+  if (g.anggota.length === 1) return kartu(g.anggota[0], "", attr);
+  const sub = g.anggota.map(a => {
+    const it = data[a.i];   // item terkunci (demo): beda & contoh tidak ikut ditampilkan
+    return kartu(a, lock(a.i) ? "" : `<div class="bp-beda">${_ruby(a.beda)}</div>${it.contoh ? `<div class="bp-ex">${_ruby(it.contoh)}<small>${it.arti_contoh || it.et || ""}</small></div>` : ""}`, "");
+  }).join("");
+  return `<details class="bp-grup" ${attr}><summary class="materi-item"><span class="no-badge">${g.anggota.length} pola</span>
+      <div class="bp-judul">${_ruby(g.judul)}</div>
+      <div class="bp-pola">${g.anggota.map(a => _ruby(data[a.i].pola)).join("　/　")}</div>
+      <div class="bp-ringkas">${_ruby(g.ringkasan)}</div>
+      <div class="bp-buka">Ketuk untuk melihat sub-bunpou</div>
+    </summary><div class="materi-list">${sub}</div></details>`;
 }
 async function renderMateriList(tipe){
   window._mvScope = null;   // daftar materi biasa: navigasi detail memakai filter bab/kelas kata
@@ -3745,7 +3783,8 @@ async function renderMateriList(tipe){
        <div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${babHead} <small style="color:var(--gray-dim)">· ketuk beberapa bab untuk digabung</small></div>`
     : nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
       `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})">${c*PER + 1}–${Math.min((c+1)*PER, view.length)}</button>`).join("")}</div>` : "";
-  const list = view.map((o, vi) => {
+  const grup = tipe === "bunpou" && !_babMode && /^n[1-5]$/.test(state.level) ? await _bpGrup(state.level, data.length) : null;
+  const list = grup ? grup.map(g => _bpGrupHtml(g, data, chunkAttr(g.anggota[0].i), _lk)).join("") : view.map((o, vi) => {
     const it = o.it, idx = o.i;
     const _f = posCur !== "all" || tpCur !== "all";
     const no = fmtNo(!_f ? itemNo(it, idx) : vi + 1);
@@ -3780,14 +3819,14 @@ async function renderMateriList(tipe){
 window.filterMateri = (tipe, q) => {
   const container = document.getElementById(`materi-list-${tipe}`);
   if (!container) return;
-  const items = container.querySelectorAll(".materi-item");
+  const items = [...container.children];   // kartu biasa atau <details> grup bunpou
   const query = q.toLowerCase().trim();
   const aktif = String((state.materiChunk || {})[`${tipe}-${state.level}`] || 0);
   const tabs = document.getElementById(`chunk-tabs-${tipe}`);
   if (tabs) tabs.style.opacity = query ? ".4" : "";
   items.forEach(el => {
     // Saat mencari: cari di SEMUA bagian. Tanpa kata kunci: tampilkan bagian aktif.
-    if (query) el.style.display = el.textContent.toLowerCase().includes(query) ? "" : "none";
+    if (query) { const ada = el.textContent.toLowerCase().includes(query); el.style.display = ada ? "" : "none"; if (el.tagName === "DETAILS") el.open = ada; }
     else el.style.display = (el.dataset.chunk == null || el.dataset.chunk === aktif) ? "" : "none";
   });
 };
