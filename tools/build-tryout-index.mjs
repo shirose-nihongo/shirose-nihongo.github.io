@@ -21,7 +21,14 @@ const LEVEL = ["ir0"], panjang = (f) => { try { const d = JSON.parse(readFileSyn
 idx.jumlah = Object.fromEntries(LEVEL.map(l => [l, ["kosakata", "kanji", "bunpou"].map(j => panjang(`data/${j}-${l}.json`))]));
 const want = new Map([[OUT, JSON.stringify(idx) + "\n"], ...paket.map((p, i) => [`${DIR}/p${i}.json`, JSON.stringify(p) + "\n"])]);
 const read = (f) => { try { return readFileSync(f, "utf8"); } catch { return null; } };
-let ada = []; try { ada = readdirSync(DIR).filter(f => /^p\d+\.json$/.test(f)).map(f => `${DIR}/${f}`); } catch {}
+// soal isian bunpou berlabel bab (dari ref "Bunpou irL·N") untuk tes per bab di js/jft.js
+const PETA = { ir0: [0, 25], ir1: [25, 13], ir2: [38, 12] }, bun = new Map();
+for (const q of paket.flatMap(p => p.soal || [])) {
+  const m = /^Bunpou (ir\d)·(\d+)/.exec(q.ref || "");
+  if (m) bun.set(q.q + q.o[q.a], { ...q, sec: "bunpou", bab: PETA[m[1]][0] + Math.max(1, Math.ceil(m[2] * PETA[m[1]][1] / 18)) });
+}
+want.set("data/jft/bunpou-bab.json", JSON.stringify([...bun.values()]) + "\n");
+let ada = [];try { ada = readdirSync(DIR).filter(f => /^p\d+\.json$/.test(f)).map(f => `${DIR}/${f}`); } catch {}
 const lebih = ada.filter(f => !want.has(f));
 if (process.argv.includes("--check")) {
   const beda = [...want].filter(([f, t]) => read(f) !== t).map(([f]) => f);

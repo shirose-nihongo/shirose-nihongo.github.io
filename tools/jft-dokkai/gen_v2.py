@@ -41,19 +41,8 @@ FORM = [('持って 来て ください', 'ご持参 ください'), ('見せて
 def formal(s):
     for a, b in FORM: s = s.replace(a, b)
     return s
-NOISE = ['※ お支払いは 現金のみと させて いただきます。領収書は 当日に 限り 発行いたします。', '※ 未成年の 方は、保護者の 同意書が 必要です。', '※ 本券の 転売・譲渡は 固く お断りいたします。',
-         '※ 内容は 予告なく 変更される 場合が あります。あらかじめ ご了承 ください。', '※ 駐車場の 台数に 限りが ございます。公共交通機関の ご利用を おすすめします。', '※ 在庫が なくなり次第、販売を 終了いたします。',
-         '※ 館内での 写真・動画の 撮影は ご遠慮 ください。', '※ お問い合わせ：担当 山田（平日 9:00〜17:00 ／ 内線 {ext}）', '※ 当日の 受付は 先着順と なります。定員に 達した 場合は ご容赦 ください。',
-         '※ 身分証明書の ご提示を お願いする 場合が ございます。', '※ 悪天候・災害等の 場合、営業を 見合わせる ことが あります。', '※ 他の 割引・サービスとの 併用は できかねます。']
-DEC = ['※ 参考：昨年度は「{w}」でした（今年度は 変更されて おります）。', '※ 旧案内には「{w}」と 記載が ありましたが、現在は 無効です。', '※ 「{w}」は 別の 部署の ご案内です。本件とは 関係ありません。', '※ 前回の 実績：{w}（今回の 内容とは 異なります）。']
-
 def item(R, q, fl, ok, ng, why):
     """ok=(jp,id); ng=[(jp,id,alasan)]; 4 opsi, posisi jawaban acak."""
-    if fl.get('k') in ('poster', 'table', 'label'):
-        ex = [x.replace('{ext}', str(R.randint(100, 399))) for x in R.sample(NOISE, 0)]
-        dec = [w for w in ng if len(w[0]) <= 16 and not w[0].endswith(('す', 'い', 'る', 'た'))]
-        if dec and R.random() < .75: ex.append(R.choice(DEC).format(w=R.choice(dec)[0]))
-        R.shuffle(ex); fl = dict(fl); fl['note'] = (fl['note'] + '\n' if fl.get('note') else '') + '\n'.join(ex)
     opts = [(jp(ok[0]), ok[1], 'Benar. ' + why)] + [(jp(x[0]), x[1], 'Salah: ' + x[2]) for x in ng]
     assert len(opts) == 4 and len({o[0] for o in opts}) == 4, (q, [o[0] for o in opts])
     pos = R.randrange(4); sus = opts[1:]; sus.insert(pos, opts[0])
@@ -410,7 +399,7 @@ def f14(R):
     ms = [(n, g()) for n, g in METH]; ms = [(n, (d, a, b)) for n, (d, a, b) in ms]
     for _ in range(80):
         wd = R.randrange(7); h = R.choice([7, 8, 12, 17, 18, 21, 23]); val = [n for n, (d, a, b) in ms if wd in d and a <= h < b]
-        if len(val) == 1: break
+        if len(val) == 1 and not any(wd in d and h == b for _, (d, a, b) in ms): break   # jam pas batas tutup = ambigu
     else: raise ValueError
     dn = lambda d: '毎日' if len(d) == 7 else ('月〜金' if d == [0, 1, 2, 3, 4] else ('火〜土' if d == [1, 2, 3, 4, 5] else '月〜土'))
     fl = {'k': 'poster', 'c': R.choice(COL), 'h': 'ボランティア ぼしゅう', 'p': '申し込みは、次の 方法で できます。', 'th': ['ほうほう', '曜日', '時間'],
