@@ -23,6 +23,9 @@ Lagu ditulis sebagai akor + melodi di Python, dimainkan FluidSynth dengan sampel
 | Bos | gelap, berat, cepat | 165–175 | taiko, shamisen rendah, senar, suling |
 | Maps siang / malam | hangat dan ringan / sendu dan jarang | 96 / 68 | koto + suling / shakuhachi + koto |
 | Kamar | nyaman | 84 | marimba, gitar nilon |
+| Pasar, pulau SSW, shop | riang, cerah, groovy | 108–126 | shamisen, gitar, slap bass, piano |
+| Game mikir, jelajah (Cerita, Peta Wisata, Budaya) | penasaran / hangat | 104 / 92 | marimba + pizzicato / gitar + suling |
+| Ujian, choukai, kaiwa, mensetsu, game Dengar, guru, landing | tanpa musik | | |
 
 Musik belajar tidak dipasang di maps Shirose; maps punya lagunya sendiri. Suara benar/salah hanya untuk latihan: di ujian, SFX tidak boleh membocorkan jawaban. Musik harus berhenti atau mengecil saat audio choukai atau suara kosakata diputar.
 
@@ -38,8 +41,8 @@ Lalu dari folder `scripts/`, dengan `SHIROSE_OUT` menunjuk ke folder hasil di lu
 SHIROSE_OUT=/path/hasil python3 lagu.py belajar1
 ```
 
-- `lagu.py <nama>`: `belajar1` `belajar2` `belajar3` `game1` `game2` `sendagi_siang` `sendagi_malam` `kamar` `bos_oni`
-- `sfx.py <paket>`: `belajar` (flashcard dan ujian), `dunia` (maps, game, bos), `suasana` (musim, malam, laut, hujan)
+- `lagu.py <nama>`: `belajar1` `belajar2` `belajar3` `game1` `game2` `sendagi_siang` `sendagi_malam` `kamar` `bos_oni` `pasar` `pulau` `duel_npc` `game_mikir` `shop` `jelajah`
+- `sfx.py <paket>`: `belajar` (flashcard dan ujian), `dunia` (maps, game, bos), `tambahan` (peti hadiah, tulis huruf, buku, achievement, perahu), `suasana` (musim, malam, laut, hujan)
 - `cek.py <nama...>`: cek sambungan, keseimbangan, dan suara pecah; tanpa nama hanya mengecek nada tiap alat
 
 Satu proses merender satu lagu dalam kurang dari satu menit, jadi jalankan beberapa sekaligus dengan `&` dan `wait`.

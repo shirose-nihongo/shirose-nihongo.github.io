@@ -1,4 +1,4 @@
-"""SFX & suasana Shirose. Pakai: python3 sfx.py <belajar|dunia|suasana>"""
+"""SFX & suasana Shirose. Pakai: python3 sfx.py <belajar|dunia|tambahan|suasana>"""
 import sys
 from mesin import *
 
@@ -95,5 +95,25 @@ def suasana():
 
 
 
+def sfx3():
+    N = nada
+    kilau = lambda t, ns, v=80: (N(MUSICBOX, [(t + i * .07, n, 1, v) for i, n in enumerate(ns)], 3.2), .5, 0)
+    engsel = [(N(WOOD, [(0, 50, .1, 100)], .3), .7, 0), (desir(.35, 300, 900, .5), .35, .05)]
+    G = {
+        "peti-perak": jadi(engsel + [(N(KOTO, [(.35 + i * .07, n, 1, 88) for i, n in enumerate((67, 71, 74, 79))], 1.8), 1, 0), kilau(.6, (91, 95))], 2.0, .3, .6),
+        "peti-emas": jadi(engsel + [(N(KOTO, [(.35 + i * .06, n, 1.4, 92) for i, n in enumerate((62, 67, 71, 74, 79, 83, 86))], 2.6), 1, 0), (N(TAIKO, [(.78, 43, 1, 110)], 2), .5, 0), kilau(.8, (91, 95, 98, 103))], 2.8, .35, .7),
+        "peti-mitos": jadi(engsel + [(N(TAIKO, [(.4 + k * .07, 48, .1, 60 + k * 5) for k in range(10)] + [(1.15, 41, 1.6, 127)], 3.4), .8, 0), (N(KOTO, [(1.15 + i * .05, n, 2, 98) for i, n in enumerate((55, 62, 67, 71, 74, 79, 83, 86, 91))], 4), 1, 0), (N(FLUTE, [(1.15, 86, .25, 96), (1.4, 88, .25, 98), (1.65, 91, 1.5, 106)], 4), .6, 0), (N(STRINGS, [(1.15, n, 2.2, 90) for n in (55, 62, 67, 71)], 4), .4, 0), kilau(1.7, (91, 95, 98, 103, 107), 90)], 4.2, .45, .8),
+        "goresan-kuas": jadi([(desir(.26, 700, 2400, .3), 1, 0)], .35, .05, .3),
+        "huruf-selesai": jadi([(N(KOTO, [(0, 74, .5, 80), (.1, 79, .5, 84), (.2, 83, .9, 90)], 1.3), 1, 0)], 1.4, .3, .5),
+        "balik-halaman": jadi([(desir(.34, 900, 4200, .45), 1, 0), (desir(.12, 2500, 1200, .2), .4, .28)], .5, .08, .4),
+        "achievement": jadi([(N(MARIMBA, [(0, 79, .15, 96), (.09, 83, .15, 98), (.18, 86, .15, 100), (.3, 91, .9, 112)], 1.6), 1, 0), (N(TAIKO, [(.3, 45, .8, 100)], 1.4), .45, 0), kilau(.4, (98, 103, 107))], 2.4, .3, .65),
+        "perahu-berangkat": jadi([(N(58, [(0, 41, 1.3, 70), (0, 48, 1.3, 64)], 2.2), .7, 0), (desir(1.8, 350, 1300, .5), .5, .6)], 2.8, .4, .55),
+    }
+    jeda = np.zeros((int(.9 * SR), 2)); semua = []; at = 0
+    for i, (k, w) in enumerate(G.items(), 1):
+        save(f"tambahan-{i}-{k}", w); print(f"{int(at)}s {i}. {k}"); semua += [w, jeda]; at += (len(w) + len(jeda)) / SR
+    save("tambahan-SEMUA-berurutan", np.vstack(semua))
+
+
 if __name__ == "__main__":
-    {"belajar": sfx, "dunia": sfx2, "suasana": suasana}[sys.argv[1]]()
+    {"belajar": sfx, "dunia": sfx2, "tambahan": sfx3, "suasana": suasana}[sys.argv[1]]()

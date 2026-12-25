@@ -241,5 +241,142 @@ def bos_oni():
     return s.mix(-15.5)
 
 
+def ulang(bars, pola, mulai=0):
+    """Pola perkusi satu birama [(ketukan, nada, kekuatan)] diulang mulai birama tertentu."""
+    return [(b * 4 + k, n, .3, v) for b in range(mulai, bars) for k, n, v in pola]
+
+
+def pasar():
+    """Pasar Shirose — 126 BPM, D mayor: shamisen dan suling riang, marimba, tepuk tangan."""
+    A = "D G A D Bm G A D"; B = "G A F#m Bm G A D D"
+    a = mel("F#5:.5 A5:.5 B5:.5 A5:.5 F#5:1 D5:1 | G5:.5 B5:.5 D6:.5 B5:.5 G5:1 B5:1 | A5:.5 C#6:.5 E6:1 C#6:.5 A5:.5 C#6:1 | D6:2 A5:1 r:1 | F#5:.5 B5:.5 D6:.5 B5:.5 F#5:1 B5:1 | D6:.5 B5:.5 G5:.5 B5:.5 D6:1 B5:1 | C#6:.5 B5:.5 A5:.5 G5:.5 E5:1 C#5:1 | D5:1 F#5:1 D5:1 r:1")
+    b = mel("B5:1.5 A5:.5 G5:1 D6:1 | C#6:1.5 B5:.5 A5:1 E5:1 | A5:1 C#6:1 F#6:1 C#6:1 | D6:3 B5:1 | G5:.5 A5:.5 B5:1 D6:1 B5:1 | E6:1 C#6:1 A5:1 C#6:1 | D6:1 A5:.5 B5:.5 A5:1 F#5:1 | D5:2 r:2")
+    cek("a", a, chords(A)); cek("b", b, chords(B))
+    ch = chords(" ".join([A, A, B, A])); s = Song(126, 32, swing=.06, human=.006)
+    bs, mr = [], []
+    for t, d, r, iv in ch:
+        lo = bass_akar(r, 31); v = voicing(r, iv, 60)
+        bs += [(t + k, lo + o, .5, 88) for k, o in ((0, 0), (1, 7), (2, 0), (3, 7))]
+        mr += [(t + k + .5, n, .3, 66) for k in range(4) for n in v]
+    s.add(0, ulang(32, [(0, 36, 84), (2, 36, 80), (1, 39, 60), (3, 39, 64)] + [(k * .5, 70, 44 if k % 2 else 30) for k in range(8)]), -23, drum=True, rev=.15, accent=0)
+    s.add(TAIKO, ulang(32, [(0, 48, 76), (1.5, 53, 52), (2.5, 48, 64), (3.5, 53, 50)]), -23, rev=.25)
+    s.add(UPRIGHT, bs, -19, rev=.05, lp=1500)
+    s.add(MARIMBA, mr, -24, pan=.3, rev=.2)
+    s.add(SHAMI, a + shift(a, 32) + shift(a, 96), -16.5, vel=92, pan=-.12, rev=.25, legato=1.1, hp=200)
+    s.add(FLUTE, shift(b, 64) + shift(a, 96), -18, vel=84, pan=.1, rev=.35)
+    s.add(KOTO, shift(b, 64), -20, vel=80, pan=-.25, rev=.35, legato=1.4)
+    return s.mix(-18.5)
+
+
+def pulau():
+    """Berangkat Kerja — 116 BPM, C mayor: gitar, piano, suling, senar; cerah untuk semua pulau SSW."""
+    A = "C G Am F C G F G"; B = "F G Em Am F G C C"
+    a = mel("E5:1 G5:.5 C6:1.5 B5:.5 G5:.5 | D5:1 G5:.5 B5:1.5 A5:.5 G5:.5 | E5:1 A5:.5 C6:1.5 B5:.5 A5:.5 | A5:2 F5:1 A5:1 | G5:1 C6:.5 E6:1.5 D6:.5 C6:.5 | D6:1 B5:.5 G5:1.5 A5:.5 B5:.5 | C6:1 A5:1 F5:1 A5:1 | G5:3 r:1")
+    b = mel("C6:1.5 A5:.5 F5:1 C6:1 | D6:1.5 B5:.5 G5:1 D6:1 | E6:1 B5:1 G5:1 B5:1 | C6:3 A5:1 | F5:1 A5:1 C6:1 F6:1 | E6:.5 D6:.5 B5:1 D6:1 G6:1 | E6:2 C6:1 G5:1 | C6:2 r:2")
+    cek("a", a, chords(A)); cek("b", b, chords(B))
+    ch = chords(" ".join([A, A, B, A])); s = Song(116, 32, human=.007)
+    gt, bs = [], []
+    for t, d, r, iv in ch:
+        v = voicing(r, iv, 55); lo = bass_akar(r, 31)
+        gt += [(t + k + i * .015, n, .5, 74 if k % 1 == 0 else 58) for k in (0, 1, 1.5, 2.5, 3, 3.5) for i, n in enumerate(v)]
+        bs += [(t + k, lo + o, .7, 88) for k, o in ((0, 0), (1.5, 0), (2, 7), (3, 12))]
+    s.add(0, ulang(32, [(0, 36, 88), (1.5, 36, 60), (2, 36, 84), (1, 37, 66), (3, 37, 70)] + [(k * .5, 42, 50 if k % 2 == 0 else 38) for k in range(8)]) + [(b_ * 32, 49, 1, 70) for b_ in range(4)], -23, drum=True, rev=.12, accent=0)
+    s.add(NYLON, gt, -22, pan=.3, rev=.2, hp=150)
+    s.add(UPRIGHT, bs, -19, rev=.04, lp=1400)
+    s.add(PIANO, a + shift(a, 32) + shift(a, 96), -17.5, vel=84, pan=-.1, rev=.3, legato=1.05)
+    s.add(FLUTE, shift(b, 64) + shift(a, 96), -18, vel=84, rev=.4)
+    s.add(KOTO, shift(a, 32), -22, vel=78, pan=-.3, rev=.35, legato=1.4)
+    s.add(STRINGS, [(t, n, d) for t, d, r, iv in ch[8:] for n in voicing(r, iv, 60)], -26, vel=66, rev=.45, lp=4000, legato=1.02)
+    return s.mix(-18.5)
+
+
+def duel_npc():
+    """Adu Cepat — 144 BPM, E minor: shamisen lincah, drum rapat, taiko; lebih ringan dari lagu bos."""
+    A = "Em D C D Em D C B"; B = "C D Em Em C D B B"
+    m1 = "E5:.5 G5:.5 A5:.5 B5:1 A5:.5 G5:.5 A5:.5 | "
+    a = mel(m1 + "F#5:.5 A5:.5 D6:1 A5:.5 F#5:.5 D5:1 | E5:.5 G5:.5 C6:.5 B5:.5 G5:.5 E5:.5 G5:1 | F#5:.5 A5:.5 F#5:.5 D5:.5 A5:2 | " + m1 + "D6:.5 A5:.5 F#5:.5 A5:.5 D6:1 A5:1 | C6:.5 B5:.5 G5:.5 E5:.5 C5:.5 E5:.5 G5:1 | F#5:.5 B5:.5 D#6:.5 B5:.5 F#5:2")
+    b = mel("E6:1.5 D6:.5 C6:1 G5:1 | F#6:1.5 E6:.5 D6:1 A5:1 | G6:1 E6:1 B5:1 E6:1 | B5:3 r:1 | C6:.5 D6:.5 E6:1 G6:1 E6:1 | D6:.5 E6:.5 F#6:1 A6:1 F#6:1 | D#6:1 F#6:1 B6:1 F#6:1 | B5:.5 D#6:.5 F#6:1 B5:2")
+    cek("a", a, chords(A)); cek("b", b, chords(B))
+    ch = chords(" ".join([A, A, B, A, B])); s = Song(144, 40, human=.004)
+    bs = [(t + k * .5, bass_akar(r, 28) + (12 if k in (3, 6) else 0), .4, 98 if k % 2 == 0 else 80) for t, d, r, iv in ch for k in range(8)]
+    st = [(t + k, n, .5, 84) for t, d, r, iv in ch for k in (0, 1.5, 3) for n in voicing(r, iv, 60)]
+    s.add(0, kit(40, {7, 15, 23, 31, 39}, "kejar"), -18.5, drum=True, rev=.1, accent=0)
+    s.add(SLAP, bs, -18.5, rev=.03, lp=2800)
+    s.add(TAIKO, ulang(40, [(0, 45, 100), (1.5, 50, 74), (2, 45, 90), (3.5, 50, 80)]), -20, rev=.25)
+    s.add(STRINGS, st, -23, pan=.25, rev=.3, hp=200)
+    s.add(SHAMI, a + shift(a, 32) + shift(a, 96) + shift(b, 64, -12) + shift(b, 128, -12), -15.5, vel=106, pan=-.12, rev=.2, legato=1.1, hp=200)
+    s.add(FLUTE, shift(b, 64) + shift(b, 128), -17, vel=98, rev=.4)
+    s.add(KOTO, shift(a, 32, 12) + shift(a, 96, 12), -23, vel=84, pan=.3, rev=.3)
+    return s.mix(-16.5)
+
+
+def game_mikir():
+    """Hmm, Sebentar — 104 BPM, D dorian: marimba dan petikan senar yang penasaran, bass kayu, jentik kayu."""
+    PIZZ = 45
+    A = "Dm7 G7 Dm7 G7 Cmaj7 Am7 Dm7 G7"; B = "Fmaj7 Em7 Am7 Am7 Fmaj7 G7 Cmaj7 A7"
+    a = mel("D5:.5 r:.5 F5:.5 A5:.5 r:.5 G5:.5 F5:1 | G5:.5 r:.5 B5:.5 D6:.5 B5:1 r:1 | D5:.5 r:.5 F5:.5 A5:.5 r:.5 C6:.5 A5:1 | G5:1 F5:1 D5:1 r:1 | E5:.5 r:.5 G5:.5 B5:.5 r:.5 A5:.5 G5:1 | E5:.5 G5:.5 A5:1 C6:1 r:1 | A5:.5 F5:.5 D5:.5 F5:.5 A5:1 F5:1 | B5:1 G5:1 D5:1 r:1")
+    b = mel("C6:1.5 A5:.5 F5:1 A5:1 | B5:1.5 G5:.5 E5:2 | C6:1 A5:1 E5:1 G5:1 | A5:3 r:1 | C6:1 F5:.5 A5:.5 C6:1 E6:1 | D6:1 B5:1 G5:2 | E5:1 G5:1 B5:1 G5:1 | A5:1 C#6:1 E6:1 r:1")
+    cek("a", a, chords(A)); cek("b", b, chords(B))
+    ch = chords(" ".join([A, A, B, A])); s = Song(104, 32, swing=.08, human=.007)
+    bs, pz = [], []
+    for t, d, r, iv in ch:
+        lo = bass_akar(r, 28); v = voicing(r, iv, 57)
+        bs += [(t, lo, .8, 82), (t + 1.5, lo + 7, .4, 64), (t + 2, lo + 12, .6, 74), (t + 3, lo + 7, .6, 66)]
+        pz += [(t + k, n, .3, 62) for k in (1, 2.5) for n in v]
+    s.add(0, ulang(32, [(0, 36, 58), (2.5, 36, 48), (1, 37, 48), (3, 37, 52)] + [(k * .5, 42, 34) for k in range(8)], 8), -28, drum=True, rev=.12, accent=0)
+    s.add(WOOD, ulang(32, [(0, 76, 60), (1.5, 81, 46), (2, 76, 54), (3.5, 83, 44)]), -31, pan=-.35, rev=.25)
+    s.add(UPRIGHT, bs, -18.5, rev=.04, lp=1300)
+    s.add(PIZZ, pz, -23, pan=.3, rev=.25)
+    s.add(MARIMBA, a + shift(a, 32) + shift(a, 96), -17, vel=84, pan=-.1, rev=.3, legato=1.1)
+    s.add(FLUTE, shift(b, 64), -19, vel=72, rev=.4)
+    s.add(PIZZ, shift(b, 64) + shift(a, 96, 12), -21, vel=78, pan=.2, rev=.3)
+    return s.mix(-19.5)
+
+
+def shop():
+    """Lemari Baru — 108 BPM, G mayor: piano elektrik, slap bass, koto; groovy untuk shop dan lemari."""
+    EP = 4
+    A = "Am7 D7 Gmaj7 Em7 Am7 D7 Gmaj7 Gmaj7"; B = "Cmaj7 Bm7 Am7 Gmaj7 Cmaj7 Bm7 Am7 D7"
+    a = mel("r:.5 C5:.5 E5:.5 G5:1 E5:.5 G5:.5 A5:.5 | F#5:1 A5:.5 F#5:.5 D5:2 | r:.5 B4:.5 D5:.5 F#5:1 G5:.5 F#5:.5 D5:.5 | E5:2 B4:1 r:1 | r:.5 C5:.5 E5:.5 G5:1 A5:.5 C6:.5 A5:.5 | A5:1 F#5:.5 A5:.5 C6:1 A5:1 | B5:1.5 A5:.5 G5:1 D5:1 | G5:2 r:2")
+    b = mel("E6:1.5 D6:.5 B5:1 G5:1 | D6:1.5 B5:.5 A5:1 F#5:1 | C6:1 B5:.5 A5:.5 G5:1 E5:1 | B5:3 r:1 | E6:1 G6:.5 E6:.5 D6:1 B5:1 | D6:1 F#6:.5 D6:.5 B5:1 A5:1 | G5:.5 A5:.5 C6:1 E6:1 C6:1 | D6:1 C6:1 A5:1 F#5:1")
+    cek("a", a, chords(A)); cek("b", b, chords(B))
+    ch = chords(" ".join([A, A, B, A])); s = Song(108, 32, swing=.05, human=.006)
+    ep, bs = [], []
+    for t, d, r, iv in ch:
+        lo = bass_akar(r, 31); v = voicing(r, iv, 58)
+        ep += [(t + k, n, l, vv) for k, l, vv in ((0, .9, 70), (1.5, .35, 58), (2.5, 1.2, 66)) for n in v]
+        bs += [(t + k, lo + o, l, vv) for k, o, l, vv in ((0, 0, .6, 96), (.75, 0, .2, 70), (1.5, 12, .3, 86), (2.5, 7, .4, 82), (3, 10 if iv[-1] == 10 else 11, .3, 76), (3.5, 12, .3, 84))]
+    s.add(0, ulang(32, [(0, 36, 92), (2.5, 36, 84), (1.75, 36, 56), (1, 39, 74), (3, 39, 78)] + [(k * .25, 42, 52 if k % 4 == 2 else 34) for k in range(16)]), -20.5, drum=True, rev=.1, accent=0)
+    s.add(SLAP, bs, -18, rev=.03, lp=2600)
+    s.add(EP, ep, -21, pan=.2, rev=.3, lp=4500)
+    s.add(KOTO, a + shift(a, 32) + shift(a, 96), -17, vel=90, pan=-.12, rev=.3, legato=1.3)
+    s.add(FLUTE, shift(b, 64), -18, vel=82, rev=.35)
+    s.add(EP, shift(b, 64, -12), -23, vel=72, pan=-.25, rev=.3)
+    s.add(MUSICBOX, shift([x for x in a if x[0] % 8 >= 4], 96, 12), -29, vel=60, pan=.35, rev=.5)
+    return s.mix(-18.5)
+
+
+def jelajah():
+    """Kereta ke Kota Kecil — 92 BPM, G mayor: gitar, suling, piano; untuk Cerita, Peta Wisata, Budaya."""
+    A = "G Cmaj7 G D Em7 Cmaj7 Am7 D"; B = "Cmaj7 D Bm7 Em7 Cmaj7 D G G"
+    a = mel("D5:1 G5:1 B5:1.5 A5:.5 | G5:2 E5:1 G5:1 | D5:1 B4:1 D5:1 G5:1 | A5:3 r:1 | B5:1.5 A5:.5 G5:1 E5:1 | G5:1 B5:1 C6:1 B5:1 | A5:1.5 G5:.5 E5:1 C5:1 | D5:1 F#5:1 A5:2")
+    b = mel("E6:1.5 D6:.5 B5:1 G5:1 | A5:1 D6:1 F#5:2 | B5:1 D6:1 F#6:1 D6:1 | E6:3 B5:1 | C6:1 B5:1 G5:1 E5:1 | F#5:1 A5:1 D6:2 | B5:1 A5:.5 G5:.5 D5:1 G5:1 | G5:2 r:2")
+    cek("a", a, chords(A)); cek("b", b, chords(B))
+    ch = chords(" ".join([A, A, B, A])); s = Song(92, 32, human=.01)
+    gt, bs = [], []
+    for t, d, r, iv in ch:
+        v = voicing(r, iv, 55); p = v + [v[0] + 12]
+        gt += [(t + i * .5, p[k % len(p)], .9, 66 - (i % 2) * 8) for i, k in enumerate((0, 2, 1, 3, 0, 2, 1, 3))]
+        bs += [(t, bass_akar(r, 31), 1.7, 74), (t + 2, bass_akar(r, 31) + 7, 1.5, 62)]
+    s.add(NYLON, gt, -21, pan=.25, rev=.3, legato=1.2)
+    s.add(UPRIGHT, bs, -20, rev=.05, lp=1100)
+    s.add(0, ulang(32, [(k * .5, 70, 46 if k % 2 == 0 else 30) for k in range(8)] + [(1, 37, 40), (3, 37, 44), (0, 36, 54), (2, 36, 48)], 8), -29, drum=True, rev=.15, accent=0)
+    s.add(FLUTE, a + shift(b, 64), -17.5, vel=76, rev=.45)
+    s.add(PIANO, shift(a, 32) + shift(a, 96), -17.5, vel=70, pan=-.1, rev=.4, legato=1.1, lp=4500)
+    s.add(KOTO, shift(b, 64, -12) + shift([x for x in a if x[0] % 8 >= 4], 96, 12), -23, vel=70, pan=-.3, rev=.45, legato=1.5)
+    s.add(STRINGS, [(t, n, d) for t, d, r, iv in ch[8:] for n in voicing(r, iv[:3], 57)], -27, vel=58, rev=.55, lp=2800, legato=1.02)
+    return s.mix(-20)
+
+
 if __name__ == "__main__":
     save(sys.argv[1], globals()[sys.argv[1]]())
