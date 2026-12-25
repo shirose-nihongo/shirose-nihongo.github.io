@@ -27,3 +27,10 @@ Bentuk video 15,5x (79 detik): kalimat salah + tanda silang + "SOMBONG?!" di det
 
 - "Kotonoha pads" dan "Olinggo": nama akun persisnya belum ketemu. Butuh tautan.
 - Reel game Sore Nihongo: butuh tautan.
+
+## Reel game Sore Nihongo: "Ambil yang mana?" (tangkapan layar dari pemilik akun, 25 Des 2026)
+
+- Angka: 53,6 ribu suka dan 87 komentar (terlihat di gambar); tayangan 600 ribu lebih menurut pemilik akun. Kira-kira 9% suka, jauh di atas video 113 ribu mereka (0,2%).
+- Terlihat: karakter 3D bingung di konbini, empat barang melayang berlabel kana (ぎゅうにゅう, おべんとう, パン, おにぎり), satu pertanyaan besar.
+- Belum diketahui: durasi, suara, dan kelanjutannya, karena videonya belum ditonton.
+- Dugaan rumus: tempat yang dikenal + satu pertanyaan + pilihan yang bisa dijawab dalam hati. Gamenya jadi soal, bukan barang yang dipromosikan.

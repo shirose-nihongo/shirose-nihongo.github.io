@@ -8,7 +8,7 @@ Dugaan yang diuji: kesalahan yang memalukan menarik orang baru, game membuat Shi
 
 | Minggu | Senin: salah vs benar | Rabu: game | Jumat: kelas | Minggu: kerja di Jepang |
 |---|---|---|---|---|
-| 1 (28 Des) | 1. ご苦労様 ke bos | 2. Kota Tokyo buat belajar | 3. POV: kelasmu ada di dalam game | 4. 帰ります vs 戻ります |
+| 1 (28 Des) | 1. ご苦労様 ke bos | 2. Ambil yang mana? (konbini) | 3. POV: kelasmu ada di dalam game | 4. 帰ります vs 戻ります |
 | 2 (4 Jan) | は vs が saat kenalan | Lawan Oni dengan kosakata N3 | Satu soal JFT, 10 detik | Kalimat di klinik |
 | 3 (11 Jan) | Versi baru dari pemenang minggu 1 | Shiritori lawan warga kota | Satu jawaban mensetsu yang salah | Kalimat di konbini |
 | 4 (18 Jan) | Versi baru dari pemenang minggu 2 | Pilihan komentar penonton | Satu hari belajar N5 | Versi baru dari pemenang |
@@ -27,16 +27,20 @@ Evaluasi tiap Minggu malam, evaluasi akhir 25-26 Jan. Minggu 3 dan 4 berubah men
 - **Ajakan:** jawab di komentar
 - **Caption:** Ke bos: ご苦労様です ❌ お疲れ様です ✅ Simpan sebelum hari pertama kerja. Seniormu baru selesai lembur, kamu bilang apa?
 
-### 2. "Kota Tokyo buat belajar" (target 25 detik)
+### 2. "Kasir bilang ini. Ambil yang mana?" (target 15 detik)
 
-- **Hook:** "Aku bosan hafalan kosakata, jadi aku bikin kota Tokyo."
-- **Hook lain:** "Gimana kalau belajar bahasa Jepang tinggal jalan-jalan di kota?" / "Ini bukan game biasa. Tiap toko isinya kalimat Jepang."
-- **Layar detik 0:** karakter berjalan di Shirose Sendagi + "INI TEMPAT BELAJAR"
-- **Naskah:** "Ini Sendagi versi Shirose. Masuk konbini, dekati rak bento, muncul kalimat yang beneran kepakai: obentou o atatamemasu ka. Bentonya mau dihangatkan? Jawabnya: hai, onegai shimasu. Keluar, naik bus, kamu bisa ke Ueno. Warganya bisa diajak ngobrol dan main shiritori. Kamu mau masuk ke tempat mana dulu?"
-- **Jepang:** お弁当(べんとう)を温(あたた)めますか · はい、お願(ねが)いします
-- **Gambar:** rekaman layar asli semua adegan
-- **Ajakan:** komentar tempat yang ingin dilihat
-- **Caption:** Hafalan sambil jalan-jalan di Tokyo. Mau lihat tempat mana berikutnya: Ueno, klinik, atau arena Oni?
+Menggantikan "Kota Tokyo buat belajar". Rumusnya dari reel game Sore Nihongo di `contoh.md`; karakter, tempat, soal, dan susunan ronde dibuat sendiri.
+
+- **Hook:** "Temanmu nitip ini di konbini. Ambil yang mana?"
+- **Hook lain:** "Tiga titipan, tiga detik. Bisa semua?" / "Ronde tiga biasanya salah."
+- **Layar detik 0:** karakter Shirose di konbini Sendagi, empat barang berlabel kana + "AMBIL YANG MANA?"
+- **Ronde 1:** 牛乳(ぎゅうにゅう)を買(か)ってきて → susu (label kana terlihat)
+- **Ronde 2:** おにぎりを二(ふた)つ買ってきて → dua onigiri (label hilang)
+- **Ronde 3:** 甘(あま)くない飲(の)み物(もの)を買ってきて → teh, bukan jus (label hilang)
+- **Tiap ronde:** suara Jepang, hitung mundur 3 detik, lalu jawabannya.
+- **Gambar:** konbini asli di game; barang dan label ditambahkan saat edit
+- **Ajakan:** "Benar berapa? Tulis 1, 2, atau 3."
+- **Caption:** Temanmu nitip tiga barang di konbini. Benar berapa? Tulis 1, 2, atau 3 👇
 
 ### 3. "POV: kelasmu ada di dalam game" (target 20 detik)
 
