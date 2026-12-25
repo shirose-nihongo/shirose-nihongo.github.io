@@ -25,7 +25,7 @@ kerja = {n: s for n, s in PETA.items() if not hanya or n in hanya}
 for d in (out, kota):   # kedua folder ini seluruhnya hasil generate
     os.makedirs(d, exist_ok=True)
     for f in os.listdir(d):
-        if f.endswith(".webp") and (not hanya or any(re.fullmatch(re.escape(s) + r"(-(\d+|siang|malam|(semi|panas|gugur|dingin)(-malam)?))?\.webp", f) for s in kerja.values())):
+        if f.endswith(".webp") and (not hanya or any(re.fullmatch(re.escape(s) + r"(-(\d+|siang|malam|(semi|panas|gugur|dingin)(-malam)?))?(-kecil)?\.webp", f) for s in kerja.values())):
             os.remove(os.path.join(d, f))
 grid, occ = {}, {}
 if hanya:   # peta lain tetap memakai hasil sebelumnya
@@ -47,7 +47,9 @@ def olah(nama):
     else:
         warna, normal = np.zeros((H, W, 3)), np.zeros((H, W, 3))
         for m, jadi in VARIAN[nama].items():
-            Image.open(os.path.join(src, f"{nama}-{m}-warna.png")).convert("RGB").save(os.path.join(kota, "-".join(filter(None, (scene, jadi))) + ".webp"), quality=82, method=6)
+            im, dasar = Image.open(os.path.join(src, f"{nama}-{m}-warna.png")).convert("RGB"), os.path.join(kota, "-".join(filter(None, (scene, jadi))))
+            im.save(dasar + ".webp", quality=82, method=6)
+            im.resize((1920, 1080), Image.LANCZOS).save(dasar + "-kecil.webp", quality=80, method=6)   # mutu "hemat" di HP
     n = np.asarray(Image.fromarray(normal.astype("u1")).filter(ImageFilter.GaussianBlur(.6)), float)
     beda = sum(np.abs(np.diff(n, axis=a, prepend=n.take([0], a))).max(2) for a in (0, 1))
     pecah = (np.diff(ident, axis=0, prepend=ident[:1]) != 0) | (np.diff(ident, axis=1, prepend=ident[:, :1]) != 0)

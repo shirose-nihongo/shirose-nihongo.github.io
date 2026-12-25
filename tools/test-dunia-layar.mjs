@@ -14,7 +14,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
   await pg.evaluate(async ([css, links, B]) => {
     const s = document.createElement("style"); s.textContent = css; document.head.append(s);
     links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
-    window.route = () => {}; window.__m = await import(B + "js/dunia.js"); document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
+    localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; window.__m = await import(B + "js/dunia.js"); document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
   }, [css, links, B]);
   await pg.waitForFunction(() => document.querySelector(".dn-judul-off"), null, { timeout: 40000 });
   await pg.waitForTimeout(900);   // judul selesai menghilang: ruang peta melebar
@@ -22,7 +22,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
   for (const id of await pg.evaluate(() => Object.keys(window.__m.SCENES).filter((id, i, a) => !/^(pulau|kelas)-/.test(id) || a.findIndex(z => z.slice(0, 5) === id.slice(0, 5)) === i))) {   // pulau dan kelas cukup satu wakil
     await pg.evaluate(id => { DN.pergi(id); document.getElementById("dn-root").classList.add("dn-judul-off"); }, id); await pg.waitForTimeout(300);
     const h = await pg.evaluate(async () => {
-      const st = document.getElementById("dn-stage"), a = st.getBoundingClientRect(), im = new Image(); im.src = st.style.backgroundImage.slice(5, -2); await im.decode().catch(() => {});
+      const st = document.getElementById("dn-stage"), a = st.getBoundingClientRect(), im = new Image(); im.src = getComputedStyle(st).backgroundImage.slice(5, -2); await im.decode().catch(() => {});
       return { tutup: a.left <= 1 && a.top <= 1 && a.right >= innerWidth - 1 && a.bottom >= innerHeight - 1, r: [a.left, a.top, a.right, a.bottom].map(Math.round), rapat: im.naturalWidth / (st.offsetWidth * devicePixelRatio) };
     });
     if (!h.tutup) bolong.push(id + " " + h.r);

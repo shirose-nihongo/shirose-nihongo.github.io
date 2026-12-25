@@ -97,7 +97,7 @@ body.dn-aktif{overflow:hidden}
 /* karakter & NPC lebih besar */
 .dn-stage[data-peta] .dn-me,.dn-stage[data-peta] .dn-ni{width:3.7%}
 .dn-stage[data-peta] .dn-npc{height:8.6%}.dn-stage[data-peta] .dn-npc.besar{height:11.5%}
-.dn-stage[data-hp] .dn-me,.dn-stage[data-hp][data-peta] .dn-me,.dn-stage[data-hp] .dn-ni,.dn-stage[data-hp][data-peta] .dn-ni{width:5%}
+.dn-stage[data-hp] .dn-me,.dn-stage[data-hp][data-peta] .dn-me,.dn-stage[data-hp] .dn-ni,.dn-stage[data-hp][data-peta] .dn-ni{width:4.5%}
 .dn-stage[data-hp] .dn-npc:not(.dn-ni),.dn-stage[data-hp][data-peta] .dn-npc:not(.dn-ni){height:11%}
 .dn-mus{display:flex;flex-direction:column;gap:6px;margin:8px 0}.dn-mus .btn{text-align:left}.dn-mus .btn small{display:block;font-weight:400;opacity:.75;font-size:.7rem}.dn-mus>small{opacity:.7;font-size:.7rem}
 .dn-set{max-height:86%;overflow:auto}
@@ -208,7 +208,6 @@ body.dn-aktif{overflow:hidden}
 
 /* sisi kosong (ruangan/pulau yang muat utuh) diisi gambar yang sama, diburamkan */
 .dn-view{background:#14233a}
-.dn-view::before{content:"";position:absolute;inset:-24px;background:var(--bgimg) center/cover no-repeat;filter:blur(14px) brightness(.72);z-index:0}
 .dn-view>.dn-stage{z-index:1}
 /* tangan: ayun maju-mundur, berlawanan dengan kaki */
 .ar{transform-box:fill-box;transform-origin:50% 0}
@@ -337,7 +336,7 @@ body.dn-aktif{overflow:hidden}
 .dn-lb b{display:block;font-weight:700}.dn-lb rt{font-size:.5em;font-weight:500;color:#7c6b78;line-height:1}
 .dn-lb i{display:block;font-style:normal;font-size:.58em;font-weight:600;color:#7c6b78}
 .dn-lb-npc{transform:translate(-50%,0);margin-top:12px}
-.dn-stage[data-hp] .dn-lb{font-size:.86rem;padding:2px 9px 3px;border-radius:10px}
+.dn-stage[data-hp] .dn-lb{font-size:.76rem;padding:2px 8px 3px;border-radius:10px}
 .dn-ttk{width:2.7%;aspect-ratio:1.55;height:auto;margin:0;transform:translate(-50%,-50%);border-radius:3px;background:#fff3b0e6;border:3px solid #ffcb05;box-shadow:0 0 0 1px #fff8;z-index:3;animation:dn-ttk2 1.6s ease-in-out infinite}
 .dn-stage[data-dalam] .dn-ttk{width:3.6%}
 @keyframes dn-ttk2{50%{opacity:.78}}
@@ -354,3 +353,9 @@ body.dn-aktif{overflow:hidden}
 .dn-dlg.dn-tv .btn.ghost{background:transparent;border-color:#5a6083;text-align:center}
 .dn-stage[data-peta] .dn-bos{height:15.5%}
 @media (prefers-reduced-motion:reduce){.dn-ttk{animation:none}}
+/* mutu grafik (js/dunia-grafik.js) */
+[data-grafik=hemat] .dn-cuaca{display:none}
+[data-grafik=hemat] .dn-ttk,[data-grafik=sedang] .dn-ttk,[data-grafik=hemat] .dn-stage .dn-av{animation:none!important}
+.dn-persen{display:block;margin-top:10px;font-size:.85rem;color:#cfe3ff}
+.dn-grf{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dn-grf>b,.dn-grf>small{grid-column:1/-1}.dn-grf .btn{margin:0;width:100%;text-align:center;justify-content:center}
+.dn-mus .btn:not(.ghost) small{color:#fff}
