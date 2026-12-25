@@ -2,6 +2,8 @@
 
 Status: **DRAF, menunggu persetujuan.** 4 reel seminggu (Senin, Rabu, Jumat, Minggu), 19.00 WIB sebagai dugaan awal. Total 16 reel.
 
+**Koreksi 25 Des, setelah angka Instagram terbaca:** akun sudah terbit sekitar 2 reel sehari dari jalur lain, jadi 4 reel ini harus menggantikan slot yang ada, bukan menambahnya. Reel fitur & shop paling lemah (median 121, 75% pergi sebelum 3 detik), jadi reel 2 dan 3 harus dibuka dengan kalimat Jepang atau masalah penonton, bukan tampilan game.
+
 Dugaan yang diuji: kesalahan yang memalukan menarik orang baru, game membuat Shirose berbeda, dan kelas dijual lewat dua hal itu, bukan lewat daftar fitur.
 
 | Minggu | Senin: salah vs benar | Rabu: game | Jumat: kelas | Minggu: kerja di Jepang |
