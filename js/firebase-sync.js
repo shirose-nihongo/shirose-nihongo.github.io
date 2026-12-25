@@ -698,7 +698,12 @@ async function ensureSiswaDoc(u, extra = {}) {
   lastSiswaDocStatus = null;
 
   try {
-    const snap = await getDoc(ref);
+    // Jaringan putus sesaat / server sibuk: coba ulang dulu sebelum menampilkan peringatan.
+    let snap;
+    for (let i = 1; ; i++) {
+      try { snap = await getDoc(ref); break; }
+      catch (e) { if (i === 3 || e.code === "permission-denied") throw e; await new Promise(r => setTimeout(r, 1500 * i)); }
+    }
     if (!snap.exists() && !isOwner) {
       // Akun login ada tapi profilnya hilang (mis. terhapus sapuan demo lama): PULIHKAN otomatis sebagai
       // akun kosong terkunci (kelas "Akun <Bulan> <Tahun>"), supaya siswa tidak buntu "belum terdaftar".

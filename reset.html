@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ganti Password · Shirose Nihongo</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 0,#4a2a6a,#1c1030 70%);color:#fff;font-family:"Zen Maru Gothic",system-ui,sans-serif}
+  main{width:100%;max-width:380px;background:#2a1845;border:1px solid #ff8fbf66;border-radius:18px;padding:28px 22px;text-align:center;box-shadow:0 20px 50px #0008}
+  .merek{color:#ff8fbf;font-weight:900;letter-spacing:.12em}
+  .merek small{display:block;color:#cdbfe0;font-size:11px;letter-spacing:.4em}
+  h1{font-size:20px;margin:18px 0 6px}
+  p{color:#cdbfe0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+  label{display:block;text-align:left;font-size:13px;margin:12px 0 4px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #6b4f8f;background:#1c1030;color:#fff;font:inherit}
+  button,a.tombol{display:block;width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#ff8fbf;color:#2a0f22;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
+  button:disabled{opacity:.6}
+  :focus-visible{outline:3px solid #ffd700;outline-offset:2px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="merek">シロセ<small>NIHONGO</small></div>
+  <h1>Ganti password</h1>
+  <p id="pesan" role="status">Memeriksa link…</p>
+  <form id="form" hidden>
+    <label for="p1">Password baru</label>
+    <input id="p1" type="password" minlength="6" autocomplete="new-password" required>
+    <label for="p2">Ulangi password baru</label>
+    <input id="p2" type="password" minlength="6" autocomplete="new-password" required>
+    <button id="simpan">Simpan password</button>
+  </form>
+  <a class="tombol" id="masuk" href="/#login" hidden>Masuk ke Shirose</a>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), kode = q.get("oobCode");
+  // URL aksi Firebase berlaku untuk semua jenis email: selain reset password diteruskan ke halaman bawaan.
+  if (q.get("mode") && q.get("mode") !== "resetPassword") { location.replace("https://shirose-nihongo.firebaseapp.com/__/auth/action" + location.search); return; }
+  var K = "AIzaSyCPdZmpHeAOIRcFNSfoiLj-HmNTHettrQo"; // kunci web publik
+  var $ = function (id) { return document.getElementById(id); };
+  var panggil = function (isi) {
+    return fetch("https://identitytoolkit.googleapis.com/v1/accounts:resetPassword?key=" + K, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isi) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || "GAGAL"); return j; }); });
+  };
+  var salah = function (e) {
+    var m = String(e.message);
+    if (/OOB_CODE|USER_DISABLED|USER_NOT_FOUND/.test(m)) { $("form").hidden = true; $("masuk").hidden = false; return "Link sudah dipakai atau kedaluwarsa. Buka Shirose, lalu tekan Lupa password lagi."; }
+    if (/WEAK_PASSWORD|PASSWORD_DOES_NOT/.test(m)) return "Password terlalu lemah. Minimal 6 karakter.";
+    return "Gagal terhubung. Cek internet, lalu muat ulang halaman ini.";
+  };
+  if (!kode) { $("pesan").textContent = "Halaman ini dibuka lewat link di email reset password."; $("masuk").hidden = false; return; }
+  panggil({ oobCode: kode }).then(function (j) {
+    $("pesan").textContent = "Akun: " + j.email; $("form").hidden = false;
+  }).catch(function (e) { $("pesan").textContent = salah(e); });
+  $("form").onsubmit = function (ev) {
+    ev.preventDefault();
+    if ($("p1").value !== $("p2").value) { $("pesan").textContent = "Dua password belum sama."; return; }
+    $("simpan").disabled = true;
+    panggil({ oobCode: kode, newPassword: $("p1").value }).then(function () {
+      $("form").hidden = true; $("masuk").hidden = false; $("pesan").textContent = "Password sudah diganti. Silakan masuk pakai password baru.";
+    }).catch(function (e) { $("simpan").disabled = false; $("pesan").textContent = salah(e); });
+  };
+})();
+</script>
+</body>
+</html>
