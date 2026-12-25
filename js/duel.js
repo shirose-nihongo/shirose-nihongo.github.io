@@ -43,7 +43,7 @@ async function vocab(l) {
   if (cache[l]) return cache[l];
   const r = await fetch(`./data/kosakata-${l}.json`);
   if (!r.ok) throw new Error("Data kosakata " + l.toUpperCase() + " belum tersedia");
-  cache[l] = (await r.json()).filter(w => w.kata && w.kana && w.arti && w.kata.length <= 6 && w.arti.length <= 40 && !/[\s、。]/.test(w.kata));
+  cache[l] = (await r.json()).filter(w => !w.pindah && w.kata && w.kana && w.arti && w.kata.length <= 6 && w.arti.length <= 40 && !/[\s、。]/.test(w.kata));
   return cache[l];
 }
 

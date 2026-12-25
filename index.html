@@ -1697,7 +1697,7 @@ window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
 import { allShopItems } from "./js/shop-seed.js?v=20261205b";
-import { salinSrs } from "./js/kanji-pindah.js?v=20261225a";
+import { levelAsal, salinSrs } from "./js/kanji-pindah.js?v=20261225b";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
@@ -1725,11 +1725,11 @@ window.bukaHafalan = window.bukaPelajaran;
  * Versi ?v= sama dengan import lama supaya instance modul tidak dobel. */
 const _LAZY = {
   kana: { names: ["kana-baca","kana-aturan","kana","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres"],
-    load: () => import("./js/kana-center.js?v=20261225a").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
+    load: () => import("./js/kana-center.js?v=20261225b").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261223c").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261225b").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1739,7 +1739,7 @@ const _LAZY = {
   dunia: { names: ["dunia"],
     load: () => import("./js/dunia.js?v=20261223c").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20261225b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
     load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
@@ -1755,7 +1755,7 @@ const _LAZY = {
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20261225a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20261225b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20261212i").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -2598,9 +2598,10 @@ async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
     const _kt = tipe === "kanji" && ["n5", "n4", "n3", "n2", "n1"].includes(lvl);   // N5-N1: tiap kata kanji = 1 item (data/kanji-kata-<lv>.json)
-    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : _kt ? "?v=20261225a" : ""}`);
+    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20261225b"}`);
     let d = await r.json();
-    if (_kt) d = d.filter(it => !it.pindah);   // kanji yang pindah ke N2: tetap di berkas (posisi), tidak ditampilkan di N1
+    // Entri yang pindah/digabung ke level lain tetap ada di berkas (posisi = progres), hanya tidak ditampilkan.
+    if (d.some(it => it.pindah || it.dari)) { d.forEach((it, i) => { it._i = i; it.no ??= i + 1; }); d = d.filter(it => !it.pindah); }
     if (tipe === "kosakata") {
       // Kata sifat bertanda "KS" saja (data lama) → pisah い / な supaya filter kelas kata tetap terisi.
       d.forEach(it => { if (Array.isArray(it.pos)) it.pos = it.pos.map(p => p !== "KS" ? p : (/[（(]な[）)]|な$/.test(String(it.kata || "")) || !/い$/.test(String(it.kana || "").replace(/[（(][^）)]*[）)]/g, "")) ? "KSな" : "KSい")); });
@@ -4682,16 +4683,18 @@ async function _loadSrs(){
     else srs = JSON.parse(localStorage.getItem(`shirose-srs-${state._srsLevel || state.level}`) || "{}");
   } catch (e) { console.warn("_loadSrs:", e.message); srs = {}; }
   state.srs = srs || {};
-  if ((state._srsLevel || state.level) === "n2") await _srsPindahN2(state.srs);
+  const lv = state._srsLevel || state.level;
+  if (/^n[1-5]$/.test(lv)) await _srsPindah(lv, state.srs);
   return state.srs;
 }
-// Progres kartu kanji yang pindah dari N1 (tidak disimpan di sini; ikut _saveSrs berikutnya).
-async function _srsPindahN2(srs){
+// Progres kartu yang pindah/digabung dari level lain (tidak disimpan di sini; ikut _saveSrs berikutnya).
+async function _srsPindah(lv, srs){
   try {
-    const daftar = await loadMateri("kanji", "n2", { full: true });
-    const lama = state.user ? await FB.loadSRS("n1") : JSON.parse(localStorage.getItem("shirose-srs-n1") || "{}");
-    salinSrs(daftar, srs, lama);
-  } catch (e) { console.warn("_srsPindahN2:", e.message); }
+    const daftar = (await Promise.all(["kanji", "kosakata"].map(t => loadMateri(t, lv, { full: true })))).flat();
+    const asal = {};
+    for (const l of levelAsal(daftar)) asal[l] = l === lv ? srs : state.user ? await FB.loadSRS(l) : JSON.parse(localStorage.getItem(`shirose-srs-${l}`) || "{}");
+    salinSrs(daftar, srs, asal);
+  } catch (e) { console.warn("_srsPindah:", e.message); }
 }
 async function _saveSrs(){
   try {
@@ -5326,7 +5329,7 @@ window.silabusHafalanUlang = () => { const L = state._silabusLangkah; if (L) win
 /* Daftar materi hari ini dengan tampilan & detail yang sama seperti #kosakata/#kanji/#bunpou. */
 window.silabusMateriHtml = async (tipe, idxs) => {
   const data = await loadMateri(tipe, state.level, { full: true });
-  if (tipe === "kanji" && data[0]?.kt) idxs = idxs.map(i => data.findIndex(x => x.no === i + 1)).filter(i => i >= 0);   // indeks silabus = posisi di berkas
+  if (data[0]?.kt || data.some(x => x._i !== undefined)) idxs = idxs.map(i => data.findIndex((x, j) => (x._i ?? j) === i)).filter(i => i >= 0);   // indeks silabus = posisi di berkas
   window._mvScope = { tipe, level: state.level, idxs: idxs.slice() };
   if (tipe === "kanji") { try { await window.KC?.ensure?.(); } catch (_) {} }
   return `${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}

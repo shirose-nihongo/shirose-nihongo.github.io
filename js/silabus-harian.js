@@ -79,7 +79,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : /kanji-kata-|silabus\/n[1-5]\.json/.test(url) ? "?v=20261225a" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : /(kanji-kata|kanji|kosakata)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20261225b" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -88,7 +88,8 @@ const fileOf = (id) => id.split("#")[0];
 async function item(id) {
   const [f, n] = id.split("#");
   const arr = await dat(`./data/${f}.json`);
-  return arr ? arr[+n] : null;
+  const x = arr ? arr[+n] : null;
+  return x && !x.pindah ? x : null;
 }
 async function muatItems(ids) {
   const files = [...new Set(ids.map(fileOf))];
@@ -166,7 +167,15 @@ function urutanStandar(std) {
 const sebar = (n, hari) => Array.from({ length: n }, (_, i) => Math.min(hari - 1, Math.floor(i * hari / n)));
 const bulat = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
-function bangunRencana(std, tempo) {
+/* Materi yang pindah/digabung ke level lain: tetap ikut pembagian hari (hari yang sudah dilalui tidak bergeser), lalu dibuang. */
+async function tersembunyi(lv) {
+  const out = new Set();
+  if (lv === "jft") return out;
+  for (const f of ["kosakata", "kanji-kata", "bunpou"]) (await dat(`./data/${f}-${lv}.json`) || []).forEach((x, i) => x.pindah && out.add(`${f}-${lv}#${i}`));
+  return out;
+}
+
+export function bangunRencana(std, tempo, sembunyi = new Set()) {
   const { urut, blok } = urutanStandar(std);
   const nHari = Math.max(...KAT.map(k => Math.ceil(urut[k].length / tempo[k])));
   const hariKanji = Math.min(nHari, Math.max(Math.ceil(urut.kanji.length / tempo.kanji), Math.ceil(0.8 * nHari)));
@@ -197,13 +206,24 @@ function bangunRencana(std, tempo) {
     hari.push({ jenis: "fukushu", dari: [...minggu], soal: { kosakata: 6, kanji: 6, bunpo: 6, dokkai: 0 }, menit: 25 });
     semua = semua.concat(minggu); minggu = [];
   }
+  for (const m of belajar) for (const k of KAT) m[k] = m[k].filter(id => !sembunyi.has(id));
   const nSim = tempo.sim != null ? tempo.sim : simStd(std);
   for (let i = 0; i < nSim; i++) {
     hari.push(i % 2 === 0
       ? { jenis: "simulasi" }
       : { jenis: "perbaikan", dari: [...semua], soal: { kosakata: 8, kanji: 8, bunpo: 8, dokkai: 0 }, menit: 30 });
   }
-  return { hari, nHari, blok, total: Object.fromEntries(KAT.map(k => [k, urut[k].length])) };
+  // Materi baru: hari belajar tambahan di paling akhir, supaya nomor hari yang lama tidak berubah.
+  const baru = Object.fromEntries(KAT.map(k => [k, (std.tambahan?.[k] || []).filter(id => !sembunyi.has(id))]));
+  const nBaru = Math.max(...KAT.map(k => Math.ceil(baru[k].length / tempo[k])));
+  const extra = Array.from({ length: nBaru }, () => ({ kosakata: [], kanji: [], bunpo: [] }));
+  for (const k of KAT) sebar(baru[k].length, nBaru).forEach((d, i) => extra[d][k].push(baru[k][i]));
+  for (let i = 0; i < nBaru; i += 6) {
+    const dari = extra.slice(i, i + 6).map(materi => hari.push({ jenis: "belajar", fase: "akhir", bab: null, materi, soal: { kosakata: nSoal(5), kanji: nSoal(5), bunpo: nSoal(5), dokkai: 0 }, menit: 15 }) - 1);
+    hari.push({ jenis: "fukushu", dari, soal: { kosakata: 6, kanji: 6, bunpo: 6, dokkai: 0 }, menit: 25 });
+  }
+  const total = Object.fromEntries(KAT.map(k => [k, urut[k].filter(id => !sembunyi.has(id)).length + baru[k].length]));
+  return { hari, nHari: nHari + nBaru, blok, total };
 }
 const _rencana = {};
 async function rencana(lv, tempo) {
@@ -211,7 +231,7 @@ async function rencana(lv, tempo) {
   if (!_rencana[k]) {
     const std = await dat(`./data/silabus/${lv}.json`);
     if (!std) throw new Error("Data silabus belum tersedia.");
-    _rencana[k] = { std, ...bangunRencana(std, tempo) };
+    _rencana[k] = { std, ...bangunRencana(std, tempo, await tersembunyi(lv)) };
   }
   return _rencana[k];
 }
@@ -387,6 +407,7 @@ async function kandidat(lv, R, ids, fase, kset, kolam) {
   const pools = await Promise.all(blokNos.map(b => soalPool(lv, b)));
   const pool = Object.assign({}, ...pools);
   const items = await muatItems(ids);
+  ids = ids.filter(id => items[id]);
   const per = {};
   for (const id of ids) {
     const kat = id.startsWith("kosakata") ? "kosakata" : id.startsWith("kanji") ? "kanji" : "bunpo";

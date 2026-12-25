@@ -1,19 +1,30 @@
-// Kanji yang pindah N1 -> N2 (tools/pindah_kanji.py): salin progres lama ke level baru.
-// Hanya mengisi yang masih kosong dan tidak menghapus data N1, jadi aman dijalankan berulang.
-export function salinSrs(daftarN2, srsN2, srsN1) {
-  for (const it of daftarN2 || []) if (it.dari && !srsN2[it.skey] && srsN1?.[it.dari]) srsN2[it.skey] = { ...srsN1[it.dari] };
-  return srsN2;
+// Entri yang pindah/digabung ke level lain (tools/pindah_kanji.py): salin progres lama ke level tujuan.
+// "dari"/"dw" = [[level, kunci SRS / nomor latihan tulis]]. Hanya mengisi yang masih kosong dan tidak
+// menghapus data level asal, jadi aman dijalankan berulang.
+
+/** Level asal yang progresnya perlu dibaca untuk daftar ini. */
+export const levelAsal = (daftar, field = "dari") => [...new Set((daftar || []).flatMap(it => (it[field] || []).map(x => x[0])))];
+
+/** srsAsal = {n4:{kunci:{..}}, ..}. Kunci tujuan: skey (kata kanji) atau k:<no> (kosakata). */
+export function salinSrs(daftar, srs, srsAsal) {
+  for (const it of daftar || []) {
+    const kunci = it.skey || "k:" + it.no;
+    for (const [lv, lama] of it.dari || []) if (!srs[kunci] && srsAsal[lv]?.[lama]) srs[kunci] = { ...srsAsal[lv][lama] };
+  }
+  return srs;
 }
 
-/** progresKanji = {n1:{no:{..}}, n2:{..}} (latihan menulis). true bila ada yang disalin. */
-export function salinTulis(daftarN2, progresKanji) {
+/** daftar = kata kanji level lv; progresKanji = {n1:{no:{..}}, ..} (latihan menulis). true bila ada yang disalin. */
+export function salinTulis(lv, daftar, progresKanji) {
   let ubah = false;
-  for (const it of daftarN2 || []) {
-    if (!it.dw) continue;
-    const lama = progresKanji.n1?.[it.dw], baru = it.satuan ? it.pno : 300000 + it.no;
-    if (!lama || progresKanji.n2?.[baru]) continue;
-    (progresKanji.n2 = progresKanji.n2 || {})[baru] = { ...lama };
-    ubah = true;
+  for (const it of daftar || []) {
+    const baru = it.satuan ? it.pno : 300000 + it.no;
+    for (const [asal, no] of it.dw || []) {
+      const lama = progresKanji[asal]?.[no];
+      if (!lama || progresKanji[lv]?.[baru]) continue;
+      (progresKanji[lv] = progresKanji[lv] || {})[baru] = { ...lama };
+      ubah = true;
+    }
   }
   return ubah;
 }

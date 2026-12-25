@@ -1,35 +1,64 @@
-// Jalankan: node tools/test_pindah_kanji.mjs
+// node tools/test_pindah_kanji.mjs — satu kata/kanji satu level, progres tersalin, silabus lengkap.
+import assert from "node:assert";
 import fs from "node:fs";
-import assert from "node:assert/strict";
-import { execSync } from "node:child_process";
-import { salinSrs, salinTulis } from "../js/kanji-pindah.js";
-const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
-const lama = (p) => JSON.parse(execSync(`git show ${process.env.DASAR || "HEAD"}:${p}`, { maxBuffer: 1 << 26 }));
+import { execFileSync } from "node:child_process";
+import { levelAsal, salinSrs, salinTulis } from "../js/kanji-pindah.js";
 
-// 1. posisi lama tidak bergeser di semua berkas (hanya boleh bertambah "pindah")
-for (const jenis of ["kosakata", "kanji", "kanji-kata", "bunpou"]) for (let n = 1; n <= 5; n++) {
-  const p = `data/${jenis}-n${n}.json`, a = lama(p), b = J(p);
-  assert.ok(b.length >= a.length, p);
-  a.forEach((x, i) => { const { pindah, ...y } = b[i]; assert.deepEqual(y, x, `${p}[${i}]`); });
+const J = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
+const LV = ["n5", "n4", "n3", "n2", "n1"];
+const bersih = (s) => String(s || "").replace(/\[[^\]]*\]/g, "").trim();
+const data = Object.fromEntries(["kosakata", "kanji", "kanji-kata", "bunpou"].map(t => [t, Object.fromEntries(LV.map(l => [l, J(`data/${t}-${l}.json`)]))]));
+
+// 1. Nol dobel (tulisan + bacaan) di antara entri tampil, antar maupun dalam level.
+for (const [t, kunci] of [["kosakata", e => bersih(e.kata) + "|" + bersih(e.kana)], ["kanji", e => e.k], ["kanji-kata", e => e.k + "|" + e.kana]]) {
+  const seen = new Map();
+  for (const l of LV) for (const e of data[t][l]) {
+    if (e.pindah) continue;
+    assert.ok(!seen.has(kunci(e)), `${t} dobel ${kunci(e)}: ${seen.get(kunci(e))} & ${l}`);
+    seen.set(kunci(e), l);
+  }
 }
-const n1 = J("data/kanji-kata-n1.json"), n2 = J("data/kanji-kata-n2.json");
-// 2. kunci unik & nomor = posisi di kanji-kata
-for (const d of [n1, n2]) { d.forEach((x, i) => assert.equal(x.no, i + 1)); }
-assert.equal(new Set(n2.map((x) => x.skey)).size, n2.length, "skey N2 unik");
-const dipindah = n2.filter((x) => x.dari);
-assert.ok(dipindah.every((x) => n1.some((y) => y.pindah === "n2" && y.skey === x.dari)));
-// 3. migrasi SRS: menyalin, tidak menimpa, idempoten, N1 utuh
-const [a, b] = dipindah;
-const s1 = { [a.dari]: { n: 3 }, [b.dari]: { n: 5 } }, s2 = { [b.skey]: { n: 9 } };
-const hasil = structuredClone(salinSrs(n2, s2, s1));
-assert.equal(hasil[a.skey].n, 3); assert.equal(hasil[b.skey].n, 9);
-assert.deepEqual(salinSrs(n2, s2, s1), hasil); assert.equal(s1[a.dari].n, 3);
-// 4. migrasi latihan tulis
-const P = { n1: { [a.dw]: { s: 1, m: 1 } } };
-assert.equal(salinTulis(n2, P), true);
-assert.deepEqual(P.n2[a.satuan ? a.pno : 300000 + a.no], { s: 1, m: 1 });
-assert.equal(salinTulis(n2, P), false); assert.equal(salinTulis(n2, {}), false);
-// 5. data goresan ada untuk kanji baru
-const strok = new Set(fs.readdirSync("data/kanji-strokes").filter((f) => !f.startsWith("_")).flatMap((f) => Object.keys(J("data/kanji-strokes/" + f))));
-assert.deepEqual([..."椅誰鍵頃捉諦"].filter((c) => !strok.has(c)), []);
-console.log("lulus:", dipindah.length, "kata bermigrasi");
+
+// 2. Tidak ada entri lama yang dihapus/digeser dibanding commit sebelum dedup.
+for (const t of ["kosakata", "kanji", "kanji-kata"]) for (const l of LV) {
+  const lama = JSON.parse(execFileSync("git", ["show", `7ad70b34:data/${t}-${l}.json`], { maxBuffer: 1 << 26 }));
+  lama.forEach((e, i) => assert.equal(data[t][l][i]?.k ?? data[t][l][i]?.kata, e.k ?? e.kata, `${t}-${l}#${i} bergeser`));
+}
+
+// 3. Setiap entri tersembunyi (kosakata & kata kanji) bisa disalin progresnya ke level tujuan.
+for (const l of LV) {
+  for (const [t, key] of [["kosakata", (e, i) => `k:${e.no ?? i + 1}`], ["kanji-kata", e => e.skey]]) {
+    data[t][l].forEach((e, i) => {
+      if (!e.pindah) return;
+      // pindahan bisa berantai (n3→n4→n5): entri tampilnya harus membawa asal ini langsung.
+      assert.ok(LV.some(t2 => data[t][t2].some(x => !x.pindah && (x.dari || []).some(([a, k]) => a === l && k === key(e, i)))), `${t}-${l}#${i} tanpa jalur progres`);
+    });
+  }
+}
+const n5 = data.kosakata.n5.map((e, i) => ({ ...e, no: e.no ?? i + 1 }));
+const tujuan = n5.find(e => !e.pindah && e.dari?.length);
+const [asal, kunci] = tujuan.dari[0];
+const lama = { [asal]: { [kunci]: { n: 3 } } };
+assert.ok(levelAsal(n5).includes(asal));
+const srs = salinSrs(n5, {}, lama);
+assert.deepEqual(srs["k:" + tujuan.no], { n: 3 });
+assert.deepEqual(salinSrs(n5, structuredClone(srs), lama), srs, "idempoten");
+assert.deepEqual(salinSrs(n5, { ["k:" + tujuan.no]: { n: 9 } }, lama)["k:" + tujuan.no], { n: 9 }, "progres baru tidak ditimpa");
+
+const kk = data["kanji-kata"].n5, w = kk.find(e => e.dw?.length), [a, no] = w.dw[0];
+const P = { [a]: { [no]: { m: 1 } } };
+assert.equal(salinTulis("n5", kk, P), true);
+assert.equal(P.n5[w.satuan ? w.pno : 300000 + w.no].m, 1);
+assert.equal(salinTulis("n5", kk, P), false);
+
+// 4. Silabus: jadwal lama sama persis; semua materi tampil terjadwal tepat sekali.
+for (const l of LV) {
+  const s = J(`data/silabus/${l}.json`);
+  const asli = JSON.parse(execFileSync("git", ["show", `7ad70b34:data/silabus/${l}.json`], { maxBuffer: 1 << 26 }));
+  assert.deepEqual(s.hari, asli.hari, `${l}: jadwal lama berubah`);
+  const ids = s.hari.filter(h => h.jenis === "belajar").flatMap(h => Object.values(h.materi).flat()).concat(Object.values(s.tambahan).flat());
+  assert.equal(ids.length, new Set(ids).size, `${l}: jadwal dobel`);
+  const set = new Set(ids);
+  for (const t of ["kosakata", "kanji-kata", "bunpou"]) data[t][l].forEach((e, i) => e.pindah || assert.ok(set.has(`${t}-${l}#${i}`), `${t}-${l}#${i} tak terjadwal`));
+}
+console.log("OK", Object.fromEntries(["kosakata", "kanji", "kanji-kata", "bunpou"].map(t => [t, LV.map(l => data[t][l].filter(e => !e.pindah).length).join("/")])));

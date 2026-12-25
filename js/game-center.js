@@ -53,7 +53,7 @@ async function vocab(l) {
   let d = await r.json(); if (d && d.items) d = d.items;
   // hanya kata sederhana: ada arti, tidak terlalu panjang, bukan frasa
   const mk = ssw ? 8 : 6;
-  cache[l] = (d || []).filter(w => w.kata && w.kana && w.arti && w.kata.length <= mk && w.arti.length <= 40 && !/[\s、。]/.test(w.kata));
+  cache[l] = (d || []).filter(w => !w.pindah && w.kata && w.kana && w.arti && w.kata.length <= mk && w.arti.length <= 40 && !/[\s、。]/.test(w.kata));
   return cache[l];
 }
 const best = (g) => LS.get(KEY(), {})[g + ":" + sumber()] || 0;
