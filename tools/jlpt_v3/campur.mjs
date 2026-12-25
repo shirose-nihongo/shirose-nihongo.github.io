@@ -23,7 +23,7 @@ const acakPilihan = (q, r) => {
     ...q, ans, opts: urut.map(i => q.opts[i]),
     ex: {
       ...q.ex,
-      jawaban: q.ex.jawaban.replace(/^[A-D]\./, `${huruf(ans)}.`),
+      jawaban: q.ex.jawaban.replace(/^[A-D](?=\.|$)/, huruf(ans)),
       opsi: urut.map((i, k) => q.ex.opsi[i].replace(/^[A-D]\./, `${huruf(k)}.`)),
     },
   };
