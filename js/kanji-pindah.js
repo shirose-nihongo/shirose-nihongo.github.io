@@ -28,3 +28,21 @@ export function salinTulis(lv, daftar, progresKanji) {
   }
   return ubah;
 }
+
+/** Urutan TAMPIL daftar Kanji: kata yang berbagi huruf kanji berdekatan (学生, 学校, 大学 ...). Data & kunci progres tidak berubah.
+ *  Balik: urut[i] = posisi tampil item ke-i. Daftar non-kata (tanpa `kt`) tetap urutan asli. */
+export function urutKanjiKata(daftar) {
+  const huruf = daftar.map(it => it.kt ? String(it.k).match(/[\u3400-\u4dbf\u4e00-\u9fff]/g) || [] : []);
+  const punya = new Map();
+  huruf.forEach((h, i) => h.forEach(c => (punya.get(c) || punya.set(c, []).get(c)).push(i)));
+  const urut = new Array(daftar.length);
+  let n = 0;
+  const taruh = (i, antre) => { if (urut[i] === undefined) { urut[i] = n++; antre.push(...huruf[i]); } };
+  daftar.forEach((_, mulai) => {
+    if (urut[mulai] !== undefined) return;
+    const antre = [];
+    taruh(mulai, antre);
+    for (let q = 0; q < antre.length; q++) for (const i of punya.get(antre[q])) taruh(i, antre);
+  });
+  return urut;
+}

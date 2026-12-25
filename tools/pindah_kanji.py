@@ -67,8 +67,10 @@ BUNPOU_SAMA = {"だけでなく～も": "だけでなく", "ところだった�
 # Kosakata N5 yang di luar cakupan N5 (daftar manual, tulisan persis field "kata"): {level tujuan: kata}.
 PINDAH_KOSAKATA = {
     4: """檸檬 鋤焼き 刺身 牛丼 パスタ 見学する 残業する 出張する 役に立つ 看護師・看護師さん お巡りさん 駅員/駅員さん 運転手/運転手さん 電子辞書 スピーチ 電池 素敵 デザイン ジーンズ サングラス 指輪 案内する ロビー ホームステイ 注文する 喉が渇く 生け花 柔道 花火 紅葉[×こうよう] で御座います お探しですか 畏まりました 各駅 ～番線 何番線 乗り場 時刻表 説明する 市役所 お世話になる 故障する 修理する インフルエンザ 調子 心配する ダイエット 留学する 研究する 研究者 経済 茶道 ソフト 物価 独身 家賃[1]""",
-    3: """台湾 捏巴爾 比律賓 越南 馬来西亜 ミャンマー 土耳其 濠太剌利 新西蘭 加奈陀 墨西哥 伯剌西爾 露西亜 伊太利 西班牙 埃及 ケニア 上野 浅草 新宿 秋葉原 渋谷 銀座 羽田 横浜 鎌倉 北海道 札幌 仙台 日光 金沢 名古屋 神戸 広島 福岡 長崎 沖縄 ニョクマム ナンプラー 定食 シャープペンシル パンチ ホッチキス セロテープ 介護士/介護士さん ユーモア ジャズ ポップス ロック コーナー カタログ 現金 下ろす 暗証番号 確認する 年賀状 航空便 船便 転勤 製品 健康保険証 祈り 地球 指先 痛み 乳首 隠れる 年を取る""",
+    3: """台湾 捏巴爾 比律賓 越南 馬来西亜 ミャンマー 土耳其 濠太剌利 新西蘭 加奈陀 墨西哥 伯剌西爾 露西亜 伊太利 西班牙 埃及 ケニア 上野 浅草 新宿 秋葉原 渋谷 銀座 羽田 横浜 鎌倉 北海道 札幌 仙台 日光 金沢 名古屋 神戸 広島 福岡 長崎 沖縄 ニョクマム ナンプラー 定食 シャープペンシル パンチ ホッチキス セロテープ 介護士/介護士さん ユーモア ジャズ ポップス ロック コーナー カタログ 現金 下ろす 暗証番号 確認する 年賀状 航空便 船便 転勤 製品 健康保険証 祈り 地球 指先 痛み 隠れる 年を取る 成田""",
 }
+# Di luar N5: (asal, tujuan, kata). Janggal untuk kelas bawah.
+PINDAH_LAIN = [(3, 1, "乳首"), (5, 1, "乳首")]
 
 
 def tambah_dari(tujuan, field, baru):
@@ -159,19 +161,55 @@ def kata_kanji(kj, kk, kosa, pindah):
             serap(u, n, w)
 
 
+def cakup_kanji(kj, kk, kosa):
+    """Tiap kanji tampil punya minimal satu entri di levelnya: kata dari kosakata level itu, atau hurufnya sendiri."""
+    level = {e["k"]: n for n in LV for e in kj[n] if not e.get("pindah")}
+    info = {e["k"]: {x: e.get(x, "") for x in ("on", "kun", "a")} for n in LV for e in kj[n] if not e.get("pindah")}
+    ada = {(w["k"], w["kana"]) for n in LV for w in kk[n]}
+    kata = {w["k"] for n in LV for w in kk[n]}
+    for n in LV:
+        tercakup = {c for w in kk[n] if not w.get("pindah") for c in w["k"]}
+        for h in kj[n]:
+            if h.get("pindah") or h["k"] in tercakup:
+                continue
+            calon = next(((i, e) for i, e in enumerate(kosa[n]) if not e.get("pindah") and h["k"] in e["kata"]
+                          and re.fullmatch(r"[ぁ-ヿ一-鿿々]+", e["kata"]) and e["kata"] not in kata
+                          and (e["kata"], e["kana"]) not in ada and all(level.get(c, 0) >= n for c in e["kata"] if c in level)), None)
+            no = len(kk[n]) + 1
+            w = {"n": no, "no": no, "kt": 1, "on": "", "kun": "", "c": [], "komponen": [], "kal": h.get("kal", [])[:2]}
+            if calon:
+                i, e = calon
+                w.update(k=e["kata"], kata=e["kata"], kana=e["kana"], a=e["arti"], skey=f"k:{e.get('no', i + 1)}",
+                         komponen=[{"k": c, **info[c]} for c in dict.fromkeys(e["kata"]) if c in info],
+                         kal=[{"j": e["contoh"], "a": e.get("arti_contoh", "")}] if e.get("contoh") else w["kal"])
+            else:
+                w.update(k=h["k"], kana="", a=h.get("a", ""), skey="kj:" + h["k"], satuan=1, pno=h["no"],
+                         on=h.get("on", ""), kun=h.get("kun", ""), st=h.get("st", 0))
+            kk[n].append(w)
+            kata.add(w["k"])
+            tercakup |= set(w["k"])
+
+
 def pindah_kosakata(kosa):
-    """Sembunyikan di N5; pakai entri (tulisan, bacaan) yang sudah ada di level tujuan atau tambah salinan di akhir."""
-    for t, daftar in PINDAH_KOSAKATA.items():
-        for kata in daftar.split():
-            i, e = next((i, e) for i, e in enumerate(kosa[5]) if e["kata"] == kata)
-            kunci = (bersih(kata), e["kana"])
-            u = next((u for u in kosa[t] if not u.get("pindah") and (bersih(u["kata"]), u["kana"]) == kunci), None)
-            if not u:
-                u = {x: y for x, y in e.items() if x not in ("pindah", "dari", "no")}
-                if any("no" in x for x in kosa[t]):   # "no" eksplisit (= kunci SRS) tidak selalu urut: jangan bentrok
-                    u["no"] = max(x.get("no", j + 1) for j, x in enumerate(kosa[t])) + 1
-                kosa[t].append(u)
-            e["pindah"] = f"n{t}"
+    """Sembunyikan di level asal; pakai entri (tulisan, bacaan) yang sudah ada di level tujuan atau tambah salinan di akhir."""
+    daftar = [(5, t, kata) for t, kata_t in PINDAH_KOSAKATA.items() for kata in kata_t.split()] + PINDAH_LAIN
+    for asal, t, kata in daftar:   # "asli" = tulisan sebelum tools/rapikan_kosakata.py
+        i, e = next((i, e) for i, e in enumerate(kosa[asal]) if e.get("asli", e["kata"]) == kata)
+        kunci = (bersih(e["kata"]), e["kana"])
+        u = next((u for u in kosa[t] if not u.get("pindah") and (bersih(u["kata"]), u["kana"]) == kunci), None)
+        if not u:
+            u = {x: y for x, y in e.items() if x not in ("pindah", "dari", "no")}
+            if any("no" in x for x in kosa[t]):   # "no" eksplisit (= kunci SRS) tidak selalu urut: jangan bentrok
+                u["no"] = max(x.get("no", j + 1) for j, x in enumerate(kosa[t])) + 1
+            kosa[t].append(u)
+        e["pindah"] = f"n{t}"
+        tambah_dari(u, "dari", [[f"n{asal}", f"k:{e.get('no', i + 1)}"]])
+    # Entri N5 yang persis kembar (kata, bacaan, arti): sisakan yang pertama, progres yang kedua disalin ke sana.
+    pertama = {}
+    for i, e in enumerate(kosa[5]):
+        u = pertama.setdefault((bersih(e["kata"]).split("[")[0], e["kana"], e["arti"]), e)
+        if u is not e:
+            e["pindah"] = "n5"
             tambah_dari(u, "dari", [["n5", f"k:{e.get('no', i + 1)}"]])
 
 
@@ -243,6 +281,7 @@ def main():
     bunpou_tunggal(bp)
     pindah_kosakata(kosa)
     kata_kanji(kj, kk, kosa, pindah)
+    cakup_kanji(kj, kk, kosa)
 
     for n in LV:
         tulis(f"kanji-n{n}.json", kj[n])

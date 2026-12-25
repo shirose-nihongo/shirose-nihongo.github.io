@@ -611,12 +611,13 @@
   "no": 53,
   "kata": "夕食のおかず",
   "kana": "ゆうしょくのおかず",
-  "arti": "lauk makan malam えいようのバランスをかんがえ",
+  "arti": "lauk makan malam",
   "pos": [
    "KB"
   ],
   "contoh": "今日[きょう]の夕食[ゆうしょく]のおかずは焼[や]き魚[ざかな]です。",
-  "arti_contoh": "Lauk makan malam hari ini ikan bakar."
+  "arti_contoh": "Lauk makan malam hari ini ikan bakar.",
+  "asli_arti": "lauk makan malam えいようのバランスをかんがえ"
  },
  {
   "no": 54,
@@ -1816,7 +1817,7 @@
   "no": 147,
   "kata": "服をつるす",
   "kana": "ふくをつるす",
-  "arti": "menggantung baju コインランドリーでせんたくを",
+  "arti": "menggantung baju",
   "pos": [
    "KK"
   ],
@@ -1824,7 +1825,8 @@
   "km": "服をつるします",
   "ms": "ふくをつるします",
   "contoh": "しわにならないように、服[ふく]をハンガーにつるした。",
-  "arti_contoh": "Supaya tidak kusut, saya menggantung baju di hanger."
+  "arti_contoh": "Supaya tidak kusut, saya menggantung baju di hanger.",
+  "asli_arti": "menggantung baju コインランドリーでせんたくを"
  },
  {
   "no": 148,
@@ -6566,12 +6568,13 @@
   "no": 533,
   "kata": "たばこの煙",
   "kana": "たばこのけむり",
-  "arti": "asap rokok カードのゆうこうきげんをかく",
+  "arti": "asap rokok",
   "pos": [
    "KB"
   ],
   "contoh": "たばこの煙[けむり]が苦手[にがて]だ。",
-  "arti_contoh": "Saya tidak tahan asap rokok."
+  "arti_contoh": "Saya tidak tahan asap rokok.",
+  "asli_arti": "asap rokok カードのゆうこうきげんをかく"
  },
  {
   "no": 534,
@@ -6889,12 +6892,13 @@
   "no": 558,
   "kata": "交通費",
   "kana": "こうつうひ",
-  "arti": "biaya transportasi こんげつのせいかつひがふそく",
+  "arti": "biaya transportasi",
   "pos": [
    "KB"
   ],
   "contoh": "会社[かいしゃ]までの交通[こうつう]費[ひ]は会社[かいしゃ]が払[はら]ってくれる。",
-  "arti_contoh": "Biaya transportasi ke kantor dibayari perusahaan."
+  "arti_contoh": "Biaya transportasi ke kantor dibayari perusahaan.",
+  "asli_arti": "biaya transportasi こんげつのせいかつひがふそく"
  },
  {
   "no": 559,
@@ -8642,7 +8646,7 @@
   "no": 701,
   "kata": "スタートボタンをクリックする",
   "kana": "すたーとぼたんをくりっくする",
-  "arti": "mengklik tombol start パソコンをつかいましょう",
+  "arti": "mengklik tombol start",
   "pos": [
    "KK"
   ],
@@ -8650,7 +8654,8 @@
   "km": "スタートボタンをクリックします",
   "ms": "すたーとぼたんをくりっくします",
   "contoh": "画面[がめん]の左下[ひだりした]にあるスタートボタンをクリックしてください。",
-  "arti_contoh": "Klik tombol start di kiri bawah layar."
+  "arti_contoh": "Klik tombol start di kiri bawah layar.",
+  "asli_arti": "mengklik tombol start パソコンをつかいましょう"
  },
  {
   "no": 702,
@@ -10326,7 +10331,7 @@
   "no": 844,
   "kata": "吐く",
   "kana": "はく",
-  "arti": "muntah からだのちょうし／ぐあいがわ",
+  "arti": "muntah",
   "pos": [
    "KK"
   ],
@@ -10334,7 +10339,8 @@
   "km": "吐きます",
   "ms": "はきます",
   "contoh": "食[た]べたものを全部[ぜんぶ]吐[は]いてしまった。",
-  "arti_contoh": "Saya memuntahkan semua yang saya makan."
+  "arti_contoh": "Saya memuntahkan semua yang saya makan.",
+  "asli_arti": "muntah からだのちょうし／ぐあいがわ"
  },
  {
   "no": 845,
@@ -14324,7 +14330,7 @@
   "no": 1180,
   "kata": "熱が下がる",
   "kana": "ねつがさがる",
-  "arti": "demamnya turun きいろいせんのうちがわまでさ",
+  "arti": "demamnya turun",
   "pos": [
    "KK"
   ],
@@ -14332,7 +14338,8 @@
   "km": "熱が下がります",
   "ms": "ねつがさがります",
   "contoh": "薬[くすり]を飲[の]んだら、熱[ねつ]が下[さ]がった。",
-  "arti_contoh": "Setelah minum obat, demamnya turun."
+  "arti_contoh": "Setelah minum obat, demamnya turun.",
+  "asli_arti": "demamnya turun きいろいせんのうちがわまでさ"
  },
  {
   "no": 1181,
@@ -14366,7 +14373,7 @@
   "no": 1183,
   "kata": "物価が上がる",
   "kana": "ぶっかがあがる",
-  "arti": "harga barang naik はじめてのスピーチであが",
+  "arti": "harga barang naik",
   "pos": [
    "KK"
   ],
@@ -14374,7 +14381,8 @@
   "km": "物価が上がります",
   "ms": "ぶっかがあがります",
   "contoh": "最近[さいきん]、物価[ぶっか]が上[あ]がって、生活[せいかつ]が大変[たいへん]だ。",
-  "arti_contoh": "Belakangan harga barang naik, hidup jadi sulit."
+  "arti_contoh": "Belakangan harga barang naik, hidup jadi sulit.",
+  "asli_arti": "harga barang naik はじめてのスピーチであが"
  },
  {
   "no": 1184,
@@ -17303,13 +17311,14 @@
   "no": 1437,
   "kata": "発生",
   "kana": "はっせい",
-  "arti": "terjadi; muncul; terbentuk (terkait dengan suatu kejadian atau peristiwa",
+  "arti": "terjadi; timbul (kejadian)",
   "contoh": "午後[ごご]三[さん]時[じ]ごろ、山[やま]で火事[かじ]が発生[はっせい]した。",
   "arti_contoh": "Sekitar pukul tiga sore terjadi kebakaran di gunung.",
   "pos": [
    "KB"
   ],
-  "img": "img/kosakata/n2/1288.webp"
+  "img": "img/kosakata/n2/1288.webp",
+  "asli_arti": "terjadi; muncul; terbentuk (terkait dengan suatu kejadian atau peristiwa"
  },
  {
   "no": 1438,
@@ -17552,76 +17561,80 @@
   ]
  },
  {
-  "kata": "捏巴爾",
-  "kana": "ねぱーる",
+  "kata": "ネパール",
+  "kana": "ネパール",
   "arti": "Nepal",
   "contoh": "ネパールには高[たか]い山[やま]があります。",
   "arti_contoh": "Di Nepal ada gunung-gunung tinggi.",
   "pos": [
    "KB"
   ],
-  "fr": "捏巴爾[ねぱーる]",
+  "fr": "ネパール",
   "no": 1458,
   "dari": [
    [
     "n5",
     "k:76"
    ]
-  ]
+  ],
+  "asli": "捏巴爾"
  },
  {
-  "kata": "比律賓",
-  "kana": "ふぃりぴん",
+  "kata": "フィリピン",
+  "kana": "フィリピン",
   "arti": "Filipina",
   "contoh": "友達[ともだち]はフィリピンから来[き]ました。",
   "arti_contoh": "Teman saya datang dari Filipina.",
   "pos": [
    "KB"
   ],
-  "fr": "比律賓[ふぃりぴん]",
+  "fr": "フィリピン",
   "no": 1459,
   "dari": [
    [
     "n5",
     "k:77"
    ]
-  ]
+  ],
+  "asli": "比律賓"
  },
  {
-  "kata": "越南",
-  "kana": "ベトナムえつなん",
+  "kata": "ベトナム",
+  "kana": "ベトナム",
   "arti": "Vietnam",
   "contoh": "ベトナムのコーヒーは有名[ゆうめい]です。",
   "arti_contoh": "Kopi Vietnam terkenal.",
   "pos": [
    "KB"
   ],
-  "fr": "越南[ベトナムえつなん]",
+  "fr": "ベトナム",
   "no": 1460,
   "dari": [
    [
     "n5",
     "k:78"
    ]
-  ]
+  ],
+  "asli": "越南"
  },
  {
-  "kata": "馬来西亜",
-  "kana": "まれーしあ",
+  "kata": "マレーシア",
+  "kana": "マレーシア",
   "arti": "Malaysia",
   "contoh": "マレーシアは一年中[いちねんじゅう]あついです。",
   "arti_contoh": "Malaysia panas sepanjang tahun.",
   "pos": [
    "KB"
   ],
-  "fr": "馬来西亜[まれーしあ]",
+  "fr": "マレーシア",
   "no": 1461,
   "dari": [
    [
     "n5",
     "k:79"
    ]
-  ]
+  ],
+  "asli": "馬来西亜"
  },
  {
   "kata": "ミャンマー",
@@ -17641,184 +17654,194 @@
   ]
  },
  {
-  "kata": "土耳其",
-  "kana": "とるこ",
+  "kata": "トルコ",
+  "kana": "トルコ",
   "arti": "Turki",
   "contoh": "トルコのアイスはよくのびます。",
   "arti_contoh": "Es krim Turki sangat kenyal dan melar.",
   "pos": [
    "KB"
   ],
-  "fr": "土耳其[とるこ]",
+  "fr": "トルコ",
   "no": 1463,
   "dari": [
    [
     "n5",
     "k:81"
    ]
-  ]
+  ],
+  "asli": "土耳其"
  },
  {
-  "kata": "濠太剌利",
-  "kana": "おーすとらりあ",
+  "kata": "オーストラリア",
+  "kana": "オーストラリア",
   "arti": "Australia",
   "contoh": "オーストラリアでコアラを見[み]ました。",
   "arti_contoh": "Saya melihat koala di Australia.",
   "pos": [
    "KB"
   ],
-  "fr": "濠太剌利[おーすとらりあ]",
+  "fr": "オーストラリア",
   "no": 1464,
   "dari": [
    [
     "n5",
     "k:82"
    ]
-  ]
+  ],
+  "asli": "濠太剌利"
  },
  {
-  "kata": "新西蘭",
-  "kana": "にゅーじーらんど",
+  "kata": "ニュージーランド",
+  "kana": "ニュージーランド",
   "arti": "Selandia Baru",
   "contoh": "ニュージーランドは自然[しぜん]がきれいです。",
   "arti_contoh": "Alam Selandia Baru indah.",
   "pos": [
    "KB"
   ],
-  "fr": "新西蘭[にゅーじーらんど]",
+  "fr": "ニュージーランド",
   "no": 1465,
   "dari": [
    [
     "n5",
     "k:83"
    ]
-  ]
+  ],
+  "asli": "新西蘭"
  },
  {
-  "kata": "加奈陀",
-  "kana": "かなだ",
+  "kata": "カナダ",
+  "kana": "カナダ",
   "arti": "Kanada",
   "contoh": "カナダの冬[ふゆ]はとても寒[さむ]いです。",
   "arti_contoh": "Musim dingin di Kanada sangat dingin.",
   "pos": [
    "KB"
   ],
-  "fr": "加奈陀[かなだ]",
+  "fr": "カナダ",
   "no": 1466,
   "dari": [
    [
     "n5",
     "k:85"
    ]
-  ]
+  ],
+  "asli": "加奈陀"
  },
  {
-  "kata": "墨西哥",
-  "kana": "めきしこ",
+  "kata": "メキシコ",
+  "kana": "メキシコ",
   "arti": "Meksiko",
   "contoh": "メキシコの料理[りょうり]を食[た]べてみたいです。",
   "arti_contoh": "Saya ingin mencoba masakan Meksiko.",
   "pos": [
    "KB"
   ],
-  "fr": "墨西哥[めきしこ]",
+  "fr": "メキシコ",
   "no": 1467,
   "dari": [
    [
     "n5",
     "k:86"
    ]
-  ]
+  ],
+  "asli": "墨西哥"
  },
  {
-  "kata": "伯剌西爾",
-  "kana": "ぶらじる",
+  "kata": "ブラジル",
+  "kana": "ブラジル",
   "arti": "Brasil",
   "contoh": "ブラジルはサッカーが強[つよ]いです。",
   "arti_contoh": "Brasil kuat dalam sepak bola.",
   "pos": [
    "KB"
   ],
-  "fr": "伯剌西爾[ぶらじる]",
+  "fr": "ブラジル",
   "no": 1468,
   "dari": [
    [
     "n5",
     "k:87"
    ]
-  ]
+  ],
+  "asli": "伯剌西爾"
  },
  {
-  "kata": "露西亜",
-  "kana": "ろしあ",
+  "kata": "ロシア",
+  "kana": "ロシア",
   "arti": "Rusia",
   "contoh": "ロシアはとても広[ひろ]い国[くに]です。",
   "arti_contoh": "Rusia negara yang sangat luas.",
   "pos": [
    "KB"
   ],
-  "fr": "露西亜[ろしあ]",
+  "fr": "ロシア",
   "no": 1469,
   "dari": [
    [
     "n5",
     "k:88"
    ]
-  ]
+  ],
+  "asli": "露西亜"
  },
  {
-  "kata": "伊太利",
-  "kana": "いたりあ",
+  "kata": "イタリア",
+  "kana": "イタリア",
   "arti": "Italia (nama negara)",
   "contoh": "夏休[なつやす]みにイタリアへ行[い]きます。",
   "arti_contoh": "Liburan musim panas saya pergi ke Italia.",
   "pos": [
    "KB"
   ],
-  "fr": "伊太利[いたりあ]",
+  "fr": "イタリア",
   "no": 1470,
   "dari": [
    [
     "n5",
     "k:93"
    ]
-  ]
+  ],
+  "asli": "伊太利"
  },
  {
-  "kata": "西班牙",
-  "kana": "すぺいん",
+  "kata": "スペイン",
+  "kana": "スペイン",
   "arti": "Spanyol",
   "contoh": "スペインの言葉[ことば]を少[すこ]し話[はな]せます。",
   "arti_contoh": "Saya bisa sedikit berbahasa Spanyol.",
   "pos": [
    "KB"
   ],
-  "fr": "西班牙[すぺいん]",
+  "fr": "スペイン",
   "no": 1471,
   "dari": [
    [
     "n5",
     "k:94"
    ]
-  ]
+  ],
+  "asli": "西班牙"
  },
  {
-  "kata": "埃及",
-  "kana": "えじぷと",
+  "kata": "エジプト",
+  "kana": "エジプト",
   "arti": "Mesir",
   "contoh": "エジプトでピラミッドを見[み]たいです。",
   "arti_contoh": "Saya ingin melihat piramida di Mesir.",
   "pos": [
    "KB"
   ],
-  "fr": "埃及[えじぷと]",
+  "fr": "エジプト",
   "no": 1472,
   "dari": [
    [
     "n5",
     "k:95"
    ]
-  ]
+  ],
+  "asli": "埃及"
  },
  {
   "kata": "ケニア",
@@ -18344,8 +18367,8 @@
   ]
  },
  {
-  "kata": "介護士/介護士さん",
-  "kana": "かいごし・かいごしさん",
+  "kata": "介護士さん",
+  "kana": "かいごしさん",
   "arti": "pengasuh lansia",
   "contoh": "介護[かいご]士[し]の仕事[しごと]は大切[たいせつ]です。",
   "arti_contoh": "Pekerjaan pengasuh lansia itu penting.",
@@ -18359,7 +18382,8 @@
     "n5",
     "k:233"
    ]
-  ]
+  ],
+  "asli": "介護士/介護士さん"
  },
  {
   "kata": "ユーモア",
@@ -18721,7 +18745,8 @@
     "n5",
     "k:1074"
    ]
-  ]
+  ],
+  "pindah": "n1"
  },
  {
   "kata": "隠れる",
@@ -18742,6 +18767,25 @@
    [
     "n5",
     "k:1076"
+   ]
+  ]
+ },
+ {
+  "kata": "成田",
+  "kana": "なりた",
+  "arti": "Narita",
+  "contoh": "成田[なりた]から飛行[ひこう]機[き]に乗[の]ります。",
+  "arti_contoh": "Saya naik pesawat dari Narita.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "成田[なりた]",
+  "img": "img/kosakata/n5/384.webp",
+  "no": 1523,
+  "dari": [
+   [
+    "n5",
+    "k:384"
    ]
   ]
  }

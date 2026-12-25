@@ -10,7 +10,7 @@
  *            #kana-hafalan, #kana-tes, #kana-progres
  * Global   : window.KC  (dipakai onclick di HTML + index.html untuk Kanji)
  * ===================================================================== */
-import { salinTulis } from "./kanji-pindah.js?v=20261225d";
+import { salinTulis } from "./kanji-pindah.js?v=20261226a";
 import { loadGlyph, writableChars, createPlayer, WriteCanvas, scoreWriting, compareSvg, glyphSvg, loadKanaStrokes, labelFor } from "./writer.js";
 
 let FB = null;
@@ -70,7 +70,7 @@ export async function ensureProgress() {
     for (const k of ["hira", "kata", "kanji"]) P[k] = P[k] || {};
     if (Object.values(P.kanji).some(o => Object.keys(o || {}).length)) {   // latihan tulis entri yang pindah level
       for (const lv of ["n5", "n4", "n3", "n2"]) {
-        try { salinTulis(lv, await (await fetch(`./data/kanji-kata-${lv}.json?v=20261225d`)).json(), P.kanji); } catch (e) { console.warn("kana: migrasi", lv, e.message || e); }
+        try { salinTulis(lv, await (await fetch(`./data/kanji-kata-${lv}.json?v=20261226a`)).json(), P.kanji); } catch (e) { console.warn("kana: migrasi", lv, e.message || e); }
       }
     }
     P.flash = P.flash || []; P.tes = P.tes || []; P.baca = P.baca || {}; P.baca.hira = P.baca.hira || {}; P.baca.kata = P.baca.kata || {};

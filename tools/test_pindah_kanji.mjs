@@ -22,23 +22,22 @@ for (const [t, kunci] of [["kanji", e => e.k], ["kanji-kata", e => e.k + "|" + e
 // 2. Tidak ada entri lama yang dihapus/digeser dibanding commit sebelum dedup.
 for (const t of ["kosakata", "kanji", "kanji-kata", "bunpou"]) for (const l of LV) {
   const lama = JSON.parse(execFileSync("git", ["show", `7ad70b34:data/${t}-${l}.json`], { maxBuffer: 1 << 26 }));
-  lama.forEach((e, i) => assert.equal(data[t][l][i]?.k ?? data[t][l][i]?.kata ?? data[t][l][i]?.pola, e.k ?? e.kata ?? e.pola, `${t}-${l}#${i} bergeser`));
+  lama.forEach((e, i) => assert.equal(data[t][l][i]?.k ?? data[t][l][i]?.asli ?? data[t][l][i]?.kata ?? data[t][l][i]?.pola, e.k ?? e.kata ?? e.pola, `${t}-${l}#${i} bergeser`));
 }
 
-// Kosakata: hanya N5 yang disembunyikan (PINDAH_KOSAKATA); entri lama utuh, tiap yang pindah punya entri tujuan + jalur progres.
+// Kosakata: entri lama utuh (tulisan/arti lama tersimpan di asli/asli_arti), tiap yang pindah punya entri tujuan + jalur progres.
 for (const l of LV) {
   const lama = JSON.parse(execFileSync("git", ["show", `7ad70b34:data/kosakata-${l}.json`], { maxBuffer: 1 << 26 }));
-  lama.forEach((e, i) => assert.ok(data.kosakata[l][i].kata === e.kata && data.kosakata[l][i].arti === e.arti, `kosakata-${l}#${i}`));
-  if (l !== "n5") assert.ok(data.kosakata[l].every(e => !e.pindah), `kosakata-${l} disembunyikan`);
+  lama.forEach((e, i) => { const x = data.kosakata[l][i]; assert.ok((x.asli ?? x.kata) === e.kata && (x.asli_arti ?? x.arti) === e.arti, `kosakata-${l}#${i}`); });
 }
-data.kosakata.n5.forEach((e, i) => {
+for (const l of LV) data.kosakata[l].forEach((e, i) => {
   if (!e.pindah) return;
   const asal = "k:" + (e.no ?? i + 1), daftar = data.kosakata[e.pindah];
-  const j = daftar.findIndex(x => (x.dari || []).some(([a, k]) => a === "n5" && k === asal));
+  const j = daftar.findIndex(x => (x.dari || []).some(([a, k]) => a === l && k === asal));
   const u = daftar[j];
-  assert.ok(u && !u.pindah && bersih(u.kata) === bersih(e.kata) && u.kana === e.kana, `kosakata-n5#${i} ${e.kata}`);
+  assert.ok(u && !u.pindah && bersih(u.kata) === bersih(e.kata) && u.kana === e.kana, `kosakata-${l}#${i} ${e.kata}`);
   const no = u.no ?? j + 1;
-  assert.deepEqual(salinSrs([{ ...u, no }], {}, { n5: { [asal]: { n: 4 } } })["k:" + no], { n: 4 });
+  assert.deepEqual(salinSrs([{ ...u, no, dari: [[l, asal]] }], {}, { [l]: { [asal]: { n: 4 } } })["k:" + no], { n: 4 });
 });
 for (const l of LV) {   // kunci SRS kosakata unik per level
   const nos = data.kosakata[l].map((e, i) => e.no ?? i + 1);
