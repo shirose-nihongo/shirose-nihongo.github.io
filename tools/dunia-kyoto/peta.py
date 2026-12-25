@@ -1,4 +1,4 @@
-"""Render peta: python peta.py <folder-keluaran> <kota|pasar|pelabuhan|sekolah|sendagi|sudou> [sampel] [skala]"""
+"""Render peta: python peta.py <folder-keluaran> <kota|pasar|pelabuhan|sekolah|sendagi|sudou|ueno|shibuya|shinjuku> [sampel] [skala]"""
 import json
 import math
 import os
@@ -15,6 +15,7 @@ import pulau
 import ruang
 from rakit import G, Tanah, kain, rng
 from sendagi import sekolah, sendagi, sudou, ueno
+from shibuya import shibuya, shinjuku
 
 
 def tepi_hutan(titik, jenis=("daun", "matsu", "daun")):
@@ -190,8 +191,8 @@ def pasar():
 if __name__ == "__main__":
     keluar, nama = os.path.abspath(sys.argv[1]), sys.argv[2]
     r.siap()
-    {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
+    {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
     assert len(r.GRUP) < 255, "terlalu banyak benda untuk id 8-bit"
     with open(os.path.join(keluar, nama + (r.MUSIM and "-" + r.MUSIM) + ".json"), "w") as f:
         json.dump(r.GRUP, f)
-    r.render(keluar, nama, int(sys.argv[3]) if len(sys.argv) > 3 else 96, float(sys.argv[4]) if len(sys.argv) > 4 else 1, **({"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah") else {}))
+    r.render(keluar, nama, int(sys.argv[3]) if len(sys.argv) > 3 else 96, float(sys.argv[4]) if len(sys.argv) > 4 else 1, **({"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku") else {}))
