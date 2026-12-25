@@ -23,6 +23,9 @@ Lagu ditulis sebagai akor + melodi di Python, dimainkan FluidSynth dengan sampel
 | Bos | gelap, berat, cepat | 165–175 | taiko, shamisen rendah, senar, suling |
 | Maps siang / malam | hangat dan ringan / sendu dan jarang | 96 / 68 | koto + suling / shakuhachi + koto |
 | Kamar | nyaman | 84 | marimba, gitar nilon |
+| Pasar, pulau SSW, shop | riang, cerah, groovy | 108–126 | shamisen, gitar, slap bass, piano |
+| Game mikir, jelajah (Cerita, Peta Wisata, Budaya) | penasaran / hangat | 104 / 92 | marimba + pizzicato / gitar + suling |
+| Ujian, choukai, kaiwa, mensetsu, game Dengar, guru, landing | tanpa musik | | |
 
 Musik belajar tidak dipasang di maps Shirose; maps punya lagunya sendiri. Suara benar/salah hanya untuk latihan: di ujian, SFX tidak boleh membocorkan jawaban. Musik harus berhenti atau mengecil saat audio choukai atau suara kosakata diputar.
 
@@ -38,8 +41,8 @@ Lalu dari folder `scripts/`, dengan `SHIROSE_OUT` menunjuk ke folder hasil di lu
 SHIROSE_OUT=/path/hasil python3 lagu.py belajar1
 ```
 
-- `lagu.py <nama>`: `belajar1` `belajar2` `belajar3` `game1` `game2` `sendagi_siang` `sendagi_malam` `kamar` `bos_oni`
-- `sfx.py <paket>`: `belajar` (flashcard dan ujian), `dunia` (maps, game, bos), `suasana` (musim, malam, laut, hujan)
+- `lagu.py <nama>`: `belajar1` `belajar2` `belajar3` `game1` `game2` `sendagi_siang` `sendagi_malam` `kamar` `bos_oni` `pasar` `pulau` `duel_npc` `game_mikir` `shop` `jelajah`
+- `sfx.py <paket>`: `belajar` (flashcard dan ujian), `dunia` (maps, game, bos), `tambahan` (peti hadiah, tulis huruf, buku, achievement, perahu), `suasana` (musim, malam, laut, hujan)
 - `cek.py <nama...>`: cek sambungan, keseimbangan, dan suara pecah; tanpa nama hanya mengecek nada tiap alat
 
 Satu proses merender satu lagu dalam kurang dari satu menit, jadi jalankan beberapa sekaligus dengan `&` dan `wait`.
@@ -66,3 +69,9 @@ Melodi yang mudah diingat memakai motif pendek yang diulang dengan akhir berbeda
 ## Lisensi
 
 FluidR3 GM oleh Frank Wen, lisensi MIT (`/usr/share/doc/fluid-soundfont-gm/copyright`). Hasil render boleh dipakai komersial. File `.sf2` (148 MB) jangan dimasukkan ke repo. Kredit yang disarankan: "Instrument samples: FluidR3 GM by Frank Wen (MIT)". Suara suasana dan efek derau dibuat dari nol oleh kode.
+
+## Terpasang di web
+Lagu ada di `assets/musik/*.mp3`, SFX di `assets/musik/sfx/<nama>.mp3` (jangan di `audio/`: folder itu dialihkan ke R2). Pemutarnya `js/musik.js`:
+`LAGU` = daftar lagu, `HALAMAN` = halaman mana memakai lagu apa (null = hening), `window.Musik?.sfx("nama")` = bunyikan SFX.
+Setelah menambah file atau panggilan, jalankan `node tools/test-musik.mjs`. Lagu yang diganti isinya harus memakai nama file baru, karena browser menyimpan yang lama.
+Peta Dunia masih memakai musik buatan kode; lagu, suasana, dan SFX petanya sudah bisa dirender tetapi belum dipasang.

@@ -220,8 +220,9 @@ export function mount(mode = "belajar") {
   startLife();
 }
 
-/** Reaksi benar/salah (mode belajar). */
-export function react(ok) {
+/** Reaksi benar/salah (mode belajar) + bunyinya; bunyi = nama SFX pengganti (flashcard: hafal/belum). */
+export function react(ok, bunyi) {
+  window.Musik?.sfx(bunyi || (ok ? "benar" : "salah"));
   if (!C || C.mode !== "belajar" || C.held || C.st === "stun") return;
   const el = C.el; clearTimeout(C.rx);
   el.classList.remove("hop", "droop"); void el.offsetWidth;

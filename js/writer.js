@@ -447,7 +447,7 @@ export class WriteCanvas {
     if (!this.cur || (e && e.pointerId !== undefined && e.pointerId !== this.pid)) return;
     const s = this.cur; this.cur = null;
     if (s.length === 1) s.push([s[0][0] + 0.01, s[0][1] + 0.01]);     // ketukan = titik
-    this.strokes.push(s);
+    this.strokes.push(s); window.Musik?.sfx(this.strokes.length === this._ref.length ? "huruf" : "kuas");
     this.verdicts.push(this.quickVerdict(this.strokes.length - 1));
     this.draw(); this.onChange(this);
   }

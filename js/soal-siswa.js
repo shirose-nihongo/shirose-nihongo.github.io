@@ -96,7 +96,7 @@ const SQ = {
   },
   async lanjut() {
     if (S.i < S.q.length - 1) { S.i++; S.pil = null; paint(); return; }
-    VIEW = "hasil"; paint();
+    VIEW = "hasil"; window.Musik?.sfx("sesi"); paint();
     try {
       const benar = S.q.filter((x) => x.pil === x.a).length;
       if (S.q.length === S.all.length) { PROG[S.set.id] = { skor: benar, total: S.q.length }; await FB.soalProgresSet(S.set.id, { skor: benar, total: S.q.length }); }
