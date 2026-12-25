@@ -13,7 +13,7 @@ const JP = {
   "Toko Buku": "本屋[ほんや]", "Toko Serba Ada": "雑貨屋[ざっかや]", "Kedai Ramen": "ラーメン屋[や]", "Kolam mancing · Misi": "釣[つ]り堀[ぼり]", "Gerbang Oni · Arena Bos": "鬼[おに]の門[もん]",
   // rumah
   "Rumah kamu": "あなたの部屋[へや]", "Papan info": "掲示板[けいじばん]", "Tempat ngerokok": "喫煙所[きつえんじょ]", "Mesin minuman": "自動販売機[じどうはんばいき]",
-  "Meja belajar": "机[つくえ]", "Lemari · Ganti baju": "クローゼット", "TV & konsol game": "テレビ", "Kasur": "ベッド", "Dapur": "台所[だいどころ]", "Buku jadwal": "予定帳[よていちょう]", "Olahraga": "運動[うんどう]",
+  "Meja belajar": "机[つくえ]", "Lemari · Ganti baju": "服[ふく]", "TV & konsol game": "テレビ", "Kasur": "ベッド", "Dapur": "台所[だいどころ]", "Buku jadwal": "予定帳[よていちょう]", "Olahraga": "運動[うんどう]",
   "Foto-foto Jepang": "写真[しゃしん]", "Akuarium": "水槽[すいそう]",
   // toko, klinik, kafe
   "Kasir · Shop": "レジ", "Minuman": "飲[の]み物[もの]", "Onigiri & bento": "おにぎりの棚[たな]", "Camilan": "お菓子[かし]の棚[たな]", "Mi cup": "カップ麺[めん]", "Es krim": "アイス", "Majalah": "雑誌[ざっし]", "Kopi & ATM": "コーヒー・ATM",
@@ -32,10 +32,12 @@ const JP = {
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /** bagian Indonesia dari label: tanpa ikon di depan dan tanpa tulisan Jepang di belakang */
 export const labelId = (l) => String(l ?? "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s+[\u3040-\u30ff\u4e00-\u9fff々]+$/u, "");
+/** 冷蔵庫[れいぞうこ] -> HTML dengan furigana */
+export const furi = (jp) => esc(jp).replace(/([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu, "<ruby>$1<rt>$2</rt></ruby>");
 /** HTML papan nama: tulisan Jepang + furigana, dengan arti Indonesia kecil di bawahnya */
 export function papanNama(label) {
   const id = labelId(label), jp = id.startsWith("Masuk lobi ") ? "受付[うけつけ]" : JP[id];
   if (!jp) return `<b>${esc(id)}</b>`;
-  return `<b lang="ja">${esc(jp).replace(/([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu, "<ruby>$1<rt>$2</rt></ruby>")}</b><i>${esc(id)}</i>`;
+  return `<b lang="ja">${furi(jp)}</b><i>${esc(id)}</i>`;
 }
 export { JP };

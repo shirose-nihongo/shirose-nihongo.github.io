@@ -360,3 +360,29 @@ body.dn-aktif{overflow:hidden}
 .dn-grf{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dn-grf>b,.dn-grf>small{grid-column:1/-1}.dn-grf .btn{margin:0;width:100%;text-align:center;justify-content:center}
 .dn-mus .btn:not(.ghost) small{color:#fff}
 @media (max-width:700px){.dn-act{transition:bottom .25s}.dn-act.naik{bottom:27%}}
+
+/* ===== benda yang bisa diketuk (js/dunia-kata.js): kamera mendekat, sekitarnya meredup, kartu kosakata ===== */
+.dn-kt-t{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;border:2px solid #c8325a;box-shadow:0 1px 4px rgba(20,10,30,.5);z-index:4970;pointer-events:none}
+.dn-stage[data-hp] .dn-kt-t{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-width:1.5px}
+.dn-lb-kt{pointer-events:auto;cursor:pointer}
+.dn-hint.dn-hint-kt{display:block}
+.dn-fokus-gerak .dn-stage{transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.dn-fokus .dn-stage{will-change:auto}   /* gambar peta digambar ulang di skala besar, tidak buram */
+.dn-fokus :is(.dn-me,.dn-npc,.dn-nm,.dn-lb,.dn-ttk,.dn-kt-t,.dn-tuju,.dn-mini,.dn-pf,.dn-act,.dn-hint,.dn-hamb){visibility:hidden}
+.dn-sorot{position:absolute;z-index:5600;pointer-events:none;box-sizing:content-box;margin:calc(-9px / var(--s,1)) 0 0 calc(-9px / var(--s,1));padding:calc(6px / var(--s,1));border:calc(3px / var(--s,1)) solid #fff;border-radius:calc(16px / var(--s,1));box-shadow:0 0 0 300vmax rgba(14,14,38,.58);animation:dn-sorot .5s ease-out}
+@keyframes dn-sorot{from{opacity:0}}
+.dn-dlg.dn-kt{bottom:max(12px,env(safe-area-inset-bottom));max-height:52%;padding:14px 16px;font-size:.95rem;animation:dn-kt-masuk .35s ease-out}
+@keyframes dn-kt-masuk{from{opacity:0;translate:0 24px}}
+.dn-kt h3{margin:0;font-family:'Zen Maru Gothic',var(--font-sans);font-size:1.9rem;line-height:1.35;font-weight:700;color:#161b36}
+.dn-kt h3 rt{font-size:.42em;font-weight:500;color:#5a6083}
+.dn-kt-k{display:flex;align-items:flex-end;gap:10px;padding-right:44px}
+.dn-kt-s,.dn-kt-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fde8ee;color:#161b36;font-size:1.05rem;line-height:1;cursor:pointer}
+.dn-kt-x{position:absolute;right:8px;top:8px;background:#f1f2f9}
+.dn-kt :is(.dn-kt-s,.dn-kt-x):focus-visible{outline:3px solid #ef6a9a;outline-offset:2px}
+.dn-dlg .dn-kt-a{margin:2px 0 6px}.dn-kt-a i{color:#5a6083;margin-right:10px}.dn-kt-a strong{color:#c8325a;font-size:1.05rem}
+.dn-kt-c{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 10px;border-radius:12px;background:#f6f7fc}
+.dn-dlg .dn-kt-c p{margin:0}.dn-kt-c b,.dn-kt-c i{display:block}.dn-kt-c i{color:#5a6083;font-size:.88em}
+.dn-dlg .dn-kt-j{display:block;width:100%}
+.dn-kt-n{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+@media (min-width:700px),(orientation:landscape){.dn-dlg.dn-kt{left:auto;right:max(3%,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);width:min(43%,430px);max-height:94%}}
+@media (prefers-reduced-motion:reduce){.dn-fokus-gerak .dn-stage{transition:none}.dn-sorot,.dn-dlg.dn-kt{animation:none}}

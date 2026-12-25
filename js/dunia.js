@@ -4,7 +4,8 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { papanNama } from "./dunia-label.js?v=20261225d";
+import { papanNama, furi } from "./dunia-label.js?v=20261229a";
+import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261229a";   // benda yang bisa diketuk
 import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261227a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
@@ -317,6 +318,8 @@ function penanda(t) {
   if (t.bos) return `<img class="dn-npc dn-bos" src="${IMG("bos3d-" + t.bos)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y - 5}%;z-index:${Math.round(t.y * 10 - 50)}">${kotak}<span class="dn-lb dn-lb-npc" style="${pos}"><b lang="ja">${esc(t.jp)}</b><i>${esc(t.label)}</i></span>`;
   if (t.aksi === "keluar") return `${kotak}<span class="dn-lb dn-lb-pintu" style="${pos}">${papanNama(t.label)}</span>`;
   if (t.aksi === "npc" || t.polos) return "";
+  const kt = (KATA[W.scene] || []).findIndex(b => b.ke === t.label);   // papan nama yang punya kartu kosakata bisa diketuk
+  if (kt >= 0) return `${kotak}<button type="button" class="dn-lb dn-lb-kt" style="${pos}" onclick="event.stopPropagation();DN.kata(${kt})">${papanNama(t.label)}</button>`;
   return `${kotak}<span class="dn-lb${t.npc ? " dn-lb-npc" : ""}" style="${pos}">${papanNama(t.label)}</span>`;
 }
 
@@ -334,7 +337,7 @@ function masukScene(id, dariId) {
     const q = { x: spawn[0] + Math.cos(a * Math.PI / 180) * r, y: spawn[1] + Math.sin(a * Math.PI / 180) * r * .8 };
     if (q.x > 3 && q.x < 97 && q.y > 4 && q.y < 96 && !terhalang(id, q.x, q.y) && nyambung(q)) { p = q; break outer; }
   }
-  W.dialog = null; W.dari = dariId; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
+  W.dialog = null; W.zoom = null; root().classList.remove("dn-fokus", "dn-fokus-gerak"); W.dari = dariId; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   W.warga = [...(sc.warga || [])].sort(() => Math.random() - .5).slice(0, Math.min(sc.jumlah || 19, Grafik.WARGA_MAKS[Grafik.tingkat()])).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 }));
   const bg = gambarPeta(sc), cuaca = sc.varian === "musim" ? suasana().split("-")[0] : "";
   el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${sc.dekat ? " data-dekat=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="--peta:url('${bg}');background-image:var(--peta)">
@@ -342,6 +345,7 @@ function masukScene(id, dariId) {
       ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.x}%;top:${t.ny ?? t.y}%;z-index:${Math.round((t.ny ?? t.y) * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.x, t.ny ?? t.y, "dn-s" + n)).join("")}
       ${W.warga.map((w, i) => npcEl(w.n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="dn-w${i}"`) + nm(w.n, w.x, w.y, "dn-w" + i)).join("")}
       ${sc.titik.map(penanda).join("")}
+      ${(KATA[id] || []).filter(b => !b.ke).map(b => b.k[0]).map(([l, t, w, h]) => `<i class="dn-kt-t" style="left:${l + w / 2}%;top:${t + h / 2}%" aria-hidden="true"></i>`).join("")}
       <span class="dn-tuju" id="dn-tuju" hidden></span>
       <div class="dn-me ${GAYA_JALAN()}" id="dn-me"><span class="dn-av">${avatar()}</span></div>
       <span class="dn-nm dn-nm-me" id="nm-dn-me"><b>${esc(namaSaya())}</b><i>${jadiKing() ? "👑 KING SSW" : esc(levelSaya())}</i></span>
@@ -352,7 +356,7 @@ function masukScene(id, dariId) {
     <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${bg}')">${(sc.titik || []).filter(t => t.aksi !== "keluar").map(t => `<u style="left:${t.x}%;top:${t.y}%"><em>${esc(t.label || "")}</em></u>`).join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b></div><small>Peta · ketuk untuk menandai</small></div>
     <button class="dn-pf" onclick="DN.profil()" aria-label="Buka profil"><span class="dn-pf-m"><span>${avatar()}</span><canvas id="dn-pf-k" width="96" height="96" hidden></canvas></span><span><b>${esc(namaSaya())}</b><small>${esc(levelSaya())}${S().gami?.level_karakter ? " · Lv " + esc(S().gami.level_karakter) : ""}</small></span></button>
     <div class="dn-act" id="dn-act"></div>
-    <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
+    <p class="dn-hint${KATA[id] ? " dn-hint-kt" : ""}">${KATA[id] ? "Ketuk benda: lihat kosakatanya · ketuk lantai: jalan" : "Ketuk peta untuk berjalan · atau tombol panah / WASD."}</p>`;
   terapGrafik(); Grafik.ulangPantau(); W.masuk = performance.now();
   W.ro?.disconnect(); W.ro?.observe(document.getElementById("dn-view"));
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
@@ -380,7 +384,15 @@ function masukScene(id, dariId) {
     if (m) { m.style.left = a.x + "%"; m.style.top = a.y + "%"; m.hidden = !W.jalur.length; }
     const f = document.getElementById("dn-mini-flag"); if (f) { f.style.left = a.x + "%"; f.style.top = a.y + "%"; f.hidden = !W.jalur.length; }
   };
-  st.onclick = (e) => { const b = st.getBoundingClientRect(); jalanKe((e.clientX - b.left) / b.width * 100, (e.clientY - b.top) / b.height * 100); };
+  W.jalanKe = jalanKe;
+  st.onclick = (e) => {
+    const b = st.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 100, y = (e.clientY - b.top) / b.height * 100;
+    const kotak = sc.titik.some(t => Math.abs(t.x - x) < 1.8 && Math.abs(t.y - y) < 2.1);   // tepat di kotak kuning lantai = jalan, bukan kosakata
+    const kena = (W.zoom || (!W.dialog && !kotak)) && kataDi(id, x, y, 3000 / b.width, 3000 / b.height);   // bidang sentuh minimal 30px
+    if (kena) DN.kata(...kena);
+    else if (W.zoom) DN.tutupDlg();
+    else jalanKe(x, y);
+  };
   const mini = document.getElementById("dn-mini"), mp = document.getElementById("dn-mini-peta");
   mp.onclick = (e) => {   // peta kecil: ketuk sekali untuk membesar, ketuk lagi di titik tujuan = tandai bendera & jalan ke sana
     e.stopPropagation();
@@ -441,6 +453,7 @@ function tampil(ukurUlang) {
   const geser = (c, s, vs) => s <= vs ? (vs - s) / 2 : -Math.max(0, Math.min(s - vs, c - vs / 2));
   const d = W.d || (W.d = { sw: st.offsetWidth, sh: st.offsetHeight, vw: v.clientWidth, vh: v.clientHeight });
   const tx = geser(W.pos.x / 100 * d.sw, d.sw, d.vw), ty = geser(W.pos.y / 100 * d.sh, d.sh, d.vh); W.cam = { tx, ty };
+  if (W.zoom) { const k = kamera(W.zoom, d); st.style.setProperty("--s", k.s); st.style.transform = `translate(${k.tx}px,${k.ty}px) scale(${k.s})`; return; }
   st.style.transform = `translate(${tx}px,${ty}px)`;
 }
 
@@ -518,6 +531,7 @@ function loop(t0) {
   if (now - W.masuk > 6000 && Grafik.pantau(now)) terapGrafik();   // 6 detik pertama selalu berat (memuat gambar), tidak dihitung
   let dx = 0, dy = 0;
   if (W.keys.left) dx -= 1; if (W.keys.right) dx += 1; if (W.keys.up) dy -= 1; if (W.keys.down) dy += 1;
+  if ((dx || dy) && W.zoom) DN.tutupDlg();   // mulai jalan = kamera kembali ke karakter
   if (dx || dy) { W.jalur = null; const n = Math.hypot(dx, dy); dx /= n; dy /= n; }
   else if (W.jalur && W.jalur.length) {   // ikuti titik-titik jalan yang menghindari rintangan
     const w = W.jalur[0], vx = w.x - W.pos.x, vy = w.y - W.pos.y, px = vx * W.d.sw / 100, py = vy * W.d.sh / 100, n = Math.hypot(px, py);   // jarak dalam piksel, bukan persen
@@ -644,6 +658,26 @@ const DN = window.DN = {
     };
     hitung(); W.gerakT = setInterval(hitung, 1200);
   },
+  /* kartu kosakata: kamera mendekat ke benda ke-i (kotak ke-j) di tempat ini */
+  kata(i, j = 0) {
+    const el = root(), st = document.getElementById("dn-stage"), semua = KATA[W?.scene]; if (!el || !st || !semua) return;
+    const n = (i + semua.length) % semua.length, b = semua[n], [l, t, w, h] = b.k[j] || b.k[0], [jp, baca, arti] = b.contoh;
+    DN.tutupDlg(); clearTimeout(W.zoomT);
+    W.jalur = null; W.dialog = "kata"; W.zoom = [l, t, w, h]; W.kataN = n;
+    el.classList.add("dn-fokus", "dn-fokus-gerak");
+    st.insertAdjacentHTML("beforeend", `<span class="dn-sorot" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%" aria-hidden="true"></span>`);
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-kt" id="dn-dlg" role="dialog" aria-label="${esc(b.arti)}">
+      <button class="dn-kt-x" onclick="DN.tutupDlg()" aria-label="Tutup">✕</button>
+      <div class="dn-kt-k"><h3 lang="ja">${furi(b.jp)}</h3><button class="dn-kt-s" onclick="DN.kataSuara()" aria-label="Dengarkan kata">🔊</button></div>
+      <p class="dn-kt-a"><i>${esc(b.baca)}</i><strong>${esc(b.arti)}</strong></p>
+      <p>${esc(b.apa)}</p>
+      <div class="dn-kt-c"><button class="dn-kt-s" onclick="DN.kataSuara(1)" aria-label="Dengarkan contoh kalimat">🔊</button><p><b lang="ja">${esc(jp)}</b><i>${esc(baca)}</i>${esc(arti)}</p></div>
+      ${b.ke ? `<button class="btn dn-kt-j" onclick="DN.kataJalan()">🚶 Jalan ke sini</button>` : ""}
+      <div class="dn-kt-n"><button class="btn ghost" onclick="DN.kata(${n - 1})" aria-label="Benda sebelumnya">◀</button><small>${n + 1} / ${semua.length}</small><button class="btn ghost" onclick="DN.kata(${n + 1})" aria-label="Benda berikutnya">▶</button></div></div>`);
+    tampil();
+  },
+  kataSuara(kalimat) { const b = KATA[W?.scene]?.[W.kataN]; if (b && window.speakJP) window.speakJP(kalimat ? b.contoh[0] : kana(b.jp)); },
+  kataJalan() { const b = KATA[W?.scene]?.[W.kataN], t = b && SCENES[W.scene].titik.find(t => t.label === b.ke); DN.tutupDlg(); if (t) W.jalanKe(t.x, t.y); },
   infoLagi() { if (W?.infoT) DN.info(W.infoT, W.infoI + 1); },
   buka(i) {
     const m = W && W.kelasT && W.kelasT.menu[i]; if (!m) return;
@@ -688,7 +722,13 @@ const DN = window.DN = {
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
   keHalaman(r) { DN.tutupDlg(); jalankan({ aksi: "route", route: r }); },
-  tutupDlg() { DN.bangun(); berhentiGerak(); if (W) W.dialog = null; document.querySelector(".dn-asap")?.remove(); document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove(); },
+  tutupDlg() {
+    if (W?.zoom) {   // kamera kembali ke karakter
+      W.zoom = null; document.querySelector(".dn-sorot")?.remove(); root()?.classList.remove("dn-fokus"); tampil();
+      clearTimeout(W.zoomT); W.zoomT = setTimeout(() => root()?.classList.remove("dn-fokus-gerak"), 520);
+    }
+    DN.bangun(); berhentiGerak(); if (W) W.dialog = null; document.querySelector(".dn-asap")?.remove(); document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove();
+  },
   duelNpc(id) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
     stop();
