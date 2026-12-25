@@ -330,3 +330,26 @@ body.dn-aktif{overflow:hidden}
 .dn-pf{background:#fff;color:#161b36;border-color:#161b36}.dn-pf small{color:#5a6083}
 .dn-pf-b h3{color:#161b36}.dn-pf-b dt{color:#5a6083}
 .dn-nm-me{background:#c8325a;border-color:#fff;color:#fff}.dn-nm-me i{color:#fff}
+
+/* ===== papan nama krem berfurigana + kotak kuning di lantai (gaya game toko) ===== */
+.dn-lb{transform:translate(-50%,-165%);z-index:4980;display:block;background:#fffaf0;color:#3a2f3f;border:0;border-radius:12px;padding:3px 11px 4px;text-align:center;line-height:1.15;font-family:'Zen Maru Gothic',var(--font-sans);font-size:1rem;font-weight:700;box-shadow:0 2px 0 #e4d6c0,0 5px 12px rgba(50,30,40,.28)}
+.dn-lb b{display:block;font-weight:700}.dn-lb rt{font-size:.5em;font-weight:500;color:#7c6b78;line-height:1}
+.dn-lb i{display:block;font-style:normal;font-size:.58em;font-weight:600;color:#7c6b78}
+.dn-lb-npc{transform:translate(-50%,0);margin-top:12px}
+.dn-stage[data-hp] .dn-lb{font-size:.86rem;padding:2px 9px 3px;border-radius:10px}
+.dn-ttk{width:2.7%;aspect-ratio:1.55;height:auto;margin:0;transform:translate(-50%,-50%);border-radius:3px;background:#fff3b0e6;border:3px solid #ffcb05;box-shadow:0 0 0 1px #fff8;z-index:3;animation:dn-ttk2 1.6s ease-in-out infinite}
+.dn-stage[data-dalam] .dn-ttk{width:3.6%}
+@keyframes dn-ttk2{50%{opacity:.78}}
+.dn-lb-pintu,.dn-stage[data-hp] .dn-lb-pintu{transform:translate(38%,-60%)}
+.dn-koin b{background:#fffaf0;border-color:#ffd21f;box-shadow:0 2px 0 #e4d6c0,0 4px 8px rgba(50,30,40,.35)}
+.dn-koin small{background:#fffaf0;color:#3a2f3f;border-radius:7px}
+.dn-act .btn{background:#fffaf0;color:#3a2f3f;border:0;border-radius:14px;font-family:'Zen Maru Gothic',var(--font-sans);font-size:1.05rem;padding:11px 20px;box-shadow:0 3px 0 #e4d6c0,0 7px 18px rgba(50,30,40,.35)}
+.dn-act .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e4d6c0,0 4px 10px rgba(50,30,40,.35)}
+/* layar TV di kamar */
+.dn-dlg.dn-tv{background:#10142c;color:#eaf6ff;border:12px solid #2a2530;border-radius:20px;box-shadow:0 0 0 3px #4a4352,0 0 50px rgba(90,170,255,.45),0 18px 40px rgba(0,0,0,.5)}
+.dn-dlg.dn-tv>b:first-child{color:#7fe0ff}
+.dn-dlg.dn-tv .btn{background:#1d2650;border-color:#5fb4ff;color:#fff;text-align:left}
+.dn-dlg.dn-tv .btn:hover{background:#5fb4ff;color:#10142c}
+.dn-dlg.dn-tv .btn.ghost{background:transparent;border-color:#5a6083;text-align:center}
+.dn-stage[data-peta] .dn-bos{height:15.5%}
+@media (prefers-reduced-motion:reduce){.dn-ttk{animation:none}}

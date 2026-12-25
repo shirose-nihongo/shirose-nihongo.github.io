@@ -9,7 +9,8 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as nd
 
 src, repo = sys.argv[1:3]
-PETA = {"sendagi": "kerajaan", "ueno": "ueno", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah"}   # nama render -> id scene
+PULAU = ("kebersihan", "kaigo", "makanan", "restoran", "pertanian", "konstruksi", "akomodasi", "peternakan", "perikanan", "mobil", "industri", "kayu", "angkutan", "hutan", "linen", "kereta", "perkapalan", "logistik", "daurulang", "penerbangan")
+PETA = {"sendagi": "kerajaan", "ueno": "ueno", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
 GW, GH = 200, 112
 out = os.path.join(repo, "assets/dunia/kyoto")
 os.makedirs(out, exist_ok=True)
@@ -17,7 +18,7 @@ for f in os.listdir(out):   # folder ini seluruhnya hasil generate
     if f.endswith(".webp"):
         os.remove(os.path.join(out, f))
 EMPAT = {m + j: m + j for m in ("semi", "panas", "gugur", "dingin") for j in ("", "-malam")}
-VARIAN = {"sendagi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan")}}   # render -> akhiran gambar di game
+VARIAN = {"sendagi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan")}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
 kota = os.path.join(repo, "assets/dunia/sendagi")   # tempat bervarian: satu gambar per suasana + satu set topeng benda depan
 os.makedirs(kota, exist_ok=True)
 for f in os.listdir(kota):

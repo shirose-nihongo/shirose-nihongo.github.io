@@ -456,6 +456,7 @@ class Tanah:
         jenis = {
             "rumput": lambda: mix(C("#b9853f") * np.ones((RH, RW, 3)), C("#8f6a35"), n2) if MUSIM == "gugur" else mix(C("#9aa268") * np.ones((RH, RW, 3)), C("#7d8350"), n2) if SALJU else rumput,
             "tanah": lambda: mix(C("#d9b57c") * np.ones((RH, RW, 3)), C("#b98d57"), np.clip(n2 * 1.3 - .3 + (n3 - .5) * .35, 0, 1)),
+            "pasir": lambda: mix(C("#f0d9a4") * np.ones((RH, RW, 3)), C("#dfbf83"), n2),
             "tepi": lambda: mix(C("#8d6a45") * np.ones((RH, RW, 3)), C("#6b4c33"), n2),
             "kerikil": lambda: mix(C("#f1eadb") * np.ones((RH, RW, 3)), C("#cfc5b2"), np.clip(.5 + .5 * np.sin(wy * 5.2 + 1.5 * n2), 0, 1) * .55 + n3 * .25),
             "ubin": lambda: ubin(3.4, 2.3, "#c2b8a5", "#7d7566"),
@@ -472,11 +473,11 @@ class Tanah:
         air = s.masker("air", True)
         if SALJU:
             jenis["aspal"] = lambda: mix(C("#66656f") * np.ones((RH, RW, 3)), C("#dfe6f0"), np.clip((n2 - .74) * 2.6 + (n3 - .5) * .3, 0, .35))
-        for j in ("rumput", "tepi", "lumpur", "gelap", "tanah", "kerikil", "batu", "ubin", "trotoar", "aspal", "marka", "kuning"):
+        for j in ("rumput", "tepi", "lumpur", "gelap", "tanah", "kerikil", "batu", "ubin", "trotoar", "beton", "aspal", "marka", "kuning"):
             if j in s.m:
                 t = s.masker(j, j not in ("rumput", "tepi", "gelap", "tanah"))
                 warna = mix(warna, jenis[j](), t)
-        if MUSIM in ("semi", "gugur"):   # kelopak / daun kering berserakan
+        if MUSIM in ("semi", "gugur") and s.dasar == "rumput" and not getattr(s, "polos", False):   # kelopak / daun kering berserakan
             serak = np.clip((s.derau(7, 21, 2) - .56) * 7, 0, 1) * np.clip((n1 - .3) * 2.2, 0, .8) * (1 - s.masker("aspal", True)) * (1 - air)
             warna = mix(warna, C("#f9bfd2") * np.ones((RH, RW, 3)) if MUSIM == "semi" else mix(C("#d9772b") * np.ones((RH, RW, 3)), C("#a8432a"), n2), serak * .45)
         if SALJU:   # salju menumpuk di luar badan jalan
@@ -484,7 +485,7 @@ class Tanah:
             warna = mix(warna, mix(C("#f3f7ff") * np.ones((RH, RW, 3)), C("#d3deee"), n2 * .8), np.clip(-.32 + n1 * .6 + (n2 - .5) * 1.5 + (n3 - .5) * .4, 0, .8) * (1 - jalan))
         if air.any():
             pinggir = np.clip(np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(14 * RW / 2016)), float) / 255 * 3, 0, 1)
-            warna = mix(warna, jenis["tepi"](), pinggir * (.85 if s.dasar == "rumput" else .4))
+            warna = mix(warna, jenis["tepi"](), pinggir * (.85 if s.dasar == "rumput" else .12 if s.dasar == "pasir" else .4))
         im = bpy.data.images.new("tanah", RW, RH, float_buffer=True, is_data=True)
         im.pixels.foreach_set(np.concatenate([np.clip(warna, 0, 1), np.ones((RH, RW, 1))], 2)[::-1].astype("f4").ravel())
         im.update()

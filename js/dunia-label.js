@@ -1,0 +1,41 @@
+/* =====================================================================
+ * Papan nama Jepang di peta Dunia: label Indonesia (dari titik di dunia.js) -> tulisan Jepang.
+ * Furigana ditulis dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ].
+ * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
+ * ===================================================================== */
+const JP = {
+  // pintu keluar
+  "Keluar": "出口[でぐち]", "Ke halaman": "出口[でぐち]", "Ke Sendagi": "千駄木[せんだぎ]へ", "Ke aula": "廊下[ろうか]へ", "Ke halaman sekolah": "外[そと]へ", "Ke pelabuhan": "港[みなと]へ", "Matikan TV": "テレビを消[け]す", "Keluar dari arena": "出口[でぐち]",
+  // kota
+  "Shirose House": "白瀬[しろせ]ハウス", "Shirose Mart": "コンビニ", "Klinik": "診療所[しんりょうじょ]", "Bar Shirose · Game": "ゲームバー", "Halte bus": "バス停[てい]", "Akademi": "学院[がくいん]",
+  "Toko Baju": "服屋[ふくや]", "Salon": "美容院[びよういん]", "Perpustakaan": "図書館[としょかん]", "Kuil Hafalan": "お寺[てら]", "Juku · Ujian": "塾[じゅく]", "Kafe Cerita": "喫茶店[きっさてん]",
+  "Sudou Kouen": "須藤公園[すどうこうえん]", "Ke Pasar Shirose": "市場[いちば]", "Sendagi": "千駄木[せんだぎ]", "Pasar": "市場[いちば]", "Rumah Pak Haryo": "ハルヨさんの家[いえ]", "Onsen (Santai)": "温泉[おんせん]",
+  "Toko Buku": "本屋[ほんや]", "Toko Serba Ada": "雑貨屋[ざっかや]", "Kedai Ramen": "ラーメン屋[や]", "Kolam mancing · Misi": "釣[つ]り堀[ぼり]", "Gerbang Oni · Arena Bos": "鬼[おに]の門[もん]",
+  // rumah
+  "Rumah kamu": "あなたの部屋[へや]", "Papan info": "掲示板[けいじばん]", "Tempat ngerokok": "喫煙所[きつえんじょ]", "Mesin minuman": "自動販売機[じどうはんばいき]",
+  "Meja belajar": "机[つくえ]", "Lemari · Ganti baju": "クローゼット", "TV & konsol game": "テレビ", "Kasur": "ベッド", "Dapur": "台所[だいどころ]", "Buku jadwal": "予定帳[よていちょう]", "Olahraga": "運動[うんどう]",
+  "Foto-foto Jepang": "写真[しゃしん]", "Akuarium": "水槽[すいそう]",
+  // toko, klinik, kafe
+  "Kasir · Shop": "レジ", "Minuman": "飲[の]み物[もの]", "Onigiri & bento": "おにぎりの棚[たな]", "Camilan": "お菓子[かし]の棚[たな]", "Mi cup": "カップ麺[めん]", "Es krim": "アイス", "Majalah": "雑誌[ざっし]", "Kopi & ATM": "コーヒー・ATM",
+  "Misi harian": "受付[うけつけ]", "Ranjang periksa": "診察室[しんさつしつ]", "Lemari obat": "薬[くすり]の棚[たな]", "Periksa mata": "視力検査[しりょくけんさ]", "Ruang tunggu": "待合室[まちあいしつ]",
+  "Cerita & Berita": "お話[はなし]とニュース", "Rak buku": "本棚[ほんだな]", "Meja tamu": "お客様席[きゃくさませき]", "Meja jendela": "窓側[まどがわ]の席[せき]",
+  // ueno, sudou, sekolah
+  "Balai Benten": "弁天堂[べんてんどう]", "Sewa perahu": "貸[か]しボート", "Teratai": "蓮[はす]", "Patung samurai": "銅像[どうぞう]", "Warung dango": "お団子屋[だんごや]", "Wisata Jepang": "観光案内[かんこうあんない]",
+  "Kuil Benten": "弁財天[べんざいてん]", "Tangga": "階段[かいだん]", "Atas air terjun": "滝[たき]", "Gubuk kuil": "お堂[どう]", "Tanjakan": "坂道[さかみち]", "Taman bermain": "遊[あそ]び場[ば]", "Tepi kolam": "池[いけ]",
+  "Sekolah Shirose": "学校[がっこう]", "Gedung 8": "八号館[はちごうかん]", "Kantin": "学食[がくしょく]", "Patung pendiri": "銅像[どうぞう]", "Loket · Daftar JLPT": "受付[うけつけ]・JLPT",
+  "Ruang N5": "N5の教室[きょうしつ]", "Ruang N4": "N4の教室[きょうしつ]", "Ruang N3": "N3の教室[きょうしつ]", "Ruang N2": "N2の教室[きょうしつ]", "Ruang N1": "N1の教室[きょうしつ]",
+  "Ruang JFT": "JFTの教室[きょうしつ]", "Ruang Kaiwa": "会話[かいわ]の教室[きょうしつ]", "Ruang Mensetsu": "面接[めんせつ]の部屋[へや]", "Ruang Hiragana・Katakana": "ひらがな・カタカナ",
+  // fitur di ruangan lama
+  "Shop & lemari": "お店[みせ]", "Shop": "お店[みせ]", "Shiken (Ujian)": "試験[しけん]", "Choukai (Listening)": "聴解[ちょうかい]", "Rangkuman": "まとめ", "Seputar Jepang": "日本[にほん]のこと", "Ubah penampilan": "ヘアカット",
+  "Materi": "教材[きょうざい]", "Silabus": "学習計画[がくしゅうけいかく]", "Kaiwa": "会話[かいわ]", "Ruang Game": "ゲーム", "Hafalan": "暗記[あんき]", "Kalender": "カレンダー",
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/** bagian Indonesia dari label: tanpa ikon di depan dan tanpa tulisan Jepang di belakang */
+export const labelId = (l) => String(l ?? "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s+[\u3040-\u30ff\u4e00-\u9fff々]+$/u, "");
+/** HTML papan nama: tulisan Jepang + furigana, dengan arti Indonesia kecil di bawahnya */
+export function papanNama(label) {
+  const id = labelId(label), jp = id.startsWith("Masuk lobi ") ? "受付[うけつけ]" : JP[id];
+  if (!jp) return `<b>${esc(id)}</b>`;
+  return `<b lang="ja">${esc(jp).replace(/([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu, "<ruby>$1<rt>$2</rt></ruby>")}</b><i>${esc(id)}</i>`;
+}
+export { JP };

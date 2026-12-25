@@ -4,6 +4,7 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
+import { papanNama } from "./dunia-label.js?v=20261225d";
 import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261223c";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
@@ -73,11 +74,11 @@ const ANAK = {
   aviation: [["🛫 Ground Handling", "aviation-gh"], ["🔧 Aircraft Maintenance", "aviation-am"]],
   "food-service": [["🇮🇩 Bahasa Indonesia", "food-service"], ["🇯🇵 Bahasa Jepang", "food-service-jp"]],
 };
-const pulau = (id, nama, ssw, lobi, lx = 50) => ({
-  bg: "pulau-" + id, ratio: "1344/756", luas: 1500, nama, spawn: [50, 90], induk: "pelabuhan",
+const pulau = (id, nama, ssw) => ({
+  bg: "sendagi/pulau-" + id, ratio: "1344/756", luas: 1500, nama, spawn: [50, 90], induk: "pelabuhan",
   titik: [
     { x: 50, y: 96, aksi: "keluar", label: "Ke pelabuhan" },
-    { x: lx, y: lobi, ...(ANAK[ssw] ? { aksi: "pilih", ssw } : { aksi: "route", route: "ssw-peta/" + ssw }), label: "Masuk lobi " + nama.replace("Pulau ", "") },
+    { x: 50, y: 47, ...(ANAK[ssw] ? { aksi: "pilih", ssw } : { aksi: "route", route: "ssw-peta/" + ssw }), label: "Masuk lobi " + nama.replace("Pulau ", "") },
   ],
 });
 const K = (id) => KAPAL.find(k => k.pulau === "pulau-" + id);
@@ -88,6 +89,7 @@ const kelas = (id, nama, spawn, x, y, ex, ey, menu) => ({
   titik: [{ x: ex, y: ey, aksi: "keluar", label: "Ke aula" }, { x, y, aksi: "kelas", label: nama, menu }],
 });
 /* pilihan game di TV kamar: id sama dengan GAMES di game-center.js */
+const BOS = [["slime", "Raja Slime · N5", "スライム王", 28, 50], ["golem", "Golem Lumut · N4", "ゴーレム", 72, 50], ["oni", "Oni Merah · N3", "赤鬼", 50, 45], ["tengu", "Tengu · N2", "天狗", 31, 75], ["ryu", "Naga Biru · N1", "龍", 69, 75], ["samurai", "Samurai Bayangan · N1", "影武者", 50, 70]];   // id = LAWAN di duel.js
 const GAME = [...[["rain", "🌧️ Rain · hujan kata"], ["shiri", "🔗 Shiritori"], ["kilat", "⚡ Speed Round"], ["kartu", "🃏 Memory Match"], ["susun", "🧩 Susun Kalimat"], ["lawan", "↔️ Lawan Kata"], ["sinonim", "🤝 Persamaan Kata"], ["dengar", "🎧 Dengar"], ["partikel", "は Partikel"], ["trans", "⇄ Transitif ⇔ Intransitif"], ["baca", "📖 Tebak Bacaan"], ["ulang", "🔁 Ulangi yang Salah"]].map(([id, label]) => ({ label, route: "game/" + id })), { label: "⚔️ Duel", route: "duel" }];
 /* pintu ruang di aula: papan namanya sudah tergambar di dinding, jadi tidak diberi papan lagi (polos) */
 const PINTU_AULA = [["n5", 21.8, 36, "Ruang N5"], ["n4", 35.9, 36, "Ruang N4"], ["n3", 50, 36, "Ruang N3"], ["n2", 64.1, 36, "Ruang N2"], ["n1", 78.2, 36, "Ruang N1"], ["kana", 16.5, 45, "Ruang Hiragana・Katakana"], ["kaiwa", 10.5, 72, "Ruang Kaiwa"], ["jft", 84, 45, "Ruang JFT"], ["mensetsu", 88.5, 66, "Ruang Mensetsu"]]
@@ -140,26 +142,26 @@ export const SCENES = {
         : { x: k.x, y: k.y, aksi: "route", route: "ssw-peta/" + k.ssw, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }),
     ],
   },
-  "pulau-restoran": pulau("restoran", "Pulau Restoran", K("restoran").ssw, 52),
-  "pulau-kaigo": pulau("kaigo", "Pulau Perawatan (Kaigo)", K("kaigo").ssw, 45),
-  "pulau-kereta": pulau("kereta", "Pulau Kereta", K("kereta").ssw, 46),
-  "pulau-konstruksi": pulau("konstruksi", "Pulau Konstruksi", K("konstruksi").ssw, 42),
-  "pulau-perikanan": pulau("perikanan", "Pulau Perikanan", K("perikanan").ssw, 48),
-  "pulau-pertanian": pulau("pertanian", "Pulau Pertanian", K("pertanian").ssw, 37),
-  "pulau-kebersihan": pulau("kebersihan", "Pulau Kebersihan Gedung", K("kebersihan").ssw, 50),
-  "pulau-makanan": pulau("makanan", "Pulau Manufaktur Makanan", K("makanan").ssw, 53),
-  "pulau-akomodasi": pulau("akomodasi", "Pulau Akomodasi", K("akomodasi").ssw, 47),
-  "pulau-peternakan": pulau("peternakan", "Pulau Peternakan", K("peternakan").ssw, 47),
-  "pulau-mobil": pulau("mobil", "Pulau Perawatan Mobil", K("mobil").ssw, 49),
-  "pulau-industri": pulau("industri", "Pulau Manufaktur Industri", K("industri").ssw, 54),
-  "pulau-kayu": pulau("kayu", "Pulau Industri Kayu", K("kayu").ssw, 50),
-  "pulau-angkutan": pulau("angkutan", "Pulau Transportasi Mobil", K("angkutan").ssw, 47),
-  "pulau-hutan": pulau("hutan", "Pulau Kehutanan", K("hutan").ssw, 52),
-  "pulau-perkapalan": pulau("perkapalan", "Pulau Perkapalan", K("perkapalan").ssw, 56, 45),
-  "pulau-logistik": pulau("logistik", "Pulau Logistik", K("logistik").ssw, 57),
-  "pulau-daurulang": pulau("daurulang", "Pulau Daur Ulang", K("daurulang").ssw, 50),
-  "pulau-penerbangan": pulau("penerbangan", "Pulau Penerbangan", K("penerbangan").ssw, 62, 47),
-  "pulau-linen": pulau("linen", "Pulau Linen", K("linen").ssw, 48),
+  "pulau-restoran": pulau("restoran", "Pulau Restoran", K("restoran").ssw),
+  "pulau-kaigo": pulau("kaigo", "Pulau Perawatan (Kaigo)", K("kaigo").ssw),
+  "pulau-kereta": pulau("kereta", "Pulau Kereta", K("kereta").ssw),
+  "pulau-konstruksi": pulau("konstruksi", "Pulau Konstruksi", K("konstruksi").ssw),
+  "pulau-perikanan": pulau("perikanan", "Pulau Perikanan", K("perikanan").ssw),
+  "pulau-pertanian": pulau("pertanian", "Pulau Pertanian", K("pertanian").ssw),
+  "pulau-kebersihan": pulau("kebersihan", "Pulau Kebersihan Gedung", K("kebersihan").ssw),
+  "pulau-makanan": pulau("makanan", "Pulau Manufaktur Makanan", K("makanan").ssw),
+  "pulau-akomodasi": pulau("akomodasi", "Pulau Akomodasi", K("akomodasi").ssw),
+  "pulau-peternakan": pulau("peternakan", "Pulau Peternakan", K("peternakan").ssw),
+  "pulau-mobil": pulau("mobil", "Pulau Perawatan Mobil", K("mobil").ssw),
+  "pulau-industri": pulau("industri", "Pulau Manufaktur Industri", K("industri").ssw),
+  "pulau-kayu": pulau("kayu", "Pulau Industri Kayu", K("kayu").ssw),
+  "pulau-angkutan": pulau("angkutan", "Pulau Transportasi Mobil", K("angkutan").ssw),
+  "pulau-hutan": pulau("hutan", "Pulau Kehutanan", K("hutan").ssw),
+  "pulau-perkapalan": pulau("perkapalan", "Pulau Perkapalan", K("perkapalan").ssw),
+  "pulau-logistik": pulau("logistik", "Pulau Logistik", K("logistik").ssw),
+  "pulau-daurulang": pulau("daurulang", "Pulau Daur Ulang", K("daurulang").ssw),
+  "pulau-penerbangan": pulau("penerbangan", "Pulau Penerbangan", K("penerbangan").ssw),
+  "pulau-linen": pulau("linen", "Pulau Linen", K("linen").ssw),
   ramen: dalam("ramen", "Kedai Ramen", "gen", null, "desa"),
   /* rumah pemain: halaman asrama (ada pojok merokok) -> kamar */
   halaman: {
@@ -178,7 +180,7 @@ export const SCENES = {
       { x: 50.0, y: 86.1, aksi: "keluar", label: "Ke halaman" },
       { x: 39.0, y: 38.4, kecil: 1, aksi: "kelas", label: "Meja belajar", menu: [{ label: "🧠 Hafalan", route: "hafalan" }, { label: "📘 Materi", route: "materi" }, { label: "📝 Ujian", route: "ujian" }] },
       { x: 23.5, y: 60.1, kecil: 1, aksi: "route", route: "wardrobe", label: "Lemari · Ganti baju" },
-      { x: 58.2, y: 30.8, kecil: 1, aksi: "kelas", label: "TV & konsol game", tanya: "Mau nyalakan yang mana?", menu: [{ label: "👑 Dunia King SSW (berlayar ke pelajaran SSW)", ke: "pelabuhan" }, { label: "🎮 Main game", menu: GAME }] },
+      { x: 58.2, y: 30.8, kecil: 1, aksi: "kelas", label: "TV & konsol game", tv: 1, tanya: "Pilih saluran:", menu: [{ label: "👑 Dunia King SSW (berlayar ke pelajaran SSW)", ke: "pelabuhan" }, { label: "👹 Lawan monster & bos", ke: "arena" }, { label: "🎮 Game lain", menu: GAME }] },
       { x: 21.8, y: 45.9, aksi: "tidur", label: "Kasur", tombol: "🛏️ Tidur" },
       { x: 72.0, y: 33.7, aksi: "masak", label: "Dapur", tombol: "🍳 Masak" },
       { x: 51.4, y: 67.3, kecil: 1, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
@@ -278,10 +280,10 @@ export const SCENES = {
   "kelas-mensetsu": kelas("mensetsu", "Ruang Mensetsu", [50, 92], 51, 67, 50, 97, [{ label: "🤝 Latihan Mensetsu (wawancara)", route: "mensetsu" }]),
   "kelas-kana": kelas("kana", "Ruang Hiragana・Katakana", [50, 92], 68, 53, 50, 97, [{ label: "あ Pusat Kana", route: "kana" }, { label: "📋 Tabel", route: "kana-tabel" }, { label: "✍️ Tulis", route: "kana-tulis" }, { label: "🧠 Hafalan", route: "kana-hafalan" }, { label: "📝 Tes", route: "kana-tes" }]),
   arena: {
-    bg: "arena-bos", ratio: "16/9", luas: 1300, nama: "Arena Bos", spawn: [50, 90], induk: "desa",
+    bg: "sendagi/arena", ratio: "1344/756", luas: 1500, dekat: 1, nama: "Arena Bos", spawn: [50, 88], induk: "kamar",
     titik: [
-      { x: 50, y: 97, aksi: "keluar", label: "Kembali ke desa" },
-      { x: 50, y: 36, aksi: "route", route: "duel", label: "Tantang bos" },
+      { x: 50, y: 97, aksi: "keluar", label: "Keluar dari arena" },
+      ...BOS.map(([id, label, jp, x, y]) => ({ x, y, aksi: "route", route: "duel", lawan: id, bos: id, jp, label, tombol: "⚔️ Lawan " + label })),
     ],
   },
 };
@@ -306,20 +308,14 @@ export async function renderDunia() {
   return `<div class="dn-wrap" id="dn-root"><div class="dn-msg">Memuat…</div></div>`;
 }
 
-const SEGEL = [[/sekolah|aula/i, "校"], [/istana/i, "城"], [/senjata|dojo|shiken/i, "試"], [/perpustakaan/i, "本"], [/baju|kimono/i, "服"], [/salon/i, "髪"], [/buku/i, "本"], [/akademi/i, "学"], [/permainan|game/i, "遊"], [/kuil/i, "社"], [/pelabuhan/i, "港"], [/desa/i, "村"], [/house|rumah kamu/i, "寮"], [/mart/i, "店"], [/klinik/i, "医"], [/bar /i, "酒"], [/halte/i, "駅"], [/juku/i, "塾"], [/kafe/i, "茶"], [/sendagi/i, "都"], [/rumah/i, "家"], [/onsen/i, "湯"], [/serba/i, "店"], [/ramen/i, "麺"], [/pasar/i, "市"], [/kolam|mancing/i, "釣"], [/arena|bos/i, "闘"]];
-const segel = (l) => (SEGEL.find(([r]) => r.test(l)) || [0, "店"])[1];
-/* Penanda di peta: kapal = koin bidang; pintu keluar = label kecil; sisanya = spanduk besar berbingkai kerajaan + keterangan. */
+/* Penanda di peta: kapal = koin bidang; sisanya = papan nama Jepang berfurigana di atas bendanya + kotak kuning di lantai tempat berdiri. */
 function penanda(t) {
-  const pos = `left:${t.x}%;top:${t.y}%`;
+  const pos = `left:${t.x}%;top:${t.y}%`, kotak = `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
   if (t.ikon) return `<span class="dn-koin" data-s="${esc(t.slug)}" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
-  if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
-  if (t.kecil) return `<span class="dn-lb" style="${pos}">${esc(t.label)}</span>`;   // di kamar: label kecil di lantai, tidak menutupi perabot
+  if (t.bos) return `<img class="dn-npc dn-bos" src="${IMG("bos-" + t.bos)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y - 5}%;z-index:${Math.round(t.y * 10 - 50)}">${kotak}<span class="dn-lb dn-lb-npc" style="${pos}"><b lang="ja">${esc(t.jp)}</b><i>${esc(t.label)}</i></span>`;
+  if (t.aksi === "keluar") return `${kotak}<span class="dn-lb dn-lb-pintu" style="${pos}">${papanNama(t.label)}</span>`;
   if (t.aksi === "npc" || t.polos) return "";
-  if (/^(info|olahraga|tidur|masak)$/.test(t.aksi)) return `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
-  if (t.aksi === "kelas") return `<span class="dn-ban dn-ban-d" style="left:${t.x}%;top:calc(${t.y}% - 12%)"><strong>${esc(t.label)}</strong></span>`;   // ruang kelas sekolah: spanduk kecil di atas titik guru
-  if (t.aksi !== "fitur") return `<span class="dn-pl" style="${pos}"><b>${segel(t.label)}</b><span>${esc(String(t.label).replace(/^[^\p{L}\p{N}]+/u, ""))}</span></span>`;   // papan nama bergaya Jepang: segel kanji + bingkai emas-merah
-  if (t.dalam) return `<span class="dn-ban dn-ban-d" style="left:${t.x}%;top:calc(${t.y}% - ${t.npc ? 30 : 12}%)"><strong>${esc(t.label)}</strong></span>`;   // di ruangan: spanduk kecil di atas kepala NPC, tidak menutupi
-  return `<span class="dn-ban" style="${pos}"><strong>${esc(t.label)}</strong>${t.desk ? `<em>${esc(t.desk)}</em>` : ""}</span>`;
+  return `${kotak}<span class="dn-lb${t.npc ? " dn-lb-npc" : ""}" style="${pos}">${papanNama(t.label)}</span>`;
 }
 
 const GAYA_JALAN = () => { try { return gayaJalan(senjataFx(karSaya().equipped?.item_tangan)); } catch (e) { return "k-kosong"; } };
@@ -336,7 +332,7 @@ function masukScene(id, dariId) {
     const q = { x: spawn[0] + Math.cos(a * Math.PI / 180) * r, y: spawn[1] + Math.sin(a * Math.PI / 180) * r * .8 };
     if (q.x > 3 && q.x < 97 && q.y > 4 && q.y < 96 && !terhalang(id, q.x, q.y) && nyambung(q)) { p = q; break outer; }
   }
-  W.dialog = null; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
+  W.dialog = null; W.dari = dariId; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   W.warga = [...(sc.warga || [])].sort(() => Math.random() - .5).slice(0, sc.jumlah || 19).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 }));
   const bg = bgScene(sc), cuaca = sc.varian === "musim" ? suasana().split("-")[0] : "";
   el.innerHTML = `<div class="dn-view" id="dn-view" style="--bgimg:url('${new URL(IMG(bg), location.href).href}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${sc.dekat ? " data-dekat=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="background-image:url(${IMG(bg)})">
@@ -359,8 +355,8 @@ function masukScene(id, dariId) {
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
   // karakter 3D menyusul di belakang layar: siswa dulu, lalu warga satu per satu; gambar 2D tampil sampai siap
   import("./sprite-3d.js?v=20261225b").then(m => {
-    m.pasang3D(document.getElementById("dn-me"), karSaya()).then(() => DN.kepingProfil());
-    st.querySelectorAll(".dn-ni").forEach(e => { const k = lawanNpc(e.dataset.n)?.kar; if (k) m.pasang3D(e, k, .3); });
+    m.pasang3D(document.getElementById("dn-me"), karSaya(), .62).then(() => DN.kepingProfil());
+    st.querySelectorAll(".dn-ni").forEach(e => { const k = lawanNpc(e.dataset.n)?.kar; if (k) m.pasang3D(e, k, sc.luas ? .3 : .5); });
   }).catch(() => {});
   /* pelabuhan: bidang yang belum dibuka guru untuk akunmu diberi gembok (aturan akses sama dengan halaman SSW) */
   if (id === "pelabuhan") import("./ssw-core.js?v=20261223c").then(async m => {
@@ -488,7 +484,7 @@ function aksi(t) {
 function jalankan(t) {
   if (t.aksi === "masuk" || t.aksi === "keluar") window.__duniaScene = null;
   if (t.aksi === "masuk") masukScene(t.ke, W.scene);
-  else if (t.aksi === "keluar") masukScene(SCENES[W.scene].induk || "kerajaan", W.scene);
+  else if (t.aksi === "keluar") masukScene(W.scene === "arena" && W.dari === "desa" ? "desa" : SCENES[W.scene].induk || "kerajaan", W.scene);   // arena bisa dimasuki dari TV atau dari Pasar
   else if (t.aksi === "pilih") DN.pilih(t.ssw);
   else if (t.aksi === "kelas") DN.kelas(t);
   else if (t.aksi === "info") DN.info(t);
@@ -496,6 +492,7 @@ function jalankan(t) {
   else if (t.aksi === "route" || t.aksi === "fitur") {
     const jft = String(S().level || "").startsWith("ir");   // level JFT punya menu belajar sendiri
     const rute = jft ? ({ materi: "jft-belajar", hafalan: "jft-belajar", ujian: "jft-ujian", choukai: "jft-ujian", rangkuman: "jft-rangkuman", sylabus: "jft-belajar" }[t.route] || t.route) : t.route;
+    if (t.lawan) window.__duelLawan = t.lawan;
     window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = rute.split("/")[0];   // halaman tujuan tahu harus kembali ke sini (dan ke scene mana)
     stop(); window.route && window.route(rute);
   }
@@ -596,8 +593,8 @@ const DN = window.DN = {
     W.kelasT = t;
     if (t.menu.length === 1) { DN.buka(0); return; }
     W.dialog = "kelas"; document.getElementById("dn-dlg")?.remove();
-    const kunci = (m) => m.level && window.canAccessLevel && !window.canAccessLevel(m.level);
-    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${esc(t.label)}</b><p>${esc(t.tanya || (W.scene.startsWith("kelas-") ? "Mau belajar apa di sini?" : "Mau buka yang mana?"))}</p>
+    const tv = t.tv ? " dn-tv" : "", kunci = (m) => m.level && window.canAccessLevel && !window.canAccessLevel(m.level);
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg${tv}" id="dn-dlg"><b>${esc(t.label)}</b><p>${esc(t.tanya || (W.scene.startsWith("kelas-") ? "Mau belajar apa di sini?" : "Mau buka yang mana?"))}</p>
       ${t.menu.map((m, i) => `<button class="btn" style="display:block;width:100%;margin:6px 0" onclick="DN.buka(${i})">${kunci(m) ? "🔒 " : ""}${esc(m.label)}</button>`).join("")}
       <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
   },
@@ -635,7 +632,7 @@ const DN = window.DN = {
   buka(i) {
     const m = W && W.kelasT && W.kelasT.menu[i]; if (!m) return;
     if (m.level && window.canAccessLevel && !window.canAccessLevel(m.level)) { (window.toast || alert)("🔒 Level " + m.level.toUpperCase() + " dikunci guru"); return; }
-    if (m.menu) { DN.kelas({ label: m.label, tanya: "Pilih game-nya:", menu: m.menu }); return; }
+    if (m.menu) { DN.kelas({ label: m.label, tanya: "Pilih game-nya:", menu: m.menu, tv: W.kelasT.tv }); return; }
     DN.tutupDlg();
     if (m.ke) { window.__duniaScene = null; masukScene(m.ke, W.scene); return; }
     if (m.bayar) { DN.bayar(m.bayar); return; }
