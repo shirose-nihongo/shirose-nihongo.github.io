@@ -100,7 +100,7 @@ def selimut_salju():
     """bidang yang menghadap ke atas tertutup salju; bahan menyala dan tekstur tanah dilewati"""
     for m in _mats.values():
         b = m.node_tree.nodes.get("Principled BSDF")
-        if not b or m.name in ("tanah", "air", "langit") or b.inputs["Emission Strength"].default_value > 0:
+        if not b or m.name in ("tanah", "air", "langit", "basah") or b.inputs["Emission Strength"].default_value > 0:
             continue
         nt, warna = m.node_tree, b.inputs["Base Color"]
         baru = lambda jenis: nt.nodes.new("ShaderNode" + jenis)
@@ -444,7 +444,7 @@ class Tanah:
 
         rumput = mix(mix(C("#5e8f3a") * np.ones((RH, RW, 3)), C("#8db552"), np.clip(n1 * 1.5 - .25, 0, 1)), C("#4d7d36"), np.clip((n2 - .6) * 2.4, 0, .6))
         jenis = {
-            "rumput": lambda: mix(C("#b9853f") * np.ones((RH, RW, 3)), C("#8f6a35"), n2) if MUSIM == "gugur" else rumput,
+            "rumput": lambda: mix(C("#b9853f") * np.ones((RH, RW, 3)), C("#8f6a35"), n2) if MUSIM == "gugur" else mix(C("#9aa268") * np.ones((RH, RW, 3)), C("#7d8350"), n2) if SALJU else rumput,
             "tanah": lambda: mix(C("#d9b57c") * np.ones((RH, RW, 3)), C("#b98d57"), np.clip(n2 * 1.3 - .3 + (n3 - .5) * .35, 0, 1)),
             "tepi": lambda: mix(C("#8d6a45") * np.ones((RH, RW, 3)), C("#6b4c33"), n2),
             "kerikil": lambda: mix(C("#f1eadb") * np.ones((RH, RW, 3)), C("#cfc5b2"), np.clip(.5 + .5 * np.sin(wy * 5.2 + 1.5 * n2), 0, 1) * .55 + n3 * .25),

@@ -275,7 +275,8 @@ body.dn-aktif{overflow:hidden}
 @keyframes dn-asap{12%{opacity:.85}to{transform:translate(26px,-74px) scale(3.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.dn-ttk,.dn-asap i{animation:none}.dn-asap i{opacity:.5}}
 
-/* olahraga di kamar */
+/* olahraga di kamar: kotak di atas supaya gerakannya kelihatan */
+.dn-dlg.dn-atas{top:76px;bottom:auto}
 .dn-me.or-push .dn-av{animation:dn-push 1.2s ease-in-out infinite!important}
 .dn-me.or-squat .dn-av{animation:dn-squat 1.2s ease-in-out infinite!important}
 .dn-me.or-lompat .dn-av{animation:dn-lompat 1.2s ease-out infinite!important}

@@ -42,6 +42,7 @@ def bahan_ruang():
     bahan("kopi", "#5a3522", .5, .1)
     bahan("airjernih", "#6cc4dc", .03, .1, .5)
     bahan("kerikilaku", "#d9c39a", .9, .3, 3)
+    bahan("basah", "#8d979c", .02, .04)
     bahan("strip", "#fff4de", .6, 0, nyala=1.5)
     bahan("dingin", "#dff3ff", .6, 0, nyala=.9)
     bahan("garisdinding", "#e6cfa8", .85, .06)
@@ -466,13 +467,13 @@ def konbini():
     g = rakit.G(50, 50, 0, K, "lantai")
     g.kotak("hijautoko", 0, -21.6, 0, 9, 3.8, .1), g.tulis("いらっしゃいませ", 0, -21.6, .12, 1, "nasi", 0)
     for x, y, r in ((-3.4, -17.6, 1.1), (-1.6, -18.2, .6)):   # tetesan air dari payung, memantulkan lampu
-        g.tiang("airjernih", x, y, 0, r, .04, n=18)
+        g.tiang("basah", x, y, 0, r, .04, n=18)
     for i in range(3):   # jejak antre kasir
         g.kotak("kuningcat", 15.4, -1.6 - i * 2.6, 0, 1.8, .3, .04)
     g.selesai()
     for x in (-22, 0, 22):
         for y in (-14, 6):
-            cahaya(x, y, 11, 2600, (1, .93, .84))
+            cahaya(x, y, 11, 8200, (1, .9, .76))
 
 
 # ---------------------------------------------------------------- halaman SHIROSE HOUSE
@@ -481,7 +482,7 @@ def halaman():
     t = Tanah("trotoar")
     t.poli("rumput", [(-2, -2), (102, -2), (102, 46), (-2, 46)]), t.poli("rumput", [(-2, 46), (30, 46), (26, 64), (-2, 64)]), t.poli("rumput", [(70, 46), (102, 46), (102, 58), (74, 58)])
     t.poli("ubin", [(43, 44), (57, 44), (57, 100), (43, 100)])
-    t.elips("air", 28.6, 58, 4.6, 4.2), t.elips("air", 71, 89.5, 1.5, .8), t.elips("air", 47, 71, 1.3, .6), t.elips("air", 53.6, 84, 1.6, .8)
+    t.elips("air", 28.6, 58, 4.6, 4.2)
     t.poli("beton", [(65, 62), (97, 62), (97, 84), (65, 84)])
     t.poli("aspal", [(-2, 95), (102, 95), (102, 102), (-2, 102)])
     t.poli("kuning", [(65, 83), (97, 83), (97, 84.2), (65, 84.2)])
@@ -498,6 +499,11 @@ def halaman():
         b.pohon(x, y, kota.pohon_musim(m), 1.25 if x != 22 else .95)
     for a in np.linspace(0, 2 * math.pi, 13)[:-1]:
         b.batu(28.6 + math.cos(a) * 5.4, 58 + math.sin(a) * 5, .5)
+    g = rakit.G(50, 50, kelas="lantai")   # genangan sisa hujan / salju cair, memantulkan langit dan lampu
+    for x, y, r in ((71, 89.5, 2.6), (47, 71, 2.2), (53.6, 84, 2.8), (39, 86, 1.8), (62, 61, 2)):
+        X, Y = rakit.dunia(x, y)
+        g.mesh("basah", [(X + math.cos(a) * r * (1 + .22 * math.sin(3 * a + x)), Y + math.sin(a) * r * .8 * (1 + .2 * math.cos(2 * a + y)), .05) for a in np.linspace(0, 2 * math.pi, 41)[:-1]], [tuple(range(40))])
+    g.selesai()
     g = rakit.G(28.6, 58, kelas="hias")
     for x, y, m in ((-3, 1, "jingga"), (1, -1.6, "nasi"), (3.4, 1.4, "tomat"), (-1, 3, "jingga")):
         g.gumpal(m, x, y, -.7, .8, .3, 0, 7)

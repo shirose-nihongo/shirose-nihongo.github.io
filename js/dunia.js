@@ -171,14 +171,14 @@ export const SCENES = {
     bg: "sendagi/kamar", varian: "jam", ratio: "1344/756", nama: "Kamar kamu", spawn: [50, 81], induk: "halaman",
     titik: [
       { x: 50.0, y: 86.1, aksi: "keluar", label: "Ke halaman" },
-      { x: 39.0, y: 38.4, aksi: "kelas", label: "Meja belajar", menu: [{ label: "🧠 Hafalan", route: "hafalan" }, { label: "📘 Materi", route: "materi" }, { label: "📝 Ujian", route: "ujian" }] },
-      { x: 23.5, y: 60.1, aksi: "route", route: "wardrobe", label: "Lemari · Ganti baju" },
-      { x: 58.2, y: 30.8, aksi: "kelas", label: "TV & konsol game", menu: [{ label: "🎮 Main game", route: "game" }, { label: "⚔️ Duel", route: "duel" }, { label: "📺 Cerita & Berita", route: "cerita" }] },
+      { x: 39.0, y: 38.4, kecil: 1, aksi: "kelas", label: "Meja belajar", menu: [{ label: "🧠 Hafalan", route: "hafalan" }, { label: "📘 Materi", route: "materi" }, { label: "📝 Ujian", route: "ujian" }] },
+      { x: 23.5, y: 60.1, kecil: 1, aksi: "route", route: "wardrobe", label: "Lemari · Ganti baju" },
+      { x: 58.2, y: 30.8, kecil: 1, aksi: "kelas", label: "TV & konsol game", menu: [{ label: "🎮 Main game", route: "game" }, { label: "⚔️ Duel", route: "duel" }, { label: "📺 Cerita & Berita", route: "cerita" }] },
       { x: 21.8, y: 45.9, aksi: "info", label: "Kasur ベッド", kata: [["もう寝ます。おやすみなさい。", "Mō nemasu. Oyasuminasai.", "Saya tidur dulu. Selamat malam."], ["朝六時に起きました。", "Asa roku-ji ni okimashita.", "Saya bangun jam enam pagi."]] },
       { x: 72.0, y: 33.7, aksi: "info", label: "Dapur 台所", kata: [["晩ご飯を作っています。", "Bangohan o tsukutte imasu.", "Saya sedang memasak makan malam."], ["冷蔵庫に卵があります。", "Reizōko ni tamago ga arimasu.", "Ada telur di kulkas."]] },
-      { x: 51.4, y: 67.3, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
+      { x: 51.4, y: 67.3, kecil: 1, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
       { x: 31.4, y: 71.2, aksi: "olahraga", label: "Olahraga", tombol: "💪 Olahraga" },
-      { x: 81.6, y: 70.7, aksi: "kelas", label: "Foto-foto Jepang", menu: [{ label: "🗾 Seputar Jepang", route: "lainnya" }, { label: "🎌 Budaya Jepang", route: "budaya" }, { label: "🗺️ Wisata Jepang", route: "peta" }, { label: "💴 Info gaji & nenkin", route: "info-jepang" }] },
+      { x: 81.6, y: 70.7, kecil: 1, aksi: "kelas", label: "Foto-foto Jepang", menu: [{ label: "🗾 Seputar Jepang", route: "lainnya" }, { label: "🎌 Budaya Jepang", route: "budaya" }, { label: "🗺️ Wisata Jepang", route: "peta" }, { label: "💴 Info gaji & nenkin", route: "info-jepang" }] },
       { x: 74.8, y: 83.0, aksi: "info", label: "Akuarium 水槽", kata: [["魚に餌をやります。", "Sakana ni esa o yarimasu.", "Saya memberi makan ikan."], ["水がきれいですね。", "Mizu ga kirei desu ne.", "Airnya jernih, ya."]] },
     ],
   },
@@ -254,7 +254,7 @@ const segel = (l) => (SEGEL.find(([r]) => r.test(l)) || [0, "店"])[1];
 function penanda(t) {
   const pos = `left:${t.x}%;top:${t.y}%`;
   if (t.ikon) return `<span class="dn-koin" data-s="${esc(t.slug)}" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
-  if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
+  if (t.aksi === "keluar" || t.kecil) return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
   if (t.aksi === "npc" || t.polos) return "";
   if (t.aksi === "info" || t.aksi === "olahraga") return `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
   if (t.aksi === "kelas") return `<span class="dn-ban dn-ban-d" style="left:${t.x}%;top:calc(${t.y}% - 12%)"><strong>${esc(t.label)}</strong></span>`;   // ruang kelas sekolah: spanduk kecil di atas titik guru
@@ -547,7 +547,7 @@ const DN = window.DN = {
   olahraga() {
     const el = root(); if (!el) return;
     W.dialog = "olahraga"; document.getElementById("dn-dlg")?.remove();
-    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>Olahraga 運動</b><p id="dn-or">Pilih gerakan, lalu ikut berhitung dalam bahasa Jepang.</p>
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-atas" id="dn-dlg"><b>Olahraga 運動</b><p id="dn-or">Pilih gerakan, lalu ikut berhitung dalam bahasa Jepang.</p>
       ${GERAK.map(([k, n]) => `<button class="btn" onclick="DN.gerak('${k}')">${n}</button>`).join(" ")} <button class="btn ghost" onclick="DN.tutupDlg()">Selesai</button></div>`);
   },
   gerak(k) {
