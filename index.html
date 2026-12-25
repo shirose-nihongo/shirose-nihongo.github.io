@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261225b"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261225c"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -1704,7 +1704,7 @@ import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261225b";
+import * as FB from "./js/firebase-sync.js?v=20261225c";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -7493,7 +7493,7 @@ function hideOrphanBanner(){
 }
 function showOrphanBannerIfNeeded(){
   const status = FB.getLastSiswaDocStatus ? FB.getLastSiswaDocStatus() : null;
-  if (status === "ok" || status == null){ hideOrphanBanner(); return; }
+  if (status === "ok" || status == null || !(FB.userIsGuru && FB.userIsGuru())){ hideOrphanBanner(); return; }
   const b = _ensureOrphanBannerEl();
   const guruMode = FB.userIsGuru && FB.userIsGuru();
   // Guru email menang: untuk dia, orphan bisa diselesaikan dengan tombol reparasi.
@@ -7502,9 +7502,9 @@ function showOrphanBannerIfNeeded(){
       <div>
         <b style="color:#ff9b9b;">⚠️ Profil siswa tidak terbaca</b><br>
         <span style="color:#d9d9e0;">
-          Login berhasil, tapi Firestore ${status === "write_blocked" ? "menolak membuat profil siswa baru" : "menolak membaca profil siswa"}
-          — biasanya karena Firestore Rules belum ter-deploy sesuai <code>firestore.rules.example</code>.
-          ${guruMode ? "Deploy rules dulu di Firebase Console, lalu klik Coba Lagi." : "Hubungi guru untuk memperbaiki profil akunmu. Akunmu tidak perlu dihapus."}
+          ${status === "read_blocked" && FB.lastSiswaDocError?.code !== "permission-denied"
+            ? "Login berhasil, tapi data kamu belum terambil. Biasanya karena internet putus sebentar. Tekan Coba Lagi."
+            : `Login berhasil, tapi server ${status === "write_blocked" ? "menolak membuat profil siswa" : "menolak membaca profil siswa"}. ${guruMode ? "Publikasikan Firestore Rules di Firebase Console, lalu klik Coba Lagi." : "Hubungi guru. Akunmu tidak perlu dihapus."}`}
         </span>
       </div>
       <button onclick="hideOrphanBanner()" style="background:transparent; border:none; color:#aaa; font-size:20px; cursor:pointer; padding:0 6px;">×</button>
