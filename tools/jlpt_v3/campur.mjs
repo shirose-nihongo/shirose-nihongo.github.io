@@ -10,6 +10,25 @@ const idx = read('index.json');
 const kunci = q => q.pid ? `p:${q.pid}` : /^質問/.test(q.q) ? 'd:pasangan' : `q:${q.id}`;
 const kelompok = items => [...Map.groupBy(items, kunci).values()];
 
+// acak berbenih (nomor paket), supaya hasil bangun ulang tetap sama
+const acakan = benih => { let a = benih; return n => (a = (a * 48271 + 11) % 2147483647) % n; };
+const kocok = (arr, r) => { for (let i = arr.length - 1; i > 0; i--) { const j = r(i + 1); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+// pilihan choukai tidak diacak: urutannya ikut rekaman / gambar
+const acakPilihan = (q, r) => {
+  if (q.ck || !q.ex?.opsi) return q;
+  const urut = kocok(q.opts.map((_, i) => i), r); // urut[baru] = lama
+  const huruf = i => 'ABCD'[i];
+  const ans = urut.indexOf(q.ans);
+  return {
+    ...q, ans, opts: urut.map(i => q.opts[i]),
+    ex: {
+      ...q.ex,
+      jawaban: q.ex.jawaban.replace(/^[A-D]\./, `${huruf(ans)}.`),
+      opsi: urut.map((i, k) => q.ex.opsi[i].replace(/^[A-D]\./, `${huruf(k)}.`)),
+    },
+  };
+};
+
 for (const [lv, level] of Object.entries(idx.level)) {
   level.full = level.full.filter(m => !m.campuran);
   const asli = level.full.map(m => read(m.file));
@@ -21,8 +40,9 @@ for (const [lv, level] of Object.entries(idx.level)) {
     const passages = {};
     let urut = 0;
     const teks = new Set();
+    const r = acakan(no * 7919 + lv.charCodeAt(1));
     const sections = pola.sections.map((s, si) => {
-      const items = [];
+      const terpilih = [];
       kelompok(s.items).forEach((contoh, j) => {
         // calon: kelompok berukuran sama; utamakan posisi sama, lalu yang paling jarang dipakai
         const calon = [];
@@ -36,15 +56,18 @@ for (const [lv, level] of Object.entries(idx.level)) {
         const c = calon[0] || assert.fail(`${id} ${s.tipe_jp}: tidak ada calon`);
         pakai[si][c.p][c.i]++;
         c.tanda.forEach(t => teks.add(t));
-        for (const q of c.g) {
-          const baru = { ...q, no: ++urut, id: `${id}-q${urut}` };
-          if (q.pid) {
-            baru.pid = `c${c.p}_${q.pid}`;
-            passages[baru.pid] = asli[c.p].passages[q.pid];
-          }
-          items.push(baru);
-        }
+        terpilih.push(c);
       });
+      // urutan soal diacak, kecuali bagian bacaan (urutan 短文 → 中文 → 長文 → 情報検索) dan 統合理解
+      if (!['読解', '文章の文法', '統合理解'].includes(s.tipe_jp)) kocok(terpilih, r);
+      const items = terpilih.flatMap(c => c.g.map(q => {
+        const baru = { ...acakPilihan(q, r), no: ++urut, id: `${id}-q${urut}` };
+        if (q.pid) {
+          baru.pid = `c${c.p}_${q.pid}`;
+          passages[baru.pid] = asli[c.p].passages[q.pid];
+        }
+        return baru;
+      }));
       assert.equal(items.length, s.items.length, `${id} ${s.tipe_jp}: jumlah beda`);
       return { ...s, items };
     });
