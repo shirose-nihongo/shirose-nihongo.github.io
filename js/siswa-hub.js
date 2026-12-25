@@ -63,13 +63,9 @@ const CSS = `<style>
 const tabBar = (t) => `<div class="hub-tabs">${[["profil", "👤 Profil"], ["akses", "🔑 Akses"], ["nilai", "📊 Nilai"]].map(([k, l]) => `<button class="${t === k ? "on" : ""}" onclick="route('profile${k === "profil" ? "" : "/" + k}')">${l}</button>`).join("")}</div>`;
 
 export async function renderHub(rest) {
-  // Halaman Profil ringkas: nama, karakter, ganti baju, Keluar. (Tab Akses/Nilai tetap bisa dibuka langsung lewat #profile/akses atau #profile/nilai.)
+  // Halaman Profil polos: hanya tombol Keluar. (Tab Akses/Nilai tetap bisa dibuka langsung lewat #profile/akses atau #profile/nilai.)
   if (!["akses", "nilai"].includes(rest && rest[0])) {
-    const s = C.state.siswa || {}, k = s.karakter || {}, masuk = !!C.state.user;
-    return `<div class="panel" style="text-align:center">${CSS}<h2>👤 Profil</h2>
-      ${masuk ? `<div class="hub-ava" style="margin:14px auto 10px">${C.renderCharacter(k.equipped || C.DEFAULT_EQUIPPED, k.skinTone || "light", { hairColor: k.hairColor })}</div>
-      <h3 style="margin:0">${esc(s.nama || "Siswa")}</h3>
-      <button class="btn" style="margin-top:12px" onclick="route('wardrobe')">👕 Ganti baju</button> ` : ""}<button class="btn ghost danger" style="margin-top:12px" onclick="logout()">⎋ Keluar</button></div>`;
+    return `<div class="panel" style="text-align:center"><h2>👤 Profil</h2><button class="btn ghost danger" style="margin-top:12px" onclick="logout()">⎋ Keluar</button></div>`;
   }
   const tab = ["akses", "nilai"].includes(rest && rest[0]) ? rest[0] : "profil";
   const body = tab === "akses" ? await tabAkses() : tab === "nilai" ? await tabNilai() : await tabProfil();

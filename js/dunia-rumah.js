@@ -73,7 +73,7 @@ export function pasangRumah(DN, { root, W, esc, S, nama, level, avatar }) {
     if (!kotak(`<div class="dn-pf-b"><div class="dn-pf-a"><span>${avatar()}</span><canvas id="dn-pf-p" width="300" height="400" hidden></canvas></div>
       <div><small>Profil プロフィール</small><h3>${esc(nama())}</h3><p>Belajar di ${esc(level())}</p>
       <dl>${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.toLocaleString("id-ID")}</dd></div>`).join("")}</dl></div></div>
-      <button class="btn" onclick="DN.keHalaman('wardrobe')">👕 Ganti baju</button> <button class="btn" onclick="DN.keHalaman('profile')">📋 Profil lengkap</button> ${tutup}`)) return;
+      <button class="btn" onclick="DN.keHalaman('profile')">📋 Profil lengkap</button> ${tutup}`)) return;
     let a = 0; const gambar = () => { if (!document.getElementById("dn-pf-p")) { clearInterval(putar); return; } cuplik("dn-pf-p", a, [.26, .28, .48, .675]); a = (a + 1) % 8; };
     clearInterval(putar); gambar(); putar = setInterval(gambar, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1e7 : 450);
   };

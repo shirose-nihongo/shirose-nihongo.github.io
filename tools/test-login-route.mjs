@@ -16,14 +16,23 @@ else {
     if (h === r) console.log("ok:", r, "terbuka setelah login"); else { console.error("GAGAL:", r, "dilempar ke", h); process.exitCode = 1; }
   }
 }
-// ganti baju: dari halaman Profil dan dari kartu profil di Dunia, dengan klik sungguhan
-if (ada) for (const [dari, buka] of [["profile", null], ["dunia", "DN.profil()"]]) {
-  await pg.evaluate(x => window.route(x), dari);
-  if (buka) { await pg.waitForFunction(() => window.DN && document.getElementById("dn-me"), null, { timeout: 30000 }).catch(() => {}); await pg.evaluate(x => { (0, eval)(x); }, buka).catch(e => console.error(e.message)); }
-  const t = pg.locator("button:visible", { hasText: "Ganti baju" }).last();
-  await t.click({ timeout: 30000 }).catch(e => console.error("klik gagal:", e.message.split("\n")[0]));
-  const jadi = await pg.waitForFunction(() => /Wardrobe/.test(document.getElementById("app").innerText) && document.querySelectorAll("#app .item-card").length > 3, null, { timeout: 30000 }).then(() => true, () => false);
-  if (jadi) console.log("ok: ganti baju terbuka dari", dari); else { console.error("GAGAL: ganti baju dari", dari, "berakhir di", await pg.evaluate(() => location.hash)); process.exitCode = 1; }
+// ganti baju hanya lewat lemari di kamar, tidak ada di kartu profil
+if (ada) {
+  const cek = (c, m) => { if (c) console.log("ok:", m); else { console.error("GAGAL:", m); process.exitCode = 1; } };
+  await pg.evaluate(() => window.route("dunia"));
+  await pg.waitForFunction(() => window.DN && document.getElementById("dn-me"), null, { timeout: 30000 });
+  await pg.evaluate(() => { DN.pergi("kamar"); DN.profil(); });
+  cek(!/Ganti baju/.test(await pg.locator("#dn-dlg").innerText()), "kartu profil tanpa tombol ganti baju");
+  await pg.evaluate(() => DN.tutupDlg());
+  const lemari = pg.locator(".dn-act button", { hasText: "Lemari" });
+  for (let n = 0; n < 40 && !await lemari.count(); n++) {   // jalan ke lemari dengan mengetuk ke arahnya
+    const [st, v] = [await pg.locator("#dn-stage").boundingBox(), await pg.locator("#dn-view").boundingBox()];
+    const jepit = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
+    await pg.mouse.click(jepit(st.x + st.width * .235, v.x + 30, v.x + v.width - 30), jepit(st.y + st.height * .601, v.y + 130, v.y + v.height - 130));
+    await pg.waitForTimeout(700);
+  }
+  await lemari.first().evaluate(b => b.click()).catch(e => console.error(e.message.split("\n")[0]));
+  cek(await pg.waitForFunction(() => /Wardrobe/.test(document.getElementById("app").innerText) && document.querySelectorAll("#app .item-card").length > 3, null, { timeout: 30000 }).then(() => true, () => false), "lemari di kamar membuka ganti baju");
 }
 console.log("errors:", errs.slice(0, 2));
 await br.close();
