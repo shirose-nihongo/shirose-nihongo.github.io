@@ -46,3 +46,7 @@ Panjang adegan akan disetel ulang mengikuti rekaman suara (`T` di `adegan.js`), 
 ## Render ulang
 
 Salin `assets/logo-shirose.png` ke `logo.png`, pasang `npm i three@0.180` dan `@fontsource/m-plus-rounded-1c` (letakkan di `font/package`), lalu `node potret.mjs render 0 1`, lalu gabungkan `f/%05d.jpg` pada 30 fps dengan ffmpeg.
+
+## Musik dan efek suara
+
+`SHIROSE_OUT=/folder/hasil python3 suara.py` membuat `musik.wav`, `sfx.wav`, dan `campur.wav` (butuh `pasang.sh` dari skill `shirose-musik`). Waktunya mengikuti `T`; samakan dengan `adegan.js` kalau adegan disetel ulang. Hapus baris `gumam` setelah narasi masuk. Sampel alat musik: FluidR3 GM oleh Frank Wen (MIT).
