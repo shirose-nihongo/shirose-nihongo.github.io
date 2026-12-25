@@ -18,9 +18,9 @@ await pg.evaluate(async ([B, css]) => {
 const ok = (c, m) => { if (!c) { console.error("GAGAL:", m); process.exitCode = 1; } else console.log("ok:", m); };
 const r = await pg.locator("#tj-ov").boundingBox();
 ok(r && r.y === 0 && r.width === 1000 && r.height === 800, "layar menutupi seluruh viewport");
-ok(await pg.locator("#tj-ov .jlpt-card").count() === 5, "5 kartu bergaya daftar level");
+ok(await pg.locator("#tj-ov .jlpt-card").count() === 4, "4 kartu bergaya daftar level");
 await pg.screenshot({ path: "/tmp/pilih-tujuan.png" });
-for (const [i, rute] of [[0, "home"], [1, "lainnya"], [2, "dunia"], [3, "game"], [4, "duel"]]) {
+for (const [i, rute] of [[0, "home"], [1, "lainnya"], [2, "dunia"], [3, "game"]]) {
   await pg.evaluate(async (B) => { document.getElementById("tj-ov")?.remove(); window.__rt = []; (await import(B + "js/pilih-tujuan.js")).tampilkanPilihan(true); }, B);
   await pg.locator("#tj-ov .jlpt-card").nth(i).click();
   ok((await pg.evaluate(() => window.__rt))[0] === rute, "kartu " + (i + 1) + " -> " + rute);
