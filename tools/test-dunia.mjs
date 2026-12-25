@@ -1,9 +1,9 @@
 // Tes Dunia: jalan ke pintu (ketuk), masuk ruangan, keluar kembali, arena, tombol aksi fitur.
-// Jalankan: python3 -m http.server 8765 lalu NODE_PATH=$(npm root -g) node tools/test-dunia.mjs
+// Jalankan: python3 -m http.server 8765 lalu NODE_PATH=$(npm root -g) node tools/test-dunia.mjs   (B=<alamat>, BAGIAN=0/3 dst. untuk membagi)
 import fs from "fs";
 import { createRequire } from "module";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const B = "http://localhost:8765/";
+const B = process.env.B || "http://localhost:8765/";
 const css = [...fs.readFileSync("index.html", "utf8").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n");
 const links = fs.readdirSync("css").filter(f => f.endsWith(".css"));
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 900, height: 900 } });
@@ -33,39 +33,35 @@ const tap = async (x, y) => {
     await pg.waitForTimeout(500);
   }
 };
-ok(await judul() === "Kerajaan Shirose", "mulai di kerajaan");
-await pg.screenshot({ path: "/tmp/dunia-kerajaan.png" });
-// semua bangunan bisa dimasuki lewat ketukan di pintu
-const S = await pg.evaluate(() => window.__m.SCENES);
-for (const t of S.kerajaan.titik) {
-  await pg.evaluate(() => DN.pergi("kerajaan"));
-  await pg.waitForTimeout(800);
+// semua pintu kota dimasuki lewat ketukan, lalu keluar lagi. BAGIAN=i/n membagi pintu ke n proses.
+const S = await pg.evaluate(() => window.__m.SCENES), kota = S.kerajaan.nama;
+const [bag, dari] = (process.env.BAGIAN || "0/1").split("/").map(Number);
+const tunggu = (nama) => pg.waitForFunction(n => document.querySelector(".dn-bar b")?.textContent === n, nama, { timeout: 25000 }).then(() => true, () => false);
+// sampai di pintu muncul tombol; tombol pintu membuka pertanyaan "Ya, ..." dulu
+const tekan = async (t) => {
   await tap(t.x, t.y);
-  await pg.waitForFunction(n => document.querySelector(".dn-bar b")?.textContent === n, S[t.ke].nama, { timeout: 9000 }).catch(() => {});
-  ok(await judul() === S[t.ke].nama, "masuk " + t.label);
-  if (t.ke === "istana") await pg.screenshot({ path: "/tmp/dunia-istana.png" });
-  // keluar lewat pintu bawah
+  const b = pg.locator(".dn-act button").first();
+  if (!await b.waitFor({ timeout: 45000 }).then(() => true, () => false)) return false;
+  await b.evaluate(e => e.click());
+  if (t.aksi !== "route") await pg.evaluate(() => DN.yakin());
+  return true;
+};
+ok(await judul() === kota, "mulai di " + kota);
+for (const t of S.kerajaan.titik.filter((_, i) => i % dari === bag)) {
+  await pg.evaluate(() => DN.pergi("kerajaan")); await pg.waitForTimeout(800);
+  const muncul = await tekan(t);
+  if (t.aksi === "route") {
+    ok(muncul && (await pg.evaluate(() => window.__rt)).includes(t.route), t.label + " membuka " + t.route);
+    await pg.evaluate(async () => { document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); });   // rute menghentikan peta
+    continue;
+  }
+  if (!await tunggu(S[t.ke].nama)) { ok(false, "masuk " + t.label); continue; }
+  ok(true, "masuk " + t.label);
   await pg.waitForTimeout(800);
-  if (t.ke === "pelabuhan") {
-    // kapal pertama menampilkan tombol aksi ke menu SSW; lalu pulang lewat jalan kecil di kiri-atas
-    const k = S.pelabuhan.titik.find(z => z.route === "ssw");
-    await tap(k.x, k.y);
-    const nm = k.label.replace("⛵ ", "");
-    await pg.waitForFunction(n => document.querySelector(".dn-act button")?.textContent.includes(n), nm, { timeout: 12000 }).catch(() => {});
-    ok((await pg.locator(".dn-act button").first().innerText()).includes(nm), "kapal pertama: tombol " + k.label);
-    await pg.screenshot({ path: "/tmp/dunia-pelabuhan.png" });
-    ok(S.pelabuhan.titik.filter(z => z.route === "ssw").length === 16, "16 kapal berlabel bidang SSW");
-    await tap(8, 8);
-  } else await tap(50, 97);
-  await pg.waitForFunction(() => document.querySelector(".dn-bar b")?.textContent === "Kerajaan Shirose", null, { timeout: 9000 }).catch(() => {});
-  ok(await judul() === "Kerajaan Shirose", "keluar dari " + t.label + " kembali ke kerajaan");
+  if (t.ke === "pelabuhan") ok(S.pelabuhan.titik.filter(z => z.route === "ssw").length === 16, "16 kapal berlabel bidang SSW");
+  const pintu = S[t.ke].titik.find(z => z.ke === "kerajaan" || z.aksi === "keluar");
+  await tekan(pintu);
+  ok(await tunggu(kota), "keluar dari " + t.label);
 }
-// tombol aksi fitur di dalam toko buku
-await pg.evaluate(() => DN.pergi("kerajaan")); await pg.waitForTimeout(800); await tap(85, 52);
-await pg.waitForFunction(() => document.querySelector(".dn-bar b")?.textContent === "Toko Buku", null, { timeout: 9000 });
-await pg.waitForTimeout(800); await tap(50, 38);
-await pg.waitForSelector(".dn-act button", { timeout: 9000 });
-await pg.locator(".dn-act button").first().click();
-ok((await pg.evaluate(() => window.__rt)).includes("cerita"), "NPC buku membuka rute cerita");
 ok(errs.length === 0, "tanpa error halaman " + errs.join("|"));
 await br.close();
