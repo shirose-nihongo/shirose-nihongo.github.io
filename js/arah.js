@@ -78,6 +78,12 @@ export const indeksArah = (x, y) => (Math.round(Math.atan2(x, y) / (Math.PI / 4)
 
 /** Hadapkan karakter `me` (elemen .dn-me / .dn-ni) ke arah gerak (px layar). Panggil tiap frame selama berjalan. */
 export function hadap(me, x, y, kini = performance.now()) {
+  if (me.__sprite) {   // karakter 3D: lembar potret 8 arah
+    const tuju = indeksArah(x, y), a = me.__hadap ?? 0;
+    if (tuju !== a && kini >= (me.__putar || 0)) { me.__hadap = (a + ((tuju - a + 8) % 8 <= 4 ? 1 : 7)) % 8; me.__putar = kini + JEDA; }
+    me.__sprite(me.__hadap ?? 0, kini, true);
+    return;
+  }
   const svg = me.querySelector("svg.cb-svg");
   if (!svg) { if (x) me.classList.toggle("flip", x < 0); return; }   // NPC lukisan: hanya bisa dicermin
   const tuju = indeksArah(x, y), a = me.__hadap ?? 0;

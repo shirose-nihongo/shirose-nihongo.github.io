@@ -7,7 +7,7 @@ const B = "http://localhost:8765/", foto = process.argv[2];
 const css = [...fs.readFileSync("index.html", "utf8").matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n");
 const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 1280, height: 720 } });
 const errs = [], hilang = []; pg.on("pageerror", e => errs.push(e.message));
-pg.on("response", r => { if (r.status() === 404 && /dunia\/kyoto|\/js\//.test(r.url())) hilang.push(r.url()); });
+pg.on("response", r => { if (r.status() === 404 && /dunia\/(kyoto|sendagi)|\/js\//.test(r.url())) hilang.push(r.url()); });
 const ok = (c, msg) => { if (!c) { console.error("GAGAL:", msg); process.exitCode = 1; } else console.log("ok:", msg); };
 await pg.goto(B + "bio.html");
 await pg.evaluate(async ([css, links, B]) => {
@@ -30,6 +30,9 @@ for (const id of ["kerajaan", "desa", "pelabuhan", "sekolah"]) {
   ok(!putus.length, `${id}: semua pintu terjangkau ${putus.join("; ")}`);
   if (foto) { await pg.evaluate(id => DN.pergi(id), id); await pg.waitForTimeout(5500); await pg.screenshot({ path: `${foto}/main-${id}.png` }); }
 }
+const musim = await pg.evaluate(() => [[0, 12], [2, 5], [3, 6], [6, 17], [9, 18], [11, 0]].map(([b, j]) => window.__m.suasana(new Date(2026, b, 10, j))).join());
+ok(musim === "dingin,semi-malam,semi,panas,gugur-malam,dingin-malam", "musim & siang/malam mengikuti tanggal dan jam: " + musim);
+for (const m of ["semi", "panas", "gugur", "dingin"]) for (const j of ["", "-malam"]) ok(fs.existsSync(`assets/dunia/sendagi/${m}${j}.webp`), `gambar ${m}${j} ada`);
 const arah = await pg.evaluate(() => [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]].map(p => window.__a.indeksArah(...p)).join(""));
 ok(arah === "01234567", "indeks 8 arah " + arah);
 await pg.evaluate(() => DN.pergi("sekolah")); await pg.waitForTimeout(1500);

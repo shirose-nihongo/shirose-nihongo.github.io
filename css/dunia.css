@@ -248,3 +248,18 @@ body.dn-aktif{overflow:hidden}
 .dn-act .btn{padding:12px 30px;margin:0 3px}
 .dn-act .btn:active,.dn-dlg .btn:not(.ghost):active{transform:translateY(1px);filter:brightness(1.12)}
 .dn-dlg .btn.ghost{border:2px solid #b98a3e;color:#5a3a12;background:#fff3d1;font-family:var(--font-jp),serif;font-weight:700}
+
+/* Sendagi: cuaca musim (salju, kelopak, daun) dan kredit data peta */
+.dn-cuaca{position:absolute;inset:0;pointer-events:none;z-index:4;background-repeat:repeat;animation:dn-jatuh 14s linear infinite}
+.dn-dingin{background-image:radial-gradient(circle,#fff 0 2.4px,transparent 3px),radial-gradient(circle,#ffffffd9 0 1.7px,transparent 2.3px),radial-gradient(circle,#ffffffb3 0 1.2px,transparent 1.8px);background-size:210px 210px,140px 140px,90px 90px;background-position:20px 30px,70px 10px,40px 60px}
+.dn-semi,.dn-gugur{--d:#f9bcd0;background-image:radial-gradient(ellipse 5px 3px,var(--d) 0 90%,transparent),radial-gradient(ellipse 3px 4px,var(--d) 0 90%,transparent);background-size:310px 310px,220px 220px;background-position:40px 30px,150px 120px;opacity:.8}
+.dn-gugur{--d:#d9702c}
+@keyframes dn-jatuh{to{background-position:230px 1290px,210px 710px,130px 420px}}
+.dn-osm{position:absolute;left:8px;bottom:6px;z-index:5;font-size:10px;line-height:1.4;color:#fff;background:#0007;padding:2px 7px;border-radius:6px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.dn-cuaca{animation:none}}
+
+/* karakter 3D: kanvas menumpang di atas SVG yang disembunyikan (ukuran dan jangkar tetap dari SVG) */
+.dn-av{position:relative}
+.s3d .dn-av svg{visibility:hidden}
+.dn-3d{position:absolute;left:-37.5%;bottom:-6%;width:175%;height:auto;pointer-events:none}
+.s3d.jalan .dn-av{animation:none!important}

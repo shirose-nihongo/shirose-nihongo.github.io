@@ -1,5 +1,5 @@
 /* =====================================================================
- * DUNIA — Miyako Shirose (Kyoto tempo dulu; id scene tetap "kerajaan"): peta datar dari atas, jalan ke bangunan, masuk = pindah "dunia" (ruangan dalam).
+ * DUNIA — Shirose Sendagi (kota Tokyo modern; id scene tetap "kerajaan"): peta datar dari atas, jalan ke bangunan, masuk = pindah "dunia" (ruangan dalam).
  * Karakter : chibi dari sistem karakter repo. Gambar: ./assets/dunia/*.webp
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
@@ -8,12 +8,20 @@ import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261223c";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261225a";
-import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261225a";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
-import { hadap } from "./arah.js?v=20261225a";   // karakter menoleh 8 arah
+import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261225b";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
+import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, KISI_KYOTO);
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
-const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) =>
-  `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20261225a" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round(dasar * 10)}">`).join("");
+const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) => {
+  const g = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round(dasar * 10)}`;
+  if (id !== "kerajaan") return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20261225b" style="${g}">`;
+  // peta bermusim: potongan diambil dari gambar peta yang sedang tampil, bentuknya dari topeng (satu set untuk 8 suasana)
+  const m = `url(./assets/dunia/sendagi/${id}-${i}.webp?v=20261225b)`;
+  return `<i class="dn-occ" style="${g};background:url(${IMG(bgScene(SCENES[id]))}) ${x / (100 - w) * 100}% ${y / (100 - h) * 100}% / ${10000 / w}% ${10000 / h}%;-webkit-mask:${m} 0 0/100% 100%;mask:${m} 0 0/100% 100%"></i>`;
+}).join("");
+/* suasana Sendagi mengikuti tanggal & jam perangkat: 4 musim (belahan utara) x siang (06.00-17.59) / malam */
+export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][Math.floor((t.getMonth() + 1) % 12 / 3)] + (t.getHours() >= 6 && t.getHours() < 18 ? "" : "-malam");
+const bgScene = (sc) => sc.bg === "sendagi" ? "sendagi/" + suasana() : sc.bg;
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261225a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261223c";
@@ -84,25 +92,28 @@ const PINTU_AULA = [["n5", 21.8, 36, "Ruang N5"], ["n4", 35.9, 36, "Ruang N4"], 
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "kyoto/kerajaan", ratio: "1344/756", luas: 1800, nama: "Miyako Shirose", spawn: [50, 49], spawnDari: { desa: [92, 55.5], pelabuhan: [14.5, 93], sekolah: [77.5, 91] }, warga: WARGA.kerajaan,
+    bg: "sendagi", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { desa: [40.1, 9.3], pelabuhan: [95.9, 54.8], sekolah: [7.6, 75.7] }, warga: WARGA.kerajaan,
     titik: [
-      { x: 50, y: 30.5, aksi: "masuk", ke: "istana", label: "Istana" },
-      { x: 16, y: 29, aksi: "masuk", ke: "senjata", label: "Dojo Shiken" },
-      { x: 17.5, y: 53, aksi: "masuk", ke: "baju", label: "Toko Kimono" },
-      { x: 16.5, y: 76, aksi: "masuk", ke: "salon", label: "Salon" },
-      { x: 82, y: 28, aksi: "masuk", ke: "buku", label: "Perpustakaan" },
-      { x: 84, y: 53, aksi: "masuk", ke: "akademi", label: "Akademi" },
-      { x: 82.5, y: 77, aksi: "masuk", ke: "kedai", label: "Kedai Permainan" },
-      { x: 54.5, y: 91.5, aksi: "masuk", ke: "kuil", label: "Kuil Hafalan" },
-      { x: 14.5, y: 97, aksi: "masuk", ke: "pelabuhan", label: "Pelabuhan SSW" },
-      { x: 79, y: 96.5, aksi: "masuk", ke: "sekolah", label: "Sekolah Shirose" },
-      { x: 96, y: 55.5, aksi: "masuk", ke: "desa", label: "Pasar Shirose" },
+      { x: 66.9, y: 51.8, aksi: "masuk", ke: "istana", label: "Shirose House" },
+      { x: 18.0, y: 85.7, aksi: "route", route: "shop", label: "Shirose Mart" },
+      { x: 31.4, y: 85.7, aksi: "route", route: "misi", label: "Klinik · Misi" },
+      { x: 94.8, y: 51.2, aksi: "masuk", ke: "kedai", label: "Bar Shirose · Game" },
+      { x: 5.8, y: 74.8, aksi: "masuk", ke: "sekolah", label: "Halte · ke Kampus" },
+      { x: 27.3, y: 56.5, aksi: "masuk", ke: "akademi", label: "Akademi" },
+      { x: 45.3, y: 53.8, aksi: "masuk", ke: "baju", label: "Toko Baju" },
+      { x: 59.3, y: 37.2, aksi: "masuk", ke: "salon", label: "Salon" },
+      { x: 55.8, y: 21.3, aksi: "masuk", ke: "buku", label: "Perpustakaan" },
+      { x: 30.8, y: 37.9, aksi: "masuk", ke: "kuil", label: "Kuil Hafalan" },
+      { x: 66.9, y: 99.7, aksi: "masuk", ke: "senjata", label: "Juku · Ujian" },
+      { x: 56.4, y: 78.1, aksi: "route", route: "cerita", label: "Kafe Cerita" },
+      { x: 98.8, y: 54.8, aksi: "masuk", ke: "pelabuhan", label: "Ke pelabuhan SSW" },
+      { x: 39.0, y: 5.3, aksi: "masuk", ke: "desa", label: "Ke Pasar Shirose" },
     ],
   },
   desa: {
     bg: "kyoto/desa", ratio: "1344/756", luas: 1800, nama: "Pasar Shirose", spawn: [8, 50.5], spawnDari: { kerajaan: [7, 50.5], arena: [88, 28] }, warga: WARGA.desa,
     titik: [
-      { x: 3, y: 50.5, aksi: "masuk", ke: "kerajaan", label: "Miyako" },
+      { x: 3, y: 50.5, aksi: "masuk", ke: "kerajaan", label: "Sendagi" },
       { x: 24, y: 34, aksi: "masuk", ke: "rumah", label: "Rumah Pak Haryo" },
       { x: 58, y: 29, aksi: "masuk", ke: "onsen", label: "Onsen (Santai)" },
       { x: 12, y: 73.5, aksi: "route", route: "cerita", label: "Toko Buku" },
@@ -118,7 +129,7 @@ export const SCENES = {
   pelabuhan: {
     bg: "kyoto/pelabuhan", ratio: "1344/756", luas: 1800, nama: "Pelabuhan SSW", spawn: [50, 76], spawnDari: { kerajaan: [50, 76] }, induk: "kerajaan",
     titik: [
-      { x: 50, y: 97, aksi: "keluar", label: "Ke Miyako" },
+      { x: 50, y: 97, aksi: "keluar", label: "Ke Sendagi" },
       ...KAPAL.map(k => k.pulau
         ? { x: k.x, y: k.y, aksi: "masuk", ke: k.pulau, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }
         : { x: k.x, y: k.y, aksi: "route", route: "ssw-peta/" + k.ssw, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }),
@@ -145,7 +156,7 @@ export const SCENES = {
   "pulau-penerbangan": pulau("penerbangan", "Pulau Penerbangan", K("penerbangan").ssw, 62, 47),
   "pulau-linen": pulau("linen", "Pulau Linen", K("linen").ssw, 48),
   ramen: dalam("ramen", "Kedai Ramen", "gen", null, "desa"),
-  istana: dalam("istana", "Istana", "raja", [{ label: "Pilih Level N5–N1", route: "pilih-level" }, { label: "Peringkat", route: "leaderboard" }]),
+  istana: dalam("istana", "Shirose House", "raja", [{ label: "Pilih Level N5–N1", route: "pilih-level" }, { label: "Peringkat", route: "leaderboard" }]),
   baju: dalam("baju", "Toko Baju", "penjahit", { label: "Shop & lemari", route: "shop" }),
   senjata: dalam("senjata", "Dojo Shiken", "pandai-besi", [{ label: "Shiken (Ujian)", route: "ujian" }, { label: "Choukai (Listening)", route: "choukai" }]),
   buku: dalam("buku", "Perpustakaan", "penjaga-buku", [{ label: "Rangkuman", route: "rangkuman" }, { label: "Cerita & Berita", route: "cerita" }, { label: "Seputar Jepang", route: "lainnya" }, { label: "Wisata Jepang", route: "peta" }]),
@@ -156,7 +167,7 @@ export const SCENES = {
   sekolah: {
     bg: "kyoto/sekolah", ratio: "1344/756", luas: 1800, nama: "Sekolah Shirose", spawn: [50, 62], spawnDari: { kerajaan: [50, 88] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 50, y: 97, aksi: "keluar", label: "Ke Miyako" },
+      { x: 50, y: 97, aksi: "keluar", label: "Ke Sendagi" },
       { x: 50, y: 53, aksi: "masuk", ke: "aula", label: "Sekolah Shirose", polos: 1 },   // papan "SHIROSE NIHONGO" sudah ada di gambar
     ],
   },
@@ -198,7 +209,7 @@ export async function renderDunia() {
   return `<div class="dn-wrap" id="dn-root"><div class="dn-msg">Memuat…</div></div>`;
 }
 
-const SEGEL = [[/sekolah|aula/i, "校"], [/istana/i, "城"], [/senjata|dojo|shiken/i, "試"], [/perpustakaan/i, "本"], [/baju|kimono/i, "服"], [/salon/i, "髪"], [/buku/i, "本"], [/akademi/i, "学"], [/permainan|game/i, "遊"], [/kuil/i, "社"], [/pelabuhan/i, "港"], [/desa/i, "村"], [/miyako/i, "都"], [/rumah/i, "家"], [/onsen/i, "湯"], [/serba/i, "店"], [/ramen/i, "麺"], [/pasar/i, "市"], [/kolam|mancing/i, "釣"], [/arena|bos/i, "闘"]];
+const SEGEL = [[/sekolah|aula/i, "校"], [/istana/i, "城"], [/senjata|dojo|shiken/i, "試"], [/perpustakaan/i, "本"], [/baju|kimono/i, "服"], [/salon/i, "髪"], [/buku/i, "本"], [/akademi/i, "学"], [/permainan|game/i, "遊"], [/kuil/i, "社"], [/pelabuhan/i, "港"], [/desa/i, "村"], [/house/i, "寮"], [/mart/i, "店"], [/klinik/i, "医"], [/bar /i, "酒"], [/halte/i, "駅"], [/juku/i, "塾"], [/kafe/i, "茶"], [/sendagi/i, "都"], [/rumah/i, "家"], [/onsen/i, "湯"], [/serba/i, "店"], [/ramen/i, "麺"], [/pasar/i, "市"], [/kolam|mancing/i, "釣"], [/arena|bos/i, "闘"]];
 const segel = (l) => (SEGEL.find(([r]) => r.test(l)) || [0, "店"])[1];
 /* Penanda di peta: kapal = koin bidang; pintu keluar = label kecil; sisanya = spanduk besar berbingkai kerajaan + keterangan. */
 function penanda(t) {
@@ -228,7 +239,8 @@ function masukScene(id, dariId) {
   }
   W.dialog = null; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   W.warga = [...(sc.warga || [])].sort(() => Math.random() - .5).slice(0, 19).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 }));
-  el.innerHTML = `<div class="dn-view" id="dn-view" style="--bgimg:url('${new URL(IMG(sc.bg), location.href).href}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="background-image:url(${IMG(sc.bg)})">
+  const bg = bgScene(sc), cuaca = sc.bg === "sendagi" ? bg.split("/")[1].split("-")[0] : "";
+  el.innerHTML = `<div class="dn-view" id="dn-view" style="--bgimg:url('${new URL(IMG(bg), location.href).href}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="background-image:url(${IMG(bg)})">
       ${occ(id)}
       ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.x}%;top:${t.y}%;z-index:${Math.round(t.y * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.x, t.y, "dn-s" + n)).join("")}
       ${W.warga.map((w, i) => npcEl(w.n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="dn-w${i}"`) + nm(w.n, w.x, w.y, "dn-w" + i)).join("")}
@@ -237,11 +249,18 @@ function masukScene(id, dariId) {
       <div class="dn-me ${GAYA_JALAN()}" id="dn-me"><span class="dn-av">${avatar()}</span></div>
       <span class="dn-nm dn-nm-me" id="nm-dn-me"><b>${esc(namaSaya())}</b><i>${esc(levelSaya())}</i></span>
     </div></div>
+    ${cuaca && cuaca !== "panas" ? `<div class="dn-cuaca dn-${cuaca}" aria-hidden="true"></div>` : ""}
+    ${cuaca ? `<a class="dn-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data peta © OpenStreetMap contributors</a>` : ""}
     <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></div>
-    <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${new URL(IMG(sc.bg), location.href).href}')">${(sc.titik || []).filter(t => t.aksi !== "keluar").map(t => `<u style="left:${t.x}%;top:${t.y}%"><em>${esc(t.label || "")}</em></u>`).join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b></div><small>Peta · ketuk untuk menandai</small></div>
+    <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${new URL(IMG(bg), location.href).href}')">${(sc.titik || []).filter(t => t.aksi !== "keluar").map(t => `<u style="left:${t.x}%;top:${t.y}%"><em>${esc(t.label || "")}</em></u>`).join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b></div><small>Peta · ketuk untuk menandai</small></div>
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
+  // karakter 3D menyusul di belakang layar: siswa dulu, lalu warga satu per satu; gambar 2D tampil sampai siap
+  import("./sprite-3d.js?v=20261225b").then(m => {
+    m.pasang3D(document.getElementById("dn-me"), S().siswa?.karakter || {});
+    st.querySelectorAll(".dn-ni").forEach(e => { const k = lawanNpc(e.dataset.n)?.kar; if (k) m.pasang3D(e, k, .3); });
+  }).catch(() => {});
   /* pelabuhan: bidang yang belum dibuka guru untuk akunmu diberi gembok (aturan akses sama dengan halaman SSW) */
   if (id === "pelabuhan") import("./ssw-core.js?v=20261223c").then(async m => {
     try { await m.loadKelasAkses(); } catch (e) {}
@@ -278,7 +297,7 @@ function masukScene(id, dariId) {
   let gambar = false, waktu = false, selesai = false;
   const beres = () => { if (selesai || !gambar || !waktu) return; selesai = true; tut.classList.add("selesai"); st.classList.add("dn-zoom"); setTimeout(() => tut.remove(), 800);
     setTimeout(() => { const r = root(); if (!r || !W) return; r.classList.add("dn-judul-off"); setTimeout(() => { try { ukur(); } catch (e) {} }, 420); }, 3000); };   // judul tempat tampil 3 detik lalu hilang (peta jadi layar penuh, ☰ tetap ada)
-  const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); }; im.src = IMG(sc.bg); if (im.complete) gambar = true;
+  const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); }; im.src = IMG(bg); if (im.complete) gambar = true;
   setTimeout(() => { waktu = true; beres(); }, 1100); setTimeout(() => { gambar = waktu = true; beres(); }, 4000);
 }
 const KANJI = { sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", kerajaan: "都", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺" };
@@ -495,7 +514,7 @@ const DN = window.DN = {
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
         ${GAYA.map(g => `<button class="btn ${Musik.gaya() === g.id ? "" : "ghost"}" onclick="DN.musik('${g.id}')">${g.nama}<small>${g.ket}</small></button>`).join("")}
         <small>Musik saat duel/bos selalu tegang dan tidak bisa diganti.</small></div>
-      <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Miyako Shirose</button>
+      <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Shirose Sendagi</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
   tutupDlg() { if (W) W.dialog = null; document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove(); },

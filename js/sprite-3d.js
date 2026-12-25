@@ -1,0 +1,69 @@
+/* =====================================================================
+ * SPRITE 3D — model karakter-3d.js dipotret 8 arah x 3 langkah menjadi satu lembar kanvas, lalu dipakai Dunia
+ * sebagai pengganti gambar SVG. Memotret sekali jauh lebih ringan daripada merender 20 model tiap frame di HP.
+ * Gagal (tanpa WebGL, dll.) → karakter SVG biasa tetap tampil.
+ * ===================================================================== */
+import * as C from "./character.js?v=20261208a";
+import { karakter3D, mutu, panggung, putar } from "./karakter-3d.js";
+
+const LEBAR = 700, TINGGI = 660, KAKI = 60, ELEV = 24 * Math.PI / 180;   // bidang potret (satuan SVG); telapak kaki 60 di atas tepi bawah
+const LANGKAH = [0, 1, -1], URUT = [1, 0, 2, 0], TEMPO = 125;
+const lembar = new Map();
+let P = null, antre = Promise.resolve();
+
+/* kaki diayun dari pinggul, tangan berlawanan dari bahu */
+function ayun(grup, s) {
+  for (const m of grup.children) {
+    if (m.name !== "kaki" && m.name !== "tangan") continue;
+    const p = m.geometry.attributes.position, a = m.userData.asal ||= p.array.slice();
+    for (let i = 0; i < a.length; i += 3) {
+      const x = a[i], y = a[i + 1], sisi = Math.max(-1, Math.min(1, x / 10));
+      if (m.name === "kaki") { const t = Math.max(0, 125 - y); p.array[i + 2] = a[i + 2] + s * sisi * t * .5; p.array[i + 1] = y + Math.max(0, s * sisi) * t * .1; }
+      else if (Math.abs(x) > 45) p.array[i + 2] = a[i + 2] - s * sisi * Math.max(0, 215 - y) * .38;
+    }
+    p.needsUpdate = true;
+  }
+}
+
+function buang(grup) { grup.traverse(m => { if (m.isMesh) { m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose(); } }); }
+
+async function potret(kar, px) {
+  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px);
+  if (!P) {
+    P = panggung(w, h); const c = (TINGGI / 2 - KAKI) / Math.cos(ELEV);
+    P.kam.position.set(0, c + 2400 * Math.sin(ELEV), 2400 * Math.cos(ELEV)); P.kam.lookAt(0, c, 0);
+  }
+  P.r.setSize(w, h, false);
+  Object.assign(P.kam, { left: -LEBAR / 2, right: LEBAR / 2, top: TINGGI / 2, bottom: -TINGGI / 2 }); P.kam.updateProjectionMatrix();
+  mutu(px < .4);
+  const g = await karakter3D(C, kar.equipped || {}, kar.skinTone || "light", { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk });
+  const k = document.createElement("canvas"); k.width = w * 8; k.height = h * LANGKAH.length;
+  const x = k.getContext("2d");
+  P.s.add(g);
+  try {
+    LANGKAH.forEach((s, j) => { ayun(g, s); for (let i = 0; i < 8; i++) { putar(g, i * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, i * w, j * h); } });
+  } finally { P.s.remove(g); buang(g); }
+  return { k, w, h };
+}
+
+/** Ganti gambar SVG di `me` (.dn-me/.dn-ni) dengan sprite 3D. Dikerjakan berurutan saat browser senggang. */
+export function pasang3D(me, kar, px = .48) {
+  const av = me?.querySelector(".dn-av"); if (!av) return Promise.resolve();
+  const kunci = JSON.stringify([px, kar.equipped, kar.skinTone, kar.hairColor, kar.body, kar.bentuk]);
+  if (!lembar.has(kunci)) {
+    if (lembar.size > 40) lembar.delete(lembar.keys().next().value);
+    lembar.set(kunci, antre = antre.catch(() => {}).then(() => new Promise(ok => (window.requestIdleCallback || setTimeout)(ok, { timeout: 400 }))).then(() => potret(kar, px)));
+  }
+  return lembar.get(kunci).then(({ k, w, h }) => {
+    if (!me.isConnected) return;
+    const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = w; c.height = h; c.className = "dn-3d";
+    let akhir = "", henti = 0;
+    const gambar = (arah, j) => { const s = arah + "/" + j; if (s === akhir) return; akhir = s; x.clearRect(0, 0, w, h); x.drawImage(k, arah * w, j * h, w, h, 0, 0, w, h); };
+    av.querySelector(".dn-3d")?.remove(); av.append(c); me.classList.add("s3d"); me.classList.remove("flip");
+    gambar(me.__hadap ?? 0, 0);
+    me.__sprite = (arah, kini, jalan) => {
+      gambar(arah, jalan ? URUT[Math.floor(kini / TEMPO) % 4] : 0);
+      clearTimeout(henti); if (jalan) henti = setTimeout(() => gambar(me.__hadap ?? 0, 0), 160);
+    };
+  }).catch(e => { lembar.delete(kunci); console.warn("sprite 3D gagal, pakai gambar 2D:", e?.message || e); });
+}

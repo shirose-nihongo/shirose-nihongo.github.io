@@ -37,15 +37,44 @@ def lin(c):
     return tuple(((int(c[i:i + 2], 16) / 255) ** 2.2) for i in (0, 2, 4)) + (1,)
 
 
-def bahan(nama, warna, kasar=.8, variasi=.18, skala=.6, nyala=0, regang=(1, 1, 1)):
+MUSIM, MALAM = os.environ.get("MUSIM", ""), os.environ.get("MALAM") == "1"   # "" = peta tanpa versi musim
+assert MUSIM in ("", "semi", "panas", "gugur", "dingin"), MUSIM
+SALJU = MUSIM == "dingin"
+# per kondisi [siang, malam]: langit, kuat langit, matahari (daya, warna, lebar sudut, kemiringan°, arah°)
+SUASANA = {
+    "semi": (("#dbe6fb", .95, (3.6, (1, .95, .88), .05, 40, -30)), ("#404690", .62, (.5, (.66, .7, 1), .08, 38, -30))),
+    "panas": (("#cfe4ff", .8, (4.9, (1, .95, .83), .02, 26, -24)), ("#24467f", .6, (.5, (.58, .76, 1), .08, 38, -30))),
+    "gugur": (("#c9b4c4", .62, (4.4, (1, .69, .38), .03, 60, -56)), ("#473f7c", .6, (.5, (.74, .68, 1), .08, 38, -30))),
+    "dingin": (("#d3e2fa", 1.2, (1.15, (1, .96, .92), .55, 36, -30)), ("#33498c", .62, (.5, (.62, .74, 1), .08, 38, -30))),
+}
+# pewarnaan akhir di ruang linear, sebelum ACES: pajanan, saturasi, rona bayangan, rona terang, bloom
+GRADASI = {
+    "semi": ((1.32, 1.1, (.95, .98, 1.09), (1.02, 1, .99), .03), (2.1, 1.08, (.98, .96, 1.12), (1.04, 1, .96), .22)),
+    "panas": ((1.18, 1.12, (.94, 1, 1.05), (1.03, 1.01, .96), .03), (2.1, 1.08, (.93, 1, 1.12), (1.04, 1, .95), .22)),
+    "gugur": ((1.32, 1.08, (1, .96, 1.04), (1.05, 1, .93), .05), (2.1, 1.08, (1, .96, 1.08), (1.06, 1, .93), .24)),
+    "dingin": ((1.12, 1.12, (.94, .99, 1.08), (1, 1, 1.01), .02), (1.9, 1.08, (.94, .99, 1.12), (1.04, 1, .95), .22)),
+}
+ID_BERSAMA = None   # diisi nomor grup: benda berikutnya ikut grup itu (batas 255 id)
+LAMPU = []   # (x, y, z dunia, daya, warna): hanya menyala pada render malam
+
+
+def bahan(nama, warna, kasar=.8, variasi=.18, skala=.6, nyala=0, regang=(1, 1, 1), logam=0):
     if nama in _mats:
         return
     m = bpy.data.materials.new(nama)
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Roughness"].default_value = kasar
+    b.inputs["Roughness"].default_value, b.inputs["Metallic"].default_value = kasar, logam
     c = lin(warna)
+    if not nyala and not nama.startswith(("daun", "sakura", "momiji", "ginkgo")):   # tekstur mikro permukaan
+        bp, nm = nt.nodes.new("ShaderNodeBump"), nt.nodes.new("ShaderNodeTexNoise")
+        ge = nt.nodes.new("ShaderNodeNewGeometry")
+        nm.inputs["Scale"].default_value, nm.inputs["Detail"].default_value = 5, 3
+        bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = .22 * kasar, .05
+        nt.links.new(ge.outputs["Position"], nm.inputs["Vector"])
+        nt.links.new(nm.outputs[0], bp.inputs["Height"])
+        nt.links.new(bp.outputs[0], b.inputs["Normal"])
     if variasi:
         geo, mp = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeMapping")
         n, r = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeValToRGB")
@@ -67,6 +96,37 @@ def bahan(nama, warna, kasar=.8, variasi=.18, skala=.6, nyala=0, regang=(1, 1, 1
     _mats[nama] = m
 
 
+def selimut_salju():
+    """bidang yang menghadap ke atas tertutup salju; bahan menyala dan tekstur tanah dilewati"""
+    for m in _mats.values():
+        b = m.node_tree.nodes.get("Principled BSDF")
+        if not b or m.name == "tanah" or b.inputs["Emission Strength"].default_value > 0:
+            continue
+        nt, warna = m.node_tree, b.inputs["Base Color"]
+        baru = lambda jenis: nt.nodes.new("ShaderNode" + jenis)
+        geo, pisah, n, tambah, r, campur = baru("NewGeometry"), baru("SeparateXYZ"), baru("TexNoise"), baru("Math"), baru("MapRange"), baru("MixRGB")
+        n.inputs["Scale"].default_value = .9
+        nt.links.new(geo.outputs["Normal"], pisah.inputs[0])
+        nt.links.new(geo.outputs["Position"], n.inputs["Vector"])
+        tambah.operation = "MULTIPLY_ADD"
+        nt.links.new(n.outputs[0], tambah.inputs[0])
+        tambah.inputs[1].default_value = .45
+        nt.links.new(pisah.outputs[2], tambah.inputs[2])
+        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 1.08, 1.2
+        nt.links.new(tambah.outputs[0], r.inputs[0])
+        nt.links.new(r.outputs[0], campur.inputs[0])
+        if warna.is_linked:
+            nt.links.new(warna.links[0].from_socket, campur.inputs[1])
+        else:
+            campur.inputs[1].default_value = warna.default_value
+        campur.inputs[2].default_value = lin("#f4f8ff")
+        nt.links.new(campur.outputs[0], warna)
+        halus = baru("Mix")   # salju sedikit lebih mengilap daripada dinding
+        halus.inputs[2].default_value, halus.inputs[3].default_value = b.inputs["Roughness"].default_value, .42
+        nt.links.new(r.outputs[0], halus.inputs[0])
+        nt.links.new(halus.outputs[0], b.inputs["Roughness"])
+
+
 def semua_bahan():
     B = bahan
     B("genteng", "#4d5a6e", .55, .22, .5)
@@ -85,7 +145,7 @@ def semua_bahan():
     B("batu", "#9b9a94", .95, .22, .7)
     B("batugelap", "#5b5862", .95, .3, .4)
     B("batumuda", "#c9c3b4", .95, .15, .5)
-    B("kaca", "#6d93a5", .15, .1)
+    B("kaca", "#5d8296", .1, .1)
     B("shoji", "#fff0c8", .9, 0, nyala=.35)
     B("lampion", "#ff6a3c", .6, 0, nyala=1.1)
     B("lampionk", "#ffd98a", .6, 0, nyala=1.2)
@@ -145,8 +205,9 @@ class G:
         X, Y = dunia(x, y)
         s.M = Matrix.Translation((X, Y, z)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Scale(skala, 4)
         s.isi = {}
-        GRUP.append([kelas, x, y, jari or []])
-        s.id = len(GRUP)
+        if not ID_BERSAMA:
+            GRUP.append([kelas, x, y, jari or []])
+        s.id = ID_BERSAMA or len(GRUP)
         s.obj = []
 
     def mesh(s, m, v, f):
@@ -383,21 +444,34 @@ class Tanah:
 
         rumput = mix(mix(C("#5e8f3a") * np.ones((RH, RW, 3)), C("#8db552"), np.clip(n1 * 1.5 - .25, 0, 1)), C("#4d7d36"), np.clip((n2 - .6) * 2.4, 0, .6))
         jenis = {
-            "rumput": lambda: rumput,
+            "rumput": lambda: mix(C("#b9853f") * np.ones((RH, RW, 3)), C("#8f6a35"), n2) if MUSIM == "gugur" else rumput,
             "tanah": lambda: mix(C("#d9b57c") * np.ones((RH, RW, 3)), C("#b98d57"), np.clip(n2 * 1.3 - .3 + (n3 - .5) * .35, 0, 1)),
             "tepi": lambda: mix(C("#8d6a45") * np.ones((RH, RW, 3)), C("#6b4c33"), n2),
             "kerikil": lambda: mix(C("#f1eadb") * np.ones((RH, RW, 3)), C("#cfc5b2"), np.clip(.5 + .5 * np.sin(wy * 5.2 + 1.5 * n2), 0, 1) * .55 + n3 * .25),
             "ubin": lambda: ubin(3.4, 2.3, "#c2b8a5", "#7d7566"),
             "batu": lambda: lempeng(2.6, "#b5b1a6", "#6f6d5c"),
             "gelap": lambda: mix(C("#5b4d54") * np.ones((RH, RW, 3)), C("#352c37"), np.clip(n2 * 1.4 - .2, 0, 1)),
+            "aspal": lambda: mix(C("#77757c") * np.ones((RH, RW, 3)), C("#5f5e67"), np.clip(n2 * .9 + (n3 - .5) * .5, 0, 1)),
+            "beton": lambda: mix(C("#b4b3b2") * np.ones((RH, RW, 3)), C("#9b9a9b"), np.clip(n2 * 1.2 - .2 + (n3 - .5) * .4, 0, 1)),
+            "trotoar": lambda: ubin(1.7, 1.1, "#d6b793", "#bd9c78"),
+            "marka": lambda: C("#f4efe2") * np.ones((RH, RW, 3)),
+            "kuning": lambda: ubin(.8, .8, "#edbb3a", "#c08f22", False),
             "lumpur": lambda: mix(C("#7c5b3c") * np.ones((RH, RW, 3)), C("#5b402b"), n3),
         }
         warna = jenis[s.dasar]()
         air = s.masker("air", True)
-        for j in ("tepi", "lumpur", "gelap", "tanah", "kerikil", "batu", "ubin"):
+        if SALJU:
+            jenis["aspal"] = lambda: mix(C("#66656f") * np.ones((RH, RW, 3)), C("#dfe6f0"), np.clip((n2 - .58) * 2.6 + (n3 - .5) * .5, 0, .6))
+        for j in ("rumput", "tepi", "lumpur", "gelap", "tanah", "kerikil", "batu", "ubin", "trotoar", "aspal", "marka", "kuning"):
             if j in s.m:
-                t = s.masker(j, j in ("kerikil", "ubin", "batu", "lumpur"))
+                t = s.masker(j, j not in ("rumput", "tepi", "gelap", "tanah"))
                 warna = mix(warna, jenis[j](), t)
+        if MUSIM in ("semi", "gugur"):   # kelopak / daun kering berserakan
+            serak = np.clip((s.derau(1.1, 21, 2) - .6) * 9, 0, 1) * np.clip((n1 - .3) * 2.2, .08, 1) * (1 - .75 * s.masker("aspal", True)) * (1 - air)
+            warna = mix(warna, C("#f9bfd2") * np.ones((RH, RW, 3)) if MUSIM == "semi" else mix(C("#d9772b") * np.ones((RH, RW, 3)), C("#a8432a"), n2), serak * .85)
+        if SALJU:   # salju menumpuk di luar badan jalan
+            jalan = np.maximum(s.masker("aspal", True), air)
+            warna = mix(warna, mix(C("#f3f7ff") * np.ones((RH, RW, 3)), C("#d3deee"), n2 * .8), np.clip(.45 + n1 * .5 + (n2 - .5) * .9 + (n3 - .5) * .4, .12, .97) * (1 - jalan))
         if air.any():
             pinggir = np.clip(np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(14)), float) / 255 * 3, 0, 1)
             warna = mix(warna, jenis["tepi"](), pinggir * (.85 if s.dasar == "rumput" else .4))
@@ -477,13 +551,60 @@ def _simpan(path, sampel, denoise):
     bpy.ops.render.render(write_still=True)
 
 
+def _aces(x):
+    """ACES Filmic (pendekatan RRT+ODT Stephen Hill); masukan sRGB linear"""
+    a = np.array([[.59719, .35458, .04823], [.076, .90834, .01566], [.0284, .13383, .83777]])
+    b = np.array([[1.60475, -.53108, -.07367], [-.10208, 1.10813, -.00605], [-.00327, -.07276, 1.07602]])
+    v = x @ a.T
+    v = (v * (v + .0245786) - .000090537) / (v * (.983729 * v + .432951) + .238081)
+    return np.clip(v @ b.T, 0, 1)
+
+
+def _buram(x, r):
+    """gaussian lewat gambar kecil: cepat untuk jari-jari besar"""
+    from scipy.ndimage import gaussian_filter, zoom
+    f = max(1, int(r / 3))
+    k = gaussian_filter(x[::f, ::f], (r / f, r / f, 0))
+    return zoom(k, (x.shape[0] / k.shape[0], x.shape[1] / k.shape[1], 1), order=1)
+
+
+def warnai(folder, nama, musim, malam):
+    """<nama>.exr (linear) + AO -> PNG sRGB"""
+    im = bpy.data.images.load(os.path.join(folder, nama + ".exr"))
+    im.colorspace_settings.name = "Linear Rec.709"
+    w, h = im.size
+    x = np.empty(w * h * 4, "f4")
+    im.pixels.foreach_get(x)
+    x = x.reshape(h, w, 4)[::-1, :, :3].astype(float)
+    pajanan, saturasi, bayang, terang, bloom = GRADASI[musim][malam]
+    ao = os.path.join(folder, nama.split("-")[0] + "-ao.png")
+    if os.path.exists(ao):
+        a = np.asarray(Image.open(ao).convert("L").resize((w, h)), float)[..., None] / 255
+        x = x * (1 - (.5 if not malam else .35) * (1 - a) * np.clip(1.4 - x.max(-1, keepdims=True), 0, 1))
+    cahaya = np.minimum(np.maximum(x - (.55 if malam else 1.1), 0), 3)
+    x = x + bloom * sum(k * _buram(cahaya, r * w / 2016) for k, r in ((.9, 5), (.7, 18), (.6, 60)))
+    x *= pajanan
+    L = (x @ [.2126, .7152, .0722])[..., None]
+    x = np.maximum(L + (x - L) * saturasi, 0)
+    t = np.clip(L * 1.6, 0, 1) ** .7
+    x = _aces(x * (np.array(bayang) * (1 - t) + np.array(terang) * t))
+    x = np.where(x <= .0031308, x * 12.92, 1.055 * np.maximum(x, 1e-9) ** (1 / 2.4) - .055)
+    x = np.clip(x, 0, 1)
+    Image.fromarray((x * 255 + .5).astype("u1")).filter(ImageFilter.UnsharpMask(1.1, 45, 2)).save(os.path.join(folder, nama + "-warna.png"))
+    print("histogram", nama, "hitam %.2f%% putih %.2f%%" % ((x.max(-1) < .03).mean() * 100, (x.min(-1) > .985).mean() * 100))
+
+
 def _penimpa(sumber):
     m = bpy.data.materials.new("id_" + sumber)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
     e, o = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
-    if sumber == "id":
+    if sumber == "ao":
+        a = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        a.samples, a.inputs["Distance"].default_value = 8, 3.5
+        nt.links.new(a.outputs["AO"], e.inputs["Color"])
+    elif sumber == "id":
         nt.links.new(nt.nodes.new("ShaderNodeObjectInfo").outputs["Color"], e.inputs["Color"])
     else:
         g, a = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeVectorMath")
@@ -510,17 +631,46 @@ def render(folder, nama, sampel=64, skala=1.0, langit="#bcd7f2", surya=3.7):
     sun = bpy.data.objects.new("surya", bpy.data.lights.new("surya", "SUN"))
     sun.data.energy, sun.data.angle, sun.data.color = surya, .12, (1, .93, .8)
     sun.rotation_euler = (math.radians(42), math.radians(-28), 0)
+    if SALJU:
+        selimut_salju()
+    if MUSIM:
+        langit, kuat, (sun.data.energy, sun.data.color, sun.data.angle, miring, arah) = SUASANA[MUSIM][MALAM]
+        sun.rotation_euler = (math.radians(miring) * .8, math.radians(arah), 0)
+        for m in _mats.values():   # emisi hanya hidup di malam hari
+            e = m.node_tree.nodes.get("Principled BSDF")
+            if e and not MALAM:
+                e.inputs["Emission Strength"].default_value = 0
+    if MALAM:
+        for m in _mats.values():
+            e = m.node_tree.nodes.get("Principled BSDF")
+            if e and e.inputs["Emission Strength"].default_value:
+                e.inputs["Emission Strength"].default_value *= 1.7
+                if m.name in ("terang", "tanda", "shoji"):   # ±2900K
+                    e.inputs["Emission Color"].default_value = lin("#ffc070" if m.name != "tanda" else "#ffe0b0")
+        for i, (x, y, z, daya, warna) in enumerate(LAMPU):
+            q = bpy.data.lights.new(f"lampu{i}", "POINT")
+            q.energy, q.color, q.shadow_soft_size = daya, warna, .6
+            q = bpy.data.objects.new(q.name, q)
+            q.location = (x, y, z)
+            bpy.context.collection.objects.link(q)
     for o in (cam, sun):
         bpy.context.collection.objects.link(o)
     sc.camera = cam
     w = bpy.data.worlds.new("langit")
     w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = lin(langit)
-    w.node_tree.nodes["Background"].inputs[1].default_value = .85
+    w.node_tree.nodes["Background"].inputs[1].default_value = kuat if MUSIM else .85
     sc.world = w
     sc.render.dither_intensity = 0
     sc.view_settings.view_transform = "Standard"
-    _simpan(os.path.join(folder, nama + "-warna.png"), sampel, True)
+    if MUSIM:
+        berkas = f"{nama}-{MUSIM}" + ("-malam" if MALAM else "")
+        sc.render.image_settings.file_format, sc.render.image_settings.color_depth = "OPEN_EXR", "16"
+        _simpan(os.path.join(folder, berkas + ".exr"), sampel, True)
+        warnai(folder, berkas, MUSIM, MALAM)
+        return   # bentuk sama di semua musim: id, normal, dan AO dari render tanpa MUSIM
+    if not os.environ.get("BENTUK"):
+        _simpan(os.path.join(folder, nama + "-warna.png"), sampel, True)
     sc.view_settings.view_transform = "Raw"
     sc.cycles.pixel_filter_type = "BOX"
     sc.cycles.filter_width = .01
@@ -529,3 +679,8 @@ def render(folder, nama, sampel=64, skala=1.0, langit="#bcd7f2", surya=3.7):
     _simpan(os.path.join(folder, nama + "-id.png"), 1, False)
     vl.material_override = _penimpa("normal")
     _simpan(os.path.join(folder, nama + "-normal.png"), 4, False)
+    if os.environ.get("BENTUK"):
+        sc.cycles.pixel_filter_type = "BLACKMAN_HARRIS"
+        sc.cycles.filter_width = 1.5
+        vl.material_override = _penimpa("ao")
+        _simpan(os.path.join(folder, nama + "-ao.png"), 24, True)

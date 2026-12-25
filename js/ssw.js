@@ -153,7 +153,7 @@ async function renderHub() {
   return `<div class="sw-wrap sw-hub">
     <div class="sw-sky" aria-hidden="true"><i class="sw-cloud c1"></i><i class="sw-cloud c2"></i><i class="sw-cloud c3"></i></div>
     <div class="sw-top">
-      <button class="sw-back" onclick="route('${dariDunia() ? "dunia" : "pilih-level"}')">${dariDunia() ? "← Kembali ke Miyako" : "← Pilih mode belajar"}</button>
+      <button class="sw-back" onclick="route('${dariDunia() ? "dunia" : "pilih-level"}')">${dariDunia() ? "← Kembali ke Sendagi" : "← Pilih mode belajar"}</button>
       ${guru ? `<button class="sw-back" onclick="location.href='./teacher.html#ssw'">師 Kelola SSW</button>` : ""}
     </div>
     ${charaPanel()}
