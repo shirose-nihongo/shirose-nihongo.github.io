@@ -36,7 +36,7 @@ for (const meta of lama) {
       cat: s.items[0].cat, tipe: s.items[0].tipe, tipe_jp: tipe, q: soal, opts, ans,
       ex: {
         jawaban: `${huruf(ans)}. ${benar}`, terjemahan, alasan,
-        opsi: opts.map((o, i) => `${huruf(i)}. ${o} — ${i === ans ? `BENAR. ${alasan}` : `Salah. Tidak cocok dengan makna kalimat: ${terjemahan}`}`),
+        opsi: opts.map((o, i) => `${huruf(i)}. ${o} — ${i === ans ? `BENAR. ${alasan}` : tipe === '漢字読み' ? `Salah. Bukan bacaan yang benar. Yang benar: 「${benar}」.` : tipe === '文法形式の判断' ? 'Salah. Tidak sesuai dengan tata bahasa/konteks kalimat ini.' : `Salah. Tidak cocok dengan makna kalimat: ${terjemahan}`}`),
         kosakata: null, poin: s.items[0].ex.poin,
       },
       id: `${meta.id}-t${n + 1}`,
