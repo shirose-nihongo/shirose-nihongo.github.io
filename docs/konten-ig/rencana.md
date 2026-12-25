@@ -8,9 +8,9 @@ Dugaan yang diuji: kesalahan yang memalukan menarik orang baru, game membuat Shi
 
 | Minggu | Senin: salah vs benar | Rabu: game | Jumat: kelas | Minggu: kerja di Jepang |
 |---|---|---|---|---|
-| 1 (28 Des) | 1. ご苦労様 ke bos | 2. Ambil yang mana? (konbini) | 3. POV: kelasmu ada di dalam game | 4. 帰ります vs 戻ります |
-| 2 (4 Jan) | は vs が saat kenalan | Lawan Oni dengan kosakata N3 | Satu soal JFT, 10 detik | Kalimat di klinik |
-| 3 (11 Jan) | Versi baru dari pemenang minggu 1 | Shiritori lawan warga kota | Satu jawaban mensetsu yang salah | Kalimat di konbini |
+| 1 (28 Des) | 1. ご苦労様 ke bos | 2. Pertama kali ke kedai ramen | 3. POV: kelasmu ada di dalam game | 4. 帰ります vs 戻ります |
+| 2 (4 Jan) | は vs が saat kenalan | Pertama kali ke klinik | Pertama kali masuk kelas | Kalimat saat izin sakit |
+| 3 (11 Jan) | Versi baru dari pemenang minggu 1 | Pertama kali ke onsen | Satu jawaban mensetsu yang salah | Kalimat di konbini |
 | 4 (18 Jan) | Versi baru dari pemenang minggu 2 | Pilihan komentar penonton | Satu hari belajar N5 | Versi baru dari pemenang |
 
 Evaluasi tiap Minggu malam, evaluasi akhir 25-26 Jan. Minggu 3 dan 4 berubah mengikuti angka. Kalau dalam 8 reel tidak ada yang melewati 3x median akun, yang diganti adalah hook dan temanya, bukan jumlah postingannya.
@@ -27,20 +27,28 @@ Evaluasi tiap Minggu malam, evaluasi akhir 25-26 Jan. Minggu 3 dan 4 berubah men
 - **Ajakan:** jawab di komentar
 - **Caption:** Ke bos: ご苦労様です ❌ お疲れ様です ✅ Simpan sebelum hari pertama kerja. Seniormu baru selesai lembur, kamu bilang apa?
 
-### 2. "Kasir bilang ini. Ambil yang mana?" (target 15 detik)
+### 2. Seri "Pertama kali ke...": kedai ramen (target 20 detik)
 
-Menggantikan "Kota Tokyo buat belajar". Rumusnya dari reel game Sore Nihongo di `contoh.md`; karakter, tempat, soal, dan susunan ronde dibuat sendiri.
+Arahan pemilik akun (25 Des): bukan kuis konbini. Alurnya: pertama kali ke suatu tempat, salah, akibatnya, lalu yang benar.
 
-- **Hook:** "Temanmu nitip ini di konbini. Ambil yang mana?"
-- **Hook lain:** "Tiga titipan, tiga detik. Bisa semua?" / "Ronde tiga biasanya salah."
-- **Layar detik 0:** karakter Shirose di konbini Sendagi, empat barang berlabel kana + "AMBIL YANG MANA?"
-- **Ronde 1:** 牛乳(ぎゅうにゅう)を買(か)ってきて → susu (label kana terlihat)
-- **Ronde 2:** おにぎりを二(ふた)つ買ってきて → dua onigiri (label hilang)
-- **Ronde 3:** 甘(あま)くない飲(の)み物(もの)を買ってきて → teh, bukan jus (label hilang)
-- **Tiap ronde:** suara Jepang, hitung mundur 3 detik, lalu jawabannya.
-- **Gambar:** konbini asli di game; barang dan label ditambahkan saat edit
-- **Ajakan:** "Benar berapa? Tulis 1, 2, atau 3."
-- **Caption:** Temanmu nitip tiga barang di konbini. Benar berapa? Tulis 1, 2, atau 3 👇
+- **Hook:** "Pertama kali makan ramen di Jepang, chashu-ku hilang gara-gara satu kata."
+- **Hook lain:** "Aku bilang 'oke', yang datang malah ramen kosong." / "Jangan jawab daijoubu kalau kamu mau."
+- **Layar detik 0:** karakter melongo melihat mangkuk tanpa chashu + "KOK KOSONG?!"
+- **Adegan 1:** pelayan: チャーシュー、お付(つ)けしますか。 (Mau pakai chashu?)
+- **Adegan 2, salah:** kamu, senyum: 大丈夫(だいじょうぶ)です ❌ Maksudmu "oke". Yang dia tangkap: "nggak usah."
+- **Adegan 3, akibat:** ramen datang tanpa chashu.
+- **Adegan 4, benar:** waktu diputar balik. はい、お願(ねが)いします ✅ Chashu datang.
+- **Penutup:** "Kamu pernah salah ngomong apa di Jepang?"
+- **Gambar:** Kedai Ramen di game; mangkuk, ekspresi, dan balon kata ditambahkan saat edit
+- **Caption:** Ditawari dan kamu mau? Jangan jawab 大丈夫です, karena biasanya ditangkap "nggak usah". Bilang はい、お願いします. Simpan sebelum ke Jepang!
+
+Lanjutan seri (tempatnya ada di game):
+
+| Tempat | Salah | Akibat | Benar |
+|---|---|---|---|
+| Kelas | あなたは... ke sensei | terdengar kurang sopan | 先生(せんせい)は... |
+| Klinik | 私は病院(びょういん)です | "Saya rumah sakit" | 病気(びょうき)です / 熱(ねつ)があります |
+| Onsen | handuk dicelup ke kolam | dianggap mengotori air bersama | taruh di kepala atau di pinggir kolam |
 
 ### 3. "POV: kelasmu ada di dalam game" (target 20 detik)
 
