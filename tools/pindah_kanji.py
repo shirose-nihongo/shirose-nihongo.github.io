@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Satu kanji / kata kanji / pola bunpou hanya tampil di satu level (termudah; kosakata boleh dobel), tanpa menggeser posisi (progres siswa berbasis posisi).
+"""Satu kanji / kata kanji / pola bunpou hanya tampil di satu level (termudah; kosakata boleh dobel; kosakata di luar N5 dipindah lewat PINDAH_KOSAKATA), tanpa menggeser posisi (progres siswa berbasis posisi).
 
 Entri tidak pernah dihapus/diurutkan ulang: yang tidak dipakai diberi "pindah":"nX" (disembunyikan aplikasi), salinan baru
 ditambahkan di AKHIR data level tujuan. "dari"/"dw" = [[level, kunci SRS / nomor latihan tulis]] untuk migrasi progres.
@@ -63,6 +63,12 @@ BUNPOU_DOBEL = {
 }
 # Pola yang tulisannya berbeda di level yang dipertahankan.
 BUNPOU_SAMA = {"だけでなく～も": "だけでなく", "ところだった②": "ところだった", "ずっと": "ずっと①"}
+
+# Kosakata N5 yang di luar cakupan N5 (daftar manual, tulisan persis field "kata"): {level tujuan: kata}.
+PINDAH_KOSAKATA = {
+    4: """檸檬 鋤焼き 刺身 牛丼 パスタ 見学する 残業する 出張する 役に立つ 看護師・看護師さん お巡りさん 駅員/駅員さん 運転手/運転手さん 電子辞書 スピーチ 電池 素敵 デザイン ジーンズ サングラス 指輪 案内する ロビー ホームステイ 注文する 喉が渇く 生け花 柔道 花火 紅葉[×こうよう] で御座います お探しですか 畏まりました 各駅 ～番線 何番線 乗り場 時刻表 説明する 市役所 お世話になる 故障する 修理する インフルエンザ 調子 心配する ダイエット 留学する 研究する 研究者 経済 茶道 ソフト 物価 独身 家賃[1]""",
+    3: """台湾 捏巴爾 比律賓 越南 馬来西亜 ミャンマー 土耳其 濠太剌利 新西蘭 加奈陀 墨西哥 伯剌西爾 露西亜 伊太利 西班牙 埃及 ケニア 上野 浅草 新宿 秋葉原 渋谷 銀座 羽田 横浜 鎌倉 北海道 札幌 仙台 日光 金沢 名古屋 神戸 広島 福岡 長崎 沖縄 ニョクマム ナンプラー 定食 シャープペンシル パンチ ホッチキス セロテープ 介護士/介護士さん ユーモア ジャズ ポップス ロック コーナー カタログ 現金 下ろす 暗証番号 確認する 年賀状 航空便 船便 転勤 製品 健康保険証 祈り 地球 指先 痛み 乳首 隠れる 年を取る""",
+}
 
 
 def tambah_dari(tujuan, field, baru):
@@ -153,6 +159,22 @@ def kata_kanji(kj, kk, kosa, pindah):
             serap(u, n, w)
 
 
+def pindah_kosakata(kosa):
+    """Sembunyikan di N5; pakai entri (tulisan, bacaan) yang sudah ada di level tujuan atau tambah salinan di akhir."""
+    for t, daftar in PINDAH_KOSAKATA.items():
+        for kata in daftar.split():
+            i, e = next((i, e) for i, e in enumerate(kosa[5]) if e["kata"] == kata)
+            kunci = (bersih(kata), e["kana"])
+            u = next((u for u in kosa[t] if not u.get("pindah") and (bersih(u["kata"]), u["kana"]) == kunci), None)
+            if not u:
+                u = {x: y for x, y in e.items() if x not in ("pindah", "dari", "no")}
+                if any("no" in x for x in kosa[t]):   # "no" eksplisit (= kunci SRS) tidak selalu urut: jangan bentrok
+                    u["no"] = max(x.get("no", j + 1) for j, x in enumerate(kosa[t])) + 1
+                kosa[t].append(u)
+            e["pindah"] = f"n{t}"
+            tambah_dari(u, "dari", [["n5", f"k:{e.get('no', i + 1)}"]])
+
+
 def norm_pola(s):
     return bersih(s).replace("〜", "～").replace(" ", "").removeprefix("～")
 
@@ -219,6 +241,7 @@ def main():
 
     bp = {n: baca(f"bunpou-n{n}.json") for n in LV}
     bunpou_tunggal(bp)
+    pindah_kosakata(kosa)
     kata_kanji(kj, kk, kosa, pindah)
 
     for n in LV:

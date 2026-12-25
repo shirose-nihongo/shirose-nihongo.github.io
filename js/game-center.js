@@ -51,6 +51,7 @@ async function vocab(l) {
   const r = await fetch(ssw ? `./data/ssw/${l.slice(4)}/vocab.json` : `./data/kosakata-${l}.json`);
   if (!r.ok) throw new Error("Data kosakata " + l.toUpperCase() + " belum tersedia");
   let d = await r.json(); if (d && d.items) d = d.items;
+  d = d.filter(w => !w.pindah);
   // hanya kata sederhana: ada arti, tidak terlalu panjang, bukan frasa
   const mk = ssw ? 8 : 6;
   cache[l] = (d || []).filter(w => !w.pindah && w.kata && w.kana && w.arti && w.kata.length <= mk && w.arti.length <= 40 && !/[\s、。]/.test(w.kata));

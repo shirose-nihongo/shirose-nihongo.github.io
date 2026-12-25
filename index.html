@@ -1697,7 +1697,7 @@ window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
 import { allShopItems } from "./js/shop-seed.js?v=20261205b";
-import { levelAsal, salinSrs } from "./js/kanji-pindah.js?v=20261225c";
+import { levelAsal, salinSrs } from "./js/kanji-pindah.js?v=20261225d";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
@@ -1725,11 +1725,11 @@ window.bukaHafalan = window.bukaPelajaran;
  * Versi ?v= sama dengan import lama supaya instance modul tidak dobel. */
 const _LAZY = {
   kana: { names: ["kana-baca","kana-aturan","kana","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres"],
-    load: () => import("./js/kana-center.js?v=20261225c").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
+    load: () => import("./js/kana-center.js?v=20261225d").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261225c").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261225d").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1739,7 +1739,7 @@ const _LAZY = {
   dunia: { names: ["dunia"],
     load: () => import("./js/dunia.js?v=20261223c").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=20261225c").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20261225d").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
     load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
@@ -1755,7 +1755,7 @@ const _LAZY = {
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20261225c").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20261225d").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20261212i").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -2598,7 +2598,7 @@ async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
     const _kt = tipe === "kanji" && ["n5", "n4", "n3", "n2", "n1"].includes(lvl);   // N5-N1: tiap kata kanji = 1 item (data/kanji-kata-<lv>.json)
-    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20261225c"}`);
+    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20261225d"}`);
     let d = await r.json();
     // Entri yang pindah/digabung ke level lain tetap ada di berkas (posisi = progres), hanya tidak ditampilkan.
     if (d.some(it => it.pindah || it.dari)) { d.forEach((it, i) => { it._i = i; it.no ??= i + 1; }); d = d.filter(it => !it.pindah); }

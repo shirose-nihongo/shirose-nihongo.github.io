@@ -2,7 +2,7 @@
 window.LANDING_STATS = {
  "jlpt": {
   "n5": {
-   "kosakata": 1106,
+   "kosakata": 982,
    "kanji": 100,
    "bunpou": 118,
    "soal": 2580,
@@ -10,7 +10,7 @@ window.LANDING_STATS = {
    "ujian": 20
   },
   "n4": {
-   "kosakata": 995,
+   "kosakata": 1028,
    "kanji": 182,
    "bunpou": 171,
    "soal": 3089,
@@ -18,7 +18,7 @@ window.LANDING_STATS = {
    "ujian": 20
   },
   "n3": {
-   "kosakata": 1455,
+   "kosakata": 1521,
    "kanji": 347,
    "bunpou": 203,
    "soal": 3020,
@@ -44,7 +44,7 @@ window.LANDING_STATS = {
  },
  "ssw": {},
  "total": {
-  "kosakataJlpt": 7825,
+  "kosakataJlpt": 7800,
   "kanjiJlpt": 2236,
   "bunpouJlpt": 914,
   "soalJlpt": 16593,
