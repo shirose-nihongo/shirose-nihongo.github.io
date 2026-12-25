@@ -45,4 +45,4 @@ Panjang adegan akan disetel ulang mengikuti rekaman suara (`T` di `adegan.js`), 
 
 ## Render ulang
 
-`npm i three@0.180` dan `@fontsource/m-plus-rounded-1c` (letakkan di `font/package`), lalu `node potret.mjs render 0 1`, lalu gabungkan `f/%05d.jpg` pada 30 fps dengan ffmpeg.
+Salin `assets/logo-shirose.png` ke `logo.png`, pasang `npm i three@0.180` dan `@fontsource/m-plus-rounded-1c` (letakkan di `font/package`), lalu `node potret.mjs render 0 1`, lalu gabungkan `f/%05d.jpg` pada 30 fps dengan ffmpeg.
