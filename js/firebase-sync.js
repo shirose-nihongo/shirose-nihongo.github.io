@@ -335,6 +335,8 @@ const _DIAG = [];
 function _diag(t) { try { _DIAG.push(new Date().toLocaleTimeString("id-ID") + " " + t); while (_DIAG.length > 8) _DIAG.shift(); sessionStorage.setItem("shirose-diag", JSON.stringify(_DIAG)); } catch (_) {} }
 export function diagTeks() { try { const r = JSON.parse(sessionStorage.getItem("shirose-diag") || "[]"); return r.concat(_DIAG.filter(x => r.indexOf(x) < 0)).slice(-8).join("\n"); } catch (_) { return _DIAG.join("\n"); } }
 export function catatDiag(t) { _diag(t); }
+// Semua field yang menentukan apa yang terbuka: kalau berubah di server, tampilan dari cache harus digambar ulang.
+const _ringkasAkses = (d) => JSON.stringify([akunStatus(d), d.aksesLevel, d.aksesJft, d.aksesJftLevel, d.aksesSsw, d.aksesSswBidang, d.aksesKaiwa, d.aksesHafalan, d.role, d.status]);
 async function _prosesAuthUser(u) {
   _diag("auth: " + (u ? (u.email || u.uid) : "keluar"));
   currentUser = u;
@@ -346,12 +348,12 @@ async function _prosesAuthUser(u) {
     currentSiswaDoc = cached;
     lastSiswaDocStatus = "ok";
     onReadyCallbacks.forEach(c => c(u, currentSiswaDoc));
-    const before = JSON.stringify([cached.aksesLevel, cached.role, cached.status]);
+    const before = _ringkasAkses(cached);
     await ensureSiswaDoc(u);
     _jadwalDemoHabis();
     if (_siswaDitolak()) return _tolakAkun(u);
     if (currentSiswaDoc) _simpanCacheSiswa(u.uid, currentSiswaDoc);
-    const after = currentSiswaDoc ? JSON.stringify([currentSiswaDoc.aksesLevel, currentSiswaDoc.role, currentSiswaDoc.status]) : "";
+    const after = currentSiswaDoc ? _ringkasAkses(currentSiswaDoc) : "";
     if (after !== before) onReadyCallbacks.forEach(c => c(u, currentSiswaDoc));
     return;
   }
@@ -511,11 +513,15 @@ async function _daftarCepat({ email, password, nama, demo }) {
   return true;
 }
 /* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
+/** Guru sudah membuka sesuatu (JLPT/JFT/SSW/Kaiwa) atau membership masih aktif → tanda "kosong" tidak lagi mengunci. */
+const _sudahDiberiAkses = (d) => Object.values(d.aksesLevel || {}).some(v => v === true)
+  || d.aksesJft === true || d.aksesSsw === true || d.aksesKaiwa === true
+  || d.memberPaket === "permanen" || memberSisaMs(d) > 0;
 /** "ok" | "demo" (aktif) | "demo_habis" (terkunci) | "kosong" (terkunci, belum pernah demo). */
 export function akunStatus(d) {
   if (!d || (d.role || "student") !== "student") return "ok";
   if (isDemoKelas(d.kelas)) { const s = demoSisaMs(d); return (s !== null && s <= 0) ? "demo_habis" : "demo"; }
-  if (d.kosong === true) return d.demoPakai === true ? "demo_habis" : "kosong";
+  if (d.kosong === true && !_sudahDiberiAkses(d)) return d.demoPakai === true ? "demo_habis" : "kosong";
   return "ok";
 }
 const _SEMUA_TUTUP = { n5:false, n4:false, n3:false, n2:false, n1:false };
