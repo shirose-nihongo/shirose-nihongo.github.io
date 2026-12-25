@@ -14,6 +14,7 @@ Cara kerja:
 5. Skill yang dipakai:
    - Tren 30 hari terakhir: `last30days:last30days`
    - Riset mendalam multi-sumber: `mattpocock-skills:research`
+   - Reel yang sedang ramai di niche: `ig-viral`
    - Kompetitor: `marketing-skills:competitor-profiling`, `marketing-skills:reverse-engineer-marketing`
    - Calon pelanggan dan LPK: `marketing-skills:prospecting`, `marketing-skills:customer-research`
    - Agent Reach belum terpasang, jadi untuk baca X, Reddit, dan YouTube pakai WebSearch dulu.
