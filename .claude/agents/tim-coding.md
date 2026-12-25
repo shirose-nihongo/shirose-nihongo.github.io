@@ -28,6 +28,8 @@ Skill lokal tambahan (pakai hanya yang cocok dengan stack proyek; jangan muat se
 - Deploy dan infra: `deployment`, `cloudflare-workers-security`, `ci-cd-security`, `docker-security`, `kubernetes-security`, `iac-security`
 - Bahasa dan platform: `python-web-security`, `php-security`, `react-native-security`, `expo-security`, `discord-bot-security`, `fivem-security`
 - AI, agent, pembayaran: `ai-integration`, `mcp-agent-security`, `payments`, `revenuecat-security`
+- Animasi web: `gsap-core`, `gsap-scrolltrigger`, `gsap-performance`, `gsap-react`
+- Three.js: mulai dari `threejs-fundamentals`; lambat: `threejs-performance`; hasil render salah: `threejs-errors-rendering`; model: `threejs-loaders`, `threejs-asset-pipeline`
 - Tes: `webapp-testing`, `front-end-test`, `dynamic-verification` (hanya ke aplikasi milik sendiri)
 
 Laporan akhir: apa yang diubah, file yang disentuh, hasil verifikasi, dan hal yang belum beres.

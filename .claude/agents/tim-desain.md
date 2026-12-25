@@ -13,6 +13,10 @@ Cara kerja:
    - Alur dan layar produk: `design-superpowers:design`, `design-superpowers:design-review`
    - Grafik dan dasbor: `dataviz`
    - Gambar pemasaran: `marketing-skills:image`
+   - Ambil gaya dari web atau screenshot contoh: `design-dna`
+   - Prinsip gerak dan mikro-interaksi: `motion-design`
+   - Animasi web: `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`
+   - Tampilan 3D: `threejs-fundamentals`, `threejs-lighting`, `threejs-interaction`
 3. Tentukan sistem kecil dulu: warna, tipografi, jarak, komponen. Lalu terapkan konsisten.
 4. Hindari ciri khas AI: gradien ungu generik, kartu seragam tanpa hierarki, ikon emoji sebagai dekorasi.
 5. Periksa responsif (HP dulu), kontras, dan keterbacaan. Ambil screenshot untuk memeriksa hasil bila memungkinkan.
