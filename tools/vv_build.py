@@ -54,7 +54,7 @@ def style_id(vkey):
 # JFT: semua suara tempo cepat yang SAMA (~8,5 mora/detik) dan jeda dipendekkan.
 JFT_SPEED = {"aoyama": 1.02, "mochiko": 1.17, "goki": 1.31, "sora": 1.38, "kurono": 0.97, "sourin": 1.01}   # tanpa suara anak/remaja
 
-JFT_TEMPO = 0.8   # permintaan pemilik: 80% dari tempo cepat
+JFT_TEMPO = 0.92   # permintaan pemilik: dengar contoh A (dulu 0.8)
 # intonasi diperbesar supaya tidak datar; narator lebih tenang daripada tokoh
 JFT_INTONASI = {"aoyama": 1.15, "mochiko": 1.3, "goki": 1.35, "sora": 1.35, "kurono": 1.35, "sourin": 1.3}
 # 方 yang berarti "orang" harus dibaca かた (mesin membacanya ほう)
@@ -104,6 +104,7 @@ def synth(text, vkey, speed=1.0, jft=False, rasa="biasa", lvl_speed=None):
     """Kembalikan sampel int16 mono 24 kHz (bytes)."""
     v = VOICES[vkey]; sid = GAYA_SENANG[vkey] if jft and rasa == "senang" and vkey in GAYA_SENANG else style_id(vkey)
     if jft: text = ucap(text)
+    if jft and lvl_speed is None: text = text.replace('？', '。').replace('?', '。')   # JFT: tanpa nada tanya naik
     q = json.loads(_req(f"/audio_query?speaker={sid}&text=" + urllib.parse.quote(text)))
     q["speedScale"] = round(v.get("speed", 1.0) * speed, 3)
     q["pitchScale"] = v.get("pitch", 0.0)

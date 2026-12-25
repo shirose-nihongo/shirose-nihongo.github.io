@@ -20,7 +20,7 @@ import {
   getAuth, onAuthStateChanged,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
   signInAnonymously, GoogleAuthProvider, signInWithPopup,
-  signOut, sendPasswordResetEmail, sendEmailVerification,
+  signOut, sendPasswordResetEmail,
   setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence,
   indexedDBLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -698,7 +698,12 @@ async function ensureSiswaDoc(u, extra = {}) {
   lastSiswaDocStatus = null;
 
   try {
-    const snap = await getDoc(ref);
+    // Jaringan putus sesaat / server sibuk: coba ulang dulu sebelum menampilkan peringatan.
+    let snap;
+    for (let i = 1; ; i++) {
+      try { snap = await getDoc(ref); break; }
+      catch (e) { if (i === 3 || e.code === "permission-denied") throw e; await new Promise(r => setTimeout(r, 1500 * i)); }
+    }
     if (!snap.exists() && !isOwner) {
       // Akun login ada tapi profilnya hilang (mis. terhapus sapuan demo lama): PULIHKAN otomatis sebagai
       // akun kosong terkunci (kelas "Akun <Bulan> <Tahun>"), supaya siswa tidak buntu "belum terdaftar".
@@ -850,17 +855,6 @@ async function _daftarLamaTidakDipakai(email, pwd, nama) {
 }
 export async function keluar() { try { await simpanSekarang(); } catch (e) {} return await signOut(auth); }
 export async function resetPassword(email) { return await sendPasswordResetEmail(auth, email); }
-/** Kirim email verifikasi (maks. sekali sehari per perangkat). Akun username lama (@shirose.com) & akun terverifikasi dilewati. */
-export async function kirimVerifikasi() {
-  const u = auth.currentUser;
-  if (!u || !u.email || u.emailVerified || u.email.endsWith("@shirose.com")) return false;
-  const k = "verifKirim:" + u.uid, hari = new Date().toDateString();
-  try { if (localStorage.getItem(k) === hari) return false; } catch (e) {}
-  await sendEmailVerification(u);
-  try { localStorage.setItem(k, hari); } catch (e) {}
-  return true;
-}
-
 /**
  * Masuk sebagai Tamu (anonymous Firebase Auth user). Perlu Anonymous
  * provider di-enable di Firebase Console → Authentication → Sign-in

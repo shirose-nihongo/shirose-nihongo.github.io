@@ -13,10 +13,12 @@ def main():
     daftar = json.load(open(sys.argv[1]))
     teks = open(sys.argv[2], encoding='utf-8').read()
     os.chdir(AKAR)
-    tambah = {}
+    tambah, sisip = {}, {}
     for b in teks.split('\n'):
         if b:
             n, *g = b.split('|')
+            n, _, mundur = n.partition('@')   # n@3 = sisipkan sebelum 3 giliran terakhir
+            sisip[daftar[int(n)]] = int(mundur or 0)
             tambah.setdefault(daftar[int(n)], [({'m': '男', 'f': '女'}[x[0]], x[2:]) for x in g])
     T = json.load(open(P.TRY, encoding='utf-8'))
     asli = open(P.NAS, encoding='utf-8').read()
@@ -34,7 +36,7 @@ def main():
                 k = len(giliran) - 1
                 baru = [(giliran[0][0], t) for _, t in baru]
             else:
-                k = len(giliran)
+                k = len(giliran) - sisip[lama]
             giliran[k:k] = baru
             path = re.sub(r'-([a-z])\.mp3$', lambda m: f'-{chr(ord(m[1]) + 1)}.mp3', lama)
             assert path != lama, lama
