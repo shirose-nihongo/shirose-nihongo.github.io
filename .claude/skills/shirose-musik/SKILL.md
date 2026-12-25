@@ -69,3 +69,9 @@ Melodi yang mudah diingat memakai motif pendek yang diulang dengan akhir berbeda
 ## Lisensi
 
 FluidR3 GM oleh Frank Wen, lisensi MIT (`/usr/share/doc/fluid-soundfont-gm/copyright`). Hasil render boleh dipakai komersial. File `.sf2` (148 MB) jangan dimasukkan ke repo. Kredit yang disarankan: "Instrument samples: FluidR3 GM by Frank Wen (MIT)". Suara suasana dan efek derau dibuat dari nol oleh kode.
+
+## Terpasang di web
+Lagu ada di `assets/musik/*.mp3`, SFX di `assets/musik/sfx/<nama>.mp3` (jangan di `audio/`: folder itu dialihkan ke R2). Pemutarnya `js/musik.js`:
+`LAGU` = daftar lagu, `HALAMAN` = halaman mana memakai lagu apa (null = hening), `window.Musik?.sfx("nama")` = bunyikan SFX.
+Setelah menambah file atau panggilan, jalankan `node tools/test-musik.mjs`. Lagu yang diganti isinya harus memakai nama file baru, karena browser menyimpan yang lama.
+Peta Dunia masih memakai musik buatan kode; lagu, suasana, dan SFX petanya sudah bisa dirender tetapi belum dipasang.

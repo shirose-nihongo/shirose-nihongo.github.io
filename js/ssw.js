@@ -1160,7 +1160,7 @@ const SSW = window.SSW = {
   },
   bookApply() { const i = document.getElementById("bk-img"); if (i) { i.style.width = (BOOK.zoom * 100) + "%"; } },
   bookZoom() { const i = document.getElementById("bk-img"); if (i) SSW.zoomPage(i.src); },
-  bookGo(d) { const n = Math.max(0, Math.min(BOOK.total - 1, BOOK.pg + d)); if (n !== BOOK.pg) SSW.bookTo(n); },
+  bookGo(d) { const n = Math.max(0, Math.min(BOOK.total - 1, BOOK.pg + d)); if (n !== BOOK.pg) { window.Musik?.sfx("halaman"); SSW.bookTo(n); } },
   bookTo(n) {
     const t = document.querySelector(`#bk-scroll .bk-pgw[data-p="${n}"]`);
     if (t) { BOOK.pg = n; const el = document.getElementById("bk-n"); if (el) el.textContent = n; const r = document.getElementById("bk-range"); if (r) r.value = n; t.scrollIntoView(t.parentElement.classList.contains("bk-h") ? { behavior: "smooth", block: "nearest", inline: "start" } : { behavior: "smooth", block: "start" }); }
@@ -1228,22 +1228,22 @@ const SSW = window.SSW = {
     };
     const end = () => {
       if (!drag) return; drag = false; card.style.transition = "";
-      if (!moved) { FC.flipped = !FC.flipped; card.classList.toggle("flip", FC.flipped); card.style.transform = ""; return; }
+      if (!moved) { FC.flipped = !FC.flipped; window.Musik?.sfx("balik"); card.classList.toggle("flip", FC.flipped); card.style.transform = ""; return; }
       if (dx > 90) { card.classList.add("out-r"); setTimeout(() => SSW.fcAns(4), 180); }
       else if (dx < -90) { card.classList.add("out-l"); setTimeout(() => SSW.fcAns(1), 180); }
       else { card.style.transform = ""; card.classList.remove("l", "r"); }
     };
     card.onpointerup = end; card.onpointercancel = end;
-    card.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); FC.flipped = !FC.flipped; card.classList.toggle("flip", FC.flipped); } if (e.key === "ArrowRight") SSW.fcAns(4); if (e.key === "ArrowLeft") SSW.fcAns(1); };
+    card.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); FC.flipped = !FC.flipped; window.Musik?.sfx("balik"); card.classList.toggle("flip", FC.flipped); } if (e.key === "ArrowRight") SSW.fcAns(4); if (e.key === "ArrowLeft") SSW.fcAns(1); };
   },
   fcAns(grade) {
     if (!FC || FC.i >= FC.queue.length) return;
     const v = FC.queue[FC.i], prev = FC.P.cards[v.id] ? { ...FC.P.cards[v.id] } : null;
     const entry = { id: v.id, prev, i: FC.i, rq: false, grade };
     FC.P.cards[v.id] = schedule(FC.P.cards[v.id] || newCard(), grade);
-    if (grade >= 3) FC.ok++; else { FC.ng++; if ((FC.rq[v.id] || 0) < 2) { FC.rq[v.id] = (FC.rq[v.id] || 0) + 1; FC.queue.push(v); entry.rq = true; } }
+    window.Musik?.sfx(grade >= 3 ? "hafal" : "belum"); if (grade >= 3) FC.ok++; else { FC.ng++; if ((FC.rq[v.id] || 0) < 2) { FC.rq[v.id] = (FC.rq[v.id] || 0) + 1; FC.queue.push(v); entry.rq = true; } }
     FC.hist.push(entry); FC.i++; FC.flipped = false;
-    logAct(FC.slug, "Review flashcard"); touch(FC.slug); SSW.fcDraw();
+    logAct(FC.slug, "Review flashcard"); touch(FC.slug); SSW.fcDraw(); if (FC.i >= FC.queue.length) window.Musik?.sfx("sesi");
   },
   /** Kembali ke kartu sebelumnya: mengembalikan jadwal kartu itu persis seperti sebelum dijawab. */
   fcUndo() {
@@ -1296,7 +1296,7 @@ const SSW = window.SSW = {
     QZ = { ...QZ, items, i: 0, sel: null, score: 0, wrong: [], retry: true, paid: 1 };
     SSW.qzDraw(); window.scrollTo(0, 0);
   },
-  qzNext() { if (!QZ) return; QZ.i++; QZ.sel = null; SSW.qzDraw(); window.scrollTo(0, 0); },
+  qzNext() { if (!QZ) return; QZ.i++; QZ.sel = null; SSW.qzDraw(); if (QZ.i >= QZ.items.length) window.Musik?.sfx(QZ.score / QZ.items.length >= .8 ? "lulus" : "sesi"); window.scrollTo(0, 0); },
   dashCard,
 };
 

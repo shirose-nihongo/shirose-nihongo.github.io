@@ -426,7 +426,7 @@ async function mulaiPaket(kode, menit) {
   else { qs = await paketSim(k.p); daftar = URUT; flat = false; mode = "sim"; menit = 60; }
   qs = acakSesi(qs);
   if (diTryout(k)) judulT = `Tryout JFT-Basic · ${(await namaPaket(k)).nama}`;
-  J = { mode, kode, lv, judul: judulT || judulKode(lv, k), daftar, flat, qs, ans: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: Date.now() + menit * 60000, menit, selesai: false, konfirm: false };
+  J = { mode, kode, lv, judul: judulT || judulKode(lv, k), daftar, flat, qs, ans: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: Date.now() + menit * 60000, menit, selesai: false, konfirm: false }; window.Musik?.sfx("mulai");
   simpanSesi(); return true;
 }
 async function mulaiLatihan(sek) {
@@ -444,11 +444,11 @@ function startTick() {
   _tick = setInterval(() => {
     if (!J || J.selesai) { clearInterval(_tick); return; }
     const el = $("jft-timer"); const s = sisaDetik();
-    if (el) { el.textContent = mmss(s); el.classList.toggle("warn", s <= 300); }
+    if (el) { el.textContent = mmss(s); el.classList.toggle("warn", s <= 300); } window.Musik?.hampir(s);
     if (s <= 0) { clearInterval(_tick); selesaiSesi(); }
   }, 1000);
 }
-function draw() { const app = $("app"); if (app) { app.innerHTML = renderSoal(); window.scrollTo(0, 0); try { if (J && !J.selesai && window.Chibi) { if (/^(try|sim)\d/.test(J.kode)) window.Chibi.unmount(); else window.Chibi.mount(J.mode === "latihan" ? "belajar" : "ujian"); } } catch (e) {} } }
+function draw() { window.Musik?.halaman("jft-tes"); const app = $("app"); if (app) { app.innerHTML = renderSoal(); window.scrollTo(0, 0); try { if (J && !J.selesai && window.Chibi) { if (/^(try|sim)\d/.test(J.kode)) window.Chibi.unmount(); else window.Chibi.mount(J.mode === "latihan" ? "belajar" : "ujian"); } } catch (e) {} } }
 
 const fmtOpt = (o) => {
   if (String(o).startsWith("pic:")) return `<span class="jft-emo big">${esc(o.slice(4))}</span>`;
@@ -562,7 +562,7 @@ function selesaiSesi() {
   // Bobot nilai: Dokkai (reading) & Choukai (listening) 2x lebih besar daripada Kotoba/Bunpou/Ekspresi.
   const BOBOT = { reading: 2, listening: 2 };
   let wB = 0, wT = 0; Object.keys(per).forEach(k => { const w = BOBOT[k] || 1; wB += w * (per[k].total ? per[k].benar / per[k].total : 0) * per[k].total; wT += w * per[k].total; });
-  const pct = wT ? wB / wT : 0;
+  const pct = wT ? wB / wT : 0; window.Musik?.sfx(pct >= .6 ? "lulus" : "selesai");
   const rec = { t: Date.now(), kur: 50, mode: J.mode, kode: J.kode, lv: J.lv, judul: J.judul, per, benar, total, pct, skor: J.mode === "sim" ? skalaJft(pct) : null, detik: Math.max(0, Math.round((Date.now() - J.mulai - (J.jedaTotal || 0)) / 1000)) };
   rec.review = J.qs.map((q, i) => ({ sec: q.sec, tipe: q.tipe || "mc", alt: q.alt || [], ref: q.ref || "", q: q.q, o: q.o || [], a: q.a, u: J.ans[i] ?? null, n: q.n || "", p: q.p || "", fl: q.fl || null, emo: q.emo || "", say: q.say || "", pre: q.pre || "", g: q.g || "", img: q.img || "", penjelasan: q.penjelasan || null }));
   if (J.mode !== "latihan") {
@@ -617,7 +617,7 @@ window.JFT = {
     } else { info.note = "Latihan ini akan berhenti kalau kamu keluar."; info.stayLabel = "Lanjut latihan"; }
     return info;
   },
-  jawab(i) { J.ans[J.idx] = i; J.konfirm = false; simpanSesi(); draw(); },
+  jawab(i) { window.Musik?.sfx("pilih"); J.ans[J.idx] = i; J.konfirm = false; simpanSesi(); draw(); },
   isi(v) { J.ans[J.idx] = v; J.konfirm = false; simpanSesi(); const b = document.querySelector(".jft-cekbar .btn"); if (b) b.disabled = !adaJawab(J.qs[J.idx], v); const no = document.querySelector(".jft-nomor .no.aktif"); if (no) no.classList.toggle("terjawab", adaJawab(J.qs[J.idx], v)); },
   ke(i) { J.idx = i; J.konfirm = false; simpanSesi(); draw(); },
   play() {

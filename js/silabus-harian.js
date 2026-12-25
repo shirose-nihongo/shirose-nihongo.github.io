@@ -938,7 +938,7 @@ function mulaiTimer() {
     const el = document.getElementById("sh-timer");
     if (!el) { stopTimer(); return; }
     const s = sisaWaktu();
-    el.textContent = `⏱ ${fmt(s)}`;
+    el.textContent = `⏱ ${fmt(s)}`; window.Musik?.hampir(s);
     if (s <= 0) { stopTimer(); toast("Waktu habis — jawaban dikumpulkan."); window.SH.kumpul(true); }
   }, 1000);
 }
@@ -992,6 +992,7 @@ async function mulaiUjian() {
   if (!U || U.mode !== "ujian" || U.lv !== lv || U.idx !== p.pos || U.selesai) {
     const { qs, nDokkai, dokkaiLalu } = await susunUjian(lv, R, p, p.pos);
     if (!qs.length) return `<div class="panel sh"><div class="empty">Soal untuk hari ini belum tersedia.</div><button class="btn" onclick="SH.lewati('${lv}')">Lewati hari ini</button></div>`;
+    window.Musik?.sfx("mulai");
     U = { mode: "ujian", lv, idx: p.pos, jenis: h.jenis, qs, pos: 0, jawab: [], lihat: [], mulai: Date.now(), menit: h.menit ? Math.max(h.menit, Math.ceil(qs.length * 1.2)) : null, nDokkai, dokkaiLalu };
   }
   mulaiTimer();
@@ -1031,7 +1032,7 @@ async function kumpulkan() {
   }
   const lulus = total ? benar / total >= LULUS : true;
   const pct = persen(benar, total);
-  U.hasil = { benar, total, lulus, perKat };
+  U.hasil = { benar, total, lulus, perKat }; window.Musik?.sfx(lulus ? "lulus" : "selesai");
   U.selesai = true;
   if (U.mode === "hafal") {
     p.hafal = p.hafal || {};
@@ -1136,7 +1137,7 @@ window.SH = {
   ulangUjian() { U = null; window.route("sylabus-ujian"); },
   jawab(i) {
     if (!U || U.lihat[U.pos]) return;
-    U.jawab[U.pos] = i;
+    U.jawab[U.pos] = i; window.Musik?.sfx(U.mode !== "hafal" ? "pilih" : i === U.qs[U.pos].ans ? "benar" : "salah");
     // Tes hafalan: langsung tampilkan benar/salah supaya sekalian menghafal.
     if (U.mode === "hafal") U.lihat[U.pos] = true;
     render();

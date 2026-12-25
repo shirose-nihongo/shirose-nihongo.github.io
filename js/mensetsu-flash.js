@@ -76,7 +76,7 @@ const MF = window.MF = {
   semua(v) { F.bank.soal.forEach(q => v ? F.sel.add(q.i) : F.sel.delete(q.i)); simpanSel(); ulangRender(); },
   mulai() { if (!F.sel.size) return; bangun("all"); ulangRender(); },
   ubah() { ttsStop(); F.pilih = true; ulangRender(); },
-  balik() { ttsStop(); F.open = !F.open; ulangRender(); },
+  balik() { ttsStop(); F.open = !F.open; window.Musik?.sfx("balik"); ulangRender(); },
   kat(k) { ttsStop(); bangun(k); ulangRender(); },
   acak() { ttsStop(); bangun(F.cat); ulangRender(); },
   suara(w) { const q = qOf(F.deck[F.i]); ttsPlay(w === "q" ? q.ja : q.aj, "mf"); },
@@ -84,7 +84,7 @@ const MF = window.MF = {
     ttsStop(); const id = F.deck[F.i];
     if (hafal) { F.ok++; bayar("flash", F.key, id, XP_FLASH, KOIN_FLASH, { harian: true, cap: 100 }); }
     else { F.ulang++; F.deck.push(id); }   // kartu yang belum hafal muncul lagi di akhir
-    try { window.Chibi && window.Chibi.react(!!hafal); } catch (e) {}
+    try { window.Chibi && window.Chibi.react(!!hafal, hafal ? "hafal" : "belum"); } catch (e) {}
     F.i++; F.open = false; ulangRender();
   },
 };
