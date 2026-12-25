@@ -444,7 +444,6 @@ def sudou():
     """Taman Sudo dua tingkat: lapangan bermain di dataran atas, tebing batu + air terjun + tangga, kolam dan kuil merah di bawah"""
     global SKALA
     SKALA = 2.0
-    rakit.KAMERA = rakit.RENDAH
     bahan_kota()
     H, TX, TW, LX, LW = 9., 83, 12., 9.5, 11.   # tinggi tebing, letak & lebar tangga, letak & lebar tanjakan
     pita = rakit.persen((0, 0, 0))[1] - rakit.persen((0, 0, H))[1]   # tebing tegak setinggi H menempati sekian persen gambar
@@ -778,7 +777,6 @@ def ueno():
     """Taman Ueno + Kolam Shinobazu: teratai, perahu angsa, balai Benten di pulau, patung, warung, halte bus"""
     global SKALA
     SKALA = 1.7
-    rakit.KAMERA = rakit.RENDAH
     bahan_kota()
     t = Tanah("rumput")
     t.elips("air", 36, 46, 36, 23)
@@ -907,7 +905,7 @@ def gedung(titik, luas, n, tempat=None, id_=None):
     if L[0] < L[1]:
         t, L = t + math.pi / 2, L[::-1]
     t = (t + math.pi / 2) % math.pi - math.pi / 2
-    g = rakit.G(tengah[0] / 1.6 + 50, 50 - tengah[1] * rakit.SIN / .9, math.degrees(t))
+    g = rakit.G(*rakit.persen((*tengah, 0)), math.degrees(t))
     if id_:   # rumah biasa berbagi id (batas 255 benda per peta)
         rakit.GRUP.pop()
         g.id = id_
@@ -998,7 +996,7 @@ def gedung(titik, luas, n, tempat=None, id_=None):
         else:
             q = min(((a + c) / 2 for a, c in zip(P, np.roll(P, -1, 0)) if c[0] - a[0] > 2), key=lambda q: q[1])
             x, y, z = q[0], q[1] - .9, FL - .1
-        h = rakit.G(x / 1.6 + 50, 50 - y * rakit.SIN / .9)
+        h = rakit.G(*rakit.persen((x, y, 0)))
         rakit.GRUP.pop()
         h.id = g.id
         for a in (-w / 2 + .4, w / 2 - .4):
@@ -1140,7 +1138,7 @@ def sendagi():
         a, c = np.array(dunia(*ps(*a))[:2]), np.array(dunia(*ps(*c))[:2])
         L = np.linalg.norm(c - a)
         q = (a + c) / 2
-        g = rakit.G(q[0] / 1.6 + 50, 50 - q[1] * rakit.SIN / .9, math.degrees(math.atan2(*(c - a)[::-1])))
+        g = rakit.G(*rakit.persen((*q, 0)), math.degrees(math.atan2(*(c - a)[::-1])))
         g.kotak("dakabu", 0, 0, 0, L, .4, 1.9), g.kotak("dakterang", 0, 0, 1.9, L, .6, .2)
         for k in np.arange(-L / 2 + 1, L / 2, 1.4):
             g.kotak("siar", k, -.21, .1, .05, .02, 1.75)

@@ -314,7 +314,6 @@ def pohon_pot(x, y):
 
 
 def pelabuhan():
-    rakit.KAMERA = rakit.RENDAH
     dalam = lambda y0, y1: rakit.dunia(50, y0)[1] - rakit.dunia(50, y1)[1]   # jarak ke belakang antara dua garis layar, satuan dunia
     kota.bahan_kota()
     bahan("langit", "#8fc8ee", .5, .06), bahan("airjernih", "#6cc4dc", .03, .1, .5)

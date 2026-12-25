@@ -29,8 +29,7 @@ def tinggi(x, y):
     return TINGGI(x, y) if TINGGI else 0
 
 
-RENDAH = (33, 330)   # kamera lurus dari depan yang rendah: ruangan, Ueno, Sudou, pelabuhan
-KAMERA = None      # dalam ruangan: (sudut turun kamera dalam derajat, jarak); lurus dari depan, lebih rendah, dengan perspektif. None = kamera peta biasa
+KAMERA = (33, 330)   # sudut turun kamera (derajat) dan jaraknya: lurus dari depan, agak rendah, dengan perspektif. None = kamera lama tanpa perspektif
 
 
 def _kamera():

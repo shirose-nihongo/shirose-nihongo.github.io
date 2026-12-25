@@ -206,7 +206,7 @@ def luar_ruang(w, y0, y1, pintu, luar):
 
 def cangkang(w, y0, y1, h, lantai, dinding, lis, pintu, luar):
     """lantai papan/ubin, dinding belakang + samping, pinggiran depan dengan celah pintu, halaman di luarnya"""
-    rakit.BULAT, rakit.KAMERA = .055, rakit.RENDAH   # cangkang() selalu dipanggil sebelum perabot diletakkan
+    rakit.BULAT = .055
     luar_ruang(w, y0, y1, pintu, luar)
     g = rakit.G(*P(0, 0), SUDUT, K, "lantai")
     if lantai == "kayu":   # papan pendek-panjang berselang-seling, tiap papan beda warna sedikit
