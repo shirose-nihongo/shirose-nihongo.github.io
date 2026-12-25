@@ -96,7 +96,8 @@
    "jisho",
    "ta",
    "nai"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "ほど",
@@ -129,7 +130,8 @@
    "Kalimat bentuk biasa + という + KB (isi: 噂[うわさ], 話[はなし], 事実[じじつ])"
   ],
   "contoh": "ポケモンというゲームを知[し]っていますか。",
-  "arti_contoh": "Apakah kamu tahu permainan yang bernama Pokémon?"
+  "arti_contoh": "Apakah kamu tahu permainan yang bernama Pokémon?",
+  "pindah": "n5"
  },
  {
   "pola": "なぜなら〜から",
@@ -176,7 +178,8 @@
    "jisho",
    "ta",
    "nai"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "ところが",
@@ -225,7 +228,8 @@
   "kk": [
    "nai",
    "ba"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "べきではない",
@@ -402,7 +406,8 @@
   "arti_contoh": "Kemarin saya tidak bisa tidur nyenyak, jadi saya mengantuk.",
   "kk": [
    "nai"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "〜ばかり",
@@ -694,7 +699,8 @@
   "kk": [
    "ta",
    "nai"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "〜に関[かん]する・〜に関[かん]して",
@@ -1507,7 +1513,8 @@
   "kk": [
    "jisho",
    "nai"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "もしかしたら〜かもしれない",
@@ -1690,7 +1697,8 @@
   "kk": [
    "jisho",
    "nai"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "〜くせに",
@@ -2234,6 +2242,13 @@
   "arti_contoh": "Nyaris saja saya jatuh dari kapal.",
   "kk": [
    "jisho"
+  ],
+  "skey": "b:n3:134",
+  "dari": [
+   [
+    "n2",
+    "b:n2:57"
+   ]
   ]
  },
  {
@@ -2696,7 +2711,8 @@
    "jisho",
    "ta",
    "nai"
-  ]
+  ],
+  "pindah": "n4"
  },
  {
   "pola": "〜ようとしたが",
@@ -3405,6 +3421,7 @@
     "jp": "昨日[きのう]からずっと雨[あめ]が降[ふ]っている。",
     "id": "Sejak kemarin hujan terus turun."
    }
-  ]
+  ],
+  "pindah": "n4"
  }
 ]

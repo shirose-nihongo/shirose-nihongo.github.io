@@ -1,0 +1,357 @@
+721|毎朝八時にうちを出ます。|Setiap pagi saya keluar rumah pukul delapan.
+722|銀行で千円札を百円玉に換えました。|Saya menukar uang kertas seribu yen dengan koin seratusan di bank.
+723|郵便局は駅のとなりです。|Kantor pos di sebelah stasiun.
+724|手紙をポストに入れました。|Saya memasukkan surat ke kotak pos.
+725|国の母から手紙が来ました。|Ada surat dari ibu di kampung halaman.
+726|旅行先から葉書を送りました。|Saya mengirim kartu pos dari tempat wisata.
+727|先生に年賀状を書きました。|Saya menulis kartu tahun baru untuk Sensei.
+728|今朝、手紙を出しました。|Pagi ini saya mengirim surat.
+729|友達にメールを書きます。|Saya menulis email untuk teman.
+730|国の家族に荷物を送ります。|Saya mengirim paket untuk keluarga di negara asal.
+731|はがきに切手をはります。|Saya menempel perangko pada kartu pos.
+732|弟は切手を集めています。|Adik laki-laki saya mengoleksi perangko.
+733|お金を封筒に入れます。|Saya memasukkan uang ke amplop.
+734|外国の人に道を聞かれました。|Saya ditanya jalan oleh orang asing.
+735|この本は航空便で送ります。|Buku ini saya kirim lewat pos udara.
+736|船便は安いですが、時間がかかります。|Pos laut murah, tetapi lama.
+737|部屋に荷物を置きました。|Saya menaruh barang di kamar.
+738|このかばんはとても重いです。|Tas ini berat sekali.
+739|新しいパソコンは軽いです。|Komputer baru ini ringan.
+740|友達に本をあげました。|Saya memberi buku kepada teman.
+741|祖母にお金を貰いました。|Saya menerima uang dari nenek.
+742|兄が時計を呉れました。|Kakak laki-laki saya memberi saya jam.
+743|いらない物はすてましょう。|Mari buang barang yang tidak perlu.
+744|そろそろ会議を始めます。|Sebentar lagi rapat kita mulai.
+745|あそこにいるのは誰ですか。|Siapa yang ada di sana itu?
+746|失礼ですが、何方[どなた]ですか。|Maaf, Anda siapa?
+747|あの方は大学の先生です。|Beliau itu dosen.
+748|誕生日は五月五日です。|Ulang tahun saya tanggal 5 Mei.
+749|姉に女の子が生まれました。|Kakak perempuan saya melahirkan anak perempuan.
+750|合格、御目出度うございます。|Selamat atas kelulusannya.
+751|わあ、きれいな花ですね。|Wah, bunganya cantik, ya.
+752|お子さんは何歳ですか。|Berapa umur anak Anda?
+753|娘さんは幾つになりましたか。|Putri Anda sekarang umur berapa?
+754|この子はまだ一歳[いっさい]です。|Anak ini masih satu tahun.
+755|今年、二十歳[はたち]になりました。|Tahun ini saya genap dua puluh tahun.
+756|今日は何日[なんにち]ですか。|Hari ini tanggal berapa?
+757|四月一日に入社しました。|Saya masuk perusahaan tanggal 1 April.
+758|二日[ふつか]の朝、出発します。|Saya berangkat tanggal 2 pagi.
+759|三日[みっか]間、雨でした。|Hujan selama tiga hari.
+760|四日[よっか]は仕事が休みです。|Tanggal 4 saya libur kerja.
+761|五日[いつか]に友達が来ます。|Teman datang tanggal 5.
+762|六日[むいか]まで旅行します。|Saya berwisata sampai tanggal 6.
+763|七日[なのか]は母の誕生日です。|Tanggal 7 ulang tahun ibu.
+764|八日[ようか]にテストがあります。|Ada tes tanggal 8.
+765|九日[ここのか]の午後は空いています。|Tanggal 9 siang saya kosong.
+766|レポートは十日[とおか]までに出します。|Laporan diserahkan paling lambat tanggal 10.
+767|十一日[じゅういちにち]は日曜日です。|Tanggal 11 hari Minggu.
+768|駅まで歩きます。|Saya berjalan kaki ke stasiun.
+769|電車で学校に通っています。|Saya pergi-pulang sekolah naik kereta.
+770|八時の電車に乗ります。|Saya naik kereta pukul delapan.
+771|次の駅で降ります。|Saya turun di stasiun berikutnya.
+772|切符を二枚買いました。|Saya membeli dua tiket.
+773|次のバスは十時です。|Bus berikutnya pukul sepuluh.
+774|東京駅で乗り換えてください。|Silakan transit di Stasiun Tokyo.
+775|各駅に止まる電車に乗りました。|Saya naik kereta yang berhenti di setiap stasiun.
+776|急行は小さい駅に止まりません。|Kereta ekspres tidak berhenti di stasiun kecil.
+777|特急で行けば一時間で着きます。|Dengan kereta ekspres terbatas, sampai dalam satu jam.
+778|新幹線はとてもはやいです。|Shinkansen sangat cepat.
+779|地下鉄で会社へ行きます。|Saya pergi ke kantor naik kereta bawah tanah.
+780|電車は三番線[ばんせん]から出ます。|Kereta berangkat dari jalur tiga.
+781|京都行きは何番線[なんばんせん]ですか。|Yang ke Kyoto di jalur berapa?
+782|父は自動車の工場で働いています。|Ayah bekerja di pabrik mobil.
+783|週末は車で海へ行きます。|Akhir pekan saya ke pantai naik mobil.
+784|母は車を運転することができます。|Ibu bisa mengemudikan mobil.
+785|友達を駅まで送ります。|Saya mengantar teman sampai stasiun.
+786|駐車場は建物のうしろにあります。|Tempat parkir ada di belakang gedung.
+787|ここに車を止めないでください。|Jangan parkir mobil di sini.
+788|自転車で買い物に行きます。|Saya pergi berbelanja naik sepeda.
+789|兄はバイクで通勤しています。|Kakak laki-laki saya berangkat kerja naik motor.
+790|バスを二十分待ちました。|Saya menunggu bus dua puluh menit.
+791|飛行機で大阪へ行きます。|Saya pergi ke Osaka naik pesawat.
+792|船で島へわたります。|Kami menyeberang ke pulau naik kapal.
+793|タクシーの乗り場はあちらです。|Tempat naik taksi di sebelah sana.
+794|空港まで友達をむかえに行きます。|Saya menjemput teman ke bandara.
+795|駅の時刻表を見てください。|Silakan lihat jadwal di stasiun.
+796|時間がないので、急ぎましょう。|Waktunya mepet, ayo bergegas.
+797|空港まで何の位かかりますか。|Berapa lama sampai ke bandara?
+798|学校まで三十分掛かります。|Butuh tiga puluh menit sampai sekolah.
+799|私[わたし]のうちは公園に近いです。|Rumah saya dekat dengan taman.
+800|会社はうちから遠いです。|Kantor saya jauh dari rumah.
+801|朝からずっと勉強しています。|Saya belajar terus sejak pagi.
+802|彼は何時も元気です。|Dia selalu bersemangat.
+803|日曜日は大抵うちにいます。|Hari Minggu biasanya saya di rumah.
+804|この公園にはよく来ます。|Saya sering datang ke taman ini.
+805|時々、映画館へ行きます。|Kadang-kadang saya pergi ke bioskop.
+806|休みは日曜日だけです。|Liburnya hanya hari Minggu.
+807|駅へはどうやって行きますか。|Bagaimana caranya ke stasiun?
+808|毎日三十分歩きます。|Setiap hari saya berjalan kaki tiga puluh menit.
+809|この道は車が多いです。|Jalan ini banyak mobilnya.
+810|この道を真っ直ぐ行ってください。|Silakan jalan lurus di jalan ini.
+811|次の角を右に曲がります。|Belok kanan di sudut berikutnya.
+812|橋を渡ると、学校があります。|Setelah menyeberangi jembatan, ada sekolah.
+813|先生が文法を説明します。|Guru menjelaskan tata bahasa.
+814|角に花屋があります。|Ada toko bunga di sudut jalan.
+815|交差点で車がたくさん止まっています。|Banyak mobil berhenti di persimpangan.
+816|信号が青になりました。|Lampu lalu lintas sudah hijau.
+817|銀行の左に本屋があります。|Di sebelah kiri bank ada toko buku.
+818|右の手でペンを持ちます。|Saya memegang pena dengan tangan kanan.
+819|川に長い橋があります。|Ada jembatan panjang di sungai.
+820|太陽は東から上がります。|Matahari terbit dari timur.
+821|太陽は西にしずみます。|Matahari terbenam di barat.
+822|南の島へ行きたいです。|Saya ingin pergi ke pulau di selatan.
+823|北の地方は冬が寒いです。|Daerah utara musim dinginnya dingin.
+824|駅は幾つ目ですか。|Stasiunnya yang ke berapa dari sini?
+825|1つ目の信号を左に曲がります。|Belok kiri di lampu lalu lintas pertama.
+826|2つ目の駅で降りてください。|Silakan turun di stasiun kedua.
+827|3つ目の角に病院があります。|Di sudut ketiga ada rumah sakit.
+828|隣の人にあいさつしました。|Saya menyapa tetangga sebelah.
+829|銀行と本屋の間にカフェがあります。|Ada kafe di antara bank dan toko buku.
+830|うちの近くに川があります。|Ada sungai di dekat rumah saya.
+831|つくえの上にかぎを置きました。|Saya menaruh kunci di atas meja.
+832|ベッドの下にくつ下がありました。|Ada kaus kaki di bawah tempat tidur.
+833|駅の前で会いましょう。|Ayo bertemu di depan stasiun.
+834|寝る前に薬を飲みます。|Saya minum obat sebelum tidur.
+835|私[わたし]の後ろに並んでください。|Silakan antre di belakang saya.
+836|かばんの中を見ます。|Saya melihat ke dalam tas.
+837|外は雨が降っています。|Di luar sedang hujan.
+838|彼処に交番があります。|Di sana ada pos polisi.
+839|此処で待っていてください。|Tunggulah di sini.
+840|荷物は其処に置いてください。|Taruh barangnya di situ.
+841|トイレは何処ですか。|Toiletnya di mana?
+842|午後は友達と出掛けます。|Siang nanti saya pergi dengan teman.
+843|部屋から猫が出て来ました。|Seekor kucing keluar dari kamar.
+844|飛行機は三時に着きます。|Pesawat tiba pukul tiga.
+845|明日、先生に会います。|Besok saya bertemu Sensei.
+846|駅で友達を待ちます。|Saya menunggu teman di stasiun.
+847|日曜日は彼女とデートします。|Hari Minggu saya berkencan dengan pacar.
+848|友達と映画を見る約束をしました。|Saya berjanji akan menonton film dengan teman.
+849|今日は用事があるので帰ります。|Hari ini saya ada urusan, jadi saya pulang.
+850|土曜日は都合がいいです。|Hari Sabtu saya bisa.
+851|すみません、明日は都合が悪いです。|Maaf, besok saya tidak bisa.
+852|ここでたばこを吸っては駄目です。|Tidak boleh merokok di sini.
+853|予定を変えてもいいですか。|Boleh saya mengubah jadwalnya?
+854|今日は御出掛けですか。|Mau pergi, ya, hari ini?
+855|良かったら、これを使ってください。|Kalau berkenan, silakan pakai ini.
+856|済みません、もう一度言ってください。|Maaf, tolong ulangi sekali lagi.
+857|高いです。でも、ほしいです。|Mahal. Tetapi saya menginginkannya.
+858|この靴は一寸大きいです。|Sepatu ini agak kebesaran.
+859|試合が中止で残念です。|Sayang sekali pertandingannya dibatalkan.
+860|今度、いっしょに食事しましょう。|Lain kali ayo makan bersama.
+861|「行ってきます。」と言って、うちを出ました。|Saya keluar rumah sambil berkata, "Saya berangkat."
+862|行ってらっしゃい。気をつけてね。|Selamat jalan. Hati-hati, ya.
+863|只今。ああ、疲れた。|Saya pulang. Aduh, capek.
+864|お帰りなさい。ご飯ができていますよ。|Selamat datang. Makanannya sudah siap, lho.
+865|彼の家は駅の近くです。|Rumahnya dekat stasiun.
+866|私[わたし]の部屋は二階にあります。|Kamar saya di lantai dua.
+867|窓から山が見えます。|Gunung terlihat dari jendela.
+868|ドアをノックしてください。|Silakan ketuk pintunya.
+869|暑いので、窓を開けます。|Karena panas, saya membuka jendela.
+870|ドアを閉めてください。|Tolong tutup pintunya.
+871|出かける時、鍵をかけます。|Saya mengunci pintu saat pergi.
+872|子供はベッドで寝ています。|Anak itu tidur di ranjang.
+873|和室にはたたみがあります。|Kamar bergaya Jepang beralas tatami.
+874|トイレは階段の横にあります。|Toilet ada di samping tangga.
+875|お手洗いをかりてもいいですか。|Boleh saya menumpang ke toilet?
+876|寝る前に布団をしきます。|Saya menggelar futon sebelum tidur.
+877|机の上をかたづけます。|Saya membereskan meja.
+878|椅子が一つ足りません。|Kursinya kurang satu.
+879|どうぞ、こちらに座ってください。|Silakan duduk di sini.
+880|先生は教室の前に立っています。|Guru berdiri di depan kelas.
+881|週末にまとめて洗濯します。|Akhir pekan saya mencuci sekaligus.
+882|毎週日曜日に部屋を掃除します。|Saya membersihkan kamar setiap Minggu.
+883|塵は朝八時までに出してください。|Keluarkan sampah paling lambat pukul delapan pagi.
+884|古い雑誌を捨てました。|Saya membuang majalah lama.
+885|かばんを椅子の上に置きます。|Saya menaruh tas di atas kursi.
+886|今、大阪に住んでいます。|Sekarang saya tinggal di Osaka.
+887|ここに住所を書いてください。|Tulis alamat Anda di sini.
+888|牛乳は冷蔵庫に入れてください。|Masukkan susunya ke kulkas.
+889|この洗濯機は音が大きいです。|Suara mesin cuci ini keras.
+890|掃除機で床をきれいにします。|Saya membersihkan lantai dengan penyedot debu.
+891|あの高い建物は何ですか。|Gedung tinggi itu apa?
+892|会社の寮に住んでいます。|Saya tinggal di asrama perusahaan.
+893|このビルの中に銀行があります。|Di dalam gedung ini ada bank.
+894|階段で三階まで上がります。|Saya naik tangga sampai lantai tiga.
+895|くつ売り場は何階[なんかい]ですか。|Konter sepatu di lantai berapa?
+896|受付は一階[いっかい]にあります。|Resepsionis ada di lantai satu.
+897|食堂は二階[にかい]です。|Kantin di lantai dua.
+898|教室は三階[さんがい]にあります。|Ruang kelas ada di lantai tiga.
+899|私[わたし]の部屋は四階[よんかい]です。|Kamar saya di lantai empat.
+900|地下に駐車場があります。|Ada tempat parkir di bawah tanah.
+901|来月、引っ越しをします。|Bulan depan saya pindah rumah.
+902|父の転勤で名古屋に来ました。|Saya datang ke Nagoya karena ayah pindah tugas.
+903|このアパートは家賃が安いです。|Sewa apartemen ini murah.
+904|静かな所に住みたいです。|Saya ingin tinggal di tempat yang tenang.
+905|夏休みに田舎へ帰ります。|Saat libur musim panas saya pulang kampung.
+906|図書館では静かにしてください。|Harap tenang di perpustakaan.
+907|駅の前は賑やかです。|Depan stasiun ramai.
+908|コンビニはとても便利です。|Minimarket sangat praktis.
+909|車がないと不便です。|Tanpa mobil jadi repot.
+910|この町は交通が便利です。|Transportasi di kota ini mudah.
+911|庭で野菜を作っています。|Saya menanam sayur di halaman.
+912|木の下で休みました。|Saya beristirahat di bawah pohon.
+913|この町には緑がたくさんあります。|Kota ini banyak kehijauannya.
+914|若い人が町で働いています。|Anak-anak muda bekerja di kota.
+915|人はみんな年を取ります。|Semua orang bertambah tua.
+916|市役所で住所の手続きをします。|Saya mengurus alamat di balai kota.
+917|この公園は広いです。|Taman ini luas.
+918|この道は狭くて、車が通れません。|Jalan ini sempit sehingga mobil tidak bisa lewat.
+919|新しい靴をはいて出かけます。|Saya pergi memakai sepatu baru.
+920|この町には古い家が多いです。|Di kota ini banyak rumah tua.
+921|いらっしゃい。待っていましたよ。|Selamat datang. Sudah kami tunggu, lho.
+922|どうぞ上がってください。|Silakan masuk.
+923|失礼します。お茶をお持ちしました。|Permisi. Saya membawakan teh.
+924|社長は三時にいらっしゃる予定です。|Direktur dijadwalkan datang pukul tiga.
+925|夫は料理が得意です。|Suami saya jago memasak.
+926|妻は看護師です。|Istri saya perawat.
+927|ご主人のお仕事は何ですか。|Apa pekerjaan suami Anda?
+928|奥さんはお元気ですか。|Apakah istri Anda sehat?
+929|友達を家族に紹介しました。|Saya memperkenalkan teman kepada keluarga.
+930|此方は会社の田中さんです。|Ini Pak Tanaka dari perusahaan kami.
+931|これからお世話になります。|Mulai sekarang saya akan banyak merepotkan Anda.
+932|先生は今、研究室にいらっしゃいます。|Sensei sekarang ada di ruang penelitian.
+933|兄はまだ独身です。|Kakak laki-laki saya masih lajang.
+934|姉は来年結婚します。|Kakak perempuan saya menikah tahun depan.
+935|僕は十八歳です。|Aku delapan belas tahun.
+936|色々お世話になりました。|Terima kasih atas segala bantuannya.
+937|此方こそ、よろしくお願いします。|Justru saya yang mohon bantuannya.
+938|雨だから、気を付けて帰ってください。|Hujan, hati-hati di jalan pulang.
+939|ここで遊ぶのは危ないです。|Bermain di sini berbahaya.
+940|週末は何をしますか。|Akhir pekan mau melakukan apa?
+941|来月の初めに国へ帰ります。|Awal bulan depan saya pulang ke negara asal.
+942|今年も終わりが近いです。|Tahun ini pun sudah hampir berakhir.
+943|一昨日、歯医者へ行きました。|Kemarin lusa saya pergi ke dokter gigi.
+944|明後日は休みです。|Lusa libur.
+945|先週、京都へ行きました。|Minggu lalu saya pergi ke Kyoto.
+946|今週はとても暑いです。|Minggu ini sangat panas.
+947|来週、テストがあります。|Minggu depan ada tes.
+948|先月、仕事を始めました。|Bulan lalu saya mulai bekerja.
+949|今月は休みが少ないです。|Bulan ini hari liburnya sedikit.
+950|来月、家族が日本に来ます。|Bulan depan keluarga saya datang ke Jepang.
+951|部屋の電気がついています。|Lampu kamarnya menyala.
+952|暗いから、電気を点けましょう。|Gelap, ayo nyalakan lampu.
+953|寝る前にテレビを消します。|Saya mematikan televisi sebelum tidur.
+954|この部屋は明るいです。|Ruangan ini terang.
+955|冬は早く暗くなります。|Di musim dingin hari cepat gelap.
+956|暑いので、エアコンをつけました。|Karena panas, saya menyalakan AC.
+957|つまみを右に回します。|Putar kenopnya ke kanan.
+958|このドアは引いて開けます。|Pintu ini dibuka dengan ditarik.
+959|この時計は動きません。|Jam ini tidak jalan.
+960|となりの部屋から変な音がします。|Terdengar suara aneh dari kamar sebelah.
+961|若し雨だったら、行きません。|Kalau hujan, saya tidak pergi.
+962|寒い朝にストーブが故障しました。|Pemanasnya rusak di pagi yang dingin.
+963|自転車を修理してもらいました。|Sepeda saya diperbaiki.
+964|タクシーを呼んでください。|Tolong panggilkan taksi.
+965|こわれた椅子を直します。|Saya memperbaiki kursi yang rusak.
+966|この会社の製品は有名です。|Produk perusahaan ini terkenal.
+967|祖父は病気で入院しています。|Kakek dirawat di rumah sakit karena sakit.
+968|熱があるので、病院へ行きます。|Karena demam, saya pergi ke rumah sakit.
+969|子供が熱を出しました。|Anak saya demam.
+970|風邪をひいたので、早く寝ます。|Karena masuk angin, saya tidur lebih awal.
+971|学校でインフルエンザがはやっています。|Influenza sedang mewabah di sekolah.
+972|食事の後で薬を飲んでください。|Minumlah obat setelah makan.
+973|寒くて鼻が赤くなりました。|Hidung saya memerah karena dingin.
+974|うさぎは耳が長いです。|Kelinci telinganya panjang.
+975|口を大きく開けてください。|Buka mulut lebar-lebar.
+976|歌いすぎて喉が痛いです。|Tenggorokan saya sakit karena terlalu banyak bernyanyi.
+977|朝から頭が痛いです。|Kepala saya sakit sejak pagi.
+978|食べすぎてお腹が痛いです。|Perut saya sakit karena kebanyakan makan.
+979|手を上げてください。|Angkat tangan.
+980|長く歩いて足が痛くなりました。|Kaki saya sakit setelah berjalan jauh.
+981|どうぞお大事に。|Semoga lekas sembuh.
+982|2、3日[にち]ゆっくり休んでください。|Istirahatlah dengan tenang dua-tiga hari.
+983|注射はあまり痛くなかったです。|Suntikannya tidak begitu sakit.
+984|歯が痛いので、歯医者に行きます。|Gigi saya sakit, jadi saya pergi ke dokter gigi.
+985|祖母は一人で住んでいます。|Nenek tinggal sendirian.
+986|健康のために毎朝走っています。|Demi kesehatan, saya berlari setiap pagi.
+987|病院で健康保険証を出します。|Saya menyerahkan kartu asuransi kesehatan di rumah sakit.
+988|お風呂に入って体を温めます。|Saya menghangatkan tubuh dengan berendam.
+989|野菜は体にいいです。|Sayur baik untuk tubuh.
+990|今日は体の調子がいいです。|Hari ini kondisi badan saya baik.
+991|たくさん歩いて疲れました。|Saya lelah setelah banyak berjalan.
+992|ゆうべ遅く寝たので眠いです。|Saya mengantuk karena semalam tidur larut.
+993|早くよくなってください。|Semoga cepat sembuh.
+994|引っ越しの準備は大変です。|Persiapan pindah rumah itu repot.
+995|最近、忙しくて本が読めません。|Akhir-akhir ini saya sibuk sehingga tidak bisa membaca buku.
+996|母は私[わたし]の健康を心配しています。|Ibu mengkhawatirkan kesehatan saya.
+997|父は煙草をやめました。|Ayah sudah berhenti merokok.
+998|外で大きく息を吸います。|Saya menghirup napas dalam-dalam di luar.
+999|この店は禁煙です。|Di toko ini dilarang merokok.
+1000|少し休めば大丈夫です。|Istirahat sebentar juga tidak apa-apa.
+1001|無理をしないでください。|Jangan memaksakan diri.
+1002|夏の前にダイエットを始めます。|Saya mulai diet sebelum musim panas.
+1003|この歌を聞くと、国を思い出します。|Kalau mendengar lagu ini, saya teringat kampung halaman.
+1004|一人の夜は寂しいです。|Malam sendirian terasa sepi.
+1005|久しぶりですね。何年ぶりですか。|Lama tidak bertemu, ya. Sudah berapa tahun?
+1006|先生、お元気ですか。|Sensei, apa kabar?
+1007|お蔭様で、元気になりました。|Berkat Anda, saya sudah sehat.
+1008|大使館でビザをもらいました。|Saya mendapat visa di kedutaan.
+1009|これは私[わたし]の大切な写真です。|Ini foto yang berharga bagi saya.
+1010|大事な鍵を無くしました。|Saya menghilangkan kunci penting.
+1011|友達に傘を貸しました。|Saya meminjamkan payung kepada teman.
+1012|図書館で本を借ります。|Saya meminjam buku di perpustakaan.
+1013|借りた本は来週返します。|Buku pinjaman akan saya kembalikan minggu depan.
+1014|時間を無駄にしたくないです。|Saya tidak mau menyia-nyiakan waktu.
+1015|ビザを取るには写真が要ります。|Untuk mengurus visa perlu foto.
+1016|えっ、もう十二時ですか。|Eh, sudah pukul dua belas?
+1017|その話は本当ですか。|Apakah cerita itu benar?
+1018|私[わたし]に嘘をつかないでください。|Jangan berbohong kepada saya.
+1019|今日あった事を母に話します。|Saya menceritakan kejadian hari ini kepada ibu.
+1020|家族の健康を祈りました。|Saya mendoakan kesehatan keluarga.
+1021|この絵に触らないでください。|Jangan sentuh lukisan ini.
+1022|将来の仕事について考えます。|Saya memikirkan pekerjaan di masa depan.
+1023|私[わたし]の夢は先生になることです。|Cita-cita saya menjadi guru.
+1024|来年、日本へ留学します。|Tahun depan saya belajar ke Jepang.
+1025|大学で海の生き物を研究しています。|Saya meneliti makhluk laut di universitas.
+1026|彼女は有名な研究者です。|Dia peneliti terkenal.
+1027|卒業したら大学院に進みます。|Setelah lulus saya akan lanjut ke pascasarjana.
+1028|私[わたし]の専門は経済です。|Bidang keahlian saya ekonomi.
+1029|日本の経済を勉強しています。|Saya mempelajari ekonomi Jepang.
+1030|高校で美術の先生をしています。|Saya menjadi guru seni rupa di SMA.
+1031|地球は丸いです。|Bumi itu bulat.
+1032|日本の文化に就いて調べます。|Saya mencari tahu tentang budaya Jepang.
+1033|父は会社を辞めて店を始めました。|Ayah berhenti dari perusahaan lalu membuka toko.
+1034|旅行の計画を考えています。|Saya sedang memikirkan rencana liburan.
+1035|宿題はもう終わりました。|PR-nya sudah selesai.
+1036|弟はまだ寝ています。|Adik laki-laki saya masih tidur.
+1037|此れから出かけます。|Sekarang saya mau berangkat.
+1038|朝起きて、然して散歩します。|Saya bangun pagi, lalu berjalan-jalan.
+1039|仕事の後、映画を見ます。|Setelah kerja saya menonton film.
+1040|もう直ぐ夏休みです。|Sebentar lagi libur musim panas.
+1041|うちに着いたら直ぐ電話します。|Begitu sampai rumah, saya segera menelepon.
+1042|後でまた来ます。|Nanti saya datang lagi.
+1043|明日、亦会いましょう。|Besok kita bertemu lagi.
+1044|金曜日迄にお金を払ってください。|Bayarlah paling lambat hari Jumat.
+1045|明日は試験です。ですから早く寝ます。|Besok ujian. Karena itu saya tidur lebih awal.
+1046|そんなに急がなくてもいいです。|Tidak perlu terburu-buru sebegitu.
+1047|段々寒くなってきました。|Lama-lama jadi semakin dingin.
+1048|皆さん、こんにちは。|Halo, semuanya.
+1049|この花火は凄いですね。|Kembang api ini luar biasa, ya.
+1050|果物が好きです。特にぶどうが好きです。|Saya suka buah. Terutama anggur.
+1051|バスが中々来ません。|Busnya tidak kunjung datang.
+1052|この店は小さいですが、有名です。|Toko ini kecil, tetapi terkenal.
+1053|行きたいですが、時間がありません。|Saya ingin pergi, tetapi tidak ada waktu.
+1054|高いけど、買います。|Mahal, tetapi saya beli.
+1055|肉は食べるけど、魚は食べません。|Saya makan daging, tetapi tidak makan ikan.
+1056|そうですね、少し考えさせてください。|Hmm, beri saya waktu untuk berpikir sebentar.
+1057|失礼ですが、お名前は？|Maaf, nama Anda siapa?
+1058|分からない時は先生に聞きます。|Kalau tidak mengerti, saya bertanya kepada guru.
+1059|あのー、駅はどこですか。|Anu, stasiunnya di mana, ya?
+1060|えーっと、何でしたっけ。|Eh, apa tadi, ya?
+1061|どうして日本語を勉強していますか。|Kenapa Anda belajar bahasa Jepang?
+1062|もう遅いです。ですから帰りましょう。|Sudah larut. Karena itu, ayo pulang.
+1063|そうですか。それはよかったですね。|Oh, begitu. Syukurlah.
+1064|先生の説明はよく分かります。|Penjelasan Sensei mudah saya pahami.
+1065|子供達が歌っています。|Anak-anak sedang bernyanyi.
+1066|はさみで指を切りました。|Jari saya teriris gunting.
+1067|寒くて指先が冷たいです。|Ujung jari saya dingin karena kedinginan.
+1068|切手を五枚[まい]ください。|Minta lima lembar perangko.
+1069|鳥が空を飛んでいます。|Burung terbang di langit.
+1070|重いかばんで肩が痛いです。|Bahu saya sakit karena tas yang berat.
+1071|サッカーで足に怪我をしました。|Kaki saya cedera saat bermain sepak bola.
+1072|薬を飲んだら、痛みがなくなりました。|Setelah minum obat, rasa sakitnya hilang.
+1073|きりんは首が長いです。|Jerapah lehernya panjang.
+1074|赤ちゃんが母親の乳首をすいます。|Bayi mengisap puting ibunya.
+1075|この辺りに郵便局はありますか。|Apakah di sekitar sini ada kantor pos?
+1076|猫がベッドの下に隠れる。|Kucing bersembunyi di bawah ranjang.
+1077|先生の言葉に心が温かくなりました。|Hati saya jadi hangat karena kata-kata Sensei.

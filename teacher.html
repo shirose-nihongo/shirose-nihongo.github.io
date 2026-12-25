@@ -252,7 +252,7 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261213t";
+import * as FB from "./js/firebase-sync.js?v=20261225a";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261213a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261212i";
 import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261215b";
@@ -462,9 +462,9 @@ async function renderKposTab(){
 }
 function kposDraw(){
   const S = state.kpos, q = S.q.trim().toLowerCase(), PER = 50;
-  const idx = S.rows.map((it,i)=>i).filter(i => !q || (S.rows[i].kata+S.rows[i].kana+S.rows[i].arti).toLowerCase().includes(q));
+  const idx = S.rows.map((it,i)=>i).filter(i => !S.rows[i].pindah && (!q || (S.rows[i].kata+S.rows[i].kana+S.rows[i].arti).toLowerCase().includes(q)));
   const pages = Math.max(1, Math.ceil(idx.length / PER)); S.page = Math.min(S.page, pages-1);
-  const cnt = k => S.rows.filter(it => (it.pos||[]).includes(k)).length;
+  const cnt = k => S.rows.filter(it => !it.pindah && (it.pos||[]).includes(k)).length;
   return `<div class="panel"><h2>🏷️ Kategori Kosakata</h2>
     <p style="color:var(--gray);font-size:13px;">Centang kelas kata tiap kosakata (boleh lebih dari satu). Perubahan langsung tampil di Materi &amp; Pelajaran siswa. Data asli tidak diubah.</p>
     ${S.err ? `<div class="alert alert-err">Tidak bisa membaca/menulis override: ${escHtml(S.err)}. Publish rule <code>kosakata_pos</code> (lihat firestore.rules.example).</div>` : ""}
@@ -472,7 +472,7 @@ function kposDraw(){
       <select onchange="kposLv(this.value)">${["n5","n4","n3","n2","n1"].map(l=>`<option value="${l}" ${l===S.lv?"selected":""}>${l.toUpperCase()}</option>`).join("")}</select>
       <input id="kpos-q" placeholder="Cari kata / arti…" value="${escHtml(S.q)}" oninput="kposQ(this.value)" style="flex:1;min-width:160px;"/>
     </div>
-    <div style="font-size:13px;color:var(--gray);margin-bottom:8px;">${KPOS.map(([k,l])=>`${l}: <b>${cnt(k)}</b>`).join(" · ")} · Total ${S.rows.length}</div>
+    <div style="font-size:13px;color:var(--gray);margin-bottom:8px;">${KPOS.map(([k,l])=>`${l}: <b>${cnt(k)}</b>`).join(" · ")} · Total ${S.rows.filter(it => !it.pindah).length}</div>
     <div style="overflow:auto;"><table><thead><tr><th>#</th><th>Kata</th><th>Arti</th>${KPOS.map(([k,l])=>`<th>${l}</th>`).join("")}<th></th></tr></thead><tbody>
     ${idx.slice(S.page*PER,(S.page+1)*PER).map(i=>{const it=S.rows[i];return `<tr><td>${i+1}</td><td><b>${escHtml(it.kata)}</b><br><small>${escHtml(it.kana||"")}</small></td><td>${escHtml((it.arti||"").slice(0,60))}</td>
       ${KPOS.map(([k])=>`<td style="text-align:center;"><input type="checkbox" ${(it.pos||[]).includes(k)?"checked":""} onchange="kposSet(${i},'${k}',this.checked)"/></td>`).join("")}
@@ -836,7 +836,7 @@ window.hapusSiswa = async (uid) => {
 const _materiLen = {};
 async function _jumlahMateri(lvl){
   if (_materiLen[lvl]) return _materiLen[lvl];
-  const len = async (f) => { try { const d = await fetch(`./data/${f}-${lvl}.json`).then(r => r.json()); return Array.isArray(d) ? d.length : (d.items?.length || 0); } catch(_) { return 0; } };
+  const len = async (f) => { try { const d = await fetch(`./data/${f}-${lvl}.json`).then(r => r.json()); return Array.isArray(d) ? d.filter(x => !x.pindah).length : (d.items?.length || 0); } catch(_) { return 0; } };
   const [kos, knj] = await Promise.all([len("kosakata"), len("kanji")]);
   return (_materiLen[lvl] = { kos, knj });
 }
@@ -989,7 +989,7 @@ async function _panelProgres(s){
     const srs = await FB.getSiswaSrsAll(s.uid).catch(() => ({}));
     const bag = await Promise.all(lvls.map(async l => {
       const { kos, knj } = await _jumlahMateri(l);
-      const bun = await _getJson(`./data/bunpou-${l}.json`).then(d => Array.isArray(d) ? d.length : (d.items?.length || 0)).catch(() => 0);
+      const bun = await _getJson(`./data/bunpou-${l}.json`).then(d => Array.isArray(d) ? d.filter(x => !x.pindah).length : (d.items?.length || 0)).catch(() => 0);
       const kartu = srs[l] || {};
       let mk = 0, mb = 0; for (const [key, c] of Object.entries(kartu)) if (c && c.mastered) { if (key[0] === "k") mk++; else if (key[0] === "b") mb++; }
       const tot = kos + knj + bun, p = _pct(mk + mb, tot);

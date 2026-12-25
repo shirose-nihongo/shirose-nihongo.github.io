@@ -1,0 +1,250 @@
+401|発送に間に合うよう、徹夜で荷造りを終えた。|Demi mengejar jadwal kirim, pengemasan kuselesaikan semalam suntuk.
+402|流されないように、舟を太いロープで杭につないだ。|Agar tak hanyut, perahu ditambatkan ke pancang dengan tali tebal.
+403|寒そうな赤ん坊を、毛布でそっと包[くる]んだ。|Bayi yang tampak kedinginan itu kubungkus lembut dengan selimut.
+404|冬物の衣類は嵩張って、引き出しに収まらない。|Pakaian musim dingin makan tempat dan tak muat di laci.
+405|この顕微鏡は軽いので、野外へも持ち運べる。|Mikroskop ini ringan sehingga bisa dibawa ke lapangan.
+406|慌てていたのか、靴下を裏表も上下も逆様に履いていた。|Mungkin karena buru-buru, kaus kakinya dipakai terbalik luar dalam dan atas bawah.
+407|寒さのあまり、彼はしきりに両手を擦っていた。|Saking dinginnya, ia terus menggosok-gosok kedua tangannya.
+408|古い時計をばらして、部品を一つずつ磨いた。|Jam tua itu kubongkar lalu komponennya kugosok satu per satu.
+409|口の軽い友人に、誕生日の計画をばらされた。|Rencana ulang tahun itu dibocorkan oleh temanku yang tak bisa jaga rahasia.
+410|一晩の降雪で、車がすっかり雪に埋まった。|Salju semalam membuat mobil terkubur sepenuhnya.
+411|開業二十年を機に、店の看板を一新した。|Bertepatan dengan dua puluh tahun usaha, papan nama toko diperbarui total.
+412|彼は職を転々とした末に、陶工に落ち着いた。|Setelah gonta-ganti pekerjaan, ia akhirnya menetap sebagai perajin tembikar.
+413|新素材を使い、靴底の耐久性を高めた。|Daya tahan sol sepatu ditingkatkan dengan bahan baru.
+414|台風に備え、窓に板を打ちつけた。|Bersiap menghadapi topan, papan kupakukan di jendela.
+415|会議では、いつも端の席に座ることにしている。|Saat rapat, aku selalu memilih duduk di kursi paling ujung.
+416|大通りに面した部屋は、夜も騒がしい。|Kamar yang menghadap jalan raya berisik bahkan di malam hari.
+417|父は単身で大阪に赴任している。|Ayah bertugas di Osaka tanpa membawa keluarga.
+418|この病院は、明治の初めに創立された。|Rumah sakit ini didirikan pada awal zaman Meiji.
+419|町の図書館が、開館三十周年の催しを開く。|Perpustakaan kota menggelar acara peringatan tiga puluh tahun berdirinya.
+420|当社は何よりも、現場の声を重んじる。|Perusahaan kami mengutamakan suara dari lapangan di atas segalanya.
+421|選手団は国旗を高く掲げて入場した。|Kontingen atlet masuk dengan mengibarkan tinggi bendera negara.
+422|新市長は、待機児童の解消を公約に掲げた。|Wali kota baru mengusung janji menghapus daftar tunggu penitipan anak.
+423|この区域では、花火の使用が条例で禁じられている。|Di kawasan ini kembang api dilarang oleh peraturan daerah.
+424|連絡が一か月途絶えた会員は、退会と見なされる。|Anggota yang tak berkabar sebulan dianggap mengundurkan diri.
+425|劇団は秋の公演に向けて、裏方を募っている。|Kelompok teater itu merekrut kru belakang panggung untuk pementasan musim gugur.
+426|返事のない日が続き、不安が募る一方だった。|Hari tanpa balasan terus berlanjut, kecemasanku makin menjadi.
+427|母校は来年度から共学になるそうだ。|Kabarnya almamaterku akan menerima siswa putra putri mulai tahun ajaran depan.
+428|在籍する学生には、図書館の利用が認められる。|Mahasiswa yang terdaftar diizinkan memakai perpustakaan.
+429|応募者の総数は、予想の三倍に達した。|Total pelamar mencapai tiga kali lipat perkiraan.
+430|復旧の見込みは、今のところ立っていない。|Sejauh ini belum ada gambaran kapan bisa pulih.
+431|働きながら、修士課程を修了した。|Ia menamatkan program magister sambil bekerja.
+432|週に一度、個人宅で三味線のレッスンを受けている。|Seminggu sekali aku les shamisen di rumah guru.
+433|今日の成功は、偏に皆様のご支援の賜物です。|Keberhasilan hari ini semata-mata berkat dukungan Anda sekalian.
+434|意見が割れたため、行き先は多数決で決めた。|Karena pendapat terbelah, tujuan ditentukan lewat suara terbanyak.
+435|次の議長には、最年少の委員が指名された。|Anggota termuda ditunjuk sebagai ketua sidang berikutnya.
+436|予算案は、理事会の承認を得る必要がある。|Rancangan anggaran perlu mendapat persetujuan dewan pengurus.
+437|漫然と練習を繰り返しても、上達は望めない。|Mengulang latihan asal-asalan tak akan membuahkan kemajuan.
+438|校長が率先して、通学路の雪かきをした。|Kepala sekolah turun tangan lebih dulu menyekop salju di jalur siswa.
+439|監査で、経理上の不備が指摘された。|Dalam audit ditemukan dan disoroti kekurangan pembukuan.
+440|合併を機に、会社の名称が変わった。|Setelah penggabungan, nama perusahaan berubah.
+441|還暦を迎えた恩師を囲んで、宴を開いた。|Kami mengadakan jamuan mengelilingi guru kami yang genap enam puluh tahun.
+442|勤勉な彼は、誰よりも早く工房に来る。|Ia yang tekun datang ke bengkel lebih awal daripada siapa pun.
+443|練習に熱中するあまり、学業が疎かになった。|Terlalu asyik berlatih, pelajarannya terbengkalai.
+444|生徒たちが自主的に、浜辺の清掃を始めた。|Para siswa atas inisiatif sendiri mulai membersihkan pantai.
+445|社長自ら店頭に立ち、客の声を聞いた。|Direktur utama sendiri berdiri di toko dan mendengarkan pelanggan.
+446|読み込めば、作者の意図は自ずから明らかになる。|Jika dibaca mendalam, maksud pengarang akan jelas dengan sendirinya.
+447|隣の話し声に気が散って、原稿が進まない。|Perhatianku buyar oleh obrolan sebelah, naskah pun tak maju-maju.
+448|ぶうぶう言う暇があったら、手を動かしなさい。|Kalau sempat menggerutu, lebih baik tanganmu yang bergerak.
+449|しばらく刀を研がないでいると、切れ味が鈍る。|Kalau pisau lama tak diasah, ketajamannya menurun.
+450|母に会いたい一心で、少年は峠を越えた。|Terdorong satu keinginan bertemu ibunya, bocah itu melintasi celah gunung.
+451|地元出身の力士が勝ち進み、町は俄然活気づいた。|Pesumo asal daerah itu terus menang, kota mendadak bergairah.
+452|祖母は百人一首をすべて暗唱できる。|Nenek hafal luar kepala seluruh seratus puisi Hyakunin Isshu.
+453|詳しい数値は、巻末の表を参照してください。|Untuk angka rincinya, silakan rujuk tabel di bagian belakang buku.
+454|彼女は三か国語に堪能で、通訳を任されている。|Ia mahir tiga bahasa sehingga dipercaya menjadi penerjemah lisan.
+455|秋の味覚を堪能する旅に出かけた。|Kami berwisata untuk menikmati puas-puas cita rasa musim gugur.
+456|難問を彼はすらすらと解いてみせた。|Soal sulit itu ia selesaikan dengan lancar begitu saja.
+457|面倒な手続きを後回しにしていたら、期限が過ぎた。|Urusan ribet kutunda terus sampai tenggatnya lewat.
+458|原因を突き詰めていくと、一本の配線に行き着いた。|Ditelusuri sampai akar, penyebabnya ternyata seutas kabel.
+459|発言の要点を、黒板に箇条書きにした。|Pokok-pokok pembicaraan kutulis berbutir di papan tulis.
+460|会の主旨に賛同して、寄付を申し出た。|Sepakat dengan gagasan pokok perkumpulan itu, aku menawarkan donasi.
+461|履歴書の地名の綴りが間違っていた。|Ejaan nama tempat di daftar riwayat hidup ternyata salah.
+462|毎朝十分間、計算のドリルに取り組んでいる。|Setiap pagi sepuluh menit aku mengerjakan latihan hitungan.
+463|彼は病床で、故郷の海を詠んだ詩を書いた。|Di ranjang sakit ia menulis puisi tentang laut kampungnya.
+464|「急がば回れ」という諺が身にしみた。|Peribahasa "biar lambat asal selamat" kini benar-benar terasa.
+465|地道な観察が、大きな発見に結び付いた。|Pengamatan yang tekun membuahkan penemuan besar.
+466|クラスによって授業の進度に差が出ている。|Kemajuan pelajaran mulai berbeda antarkelas.
+467|徒競走でびりだったが、最後まで走りきった。|Lomba lari ia paling buncit, tetapi tetap berlari sampai tuntas.
+468|新学期を前に、文房具の売り場が賑わっている。|Menjelang semester baru, bagian alat tulis ramai.
+469|苦手な単元は、放課後に個別で指導している。|Bab yang sulit dibimbing secara perorangan sepulang sekolah.
+470|来週の試験は、教科書の後半から出題される。|Ujian minggu depan soalnya diambil dari paruh akhir buku pelajaran.
+471|書面だけでなく、口頭でも注意を促した。|Peringatan disampaikan bukan hanya tertulis, tetapi juga lisan.
+472|この史料には、大地震の被害についての記述がある。|Dalam sumber sejarah ini ada uraian tentang kerusakan akibat gempa besar.
+473|万全の体調で本番を迎えられるよう、早めに寝た。|Aku tidur awal agar menyambut hari H dengan kondisi prima.
+474|登山路は難易度によって三つに分かれている。|Jalur pendakian dibagi tiga menurut tingkat kesulitan.
+475|安全基準を満たさない遊具は、撤去された。|Alat bermain yang tak memenuhi standar keselamatan disingkirkan.
+476|完成図を見ると、俄かに意欲が湧いてきた。|Melihat gambar jadinya, semangatku langsung muncul.
+477|徹夜明けなのに、不思議と頭が冴えている。|Habis begadang, anehnya pikiranku justru jernih.
+478|冬の夜空に、月が冴え渡っていた。|Di langit malam musim dingin, bulan bersinar terang tajam.
+479|常連客の名前を度忘れして、冷や汗をかいた。|Mendadak lupa nama pelanggan tetap, aku sampai berkeringat dingin.
+480|壁の塗装が、所々剝げている。|Cat dinding mengelupas di sana-sini.
+481|左右があべこべの手袋をはめていた。|Aku memakai sarung tangan dengan kanan kiri tertukar.
+482|注意書きを見落として、洗ってはいけない服を洗った。|Label peringatan terlewat, aku mencuci baju yang tak boleh dicuci.
+483|当日は、印鑑と身分証をご持参ください。|Pada hari tersebut harap membawa stempel dan kartu identitas.
+484|案の定、傘を持たずに出た弟は濡れて帰ってきた。|Benar saja, adikku yang pergi tanpa payung pulang basah kuyup.
+485|職員による補助金の不正が明るみに出た。|Kecurangan dana subsidi oleh pegawai terungkap.
+486|危険物が見つかった場合は、即刻避難してください。|Bila ditemukan benda berbahaya, segeralah mengungsi saat itu juga.
+487|二度目の反則で、彼は失格となった。|Karena pelanggaran kedua, ia didiskualifikasi.
+488|資料の誤りに気づき、急いで訂正版を配った。|Menyadari kekeliruan di berkas, aku cepat membagikan versi ralat.
+489|平気な顔をしていたが、内心は冷や冷やしていた。|Wajahnya tenang, tetapi dalam hati ia waswas.
+490|手術室の扉の前で、成功をひたすら念じた。|Di depan pintu ruang operasi aku terus berdoa agar berhasil.
+491|経験者と初心者の差は歴然としていた。|Perbedaan orang berpengalaman dan pemula terlihat sangat nyata.
+492|落選の知らせに、支持者は一様に落胆した。|Mendengar kabar kalah, para pendukung serempak kecewa berat.
+493|抽選に外れ、子供はがっくりと肩を落とした。|Tak menang undian, si anak terkulai lemas.
+494|終電には、辛うじて間に合った。|Aku nyaris saja tak terkejar kereta terakhir.
+495|幼い頃の入院を機に、看護の道を志した。|Sejak dirawat semasa kecil, ia bercita-cita menempuh jalan keperawatan.
+496|応募条件を満たしているか、もう一度確認した。|Kupastikan lagi apakah aku memenuhi syarat melamar.
+497|募集の枠はわずか二名だ。|Kuota penerimaannya hanya dua orang.
+498|常識の枠にとらわれない発想が求められる。|Dibutuhkan gagasan yang tak terkungkung bingkai kelaziman.
+499|偏差値だけで学校を選ぶのは、考えものだ。|Memilih sekolah hanya dari nilai standar patut dipertanyakan.
+500|便利さの善し悪しは、使い方次第だ。|Baik buruknya kemudahan bergantung pada cara memakainya.
+501|本物かどうかを見極めるには、長年の経験が要る。|Untuk memastikan asli atau tidak, perlu pengalaman bertahun-tahun.
+502|当社は独自の製法で、味噌を熟成させている。|Perusahaan kami mematangkan miso dengan metode khas sendiri.
+503|何から手をつければいいのか、見当もつかない。|Aku tak punya gambaran sama sekali harus mulai dari mana.
+504|周囲に反対されても、彼は信念を貫いた。|Meski ditentang sekeliling, ia teguh memegang keyakinannya sampai akhir.
+505|弾丸が分厚い板を貫いた。|Peluru menembus papan tebal.
+506|猫が垣根の隙間をするりと潜[くぐ]った。|Kucing itu menyelinap melewati celah pagar tanaman.
+507|長年の念願が叶い、自分の窯を持った。|Impian lama terwujud, ia akhirnya punya tungku sendiri.
+508|決勝点を挙げ、チームは勝利を手中にした。|Dengan mencetak angka penentu, tim itu menggenggam kemenangan.
+509|難航すると思われた交渉は、すんなりまとまった。|Perundingan yang diperkirakan alot ternyata rampung dengan mulus.
+510|在学中に、教員免許を取得した。|Semasa kuliah ia memperoleh lisensi mengajar.
+511|立地も間取りも申し分ない部屋だ。|Kamar ini tanpa cela, baik lokasi maupun tata ruangnya.
+512|成績優秀者は、授業料が免除される。|Siswa berprestasi dibebaskan dari biaya sekolah.
+513|書類に不備があると、受理されません。|Berkas yang tidak lengkap tidak akan diterima.
+514|貴校の教育方針に共感し、志望いたしました。|Saya mendaftar karena sejalan dengan arah pendidikan sekolah Anda.
+515|不利な条件を覆して、小さな会社が受注を勝ち取った。|Membalikkan keadaan yang tak menguntungkan, perusahaan kecil itu memenangi pesanan.
+516|何れの案を選んでも、相応の費用がかかる。|Rencana mana pun yang dipilih, tetap butuh biaya sepadan.
+517|仮に雨天の場合は、体育館で行います。|Seandainya hujan, acara diadakan di gedung olahraga.
+518|被災した商店街は、少しずつ立ち直りつつある。|Deretan toko yang terdampak bencana perlahan bangkit kembali.
+519|姉は大学を首席で卒業した。|Kakak lulus kuliah sebagai yang terbaik.
+520|手がかりもなく人を捜すのは、雲をつかむような話だ。|Mencari orang tanpa petunjuk itu seperti menjaring angin.
+521|駅前でサークルの勧誘を受けた。|Di depan stasiun aku diajak bergabung dengan sebuah klub.
+522|この部品は、古い機種には取り付けられない。|Komponen ini tak bisa dipasang pada tipe lama.
+523|配達員は端末で受領の記録を残す。|Kurir mencatat penerimaan lewat perangkat genggamnya.
+524|最先端の設備を備えた研究所が開設された。|Lembaga riset dengan fasilitas paling mutakhir dibuka.
+525|新型の蓄電池は、性能が大幅に向上した。|Kinerja baterai tipe baru meningkat pesat.
+526|原料高を受け、来月から運賃がアップする。|Akibat mahalnya bahan baku, tarif angkutan naik mulai bulan depan.
+527|ソフトのバージョンアップで、不具合が解消された。|Pembaruan versi perangkat lunak membereskan gangguannya.
+528|祖父は八十にして、携帯の機能を使いこなしている。|Kakek di usia delapan puluh sudah piawai memakai fitur ponsel.
+529|書道では、紙に応じて筆を使い分ける。|Dalam kaligrafi, kuas dipilih berbeda sesuai jenis kertas.
+530|新任教員向けの手引きを作成した。|Kami menyusun buku panduan untuk guru baru.
+531|まずは被害の全容を把握する必要がある。|Pertama-tama perlu memahami keseluruhan skala kerusakan.
+532|自転車に乗るなら、保険への加入を勧めます。|Kalau bersepeda, kami sarankan ikut asuransi.
+533|会員規約に同意しなければ、登録できない。|Tanpa menyetujui ketentuan anggota, tak bisa mendaftar.
+534|鳥は恐竜から進化したと考えられている。|Burung diyakini berevolusi dari dinosaurus.
+535|この展示では、制服の変遷をたどることができる。|Di pameran ini kita bisa menelusuri perubahan seragam dari masa ke masa.
+536|講演の様子は、後日配信される予定だ。|Ceramahnya dijadwalkan disiarkan daring di lain hari.
+537|山菜を無闇に採ると、翌年生えなくなる。|Memetik sayur gunung sembarangan membuatnya tak tumbuh tahun berikutnya.
+538|飲酒して舵を握るなど、以ての外だ。|Memegang kemudi kapal sambil mabuk sungguh tak bisa ditoleransi.
+539|同じ症状が、複数の利用者から報告された。|Gejala serupa dilaporkan oleh beberapa pengguna.
+540|山に入るなら、最低限の装備は整えるべきだ。|Kalau masuk gunung, setidaknya siapkan perlengkapan minimum.
+541|絶版となった図鑑を、ようやく入手した。|Akhirnya kudapatkan ensiklopedia bergambar yang sudah tak dicetak.
+542|暗い所で撮ったので、写真がぶれている。|Dipotret di tempat gelap, fotonya kabur.
+543|批判を浴びても、監督の方針はぶれなかった。|Walau dihujani kritik, garis kebijakan sutradara tak goyah.
+544|寄付は匿名でも受け付けています。|Sumbangan tanpa nama pun kami terima.
+545|事実無根の中傷に対して、法的措置を取った。|Terhadap fitnah tanpa dasar, ia mengambil langkah hukum.
+546|翻訳に三年の歳月を費やした。|Penerjemahan itu memakan waktu tiga tahun.
+547|彼は給料の大半を、古書の収集に費やしている。|Sebagian besar gajinya dihabiskan untuk mengoleksi buku lama.
+548|体によい運動も、程々にしないと膝を痛める。|Olahraga yang menyehatkan pun bila tak sekadarnya akan merusak lutut.
+549|都会より田舎が住みやすいと、一概に決めつけるのは早い。|Terlalu dini memukul rata bahwa desa lebih nyaman dihuni daripada kota.
+550|刑事は写真を繁々と眺めた。|Detektif itu memandangi foto tersebut lekat-lekat berulang kali.
+551|将来有望な若手に、舞台の主役を任せた。|Peran utama dipercayakan kepada pemain muda yang menjanjikan.
+552|詳細は弊社の担当よりご説明いたします。|Rinciannya akan dijelaskan oleh petugas perusahaan kami.
+553|今年は例年より多くの新卒を採用した。|Tahun ini kami merekrut lebih banyak lulusan baru daripada biasanya.
+554|まず事業の概要を、五分でご説明します。|Pertama akan saya jelaskan garis besar usaha ini dalam lima menit.
+555|保存活動にかける彼の情熱は、周囲をも動かした。|Gairahnya pada gerakan pelestarian ikut menggerakkan orang sekitarnya.
+556|接客業では、身嗜みも仕事のうちだ。|Di usaha pelayanan, kerapian penampilan termasuk bagian pekerjaan.
+557|大一番を前に、選手は気合を入れ直した。|Menjelang laga besar, para pemain memompa lagi semangatnya.
+558|彼は落ち着いた表情で、最終面接に臨んだ。|Ia menghadapi wawancara akhir dengan raut tenang.
+559|湖に臨む宿で、一夜を過ごした。|Kami bermalam di penginapan yang menghadap danau.
+560|報告書は、結論から簡潔に書くのがよい。|Laporan sebaiknya ditulis ringkas dimulai dari kesimpulan.
+561|備考の欄に、アレルギーの有無を書き添えた。|Di kolom keterangan kutambahkan ada tidaknya alergi.
+562|現住所が本籍と同じ場合は、同上と記入する。|Bila alamat sekarang sama dengan domisili asal, tulis "idem".
+563|作家のプロフィールは、表紙の裏に載っている。|Profil pengarang dimuat di balik sampul.
+564|基本の業務にプラスアルファの提案ができると強い。|Unggul bila mampu memberi usulan bernilai tambah di luar tugas pokok.
+565|最新の解析技術を駆使して、壁画の下絵を読み取った。|Dengan mengerahkan teknik analisis terbaru, sketsa di bawah lukisan dinding terbaca.
+566|高齢者の通行を考慮して、段差をなくした。|Mempertimbangkan lansia yang melintas, undakan dihilangkan.
+567|父は長年、橋の点検に携わってきた。|Ayah bertahun-tahun berkecimpung dalam pemeriksaan jembatan.
+568|親になる心構えが、少しずつできてきた。|Kesiapan batin menjadi orang tua pelan-pelan terbentuk.
+569|案内係の青年は、どの客にもはきはきと挨拶する。|Pemuda pemandu itu menyapa semua tamu dengan lantang dan jelas.
+570|緊張していても、堂々と振る舞った。|Walau gugup, ia tetap bersikap penuh percaya diri.
+571|釣り人の話には、多少の誇張がつきものだ。|Cerita pemancing biasanya sedikit dilebih-lebihkan.
+572|家族が代わる代わる、病人の看病をした。|Anggota keluarga bergantian merawat si sakit.
+573|何気ない雑談から、新商品の着想が生まれた。|Dari obrolan santai lahir ide produk baru.
+574|鋭い洞察力で、彼は嘘をたちまち見抜いた。|Dengan daya pengamatan tajam, ia segera menembus kebohongan itu.
+575|苦手な客にも、露骨に嫌な顔をしてはいけない。|Pada pelanggan yang menyebalkan pun jangan terang-terangan cemberut.
+576|開封後は、冷蔵庫で保存してください。|Setelah dibuka, simpan di lemari es.
+577|知人の斡旋で、住み込みの仕事が見つかった。|Lewat perantaraan kenalan, aku mendapat pekerjaan dengan tempat tinggal.
+578|百年に一人の逸材と、コーチは舌を巻いた。|Pelatih terkagum menyebutnya bakat yang muncul seabad sekali.
+579|新人の指導は、二年目の社員に任されている。|Pembinaan pegawai baru diserahkan kepada karyawan tahun kedua.
+580|正規の手続きを経ずに持ち出すことはできない。|Tidak boleh dibawa keluar tanpa prosedur resmi.
+581|館内での撮影は、原則として禁止されている。|Pada prinsipnya, memotret di dalam gedung dilarang.
+582|工事は概ね予定通りに進んでいる。|Pembangunan secara umum berjalan sesuai jadwal.
+583|不動産の売り手は、価格を下げようとしない。|Penjual properti itu tak mau menurunkan harga.
+584|求人が多く、労働市場は売り手に有利な状況だ。|Lowongan banyak, pasar kerja menguntungkan pihak pencari kerja.
+585|会場が手狭になりました。就きましては、移転いたします。|Tempatnya sudah sempit; sehubungan dengan itu kami akan pindah.
+586|日系企業が多く進出した工業団地に、和食の店ができた。|Di kawasan industri yang banyak dimasuki perusahaan Jepang, berdiri warung masakan Jepang.
+587|外資系企業に転職して、会議が英語になった。|Setelah pindah ke perusahaan asing, rapat jadi berbahasa Inggris.
+588|得た利益の一部を、植林に充てている。|Sebagian laba dialokasikan untuk penghijauan.
+589|出張の経費は、月末にまとめて精算する。|Biaya dinas dipertanggungjawabkan sekaligus di akhir bulan.
+590|地域の食料を寄付するフードバンクが発足した。|Bank pangan yang menyalurkan donasi makanan setempat diluncurkan.
+591|研究用の細胞は、専用のバンクに保管されている。|Sel untuk penelitian disimpan di bank khusus.
+592|多額の負債を抱え、老舗は再建を目指している。|Memikul utang besar, toko tua itu berupaya membangun diri kembali.
+593|繁忙期には、人材会社から派遣を受ける。|Di musim sibuk, kami menerima tenaga kiriman dari agen.
+594|彼はエリートの道を捨てて、漁師になった。|Ia meninggalkan jalur elit dan menjadi nelayan.
+595|避難所では、まず飲み水の確保が急がれた。|Di pengungsian, yang paling mendesak adalah menjamin air minum.
+596|夫婦は海辺の町で、小さな宿を営んでいる。|Pasangan itu mengelola penginapan kecil di kota tepi laut.
+597|土地の売買には、登記の確認が欠かせない。|Dalam jual beli tanah, pengecekan sertifikat mutlak perlu.
+598|社内の規定により、副業には届け出が必要だ。|Menurut ketentuan perusahaan, kerja sampingan harus dilaporkan.
+599|猛暑の影響で、氷菓の売れ行きが好調だ。|Berkat cuaca terik, penjualan es laris.
+600|彼は地道な対応で、客との信頼関係を築いた。|Dengan layanan yang tekun, ia membangun kepercayaan pelanggan.
+601|百科事典の動物のセクションを読みふける。|Aku asyik membaca bagian hewan di ensiklopedia.
+602|彼女は経理のセクションに異動になった。|Ia dipindahkan ke seksi akuntansi.
+603|輸出の回復で、景気がようやく上向いてきた。|Berkat pulihnya ekspor, ekonomi akhirnya membaik.
+604|この古い道具は、今でも十分使える。|Perkakas lama ini sampai sekarang masih sangat layak pakai.
+605|温室効果ガスの削減目標を引き上げた。|Target pengurangan gas rumah kaca dinaikkan.
+606|吹雪の峠を切り抜けるには、引き返す勇気も要る。|Untuk lolos dari celah gunung berbadai salju, perlu juga keberanian berbalik.
+607|町工場の技術が、特許を取得した。|Teknologi bengkel kecil itu mendapatkan paten.
+608|彼は記者から小説家に転じた。|Ia beralih dari wartawan menjadi novelis.
+609|公私の区別をつけることが、信用につながる。|Membedakan urusan dinas dan pribadi berbuah kepercayaan.
+610|事実と推測を混同してはならない。|Fakta dan dugaan tidak boleh dicampuradukkan.
+611|占いを信じる人を、強ち笑うことはできない。|Orang yang percaya ramalan tidak selalu bisa ditertawakan.
+612|子供ならいざ知らず、大人がそんな言い訳をするとは。|Kalau anak kecil entahlah, tapi orang dewasa kok beralasan begitu.
+613|長く舞台に立つ者は、多かれ少なかれ怪我と付き合っている。|Orang yang lama di panggung, sedikit banyak, hidup berdampingan dengan cedera.
+614|無理を続ければ、遅かれ早かれ体を壊す。|Kalau terus memaksakan diri, cepat atau lambat badan ambruk.
+615|面談を通じて、生徒の適性を見きわめる。|Kecocokan bakat siswa dinilai lewat bincang tatap muka.
+616|朝の静かな時間は、仕事が驚くほど捗る。|Di pagi yang tenang, pekerjaan maju pesat luar biasa.
+617|彼が手掛けた庭園は、各地で高く評価されている。|Taman-taman garapannya dipuji di berbagai daerah.
+618|大工が柱に深く釘を打ち込んだ。|Tukang kayu memakukan paku dalam-dalam ke tiang.
+619|膨大な調査票の数値を、一日中打ち込んだ。|Seharian aku mengetikkan angka dari tumpukan kuesioner.
+620|引率者は、生徒の安全について責任を負う。|Pendamping memikul tanggung jawab atas keselamatan siswa.
+621|日程については、先方の都合を伺ってから決めます。|Jadwalnya akan ditetapkan setelah menanyakan waktu pihak sana.
+622|次回の総会の議題を、事前に通知した。|Agenda rapat umum berikutnya sudah diberitahukan sebelumnya.
+623|値上げについては、すでにご了承をいただいております。|Soal kenaikan harga, kami sudah memperoleh persetujuan Anda.
+624|必要があれば、こちらから現場へ出向きます。|Bila perlu, kami yang akan datang ke lokasi.
+625|お手数ですが、同封の葉書をご返送ください。|Maaf merepotkan, mohon kirim balik kartu pos terlampir.
+626|ご予約は、お電話でも承っております。|Pemesanan juga kami terima lewat telepon.
+627|例の件ですが、来週には返事ができそうです。|Soal perkara yang itu, sepertinya minggu depan bisa kujawab.
+628|取り急ぎ、資料の受け取りだけ確認いたします。|Sekadar mengabari cepat, berkasnya sudah kami terima.
+629|詳細は後日として、取り急ぎ日程だけお知らせします。|Rinciannya menyusul, untuk sementara jadwalnya saja kami kabarkan.
+630|地元の高校生が企画した催しが、好評を博した。|Acara rancangan siswa SMA setempat menuai pujian.
+631|彼女は窓口で、相続の相談を受け持っている。|Di loket, ia menangani konsultasi soal warisan.
+632|作業を分担すれば、半日で終わるはずだ。|Kalau kerjanya dibagi, mestinya beres dalam setengah hari.
+633|病院と学校が連携して、子供を支援する。|Rumah sakit dan sekolah bekerja sama mendukung anak-anak.
+634|一人の過失でも、班全体が連帯して責任を取る。|Kelalaian satu orang pun ditanggung bersama oleh seluruh regu.
+635|防災教育を、年間の授業計画に組み込んだ。|Pendidikan kebencanaan dimasukkan ke rencana pelajaran tahunan.
+636|反対派への根回しを怠ったことが、否決の原因だ。|Penolakan terjadi karena lalai melobi pihak penentang lebih dulu.
+637|発熱した場合は、出社を控えてください。|Bila demam, mohon jangan masuk kantor.
+638|病欠の部長の代理で、式典に出席した。|Aku menghadiri upacara mewakili manajer yang sakit.
+639|来客の伝言を、担当者に取り次いだ。|Pesan tamu kuteruskan kepada petugas yang berwenang.
+640|引退する監督は、教え子にバトンタッチした。|Pelatih yang pensiun menyerahkan tongkat estafet kepada anak didiknya.
+641|海外の劇場から、出演のオファーが届いた。|Datang tawaran tampil dari gedung teater luar negeri.
+642|度重なる約束違反に、地主は立腹している。|Pemilik tanah murka atas janji yang berkali-kali dilanggar.
+643|機械の導入で、腰への負担が軽減された。|Dengan pemakaian mesin, beban pada pinggang berkurang.
+644|手作業で仕分けるには、相当な労力がかかる。|Menyortir dengan tangan butuh tenaga yang tidak sedikit.
+645|毎月のノルマに追われ、客の顔が見えなくなった。|Dikejar kuota bulanan, wajah pelanggan sampai tak terperhatikan.
+646|新入りのうちは、掃除から覚えるものだ。|Selagi anak baru, belajarnya mulai dari bersih-bersih.
+647|弱音が漏れそうになるたび、彼は冷たい水で顔を洗った。|Setiap kali keluhan hampir terucap, ia membasuh muka dengan air dingin.
+648|マンネリを打破しようと、献立を全面的に改めた。|Demi mendobrak kejenuhan, daftar menu dirombak total.
+649|考え事をしていて、先生の話は上の空だった。|Aku melamun, omongan guru lewat begitu saja.
+650|嫌々始めた掃除が、いつの間にか楽しくなった。|Bersih-bersih yang kumulai dengan terpaksa, tahu-tahu jadi mengasyikkan.

@@ -20,7 +20,7 @@ import {
   getAuth, onAuthStateChanged,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
   signInAnonymously, GoogleAuthProvider, signInWithPopup,
-  signOut, sendPasswordResetEmail,
+  signOut, sendPasswordResetEmail, sendEmailVerification,
   setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence,
   indexedDBLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -418,7 +418,9 @@ async function _masukKalauAda(email, password) {
 const _emailOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
 async function _cekPerangkatDemo(email) {
   const tanda = await _demoTandaBaca();
-  if (tanda && tanda.email !== email) {
+  // HP yang dulu memakai akun username lama boleh membuat satu akun email asli; setelah itu tandanya berganti.
+  const naikKeEmailAsli = tanda && String(tanda.email).endsWith("@shirose.com") && !email.endsWith("@shirose.com");
+  if (tanda && tanda.email !== email && !naikKeEmailAsli) {
     await _demoTandaTulis(tanda.email);
     const err = new Error(`HP/browser ini sudah pernah dipakai membuat akun (username: ${String(tanda.email).replace(/@.*$/, "").replace(/^(.{2}).*$/, "$1***")}). Satu perangkat hanya boleh 1 akun. Silakan Masuk dengan akun itu. Kalau lupa password, chat admin.`);
     err.code = "demo-perangkat-sudah"; throw err;
@@ -848,6 +850,16 @@ async function _daftarLamaTidakDipakai(email, pwd, nama) {
 }
 export async function keluar() { try { await simpanSekarang(); } catch (e) {} return await signOut(auth); }
 export async function resetPassword(email) { return await sendPasswordResetEmail(auth, email); }
+/** Kirim email verifikasi (maks. sekali sehari per perangkat). Akun username lama (@shirose.com) & akun terverifikasi dilewati. */
+export async function kirimVerifikasi() {
+  const u = auth.currentUser;
+  if (!u || !u.email || u.emailVerified || u.email.endsWith("@shirose.com")) return false;
+  const k = "verifKirim:" + u.uid, hari = new Date().toDateString();
+  try { if (localStorage.getItem(k) === hari) return false; } catch (e) {}
+  await sendEmailVerification(u);
+  try { localStorage.setItem(k, hari); } catch (e) {}
+  return true;
+}
 
 /**
  * Masuk sebagai Tamu (anonymous Firebase Auth user). Perlu Anonymous

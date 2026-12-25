@@ -1,0 +1,250 @@
+1151|映画界の巨匠が、十年ぶりに新作を撮った。|Sang maestro perfilman menggarap karya baru setelah sepuluh tahun.
+1152|彼女は地元の伝統を守ることに、誇りを持っている。|Ia bangga menjaga tradisi daerahnya.
+1153|発売日の朝、注文が殺到して回線が止まった。|Pagi hari peluncuran, pesanan membanjir sampai jaringan macet.
+1154|熱心な支持者が、事務所に押しかけた。|Para pendukung fanatik menyerbu kantornya.
+1155|首脳会談を控え、街は物々しい警備に包まれた。|Menjelang pertemuan puncak, kota diliputi penjagaan ketat yang menegangkan.
+1156|会場内への飲食物を持ち込むことは、お断りします。|Dilarang membawa masuk makanan dan minuman ke arena.
+1157|一通の怪文書が、町を揺るがす騒動に発展した。|Sepucuk surat kaleng berkembang menjadi kehebohan yang mengguncang kota.
+1158|判定が覆ると、場内に怒号が湧き起こった。|Saat keputusan dibalik, teriakan marah meledak di arena.
+1159|閉館を惜しむ声が、各地から届いた。|Suara yang menyayangkan penutupan gedung berdatangan dari berbagai daerah.
+1160|彼は寸暇を惜しんで、資料を読み込んだ。|Tak mau menyia-nyiakan waktu luang sedikit pun, ia menelaah bahan.
+1161|老俳優が、久しぶりにテレビに出演した。|Aktor tua itu tampil lagi di televisi setelah sekian lama.
+1162|今週の番組のゲストは、宇宙飛行士だ。|Tamu acara minggu ini adalah astronaut.
+1163|舞台装置がリアルで、本物の森かと思った。|Tata panggungnya begitu nyata, kukira hutan sungguhan.
+1164|弟は担任の先生の物真似がうまい。|Adikku pandai menirukan wali kelasnya.
+1165|陰影をつけると、絵が立体的に見える。|Diberi bayangan, gambarnya tampak berdimensi.
+1166|着飾った猿が椅子に座る姿は、滑稽だった。|Monyet berdandan yang duduk di kursi terlihat menggelikan.
+1167|彼は三十年かけて、独自の芸を磨いた。|Selama tiga puluh tahun ia mengasah seni khasnya sendiri.
+1168|この祭りの一番の見所は、夜の山車巡りだ。|Daya tarik utama festival ini adalah arak-arakan kereta hias di malam hari.
+1169|地元の人しか知らない、紅葉の穴場を教わった。|Aku diberi tahu tempat tersembunyi melihat daun musim gugur yang hanya diketahui warga.
+1170|本場の味噌煮込みは、味が深[ふか]い。|Miso rebus di tempat asalnya berasa dalam.
+1171|県内の主要な駅には、案内所がある。|Di stasiun-stasiun utama prefektur ada pusat informasi.
+1172|見学を希望する方は、事前の予約が必要です。|Peminat tur harus memesan sebelumnya.
+1173|お噂は予々伺っておりました。|Kabar tentang Anda sudah lama saya dengar.
+1174|この辞典は、各地の方言を網羅している。|Kamus ini mencakup dialek dari berbagai daerah secara menyeluruh.
+1175|会員には、入場料が半額になる特典がある。|Anggota mendapat keuntungan tiket setengah harga.
+1176|注文品は特注のため、代金は前払いとなります。|Karena pesanan khusus, pembayarannya di muka.
+1177|うかうかしていると、締め切りに遅れてしまう。|Kalau santai-santai saja, bisa terlambat dari tenggat.
+1178|道に迷ったら、人に聞くのが手っ取り早い。|Kalau tersesat, cara paling praktis ya bertanya.
+1179|宿泊には、朝食をオプションで追加できる。|Saat menginap, sarapan bisa ditambahkan sebagai pilihan.
+1180|部屋のグレードを一つ上げてもらった。|Kamar kami dinaikkan satu tingkat.
+1181|十歳未満の方は、保護者の同伴が必要です。|Anak di bawah sepuluh tahun wajib didampingi orang tua.
+1182|講師の急病で、急遽代役を立てた。|Pengajar mendadak sakit, kami cepat-cepat mencari pengganti.
+1183|この翻訳は、細心の注意を要する作業だ。|Penerjemahan ini pekerjaan yang menuntut ketelitian tinggi.
+1184|役人と称する男が、金を要求してきた。|Pria yang mengaku pejabat datang meminta uang.
+1185|見知らぬ番号から、着信があった。|Ada panggilan masuk dari nomor tak dikenal.
+1186|研究者は、苔の保水力に着目した。|Peneliti itu memusatkan perhatian pada daya simpan air lumut.
+1187|動物と触れ合うことで、子供は命の重さを学ぶ。|Dengan bersentuhan dengan hewan, anak belajar berharganya nyawa.
+1188|都市に住む利点は、交通の便のよさだ。|Keuntungan tinggal di kota adalah kemudahan transportasi.
+1189|緯度が高い地域では、夏の日が非常に長い。|Di daerah berlintang tinggi, siang musim panas amat panjang.
+1190|停電に備え、予備の電池を買っておいた。|Bersiap mati listrik, aku membeli baterai cadangan.
+1191|身軽な服装で、朝の散歩に出た。|Aku jalan pagi dengan pakaian ringkas yang leluasa.
+1192|三日で富士山を二度登るなんて、無茶だ。|Mendaki Fuji dua kali dalam tiga hari itu nekat.
+1193|彼は片言の日本語で、道を尋ねてきた。|Ia bertanya jalan dengan bahasa Jepang terbata-bata.
+1194|言葉が通じず、身振り手振りで注文した。|Karena bahasa tak nyambung, aku memesan dengan isyarat tangan dan tubuh.
+1195|部署間の意思の疎通を図る会議を開いた。|Diadakan rapat untuk melancarkan komunikasi antarbagian.
+1196|先入観を捨てて、もう一度作品を読んだ。|Dengan membuang prasangka, kubaca karya itu sekali lagi.
+1197|村人は旅人を、手料理で持て成した。|Warga desa menjamu pelancong dengan masakan rumahan.
+1198|下町には、今も温かい人情が残っている。|Di kampung lama masih tersisa kehangatan tenggang rasa.
+1199|噴火の威力を目の当たりにして、言葉が出なかった。|Menyaksikan sendiri dahsyatnya letusan, aku tak bisa berkata-kata.
+1200|経験に勝る教師はない。|Tak ada guru yang mengungguli pengalaman.
+1201|彼は若くして、異国の地で没した。|Ia wafat muda di negeri asing.
+1202|伝統工芸と最新技術の融合を目指している。|Kami mengupayakan perpaduan kriya tradisional dan teknologi mutakhir.
+1203|発送の手違いで、別の品が届いた。|Karena kesalahan pengiriman, barang lain yang sampai.
+1204|初めての券売機に、老人は間誤付いた。|Lelaki tua itu kebingungan menghadapi mesin tiket yang baru pertama ditemui.
+1205|停電で信号が消え、人々は右往左往した。|Lampu lalu lintas padam, orang-orang mondar-mandir panik.
+1206|病床の祖父の意識は、夢と現実の間を彷徨っていた。|Kesadaran kakek yang terbaring sakit mengambang antara mimpi dan nyata.
+1207|館内の展示は、撮影が禁止されている。|Pameran di dalam gedung dilarang difoto.
+1208|被害を最小限に停めるべく、堤を築いた。|Tanggul dibangun untuk menahan kerusakan seminimal mungkin.
+1209|四十年前の光景が、今も鮮明に思い出される。|Pemandangan empat puluh tahun lalu masih teringat jelas.
+1210|北の空に、緑色のオーロラが揺れていた。|Di langit utara, aurora hijau berayun.
+1211|煌やかな衣装が、舞台の照明に映えた。|Kostum gemerlap itu tampak memukau di bawah lampu panggung.
+1212|三十年の悲願が叶い、感無量だ。|Cita-cita tiga puluh tahun terwujud, haruku tak terkatakan.
+1213|連休は温泉で、秋の風情を満喫した。|Libur panjang kuisi menikmati sepuasnya suasana musim gugur di onsen.
+1214|向かい風の中、必死に自転車を漕いだ。|Melawan angin, aku mengayuh sepeda sekuat tenaga.
+1215|海女は素潜りで、海の底まで潜る。|Penyelam wanita ama menyelam bebas sampai dasar laut.
+1216|祖母は用心深い人で、火の元を三度確かめる。|Nenek orang yang sangat hati-hati, sumber api dicek tiga kali.
+1217|隣の工事がうるさくて、落ち落ち昼寝もできない。|Proyek sebelah berisik sampai tidur siang pun tak tenang.
+1218|こんなに待つなら、いっそ歩いて行こう。|Kalau harus menunggu selama ini, mending jalan kaki saja.
+1219|定年後は、南の島に永住するつもりだ。|Setelah pensiun aku berniat menetap selamanya di pulau selatan.
+1220|高原の別荘で、夏を過ごした。|Musim panas kuhabiskan di vila dataran tinggi.
+1221|二日酔いに懲りて、酒を控えるようになった。|Kapok mabuk berat, aku mulai mengurangi minum.
+1222|教育は国家の根幹を支える。|Pendidikan menopang sendi negara.
+1223|大国の思惑に、小さな島は翻弄された。|Pulau kecil itu dipermainkan kepentingan negara-negara besar.
+1224|彼は母国の復興のために帰国した。|Ia pulang demi membangun kembali tanah airnya.
+1225|両国は領土をめぐって対立している。|Kedua negara berseteru soal wilayah.
+1226|この地には、多くの民族が共に暮らしている。|Di tanah ini banyak suku bangsa hidup bersama.
+1227|万人に好まれる味を作るのは難しい。|Sulit membuat rasa yang disukai semua orang.
+1228|社会は、互いの信頼の上に成り立つ。|Masyarakat berdiri di atas saling percaya.
+1229|この踊りの起源は、雨乞いの儀式だという。|Konon asal-usul tarian ini ritual memohon hujan.
+1230|政府は排出量の上限を定める方針だ。|Pemerintah berencana menetapkan batas maksimum emisi.
+1231|彼が無実だとは、まだ断言できない。|Belum bisa dinyatakan tegas bahwa ia tak bersalah.
+1232|新興企業の見覚ましい成長が注目されている。|Pertumbuhan mencolok perusahaan rintisan itu jadi sorotan.
+1233|才能ある若者たちの前途洋々たる未来を祝した。|Kami merayakan masa depan cerah para pemuda berbakat.
+1234|資金も人手も足りず、新事業は前途多難だ。|Dana dan tenaga kurang, usaha baru itu dihadang banyak rintangan.
+1235|浜辺には、夥しい数の流木が打ち上げられた。|Kayu hanyut dalam jumlah luar biasa banyak terdampar di pantai.
+1236|原因は依然として明らかになっていない。|Penyebabnya masih saja belum terungkap.
+1237|権力の集中は、腐敗を生みやすい。|Pemusatan kekuasaan mudah melahirkan korupsi.
+1238|表向きの社長とは別に、実権を握る人物がいる。|Selain direktur resmi, ada orang lain yang memegang kendali nyata.
+1239|参加はあくまで自由で、強制ではありません。|Keikutsertaan sepenuhnya bebas, bukan paksaan.
+1240|古代の人々は、太陽を神として崇拝した。|Manusia kuno menyembah matahari sebagai dewa.
+1241|紙の台帳から電子管理への移行が進んでいる。|Peralihan dari buku besar kertas ke pengelolaan elektronik berjalan.
+1242|軍事費の増額が、議論を呼んでいる。|Kenaikan anggaran militer memicu perdebatan.
+1243|対話こそが最大の武器だと、彼は訴えた。|Ia menyerukan bahwa dialog adalah senjata terbesar.
+1244|緊急の事態に備えて、訓練を重ねる。|Latihan diulang demi menghadapi keadaan darurat.
+1245|発電の仕組みを、模型で説明した。|Cara kerja pembangkit listrik kujelaskan dengan maket.
+1246|印刷技術は、情報の世界に革命をもたらした。|Teknologi cetak membawa revolusi di dunia informasi.
+1247|暴動を恐れた商店主たちは、早々に雨戸を閉めた。|Takut kerusuhan, para pemilik toko buru-buru menutup daun jendela.
+1248|消費者の動向を、調査会社が分析した。|Lembaga survei menganalisis kecenderungan konsumen.
+1249|幼い子は、まだ善悪の区別がつかない。|Anak kecil belum bisa membedakan baik dan buruk.
+1250|委員たちは一様に、難しい表情を浮かべた。|Para anggota panitia serempak berwajah serius.
+1251|飢えた狼が、里まで下りてきた。|Serigala kelaparan turun sampai ke kampung.
+1252|二人の学者は、手紙を通じて親交を深めた。|Dua cendekiawan itu mempererat persahabatan lewat surat.
+1253|気候と農業は、密接な関係にある。|Iklim dan pertanian berkaitan erat.
+1254|隣の町が、救援物資の提供を申し出た。|Kota tetangga menawarkan bantuan logistik.
+1255|調停により、双方が歩み寄った。|Berkat mediasi, kedua pihak saling mendekat.
+1256|左右の足を交互に上げて、体を温めた。|Kuangkat kaki kiri kanan bergantian untuk menghangatkan badan.
+1257|朝のうちに提出するのが好ましい。|Sebaiknya diserahkan sejak pagi.
+1258|両者の利害が一致し、提携が実現した。|Kepentingan keduanya sejalan sehingga kemitraan terwujud.
+1259|異なる意見にも寛容な社会でありたい。|Semoga kita jadi masyarakat yang toleran pada pendapat berbeda.
+1260|病気への偏見をなくす活動をしている。|Ia bergiat menghapus prasangka terhadap penyakit.
+1261|公衆の面前で侮辱され、彼は席を立った。|Dihina di depan umum, ia bangkit meninggalkan kursi.
+1262|世代が違うと、話が噛み合わないことがある。|Beda generasi kadang membuat obrolan tak nyambung.
+1263|目撃者の証言が、大きく食い違う。|Kesaksian para saksi sangat bertentangan.
+1264|値段をめぐる駆け引きが、夕方まで続いた。|Adu siasat soal harga berlangsung sampai sore.
+1265|成人した子の人生に、干渉しすぎてはいけない。|Jangan terlalu mencampuri hidup anak yang sudah dewasa.
+1266|兄弟は一つの玩具を取り合って泣いた。|Kakak beradik itu menangis berebut satu mainan.
+1267|彼の胸には、相反する感情が渦巻いていた。|Di dadanya berkecamuk perasaan yang bertentangan.
+1268|彼の働きは、まだ正当に評価されていない。|Jerih payahnya belum dinilai secara adil.
+1269|老人が差し出した地図には、赤い印があった。|Pada peta yang disodorkan lelaki tua itu ada tanda merah.
+1270|記者たちが、大臣を取り囲んだ。|Para wartawan mengerumuni menteri.
+1271|高い関税が、自由な取引を阻んでいる。|Tarif tinggi menghambat perdagangan bebas.
+1272|その決定に、数名の委員が異議を唱えた。|Beberapa anggota menyatakan keberatan atas keputusan itu.
+1273|地主は土地の明け渡しを拒んだ。|Pemilik tanah menolak menyerahkan lahannya.
+1274|質問は、問題の核心を突いていた。|Pertanyaan itu menusuk tepat ke inti persoalan.
+1275|猟犬は、獲物を崖際まで追い込んだ。|Anjing pemburu mendesak buruannya sampai ke tepi jurang.
+1276|土砂崩れで、三つの集落が孤立した。|Longsor membuat tiga dusun terisolasi.
+1277|生活習慣を改める決意をした。|Aku bertekad memperbaiki kebiasaan hidup.
+1278|誤解を招く表現を改めて、再び配布した。|Ungkapan yang menimbulkan salah paham diubah lalu dibagikan lagi.
+1279|町は観光以外の収入源を模索している。|Kota sedang mencari-cari sumber pendapatan di luar pariwisata.
+1280|国連の機関が、難民の支援に当たる。|Badan Perserikatan Bangsa-Bangsa menangani bantuan pengungsi.
+1281|彼は抑留の日々を、克明に書き残した。|Ia meninggalkan catatan terperinci tentang hari-hari penahanannya.
+1282|手がかりが途絶え、捜査は振り出しに戻った。|Petunjuk terputus, penyelidikan kembali ke titik nol.
+1283|水源をめぐる紛争が、長年続いている。|Konflik soal sumber air berlangsung bertahun-tahun.
+1284|第三国の介入で、停戦が実現した。|Gencatan senjata terwujud berkat campur tangan negara ketiga.
+1285|住民に不便を強いる工事は、見直すべきだ。|Proyek yang memaksa warga menanggung kesulitan harus ditinjau.
+1286|若い芸術家を支援する基金ができた。|Berdiri dana yang mendukung seniman muda.
+1287|予算不足で、調査は打ち切られた。|Penelitian dihentikan karena anggaran kurang.
+1288|労使は賃上げの幅で合意した。|Serikat dan manajemen sepakat soal besaran kenaikan upah.
+1289|長い裁判の末、双方は和解した。|Setelah perkara panjang, kedua pihak berdamai.
+1290|彼はこの分野で、確固たる地位を確立した。|Ia mengukuhkan posisi yang kokoh di bidang ini.
+1291|逆境が、部員の結束を固めた。|Masa sulit memperkuat kekompakan anggota klub.
+1292|彼は地動説を唱えた学者の伝記を書いた。|Ia menulis biografi cendekiawan yang mengemukakan teori heliosentris.
+1293|彼女は看護に生涯を捧げた。|Ia mempersembahkan seluruh hidupnya untuk keperawatan.
+1294|和尚は子供たちに、命の尊さを説いた。|Sang biksu mengajarkan kepada anak-anak betapa mulianya nyawa.
+1295|専門家は、計画の実現性を危ぶんでいる。|Para ahli meragukan rencana itu bisa terwujud.
+1296|老朽化した吊り橋は、いかにも危うい。|Jembatan gantung yang uzur itu tampak sangat rawan.
+1297|雷の音に、子犬が脅えている。|Anak anjing itu gemetar ketakutan mendengar guntur.
+1298|人混みで、連れを見失った。|Di keramaian, aku kehilangan jejak teman seperjalanan.
+1299|反対を押し切っての着工は、強行と批判された。|Memulai pembangunan sambil menerabas penolakan dikritik sebagai tindakan paksa.
+1300|先に喧嘩を仕掛けたのは、向こうだ。|Yang memulai pertengkaran duluan adalah pihak sana.
+1301|畑の周りに、獣よけの罠を仕掛けた。|Di sekeliling ladang kupasang perangkap penghalau binatang.
+1302|この試料は、極めて壊れやすい。|Sampel ini sangat mudah rusak.
+1303|使い込まれた道具は、職人の努力の証しだ。|Perkakas yang aus karena dipakai adalah bukti kerja keras perajin.
+1304|道は峠を越えて、港町に至る。|Jalan ini melintasi celah gunung sampai ke kota pelabuhan.
+1305|深刻な不況から抜け出すのに、十年かかった。|Butuh sepuluh tahun untuk keluar dari resesi parah.
+1306|豪雨で川の水位が急に上がった。|Hujan lebat membuat permukaan sungai naik mendadak.
+1307|暴風雨の中、船は港に引き返した。|Di tengah badai hujan angin, kapal berbalik ke pelabuhan.
+1308|西の空に、厚い雨雲が広がってきた。|Awan hujan tebal meluas di langit barat.
+1309|夜通し雨がざあざあと降り続いた。|Hujan turun deras mengguyur sepanjang malam.
+1310|彼の予想は、ぴたりと当たった。|Perkiraannya tepat persis.
+1311|窓をぴたりと閉めて、冷気を防いだ。|Jendela kututup rapat untuk menahan hawa dingin.
+1312|梅雨の前線が、本州の南に延びている。|Front musim hujan memanjang di selatan Honshu.
+1313|低気圧が停滞し、雨が何日も続いた。|Tekanan rendah berdiam, hujan turun berhari-hari.
+1314|強い寒気が、日本列島を覆っている。|Massa udara dingin kuat menyelimuti Kepulauan Jepang.
+1315|少雨のため、貯水率が三割を切った。|Karena minim hujan, tingkat tampungan air di bawah tiga puluh persen.
+1316|山奥のダムは、下流の町に水を送る。|Bendungan di pedalaman gunung mengalirkan air ke kota hilir.
+1317|午後から風がさらに強まる見込みです。|Angin diperkirakan makin kencang mulai siang.
+1318|雨脚が弱まるのを待って、出発した。|Kami menunggu hujan melemah lalu berangkat.
+1319|桜の花びらが、風に舞う。|Kelopak sakura beterbangan ditiup angin.
+1320|景気回復の兆候が見え始めた。|Tanda pemulihan ekonomi mulai tampak.
+1321|窓のない部屋は、暑苦しい。|Ruangan tanpa jendela terasa gerah menyesakkan.
+1322|熱帯夜が続き、寝苦しい日々だ。|Malam-malam tropis berlanjut, tidur jadi tak nyenyak.
+1323|じめじめした地下室には、黴が生えやすい。|Ruang bawah tanah yang lembap mudah berjamur.
+1324|夏の太陽が、かんかんと照りつける。|Matahari musim panas menyorot sangat terik.
+1325|約束を破られて、父はかんかんに怒っている。|Janjinya diingkari, Ayah marah besar.
+1326|雨続きで洗濯もできず、気が滅入る。|Hujan terus sampai tak bisa mencuci, hati jadi muram.
+1327|新人の彼が、やけに落ち着いているのが不思議だ。|Aneh, si anak baru itu kelewat tenang.
+1328|嵐の最中に、停電が起きた。|Di tengah badai, listrik padam.
+1329|祖母の気紛れで始まった畑が、今では一家の自慢だ。|Ladang yang bermula dari iseng nenek kini jadi kebanggaan keluarga.
+1330|高い塀が、外の視線を遮っている。|Tembok tinggi menghalangi pandangan dari luar.
+1331|混雑を避けるため、早朝に出発した。|Demi menghindari padatnya orang, kami berangkat pagi buta.
+1332|津波の警報が、町じゅうに鳴り響いた。|Peringatan tsunami menggema di seluruh kota.
+1333|乾燥注意報が出ているので、火の扱いに気をつける。|Ada imbauan waspada udara kering, hati-hati dengan api.
+1334|地震の震源地は、沖合だった。|Pusat gempanya di lepas pantai.
+1335|この町では震度四を観測した。|Di kota ini tercatat intensitas guncangan empat.
+1336|緊急の場合は、この非常口を使ってください。|Dalam keadaan darurat, gunakan pintu darurat ini.
+1337|異常に気づいたら、速やかに係員へ知らせる。|Bila melihat kejanggalan, segera beri tahu petugas.
+1338|蓋を開けると、強烈な匂いがした。|Saat tutup dibuka, menyeruak bau yang menyengat.
+1339|引退を前に、彼は猛烈に練習した。|Menjelang pensiun, ia berlatih habis-habisan.
+1340|手術後の驚異的な回復に、医師も驚いた。|Dokter pun terkejut oleh pemulihan menakjubkan pascaoperasi.
+1341|夜中の騒ぎは、甚だしい迷惑だ。|Keributan tengah malam sungguh sangat mengganggu.
+1342|竜巻が通り過ぎ、屋根が吹き飛んだ。|Puting beliung melintas dan atap beterbangan.
+1343|流れ出た土砂が、国道を塞いだ。|Tanah dan pasir yang longsor menutup jalan nasional.
+1344|高潮で、多くの家屋が浸水した。|Pasang badai membuat banyak rumah terendam.
+1345|屋根の雪が雪崩のように落ちて、物置を潰した。|Salju atap meluncur bak longsor dan menimpa gudang.
+1346|火山の噴火で、灰が町を覆った。|Letusan gunung api menyelimuti kota dengan abu.
+1347|口は災いの元だ。|Mulut adalah sumber petaka.
+1348|被災した地域に、毛布を送った。|Selimut dikirim ke daerah terdampak bencana.
+1349|冷害による損害は、数億円に上る。|Kerugian akibat musim dingin abnormal mencapai ratusan juta yen.
+1350|井戸水の濁りは、地下の異変を知らせていた。|Keruhnya air sumur menandakan keanehan di bawah tanah.
+1351|深夜、大波が港を襲った。|Tengah malam, gelombang besar menghantam pelabuhan.
+1352|急な眠気に襲われて、車を停めた。|Diserang kantuk mendadak, aku menghentikan mobil.
+1353|強く引っ張ると、布が裂けた。|Ditarik kuat-kuat, kainnya robek.
+1354|いざと言う時のために、現金を少し備えている。|Untuk jaga-jaga saat genting, aku menyimpan sedikit uang tunai.
+1355|戦争は、多くの文化財を破壊した。|Perang menghancurkan banyak warisan budaya.
+1356|猿が畑を荒らして、農家が困っている。|Monyet merusak ladang dan petani kewalahan.
+1357|空き巣に入られた部屋の有[あ]り様[よう]は、ひどかった。|Kondisi kamar yang dimasuki pencuri sungguh parah.
+1358|記者が火災現場から実況した。|Wartawan melaporkan langsung dari lokasi kebakaran.
+1359|洪水が、畑の作物を根刮ぎ奪っていった。|Banjir merenggut tanaman ladang sampai ke akar-akarnya.
+1360|彼の提案は、悉く退けられた。|Usulannya ditolak semuanya tanpa kecuali.
+1361|急成長の歪[ひず]みが、現場に現れている。|Distorsi akibat pertumbuhan pesat muncul di lapangan.
+1362|徹夜で書いた字は、ぐにゃぐにゃで読めなかった。|Tulisan yang kubuat saat begadang meliuk-liuk tak terbaca.
+1363|晴れた朝は、富士がくっきりと見える。|Di pagi cerah, Fuji terlihat jelas sekali.
+1364|この一帯は、かつて海だった。|Seluruh kawasan ini dulunya laut.
+1365|利益が出ないという仮定のもとで、計画を見直した。|Rencana ditinjau ulang dengan asumsi tak ada laba.
+1366|避難所で、食料の配給が始まった。|Pembagian jatah makanan dimulai di pengungsian.
+1367|利益は出資の割合に応じて分配される。|Laba dibagikan sesuai porsi modal.
+1368|谷川の水を汲んで、茶を沸かした。|Kuambil air sungai lembah lalu kurebus teh.
+1369|水道の復旧には、一週間を要した。|Pemulihan saluran air memerlukan seminggu.
+1370|根拠のない風評で、漁師が苦しんでいる。|Nelayan menderita akibat kabar tak berdasar.
+1371|荷物は盗まれたが、旅券が残ったのは不幸中の幸いだった。|Barangku dicuri, tetapi untunglah paspor masih ada.
+1372|曇りの日でも、紫外線は地上に届く。|Di hari mendung pun sinar ultraviolet sampai ke bumi.
+1373|オゾン層の回復が、観測で確かめられた。|Pemulihan lapisan ozon terbukti lewat pengamatan.
+1374|温室効果ガスを吸収する森を育てる。|Kami menumbuhkan hutan penyerap gas rumah kaca.
+1375|山の氷河は、年々後退している。|Gletser gunung menyusut tiap tahun.
+1376|夜の騒音が、住民を悩ませている。|Kebisingan malam menyusahkan warga.
+1377|最後の失点は、致命的だった。|Kebobolan terakhir itu berakibat fatal.
+1378|計画が中止になった経緯を説明します。|Saya jelaskan jalannya sampai rencana dibatalkan.
+1379|延焼を食い止めるため、消防団が出動した。|Regu pemadam dikerahkan untuk membendung api menjalar.
+1380|漁業への影響について、関係者が協議した。|Para pihak berunding soal dampak terhadap perikanan.
+1381|叱る前に、子供の言い分も聞こう。|Sebelum memarahi, dengarkan juga pembelaan anak.
+1382|この物質は、常温では気体になる。|Zat ini berwujud gas pada suhu ruang.
+1383|暖かい水中では、藻が急速に増殖する。|Di air hangat, alga berkembang biak cepat.
+1384|外来の魚が、湖の生態系を乱している。|Ikan asing mengacaukan ekosistem danau.
+1385|事故の要因は、一つとは限らない。|Penyebab kecelakaan tidak selalu satu.
+1386|制度の隙間から、不公平が生じる。|Ketidakadilan timbul dari celah sistem.
+1387|膨大な観測記録を、機械で解析した。|Catatan pengamatan yang luar biasa banyak dianalisis mesin.
+1388|高齢化の影響が、地方で顕著に現れている。|Dampak penuaan penduduk tampak mencolok di daerah.
+1389|一時しのぎでなく、根本的な対策が必要だ。|Yang dibutuhkan penanganan mendasar, bukan tambal sulam.
+1390|目先の数字にとらわれると、本質を見誤る。|Terpaku pada angka sesaat membuat kita salah membaca hakikatnya.
+1391|老朽化した水門には、早急な手当てが要る。|Pintu air yang uzur butuh penanganan segera.
+1392|前例がないという理由で、提案は退けられた。|Usul itu ditolak dengan alasan tak ada presedennya.
+1393|この値引きは、ただに等しい。|Potongan harga ini sama saja dengan gratis.
+1394|彼は相続の権利を放棄した。|Ia melepaskan hak warisnya.
+1395|闇雲に走り回っても、迷子は見つからない。|Berlarian membabi buta tak akan menemukan anak hilang.
+1396|盆栽は、気長に育てるものだ。|Bonsai itu dipelihara dengan penuh kesabaran.
+1397|病人はようやく危険な状態を脱した。|Si sakit akhirnya lepas dari kondisi berbahaya.
+1398|如何なる理由があろうと、暴力は許されない。|Apa pun alasannya, kekerasan tak bisa dibenarkan.
+1399|過酷な環境でも、この苔は生き延びる。|Lumut ini bertahan hidup bahkan di lingkungan ekstrem.
+1400|温泉町の至る所で、湯気が立ちのぼる。|Di segala sudut kota pemandian, uap mengepul.

@@ -296,6 +296,10 @@ def main():
     ap.add_argument("--cek", action="store_true", help="hanya ringkasan, tidak menulis file")
     a = ap.parse_args()
     for lv in a.lv or list(STANDAR):
+        # N5-N1 sudah dipakai siswa: bangun ulang menggeser hari. Materi baru masuk lewat tools/pindah_kanji.py.
+        if lv != "jft" and not a.cek and any("pindah" in x for x in load(f"kosakata-{lv}.json")):
+            print(f"{lv}: dilewati (ada entri pindah)")
+            continue
         std = STANDAR[lv]
         tempo = (a.kos or std[0], a.kanji or std[1], a.bunpo or std[2])
         tempo = tuple(max(lo, min(hi, t)) for t, lo, hi in zip(tempo, MIN[lv], MAKS))

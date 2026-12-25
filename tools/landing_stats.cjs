@@ -9,7 +9,7 @@ const lv = ["n5", "n4", "n3", "n2", "n1"], ir = ["ir0"];
 const S = { jlpt: {}, ssw: {}, total: {} };
 let kosa = 0, kanji = 0, bunpou = 0;
 for (const l of lv) {
-  const k = len(J(`data/kosakata-${l}.json`)), kj = len(J(`data/kanji-${l}.json`)), b = len(J(`data/bunpou-${l}.json`));
+  const [k, kj, b] = ["kosakata", "kanji", "bunpou"].map(t => len(J(`data/${t}-${l}.json`).filter(x => !x.pindah)));
   S.jlpt[l] = { kosakata: k, kanji: kj, bunpou: b, soal: 0, paket: 0, ujian: 0 };
   kosa += k; kanji += kj; bunpou += b;
 }

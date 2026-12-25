@@ -1,0 +1,100 @@
+651|三年かけた橋が、この春ついに完成した。|Jembatan yang digarap tiga tahun akhirnya rampung musim semi ini.
+652|古いパソコンは、起動に五分もかかる。|Komputer lama butuh lima menit untuk menyala.
+653|本体は軽いが、付属品を入れると重い。|Unit utamanya ringan, tetapi jadi berat dengan aksesorinya.
+654|キーボードの隙間に、ほこりがたまっている。|Debu menumpuk di sela-sela keyboard.
+655|明るい屋外では、ディスプレイが見にくい。|Di luar ruangan yang terang, layarnya sulit dilihat.
+656|ケーブルを接続しても、画像が映らなかった。|Kabel sudah disambungkan, tetapi gambar tidak muncul.
+657|店の場所は、名前で検索すればすぐ分かる。|Lokasi toko langsung ketahuan kalau dicari berdasarkan nama.
+658|会社あての郵便を、自宅に転送してもらった。|Surat untuk kantor saya minta diteruskan ke rumah.
+659|契約に関する文書は、五年間保管される。|Dokumen terkait kontrak disimpan lima tahun.
+660|目覚ましの時刻を、六時半に設定した。|Saya menyetel alarm pada pukul setengah tujuh.
+661|ノートの余白に、思いついたことをメモする。|Saya mencatat ide yang muncul di pinggir buku tulis.
+662|読みやすいフォントに変えて、資料を直した。|Bahan presentasi saya perbaiki dengan font yang mudah dibaca.
+663|カーソルを合わせると、説明が出てくる。|Saat kursor diarahkan, penjelasan muncul.
+664|長い文章は、適当なところで改行すると読みやすい。|Tulisan panjang enak dibaca bila dipindah baris di tempat yang pas.
+665|部屋を本棚で区切って、勉強の場所を作った。|Saya menyekat kamar dengan rak buku untuk membuat sudut belajar.
+666|掲示板に、大会のポスターを貼り付けた。|Saya menempelkan poster turnamen di papan pengumuman.
+667|彼は安全の大切さを強調して、話を終えた。|Ia menutup pembicaraan dengan menekankan pentingnya keselamatan.
+668|字が小さいので、画面を拡大して読んだ。|Karena hurufnya kecil, saya memperbesar layar.
+669|借りたパソコンから、自分のデータを消去した。|Saya menghapus data pribadi dari komputer pinjaman.
+670|停電の前に上書き保存していて、助かった。|Untung sebelum mati listrik sudah saya simpan menimpa berkas lama.
+671|説明の順序を入れ替えると、ずっと分かりやすい。|Kalau urutan penjelasannya ditukar, jauh lebih mudah dipahami.
+672|案内状を百枚印刷した。|Saya mencetak seratus lembar surat undangan.
+673|職場のプリンターが、朝から紙詰まりを起こした。|Printer kantor macet kertas sejak pagi.
+674|インクが切れかけて、文字が薄くなった。|Tinta hampir habis sehingga tulisannya pudar.
+675|駅の掲示板で、清掃の求人を見つけた。|Saya menemukan lowongan petugas kebersihan di papan stasiun.
+676|志望する大学の説明会に参加した。|Saya mengikuti sesi informasi universitas yang saya inginkan.
+677|マラソン大会のエントリーは、明日で締め切りだ。|Pendaftaran lomba maraton ditutup besok.
+678|父は三十年、鉄道の整備に携わってきた。|Ayah sudah tiga puluh tahun berkecimpung dalam perawatan kereta.
+679|語学の力を生かして、通訳の仕事を始めた。|Memanfaatkan kemampuan bahasa, saya mulai bekerja sebagai juru bahasa.
+680|貴社の理念に共感し、応募いたしました。|Saya melamar karena sejalan dengan visi perusahaan Bapak/Ibu.
+681|封筒の会社名の後には「御中」と書く。|Di belakang nama perusahaan pada amplop ditulis "onchū".
+682|警察は、犯行の動機を詳しく調べている。|Polisi menyelidiki rinci motif kejahatannya.
+683|経験は浅くても、熱意は誰にも負けない。|Walau pengalaman masih dangkal, semangat saya tidak kalah dari siapa pun.
+684|この職場では、学歴より実力が評価される。|Di tempat kerja ini kemampuan nyata lebih dihargai daripada ijazah.
+685|募集の条件は健康な方で、経験は不問です。|Syaratnya berbadan sehat, pengalaman tidak dipersoalkan.
+686|この道路は、時速四十キロに制限されている。|Jalan ini dibatasi empat puluh kilometer per jam.
+687|私の特技は、人の顔をすぐに覚えることだ。|Keahlian khusus saya cepat menghafal wajah orang.
+688|大きな行事の成功には、部署間の協調が必要だ。|Keberhasilan acara besar butuh kerja sama antarbagian.
+689|道具より、続ける気持ちが肝心なのだ。|Ketimbang peralatan, yang penting justru niat untuk bertahan.
+690|最後の試合は、精一杯戦うだけだ。|Di pertandingan terakhir, tinggal bertarung sekuat tenaga.
+691|面接で、自分の長所をうまくアピールできた。|Di wawancara saya berhasil menonjolkan kelebihan diri.
+692|苦情への対応が早く、客は安心した。|Keluhan ditanggapi cepat sehingga pelanggan tenang.
+693|三つの大学が、合同で説明会を開いた。|Tiga universitas mengadakan sesi informasi bersama.
+694|申し込みは、一週間前までが望ましい。|Pendaftaran sebaiknya paling lambat seminggu sebelumnya.
+695|職場では、清潔な服装が好ましい。|Di tempat kerja, pakaian bersih lebih disukai.
+696|審判は、どちらのチームにも公平でなければならない。|Wasit harus adil kepada kedua tim.
+697|忙しくても、せめて朝ご飯は食べてほしい。|Sesibuk apa pun, setidaknya sarapanlah.
+698|窓口で、切符と領収書を受け取った。|Saya menerima tiket dan kuitansi di loket.
+699|三社目の面接で、ついに内定をもらった。|Di wawancara perusahaan ketiga, akhirnya saya dapat tawaran kerja resmi.
+700|彼は体調を理由に、会長の就任を辞退した。|Ia menolak jabatan ketua dengan alasan kesehatan.
+701|部屋を借りる契約の前に、条件をよく読もう。|Baca baik-baik syaratnya sebelum menandatangani kontrak sewa kamar.
+702|入社して半年で、初めての担当を任された。|Setengah tahun sejak bergabung, saya diberi tanggung jawab pertama.
+703|客の情報を守ることは、店員なら当然心得るべきだ。|Pegawai toko mestinya paham betul bahwa data pelanggan harus dijaga.
+704|社会人になって、時間の使い方が変わった。|Sejak jadi orang dewasa yang bekerja, cara saya memakai waktu berubah.
+705|責任者としての自覚が、彼を成長させた。|Kesadaran sebagai penanggung jawab membuatnya berkembang.
+706|愈々明日は、待ちに待った本番だ。|Akhirnya besok hari pementasan yang ditunggu-tunggu.
+707|彼は大企業を辞めて、小さな工房を開いた。|Ia keluar dari perusahaan besar lalu membuka bengkel kerajinan kecil.
+708|大手の旅行会社が、新しい企画を発表した。|Biro wisata besar mengumumkan program baru.
+709|彼女はクラスの代表として、式で挨拶した。|Ia memberi sambutan di upacara sebagai wakil kelas.
+710|その公園の管理は、民間の会社に任されている。|Pengelolaan taman itu diserahkan kepada perusahaan swasta.
+711|大きな組織ほど、決定に時間がかかる。|Makin besar organisasinya, makin lama keputusannya.
+712|この食品工場では、二百人の従業員が働いている。|Dua ratus karyawan bekerja di pabrik makanan ini.
+713|新入社員のために、歓迎会を開いた。|Kami mengadakan pesta penyambutan bagi karyawan baru.
+714|繁忙期には、派遣社員の力を借りる。|Di musim sibuk kami meminta bantuan karyawan alih daya.
+715|このビルのオーナーは、一階で花屋をしている。|Pemilik gedung ini membuka toko bunga di lantai satu.
+716|会社の重役たちが、朝から会議室に集まった。|Para petinggi perusahaan berkumpul di ruang rapat sejak pagi.
+717|オフィスの移転で、通勤が楽になった。|Kantor pindah dan perjalanan kerja jadi ringan.
+718|制服は、会社から無料で支給される。|Seragam diberikan gratis oleh perusahaan.
+719|彼は出世よりも、家族との時間を大事にしている。|Ia lebih mementingkan waktu keluarga daripada naik jabatan.
+720|昇進の知らせを聞いて、妻がお祝いをしてくれた。|Mendengar kabar saya naik pangkat, istri merayakannya.
+721|父の転勤で、私は三回も学校を変わった。|Karena Ayah sering dipindahtugaskan, saya pindah sekolah tiga kali.
+722|兄は今春、札幌の支店に赴任した。|Kakak mulai bertugas di cabang Sapporo musim semi ini.
+723|有給休暇を使って、祖母の見舞いに行った。|Saya memakai cuti tahunan untuk menjenguk Nenek.
+724|四月の人事で、課長が新しくなった。|Pada penataan personalia April, kepala seksi berganti.
+725|どの会社も、優れた人材を求めている。|Semua perusahaan mencari tenaga berbakat.
+726|年末は客が多く、人手が足りない。|Akhir tahun pelanggan banyak dan tenaga kurang.
+727|新商品の感想を送るモニターに応募した。|Saya mendaftar jadi penguji yang mengirim kesan produk baru.
+728|研究者としての業績が認められ、賞を受けた。|Capaiannya sebagai peneliti diakui dan ia meraih penghargaan.
+729|彼はわずかな資本で、移動販売の店を始めた。|Ia memulai warung keliling dengan modal kecil.
+730|体が資本だから、無理はしないようにしている。|Badan adalah modal utama, jadi saya tidak memaksakan diri.
+731|学校は、今後も少人数の授業を続ける方針だ。|Sekolah berkebijakan untuk tetap mengadakan kelas kecil.
+732|この問題は、我々全員が考えるべきことだ。|Masalah ini patut dipikirkan oleh kita semua.
+733|この製品には、一年間の保証が付いている。|Produk ini bergaransi satu tahun.
+734|新しい味の菓子は、売れ行きが好調だ。|Penjualan camilan rasa baru sedang bagus.
+735|雨の日が続き、店の売り上げが落ちた。|Hujan berhari-hari membuat omzet toko turun.
+736|材料を地元で買えば、輸送のコストが下がる。|Kalau bahan dibeli di daerah sendiri, biaya angkut turun.
+737|彼は約束どおり、幹事の役目を果たした。|Ia menunaikan tugas panitia sesuai janji.
+738|現場に出たことで、貴重な経験を得ることができた。|Dengan terjun ke lapangan, saya memperoleh pengalaman berharga.
+739|彼は自分の判断が誤っていたと認めた。|Ia mengakui penilaiannya keliru.
+740|両親は、私の一人旅をようやく認めてくれた。|Orang tua akhirnya mengizinkan saya bepergian sendirian.
+741|その画家は、死後になって才能を認められた。|Bakat pelukis itu baru diakui setelah ia wafat.
+742|彼女は空き時間を貸し出すビジネスを思いついた。|Ia mendapat ide bisnis menyewakan waktu luang.
+743|叔父は市長の職に就いた。|Paman menduduki jabatan wali kota.
+744|祖母にとって、庭の手入れが生きがいになっている。|Bagi Nenek, merawat taman sudah jadi makna hidupnya.
+745|給料は高くないが、遣り甲斐のある仕事だ。|Gajinya tidak tinggi, tetapi pekerjaannya memuaskan batin.
+746|少年は宇宙に強い憧れを抱いていた。|Anak itu menyimpan kekaguman kuat pada antariksa.
+747|午後は、デザイナーとの打ち合わせがある。|Siang nanti saya ada pertemuan dengan desainer.
+748|先方に電話して、来週のアポイントを取った。|Saya menelepon pihak sana dan membuat janji temu minggu depan.
+749|彼女の丁寧な電話の応対は、評判がいい。|Caranya melayani telepon dengan santun mendapat pujian.
+750|課長が留守だったので、伝言を頼んだ。|Kepala seksi tidak ada, jadi saya menitip pesan.

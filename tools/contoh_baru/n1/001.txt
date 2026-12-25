@@ -1,0 +1,150 @@
+1|祝儀の席には身内だけを招き、ささやかに済ませるつもりだ。|Acara syukurannya rencananya digelar sederhana dengan mengundang keluarga dekat saja.
+2|手術の同意書には、肉親の署名が求められる場合がある。|Surat persetujuan operasi kadang mensyaratkan tanda tangan kerabat kandung.
+3|海外赴任には配偶者の理解が欠かせない。|Penugasan ke luar negeri tidak mungkin tanpa pengertian pasangan.
+4|彼の家系は代々、宮大工を生業としてきた。|Secara turun-temurun keluarganya berprofesi sebagai tukang kayu kuil.
+5|帰省するたび、お袋は食べきれないほどの料理を並べる。|Setiap aku pulang kampung, Ibu menghidangkan masakan yang mustahil habis.
+6|寡黙な親父が、珍しく若い頃の失敗談を語り出した。|Ayah yang pendiam tiba-tiba bercerita tentang kegagalannya semasa muda.
+7|催促したら、相手は代理の者を寄越すだけだった。|Ketika didesak, pihak sana hanya mengirim seorang wakil.
+8|長年連れ添った女房には、どうにも頭が上がらない。|Di hadapan istri yang sudah lama mendampingi, aku benar-benar tak berkutik.
+9|宿の亭主が、自ら釣った魚を振る舞ってくれた。|Bapak pemilik penginapan menyuguhkan ikan hasil pancingannya sendiri.
+10|手編みの襟巻きには、作り手の温もりが宿っている。|Syal rajutan tangan menyimpan kehangatan pembuatnya.
+11|夫婦は結婚十年目にして、ようやく子を授かった。|Setelah sepuluh tahun menikah, pasangan itu akhirnya dikaruniai anak.
+12|新しく発見された星を、博士は恩師にちなんで名付けることにした。|Sang doktor memutuskan menamai bintang temuannya sesuai nama gurunya.
+13|隣の席の乗客は、肩にもたれてすやすや寝息を立てていた。|Penumpang di sebelahku bersandar di bahu dan mendengkur halus dengan pulas.
+14|彼女が髪を耳にかける仕草は、亡き祖母にそっくりだ。|Gerak-geriknya saat menyelipkan rambut ke telinga persis almarhumah nenek.
+15|故郷を離れて初めて、方言さえ愛しいと感じた。|Baru setelah meninggalkan kampung, logat daerah pun terasa begitu kusayangi.
+16|保護した子猫は、三日もすると私に懐くようになった。|Anak kucing yang kuselamatkan sudah jinak padaku hanya dalam tiga hari.
+17|孫に強請られると、祖父はつい財布の紐を緩めてしまう。|Kalau cucunya merengek minta sesuatu, kakek selalu luluh membuka dompet.
+18|弟は主役に選ばれなかったからといって、部屋で拗ねている。|Adikku merajuk di kamar hanya karena tidak terpilih jadi pemeran utama.
+19|現場を知らない人間の指図は受けたくない、と職人は言った。|Si perajin berkata ia enggan menerima perintah dari orang yang tak paham lapangan.
+20|同僚が苦労して取った契約を横取りするなど、許されない。|Merebut kontrak yang susah payah didapat rekan kerja tidak bisa dimaafkan.
+21|一方的な値上げは、利用者の強い反発を招いた。|Kenaikan harga sepihak memicu penolakan keras dari pengguna.
+22|十五の時に家出した彼は、今や料理長を務めている。|Ia yang kabur dari rumah di usia lima belas kini menjadi kepala koki.
+23|昇進の一件以来、二人の仲はどこかぎくしゃくしている。|Sejak urusan promosi itu, hubungan mereka berdua jadi terasa kaku.
+24|正論を突かれて、彼は一言も言い返すことができなかった。|Kena telak oleh argumen yang benar, ia tak mampu membalas sepatah kata pun.
+25|証拠を突きつけられても、男は無関係だと言い張る。|Meski disodori bukti, pria itu tetap ngotot bahwa ia tak terlibat.
+26|寮の門限に間に合わせようと、駅から全力で走った。|Aku berlari sekuat tenaga dari stasiun agar tidak lewat jam malam asrama.
+27|悪天候のせいで、今回の遠征は散々な結果に終わった。|Gara-gara cuaca buruk, ekspedisi kali ini berakhir berantakan.
+28|成功に酔うことなく、自らの足元を顧みる姿勢が大切だ。|Penting untuk tidak mabuk kesuksesan dan tetap mawas diri.
+29|彼はさも自分が見てきたかのように、事故の様子を語った。|Ia menceritakan kecelakaan itu seolah-olah benar-benar menyaksikannya sendiri.
+30|窓の外には、雪を頂いた山々がどこまでも連なっていた。|Di luar jendela, deretan pegunungan bersalju membentang tanpa ujung.
+31|母の再婚を、子供たちは心から祝福した。|Anak-anak merestui pernikahan kedua ibunya dengan tulus.
+32|百歳を超える曾祖父は、今なお健在だ。|Buyutku yang berusia lebih dari seratus tahun masih sehat walafiat.
+33|長旅で疲れた母を労ろうと、温泉宿を予約した。|Untuk memanjakan Ibu yang lelah sehabis perjalanan jauh, aku memesan penginapan onsen.
+34|恩師が他界したとの知らせに、言葉を失った。|Mendengar kabar guruku berpulang, aku kehilangan kata-kata.
+35|この祭りは、幾世代にもわたって受け継がれてきた。|Festival ini telah diwariskan lintas banyak generasi.
+36|兄弟は遺産の分け方をめぐって、裁判沙汰になった。|Kakak beradik itu sampai berperkara di pengadilan soal pembagian warisan.
+37|叔母の遺産には、借金も含まれていたことが判明した。|Ternyata harta peninggalan bibi juga mencakup utang.
+38|苦楽を共にした仲間は、掛け替えのない財産だ。|Teman seperjuangan dalam suka duka adalah harta yang tak tergantikan.
+39|幼なじみとは、黙っていても気が置けない間柄だ。|Dengan teman masa kecil, diam pun tetap terasa nyaman tanpa sungkan.
+40|気心の知れた仲間と組めば、仕事は格段に捗る。|Kalau setim dengan orang yang sudah saling memahami, pekerjaan jauh lebih lancar.
+41|彼女は誰にも言えなかった悩みを、初めて打ち明けた。|Untuk pertama kalinya ia mencurahkan kegelisahan yang tak bisa diceritakan pada siapa pun.
+42|友の沈んだ声から事情を察し、何も尋ねなかった。|Dari suara temanku yang lesu aku bisa menebak keadaannya, jadi aku tak bertanya apa-apa.
+43|社長が自分と同い年だと知り、愕然とした。|Aku terperangah saat tahu direktur utamanya sebaya denganku.
+44|あの連中ときたら、片付けもせずに帰ってしまった。|Dasar gerombolan itu, pulang tanpa beres-beres sama sekali.
+45|初対面の相手を呼び捨てにするのは、無礼にあたる。|Memanggil orang yang baru dikenal tanpa sapaan hormat dianggap tidak sopan.
+46|自伝には、奉公先を転々とした身の上が綴られている。|Otobiografinya menuturkan nasibnya yang berpindah-pindah majikan.
+47|彼は監督に就任して以来、裏方に徹している。|Sejak menjadi manajer, ia sepenuhnya memilih bekerja di balik layar.
+48|被害者の感情を踏み躙るような発言は、撤回すべきだ。|Ucapan yang menginjak-injak perasaan korban semestinya dicabut.
+49|何か気に障ることを言ったのなら、謝ります。|Kalau ada ucapanku yang menyinggung perasaan Anda, saya minta maaf.
+50|人違いで声をかけてしまい、なんとも決まり悪かった。|Aku menyapa orang yang salah, sungguh kikuk rasanya.
+51|高[たか]が一度の失敗で、夢を諦める必要はない。|Tak perlu menyerah pada mimpi hanya karena satu kali gagal.
+52|部下の過ちを庇って、課長は自ら責任を負った。|Demi melindungi kesalahan bawahannya, kepala seksi memikul sendiri tanggung jawabnya.
+53|師匠は敢えて手を貸さず、弟子の奮闘を見守った。|Sang guru sengaja tidak membantu dan hanya mengawasi perjuangan muridnya.
+54|この路線では近頃、遅延が頻繁に起きている。|Belakangan ini keterlambatan sering terjadi di jalur ini.
+55|謝るタイミングを逃して、気まずいまま一週間が過ぎた。|Karena kehilangan momen untuk minta maaf, seminggu berlalu dalam kecanggungan.
+56|最後の一切れは、じゃん拳で決めることにした。|Potongan terakhir kami putuskan dengan suit.
+57|三度勝負しても相子ばかりで、一向に決着がつかない。|Tiga kali adu pun hasilnya seri terus, tak kunjung ada pemenang.
+58|地道な努力は、いつか必ず成果に繋がる。|Usaha yang tekun suatu saat pasti berbuah hasil.
+59|回線が混み合い、何度かけても電話が繋がらない。|Jaringan padat, berapa kali pun ditelepon tak juga tersambung.
+60|矢鱈に薬を飲めば、かえって体を壊しかねない。|Minum obat sembarangan justru bisa merusak badan.
+61|単身で三人の子を育てるのは、嘸大変だったことでしょう。|Membesarkan tiga anak seorang diri pasti sungguh berat bagi Anda.
+62|抑々[そもそも]、この計画には予算の裏付けがなかった。|Sejak awal, rencana ini memang tidak punya dukungan anggaran.
+63|よもや老舗のあの旅館が廃業するとは、思いもしなかった。|Sama sekali tak kusangka penginapan tua ternama itu akan gulung tikar.
+64|旅先で出会った二人が夫婦になるとは、不思議な縁だ。|Dua orang yang bertemu saat bepergian lalu menikah, sungguh jodoh yang ajaib.
+65|金の切れ目が縁の切れ目、と祖母はよく言っていた。|Nenek sering berkata, habis uang habis pula hubungan.
+66|一見頑固そうだが、話してみると実に柔軟な人だ。|Sekilas tampak keras kepala, tetapi setelah diajak bicara ternyata sangat luwes.
+67|わざわざ駅までお出迎えいただき、恐縮です。|Saya jadi sungkan Anda repot-repot menjemput sampai stasiun.
+68|何気ない一言にも、相手への思いやりが表れる。|Ucapan sepintas pun mencerminkan kepedulian pada lawan bicara.
+69|席順にまで気配りが行き届いた、心地よい会だった。|Acaranya nyaman, perhatian tuan rumah sampai ke urutan tempat duduk.
+70|合宿の三日目には、新入りもすっかり打ち解けていた。|Di hari ketiga kamp latihan, anggota baru pun sudah benar-benar akrab.
+71|せっかくの好意を無にするようで、断りづらい。|Sulit menolak karena seakan menyia-nyiakan niat baiknya.
+72|浴衣姿の彼には、普段にない色気が漂っていた。|Dalam balutan yukata, ia memancarkan pesona yang tak biasa.
+73|見栄を張って高級車を買い、返済に追われている。|Demi gengsi ia membeli mobil mewah, sekarang dikejar cicilan.
+74|見栄っ張りの兄は、金欠でも後輩に奢りたがる。|Kakakku yang gengsian tetap ingin mentraktir junior walau sedang bokek.
+75|空港で手を振った相手は、背格好が似ているだけの人違いだった。|Orang yang kulambai di bandara ternyata cuma mirip perawakannya, salah orang.
+76|集合は明日だとばかり勘違いしていた。|Aku salah mengira jadwal berkumpulnya baru besok.
+77|根も葉もない噂のせいで、店の客足が遠のいた。|Gara-gara kabar burung tanpa dasar, pelanggan toko jadi sepi.
+78|校長が元落語家だという話は、私には初耳だった。|Cerita bahwa kepala sekolah dulunya pendongeng rakugo baru kudengar.
+79|巧みな広告の文句に惑わされてはいけない。|Jangan sampai terkecoh oleh rayuan iklan yang lihai.
+80|緊張すると早口になる癖を、なんとか直したい。|Aku ingin memperbaiki kebiasaan bicara cepat saat gugup.
+81|休暇中に髭を生やしたら、誰だか分からないと言われた。|Kubiarkan janggut tumbuh selama cuti, orang bilang tak mengenaliku lagi.
+82|考え込むとき、彼はいつもペンを弄っている。|Saat berpikir keras, ia selalu memain-mainkan pulpen.
+83|居眠りしている友人の肩を揺すって起こした。|Kuguncang bahu temanku yang tertidur untuk membangunkannya.
+84|茶の作法を一通り心得ておけば、恥をかかずに済む。|Kalau paham dasar tata krama minum teh, kita tak akan malu.
+85|いくら急いでいても、礼儀を欠いてはならない。|Sesibuk apa pun, sopan santun tidak boleh diabaikan.
+86|老教授は徐に眼鏡を外し、語り始めた。|Profesor tua itu perlahan melepas kacamatanya lalu mulai bertutur.
+87|思春期には、異性の目が急に気になりだすものだ。|Di masa puber, wajar jika tiba-tiba peduli pada pandangan lawan jenis.
+88|恋する人の目には、雨の街さえ輝いて映る。|Di mata orang yang sedang jatuh cinta, kota yang hujan pun tampak berkilau.
+89|店先の古い時計に一目惚れして、衝動買いした。|Aku langsung jatuh hati pada jam antik di etalase dan membelinya tanpa pikir panjang.
+90|三年に及ぶ片思いは、卒業とともに終わった。|Cinta bertepuk sebelah tangan selama tiga tahun itu berakhir bersama kelulusan.
+91|彼は密かに手話を習い、妻を驚かせようとしていた。|Diam-diam ia belajar bahasa isyarat untuk mengejutkan istrinya.
+92|飾らない人柄に引かれて、多くの人が集まってくる。|Banyak orang berdatangan karena tertarik pada pribadinya yang apa adanya.
+93|何度も目が合うので、彼は私に気があるのかもしれない。|Mata kami sering bertemu, jangan-jangan dia menaruh hati padaku.
+94|褒められた父は、満更でもない顔で盃を傾けた。|Saat dipuji, Ayah menyesap sakenya dengan wajah yang tampak cukup senang.
+95|名前を呼ばれただけで、少女は頬を赤らめた。|Hanya dipanggil namanya, pipi gadis itu langsung memerah.
+96|舞台を見つめる母の眼差しは、誇りに満ちていた。|Tatapan Ibu ke arah panggung penuh rasa bangga.
+97|理屈ではなく、直感でこの部屋に決めた。|Aku memilih kamar ini bukan karena perhitungan, melainkan intuisi.
+98|花火の音にかき消され、せっかくの告白は届かなかった。|Tenggelam oleh suara kembang api, pernyataan cintanya tak terdengar.
+99|会社は指摘を真摯に受け止め、改善策を公表した。|Perusahaan menerima kritik itu dengan sungguh-sungguh dan mengumumkan langkah perbaikan.
+100|監督は選手の不安を黙って受け止めてくれた。|Pelatih menampung kegelisahan para pemain tanpa banyak bicara.
+101|あの日電車が遅れなければ、運命は違っていただろう。|Andai kereta hari itu tidak terlambat, takdirnya mungkin berbeda.
+102|祖父は漆器作り一筋に、六十年を捧げた。|Kakek mengabdikan enam puluh tahun hanya pada pembuatan barang pernis.
+103|地域全体で子供の感性を育む取り組みが始まった。|Telah dimulai program seluruh warga untuk memupuk kepekaan anak-anak.
+104|普段は寡黙な彼が、酔うと妻のことを惚気る。|Ia yang biasanya pendiam, kalau mabuk suka memamerkan kemesraan soal istrinya.
+105|彼女は祖母の形見を、片時も肌身離さない。|Ia tak pernah sedetik pun melepaskan kenang-kenangan neneknya.
+106|試験前に遊んでいて首席とは、彼も隅に置けない。|Main terus menjelang ujian tapi jadi peringkat satu, dia memang tak bisa diremehkan.
+107|二軒の老舗は、百年にわたって味を張り合ってきた。|Dua toko tua itu telah seratus tahun bersaing soal cita rasa.
+108|初入賞に有頂天になり、財布を置き忘れた。|Saking girangnya baru pertama kali menang, ia sampai ketinggalan dompet.
+109|一家はお揃いの法被を着て、祭りに繰り出した。|Sekeluarga turun ke festival mengenakan jaket happi seragam.
+110|相合い傘で帰る二人を、級友たちが冷やかした。|Teman sekelas menggoda dua orang yang pulang sepayung.
+111|こんな雪の日に釣りとは、物好きもいたものだ。|Memancing di hari bersalju begini, ada saja orang yang aneh seleranya.
+112|注意されるのが嫌で、犬まで外方[そっぽ]を向いた。|Tak mau dimarahi, anjingnya pun membuang muka.
+113|過度な束縛は、かえって相手の心を遠ざける。|Kekangan berlebihan justru menjauhkan hati pasangan.
+114|同期の抜擢に嫉妬している自分が、情けなかった。|Aku merasa menyedihkan karena iri pada rekan seangkatan yang diangkat.
+115|浮気を疑う前に、まず落ち着いて話し合うべきだ。|Sebelum mencurigai perselingkuhan, sebaiknya bicarakan dulu dengan kepala dingin.
+116|帳簿の改ざんが発覚し、経営陣は総退陣した。|Pemalsuan pembukuan terbongkar dan seluruh jajaran direksi mundur.
+117|今さら弁解しても、失った信用は戻らない。|Membela diri sekarang pun tak akan mengembalikan kepercayaan yang hilang.
+118|引退を決めたものの、舞台への未練は断ち切れない。|Walau sudah memutuskan pensiun, ia belum bisa merelakan panggung.
+119|愛犬を亡くし、胸にぽっかりと穴が開いたようだ。|Sejak anjing kesayanganku mati, rasanya ada lubang menganga di dada.
+120|この試算は、為替が安定していることを前提としている。|Perhitungan ini berasumsi nilai tukar tetap stabil.
+121|補償の額よりも、まず誠意ある対応が求められている。|Yang pertama dituntut bukan besaran ganti rugi, melainkan sikap yang beritikad baik.
+122|披露宴の余興で、二人の馴れ初めが寸劇にされた。|Dalam hiburan resepsi, awal kisah cinta mereka dijadikan sandiwara pendek.
+123|叔父が持ってきた縁談を、姉は丁重に断った。|Kakakku menolak dengan hormat tawaran perjodohan yang dibawa paman.
+124|遠距離を乗り越えた同僚が、今秋めでたくゴールインする。|Rekanku yang sanggup melewati hubungan jarak jauh akan menikah musim gugur ini.
+125|結婚式の日取りは、両家で相談して決めた。|Tanggal pernikahan diputuskan lewat musyawarah kedua keluarga.
+126|忘年会で、部長が意外にも手品を披露した。|Di pesta akhir tahun, manajer di luar dugaan mempertunjukkan sulap.
+127|厳かな読経の声が、本堂いっぱいに響き渡った。|Suara khidmat pembacaan sutra menggema memenuhi aula utama.
+128|社員一同、皆様のご来場を心よりお待ちしております。|Kami segenap karyawan dengan tulus menantikan kehadiran Anda.
+129|娘の手紙を読むうち、父の目が潤んできた。|Semakin membaca surat putrinya, mata sang ayah kian berkaca-kaca.
+130|患者の不安に寄り添う看護が、何より求められている。|Yang paling dibutuhkan adalah perawatan yang mendampingi kecemasan pasien.
+131|彼は対人関係に疲れ、山小屋で働き始めた。|Lelah dengan urusan antarmanusia, ia mulai bekerja di pondok gunung.
+132|世話になった先生への義理を欠くわけにはいかない。|Aku tidak boleh mengabaikan utang budi pada guru yang telah membimbingku.
+133|彼女は義理の両親とも、実の親子のように仲がよい。|Ia akrab dengan mertuanya seperti orang tua kandung sendiri.
+134|事前の根回しが、会議の円滑な進行を支えた。|Lobi pendahuluan membuat rapat berjalan lancar.
+135|家庭の事情にまで踏み込むのは、控えるべきだ。|Sebaiknya jangan sampai mencampuri urusan rumah tangga orang.
+136|無言電話などの嫌がらせが続き、警察に相談した。|Gangguan seperti telepon bisu terus berlanjut, jadi aku melapor ke polisi.
+137|先生に告げ口されたと知り、彼は友人を問い詰めた。|Tahu dirinya diadukan ke guru, ia mencecar temannya.
+138|些細な行き違いから、二人は口も利かなくなった。|Berawal dari salah paham sepele, mereka sampai tak bertegur sapa.
+139|連絡の行き違いで、同じ品が二度も届いた。|Karena komunikasi simpang siur, barang yang sama datang dua kali.
+140|説教が長いので、若手は部長を敬遠している。|Karena ceramahnya panjang, para junior menjaga jarak dari manajer.
+141|最初の対応を誤ると、苦情は拗れる一方だ。|Kalau salah menanggapi sejak awal, keluhan akan makin runyam.
+142|他人の作品を貶すばかりでは、自分は成長しない。|Kalau hanya mencela karya orang, diri sendiri tak akan berkembang.
+143|観客は審判を口汚く罵り、退場させられた。|Penonton itu memaki wasit dengan kasar lalu diusir keluar.
+144|陰口を叩くくらいなら、本人に直接言えばいい。|Daripada bergunjing di belakang, katakan saja langsung pada orangnya.
+145|酔客に絡まれて、帰りが遅くなった。|Aku pulang telat karena diganggu orang mabuk.
+146|この事件には、複数の利害が絡んでいる。|Dalam kasus ini tersangkut berbagai kepentingan.
+147|釣り糸が水草に絡んで、なかなか外れない。|Senar pancing membelit tanaman air dan susah dilepas.
+148|理不尽な仕打ちに、怒りを抑えきれなかった。|Diperlakukan semena-mena, aku tak sanggup menahan amarah.
+149|被告は声を震わせながら、遺族に詫びた。|Dengan suara bergetar, terdakwa meminta maaf kepada keluarga korban.
+150|彼は人目も憚らず、駅前で号泣した。|Tanpa peduli pandangan orang, ia menangis meraung di depan stasiun.

@@ -1,0 +1,122 @@
+1|私[わたし]は毎朝六時に起きます。|Saya bangun pukul enam setiap pagi.
+2|これは私[わたし]のかさです。|Ini payung saya.
+3|田中さん、おはようございます。|Selamat pagi, Pak Tanaka.
+4|ゆきちゃんはいちごが好きです。|Yuki suka stroberi.
+5|あなたのたんじょうびはいつですか。|Kapan hari ulang tahunmu?
+6|彼はサッカーがじょうずです。|Dia (laki-laki) pandai bermain sepak bola.
+7|彼女はピアノをひきます。|Dia (perempuan) bermain piano.
+8|ここに名前を書いてください。|Tolong tulis nama Anda di sini.
+9|はい、わかりました。|Ya, saya mengerti.
+10|ええ、いっしょに行きましょう。|Ya, ayo pergi bersama.
+11|いいえ、私[わたし]は先生ではありません。|Bukan, saya bukan guru.
+12|「学生ですか。」「はい、そうです。」|"Apakah Anda pelajar?" "Ya, benar."
+13|この答えはちょっと違います。|Jawaban ini agak keliru.
+14|先生、おはようございます。|Selamat pagi, Sensei.
+15|こんにちは、いい天気ですね。|Selamat siang, cuacanya bagus, ya.
+16|こんばんは、おそくまでごくろうさまです。|Selamat malam, terima kasih sudah bekerja sampai larut.
+17|先生、さようなら。また来週。|Selamat tinggal, Sensei. Sampai minggu depan.
+18|じゃ、また。気をつけてね。|Sampai jumpa lagi. Hati-hati, ya.
+19|もうねます。おやすみなさい。|Saya mau tidur. Selamat tidur.
+20|手伝ってくれて、ありがとう。|Terima kasih sudah membantu.
+21|「ありがとう。」「どういたしまして。」|"Terima kasih." "Sama-sama."
+22|プレゼント、ありがとうございます。|Terima kasih atas hadiahnya.
+23|どうぞ、こちらにすわってください。|Silakan duduk di sini.
+24|これ、おみやげです。あ、どうも。|Ini oleh-oleh. Wah, terima kasih.
+25|はじめまして、ディアンと申します。|Salam kenal, nama saya Dian.
+26|これからよろしくお願いします。|Mulai sekarang mohon bantuannya.
+27|私[わたし]の家族は五人です。|Keluarga saya lima orang.
+28|両親はいなかに住んでいます。|Orang tua saya tinggal di desa.
+29|父は銀行で働いています。|Ayah saya bekerja di bank.
+30|母の料理はとてもおいしいです。|Masakan ibu saya sangat enak.
+31|姉は大阪の大学に行っています。|Kakak perempuan saya kuliah di Osaka.
+32|兄は車の会社で働いています。|Kakak laki-laki saya bekerja di perusahaan mobil.
+33|弟はまだ小学生です。|Adik laki-laki saya masih SD.
+34|妹は歌が大好きです。|Adik perempuan saya sangat suka menyanyi.
+35|兄弟はいますか。|Apakah Anda punya saudara?
+36|毎朝、犬と公園を歩きます。|Setiap pagi saya berjalan di taman bersama anjing.
+37|いすの下で猫がねています。|Kucing sedang tidur di bawah kursi.
+38|にわに鳥がいます。|Ada burung di halaman.
+39|今日はうちで映画を見ます。|Hari ini saya menonton film di rumah.
+40|おじいさんは毎日散歩します。|Kakek berjalan-jalan setiap hari.
+41|おばあさんは花を育てています。|Nenek menanam bunga.
+42|お父さんはお元気ですか。|Apakah ayah Anda sehat?
+43|お母さん、ばんごはんは何ですか。|Ibu, makan malamnya apa?
+44|お姉さんはおいくつですか。|Berapa umur kakak perempuan Anda?
+45|田中さんのお兄さんは背が高いです。|Kakak laki-laki Pak Tanaka tinggi.
+46|私[わたし]は一人[ひとり]で住んでいます。|Saya tinggal sendirian.
+47|二人[ふたり]で写真をとりましょう。|Ayo berfoto berdua.
+48|子供が三人[さんにん]います。|Saya punya tiga anak.
+49|この車には四人[よにん]乗れます。|Mobil ini bisa memuat empat orang.
+50|五人[ごにん]でテーブルをかこみました。|Lima orang duduk mengelilingi meja.
+51|このクラスには女の学生が六人[ろくにん]います。|Di kelas ini ada enam siswi.
+52|七人[しちにん]が駅の前で待っています。|Tujuh orang sedang menunggu di depan stasiun.
+53|このへやは八人[はちにん]まで使えます。|Ruangan ini bisa dipakai sampai delapan orang.
+54|やきゅうのチームは九人[きゅうにん]です。|Satu tim bisbol terdiri dari sembilan orang.
+55|パーティーに十人[じゅうにん]来ました。|Sepuluh orang datang ke pesta.
+56|家族は何人[なんにん]ですか。|Keluarga Anda berapa orang?
+57|大人は五百円です。|Orang dewasa 500 yen.
+58|子供たちが公園で遊んでいます。|Anak-anak sedang bermain di taman.
+59|あの男の人はだれですか。|Siapa pria itu?
+60|女の人が道を聞きました。|Seorang perempuan menanyakan jalan.
+61|男の子がボールをなげています。|Anak laki-laki sedang melempar bola.
+62|お国はどちらですか。|Negara asal Anda mana?
+63|つくえの上に本があります。|Ada buku di atas meja.
+64|コーヒーとお茶と、どちらがいいですか。|Mau yang mana, kopi atau teh?
+65|友達がうちに来る予定です。|Teman dijadwalkan datang ke rumah.
+66|あの先生はアメリカ人[じん]です。|Guru itu orang Amerika.
+67|地図で駅をさがします。|Saya mencari stasiun di peta.
+68|いつか世界を旅行したいです。|Suatu hari saya ingin keliling dunia.
+69|来年、日本へ行きたいです。|Tahun depan saya ingin pergi ke Jepang.
+70|インドのカレーはからいです。|Kari India pedas.
+71|インドネシアは島が多い国です。|Indonesia negara yang banyak pulaunya.
+72|韓国のドラマをよく見ます。|Saya sering menonton drama Korea.
+73|タイの料理が好きです。|Saya suka masakan Thailand.
+74|台湾でおいしいお茶を買いました。|Saya membeli teh enak di Taiwan.
+75|中国は人がとても多いです。|Penduduk Tiongkok sangat banyak.
+76|ネパールには高い山があります。|Di Nepal ada gunung-gunung tinggi.
+77|友達はフィリピンから来ました。|Teman saya datang dari Filipina.
+78|ベトナムのコーヒーは有名です。|Kopi Vietnam terkenal.
+79|マレーシアは一年中あついです。|Malaysia panas sepanjang tahun.
+80|ミャンマーの学生と友達になりました。|Saya berteman dengan pelajar Myanmar.
+81|トルコのアイスはよくのびます。|Es krim Turki sangat kenyal dan melar.
+82|オーストラリアでコアラを見ました。|Saya melihat koala di Australia.
+83|ニュージーランドは自然がきれいです。|Alam Selandia Baru indah.
+84|おじはアメリカに住んでいます。|Paman saya tinggal di Amerika.
+85|カナダの冬はとても寒いです。|Musim dingin di Kanada sangat dingin.
+86|メキシコの料理を食べてみたいです。|Saya ingin mencoba masakan Meksiko.
+87|ブラジルはサッカーが強いです。|Brasil kuat dalam sepak bola.
+88|ロシアはとても広い国です。|Rusia negara yang sangat luas.
+89|イギリスで英語を勉強しました。|Saya belajar bahasa Inggris di Inggris.
+90|フランスのパンはおいしいです。|Roti Prancis enak.
+91|これはドイツの車です。|Ini mobil Jerman.
+92|スイスの時計は高いです。|Jam tangan Swiss mahal.
+93|夏休みにイタリアへ行きます。|Liburan musim panas saya pergi ke Italia.
+94|スペインの言葉を少し話せます。|Saya bisa sedikit berbahasa Spanyol.
+95|エジプトでピラミッドを見たいです。|Saya ingin melihat piramida di Mesir.
+96|ケニアにはいろいろな動物がいます。|Di Kenya ada berbagai macam hewan.
+97|先生に質問があります。|Saya punya pertanyaan untuk Sensei.
+98|私[わたし]はこの大学の学生です。|Saya mahasiswa universitas ini.
+99|りょうには留学生がたくさんいます。|Di asrama ada banyak pelajar asing.
+100|学校は八時半に始まります。|Sekolah mulai pukul setengah sembilan.
+101|毎晩、日本語を勉強します。|Setiap malam saya belajar bahasa Jepang.
+102|日本語学校は駅の近くにあります。|Sekolah bahasa Jepang ada di dekat stasiun.
+103|妹は小学校の一年生です。|Adik perempuan saya kelas satu SD.
+104|弟は中学校でテニスをしています。|Adik laki-laki saya bermain tenis di SMP.
+105|高校の友達に会いました。|Saya bertemu teman SMA.
+106|兄は東京の大学に通っています。|Kakak laki-laki saya kuliah di Tokyo.
+107|教室にはだれもいません。|Tidak ada siapa-siapa di ruang kelas.
+108|私[わたし]のクラスは二十人です。|Kelas saya berisi dua puluh orang.
+109|あした、病院へ行きます。|Besok saya pergi ke rumah sakit.
+110|バスがなかなか来ません。|Busnya tidak kunjung datang.
+111|毎日七時ごろうちへ帰ります。|Setiap hari saya pulang sekitar pukul tujuh.
+112|電話番号のはじめはゼロです。|Nomor teleponnya diawali angka nol.
+113|りんごを一つください。|Minta satu apel.
+114|一[いち]たす一[いち]は二[に]です。|Satu tambah satu sama dengan dua.
+115|三[さん]番のバスに乗ってください。|Silakan naik bus nomor tiga.
+116|このビルの四[よん]かいにあります。|Ada di lantai empat gedung ini.
+117|駅まで歩いて五[ご]分です。|Ke stasiun lima menit jalan kaki.
+118|朝六[ろく]時に起きました。|Saya bangun pukul enam pagi.
+119|ばんごはんは七[しち]時からです。|Makan malam mulai pukul tujuh.
+120|店は八[はち]時に開きます。|Toko buka pukul delapan.
+121|九[きゅう]ページを見てください。|Silakan lihat halaman sembilan.
+122|十[じゅう]まで日本語で数えます。|Saya menghitung sampai sepuluh dalam bahasa Jepang.

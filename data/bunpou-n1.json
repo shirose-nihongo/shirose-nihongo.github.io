@@ -4,21 +4,21 @@
   "kata": "に至るまで",
   "kana": "に至るまで",
   "arti": "Sampai ... (hingga yang paling akhir)",
-  "penjelasan": "に至[いた]るまで menunjukkan jangkauan yang mencakup segalanya sampai ke titik paling jauh atau paling kecil. Biasanya dalam tulisan atau pidato.",
+  "penjelasan": "に至[いた]るまで: Cakupan diperluas sampai ke hal yang paling ujung atau paling rinci.",
   "rumus": [
    "KB + に至[いた]るまで",
    "A から B に至[いた]るまで (dari A sampai B)",
    "例[れい]: 材料[ざいりょう]から 作[つく]り方[かた]に至[いた]るまで 説明[せつめい]する"
   ],
-  "contoh": "石川[いしかわ]県[けん]にある「 法師[ほうし]」 旅館[りょかん]は718 年[ねん]から 今[いま]に 至[いた]るまで１３００ 年[ねん]以上[いじょう]商[あきな]いし 続[つづ]けている。",
-  "arti_contoh": "\"Penginapan \"\"Hōshi\"\" yang terletak di Prefektur Ishikawa telah beroperasi terus menerus selama lebih dari 1300 tahun sejak tahun 718 sampai sekarang.\""
+  "contoh": "この 旅館[りょかん]は、 器[うつわ]から 箸置[はしお]きに至[いた]るまで 地元[じもと]の 職人[しょくにん]の 作[さく]だ。",
+  "arti_contoh": "Di penginapan ini, dari wadah makan sampai sandaran sumpit semuanya karya perajin setempat."
  },
  {
   "pola": "たところで",
   "kata": "たところで",
   "kana": "たところで",
   "arti": "Sekalipun ... (tidak ada gunanya)",
-  "penjelasan": "たところで menyatakan bahwa walaupun suatu tindakan dilakukan, hasilnya tetap tidak berubah atau sia-sia. Bagian belakang negatif atau dugaan.",
+  "penjelasan": "たところで: Sekalipun dilakukan, hasilnya diperkirakan tidak berarti.",
   "rumus": [
    "KK bentuk た + ところで + ...ない / だろう",
    "例[れい]: 今[いま]さら 謝[あやま]ったところで 許[ゆる]してくれないだろう",
@@ -27,15 +27,15 @@
   "kk": [
    "ta"
   ],
-  "contoh": "私[わたし]が 告白[こくはく]したところで、 彼女[かのじょ]は 応[おう]じないだろう。",
-  "arti_contoh": "Bahkan jika saya mengungkapkan perasaan, sepertinya dia tidak akan menjawab."
+  "contoh": "高[たか]い 靴[くつ]を 買[か]ったところで、 走[はし]るのが 速[はや]くなる わけではない。",
+  "arti_contoh": "Sekalipun membeli sepatu mahal, lari tidak akan jadi lebih cepat."
  },
  {
   "pola": "~るまでだ",
   "kata": "~るまでだ",
   "kana": "~るまでだ",
   "arti": "Tinggal ... saja (kalau terpaksa)",
-  "penjelasan": "〜るまでだ: kalau rencana gagal, tinggal lakukan hal itu saja. Dipakai dengan nada tegas dan pasrah.",
+  "penjelasan": "~るまでだ: Menyatakan langkah yang akan diambil bila perlu, tanpa merasa berat.",
   "rumus": [
    "KK bentuk kamus + までだ",
    "KK bentuk た + までだ (hanya melakukan itu)",
@@ -45,57 +45,57 @@
    "jisho",
    "ta"
   ],
-  "contoh": "もしJLPTに 落[お]ちたら、もう 一度[いちど]試[ため]してみるまで(のこと)だ。",
-  "arti_contoh": "Jika saya gagal JLPT, saya akan mencoba lagi."
+  "contoh": "電車[でんしゃ]が 止[と]まったら、 自転車[じてんしゃ]で 行[い]くまでだ。",
+  "arti_contoh": "Kalau kereta berhenti, ya tinggal pergi naik sepeda."
  },
  {
   "pola": "如[ごと]く・如[ごと]き・如[ごと]し",
   "kata": "如く・如き・如し",
   "kana": "如く・如き・如し",
   "arti": "Seperti ... (gaya klasik)",
-  "penjelasan": "如[ごと]し / 如[ごと]く / 如[ごと]き: perumpamaan bergaya klasik, banyak muncul dalam sastra, pidato, atau ungkapan tetap.",
+  "penjelasan": "如[ごと]く・如[ごと]き・如[ごと]し: Bentuk klasik dari ようだ; muncul dalam peribahasa dan tulisan sastra.",
   "rumus": [
    "KB + の + 如[ごと]し (akhir kalimat)",
    "KB + の + 如[ごと]く / 如[ごと]き + KB",
    "Bahasa modern: ようだ / ように"
   ],
-  "contoh": "彼女[かのじょ]の 動[うご]きはバレリーナの 如[ごと]し。",
-  "arti_contoh": "Gerakannya seperti seorang balerina."
+  "contoh": "歳月[さいげつ]は 矢[や]の如[ごと]く 過[す]ぎ、 娘[むすめ]も 二十歳[はたち]になった。",
+  "arti_contoh": "Waktu berlalu bagaikan anak panah, dan putri saya pun sudah dua puluh tahun."
  },
  {
   "pola": "にあって",
   "kata": "にあって",
   "kana": "にあって",
   "arti": "Dalam keadaan ...",
-  "penjelasan": "にあって: menyatakan situasi atau posisi tertentu; biasanya situasi khusus atau berat.",
+  "penjelasan": "にあって: Berada dalam situasi atau kedudukan yang luar biasa.",
   "rumus": [
    "KB (keadaan / posisi) + にあって",
    "例[れい]: 非常[ひじょう]時[じ]にあって 冷静[れいせい]だった",
    "Mirip: において"
   ],
-  "contoh": "危険[きけん]な 非常時[ひじょうじ]にあっては、 安全[あんぜん]確保[かくほ]がまず 大事[だいじ]だ。",
-  "arti_contoh": "Di dalam situasi darurat yang berbahaya, memastikan keselamatan adalah yang paling penting."
+  "contoh": "燃料[ねんりょう]の 乏[とぼ]しい 冬[ふゆ]にあって、 村人[むらびと]は 薪[まき]を 分[わ]け合[あ]った。",
+  "arti_contoh": "Dalam musim dingin yang kekurangan bahan bakar, warga desa saling berbagi kayu."
  },
  {
   "pola": "極[きわ]まりない・極[きわ]まる",
   "kata": "極まりない・極まる",
   "kana": "極まりない・極まる",
   "arti": "... sekali; amat ...",
-  "penjelasan": "極[きわ]まりない / 極[きわ]まる menyatakan tingkat yang sangat tinggi, terutama hal negatif; tulisan atau ucapan formal.",
+  "penjelasan": "極[きわ]まりない・極[きわ]まる: Penilaian keras bahwa sesuatu sudah keterlaluan, umumnya negatif.",
   "rumus": [
    "KSな (batang) + 極[きわ]まりない",
    "KSい + こと + 極[きわ]まりない",
    "例[れい]: 失礼[しつれい]極[きわ]まりない"
   ],
-  "contoh": "犯罪[はんざい]を 犯[おか]すのは 愚劣[ぐれつ]極[きわ]まりないことだ。",
-  "arti_contoh": "Melakukan kejahatan adalah hal yang sangat bodoh."
+  "contoh": "借[か]りた 車[くるま]を 無断[むだん]で 又貸[またが]しするとは、 無責任[むせきにん]極[きわ]まりない。",
+  "arti_contoh": "Meminjamkan lagi mobil pinjaman tanpa izin itu sungguh tidak bertanggung jawab."
  },
  {
   "pola": "に足[た]る",
   "kata": "に足る",
   "kana": "に足る",
   "arti": "Layak ...; pantas ...",
-  "penjelasan": "に足[た]る: sesuatu bernilai atau pantas untuk dilakukan, dipercaya, atau dihormati.",
+  "penjelasan": "に足[た]る: Memiliki nilai atau mutu yang cukup untuk perbuatan yang disebut.",
   "rumus": [
    "KB / KK bentuk kamus + に足[た]る + KB",
    "例[れい]: 信頼[しんらい]に足[た]る 人物[じんぶつ]",
@@ -104,15 +104,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "信頼[しんらい]に 足[た]る 友達[ともだち]に、 腕[うで]のいい 歯医者[はいしゃ]を 紹介[しょうかい]してもらった。",
-  "arti_contoh": "Saya diperkenalkan dengan dokter gigi yang hebat oleh teman yang dapat dipercaya."
+  "contoh": "十年[じゅうねん]分[ぶん]の 観測[かんそく]記録[きろく]は、 信頼[しんらい]するに足[た]る 資料[しりょう]だ。",
+  "arti_contoh": "Catatan pengamatan sepuluh tahun adalah bahan yang layak dipercaya."
  },
  {
   "pola": "といえども",
   "kata": "といえども",
   "kana": "といえども",
   "arti": "Sekalipun ...",
-  "penjelasan": "といえども: mengakui kenyataan tetapi menegaskan bahwa hal lain tetap berlaku. Gaya tulis.",
+  "penjelasan": "といえども: Pengakuan status yang tidak mengubah tuntutan sesudahnya; bergaya resmi.",
   "rumus": [
    "KB + といえども",
    "KK / KS bentuk biasa + といえども",
@@ -123,29 +123,29 @@
    "ta",
    "nai"
   ],
-  "contoh": "手術[しゅじゅつ]中[ちゅう]は 一瞬[いっしゅん]といえど 気[き]が 抜[ぬ]けない。",
-  "arti_contoh": "Meskipun dalam operasi, kita tidak boleh lengah sesaat pun."
+  "contoh": "たとえ 名人[めいじん]といえども、 道具[どうぐ]の 手入[てい]れを 怠[おこた]れば 腕[うで]は 鈍[にぶ]る。",
+  "arti_contoh": "Seorang maestro sekalipun, bila lalai merawat alat, keahliannya akan tumpul."
  },
  {
   "pola": "を余儀[よぎ]なくされる",
   "kata": "を余儀なくされる",
   "kana": "を余儀なくされる",
   "arti": "Terpaksa ... (karena keadaan)",
-  "penjelasan": "を余儀[よぎ]なくされる: terpaksa melakukan sesuatu karena keadaan di luar kendali.",
+  "penjelasan": "を余儀[よぎ]なくされる: Keadaan memaksa pilihan yang tidak dikehendaki.",
   "rumus": [
    "KB + を余儀[よぎ]なくされる",
    "KB (suru-verb) + を余儀[よぎ]なくされる",
    "例[れい]: 中止[ちゅうし]を余儀[よぎ]なくされた"
   ],
-  "contoh": "景気[けいき]悪化[あっか]のため、 会社[かいしゃ]は 閉鎖[へいさ]を 余儀[よぎ]なくされた。",
-  "arti_contoh": "Karena penurunan ekonomi, perusahaan terpaksa ditutup."
+  "contoh": "橋[はし]の 流失[りゅうしつ]で、 住民[じゅうみん]は 大[おお]きく 迂回[うかい]することを 余儀[よぎ]なくされた。",
+  "arti_contoh": "Karena jembatan hanyut, warga terpaksa memutar jauh."
  },
  {
   "pola": "きらいがある",
   "kata": "きらいがある",
   "kana": "きらいがある",
   "arti": "Cenderung ... (hal kurang baik)",
-  "penjelasan": "きらいがある menyatakan kecenderungan yang kurang baik pada seseorang atau sesuatu.",
+  "penjelasan": "きらいがある: Menunjukkan kebiasaan atau kecenderungan yang dinilai kurang baik.",
   "rumus": [
    "KK bentuk kamus + きらいがある",
    "KB + の + きらいがある",
@@ -154,29 +154,29 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "ある 人[ひと]は、 民族[みんぞく]だけで 人[ひと]の 性格[せいかく]を 判断[はんだん]してしまうきらいがある。",
-  "arti_contoh": "Ada orang yang cenderung menilai karakter seseorang hanya berdasarkan etnis."
+  "contoh": "兄[あに]は 一人[ひとり]で 仕事[しごと]を 抱[かか]え込[こ]むきらいがある。",
+  "arti_contoh": "Kakak cenderung memikul semua pekerjaan sendirian."
  },
  {
   "pola": "を以[もっ]て",
   "kata": "を以て",
   "kana": "を以て",
   "arti": "Dengan ... (cara / batas waktu)",
-  "penjelasan": "を以[もっ]て: formal untuk 'dengan' (alat, cara) atau titik batas (mulai / berakhir pada).",
+  "penjelasan": "を以[もっ]て: Menyatakan sarana atau batas waktu secara sangat resmi.",
   "rumus": [
    "KB + を以[もっ]て",
    "KB (waktu) + を以[もっ]て + 終了[しゅうりょう] / 開始[かいし]",
    "Mirip: で"
   ],
-  "contoh": "陽極[ようきょく]のグラフェンという 物質[ぶっしつ]の 塗布[とふ]を 以[もっ]て 作[つく]られる、 新[あら]たな 種類[しゅるい]の 電池[でんち]は 翌年[よくねん]導入[どうにゅう]される 予定[よてい]である。",
-  "arti_contoh": "Jenis baterai baru yang dibuat dengan menerapkan bahan grafena sebagai anoda direncanakan untuk diperkenalkan tahun depan."
+  "contoh": "審査[しんさ]の 結果[けっか]は、 書面[しょめん]を以[もっ]て お知[し]らせします。",
+  "arti_contoh": "Hasil seleksi akan kami beri tahukan secara tertulis."
  },
  {
   "pola": "までもない",
   "kata": "までもない",
   "kana": "までもない",
   "arti": "Tidak perlu ...; sudah jelas",
-  "penjelasan": "までもない: tidak perlu berbuat sejauh itu karena sudah jelas.",
+  "penjelasan": "までもない: Hal itu sudah begitu jelas sehingga tak perlu dilakukan.",
   "rumus": [
    "KK bentuk kamus + までもない",
    "例[れい]: 言[い]うまでもない / 調[しら]べるまでもない",
@@ -185,15 +185,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "あのね……そんごくうはクリリンなんかとは 比[くら]べるまでもなく、それどころかベジータよりもずっと 強[つよ]いんだから。",
-  "arti_contoh": "Ngomong-ngomong, Son Goku tidak perlu dibandingkan dengan Krillin, bahkan lebih kuat dari Vegeta."
+  "contoh": "手洗[てあら]いが 病気[びょうき]の 予防[よぼう]に 役立[やくだ]つことは、 改[あらた]めて 言[い]うまでもない。",
+  "arti_contoh": "Tak perlu dikatakan lagi bahwa mencuci tangan membantu mencegah penyakit."
  },
  {
   "pola": "ならまだしも",
   "kata": "ならまだしも",
   "kana": "ならまだしも",
   "arti": "... masih mending, tapi ...",
-  "penjelasan": "ならまだしも: hal yang ringan masih bisa diterima, tetapi hal yang lebih berat tidak.",
+  "penjelasan": "ならまだしも: Hal pertama masih bisa dimaklumi, tetapi hal kedua tidak.",
   "rumus": [
    "KB / KK bentuk kamus + ならまだしも + hal yang lebih berat",
    "例[れい]: 友達[ともだち]ならまだしも 他人[たにん]には 頼[たの]めない"
@@ -201,21 +201,21 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "すみませんが、 付[つ]き 合[あ]うぐらいならまだしも、 結婚[けっこん]は 無理[むり]な 注文[ちゅうもん]です。",
-  "arti_contoh": "Maaf, jika hanya pacaran itu masih bisa diterima, tetapi pernikahan adalah permintaan yang tidak mungkin."
+  "contoh": "一度[いちど]の 遅刻[ちこく]ならまだしも、 毎朝[まいあさ]では 信用[しんよう]を 失[うしな]う。",
+  "arti_contoh": "Terlambat sekali masih mending, tetapi kalau tiap pagi kepercayaan akan hilang."
  },
  {
   "pola": "とは",
   "kata": "とは",
   "kana": "とは",
   "arti": "Bahwa ... (tak terduga)",
-  "penjelasan": "とは: pembicara terkejut atau heran atas hal yang diucapkan.",
+  "penjelasan": "とは: Mengungkapkan keterkejutan atau rasa tak menyangka terhadap suatu fakta.",
   "rumus": [
    "KK / KSい bentuk biasa + とは + 思[おも]わなかった / 驚[おどろ]いた",
    "例[れい]: 彼[かれ]が 負[ま]けるとは"
   ],
-  "contoh": "病弱[びょうじゃく]で 内気[うちき]だった 田中[たなか]さんがボクシングチャンピオンになるとは 夢[ゆめ]にも 思[おも]わなかったよ！",
-  "arti_contoh": "Saya tidak pernah membayangkan bahwa Tanaka, yang lemah dan pemalu, akan menjadi juara tinju!",
+  "contoh": "あの 無口[むくち]な 叔父[おじ]が 落語[らくご]を 披露[ひろう]するとは、 驚[おどろ]いた。",
+  "arti_contoh": "Paman yang pendiam itu tampil membawakan lawakan rakugo, sungguh mengejutkan.",
   "kk": [
    "jisho",
    "ta",
@@ -227,7 +227,7 @@
   "kata": "じゃあるまいし",
   "kana": "じゃあるまいし",
   "arti": "Bukan ... kan (jangan begitu)",
-  "penjelasan": "じゃあるまいし: kamu kan bukan KB, jadi jangan bersikap seperti itu; teguran santai.",
+  "penjelasan": "じゃあるまいし: Menegur atau menolak perlakuan dengan alasan bahwa seseorang bukan golongan itu.",
   "rumus": [
    "KB + じゃあるまいし",
    "KK bentuk kamus + わけでもあるまいし",
@@ -236,15 +236,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "子供[こども]じゃあるまいしお 菓子[かし]を 見[み]つけた 途端[とたん]に 全部[ぜんぶ]食[た]べるな！",
-  "arti_contoh": "Jangan langsung makan semuanya begitu kamu menemukan permen, bukan anak kecil!"
+  "contoh": "猫[ねこ]じゃあるまいし、 こたつで 一日[いちにち]中[じゅう] 丸[まる]まっていないで。",
+  "arti_contoh": "Kamu kan bukan kucing, jangan meringkuk seharian di kotatsu."
  },
  {
   "pola": "〜よう/〜おう + が/と",
   "kata": "〜よう/〜おう + が/と",
   "kana": "〜よう/〜おう + が/と",
   "arti": "Walaupun ... apa pun",
-  "penjelasan": "〜よう/〜おう + が/と: tidak peduli apa pun yang terjadi, hasil tetap sama.",
+  "penjelasan": "〜よう/〜おう + が/と: Apa pun yang terjadi, sikap atau hasilnya tidak terpengaruh.",
   "rumus": [
    "KK bentuk volisional + が / と",
    "KS bentuk かろう + が / と",
@@ -253,15 +253,15 @@
   "kk": [
    "ikou"
   ],
-  "contoh": "人[ひと]が 何[なん]と 言[い]おうが、ずっとあなたを 愛[あい]しています！",
-  "arti_contoh": "Apa pun yang dikatakan orang, saya akan terus mencintaimu!"
+  "contoh": "周[まわ]りに 笑[わら]われようが、 私[わたし]は この 研究[けんきゅう]を 続[つづ]ける。",
+  "arti_contoh": "Walaupun ditertawakan orang sekitar, saya akan melanjutkan penelitian ini."
  },
  {
   "pola": "ともなく・ともなしに",
   "kata": "ともなく・ともなしに",
   "kana": "ともなく・ともなしに",
   "arti": "Tanpa disadari (tanpa niat jelas)",
-  "penjelasan": "ともなく / ともなしに: melakukan sesuatu tanpa niat pasti atau tidak sadar.",
+  "penjelasan": "ともなく・ともなしに: Dilakukan tanpa niat yang jelas.",
   "rumus": [
    "KK bentuk kamus + ともなく + KK",
    "Kata tanya + ともなく",
@@ -270,15 +270,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "山田[やまだ]さんと 晩[ばん]御飯[ごはん]を 食[た]べるともなく 食[た]べていたら、 急[きゅう]に 彼[かれ]が 告白[こくはく]してきて 驚[おどろ]いた。",
-  "arti_contoh": "Ketika saya sedang makan malam dengan Yamada-san tanpa benar-benar memikirkan hal itu, tiba-tiba dia mengungkapkan perasaannya dan saya terkejut."
+  "contoh": "窓[まど]の 雲[くも]を 眺[なが]めるともなく 眺[なが]めているうちに、 眠[ねむ]ってしまった。",
+  "arti_contoh": "Sambil tanpa sadar memandangi awan di jendela, saya tertidur."
  },
  {
   "pola": "からというもの",
   "kata": "からというもの",
   "kana": "からというもの",
   "arti": "Sejak ... (berubah total)",
-  "penjelasan": "からというもの: setelah kejadian itu, terjadi perubahan besar yang terus berlangsung.",
+  "penjelasan": "からというもの: Sejak peristiwa itu keadaan berubah drastis dan terus berlanjut.",
   "rumus": [
    "KK bentuk て + からというもの",
    "例[れい]: 結婚[けっこん]してからというもの 家[いえ]に いる"
@@ -286,15 +286,15 @@
   "kk": [
    "te"
   ],
-  "contoh": "赤[あか]ちゃんが 生[う]まれてからというもの、もっと 本気[ほんき]で 働[はたら]くようになった。",
-  "arti_contoh": "Setelah bayi lahir, saya mulai bekerja dengan lebih sungguh-sungguh."
+  "contoh": "犬[いぬ]を 飼[か]い始[はじ]めてからというもの、 父[ちち]は 毎朝[まいあさ] 一時間[いちじかん] 歩[ある]いている。",
+  "arti_contoh": "Sejak memelihara anjing, ayah berjalan kaki satu jam setiap pagi."
  },
  {
   "pola": "かたわら",
   "kata": "かたわら",
   "kana": "かたわら",
   "arti": "Sambil ... (pekerjaan sampingan)",
-  "penjelasan": "かたわら: melakukan kegiatan sampingan di samping pekerjaan utama.",
+  "penjelasan": "かたわら: Menjalankan kegiatan lain secara rutin di samping pekerjaan utama.",
   "rumus": [
    "KK bentuk kamus + かたわら",
    "KB + の + かたわら",
@@ -303,54 +303,54 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "ブルースは、 昼[ひる]は 財閥[ざいばつ]を 経営[けいえい]するかたわら、 夜[よる]はバーマンとして 危険[きけん]地域[ちいき]を 見回[みまわ]っている。",
-  "arti_contoh": "Bruce, siang hari mengelola konglomerat, sementara malam hari巡i sebagai bartender di daerah berbahaya."
+  "contoh": "彼女[かのじょ]は 役場[やくば]に 勤[つと]めるかたわら、 週末[しゅうまつ]は 茶道[さどう]を 教[おし]えている。",
+  "arti_contoh": "Sambil bekerja di kantor desa, pada akhir pekan ia mengajar upacara teh."
  },
  {
   "pola": "を皮切[かわき]りに",
   "kata": "を皮切りに",
   "kana": "を皮切りに",
   "arti": "Diawali dengan ...",
-  "penjelasan": "を皮切[かわき]りに: menjadi awal dari rangkaian kegiatan yang berlanjut.",
+  "penjelasan": "を皮切[かわき]りに: Peristiwa pembuka dari serangkaian kejadian serupa.",
   "rumus": [
    "KB + を皮切[かわき]りに(して)",
    "例[れい]: 東京[とうきょう]を皮切[かわき]りに 全国[ぜんこく]で 公演[こうえん]する"
   ],
-  "contoh": "皆川[みなかわ]さんが 監督[かんとく]として 選[えら]ばれたのを 皮切[かわき]りにして、うちのチームは 次々[つぎつぎ]とスポーツの 成功[せいこう]を 掴[つか]んだ。",
-  "arti_contoh": "Dari pemilihan Bapak Minagawa sebagai direktur, tim kami meraih sukses di berbagai cabang olahraga secara berturut-turut."
+  "contoh": "来月[らいげつ]の 港[みなと]祭[まつ]りを皮切[かわき]りに、 夏[なつ]の 行事[ぎょうじ]が 続[つづ]く。",
+  "arti_contoh": "Diawali festival pelabuhan bulan depan, acara musim panas akan berlanjut."
  },
  {
   "pola": "に至[いた]っては",
   "kata": "に至っては",
   "kana": "に至っては",
   "arti": "Apalagi ...; bahkan ...",
-  "penjelasan": "に至[いた]っては: mengambil contoh yang paling ekstrem.",
+  "penjelasan": "に至[いた]っては: Mengangkat contoh ekstrem, biasanya lebih parah daripada contoh sebelumnya.",
   "rumus": [
    "KB + に至[いた]っては",
    "例[れい]: 〜は知[し]っていたが、〜に至[いた]っては"
   ],
-  "contoh": "最近[さいきん]の 子供[こども]は、かろうじてCDは 知[し]っているが、フロッピーに 至[いた]っては 全[まった]く 知[し]らない 場合[ばあい]が 珍[めずら]しくない。",
-  "arti_contoh": "Anak-anak zaman sekarang biasanya hanya tahu tentang CD, tetapi bukan hal yang aneh jika mereka sama sekali tidak tahu tentang floppy disk."
+  "contoh": "部屋[へや]は どこも 散[ち]らかり、 机[つくえ]の 上[うえ]に至[いた]っては 紙[かみ]一枚[いちまい] 置[お]けない。",
+  "arti_contoh": "Semua sudut kamar berantakan; di atas meja bahkan selembar kertas pun tak muat."
  },
  {
   "pola": "塗[ぬ]れ",
   "kata": "塗れ",
   "kana": "塗れ",
   "arti": "Berlumuran ...",
-  "penjelasan": "塗[ぬ]れ / まみれ: seluruhnya tertutup sesuatu yang kotor atau tidak enak.",
+  "penjelasan": "塗[ぬ]れ: Seluruh permukaan tertutup sesuatu yang tidak menyenangkan.",
   "rumus": [
    "KB (kotoran) + まみれ",
    "例[れい]: 泥[どろ]まみれ / 汗[あせ]まみれ"
   ],
-  "contoh": "先生[せんせい]の 田中[たなか]さんは 氷[こおり]で 滑[すべ]って 雪[ゆき]の 塊[かたまり]で 転[ころ]び、 雪[ゆき]まみれになってしまった。",
-  "arti_contoh": "Pak Tanaka tergelincir di es dan jatuh terpuruk ke salju, dan menjadi penuh salju."
+  "contoh": "畑[はたけ]から 戻[もど]った 子供[こども]たちは 全身[ぜんしん] 泥[どろ]まみれだった。",
+  "arti_contoh": "Anak-anak yang pulang dari ladang berlumuran lumpur seluruh badannya."
  },
  {
   "pola": "なり",
   "kata": "なり",
   "kana": "なり",
   "arti": "Begitu ... langsung ...",
-  "penjelasan": "なり: begitu perbuatan pertama terjadi, langsung terjadi hal tak terduga.",
+  "penjelasan": "なり: Begitu satu tindakan terjadi, tindakan tak terduga langsung menyusul.",
   "rumus": [
    "KK bentuk kamus + なり",
    "例[れい]: 帰[かえ]るなり 寝[ね]てしまった"
@@ -358,29 +358,29 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "踊[おど]りを 止[と]めるなり、 彼女[かのじょ]が 急[きゅう]にキスしてくれたんだ。 気持[きも]ちいい。",
-  "arti_contoh": "Segera setelah dia berhenti menari, dia tiba-tiba menciummu. Rasanya menyenangkan."
+  "contoh": "彼[かれ]は 通知[つうち]を 開[ひら]くなり、 大声[おおごえ]を 上[あ]げた。",
+  "arti_contoh": "Begitu membuka pemberitahuan itu, ia langsung berteriak."
  },
  {
   "pola": "ともなると・にもなると",
   "kata": "ともなると・にもなると",
   "kana": "ともなると・にもなると",
   "arti": "Kalau sampai ...",
-  "penjelasan": "ともなると / にもなると: pada tahap atau status tertentu, hal itu pasti terjadi.",
+  "penjelasan": "ともなると・にもなると: Jika sudah mencapai tingkat atau kedudukan itu, keadaannya berbeda.",
   "rumus": [
    "KB + ともなると",
    "KB + にもなると",
    "例[れい]: 社長[しゃちょう]ともなると 忙[いそが]しい"
   ],
-  "contoh": "ここは 普通[ふつう]の 漁村[ぎょそん]だが、 夏休[なつやす]みともなると 大勢[たいせい]の 客[きゃく]が 来[き]て、 賑[にぎ]やかになります。",
-  "arti_contoh": "Tempat ini adalah desa nelayan biasa, tetapi ketika liburan musim panas tiba, banyak pengunjung datang dan suasananya menjadi ramai."
+  "contoh": "山頂[さんちょう]付近[ふきん]ともなると、 八月[はちがつ]でも 上着[うわぎ]が 欠[か]かせない。",
+  "arti_contoh": "Kalau sudah dekat puncak, jaket tetap diperlukan bahkan pada bulan Agustus."
  },
  {
   "pola": "をいいことに",
   "kata": "をいいことに",
   "kana": "をいいことに",
   "arti": "Memanfaatkan kesempatan ...",
-  "penjelasan": "をいいことに: mengambil kesempatan dari keadaan yang menguntungkan; bernuansa buruk.",
+  "penjelasan": "をいいことに: Memanfaatkan keadaan untuk berbuat hal yang tidak pantas.",
   "rumus": [
    "KB / KK bentuk biasa + のをいいことに",
    "例[れい]: 留守[るす]をいいことに"
@@ -390,54 +390,54 @@
    "ta",
    "nai"
   ],
-  "contoh": "夏休[なつやす]みのうちに 住人[じゅうにん]の 留守[るす]をいいことに 泥棒[どろぼう]が 増[ふ]えるばかりだ。",
-  "arti_contoh": "Di tengah liburan musim panas, semakin banyak pencuri yang memanfaatkan situasi ketika para penghuni tidak ada."
+  "contoh": "相手[あいて]が 断[ことわ]らないのをいいことに、 彼[かれ]は 雑用[ざつよう]を 次々[つぎつぎ] 押[お]し付[つ]けた。",
+  "arti_contoh": "Mentang-mentang lawannya tidak menolak, ia terus melimpahkan pekerjaan remeh."
  },
  {
-  "pola": "如何[いかが]",
+  "pola": "如何[いかん]",
   "kata": "如何",
   "kana": "如何",
   "arti": "Tergantung pada ...",
-  "penjelasan": "如何[どう]: hasil atau keputusan ditentukan oleh hal itu.",
+  "penjelasan": "如何[いかん]: Kata formal untuk \"bagaimana keadaannya\" sebagai penentu hasil.",
   "rumus": [
-   "KB + 如何[いかが]で / 如何[いかが]だ / 如何[いかが]によって",
-   "KB + 如何[いかが]にかかわらず (tidak bergantung)"
+   "KB + 如何[いかん]で / 如何[いかん]だ / 如何[いかん]によって",
+   "KB + 如何[いかん]にかかわらず (tidak bergantung)"
   ],
-  "contoh": "入学[にゅうがく]試験[しけん]の 成績[せいせき]いかんで、 私[わたし]の 将来[しょうらい]が 決[き]まる。",
-  "arti_contoh": "Tergantung pada nilai ujian masuk, masa depan saya akan ditentukan."
+  "contoh": "出席[しゅっせき]人数[にんずう]の如何[いかん]で、 会場[かいじょう]を 変更[へんこう]する 場合[ばあい]があります。",
+  "arti_contoh": "Tergantung jumlah peserta, tempat acara mungkin diubah."
  },
  {
   "pola": "からする",
   "kata": "からする",
   "kana": "からする",
   "arti": "Mulai dari ... (harga minimal)",
-  "penjelasan": "からする: harga atau nilai mencapai sedikitnya sebesar itu.",
+  "penjelasan": "からする: Menyatakan harga yang serendah-rendahnya sudah sebesar itu.",
   "rumus": [
    "KB (jumlah uang) + からする",
    "例[れい]: 十[じゅう]万[まん]円[えん]からする バッグ"
   ],
-  "contoh": "この 辺[あた]りはとても 高[たか]いよ。 家賃[やちん]は１０ 万[まん]円[えん]からする。",
-  "arti_contoh": "Di sekitar sini sangat mahal. Biaya sewanya mulai dari 100.000 yen."
+  "contoh": "職人[しょくにん]が 打[う]った 包丁[ほうちょう]は、 一本[いっぽん] 三万円[さんまんえん]からする。",
+  "arti_contoh": "Pisau tempaan perajin harganya mulai dari tiga puluh ribu yen per bilah."
  },
  {
   "pola": "にして①",
   "kata": "にして①",
   "kana": "にして①",
   "arti": "Baru sekarang ...",
-  "penjelasan": "にして①: baru pada saat itu (setelah waktu yang lama) menyadari atau mencapai sesuatu.",
+  "penjelasan": "にして①: Menekankan bahwa baru pada titik itulah sesuatu tercapai atau dipahami.",
   "rumus": [
    "KB (waktu / usia) + にして + KK",
    "例[れい]: 今[いま]にして 思[おも]えば"
   ],
-  "contoh": "今[いま]にして 思[おも]えばあの 頃[ころ]５ドルでビットコインを 売[う]るのは 間違[まちが]った 決定[けってい]だったかも。",
-  "arti_contoh": "Sekarang jika dipikir-pikir, menjual bitcoin seharga 5 dolar pada waktu itu mungkin adalah keputusan yang salah."
+  "contoh": "六十歳[ろくじゅっさい]にして、 母[はは]は 初[はじ]めて 自分[じぶん]の 個展[こてん]を 開[ひら]いた。",
+  "arti_contoh": "Baru pada usia enam puluh tahun ibu mengadakan pameran tunggal pertamanya."
  },
  {
   "pola": "ものを",
   "kata": "ものを",
   "kana": "ものを",
   "arti": "Padahal ... (andai saja)",
-  "penjelasan": "ものを: penyesalan atau keluhan; andai saja begitu, tetapi kenyataannya tidak.",
+  "penjelasan": "ものを: Menyesalkan atau mencela karena sesuatu yang lebih baik tidak dilakukan.",
   "rumus": [
    "KK / KS bentuk biasa + ものを",
    "KK bentuk ば + よかったものを"
@@ -448,62 +448,62 @@
    "nai",
    "ba"
   ],
-  "contoh": "かみやま：「その 不良[ふりょう]学生[がくせい]が 僕[ぼく]の 鉛筆[えんぴつ]を 食[く]わなかったら 入学[にゅうがく]試験[しけん]を 受[う]けるはずのもんを・・・( 食[く]ったから、 受[う]けられなかった。）」",
-  "arti_contoh": "\"Kamiiyama: \"\"Seandainya siswa nakal itu tidak memakan pensil saya, seharusnya dia mengikuti ujian masuk... (Karena dia memakannya, dia tidak bisa melakukan itu.)\"\"\""
+  "contoh": "一言[ひとこと] 相談[そうだん]してくれれば 手伝[てつだ]ったものを。",
+  "arti_contoh": "Padahal kalau saja kamu bilang, tentu saya bantu."
  },
  {
   "pola": "であれ",
   "kata": "であれ",
   "kana": "であれ",
   "arti": "Baik ... pun; entah ...",
-  "penjelasan": "であれ: apa pun KB-nya, hasilnya sama.",
+  "penjelasan": "であれ: Apa pun jenisnya, penilaian yang sama berlaku.",
   "rumus": [
    "KB + であれ",
    "KB1 + であれ + KB2 + であれ",
    "例[れい]: 誰[だれ]であれ 歓迎[かんげい]する"
   ],
-  "contoh": "友人[ゆうじん]の 家[いえ]であれ、 訪問[ほうもん]時[じ]は 靴[くつ]を 脱[ぬ]ぐことが、 基本[きほん]的[てき]な 礼儀[れいぎ]です。",
-  "arti_contoh": "Baik di rumah teman, saat berkunjung adalah dasar tata krama untuk melepas sepatu."
+  "contoh": "理由[りゆう]が 何[なん]であれ、 図書[としょ]への 書[か]き込[こ]みは 認[みと]められない。",
+  "arti_contoh": "Apa pun alasannya, mencoret buku perpustakaan tidak dibenarkan."
  },
  {
   "pola": "をおいてほかに〜ない",
   "kata": "をおいてほかに〜ない",
   "kana": "をおいてほかに〜ない",
   "arti": "Tidak ada selain ...",
-  "penjelasan": "をおいてほかに〜ない: hanya itu satu-satunya yang cocok.",
+  "penjelasan": "をおいてほかに〜ない: Menyatakan hanya satu yang layak, tidak ada gantinya.",
   "rumus": [
    "KB + をおいて + ほかに + ...ない",
-   "例[れい]: 君[くん]をおいて 他[ほか]にいない"
+   "例[れい]: 君[きみ]をおいて 他[ほか]にいない"
   ],
-  "contoh": "社長[しゃちょう]は 副[ふく]社長[しゃちょう]に 言[い]う：「 私[わたし]は 引退[いんたい]しようと 思[おも]う。 次期[じき]社長[しゃちょう]は 君[きみ]をおいて 他[た]にふさわしい 人[ひと]は 思[おも]い 浮[う]かばない。」",
-  "arti_contoh": "\"Presiden berkata kepada wakil presiden: \"\"Saya berpikir untuk pensiun. Tidak ada orang lain yang lebih cocok untuk menjadi presiden berikutnya selain kamu.\"\"\""
+  "contoh": "この 古[ふる]い 屋敷[やしき]の 修理[しゅうり]を 頼[たの]めるのは、 あの 左官[さかん]をおいてほかに いない。",
+  "arti_contoh": "Untuk memperbaiki rumah tua ini, tidak ada lagi selain tukang plester itu."
  },
  {
   "pola": "をもちまして",
   "kata": "をもちまして",
   "kana": "をもちまして",
   "arti": "Dengan ... (formal, waktu)",
-  "penjelasan": "をもちまして: dengan berakhirnya atau dimulainya sesuatu (pengumuman resmi).",
+  "penjelasan": "をもちまして: Ungkapan upacara untuk menutup atau mengakhiri sesuatu.",
   "rumus": [
    "KB + をもちまして",
    "例[れい]: 本日[ほんじつ]をもちまして 閉店[へいてん]します"
   ],
-  "contoh": "プライマルファンタジー7のYBox720 版[はん]及[およ]びPrayStation44 版[はん]のサービスは2020 年[ねん]7 月[つき]16 日[にち]）をもちまして 終了[しゅうりょう]させて 頂[いただ]くことになりました。",
-  "arti_contoh": "Layanan untuk versi YBox720 dan PrayStation44 dari Primal Fantasy 7 akan dihentikan per 16 Juli 2020."
+  "contoh": "今回[こんかい]の 放送[ほうそう]をもちまして、 当[とう]番組[ばんぐみ]は 終了[しゅうりょう]いたします。",
+  "arti_contoh": "Dengan siaran kali ini, acara kami berakhir."
  },
  {
   "pola": "とはいえ",
   "kata": "とはいえ",
   "kana": "とはいえ",
   "arti": "Walaupun ... (benar)",
-  "penjelasan": "とはいえ: mengakui kenyataan, tetapi ada hal yang bertentangan.",
+  "penjelasan": "とはいえ: Mengakui suatu fakta lalu membatasi kesimpulannya.",
   "rumus": [
    "KK / KSい bentuk biasa + とはいえ",
    "KB / KSな + (だ) + とはいえ",
    "例[れい]: 春[はる]とはいえ まだ寒[さむ]い"
   ],
-  "contoh": "犯人[はんにん]は 逮捕[たいほ]されたとはいえ 有罪[ゆうざい]と 宣告[せんこく]されるまで 時間[じかん]がかかるだろう。",
-  "arti_contoh": "Meskipun pelaku sudah ditangkap, mungkin akan memakan waktu sebelum dijatuhi vonis bersalah.",
+  "contoh": "引退[いんたい]したとはいえ、 彼[かれ]の 打球[だきゅう]は まだ 鋭[するど]い。",
+  "arti_contoh": "Walaupun sudah pensiun, pukulannya masih tajam.",
   "kk": [
    "jisho",
    "ta",
@@ -515,48 +515,48 @@
   "kata": "ならでは",
   "kana": "ならでは",
   "arti": "Khas ...; hanya ada di ...",
-  "penjelasan": "ならでは: ciri khas yang tidak dapat ditiru orang atau tempat lain.",
+  "penjelasan": "ならでは: Menonjolkan keistimewaan yang hanya dimiliki tempat atau pihak itu.",
   "rumus": [
    "KB + ならでは + KB",
-   "KB + ならではの + KB",
+   "KB + ならではだ",
    "例[れい]: 京都[きょうと]ならではの 味[あじ]"
   ],
-  "contoh": "求人[きゅうじん]のサイト、 求人[きゅうじん]情報[じょうほう]：「 小[ちい]さいカフェならではの 良[よ]さが 溢[あふ]れています。」",
-  "arti_contoh": "Kualitas unik yang hanya ada di kafe kecil ini sangat melimpah."
+  "contoh": "軒先[のきさき]に つるした 干[ほ]し柿[がき]は、 山里[やまざと]ならではの 景色[けしき]だ。",
+  "arti_contoh": "Kesemek kering yang digantung di emperan adalah pemandangan khas desa pegunungan."
  },
  {
   "pola": "すら",
   "kata": "すら",
   "kana": "すら",
   "arti": "Bahkan ...",
-  "penjelasan": "すら: menekankan contoh ekstrem; 'bahkan KB pun'.",
+  "penjelasan": "すら: Mengangkat contoh ekstrem untuk menunjukkan betapa parahnya keadaan.",
   "rumus": [
    "KB + すら",
    "KB + すら + negatif",
    "Mirip: さえ / でも"
   ],
-  "contoh": "記事[きじ]：「カラスは 道具[どうぐ]を 使用[しよう]する 能力[のうりょく]を 示[しめ]したことすらあります。」",
-  "arti_contoh": "\"\"\"Burung gagak bahkan menunjukkan kemampuan untuk menggunakan alat.\"\"\""
+  "contoh": "熱[ねつ]が 高[たか]く、 水[みず]を 飲[の]むことすら つらかった。",
+  "arti_contoh": "Demam saya tinggi, bahkan minum air pun menyiksa."
  },
  {
   "pola": "あっての",
   "kata": "あっての",
   "kana": "あっての",
   "arti": "Ada ... berkat ...",
-  "penjelasan": "あっての: keberadaan hal kedua bergantung pada hal pertama.",
+  "penjelasan": "あっての: Hal kedua hanya bisa ada karena hal pertama.",
   "rumus": [
    "KB1 + あっての + KB2",
    "例[れい]: お客[きゃく]様[さま]あっての 店[みせ]"
   ],
-  "contoh": "「あなたあってのわたしです。あなたがいなければ 私[わたし]の 人生[じんせい]は 無意味[むいみ]ですよ。」",
-  "arti_contoh": "\"\"\"Saya ada karena ada Anda. Tanpa Anda, hidup saya menjadi tidak berarti.\"\"\""
+  "contoh": "裏方[うらかた]の 支[ささ]えあっての 舞台[ぶたい]だと、 座長[ざちょう]は 語[かた]った。",
+  "arti_contoh": "Ketua rombongan berkata, pertunjukan ada berkat dukungan orang di belakang layar."
  },
  {
   "pola": "~たまでだ",
   "kata": "~たまでだ",
   "kana": "~たまでだ",
   "arti": "Hanya ... saja (tidak lebih)",
-  "penjelasan": "たまでだ: hanya melakukan itu, tidak ada maksud lain.",
+  "penjelasan": "~たまでだ: Merendah bahwa yang dilakukan hanya hal wajar.",
   "rumus": [
    "KK bentuk た + までだ / までのこと",
    "例[れい]: 当然[とうぜん]のことをしたまでだ"
@@ -564,42 +564,42 @@
   "kk": [
    "ta"
   ],
-  "contoh": "A:  助[たす]けてくれてありがとうございます！B: いや、 自然[しぜん]のことをしたまで(のこと)です。",
-  "arti_contoh": "A: Terima kasih sudah membantu! B: Tidak, itu hanyalah sesuatu yang alami."
+  "contoh": "道[みち]に 落[お]ちていた 鍵[かぎ]を 交番[こうばん]へ 届[とど]けたまでです。",
+  "arti_contoh": "Saya hanya mengantar kunci yang jatuh di jalan ke pos polisi."
  },
  {
   "pola": "を経[へ]て",
   "kata": "を経て",
   "kana": "を経て",
   "arti": "Melalui (proses / waktu) ...",
-  "penjelasan": "を経[へ]て: melewati tahap, proses, atau waktu tertentu.",
+  "penjelasan": "を経[へ]て: Menyebut tahapan atau pengalaman yang dilalui sebelum sampai ke hasil.",
   "rumus": [
    "KB + を経[へ]て + KK",
    "KB + を経[へ]た + KB",
    "例[れい]: 十[じゅう]年[ねん]の交際[こうさい]を経[へ]て 結婚[けっこん]した"
   ],
-  "contoh": "ちとげとらくは、 約[やく]１０ 年[ねん]の 交際[こうさい]を 経[へ]てやがて 結婚[けっこん]した。",
-  "arti_contoh": "Chitoge dan Raku akhirnya menikah setelah menjalin hubungan selama sekitar 10 tahun."
+  "contoh": "三[みっ]つの 職場[しょくば]を経[へ]て、 姉[あね]は 自分[じぶん]の 工房[こうぼう]を 持[も]った。",
+  "arti_contoh": "Setelah melalui tiga tempat kerja, kakak perempuan memiliki bengkel sendiri."
  },
  {
   "pola": "ながらに",
   "kata": "ながらに",
   "kana": "ながらに",
   "arti": "Dalam keadaan ... (sambil)",
-  "penjelasan": "ながらに: tetap dalam keadaan tertentu (bawaan lahir atau seperti semula).",
+  "penjelasan": "ながらに: Keadaan yang menyertai suatu tindakan atau sudah ada sejak awal.",
   "rumus": [
    "KB + ながらに(して)",
    "例[れい]: 涙[なみだ]ながらに 語[かた]る / 生[う]まれながらに"
   ],
-  "contoh": "コウタはカエデからの 手紙[てがみ]を 手[て]に 取[と]りつつ、 涙[なみだ]ながらに 喜[よろこ]んだ。",
-  "arti_contoh": "Kouta mengambil surat dari Kaede sambil menangis dan merasa senang."
+  "contoh": "老人[ろうじん]は 涙[なみだ]ながらに、 戦後[せんご]の 暮[く]らしを 語[かた]った。",
+  "arti_contoh": "Orang tua itu menceritakan kehidupan sesudah perang sambil berlinang air mata."
  },
  {
   "pola": "たなり・なり",
   "kata": "たなり・なり",
   "kana": "たなり・なり",
   "arti": "Tetap dalam keadaan ...",
-  "penjelasan": "たなり / なり: tetap dalam keadaan atau posisi sebelumnya tanpa berubah.",
+  "penjelasan": "たなり・なり: Suatu keadaan dibiarkan tak berubah saat hal lain terjadi.",
   "rumus": [
    "KK bentuk た + なり + KK",
    "KB + なり",
@@ -608,41 +608,41 @@
   "kk": [
    "ta"
   ],
-  "contoh": "彼[かれ]は 腰[こし]かけたなりでじっと 考[かんが]えていた。",
-  "arti_contoh": "Dia sedang duduk dan berpikir dengan seksama."
+  "contoh": "弟[おとうと]は 制服[せいふく]を 着[き]たなり、 ソファで 寝入[ねい]ってしまった。",
+  "arti_contoh": "Adik tertidur di sofa masih dalam seragamnya."
  },
  {
   "pola": "の極[きわ]み",
   "kata": "の極み",
   "kana": "の極み",
   "arti": "Puncak ...",
-  "penjelasan": "の極[きわ]み: titik tertinggi suatu perasaan atau keadaan.",
+  "penjelasan": "の極[きわ]み: Menyatakan derajat tertinggi dari suatu keadaan atau perasaan.",
   "rumus": [
    "KB + の極[きわ]み",
    "例[れい]: 感激[かんげき]の極[きわ]み / 痛恨[つうこん]の極[きわ]み"
   ],
-  "contoh": "小説[しょうせつ]：「ダイモス 王[おう]はこの 報道[ほうどう]を 聞[き]いて、 驚[おどろ]きの 極[きわ]みに 達[たっ]しました。」",
-  "arti_contoh": "\"Novel: \"\"Raja Daimos, setelah mendengar laporan ini, mencapai puncak kejutan.\"\"\""
+  "contoh": "このような 立派[りっぱ]な 賞[しょう]を いただき、 光栄[こうえい]の極[きわ]みです。",
+  "arti_contoh": "Menerima penghargaan sehebat ini adalah kehormatan yang tiada tara."
  },
  {
   "pola": "にしてみれば",
   "kata": "にしてみれば",
   "kana": "にしてみれば",
   "arti": "Bagi ... (dari sudut pandangnya)",
-  "penjelasan": "にしてみれば: kalau dipikirkan dari pihak orang itu.",
+  "penjelasan": "にしてみれば: Membayangkan penilaian dari posisi orang yang bersangkutan.",
   "rumus": [
    "KB (orang) + にしてみれば",
    "KB (orang) + にしても / にとっては"
   ],
-  "contoh": "ハリーにしてみれば、 優[やさ]しくしてもらうなど、 初[はじ]めての 経験[けいけん]だった。",
-  "arti_contoh": "Bagi Harry, menerima perlakuan baik adalah pengalaman yang baru baginya."
+  "contoh": "親切[しんせつ]の つもりでも、 本人[ほんにん]にしてみれば 余計[よけい]な お世話[せわ]かもしれない。",
+  "arti_contoh": "Niatnya baik, tetapi bagi yang bersangkutan mungkin itu campur tangan yang tak perlu."
  },
  {
   "pola": "だの",
   "kata": "だの",
   "kana": "だの",
   "arti": "... dan ... (menyebut keluhan)",
-  "penjelasan": "だの: menyebut beberapa contoh, biasanya keluhan atau hal negatif.",
+  "penjelasan": "だの: Menderetkan ucapan atau keluhan dengan nada kesal.",
   "rumus": [
    "KB / KK / KS bentuk biasa + だの + ... + だの",
    "例[れい]: 高[たか]いだの 遠[とお]いだの 文句[もんく]ばかり"
@@ -652,28 +652,28 @@
    "ta",
    "nai"
   ],
-  "contoh": "ヒナは「 臭[にお]い」だの「まずい」だのと 文句[もんく]ばかりを 言[い]っている。",
-  "arti_contoh": "Hina hanya mengeluh tentang hal-hal seperti 'bau' dan 'tidak enak'."
+  "contoh": "妹[いもうと]は 暑[あつ]いだの 重[おも]いだのと 言[い]いながら、 結局[けっきょく] 最後[さいご]まで 運[はこ]んだ。",
+  "arti_contoh": "Adik mengeluh panas lah, berat lah, tetapi akhirnya membawa sampai selesai."
  },
  {
   "pola": "あくまでも",
   "kata": "あくまでも",
   "kana": "あくまでも",
   "arti": "Bagaimanapun juga ...",
-  "penjelasan": "あくまでも: tetap dan konsisten sampai akhir tanpa berubah.",
+  "penjelasan": "あくまでも: Menegaskan batas atau pendirian yang tidak bergeser.",
   "rumus": [
    "あくまで(も) + KK / KB",
    "例[れい]: あくまでも 参考[さんこう]意見[いけん]です"
   ],
-  "contoh": "あくまでも、 不正[ふせい]に 立[た]ち 向[む]かおうとします。",
-  "arti_contoh": "Saya akan berjuang melawan ketidakadilan hingga titik terakhir."
+  "contoh": "これは あくまでも 私[わたし]個人[こじん]の 推測[すいそく]です。",
+  "arti_contoh": "Ini sebatas dugaan pribadi saya."
  },
  {
   "pola": "べく",
   "kata": "べく",
   "kana": "べく",
   "arti": "Untuk ... (tujuan)",
-  "penjelasan": "べく: dengan tujuan; bentuk tulis dari ために.",
+  "penjelasan": "べく: Menyatakan tujuan secara kaku dan tertulis.",
   "rumus": [
    "KK bentuk kamus + べく",
    "する → すべく / するべく"
@@ -681,15 +681,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "彼[かれ]は 研修[けんしゅう]医[い]となるべく、5 年[ねん]以上[いじょう]医科[いか]大学[だいがく]で 修練[しゅうれん]しました。",
-  "arti_contoh": "Dia telah berlatih di fakultas kedokteran selama lebih dari 5 tahun untuk menjadi dokter residen."
+  "contoh": "故郷[こきょう]の 医療[いりょう]を 支[ささ]えるべく、 彼[かれ]は 診療所[しんりょうじょ]を 開[ひら]いた。",
+  "arti_contoh": "Demi menopang layanan kesehatan kampung halaman, ia membuka klinik."
  },
  {
   "pola": "ところを",
   "kata": "ところを",
   "kana": "ところを",
   "arti": "Di saat ... (padahal sibuk)",
-  "penjelasan": "ところを: di saat sedang dalam keadaan yang menyulitkan; dipakai dalam salam atau permintaan.",
+  "penjelasan": "ところを: Sapaan sopan yang mengakui bahwa lawan bicara sedang dalam keadaan tertentu.",
   "rumus": [
    "KS / KK bentuk ている + ところを",
    "例[れい]: お忙[いそが]しいところを ありがとうございます"
@@ -697,41 +697,41 @@
   "kk": [
    "te"
   ],
-  "contoh": "先生[せんせい]からの 返信[へんしん]のお 礼[れい]を 言[い]う：「お 忙[いそが]しいところを、ご 返信[へんしん]ありがとうございます。」",
-  "arti_contoh": "Terima kasih atas balasan Anda meskipun Anda sedang sibuk."
+  "contoh": "お疲[つか]れのところを お集[あつ]まりいただき、 恐縮[きょうしゅく]です。",
+  "arti_contoh": "Mohon maaf telah merepotkan Anda berkumpul di saat sedang lelah."
  },
  {
   "pola": "からある",
   "kata": "からある",
   "kana": "からある",
   "arti": "Sebanyak ... (jumlah besar)",
-  "penjelasan": "からある: jumlahnya sedikitnya sebanyak itu; menekankan banyaknya.",
+  "penjelasan": "からある: Menunjukkan ukuran yang besar sehingga mengesankan.",
   "rumus": [
    "Jumlah + からある + KB",
    "例[れい]: 二十[にじゅう]キロからある 荷物[にもつ]"
   ],
-  "contoh": "百[ひゃく]匹[ひき]からいるネズミをどうやって 退治[たいじ]するのか!",
-  "arti_contoh": "Bagaimana cara mengusir setidaknya seratus tikus?"
+  "contoh": "身長[しんちょう]が 二[に]メートルからある 選手[せんしゅ]が、 狭[せま]い 座席[ざせき]に 座[すわ]っていた。",
+  "arti_contoh": "Pemain setinggi dua meter itu duduk di kursi yang sempit."
  },
  {
   "pola": "にして②",
   "kata": "にして②",
   "kana": "にして②",
   "arti": "Dan ... (menggabung dua sifat)",
-  "penjelasan": "にして②: menggabungkan dua keadaan atau sifat dalam satu subjek.",
+  "penjelasan": "にして②: Menyatakan dua predikat sekaligus pada satu orang atau benda.",
   "rumus": [
    "KB + にして + KB",
    "例[れい]: 知性[ちせい]にして 美貌[びぼう]"
   ],
-  "contoh": "紺碧[こんぺき]にして 美[うつく]しい 海[うみ]である。",
-  "arti_contoh": "Ini adalah laut yang indah dan berwarna biru tua."
+  "contoh": "彼[かれ]は 医者[いしゃ]にして 詩人[しじん]でもあった。",
+  "arti_contoh": "Ia seorang dokter sekaligus penyair."
  },
  {
   "pola": "つ〜つ",
   "kata": "つ〜つ",
   "kana": "つ〜つ",
   "arti": "Bolak-balik ...",
-  "penjelasan": "つ〜つ: dua perbuatan berlawanan terjadi bergantian.",
+  "penjelasan": "つ〜つ: Dua tindakan berlawanan silih berganti; bentuknya tetap dalam ungkapan tertentu.",
   "rumus": [
    "KK bentuk ます dicoret + つ + KK bentuk ます dicoret + つ",
    "例[れい]: 行[い]きつ戻[もど]りつ"
@@ -739,41 +739,41 @@
   "kk": [
    "masu"
   ],
-  "contoh": "彼[かれ]はドアの 前[まえ]をしばらく 不安[ふあん]げに 行[い]きつ 戻[もど]りつしていたすえに 入[はい]ることにした。",
-  "arti_contoh": "Dia ragu-ragu berjalan bolak-balik di depan pintu, dan akhirnya memutuskan untuk masuk."
+  "contoh": "二匹[にひき]の 蝶[ちょう]が 追[お]いつ追[お]われつ、 生[い]け垣[がき]を 越[こ]えていった。",
+  "arti_contoh": "Dua kupu-kupu saling kejar melewati pagar tanaman."
  },
  {
   "pola": "飽[あ]くまで(も)",
   "kata": "飽くまで(も)",
   "kana": "飽くまで(も)",
   "arti": "Sampai akhir; bagaimanapun",
-  "penjelasan": "飽[あ]くまで(も): tetap bertahan pada satu sikap sampai akhir.",
+  "penjelasan": "飽[あ]くまで(も): Teguh sampai akhir; juga membatasi bahwa sesuatu hanya sebatas itu.",
   "rumus": [
    "飽[あ]くまで(も) + KK / KSい / KSな / KB",
    "Biasanya ditulis: あくまで"
   ],
-  "contoh": "会社[かいしゃ]の 代表[だいひょう]はビジネスパートナーに：「 今[いま]からお 話[はな]しすることは、あくまで 私[わたし]の 個人[こじん]的[てき]な 意見[いけん]で、 会社[かいしゃ]としての 公式[こうしき]な 意見[いけん]ではないことをご 了承[りょうしょう]いただきたいのですが、・・・」",
-  "arti_contoh": "\"Perwakilan perusahaan berkata kepada mitra bisnis: \"\"Saya ingin Anda memahami bahwa apa yang akan saya sampaikan sekarang hanyalah pendapat pribadi saya, dan bukan pendapat resmi perusahaan...\"\"\""
+  "contoh": "祖父[そふ]は 飽[あ]くまで 手作業[てさぎょう]に こだわった。",
+  "arti_contoh": "Kakek sampai akhir bersikukuh pada pekerjaan tangan."
  },
  {
   "pola": "であれ〜であれ",
   "kata": "であれ〜であれ",
   "kana": "であれ〜であれ",
   "arti": "Baik ... maupun ...",
-  "penjelasan": "であれ〜であれ: baik A maupun B, hasilnya sama.",
+  "penjelasan": "であれ〜であれ: Dua contoh yang mewakili semua kemungkinan.",
   "rumus": [
    "KB1 + であれ + KB2 + であれ",
    "例[れい]: 日本[にほん]人[にん]であれ 外国[がいこく]人[にん]であれ"
   ],
-  "contoh": "近代[きんだい]美術[びじゅつ]であれ 伝統[でんとう]芸能[げいのう]であれ、 芸術[げいじゅつ]は 芸術[げいじゅつ]だ。",
-  "arti_contoh": "Baik seni rupa modern maupun kesenian tradisional, seni adalah seni."
+  "contoh": "晴天[せいてん]であれ 雨天[うてん]であれ、 朝市[あさいち]は 開[ひら]かれる。",
+  "arti_contoh": "Cerah maupun hujan, pasar pagi tetap digelar."
  },
  {
   "pola": "が最後[さいご]",
   "kata": "が最後",
   "kana": "が最後",
   "arti": "Sekali ... maka habis perkara",
-  "penjelasan": "が最後[さいご]: begitu hal itu terjadi, tidak bisa kembali; hasil buruk atau tak terkendali.",
+  "penjelasan": "が最後[さいご]: Sekali hal itu terjadi, akibat buruk yang tak terhindarkan menyusul.",
   "rumus": [
    "KK bentuk た + が最後[さいご]",
    "例[れい]: 見[み]つかったが最後[さいご] 捕[つか]まる"
@@ -781,41 +781,41 @@
   "kk": [
    "ta"
   ],
-  "contoh": "私[わたし]の 彼氏[かれし]はゲームをいったんやり 始[はじ]めたら 最後[さいご]、どうしても 深夜[しんや]までやめられない。",
-  "arti_contoh": "Pacar saya, begitu dia mulai bermain game, tidak bisa berhenti sampai larut malam."
+  "contoh": "叔母[おば]は 話[はな]し出[だ]したが最後[さいご]、 一時間[いちじかん]は 止[と]まらない。",
+  "arti_contoh": "Sekali bibi mulai bercerita, sejam pun tak akan berhenti."
  },
  {
   "pola": "いかなる",
   "kata": "いかなる",
   "kana": "いかなる",
   "arti": "Apa pun ...",
-  "penjelasan": "いかなる: jenis apa pun; formal.",
+  "penjelasan": "いかなる: Berarti \"macam apa pun\"; bergaya resmi dan tegas.",
   "rumus": [
    "いかなる + KB + でも / も",
    "いかなる + KB + であれ"
   ],
-  "contoh": "論文[ろんぶん]：「 亀[かめ]とはいかなる 魚[さかな]なのか？」",
-  "arti_contoh": "\"Penelitian: \"\"Apa sebenarnya ikan yang disebut kura-kura?\"\"\""
+  "contoh": "いかなる 事情[じじょう]が あっても、 非常口[ひじょうぐち]を ふさいではならない。",
+  "arti_contoh": "Dalam keadaan apa pun, pintu darurat tidak boleh dihalangi."
  },
  {
   "pola": "なりに",
   "kata": "なりに",
   "kana": "なりに",
   "arti": "Sesuai kadarnya ...",
-  "penjelasan": "なりに: sesuai dengan kemampuan atau kedudukan sendiri.",
+  "penjelasan": "なりに: Dalam batas kemampuan atau posisinya, ada usaha atau ciri tersendiri.",
   "rumus": [
    "KB / KS bentuk biasa + なりに",
    "例[れい]: 子供[こども]なりに 考[かんが]えている"
   ],
-  "contoh": "なつみちゃん：「 田舎[いなか]って 本当[ほんとう]に 不便[ふべん]だよね」こまりちゃん：「 田舎[いなか]は 不便[ふべん]な 時[とき]もあるけど、それなりに 魅力[みりょく]もあるよ。」",
-  "arti_contoh": "\"Natsumi-chan: \"\"Di pedesaan memang benar-benar tidak praktis, ya.\"\" Komari-chan: \"\"Ada kalanya pedesaan tidak praktis, tetapi memiliki daya tarik tersendiri, lho.\"\"\""
+  "contoh": "一年生[いちねんせい]は 一年生[いちねんせい]なりに、 掃除[そうじ]の 仕方[しかた]を 工夫[くふう]している。",
+  "arti_contoh": "Murid kelas satu pun, dengan caranya sendiri, memikirkan cara bersih-bersih."
  },
  {
   "pola": "kata kerja[passive] + ままに",
   "kata": "kata kerja[passive] + ままに",
   "kana": "kata kerja[passive] + ままに",
   "arti": "Sesuai arahan ... (pasif)",
-  "penjelasan": "ままに: mengikuti keinginan atau arahan tanpa melawan.",
+  "penjelasan": "kata kerja[passive] + ままに: Mengikuti saja apa yang disuruh atau apa yang menggerakkan diri.",
   "rumus": [
    "KK bentuk pasif + ままに",
    "KK bentuk kamus + ままに"
@@ -824,41 +824,41 @@
    "jisho",
    "ukemi"
   ],
-  "contoh": "先生[せんせい]に 教[おし]えられるままに、 生徒[せいと]はその 発音[はつおん]を 繰[く]り 返[かえ]した。",
-  "arti_contoh": "Siswa mengulangi pengucapan itu sesuai dengan apa yang diajarkan oleh guru."
+  "contoh": "勧[すす]められるままに 食[た]べていたら、 動[うご]けなくなった。",
+  "arti_contoh": "Karena terus makan setiap kali ditawari, saya sampai tak bisa bergerak."
  },
  {
   "pola": "にまつわる",
   "kata": "にまつわる",
   "kana": "にまつわる",
   "arti": "Terkait ...",
-  "penjelasan": "にまつわる: berhubungan dengan, sering dalam cerita atau tradisi.",
+  "penjelasan": "にまつわる: Cerita, hal, atau peristiwa yang berkaitan dengan sesuatu.",
   "rumus": [
    "KB + にまつわる + KB",
    "例[れい]: 桜[さくら]にまつわる 話[はなし]"
   ],
-  "contoh": "この 物語[ものがたり]はとある 魔術[まじゅつ]の 禁書[きんしょ]目録[もくろく]にまつわるものである。",
-  "arti_contoh": "\"Cerita ini berkaitan dengan \"\"Indeks Buku Terlarang Suatu Sihir\"\".\""
+  "contoh": "この 井戸[いど]にまつわる 不思議[ふしぎ]な 話[はなし]が、 村[むら]に 伝[つた]わっている。",
+  "arti_contoh": "Di desa diwariskan cerita aneh tentang sumur ini."
  },
  {
   "pola": "たる",
   "kata": "たる",
   "kana": "たる",
   "arti": "Sebagai ... (kedudukan)",
-  "penjelasan": "たる: sesuai dengan kedudukan KB tersebut.",
+  "penjelasan": "たる: Menekankan tuntutan yang melekat pada suatu kedudukan.",
   "rumus": [
    "KB + たる + 者[もの] / 人[ひと]",
    "例[れい]: 教師[きょうし]たる者[もの]"
   ],
-  "contoh": "なんと 言[い]っても 教師[きょうし]たる 者[しゃ]は、 情熱[じょうねつ]が 必要[ひつよう]なのである。",
-  "arti_contoh": "Bagaimanapun juga, seorang guru memerlukan semangat."
+  "contoh": "公務員[こうむいん]たる者[もの]、 住民[じゅうみん]の 信頼[しんらい]を 裏切[うらぎ]ってはならない。",
+  "arti_contoh": "Sebagai pegawai negeri, tidak boleh mengkhianati kepercayaan warga."
  },
  {
   "pola": "なら〜で",
   "kata": "なら〜で",
   "kana": "なら〜で",
   "arti": "Kalau ... ya ... sekalian",
-  "penjelasan": "なら〜で: kalau begitu, lakukan sekalian dengan cara tertentu.",
+  "penjelasan": "なら〜で: Menerima kedua kemungkinan: masing-masing punya cara atau masalahnya.",
   "rumus": [
    "KK / KS bentuk kamus + なら + 同[おな]じ KK / KS + で",
    "例[れい]: 塗[ぬ]るなら 塗[ぬ]るで きちんと"
@@ -866,29 +866,29 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "上司[じょうし]：「 塗[ぬ]るなら 塗[ぬ]るでもっと 丁寧[ていねい]に 仕上[しあ]げなさい。」",
-  "arti_contoh": "\"Atasan: \"\"Jika kamu mengecat, maka lakukanlah dengan lebih hati-hati.\"\"\""
+  "contoh": "行[い]けないなら 行[い]けないで、 早[はや]めに 知[し]らせてほしい。",
+  "arti_contoh": "Kalau tidak bisa datang ya sudah, tetapi beri tahu lebih awal."
  },
  {
   "pola": "をものともせず",
   "kata": "をものともせず",
   "kana": "をものともせず",
   "arti": "Tanpa gentar menghadapi ...",
-  "penjelasan": "をものともせず: maju terus tanpa mempedulikan kesulitan atau bahaya; bernada memuji.",
+  "penjelasan": "をものともせず: Maju terus tanpa menganggap rintangan sebagai halangan.",
   "rumus": [
    "KB + をものともせず + KK",
    "例[れい]: 悪[あく]天候[てんこう]をものともせず 出発[しゅっぱつ]した",
    "Mirip: をよそに / にもかかわらず"
   ],
-  "contoh": "勇敢[ゆうかん]なボランティアたちは 零下[れいか]30 度[ど]の 気温[きおん]をものともせず、 行方[ゆくえ]不明[ふめい]の 子犬[こいぬ]を 探[さが]し 続[つづ]けた。",
-  "arti_contoh": "Para relawan yang berani terus mencari anak anjing yang hilang meskipun suhu berada di bawah 30 derajat."
+  "contoh": "周囲[しゅうい]の 反対[はんたい]をものともせず、 二人[ふたり]は 山奥[やまおく]で 牧場[ぼくじょう]を 始[はじ]めた。",
+  "arti_contoh": "Tanpa gentar pada tentangan sekitar, keduanya memulai peternakan di pedalaman gunung."
  },
  {
   "pola": "には当[あ]たらない",
   "kata": "には当たらない",
   "kana": "には当たらない",
   "arti": "Tidak perlu (sampai) ...",
-  "penjelasan": "には当[あ]たらない: tidak layak atau tidak perlu dilakukan karena memang wajar.",
+  "penjelasan": "には当[あ]たらない: Reaksi itu tidak perlu karena halnya wajar saja.",
   "rumus": [
    "KB / KK bentuk kamus + には当[あ]たらない",
    "例[れい]: 驚[おどろ]くには当[あ]たらない",
@@ -897,15 +897,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "カグラ：「ギンちゃんは 昨日[きのう]、 犬[いぬ]に 噛[か]まれたって。かわいそうね。」シンパ 千[せん]：「 同情[どうじょう]にはあたらない。 彼[かれ]はいつも 犬[いぬ]を 挑発[ちょうはつ]しているから。」",
-  "arti_contoh": "\"Kagura: \"\"Ginchann, kemarin dia digigit anjing. Kasihan ya.\"\" Shimpachi: \"\"Tidak perlu merasa kasihan. Dia selalu menggoda anjing.\"\"\""
+  "contoh": "初回[しょかい]の 結果[けっか]が 悪[わる]くても、 悲観[ひかん]するには当[あ]たらない。",
+  "arti_contoh": "Walau hasil pertama buruk, tak perlu pesimis."
  },
  {
   "pola": "ものと思[おも]う",
   "kata": "ものと思う",
   "kana": "ものと思う",
   "arti": "Dianggap ...; seharusnya ...",
-  "penjelasan": "ものと思[おも]う: pembicara berpendapat atau mengira bahwa demikian adanya.",
+  "penjelasan": "ものと思[おも]う: Menyatakan anggapan atau penilaian secara resmi dan hati-hati.",
   "rumus": [
    "KK / KS bentuk biasa + ものと思[おも]う",
    "KK bentuk た + ものと思[おも]っていた (sangka sudah ...)",
@@ -916,29 +916,29 @@
    "ta",
    "nai"
   ],
-  "contoh": "よしの：「ウサギは 卵[たまご]を 産[う]まないわ・・・」しどう：「でも、 実際[じっさい]には 多[おお]くの 人[ひと]がそんな 風[ふう]に 思[おも]うもんと 思[おも]うよ。」",
-  "arti_contoh": "\"Yoshino: \"\"Kelinci tidak menghasilkan telur...\"\" Shido: \"\"Tapi, pada kenyataannya banyak orang berpikir begitu.\"\"\""
+  "contoh": "関係者[かんけいしゃ]の 皆様[みなさま]には、 ご理解[りかい]いただけるものと 思[おも]います。",
+  "arti_contoh": "Kami anggap para pihak terkait dapat memahaminya."
  },
  {
   "pola": "を踏[ふ]まえて",
   "kata": "を踏まえて",
   "kana": "を踏まえて",
   "arti": "Berdasarkan ...; mengingat ...",
-  "penjelasan": "を踏[ふ]まえて: bertolak dari fakta atau pertimbangan tertentu untuk langkah berikutnya.",
+  "penjelasan": "を踏[ふ]まえて: Menjadikan fakta atau pengalaman sebagai dasar keputusan.",
   "rumus": [
    "KB + を踏[ふ]まえて + KK",
    "KB + を踏[ふ]まえた + KB",
    "例[れい]: 結果[けっか]を踏[ふ]まえて 計画[けいかく]を立[た]てる"
   ],
-  "contoh": "経営[けいえい]陣[じん]は 従業[じゅうぎょう]員[いん]に：「この 数[すう]ヶ[か]月[げつ]でクライアント 数[すう]の 着実[ちゃくじつ]な 増加[ぞうか]が 見[み]られます。 以上[いじょう]のことを 踏[ふ]まえて 営業[えいぎょう]時間[じかん]の 延長[えんちょう]を 決定[けってい]いたしました。」",
-  "arti_contoh": "\"Manajemen mengatakan kepada karyawan: \"\"Dalam beberapa bulan terakhir, kami telah melihat peningkatan yang stabil dalam jumlah klien. Dengan mempertimbangkan hal tersebut, kami memutuskan untuk memperpanjang jam operasional.\"\"\""
+  "contoh": "昨年[さくねん]の 浸水[しんすい]を踏[ふ]まえて、 備蓄[びちく]倉庫[そうこ]を 二階[にかい]に 移[うつ]した。",
+  "arti_contoh": "Berdasarkan banjir tahun lalu, gudang persediaan dipindahkan ke lantai dua."
  },
  {
   "pola": "ゆえに",
   "kata": "ゆえに",
   "kana": "ゆえに",
   "arti": "Karena ... (formal)",
-  "penjelasan": "ゆえに: alasan atau sebab dalam tulisan formal.",
+  "penjelasan": "ゆえに: Menyatakan sebab dalam gaya tulis yang khidmat.",
   "rumus": [
    "KB + ゆえに / KB + ゆえの + KB",
    "KK / KS bentuk biasa + がゆえに",
@@ -949,47 +949,47 @@
    "ta",
    "nai"
   ],
-  "contoh": "小説[しょうせつ]：「ベンジャミンの 若[わか]さゆえの 自信[じしん]過剰[かじょう]も 無知[むち]もミセス・ロビンソンの 目[め]からすれば、 可愛[かわい]らしい。」",
-  "arti_contoh": "\"\"\"Kepercayaan diri dan kebodohan yang disebabkan oleh usia Benjamin, jika dilihat dari mata Nyonya Robinson, terlihat lucu.\"\"\""
+  "contoh": "正直[しょうじき]すぎるがゆえに、 彼[かれ]は 損[そん]をすることが 多[おお]い。",
+  "arti_contoh": "Karena terlalu jujur, ia sering dirugikan."
  },
  {
   "pola": "という",
   "kata": "という",
   "kana": "という",
   "arti": "... di mana-mana (semua ...)",
-  "penjelasan": "KB + という + KB: mengulang kata benda untuk menegaskan 'semua / seluruh'.",
+  "penjelasan": "という: Mengulang kata benda untuk berarti semuanya tanpa kecuali.",
   "rumus": [
    "KB + という + KB + が / も",
    "例[れい]: 壁[かべ]という壁[かべ] / 窓[まど]という窓[まど]"
   ],
-  "contoh": "僕[ぼく]がセナの 部屋[へや]に 入[はい]ると、 壁[かべ]という 壁[かべ]にヨゾラの 写真[しゃしん]があるのを 見[み]てショックを 受[う]けた。",
-  "arti_contoh": "Ketika saya masuk ke kamar Sena, saya terkejut melihat foto Yozora di dinding yang disebut dinding."
+  "contoh": "大会[たいかい]の 朝[あさ]、 宿[やど]という 宿[やど]は 客[きゃく]で 埋[う]まった。",
+  "arti_contoh": "Pagi hari turnamen, semua penginapan tanpa kecuali penuh tamu."
  },
  {
   "pola": "にとどまらず",
   "kata": "にとどまらず",
   "kana": "にとどまらず",
   "arti": "Tidak terbatas pada ...",
-  "penjelasan": "にとどまらず: tidak berhenti pada hal itu saja, meluas lebih jauh.",
+  "penjelasan": "にとどまらず: Pengaruhnya meluas melampaui batas yang disebut.",
   "rumus": [
    "KB + にとどまらず + KB + にまで / も",
    "例[れい]: 国内[こくない]にとどまらず 海外[かいがい]でも"
   ],
-  "contoh": "間[ま]博士[はかせ]の 研究[けんきゅう]分野[ぶんや]は 遺伝[いでん]学[がく]にとどまらず、 微生物[びせいぶつ]学[がく]にまで 及[およ]ぶ。",
-  "arti_contoh": "Bidang penelitian Dr. Ma adalah tidak hanya di genetika, tetapi juga mencakup mikrobiologi."
+  "contoh": "その 運動[うんどう]は 学校[がっこう]にとどまらず、 町[まち]全体[ぜんたい]へ 広[ひろ]がった。",
+  "arti_contoh": "Gerakan itu tidak berhenti di sekolah, tetapi meluas ke seluruh kota."
  },
  {
   "pola": "と思[おも]いきや",
   "kata": "と思いきや",
   "kana": "と思いきや",
   "arti": "Kira-kira ... eh ternyata ...",
-  "penjelasan": "と思[おも]いきや: dugaan yang ternyata meleset.",
+  "penjelasan": "と思[おも]いきや: Kenyataan ternyata berbalik dari dugaan semula.",
   "rumus": [
    "KK / KSい bentuk biasa + と思[おも]いきや + hasil berlawanan",
    "例[れい]: 晴[は]れると思[おも]いきや 雨[あめ]だった"
   ],
-  "contoh": "娘[むすめ]は 部屋[へや]がとても 静[しず]かだからきっと 寝[ね]ていると 思[おも]いきや、 意外[いがい]にも 勉強[べんきょう]していた。",
-  "arti_contoh": "Karena ruangan sangat tenang, saya pasti berpikir dia sedang tidur, tetapi yang mengejutkan, dia sedang belajar.",
+  "contoh": "閉店[へいてん]したと思[おも]いきや、 裏口[うらぐち]で 営業[えいぎょう]を 続[つづ]けていた。",
+  "arti_contoh": "Saya kira sudah tutup, ternyata masih berjualan lewat pintu belakang.",
   "kk": [
    "jisho",
    "ta",
@@ -1001,7 +1001,7 @@
   "kata": "か否か",
   "kana": "か否か",
   "arti": "... atau tidak (ya / tidak)",
-  "penjelasan": "か否[いな]か: apakah ... atau tidak; bentuk formal dari かどうか.",
+  "penjelasan": "か否[いな]か: Mempersoalkan benar tidaknya atau terjadi tidaknya sesuatu.",
   "rumus": [
    "KK / KS bentuk biasa + か否[いな]か",
    "KB + か否[いな]か",
@@ -1012,15 +1012,15 @@
    "ta",
    "nai"
   ],
-  "contoh": "小説[しょうせつ]、 語[かた]り 手[て]：「スウォン 王[おう]は 武力[ぶりょく]で 反乱[はんらん]を 鎮圧[ちんあつ]すべきか 否[いな]か、について 迷[まよ]っていた。」",
-  "arti_contoh": "\"Narasi Novel: \"\"Raja Suwon sedang bingung apakah harus menekan pemberontakan dengan kekuatan atau tidak.\"\"\""
+  "contoh": "この 種[たね]が 寒冷地[かんれいち]で 育[そだ]つか否[いな]かを、 三年[さんねん]かけて 調[しら]べる。",
+  "arti_contoh": "Selama tiga tahun akan diteliti apakah benih ini tumbuh atau tidak di daerah dingin."
  },
  {
   "pola": "たら〜で",
   "kata": "たら〜で",
   "kana": "たら〜で",
   "arti": "Kalau sudah ... ada kesulitan lain",
-  "penjelasan": "たら〜たで: melakukan sesuatu pun tetap ada kesulitan lain.",
+  "penjelasan": "たら〜で: Setelah hal yang diinginkan terwujud, muncul kerepotan baru.",
   "rumus": [
    "KK bentuk た + ら + KK bentuk た + で",
    "例[れい]: 結婚[けっこん]したらしたで 大変[たいへん]だ"
@@ -1028,15 +1028,15 @@
   "kk": [
    "ta"
   ],
-  "contoh": "「 結婚[けっこん]したい。」「 結婚[けっこん]したらしたで 大変[たいへん]だよ。」",
-  "arti_contoh": "\"\"\"Aku ingin menikah.\"\" \"\"Jika aku menikah, itu akan sangat merepotkan.\"\"\""
+  "contoh": "庭[にわ]が 広[ひろ]かったら 広[ひろ]かったで、 草取[くさと]りが 大変[たいへん]だ。",
+  "arti_contoh": "Halaman luas pun ada susahnya: mencabut rumputnya berat."
  },
  {
   "pola": "べくして",
   "kata": "べくして",
   "kana": "べくして",
   "arti": "Terjadi sebagaimana mestinya",
-  "penjelasan": "べくして: hasil yang memang tak terelakkan.",
+  "penjelasan": "べくして: Hasilnya memang sudah semestinya karena sebabnya jelas.",
   "rumus": [
    "KK bentuk kamus + べくして + KK bentuk た",
    "例[れい]: 負[ま]けるべくして 負[ま]けた"
@@ -1045,46 +1045,46 @@
    "jisho",
    "ta"
   ],
-  "contoh": "タイトル：「 俺[おれ]の 青春[せいしゅん]ラブコメはまちがいになるべくしてなった。」",
-  "arti_contoh": "\"Judul: \"\"Cerita Cinta Masa Mudaku Sudah Menjadi Kesalahan Seharusnya.\"\"\""
+  "contoh": "準備[じゅんび]を 重[かさ]ねた 彼[かれ]らは、 勝[か]つべくして 勝[か]った。",
+  "arti_contoh": "Dengan persiapan berlapis, mereka menang sebagaimana mestinya."
  },
  {
   "pola": "まま(に)",
   "kata": "まま(に)",
   "kana": "まま(に)",
   "arti": "Sesuai ...; dibiarkan begitu saja",
-  "penjelasan": "まま(に): mengikuti arus, arahan, atau perasaan tanpa melawan.",
+  "penjelasan": "まま(に): Membiarkan diri mengikuti dorongan atau keadaan apa adanya.",
   "rumus": [
-   "KK bentuk ます dicoret + ままに",
+   "KK bentuk kamus + まま(に)",
    "KK bentuk pasif + ままに",
    "例[れい]: 流[なが]されるままに"
   ],
   "kk": [
-   "masu",
+   "jisho",
    "ukemi"
   ],
-  "contoh": "筆者[ひっしゃ]とのインタビュー：「これまで、 思[おも]いつくままにいろいろと 書[か]いてきましたが、 出来[でき]が 良[よ]くないような 気[き]がしましたので 出版[しゅっぱん]しないことに 決[き]めました。」",
-  "arti_contoh": "\"Dalam wawancara dengan penulis: \"\"Sejauh ini, saya sudah menulis berbagai hal sesuai keinginan saya, tetapi saya merasa hasilnya tidak baik, jadi saya memutuskan untuk tidak menerbitkannya.\"\"\""
+  "contoh": "旅先[たびさき]では、 足[あし]の 向[む]くままに 路地[ろじ]を 歩[ある]いた。",
+  "arti_contoh": "Di perjalanan, saya menyusuri gang ke mana pun kaki melangkah."
  },
  {
   "pola": "かれ〜かれ",
   "kata": "かれ〜かれ",
   "kana": "かれ〜かれ",
   "arti": "Cepat atau lambat; lebih atau kurang",
-  "penjelasan": "かれ〜かれ: pasangan kata sifat berlawanan menjadi satu ungkapan tetap.",
+  "penjelasan": "かれ〜かれ: Pasangan kata sifat lama untuk \"apa pun kadarnya, tetap\".",
   "rumus": [
    "KS 遅[おそ]い / 早[はや]い: 遅[おそ]かれ早[はや]かれ (cepat atau lambat)",
    "KS 多[おお]い / 少[すく]ない: 多[おお]かれ少[すく]なかれ (lebih atau kurang)"
   ],
-  "contoh": "「こんなにタバコを 吸[す]い 続[つづ]けては 遅[おそ]かれ 早[はや]かれ 病気[びょうき]になるだろう。」",
-  "arti_contoh": "Jika terus merokok seperti ini, cepat atau lambat akan sakit."
+  "contoh": "人[ひと]は 誰[だれ]でも、 多[おお]かれ少[すく]なかれ 悩[なや]みを 抱[かか]えている。",
+  "arti_contoh": "Setiap orang, sedikit atau banyak, punya kesusahan."
  },
  {
   "pola": "る〜に〜ない",
   "kata": "る〜に〜ない",
   "kana": "る〜に〜ない",
   "arti": "Ingin ... tapi tidak bisa",
-  "penjelasan": "る〜に〜ない: ingin melakukan tetapi keadaan tidak memungkinkan.",
+  "penjelasan": "る〜に〜ない: Sangat ingin melakukan tetapi keadaan tidak memungkinkan.",
   "rumus": [
    "KK bentuk kamus + に + KK bentuk potensial negatif",
    "例[れい]: 泣[な]くに泣[な]けない / 笑[わら]うに笑[わら]えない"
@@ -1093,15 +1093,15 @@
    "jisho",
    "kanou"
   ],
-  "contoh": "中学生[ちゅうがくせい]の 頃[ころ]、 好[す]きな 子[こ]に 告白[こくはく]して 断[ことわ]られた。 周[まわ]りに 人[ひと]がいたから 泣[な]くに 泣[な]けない 状況[じょうきょう]だった。",
-  "arti_contoh": "Ketika saya di SMP, saya mengungkapkan perasaan kepada orang yang saya suka dan ditolak. Karena ada orang-orang di sekitar, saya berada dalam situasi di mana saya tidak bisa menangis, meskipun ingin."
+  "contoh": "終電[しゅうでん]は 出[で]たし 宿[やど]も ないしで、 帰[かえ]るに帰[かえ]れなかった。",
+  "arti_contoh": "Kereta terakhir sudah berangkat dan penginapan tidak ada, mau pulang pun tak bisa."
  },
  {
   "pola": "なくして(は)",
   "kata": "なくして(は)",
   "kana": "なくして(は)",
   "arti": "Tanpa ... (tidak mungkin ...)",
-  "penjelasan": "なくして(は): tanpa hal itu, hasil tidak mungkin terjadi.",
+  "penjelasan": "なくして(は): Menyatakan syarat mutlak; tanpanya hasil tidak tercapai.",
   "rumus": [
    "KB + なくして(は) + KK bentuk ない",
    "例[れい]: 努力[どりょく]なくしては 成功[せいこう]しない"
@@ -1109,15 +1109,15 @@
   "kk": [
    "nai"
   ],
-  "contoh": "スピーチ：「 何[なに]よりまず 我[わ]が 友人[ゆうじん]トトロに 感謝[かんしゃ]します。 彼[かれ]なくしては 今日[きょう]の 私[わたし]はなかったと 言[い]えるでしょう。」",
-  "arti_contoh": "Saya ingin mengucapkan terima kasih kepada teman saya Totoro. Tanpa dia, saya mungkin tidak akan berada di sini hari ini."
+  "contoh": "地元[じもと]の 協力[きょうりょく]なくしては、 この 調査[ちょうさ]は 進[すす]まなかった。",
+  "arti_contoh": "Tanpa kerja sama warga setempat, penelitian ini tidak akan berjalan."
  },
  {
   "pola": "のなんのって",
   "kata": "のなんのって",
   "kana": "のなんのって",
   "arti": "Sangat ...! (berlebihan)",
-  "penjelasan": "のなんのって: ungkapan ekstrem seolah 'tidak bisa dijelaskan'.",
+  "penjelasan": "のなんのって: Ungkapan lisan untuk menggambarkan tingkat yang luar biasa.",
   "rumus": [
    "KK / KS bentuk biasa + のなんのって",
    "例[れい]: 眠[ねむ]いのなんのって"
@@ -1127,28 +1127,28 @@
    "ta",
    "nai"
   ],
-  "contoh": "A：「 疲[つか]れた 顔[かお]だね。」B：「 昨日[きのう]は 騒音[そうおん]で 眠[ねむ]れなかったから、もう 眠[ねむ]いのなんのって・・・」",
-  "arti_contoh": "\"A: \"\"Wajahmu terlihat lelah.\"\" B: \"\"Karena kemarin saya tidak bisa tidur karena kebisingan, saya sudah sangat mengantuk...\"\"\""
+  "contoh": "初[はじ]めて 乗[の]った 寒中[かんちゅう]の 漁船[ぎょせん]は、 揺[ゆ]れるのなんのって。",
+  "arti_contoh": "Kapal ikan musim dingin yang pertama kali saya naiki, goyangnya minta ampun!"
  },
  {
   "pola": "にかかっている",
   "kata": "にかかっている",
   "kana": "にかかっている",
   "arti": "Bergantung pada ...",
-  "penjelasan": "にかかっている: hasil atau nasib ditentukan oleh hal itu.",
+  "penjelasan": "にかかっている: Keberhasilan atau kelanjutan sesuatu ditentukan oleh hal itu.",
   "rumus": [
    "KB + にかかっている",
    "例[れい]: 成否[せいひ]は 君[きみ]にかかっている"
   ],
-  "contoh": "ほむら：「すべてが一人[ひとり]の 少女[しょうじょ]の 選択[せんたく]にかかっている。」",
-  "arti_contoh": "\"Homura: \"\"Semua ini tergantung pada pilihan seorang gadis.\"\"\""
+  "contoh": "祭[まつ]りの 存続[そんぞく]は、 若[わか]い 担[にな]い手[て]が 集[あつ]まるかどうかにかかっている。",
+  "arti_contoh": "Kelangsungan festival bergantung pada terkumpul tidaknya penerus muda."
  },
  {
   "pola": "てやまない",
   "kata": "てやまない",
   "kana": "てやまない",
   "arti": "Tak henti-hentinya ...",
-  "penjelasan": "てやまない: perasaan kuat yang terus berlangsung.",
+  "penjelasan": "てやまない: Perasaan atau harapan yang terus mengalir; bergaya resmi.",
   "rumus": [
    "KK bentuk て + やまない",
    "例[れい]: 愛[あい]してやまない / 願[ねが]ってやまない"
@@ -1156,15 +1156,15 @@
   "kk": [
    "te"
   ],
-  "contoh": "献辞[けんじ]：「 愛[あい]してやまない 妻[つま]と 息子[むすこ]へ」",
-  "arti_contoh": "\"Dedikasi: \"\"Untuk istri dan anakku yang sangat ku cintai\"\"\""
+  "contoh": "皆様[みなさま]の ご健康[けんこう]を 願[ねが]ってやみません。",
+  "arti_contoh": "Tak henti-hentinya kami mendoakan kesehatan Anda sekalian."
  },
  {
   "pola": "ぐらいなら",
   "kata": "ぐらいなら",
   "kana": "ぐらいなら",
   "arti": "Daripada ... lebih baik ...",
-  "penjelasan": "ぐらいなら: daripada melakukan hal buruk itu, lebih baik hal yang lebih ekstrem lain.",
+  "penjelasan": "ぐらいなら: Pilihan pertama dinilai begitu buruk sehingga pilihan lain lebih disukai.",
   "rumus": [
    "KK bentuk kamus + くらいなら + むしろ / いっそ ...",
    "例[れい]: 謝[あやま]るくらいなら 辞[や]める"
@@ -1172,28 +1172,28 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "A：「 彼[かれ]に 助[たす]けを 求[もと]めたらどう？」B：「 彼[かれ]に 助[たす]けを 求[もと]めるくらいなら、むしろピラニアだらけの 池[いけ]を 泳[およ]いだほうがましだぞ。」",
-  "arti_contoh": "\"A: \"\"Bagaimana kalau meminta bantuan darinya?\"\" B: \"\"Sebaiknya saya berenang di kolam yang penuh dengan piranha daripada meminta bantuannya.\"\"\""
+  "contoh": "彼[かれ]に 頭[あたま]を 下[さ]げるくらいなら、 一人[ひとり]で 全部[ぜんぶ] 作[つく]り直[なお]す。",
+  "arti_contoh": "Daripada membungkuk kepadanya, lebih baik saya buat ulang semuanya sendiri."
  },
  {
   "pola": "ってば・ったら",
   "kata": "ってば・ったら",
   "kana": "ってば・ったら",
   "arti": "... sudah dibilang!",
-  "penjelasan": "ってば / ったら: menegaskan atau menunjukkan kekesalan karena tidak didengar.",
+  "penjelasan": "ってば・ったら: Penegasan lisan yang menunjukkan kesal atau manja.",
   "rumus": [
    "KB / klausa + ってば / ったら",
    "例[れい]: やめてったら!"
   ],
-  "contoh": "犬[いぬ]が 飼[か]い 主[ぬし]を 舐[な]めている、 飼[か]い 主[ぬし]：「アカマル、やめろ！」・・・ 舐[な]めまわされること1 分[ふん]後[ご]飼[か]い 主[ぬし]：「やめろってば！」",
-  "arti_contoh": "\"Anjing sedang menjilati pemiliknya, pemiliknya: \"\"Akamaru, berhenti!\"\" ... setelah dijilati selama 1 menit pemiliknya: \"\"Tolong berhenti!\"\"\""
+  "contoh": "もう 起[お]きてるってば。 何度[なんど]も 呼[よ]ばないで。",
+  "arti_contoh": "Sudah bangun, dibilang juga! Jangan dipanggil berkali-kali."
  },
  {
   "pola": "ずとも",
   "kata": "ずとも",
   "kana": "ずとも",
   "arti": "Tanpa harus ... (gaya klasik)",
-  "penjelasan": "ずとも: tanpa perlu melakukan; bentuk klasik dari なくても.",
+  "penjelasan": "ずとも: Versi tulis dari なくても.",
   "rumus": [
    "KK bentuk ない (ない→ず) + とも",
    "例[れい]: 言[い]わずとも わかる",
@@ -1202,41 +1202,41 @@
   "kk": [
    "nai"
   ],
-  "contoh": "久[ひさ]しぶりに 会[あ]った 友達[ともだち]の 話[はなし]、まさお：「こんな 可愛[かわい]い 女[おんな]の 子[こ]とどういう 関係[かんけい]だ？ まさかガールフレンドか？」あおしま：「まあ、 当[あ]たらずとも 遠[とお]からずなんだよ。 我[わ]が 妻[つま]だ。」",
-  "arti_contoh": "\"Setelah lama tidak bertemu, teman saya, Masao, berkata: \"\"Hubunganmu dengan gadis cantik ini bagaimana? Bukankah dia pacarmu?\"\" Aoshima menjawab: \"\"Ya, bisa dibilang hampir benar. Dia adalah istriku.\"\"\""
+  "contoh": "高[たか]い 機械[きかい]を 使[つか]わずとも、 十分[じゅうぶん] 美味[おい]しく 焼[や]ける。",
+  "arti_contoh": "Tanpa memakai mesin mahal pun bisa memanggang dengan cukup enak."
  },
  {
   "pola": "とあって",
   "kata": "とあって",
   "kana": "とあって",
   "arti": "Karena ... (keadaan istimewa)",
-  "penjelasan": "とあって: karena situasi atau status khusus, wajar terjadi.",
+  "penjelasan": "とあって: Karena situasinya istimewa, muncul akibat yang wajar.",
   "rumus": [
    "KB / klausa bentuk biasa + とあって",
    "例[れい]: 人気[にんき]店[てん]とあって 行列[ぎょうれつ]ができている"
   ],
-  "contoh": "記事[きじ]：「この 都市[とし]で 唯一[ゆいいつ]のイタリアンが 食[た]べれるレストランとあって、 自然[しぜん]と 大人気[だいにんき]になった。」",
-  "arti_contoh": "\"\"\"Restoran Italia satu-satunya yang bisa dimakan di kota ini, sehingga secara alami menjadi sangat populer.\"\"\""
+  "contoh": "百年[ひゃくねん]ぶりの 公開[こうかい]とあって、 開門[かいもん]前[まえ]から 長[なが]い 列[れつ]ができた。",
+  "arti_contoh": "Karena dibuka untuk pertama kali dalam seratus tahun, antrean panjang sudah ada sebelum gerbang dibuka."
  },
  {
   "pola": "でもなんでもない",
   "kata": "でもなんでもない",
   "kana": "でもなんでもない",
   "arti": "Sama sekali bukan ...",
-  "penjelasan": "でもなんでもない: penyangkalan tegas bahwa itu adalah hal tersebut.",
+  "penjelasan": "でもなんでもない: Menyangkal keras suatu sebutan.",
   "rumus": [
    "KB + でもなんでもない",
    "例[れい]: 遊[あそ]びでもなんでもない"
   ],
-  "contoh": "《AがBをいじめている》A：「ただの 遊[あそ]びだ・・・」B：「 遊[あそ]びでもなんでもないよ、ただの 嫌[いや]がらせじゃないか。」",
-  "arti_contoh": "\"A: \"\"Hanya sekadar bermain...\"\" B: \"\"Itu bukan permainan sama sekali, itu hanya sebuah tindakan mengganggu.\"\"\""
+  "contoh": "彼[かれ]の 言[い]い分[ぶん]は、 正論[せいろん]でも何[なん]でもない。",
+  "arti_contoh": "Ucapannya sama sekali bukan argumen yang benar."
  },
  {
   "pola": "に至[いた]って・に至[いた]り",
   "kata": "に至って・に至り",
   "kana": "に至って・に至り",
   "arti": "Sampai ... (baru sadar)",
-  "penjelasan": "に至[いた]って / に至[いた]り: baru ketika sampai pada tahap itu terjadi atau disadari.",
+  "penjelasan": "に至[いた]って・に至[いた]り: Baru ketika keadaan sampai separah itu sesuatu disadari atau dilakukan.",
   "rumus": [
    "KB / KK bentuk kamus + に至[いた]って",
    "例[れい]: 事[こと]ここに至[いた]って"
@@ -1244,15 +1244,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "《 記事[きじ]》 何[なん]千[せん]ものバナナの 木[き]が 枯[か]れるに 至[いた]って、バナナ 産業[さんぎょう]は 初[はじ]めてパナマ 病[びょう]の 深刻[しんこく]さに 気[き]が 付[つ]いた。",
-  "arti_contoh": "Ketika ribuan pohon pisang mati, industri pisang akhirnya menyadari seriusnya penyakit Panama untuk pertama kalinya."
+  "contoh": "屋根[やね]が 落[お]ちるに至[いた]って、 ようやく 予算[よさん]が 認[みと]められた。",
+  "arti_contoh": "Baru setelah atapnya runtuh, anggaran akhirnya disetujui."
  },
  {
   "pola": "だに + しない",
   "kata": "だに + しない",
   "kana": "だに + しない",
   "arti": "Sama sekali tidak ... (terbayang)",
-  "penjelasan": "だに + しない: bahkan tidak (membayangkan) sama sekali.",
+  "penjelasan": "だに + しない: Negasi kuat dan klasik: bahkan hal itu saja tidak.",
   "rumus": [
    "KB / KK bentuk kamus + だに + しない",
    "例[れい]: 想像[そうぞう]だにしなかった"
@@ -1260,15 +1260,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "《 小説[しょうせつ]》たかぎさん「にしかたさんのことが 大好[だいす]きよ。」たかぎの 口[くち]からは 想像[そうぞう]だにしていなかった 言葉[ことば]がいきなり 飛[と]び 出[だ]してきた。",
-  "arti_contoh": "\"Dari mulut Takagi, kata-kata yang tidak pernah terpikirkan—\"\"Aku sangat menyukai Nishikata!\"\"—tiba-tiba meluncur keluar.\""
+  "contoh": "彼[かれ]は 周[まわ]りの 騒[さわ]ぎに 一瞥[いちべつ]だに しなかった。",
+  "arti_contoh": "Ia sama sekali tidak melirik keributan di sekitarnya."
  },
  {
   "pola": "がてら",
   "kata": "がてら",
   "kana": "がてら",
   "arti": "Sekalian ... (sambil lewat)",
-  "penjelasan": "がてら: sambil melakukan hal utama, sekalian melakukan hal lain.",
+  "penjelasan": "がてら: Sambil melakukan satu hal, sekalian melakukan yang lain.",
   "rumus": [
    "KK bentuk ます dicoret / KB + がてら",
    "例[れい]: 散歩[さんぽ]がてら 買[か]い物[もの]"
@@ -1276,15 +1276,15 @@
   "kk": [
    "masu"
   ],
-  "contoh": "「イノシシの 散歩[さんぽ]がてら、ちょっとコンビニまで 行[い]ってきます。」",
-  "arti_contoh": "Kebetulan saya akan pergi ke minimarket sedikit sambil berjalan-jalan."
+  "contoh": "墓参[はかまい]りがてら、 生[う]まれた 町[まち]を 歩[ある]いてみた。",
+  "arti_contoh": "Sekalian berziarah, saya berjalan-jalan di kota kelahiran."
  },
  {
   "pola": "んがため(に)",
   "kata": "んがため(に)",
   "kana": "んがため(に)",
   "arti": "Demi ... (agar ...)",
-  "penjelasan": "んがため(に): demi tujuan itu (gaya tulis klasik).",
+  "penjelasan": "んがため(に): Tujuan yang dikejar dengan sungguh-sungguh; bergaya klasik.",
   "rumus": [
    "KK bentuk ない (ない→ん) + がため",
    "する → せんがため"
@@ -1292,28 +1292,28 @@
   "kk": [
    "nai"
   ],
-  "contoh": "《 記事[きじ]》その 会社[かいしゃ]は 不[ふ]良品[りょうひん]を 売[う]らんがために、 高齢[こうれい]者[しゃ]の 弱[よわ]みにつけ 込[こ]んだ。",
-  "arti_contoh": "Perusahaan itu memanfaatkan kelemahan orang tua untuk menjual barang cacat."
+  "contoh": "一日[いちにち]も 早[はや]く 町[まち]を 立[た]て直[なお]さんがために、 全員[ぜんいん]が 働[はたら]いた。",
+  "arti_contoh": "Demi membangun kembali kota secepatnya, semua orang bekerja."
  },
  {
   "pola": "いかん〜ず",
   "kata": "いかん〜ず",
   "kana": "いかん〜ず",
   "arti": "Apa pun ... (tidak bergantung)",
-  "penjelasan": "いかん〜ず: hal itu tidak dipersoalkan.",
+  "penjelasan": "いかん〜ず: Apa pun bunyi hal itu, keputusan tidak berubah.",
   "rumus": [
    "KB + のいかんにかかわらず / を問[と]わず",
    "例[れい]: 理由[りゆう]のいかんを問[と]わず"
   ],
-  "contoh": "《ライセンス 契約[けいやく]》 当社[とうしゃ]は 事情[じじょう]のいかんに 関[かか]わらず、 本[ほん]品[ひん]の 不適切[ふてきせつ]な 使用[しよう]によって 生[しょう]じたいかなる 損害[そんがい]については 責任[せきにん]を 負[お]いません。",
-  "arti_contoh": "Dalam hal apapun, kami tidak bertanggung jawab atas kerugian yang mungkin timbul akibat penggunaan produk ini yang tidak tepat."
+  "contoh": "成績[せいせき]の いかんにかかわらず、 受講料[じゅこうりょう]は お返[かえ]ししません。",
+  "arti_contoh": "Apa pun nilainya, biaya kursus tidak dikembalikan."
  },
  {
   "pola": "にも～ない",
   "kata": "にも～ない",
   "kana": "にも～ない",
   "arti": "Ingin ... tapi tidak mungkin",
-  "penjelasan": "にも〜ない: ingin melakukan tetapi tidak bisa.",
+  "penjelasan": "にも～ない: Berkeinginan melakukan tetapi terhalang.",
   "rumus": [
    "KK bentuk volisional + にも + KK bentuk potensial negatif",
    "例[れい]: 忘[わす]れようにも 忘[わす]れられない"
@@ -1322,41 +1322,41 @@
    "kanou",
    "ikou"
   ],
-  "contoh": "亡[な]き 妻[つま]の 笑顔[えがお]は 忘[わす]れようにも 忘[わす]れられない。",
-  "arti_contoh": "Saya tidak bisa melupakan senyuman istri yang telah tiada, tidak peduli seberapa keras saya berusaha."
+  "contoh": "手[て]が ふさがっていて、 扉[とびら]を 開[あ]けようにも 開[あ]けられない。",
+  "arti_contoh": "Kedua tangan penuh, mau membuka pintu pun tidak bisa."
  },
  {
   "pola": "い-kata sifat[く] + もなんともない",
   "kata": "い-kata sifat[く] + もなんともない",
   "kana": "い-kata sifat[く] + もなんともない",
   "arti": "Sama sekali tidak ...",
-  "penjelasan": "く + もなんともない: tidak ... sama sekali.",
+  "penjelasan": "い-kata sifat[く] + もなんともない: Sangkalan tegas bahwa sesuatu terasa sedikit pun.",
   "rumus": [
    "KSい (buang い) + くもなんともない",
    "例[れい]: 痛[いた]くもなんともない"
   ],
-  "contoh": "《ミツバが 転[ころ]んだ》エマ：「 大丈夫[だいじょうぶ]？」ミツバ：「へいきだよ。」 エマ：「 血[ち]、 出[で]てるよ。」 ミツバ：「でも、 痛[いた]くもなんともないよ。」",
-  "arti_contoh": "\"Mitsuba terjatuh. Emma: \"\"Apa kau baik-baik saja?\"\" Mitsuba: \"\"Aku baik-baik saja.\"\" Emma: \"\"Darahnya keluar.\"\" Mitsuba: \"\"Tapi, tidak sakit sama sekali.\"\"\""
+  "contoh": "一晩[ひとばん] 歩[ある]き続[つづ]けても、 若[わか]い 彼[かれ]は 辛[つら]くもなんともないようだった。",
+  "arti_contoh": "Berjalan semalaman pun, anak muda itu tampak sama sekali tidak kesusahan."
  },
  {
   "pola": "に至[いた]っても",
   "kata": "に至っても",
   "kana": "に至っても",
   "arti": "Sampai sekarang pun ...",
-  "penjelasan": "に至[いた]っても: bahkan sampai tahap itu pun belum berubah.",
+  "penjelasan": "に至[いた]っても: Sampai tahap yang jauh sekalipun keadaan belum berubah.",
   "rumus": [
    "KB + に至[いた]っても + ...ない",
    "例[れい]: 今[いま]に至[いた]っても"
   ],
-  "contoh": "ハルヒさんの 消失[しょうしつ]から 半月[はんつき]以上[いじょう]が 過[す]ぎた 今日[きょう]に 至[いた]っても、 彼女[かのじょ]の 行方[ゆくえ]は 未[いま]だに 知[し]れない。",
-  "arti_contoh": "Hari ini, lebih dari setengah bulan sejak kepergian Haruhi, dia masih belum ditemukan."
+  "contoh": "判決[はんけつ]が 出[で]るに至[いた]っても、 会社[かいしゃ]は 謝罪[しゃざい]しなかった。",
+  "arti_contoh": "Bahkan setelah putusan keluar, perusahaan tidak meminta maaf."
  },
  {
   "pola": "kata kerja + だに",
   "kata": "kata kerja + だに",
   "kana": "kata kerja + だに",
   "arti": "Hanya memikirkannya saja ...",
-  "penjelasan": "だに: hanya dengan itu sudah ... (perasaan kuat).",
+  "penjelasan": "kata kerja + だに: Membayangkannya saja sudah menimbulkan perasaan kuat.",
   "rumus": [
    "KK bentuk kamus + だに",
    "例[れい]: 考[かんが]えるだに恐[おそ]ろしい"
@@ -1364,15 +1364,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "《 記事[きじ]》「 人間[にんげん]にとってはダニを 食[た]べるのは 考[かんが]えるだにおぞましい。」",
-  "arti_contoh": "\"\"\"Bagi manusia, bahkan hanya berpikir untuk memakan tungau adalah sesuatu yang mengerikan.\"\"\""
+  "contoh": "あの 吊[つ]り橋[ばし]を 夜[よる]に 渡[わた]るなど、 想像[そうぞう]するだに 恐[おそ]ろしい。",
+  "arti_contoh": "Membayangkan menyeberangi jembatan gantung itu malam hari saja sudah mengerikan."
  },
  {
   "pola": "ないでもない",
   "kata": "ないでもない",
   "kana": "ないでもない",
   "arti": "Bukannya tidak ...",
-  "penjelasan": "ないでもない: ada sedikit, tidak sepenuhnya menyangkal.",
+  "penjelasan": "ないでもない: Pengakuan bersyarat: dalam keadaan tertentu bisa juga.",
   "rumus": [
    "KK bentuk ない + でもない",
    "例[れい]: 行[い]かないでもない"
@@ -1380,28 +1380,28 @@
   "kk": [
    "nai"
   ],
-  "contoh": "先輩[せんぱい]「あの 雲[くも]を 見[み]ろよ。シマウマみたいに 見[み]えるぞ。」 後輩[こうはい]「まあシマウマに 見[み]えないでもないですね。」",
-  "arti_contoh": "\"Kakak: \"\"Lihat awan itu. Nampak seperti zebra, kan?\"\" Junior: \"\"Ya, memang agak terlihat seperti zebra.\"\"\""
+  "contoh": "条件[じょうけん]を 見直[みなお]すなら、 引[ひ]き受[う]けないでもない。",
+  "arti_contoh": "Kalau syaratnya ditinjau lagi, bukannya saya tidak mau menerimanya."
  },
  {
   "pola": "もさることながら",
   "kata": "もさることながら",
   "kana": "もさることながら",
   "arti": "Apalagi ...; tentu saja ... juga",
-  "penjelasan": "もさることながら: hal pertama sudah jelas, hal kedua tidak kalah penting.",
+  "penjelasan": "もさることながら: Hal pertama diakui, tetapi hal kedua lebih ditonjolkan.",
   "rumus": [
    "KB1 + もさることながら + KB2",
    "例[れい]: 品質[ひんしつ]もさることながら 価格[かかく]も"
   ],
-  "contoh": "《 経営[けいえい]会議[かいぎ]》 社長[しゃちょう]「 競争[きょうそう]が 激[はげ]しいからマーケティング 予算[よさん]を 上[あ]げよう。」 部長[ぶちょう]「マーケティングもさることながら 製品[せいひん]品質[ひんしつ]も 重要[じゅうよう]なのではないでしょうか？」",
-  "arti_contoh": "\"Dalam rapat manajemen, Presiden berkata, \"\"Karena persaingan sangat ketat, mari kita tingkatkan anggaran pemasaran.\"\" Kepala departemen menjawab, \"\"Selain pemasaran, bukankah kualitas produk juga penting?\"\"\""
+  "contoh": "この 宿[やど]は 料理[りょうり]もさることながら、 窓[まど]からの 眺[なが]めが すばらしい。",
+  "arti_contoh": "Di penginapan ini masakannya tentu enak, tetapi pemandangan dari jendelanya lebih memukau."
  },
  {
   "pola": "ものと思[おも]っていた",
   "kata": "ものと思っていた",
   "kana": "ものと思っていた",
   "arti": "Mengira ... (ternyata tidak)",
-  "penjelasan": "ものと思[おも]っていた: sangka bahwa begitu, ternyata berbeda.",
+  "penjelasan": "ものと思[おも]っていた: Anggapan lama yang ternyata keliru.",
   "rumus": [
    "KK / KS bentuk biasa + ものと思[おも]っていた"
   ],
@@ -1410,71 +1410,71 @@
    "ta",
    "nai"
   ],
-  "contoh": "私[わたし]は 彼[かれ]が 拒否[きょひ]するものと 思[おも]っていたが、 予想[よそう]とは 逆[ぎゃく]に 彼[かれ]は 賛成[さんせい]した。",
-  "arti_contoh": "Saya mengira dia akan menolak, tetapi bertentangan dengan perkiraan saya, dia setuju."
+  "contoh": "鍵[かぎ]は 兄[あに]が 掛[か]けたものと 思[おも]っていた。",
+  "arti_contoh": "Saya mengira pintu sudah dikunci kakak."
  },
  {
   "pola": "でなくてなんだろう",
   "kata": "でなくてなんだろう",
   "kana": "でなくてなんだろう",
   "arti": "Apa lagi kalau bukan ...",
-  "penjelasan": "でなくてなんだろう: pasti itulah (keyakinan kuat).",
+  "penjelasan": "でなくてなんだろう: Penegasan retoris bahwa hanya sebutan itulah yang tepat.",
   "rumus": [
    "KB + でなくてなんだろう",
    "例[れい]: これが奇跡[きせき]でなくてなんだろう"
   ],
-  "contoh": "《 随筆[ずいひつ]》もう 聞[き]こえないと 言[い]われた 私[わたし]の 耳[みみ]は 人工[じんこう]内耳[ないじ]のおかげでまた 聞[き]こえるようになった。これが 奇跡[きせき]でなくてなんだろう。",
-  "arti_contoh": "\"\"\"Saya yang dianggap tidak bisa mendengar lagi, berkat implan koklea saya bisa mendengar lagi. Kalau bukan ini sebuah keajaiban, lalu apa?\"\"\""
+  "contoh": "名[な]も 知[し]らぬ 旅人[たびびと]を 命[いのち]がけで 救[すく]う。 これが 勇気[ゆうき]でなくて 何[なん]だろう。",
+  "arti_contoh": "Menolong pelancong tak dikenal dengan mempertaruhkan nyawa. Kalau ini bukan keberanian, lalu apa?"
  },
  {
   "pola": "はさておき・はさておいて",
   "kata": "はさておき・はさておいて",
   "kana": "はさておき・はさておいて",
   "arti": "Terlepas dari ...; kita kesampingkan dulu",
-  "penjelasan": "はさておき: hal itu dikesampingkan untuk fokus ke hal lain.",
+  "penjelasan": "はさておき・はさておいて: Menunda satu pokok untuk membahas hal yang lebih mendesak.",
   "rumus": [
    "KB + はさておき",
    "例[れい]: 冗談[じょうだん]はさておき"
   ],
-  "contoh": "「それはさておき、 本題[ほんだい]に 入[はい]りましょう。」",
-  "arti_contoh": "Itu di samping, mari kita masuk ke topik utama."
+  "contoh": "費用[ひよう]の 話[はなし]はさておき、 まず 安全[あんぜん]を 確認[かくにん]しよう。",
+  "arti_contoh": "Soal biaya kita kesampingkan dulu, pastikan keamanan terlebih dahulu."
  },
  {
   "pola": "折[おり]には",
   "kata": "折には",
   "kana": "折には",
   "arti": "Pada saat ... (formal)",
-  "penjelasan": "折[おり]には: ketika atau pada kesempatan (surat, pidato).",
+  "penjelasan": "折[おり]には: Ungkapan halus dan resmi untuk \"pada kesempatan\".",
   "rumus": [
-   "KK bentuk kamus / KB + の + 折[おり]には",
+   "KK bentuk kamus / た + 折[おり](に)は ; KB + の + 折[おり](に)は",
    "例[れい]: 来日[らいにち]の折[おり]には"
   ],
   "kk": [
    "jisho"
   ],
-  "contoh": "《 自伝[じでん]》 初[はじ]めてのパリへの 出張[しゅっちょう]の 折[おり]にはルーヴル 美術館[びじゅつかん]に 立[た]ち 寄[よ]った。",
-  "arti_contoh": "Pada kesempatan pertamaku untuk perjalanan dinas ke Paris, aku singgah di Museum Louvre."
+  "contoh": "お近[ちか]くへ お越[こ]しの折[おり]には、 ぜひ お立[た]ち寄[よ]りください。",
+  "arti_contoh": "Bila berkunjung ke dekat sini, silakan mampir."
  },
  {
   "pola": "を/も兼[か]ねて",
   "kata": "を/も兼ねて",
   "kana": "を/も兼ねて",
   "arti": "Sekalian ... (dua tujuan)",
-  "penjelasan": "を/も兼[か]ねて: melakukan satu hal sambil sekaligus memenuhi tujuan lain.",
+  "penjelasan": "を/も兼[か]ねて: Satu tindakan atau acara memenuhi dua tujuan.",
   "rumus": [
    "KB + を / も + 兼[か]ねて + KK",
    "例[れい]: 運動[うんどう]を兼[か]ねて 歩[ある]いて通勤[つうきん]する",
    "Mirip: かたわら / がてら"
   ],
-  "contoh": "日本語[にほんご]の 勉強[べんきょう]を 兼[か]ねて、 日本[にほん]のゲームをしています。",
-  "arti_contoh": "Saya bermain game Jepang sambil belajar bahasa Jepang."
+  "contoh": "新年[しんねん]の 挨拶[あいさつ]も兼[か]ねて、 取引先[とりひきさき]を 訪[たず]ねた。",
+  "arti_contoh": "Sekalian mengucapkan selamat tahun baru, saya mengunjungi mitra usaha."
  },
  {
   "pola": "kata kerja[ない]もの(だろう)か",
   "kata": "kata kerja[ない]もの(だろう)か",
   "kana": "kata kerja[ない]もの(だろう)か",
   "arti": "Tidak bisakah ...? (harapan / keluhan)",
-  "penjelasan": "ないものだろうか: berharap sesuatu bisa terjadi, sambil mengeluh kenyataannya belum.",
+  "penjelasan": "kata kerja[ない]もの(だろう)か: Mengungkapkan harapan kuat terhadap hal yang sulit terwujud.",
   "rumus": [
    "KK bentuk ない + ものだろうか",
    "KK bentuk ない + ものか (lebih lisan)",
@@ -1483,15 +1483,15 @@
   "kk": [
    "nai"
   ],
-  "contoh": "電気[でんき]自動車[じどうしゃ]の 値段[ねだん]はもう 少[すこ]し 安[やす]くできないものだろうか。",
-  "arti_contoh": "Apakah harga mobil listrik tidak bisa lebih murah sedikit?"
+  "contoh": "この 騒音[そうおん]、 なんとかならないものか。",
+  "arti_contoh": "Kebisingan ini, tidak bisakah diatasi entah bagaimana?"
  },
  {
   "pola": "kata kerja[て] + みせる",
   "kata": "kata kerja[て] + みせる",
   "kana": "kata kerja[て] + みせる",
   "arti": "Pasti akan ... (tekad)",
-  "penjelasan": "てみせる: menyatakan tekad kuat untuk membuktikan bahwa bisa melakukan sesuatu.",
+  "penjelasan": "kata kerja[て] + みせる: Menyatakan tekad untuk memperlihatkan hasil kepada orang lain.",
   "rumus": [
    "KK bentuk て + みせる",
    "例[れい]: 必[かなら]ず 合格[ごうかく]してみせる",
@@ -1500,29 +1500,29 @@
   "kk": [
    "te"
   ],
-  "contoh": "「 今年[ことし]こそ、 必[かなら]ず 運転[うんてん]免許[めんきょ]を 取[と]ってみせるよ。」",
-  "arti_contoh": "Tahun ini, aku pasti akan mendapatkan SIM."
+  "contoh": "次[つぎ]の 品評会[ひんぴょうかい]では、 必[かなら]ず 金賞[きんしょう]を 取[と]ってみせる。",
+  "arti_contoh": "Pada lomba mutu berikutnya, saya pasti akan meraih penghargaan emas."
  },
  {
   "pola": "相[あい]まって",
   "kata": "相まって",
   "kana": "相まって",
   "arti": "Berpadu dengan ... (bersinergi)",
-  "penjelasan": "相[あい]まって: dua hal saling menguatkan sehingga menghasilkan efek yang lebih besar.",
+  "penjelasan": "相[あい]まって: Dua unsur bergabung sehingga pengaruhnya berlipat.",
   "rumus": [
    "KB + と + 相[あい]まって + KK",
    "KB + が + 相[あい]まって",
    "例[れい]: 景色[けしき]と相[あい]まって 美[うつく]しい"
   ],
-  "contoh": "記事[きじ]：ピーナッツバターはキュウリの 酢[す]の 物[もの]と 相[あい]まって 思[おも]いがけない 独特[どくとく]な 味[あじ]をもたらす。",
-  "arti_contoh": "Artikel: Selai kacang berpadu dengan acar mentimun menghasilkan rasa yang unik dan tak terduga."
+  "contoh": "夕日[ゆうひ]と 潮風[しおかぜ]が 相[あい]まって、 忘[わす]れがたい 時間[じかん]になった。",
+  "arti_contoh": "Perpaduan matahari senja dan angin laut menjadikannya saat yang tak terlupakan."
  },
  {
   "pola": "に足[た]りない",
   "kata": "に足りない",
   "kana": "に足りない",
   "arti": "Tidak layak diperhitungkan",
-  "penjelasan": "に足[た]りない: terlalu kecil atau tidak penting untuk dianggap.",
+  "penjelasan": "に足[た]りない: Nilainya terlalu kecil untuk dipersoalkan.",
   "rumus": [
    "KB / KK bentuk kamus + に足[た]りない",
    "例[れい]: 取[と]るに足[た]りない 問題[もんだい]",
@@ -1531,15 +1531,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "他人[たにん]から 見[み]たら 取[と]るに 足[た]りない、 小[ちい]さな 貝[かい]にすぎないが、 私[わたし]にとってはあの 日[ひ]のお 土産[みやげ]だ。",
-  "arti_contoh": "Dari sudut pandang orang lain, itu hanyalah kerang kecil yang tidak berharga, tetapi bagi saya, itu adalah oleh-oleh dari hari itu."
+  "contoh": "そんな 噂[うわさ]は、 気[き]にするに足[た]りない。",
+  "arti_contoh": "Kabar burung seperti itu tidak layak dipikirkan."
  },
  {
   "pola": "べからず",
   "kata": "べからず",
   "kana": "べからず",
   "arti": "Dilarang ... (gaya klasik)",
-  "penjelasan": "べからず: larangan bergaya klasik pada papan peringatan atau pepatah.",
+  "penjelasan": "べからず: Larangan bergaya lama pada papan peringatan.",
   "rumus": [
    "KK bentuk kamus + べからず",
    "例[れい]: 立入[たちい]るべからず",
@@ -1548,15 +1548,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "《 公園[こうえん]の 看板[かんばん]》 芝生[しばふ]にゴミ 捨[す]てるべからず",
-  "arti_contoh": "Jangan membuang sampah di rumput."
+  "contoh": "この 池[いけ]に ごみを 捨[す]てるべからず。",
+  "arti_contoh": "Dilarang membuang sampah ke kolam ini."
  },
  {
   "pola": "んばかりに",
   "kata": "んばかりに",
   "kana": "んばかりに",
   "arti": "Seakan-akan ... (nyaris)",
-  "penjelasan": "んばかりに: begitu rupa sehingga hampir ..., ekspresi berlebihan.",
+  "penjelasan": "んばかりに: Menggambarkan keadaan yang begitu kuat seakan hampir melakukan hal itu.",
   "rumus": [
    "KK bentuk ない (ない→ん) + ばかりに + KK / KB",
    "例[れい]: 割[わ]れんばかりの 拍手[はくしゅ]",
@@ -1565,42 +1565,42 @@
   "kk": [
    "nai"
   ],
-  "contoh": "《 小説[しょうせつ]》 割[わ]れんばかりの 拍手[はくしゅ]に 部屋[へや]は 満[み]たされた。",
-  "arti_contoh": "Ruangan dipenuhi dengan tepuk tangan seolah-olah akan pecah."
+  "contoh": "子犬[こいぬ]は ちぎれんばかりに 尾[お]を 振[ふ]った。",
+  "arti_contoh": "Anak anjing itu mengibaskan ekornya seakan-akan hendak putus."
  },
  {
   "pola": "に則[のっと]って・に則[のっと]り",
   "kata": "に則って・に則り",
   "kana": "に則って・に則り",
   "arti": "Sesuai dengan ... (aturan / prinsip)",
-  "penjelasan": "に則[のっと]って: mengikuti aturan, pola, atau prinsip yang sudah ada.",
+  "penjelasan": "に則[のっと]って・に則[のっと]り: Mengikuti aturan, tata cara, atau prinsip secara setia.",
   "rumus": [
    "KB + に則[のっと]って / に則[のっと]り + KK",
    "例[れい]: ルールに則[のっと]って 行動[こうどう]する"
   ],
-  "contoh": "《 記事[きじ]》たけしさんはボクシングリングで 何[なに]があろうと 騎士[きし]道[どう]精神[せいしん]に 則[のっと]って 行動[こうどう]してきた。そのため、ボクシング 界[かい]では 尊敬[そんけい]される 立場[たちば]となった。",
-  "arti_contoh": "Takeshi selalu bertindak sesuai dengan semangat ksatria apapun yang terjadi di atas ring tinju. Oleh karena itu, ia menjadi sosok yang dihormati di dunia tinju."
+  "contoh": "式[しき]は 古[ふる]い 作法[さほう]に則[のっと]り、 静[しず]かに 行[おこな]われた。",
+  "arti_contoh": "Upacara dilangsungkan dengan khidmat sesuai tata cara lama."
  },
  {
   "pola": "kata sifat限[かぎ]りだ",
   "kata": "kata sifat限りだ",
   "kana": "kata sifat限りだ",
   "arti": "Sungguh ... sekali (perasaan puncak)",
-  "penjelasan": "限[かぎ]りだ: perasaan yang sedang berada di puncak, seperti senang, sedih, malu.",
+  "penjelasan": "kata sifat限[かぎ]りだ: Ungkapan resmi untuk perasaan yang memuncak.",
   "rumus": [
    "KSい + 限[かぎ]りだ",
    "KSな + な + 限[かぎ]りだ",
    "例[れい]: 嬉[うれ]しい限[かぎ]りだ / 残念[ざんねん]な限[かぎ]りだ"
   ],
-  "contoh": "自分[じぶん]を 高[たか]めたいという 強[つよ]い 意志[いし]を 持[も]って 学[まな]んでいる 生徒[せいと]たちの 姿[すがた]は、 教師[きょうし]にとって 心強[こころづよ]い 限[かぎ]りだ。",
-  "arti_contoh": "Penampilan para siswa yang belajar dengan niat yang kuat untuk meningkatkan diri mereka adalah sangat meyakinkan bagi para guru."
+  "contoh": "三十年[さんじゅうねん] 続[つづ]いた 店[みせ]が 閉[し]まるとは、 寂[さび]しい限[かぎ]りだ。",
+  "arti_contoh": "Toko yang bertahan tiga puluh tahun tutup, sungguh sepi rasanya."
  },
  {
   "pola": "はおろか",
   "kata": "はおろか",
   "kana": "はおろか",
   "arti": "Apalagi ...; tidak mungkin",
-  "penjelasan": "はおろか: hal yang ringan saja tidak bisa, apalagi yang berat.",
+  "penjelasan": "はおろか: Hal yang mudah saja tidak bisa, apalagi yang lebih berat.",
   "rumus": [
    "KB1 + はおろか + KB2 + (さえ / も) + KK bentuk ない",
    "例[れい]: ひらがなはおろか 自分[じぶん]の名前[なまえ]も書[か]けない"
@@ -1608,42 +1608,42 @@
   "kk": [
    "nai"
   ],
-  "contoh": "「ルームメイトはオムライスはおろか、おにぎりさえ 作[つく]れない。」",
-  "arti_contoh": "Teman sekamar tidak bisa membuat omurice, apalagi onigiri."
+  "contoh": "彼[かれ]は 料理[りょうり]はおろか、 湯[ゆ]も 沸[わ]かしたことがない。",
+  "arti_contoh": "Jangankan memasak, merebus air pun ia belum pernah."
  },
  {
   "pola": "めく・めいた",
   "kata": "めく・めいた",
   "kana": "めく・めいた",
   "arti": "Mulai terasa ...",
-  "penjelasan": "めく: mulai terasa atau bernuansa suasana tertentu.",
+  "penjelasan": "めく・めいた: Memiliki nuansa atau ciri hal tersebut.",
   "rumus": [
    "KB + めく",
    "KB + めいた + KB",
    "例[れい]: 春[はる]めく / 皮肉[ひにく]めいた 言[い]い方[かた]"
   ],
-  "contoh": "《 手紙[てがみ]の 挨拶[あいさつ]》 九月[くがつ]になると 空[そら]も 風[かぜ]もだいぶ 秋[あき]めいてまいりました。お 変[か]わりありませんか。",
-  "arti_contoh": "Saat bulan September tiba, langit dan angin semakin terasa seperti musim gugur. Apa kabar?"
+  "contoh": "まだ 二月[にがつ]だが、 日差[ひざ]しは どこか 春[はる]めいてきた。",
+  "arti_contoh": "Masih Februari, tetapi sinar matahari mulai terasa seperti musim semi."
  },
  {
   "pola": "といわず",
   "kata": "といわず",
   "kana": "といわず",
   "arti": "Baik ... maupun ... (tidak membedakan)",
-  "penjelasan": "といわず: tidak membedakan A atau B; semuanya berlaku.",
+  "penjelasan": "といわず: Dua contoh untuk menyatakan \"di mana-mana\" atau \"kapan saja\".",
   "rumus": [
    "KB1 + といわず + KB2 + といわず + KK",
    "例[れい]: 昼[ひる]といわず 夜[よる]といわず 働[はたら]く"
   ],
-  "contoh": "《 小説[しょうせつ]》 街灯[がいとう]は、はるか 北[きた]の 村[むら]で、 夜[よる]といわず 昼[ひる]といわずともりつづけた。",
-  "arti_contoh": "Lampu jalan itu terus menyala, baik malam maupun siang, di desa yang jauh di utara."
+  "contoh": "引[ひ]っ越[こ]しの 後[あと]は、 廊下[ろうか]といわず 台所[だいどころ]といわず 箱[はこ]だらけだった。",
+  "arti_contoh": "Sesudah pindahan, koridor maupun dapur penuh kardus."
  },
  {
   "pola": "にもほどがある",
   "kata": "にもほどがある",
   "kana": "にもほどがある",
   "arti": "Ada batasnya ... (keterlaluan)",
-  "penjelasan": "にもほどがある: sudah melewati batas yang pantas.",
+  "penjelasan": "にもほどがある: Menegur sesuatu yang sudah melewati batas kewajaran.",
   "rumus": [
    "KB / KK bentuk kamus + にもほどがある",
    "例[れい]: 冗談[じょうだん]にもほどがある"
@@ -1651,28 +1651,28 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "自信[じしん]を 持[も]ち 過[す]ぎている 友達[ともだち]１:「 遅[おそ]かれ 早[はや]かれノベール 賞[しょう]を 受賞[じゅしょう]してみせるよ。」 言[い]い 過[す]ぎへの 反応[はんのう]をする 友達[ともだち]２:「ノベール 賞[しょう]を 受賞[じゅしょう]なんて 冗談[じょうだん]にもほどがあるぞ。」",
-  "arti_contoh": "\"Teman yang terlalu percaya diri 1: \"\"Cepat atau lambat aku pasti akan memenangkan Penghargaan Nobel.\"\" Reaksi teman 2 terhadap ucapan yang berlebihan: \"\"Memenangkan Penghargaan Nobel? Itu sudah berlebihan!\"\"\""
+  "contoh": "夜中[よなか]に 太鼓[たいこ]の 練習[れんしゅう]とは、 非常識[ひじょうしき]にもほどがある。",
+  "arti_contoh": "Latihan gendang tengah malam, tidak tahu aturan juga ada batasnya."
  },
  {
   "pola": "にもまして",
   "kata": "にもまして",
   "kana": "にもまして",
   "arti": "Lebih daripada ... (sebelumnya)",
-  "penjelasan": "にもまして: melebihi tingkat sebelumnya.",
+  "penjelasan": "にもまして: Derajatnya melebihi keadaan yang sebelumnya pun sudah tinggi.",
   "rumus": [
    "KB + にもまして + KS / KK",
    "例[れい]: 去年[きょねん]にもまして 暑[あつ]い"
   ],
-  "contoh": "利用[りよう]者[しゃ]は 大[だい]企業[きぎょう]が 常[つね]に 大量[たいりょう]のデータ 収集[しゅうしゅう]する 時代[じだい]にこれまでにもまして 自分[じぶん]プライバシーを 気[き]にせざるを 得[え]ない。",
-  "arti_contoh": "Pengguna harus lebih memperhatikan privasi mereka dalam era di mana perusahaan besar selalu mengumpulkan data dalam jumlah besar."
+  "contoh": "今年[ことし]の 作柄[さくがら]は、 例年[れいねん]にもまして 見事[みごと]だ。",
+  "arti_contoh": "Hasil panen tahun ini lebih bagus lagi daripada biasanya."
  },
  {
   "pola": "や否[いな]や",
   "kata": "や否や",
   "kana": "や否や",
   "arti": "Begitu ... langsung ...",
-  "penjelasan": "や否[いな]や: segera setelah hal pertama terjadi, hal kedua langsung menyusul.",
+  "penjelasan": "や否[いな]や: Kejadian kedua menyusul seketika setelah yang pertama.",
   "rumus": [
    "KK bentuk kamus + や否[いな]や + KK",
    "例[れい]: 見[み]るや否[いな]や 逃[に]げ出[だ]した"
@@ -1680,15 +1680,15 @@
   "kk": [
    "jisho"
   ],
-  "contoh": "《 記事[きじ]》 警察官[けいさつかん]に 気[き]が 付[つ]く や 否[いな]や 急[きゅう]に 走[はし]り 出[だ]した。",
-  "arti_contoh": "Ketika saya melihat polisi, saya tiba-tiba berlari."
+  "contoh": "幕[まく]が 下[お]りるや否[いな]や、 客席[きゃくせき]から 大[おお]きな 拍手[はくしゅ]が 起[お]こった。",
+  "arti_contoh": "Begitu tirai turun, tepuk tangan riuh bergema dari bangku penonton."
  },
  {
   "pola": "次第[しだい]です",
   "kata": "次第です",
   "kana": "次第です",
   "arti": "Demikianlah ... (alasan formal)",
-  "penjelasan": "次第[しだい]です: menjelaskan latar belakang atau alasan dalam surat formal.",
+  "penjelasan": "次第[しだい]です: Penjelasan sopan dan resmi mengenai latar suatu tindakan.",
   "rumus": [
    "KK bentuk biasa + 次第[しだい]です",
    "例[れい]: ご連絡[れんらく]した次第[しだい]です"
@@ -1698,20 +1698,981 @@
    "ta",
    "nai"
   ],
-  "contoh": "《 取引[とりひき]先[さき]への 説明[せつめい]メール》「プロジェックトの 進捗[しんちょく]状況[じょうきょう]についてご 理解[りかい]頂[いただ]きたく、ご 連絡[れんらく]差[さ]し 上[あ]げた 次第[しだい]です。」",
-  "arti_contoh": "\"\"\"Saya menghubungi Anda agar Anda dapat memahami tentang kemajuan proyek.\"\"\""
+  "contoh": "詳[くわ]しい 事情[じじょう]を 伺[うかが]いたく、 お電話[でんわ]した次第[しだい]です。",
+  "arti_contoh": "Kami menelepon karena ingin mendengar keadaan lebih rinci."
  },
  {
   "pola": "というところ",
   "kata": "というところ",
   "kana": "というところ",
   "arti": "Kira-kira ... (paling jauh)",
-  "penjelasan": "というところ / といったところ: bisa dikatakan sebatas itu.",
+  "penjelasan": "というところ: Perkiraan batas atau tingkat yang tidak terlalu tinggi.",
   "rumus": [
    "KB + といったところ / というところ",
    "例[れい]: 平均[へいきん]といったところだ"
   ],
-  "contoh": "はなこ「オリビアの 日本語[にほんご]のレベルはどうですか？」かすみ「せいぜい 平均[へいきん]といったところでしょう。」",
-  "arti_contoh": "\"Hanako: \"\"Bagaimana tingkat bahasa Jepang Olivia?\"\" Kasumi: \"\"Setidaknya berada pada tingkat rata-rata.\"\"\""
+  "contoh": "この 仕事[しごと]の 日当[にっとう]は、 八千円[はっせんえん]というところだ。",
+  "arti_contoh": "Upah harian pekerjaan ini kira-kira delapan ribu yen."
+ },
+ {
+  "pola": "たはいいが",
+  "kata": "たはいいが",
+  "kana": "たはいいが",
+  "arti": "Sudah ... sih, tetapi ...",
+  "penjelasan": "たはいいが: Tindakan sudah dilakukan, tetapi muncul masalah sesudahnya.",
+  "rumus": [
+   "KK bentuk た + はいいが"
+  ],
+  "kk": [
+   "ta"
+  ],
+  "contoh": "大[おお]きな 棚[たな]を 買[か]ったはいいが、 玄関[げんかん]を 通[とお]らない。",
+  "arti_contoh": "Sudah beli rak besar sih, tetapi tidak muat lewat pintu depan."
+ },
+ {
+  "pola": "といったらない",
+  "kata": "といったらない",
+  "kana": "といったらない",
+  "arti": "... tiada tara",
+  "penjelasan": "といったらない: Tingkat yang begitu tinggi sampai sulit digambarkan.",
+  "rumus": [
+   "KB / KS + といったらない",
+   "Lisan: ったらない"
+  ],
+  "contoh": "雪原[せつげん]に 昇[のぼ]る 朝日[あさひ]の まぶしさといったらない。",
+  "arti_contoh": "Silaunya matahari pagi yang terbit di padang salju tiada tara."
+ },
+ {
+  "pola": "ばこそ",
+  "kata": "ばこそ",
+  "kana": "ばこそ",
+  "arti": "Justru karena ...",
+  "penjelasan": "ばこそ: Menekankan bahwa alasan itulah yang mendasari tindakan.",
+  "rumus": [
+   "KK bentuk ば + こそ",
+   "KB / KSな + であればこそ"
+  ],
+  "kk": [
+   "ba"
+  ],
+  "contoh": "弟子[でし]を 思[おも]えばこそ、 師匠[ししょう]は 厳[きび]しく 叱[しか]った。",
+  "arti_contoh": "Justru karena memikirkan muridnya, sang guru menegur dengan keras."
+ },
+ {
+  "pola": "ないまでも",
+  "kata": "ないまでも",
+  "kana": "ないまでも",
+  "arti": "Kalaupun tidak sampai ..., setidaknya ...",
+  "penjelasan": "ないまでも: Tingkat tinggi tidak dituntut, tetapi tingkat di bawahnya diharapkan.",
+  "rumus": [
+   "KK bentuk ない + までも"
+  ],
+  "kk": [
+   "nai"
+  ],
+  "contoh": "毎日[まいにち]とは 言[い]わないまでも、 週[しゅう]に 一度[いちど]は 連絡[れんらく]してほしい。",
+  "arti_contoh": "Kalaupun tidak setiap hari, setidaknya hubungilah seminggu sekali."
+ },
+ {
+  "pola": "をよそに",
+  "kata": "をよそに",
+  "kana": "をよそに",
+  "arti": "Tanpa menghiraukan ...",
+  "penjelasan": "をよそに: Bertindak seakan tidak peduli pada perasaan atau keadaan sekitar.",
+  "rumus": [
+   "KB + をよそに"
+  ],
+  "contoh": "親[おや]の 心配[しんぱい]をよそに、 息子[むすこ]は 一人[ひとり]で 雪山[ゆきやま]へ 向[む]かった。",
+  "arti_contoh": "Tanpa menghiraukan cemas orang tuanya, si anak berangkat sendirian ke gunung salju."
+ },
+ {
+  "pola": "まじき",
+  "kata": "まじき",
+  "kana": "まじき",
+  "arti": "Tidak pantas dilakukan oleh ...",
+  "penjelasan": "まじき: Mengecam perbuatan yang tidak layak bagi suatu kedudukan.",
+  "rumus": [
+   "KB + に / として + あるまじき + KB"
+  ],
+  "contoh": "試験[しけん]の 点[てん]を 書[か]き換[か]えるとは、 教師[きょうし]に あるまじき 行為[こうい]だ。",
+  "arti_contoh": "Mengubah nilai ujian adalah perbuatan yang tak pantas bagi guru."
+ },
+ {
+  "pola": "ようによっては",
+  "kata": "ようによっては",
+  "kana": "ようによっては",
+  "arti": "Tergantung cara ...",
+  "penjelasan": "ようによっては: Penilaian atau hasil berbeda menurut cara melakukannya.",
+  "rumus": [
+   "KK bentuk ます dicoret + ようによっては"
+  ],
+  "kk": [
+   "masu"
+  ],
+  "contoh": "この 失敗[しっぱい]も、 考[かんが]えようによっては 良[よ]い 経験[けいけん]だ。",
+  "arti_contoh": "Kegagalan ini pun, tergantung cara memandangnya, adalah pengalaman baik."
+ },
+ {
+  "pola": "べくもない",
+  "kata": "べくもない",
+  "kana": "べくもない",
+  "arti": "Tidak mungkin bisa ...",
+  "penjelasan": "べくもない: Hal itu sama sekali tidak dapat diharapkan; bergaya tulis.",
+  "rumus": [
+   "KK bentuk kamus + べくもない"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "山奥[やまおく]の 小屋[こや]では、 温[あたた]かい 風呂[ふろ]など 望[のぞ]むべくもない。",
+  "arti_contoh": "Di pondok pedalaman gunung, mandi air hangat tak mungkin diharapkan."
+ },
+ {
+  "pola": "始末[しまつ]だ",
+  "kata": "始末だ",
+  "kana": "始末だ",
+  "arti": "Sampai-sampai jadi ... (buruk)",
+  "penjelasan": "始末[しまつ]だ: Menyatakan akhir yang buruk setelah rangkaian hal yang memang sudah tidak baik.",
+  "rumus": [
+   "KK bentuk kamus + 始末[しまつ]だ"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "彼[かれ]は 借金[しゃっきん]を 重[かさ]ね、 ついには 家財[かざい]まで 売[う]る始末[しまつ]だ。",
+  "arti_contoh": "Utangnya menumpuk, sampai-sampai akhirnya menjual perabot rumah."
+ },
+ {
+  "pola": "を機[き]に",
+  "kata": "を機に",
+  "kana": "を機に",
+  "arti": "Dengan momentum ...",
+  "penjelasan": "を機[き]に: Menjadikan suatu peristiwa sebagai kesempatan untuk memulai sesuatu.",
+  "rumus": [
+   "KB + を機[き]に(して)"
+  ],
+  "contoh": "還暦[かんれき]を機[き]に、 父[ちち]は 陶芸[とうげい]を 習[なら]い始[はじ]めた。",
+  "arti_contoh": "Dengan momentum usia enam puluh, ayah mulai belajar tembikar."
+ },
+ {
+  "pola": "に言[い]わせれば",
+  "kata": "に言わせれば",
+  "kana": "に言わせれば",
+  "arti": "Kalau menurut ...",
+  "penjelasan": "に言[い]わせれば: Memperkenalkan pendapat khas seseorang.",
+  "rumus": [
+   "KB (orang) + に言[い]わせれば / に言[い]わせると"
+  ],
+  "contoh": "漁師[りょうし]の 祖父[そふ]に言[い]わせれば、 この 程度[ていど]の 波[なみ]は 凪[なぎ]だそうだ。",
+  "arti_contoh": "Kalau menurut kakek yang nelayan, ombak segini masih tergolong tenang."
+ },
+ {
+  "pola": "には及[およ]ばない",
+  "kata": "には及ばない",
+  "kana": "には及ばない",
+  "arti": "Tidak perlu ...",
+  "penjelasan": "には及[およ]ばない: Menyatakan suatu tindakan tidak diperlukan, sering untuk menolak halus.",
+  "rumus": [
+   "KK bentuk kamus / KB + には及[およ]ばない"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "軽[かる]い 打撲[だぼく]ですから、 ご心配[しんぱい]には及[およ]びません。",
+  "arti_contoh": "Hanya memar ringan, Anda tidak perlu khawatir."
+ },
+ {
+  "pola": "ただ～のみ",
+  "kata": "ただ～のみ",
+  "kana": "ただ～のみ",
+  "arti": "Hanya ... semata",
+  "penjelasan": "ただ～のみ: Membatasi secara tegas pada satu hal.",
+  "rumus": [
+   "ただ + KK bentuk kamus / KB + のみ"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "応募[おうぼ]は 済[す]ませた。 あとは ただ 返事[へんじ]を 待[ま]つのみだ。",
+  "arti_contoh": "Pendaftaran sudah selesai. Sisanya hanya menunggu jawaban semata."
+ },
+ {
+  "pola": "に照[て]らして",
+  "kata": "に照らして",
+  "kana": "に照らして",
+  "arti": "Menurut; ditimbang dengan ...",
+  "penjelasan": "に照[て]らして: Menilai dengan membandingkan pada patokan seperti aturan atau pengalaman.",
+  "rumus": [
+   "KB + に照[て]らして"
+  ],
+  "contoh": "今回[こんかい]の 処分[しょぶん]は、 規則[きそく]に照[て]らして 妥当[だとう]だ。",
+  "arti_contoh": "Sanksi kali ini tepat jika ditimbang menurut peraturan."
+ },
+ {
+  "pola": "を禁[きん]じ得[え]ない",
+  "kata": "を禁じ得ない",
+  "kana": "を禁じ得ない",
+  "arti": "Tidak dapat menahan (rasa) ...",
+  "penjelasan": "を禁[きん]じ得[え]ない: Perasaan yang muncul kuat dan tak terbendung; bahasa resmi.",
+  "rumus": [
+   "KB (perasaan) + を禁[きん]じ得[え]ない"
+  ],
+  "contoh": "被災地[ひさいち]の 写真[しゃしん]を 前[まえ]にして、 涙[なみだ]を禁[きん]じ得[え]なかった。",
+  "arti_contoh": "Di hadapan foto daerah bencana, saya tak dapat menahan air mata."
+ },
+ {
+  "pola": "に難[かた]くない",
+  "kata": "に難くない",
+  "kana": "に難くない",
+  "arti": "Tidak sulit untuk (dibayangkan)",
+  "penjelasan": "に難[かた]くない: Hal itu mudah dipahami atau dibayangkan.",
+  "rumus": [
+   "想像[そうぞう] / 理解[りかい] / 察[さっ]する + に難[かた]くない"
+  ],
+  "contoh": "一人[ひとり]で 店[みせ]を 守[まも]った 母[はは]の 苦労[くろう]は、 想像[そうぞう]に難[かた]くない。",
+  "arti_contoh": "Susahnya ibu menjaga toko seorang diri tidak sulit dibayangkan."
+ },
+ {
+  "pola": "の至[いた]り",
+  "kata": "の至り",
+  "kana": "の至り",
+  "arti": "Sangat ... (puncak perasaan)",
+  "penjelasan": "の至[いた]り: Ungkapan resmi untuk tingkat tertinggi suatu perasaan.",
+  "rumus": [
+   "KB + の至[いた]り"
+  ],
+  "contoh": "皆様[みなさま]に 祝[いわ]っていただき、 感激[かんげき]の至[いた]りです。",
+  "arti_contoh": "Dirayakan oleh Anda sekalian, saya sangat terharu."
+ },
+ {
+  "pola": "に堪[た]えない",
+  "kata": "に堪えない",
+  "kana": "に堪えない",
+  "arti": "Tidak sanggup ...; sangat ...",
+  "penjelasan": "に堪[た]えない: Terlalu buruk untuk dilihat atau didengar; dengan kata perasaan berarti sangat.",
+  "rumus": [
+   "KK bentuk kamus (見[み]る / 聞[き]く) + に堪[た]えない",
+   "KB (perasaan) + に堪[た]えない"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "会場[かいじょう]で 飛[と]び交[か]う 悪口[わるくち]は、 聞[き]くに堪[た]えなかった。",
+  "arti_contoh": "Caci maki yang berseliweran di ruangan itu tak sanggup didengar."
+ },
+ {
+  "pola": "に堪[た]える",
+  "kata": "に堪える",
+  "kana": "に堪える",
+  "arti": "Layak; tahan untuk ...",
+  "penjelasan": "に堪[た]える: Mutunya cukup untuk dilihat, dibaca, atau dinilai.",
+  "rumus": [
+   "KK bentuk kamus / KB + に堪[た]える"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "学生[がくせい]の 作品[さくひん]ながら、 専門家[せんもんか]の 鑑賞[かんしょう]に堪[た]える 出来[でき]だ。",
+  "arti_contoh": "Meski karya mahasiswa, mutunya layak dinikmati para ahli."
+ },
+ {
+  "pola": "にひきかえ",
+  "kata": "にひきかえ",
+  "kana": "にひきかえ",
+  "arti": "Sebaliknya dibandingkan ...",
+  "penjelasan": "にひきかえ: Membandingkan dua hal yang sangat bertolak belakang.",
+  "rumus": [
+   "KB / klausa + の + にひきかえ"
+  ],
+  "contoh": "社交的[しゃこうてき]な 姉[あね]にひきかえ、 妹[いもうと]は 部屋[へや]で 本[ほん]を 読[よ]むのが 好[す]きだ。",
+  "arti_contoh": "Berbeda jauh dengan kakaknya yang supel, si adik suka membaca di kamar."
+ },
+ {
+  "pola": "そばから",
+  "kata": "そばから",
+  "kana": "そばから",
+  "arti": "Baru saja ... langsung ... lagi",
+  "penjelasan": "そばから: Hasil suatu tindakan segera hilang atau terulang terus.",
+  "rumus": [
+   "KK bentuk kamus / た + そばから"
+  ],
+  "kk": [
+   "jisho",
+   "ta"
+  ],
+  "contoh": "掃[は]くそばから 落[お]ち葉[ば]が 積[つ]もっていく。",
+  "arti_contoh": "Baru saja disapu, daun gugur sudah menumpuk lagi."
+ },
+ {
+  "pola": "が早[はや]いか",
+  "kata": "が早いか",
+  "kana": "が早いか",
+  "arti": "Begitu ... langsung ...",
+  "penjelasan": "が早[はや]いか: Dua tindakan terjadi nyaris serentak; bergaya tulis.",
+  "rumus": [
+   "KK bentuk kamus / た + が早[はや]いか"
+  ],
+  "kk": [
+   "jisho",
+   "ta"
+  ],
+  "contoh": "鐘[かね]が 鳴[な]るが早[はや]いか、 走者[そうしゃ]たちは 一斉[いっせい]に 飛[と]び出[だ]した。",
+  "arti_contoh": "Begitu lonceng berbunyi, para pelari serentak melesat."
+ },
+ {
+  "pola": "とばかりに",
+  "kata": "とばかりに",
+  "kana": "とばかりに",
+  "arti": "Seakan-akan berkata ...",
+  "penjelasan": "とばかりに: Sikap yang memperlihatkan maksud tanpa mengucapkannya.",
+  "rumus": [
+   "Klausa + とばかりに"
+  ],
+  "contoh": "猫[ねこ]は 早[はや]く 出[だ]せとばかりに、 戸[と]を 引[ひ]っかいた。",
+  "arti_contoh": "Kucing mencakar pintu seakan berkata cepat keluarkan aku."
+ },
+ {
+  "pola": "ずくめ",
+  "kata": "ずくめ",
+  "kana": "ずくめ",
+  "arti": "Serba ...",
+  "penjelasan": "ずくめ: Semuanya dipenuhi satu jenis hal.",
+  "rumus": [
+   "KB + ずくめ"
+  ],
+  "contoh": "今年[ことし]の わが家[や]は いいことずくめだった。",
+  "arti_contoh": "Keluarga kami tahun ini serba beruntung."
+ },
+ {
+  "pola": "に即[そく]して",
+  "kata": "に即して",
+  "kana": "に即して",
+  "arti": "Sesuai dengan (kenyataan) ...",
+  "penjelasan": "に即[そく]して: Bertindak dengan berpijak pada fakta, keadaan, atau aturan.",
+  "rumus": [
+   "KB + に即[そく]して",
+   "KB + に即[そく]した + KB"
+  ],
+  "contoh": "支援[しえん]は、 現地[げんち]の 実情[じつじょう]に即[そく]して 行[おこな]うべきだ。",
+  "arti_contoh": "Bantuan harus dijalankan sesuai keadaan nyata di lapangan."
+ },
+ {
+  "pola": "てしかるべきだ",
+  "kata": "てしかるべきだ",
+  "kana": "てしかるべきだ",
+  "arti": "Sudah sewajarnya ...",
+  "penjelasan": "てしかるべきだ: Menilai bahwa hal itu semestinya dilakukan atau terjadi.",
+  "rumus": [
+   "KK bentuk て / KS くて + しかるべきだ"
+  ],
+  "kk": [
+   "te"
+  ],
+  "contoh": "利用者[りようしゃ]には、 値上[ねあ]げの 理由[りゆう]が 説明[せつめい]されてしかるべきだ。",
+  "arti_contoh": "Sudah sewajarnya pengguna diberi penjelasan alasan kenaikan harga."
+ },
+ {
+  "pola": "ずにはおかない",
+  "kata": "ずにはおかない",
+  "kana": "ずにはおかない",
+  "arti": "Pasti membuat ...",
+  "penjelasan": "ずにはおかない: Sesuatu niscaya menimbulkan reaksi, atau tekad kuat untuk melakukannya.",
+  "rumus": [
+   "KK bentuk ない (ない→ず) + にはおかない",
+   "する → せずにはおかない"
+  ],
+  "kk": [
+   "nai"
+  ],
+  "contoh": "彼女[かのじょ]の 歌声[うたごえ]は、 聞[き]く 人[ひと]の 心[こころ]を 揺[ゆ]さぶらずにはおかない。",
+  "arti_contoh": "Suaranya pasti mengguncang hati siapa pun yang mendengar."
+ },
+ {
+  "pola": "ずには済[す]まない",
+  "kata": "ずには済まない",
+  "kana": "ずには済まない",
+  "arti": "Tidak bisa dibiarkan tanpa ...",
+  "penjelasan": "ずには済[す]まない: Norma sosial atau perasaan mengharuskan tindakan itu.",
+  "rumus": [
+   "KK bentuk ない (ない→ず) + には済[す]まない",
+   "する → せずには済[す]まない"
+  ],
+  "kk": [
+   "nai"
+  ],
+  "contoh": "借[か]りた カメラを 壊[こわ]したのだから、 弁償[べんしょう]せずには済[す]まない。",
+  "arti_contoh": "Kamera pinjaman saya rusakkan, jadi tidak bisa tidak harus menggantinya."
+ },
+ {
+  "pola": "を余儀[よぎ]なくさせる",
+  "kata": "を余儀なくさせる",
+  "kana": "を余儀なくさせる",
+  "arti": "Memaksa terjadinya ...",
+  "penjelasan": "を余儀[よぎ]なくさせる: Keadaan memaksa pihak lain mengambil tindakan yang tak diinginkan.",
+  "rumus": [
+   "KB + を余儀[よぎ]なくさせる"
+  ],
+  "contoh": "長雨[ながあめ]が、 収穫[しゅうかく]の 延期[えんき]を余儀[よぎ]なくさせた。",
+  "arti_contoh": "Hujan berkepanjangan memaksa panen ditunda."
+ },
+ {
+  "pola": "を控[ひか]えて",
+  "kata": "を控えて",
+  "kana": "を控えて",
+  "arti": "Menjelang ...",
+  "penjelasan": "を控[ひか]えて: Suatu peristiwa penting sudah dekat.",
+  "rumus": [
+   "KB + を控[ひか]えて",
+   "KB + を控[ひか]えた + KB"
+  ],
+  "contoh": "発表会[はっぴょうかい]を控[ひか]えて、 教室[きょうしつ]は 張[は]り詰[つ]めた 空気[くうき]だ。",
+  "arti_contoh": "Menjelang pentas, suasana kelas terasa tegang."
+ },
+ {
+  "pola": "を境[さかい]に",
+  "kata": "を境に",
+  "kana": "を境に",
+  "arti": "Sejak titik ...",
+  "penjelasan": "を境[さかい]に: Keadaan berubah jelas sebelum dan sesudah suatu titik.",
+  "rumus": [
+   "KB + を境[さかい]に(して)"
+  ],
+  "contoh": "あの 地震[じしん]を境[さかい]に、 町[まち]の 防災[ぼうさい]意識[いしき]は 一変[いっぺん]した。",
+  "arti_contoh": "Sejak gempa itu, kesadaran bencana warga berubah total."
+ },
+ {
+  "pola": "を前提[ぜんてい]に",
+  "kata": "を前提に",
+  "kana": "を前提に",
+  "arti": "Dengan syarat dasar ...",
+  "penjelasan": "を前提[ぜんてい]に: Melakukan sesuatu dengan menganggap suatu hal sebagai dasarnya.",
+  "rumus": [
+   "KB + を前提[ぜんてい]に(して) / として"
+  ],
+  "contoh": "移住[いじゅう]を前提[ぜんてい]に、 一[いっ]か月[げつ] 島[しま]で 暮[く]らしてみた。",
+  "arti_contoh": "Dengan rencana dasar untuk pindah, saya coba tinggal sebulan di pulau."
+ },
+ {
+  "pola": "を顧[かえり]みず",
+  "kata": "を顧みず",
+  "kana": "を顧みず",
+  "arti": "Tanpa memikirkan ...",
+  "penjelasan": "を顧[かえり]みず: Mengabaikan risiko atau kepentingan sendiri.",
+  "rumus": [
+   "KB + を顧[かえり]みず / も顧[かえり]みず"
+  ],
+  "contoh": "消防士[しょうぼうし]は 危険[きけん]を顧[かえり]みず、 燃[も]える 家[いえ]に 入[はい]った。",
+  "arti_contoh": "Pemadam itu masuk ke rumah terbakar tanpa memikirkan bahaya."
+ },
+ {
+  "pola": "そっちのけで",
+  "kata": "そっちのけで",
+  "kana": "そっちのけで",
+  "arti": "Mengabaikan ... (demi yang lain)",
+  "penjelasan": "そっちのけで: Hal yang semestinya dikerjakan ditinggalkan.",
+  "rumus": [
+   "KB + そっちのけで / をそっちのけにして"
+  ],
+  "contoh": "弟[おとうと]は 宿題[しゅくだい]そっちのけで、 模型[もけい]作[づく]りに 熱中[ねっちゅう]している。",
+  "arti_contoh": "Adik mengabaikan PR dan asyik merakit miniatur."
+ },
+ {
+  "pola": "べし",
+  "kata": "べし",
+  "kana": "べし",
+  "arti": "Harus ... (klasik)",
+  "penjelasan": "べし: Perintah atau keharusan bergaya lama, lazim pada semboyan.",
+  "rumus": [
+   "KK bentuk kamus + べし",
+   "する → すべし"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "借[か]りた 道具[どうぐ]は、 洗[あら]ってから 返[かえ]すべし。",
+  "arti_contoh": "Alat pinjaman harus dicuci sebelum dikembalikan."
+ },
+ {
+  "pola": "にかこつけて",
+  "kata": "にかこつけて",
+  "kana": "にかこつけて",
+  "arti": "Dengan dalih ...",
+  "penjelasan": "にかこつけて: Menjadikan sesuatu alasan untuk melakukan hal lain.",
+  "rumus": [
+   "KB + にかこつけて"
+  ],
+  "contoh": "出張[しゅっちょう]にかこつけて、 彼[かれ]は 温泉[おんせん]巡[めぐ]りを 楽[たの]しんだ。",
+  "arti_contoh": "Dengan dalih dinas luar, ia menikmati keliling pemandian air panas."
+ },
+ {
+  "pola": "に鑑[かんが]みて",
+  "kata": "に鑑みて",
+  "kana": "に鑑みて",
+  "arti": "Mengingat; menimbang ...",
+  "penjelasan": "に鑑[かんが]みて: Bahasa resmi: keputusan diambil setelah mempertimbangkan keadaan atau preseden.",
+  "rumus": [
+   "KB + に鑑[かんが]みて"
+  ],
+  "contoh": "昨今[さっこん]の 猛暑[もうしょ]に鑑[かんが]みて、 大会[たいかい]の 開始[かいし]を 早[はや]める。",
+  "arti_contoh": "Mengingat panas ekstrem belakangan ini, waktu mulai lomba dimajukan."
+ },
+ {
+  "pola": "にかまけて",
+  "kata": "にかまけて",
+  "kana": "にかまけて",
+  "arti": "Terlalu sibuk dengan ... sampai lalai",
+  "penjelasan": "にかまけて: Terpaku pada satu hal sehingga hal lain terbengkalai.",
+  "rumus": [
+   "KB / KK の + にかまけて"
+  ],
+  "contoh": "仕事[しごと]にかまけて、 庭[にわ]の 手入[てい]れを 怠[おこた]っていた。",
+  "arti_contoh": "Terlalu sibuk bekerja, saya lalai mengurus halaman."
+ },
+ {
+  "pola": "に値[あたい]する",
+  "kata": "に値する",
+  "kana": "に値する",
+  "arti": "Layak ...",
+  "penjelasan": "に値[あたい]する: Nilainya cukup untuk mendapat penilaian atau perlakuan itu.",
+  "rumus": [
+   "KB / KK bentuk kamus + に値[あたい]する"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "三十年[さんじゅうねん] 続[つづ]けた 清掃[せいそう]活動[かつどう]は、 表彰[ひょうしょう]に値[あたい]する。",
+  "arti_contoh": "Kegiatan bersih-bersih selama tiga puluh tahun layak diberi penghargaan."
+ },
+ {
+  "pola": "ともあろう",
+  "kata": "ともあろう",
+  "kana": "ともあろう",
+  "arti": "Sekelas ... (kok)",
+  "penjelasan": "ともあろう: Menyesalkan perbuatan yang tak disangka dari orang berkedudukan tinggi.",
+  "rumus": [
+   "KB + ともあろう + 者[もの] / 人[ひと] + が"
+  ],
+  "contoh": "医者[いしゃ]ともあろう 人[ひと]が、 手[て]も 洗[あら]わずに 診察[しんさつ]するとは。",
+  "arti_contoh": "Seorang dokter, kok memeriksa tanpa cuci tangan."
+ },
+ {
+  "pola": "も同然[どうぜん]だ",
+  "kata": "も同然だ",
+  "kana": "も同然だ",
+  "arti": "Sama saja dengan ...",
+  "penjelasan": "も同然[どうぜん]だ: Keadaannya praktis setara dengan hal yang disebut.",
+  "rumus": [
+   "KB / KK bentuk た / ない + も同然[どうぜん]だ"
+  ],
+  "kk": [
+   "ta",
+   "nai"
+  ],
+  "contoh": "部品[ぶひん]が 一[ひと]つも ないのだから、 この 時計[とけい]は 捨[す]てたも同然[どうぜん]だ。",
+  "arti_contoh": "Suku cadangnya tidak ada, jam ini sama saja dengan sudah dibuang."
+ },
+ {
+  "pola": "ならいざしらず",
+  "kata": "ならいざしらず",
+  "kana": "ならいざしらず",
+  "arti": "Kalau ... sih lain cerita",
+  "penjelasan": "ならいざしらず: Pengecualian diakui untuk hal pertama, tetapi tidak untuk keadaan sekarang.",
+  "rumus": [
+   "KB / klausa + ならいざしらず"
+  ],
+  "contoh": "新人[しんじん]ならいざしらず、 十年目[じゅうねんめ]の 君[きみ]が 手順[てじゅん]を 忘[わす]れては 困[こま]る。",
+  "arti_contoh": "Kalau anak baru sih lain cerita, masa kamu yang sudah sepuluh tahun lupa prosedur."
+ },
+ {
+  "pola": "ときたら",
+  "kata": "ときたら",
+  "kana": "ときたら",
+  "arti": "Kalau sudah bicara soal ...",
+  "penjelasan": "ときたら: Mengangkat topik dengan nada keluhan.",
+  "rumus": [
+   "KB + ときたら"
+  ],
+  "contoh": "うちの 犬[いぬ]ときたら、 郵便屋[ゆうびんや]さんにまで 尾[お]を 振[ふ]る。",
+  "arti_contoh": "Anjing kami itu, ke tukang pos pun mengibaskan ekor."
+ },
+ {
+  "pola": "てかなわない",
+  "kata": "てかなわない",
+  "kana": "てかなわない",
+  "arti": "... sekali sampai tak tahan",
+  "penjelasan": "てかなわない: Keadaan yang sangat mengganggu; bernada keluhan.",
+  "rumus": [
+   "KK / KS bentuk て + かなわない"
+  ],
+  "kk": [
+   "te"
+  ],
+  "contoh": "隣[となり]の 工事[こうじ]が うるさくてかなわない。",
+  "arti_contoh": "Konstruksi sebelah berisiknya minta ampun."
+ },
+ {
+  "pola": "ことだし",
+  "kata": "ことだし",
+  "kana": "ことだし",
+  "arti": "Karena ... juga (jadi ...)",
+  "penjelasan": "ことだし: Menyampaikan alasan ringan sebagai dasar usulan, dengan nada sopan.",
+  "rumus": [
+   "Klausa bentuk biasa + ことだし"
+  ],
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ],
+  "contoh": "雨[あめ]も 上[あ]がったことだし、 少[すこ]し 歩[ある]きませんか。",
+  "arti_contoh": "Hujannya juga sudah reda, bagaimana kalau berjalan sebentar?"
+ },
+ {
+  "pola": "こととて",
+  "kata": "こととて",
+  "kana": "こととて",
+  "arti": "Karena ... (mohon maklum)",
+  "penjelasan": "こととて: Alasan resmi dan klasik untuk meminta pengertian.",
+  "rumus": [
+   "KK / KS bentuk biasa / KB の + こととて"
+  ],
+  "kk": [
+   "jisho",
+   "ta",
+   "nai"
+  ],
+  "contoh": "慣[な]れぬこととて、 至[いた]らぬ 点[てん]は お許[ゆる]しください。",
+  "arti_contoh": "Karena belum terbiasa, mohon maafkan kekurangan kami."
+ },
+ {
+  "pola": "とあれば",
+  "kata": "とあれば",
+  "kana": "とあれば",
+  "arti": "Kalau demi ...",
+  "penjelasan": "とあれば: Bila keadaannya istimewa, apa pun akan dilakukan.",
+  "rumus": [
+   "KB / klausa bentuk biasa + とあれば"
+  ],
+  "contoh": "孫[まご]の 頼[たの]みとあれば、 祖父[そふ]は 夜中[よなか]でも 車[くるま]を 出[だ]す。",
+  "arti_contoh": "Kalau permintaan cucu, kakek tengah malam pun mengeluarkan mobil."
+ },
+ {
+  "pola": "がましい",
+  "kata": "がましい",
+  "kana": "がましい",
+  "arti": "Berbau ...; terkesan ...",
+  "penjelasan": "がましい: Memberi kesan seperti hal itu, umumnya tidak enak.",
+  "rumus": [
+   "KB / KK bentuk ます dicoret + がましい"
+  ],
+  "kk": [
+   "masu"
+  ],
+  "contoh": "差[さ]し出[で]がましいようですが、 一[ひと]つだけ 申[もう]し上[あ]げます。",
+  "arti_contoh": "Mungkin terkesan lancang, tetapi izinkan saya menyampaikan satu hal."
+ },
+ {
+  "pola": "きっての",
+  "kata": "きっての",
+  "kana": "きっての",
+  "arti": "Paling ... di antara (seluruh) ...",
+  "penjelasan": "きっての: Menyebut yang terunggul dalam suatu kelompok atau wilayah.",
+  "rumus": [
+   "KB (kelompok) + きっての + KB"
+  ],
+  "contoh": "彼[かれ]は 村[むら]きっての 釣[つ]り名人[めいじん]だ。",
+  "arti_contoh": "Dia pemancing paling ahli di seluruh desa."
+ },
+ {
+  "pola": "といい～といい",
+  "kata": "といい～といい",
+  "kana": "といい～といい",
+  "arti": "Baik ... maupun ... (sama-sama)",
+  "penjelasan": "といい～といい: Mengambil dua segi sebagai contoh penilaian yang sama.",
+  "rumus": [
+   "KB1 + といい + KB2 + といい"
+  ],
+  "contoh": "色[いろ]といい 手触[てざわ]りといい、 この 織物[おりもの]は 申[もう]し分[ぶん]ない。",
+  "arti_contoh": "Baik warna maupun rabaannya, tenunan ini sempurna."
+ },
+ {
+  "pola": "たりとも～ない",
+  "kata": "たりとも～ない",
+  "kana": "たりとも～ない",
+  "arti": "Tidak ... bahkan satu pun",
+  "penjelasan": "たりとも～ない: Penolakan mutlak terhadap jumlah terkecil sekalipun.",
+  "rumus": [
+   "1 + satuan + たりとも + KK bentuk ない"
+  ],
+  "kk": [
+   "nai"
+  ],
+  "contoh": "配[くば]られた 米[こめ]は、 一粒[ひとつぶ]たりとも むだに できない。",
+  "arti_contoh": "Beras yang dibagikan tidak boleh terbuang sebutir pun."
+ },
+ {
+  "pola": "ことなしに",
+  "kata": "ことなしに",
+  "kana": "ことなしに",
+  "arti": "Tanpa ...",
+  "penjelasan": "ことなしに: Hal kedua tidak mungkin tercapai tanpa hal pertama.",
+  "rumus": [
+   "KK bentuk kamus + ことなしに"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "失敗[しっぱい]を 重[かさ]ねることなしに、 上達[じょうたつ]は 望[のぞ]めない。",
+  "arti_contoh": "Tanpa berulang kali gagal, kemahiran tak bisa diharapkan."
+ },
+ {
+  "pola": "羽目[はめ]になる",
+  "kata": "羽目になる",
+  "kana": "羽目になる",
+  "arti": "Berakhir harus ... (sial)",
+  "penjelasan": "羽目[はめ]になる: Terjerumus ke keadaan yang tidak diinginkan.",
+  "rumus": [
+   "KK bentuk kamus + 羽目[はめ]になる"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "目覚[めざ]ましを かけ忘[わす]れ、 駅[えき]まで 走[はし]る羽目[はめ]になった。",
+  "arti_contoh": "Lupa memasang alarm, akhirnya terpaksa lari ke stasiun."
+ },
+ {
+  "pola": "こと請[う]け合[あ]いだ",
+  "kata": "こと請け合いだ",
+  "kana": "こと請け合いだ",
+  "arti": "Dijamin ...",
+  "penjelasan": "こと請[う]け合[あ]いだ: Keyakinan kuat bahwa sesuatu pasti terjadi.",
+  "rumus": [
+   "KK / KS bentuk kamus + こと請[う]け合[あ]いだ"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "この 本[ほん]を 読[よ]めば、 旅[たび]に 出[で]たくなること請[う]け合[あ]いだ。",
+  "arti_contoh": "Kalau membaca buku ini, dijamin jadi ingin bepergian."
+ },
+ {
+  "pola": "てはばからない",
+  "kata": "てはばからない",
+  "kana": "てはばからない",
+  "arti": "Tanpa segan ...",
+  "penjelasan": "てはばからない: Berani menyatakan sesuatu secara terbuka.",
+  "rumus": [
+   "KK bentuk て (言[い]う / 公言[こうげん]する) + はばからない"
+  ],
+  "kk": [
+   "te"
+  ],
+  "contoh": "彼[かれ]は 自分[じぶん]が 町[まち]一番[いちばん]の 料理人[りょうりにん]だと 公言[こうげん]してはばからない。",
+  "arti_contoh": "Ia tanpa segan menyatakan dirinya koki terbaik di kota."
+ },
+ {
+  "pola": "ばそれまでだ",
+  "kata": "ばそれまでだ",
+  "kana": "ばそれまでだ",
+  "arti": "Kalau sudah ... ya tamat",
+  "penjelasan": "ばそれまでだ: Satu kejadian saja membuat semuanya sia-sia.",
+  "rumus": [
+   "KK bentuk ば + それまでだ"
+  ],
+  "kk": [
+   "ba"
+  ],
+  "contoh": "どんなに 立派[りっぱ]な 消火器[しょうかき]も、 使[つか]えなければ それまでだ。",
+  "arti_contoh": "Alat pemadam sebagus apa pun, kalau tidak bisa dipakai ya percuma."
+ },
+ {
+  "pola": "に忍[しの]びない",
+  "kata": "に忍びない",
+  "kana": "に忍びない",
+  "arti": "Tidak tega ...",
+  "penjelasan": "に忍[しの]びない: Perasaan tidak sanggup melakukan atau melihat sesuatu.",
+  "rumus": [
+   "KK bentuk kamus (見[み]る / 捨[す]てる) + に忍[しの]びない"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "母[はは]の 手作[てづく]りの 服[ふく]は、 捨[す]てるに忍[しの]びない。",
+  "arti_contoh": "Baju buatan tangan ibu, tidak tega saya membuangnya."
+ },
+ {
+  "pola": "ないものでもない",
+  "kata": "ないものでもない",
+  "kana": "ないものでもない",
+  "arti": "Bukannya tidak mungkin ...",
+  "penjelasan": "ないものでもない: Membuka kemungkinan secara bersyarat dan hati-hati.",
+  "rumus": [
+   "KK bentuk ない + ものでもない"
+  ],
+  "kk": [
+   "nai"
+  ],
+  "contoh": "もう 少[すこ]し 安[やす]ければ、 買[か]わないものでもない。",
+  "arti_contoh": "Kalau sedikit lebih murah, bukannya tidak mungkin saya beli."
+ },
+ {
+  "pola": "を押[お]して",
+  "kata": "を押して",
+  "kana": "を押して",
+  "arti": "Memaksakan diri meski ...",
+  "penjelasan": "を押[お]して: Tetap bertindak walau ada halangan berat.",
+  "rumus": [
+   "KB (病気[びょうき] / 反対[はんたい]) + を押[お]して"
+  ],
+  "contoh": "高熱[こうねつ]を押[お]して、 彼女[かのじょ]は 舞台[ぶたい]に 立[た]った。",
+  "arti_contoh": "Meski demam tinggi, ia memaksakan diri tampil."
+ },
+ {
+  "pola": "かたがた",
+  "kata": "かたがた",
+  "kana": "かたがた",
+  "arti": "Sekalian ... (resmi)",
+  "penjelasan": "かたがた: Menggabungkan dua maksud dalam satu kunjungan atau surat.",
+  "rumus": [
+   "KB + かたがた"
+  ],
+  "contoh": "先日[せんじつ]の お礼[れい]かたがた、 ご挨拶[あいさつ]に 伺[うかが]いました。",
+  "arti_contoh": "Sekalian berterima kasih atas hari itu, saya datang menyapa."
+ },
+ {
+  "pola": "もそこそこに",
+  "kata": "もそこそこに",
+  "kana": "もそこそこに",
+  "arti": "Selesai ... seadanya (terburu-buru)",
+  "penjelasan": "もそこそこに: Suatu kegiatan diselesaikan terburu-buru demi hal lain.",
+  "rumus": [
+   "KB + もそこそこに"
+  ],
+  "contoh": "朝食[ちょうしょく]もそこそこに、 子供[こども]たちは 雪[ゆき]の 中[なか]へ 出[で]ていった。",
+  "arti_contoh": "Sarapan seadanya, anak-anak langsung keluar ke salju."
+ },
+ {
+  "pola": "とて",
+  "kata": "とて",
+  "kana": "とて",
+  "arti": "Sekalipun; ... pun",
+  "penjelasan": "とて: Bentuk tulis untuk \"bahkan ... pun\".",
+  "rumus": [
+   "KB + とて",
+   "KK bentuk た + とて (だとて)"
+  ],
+  "kk": [
+   "ta"
+  ],
+  "contoh": "熟練[じゅくれん]の 船頭[せんどう]とて、 この 流[なが]れは 読[よ]み切[き]れない。",
+  "arti_contoh": "Tukang perahu berpengalaman pun tak sanggup membaca arus ini sepenuhnya."
+ },
+ {
+  "pola": "に恥[は]じない",
+  "kata": "に恥じない",
+  "kana": "に恥じない",
+  "arti": "Tidak memalukan bagi ...; pantas",
+  "penjelasan": "に恥[は]じない: Mutunya sepadan dengan nama atau harapan.",
+  "rumus": [
+   "KB + に恥[は]じない"
+  ],
+  "contoh": "老舗[しにせ]の 名[な]に恥[は]じない、 丁寧[ていねい]な 仕事[しごと]だ。",
+  "arti_contoh": "Pekerjaan yang teliti, pantas menyandang nama toko tua itu."
+ },
+ {
+  "pola": "に限[かぎ]ったことではない",
+  "kata": "に限ったことではない",
+  "kana": "に限ったことではない",
+  "arti": "Bukan hanya terjadi pada ...",
+  "penjelasan": "に限[かぎ]ったことではない: Masalah itu juga berlaku di tempat atau waktu lain.",
+  "rumus": [
+   "KB + に限[かぎ]ったことではない"
+  ],
+  "contoh": "空[あ]き家[や]の 増加[ぞうか]は、 この 町[まち]に限[かぎ]ったことではない。",
+  "arti_contoh": "Bertambahnya rumah kosong bukan hanya terjadi di kota ini."
+ },
+ {
+  "pola": "ためしがない",
+  "kata": "ためしがない",
+  "kana": "ためしがない",
+  "arti": "Belum pernah sekali pun ...",
+  "penjelasan": "ためしがない: Berdasarkan pengalaman, hal itu tak pernah terjadi.",
+  "rumus": [
+   "KK bentuk た + ためしがない"
+  ],
+  "kk": [
+   "ta"
+  ],
+  "contoh": "弟[おとうと]は 三日[みっか]以上[いじょう] 日記[にっき]が 続[つづ]いたためしがない。",
+  "arti_contoh": "Adik tidak pernah sekali pun menulis catatan harian lebih dari tiga hari."
+ },
+ {
+  "pola": "た拍子[ひょうし]に",
+  "kata": "た拍子に",
+  "kana": "た拍子に",
+  "arti": "Saat ... (tiba-tiba)",
+  "penjelasan": "た拍子[ひょうし]に: Satu gerakan secara tak sengaja memicu kejadian lain.",
+  "rumus": [
+   "KK bentuk た + 拍子[ひょうし]に"
+  ],
+  "kk": [
+   "ta"
+  ],
+  "contoh": "くしゃみをした拍子[ひょうし]に、 眼鏡[めがね]が 落[お]ちた。",
+  "arti_contoh": "Saat bersin, kacamata saya jatuh."
+ },
+ {
+  "pola": "術[すべ]がない",
+  "kata": "術がない",
+  "kana": "術がない",
+  "arti": "Tidak ada cara untuk ...",
+  "penjelasan": "術[すべ]がない: Tidak tersedia sarana apa pun untuk melakukannya.",
+  "rumus": [
+   "KK bentuk kamus + 術[すべ]がない"
+  ],
+  "kk": [
+   "jisho"
+  ],
+  "contoh": "停電[ていでん]で 電話[でんわ]も 切[き]れ、 無事[ぶじ]を 知[し]らせる術[すべ]がなかった。",
+  "arti_contoh": "Listrik dan telepon mati, tidak ada cara mengabarkan bahwa kami selamat."
+ },
+ {
+  "pola": "なりとも",
+  "kata": "なりとも",
+  "kana": "なりとも",
+  "arti": "Setidaknya ... sedikit pun",
+  "penjelasan": "なりとも: Harapan minimal yang diungkapkan dengan rendah hati.",
+  "rumus": [
+   "KB / kata tanya + なりとも"
+  ],
+  "contoh": "一目[ひとめ]なりとも、 故郷[こきょう]の 桜[さくら]を 見[み]たいものだ。",
+  "arti_contoh": "Sekilas saja pun, ingin rasanya melihat sakura kampung halaman."
+ },
+ {
+  "pola": "やれ～やれ",
+  "kata": "やれ～やれ",
+  "kana": "やれ～やれ",
+  "arti": "Inilah ... itulah ...",
+  "penjelasan": "やれ～やれ: Menderetkan hal yang banyak dan merepotkan.",
+  "rumus": [
+   "やれ + KB / klausa + だ + やれ + KB / klausa + だ"
+  ],
+  "contoh": "年末[ねんまつ]は、 やれ 掃除[そうじ]だ、 やれ 買[か]い物[もの]だと 落[お]ち着[つ]かない。",
+  "arti_contoh": "Akhir tahun, urusan bersih-bersih lah, belanja lah, serba tak tenang."
+ },
+ {
+  "pola": "放題[ほうだい]",
+  "kata": "放題",
+  "kana": "放題",
+  "arti": "Sepuasnya; dibiarkan semaunya",
+  "penjelasan": "放題[ほうだい]: Melakukan tanpa batas, atau keadaan dibiarkan terus.",
+  "rumus": [
+   "KK bentuk ます dicoret + 放題[ほうだい]"
+  ],
+  "kk": [
+   "masu"
+  ],
+  "contoh": "空[あ]き地[ち]の 草[くさ]は、 伸[の]び放題[ほうだい]に なっている。",
+  "arti_contoh": "Rumput di lahan kosong dibiarkan tumbuh semaunya."
  }
 ]

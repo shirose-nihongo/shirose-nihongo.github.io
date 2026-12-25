@@ -1,0 +1,11347 @@
+{
+ "level": "N4",
+ "paket_total": 11,
+ "kosakata": [
+  {
+   "kata": "あと",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ある",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いい",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いちばん",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いつ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "えらぶ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きのう",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きれい",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "くださる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "くれる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ここ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こと",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ことば",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "この",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "これ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しまう",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しれる",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kata": "じゃあ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すむ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "する",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "そう",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kata": "その",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "それ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たくさん",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ちょっと",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つぎ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "できる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ところ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "とても",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "とる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "どう",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "どこ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "どれ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "どんな",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ない",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kata": "なる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ひらがな",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "まず",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "みち",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "みんな",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "もの",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "もらう",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "もんだい",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "よく",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "わかる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ページ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "一緒",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "下",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "中",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "人",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "今",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "今日",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "会う",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "会社",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "会議",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "何",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "作る",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "使う",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "先生",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "先週",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "入る",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "入れる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "前",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "友達",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "同じ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "国",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大きい",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "天気",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "好き",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "家",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "帰る",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "思う",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "意味",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "持つ",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "文章",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "日",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "明日",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "時",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kata": "時間",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "書く",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "最近",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "本",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "来る",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "知る",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "私",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "答え",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "答える",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "考える",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "聞く",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "行く",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "見る",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "言う",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "話",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "話す",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "読む",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "質問",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "部屋",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "開く",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "願う",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kata": "食べる",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あさ",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いそがしい",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いろいろ",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おいしい",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おく",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おとうと",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かかる",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かく",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かぜ",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さがす",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すぐ",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ずっと",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "だいたい",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つく",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "どの",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぶん",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ほう",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "まだ",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "もう",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やじる",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kata": "やる",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "よう",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "アルバイト",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "バス",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "プレゼント",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "メモ",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "メール",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "仕事",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "休み",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "休む",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "全部",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "写真",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "出る",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "古い",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大学",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "始まる",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "少し",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "山",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "店",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "授業",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "教える",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "教室",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "料理",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "新聞",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "旅行",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "日曜",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kata": "早い",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "机",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "来週",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "楽しい",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "歩く",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "終わる",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "花",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "言語",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kata": "試験",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "語",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "買う",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "資料",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "近く",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "金",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "電話",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "駅",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あげる",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あの",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いいえ",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うん",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ええ",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けさ",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こう",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ださい",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kata": "つける",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "どちら",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "はい",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "はん",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ほか",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "よる",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "チケット",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "デパート",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ペン",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ホテル",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "レストラン",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "一人",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "上",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "乗る",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "今度",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "借りる",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "働く",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "初めて",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "午後",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "右",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "名前",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "土曜",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kata": "場所",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "子ども",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "学校",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "学生",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "家族",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "小学",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kata": "待つ",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "必要",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "意見",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "払う",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "新しい",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "映画",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "決める",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "注意",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "海",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "準備",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "留学",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "病院",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "着く",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "知識",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kata": "空く",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "結婚",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "行う",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "運動",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "雨",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "電車",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "飲む",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ああ",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kata": "あそこ",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あまり",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うれしい",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "えっ",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すぎる",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "せい",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kata": "そして",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たとえば",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ため",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たんじょう",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kata": "だいじ",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "だれ",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つもり",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つよい",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "とおい",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ひく",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "へんじ",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ほしい",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "また",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やはり",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "コーヒー",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "パソコン",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "上手",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "予約",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "作文",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "先輩",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "出す",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "切る",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "勉強",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "午前",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "困る",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "外",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "外国",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "多い",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "女",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "始める",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "小さい",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "届く",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "左側",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kata": "心配",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "忘れる",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "文法",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "本当",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "案内",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "気持ち",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "父",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "男",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "町",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "聴解",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kata": "自分",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "荷物",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "調べる",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "買い物",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "赤い",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "車",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "送る",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "週間",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "長い",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "開ける",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "降る",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "集まる",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "面白い",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "頼む",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "黒い",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あの",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ありがとう",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うち",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おそい",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かける",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "かならず",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かばん",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かわいい",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かん",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "か月",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "くつ",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けしき",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ころ",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ござる",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "さそう",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しかし",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しゅく",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "せつめい",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "せん",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たてもの",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "だんだん",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ちら",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "つく",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つたえる",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "なさる",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "のう",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ばん",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ふる",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "まど",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やめる",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "よぶ",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "よろしく",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "クラス",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "コピー",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "スーパー",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "予定",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "以上",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "以外",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "住む",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "便利",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "僕",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "公園",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "出かける",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "出発",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "半",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "合う",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "図書",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "変える",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "夏休み",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "息子",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "手紙",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "押す",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "掃除",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "文",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "文字",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "昼",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "更新",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "木曜",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "来月",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "毎日",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "気",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "渡す",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "相談",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "紹介",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "経験",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "見学",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "覚える",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "読解",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "軽い",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "遅れる",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "遊ぶ",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "金曜",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kata": "隣",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "食事",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "高い",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あおい",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いる",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おもい",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "から",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "がく",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぎゅうにゅう",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ごみ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ごめん",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さくら",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しゅみ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぜんぜん",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "そろそろ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つれる",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ときどき",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "なかなか",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ひろう",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ふべん",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "まっすぐ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "まま",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "らい",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kata": "れんらく",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "わらう",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ケーキ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "シャツ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "チーズ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "テーブル",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "パーティー",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "プール",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "予報",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "二人",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "人気",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "今年",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "元気",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "円",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "冬",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "反対",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "受付",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "喫茶",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kata": "土産",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kata": "大丈夫",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大切",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大変",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "姉",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "安い",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "寒い",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "帽子",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "年",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "庭",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "急ぐ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "悪い",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "戻る",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "手伝う",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "散歩",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "明るい",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "曜日",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "月曜",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kata": "有名",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "木",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "椅子",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "楽しむ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "欄",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kata": "正しい",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "番号",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "白い",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "知らせ",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "種類",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "色",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "落ちる",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "走る",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "近い",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "返す",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "野菜",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "銀行",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "集める",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "音楽",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あお",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あじ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あたま",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いくら",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いしゃ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うつ",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "うつくしい",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おく",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おと",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おとす",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かいとう",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "かざる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "がんばる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きっと",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きょうみ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きん",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "くすり",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けど",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "げん",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "こちら",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こむ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こわす",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ごはん",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さら",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しい",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しかる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しゅ",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "すっかり",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すてる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "せまい",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "せわ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぜひ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "そっち",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "たぶん",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "だめ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ちか",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ていねい",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "とまる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "どうぞ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "なおる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ねつ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "のこる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "のぼる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ひっこす",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ほし",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ほとんど",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ほめる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "みどり",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やくそく",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やさしい",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やっと",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ゆっくり",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ようふく",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "より",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "よろこぶ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "りんご",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "れいぞう",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "わかい",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "アイデア",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "インターネット",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "カレー",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "クラブ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "グループ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "コンサート",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "サッカー",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ジジ",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ジュース",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ジョギング",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "チェック",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "テレビ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "一下",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一介",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "不能",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "世界",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "両親",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "並べる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "中学",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "事務",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "享受",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "会",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "体系",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "体育",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "作者",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "使用",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "先月",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "入学",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "内容",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "加速",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "十分",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "卒業",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "原文",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "受ける",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "句意",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "同時",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "周り",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "回",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "基本",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "声",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "変わる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大家",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "失礼",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "娘",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "字",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "客",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "専門",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "工事",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "工作",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "帰り",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "広い",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "店員",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "思い出す",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "恥ずかしい",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "意志",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "意思",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "所以",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "料金",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "日番",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "昼休み",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "時候",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "時計",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "最初",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "月",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "朋友",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "残念",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "殺意",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "汚れる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "決まる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "泊まる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "泳ぐ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "洗う",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "漢字",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "片付ける",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "現在",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "生",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "生活",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "生産",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "用意",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "用法",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "直す",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "短い",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "研究",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "祭り",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "移項",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "練習",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "習う",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "考察",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "能力",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "自己",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "自由",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "表示",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "袋",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "見える",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "解析",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "解答",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "赤",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "足りる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "通う",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "運ぶ",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "郵便",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "都合",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "間",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "間に合う",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "降りる",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "雑誌",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "需要",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kata": "食べ物",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "食堂",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "飲み物",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "高校",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "魚",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あいさつ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あさって",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あっ",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "いかが",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いちご",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いでる",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "うるさい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おくる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おこる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おす",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おなか",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かぎ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かぞえる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かむ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かよう",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "からだ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かん",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かんたん",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きたない",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きっ",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "きびしい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "くだく",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "くだす",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "けいさつ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けが",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こしょう",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こむ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ごち",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "さい",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "さいふ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さき",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さて",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さわぐ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さわる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しかた",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しま",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しまる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しゅうかん",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しょ",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しんせつ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "じこ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すずしい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "せんたく",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "そこ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "そだてる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たい",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ただ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ちこく",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つめたい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "とおれる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "なくす",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "なくなる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "におい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "にがい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ねえ",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "はう",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "はじ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "はる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "はれる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "びっくり",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぽう",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "めでたい",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "もしもし",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "もっと",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ようし",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "れい",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "わる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "アイ",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "アイス",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "イエ",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "エアコン",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "カメラ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "カラオケ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "カード",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ギター",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "クリーム",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "コップ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "コンビニ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "サラダ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "サービス",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "スポーツ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "タクシー",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "テキスト",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "テスト",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "テニス",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "パス",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "パン",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ビデオ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ビル",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "マンガ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "マーク",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ラジオ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "レジ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "一定",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一段",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一般",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "上人",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "下列",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "不断",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "両方",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "久しい",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "事情",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "今週",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "他人",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "以内",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "会話",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "兄",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "入口",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "全日",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "全面",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "公人",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "初め",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "利用",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "前者",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "動く",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "半年",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "去年",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "受験",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "句型",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "右側",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "各地",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "否定",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "和人",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "地方",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "塗る",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "増える",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "変化",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "外的",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "多少",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大きな",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大人",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "女性",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "安心",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "完成",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "封筒",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "将来",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "少ない",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "工場",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "希望",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "建てる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "式",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "引っ越し",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "必須",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "提示",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "教学",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "教育",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "方法",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "日和",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "最後",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "有人",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "服",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "本屋",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "楽しみ",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "機",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "歌",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "母",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "毎朝",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "水曜",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "決定",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "消す",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "火曜",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "点",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "熱心",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "父母",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "犬",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "理由",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "生生",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "秋",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "答案",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "箱",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "紙",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "細い",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "絵",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "続ける",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "美術",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "自転",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "茶",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "菓子",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "行",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "行李",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "要求",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "見せる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "見つける",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "試合",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "貸す",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "費用",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "起きる",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "辺り",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "近所",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "造次",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kata": "運転",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "間違える",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "電気",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "静か",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "非常",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "駅前",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あつい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あぶない",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ある",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あんぜん",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いたい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いたす",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "いっぱい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いもうと",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "いらっしゃる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うし",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うまい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "えだ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おどろく",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かえす",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かえる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かお",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かぐ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かし",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かず",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かたい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かみ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "がた",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "きかい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きけん",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きっぷ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きょうだい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きょく",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きらい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きん",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ぎじゅつ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けいたい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こうじ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こまかい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こめ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こんな",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ごみ箱",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さす",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さす",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しめる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しゃし",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しょうたい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しょく",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "すい",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "すごい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "せいねん",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "そば",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "そんな",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たおれる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たこ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ただ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たつ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たばこ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たる",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ちょうど",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "つとめる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "てつ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "とじる",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "とちゅう",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "なお",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "なし",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "なぜ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "にあう",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "にぎやか",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "にこにこ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "にゅういん",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "にんじん",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぬすむ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぬれる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ねこ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ねぼう",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ねむい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぱい",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ひろ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ぴっ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ふく",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ふちょう",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ふとい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ふん",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "へん",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "まいばん",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "むかう",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "むかえる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "めずらしい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "もや",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "やく",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やむ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "やや",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ようじ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "よろしい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "よわい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "りゅう",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ろうか",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "エレベーター",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ジャム",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "スイッチ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "スタート",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "スーツケース",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "チョコレート",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "トマト",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ニュース",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ネクタイ",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ノート",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ペット",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ホーム",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ポスター",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "メニュー",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ルール",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "レポート",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "レンジ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ロボット",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "一天",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一方",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一点",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "丈夫",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "上着",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "不用",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "不要",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "交流",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "以下",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "休息",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "会場",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "住所",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "何時ごろ",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "作用",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "信号",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "停止",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "傘",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "入り",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "公",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "公司",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "具体",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "冬休み",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "前文",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "加",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "動物",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "包む",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "原因",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "参加",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "取り",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "取れる",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "台所",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "号",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "同週",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "告知",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "営業",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "回国",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "国家",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "地図",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "場",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "壊れる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "売る",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "夕方",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "天天",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "子",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "存在",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "学外",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "完全",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "客人",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "宿題",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "寝る",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "寺",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "局",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "左右",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "市",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "常用",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "店里",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "座る",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "引出",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "形",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "形式",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "快速",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "思い出",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "慣れる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "手伝い",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "打破",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "放送",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "数量",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "整理",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "方便",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "旅館",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "日間",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "昼ご飯",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "晴れる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "暖かい",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "暗い",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "曲がる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "最も",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "朝ご飯",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "果物",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "歌手",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "毎年",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "毎週",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "気味",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "水",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "泣く",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "温泉",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "点心",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "特別",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "瓶",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "甘い",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "生まれる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "生日",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "用事",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "疲れる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "礼物",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "神社",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "科学",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "空港",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "符合",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "絵本",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "船",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "花見",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "裏",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "要用",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "見つかる",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "見舞い",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "計画",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "誠",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "課長",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "起床",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "踏む",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "辞典",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "辞書",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "通知",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "週末",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "道具",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "違う",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "那辺",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "部長",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "酒店",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "野球",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "関係",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kata": "院子",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "需用",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "音大",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "頂く",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "飛行",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kata": "あさひ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "あっち",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "あなた",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あめ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あれ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "あん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "あんな",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "いし",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "いっしょう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ういん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "うけつける",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "うそ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うで",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "うーん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "えい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "えさ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "えび",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "えらい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おおぜい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おそわる",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "おとなしい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "おもちゃ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "おわ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "かぶる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かべ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "からい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "かんじ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "がら",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "がん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "きいん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "きっす",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "きゅう",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "きよい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "きら",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ぎゅう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "くう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "くも",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "くらべる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "くり",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ぐち",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "けっこう",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けんか",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けんばん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "けんぶつ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "けんめい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "げっ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "こうき",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "こく",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "こころ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こんとう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "こんにちは",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こんばんは",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "こんや",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ごい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ごう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ごう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "さいきん",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さく",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さく",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さとう",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "さようなら",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ざあざあ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しお",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "しける",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しだ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しっ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しなもの",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しぬ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しゃべり",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "しん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "じん",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すう",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すし",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "すべる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "せき",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たす",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たずねる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たち",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たまご",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "たん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "だん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "だん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ちゅ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ちゅうする",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "つかまえる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "てあらい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "とどける",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "なげる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "にく",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "にこ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "にゅう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ぬるい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ねむれる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "はく",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ばい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぱん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ひえる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ひどい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ひる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ふかい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ふとる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ふむ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぶん",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ぷん",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "へえ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "へん",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "べつ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ほぼ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "みたい",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "みまう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "もし",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "もと",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "もり",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "もる",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "やくする",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "やし",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ゆうべ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ゆび",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ようぼう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "よこ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "よぼう",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "らち",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "りょうし",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "るす",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "わかす",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "わる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "われる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "アウ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "アナウンサー",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "アニメ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "アパート",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "アリ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "エプロン",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "オープン",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "カップ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ガラス",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "クッキー",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "グッ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "グルー",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ゲーム",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "コート",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ジグ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "スキー",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "セーター",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ソー",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ソース",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "タオル",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ダンス",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "チャンス",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "デート",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "トイレ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "トラ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ドア",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ナス",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ネックレス",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ハンバーグ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "バイオリン",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "バイト",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "バスケットボール",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "バナナ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ビザ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ビー",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ピアノ",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ピザ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ベッド",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ペク",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "ボール",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "マフラー",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "マンション",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "メートル",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "リク",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "レイ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "レシート",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "ロン",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一和",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一家",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "一長",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "上来",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "下手",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "不会",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "不可",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "不同",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "不知",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "中途",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "丸い",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "乗り換える",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "事物",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "交番",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "交通",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "人出",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "人日",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "人間",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "今晩",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "今月",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "以前",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "伸す",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "似る",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "体形",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "何人",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "作り",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "使役",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "供",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "係り",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "値段",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "光学",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "入国",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "公司",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "公需",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "共",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "具合",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "具有",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "典礼",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "出口",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "出色",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "別人",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "前人",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "前面",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "加糖",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "北",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "半分",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "単科",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "友",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "収拾",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "受理",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "可能",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "台",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "各欄",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "同",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "同対",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "名医",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "名字",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "和",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "和解",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "和食",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "商量",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "因果",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "国内",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "国際",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "在日",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "地上",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "声音",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "売り場",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "変成",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "夏",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "夜",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "大好き",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "天上",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "天下",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "夫",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "失敗",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "女の子",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "好好",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "始め",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "季節",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "学",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "安静",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "完了",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "家人",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "家具",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "寂しい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "対象",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "小さな",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "履く",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "川",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "工程",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "市民",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "席",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "帰国",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "平時",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "幹線",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "廊",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "弁当",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "弾く",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "形容",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "心的",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "忘れ物",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "情況",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "愉快",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "成功",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "我",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "我家",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "手",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "打電",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "拉る",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "接待",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "推測",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "提醒",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "文中",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "文化",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "斉う",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "施工",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "日中",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "日時",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "日程",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "日記",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "明く",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "春",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "晩御飯",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "暑い",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "暖める",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "曇り",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "最高",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "本名",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "本有",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "材料",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "村",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "来年",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "東下",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "果汁",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "業",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "正文",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "歴史",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "比較",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "決心",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "注ぐ",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "温暖",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "湖",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "点的",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "無理",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "物的",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "特に",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "球",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "理",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "理解",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "用",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "由",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "申年",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "男の子",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "男性",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "病気",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "白色",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "目的",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "相称",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "着る",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "知人",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "社員",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "票",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "空気",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "窟",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "第",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "箸",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "糸",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "終わり",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "続く",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "緒",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "缶",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "罰",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "聞こえる",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "聞知",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "自動",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "自選",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "色好い",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "色的",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "花屋",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "英系",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "英語",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "茶事",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "虫",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "街",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "衣",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "親",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "計る",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "議",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "貞",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "買い",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "足",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "身体",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "送附",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "逆接",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "通常",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "速る",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "週",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "進む",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "遠慮",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "都会",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "重点",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "重要",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "開題",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "限定",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "階段",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "難しい",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "電子",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "面的",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "顔色",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "風",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "馬",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "駅員",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "高思",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "鶏肉",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kata": "黄色",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kata": "黒色",
+   "paket": 2,
+   "sudah_ada": false
+  }
+ ],
+ "kanji": [
+  {
+   "kanji": "一",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "上",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "下",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "中",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "予",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "人",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "今",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "以",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "休",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "会",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "何",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "作",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "先",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "入",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "出",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "初",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "前",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "動",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "午",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "友",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "名",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "味",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "問",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "国",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "場",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "外",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "大",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "天",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "好",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "始",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "子",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "学",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "家",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "小",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "帰",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "後",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "思",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "意",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "所",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "持",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "教",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "文",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "料",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "新",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "日",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "早",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "時",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "曜",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "書",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "月",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "本",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "来",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "業",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "楽",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "気",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "生",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "知",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "社",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "私",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "章",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "答",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "緒",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "考",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "聞",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "自",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "行",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "見",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "言",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "話",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "語",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "読",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "議",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "質",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "赤",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "車",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "近",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "週",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "金",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "開",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "間",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "電",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "願",
+   "paket": 11,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "食",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "験",
+   "paket": 11,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "事",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "使",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "便",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "全",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "内",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "分",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "受",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "右",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "合",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "同",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "土",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "室",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "少",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "店",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "授",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "旅",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "明",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "最",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "朝",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "木",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "案",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "歩",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "決",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "理",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "画",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "番",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "空",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "色",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "花",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "解",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "試",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "識",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "買",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "運",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "道",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "達",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "選",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "部",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "降",
+   "paket": 10,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "題",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "飲",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "駅",
+   "paket": 10,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "両",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "交",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "公",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "利",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "半",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "古",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "和",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "図",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "年",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "度",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "引",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "当",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "必",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "払",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "方",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "映",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "昼",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "校",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "次",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "毎",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "物",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "留",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "白",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "着",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "約",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "終",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "要",
+   "paket": 9,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "計",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "送",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "長",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "集",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "雨",
+   "paket": 9,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "介",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "仕",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "伝",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "住",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "体",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "側",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "働",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "写",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "取",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "号",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "員",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "変",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "多",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "女",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "字",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "安",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "山",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "工",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "左",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "待",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "心",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "忘",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "忙",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "手",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "机",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "正",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "水",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "法",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "注",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "父",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "用",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "発",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "真",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "習",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "聴",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "調",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "資",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "輩",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "遅",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "音",
+   "paket": 8,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "頼",
+   "paket": 8,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "乗",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "付",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "備",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "僕",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "具",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "切",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "力",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "勉",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "反",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "口",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "回",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "困",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "園",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "地",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "夏",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "失",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "定",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "寒",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "屋",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "強",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "急",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "昨",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "更",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "準",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "産",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "男",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "病",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "相",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "示",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "礼",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "科",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "紹",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "置",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "美",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "能",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "茶",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "荷",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "親",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "転",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "通",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "速",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "連",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "遠",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "配",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "院",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "青",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "面",
+   "paket": 7,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "黒",
+   "paket": 7,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "不",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "他",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "元",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "円",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "冬",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "加",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "台",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "喫",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "報",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "夫",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "察",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "対",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "届",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "建",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "形",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "性",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "掃",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "散",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "族",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "景",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "晴",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "欄",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "止",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "残",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "段",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "活",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "渡",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "温",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "火",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "然",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "片",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "特",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "由",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "目",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "移",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "経",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "絵",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "者",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "育",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "表",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "覚",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "説",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "越",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "足",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "軽",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "返",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "違",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "野",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "閉",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "除",
+   "paket": 6,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "風",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "飯",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "高",
+   "paket": 6,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "丈",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "世",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "並",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "二",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "享",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "供",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "候",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "務",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "化",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "卒",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "原",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "句",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "可",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "司",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "各",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "周",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "因",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "在",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "基",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "堂",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "声",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "姉",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "完",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "客",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "容",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "己",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "常",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "庭",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "式",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "弟",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "志",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "念",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "息",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "悪",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "情",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "戻",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "打",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "押",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "提",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "数",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "有",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "朋",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "析",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "果",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "歌",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "殺",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "母",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "汚",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "海",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "漢",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "点",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "熱",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "現",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "町",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "界",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "的",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "研",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "神",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "祭",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "究",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "箱",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "系",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "紙",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "練",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "菜",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "落",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "葉",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "術",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "記",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "走",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "起",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "辺",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "造",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "遊",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "都",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "重",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "銀",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "需",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "静",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "項",
+   "paket": 5,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "魚",
+   "paket": 5,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "主",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "借",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "停",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "光",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "典",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "列",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "包",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "医",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "十",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "去",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "参",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "否",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "告",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "型",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "増",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "夕",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "娘",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "婚",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "宿",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "寝",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "差",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "市",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "希",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "張",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "快",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "慣",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "成",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "我",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "拾",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "指",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "探",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "接",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "放",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "断",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "晩",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "服",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "望",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "李",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "束",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "東",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "椅",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "機",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "求",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "治",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "泊",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "泳",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "洗",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "消",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "涼",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "港",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "犬",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "球",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "直",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "秋",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "符",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "細",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "結",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "絡",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "肉",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "般",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "菓",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "薬",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "袋",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "誕",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "誰",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "課",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "談",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "費",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "辞",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "込",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "邪",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "量",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "門",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "隣",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "須",
+   "paket": 4,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "顔",
+   "paket": 4,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "久",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "似",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "位",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "例",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "係",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "信",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "傘",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "兄",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "冷",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "勤",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "北",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "単",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "収",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "品",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "営",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "塗",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "売",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "夜",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "太",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "存",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "封",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "専",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "将",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "導",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "局",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "帽",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "平",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "床",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "廊",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "弁",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "往",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "得",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "恥",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "才",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "捨",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "掛",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "推",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "撮",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "改",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "攻",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "整",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "易",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "星",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "是",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "暖",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "暗",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "曲",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "末",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "格",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "比",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "民",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "泉",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "泣",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "洋",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "流",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "満",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "無",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "牛",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "玉",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "疲",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "短",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "破",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "程",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "種",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "窓",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "筒",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "糖",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "続",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "臣",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "舞",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "良",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "英",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "衣",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "誌",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "誘",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "誠",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "象",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "貸",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "趣",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "踏",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "身",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "較",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "途",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "那",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "郵",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "酒",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "里",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "附",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "雑",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "難",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "非",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "頑",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "類",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "飛",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "館",
+   "paket": 3,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "麗",
+   "paket": 3,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "丸",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "乱",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "乳",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "了",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "件",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "促",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "値",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "党",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "再",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "処",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "別",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "刻",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "勢",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "区",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "南",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "危",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "史",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "吉",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "向",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "呼",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "商",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "喜",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "四",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "固",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "壊",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "如",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "妹",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "妻",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "嬉",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "季",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "守",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "実",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "寂",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "富",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "寺",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "寿",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "川",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "州",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "席",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "幹",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "広",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "座",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "弱",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "弾",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "役",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "徒",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "徴",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "怪",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "想",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "愉",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "愛",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "慮",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "拉",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "拓",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "拶",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "挨",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "換",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "敗",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "斉",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "施",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "既",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "春",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "暑",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "曇",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "期",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "札",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "材",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "村",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "条",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "板",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "楼",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "欧",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "款",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "此",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "毛",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "汁",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "況",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "清",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "測",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "湖",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "演",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "狭",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "王",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "瓶",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "甘",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "申",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "略",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "登",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "皮",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "皿",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "眠",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "票",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "称",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "窟",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "立",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "笑",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "第",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "筆",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "策",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "節",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "精",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "綺",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "線",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "繕",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "罰",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "興",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "舌",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "船",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "若",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "蔵",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "虫",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "街",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "衝",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "裏",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "補",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "角",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "警",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "貞",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "貼",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "贈",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "路",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "逆",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "進",
+   "paket": 2,
+   "sudah_ada": true
+  },
+  {
+   "kanji": "還",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "醒",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "関",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "限",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "階",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "随",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "際",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "雪",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "雲",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "靴",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "頂",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "頃",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "順",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "馬",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "驚",
+   "paket": 2,
+   "sudah_ada": false
+  },
+  {
+   "kanji": "鶏",
+   "paket": 2,
+   "sudah_ada": false
+  }
+ ],
+ "bunpou": [
+  {
+   "pola": "kata kerja[て]",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "kata kerja[て]・kata benda[で] + tindakan kedua",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "〜よう・〜おう",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "お〜する",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "こと",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "さ",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "そう",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "そんな・こんな・あんな・どんな",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "たら",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "ていた",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てくれる",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てしまう・ちゃう",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てみる",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ても",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "でも",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "と",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "とき",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "ところ",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "と～と、どちらが",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "ながら",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "など",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "に (Frequency)",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "ば",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "まず",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "まで",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "～にする・～くする",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "～ら",
+   "paket": 11,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "かた",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "し～し",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "ずっと ①",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "それで",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てある",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ていく",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てくる",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てもらう",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "なくて",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "なら",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "のに",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "までに",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ようだ",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ように",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ように・ような",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "より",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "んだけど・んですが",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "各[かく]",
+   "paket": 10,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "あとで",
+   "paket": 9,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "かい",
+   "paket": 9,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "そうだ（伝聞[でんぶん]）",
+   "paket": 9,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "だいたい",
+   "paket": 9,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ておく",
+   "paket": 9,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ないと",
+   "paket": 9,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ま(っ)",
+   "paket": 9,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "〜ことにする",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "かどうか",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ことができる",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "そうに/そうな",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ため（に）",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "ないで",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "また",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "みたい",
+   "paket": 8,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "〜ことになる",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "あまり～ない",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "がする",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ございます",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "たとえば",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "だんだん",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "なさい",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "以上[いじょう] ①",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "～代[だい]",
+   "paket": 7,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "〜まま",
+   "paket": 6,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "お～ください",
+   "paket": 6,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "それに",
+   "paket": 6,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "なくてもいい",
+   "paket": 6,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "おわる",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "がほしい",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ごろ",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "たところ",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てあげる",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "にくい",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ほとんど",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "もし",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "やすい",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "見[み]える",
+   "paket": 5,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "いがい",
+   "paket": 4,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "かもしれない",
+   "paket": 4,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "しか～ない",
+   "paket": 4,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てくれない・てもらえない",
+   "paket": 4,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "いか",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "いたす",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "いらっしゃる",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ぜんぜん",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "だが",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": true
+  },
+  {
+   "pola": "でできる・からできる",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "といい",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "なおす",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ほかに(も)・ほか(に)は",
+   "paket": 3,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "〜ようと思[おも]う・〜おうと思[おも]う",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "かする",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "がひつよう",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "たらどう",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ているところ",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てすみません",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "てほしい",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "はじめる",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "ようになる",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "聞[き]こえる",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": false
+  },
+  {
+   "pola": "風[ふう]",
+   "paket": 2,
+   "sudah_ada": true,
+   "rawan": true
+  }
+ ],
+ "bunpou_tak_otomatis": [
+  "Number + も",
+  "Potential",
+  "Passive",
+  "Causative",
+  "Causative-Passive",
+  "Transitive・Intransitive kata kerja",
+  "なん + counter + か",
+  "Angka / Jumlah + は",
+  "Number + しか〜ない",
+  "Question-phrase + か",
+  "kata kerja[て] + tindakan kedua",
+  "kata kerja[ないで]"
+ ],
+ "bunpou_di_bawah_ambang": [
+  "なくてはいけない",
+  "なくてはならない",
+  "とおもう",
+  "みたいに・みたいな",
+  "だけで",
+  "がる",
+  "かな",
+  "たがる",
+  "とか～とか",
+  "ばあいは",
+  "ていただけませんか",
+  "ひつようがある",
+  "てよかった",
+  "そんなに",
+  "といってもいい",
+  "はずだ",
+  "らしい ①",
+  "ときいた",
+  "ようにする",
+  "ているあいだに",
+  "はずがない",
+  "ばよかった",
+  "たばかり",
+  "にみえる",
+  "にきがつく",
+  "なければいけない",
+  "じゃないか",
+  "だす",
+  "とみえる",
+  "つづける",
+  "よていだ",
+  "のなかで",
+  "といわれている",
+  "ということ",
+  "それでも",
+  "でございます",
+  "お～になる",
+  "どんどん",
+  "そういう",
+  "～のだろうか",
+  "とうとう",
+  "てくれてありがとう",
+  "のように・のような",
+  "～ない～はない",
+  "ように～てほしい",
+  "だけでなく",
+  "すこしも～ない",
+  "なるべく",
+  "ようにいう",
+  "〜でも 〜でも",
+  "ごとに",
+  "～は～の一[ひと]つだ",
+  "とかんがえられている",
+  "がみられる",
+  "まい～のように",
+  "らしい ②",
+  "ようにいのる",
+  "すくなくない",
+  "とされている"
+ ]
+}

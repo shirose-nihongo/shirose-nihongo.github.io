@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261213t"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261225a"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -847,6 +847,19 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
   .materi-item .reading{font-size:22px;}
   .materi-item .meaning{font-size:22px;}
 }
+.bp-grup{min-width:0;}
+.bp-grup[open]{grid-column:1/-1;}
+.bp-grup > summary{display:block; list-style:none; height:100%; box-sizing:border-box;}
+.bp-grup > summary::-webkit-details-marker{display:none;}
+.bp-grup[open] > summary{height:auto; margin-bottom:10px; border-color:var(--pink);}
+.bp-judul{font-family:var(--font-jp); font-size:20px; font-weight:800; color:var(--pink-light); line-height:1.35; margin-top:22px;}
+.bp-pola{font-family:var(--font-jp); font-size:16px; margin-top:8px;}
+.bp-ringkas{font-size:14px; color:var(--gray); margin-top:8px; line-height:1.5;}
+.bp-buka{font-size:13px; color:var(--gray-dim); margin-top:10px;}
+.bp-buka::before{content:"▸ ";} .bp-grup[open] .bp-buka::before{content:"▾ ";}
+.bp-beda{font-size:15px; margin-top:10px; line-height:1.5;}
+.bp-ex{font-family:var(--font-jp); font-size:16px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); line-height:1.9;}
+.bp-ex small{display:block; font-family:var(--font-sans); font-size:13px; color:var(--gray); line-height:1.5;}
 .no-pill{
   display:inline-block; padding:7px 18px; border-radius:999px;
   background:rgba(239,106,154,.14); color:var(--pink-light);
@@ -1556,7 +1569,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/dunia.css?v=20261223c"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
-<link rel="stylesheet" href="./css/jft.css?v=20261214b"/>
+<link rel="stylesheet" href="./css/jft.css?v=20261224a"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261218a"/>
 <link rel="stylesheet" href="./css/logo.css?v=20261122c"/>
 <link rel="stylesheet" href="./css/themes.css?v=20261213d"/>
@@ -1684,10 +1697,11 @@ window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
 import { allShopItems } from "./js/shop-seed.js?v=20261205b";
+import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261226a";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261213t";
+import * as FB from "./js/firebase-sync.js?v=20261225a";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -1711,11 +1725,11 @@ window.bukaHafalan = window.bukaPelajaran;
  * Versi ?v= sama dengan import lama supaya instance modul tidak dobel. */
 const _LAZY = {
   kana: { names: ["kana-baca","kana-aturan","kana","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres"],
-    load: () => import("./js/kana-center.js?v=20261128b").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
+    load: () => import("./js/kana-center.js?v=20261226a").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261215b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261223c").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261226a").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1725,7 +1739,7 @@ const _LAZY = {
   dunia: { names: ["dunia"],
     load: () => import("./js/dunia.js?v=20261223c").then(m => m.DUNIA_ROUTES) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=20261219b").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20261226a").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
     load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
@@ -1737,11 +1751,11 @@ const _LAZY = {
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
     load: () => import("./js/mensetsu.js?v=20261214c").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
-    load: () => import("./js/jft.js?v=20261223c").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
+    load: () => import("./js/jft.js?v=20261225k").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20261218f").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20261226a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20261212i").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -2132,15 +2146,15 @@ window.submitAuth = () => submitAuthPage();
 function friendlyAuthError(e){
   const code = e && e.code ? e.code : "";
   if (code === "auth/invalid-credential" || code === "auth/wrong-password")
-    return "Username atau password salah. Coba lagi.";
+    return "Email/username atau password salah. Coba lagi.";
   if (code === "auth/user-not-found")
     return "Akun belum terdaftar. Silakan buat akun baru.";
   if (code === "auth/email-already-in-use")
-    return "Username sudah dipakai. Silakan masuk, atau pilih username lain.";
+    return "Email sudah terdaftar. Silakan masuk, atau pakai Lupa password.";
   if (code === "auth/weak-password")
     return "Password terlalu pendek. Minimal 6 karakter.";
   if (code === "auth/invalid-email")
-    return "Username tidak valid (pakai huruf/angka, tanpa spasi).";
+    return "Email atau username tidak valid.";
   if (code === "auth/network-request-failed")
     return "Gagal konek ke server. Cek koneksi internet kamu.";
   if (code === "auth/too-many-requests")
@@ -2193,7 +2207,7 @@ function renderLogin(){
         <h2>Akun demo 1 hari</h2>
         <p class="sub">Semua materi terbuka penuh selama 1 hari, tanpa batas. Setelah itu akun terkunci sampai kamu berlangganan.</p>
         <div class="form-group"><label>Nama</label><input type="text" id="demo-nama" placeholder="Nama kamu" maxlength="30" autocomplete="name"/></div>
-        <div class="form-group"><label>Username (tanpa spasi)</label><input type="text" id="demo-email" placeholder="contoh: budi123" autocapitalize="none" autocomplete="username"/></div>
+        <div class="form-group"><label for="demo-email">Email asli</label><input type="email" id="demo-email" placeholder="contoh: budi@gmail.com" autocapitalize="none" autocomplete="email"/></div>
         <div class="form-group"><label>Password</label><input type="password" id="demo-pwd" placeholder="Minimal 6 karakter" autocomplete="new-password" onkeydown="if(event.key==='Enter') demoEmailNow()"/></div>
         <button class="btn" id="demo-btn" onclick="demoEmailNow()">Buat Akun Demo</button>
         <div id="demo-info" class="auth-err" style="margin-top:8px"></div>
@@ -2216,9 +2230,9 @@ function renderLogin(){
               <path class="r-line" d="M13 20c1 5 5 9 11 9" opacity=".7"/>
             </svg><span class="logo-text"><span class="logo-jp">シロセ</span><span class="logo-en">NIHONGO</span></span></span></div>
         <h2 id="auth-page-title">${isBuat ? "Buat akun" : isDaftar ? "Buat akun baru" : akMode === "aktifkan" ? "Membership berakhir" : "Masuk ke akunmu"}</h2>
-        <p class="sub" id="auth-page-sub">${isBuat ? "Buat akun dengan username dan password. Awalnya semua materi terkunci: setelah masuk kamu bisa mulai demo 1 hari (sekali) atau berlangganan." : isDaftar
-          ? "Pakai username dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
-          : akMode === "aktifkan" ? "Masukkan username &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
+        <p class="sub" id="auth-page-sub">${isBuat ? "Buat akun dengan email asli dan password. Awalnya semua materi terkunci: setelah masuk kamu bisa mulai demo 1 hari (sekali) atau berlangganan." : isDaftar
+          ? "Pakai email asli dan password pilihanmu. Kode unik didapat dari admin saat membeli membership."
+          : akMode === "aktifkan" ? "Masukkan email/username &amp; password akunmu yang lama + kode membership baru. Progres belajarmu tetap."
           : "Masuk dengan akunmu. Progres tersimpan & tersinkron di semua perangkat."}</p>
 
         <div class="form-group" id="auth-page-nama-grp" style="display:${isDaftar ? "block" : "none"};">
@@ -2226,8 +2240,8 @@ function renderLogin(){
           <input type="text" id="auth-page-nama" placeholder="Nama kamu" autocomplete="name"/>
         </div>
         <div class="form-group">
-          <label>Username</label>
-          <input type="text" id="auth-page-email" placeholder="username kamu" autocapitalize="none" autocomplete="username"/>
+          <label for="auth-page-email">${(isBuat || isDaftar) ? "Email asli" : "Email atau username lama"}</label>
+          <input type="${(isBuat || isDaftar) ? "email" : "text"}" id="auth-page-email" placeholder="contoh: budi@gmail.com" autocapitalize="none" autocomplete="username"/>
         </div>
         <div class="form-group">
           <label>Password</label>
@@ -2304,10 +2318,11 @@ window.demoGoogleNow = async () => {
 window.demoEmailNow = async () => {
   const info = document.getElementById("demo-info"), btn = document.getElementById("demo-btn");
   if (info) info.textContent = "";
-  let email = (document.getElementById("demo-email")?.value || "").trim().toLowerCase(); if (email && email.indexOf("@") < 0) email = email.replace(/[^a-z0-9._-]/g, "") + "@shirose.com"; const password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
-  if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi username dan password."; } return; }
+  const email = (document.getElementById("demo-email")?.value || "").trim().toLowerCase(); const password = document.getElementById("demo-pwd")?.value || "", nama = (document.getElementById("demo-nama")?.value || "").trim();
+  if (!email || !password) { if (info) { info.style.color = "var(--red)"; info.textContent = "Isi email dan password."; } return; }
+  if (!_emailBaruOk(email)) { if (info) { info.style.color = "var(--red)"; info.textContent = "Pakai email asli, contoh: budi@gmail.com."; } return; }
   if (btn) { btn.disabled = true; btn.textContent = "Membuat akun demo…"; }
-  _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _pastikanKeluarLogin(); }
+  _pastikanKeluarLogin(); try { await FB.demoEmail({ email, password, nama }); toast("Akun demo 1 hari aktif 🎉"); _verifikasiEmail(); _pastikanKeluarLogin(); }
   catch (e) {
     console.error("Demo error:", e); try { FB.catatDiag && FB.catatDiag("gagal demo: " + (e.code || "") + " " + String(e.message || e).slice(0, 90)); } catch (_) {}
     if (info) { info.style.color = "var(--red)"; info.textContent = e.code && String(e.code).startsWith("demo-") ? e.message : friendlyAuthError(e); }
@@ -2334,11 +2349,22 @@ window.googleLoginNow = async () => {
   }
 };
 
-// Kirim email reset password — dipakai user yang lupa password atau
-// mau ubah password akun yang tidak bisa login.
+const _emailBaruOk = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && !e.endsWith("@shirose.com");
+const _verifikasiEmail = () => FB.kirimVerifikasi()
+  .then(terkirim => { if (terkirim) toast("Cek email (juga folder Spam) lalu klik link verifikasinya 📧"); })
+  .catch(e => console.warn("verifikasi email:", e));
+
+// Lupa password: akun email asli dikirimi link reset; akun username lama tetap lewat admin.
 window.kirimResetPassword = async () => {
   const err = document.getElementById("auth-page-err");
-  if (err) { err.style.color = ""; err.innerHTML = `<div style="padding:10px;border:1px solid var(--pink);border-radius:8px;text-align:left;font-size:13px">🔑 <b>Lupa password?</b> Hubungi admin Shirose (WhatsApp) dan sebutkan <b>username</b> kamu. Admin akan mengatur ulang password-nya, progres belajarmu tetap aman.</div>`; }
+  const email = (document.getElementById("auth-page-email")?.value || "").trim().toLowerCase();
+  if (!err) return;
+  err.style.color = "";
+  if (!_emailBaruOk(email)) { err.textContent = "Isi email kamu di kolom atas, lalu tekan Lupa password. Akun username lama: hubungi admin Shirose (WhatsApp)."; return; }
+  try {
+    await FB.resetPassword(email);
+    err.textContent = "Kalau email itu terdaftar, link ganti password sudah dikirim. Cek juga folder Spam.";
+  } catch (e) { err.style.color = "var(--red)"; err.textContent = friendlyAuthError(e); }
 };
 
 // Login dulu lalu hapus akun — dipakai user yang orphan (ada di Auth
@@ -2394,7 +2420,11 @@ window.submitAuthPage = async () => {
   const err = document.getElementById("auth-page-err");
   if (err) err.innerHTML = "";
   if (!email || !pwd){
-    if (err) err.textContent = "Username dan password wajib diisi.";
+    if (err) err.textContent = "Email dan password wajib diisi.";
+    return;
+  }
+  if ((state.akMode === "buat" || state.akMode === "daftar") && !_emailBaruOk(email)){
+    if (err) err.textContent = "Pakai email asli, contoh: budi@gmail.com.";
     return;
   }
   if (pwd.length < 6){
@@ -2421,6 +2451,7 @@ window.submitAuthPage = async () => {
       await FB.login(email, pwd);
       toast("Selamat datang! 👋");
     }
+    _verifikasiEmail();
     _pastikanKeluarLogin();
     // onAuth listener yang memindahkan ke home (kalau akun terdaftar & aktif)
     // atau kembali ke halaman login dengan pesan (kalau akun ditolak).
@@ -2584,8 +2615,10 @@ async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
     const _kt = tipe === "kanji" && ["n5", "n4", "n3", "n2", "n1"].includes(lvl);   // N5-N1: tiap kata kanji = 1 item (data/kanji-kata-<lv>.json)
-    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : _kt ? "?v=20261218f" : ""}`);
-    const d = await r.json();
+    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20261226a"}`);
+    let d = await r.json();
+    // Entri yang pindah/digabung ke level lain tetap ada di berkas (posisi = progres), hanya tidak ditampilkan.
+    if (d.some(it => it.pindah || it.dari)) { d.forEach((it, i) => { it._i = i; it.no ??= i + 1; }); d = d.filter(it => !it.pindah); }
     if (tipe === "kosakata") {
       // Kata sifat bertanda "KS" saja (data lama) → pisah い / な supaya filter kelas kata tetap terisi.
       d.forEach(it => { if (Array.isArray(it.pos)) it.pos = it.pos.map(p => p !== "KS" ? p : (/[（(]な[）)]|な$/.test(String(it.kata || "")) || !/い$/.test(String(it.kana || "").replace(/[（(][^）)]*[）)]/g, "")) ? "KSな" : "KSい")); });
@@ -2713,7 +2746,7 @@ window.backFromDetail = async (fromPop) => {
   for (let i = 0; i < 40; i++){
     await new Promise(r => setTimeout(r, 60));
     const el = document.querySelector(`.materi-item[onclick="showMateri('${d.tipe}', ${d.idx})"]`);
-    if (el){ el.scrollIntoView({ block: "center" }); el.classList.add("just-viewed"); setTimeout(() => el.classList.remove("just-viewed"), 1500); return true; }
+    if (el){ const gr = el.closest("details"); if (gr) gr.open = true; el.scrollIntoView({ block: "center" }); el.classList.add("just-viewed"); setTimeout(() => el.classList.remove("just-viewed"), 1500); return true; }
   }
   window.scrollTo(0, d.scroll || 0);
   return true;
@@ -3669,7 +3702,7 @@ window.ktFuriToggle = () => {
 document.body.classList.toggle("kt-furi-off", !_ktOn());
 
 /* Satu kartu di daftar materi (kosakata/kanji/bunpou). Dipakai #kosakata/#kanji/#bunpou dan Silabus Harian. */
-function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null){
+function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null, tambahan = ""){
   const klik = lock ? "DEMO.lockToast()" : `showMateri('${tipe}', ${idx}${vno ? ", " + vno : ""})`;
   if (tipe === "kosakata") {
     const _v = _vfPick(it);
@@ -3699,8 +3732,36 @@ function _materiItemHtml(tipe, it, idx, no, attr = "", lock = false, vno = null)
   return `<div class="materi-item${lock ? " demo-lock" : ""}" ${attr} onclick="${klik}">
         <span class="no-badge">${no}</span>
         <div class="kanji" style="font-size:22px;">${_ruby(pola)}</div>
-        <div class="meaning">${arti.slice(0, 120)}${arti.length > 120 ? "…" : ""}</div>
+        <div class="meaning">${arti.slice(0, 120)}${arti.length > 120 ? "…" : ""}</div>${tambahan}
       </div>`;
+}
+/* Pengelompokan bunpou (data/bunpou-grup-<lv>.json): hanya lapisan tampilan, indeks asli tetap. null = pakai daftar lama. */
+const _bpGrupCache = {};
+async function _bpGrup(lvl, data){
+  if (_bpGrupCache[lvl]) return _bpGrupCache[lvl];
+  try {
+    const g = await (await fetch(`./data/bunpou-grup-${lvl}.json`)).json();
+    const idx = g.flatMap(x => x.anggota.map(a => a.i));
+    // a.i = posisi di berkas; data sudah tanpa pola yang disembunyikan → petakan ke posisi tampil.
+    const pos = new Map(data.map((it, j) => [it._i ?? j, j]));
+    const out = g.map(x => ({ ...x, anggota: x.anggota.filter(a => pos.has(a.i)).map(a => ({ ...a, i: pos.get(a.i) })) })).filter(x => x.anggota.length);
+    if (new Set(idx).size !== idx.length || out.reduce((s, x) => s + x.anggota.length, 0) !== data.length) return null;
+    return (_bpGrupCache[lvl] = out);
+  } catch (_) { return null; }
+}
+function _bpGrupHtml(g, data, attr, lock){
+  const kartu = (a, extra, at) => _materiItemHtml("bunpou", data[a.i], a.i, fmtNo(itemNo(data[a.i], a.i)), at, lock(a.i), null, extra);
+  if (g.anggota.length === 1) return kartu(g.anggota[0], "", attr);
+  const sub = g.anggota.map(a => {
+    const it = data[a.i];   // item terkunci (demo): beda & contoh tidak ikut ditampilkan
+    return kartu(a, lock(a.i) ? "" : `<div class="bp-beda">${_ruby(a.beda)}</div>${it.contoh ? `<div class="bp-ex">${_ruby(it.contoh)}<small>${it.arti_contoh || it.et || ""}</small></div>` : ""}`, "");
+  }).join("");
+  return `<details class="bp-grup" ${attr}><summary class="materi-item"><span class="no-badge">${g.anggota.length} pola</span>
+      <div class="bp-judul">${_ruby(g.judul)}</div>
+      <div class="bp-pola">${g.anggota.map(a => _ruby(data[a.i].pola)).join("　/　")}</div>
+      <div class="bp-ringkas">${_ruby(g.ringkasan)}</div>
+      <div class="bp-buka">Ketuk untuk melihat sub-bunpou</div>
+    </summary><div class="materi-list">${sub}</div></details>`;
 }
 async function renderMateriList(tipe){
   window._mvScope = null;   // daftar materi biasa: navigasi detail memakai filter bab/kelas kata
@@ -3723,6 +3784,7 @@ async function renderMateriList(tipe){
   const posCur = (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) ? state.posFilter : "all";
   const tpCur = tipe === "kosakata" ? subCur() : "all";
   const view = data.map((it, i) => ({ it, i })).filter(o => inBab(o.it) && (posCur === "all" || posHas(o.it, posCur)) && subHas(o.it, tpCur));
+  if (tipe === "kanji") { const urut = urutKanjiKata(data); view.sort((a, b) => urut[a.i] - urut[b.i]); }
   const posUI = tipe === "kosakata" ? posBar(dataB, posCur, "setPosFilter") + (posCur === "KB" ? subBar(dataB, tpCur) : "") : "";
   const emptyPos = tipe === "kosakata" && !view.length ? `<div class="empty"><div class="emoji">📭</div>Belum ada kosakata untuk kategori ini di bab yang dipilih.</div>` : "";
   // Bagi materi per 50 item: 1–50, 51–100, dst. (JLPT). JFT: daftar bab di atas, bisa pilih beberapa.
@@ -3745,11 +3807,13 @@ async function renderMateriList(tipe){
        <div class="materi-babhead" id="materi-babhead-${tipe}" style="margin:6px 0 10px;font-size:14px">${babHead} <small style="color:var(--gray-dim)">· ketuk beberapa bab untuk digabung</small></div>`
     : nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
       `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})">${c*PER + 1}–${Math.min((c+1)*PER, view.length)}</button>`).join("")}</div>` : "";
-  const list = view.map((o, vi) => {
+  const grup = tipe === "bunpou" && !_babMode && /^n[1-5]$/.test(state.level) ? await _bpGrup(state.level, data) : null;
+  const list = grup ? grup.map(g => _bpGrupHtml(g, data, chunkAttr(g.anggota[0].i), _lk)).join("") : view.map((o, vi) => {
     const it = o.it, idx = o.i;
     const _f = posCur !== "all" || tpCur !== "all";
-    const no = fmtNo(!_f ? itemNo(it, idx) : vi + 1);
-    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "kosakata" ? vi : idx), _lk(idx), !_f ? null : vi + 1);
+    const baru = _f || tipe === "kanji";   // nomor & bagian mengikuti urutan tampil; kunci progres tetap dari item
+    const no = fmtNo(!baru ? itemNo(it, idx) : vi + 1);
+    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "bunpou" ? idx : vi), _lk(idx), !baru ? null : vi + 1);
   }).join("");
 
   const kanjiBar = tipe !== "kanji" ? "" : (() => {
@@ -3780,14 +3844,14 @@ async function renderMateriList(tipe){
 window.filterMateri = (tipe, q) => {
   const container = document.getElementById(`materi-list-${tipe}`);
   if (!container) return;
-  const items = container.querySelectorAll(".materi-item");
+  const items = [...container.children];   // kartu biasa atau <details> grup bunpou
   const query = q.toLowerCase().trim();
   const aktif = String((state.materiChunk || {})[`${tipe}-${state.level}`] || 0);
   const tabs = document.getElementById(`chunk-tabs-${tipe}`);
   if (tabs) tabs.style.opacity = query ? ".4" : "";
   items.forEach(el => {
     // Saat mencari: cari di SEMUA bagian. Tanpa kata kunci: tampilkan bagian aktif.
-    if (query) el.style.display = el.textContent.toLowerCase().includes(query) ? "" : "none";
+    if (query) { const ada = el.textContent.toLowerCase().includes(query); el.style.display = ada ? "" : "none"; if (el.tagName === "DETAILS") el.open = ada; }
     else el.style.display = (el.dataset.chunk == null || el.dataset.chunk === aktif) ? "" : "none";
   });
 };
@@ -3825,6 +3889,7 @@ function _mvOrder(tipe, data){
   if (sc && sc.tipe === tipe && sc.level === state.level) return sc.idxs.filter(i => data[i]);
   let all = data.map((_, i) => i);
   if (_isBabMode(data)) { const s = _babSel(tipe, data); if (s.length) all = all.filter(i => s.includes(data[i].bab)); }
+  if (tipe === "kanji") { const urut = urutKanjiKata(data); all.sort((a, b) => urut[a] - urut[b]); }
   if (tipe === "kosakata" && POS_DEF.some(d => d.k === state.posFilter)) return all.filter(i => posHas(data[i], state.posFilter) && subHas(data[i], subCur()));
   return all;
 }
@@ -3836,7 +3901,7 @@ window.showMateri = async (tipe, idx, vno) => {
   const data = state.materi[tipe][state.level];
   if (window.DEMO && window.DEMO.on() && Array.isArray(data) && idx >= window.DEMO.cap(data.length)) { window.DEMO.lockToast(); return; }   // demo: item di luar 10% terkunci
   const it = data[idx];
-  const no = fmtNo(vno || itemNo(it, idx));   // vno = nomor dalam daftar terfilter (kelas kata)
+  const no = fmtNo(vno || (tipe === "kanji" && it.kt ? urutKanjiKata(data)[idx] + 1 : itemNo(it, idx)));   // vno = nomor dalam daftar terfilter (kelas kata)
   const app = document.getElementById("app");
   let body = "";
   let kvList = null;   // kosakata tertaut (c + tabel kosakata level) untuk Kanji ini
@@ -4641,7 +4706,18 @@ async function _loadSrs(){
     else srs = JSON.parse(localStorage.getItem(`shirose-srs-${state._srsLevel || state.level}`) || "{}");
   } catch (e) { console.warn("_loadSrs:", e.message); srs = {}; }
   state.srs = srs || {};
+  const lv = state._srsLevel || state.level;
+  if (/^n[1-5]$/.test(lv)) await _srsPindah(lv, state.srs);
   return state.srs;
+}
+// Progres kartu yang pindah/digabung dari level lain (tidak disimpan di sini; ikut _saveSrs berikutnya).
+async function _srsPindah(lv, srs){
+  try {
+    const daftar = (await Promise.all(["kanji", "kosakata", "bunpou"].map(t => loadMateri(t, lv, { full: true })))).flat();
+    const asal = {};
+    for (const l of levelAsal(daftar)) asal[l] = l === lv ? srs : state.user ? await FB.loadSRS(l) : JSON.parse(localStorage.getItem(`shirose-srs-${l}`) || "{}");
+    salinSrs(daftar, srs, asal);
+  } catch (e) { console.warn("_srsPindah:", e.message); }
 }
 async function _saveSrs(){
   try {
@@ -5276,6 +5352,7 @@ window.silabusHafalanUlang = () => { const L = state._silabusLangkah; if (L) win
 /* Daftar materi hari ini dengan tampilan & detail yang sama seperti #kosakata/#kanji/#bunpou. */
 window.silabusMateriHtml = async (tipe, idxs) => {
   const data = await loadMateri(tipe, state.level, { full: true });
+  if (data[0]?.kt || data.some(x => x._i !== undefined)) idxs = idxs.map(i => data.findIndex((x, j) => (x._i ?? j) === i)).filter(i => i >= 0);   // indeks silabus = posisi di berkas
   window._mvScope = { tipe, level: state.level, idxs: idxs.slice() };
   if (tipe === "kanji") { try { await window.KC?.ensure?.(); } catch (_) {} }
   return `${tipe === "kosakata" && data.some(x => x.km) ? `<div class="vf-row">Bentuk kata kerja: ${_vfBtn("setVerbFormMateri")}</div>` : ""}
