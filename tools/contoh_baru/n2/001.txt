@@ -1,0 +1,200 @@
+1|祭りの日には町中の一家[いっか]がそろって神社へ出かける。|Pada hari festival, keluarga-keluarga di seluruh kota pergi bersama ke kuil.
+2|停電の夜、隣の人が貸してくれた懐中電灯が本当に有り難かった。|Di malam mati listrik, senter yang dipinjamkan tetangga sungguh saya syukuri.
+3|彼は長年避けてきた自分の弱点と、ようやく向き合う気になった。|Akhirnya ia mau menghadapi kelemahan dirinya yang sudah lama ia hindari.
+4|入院してみて、健康の大切さをつくづく思い知らされた。|Setelah dirawat di rumah sakit, saya benar-benar disadarkan betapa berharganya kesehatan.
+5|彼女は小さなパン屋を営みながら、三人の子供を養っている。|Ia menghidupi tiga anaknya sambil mengelola toko roti kecil.
+6|新入社員の相談に乗るのが、今年の私の役目だ。|Menjadi tempat konsultasi karyawan baru adalah tugas saya tahun ini.
+7|お言葉に甘えて、今晩は泊めていただくことにします。|Saya terima kebaikan Anda dan akan menginap malam ini.
+8|敬語も使わずに社長に話しかけるとは、世間知らずにもほどがある。|Menyapa direktur tanpa bahasa hormat, itu sudah kelewat lugu.
+9|あの犬は躾がよくできていて、知らない人にもむやみに吠えない。|Anjing itu terlatih dengan baik, tidak sembarangan menggonggong pada orang asing.
+10|弟は私がゲームをしていたことを、すぐ父に言いつけた。|Adik langsung melaporkan kepada Ayah bahwa saya main gim.
+11|アルバイトを始めたのは、経済的に自立するためだ。|Saya mulai kerja paruh waktu agar mandiri secara finansial.
+12|会議の終わり際になって、課長が急に計画の中止を言い出した。|Menjelang rapat berakhir, kepala seksi tiba-tiba mengusulkan pembatalan rencana.
+13|手術を受けるかどうかは、患者本人の意思にまかされている。|Keputusan menjalani operasi atau tidak diserahkan pada kehendak pasien sendiri.
+14|多数決で決める場合でも、少数の意見は尊重すべきだ。|Sekalipun diputuskan lewat suara terbanyak, pendapat minoritas harus dihargai.
+15|反対していた住民を説得するのに、市は半年もかかった。|Pemerintah kota butuh setengah tahun untuk membujuk warga yang menentang.
+16|理由を丁寧に説明してもらって、ようやく値上げに納得した。|Setelah alasannya dijelaskan dengan teliti, barulah saya menerima kenaikan harga itu.
+17|若いころの父は、何かにつけて祖父に逆らってばかりいたそうだ。|Katanya, waktu muda Ayah selalu saja membangkang pada Kakek.
+18|川の流れに逆らって泳ぐのは、思った以上に体力を使う。|Berenang melawan arus sungai menguras tenaga lebih dari yang dibayangkan.
+19|失敗の原因を反省して、次の発表に生かしたい。|Saya ingin merenungkan penyebab kegagalan dan memanfaatkannya di presentasi berikutnya.
+20|小さな虫歯でも、放って置くと神経まで傷むことがある。|Gigi berlubang yang kecil pun, kalau dibiarkan, bisa merusak sampai ke saraf.
+21|母は祖母の介護のために、勤務時間を短くしてもらった。|Ibu meminta jam kerjanya dipersingkat demi merawat Nenek.
+22|一人暮らしの伯父は、週に二回ホームヘルパーに来てもらっている。|Paman yang tinggal sendiri didatangi pengasuh rumah dua kali seminggu.
+23|この歌は世代を問わず、多くの人に親しまれている。|Lagu ini digemari banyak orang tanpa memandang generasi.
+24|彼は会社を辞めて、実家の酒屋を継ぐことにした。|Ia memutuskan keluar dari perusahaan untuk meneruskan toko sake keluarganya.
+25|姉は妊娠してから、コーヒーを控えるようになった。|Sejak hamil, kakak perempuan saya mengurangi minum kopi.
+26|出産の予定日が近いので、荷物は玄関に置いてある。|Karena perkiraan hari melahirkan sudah dekat, tasnya disiapkan di pintu depan.
+27|この鶏は毎朝ほぼ決まった時間に卵を産む。|Ayam ini bertelur hampir di jam yang sama setiap pagi.
+28|留学中にできた友人とは、今も手紙のやり取りをしている。|Dengan teman yang saya dapat saat studi di luar negeri, sampai sekarang masih berkirim surat.
+29|二人はけんかをきっかけに、かえって仲が深まった。|Berawal dari pertengkaran, hubungan keduanya justru makin erat.
+30|たまたま同じ宿に泊まった縁で、一緒に仕事をすることになった。|Karena jodoh pernah menginap di penginapan yang sama, kami jadi bekerja bersama.
+31|背が高いことから、彼には「電柱」というニックネームがついた。|Karena tinggi, ia mendapat julukan "tiang listrik".
+32|アンケートによると、利用者の大半は今の料金に満足している。|Menurut angket, sebagian besar pengguna puas dengan tarif sekarang.
+33|豊かな自然に恵まれたこの村には、毎年多くの登山客が訪れる。|Desa yang dikaruniai alam yang kaya ini didatangi banyak pendaki setiap tahun.
+34|地図アプリに頼りすぎて、道をまったく覚えられない。|Karena terlalu bergantung pada aplikasi peta, saya sama sekali tidak hafal jalan.
+35|初めは不安そうだった後輩も、今ではすっかり頼もしくなった。|Junior yang awalnya tampak cemas kini sudah sangat bisa diandalkan.
+36|時間を守る彼の姿勢は、ぜひ見習いたいものだ。|Sikapnya yang tepat waktu benar-benar ingin saya contoh.
+37|彼女は悩んだ末に、病気のことを上司に打ち明けた。|Setelah lama bimbang, ia menceritakan soal penyakitnya kepada atasan.
+38|試合に負けて落ち込む選手たちを、監督は静かに励ました。|Pelatih dengan tenang menyemangati para pemain yang terpuruk setelah kalah.
+39|嫌われるのを承知で、敢えて厳しいことを言わせてもらう。|Sadar akan dibenci, saya sengaja akan mengatakan hal yang keras.
+40|迷子になって泣いている子を、店員が優しく慰めていた。|Pegawai toko dengan lembut menenangkan anak tersesat yang sedang menangis.
+41|顔色を見て事情を察したのか、彼は何も聞かずに席を外した。|Mungkin karena membaca keadaan dari raut wajah, ia pergi tanpa bertanya apa-apa.
+42|雨の日に黙って傘を差し出す、そんな思いやりがうれしかった。|Perhatian seperti menyodorkan payung tanpa berkata-kata di hari hujan itu membuat saya senang.
+43|先生の何気ない一言が、私の進路を決めるきっかけになった。|Satu ucapan santai dari guru menjadi awal yang menentukan jalan hidup saya.
+44|赤くなった顔を友達に揶揄われて、ますます恥ずかしくなった。|Diledek teman karena muka memerah, saya jadi makin malu.
+45|忘年会の幹事を任されたので、まず店の予約をした。|Karena ditunjuk jadi panitia pesta akhir tahun, saya memesan tempat lebih dulu.
+46|校内放送で職員室に呼び出されて、どきっとした。|Saya deg-degan saat dipanggil ke ruang guru lewat pengeras suara sekolah.
+47|地元のチームが逆転すると、店内は一気に盛り上がった。|Begitu tim daerah membalikkan skor, suasana di dalam toko langsung riuh.
+48|地震のあと、道路の一部が大きく盛り上がっていた。|Setelah gempa, sebagian jalan menyembul tinggi.
+49|同じ失敗を三度も繰り返すなんて、呆れて物も言えない。|Mengulang kesalahan yang sama sampai tiga kali, saya sampai tak bisa berkata apa-apa.
+50|授業中に巫山戯ていた二人は、廊下に立たされた。|Dua anak yang bercanda saat pelajaran disuruh berdiri di lorong.
+51|彼が心から笑う顔を見るのは、実に久しいことだ。|Sudah lama sekali saya tidak melihatnya tertawa lepas.
+52|初対面の相手に年収を尋ねるのは失礼だろう。|Menanyakan penghasilan kepada orang yang baru pertama ditemui tentu tidak sopan.
+53|面接は三分間の自己紹介から始まった。|Wawancara dimulai dengan perkenalan diri selama tiga menit.
+54|店を出る客に、主人は深々と御辞儀をした。|Pemilik toko membungkuk dalam-dalam kepada tamu yang hendak pergi.
+55|引っ越し先では、近所付き合いがほとんどない。|Di tempat tinggal baru, hampir tidak ada pergaulan dengan tetangga.
+56|水漏れに気づいて、すぐ大家さんに連絡した。|Begitu sadar ada kebocoran air, saya segera menghubungi pemilik rumah.
+57|散歩中の犬は、飼い主の顔を何度も見上げていた。|Anjing yang sedang diajak jalan berkali-kali mendongak menatap pemiliknya.
+58|廊下ですれ違うとき、二人は軽く挨拶を交わす。|Saat berpapasan di lorong, keduanya saling menyapa singkat.
+59|改札を出たところで、後ろから駅員に呼び止められた。|Baru saja keluar pintu tiket, saya dihentikan petugas stasiun dari belakang.
+60|名前を呼ばれた気がして振り返ったが、誰もいなかった。|Merasa nama saya dipanggil, saya menoleh, tetapi tidak ada siapa-siapa.
+61|この一年を振り返ると、挑戦の多い年だった。|Kalau ditengok kembali, setahun ini penuh tantangan.
+62|卒業して十年ぶりの再会に、話は夜遅くまで尽きなかった。|Pada reuni pertama setelah sepuluh tahun lulus, obrolan tak habis sampai larut.
+63|この曲には覚えがあるのに、題名が出てこない。|Saya ingat pernah mendengar lagu ini, tetapi judulnya tidak muncul.
+64|財布をどこに置いたか、まったく心当たりがない。|Saya sama sekali tidak tahu di mana meletakkan dompet.
+65|地道な調査が、事件の解決に結びついた。|Penyelidikan yang tekun membuahkan penyelesaian kasus.
+66|自転車が飛び出してきて、とっさにハンドルを切った。|Sepeda tiba-tiba muncul, dan saya refleks membanting setir.
+67|電気が消えていたから、てっきり留守だと思った。|Karena lampunya mati, saya mengira pasti tidak ada orang.
+68|彼は自分が嫌われていると思い込んで、集まりに来なくなった。|Ia meyakini dirinya dibenci, lalu tidak datang lagi ke perkumpulan.
+69|うわさを気にするより、本人に直接聞いたほうが早い。|Daripada memikirkan gosip, lebih cepat bertanya langsung pada orangnya.
+70|仕事で外国の客に接する機会が増えた。|Kesempatan saya berhadapan dengan tamu asing dalam pekerjaan bertambah.
+71|二つの円は一点で接している。|Kedua lingkaran itu bersentuhan di satu titik.
+72|新居が片付いたら、職場の仲間を招くつもりだ。|Kalau rumah baru sudah rapi, saya berniat mengundang rekan kantor.
+73|説明が足りなかったことが、大きな混乱を招いた。|Penjelasan yang kurang menimbulkan kekacauan besar.
+74|料理の温度にまで気配りのある旅館だった。|Itu penginapan yang perhatian sampai ke suhu masakannya.
+75|祖母は一針ずつ心を込めて、この着物を縫った。|Nenek menjahit kimono ini jahitan demi jahitan dengan sepenuh hati.
+76|同期の中で、彼が最初に係長になった。|Di antara rekan seangkatan, dialah yang pertama menjadi kepala subseksi.
+77|残業が続くと、つい家族に愚痴をこぼしてしまう。|Kalau lembur terus, tanpa sadar saya berkeluh kesah kepada keluarga.
+78|今回の研修は、今後の仕事に大いに役立つと思う。|Menurut saya pelatihan kali ini akan sangat berguna bagi pekerjaan ke depan.
+79|夕方の公園は、ベンチで話すカップルが多い。|Di taman sore hari banyak pasangan mengobrol di bangku.
+80|この絵には、故郷への深い愛が感じられる。|Dari lukisan ini terasa cinta yang dalam pada kampung halaman.
+81|趣味が同じ者同士、すぐに打ち解けた。|Sesama orang dengan hobi yang sama, kami cepat akrab.
+82|共働きなので、お互いに家事を分担している。|Karena sama-sama bekerja, kami saling berbagi pekerjaan rumah.
+83|二人はお互いの欠点をよく知っている。|Keduanya sangat mengenal kekurangan satu sama lain.
+84|収入と支出が釣り合わず、生活が苦しい。|Pemasukan dan pengeluaran tidak seimbang, hidup jadi sulit.
+85|休日は出かけるより、寧ろ家で本を読んでいたい。|Di hari libur, daripada keluar, saya lebih ingin membaca di rumah.
+86|この商店街は、言わば町の台所だ。|Kawasan pertokoan ini bisa dibilang dapurnya kota.
+87|発表中、部長の厳しい視線が気になって仕方がなかった。|Selama presentasi, tatapan tajam kepala bagian sangat mengganggu saya.
+88|少年は水槽の魚をじっと見つめていた。|Anak laki-laki itu menatap lekat ikan di akuarium.
+89|都合の悪い質問をされると、彼はすぐ話を逸らす。|Kalau ditanya hal yang merugikannya, ia langsung mengalihkan pembicaraan.
+90|電車で隣の人の画面がチラッと見えてしまった。|Di kereta, tanpa sengaja saya melihat sekilas layar orang di sebelah.
+91|若しかすると、午後から雪になるかもしれない。|Bisa jadi mulai siang akan turun salju.
+92|相手の本当の狙いを探るため、何度も話し合いを重ねた。|Kami berunding berkali-kali untuk menyelidiki maksud pihak lawan yang sebenarnya.
+93|暗い部屋で、手で壁を探ってスイッチを見つけた。|Di kamar gelap, saya meraba dinding dan menemukan sakelar.
+94|矢印が示す方向に進むと、非常口がある。|Jika berjalan ke arah yang ditunjukkan panah, ada pintu darurat.
+95|市は来年度の予算の具体的な数字を示した。|Pemerintah kota memaparkan angka rinci anggaran tahun depan.
+96|体調不良を口実にして、飲み会を断った。|Saya menolak acara minum dengan dalih kurang enak badan.
+97|注意されている間、子供はずっと俯いていた。|Selama ditegur, anak itu terus menunduk.
+98|二人が部屋の隅でこそこそ話しているのが気になる。|Saya penasaran pada dua orang yang bisik-bisik sembunyi di sudut ruangan.
+99|映画館で友人が「次の場面を見て」と囁いた。|Di bioskop, teman saya berbisik, "Lihat adegan berikutnya."
+100|病み上がりの体に、無理は禁物だ。|Bagi badan yang baru sembuh, memaksakan diri itu pantangan.
+101|遅刻はともかく、うそをついたことは許せない。|Soal terlambat masih mending, tetapi bohongnya tidak bisa saya maafkan.
+102|先輩に誘われて、人生で初めて合コンに参加した。|Diajak senior, untuk pertama kalinya saya ikut acara kencan kelompok.
+103|この問題は、別の角度からのアプローチが必要だ。|Masalah ini perlu pendekatan dari sudut lain.
+104|あの日電車に乗り遅れたことが、私の運命を変えた。|Ketinggalan kereta hari itu mengubah nasib saya.
+105|彼は禁煙の決意を家族の前で語った。|Ia menyatakan tekad berhenti merokok di depan keluarga.
+106|彼は思い出の海辺でプロポーズするつもりらしい。|Rupanya ia berniat melamar di pantai yang penuh kenangan.
+107|選手たちは正々堂々と戦うことを誓った。|Para atlet bersumpah akan bertanding secara sportif.
+108|白いドレスの花嫁が、父親と一緒に入場した。|Pengantin wanita bergaun putih masuk bersama ayahnya.
+109|些細なことで口げんかになり、一日中気まずかった。|Gara-gara hal sepele kami adu mulut, dan canggung seharian.
+110|混雑を避けるため、朝一番の新幹線にした。|Untuk menghindari keramaian, saya memilih shinkansen paling pagi.
+111|言葉が足りないと、思わぬ誤解を生むことがある。|Kalau kata-kata kurang, bisa timbul salah paham yang tak terduga.
+112|集合は十時だと勘違いして、一時間も早く着いた。|Salah mengira kumpulnya jam sepuluh, saya tiba satu jam lebih awal.
+113|寝坊の言い訳を考えながら、駅まで走った。|Saya berlari ke stasiun sambil memikirkan alasan bangun kesiangan.
+114|高額な勧誘は、きっぱり断ることが大切だ。|Tawaran mahal dari penjual penting untuk ditolak dengan tegas.
+115|初心者だからといって、馬鹿にするのはよくない。|Tidak baik meremehkan orang hanya karena ia pemula.
+116|「ずいぶんお早いですね」と嫌味を言われた。|Saya disindir, "Wah, pagi sekali datangnya."
+117|事故は君のせいではないから、自分を責めないでほしい。|Kecelakaan itu bukan salahmu, jadi jangan menyalahkan diri.
+118|人の作品を貶してばかりいると、誰も相談しなくなる。|Kalau terus mencela karya orang, tak ada lagi yang mau berkonsultasi.
+119|都合が悪くなると、彼は急に黙ってしまう。|Begitu posisinya tidak enak, ia mendadak diam.
+120|割り込んだ車を、運転手は鋭く睨んだ。|Sopir itu melotot tajam pada mobil yang menyerobot.
+121|ファンの期待を裏切らない、見事な演奏だった。|Itu permainan musik hebat yang tidak mengecewakan harapan penggemar.
+122|電話で息子のふりをして、老人を騙す事件が起きている。|Terjadi kasus menipu lansia dengan pura-pura menjadi anaknya lewat telepon.
+123|寝不足の所為か、朝から頭が重い。|Mungkin akibat kurang tidur, kepala saya berat sejak pagi.
+124|列への割り込みは、周りに迷惑な行為だ。|Menyerobot antrean adalah perbuatan yang mengganggu orang sekitar.
+125|隣の席で口論が始まり、店の空気が悪くなった。|Pertengkaran pecah di meja sebelah dan suasana toko jadi tidak enak.
+126|電話の相手に怒鳴られて、新人は青ざめた。|Dibentak lawan bicara di telepon, karyawan baru itu pucat.
+127|どんな理由があっても、人を殴ってはいけない。|Apa pun alasannya, tidak boleh memukul orang.
+128|友人との間で金の貸し借りはしないことにしている。|Saya berprinsip tidak pinjam-meminjam uang dengan teman.
+129|内緒の計画を、弟がみんなにばらしてしまった。|Adik membocorkan rencana rahasia kepada semua orang.
+130|古い時計をばらして、中の仕組みを調べた。|Saya membongkar jam tua untuk mempelajari mekanisme di dalamnya.
+131|けんかした相手とエレベーターで二人きりになり、気不味かった。|Berdua saja di lift dengan orang yang habis bertengkar dengan saya, rasanya canggung.
+132|締め切りを過ぎてから、今更変更はできないと言われた。|Setelah tenggat lewat, saya diberi tahu bahwa sekarang sudah terlambat untuk mengubah.
+133|突然の大雨で、せっかくの花火大会が台無しになった。|Hujan lebat mendadak membuat pesta kembang api yang dinanti jadi berantakan.
+134|彼は自分を解雇した会社を長い間恨んでいた。|Ia lama menyimpan dendam pada perusahaan yang memecatnya.
+135|一人だけ誘わないのは、仲間外れと同じだ。|Tidak mengajak satu orang saja sama dengan mengucilkannya.
+136|台所に入ってきた野良猫を、母がほうきで追い出した。|Ibu mengusir kucing liar yang masuk dapur dengan sapu.
+137|彼奴は口は悪いが、根はいいやつだ。|Dia memang kasar mulutnya, tapi aslinya orang baik.
+138|他人の意見に流されず、自分で考えて決めたい。|Saya ingin memutuskan dengan pikiran sendiri tanpa terbawa pendapat orang lain.
+139|一人住まいを始めて、親のありがたみが分かった。|Sejak tinggal sendiri, saya paham betapa berjasanya orang tua.
+140|しばらくは転勤が多いので、賃貸の部屋に住むつもりだ。|Karena untuk sementara sering dimutasi, saya akan tinggal di kamar sewa.
+141|退去の際、敷金の一部が返ってきた。|Saat pindah keluar, sebagian uang jaminan dikembalikan.
+142|在留カードの更新は、早めに手続きしたほうがいい。|Perpanjangan kartu izin tinggal sebaiknya diurus lebih awal.
+143|車のローンがあと二年残っている。|Cicilan mobil saya masih tersisa dua tahun.
+144|ごみは朝八時までに出すのがこの町の決まりだ。|Aturan di kota ini, sampah dikeluarkan sebelum jam delapan pagi.
+145|庭で犬を飼いたくて、郊外の一戸建てを探している。|Ingin memelihara anjing di halaman, saya mencari rumah tunggal di pinggiran kota.
+146|夫婦はマイホームのために、毎月少しずつ貯金している。|Suami istri itu menabung sedikit demi sedikit tiap bulan demi rumah sendiri.
+147|長い出張から帰ると、やはり我が家が一番落ち着く。|Sepulang dinas panjang, memang rumah sendiri yang paling menenangkan.
+148|台風で、多くの家屋が浸水の被害を受けた。|Akibat topan, banyak rumah mengalami kebanjiran.
+149|屋根に積もった雪が、昼過ぎに一度に落ちた。|Salju yang menumpuk di atap jatuh sekaligus selepas tengah hari.
+150|朝の洗面所は、家族の順番待ちになる。|Pagi hari, ruang cuci muka jadi tempat keluarga mengantre.
+151|使わなくなったストーブは、物置にしまってある。|Pemanas yang tak terpakai disimpan di gudang.
+152|家賃は安いが、間取りが使いにくそうだ。|Sewanya murah, tetapi tata ruangnya tampak tidak praktis.
+153|壁を白くすると、狭い空間も広く感じられる。|Dengan dinding putih, ruang sempit pun terasa luas.
+154|探していた書類は、引き出しの奥から出てきた。|Dokumen yang saya cari muncul dari bagian terdalam laci.
+155|山の奥には、今も昔ながらの暮らしが残っている。|Di pedalaman gunung masih tersisa cara hidup zaman dulu.
+156|郵便局の手前の角を、左に曲がってください。|Tolong belok kiri di tikungan sebelum kantor pos.
+157|南向きの部屋は、冬でも日中は暖かい。|Kamar yang menghadap selatan hangat di siang hari, bahkan di musim dingin.
+158|木の家具には、金属にはない温もりがある。|Perabot kayu punya kehangatan yang tidak ada pada logam.
+159|この箱は見かけは簡単だが、作りは頑丈だ。|Kotak ini tampak sederhana, tetapi buatannya kokoh.
+160|出発の前に、整備士がエンジンを点検した。|Sebelum berangkat, teknisi memeriksa mesin.
+161|強風のため、観覧車は運転を停止している。|Karena angin kencang, bianglala berhenti beroperasi.
+162|夜中に庭で物音がして、目が覚めた。|Tengah malam terdengar bunyi di halaman dan saya terbangun.
+163|防犯のために、玄関にカメラを取り付けた。|Demi mencegah kejahatan, saya memasang kamera di pintu depan.
+164|崖の下をのぞいた瞬間、ぞっとした。|Begitu mengintip ke bawah tebing, bulu kuduk saya berdiri.
+165|要人の訪問で、駅周辺の警備が厳しくなった。|Karena kunjungan tokoh penting, pengamanan di sekitar stasiun diperketat.
+166|新築のマンションは、まだ木や塗料の匂いがする。|Apartemen yang baru dibangun masih berbau kayu dan cat.
+167|副業を始めてから、収入が少し増えた。|Sejak punya kerja sampingan, penghasilan saya sedikit naik.
+168|開発に成功する会社は、極僅かにすぎない。|Perusahaan yang berhasil dalam pengembangan hanya sangat sedikit.
+169|急いでも、早く着けるのは精々十分ぐらいだ。|Sekalipun buru-buru, paling banter hanya lebih cepat sepuluh menit.
+170|試験まで一週間だ、精々がんばりたまえ。|Tinggal seminggu menuju ujian, berusahalah semaksimal mungkin.
+171|今月は結婚式が続いて、出費がかさんだ。|Bulan ini ada pernikahan beruntun sehingga pengeluaran membengkak.
+172|客が減り、店はとうとう赤字になった。|Pelanggan berkurang, dan toko itu akhirnya merugi.
+173|そんな大金を現金で持ち歩くのは危ない。|Berbahaya membawa-bawa uang sebanyak itu secara tunai.
+174|旅行に使いすぎて、今月の家計は赤字だ。|Terlalu banyak keluar untuk wisata, keuangan rumah bulan ini defisit.
+175|税金の使い道に関心を持つ若者が増えている。|Makin banyak anak muda peduli pada penggunaan pajak.
+176|授業料は、四月末までに納めてください。|Harap setorkan uang kuliah paling lambat akhir April.
+177|表示の値段には、送料も含まれています。|Harga yang tertera sudah termasuk ongkos kirim.
+178|電気やガスなどの公共料金が、また上がるそうだ。|Katanya tarif layanan publik seperti listrik dan gas akan naik lagi.
+179|コンビニで通販の代金を払い込んだ。|Saya membayar belanja daring di minimarket.
+180|家賃は毎月二十五日に、口座から引き落としになる。|Sewa ditarik otomatis dari rekening setiap tanggal dua puluh lima.
+181|時間外に現金を下ろすと、手数料がかかる。|Menarik uang di luar jam layanan dikenai biaya.
+182|窓口が閉まっていても、金の出し入れは機械でできる。|Walau loket tutup, setor dan tarik uang bisa lewat mesin.
+183|安物を何度も買い替えると、かえって高くつく。|Berkali-kali ganti barang murah justru jadi mahal.
+184|買い物の前に、口座の残高を確かめた。|Sebelum belanja, saya memeriksa saldo rekening.
+185|アリは冬に備えて、せっせと食べ物を運ぶ。|Semut giat mengangkut makanan untuk bersiap menghadapi musim dingin.
+186|まず大まかな日程を決めて、細かい点は後で詰めよう。|Kita tentukan dulu jadwal kasarnya, rinciannya dimatangkan nanti.
+187|給料から保険料を差し引いた額が振り込まれる。|Yang ditransfer adalah gaji setelah dipotong iuran asuransi.
+188|当社は、環境への負担を減らすよう努めております。|Perusahaan kami berupaya mengurangi beban terhadap lingkungan.
+189|切符代は私が立て替えておくから、後で返して。|Ongkos tiketnya saya talangi dulu, nanti ganti, ya.
+190|災害を受けた地域に、各国から援助が届いた。|Bantuan dari berbagai negara tiba di wilayah terdampak bencana.
+191|奨学金の返済は、就職した翌年から始まる。|Pelunasan beasiswa pinjaman dimulai setahun setelah bekerja.
+192|親は、子供に安定した仕事についてほしいと思いがちだ。|Orang tua cenderung berharap anaknya punya pekerjaan yang mapan.
+193|この薬を飲み始めてから、血圧が安定している。|Sejak mulai minum obat ini, tekanan darah saya stabil.
+194|好き嫌いの多い子に、母は料理を工夫している。|Ibu menyiasati masakan untuk anak yang pilih-pilih makanan.
+195|祖父の好物は、昔から甘いぼた餅だ。|Makanan kesukaan Kakek sejak dulu adalah botamochi manis.
+196|毎日同じ道を歩いても、季節が変わるので飽きない。|Walau tiap hari lewat jalan sama, musim berganti sehingga tidak bosan.
+197|量は十分だが、味付けが薄くて物足りない。|Porsinya cukup, tetapi bumbunya hambar sehingga kurang puas.
+198|学生に人気の定食は、ボリュームがすごい。|Menu paket yang digemari mahasiswa porsinya luar biasa.
+199|夜なので、テレビのボリュームを下げた。|Karena sudah malam, saya mengecilkan volume televisi.
+200|ほんの一口食べただけで、高い肉だと分かった。|Baru satu suap saja sudah tahu itu daging mahal.

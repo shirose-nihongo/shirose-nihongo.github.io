@@ -1,0 +1,250 @@
+901|登山の翌日は、全身が痛んだ。|Sehari setelah mendaki, seluruh badanku sakit.
+902|蕁麻疹が出たので、新しい洗剤の使用をやめた。|Karena muncul biduran, kuhentikan pemakaian detergen baru.
+903|赤ん坊のお尻の青い痣は、成長とともに消える。|Tanda kebiruan di pantat bayi hilang seiring pertumbuhan.
+904|安い整髪料を使ったら、頭の皮が気触[かぶ]れてしまった。|Setelah memakai minyak rambut murah, kulit kepalaku meradang.
+905|凧が電線に引っ掛かってしまった。|Layang-layangnya tersangkut di kabel listrik.
+906|貧血の気味があるので、鉄分を多く取っている。|Karena agak anemia, aku banyak mengasup zat besi.
+907|虫歯が夜中にずきずきと痛み出した。|Tengah malam gigi berlubang itu mulai berdenyut nyeri.
+908|寝不足のせいか、頭ががんがんする。|Mungkin kurang tidur, kepalaku berdentam-dentam.
+909|相手の身勝手な言い分を思い出すと、今も胸がむかむかする。|Teringat alasan egoisnya, sampai sekarang aku masih muak.
+910|油っこい物を続けて食べ、朝からむかむかする。|Terus-terusan makan yang berminyak, sejak pagi aku enek.
+911|彼の言葉の重みが、じわりと胸に広がった。|Bobot kata-katanya perlahan meresap di dada.
+912|急いで麺を啜り、激しく噎せた。|Buru-buru menyeruput mi, aku tersedak hebat.
+913|長時間立ち続けて、足が浮腫んだ。|Terlalu lama berdiri, kakiku bengkak.
+914|強い日差しで、遠くの景色が歪んで見える。|Terik yang menyengat membuat pemandangan jauh tampak berkerut.
+915|大雪の重みで、鉄の柵が歪んだ。|Pagar besi melengkung karena beban salju tebal.
+916|壁から出っ張った釘に、袖を引っ掛けた。|Lengan bajuku tersangkut paku yang menonjol dari dinding.
+917|乾いた土壁は、意外に脆い。|Dinding tanah yang kering ternyata rapuh.
+918|雨に濡れて、手紙の文字が滲んだ。|Tulisan di surat itu luntur kena hujan.
+919|職人の実直な言葉が、胸に染みる。|Ucapan lugas si perajin meresap ke hati.
+920|段差を踏み外して、足首を捻挫した。|Salah pijak di undakan, pergelangan kakiku keseleo.
+921|布で傷口を強く圧迫して、血を止める。|Tekan luka kuat-kuat dengan kain untuk menghentikan darah.
+922|喉に魚の小骨が刺さった。|Tulang halus ikan menancap di tenggorokan.
+923|夢ではないかと、自分の頬を抓ってみた。|Takut hanya mimpi, kucubit pipiku sendiri.
+924|泣きじゃくる子の背中を、母は優しく摩った。|Ibu mengelus lembut punggung anak yang tersedu-sedu.
+925|高齢者は肺炎が重症化しやすい。|Pada lansia, pneumonia mudah menjadi berat.
+926|気管支炎で、咳が二週間も続いた。|Karena bronkitis, batukku berlangsung dua minggu.
+927|喘息の子のために、部屋の埃をこまめに拭く。|Demi anak yang asma, debu kamar sering kulap.
+928|手荒れが悪化し、皮膚炎と診断された。|Iritasi tanganku memburuk dan didiagnosis radang kulit.
+929|アトピーの肌には、刺激の少ない石鹸がよい。|Untuk kulit atopi, sabun yang minim iritasi lebih baik.
+930|鬱病の治療には、周囲の理解が欠かせない。|Pengobatan depresi membutuhkan pengertian orang sekitar.
+931|認知症の母を、兄弟で交代で見守っている。|Kami bersaudara bergantian menjaga ibu yang menderita demensia.
+932|発病から回復まで、一年近くかかった。|Sejak penyakit muncul sampai pulih perlu hampir setahun.
+933|慢性の腰痛と、うまく付き合っている。|Aku sudah bisa berdamai dengan sakit pinggang menahun.
+934|毒茸を食べて、中毒を起こした。|Makan jamur beracun, ia keracunan.
+935|屋根の穴に板を打ち、応急の修理を済ませた。|Lubang atap kututup papan sebagai perbaikan darurat.
+936|真夏に雹が降るのは、稀なことだ。|Hujan es di puncak musim panas adalah hal langka.
+937|赤ん坊が俯せにならないように、注意する。|Jaga agar bayi tidak sampai tengkurap.
+938|医師はカルテに症状を書き込んだ。|Dokter mencatat gejalanya di rekam medis.
+939|発熱した機械を、水で冷却する。|Mesin yang panas didinginkan dengan air.
+940|音楽が、手術前の緊張を和らげた。|Musik meredakan ketegangan sebelum operasi.
+941|歯並びの矯正に、二年ほどかかった。|Meratakan susunan gigi memakan sekitar dua tahun.
+942|病名の告知は、家族の同席のもとで行われた。|Pemberitahuan nama penyakit dilakukan dengan didampingi keluarga.
+943|本人の同意なしに、情報は渡せない。|Informasi tak bisa diberikan tanpa persetujuan yang bersangkutan.
+944|面会の時間は、午後三時から八時までです。|Waktu besuk dari pukul tiga sore sampai delapan malam.
+945|足の悪い祖母の通院に付き添った。|Aku menemani nenek yang kakinya lemah berobat.
+946|医者に、三日間の安静を言い渡された。|Dokter menyuruhku istirahat total tiga hari.
+947|看護師たちは、患者のために力を尽くした。|Para perawat mengerahkan segenap tenaga demi pasien.
+948|老舗はついに、通信販売の開始に踏み切った。|Toko tua itu akhirnya memberanikan diri memulai penjualan jarak jauh.
+949|選手は板の手前で力強く踏み切った。|Atlet itu menolak kuat tepat di depan papan tumpuan.
+950|もう少し発見が遅ければ、手遅れだった。|Terlambat sedikit saja diketahui, sudah tak tertolong.
+951|時間の経過とともに、痛みは薄れた。|Seiring berlalunya waktu, rasa sakitnya memudar.
+952|締め切り前は、食事も二の次になる。|Menjelang tenggat, makan pun jadi urusan belakangan.
+953|濁流に流された犬が、奇跡的に助かった。|Anjing yang hanyut di air bah selamat secara ajaib.
+954|誰もいないのに、戸が独りでに開いた。|Padahal tak ada orang, pintu terbuka sendiri.
+955|全快の祝いに、赤飯を配った。|Untuk merayakan kesembuhan total, kami membagikan nasi merah.
+956|帰りに薬局で、絆創膏を買った。|Sepulang, aku membeli plester di apotek.
+957|処方箋の有効期限は、四日間です。|Masa berlaku resep dokter empat hari.
+958|出汁はガーゼで濾すと、澄んだ色になる。|Kaldu yang disaring dengan kain kasa jadi bening.
+959|薬の飲み合わせを、薬剤師に相談した。|Aku berkonsultasi soal interaksi obat kepada apoteker.
+960|彼は容姿よりも、人柄で慕われている。|Ia disukai karena pribadinya, bukan rupanya.
+961|赤ん坊の肌には、みずみずしい張[は]りがある。|Kulit bayi kencang dan segar.
+962|寒風に当たって、頬の皮膚が突っ張る。|Terkena angin dingin, kulit pipi terasa ketarik.
+963|意地を突っ張っても、損をするだけだ。|Bersikukuh karena gengsi hanya akan merugikan diri.
+964|磨き込まれた床には、深い艶がある。|Lantai yang rajin digosok berkilau pekat.
+965|炊きたての米が、艶々と光っている。|Nasi yang baru matang berkilap.
+966|緑の多い庭は、暮らしに潤いを与える。|Taman yang rimbun memberi kesegaran pada hidup.
+967|発酵には、温度を一定に保つことが大切だ。|Dalam fermentasi, penting menjaga suhu tetap.
+968|蒸し上がった菓子は、しっとりとしている。|Kue kukus yang baru matang terasa lembap lembut.
+969|蓮の葉は、水滴をころころと弾[はじ]く。|Daun teratai menolak air sehingga butirannya menggelinding.
+970|祭りの夜、老人が三味線を弾いた。|Di malam festival, seorang lelaki tua memetik shamisen.
+971|底まで見えるほど、湖の水は透き通っている。|Air danau begitu jernih sampai dasarnya terlihat.
+972|少年は瞳を輝かせて、望遠鏡を覗いた。|Mata bocah itu berbinar saat mengintip teleskop.
+973|瞬きもせずに、手品師の指先を見つめた。|Tanpa berkedip, aku menatap ujung jari pesulap.
+974|目を瞑って、波の音に耳を傾けた。|Sambil memejamkan mata, aku mendengarkan debur ombak.
+975|連勝が続くと、気持ちが弛[たる]みがちだ。|Kalau menang terus, sikap cenderung mengendur.
+976|後々困らないように、契約内容を記録した。|Agar tak repot di kemudian hari, isi kontrak kucatat.
+977|長年の研究が、ようやく成果を上げた。|Riset bertahun-tahun akhirnya membuahkan hasil.
+978|おいしい漬物を作る秘訣を、祖母に教わった。|Aku belajar dari nenek rahasia membuat acar yang enak.
+979|彼には生まれ付き、音を聞き分ける才がある。|Sejak lahir ia berbakat membedakan bunyi.
+980|老将の声は、次第に熱を帯びた。|Suara sang jenderal tua kian bernada panas.
+981|店主が代わると、店の雰囲気ががらっと変わった。|Ganti pemilik, suasana toko berubah total.
+982|廃校が宿泊施設に生まれ変わった。|Sekolah yang ditutup terlahir kembali sebagai penginapan.
+983|疲れた首を、ゆっくり後ろに反らした。|Leher yang pegal kulengkungkan perlahan ke belakang.
+984|亀は物音に驚き、首を引っ込めた。|Kura-kura kaget mendengar bunyi lalu menarik kepalanya.
+985|すらりと伸びた竹が、風に揺れる。|Bambu yang menjulang ramping bergoyang ditiup angin.
+986|病気をしてから、叔母はほっそりとした。|Sejak sakit, bibi jadi ramping.
+987|低い声が長年のコンプレックスだった。|Suaraku yang rendah bertahun-tahun jadi sumber minder.
+988|勝ったと思った油断が、逆転を許した。|Lengah karena merasa sudah menang membuat keadaan berbalik.
+989|過剰な包装を見直す動きが広がっている。|Gerakan meninjau ulang kemasan berlebihan meluas.
+990|苦労が重なり、彼は急に老けた。|Didera kesusahan beruntun, ia mendadak tampak tua.
+991|過去の地位に執着しても、始まらない。|Melekat pada jabatan masa lalu tak ada gunanya.
+992|山の木が切られ、斜面が禿げてしまった。|Pohon ditebang hingga lereng gunung jadi gundul.
+993|七十歳で、彼は単独の航海に挑んだ。|Di usia tujuh puluh, ia menantang pelayaran seorang diri.
+994|話し合いは、夜になってようやく纏まった。|Perundingan baru mencapai kata sepakat saat malam.
+995|雨を見越して、試合の作戦を立て直した。|Mengantisipasi hujan, strategi pertandingan disusun ulang.
+996|経験豊富な彼女は、貴重な戦力だ。|Ia yang kaya pengalaman merupakan kekuatan berharga.
+997|十歳の娘に、将棋で負かされた。|Aku dikalahkan putriku yang sepuluh tahun dalam shogi.
+998|大型店に対抗して、商店街は夜市を開いた。|Untuk menyaingi toko besar, pertokoan itu menggelar pasar malam.
+999|彼の映画は、国際映画祭で賞を獲得した。|Filmnya meraih penghargaan di festival film internasional.
+1000|滝の迫力に、ただ圧倒された。|Aku hanya bisa terpana dikuasai dahsyatnya air terjun.
+1001|規制の緩和で、参入する業者が一挙に増えた。|Pelonggaran aturan membuat pelaku usaha baru bertambah sekaligus.
+1002|意気込んで乗り込んだが、初戦で敗れた。|Datang dengan semangat menggebu, kalah di laga pertama.
+1003|火の中の猫を、無我夢中で抱き上げた。|Tanpa pikir apa-apa, kuangkat kucing dari tengah api.
+1004|負けず嫌いの妹は、勝つまでやめない。|Adik yang tak mau kalah tidak berhenti sebelum menang.
+1005|抜いても抜いても生える、しぶとい雑草だ。|Rumput bandel yang tumbuh lagi berapa kali pun dicabut.
+1006|修行を終えた弟子の顔つきは、引き締まっていた。|Raut murid yang selesai berlatih tampak tegas.
+1007|敗れはしたが、選手の健闘を称えたい。|Meski kalah, perjuangan gigih para atlet patut dipuji.
+1008|職人の世界では、新人にも手加減はない。|Di dunia perajin, pendatang baru pun tak diberi keringanan.
+1009|防災倉庫の食料を補充した。|Persediaan makanan di gudang bencana diisi ulang.
+1010|手を使うのは反則だ。|Memakai tangan adalah pelanggaran.
+1011|住民は騒音に対して、抗議の声を上げた。|Warga melontarkan protes terhadap kebisingan.
+1012|敗戦が続き、チームは自信を喪失した。|Kalah beruntun membuat tim kehilangan rasa percaya diri.
+1013|ここまで壊れていては、もうお手上げだ。|Kalau rusaknya separah ini, aku angkat tangan.
+1014|楽隊の行進が、大通りを進んでいく。|Barisan korps musik berjalan menyusuri jalan raya.
+1015|彼は社内で、調整役という独特のポジションにいる。|Di perusahaan, ia menempati posisi unik sebagai penengah.
+1016|柔道の技は、繰り返して体で覚える。|Teknik judo dihafal tubuh lewat pengulangan.
+1017|この町には、一年中泳げる屋内の施設がある。|Kota ini punya fasilitas tertutup untuk berenang sepanjang tahun.
+1018|雪の中の観戦には、防寒具が欠かせない。|Menonton laga di tengah salju tak bisa tanpa pakaian hangat.
+1019|沿道の声援が、走者の背中を押した。|Sorak dukungan di tepi jalan memacu pelari.
+1020|焼け跡の前で、男は茫然と立ち尽くした。|Di depan puing kebakaran, pria itu berdiri tertegun.
+1021|先祖の土地を担保にかけるわけにはいかない。|Tanah leluhur tak boleh sampai kupertaruhkan sebagai agunan.
+1022|昔話の狐は、よく人に化ける。|Rubah dalam dongeng sering menjelma manusia.
+1023|地味な新人が、二年目で看板俳優に化けた。|Pendatang baru yang biasa-biasa menjelma bintang utama di tahun kedua.
+1024|後継者の育成に、十年をかけた。|Sepuluh tahun dicurahkan untuk membina penerus.
+1025|彼女は人知れず、早朝の稽古を続けた。|Tanpa sepengetahuan siapa pun, ia terus berlatih pagi buta.
+1026|長い努力が実り、店は黒字になった。|Usaha panjang berbuah, toko itu akhirnya untung.
+1027|一本の小説で、彼は一躍有名になった。|Lewat sebuah novel, ia melejit terkenal.
+1028|足場からの転落を防ぐ柵を取り付けた。|Pagar pencegah jatuh dari perancah dipasang.
+1029|不祥事を起こし、人気者は一気に転落した。|Terlibat skandal, sang idola terpuruk seketika.
+1030|優勝の栄光の陰には、地道な練習があった。|Di balik kemuliaan juara ada latihan yang tekun.
+1031|この沼には、竜の伝説が残っている。|Di rawa ini tersisa legenda naga.
+1032|式典には、フォーマルな装いでお越しください。|Mohon hadir ke upacara dengan busana resmi.
+1033|打ち上げなので、ラフな服装で構いません。|Ini acara santai penutupan, jadi pakaian kasual pun boleh.
+1034|着飾るより、清潔な身なりを心掛けたい。|Ketimbang berdandan mewah, aku ingin mengutamakan kerapian.
+1035|青い器に、白い豆腐がよく映える。|Tahu putih tampak cantik menonjol di mangkuk biru.
+1036|控えめな帯が、着物の柄を引き立てる。|Obi yang sederhana mempertegas motif kimono.
+1037|手拭いをさらりと掛けた姿が、何とも粋だ。|Gayanya menyampirkan tenugui begitu saja sungguh berkelas.
+1038|老婦人の立ち姿には、気品があった。|Sikap berdiri nyonya tua itu memancarkan keanggunan.
+1039|多様な働き方を認める会社が増えた。|Perusahaan yang mengakui beragam cara kerja bertambah.
+1040|目敏い妹は、母の新しい耳飾りに気づいた。|Adik yang jeli matanya langsung sadar anting baru Ibu.
+1041|彼は流行の兆しを、いち早くキャッチする。|Ia paling cepat menangkap tanda-tanda tren.
+1042|外野手が、難しい飛球を見事にキャッチした。|Pemain luar lapangan menangkap bola lambung sulit dengan apik.
+1043|徹夜で並んで、限定の切手をゲットした。|Antre semalaman, kudapatkan prangko edisi terbatas.
+1044|兄は新しい腕時計を、何度も見せびらかす。|Kakak berkali-kali memamerkan jam tangan barunya.
+1045|最近の駅前は、どこも似通っている。|Kawasan depan stasiun zaman sekarang mirip-mirip semua.
+1046|今時、手書きの帳簿を使う店は珍しい。|Zaman sekarang jarang ada toko yang memakai buku kas tulisan tangan.
+1047|この万能鋏は、台所で重宝している。|Gunting serbaguna ini sangat berguna di dapur.
+1048|日焼けを防ぐため、肌の露出を控える。|Demi mencegah terbakar matahari, kurangi bagian kulit yang terbuka.
+1049|出航の前に、機関を念入りに点検した。|Sebelum berlayar, mesin diperiksa secermat-cermatnya.
+1050|春の空は、淡い青色をしていた。|Langit musim semi berwarna biru lembut.
+1051|また会えるかもしれないと、淡い期待を抱いた。|Aku menyimpan harapan tipis kami bisa bertemu lagi.
+1052|今日は日程がタイトで、昼食を抜いた。|Jadwal hari ini padat sampai aku melewatkan makan siang.
+1053|タイトな上着を着たら、腕が上がらない。|Memakai jaket ketat, lenganku tak bisa diangkat.
+1054|冒頭の一行に、強いインパクトがある。|Baris pembukanya memberi kesan yang kuat.
+1055|雪原の中で、赤い鳥居が際立っていた。|Gerbang kuil merah mencolok di tengah padang salju.
+1056|走っている途中で、靴紐が解[ほど]けた。|Tali sepatuku lepas saat berlari.
+1057|古新聞を紐で束ねて、玄関に出した。|Koran bekas kuikat dengan tali lalu kutaruh di pintu depan.
+1058|袖口が綻びたので、自分で繕った。|Ujung lengan bajuku terurai, jadi kutisik sendiri.
+1059|靴下が裏返しのまま、洗われていた。|Kaus kaki itu dicuci masih dalam keadaan terbalik.
+1060|叔父は蔵をリフォームして、小さな画廊を開いた。|Paman merenovasi lumbung lalu membuka galeri kecil.
+1061|裾を折り返して、長さを調節した。|Ujung celana kulipat untuk menyesuaikan panjang.
+1062|このバスは、終点の港で折り返して駅へ戻る。|Bus ini berputar balik di pelabuhan lalu kembali ke stasiun.
+1063|祖母はパールの首飾りを大事にしている。|Nenek sangat menjaga kalung mutiaranya.
+1064|掃除をしたら、部屋が見違えるようになった。|Setelah dibersihkan, kamar berubah sampai pangling.
+1065|手芸の教室で、小さな巾着を作った。|Di kelas kerajinan tangan, aku membuat kantong serut kecil.
+1066|母は冬になると、手袋を編んでくれた。|Setiap musim dingin, Ibu merajutkan sarung tangan.
+1067|職人が、手機で帯を織っている。|Perajin menenun obi dengan alat tenun tangan.
+1068|破れた旗を、丁寧に縫って直した。|Bendera yang robek kujahit rapi.
+1069|自転車が、車の間を縫うように走っていく。|Sepeda itu meliuk-liuk di sela mobil.
+1070|家庭菜園で採れた茄子を、近所に配った。|Terung dari kebun rumah kubagikan ke tetangga.
+1071|祖父は毎朝、盆栽の手入れを欠かさない。|Tiap pagi kakek tak pernah absen merawat bonsai.
+1072|この町では、子供の頃から能に親しむ。|Di kota ini anak-anak akrab dengan teater Noh sejak kecil.
+1073|障子には、丈夫な和紙が使われている。|Pintu geser shoji memakai kertas washi yang kuat.
+1074|成人式の朝、伯母に着付けを頼んだ。|Pagi upacara kedewasaan, aku minta bibi memakaikan kimono.
+1075|先生の筆遣いを手本にして、練習した。|Aku berlatih dengan mencontoh goresan kuas guru.
+1076|彼の趣味は高尚で、私にはついていけない。|Hobinya terlalu luhur, aku tak sanggup mengikutinya.
+1077|祭りの楽器は、蔵に大切に保管されている。|Alat musik festival disimpan baik-baik di gudang.
+1078|この笛は、柔らかい音色が特徴だ。|Seruling ini khas dengan warna suaranya yang lembut.
+1079|森の香りが、疲れた心を癒してくれる。|Aroma hutan menyembuhkan hati yang lelah.
+1080|一つの道を極めるには、一生あっても足りない。|Menguasai satu jalan sampai puncak, seumur hidup pun tak cukup.
+1081|子供たちは夜まで、歌留多取りに興じた。|Anak-anak asyik bermain kartu karuta sampai malam.
+1082|同じ課題でも、生徒の答えは千差万別だった。|Tugasnya sama, tetapi jawaban murid amat beragam.
+1083|一期一会の思いで、客に茶を点てる。|Teh kuseduhkan untuk tamu dengan semangat pertemuan sekali seumur hidup.
+1084|春の茶会に、着物で参加した。|Aku menghadiri jamuan teh musim semi mengenakan kimono.
+1085|寺の境内で、骨董市を催す。|Pasar barang antik diselenggarakan di pelataran kuil.
+1086|台風の接近で、下校の時刻が早まった。|Karena topan mendekat, jam pulang sekolah dimajukan.
+1087|機械に何らかの異常が起きたようだ。|Sepertinya terjadi suatu kelainan pada mesin.
+1088|住所並びに氏名を、ご記入ください。|Silakan isi alamat serta nama.
+1089|武道を通して、礼節を学んだ。|Lewat seni bela diri aku belajar tata krama.
+1090|老人たちが、公園で囲碁を打っている。|Para lansia bermain go di taman.
+1091|父と将棋を指すのが、正月の恒例だ。|Bermain shogi dengan Ayah adalah kebiasaan tahun baru.
+1092|一時の健康食品の流行は、下火になった。|Demam makanan kesehatan yang sempat heboh sudah meredup.
+1093|書籍の売り上げは、年々減っている。|Penjualan buku menurun tiap tahun.
+1094|無名の主婦が書いた料理本が、ベストセラーになった。|Buku masak karya ibu rumah tangga tak dikenal menjadi laris.
+1095|旅先の出来事を、エッセイにまとめた。|Kejadian selama perjalanan kurangkum menjadi esai.
+1096|遭難から生還した男性の手記が、公開された。|Catatan pribadi pria yang selamat dari musibah gunung dipublikasikan.
+1097|今月号は、発酵食品の特集だ。|Edisi bulan ini liputan khusus makanan fermentasi.
+1098|読者の声をもとに、誌面を改めた。|Tata isi majalah diubah berdasarkan suara pembaca.
+1099|この雑誌は、定年世代をターゲットにしている。|Majalah ini membidik generasi purnatugas.
+1100|盆踊りは、老若男女が楽しめる行事だ。|Tari bon adalah acara yang bisa dinikmati tua muda, pria wanita.
+1101|鉄道マニアの叔父は、切符を集めている。|Paman yang penggila kereta mengoleksi karcis.
+1102|待望の第二巻が、来月発売される。|Jilid kedua yang dinantikan terbit bulan depan.
+1103|主人公の孤独に、多くの若者が共感した。|Banyak anak muda merasakan empati pada kesepian tokoh utama.
+1104|遺品を手にすると、熱いものが込み上げた。|Saat memegang barang peninggalan, haru pun membuncah.
+1105|私の投書が、朝刊に掲載された。|Surat pembacaku dimuat di koran pagi.
+1106|地方紙で、歴史小説を連載している。|Ia menulis novel sejarah bersambung di koran daerah.
+1107|来館者が、十万人を突破した。|Jumlah pengunjung menembus seratus ribu.
+1108|新人の記録が、師匠のそれを凌いだ。|Rekor si pendatang baru melampaui rekor gurunya.
+1109|軒下に身を寄せて、にわか雨を凌いだ。|Kami berteduh di bawah atap menunggu hujan mendadak reda.
+1110|偽物の切符が出回っているらしい。|Konon karcis palsu sedang beredar.
+1111|終盤の合唱は、まさに圧巻だった。|Paduan suara di bagian akhir sungguh puncak yang menggetarkan.
+1112|番組の放送後、大きな反響があった。|Setelah acara disiarkan, tanggapannya besar.
+1113|強いて欠点を挙げれば、駅から遠いことだ。|Kalau dipaksa menyebut kekurangan, ya jauh dari stasiun.
+1114|噂が先行して、実態が伝わっていない。|Desas-desus berjalan lebih dulu sehingga kenyataannya tak tersampaikan.
+1115|締め切りの朝に、原稿を送った。|Naskah kukirim pada pagi hari tenggat.
+1116|他人の写真を無断で使えば、著作権の侵害になる。|Memakai foto orang tanpa izin melanggar hak cipta.
+1117|旅の記録を、和綴じの帳面に記した。|Catatan perjalanan kutulis di buku jilid tradisional.
+1118|雪国の暮らしの描写が、実に鮮やかだ。|Penggambaran hidup di negeri salju sungguh hidup.
+1119|直訳すると、かえって意味が通じない。|Kalau diterjemahkan mentah-mentah, maknanya malah tak sampai.
+1120|占い師の予言は、見事に外れた。|Ramalan si peramal meleset total.
+1121|祖父曰く、この松は曾祖父が植えたそうだ。|Menurut penuturan kakek, pinus ini ditanam buyut.
+1122|各校が特色ある授業を競っている。|Tiap sekolah berlomba menawarkan pelajaran berciri khas.
+1123|この交響曲の主題は、何度も形を変えて現れる。|Tema simfoni ini muncul berulang dalam berbagai bentuk.
+1124|安全の観点から、設計を見直した。|Rancangan ditinjau ulang dari sudut pandang keselamatan.
+1125|彼の説明は、前後の辻褄が合わない。|Penjelasannya tidak nyambung antara depan dan belakang.
+1126|作品に登場する町は、架空のものだ。|Kota dalam karya itu rekaan belaka.
+1127|忌まわしい戦争の記憶を、祖父は語りたがらない。|Kakek enggan menceritakan kenangan perang yang mengerikan.
+1128|夜ごとの物音の正体は、鼬だった。|Biang bunyi tiap malam ternyata seekor musang.
+1129|甘い儲け話には、罠が潜んでいる。|Di balik tawaran untung manis tersembunyi jebakan.
+1130|新たな発見が、長年の定説を覆した。|Temuan baru menumbangkan teori mapan yang lama.
+1131|今日の営業は、これでお仕舞いです。|Usaha hari ini kami tutup sampai di sini.
+1132|海賊版の流通が、作家の収入を奪っている。|Peredaran bajakan merampas penghasilan pengarang.
+1133|活字離れを食い止めようと、朝の読書を始めた。|Demi menahan turunnya minat baca, kami memulai membaca pagi.
+1134|普段は見られない仏像が、特別に公開される。|Patung Buddha yang biasanya tertutup dibuka khusus untuk umum.
+1135|この劇は、半世紀も上演され続けている。|Drama ini terus dipentaskan selama setengah abad.
+1136|前売りの券は、当日券より二割安い。|Tiket pra-jual dua puluh persen lebih murah daripada tiket hari H.
+1137|抽選で、米十キロが当たった。|Lewat undian aku memenangi sepuluh kilo beras.
+1138|一社が市場を独占すると、価格が上がりやすい。|Bila satu perusahaan memonopoli pasar, harga mudah naik.
+1139|離島では、衛星放送が貴重な娯楽だ。|Di pulau terpencil, siaran satelit adalah hiburan berharga.
+1140|古い連続劇が、深夜に放映されている。|Serial lama ditayangkan tengah malam.
+1141|最終回の視聴率は、三割を超えた。|Rating episode terakhir melampaui tiga puluh persen.
+1142|無名だった画家の作品が、高値で落札された。|Karya pelukis yang dulu tak dikenal terlelang mahal.
+1143|特産品の知名度を上げる策を練る。|Kami memikirkan cara menaikkan ketenaran produk khas.
+1144|丁寧な受け答えに、面接官は好感を持った。|Jawabannya yang santun membuat pewawancara bersimpati.
+1145|彼女は村人の絶大な信頼を得ている。|Ia memperoleh kepercayaan warga desa yang amat besar.
+1146|交渉は、こちらのシナリオ通りに運んだ。|Perundingan berjalan sesuai skenario kami.
+1147|どれほど精巧でも、模型は所詮模型だ。|Secanggih apa pun, maket tetaplah maket.
+1148|この物語はフィクションで、特定の団体とは関係ない。|Kisah ini fiksi dan tak terkait lembaga mana pun.
+1149|漁師の一年を追ったドキュメンタリーを見た。|Aku menonton dokumenter yang mengikuti setahun hidup nelayan.
+1150|物語の英雄は、実在した人物らしい。|Pahlawan dalam kisah itu konon benar-benar pernah ada.

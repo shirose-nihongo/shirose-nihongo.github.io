@@ -1,0 +1,250 @@
+201|熱いお茶を一口[ひとくち]飲んで、ほっと息をついた。|Saya minum seteguk teh panas lalu mengembuskan napas lega.
+202|リスがどんぐりを齧る様子を、子供たちが観察している。|Anak-anak mengamati tupai yang sedang menggerogoti biji ek.
+203|彼は一度[ひとたび]本を開くと、何時間も顔を上げない。|Sekali ia membuka buku, berjam-jam ia tidak mengangkat muka.
+204|山の上で食べるおにぎりは、格別に美味い。|Nasi kepal yang dimakan di puncak gunung enaknya istimewa.
+205|彼女は人の話を聞き出すのが上手い。|Ia pandai menggali cerita orang.
+206|この漬物、ご飯と一緒ならいくらでもいける。|Acar ini, kalau dimakan dengan nasi, bisa habis berapa pun.
+207|走るのは苦手だが、歩くのならどこまでもいける。|Saya lemah berlari, tetapi kalau berjalan, sejauh apa pun sanggup.
+208|お茶が渋いので、お湯を少し足した。|Karena tehnya sepat, saya menambah sedikit air panas.
+209|若いのに演歌が好きとは、ずいぶん渋い趣味だね。|Masih muda tapi suka enka, seleramu klasik sekali, ya.
+210|このソースは味が諄いので、半分残してしまった。|Saus ini rasanya terlalu pekat sehingga separuhnya saya sisakan.
+211|部長の説明は諄くて、途中で眠くなった。|Penjelasan kepala bagian bertele-tele sampai saya mengantuk di tengah jalan.
+212|部活の帰りに、駅前のファミレスで宿題をした。|Sepulang ekskul, saya mengerjakan PR di restoran keluarga depan stasiun.
+213|記念日に、フランス料理のフルコースを予約した。|Untuk hari peringatan, saya memesan santapan lengkap masakan Prancis.
+214|図書館から本の返却を催促するはがきが来た。|Datang kartu pos dari perpustakaan yang menagih pengembalian buku.
+215|店を出る前に、まとめて会計を済ませた。|Sebelum meninggalkan toko, saya menyelesaikan pembayaran sekaligus.
+216|朝食はバイキングなので、つい食べすぎてしまう。|Sarapannya prasmanan, jadi saya cenderung kekenyangan.
+217|使い終わったトレイは、返却口に戻してください。|Nampan yang sudah dipakai harap dikembalikan ke loket pengembalian.
+218|料理は、器によっておいしそうに見えるものだ。|Masakan bisa tampak lezat tergantung wadahnya.
+219|引っ越しの箱を三段に重ねて置いた。|Saya menumpuk kardus pindahan tiga tingkat.
+220|祖父は年を重ねるにつれて、穏やかになった。|Makin bertambah usia, Kakek makin lembut.
+221|市場の店先には、新鮮な魚がずらりと並んでいた。|Di depan kios pasar, ikan segar berderet banyak.
+222|この地方では、昔からいもを主食にしてきた。|Di daerah ini, sejak dulu umbi dijadikan makanan pokok.
+223|暑い日は、生の野菜に塩をかけるだけでうまい。|Di hari panas, sayur mentah cukup ditaburi garam sudah enak.
+224|夏は生物を長く持ち歩かないほうがいい。|Di musim panas, sebaiknya jangan lama-lama membawa makanan mentah.
+225|店の特製のたれが、焼き鳥の味を引き立てる。|Saus racikan khusus toko itu menonjolkan rasa yakitori.
+226|忙しくても、粗末な食事ばかりでは体を壊す。|Sesibuk apa pun, kalau hanya makan seadanya, badan bisa rusak.
+227|山小屋は粗末な造りだったが、雨風は防げた。|Pondok gunung itu dibangun sederhana sekali, tetapi mampu menahan angin dan hujan.
+228|入場券は、公式サイトから購入できます。|Tiket masuk bisa dibeli dari situs resmi.
+229|閉店前の総菜は、三割引きでお買い得だ。|Lauk siap santap menjelang tutup didiskon tiga puluh persen, sungguh untung.
+230|学生でも通える手頃な料金の教室を探した。|Saya mencari kursus bertarif terjangkau yang bisa diikuti mahasiswa.
+231|傷のある品だったので、少し値引きしてもらえた。|Karena barangnya ada goresan, saya diberi sedikit potongan harga.
+232|パンを五つ買ったら、御負けに一つ付けてくれた。|Saat membeli lima roti, saya diberi satu sebagai bonus.
+233|何度も通ううちに、八百屋が御負けしてくれるようになった。|Setelah sering datang, penjual sayur jadi mau mengurangi harga.
+234|開封した商品は、原則として返品できません。|Barang yang sudah dibuka pada prinsipnya tidak bisa dikembalikan.
+235|公演が中止になり、チケット代は全額返金された。|Pertunjukan batal dan uang tiket dikembalikan penuh.
+236|原料の不足で、チョコレートの価格が上がった。|Karena bahan baku langka, harga cokelat naik.
+237|彼の部屋には、高価な楽器がいくつも置かれている。|Di kamarnya ada beberapa alat musik mahal.
+238|寄付する金額は、一人一人の自由だ。|Jumlah uang yang disumbangkan bebas ditentukan tiap orang.
+239|この地図は古いが、資料としての価値がある。|Peta ini tua, tetapi bernilai sebagai bahan rujukan.
+240|値段を下げても、品質は落としたくない。|Meski harga diturunkan, saya tidak ingin kualitasnya turun.
+241|会計のとき、消費税の分が足りないことに気づいた。|Saat membayar, saya sadar uangnya kurang sebesar pajak konsumsi.
+242|祖父の集めた切手が、オークションで高く売れた。|Prangko koleksi Kakek terjual mahal di lelang.
+243|この町の名物は、味噌をぬった焼き団子だ。|Makanan khas kota ini adalah dango panggang berlumur miso.
+244|近くの店にない参考書を、本屋で取り寄せた。|Saya memesan lewat toko buku sebuah buku rujukan yang tak ada di toko sekitar.
+245|この機械は精密なので、丁寧に扱ってください。|Mesin ini presisi, jadi tolong perlakukan dengan hati-hati.
+246|あの先輩は、後輩を子供のように扱う。|Senior itu memperlakukan juniornya seperti anak kecil.
+247|冷蔵庫の音が大きくなり、買い換えを考えている。|Bunyi kulkas makin keras, saya mempertimbangkan beli yang baru.
+248|来月、駅前の新しいマンションが売り出される。|Bulan depan apartemen baru di depan stasiun mulai dijual.
+249|新聞に挟まれたチラシで、特売日を確かめた。|Saya mengecek hari obral dari selebaran yang terselip di koran.
+250|雑誌の割引券をはさみで切り取った。|Saya menggunting kupon diskon dari majalah.
+251|牛乳を一パック飲んでから出かけた。|Saya berangkat setelah minum satu kotak susu.
+252|寝る前に、顔にパックをするのが姉の日課だ。|Memakai masker wajah sebelum tidur adalah rutinitas kakak perempuan saya.
+253|贈り物なので、きれいに包装してもらった。|Karena untuk hadiah, saya minta dibungkus rapi.
+254|試食したソーセージがおいしくて、二袋も買った。|Sosis yang saya cicipi enak sekali, sampai beli dua bungkus.
+255|サイズが不安だったので、ズボンを試着した。|Karena ragu soal ukurannya, saya mencoba dulu celananya.
+256|一日のうち、睡眠が占める割合はおよそ三割だ。|Porsi tidur dalam sehari sekitar tiga puluh persen.
+257|友人と同じ本を贈ってしまい、ダブってしまった。|Saya dan teman menghadiahkan buku yang sama, jadi dobel.
+258|こんな雨の中を出かけるのは止したほうがいい。|Sebaiknya urungkan pergi di tengah hujan begini.
+259|初めての料理にしては、割とうまくできた。|Untuk masakan pertama, hasilnya lumayan bagus.
+260|写真で見た像より、実物はずっと大きかった。|Patung aslinya jauh lebih besar daripada yang di foto.
+261|最後の一粒まで、ご飯を残さず食べた。|Saya menghabiskan nasi sampai butir terakhir.
+262|机の周りに、本を置くスペースがもうない。|Di sekitar meja sudah tidak ada ruang untuk menaruh buku.
+263|現在、この橋は工事のため通れません。|Saat ini jembatan ini tidak bisa dilewati karena pekerjaan konstruksi.
+264|過去の記録を調べて、洪水の起きやすい場所を知った。|Dengan memeriksa catatan masa lalu, saya tahu tempat yang rawan banjir.
+265|長い年月をかけて、川は深い谷をつくった。|Dalam rentang waktu yang panjang, sungai membentuk lembah yang dalam.
+266|卒業してから、あっという間に月日が流れた。|Sejak lulus, waktu berlalu begitu cepat.
+267|面談の日時は、後ほどメールでお知らせします。|Tanggal dan jam pertemuan akan kami beri tahukan lewat surel.
+268|今日では、電話一つで海外と顔を見て話せる。|Dewasa ini, dengan satu ponsel kita bisa bicara tatap muka dengan orang di luar negeri.
+269|父は八十年代の音楽ばかり聴いている。|Ayah hanya mendengarkan musik era delapan puluhan.
+270|この公園には、年間百万人が訪れる。|Taman ini dikunjungi satu juta orang per tahun.
+271|出土した皿の年代を、専門家が調べている。|Para ahli sedang meneliti dari zaman mana piring temuan galian itu.
+272|この温泉は年中無休で営業している。|Pemandian air panas ini buka sepanjang tahun tanpa libur.
+273|彼は年中眠そうな顔をしている。|Ia selalu bermuka mengantuk.
+274|本年も、どうぞよろしくお願いいたします。|Di tahun ini pun, mohon kerja samanya.
+275|日中は暑いが、朝晩は上着が必要だ。|Siang hari panas, tetapi pagi dan malam perlu jaket.
+276|夜間の診療は、裏の入口から入ってください。|Untuk berobat malam hari, silakan masuk dari pintu belakang.
+277|担当者は只今席を外しております。|Petugas yang bersangkutan saat ini sedang tidak di tempat.
+278|先ほどお電話をくださった方でしょうか。|Apakah Anda yang tadi menelepon?
+279|近々、駅の南口に図書館ができるそうだ。|Katanya dalam waktu dekat akan ada perpustakaan di pintu selatan stasiun.
+280|詳しい結果は、後日郵送いたします。|Hasil lengkapnya akan kami kirim lewat pos di kemudian hari.
+281|小さな苗も、軈て大きな木になるだろう。|Bibit kecil ini pun lambat laun akan menjadi pohon besar.
+282|今は隠せても、いずれ本当のことは知られる。|Sekalipun sekarang bisa ditutupi, suatu saat kebenaran akan diketahui.
+283|今後の予定については、来週相談しましょう。|Soal rencana ke depan, kita bicarakan minggu depan.
+284|駅に着いたときには、終電は既に出たあとだった。|Saat saya tiba di stasiun, kereta terakhir sudah berangkat.
+285|会場の場所は、予め地図で確認しておいた。|Lokasi acara sudah saya cek di peta sebelumnya.
+286|新しい方法は、従来より時間が半分で済む。|Cara baru hanya butuh separuh waktu dibanding cara yang lazim.
+287|嵐の去ったあくる朝は、空が青く澄んでいた。|Pagi berikutnya setelah badai berlalu, langit biru jernih.
+288|大雨で、電車が一時運転を見合わせた。|Karena hujan lebat, kereta sempat berhenti beroperasi.
+289|命を救ってくれた医者の恩は、一生忘れない。|Jasa dokter yang menyelamatkan nyawa saya tak akan saya lupakan seumur hidup.
+290|彼は一生を虫の研究にささげた。|Ia mengabdikan seluruh hidupnya untuk meneliti serangga.
+291|永遠に続く平和を、人々は願っている。|Orang-orang mendambakan perdamaian yang kekal.
+292|山頂で夜明けを迎えるため、夜中に出発した。|Kami berangkat tengah malam demi menyambut fajar di puncak.
+293|合宿の起床時間は、朝の六時だ。|Jam bangun di pemusatan latihan adalah pukul enam pagi.
+294|疲れた乗客が、ドアに凭れて眠っている。|Penumpang yang lelah tidur bersandar di pintu.
+295|夜遅く天ぷらを食べたら、胃が凭れた。|Makan tempura larut malam membuat perut saya terasa berat.
+296|彼は体質に合わず、乳製品を控えている。|Karena tidak cocok dengan tubuhnya, ia mengurangi produk susu.
+297|食後の洗い物は、父が引き受けている。|Cuci piring sehabis makan jadi urusan Ayah.
+298|祖母は毎朝の体操を欠かしたことがない。|Nenek tak pernah melewatkan senam pagi.
+299|不在だったので、夕方にもう一度配達してもらった。|Karena tadi tidak di rumah, saya minta diantar lagi sore hari.
+300|大きな見出しが目に入り、思わず記事を読んだ。|Judul besar itu tertangkap mata, dan tanpa sadar saya membaca artikelnya.
+301|この件については、私は一切関係ありません。|Dalam urusan ini saya sama sekali tidak terlibat.
+302|仕事の合間に、資格の勉強をしている。|Di sela pekerjaan, saya belajar untuk ujian sertifikasi.
+303|母はてきぱきと朝食の準備を済ませた。|Ibu menyiapkan sarapan dengan cekatan.
+304|前の車との間を十分に空けて走る。|Saya berkendara dengan menjaga jarak cukup dari mobil depan.
+305|空港の周辺には、ホテルが次々と建っている。|Di sekitar bandara, hotel dibangun satu demi satu.
+306|彼は周囲の反対を押し切って、店を始めた。|Ia membuka toko meski ditentang orang-orang di sekitarnya.
+307|会議の後で、少し時間をもらえますか。|Boleh minta waktu sebentar setelah rapat?
+308|狭い山道では、登山者同士が声をかけて擦れ違う。|Di jalur gunung yang sempit, para pendaki saling menyapa saat berpapasan.
+309|赤ん坊が床を這って、おもちゃに近づいた。|Bayi merangkak di lantai mendekati mainan.
+310|汗をかいたので、シャツを替えた。|Karena berkeringat, saya mengganti kemeja.
+311|面接の前に、鏡を見て髪を整えた。|Sebelum wawancara, saya merapikan rambut di depan cermin.
+312|研究に集中できる環境を整える必要がある。|Perlu menata lingkungan agar bisa fokus meneliti.
+313|忙しくて、ここ数日は碌に寝ていない。|Karena sibuk, beberapa hari ini saya tidak tidur dengan layak.
+314|勉強と遊びに、減り張りを付ける生活がしたい。|Saya ingin hidup yang membedakan dengan tegas waktu belajar dan bermain.
+315|何度も書き直して、やっと手紙が完成した。|Setelah ditulis ulang berkali-kali, akhirnya surat itu selesai.
+316|駅の改修工事は、ほぼ予定どおりに進んでいる。|Renovasi stasiun berjalan hampir sesuai jadwal.
+317|寄り道をして帰ったら、母に心配された。|Ibu cemas karena saya mampir-mampir dulu sebelum pulang.
+318|腐りやすい食物は、すぐ冷蔵庫に入れる。|Bahan makanan yang cepat busuk langsung saya masukkan kulkas.
+319|料理中は、窓を開けて換気をしよう。|Saat memasak, mari buka jendela untuk pertukaran udara.
+320|議論が熱くなったので、一旦休憩を取った。|Karena perdebatan memanas, kami istirahat sejenak.
+321|ベランダの物干しに、布団を並べた。|Saya membentangkan kasur lipat di jemuran balkon.
+322|久しぶりに、家族全員が食卓を囲んだ。|Setelah sekian lama, seluruh keluarga duduk mengelilingi meja makan.
+323|面倒な書類は後回しにしがちだ。|Saya cenderung menunda dokumen yang merepotkan.
+324|予算が足りず、旅行の日数を一日削った。|Karena anggaran kurang, lama wisata saya pangkas sehari.
+325|試験の朝、鉛筆をていねいに削った。|Pagi hari ujian, saya meraut pensil dengan teliti.
+326|彼女は看護師になる夢を叶えた。|Ia berhasil mewujudkan impian menjadi perawat.
+327|椅子の高さは、このレバーで調節できる。|Tinggi kursi bisa diatur dengan tuas ini.
+328|温泉宿で、ゆったりとした時間を過ごした。|Di penginapan air panas, saya menghabiskan waktu dengan santai.
+329|家ではゆったりした服を着ている。|Di rumah saya memakai baju yang longgar.
+330|この通りでは、昔は馬の売り買いが行われていた。|Di jalan ini dulu berlangsung jual beli kuda.
+331|目を閉じると、祖母の笑顔を思い浮かべることができる。|Saat memejamkan mata, saya bisa membayangkan senyum Nenek.
+332|考え事をしていると、つい独り言が出る。|Kalau sedang berpikir, tanpa sadar saya bicara sendiri.
+333|風呂場の鏡が、湯気で真っ白になった。|Cermin kamar mandi memutih oleh uap.
+334|犬は知らない荷物の匂いを熱心に嗅いだ。|Anjing itu dengan tekun mengendus barang yang tidak dikenalnya.
+335|枕を変えてから、寝付きがよくなった。|Sejak ganti bantal, saya lebih cepat terlelap.
+336|空き巣が増えているので、用心してください。|Pencurian rumah kosong meningkat, harap waspada.
+337|一人暮らしを始めて、炊事の大変さを知った。|Sejak tinggal sendiri, saya tahu repotnya urusan masak.
+338|一週間の献立を決めてから、買い物に行く。|Saya pergi belanja setelah menentukan menu seminggu.
+339|流しに汚れた皿がたまっている。|Piring kotor menumpuk di bak cuci.
+340|パンを小さく千切って、鳩にやった。|Saya menyobek roti kecil-kecil lalu memberikannya kepada merpati.
+341|猫舌なので、みそ汁を冷ましてから飲む。|Lidah saya tak tahan panas, jadi sup miso saya dinginkan dulu.
+342|大根がやわらかく煮えるまで、弱火にしておく。|Biarkan api kecil sampai lobaknya matang empuk.
+343|この店は味付けが薄めで、毎日でも食べられる。|Bumbu toko ini agak ringan, tiap hari pun sanggup makan.
+344|濃すぎるジュースは、水で薄めて飲む。|Jus yang terlalu kental saya encerkan dengan air.
+345|玉ねぎは、炒めると甘みが増す。|Bawang bombai bertambah manis kalau ditumis.
+346|狭い台所を、収納の工夫で使いやすくした。|Dengan akal dalam penyimpanan, dapur sempit saya buat nyaman dipakai.
+347|お礼の品に、短い手紙を添えた。|Saya menyertakan surat pendek pada bingkisan terima kasih.
+348|電車のドアに、かばんのひもを挟まれた。|Tali tas saya terjepit pintu kereta.
+349|塩の加減を間違えて、スープが辛くなった。|Saya salah takar garam sehingga supnya keasinan.
+350|冷蔵庫に二時間入れると、ゼリーが固まる。|Setelah dua jam di kulkas, agar-agarnya mengeras.
+351|子供がソフトクリームを大事そうに舐めている。|Anak itu menjilati es krim lembutnya seperti barang berharga.
+352|ぬれたまま放置した靴下は臭い。|Kaus kaki yang dibiarkan basah berbau.
+353|話に夢中で、せっかくのラーメンが冷めてしまった。|Keasyikan mengobrol, ramen yang dinanti jadi dingin.
+354|停電に備えて、電池を余分に買っておいた。|Untuk jaga-jaga mati listrik, saya membeli baterai lebih.
+355|残ったカレーは、ふた付きの容器に移した。|Sisa kari saya pindahkan ke wadah bertutup.
+356|賞味期限が近いヨーグルトから食べる。|Saya makan dulu yogurt yang tanggal kedaluwarsanya dekat.
+357|友人の誕生日に、手作りのケーキを持っていった。|Saya membawa kue buatan sendiri ke ulang tahun teman.
+358|村の人々は、遠くから来た客を心から持て成した。|Warga desa menjamu tamu dari jauh dengan sepenuh hati.
+359|袋の穴から、しょうゆが漏れていた。|Kecap asin merembes dari lubang di kantong.
+360|会議の内容が、外部に漏れたらしい。|Rupanya isi rapat bocor ke pihak luar.
+361|かばんの中がごちゃごちゃで、鍵が見つからない。|Isi tas berantakan sampai kunci tidak ketemu.
+362|このうわさの元をたどると、一通のメールだった。|Kalau ditelusuri, sumber gosip ini adalah sebuah surel.
+363|使った道具は、元の場所に戻してください。|Kembalikan alat yang sudah dipakai ke tempat asalnya.
+364|人が近づくと、照明が自動的につく。|Lampu menyala otomatis saat ada orang mendekat.
+365|出かける前に、床を颯と掃いた。|Sebelum pergi, saya menyapu lantai sekilat.
+366|閉館後は、清掃の人たちが館内を回る。|Setelah gedung tutup, petugas kebersihan berkeliling di dalam.
+367|魚の小骨を、箸で丁寧に取り除いた。|Saya membuang duri halus ikan dengan sumpit secara teliti.
+368|この服は、肌にやさしい素材でできている。|Pakaian ini terbuat dari bahan yang lembut di kulit.
+369|画面に残り時間が表示される。|Sisa waktu ditampilkan di layar.
+370|図書館の本は、内容ごとに分類されている。|Buku perpustakaan diklasifikasikan menurut isinya.
+371|洗剤が残らないように、食器をよく濯ぐ。|Bilas peralatan makan dengan baik agar sabunnya tidak tertinggal.
+372|歯を磨いたあと、水で口を濯いだ。|Setelah menyikat gigi, saya berkumur dengan air.
+373|このタオルは、水の吸収がとてもいい。|Handuk ini sangat baik menyerap air.
+374|雨の中で遊んだ子供の靴は、泥だらけだった。|Sepatu anak yang bermain di tengah hujan penuh lumpur.
+375|昔の人の知恵には、今も学ぶことが多い。|Dari kearifan orang zaman dulu masih banyak yang bisa dipelajari.
+376|可燃塵は、月曜と木曜の朝に出す。|Sampah bakar dikeluarkan Senin dan Kamis pagi.
+377|空き缶は資源塵として、別の袋に入れる。|Kaleng kosong dimasukkan ke kantong terpisah sebagai sampah daur ulang.
+378|壊れたソファを粗大塵に出すには、予約が要る。|Membuang sofa rusak sebagai sampah besar harus memesan dulu.
+379|古新聞をひもでまとめて、回収の日に出した。|Saya mengikat koran bekas dan mengeluarkannya pada hari pengumpulan.
+380|ごみの分別は、国や町によって違う。|Pemilahan sampah berbeda tiap negara dan kota.
+381|指定の塵袋は、コンビニでも買える。|Kantong sampah resmi juga bisa dibeli di minimarket.
+382|魚をさばいた手が、まだ生臭い。|Tangan yang habis membersihkan ikan masih amis.
+383|浜には、大小さまざまな石が転がっている。|Di pantai berserakan batu berbagai ukuran, besar dan kecil.
+384|赤ん坊は、眠りながら指をしゃぶっていた。|Bayi itu mengisap jari sambil tidur.
+385|父は慣れない手つきで、お襁褓を替えた。|Ayah mengganti popok dengan gerakan yang canggung.
+386|あの双子は声まで似ていて、電話では区別できない。|Si kembar itu sampai suaranya mirip, di telepon tak bisa dibedakan.
+387|寄付する衣類は、洗ってから箱に入れる。|Pakaian yang akan disumbangkan dicuci dulu sebelum masuk kardus.
+388|季節に合わせて、たんすの中身を入れ替える。|Isi lemari saya tukar menyesuaikan musim.
+389|戦争は、人の心を狂わせることがある。|Perang kadang membuat jiwa manusia jadi tidak waras.
+390|この時計は、一日に五分も狂う。|Jam ini melenceng sampai lima menit sehari.
+391|古い家具の処分に困っている。|Saya bingung membuang perabot lama.
+392|規則を破った学生は、停学の処分を受けた。|Mahasiswa yang melanggar aturan dikenai tindakan skors.
+393|不用品を市に出したら、意外によく売れた。|Saat barang tak terpakai saya jajakan di pasar loak, ternyata laris.
+394|瓶のラベルは、お湯につけると剥がしやすい。|Label botol mudah dilepas kalau direndam air panas.
+395|机の上に、書類の束が置いてあった。|Di atas meja ada seikat dokumen.
+396|髪が邪魔なので、後ろで一つに縛った。|Karena rambut mengganggu, saya mengikatnya jadi satu di belakang.
+397|本は重いから、小さい段ボールに詰めよう。|Buku itu berat, jadi kemas di kardus kecil saja.
+398|箱のふたを、ガムテープでしっかり閉じた。|Saya menutup rapat tutup kardus dengan lakban.
+399|脱いだ服を、かごに押し込んだ。|Saya menjejalkan baju yang dilepas ke keranjang.
+400|風船が木の枝に引っ掛かって、取れない。|Balon tersangkut di dahan pohon dan tidak bisa diambil.
+401|彼の説明には、どこか引っ掛かるところがある。|Ada bagian dari penjelasannya yang terasa mengganjal.
+402|腰を痛めないように、荷物はゆっくり持ち上げる。|Angkat barang perlahan agar pinggang tidak cedera.
+403|祭りでは、若者たちがみこしを担ぐ。|Di festival, para pemuda memikul tandu dewa.
+404|一日中歩き回って、すっかり草臥れた。|Berkeliling jalan kaki seharian, saya benar-benar capek.
+405|草臥れた革のかばんを、父はまだ使っている。|Ayah masih memakai tas kulit yang sudah usang.
+406|窓の隙間から、冷たい風が入ってくる。|Angin dingin masuk dari celah jendela.
+407|箱の中身は、開けてからのお楽しみだ。|Isi kotaknya kejutan sampai dibuka.
+408|さっさと宿題を片付けて、遊びに行こう。|Cepat bereskan PR, lalu pergi bermain.
+409|軒先に柿を吊るして、干し柿を作る。|Kesemek digantung di bawah atap untuk dijadikan kesemek kering.
+410|正に私が探していたのは、この写真だ。|Persis foto inilah yang saya cari.
+411|彼の活躍は、正に期待どおりだった。|Kiprahnya memang benar-benar sesuai harapan.
+412|居心地がいいので、この喫茶店に長居してしまう。|Karena nyaman, saya betah berlama-lama di kedai kopi ini.
+413|社長が代わって、職場の雰囲気が一変した。|Direktur berganti dan suasana kantor berubah total.
+414|いい求人を逃さないように、常にアンテナを張る。|Saya selalu memasang mata dan telinga agar tidak melewatkan lowongan bagus.
+415|屋根のアンテナが倒れて、テレビが映らない。|Antena di atap roboh dan televisi tidak bisa tampil.
+416|修理代が高いなら、いっそ新品を買おうか。|Kalau ongkos servisnya mahal, apa sekalian beli baru saja.
+417|日が暮れると、街に明かりがともる。|Saat matahari terbenam, lampu-lampu kota menyala.
+418|人口が都市に集中し、村の学校が閉じられた。|Penduduk memusat di perkotaan sehingga sekolah desa ditutup.
+419|下町には、昔ながらの銭湯が残っている。|Di kawasan kota lama masih ada pemandian umum gaya dulu.
+420|この土地は水はけがよく、果物の栽培に向いている。|Tanah ini drainasenya baik, cocok untuk menanam buah.
+421|朝の魚市場は、活気にあふれていた。|Pasar ikan pagi hari penuh semangat.
+422|夜になると、この道は人通りがほとんどなくなる。|Malam hari, jalan ini nyaris tanpa orang lewat.
+423|あの店は人気があり、客の列が絶えることがない。|Toko itu populer, antrean pelanggannya tak pernah putus.
+424|自転車を押して、急な坂を上った。|Saya mendorong sepeda mendaki tanjakan curam.
+425|夕方になり、辺りが急に暗くなった。|Menjelang petang, sekeliling mendadak gelap.
+426|学校付近では、車の速度を落としてください。|Di dekat sekolah, harap kurangi kecepatan kendaraan.
+427|丘の上に、新しい住宅が並び始めた。|Di atas bukit, rumah-rumah baru mulai berderet.
+428|大雨のため、この地区には避難の指示が出た。|Karena hujan lebat, kawasan ini mendapat perintah mengungsi.
+429|二つの駅の中間に、大きな公園がある。|Di tengah antara dua stasiun ada taman besar.
+430|この川が、二つの県の境になっている。|Sungai ini menjadi batas dua prefektur.
+431|強い雨が、斜めに降りつけてきた。|Hujan deras turun menerpa secara miring.
+432|定員を超えた場合は、抽選で参加者を決めます。|Bila melebihi kuota, peserta ditentukan lewat undian.
+433|津波の警報が出たら、高い所へ避難してください。|Jika ada peringatan tsunami, mengungsilah ke tempat tinggi.
+434|消防士は毎日厳しい訓練を重ねている。|Petugas pemadam berlatih keras setiap hari.
+435|夜は警備員が一時間おきに校内を見回る。|Malam hari, satpam berkeliling kompleks sekolah tiap satu jam.
+436|彼は客との間に、長い年月をかけて信頼を築いた。|Ia membangun kepercayaan dengan pelanggan selama bertahun-tahun.
+437|かかる費用の見当もつかない。|Saya sama sekali tidak bisa mengira biayanya.
+438|トンネルの壁の落書きを、住民が消している。|Warga menghapus coretan di dinding terowongan.
+439|台風に備えて、堤防の強化が進められている。|Penguatan tanggul digarap untuk menghadapi topan.
+440|自治体によって、子育ての支援に差がある。|Dukungan pengasuhan anak berbeda antar pemerintah daerah.
+441|新しい知事は、観光に力を入れると述べた。|Gubernur baru menyatakan akan menggenjot pariwisata.
+442|周りの期待に応えようと、彼は必死に練習した。|Ia berlatih mati-matian demi memenuhi harapan orang sekitar.
+443|道路の建設には、住民の理解が欠かせない。|Pembangunan jalan tidak bisa tanpa pengertian warga.
+444|受付で身分証明書の提示を求められた。|Di meja penerimaan saya diminta menunjukkan surat identitas.
+445|用紙に名前と生年月日を記入してください。|Isikan nama dan tanggal lahir pada formulir.
+446|駅の建て替えを求めて、多くの署名が集まった。|Terkumpul banyak tanda tangan yang menuntut pembangunan ulang stasiun.
+447|先生の指摘を受けて、論文を修正した。|Saya merevisi makalah berdasarkan masukan dosen.
+448|祖父母は年金で静かに暮らしている。|Kakek dan nenek hidup tenang dengan uang pensiun.
+449|市の体育施設は、誰でも安く利用できる。|Fasilitas olahraga kota bisa dipakai siapa saja dengan murah.
+450|兄は大学で建築を学び、橋の設計を夢見ている。|Kakak belajar arsitektur di universitas dan bercita-cita merancang jembatan.

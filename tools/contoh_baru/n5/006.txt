@@ -1,0 +1,94 @@
+627|家族の中で父が一番背が高いです。|Di keluarga saya, ayah yang paling tinggi.
+628|息子は二十歳に成りました。|Putra saya sudah berumur dua puluh tahun.
+629|将来、看護師に成りたいです。|Kelak saya ingin menjadi perawat.
+630|春は花がたくさんさきます。|Di musim semi banyak bunga bermekaran.
+631|夏は海へ行きたくなります。|Saat musim panas saya jadi ingin ke laut.
+632|秋は食べ物がおいしいです。|Di musim gugur makanan terasa enak.
+633|冬の朝は起きるのがつらいです。|Pagi di musim dingin berat untuk bangun.
+634|テーブルの上に花をかざります。|Saya menghias meja dengan bunga.
+635|今夜は月がとてもきれいです。|Malam ini bulannya sangat indah.
+636|公園へ花見に行きました。|Saya pergi melihat bunga sakura di taman.
+637|川のそばの桜がさきました。|Bunga sakura di tepi sungai sudah mekar.
+638|夏の夜、花火を見ました。|Saya menonton kembang api di malam musim panas.
+639|山の紅葉[もみじ]が赤くなりました。|Daun maple di gunung sudah memerah.
+640|これは初めて食べる料理です。|Ini masakan yang baru pertama kali saya makan.
+641|一度京都へ行ったことがあります。|Saya pernah sekali pergi ke Kyoto.
+642|この映画は何回も見ました。|Film ini sudah berkali-kali saya tonton.
+643|私[わたし]は一度も雪を見たことがありません。|Saya belum pernah sekali pun melihat salju.
+644|公園のベンチで休みました。|Saya beristirahat di bangku taman.
+645|夕方、近所を散歩します。|Sore hari saya berjalan-jalan di sekitar rumah.
+646|この本は迚もおもしろいです。|Buku ini sangat menarik.
+647|本当にありがとうございました。|Terima kasih banyak, sungguh.
+648|是非うちに遊びに来てください。|Datanglah main ke rumah saya.
+649|「行きますか。」「勿論です。」|"Anda ikut?" "Tentu saja."
+650|母と買い物に行きます。|Saya pergi berbelanja dengan ibu.
+651|メニューを下さい。|Minta menunya.
+652|パンと牛乳を買いました。|Saya membeli roti dan susu.
+653|かばんの中に本やノートがあります。|Di dalam tas ada buku, buku catatan, dan lain-lain.
+654|このくつは幾らですか。|Sepatu ini berapa harganya?
+655|これは五百円[えん]です。|Ini harganya 500 yen.
+656|この時計は高いですね。|Jam ini mahal, ya.
+657|あの店のやさいは安いです。|Sayur di toko itu murah.
+658|切手を百枚買いました。|Saya membeli seratus lembar prangko.
+659|この本は千ページあります。|Buku ini tebalnya seribu halaman.
+660|この町には三万人住んでいます。|Kota ini dihuni tiga puluh ribu orang.
+661|日本の人口は一億人より多いです。|Penduduk Jepang lebih dari seratus juta.
+662|財布には一円[いちえん]もありません。|Di dompet tidak ada uang satu yen pun.
+663|十円[じゅうえん]足りません。|Kurang sepuluh yen.
+664|このペンは百円[ひゃくえん]です。|Pena ini seratus yen.
+665|友達に千円[せんえん]かりました。|Saya meminjam seribu yen dari teman.
+666|一万円[いちまんえん]札をくずしてください。|Tolong pecahkan uang sepuluh ribu yen ini.
+667|あの家は一億円[いちおくえん]だそうです。|Katanya rumah itu harganya seratus juta yen.
+668|一寸待ってください。|Tunggu sebentar.
+669|では、また明日。|Kalau begitu, sampai besok.
+670|じゃ、私[わたし]は帰ります。|Kalau begitu, saya pulang dulu.
+671|旅行にはお金がかかります。|Berwisata perlu biaya.
+672|レジでお金を払います。|Saya membayar di kasir.
+673|お釣りは五十円です。|Kembaliannya lima puluh yen.
+674|すみません、細かいお金がありません。|Maaf, saya tidak punya uang kecil.
+675|千円で足りますか。|Apakah seribu yen cukup?
+676|日本の生活になれました。|Saya sudah terbiasa dengan kehidupan di Jepang.
+677|この国は物価が安いので、生活しやすいです。|Harga di negara ini murah sehingga hidup jadi mudah.
+678|たまごは幾つありますか。|Ada berapa telur?
+679|全部で千二百円です。|Semuanya 1.200 yen.
+680|りんごを一つ食べました。|Saya makan satu apel.
+681|いすを二つ持ってきてください。|Tolong bawakan dua kursi.
+682|ケーキを三つください。|Minta tiga kue.
+683|つくえが四つあります。|Ada empat meja.
+684|みかんを五つもらいました。|Saya mendapat lima jeruk.
+685|箱が六つつんであります。|Ada enam kotak yang ditumpuk.
+686|この町には橋が七つあります。|Kota ini punya tujuh jembatan.
+687|パンを八つ買いました。|Saya membeli delapan roti.
+688|まんじゅうが九つ入っています。|Isinya sembilan kue manju.
+689|娘は今年、十[とお]になります。|Putri saya tahun ini berumur sepuluh tahun.
+690|この店は朝七時に開きます。|Toko ini buka pukul tujuh pagi.
+691|駅の前に新しいパン屋ができました。|Ada toko roti baru di depan stasiun.
+692|デパートで母へのプレゼントを買いました。|Saya membeli hadiah untuk ibu di toserba.
+693|うちの隣にコンビニがあります。|Ada minimarket di sebelah rumah saya.
+694|あの店では古い本を売っています。|Toko itu menjual buku bekas.
+695|くつの売り場は三かいです。|Konter sepatu ada di lantai tiga.
+696|パンのコーナーはおくにあります。|Bagian roti ada di belakang.
+697|本を棚にならべます。|Saya menata buku di rak.
+698|このページをコピーしてください。|Tolong fotokopi halaman ini.
+699|映画のチケットを二枚買いました。|Saya membeli dua tiket film.
+700|カタログを見て、いすをえらびます。|Saya memilih kursi dari katalog.
+701|待つ間、雑誌を読みました。|Sambil menunggu saya membaca majalah.
+702|父は毎朝、新聞を読みます。|Ayah membaca koran setiap pagi.
+703|新しい自転車が欲しいです。|Saya ingin sepeda baru.
+704|私[わたし]は漢字を百字読むことが出来ます。|Saya bisa membaca seratus kanji.
+705|家の前に大きい店が出来ました。|Sebuah toko besar sudah berdiri di depan rumah.
+706|こちらが新しい商品でございます。|Ini produk terbaru kami.
+707|何かお探しですか。|Apakah Anda sedang mencari sesuatu?
+708|パスポートを見せてください。|Tolong perlihatkan paspor Anda.
+709|かしこまりました。すぐお持ちします。|Baik, segera kami bawakan.
+710|少々お待ちください。|Mohon tunggu sebentar.
+711|この機械の使い方を教えてください。|Tolong ajari cara memakai mesin ini.
+712|はさみは引き出しの中にあります。|Guntingnya ada di dalam laci.
+713|この店は現金だけです。|Toko ini hanya menerima uang tunai.
+714|駅の銀行でお金を下ろしました。|Saya menarik uang di bank stasiun.
+715|先ず手を洗いましょう。|Pertama-tama mari cuci tangan.
+716|次にやさいを切ります。|Selanjutnya potong sayurnya.
+717|暗証番号を忘れてしまいました。|Saya lupa nomor PIN.
+718|朝ご飯を食べて、それから出かけます。|Saya sarapan, setelah itu berangkat.
+719|はらう金額を見てください。|Silakan lihat jumlah yang harus dibayar.
+720|予約の時間を確認します。|Saya mengecek jam reservasi.

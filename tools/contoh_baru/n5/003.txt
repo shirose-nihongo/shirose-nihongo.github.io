@@ -1,0 +1,110 @@
+251|はじめて会った人に名刺をわたしました。|Saya memberikan kartu nama kepada orang yang baru saya temui.
+252|携帯をうちにわすれました。|Ponsel saya tertinggal di rumah.
+253|新しいスマホがほしいです。|Saya ingin smartphone baru.
+254|時計の電池をかえました。|Saya mengganti baterai jam.
+255|先生の話をノートに書きます。|Saya mencatat penjelasan guru di buku.
+256|紙を一枚ください。|Minta selembar kertas.
+257|予定は手帳に書いてあります。|Jadwalnya tertulis di agenda.
+258|ボールペンで名前を書いてください。|Tulis nama Anda dengan pulpen.
+259|シャープペンシルのしんがありません。|Isi pensil mekaniknya habis.
+260|テストは鉛筆で書きます。|Tes ditulis dengan pensil.
+261|消しゴムをかしてくれませんか。|Bisa pinjami saya penghapus?
+262|パンチで紙にあなをあけます。|Saya melubangi kertas dengan pembolong.
+263|ホッチキスで資料をとじます。|Saya menjilid dokumen dengan stapler.
+264|やぶれたページをセロテープではります。|Saya menempel halaman yang sobek dengan selotip.
+265|はさみで紙を切ります。|Saya menggunting kertas.
+266|箱の中におかしがあります。|Ada kue di dalam kotak.
+267|この学校にはコンピューターがたくさんあります。|Sekolah ini punya banyak komputer.
+268|パソコンでメールを送ります。|Saya mengirim surel dengan PC.
+269|インターネットでホテルをさがしました。|Saya mencari hotel di internet.
+270|会議の資料を作っています。|Saya sedang membuat materi rapat.
+271|ほうちょうで肉を切ります。|Saya memotong daging dengan pisau dapur.
+272|このパソコンを使ってもいいですか。|Boleh saya pakai komputer ini?
+273|たまごは何個[なんこ]ありますか。|Ada berapa butir telur?
+274|パンを一個[いっこ]食べました。|Saya makan satu roti.
+275|みかんを二個[にこ]もらいました。|Saya mendapat dua jeruk.
+276|おにぎりを三個[さんこ]作りました。|Saya membuat tiga onigiri.
+277|駐車場に車が何台[なんだい]ありますか。|Ada berapa mobil di tempat parkir?
+278|うちにはテレビが一台[いちだい]あります。|Di rumah ada satu televisi.
+279|店の前に自転車が二台[にだい]あります。|Di depan toko ada dua sepeda.
+280|タクシーが三台[さんだい]待っています。|Tiga taksi sedang menunggu.
+281|今、何時[なんじ]ですか。|Sekarang jam berapa?
+282|駅まで何分[なんぷん]かかりますか。|Ke stasiun butuh berapa menit?
+283|2時[じ]に友達と会います。|Saya bertemu teman pukul dua.
+284|3時[じ]におやつを食べます。|Saya makan camilan pukul tiga.
+285|会議は1時[じ]に始まります。|Rapat mulai pukul satu.
+286|夜中の2時[じ]まで起きていました。|Saya terjaga sampai pukul dua dini hari.
+287|映画は3時[じ]に終わります。|Filmnya selesai pukul tiga.
+288|あと1分[ぷん]で電車が出ます。|Kereta berangkat satu menit lagi.
+289|このパンは2分[ふん]温めてください。|Hangatkan roti ini selama dua menit.
+290|お湯を入れて3分[ぷん]待ちます。|Tuang air panas lalu tunggu tiga menit.
+291|今は九時半[はん]です。|Sekarang pukul setengah sepuluh.
+292|毎晩十一時ごろねます。|Setiap malam saya tidur sekitar pukul sebelas.
+293|午前は日本語のじゅぎょうがあります。|Pagi hari ada pelajaran bahasa Jepang.
+294|午後から雨がふるそうです。|Katanya akan hujan mulai siang.
+295|今、ばんごはんを作っています。|Sekarang saya sedang memasak makan malam.
+296|ここから駅まで十分ぐらいです。|Dari sini ke stasiun kira-kira sepuluh menit.
+297|今日は本を読む時間がありません。|Hari ini tidak ada waktu untuk membaca buku.
+298|毎日何時間[なんじかん]ねますか。|Anda tidur berapa jam setiap hari?
+299|銀行は九時からです。|Bank buka mulai pukul sembilan.
+300|五時まで働きます。|Saya bekerja sampai pukul lima.
+301|友達とサッカーをしました。|Saya bermain sepak bola dengan teman.
+302|どんな音楽が好きですか。|Anda suka musik seperti apa?
+303|駅の前に人がたくさんいます。|Ada banyak orang di depan stasiun.
+304|となりの人はとても親切です。|Tetangga sebelah sangat ramah.
+305|みんなでうたを歌いましょう。|Ayo kita semua menyanyi.
+306|祖母は八十歳ですが、とても元気です。|Nenek sudah delapan puluh tahun, tetapi sangat sehat.
+307|部屋をきれいにしました。|Saya sudah membersihkan kamar.
+308|あの店員はハンサムですね。|Pelayan toko itu tampan, ya.
+309|この子犬はとてもかわいいです。|Anak anjing ini sangat lucu.
+310|兄の新しい車はかっこいいです。|Mobil baru kakak saya keren.
+311|彼女は頭がいいです。|Dia pintar.
+312|母はいつも優しいです。|Ibu selalu lembut.
+313|先生はユーモアがある人です。|Guru itu orang yang humoris.
+314|弟は背がのびました。|Adik laki-laki saya bertambah tinggi.
+315|このレストランは少し高いです。|Restoran ini agak mahal.
+316|このテーブルは低いです。|Meja ini rendah.
+317|目が少しいたいです。|Mata saya agak sakit.
+318|大きいかばんを持っています。|Saya membawa tas besar.
+319|この字は小さくて読めません。|Huruf ini kecil sehingga tidak terbaca.
+320|きのう髪を切りました。|Kemarin saya potong rambut.
+321|象のはなは長いです。|Belalai gajah panjang.
+322|夏は短いズボンをはきます。|Saat musim panas saya memakai celana pendek.
+323|週末に新しい服を買いました。|Akhir pekan saya membeli baju baru.
+324|このシャツのサイズは少し大きいです。|Ukuran kemeja ini agak besar.
+325|素敵なプレゼントをありがとう。|Terima kasih atas hadiah yang indah.
+326|このいすはデザインがいいです。|Desain kursi ini bagus.
+327|寒いので、あたたかい服を着ます。|Karena dingin, saya memakai baju hangat.
+328|うちに入る前に、コートを脱ぎます。|Saya melepas mantel sebelum masuk rumah.
+329|赤い花をもらいました。|Saya mendapat bunga merah.
+330|今日の空はとても青いです。|Langit hari ini sangat biru.
+331|白い雲がうかんでいます。|Awan putih mengambang.
+332|黒いかばんはだれのですか。|Tas hitam itu milik siapa?
+333|子供が黄色いぼうしをかぶっています。|Anak itu memakai topi kuning.
+334|この店には色々なパンがあります。|Toko ini punya berbagai macam roti.
+335|白いシャツを着て面接に行きます。|Saya pergi wawancara memakai kemeja putih.
+336|このセーターはあたたかいです。|Sweter ini hangat.
+337|コートを着て出かけました。|Saya keluar dengan memakai mantel.
+338|父はスーツで会社に行きます。|Ayah pergi ke kantor memakai setelan jas.
+339|お正月に着物を着ました。|Saya memakai kimono saat Tahun Baru.
+340|出かける前にくつを履きます。|Saya memakai sepatu sebelum keluar.
+341|このズボンは長すぎます。|Celana ini terlalu panjang.
+342|休みの日はジーンズをはきます。|Pada hari libur saya memakai celana jins.
+343|旅行のためにパンツを三枚持って行きます。|Saya membawa tiga celana dalam untuk perjalanan.
+344|姉は長いスカートが好きです。|Kakak perempuan saya suka rok panjang.
+345|新しいくつは少しいたいです。|Sepatu baru ini agak membuat sakit.
+346|くつ下にあながあいています。|Kaus kaki saya bolong.
+347|あついから、ぼうしをかぶりましょう。|Panas, jadi pakailah topi.
+348|このぼうしはよく似合いますね。|Topi ini cocok sekali untuk Anda.
+349|祖父はめがねをかけて新聞を読みます。|Kakek membaca koran sambil memakai kacamata.
+350|海でサングラスをかけました。|Saya memakai kacamata hitam di pantai.
+351|今日は青いネクタイをしています。|Hari ini saya memakai dasi biru.
+352|父の日にネクタイをあげました。|Saya memberikan dasi pada Hari Ayah.
+353|母はきれいな指輪をしています。|Ibu memakai cincin yang cantik.
+354|この時計は三分おくれています。|Jam ini terlambat tiga menit.
+355|重いにもつを持ちます。|Saya membawa barang yang berat.
+356|かばんの中にかぎがあります。|Kuncinya ada di dalam tas.
+357|財布を落としてしまいました。|Dompet saya terjatuh.
+358|放課後、友達と公園で遊びます。|Sepulang sekolah saya bermain di taman dengan teman.
+359|日曜日、友達のうちへ遊びに行きます。|Hari Minggu saya main ke rumah teman.
+360|町を案内しましょう。|Mari saya antar keliling kota.

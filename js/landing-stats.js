@@ -2,41 +2,41 @@
 window.LANDING_STATS = {
  "jlpt": {
   "n5": {
-   "kosakata": 1077,
-   "kanji": 81,
-   "bunpou": 109,
+   "kosakata": 982,
+   "kanji": 100,
+   "bunpou": 118,
    "soal": 2580,
    "paket": 104,
    "ujian": 20
   },
   "n4": {
-   "kosakata": 914,
-   "kanji": 191,
-   "bunpou": 175,
+   "kosakata": 1028,
+   "kanji": 182,
+   "bunpou": 171,
    "soal": 3089,
    "paket": 104,
    "ujian": 20
   },
   "n3": {
-   "kosakata": 1203,
-   "kanji": 367,
-   "bunpou": 213,
+   "kosakata": 1521,
+   "kanji": 347,
+   "bunpou": 203,
    "soal": 3020,
    "paket": 104,
    "ujian": 20
   },
   "n2": {
-   "kosakata": 1659,
-   "kanji": 373,
-   "bunpou": 210,
+   "kosakata": 2070,
+   "kanji": 583,
+   "bunpou": 239,
    "soal": 3275,
    "paket": 104,
    "ujian": 20
   },
   "n1": {
-   "kosakata": 2023,
-   "kanji": 1244,
-   "bunpou": 113,
+   "kosakata": 2199,
+   "kanji": 1024,
+   "bunpou": 183,
    "soal": 4629,
    "paket": 123,
    "ujian": 30
@@ -44,9 +44,9 @@ window.LANDING_STATS = {
  },
  "ssw": {},
  "total": {
-  "kosakataJlpt": 6876,
-  "kanjiJlpt": 2256,
-  "bunpouJlpt": 820,
+  "kosakataJlpt": 7800,
+  "kanjiJlpt": 2236,
+  "bunpouJlpt": 914,
   "soalJlpt": 16593,
   "paketJlpt": 539,
   "ujianJlpt": 110,
@@ -54,11 +54,11 @@ window.LANDING_STATS = {
   "kanjiJft": 444,
   "soalJft": 63,
   "sswBidang": 24,
-  "sswBab": 157,
-  "sswSub": 855,
-  "sswQuiz": 12623,
-  "sswHalamanBuku": 4583,
-  "mensetsu": 1306,
+  "sswBab": 158,
+  "sswSub": 860,
+  "sswQuiz": 26927,
+  "sswHalamanBuku": 4636,
+  "mensetsu": 1407,
   "kana": 0
  }
 };

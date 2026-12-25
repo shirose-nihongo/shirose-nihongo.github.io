@@ -1,0 +1,190 @@
+191|大学での専門は何ですか。|Apa bidang keahlian Anda di universitas?
+192|科学の本を読むのが好きです。|Saya suka membaca buku sains.
+193|医学を勉強して、医者になりたいです。|Saya ingin belajar kedokteran dan menjadi dokter.
+194|彼女は日本の文学にくわしいです。|Dia paham betul sastra Jepang.
+195|どの国にも法律があります。|Setiap negara punya hukum.
+196|教授が歴史について講義しています。|Profesor sedang memberi kuliah tentang sejarah.
+197|明日の会議に出席してください。|Harap hadir di rapat besok.
+198|熱があるので、授業を欠席しました。|Karena demam, saya tidak masuk kelas.
+199|今週中にレポートを書かなければなりません。|Saya harus menulis laporan dalam minggu ini.
+200|卒業のために論文を書いています。|Saya sedang menulis karya ilmiah untuk kelulusan.
+201|レポートの締め切りは金曜日です。|Tenggat laporan hari Jumat.
+202|大学院で地震について研究したいです。|Saya ingin meneliti gempa di pascasarjana.
+203|理科の時間に水で実験しました。|Kami bereksperimen dengan air pada pelajaran IPA.
+204|みんなの意見を紙に纏めました。|Saya merangkum pendapat semua orang di kertas.
+205|日曜日は海のそうじのボランティアをします。|Hari Minggu saya jadi relawan bersih-bersih pantai.
+206|この町の道は複雑な形をしています。|Jalan-jalan di kota ini bentuknya rumit.
+207|海外へ行くにはパスポートが必要です。|Pergi ke luar negeri perlu paspor.
+208|必要な物をメモしておきます。|Saya mencatat barang yang dibutuhkan.
+209|将来のことをよく考えてください。|Pikirkan baik-baik masa depanmu.
+210|分からない漢字は辞典で引きます。|Kanji yang tidak saya tahu saya cari di kamus.
+211|電車の時間をインターネットで調べました。|Saya mencari jam kereta di internet.
+212|出かける前に、鍵を確かめました。|Sebelum pergi saya memastikan kuncinya.
+213|寝る前に、明日の漢字を予習します。|Sebelum tidur saya mempelajari kanji untuk besok.
+214|うちに帰ったら、必ず復習します。|Sesampai di rumah saya selalu mengulang pelajaran.
+215|やっと彼の名前を思い出しました。|Akhirnya saya teringat namanya.
+216|弟は週に二回、塾に行っています。|Adik laki-laki saya ikut bimbingan belajar dua kali seminggu.
+217|宿題をやってから、テレビを見ます。|Saya mengerjakan PR dulu baru menonton TV.
+218|試合に勝てるように頑張ります。|Saya akan berusaha keras agar menang.
+219|田中さんは字がきれいです。|Tulisan tangan Pak Tanaka bagus.
+220|難しい漢字には振り仮名があります。|Kanji yang sulit diberi furigana.
+221|電話で聞いた番号をメモします。|Saya mencatat nomor yang saya dengar di telepon.
+222|日本語の文法は英語と違います。|Tata bahasa Jepang berbeda dengan bahasa Inggris.
+223|使い方を絵で説明しました。|Saya menjelaskan cara pakainya dengan gambar.
+224|この言葉を正しく発音するのは難しいです。|Melafalkan kata ini dengan benar itu sulit.
+225|日本人の友達と日本語で会話します。|Saya bercakap-cakap dalam bahasa Jepang dengan teman orang Jepang.
+226|味がうすいので、塩を足します。|Rasanya hambar, jadi saya tambahkan garam.
+227|アルバイトの経験は仕事で役に立ちます。|Pengalaman kerja paruh waktu berguna dalam pekerjaan.
+228|運転はまだ勉強中です。|Saya masih belajar menyetir.
+229|父は銀行に二十年務めています。|Ayah sudah dua puluh tahun bekerja di bank.
+230|給料をもらったら、靴を買います。|Kalau sudah gajian, saya akan membeli sepatu.
+231|ボーナスで旅行に行きました。|Saya pergi berlibur dengan uang bonus.
+232|車を買うために貯金しています。|Saya menabung untuk membeli mobil.
+233|受付で書類をもらってください。|Ambil berkasnya di bagian penerimaan.
+234|お客様から名刺をいただきました。|Saya menerima kartu nama dari klien.
+235|この店は夜中まで営業しています。|Toko ini buka sampai tengah malam.
+236|朝、近所の人に挨拶します。|Pagi hari saya menyapa tetangga.
+237|午後は部長たちと会議します。|Siang nanti saya rapat dengan para kepala departemen.
+238|毎朝十分間のミーティングがあります。|Setiap pagi ada pertemuan sepuluh menit.
+239|この計画について意見を聞かせてください。|Sampaikan pendapat Anda tentang rencana ini.
+240|いいアイディアが浮かびました。|Terlintas ide bagus di benak saya.
+241|来週のスケジュールを確認します。|Saya mengecek jadwal minggu depan.
+242|来週、福岡へ出張します。|Minggu depan saya dinas ke Fukuoka.
+243|忘れ物をして、うちに戻りました。|Ada barang tertinggal, jadi saya kembali ke rumah.
+244|使ったはさみは元の所に戻してください。|Kembalikan gunting yang sudah dipakai ke tempat semula.
+245|来月から本社で働きます。|Mulai bulan depan saya bekerja di kantor pusat.
+246|社長はいま外出しています。|Direktur utama sedang keluar.
+247|ゲームのルールを説明します。|Saya akan menjelaskan aturan permainannya.
+248|寮の規則を守ってください。|Patuhi peraturan asrama.
+249|旅行の日が決まりました。|Tanggal liburannya sudah ditentukan.
+250|帰国することに決めました。|Saya memutuskan untuk pulang ke negara asal.
+251|両親は留学を許可してくれました。|Orang tua mengizinkan saya belajar ke luar negeri.
+252|この書類に判子を押してください。|Bubuhkan cap di dokumen ini.
+253|寝坊して、会社に遅刻しました。|Saya kesiangan dan terlambat ke kantor.
+254|日本の車の技術はすごいです。|Teknologi mobil Jepang hebat.
+255|会社のパソコンが急に止まりました。|Komputer kantor tiba-tiba macet.
+256|写真を直すソフトを使っています。|Saya memakai perangkat lunak untuk mengedit foto.
+257|大事な書類を金庫にしまいます。|Saya menyimpan dokumen penting di brankas.
+258|会議の資料はこのファイルにあります。|Materi rapat ada di file ini.
+259|パソコンに名前と住所を入力します。|Saya memasukkan nama dan alamat ke komputer.
+260|この手紙を英語に翻訳してください。|Tolong terjemahkan surat ini ke bahasa Inggris.
+261|友達が市役所で通訳してくれました。|Teman menjadi juru bahasa untuk saya di balai kota.
+262|漢字を覚えるいい方法はありますか。|Adakah cara yang bagus untuk menghafal kanji?
+263|切符の買い方の仕方を教えてください。|Tolong ajari cara membeli tiket.
+264|新しい仕事にも慣れてきました。|Saya sudah mulai terbiasa dengan pekerjaan baru.
+265|練習したので、発表は上手く行きました。|Karena sudah berlatih, presentasinya berjalan lancar.
+266|彼は新しい店を開いて成功しました。|Dia membuka toko baru dan sukses.
+267|先輩に引っ越しの手伝いを頼みました。|Saya meminta senior membantu pindahan.
+268|夕食の準備を手伝ってください。|Tolong bantu menyiapkan makan malam.
+269|忙しいので、今日も残業します。|Karena sibuk, hari ini pun saya lembur.
+270|一日で全部読むのは無理です。|Membaca semuanya dalam sehari itu mustahil.
+271|三日でこの仕事をしろというのは無理です。|Menyuruh menyelesaikan pekerjaan ini dalam tiga hari itu tidak masuk akal.
+272|急いだので、電車に間に合いました。|Karena bergegas, saya keburu naik kereta.
+273|昼休みに銀行へ行きました。|Saya pergi ke bank saat istirahat siang.
+274|少し休憩してから続けましょう。|Ayo istirahat sebentar lalu lanjutkan.
+275|会社の忘年会は十二月にあります。|Pesta akhir tahun kantor diadakan bulan Desember.
+276|姉は公務員として市役所で働いています。|Kakak perempuan saya pegawai negeri di balai kota.
+277|困ったことがあれば、弁護士に相談します。|Kalau ada masalah, saya berkonsultasi dengan pengacara.
+278|この町には車の工場があります。|Di kota ini ada pabrik mobil.
+279|弁護士の事務所は駅の近くです。|Kantor pengacaranya dekat stasiun.
+280|ガイドブックを見ながら町を歩きました。|Saya berjalan keliling kota sambil melihat buku panduan.
+281|時刻表でバスの時間を調べます。|Saya mengecek jam bus di jadwal.
+282|友達と九州の旅行を計画しています。|Saya sedang merencanakan liburan ke Kyushu dengan teman.
+283|遠くに富士山が見えます。|Gunung Fuji terlihat di kejauhan.
+284|いつか海外に住んでみたいです。|Suatu hari saya ingin mencoba tinggal di luar negeri.
+285|今年の旅行は国内にします。|Liburan tahun ini di dalam negeri saja.
+286|山の上からの景色はすばらしいです。|Pemandangan dari atas gunung sangat indah.
+287|この町の祭りはとても有名です。|Festival kota ini sangat terkenal.
+288|みんなで庭で花火をしました。|Kami bermain kembang api bersama di halaman.
+289|五月の連休に温泉へ行きます。|Saat libur panjang bulan Mei saya pergi ke pemandian air panas.
+290|正月は家族とゆっくり過ごします。|Saya menghabiskan Tahun Baru dengan santai bersama keluarga.
+291|旅行社で飛行機の切符を買いました。|Saya membeli tiket pesawat di agen perjalanan.
+292|料理教室に申し込みました。|Saya sudah mendaftar kelas memasak.
+293|ホテルのシングルを一部屋お願いします。|Saya minta satu kamar single di hotel.
+294|レストランを七時に予約しました。|Saya memesan restoran untuk pukul tujuh.
+295|出かけるから、早く支度してください。|Kita akan pergi, cepat bersiap-siap.
+296|空港に二時間前に着きました。|Saya tiba di bandara dua jam sebelumnya.
+297|銀行で円をドルに両替しました。|Saya menukar yen ke dolar di bank.
+298|バスは朝七時に出発します。|Bus berangkat pukul tujuh pagi.
+299|飛行機は予定通り到着しました。|Pesawat tiba sesuai jadwal.
+300|来年の三月に帰国する予定です。|Saya dijadwalkan pulang ke negara asal Maret tahun depan.
+301|京都の古い旅館に泊まりました。|Saya menginap di ryokan tua di Kyoto.
+302|部屋の鍵はフロントに預けます。|Kunci kamar dititipkan di meja resepsionis.
+303|今夜は駅前のホテルに泊まります。|Malam ini saya menginap di hotel depan stasiun.
+304|夏休みは祖母の家で過ごしました。|Saya menghabiskan libur musim panas di rumah nenek.
+305|日本で大きい地震を経験しました。|Saya mengalami gempa besar di Jepang.
+306|京都のお寺を見物しました。|Saya melihat-lihat kuil di Kyoto.
+307|旅先から祖母に葉書を出しました。|Saya mengirim kartu pos kepada nenek dari tempat wisata.
+308|和食は体にいいと言われています。|Masakan Jepang dikatakan baik untuk kesehatan.
+309|今晩は洋食にしましょう。|Malam ini kita makan masakan Barat saja.
+310|誕生日にステーキを食べました。|Saya makan steik di hari ulang tahun.
+311|子供はハンバーグが大好きです。|Anak-anak sangat suka hamburger steak.
+312|毎朝、サラダを食べています。|Setiap pagi saya makan salad.
+313|妹といっしょにケーキを焼きました。|Saya membuat kue bersama adik perempuan.
+314|すみません、メニューを見せてください。|Permisi, boleh lihat menunya?
+315|この店は二千円で食べ放題です。|Di toko ini makan sepuasnya dua ribu yen.
+316|電話でピザを注文しました。|Saya memesan piza lewat telepon.
+317|先輩が昼ご飯をご馳走してくれました。|Senior mentraktir saya makan siang.
+318|この飲み物にはアルコールが入っていません。|Minuman ini tidak mengandung alkohol.
+319|二人の結婚に乾杯しましょう。|Mari bersulang untuk pernikahan mereka berdua.
+320|父はビール一杯で酔います。|Ayah mabuk hanya dengan segelas bir.
+321|醤油を少しかけてください。|Tuangkan sedikit kecap asin.
+322|コロッケにソースをかけます。|Saya menuang saus ke atas kroket.
+323|ぎょうざに醤油を漬けて食べます。|Saya makan gyoza dengan dicocol kecap.
+324|このスープは味がいいです。|Sup ini rasanya enak.
+325|病院の料理は味が薄いです。|Makanan rumah sakit rasanya hambar.
+326|朝は濃いコーヒーを飲みます。|Pagi hari saya minum kopi pekat.
+327|この薬はとても苦いです。|Obat ini pahit sekali.
+328|台所からいい匂いがします。|Tercium aroma sedap dari dapur.
+329|ご飯はよく噛んで食べなさい。|Kunyah nasinya baik-baik saat makan.
+330|この店の料理は量が多いです。|Porsi masakan toko ini banyak.
+331|おなかがいっぱいで、ご飯を残しました。|Karena kenyang, saya menyisakan nasi.
+332|冷蔵庫に牛乳が少し残っています。|Masih tersisa sedikit susu di kulkas.
+333|今年は新しいことにチャレンジします。|Tahun ini saya akan mencoba hal baru.
+334|カレーの材料を買いに行きます。|Saya pergi membeli bahan kari.
+335|ケーキを半分に切りました。|Saya memotong kue menjadi dua.
+336|熱があるので、体温を計ります。|Karena demam, saya mengukur suhu badan.
+337|たまごと牛乳をよく混ぜます。|Aduk telur dan susu sampai rata.
+338|料理の道具をそろえました。|Saya melengkapi peralatan masak.
+339|大きい鍋でスープを作ります。|Saya membuat sup di panci besar.
+340|鍋に蓋をして十分待ちます。|Tutup pancinya lalu tunggu sepuluh menit.
+341|食事の後で皿を洗います。|Saya mencuci piring setelah makan.
+342|茶碗にご飯を入れます。|Saya mengisi mangkuk dengan nasi.
+343|お客さんのために食事を用意します。|Saya menyiapkan makanan untuk tamu.
+344|店の前に人が並んでいます。|Orang-orang antre di depan toko.
+345|テーブルに皿を並べます。|Saya menata piring di meja.
+346|料理が終わったら、火を消してください。|Kalau sudah selesai memasak, matikan apinya.
+347|朝、パンを焼いて食べます。|Pagi hari saya memanggang roti lalu memakannya.
+348|肉がおいしそうに焼けました。|Dagingnya matang dan tampak lezat.
+349|薬缶に水を入れてください。|Isi ketel dengan air.
+350|お茶を入れるためにお湯を沸かします。|Saya merebus air untuk menyeduh teh.
+351|冷めたスープを温めます。|Saya menghangatkan sup yang sudah dingin.
+352|ビールは冷蔵庫で冷やしておきます。|Birnya saya dinginkan dulu di kulkas.
+353|暑いと食べ物がすぐ腐ります。|Kalau panas, makanan cepat busuk.
+354|古くなったパンは捨てました。|Roti yang sudah lama saya buang.
+355|この地方の米はおいしいです。|Beras daerah ini enak.
+356|母が作った弁当を食べます。|Saya makan bekal buatan ibu.
+357|今晩の御数は焼き魚です。|Lauk malam ini ikan bakar.
+358|忙しい時はインスタント食品を食べます。|Saat sibuk saya makan makanan instan.
+359|地震のために缶詰を用意しています。|Saya menyediakan makanan kaleng untuk jaga-jaga bila ada gempa.
+360|夫と家事を分けています。|Saya berbagi pekerjaan rumah dengan suami.
+361|値段を見てから買います。|Saya membeli setelah melihat harganya.
+362|来月からバス代が上がります。|Ongkos bus naik mulai bulan depan.
+363|バーゲンで安いコートを買いました。|Saya membeli mantel murah saat obral.
+364|学生は二割の割引があります。|Pelajar mendapat diskon dua puluh persen.
+365|この公園は無料で入れます。|Masuk taman ini gratis.
+366|ここの駐車場は有料です。|Tempat parkir di sini berbayar.
+367|財布の中に千円しかありません。|Di dompet hanya ada seribu yen.
+368|レジに人がたくさん並んでいます。|Banyak orang antre di kasir.
+369|旅行にかかるお金を計算します。|Saya menghitung biaya liburan.
+370|店員に靴のサイズを聞きました。|Saya menanyakan ukuran sepatu kepada pegawai toko.
+371|いすの数を数えてください。|Tolong hitung jumlah kursinya.
+372|電気代はコンビニで払います。|Tagihan listrik saya bayar di minimarket.
+373|ここにサインしてください。|Silakan tanda tangan di sini.
+374|お金が足りなくて、買えませんでした。|Uang saya kurang sehingga tidak bisa membeli.
+375|お釣りをもらうのを忘れました。|Saya lupa mengambil uang kembalian.
+376|レシートは捨てないでください。|Jangan buang struknya.
+377|会社のために領収書をもらいます。|Saya meminta kuitansi untuk kantor.
+378|買った物を袋に入れます。|Saya memasukkan belanjaan ke kantong.
+379|サイズが違うので、取り替えてください。|Ukurannya salah, tolong ditukar.
+380|朝から鍵を探しています。|Saya mencari kunci sejak pagi.

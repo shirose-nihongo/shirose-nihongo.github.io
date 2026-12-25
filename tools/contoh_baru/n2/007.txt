@@ -1,0 +1,100 @@
+901|そんな馬鹿馬鹿しいうわさを、信じる人がいるとは。|Ada juga orang yang percaya gosip sekonyol itu.
+902|長い待ち時間が退屈で、パンフレットを三回読んだ。|Menunggu lama sangat membosankan, sampai saya membaca brosur tiga kali.
+903|この小説に登場する人物は、皆個性が強い。|Tokoh-tokoh dalam novel ini semuanya berkarakter kuat.
+904|最後の別れの場面で、隣の人が泣いていた。|Pada adegan perpisahan terakhir, orang di sebelah saya menangis.
+905|敬語は、場面に応じて使い分ける必要がある。|Bahasa hormat perlu dibedakan sesuai situasi.
+906|後半の意外な展開に、思わず声が出た。|Perkembangan tak terduga di paruh kedua membuat saya spontan bersuara.
+907|この曲はテンポが速くて、踊りにくい。|Lagu ini temponya cepat sehingga sulit untuk menari.
+908|彼の話はテンポがよくて、聞いていて飽きない。|Ceritanya mengalir lincah dan tidak membosankan didengar.
+909|裏通りのそば屋が、おいしいと評判だ。|Kedai soba di gang belakang terkenal enak.
+910|地道な活動が、外部から高い評価を受けた。|Kegiatan yang tekun itu mendapat penilaian tinggi dari pihak luar.
+911|展示を見た感想を、用紙に書いて箱に入れた。|Saya menulis kesan setelah melihat pameran dan memasukkannya ke kotak.
+912|彼の短編は、地方の文学賞を受けた。|Cerpennya meraih penghargaan sastra daerah.
+913|蔵の中から、古い書物が何冊も出てきた。|Beberapa kitab tua ditemukan di dalam gudang.
+914|寝る前に、娘に絵本を読んでやる。|Sebelum tidur saya membacakan buku bergambar untuk putri saya.
+915|会場には、児童の作品が百点ほど並んでいる。|Di ruang pamer berjajar sekitar seratus karya anak sekolah.
+916|講演会で、著者本人の話を聞くことができた。|Di acara ceramah saya bisa mendengar langsung sang penulis.
+917|書き手の立場を考えて読むと、理解が深まる。|Membaca sambil memikirkan posisi penulisnya memperdalam pemahaman.
+918|彼女はペンネームで詩を発表している。|Ia menerbitkan puisi dengan nama pena.
+919|主人公が故郷を離れるところから、物語は始まる。|Kisah dimulai saat tokoh utama meninggalkan kampung halaman.
+920|星を観察する趣味には、ロマンがある。|Hobi mengamati bintang punya nuansa romantis.
+921|少年時代、偉人の伝記を夢中で読んだ。|Semasa kecil saya asyik membaca biografi orang besar.
+922|あの先生との出会いは、私の人生を豊かにした。|Pertemuan dengan guru itu memperkaya hidup saya.
+923|この地方には、湖の誕生にまつわる神話がある。|Daerah ini punya mitos tentang lahirnya danau.
+924|中世の城の跡が、丘の上に残っている。|Bekas kastel Abad Pertengahan masih ada di atas bukit.
+925|大きな川の流域で、古代の文明が栄えた。|Di lembah sungai besar, peradaban kuno berjaya.
+926|この翻訳は、原文にとても忠実だ。|Terjemahan ini sangat setia pada naskah asli.
+927|忠実な犬は、主人の帰りを門の前で待っていた。|Anjing yang setia itu menunggu tuannya pulang di depan gerbang.
+928|夜中に屋根から奇妙な音が聞こえた。|Tengah malam terdengar bunyi aneh dari atap.
+929|富士山を背景に、家族で写真を撮った。|Kami sekeluarga berfoto dengan latar Gunung Fuji.
+930|事件の背景には、地域の深刻な貧困があった。|Di balik peristiwa itu ada kemiskinan parah di daerah tersebut.
+931|理論上は簡単でも、実際にやると難しい。|Secara teori mudah, praktiknya sulit.
+932|彼は条件に文句を言わず、すぐ働き始めた。|Ia langsung bekerja tanpa memprotes syaratnya.
+933|食事のたびに文句ばかり言われては、作る気がなくなる。|Kalau tiap makan dikeluhi terus, hilang niat memasak.
+934|この方法で、果たして本当にうまくいくのだろうか。|Apakah dengan cara ini benar-benar akan berhasil?
+935|天気予報のとおり、果たして昼から大雨になった。|Persis seperti ramalan cuaca, siang hari benar turun hujan lebat.
+936|子供の自由な発想に、大人が驚かされることは多い。|Orang dewasa sering dikejutkan gagasan bebas anak-anak.
+937|この地名の由来は、昔の渡し場にあるそうだ。|Asal nama tempat ini konon dari tambatan penyeberangan zaman dulu.
+938|少年は、月に住む空想をして楽しんだ。|Anak itu asyik berkhayal tinggal di bulan.
+939|青い色は、海や空を連想させる。|Warna biru mengingatkan pada laut dan langit.
+940|同じ詩でも、読む人によって解釈が分かれる。|Puisi yang sama pun ditafsirkan berbeda oleh pembaca.
+941|この雑誌は、年に四回発行される。|Majalah ini terbit empat kali setahun.
+942|二人の協力が、ユニークな商品を生み出した。|Kerja sama keduanya melahirkan produk unik.
+943|読書家の叔母は、月に二十冊も読むという。|Bibi yang gemar membaca konon melahap dua puluh buku sebulan.
+944|娘の習い事は、水泳と書道の二つだ。|Putri saya ikut dua les, renang dan kaligrafi.
+945|あの料理人は、水にまで拘っている。|Koki itu sangat teliti sampai ke soal air.
+946|過去の成功に拘っていては、前に進めない。|Kalau terpaku pada sukses masa lalu, kita tak bisa maju.
+947|職人の拘りが、椅子の細部に表れている。|Kepedulian sang perajin pada detail tampak pada kursinya.
+948|父は最近、そば打ちに凝っている。|Belakangan Ayah keranjingan membuat soba sendiri.
+949|夏の間、弟は虫の観察に熱中していた。|Sepanjang musim panas adik asyik mengamati serangga.
+950|叔父の切手のコレクションは、千枚を超える。|Koleksi prangko paman lebih dari seribu lembar.
+951|文化祭では、多彩な出し物が用意された。|Di festival budaya disiapkan beragam pertunjukan.
+952|素人の私には、二つの音の違いが分からない。|Bagi saya yang awam, beda kedua bunyi itu tak terasa.
+953|この講座は、初心者でも安心して参加できる。|Kursus ini aman diikuti pemula sekalipun.
+954|梅雨が明けて、本格的な暑さがやってきた。|Musim hujan usai, dan panas yang sesungguhnya datang.
+955|町には、こまを回す名人のおじいさんがいる。|Di kota ada seorang kakek yang ahli memutar gasing.
+956|二人に共通するのは、猫が大好きなことだ。|Kesamaan keduanya adalah sangat menyukai kucing.
+957|一時のブームで終わらせず、長く愛される店にしたい。|Saya ingin toko ini dicintai lama, bukan sekadar tren sesaat.
+958|アウトドアが好きで、休みのたびに山へ行く。|Saya suka kegiatan luar ruang dan ke gunung tiap libur.
+959|冬の夜は、こたつで編み物をして過ごす。|Malam musim dingin saya lewatkan dengan merajut di kotatsu.
+960|叔父がトランプの手品を見せると、子供たちが歓声を上げた。|Saat paman memperlihatkan sulap kartu, anak-anak bersorak.
+961|朝の番組の占いを、つい気にしてしまう。|Tanpa sadar saya memikirkan ramalan di acara pagi.
+962|彼女は手話を習って、窓口の仕事に役立てている。|Ia belajar bahasa isyarat dan memakainya dalam tugas di loket.
+963|三百年の伝統を持つ祭りが、今年も行われた。|Festival bertradisi tiga ratus tahun kembali digelar tahun ini.
+964|茶道の作法を、基礎から教えていただいた。|Saya diajari tata cara upacara teh dari dasar.
+965|この寺の内部は、撮影が禁止されている。|Dilarang memotret di dalam kuil ini.
+966|レンズに指の跡がついて、写真がぼやけた。|Ada bekas jari di lensa sehingga foto buram.
+967|祖母は年末に、宝籤を十枚だけ買う。|Di akhir tahun Nenek hanya membeli sepuluh lembar undian.
+968|商店街のくじで、米十キロが当たった。|Saya memenangkan beras sepuluh kilo dari undian pertokoan.
+969|飛んできたボールが、肩に当たった。|Bola yang melayang mengenai bahu saya.
+970|卵をきれいに割る骨を、母に教えてもらった。|Ibu mengajari saya kiat memecahkan telur dengan rapi.
+971|流れ星が光った瞬間を、写真に収めた。|Saya mengabadikan detik saat bintang jatuh bercahaya.
+972|二つの色を組み合わせて、模様を作る。|Saya memadukan dua warna untuk membuat motif.
+973|身近な材料で、簡単な実験ができる。|Percobaan sederhana bisa dilakukan dengan bahan sehari-hari.
+974|身近な人の支えがあったから、立ち直れた。|Berkat dukungan orang terdekat, saya bisa bangkit.
+975|この地域の温和な気候は、みかん作りに向いている。|Iklim lunak daerah ini cocok untuk bertanam jeruk.
+976|スキーのシーズンになると、町は急ににぎわう。|Begitu musim ski tiba, kota mendadak ramai.
+977|日本の四季の中で、私は秋が一番好きだ。|Dari empat musim di Jepang, saya paling suka musim gugur.
+978|焼いているうちに、餅がぷっくり脹らんだ。|Selama dipanggang, mochi menggelembung bulat.
+979|春が近づき、桜のつぼみがふくらんできた。|Musim semi mendekat, kuncup sakura mulai mengembang.
+980|梅雨の間は、洗濯物がなかなか乾かない。|Selama musim hujan, cucian susah kering.
+981|初夏の風が、若葉の香りを運んでくる。|Angin awal musim panas membawa aroma daun muda.
+982|この国の大部分は、温帯に入る。|Sebagian besar negara ini masuk wilayah iklim sedang.
+983|彼は研究所の生物部門に属している。|Ia tergabung dalam divisi biologi lembaga riset.
+984|今夜雪が降る確率は、七割だそうだ。|Katanya peluang turun salju malam ini tujuh puluh persen.
+985|夕立のあと、涼しい風が吹いてきた。|Seusai hujan sore, angin sejuk berembus.
+986|空が俄かに曇って、大粒の雨が落ちてきた。|Langit tiba-tiba mendung dan butiran hujan besar berjatuhan.
+987|厚い雲が、山の頂を覆っている。|Awan tebal menyelimuti puncak gunung.
+988|傘を忘れて、服がびしょびしょな状態で帰った。|Lupa payung, saya pulang dengan baju basah kuyup.
+989|訪ねてみたが、生憎その日は定休日だった。|Saya sudah mampir, tetapi sayangnya hari itu toko libur.
+990|激しい吹雪で、前がまったく見えない。|Badai salju hebat membuat pandangan ke depan tertutup total.
+991|手が凍えて、靴のひもがうまく結べない。|Tangan beku sehingga tali sepatu susah diikat.
+992|明け方は冷え込むので、毛布をもう一枚出した。|Menjelang subuh suhu turun tajam, jadi saya keluarkan selimut lagi.
+993|彼の陽気な笑い声で、場が明るくなった。|Tawa riangnya membuat suasana cerah.
+994|陽気がいいので、窓を開けて昼寝した。|Cuacanya nyaman, jadi saya tidur siang dengan jendela terbuka.
+995|今日は絶好の洗濯日和だ。|Hari ini cuaca yang sempurna untuk mencuci.
+996|午後の日差しが強くて、カーテンを閉めた。|Sinar matahari siang terik, saya menutup gorden.
+997|試験が近づき、一層気を引き締めた。|Ujian mendekat, saya makin mempertajam kewaspadaan.
+998|雨に洗われて、庭の緑が一段と濃く見える。|Tersiram hujan, hijau taman tampak jauh lebih pekat.
+999|この町では、高齢化が急速に進んでいる。|Di kota ini penuaan penduduk berlangsung cepat.
+1000|春に植えた苗が、ぐんぐん伸びている。|Bibit yang ditanam musim semi tumbuh dengan pesat.

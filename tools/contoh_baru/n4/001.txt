@@ -1,0 +1,190 @@
+1|たった今、うちに着いたところです。|Saya baru saja sampai di rumah.
+2|今にも雨が降りそうです。|Sepertinya hujan akan turun sebentar lagi.
+3|もう直ぐ子供が生まれます。|Tidak lama lagi anaknya akan lahir.
+4|さっき田中さんから電話がありましたよ。|Tadi ada telepon dari Pak Tanaka, lho.
+5|この頃、よく夢を見ます。|Akhir-akhir ini saya sering bermimpi.
+6|最近、自転車で通勤し始めました。|Belakangan ini saya mulai berangkat kerja naik sepeda.
+7|この間はごちそうさまでした。|Terima kasih atas traktirannya tempo hari.
+8|今度うちに遊びに来てください。|Lain kali mampirlah ke rumah saya.
+9|今度の試験はかなり難しかったです。|Ujian kali ini cukup sulit.
+10|困った時は、何時でも相談してください。|Kalau ada kesulitan, bicarakan saja kapan pun.
+11|何時か自分の店を持ちたいです。|Suatu saat saya ingin punya toko sendiri.
+12|将来は海外で働くつもりです。|Di masa depan saya berniat bekerja di luar negeri.
+13|昔、この辺りは畑でした。|Dahulu daerah sekitar sini berupa ladang.
+14|ある日、知らない人から手紙が来ました。|Suatu hari, datang surat dari orang yang tidak saya kenal.
+15|昼間は暑いですが、夜はすずしいです。|Siang hari panas, tetapi malamnya sejuk.
+16|夕方になると、鳥が帰ってきます。|Menjelang sore, burung-burung pulang.
+17|夜中に赤ちゃんが泣きました。|Tengah malam bayi menangis.
+18|明日[あす]の朝、出発する予定です。|Rencananya berangkat besok pagi.
+19|一昨日から熱があります。|Saya demam sejak kemarin lusa.
+20|夕べはよく眠れませんでした。|Semalam saya tidak bisa tidur nyenyak.
+21|今夜は月がよく見えます。|Malam ini bulan terlihat jelas.
+22|今月の電気代は高かったです。|Tagihan listrik bulan ini mahal.
+23|再来週、試験があります。|Dua minggu lagi ada ujian.
+24|再来月に新しい店が開きます。|Toko baru akan buka dua bulan lagi.
+25|再来年、大学を卒業する予定です。|Saya dijadwalkan lulus kuliah dua tahun lagi.
+26|一昨年、初めて日本へ来ました。|Dua tahun lalu saya pertama kali datang ke Jepang.
+27|毎週、母に電話しています。|Setiap minggu saya menelepon ibu.
+28|毎月、少しずつお金をためています。|Setiap bulan saya menabung sedikit demi sedikit.
+29|毎年、夏に祭りがあります。|Setiap tahun ada festival di musim panas.
+30|平日は夜十時まで開いています。|Pada hari kerja buka sampai pukul sepuluh malam.
+31|最初は日本語がぜんぜん分かりませんでした。|Awalnya saya sama sekali tidak mengerti bahasa Jepang.
+32|食事の最中に電話が鳴りました。|Telepon berbunyi saat sedang makan.
+33|最後まであきらめないでください。|Jangan menyerah sampai akhir.
+34|すみません、先に帰ります。|Maaf, saya pulang duluan.
+35|夫は毎朝、朝ご飯を作ってくれます。|Suami saya membuatkan sarapan setiap pagi.
+36|妻と二人で店をやっています。|Saya mengelola toko berdua dengan istri.
+37|両親に誕生日のプレゼントを送りました。|Saya mengirim hadiah ulang tahun untuk orang tua.
+38|息子はサッカーに夢中です。|Putra saya sedang gila sepak bola.
+39|娘はこの春から高校生です。|Putri saya mulai musim semi ini menjadi siswi SMA.
+40|お子さんは何人いらっしゃいますか。|Anak Anda ada berapa?
+41|祖父は九十歳になりました。|Kakek saya sudah berusia sembilan puluh tahun.
+42|祖母から料理を習いました。|Saya belajar memasak dari nenek.
+43|おばあさんは孫と遊んでいます。|Nenek itu sedang bermain dengan cucunya.
+44|叔父は船の仕事をしています。|Paman saya bekerja di bidang perkapalan.
+45|叔母がセーターを編んでくれました。|Bibi merajutkan sweter untuk saya.
+46|お正月には親戚が集まります。|Saat Tahun Baru para kerabat berkumpul.
+47|このアパートではペットが飼えません。|Di apartemen ini tidak boleh memelihara hewan.
+48|弟は父によく似ています。|Adik laki-laki saya sangat mirip ayah.
+49|親に心配を掛けたくありません。|Saya tidak mau membuat orang tua khawatir.
+50|うそをついて、母に叱られました。|Saya dimarahi ibu karena berbohong.
+51|先生に作文を褒められました。|Karangan saya dipuji guru.
+52|うちでうさぎを飼っています。|Di rumah saya memelihara kelinci.
+53|駅の近くのアパートを借りました。|Saya menyewa apartemen dekat stasiun.
+54|兄は新しいマンションを買いました。|Kakak laki-laki saya membeli apartemen baru.
+55|家賃は毎月二十五日に払います。|Sewa dibayar setiap tanggal dua puluh lima.
+56|かぎをなくしたので、管理人に連絡しました。|Karena kehilangan kunci, saya menghubungi pengelola gedung.
+57|引っ越したので、住所が変わりました。|Alamat saya berubah karena pindah rumah.
+58|父は田舎に家を建てました。|Ayah membangun rumah di desa.
+59|駅前に高いビルが建ちました。|Gedung tinggi sudah berdiri di depan stasiun.
+60|夏休みの計画を立てましょう。|Ayo membuat rencana libur musim panas.
+61|電車でずっと立っていました。|Saya berdiri terus di kereta.
+62|来月、広いアパートに引っ越しします。|Bulan depan saya pindah ke apartemen yang lebih luas.
+63|机を窓のそばに移しました。|Saya memindahkan meja ke dekat jendela.
+64|会社が別のビルに移りました。|Perusahaan pindah ke gedung lain.
+65|仕事の後はまっすぐ自宅に帰ります。|Sepulang kerja saya langsung pulang ke rumah.
+66|明日の夜、部長のお宅にうかがいます。|Besok malam saya berkunjung ke rumah kepala departemen.
+67|午後、お客様の会社を訪問します。|Siang nanti saya mengunjungi perusahaan klien.
+68|友達を結婚式に招待しました。|Saya mengundang teman ke pesta pernikahan.
+69|近所の人がくだものをくれました。|Tetangga memberi saya buah.
+70|家の周りを掃除します。|Saya membersihkan sekeliling rumah.
+71|玄関に靴が並んでいます。|Sepatu berjajar di pintu masuk.
+72|公園の入り口で待ち合わせましょう。|Ayo janjian di pintu masuk taman.
+73|寝る前に、必ず鍵を掛けます。|Saya selalu mengunci pintu sebelum tidur.
+74|このドアは鍵が掛かっています。|Pintu ini terkunci.
+75|壁に家族の写真をはりました。|Saya menempel foto keluarga di dinding.
+76|廊下を走ってはいけません。|Dilarang berlari di koridor.
+77|母は台所で料理をしています。|Ibu sedang memasak di dapur.
+78|この村にはまだ水道がありません。|Desa ini belum punya saluran air.
+79|出かける前にガスを止めます。|Saya mematikan gas sebelum pergi.
+80|和室に座ってお茶を飲みます。|Saya minum teh sambil duduk di ruangan bergaya Jepang.
+81|新しい畳はいいにおいがします。|Tatami baru baunya harum.
+82|布団を押し入れにしまいます。|Saya menyimpan futon di lemari.
+83|天気がいいので、布団を外にほしました。|Cuacanya bagus, jadi saya menjemur futon di luar.
+84|硝子のコップを割ってしまいました。|Saya tidak sengaja memecahkan gelas kaca.
+85|まぶしいので、カーテンを閉めました。|Karena silau, saya menutup tirai.
+86|部屋の隅にごみ箱があります。|Ada tempat sampah di sudut ruangan.
+87|引っ越しのために家具を買いました。|Saya membeli perabot untuk pindahan.
+88|父が壁に棚を作りました。|Ayah membuat rak di dinding.
+89|説明書を見ながら机を組み立てます。|Saya merakit meja sambil melihat petunjuk.
+90|引き出しの中を整理しました。|Saya merapikan isi laci.
+91|お客さんが来る前に部屋を片付けます。|Saya merapikan kamar sebelum tamu datang.
+92|やっと仕事が片付きました。|Akhirnya pekerjaan beres.
+93|週末に本棚を整理するつもりです。|Saya berniat menata rak buku akhir pekan ini.
+94|この机を動かしてもいいですか。|Boleh saya memindahkan meja ini?
+95|強い風で木の枝が動いています。|Ranting pohon bergerak karena angin kencang.
+96|花瓶に赤いばらを入れました。|Saya menaruh mawar merah di vas.
+97|カレンダーに予定を書きます。|Saya menulis jadwal di kalender.
+98|駅に祭りのポスターがはってあります。|Di stasiun ditempel poster festival.
+99|テーブルを花で飾りました。|Saya menghias meja dengan bunga.
+100|封筒に切手を貼ってください。|Tempelkan perangko pada amplop.
+101|居間の壁に絵を掛けました。|Saya menggantung lukisan di dinding ruang keluarga.
+102|台所にカレンダーが掛かっています。|Di dapur tergantung kalender.
+103|おばあさんは椅子に掛けて休みました。|Nenek itu duduk di kursi untuk beristirahat.
+104|寒くなったので、暖房をつけました。|Karena jadi dingin, saya menyalakan pemanas.
+105|分かった人は手を上げてください。|Yang sudah paham, silakan angkat tangan.
+106|使わない時は電源を切ってください。|Matikan sumber listriknya kalau tidak dipakai.
+107|部屋に入って、電気を付けました。|Saya masuk kamar dan menyalakan lampu.
+108|夜中に急にテレビがつきました。|Tengah malam TV tiba-tiba menyala.
+109|火事にならないように、火を消します。|Saya memadamkan api agar tidak terjadi kebakaran.
+110|停電で町の明かりが消えました。|Lampu-lampu kota padam karena listrik mati.
+111|ゆうべ、駅の近くで事故が起きました。|Semalam terjadi kecelakaan di dekat stasiun.
+112|明日は六時に起こしてください。|Besok tolong bangunkan saya pukul enam.
+113|早起きして、公園を走りました。|Saya bangun pagi-pagi lalu berlari di taman.
+114|寝坊して、電車に乗れませんでした。|Saya kesiangan sehingga ketinggalan kereta.
+115|日本語の力を磨きたいです。|Saya ingin mengasah kemampuan bahasa Jepang.
+116|映画館では携帯の電源を切ります。|Di bioskop saya mematikan ponsel.
+117|授業中に誰かの電話が鳴りました。|Telepon seseorang berbunyi saat pelajaran.
+118|塵は決まった日に出してください。|Buang sampah pada hari yang sudah ditentukan.
+119|空いた瓶はこの箱に入れてください。|Masukkan botol kosong ke kotak ini.
+120|缶のコーヒーを買いました。|Saya membeli kopi kaleng.
+121|ペットボトルのふたを取って捨てます。|Lepas tutup botol plastik sebelum dibuang.
+122|古い新聞はリサイクルできます。|Koran bekas bisa didaur ulang.
+123|朝、ごみを出してから会社へ行きます。|Pagi hari saya membuang sampah dulu baru ke kantor.
+124|バスは九時に駅を出ます。|Bus berangkat dari stasiun pukul sembilan.
+125|紙や木はよく燃えます。|Kertas dan kayu mudah terbakar.
+126|石鹸で手をよく洗ってください。|Cucilah tangan baik-baik dengan sabun.
+127|毎晩、シャンプーしてから寝ます。|Setiap malam saya keramas sebelum tidur.
+128|洗濯機がこわれて困っています。|Saya repot karena mesin cuci rusak.
+129|雨の前に洗濯物を入れましょう。|Ayo masukkan cucian sebelum hujan.
+130|スーツをクリーニングに出しました。|Saya membawa setelan jas ke binatu.
+131|汗をタオルでふきます。|Saya menyeka keringat dengan handuk.
+132|ぬれた靴を乾かします。|Saya mengeringkan sepatu yang basah.
+133|天気がいいので、シャツがすぐ乾きました。|Karena cuaca bagus, kemejanya cepat kering.
+134|朝と晩、金魚に餌をやります。|Saya memberi makan ikan mas pagi dan malam.
+135|週末は弟の世話をします。|Akhir pekan saya mengurus adik laki-laki.
+136|隣の家は今、留守です。|Rumah sebelah sedang tidak ada orang.
+137|宅配便で実家に荷物を送りました。|Saya mengirim paket ke rumah orang tua lewat jasa kurir.
+138|国から荷物が届きました。|Paket dari negara asal sudah sampai.
+139|忘れ物を家まで届けてあげました。|Saya mengantarkan barang yang tertinggal sampai ke rumahnya.
+140|小学生の時から日記をつけています。|Saya menulis buku harian sejak SD.
+141|赤ちゃんが静かに眠っています。|Bayi itu sedang tidur dengan tenang.
+142|一人で生活するのは大変です。|Hidup sendirian itu berat.
+143|祖父母は海の近くで暮らしています。|Kakek dan nenek saya tinggal di dekat laut.
+144|早寝早起きはいい習慣です。|Tidur dan bangun lebih awal adalah kebiasaan baik.
+145|小学校の時の先生に会いました。|Saya bertemu guru saya waktu SD.
+146|中学校まで歩いて通いました。|Saya berjalan kaki ke SMP.
+147|高校を出て、すぐ働きました。|Selepas SMA saya langsung bekerja.
+148|息子は幼稚園でよく遊びます。|Putra saya banyak bermain di TK.
+149|専門学校で料理を学んでいます。|Saya belajar memasak di sekolah kejuruan.
+150|弟はこの四月に大学に入学しました。|Adik laki-laki saya masuk universitas April ini.
+151|大学を卒業したら、国へ帰ります。|Setelah lulus kuliah saya pulang ke negara asal.
+152|子供を教育するのは親の大事な仕事です。|Mendidik anak adalah tugas penting orang tua.
+153|このクラスの生徒は三十人です。|Murid kelas ini tiga puluh orang.
+154|午後の授業は一時からです。|Pelajaran siang mulai pukul satu.
+155|もうすぐ夏の祭りが始まります。|Festival musim panas sebentar lagi dimulai.
+156|健康のために水泳を始めました。|Saya mulai berenang demi kesehatan.
+157|手を上げて、先生に質問しました。|Saya mengangkat tangan lalu bertanya kepada guru.
+158|次の質問に日本語で答えてください。|Jawab pertanyaan berikut dalam bahasa Jepang.
+159|数学の宿題が多いです。|PR matematikanya banyak.
+160|地理の授業で川の名前を覚えました。|Saya menghafal nama sungai di pelajaran geografi.
+161|テキストの十ページを開いてください。|Buka halaman sepuluh buku teks.
+162|駅の前に店を開くつもりです。|Saya berencana membuka toko di depan stasiun.
+163|先生がプリントを配りました。|Guru membagikan lembar cetakan.
+164|紙の表に名前を書いてください。|Tulis nama di bagian depan kertas.
+165|来週の月曜日に漢字のテストがあります。|Senin depan ada tes kanji.
+166|週に三回、ジムに通っています。|Saya rutin ke pusat kebugaran tiga kali seminggu.
+167|今学期は成績が上がりました。|Nilai saya naik semester ini.
+168|テストで百点を取りました。|Saya mendapat nilai seratus di tes.
+169|正しい答えに丸をつけてください。|Lingkari jawaban yang benar.
+170|家族についての作文を書きました。|Saya menulis karangan tentang keluarga.
+171|宿題が出来たら、見せてください。|Kalau PR-nya sudah selesai, perlihatkan kepada saya.
+172|もっと易しい言葉で説明してください。|Tolong jelaskan dengan kata yang lebih mudah.
+173|これは簡単な料理です。|Ini masakan yang sederhana.
+174|電話番号を間違えました。|Saya salah nomor telepon.
+175|出す前に、もう一度チェックします。|Sebelum menyerahkan, saya periksa sekali lagi.
+176|熱心な学生は毎日図書館に来ます。|Mahasiswa yang tekun datang ke perpustakaan setiap hari.
+177|困っていた時、優しい人が助けてくれました。|Saat saya kesulitan, orang yang baik hati menolong saya.
+178|部長は時間に厳しい人です。|Kepala departemen orang yang ketat soal waktu.
+179|姉は真面目な性格です。|Kakak perempuan saya berwatak tekun.
+180|毎日手伝いをして、偉いですね。|Setiap hari membantu, hebat sekali, ya.
+181|この学校は設備が新しいです。|Fasilitas sekolah ini baru.
+182|ベルが鳴って、授業が終わりました。|Bel berbunyi dan pelajaran selesai.
+183|兄は大学生で、アルバイトもしています。|Kakak laki-laki saya mahasiswa dan juga kerja paruh waktu.
+184|来月、日本語の試験を受けます。|Bulan depan saya mengikuti ujian bahasa Jepang.
+185|行きたい大学に受かりました。|Saya diterima di universitas yang saya inginkan.
+186|姉はカナダに留学しています。|Kakak perempuan saya sedang belajar di Kanada.
+187|日本へ来た目的は何ですか。|Apa tujuan Anda datang ke Jepang?
+188|ゆうべ、空を飛ぶ夢を見ました。|Semalam saya bermimpi terbang di langit.
+189|子供の時の夢はパイロットでした。|Cita-cita saya waktu kecil menjadi pilot.
+190|彼は経済学部の学生です。|Dia mahasiswa fakultas ekonomi.

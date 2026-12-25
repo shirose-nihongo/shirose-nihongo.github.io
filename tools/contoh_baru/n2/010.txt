@@ -1,0 +1,100 @@
+1301|事故を目撃した人は、警察に連絡してください。|Yang menyaksikan kecelakaan harap menghubungi polisi.
+1302|中止するかどうかは、朝の天気を見て判断する。|Dibatalkan atau tidak akan diputuskan setelah melihat cuaca pagi.
+1303|今回の失敗だけは、見逃してあげよう。|Khusus kesalahan kali ini, akan saya biarkan.
+1304|小さな印を見逃して、道を間違えた。|Melewatkan tanda kecil, saya salah jalan.
+1305|いなくなった犬の行方が、まだ分からない。|Keberadaan anjing yang hilang belum diketahui.
+1306|十年前の約束を、彼は未だに覚えている。|Janji sepuluh tahun lalu masih ia ingat sampai kini.
+1307|手紙の差出人は、不明のままだ。|Pengirim surat itu tetap tidak diketahui.
+1308|この火事は、誰かの過失によるものらしい。|Kebakaran ini rupanya akibat kelalaian seseorang.
+1309|機械の操作を誤ると、けがをする恐れがある。|Salah mengoperasikan mesin berisiko menimbulkan cedera.
+1310|遺産の分け方をめぐって、親族が揉めた。|Kerabat bertikai soal pembagian warisan.
+1311|予期しなかった質問に、言葉が詰まった。|Pertanyaan yang tak diduga membuat saya kelu.
+1312|表彰台の上で、彼はうれし涙を流した。|Di podium ia meneteskan air mata bahagia.
+1313|昼休みには、校内で静かな音楽を流している。|Saat istirahat siang diputar musik lembut di sekolah.
+1314|工場でガスが爆発し、窓ガラスが割れた。|Gas meledak di pabrik dan kaca jendela pecah.
+1315|庭の雑草を、根から抜いた。|Saya mencabut rumput liar di halaman sampai ke akarnya.
+1316|浴槽の栓を抜いて、掃除を始めた。|Saya mencabut sumbat bak mandi lalu mulai membersihkan.
+1317|火災が起きたら、エレベーターは使わないこと。|Bila terjadi kebakaran, jangan gunakan lift.
+1318|サイレンを鳴らして、消防車が三台通り過ぎた。|Tiga mobil pemadam melintas dengan sirene meraung.
+1319|合格するには、少なくとも半年の準備が要る。|Agar lulus, perlu persiapan setidaknya setengah tahun.
+1320|山で動けなくなった人が、ヘリコプターで救助された。|Orang yang tak bisa bergerak di gunung diselamatkan helikopter.
+1321|子育てを支える政策が、選挙の争点になった。|Kebijakan penunjang pengasuhan anak jadi isu pemilu.
+1322|昔の王は、この地を四十年治めたという。|Konon raja dahulu memerintah wilayah ini empat puluh tahun.
+1323|新しい政党が、若者向けの公約を出した。|Partai baru mengeluarkan janji kampanye untuk kaum muda.
+1324|会社は「安全第一」の方針を掲げている。|Perusahaan mengusung prinsip "keselamatan nomor satu".
+1325|応援の人々が、大きな旗を高く掲げた。|Para pendukung mengibarkan bendera besar tinggi-tinggi.
+1326|両国は、外交を通じて問題の解決を目指す。|Kedua negara mengupayakan penyelesaian lewat diplomasi.
+1327|担当者は、この件についてコメントを控えた。|Petugas menahan diri berkomentar soal perkara ini.
+1328|会議では、誰でも自由に発言できる。|Di rapat, siapa pun bebas berbicara.
+1329|予算案は、来月国会で審議される。|Rancangan anggaran dibahas di parlemen bulan depan.
+1330|制服を残すかどうかで、激しい議論が起きた。|Muncul debat sengit soal mempertahankan seragam.
+1331|悪天候のため、工事の完了が二週間延びた。|Cuaca buruk membuat penyelesaian proyek mundur dua minggu.
+1332|大臣は記者会見で、辞任を表明した。|Menteri menyatakan mundur dalam konferensi pers.
+1333|町の議員が、通学路の安全を訴えた。|Anggota dewan kota menyuarakan keamanan jalur sekolah.
+1334|選挙の投票は、朝七時から始まる。|Pemungutan suara pemilu dimulai pukul tujuh pagi.
+1335|駅前で、候補者が演説をしていた。|Seorang calon berpidato di depan stasiun.
+1336|彼の案は、多くの住民の支持を集めた。|Usulnya meraih dukungan banyak warga.
+1337|参加者は、各々の席に着いた。|Para peserta duduk di kursi masing-masing.
+1338|橋の建て替えには、莫大な費用がかかる。|Membangun ulang jembatan butuh biaya luar biasa besar.
+1339|試験で不正をすれば、合格は取り消される。|Berbuat curang saat ujian membuat kelulusan dibatalkan.
+1340|会計の不正が、内部の調査で発覚した。|Penyelewengan pembukuan terbongkar lewat penyelidikan internal.
+1341|彼の本は、当時の社会の思想に大きな影響を与えた。|Bukunya berpengaruh besar pada pemikiran masyarakat masa itu.
+1342|法律が改正され、罰則が重くなった。|Undang-undang diubah dan sanksinya diperberat.
+1343|避難の訓練は、年に二回実施している。|Latihan evakuasi dilaksanakan dua kali setahun.
+1344|面白い物語には、意外性という要素がある。|Cerita menarik memiliki unsur kejutan.
+1345|長い交渉の末、ようやく契約が成立した。|Setelah negosiasi panjang, kontrak akhirnya tercapai.
+1346|うわさは広まったが、事実ではなかった。|Gosip itu menyebar, tetapi tidak benar.
+1347|弟は、割った皿を机の下に隠した。|Adik menyembunyikan piring pecah di bawah meja.
+1348|母は両手に大きな袋を抱えて帰ってきた。|Ibu pulang dengan mendekap kantong besar di kedua tangan.
+1349|多くの地方が、人口減少という問題を抱えている。|Banyak daerah menanggung masalah penurunan penduduk.
+1350|かつてこの地域は、強い一族に支配されていた。|Dulu wilayah ini dikuasai satu klan yang kuat.
+1351|会社の対応は、各方面から非難を受けた。|Penanganan perusahaan dikecam berbagai pihak.
+1352|労働者たちは、賃金の引き上げを要求した。|Para pekerja menuntut kenaikan upah.
+1353|増税に反対するデモが、中心街で行われた。|Aksi menentang kenaikan pajak digelar di pusat kota.
+1354|工事の費用は、凡そ三千万円と見込まれる。|Biaya proyek diperkirakan kira-kira tiga puluh juta yen.
+1355|環境に関連する記事を、切り抜いて集めている。|Saya mengguntingi artikel yang berkaitan dengan lingkungan.
+1356|利用者の声を反映して、開館時間を延ばした。|Jam buka diperpanjang dengan menampung suara pengguna.
+1357|彼は地域の発展に、大きく貢献した。|Ia berjasa besar bagi kemajuan daerah.
+1358|読み終えた本を、児童館に寄付した。|Saya menyumbangkan buku yang sudah dibaca ke balai anak.
+1359|誰にでも平等に学ぶ機会があるべきだ。|Setiap orang semestinya punya kesempatan belajar yang setara.
+1360|地震で壊れた町の復興が、少しずつ進んでいる。|Pemulihan kota yang hancur akibat gempa berjalan sedikit demi sedikit.
+1361|国民には、税を納める義務がある。|Warga negara wajib membayar pajak.
+1362|育児休業の制度を、男性も利用しやすくしたい。|Ingin agar sistem cuti pengasuhan mudah dipakai pria juga.
+1363|景気が回復して、求人が増えてきた。|Ekonomi pulih dan lowongan bertambah.
+1364|インフレが進み、同じ金額で買える物が減った。|Inflasi membuat barang yang bisa dibeli dengan uang sama berkurang.
+1365|通信販売の広がりが、この流れを加速させた。|Meluasnya belanja daring mempercepat arus ini.
+1366|今年の来場者は、予想を大きく上回った。|Pengunjung tahun ini jauh melampaui perkiraan.
+1367|地震がいつ起きるかを予測するのは難しい。|Memperkirakan kapan gempa terjadi itu sulit.
+1368|この問題について、専門家の見解は分かれている。|Pandangan para ahli soal ini terbelah.
+1369|日が落ちると、寒さが一気に増す。|Begitu matahari terbenam, dingin mendadak bertambah.
+1370|この国の教育の水準は高いとされる。|Mutu pendidikan negara ini dianggap tinggi.
+1371|水不足が、島の農家にとって深刻な問題になっている。|Kekurangan air jadi masalah serius bagi petani pulau.
+1372|市は、節電への協力を呼びかけている。|Pemerintah kota mengimbau warga menghemat listrik.
+1373|世間の目を気にして、本音が言えないこともある。|Kadang karena memikirkan pandangan masyarakat, isi hati tak terucap.
+1374|少年の見事な演奏は、審査員を驚かした。|Permainan hebat anak itu mengejutkan juri.
+1375|客のニーズに合わせて、商品を小分けにした。|Sesuai kebutuhan pelanggan, produk dibuat dalam kemasan kecil.
+1376|日程の変更について、相手の了承を得た。|Saya mendapat persetujuan pihak lain atas perubahan jadwal.
+1377|個人情報の入った書類は、細かく裁断して捨てる。|Dokumen berisi data pribadi dicacah halus sebelum dibuang.
+1378|隣の窓との間に目隠しを置き、プライバシーを守る。|Saya memasang penghalang antara jendela tetangga demi menjaga privasi.
+1379|在宅勤務という働き方が、徐々に定着してきた。|Bekerja dari rumah lambat laun mengakar.
+1380|彼女は仕事と子育てを、うまく両立させている。|Ia berhasil menjalankan pekerjaan dan pengasuhan anak sekaligus.
+1381|予約のシステムが新しくなって、便利になった。|Sistem pemesanan diperbarui dan jadi praktis.
+1382|台所から煙が出ているのを見て、あわてて火を消した。|Melihat asap dari dapur, saya buru-buru mematikan api.
+1383|調査の結果は、近いうちに公にされる。|Hasil penyelidikan akan segera dibuka kepada publik.
+1384|有名人の結婚を、マスコミが大きく扱った。|Pers menyoroti besar pernikahan orang terkenal itu.
+1385|メディアの情報は、うのみにせず比べて考えたい。|Informasi media sebaiknya dibandingkan, jangan ditelan mentah.
+1386|記者は被害を受けた村へ、取材に向かった。|Wartawan berangkat meliput desa yang terdampak.
+1387|台風の被害が、全国に報道された。|Kerusakan akibat topan diberitakan ke seluruh negeri.
+1388|決勝戦は、テレビで生中継される。|Final disiarkan langsung di televisi.
+1389|記事の数字に誤りがあり、翌日訂正された。|Ada angka keliru di artikel dan esoknya dikoreksi.
+1390|異常を感じたら、ただちに機械を止めてください。|Jika terasa ada yang tak beres, segera hentikan mesin.
+1391|子供が、コマーシャルの歌をすぐ覚えた。|Anak-anak cepat hafal lagu iklan.
+1392|大会の会場には、参加国の国旗が並んでいる。|Di arena turnamen berderet bendera negara peserta.
+1393|図書館には、様々な年齢の人が集まる。|Perpustakaan didatangi orang dari beragam usia.
+1394|このチームには、国籍の違う選手が五人いる。|Tim ini punya lima pemain berkewarganegaraan berbeda.
+1395|少子化は、多くの先進国に共通する悩みだ。|Turunnya angka kelahiran adalah keresahan banyak negara maju.
+1396|法律の改正で、その職業の呼称が変わった。|Perubahan undang-undang mengganti sebutan profesi itu.
+1397|世界には、さまざまな宗教を信じる人がいる。|Di dunia ada pemeluk beragam agama.
+1398|留学生との共同生活は、異文化を知る機会になる。|Tinggal bersama mahasiswa asing jadi kesempatan mengenal budaya lain.
+1399|彼はそのうわさを、はっきりと否定した。|Ia membantah tegas desas-desus itu.
+1400|この町は、多くの移民を受け入れて発展した。|Kota ini berkembang dengan menerima banyak imigran.

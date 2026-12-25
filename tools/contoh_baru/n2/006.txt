@@ -1,0 +1,150 @@
+751|一度持ち帰って、改めてお返事いたします。|Kami bawa pulang dulu, lalu kami beri jawaban lagi.
+752|産地へ行き、職人からじかに話を聞いた。|Saya pergi ke daerah asalnya dan mendengar langsung dari perajin.
+753|商店街を元気にするプロジェクトが始まった。|Proyek menghidupkan kawasan pertokoan telah dimulai.
+754|彼がなぜその質問をしたのか、意図が読めない。|Saya tidak bisa membaca maksudnya mengajukan pertanyaan itu.
+755|新たな証拠が見つかり、調査がやり直された。|Ditemukan bukti baru sehingga penyelidikan diulang.
+756|発表会では、経験者と新人がペアを組む。|Di acara presentasi, yang berpengalaman berpasangan dengan yang baru.
+757|この会社とは、二十年以上取り引きがある。|Kami sudah berbisnis dengan perusahaan ini lebih dari dua puluh tahun.
+758|雑誌社から、写真の依頼が来た。|Datang permintaan foto dari penerbit majalah.
+759|会場の飾りつけは、後輩たちに任せた。|Dekorasi ruangan saya percayakan kepada para junior.
+760|忙しい彼が、司会の役を快く引き受けてくれた。|Meski sibuk, ia dengan senang hati menerima peran pembawa acara.
+761|彼女は難しい仕事も、手際よく熟す。|Ia membereskan pekerjaan sulit sekalipun dengan cekatan.
+762|長年の研究の成果が、一冊の本になった。|Hasil penelitian bertahun-tahun menjadi sebuah buku.
+763|募金額が、ついに目標を達成した。|Jumlah donasi akhirnya mencapai target.
+764|屋外の作業は、雨で明日に延びた。|Pekerjaan di luar ruangan diundur ke besok karena hujan.
+765|予算の件は、結論を保留にしてください。|Soal anggaran, tolong keputusannya ditangguhkan dulu.
+766|計算が合わないので、最初からやり直した。|Hitungannya tidak cocok, jadi saya ulangi dari awal.
+767|先日ご相談した件は、どうなりましたでしょうか。|Bagaimana kelanjutan perkara yang saya konsultasikan tempo hari?
+768|急用ができたため、本日は早退します。|Karena ada keperluan mendesak, hari ini saya pulang lebih awal.
+769|このメールを見たら、至急連絡をください。|Kalau membaca surel ini, segera hubungi saya.
+770|機械を止めるときは、決められた手順を守ること。|Saat mematikan mesin, patuhi urutan yang ditetapkan.
+771|会場から会場への移動には、バスを使う。|Perpindahan antartempat acara menggunakan bus.
+772|大工の祖父は、釘を使わずに棚を作った。|Kakek yang tukang kayu membuat rak tanpa paku.
+773|入口に立つガードマンに、道を尋ねた。|Saya bertanya jalan pada petugas keamanan di pintu masuk.
+774|彼は高い地位にありながら、誰にでも気さくだ。|Meski berkedudukan tinggi, ia ramah kepada siapa saja.
+775|目上の人には、言葉づかいに気をつけよう。|Kepada orang yang lebih tinggi, perhatikan cara bicara.
+776|引退する職人に、敬意を込めて拍手を送った。|Kami bertepuk tangan penuh hormat kepada perajin yang pensiun.
+777|この村には、年長者を敬う習慣がある。|Desa ini punya kebiasaan menghormati orang tua.
+778|先輩の的確な助言で、問題がすぐ解けた。|Berkat saran senior yang tepat sasaran, masalahnya cepat beres.
+779|医者の忠告を聞いて、塩分を控えている。|Menuruti nasihat dokter, saya mengurangi garam.
+780|新しい店長を、全員でサポートしたい。|Kami semua ingin mendukung kepala toko yang baru.
+781|少し成功したからといって、威張るのはみっともない。|Berlagak sombong hanya karena sedikit sukses itu memalukan.
+782|面倒な仕事を人に押し付けるのはよくない。|Tidak baik memaksakan pekerjaan merepotkan kepada orang lain.
+783|先生、長らくご無沙汰しております。|Pak Guru, sudah lama saya tidak memberi kabar.
+784|わざわざお越しいただき、恐縮です。|Saya jadi tidak enak, Anda repot-repot datang.
+785|一度失った信頼を取り戻すのは難しい。|Kepercayaan yang sekali hilang sulit diraih kembali.
+786|非常時には、係員の指示に従ってください。|Dalam keadaan darurat, ikutilah arahan petugas.
+787|話を聞きながら、祖父は何度も頷いた。|Sambil mendengarkan, Kakek berkali-kali mengangguk.
+788|その批判に対して、彼は資料を示して反論した。|Ia membantah kritik itu dengan menunjukkan data.
+789|約束の日を間違えたことを、電話で詫びた。|Saya meminta maaf lewat telepon karena salah hari janjian.
+790|ほめられると、急にやる気が出てくる。|Kalau dipuji, semangat saya mendadak muncul.
+791|お世辞だと分かっていても、言われると悪い気はしない。|Walau tahu itu basa-basi, mendengarnya tidak membuat kesal.
+792|上司に胡麻を擂るより、実力で認められたい。|Daripada menjilat atasan, saya ingin diakui karena kemampuan.
+793|初めて焼いたパンにしては、上等な出来だ。|Untuk roti pertama yang saya panggang, hasilnya bagus sekali.
+794|正座を長く続けるのは、私には苦痛だ。|Duduk bersimpuh lama-lama adalah siksaan bagi saya.
+795|市長夫人も、開会式に出席された。|Istri wali kota juga menghadiri upacara pembukaan.
+796|ベテランの運転手は、雪道でも落ち着いている。|Sopir veteran tetap tenang di jalan bersalju.
+797|彼は定年まで平社員のままだったが、皆に慕われた。|Sampai pensiun ia tetap karyawan biasa, tetapi disayangi semua.
+798|母は退職後、陶芸の教室に通い始めた。|Setelah pensiun, Ibu mulai ikut kelas tembikar.
+799|より専門を生かせる職場を求めて、転職した。|Saya pindah kerja demi tempat yang lebih memanfaatkan keahlian.
+800|無断欠勤を繰り返せば、首になっても仕方がない。|Kalau berulang kali mangkir, dipecat pun tak bisa protes.
+801|会社のリストラで、部署が一つなくなった。|Akibat perampingan perusahaan, satu bagian dihapus.
+802|三十歳で独立して、設計の事務所を構えた。|Di usia tiga puluh ia mandiri dan membuka kantor desain.
+803|新しい駅の建設は、着々と進んでいる。|Pembangunan stasiun baru berjalan mantap.
+804|彼はフリーの記者として、各地を取材している。|Ia meliput berbagai daerah sebagai wartawan lepas.
+805|十二歳以下の子供は、入場がフリーになる。|Anak usia dua belas ke bawah masuk gratis.
+806|彼は不平を言わず、黙々と仕事を続けた。|Ia terus bekerja dalam diam tanpa mengeluh.
+807|小さな宿だったが、客は皆満足して帰った。|Penginapannya kecil, tetapi semua tamu pulang dengan puas.
+808|もう少しの辛抱で、暖かい春が来る。|Bersabar sedikit lagi, musim semi yang hangat akan datang.
+809|言い返したい気持ちを、ぐっとこらえた。|Saya menahan kuat-kuat keinginan untuk membalas.
+810|親は子供の行動に責任を負う。|Orang tua memikul tanggung jawab atas perbuatan anaknya.
+811|彼は方言を覚えて、すぐ地域に溶け込んだ。|Ia mempelajari dialek dan segera membaur dengan warga.
+812|台風のため、旅行はやむを得ず中止にした。|Karena topan, wisata terpaksa dibatalkan.
+813|学生仲間と、小さな会社を立ち上げた。|Saya mendirikan perusahaan kecil bersama teman kuliah.
+814|パソコンを立ち上げると、更新の画面が出た。|Begitu komputer dinyalakan, muncul layar pembaruan.
+815|彼は新しい方法で、米作りを試みた。|Ia mencoba menanam padi dengan cara baru.
+816|試合に向けて、今は練習に専念している。|Menyongsong pertandingan, saat ini saya fokus penuh berlatih.
+817|もっと早く謝ればよかったと、今も悔やんでいる。|Sampai kini saya menyesal tidak minta maaf lebih cepat.
+818|資金が足りず、出店は見送ることになった。|Karena dana kurang, pembukaan cabang ditangguhkan.
+819|空港まで友人を見送りに行った。|Saya pergi ke bandara mengantar teman.
+820|終電を逃して、友人の家に泊まった。|Ketinggalan kereta terakhir, saya menginap di rumah teman.
+821|連休と記念日の重なりで、どの店も混んでいた。|Karena libur panjang bertumpuk dengan hari peringatan, semua toko penuh.
+822|帰ろうとする客を、主人は熱心に引き止めた。|Tuan rumah bersikeras menahan tamu yang hendak pulang.
+823|この仕事には、特殊な免許が必要だ。|Pekerjaan ini memerlukan lisensi khusus.
+824|祖父は、身の回りのことは今も自分でする。|Kakek masih mengurus keperluannya sendiri sampai sekarang.
+825|現場の状況を、電話で詳しく伝えた。|Saya melaporkan situasi di lokasi secara rinci lewat telepon.
+826|冬の競技では、体を冷やさない工夫が大切だ。|Dalam olahraga musim dingin, penting menyiasati agar badan tidak kedinginan.
+827|五つの学校が、合唱の美しさを競った。|Lima sekolah berlomba keindahan paduan suara.
+828|彼は三年間、病気と戦い続けた。|Ia terus berjuang melawan penyakit selama tiga tahun.
+829|勝負は最後の一分まで分からなかった。|Hasil pertarungan tak bisa ditebak sampai menit terakhir.
+830|勝敗よりも、全力を出せたかが大事だ。|Lebih penting apakah kita sudah mengerahkan segalanya daripada menang-kalah.
+831|町は、地元チームの勝利に沸いた。|Kota bergemuruh menyambut kemenangan tim daerah.
+832|彼女は十年ぶりに大会の記録を破った。|Ia memecahkan rekor turnamen yang bertahan sepuluh tahun.
+833|今度こそ、あのライバル校を遣っ付けてやりたい。|Kali ini saya ingin menghajar sekolah rival itu.
+834|強豪に敗れたが、選手たちは胸を張って帰った。|Meski kalah dari tim kuat, para pemain pulang dengan kepala tegak.
+835|後半は守りを捨てて、一気に攻めた。|Di babak kedua kami meninggalkan pertahanan dan menyerang habis-habisan.
+836|九回の裏、一本の打球で逆転した。|Di paruh akhir inning kesembilan, satu pukulan membalikkan keadaan.
+837|市長の挨拶で、大会の開会が宣言された。|Pembukaan turnamen diumumkan lewat sambutan wali kota.
+838|雷が鳴り出し、試合は中断された。|Petir mulai menggelegar dan pertandingan dihentikan sementara.
+839|話し合いがまとまらず、会議は一時間延長になった。|Pembahasan tak rampung, rapat diperpanjang satu jam.
+840|太鼓の勇ましい音が、選手の胸を熱くした。|Bunyi genderang yang gagah membakar dada para atlet.
+841|勢いよくドアを開けたら、人にぶつかりそうになった。|Saya membuka pintu dengan keras dan hampir menabrak orang.
+842|一点を取ってから、チームは勢いに乗った。|Setelah mencetak satu poin, tim mendapat momentum.
+843|初めての料理も一度で覚えるとは、流石だ。|Sekali coba langsung hafal resep baru, memang hebat.
+844|三万人の観客が、決勝戦を見守った。|Tiga puluh ribu penonton menyaksikan final.
+845|昨日の敵が、今日は頼れる味方になった。|Lawan kemarin kini jadi sekutu yang bisa diandalkan.
+846|雨上がりのグラウンドに、水たまりが残っている。|Masih ada genangan di lapangan seusai hujan.
+847|この一勝で、チームの順位が二つ上がった。|Dengan satu kemenangan ini, peringkat tim naik dua tingkat.
+848|選手の膝の具合を、トレーナーが確かめた。|Pelatih fisik memeriksa kondisi lutut atlet.
+849|ジムのトレーナーに、正しい姿勢を教わった。|Instruktur di pusat kebugaran mengajari saya postur yang benar.
+850|経験豊かなコーチの指導で、記録が伸びた。|Berkat bimbingan pelatih berpengalaman, catatan waktu saya membaik.
+851|授業に、ゲームを使った学び方を取り入れた。|Saya memasukkan cara belajar dengan permainan ke pelajaran.
+852|合宿のハードな練習で、体が鍛えられた。|Latihan berat di pemusatan menggembleng tubuh saya.
+853|このやり方は、海外では通用しないかもしれない。|Cara ini mungkin tidak berlaku di luar negeri.
+854|職人の技を、若い弟子が学んでいる。|Murid muda mempelajari keterampilan sang perajin.
+855|あの子は今に、立派な選手になるだろう。|Anak itu tak lama lagi pasti jadi atlet hebat.
+856|こんな格好では、式場に入れない。|Dengan penampilan begini, saya tak bisa masuk gedung upacara.
+857|遠足の持ち物は、弁当と水筒と雨具だ。|Barang yang dibawa untuk darmawisata adalah bekal, botol minum, dan jas hujan.
+858|実習を通して、確かな技術を身につける。|Lewat praktik, saya menguasai keterampilan yang mantap.
+859|自転車に乗るときは、明るい色の服を身につけよう。|Saat bersepeda, kenakanlah pakaian berwarna terang.
+860|彼は服を選ぶセンスがいい。|Seleranya dalam memilih pakaian bagus.
+861|父の帽子はダサいと、妹にはっきり言われた。|Adik terang-terangan bilang topi Ayah norak.
+862|料理はおいしいが、盛り付けが今一つだ。|Masakannya enak, tetapi penyajiannya kurang pas.
+863|彼女はすらりとしたスタイルで、和服もよく似合う。|Perawakannya ramping, kimono pun sangat cocok baginya.
+864|引退後、彼は田舎で暮らすスタイルを選んだ。|Setelah pensiun, ia memilih gaya hidup pedesaan.
+865|暗いので、足元に気をつけてください。|Gelap, jadi hati-hati dengan langkah Anda.
+866|このズボンは、ウエストが少しきつい。|Celana ini agak sempit di pinggang.
+867|見た目は地味だが、味は抜群の菓子だ。|Camilan ini tampilannya sederhana, rasanya luar biasa.
+868|人目を気にして、大声で笑えなかった。|Karena sungkan dilihat orang, saya tidak berani tertawa keras.
+869|南の島の絵は、色彩が豊かだ。|Lukisan pulau selatan itu kaya warna.
+870|舞台には、華やかな衣装の踊り手が現れた。|Di panggung muncul penari berbusana gemerlap.
+871|雨上がりの空に、鮮やかな虹がかかった。|Pelangi cerah melengkung di langit seusai hujan.
+872|店の看板の色を、青に統一した。|Warna papan toko saya seragamkan menjadi biru.
+873|この帽子はフリーサイズで、ひもで調整できる。|Topi ini satu ukuran dan bisa diatur dengan tali.
+874|兄のお下がりの上着は、まだぶかぶかだ。|Jaket lungsuran kakak masih kebesaran.
+875|夏用には、薄くて涼しい生地を選ぶ。|Untuk musim panas, saya memilih kain tipis dan sejuk.
+876|肌が弱いので、下着は綿にしている。|Karena kulit sensitif, pakaian dalam saya pilih katun.
+877|手の形に合わせて、オーダーメイドの手袋を作った。|Saya memesan sarung tangan yang dibuat sesuai bentuk tangan.
+878|日差しが強いので、サングラスをかけて運転した。|Karena silau, saya menyetir memakai kacamata hitam.
+879|袖のボタンが取れそうだから、縫い直した。|Kancing lengan hampir lepas, jadi saya jahit ulang.
+880|花火大会には、紺の浴衣を着ていくつもりだ。|Ke pesta kembang api saya berniat memakai yukata biru tua.
+881|週末、公園で食のイベントが開かれる。|Akhir pekan ini ada acara kuliner di taman.
+882|姉は十代のころ、アイドルに憧れていた。|Waktu remaja, kakak perempuan saya mengidolakan bintang pop.
+883|照明が消えて、ステージに歌手が現れた。|Lampu padam dan penyanyi muncul di panggung.
+884|決勝点が入り、会場は興奮に包まれた。|Poin penentu tercipta dan arena diliputi kegembiraan meluap.
+885|開店と同時に、客が続々と入ってきた。|Begitu toko buka, pelanggan masuk silih berganti.
+886|大学では、演劇のサークルに入っている。|Di universitas saya ikut klub teater.
+887|改装した劇場で、こけら落としの公演があった。|Teater yang direnovasi menggelar pertunjukan perdana.
+888|あの役者は、老人の役も見事にこなす。|Aktor itu memerankan orang tua pun dengan apik.
+889|内気な妹が、劇の主役に選ばれた。|Adik yang pemalu terpilih jadi pemeran utama drama.
+890|緊張して、台詞を忘れてしまった。|Karena gugup, saya lupa dialog.
+891|映画の中の台詞を、そのまま覚えている友人がいる。|Ada teman saya yang hafal persis dialog dalam film.
+892|子役の自然な演技に、涙がこぼれた。|Akting wajar pemain cilik itu membuat air mata saya jatuh.
+893|彼の演技力は、舞台で鍛えられたものだ。|Kemampuan aktingnya ditempa di panggung.
+894|市民オーケストラで、母はフルートを吹いている。|Ibu memainkan seruling di orkestra warga.
+895|手拍子でリズムを取りながら歌った。|Kami bernyanyi sambil menjaga irama dengan tepukan.
+896|休日は、家で映画鑑賞を楽しんでいる。|Di hari libur saya menikmati menonton film di rumah.
+897|この町には、多くの芸術家が移り住んでいる。|Banyak seniman pindah tinggal di kota ini.
+898|監督は撮り直しを何度も命じた。|Sutradara berkali-kali memerintahkan pengambilan ulang.
+899|本を買う前に、粗筋を読んでみた。|Sebelum membeli buku, saya membaca ringkasan ceritanya.
+900|有り触れた材料でも、工夫すればごちそうになる。|Bahan biasa pun, kalau diakali, bisa jadi hidangan istimewa.

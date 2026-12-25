@@ -714,7 +714,7 @@ async function loadKD(lv) {
       if (kata.length >= 3 && isHira(last)) { const st = kata.slice(0, -1); if (hasKj(st) && !stems.has(st)) stems.set(st, e); }
     };
     need.forEach((l, i) => {
-      for (const it of files[i * 2] || []) addWord(it.kata || it.k, it.kana || it.f, it.arti || it.a, it.contoh || it.ej, it.arti_contoh || it.et, l);
+      for (const it of (files[i * 2] || []).filter(x => !x.pindah)) addWord(it.kata || it.k, it.kana || it.f, it.arti || it.a, it.contoh || it.ej, it.arti_contoh || it.et, l);
       for (const it of files[i * 2 + 1] || []) {
         const k = it.kanji || it.k || "";
         if (Array.from(k).length === 1 && !chars.has(k)) chars.set(k, { k, on: it.onyomi || it.on || "", kun: it.kunyomi || it.kun || "", arti: it.arti || it.a || "", lv: l });

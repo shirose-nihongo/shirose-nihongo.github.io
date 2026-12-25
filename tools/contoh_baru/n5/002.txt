@@ -1,0 +1,128 @@
+123|今日は十一[じゅういち]日です。|Hari ini tanggal sebelas.
+124|一年は十二[じゅうに]か月です。|Satu tahun ada dua belas bulan.
+125|あなたは何月[なんがつ]生まれですか。私[わたし]は三月[さんがつ]です。|Anda lahir bulan apa? Saya bulan Maret.
+126|1月[がつ]は一年の中で一番寒いです。|Januari paling dingin sepanjang tahun.
+127|2月[がつ]に雪がたくさんふりました。|Pada bulan Februari turun banyak salju.
+128|3月[がつ]に学校を卒業します。|Saya lulus sekolah pada bulan Maret.
+129|日本の学校は4月[がつ]に始まります。|Sekolah di Jepang mulai pada bulan April.
+130|5月[がつ]は花がきれいです。|Bunga-bunga indah pada bulan Mei.
+131|6月[がつ]に姉が結婚します。|Kakak perempuan saya menikah bulan Juni.
+132|7月[がつ]から夏休みです。|Libur musim panas mulai bulan Juli.
+133|8月[がつ]に国へ帰ります。|Saya pulang ke negara asal pada bulan Agustus.
+134|9月[がつ]になると、少しすずしくなります。|Memasuki September, udara jadi agak sejuk.
+135|10月[がつ]に旅行に行きました。|Saya pergi berwisata pada bulan Oktober.
+136|11月[がつ]は山の色がきれいです。|Pada bulan November warna pegunungan indah.
+137|12月[がつ]はとても忙しいです。|Bulan Desember sangat sibuk.
+138|テストは何月[なんがつ]ですか。|Ujiannya bulan berapa?
+139|今日の曜日をわすれました。|Saya lupa hari ini hari apa.
+140|日曜日はゆっくり休みます。|Hari Minggu saya beristirahat santai.
+141|月曜日からまた仕事です。|Mulai Senin bekerja lagi.
+142|火曜日にテストがあります。|Ada tes pada hari Selasa.
+143|水曜日は病院が休みです。|Hari Rabu rumah sakit tutup.
+144|木曜日の午後はひまです。|Kamis sore saya senggang.
+145|金曜日の夜、映画を見ます。|Jumat malam saya menonton film.
+146|土曜日に友達と買い物します。|Hari Sabtu saya berbelanja dengan teman.
+147|今日は何曜日ですか。|Hari ini hari apa?
+148|今日はとてもあついです。|Hari ini sangat panas.
+149|あしたは朝早く出かけます。|Besok saya berangkat pagi-pagi.
+150|きのうは雨でした。|Kemarin hujan.
+151|毎日、牛乳を飲んでいます。|Setiap hari saya minum susu.
+152|一週間[いっしゅうかん]は七日あります。|Satu minggu ada tujuh hari.
+153|日本に三[さん]か月いました。|Saya berada di Jepang selama tiga bulan.
+154|ここに五[ご]年[ねん]住んでいます。|Saya sudah lima tahun tinggal di sini.
+155|一日に三[さん]回[かい]、薬を飲みます。|Saya minum obat tiga kali sehari.
+156|京都へ何回[なんかい]行きましたか。|Sudah berapa kali Anda ke Kyoto?
+157|夜はレストランでアルバイトをしています。|Malam hari saya kerja paruh waktu di restoran.
+158|週末はテニスをします。|Akhir pekan saya bermain tenis.
+159|きれいな言葉を使いましょう。|Mari gunakan bahasa yang santun.
+160|もっと大きい字で書いてください。|Tolong tulis dengan huruf yang lebih besar.
+161|日本語で手紙を書きました。|Saya menulis surat dalam bahasa Jepang.
+162|このじしょには五万語[ご]あります。|Kamus ini memuat lima puluh ribu kata.
+163|友達と電話で長く話しました。|Saya mengobrol lama dengan teman di telepon.
+164|もう少しゆっくり話してください。|Tolong bicara sedikit lebih pelan.
+165|母は「早くねなさい」と言いました。|Ibu berkata, "Cepat tidur."
+166|すみません、もう一度言ってもらえますか。|Maaf, bisa diucapkan sekali lagi?
+167|お水をお願いします。|Minta air putih.
+168|この漢字の読み方がわかりません。|Saya tidak tahu cara membaca kanji ini.
+169|さとうを少し入れます。|Saya memasukkan sedikit gula.
+170|もう少し待ってください。|Tolong tunggu sedikit lagi.
+171|この店にはよく来ます。|Saya sering datang ke toko ini.
+172|話はだいたいわかりました。|Saya sudah memahami garis besar ceritanya.
+173|お酒は全然飲みません。|Saya sama sekali tidak minum minuman keras.
+174|子供がひらがなを練習しています。|Anak itu sedang berlatih hiragana.
+175|外国の名前はカタカナで書きます。|Nama asing ditulis dengan katakana.
+176|毎日、漢字を五つ覚えます。|Setiap hari saya menghafal lima kanji.
+177|駅の名前はローマ字でも書いてあります。|Nama stasiun juga ditulis dengan huruf Latin.
+178|ねる前に本を読みます。|Saya membaca buku sebelum tidur.
+179|この本はとてもおもしろいです。|Buku ini sangat menarik.
+180|ノートに答えを書きます。|Saya menulis jawaban di buku catatan.
+181|電車の中で音楽を聞きます。|Saya mendengarkan musik di kereta.
+182|このCDをかりてもいいですか。|Boleh saya pinjam CD ini?
+183|わからない言葉をじしょで調べます。|Saya mencari kata yang tidak saya mengerti di kamus.
+184|スーパーでやさいを買いました。|Saya membeli sayur di supermarket.
+185|じしょをかしてください。|Tolong pinjami saya kamus.
+186|電子じしょは軽くて便利です。|Kamus elektronik ringan dan praktis.
+187|この言葉の意味は何ですか。|Apa arti kata ini?
+188|あしたのテスト、がんばってください。|Semoga sukses untuk tes besok.
+189|宿題をしてから遊びます。|Saya bermain setelah mengerjakan PR.
+190|ねる前に日記を書いています。|Saya menulis catatan harian sebelum tidur.
+191|金曜日までにレポートを出してください。|Serahkan laporan paling lambat hari Jumat.
+192|図書館で勉強します。|Saya belajar di perpustakaan.
+193|本屋で雑誌を買いました。|Saya membeli majalah di toko buku.
+194|毎週、水泳を練習しています。|Saya berlatih renang setiap minggu.
+195|クラスで日本語のスピーチをしました。|Saya berpidato bahasa Jepang di kelas.
+196|友達の電話番号を覚えました。|Saya sudah hafal nomor telepon teman.
+197|かさを電車にわすれました。|Payung saya tertinggal di kereta.
+198|この問題はむずかしいです。|Soal ini sulit.
+199|例を見てから答えてください。|Lihat contohnya dulu baru menjawab.
+200|答えはうしろのページにあります。|Jawabannya ada di halaman belakang.
+201|学生が先生に質問しました。|Siswa bertanya kepada guru.
+202|あしたは工場を見学します。|Besok kami berkunjung melihat-lihat pabrik.
+203|父の会社は東京にあります。|Perusahaan ayah ada di Tokyo.
+204|銀行でお金を下ろします。|Saya mengambil uang di bank.
+205|姉は病院で働いています。|Kakak perempuan saya bekerja di rumah sakit.
+206|かぜなので、今日は会社を休みます。|Karena flu, hari ini saya tidak masuk kantor.
+207|次の休みはどこへ行きますか。|Liburan berikutnya Anda mau ke mana?
+208|昼休みは十二時から一時までです。|Istirahat siang dari pukul dua belas sampai satu.
+209|ひまな時、絵をかきます。|Saat senggang saya menggambar.
+210|今週は仕事が忙しいです。|Minggu ini pekerjaan sibuk.
+211|今日は九時まで残業しました。|Hari ini saya lembur sampai pukul sembilan.
+212|部長は大阪へ出張しています。|Kepala departemen sedang dinas ke Osaka.
+213|事務所は二かいにあります。|Kantornya ada di lantai dua.
+214|この工場では車を作っています。|Pabrik ini memproduksi mobil.
+215|受付で名前を言ってください。|Sebutkan nama Anda di meja resepsionis.
+216|三時から会議があります。|Ada rapat mulai pukul tiga.
+217|会議室を予約しました。|Saya sudah memesan ruang rapat.
+218|夜、母から電話がありました。|Malam hari ada telepon dari ibu.
+219|あとで店に電話をかけます。|Nanti saya menelepon toko.
+220|もしもし、山田さんのお宅ですか。|Halo, apakah ini rumah Pak Yamada?
+221|電話番号を教えてください。|Tolong beri tahu nomor telepon Anda.
+222|あの人の住所を知っていますか。|Apakah Anda tahu alamat orang itu?
+223|お部屋は何番[なんばん]ですか。|Kamar Anda nomor berapa?
+224|友達にインドネシア語を教えています。|Saya mengajari teman bahasa Indonesia.
+225|母の料理を手伝います。|Saya membantu ibu memasak.
+226|日曜日にケーキを作りました。|Hari Minggu saya membuat kue.
+227|この地図は旅行でとても役に立ちました。|Peta ini sangat berguna saat berwisata.
+228|仕事は楽しいですか。|Apakah pekerjaannya menyenangkan?
+229|兄は会社員です。|Kakak laki-laki saya karyawan perusahaan.
+230|母は前に銀行員でした。|Dulu ibu saya pegawai bank.
+231|お医者さんは「ゆっくり休んでください」と言いました。|Dokter berkata, "Beristirahatlah dengan tenang."
+232|看護師さんはとても親切でした。|Perawatnya sangat ramah.
+233|介護士の仕事は大切です。|Pekerjaan pengasuh lansia itu penting.
+234|警察官が道に立っています。|Petugas polisi berdiri di jalan.
+235|お巡りさんに道を聞きました。|Saya menanyakan jalan kepada pak polisi.
+236|駅員さんが出口を教えてくれました。|Petugas stasiun memberi tahu saya pintu keluar.
+237|バスの運転手さんにお礼を言いました。|Saya berterima kasih kepada sopir bus.
+238|社長は毎朝早く来ます。|Direktur datang pagi-pagi setiap hari.
+239|部長にレポートをわたしました。|Saya menyerahkan laporan kepada kepala departemen.
+240|課長はいま電話中です。|Kepala seksi sedang menelepon.
+241|この会社の社員は百人です。|Karyawan perusahaan ini seratus orang.
+242|これは日本のおかしです。|Ini kue Jepang.
+243|それはあなたのかばんですか。|Apakah itu tas Anda?
+244|あれは何の建物ですか。|Itu bangunan apa?
+245|あなたのかさはどれですか。|Payung Anda yang mana?
+246|この川はとてもきれいです。|Sungai ini sangat bersih.
+247|そのペンをとってください。|Tolong ambilkan pena itu.
+248|あの山は有名です。|Gunung yang di sana itu terkenal.
+249|どの電車が新宿へ行きますか。|Kereta yang mana yang ke Shinjuku?
+250|これは何[なん]ですか。|Ini apa?

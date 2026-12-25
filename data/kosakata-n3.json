@@ -611,12 +611,13 @@
   "no": 53,
   "kata": "夕食のおかず",
   "kana": "ゆうしょくのおかず",
-  "arti": "lauk makan malam えいようのバランスをかんがえ",
+  "arti": "lauk makan malam",
   "pos": [
    "KB"
   ],
   "contoh": "今日[きょう]の夕食[ゆうしょく]のおかずは焼[や]き魚[ざかな]です。",
-  "arti_contoh": "Lauk makan malam hari ini ikan bakar."
+  "arti_contoh": "Lauk makan malam hari ini ikan bakar.",
+  "asli_arti": "lauk makan malam えいようのバランスをかんがえ"
  },
  {
   "no": 54,
@@ -1816,7 +1817,7 @@
   "no": 147,
   "kata": "服をつるす",
   "kana": "ふくをつるす",
-  "arti": "menggantung baju コインランドリーでせんたくを",
+  "arti": "menggantung baju",
   "pos": [
    "KK"
   ],
@@ -1824,7 +1825,8 @@
   "km": "服をつるします",
   "ms": "ふくをつるします",
   "contoh": "しわにならないように、服[ふく]をハンガーにつるした。",
-  "arti_contoh": "Supaya tidak kusut, saya menggantung baju di hanger."
+  "arti_contoh": "Supaya tidak kusut, saya menggantung baju di hanger.",
+  "asli_arti": "menggantung baju コインランドリーでせんたくを"
  },
  {
   "no": 148,
@@ -4418,7 +4420,13 @@
    "KB"
   ],
   "contoh": "暗証[あんしょう]番号[ばんごう]を三[さん]回[かい]間違[まちが]えて、カードが使[つか]えなくなった。",
-  "arti_contoh": "Saya salah memasukkan PIN tiga kali, kartunya jadi tidak bisa dipakai."
+  "arti_contoh": "Saya salah memasukkan PIN tiga kali, kartunya jadi tidak bisa dipakai.",
+  "dari": [
+   [
+    "n5",
+    "k:717"
+   ]
+  ]
  },
  {
   "no": 359,
@@ -6560,12 +6568,13 @@
   "no": 533,
   "kata": "たばこの煙",
   "kana": "たばこのけむり",
-  "arti": "asap rokok カードのゆうこうきげんをかく",
+  "arti": "asap rokok",
   "pos": [
    "KB"
   ],
   "contoh": "たばこの煙[けむり]が苦手[にがて]だ。",
-  "arti_contoh": "Saya tidak tahan asap rokok."
+  "arti_contoh": "Saya tidak tahan asap rokok.",
+  "asli_arti": "asap rokok カードのゆうこうきげんをかく"
  },
  {
   "no": 534,
@@ -6883,12 +6892,13 @@
   "no": 558,
   "kata": "交通費",
   "kana": "こうつうひ",
-  "arti": "biaya transportasi こんげつのせいかつひがふそく",
+  "arti": "biaya transportasi",
   "pos": [
    "KB"
   ],
   "contoh": "会社[かいしゃ]までの交通[こうつう]費[ひ]は会社[かいしゃ]が払[はら]ってくれる。",
-  "arti_contoh": "Biaya transportasi ke kantor dibayari perusahaan."
+  "arti_contoh": "Biaya transportasi ke kantor dibayari perusahaan.",
+  "asli_arti": "biaya transportasi こんげつのせいかつひがふそく"
  },
  {
   "no": 559,
@@ -8636,7 +8646,7 @@
   "no": 701,
   "kata": "スタートボタンをクリックする",
   "kana": "すたーとぼたんをくりっくする",
-  "arti": "mengklik tombol start パソコンをつかいましょう",
+  "arti": "mengklik tombol start",
   "pos": [
    "KK"
   ],
@@ -8644,7 +8654,8 @@
   "km": "スタートボタンをクリックします",
   "ms": "すたーとぼたんをくりっくします",
   "contoh": "画面[がめん]の左下[ひだりした]にあるスタートボタンをクリックしてください。",
-  "arti_contoh": "Klik tombol start di kiri bawah layar."
+  "arti_contoh": "Klik tombol start di kiri bawah layar.",
+  "asli_arti": "mengklik tombol start パソコンをつかいましょう"
  },
  {
   "no": 702,
@@ -10320,7 +10331,7 @@
   "no": 844,
   "kata": "吐く",
   "kana": "はく",
-  "arti": "muntah からだのちょうし／ぐあいがわ",
+  "arti": "muntah",
   "pos": [
    "KK"
   ],
@@ -10328,7 +10339,8 @@
   "km": "吐きます",
   "ms": "はきます",
   "contoh": "食[た]べたものを全部[ぜんぶ]吐[は]いてしまった。",
-  "arti_contoh": "Saya memuntahkan semua yang saya makan."
+  "arti_contoh": "Saya memuntahkan semua yang saya makan.",
+  "asli_arti": "muntah からだのちょうし／ぐあいがわ"
  },
  {
   "no": 845,
@@ -10990,7 +11002,13 @@
   "km": "年を取ります",
   "ms": "としをとります",
   "contoh": "年[とし]を取[と]ると、早[はや]く起[お]きるようになる。",
-  "arti_contoh": "Kalau sudah tua, orang jadi bangun lebih pagi."
+  "arti_contoh": "Kalau sudah tua, orang jadi bangun lebih pagi.",
+  "dari": [
+   [
+    "n5",
+    "k:915"
+   ]
+  ]
  },
  {
   "no": 897,
@@ -14312,7 +14330,7 @@
   "no": 1180,
   "kata": "熱が下がる",
   "kana": "ねつがさがる",
-  "arti": "demamnya turun きいろいせんのうちがわまでさ",
+  "arti": "demamnya turun",
   "pos": [
    "KK"
   ],
@@ -14320,7 +14338,8 @@
   "km": "熱が下がります",
   "ms": "ねつがさがります",
   "contoh": "薬[くすり]を飲[の]んだら、熱[ねつ]が下[さ]がった。",
-  "arti_contoh": "Setelah minum obat, demamnya turun."
+  "arti_contoh": "Setelah minum obat, demamnya turun.",
+  "asli_arti": "demamnya turun きいろいせんのうちがわまでさ"
  },
  {
   "no": 1181,
@@ -14354,7 +14373,7 @@
   "no": 1183,
   "kata": "物価が上がる",
   "kana": "ぶっかがあがる",
-  "arti": "harga barang naik はじめてのスピーチであが",
+  "arti": "harga barang naik",
   "pos": [
    "KK"
   ],
@@ -14362,7 +14381,8 @@
   "km": "物価が上がります",
   "ms": "ぶっかがあがります",
   "contoh": "最近[さいきん]、物価[ぶっか]が上[あ]がって、生活[せいかつ]が大変[たいへん]だ。",
-  "arti_contoh": "Belakangan harga barang naik, hidup jadi sulit."
+  "arti_contoh": "Belakangan harga barang naik, hidup jadi sulit.",
+  "asli_arti": "harga barang naik はじめてのスピーチであが"
  },
  {
   "no": 1184,
@@ -14657,5 +14677,4116 @@
   "ms": "ひがつきます",
   "contoh": "ストーブの火[ひ]がカーテンについて、火事[かじ]になった。",
   "arti_contoh": "Api kompor pemanas menyambar tirai dan terjadi kebakaran."
+ },
+ {
+  "no": 1205,
+  "kata": "時",
+  "kana": "とき",
+  "arti": "waktu; saat",
+  "contoh": "子供[こども]の時[とき]、よく川[かわ]で泳[およ]ぎました。",
+  "arti_contoh": "Waktu kecil saya sering berenang di sungai.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1206,
+  "kata": "能力",
+  "kana": "のうりょく",
+  "arti": "kemampuan",
+  "contoh": "この仕事[しごと]には高[たか]い語学[ごがく]能力[のうりょく]が必要[ひつよう]です。",
+  "arti_contoh": "Pekerjaan ini butuh kemampuan bahasa yang tinggi.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1207,
+  "kata": "知識",
+  "kana": "ちしき",
+  "arti": "pengetahuan",
+  "contoh": "料理[りょうり]の知識[ちしき]を身[み]につけたいです。",
+  "arti_contoh": "Saya ingin menguasai pengetahuan memasak.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1208,
+  "kata": "内容",
+  "kana": "ないよう",
+  "arti": "isi; konten",
+  "contoh": "メールの内容[ないよう]を確認[かくにん]してください。",
+  "arti_contoh": "Tolong periksa isi surelnya.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1209,
+  "kata": "全体",
+  "kana": "ぜんたい",
+  "arti": "keseluruhan",
+  "contoh": "まず文章[ぶんしょう]全体[ぜんたい]を読[よ]みましょう。",
+  "arti_contoh": "Pertama mari baca keseluruhan tulisan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1210,
+  "kata": "分",
+  "kana": "ぶん",
+  "arti": "bagian; porsi",
+  "contoh": "あなたの分[ぶん]のケーキは冷蔵庫[れいぞうこ]にあります。",
+  "arti_contoh": "Kue bagianmu ada di kulkas.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1211,
+  "kata": "場合",
+  "kana": "ばあい",
+  "arti": "situasi; dalam hal",
+  "contoh": "雨[あめ]の場合[ばあい]は試合[しあい]を中止[ちゅうし]します。",
+  "arti_contoh": "Kalau hujan, pertandingan dibatalkan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1212,
+  "kata": "はず",
+  "kana": "はず",
+  "arti": "seharusnya; pasti",
+  "contoh": "彼[かれ]はもう家[いえ]に着[つ]いたはずです。",
+  "arti_contoh": "Dia seharusnya sudah sampai di rumah.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1213,
+  "kata": "度",
+  "kana": "ど",
+  "arti": "kali; derajat",
+  "contoh": "昨日[きのう]の熱[ねつ]は三十八[さんじゅうはち]度[ど]でした。",
+  "arti_contoh": "Demam kemarin tiga puluh delapan derajat.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1214,
+  "kata": "効果",
+  "kana": "こうか",
+  "arti": "efek; khasiat",
+  "contoh": "この薬[くすり]はすぐに効果[こうか]が出[で]ます。",
+  "arti_contoh": "Obat ini cepat menunjukkan khasiat.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1215,
+  "kata": "商品",
+  "kana": "しょうひん",
+  "arti": "barang dagangan; produk",
+  "contoh": "新[あたら]しい商品[しょうひん]が店[みせ]に並[なら]んでいます。",
+  "arti_contoh": "Produk baru dipajang di toko.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1216,
+  "kata": "感じる",
+  "kana": "かんじる",
+  "arti": "merasa",
+  "contoh": "朝晩[あさばん]は秋[あき]の気配[けはい]を感[かん]じます。",
+  "arti_contoh": "Pagi dan malam mulai terasa suasana musim gugur.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "感じます",
+  "ms": "かんじます"
+ },
+ {
+  "no": 1217,
+  "kata": "当日",
+  "kana": "とうじつ",
+  "arti": "hari H",
+  "contoh": "チケットは当日[とうじつ]でも買[か]えます。",
+  "arti_contoh": "Tiket bisa dibeli pada hari H juga.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1218,
+  "kata": "検査",
+  "kana": "けんさ",
+  "arti": "pemeriksaan",
+  "contoh": "病院[びょういん]で目[め]の検査[けんさ]を受[う]けました。",
+  "arti_contoh": "Saya menjalani pemeriksaan mata di rumah sakit.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1219,
+  "kata": "違い",
+  "kana": "ちがい",
+  "arti": "perbedaan",
+  "contoh": "この二[ふた]つの言葉[ことば]の違[ちが]いは何[なん]ですか。",
+  "arti_contoh": "Apa perbedaan kedua kata ini?",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1220,
+  "kata": "以前",
+  "kana": "いぜん",
+  "arti": "sebelumnya; dahulu",
+  "contoh": "以前[いぜん]、この町[まち]に住[す]んでいました。",
+  "arti_contoh": "Dahulu saya pernah tinggal di kota ini.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1221,
+  "kata": "大好き",
+  "kana": "だいすき",
+  "arti": "sangat suka",
+  "contoh": "うちの娘[むすめ]は動物[どうぶつ]が大好[だいす]きです。",
+  "arti_contoh": "Putri saya sangat menyukai binatang.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1222,
+  "kata": "結果",
+  "kana": "けっか",
+  "arti": "hasil",
+  "contoh": "調査[ちょうさ]の結果[けっか]を発表[はっぴょう]します。",
+  "arti_contoh": "Saya akan mengumumkan hasil survei.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1223,
+  "kata": "自然",
+  "kana": "しぜん",
+  "arti": "alam; wajar",
+  "contoh": "週末[しゅうまつ]は自然[しぜん]の中[なか]で過[す]ごしたいです。",
+  "arti_contoh": "Akhir pekan saya ingin menghabiskan waktu di alam.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1224,
+  "kata": "募集",
+  "kana": "ぼしゅう",
+  "arti": "perekrutan; pencarian peserta",
+  "contoh": "駅前[えきまえ]の店[みせ]でアルバイトを募集[ぼしゅう]しています。",
+  "arti_contoh": "Toko depan stasiun sedang mencari pekerja paruh waktu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1225,
+  "kata": "支払う",
+  "kana": "しはらう",
+  "arti": "membayar",
+  "contoh": "家賃[やちん]は月末[げつまつ]までに支払[しはら]います。",
+  "arti_contoh": "Sewa rumah dibayar sebelum akhir bulan.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "支払います",
+  "ms": "しはらいます"
+ },
+ {
+  "no": 1226,
+  "kata": "テーマ",
+  "kana": "テーマ",
+  "arti": "tema",
+  "contoh": "作文[さくぶん]のテーマは「家族[かぞく]」です。",
+  "arti_contoh": "Tema karangannya \"keluarga\".",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1227,
+  "kata": "定期",
+  "kana": "ていき",
+  "arti": "berkala; tiket langganan",
+  "contoh": "機械[きかい]は定期[ていき]的[てき]に点検[てんけん]しています。",
+  "arti_contoh": "Mesin diperiksa secara berkala.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1228,
+  "kata": "審査",
+  "kana": "しんさ",
+  "arti": "penilaian; seleksi",
+  "contoh": "応募[おうぼ]した写真[しゃしん]は専門家[せんもんか]が審査[しんさ]します。",
+  "arti_contoh": "Foto yang dikirim dinilai oleh pakar.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1229,
+  "kata": "活動",
+  "kana": "かつどう",
+  "arti": "kegiatan",
+  "contoh": "地域[ちいき]の清掃[せいそう]活動[かつどう]に参加[さんか]しました。",
+  "arti_contoh": "Saya ikut kegiatan bersih-bersih lingkungan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1230,
+  "kata": "診断",
+  "kana": "しんだん",
+  "arti": "diagnosis",
+  "contoh": "医者[いしゃ]の診断[しんだん]は風邪[かぜ]でした。",
+  "arti_contoh": "Diagnosis dokter adalah masuk angin.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1231,
+  "kata": "今回",
+  "kana": "こんかい",
+  "arti": "kali ini",
+  "contoh": "今回[こんかい]の試合[しあい]は絶対[ぜったい]に勝[か]ちたいです。",
+  "arti_contoh": "Pertandingan kali ini saya benar-benar ingin menang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1232,
+  "kata": "期間",
+  "kana": "きかん",
+  "arti": "jangka waktu",
+  "contoh": "セールの期間[きかん]は一週間[いっしゅうかん]です。",
+  "arti_contoh": "Masa obral satu minggu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1233,
+  "kata": "せっかく",
+  "kana": "せっかく",
+  "arti": "sudah bersusah payah; sayang kalau",
+  "contoh": "せっかく来[き]たのだから、ゆっくりしていってください。",
+  "arti_contoh": "Sudah jauh-jauh datang, silakan bersantai dulu."
+ },
+ {
+  "no": 1234,
+  "kata": "人数",
+  "kana": "にんずう",
+  "arti": "jumlah orang",
+  "contoh": "予約[よやく]の人数[にんずう]を一人[ひとり]増[ふ]やしました。",
+  "arti_contoh": "Saya menambah satu orang pada reservasi.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1235,
+  "kata": "前日",
+  "kana": "ぜんじつ",
+  "arti": "hari sebelumnya",
+  "contoh": "旅行[りょこう]の前日[ぜんじつ]は早[はや]く寝[ね]ます。",
+  "arti_contoh": "Sehari sebelum bepergian saya tidur cepat.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1236,
+  "kata": "協力",
+  "kana": "きょうりょく",
+  "arti": "kerja sama",
+  "contoh": "皆[みな]さんの協力[きょうりょく]に感謝[かんしゃ]します。",
+  "arti_contoh": "Terima kasih atas kerja sama Anda semua.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1237,
+  "kata": "影響",
+  "kana": "えいきょう",
+  "arti": "pengaruh; dampak",
+  "contoh": "台風[たいふう]の影響[えいきょう]で電車[でんしゃ]が遅[おく]れています。",
+  "arti_contoh": "Kereta terlambat karena dampak topan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1238,
+  "kata": "慌てる",
+  "kana": "あわてる",
+  "arti": "panik; tergesa-gesa",
+  "contoh": "寝坊[ねぼう]して、慌[あわ]てて家[いえ]を出[で]ました。",
+  "arti_contoh": "Saya kesiangan lalu keluar rumah dengan tergesa-gesa.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "慌てます",
+  "ms": "あわてます"
+ },
+ {
+  "no": 1239,
+  "kata": "期待",
+  "kana": "きたい",
+  "arti": "harapan; ekspektasi",
+  "contoh": "新[あたら]しい選手[せんしゅ]の活躍[かつやく]に期待[きたい]しています。",
+  "arti_contoh": "Saya menaruh harapan pada kiprah pemain baru.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1240,
+  "kata": "重要",
+  "kana": "じゅうよう",
+  "arti": "penting",
+  "contoh": "これは非常[ひじょう]に重要[じゅうよう]な書類[しょるい]です。",
+  "arti_contoh": "Ini dokumen yang sangat penting.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1241,
+  "kata": "集合",
+  "kana": "しゅうごう",
+  "arti": "berkumpul (titik temu)",
+  "contoh": "集合[しゅうごう]時間[じかん]は八時[はちじ]です。",
+  "arti_contoh": "Waktu berkumpul pukul delapan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1242,
+  "kata": "なつかしい",
+  "kana": "なつかしい",
+  "arti": "terasa rindu; membangkitkan kenangan",
+  "contoh": "この歌[うた]を聞[き]くと高校[こうこう]時代[じだい]がなつかしいです。",
+  "arti_contoh": "Mendengar lagu ini membuat saya rindu masa SMA.",
+  "pos": [
+   "KSい"
+  ]
+ },
+ {
+  "no": 1243,
+  "kata": "アンケート",
+  "kana": "アンケート",
+  "arti": "angket; kuesioner",
+  "contoh": "お客様[きゃくさま]にアンケートをお願[ねが]いしています。",
+  "arti_contoh": "Kami meminta pelanggan mengisi kuesioner.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1244,
+  "kata": "不安",
+  "kana": "ふあん",
+  "arti": "cemas; khawatir",
+  "contoh": "一人[ひとり]で暮[く]らすのは少[すこ]し不安[ふあん]です。",
+  "arti_contoh": "Tinggal sendirian membuat saya agak cemas.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1245,
+  "kata": "以降",
+  "kana": "いこう",
+  "arti": "sejak; setelah",
+  "contoh": "六時[ろくじ]以降[いこう]は裏[うら]の入口[いりぐち]を使[つか]ってください。",
+  "arti_contoh": "Setelah pukul enam, gunakan pintu belakang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1246,
+  "kata": "全く",
+  "kana": "まったく",
+  "arti": "sama sekali; benar-benar",
+  "contoh": "その話[はなし]は全[まった]く知[し]りませんでした。",
+  "arti_contoh": "Saya sama sekali tidak tahu soal itu."
+ },
+ {
+  "no": 1247,
+  "kata": "全員",
+  "kana": "ぜんいん",
+  "arti": "semua orang",
+  "contoh": "クラス全員[ぜんいん]が試験[しけん]に合格[ごうかく]しました。",
+  "arti_contoh": "Seluruh kelas lulus ujian.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1248,
+  "kata": "市民",
+  "kana": "しみん",
+  "arti": "warga kota",
+  "contoh": "この公園[こうえん]は市民[しみん]の憩[いこ]いの場[ば]です。",
+  "arti_contoh": "Taman ini tempat bersantai warga kota.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1249,
+  "kata": "話し合う",
+  "kana": "はなしあう",
+  "arti": "berdiskusi",
+  "contoh": "旅行[りょこう]の行[い]き先[さき]を家族[かぞく]で話[はな]し合[あ]いました。",
+  "arti_contoh": "Keluarga kami mendiskusikan tujuan wisata.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "話し合います",
+  "ms": "はなしあいます"
+ },
+ {
+  "no": 1250,
+  "kata": "誕生",
+  "kana": "たんじょう",
+  "arti": "kelahiran",
+  "contoh": "パンダの赤[あか]ちゃんの誕生[たんじょう]がニュースになりました。",
+  "arti_contoh": "Kelahiran bayi panda masuk berita.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1251,
+  "kata": "すべて",
+  "kana": "すべて",
+  "arti": "semuanya",
+  "contoh": "必要[ひつよう]な書類[しょるい]はすべてそろいました。",
+  "arti_contoh": "Semua dokumen yang diperlukan sudah lengkap."
+ },
+ {
+  "no": 1252,
+  "kata": "アドバイス",
+  "kana": "アドバイス",
+  "arti": "saran",
+  "contoh": "先輩[せんぱい]から面接[めんせつ]のアドバイスをもらいました。",
+  "arti_contoh": "Saya mendapat saran wawancara dari senior.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1253,
+  "kata": "人々",
+  "kana": "ひとびと",
+  "arti": "orang-orang",
+  "contoh": "祭[まつ]りにはたくさんの人々[ひとびと]が集[あつ]まります。",
+  "arti_contoh": "Banyak orang berkumpul di festival.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1254,
+  "kata": "役所",
+  "kana": "やくしょ",
+  "arti": "kantor pemerintah",
+  "contoh": "引[ひ]っ越[こ]したら役所[やくしょ]に届[とど]けを出[だ]します。",
+  "arti_contoh": "Setelah pindah, kita melapor ke kantor pemerintah.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1255,
+  "kata": "我慢",
+  "kana": "がまん",
+  "arti": "menahan diri; bersabar",
+  "contoh": "歯[は]が痛[いた]くて我慢[がまん]できません。",
+  "arti_contoh": "Gigi saya sakit sampai tak tertahankan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1256,
+  "kata": "指定",
+  "kana": "してい",
+  "arti": "penunjukan; ditentukan",
+  "contoh": "指定[してい]された席[せき]に座[すわ]ってください。",
+  "arti_contoh": "Duduklah di kursi yang sudah ditentukan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1257,
+  "kata": "考え",
+  "kana": "かんがえ",
+  "arti": "pikiran; pendapat",
+  "contoh": "あなたの考[かんが]えを聞[き]かせてください。",
+  "arti_contoh": "Tolong sampaikan pendapatmu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1258,
+  "kata": "落ち着く",
+  "kana": "おちつく",
+  "arti": "tenang",
+  "contoh": "深[ふか]く息[いき]を吸[す]うと落[お]ち着[つ]きます。",
+  "arti_contoh": "Menarik napas dalam membuat tenang.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "落ち着きます",
+  "ms": "おちつきます"
+ },
+ {
+  "no": 1259,
+  "kata": "表す",
+  "kana": "あらわす",
+  "arti": "menyatakan; mengungkapkan",
+  "contoh": "この記号[きごう]は郵便局[ゆうびんきょく]を表[あらわ]します。",
+  "arti_contoh": "Simbol ini menandakan kantor pos.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "表します",
+  "ms": "あらわします"
+ },
+ {
+  "no": 1260,
+  "kata": "親",
+  "kana": "おや",
+  "arti": "orang tua",
+  "contoh": "親[おや]に相談[そうだん]してから決[き]めます。",
+  "arti_contoh": "Saya putuskan setelah berkonsultasi dengan orang tua.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1261,
+  "kata": "話しかける",
+  "kana": "はなしかける",
+  "arti": "mengajak bicara",
+  "contoh": "知[し]らない人[ひと]に英語[えいご]で話[はな]しかけられました。",
+  "arti_contoh": "Saya diajak bicara dalam bahasa Inggris oleh orang tak dikenal.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "話しかけます",
+  "ms": "はなしかけます"
+ },
+ {
+  "no": 1262,
+  "kata": "部分",
+  "kana": "ぶぶん",
+  "arti": "bagian",
+  "contoh": "分[わ]からない部分[ぶぶん]に線[せん]を引[ひ]いてください。",
+  "arti_contoh": "Garisi bagian yang tidak dimengerti.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1263,
+  "kata": "疑う",
+  "kana": "うたがう",
+  "arti": "meragukan; mencurigai",
+  "contoh": "彼[かれ]の言葉[ことば]を疑[うたが]う理由[りゆう]はありません。",
+  "arti_contoh": "Tidak ada alasan meragukan ucapannya.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "疑います",
+  "ms": "うたがいます"
+ },
+ {
+  "no": 1264,
+  "kata": "ぴったり",
+  "kana": "ぴったり",
+  "arti": "pas; cocok sekali",
+  "contoh": "この靴[くつ]は私[わたし]の足[あし]にぴったりです。",
+  "arti_contoh": "Sepatu ini pas sekali di kaki saya."
+ },
+ {
+  "no": 1265,
+  "kata": "グラフ",
+  "kana": "グラフ",
+  "arti": "grafik",
+  "contoh": "売[う]り上[あ]げの変化[へんか]をグラフにしました。",
+  "arti_contoh": "Saya membuat grafik perubahan penjualan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1266,
+  "kata": "予想",
+  "kana": "よそう",
+  "arti": "perkiraan; dugaan",
+  "contoh": "試験[しけん]は予想[よそう]より難[むずか]しかったです。",
+  "arti_contoh": "Ujiannya lebih sulit daripada perkiraan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1267,
+  "kata": "伝わる",
+  "kana": "つたわる",
+  "arti": "tersampaikan",
+  "contoh": "気持[きも]ちがうまく伝[つた]わりませんでした。",
+  "arti_contoh": "Perasaan saya tidak tersampaikan dengan baik.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "伝わります",
+  "ms": "つたわります"
+ },
+ {
+  "no": 1268,
+  "kata": "合わせる",
+  "kana": "あわせる",
+  "arti": "menyatukan; menyesuaikan",
+  "contoh": "友達[ともだち]の都合[つごう]に合[あ]わせて日[ひ]を決[き]めました。",
+  "arti_contoh": "Saya menentukan tanggal menyesuaikan jadwal teman.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "合わせます",
+  "ms": "あわせます"
+ },
+ {
+  "no": 1269,
+  "kata": "応募",
+  "kana": "おうぼ",
+  "arti": "melamar; mendaftar ikut",
+  "contoh": "作文[さくぶん]コンテストに応募[おうぼ]しました。",
+  "arti_contoh": "Saya mendaftar lomba mengarang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1270,
+  "kata": "意外",
+  "kana": "いがい",
+  "arti": "di luar dugaan",
+  "contoh": "その映画[えいが]は意外[いがい]に面白[おもしろ]かったです。",
+  "arti_contoh": "Film itu ternyata menarik di luar dugaan.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1271,
+  "kata": "機械",
+  "kana": "きかい",
+  "arti": "mesin",
+  "contoh": "この機械[きかい]の使[つか]い方[かた]を教[おし]えてください。",
+  "arti_contoh": "Tolong ajari cara memakai mesin ini.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1272,
+  "kata": "禁止",
+  "kana": "きんし",
+  "arti": "larangan",
+  "contoh": "ここは駐車[ちゅうしゃ]禁止[きんし]です。",
+  "arti_contoh": "Dilarang parkir di sini.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1273,
+  "kata": "配る",
+  "kana": "くばる",
+  "arti": "membagikan",
+  "contoh": "駅[えき]の前[まえ]でチラシを配[くば]っています。",
+  "arti_contoh": "Selebaran dibagikan di depan stasiun.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "配ります",
+  "ms": "くばります"
+ },
+ {
+  "no": 1274,
+  "kata": "うかがう",
+  "kana": "うかがう",
+  "arti": "bertanya; berkunjung (merendah)",
+  "contoh": "明日[あした]の午後[ごご]、事務所[じむしょ]にうかがいます。",
+  "arti_contoh": "Besok siang saya akan berkunjung ke kantor.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "うかがいます",
+  "ms": "うかがいます"
+ },
+ {
+  "no": 1275,
+  "kata": "それぞれ",
+  "kana": "それぞれ",
+  "arti": "masing-masing",
+  "contoh": "人[ひと]にはそれぞれ得意[とくい]なことがあります。",
+  "arti_contoh": "Setiap orang punya keahlian masing-masing."
+ },
+ {
+  "no": 1276,
+  "kata": "なるべく",
+  "kana": "なるべく",
+  "arti": "sebisa mungkin",
+  "contoh": "なるべく早[はや]く返事[へんじ]をください。",
+  "arti_contoh": "Balaslah secepat mungkin."
+ },
+ {
+  "no": 1277,
+  "kata": "横",
+  "kana": "よこ",
+  "arti": "samping",
+  "contoh": "かばんを椅子[いす]の横[よこ]に置[お]きました。",
+  "arti_contoh": "Saya menaruh tas di samping kursi.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1278,
+  "kata": "インタビュー",
+  "kana": "インタビュー",
+  "arti": "wawancara",
+  "contoh": "有名[ゆうめい]な選手[せんしゅ]にインタビューしました。",
+  "arti_contoh": "Saya mewawancarai atlet terkenal.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1279,
+  "kata": "スピード",
+  "kana": "スピード",
+  "arti": "kecepatan",
+  "contoh": "雨[あめ]の日[ひ]はスピードを落[お]として運転[うんてん]します。",
+  "arti_contoh": "Saat hujan saya mengemudi lebih pelan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1280,
+  "kata": "センター",
+  "kana": "センター",
+  "arti": "pusat",
+  "contoh": "市[し]のスポーツセンターで泳[およ]いでいます。",
+  "arti_contoh": "Saya berenang di pusat olahraga kota.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1281,
+  "kata": "プロ",
+  "kana": "プロ",
+  "arti": "profesional",
+  "contoh": "彼[かれ]の料理[りょうり]はプロのようです。",
+  "arti_contoh": "Masakannya seperti buatan profesional.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1282,
+  "kata": "印象",
+  "kana": "いんしょう",
+  "arti": "kesan",
+  "contoh": "先生[せんせい]の第一[だいいち]印象[いんしょう]はとてもよかったです。",
+  "arti_contoh": "Kesan pertama terhadap guru itu sangat baik.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1283,
+  "kata": "合計",
+  "kana": "ごうけい",
+  "arti": "jumlah total",
+  "contoh": "買[か]い物[もの]の合計[ごうけい]は五千円[ごせんえん]でした。",
+  "arti_contoh": "Total belanjanya lima ribu yen.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1284,
+  "kata": "地",
+  "kana": "ち",
+  "arti": "tanah; tempat",
+  "contoh": "生[う]まれた地[ち]を二十年[にじゅうねん]ぶりに訪[たず]ねました。",
+  "arti_contoh": "Saya mengunjungi tanah kelahiran setelah dua puluh tahun.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1285,
+  "kata": "報告",
+  "kana": "ほうこく",
+  "arti": "laporan",
+  "contoh": "出張[しゅっちょう]の結果[けっか]を部長[ぶちょう]に報告[ほうこく]しました。",
+  "arti_contoh": "Saya melaporkan hasil dinas kepada kepala bagian.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1286,
+  "kata": "夫婦",
+  "kana": "ふうふ",
+  "arti": "suami istri",
+  "contoh": "隣[となり]の夫婦[ふうふ]はとても仲[なか]がいいです。",
+  "arti_contoh": "Pasangan suami istri sebelah sangat rukun.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1287,
+  "kata": "広がる",
+  "kana": "ひろがる",
+  "arti": "meluas; menyebar",
+  "contoh": "窓[まど]の外[そと]には青[あお]い海[うみ]が広[ひろ]がっています。",
+  "arti_contoh": "Di luar jendela terbentang laut biru.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "広がります",
+  "ms": "ひろがります"
+ },
+ {
+  "no": 1288,
+  "kata": "広告",
+  "kana": "こうこく",
+  "arti": "iklan",
+  "contoh": "新聞[しんぶん]の広告[こうこく]を見[み]て応募[おうぼ]しました。",
+  "arti_contoh": "Saya melamar setelah melihat iklan koran.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1289,
+  "kata": "建設",
+  "kana": "けんせつ",
+  "arti": "pembangunan",
+  "contoh": "駅[えき]の近[ちか]くにビルを建設[けんせつ]しています。",
+  "arti_contoh": "Sebuah gedung sedang dibangun dekat stasiun.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1290,
+  "kata": "感動",
+  "kana": "かんどう",
+  "arti": "terharu",
+  "contoh": "卒業式[そつぎょうしき]の歌[うた]に感動[かんどう]しました。",
+  "arti_contoh": "Saya terharu oleh lagu di upacara kelulusan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1291,
+  "kata": "日常",
+  "kana": "にちじょう",
+  "arti": "keseharian",
+  "contoh": "日常[にちじょう]生活[せいかつ]でよく使[つか]う言葉[ことば]を覚[おぼ]えます。",
+  "arti_contoh": "Saya menghafal kata yang sering dipakai sehari-hari.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1292,
+  "kata": "最終",
+  "kana": "さいしゅう",
+  "arti": "terakhir",
+  "contoh": "最終[さいしゅう]の電車[でんしゃ]に間[ま]に合[あ]いました。",
+  "arti_contoh": "Saya sempat mengejar kereta terakhir.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1293,
+  "kata": "流れる",
+  "kana": "ながれる",
+  "arti": "mengalir",
+  "contoh": "町[まち]の中[なか]を小[ちい]さな川[かわ]が流[なが]れています。",
+  "arti_contoh": "Sungai kecil mengalir di tengah kota.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "流れます",
+  "ms": "ながれます"
+ },
+ {
+  "no": 1294,
+  "kata": "積極的",
+  "kana": "せっきょくてき",
+  "arti": "proaktif; aktif",
+  "contoh": "彼女[かのじょ]は授業[じゅぎょう]で積極[せっきょく]的[てき]に質問[しつもん]します。",
+  "arti_contoh": "Dia aktif bertanya di kelas.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1295,
+  "kata": "窓口",
+  "kana": "まどぐち",
+  "arti": "loket",
+  "contoh": "切符[きっぷ]は一番[いちばん]の窓口[まどぐち]で買[か]えます。",
+  "arti_contoh": "Karcis bisa dibeli di loket satu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1296,
+  "kata": "観察",
+  "kana": "かんさつ",
+  "arti": "pengamatan",
+  "contoh": "理科[りか]の授業[じゅぎょう]で虫[むし]を観察[かんさつ]しました。",
+  "arti_contoh": "Di pelajaran IPA kami mengamati serangga.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1297,
+  "kata": "記事",
+  "kana": "きじ",
+  "arti": "artikel berita",
+  "contoh": "健康[けんこう]についての記事[きじ]を読[よ]みました。",
+  "arti_contoh": "Saya membaca artikel tentang kesehatan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1298,
+  "kata": "記念",
+  "kana": "きねん",
+  "arti": "peringatan; kenang-kenangan",
+  "contoh": "結婚[けっこん]十年[じゅうねん]の記念[きねん]に旅行[りょこう]しました。",
+  "arti_contoh": "Kami bepergian untuk memperingati sepuluh tahun pernikahan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1299,
+  "kata": "講演",
+  "kana": "こうえん",
+  "arti": "ceramah",
+  "contoh": "大学[だいがく]で環境[かんきょう]についての講演[こうえん]を聞[き]きました。",
+  "arti_contoh": "Saya mendengar ceramah tentang lingkungan di universitas.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1300,
+  "kata": "資源",
+  "kana": "しげん",
+  "arti": "sumber daya",
+  "contoh": "限[かぎ]りある資源[しげん]を大切[たいせつ]に使[つか]いましょう。",
+  "arti_contoh": "Mari pakai sumber daya yang terbatas dengan bijak.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1301,
+  "kata": "郵送",
+  "kana": "ゆうそう",
+  "arti": "pengiriman lewat pos",
+  "contoh": "申込書[もうしこみしょ]は郵送[ゆうそう]でも受[う]け付[つ]けます。",
+  "arti_contoh": "Formulir juga diterima lewat pos.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1302,
+  "kata": "関心",
+  "kana": "かんしん",
+  "arti": "minat; perhatian",
+  "contoh": "最近[さいきん]、政治[せいじ]に関心[かんしん]を持[も]つようになりました。",
+  "arti_contoh": "Belakangan saya mulai berminat pada politik.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1303,
+  "kata": "早速",
+  "kana": "さっそく",
+  "arti": "langsung; segera",
+  "contoh": "届[とど]いた本[ほん]を早速[さっそく]読[よ]み始[はじ]めました。",
+  "arti_contoh": "Saya langsung mulai membaca buku yang tiba."
+ },
+ {
+  "no": 1304,
+  "kata": "そちら",
+  "kana": "そちら",
+  "arti": "sebelah sana; pihak Anda",
+  "contoh": "そちらの天気[てんき]はいかがですか。",
+  "arti_contoh": "Bagaimana cuaca di tempat Anda?"
+ },
+ {
+  "no": 1305,
+  "kata": "イメージ",
+  "kana": "イメージ",
+  "arti": "citra; bayangan",
+  "contoh": "この町[まち]は私[わたし]のイメージと違[ちが]いました。",
+  "arti_contoh": "Kota ini berbeda dari bayangan saya.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1306,
+  "kata": "セット",
+  "kana": "セット",
+  "arti": "satu paket",
+  "contoh": "昼[ひる]はコーヒー付[つ]きのセットを頼[たの]みました。",
+  "arti_contoh": "Siang tadi saya memesan paket dengan kopi.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1307,
+  "kata": "タイトル",
+  "kana": "タイトル",
+  "arti": "judul",
+  "contoh": "この小説[しょうせつ]のタイトルが思[おも]い出[だ]せません。",
+  "arti_contoh": "Saya tidak ingat judul novel ini.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1308,
+  "kata": "不思議",
+  "kana": "ふしぎ",
+  "arti": "aneh; ajaib",
+  "contoh": "彼[かれ]の話[はなし]を聞[き]くと不思議[ふしぎ]と元気[げんき]が出[で]ます。",
+  "arti_contoh": "Anehnya, mendengar ceritanya membuat saya bersemangat.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1309,
+  "kata": "代金",
+  "kana": "だいきん",
+  "arti": "harga yang dibayar",
+  "contoh": "商品[しょうひん]の代金[だいきん]はコンビニで払[はら]います。",
+  "arti_contoh": "Pembayaran barang dilakukan di minimarket.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1310,
+  "kata": "努力",
+  "kana": "どりょく",
+  "arti": "usaha keras",
+  "contoh": "毎日[まいにち]の努力[どりょく]が結果[けっか]につながりました。",
+  "arti_contoh": "Usaha setiap hari membuahkan hasil.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1311,
+  "kata": "名",
+  "kana": "な",
+  "arti": "nama",
+  "contoh": "この花[はな]の名[な]を知[し]っていますか。",
+  "arti_contoh": "Tahukah kamu nama bunga ini?",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1312,
+  "kata": "囲む",
+  "kana": "かこむ",
+  "arti": "mengelilingi",
+  "contoh": "正[ただ]しい答[こた]えを丸[まる]で囲[かこ]んでください。",
+  "arti_contoh": "Lingkari jawaban yang benar.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "囲みます",
+  "ms": "かこみます"
+ },
+ {
+  "no": 1313,
+  "kata": "学期",
+  "kana": "がっき",
+  "arti": "semester",
+  "contoh": "新[あたら]しい学期[がっき]は四月[しがつ]に始[はじ]まります。",
+  "arti_contoh": "Semester baru dimulai bulan April.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1314,
+  "kata": "差し上げる",
+  "kana": "さしあげる",
+  "arti": "memberikan (merendah)",
+  "contoh": "ご来店[らいてん]の方[かた]に記念品[きねんひん]を差[さ]し上[あ]げます。",
+  "arti_contoh": "Pengunjung toko akan kami beri cendera mata.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "差し上げます",
+  "ms": "さしあげます"
+ },
+ {
+  "no": 1315,
+  "kata": "掲示",
+  "kana": "けいじ",
+  "arti": "pengumuman tempel",
+  "contoh": "試験[しけん]の日程[にってい]は廊下[ろうか]に掲示[けいじ]されます。",
+  "arti_contoh": "Jadwal ujian ditempel di koridor.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1316,
+  "kata": "新鮮",
+  "kana": "しんせん",
+  "arti": "segar",
+  "contoh": "市場[いちば]で新鮮[しんせん]な魚[さかな]を買[か]いました。",
+  "arti_contoh": "Saya membeli ikan segar di pasar.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1317,
+  "kata": "栄養",
+  "kana": "えいよう",
+  "arti": "gizi",
+  "contoh": "野菜[やさい]には栄養[えいよう]がたくさんあります。",
+  "arti_contoh": "Sayuran mengandung banyak gizi.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1318,
+  "kata": "片付け",
+  "kana": "かたづけ",
+  "arti": "beres-beres",
+  "contoh": "食事[しょくじ]の片付[かたづ]けは私[わたし]がします。",
+  "arti_contoh": "Biar saya yang membereskan bekas makan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1319,
+  "kata": "状態",
+  "kana": "じょうたい",
+  "arti": "kondisi; keadaan",
+  "contoh": "この本[ほん]は古[ふる]いですが、状態[じょうたい]はいいです。",
+  "arti_contoh": "Buku ini lama, tetapi kondisinya baik.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1320,
+  "kata": "理解",
+  "kana": "りかい",
+  "arti": "pemahaman",
+  "contoh": "説明[せつめい]を聞[き]いて、やっと理解[りかい]できました。",
+  "arti_contoh": "Setelah mendengar penjelasan, akhirnya saya paham.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1321,
+  "kata": "畑",
+  "kana": "はたけ",
+  "arti": "ladang; kebun",
+  "contoh": "祖父[そふ]は畑[はたけ]で野菜[やさい]を作[つく]っています。",
+  "arti_contoh": "Kakek menanam sayur di ladang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1322,
+  "kata": "盛ん",
+  "kana": "さかん",
+  "arti": "marak; digemari",
+  "contoh": "この町[まち]は漁業[ぎょぎょう]が盛[さか]んです。",
+  "arti_contoh": "Perikanan di kota ini maju pesat.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1323,
+  "kata": "経営",
+  "kana": "けいえい",
+  "arti": "pengelolaan usaha",
+  "contoh": "父[ちち]は小[ちい]さな旅館[りょかん]を経営[けいえい]しています。",
+  "arti_contoh": "Ayah mengelola penginapan kecil.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1324,
+  "kata": "結ぶ",
+  "kana": "むすぶ",
+  "arti": "mengikat; menghubungkan",
+  "contoh": "この橋[はし]は二[ふた]つの島[しま]を結[むす]んでいます。",
+  "arti_contoh": "Jembatan ini menghubungkan dua pulau.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "結びます",
+  "ms": "むすびます"
+ },
+ {
+  "no": 1325,
+  "kata": "自動",
+  "kana": "じどう",
+  "arti": "otomatis",
+  "contoh": "このドアは自動[じどう]で閉[し]まります。",
+  "arti_contoh": "Pintu ini menutup otomatis.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1326,
+  "kata": "親しい",
+  "kana": "したしい",
+  "arti": "akrab",
+  "contoh": "彼[かれ]とは学生[がくせい]の時[とき]から親[した]しいです。",
+  "arti_contoh": "Saya akrab dengannya sejak masa sekolah.",
+  "pos": [
+   "KSい"
+  ]
+ },
+ {
+  "no": 1327,
+  "kata": "観光",
+  "kana": "かんこう",
+  "arti": "pariwisata",
+  "contoh": "京都[きょうと]は観光[かんこう]客[きゃく]でいっぱいでした。",
+  "arti_contoh": "Kyoto penuh dengan wisatawan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1328,
+  "kata": "解決",
+  "kana": "かいけつ",
+  "arti": "penyelesaian",
+  "contoh": "話[はな]し合[あ]って問題[もんだい]を解決[かいけつ]しました。",
+  "arti_contoh": "Masalahnya diselesaikan lewat musyawarah.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1329,
+  "kata": "記録",
+  "kana": "きろく",
+  "arti": "catatan; rekor",
+  "contoh": "彼女[かのじょ]は大会[たいかい]で新[しん]記録[きろく]を出[だ]しました。",
+  "arti_contoh": "Dia mencetak rekor baru di kejuaraan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1330,
+  "kata": "転ぶ",
+  "kana": "ころぶ",
+  "arti": "terjatuh",
+  "contoh": "雪[ゆき]の道[みち]で転[ころ]んで、けがをしました。",
+  "arti_contoh": "Saya jatuh di jalan bersalju dan terluka.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "転びます",
+  "ms": "ころびます"
+ },
+ {
+  "no": 1331,
+  "kata": "道路",
+  "kana": "どうろ",
+  "arti": "jalan raya",
+  "contoh": "この道路[どうろ]は朝[あさ]いつも混[こ]んでいます。",
+  "arti_contoh": "Jalan ini selalu padat di pagi hari.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1332,
+  "kata": "間違い",
+  "kana": "まちがい",
+  "arti": "kesalahan",
+  "contoh": "作文[さくぶん]の間違[まちが]いを直[なお]しました。",
+  "arti_contoh": "Saya memperbaiki kesalahan di karangan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1333,
+  "kata": "集中",
+  "kana": "しゅうちゅう",
+  "arti": "konsentrasi",
+  "contoh": "静[しず]かな部屋[へや]のほうが集中[しゅうちゅう]できます。",
+  "arti_contoh": "Saya lebih bisa konsentrasi di ruang tenang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1334,
+  "kata": "順番",
+  "kana": "じゅんばん",
+  "arti": "urutan; giliran",
+  "contoh": "順番[じゅんばん]に名前[なまえ]を呼[よ]びます。",
+  "arti_contoh": "Nama akan dipanggil berurutan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1335,
+  "kata": "駐車",
+  "kana": "ちゅうしゃ",
+  "arti": "parkir",
+  "contoh": "店[みせ]の前[まえ]に駐車[ちゅうしゃ]しないでください。",
+  "arti_contoh": "Mohon jangan parkir di depan toko.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1336,
+  "kata": "しゃべる",
+  "kana": "しゃべる",
+  "arti": "mengobrol; berceloteh",
+  "contoh": "授業[じゅぎょう]中[ちゅう]にしゃべってはいけません。",
+  "arti_contoh": "Tidak boleh mengobrol saat pelajaran.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "しゃべります",
+  "ms": "しゃべります"
+ },
+ {
+  "no": 1337,
+  "kata": "訳する",
+  "kana": "やくする",
+  "arti": "menerjemahkan",
+  "contoh": "この手紙[てがみ]を日本語[にほんご]に訳[やく]してください。",
+  "arti_contoh": "Tolong terjemahkan surat ini ke bahasa Jepang.",
+  "pos": [
+   "KK"
+  ],
+  "g": 3,
+  "km": "訳します",
+  "ms": "やくします"
+ },
+ {
+  "no": 1338,
+  "kata": "アドレス",
+  "kana": "アドレス",
+  "arti": "alamat surel",
+  "contoh": "新[あたら]しいアドレスを友達[ともだち]に送[おく]りました。",
+  "arti_contoh": "Saya mengirim alamat surel baru kepada teman.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1339,
+  "kata": "マラソン",
+  "kana": "マラソン",
+  "arti": "maraton",
+  "contoh": "来月[らいげつ]のマラソン大会[たいかい]に出[で]ます。",
+  "arti_contoh": "Saya ikut lomba maraton bulan depan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1340,
+  "kata": "下がる",
+  "kana": "さがる",
+  "arti": "turun",
+  "contoh": "夜[よる]になると気温[きおん]がぐっと下[さ]がります。",
+  "arti_contoh": "Menjelang malam suhu turun drastis.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "下がります",
+  "ms": "さがります"
+ },
+ {
+  "no": 1341,
+  "kata": "中心",
+  "kana": "ちゅうしん",
+  "arti": "pusat; tengah",
+  "contoh": "この町[まち]の中心[ちゅうしん]には古[ふる]い城[しろ]があります。",
+  "arti_contoh": "Di pusat kota ini ada kastel tua.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1342,
+  "kata": "作り直す",
+  "kana": "つくりなおす",
+  "arti": "membuat ulang",
+  "contoh": "資料[しりょう]に間違[まちが]いがあったので作[つく]り直[なお]しました。",
+  "arti_contoh": "Karena ada kesalahan, bahan itu saya buat ulang.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "作り直します",
+  "ms": "つくりなおします"
+ },
+ {
+  "no": 1343,
+  "kata": "全国",
+  "kana": "ぜんこく",
+  "arti": "seluruh negeri",
+  "contoh": "この店[みせ]は全国[ぜんこく]に支店[してん]があります。",
+  "arti_contoh": "Toko ini punya cabang di seluruh negeri.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1344,
+  "kata": "分ける",
+  "kana": "わける",
+  "arti": "membagi; memisahkan",
+  "contoh": "ごみは種類[しゅるい]ごとに分[わ]けて出[だ]します。",
+  "arti_contoh": "Sampah dibuang terpisah menurut jenisnya.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "分けます",
+  "ms": "わけます"
+ },
+ {
+  "no": 1345,
+  "kata": "動き",
+  "kana": "うごき",
+  "arti": "gerakan",
+  "contoh": "体[からだ]の動[うご]きが軽[かる]くなりました。",
+  "arti_contoh": "Gerak tubuh saya jadi ringan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1346,
+  "kata": "区別",
+  "kana": "くべつ",
+  "arti": "pembedaan",
+  "contoh": "この双子[ふたご]は区別[くべつ]がつきません。",
+  "arti_contoh": "Anak kembar ini tak bisa dibedakan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1347,
+  "kata": "悩む",
+  "kana": "なやむ",
+  "arti": "bimbang; risau",
+  "contoh": "進路[しんろ]のことで長[なが]い間[あいだ]悩[なや]みました。",
+  "arti_contoh": "Saya lama bimbang soal jalur masa depan.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "悩みます",
+  "ms": "なやみます"
+ },
+ {
+  "no": 1348,
+  "kata": "期限",
+  "kana": "きげん",
+  "arti": "tenggat",
+  "contoh": "レポートの期限[きげん]は金曜日[きんようび]です。",
+  "arti_contoh": "Tenggat laporan hari Jumat.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1349,
+  "kata": "本日",
+  "kana": "ほんじつ",
+  "arti": "hari ini (formal)",
+  "contoh": "本日[ほんじつ]はご来場[らいじょう]ありがとうございます。",
+  "arti_contoh": "Terima kasih sudah hadir hari ini.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1350,
+  "kata": "次第に",
+  "kana": "しだいに",
+  "arti": "berangsur-angsur",
+  "contoh": "次第[しだい]に空[そら]が明[あか]るくなってきました。",
+  "arti_contoh": "Langit berangsur terang."
+ },
+ {
+  "no": 1351,
+  "kata": "歴史",
+  "kana": "れきし",
+  "arti": "sejarah",
+  "contoh": "この寺[てら]には長[なが]い歴史[れきし]があります。",
+  "arti_contoh": "Kuil ini memiliki sejarah panjang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1352,
+  "kata": "流れ",
+  "kana": "ながれ",
+  "arti": "aliran; alur",
+  "contoh": "仕事[しごと]の流[なが]れを覚[おぼ]えるまで大変[たいへん]でした。",
+  "arti_contoh": "Berat sampai hafal alur kerjanya.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1353,
+  "kata": "消費",
+  "kana": "しょうひ",
+  "arti": "konsumsi",
+  "contoh": "暑[あつ]い夏[なつ]は電気[でんき]の消費[しょうひ]が増[ふ]えます。",
+  "arti_contoh": "Konsumsi listrik naik di musim panas.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1354,
+  "kata": "育つ",
+  "kana": "そだつ",
+  "arti": "tumbuh besar",
+  "contoh": "私[わたし]は海[うみ]の近[ちか]くで育[そだ]ちました。",
+  "arti_contoh": "Saya dibesarkan di dekat laut.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "育ちます",
+  "ms": "そだちます"
+ },
+ {
+  "no": 1355,
+  "kata": "英語",
+  "kana": "えいご",
+  "arti": "bahasa Inggris",
+  "contoh": "会議[かいぎ]は英語[えいご]で行[おこな]われます。",
+  "arti_contoh": "Rapat dilakukan dalam bahasa Inggris.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1356,
+  "kata": "読書",
+  "kana": "どくしょ",
+  "arti": "membaca buku",
+  "contoh": "私[わたし]の趣味[しゅみ]は読書[どくしょ]です。",
+  "arti_contoh": "Hobi saya membaca buku.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1357,
+  "kata": "迷う",
+  "kana": "まよう",
+  "arti": "bingung; tersesat",
+  "contoh": "初[はじ]めての町[まち]で道[みち]に迷[まよ]いました。",
+  "arti_contoh": "Saya tersesat di kota yang baru pertama didatangi.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "迷います",
+  "ms": "まよいます"
+ },
+ {
+  "no": 1358,
+  "kata": "都会",
+  "kana": "とかい",
+  "arti": "kota besar",
+  "contoh": "都会[とかい]の生活[せいかつ]は便利[べんり]ですが、忙[いそが]しいです。",
+  "arti_contoh": "Hidup di kota besar praktis tetapi sibuk.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1359,
+  "kata": "預ける",
+  "kana": "あずける",
+  "arti": "menitipkan",
+  "contoh": "駅[えき]のロッカーに荷物[にもつ]を預[あず]けました。",
+  "arti_contoh": "Saya menitipkan barang di loker stasiun.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "預けます",
+  "ms": "あずけます"
+ },
+ {
+  "no": 1360,
+  "kata": "食器",
+  "kana": "しょっき",
+  "arti": "peralatan makan",
+  "contoh": "食[た]べ終[お]わったら食器[しょっき]を洗[あら]います。",
+  "arti_contoh": "Selesai makan saya mencuci peralatan makan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1361,
+  "kata": "あんな",
+  "kana": "あんな",
+  "arti": "seperti itu (jauh)",
+  "contoh": "あんな大[おお]きい犬[いぬ]は見[み]たことがありません。",
+  "arti_contoh": "Belum pernah saya lihat anjing sebesar itu."
+ },
+ {
+  "no": 1362,
+  "kata": "うわさ",
+  "kana": "うわさ",
+  "arti": "desas-desus",
+  "contoh": "新[あたら]しい店[みせ]ができるといううわさを聞[き]きました。",
+  "arti_contoh": "Saya dengar kabar angin akan ada toko baru.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1363,
+  "kata": "くやしい",
+  "kana": "くやしい",
+  "arti": "kesal karena gagal; menyesal",
+  "contoh": "一点[いってん]の差[さ]で負[ま]けてくやしいです。",
+  "arti_contoh": "Kesal rasanya kalah selisih satu angka.",
+  "pos": [
+   "KSい"
+  ]
+ },
+ {
+  "no": 1364,
+  "kata": "乗せる",
+  "kana": "のせる",
+  "arti": "menaikkan; memberi tumpangan",
+  "contoh": "帰[かえ]りに友達[ともだち]を車[くるま]に乗[の]せました。",
+  "arti_contoh": "Saat pulang saya memberi teman tumpangan.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "乗せます",
+  "ms": "のせます"
+ },
+ {
+  "no": 1365,
+  "kata": "触れる",
+  "kana": "ふれる",
+  "arti": "menyentuh",
+  "contoh": "展示品[てんじひん]に手[て]を触[ふ]れないでください。",
+  "arti_contoh": "Jangan menyentuh barang pameran.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "触れます",
+  "ms": "ふれます"
+ },
+ {
+  "no": 1366,
+  "kata": "面倒",
+  "kana": "めんどう",
+  "arti": "merepotkan",
+  "contoh": "毎朝[まいあさ]弁当[べんとう]を作[つく]るのは面倒[めんどう]です。",
+  "arti_contoh": "Membuat bekal tiap pagi itu merepotkan.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1367,
+  "kata": "バラ",
+  "kana": "バラ",
+  "arti": "mawar",
+  "contoh": "母[はは]の日[ひ]に赤[あか]いバラを贈[おく]りました。",
+  "arti_contoh": "Saya menghadiahkan mawar merah di Hari Ibu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1368,
+  "kata": "ヒント",
+  "kana": "ヒント",
+  "arti": "petunjuk",
+  "contoh": "難[むずか]しいので、ヒントをください。",
+  "arti_contoh": "Soalnya sulit, beri petunjuk.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1369,
+  "kata": "プログラム",
+  "kana": "プログラム",
+  "arti": "program; susunan acara",
+  "contoh": "発表会[はっぴょうかい]のプログラムを配[くば]りました。",
+  "arti_contoh": "Saya membagikan susunan acara pentas.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1370,
+  "kata": "ボトル",
+  "kana": "ボトル",
+  "arti": "botol",
+  "contoh": "空[あ]いたボトルはこの箱[はこ]に入[い]れてください。",
+  "arti_contoh": "Botol kosong masukkan ke kotak ini.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1371,
+  "kata": "一人暮らし",
+  "kana": "ひとりぐらし",
+  "arti": "hidup sendiri",
+  "contoh": "四月[しがつ]から一人暮[ひとりぐ]らしを始[はじ]めます。",
+  "arti_contoh": "Mulai April saya akan hidup sendiri.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1372,
+  "kata": "丸い",
+  "kana": "まるい",
+  "arti": "bulat",
+  "contoh": "丸[まる]いテーブルを囲[かこ]んで座[すわ]りました。",
+  "arti_contoh": "Kami duduk mengelilingi meja bundar.",
+  "pos": [
+   "KSい"
+  ]
+ },
+ {
+  "no": 1373,
+  "kata": "仲間",
+  "kana": "なかま",
+  "arti": "rekan; kawan",
+  "contoh": "サークルの仲間[なかま]と山[やま]に登[のぼ]りました。",
+  "arti_contoh": "Saya mendaki gunung bersama kawan klub.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1374,
+  "kata": "企業",
+  "kana": "きぎょう",
+  "arti": "perusahaan",
+  "contoh": "卒業[そつぎょう]後[ご]は日本[にほん]の企業[きぎょう]で働[はたら]きたいです。",
+  "arti_contoh": "Setelah lulus saya ingin bekerja di perusahaan Jepang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1375,
+  "kata": "偶然",
+  "kana": "ぐうぜん",
+  "arti": "kebetulan",
+  "contoh": "駅[えき]で偶然[ぐうぜん]、昔[むかし]の先生[せんせい]に会[あ]いました。",
+  "arti_contoh": "Di stasiun saya kebetulan bertemu guru lama."
+ },
+ {
+  "no": 1376,
+  "kata": "品物",
+  "kana": "しなもの",
+  "arti": "barang",
+  "contoh": "注文[ちゅうもん]した品物[しなもの]がまだ届[とど]きません。",
+  "arti_contoh": "Barang yang dipesan belum sampai.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1377,
+  "kata": "外食",
+  "kana": "がいしょく",
+  "arti": "makan di luar",
+  "contoh": "今週[こんしゅう]は外食[がいしょく]が多[おお]かったです。",
+  "arti_contoh": "Minggu ini saya sering makan di luar.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1378,
+  "kata": "嫌う",
+  "kana": "きらう",
+  "arti": "membenci; tidak suka",
+  "contoh": "猫[ねこ]は水[みず]を嫌[きら]います。",
+  "arti_contoh": "Kucing tidak suka air.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "嫌います",
+  "ms": "きらいます"
+ },
+ {
+  "no": 1379,
+  "kata": "実家",
+  "kana": "じっか",
+  "arti": "rumah orang tua",
+  "contoh": "正月[しょうがつ]は実家[じっか]に帰[かえ]ります。",
+  "arti_contoh": "Saat tahun baru saya pulang ke rumah orang tua.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1380,
+  "kata": "就職",
+  "kana": "しゅうしょく",
+  "arti": "memperoleh pekerjaan",
+  "contoh": "兄[あに]は銀行[ぎんこう]に就職[しゅうしょく]しました。",
+  "arti_contoh": "Kakak diterima bekerja di bank.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1381,
+  "kata": "工業",
+  "kana": "こうぎょう",
+  "arti": "industri",
+  "contoh": "この地方[ちほう]は工業[こうぎょう]が発達[はったつ]しています。",
+  "arti_contoh": "Industri di daerah ini berkembang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1382,
+  "kata": "年寄り",
+  "kana": "としより",
+  "arti": "orang lanjut usia",
+  "contoh": "電車[でんしゃ]でお年寄[としよ]りに席[せき]を譲[ゆず]りました。",
+  "arti_contoh": "Di kereta saya memberi kursi kepada lansia.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1383,
+  "kata": "年齢",
+  "kana": "ねんれい",
+  "arti": "usia",
+  "contoh": "このクラブは年齢[ねんれい]に関係[かんけい]なく入[はい]れます。",
+  "arti_contoh": "Klub ini bisa diikuti usia berapa pun.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1384,
+  "kata": "店長",
+  "kana": "てんちょう",
+  "arti": "manajer toko",
+  "contoh": "休[やす]みの日[ひ]を店長[てんちょう]に相談[そうだん]しました。",
+  "arti_contoh": "Saya membicarakan hari libur dengan manajer toko.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1385,
+  "kata": "性格",
+  "kana": "せいかく",
+  "arti": "watak; sifat",
+  "contoh": "妹[いもうと]は明[あか]るい性格[せいかく]です。",
+  "arti_contoh": "Adik saya berwatak ceria.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1386,
+  "kata": "文房具",
+  "kana": "ぶんぼうぐ",
+  "arti": "alat tulis",
+  "contoh": "入学[にゅうがく]の前[まえ]に文房具[ぶんぼうぐ]をそろえました。",
+  "arti_contoh": "Saya melengkapi alat tulis sebelum masuk sekolah.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1387,
+  "kata": "早めに",
+  "kana": "はやめに",
+  "arti": "lebih awal",
+  "contoh": "混[こ]むので、早[はや]めに出[で]かけましょう。",
+  "arti_contoh": "Karena akan ramai, mari berangkat lebih awal."
+ },
+ {
+  "no": 1388,
+  "kata": "昼食",
+  "kana": "ちゅうしょく",
+  "arti": "makan siang",
+  "contoh": "昼食[ちゅうしょく]は社員[しゃいん]食堂[しょくどう]でとります。",
+  "arti_contoh": "Saya makan siang di kantin karyawan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1389,
+  "kata": "最新",
+  "kana": "さいしん",
+  "arti": "terbaru",
+  "contoh": "最新[さいしん]の情報[じょうほう]はホームページで見[み]られます。",
+  "arti_contoh": "Informasi terbaru bisa dilihat di situs.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1390,
+  "kata": "欠点",
+  "kana": "けってん",
+  "arti": "kekurangan",
+  "contoh": "だれにでも欠点[けってん]はあるものです。",
+  "arti_contoh": "Siapa pun pasti punya kekurangan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1391,
+  "kata": "残り",
+  "kana": "のこり",
+  "arti": "sisa",
+  "contoh": "残[のこ]りのご飯[はん]でおにぎりを作[つく]りました。",
+  "arti_contoh": "Saya membuat onigiri dari sisa nasi.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1392,
+  "kata": "母親",
+  "kana": "ははおや",
+  "arti": "ibu",
+  "contoh": "子供[こども]は母親[ははおや]の顔[かお]を見[み]て安心[あんしん]しました。",
+  "arti_contoh": "Anak itu tenang melihat wajah ibunya.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1393,
+  "kata": "父親",
+  "kana": "ちちおや",
+  "arti": "ayah",
+  "contoh": "彼[かれ]は来月[らいげつ]父親[ちちおや]になります。",
+  "arti_contoh": "Bulan depan dia menjadi ayah.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1394,
+  "kata": "減少",
+  "kana": "げんしょう",
+  "arti": "penurunan jumlah",
+  "contoh": "村[むら]の人口[じんこう]は減少[げんしょう]しています。",
+  "arti_contoh": "Penduduk desa terus berkurang.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1395,
+  "kata": "発売",
+  "kana": "はつばい",
+  "arti": "mulai dijual",
+  "contoh": "新[あたら]しいゲームは明日[あした]発売[はつばい]されます。",
+  "arti_contoh": "Gim baru itu mulai dijual besok.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1396,
+  "kata": "登場",
+  "kana": "とうじょう",
+  "arti": "kemunculan",
+  "contoh": "この漫画[まんが]には面白[おもしろ]い動物[どうぶつ]が登場[とうじょう]します。",
+  "arti_contoh": "Di komik ini muncul hewan-hewan lucu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1397,
+  "kata": "笑顔",
+  "kana": "えがお",
+  "arti": "wajah tersenyum",
+  "contoh": "店員[てんいん]の笑顔[えがお]が印象[いんしょう]に残[のこ]りました。",
+  "arti_contoh": "Senyum pegawai toko itu berkesan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1398,
+  "kata": "翌日",
+  "kana": "よくじつ",
+  "arti": "keesokan harinya",
+  "contoh": "注文[ちゅうもん]した翌日[よくじつ]に本[ほん]が届[とど]きました。",
+  "arti_contoh": "Buku tiba sehari setelah dipesan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1399,
+  "kata": "苦しい",
+  "kana": "くるしい",
+  "arti": "sesak; susah",
+  "contoh": "食[た]べすぎて、おなかが苦[くる]しいです。",
+  "arti_contoh": "Perut saya sesak karena kekenyangan.",
+  "pos": [
+   "KSい"
+  ]
+ },
+ {
+  "no": 1400,
+  "kata": "証明",
+  "kana": "しょうめい",
+  "arti": "pembuktian; keterangan",
+  "contoh": "窓口[まどぐち]で学生[がくせい]の証明[しょうめい]を求[もと]められました。",
+  "arti_contoh": "Di loket saya diminta bukti sebagai pelajar.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1401,
+  "kata": "課",
+  "kana": "か",
+  "arti": "bagian; seksi; pelajaran ke-",
+  "contoh": "今日[きょう]は第[だい]三[さん]課[か]を勉強[べんきょう]します。",
+  "arti_contoh": "Hari ini kita belajar pelajaran tiga.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1402,
+  "kata": "距離",
+  "kana": "きょり",
+  "arti": "jarak",
+  "contoh": "家[いえ]から会社[かいしゃ]までの距離[きょり]は十[じゅう]キロです。",
+  "arti_contoh": "Jarak rumah ke kantor sepuluh kilometer.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1403,
+  "kata": "通学",
+  "kana": "つうがく",
+  "arti": "pergi-pulang sekolah",
+  "contoh": "弟[おとうと]は自転車[じてんしゃ]で通学[つうがく]しています。",
+  "arti_contoh": "Adik bersepeda ke sekolah.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1404,
+  "kata": "遊び",
+  "kana": "あそび",
+  "arti": "permainan; bermain",
+  "contoh": "雨[あめ]の日[ひ]の遊[あそ]びを考[かんが]えました。",
+  "arti_contoh": "Kami memikirkan permainan untuk hari hujan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1405,
+  "kata": "部品",
+  "kana": "ぶひん",
+  "arti": "suku cadang",
+  "contoh": "自転車[じてんしゃ]の部品[ぶひん]を取[と]り替[か]えました。",
+  "arti_contoh": "Saya mengganti suku cadang sepeda.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1406,
+  "kata": "食欲",
+  "kana": "しょくよく",
+  "arti": "nafsu makan",
+  "contoh": "熱[ねつ]があって食欲[しょくよく]がありません。",
+  "arti_contoh": "Saya demam dan tidak nafsu makan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1407,
+  "kata": "社",
+  "kana": "しゃ",
+  "arti": "perusahaan (singkat)",
+  "contoh": "わが社[しゃ]は来年[らいねん]で五十周年[ごじゅっしゅうねん]です。",
+  "arti_contoh": "Perusahaan kami genap lima puluh tahun depan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1408,
+  "kata": "自身",
+  "kana": "じしん",
+  "arti": "diri sendiri",
+  "contoh": "彼[かれ]自身[じしん]がそう言[い]っていました。",
+  "arti_contoh": "Dia sendiri yang berkata begitu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1409,
+  "kata": "友人",
+  "kana": "ゆうじん",
+  "arti": "teman; sahabat",
+  "contoh": "留学[りゅうがく]中[ちゅう]にできた友人[ゆうじん]とは、今[いま]も手紙[てがみ]のやり取[と]りをしている。",
+  "arti_contoh": "Dengan teman yang saya dapat saat studi di luar negeri, sampai sekarang masih berkirim surat.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/28.webp"
+ },
+ {
+  "no": 1410,
+  "kata": "日時",
+  "kana": "にちじ",
+  "arti": "tanggal dan waktu",
+  "contoh": "面談[めんだん]の日時[にちじ]は、後[のち]ほどメールでお知[し]らせします。",
+  "arti_contoh": "Tanggal dan jam pertemuan akan kami beri tahukan lewat surel.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1411,
+  "kata": "守る[1]",
+  "kana": "まもる",
+  "arti": "Melindungi; mempertahankan",
+  "contoh": "母鳥[ははどり]は、ひなを敵[てき]から守[まも]ろうとした。",
+  "arti_contoh": "Induk burung berusaha melindungi anaknya dari musuh.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "守ります[1]",
+  "ms": "まもります"
+ },
+ {
+  "no": 1412,
+  "kata": "可能[1]",
+  "kana": "かのう",
+  "arti": "mungkin; mungkin saja; dapat dilakukan; yang mungkin terjadi",
+  "contoh": "支払[しはら]いは、現金[げんきん]のほかにカードも可能[かのう]です。",
+  "arti_contoh": "Pembayaran bisa dengan kartu selain tunai.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1413,
+  "kata": "実際",
+  "kana": "じっさい",
+  "arti": "kenyataan; dalam praktek; secara nyata atau sebenarnya",
+  "contoh": "理論[りろん]上[じょう]は簡単[かんたん]でも、実際[じっさい]にやると難[むずか]しい。",
+  "arti_contoh": "Secara teori mudah, praktiknya sulit.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1414,
+  "kata": "工夫",
+  "kana": "くふう",
+  "arti": "usaha atau kreativitas",
+  "contoh": "狭[せま]い台所[だいどころ]を、収納[しゅうのう]の工夫[くふう]で使[つか]いやすくした。",
+  "arti_contoh": "Dengan akal dalam penyimpanan, dapur sempit saya buat nyaman dipakai.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1415,
+  "kata": "環境",
+  "kana": "かんきょう",
+  "arti": "lingkungan",
+  "contoh": "静[しず]かな環境[かんきょう]で勉強[べんきょう]したくて、図書[としょ]館[かん]に通[かよ]っている。",
+  "arti_contoh": "Ingin belajar di lingkungan tenang, saya rutin ke perpustakaan.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/1417.webp"
+ },
+ {
+  "no": 1416,
+  "kata": "調査",
+  "kana": "ちょうさ",
+  "arti": "penyelidikan; survei; penelitian",
+  "contoh": "市[し]は、通学[つうがく]路[ろ]の危険[きけん]な場所[ばしょ]を調査[ちょうさ]した。",
+  "arti_contoh": "Pemerintah kota menyurvei titik berbahaya di jalur sekolah.",
+  "pos": [
+   "KB",
+   "KK"
+  ]
+ },
+ {
+  "no": 1417,
+  "kata": "つまり",
+  "kana": "つまり",
+  "arti": "yaitu; dalam kata lain; dengan kata lain",
+  "contoh": "彼[かれ]は父[ちち]の弟[おとうと]、つまり私[わたし]の叔父[おじ]だ。",
+  "arti_contoh": "Ia adik ayah saya, dengan kata lain paman saya."
+ },
+ {
+  "no": 1418,
+  "kata": "人間",
+  "kana": "にんげん",
+  "arti": "manusia",
+  "contoh": "人間[にんげん]は、言葉[ことば]によって経験[けいけん]を伝[つた]えてきた。",
+  "arti_contoh": "Manusia mewariskan pengalaman lewat bahasa.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1419,
+  "kata": "満足",
+  "kana": "まんぞく",
+  "arti": "kepuasan; merasa puas; merasa cukup",
+  "contoh": "小[ちい]さな宿[やど]だったが、客[きゃく]は皆[みな]満足[まんぞく]して帰[かえ]った。",
+  "arti_contoh": "Penginapannya kecil, tetapi semua tamu pulang dengan puas.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1420,
+  "kata": "行動",
+  "kana": "こうどう",
+  "arti": "tindakan; perilaku; akti; cara bertindak atau berperilaku",
+  "contoh": "悩[なや]んでいるだけでなく、まず行動[こうどう]に移[うつ]そう。",
+  "arti_contoh": "Jangan hanya bimbang, mulailah bertindak.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1421,
+  "kata": "一生[1]",
+  "kana": "いっしょう",
+  "arti": "seumur hidup; selama hidup; seluruh hidup; permohonan seumur hidup",
+  "contoh": "命[いのち]を救[すく]ってくれた医者[いしゃ]の恩[おん]は、一生[いっしょう]忘[わす]れない。",
+  "arti_contoh": "Jasa dokter yang menyelamatkan nyawa saya tak akan saya lupakan seumur hidup.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1422,
+  "kata": "土地",
+  "kana": "とち",
+  "arti": "tanah; area; lokasi",
+  "contoh": "この土地[とち]は水[みず]はけがよく、果物[くだもの]の栽培[さいばい]に向[む]いている。",
+  "arti_contoh": "Tanah ini drainasenya baik, cocok untuk menanam buah.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/420.webp"
+ },
+ {
+  "no": 1423,
+  "kata": "引き受ける",
+  "kana": "ひきうける",
+  "arti": "menerima atau mengambil tanggung jawab",
+  "contoh": "忙[いそが]しい彼[かれ]が、司会[しかい]の役[やく]を快[こころよ]く引[ひ]き受[う]けてくれた。",
+  "arti_contoh": "Meski sibuk, ia dengan senang hati menerima peran pembawa acara.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "引き受けます",
+  "ms": "ひきうけます"
+ },
+ {
+  "no": 1424,
+  "kata": "移動",
+  "kana": "いどう",
+  "arti": "Perpindahan; Mobilitas; Pergerakan",
+  "contoh": "会場[かいじょう]から会場[かいじょう]への移動[いどう]には、バスを使[つか]う。",
+  "arti_contoh": "Perpindahan antartempat acara menggunakan bus.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1425,
+  "kata": "開始",
+  "kana": "かいし",
+  "arti": "mulai; permulaan; pengenalan; awal",
+  "contoh": "試合[しあい]の開始[かいし]を知[し]らせる笛[ふえ]が鳴[な]った。",
+  "arti_contoh": "Peluit tanda pertandingan dimulai berbunyi.",
+  "pos": [
+   "KB",
+   "KK"
+  ]
+ },
+ {
+  "no": 1426,
+  "kata": "今後",
+  "kana": "こんご",
+  "arti": "mulai sekarang, dari sekarang, ke depan",
+  "contoh": "今後[こんご]の予定[よてい]については、来週[らいしゅう]相談[そうだん]しましょう。",
+  "arti_contoh": "Soal rencana ke depan, kita bicarakan minggu depan.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/283.webp"
+ },
+ {
+  "no": 1427,
+  "kata": "姿勢[1]",
+  "kana": "しせい",
+  "arti": "sikap; postur",
+  "contoh": "どんな仕事[しごと]にも、前向[まえむ]きな姿勢[しせい]で臨[のぞ]みたい。",
+  "arti_contoh": "Saya ingin menghadapi pekerjaan apa pun dengan sikap positif.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/1244.webp"
+ },
+ {
+  "no": 1428,
+  "kata": "当たる[1]",
+  "kana": "あたる",
+  "arti": "menang",
+  "contoh": "商店[しょうてん]街[がい]のくじで、米[こめ]十[じゅう]キロが当[あ]たった。",
+  "arti_contoh": "Saya memenangkan beras sepuluh kilo dari undian pertokoan.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "当たります[1]",
+  "ms": "あたります"
+ },
+ {
+  "no": 1429,
+  "kata": "指導",
+  "kana": "しどう",
+  "arti": "bimbingan; petunjuk",
+  "contoh": "経験[けいけん]豊[ゆた]かなコーチの指導[しどう]で、記録[きろく]が伸[の]びた。",
+  "arti_contoh": "Berkat bimbingan pelatih berpengalaman, catatan waktu saya membaik.",
+  "pos": [
+   "KB",
+   "KK"
+  ]
+ },
+ {
+  "no": 1430,
+  "kata": "文句[1]",
+  "kana": "もんく",
+  "arti": "keluhan; protes; ungkapan ketidakpuasan",
+  "contoh": "彼[かれ]は条件[じょうけん]に文句[もんく]を言[い]わず、すぐ働[はたら]き始[はじ]めた。",
+  "arti_contoh": "Ia langsung bekerja tanpa memprotes syaratnya.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/932.webp"
+ },
+ {
+  "no": 1431,
+  "kata": "重ねる[1]",
+  "kana": "かさねる",
+  "arti": "menumpuk; menyusun",
+  "contoh": "引[ひ]っ越[こ]しの箱[ばこ]を三[さん]段[だん]に重[かさ]ねて置[お]いた。",
+  "arti_contoh": "Saya menumpuk kardus pindahan tiga tingkat.",
+  "pos": [
+   "KK"
+  ],
+  "g": 2,
+  "km": "重ねます[1]",
+  "ms": "かさねます"
+ },
+ {
+  "no": 1432,
+  "kata": "代表",
+  "kana": "だいひょう",
+  "arti": "wakil; perwakilan; representatif",
+  "contoh": "彼女[かのじょ]はクラスの代表[だいひょう]として、式[しき]で挨拶[あいさつ]した。",
+  "arti_contoh": "Ia memberi sambutan di upacara sebagai wakil kelas.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1433,
+  "kata": "価値",
+  "kana": "かち",
+  "arti": "nilai; arti",
+  "contoh": "この地図[ちず]は古[ふる]いが、資料[しりょう]としての価値[かち]がある。",
+  "arti_contoh": "Peta ini tua, tetapi bernilai sebagai bahan rujukan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1434,
+  "kata": "共通",
+  "kana": "きょうつう",
+  "arti": "bersama; umum; memiliki kesamaan",
+  "contoh": "二人[ふたり]に共通[きょうつう]するのは、猫[ねこ]が大好[だいす]きなことだ。",
+  "arti_contoh": "Kesamaan keduanya adalah sangat menyukai kucing.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1435,
+  "kata": "回収",
+  "kana": "かいしゅう",
+  "arti": "pengumpulan; pemulihan",
+  "contoh": "試験[しけん]が終[お]わると、監督[かんとく]が答案[とうあん]を回収[かいしゅう]した。",
+  "arti_contoh": "Seusai ujian, pengawas mengumpulkan lembar jawaban.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/618.webp"
+ },
+ {
+  "no": 1436,
+  "kata": "学ぶ",
+  "kana": "まなぶ",
+  "arti": "belajar; mempelajari",
+  "contoh": "失敗[しっぱい]からこそ、多[おお]くのことを学[まな]ぶことができる。",
+  "arti_contoh": "Justru dari kegagalan kita bisa belajar banyak hal.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "学びます",
+  "ms": "まなびます",
+  "img": "img/kosakata/n2/561.webp"
+ },
+ {
+  "no": 1437,
+  "kata": "発生",
+  "kana": "はっせい",
+  "arti": "terjadi; timbul (kejadian)",
+  "contoh": "午後[ごご]三[さん]時[じ]ごろ、山[やま]で火事[かじ]が発生[はっせい]した。",
+  "arti_contoh": "Sekitar pukul tiga sore terjadi kebakaran di gunung.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/1288.webp",
+  "asli_arti": "terjadi; muncul; terbentuk (terkait dengan suatu kejadian atau peristiwa"
+ },
+ {
+  "no": 1438,
+  "kata": "飛ぶ",
+  "kana": "とぶ",
+  "arti": "terbang; melompat; meluncur",
+  "contoh": "強[つよ]い風[かぜ]で、干[ほ]していたタオルが飛[と]んでしまった。",
+  "arti_contoh": "Handuk yang dijemur terbang tertiup angin kencang.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "飛びます",
+  "ms": "とびます"
+ },
+ {
+  "no": 1439,
+  "kata": "体力",
+  "kana": "たいりょく",
+  "arti": "daya tahan tubuh; kekuatan fisik",
+  "contoh": "体力[たいりょく]をつけるために、駅[えき]まで歩[ある]くことにした。",
+  "arti_contoh": "Demi menambah stamina, saya memutuskan jalan kaki ke stasiun.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/1129.webp"
+ },
+ {
+  "no": 1440,
+  "kata": "割合",
+  "kana": "わりあい",
+  "arti": "proporsi; perbandingan; rasio",
+  "contoh": "一[いち]日[にち]のうち、睡眠[すいみん]が占[し]める割合[わりあい]はおよそ三[さん]割[わり]だ。",
+  "arti_contoh": "Porsi tidur dalam sehari sekitar tiga puluh persen.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1441,
+  "kata": "印刷",
+  "kana": "いんさつ",
+  "arti": "pencetakan; proses mencetak",
+  "contoh": "案内[あんない]状[じょう]を百[ひゃく]枚[まい]印刷[いんさつ]した。",
+  "arti_contoh": "Saya mencetak seratus lembar surat undangan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1442,
+  "kata": "年間",
+  "kana": "ねんかん",
+  "arti": "setahun; sepanjang tahun; dalam satu tahun",
+  "contoh": "この公園[こうえん]には、年間[ねんかん]百[ひゃく]万[まん]人[にん]が訪[おとず]れる。",
+  "arti_contoh": "Taman ini dikunjungi satu juta orang per tahun.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1443,
+  "kata": "用紙",
+  "kana": "ようし",
+  "arti": "kertas",
+  "contoh": "解答[かいとう]用[よう]紙[かみ]の裏[うら]には、何[なに]も書[か]かないでください。",
+  "arti_contoh": "Jangan menulis apa pun di balik lembar jawaban.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/600.webp"
+ },
+ {
+  "no": 1444,
+  "kata": "目標",
+  "kana": "もくひょう",
+  "arti": "tujuan; sasaran",
+  "contoh": "今年[ことし]の目標[もくひょう]は、本[ほん]を五十[ごじゅう]冊[さつ]読[よ]むことだ。",
+  "arti_contoh": "Target tahun ini membaca lima puluh buku.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1445,
+  "kata": "身近[1]",
+  "kana": "みぢか",
+  "arti": "Dekat; akrab; terkait erat; dapat dijangkau",
+  "contoh": "身近[みぢか]な材料[ざいりょう]で、簡単[かんたん]な実験[じっけん]ができる。",
+  "arti_contoh": "Percobaan sederhana bisa dilakukan dengan bahan sehari-hari.",
+  "pos": [
+   "KSな"
+  ]
+ },
+ {
+  "no": 1446,
+  "kata": "ばらばら",
+  "kana": "ばらばら",
+  "arti": "Terpisah-pisah; tidak teratur; berantakan",
+  "contoh": "家族[かぞく]の 帰[かえ]る 時間[じかん]が、ばらばらになった。",
+  "arti_contoh": "Jam pulang anggota keluarga jadi tak seragam."
+ },
+ {
+  "no": 1447,
+  "kata": "人生",
+  "kana": "じんせい",
+  "arti": "kehidupan; perjalanan hidup; cara hidup; pengalaman hidup",
+  "contoh": "あの先生[せんせい]との出会[であ]いは、私[わたし]の人生[じんせい]を豊[ゆた]かにした。",
+  "arti_contoh": "Pertemuan dengan guru itu memperkaya hidup saya.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1448,
+  "kata": "伝言",
+  "kana": "でんごん",
+  "arti": "pesan",
+  "contoh": "課長[かちょう]が留守[るす]だったので、伝言[でんごん]を頼[たの]んだ。",
+  "arti_contoh": "Kepala seksi tidak ada, jadi saya menitip pesan.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1449,
+  "kata": "宣伝",
+  "kana": "せんでん",
+  "arti": "promosi; pengiklanan; pencitraan; penyebaran informasi",
+  "contoh": "新[あたら]しい映画[えいが]の宣伝[せんでん]が、電車[でんしゃ]内[ない]に並[なら]んでいる。",
+  "arti_contoh": "Iklan film baru berderet di dalam kereta.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n2/477.webp"
+ },
+ {
+  "no": 1450,
+  "kata": "扱う[1]",
+  "kana": "あつかう",
+  "arti": "memperlakukan; menangani; mengelola",
+  "contoh": "この機械[きかい]は精密[せいみつ]なので、丁寧[ていねい]に扱[あつか]ってください。",
+  "arti_contoh": "Mesin ini presisi, jadi tolong perlakukan dengan hati-hati.",
+  "pos": [
+   "KK"
+  ],
+  "g": 1,
+  "km": "扱います[1]",
+  "ms": "あつかいます",
+  "img": "img/kosakata/n2/245.webp"
+ },
+ {
+  "no": 1451,
+  "kata": "終了",
+  "kana": "しゅうりょう",
+  "arti": "selesai; berakhir; penutupan; akhir dari suatu kegiatan atau proses",
+  "contoh": "本日[ほんじつ]の受付[うけつけ]は、終了[しゅうりょう]いたしました。",
+  "arti_contoh": "Pendaftaran hari ini sudah ditutup.",
+  "pos": [
+   "KB",
+   "KK"
+  ]
+ },
+ {
+  "no": 1452,
+  "kata": "過去",
+  "kana": "かこ",
+  "arti": "masa lalu",
+  "contoh": "過去[かこ]の記録[きろく]を調[しら]べて、洪水[こうずい]の起[お]きやすい場所[ばしょ]を知[し]った。",
+  "arti_contoh": "Dengan memeriksa catatan masa lalu, saya tahu tempat yang rawan banjir.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1453,
+  "kata": "配達",
+  "kana": "はいたつ",
+  "arti": "pengiriman; pengantaran",
+  "contoh": "不在[ふざい]だったので、夕方[ゆうがた]にもう一[いち]度[ど]配達[はいたつ]してもらった。",
+  "arti_contoh": "Karena tadi tidak di rumah, saya minta diantar lagi sore hari.",
+  "pos": [
+   "KB",
+   "KK"
+  ],
+  "img": "img/kosakata/n2/299.webp"
+ },
+ {
+  "no": 1454,
+  "kata": "対する",
+  "kana": "たいする",
+  "arti": "terhadap; menghadapi",
+  "contoh": "客[きゃく]に対[たい]する言葉[ことば]に気[き]をつけます。",
+  "arti_contoh": "Saya menjaga tutur kata terhadap pelanggan.",
+  "pos": [
+   "KK"
+  ],
+  "g": 3,
+  "km": "対します",
+  "ms": "たいします"
+ },
+ {
+  "no": 1455,
+  "kata": "券",
+  "kana": "けん",
+  "arti": "tiket; kupon",
+  "contoh": "食堂[しょくどう]では先[さき]に券[けん]を買[か]います。",
+  "arti_contoh": "Di kantin, beli tiket dulu.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "no": 1456,
+  "kata": "台",
+  "kana": "だい",
+  "arti": "alas; satuan hitung mesin/kendaraan",
+  "contoh": "駐車場[ちゅうしゃじょう]に車[くるま]が三[さん]台[だい]あります。",
+  "arti_contoh": "Ada tiga mobil di parkiran.",
+  "pos": [
+   "KB"
+  ]
+ },
+ {
+  "kata": "台湾",
+  "kana": "たいわん",
+  "arti": "Taiwan",
+  "contoh": "台湾[たいわん]でおいしいお茶[ちゃ]を買[か]いました。",
+  "arti_contoh": "Saya membeli teh enak di Taiwan.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "台湾[たいわん]",
+  "no": 1457,
+  "dari": [
+   [
+    "n5",
+    "k:74"
+   ]
+  ]
+ },
+ {
+  "kata": "ネパール",
+  "kana": "ネパール",
+  "arti": "Nepal",
+  "contoh": "ネパールには高[たか]い山[やま]があります。",
+  "arti_contoh": "Di Nepal ada gunung-gunung tinggi.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "ネパール",
+  "no": 1458,
+  "dari": [
+   [
+    "n5",
+    "k:76"
+   ]
+  ],
+  "asli": "捏巴爾"
+ },
+ {
+  "kata": "フィリピン",
+  "kana": "フィリピン",
+  "arti": "Filipina",
+  "contoh": "友達[ともだち]はフィリピンから来[き]ました。",
+  "arti_contoh": "Teman saya datang dari Filipina.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "フィリピン",
+  "no": 1459,
+  "dari": [
+   [
+    "n5",
+    "k:77"
+   ]
+  ],
+  "asli": "比律賓"
+ },
+ {
+  "kata": "ベトナム",
+  "kana": "ベトナム",
+  "arti": "Vietnam",
+  "contoh": "ベトナムのコーヒーは有名[ゆうめい]です。",
+  "arti_contoh": "Kopi Vietnam terkenal.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "ベトナム",
+  "no": 1460,
+  "dari": [
+   [
+    "n5",
+    "k:78"
+   ]
+  ],
+  "asli": "越南"
+ },
+ {
+  "kata": "マレーシア",
+  "kana": "マレーシア",
+  "arti": "Malaysia",
+  "contoh": "マレーシアは一年中[いちねんじゅう]あついです。",
+  "arti_contoh": "Malaysia panas sepanjang tahun.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "マレーシア",
+  "no": 1461,
+  "dari": [
+   [
+    "n5",
+    "k:79"
+   ]
+  ],
+  "asli": "馬来西亜"
+ },
+ {
+  "kata": "ミャンマー",
+  "kana": "ミャンマー",
+  "arti": "Myanmar",
+  "contoh": "ミャンマーの学生[がくせい]と友達[ともだち]になりました。",
+  "arti_contoh": "Saya berteman dengan pelajar Myanmar.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1462,
+  "dari": [
+   [
+    "n5",
+    "k:80"
+   ]
+  ]
+ },
+ {
+  "kata": "トルコ",
+  "kana": "トルコ",
+  "arti": "Turki",
+  "contoh": "トルコのアイスはよくのびます。",
+  "arti_contoh": "Es krim Turki sangat kenyal dan melar.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "トルコ",
+  "no": 1463,
+  "dari": [
+   [
+    "n5",
+    "k:81"
+   ]
+  ],
+  "asli": "土耳其"
+ },
+ {
+  "kata": "オーストラリア",
+  "kana": "オーストラリア",
+  "arti": "Australia",
+  "contoh": "オーストラリアでコアラを見[み]ました。",
+  "arti_contoh": "Saya melihat koala di Australia.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "オーストラリア",
+  "no": 1464,
+  "dari": [
+   [
+    "n5",
+    "k:82"
+   ]
+  ],
+  "asli": "濠太剌利"
+ },
+ {
+  "kata": "ニュージーランド",
+  "kana": "ニュージーランド",
+  "arti": "Selandia Baru",
+  "contoh": "ニュージーランドは自然[しぜん]がきれいです。",
+  "arti_contoh": "Alam Selandia Baru indah.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "ニュージーランド",
+  "no": 1465,
+  "dari": [
+   [
+    "n5",
+    "k:83"
+   ]
+  ],
+  "asli": "新西蘭"
+ },
+ {
+  "kata": "カナダ",
+  "kana": "カナダ",
+  "arti": "Kanada",
+  "contoh": "カナダの冬[ふゆ]はとても寒[さむ]いです。",
+  "arti_contoh": "Musim dingin di Kanada sangat dingin.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "カナダ",
+  "no": 1466,
+  "dari": [
+   [
+    "n5",
+    "k:85"
+   ]
+  ],
+  "asli": "加奈陀"
+ },
+ {
+  "kata": "メキシコ",
+  "kana": "メキシコ",
+  "arti": "Meksiko",
+  "contoh": "メキシコの料理[りょうり]を食[た]べてみたいです。",
+  "arti_contoh": "Saya ingin mencoba masakan Meksiko.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "メキシコ",
+  "no": 1467,
+  "dari": [
+   [
+    "n5",
+    "k:86"
+   ]
+  ],
+  "asli": "墨西哥"
+ },
+ {
+  "kata": "ブラジル",
+  "kana": "ブラジル",
+  "arti": "Brasil",
+  "contoh": "ブラジルはサッカーが強[つよ]いです。",
+  "arti_contoh": "Brasil kuat dalam sepak bola.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "ブラジル",
+  "no": 1468,
+  "dari": [
+   [
+    "n5",
+    "k:87"
+   ]
+  ],
+  "asli": "伯剌西爾"
+ },
+ {
+  "kata": "ロシア",
+  "kana": "ロシア",
+  "arti": "Rusia",
+  "contoh": "ロシアはとても広[ひろ]い国[くに]です。",
+  "arti_contoh": "Rusia negara yang sangat luas.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "ロシア",
+  "no": 1469,
+  "dari": [
+   [
+    "n5",
+    "k:88"
+   ]
+  ],
+  "asli": "露西亜"
+ },
+ {
+  "kata": "イタリア",
+  "kana": "イタリア",
+  "arti": "Italia (nama negara)",
+  "contoh": "夏休[なつやす]みにイタリアへ行[い]きます。",
+  "arti_contoh": "Liburan musim panas saya pergi ke Italia.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "イタリア",
+  "no": 1470,
+  "dari": [
+   [
+    "n5",
+    "k:93"
+   ]
+  ],
+  "asli": "伊太利"
+ },
+ {
+  "kata": "スペイン",
+  "kana": "スペイン",
+  "arti": "Spanyol",
+  "contoh": "スペインの言葉[ことば]を少[すこ]し話[はな]せます。",
+  "arti_contoh": "Saya bisa sedikit berbahasa Spanyol.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "スペイン",
+  "no": 1471,
+  "dari": [
+   [
+    "n5",
+    "k:94"
+   ]
+  ],
+  "asli": "西班牙"
+ },
+ {
+  "kata": "エジプト",
+  "kana": "エジプト",
+  "arti": "Mesir",
+  "contoh": "エジプトでピラミッドを見[み]たいです。",
+  "arti_contoh": "Saya ingin melihat piramida di Mesir.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "エジプト",
+  "no": 1472,
+  "dari": [
+   [
+    "n5",
+    "k:95"
+   ]
+  ],
+  "asli": "埃及"
+ },
+ {
+  "kata": "ケニア",
+  "kana": "ケニア",
+  "arti": "Kenia",
+  "contoh": "ケニアにはいろいろな動物[どうぶつ]がいます。",
+  "arti_contoh": "Di Kenya ada berbagai macam hewan.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1473,
+  "dari": [
+   [
+    "n5",
+    "k:96"
+   ]
+  ]
+ },
+ {
+  "kata": "上野",
+  "kana": "うえの",
+  "arti": "Ueno",
+  "contoh": "上野[うえの]で絵[え]の展覧[てんらん]会[かい]を見[み]ました。",
+  "arti_contoh": "Saya melihat pameran lukisan di Ueno.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "上野[うえの]",
+  "img": "img/kosakata/n5/385.webp",
+  "no": 1474,
+  "dari": [
+   [
+    "n5",
+    "k:385"
+   ]
+  ]
+ },
+ {
+  "kata": "浅草",
+  "kana": "あさくさ",
+  "arti": "Asakusa",
+  "contoh": "浅草[あさくさ]には大[おお]きいお寺[てら]があります。",
+  "arti_contoh": "Di Asakusa ada kuil besar.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "浅草[あさくさ]",
+  "img": "img/kosakata/n5/386.webp",
+  "no": 1475,
+  "dari": [
+   [
+    "n5",
+    "k:386"
+   ]
+  ]
+ },
+ {
+  "kata": "新宿",
+  "kana": "しんじゅく",
+  "arti": "Shinjuku",
+  "contoh": "新宿[しんじゅく]で電車[でんしゃ]を乗[の]りかえます。",
+  "arti_contoh": "Saya ganti kereta di Shinjuku.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "新宿[しんじゅく]",
+  "img": "img/kosakata/n5/387.webp",
+  "no": 1476,
+  "dari": [
+   [
+    "n5",
+    "k:387"
+   ]
+  ]
+ },
+ {
+  "kata": "秋葉原",
+  "kana": "あきはばら",
+  "arti": "Akihabara",
+  "contoh": "秋葉原[あきはばら]でカメラを買[か]いました。",
+  "arti_contoh": "Saya membeli kamera di Akihabara.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "秋葉原[あきはばら]",
+  "img": "img/kosakata/n5/388.webp",
+  "no": 1477,
+  "dari": [
+   [
+    "n5",
+    "k:388"
+   ]
+  ]
+ },
+ {
+  "kata": "渋谷",
+  "kana": "しぶや",
+  "arti": "Shibuya",
+  "contoh": "渋谷[しぶや]で友達[ともだち]と待[ま]ち合[あ]わせます。",
+  "arti_contoh": "Saya janjian bertemu teman di Shibuya.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "渋谷[しぶや]",
+  "img": "img/kosakata/n5/389.webp",
+  "no": 1478,
+  "dari": [
+   [
+    "n5",
+    "k:389"
+   ]
+  ]
+ },
+ {
+  "kata": "銀座",
+  "kana": "ぎんざ",
+  "arti": "Ginza",
+  "contoh": "銀座[ぎんざ]には高[たか]い店[みせ]が多[おお]いです。",
+  "arti_contoh": "Di Ginza banyak toko mahal.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "銀座[ぎんざ]",
+  "img": "img/kosakata/n5/390.webp",
+  "no": 1479,
+  "dari": [
+   [
+    "n5",
+    "k:390"
+   ]
+  ]
+ },
+ {
+  "kata": "羽田",
+  "kana": "はねだ",
+  "arti": "Haneda",
+  "contoh": "羽田[はねだ]空港[くうこう]は東京[とうきょう]にあります。",
+  "arti_contoh": "Bandara Haneda ada di Tokyo.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "羽田[はねだ]",
+  "img": "img/kosakata/n5/391.webp",
+  "no": 1480,
+  "dari": [
+   [
+    "n5",
+    "k:391"
+   ]
+  ]
+ },
+ {
+  "kata": "横浜",
+  "kana": "よこはま",
+  "arti": "Yokohama",
+  "contoh": "横浜[よこはま]の港[みなと]を散歩[さんぽ]しました。",
+  "arti_contoh": "Saya berjalan-jalan di pelabuhan Yokohama.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "横浜[よこはま]",
+  "img": "img/kosakata/n5/392.webp",
+  "no": 1481,
+  "dari": [
+   [
+    "n5",
+    "k:392"
+   ]
+  ]
+ },
+ {
+  "kata": "鎌倉",
+  "kana": "かまくら",
+  "arti": "Kamakura",
+  "contoh": "鎌倉[かまくら]で大仏[だいぶつ]を見[み]ました。",
+  "arti_contoh": "Saya melihat patung Buddha besar di Kamakura.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "鎌倉[かまくら]",
+  "img": "img/kosakata/n5/393.webp",
+  "no": 1482,
+  "dari": [
+   [
+    "n5",
+    "k:393"
+   ]
+  ]
+ },
+ {
+  "kata": "北海道",
+  "kana": "ほっかいどう",
+  "arti": "Hokkaido",
+  "contoh": "北海道[ほっかいどう]の冬[ふゆ]は雪[ゆき]が多[おお]いです。",
+  "arti_contoh": "Musim dingin di Hokkaido banyak salju.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "北海道[ほっかいどう]",
+  "img": "img/kosakata/n5/394.webp",
+  "no": 1483,
+  "dari": [
+   [
+    "n5",
+    "k:394"
+   ]
+  ]
+ },
+ {
+  "kata": "札幌",
+  "kana": "さっぽろ",
+  "arti": "Sapporo",
+  "contoh": "札幌[さっぽろ]のラーメンはおいしいです。",
+  "arti_contoh": "Ramen Sapporo enak.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "札幌[さっぽろ]",
+  "img": "img/kosakata/n5/395.webp",
+  "no": 1484,
+  "dari": [
+   [
+    "n5",
+    "k:395"
+   ]
+  ]
+ },
+ {
+  "kata": "仙台",
+  "kana": "せんだい",
+  "arti": "Sendai",
+  "contoh": "仙台[せんだい]まで新[しん]幹線[かんせん]で行[い]きました。",
+  "arti_contoh": "Saya pergi ke Sendai naik Shinkansen.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "仙台[せんだい]",
+  "img": "img/kosakata/n5/396.webp",
+  "no": 1485,
+  "dari": [
+   [
+    "n5",
+    "k:396"
+   ]
+  ]
+ },
+ {
+  "kata": "日光",
+  "kana": "にっこう",
+  "arti": "Nikko (kota wisata)",
+  "contoh": "日光[にっこう]は紅葉[こうよう]がきれいです。",
+  "arti_contoh": "Daun musim gugur di Nikko indah.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "日光[にっこう]",
+  "img": "img/kosakata/n5/397.webp",
+  "no": 1486,
+  "dari": [
+   [
+    "n5",
+    "k:397"
+   ]
+  ]
+ },
+ {
+  "kata": "金沢",
+  "kana": "かなざわ",
+  "arti": "Kanazawa",
+  "contoh": "金沢[かなざわ]には有名[ゆうめい]なにわがあります。",
+  "arti_contoh": "Di Kanazawa ada taman yang terkenal.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "金沢[かなざわ]",
+  "img": "img/kosakata/n5/399.webp",
+  "no": 1487,
+  "dari": [
+   [
+    "n5",
+    "k:399"
+   ]
+  ]
+ },
+ {
+  "kata": "名古屋",
+  "kana": "なごや",
+  "arti": "Nagoya",
+  "contoh": "名古屋[なごや]で一泊[いっぱく]しました。",
+  "arti_contoh": "Saya menginap semalam di Nagoya.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "名古屋[なごや]",
+  "img": "img/kosakata/n5/400.webp",
+  "no": 1488,
+  "dari": [
+   [
+    "n5",
+    "k:400"
+   ]
+  ]
+ },
+ {
+  "kata": "神戸",
+  "kana": "こうべ",
+  "arti": "Kobe",
+  "contoh": "神戸[こうべ]は海[うみ]と山[やま]に近[ちか]い町[まち]です。",
+  "arti_contoh": "Kobe kota yang dekat laut dan gunung.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "神戸[こうべ]",
+  "img": "img/kosakata/n5/404.webp",
+  "no": 1489,
+  "dari": [
+   [
+    "n5",
+    "k:404"
+   ]
+  ]
+ },
+ {
+  "kata": "広島",
+  "kana": "ひろしま",
+  "arti": "Hiroshima",
+  "contoh": "広島[ひろしま]へ平和[へいわ]について学[まな]びに行[い]きます。",
+  "arti_contoh": "Saya pergi ke Hiroshima untuk belajar tentang perdamaian.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "広島[ひろしま]",
+  "img": "img/kosakata/n5/405.webp",
+  "no": 1490,
+  "dari": [
+   [
+    "n5",
+    "k:405"
+   ]
+  ]
+ },
+ {
+  "kata": "福岡",
+  "kana": "ふくおか",
+  "arti": "Fukuoka",
+  "contoh": "福岡[ふくおか]は食[た]べ物[もの]がおいしいです。",
+  "arti_contoh": "Makanan di Fukuoka enak.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "福岡[ふくおか]",
+  "img": "img/kosakata/n5/406.webp",
+  "no": 1491,
+  "dari": [
+   [
+    "n5",
+    "k:406"
+   ]
+  ]
+ },
+ {
+  "kata": "長崎",
+  "kana": "ながさき",
+  "arti": "Nagasaki",
+  "contoh": "長崎[ながさき]には古[ふる]い教会[きょうかい]があります。",
+  "arti_contoh": "Di Nagasaki ada gereja tua.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "長崎[ながさき]",
+  "img": "img/kosakata/n5/407.webp",
+  "no": 1492,
+  "dari": [
+   [
+    "n5",
+    "k:407"
+   ]
+  ]
+ },
+ {
+  "kata": "沖縄",
+  "kana": "おきなわ",
+  "arti": "Okinawa",
+  "contoh": "沖縄[おきなわ]の海[うみ]はきれいです。",
+  "arti_contoh": "Laut Okinawa indah.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "沖縄[おきなわ]",
+  "img": "img/kosakata/n5/408.webp",
+  "no": 1493,
+  "dari": [
+   [
+    "n5",
+    "k:408"
+   ]
+  ]
+ },
+ {
+  "kata": "ニョクマム",
+  "kana": "ニョクマム",
+  "arti": "saus ikan",
+  "contoh": "ベトナムの料理[りょうり]にはニョクマムをよく使[つか]います。",
+  "arti_contoh": "Masakan Vietnam sering memakai saus ikan.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n5/496.webp",
+  "no": 1494,
+  "dari": [
+   [
+    "n5",
+    "k:496"
+   ]
+  ]
+ },
+ {
+  "kata": "ナンプラー",
+  "kana": "ナンプラー",
+  "arti": "saus ikan (Thailand)",
+  "contoh": "タイのやきめしにナンプラーを入[い]れます。",
+  "arti_contoh": "Saya memasukkan saus ikan ke nasi goreng Thailand.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n5/497.webp",
+  "no": 1495,
+  "dari": [
+   [
+    "n5",
+    "k:497"
+   ]
+  ]
+ },
+ {
+  "kata": "定食",
+  "kana": "ていしょく",
+  "arti": "menu set; hidangan set",
+  "contoh": "今日[きょう]の定食[ていしょく]は魚[さかな]です。",
+  "arti_contoh": "Menu set hari ini ikan.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "定食[ていしょく]",
+  "no": 1496,
+  "dari": [
+   [
+    "n5",
+    "k:505"
+   ]
+  ]
+ },
+ {
+  "kata": "シャープペンシル",
+  "kana": "シャープペンシル",
+  "arti": "pensil mekanik",
+  "contoh": "シャープペンシルのしんがありません。",
+  "arti_contoh": "Isi pensil mekaniknya habis.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n5/259.webp",
+  "no": 1497,
+  "dari": [
+   [
+    "n5",
+    "k:259"
+   ]
+  ]
+ },
+ {
+  "kata": "パンチ",
+  "kana": "パンチ",
+  "arti": "pembolong kertas",
+  "contoh": "パンチで紙[かみ]にあなをあけます。",
+  "arti_contoh": "Saya melubangi kertas dengan pembolong.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n5/262.webp",
+  "no": 1498,
+  "dari": [
+   [
+    "n5",
+    "k:262"
+   ]
+  ]
+ },
+ {
+  "kata": "ホッチキス",
+  "kana": "ホッチキス",
+  "arti": "stapler (alat jilid kertas)",
+  "contoh": "ホッチキスで資料[しりょう]をとじます。",
+  "arti_contoh": "Saya menjilid dokumen dengan stapler.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n5/263.webp",
+  "no": 1499,
+  "dari": [
+   [
+    "n5",
+    "k:263"
+   ]
+  ]
+ },
+ {
+  "kata": "セロテープ",
+  "kana": "セロテープ",
+  "arti": "selotip",
+  "contoh": "やぶれたページをセロテープではります。",
+  "arti_contoh": "Saya menempel halaman yang sobek dengan selotip.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n5/264.webp",
+  "no": 1500,
+  "dari": [
+   [
+    "n5",
+    "k:264"
+   ]
+  ]
+ },
+ {
+  "kata": "介護士さん",
+  "kana": "かいごしさん",
+  "arti": "pengasuh lansia",
+  "contoh": "介護[かいご]士[し]の仕事[しごと]は大切[たいせつ]です。",
+  "arti_contoh": "Pekerjaan pengasuh lansia itu penting.",
+  "pos": [
+   "KB"
+  ],
+  "img": "img/kosakata/n5/233.webp",
+  "no": 1501,
+  "dari": [
+   [
+    "n5",
+    "k:233"
+   ]
+  ],
+  "asli": "介護士/介護士さん"
+ },
+ {
+  "kata": "ユーモア",
+  "kana": "ユーモア",
+  "arti": "humor; selera humor",
+  "contoh": "先生[せんせい]はユーモアがある人[ひと]です。",
+  "arti_contoh": "Guru itu orang yang humoris.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1502,
+  "dari": [
+   [
+    "n5",
+    "k:313"
+   ]
+  ]
+ },
+ {
+  "kata": "ジャズ",
+  "kana": "ジャズ",
+  "arti": "jazz",
+  "contoh": "夜[よる]はジャズを聞[き]きます。",
+  "arti_contoh": "Malam hari saya mendengarkan jazz.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1503,
+  "dari": [
+   [
+    "n5",
+    "k:563"
+   ]
+  ]
+ },
+ {
+  "kata": "ポップス",
+  "kana": "ポップス",
+  "arti": "musik pop",
+  "contoh": "姉[あね]は韓国[かんこく]のポップスが好[す]きです。",
+  "arti_contoh": "Kakak perempuan saya suka musik pop Korea.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1504,
+  "dari": [
+   [
+    "n5",
+    "k:564"
+   ]
+  ]
+ },
+ {
+  "kata": "ロック",
+  "kana": "ロック",
+  "arti": "musik rock",
+  "contoh": "兄[あに]はロックのバンドをやっています。",
+  "arti_contoh": "Kakak laki-laki saya punya kegiatan band rock.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1505,
+  "dari": [
+   [
+    "n5",
+    "k:565"
+   ]
+  ]
+ },
+ {
+  "kata": "コーナー",
+  "kana": "コーナー",
+  "arti": "sudut; bagian (toko)",
+  "contoh": "パンのコーナーはおくにあります。",
+  "arti_contoh": "Bagian roti ada di belakang.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1506,
+  "dari": [
+   [
+    "n5",
+    "k:696"
+   ]
+  ]
+ },
+ {
+  "kata": "カタログ",
+  "kana": "カタログ",
+  "arti": "katalog",
+  "contoh": "カタログを見[み]て、いすをえらびます。",
+  "arti_contoh": "Saya memilih kursi dari katalog.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1507,
+  "dari": [
+   [
+    "n5",
+    "k:700"
+   ]
+  ]
+ },
+ {
+  "kata": "現金",
+  "kana": "げんきん",
+  "arti": "uang tunai",
+  "contoh": "この店[みせ]は現金[げんきん]だけです。",
+  "arti_contoh": "Toko ini hanya menerima uang tunai.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "現金[げんきん]",
+  "no": 1508,
+  "dari": [
+   [
+    "n5",
+    "k:713"
+   ]
+  ]
+ },
+ {
+  "kata": "下ろす",
+  "kana": "おろす",
+  "arti": "menarik (uang)",
+  "contoh": "駅[えき]の銀行[ぎんこう]でお金[かね]を下[お]ろしました。",
+  "arti_contoh": "Saya menarik uang di bank stasiun.",
+  "pos": [
+   "KK"
+  ],
+  "fr": "下[お]ろす",
+  "g": 1,
+  "km": "下ろします",
+  "ms": "おろします",
+  "fm": "下[お]ろします",
+  "no": 1509,
+  "dari": [
+   [
+    "n5",
+    "k:714"
+   ]
+  ]
+ },
+ {
+  "kata": "確認する",
+  "kana": "かくにんする",
+  "arti": "memastikan; mengecek",
+  "contoh": "予約[よやく]の時間[じかん]を確認[かくにん]します。",
+  "arti_contoh": "Saya mengecek jam reservasi.",
+  "pos": [
+   "KK"
+  ],
+  "fr": "確認[かくにん]する",
+  "g": 3,
+  "km": "確認します",
+  "ms": "かくにんします",
+  "fm": "確認[かくにん]します",
+  "img": "img/kosakata/n5/720.webp",
+  "no": 1510,
+  "dari": [
+   [
+    "n5",
+    "k:720"
+   ]
+  ]
+ },
+ {
+  "kata": "年賀状",
+  "kana": "ねんがじょう",
+  "arti": "kartu ucapan tahun baru",
+  "contoh": "先生[せんせい]に年賀[ねんが]状[じょう]を書[か]きました。",
+  "arti_contoh": "Saya menulis kartu tahun baru untuk Sensei.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "年賀状[ねんがじょう]",
+  "no": 1511,
+  "dari": [
+   [
+    "n5",
+    "k:727"
+   ]
+  ]
+ },
+ {
+  "kata": "航空便",
+  "kana": "こうくうびん",
+  "arti": "pos udara",
+  "contoh": "この本[ほん]は航空[こうくう]便[びん]で送[おく]ります。",
+  "arti_contoh": "Buku ini saya kirim lewat pos udara.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "航空便[こうくうびん]",
+  "no": 1512,
+  "dari": [
+   [
+    "n5",
+    "k:735"
+   ]
+  ]
+ },
+ {
+  "kata": "船便",
+  "kana": "ふなびん",
+  "arti": "pos laut",
+  "contoh": "船便[ふなびん]は安[やす]いですが、時間[じかん]がかかります。",
+  "arti_contoh": "Pos laut murah, tetapi lama.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "船便[ふなびん]",
+  "no": 1513,
+  "dari": [
+   [
+    "n5",
+    "k:736"
+   ]
+  ]
+ },
+ {
+  "kata": "転勤",
+  "kana": "てんきん",
+  "arti": "pindah tugas",
+  "contoh": "父[ちち]の転勤[てんきん]で名古屋[なごや]に来[き]ました。",
+  "arti_contoh": "Saya datang ke Nagoya karena ayah pindah tugas.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "転勤[てんきん]",
+  "no": 1514,
+  "dari": [
+   [
+    "n5",
+    "k:902"
+   ]
+  ]
+ },
+ {
+  "kata": "製品",
+  "kana": "せいひん",
+  "arti": "produk",
+  "contoh": "この会社[かいしゃ]の製品[せいひん]は有名[ゆうめい]です。",
+  "arti_contoh": "Produk perusahaan ini terkenal.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "製品[せいひん]",
+  "no": 1515,
+  "dari": [
+   [
+    "n5",
+    "k:966"
+   ]
+  ]
+ },
+ {
+  "kata": "健康保険証",
+  "kana": "けんこうほけんしょう",
+  "arti": "kartu asuransi kesehatan",
+  "contoh": "病院[びょういん]で健康[けんこう]保険[ほけん]証[しょう]を出[だ]します。",
+  "arti_contoh": "Saya menyerahkan kartu asuransi kesehatan di rumah sakit.",
+  "pos": [
+   "KB"
+  ],
+  "no": 1516,
+  "dari": [
+   [
+    "n5",
+    "k:987"
+   ]
+  ]
+ },
+ {
+  "kata": "祈り",
+  "kana": "いのり",
+  "arti": "doa",
+  "contoh": "家族[かぞく]の健康[けんこう]を祈[いの]りました。",
+  "arti_contoh": "Saya mendoakan kesehatan keluarga.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "祈[いの]り",
+  "no": 1517,
+  "dari": [
+   [
+    "n5",
+    "k:1020"
+   ]
+  ]
+ },
+ {
+  "kata": "地球",
+  "kana": "ちきゅう",
+  "arti": "bumi",
+  "contoh": "地球[ちきゅう]は丸[まる]いです。",
+  "arti_contoh": "Bumi itu bulat.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "地球[ちきゅう]",
+  "no": 1518,
+  "dari": [
+   [
+    "n5",
+    "k:1031"
+   ]
+  ]
+ },
+ {
+  "kata": "指先",
+  "kana": "ゆびさき",
+  "arti": "ujung jari",
+  "contoh": "寒[さむ]くて指先[ゆびさき]が冷[つめ]たいです。",
+  "arti_contoh": "Ujung jari saya dingin karena kedinginan.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "指先[ゆびさき]",
+  "no": 1519,
+  "dari": [
+   [
+    "n5",
+    "k:1067"
+   ]
+  ]
+ },
+ {
+  "kata": "痛み",
+  "kana": "いたみ",
+  "arti": "rasa sakit",
+  "contoh": "薬[くすり]を飲[の]んだら、痛[いた]みがなくなりました。",
+  "arti_contoh": "Setelah minum obat, rasa sakitnya hilang.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "痛[いた]み",
+  "no": 1520,
+  "dari": [
+   [
+    "n5",
+    "k:1072"
+   ]
+  ]
+ },
+ {
+  "kata": "乳首",
+  "kana": "ちくび",
+  "arti": "puting",
+  "contoh": "赤[あか]ちゃんが母親[ははおや]の乳首[ちくび]をすいます。",
+  "arti_contoh": "Bayi mengisap puting ibunya.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "乳首[ちくび]",
+  "no": 1521,
+  "dari": [
+   [
+    "n5",
+    "k:1074"
+   ]
+  ],
+  "pindah": "n1"
+ },
+ {
+  "kata": "隠れる",
+  "kana": "かくれる",
+  "arti": "bersembunyi",
+  "contoh": "猫[ねこ]がベッドの下[した]に隠[かく]れる。",
+  "arti_contoh": "Kucing bersembunyi di bawah ranjang.",
+  "pos": [
+   "KK"
+  ],
+  "fr": "隠[かく]れる",
+  "g": 2,
+  "km": "隠れます",
+  "ms": "かくれます",
+  "fm": "隠[かく]れます",
+  "no": 1522,
+  "dari": [
+   [
+    "n5",
+    "k:1076"
+   ]
+  ]
+ },
+ {
+  "kata": "成田",
+  "kana": "なりた",
+  "arti": "Narita",
+  "contoh": "成田[なりた]から飛行[ひこう]機[き]に乗[の]ります。",
+  "arti_contoh": "Saya naik pesawat dari Narita.",
+  "pos": [
+   "KB"
+  ],
+  "fr": "成田[なりた]",
+  "img": "img/kosakata/n5/384.webp",
+  "no": 1523,
+  "dari": [
+   [
+    "n5",
+    "k:384"
+   ]
+  ]
  }
 ]

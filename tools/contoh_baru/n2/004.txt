@@ -1,0 +1,100 @@
+551|地元の新聞が、町の小さな図書室を取り上げた。|Koran setempat mengangkat ruang baca kecil di kota itu.
+552|授業中に漫画を読んでいて、先生に取り上げられた。|Ketahuan membaca komik saat pelajaran, komiknya disita guru.
+553|この茶わんは縁が少し欠けている。|Pinggiran mangkuk ini sedikit sumbing.
+554|包丁の刃が欠けてしまったので、研ぎに出した。|Mata pisau gompal sehingga saya bawa untuk diasah.
+555|一人でも欠けると、この劇は上演できない。|Kalau satu orang saja absen, drama ini tak bisa dipentaskan.
+556|優秀な研究者が、この大学に集まっている。|Peneliti-peneliti unggul berkumpul di universitas ini.
+557|大学院の修士課程を修了し、帰国した。|Saya menyelesaikan program magister lalu pulang ke negara asal.
+558|式に相応しい服装で出席してください。|Hadirlah dengan pakaian yang pantas untuk upacara.
+559|危険を認識していれば、事故は防げたはずだ。|Andai bahayanya disadari, kecelakaan itu mestinya bisa dicegah.
+560|来日してまず、駅の近くの語学学校に通った。|Setiba di Jepang, mula-mula saya belajar di sekolah bahasa dekat stasiun.
+561|失敗からこそ、多くのことを学ぶことができる。|Justru dari kegagalan kita bisa belajar banyak hal.
+562|毎晩三十分の学習を半年続けた。|Saya terus belajar tiga puluh menit tiap malam selama setengah tahun.
+563|読書の習慣は、学力にも良い影響を与える。|Kebiasaan membaca juga berdampak baik pada kemampuan akademik.
+564|彼は歴史や美術にも詳しい、教養のある人だ。|Ia orang terpelajar yang juga paham sejarah dan seni.
+565|本屋で、文法の参考書を二冊比べた。|Di toko buku saya membandingkan dua buku rujukan tata bahasa.
+566|手帳に、友達の誕生日を書き込んだ。|Saya mencatat ulang tahun teman di buku agenda.
+567|先生が読む文を、生徒たちは書き取った。|Murid-murid menyalin kalimat yang dibacakan guru.
+568|地図では、この記号が郵便局を表している。|Di peta, simbol ini menandakan kantor pos.
+569|図を使うと、仕組みが分かりやすくなる。|Dengan diagram, mekanismenya jadi mudah dipahami.
+570|大切な語句には、赤で下線を引いた。|Kata-kata penting saya beri garis bawah merah.
+571|彼は売れる商品には法則があると考えている。|Ia berpendapat ada prinsip tertentu pada barang yang laris.
+572|幼いころから、彼は医者を志していた。|Sejak kecil ia sudah bercita-cita jadi dokter.
+573|徹夜で仕上げた作品は、あちこちに間違いがあった。|Karya yang dirampungkan dengan begadang banyak salahnya.
+574|毎日話すようにしたら、会話がぐんと上達した。|Sejak membiasakan bicara tiap hari, percakapan saya maju pesat.
+575|こつこつ貯めたお金で、念願の楽器を買った。|Dengan uang yang ditabung tekun, saya membeli alat musik idaman.
+576|夜の廊下に、こつこつと靴の音が響いた。|Bunyi ketukan sepatu bergema di lorong malam hari.
+577|地道な努力が、やがて大きな信用になる。|Usaha yang tekun tanpa gembar-gembor lama-lama menjadi kepercayaan besar.
+578|細かい部品の組み立ては、根気の要る仕事だ。|Merakit komponen kecil adalah pekerjaan yang butuh ketelatenan.
+579|順番を変えるだけで、作業はもっと効率的になる。|Cukup mengubah urutan, pekerjaan jadi lebih efisien.
+580|子供は好奇心が旺盛で、何でも触りたがる。|Anak-anak penuh rasa ingin tahu dan ingin menyentuh apa saja.
+581|どんな競技も、基礎ができていないと伸びない。|Olahraga apa pun tak akan maju tanpa fondasi yang kuat.
+582|挨拶は、人付き合いの基本だ。|Memberi salam adalah dasar pergaulan.
+583|日曜を除いて、毎日営業しています。|Kami buka setiap hari kecuali Minggu.
+584|現状を変えるには、まず原因を知る必要がある。|Untuk mengubah keadaan sekarang, penyebabnya harus diketahui dulu.
+585|趣味に熱中して、仕事を疎かにしてはいけない。|Jangan sampai asyik pada hobi lalu mengabaikan pekerjaan.
+586|支払いは、現金のほかにカードも可能です。|Pembayaran bisa dengan kartu selain tunai.
+587|可能な範囲で、ご協力をお願いします。|Mohon bantuannya sejauh yang memungkinkan.
+588|十年越しの計画が、ようやく実現した。|Rencana yang tertunda sepuluh tahun akhirnya terwujud.
+589|「自由」と「わがまま」を混同してはいけない。|Jangan mencampuradukkan kebebasan dengan keegoisan.
+590|一つの問題に、複数の答えがあることもある。|Satu soal kadang punya beberapa jawaban.
+591|空き家を、地域の交流の場として活用する。|Rumah kosong dimanfaatkan sebagai tempat warga bergaul.
+592|彼は六十歳でマラソンに挑戦した。|Di usia enam puluh ia mencoba menantang diri dengan maraton.
+593|テストの範囲は、教科書の第五章までだ。|Cakupan ujian sampai bab lima buku pelajaran.
+594|この鳥の鳴き方には、いくつかのパターンがある。|Kicauan burung ini punya beberapa pola.
+595|事故を防ぐため、あらゆる手を尽くした。|Segala cara sudah ditempuh untuk mencegah kecelakaan.
+596|夏休みの課題を、まだ一つも終えていない。|Belum satu pun tugas libur musim panas yang saya selesaikan.
+597|人手不足は、この業界の大きな課題だ。|Kekurangan tenaga kerja adalah masalah besar industri ini.
+598|話題が変わるところで、段落を分けよう。|Pisahkan paragraf di tempat topik berganti.
+599|作文の中で、直したほうがいい箇所に印をつけた。|Saya menandai bagian karangan yang sebaiknya diperbaiki.
+600|解答用紙の裏には、何も書かないでください。|Jangan menulis apa pun di balik lembar jawaban.
+601|この技術は、医療の現場にも応用されている。|Teknologi ini juga diterapkan di dunia medis.
+602|昼食は、三つの中から一つを選択できる。|Makan siang bisa dipilih satu dari tiga.
+603|条件に当てはまる人は、窓口に申し出てください。|Yang memenuhi syarat silakan melapor ke loket.
+604|会の最後に、代表が感謝の言葉を述べた。|Di akhir acara, perwakilan menyampaikan ucapan terima kasih.
+605|難しい表現を、子供にも分かる言葉に言い換えた。|Ungkapan sulit saya ganti dengan kata yang dimengerti anak.
+606|友人は進路のことで、一人考え込んでいた。|Teman saya termenung sendiri memikirkan masa depannya.
+607|入場できるのは、招待状を持つ人に限る。|Yang boleh masuk terbatas pada pemegang undangan.
+608|人数を二十人に限って、体験教室を開く。|Kelas uji coba dibuka dengan membatasi peserta dua puluh orang.
+609|二人の名前は漢字が似ていて、紛らわしい。|Nama kedua orang itu kanjinya mirip dan membingungkan.
+610|講義を聞いたが、内容がさっぱり分からなかった。|Saya mendengarkan kuliahnya, tetapi sama sekali tidak paham.
+611|道に迷ったときは、父の勘が意外と当たる。|Saat tersesat, firasat Ayah ternyata sering tepat.
+612|練習では出来たのに、本番で失敗してしまった。|Waktu latihan bisa, tetapi gagal saat hari sesungguhnya.
+613|大きな台風が、南の海上から迫っている。|Topan besar mendekat dari laut selatan.
+614|提出の期限が迫り、研究室は慌ただしくなった。|Tenggat pengumpulan mendesak dan ruang riset jadi sibuk.
+615|流される子犬を、少年は必死で助けた。|Anak itu mati-matian menolong anak anjing yang hanyut.
+616|鐘が鳴ると、鳩が一斉に飛び立った。|Saat lonceng berbunyi, merpati terbang serentak.
+617|本日の受付は、終了いたしました。|Pendaftaran hari ini sudah ditutup.
+618|試験が終わると、監督が答案を回収した。|Seusai ujian, pengawas mengumpulkan lembar jawaban.
+619|先生は夜遅くまで、テストの採点をしていた。|Guru memeriksa nilai ujian sampai larut malam.
+620|早めに予約すれば、確実に席が取れる。|Kalau pesan lebih awal, kursi pasti didapat.
+621|仕事帰りに、簿記の講座を受講している。|Sepulang kerja saya mengikuti kursus pembukuan.
+622|夢の内容を、忘れないうちに書き留めた。|Saya mencatat isi mimpi sebelum terlupa.
+623|今年の目標は、本を五十冊読むことだ。|Target tahun ini membaca lima puluh buku.
+624|親になるには、それなりの心構えが必要だ。|Menjadi orang tua butuh kesiapan mental tersendiri.
+625|彼は定年後も、学問への関心を失わなかった。|Setelah pensiun pun minatnya pada ilmu tidak pudar.
+626|彼女は宇宙の分野で、高く評価されている。|Ia sangat dihargai di bidang antariksa.
+627|町全体で、ごみを減らす活動に取り組んでいる。|Seluruh kota berupaya lewat gerakan mengurangi sampah.
+628|新人たちは、仕事を覚えようと意欲に燃えている。|Karyawan baru bersemangat tinggi ingin menguasai pekerjaan.
+629|散歩中に、ふといい題名を思いついた。|Saat jalan-jalan, tiba-tiba terlintas judul yang bagus.
+630|電話の発明は、人々の暮らしを大きく変えた。|Penemuan telepon mengubah besar kehidupan manusia.
+631|売れない理由を、数字をもとに分析した。|Saya menganalisis berdasarkan angka mengapa barang tidak laku.
+632|健康のためには、無理なく継続することが大切だ。|Demi kesehatan, yang penting terus melakukannya tanpa memaksakan diri.
+633|本の少し塩を足すと、味が引き締まる。|Tambahkan sedikit saja garam, rasanya jadi lebih mantap.
+634|村は、災害で家を失った人々を受け入れた。|Desa itu menampung orang yang kehilangan rumah akibat bencana.
+635|春のキャンパスは、勧誘の声でにぎやかだ。|Kampus di musim semi ramai oleh suara ajakan anggota klub.
+636|教授の出張で、午後の授業は休講になった。|Profesor dinas luar sehingga kuliah siang ditiadakan.
+637|外部の講師を招いて、防災の話を聞いた。|Kami mengundang pengajar dari luar dan mendengar paparan mitigasi bencana.
+638|彼は京都で開かれる学会で発表する。|Ia akan presentasi di konferensi ilmiah yang diadakan di Kyoto.
+639|僅か三人で始めた会社が、今では大きくなった。|Perusahaan yang dirintis hanya tiga orang kini sudah besar.
+640|感情的にならず、論理的な説明を心がけたい。|Saya ingin berusaha menjelaskan secara logis tanpa terbawa emosi.
+641|この本は、教育の在り方を幅広く論じている。|Buku ini membahas luas tentang bagaimana semestinya pendidikan.
+642|他人の文章を引用する場合は、出典を示すこと。|Bila mengutip tulisan orang lain, cantumkan sumbernya.
+643|詩を外国語に訳すのは、非常に難しい。|Menerjemahkan puisi ke bahasa asing sangat sulit.
+644|彼は出版社で、料理の雑誌を編集している。|Ia menyunting majalah masakan di sebuah penerbit.
+645|発表の要旨を、一枚にまとめて提出した。|Saya merangkum inti presentasi dalam satu lembar lalu menyerahkannya.
+646|責任の所在を明確な形で示すべきだ。|Letak tanggung jawab harus ditunjukkan dalam bentuk yang jelas.
+647|彼は具体的な例を挙げて、危険性を説明した。|Ia menjelaskan bahayanya dengan menyebut contoh konkret.
+648|この調査では、三つの方法を用いた。|Penelitian ini menggunakan tiga metode.
+649|手書きの年賀状をもらうと、温かい気持ちになる。|Menerima kartu tahun baru tulisan tangan membuat hati hangat.
+650|続きが気になって、最後まで一気に読んだ。|Penasaran dengan lanjutannya, saya membaca sampai habis sekaligus.
