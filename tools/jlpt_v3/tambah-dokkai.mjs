@@ -33,13 +33,17 @@ lama.forEach((meta, p) => {
   const { jp, id, soal } = data[p];
   assert.equal(s.items.length + soal.length, patokan, `${meta.id}: jumlah tidak pas`);
   assert(!pkg.passages.dt, `${meta.id}: sudah ditambah`);
-  pkg.passages.dt = { jenis: 'Teks menengah (内容理解・中文)', jp, id };
+  const pendek = soal.length === 1;
+  pkg.passages.dt = { jenis: pendek ? 'Teks pendek (内容理解・短文)' : 'Teks menengah (内容理解・中文)', jp, id };
+  // urutan ujian: 短文 di awal, 中文 sebelum bacaan terakhir (情報検索)
+  const sisip = pendek ? 0 : s.items.findIndex(q => q.pid === s.items.at(-1).pid);
+  let geser = 0;
   for (const [q, benar, s1, s2, s3, alasan, bukti] of soal) {
     const ans = n % 4;
     const opts = [s1, s2, s3];
     opts.splice(ans, 0, benar);
     const huruf = i => 'ABCD'[i];
-    s.items.push({
+    s.items.splice(sisip + geser++, 0, {
       cat: s.items[0].cat, tipe: s.items[0].tipe, tipe_jp: tipe, pid: 'dt', q, opts, ans,
       ex: {
         jawaban: `${huruf(ans)}. ${benar}`, terjemahan: id, alasan, bukti,
