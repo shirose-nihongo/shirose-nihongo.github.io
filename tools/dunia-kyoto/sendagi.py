@@ -288,14 +288,14 @@ def stasiun(x, y):
     g.selesai()
 
 
-def halte(x, y, s=1, yaw=0):
+def halte(x, y, s=1, yaw=0, tujuan="大学・上野公園"):
     g = G(x, y, yaw, s, "occ", (5.2 * s, .9 * s))
     for a in (-7, 0, 7):
         g.tiang("logam", a, 1.4, 0, .2, 6)
     g.kotak("kaca", 0, 1.5, 1, 13.6, .12, 4)
     g.kotak("hijautoko", 0, .9, 6, 16, 3, .4)
     g.kotak("putih", 0, -.65, 5.6, 16, .2, 1.3)
-    g.tulis("のりば 大学・上野公園", 0, -.8, 6.25, 1.05, "hijautoko")
+    g.tulis("のりば " + tujuan, 0, -.8, 6.25, 1.05, "hijautoko")
     g.kotak("kayumuda", -2, .6, 1.2, 8, 1.3, .25)
     for a in (-5.4, 1.4):
         g.kotak("logam", a, .6, 0, .3, 1, 1.2)
