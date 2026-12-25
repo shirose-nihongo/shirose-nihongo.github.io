@@ -61,6 +61,7 @@ export function pasang3D(me, kar, px = .48) {
     const gambar = (arah, j) => { const s = arah + "/" + j; if (s === akhir) return; akhir = s; x.clearRect(0, 0, w, h); x.drawImage(k, arah * w, j * h, w, h, 0, 0, w, h); };
     av.querySelector(".dn-3d")?.remove(); av.append(c); me.classList.add("s3d"); me.classList.remove("flip");
     gambar(me.__hadap ?? 0, 0);
+    me.__lembar = { k, w, h };   // dipakai kartu profil
     me.__sprite = (arah, kini, jalan) => {
       gambar(arah, jalan ? URUT[Math.floor(kini / TEMPO) % 4] : 0);
       clearTimeout(henti); if (jalan) henti = setTimeout(() => gambar(me.__hadap ?? 0, 0), 160);

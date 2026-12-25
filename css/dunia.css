@@ -242,12 +242,6 @@ body.dn-aktif{overflow:hidden}
 .dn-me,.dn-warga,.dn-nm{will-change:transform}
 
 /* tombol aksi & pop-up bergaya papan Kerajaan: merah anggur, bingkai emas ganda, huruf serif */
-.dn-act .btn,.dn-dlg .btn:not(.ghost){position:relative;background:linear-gradient(180deg,#6a1d31,#3a0f1d);color:#fff3c4;font-family:var(--font-jp),serif;font-weight:800;letter-spacing:.04em;border:2px solid #f2d27a;border-radius:5px;box-shadow:0 0 0 2px #5a1427,0 0 0 4px #d9ac45,0 8px 18px rgba(0,0,0,.5);text-shadow:0 1px 1px rgba(0,0,0,.6)}
-.dn-act .btn::before,.dn-act .btn::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;background:#f2d27a;transform:rotate(45deg);box-shadow:0 0 0 1px #5a1427}
-.dn-act .btn::before{left:7px}.dn-act .btn::after{right:7px}
-.dn-act .btn{padding:12px 30px;margin:0 3px}
-.dn-act .btn:active,.dn-dlg .btn:not(.ghost):active{transform:translateY(1px);filter:brightness(1.12)}
-.dn-dlg .btn.ghost{border:2px solid #b98a3e;color:#5a3a12;background:#fff3d1;font-family:var(--font-jp),serif;font-weight:700}
 
 /* Sendagi: cuaca musim (salju, kelopak, daun) dan kredit data peta */
 .dn-cuaca{position:absolute;inset:0;pointer-events:none;z-index:4;background-repeat:repeat;animation:dn-jatuh 14s linear infinite}
@@ -283,3 +277,56 @@ body.dn-aktif{overflow:hidden}
 @keyframes dn-push{0%,100%{transform:translateY(-6%) rotate(68deg)}50%{transform:translateY(0) rotate(82deg)}}
 @keyframes dn-squat{0%,100%{transform:none}50%{transform:scale(1.05,.74)}}
 @keyframes dn-lompat{0%,100%{transform:scale(1.04,.92)}45%{transform:translateY(-34%)}}
+
+/* tidur: badan masuk selimut, layar meredup */
+.dn-me.or-tidur .dn-av{animation:none!important;clip-path:inset(-20% -40% 50% -40%)}
+.dn-me.or-tidur::after,.or-tidur~#nm-dn-me{display:none}
+.dn-gelap{position:absolute;inset:0;z-index:2000;background:rgba(6,10,34,.62);pointer-events:none;animation:dn-redup 1.2s ease-out}
+.dn-gelap span{position:absolute;left:23%;top:20%;color:#fff;font:700 28px/1 system-ui;opacity:0;animation:dn-zz 2.4s ease-in infinite}
+.dn-gelap span:nth-child(2){animation-delay:.8s}.dn-gelap span:nth-child(3){animation-delay:1.6s}
+@keyframes dn-redup{from{opacity:0}}
+@keyframes dn-zz{20%{opacity:1}to{transform:translate(40px,-70px) scale(1.5);opacity:0}}
+.dn-jadi{font-size:64px;line-height:1.1;text-align:center}
+/* profil: keping kecil di samping peta mini, kartu dengan karakter berputar */
+.dn-pf{position:absolute;left:120px;top:calc(60px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:8px;max-width:min(200px,calc(100vw - 196px));padding:4px 12px 4px 4px;border:2px solid #ffd166;border-radius:999px;background:rgba(15,27,61,.88);color:#fff;text-align:left;cursor:pointer;transition:top .4s ease}
+.dn-judul-off .dn-pf{top:calc(8px + env(safe-area-inset-top))}
+.dn-pf:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dn-pf>span:last-child{min-width:0}
+.dn-pf b,.dn-pf small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.dn-pf b{font-size:.86rem}.dn-pf small{font-size:.72rem;color:#ffe7a8}
+.dn-pf-m{position:relative;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fff1cf}
+.dn-pf-m svg{position:absolute;left:-28%;top:-8%;width:156%;height:auto}
+.dn-pf-m canvas{position:absolute;inset:0;width:100%;height:100%}
+.dn-sembunyi{visibility:hidden}
+.dn-pf-b{display:flex;gap:16px;align-items:center;margin-bottom:10px}
+.dn-pf-a{position:relative;flex:none;width:132px;aspect-ratio:3/4;border-radius:12px;background:radial-gradient(circle at 50% 78%,#ffe3a1,#f3c98a 45%,#d99f62);overflow:hidden}
+.dn-pf-a svg{position:absolute;left:4%;top:8%;width:92%;height:auto}
+.dn-pf-a canvas{position:absolute;inset:0;width:100%;height:100%}
+.dn-pf-b h3{margin:2px 0;font-size:1.25rem;color:#3b2a14}.dn-pf-b p{margin:0 0 8px}
+.dn-pf-b dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0}
+.dn-pf-b dt{font-size:.74rem;color:#7a5a34}.dn-pf-b dd{margin:0;font-weight:700}
+@media (prefers-reduced-motion:reduce){.dn-gelap span{animation:none;opacity:.8}}
+
+/* ===== gaya Shirose: putih, navy, pink. Kotak dialog seperti game, tombol polos ===== */
+.dn-dlg{background:#fff;color:#161b36;border:3px solid #161b36;border-radius:18px;padding:16px;font-size:15px;font-family:var(--font-sans);box-shadow:0 0 0 4px #fff,0 12px 30px rgba(10,14,40,.45)}
+.dn-dlg>b:first-child,.dn-dlg-k #dn-dlg-isi>b:first-child{font-size:1.08rem;color:#c8325a}
+.dn-dlg small{color:#5a6083}
+.dn-dlg .dn-jp{color:#161b36;font-size:1.15rem}
+.dn-dlg .btn,.dn-act .btn{background:#c8325a;color:#fff;border:2px solid #c8325a;border-radius:12px;font-family:var(--font-sans);font-weight:700;letter-spacing:0;text-shadow:none;font-size:.95rem;min-height:44px;padding:9px 16px;margin:3px 0;box-shadow:none}
+.dn-act .btn{background:#fff;color:#161b36;border-color:#161b36;font-size:1rem;margin:0 3px;box-shadow:0 6px 16px rgba(10,14,40,.35)}
+.dn-dlg .btn:hover,.dn-act .btn:hover{background:#a8264a;border-color:#a8264a;color:#fff;transform:none}
+.dn-dlg .btn.ghost{background:#fff;color:#161b36;border-color:#b9bfd9}
+.dn-dlg .btn.ghost:hover{background:#f1f2f9;color:#161b36;border-color:#161b36}
+.dn-dlg .btn:active,.dn-act .btn:active{transform:translateY(1px)}
+.dn-dlg .btn:focus-visible,.dn-act .btn:focus-visible{outline:3px solid #ef6a9a;outline-offset:2px}
+.dn-dlg .btn:disabled{opacity:.45}
+.dn-pl,.dn-ban,.dn-lb{background:#fff;color:#161b36;border:2px solid #161b36;border-radius:999px;font-family:var(--font-sans);font-weight:700;letter-spacing:0;text-shadow:none;box-shadow:0 3px 8px rgba(10,14,40,.35)}
+.dn-pl b{background:#c8325a;border:0;border-radius:50%;text-shadow:none}
+.dn-pl::before,.dn-pl::after,.dn-ban::before,.dn-ban::after{content:none}
+.dn-ban strong{text-shadow:none;letter-spacing:0}.dn-ban em{color:#5a6083}
+.dn-lb{position:absolute;transform:translate(-50%,-50%);z-index:4980;padding:3px 10px;font-size:.74rem;white-space:nowrap;pointer-events:none}
+.dn-stage[data-hp] .dn-lb{font-size:.66rem;padding:2px 8px}
+.dn-ttk{background:#ef6a9a;border-color:#fff}
+.dn-pf{background:#fff;color:#161b36;border-color:#161b36}.dn-pf small{color:#5a6083}
+.dn-pf-b h3{color:#161b36}.dn-pf-b dt{color:#5a6083}
+.dn-nm-me{background:#c8325a;border-color:#fff;color:#fff}.dn-nm-me i{color:#fff}

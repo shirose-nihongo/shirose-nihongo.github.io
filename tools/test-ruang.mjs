@@ -32,5 +32,18 @@ await pg.evaluate(() => { DN.olahraga(); DN.gerak("push"); }); const muncul = (r
 ok(await muncul("ni\\)") && await pg.locator("#dn-me.or-push").count() === 1, "push up: berhitung sambil bergerak");
 if (foto) await pg.screenshot({ path: `${foto}/ruang-push.png` });
 ok(await muncul("dekimashita") && await pg.locator("#dn-me.or-push").count() === 0, "berhenti sendiri setelah 10 kali");
+await pg.evaluate(() => DN.tidur());
+ok(await pg.locator("#dn-me.or-tidur").count() === 1 && await pg.locator(".dn-gelap").count() === 1, "tidur di kasur");
+if (foto) { await pg.waitForTimeout(1300); await pg.screenshot({ path: `${foto}/ruang-tidur.png` }); }
+ok(await pg.waitForFunction(() => /おはよう/.test(document.getElementById("dn-dlg")?.innerText), null, { timeout: 20000 }).then(() => true, () => false) && await pg.locator(".or-tidur,.dn-gelap").count() === 0, "bangun sendiri dan kembali ke tempat semula");
+await pg.evaluate(() => DN.masakLangkah(0, 0));
+const pilih = (teks) => pg.locator("#dn-dlg .btn", { hasText: teks }).evaluate(b => b.click());
+await pilih("Mi"); ok(/ちがいます/.test(await pg.locator("#dn-mk").innerText()), "masak: bahan salah ditolak");
+for (const b of ["Nasi", "Salmon", "Nori"]) { await pg.locator("#dn-dlg .btn", { hasText: b }).waitFor({ timeout: 15000 }); await pilih(b); }
+ok(await pg.locator(".dn-jadi").waitFor({ timeout: 15000 }).then(() => true, () => false), "masak: tiga bahan benar, masakan jadi");
+await pg.evaluate(() => DN.profil()); await pg.waitForTimeout(600);
+ok(await pg.locator("#dn-dlg h3").innerText() === "Kamu" && await pg.locator(".dn-pf-a svg").count() === 1, "kartu profil: nama + karakter");
+if (foto) { await pg.waitForFunction(() => document.getElementById("dn-me")?.__lembar, null, { timeout: 30000 }).catch(() => {}); await pg.evaluate(() => DN.profil()); await pg.screenshot({ path: `${foto}/ruang-profil.png` });
+  await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(800); await pg.screenshot({ path: `${foto}/ruang-profil-hp.png` }); }
 ok(!errs.length, "tanpa error halaman " + errs.join("|"));
 await br.close();

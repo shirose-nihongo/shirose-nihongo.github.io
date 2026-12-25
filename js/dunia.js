@@ -22,6 +22,7 @@ const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) => {
 /* suasana Sendagi mengikuti tanggal & jam perangkat: 4 musim (belahan utara) x siang (06.00-17.59) / malam */
 export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][Math.floor((t.getMonth() + 1) % 12 / 3)] + (t.getHours() >= 6 && t.getHours() < 18 ? "" : "-malam");
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
+import { pasangRumah } from "./dunia-rumah.js?v=20261225b";   // tidur, masak, kartu profil
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261225a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261223c";
@@ -174,8 +175,8 @@ export const SCENES = {
       { x: 39.0, y: 38.4, kecil: 1, aksi: "kelas", label: "Meja belajar", menu: [{ label: "🧠 Hafalan", route: "hafalan" }, { label: "📘 Materi", route: "materi" }, { label: "📝 Ujian", route: "ujian" }] },
       { x: 23.5, y: 60.1, kecil: 1, aksi: "route", route: "wardrobe", label: "Lemari · Ganti baju" },
       { x: 58.2, y: 30.8, kecil: 1, aksi: "kelas", label: "TV & konsol game", menu: [{ label: "🎮 Main game", route: "game" }, { label: "⚔️ Duel", route: "duel" }, { label: "📺 Cerita & Berita", route: "cerita" }] },
-      { x: 21.8, y: 45.9, aksi: "info", label: "Kasur ベッド", kata: [["もう寝ます。おやすみなさい。", "Mō nemasu. Oyasuminasai.", "Saya tidur dulu. Selamat malam."], ["朝六時に起きました。", "Asa roku-ji ni okimashita.", "Saya bangun jam enam pagi."]] },
-      { x: 72.0, y: 33.7, aksi: "info", label: "Dapur 台所", kata: [["晩ご飯を作っています。", "Bangohan o tsukutte imasu.", "Saya sedang memasak makan malam."], ["冷蔵庫に卵があります。", "Reizōko ni tamago ga arimasu.", "Ada telur di kulkas."]] },
+      { x: 21.8, y: 45.9, aksi: "tidur", label: "Kasur", tombol: "🛏️ Tidur" },
+      { x: 72.0, y: 33.7, aksi: "masak", label: "Dapur", tombol: "🍳 Masak" },
       { x: 51.4, y: 67.3, kecil: 1, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
       { x: 31.4, y: 71.2, aksi: "olahraga", label: "Olahraga", tombol: "💪 Olahraga" },
       { x: 81.6, y: 70.7, kecil: 1, aksi: "kelas", label: "Foto-foto Jepang", menu: [{ label: "🗾 Seputar Jepang", route: "lainnya" }, { label: "🎌 Budaya Jepang", route: "budaya" }, { label: "🗺️ Wisata Jepang", route: "peta" }, { label: "💴 Info gaji & nenkin", route: "info-jepang" }] },
@@ -254,9 +255,10 @@ const segel = (l) => (SEGEL.find(([r]) => r.test(l)) || [0, "店"])[1];
 function penanda(t) {
   const pos = `left:${t.x}%;top:${t.y}%`;
   if (t.ikon) return `<span class="dn-koin" data-s="${esc(t.slug)}" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
-  if (t.aksi === "keluar" || t.kecil) return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
+  if (t.aksi === "keluar") return `<span class="dn-tag" style="${pos}">${esc(t.label)}</span>`;
+  if (t.kecil) return `<span class="dn-lb" style="${pos}">${esc(t.label)}</span>`;   // di kamar: label kecil di lantai, tidak menutupi perabot
   if (t.aksi === "npc" || t.polos) return "";
-  if (t.aksi === "info" || t.aksi === "olahraga") return `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
+  if (/^(info|olahraga|tidur|masak)$/.test(t.aksi)) return `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
   if (t.aksi === "kelas") return `<span class="dn-ban dn-ban-d" style="left:${t.x}%;top:calc(${t.y}% - 12%)"><strong>${esc(t.label)}</strong></span>`;   // ruang kelas sekolah: spanduk kecil di atas titik guru
   if (t.aksi !== "fitur") return `<span class="dn-pl" style="${pos}"><b>${segel(t.label)}</b><span>${esc(String(t.label).replace(/^[^\p{L}\p{N}]+/u, ""))}</span></span>`;   // papan nama bergaya Jepang: segel kanji + bingkai emas-merah
   if (t.dalam) return `<span class="dn-ban dn-ban-d" style="left:${t.x}%;top:calc(${t.y}% - ${t.npc ? 30 : 12}%)"><strong>${esc(t.label)}</strong></span>`;   // di ruangan: spanduk kecil di atas kepala NPC, tidak menutupi
@@ -293,12 +295,13 @@ function masukScene(id, dariId) {
     ${id === "kerajaan" ? `<a class="dn-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data peta © OpenStreetMap contributors</a>` : ""}
     <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></div>
     <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${new URL(IMG(bg), location.href).href}')">${(sc.titik || []).filter(t => t.aksi !== "keluar").map(t => `<u style="left:${t.x}%;top:${t.y}%"><em>${esc(t.label || "")}</em></u>`).join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b></div><small>Peta · ketuk untuk menandai</small></div>
+    <button class="dn-pf" onclick="DN.profil()" aria-label="Buka profil"><span class="dn-pf-m"><span>${avatar()}</span><canvas id="dn-pf-k" width="96" height="96" hidden></canvas></span><span><b>${esc(namaSaya())}</b><small>${esc(levelSaya())}${S().gami?.level_karakter ? " · Lv " + esc(S().gami.level_karakter) : ""}</small></span></button>
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint">Ketuk peta untuk berjalan · atau tombol panah / WASD.</p>`;
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
   // karakter 3D menyusul di belakang layar: siswa dulu, lalu warga satu per satu; gambar 2D tampil sampai siap
   import("./sprite-3d.js?v=20261225b").then(m => {
-    m.pasang3D(document.getElementById("dn-me"), S().siswa?.karakter || {});
+    m.pasang3D(document.getElementById("dn-me"), S().siswa?.karakter || {}).then(() => DN.kepingProfil());
     st.querySelectorAll(".dn-ni").forEach(e => { const k = lawanNpc(e.dataset.n)?.kar; if (k) m.pasang3D(e, k, .3); });
   }).catch(() => {});
   /* pelabuhan: bidang yang belum dibuka guru untuk akunmu diberi gembok (aturan akses sama dengan halaman SSW) */
@@ -424,7 +427,7 @@ function jalankan(t) {
   else if (t.aksi === "pilih") DN.pilih(t.ssw);
   else if (t.aksi === "kelas") DN.kelas(t);
   else if (t.aksi === "info") DN.info(t);
-  else if (t.aksi === "olahraga") DN.olahraga();
+  else if (/^(olahraga|tidur|masak)$/.test(t.aksi)) DN[t.aksi]();
   else if (t.aksi === "route" || t.aksi === "fitur") {
     const jft = String(S().level || "").startsWith("ir");   // level JFT punya menu belajar sendiri
     const rute = jft ? ({ materi: "jft-belajar", hafalan: "jft-belajar", ujian: "jft-ujian", choukai: "jft-ujian", rangkuman: "jft-rangkuman", sylabus: "jft-belajar" }[t.route] || t.route) : t.route;
@@ -594,7 +597,8 @@ const DN = window.DN = {
       <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Shirose Sendagi</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
-  tutupDlg() { berhentiGerak(); if (W) W.dialog = null; document.querySelector(".dn-asap")?.remove(); document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove(); },
+  keHalaman(r) { DN.tutupDlg(); jalankan({ aksi: "route", route: r }); },
+  tutupDlg() { DN.bangun(); berhentiGerak(); if (W) W.dialog = null; document.querySelector(".dn-asap")?.remove(); document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove(); },
   duelNpc(id) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
     stop();
@@ -616,5 +620,6 @@ const DN = window.DN = {
   keluarDunia() { stop(); window.route && window.route("home"); },
   pergi(id) { if (W) masukScene(id, W.scene); },
 };
+pasangRumah(DN, { root, W: () => W, esc, S, nama: namaSaya, level: levelSaya, avatar });
 
 export const DUNIA_ROUTES = { dunia: () => { setTimeout(() => window.DN && window.DN.mulai(), 0); return renderDunia(); } };
