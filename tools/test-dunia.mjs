@@ -40,8 +40,8 @@ const tunggu = (nama) => pg.waitForFunction(n => document.querySelector(".dn-bar
 // sampai di pintu muncul tombol; tombol pintu membuka pertanyaan "Ya, ..." dulu
 const tekan = async (t) => {
   await tap(t.x, t.y);
-  const b = pg.locator(".dn-act button").first();
-  if (!await b.waitFor({ timeout: 45000 }).then(() => true, () => false)) return false;
+  const b = pg.locator(".dn-act button", { hasText: t.label.replace("⛵ ", "") }).first();   // tombol pintu lain bisa muncul di jalan
+  if (!await b.waitFor({ timeout: 120000 }).then(() => true, () => false)) return false;
   await b.evaluate(e => e.click());
   if (t.aksi !== "route") await pg.evaluate(() => DN.yakin());
   return true;
