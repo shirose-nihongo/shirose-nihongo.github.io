@@ -1,0 +1,203 @@
+# Ucapan spontan mode Immerse, menurut keadaan (musim, jam, tempat). Dibaca cakap.py. Baris: Jepang = Indonesia. ? di depan = pertanyaan, dua baris > berikutnya jawaban siswa | tanggapan.
+~dingin
+わあ、雪だ。見て、積もってきたよ。 = Wah, salju! Lihat, mulai menumpuk.
+手が冷たいね。手袋、持ってる？ = Tangan dingin, ya. Bawa sarung tangan?
+雪の日は静かで好きだな。 = Aku suka hari bersalju, sunyi.
+足元が滑るから、ゆっくり歩こう。 = Jalannya licin, jalan pelan-pelan, yuk.
+雪だるまを作らない。小さいのでいいから。 = Bikin boneka salju, yuk. Yang kecil saja.
+息が白い。ほら、はあって。 = Napasnya putih. Nih, haaah.
+今夜はもっと降るらしいよ。暖かくしてね。 = Katanya malam ini turun lebih lebat. Pakai baju hangat, ya.
+~semi
+桜が咲いたね。今年も春が来た。 = Sakura sudah mekar. Musim semi datang lagi.
+お花見に行こうよ。お弁当を持って。 = Ayo hanami. Bawa bekal.
+風が吹くと、花びらが雪みたい。 = Kalau angin bertiup, kelopaknya seperti salju.
+花粉で鼻がむずむずする。君は平気？ = Hidungku gatal karena serbuk bunga. Kamu tidak apa-apa?
+新しい生活が始まる季節だね。 = Ini musim memulai hidup baru, ya.
+~panas
+暑いねえ。かき氷が食べたい。 = Panas, ya. Mau es serut.
+蝉の声がすごいね。夏だなあ。 = Suara tonggeret ramai sekali. Musim panas banget.
+今度、花火を見に行かない？ = Nanti lihat kembang api, yuk?
+水をちゃんと飲んでね。倒れちゃうよ。 = Minum air yang cukup, ya. Nanti pingsan.
+日陰を歩こう。日が強すぎる。 = Jalan di tempat teduh, yuk. Mataharinya terik.
+~gugur
+葉っぱが赤くなってきたね。 = Daunnya mulai memerah, ya.
+涼しくて、散歩にちょうどいいね。 = Sejuk, pas untuk jalan-jalan.
+焼き芋の匂いがする。どこだろう？ = Ada bau ubi bakar. Dari mana, ya?
+読書の秋だよ。何か読んでる？ = Musim gugur itu musim membaca. Lagi baca apa?
+もう上着がいるね。寒くない？ = Sudah perlu jaket, ya. Tidak dingin?
+~malam
+こんばんは。今日も一日お疲れさま。 = Selamat malam. Terima kasih atas kerja kerasmu hari ini.
+月がきれいだね。 = Bulannya indah, ya.
+お腹すいたね。夜ご飯、もう食べた？ = Lapar, ya. Sudah makan malam?
+遅いから、気をつけて帰ってね。 = Sudah malam, hati-hati pulangnya.
+夜の町って、少し違って見えるよね。 = Kota di malam hari terlihat agak berbeda, ya.
+~siang
+やあ、元気？ = Hai, apa kabar?
+いい天気だね。どこに行くの？ = Cuacanya bagus. Mau ke mana?
+お昼、何を食べようかな？ = Makan siang apa, ya?
+あ、この前はありがとうね。 = Oh, terima kasih ya yang waktu itu.
+ちょっと休んでいかない？ = Istirahat sebentar, yuk?
+~kerajaan
+千駄木は坂が多いよね。足が強くなるよ。 = Sendagi banyak tanjakan, ya. Kaki jadi kuat.
+あそこの猫、毎日同じ場所で寝てるんだ。 = Kucing di sana tiap hari tidur di tempat yang sama.
+~desa
+市場のおじさん、今日はりんごをおまけしてくれたよ。 = Bapak di pasar hari ini kasih bonus apel.
+いい匂い。どのお店からかな？ = Harumnya. Dari toko mana, ya?
+~pelabuhan
+海の風が気持ちいいね。 = Angin lautnya enak, ya.
+次の船、どの島に行こうか？ = Kapal berikutnya, kita ke pulau mana?
+~halaman
+ただいまって言う相手がいるのは、いいよね。 = Enak ya, ada orang yang bisa kita sapa "tadaima".
+洗濯物、早く入れたほうがいいよ。 = Jemurannya cepat diangkat, lho.
+~konbini
+新しいアイス、もう食べた？すごくおいしいよ。 = Es krim barunya sudah coba? Enak banget.
+レジ、混んでるね。並ぼうか？ = Kasirnya ramai, ya. Kita antre?
+~klinik
+風邪、はやっているらしいよ。マスクしてる？ = Katanya lagi musim flu. Pakai masker?
+待つ時間って、長く感じるよね。 = Waktu menunggu terasa lama, ya.
+~kafe
+ここ、落ち着くよね。つい長くいちゃう。 = Di sini nyaman, ya. Jadi betah berlama-lama.
+隣、空いていますよ。どうぞ。 = Sebelah sini kosong. Silakan.
+~ueno
+池の鳥、寒くないのかな？ = Burung di kolam itu tidak kedinginan, ya?
+動物園のパンダ、見たことある？ = Pernah lihat panda di kebun binatang?
+~shibuya
+人が多いね。はぐれないでね。 = Ramai sekali. Jangan sampai terpisah, ya.
+青になった。今だ、渡ろう。 = Sudah hijau. Sekarang, ayo menyeberang.
+~shinjuku
+新宿駅って、出口がたくさんあって迷うよね。 = Stasiun Shinjuku pintunya banyak, jadi gampang tersesat, ya.
+あの猫、飛び出してきそう。 = Kucing itu seperti mau melompat keluar.
+~tokyotower
+何回見ても、わくわくするなあ。 = Dilihat berapa kali pun tetap berdebar.
+一緒に写真、撮ろうよ。 = Foto bareng, yuk.
+~akihabara
+欲しい物がありすぎて困る。 = Terlalu banyak yang kuinginkan, repot.
+あのお店、昨日テレビに出てたよ。 = Toko itu kemarin masuk TV, lho.
+~asakusa
+人形焼、焼きたてだって。半分こしよう。 = Ningyoyaki-nya baru matang, katanya. Bagi dua, yuk.
+お寺では手をたたかないんだよ。知ってた？ = Di kuil Buddha tidak bertepuk tangan. Kamu tahu?
+~haneda
+飛行機を見ると、国に帰りたくなるね。 = Lihat pesawat, jadi ingin pulang, ya.
+誰かを迎えに来たの？ = Kamu mau menjemput seseorang?
+~bandara
+長い旅、お疲れさま。眠いでしょう？ = Perjalanan panjang, pasti capek. Ngantuk, ya?
+日本は初めて？わくわくするね。 = Pertama kali ke Jepang? Berdebar, ya.
+~stasiun
+次の電車、何分だっけ？ = Kereta berikutnya jam berapa, ya?
+カードにお金、入ってる？確認した？ = Saldo kartunya ada? Sudah dicek?
+~ramen
+うわ、いい匂い。どれにしよう？ = Wah, harum. Pilih yang mana, ya?
+ここでは、音を立てて食べてもいいんだよ。 = Di sini makan sambil bersuara tidak apa-apa, lho.
+~gamecenter
+あと百円、あと百円だけ。 = Seratus yen lagi, seratus yen lagi saja.
+あの人形、もう少しで取れそう。 = Boneka itu sedikit lagi dapat.
+~elektronik
+ここのテレビ、うちの壁より大きいよ。 = TV di sini lebih besar dari dinding rumahku.
+ポイントカード、作った？ = Sudah bikin kartu poin?
+~manga
+この漫画、一巻から読み直してるんだ。 = Aku baca ulang manga ini dari jilid satu.
+静かに読もうね。いいところなんだ。 = Baca pelan-pelan, ya. Lagi seru.
+~maid
+少し恥ずかしいけど、楽しいね。 = Agak malu, tapi seru, ya.
+オムライスに何を書いてもらう？ = Mau minta ditulisi apa di omurice-nya?
+~depato
+地下の食べ物売り場、行った？ = Sudah ke bagian makanan di lantai bawah tanah?
+見るだけでも楽しいよね。 = Lihat-lihat saja sudah senang, ya.
+~bioskop
+ポップコーンの匂いで、もうお腹がすいた。 = Bau popcorn saja sudah bikin lapar.
+映画が始まる前に、トイレに行っておこう。 = Sebelum film mulai, ke toilet dulu, yuk.
+~oleholeh
+お土産、誰に買うの？ = Oleh-olehnya untuk siapa?
+この箱、かわいくて捨てられないんだ。 = Kotaknya lucu, sayang dibuang.
+~dek
+見て、人がありみたいに小さい。 = Lihat, orang-orang sekecil semut.
+下を見ないで。足が震えるから。 = Jangan lihat ke bawah. Kakiku gemetar.
+~aulakuil
+静かだね。小さい声で話そう。 = Sunyi, ya. Bicara pelan-pelan, yuk.
+お線香の匂い、落ち着くなあ。 = Bau dupa bikin tenang.
+~koban
+お巡りさん、とても親切だったよ。 = Pak polisinya baik sekali, lho.
+落とし物は、ここに届けるんだよ。 = Barang temuan diserahkan ke sini, ya.
+# ---- naskah tetap: bandara, perjalanan, belanja. ~skrip:c / :w / :cw = suara cowok / cewek / dua-duanya
+~skrip:w
+入国審査のＱＲコードを見せてください。 = Tolong tunjukkan kode QR imigrasi.
+はい、確認できました。ありがとうございます。 = Baik, sudah terkonfirmasi. Terima kasih.
+それは違うコードです。もう一度見てください。 = Itu kode yang lain. Coba lihat sekali lagi.
+青い大きいスーツケースです。 = Koper biru yang besar.
+赤い小さいスーツケースです。 = Koper merah yang kecil.
+黄色い大きいスーツケースです。 = Koper kuning yang besar.
+緑の小さいスーツケースです。 = Koper hijau yang kecil.
+荷物が出てきました。どれがあなたのですか？ = Bagasinya sudah keluar. Yang mana milikmu?
+それは他のお客様の荷物です。 = Itu bagasi penumpang lain.
+見つかってよかったですね。 = Syukurlah sudah ketemu.
+はじめまして。登録支援機関の者です。お待ちしていました。 = Perkenalkan, saya dari lembaga pendukung terdaftar. Saya sudah menunggu.
+長旅でお疲れでしょう。荷物を持ちましょうか？ = Pasti capek setelah perjalanan jauh. Mau saya bawakan kopernya?
+車を用意しました。千駄木のアパートまで一緒に行きましょう。 = Mobil sudah siap. Mari kita ke apartemen di Sendagi.
+シートベルトを締めてくださいね。 = Pasang sabuk pengamannya, ya.
+左に見えるのが東京タワーですよ。 = Yang terlihat di kiri itu Tokyo Tower, lho.
+日本でも、車は左側を走ります。 = Di Jepang juga mobil berjalan di sebelah kiri.
+もうすぐ着きますよ。 = Sebentar lagi sampai.
+着きました。ここがシロセハウスです。 = Kita sampai. Ini Shirose House.
+靴はここで脱いでください。 = Sepatunya dilepas di sini, ya.
+これが鍵です。今日からここがあなたの家ですよ。 = Ini kuncinya. Mulai hari ini, di sinilah rumahmu.
+今日はゆっくり休んでください。明日、市役所に行きましょう。 = Hari ini istirahat saja. Besok kita ke balai kota.
+~skrip:c
+パスポートをお願いします。 = Paspornya, silakan.
+日本に来た目的は何ですか？ = Apa tujuan Anda datang ke Jepang?
+どのくらい日本にいますか？ = Berapa lama Anda di Jepang?
+人差し指をここに置いてください。 = Letakkan jari telunjuk di sini.
+はい、けっこうです。こちらが在留カードです。なくさないでくださいね。 = Baik, selesai. Ini kartu izin tinggalnya. Jangan sampai hilang, ya.
+すみません、もう一度お願いします。 = Maaf, tolong sekali lagi.
+何か申告するものはありますか？ = Ada barang yang perlu dilaporkan?
+かばんの中を見せてください。 = Tolong perlihatkan isi tasnya.
+お肉は日本に持ち込めません。 = Daging tidak boleh dibawa masuk ke Jepang.
+はい、どうぞお通りください。日本へようこそ。 = Baik, silakan lewat. Selamat datang di Jepang.
+~skrip:cw
+お会計ですね。商品をこちらにどうぞ。 = Mau bayar, ya. Silakan taruh barangnya di sini.
+お弁当は温めますか？ = Bentonya mau dihangatkan?
+レジ袋はご利用ですか？ = Perlu kantong belanja?
+お支払いをお願いします。 = Silakan pembayarannya.
+ちょうどお預かりします。 = Uangnya pas, saya terima.
+お釣りです。ご確認ください。 = Ini kembaliannya. Silakan dicek.
+ありがとうございました。またお越しくださいませ。 = Terima kasih. Silakan datang lagi.
+申し訳ありません、お金が足りないようです。 = Maaf, sepertinya uangnya kurang.
+店内でお召し上がりですか、お持ち帰りですか？ = Makan di sini atau dibawa pulang?
+ご注文はお決まりですか？ = Sudah menentukan pesanan?
+かしこまりました。少々お待ちください。 = Baik. Mohon tunggu sebentar.
+お待たせしました。どうぞ。 = Maaf menunggu. Silakan.
+ごゆっくりお選びください。 = Silakan pilih dengan santai.
+# yang diucapkan pemain sendiri
+~skrip:aku
+見て、雪だるまができた。 = Lihat, boneka saljunya jadi.
+それ、雪合戦だ。 = Rasakan, perang salju!
+冷たい。でも、ふわふわだね。 = Dingin. Tapi lembut, ya.
+やった、花びらが取れた。 = Asyik, kelopaknya tertangkap.
+桜と一緒に撮ってください。 = Tolong fotokan bersama sakura.
+ああ、冷たくておいしい。 = Ah, dingin dan segar.
+少し涼しくなった。 = Jadi agak sejuk.
+真っ赤な葉っぱを見つけた。 = Ketemu daun yang merah sekali.
+どんぐりが落ちているよ。 = Ada biji ek jatuh, lho.
+はい、お願いします。 = Ya, tolong.
+いいえ、大丈夫です。 = Tidak, tidak usah.
+はい、一枚お願いします。 = Ya, minta satu.
+いいえ、袋はいりません。 = Tidak, tidak perlu kantong.
+店内で食べます。 = Makan di sini.
+持ち帰りでお願いします。 = Dibawa pulang.
+はい、どうぞ。 = Ini, silakan.
+働くために来ました。 = Saya datang untuk bekerja.
+勉強するために来ました。 = Saya datang untuk belajar.
+昨日、カレーを食べました。 = Kemarin saya makan kari.
+五年の予定です。 = Rencananya lima tahun.
+一年の予定です。 = Rencananya satu tahun.
+五時に起きます。 = Saya bangun jam lima.
+いいえ、ありません。 = Tidak, tidak ada.
+はい、友達へのお土産です。 = Ya, oleh-oleh untuk teman.
+あの、これは私のです。 = Permisi, yang ini punya saya.
+はじめまして。これからよろしくお願いします。 = Salam kenal. Mohon bantuannya mulai sekarang.
+ありがとうございます。お願いします。 = Terima kasih. Tolong, ya.
+大丈夫です。自分で持ちます。 = Tidak apa-apa. Saya bawa sendiri.
+はい、わかりました。 = Ya, saya mengerti.
+はい、締めました。 = Sudah saya pasang.
+わあ、本当にきれいですね。 = Wah, benar-benar indah.
+インドネシアと同じですね。 = Sama seperti Indonesia, ya.
+お世話になります。 = Mohon bantuannya.

@@ -9,19 +9,23 @@ export const setAktif = (b) => { localStorage.setItem(K, b ? "1" : "0"); if (!b)
 export const suaraNpc = (id) => (CEWEK.has(id) || (NPC[id] && lawanNpc(id).kar?.body === "female") ? "w" : "c");
 
 let alat = null;   // satu elemen untuk semua klip: iPhone hanya mengizinkan elemen yang sudah pernah diputar lewat sentuhan
-export function putar(id) {
+export function putar(id, teks = TEKS[id], lalu = null) {   // teks = yang dibacakan suara perangkat bila klipnya tidak ada; lalu = dijalankan sesudah klip selesai
   if (!aktif()) return;
-  alat ||= new Audio(); alat.onerror = () => TEKS[id] && window.speakJP?.(TEKS[id]); alat.src = `./assets/dunia/suara/${id}.mp3`;
+  if (teks) TEKS[id] = teks;
+  alat ||= new Audio(); alat.onerror = () => { if (teks) window.speakJP?.(teks); lalu && setTimeout(lalu, 1500); }; alat.onended = lalu; alat.src = `./assets/dunia/suara/${id}.mp3`;
   alat.play()?.catch(() => {});   // gagal unduh / diblokir browser: permainan jalan terus tanpa suara
 }
+/** beberapa klip berurutan: pertanyaan lalu jawabannya */
+export const putarUrut = (id, teks = []) => { if (id.length) putar(id[0], teks[0], id[1] ? () => putarUrut(id.slice(1), teks.slice(1)) : null); };
 export const ucap = (id, s) => putar("u-" + id + (s ? "-" + s : ""));
 export const salam = (jam = new Date().getHours()) => (jam >= 4 && jam < 11 ? "ohayou" : jam < 18 && jam >= 11 ? "konnichiwa" : "konbanwa");
 
-const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda", "shibuya", "shinjuku", "pelabuhan"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"] };
+const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda", "shibuya", "shinjuku", "akihabara", "asakusa", "pelabuhan"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"] };
+let giliran = Math.random() < .5;   // penyiar bus bergantian cowok & cewek
 /** ucapan saat pindah tempat: [id, suara] atau null. s = suara pemain */
 export function pindah(ke, dari, s) {
   if (!dari) return null;
-  if (BUS.includes(ke) && BUS.includes(dari)) return ["bus-" + ke];
+  if (BUS.includes(ke) && BUS.includes(dari)) return ["bus-" + ke, (giliran = !giliran) ? "c" : "w"];
   if (TOKO[ke]) return TOKO[ke];
   if (TOKO[dari]) return [TOKO[dari][2]];
   if (dari === "halaman" && ke === "kamar") return ["tadaima", s];
