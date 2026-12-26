@@ -288,14 +288,14 @@ def stasiun(x, y):
     g.selesai()
 
 
-def halte(x, y, s=1, yaw=0):
+def halte(x, y, s=1, yaw=0, tujuan="大学・上野公園"):
     g = G(x, y, yaw, s, "occ", (5.2 * s, .9 * s))
     for a in (-7, 0, 7):
         g.tiang("logam", a, 1.4, 0, .2, 6)
     g.kotak("kaca", 0, 1.5, 1, 13.6, .12, 4)
     g.kotak("hijautoko", 0, .9, 6, 16, 3, .4)
     g.kotak("putih", 0, -.65, 5.6, 16, .2, 1.3)
-    g.tulis("のりば 大学・上野公園", 0, -.8, 6.25, 1.05, "hijautoko")
+    g.tulis("のりば " + tujuan, 0, -.8, 6.25, 1.05, "hijautoko")
     g.kotak("kayumuda", -2, .6, 1.2, 8, 1.3, .25)
     for a in (-5.4, 1.4):
         g.kotak("logam", a, .6, 0, .3, 1, 1.2)
@@ -1090,8 +1090,8 @@ def sendagi():
     klinik(*ps(89, 314.5), .95)
     # toko-toko pengisi: karangan, bukan bangunan asli
     for x, y, w, l, c, isi, nama, garis in (
-            (51, 273.4, 13, 2, "dindingputih", (), "くすり", "#2f7d5b"), (82, 270.6, 13, 2, "krempucat", ("biru", "tomat"), "本屋", "#2f6a8a"), (97.5, 268.8, 12, 3, "bata", (), "ラーメン", "#c8402f"),
-            (113, 266.4, 12, 2, "dindingputih", (), "洗濯", "#3f9cc4"), (47, 246, 14, 2, "salem", (), "銭湯", "#5a4a9c"), (63, 228, 13, 2, "krempucat", ("jingga", "daun"), "八百屋", "#4a9a4e"),
+            (51, 273.4, 13, 2, "dindingputih", (), "くすり", "#2f7d5b"), (82, 270.6, 13, 2, "krempucat", ("biru", "tomat"), "学院", "#2f6a8a"), (97.5, 268.8, 12, 3, "bata", (), "ラーメン", "#c8402f"),
+            (113, 266.4, 12, 2, "dindingputih", (), "服屋", "#3f9cc4"), (47, 246, 14, 2, "salem", (), "銭湯", "#5a4a9c"), (63, 228, 13, 2, "krempucat", ("jingga", "daun"), "八百屋", "#4a9a4e"),
             (137, 241, 12, 2, "salem", (), "美容室", "#d9822b"), (131, 217, 12, 3, "dindingputih", (), "図書館", "#2f6a8a"), (199, 236, 15, 3, "krempucat", (), "花見荘", "#c8402f"),
             (132, 303, 13, 2, "krempucat", ("anyam",), "カフェ", "#d9822b"), (149, 302.4, 12, 2, "salem", (), "ケーキ", "#e07aa0"), (166, 301.4, 13, 2, "dindingputih", ("magenta", "kuningcat", "daun"), "花屋", "#4a9a4e"),
             (190.6, 301, 8, 2, "bata", (), "寿司", "#2f4a8a"), (150, 337, 13, 2, "krempucat", (), "塾", "#5a4a9c")):

@@ -17,7 +17,7 @@ await pg.evaluate(async ([css, links, B]) => {
   window.__m = await import(B + "js/dunia.js"); window.__r = await import(B + "js/dunia-rintangan.js?v=20261228a"); window.__a = await import(B + "js/arah.js?v=20261225a");
   document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
 }, [css, fs.readdirSync("css").filter(f => f.endsWith(".css")), B]);
-for (const id of ["kerajaan", "ueno", "sudou", "halaman", "kamar", "konbini", "klinik", "kafe", "desa", "pelabuhan", "sekolah", "aula", ...["n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana"].map(n => "kelas-" + n)]) {
+for (const id of ["kerajaan", "ueno", "tokyotower", "haneda", "sudou", "halaman", "kamar", "konbini", "klinik", "kafe", "desa", "pelabuhan", "sekolah", "aula", ...["n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana"].map(n => "kelas-" + n)]) {
   const putus = await pg.evaluate((id) => {
     const { SCENES } = window.__m, { carijalan, bebas, terhalang } = window.__r, sc = SCENES[id];
     const awal = [sc.spawn, ...Object.values(sc.spawnDari || {})].map(p => bebas(id, ...p)), out = [];
