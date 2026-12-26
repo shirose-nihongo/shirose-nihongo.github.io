@@ -1,23 +1,12 @@
 /* Musik & SFX seluruh web: lagu rekaman di assets/musik/ (dibuat dengan skill shirose-musik, sampel instrumen FluidR3 GM oleh Frank Wen, lisensi MIT).
- * Musik yang dibuat langsung oleh kode (Web Audio) di bawah ini dipakai untuk gaya pilihan pemain di Dunia, mode hemat data, dan saat lagu gagal diunduh.
- * 5 gaya santai untuk lobi/peta (bisa dipilih pemain) + 1 gaya tegang tempo cepat khusus duel/bos (tidak bisa diganti).
+ * Musik yang dibuat langsung oleh kode (Web Audio) di bawah ini dipakai pada mode hemat data dan saat lagu gagal diunduh.
+ * Di Dunia lagunya selalu otomatis menurut tempat (PETA); pemain hanya bisa menyalakan/mematikan dan mengatur volume.
  * Autoplay diblokir browser sampai ada ketukan pertama, jadi musik menunggu gestur lalu mulai sendiri. */
 const KUNCI = "shirose-musik";
-export const GAYA = [
-  { id: "otomatis", nama: "Lagu tiap tempat (otomatis)", ket: "Tiap tempat punya lagunya sendiri" },
-  { id: "seruling", nama: "Seruling Sakura", ket: "Seruling pelan, damai" },
-  { id: "koto", nama: "Koto Senja", ket: "Petikan koto yang mengalir" },
-  { id: "hujan", nama: "Hujan di Kedai Teh", ket: "Hujan lembut dan lonceng" },
-  { id: "zen", nama: "Taman Zen", ket: "Hening, lonceng mangkuk" },
-  { id: "matsuri", nama: "Festival Senja", ket: "Shamisen ringan, riang" },
-];
-const PRIORITAS = { yo: [0, 2, 5, 7, 9], miyako: [0, 1, 5, 7, 8] };
-const baca = () => { let s = {}; try { s = JSON.parse(localStorage.getItem(KUNCI) || "{}"); } catch (e) {} return { aktif: true, vol: 0.5, ...s, gaya: s.v === 2 && s.gaya ? s.gaya : "otomatis", v: 2 }; };
+const baca = () => { let s = {}; try { s = JSON.parse(localStorage.getItem(KUNCI) || "{}"); } catch (e) {} return { aktif: true, vol: 0.5, ...s }; };
 let P = baca(), ctx = null, master = null, mode = null, timer = null, nextT = 0, bar = 0, noiseBuf = null, sumber = [];
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(P)); } catch (e) {} };
 const frek = (m) => 440 * Math.pow(2, (m - 69) / 12);
-const nada = (root, skala, d) => { const n = skala.length, o = Math.floor(d / n); return root + skala[((d % n) + n) % n] + 12 * o; };
-const acak = (a) => a[Math.floor(Math.random() * a.length)];
 
 function siap() {
   if (ctx) return ctx;
@@ -81,32 +70,8 @@ const shami = (t, m, dur = 0.3, v = 0.14) => pluck(t, m, dur, v, true);
 const lonceng = (t, m, v = 0.07) => { const f = frek(m); [[1, 1, 3], [2.0, 0.5, 2.2], [2.76, 0.33, 1.6], [5.4, 0.15, 0.9]].forEach(([r, a, d]) => osc("sine", f * r * (1 + (Math.random() - 0.5) * 0.002), t, 0.03, v * a, { a: 0.002, r: d, kirim: 0.9 })); };
 const pad = (t, ms, dur, v = 0.05) => ms.forEach(m => osc("sine", frek(m), t, dur, v, { a: dur * 0.45, r: dur * 0.4, kirim: 0.7 }));
 const taiko = (t, v = 0.5, f = 95) => { osc("sine", f * 1.6, t, 0.02, v, { a: 0.002, r: 0.5, geser: 0.4, kirim: 0.35 }); osc("triangle", f * 0.8, t, 0.02, v * 0.5, { a: 0.002, r: 0.32, geser: 0.5, kirim: 0.2 }); derau(t, 0.07, v * 0.5, 260, "bandpass", 0.8); };
-const hujan = () => { const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; s.loop = true; b.type = "lowpass"; b.frequency.value = 3200; g.gain.value = 0.05; s.connect(b); b.connect(g); g.connect(master); s.start(); sumber.push(s); };
 
-/* satu birama per panggilan; spb = detik per ketukan */
-const BIRAMA = {
-  seruling(t, spb, n) { const r = 62, k = PRIORITAS.yo; pad(t, [nada(r - 12, k, 0), nada(r - 12, k, 3), nada(r, k, 1)], spb * 4);
-    let d = 2 + Math.floor(Math.random() * 3); [0, 1.5, 3].forEach((pos, i) => { if (Math.random() < 0.7) { d += acak([-1, 1, 2, -2, 0]); seruling(t + pos * spb, nada(r + 12, k, Math.max(-1, Math.min(6, d))), spb * (i === 2 ? 1.5 : 1.3)); } });
-    if (n % 2) lonceng(t + spb * 2, nada(r + 24, k, acak([0, 2, 4]))); },
-  koto(t, spb, n) { const r = 60, k = PRIORITAS.yo; pad(t, [nada(r - 12, k, 0), nada(r - 12, k, 2)], spb * 4, 0.035); petik(t, nada(r - 12, k, acak([0, 3])), 1.2, 0.17, 900);
-    let d = 3; for (let i = 0; i < 8; i++) { if (Math.random() < 0.78) { d += acak([-2, -1, 1, 1, 2, 0]); petik(t + i * spb * 0.5, nada(r, k, Math.max(-2, Math.min(7, d))), 0.8); } } },
-  hujan(t, spb, n) { const r = 57, k = PRIORITAS.yo; pad(t, [nada(r, k, 0), nada(r, k, 2), nada(r + 12, k, 1)], spb * 4, 0.045);
-    if (Math.random() < 0.8) lonceng(t + acak([0, 1, 2]) * spb, nada(r + 24, k, acak([0, 1, 2, 3, 4]))); if (n % 4 === 3) seruling(t + spb, nada(r + 12, k, 2), spb * 2.5, 0.1); },
-  zen(t, spb, n) { const r = 55, k = PRIORITAS.yo; osc("sine", frek(r - 12), t, spb * 4, 0.1, { a: 1.5, r: 1.5, kirim: 0.5 }); osc("sine", frek(r - 5), t, spb * 4, 0.05, { a: 2, r: 1.5, kirim: 0.5 });
-    if (n % 2 === 0) { lonceng(t + spb * 0.5, nada(r + 24, k, acak([0, 2, 3])), 0.09); lonceng(t + spb * 2.5, nada(r + 24, k, acak([1, 4])), 0.06); } },
-  matsuri(t, spb, n) { const r = 62, k = PRIORITAS.yo; const pola = [0, 0.5, 1, 1.5, 2, 3, 3.5];   // shamisen ringan dan taiko lembut
-    let d = 2; pola.forEach(p => { d += acak([-1, 1, 0, 2, -2]); shami(t + p * spb, nada(r, k, Math.max(-1, Math.min(6, d))), 0.3, 0.12); });
-    taiko(t, 0.22, 80); taiko(t + spb * 2, 0.14, 80); petik(t, nada(r - 12, k, 0), 0.9, 0.15); if (n % 2) seruling(t + spb, nada(r + 12, k, acak([2, 3, 4])), spb * 2, 0.1); },
-  tempur(t, spb, n) { const r = 50, ky = PRIORITAS.miyako, s16 = spb / 4;   // gelap, cepat: taiko, shamisen rendah, seruling tajam
-    for (let q = 0; q < 4; q++) taiko(t + q * spb, q % 2 ? 0.5 : 0.8, q % 2 ? 90 : 70);
-    for (let q = 0; q < 16; q++) if (q % 4 !== 1) shami(t + q * s16, nada(r - 12, ky, q % 8 === 6 ? 2 : 0), 0.14, q % 4 === 0 ? 0.2 : 0.12);
-    derau(t + spb, 0.14, 0.16, 1800); derau(t + spb * 3, 0.14, 0.16, 1800);
-    let d = 4 + (n % 4); for (let q = 0; q < 8; q++) { d += acak([-2, -1, 1, 2, 3]); shami(t + q * spb * 0.5, nada(r + 12, ky, Math.max(0, Math.min(9, d))), 0.2, 0.11); }
-    if (n % 2 === 0) seruling(t, nada(r + 24, ky, acak([0, 1, 2])), spb * 1.6, 0.13);
-    if (n % 4 === 0) { pad(t, [nada(r, ky, 0), nada(r, ky, 1), nada(r + 12, ky, 2)], spb * 16, 0.04); lonceng(t, nada(r + 12, ky, 0), 0.12); }
-    if (n % 4 === 3) for (let q = 0; q < 8; q++) taiko(t + spb * 3 + q * spb * 0.125, 0.25 + q * 0.06, 110); }
-};
-const BPM = { seruling: 60, koto: 78, hujan: 54, zen: 46, matsuri: 96, tempur: 164 };
+const BIRAMA = {}, BPM = {};   // diisi lagu(): satu birama per panggilan; spb = detik per ketukan
 
 /* ---------- lagu bertema yang DIGUBAH (bukan acak): kerajaan, desa, ruanggame, maingame, tempur (bos) ----------
  * Tiap lagu = progresi akor + melodi tetap per birama (16 birama, berulang). Nama nada: C4 = do tengah, # = kres, b = mol. Durasi dalam ketukan. */
@@ -201,7 +166,7 @@ lagu("tempur", 168, "Dm Dm Bb C Dm Bb A A Gm Gm F C Dm Bb A A", [
 
 function tick() {
   if (!ctx || !mode) return;
-  const id = mode === "lobi" ? (P.gaya === "otomatis" ? tema : P.gaya) : mode, spb = 60 / BPM[id];
+  const id = mode === "lobi" ? tema : mode, spb = 60 / BPM[id];
   while (nextT < ctx.currentTime + 0.4) { try { BIRAMA[id](nextT, spb, bar++); } catch (e) { console.warn("musik", id, e); } nextT += spb * 4; }
 }
 function jalan(m) {
@@ -209,7 +174,7 @@ function jalan(m) {
   hentiFile();
   if (mode === m && timer) return;
   berhenti(true); mode = m; bar = 0;
-  const lanjut = () => { if (mode !== m || timer) return; nextT = ctx.currentTime + 0.15; if (m === "lobi" && P.gaya === "hujan") hujan(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 1.2); timer = setInterval(tick, 120); tick(); };
+  const lanjut = () => { if (mode !== m || timer) return; nextT = ctx.currentTime + 0.15; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 1.2); timer = setInterval(tick, 120); tick(); };
   if (ctx.state === "running") lanjut(); else { ctx.resume().then(lanjut).catch(() => {}); }
 }
 export function berhenti(cepat) {
@@ -219,7 +184,7 @@ export function berhenti(cepat) {
 }
 const buka = () => { if (!mode) return bukaFile(); if (ctx && ctx.state !== "running") ctx.resume().then(() => { if (mode) { const m = mode; mode = null; jalan(m); } }).catch(() => {}); };
 ["pointerdown", "keydown", "touchend"].forEach(e => window.addEventListener(e, buka, { passive: true }));
-export const lobi = (t) => { if (t && t !== tema) { tema = t; if (timer && P.gaya === "otomatis") berhenti(true); } mode = "lobi"; jalan("lobi"); };
+export const lobi = (t) => { if (t && t !== tema) { tema = t; if (timer) berhenti(true); } mode = "lobi"; jalan("lobi"); };
 export const tempur = () => jalan("tempur");
 // lagu santai yang bisa dipilih pemain untuk lobby & halaman belajar; tanpa pilihan (null) = lagu belajar bergantian
 const PILIHAN = [
@@ -232,8 +197,7 @@ const PILIHAN = [
 ];
 const pilihan = () => PILIHAN.some(l => l.id === P.lagu) ? P.lagu : null;
 export const Musik = {
-  lobi, tempur, tema(id) { tutupPeta(); pilihLagu(id); }, sfx, hampir, halaman, peta, tutupPeta, berhenti() { dunia = null; suasana(null); berhenti(); hentiFile(); }, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
-  setGaya(id) { if ((!BIRAMA[id] && id !== "otomatis") || ["tempur", "kerajaan", "desa", "ruanggame", "maingame"].includes(id)) return; if (dunia && id === P.gaya) return; P.gaya = id; simpan(); if (dunia) { berhenti(); laguPeta(); } else if (mode === "lobi") { mode = null; jalan("lobi"); } },
+  lobi, tempur, tema(id) { tutupPeta(); pilihLagu(id); }, sfx, hampir, halaman, peta, tutupPeta, berhenti() { dunia = null; suasana(null); berhenti(); hentiFile(); }, aktif: () => P.aktif, vol: () => P.vol,
   setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); if (mau) { if (P.aktif) bukaFile(); else matikan(); } suasana(); },
   daftar: PILIHAN, lagu: pilihan,
   setLagu(id) { P.lagu = id; if (mau === "belajar") kini = null; Musik.setAktif(true); if (!mau) halaman(); },
@@ -326,8 +290,8 @@ function peta(id, cuaca) {
   dunia = { id, lagu: gelap ? malam : siang, laut: s === "laut", lantai: salju ? "salju" : lantai };
   suasana(s !== "musim" ? s : gelap && musim !== "dingin" ? "malam" : musim); laguPeta();
 }
-function laguPeta() { if (P.gaya === "otomatis" && !hemat()) pilihLagu(dunia.lagu); else cadanganPeta(); }
-function cadanganPeta() { if (dunia.laut && P.gaya === "otomatis") laut(); else lobi(dunia.id === "desa" ? "desa" : "kerajaan"); }
+function laguPeta() { if (!hemat()) pilihLagu(dunia.lagu); else cadanganPeta(); }
+function cadanganPeta() { if (dunia.laut) laut(); else lobi(dunia.id === "desa" ? "desa" : "kerajaan"); }
 function tutupPeta() { if (dunia) Musik.berhenti(); }
 async function putar(i) {
   const id = mau, L = id === "belajar" && pilihan() ? [pilihan()] : LAGU[id], no = ++putaran; let b;

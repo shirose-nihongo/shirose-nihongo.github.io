@@ -8,7 +8,7 @@ import { papanNama, furi } from "./dunia-label.js?v=20261231d";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261230f";   // benda yang bisa diketuk
 import { lengkapi } from "./dunia-kosakata.js?v=20261231d";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261232a";
+import { Musik } from "./musik.js?v=20261232m";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261230f";
 import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261231d";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
@@ -850,10 +850,9 @@ const DN = window.DN = {
       <div class="dn-mus dn-grf"><b>📱 Grafik</b> ${[["oto", "Otomatis"], ["hemat", "Hemat"], ["sedang", "Sedang"], ["tinggi", "Tinggi"]].map(([k, n]) => `<button class="btn ${Grafik.pilihan() === k ? "" : "ghost"}" onclick="DN.grafik('${k}')">${n}</button>`).join("")}
         <small>Pilih Hemat kalau HP terasa berat. Sekarang: ${Grafik.tingkat()}.</small></div>
       <div class="dn-mus"><b>🔊 Suara karakter</b> <button class="btn ghost" onclick="DN.suara()">${Suara.aktif() ? "Nyala" : "Mati"}</button></div>
-      <div class="dn-mus"><b>🎵 Musik</b> <button class="btn ghost" onclick="DN.musik('aktif')">${Musik.aktif() ? "Nyala" : "Mati"}</button>
+      <div class="dn-mus"><b>🎵 Musik</b> <button class="btn ghost" onclick="DN.musik()">${Musik.aktif() ? "Nyala" : "Mati"}</button>
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
-        ${GAYA.map(g => `<button class="btn ${Musik.gaya() === g.id ? "" : "ghost"}" onclick="DN.musik('${g.id}')">${g.nama}<small>${g.ket}</small></button>`).join("")}
-        <small>Musik saat duel/bos selalu tegang dan tidak bisa diganti.</small></div>
+        <small>Lagunya otomatis mengikuti tempat.</small></div>
       ${document.documentElement.requestFullscreen ? `<button class="btn ghost" style="display:block;width:100%;margin-top:10px" onclick="DN.layar()">⛶ ${document.fullscreenElement ? "Keluar dari layar penuh" : "Layar penuh"}</button>` : ""}
       <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Shirose Sendagi</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
@@ -888,7 +887,7 @@ const DN = window.DN = {
     W.raf = requestAnimationFrame(loop);
   },
   aksi() { aksi(dekat()); },
-  musik(k) { if (k === 'aktif') Musik.setAktif(!Musik.aktif()); else Musik.setGaya(k); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
+  musik() { Musik.setAktif(!Musik.aktif()); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
   grafik(k) { Grafik.pilih(k); terapGrafik(); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   layar() { layarPenuh(!document.fullscreenElement, true); DN.tutupDlg(); },
   keluarDunia() { layarPenuh(false); stop(); window.route && window.route("home"); },

@@ -18,7 +18,7 @@
     m.innerHTML = "";
     function baris(teks, aktif, klik) { var b = document.createElement("button"); b.type = "button"; b.textContent = teks; b.classList.toggle("on", aktif); b.setAttribute("aria-pressed", aktif); b.addEventListener("click", function () { klik(); musikSync(); musikMenu(m); }); m.appendChild(b); }
     baris(on ? "🔇 Matikan musik" : "🎵 Nyalakan musik", false, musikToggle);
-    if (!M) return;
+    if (!M || /^#\/?dunia/.test(location.hash)) return;   // di Dunia lagunya otomatis menurut tempat
     var j = document.createElement("small"); j.textContent = "Lagu lobby & belajar"; j.style.cssText = "display:block;padding:8px 12px 4px;color:var(--gray)"; m.appendChild(j);
     [{ id: null, nama: "🔀 Bergantian" }].concat(M.daftar).forEach(function (l) { baris(l.nama, on && l.id === kini, function () { M.setLagu(l.id); }); });
   }
