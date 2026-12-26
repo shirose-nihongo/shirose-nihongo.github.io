@@ -30,6 +30,11 @@ const JP = {
   "Sekolah Shirose": "学校[がっこう]", "Gedung 8": "八号館[はちごうかん]", "Kantin": "学食[がくしょく]", "Patung pendiri": "銅像[どうぞう]", "Loket · Daftar JLPT": "受付[うけつけ]・JLPT",
   "Ruang N5": "N5の教室[きょうしつ]", "Ruang N4": "N4の教室[きょうしつ]", "Ruang N3": "N3の教室[きょうしつ]", "Ruang N2": "N2の教室[きょうしつ]", "Ruang N1": "N1の教室[きょうしつ]",
   "Ruang JFT": "JFTの教室[きょうしつ]", "Ruang Kaiwa": "会話[かいわ]の教室[きょうしつ]", "Ruang Mensetsu": "面接[めんせつ]の部屋[へや]", "Ruang Hiragana・Katakana": "ひらがな・カタカナ",
+  // shibuya, shinjuku
+  "Stasiun Shibuya": "渋谷駅[しぶやえき]", "Patung Hachiko": "ハチ公[こう]", "Penyeberangan Shibuya": "スクランブル交差点[こうさてん]", "Shirose 100 · Belanja": "買[か]い物[もの]", "Kafe & Buku · Cerita": "カフェと本[ほん]", "Toko Musik · Choukai": "音楽[おんがく]の店[みせ]",
+  "Game Center": "ゲームセンター", "Gang ramen": "ラーメン横丁[よこちょう]", "Department store": "百貨店[ひゃっかてん]", "Pos polisi": "交番[こうばん]",
+  "Stasiun Shinjuku": "新宿駅[しんじゅくえき]", "Gerbang Kabukicho": "歌舞伎町[かぶきちょう]", "Bioskop naga": "映画館[えいがかん]", "Kucing raksasa": "巨大[きょだい]な猫[ねこ]", "Gang kenangan": "思[おも]い出[で]横丁[よこちょう]",
+  "Golden Gai · Kaiwa": "ゴールデン街[がい]", "Toko Buku · Rangkuman": "本屋[ほんや]", "Toko elektronik": "家電量販店[かでんりょうはんてん]", "Menara kembar": "都庁[とちょう]",
   // fitur di ruangan lama
   "Shop & lemari": "お店[みせ]", "Shop": "お店[みせ]", "Shiken (Ujian)": "試験[しけん]", "Choukai (Listening)": "聴解[ちょうかい]", "Rangkuman": "まとめ", "Seputar Jepang": "日本[にほん]のこと", "Ubah penampilan": "ヘアカット",
   "Materi": "教材[きょうざい]", "Silabus": "学習計画[がくしゅうけいかく]", "Kaiwa": "会話[かいわ]", "Ruang Game": "ゲーム", "Hafalan": "暗記[あんき]", "Kalender": "カレンダー",

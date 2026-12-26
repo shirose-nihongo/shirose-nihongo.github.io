@@ -4,14 +4,14 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { papanNama, furi } from "./dunia-label.js?v=20261231b";
+import { papanNama, furi } from "./dunia-label.js?v=20261231d";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261230f";   // benda yang bisa diketuk
-import { lengkapi } from "./dunia-kosakata.js?v=20261231b";   // kartu untuk semua papan nama
+import { lengkapi } from "./dunia-kosakata.js?v=20261231d";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261227a";
+import { Musik, GAYA } from "./musik.js?v=20261231d";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261230f";
-import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261231b";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
+import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261231d";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, KISI_KYOTO);
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
@@ -34,8 +34,8 @@ import { pasangRumah } from "./dunia-rumah.js?v=20261229a";   // tidur, masak, k
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261229d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261231a";
-import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261231a";
-import * as Suara from "./dunia-suara.js?v=20261231b";
+import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261231b";
+import * as Suara from "./dunia-suara.js?v=20261231d";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -91,7 +91,7 @@ const pulau = (id, nama, ssw) => ({
 });
 const K = (id) => KAPAL.find(k => k.slug === id);
 /* halte bus: tiap halte menawarkan semua tempat lain */
-const BUS = [["kerajaan", "🏠 Pulang ke Sendagi"], ["sekolah", "🏫 Sekolah Shirose"], ["ueno", "🌸 Taman Ueno & Kolam Shinobazu"], ["tokyotower", "🗼 Tokyo Tower"], ["akihabara", "🎮 Akihabara"], ["asakusa", "🏮 Asakusa"], ["haneda", "✈️ Bandara Haneda"], ["pelabuhan", "⛵ Pelabuhan · pulau-pulau SSW"]];
+const BUS = [["kerajaan", "🏠 Pulang ke Sendagi"], ["sekolah", "🏫 Sekolah Shirose"], ["ueno", "🌸 Taman Ueno & Kolam Shinobazu"], ["tokyotower", "🗼 Tokyo Tower"], ["akihabara", "🎮 Akihabara"], ["asakusa", "🏮 Asakusa"], ["haneda", "✈️ Bandara Haneda"], ["shibuya", "🚦 Shibuya"], ["shinjuku", "🌃 Shinjuku"], ["pelabuhan", "⛵ Pelabuhan · pulau-pulau SSW"]];
 const bus = (dari) => BUS.filter(([ke]) => ke !== dari).map(([ke, label]) => ({ label, ke }));
 /* ===== SEKOLAH SHIROSE (gedung kayu era Meiji): jalan batu kanan-bawah Miyako → halaman sekolah → aula → ruang kelas ===== */
 const JL = (lv) => [{ label: "📘 Materi", route: "materi" }, { label: "🧠 Hafalan", route: "hafalan" }, { label: "🗓️ Silabus", route: "sylabus" }, { label: "📝 Ujian (Shiken)", route: "ujian" }, { label: "🎧 Choukai (Listening)", route: "choukai" }].map(m => ({ ...m, level: lv }));
@@ -108,7 +108,7 @@ const PINTU_AULA = [["kana", 17.1, 33.4, "Ruang Hiragana・Katakana"], ["n5", 25
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { desa: [40.1, 9.3], sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], akihabara: [7.6, 75.7], asakusa: [7.6, 75.7], haneda: [7.6, 75.7], pelabuhan: [7.6, 75.7] }, warga: WARGA.kerajaan,
+    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { desa: [40.1, 9.3], sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], akihabara: [7.6, 75.7], asakusa: [7.6, 75.7], haneda: [7.6, 75.7], shibuya: [7.6, 75.7], shinjuku: [7.6, 75.7], pelabuhan: [7.6, 75.7] }, warga: WARGA.kerajaan,
     titik: [
       { x: 66.9, y: 51.8, aksi: "masuk", ke: "halaman", label: "Shirose House" },
       { x: 18.0, y: 85.7, aksi: "masuk", ke: "konbini", label: "Shirose Mart" },
@@ -145,7 +145,7 @@ export const SCENES = {
   rumah: dalam("rumah", "Rumah Pak Haryo", "haru", null, "desa"),
   onsen: dalam("onsen", "Onsen", "sumire", null, "desa"),
   pelabuhan: {
-    bg: "sendagi/pelabuhan", varian: "jam", ratio: "1344/756", luas: 1800, nama: "Dunia King SSW", spawn: [50, 76], spawnDari: Object.fromEntries(["kerajaan", "sekolah", "ueno", "tokyotower", "haneda"].map(k => [k, [50, 90]])), induk: "kerajaan",   // didatangi naik bus
+    bg: "sendagi/pelabuhan", varian: "jam", ratio: "1344/756", luas: 1800, nama: "Dunia King SSW", spawn: [50, 76], spawnDari: Object.fromEntries(["kerajaan", "sekolah", "ueno", "tokyotower", "haneda", "shibuya", "shinjuku"].map(k => [k, [50, 90]])), induk: "kerajaan",   // didatangi naik bus
     titik: [
       { x: 50, y: 97, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("pelabuhan") },
       ...KAPAL.map(k => k.pulau
@@ -246,6 +246,39 @@ export const SCENES = {
       { x: 80, y: 40, aksi: "route", route: "peta", label: "Wisata Jepang" },
     ],
   },
+  /* Tokyo ramai: Shibuya & Shinjuku (model: tools/dunia-kyoto/shibuya.py), dicapai dengan bus dari Sendagi, saling terhubung dengan kereta */
+  shibuya: {
+    bg: "sendagi/shibuya", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shibuya", spawn: [31.5, 96], spawnDari: { shinjuku: [86.4, 91] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    titik: [
+      { x: 86.4, y: 88.6, aksi: "kelas", label: "Stasiun Shibuya", tanya: "Mau naik kereta ke mana?", menu: [{ label: "🌃 Shinjuku", ke: "shinjuku" }] },
+      { x: 23, y: 97.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shibuya") },
+      { x: 61.5, y: 86, aksi: "info", label: "Patung Hachiko ハチ公", kata: [["ハチ公の前で待ち合わせしましょう。", "Hachikō no mae de machiawase shimashō.", "Mari janjian di depan Hachiko."], ["ハチは毎日、駅で主人を待っていました。", "Hachi wa mainichi, eki de shujin o matte imashita.", "Setiap hari Hachi menunggu tuannya di stasiun."], ["今、どこにいますか。", "Ima, doko ni imasu ka.", "Sekarang kamu di mana?"]] },
+      { x: 48, y: 61, aksi: "info", label: "Penyeberangan Shibuya スクランブル交差点", kata: [["信号が青になりました。", "Shingō ga ao ni narimashita.", "Lampunya sudah hijau."], ["赤信号では止まってください。", "Aka-shingō de wa tomatte kudasai.", "Berhentilah saat lampu merah."], ["人が多いですね。", "Hito ga ōi desu ne.", "Orangnya banyak, ya."]] },
+      { x: 17, y: 59.5, aksi: "route", route: "shop", label: "Shirose 100 · Belanja" },
+      { x: 47.6, y: 48, aksi: "route", route: "cerita", label: "Kafe & Buku · Cerita" },
+      { x: 76.6, y: 23.6, aksi: "route", route: "choukai", label: "Toko Musik · Choukai" },
+      { x: 39.2, y: 25, aksi: "route", route: "game", label: "Game Center" },
+      { x: 28.2, y: 29.6, aksi: "info", label: "Gang ramen ラーメン横丁", kata: [["ラーメンを一つお願いします。", "Rāmen o hitotsu onegai shimasu.", "Minta satu ramen."], ["豚肉が入っていないラーメンはありますか。", "Butaniku ga haitte inai rāmen wa arimasu ka.", "Ada ramen yang tidak pakai daging babi?"], ["替え玉をください。", "Kaedama o kudasai.", "Minta tambah mi."]] },
+      { x: 76.4, y: 55.4, aksi: "info", label: "Department store 百貨店", kata: [["これを試着してもいいですか。", "Kore o shichaku shite mo ii desu ka.", "Boleh saya coba ini?"], ["もう少し大きいサイズはありますか。", "Mō sukoshi ōkii saizu wa arimasu ka.", "Ada ukuran yang sedikit lebih besar?"], ["カードで払えますか。", "Kādo de haraemasu ka.", "Bisa bayar pakai kartu?"]] },
+      { x: 71.6, y: 82.4, aksi: "info", label: "Pos polisi 交番", kata: [["財布を落としました。", "Saifu o otoshimashita.", "Dompet saya jatuh (hilang)."], ["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["まっすぐ行って、右に曲がってください。", "Massugu itte, migi ni magatte kudasai.", "Jalan lurus, lalu belok kanan."]] },
+    ],
+  },
+  shinjuku: {
+    bg: "sendagi/shinjuku", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shinjuku", spawn: [59, 89.6], spawnDari: { shibuya: [20, 97] }, induk: "kerajaan", warga: WARGA.desa,
+    titik: [
+      { x: 17.6, y: 95.6, aksi: "kelas", label: "Stasiun Shinjuku", tanya: "Mau naik kereta ke mana?", menu: [{ label: "🚦 Shibuya", ke: "shibuya" }] },
+      { x: 62, y: 88.6, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shinjuku") },
+      { x: 50, y: 60, aksi: "info", label: "Gerbang Kabukicho 歌舞伎町", kata: [["夜の新宿はにぎやかです。", "Yoru no Shinjuku wa nigiyaka desu.", "Shinjuku di malam hari ramai."], ["けっこうです。", "Kekkō desu.", "Tidak, terima kasih (menolak ajakan)."], ["終電は何時ですか。", "Shūden wa nan-ji desu ka.", "Kereta terakhir jam berapa?"]], catatan: "Kalau ada orang di jalan yang mengajak masuk ke bar (客引き), tolak dengan sopan dan jalan terus." },
+      { x: 50, y: 40.4, aksi: "info", label: "Bioskop naga 映画館", kata: [["大人二枚ください。", "Otona nimai kudasai.", "Minta dua tiket dewasa."], ["字幕がありますか。", "Jimaku ga arimasu ka.", "Ada teks terjemahannya?"], ["映画は何時に始まりますか。", "Eiga wa nan-ji ni hajimarimasu ka.", "Filmnya mulai jam berapa?"]] },
+      { x: 74, y: 34.6, aksi: "info", label: "Kucing raksasa 巨大な猫", kata: [["大きい猫が見えます。", "Ōkii neko ga miemasu.", "Terlihat kucing besar."], ["本物みたいですね。", "Honmono mitai desu ne.", "Seperti asli, ya."], ["一緒に写真を撮りましょう。", "Issho ni shashin o torimashō.", "Ayo foto bersama."]] },
+      { x: 17.6, y: 51, aksi: "info", label: "Gang kenangan 思い出横丁", kata: [["焼き鳥を三本ください。", "Yakitori o sanbon kudasai.", "Minta tiga tusuk yakitori."], ["お酒は飲めません。", "Osake wa nomemasen.", "Saya tidak bisa minum alkohol."], ["お茶をお願いします。", "Ocha o onegai shimasu.", "Minta teh."]], catatan: "Banyak kedai kecil di sini menyajikan alkohol dan daging babi. Tanya dulu: 豚肉が入っていますか。" },
+      { x: 80.6, y: 65.6, aksi: "route", route: "kaiwa", label: "Golden Gai · Kaiwa" },
+      { x: 61.4, y: 26.6, aksi: "route", route: "rangkuman", label: "Toko Buku · Rangkuman" },
+      { x: 89.4, y: 34.4, aksi: "info", label: "Toko elektronik 家電量販店", kata: [["このカメラはいくらですか。", "Kono kamera wa ikura desu ka.", "Kamera ini berapa harganya?"], ["もう少し安くなりますか。", "Mō sukoshi yasuku narimasu ka.", "Bisa lebih murah sedikit?"], ["保証書はついていますか。", "Hoshōsho wa tsuite imasu ka.", "Ada kartu garansinya?"]] },
+      { x: 9.4, y: 34.4, aksi: "info", label: "Menara kembar 都庁", kata: [["展望室は無料です。", "Tenbōshitsu wa muryō desu.", "Ruang pandangnya gratis."], ["エレベーターで四十五階まで上がります。", "Erebētā de yonjūgo-kai made agarimasu.", "Naik lift sampai lantai 45."], ["天気がいい日は富士山が見えます。", "Tenki ga ii hi wa Fuji-san ga miemasu.", "Kalau cuaca cerah, Gunung Fuji terlihat."]] },
+      { x: 42, y: 87.6, aksi: "info", label: "Pos polisi 交番", kata: [["道に迷いました。", "Michi ni mayoimashita.", "Saya tersesat."], ["東口はどちらですか。", "Higashi-guchi wa dochira desu ka.", "Pintu keluar timur di sebelah mana?"], ["地図を見せてください。", "Chizu o misete kudasai.", "Tolong perlihatkan petanya."]] },
+    ],
+  },
   tokyotower: {
     bg: "sendagi/tokyotower", varian: "jam", ratio: "1344/756", luas: 2100, jumlah: 9, nama: "Tokyo Tower · Taman Shiba", spawn: [24, 88], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
@@ -303,7 +336,7 @@ export const SCENES = {
   kedai: dalam("kedai", "Kedai Permainan", "juru-masak", { label: "Ruang Game", route: "game" }),
   kuil: dalam("kuil", "Kuil Hafalan", "pendeta", [{ label: "Hafalan", route: "hafalan" }, { label: "Misi harian", route: "misi" }, { label: "Kalender", route: "kalender" }]),
   sekolah: {   // kampus di Hakusan
-    bg: "sendagi/sekolah", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, nama: "Sekolah Shirose · Hakusan", spawn: [50, 64], spawnDari: { kerajaan: [31, 94], ueno: [31, 94], tokyotower: [31, 94], akihabara: [31, 94], asakusa: [31, 94], haneda: [31, 94], pelabuhan: [31, 94] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/sekolah", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, nama: "Sekolah Shirose · Hakusan", spawn: [50, 64], spawnDari: { kerajaan: [31, 94], ueno: [31, 94], tokyotower: [31, 94], akihabara: [31, 94], asakusa: [31, 94], haneda: [31, 94], shibuya: [31, 94], shinjuku: [31, 94], pelabuhan: [31, 94] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 25, y: 93.8, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("sekolah") },
       { x: 50, y: 54, aksi: "masuk", ke: "aula", label: "Sekolah Shirose", polos: 1 },   // papan "SHIROSE NIHONGO" sudah ada di gambar
@@ -484,7 +517,7 @@ function masukScene(id, dariId) {
   const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); }; im.src = bg; if (im.complete) gambar = true;
   setTimeout(() => { waktu = true; beres(); }, 1100); setTimeout(() => { gambar = waktu = siap = true; beres(); }, 15000);   // jaringan/HP sangat lambat: jangan mengurung pemain
 }
-const KANJI = { sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", halaman: "寮", kamar: "室", klinik: "医", kafe: "珈", ueno: "桜", tokyotower: "塔", akihabara: "電", asakusa: "雷", haneda: "空", sudou: "園", lapakbuku: "本", serbaada: "店", konbini: "店", kerajaan: "都", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺" };
+const KANJI = { sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", halaman: "寮", kamar: "室", klinik: "医", kafe: "珈", ueno: "桜", tokyotower: "塔", akihabara: "電", asakusa: "雷", haneda: "空", shibuya: "渋", shinjuku: "宿", sudou: "園", lapakbuku: "本", serbaada: "店", konbini: "店", kerajaan: "都", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺" };
 
 /* jarak untuk ketukan dekat pintu: persen y dibobot 1,5 karena peta lebih lebar daripada tinggi */
 const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;
