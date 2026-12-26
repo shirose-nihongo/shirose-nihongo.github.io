@@ -34,8 +34,8 @@ import { pasangRumah } from "./dunia-rumah.js?v=20261232a";   // tidur, masak, k
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261229d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261231a";
-import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261231b";
-import * as Suara from "./dunia-suara.js?v=20261231d";
+import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261232n";
+import * as Suara from "./dunia-suara.js?v=20261232n";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
