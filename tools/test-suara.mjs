@@ -11,8 +11,7 @@ const h = await pg.evaluate(async ([B, css]) => {
   const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
   const m = await import(B + "js/dunia.js"), S = await import(v("dunia-suara")), K = await import(v("dunia-kalimat")), N = await import(v("dunia-npc"));
   const perlu = new Set(), label = new Set(); let kalimat = 0;
-  const BELUM = ["akihabara", "asakusa"];   // belum direkam: hapus dari sini sesudah klipnya dibuat
-  for (const [n, sc] of Object.entries(m.SCENES)) for (const t of sc.titik) if (t.kata && !BELUM.includes(n)) { label.add(t.label); for (const [jp] of t.kata) { kalimat++; perlu.add(S.kunci(jp)); } }
+  for (const sc of Object.values(m.SCENES)) for (const t of sc.titik) if (t.kata) { label.add(t.label); for (const [jp] of t.kata) { kalimat++; perlu.add(S.kunci(jp)); } }
   for (const [id, , s] of K.UCAPAN) for (const x of s) perlu.add("u-" + id + (s === "cw" ? "-" + x : ""));
   const ctx = new OfflineAudioContext(1, 1, 32000), hilang = [], aneh = [];
   await Promise.all([...perlu].map(async id => { const r = await fetch(B + "assets/dunia/suara/" + id + ".mp3"); if (!r.ok) return hilang.push(id); const d = (await ctx.decodeAudioData(await r.arrayBuffer())).duration; if (d < .25 || d > 7) aneh.push(id + " " + d); }));
@@ -22,7 +21,7 @@ const h = await pg.evaluate(async ([B, css]) => {
   o.konbini = lihat(() => DN.pergi("konbini")); o.keluar = lihat(() => DN.pergi("kerajaan")); o.bus = lihat(() => DN.pergi("ueno")); DN.pergi("kafe"); DN.pergi("kerajaan"); o.bus2 = lihat(() => DN.pergi("ueno")); lihat(() => DN.pergi("halaman"));
   o.pulang = lihat(() => DN.pergi("kamar")); o.w = lihat(() => { DN.bicara(cewek); DN.ngobrol(cewek); }); o.c = lihat(() => { DN.bicara(cowok); DN.ngobrol(cowok); });
   const t = m.SCENES.konbini.titik.find(t => t.kata); o.info = lihat(() => DN.info(t)) === S.kunci(t.kata[0][0]); o.ulang = lihat(() => document.querySelector(".dn-spk").click()) === S.kunci(t.kata[0][0]);
-  o.cadangan = await new Promise(r => { window.speakJP = r; setTimeout(r, 5000); DN.info(m.SCENES.akihabara.titik.find(t => t.kata)); }) === m.SCENES.akihabara.titik.find(t => t.kata).kata[0][0];
+  o.cadangan = await new Promise(r => { window.speakJP = r; setTimeout(r, 5000); S.putar(S.kunci("まだ録音していません。")); }) === "まだ録音していません。";
   DN.tutupDlg(); DN.menu(); DN.suara(); o.mati = lihat(() => { DN.info(t); DN.bicara(cewek); }); o.salam = [5, 10, 11, 17, 18, 2].map(S.salam).join(); return o;
 }, [B, css]);
 ok(!h.hilang.length, `${h.perlu} klip ada (${h.kalimat} kalimat tempat) ${h.hilang.join(" ")}`);
