@@ -10,13 +10,14 @@ from rakit import bahan, kain
 from ruang import K, P, R, SUDUT, WARNA, apar, bendera, boneka, buku, cahaya, cangkang, karpet, meja_bulat, pigura, tas, tempat_sampah, tumpukan
 
 # urutan pintu di lobi, kiri ke kanan: (id kelas, papan nama, warna). Titik pintu di js/dunia.js (PINTU_AULA) memakai urutan & jarak ini.
-PINTU = (("kana", "かな", "sakura"), ("n5", "N5", "kuningcat"), ("n4", "N4", "hijautoko"), ("n3", "N3", "biru"), ("n2", "N2", "fuji"), ("n1", "N1", "tomat"), ("jft", "JFT", "jingga"), ("kaiwa", "会話", "langit"), ("mensetsu", "面接", "kayutua"))
+PINTU = (("kana", "かな", "sakura"), ("n5", "N5", "kuningcat"), ("n4", "N4", "hijautoko"), ("n3", "N3", "biru"), ("n2", "N2", "fuji"), ("n1", "N1", "tomat"), ("jft", "JFT", "jingga"), ("kaiwa", "会話", "birulangit"), ("mensetsu", "面接", "kayutua"))
 JARAK = 6.9
 
 
 def bahan_kelas():
     ruang.bahan_ruang()
     bahan("papanhijau", "#2f6650", .9, .05)
+    bahan("birulangit", "#a8d8f6", .6, .05)   # warna cat, tidak menggelap saat malam seperti "langit"
     bahan("kapur", "#fffdf4", .9, 0, nyala=.25)
 
 
@@ -138,7 +139,7 @@ def aula():
         for s in (-1, 1):
             d.kotak("kayumuda", x + s * 1.28, -.26, .15, 2.5, .16, 6.9), d.kotak("strip" if rakit.MALAM else "kacabening", x + s * 1.28, -.36, 3.2, 1.8, .06, 3.2), d.kotak("kayutua", x + s * 1.28, -.4, 4.7, 1.8, .06, .14)
             d.kotak("papan", x + s * 1.28, -.36, .7, 1.8, .06, 1.9), d.kotak("logam", x + s * .3, -.42, 2.7, .16, .12, .9)
-        d.kotak(m, x, -.45, 7.7, 4.6, .3, 1.7), d.tulis(nama, x, -.65, 8.55, 1.35, "hitam" if m in ("kuningcat", "sakura", "langit", "jingga") else "nasi")
+        d.kotak(m, x, -.45, 7.7, 4.6, .3, 1.7), d.tulis(nama, x, -.65, 8.55, 1.35, "hitam" if m in ("kuningcat", "sakura", "birulangit", "jingga") else "nasi")
     d.selesai()
     g = rakit.G(*P(0, 0), SUDUT, K, "lantai")   # lambang sekolah di lantai + keset
     for m, r_, z in (("biru", 6.4, 0), ("nasi", 5.8, .03), ("sakura", 4.6, .06), ("nasi", 2.7, .09)):
@@ -159,7 +160,7 @@ def aula():
     for a in (-5.4, 5.4):
         g.kotak("logam", a, .7, 0, .25, .25, 7), g.kotak("logam", a, .7, 0, .3, 1.8, .2)
     g.kotak("kayutua", 0, .7, 2.2, 11, .3, 4.9), g.kotak("anyam", 0, .5, 2.5, 10.4, .1, 3.6), g.kotak("hijautoko", 0, .5, 6, 11, .2, 1.1), g.tulis("お知らせ", 0, .36, 6.55, .9, "nasi")
-    for a, z, m in ((-4.2, 4.2, "nasi"), (-2.4, 4.4, "kuningcat"), (-.4, 4.1, "sakura"), (1.7, 4.4, "nasi"), (3.9, 4.1, "langit"), (-3.6, 2.7, "jingga"), (-1.4, 2.7, "nasi"), (.8, 2.7, "langit"), (3, 2.7, "nasi")):
+    for a, z, m in ((-4.2, 4.2, "nasi"), (-2.4, 4.4, "kuningcat"), (-.4, 4.1, "sakura"), (1.7, 4.4, "nasi"), (3.9, 4.1, "birulangit"), (-3.6, 2.7, "jingga"), (-1.4, 2.7, "nasi"), (.8, 2.7, "birulangit"), (3, 2.7, "nasi")):
         g.kotak(m, a, .42, z, 1.5, .05, 1.2), g.kotak("tomat", a, .38, z + 1.05, .16, .05, .16)
     g.selesai()
     g = R(-22, -20, 13, 2.6)   # rak sepatu (getabako)
@@ -226,11 +227,11 @@ def dasar(baris, m, kiri, kanan, salam, alas=True):
     bendera(d, -26, -12.6, 9.9), bendera(d, 12.6, 26, 9.9)
     d.selesai()
     alas and karpet(0, -5.4, 7.4, 17, {"hijautoko": "#1f7a68", "biru": "#2f67a8", "fuji": "#7c62c0", "tomat": "#b83a2c", "jingga": "#d9782a"}.get(m, "#b8315f"), "#f0d9a8")
-    apar(25.8, 8.6), tempat_sampah(4.8, 13.2, "langit")
+    apar(25.8, 8.6), tempat_sampah(4.8, 13.2, "birulangit")
     g = R(-4.9, 12.8, 2, 1.8)   # tumpukan buku pelajaran
     tumpukan(g, 0, .9, 0, 6)
     g.selesai()
-    podium(m), keset(salam, m if m not in ("kuningcat", "sakura", "langit") else "biru"), lampu()
+    podium(m), keset(salam, m if m not in ("kuningcat", "sakura", "birulangit") else "biru"), lampu()
 
 
 def baris_meja(m, kolom=(-17.6, -9, 9, 17.6), baris=(1, -7.2, -15.6), isi="buku", w=4.8):
@@ -275,7 +276,7 @@ def n3():
 
 
 def n2():
-    dasar((("〜に違いない", 1.7, "kuningcat"), ("彼は合格するに違いない。", 1.4, "kapur"), ("聴解・読解・文法", 1.2, "langit")), "fuji", ("敬語", "fuji"), ("新聞", "kayutua"), "ようこそ")
+    dasar((("〜に違いない", 1.7, "kuningcat"), ("彼は合格するに違いない。", 1.4, "kapur"), ("聴解・読解・文法", 1.2, "birulangit")), "fuji", ("敬語", "fuji"), ("新聞", "kayutua"), "ようこそ")
     baris_meja("fuji", (-16.8, -8.6, 8.6, 16.8), (.6, -8.2))
     for x in (-21, -14.8, 14.8, 21):   # perpustakaan kecil di belakang kelas
         rak(x, -20.6, 6)
@@ -299,13 +300,13 @@ def n1():
 
 
 def jft():
-    dasar((("JFT-Basic", 1.8, "kuningcat"), ("コンピューターで受けるテスト", 1.3, "kapur"), ("文字・会話・聴解・読解", 1.2, "langit")), "jingga", ("A2", "jingga"), ("CBT", "biru"), "ようこそ")
+    dasar((("JFT-Basic", 1.8, "kuningcat"), ("コンピューターで受けるテスト", 1.3, "kapur"), ("文字・会話・聴解・読解", 1.2, "birulangit")), "jingga", ("A2", "jingga"), ("CBT", "biru"), "ようこそ")
     for y in (.6, -7.8, -16.2):   # bilik komputer bersekat, seperti ruang tes sungguhan
         for x in (-19.6, -13.4, -7.2, 7.2, 13.4, 19.6):
             g = R(x, y, 5.8, 4.4)
             kursi(g, 0, 0, "jingga"), meja(g, 0, 2, 5.4, 2.4, "jingga", "komputer")
             for s in (-1, 1):
-                g.kotak("langit", s * 2.8, 3.2, 2.2, .16, 2.4, 2.6)
+                g.kotak("birulangit", s * 2.8, 3.2, 2.2, .16, 2.4, 2.6)
             g.tabung("karet", [(1.7, 2.7, 3.2), (1.7, 3.1, 3.9), (1.7, 3.5, 3.2)], .1), g.gumpal("tomat", 1.7, 2.7, 3.3, .24, 1, 0, 6), g.gumpal("tomat", 1.7, 3.5, 3.3, .24, 1, 0, 6)
             g.selesai()
     loker(-20, -21.6, "jingga"), loker(20, -21.6, "jingga")
@@ -317,7 +318,7 @@ def kaiwa():
     for x, y, i in ((-15, 2, (("kopi", -.7, .2), ("buku", .8, -.2))), (15, 2, (("buku", -.6, 0), ("kopi", 1, .3))), (-15, -10, (("kue", .5, 0), ("kopi", -.9, .3))), (15, -10, (("kopi", 0, .4), ("buku", .7, -.5)))):
         meja_bulat(x, y, isi=i)
     g = rakit.G(*P(0, 0), SUDUT, K, "lantai")   # karpet lingkaran obrolan
-    for m, r_, z in (("langit", 6.2, 0), ("nasi", 5.4, .03), ("langit", 4.6, .06)):
+    for m, r_, z in (("birulangit", 6.2, 0), ("nasi", 5.4, .03), ("birulangit", 4.6, .06)):
         g.tiang(m, 0, -5, z, r_, .06, n=44)
     g.tulis("会話", 0, -5, .16, 2.4, "biru", 0)
     g.selesai()
@@ -347,7 +348,7 @@ def mensetsu():
         g.kotak("karet", a, 5, 1.7, 2.4, 2.2, .4), g.kotak("karet", a, 6, 2.1, 2.4, .35, 3)
     g.kotak("kayutua", 0, 1.6, 0, 18, .3, 3.1), g.kotak("kayutua", 0, 2.6, 3.1, 18.4, 3.6, .3)
     for a, t in ((-5.4, "社長"), (0, "部長"), (5.4, "人事")):
-        g.kotak("nasi", a, .95, 3.4, 2.2, .2, .8), g.tulis(t, a, .82, 3.8, .62, "hitam", tebal=.01), g.kotak("nasi", a, 2.6, 3.4, 1.7, 1.3, .08), g.tiang("langit", a + 1.7, 2.6, 3.4, .28, .8, n=12)
+        g.kotak("nasi", a, .95, 3.4, 2.2, .2, .8), g.tulis(t, a, .82, 3.8, .62, "hitam", tebal=.01), g.kotak("nasi", a, 2.6, 3.4, 1.7, 1.3, .08), g.tiang("birulangit", a + 1.7, 2.6, 3.4, .28, .8, n=12)
     g.selesai()
     g = R(0, -8.4, 2.6, 2.4)   # kursi pelamar
     kursi(g, 0, 0, "biru")
@@ -369,7 +370,7 @@ def mensetsu():
 
 
 def kana():
-    dasar((("あ い う え お", 1.35, "kuningcat"), ("か き く け こ", 1.35, "kapur"), ("ア イ ウ エ オ", 1.35, "sakura")), "magenta", ("あ", "sakura"), ("ア", "langit"), "あいうえお")
+    dasar((("あ い う え お", 1.35, "kuningcat"), ("か き く け こ", 1.35, "kapur"), ("ア イ ウ エ オ", 1.35, "sakura")), "magenta", ("あ", "sakura"), ("ア", "birulangit"), "あいうえお")
     g = rakit.G(*P(0, 0), SUDUT, K, "lantai")   # tatami
     for x in (-15.6, 15.6):
         for i, y in enumerate((-15.4, -8.2, -1)):

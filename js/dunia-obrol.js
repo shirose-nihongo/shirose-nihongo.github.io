@@ -2,20 +2,20 @@
 
 /* ---------- Obrolan tentang kota ---------- */
 const OBROL = [
-  ["おはよう！ きょうも いい てんきですね。", "Selamat pagi! Hari ini cuaca bagus ya. — Di Kerajaan Shirose, pagi dimulai dari lonceng istana."],
-  ["おしろは とても おおきいですよ。", "Istananya besar sekali lho. — Raja membuka gerbang untuk siapa saja yang rajin belajar."],
-  ["むらの いちばは あさから にぎやかです。", "Pasar desa ramai dari pagi. — Kalau mau menawar, pakai bahasa Jepang sopan: 「まけてください」."],
+  ["おはよう！ きょうも いい てんきですね。", "Selamat pagi! Hari ini cuaca bagus ya. — Di Sendagi, pagi dimulai dari suara pintu toko yang dibuka."],
+  ["しろせハウスは とても おおきいですよ。", "Shirose House besar sekali lho. — Mahasiswa dari banyak negara tinggal di asrama itu."],
+  ["いちばは あさから にぎやかです。", "Pasar ramai dari pagi. — Kalau mau menawar, pakai bahasa Jepang sopan: 「まけてください」."],
   ["おんせんに はいると げんきに なります。", "Berendam di onsen bikin segar. — Bu Sri di onsen selalu menanyakan satu kata sebelum kamu masuk."],
   ["おてらの さくらは はるが いちばん きれいです。", "Sakura di kuil paling cantik saat musim semi. — Pendeta kuil hafal ribuan kanji sambil menyapu."],
-  ["みなとから ふねで SSWの しまへ いけます。", "Dari pelabuhan kamu bisa naik kapal ke pulau SSW. — Tiap pulau punya bidang kerja berbeda: restoran, kaigo, konstruksi…"],
-  ["ラーメンは むらの おみせが いちばん おいしいです。", "Ramen di kedai desa paling enak. — Kuahnya direbus 18 jam, katanya."],
+  ["バスと ふねで SSWの しまへ いけます。", "Naik bus ke pelabuhan, lalu naik kapal ke pulau SSW. — Tiap pulau punya bidang kerja berbeda: restoran, kaigo, konstruksi…"],
+  ["ラーメンは いちばの おみせが いちばん おいしいです。", "Ramen di kedai pasar paling enak. — Kuahnya direbus 18 jam, katanya."],
   ["アリーナの ボスは とても つよいですよ。", "Bos di arena kuat sekali. — Jawab soal dengan benar supaya serangannya kena."],
   ["がっこうで まいにち にほんごを べんきょうします。", "Aku belajar bahasa Jepang tiap hari di akademi. — Konsisten 15 menit lebih baik daripada 3 jam sekali."],
-  ["JLPTの しけんは ななつきと じゅうにがつです。", "Ujian JLPT ada bulan Juli dan Desember. — Mulai dari N5, naik pelan-pelan."],
+  ["JLPTの しけんは しちがつと じゅうにがつです。", "Ujian JLPT ada bulan Juli dan Desember. — Mulai dari N5, naik pelan-pelan."],
   ["きょうの ばんごはんは なににしますか。", "Makan malam hari ini mau apa? — Coba bilang: 「わたしは ごはんが すきです」."],
   ["この まちの ひとは みんな しんせつです。", "Orang-orang di kota ini ramah semua. — Sapa mereka dulu, biasanya mereka bercerita."],
   ["あしたは おまつりが あります。いっしょに いきませんか。", "Besok ada festival. Mau pergi bersama? — Ajakan sopan: 「〜ませんか」."],
-  ["かわの はしを わたると おおきな とりいが あります。", "Menyeberangi jembatan sungai ada gerbang torii besar. — Di baliknya ada arena bos."],
+  ["いちばの おくに おおきな おにの もんが あります。", "Di ujung pasar ada gerbang Oni yang besar. — Di baliknya ada arena bos."],
   ["ありがとうございます。また はなしましょう。", "Terima kasih. Ayo ngobrol lagi nanti. — 「また あした」 artinya sampai jumpa besok."],
 ];
 export const obrol = (id, n) => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 997; return OBROL[(h + n) % OBROL.length]; };

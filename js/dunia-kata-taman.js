@@ -105,6 +105,7 @@ const BENDA = {
 };
 
 const KE = {
+  tokyotower: { "東京タワー": "Tokyo Tower 東京タワー", "増上寺": "Kuil Zojoji 増上寺", "喫茶店": "Kafe 喫茶店", "お土産屋": "Toko oleh-oleh お土産", "クレープ": "Kios krep クレープ", "鯉のぼり": "Koinobori こいのぼり", "バス停": "Halte bus" },
   ueno: { "弁天堂": "Balai Benten 弁天堂", "貸しボート": "Sewa perahu 貸ボート", "蓮": "Teratai 蓮", "銅像": "Patung samurai 銅像", "バス停": "Halte bus" },
   sudou: { "弁財天": "Kuil Benten 弁財天", "階段": "Tangga 階段", "滝": "Atas air terjun 滝", "お堂": "Gubuk kuil お堂", "坂": "Tanjakan 坂道", "池": "Tepi kolam 池" },
 };
@@ -116,7 +117,7 @@ const ROM = { し: "shi", じ: "ji", ち: "chi", ぢ: "ji", つ: "tsu", づ: "zu
 ["あいうえお", "kかきくけこ", "gがぎぐげご", "sさしすせそ", "zざじずぜぞ", "tたちつてと", "dだぢづでど", "nなにぬねの", "hはひふへほ", "bばびぶべぼ", "pぱぴぷぺぽ", "mまみむめも", "rらりるれろ"]
   .forEach(b => { const k = /[a-z]/.test(b[0]) ? b[0] : ""; [...b.slice(k.length)].forEach((h, i) => { ROM[h] ??= k + "aiueo"[i]; }); });
 const KECIL = { ゃ: "ya", ゅ: "yu", ょ: "yo", ぁ: "a", ぃ: "i", ぅ: "u", ぇ: "e", ぉ: "o" };
-function romaji(jp) {
+export function romaji(jp) {
   let r = "", dobel = false;
   for (const c0 of bacaan(jp)) {
     const c = c0 >= "ァ" && c0 <= "ヶ" ? String.fromCharCode(c0.charCodeAt(0) - 96) : c0;
