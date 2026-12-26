@@ -1053,6 +1053,10 @@ export function renderCharacter(equipped = {}, skinKey = "light", opts = {}) {
     if (wp) { base = wp.base; pakaianOverlay = wp.pakaianOverlay; handheldSvg = `<g data-slot="item_tangan">${wp.handheld}</g>`; }
     else handheldSvg = `<g data-slot="item_tangan">${hItem.svg()}</g>`;
   }
+  else if (opts.selfie && OUTFITS[eq.pakaian]?.g === "f" && pakaianOverlay) {
+    const g = lepasLenganGaun(pakaianOverlay, (SKIN_TONES[skinKey] || SKIN_TONES.light).skin); pakaianOverlay = g.svg; base = stripArms(base);
+    handheldSvg = `<g data-slot="item_tangan">${restArms({ skin: (SKIN_TONES[skinKey] || SKIN_TONES.light).skin, lengan: g.lengan })}</g>`;
+  }
   else if (!(eq.pakaian && OUTFITS[eq.pakaian]?.g === "f")) {   // tanpa senjata: lengan ramping (gaun cewek punya lengan sendiri) (gaya sama seperti saat memegang senjata)
     base = stripArms(base); pakaianOverlay = stripArms(pakaianOverlay);
     handheldSvg = `<g data-slot="item_tangan">${restArms({ pakaianOverlay, skin: (SKIN_TONES[skinKey] || SKIN_TONES.light).skin })}</g>`;
@@ -1127,7 +1131,7 @@ export function itemCardSvg(kategori, itemId) {
 
 /* ====== Koleksi tambahan (js/character-more.js) ====== */
 import { extend } from "./character-more.js?v=20261116m";
-import { extendWeaponAnim, applyWeaponPose, restArms, stripArms } from "./weapon-anim.js?v=20261118z6";
+import { extendWeaponAnim, applyWeaponPose, restArms, stripArms, lepasLenganGaun } from "./weapon-anim.js?v=20261233c";
 import { extendShirose } from "./shirose-set.js?v=20261116m";
 import { extend2 } from "./character-more2.js?v=20261116m";
 import { extendSet, SET } from "./character-set.js?v=20261119r";

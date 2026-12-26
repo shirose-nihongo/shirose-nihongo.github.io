@@ -233,6 +233,36 @@ export async function buat3D(svgTeks, nAura = 0, bentuk = {}) {
   return grup;
 }
 
+/* pose selfie: lengan asli (lempeng pipih, penyok kalau ditekuk) diganti lengan bulat bersendi. Sisi `pegang` (+1/-1 = sumbu x)
+ * menyodor ke kamera sampai keluar bingkai seperti memegang HP, sisi lain mengangkat peace ✌️. Warna lengan diambil dari baju yang dipakai.
+ * shortcut: barang di tangan dan tato lengan tidak ikut di foto, tambahkan kalau siswa memintanya. */
+export function poseSelfie(grup, pegang, kulit) {
+  const asli = grup.children.filter(m => m.name === "tangan"); if (!asli.length) return;
+  asli.forEach(m => { m.visible = false; });
+  const { position: p, uv } = asli[0].geometry.attributes, V = (x, y, z) => new THREE.Vector3(x, y, z), daging = new THREE.MeshStandardMaterial({ color: kulit, roughness: .8 });
+  const tambah = (geo, mat, pos, rot = 0, skala) => { const m = new THREE.Mesh(geo, mat); if (pos) m.position.copy(pos); m.rotation.z = rot; if (skala) m.scale.set(...skala); m.castShadow = m.receiveShadow = true; grup.add(m); };
+  for (const s of [1, -1]) {
+    const kiri = []; for (let i = 0; i < p.count; i++) if (p.getX(i) * s > 0) kiri.push(i);
+    if (!kiri.length) continue;
+    const xs = kiri.map(i => p.getX(i)), tengah = (Math.min(...xs) + Math.max(...xs)) / 2, geser = tengah - s * 50;   // ikut lebar badan siswa
+    const titik = (s === pegang ? [[36, 199, 0], [66, 182, 20], [120, 150, 80], [185, 112, 140], [255, 72, 200]] : [[36, 199, 0], [58, 186, 6], [88, 172, 30], [101, 196, 56], [103, 240, 80]]).map(([x, y, z], i) => V(x * s + (i < 2 || geser * s > 0 ? geser : 0), y, z));   // bahu sempit: telapak tetap di luar pipi
+    const kurva = new THREE.CatmullRomCurve3(titik, false, "centripetal"), N = 48, R = 20, geo = new THREE.TubeGeometry(kurva, N, 1, R), q = geo.attributes.position, w = geo.attributes.uv, v = V(0, 0, 0);
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, c = kurva.getPointAt(u), jari = s === pegang ? 15 + 19 * u * u : 15 - 4.5 * u, y = 204 - u * 84;   // yang menyodor membesar: dekat ke kamera
+      const n = kiri.reduce((m, k) => { const j = Math.abs(p.getY(k) - y) * 2 + Math.abs(p.getX(k) - tengah); return j < m[0] ? [j, k] : m; }, [1e9, 0])[1];
+      for (let j = 0; j <= R; j++) { const k = i * (R + 1) + j; v.fromBufferAttribute(q, k).sub(c).multiplyScalar(jari).add(c); q.setXYZ(k, v.x, v.y, v.z); w.setXY(k, uv.getX(n), uv.getY(n)); }
+    }
+    tambah(geo, asli[0].material);
+    tambah(new THREE.SphereGeometry(15, 20, 14), asli[0].material, titik[0]); const bahu = grup.children.at(-1).geometry.attributes.uv; for (let k = 0; k < bahu.count; k++) bahu.setXY(k, w.getX(0), w.getY(0));
+    if (s === pegang) continue;
+    const h = titik.at(-1);   // telapak menghadap kamera: telunjuk & jari tengah tegak, sisanya terlipat ditahan jempol
+    tambah(new THREE.SphereGeometry(13, 24, 18), daging, h.clone().add(V(0, 9, 0)), 0, [1, 1.08, .72]);
+    for (const [dx, r] of [[-6.5, .24], [5.5, -.2]]) tambah(new THREE.CapsuleGeometry(4.5, 23, 6, 14), daging, h.clone().add(V(dx - Math.sin(r) * 15, 32, 1)), r);
+    for (const dx of [2.5, 9]) tambah(new THREE.SphereGeometry(4.8, 14, 10), daging, h.clone().add(V(dx * s, 13, 9)));
+    tambah(new THREE.CapsuleGeometry(4.2, 9, 6, 12), daging, h.clone().add(V(-4 * s, 9, 11)), s * -.9);
+  }
+}
+
 /** putar karakter; aura selalu menghadap kamera di belakang badan */
 export function putar(grup, sudut) {
   grup.rotation.y = sudut;
