@@ -1,5 +1,5 @@
 /* DUNIA — suara karakter (rekaman di assets/dunia/suara/<id>.mp3, daftar teksnya di dunia-kalimat.js). Klip diunduh saat dibutuhkan saja; musik otomatis mengecil selama suara diputar (musik.js). */
-import { NPC, lawanNpc } from "./dunia-npc.js?v=20261225d";
+import { NPC, lawanNpc } from "./dunia-npc.js?v=20261229d";
 const K = "shirose-dunia-suara", CEWEK = new Set(["penjahit", "penjaga-buku", "penata-rias", "pendeta"]);
 export const kunci = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
 export const aktif = () => localStorage.getItem(K) !== "0";
