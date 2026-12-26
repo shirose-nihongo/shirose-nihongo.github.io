@@ -1,4 +1,4 @@
-"""SFX & suasana Shirose. Pakai: python3 sfx.py <belajar|dunia|tambahan|suasana>"""
+"""SFX & suasana Shirose. Pakai: python3 sfx.py <belajar|dunia|tambahan|suasana|tempat|suasana-tempat>"""
 import sys
 from mesin import *
 
@@ -115,5 +115,103 @@ def sfx3():
     save("tambahan-SEMUA-berurutan", np.vstack(semua))
 
 
+def gumam(n, banyak, keras=1.0):
+    """Obrolan orang banyak dari kejauhan: suku kata tiruan (gergaji lewat dua pita vokal), tidak ada kata yang terbaca."""
+    m = np.zeros((n, 2)); D = n / SR
+    vok = [(700, 1200), (350, 2100), (450, 900), (500, 1700), (380, 1000)]
+    for _ in range(banyak):
+        at, f0, p, g = rng.uniform(0, D), rng.choice([rng.uniform(100, 150), rng.uniform(180, 250)]), rng.uniform(-.9, .9), rng.uniform(.3, 1)
+        for _ in range(rng.integers(4, 12)):
+            k = int(rng.uniform(.09, .2) * SR); f = f0 * rng.uniform(.9, 1.15); a, b = vok[rng.integers(5)]
+            x = 2 * ((np.arange(k) * f / SR) % 1) - 1
+            w = (pita(x, a * .85, a * 1.15) + .5 * pita(x, b * .9, b * 1.1)) * np.hanning(k)
+            taruh(m, w, at, g, p); at += k / SR + rng.uniform(0, .05)
+    m = sosfilt(butter(2, [180, 1900], "bp", fs=SR, output="sos"), m, axis=0); m = m * .5 + reverb(m, 1.6)
+    return m / np.abs(m).max() * keras
+
+
+def suasana2():
+    """Suasana tempat baru, 30 detik, bisa diulang."""
+    D = 30; n = (D + 2) * SR
+    acak = lambda: (rng.uniform(0, D), rng.uniform(-.8, .8))
+    def tempel(m, w, at, g): i = int(at * SR); k = min(len(w), n - i); m[i:i + k] += w[:k] * g
+    # bandara: ruang besar, roda koper, pesawat jauh
+    m = gumam(n, 40, .5) + angin(n, 70, 260, .3) * .25
+    for _ in range(4):
+        at, p = acak(); k = int(3 * SR); r = pita(rng.normal(0, 1, (k, 1)), 300, 1500)[:, 0]; t = np.arange(k) / SR
+        taruh(m, r / np.abs(r).max() * (.5 + .5 * (np.sin(2 * np.pi * 9 * t) > .6)) * np.hanning(k), at, .1, p)
+    k = 12 * SR; j = pita(rng.normal(0, 1, (k, 2)), 60, 500); m[10 * SR:10 * SR + k] += j / np.abs(j).max() * np.hanning(k)[:, None] * .35
+    simpan("suasana-8-bandara", m, .28)
+    # kota: lalu lintas dan orang lewat
+    m = angin(n, 60, 380, .7, 7) * .5 + gumam(n, 18, .25)
+    for _ in range(7):
+        at = rng.uniform(0, D - 5); k = int(rng.uniform(3, 5) * SR); w = pita(rng.normal(0, 1, (k, 1)), 150, 1100)[:, 0]; w = w / np.abs(w).max() * np.hanning(k); g = np.linspace(0, 1, k)[:, None]; i = int(at * SR)
+        m[i:i + k] += w[:, None] * (np.hstack([1 - g, g]) if rng.random() < .5 else np.hstack([g, 1 - g])) * .3
+    simpan("suasana-9-kota", m, .26)
+    # asakusa: ramai, bakiak kayu, lonceng angin, genta kuil jauh
+    m = gumam(n, 70, .5) + angin(n, 200, 800) * .06
+    for _ in range(9):
+        at, p = acak(); w = nada(WOOD, [(i * .34, 57 + i % 2 * 3, .05, 70) for i in range(6)], 2.4) * np.array([1 - max(0, p), 1 + min(0, p)]); tempel(m, w, at, .1)
+    for _ in range(6): tempel(m, nada(MUSICBOX, [(0, int(rng.choice((98, 100, 103))), 1, 60)], 1.8), rng.uniform(0, D), .06)
+    tempel(m, reverb(nada(14, [(0, 43, 5, 90)], 7)), 14, .5)
+    simpan("suasana-10-asakusa", m, .5)
+    # akihabara: jalan ramai dan mesin arcade dari dalam toko
+    m = gumam(n, 60, .5) + angin(n, 60, 380, .6, 7) * .3; e = np.zeros((n, 2))
+    for _ in range(13):
+        at, p = acak(); f = rng.choice([523, 659, 784, 1047])
+        for i in range(rng.integers(3, 8)): kk = int(.07 * SR); taruh(e, np.sign(np.sin(2 * np.pi * f * rng.choice([1, 1.25, 1.5, 2]) * np.arange(kk) / SR)) * np.hanning(kk), at + i * .09, .05, p)
+    m += sosfilt(butter(2, 2200, "lp", fs=SR, output="sos"), e, axis=0) + reverb(e) * .5
+    simpan("suasana-11-akihabara", m, .28)
+    # ramai: pasar, kedai ramen, kafe (obrolan dan piring)
+    m = gumam(n, 45, .5)
+    for _ in range(16): at, p = acak(); taruh(m, nada_env(rng.uniform(2600, 4800), .14, .001), at, rng.uniform(.02, .07), p)
+    for _ in range(5): at, p = acak(); tempel(m, letup(1.8, 2500, 8000, 1.5), at, .05)
+    simpan("suasana-12-ramai", m, .24)
+    # air: onsen
+    m = pita(rng.normal(0, 1, (n, 2)), 500, 3500); m = m / np.abs(m).max() * .22
+    for _ in range(330): f = rng.uniform(350, 1100); k = rng.uniform(.03, .08); taruh(m, nada_env(np.linspace(f, f * 1.6, int(k * SR)), k, .003), rng.uniform(0, D + 1), rng.uniform(.05, .22), rng.uniform(-.7, .7))
+    simpan("suasana-13-air", m + reverb(m) * .3, .24)
+
+    # shibuya & shinjuku: lautan orang, mobil, sinyal penyeberangan "piyo" dari jauh
+    m = gumam(n, 80, .5) + angin(n, 60, 380, .7, 7) * .4
+    for at in (5, 6.1, 7.2, 8.3, 9.4, 20, 21.1, 22.2, 23.3):
+        for j in range(2): kk = int(.11 * SR); taruh(m, nada_env(np.linspace(2100, 1500, kk), kk / SR), at + j * .16, .045, -.5 if at < 15 else .5)
+    simpan("suasana-14-shibuya", m, .32)
+
+
+def sfx4():
+    """SFX tempat baru di Dunia."""
+    N = nada; L = letup; SQUARE = 80
+    def mesin_(secs, f0, f1):   # dengung mesin
+        n = int(secs * SR); f = np.linspace(f0, f1, n); p = np.cumsum(f) / SR; x = 2 * (p % 1) - 1 + .6 * rng.normal(0, 1, n)
+        x = pita(x, 60, 420) * np.minimum(1, np.arange(n) / SR / .3) * np.minimum(1, (n - np.arange(n)) / SR / .4); return np.repeat((x / np.abs(x).max())[:, None], 2, axis=1)
+    def lewat(secs, lo, hi, geser=.55):   # benda besar lewat dari kiri ke kanan
+        n = int(secs * SR); w = desir(secs, hi, lo, geser); g = np.linspace(0, 1, n)[:, None]; return w * np.hstack([1 - g * .8, .2 + g * .8])
+    roda = L(2.2, 350, 1700, .2) * (.35 + .65 * (np.sin(2 * np.pi * 11 * np.arange(int(2.2 * SR)) / SR) > .5))[:, None] * np.hanning(int(2.2 * SR))[:, None]
+    G = {
+        "bus": jadi([(mesin_(1.7, 62, 34), .8, 0), (geseran(1900, 1500, .35), .05, 1.1), (L(.75, 1800, 9000, 3), .4, 1.5), (N(11, [(2.1, 84, .3, 84), (2.3, 79, .8, 84)], 3.4), .55, 0)], 3.4, .15, .55),
+        "bandara": jadi([(N(11, [(i * .42, p, 1.6, 88) for i, p in enumerate((67, 72, 76, 79))], 4), 1, 0), (N(MUSICBOX, [(i * .42, p + 12, 1, 46) for i, p in enumerate((67, 72, 76, 79))], 4), .25, 0)], 4, .7, .5),
+        "pesawat": jadi([(lewat(4.2, 120, 2600), 1, 0), (lewat(4.2, 60, 500), .8, .2)], 4.5, .35, .5),
+        "monorel": jadi([(mesin_(2, 90, 240), .5, 0), (lewat(2, 500, 1800), .35, 0), (N(MARIMBA, [(1.7 + i * .16, p, .2, 88) for i, p in enumerate((79, 76, 72, 76))], 3), .8, 0)], 3.1, .3, .5),
+        "taksi": jadi([(L(.12, 90, 900, 6), 1, 0), (N(TAIKO, [(0, 52, .2, 70)], .5), .4, 0), (N(SQUARE, [(.5, 65, .1, 70), (.5, 69, .1, 70), (.72, 65, .16, 70), (.72, 69, .16, 70)], 1.2), .3, 0)], 1.4, .2, .45),
+        "koper": jadi([(roda, 1, 0), (L(.05, 300, 2500), .7, 2.1)], 2.5, .15, .4),
+        "bel-sekolah": jadi([(N(14, [(i * .62, p, 1.4, 84) for i, p in enumerate((69, 65, 67, 60))] + [(2.9 + i * .62, p, 1.6, 84) for i, p in enumerate((60, 67, 69, 65))], 7.4), 1, 0)], 7.4, .5, .45),
+        "omikuji": jadi([(N(WOOD, [(i * .09 + rng.uniform(-.015, .015), int(rng.integers(66, 78)), .04, int(rng.integers(60, 100))) for i in range(11)], 1.4), .8, 0), (N(WOOD, [(1.35, 82, .06, 110)], 1.8), 1, 0), (N(KOTO, [(1.6, 74, 1, 84), (1.7, 81, 1, 84)], 3), .7, 0)], 3, .3, .5),
+        "becak": jadi([(N(9, [(i * .07, 96 + i % 2 * 3, .1, 90) for i in range(6)] + [(.7 + i * .07, 96 + i % 2 * 3, .1, 90) for i in range(6)], 1.8), 1, 0)], 1.9, .25, .4),
+        "menara": jadi([(desir(2, 400, 2200, .7), .3, 0), (N(46, [(i * .11, p, 1.4, 70 + i * 3) for i, p in enumerate((55, 59, 62, 67, 71, 74, 79, 83, 86, 91))], 3), 1, 0), (N(MUSICBOX, [(1.15, 98, 1, 70)], 3), .35, 0)], 3, .5, .5),
+        "angin": jadi([(desir(1.8, 300, 1100, .4), 1, 0), (desir(1.4, 900, 400, .5), .5, .5)], 2.2, .25, .4),
+        "arkade": jadi([(N(SQUARE, [(i * .07, p, .06, 80) for i, p in enumerate((72, 76, 79, 84, 79, 84, 88))] + [(.55, 91, .3, 84)], 1.2), 1, 0)], 1.3, .2, .35),
+        "kaleng": jadi([(N(MARIMBA, [(0, 84, .08, 80)], .3), .5, 0), (L(.05, 300, 2500), .6, .45), (L(.14, 120, 1500, 5), 1, .7), (N(9, [(.72, 79, .1, 60)], .9), .25, 0)], 1.2, .12, .5),
+        "cipratan": jadi([(L(.5, 700, 5000, 5), .6, 0)] + [(geseran(f, f * 1.8, .07), .5, a) for f, a in ((420, .12), (620, .25), (510, .42), (760, .6))], 1.1, .3, .4),
+        "lampu": jadi([(geseran(2100, 1500, .13), 1, i * .62 + d) for i in range(3) for d in (0, .18)], 1.9, .25, .3),
+        "kereta": jadi([(N(MARIMBA, [(i * .17, p, .3, 88) for i, p in enumerate((72, 76, 79, 84, 83, 79, 81, 84))], 2), .8, 0), (L(.5, 1800, 8000, 3), .3, 1.6), (N(WOOD, [(1.95, 50, .1, 100)], .4), .7, 0), (mesin_(2.4, 60, 170), .5, 2)]
+            + [(L(.09, 150, 1400, 6), .45, 2.7 + d) for d in (0, .14, .7, .84, 1.25, 1.39)], 4.6, .3, .5),
+    }
+    jeda = np.zeros((int(.8 * SR), 2)); semua = []; at = 0
+    for i, (k, w) in enumerate(G.items(), 1):
+        save(f"tempat-{i:02d}-{k}", w); print(f"{int(at // 60)}:{int(at % 60):02d} {i}. {k}"); semua += [w, jeda]; at += (len(w) + len(jeda)) / SR
+    save("tempat-SEMUA-berurutan", np.vstack(semua))
+
+
 if __name__ == "__main__":
-    {"belajar": sfx, "dunia": sfx2, "tambahan": sfx3, "suasana": suasana}[sys.argv[1]]()
+    {"belajar": sfx, "dunia": sfx2, "tambahan": sfx3, "suasana": suasana, "tempat": sfx4, "suasana-tempat": suasana2}[sys.argv[1]]()

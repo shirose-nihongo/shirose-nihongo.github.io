@@ -377,5 +377,214 @@ def jelajah():
     return s.mix(-20)
 
 
+# ---------- tempat baru di Dunia ----------
+EP, GLOCK, VIBES, PIZZ, HARP, RECORDER, WHISTLE, SQUARE = 4, 9, 11, 45, 46, 74, 78, 80
+
+
+def susun(bpm, A, B, a, b, **k):
+    """Rangka A A B A 32 birama. -> (lagu, akor, melodi A di bagian 1/2/4, melodi B)"""
+    a, b = mel(a), mel(b); cek("a", a, chords(A)); cek("b", b, chords(B))
+    return Song(bpm, 32, **k), chords(" ".join([A, A, B, A])), [shift(a, x) for x in (0, 32, 96)], shift(b, 64)
+
+
+def genjreng(ch, pola, lo=55, d=.4):
+    """Akor dibunyikan menurut pola [(ketukan, kekuatan)]; akor setengah birama hanya memakai separuh pola."""
+    return [(t + k, n, d, v) for t, dur, r, iv in ch for k, v in pola if k < dur for n in voicing(r, iv, lo)]
+
+
+def petikan(ch, lo=55, naik=(0, 1, 2, 3, 2, 1, 2, 1), v=64):
+    out = []
+    for t, d, r, iv in ch:
+        p = voicing(r, iv, lo); p = p + [p[0] + 12, p[1] + 12]
+        out += [(t + i * .5, p[k], .9, v - i % 2 * 8) for i, k in enumerate(naik) if i * .5 < d]
+    return out
+
+
+def bas(ch, pola, lo=31):
+    """pola [(ketukan, selisih nada, panjang, kekuatan)]"""
+    return [(t + k, bass_akar(r, lo) + o, l, v) for t, d, r, iv in ch for k, o, l, v in pola if k < d]
+
+
+def alas(ch, lo=57): return [(t, n, d) for t, d, r, iv in ch for n in voicing(r, iv[:3], lo)]
+
+
+def haneda():
+    """Gerbang Keberangkatan — 106 BPM, F mayor: piano elektrik, vibrafon, senar; lapang seperti langit di atas landasan."""
+    s, ch, a, b = susun(106, "Fmaj7 C Dm7 Bbmaj7 Fmaj7 C Bbmaj7 C", "Bbmaj7 C Am7 Dm7 Bbmaj7 C F F",
+        "A5:1.5 C6:.5 F5:1 A5:1 | G5:1.5 C6:.5 E5:2 | F5:1 A5:1 D6:1 C6:1 | D6:2 A5:1 r:1 | A5:1.5 C6:.5 F6:1 E6:1 | G5:1 E6:1 D6:1 C6:1 | D6:1.5 C6:.5 Bb5:1 D6:1 | C6:3 r:1",
+        "D6:1 F6:2 D6:1 | E6:1.5 D6:.5 C6:1 G5:1 | C6:1 E6:2 C6:1 | D6:3 A5:1 | D6:.5 C6:.5 Bb5:1 D6:1 F6:1 | E6:1 G6:1 E6:1 C6:1 | A5:1 C6:1 F6:2 | F6:2 r:2", human=.007)
+    s.add(0, ulang(32, [(0, 36, 80), (2.5, 36, 66), (1, 37, 58), (3, 37, 62)] + [(k * .5, 42, 44 if k % 2 == 0 else 32) for k in range(8)], 4), -25, drum=True, rev=.12, accent=0)
+    s.add(UPRIGHT, bas(ch, [(0, 0, 1.3, 86), (1.5, 0, .4, 66), (2.5, 7, 1.2, 76)]), -19, rev=.04, lp=1300)
+    s.add(EP, genjreng(ch, [(0, 66), (1.5, 54), (2.5, 60)], 57, .9), -21, pan=.2, rev=.35, lp=4500)
+    s.add(VIBES, a[0] + a[1] + a[2], -17, vel=78, pan=-.1, rev=.45, legato=1.3)
+    s.add(FLUTE, b + a[2], -18, vel=80, rev=.45)
+    s.add(HARP, petikan(ch, 60, v=58), -25, pan=-.35, rev=.4)
+    s.add(STRINGS, alas(ch), -25, vel=62, rev=.55, lp=3500, legato=1.02)
+    return s.mix(-18.5)
+
+
+def asakusa():
+    """Lampion Merah — 116 BPM, E minor: shamisen, suling festival, taiko dan kane; ramai seperti jalan Nakamise."""
+    s, ch, a, b = susun(116, "Em D Em G C D Em Em", "G D Em C G D Em Em",
+        "E5:.5 G5:.5 A5:.5 B5:.5 A5:.5 G5:.5 E5:1 | F#5:.5 A5:.5 D6:1 A5:.5 F#5:.5 D5:1 | E5:.5 G5:.5 B5:1 D6:.5 B5:.5 G5:1 | B5:1.5 A5:.5 G5:1 D5:1 | E5:.5 G5:.5 C6:1 B5:.5 G5:.5 E5:1 | F#5:.5 A5:.5 D6:1 E6:.5 D6:.5 A5:1 | B5:1 G5:.5 A5:.5 B5:1 G5:1 | E5:2 r:2",
+        "D6:1.5 B5:.5 G5:1 B5:1 | A5:1 D6:1 F#6:1 D6:1 | E6:1.5 D6:.5 B5:1 G5:1 | G5:1 C6:1 E6:2 | D6:1 B5:.5 D6:.5 G6:1 D6:1 | F#6:1 D6:.5 E6:.5 D6:1 A5:1 | B5:1 D6:.5 B5:.5 G5:1 A5:1 | E5:2 r:2", swing=.05, human=.006)
+    s.add(TAIKO, ulang(32, [(0, 45, 96), (1, 52, 58), (1.5, 52, 66), (2, 45, 84), (3, 50, 70), (3.5, 52, 60)]), -20, rev=.3)
+    s.add(0, ulang(32, [(0, 81, 60), (1, 80, 52), (1.5, 80, 44), (2, 81, 56), (3, 80, 52), (3.5, 80, 46)]), -30, pan=.35, drum=True, rev=.25, accent=0)
+    s.add(UPRIGHT, bas(ch, [(0, 0, .8, 88), (2, 7, .8, 78), (3.5, 0, .4, 66)]), -20, rev=.05, lp=1300)
+    s.add(KOTO, genjreng(ch, [(.5, 60), (1.5, 56), (2.5, 60), (3.5, 56)], 59), -24, pan=.3, rev=.3)
+    s.add(SHAMI, a[0] + a[1] + a[2], -16, vel=98, pan=-.12, rev=.22, legato=1.1, hp=200)
+    s.add(FLUTE, a[1] + b, -17.5, vel=88, rev=.4)
+    s.add(SHAMI, shift(b, 0, -12), -21, vel=88, pan=-.2, rev=.25, hp=150)
+    return s.mix(-18.5)
+
+
+def asakusa_malam():
+    """Lampion Sesudah Hujan — 74 BPM, E minor: koto jarang dan shakuhachi; kuil sepi setelah toko tutup."""
+    s, ch, a, b = susun(74, "Em7 Cmaj7 D Bm7 Em7 Cmaj7 D Em", "G D Cmaj7 Em7 Am7 Bm7 Em Em",
+        "B4:1 E5:2 G5:1 | E5:1.5 D5:.5 B4:2 | A4:1 D5:1 F#5:1.5 A5:.5 | F#5:2 D5:1 r:1 | B4:1 E5:1 G5:1 B5:1 | G5:1.5 E5:.5 C5:2 | D5:1 F#5:1 A5:1 F#5:1 | E5:3 r:1",
+        "B5:2 G5:1 D5:1 | A5:1.5 F#5:.5 D5:2 | E5:1 G5:1 B5:2 | G5:3 r:1 | C6:1.5 A5:.5 E5:2 | D5:1 F#5:1 A5:1 F#5:1 | E5:4 | r:4", human=.014)
+    s.add(HARP, petikan(ch, 52, v=56), -22, pan=.25, rev=.5, lp=3500)
+    s.add(UPRIGHT, bas(ch, [(0, 0, 3, 66)], 28), -21, rev=.1, lp=900)
+    s.add(KOTO, a[0] + a[2] + shift(b, 0, -12), -17.5, vel=76, pan=-.1, rev=.5, legato=1.6)
+    s.add(SHAKU, a[1] + b, -18.5, vel=70, rev=.6)
+    s.add(TAIKO, [(b_ * 4, 41, 1, 44) for b_ in range(0, 32, 2)], -30, rev=.6)
+    s.add(PAD, alas(ch, 52), -27, vel=58, rev=.6, lp=2200, legato=1.02)
+    return s.mix(-20)
+
+
+def tokyotower():
+    """Menara Merah — 110 BPM, G mayor: city pop dengan slap bass, piano elektrik, senar, dan suling."""
+    s, ch, a, b = susun(110, "Cmaj7 D7 Bm7 Em7 Cmaj7 D7 Gmaj7 Gmaj7", "Am7 Bm7 Cmaj7 D7 Am7 Bm7 Cmaj7,D7 Gmaj7",
+        "E5:.5 G5:.5 B5:1.5 G5:.5 E5:1 | F#5:.5 A5:.5 C6:1.5 A5:.5 F#5:1 | D6:1.5 B5:.5 A5:1 F#5:1 | G5:2 B5:1 r:1 | E5:.5 G5:.5 B5:1 C6:.5 B5:.5 G5:1 | A5:1 F#5:.5 A5:.5 D6:1 C6:1 | B5:1.5 D6:.5 B5:1 F#5:1 | G5:2 r:2",
+        "C6:1 E6:1.5 D6:.5 C6:1 | D6:1 F#6:1.5 D6:.5 B5:1 | E6:1.5 D6:.5 B5:1 G5:1 | F#5:1 A5:1 C6:1 A5:1 | C6:.5 D6:.5 E6:1 G6:1 E6:1 | F#6:1 D6:1 B5:1 D6:1 | E6:1 B5:1 D6:1 F#6:1 | G6:2 D6:1 r:1", human=.005)
+    s.add(0, ulang(32, [(0, 36, 96), (2, 36, 90), (2.75, 36, 60), (1, 38, 84), (3, 38, 88)] + [(k * .25, 42, 54 if k % 4 == 0 else 34) for k in range(16) if k % 4 != 2] + [(k + .5, 46, 50) for k in range(4)]), -20.5, drum=True, rev=.12, accent=0)
+    s.add(SLAP, bas(ch, [(0, 0, .6, 98), (.75, 12, .2, 74), (1.5, 0, .3, 84), (2, 7, .4, 86), (2.75, 12, .2, 72), (3.5, 10, .3, 76)], 28), -18, rev=.03, lp=2600)
+    s.add(EP, genjreng(ch, [(0, 70), (1.5, 60), (3, 62)], 58, .8), -21, pan=.25, rev=.3)
+    s.add(NYLON, genjreng(ch, [(k + .5, 54) for k in range(4)], 62, .15), -26, pan=-.4, rev=.2, hp=300)
+    s.add(VIBES, a[0] + a[1] + a[2], -17.5, vel=88, pan=-.08, rev=.3, legato=1.1)
+    s.add(FLUTE, a[1] + b, -18, vel=86, rev=.4)
+    s.add(STRINGS, alas(ch[8:], 64), -24, vel=70, rev=.5, legato=1.02)
+    return s.mix(-18)
+
+
+def kota_malam():
+    """Lampu Landasan — 78 BPM, C mayor: vibrafon dan piano elektrik pelan; Haneda dan Tokyo Tower di malam hari."""
+    s, ch, a, b = susun(78, "Fmaj7 Em7 Dm7 Cmaj7 Fmaj7 Em7 Dm7 G7", "Am7 Em7 Fmaj7 Cmaj7 Dm7 Em7 Fmaj7 G7",
+        "C6:1.5 A5:.5 E5:2 | B5:1.5 G5:.5 D5:2 | A5:1 C6:1 F5:1 A5:1 | G5:3 r:1 | C6:1 E6:1.5 C6:.5 A5:1 | B5:1 D6:1 G5:2 | F5:1 A5:1 C6:1 A5:1 | B5:2 r:2",
+        "E6:2 C6:1 A5:1 | D6:1.5 B5:.5 G5:2 | A5:1 C6:1 E6:1 C6:1 | G5:3 r:1 | F5:1 A5:1 D6:1 C6:1 | B5:2 G5:1 E5:1 | A5:1.5 C6:.5 E6:1 A5:1 | B5:1 D6:1 G5:2", swing=.1, human=.012)
+    s.add(0, ulang(32, [(0, 36, 64), (2.5, 36, 50), (1, 37, 46), (3, 37, 50)] + [(k * .5, 42, 38 if k % 2 == 0 else 26) for k in range(8)], 4), -27, drum=True, rev=.2, accent=0, lp=6000)
+    s.add(UPRIGHT, bas(ch, [(0, 0, 1.6, 74), (2.5, 7, 1.2, 60)], 28), -19, rev=.05, lp=1000)
+    s.add(EP, genjreng(ch, [(0, 56), (2.5, 46)], 55, 1.6), -20.5, pan=.2, rev=.4, lp=3200)
+    s.add(VIBES, a[0] + a[2] + shift(b, 0, -12), -17.5, vel=66, pan=-.15, rev=.5, legato=1.5)
+    s.add(PIANO, a[1], -18, vel=60, rev=.45, lp=3800, legato=1.2)
+    s.add(FLUTE, b, -19.5, vel=62, rev=.55)
+    s.add(PAD, alas(ch, 55), -27, vel=56, rev=.6, lp=2400, legato=1.02)
+    return s.mix(-20)
+
+
+def akihabara():
+    """Koin Terakhir — 140 BPM, C mayor: gelombang kotak ala konsol lama, synth bass, drum rapat."""
+    s, ch, a, b = susun(140, "F G Em Am F G C C", "Dm Em F G Dm Em F G",
+        "A5:.5 C6:.5 A5:.5 F5:.5 C6:1 A5:1 | B5:.5 D6:.5 B5:.5 G5:.5 D6:1 B5:1 | G5:.5 B5:.5 E6:1 D6:.5 B5:.5 G5:1 | C6:1.5 B5:.5 A5:1 E5:1 | A5:.5 C6:.5 F6:1 E6:.5 C6:.5 A5:1 | D6:.5 B5:.5 G5:.5 B5:.5 D6:1 G6:1 | E6:1 C6:.5 D6:.5 E6:1 G5:1 | C6:2 r:2",
+        "D6:1 F6:.5 D6:.5 A5:1 D6:1 | E6:1 G6:.5 E6:.5 B5:1 E6:1 | F6:1 C6:.5 F6:.5 A6:1 F6:1 | G6:2 D6:1 B5:1 | A5:.5 D6:.5 F6:1 D6:.5 A5:.5 F5:1 | B5:.5 E6:.5 G6:1 E6:.5 B5:.5 G5:1 | C6:1 F6:1 A6:1 F6:1 | G6:1 D6:1 B5:1 G5:1", human=.002)
+    s.add(0, ulang(32, [(k, 36, 100) for k in range(4)] + [(1, 39, 80), (3, 39, 84)] + [(k + .5, 46, 54) for k in range(4)]), -21, drum=True, rev=.08, accent=0)
+    s.add(SYNBASS, bas(ch, [(k * .5, 12 if k % 2 else 0, .35, 92 if k % 2 == 0 else 78) for k in range(8)], 28), -19, rev=.03, lp=2200)
+    s.add(SQUARE, a[0] + a[1] + a[2], -18.5, vel=84, rev=.18, legato=.8, lp=5000)
+    s.add(SQUARE, [(t + k * .25, voicing(r, iv, 72)[k % 3], .2, 58) for t, d, r, iv in ch[8:] for k in range(16)], -29, pan=.4, rev=.25, lp=4000)
+    s.add(SAW, b, -20, vel=80, pan=-.05, rev=.3, legato=.9, lp=4500)
+    s.add(MARIMBA, a[1] + shift(b, 0, -12), -21, vel=88, pan=-.25, rev=.2)
+    s.add(GLOCK, a[2], -26, vel=74, pan=.25, rev=.35)
+    return s.mix(-18)
+
+
+def taman():
+    """Kolam Teratai — 80 BPM, D mayor: harpa, suling, koto; Taman Ueno dan Sudou Kouen."""
+    s, ch, a, b = susun(80, "D Gmaj7 D A Bm7 Gmaj7 Em7 A", "Gmaj7 A F#m7 Bm7 Gmaj7 A D D",
+        "F#5:2 A5:1 D5:1 | B5:1.5 A5:.5 F#5:2 | A5:1 F#5:1 D5:2 | E5:3 r:1 | F#5:1 B5:1 D6:1.5 B5:.5 | B5:1 A5:1 F#5:2 | G5:1 E5:1 B4:1 D5:1 | C#5:1 E5:1 A4:2",
+        "B5:1 D6:2 B5:1 | C#6:1.5 B5:.5 A5:2 | A5:1 C#6:1 E6:1 C#6:1 | B5:3 r:1 | D6:1.5 B5:.5 G5:1 B5:1 | C#6:1 E6:1 A5:2 | F#5:1 A5:1 D6:2 | D6:2 r:2", human=.012)
+    s.add(HARP, petikan(ch, 57), -20.5, pan=.25, rev=.45)
+    s.add(UPRIGHT, bas(ch, [(0, 0, 1.8, 70), (2, 7, 1.6, 56)]), -21, rev=.06, lp=1000)
+    s.add(FLUTE, a[0] + b, -18, vel=74, rev=.5)
+    s.add(KOTO, a[1] + a[2], -17.5, vel=78, pan=-.12, rev=.45, legato=1.5)
+    s.add(SHAKU, a[2], -21.5, vel=66, pan=.1, rev=.6)
+    s.add(STRINGS, alas(ch[8:]), -27, vel=56, rev=.6, lp=2800, legato=1.02)
+    return s.mix(-20)
+
+
+def sekolah():
+    """Lonceng Jam Pertama — 104 BPM, G mayor: piano, rekorder, glockenspiel, petikan senar; halaman sekolah."""
+    s, ch, a, b = susun(104, "G D Em Bm7 C G Am7 D", "C D Bm7 Em C D G G",
+        "D5:.5 G5:.5 B5:1 A5:.5 G5:.5 D5:1 | F#5:.5 A5:.5 D6:1 A5:1 F#5:1 | G5:.5 B5:.5 E6:1 D6:.5 B5:.5 G5:1 | A5:2 F#5:1 r:1 | E5:.5 G5:.5 C6:1 B5:.5 G5:.5 E5:1 | D5:.5 G5:.5 B5:1 G5:1 D5:1 | C6:1 A5:.5 G5:.5 E5:1 A5:1 | F#5:1 A5:1 D5:1 r:1",
+        "E6:1 C6:.5 E6:.5 G6:1 E6:1 | D6:1 A5:.5 D6:.5 F#6:2 | D6:1.5 B5:.5 F#5:1 A5:1 | B5:3 r:1 | C6:.5 D6:.5 E6:1 C6:1 G5:1 | A5:1 D6:1 F#6:1 D6:1 | B5:1 D6:.5 B5:.5 G5:1 D5:1 | G5:2 r:2", human=.008)
+    s.add(0, ulang(32, [(0, 36, 74), (2, 36, 68), (1, 37, 56), (3, 37, 60)] + [(k * .5, 70, 42 if k % 2 == 0 else 28) for k in range(8)], 8), -27, drum=True, rev=.15, accent=0)
+    s.add(UPRIGHT, bas(ch, [(0, 0, .9, 82), (2, 7, .9, 72)]), -19.5, rev=.05, lp=1200)
+    s.add(PIZZ, genjreng(ch, [(1, 62), (3, 60)], 59, .3), -22, pan=.3, rev=.3)
+    s.add(PIANO, a[0] + a[1] + a[2], -17, vel=78, pan=-.1, rev=.3)
+    s.add(RECORDER, a[1] + b, -19.5, vel=74, rev=.4)
+    s.add(GLOCK, a[2] + [x for x in b if x[0] % 8 >= 4], -26, vel=64, pan=.3, rev=.45)
+    s.add(PIANO, petikan(ch[16:24], 55), -23, vel=60, pan=.15, rev=.3)
+    return s.mix(-19)
+
+
+def kafe():
+    """Kopi Sore — 96 BPM, C mayor: bossa gitar nilon, piano, vibrafon; Kafe Cerita, perpustakaan, klinik."""
+    s, ch, a, b = susun(96, "Dm7 G7 Cmaj7 Am7 Dm7 G7 Cmaj7 A7", "Fmaj7 Em7 Dm7 Cmaj7 Fmaj7 Em7 Dm7 G7",
+        "A5:1.5 F5:.5 D5:1 C6:1 | B5:2 G5:1 F5:1 | E5:1.5 G5:.5 B5:1 G5:1 | A5:3 r:1 | F5:1 A5:1.5 C6:.5 A5:1 | D6:1 B5:1 G5:1 F5:1 | E5:1 G5:1 E5:2 | C#5:1 E5:1 G5:1 r:1",
+        "C6:1 E6:1.5 C6:.5 A5:1 | B5:1 D6:1.5 B5:.5 G5:1 | A5:1 C6:1.5 A5:.5 F5:1 | G5:3 r:1 | A5:.5 C6:.5 E6:1 C6:2 | B5:1.5 G5:.5 E5:2 | F5:1 A5:1 D6:1 C6:1 | B5:1 D6:1 G5:2", human=.009)
+    s.add(0, ulang(32, [(0, 37, 50), (1.5, 37, 46), (3, 37, 50)] + [(k * .5, 70, 40 if k % 2 == 0 else 26) for k in range(8)]), -28, drum=True, rev=.15, accent=0)
+    s.add(UPRIGHT, bas(ch, [(0, 0, 1.3, 80), (1.5, 7, .4, 64), (2, 7, 1.3, 76), (3.5, 0, .4, 62)], 28), -18.5, rev=.05, lp=1200)
+    s.add(NYLON, genjreng(ch, [(0, 60), (1, 52), (1.5, 58), (2.5, 56), (3, 50)], 55, .45), -19.5, pan=.25, rev=.25)
+    s.add(PIANO, a[0] + a[2], -17.5, vel=66, pan=-.12, rev=.35, lp=4500, legato=1.1)
+    s.add(VIBES, a[1] + b, -18, vel=70, pan=-.1, rev=.4, legato=1.3)
+    return s.mix(-19.5)
+
+
+def konbini():
+    """Diskon Onigiri — 118 BPM, C mayor: marimba, siulan, pizzicato; Shirose Mart dan toko-toko kecil."""
+    s, ch, a, b = susun(118, "C Am7 Dm7 G7 C Am7 F,G C", "F G Em7 Am7 F G C C",
+        "E5:.5 G5:.5 C6:.5 G5:.5 E6:1 C6:1 | A5:.5 C6:.5 E6:.5 C6:.5 A5:1 G5:1 | F5:.5 A5:.5 D6:.5 A5:.5 C6:1 A5:1 | B5:1 D6:1 G5:1 r:1 | E5:.5 G5:.5 C6:.5 G5:.5 E6:1 G6:1 | E6:.5 C6:.5 A5:.5 C6:.5 E6:1 C6:1 | A5:.5 C6:.5 F6:1 D6:.5 B5:.5 G5:1 | C6:2 r:2",
+        "F6:1.5 E6:.5 C6:1 A5:1 | D6:1.5 B5:.5 G5:2 | G5:1 B5:1 E6:1 D6:1 | C6:3 r:1 | A5:1 C6:1 F6:1 A5:1 | B5:1 D6:1 G6:1 D6:1 | E6:1 C6:1 G5:1 E5:1 | C5:2 r:2", swing=.06, human=.006)
+    s.add(0, ulang(32, [(0, 36, 80), (2, 36, 76), (1, 39, 60), (3, 39, 64)] + [(k * .5, 42, 42 if k % 2 == 0 else 30) for k in range(8)]), -23.5, drum=True, rev=.12, accent=0)
+    s.add(UPRIGHT, bas(ch, [(0, 0, .5, 88), (1, 7, .5, 74), (2, 0, .5, 84), (3, 7, .5, 74)]), -19, rev=.05, lp=1500)
+    s.add(PIZZ, genjreng(ch, [(k + .5, 62) for k in range(4)], 60, .25), -22.5, pan=.3, rev=.22)
+    s.add(MARIMBA, a[0] + a[1] + a[2], -16.5, vel=88, pan=-.1, rev=.22)
+    s.add(WHISTLE, b, -20, vel=70, rev=.35)
+    s.add(GLOCK, a[1], -26, vel=66, pan=.35, rev=.35)
+    s.add(NYLON, genjreng(ch, [(1, 56), (3, 58)], 55, .3), -24, pan=-.35, rev=.2)
+    return s.mix(-19)
+
+
+def shibuya():
+    """Lampu Hijau — 124 BPM, A mayor: pop cerah untuk penyeberangan Shibuya; piano, synth, senar, drum empat ketuk."""
+    s, ch, a, b = susun(124, "A E F#m D A E D E", "D E C#m F#m D E A A",
+        "C#6:.5 E6:.5 C#6:.5 A5:.5 E5:1 A5:1 | B5:.5 E6:.5 B5:.5 G#5:.5 E5:1 B5:1 | A5:.5 C#6:.5 F#6:1 E6:.5 C#6:.5 A5:1 | F#5:1 A5:1 D6:1.5 C#6:.5 | C#6:.5 E6:.5 A6:1 E6:.5 C#6:.5 A5:1 | B5:1 G#5:.5 B5:.5 E6:1 D6:1 | D6:1.5 A5:.5 F#5:1 A5:1 | B5:2 r:2",
+        "F#6:1.5 E6:.5 D6:1 A5:1 | G#6:1.5 F#6:.5 E6:1 B5:1 | E6:1 C#6:1 G#5:1 C#6:1 | A5:1 C#6:1 F#6:2 | D6:.5 F#6:.5 A6:1 F#6:1 D6:1 | E6:.5 G#6:.5 B6:1 G#6:1 E6:1 | A6:1.5 E6:.5 C#6:1 E6:1 | A5:2 r:2", human=.004)
+    s.add(0, ulang(32, [(k, 36, 98) for k in range(4)] + [(1, 39, 78), (3, 39, 82)] + [(k + .5, 46, 54) for k in range(4)] + [(k * .25, 42, 32) for k in range(16)]), -21, drum=True, rev=.1, accent=0)
+    s.add(SYNBASS, bas(ch, [(k + .5, 0, .4, 88) for k in range(4)] + [(0, 0, .3, 90), (3.75, 7, .2, 70)], 28), -19, rev=.03, lp=2000)
+    s.add(PIANO, genjreng(ch, [(0, 78), (.75, 66), (1.5, 72), (2.5, 72), (3.25, 64)], 57, .35), -20.5, pan=.2, rev=.2, hp=180)
+    s.add(SQUARE, a[0] + a[1] + a[2], -20.5, vel=78, pan=-.1, rev=.25, legato=.85, lp=3800)
+    s.add(MARIMBA, a[0] + a[1] + a[2], -19, vel=86, pan=-.1, rev=.22)
+    s.add(FLUTE, b + a[2], -18, vel=88, rev=.35)
+    s.add(STRINGS, alas(ch[8:], 62), -23.5, vel=72, rev=.45, legato=1.02)
+    s.add(GLOCK, shift(b, 0, -12), -26, vel=72, pan=.35, rev=.35)
+    return s.mix(-18)
+
+
+def shinjuku():
+    """Neon Kabukicho — 98 BPM, C minor: jazz-funk malam; saksofon, piano elektrik, slap bass, vibrafon."""
+    SAX = 66
+    s, ch, a, b = susun(98, "Cm7 F7 Bbmaj7 Gm7 Cm7 F7 Dm7 G7", "Ebmaj7 Dm7 Cm7 Bbmaj7 Ebmaj7 Dm7 Cm7 F7",
+        "G5:1.5 Eb5:.5 C5:1 Bb4:1 | C5:1 A4:.5 C5:.5 Eb5:2 | D5:1.5 F5:.5 A5:1 F5:1 | G5:3 r:1 | G5:1 Bb5:1.5 G5:.5 Eb5:1 | C6:1 A5:1 F5:1 Eb5:1 | F5:1 D5:1 A4:1 C5:1 | B4:1 D5:1 G5:1 r:1",
+        "G5:1 Bb5:1.5 G5:.5 D6:1 | C6:1.5 A5:.5 F5:2 | Eb5:1 G5:1 Bb5:1 G5:1 | A5:1 F5:1 D5:2 | G5:.5 Bb5:.5 D6:1 Bb5:1 G5:1 | A5:1.5 F5:.5 D5:2 | Eb5:1 G5:1 C6:1 Bb5:1 | A5:1 C6:1 F5:1 r:1", swing=.09, human=.008)
+    s.add(0, ulang(32, [(0, 36, 90), (2.5, 36, 78), (1.75, 36, 50), (1, 38, 76), (3, 38, 80), (3.75, 38, 34)] + [(k * .5, 42, 50 if k % 2 == 0 else 36) for k in range(8)]), -21.5, drum=True, rev=.14, accent=0)
+    s.add(SLAP, bas(ch, [(0, 0, .6, 94), (.75, 0, .2, 66), (1.5, 12, .3, 80), (2.5, 7, .5, 82), (3.5, 10, .3, 72)], 28), -18, rev=.04, lp=2200)
+    s.add(EP, genjreng(ch, [(0, 64), (1.5, 56), (2.5, 60)], 56, .8), -20.5, pan=.25, rev=.35, lp=3800)
+    s.add(SAX, a[0] + a[2], -18.5, vel=78, pan=-.08, rev=.4, lp=4200)
+    s.add(VIBES, a[1] + b, -18, vel=76, pan=.1, rev=.4, legato=1.3)
+    s.add(SAX, shift(b, 0, -12), -22, vel=70, pan=-.2, rev=.4, lp=3500)
+    s.add(PAD, alas(ch[8:], 55), -27, vel=58, rev=.6, lp=2400, legato=1.02)
+    return s.mix(-18.5)
+
+
 if __name__ == "__main__":
     save(sys.argv[1], globals()[sys.argv[1]]())
