@@ -75,13 +75,13 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
     const kaki = `<div class="dn-rak-k"><small>Dompet ${rp(dompet())}</small><button class="btn" ${n ? "" : "disabled"} onclick="DN.${R.pesan ? "bayarToko" : "keKasir"}()">${R.pesan ? "これをお願いします" : "🧾 Ke kasir"}${n ? ` · ${n} · ${rp(total(isi))}` : ""}</button>${tutup()}</div>`;
     const d = document.querySelector(`#dn-dlg.dn-toko[data-r="${r}"]`), rak = `<div class="dn-rak">${R.isi.map((b, i) => kartu(r, b, i)).join("")}</div>${kaki}`;
     if (d) { d.querySelector(".dn-rak-isi").innerHTML = rak; return; }
-    kotak(`<b lang="ja">${furi(R.nama)}</b>${petugas(R.pesan ? "ご注文はお決まりですか。" : "ごゆっくりお選びください。")}<div class="dn-rak-isi">${rak}</div>`, "dn-rak-d");
+    kotak(`<b lang="ja">${furi(R.nama)}</b>${petugas(R.pesan ? "ご注文はお決まりですか？" : "ごゆっくりお選びください。")}<div class="dn-rak-isi">${rak}</div>`, "dn-rak-d");
     document.getElementById("dn-dlg").dataset.r = r;
   }
   const tahap = {
-    hangat: () => kotak(`<b>Kasir</b>${petugas("お弁当は温めますか。")}<div class="dn-jwb"><button class="btn" lang="ja" onclick="DN.kasirJawab('はい、お願いします。')">はい、お願いします。</button><button class="btn" lang="ja" onclick="DN.kasirJawab('いいえ、大丈夫です。')">いいえ、大丈夫です。</button></div>`),
-    tas: () => kotak(`<b>Kasir</b>${petugas("レジ袋はご利用ですか。")}<div class="dn-jwb"><button class="btn" lang="ja" onclick="DN.kasirJawab('はい、一枚お願いします。',5)">はい、一枚お願いします。<small>+¥5</small></button><button class="btn" lang="ja" onclick="DN.kasirJawab('いいえ、袋はいりません。')">いいえ、袋はいりません。</button></div>`),
-    tempat: () => kotak(`<b>Pelayan</b>${petugas("店内でお召し上がりですか、お持ち帰りですか。")}<div class="dn-jwb"><button class="btn" lang="ja" onclick="DN.kasirJawab('店内で食べます。')">店内で食べます。</button><button class="btn" lang="ja" onclick="DN.kasirJawab('持ち帰りでお願いします。')">持ち帰りでお願いします。</button></div>`),
+    hangat: () => kotak(`<b>Kasir</b>${petugas("お弁当は温めますか？")}<div class="dn-jwb"><button class="btn" lang="ja" onclick="DN.kasirJawab('はい、お願いします。')">はい、お願いします。</button><button class="btn" lang="ja" onclick="DN.kasirJawab('いいえ、大丈夫です。')">いいえ、大丈夫です。</button></div>`),
+    tas: () => kotak(`<b>Kasir</b>${petugas("レジ袋はご利用ですか？")}<div class="dn-jwb"><button class="btn" lang="ja" onclick="DN.kasirJawab('はい、一枚お願いします。',5)">はい、一枚お願いします。<small>+¥5</small></button><button class="btn" lang="ja" onclick="DN.kasirJawab('いいえ、袋はいりません。')">いいえ、袋はいりません。</button></div>`),
+    tempat: () => kotak(`<b>Pelayan</b>${petugas("店内でお召し上がりですか、お持ち帰りですか？")}<div class="dn-jwb"><button class="btn" lang="ja" onclick="DN.kasirJawab('店内で食べます。')">店内で食べます。</button><button class="btn" lang="ja" onclick="DN.kasirJawab('持ち帰りでお願いします。')">持ち帰りでお願いします。</button></div>`),
     uang: (diam) => {
       const jp = `合計で${B.total}円です。`; if (!diam && Suara.aktif()) DN.sebutTotal();
       kotak(`<b>Kasir</b><p class="dn-jp" lang="ja">「${immerse() ? "合計で、" + yomi(B.total).replace(/えん$/, "円") + "です。" : jp}」 <button class="dn-spk" onclick="DN.sebutTotal()" aria-label="Dengarkan lagi">🔊</button></p>

@@ -29,7 +29,7 @@ const tekan = async (label) => {
 for (const id of awal.id) {
   const r = await pg.evaluate((id) => { const s = m.SCENES[id], a = r0.bebas(id, ...s.spawn); return s.titik.filter(t => { const e = r0.carijalan(id, a, t).at(-1) || a; return Math.hypot(e.x - t.x, (e.y - t.y) * 1.3) > 4.5; }).map(t => t.label); }, id);
   ok(!r.length, id + ": semua titik terjangkau dari pintu " + r.join(", "));
-  if (G) { await masuk(id); await pg.waitForTimeout(3000); await pg.screenshot({ path: `${G}/gedung-${id}.png` }); }
+  if (G) { await masuk(id); await pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 }); await pg.waitForTimeout(1500); await pg.screenshot({ path: `${G}/gedung-${id}.png` }); }
 }
 for (const [kota, label, ke] of awal.pintu.filter((p, i, a) => a.findIndex(q => q[0] === p[0]) === i)) {
   await masuk(kota, label); ok(await tekan(label) && await ada(ke), `${kota} → ${ke}`);
