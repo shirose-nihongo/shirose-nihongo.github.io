@@ -41,8 +41,8 @@ Lalu dari folder `scripts/`, dengan `SHIROSE_OUT` menunjuk ke folder hasil di lu
 SHIROSE_OUT=/path/hasil python3 lagu.py belajar1
 ```
 
-- `lagu.py <nama>`: `belajar1` `belajar2` `belajar3` `game1` `game2` `sendagi_siang` `sendagi_malam` `kamar` `bos_oni` `pasar` `pulau` `duel_npc` `game_mikir` `shop` `jelajah`
-- `sfx.py <paket>`: `belajar` (flashcard dan ujian), `dunia` (maps, game, bos), `tambahan` (peti hadiah, tulis huruf, buku, achievement, perahu), `suasana` (musim, malam, laut, hujan)
+- `lagu.py <nama>`: `belajar1` `belajar2` `belajar3` `game1` `game2` `sendagi_siang` `sendagi_malam` `kamar` `bos_oni` `pasar` `pulau` `duel_npc` `game_mikir` `shop` `jelajah`; tempat di Dunia: `haneda` `asakusa` `asakusa_malam` `tokyotower` `kota_malam` `akihabara` `shibuya` `shinjuku` `taman` `sekolah` `kafe` `konbini`
+- `sfx.py <paket>`: `belajar` (flashcard dan ujian), `dunia` (maps, game, bos), `tambahan` (peti hadiah, tulis huruf, buku, achievement, perahu), `suasana` (musim, malam, laut, hujan), `tempat` (bus, kereta, bandara, taksi, omikuji, dll.), `suasana-tempat` (bandara, kota, asakusa, akihabara, ramai, air, shibuya)
 - `cek.py <nama...>`: cek sambungan, keseimbangan, dan suara pecah; tanpa nama hanya mengecek nada tiap alat
 
 Satu proses merender satu lagu dalam kurang dari satu menit, jadi jalankan beberapa sekaligus dengan `&` dan `wait`.
@@ -56,6 +56,7 @@ Salin fungsi yang rasanya paling dekat di `lagu.py`, lalu ganti akor dan melodin
 - `cek("a", melodi, chords(A))` mencetak nada panjang yang berpotensi sumbang. Perbaiki sampai tidak ada yang tercetak.
 - `s.add(ALAT, not, gain_dB, vel=, pan=, rev=, lp=, hp=)`: tiap alat disamakan kerasnya dulu, jadi `gain` langsung menentukan keseimbangan. Melodi sekitar -15 sampai -18, pengiring -20 sampai -25, latar -28 ke bawah.
 - `s.mix(target)`: -21 untuk belajar, -19 untuk maps, -16 untuk game.
+- Lagu 32 birama A A B A: pakai `susun(bpm, akorA, akorB, melodiA, melodiB)` dengan pembantu `bas`, `genjreng`, `petikan`, `alas`; contoh paling pendek: `konbini`.
 - Beri variasi: pola A A B A atau A A C B C, dan ganti alat melodi di bagian B.
 
 Melodi yang mudah diingat memakai motif pendek yang diulang dengan akhir berbeda, dan memberi jeda di akhir frasa.
@@ -74,4 +75,6 @@ FluidR3 GM oleh Frank Wen, lisensi MIT (`/usr/share/doc/fluid-soundfont-gm/copyr
 Lagu ada di `assets/musik/*.mp3`, SFX di `assets/musik/sfx/<nama>.mp3` (jangan di `audio/`: folder itu dialihkan ke R2). Pemutarnya `js/musik.js`:
 `LAGU` = daftar lagu, `HALAMAN` = halaman mana memakai lagu apa (null = hening), `window.Musik?.sfx("nama")` = bunyikan SFX.
 Setelah menambah file atau panggilan, jalankan `node tools/test-musik.mjs`. Lagu yang diganti isinya harus memakai nama file baru, karena browser menyimpan yang lama.
-Peta Dunia masih memakai musik buatan kode; lagu, suasana, dan SFX petanya sudah bisa dirender tetapi belum dipasang.
+Peta Dunia: tabel `PETA` di `js/musik.js` = tempat → lagu siang, lagu malam, suasana (`assets/musik/suasana/`), dan bahan lantai untuk langkah kaki. **Tempat baru cukup ditambah satu baris di situ**; tanpa baris, tempat itu dianggap ruangan (lagu `kamar`).
+Di `js/dunia.js`: `TIBA` = bunyi khas saat tiba, `BUNYI` = bunyi benda yang dilihat (dicocokkan dengan labelnya), `bunyiPindah` = bus/kereta/perahu/pintu.
+Gaya musik lain di menu ☰ Dunia dan mode hemat data tetap memakai musik buatan kode. Belum dipasang: suasana hujan, serta SFX pedang/pukulan/jurus, buka kunci, dan hitung mundur.

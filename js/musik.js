@@ -1,10 +1,10 @@
-/* Musik & SFX seluruh web. Halaman belajar, toko, game, dan duel memakai lagu rekaman di assets/musik/ (dibuat dengan skill shirose-musik,
- * sampel instrumen FluidR3 GM oleh Frank Wen, lisensi MIT); peta Dunia memakai musik yang dibuat langsung oleh kode (Web Audio) di bawah ini.
+/* Musik & SFX seluruh web: lagu rekaman di assets/musik/ (dibuat dengan skill shirose-musik, sampel instrumen FluidR3 GM oleh Frank Wen, lisensi MIT).
+ * Musik yang dibuat langsung oleh kode (Web Audio) di bawah ini dipakai untuk gaya pilihan pemain di Dunia, mode hemat data, dan saat lagu gagal diunduh.
  * 5 gaya santai untuk lobi/peta (bisa dipilih pemain) + 1 gaya tegang tempo cepat khusus duel/bos (tidak bisa diganti).
  * Autoplay diblokir browser sampai ada ketukan pertama, jadi musik menunggu gestur lalu mulai sendiri. */
 const KUNCI = "shirose-musik";
 export const GAYA = [
-  { id: "otomatis", nama: "Lagu Kerajaan (otomatis)", ket: "Tema Kerajaan & Desa yang digubah" },
+  { id: "otomatis", nama: "Lagu tiap tempat (otomatis)", ket: "Tiap tempat punya lagunya sendiri" },
   { id: "seruling", nama: "Seruling Sakura", ket: "Seruling pelan, damai" },
   { id: "koto", nama: "Koto Senja", ket: "Petikan koto yang mengalir" },
   { id: "hujan", nama: "Hujan di Kedai Teh", ket: "Hujan lembut dan lonceng" },
@@ -22,7 +22,8 @@ const acak = (a) => a[Math.floor(Math.random() * a.length)];
 function siap() {
   if (ctx) return ctx;
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
-  ctx = new AC(); master = ctx.createGain(); master.gain.value = 0;
+  ctx = new AC(); ctx.onstatechange = () => { if (ctx.state === "running") suasana(); };
+  master = ctx.createGain(); master.gain.value = 0;
   const rev = ctx.createConvolver(), ir = ctx.createBuffer(2, ctx.sampleRate * 2.4, ctx.sampleRate);   // impuls gema aula kayu: derau yang meluruh
   for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 2.6); }
   rev.buffer = ir; const tunda = rev; const wet = ctx.createGain(); wet.gain.value = 0.55; rev.connect(wet); wet.connect(master);
@@ -221,9 +222,9 @@ const buka = () => { if (!mode) return bukaFile(); if (ctx && ctx.state !== "run
 export const lobi = (t) => { if (t && t !== tema) { tema = t; if (timer && P.gaya === "otomatis") berhenti(true); } mode = "lobi"; jalan("lobi"); };
 export const tempur = () => jalan("tempur");
 export const Musik = {
-  lobi, tempur, tema: pilihLagu, sfx, hampir, halaman, berhenti() { berhenti(); hentiFile(); }, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
-  setGaya(id) { if ((!BIRAMA[id] && id !== "otomatis") || ["tempur", "kerajaan", "desa", "ruanggame", "maingame"].includes(id)) return; P.gaya = id; simpan(); if (mode === "lobi") { mode = null; jalan("lobi"); } },
-  setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); if (mau) { if (P.aktif) bukaFile(); else matikan(); } },
+  lobi, tempur, tema(id) { tutupPeta(); pilihLagu(id); }, sfx, hampir, halaman, peta, tutupPeta, berhenti() { dunia = null; suasana(null); berhenti(); hentiFile(); }, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
+  setGaya(id) { if ((!BIRAMA[id] && id !== "otomatis") || ["tempur", "kerajaan", "desa", "ruanggame", "maingame"].includes(id)) return; if (dunia && id === P.gaya) return; P.gaya = id; simpan(); if (dunia) { berhenti(); laguPeta(); } else if (mode === "lobi") { mode = null; jalan("lobi"); } },
+  setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); if (mau) { if (P.aktif) bukaFile(); else matikan(); } suasana(); },
   setVol(v) { P.vol = Math.max(0, Math.min(1, v)); simpan(); if (master && P.aktif) master.gain.linearRampToValueAtTime(P.vol, ctx.currentTime + 0.1); aturBus(); },
 };
 window.Musik = Musik;
@@ -238,6 +239,35 @@ const HALAMAN = [
   [/^(cerita|peta|budaya|lainnya|sj-|info-|dialek)/, "jelajah"],
   [/^duel/, "ruanggame"],
 ];
+// tempat di Dunia → [lagu siang, lagu malam, suasana ("musim" = ikut musim & jam), lantai]; baris terakhir = ruangan lain
+const PETA = [
+  [/^kerajaan$/, "sendagi_siang", "sendagi_malam", "musim", "batu"],
+  [/^halaman$/, "sendagi_siang", "sendagi_malam", "musim", "tanah"],
+  [/^(ueno|sudou)$/, "taman", "sendagi_malam", "musim", "tanah"],
+  [/^sekolah$/, "sekolah", "sendagi_malam", "musim", "batu"],
+  [/^haneda$/, "haneda", "kota_malam", "bandara", "batu"],
+  [/^tokyotower$/, "tokyotower", "kota_malam", "kota", "batu"],
+  [/^shibuya$/, "shibuya", "shibuya", "shibuya", "batu"],
+  [/^shinjuku$/, "shinjuku", "shinjuku", "shibuya", "batu"],
+  [/^akihabara$/, "akihabara", "akihabara", "akihabara", "batu"],
+  [/^asakusa$/, "asakusa", "asakusa_malam", "asakusa", "batu"],
+  [/^desa$/, "pasar", "pasar", "ramai", "tanah"],
+  [/^pelabuhan$/, "pulau", "pulau", "laut", "kayu"],
+  [/^pulau/, "pulau", "pulau", "laut", "tanah"],
+  [/^arena$/, "bos_oni", "bos_oni", null, "batu"],
+  [/^(aula|kelas-|akademi|senjata)/, "sekolah", "sekolah", null, "kayu"],
+  [/^(konbini|serbaada)$/, "konbini", "konbini", null, "batu"],
+  [/^(baju|salon)$/, "shop2", "shop2", null, "kayu"],
+  [/^(klinik|buku|lapakbuku)$/, "kafe", "kafe", null, "kayu"],
+  [/^kafe$/, "kafe", "kafe", "ramai", "kayu"],
+  [/^(ramen|kedai)$/, "pasar", "pasar", "ramai", "kayu"],
+  [/^onsen$/, "kamar", "kamar", "air", "batu"],
+  [/^kuil$/, "taman", "asakusa_malam", null, "kayu"],
+  [/./, "kamar", "kamar", null, "kayu"],
+];
+PETA.forEach(([, a, b]) => { LAGU[a] ||= [a]; LAGU[b] ||= [b]; });
+// dunia = tempat yang sedang tampil di peta (null = di luar peta); amb/ambMau = suara suasana yang berputar/diminta
+let dunia = null, amb = null, ambMau = null;
 // mau = lagu yang diminta halaman; kini = lagu yang sedang diunduh/diputar; putaran = nomor urut supaya unduhan yang kedaluwarsa dibuang
 let mau = null, kini = null, putaran = 0, main = null, bus = null, suara = new Set(), tRedup = 0;
 const hemat = () => { const c = navigator.connection || {}; return !!c.saveData || /2g$/.test(c.effectiveType || ""); };
@@ -261,13 +291,39 @@ function tepi(b) {
   while (a < k && Math.abs(d[a]) < 5e-4) a++; while (z > n - k && Math.abs(d[z]) < 5e-4) z--;
   return [a === k ? 0 : a / b.sampleRate, (z + 1) / b.sampleRate];
 }
+function siapBus() { if (!bus) { bus = ctx.createGain(); bus.gain.value = 0; bus.connect(ctx.destination); } return bus; }
+/* suara suasana (burung, ombak, keramaian) berputar di bawah lagu dan ikut mengecil saat ada suara orang */
+async function suasana(n = ambMau) {
+  ambMau = n; const nyala = n && P.aktif && ctx && ctx.state === "running" && !hemat();
+  if (amb && (!nyala || amb.n !== n)) {
+    if (amb.s) { const t = ctx.currentTime, { s, g } = amb; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.8); s.stop(t + 0.85); }
+    amb = null;
+  }
+  if (!nyala || amb) return;
+  const ini = amb = { n };
+  try {
+    const b = await ambil("suasana/" + n); if (amb !== ini) return;
+    const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = b; s.loop = true; [s.loopStart, s.loopEnd] = tepi(b);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 1.5); s.connect(g); g.connect(siapBus()); s.start(); Object.assign(ini, { s, g }); aturBus();
+  } catch (e) { console.warn("suasana", e); if (amb === ini) amb = null; }
+}
+/* cuaca = "semi" | "panas" | "gugur" | "dingin", ditambah "-malam" di malam hari (sama dengan nama gambar peta) */
+function peta(id, cuaca) {
+  const [, siang, malam, s, lantai] = PETA.find(([re]) => re.test(id)), [musim, gelap] = cuaca.split("-");
+  const salju = musim === "dingin" && (s === "musim" || s === "shibuya");
+  dunia = { id, lagu: gelap ? malam : siang, laut: s === "laut", lantai: salju ? "salju" : lantai };
+  suasana(s !== "musim" ? s : gelap && musim !== "dingin" ? "malam" : musim); laguPeta();
+}
+function laguPeta() { if (P.gaya === "otomatis" && !hemat()) pilihLagu(dunia.lagu); else cadanganPeta(); }
+function cadanganPeta() { if (dunia.laut && P.gaya === "otomatis") laut(); else lobi(dunia.id === "desa" ? "desa" : "kerajaan"); }
+function tutupPeta() { if (dunia) Musik.berhenti(); }
 async function putar(i) {
   const id = mau, L = LAGU[id], no = ++putaran; let b;
   try { b = await ambil(L[i % L.length]); }
-  catch (e) { console.warn("lagu", e); if (no === putaran) { mau = null; matikan(); if (CADANGAN[id]) jalan(CADANGAN[id]); } return; }
+  catch (e) { console.warn("lagu", e); if (no === putaran) { mau = null; matikan(); if (dunia) cadanganPeta(); else if (CADANGAN[id]) jalan(CADANGAN[id]); } return; }
   if (no !== putaran) return;
   matikan(); kini = id; const ini = putaran;
-  if (!bus) { bus = ctx.createGain(); bus.gain.value = 0; bus.connect(ctx.destination); }
+  siapBus();
   const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = b;
   if (L.length === 1) { s.loop = true; [s.loopStart, s.loopEnd] = tepi(b); }
   else s.onended = () => { if (ini === putaran) putar(i + 1); };
@@ -290,8 +346,9 @@ function bukaFile() {
   }).catch(() => {});
 }
 function halaman(h = location.hash.replace(/^#\/?/, "")) {
+  if (/^dunia/.test(h)) return dunia ? undefined : hentiFile();   // peta memilih lagunya sendiri (Musik.peta)
+  tutupPeta();
   if (/^game/.test(h)) return;   // Ruang Game memilih lagunya sendiri
-  if (/^dunia/.test(h)) return hentiFile();   // peta memakai musiknya sendiri
   const x = HALAMAN.find(([re]) => re.test(h)); pilihLagu(x ? x[1] : "belajar");
 }
 window.addEventListener("hashchange", () => halaman());
@@ -309,12 +366,12 @@ if (window.SpeechSynthesis) { const asli = SpeechSynthesis.prototype.speak; Spee
 /* ---------- SFX rekaman (assets/musik/sfx/*.mp3) ---------- */
 const _sfx = new Map(), _akhir = {}; let siapSfx = false;
 function muatSfx(n) { if (!_sfx.has(n)) { const p = ambil("sfx/" + n); _sfx.set(n, p); p.catch(() => _sfx.delete(n)); } return _sfx.get(n); }
-async function sfx(n) {
-  const t0 = performance.now(); if (!P.aktif || !ctx || t0 - (_akhir[n] ?? -1e3) < 60) return; _akhir[n] = t0;
+async function sfx(n, keras = 1) {
+  const t0 = performance.now(); if (!n || !P.aktif || !ctx || t0 - (_akhir[n] ?? -1e3) < 60) return; _akhir[n] = t0;
   try {
     if (ctx.state !== "running") await ctx.resume();
     const b = await muatSfx(n); if (!P.aktif || performance.now() - t0 > 1200) return;   // terlambat (jaringan lambat) → jangan berbunyi di saat yang salah
-    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = Math.min(1, P.vol * 1.4); s.connect(g); g.connect(ctx.destination); s.start();
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = Math.min(1, P.vol * 1.4 * keras); s.connect(g); g.connect(ctx.destination); s.start();
   } catch (e) { console.warn("sfx", n, e); }
 }
 /* sisa waktu ujian (detik): berbunyi sekali saat tinggal 1 menit */
@@ -340,10 +397,13 @@ Musik.laut = laut;
 
 /* ---------- efek suara (SFX) ---------- */
 function bisaSfx() { return ctx && ctx.state === "running" && P.aktif; }
-let tLangkah = 0;
-Musik.langkah = (pasir) => {
-  if (!bisaSfx()) return; const t = ctx.currentTime; if (t - tLangkah < 0.28) return; tLangkah = t;
-  derau(t, 0.06, 0.09 * P.vol * 2, pasir ? 1400 : 700, "bandpass", 1.5);
+let tLangkah = 0; const _langkah = {};
+/* dipanggil tiap frame selama karakter berjalan; tiap rekaman berisi dua langkah (detik 0 dan 0,36), dibunyikan satu-satu */
+Musik.langkah = () => {
+  if (!bisaSfx()) return; const t = ctx.currentTime; if (t - tLangkah < 0.34) return; tLangkah = t;
+  const n = "langkah-" + (dunia?.lantai || "tanah"), b = _langkah[n];
+  if (!b) { derau(t, 0.06, 0.09 * P.vol * 2, 700, "bandpass", 1.5); if (!hemat()) muatSfx(n).then(x => { _langkah[n] = x; }).catch(() => {}); return; }
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.playbackRate.value = 0.94 + Math.random() * 0.12; g.gain.value = P.vol * 0.55; s.connect(g); g.connect(ctx.destination); s.start(t, Math.random() < 0.5 ? 0 : 0.36, 0.33);
 };
 /* tipe: tebas | hantam | tusuk | sihir | tembak | kosong; tier 0 (biasa) – 5 (mitos): makin mahal, makin berlapis */
 Musik.serang = (tipe = "kosong", tier = 0) => {
