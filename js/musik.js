@@ -221,10 +221,22 @@ const buka = () => { if (!mode) return bukaFile(); if (ctx && ctx.state !== "run
 ["pointerdown", "keydown", "touchend"].forEach(e => window.addEventListener(e, buka, { passive: true }));
 export const lobi = (t) => { if (t && t !== tema) { tema = t; if (timer && P.gaya === "otomatis") berhenti(true); } mode = "lobi"; jalan("lobi"); };
 export const tempur = () => jalan("tempur");
+// lagu santai yang bisa dipilih pemain untuk lobby & halaman belajar; tanpa pilihan (null) = lagu belajar bergantian
+const PILIHAN = [
+  { id: "belajar1", nama: "Senja di Meja Belajar" },
+  { id: "belajar2", nama: "Malam yang Tenang" },
+  { id: "belajar3", nama: "Pagi di Teras" },
+  { id: "jelajah", nama: "Kereta ke Kota Kecil" },
+  { id: "game_mikir", nama: "Hmm, Sebentar" },
+  { id: "shop2", nama: "Lemari Baru" },
+];
+const pilihan = () => PILIHAN.some(l => l.id === P.lagu) ? P.lagu : null;
 export const Musik = {
   lobi, tempur, tema(id) { tutupPeta(); pilihLagu(id); }, sfx, hampir, halaman, peta, tutupPeta, berhenti() { dunia = null; suasana(null); berhenti(); hentiFile(); }, gaya: () => P.gaya, aktif: () => P.aktif, vol: () => P.vol,
   setGaya(id) { if ((!BIRAMA[id] && id !== "otomatis") || ["tempur", "kerajaan", "desa", "ruanggame", "maingame"].includes(id)) return; if (dunia && id === P.gaya) return; P.gaya = id; simpan(); if (dunia) { berhenti(); laguPeta(); } else if (mode === "lobi") { mode = null; jalan("lobi"); } },
   setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); if (mau) { if (P.aktif) bukaFile(); else matikan(); } suasana(); },
+  daftar: PILIHAN, lagu: pilihan,
+  setLagu(id) { P.lagu = id; if (mau === "belajar") kini = null; Musik.setAktif(true); if (!mau) halaman(); },
   setVol(v) { P.vol = Math.max(0, Math.min(1, v)); simpan(); if (master && P.aktif) master.gain.linearRampToValueAtTime(P.vol, ctx.currentTime + 0.1); aturBus(); },
 };
 window.Musik = Musik;
@@ -318,7 +330,7 @@ function laguPeta() { if (P.gaya === "otomatis" && !hemat()) pilihLagu(dunia.lag
 function cadanganPeta() { if (dunia.laut && P.gaya === "otomatis") laut(); else lobi(dunia.id === "desa" ? "desa" : "kerajaan"); }
 function tutupPeta() { if (dunia) Musik.berhenti(); }
 async function putar(i) {
-  const id = mau, L = LAGU[id], no = ++putaran; let b;
+  const id = mau, L = id === "belajar" && pilihan() ? [pilihan()] : LAGU[id], no = ++putaran; let b;
   try { b = await ambil(L[i % L.length]); }
   catch (e) { console.warn("lagu", e); if (no === putaran) { mau = null; matikan(); if (dunia) cadanganPeta(); else if (CADANGAN[id]) jalan(CADANGAN[id]); } return; }
   if (no !== putaran) return;
@@ -333,7 +345,7 @@ async function putar(i) {
 function pilihLagu(id) {
   if (!LAGU[id]) return Musik.berhenti();
   if (mau === id) return;
-  if (hemat()) { if (CADANGAN[id]) jalan(CADANGAN[id]); else Musik.berhenti(); return; }
+  if (hemat() && !(id === "belajar" && pilihan())) { if (CADANGAN[id]) jalan(CADANGAN[id]); else Musik.berhenti(); return; }
   if (mode) berhenti();
   mau = id; putaran++; if (ctx && ctx.state === "running") bukaFile();
 }
