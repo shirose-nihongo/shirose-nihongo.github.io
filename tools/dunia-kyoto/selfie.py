@@ -22,7 +22,7 @@ import tokyotower
 # tempat: (pembangun peta, x, y kaki bangunan (persen peta), jarak kamera, tinggi kamera, tinggi titik yang dibidik, sudut pandang tegak°)
 TEMPAT = {
     "tokyotower": (tokyotower.tokyotower, 50, 69, 50, 3.5, 17, 70),
-    "haneda": (haneda.haneda, 50, 66, 52, 3.4, 5, 64),
+    "haneda": (haneda.haneda, 50, 66, 58, 14, 7, 66),
     "akihabara": (akihabara.akihabara, 19, 56, 38, 3.2, 7.5, 66),
     "shibuya": (peta.shibuya, 47, 40, 42, 3.5, 9, 66),
 }

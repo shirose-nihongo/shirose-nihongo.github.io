@@ -31,7 +31,7 @@ export async function susunFoto({ spot, latar, kar, svg, nama, level, gaya = 0 }
   const x = c.getContext("2d");
   x.save(); x.translate(L / 2, T / 2); x.rotate(miring); x.drawImage(bg, -L * .56, -T * .56, L * 1.12, T * 1.12);   // HP sedikit miring, seperti dipegang satu tangan
   const lb = 700 * SKALA, tb = 660 * SKALA;   // bidang potret karakter (satuan) di sprite-3d.js
-  x.shadowColor = "rgba(20,20,45,.35)"; x.shadowBlur = 45; x.drawImage(me, sisi * 175 - lb / 2, T / 2 + 560 - tb, lb, tb); x.restore();
+  x.shadowColor = "rgba(20,20,45,.35)"; x.shadowBlur = 45; x.drawImage(me, sisi * 175 - lb / 2, T / 2 + 275 - tb, lb, tb); x.restore();
   const teduh = x.createLinearGradient(0, T - 260, 0, T); teduh.addColorStop(0, "rgba(10,14,40,0)"); teduh.addColorStop(1, "rgba(10,14,40,.7)");
   x.fillStyle = teduh; x.fillRect(0, T - 260, L, 260);
   // tag lokasi kecil ala story
