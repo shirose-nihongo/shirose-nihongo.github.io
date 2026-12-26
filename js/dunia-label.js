@@ -9,7 +9,7 @@ const JP = {
   // kota
   "Shirose House": "白瀬[しろせ]ハウス", "Shirose Mart": "コンビニ", "Klinik": "診療所[しんりょうじょ]", "Bar Shirose · Game": "ゲームバー", "Halte bus": "バス停[てい]", "Akademi": "学院[がくいん]",
   "Toko Baju": "服屋[ふくや]", "Salon": "美容院[びよういん]", "Perpustakaan": "図書館[としょかん]", "Kuil Hafalan": "お寺[てら]", "Juku · Ujian": "塾[じゅく]", "Kafe Cerita": "喫茶店[きっさてん]",
-  "Sudou Kouen": "須藤公園[すどうこうえん]", "Ke Pasar Shirose": "市場[いちば]", "Sendagi": "千駄木[せんだぎ]", "Pasar": "市場[いちば]", "Rumah Pak Haryo": "ハルヨさんの家[いえ]", "Onsen (Santai)": "温泉[おんせん]",
+  "Sudou Kouen": "須藤公園[すどうこうえん]", "Ke Pasar Shirose": "市場[いちば]", "Sendagi": "千駄木[せんだぎ]", "Pasar": "市場[いちば]", "Rumah Pak Haryo": "ハリョさんの家[いえ]", "Onsen (Santai)": "温泉[おんせん]",
   "Toko Buku": "本屋[ほんや]", "Toko Serba Ada": "雑貨屋[ざっかや]", "Kedai Ramen": "ラーメン屋[や]", "Kolam mancing · Misi": "釣[つ]り堀[ぼり]", "Gerbang Oni · Arena Bos": "鬼[おに]の門[もん]",
   // rumah
   "Rumah kamu": "あなたの部屋[へや]", "Papan info": "掲示板[けいじばん]", "Tempat ngerokok": "喫煙所[きつえんじょ]", "Mesin minuman": "自動販売機[じどうはんばいき]",

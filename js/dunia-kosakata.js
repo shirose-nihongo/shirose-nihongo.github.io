@@ -9,7 +9,7 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { JP, labelId } from "./dunia-label.js?v=20261229c";
+import { JP, labelId } from "./dunia-label.js?v=20261229d";
 import { romaji } from "./dunia-kata-taman.js?v=20261230a";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 非常口[ひじょうぐち]|pintu darurat; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
@@ -30,7 +30,7 @@ const KOSA = {
   "Matikan TV": ["Kesu artinya mematikan, dipakai untuk TV, lampu, dan api. Lawannya つける (tsukeru), menyalakan.", "つける|menyalakan; 電気[でんき]|lampu, listrik; リモコン|remote", "テレビを消[け]してください。|Tolong matikan TV-nya."],
 
   // Sendagi
-  "Shirose House": ["Hausu di papan ini berarti rumah kos atau share hōse, tempat beberapa penyewa tinggal di satu bangunan. Kamarmu ada di dalam.", "家[いえ]|rumah; 部屋[へや]|kamar; 家賃[やちん]|uang sewa", "シェアハウスに住[す]んでいます。|Saya tinggal di share house."],
+  "Shirose House": ["Hausu di papan ini berarti rumah kos atau share house, tempat beberapa penyewa tinggal di satu bangunan. Kamarmu ada di dalam.", "家[いえ]|rumah; 部屋[へや]|kamar; 家賃[やちん]|uang sewa", "シェアハウスに住[す]んでいます。|Saya tinggal di share house."],
   "Shirose Mart": ["Konbini adalah minimarket yang kebanyakan buka 24 jam. Selain makanan, di sini orang bisa bayar tagihan, kirim paket, dan tarik uang.", "買[か]い物[もの]|belanja; 袋[ふくろ]|kantong; レジ|kasir", "コンビニでお弁当[べんとう]を買[か]います。|Saya beli bento di minimarket."],
   "Klinik": ["Shinryōjo adalah klinik kecil untuk sakit ringan. Rumah sakit besar disebut 病院 (byōin). Bawa kartu asuransimu kalau berobat.", "医者[いしゃ]|dokter; 病院[びょういん]|rumah sakit; 風邪[かぜ]|masuk angin, flu", "診療所[しんりょうじょ]で薬[くすり]をもらいました。|Saya dapat obat di klinik."],
   "Bar Shirose · Game": ["Gēmu bā adalah bar tempat orang main game sambil minum. Di sini kamu bisa main semua mini game bahasa Jepang.", "遊[あそ]ぶ|bermain; 勝[か]つ|menang; 負[ま]ける|kalah", "友達[ともだち]とゲームをします。|Saya main game dengan teman."],
@@ -79,7 +79,7 @@ const KOSA = {
   "Mi cup": ["Kappumen adalah mi instan dalam cup. Banyak minimarket menyediakan air panas untuk langsung diseduh.", "お湯[ゆ]|air panas; 箸[はし]|sumpit; 待[ま]つ|menunggu", ""],
   "Es krim": ["Aisu adalah es krim, kependekan dari アイスクリーム. Es batu disebut 氷 (kōri).", "氷[こおり]|es batu; 冷[つめ]たい|dingin; 夏[なつ]|musim panas", ""],
   "Majalah": ["Zasshi artinya majalah. Koran disebut 新聞 (shinbun).", "新聞[しんぶん]|koran; 読[よ]む|membaca; 表紙[ひょうし]|sampul", ""],
-  "Kopi & ATM": ["Kōhii artinya kopi. ATM dibaca ē-tī-emu, dan ATM di minimarket memudahkan tarik uang di luar jam bank.", "砂糖[さとう]|gula; 銀行[ぎんこう]|bank; カード|kartu", "", "コーヒー"],
+  "Kopi & ATM": ["Kōhī artinya kopi. ATM dibaca ē-tī-emu, dan ATM di minimarket memudahkan tarik uang di luar jam bank.", "砂糖[さとう]|gula; 銀行[ぎんこう]|bank; カード|kartu", "", "コーヒー"],
 
   // klinik
   "Misi harian": ["Uketsuke adalah meja penerimaan. Di klinik, kantor, atau hotel, kamu selalu lapor dulu ke sini.", "名前[なまえ]|nama; 書[か]く|menulis; 番号[ばんごう]|nomor", "受付[うけつけ]で名前[なまえ]を書[か]いてください。|Silakan tulis nama di meja penerimaan."],

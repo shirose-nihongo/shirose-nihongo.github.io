@@ -248,7 +248,7 @@ body.dn-aktif{overflow:hidden}
 .dn-semi,.dn-gugur{--d:#f9bcd0;background-image:radial-gradient(ellipse 5px 3px,var(--d) 0 90%,transparent),radial-gradient(ellipse 3px 4px,var(--d) 0 90%,transparent);background-size:310px 310px,220px 220px;background-position:40px 30px,150px 120px;opacity:.8}
 .dn-gugur{--d:#d9702c}
 @keyframes dn-jatuh{to{background-position:350px 1270px,265px 810px}}
-.dn-osm{position:absolute;left:8px;bottom:6px;z-index:5;font-size:10px;line-height:1.4;color:#fff;background:#0007;padding:2px 7px;border-radius:6px;text-decoration:none}
+.dn-osm{position:absolute;left:8px;top:calc(env(safe-area-inset-top) + 72px);z-index:5;font-size:10px;line-height:1.4;color:#fff;background:#0007;padding:2px 7px;border-radius:6px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.dn-cuaca{animation:none}}
 
 /* karakter 3D: kanvas menumpang di atas SVG yang disembunyikan (ukuran dan jangkar tetap dari SVG) */
@@ -386,9 +386,14 @@ button.dn-koin{background:none;border:0;padding:0;box-shadow:none}
 .dn-kt-c{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 10px;border-radius:12px;background:#f6f7fc}
 .dn-dlg .dn-kt-c p{margin:0}.dn-kt-c b,.dn-kt-c i{display:block}.dn-kt-c i{color:#5a6083;font-size:.88em}
 .dn-dlg .dn-kt-j{display:block;width:100%}
-.dn-kt-n{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.dn-kt-n{display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:-14px;margin:4px -16px -14px;padding:6px 16px 10px;background:#fff}
 @media (min-width:700px),(orientation:landscape){.dn-dlg.dn-kt{left:auto;right:max(3%,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);width:min(43%,430px);max-height:94%}}
 @media (prefers-reduced-motion:reduce){.dn-fokus-gerak .dn-stage{transition:none}.dn-sorot,.dn-dlg.dn-kt{animation:none}}
 .dn-kt-l{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
 .dn-kt-l li{border-top:1px solid #dfe2f0;padding-top:3px}.dn-kt-l b{display:block;line-height:1.75}
 .dn-kt-c b rt,.dn-kt-l rt{font-size:.55em;font-weight:500;color:#5a6083}
+/* pelabuhan: 20 kapal rapat, jadi nama kapal berselang-seling dua baris supaya tidak saling menutupi */
+.dn-koin.turun small{position:relative;top:21px}
+/* papan toko yang tulisannya diganti (gambar petanya masih bertulisan nama lama) */
+.dn-papan{position:absolute;z-index:1;pointer-events:none}
+.dn-papan.malam{filter:brightness(.72)}
