@@ -116,7 +116,7 @@ const ROM = { し: "shi", じ: "ji", ち: "chi", ぢ: "ji", つ: "tsu", づ: "zu
 ["あいうえお", "kかきくけこ", "gがぎぐげご", "sさしすせそ", "zざじずぜぞ", "tたちつてと", "dだぢづでど", "nなにぬねの", "hはひふへほ", "bばびぶべぼ", "pぱぴぷぺぽ", "mまみむめも", "rらりるれろ"]
   .forEach(b => { const k = /[a-z]/.test(b[0]) ? b[0] : ""; [...b.slice(k.length)].forEach((h, i) => { ROM[h] ??= k + "aiueo"[i]; }); });
 const KECIL = { ゃ: "ya", ゅ: "yu", ょ: "yo", ぁ: "a", ぃ: "i", ぅ: "u", ぇ: "e", ぉ: "o" };
-function romaji(jp) {
+export function romaji(jp) {
   let r = "", dobel = false;
   for (const c0 of bacaan(jp)) {
     const c = c0 >= "ァ" && c0 <= "ヶ" ? String.fromCharCode(c0.charCodeAt(0) - 96) : c0;
