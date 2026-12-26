@@ -13,11 +13,11 @@ from scipy import ndimage as nd
 src, repo, *hanya = sys.argv[1:]
 PULAU = ("kebersihan", "kaigo", "makanan", "restoran", "pertanian", "konstruksi", "akomodasi", "peternakan", "perikanan", "mobil", "industri", "kayu", "angkutan", "hutan", "linen", "kereta", "perkapalan", "logistik", "daurulang")
 DALAM = ("aula", *("kelas-" + n for n in ("n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana")))   # bagian dalam sekolah
-PETA = {"sendagi": "kerajaan", "ueno": "ueno", "tokyotower": "tokyotower", "haneda": "haneda", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{n: n for n in DALAM}, **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
+PETA = {"sendagi": "kerajaan", "ueno": "ueno", "tokyotower": "tokyotower", "haneda": "haneda", "akihabara": "akihabara", "asakusa": "asakusa", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{n: n for n in DALAM}, **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
 GW, GH = 200, 112
 out = os.path.join(repo, "assets/dunia/kyoto")
 EMPAT = {m + j: m + j for m in ("semi", "panas", "gugur", "dingin") for j in ("", "-malam")}
-VARIAN = {"sendagi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan", "tokyotower", "haneda", *DALAM)}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
+VARIAN = {"sendagi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan", "tokyotower", "haneda", "akihabara", "asakusa", *DALAM)}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
 kota = os.path.join(repo, "assets/dunia/sendagi")   # tempat bervarian: satu gambar per suasana + satu set topeng benda depan
 js = os.path.join(repo, "js/dunia-kyoto.js")
 assert set(hanya) <= set(PETA), set(hanya) - set(PETA)
@@ -105,7 +105,7 @@ def olah(nama):
             alas |= ((px - x) / jari[0]) ** 2 + ((py - y + jari[1] * .5) / jari[1]) ** 2 < 1
     blok |= alas
     kecil = np.asarray(Image.fromarray((blok * 255).astype("u1")).resize((GW, GH), Image.BOX)) > 110
-    if nama in ("ueno", "tokyotower", "haneda", "sudou", "sekolah", "halaman", "kamar", "konbini", "klinik", "kafe", *DALAM):   # tutup kantong yang tak tersambung (belakang kasir, luar dinding)
+    if nama in ("ueno", "tokyotower", "haneda", "akihabara", "asakusa", "sudou", "sekolah", "halaman", "kamar", "konbini", "klinik", "kafe", *DALAM):   # tutup kantong yang tak tersambung (belakang kasir, luar dinding)
         if nama == "haneda":   # apron di belakang terminal lebih luas daripada trotoar, tetapi bukan tempat berjalan
             kecil[:int(GH * .6)] = True
         bagian, _ = nd.label(~kecil)

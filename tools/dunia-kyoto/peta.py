@@ -9,6 +9,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import benda as b
 import rakit as r
+import akihabara
+import asakusa
 import haneda
 import kelas
 import pelabuhan as teluk
@@ -192,7 +194,7 @@ def pasar():
 if __name__ == "__main__":
     keluar, nama = os.path.abspath(sys.argv[1]), sys.argv[2]
     r.siap()
-    {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
+    {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}[nama]()
     assert len(r.GRUP) < 255, "terlalu banyak benda untuk id 8-bit"
     with open(os.path.join(keluar, nama + (r.MUSIM and "-" + r.MUSIM) + ".json"), "w") as f:
         json.dump(r.GRUP, f)
