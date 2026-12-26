@@ -19,6 +19,7 @@
   .opt.ok{border:2px solid #2e9e5b}.opt.no{border:2px solid var(--accent)}
   .passage{white-space:pre-line;border-left:3px solid var(--line);padding-left:10px}
   audio,textarea{width:100%}
+  select{max-width:100%}
   a{color:var(--accent)}
 </style>
 </head>
@@ -94,6 +95,10 @@
       <li><a href="https://www.3anet.co.jp/np/resrcs/497120/">Unduh MP3 buku 3A</a> (gratis), lalu putar di bawah.</li>
     </ol>
   </div>
+  <h2>Playlist YouTube (suara asli pengajar)</h2>
+  <select id="pl" aria-label="Playlist"></select>
+  <iframe id="yt" title="Playlist YouTube" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p><a id="ytlink" target="_blank" rel="noopener">Buka di YouTube</a></p>
   <h2>Pemutar audio kamu</h2>
   <p>Ekstrak zip-nya dulu, lalu pilih file MP3. File hanya dibaca di perangkat ini, tidak diunggah.</p>
   <input type="file" id="file" accept="audio/*" multiple>
@@ -179,6 +184,24 @@ function latihan() {
 }
 $("ulang").onclick = latihan;
 latihan();
+
+// playlist YouTube
+[["ビジネス日本語 — Meshclass","PLkHEeWXju_r4eeLYIW05AWJkkylyFOVKM"],
+ ["Business Japanese — Marina","PLHuF2kLQvlSUIwtdk4DLWVMU8aXcGsMTd"],
+ ["ビジネス日本語 — UJS","PLOpG6qwwmWL-iSByKf0UqQl6dEQItRW8f"],
+ ["しごとの日本語 — じゃぱすた","PLlpVIbtDLEPVIDWFRSWxL5EU5VQiC00WQ"],
+ ["ビジネス日本語 & 文化 — Arai Academy","PLPQ5oki5hQdsvLYyZG_qIufAKr9Yn8GiL"],
+ ["BJT — nihongo class","PL0NV2hsu0fB-UfRiQ9bhW5sOVxJUNvleJ"],
+ ["仕事の日本語・敬語 — kt Japanese Learning","PL102pOGCTgO-6KPNjvzvB6fJJvXoJaqPw"],
+ ["ビジネス日本語会話 — mirai sensei","PLIm6EWIP99E79yIwotEfEFzF9bOzUMgbd"],
+ ["Shadowing — Haru Sensei","PLe_2fLQK424hl6RhGcaksHPN1xDSGxwsE"]
+].forEach(([n, id]) => $("pl").add(new Option(n, id)));
+const playlist = () => {
+  $("yt").src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + $("pl").value;
+  $("ytlink").href = "https://www.youtube.com/playlist?list=" + $("pl").value;
+};
+$("pl").onchange = playlist;
+playlist();
 
 // pemutar audio lokal
 let files = [], url = "";

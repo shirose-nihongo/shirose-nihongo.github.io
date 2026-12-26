@@ -28,6 +28,8 @@ await page.click("[data-t=dokkai]");
 await page.locator(".opt").first().click();
 assert.match(await page.textContent("#skor"), /dari 1 dijawab/);
 await page.click("[data-t=choukai]");
+assert.equal(await page.locator("#pl option").count(), 9);
+assert.match(await page.getAttribute("#yt", "src"), /videoseries\?list=PL/);
 await page.setInputFiles("#file", { name: "01.mp3", mimeType: "audio/mpeg", buffer: Buffer.from("x") });
 assert.equal(await page.locator("#track option").count(), 1);
 assert.equal(await page.locator("#daftar tr").count(), 11);
