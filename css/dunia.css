@@ -361,6 +361,8 @@ body.dn-aktif{overflow:hidden}
 .dn-mus .btn:not(.ghost) small{color:#fff}
 @media (max-width:700px){.dn-act{transition:bottom .25s}.dn-act.naik{bottom:27%}}
 
+.dn-spk{width:44px;height:44px;border:0;border-radius:50%;background:#fff0f2;font-size:1.1rem;line-height:1;vertical-align:middle;cursor:pointer}
+.dn-spk:focus-visible{outline:3px solid currentColor}
 /* ===== benda yang bisa diketuk (js/dunia-kata.js): kamera mendekat, sekitarnya meredup, kartu kosakata ===== */
 .dn-kt-t{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;border:2px solid #c8325a;box-shadow:0 1px 4px rgba(20,10,30,.5);z-index:4970;pointer-events:none}
 .dn-stage[data-hp] .dn-kt-t{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-width:1.5px}

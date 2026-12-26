@@ -37,17 +37,17 @@ export function pasangRumah(DN, { root, W, esc, S, nama, level, avatar }) {
   DN.tidur = () => {
     const me = document.getElementById("dn-me"), st = document.getElementById("dn-stage"); if (!me || !st) return;
     if (!kotak(`<b>おやすみなさい</b><p>Oyasuminasai. Selamat tidur… 💤</p><button class="btn ghost" onclick="DN.tutupDlg()">Bangun</button>`)) return;
-    me.__hadap = 0; me.__sprite?.(0, 0, false); me.classList.remove("flip"); me.classList.add("or-tidur");
+    me.__hadap = 0; me.__sprite?.(0, 0, false); me.classList.remove("flip"); me.classList.add("or-tidur"); DN.ucap("oyasumi");
     Object.assign(me.style, { left: "18.9%", top: "36%", zIndex: 460 });   // kepala tepat di bantal kiri
     st.insertAdjacentHTML("beforeend", `<div class="dn-gelap" aria-hidden="true"><span>Z</span><span>z</span><span>z</span></div>`);
-    jam = setTimeout(() => { if (!W() || W().scene !== "kamar") return; kotak(`<b>おはようございます！</b><p>Ohayō gozaimasu! Badan segar lagi, siap belajar.</p>${tutup}`); }, 6000);
+    jam = setTimeout(() => { if (!W() || W().scene !== "kamar") return; DN.ucap("ohayou"); kotak(`<b>おはようございます！</b><p>Ohayō gozaimasu! Badan segar lagi, siap belajar.</p>${tutup}`); }, 6000);
   };
 
   DN.masak = () => kotak(`<b>Masak 料理</b><p>Mau masak apa? Baca kalimat Jepangnya, lalu pilih bahan yang benar.</p>
     ${RESEP.map((r, i) => `<button class="btn" style="display:block;width:100%;margin:6px 0" onclick="DN.masakLangkah(${i},0)">${r.ikon} ${esc(r.nama)}</button>`).join("")}${tutup}`);
   DN.masakLangkah = (i, n) => {
     const r = RESEP[i], l = r.langkah[n];
-    if (!l) { kotak(`<div class="dn-jadi">${r.ikon}</div><b>できました！いただきます。</b><p>Dekimashita! Itadakimasu. ${esc(r.nama)} sudah jadi, selamat makan.</p><button class="btn" onclick="DN.masak()">Masak lagi</button> ${tutup}`); return; }
+    if (!l) { DN.ucap("dekimashita"); setTimeout(() => { if (document.querySelector(".dn-jadi")) DN.ucap("itadakimasu"); }, 1600); kotak(`<div class="dn-jadi">${r.ikon}</div><b>できました！いただきます。</b><p>Dekimashita! Itadakimasu. ${esc(r.nama)} sudah jadi, selamat makan.</p><button class="btn" onclick="DN.masak()">Masak lagi</button> <button class="btn ghost" onclick="DN.ucap('gochisousama');DN.tutupDlg()">ごちそうさま</button>`); return; }
     kotak(`<b>${r.ikon} Langkah ${n + 1} dari ${r.langkah.length}</b><p class="dn-jp">「${esc(l[0])}」</p><p><i>${esc(l[1])}</i></p><p id="dn-mk" role="status"></p>
       ${acak(l.slice(3)).map(b => `<button class="btn" onclick="DN.masakPilih(${i},${n},this)">${esc(b)}</button>`).join(" ")} <button class="btn ghost" onclick="DN.tutupDlg()">Batal</button>`);
     document.getElementById("dn-stage")?.insertAdjacentHTML("beforeend", `<span class="dn-asap" style="left:70%;top:24%;z-index:900" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`);

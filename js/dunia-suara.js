@@ -1,0 +1,31 @@
+/* DUNIA — suara karakter (rekaman di assets/dunia/suara/<id>.mp3, daftar teksnya di dunia-kalimat.js). Klip diunduh saat dibutuhkan saja; musik otomatis mengecil selama suara diputar (musik.js). */
+import { NPC, lawanNpc } from "./dunia-npc.js?v=20261229d";
+const K = "shirose-dunia-suara", CEWEK = new Set(["penjahit", "penjaga-buku", "penata-rias", "pendeta"]);
+export const kunci = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+export const aktif = () => localStorage.getItem(K) !== "0";
+export const setAktif = (b) => { localStorage.setItem(K, b ? "1" : "0"); if (!b) alat?.pause(); };
+/** "c" = suara cowok, "w" = suara cewek; id kosong = pemain */
+export const suaraNpc = (id) => (CEWEK.has(id) || (NPC[id] && lawanNpc(id).kar?.body === "female") ? "w" : "c");
+
+let alat = null;   // satu elemen untuk semua klip: iPhone hanya mengizinkan elemen yang sudah pernah diputar lewat sentuhan
+export function putar(id) {
+  if (!aktif()) return;
+  alat ||= new Audio(); alat.src = `./assets/dunia/suara/${id}.mp3`;
+  alat.play()?.catch(() => {});   // gagal unduh / diblokir browser: permainan jalan terus tanpa suara
+}
+export const ucap = (id, s) => putar("u-" + id + (s ? "-" + s : ""));
+export const salam = (jam = new Date().getHours()) => (jam >= 4 && jam < 11 ? "ohayou" : jam < 18 && jam >= 11 ? "konnichiwa" : "konbanwa");
+
+const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"] };
+/** ucapan saat pindah tempat: [id, suara] atau null. s = suara pemain */
+export function pindah(ke, dari, s) {
+  if (!dari) return null;
+  if (BUS.includes(ke) && BUS.includes(dari)) return ["bus-" + ke];
+  if (TOKO[ke]) return TOKO[ke];
+  if (TOKO[dari]) return [TOKO[dari][2]];
+  if (dari === "halaman" && ke === "kamar") return ["tadaima", s];
+  if (dari === "kamar" && ke === "halaman") return ["ittekimasu", s];
+  if (dari === "aula" && ke.startsWith("kelas-")) return ["shitsurei", s];
+  if (dari === "pelabuhan" && ke.startsWith("pulau")) return ["shukkou"];
+  return null;
+}
