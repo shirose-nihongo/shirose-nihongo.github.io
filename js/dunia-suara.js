@@ -1,7 +1,8 @@
 /* DUNIA — suara karakter (rekaman di assets/dunia/suara/<id>.mp3, daftar teksnya di dunia-kalimat.js). Klip diunduh saat dibutuhkan saja; musik otomatis mengecil selama suara diputar (musik.js). */
 import { NPC, lawanNpc } from "./dunia-npc.js?v=20261229d";
 const K = "shirose-dunia-suara", CEWEK = new Set(["penjahit", "penjaga-buku", "penata-rias", "pendeta"]);
-export const kunci = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+const TEKS = {};   // id klip -> kalimatnya: tempat baru yang belum direkam dibacakan suara bawaan perangkat
+export const kunci = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; const id = h.toString(36); TEKS[id] = s; return id; };
 export const aktif = () => localStorage.getItem(K) !== "0";
 export const setAktif = (b) => { localStorage.setItem(K, b ? "1" : "0"); if (!b) alat?.pause(); };
 /** "c" = suara cowok, "w" = suara cewek; id kosong = pemain */
@@ -10,7 +11,7 @@ export const suaraNpc = (id) => (CEWEK.has(id) || (NPC[id] && lawanNpc(id).kar?.
 let alat = null;   // satu elemen untuk semua klip: iPhone hanya mengizinkan elemen yang sudah pernah diputar lewat sentuhan
 export function putar(id) {
   if (!aktif()) return;
-  alat ||= new Audio(); alat.src = `./assets/dunia/suara/${id}.mp3`;
+  alat ||= new Audio(); alat.onerror = () => TEKS[id] && window.speakJP?.(TEKS[id]); alat.src = `./assets/dunia/suara/${id}.mp3`;
   alat.play()?.catch(() => {});   // gagal unduh / diblokir browser: permainan jalan terus tanpa suara
 }
 export const ucap = (id, s) => putar("u-" + id + (s ? "-" + s : ""));

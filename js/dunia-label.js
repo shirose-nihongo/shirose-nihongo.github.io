@@ -21,6 +21,9 @@ const JP = {
   "Cerita & Berita": "お話[はなし]とニュース", "Rak buku": "本棚[ほんだな]", "Meja tamu": "お客様席[きゃくさませき]", "Meja jendela": "窓側[まどがわ]の席[せき]",
   // tokyo tower, haneda
   "Tokyo Tower": "東京[とうきょう]タワー", "Kuil Zojoji": "増上寺[ぞうじょうじ]", "Kafe": "喫茶店[きっさてん]", "Toko oleh-oleh": "お土産屋[みやげや]", "Kios krep": "クレープ", "Koinobori": "こいのぼり", "Taksi": "タクシー",
+  // akihabara, asakusa
+  "Game center": "ゲームセンター", "Toko elektronik": "家電[かでん]", "Toko manga": "漫画[まんが]", "Komponen radio": "ラジオ会館[かいかん]", "Maid café": "メイド喫茶[きっさ]", "Stasiun Akihabara": "秋葉原駅[あきはばらえき]", "Kios takoyaki": "たこ焼[や]き",
+  "Kaminarimon": "雷門[かみなりもん]", "Jalan Nakamise": "仲見世[なかみせ]", "Kuil Sensoji": "浅草寺[せんそうじ]", "Pagoda": "五重塔[ごじゅうのとう]", "Ramalan": "おみくじ", "Toko senbei": "煎餅屋[せんべいや]", "Becak Jepang": "人力車[じんりきしゃ]",
   // ueno, sudou, sekolah
   "Balai Benten": "弁天堂[べんてんどう]", "Sewa perahu": "貸[か]しボート", "Teratai": "蓮[はす]", "Patung samurai": "銅像[どうぞう]", "Warung dango": "お団子屋[だんごや]", "Wisata Jepang": "観光案内[かんこうあんない]",
   "Kuil Benten": "弁財天[べんざいてん]", "Tangga": "階段[かいだん]", "Atas air terjun": "滝[たき]", "Gubuk kuil": "お堂[どう]", "Tanjakan": "坂道[さかみち]", "Taman bermain": "遊[あそ]び場[ば]", "Tepi kolam": "池[いけ]",
