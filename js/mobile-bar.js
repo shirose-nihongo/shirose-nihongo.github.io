@@ -13,6 +13,15 @@
   function musikOn() { try { if (window.Musik) return window.Musik.aktif(); return (JSON.parse(localStorage.getItem("shirose-musik") || "{}")).aktif !== false; } catch (e) { return true; } }
   function musikLabel() { return musikOn() ? "🎵 Musik: nyala" : "🔇 Musik: mati"; }
   function musikSync() { var t = document.getElementById("musik-btn"); if (t) t.textContent = musikOn() ? "🎵 Musik" : "🔇 Musik"; var p = document.querySelector('[data-t="__musik"]'); if (p) p.textContent = musikLabel(); }
+  function musikMenu(m) {
+    var M = window.Musik, on = musikOn(), kini = M && M.lagu();
+    m.innerHTML = "";
+    function baris(teks, aktif, klik) { var b = document.createElement("button"); b.type = "button"; b.textContent = teks; b.classList.toggle("on", aktif); b.setAttribute("aria-pressed", aktif); b.addEventListener("click", function () { klik(); musikSync(); musikMenu(m); }); m.appendChild(b); }
+    baris(on ? "🔇 Matikan musik" : "🎵 Nyalakan musik", false, musikToggle);
+    if (!M) return;
+    var j = document.createElement("small"); j.textContent = "Lagu lobby & belajar"; j.style.cssText = "display:block;padding:8px 12px 4px;color:var(--gray)"; m.appendChild(j);
+    [{ id: null, nama: "🔀 Bergantian" }].concat(M.daftar).forEach(function (l) { baris(l.nama, on && l.id === kini, function () { M.setLagu(l.id); }); });
+  }
   function musikToggle() {
     try { if (window.Musik) window.Musik.setAktif(!window.Musik.aktif()); else { var s = JSON.parse(localStorage.getItem("shirose-musik") || "{}"); s.aktif = s.aktif === false; localStorage.setItem("shirose-musik", JSON.stringify(s)); } } catch (e) {}
     musikSync();
@@ -85,7 +94,7 @@
         if (it[0] === "__fitur") { openNote(); return; }
         if (it[0] === "__saran") { if (window.bukaSaran) window.bukaSaran(); return; }
         if (it[0] === "__teman") { temanToggle(); return; }
-        if (it[0] === "__musik") { musikToggle(); return; }
+        if (it[0] === "__musik") { document.getElementById("musik-btn").click(); return; }
         if (it[0] === "__sswaa") { if (window.SSW && window.SSW.prefs) window.SSW.prefs(); return; }
         var real = document.getElementById(it[0]); if (real) real.click();
       });
@@ -113,9 +122,12 @@
       tr.insertBefore(tb, wrap.nextSibling);
     }
     if (!document.getElementById("musik-btn")) {   // desktop: tombol musik di samping Teman
-      var mb = document.createElement("button"); mb.type = "button"; mb.id = "musik-btn"; mb.className = "th-btn"; mb.title = "Musik nyala / mati"; mb.textContent = musikOn() ? "🎵 Musik" : "🔇 Musik";
-      mb.addEventListener("click", musikToggle);
-      var tt = document.getElementById("teman-btn"); tr.insertBefore(mb, tt ? tt.nextSibling : wrap.nextSibling);
+      var mb = document.createElement("button"); mb.type = "button"; mb.id = "musik-btn"; mb.className = "th-btn"; mb.title = "Pilih lagu / matikan musik"; mb.setAttribute("aria-haspopup", "true"); mb.textContent = musikOn() ? "🎵 Musik" : "🔇 Musik";
+      var mw = document.createElement("div"), mm = document.createElement("div"); mw.className = "th-wrap"; mm.className = "th-menu"; mm.id = "musik-menu"; mw.appendChild(mb); mw.appendChild(mm);
+      mb.addEventListener("click", function () { musikMenu(mm); mm.classList.toggle("open"); });
+      document.addEventListener("click", function (e) { if (!e.composedPath().includes(mw)) mm.classList.remove("open"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") mm.classList.remove("open"); });
+      var tt = document.getElementById("teman-btn"); tr.insertBefore(mw, tt ? tt.nextSibling : wrap.nextSibling);
     }
     return true;
   }

@@ -7,7 +7,7 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261227a";
+import { Musik } from "./musik.js?v=20261231d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261223c";
 
