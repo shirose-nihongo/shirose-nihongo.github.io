@@ -5,7 +5,7 @@
  * Route    : #dunia
  * ===================================================================== */
 import { labelId, papanNama, furi } from "./dunia-label.js?v=20261233a";
-import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261230f";   // benda yang bisa diketuk
+import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261232q";   // benda yang bisa diketuk
 import { lengkapi } from "./dunia-kosakata.js?v=20261233a";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
 import { Musik } from "./musik.js?v=20261233a";
@@ -185,8 +185,8 @@ export const SCENES = {
       { x: 50, y: 53, aksi: "masuk", ke: "kamar", label: "Rumah kamu" },
       { x: 37, y: 69, aksi: "kelas", label: "Papan info", menu: [{ label: "Pilih Level N5–N1", route: "pilih-level" }, { label: "Peringkat", route: "leaderboard" }] },
       { x: 58.5, y: 65, aksi: "npc", npc: "shien", label: "Kak Nisa" },
-      { x: 82, y: 74, aksi: "info", asap: 1, label: "Tempat ngerokok 喫煙所", tombol: "🚬 Nongkrong di 喫煙所", kata: [["ここでタバコを吸ってもいいですか。", "Koko de tabako o sutte mo ii desu ka.", "Boleh merokok di sini?"], ["ライターを貸してください。", "Raitā o kashite kudasai.", "Tolong pinjamkan korek."], ["吸いがらは灰皿に捨ててください。", "Suigara wa haizara ni sutete kudasai.", "Buang puntungnya ke asbak, ya."], ["歩きタバコは禁止です。", "Aruki-tabako wa kinshi desu.", "Merokok sambil jalan dilarang."]], catatan: "Di Jepang merokok baru boleh mulai umur 20 tahun, dan di tempat umum hanya di area bertanda 喫煙所." },
-      { x: 65.6, y: 69, aksi: "info", label: "Mesin minuman 自動販売機", kata: [["温かいお茶が飲みたいです。", "Atatakai ocha ga nomitai desu.", "Saya ingin minum teh hangat."], ["お金が戻ってきません。", "Okane ga modotte kimasen.", "Uang saya tidak kembali."]] },
+      { x: 82, y: 74, aksi: "info", asap: 1, label: "Tempat ngerokok 喫煙所", tombol: "🚬 Nongkrong di 喫煙所", kata: [["ここでタバコを吸ってもいいですか。", "Koko de tabako o sutte mo ii desu ka.", "Boleh merokok di sini?"], ["ライターを貸してください。", "Raitā o kashite kudasai.", "Tolong pinjamkan korek."]], catatan: "Di Jepang merokok baru boleh mulai umur 20 tahun, dan di tempat umum hanya di area bertanda 喫煙所." },
+      { x: 65.6, y: 69, aksi: "info", label: "Mesin minuman 自動販売機", kata: [["温かいお茶が飲みたいです。", "Atatakai ocha ga nomitai desu.", "Saya ingin minum teh hangat."]] },
     ],
   },
   kamar: {
@@ -201,7 +201,7 @@ export const SCENES = {
       { x: 51.4, y: 64.5, kecil: 1, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
       { x: 31.3, y: 68.1, aksi: "olahraga", label: "Olahraga", tombol: "💪 Olahraga" },
       { x: 81.6, y: 67.5, kecil: 1, aksi: "kelas", label: "Foto-foto Jepang", menu: [{ label: "🗾 Seputar Jepang", route: "lainnya" }, { label: "🎌 Budaya Jepang", route: "budaya" }, { label: "🗺️ Wisata Jepang", route: "peta" }, { label: "💴 Info gaji & nenkin", route: "info-jepang" }] },
-      { x: 76.0, y: 79.3, aksi: "info", label: "Akuarium 水槽", kata: [["魚に餌をやります。", "Sakana ni esa o yarimasu.", "Saya memberi makan ikan."], ["水がきれいですね。", "Mizu ga kirei desu ne.", "Airnya jernih, ya."]] },
+      { x: 76.0, y: 79.3, aksi: "info", label: "Akuarium 水槽", kata: [["水がきれいですね。", "Mizu ga kirei desu ne.", "Airnya jernih, ya."]] },
     ],
   },
   konbini: {
@@ -215,7 +215,7 @@ export const SCENES = {
       { x: 26.2, y: 71.9, aksi: "info", label: "Mi cup カップ麺", kata: [["お湯はありますか。", "O-yu wa arimasu ka.", "Ada air panas?"], ["三分待ってください。", "Sanpun matte kudasai.", "Tunggu tiga menit."]] },
       { x: 56.0, y: 67.0, aksi: "info", label: "Es krim アイス", kata: [["アイスを食べましょう。", "Aisu o tabemashō.", "Ayo makan es krim."]] },
       { x: 82.7, y: 70.5, aksi: "info", label: "Majalah 雑誌", kata: [["この雑誌はいくらですか。", "Kono zasshi wa ikura desu ka.", "Majalah ini berapa harganya?"]] },
-      { x: 60.7, y: 43.4, aksi: "info", label: "Kopi & ATM", kata: [["ホットコーヒーのＭをください。", "Hotto kōhī no emu o kudasai.", "Minta kopi panas ukuran M."], ["お金をおろしたいです。", "Okane o oroshitai desu.", "Saya ingin tarik uang."]] },
+      { x: 60.7, y: 43.4, aksi: "info", label: "Kopi & ATM", kata: [["ホットコーヒーのＭをください。", "Hotto kōhī no emu o kudasai.", "Minta kopi panas ukuran M."]] },
     ],
   },
   klinik: {
@@ -224,9 +224,9 @@ export const SCENES = {
       { x: 50.0, y: 82.3, aksi: "keluar", label: "Keluar" },
       { x: 74.4, y: 50.8, nx: 73.4, ny: 40.9, npc: "dokter", aksi: "fitur", dalam: 1, label: "Misi harian", route: "misi" },
       { x: 27.8, y: 48.4, aksi: "info", label: "Ranjang periksa 診察", kata: [["どこが痛いですか。", "Doko ga itai desu ka.", "Bagian mana yang sakit?"], ["昨日から熱があります。", "Kinō kara netsu ga arimasu.", "Saya demam sejak kemarin."], ["頭が痛いです。", "Atama ga itai desu.", "Kepala saya sakit."], ["口を開けてください。", "Kuchi o akete kudasai.", "Tolong buka mulutnya."]] },
-      { x: 39.0, y: 38.0, aksi: "info", label: "Lemari obat 薬", kata: [["この薬は一日に三回飲んでください。", "Kono kusuri wa ichinichi ni sankai nonde kudasai.", "Minum obat ini tiga kali sehari."], ["食後に飲みます。", "Shokugo ni nomimasu.", "Diminum sesudah makan."], ["薬にアレルギーがあります。", "Kusuri ni arerugī ga arimasu.", "Saya punya alergi obat."]] },
+      { x: 39.0, y: 38.0, aksi: "info", label: "Lemari obat 薬", kata: [["この薬は一日に三回飲んでください。", "Kono kusuri wa ichinichi ni sankai nonde kudasai.", "Minum obat ini tiga kali sehari."],  ["薬にアレルギーがあります。", "Kusuri ni arerugī ga arimasu.", "Saya punya alergi obat."]] },
       { x: 52.6, y: 38.7, aksi: "info", label: "Periksa mata 視力検査", kata: [["右ですか、左ですか。", "Migi desu ka, hidari desu ka.", "Kanan atau kiri?"], ["よく見えません。", "Yoku miemasen.", "Tidak terlihat jelas."]] },
-      { x: 46.0, y: 63.4, aksi: "info", label: "Ruang tunggu 待合室", kata: [["マイナ保険証か資格確認書を見せてください。", "Maina hokenshō ka shikaku kakuninsho o misete kudasai.", "Tolong perlihatkan My Number Card atau surat konfirmasi asuransinya."], ["名前を呼ばれるまで待ちます。", "Namae o yobareru made machimasu.", "Saya menunggu sampai nama saya dipanggil."]], catatan: "Kartu asuransi lama (保険証) sudah tidak diterbitkan sejak Desember 2024." },
+      { x: 46.0, y: 63.4, aksi: "info", label: "Ruang tunggu 待合室", kata: [["ここで待ってください。", "Koko de matte kudasai.", "Silakan tunggu di sini."]], catatan: "Kartu asuransi lama (保険証) sudah tidak diterbitkan sejak Desember 2024." },
     ],
   },
   kafe: {
@@ -234,8 +234,8 @@ export const SCENES = {
     titik: [
       { x: 50.0, y: 82.3, aksi: "keluar", label: "Keluar" },
       { x: 69.1, y: 48.9, nx: 68.3, ny: 39.0, npc: "barista", aksi: "fitur", dalam: 1, label: "Cerita & Berita", route: "cerita" },
-      { x: 26.6, y: 42.4, aksi: "info", label: "Rak buku 本棚", kata: [["この本を借りてもいいですか。", "Kono hon o karite mo ii desu ka.", "Boleh saya pinjam buku ini?"], ["まだ半分しか読んでいません。", "Mada hanbun shika yonde imasen.", "Saya baru membaca setengahnya."]] },
-      { x: 48.0, y: 46.1, aksi: "info", label: "Meja tamu", kata: [["ホットコーヒーをお願いします。", "Hotto kōhī o onegai shimasu.", "Minta kopi panas."], ["ケーキセットはいくらですか。", "Kēki setto wa ikura desu ka.", "Paket kuenya berapa?"], ["お会計は別々でお願いします。", "O-kaikei wa betsubetsu de onegai shimasu.", "Tolong bayarnya dipisah."]] },
+      { x: 26.6, y: 42.4, aksi: "info", label: "Rak buku 本棚", kata: [["この本を借りてもいいですか。", "Kono hon o karite mo ii desu ka.", "Boleh saya pinjam buku ini?"]] },
+      { x: 48.0, y: 46.1, aksi: "info", label: "Meja tamu", kata: [["ホットコーヒーをお願いします。", "Hotto kōhī o onegai shimasu.", "Minta kopi panas."], ["ケーキセットはいくらですか。", "Kēki setto wa ikura desu ka.", "Paket kuenya berapa?"]] },
       { x: 28.0, y: 67.4, aksi: "info", label: "Meja jendela", kata: [["ここに座ってもいいですか。", "Koko ni suwatte mo ii desu ka.", "Boleh duduk di sini?"], ["ワイファイはありますか。", "Waifai wa arimasu ka.", "Ada Wi-Fi?"]] },
     ],
   },
@@ -243,11 +243,11 @@ export const SCENES = {
     bg: "sendagi/ueno", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, jumlah: 9, nama: "Taman Ueno · Kolam Shinobazu", spawn: [21, 93], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 18, y: 92.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("ueno") },
-      { x: 38, y: 50, aksi: "info", label: "Balai Benten 弁天堂", kata: [["お寺でお参りをします。", "O-tera de omairi o shimasu.", "Saya berdoa di kuil."], ["弁天様は音楽と知恵の神様です。", "Benten-sama wa ongaku to chie no kamisama desu.", "Benten adalah dewi musik dan kebijaksanaan."]] },
+      { x: 38, y: 50, aksi: "info", label: "Balai Benten 弁天堂", kata: [["このお寺は古いです。", "Kono o-tera wa furui desu.", "Kuil ini tua."]] },
       { x: 66, y: 71, aksi: "info", label: "Sewa perahu 貸ボート", kata: [["ボートに乗りましょう。", "Bōto ni norimashō.", "Ayo naik perahu."], ["一時間いくらですか。", "Ichijikan ikura desu ka.", "Satu jam berapa?"]] },
       { x: 27, y: 70, aksi: "info", label: "Teratai 蓮", kata: [["夏に蓮の花が咲きます。", "Natsu ni hasu no hana ga sakimasu.", "Bunga teratai mekar di musim panas."], ["不忍池はとても広いです。", "Shinobazu no ike wa totemo hiroi desu.", "Kolam Shinobazu sangat luas."]] },
-      { x: 89, y: 56, aksi: "info", label: "Patung samurai 銅像", kata: [["銅像の前で待ち合わせしましょう。", "Dōzō no mae de machiawase shimashō.", "Mari janjian di depan patung."], ["写真を撮ってもらえますか。", "Shashin o totte moraemasu ka.", "Bisa tolong fotokan?"]] },
-      { x: 78, y: 91, aksi: "info", label: "Warung dango", kata: [["お団子を二本ください。", "O-dango o nihon kudasai.", "Minta dua tusuk dango."], ["桜を見ながら食べます。", "Sakura o minagara tabemasu.", "Makan sambil melihat sakura."]] },
+      { x: 89, y: 56, aksi: "info", label: "Patung samurai 銅像", kata: [["この人は誰ですか。", "Kono hito wa dare desu ka.", "Orang ini siapa?"]] },
+      { x: 78, y: 91, aksi: "info", label: "Warung dango", kata: [["お団子を二本ください。", "O-dango o nihon kudasai.", "Minta dua tusuk dango."]] },
       { x: 80, y: 40, aksi: "route", route: "peta", label: "Wisata Jepang" },
     ],
   },
@@ -257,15 +257,15 @@ export const SCENES = {
     titik: [
       { x: 86.4, y: 88.6, aksi: "kelas", label: "Stasiun Shibuya", tanya: "Mau naik kereta ke mana?", menu: [{ label: "🌃 Shinjuku", ke: "shinjuku" }] },
       { x: 23, y: 97.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shibuya") },
-      { x: 61.5, y: 86, aksi: "info", label: "Patung Hachiko ハチ公", kata: [["ハチ公の前で待ち合わせしましょう。", "Hachikō no mae de machiawase shimashō.", "Mari janjian di depan Hachiko."], ["ハチは毎日、駅で主人を待っていました。", "Hachi wa mainichi, eki de shujin o matte imashita.", "Setiap hari Hachi menunggu tuannya di stasiun."], ["今、どこにいますか。", "Ima, doko ni imasu ka.", "Sekarang kamu di mana?"]] },
-      { x: 48, y: 61, aksi: "info", label: "Penyeberangan Shibuya スクランブル交差点", kata: [["信号が青になりました。", "Shingō ga ao ni narimashita.", "Lampunya sudah hijau."], ["赤信号では止まってください。", "Aka-shingō de wa tomatte kudasai.", "Berhentilah saat lampu merah."], ["人が多いですね。", "Hito ga ōi desu ne.", "Orangnya banyak, ya."]] },
+      { x: 61.5, y: 86, aksi: "info", label: "Patung Hachiko ハチ公", kata: [["銅像の前で会いましょう。", "Dōzō no mae de aimashō.", "Mari bertemu di depan patung."], ["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."]] },
+      { x: 48, y: 61, aksi: "info", label: "Penyeberangan Shibuya スクランブル交差点", kata: [["信号が青になりました。", "Shingō ga ao ni narimashita.", "Lampunya sudah hijau."],  ["人が多いですね。", "Hito ga ōi desu ne.", "Orangnya banyak, ya."]] },
       { x: 17, y: 59.5, aksi: "route", route: "shop", label: "Shirose 100 · Belanja" },
       { x: 47.6, y: 48, aksi: "route", route: "cerita", label: "Kafe & Buku · Cerita" },
       { x: 76.6, y: 23.6, aksi: "route", route: "choukai", label: "Toko Musik · Choukai" },
       { x: 39.2, y: 25, aksi: "route", route: "game", label: "Game Center" },
-      { x: 28.2, y: 29.6, aksi: "info", label: "Gang ramen ラーメン横丁", kata: [["ラーメンを一つお願いします。", "Rāmen o hitotsu onegai shimasu.", "Minta satu ramen."], ["豚肉が入っていないラーメンはありますか。", "Butaniku ga haitte inai rāmen wa arimasu ka.", "Ada ramen yang tidak pakai daging babi?"], ["替え玉をください。", "Kaedama o kudasai.", "Minta tambah mi."]] },
-      { x: 76.4, y: 55.4, aksi: "info", label: "Department store 百貨店", kata: [["これを試着してもいいですか。", "Kore o shichaku shite mo ii desu ka.", "Boleh saya coba ini?"], ["もう少し大きいサイズはありますか。", "Mō sukoshi ōkii saizu wa arimasu ka.", "Ada ukuran yang sedikit lebih besar?"], ["カードで払えますか。", "Kādo de haraemasu ka.", "Bisa bayar pakai kartu?"]] },
-      { x: 71.6, y: 82.4, aksi: "info", label: "Pos polisi 交番", kata: [["財布を落としました。", "Saifu o otoshimashita.", "Dompet saya jatuh (hilang)."], ["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["まっすぐ行って、右に曲がってください。", "Massugu itte, migi ni magatte kudasai.", "Jalan lurus, lalu belok kanan."]] },
+      { x: 28.2, y: 29.6, aksi: "info", label: "Gang ramen ラーメン横丁", kata: [["ラーメンを一つお願いします。", "Rāmen o hitotsu onegai shimasu.", "Minta satu ramen."], ["豚肉が入っていますか。", "Butaniku ga haitte imasu ka.", "Ada daging babinya?"]] },
+      { x: 76.4, y: 55.4, aksi: "info", label: "Department store 百貨店", kata: [["これをください。", "Kore o kudasai.", "Saya mau yang ini."], ["もう少し大きいサイズはありますか。", "Mō sukoshi ōkii saizu wa arimasu ka.", "Ada ukuran yang sedikit lebih besar?"], ["カードで払えますか。", "Kādo de haraemasu ka.", "Bisa bayar pakai kartu?"]] },
+      { x: 71.6, y: 82.4, aksi: "info", label: "Pos polisi 交番", kata: [["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["まっすぐ行って、右に曲がってください。", "Massugu itte, migi ni magatte kudasai.", "Jalan lurus, lalu belok kanan."]] },
     ],
   },
   shinjuku: {
@@ -273,27 +273,27 @@ export const SCENES = {
     titik: [
       { x: 17.6, y: 95.6, aksi: "kelas", label: "Stasiun Shinjuku", tanya: "Mau naik kereta ke mana?", menu: [{ label: "🚦 Shibuya", ke: "shibuya" }] },
       { x: 62, y: 88.6, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shinjuku") },
-      { x: 50, y: 60, aksi: "info", label: "Gerbang Kabukicho 歌舞伎町", kata: [["夜の新宿はにぎやかです。", "Yoru no Shinjuku wa nigiyaka desu.", "Shinjuku di malam hari ramai."], ["けっこうです。", "Kekkō desu.", "Tidak, terima kasih (menolak ajakan)."], ["終電は何時ですか。", "Shūden wa nan-ji desu ka.", "Kereta terakhir jam berapa?"]], catatan: "Kalau ada orang di jalan yang mengajak masuk ke bar (客引き), tolak dengan sopan dan jalan terus." },
-      { x: 50, y: 40.4, aksi: "info", label: "Bioskop naga 映画館", kata: [["大人二枚ください。", "Otona nimai kudasai.", "Minta dua tiket dewasa."], ["字幕がありますか。", "Jimaku ga arimasu ka.", "Ada teks terjemahannya?"], ["映画は何時に始まりますか。", "Eiga wa nan-ji ni hajimarimasu ka.", "Filmnya mulai jam berapa?"]] },
-      { x: 74, y: 34.6, aksi: "info", label: "Kucing raksasa 巨大な猫", kata: [["大きい猫が見えます。", "Ōkii neko ga miemasu.", "Terlihat kucing besar."], ["本物みたいですね。", "Honmono mitai desu ne.", "Seperti asli, ya."], ["一緒に写真を撮りましょう。", "Issho ni shashin o torimashō.", "Ayo foto bersama."]] },
+      { x: 50, y: 60, aksi: "info", label: "Gerbang Kabukicho 歌舞伎町", kata: [["夜の新宿はにぎやかです。", "Yoru no Shinjuku wa nigiyaka desu.", "Shinjuku di malam hari ramai."], ["けっこうです。", "Kekkō desu.", "Tidak, terima kasih (menolak ajakan)."], ["駅はどこですか。", "Eki wa doko desu ka.", "Stasiunnya di mana?"]], catatan: "Kalau ada orang di jalan yang mengajak masuk ke bar (客引き), tolak dengan sopan dan jalan terus." },
+      { x: 50, y: 40.4, aksi: "info", label: "Bioskop naga 映画館", kata: [["大人二枚ください。", "Otona nimai kudasai.", "Minta dua tiket dewasa."],  ["映画は何時に始まりますか。", "Eiga wa nan-ji ni hajimarimasu ka.", "Filmnya mulai jam berapa?"]] },
+      { x: 74, y: 34.6, aksi: "info", label: "Kucing raksasa 巨大な猫", kata: [["大きい猫が見えます。", "Ōkii neko ga miemasu.", "Terlihat kucing besar."], ["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."], ["一緒に写真を撮りましょう。", "Issho ni shashin o torimashō.", "Ayo foto bersama."]] },
       { x: 17.6, y: 51, aksi: "info", label: "Gang kenangan 思い出横丁", kata: [["焼き鳥を三本ください。", "Yakitori o sanbon kudasai.", "Minta tiga tusuk yakitori."], ["お酒は飲めません。", "Osake wa nomemasen.", "Saya tidak bisa minum alkohol."], ["お茶をお願いします。", "Ocha o onegai shimasu.", "Minta teh."]], catatan: "Banyak kedai kecil di sini menyajikan alkohol dan daging babi. Tanya dulu: 豚肉が入っていますか。" },
       { x: 80.6, y: 65.6, aksi: "route", route: "kaiwa", label: "Golden Gai · Kaiwa" },
       { x: 61.4, y: 26.6, aksi: "route", route: "rangkuman", label: "Toko Buku · Rangkuman" },
-      { x: 89.4, y: 34.4, aksi: "info", label: "Toko elektronik 家電量販店", kata: [["このカメラはいくらですか。", "Kono kamera wa ikura desu ka.", "Kamera ini berapa harganya?"], ["もう少し安くなりますか。", "Mō sukoshi yasuku narimasu ka.", "Bisa lebih murah sedikit?"], ["保証書はついていますか。", "Hoshōsho wa tsuite imasu ka.", "Ada kartu garansinya?"]] },
-      { x: 9.4, y: 34.4, aksi: "info", label: "Menara kembar 都庁", kata: [["展望室は無料です。", "Tenbōshitsu wa muryō desu.", "Ruang pandangnya gratis."], ["エレベーターで四十五階まで上がります。", "Erebētā de yonjūgo-kai made agarimasu.", "Naik lift sampai lantai 45."], ["天気がいい日は富士山が見えます。", "Tenki ga ii hi wa Fuji-san ga miemasu.", "Kalau cuaca cerah, Gunung Fuji terlihat."]] },
-      { x: 42, y: 87.6, aksi: "info", label: "Pos polisi 交番", kata: [["道に迷いました。", "Michi ni mayoimashita.", "Saya tersesat."], ["東口はどちらですか。", "Higashi-guchi wa dochira desu ka.", "Pintu keluar timur di sebelah mana?"], ["地図を見せてください。", "Chizu o misete kudasai.", "Tolong perlihatkan petanya."]] },
+      { x: 89.4, y: 34.4, aksi: "info", label: "Toko elektronik 家電量販店", kata: [["このカメラはいくらですか。", "Kono kamera wa ikura desu ka.", "Kamera ini berapa harganya?"], ["もう少し安くなりますか。", "Mō sukoshi yasuku narimasu ka.", "Bisa lebih murah sedikit?"], ["これをください。", "Kore o kudasai.", "Saya mau yang ini."]] },
+      { x: 9.4, y: 34.4, aksi: "info", label: "Menara kembar 都庁", kata: [["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."], ["天気がいい日は富士山が見えます。", "Tenki ga ii hi wa Fuji-san ga miemasu.", "Kalau cuaca cerah, Gunung Fuji terlihat."]] },
+      { x: 42, y: 87.6, aksi: "info", label: "Pos polisi 交番", kata: [["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["東口はどちらですか。", "Higashi-guchi wa dochira desu ka.", "Pintu keluar timur di sebelah mana?"], ["地図を見せてください。", "Chizu o misete kudasai.", "Tolong perlihatkan petanya."]] },
     ],
   },
   tokyotower: {
     bg: "sendagi/tokyotower", varian: "jam", ratio: "1344/756", luas: 2100, jumlah: 9, nama: "Tokyo Tower · Taman Shiba", spawn: [24, 88], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 18, y: 92, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("tokyotower") },
-      { x: 50, y: 71.5, aksi: "info", polos: 1, label: "Tokyo Tower 東京タワー", kata: [["東京タワーの高さは三百三十三メートルです。", "Tōkyō Tawā no takasa wa sanbyaku sanjūsan mētoru desu.", "Tinggi Tokyo Tower 333 meter."], ["展望台までの切符を二枚ください。", "Tenbōdai made no kippu o nimai kudasai.", "Minta dua tiket ke dek pandang."], ["天気がいい日は富士山が見えます。", "Tenki ga ii hi wa Fujisan ga miemasu.", "Kalau cuaca cerah, Gunung Fuji kelihatan."]] },
+      { x: 50, y: 71.5, aksi: "info", polos: 1, label: "Tokyo Tower 東京タワー", kata: [["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."], ["大人二枚ください。", "Otona ni-mai kudasai.", "Minta dua tiket dewasa."], ["天気がいい日は富士山が見えます。", "Tenki ga ii hi wa Fujisan ga miemasu.", "Kalau cuaca cerah, Gunung Fuji kelihatan."]] },
       { x: 17, y: 57, aksi: "info", label: "Kuil Zojoji 増上寺", kata: [["増上寺は東京タワーの近くにあります。", "Zōjōji wa Tōkyō Tawā no chikaku ni arimasu.", "Kuil Zojoji ada di dekat Tokyo Tower."], ["門の前で写真を撮りましょう。", "Mon no mae de shashin o torimashō.", "Ayo berfoto di depan gerbang."]] },
       { x: 76, y: 62, aksi: "info", label: "Kafe 喫茶店", kata: [["窓から東京タワーが見えます。", "Mado kara Tōkyō Tawā ga miemasu.", "Dari jendela kelihatan Tokyo Tower."], ["アイスコーヒーを一つください。", "Aisu kōhī o hitotsu kudasai.", "Minta satu es kopi."]] },
-      { x: 90, y: 62, aksi: "info", label: "Toko oleh-oleh お土産", kata: [["お土産を買いたいです。", "O-miyage o kaitai desu.", "Saya mau beli oleh-oleh."], ["これを包んでもらえますか。", "Kore o tsutsunde moraemasu ka.", "Bisa tolong dibungkus?"]] },
+      { x: 90, y: 62, aksi: "info", label: "Toko oleh-oleh お土産", kata: [["お土産を買いたいです。", "O-miyage o kaitai desu.", "Saya mau beli oleh-oleh."], ["これをください。", "Kore o kudasai.", "Saya mau yang ini."]] },
       { x: 73, y: 79, aksi: "info", label: "Kios krep クレープ", kata: [["いちごのクレープをください。", "Ichigo no kurēpu o kudasai.", "Minta krep stroberi."], ["ここで食べてもいいですか。", "Koko de tabete mo ii desu ka.", "Boleh makan di sini?"]] },
-      { x: 31, y: 86, aksi: "info", label: "Koinobori こいのぼり", kata: [["五月五日はこどもの日です。", "Gogatsu itsuka wa Kodomo no Hi desu.", "Tanggal 5 Mei adalah Hari Anak."], ["こいのぼりが風で泳いでいます。", "Koinobori ga kaze de oyoide imasu.", "Koinobori berenang ditiup angin."]] },
+      { x: 31, y: 86, aksi: "info", label: "Koinobori こいのぼり", kata: [["五月五日はこどもの日です。", "Gogatsu itsuka wa Kodomo no Hi desu.", "Tanggal 5 Mei adalah Hari Anak."], ["とても大きいですね。", "Totemo ōkii desu ne.", "Besar sekali, ya."]] },
     ],
   },
   akihabara: {
@@ -327,8 +327,8 @@ export const SCENES = {
     titik: [
       { x: 18, y: 80, aksi: "kelas", label: "Halte bus", tanya: "Mau pergi ke mana?", menu: bus("haneda") },
       { x: 50, y: 67.5, aksi: "pilih", ssw: K("penerbangan").ssw, polos: 1, label: "Masuk lobi Penerbangan" },
-      { x: 26.9, y: 67.5, aksi: "masuk", ke: "bandara", polos: 1, label: "Kedatangan 到着", kata: [["荷物はどこで受け取りますか。", "Nimotsu wa doko de uketorimasu ka.", "Bagasi diambil di mana?"], ["到着ロビーで待っています。", "Tōchaku robī de matte imasu.", "Saya menunggu di lobi kedatangan."], ["入国カードを書いてください。", "Nyūkoku kādo o kaite kudasai.", "Silakan isi kartu masuk negara."]] },
-      { x: 73.1, y: 67.5, aksi: "info", polos: 1, label: "Keberangkatan 出発", kata: [["パスポートを見せてください。", "Pasupōto o misete kudasai.", "Tolong perlihatkan paspornya."], ["搭乗口は何番ですか。", "Tōjōguchi wa nan-ban desu ka.", "Gerbang naiknya nomor berapa?"], ["窓側の席をお願いします。", "Madogawa no seki o onegai shimasu.", "Minta kursi dekat jendela."]] },
+      { x: 26.9, y: 67.5, aksi: "masuk", ke: "bandara", polos: 1, label: "Kedatangan 到着", kata: [["ここで待ってください。", "Koko de matte kudasai.", "Silakan tunggu di sini."],  ["この紙に名前と住所を書いてください。", "Kono kami ni namae to jūsho o kaite kudasai.", "Tolong tulis nama dan alamat di kertas ini."]] },
+      { x: 73.1, y: 67.5, aksi: "info", polos: 1, label: "Keberangkatan 出発", kata: [["パスポートを見せてください。", "Pasupōto o misete kudasai.", "Tolong perlihatkan paspornya."],  ["窓側の席をお願いします。", "Madogawa no seki o onegai shimasu.", "Minta kursi dekat jendela."]] },
       { x: 6.5, y: 67.5, aksi: "info", polos: 1, label: "Stasiun monorel モノレール駅", kata: [["モノレールで浜松町まで行きます。", "Monorēru de Hamamatsuchō made ikimasu.", "Naik monorel sampai Hamamatsucho."], ["次の電車は何時ですか。", "Tsugi no densha wa nan-ji desu ka.", "Kereta berikutnya jam berapa?"]] },
       { x: 66, y: 79.5, aksi: "info", label: "Taksi タクシー", kata: [["千駄木までお願いします。", "Sendagi made onegai shimasu.", "Tolong antar ke Sendagi."], ["ここで止めてください。", "Koko de tomete kudasai.", "Tolong berhenti di sini."]] },
     ],
@@ -356,9 +356,9 @@ export const SCENES = {
     titik: [
       { x: 25, y: 93.8, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("sekolah") },
       { x: 50, y: 54, aksi: "masuk", ke: "aula", label: "Sekolah Shirose", polos: 1 },   // papan "SHIROSE NIHONGO" sudah ada di gambar
-      { x: 82, y: 58, aksi: "info", label: "Gedung 8 八号館", kata: [["八号館で授業があります。", "Hachi-gōkan de jugyō ga arimasu.", "Ada kuliah di gedung 8."], ["講義は何時に始まりますか。", "Kōgi wa nan-ji ni hajimarimasu ka.", "Kuliahnya mulai jam berapa?"]] },
-      { x: 19, y: 84, aksi: "info", label: "Kantin 学生食堂", kata: [["学食で昼ご飯を食べます。", "Gakushoku de hirugohan o tabemasu.", "Saya makan siang di kantin kampus."], ["食券を買ってください。", "Shokken o katte kudasai.", "Silakan beli kupon makan."]] },
-      { x: 33, y: 71, aksi: "info", label: "Patung pendiri 銅像", kata: [["この大学は百年以上の歴史があります。", "Kono daigaku wa hyaku-nen ijō no rekishi ga arimasu.", "Universitas ini punya sejarah lebih dari seratus tahun."], ["銅像の前で会いましょう。", "Dōzō no mae de aimashō.", "Mari bertemu di depan patung."]] },
+      { x: 82, y: 58, aksi: "info", label: "Gedung 8 八号館", kata: [["八号館で授業があります。", "Hachi-gōkan de jugyō ga arimasu.", "Ada kuliah di gedung 8."]] },
+      { x: 19, y: 84, aksi: "info", label: "Kantin 学生食堂", kata: [["学食で昼ご飯を食べます。", "Gakushoku de hirugohan o tabemasu.", "Saya makan siang di kantin kampus."]] },
+      { x: 33, y: 71, aksi: "info", label: "Patung pendiri 銅像", kata: [["銅像の前で会いましょう。", "Dōzō no mae de aimashō.", "Mari bertemu di depan patung."]] },
     ],
   },
   sudou: {   // taman dua tingkat: lapangan di atas tebing, kolam di bawah, disambung tangga
@@ -366,10 +366,10 @@ export const SCENES = {
     titik: [
       { x: 55, y: 98, aksi: "keluar", label: "Ke Sendagi" },
       { x: 55, y: 57, aksi: "info", label: "Kuil Benten 弁財天", kata: [["島に小さい神社があります。", "Shima ni chiisai jinja ga arimasu.", "Di pulau itu ada kuil kecil."], ["橋を渡ってください。", "Hashi o watatte kudasai.", "Silakan menyeberangi jembatan."]] },
-      { x: 83, y: 45, aksi: "info", label: "Tangga 階段", kata: [["階段を上ると、広場があります。", "Kaidan o noboru to, hiroba ga arimasu.", "Kalau naik tangga, ada lapangan."], ["足元に気をつけてください。", "Ashimoto ni ki o tsukete kudasai.", "Hati-hati langkahnya."], ["階段を下りて、池へ行きます。", "Kaidan o orite, ike e ikimasu.", "Turun tangga lalu ke kolam."]] },
+      { x: 83, y: 45, aksi: "info", label: "Tangga 階段", kata: [["階段を下りて、池へ行きます。", "Kaidan o orite, ike e ikimasu.", "Turun tangga lalu ke kolam."]] },
       { x: 20, y: 24, aksi: "info", label: "Atas air terjun 滝", kata: [["滝の音が聞こえます。", "Taki no oto ga kikoemasu.", "Terdengar suara air terjun."], ["上から池が見えます。", "Ue kara ike ga miemasu.", "Dari atas terlihat kolamnya."]] },
-      { x: 93, y: 28, aksi: "info", label: "Gubuk kuil お堂", kata: [["お堂でお参りをします。", "O-dō de omairi o shimasu.", "Saya berdoa di gubuk kuil."], ["お賽銭を入れてください。", "O-saisen o irete kudasai.", "Silakan masukkan uang persembahan."]] },
-      { x: 9.5, y: 52, aksi: "info", label: "Tanjakan 坂道", kata: [["坂を上ってください。", "Saka o nobotte kudasai.", "Silakan naik tanjakannya."], ["この坂は急ですね。", "Kono saka wa kyū desu ne.", "Tanjakan ini curam, ya."]] },
+      { x: 93, y: 28, aksi: "info", label: "Gubuk kuil お堂", kata: [["靴を脱いでください。", "Kutsu o nuide kudasai.", "Silakan lepas sepatunya."]] },
+      { x: 9.5, y: 52, aksi: "info", label: "Tanjakan 坂道", kata: [["坂を上ってください。", "Saka o nobotte kudasai.", "Silakan naik tanjakannya."]] },
       { x: 53, y: 22, aksi: "info", label: "Taman bermain 遊び場", kata: [["子供たちがブランコで遊んでいます。", "Kodomo-tachi ga buranko de asonde imasu.", "Anak-anak sedang bermain ayunan."], ["一緒に遊びましょう。", "Issho ni asobimashō.", "Ayo main bersama."]] },
       { x: 29, y: 86, aksi: "info", label: "Tepi kolam 池", kata: [["池に鯉がいます。", "Ike ni koi ga imasu.", "Ada ikan koi di kolam."], ["藤の花がきれいですね。", "Fuji no hana ga kirei desu ne.", "Bunga wisterianya indah, ya."]] },
     ],
