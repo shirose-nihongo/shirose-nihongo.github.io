@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 
 const W = 1080, H = 1920, FONT = '"M PLUS Rounded 1c"';
 // awal tiap adegan (detik); disetel ulang setelah narasi jadi
-export const T = window.WAKTU || { hook: 0, datang: 4.2, tanya: 7.2, jawab: 11.4, maksud: 14.2, kosong: 17.8, ulang: 21.0, benar: 22.0, chashu: 25.6, tutup: 28.2, habis: 31.4 };
+export const T = window.WAKTU || { hook: 0, datang: 5.4, tanya: 7.55, jawab: 12.0, maksud: 14.05, kosong: 18.75, ulang: 21.7, benar: 22.55, chashu: 27.3, tutup: 29.3, habis: 33.2 };
 const urut = Object.keys(T);
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const hal = (t) => { t = kl(t); return t * t * (3 - 2 * t); };
@@ -95,7 +95,7 @@ function orang(o) {
   bdn.position.y = -.98; const akar = grup(kep, bdn);
   return { akar, kep, bdn, L, kaki,
     wajah(e, m, a = "biasa", t = 0) { if ((e === "buka") && (t % 2.7) < .11) e = "tutup"; for (const n in ev) ev[n].visible = n === e; for (const n in mv) mv[n].visible = n === m; for (const n in av) av[n].visible = n === a; },
-    bicara(t) { const v = .45 + .55 * Math.abs(Math.sin(t * 15) * Math.sin(t * 6.1 + 1)); mv.bicara.children.forEach(c => c.scale.set(1, v, 1)); },
+    bicara(t) { const v = .12 + .98 * (window.MULUT?.[Math.round(t * 30)] ?? .6); mv.bicara.children.forEach(c => c.scale.set(1, v, 1)); },
     lengan(s, x, z, e, y = 0, ez = 0) { L[s].bahu.rotation.set(x, y, s * z); L[s].siku.rotation.set(e, 0, s * ez); } };
 }
 
@@ -189,7 +189,7 @@ const P = [0, 1.75, -2.1], K = [0, 1.8, 2.1];
 export function gambar(t) {
   let n = urut[0]; for (const k of urut) if (t >= T[k] && k !== "habis") n = k;
   let u = t - T[n], asli = n;
-  if (n === "ulang") { const p = kl(u / (T.benar - T.ulang)), b = mix(T.kosong + 1.6, T.tanya + 2, p); for (const k of urut) if (b >= T[k] && k !== "habis" && k !== "ulang") n = k; u = b - T[n]; t = b; }
+  if (n === "ulang") { const p = kl(u / (T.benar - T.ulang)), b = mix(T.kosong + 2.0, T.tanya + 2, p); for (const k of urut) if (b >= T[k] && k !== "habis" && k !== "ulang") n = k; u = b - T[n]; t = b; }
   const L = T[urut[urut.indexOf(n) + 1]] - T[n], w = kl(u / L);
   hidup(me, t, ...P); hidup(koki, t, ...K, 1.3); me.wajah("buka", "senyum", "biasa", t); koki.wajah("buka", "senyum", "biasa", t + 1); koki.akar.rotation.y = Math.PI;
   mk.g.visible = false; mk.slot.visible = false; mk.daging.forEach(d => { d.visible = false; d.position.y = d.userData.y; }); mk.g.position.set(0, 0, .1); mk.g.scale.setScalar(.92); mk.g.rotation.set(0, 0, 0);
@@ -198,34 +198,34 @@ export function gambar(t) {
   const kaget = (q) => { me.wajah("kaget", "kaget", "naik"); for (const s of [-1, 1]) me.lengan(s, -1.0, .32, -2.05, 0, -.42); me.akar.position.y += .16 * Math.sin(kl(q / .35) * Math.PI); me.akar.rotation.z = Math.sin(t * 34) * .012; };
   const sinar = (q, cx, cy, cz) => kilau.forEach((s, i) => { const { a, r, h } = s.userData, p = kl((q - i * .02) / 1.1); s.visible = p > 0 && p < 1; s.position.set(cx + Math.cos(a) * r * hal(p * 1.6), cy + h * p + .3, cz + Math.sin(a) * r * .6 * p); s.scale.setScalar(.34 * Math.sin(p * Math.PI)); s.material.rotation = p * 2; });
   if (n === "hook") {
-    mk.g.visible = mk.slot.visible = true; uapY = 1; kaget(u); if (u > 2.2) { me.wajah("buka", "sedih", "sedih", 1); me.kep.rotation.x = .16; }
+    mk.g.visible = mk.slot.visible = true; uapY = 1; kaget(u); if (u > 3.5) { me.wajah("buka", "sedih", "sedih", 1); me.kep.rotation.x = .16; }
     const d = mix(8.8, 7.6, hal(w)); bidik("tamu", [Math.sin(u * .5) * .25, 3.5, d], [0, 1.02, -1.1], 32);
   } else if (n === "datang") {
     const p = hal(u / 1.5), j = u < 1.5 ? 1 : 0; me.akar.position.set(mix(-.5, 0, p), 1.75 + Math.abs(Math.sin(u * 9)) * .13 * j, mix(-5.7, -2.6, p)); me.akar.rotation.z = Math.sin(u * 9) * .06 * j; for (const s of [-1, 1]) me.kaki[s].rotation.x = Math.sin(u * 9) * .6 * s * j;
     if (u > 1.4) { me.wajah("senang", "lebar", "naik"); const q = pop((u - 1.4) / .4); for (const s of [-1, 1]) me.lengan(s, mix(-.5, -2.5, q), .55, -.5); me.akar.position.y += Math.abs(Math.sin((u - 1.4) * 7)) * .13; } else { me.wajah("buka", "lebar", "naik", 1); me.lengan(-1, -.4 + Math.sin(u * 9) * .5, .2, -.7); me.lengan(1, -.4 - Math.sin(u * 9) * .5, .2, -.7); }
     bidik("tamu", [mix(1.2, 0, p), 2.5, 7.4], [0, 1.7, -3], 32, 0, H, 4);
   } else if (n === "tanya" || (n === "maksud" && 0)) {
-    const b = u > .3 && u < 2.3; koki.wajah("buka", b ? "bicara" : "senyum", b ? "naik" : "biasa", t); koki.bicara(t); koki.kep.rotation.z = Math.sin(u * 3) * .07; koki.lengan(-1, -1.35, .15, -.75 + Math.sin(u * 5) * .07); koki.lengan(1, -.55, .2, -.9);
+    const b = u > 1.28 && u < 2.95; koki.wajah("buka", b ? "bicara" : "senyum", b ? "naik" : "biasa", t); koki.bicara(t); koki.kep.rotation.z = Math.sin(u * 3) * .07; koki.lengan(-1, -1.35, .15, -.75 + Math.sin(u * 5) * .07); koki.lengan(1, -.55, .2, -.9);
     const d = mk.daging[0]; bidik("dapur", [Math.sin(u * .4) * -.4, 2.7, mix(-7.6, -6.9, hal(w))], [0, 1.62, 1.6], 32);
   } else if (n === "jawab") {
-    const q = pop((u - .15) / .35), b = u > .3 && u < 1.5; me.wajah(b ? "buka" : "senang", b ? "bicara" : "lebar", "naik", 1); me.bicara(t); me.lengan(1, mix(-.5, -1.25, q), .25, mix(-.9, -1.45, q));  me.akar.position.y += .1 * Math.abs(Math.sin(kl(u / .5) * Math.PI)); me.kep.rotation.z = -.09 * q;
+    const q = pop((u - .85) / .35), b = u > .03 && u < 1.86; me.wajah(b ? "buka" : "senang", b ? "bicara" : "lebar", "naik", 1); me.bicara(t); me.lengan(1, mix(-.5, -1.25, q), .25, mix(-.9, -1.45, q));  me.akar.position.y += .1 * Math.abs(Math.sin(kl((u - .85) / .5) * Math.PI)); me.kep.rotation.z = -.09 * q;
     bidik("tamu", [Math.sin(u * .5) * .3, 2.6, mix(7.2, 6.4, hal(w))], [0, 1.55, -1.6], 32);
   } else if (n === "maksud") {
     me.wajah("senang", "lebar", "naik"); me.lengan(1, -1.25, .25, -1.45);  me.kep.rotation.z = -.08 + Math.sin(u * 5) * .04; me.akar.position.y -= .1;
     bidik("tamu", [0, 2.4, 6.6], [0, 1.72, -1.6], 24, 0, H / 2);
-    koki.wajah("tutup", "senyum", "sedih"); koki.kep.rotation.y = Math.sin(kl(u - 1.2, 0, 9) * 7) * .3; koki.lengan(1, -1.3, .1, -1.35 ); koki.L[1].bahu.rotation.z += Math.sin(kl(u - 1.2, 0, 9) * 9) * .22; koki.akar.position.y -= .1;
+    koki.wajah("tutup", "senyum", "sedih"); koki.kep.rotation.y = Math.sin(kl((u - 2.4) / 1.5) * 12.57) * .3; koki.lengan(1, -1.3, .1, -1.35 ); koki.L[1].bahu.rotation.z += Math.sin(kl((u - 2.4) / 1.5) * 18.85) * .22; koki.akar.position.y -= .1;
     bidik("dapur", [0, 2.4, -6.6], [0, 1.78, 1.6], 24, H / 2, H / 2);
   } else if (n === "kosong") {
-    mk.g.visible = mk.slot.visible = true; uapY = 1; const m = u < 1.25; mk.g.position.x = mix(5, 0, pop(u / .45)); mk.slot.scale.setScalar(1 + Math.sin(u * 9) * .08);
-    if (m) { me.wajah("buka", "lebar", "naik", 1); me.kep.rotation.x = .25; bidik("tamu", [0, 5.1, mix(4.5, 3.7, hal(u / 1.2))], [0, .75, .1], 34); }
-    else { kaget(u - 1.25); mk.slot.visible = false; const z = 1 - Math.exp(-(u - 1.25) * 7); bidik("tamu", [0, 2.7, mix(8, 6.0, z)], [0, 1.4, -1.6], 32); }
+    mk.g.visible = mk.slot.visible = true; uapY = 1; const m = u < 1.5; mk.g.position.x = mix(5, 0, pop(u / .45)); mk.slot.scale.setScalar(1 + Math.sin(u * 9) * .08);
+    if (m) { me.wajah("buka", "lebar", "naik", 1); me.kep.rotation.x = .25; bidik("tamu", [0, 5.1, mix(4.5, 3.7, hal(u / 1.5))], [0, .75, .1], 34); }
+    else { kaget(u - 1.5); mk.slot.visible = false; const z = 1 - Math.exp(-(u - 1.5) * 7); bidik("tamu", [0, 2.7, mix(8, 6.0, z)], [0, 1.4, -1.6], 32); }
   } else if (n === "benar") {
-    const q = pop((u - .15) / .4), b = u > .3 && u < 1.9; me.wajah(b ? "buka" : "senang", b ? "bicara" : "lebar", "naik", 1); me.bicara(t); for (const s of [-1, 1]) me.lengan(s, mix(-.5, -1.05, q), .02, mix(-.9, -1.25, q), 0, -.62); const bk = Math.sin(kl((u - .5) / 1.3) * Math.PI) * .22; me.akar.rotation.x = bk; me.kep.rotation.x = bk * .5;
+    const q = pop((u - .9) / .4), b = (u > .1 && u < .85) || (u > 1.08 && u < 2.4) || (u > 2.6 && u < 3.4) || (u > 3.55 && u < 4.55); me.wajah(b ? "buka" : "senang", b ? "bicara" : "lebar", "naik", 1); me.bicara(t); for (const s of [-1, 1]) me.lengan(s, mix(-.5, -1.05, q), .02, mix(-.9, -1.25, q), 0, -.62); const bk = Math.sin(kl((u - 1.15) / 1.4) * Math.PI) * .22; me.akar.rotation.x = bk; me.kep.rotation.x = bk * .5;
     bidik("tamu", [Math.sin(u * .5) * -.3, 2.6, mix(7.2, 6.4, hal(w))], [0, 1.55, -1.6], 32);
   } else if (n === "chashu" || n === "tutup") {
     const q = n === "tutup" ? 9 : u; mk.g.visible = true; uapY = 1; mk.daging.forEach((d, i) => { const p = kl((q - .15 - i * .28) / .55); d.visible = p > 0; d.position.y = d.userData.y + jatuh(p) * 3.2; }); mk.g.scale.y = .92 * (1 - .05 * Math.sin(kl((q - .5) / .7) * Math.PI * 3) * (q < 1.2)); sinar(q - .95, 0, 1, .1);
     me.wajah("senang", "lebar", "naik"); for (const s of [-1, 1]) me.lengan(s, -1.0, .32, -2.05, 0, -.42); me.akar.position.y += Math.abs(Math.sin(t * 6.5)) * .09;
-    if (n === "chashu" && u < 1.5) bidik("tamu", [0, 4.9, mix(4.7, 4.1, hal(u / 1.5))], [0, .85, .1], 34); else { if (n === "tutup") { me.wajah("buka", u < 2.2 ? "bicara" : "senyum", "naik", t); me.bicara(t); me.kep.rotation.z = Math.sin(t * 2) * .1; } bidik("tamu", [Math.sin(t * .6) * .25, 3.4, 8.3], [0, 1.05, -1.1], 32); }
+    if (n === "chashu" && u < 1.5) bidik("tamu", [0, 4.9, mix(4.7, 4.1, hal(u / 1.5))], [0, .85, .1], 34); else { if (n === "tutup") { me.wajah("buka", (u > .05 && u < 1.85) || (u > 2.05 && u < 3.05) ? "bicara" : "senyum", "naik", t); me.bicara(t); me.kep.rotation.z = Math.sin(t * 2) * .1; } bidik("tamu", [Math.sin(t * .6) * .25, 3.4, 8.3], [0, 1.05, -1.1], 32); }
   }
   // uap digambar ulang sebagai lapisan 2D-nya kamera yang sama
   uap.forEach(s => { s.visible = false; });

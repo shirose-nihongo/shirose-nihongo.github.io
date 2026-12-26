@@ -17,22 +17,23 @@ rt{font-size:.36em;color:#fff;-webkit-text-stroke:13px #3a1220;letter-spacing:0}
 .mrk{position:absolute;left:44px;top:84px;width:330px;padding:14px 20px 12px;background:#1b1530d9;border-radius:30px;box-shadow:0 8px 22px #0005}.mrk img{display:block;width:100%}
 </style>
 <canvas id="k"></canvas><div id="t"></div><div class="mrk"><img src="logo.png" alt="Shirose Nihongo"></div>
+<script src="mulut.js"></script>
 <script type="module">
 import { siap, gambar, T } from "./adegan.js";
 const kl=(x)=>Math.min(1,Math.max(0,x)),pop=(t)=>{t=kl(t);const c=2.2;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
 const D='<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です',O='はい、<ruby>お願<rt>ねが</rt></ruby>いします';
 // [adegan, mulai, selesai, top px, kelas, html, putar]
 const X=[
-["hook",0,9,250,"jp",D+"!",-3],["hook",.9,2.3,1385,"id","Gara-gara <b>1 kata</b> ini…",0],["hook",2.3,9,1360,"id","<b>chashu</b>-ku <i>HILANG</i>",-2],
+["hook",0,9,250,"jp",D+"!",-3],["hook",1.5,3.6,1385,"id","Gara-gara <b>1 kata</b> ini…",0],["hook",3.6,9,1360,"id","<b>chashu</b>-ku <i>HILANG</i>",-2],
 ["datang",.1,9,270,"id","Pertama kali",-2],["datang",.35,9,365,"id","<b>makan ramen</b> di Jepang",-2],["datang",1.4,9,1400,"id","Yeay!",3],
-["tanya",.3,9,250,"bb",'チャーシュー、<br>お<ruby>付<rt>つ</rt></ruby>けしますか?<small>Mau pakai chashu?</small>',0],
-["jawab",.25,9,265,"jp",D+"!",-3],["jawab",1.3,9,1390,"id","Maksudku… <u>OKE!</u>",-2],
-["maksud",.1,9,250,"pil g","Maksudku: “oke, mau!”",0],["maksud",1.0,9,1010,"pil r","Yang dia tangkap: “nggak usah”",0],
-["kosong",.35,1.25,1385,"id","Ramennya datang…",0],["kosong",1.3,9,265,"jp s","LHO…<br>CHASHU-KU?!",-4],
+["tanya",.08,1.2,1390,"id","Kokinya nanya…",0],["tanya",1.25,9,250,"bb",'チャーシュー、<br>お<ruby>付<rt>つ</rt></ruby>けしますか?<small>Mau pakai chashu?</small>',0],
+["jawab",.05,.95,1390,"id","Aku jawab:",0],["jawab",1.05,9,265,"jp",D+"!",-3],
+["maksud",.1,9,250,"pil g","Maksudku: “oke, mau!”",0],["maksud",2.25,9,1010,"pil r","Yang dia tangkap: “nggak usah”",0],
+["kosong",.12,1.45,1385,"id","Ramennya datang…",0],["kosong",1.52,9,265,"jp s","LHO…<br>CHASHU-KU?!",-4],
 ["ulang",0,9,800,"jp","◀◀ ULANG",0],
-["benar",.0,.9,1390,"id","Harusnya begini:",0],["benar",.25,9,265,"jp ok",O,-2],["benar",1.3,9,1390,"id","= <u>Iya, mau!</u>",-2],
-["chashu",.9,9,265,"id","Chashu-nya <u>DATANG!</u>",-3],
-["tutup",.1,9,255,"id","Kamu pernah",-2],["tutup",.3,9,350,"id","<b>salah ngomong apa</b>",-2],["tutup",.5,9,445,"id","di Jepang?",-2],["tutup",1.1,9,1400,"pil p","Tulis di komentar 👇",0]];
+["benar",.12,1.05,1390,"id","Harusnya begini:",0],["benar",1.08,9,265,"jp ok",O,-2],["benar",2.65,9,1390,"id","= <u>Iya, mau!</u>",-2],
+["chashu",.6,9,265,"id","Chashu-nya <u>DATANG!</u>",-3],
+["tutup",.1,9,255,"id","Kamu pernah",-2],["tutup",.5,9,350,"id","<b>salah ngomong apa</b>",-2],["tutup",1.25,9,445,"id","di Jepang?",-2],["tutup",2.1,9,1400,"pil p","Tulis di komentar 👇",0]];
 const gy={"jp s":"font-size:108px","pil g":"background:#2fae62","pil r":"background:#e0414f;font-size:56px","pil p":"background:#fff;color:#c23a5e","jp ok":"color:#9df5ac;font-size:104px"};
 const el=document.getElementById("t");
 window.renderAt=(t)=>{const {adegan,u}=gambar(t);el.innerHTML=''+X.filter(x=>x[0]===adegan&&u>=x[1]&&u<x[2]).map(([a,m,s,top,k,h,r])=>{const p=pop((u-m)/.28+.12),pu=adegan==="ulang"?1:p;return `<div class="x ${k}" style="top:${top}px;${gy[k]||""};transform:translateX(-50%) rotate(${r}deg) scale(${pu.toFixed(4)})">${h}</div>`}).join("")};
