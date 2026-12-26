@@ -288,7 +288,6 @@ def akihabara():
         kota.mesin_minum(x, 61.4, c)
     kota.halte(18, 91, .85, tujuan="千駄木・浅草"), kota.sepeda(31, 91, "tomat"), kota.sepeda(34, 91, "biru")
     kota.SKALA = 1.25
-    taksi(66, 97.4, "kuning2"), taksi(86, 101.6, "hijautoko", 180), taksi(34, 101.6, "tomat", 180)
     kota.SKALA = 1.0
     pembatas(5.5, 74), pembatas(94.5, 74), pembatas(33, 74), pembatas(67, 74)
     huruf_akiba(50, 87)

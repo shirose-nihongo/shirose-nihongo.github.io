@@ -3,7 +3,9 @@
  * Furigana ditulis dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ].
  * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
  * ===================================================================== */
+import { JP_GEDUNG } from "./dunia-gedung.js?v=20261233a";
 const JP = {
+  ...JP_GEDUNG,
   // pintu keluar
   "Keluar": "出口[でぐち]", "Ke halaman": "出口[でぐち]", "Ke Sendagi": "千駄木[せんだぎ]へ", "Ke aula": "廊下[ろうか]へ", "Ke halaman sekolah": "外[そと]へ", "Ke pelabuhan": "港[みなと]へ", "Keluar dari arena": "出口[でぐち]",
   // kota
@@ -21,6 +23,8 @@ const JP = {
   "Cerita & Berita": "お話[はなし]とニュース", "Rak buku": "本棚[ほんだな]", "Meja tamu": "お客様席[きゃくさませき]", "Meja jendela": "窓側[まどがわ]の席[せき]",
   // tokyo tower, haneda
   "Tokyo Tower": "東京[とうきょう]タワー", "Kuil Zojoji": "増上寺[ぞうじょうじ]", "Kafe": "喫茶店[きっさてん]", "Toko oleh-oleh": "お土産屋[みやげや]", "Kios krep": "クレープ", "Koinobori": "こいのぼり", "Taksi": "タクシー",
+  // lobi kedatangan
+  "Kedatangan": "到着[とうちゃく]", "Kios kode QR": "QRコード", "Imigrasi": "入国審査[にゅうこくしんさ]", "Pengambilan bagasi": "手荷物受取所[てにもつうけとりしょ]", "Bea cukai": "税関[ぜいかん]", "Penjemput": "登録支援機関[とうろくしえんきかん]",
   // akihabara, asakusa
   "Game center": "ゲームセンター", "Toko elektronik": "家電[かでん]", "Toko manga": "漫画[まんが]", "Komponen radio": "ラジオ会館[かいかん]", "Maid café": "メイド喫茶[きっさ]", "Stasiun Akihabara": "秋葉原駅[あきはばらえき]", "Kios takoyaki": "たこ焼[や]き",
   "Kaminarimon": "雷門[かみなりもん]", "Jalan Nakamise": "仲見世[なかみせ]", "Kuil Sensoji": "浅草寺[せんそうじ]", "Pagoda": "五重塔[ごじゅうのとう]", "Ramalan": "おみくじ", "Toko senbei": "煎餅屋[せんべいや]", "Becak Jepang": "人力車[じんりきしゃ]",

@@ -1,8 +1,9 @@
 /* DUNIA — belanja seperti di Jepang: ambil barang dari rak (atau pesan dari menu), bawa ke kasir, jawab pertanyaan kasir, lalu bayar dengan uang yen dan terima kembaliannya.
  * Uangnya uang latihan (bukan koin game): disimpan di perangkat dan diisi lagi tiap hari.
  * RAK[kunci] = { nama, pesan: 1 bila dipesan ke pelayan, isi: [[tulisan Jepang, arti, harga yen, gambar, "h" bila bisa dihangatkan | "b" bila bukan makanan]] } */
+import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261233a";
 import { SKRIP } from "./dunia-cakap.js?v=20261233a";
-import { furi } from "./dunia-label.js?v=20261231d";
+import { furi } from "./dunia-label.js?v=20261233a";
 import { kana } from "./dunia-kata.js?v=20261230f";
 import { immerse } from "./dunia-hidup.js?v=20261233a";
 import * as Suara from "./dunia-suara.js?v=20261233a";
@@ -22,6 +23,7 @@ export const RAK = {
   elektronik: { nama: "電化製品[でんかせいひん]", isi: [["イヤホン", "Earphone", 1980, "🎧", "b"], ["充電器[じゅうでんき]", "Pengisi daya", 1480, "🔌", "b"], ["電池[でんち]", "Baterai", 480, "🔋", "b"], ["マウス", "Tetikus", 1680, "🖱️", "b"], ["ＳＤカード", "Kartu memori", 1280, "💾", "b"], ["ドライヤー", "Pengering rambut", 3480, "💨", "b"], ["炊飯器[すいはんき]", "Penanak nasi", 6980, "🍚", "b"], ["電球[でんきゅう]", "Bohlam", 380, "💡", "b"]] },
   depato: { nama: "売[う]り場[ば]", isi: [["マフラー", "Syal", 2980, "🧣", "b"], ["手袋[てぶくろ]", "Sarung tangan", 1500, "🧤", "b"], ["帽子[ぼうし]", "Topi", 2400, "🧢", "b"], ["靴下[くつした]", "Kaus kaki", 480, "🧦", "b"], ["シャツ", "Kemeja", 2990, "👔", "b"], ["かばん", "Tas", 4980, "👜", "b"], ["香水[こうすい]", "Parfum", 3800, "🌸", "b"], ["ハンカチ", "Sapu tangan", 700, "🟦", "b"]] },
   oleholeh: { nama: "お土産[みやげ]", isi: [["人形焼[にんぎょうや]き", "Kue bentuk boneka", 600, "🎎"], ["雷[かみなり]おこし", "Kue beras renyah", 650, "⚡"], ["扇子[せんす]", "Kipas lipat", 1200, "🪭", "b"], ["招[まね]き猫[ねこ]", "Kucing pemanggil rezeki", 1500, "🐱", "b"], ["箸[はし]", "Sumpit", 800, "🥢", "b"], ["お守[まも]り", "Jimat", 500, "🧧", "b"], ["だるま", "Daruma", 900, "🔴", "b"], ["絵葉書[えはがき]", "Kartu pos", 150, "🏞️", "b"]] },
+  jimat: { nama: "お守[まも]り", isi: [["合格[ごうかく]のお守[まも]り", "Jimat lulus ujian", 800, "🎓", "b"], ["健康[けんこう]のお守[まも]り", "Jimat kesehatan", 800, "💪", "b"], ["交通安全[こうつうあんぜん]のお守[まも]り", "Jimat selamat di jalan", 800, "🚲", "b"], ["縁結[えんむす]びのお守[まも]り", "Jimat jodoh", 1000, "💞", "b"], ["絵馬[えま]", "Papan kayu permohonan", 500, "🐴", "b"], ["お線香[せんこう]", "Dupa", 100, "🪔", "b"]] },
   bioskop: { nama: "売店[ばいてん]", pesan: 1, isi: [["大人[おとな]一枚[いちまい]", "Tiket dewasa", 1900, "🎟️", "b"], ["学生[がくせい]一枚[いちまい]", "Tiket pelajar", 1500, "🎫", "b"], ["塩[しお]ポップコーン", "Popcorn asin", 480, "🍿"], ["キャラメルポップコーン", "Popcorn karamel", 560, "🍿"], ["コーラ", "Kola", 350, "🥤"], ["ホットドッグ", "Hotdog", 450, "🌭"]] },
   stasiun: { nama: "売店[ばいてん]", isi: [["駅弁[えきべん]", "Bento stasiun", 1100, "🍱"], ["お茶[ちゃ]", "Teh hijau", 160, "🍵"], ["みかん", "Jeruk", 300, "🍊"], ["ゆで卵[たまご]", "Telur rebus", 120, "🥚"], ["新聞[しんぶん]", "Koran", 180, "📰", "b"], ["あめ", "Permen", 130, "🍬"]] },
 };
@@ -29,6 +31,7 @@ export const RAK = {
 export const TOKO = {
   konbini: { kasir: "Kasir · Shop", rak: { "Minuman 飲み物": "minuman", "Onigiri & bento": "onigiri", "Camilan お菓子": "camilan", "Mi cup カップ麺": "mi", "Es krim アイス": "es", "Majalah 雑誌": "majalah", "Kopi & ATM": "kopi" } },
   kafe: { kasir: "Cerita & Berita", menu: "kafe" },
+  ...TOKO_GEDUNG,
 };
 const UANG = [10000, 5000, 1000, 500, 100, 50, 10, 5, 1], K = "shirose-dunia-dompet", SAKU = 10000;
 
@@ -43,7 +46,7 @@ export const pecah = (n) => UANG.flatMap(u => { const j = Math.floor(n / u); n -
 
 export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
   let isi = [], B = null;   // isi = barang yang dipegang [rak, nomor]; B = pembayaran yang sedang jalan
-  for (const [id, t] of Object.entries(TOKO)) for (const p of SCENES[id].titik) {
+  for (const [id, t] of Object.entries(TOKO)) for (const p of SCENES[id]?.titik || []) {
     if (t.rak?.[p.label]) { p.rak = t.rak[p.label]; p.tombol = "🛒 " + (RAK[p.rak].pesan ? "Pesan" : "Ambil barang"); }
     if (p.label === t.kasir) p.kasir = 1;
   }
@@ -98,7 +101,7 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
     menuToko() { const t = TOKO[W().scene]; isi = isi.filter(x => x[0] === t.menu); gambarRak(t.menu); },
     bayarToko() {
       if (!isi.length) return; const pesan = RAK[isi[0][0]].pesan;
-      B = { total: total(isi), beri: 0, pesan, langkah: [...(pesan ? ["tempat"] : [...(isi.some(x => barang(x)[4] === "h") ? ["hangat"] : []), "tas"]), "uang"] };
+      B = { total: total(isi), beri: 0, pesan, langkah: [...(pesan ? (isi[0][0] === "bioskop" ? [] : ["tempat"]) : [...(isi.some(x => barang(x)[4] === "h") ? ["hangat"] : []), "tas"]), "uang"] };
       if (B.total > dompet()) { kotak(`<b>Kasir</b>${petugas("申し訳ありません、お金が足りないようです。")}<p>Dompetmu ${rp(dompet())}, belanjaanmu ${rp(B.total)}. Kembalikan sebagian dulu, atau datang lagi besok: uang saku diisi tiap hari.</p>${tutup()}`); B = null; return; }
       if (pesan) { lanjut(); return; }
       kotak(`<b>Kasir</b>${petugas("お会計ですね。商品をこちらにどうぞ。")}<ul class="dn-struk">${isi.map(x => `<li><span lang="ja">${barang(x)[3]} ${furi(barang(x)[0])}</span><b>${rp(barang(x)[2])}</b></li>`).join("")}</ul><button class="btn" lang="ja" onclick="DN.kasirLanjut()">お願いします。</button> ${tutup("Belum jadi")}`);

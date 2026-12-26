@@ -26,6 +26,8 @@ export const NPC = {
   lapakbuku: N("Mbah Karso", "カルソ", "Penjual buku bekas di pasar. Dia selalu menyelipkan satu kartu kosakata di halaman terakhir, supaya pembelinya membaca sampai habis.", "n3", 4300, .7, { rupa: ["medium", "#c9c9d0", "short", "o_yukata_biru"] }),
   serbaada: N("Ibu Tuti", "トゥティ", "Pemilik toko serba ada yang menjual segalanya kecuali kesabaran. Itu, katanya, harus dibawa sendiri dari rumah.", "n5", 5000, .6, { rupa: ["light", "#5a4636", "fh_cepol_atas", "o_yukata_biru"] }),
 
+  shien: N("Kak Nisa", "ニサ", "Staf lembaga pendukung terdaftar (登録支援機関). Dulu dia sendiri datang ke Haneda dengan satu koper dan tiga kata bahasa Jepang, jadi sekarang dia menjemput setiap pendatang baru.", "n2", 3800, .74, { rupa: ["medium", "#2b1d16", "fh_ponytail", "o2_kemeja_putih"] }),
+
   // ---- warga kota (berkeliaran di Kerajaan) ----
   kaito: N("Dimas", "ディマス", "Penjaga gerbang kuil yang selalu berdiri tegak. Rahasianya: dia sebenarnya takut ketinggian, jadi dia memilih jaga di tanah.", "n4", 4500, .66, { rupa: ["medium", "#2b2b2b", "spiky", "o_armor_samurai", { item_tangan: "hh_yari" }] }),
   yuna: N("Yuni", "ユニ", "Pedagang keliling yang menjual apa saja asal bisa dijelaskan dalam satu kalimat bahasa Jepang. Dagangannya sering habis karena pembelinya sibuk ngobrol.", "n5", 5000, .6, { rupa: ["light", "#6b3e26", "fh_lurus_panjang", "o_yukata_biru"] }),

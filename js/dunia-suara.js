@@ -1,5 +1,5 @@
 /* DUNIA — suara karakter (rekaman di assets/dunia/suara/<id>.mp3, daftar teksnya di dunia-kalimat.js). Klip diunduh saat dibutuhkan saja; musik otomatis mengecil selama suara diputar (musik.js). */
-import { NPC, lawanNpc } from "./dunia-npc.js?v=20261229d";
+import { NPC, lawanNpc } from "./dunia-npc.js?v=20261233a";
 const K = "shirose-dunia-suara", CEWEK = new Set(["penjahit", "penjaga-buku", "penata-rias", "pendeta"]);
 const TEKS = {};   // id klip -> kalimatnya: tempat baru yang belum direkam dibacakan suara bawaan perangkat
 export const kunci = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; const id = h.toString(36); TEKS[id] = s; return id; };
@@ -20,7 +20,7 @@ export const putarUrut = (id, teks = []) => { if (id.length) putar(id[0], teks[0
 export const ucap = (id, s) => putar("u-" + id + (s ? "-" + s : ""));
 export const salam = (jam = new Date().getHours()) => (jam >= 4 && jam < 11 ? "ohayou" : jam < 18 && jam >= 11 ? "konnichiwa" : "konbanwa");
 
-const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda", "shibuya", "shinjuku", "akihabara", "asakusa", "pelabuhan"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"] };
+const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda", "shibuya", "shinjuku", "akihabara", "asakusa", "pelabuhan"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"], ...Object.fromEntries(["ramen", "gamecenter", "elektronik", "manga", "maid", "depato", "bioskop", "oleholeh"].map(k => [k, ["irasshaimase", "w", "arigatou"]])) };
 let giliran = Math.random() < .5;   // penyiar bus bergantian cowok & cewek
 /** ucapan saat pindah tempat: [id, suara] atau null. s = suara pemain */
 export function pindah(ke, dari, s) {

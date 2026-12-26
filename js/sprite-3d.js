@@ -4,7 +4,7 @@
  * Gagal (tanpa WebGL, dll.) → karakter SVG biasa tetap tampil.
  * ===================================================================== */
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu, panggung, putar } from "./karakter-3d.js";
+import { karakter3D, mutu, panggung, putar } from "./karakter-3d.js?v=20261233a";
 
 const LEBAR = 700, TINGGI = 660, KAKI = 60, ELEV = 24 * Math.PI / 180;   // bidang potret (satuan SVG); telapak kaki 60 di atas tepi bawah
 const LANGKAH = [0, 1, -1], URUT = [1, 0, 2, 0], TEMPO = 125;
@@ -38,9 +38,30 @@ function ayun(grup, s) {
   }
 }
 
+/* gerakan bertarung: [lengan bersenjata, lengan lain, kaki, condong badan, pergelangan bersenjata] dalam radian; + = ke depan */
+const JURUS = { siap: [.5, .7, .5, .06, .8], angkat: [2.6, .3, -.35, -.16, 2], tebas: [1.35, -.5, .95, .3, 2.7], ikut: [.35, -.3, .8, .2, 2.2], kena: [-.5, -.7, -.5, -.34, -.4] };
+export const POSE = Object.keys(JURUS);
+function kuda(grup, [senjata, lain, kaki, condong, gelang]) {
+  grup.rotation.order = "YXZ"; grup.rotation.x = condong;
+  const g = grup.children.find(m => m.name === "senjata")?.userData.genggam, kanan = g && g[0] < 0 ? -1 : 1, jepit = (v) => Math.max(0, Math.min(1, v));
+  for (const m of grup.children) {
+    if (!["kaki", "tangan", "senjata"].includes(m.name)) continue;
+    const p = m.geometry.attributes.position, a = m.userData.asal ||= p.array.slice(), poros = m.name === "kaki" ? 125 : 215;
+    for (let i = 0; i < a.length; i += 3) {
+      const x = a[i]; let y = a[i + 1], z = a[i + 2], t = senjata;
+      const putar = (o, r) => { const c = Math.cos(r), s = Math.sin(r), d = y - o; y = o + d * c + z * s; z = z * c - d * s; };   // + = bagian bawah maju
+      if (m.name === "kaki") t = kaki * Math.max(-1, Math.min(1, x / 10)) * jepit((poros - y) / 60);
+      else if (m.name === "tangan") t = (lain + (senjata - lain) * jepit((x * kanan + 50) / 100)) * jepit((poros - y) / 30 + .3);
+      else putar(g[1], -gelang);
+      putar(poros, t); p.array[i + 1] = y; p.array[i + 2] = z;
+    }
+    p.needsUpdate = true; m.geometry.computeVertexNormals();
+  }
+}
+
 function buang(grup) { grup.traverse(m => { if (m.isMesh) { m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose(); } }); }
 
-async function potret(kar, px) {
+async function potret(kar, px, arah) {   // arah diisi = lembar gerakan bertarung untuk satu arah itu
   const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px);
   if (!P) {
     P = panggung(w, h); const c = (TINGGI / 2 - KAKI) / Math.cos(ELEV);
@@ -49,12 +70,13 @@ async function potret(kar, px) {
   P.r.setSize(w, h, false);
   Object.assign(P.kam, { left: -LEBAR / 2, right: LEBAR / 2, top: TINGGI / 2, bottom: -TINGGI / 2 }); P.kam.updateProjectionMatrix();
   mutu(px < .4);
-  const g = await karakter3D(C, kar.equipped || {}, kar.skinTone || "light", { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk });
-  const k = document.createElement("canvas"); k.width = w * 8; k.height = h * LANGKAH.length;
+  const g = await karakter3D(C, kar.equipped || {}, kar.skinTone || "light", { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk, pisah: arah != null });
+  const k = document.createElement("canvas"); k.width = arah == null ? w * 8 : w; k.height = h * (arah == null ? LANGKAH : POSE).length;
   const x = k.getContext("2d");
   P.s.add(g);
   try {
-    LANGKAH.forEach((s, j) => { ayun(g, s); for (let i = 0; i < 8; i++) { putar(g, i * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, i * w, j * h); } });
+    if (arah != null) POSE.forEach((n, j) => { kuda(g, JURUS[n]); putar(g, arah * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, 0, j * h); });
+    else LANGKAH.forEach((s, j) => { ayun(g, s); for (let i = 0; i < 8; i++) { putar(g, i * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, i * w, j * h); } });
   } finally { P.s.remove(g); buang(g); }
   return { k, w, h };
 }
@@ -91,6 +113,16 @@ export async function potretDepan(kar, px = .62, arah = 0, id) {
   const { k, w, h } = await ambil(kar, px, true, id), c = document.createElement("canvas");
   c.width = w; c.height = h; c.className = "dn-3d"; c.getContext("2d").drawImage(k, arah * w, 0, w, h, 0, 0, w, h);
   return c;
+}
+
+/** Karakter duel: kanvas yang bisa memainkan urutan pose, mis. main([["angkat", 200], ["tebas", 150]]); sesudahnya kembali ke kuda-kuda. */
+export async function petarung(kar, px = .62, arah = 1) {
+  const kunci = "tarung" + JSON.stringify([px, arah, kar.equipped, kar.skinTone, kar.hairColor, kar.body, kar.bentuk]);
+  if (!lembar.has(kunci)) { const p = jadwal(() => potret(kar, px, arah), true); p.catch(() => lembar.delete(kunci)); lembar.set(kunci, p); }
+  const { k, w, h } = await lembar.get(kunci), c = document.createElement("canvas"), x = c.getContext("2d"); c.width = w; c.height = h; c.className = "dn-3d";
+  const pose = (n) => { x.clearRect(0, 0, w, h); x.drawImage(k, 0, POSE.indexOf(n) * h, w, h, 0, 0, w, h); c.dataset.pose = n; };
+  let jam = 0; const main = (urut) => { clearTimeout(jam); if (!urut.length) { pose("siap"); return; } pose(urut[0][0]); jam = setTimeout(() => main(urut.slice(1)), urut[0][1]); };
+  pose("siap"); return Object.assign(c, { main });
 }
 
 /** Ganti gambar SVG di `me` (.dn-me/.dn-ni) dengan sprite 3D. Dikerjakan berurutan saat browser senggang. */

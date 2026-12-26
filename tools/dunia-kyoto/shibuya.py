@@ -433,8 +433,7 @@ def shibuya():
     for x, y in ((38, 51.2), (57.6, 51.6), (59.8, 72.4), (36.6, 72.6)):
         lampu_lalin(x, y)
     x, y = persen((*dunia(8, 68.4), 0))
-    kota.bus(x, y, .74, -7)
-    taksi(74, 63.6), taksi(65.4, 24, 97, "putih"), taksi(24, 43.6, 137, "tomat"), taksi(39.8, 96, 76, "kuningcat"), taksi(27.6, 60.4, 188, "biru")
+    taksi(65.4, 24, 97, "putih"), taksi(24, 43.6, 137, "tomat"), taksi(39.8, 96, 76, "kuningcat")   # jalur jalan dibiarkan kosong: kendaraannya bergerak (js/dunia-kendaraan.js)
     kota.SKALA = .72
     for x, y, c in ((12.4, 89.4, "tomat"), (23.4, 88.6, "biru"), (69.2, 53.6, "hijautoko"), (74.4, 87.2, "tomat")):
         kota.mesin_minum(x, y, c)
@@ -671,8 +670,7 @@ def shinjuku():
         b.bangku(x, y)
     for x, y in ((59, 65), (41.6, 65), (56.6, 76.4), (43.4, 76.4)):
         lampu_lalin(x, y)
-    kota.bus(17, 70.6, .74, 0)
-    taksi(66, 72), taksi(84, 68.4, 180, "tomat"), taksi(93, 72.4, 0, "putih"), taksi(37.4, 25, 90, "biru"), taksi(31.4, 72.2)
+    taksi(37.4, 25, 90, "biru")   # jalur jalan dibiarkan kosong: kendaraannya bergerak (js/dunia-kendaraan.js)
     kota.SKALA = .72
     for x, y, c in ((61.4, 40, "tomat"), (38.6, 83.6, "hijautoko"), (65, 33, "tomat")):
         kota.mesin_minum(x, y, c)

@@ -7,7 +7,7 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261232m";
+import { Musik } from "./musik.js?v=20261233a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261223c";
 
@@ -104,7 +104,7 @@ const DU = window.DU = {
     <div class="du-card-q" id="du-q"></div>
     <div class="du-foot"><button class="btn" onclick="DU.menu()">Menyerah</button></div>`;
     // petarung 3D: keduanya serong ke kanan, CSS mencerminkan lawan; gambar 2D tampil sampai siap
-    import("./sprite-3d.js?v=20261228a").then(m => [["du-p", S().siswa?.karakter || {}], ["du-l", l.kar]].forEach(([w, k]) => k && m.potretDepan(k, .62, 1).then(c => document.querySelector(`#${w} .du-av`)?.replaceChildren(c)).catch(() => {}))).catch(() => {});
+    import("./sprite-3d.js?v=20261233a").then(m => [["du-p", S().siswa?.karakter || {}], ["du-l", l.kar]].forEach(([w, k]) => k && m.petarung(k).then(c => document.querySelector(`#${w} .du-av`)?.replaceChildren(c)).catch(() => {}))).catch(() => {});
     setTimeout(() => DU.kartu(), 700);
   },
   kartu() {
@@ -183,7 +183,8 @@ function animSerang(siapa, dmg) {
   // pose menyerang sesuai senjata (tebas / tusuk / hantam / sihir…): ganti gambar karakter dengan versi "attack" dari weapon-anim, lalu kembalikan
   const av = pen?.querySelector(".du-av"), kar = siapa === "p" ? S().siswa?.karakter : D?.l?.kar;
   const bersenjata = kar?.equipped?.item_tangan && kar.equipped.item_tangan !== "none";
-  if (av?.querySelector(".dn-3d")) { /* potret 3D: cukup gerakan menyerang + efek senjata, jangan diganti gambar 2D */ }
+  const p3 = av?.querySelector(".dn-3d");
+  if (p3) { p3.main([["angkat", 190], ["tebas", 190], ["ikut", 260]]); setTimeout(() => kor?.querySelector(".dn-3d")?.main([["kena", 420]]), 260); }
   else if (av && kar && !bersenjata) { pasangKaki(pen); av.classList.add("pukul"); setTimeout(() => av.classList.remove("pukul"), 700); }   // tanpa senjata: meninju (kedua lengan)
   else if (av && kar) { try { const asli = av.innerHTML, svg = charSvg({ ...kar, wstate: "attack" }, "netral"); if (svg) { av.innerHTML = svg; setTimeout(() => { if (av.isConnected) av.innerHTML = asli; }, 1500); } } catch (e) {} }
   const f =siapa === "p" ? senjataFx(S().siswa?.karakter?.equipped?.item_tangan) : { tipe: "kosong", w: "#fecaca", w2: "#ef4444", tier: 1 };

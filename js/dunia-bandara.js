@@ -3,7 +3,7 @@
 import { SKRIP } from "./dunia-cakap.js?v=20261233a";
 import { furi } from "./dunia-label.js?v=20261233a";
 import { immerse } from "./dunia-hidup.js?v=20261233a";
-import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261233a";
+import { tempat } from "./dunia-kendaraan.js?v=20261233a";
 import * as Suara from "./dunia-suara.js?v=20261233a";
 
 const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
@@ -11,8 +11,8 @@ const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sor
 export const LANGKAH = ["QRコード", "入国審査[にゅうこくしんさ]", "手荷物[てにもつ]", "税関[ぜいかん]", "登録支援機関[とうろくしえんきかん]"];
 const WARNA = { biru: "#2f6fc4", merah: "#d8453c", kuning: "#f0b92d", hijau: "#2f9464" };
 const KOPER = [["biru", 1, "青い大きいスーツケースです。"], ["merah", 0, "赤い小さいスーツケースです。"], ["kuning", 1, "黄色い大きいスーツケースです。"], ["hijau", 0, "緑の小さいスーツケースです。"]];
-/* perjalanan pulang: [gambar peta, jalannya di y %, dari x %, ke x %, kalimat pengantar, jawaban pemain] */
-const JALAN = [["haneda", 92.5, 30, 70, "シートベルトを締めてくださいね。", "はい、締めました。"], ["tokyotower", 97, 22, 62, "左に見えるのが東京タワーですよ。", "わあ、本当にきれいですね。"], ["kerajaan", 58, 24, 58, "日本でも、車は左側を走ります。", "インドネシアと同じですね。"]];
+/* perjalanan pulang: [gambar peta, jalannya di y %, dari x %, ke x %, ukuran mobil, kalimat pengantar, jawaban pemain] */
+const JALAN = [["haneda", 92, 72, 34, 1.65, "シートベルトを締めてくださいね。", "はい、締めました。"], ["tokyotower", 96.6, 22, 60, 1.75, "左に見えるのが東京タワーですよ。", "わあ、本当にきれいですね。"], ["kerajaan", 53.3, 58, 90, .93, "日本でも、車は左側を走ります。", "インドネシアと同じですね。"]];
 
 const koper = (w, besar) => `<svg viewBox="0 0 60 72" width="${besar ? 66 : 44}" aria-hidden="true"><path d="M20 14V4h20v10" fill="none" stroke="#3b3f52" stroke-width="4"/><rect x="5" y="13" width="50" height="50" rx="8" fill="${WARNA[w]}" stroke="#161b36" stroke-width="2.5"/><path d="M19 15v46M41 15v46" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><circle cx="15" cy="67" r="4" fill="#161b36"/><circle cx="45" cy="67" r="4" fill="#161b36"/></svg>`;
 /* gambar mirip kode QR (tidak berisi data apa pun) */
@@ -23,8 +23,9 @@ const qr = (benih) => {
   return `<svg viewBox="-1 -1 23 23" aria-hidden="true"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><path fill-rule="evenodd" fill="#161b36" d="${kotak}${m(0, 0)}${m(14, 0)}${m(0, 14)}"/></svg>`;
 };
 
-export function pasangBandara(DN, { root, W, esc, nama, suara, potret, gambar }) {
+export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar }) {
   let koperKu = 0, jam = 0;
+  const titik = (n) => SCENES.bandara.titik.find(t => t.n === n);
   const langkah = () => { const n = +localStorage.getItem(K); return n >= 0 && n < 6 ? n : 0; };
   const kotak = (html, kelas = "") => { const el = root(); if (!el) return; clearInterval(jam); DN.tutupDlg(); W().dialog = "bandara"; W().jalur = null; el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-bdr ${kelas}" id="dn-dlg">${html}</div>`); return document.getElementById("dn-dlg"); };
   const artinya = (a) => immerse() ? `<details class="dn-arti"><summary>Artinya</summary>${esc(a)}</details>` : `<p class="dn-arti">${esc(a)}</p>`;
@@ -35,8 +36,7 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, potret, gambar })
 
   /* percakapan: petugas berbicara, pemain memilih jawaban; jawaban keliru membuat petugas bertanya lagi */
   function cakap(judul, s, baris, lalu) {
-    const [jp, ...pilihan] = baris[0], d = kotak(`<b>${judul}</b>${kata(jp, s)}${pesan}<div class="dn-jwb">${acak(pilihan).map(j => { const [t, benar = 1] = [].concat(j); return `<button class="btn" data-b="${benar}" data-t="${t}" lang="ja">${furi(SKRIP[t][0])}</button>`; }).join("")}</div>`);
-    if (judul === "shien") potret("shien", d);
+    const [jp, ...pilihan] = baris[0], d = kotak(`<b>${judul === "shien" ? "Kak Nisa" : judul}</b>${kata(jp, s)}${pesan}<div class="dn-jwb">${acak(pilihan).map(j => { const [t, benar = 1] = [].concat(j); return `<button class="btn" data-b="${benar}" data-t="${t}" lang="ja">${furi(SKRIP[t][0])}</button>`; }).join("")}</div>`);
     d.querySelectorAll(".dn-jwb .btn").forEach(b => { b.onclick = () => {
       if (b.dataset.b === "0") { b.disabled = true; salah("すみません、もう一度お願いします。", s); return; }
       window.Musik?.sfx("benar"); d.querySelectorAll(".btn").forEach(x => { x.disabled = true; });
@@ -74,9 +74,9 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, potret, gambar })
     }),
     () => {
       koperKu = Math.floor(Math.random() * 4); const [w, besar, jp] = KOPER[koperKu], semua = acak([...KOPER.map(([a, b]) => [a, b]), ...KOPER.map(([a, b]) => [a, 1 - b])]);
-      const d = kotak(`<b>Pengambilan bagasi</b>${kata("荷物が出てきました。どれがあなたのですか？", "w", 0)}<p>Kopermu:</p>${kata(jp, "w", 0)}${pesan}<div class="dn-ban"><div>${[...semua, ...semua].map(([a, b]) => `<button type="button" data-k="${a}${b}" aria-label="Koper ${a} ${b ? "besar" : "kecil"}">${koper(a, b)}</button>`).join("")}</div></div>${tutup}`);
+      const d = kotak(`<b>Pengambilan bagasi</b>${kata("荷物が出てきました。どれがあなたのですか？", "w", 0)}<p>Kopermu:</p>${kata(jp, "w", 0)}${pesan}<div class="dn-bgs"><div>${[...semua, ...semua].map(([a, b]) => `<button type="button" data-k="${a}${b}" aria-label="Koper ${a} ${b ? "besar" : "kecil"}">${koper(a, b)}</button>`).join("")}</div></div>${tutup}`);
       Suara.putarUrut(["荷物が出てきました。どれがあなたのですか？", jp].map(t => Suara.kunci(t) + "-w"), ["荷物が出てきました。どれがあなたのですか？", jp]);
-      d.querySelectorAll(".dn-ban button").forEach(b => { b.onclick = () => { if (b.dataset.k !== w + besar) { salah("それは他のお客様の荷物です。", "w"); return; } window.Musik?.sfx("koper"); selesai(3, `<b>Ketemu!</b><div class="dn-dapat">${koper(w, 1)}</div>${kata("見つかってよかったですね。", "w")}`); }; });
+      d.querySelectorAll(".dn-bgs button").forEach(b => { b.onclick = () => { if (b.dataset.k !== w + besar) { salah("それは他のお客様の荷物です。", "w"); return; } window.Musik?.sfx("koper"); selesai(3, `<b>Ketemu!</b><div class="dn-dapat">${koper(w, 1)}</div>${kata("見つかってよかったですね。", "w")}`); }; });
     },
     () => kodeQR("税関", "何か申告するものはありますか？", "c", () => cakap("Petugas bea cukai", "c", [["何か申告するものはありますか？", "いいえ、ありません。", "はい、友達へのお土産です。", ["五時に起きます。", 0]]], () => {
       const barang = acak([["👕", "服[ふく]", 0], ["🍫", "チョコレート", 0], ["🥩", "お肉[にく]", 1], ["📚", "本[ほん]", 0], ["🧴", "シャンプー", 0], ["👟", "靴[くつ]", 0]]);
@@ -90,10 +90,10 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, potret, gambar })
   function naik(n) {
     const el = root(); if (!el) return; document.querySelector(".dn-naik")?.remove();
     if (n >= JALAN.length) { sampai(); return; }
-    const [peta, y, dari, ke, jp, jawab] = JALAN[n], [lw, , gx, gy] = UKURAN["mobil-nasi-e"], lebar = Math.max(innerWidth * 2, innerHeight * 3.2), tinggi = lebar * 9 / 16; W().dialog = "naik";
-    el.insertAdjacentHTML("beforeend", `<div class="dn-naik" role="dialog" aria-label="Naik mobil ke Sendagi"><div class="dn-naik-p" style="width:${lebar}px;height:${tinggi}px;background-image:url('${gambar(peta)}')"><img src="./assets/dunia/kendaraan/mobil-nasi-e-${gambar(peta).includes("malam") ? "malam" : "siang"}.webp?v=20261233a" alt="" style="width:${lw}%"></div><div class="dn-dlg dn-bdr" id="dn-dlg"><b>Kak Nisa</b>${kata(jp, "w")}<div class="dn-jwb"><button class="btn" lang="ja">${furi(SKRIP[jawab][0])}</button></div></div></div>`);
-    const p = el.querySelector(".dn-naik-p"), m = p.querySelector("img"), pas = (x) => `translate(${innerWidth / 2 - x / 100 * lebar}px,${Math.min(0, Math.max(innerHeight - tinggi, innerHeight * .42 - y / 100 * tinggi))}px)`;
-    const jejak = (x) => ({ left: x + gx + "%", top: y + gy + "%" }), o = { duration: 9000, easing: "ease-in-out", fill: "forwards" };
+    const [peta, y, dari, ke, s, jp, jawab] = JALAN[n], mobil = "mobil-nasi-" + (ke > dari ? "e" : "w"), lw = tempat(mobil, 0, 0, s).w, lebar = Math.max(innerWidth * 2, innerHeight * 3.2), tinggi = lebar * 9 / 16; W().dialog = "naik";
+    el.insertAdjacentHTML("beforeend", `<div class="dn-naik" role="dialog" aria-label="Naik mobil ke Sendagi"><div class="dn-naik-p" style="width:${lebar}px;height:${tinggi}px;background-image:url('${gambar(peta)}')"><img src="./assets/dunia/kendaraan/${mobil}-${gambar(peta).includes("malam") ? "malam" : "siang"}.webp?v=20261233a" alt="" style="width:${lw}%"></div><div class="dn-dlg dn-bdr" id="dn-dlg"><b>Kak Nisa</b>${kata(jp, "w")}<div class="dn-jwb"><button class="btn" lang="ja">${furi(SKRIP[jawab][0])}</button></div></div></div>`);
+    const p = el.querySelector(".dn-naik-p"), m = p.querySelector("img"), pas = (x) => `translate(${innerWidth / 2 - x / 100 * lebar}px,${Math.min(0, Math.max(innerHeight - tinggi, innerHeight * .68 - y / 100 * tinggi))}px)`;
+    const jejak = (x) => { const t = tempat(mobil, x, y, s); return { left: t.x + "%", top: t.y + "%" }; }, o = { duration: 9000, easing: "ease-in-out", fill: "forwards" };
     p.animate([{ transform: pas(dari) }, { transform: pas(ke) }], o); m.animate([jejak(dari), jejak(ke)], o); window.Musik?.sfx("taksi");
     el.querySelector(".dn-naik .btn").onclick = (e) => { e.target.closest("button").disabled = true; let sudah = 0; const maju = () => { if (!sudah++ && p.isConnected) naik(n + 1); }; Suara.putar(Suara.kunci(jawab) + "-" + suara(), jawab, maju); setTimeout(maju, 3200); };
   }
@@ -107,7 +107,7 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, potret, gambar })
   /* petunjuk langkah berikutnya: panah di atas titiknya + keterangan kecil */
   function tanda() {
     document.querySelector(".dn-misi")?.remove(); document.querySelector(".dn-panah")?.remove();
-    if (W()?.scene !== "bandara") return; const n = Math.min(4, langkah()), t = DN.titikBandara(n);
+    if (W()?.scene !== "bandara") return; const n = Math.min(4, langkah()), t = titik(n);
     root().insertAdjacentHTML("beforeend", `<button type="button" class="dn-misi" onclick="DN.keLangkah()"><small>Baru tiba ${n + 1}/5</small><b lang="ja">${furi(LANGKAH[n])}</b></button>`);
     document.getElementById("dn-stage")?.insertAdjacentHTML("beforeend", `<span class="dn-panah" style="left:${t.x}%;top:${t.y}%" aria-hidden="true">▼</span>`);
   }
@@ -116,7 +116,7 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, potret, gambar })
       const l = langkah(); if (n > l) { kotak(`<b lang="ja">${furi(LANGKAH[l])}</b><p>Selesaikan dulu langkah ini, baru ke <span lang="ja">${furi(LANGKAH[n])}</span>.</p><button class="btn" onclick="DN.keLangkah()">🚶 Jalan ke sana</button> ${tutup}`); return; }
       MAIN[n]();
     },
-    keLangkah() { DN.tutupDlg(); const t = DN.titikBandara(Math.min(4, langkah())); W().jalanKe(t.x, t.y); },
+    keLangkah() { DN.tutupDlg(); const t = titik(Math.min(4, langkah())); W().jalanKe(t.x, t.y); },
     baruTiba() { document.querySelector(".dn-tawar")?.remove(); localStorage.setItem(K, 0); window.__duniaScene = null; DN.pergi("bandara"); },
   });
   /** sekali saja untuk pemain baru: mulai dari bandara atau langsung ke kota */

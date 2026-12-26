@@ -14,6 +14,7 @@ from ruang import P, R, WARNA, barisan, boneka, buku, cahaya, cangkang, karpet, 
 def mulai(w, lantai, dinding, lis, h=10, pintu=4.5):
     r.bahan_ruang()
     bahan("papantulis", "#2c3b36", .9, .06)
+    bahan("kacagelap", "#2c4358", .12, .04), bahan("kacakota", "#4f86ab", .12, .08)
     bahan("neon1", "#ff5fa8", .5, 0, nyala=1.6), bahan("neon2", "#5fd0ff", .5, 0, nyala=1.6), bahan("neon3", "#ffd84a", .5, 0, nyala=1.6)
     cangkang(w, -24, 17, h, lantai, dinding, lis, pintu, "kota")
 
@@ -146,7 +147,7 @@ def bandara():
     dlm = [(math.cos(t) * 2.4 + (7 if math.cos(t) > 0 else -7), 5 + math.sin(t) * 2.4) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]
     g.mesh("logam", [(a, b, z) for a, b in luar for z in (0, 1.7)], [(i * 2, (i * 2 + 2) % (2 * n), (i * 2 + 3) % (2 * n), i * 2 + 1) for i in range(n)])
     g.mesh("karet", [(*p, 1.72) for q in zip(luar, dlm) for p in q], [(i * 2, (i * 2 + 2) % (2 * n), (i * 2 + 3) % (2 * n), i * 2 + 1) for i in range(n)])
-    g.kotak("nasi", 0, 5, 0, 14, 4.8, 2.6), g.tiang("nasi", -7, 5, 0, 2.4, 2.6, n=24), g.tiang("nasi", 7, 5, 0, 2.4, 2.6, n=24), g.kotak("karet", 0, 5, 2.6, 5, .4, 2), g.tulis("GA874 ジャカルタ", 0, 4.75, 3.6, .55, "kuningcat")
+    g.kotak("nasi", 0, 5, 0, 14, 4.8, 2.6), g.tiang("nasi", -7, 5, 0, 2.4, 2.59, n=24), g.tiang("nasi", 7, 5, 0, 2.4, 2.59, n=24), g.kotak("karet", 0, 5, 2.6, 5, .4, 2), g.tulis("GA874 ジャカルタ", 0, 4.75, 3.6, .55, "kuningcat")
     for i, (a, q) in enumerate(((-9, 1.4), (-5.4, 1.2), (-1.6, 1.2), (2.6, 1.2), (6.8, 1.2), (10.4, 2.6), (-10.8, 5.6), (10.6, 6.6))):
         koper(g, a, q, 1.72, WARNA[(i * 2) % 8], .9)
     g.selesai()
@@ -242,7 +243,7 @@ def ramen():
     mulai(52, "kayu", "krem", "kayutua", 9.6, 4)
     d = dinding()
     d.kotak("tomat", 0, -.2, 8.2, 34, .3, 1.5), d.tulis("ラーメン シロセ軒", 0, -.42, 8.95, 1.15, "nasi")
-    for i, (t_, h) in enumerate((("醤油", 800), ("味噌", 850), ("塩", 800), ("豚骨", 900), ("餃子", 400), ("炒飯", 650), ("替玉", 150))):   # menu kertas
+    for i, (t_, h) in enumerate((("醤油", 850), ("味噌", 900), ("鶏", 880), ("つけ麺", 950), ("餃子", 400), ("味玉", 150), ("替玉", 120))):   # menu kertas
         a = -15 + i * 5
         d.kotak("nasi", a, -.1, 4.7, 2.6, .08, 3.2), d.kotak("tomat", a, -.16, 7.7, 2.6, .05, .25), d.tulis(t_, a, -.2, 6.8, 1, "hitam", tebal=.01), d.tulis(f"{h}円", a, -.2, 5.4, .7, "tomat", tebal=.01)
     pigura(d, 22, -.1, 4.6, 5, 3.6, "fuji"), kota.cakram(d, "nasi", -22, -.1, 6.4, 1.1, .1, 24), d.kotak("hitam", -22, -.22, 6.4, .08, .05, .8), d.kotak("hitam", -21.7, -.22, 6.36, .6, .05, .08)
@@ -461,12 +462,12 @@ def maid():
     mulai(54, "kayu", "sakura", "magenta", 10, 4.5)
     d = dinding()
     d.kotak("magenta", -9, -.2, 8, 24, .3, 1.7), d.tulis("メイドカフェ シロセ", -9, -.42, 8.85, 1.15, "nasi")
-    for a in np.arange(-24, 25, 4):   # pita jantung
+    for a in (-24, *np.arange(4, 10, 3), 25):   # pita jantung, tidak menutupi tirai panggung dan papan menu
         for s in (-.38, .38):
             d.gumpal("tomat", a + s, -.3, 7.2, .5, 1, 0, 10)
         d.mesh("tomat", [(a - .84, -.5, 7.05), (a + .84, -.5, 7.05), (a, -.5, 6)], [(0, 2, 1)])
     d.kotak("papantulis", 17, -.15, 3.6, 12, .2, 4.6), d.tulis("本日のメニュー", 17, -.3, 7.6, .8, "kuningcat", tebal=.01)
-    for i, t_ in enumerate(("オムライス 900円", "パフェ 700円", "紅茶 500円")):
+    for i, t_ in enumerate(("オムライス 1200円", "パフェ 980円", "いちごミルク 680円")):
         d.tulis(t_, 17, -.3, 6.5 - i, .72, ("nasi", "sakura", "langit")[i], tebal=.01)
     d.selesai()
     g = R(-16, 9.4, 18, 7)   # panggung kecil

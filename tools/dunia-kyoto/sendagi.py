@@ -1150,10 +1150,8 @@ def sendagi():
         g.selesai()
     # kanopi lobi asrama, halte, kuil Inari, kendaraan, perabot jalan
     halte(*ps(44.6, 298), .95)
-    x, y = ps(70, 287)
-    bus(x, y, .78, 8)
-    for (x, y), c, a in ((ps(176, 270), "tomat", 3), (ps(117, 235), "kuningcat", 117), (ps(152, 277.4), "putih", 184), (ps(107, 311), "biru", 60), (ps(117.6, 319), "biru", 90), (ps(127.2, 319), "putih", 90), (ps(80.6, 215), "tomat", 90)):
-        mobil(x, y, c, a, .7)
+    for (x, y), c, a in ((ps(117, 235), "kuningcat", 117), (ps(107, 311), "biru", 60), (ps(117.6, 319), "biru", 90), (ps(127.2, 319), "putih", 90), (ps(80.6, 215), "tomat", 90)):
+        mobil(x, y, c, a, .7)   # jalur jalan dibiarkan kosong: kendaraannya bergerak (js/dunia-kendaraan.js)
     SKALA = .72
     for x, y, c in ((156, 265.4, "biru"), (140, 258, "tomat"), (73.4, 272, "hijautoko"), (51.4, 314.5, "tomat"), (157.6, 301, "jingga"), (186, 265.6, "hijautoko")):
         mesin_minum(*ps(x, y), c)

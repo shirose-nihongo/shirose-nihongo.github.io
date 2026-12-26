@@ -208,7 +208,6 @@ def asakusa():
     becak(68, 90.4)
     kota.SKALA = 1.25
     kota.halte(18, 91, .85, tujuan="千駄木・秋葉原"), kota.mesin_minum(97.6, 68, "tomat")
-    kota.mobil(76, 97.2, "kuningcat", 0, 1), kota.mobil(30, 101.6, "nasi", 180, 1)
     kota.SKALA = 1.0
     for x, y in ((38.4, 86), (61.6, 86), (45, 33), (55, 33)):
         b.lentera(x, y, 1.15)
