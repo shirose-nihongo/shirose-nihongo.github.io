@@ -77,7 +77,7 @@ OPT.waktu = LS.get("shirose-game-waktu", "normal");
 const WK = { santai: 1.7, normal: 1, cepat: 0.65, tanpa: 0 };
 const mWaktu = () => WK[OPT.waktu] || 1.7;   // game berhitung mundur / Rain: "tanpa batas" dianggap santai
 const musikAktif = () => LS.get("shirose-musik", {}).aktif !== false;
-const musik = (id) => import("./musik.js?v=20261227a").then(m => { if (id !== undefined) m.Musik.tema(id); return m.Musik; }).catch(() => null);
+const musik = (id) => import("./musik.js?v=20261231c").then(m => { if (id !== undefined) m.Musik.tema(id); return m.Musik; }).catch(() => null);
 const ADA_KANJI = /[\u4e00-\u9fff]/;
 const rbStr = (kata, kana) => (OPT.furi && kana && kana !== kata && ADA_KANJI.test(kata)) ? `<ruby>${esc(kata)}<rt>${esc(kana)}</rt></ruby>` : esc(kata);
 const optMini = () => `<span class="gc-om"><button class="${OPT.furi ? "on" : ""}" data-k="furi" onclick="GC.optIn('furi')" title="Furigana">あ</button><button class="${OPT.arti ? "on" : ""}" data-k="arti" onclick="GC.optIn('arti')" title="Arti">ID</button><button class="${musikAktif() ? "on" : ""}" data-k="musik" onclick="GC.optIn('musik')" title="Musik">♪</button></span>`;

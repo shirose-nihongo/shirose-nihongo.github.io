@@ -229,7 +229,7 @@ export const Musik = {
 window.Musik = Musik;
 
 /* ---------- lagu rekaman (assets/musik/*.mp3) ---------- */
-const LAGU = { belajar: ["belajar1", "belajar2", "belajar3"], toko: ["shop"], jelajah: ["jelajah"], ruanggame: ["game1"], maingame: ["game2"], mikir: ["game_mikir"], npc: ["duel_npc"], bos: ["bos_oni"] };
+const LAGU = { belajar: ["belajar1", "belajar2", "belajar3"], toko: ["shop2"], jelajah: ["jelajah"], ruanggame: ["game1"], maingame: ["game2"], mikir: ["game_mikir"], npc: ["duel_npc"], bos: ["bos_oni"] };
 const CADANGAN = { ruanggame: "ruanggame", maingame: "maingame", mikir: "maingame", npc: "tempur", bos: "tempur" };   // hemat data / lagu gagal diunduh → musik buatan kode
 // halaman → lagu; null = hening (ujian, latihan mendengar & bicara, login). Yang tidak tertulis = lagu belajar.
 const HALAMAN = [

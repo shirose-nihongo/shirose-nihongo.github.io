@@ -334,7 +334,7 @@ def game_mikir():
 
 
 def shop():
-    """Lemari Baru — 108 BPM, G mayor: piano elektrik, slap bass, koto; groovy untuk shop dan lemari."""
+    """Lemari Baru — 108 BPM, G mayor: piano elektrik, slap bass, drum, tanpa koto; groovy untuk shop dan lemari."""
     EP = 4
     A = "Am7 D7 Gmaj7 Em7 Am7 D7 Gmaj7 Gmaj7"; B = "Cmaj7 Bm7 Am7 Gmaj7 Cmaj7 Bm7 Am7 D7"
     a = mel("r:.5 C5:.5 E5:.5 G5:1 E5:.5 G5:.5 A5:.5 | F#5:1 A5:.5 F#5:.5 D5:2 | r:.5 B4:.5 D5:.5 F#5:1 G5:.5 F#5:.5 D5:.5 | E5:2 B4:1 r:1 | r:.5 C5:.5 E5:.5 G5:1 A5:.5 C6:.5 A5:.5 | A5:1 F#5:.5 A5:.5 C6:1 A5:1 | B5:1.5 A5:.5 G5:1 D5:1 | G5:2 r:2")
@@ -349,7 +349,6 @@ def shop():
     s.add(0, ulang(32, [(0, 36, 92), (2.5, 36, 84), (1.75, 36, 56), (1, 39, 74), (3, 39, 78)] + [(k * .25, 42, 52 if k % 4 == 2 else 34) for k in range(16)]), -20.5, drum=True, rev=.1, accent=0)
     s.add(SLAP, bs, -18, rev=.03, lp=2600)
     s.add(EP, ep, -21, pan=.2, rev=.3, lp=4500)
-    s.add(KOTO, a + shift(a, 32) + shift(a, 96), -17, vel=90, pan=-.12, rev=.3, legato=1.3)
     s.add(FLUTE, shift(b, 64), -18, vel=82, rev=.35)
     s.add(EP, shift(b, 64, -12), -23, vel=72, pan=-.25, rev=.3)
     s.add(MUSICBOX, shift([x for x in a if x[0] % 8 >= 4], 96, 12), -29, vel=60, pan=.35, rev=.5)
