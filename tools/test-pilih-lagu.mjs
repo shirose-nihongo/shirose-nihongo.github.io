@@ -19,4 +19,24 @@ for (const [hp, width] of [[true, 390], [false, 1280]]) {
   await p.reload({ waitUntil: "domcontentloaded" }); await siap(); await minta(buka, ["belajar2"]);
   await minta(klik("Bergantian"), ["belajar1", "belajar2", "belajar3"]);
 }
+// Dunia: lagu selalu otomatis menurut tempat (juga untuk pemain yang dulu menyimpan gaya sendiri), tanpa pilihan lagu di menunya
+{
+  const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" })).newPage(), req = [];
+  p.on("request", r => { const m = r.url().match(/musik\/([a-z0-9_]+)\.mp3/); if (m) req.push(m[1]); });
+  await p.goto("http://localhost:8765/bio.html");
+  await p.evaluate(async () => {
+    localStorage.setItem("shirose-musik", JSON.stringify({ aktif: true, vol: .5, gaya: "koto", lagu: "belajar2", v: 2 })); window.route = () => {}; location.hash = "dunia";
+    const m = await import("/js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai();
+  });
+  await p.mouse.click(200, 400);
+  for (const [id, lagu] of [["akihabara", ["akihabara"]], ["asakusa", ["asakusa", "asakusa_malam"]], ["shibuya", ["shibuya"]], ["haneda", ["haneda", "kota_malam"]], ["konbini", ["konbini"]], ["kerajaan", ["sendagi_siang", "sendagi_malam"]]]) {
+    const n = req.length; await p.evaluate(id => DN.pergi(id), id);
+    for (let i = 0; i < 100 && req.length === n; i++) await p.waitForTimeout(100);
+    assert(req.length > n && lagu.includes(req.at(-1)), `${id}: ${req.slice(n)}`);
+  }
+  await p.evaluate(() => { document.getElementById("dn-set") || DN.menu(); });
+  const isi = await p.evaluate(() => [...document.querySelectorAll("#dn-set .dn-mus")].at(-1).innerText);
+  assert(/Musik/.test(isi) && /otomatis mengikuti tempat/.test(isi) && !/Koto|Seruling|Zen|Festival|Hujan/.test(isi), isi);
+  assert.equal(await p.evaluate(() => [...document.querySelectorAll("#dn-set .dn-mus")].at(-1).querySelectorAll("button").length), 1);
+}
 await b.close(); console.log("✅ pilih lagu ok");
