@@ -3,7 +3,7 @@
  * Furigana ditulis dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ].
  * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
  * ===================================================================== */
-import { JP_GEDUNG } from "./dunia-gedung.js?v=20261233d";
+import { JP_GEDUNG } from "./dunia-gedung.js?v=20261234a";
 const JP = {
   ...JP_GEDUNG,
   // pintu keluar
@@ -11,14 +11,22 @@ const JP = {
   // kota
   "Shirose House": "白瀬[しろせ]ハウス", "Shirose Mart": "コンビニ", "Klinik": "診療所[しんりょうじょ]", "Bar Shirose · Game": "ゲームバー", "Halte bus": "バス停[てい]", "Akademi": "学院[がくいん]",
   "Toko Baju": "服屋[ふくや]", "Salon": "美容院[びよういん]", "Perpustakaan": "図書館[としょかん]", "Kuil Hafalan": "お寺[てら]", "Juku · Ujian": "塾[じゅく]", "Kafe Cerita": "喫茶店[きっさてん]",
-  "Sudou Kouen": "須藤公園[すどうこうえん]", "Ke Pasar Shirose": "市場[いちば]", "Sendagi": "千駄木[せんだぎ]", "Pasar": "市場[いちば]", "Rumah Pak Haryo": "ハリョさんの家[いえ]", "Onsen (Santai)": "温泉[おんせん]",
+  "Sudou Kouen": "須藤公園[すどうこうえん]", "Pasar Kerajaan": "市場[いちば]", "Istana · Kerajaan": "お城[しろ]へ", "Pasar": "市場[いちば]", "Rumah Pak Haryo": "ハリョさんの家[いえ]", "Onsen (Santai)": "温泉[おんせん]",
   "Toko Buku": "本屋[ほんや]", "Toko Serba Ada": "雑貨屋[ざっかや]", "Kedai Ramen": "ラーメン屋[や]", "Kolam mancing · Misi": "釣[つ]り堀[ぼり]", "Gerbang Oni · Arena Bos": "鬼[おに]の門[もん]",
+  // Kerajaan Shirose (dunia game) & istana
+  "Istana": "御所[ごしょ]", "Matikan game · kembali ke kamar": "部屋[へや]へ", "Dojo · Duel": "道場[どうじょう]", "Toko Kimono": "呉服屋[ごふくや]", "Penata rambut": "髪結[かみゆい]", "Balai Ilmu · Materi": "学問所[がくもんじょ]",
+  "Balai Permainan · Game": "遊技場[ゆうぎじょう]", "Kuil Shinto · Hafalan": "神社[じんじゃ]", "Jembatan": "橋[はし]", "Kedai teh": "茶屋[ちゃや]",
+  "Baju zirah": "鎧[よろい]", "Rak pedang": "刀掛[かたなか]け", "Pedupaan": "香炉[こうろ]", "Layar lipat": "屏風[びょうぶ]",
+  // ruangan di pasar
+  "Futon": "布団[ふとん]", "Meja teh": "ちゃぶ台[だい]", "Bonsai": "盆栽[ぼんさい]", "Bak air panas": "湯船[ゆぶね]", "Ruang ganti": "脱衣所[だついじょ]", "Handuk": "タオル", "Tempat istirahat": "休憩所[きゅうけいじょ]",
+  "Meja baca": "机[つくえ]", "Gulungan": "巻物[まきもの]", "Kuas tulis": "筆[ふで]", "Buku murah": "古本[ふるほん]", "Yukata": "浴衣[ゆかた]", "Gantungan baju": "ハンガー", "Rak handuk": "タオル", "Furoshiki": "風呂敷[ふろしき]",
   // rumah
-  "Rumah kamu": "あなたの部屋[へや]", "Papan info": "掲示板[けいじばん]", "Tempat ngerokok": "喫煙所[きつえんじょ]", "Mesin minuman": "自動販売機[じどうはんばいき]",
+  "Rumah kamu": "あなたの部屋[へや]", "Papan info": "掲示板[けいじばん]", "Tempat ngerokok": "喫煙所[きつえんじょ]", "Mesin minuman": "自動販売機[じどうはんばいき]", "Jalan ke kota": "案内板[あんないばん]",
   "Meja belajar": "机[つくえ]", "Lemari · Ganti baju": "服[ふく]", "TV & konsol game": "テレビ", "Kasur": "ベッド", "Dapur": "台所[だいどころ]", "Buku jadwal": "予定帳[よていちょう]", "Olahraga": "運動[うんどう]",
   "Foto-foto Jepang": "写真[しゃしん]", "Akuarium": "水槽[すいそう]",
+  "Wastafel": "流[なが]し", "Perlengkapan mandi": "お風呂[ふろ]セット", "Mesin cuci": "洗濯機[せんたくき]", "Tempat sampah": "ゴミ箱[ばこ]", "Rak sepatu": "靴箱[くつばこ]",
   // toko, klinik, kafe
-  "Kasir · Shop": "レジ", "Minuman": "飲[の]み物[もの]", "Onigiri & bento": "おにぎりの棚[たな]", "Camilan": "お菓子[かし]の棚[たな]", "Mi cup": "カップ麺[めん]", "Es krim": "アイス", "Majalah": "雑誌[ざっし]", "Kopi & ATM": "コーヒー・ATM",
+  "Kasir · Shop": "レジ", "Minuman": "飲[の]み物[もの]", "Onigiri & bento": "おにぎりの棚[たな]", "Camilan": "お菓子[かし]の棚[たな]", "Mi cup": "カップ麺[めん]", "Es krim": "アイス", "Majalah": "雑誌[ざっし]", "Kopi & ATM": "コーヒー・ATM", "Bahan masak": "食材[しょくざい]",
   "Misi harian": "受付[うけつけ]", "Ranjang periksa": "診察室[しんさつしつ]", "Lemari obat": "薬[くすり]の棚[たな]", "Periksa mata": "視力検査[しりょくけんさ]", "Ruang tunggu": "待合室[まちあいしつ]",
   "Cerita & Berita": "お話[はなし]とニュース", "Rak buku": "本棚[ほんだな]", "Meja tamu": "お客様席[きゃくさませき]", "Meja jendela": "窓側[まどがわ]の席[せき]",
   // tokyo tower, haneda
@@ -41,6 +49,7 @@ const JP = {
   "Golden Gai · Kaiwa": "ゴールデン街[がい]", "Toko Buku · Rangkuman": "本屋[ほんや]", "Toko elektronik": "家電量販店[かでんりょうはんてん]", "Menara kembar": "都庁[とちょう]",
   // fitur di ruangan lama
   "Shop & lemari": "お店[みせ]", "Shop": "お店[みせ]", "Shiken (Ujian)": "試験[しけん]", "Choukai (Listening)": "聴解[ちょうかい]", "Rangkuman": "まとめ", "Seputar Jepang": "日本[にほん]のこと", "Ubah penampilan": "ヘアカット",
+  "Ujian keterampilan": "試験[しけん]センター", "Kaiwa kerja": "職場[しょくば]の会話[かいわ]",   // pulau SSW
   "Materi": "教材[きょうざい]", "Silabus": "学習計画[がくしゅうけいかく]", "Kaiwa": "会話[かいわ]", "Ruang Game": "ゲーム", "Hafalan": "暗記[あんき]", "Kalender": "カレンダー",
 };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

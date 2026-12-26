@@ -141,6 +141,16 @@
 靴はここで脱いでください。 = Sepatunya dilepas di sini, ya.
 これが鍵です。今日からここがあなたの家ですよ。 = Ini kuncinya. Mulai hari ini, di sinilah rumahmu.
 今日はゆっくり休んでください。明日、市役所に行きましょう。 = Hari ini istirahat saja. Besok kita ke balai kota.
+出かけるときは、必ず鍵をかけてくださいね。 = Kalau keluar, pastikan pintunya dikunci, ya.
+シーツは、週に一回洗ってくださいね。 = Seprainya dicuci seminggu sekali, ya.
+料理のあとは、必ず火を消してくださいね。 = Habis memasak, pastikan apinya dimatikan, ya.
+ゴミは分けて出します。燃えるゴミは月曜日と木曜日の朝です。 = Sampah dibuang terpisah. Sampah bakar hari Senin dan Kamis pagi.
+ワイファイのパスワードは、ルーターの下に書いてあります。 = Kata sandi Wi-Fi tertulis di bawah router.
+これから、何をしたいですか？ = Mulai sekarang, kamu ingin melakukan apa?
+わかりました。特定技能の島へは、南の港から船で行きます。 = Baik. Ke pulau-pulau SSW, kita naik kapal dari pelabuhan di selatan.
+いいですね。白山のシロセ学校で勉強できますよ。 = Bagus. Kamu bisa belajar di Sekolah Shirose di Hakusan.
+いいですね。まず、近くのお店と病院を覚えましょう。 = Bagus. Pertama, kita hafalkan toko dan klinik terdekat.
+目標を覚えていますか？ = Masih ingat tujuanmu?
 ~skrip:c
 パスポートをお願いします。 = Paspornya, silakan.
 日本に来た目的は何ですか？ = Apa tujuan Anda datang ke Jepang?
@@ -166,6 +176,16 @@
 かしこまりました。少々お待ちください。 = Baik. Mohon tunggu sebentar.
 お待たせしました。どうぞ。 = Maaf menunggu. Silakan.
 ごゆっくりお選びください。 = Silakan pilih dengan santai.
+いらっしゃいませ。 = Selamat datang.
+ポイントカードはお持ちですか？ = Punya kartu poin?
+温めますので、少々お待ちください。 = Saya hangatkan dulu, mohon tunggu sebentar.
+お箸はおつけしますか？ = Perlu sumpit?
+スプーンはおつけしますか？ = Perlu sendok?
+お箸とスプーンはおつけしますか？ = Perlu sumpit dan sendok?
+お支払いはどうなさいますか？ = Mau bayar pakai apa?
+こちらにタッチしてください。 = Silakan tempelkan kartunya di sini.
+画面を見せてください。 = Tolong tunjukkan layarnya (kode QR).
+レシートはご利用ですか？ = Perlu struknya?
 # yang diucapkan pemain sendiri
 ~skrip:aku
 見て、雪だるまができた。 = Lihat, boneka saljunya jadi.
@@ -183,6 +203,11 @@
 いいえ、袋はいりません。 = Tidak, tidak perlu kantong.
 店内で食べます。 = Makan di sini.
 持ち帰りでお願いします。 = Dibawa pulang.
+現金でお願いします。 = Tunai saja.
+Suicaでお願いします。 = Pakai Suica.
+ＱＲコードでお願いします。 = Pakai kode QR.
+はい、ください。 = Ya, minta.
+いいえ、いりません。 = Tidak, tidak perlu.
 はい、どうぞ。 = Ini, silakan.
 働くために来ました。 = Saya datang untuk bekerja.
 勉強するために来ました。 = Saya datang untuk belajar.
@@ -201,3 +226,8 @@
 わあ、本当にきれいですね。 = Wah, benar-benar indah.
 インドネシアと同じですね。 = Sama seperti Indonesia, ya.
 お世話になります。 = Mohon bantuannya.
+はい、気をつけます。 = Ya, saya akan hati-hati.
+ありがとうございます。助かります。 = Terima kasih. Sangat membantu.
+特定技能の仕事がしたいです。 = Saya ingin bekerja di bidang SSW.
+まず、日本語を勉強したいです。 = Saya ingin belajar bahasa Jepang dulu.
+まず、日本の生活に慣れたいです。 = Saya ingin terbiasa dengan hidup di Jepang dulu.

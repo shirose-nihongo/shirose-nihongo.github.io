@@ -1,8 +1,8 @@
 /* DUNIA — mode Immerse: karakter di sekitar pemain menyapa dan mengajak ngobrol sendiri (salju, musim, jam, tempat, cerita mereka), dan benda yang diketuk memunculkan orang yang berbicara, bukan definisi.
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
-import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261233d";
-import { furi } from "./dunia-label.js?v=20261233d";
-import { KATA, kana } from "./dunia-kata.js?v=20261232q";
+import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261234a";
+import { furi } from "./dunia-label.js?v=20261234a";
+import { KATA, kana } from "./dunia-kata.js?v=20261234a";
 import { NPC } from "./dunia-npc.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261233d";
 
@@ -16,7 +16,30 @@ const MUSIM = {
   gugur: ["🍁 紅葉[もみじ]", [["葉[は]っぱを拾[ひろ]う", "真っ赤な葉っぱを見つけた。", "🍁"], ["どんぐりを探[さが]す", "どんぐりが落ちているよ。", "🌰"]]],
 };
 
+/* pelajaran kaiwa (data/kaiwa/kaiwa.json, route kaiwa-lihat/<id>) yang cocok dengan pekerjaan atau tempat NPC itu: [id adegan, judul] */
+const KAIWA = {
+  kasir: [["c13", "Bayar di konbini"], ["c31", "Membayar di kasir malam hari"]],
+  dokter: [["c09", "Di resepsi klinik"], ["c10", "Diperiksa dokter"], ["h30", "Beli obat flu di apotek"]],
+  barista: [["c17", "Ngobrol di kafe"]],
+  hana: [["c16", "Memesan makanan"], ["h02", "Memanggil pelayan"]],
+  shien: [["h35", "Aturan membuang sampah"], ["c25", "Mengurus dokumen di balai kota"], ["c27", "Membuka rekening bank"]],
+  guru: [["h16", "Perkenalan diri di tempat baru"], ["c29", "Di kelas bahasa Jepang"]],
+  sota: [["c18", "Bertanya peron di stasiun"], ["h23", "Tanya kereta ke petugas"], ["c19", "Masalah di gerbang tiket"]],
+  gen: [["h52", "Memesan di kedai ramen"]],
+  "penata-rias": [["h74", "Di salon rambut"]],
+  penjahit: [["c14", "Memilih baju di toko pakaian"]],
+  minho: [["h01", "Mencoba sepatu"], ["h06", "Di ruang ganti"]],
+  "penjaga-buku": [["c28", "Meminjam buku"], ["h55", "Mengurus kartu di perpustakaan"]],
+  serbaada: [["h05", "Mencari barang di toko perlengkapan"]],
+  reina: [["h27", "Dompet terjatuh"], ["h76", "Tersesat, bertanya dengan peta"]],
+  haru: [["c24", "Bertamu ke rumah teman"], ["h38", "Minum teh di ruang tatami"]],
+};
+
 export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDekat }) {
+  /* tombol tambahan di obrolan NPC: tujuan (Kak Nisa) dan latihan kaiwa yang topiknya sama */
+  const ekstra = (id) => { const b = (id === "shien" ? `<button class="btn" onclick="DN.tujuan()">🎯 Tujuanku di Jepang</button>` : "") + (KAIWA[id] || []).map(([k, j]) => `<button class="btn" onclick="DN.kaiwa('${k}')">🗣️ Latihan kaiwa: ${esc(j)}</button>`).join(""); return b ? `<div class="dn-jwb">${b}</div>` : ""; };
+  const menu0 = DN.menu0;
+  DN.menu0 = (id) => { menu0(id); document.getElementById("dn-dlg-isi")?.insertAdjacentHTML("beforeend", ekstra(id)); };
   let jeda = 0, akhir = [];
   const musim = () => SCENES[W().scene].varian === "musim" ? suasana().split("-")[0] : "";
   const klip = (jp, s) => Suara.kunci(polos(jp)) + "-" + s;
@@ -48,6 +71,8 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
   }
 
   Object.assign(DN, {
+    /* buka adegan kaiwa; tombol kembali di halamannya pulang ke tempat ini di peta */
+    kaiwa(k) { DN.keHalaman("kaiwa-lihat/" + k); window.__duniaRoot = "kaiwa-lihat/" + k; },
     immerse() {
       localStorage.setItem(K, immerse() ? "0" : "1"); const on = immerse(); jeda = 0;
       document.querySelector(".dn-ucap")?.remove(); if (on && !Suara.aktif()) Suara.setAktif(true);
@@ -59,7 +84,7 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
       const w = W(), n = NPC[id], b = document.getElementById("dn-dlg-isi"), t = CAKAP[id]; if (!n || !b || !t) return;
       if (sama && w.topik?.id === id) w.obn = w.topik.i; w.topik = null;
       const i = w.obn++ % 3, kepala = `<b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small>`;
-      const bawah = `<button class="btn ghost" onclick="DN.menu0('${id}')">⚔️ Duel & lainnya</button> <button class="btn ghost" onclick="DN.tutupDlg()">Sampai nanti</button>`;
+      const bawah = `${ekstra(id)}<button class="btn ghost" onclick="DN.menu0('${id}')">⚔️ Duel & lainnya</button> <button class="btn ghost" onclick="DN.tutupDlg()">Sampai nanti</button>`;
       if (i === 2) {   // sesudah dua cerita miliknya: obrolan ringan tentang sekitar
         const [jp, a] = baru(suasanaKini()), k = klip(jp, Suara.suaraNpc(id)); Suara.putar(k);
         b.innerHTML = `${kepala}<p class="dn-jp" lang="ja">「${furi(jp)}」 ${spk(k)}</p>${arti(a)}<button class="btn" onclick="DN.ngobrol('${id}')">そうですね。</button> ${bawah}`; return;

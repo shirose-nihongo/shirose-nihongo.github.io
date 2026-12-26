@@ -252,6 +252,7 @@ const PETA = [
   [/^shinjuku$/, "shinjuku", "shinjuku", "shibuya", "batu"],
   [/^akihabara$/, "akihabara", "akihabara", "akihabara", "batu"],
   [/^asakusa$/, "asakusa", "asakusa_malam", "asakusa", "batu"],
+  [/^(miyako|istana)$/, "jelajah", "jelajah", null, "batu"],   // Kerajaan Shirose (dunia game dari TV)
   [/^desa$/, "pasar", "pasar", "ramai", "tanah"],
   [/^pelabuhan$/, "pulau", "pulau", "laut", "kayu"],
   [/^pulau/, "pulau", "pulau", "laut", "tanah"],

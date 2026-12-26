@@ -79,6 +79,7 @@ export const GEDUNG = {
   dek: ruang("dek", "Dek Pandang Tokyo Tower", "tokyotower", [
     i(35.2, 41.9, "Teropong 望遠鏡", [["百円を入れると見えます。", "Hyaku-en o ireru to miemasu.", "Kalau dimasukkan seratus yen, kelihatan."], ["富士山はどちらですか。", "Fuji-san wa dochira desu ka.", "Gunung Fuji di sebelah mana?"]]),
     i(53.6, 36.4, "Pemandangan kota 景色", [["景色がきれいですね。", "Keshiki ga kirei desu ne.", "Pemandangannya indah, ya."], ["あの高いビルは何ですか。", "Ano takai biru wa nan desu ka.", "Gedung tinggi itu apa?"]]),
+    { x: 64.5, y: 40.5, aksi: "dn", fn: "terbang", tombol: "🛩️ Lihat Shirose Tokyo dari atas", label: "Terbang di atas kota 空の旅" },   // js/dunia-atas.js
     i(29.2, 70.2, "Lantai kaca ガラスの床", [["下を見ると、少し怖いです。", "Shita o miru to, sukoshi kowai desu.", "Kalau lihat ke bawah, agak seram."]]),
     i(70.4, 65.0, "Maket menara 模型", [["東京タワーは三百三十三メートルです。", "Tōkyō Tawā wa sanbyaku sanjūsan mētoru desu.", "Tokyo Tower tingginya 333 meter."]]),
     { x: 87.0, y: 76.2, aksi: "info", label: "Suvenir menara おみやげ" },
@@ -131,7 +132,7 @@ export const JP_GEDUNG = {
   "Ponsel": "スマホ", "Laptop": "パソコン", "Kamera": "カメラ", "Dinding TV": "テレビ", "Mesin cuci & kulkas": "家電[かでん]", "Rak aksesori": "イヤホン", "Rak manga": "漫画[まんが]", "Manga remaja": "少年[しょうねん]まんが", "Manga untuk pemula": "やさしいまんが", "Figur": "フィギュア", "Kapsul gacha": "ガチャガチャ", "Meja baca · Rangkuman": "読書[どくしょ]コーナー",
   "Panggung": "ステージ", "Meja omurice": "オムライス", "Aturan foto": "写真[しゃしん]", "Kosmetik": "化粧品[けしょうひん]", "Eskalator": "エスカレーター", "Baju wanita": "婦人服[ふじんふく]", "Rak baju": "洋服[ようふく]", "Meja tas": "かばん",
   "Mesin tiket bioskop": "チケット", "Pintu studio": "上映室[じょうえいしつ]", "Poster film": "ポスター", "Barang film": "グッズ", "Sofa tunggu": "ソファー", "Rak oleh-oleh": "お土産[みやげ]", "Panggangan senbei": "手焼[てや]きせんべい", "Daruma": "だるま", "Gantungan kunci": "キーホルダー",
-  "Teropong": "望遠鏡[ぼうえんきょう]", "Pemandangan kota": "景色[けしき]", "Lantai kaca": "ガラスの床[ゆか]", "Maket menara": "模型[もけい]", "Suvenir menara": "お土産[みやげ]", "Kotak persembahan": "賽銭箱[さいせんばこ]", "Undian nasib": "おみくじ", "Jimat": "お守[まも]り", "Tatami": "畳[たたみ]",
+  "Teropong": "望遠鏡[ぼうえんきょう]", "Pemandangan kota": "景色[けしき]", "Terbang di atas kota": "空[そら]の旅[たび]", "Lantai kaca": "ガラスの床[ゆか]", "Maket menara": "模型[もけい]", "Suvenir menara": "お土産[みやげ]", "Kotak persembahan": "賽銭箱[さいせんばこ]", "Undian nasib": "おみくじ", "Jimat": "お守[まも]り", "Tatami": "畳[たたみ]",
   "Barang hilang": "落[お]とし物[もの]", "Peta wilayah": "地図[ちず]", "Nomor darurat": "110番[ひゃくとおばん]", "Sepeda": "自転車[じてんしゃ]",
 };
 
@@ -183,6 +184,7 @@ export const KOSA_GEDUNG = {
   "Gantungan kunci": ["Kīhorudā dari kata key holder. Oleh-oleh yang ringan dan murah.", "鍵[かぎ]|kunci; 友達[ともだち]|teman; 小[ちい]さい|kecil", ""],
   "Teropong": ["Bōenkyō secara harfiah kaca untuk melihat jauh. Yang dua lensa disebut 双眼鏡 (sōgankyō).", "遠[とお]い|jauh; 見[み]える|kelihatan; 山[やま]|gunung", ""],
   "Pemandangan kota": ["Keshiki adalah pemandangan. Pemandangan malam punya kata sendiri: 夜景 (yakei).", "夜[よる]|malam; 高[たか]い|tinggi; 町[まち]|kota", ""],
+  "Terbang di atas kota": ["Sora no tabi artinya perjalanan di langit. Dari sini kamu bisa melihat seluruh Shirose Tokyo dari atas.", "空[そら]|langit; 上[うえ]|atas; 飛[と]ぶ|terbang", "空[そら]から町[まち]を見[み]ます。|Saya melihat kota dari langit."],
   "Lantai kaca": ["Di dek utama Tokyo Tower ada lantai kaca. Kamu bisa melihat jalan jauh di bawah kakimu.", "下[した]|bawah; 怖[こわ]い|seram; 足[あし]|kaki", ""],
   "Maket menara": ["Mokei adalah model atau maket. Tokyo Tower selesai dibangun tahun 1958 dan dicat oranye dan putih supaya terlihat dari pesawat.", "東京[とうきょう]|Tokyo; 高[たか]い|tinggi; 建[た]てる|membangun", ""],
   "Suvenir menara": ["Oleh-oleh bertema menara. Kata 限定 (gentei) berarti hanya dijual di sini.", "買[か]う|membeli; 友達[ともだち]|teman; 箱[はこ]|kotak", "ここでしか買[か]えません。|Cuma bisa dibeli di sini."],

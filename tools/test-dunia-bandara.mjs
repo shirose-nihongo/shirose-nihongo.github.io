@@ -46,6 +46,10 @@ await Promise.all([["hp", { width: 390, height: 844 }], ["laptop", { width: 1280
   await siap(); await pg.waitForSelector("#dn-dlg"); await foto("kamar");
   for (const t of ["お世話", "はい、わかりました", "ありがとう", "はい、お願いします"]) await jawab(t);
   cek((await isi()).includes("ただいま") && (await pg.textContent(".dn-bar b")) === "Kamar kamu", "sampai di kamar Sendagi"); await foto("tiba");
+  await tekan('#dn-dlg [data-i="0"]'); await jawab("はい、気をつけます"); cek((await isi()).includes("✓"), "keliling kamar: benda yang sudah dijelaskan diberi tanda");
+  await tekan("#dn-dlg [data-lanjut]"); await foto("tujuan"); await tekan(`#dn-dlg [onclick="DN.tujuanPilih('kerja')"]`);
+  cek(await pg.evaluate(() => localStorage.getItem("shirose-dunia-tujuan")) === "kerja", "tujuan pemain disimpan");
+  await tekan(`#dn-dlg [onclick="DN.tujuanKe('kerja')"]`); await siap(); cek((await pg.textContent(".dn-bar b")) === "Dunia King SSW", "tujuan kerja SSW: diantar ke pelabuhan");
   await pg.evaluate(() => { DN.tutupDlg(); DN.pergi("bandara"); }); await siap(); cek((await pg.textContent(".dn-misi")).includes("1/5"), "bisa diulang dari awal");
   await pg.close();
 }));

@@ -9,8 +9,8 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261233d";
-import { JP, labelId } from "./dunia-label.js?v=20261233d";
+import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261234a";
+import { JP, labelId } from "./dunia-label.js?v=20261234a";
 import { romaji } from "./dunia-kata-taman.js?v=20261232q";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 出[で]る|keluar; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
@@ -86,10 +86,40 @@ const KOSA = {
   "Juku · Ujian": ["Juku adalah tempat les sesudah jam sekolah. Banyak pelajar Jepang ikut juku untuk persiapan ujian masuk.", "試験[しけん]|ujian; 宿題[しゅくだい]|PR; 勉強[べんきょう]|belajar", "塾[じゅく]で試験[しけん]の勉強[べんきょう]をします。|Saya belajar untuk ujian di tempat les."],
   "Kafe Cerita": ["Kissaten adalah kedai kopi gaya lama, lebih tenang daripada kafe modern. Di sini kamu bisa membaca cerita dan berita.", "コーヒー|kopi; 紅茶[こうちゃ]|teh hitam; 飲[の]む|minum", "喫茶店[きっさてん]で本[ほん]を読[よ]みます。|Saya membaca buku di kedai kopi."],
   "Sudou Kouen": ["Kōen artinya taman. Sudou Kouen adalah taman kecil sungguhan di Sendagi yang punya kolam dan air terjun.", "池[いけ]|kolam; 木[き]|pohon; 散歩[さんぽ]|jalan santai", "公園[こうえん]を散歩[さんぽ]します。|Saya jalan-jalan di taman."],
-  "Ke Pasar Shirose": ["Ichiba adalah pasar, tempat banyak penjual berkumpul. Kanji yang sama bisa dibaca shijō, artinya pasar dalam arti ekonomi.", "野菜[やさい]|sayur; 魚[さかな]|ikan; 安[やす]い|murah", "市場[いちば]で野菜[やさい]を買[か]います。|Saya beli sayur di pasar."],
+  // Kerajaan Shirose (dunia game dari TV kamar)
+  "Istana": ["Gosho adalah istana tempat kaisar tinggal dulu, seperti Kyoto Gosho. Di kerajaan ini, sang raja menunggumu di dalam.", "王様[おうさま]|raja; 城[しろ]|istana, kastel; 広[ひろ]い|luas", "王様[おうさま]に会[あ]いに行[い]きます。|Saya pergi menemui raja."],
+  "Pasar Kerajaan": ["Ichiba adalah pasar, tempat banyak penjual berkumpul. Kanji yang sama bisa dibaca shijō, artinya pasar dalam arti ekonomi.", "野菜[やさい]|sayur; 魚[さかな]|ikan; 安[やす]い|murah", "市場[いちば]で野菜[やさい]を買[か]います。|Saya beli sayur di pasar."],
+  "Matikan game · kembali ke kamar": ["Heya artinya kamar. Partikel へ (dibaca e) menunjukkan arah tujuan. Dari sini game dimatikan dan kamu kembali ke kamarmu di Sendagi.", "部屋[へや]|kamar; 帰[かえ]る|pulang; 消[け]す|mematikan", "ゲームを消[け]して、寝[ね]ます。|Saya matikan game lalu tidur."],
+  "Dojo · Duel": ["Dōjō adalah tempat berlatih bela diri seperti kendo dan judo. Masuk dan keluar dojo selalu dengan membungkuk.", "練習[れんしゅう]|latihan; 強[つよ]い|kuat; 負[ま]ける|kalah", "毎日[まいにち]道場[どうじょう]で練習[れんしゅう]します。|Saya berlatih di dojo setiap hari."],
+  "Toko Kimono": ["Gofukuya adalah toko kain dan kimono gaya lama. Toko baju biasa disebut 服屋 (fukuya).", "着物[きもの]|kimono; 浴衣[ゆかた]|yukata; 着[き]る|memakai (baju)", ""],
+  "Penata rambut": ["Kamiyui adalah penata rambut zaman Edo yang menyanggul rambut. Sekarang tempat potong rambut disebut 床屋 (tokoya) atau 美容院 (biyōin).", "髪[かみ]|rambut; 切[き]る|memotong; 短[みじか]い|pendek", ""],
+  "Balai Ilmu · Materi": ["Gakumonjo adalah sekolah zaman Edo untuk anak samurai. 学問 berarti ilmu, 所 berarti tempat. Di sini kamu membuka materi belajar.", "勉強[べんきょう]|belajar; 先生[せんせい]|guru; 教[おし]える|mengajar", "ここで日本語[にほんご]を勉強[べんきょう]します。|Saya belajar bahasa Jepang di sini."],
+  "Balai Permainan · Game": ["Yūgijō adalah tempat bermain. Kata 遊ぶ (asobu) artinya bermain, dan kanjinya sama dengan 遊.", "遊[あそ]ぶ|bermain; 勝[か]つ|menang; 楽[たの]しい|menyenangkan", "一緒[いっしょ]に遊[あそ]びましょう。|Ayo main bersama."],
+  "Kuil Shinto · Hafalan": ["Jinja adalah kuil Shinto, ditandai gerbang torii. Sebelum berdoa, orang mencuci tangan dan mulut di 手水舎 (temizuya).", "神社[じんじゃ]|kuil Shinto; お参[まい]り|berkunjung untuk berdoa; 静[しず]か|tenang", "神社[じんじゃ]でお参[まい]りします。|Saya berdoa di kuil."],
+  "Jembatan": ["Hashi artinya jembatan. Hati-hati: 箸 (sumpit) juga dibaca hashi, bedanya ada di nada suara.", "川[かわ]|sungai; 渡[わた]る|menyeberang; 魚[さかな]|ikan", ""],
+  "Kedai teh": ["Chaya adalah kedai teh di pinggir jalan, tempat pelancong zaman dulu beristirahat sambil makan dango.", "お茶[ちゃ]|teh; 団子[だんご]|dango; 座[すわ]る|duduk", ""],
+  "Baju zirah": ["Yoroi adalah baju perang samurai, terbuat dari lempeng besi dan kulit yang diikat tali. Sekarang dipajang di museum dan istana.", "侍[さむらい]|samurai; 昔[むかし]|zaman dulu; 重[おも]い|berat", ""],
+  "Rak pedang": ["Katanakake adalah rak untuk meletakkan katana. Pedang asli di museum tidak boleh disentuh.", "刀[かたな]|pedang; 触[さわ]る|menyentuh; 古[ふる]い|tua", ""],
+  "Pedupaan": ["Kōro adalah wadah untuk membakar dupa. Asapnya dipercaya membersihkan badan sebelum berdoa.", "におい|bau, aroma; 煙[けむり]|asap; 静[しず]か|tenang", ""],
+  "Layar lipat": ["Byōbu adalah layar lipat berlukis. Dulu dipakai untuk menahan angin dan menghias ruangan penting.", "絵[え]|lukisan; 金色[きんいろ]|warna emas; きれい|indah", ""],
 
   // Pasar
-  "Sendagi": ["Sendagi adalah lingkungan perumahan tua di Bunkyo, Tokyo. Dari sini kamu kembali ke peta utama.", "町[まち]|kota, lingkungan; 道[みち]|jalan; 帰[かえ]る|pulang", "千駄木[せんだぎ]はどちらですか。|Sendagi ke arah mana?"],
+  "Istana · Kerajaan": ["Shiro artinya istana atau kastel. お di depannya membuat kata lebih sopan. Dari sini kamu kembali ke Kerajaan Shirose.", "城[しろ]|istana; 道[みち]|jalan; 帰[かえ]る|pulang", "お城[しろ]はどちらですか。|Istana ke arah mana?"],
+  "Futon": ["Kasur lipat Jepang. Malam digelar di atas tatami, pagi dilipat dan disimpan di lemari 押入れ (oshiire).", "寝[ね]る|tidur; たたむ|melipat; 干[ほ]す|menjemur", ""],
+  "Meja teh": ["Chabudai adalah meja makan rendah. Orang duduk di bantal 座布団 (zabuton) di lantai.", "お茶[ちゃ]|teh; 座[すわ]る|duduk; いただきます|selamat makan", ""],
+  "Bonsai": ["Pohon kecil dalam pot yang dirawat bertahun-tahun, bahkan ratusan tahun, supaya tetap kecil.", "木[き]|pohon; 水[みず]|air; 小[ちい]さい|kecil", ""],
+  "Bak air panas": ["Yubune adalah bak berendam. Di onsen, badan dicuci dulu di tempat mandi sebelum masuk bak.", "お湯[ゆ]|air panas; 熱[あつ]い|panas; 洗[あら]う|mencuci", ""],
+  "Ruang ganti": ["Datsuijo adalah ruang melepas baju sebelum mandi. Barang disimpan di loker atau keranjang.", "脱[ぬ]ぐ|melepas (baju); 服[ふく]|baju; 荷物[にもつ]|barang bawaan", ""],
+  "Handuk": ["Taoru artinya handuk. Di onsen, handuk kecil tidak boleh dicelup ke bak; taruh di kepala atau di pinggir.", "借[か]りる|meminjam; 頭[あたま]|kepala; 置[お]く|menaruh", ""],
+  "Tempat istirahat": ["Kyūkeijo adalah tempat istirahat. Sesudah berendam, minum air supaya tidak pusing.", "休[やす]む|istirahat; 水[みず]|air; 気持[きも]ちいい|enak, segar", ""],
+  "Meja baca": ["Tsukue artinya meja untuk belajar atau menulis. Meja makan biasanya disebut テーブル.", "読[よ]む|membaca; 本[ほん]|buku; 古[ふる]い|tua", ""],
+  "Gulungan": ["Makimono adalah gulungan kertas berisi tulisan atau lukisan. Dibaca sambil dibuka dari kanan ke kiri.", "字[じ]|huruf; 書[か]く|menulis; 昔[むかし]|zaman dulu", ""],
+  "Kuas tulis": ["Fude adalah kuas untuk menulis kaligrafi, 書道 (shodō). Tintanya disebut 墨 (sumi).", "筆[ふで]|kuas; 名前[なまえ]|nama; 上手[じょうず]|pandai", ""],
+  "Buku murah": ["Furuhon artinya buku bekas: 古 (lama) ditambah 本 (buku). Di toko buku bekas, harga 100 yen itu biasa.", "安[やす]い|murah; 百円[ひゃくえん]|seratus yen; 冊[さつ]|satuan buku", ""],
+  "Yukata": ["Kimono tipis dari katun untuk musim panas, dipakai ke festival atau sesudah mandi di penginapan.", "夏[なつ]|musim panas; 祭[まつ]り|festival; 着[き]る|memakai (baju)", ""],
+  "Gantungan baju": ["Hangā artinya gantungan baju. Mau mencoba baju? Tanya dulu, lalu pakai ruang coba 試着室 (shichakushitsu).", "試着[しちゃく]|mencoba baju; 鏡[かがみ]|cermin; 似合[にあ]う|cocok", ""],
+  "Rak handuk": ["Handuk Jepang sering dijadikan hadiah kecil. Toko bisa membungkusnya kalau kamu bilang プレゼント用 (untuk hadiah).", "柔[やわ]らかい|lembut; 包[つつ]む|membungkus; プレゼント|hadiah", ""],
+  "Furoshiki": ["Kain pembungkus serbaguna untuk bekal, hadiah, atau belanjaan. Bisa dipakai berulang, jadi tidak perlu kantong plastik.", "布[ぬの]|kain; 包[つつ]む|membungkus; 袋[ふくろ]|kantong", ""],
   "Rumah Pak Haryo": ["Ie artinya rumah. Partikel の menunjukkan pemilik: Haruyo-san no ie, rumahnya Haryo. Saat masuk rumah orang, ucapkan おじゃまします dan lepas sepatu.", "玄関[げんかん]|tempat lepas sepatu; 庭[にわ]|halaman, kebun; 隣[となり]|sebelah", "お邪魔[じゃま]します。|Permisi, saya masuk."],
   "Onsen (Santai)": ["Onsen adalah pemandian air panas alami. Badan dicuci bersih dulu sebelum masuk bak, dan handuk tidak boleh dicelupkan ke air.", "お湯[ゆ]|air panas; 入[はい]る|masuk, berendam; タオル|handuk", "温泉[おんせん]に入[はい]りたいです。|Saya ingin berendam di onsen."],
   "Toko Buku": ["Honya artinya toko buku: 本 (buku) ditambah 屋 (toko). Toko buku bekas disebut 古本屋 (furuhon-ya).", "漫画[まんが]|komik; 辞書[じしょ]|kamus; 読[よ]む|membaca", "本屋[ほんや]で辞書[じしょ]を買[か]いました。|Saya membeli kamus di toko buku."],
@@ -102,6 +132,7 @@ const KOSA = {
   // halaman & kamar
   "Rumah kamu": ["Heya artinya kamar atau ruangan. Ukuran kamar di Jepang sering dihitung dengan jumlah tatami, satuannya 畳 (jō).", "鍵[かぎ]|kunci; 窓[まど]|jendela; 広[ひろ]い|luas", "私[わたし]の部屋[へや]は狭[せま]いです。|Kamar saya sempit."],
   "Papan info": ["Keijiban adalah papan pengumuman. Di apartemen biasanya berisi jadwal buang sampah dan pemberitahuan untuk warga.", "紙[かみ]|kertas; 見[み]る|melihat; ごみ|sampah", "掲示板[けいじばん]を見[み]てください。|Silakan lihat papan pengumuman."],
+  "Jalan ke kota": ["Papan petunjuk jalan ke kota: rumah sakit, kantor kelurahan, kantor pos, bank, supermarket, toko HP, dan taman evakuasi.", "病院[びょういん]|rumah sakit; 区役所[くやくしょ]|kantor kelurahan; 銀行[ぎんこう]|bank", ""],
   "Tempat ngerokok": ["Kitsuenjo adalah area khusus merokok. Di luar area ini, banyak kota di Jepang melarang merokok di jalan.", "だめ|tidak boleh; たばこ|rokok; 吸[す]う|mengisap", ""],
   "Mesin minuman": ["Jidōhanbaiki adalah mesin penjual otomatis, sering disingkat 自販機 (jihanki). Tombol biru untuk minuman dingin, merah untuk yang hangat.", "冷[つめ]たい|dingin; 温[あたた]かい|hangat; お金[かね]|uang", ""],
   "Meja belajar": ["Tsukue adalah meja untuk belajar atau bekerja. Meja makan disebut テーブル (tēburu).", "椅子[いす]|kursi; 鉛筆[えんぴつ]|pensil; 消[け]しゴム|penghapus", "机[つくえ]の上[うえ]に本[ほん]があります。|Ada buku di atas meja."],
@@ -113,6 +144,11 @@ const KOSA = {
   "Olahraga": ["Undō artinya olahraga atau gerak badan. Olahraga pertandingan seperti sepak bola disebut スポーツ (supōtsu).", "走[はし]る|berlari; 体[からだ]|badan; 元気[げんき]|sehat, bugar", "毎朝[まいあさ]運動[うんどう]します。|Saya berolahraga setiap pagi."],
   "Foto-foto Jepang": ["Shashin artinya foto. Memotret adalah 写真を撮る (shashin o toru).", "撮[と]る|memotret; 旅行[りょこう]|wisata; 古[ふる]い|tua, lama", "写真[しゃしん]を撮[と]ってもいいですか。|Boleh saya memotret?"],
   "Akuarium": ["Suisō adalah tangki air untuk ikan. Akuarium besar yang dikunjungi orang disebut 水族館 (suizokukan).", "魚[さかな]|ikan; 水[みず]|air; 飼[か]う|memelihara", ""],
+  "Wastafel": ["Nagashi adalah bak cuci di dapur. Wastafel untuk cuci muka dan sikat gigi disebut 洗面台 (senmendai).", "顔[かお]|muka; 歯[は]|gigi; 洗[あら]う|mencuci", "顔[かお]を洗[あら]います。|Saya mencuci muka."],
+  "Perlengkapan mandi": ["Ofuro artinya kamar mandi atau bak mandi. Orang Jepang biasa berendam air panas setiap malam.", "シャンプー|sampo; タオル|handuk; お湯[ゆ]|air panas", "お風呂[ふろ]に入[はい]ります。|Saya mandi (berendam)."],
+  "Mesin cuci": ["Sentakuki adalah mesin cuci: 洗濯 artinya mencuci baju, 機 artinya mesin. Deterjennya disebut 洗剤 (senzai).", "洗剤[せんざい]|deterjen; 干[ほ]す|menjemur; 乾[かわ]く|kering", "洗濯[せんたく]をします。|Saya mencuci baju."],
+  "Tempat sampah": ["Gomibako adalah tempat sampah. Di Jepang sampah wajib dipilah, dan tiap jenis punya hari buang sendiri.", "燃[も]える|terbakar; 捨[す]てる|membuang; 分別[ぶんべつ]|memilah", "ゴミを捨[す]てます。|Saya membuang sampah."],
+  "Rak sepatu": ["Kutsubako adalah rak sepatu di 玄関 (genkan), tempat sepatu dilepas sebelum masuk rumah.", "靴[くつ]|sepatu; 鍵[かぎ]|kunci; 玄関[げんかん]|pintu masuk rumah", "いってきます。|Aku berangkat."],
 
   // minimarket
   "Kasir · Shop": ["Reji adalah kasir, dari kata register. Kasir biasanya bertanya apakah kamu perlu kantong, karena kantong plastik berbayar.", "お金[かね]|uang; 払[はら]う|membayar; 袋[ふくろ]|kantong", "袋[ふくろ]はいりません。|Tidak perlu kantong."],
@@ -123,6 +159,7 @@ const KOSA = {
   "Es krim": ["Aisu adalah es krim, kependekan dari アイスクリーム. Es batu disebut 氷 (kōri).", "氷[こおり]|es batu; 冷[つめ]たい|dingin; 夏[なつ]|musim panas", ""],
   "Majalah": ["Zasshi artinya majalah. Koran disebut 新聞 (shinbun).", "新聞[しんぶん]|koran; 読[よ]む|membaca; 写真[しゃしん]|foto", ""],
   "Kopi & ATM": ["Kōhī artinya kopi. ATM dibaca ē-tī-emu, dan ATM di minimarket memudahkan tarik uang di luar jam bank.", "砂糖[さとう]|gula; 銀行[ぎんこう]|bank; カード|kartu", "", "コーヒー"],
+  "Bahan masak": ["Shokuzai artinya bahan masakan. Konbini juga menjual telur, tahu, susu, beras, dan bumbu dalam ukuran kecil untuk yang tinggal sendiri. Yang dibeli di sini masuk ke kulkas di kamarmu. Daging di konbini umumnya belum bersertifikat halal, dan bumbu kari instan sering memakai lemak babi (豚脂, ラード): cek bahannya.", "卵[たまご]|telur; 野菜[やさい]|sayur; 肉[にく]|daging", ""],
 
   // klinik
   "Misi harian": ["Uketsuke adalah meja penerimaan. Di klinik, kantor, atau hotel, kamu selalu lapor dulu ke sini.", "名前[なまえ]|nama; 書[か]く|menulis; 番号[ばんごう]|nomor", "受付[うけつけ]で名前[なまえ]を書[か]いてください。|Silakan tulis nama di meja penerimaan."],
@@ -185,6 +222,8 @@ const KOSA = {
   "Hafalan": ["Anki artinya menghafal. Aplikasi kartu hafalan Anki mengambil nama dari kata ini.", "覚[おぼ]える|mengingat; 忘[わす]れる|lupa; 言葉[ことば]|kata", "漢字[かんじ]を覚[おぼ]えます。|Saya menghafal kanji."],
   "Kalender": ["Karendā adalah kalender. Tanggal di Jepang ditulis tahun, bulan, lalu hari.", "月[つき]|bulan; 日曜日[にちようび]|hari Minggu; 休[やす]み|hari libur", "カレンダーを見[み]てください。|Lihat kalendernya."],
   "Masuk lobi": ["Uketsuke adalah meja penerimaan. Dari lobi ini kamu masuk ke pelajaran bidang kerja di pulau ini.", "", "受付[うけつけ]はどこですか。|Meja penerimaannya di mana?", "受付[うけつけ]"],
+  "Ujian keterampilan": ["Shiken sentā artinya pusat ujian. Di sini ada kuis tiap bab dan ujian penuh untuk latihan ujian keterampilan SSW (技能評価試験). Soalnya latihan buatan Shirose, bukan soal resmi.", "試験[しけん]|ujian; 問題[もんだい]|soal; 合格[ごうかく]|lulus", "試験[しけん]に合格[ごうかく]したいです。|Saya ingin lulus ujian."],
+  "Kaiwa kerja": ["Shokuba no kaiwa artinya percakapan di tempat kerja. Isinya adegan kerja bidang ini, seperti apel pagi, memakai alat, dan melapor ke atasan, lengkap dengan suara dan artinya.", "職場[しょくば]|tempat kerja; 先輩[せんぱい]|senior; 報告[ほうこく]|laporan", "わからないときは、先輩[せんぱい]に聞[き]きます。|Kalau tidak mengerti, saya bertanya ke senior."],
 
   // 20 bidang kerja SSW (koin di pelabuhan)
   "Kebersihan Gedung": ["Biru kurīningu adalah pekerjaan membersihkan gedung: lantai, kaca, dan toilet, dengan alat dan cairan yang sesuai bahannya.", "掃除[そうじ]|bersih-bersih; 部屋[へや]|ruangan; 水[みず]|air", "床[ゆか]を掃除[そうじ]します。|Saya membersihkan lantai.", "ビルクリーニング"],
@@ -226,7 +265,7 @@ const KOTAK = {
   kerajaan: { "Shirose House": [60, 23, 12, 28], "Shirose Mart": [10, 67.5, 16.2, 17], "Klinik": [26.5, 66.5, 10, 18], "Bar Shirose · Game": [90.8, 31.7, 8.2, 18], "Halte bus": [.8, 65.3, 12.5, 7], "Akademi": [23.1, 37, 8.6, 18], "Toko Baju": [41.4, 34.2, 8, 17.5],
     "Salon": [55.4, 17.3, 4.8, 17.5], "Perpustakaan": [51.9, 0, 8, 18.7], "Kuil Hafalan": [28.5, 23.3, 4.7, 12.4], "Juku · Ujian": [62.6, 81, 8.6, 17.6], "Kafe Cerita": [52.2, 58.5, 8.4, 18.5] },
   desa: { "Rumah Pak Haryo": [14.8, 10.7, 17.5, 21], "Onsen (Santai)": [50.8, 8, 14.6, 18.8], "Toko Buku": [4.5, 50.3, 14.3, 20.5], "Toko Serba Ada": [23.2, 69.5, 14.2, 20.5], "Kedai Ramen": [45, 74.3, 13.6, 16.8], "Pasar": [33.3, 30.3, 15, 12.5], "Kolam mancing · Misi": [69.2, 68, 26, 28], "Gerbang Oni · Arena Bos": [81.8, 2.5, 12.3, 18] },
-  konbini: { "Kasir · Shop": [63.1, 34.2, 27.7, 14.2], "Minuman": [10.8, 15.1, 29.3, 20.3], "Onigiri & bento": [41.8, 16.4, 17.9, 19.2], "Camilan": [11.7, 37.9, 32.8, 11.6], "Mi cup": [8.5, 56.2, 35.6, 12.6], "Es krim": [49.5, 50.8, 13.0, 13.2], "Majalah": [71.8, 50.3, 21.1, 16.8], "Kopi & ATM": [62.6, 17.1, 5.0, 18.7] },
+  konbini: { "Kasir · Shop": [63.1, 34.2, 27.7, 14.2], "Minuman": [10.8, 15.1, 29.3, 20.3], "Onigiri & bento": [41.8, 16.4, 17.9, 19.2], "Camilan": [11.7, 37.9, 32.8, 11.6], "Mi cup": [8.5, 56.2, 35.6, 12.6], "Es krim": [49.5, 50.8, 13.0, 13.2], "Majalah": [71.8, 50.3, 21.1, 16.8], "Kopi & ATM": [62.6, 17.1, 5.0, 18.7], "Bahan masak": [10.8, 15.1, 8.2, 20.3] },
   klinik: { "Misi harian": [64.2, 33.4, 20.1, 13.6], "Ranjang periksa": [20.3, 26.5, 8.8, 17.1], "Lemari obat": [34.5, 23.8, 9.4, 11.0], "Periksa mata": [50.8, 14.0, 3.3, 21.2], "Ruang tunggu": [35.5, 48.9, 20.7, 21.5] },
   kafe: { "Cerita & Berita": [56.0, 28.6, 26.1, 16.4], "Rak buku": [17.3, 21.3, 7.2, 17.8], "Meja tamu": [41.6, 32.2, 12.8, 9.8], "Meja jendela": [21.2, 51.6, 14.1, 10.7] },
   sekolah: { "Halte bus": [20, 84, 13, 7.5], "Sekolah Shirose": [42, 7, 16, 46.5], "Gedung 8": [71.2, 23.8, 21.5, 32.5], "Kantin": [3, 59, 20, 23], "Patung pendiri": [31.5, 59, 3, 9.5] },

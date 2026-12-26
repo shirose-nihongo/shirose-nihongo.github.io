@@ -4,14 +4,14 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { labelId, papanNama, furi } from "./dunia-label.js?v=20261233d";
-import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261232q";   // benda yang bisa diketuk
-import { lengkapi } from "./dunia-kosakata.js?v=20261233d";   // kartu untuk semua papan nama
+import { labelId, papanNama, furi } from "./dunia-label.js?v=20261234a";
+import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261234a";   // benda yang bisa diketuk
+import { lengkapi } from "./dunia-kosakata.js?v=20261234a";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261233d";
+import { Musik } from "./musik.js?v=20261234a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261230f";
-import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261233d";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
+import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261234a";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, KISI_KYOTO);
 GRID.ramen = (x, y) => KISI_KYOTO.ramen(x, y) || (x > 24 && x < 76 && y < 38);   // dapur di belakang konter: hanya untuk kokinya
@@ -31,18 +31,20 @@ export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228a";
-import { pasangRumah } from "./dunia-rumah.js?v=20261232a";   // tidur, masak, kartu profil
+import { pasangRumah } from "./dunia-rumah.js?v=20261234a";   // tidur, masak, kartu profil
 import { pasangSelfie, SPOT } from "./dunia-selfie.js?v=20261233d";   // selfie di tempat terkenal
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261233d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
 import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261233d";
-import { pasangBelanja } from "./dunia-belanja.js?v=20261233d";   // rak, kasir, uang yen
-import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261233d";   // bagian dalam gedung kota
+import { pasangBelanja } from "./dunia-belanja.js?v=20261234a";   // rak, kasir, uang yen
+import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261234a";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261233d";   // mobil, bus, pesawat yang bergerak
-import { pasangBandara } from "./dunia-bandara.js?v=20261233d";   // baru tiba: imigrasi sampai kamar di Sendagi
-import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261233d";   // mode Immerse + obrolan tiap NPC
+import { pasangBandara } from "./dunia-bandara.js?v=20261234a";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangKota } from "./dunia-kota.js?v=20261234a";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
+import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261234a";   // mode Immerse + obrolan tiap NPC
+import { pasangAtas } from "./dunia-atas.js?v=20261234a";   // terbang di atas Shirose Tokyo (DN.terbang)
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -71,6 +73,7 @@ const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
     ...[].concat(fitur || []).slice(1).map((f, i) => ({ x: [18, 82, 32, 68][i], y: (NPC_Y[id] || 38) + 6, aksi: "fitur", dalam: 1, label: f.label, route: f.route })),   // fitur tambahan: pintu di kiri/kanan ruangan
   ],
 });
+const isi = (sc, titik) => (sc.titik.push(...titik), sc);   // tambah benda yang bisa diketuk ke ruangan dalam()
 /* 20 kapal di peta pelabuhan. y = tempat berdiri di dermaga, ky = letak koin di haluan kapalnya. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
 const KAPAL_X = Array.from({ length: 20 }, (_, i) => +(6.5 + (i % 10) * 9.667).toFixed(1));   // dermaga tengah: 10 kapal di utara, 10 di selatan (urutan sama dengan tools/dunia-kyoto/pelabuhan.py)
 const KAPAL = [
@@ -89,11 +92,16 @@ const ANAK = {
   aviation: [["🛫 Ground Handling", "aviation-gh"], ["🔧 Aircraft Maintenance", "aviation-am"]],
   "food-service": [["🇮🇩 Bahasa Indonesia", "food-service"], ["🇯🇵 Bahasa Jepang", "food-service-jp"]],
 };
+/* adegan pertama Kaiwa SSW (data/kaiwa/kaiwa-ssw.json) tiap bidang; tombol ‹ › di halamannya lanjut ke adegan berikutnya */
+const KAIWA_SSW = { "building-cleaning": "bc01", kaigo: "g01", "food-manufacturing": "fm01", "food-service": "fs01", agriculture: "ag01", construction: "b01", accommodation: "ac01", livestock: "lv01", fishery: "fi01", "auto-maintenance": "au01", "industrial-mfg": "i01", "wood-industry": "wd01", "auto-transport": "tr01", forestry: "fo01", "linen-supply": "ln01", railway: "rw01", shipbuilding: "sb01", logistics: "lg01", recycling: "rc01" };
 const pulau = (id, nama, ssw) => ({
   bg: "sendagi/pulau-" + id, ratio: "1344/756", luas: 1500, nama, spawn: [50, 90], induk: "pelabuhan",
   titik: [
     { x: 50, y: 96, aksi: "keluar", label: "Ke pelabuhan" },
-    { x: 50, y: 47, ...(ANAK[ssw] ? { aksi: "pilih", ssw } : { aksi: "route", route: "ssw-peta/" + ssw }), label: "Masuk lobi " + nama.replace("Pulau ", "") },
+    { x: 50, y: 47, ...(ANAK[ssw] ? { aksi: "pilih", ssw } : { aksi: "route", route: "ssw-peta/" + ssw }), label: "Masuk lobi " + nama.replace("Pulau ", "") },   // materi SSW 1 per bab
+    // sayap kiri gedung lobi: 試験センター = kuis per bab + ujian penuh (latihan ujian keterampilan)
+    { x: 37, y: 46, ...(ANAK[ssw] ? { aksi: "kelas", tanya: "Mau latihan ujian bidang yang mana?", menu: ANAK[ssw].map(([label, sl]) => ({ label, route: "ssw-kuis/" + sl })) } : { aksi: "route", route: "ssw-kuis/" + ssw }), label: "Ujian keterampilan" },
+    { x: 63, y: 46, aksi: "route", route: "kaiwa-ssw-lihat/" + KAIWA_SSW[ssw], label: "Kaiwa kerja" },   // sayap kanan: percakapan di tempat kerja
   ],
 });
 const K = (id) => KAPAL.find(k => k.slug === id);
@@ -115,7 +123,7 @@ const PINTU_AULA = [["kana", 17.1, 33.4, "Ruang Hiragana・Katakana"], ["n5", 25
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { desa: [40.1, 9.3], sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], akihabara: [7.6, 75.7], asakusa: [7.6, 75.7], haneda: [7.6, 75.7], shibuya: [7.6, 75.7], shinjuku: [7.6, 75.7], pelabuhan: [7.6, 75.7] }, warga: WARGA.kerajaan,
+    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], akihabara: [7.6, 75.7], asakusa: [7.6, 75.7], haneda: [7.6, 75.7], shibuya: [7.6, 75.7], shinjuku: [7.6, 75.7], pelabuhan: [7.6, 75.7] }, warga: WARGA.kerajaan,
     titik: [
       { x: 66.9, y: 51.8, aksi: "masuk", ke: "halaman", label: "Shirose House" },
       { x: 18.0, y: 85.7, aksi: "masuk", ke: "konbini", label: "Shirose Mart" },
@@ -129,14 +137,49 @@ export const SCENES = {
       { x: 30.8, y: 37.9, aksi: "masuk", ke: "kuil", label: "Kuil Hafalan" },
       { x: 66.9, y: 98.6, aksi: "masuk", ke: "senjata", label: "Juku · Ujian" },
       { x: 56.4, y: 78.1, aksi: "masuk", ke: "kafe", label: "Kafe Cerita" },
+      { x: 22.0, y: 96.0, aksi: "dn", fn: "kota", tombol: "🚏 Jalan ke kota bawah", label: "Jalan ke kota 案内板" },   // jalan kosong di tepi bawah: urusan kota di dunia-kota.js
+      /* toko yang hanya tergambar di peta: berdiri di depan tokonya = kalimat yang dipakai di sana */
+      { x: 16.3, y: 28.0, aksi: "info", label: "Toko sayur 八百屋", kata: [["このトマトはいくらですか。", "Kono tomato wa ikura desu ka.", "Tomat ini berapa?"], ["りんごを三つください。", "Ringo o mittsu kudasai.", "Minta apel tiga buah."], ["今日は何が安いですか。", "Kyō wa nani ga yasui desu ka.", "Hari ini apa yang murah?"]], catatan: "Sayur dan buah musiman (旬, shun) biasanya paling murah dan segar." },
+      { x: 7.0, y: 38.4, aksi: "info", label: "Pemandian umum 銭湯", kata: [["大人一人お願いします。", "Otona hitori onegai shimasu.", "Dewasa satu orang."], ["タオルを借りられますか。", "Taoru o kariraremasu ka.", "Bisa pinjam handuk?"], ["入る前に体を洗ってください。", "Hairu mae ni karada o aratte kudasai.", "Cuci badan dulu sebelum masuk bak."]], catatan: "Mandi tanpa pakaian, pria dan wanita terpisah (男湯・女湯). Handuk kecil jangan dicelupkan ke bak. Sebagian tempat menolak tamu bertato." },
+      { x: 9.0, y: 56.8, aksi: "info", label: "Apotek くすり", kata: [["頭痛の薬はありますか。", "Zutsū no kusuri wa arimasu ka.", "Ada obat sakit kepala?"], ["この薬は眠くなりますか。", "Kono kusuri wa nemuku narimasu ka.", "Apakah obat ini bikin mengantuk?"], ["子ども用ですか、大人用ですか。", "Kodomo-yō desu ka, otona-yō desu ka.", "Untuk anak atau dewasa?"]], catatan: "Obat bebas bisa dibeli tanpa resep; tanyakan dosisnya ke apoteker (薬剤師). Obat dari dokter diambil di 薬局 dengan resep." },
+      { x: 36.3, y: 54.5, aksi: "info", label: "Kedai ramen ラーメン", kata: [["食券はどこで買いますか。", "Shokken wa doko de kaimasu ka.", "Tiket makannya dibeli di mana?"], ["豚肉が入っていないラーメンはありますか。", "Butaniku ga haitte inai rāmen wa arimasu ka.", "Ada ramen tanpa daging babi?"], ["麺はかためでお願いします。", "Men wa katame de onegai shimasu.", "Minya agak keras, ya."]], catatan: "Kuah ramen umumnya dari tulang babi (豚骨) atau ayam, dan チャーシュー adalah daging babi. Cari tanda ハラール kalau perlu." },
+      { x: 65.5, y: 76.5, aksi: "info", label: "Toko kue ケーキ", kata: [["このいちごのケーキを二つください。", "Kono ichigo no kēki o futatsu kudasai.", "Minta dua kue stroberi ini."], ["お持ち帰りのお時間はどのくらいですか。", "Omochikaeri no ojikan wa dono kurai desu ka.", "Perjalanan pulangnya berapa lama?"], ["誕生日のプレートをお願いできますか。", "Tanjōbi no purēto o onegai dekimasu ka.", "Bisa minta papan tulisan ulang tahun?"]], catatan: "Pegawai menanyakan lama perjalanan pulang untuk menambah es pendingin (保冷剤). Kue bisa mengandung gelatin atau rum (alkohol)." },
+      { x: 74.5, y: 76.5, aksi: "info", label: "Toko bunga 花屋", kata: [["プレゼント用に包んでください。", "Purezento-yō ni tsutsunde kudasai.", "Tolong dibungkus untuk hadiah."], ["三千円くらいで花束を作ってください。", "Sanzen-en kurai de hanataba o tsukutte kudasai.", "Tolong buatkan buket sekitar 3.000 yen."], ["この花の名前は何ですか。", "Kono hana no namae wa nan desu ka.", "Apa nama bunga ini?"]], catatan: "Krisan putih (菊) biasanya untuk pemakaman, jadi jangan dijadikan hadiah perayaan atau untuk orang sakit." },
+      { x: 90.5, y: 75.6, aksi: "info", label: "Kedai sushi 寿司", kata: [["二人です。カウンターでもいいですか。", "Futari desu. Kauntā demo ii desu ka.", "Dua orang. Di konter juga boleh?"], ["わさび抜きでお願いします。", "Wasabi nuki de onegai shimasu.", "Tanpa wasabi, ya."], ["お会計をお願いします。", "Okaikei o onegai shimasu.", "Minta tagihannya."]], catatan: "Kecap asin dicolek ke ikannya, bukan nasinya. Saus manis tertentu bisa mengandung alkohol (みりん)." },
+      { x: 89.6, y: 29.0, aksi: "info", label: "Apartemen 花見荘", kata: [["駅から近い部屋はありますか。", "Eki kara chikai heya wa arimasu ka.", "Ada kamar yang dekat stasiun?"], ["家賃はいくらですか。", "Yachin wa ikura desu ka.", "Sewanya berapa?"], ["外国人でも借りられますか。", "Gaikokujin demo kariraremasu ka.", "Orang asing juga bisa menyewa?"]], catatan: "Sewa apartemen biasanya perlu uang jaminan (敷金), uang terima kasih (礼金), dan penjamin atau perusahaan penjamin (保証会社). Tanyakan dulu ke perusahaan atau lembaga pendukungmu." },
+      { x: 15.4, y: 90.5, aksi: "info", label: "Lapak festival 屋台", kata: [["焼きそばを一つください。", "Yakisoba o hitotsu kudasai.", "Minta yakisoba satu."], ["これは何が入っていますか。", "Kore wa nani ga haitte imasu ka.", "Ini isinya apa?"], ["お祭りは何時までですか。", "Omatsuri wa nanji made desu ka.", "Festivalnya sampai jam berapa?"]], catatan: "Yakisoba sering memakai daging babi; tanyakan dulu isinya." },
       { x: 86.0, y: 12.0, aksi: "masuk", ke: "sudou", label: "Sudou Kouen" },
-      { x: 39.0, y: 5.3, aksi: "masuk", ke: "desa", label: "Ke Pasar Shirose" },
     ],
   },
-  desa: {
-    bg: "sendagi/desa", varian: "jam", ratio: "1344/756", luas: 1800, nama: "Pasar Shirose", spawn: [8, 50.5], spawnDari: { kerajaan: [7, 50.5], arena: [88, 28] }, warga: WARGA.desa,
+  /* ===== KERAJAAN SHIROSE (dunia game, masuk dari TV kamar): istana 御所 di atas, jalan kanan → pasar → kanan atas → arena monster ===== */
+  miyako: {
+    bg: "kyoto/miyako", ratio: "1344/756", luas: 1800, nama: "Kerajaan Shirose", spawn: [50, 49], spawnDari: { kamar: [62, 94.5], desa: [92, 55.5] }, warga: WARGA.kerajaan,
     titik: [
-      { x: 3, y: 50.5, aksi: "masuk", ke: "kerajaan", label: "Sendagi" },
+      { x: 50, y: 30.5, aksi: "masuk", ke: "istana", label: "Istana" },
+      { x: 96, y: 55.5, aksi: "masuk", ke: "desa", label: "Pasar Kerajaan" },
+      { x: 79, y: 96.5, aksi: "masuk", ke: "kamar", label: "📺 Matikan game · kembali ke kamar" },
+      { x: 16, y: 29, aksi: "route", route: "duel", label: "Dojo · Duel" },
+      { x: 17.5, y: 53, aksi: "info", label: "Toko Kimono 呉服屋", kata: [["この着物はいくらですか。", "Kono kimono wa ikura desu ka.", "Kimono ini berapa harganya?"], ["着てみてもいいですか。", "Kite mite mo ii desu ka.", "Boleh saya coba pakai?"], ["夏は浴衣を着ます。", "Natsu wa yukata o kimasu.", "Musim panas memakai yukata."]] },
+      { x: 16.5, y: 76, aksi: "info", label: "Penata rambut 髪結", kata: [["髪を切ってください。", "Kami o kitte kudasai.", "Tolong potong rambut saya."], ["少しだけ短くしてください。", "Sukoshi dake mijikaku shite kudasai.", "Tolong pendekkan sedikit saja."], ["予約はいりますか。", "Yoyaku wa irimasu ka.", "Perlu reservasi?"]] },
+      { x: 82, y: 28, aksi: "info", label: "Perpustakaan 図書館", kata: [["本を借りたいです。", "Hon o karitai desu.", "Saya ingin meminjam buku."], ["図書館の中では静かにしてください。", "Toshokan no naka de wa shizuka ni shite kudasai.", "Di dalam perpustakaan harap tenang."], ["いつまでに返しますか。", "Itsu made ni kaeshimasu ka.", "Dikembalikan paling lambat kapan?"]] },
+      { x: 84, y: 53, aksi: "route", route: "materi", label: "Balai Ilmu · Materi" },
+      { x: 82.5, y: 77, aksi: "kelas", label: "Balai Permainan · Game", tanya: "Mau main apa?", menu: GAME },
+      { x: 54.5, y: 91.5, aksi: "route", route: "hafalan", label: "Kuil Shinto · Hafalan" },
+      { x: 70, y: 88, aksi: "info", label: "Pagoda 五重塔", kata: [["五重塔には屋根が五つあります。", "Gojū no tō ni wa yane ga itsutsu arimasu.", "Pagoda lima tingkat punya lima atap."], ["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."]] },
+      { x: 36, y: 63, aksi: "info", label: "Kedai teh 茶屋", kata: [["お茶とお団子をください。", "Ocha to o-dango o kudasai.", "Minta teh dan dango."], ["ここに座ってもいいですか。", "Koko ni suwatte mo ii desu ka.", "Boleh duduk di sini?"], ["抹茶は少し苦いです。", "Maccha wa sukoshi nigai desu.", "Matcha agak pahit."]] },
+      { x: 14.5, y: 97, aksi: "info", label: "Jembatan 橋", kata: [["橋を渡って、まっすぐ行ってください。", "Hashi o watatte, massugu itte kudasai.", "Seberangi jembatan, lalu jalan lurus."], ["川に魚がいます。", "Kawa ni sakana ga imasu.", "Di sungai ada ikan."]] },
+    ],
+  },
+  istana: isi(dalam("istana", "Istana Shirose", "raja", null, "miyako"), [
+    { x: 16, y: 58, aksi: "info", label: "Baju zirah 鎧", kata: [["これは昔の侍の鎧です。", "Kore wa mukashi no samurai no yoroi desu.", "Ini baju zirah samurai zaman dulu."], ["とても重そうですね。", "Totemo omosō desu ne.", "Kelihatannya berat sekali, ya."]] },
+    { x: 25, y: 51, aksi: "info", label: "Rak pedang 刀掛け", kata: [["触らないでください。", "Sawaranaide kudasai.", "Tolong jangan disentuh."], ["この刀は三百年前のものです。", "Kono katana wa sanbyaku-nen mae no mono desu.", "Pedang ini dari tiga ratus tahun lalu."]] },
+    { x: 39, y: 53, aksi: "info", label: "Pedupaan 香炉", kata: [["いいにおいがしますね。", "Ii nioi ga shimasu ne.", "Wangi, ya."], ["ここでは静かにしてください。", "Koko de wa shizuka ni shite kudasai.", "Di sini harap tenang."]] },
+    { x: 76, y: 52, aksi: "info", label: "Layar lipat 屏風", kata: [["きれいな絵ですね。", "Kirei na e desu ne.", "Lukisannya indah, ya."], ["この絵は金色です。", "Kono e wa kin-iro desu.", "Lukisan ini berwarna emas."]] },
+  ]),
+  desa: {
+    bg: "sendagi/desa", varian: "jam", ratio: "1344/756", luas: 1800, nama: "Pasar Kerajaan Shirose", spawn: [8, 50.5], spawnDari: { miyako: [7, 50.5], arena: [88, 28] }, warga: WARGA.desa,
+    titik: [
+      { x: 3, y: 50.5, aksi: "masuk", ke: "miyako", label: "Istana · Kerajaan" },
       { x: 24, y: 34, aksi: "masuk", ke: "rumah", label: "Rumah Pak Haryo" },
       { x: 58, y: 29, aksi: "masuk", ke: "onsen", label: "Onsen (Santai)" },
       { x: 12, y: 73.5, aksi: "masuk", ke: "lapakbuku", label: "Toko Buku" },
@@ -147,10 +190,31 @@ export const SCENES = {
       { x: 88, y: 24, aksi: "masuk", ke: "arena", label: "Gerbang Oni · Arena Bos" },
     ],
   },
-  lapakbuku: dalam("lapakbuku", "Toko Buku Bekas", "lapakbuku", { label: "Cerita & Berita", route: "cerita" }, "desa", "buku"),
-  serbaada: dalam("serbaada", "Toko Serba Ada", "serbaada", { label: "Shop", route: "shop" }, "desa", "baju"),
-  rumah: dalam("rumah", "Rumah Pak Haryo", "haru", null, "desa"),
-  onsen: dalam("onsen", "Onsen", "sumire", null, "desa"),
+  lapakbuku: isi(dalam("lapakbuku", "Toko Buku Bekas", "lapakbuku", { label: "Cerita & Berita", route: "cerita" }, "desa", "buku"), [
+    { x: 42, y: 62, aksi: "info", label: "Meja baca 机", kata: [["ここで読んでもいいですか。", "Koko de yonde mo ii desu ka.", "Boleh baca di sini?"], ["この本はとても古いです。", "Kono hon wa totemo furui desu.", "Buku ini sangat tua."]] },
+    { x: 21, y: 44, aksi: "info", label: "Rak buku 本棚", kata: [["日本語の辞書はありますか。", "Nihongo no jisho wa arimasu ka.", "Ada kamus bahasa Jepang?"], ["漫画はどこですか。", "Manga wa doko desu ka.", "Manga di mana?"]] },
+    { x: 62, y: 52, aksi: "info", label: "Gulungan 巻物", kata: [["これは何と書いてありますか。", "Kore wa nan to kaite arimasu ka.", "Ini tulisannya apa?"], ["昔の字は読みにくいです。", "Mukashi no ji wa yominikui desu.", "Tulisan zaman dulu susah dibaca."]] },
+    { x: 63, y: 71, aksi: "info", label: "Kuas tulis 筆", kata: [["筆で名前を書きます。", "Fude de namae o kakimasu.", "Menulis nama dengan kuas."], ["字が上手ですね。", "Ji ga jōzu desu ne.", "Tulisanmu bagus, ya."]] },
+    { x: 84, y: 66, aksi: "info", label: "Buku murah 古本", kata: [["この本は百円です。", "Kono hon wa hyaku-en desu.", "Buku ini seratus yen."], ["三冊買うと安くなりますか。", "Sansatsu kau to yasuku narimasu ka.", "Kalau beli tiga buku, jadi lebih murah?"]] },
+  ]),
+  serbaada: isi(dalam("serbaada", "Toko Serba Ada", "serbaada", { label: "Shop", route: "shop" }, "desa", "baju"), [
+    { x: 42, y: 62, aksi: "info", label: "Yukata 浴衣", kata: [["夏祭りに浴衣を着て行きます。", "Natsu matsuri ni yukata o kite ikimasu.", "Ke festival musim panas memakai yukata."], ["Ｍサイズはありますか。", "Emu saizu wa arimasu ka.", "Ada ukuran M?"]] },
+    { x: 40, y: 49, aksi: "info", label: "Gantungan baju ハンガー", kata: [["これを試着してもいいですか。", "Kore o shichaku shite mo ii desu ka.", "Boleh saya coba ini?"], ["鏡はどこですか。", "Kagami wa doko desu ka.", "Cerminnya di mana?"], ["よく似合いますね。", "Yoku niaimasu ne.", "Cocok sekali, ya."]] },
+    { x: 70, y: 41, aksi: "info", label: "Rak handuk タオル", kata: [["このタオルは柔らかいです。", "Kono taoru wa yawarakai desu.", "Handuk ini lembut."], ["プレゼント用に包んでください。", "Purezento-yō ni tsutsunde kudasai.", "Tolong dibungkus untuk hadiah."]] },
+    { x: 82, y: 70, aksi: "info", label: "Furoshiki 風呂敷", kata: [["風呂敷で荷物を包みます。", "Furoshiki de nimotsu o tsutsumimasu.", "Membungkus barang dengan furoshiki."], ["この布はいくらですか。", "Kono nuno wa ikura desu ka.", "Kain ini berapa?"], ["袋はいりません。", "Fukuro wa irimasen.", "Tidak perlu kantong."]] },
+  ]),
+  rumah: isi(dalam("rumah", "Rumah Pak Haryo", "haru", null, "desa"), [
+    { x: 30, y: 71, aksi: "info", label: "Futon 布団", kata: [["夜は布団で寝ます。", "Yoru wa futon de nemasu.", "Malam hari tidur di futon."], ["朝、布団をたたみます。", "Asa, futon o tatamimasu.", "Pagi hari futon dilipat."], ["天気がいい日は布団を干します。", "Tenki ga ii hi wa futon o hoshimasu.", "Kalau cuaca cerah, futon dijemur."]] },
+    { x: 57, y: 61, aksi: "info", label: "Meja teh ちゃぶ台", kata: [["お茶をどうぞ。", "Ocha o dōzo.", "Silakan tehnya."], ["いただきます。", "Itadakimasu.", "Selamat makan (sebelum makan atau minum)."], ["このお茶はおいしいです。", "Kono ocha wa oishii desu.", "Teh ini enak."]] },
+    { x: 80, y: 75, aksi: "info", label: "Bonsai 盆栽", kata: [["この木は小さいですが、とても古いです。", "Kono ki wa chiisai desu ga, totemo furui desu.", "Pohon ini kecil, tapi sangat tua."], ["毎朝、水をやります。", "Maiasa, mizu o yarimasu.", "Tiap pagi saya menyiramnya."]] },
+    { x: 30, y: 55, aksi: "info", label: "Tatami 畳", kata: [["畳の上では靴を脱いでください。", "Tatami no ue de wa kutsu o nuide kudasai.", "Di atas tatami, tolong lepas sepatu."], ["おじゃまします。", "Ojama shimasu.", "Permisi (saat masuk rumah orang)."]] },
+  ]),
+  onsen: isi(dalam("onsen", "Onsen", "sumire", null, "desa"), [
+    { x: 40, y: 72, aksi: "info", label: "Bak air panas 湯船", kata: [["お湯に入る前に、体を洗ってください。", "O-yu ni hairu mae ni, karada o aratte kudasai.", "Sebelum masuk ke air panas, cuci badan dulu."], ["タオルをお湯に入れないでください。", "Taoru o o-yu ni irenaide kudasai.", "Jangan masukkan handuk ke air panas."], ["お湯が熱いですね。", "O-yu ga atsui desu ne.", "Airnya panas, ya."]] },
+    { x: 28, y: 34, aksi: "info", label: "Ruang ganti 脱衣所", catatan: "Pemandian laki-laki dan perempuan dipisah: lihat tulisan 男 dan 女 di tirai pintu. Banyak onsen menolak tamu bertato.", kata: [["ここで服を脱ぎます。", "Koko de fuku o nugimasu.", "Di sini melepas baju."], ["荷物はロッカーに入れてください。", "Nimotsu wa rokkā ni irete kudasai.", "Tolong masukkan barang ke loker."], ["入れ墨があっても入れますか。", "Irezumi ga atte mo hairemasu ka.", "Kalau punya tato, boleh masuk?"]] },
+    { x: 78, y: 64, aksi: "info", label: "Handuk タオル", kata: [["タオルを借りてもいいですか。", "Taoru o karite mo ii desu ka.", "Boleh pinjam handuk?"], ["小さいタオルは頭の上に置きます。", "Chiisai taoru wa atama no ue ni okimasu.", "Handuk kecil ditaruh di atas kepala."]] },
+    { x: 66, y: 78, aksi: "info", label: "Tempat istirahat 休憩所", kata: [["お風呂の後で、水を飲みましょう。", "O-furo no ato de, mizu o nomimashō.", "Sesudah berendam, ayo minum air."], ["ここで少し休みます。", "Koko de sukoshi yasumimasu.", "Saya istirahat sebentar di sini."], ["気持ちよかったです。", "Kimochi yokatta desu.", "Segar sekali rasanya."]] },
+  ]),
   pelabuhan: {
     bg: "sendagi/pelabuhan", varian: "jam", ratio: "1344/756", luas: 1800, nama: "Dunia King SSW", spawn: [50, 76], spawnDari: Object.fromEntries(["kerajaan", "sekolah", "ueno", "tokyotower", "akihabara", "asakusa", "haneda", "shibuya", "shinjuku"].map(k => [k, [50, 90]])), induk: "kerajaan",   // didatangi naik bus
     titik: [
@@ -197,13 +261,19 @@ export const SCENES = {
       { x: 50.0, y: 82.3, aksi: "keluar", label: "Ke halaman" },
       { x: 40.1, y: 41.2, kecil: 1, aksi: "kelas", label: "Meja belajar", menu: [{ label: "🧠 Hafalan", route: "hafalan" }, { label: "📘 Materi", route: "materi" }, { label: "📝 Ujian", route: "ujian" }] },
       { x: 24.5, y: 58.3, kecil: 1, aksi: "route", route: "wardrobe", label: "Lemari · Ganti baju" },
-      { x: 57.2, y: 35.7, kecil: 1, aksi: "kelas", label: "TV & konsol game", tv: 1, tanya: "Pilih saluran:", menu: [{ label: "👹 Lawan monster & bos", ke: "arena" }, { label: "🎮 Game lain", menu: GAME }] },
+      { x: 57.2, y: 35.7, kecil: 1, aksi: "kelas", label: "TV & konsol game", tv: 1, tanya: "Pilih saluran:", menu: [{ label: "🏯 Masuk dunia game · Kerajaan Shirose", ke: "miyako" }, { label: "👹 Lawan monster & bos", ke: "arena" }, { label: "🛩️ Shirose Tokyo dari atas", fn: "terbang" }, { label: "🎮 Game lain", menu: GAME }] },
       { x: 24.1, y: 46.8, aksi: "tidur", label: "Kasur", tombol: "🛏️ Tidur" },
       { x: 69.5, y: 37.8, aksi: "masak", label: "Dapur", tombol: "🍳 Masak" },
       { x: 51.4, y: 64.5, kecil: 1, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
       { x: 31.3, y: 68.1, aksi: "olahraga", label: "Olahraga", tombol: "💪 Olahraga" },
       { x: 81.6, y: 67.5, kecil: 1, aksi: "kelas", label: "Foto-foto Jepang", menu: [{ label: "🗾 Seputar Jepang", route: "lainnya" }, { label: "🎌 Budaya Jepang", route: "budaya" }, { label: "🗺️ Wisata Jepang", route: "peta" }, { label: "💴 Info gaji & nenkin", route: "info-jepang" }] },
       { x: 76.0, y: 79.3, aksi: "info", label: "Akuarium 水槽", kata: [["水がきれいですね。", "Mizu ga kirei desu ne.", "Airnya jernih, ya."]] },
+      /* rutinitas harian (js/dunia-rumah.js) */
+      { x: 66.0, y: 28.0, kecil: 1, aksi: "dn", fn: "pagi", tombol: "🪥 Rutinitas pagi", label: "Wastafel" },
+      { x: 42.0, y: 68.5, kecil: 1, aksi: "dn", fn: "mandi", tombol: "🛁 Mandi", label: "Perlengkapan mandi" },
+      { x: 82.5, y: 47.0, kecil: 1, aksi: "dn", fn: "cuci", tombol: "🧺 Cuci baju", label: "Mesin cuci" },
+      { x: 47.5, y: 32.5, kecil: 1, aksi: "dn", fn: "gomi", tombol: "🗑️ Pilah sampah", label: "Tempat sampah" },
+      { x: 64.5, y: 76.5, kecil: 1, aksi: "dn", fn: "pergi", tombol: "👟 Siap keluar", label: "Rak sepatu" },
     ],
   },
   konbini: {
@@ -218,6 +288,7 @@ export const SCENES = {
       { x: 56.0, y: 67.0, aksi: "info", label: "Es krim アイス", kata: [["アイスを食べましょう。", "Aisu o tabemashō.", "Ayo makan es krim."]] },
       { x: 82.7, y: 70.5, aksi: "info", label: "Majalah 雑誌", kata: [["この雑誌はいくらですか。", "Kono zasshi wa ikura desu ka.", "Majalah ini berapa harganya?"]] },
       { x: 60.7, y: 43.4, aksi: "info", label: "Kopi & ATM", kata: [["ホットコーヒーのＭをください。", "Hotto kōhī no emu o kudasai.", "Minta kopi panas ukuran M."]] },
+      { x: 14.5, y: 38.0, aksi: "info", label: "Bahan masak 食材", kata: [["豆腐と卵を買います。", "Tōfu to tamago o kaimasu.", "Saya beli tahu dan telur."], ["今晩はカレーを作ります。", "Konban wa karē o tsukurimasu.", "Malam ini saya masak kari."]] },
     ],
   },
   klinik: {
@@ -558,7 +629,7 @@ function masukScene(id, dariId) {
   const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); }; im.src = bg; if (im.complete) gambar = true;
   setTimeout(() => { waktu = true; beres(); }, 1100); setTimeout(() => { gambar = waktu = siap = true; beres(); }, 15000);   // jaringan/HP sangat lambat: jangan mengurung pemain
 }
-const KANJI = { sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", halaman: "寮", kamar: "室", klinik: "医", kafe: "珈", ueno: "桜", tokyotower: "塔", akihabara: "電", asakusa: "雷", haneda: "空", bandara: "着", shibuya: "渋", shinjuku: "宿", sudou: "園", lapakbuku: "本", serbaada: "店", konbini: "店", kerajaan: "都", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺", stasiun: "駅", gamecenter: "遊", elektronik: "電", manga: "漫", maid: "茶", depato: "百", bioskop: "映", oleholeh: "産", dek: "眺", aulakuil: "堂", koban: "交" };
+const KANJI = { sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", halaman: "寮", kamar: "室", klinik: "医", kafe: "珈", ueno: "桜", tokyotower: "塔", akihabara: "電", asakusa: "雷", haneda: "空", bandara: "着", shibuya: "渋", shinjuku: "宿", sudou: "園", lapakbuku: "本", serbaada: "店", konbini: "店", kerajaan: "都", miyako: "王", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺", stasiun: "駅", gamecenter: "遊", elektronik: "電", manga: "漫", maid: "茶", depato: "百", bioskop: "映", oleholeh: "産", dek: "眺", aulakuil: "堂", koban: "交" };
 
 /* jarak untuk ketukan dekat pintu: persen y dibobot 1,5 karena peta lebih lebar daripada tinggi */
 const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;
@@ -661,6 +732,7 @@ function jalankan(t) {
   else if (t.aksi === "info") DN.info(t);
   else if (t.aksi === "bandara") DN.bandara(t.n);
   else if (/^(olahraga|tidur|masak)$/.test(t.aksi)) DN[t.aksi]();
+  else if (t.aksi === "dn") DN[t.fn]?.(t);   // kegiatan dari modul lain: { aksi: "dn", fn: "namaFungsiDN", tombol }
   else if (t.aksi === "route" || t.aksi === "fitur") {
     const jft = String(S().level || "").startsWith("ir");   // level JFT punya menu belajar sendiri
     const rute = jft ? ({ materi: "jft-belajar", hafalan: "jft-belajar", ujian: "jft-ujian", choukai: "jft-ujian", rangkuman: "jft-rangkuman", sylabus: "jft-belajar" }[t.route] || t.route) : t.route;
@@ -857,6 +929,7 @@ const DN = window.DN = {
     if (m.menu) { DN.kelas({ label: m.label, tanya: "Pilih game-nya:", menu: m.menu, tv: W.kelasT.tv }); return; }
     DN.tutupDlg();
     if (m.ke) { window.__duniaScene = null; masukScene(m.ke, W.scene); return; }
+    if (m.fn) { DN[m.fn]?.(m); return; }
     if (m.bayar) { DN.bayar(m.bayar); return; }
     window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = m.route.startsWith("game/") ? m.route : m.route.split("/")[0];
     stop();
@@ -934,5 +1007,7 @@ const Bandara = pasangBandara(DN, { root, W: () => W, esc, nama: namaSaya, suara
 const Belanja = pasangBelanja(DN, { root, W: () => W, esc, SCENES, suara: suaraSaya });
 pasangSelfie(DN, { root, W: () => W, latar: () => new URL(IMG("selfie/" + W.scene), location.href).href, kar: karSaya, svg: avatar, nama: namaSaya, level: levelSaya });
 pasangRumah(DN, { root, W: () => W, esc, S, nama: namaSaya, level: levelSaya, avatar });
+pasangKota(DN, { root, W: () => W, esc });
+pasangAtas(DN, { root, W: () => W, SCENES, suasana, gambar: (id) => gambarPeta(SCENES[id]) });
 
 export const DUNIA_ROUTES = { dunia: () => { setTimeout(() => window.DN && window.DN.mulai(), 0); return renderDunia(); } };
