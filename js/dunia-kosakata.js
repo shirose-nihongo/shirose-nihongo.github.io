@@ -17,21 +17,21 @@ const RUANG = (lv, isi) => [`Kyōshitsu artinya ruang kelas. Ruangan ini untuk b
 
 const KOSA = {
   // Akihabara
-  "Game center": ["Tempat main mesin capit, game ritme, dan foto stiker. Kebanyakan mesin memakai koin 100 yen.", "ぬいぐるみ|boneka; 両替機[りょうがえき]|mesin penukar uang; 遊[あそ]ぶ|bermain", ""],
-  "Toko elektronik": ["Kaden artinya peralatan elektronik rumah tangga. Akihabara dijuluki 電気街, kota elektronik. Untuk beli bebas pajak, bawa paspor aslinya.", "電気街[でんきがい]|kota elektronik; 免税[めんぜい]|bebas pajak; 保証書[ほしょうしょ]|kartu garansi", ""],
-  "Toko manga": ["Manga artinya komik. Edisi untuk pembaca muda biasanya memakai furigana, jadi cocok untuk latihan membaca.", "本屋[ほんや]|toko buku; 新刊[しんかん]|terbitan baru; 中古[ちゅうこ]|barang bekas", ""],
-  "Komponen radio": ["Akihabara tumbuh dari kios-kios komponen radio sesudah perang. Sampai sekarang masih ada toko kecil yang menjual kabel, lampu, dan komponen satuan.", "部品[ぶひん]|komponen; 電池[でんち]|baterai; 電子[でんし]|elektron, elektronik", ""],
-  "Maid café": ["Kafe dengan pelayan berseragam maid. Tamu disapa seperti tuan rumah yang baru pulang. Tanya dulu sebelum memotret pelayannya.", "店員[てんいん]|pegawai toko; 注文[ちゅうもん]|pesanan; 写真[しゃしん]|foto", ""],
-  "Stasiun Akihabara": ["Beberapa jalur kereta bertemu di sini. Untuk ke deretan toko elektronik, cari pintu keluar 電気街口.", "改札[かいさつ]|gerbang tiket; 出口[でぐち]|pintu keluar; 乗[の]り換[か]え|ganti kereta", ""],
-  "Kios takoyaki": ["Bola tepung berisi potongan gurita, makanan khas Osaka. Dalamnya sangat panas, jadi tunggu sebentar sebelum digigit.", "たこ|gurita; 熱[あつ]い|panas; 屋台[やたい]|kios kaki lima", ""],
+  "Game center": ["Tempat main mesin capit, game musik, dan foto stiker. Kebanyakan mesin memakai koin 100 yen.", "ゲーム|game; 遊[あそ]ぶ|bermain; 百円[ひゃくえん]|seratus yen", ""],
+  "Toko elektronik": ["Kaden artinya alat elektronik rumah, seperti TV dan kulkas. Turis bisa belanja bebas pajak di toko besar kalau membawa paspor.", "カメラ|kamera; 安[やす]い|murah; 買[か]う|membeli", ""],
+  "Toko manga": ["Manga artinya komik. Banyak manga memakai furigana, jadi cocok untuk latihan membaca.", "本[ほん]|buku; 読[よ]む|membaca; おもしろい|seru, menarik", ""],
+  "Komponen radio": ["Dulu daerah ini terkenal dengan kios radio. Sekarang masih ada toko kecil yang menjual kabel, lampu, dan baterai.", "ラジオ|radio; 電池[でんち]|baterai; 小[ちい]さい|kecil", ""],
+  "Maid café": ["Kafe dengan pelayan berseragam maid. Tanya dulu sebelum memotret pelayannya.", "コーヒー|kopi; かわいい|lucu, imut; 写真[しゃしん]|foto", ""],
+  "Stasiun Akihabara": ["Beberapa jalur kereta bertemu di sini. Papan 出口 menunjukkan jalan keluar.", "駅[えき]|stasiun; 電車[でんしゃ]|kereta; 出口[でぐち]|pintu keluar", ""],
+  "Kios takoyaki": ["Bola tepung berisi gurita, makanan khas Osaka. Dalamnya panas sekali, jadi tunggu sebentar.", "たこ|gurita; 熱[あつ]い|panas; 食[た]べる|makan", ""],
   // Asakusa
-  "Kaminarimon": ["Gerbang luar Kuil Sensoji. Namanya berarti Gerbang Petir. Di kiri kanannya berdiri dewa angin dan dewa petir.", "雷[かみなり]|petir; 門[もん]|gerbang; 提灯[ちょうちん]|lentera kertas", ""],
-  "Jalan Nakamise": ["Jalan belanja menuju kuil, penuh toko oleh-oleh dan camilan. Makan di depan tokonya, jangan sambil berjalan.", "商店街[しょうてんがい]|jalan pertokoan; お土産[みやげ]|oleh-oleh; 混[こ]む|ramai, padat", ""],
-  "Kuil Sensoji": ["Kuil Buddha tertua di Tokyo. Akhiran 寺 dibaca ji di nama kuil, tetapi kalau berdiri sendiri dibaca tera.", "お寺[てら]|kuil Buddha; 線香[せんこう]|dupa; お参[まい]り|berdoa ke kuil", ""],
-  "Pagoda": ["Gojū no tō artinya menara lima tingkat. Bangunan seperti ini ada di banyak kuil Buddha di Jepang.", "塔[とう]|menara; 屋根[やね]|atap; 高[たか]い|tinggi", ""],
-  "Ramalan": ["Kertas ramalan nasib di kuil. Kalau hasilnya buruk, banyak orang mengikat kertasnya di tempat yang disediakan.", "大吉[だいきち]|keberuntungan besar; 凶[きょう]|nasib buruk; 運[うん]|nasib", ""],
-  "Toko senbei": ["Senbei adalah kerupuk beras panggang, biasanya berasa kecap asin.", "米[こめ]|beras; 醤油[しょうゆ]|kecap asin; 焼[や]く|memanggang", ""],
-  "Becak Jepang": ["Jinrikisha ditarik oleh orang yang berlari. Kata Indonesia rikshaw juga berasal dari sini. Penariknya sekaligus menjadi pemandu wisata.", "引[ひ]く|menarik; 案内[あんない]|panduan; 車夫[しゃふ]|penarik becak", ""],
+  "Kaminarimon": ["Gerbang depan Kuil Sensoji. Namanya berarti Gerbang Petir. Lentera merahnya besar sekali.", "門[もん]|gerbang; 大[おお]きい|besar; 赤[あか]い|merah", ""],
+  "Jalan Nakamise": ["Jalan belanja menuju kuil, penuh toko oleh-oleh dan camilan. Makan di depan tokonya, jangan sambil berjalan.", "店[みせ]|toko; お土産[みやげ]|oleh-oleh; 買[か]う|membeli", ""],
+  "Kuil Sensoji": ["Kuil Buddha tertua di Tokyo. Huruf 寺 dibaca ji di nama kuil, tetapi kalau berdiri sendiri dibaca tera.", "お寺[てら]|kuil Buddha; 古[ふる]い|tua, lama; 人[ひと]|orang", ""],
+  "Pagoda": ["Menara lima tingkat. Bangunan seperti ini ada di banyak kuil di Jepang.", "高[たか]い|tinggi; 五[ご]|lima; 見[み]る|melihat", ""],
+  "Ramalan": ["Kertas ramalan nasib di kuil. Kalau hasilnya buruk, banyak orang mengikat kertasnya di tempat yang disediakan.", "紙[かみ]|kertas; いい|baik, bagus; 悪[わる]い|buruk", ""],
+  "Toko senbei": ["Senbei adalah kerupuk beras panggang, biasanya rasa kecap asin.", "おいしい|enak; お茶[ちゃ]|teh; 食[た]べる|makan", ""],
+  "Becak Jepang": ["Jinrikisha ditarik oleh orang yang berlari. Penariknya juga bercerita tentang tempat yang dilewati.", "乗[の]る|naik; 人[ひと]|orang; 道[みち]|jalan", ""],
   // Bandara Haneda
   "Kedatangan": ["Tōchaku artinya kedatangan. Di pintu ini kamu keluar setelah melewati imigrasi, mengambil bagasi, dan lewat bea cukai.", "荷物[にもつ]|barang bawaan, bagasi; 入国[にゅうこく]|masuk ke suatu negara; 迎[むか]える|menjemput", "", "到着[とうちゃく]"],
   "Keberangkatan": ["Shuppatsu artinya keberangkatan. Untuk penerbangan internasional, datanglah sekitar dua sampai tiga jam sebelumnya.", "搭乗口[とうじょうぐち]|gerbang naik pesawat; 旅券[りょけん]|paspor; 出国[しゅっこく]|keluar dari suatu negara", "", "出発[しゅっぱつ]"],
@@ -56,7 +56,6 @@ const KOSA = {
   "Gang kenangan": ["Omoide berarti kenangan. Deretan kedai mungil di sebelah stasiun ini tumbuh dari pasar setelah perang, dan satu kedai cuma muat beberapa orang.", "思[おも]い出[で]|kenangan; 焼[や]き鳥[とり]|sate ayam; 狭[せま]い|sempit", ""],
   "Golden Gai · Kaiwa": ["Gai berarti kawasan jalan. Di gang sempit ini berjejer sekitar 200 bar mungil, jadi orang gampang mengobrol dengan yang duduk di sebelahnya. Cocok untuk latihan kaiwa.", "話[はな]す|berbicara; 隣[となり]|sebelah; 狭[せま]い|sempit", "隣[となり]の人[ひと]と話[はな]しました。|Saya mengobrol dengan orang di sebelah.", "ゴールデン街[がい]"],
   "Toko Buku · Rangkuman": ["Honya artinya toko buku. Toko besar di Shinjuku punya satu bagian khusus buku pelajaran bahasa Jepang untuk orang asing.", "辞書[じしょ]|kamus; 文法[ぶんぽう]|tata bahasa; 探[さが]す|mencari", "本屋[ほんや]で辞書[じしょ]を探[さが]しています。|Saya sedang mencari kamus di toko buku."],
-  "Toko elektronik": ["Kaden artinya alat elektronik rumah tangga. Di toko besar seperti ini turis bisa belanja bebas pajak, 免税 (menzei), dengan menunjukkan paspor.", "免税[めんぜい]|bebas pajak; 保証[ほしょう]|garansi; 値段[ねだん]|harga", ""],
   "Menara kembar": ["Tochō adalah kantor pemerintah Tokyo. Tingginya 243 meter, dan ruang pandang di lantai 45 bisa dikunjungi gratis.", "展望室[てんぼうしつ]|ruang pandang; 無料[むりょう]|gratis; 高[たか]い|tinggi", ""],
 
   // pintu keluar
