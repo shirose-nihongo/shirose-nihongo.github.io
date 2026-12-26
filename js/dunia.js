@@ -4,32 +4,38 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { papanNama, furi } from "./dunia-label.js?v=20261229d";
-import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261229b";   // benda yang bisa diketuk
+import { papanNama, furi } from "./dunia-label.js?v=20261231b";
+import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261230f";   // benda yang bisa diketuk
+import { lengkapi } from "./dunia-kosakata.js?v=20261231b";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261227a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261225e";
-import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261229d";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
+import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261230f";
+import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261231b";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, KISI_KYOTO);
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
 const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) => {
   const g = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round(dasar * 10)}`;
-  if (!SCENES[id].bg.startsWith("sendagi/")) return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20261225b" style="${g}">`;
+  if (!SCENES[id].bg.startsWith("sendagi/")) return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20261230a" style="${g}">`;
   // tempat bervarian: potongan diambil dari gambar peta yang sedang tampil, bentuknya dari topeng (satu set untuk semua suasana)
-  const m = `url(./assets/dunia/sendagi/${id}-${i}.webp?v=20261225b)`;
+  const m = `url(./assets/dunia/sendagi/${id}-${i}.webp?v=20261230a)`;
   return `<i class="dn-occ" style="${g};background:var(--peta) ${x / (100 - w) * 100}% ${y / (100 - h) * 100}% / ${10000 / w}% ${10000 / h}%;-webkit-mask:${m} 0 0/100% 100%;mask:${m} 0 0/100% 100%"></i>`;
 }).join("");
+/* shortcut: papan toko ditimpa di atas gambar peta; hapus bila peta kerajaan dirender ulang dari sendagi.py (tulisannya sudah dibetulkan di sana) */
+const papanToko = () => [["学院", 25.78, 47.75, 3.1, 1.45], ["服屋", 43.8, 44.4, 3.05, 1.9]].map(([s, x, y, w, h]) =>
+  `<svg class="dn-papan${suasana().endsWith("-malam") ? " malam" : ""}" aria-hidden="true" viewBox="0 0 ${w * 38.4} ${h * 21.6}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><rect width="100%" height="100%" fill="#3b2420"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="central" font-size="27" font-weight="700" fill="#f3efe6">${s}</text></svg>`).join("");
 /* suasana Sendagi mengikuti tanggal & jam perangkat: 4 musim (belahan utara) x siang (06.00-17.59) / malam */
 export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][Math.floor((t.getMonth() + 1) % 12 / 3)] + (t.getHours() >= 6 && t.getHours() < 18 ? "" : "-malam");
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228a";
-import { pasangRumah } from "./dunia-rumah.js?v=20261225b";   // tidur, masak, kartu profil
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261225d";
+import { pasangRumah } from "./dunia-rumah.js?v=20261229a";   // tidur, masak, kartu profil
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261229d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261223c";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261231a";
+import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261231b";
+import * as Suara from "./dunia-suara.js?v=20261231b";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -43,7 +49,7 @@ const S = () => window.__SHIROSE_STATE || window.state || {};
 const namaSaya = () => { const s = S(), u = s.user || {}; return String(s.siswa?.nama || s.siswa?.name || u.displayName || "Kamu").split(" ").slice(0, 2).join(" "); };
 const levelSaya = () => { const l = String(S().level || ""); return /^n[1-5]$/i.test(l) ? l.toUpperCase() : l ? l.toUpperCase() : "N5"; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const IMG = (n) => `./assets/dunia/${n}.webp`;
+const IMG = (n) => `./assets/dunia/${n}.webp?v=20261230a`;   // naikkan tiap gambar dirender ulang
 
 /* Koordinat dalam persen gambar (x kanan, y bawah). Tempat pintu diperkirakan dari gambar; geser di sini kalau meleset. */
 /* tempat NPC berdiri di tiap ruangan: tepat di depan meja/altar supaya pemain bisa mendekat */
@@ -58,15 +64,14 @@ const dalam = (id, nama, npc, fitur, induk = "kerajaan", bg = id) => ({
     ...[].concat(fitur || []).slice(1).map((f, i) => ({ x: [18, 82, 32, 68][i], y: (NPC_Y[id] || 38) + 6, aksi: "fitur", dalam: 1, label: f.label, route: f.route })),   // fitur tambahan: pintu di kiri/kanan ruangan
   ],
 });
-/* 16 kapal di peta pelabuhan. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
-const KAPAL_X = Array.from({ length: 20 }, (_, i) => +((50 + i * 65.5) / 13.44).toFixed(1));   // 20 kapal berjejer rata di dermaga lurus
-const pierY = () => 48;   // garis tengah dermaga: miring dari kiri bawah lalu mendatar
+/* 20 kapal di peta pelabuhan. y = tempat berdiri di dermaga, ky = letak koin di haluan kapalnya. [nama, ikon cadangan, slug penanda, slug bidang SSW, pulau (scene) bila sudah digambar]. Titik berdiri dihitung dari urutan di dermaga. */
+const KAPAL_X = Array.from({ length: 20 }, (_, i) => +(6.5 + (i % 10) * 9.667).toFixed(1));   // dermaga tengah: 10 kapal di utara, 10 di selatan (urutan sama dengan tools/dunia-kyoto/pelabuhan.py)
 const KAPAL = [
   ["Kebersihan Gedung", "🧹", "kebersihan", "building-cleaning", "pulau-kebersihan"], ["Perawatan (Kaigo)", "🤝", "kaigo", "kaigo", "pulau-kaigo"], ["Manufaktur Makanan", "🍞", "makanan", "food-manufacturing", "pulau-makanan"], ["Restoran", "🍜", "restoran", "food-service", "pulau-restoran"],
   ["Pertanian", "🌾", "pertanian", "agriculture", "pulau-pertanian"], ["Konstruksi", "🏗️", "konstruksi", "construction", "pulau-konstruksi"], ["Akomodasi", "🏨", "akomodasi", "accommodation", "pulau-akomodasi"], ["Peternakan", "🐄", "peternakan", "livestock", "pulau-peternakan"],
   ["Perikanan", "🐟", "perikanan", "fishery", "pulau-perikanan"], ["Perawatan Mobil", "🔧", "mobil", "auto-maintenance", "pulau-mobil"], ["Manufaktur Industri", "⚙️", "industri", "industrial-mfg", "pulau-industri"], ["Industri Kayu", "🪵", "kayu", "wood-industry", "pulau-kayu"],
   ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway", "pulau-kereta"], ["Perkapalan", "🚢", "perkapalan", "shipbuilding", "pulau-perkapalan"], ["Logistik", "📦", "logistik", "logistics", "pulau-logistik"], ["Daur Ulang", "♻️", "daurulang", "recycling", "pulau-daurulang"], ["Penerbangan", "✈️", "penerbangan", "aviation", "haneda"],
-].map(([nama, ikon, slug, ssw, pulau], i) => { const x = KAPAL_X[i]; return { x, y: pierY(x), nama, ikon, slug, ssw, pulau }; });
+].map(([nama, ikon, slug, ssw, pulau], i) => ({ x: KAPAL_X[i], y: i < 10 ? 39.8 : 47.4, ky: i < 10 ? 17 : 71, nama, ikon, slug, ssw, pulau }));
 /* pulau: lobby bidang di tengah pulau → modul SSW asli; dermaga di bawah → kembali ke pelabuhan */
 /* bidang yang punya beberapa buku/kategori: bukan satu peta belajar, jadi di lobi pemain memilih dulu */
 const ANAK = {
@@ -86,24 +91,24 @@ const pulau = (id, nama, ssw) => ({
 });
 const K = (id) => KAPAL.find(k => k.slug === id);
 /* halte bus: tiap halte menawarkan semua tempat lain */
-const BUS = [["kerajaan", "🏠 Pulang ke Sendagi"], ["sekolah", "🏫 Sekolah Shirose"], ["ueno", "🌸 Taman Ueno & Kolam Shinobazu"], ["tokyotower", "🗼 Tokyo Tower"], ["haneda", "✈️ Bandara Haneda"], ["shibuya", "🚦 Shibuya"], ["shinjuku", "🌃 Shinjuku"]];
+const BUS = [["kerajaan", "🏠 Pulang ke Sendagi"], ["sekolah", "🏫 Sekolah Shirose"], ["ueno", "🌸 Taman Ueno & Kolam Shinobazu"], ["tokyotower", "🗼 Tokyo Tower"], ["haneda", "✈️ Bandara Haneda"], ["shibuya", "🚦 Shibuya"], ["shinjuku", "🌃 Shinjuku"], ["pelabuhan", "⛵ Pelabuhan · pulau-pulau SSW"]];
 const bus = (dari) => BUS.filter(([ke]) => ke !== dari).map(([ke, label]) => ({ label, ke }));
 /* ===== SEKOLAH SHIROSE (gedung kayu era Meiji): jalan batu kanan-bawah Miyako → halaman sekolah → aula → ruang kelas ===== */
 const JL = (lv) => [{ label: "📘 Materi", route: "materi" }, { label: "🧠 Hafalan", route: "hafalan" }, { label: "🗓️ Silabus", route: "sylabus" }, { label: "📝 Ujian (Shiken)", route: "ujian" }, { label: "🎧 Choukai (Listening)", route: "choukai" }].map(m => ({ ...m, level: lv }));
-const kelas = (id, nama, spawn, x, y, ex, ey, menu) => ({
-  bg: "dalam-" + id, ratio: "3/2", nama, spawn, induk: "aula",
-  titik: [{ x: ex, y: ey, aksi: "keluar", label: "Ke aula" }, { x, y, aksi: "kelas", label: nama, menu }],
+const kelas = (id, nama, menu, x = 50.0, y = 40.5) => ({   // x, y = di depan meja guru
+  bg: "sendagi/kelas-" + id, varian: "jam", ratio: "1344/756", nama, spawn: [50.0, 77.3], induk: "aula",
+  titik: [{ x: 50.0, y: 82.3, aksi: "keluar", label: "Ke aula" }, { x, y, aksi: "kelas", label: nama, menu }],
 });
 /* pilihan game di TV kamar: id sama dengan GAMES di game-center.js */
 const BOS = [["slime", "Raja Slime · N5", "スライム王", 28, 50], ["golem", "Golem Lumut · N4", "ゴーレム", 72, 50], ["oni", "Oni Merah · N3", "赤鬼", 50, 45], ["tengu", "Tengu · N2", "天狗", 31, 75], ["ryu", "Naga Biru · N1", "龍", 69, 75], ["samurai", "Samurai Bayangan · N1", "影武者", 50, 70]];   // id = LAWAN di duel.js
 const GAME = [...[["rain", "🌧️ Rain · hujan kata"], ["shiri", "🔗 Shiritori"], ["kilat", "⚡ Speed Round"], ["kartu", "🃏 Memory Match"], ["susun", "🧩 Susun Kalimat"], ["lawan", "↔️ Lawan Kata"], ["sinonim", "🤝 Persamaan Kata"], ["dengar", "🎧 Dengar"], ["partikel", "は Partikel"], ["trans", "⇄ Transitif ⇔ Intransitif"], ["baca", "📖 Tebak Bacaan"], ["ulang", "🔁 Ulangi yang Salah"]].map(([id, label]) => ({ label, route: "game/" + id })), { label: "⚔️ Duel", route: "duel" }];
 /* pintu ruang di aula: papan namanya sudah tergambar di dinding, jadi tidak diberi papan lagi (polos) */
-const PINTU_AULA = [["n5", 21.8, 36, "Ruang N5"], ["n4", 35.9, 36, "Ruang N4"], ["n3", 50, 36, "Ruang N3"], ["n2", 64.1, 36, "Ruang N2"], ["n1", 78.2, 36, "Ruang N1"], ["kana", 16.5, 45, "Ruang Hiragana・Katakana"], ["kaiwa", 10.5, 72, "Ruang Kaiwa"], ["jft", 84, 45, "Ruang JFT"], ["mensetsu", 88.5, 66, "Ruang Mensetsu"]]
+const PINTU_AULA = [["kana", 17.1, 33.4, "Ruang Hiragana・Katakana"], ["n5", 25.3, 33.4, "Ruang N5"], ["n4", 33.5, 33.4, "Ruang N4"], ["n3", 41.8, 33.4, "Ruang N3"], ["n2", 50.0, 33.4, "Ruang N2"], ["n1", 58.2, 33.4, "Ruang N1"], ["jft", 66.4, 33.4, "Ruang JFT"], ["kaiwa", 74.7, 33.3, "Ruang Kaiwa"], ["mensetsu", 82.9, 33.3, "Ruang Mensetsu"]]
   .map(([k, x, y, label]) => ({ x, y, aksi: "masuk", ke: "kelas-" + k, label, polos: 1 }));
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { desa: [40.1, 9.3], sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], haneda: [7.6, 75.7], shibuya: [7.6, 75.7], shinjuku: [7.6, 75.7] }, warga: WARGA.kerajaan,
+    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { desa: [40.1, 9.3], sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], haneda: [7.6, 75.7], shibuya: [7.6, 75.7], shinjuku: [7.6, 75.7], pelabuhan: [7.6, 75.7] }, warga: WARGA.kerajaan,
     titik: [
       { x: 66.9, y: 51.8, aksi: "masuk", ke: "halaman", label: "Shirose House" },
       { x: 18.0, y: 85.7, aksi: "masuk", ke: "konbini", label: "Shirose Mart" },
@@ -140,12 +145,12 @@ export const SCENES = {
   rumah: dalam("rumah", "Rumah Pak Haryo", "haru", null, "desa"),
   onsen: dalam("onsen", "Onsen", "sumire", null, "desa"),
   pelabuhan: {
-    bg: "sendagi/pelabuhan", varian: "jam", ratio: "1344/756", luas: 1800, nama: "Dunia King SSW", spawn: [50, 76], induk: "kamar",   // dibuka dari TV di kamar
+    bg: "sendagi/pelabuhan", varian: "jam", ratio: "1344/756", luas: 1800, nama: "Dunia King SSW", spawn: [50, 76], spawnDari: Object.fromEntries(["kerajaan", "sekolah", "ueno", "tokyotower", "haneda", "shibuya", "shinjuku"].map(k => [k, [50, 90]])), induk: "kerajaan",   // didatangi naik bus
     titik: [
-      { x: 50, y: 97, aksi: "keluar", label: "Matikan TV" },
+      { x: 50, y: 97, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("pelabuhan") },
       ...KAPAL.map(k => k.pulau
-        ? { x: k.x, y: k.y, aksi: "masuk", ke: k.pulau, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }
-        : { x: k.x, y: k.y, aksi: "route", route: "ssw-peta/" + k.ssw, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }),
+        ? { x: k.x, y: k.y, ky: k.ky, aksi: "masuk", ke: k.pulau, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }
+        : { x: k.x, y: k.y, ky: k.ky, aksi: "route", route: "ssw-peta/" + k.ssw, label: "⛵ " + k.nama, nama: k.nama, ikon: k.ikon, slug: k.slug }),
     ],
   },
   "pulau-restoran": pulau("restoran", "Pulau Restoran", K("restoran").ssw),
@@ -176,57 +181,57 @@ export const SCENES = {
       { x: 50, y: 53, aksi: "masuk", ke: "kamar", label: "Rumah kamu" },
       { x: 37, y: 69, aksi: "kelas", label: "Papan info", menu: [{ label: "Pilih Level N5–N1", route: "pilih-level" }, { label: "Peringkat", route: "leaderboard" }] },
       { x: 82, y: 74, aksi: "info", asap: 1, label: "Tempat ngerokok 喫煙所", tombol: "🚬 Nongkrong di 喫煙所", kata: [["ここでタバコを吸ってもいいですか。", "Koko de tabako o sutte mo ii desu ka.", "Boleh merokok di sini?"], ["ライターを貸してください。", "Raitā o kashite kudasai.", "Tolong pinjamkan korek."], ["吸いがらは灰皿に捨ててください。", "Suigara wa haizara ni sutete kudasai.", "Buang puntungnya ke asbak, ya."], ["歩きタバコは禁止です。", "Aruki-tabako wa kinshi desu.", "Merokok sambil jalan dilarang."]], catatan: "Di Jepang merokok baru boleh mulai umur 20 tahun, dan di tempat umum hanya di area bertanda 喫煙所." },
-      { x: 65.6, y: 69, aksi: "info", label: "Mesin minuman 自動販売機", kata: [["温かいお茶が飲みたいです。", "Atatakai ocha ga nomitai desu.", "Saya ingin minum teh hangat."], ["お金が戻ってきません。", "Okane ga modotte kimasen.", "Uangnya tidak keluar lagi."]] },
+      { x: 65.6, y: 69, aksi: "info", label: "Mesin minuman 自動販売機", kata: [["温かいお茶が飲みたいです。", "Atatakai ocha ga nomitai desu.", "Saya ingin minum teh hangat."], ["お金が戻ってきません。", "Okane ga modotte kimasen.", "Uang saya tidak kembali."]] },
     ],
   },
   kamar: {
-    bg: "sendagi/kamar", varian: "jam", ratio: "1344/756", nama: "Kamar kamu", spawn: [50, 81], induk: "halaman",
+    bg: "sendagi/kamar", varian: "jam", ratio: "1344/756", nama: "Kamar kamu", spawn: [50.0, 77.3], induk: "halaman",
     titik: [
-      { x: 50.0, y: 86.1, aksi: "keluar", label: "Ke halaman" },
-      { x: 39.0, y: 38.4, kecil: 1, aksi: "kelas", label: "Meja belajar", menu: [{ label: "🧠 Hafalan", route: "hafalan" }, { label: "📘 Materi", route: "materi" }, { label: "📝 Ujian", route: "ujian" }] },
-      { x: 23.5, y: 60.1, kecil: 1, aksi: "route", route: "wardrobe", label: "Lemari · Ganti baju" },
-      { x: 58.2, y: 30.8, kecil: 1, aksi: "kelas", label: "TV & konsol game", tv: 1, tanya: "Pilih saluran:", menu: [{ label: "👑 Dunia King SSW (berlayar ke pelajaran SSW)", ke: "pelabuhan" }, { label: "👹 Lawan monster & bos", ke: "arena" }, { label: "🎮 Game lain", menu: GAME }] },
-      { x: 21.8, y: 45.9, aksi: "tidur", label: "Kasur", tombol: "🛏️ Tidur" },
-      { x: 72.0, y: 33.7, aksi: "masak", label: "Dapur", tombol: "🍳 Masak" },
-      { x: 51.4, y: 67.3, kecil: 1, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
-      { x: 31.4, y: 71.2, aksi: "olahraga", label: "Olahraga", tombol: "💪 Olahraga" },
-      { x: 81.6, y: 70.7, kecil: 1, aksi: "kelas", label: "Foto-foto Jepang", menu: [{ label: "🗾 Seputar Jepang", route: "lainnya" }, { label: "🎌 Budaya Jepang", route: "budaya" }, { label: "🗺️ Wisata Jepang", route: "peta" }, { label: "💴 Info gaji & nenkin", route: "info-jepang" }] },
-      { x: 74.8, y: 83.0, aksi: "info", label: "Akuarium 水槽", kata: [["魚に餌をやります。", "Sakana ni esa o yarimasu.", "Saya memberi makan ikan."], ["水がきれいですね。", "Mizu ga kirei desu ne.", "Airnya jernih, ya."]] },
+      { x: 50.0, y: 82.3, aksi: "keluar", label: "Ke halaman" },
+      { x: 40.1, y: 41.2, kecil: 1, aksi: "kelas", label: "Meja belajar", menu: [{ label: "🧠 Hafalan", route: "hafalan" }, { label: "📘 Materi", route: "materi" }, { label: "📝 Ujian", route: "ujian" }] },
+      { x: 24.5, y: 58.3, kecil: 1, aksi: "route", route: "wardrobe", label: "Lemari · Ganti baju" },
+      { x: 57.2, y: 35.7, kecil: 1, aksi: "kelas", label: "TV & konsol game", tv: 1, tanya: "Pilih saluran:", menu: [{ label: "👹 Lawan monster & bos", ke: "arena" }, { label: "🎮 Game lain", menu: GAME }] },
+      { x: 24.1, y: 46.8, aksi: "tidur", label: "Kasur", tombol: "🛏️ Tidur" },
+      { x: 69.5, y: 37.8, aksi: "masak", label: "Dapur", tombol: "🍳 Masak" },
+      { x: 51.4, y: 64.5, kecil: 1, aksi: "kelas", label: "Buku jadwal", menu: [{ label: "🗓️ Silabus", route: "sylabus" }, { label: "⏰ Jadwal belajar", route: "sylabus-jadwal" }, { label: "📅 Kalender belajarku", route: "kalender" }] },
+      { x: 31.3, y: 68.1, aksi: "olahraga", label: "Olahraga", tombol: "💪 Olahraga" },
+      { x: 81.6, y: 67.5, kecil: 1, aksi: "kelas", label: "Foto-foto Jepang", menu: [{ label: "🗾 Seputar Jepang", route: "lainnya" }, { label: "🎌 Budaya Jepang", route: "budaya" }, { label: "🗺️ Wisata Jepang", route: "peta" }, { label: "💴 Info gaji & nenkin", route: "info-jepang" }] },
+      { x: 76.0, y: 79.3, aksi: "info", label: "Akuarium 水槽", kata: [["魚に餌をやります。", "Sakana ni esa o yarimasu.", "Saya memberi makan ikan."], ["水がきれいですね。", "Mizu ga kirei desu ne.", "Airnya jernih, ya."]] },
     ],
   },
   konbini: {
-    bg: "sendagi/konbini", varian: "jam", ratio: "1344/756", jumlah: 3, nama: "Shirose Mart", spawn: [50, 81], induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/konbini", varian: "jam", ratio: "1344/756", jumlah: 3, nama: "Shirose Mart", spawn: [50.0, 77.3], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 50.0, y: 86.1, aksi: "keluar", label: "Keluar" },
-      { x: 78.9, y: 52.5, ny: 41.5, npc: "kasir", aksi: "fitur", dalam: 1, label: "Kasir · Shop", route: "shop" },
-      { x: 22.5, y: 34.0, aksi: "info", label: "Minuman 飲み物", kata: [["お茶を二本ください。", "Ocha o nihon kudasai.", "Minta dua botol teh."], ["冷たい水はどこですか。", "Tsumetai mizu wa doko desu ka.", "Air dingin di mana?"]] },
-      { x: 50.8, y: 34.9, aksi: "info", label: "Onigiri & bento", kata: [["お弁当を温めますか。", "O-bentō o atatamemasu ka.", "Bentonya mau dihangatkan?"], ["鮭のおにぎりを一つください。", "Sake no onigiri o hitotsu kudasai.", "Minta satu onigiri salmon."], ["お箸をつけてください。", "O-hashi o tsukete kudasai.", "Tolong sertakan sumpit."]] },
-      { x: 26.6, y: 52.5, aksi: "info", label: "Camilan お菓子", kata: [["このお菓子は甘いですか。", "Kono okashi wa amai desu ka.", "Camilan ini manis?"], ["豚肉が入っていますか。", "Butaniku ga haitte imasu ka.", "Ada daging babinya?"]] },
-      { x: 26.6, y: 70.1, aksi: "info", label: "Mi cup カップ麺", kata: [["お湯はありますか。", "O-yu wa arimasu ka.", "Ada air panas?"], ["三分待ってください。", "Sanpun matte kudasai.", "Tunggu tiga menit."]] },
-      { x: 56.0, y: 70.1, aksi: "info", label: "Es krim アイス", kata: [["アイスを食べましょう。", "Aisu o tabemashō.", "Ayo makan es krim."]] },
-      { x: 82.3, y: 73.9, aksi: "info", label: "Majalah 雑誌", kata: [["この雑誌はいくらですか。", "Kono zasshi wa ikura desu ka.", "Majalah ini berapa harganya?"]] },
-      { x: 61.8, y: 41.4, aksi: "info", label: "Kopi & ATM", kata: [["ホットコーヒーのＭをください。", "Hotto kōhī no emu o kudasai.", "Minta kopi panas ukuran M."], ["お金をおろしたいです。", "Okane o oroshitai desu.", "Saya ingin tarik uang."]] },
+      { x: 50.0, y: 82.3, aksi: "keluar", label: "Keluar" },
+      { x: 77.1, y: 52.0, nx: 76.2, ny: 43.5, npc: "kasir", aksi: "fitur", dalam: 1, label: "Kasir · Shop", route: "shop" },
+      { x: 25.7, y: 38.0, aksi: "info", label: "Minuman 飲み物", kata: [["お茶を二本ください。", "Ocha o nihon kudasai.", "Minta dua botol teh."], ["冷たい水はどこですか。", "Tsumetai mizu wa doko desu ka.", "Air dingin di mana?"]] },
+      { x: 50.7, y: 38.7, aksi: "info", label: "Onigiri & bento", kata: [["お弁当を温めますか。", "O-bentō o atatamemasu ka.", "Bentonya mau dihangatkan?"], ["鮭のおにぎりを一つください。", "Sake no onigiri o hitotsu kudasai.", "Minta satu onigiri salmon."], ["お箸をつけてください。", "O-hashi o tsukete kudasai.", "Tolong sertakan sumpit."]] },
+      { x: 28.0, y: 52.5, aksi: "info", label: "Camilan お菓子", kata: [["このお菓子は甘いですか。", "Kono okashi wa amai desu ka.", "Camilan ini manis?"], ["豚肉が入っていますか。", "Butaniku ga haitte imasu ka.", "Ada daging babinya?"]] },
+      { x: 26.2, y: 71.9, aksi: "info", label: "Mi cup カップ麺", kata: [["お湯はありますか。", "O-yu wa arimasu ka.", "Ada air panas?"], ["三分待ってください。", "Sanpun matte kudasai.", "Tunggu tiga menit."]] },
+      { x: 56.0, y: 67.0, aksi: "info", label: "Es krim アイス", kata: [["アイスを食べましょう。", "Aisu o tabemashō.", "Ayo makan es krim."]] },
+      { x: 82.7, y: 70.5, aksi: "info", label: "Majalah 雑誌", kata: [["この雑誌はいくらですか。", "Kono zasshi wa ikura desu ka.", "Majalah ini berapa harganya?"]] },
+      { x: 60.7, y: 43.4, aksi: "info", label: "Kopi & ATM", kata: [["ホットコーヒーのＭをください。", "Hotto kōhī no emu o kudasai.", "Minta kopi panas ukuran M."], ["お金をおろしたいです。", "Okane o oroshitai desu.", "Saya ingin tarik uang."]] },
     ],
   },
   klinik: {
-    bg: "sendagi/klinik", varian: "jam", ratio: "1344/756", jumlah: 2, nama: "Klinik Sendagi", spawn: [50, 81], induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/klinik", varian: "jam", ratio: "1344/756", jumlah: 2, nama: "Klinik Sendagi", spawn: [50.0, 77.3], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 50.0, y: 86.1, aksi: "keluar", label: "Keluar" },
-      { x: 76.1, y: 51, ny: 38, npc: "dokter", aksi: "fitur", dalam: 1, label: "Misi harian", route: "misi" },
-      { x: 26, y: 48, aksi: "info", label: "Ranjang periksa 診察", kata: [["どこが痛いですか。", "Doko ga itai desu ka.", "Bagian mana yang sakit?"], ["昨日から熱があります。", "Kinō kara netsu ga arimasu.", "Saya demam sejak kemarin."], ["頭が痛いです。", "Atama ga itai desu.", "Kepala saya sakit."], ["口を開けてください。", "Kuchi o akete kudasai.", "Tolong buka mulutnya."]] },
-      { x: 37.6, y: 34, aksi: "info", label: "Lemari obat 薬", kata: [["この薬は一日に三回飲んでください。", "Kono kusuri wa ichinichi ni sankai nonde kudasai.", "Minum obat ini tiga kali sehari."], ["食後に飲みます。", "Shokugo ni nomimasu.", "Diminum sesudah makan."], ["薬にアレルギーがあります。", "Kusuri ni arerugī ga arimasu.", "Saya punya alergi obat."]] },
-      { x: 53, y: 35, aksi: "info", label: "Periksa mata 視力検査", kata: [["右ですか、左ですか。", "Migi desu ka, hidari desu ka.", "Kanan atau kiri?"], ["よく見えません。", "Yoku miemasen.", "Tidak terlihat jelas."]] },
-      { x: 45.9, y: 66, aksi: "info", label: "Ruang tunggu 待合室", kata: [["保険証を見せてください。", "Hokenshō o misete kudasai.", "Tolong perlihatkan kartu asuransinya."], ["名前を呼ばれるまで待ちます。", "Namae o yobareru made machimasu.", "Saya menunggu sampai nama saya dipanggil."]] },
+      { x: 50.0, y: 82.3, aksi: "keluar", label: "Keluar" },
+      { x: 74.4, y: 50.8, nx: 73.4, ny: 40.9, npc: "dokter", aksi: "fitur", dalam: 1, label: "Misi harian", route: "misi" },
+      { x: 27.8, y: 48.4, aksi: "info", label: "Ranjang periksa 診察", kata: [["どこが痛いですか。", "Doko ga itai desu ka.", "Bagian mana yang sakit?"], ["昨日から熱があります。", "Kinō kara netsu ga arimasu.", "Saya demam sejak kemarin."], ["頭が痛いです。", "Atama ga itai desu.", "Kepala saya sakit."], ["口を開けてください。", "Kuchi o akete kudasai.", "Tolong buka mulutnya."]] },
+      { x: 39.0, y: 38.0, aksi: "info", label: "Lemari obat 薬", kata: [["この薬は一日に三回飲んでください。", "Kono kusuri wa ichinichi ni sankai nonde kudasai.", "Minum obat ini tiga kali sehari."], ["食後に飲みます。", "Shokugo ni nomimasu.", "Diminum sesudah makan."], ["薬にアレルギーがあります。", "Kusuri ni arerugī ga arimasu.", "Saya punya alergi obat."]] },
+      { x: 52.6, y: 38.7, aksi: "info", label: "Periksa mata 視力検査", kata: [["右ですか、左ですか。", "Migi desu ka, hidari desu ka.", "Kanan atau kiri?"], ["よく見えません。", "Yoku miemasen.", "Tidak terlihat jelas."]] },
+      { x: 46.0, y: 63.4, aksi: "info", label: "Ruang tunggu 待合室", kata: [["マイナ保険証か資格確認書を見せてください。", "Maina hokenshō ka shikaku kakuninsho o misete kudasai.", "Tolong perlihatkan My Number Card atau surat konfirmasi asuransinya."], ["名前を呼ばれるまで待ちます。", "Namae o yobareru made machimasu.", "Saya menunggu sampai nama saya dipanggil."]], catatan: "Kartu asuransi lama (保険証) sudah tidak diterbitkan sejak Desember 2024." },
     ],
   },
   kafe: {
-    bg: "sendagi/kafe", varian: "jam", ratio: "1344/756", jumlah: 2, nama: "Kafe Cerita", spawn: [50, 81], induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/kafe", varian: "jam", ratio: "1344/756", jumlah: 2, nama: "Kafe Cerita", spawn: [50.0, 77.3], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 50.0, y: 86.1, aksi: "keluar", label: "Keluar" },
-      { x: 70.6, y: 48.5, ny: 35.5, npc: "barista", aksi: "fitur", dalam: 1, label: "Cerita & Berita", route: "cerita" },
-      { x: 24, y: 40, aksi: "info", label: "Rak buku 本棚", kata: [["この本を借りてもいいですか。", "Kono hon o karite mo ii desu ka.", "Boleh saya pinjam buku ini?"], ["まだ半分しか読んでいません。", "Mada hanbun shika yonde imasen.", "Saya baru membaca setengahnya."]] },
-      { x: 47.8, y: 45, aksi: "info", label: "Meja tamu", kata: [["ホットコーヒーをお願いします。", "Hotto kōhī o onegai shimasu.", "Minta kopi panas."], ["ケーキセットはいくらですか。", "Kēki setto wa ikura desu ka.", "Paket kuenya berapa?"], ["お会計は別々でお願いします。", "O-kaikei wa betsubetsu de onegai shimasu.", "Tolong bayarnya dipisah."]] },
-      { x: 28, y: 70.5, aksi: "info", label: "Meja jendela", kata: [["ここに座ってもいいですか。", "Koko ni suwatte mo ii desu ka.", "Boleh duduk di sini?"], ["ワイファイはありますか。", "Waifai wa arimasu ka.", "Ada Wi-Fi?"]] },
+      { x: 50.0, y: 82.3, aksi: "keluar", label: "Keluar" },
+      { x: 69.1, y: 48.9, nx: 68.3, ny: 39.0, npc: "barista", aksi: "fitur", dalam: 1, label: "Cerita & Berita", route: "cerita" },
+      { x: 26.6, y: 42.4, aksi: "info", label: "Rak buku 本棚", kata: [["この本を借りてもいいですか。", "Kono hon o karite mo ii desu ka.", "Boleh saya pinjam buku ini?"], ["まだ半分しか読んでいません。", "Mada hanbun shika yonde imasen.", "Saya baru membaca setengahnya."]] },
+      { x: 48.0, y: 46.1, aksi: "info", label: "Meja tamu", kata: [["ホットコーヒーをお願いします。", "Hotto kōhī o onegai shimasu.", "Minta kopi panas."], ["ケーキセットはいくらですか。", "Kēki setto wa ikura desu ka.", "Paket kuenya berapa?"], ["お会計は別々でお願いします。", "O-kaikei wa betsubetsu de onegai shimasu.", "Tolong bayarnya dipisah."]] },
+      { x: 28.0, y: 67.4, aksi: "info", label: "Meja jendela", kata: [["ここに座ってもいいですか。", "Koko ni suwatte mo ii desu ka.", "Boleh duduk di sini?"], ["ワイファイはありますか。", "Waifai wa arimasu ka.", "Ada Wi-Fi?"]] },
     ],
   },
   ueno: {
@@ -235,15 +240,15 @@ export const SCENES = {
       { x: 18, y: 92.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("ueno") },
       { x: 38, y: 50, aksi: "info", label: "Balai Benten 弁天堂", kata: [["お寺でお参りをします。", "O-tera de omairi o shimasu.", "Saya berdoa di kuil."], ["弁天様は音楽と知恵の神様です。", "Benten-sama wa ongaku to chie no kamisama desu.", "Benten adalah dewi musik dan kebijaksanaan."]] },
       { x: 66, y: 71, aksi: "info", label: "Sewa perahu 貸ボート", kata: [["ボートに乗りましょう。", "Bōto ni norimashō.", "Ayo naik perahu."], ["一時間いくらですか。", "Ichijikan ikura desu ka.", "Satu jam berapa?"]] },
-      { x: 16, y: 80, aksi: "info", label: "Teratai 蓮", kata: [["夏に蓮の花が咲きます。", "Natsu ni hasu no hana ga sakimasu.", "Bunga teratai mekar di musim panas."], ["不忍池はとても広いです。", "Shinobazu no ike wa totemo hiroi desu.", "Kolam Shinobazu sangat luas."]] },
+      { x: 27, y: 70, aksi: "info", label: "Teratai 蓮", kata: [["夏に蓮の花が咲きます。", "Natsu ni hasu no hana ga sakimasu.", "Bunga teratai mekar di musim panas."], ["不忍池はとても広いです。", "Shinobazu no ike wa totemo hiroi desu.", "Kolam Shinobazu sangat luas."]] },
       { x: 89, y: 56, aksi: "info", label: "Patung samurai 銅像", kata: [["銅像の前で待ち合わせしましょう。", "Dōzō no mae de machiawase shimashō.", "Mari janjian di depan patung."], ["写真を撮ってもらえますか。", "Shashin o totte moraemasu ka.", "Bisa tolong fotokan?"]] },
-      { x: 72, y: 85, aksi: "info", label: "Warung dango", kata: [["お団子を二本ください。", "O-dango o nihon kudasai.", "Minta dua tusuk dango."], ["桜を見ながら食べます。", "Sakura o minagara tabemasu.", "Makan sambil melihat sakura."]] },
+      { x: 78, y: 91, aksi: "info", label: "Warung dango", kata: [["お団子を二本ください。", "O-dango o nihon kudasai.", "Minta dua tusuk dango."], ["桜を見ながら食べます。", "Sakura o minagara tabemasu.", "Makan sambil melihat sakura."]] },
       { x: 80, y: 40, aksi: "route", route: "peta", label: "Wisata Jepang" },
     ],
   },
   /* Tokyo ramai: Shibuya & Shinjuku (model: tools/dunia-kyoto/shibuya.py), dicapai dengan bus dari Sendagi, saling terhubung dengan kereta */
   shibuya: {
-    bg: "sendagi/shibuya", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shibuya", spawn: [26, 97.4], spawnDari: { shinjuku: [86.4, 91] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/shibuya", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shibuya", spawn: [31.5, 96], spawnDari: { shinjuku: [86.4, 91] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 86.4, y: 88.6, aksi: "kelas", label: "Stasiun Shibuya", tanya: "Mau naik kereta ke mana?", menu: [{ label: "🌃 Shinjuku", ke: "shinjuku" }] },
       { x: 23, y: 97.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shibuya") },
@@ -252,7 +257,7 @@ export const SCENES = {
       { x: 17, y: 59.5, aksi: "route", route: "shop", label: "Shirose 100 · Belanja" },
       { x: 47.6, y: 48, aksi: "route", route: "cerita", label: "Kafe & Buku · Cerita" },
       { x: 76.6, y: 23.6, aksi: "route", route: "choukai", label: "Toko Musik · Choukai" },
-      { x: 44, y: 26, aksi: "route", route: "game", label: "Game Center" },
+      { x: 39.2, y: 25, aksi: "route", route: "game", label: "Game Center" },
       { x: 28.2, y: 29.6, aksi: "info", label: "Gang ramen ラーメン横丁", kata: [["ラーメンを一つお願いします。", "Rāmen o hitotsu onegai shimasu.", "Minta satu ramen."], ["豚肉が入っていないラーメンはありますか。", "Butaniku ga haitte inai rāmen wa arimasu ka.", "Ada ramen yang tidak pakai daging babi?"], ["替え玉をください。", "Kaedama o kudasai.", "Minta tambah mi."]] },
       { x: 76.4, y: 55.4, aksi: "info", label: "Department store 百貨店", kata: [["これを試着してもいいですか。", "Kore o shichaku shite mo ii desu ka.", "Boleh saya coba ini?"], ["もう少し大きいサイズはありますか。", "Mō sukoshi ōkii saizu wa arimasu ka.", "Ada ukuran yang sedikit lebih besar?"], ["カードで払えますか。", "Kādo de haraemasu ka.", "Bisa bayar pakai kartu?"]] },
       { x: 71.6, y: 82.4, aksi: "info", label: "Pos polisi 交番", kata: [["財布を落としました。", "Saifu o otoshimashita.", "Dompet saya jatuh (hilang)."], ["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["まっすぐ行って、右に曲がってください。", "Massugu itte, migi ni magatte kudasai.", "Jalan lurus, lalu belok kanan."]] },
@@ -289,7 +294,7 @@ export const SCENES = {
   haneda: {   // tujuan kapal Penerbangan di pelabuhan, juga bisa didatangi naik bus
     bg: "sendagi/haneda", varian: "jam", ratio: "1344/756", luas: 2100, jumlah: 9, nama: "Bandara Haneda", spawn: [50, 76], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 18, y: 80, aksi: "kelas", label: "Halte bus", tanya: "Mau pergi ke mana?", menu: [...bus("haneda"), { label: "⛵ Dunia King SSW (pelabuhan)", ke: "pelabuhan" }] },
+      { x: 18, y: 80, aksi: "kelas", label: "Halte bus", tanya: "Mau pergi ke mana?", menu: bus("haneda") },
       { x: 50, y: 67.5, aksi: "pilih", ssw: K("penerbangan").ssw, polos: 1, label: "Masuk lobi Penerbangan" },
       { x: 26.9, y: 67.5, aksi: "info", polos: 1, label: "Kedatangan 到着", kata: [["荷物はどこで受け取りますか。", "Nimotsu wa doko de uketorimasu ka.", "Bagasi diambil di mana?"], ["到着ロビーで待っています。", "Tōchaku robī de matte imasu.", "Saya menunggu di lobi kedatangan."], ["入国カードを書いてください。", "Nyūkoku kādo o kaite kudasai.", "Silakan isi kartu masuk negara."]] },
       { x: 73.1, y: 67.5, aksi: "info", polos: 1, label: "Keberangkatan 出発", kata: [["パスポートを見せてください。", "Pasupōto o misete kudasai.", "Tolong perlihatkan paspornya."], ["搭乗口は何番ですか。", "Tōjōguchi wa nan-ban desu ka.", "Gerbang naiknya nomor berapa?"], ["窓側の席をお願いします。", "Madogawa no seki o onegai shimasu.", "Minta kursi dekat jendela."]] },
@@ -305,7 +310,7 @@ export const SCENES = {
   kedai: dalam("kedai", "Kedai Permainan", "juru-masak", { label: "Ruang Game", route: "game" }),
   kuil: dalam("kuil", "Kuil Hafalan", "pendeta", [{ label: "Hafalan", route: "hafalan" }, { label: "Misi harian", route: "misi" }, { label: "Kalender", route: "kalender" }]),
   sekolah: {   // kampus di Hakusan
-    bg: "sendagi/sekolah", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, nama: "Sekolah Shirose · Hakusan", spawn: [50, 64], spawnDari: { kerajaan: [31, 94], ueno: [31, 94], tokyotower: [31, 94], haneda: [31, 94], shibuya: [31, 94], shinjuku: [31, 94] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/sekolah", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, nama: "Sekolah Shirose · Hakusan", spawn: [50, 64], spawnDari: { kerajaan: [31, 94], ueno: [31, 94], tokyotower: [31, 94], haneda: [31, 94], shibuya: [31, 94], shinjuku: [31, 94], pelabuhan: [31, 94] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 25, y: 93.8, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("sekolah") },
       { x: 50, y: 54, aksi: "masuk", ke: "aula", label: "Sekolah Shirose", polos: 1 },   // papan "SHIROSE NIHONGO" sudah ada di gambar
@@ -324,22 +329,22 @@ export const SCENES = {
       { x: 93, y: 28, aksi: "info", label: "Gubuk kuil お堂", kata: [["お堂でお参りをします。", "O-dō de omairi o shimasu.", "Saya berdoa di gubuk kuil."], ["お賽銭を入れてください。", "O-saisen o irete kudasai.", "Silakan masukkan uang persembahan."]] },
       { x: 9.5, y: 52, aksi: "info", label: "Tanjakan 坂道", kata: [["坂を上ってください。", "Saka o nobotte kudasai.", "Silakan naik tanjakannya."], ["この坂は急ですね。", "Kono saka wa kyū desu ne.", "Tanjakan ini curam, ya."]] },
       { x: 53, y: 22, aksi: "info", label: "Taman bermain 遊び場", kata: [["子供たちがブランコで遊んでいます。", "Kodomo-tachi ga buranko de asonde imasu.", "Anak-anak sedang bermain ayunan."], ["一緒に遊びましょう。", "Issho ni asobimashō.", "Ayo main bersama."]] },
-      { x: 24, y: 86, aksi: "info", label: "Tepi kolam 池", kata: [["池に鯉がいます。", "Ike ni koi ga imasu.", "Ada ikan koi di kolam."], ["藤の花がきれいですね。", "Fuji no hana ga kirei desu ne.", "Bunga wisterianya indah, ya."]] },
+      { x: 29, y: 86, aksi: "info", label: "Tepi kolam 池", kata: [["池に鯉がいます。", "Ike ni koi ga imasu.", "Ada ikan koi di kolam."], ["藤の花がきれいですね。", "Fuji no hana ga kirei desu ne.", "Bunga wisterianya indah, ya."]] },
     ],
   },
   aula: {
-    bg: "dalam-aula", ratio: "1344/756", luas: 1500, nama: "Aula Sekolah", spawn: [50, 92], induk: "sekolah", warga: WARGA.kerajaan,
-    titik: [{ x: 50, y: 97, aksi: "keluar", label: "Ke halaman sekolah" }, { x: 69, y: 64, aksi: "kelas", label: "Loket · Daftar JLPT", tanya: "Mau daftar dan bayar level yang mana?", menu: ["N5", "N4", "N3", "N2", "N1"].map(n => ({ label: "💳 JLPT " + n, bayar: n })) }, ...PINTU_AULA],
+    bg: "sendagi/aula", varian: "jam", ratio: "1344/756", jumlah: 4, nama: "Aula Sekolah", spawn: [50.0, 77.3], induk: "sekolah", warga: WARGA.kerajaan,
+    titik: [{ x: 50.0, y: 82.3, aksi: "keluar", label: "Ke halaman sekolah" }, { x: 77.0, y: 62.5, aksi: "kelas", label: "Loket · Daftar JLPT", tanya: "Mau daftar dan bayar level yang mana?", menu: ["N5", "N4", "N3", "N2", "N1"].map(n => ({ label: "💳 JLPT " + n, bayar: n })) }, ...PINTU_AULA],
   },
-  "kelas-n5": kelas("n5", "Ruang N5", [50, 86], 54, 55, 50, 97, JL("n5")),
-  "kelas-n4": kelas("n4", "Ruang N4", [36, 92], 58, 47, 30, 97, JL("n4")),
-  "kelas-n3": kelas("n3", "Ruang N3", [26, 84], 50, 46, 21, 90, JL("n3")),
-  "kelas-n2": kelas("n2", "Ruang N2", [24, 94], 62, 50, 10, 98, JL("n2")),
-  "kelas-n1": kelas("n1", "Ruang N1", [50, 92], 50, 50, 50, 97, JL("n1")),
-  "kelas-jft": kelas("jft", "Ruang JFT", [12, 92], 62, 48, 6, 97, [{ label: "📘 Belajar JFT", route: "jft-belajar", level: "ir0" }, { label: "📝 Ujian JFT", route: "jft-ujian", level: "ir0" }, { label: "📒 Rangkuman JFT", route: "jft-rangkuman", level: "ir0" }]),
-  "kelas-kaiwa": kelas("kaiwa", "Ruang Kaiwa", [50, 92], 50, 47, 50, 97, [{ label: "🗣️ Latihan Kaiwa", route: "kaiwa" }]),
-  "kelas-mensetsu": kelas("mensetsu", "Ruang Mensetsu", [50, 92], 51, 67, 50, 97, [{ label: "🤝 Latihan Mensetsu (wawancara)", route: "mensetsu" }]),
-  "kelas-kana": kelas("kana", "Ruang Hiragana・Katakana", [50, 92], 68, 53, 50, 97, [{ label: "あ Pusat Kana", route: "kana" }, { label: "📋 Tabel", route: "kana-tabel" }, { label: "✍️ Tulis", route: "kana-tulis" }, { label: "🧠 Hafalan", route: "kana-hafalan" }, { label: "📝 Tes", route: "kana-tes" }]),
+  "kelas-n5": kelas("n5", "Ruang N5", JL("n5")),
+  "kelas-n4": kelas("n4", "Ruang N4", JL("n4")),
+  "kelas-n3": kelas("n3", "Ruang N3", JL("n3")),
+  "kelas-n2": kelas("n2", "Ruang N2", JL("n2")),
+  "kelas-n1": kelas("n1", "Ruang N1", JL("n1")),
+  "kelas-jft": kelas("jft", "Ruang JFT", [{ label: "📘 Belajar JFT", route: "jft-belajar", level: "ir0" }, { label: "📝 Ujian JFT", route: "jft-ujian", level: "ir0" }, { label: "📒 Rangkuman JFT", route: "jft-rangkuman", level: "ir0" }]),
+  "kelas-kaiwa": kelas("kaiwa", "Ruang Kaiwa", [{ label: "🗣️ Latihan Kaiwa", route: "kaiwa" }]),
+  "kelas-mensetsu": kelas("mensetsu", "Ruang Mensetsu", [{ label: "🤝 Latihan Mensetsu (wawancara)", route: "mensetsu" }], 50.0, 51.3),
+  "kelas-kana": kelas("kana", "Ruang Hiragana・Katakana", [{ label: "あ Pusat Kana", route: "kana" }, { label: "📋 Tabel", route: "kana-tabel" }, { label: "✍️ Tulis", route: "kana-tulis" }, { label: "🧠 Hafalan", route: "kana-hafalan" }, { label: "📝 Tes", route: "kana-tes" }]),
   arena: {
     bg: "sendagi/arena", ratio: "1344/756", luas: 1500, dekat: 1, nama: "Arena Bos", spawn: [50, 88], induk: "kamar",
     titik: [
@@ -348,6 +353,7 @@ export const SCENES = {
     ],
   },
 };
+lengkapi(KATA, SCENES);
 // pintu bangunan tempat keluar muncul: (scene tujuan → posisi pintunya di scene induk)
 const PINTU = {};
 Object.values(SCENES).forEach(sc => (sc.titik || []).forEach(t => { if (t.ke && !PINTU[t.ke]) PINTU[t.ke] = [t.x, t.y]; }));
@@ -356,10 +362,11 @@ const R = 5.5, KEC = 28;   // R: jarak (persen) untuk memicu tombol aksi; KEC: k
 let W = null;              // keadaan dunia yang sedang jalan
 
 const root = () => document.getElementById("dn-root");
+for (const sc of Object.values(SCENES)) for (const t of sc.titik) if (t.kata) t.kata = [...t.kata, ...(KATA_TAMBAH[t.label] || [])];
 const stop = () => { simpanPos(); if (W) { clearInterval(W.gerakT); cancelAnimationFrame(W.raf); document.removeEventListener("keydown", W.kd); document.removeEventListener("keyup", W.ku); window.removeEventListener("resize", W.rs); W = null; } document.body.classList.remove("dn-aktif"); Musik.berhenti(); };
 const simpanPos = () => { if (W && W.pos) window.__duniaPos = { s: W.scene, x: W.pos.x, y: W.pos.y }; };
 
-/* di dunia SSW (TV) pemain menjadi KING SSW: wajah tetap milik pemain, tapi rambut jabrik, mahkota, dan jubah */
+/* di dunia SSW (pelabuhan & pulau) pemain menjadi KING SSW: wajah tetap milik pemain, tapi rambut jabrik, mahkota, dan jubah */
 const KING = { rambut: "spiky", aksesori: "mahkota", pakaian: "o2_jubah_api", item_tangan: "hh_katana" };
 const jadiKing = () => !!W && /^(pelabuhan|pulau)/.test(W.scene);
 const karSaya = () => { const k = S().siswa?.karakter || {}; return jadiKing() ? { ...k, equipped: { ...(k.equipped || {}), ...KING } } : k; };
@@ -372,19 +379,21 @@ export async function renderDunia() {
 /* Penanda di peta: kapal = koin bidang; sisanya = papan nama Jepang berfurigana di atas bendanya + kotak kuning di lantai tempat berdiri. */
 function penanda(t) {
   const pos = `left:${t.x}%;top:${t.y}%`, kotak = `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
-  if (t.ikon) return `<span class="dn-koin" data-s="${esc(t.slug)}" style="${pos}"><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></span>`;
-  if (t.bos) return `<img class="dn-npc dn-bos" src="${IMG("bos3d-" + t.bos)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y - 5}%;z-index:${Math.round(t.y * 10 - 50)}">${kotak}<span class="dn-lb dn-lb-npc" style="${pos}"><b lang="ja">${esc(t.jp)}</b><i>${esc(t.label)}</i></span>`;
-  if (t.aksi === "keluar") return `${kotak}<span class="dn-lb dn-lb-pintu" style="${pos}">${papanNama(t.label)}</span>`;
+  const kt = (KATA[W.scene] || []).findIndex(b => b.ke === t.label), buka = kt < 0 ? "" : ` onclick="event.stopPropagation();DN.ketuk(${kt})"`;   // papan nama diketuk = kartu kosakata
+  const papan = (kelas, isi) => `${kotak}<button type="button" class="dn-lb dn-lb-kt${kelas}" style="${pos}"${buka}>${isi}</button>`;
+  if (t.ikon) return `<button type="button" class="dn-koin" data-s="${esc(t.slug)}" style="left:${t.x}%;top:${t.ky}%"${buka}><b>${t.ikon}<img src="${IMG("koin-" + t.slug)}" alt="" onerror="this.remove()"></b><small>${esc(t.nama)}</small></button>`;
+  if (t.bos) return `<img class="dn-npc dn-bos" src="${IMG("bos3d-" + t.bos)}" alt="" draggable="false" style="left:${t.x}%;top:${t.y - 5}%;z-index:${Math.round(t.y * 10 - 50)}">${papan(" dn-lb-npc", `<b lang="ja">${esc(t.jp)}</b><i>${esc(t.label)}</i>`)}`;
+  if (t.aksi === "keluar") return papan(" dn-lb-pintu", papanNama(t.label));
   if (t.aksi === "npc" || t.polos) return "";
-  const kt = (KATA[W.scene] || []).findIndex(b => b.ke === t.label);   // papan nama yang punya kartu kosakata bisa diketuk
-  if (kt >= 0) return `${kotak}<button type="button" class="dn-lb dn-lb-kt" style="${pos}" onclick="event.stopPropagation();DN.kata(${kt})">${papanNama(t.label)}</button>`;
-  return `${kotak}<span class="dn-lb${t.npc ? " dn-lb-npc" : ""}" style="${pos}">${papanNama(t.label)}</span>`;
+  return papan(t.npc ? " dn-lb-npc" : "", papanNama(t.label));
 }
 
+const suaraSaya = () => (karSaya().body === "female" ? "w" : "c");
 const GAYA_JALAN = () => { try { return gayaJalan(senjataFx(karSaya().equipped?.item_tangan)); } catch (e) { return "k-kosong"; } };
 function masukScene(id, dariId) {
   const sc = SCENES[id]; if (!sc) return;
   const el = root(); if (!el) return;
+  const kata = Suara.pindah(id, dariId, suaraSaya()); if (kata) Suara.ucap(kata[0], kata[1]);
   let spawn = sc.spawn;
   if (dariId && sc.spawnDari && sc.spawnDari[dariId]) spawn = sc.spawnDari[dariId];   // lewat tepi peta
   else if (dariId && PINTU[dariId] && SCENES[dariId]?.induk === id) spawn = [PINTU[dariId][0], PINTU[dariId][1] + 4];   // keluar dari pintu bangunan
@@ -399,8 +408,8 @@ function masukScene(id, dariId) {
   W.warga = [...(sc.warga || [])].sort(() => Math.random() - .5).slice(0, Math.min(sc.jumlah || 19, Grafik.WARGA_MAKS[Grafik.tingkat()])).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 }));
   const bg = gambarPeta(sc), cuaca = sc.varian === "musim" ? suasana().split("-")[0] : "";
   el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${sc.dekat ? " data-dekat=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="--peta:url('${bg}');background-image:var(--peta)">
-      ${occ(id)}
-      ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.x}%;top:${t.ny ?? t.y}%;z-index:${Math.round((t.ny ?? t.y) * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.x, t.ny ?? t.y, "dn-s" + n)).join("")}
+      ${id === "kerajaan" ? papanToko() : ""}${occ(id)}
+      ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.nx ?? t.x}%;top:${t.ny ?? t.y}%;z-index:${Math.round((t.ny ?? t.y) * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.nx ?? t.x, t.ny ?? t.y, "dn-s" + n)).join("")}
       ${W.warga.map((w, i) => npcEl(w.n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="dn-w${i}"`) + nm(w.n, w.x, w.y, "dn-w" + i)).join("")}
       ${sc.titik.map(penanda).join("")}
       ${(KATA[id] || []).filter(b => !b.ke).map(b => b.k[0]).map(([l, t, w, h]) => `<i class="dn-kt-t" style="left:${l + w / 2}%;top:${t + h / 2}%" aria-hidden="true"></i>`).join("")}
@@ -413,8 +422,9 @@ function masukScene(id, dariId) {
     <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></div>
     <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${bg}')">${(sc.titik || []).filter(t => t.aksi !== "keluar").map(t => `<u style="left:${t.x}%;top:${t.y}%"><em>${esc(t.label || "")}</em></u>`).join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b></div><small>Peta · ketuk untuk menandai</small></div>
     <button class="dn-pf" onclick="DN.profil()" aria-label="Buka profil"><span class="dn-pf-m"><span>${avatar()}</span><canvas id="dn-pf-k" width="96" height="96" hidden></canvas></span><span><b>${esc(namaSaya())}</b><small>${esc(levelSaya())}${S().gami?.level_karakter ? " · Lv " + esc(S().gami.level_karakter) : ""}</small></span></button>
+    ${KATA[id]?.length ? `<button class="btn dn-belajar" onclick="DN.belajar()" aria-label="Belajar kosakata tempat ini">📖 Kata</button>` : ""}
     <div class="dn-act" id="dn-act"></div>
-    <p class="dn-hint${KATA[id] ? " dn-hint-kt" : ""}">${KATA[id] ? "Ketuk benda: lihat kosakatanya · ketuk lantai: jalan" : "Ketuk peta untuk berjalan · atau tombol panah / WASD."}</p>`;
+    <p class="dn-hint${KATA[id] ? " dn-hint-kt" : ""}">${KATA[id] ? "Dekati bendanya, lalu ketuk: kosakata" : "Ketuk peta untuk berjalan · atau tombol panah / WASD."}</p>`;
   terapGrafik(); Grafik.ulangPantau(); W.masuk = performance.now();
   W.ro?.disconnect(); W.ro?.observe(document.getElementById("dn-view"));
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
@@ -433,7 +443,7 @@ function masukScene(id, dariId) {
   }).catch(() => {});
   document.querySelectorAll("#dn-stage svg").forEach(s => { try { s.__frozen = 1; s.setCurrentTime(0.04); s.pauseAnimations(); } catch (e) {} });   // __frozen: js/perf.js tidak menggerakkan ulang SVG ini (dulu setCurrentTime + getBoundingClientRect ~8x/detik per warga)   // animasi SMIL aksesori NPC dihentikan: tiap frame mengubah atribut SVG dan membuat jalan tersendat
   const jalanKe = (x, y) => {
-    const pintu = sc.titik.find(t => jarak(sc, t.x - x, t.y - y) < 2.6);   // ketuk dekat pintu = jalan ke pintunya
+    const pintu = sc.titik.find(t => jarak(sc, t.x - x, t.y - y) < 2.6 || (t.ky && jarak(sc, t.x - x, t.ky - y) < 3));   // ketuk dekat pintu atau kapalnya = jalan ke sana
     const tuju = pintu ? { x: pintu.x, y: pintu.y } : { x: Math.max(2, Math.min(98, x)), y: Math.max(4, Math.min(98, y)) };
     W.jalur = carijalan(W.scene, W.pos, tuju);   // jalan memutar menghindari rintangan
     W.tujuan = null; W.tiba = !W.jalur.length;
@@ -447,9 +457,17 @@ function masukScene(id, dariId) {
     const b = st.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 100, y = (e.clientY - b.top) / b.height * 100;
     const kotak = sc.titik.some(t => Math.abs(t.x - x) < 1.8 && Math.abs(t.y - y) < 2.1);   // tepat di kotak kuning lantai = jalan, bukan kosakata
     const kena = (W.zoom || (!W.dialog && !kotak)) && kataDi(id, x, y, 3000 / b.width, 3000 / b.height);   // bidang sentuh minimal 30px
-    if (kena) DN.kata(...kena);
+    if (performance.now() - (W.geser || 0) < 400) return;   // ujung dari gerakan geser, bukan ketukan
+    if (kena) DN.ketuk(...kena);
     else if (W.zoom) DN.tutupDlg();
     else jalanKe(x, y);
+  };
+  let awal = null;   // kartu terbuka: geser kiri/kanan (di kartu atau di gambarnya) = benda berikutnya/sebelumnya
+  el.onpointerdown = (e) => { awal = W?.zoom ? [e.clientX, e.clientY] : null; };
+  el.onpointerup = (e) => {
+    if (!awal || !W?.zoom) return;
+    const dx = e.clientX - awal[0], dy = e.clientY - awal[1]; awal = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { W.geser = performance.now(); DN.kata(W.kataN + (dx < 0 ? 1 : -1)); }
   };
   const mini = document.getElementById("dn-mini"), mp = document.getElementById("dn-mini-peta");
   mp.onclick = (e) => {   // peta kecil: ketuk sekali untuk membesar, ketuk lagi di titik tujuan = tandai bendera & jalan ke sana
@@ -491,7 +509,7 @@ function ukur() {
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage"); if (!v || !st || !W) return;
   const sc = SCENES[W.scene], [rw, rh] = sc.ratio.split("/").map(Number), r = rw / rh;
   const hp = v.clientWidth < 700;   // HP: setinggi layar (sejauh mungkin tanpa bar kosong) + kamera mengikuti karakter; laptop/layar lebar: SELURUH peta muat dalam satu layar
-  const utuh = !sc.luas || /^(pulau|pelabuhan|arena|aula)/.test(W.scene);
+  const utuh = !sc.luas || /^(pulau|pelabuhan|arena)/.test(W.scene);
   const penuh = Math.max(v.clientWidth, v.clientHeight * r);   // "cover": peta memenuhi seluruh layar tanpa bar kosong
   const w = penuh * (hp ? 1 : utuh ? (/^sendagi/.test(sc.bg) && !sc.luas ? 1.16 : 1) : 1.22);   // selalu memenuhi layar; kamera ikut karakter
   if (hp) st.dataset.hp = 1; else delete st.dataset.hp;
@@ -546,6 +564,8 @@ function wargaDekat() {
   W.warga.forEach(w => { const d = Math.hypot(w.x - W.pos.x, (w.y - W.pos.y) * 1.3); if (d < bd) { bd = d; b = w; } });
   return b;
 }
+/* jarak pemain ke tepi kotak benda, dalam persen lebar peta (gambar 16:9) */
+const jarakKotak = ([l, t, w, h], p) => Math.hypot(Math.max(l - p.x, 0, p.x - l - w), Math.max(t - p.y, 0, p.y - t - h) * .5625);
 function dekat() {
   const sc = SCENES[W.scene];
   return sc.titik.find(t => Math.hypot(t.x - W.pos.x, (t.y - W.pos.y) * 1.3) < R) || null;
@@ -569,7 +589,7 @@ function jalankan(t) {
   else if (t.aksi === "route" || t.aksi === "fitur") {
     const jft = String(S().level || "").startsWith("ir");   // level JFT punya menu belajar sendiri
     const rute = jft ? ({ materi: "jft-belajar", hafalan: "jft-belajar", ujian: "jft-ujian", choukai: "jft-ujian", rangkuman: "jft-rangkuman", sylabus: "jft-belajar" }[t.route] || t.route) : t.route;
-    if (t.lawan) window.__duelLawan = t.lawan;
+    if (t.lawan) { window.__duelLawan = t.lawan; Suara.ucap("kakugo"); }
     window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = rute.split("/")[0];   // halaman tujuan tahu harus kembali ke sini (dan ke scene mana)
     stop(); window.route && window.route(rute);
   }
@@ -633,27 +653,31 @@ const GERAK = [["push", "🙇 Push up"], ["squat", "🦵 Squat"], ["lompat", "�
 const HITUNG = [["いち", "ichi"], ["に", "ni"], ["さん", "san"], ["し", "shi"], ["ご", "go"], ["ろく", "roku"], ["しち", "shichi"], ["はち", "hachi"], ["きゅう", "kyū"], ["じゅう", "jū"]];
 const berhentiGerak = () => { clearInterval(W?.gerakT); document.getElementById("dn-me")?.classList.remove(...GERAK.map(([k]) => "or-" + k)); };
 
+const tombolSuara = (klip) => `<button class="dn-spk" onclick="DN.putar('${klip}')" aria-label="Dengarkan lagi">🔊</button>`;
 const DN = window.DN = {
+  putar(klip) { if (!Suara.aktif()) Suara.setAktif(true); Suara.putar(klip); },   // menekan 🔊 = memang mau mendengar
+  ucap(id, npc) { Suara.ucap(id, npc ? Suara.suaraNpc(npc) : suaraSaya()); },
+  suara() { Suara.setAktif(!Suara.aktif()); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   bicara(id) {
     const n = NPC[id], el = root(); if (!n || !el) return;
     W.dialog = id; document.getElementById("dn-dlg")?.remove();
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><div class="dn-dlg-k"><div class="dn-dlg-av">${n.img ? `<img src="${IMG("npc3d-" + n.img)}" alt="">` : svgNpc(id)}</div>
       <div id="dn-dlg-isi"></div></div></div>`);
-    W.obn = 0; W.shiri = null; DN.menu0(id);
+    W.obn = 0; W.shiri = null; DN.menu0(id); Suara.ucap(Suara.salam(), Suara.suaraNpc(id));
     if (!n.img) import("./sprite-3d.js?v=20261228a").then(m => m.potretDepan(lawanNpc(id).kar, .5, 0, id)).then(c => document.querySelector("#dn-dlg .dn-dlg-av")?.replaceChildren(c)).catch(() => {});   // gagal: gambar 2D tetap tampil
   },
   /* menu utama NPC: cerita + pilihan duel / shiritori / ngobrol */
   menu0(id) {
     const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; W.shiri = null;
     b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small><p>${esc(n.cerita)}</p>
-      <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Duel</button> <button class="btn" onclick="DN.shiri('${id}')">🔤 Shiritori</button> <button class="btn" onclick="DN.ngobrol('${id}')">💬 Ngobrol</button> <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button>`;
+      <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Duel</button> <button class="btn" onclick="DN.shiri('${id}')">🔤 Shiritori</button> <button class="btn" onclick="DN.ngobrol('${id}')">💬 Ngobrol</button> <button class="btn ghost" onclick="DN.ucap('mata','${id}');DN.tutupDlg()">Tutup</button>`;
   },
   ngobrol(id) {
-    const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; const [jp, indo] = obrol(id, W.obn++);
-    b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.lv.toUpperCase())}</small><p class="dn-jp">「${esc(jp)}」</p><p>${esc(indo)}</p>
+    const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; const [jp, indo] = obrol(id, W.obn++), klip = Suara.kunci(jp) + "-" + Suara.suaraNpc(id); Suara.putar(klip);
+    b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.lv.toUpperCase())}</small><p class="dn-jp">「${esc(jp)}」 ${tombolSuara(klip)}</p><p>${esc(indo)}</p>
       <button class="btn" onclick="DN.ngobrol('${id}')">💬 Lanjut ngobrol</button> <button class="btn ghost" onclick="DN.menu0('${id}')">Kembali</button>`;
   },
-  shiri(id) { W.shiri = { id, S: mulaiShiri(NPC[id].lv), pesan: "" }; DN.shiriTampil(); },
+  shiri(id) { Suara.ucap("shiritori", Suara.suaraNpc(id)); W.shiri = { id, S: mulaiShiri(NPC[id].lv), pesan: "" }; DN.shiriTampil(); },
   shiriTampil() {
     const b = document.getElementById("dn-dlg-isi"), Z = W.shiri; if (!b || !Z) return; const { S, id } = Z, n = NPC[id];
     const baris = S.log.map(l => `<div class="dn-sr ${l.dari}"><b>${l.dari === "npc" ? esc(n.nama) : "Kamu"}</b> ${esc(l.k)} <small>${esc(arti(l.k))}</small></div>`).join("");
@@ -690,9 +714,9 @@ const DN = window.DN = {
   info(t, i = 0) {
     const el = root(); if (!el) return;
     W.dialog = "info"; W.infoT = t; W.infoI = i % t.kata.length; document.getElementById("dn-dlg")?.remove();
-    const [jp, baca, arti] = t.kata[W.infoI];
-    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${esc(t.label)}</b><p class="dn-jp">「${esc(jp)}」</p><p><i>${esc(baca)}</i><br>${esc(arti)}</p>${t.catatan ? `<p><small>${esc(t.catatan)}</small></p>` : ""}
-      ${t.kata.length > 1 ? `<button class="btn" onclick="DN.infoLagi()">Kalimat lain</button> ` : ""}<button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
+    const [jp, baca, arti] = t.kata[W.infoI], klip = Suara.kunci(jp); Suara.putar(klip);
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${esc(t.label)}</b><p class="dn-jp">「${esc(jp)}」 ${tombolSuara(klip)}</p><p><i>${esc(baca)}</i><br>${esc(arti)}</p>${t.catatan ? `<p><small>${esc(t.catatan)}</small></p>` : ""}
+      ${t.kata.length > 1 ? `<button class="btn" onclick="DN.infoLagi()">Kalimat lain (${W.infoI + 1}/${t.kata.length})</button> ` : ""}<button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
     const st = document.getElementById("dn-stage");
     if (t.asap && !st.querySelector(".dn-asap")) st.insertAdjacentHTML("beforeend", `<span class="dn-asap" style="left:${W.pos.x}%;top:${W.pos.y}%;z-index:${Math.round(W.pos.y * 10) + 2}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`);
   },
@@ -711,10 +735,24 @@ const DN = window.DN = {
     let n = 0;
     const hitung = () => {
       if (!p.isConnected) return berhentiGerak();
-      if (n === HITUNG.length) { berhentiGerak(); p.innerHTML = "<b>よくできました！</b> Yoku dekimashita! Sepuluh kali, mantap."; return; }
-      const [kj, baca] = HITUNG[n++]; p.innerHTML = `<b>${n}</b> · ${kj} (${baca})`;
+      if (n === HITUNG.length) { berhentiGerak(); Suara.ucap("yoku"); p.innerHTML = "<b>よくできました！</b> Yoku dekimashita! Sepuluh kali, mantap."; return; }
+      const [kj, baca] = HITUNG[n++]; Suara.ucap(n); p.innerHTML = `<b>${n}</b> · ${kj} (${baca})`;
     };
     hitung(); W.gerakT = setInterval(hitung, 1200);
+  },
+  /* benda atau papan namanya diketuk: masih jauh = jalan ke sana dulu; sudah dekat, atau memang tidak bisa didatangi = kartunya terbuka */
+  ketuk(i, j = 0) {
+    const b = KATA[W?.scene]?.[i]; if (!b) return;
+    const [l, t, w, h] = b.k[j] || b.k[0], ti = b.ke && SCENES[W.scene].titik.find(z => z.label === b.ke);
+    const dekatnya = (p) => jarakKotak(b.k[j] || b.k[0], p) < 6 || (ti && Math.hypot(ti.x - p.x, (ti.y - p.y) * 1.3) < R);
+    if (W.zoom || dekatnya(W.pos)) { DN.kata(i, j); return; }
+    const tuju = ti ? { x: ti.x, y: ti.y } : { x: l + w / 2, y: Math.min(98, t + h + 1) }, ujung = carijalan(W.scene, W.pos, tuju).at(-1);
+    if (ujung && dekatnya(ujung)) W.jalanKe(ujung.x, ujung.y); else DN.kata(i, j);
+  },
+  /* tombol 📖: langsung belajar tanpa berjalan, mulai dari benda terdekat lalu digeser */
+  belajar() {
+    const a = KATA[W?.scene]; if (!a?.length) return;
+    const d = a.map(b => jarakKotak(b.k[0], W.pos)); DN.kata(d.indexOf(Math.min(...d)));
   },
   /* kartu kosakata: kamera mendekat ke benda ke-i (kotak ke-j) di tempat ini */
   kata(i, j = 0) {
@@ -729,10 +767,10 @@ const DN = window.DN = {
       <div class="dn-kt-k"><h3 lang="ja">${furi(b.jp)}</h3><button class="dn-kt-s" onclick="DN.kataSuara()" aria-label="Dengarkan kata">🔊</button></div>
       <p class="dn-kt-a"><i>${esc(b.baca)}</i><strong>${esc(b.arti)}</strong></p>
       <p>${esc(b.apa)}</p>
-      <div class="dn-kt-c"><button class="dn-kt-s" onclick="DN.kataSuara(1)" aria-label="Dengarkan contoh kalimat">🔊</button><p><b lang="ja">${furi(jp)}</b>${baca ? `<i>${esc(baca)}</i>` : ""}${esc(arti)}</p></div>
-      ${b.kata ? `<ul class="dn-kt-l">${b.kata.map(([k, a]) => `<li><b lang="ja">${furi(k)}</b><small>${esc(a)}</small></li>`).join("")}</ul>` : ""}
+      ${jp ? `<div class="dn-kt-c"><button class="dn-kt-s" onclick="DN.kataSuara(1)" aria-label="Dengarkan contoh kalimat">🔊</button><p><b lang="ja">${furi(jp)}</b>${baca ? `<i>${esc(baca)}</i>` : ""}${esc(arti)}</p></div>` : ""}
+      ${b.kata?.length ? `<ul class="dn-kt-l">${b.kata.map(([k, a]) => `<li><b lang="ja">${furi(k)}</b><small>${esc(a)}</small></li>`).join("")}</ul>` : ""}
       ${b.ke ? `<button class="btn dn-kt-j" onclick="DN.kataJalan()">🚶 Jalan ke sini</button>` : ""}
-      <div class="dn-kt-n"><button class="btn ghost" onclick="DN.kata(${n - 1})" aria-label="Benda sebelumnya">◀</button><small>${n + 1} / ${semua.length}</small><button class="btn ghost" onclick="DN.kata(${n + 1})" aria-label="Benda berikutnya">▶</button></div></div>`);
+      <div class="dn-kt-n"><button class="btn ghost" onclick="DN.kata(${n - 1})" aria-label="Benda sebelumnya">◀</button><small>${n + 1} / ${semua.length} · geser ⇄</small><button class="btn ghost" onclick="DN.kata(${n + 1})" aria-label="Benda berikutnya">▶</button></div></div>`);
     tampil();
   },
   kataSuara(kalimat) { const b = KATA[W?.scene]?.[W.kataN]; if (b && window.speakJP) window.speakJP(kana(kalimat ? b.contoh[0] : b.jp)); },
@@ -772,6 +810,7 @@ const DN = window.DN = {
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-set" id="dn-set"><b>Pengaturan</b>
       <div class="dn-mus dn-grf"><b>📱 Grafik</b> ${[["oto", "Otomatis"], ["hemat", "Hemat"], ["sedang", "Sedang"], ["tinggi", "Tinggi"]].map(([k, n]) => `<button class="btn ${Grafik.pilihan() === k ? "" : "ghost"}" onclick="DN.grafik('${k}')">${n}</button>`).join("")}
         <small>Pilih Hemat kalau HP terasa berat. Sekarang: ${Grafik.tingkat()}.</small></div>
+      <div class="dn-mus"><b>🔊 Suara karakter</b> <button class="btn ghost" onclick="DN.suara()">${Suara.aktif() ? "Nyala" : "Mati"}</button></div>
       <div class="dn-mus"><b>🎵 Musik</b> <button class="btn ghost" onclick="DN.musik('aktif')">${Musik.aktif() ? "Nyala" : "Mati"}</button>
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
         ${GAYA.map(g => `<button class="btn ${Musik.gaya() === g.id ? "" : "ghost"}" onclick="DN.musik('${g.id}')">${g.nama}<small>${g.ket}</small></button>`).join("")}
@@ -788,13 +827,16 @@ const DN = window.DN = {
     }
     DN.bangun(); berhentiGerak(); if (W) W.dialog = null; document.querySelector(".dn-asap")?.remove(); document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove();
   },
-  duelNpc(id) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
+  duelNpc(id) { Suara.ucap("makemasen", Suara.suaraNpc(id)); window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
     stop();
     const el = root(); if (!el) return;
     W = { scene: "kerajaan", pos: { x: 50, y: 62 }, keys: {}, tujuan: null, mati: 0, t: 0 };
     const map = { ArrowLeft: "left", a: "left", ArrowRight: "right", d: "right", ArrowUp: "up", w: "up", ArrowDown: "down", s: "down" };
-    W.kd = (e) => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; const k = map[e.key]; if (k && root()) { W.keys[k] = true; e.preventDefault(); } };
+    W.kd = (e) => {
+      if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (W?.zoom && /^(Arrow(Left|Right)|Escape)$/.test(e.key)) { e.preventDefault(); if (e.key === "Escape") DN.tutupDlg(); else DN.kata(W.kataN + (e.key === "ArrowRight" ? 1 : -1)); return; }
+      const k = map[e.key]; if (k && root()) { W.keys[k] = true; e.preventDefault(); } };
     W.ku = (e) => { const k = map[e.key]; if (k && W) W.keys[k] = false; };
     document.addEventListener("keydown", W.kd); document.addEventListener("keyup", W.ku);
     W.rs = () => ukur(); window.addEventListener("resize", W.rs);
