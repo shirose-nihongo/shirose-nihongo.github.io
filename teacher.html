@@ -252,7 +252,7 @@ window.aturKoinSiswa = async (uid, lama) => {
   try { await FB.setWalletKoinOf(uid, n, "pengembalian koin gacha oleh guru"); alert("✅ Saldo sekarang " + n.toLocaleString("id-ID") + ". Siswa melihatnya saat membuka aplikasi lagi."); location.reload(); } catch (e) { alert("❌ " + e.message); }
 };
 // ?v=20261108i — cache-buster, lihat catatan sama di index.html.
-import * as FB from "./js/firebase-sync.js?v=20261225d";
+import * as FB from "./js/firebase-sync.js?v=20261226e";
 import { renderMemberTab } from "./js/teacher-member.js?v=20261213a";
 import { renderSswTab } from "./js/ssw-teacher.js?v=20261226b";
 import { DEFAULT_BIDANG } from "./js/ssw-core.js?v=20261226b";
@@ -597,6 +597,8 @@ async function renderSiswaTab(){
         </div>
         <div class="ba-sec"><b>5. Akses Pelajaran 授業</b> <small style="color:var(--gray);">— menu Pelajaran (Hafalan + Soal) di halaman utama siswa. Siswa tanpa akses tidak melihat menunya sama sekali.</small></div>
         <div class="ba-row"><select id="ba-haf"><option value="">Ikut kelas (default: tertutup)</option><option value="ya">Buka untuk siswa ini</option><option value="tidak">Tutup untuk siswa ini</option></select></div>
+        <div class="ba-sec"><b>6. Akses BJT (Business Japanese)</b> <small style="color:var(--gray);">— 10 Paket Ujian (251 soal 読解 + 聴解・聴読解), 1.052 Flashcard &amp; Silabus Bisnis.</small></div>
+        <div class="ba-row"><label><input type="checkbox" id="ba-bjt"/> Buka akses BJT untuk siswa ini</label></div>
         <div style="margin-top:12px;"><button class="btn" id="ba-submit" onclick="buatAkunBaru()">Buat akun</button>
         <span id="ba-msg" style="margin-left:10px; font-size:13px;"></span></div>
       </details>
@@ -949,6 +951,7 @@ const _aksesPanel = (s) => {
   return `<div class="pn-akses" id="pn-akses-${s.uid}"><h4>🔑 Akses</h4>
     <div class="pn-ak"><b>JLPT</b>${["n5","n4","n3","n2","n1"].map(l => chip(!!s.aksesLevel?.[l], l.toUpperCase(), `pnAkses('${s.uid}','lv','${l}')`)).join("")}</div>
     <div class="pn-ak"><b>JFT</b>${JFT_LV.map(([l, n]) => chip(_jftOn(s, l), "JFT " + n, `pnAkses('${s.uid}','jft','${l}')`, "klik untuk buka/tutup")).join("")}</div>
+    <div class="pn-ak"><b>BJT</b>${chip(s.aksesBjt === true, s.aksesBjt === true ? "BJT Buka" : "BJT Tutup", `pnAkses('${s.uid}','bjt','')`, "klik untuk buka/tutup akses BJT (読解 + 聴解・聴読解 + Flashcard + Silabus)")}<small style="color:var(--gray)">default tertutup — klik chip untuk membuka/menutup BJT siswa ini</small></div>
     <div class="pn-ak"><b>Kaiwa umum</b>${chip(_kaiwaEfektif(s), _kaiwaEfektif(s) ? "Buka" : "Tutup", `pnAkses('${s.uid}','kw','')`, "klik untuk buka/tutup")}<small style="color:var(--gray)">${typeof s.aksesKaiwa === "boolean" ? `diatur khusus siswa · <a href="#" onclick="pnAkses('${s.uid}','kwreset','');return false;">otomatis</a>` : "otomatis: terbuka bila punya JLPT / JFT"} · Kaiwa SSW &amp; Mensetsu ikut bidang SSW di bawah</small></div>
     <div class="pn-ak"><b>Pelajaran</b>${chip(_hafEfektif(s, kl), _hafEfektif(s, kl) ? "Buka" : "Tutup", `pnAkses('${s.uid}','hf','')`, "klik untuk buka/tutup menu Pelajaran siswa ini")}<small style="color:var(--gray)">${typeof s.aksesHafalan === "boolean" ? `diatur khusus siswa · <a href="#" onclick="pnAkses('${s.uid}','hfreset','');return false;">ikut kelas</a>` : `ikut kelas${s.kelas ? " " + _e(s.kelas) : ""}`}</small></div>
     <div class="pn-ak" style="align-items:flex-start"><b>SSW</b><small style="color:var(--gray)">${nb}/${_SSW_8.length} bidang terbuka — atur tiap bidang sendiri</small></div>
@@ -960,6 +963,7 @@ window.pnAkses = async (uid, kind, arg) => {
   try {
     if (kind === "lv") { const m = { n5:false, n4:false, n3:false, n2:false, n1:false, ...(s.aksesLevel || {}) }; m[arg] = !m[arg]; await FB.updateAksesSiswa(uid, m); s.aksesLevel = m; }
     else if (kind === "jft") { const tutup = s.aksesJft === false, peta = {}; JFT_LV.forEach(([l]) => peta[l] = tutup ? false : s.aksesJftLevel?.[l] !== false); peta[arg] = !peta[arg]; if (tutup) { await FB.setAksesJft(uid, true); s.aksesJft = true; } await FB.setAksesJftLevel(uid, peta); s.aksesJftLevel = peta; }
+    else if (kind === "bjt") { const baru = s.aksesBjt !== true; await FB.setAksesBjt(uid, baru); s.aksesBjt = baru; }
     else if (kind === "hf") { const baru = !_hafEfektif(s, state.kelasList || []); await FB.setAksesHafalan(uid, baru); s.aksesHafalan = baru; }
     else if (kind === "kw") { const baru = !_kaiwaEfektif(s); await FB.setAksesKaiwa(uid, baru); s.aksesKaiwa = baru; }
     else if (kind === "kwreset") { await FB.setAksesKaiwa(uid, null); delete s.aksesKaiwa; }
@@ -1170,6 +1174,7 @@ window.buatAkunBaru = async () => {
         await FB.setAksesJft(uid, jft);
         if (jft) { const jl = {}; JFT_LV.forEach(([l]) => jl[l] = !!document.getElementById("ba-jl-" + l)?.checked); await FB.setAksesJftLevel(uid, jl); }
         const haf = v("ba-haf"); if (haf) await FB.setAksesHafalan(uid, haf === "ya");
+        if (document.getElementById("ba-bjt")?.checked) await FB.setAksesBjt(uid, true);
         await FB.setAksesSsw(uid, mode !== "tidak");
         if (mode === "semua") for (const sl of SSW_SLUGS) await FB.setAksesSswBidang(uid, sl, true);
         else if (mode === "pilih") for (const sl of bidang) await FB.setAksesSswBidang(uid, sl, true);

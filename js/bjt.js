@@ -1,0 +1,986 @@
+/* =====================================================================
+ * BJT MASTER MODULE — Business Japanese Proficiency Test (読解 + 聴解・聴読解)
+ * Terintegrasi penuh ke SHIROSE NIHONGO:
+ *   - 10 Paket Ujian (251 soal: 124 読解 + 127 聴解/聴読解 hasil audit Whisper)
+ *   - Audio asli R2 (https://media.shirosenihongo.com/audio/choukai/bjt/*.mp3) + TTS Jepang
+ *   - Pembahasan bisa dipencet → masuk ke Pembelajaran (Modal Cepat + Flashcard Deck)
+ *   - Script audio Whisper bisa dipencet → keluar pembahasan per baris setelah selesai menjawab
+ *   - Engine Flashcard (1.052 kosakata terurut frekuensi) & Engine Silabus (5 Unit + 81 Bunpou/Keigo)
+ *   - Kontrol akses per siswa: canAccessLevel("bjt") (diatur guru di teacher.html & siswa-hub.js)
+ * ===================================================================== */
+
+let CTX = null; // { FB, state, canAccessLevel }
+export function initBjt(ctx) { CTX = ctx; }
+
+const R2_AUDIO_BASE = "https://media.shirosenihongo.com/audio/choukai/bjt";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => CTX?.state?.user?.uid || "guest";
+const LS_KEY = () => `shirose-bjt-v1:${uid()}`;
+
+const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], syllabus: null, manifest: [], fcById: {}, fcByWord: {} };
+
+const ST = {
+  tab: "ujian", // 'ujian' | 'flashcard' | 'silabus' | 'rangkuman'
+  mode: "study", // 'study' | 'exam'
+  examSubmitted: false,
+  examId: null, // null = pilih paket, string = sedang buka paket
+  qIndex: 0,
+  subtitleMode: "hidden", // 'hidden' | 'jp' | 'bilingual'
+  openScript: {},
+  answers: {},
+  revealed: {},
+  bookmarks: {},
+  mastered: {},
+  fcFilter: "top",
+  fcSearch: "",
+  fcDeckIds: null,
+  fcDeckTitle: "",
+  fcSource: null, // { examId, qIndex }
+  fcIndex: 0,
+  fcFlipped: false,
+  silSearch: "",
+  sumSearch: "",
+  ttsRate: 1.0,
+  ttsPlaying: false,
+  ttsCancel: false
+};
+
+let _audioStopTimer = null;
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(LS_KEY());
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (p.answers) ST.answers = p.answers;
+    if (p.revealed) ST.revealed = p.revealed;
+    if (p.bookmarks) ST.bookmarks = p.bookmarks;
+    if (p.mastered) ST.mastered = p.mastered;
+  } catch (e) {}
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(LS_KEY(), JSON.stringify({
+      answers: ST.answers,
+      revealed: ST.revealed,
+      bookmarks: ST.bookmarks,
+      mastered: ST.mastered
+    }));
+  } catch (e) {}
+}
+
+async function ensureData() {
+  if (DATA.loaded) return;
+  if (!DATA.loading) {
+    DATA.loading = Promise.all([
+      fetch("./data/bjt/reading_bank.json").then(r => r.json()),
+      fetch("./data/bjt/listening_bank.json").then(r => r.json()),
+      fetch("./data/bjt/flashcards_index.json").then(r => r.json()),
+      fetch("./data/bunpou-bjt.json").then(r => r.json()),
+      fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
+      fetch("./data/bjt/exam_manifest.json").then(r => r.json()),
+    ]).then(([r, l, fc, bp, syl, man]) => {
+      DATA.reading = r;
+      DATA.listening = l;
+      DATA.flashcards = fc;
+      DATA.bunpou = bp;
+      DATA.syllabus = syl;
+      DATA.manifest = man;
+      fc.forEach(x => { DATA.fcById[x.id] = x; DATA.fcByWord[x.front_jp] = x; });
+      DATA.loaded = true;
+    }).catch(e => { DATA.loading = null; throw e; });
+  }
+  await DATA.loading;
+}
+
+function hasBjtAccess() {
+  if (!CTX?.state?.user) return false;
+  if (CTX.FB?.userIsGuru && CTX.FB.userIsGuru()) return true;
+  if (CTX.canAccessLevel) return CTX.canAccessLevel("bjt");
+  return CTX.state?.siswa?.aksesBjt === true;
+}
+
+function fmtSec(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function estLevel(pct) {
+  if (pct >= 88) return "J1+ (600–800)";
+  if (pct >= 75) return "J1 (530–599)";
+  if (pct >= 62) return "J2 (420–529)";
+  if (pct >= 48) return "J3 (320–419)";
+  if (pct >= 32) return "J4 (200–319)";
+  return "J5 (0–199)";
+}
+
+function r2AudioUrl(relPath) {
+  if (!relPath) return "";
+  if (/^https?:\/\//i.test(relPath)) return relPath;
+  const fn = relPath.split("/").pop();
+  return `${R2_AUDIO_BASE}/${encodeURIComponent(fn)}`;
+}
+
+function getAllQuestions() {
+  return [...DATA.reading, ...DATA.listening];
+}
+
+function getQuestionsForExam(examId) {
+  const meta = DATA.manifest.find(m => m.exam_id === examId);
+  if (!meta) return [];
+  const map = new Map(getAllQuestions().map(q => [q.id, q]));
+  return (meta.question_ids || []).map(id => map.get(id)).filter(Boolean);
+}
+
+function findExamOfQuestion(qId) {
+  for (const m of DATA.manifest) {
+    const idx = (m.question_ids || []).indexOf(qId);
+    if (idx >= 0) return { examId: m.exam_id, qIndex: idx };
+  }
+  return null;
+}
+
+function findFc(wordOrId) {
+  if (!wordOrId) return null;
+  if (DATA.fcById[wordOrId]) return DATA.fcById[wordOrId];
+  if (DATA.fcByWord[wordOrId]) return DATA.fcByWord[wordOrId];
+  const clean = String(wordOrId).replace(/[〜～（）()]/g, "").trim();
+  return DATA.flashcards.find(f => f.front_jp.includes(clean) || clean.includes(f.front_jp.replace(/[〜～]/g, ""))) || null;
+}
+
+function stopTts() {
+  ST.ttsCancel = true;
+  ST.ttsPlaying = false;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const b = document.getElementById("bjt-tts-btn");
+  if (b) b.textContent = "▶ Putar TTS Jepang (Sinkron Subtitle)";
+  highlightSub(-1);
+}
+
+function speakJp(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text || ""));
+  u.lang = "ja-JP";
+  u.rate = ST.ttsRate;
+  const voices = window.speechSynthesis.getVoices().filter(v => (v.lang || "").toLowerCase().startsWith("ja"));
+  const pref = voices.find(v => /nanami|haruka|ayumi|google.*日本語|kyoko/i.test(v.name)) || voices[0];
+  if (pref) u.voice = pref;
+  window.speechSynthesis.speak(u);
+}
+
+function playTtsSeq(segs) {
+  if (!("speechSynthesis" in window) || !segs.length) return;
+  const audioEl = document.getElementById("bjt-audio");
+  if (audioEl && !audioEl.paused) audioEl.pause();
+  stopTts();
+  ST.ttsCancel = false;
+  ST.ttsPlaying = true;
+  const b = document.getElementById("bjt-tts-btn");
+  if (b) b.textContent = "⏹ Stop TTS";
+  const voices = window.speechSynthesis.getVoices().filter(v => (v.lang || "").toLowerCase().startsWith("ja"));
+  const pref = voices.find(v => /nanami|haruka|ayumi|google.*日本語|kyoko/i.test(v.name)) || voices[0];
+
+  const step = (i) => {
+    if (ST.ttsCancel || i >= segs.length) { stopTts(); return; }
+    highlightSub(i);
+    const u = new SpeechSynthesisUtterance(segs[i].jp || "");
+    u.lang = "ja-JP";
+    u.rate = ST.ttsRate;
+    if (pref) u.voice = pref;
+    u.onend = () => { if (!ST.ttsCancel) step(i + 1); };
+    u.onerror = () => { if (!ST.ttsCancel) step(i + 1); };
+    window.speechSynthesis.speak(u);
+  };
+  step(0);
+}
+
+function playClip(startSec, endSec) {
+  const el = document.getElementById("bjt-audio");
+  if (!el) return;
+  stopTts();
+  if (_audioStopTimer) { clearTimeout(_audioStopTimer); _audioStopTimer = null; }
+  el.currentTime = Math.max(0, Number(startSec || 0));
+  el.play();
+  const ms = Math.max(600, ((Number(endSec || 0) - Number(startSec || 0)) / (el.playbackRate || 1)) * 1000 + 250);
+  if (endSec > startSec) {
+    _audioStopTimer = setTimeout(() => { if (!el.paused) el.pause(); }, ms);
+  }
+}
+
+function highlightSub(idx) {
+  document.querySelectorAll(".bjt-sub-line").forEach((el, i) => {
+    el.classList.toggle("active", i === idx);
+    if (i === idx) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+}
+
+function clickableExplainHtml(text, vocabNotes = []) {
+  let html = esc(text || "");
+  const terms = [];
+  const seen = new Set();
+  for (const v of (vocabNotes || [])) {
+    const w = (v.word || "").trim();
+    if (!w || seen.has(w)) continue;
+    const clean = w.replace(/[〜～（）()]/g, "").split(/[／/・]/)[0].trim();
+    if (clean.length >= 2) {
+      seen.add(w);
+      terms.push({ match: clean, word: w, fcId: v.fc_id || "" });
+    }
+  }
+  terms.sort((a, b) => b.match.length - a.match.length);
+  for (const t of terms) {
+    const re = new RegExp(esc(t.match).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+    html = html.replace(re, `<button type="button" class="bjt-inline-term" onclick="window.__bjtModal('${esc(t.word).replace(/'/g, "\\'")}','${esc(t.fcId)}')" title="Klik untuk pelajari">${esc(t.match)}</button>`);
+  }
+  return html;
+}
+
+const CSS = `<style>
+.bjt-wrap{max-width:1120px;margin:0 auto;}
+.bjt-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px;}
+.bjt-tabs button{flex:1 1 140px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(42,50,112,.45);color:var(--gray);font-weight:700;cursor:pointer;font-size:13.5px;}
+.bjt-tabs button.on{background:linear-gradient(135deg,var(--pink),var(--pink-dark));border-color:var(--pink);color:#fff;}
+.bjt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+.bjt-card{background:rgba(31,38,80,.78);border:1px solid var(--border-light);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .14s,border-color .14s;}
+.bjt-card.click{cursor:pointer;} .bjt-card.click:hover{transform:translateY(-2px);border-color:var(--pink);}
+.bjt-tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(239,106,154,.18);color:var(--pink-light);border:1px solid rgba(239,106,154,.4);}
+.bjt-tag.g{background:rgba(16,185,129,.16);color:#34d399;border-color:rgba(16,185,129,.4);}
+.bjt-tag.w{background:rgba(245,158,11,.16);color:#fbbf24;border-color:rgba(245,158,11,.4);}
+.bjt-tag.b{background:rgba(34,211,238,.14);color:#67e8f9;border-color:rgba(34,211,238,.35);}
+.bjt-tag.r{background:rgba(239,68,68,.16);color:#f87171;border-color:rgba(239,68,68,.4);}
+.bjt-bar{height:7px;background:rgba(0,0,0,.3);border-radius:999px;overflow:hidden;}
+.bjt-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));}
+.bjt-qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin:10px 0 14px;}
+.bjt-qnum{padding:6px 2px;border-radius:8px;border:1px solid var(--border);background:rgba(13,16,36,.5);color:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+.bjt-qnum.cur{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,215,0,.35);}
+.bjt-qnum.ans{background:rgba(34,211,238,.2);border-color:var(--cyan);}
+.bjt-qnum.ok{background:rgba(16,185,129,.22);border-color:var(--green);color:#6ee7b7;}
+.bjt-qnum.ng{background:rgba(239,68,68,.22);border-color:var(--red);color:#fca5a5;}
+.bjt-passage{background:rgba(13,16,36,.65);border:1px solid var(--border-light);border-left:4px solid var(--pink);border-radius:12px;padding:16px;white-space:pre-wrap;line-height:1.85;font-size:15.5px;margin:12px 0;}
+.bjt-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;border-radius:12px;border:1.5px solid var(--border-light);background:rgba(22,27,54,.8);color:#fff;cursor:pointer;font-size:15px;margin-bottom:8px;}
+.bjt-opt:hover{border-color:var(--pink);}
+.bjt-opt.sel{border-color:var(--cyan);background:rgba(34,211,238,.14);}
+.bjt-opt.ok{border-color:var(--green);background:rgba(16,185,129,.18);}
+.bjt-opt.ng{border-color:var(--red);background:rgba(239,68,68,.18);}
+.bjt-optn{min-width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+.bjt-audio-box{background:rgba(13,16,36,.65);border:1px solid var(--border-light);border-radius:14px;padding:14px;margin:12px 0;}
+.bjt-audio-box audio{width:100%;margin:8px 0;}
+.bjt-sub-box{max-height:260px;overflow-y:auto;background:rgba(8,10,24,.7);border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;}
+.bjt-sub-line{display:grid;grid-template-columns:46px 1fr auto;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;align-items:start;}
+.bjt-sub-line:hover{background:rgba(42,50,112,.45);}
+.bjt-sub-line.active{background:rgba(239,106,154,.22);border-left:3px solid var(--pink);}
+.bjt-box{background:rgba(13,16,36,.55);border:1px solid var(--border-light);border-radius:12px;padding:14px;margin-top:12px;}
+.bjt-box h4{margin:0 0 8px;font-size:13.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;}
+.bjt-inline-term{background:rgba(34,211,238,.16);color:#67e8f9;border:1px solid rgba(34,211,238,.4);border-radius:6px;padding:1px 6px;font-weight:700;cursor:pointer;font-size:.95em;margin:0 1px;}
+.bjt-inline-term:hover{background:var(--cyan);color:#0d1024;}
+.bjt-sc-item{border:1px solid var(--border-light);border-radius:10px;background:rgba(22,27,54,.75);margin-bottom:7px;overflow:hidden;}
+.bjt-sc-item.clue{border-left:4px solid var(--green);}
+.bjt-sc-item.trap{border-left:4px solid var(--orange);}
+.bjt-sc-item.question{border-left:4px solid var(--cyan);}
+.bjt-sc-trig{width:100%;background:none;border:none;color:#fff;padding:10px 12px;display:grid;grid-template-columns:46px 1fr auto;gap:8px;text-align:left;cursor:pointer;align-items:start;}
+.bjt-sc-trig:hover{background:rgba(42,50,112,.45);}
+.bjt-sc-det{padding:10px 14px 12px;border-top:1px solid var(--border);background:rgba(13,16,36,.7);}
+.bjt-vpill{background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.38);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;margin:3px 4px 3px 0;display:inline-flex;gap:5px;align-items:center;}
+.bjt-vpill:hover{background:var(--cyan);color:#0d1024;}
+.bjt-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;}
+.bjt-vchip{background:rgba(22,27,54,.85);border:1px solid var(--border-light);border-radius:10px;padding:10px 12px;color:#fff;text-align:left;cursor:pointer;width:100%;}
+.bjt-vchip:hover{border-color:var(--pink);transform:translateY(-1px);}
+.bjt-fc{background:linear-gradient(145deg,rgba(239,106,154,.14),rgba(139,92,246,.12)),rgba(22,27,54,.92);border:1.5px solid var(--border-light);border-radius:18px;padding:26px 20px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:center;}
+.bjt-fc:hover{border-color:var(--pink);}
+.bjt-modal-bg{position:fixed;inset:0;z-index:200;background:rgba(5,8,20,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;}
+.bjt-modal{background:var(--navy-2,#1f2650);border:1px solid var(--border-light);border-radius:16px;max-width:600px;width:100%;max-height:86vh;overflow-y:auto;padding:20px;color:#fff;}
+.bjt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+</style>`;
+
+function renderLocked() {
+  return `<div class="panel bjt-wrap">${CSS}
+    <div style="text-align:center;padding:34px 16px;">
+      <div style="font-size:46px;margin-bottom:10px;">🔒</div>
+      <h2>Akses BJT Belum Dibuka</h2>
+      <p style="color:var(--gray);max-width:460px;margin:8px auto 18px;">Program <b>BJT (Business Japanese Proficiency Test)</b> berisi 10 Paket Ujian (251 soal 読解 + 聴解・聴読解), 1.052 Flashcard, dan Silabus Keigo Bisnis. Hubungi guru/admin untuk membuka akses akunmu.</p>
+      <button class="btn" onclick="route('pilih-level')">← Kembali ke Menu Utama</button>
+    </div>
+  </div>`;
+}
+
+function renderTopHeader() {
+  const allQ = getAllQuestions();
+  const done = Object.keys(ST.answers).filter(id => allQ.some(q => q.id === id)).length;
+  const ok = Object.keys(ST.answers).filter(id => { const q = allQ.find(x => x.id === id); return q && ST.answers[id] === q.answer; }).length;
+  const mast = Object.values(ST.mastered).filter(Boolean).length;
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+      <div>
+        <div style="font-size:12px;color:var(--pink-light);font-weight:700;letter-spacing:.08em;">BJT · ビジネス日本語能力テスト</div>
+        <h2 style="margin:2px 0;">💼 BJT Business Japanese Center</h2>
+      </div>
+      <div class="bjt-row">
+        <span class="bjt-tag g">Dijawab: ${done}/${allQ.length} (${done ? Math.round(ok/done*100) : 0}%)</span>
+        <span class="bjt-tag b">Flashcard Hafal: ${mast}/${DATA.flashcards.length}</span>
+        <button class="btn sm ghost" onclick="route('pilih-level')">← Menu Utama</button>
+      </div>
+    </div>
+    <div class="bjt-tabs">
+      <button class="${ST.tab === "ujian" ? "on" : ""}" onclick="window.__bjtTab('ujian')">📝 Ujian (10 Paket · 251 Soal)</button>
+      <button class="${ST.tab === "flashcard" ? "on" : ""}" onclick="window.__bjtTab('flashcard')">🃏 Flashcard (1.052)</button>
+      <button class="${ST.tab === "silabus" ? "on" : ""}" onclick="window.__bjtTab('silabus')">📖 Silabus &amp; 81 Pola</button>
+      <button class="${ST.tab === "rangkuman" ? "on" : ""}" onclick="window.__bjtTab('rangkuman')">📊 Rangkuman Master</button>
+    </div>
+  `;
+}
+
+function renderUjianPicker() {
+  return `
+    <div style="margin-bottom:12px;color:var(--gray);font-size:13.5px;">Pilih salah satu dari <b>10 Paket Ujian BJT</b> (124 soal 読解 + 127 track 聴解 &amp; 聴読解 hasil audit Whisper dengan audio MP3 + TTS + Bedah Script Interaktif):</div>
+    <div class="bjt-grid">
+      ${DATA.manifest.map((m, idx) => {
+        const qs = getQuestionsForExam(m.exam_id);
+        const done = qs.filter(q => ST.answers[q.id] !== undefined).length;
+        const ok = qs.filter(q => ST.answers[q.id] === q.answer).length;
+        const pct = qs.length ? Math.round(done / qs.length * 100) : 0;
+        const badgeCls = m.skill === "reading" ? "" : (m.skill === "listening" ? "g" : "b");
+        const badgeLbl = m.skill === "reading" ? "読解 Reading" : (m.skill === "listening" ? "聴解 Listening" : "聴読解 CD2");
+        return `
+          <div class="bjt-card click" onclick="window.__bjtOpenExam('${m.exam_id}', 0)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="bjt-tag ${badgeCls}">Paket ${idx + 1} · ${badgeLbl}</span>
+              <span style="font-size:12px;color:var(--gold);font-weight:700;">${m.question_count} soal</span>
+            </div>
+            <div style="font-weight:700;font-size:14.5px;line-height:1.4;">${esc(m.title)}</div>
+            <div class="bjt-bar"><i style="width:${pct}%"></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);">
+              <span>Selesai: ${done}/${m.question_count}</span>
+              <span>Benar: ${ok} · ~${m.recommended_minutes} mnt</span>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderUjianRunner() {
+  const meta = DATA.manifest.find(m => m.exam_id === ST.examId);
+  const list = getQuestionsForExam(ST.examId);
+  if (!meta || !list.length) { ST.examId = null; return renderUjianPicker(); }
+  if (ST.qIndex >= list.length) ST.qIndex = 0;
+
+  const q = list[ST.qIndex];
+  const isListening = meta.skill !== "reading";
+  const selected = ST.answers[q.id];
+  const revealed = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[q.id]);
+  const subMode = revealed && ST.subtitleMode === "hidden" ? "bilingual" : ST.subtitleMode;
+
+  const doneCount = list.filter(x => ST.answers[x.id] !== undefined).length;
+  const okCount = list.filter(x => ST.answers[x.id] === x.answer).length;
+  const pctScore = list.length ? Math.round(okCount / list.length * 100) : 0;
+
+  // Media / Passage
+  let mediaHtml = "";
+  if (isListening) {
+    const segs = q.subtitles || [];
+    const audioSrc = r2AudioUrl(q.audio_rel_path);
+    const subLinesHtml = subMode === "hidden"
+      ? `<div style="text-align:center;padding:12px;font-size:13px;color:var(--gray);">Subtitle disembunyikan (Mode Tes). Klik <b>日本語</b> / <b>JP+ID</b> atau selesaikan soal untuk otomatis membuka <b>Bedah Script Whisper Interaktif</b>.</div>`
+      : segs.map((s, i) => `
+          <div class="bjt-sub-line" onclick="window.__bjtSubClick(${i}, ${s.start || 0}, ${s.end || 0})">
+            <span style="font-size:11px;font-family:monospace;color:var(--gray);">${fmtSec(s.start)}</span>
+            <div>
+              <div style="font-size:14px;font-weight:600;">${esc(s.jp)}</div>
+              ${subMode === "bilingual" && s.id ? `<div style="font-size:12px;color:var(--gray);">${esc(s.id)}</div>` : ""}
+            </div>
+            <button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtSpeak('${esc(s.jp).replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+        `).join("");
+
+    mediaHtml = `
+      <div class="bjt-audio-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span class="bjt-tag g">🎧 ${esc(q.track_id)} (R2 CDN)</span>
+          <div class="bjt-row">
+            <button type="button" class="btn sm ${subMode === "hidden" ? "" : "ghost"}" onclick="window.__bjtSubMode('hidden')">Sembunyikan</button>
+            <button type="button" class="btn sm ${subMode === "jp" ? "" : "ghost"}" onclick="window.__bjtSubMode('jp')">日本語</button>
+            <button type="button" class="btn sm ${subMode === "bilingual" ? "" : "ghost"}" onclick="window.__bjtSubMode('bilingual')">JP + ID</button>
+          </div>
+        </div>
+        <audio id="bjt-audio" controls preload="metadata" src="${audioSrc}"></audio>
+        <div class="bjt-row">
+          <button type="button" class="btn sm ghost" onclick="window.__bjtRewind()">⏪ -5s</button>
+          ${[0.8, 1.0, 1.2].map(r => `<button type="button" class="btn sm ghost" onclick="window.__bjtAudioRate(${r})">${r}x</button>`).join("")}
+          <button type="button" class="btn sm" id="bjt-tts-btn" onclick="window.__bjtPlayTtsAll()">▶ Putar TTS Jepang (Sinkron Subtitle)</button>
+        </div>
+        <div class="bjt-sub-box">${subLinesHtml}</div>
+      </div>
+      ${q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${esc(q.context_visual_note_id)}</div>` : ""}
+    `;
+  } else {
+    mediaHtml = `
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc((q.passage || "").replace(/＿+/g, "、なに、").replace(/\n/g, " ")).replace(/'/g, "\\'")}')">🔊 Bacakan Teks (TTS Jepang)</button>
+      </div>
+      <div class="bjt-passage">${esc(q.passage)}</div>
+    `;
+  }
+
+  // Options
+  const optsHtml = (q.options || []).map((opt, idx) => {
+    const n = idx + 1;
+    let cls = "bjt-opt";
+    if (revealed) {
+      if (n === q.answer) cls += " ok";
+      else if (selected === n) cls += " ng";
+    } else if (selected === n) cls += " sel";
+    return `<button type="button" class="${cls}" onclick="window.__bjtPick(${n})"><span class="bjt-optn">${n}</span><span>${esc(opt)}</span></button>`;
+  }).join("");
+
+  // Revealed Pembahasan + Clickable Script Breakdown + Enter Pembelajaran
+  let explainHtml = "";
+  if (revealed) {
+    const isOk = selected === q.answer;
+    const bannerStyle = selected === undefined
+      ? "background:rgba(34,211,238,.14);border:1px solid var(--cyan);color:#67e8f9;"
+      : (isOk ? "background:rgba(16,185,129,.18);border:1px solid var(--green);color:#6ee7b7;"
+              : "background:rgba(239,68,68,.18);border:1px solid var(--red);color:#fca5a5;");
+    const bannerTxt = selected === undefined
+      ? `🔑 Kunci Jawaban: Opsi ${q.answer}`
+      : (isOk ? `✅ BENAR! Jawaban kamu (${selected}) tepat.` : `❌ SALAH. Jawaban kamu (${selected}), kunci benar: Opsi ${q.answer}.`);
+
+    const scriptAccordion = isListening && (q.subtitles || []).length ? `
+      <div class="bjt-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h4 style="margin:0;">🎙️ Bedah Script Audio Whisper (Klik Tiap Baris untuk Pembahasan &amp; Pembelajaran)</h4>
+          <div class="bjt-row">
+            <button type="button" class="btn sm ghost" onclick="window.__bjtToggleAllScript(true)">Buka Semua</button>
+            <button type="button" class="btn sm ghost" onclick="window.__bjtToggleAllScript(false)">Tutup Semua</button>
+          </div>
+        </div>
+        ${q.subtitles.map((s, i) => {
+          const k = `${q.id}#${i}`;
+          const open = Boolean(ST.openScript[k]);
+          return `
+            <div class="bjt-sc-item ${esc(s.role || "")}" id="bjt-sc-${i}">
+              <button type="button" class="bjt-sc-trig" onclick="window.__bjtToggleScript(${i})">
+                <span style="font-size:11px;font-family:monospace;color:var(--gray);">${fmtSec(s.start)}</span>
+                <div>
+                  <span class="bjt-tag ${s.role === "clue" ? "g" : (s.role === "trap" ? "w" : "b")}">${esc(s.role_label_id || "💬 Script")}</span>
+                  <div style="font-weight:700;font-size:14.5px;margin-top:4px;">${esc(s.jp)}</div>
+                  ${s.id ? `<div style="font-size:12.5px;color:var(--gray);margin-top:2px;">${esc(s.id)}</div>` : ""}
+                </div>
+                <span style="font-size:12px;color:var(--gold);font-weight:700;">${open ? "▲ Tutup" : "▼ Bedah"}</span>
+              </button>
+              ${open ? `
+                <div class="bjt-sc-det">
+                  <div style="font-size:13.5px;margin-bottom:8px;"><b style="color:var(--cyan);">🔍 Pembahasan Baris:</b> ${esc(s.script_note_id || "")}</div>
+                  <div class="bjt-row" style="margin-bottom:8px;">
+                    <button type="button" class="btn sm" onclick="window.__bjtPlayClip(${s.start || 0}, ${s.end || 0})">▶ Putar Klip MP3 (${fmtSec(s.start)}–${fmtSec(s.end)})</button>
+                    <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(s.jp).replace(/'/g, "\\'")}')">🗣️ Putar TTS Baris Ini</button>
+                  </div>
+                  ${(s.vocab_hits || []).length ? `
+                    <div style="font-size:11.5px;color:var(--gray);margin-bottom:4px;font-weight:700;">📚 KLIK KOSAKATA DI BARIS INI → MASUK PEMBELAJARAN:</div>
+                    <div>${s.vocab_hits.map(h => `<button type="button" class="bjt-vpill" onclick="window.__bjtModal('${esc(h.word).replace(/'/g, "\\'")}','${esc(h.fc_id || "")}')"><b>${esc(h.word)}</b><span>(${esc(h.meaning_id)})</span><span>→</span></button>`).join("")}</div>
+                  ` : ""}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    ` : "";
+
+    const breakdownHtml = (q.option_breakdown || []).map(b => `
+      <div style="padding:10px 12px;border-radius:10px;border:1px solid ${b.is_correct ? "var(--green)" : "var(--border-light)"};background:${b.is_correct ? "rgba(16,185,129,.12)" : "rgba(22,27,54,.7)"};margin-bottom:8px;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+          <span class="bjt-tag ${b.is_correct ? "g" : "r"}">${b.is_correct ? "✓ BENAR" : "✗ SALAH"} · Opsi ${b.option}</span>
+          <b>${esc(b.text)}</b>
+        </div>
+        <div style="font-size:13.5px;">${clickableExplainHtml(b.reason_id, q.vocab_notes)}</div>
+        <div class="bjt-row" style="margin-top:8px;">
+          <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(b.text).replace(/'/g, "\\'")}')">🔊 Dengar Opsi (TTS)</button>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtLearnOpt('${esc(b.text).replace(/'/g, "\\'")}')">📚 Pelajari Opsi Ini →</button>
+        </div>
+      </div>
+    `).join("");
+
+    const vocabChips = (q.vocab_notes || []).length ? `
+      <div class="bjt-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h4 style="margin:0;">📚 Kosakata &amp; Ekspresi Kunci (Klik untuk Masuk Pembelajaran)</h4>
+          <button type="button" class="btn sm" onclick="window.__bjtEnterQuestionDeck()">🚀 Pelajari Semua di Flashcard →</button>
+        </div>
+        <div class="bjt-vgrid">
+          ${q.vocab_notes.map(v => `
+            <button type="button" class="bjt-vchip" onclick="window.__bjtModal('${esc(v.word).replace(/'/g, "\\'")}','${esc(v.fc_id || "")}')">
+              <div><b>${esc(v.word)}</b> <span style="font-size:12px;color:var(--cyan);">${esc(v.reading || "")}</span></div>
+              <div style="font-size:12.5px;color:var(--gray);margin-top:3px;">${esc(v.meaning_id)}</div>
+              <div style="font-size:11px;color:var(--pink-light);font-weight:700;margin-top:5px;">${v.freq ? `Muncul di ${v.freq} soal · ` : ""}Pelajari →</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    explainHtml = `
+      <div style="margin-top:16px;">
+        <div style="padding:12px 16px;border-radius:12px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;${bannerStyle}">
+          <span>${bannerTxt}</span>
+          <span>正答: [${q.answer}] ${esc((q.options || [])[q.answer - 1] || "")}</span>
+        </div>
+
+        <div class="bjt-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h4 style="margin:0;">💡 Pembahasan Detail (Klik kata yang disorot untuk langsung belajar)</h4>
+            <button type="button" class="btn sm" onclick="window.__bjtEnterQuestionDeck()">📚 Masuk Pembelajaran Soal Ini →</button>
+          </div>
+          <div style="font-size:14.5px;line-height:1.7;">${clickableExplainHtml(q.explanation_summary_id, q.vocab_notes)}</div>
+        </div>
+
+        ${scriptAccordion}
+
+        ${q.translation_id ? `<div class="bjt-box"><h4>🌐 Terjemahan / Ringkasan</h4><div style="font-size:14px;white-space:pre-wrap;">${esc(q.translation_id)}</div></div>` : ""}
+
+        <div class="bjt-box">
+          <h4>🔍 Bedah Semua 4 Opsi</h4>
+          ${breakdownHtml}
+        </div>
+
+        ${q.official_note_jp ? `<div class="bjt-box"><h4>📖 Catatan Resmi Buku (解法)</h4><div style="font-size:14px;">${esc(q.official_note_jp)}</div></div>` : ""}
+
+        ${vocabChips}
+      </div>
+    `;
+  }
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <button type="button" class="btn sm ghost" onclick="window.__bjtCloseExam()">← Pilih Paket Lain</button>
+      <div style="font-weight:700;font-size:14px;">${esc(meta.title)}</div>
+      <div class="bjt-row">
+        <button type="button" class="btn sm ${ST.mode === "study" ? "" : "ghost"}" onclick="window.__bjtMode('study')">Mode Latihan</button>
+        <button type="button" class="btn sm ${ST.mode === "exam" ? "" : "ghost"}" onclick="window.__bjtMode('exam')">Mode Ujian</button>
+      </div>
+    </div>
+
+    ${ST.mode === "exam" ? `
+      <div class="bjt-box" style="margin-top:0;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div><b>${ST.examSubmitted ? `Hasil Ujian: ${okCount}/${list.length} Benar (${pctScore}% · Estimasi ${estLevel(pctScore)})` : `Mode Ujian: ${doneCount}/${list.length} soal dijawab`}</b></div>
+        <div class="bjt-row">
+          ${!ST.examSubmitted ? `<button type="button" class="btn sm" onclick="window.__bjtSubmitExam()">Selesai &amp; Buka Kunci + Pembahasan + Script</button>` : `<button type="button" class="btn sm ghost" onclick="window.__bjtResetExam()">Ulangi Paket Ini</button>`}
+        </div>
+      </div>
+    ` : ""}
+
+    <div class="bjt-qgrid">
+      ${list.map((item, i) => {
+        const a = ST.answers[item.id];
+        const r = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[item.id]);
+        let cls = "bjt-qnum";
+        if (i === ST.qIndex) cls += " cur";
+        if (a !== undefined) cls += r ? (a === item.answer ? " ok" : " ng") : " ans";
+        return `<button type="button" class="${cls}" onclick="window.__bjtJumpIdx(${i})">${i + 1}</button>`;
+      }).join("")}
+    </div>
+
+    <div class="bjt-card" style="padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div class="bjt-row">
+          <span class="bjt-tag">${esc(q.section_name || "")}</span>
+          <span class="bjt-tag b">${esc(q.id)}</span>
+        </div>
+        <span style="font-size:13px;color:var(--gray);">Soal ${ST.qIndex + 1} / ${list.length}</span>
+      </div>
+      <div style="font-size:16px;font-weight:700;margin-top:4px;">${esc(q.question_prompt)}</div>
+      ${mediaHtml}
+      <div style="margin-top:10px;">${optsHtml}</div>
+      <div class="bjt-row" style="margin-top:6px;">
+        ${ST.mode === "study" && !revealed ? `<button type="button" class="btn" onclick="window.__bjtCheck()">Cek Kunci Jawaban, Pembahasan &amp; Bedah Script</button>` : ""}
+        ${ST.mode === "study" && revealed ? `<button type="button" class="btn ghost" onclick="window.__bjtHide()">Coba Ulang Soal Ini</button>` : ""}
+      </div>
+      ${explainHtml}
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+      <button type="button" class="btn ghost" ${ST.qIndex <= 0 ? "disabled" : ""} onclick="window.__bjtJumpIdx(${ST.qIndex - 1})">← Sebelumnya</button>
+      <button type="button" class="btn" ${ST.qIndex >= list.length - 1 ? "disabled" : ""} onclick="window.__bjtJumpIdx(${ST.qIndex + 1})">Berikutnya →</button>
+    </div>
+  `;
+}
+
+function getFcList() {
+  let pool = ST.fcDeckIds ? ST.fcDeckIds.map(id => DATA.fcById[id]).filter(Boolean) : DATA.flashcards;
+  if (!ST.fcDeckIds) {
+    if (ST.fcFilter === "top") pool = pool.filter(x => x.corpus_question_hits >= 5);
+    else if (ST.fcFilter === "repeat") pool = pool.filter(x => x.corpus_question_hits >= 2);
+    else if (ST.fcFilter === "unmastered") pool = pool.filter(x => !ST.mastered[x.id]);
+    else if (ST.fcFilter === "mastered") pool = pool.filter(x => ST.mastered[x.id]);
+    else if (ST.fcFilter !== "all") pool = pool.filter(x => (x.categories || []).includes(ST.fcFilter));
+  }
+  const s = ST.fcSearch.trim().toLowerCase();
+  if (s) pool = pool.filter(x => x.front_jp.toLowerCase().includes(s) || (x.reading || "").toLowerCase().includes(s) || (x.back_id || "").toLowerCase().includes(s));
+  return pool;
+}
+
+function renderFlashcardTab() {
+  const list = getFcList();
+  if (ST.fcIndex >= list.length) ST.fcIndex = Math.max(0, list.length - 1);
+  const fc = list[ST.fcIndex];
+  const mast = fc && ST.mastered[fc.id];
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <div>
+        <h3 style="margin:0;">${esc(ST.fcDeckIds ? ST.fcDeckTitle : "Flashcard Kosakata Bisnis BJT (1.052 Kartu)")}</h3>
+        <div style="font-size:12.5px;color:var(--gray);">Klik kartu untuk balik JP ↔ ID, dengarkan TTS Jepang, atau klik soal terkait di bawah!</div>
+      </div>
+      <div class="bjt-row">
+        ${ST.fcSource ? `<button type="button" class="btn sm" onclick="window.__bjtBackToQ()">← Kembali ke Soal Asal</button>` : ""}
+        ${ST.fcDeckIds ? `<button type="button" class="btn sm ghost" onclick="window.__bjtResetDeck()">Semua 1.052 Kartu</button>` : ""}
+      </div>
+    </div>
+
+    <div class="bjt-row" style="margin-bottom:14px;">
+      ${!ST.fcDeckIds ? `
+        <select onchange="window.__bjtFcFilter(this.value)" style="min-height:40px;padding:6px 10px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);">
+          ${[["top","🔥 Top Sering Keluar (≥ 5 soal)"],["repeat","⭐ Sering Berulang (≥ 2 soal)"],["all","📚 Semua 1.052 Kosakata"],["unmastered","⏳ Belum Hafal"],["mastered","✅ Sudah Hafal"],["Keigo & Ekspresi","🤝 Keigo & Ekspresi"],["Tata Bahasa & Kolokasi","📘 Tata Bahasa & Kolokasi"],["Dokumen & Bacaan Bisnis","📄 Dokumen Bisnis"],["Listening & 聴読解 Bisnis","🎧 Listening & 聴読解"]].map(([v,l]) => `<option value="${v}" ${ST.fcFilter === v ? "selected" : ""}>${l}</option>`).join("")}
+        </select>
+      ` : ""}
+      <input type="search" value="${esc(ST.fcSearch)}" placeholder="Cari kanji, kana, arti..." oninput="window.__bjtFcSearch(this.value)" style="flex:1;min-width:180px;min-height:40px;padding:6px 10px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
+      <span class="bjt-tag b">${list.length ? `${ST.fcIndex + 1} / ${list.length}` : "0 / 0"}</span>
+    </div>
+
+    ${!fc ? `<div class="bjt-card">Tidak ada kosakata yang cocok dengan filter ini.</div>` : `
+      <div class="bjt-fc" onclick="window.__bjtFcFlip()">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div class="bjt-row">
+            <span class="bjt-tag b">Rank #${fc.rank}</span>
+            <span class="bjt-tag g">Muncul di ${fc.corpus_question_hits} soal</span>
+          </div>
+          <button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtSpeak('${esc(fc.reading || fc.front_jp).replace(/'/g, "\\'")}')">🔊 TTS Jepang</button>
+        </div>
+        <div style="margin:20px 0;">
+          <div style="font-size:34px;font-weight:800;">${esc(fc.front_jp)}</div>
+          <div style="font-size:17px;color:var(--cyan);margin-top:6px;">${ST.fcFlipped ? esc(fc.reading || "") : "👆 Klik kartu untuk lihat cara baca & arti"}</div>
+        </div>
+        ${ST.fcFlipped ? `
+          <div style="border-top:1px dashed var(--border-light);padding-top:14px;">
+            <div style="font-size:20px;font-weight:800;color:#6ee7b7;margin-bottom:10px;">${esc(fc.back_id)}</div>
+            ${fc.example_jp ? `<div style="background:rgba(13,16,36,.6);padding:10px 12px;border-radius:10px;text-align:left;font-size:13.5px;"><div><b>Contoh:</b> ${esc(fc.example_jp)}</div>${fc.example_id ? `<div style="color:var(--gray);margin-top:3px;">${esc(fc.example_id)}</div>` : ""}</div>` : ""}
+          </div>
+        ` : `<div style="font-size:12.5px;color:var(--gray);">Ketuk kartu untuk membalik</div>`}
+      </div>
+
+      <div class="bjt-row" style="justify-content:center;margin-top:14px;">
+        <button type="button" class="btn ghost" ${ST.fcIndex <= 0 ? "disabled" : ""} onclick="window.__bjtFcMove(-1)">← Sebelumnya</button>
+        <button type="button" class="btn ghost" onclick="window.__bjtFcFlip()">🔄 Balik</button>
+        <button type="button" class="btn" onclick="window.__bjtFcMaster('${fc.id}')">${mast ? "✅ Sudah Hafal" : "✓ Hafal & Lanjut"}</button>
+        <button type="button" class="btn ghost" ${ST.fcIndex >= list.length - 1 ? "disabled" : ""} onclick="window.__bjtFcMove(1)">Berikutnya →</button>
+      </div>
+
+      <div class="bjt-box" style="margin-top:16px;">
+        <h4>🔗 Soal BJT yang Memakai 「${esc(fc.front_jp)}」 (Klik untuk Buka Soal)</h4>
+        <div class="bjt-grid">
+          ${(fc.question_ids || []).slice(0, 6).map(qid => `<button type="button" class="bjt-vchip" onclick="window.__bjtJumpQId('${qid}')"><b>${esc(qid)}</b><div style="font-size:12px;color:var(--pink-light);margin-top:3px;">Buka soal &amp; konteks →</div></button>`).join("")}
+        </div>
+      </div>
+    `}
+  `;
+}
+
+function renderSilabusTab() {
+  const units = DATA.syllabus?.units || [];
+  const s = ST.silSearch.trim().toLowerCase();
+  const bpList = DATA.bunpou.filter(b => !s || JSON.stringify(b).toLowerCase().includes(s));
+
+  return `
+    <h3 style="margin:0 0 10px;">🗺️ 5 Unit Silabus BJT Terstruktur</h3>
+    <div class="bjt-grid" style="margin-bottom:20px;">
+      ${units.map(u => `
+        <div class="bjt-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="bjt-tag">Unit ${u.order}</span>
+            <span class="bjt-tag g">${esc(u.target_level)}</span>
+          </div>
+          <div style="font-weight:700;font-size:15px;">${esc(u.title)}</div>
+          <ul style="margin:4px 0 8px 18px;font-size:13px;color:var(--gray);line-height:1.55;">
+            ${(u.focus_points || []).map(fp => `<li>${esc(fp)}</li>`).join("")}
+          </ul>
+          <div class="bjt-row">
+            ${(u.exam_ids || []).map(eid => `<button type="button" class="btn sm" onclick="window.__bjtOpenExam('${eid}', 0)">Latihan ${esc(eid.replace("bjt-", ""))} →</button>`).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;">📘 81 Pola Tata Bahasa &amp; Ekspresi Keigo Bisnis (${bpList.length} tampil)</h3>
+      <input type="search" value="${esc(ST.silSearch)}" placeholder="Cari pola / keigo..." oninput="window.__bjtSilSearch(this.value)" style="min-width:220px;min-height:38px;padding:6px 10px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
+    </div>
+    <div class="bjt-grid">
+      ${bpList.map(b => `
+        <div class="bjt-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="bjt-tag b">${esc(b.bagian || "BJT")}</span>
+            <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(b.contoh || b.pola).replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+          <div style="font-size:17px;font-weight:800;color:var(--gold);">${esc(b.pola)}</div>
+          <div style="font-size:13px;line-height:1.55;">${esc(b.arti)}</div>
+          <div style="font-size:13px;background:rgba(13,16,36,.55);padding:8px 10px;border-radius:8px;">
+            <div>${esc(b.contoh)}</div>
+            <div style="color:var(--gray);font-size:12px;margin-top:3px;">${esc(b.arti_contoh)}</div>
+          </div>
+          ${b.sumber_id ? `<button type="button" class="btn sm ghost" onclick="window.__bjtJumpQId('${b.sumber_id}')">Buka Soal Asli (${esc(b.sumber_id)}) →</button>` : ""}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderRangkumanTab() {
+  const s = ST.sumSearch.trim().toLowerCase();
+  const list = DATA.flashcards.filter(fc => !s || fc.front_jp.toLowerCase().includes(s) || (fc.reading || "").toLowerCase().includes(s) || (fc.back_id || "").toLowerCase().includes(s));
+  return `
+    <div class="bjt-box" style="margin-top:0;margin-bottom:14px;">
+      <h4>📊 Ringkasan Total Bank Soal &amp; Kosakata BJT</h4>
+      <div style="font-size:14px;line-height:1.7;">
+        • <b>10 Paket Ujian = 251 Soal Lengkap</b> (4 paket 読解 = 124 soal; 3 paket 聴解 CD1 = 51 soal; 3 paket 聴読解 CD2 = 76 soal).<br/>
+        • <b>1.052 Kosakata &amp; Ekspresi Bisnis Unik</b>: <b>21</b> sangat sering keluar (≥10 soal), <b>72</b> sering keluar (≥5 soal), <b>301</b> berulang (≥2 soal).<br/>
+        • Klik kartu kosakata mana saja di bawah untuk langsung belajar arti, TTS Jepang, dan soal aslinya!
+      </div>
+    </div>
+    <div class="bjt-row" style="margin-bottom:12px;">
+      <input type="search" value="${esc(ST.sumSearch)}" placeholder="Cari dari 1.052 kosakata BJT (kanji, kana, arti)..." oninput="window.__bjtSumSearch(this.value)" style="flex:1;min-height:40px;padding:6px 12px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
+      <span class="bjt-tag g">${list.length} kosakata</span>
+    </div>
+    <div class="bjt-vgrid">
+      ${list.slice(0, 120).map(fc => `
+        <button type="button" class="bjt-vchip" onclick="window.__bjtModal('${esc(fc.front_jp).replace(/'/g, "\\'")}','${fc.id}')">
+          <div><b>#${fc.rank} ${esc(fc.front_jp)}</b> <span style="font-size:12px;color:var(--cyan);">${esc(fc.reading || "")}</span></div>
+          <div style="font-size:12.5px;color:var(--gray);margin-top:3px;">${esc(fc.back_id)}</div>
+          <div style="font-size:11px;color:var(--pink-light);font-weight:700;margin-top:5px;">Muncul di ${fc.corpus_question_hits} soal · Pelajari →</div>
+        </button>
+      `).join("")}
+    </div>
+    ${list.length > 120 ? `<div style="text-align:center;margin-top:12px;font-size:13px;color:var(--gray);">Menampilkan 120 teratas — ketik kata kunci di kotak cari untuk menyaring semua ${list.length} kosakata, atau buka tab <b>Flashcard</b>.</div>` : ""}
+  `;
+}
+
+function redraw() {
+  stopTts();
+  const root = document.getElementById("bjt-root");
+  if (!root) return;
+  let body = "";
+  if (ST.tab === "ujian") body = ST.examId ? renderUjianRunner() : renderUjianPicker();
+  else if (ST.tab === "flashcard") body = renderFlashcardTab();
+  else if (ST.tab === "silabus") body = renderSilabusTab();
+  else body = renderRangkumanTab();
+
+  root.innerHTML = `${renderTopHeader()}${body}`;
+
+  // Hook audio timeupdate for live synced subtitles
+  const audioEl = document.getElementById("bjt-audio");
+  if (audioEl && ST.examId) {
+    const qs = getQuestionsForExam(ST.examId);
+    const q = qs[ST.qIndex];
+    const segs = q?.subtitles || [];
+    audioEl.addEventListener("timeupdate", () => {
+      if (ST.ttsPlaying) return;
+      const t = audioEl.currentTime;
+      const idx = segs.findIndex(s => t >= (s.start || 0) - 0.15 && t <= (s.end || 9999) + 0.15);
+      highlightSub(idx);
+    });
+    audioEl.addEventListener("play", () => stopTts());
+  }
+}
+
+function openModal(word, fcId) {
+  const fc = findFc(fcId) || findFc(word);
+  let holder = document.getElementById("bjt-modal-holder");
+  if (!holder) { holder = document.createElement("div"); holder.id = "bjt-modal-holder"; document.body.appendChild(holder); }
+  const w = fc ? fc.front_jp : word;
+  const r = fc ? fc.reading : "";
+  const m = fc ? fc.back_id : "Istilah bisnis BJT";
+  const freq = fc ? fc.corpus_question_hits : 1;
+  const mast = fc && ST.mastered[fc.id];
+
+  holder.innerHTML = `
+    <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
+      <div class="bjt-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="bjt-tag b">PEMBELAJARAN CEPAT · Muncul di ${freq} soal</span>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtCloseModal()">✕</button>
+        </div>
+        <div style="text-align:center;background:rgba(13,16,36,.6);border:1px solid var(--border-light);border-radius:12px;padding:16px;margin-bottom:12px;">
+          <div style="font-size:30px;font-weight:800;">${esc(w)}</div>
+          ${r ? `<div style="font-size:15px;color:var(--cyan);margin-top:4px;">${esc(r)}</div>` : ""}
+          <div style="font-size:17px;font-weight:700;color:#6ee7b7;margin-top:8px;">${esc(m)}</div>
+        </div>
+        ${fc?.example_jp ? `<div class="bjt-box" style="margin-top:0;margin-bottom:12px;"><h4>Contoh di Soal BJT</h4><div>${esc(fc.example_jp)}</div>${fc.example_id ? `<div style="color:var(--gray);font-size:13px;margin-top:4px;">${esc(fc.example_id)}</div>` : ""}</div>` : ""}
+        <div class="bjt-row" style="margin-bottom:12px;">
+          <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(r || w).replace(/'/g, "\\'")}')">🔊 Putar TTS Jepang</button>
+          ${fc ? `<button type="button" class="btn sm ghost" onclick="window.__bjtModalMaster('${fc.id}')">${mast ? "✅ Sudah Hafal" : "✓ Tandai Hafal"}</button>` : ""}
+          ${fc ? `<button type="button" class="btn sm" onclick="window.__bjtModalToFc('${fc.id}')">🃏 Buka di Flashcard →</button>` : ""}
+        </div>
+        ${fc?.question_ids?.length ? `
+          <div style="font-size:12px;color:var(--gray);font-weight:700;margin-bottom:6px;">🔗 SOAL BJT YANG MEMAKAI ISTILAH INI:</div>
+          <div class="bjt-row">${fc.question_ids.slice(0, 8).map(qid => `<button type="button" class="bjt-vpill" onclick="window.__bjtJumpQId('${qid}')">${esc(qid)} →</button>`).join("")}</div>
+        ` : ""}
+      </div>
+    </div>
+  `;
+}
+
+// Global handlers for inline onclick
+window.__bjtTab = (t) => { ST.tab = t; if (t === "flashcard") { ST.fcDeckIds = null; ST.fcSource = null; } redraw(); };
+window.__bjtOpenExam = (eid, idx = 0) => { ST.tab = "ujian"; ST.examId = eid; ST.qIndex = idx; ST.examSubmitted = false; ST.subtitleMode = "hidden"; redraw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+window.__bjtCloseExam = () => { ST.examId = null; redraw(); };
+window.__bjtMode = (m) => { ST.mode = m; ST.examSubmitted = false; ST.subtitleMode = "hidden"; redraw(); };
+window.__bjtJumpIdx = (i) => { ST.qIndex = Math.max(0, i); if (ST.mode === "exam" && !ST.examSubmitted) ST.subtitleMode = "hidden"; redraw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+window.__bjtJumpQId = (qid) => {
+  window.__bjtCloseModal();
+  const hit = findExamOfQuestion(qid);
+  if (!hit) return;
+  ST.tab = "ujian"; ST.examId = hit.examId; ST.qIndex = hit.qIndex; ST.mode = "study";
+  redraw();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+window.__bjtPick = (n) => {
+  if (ST.mode === "exam" && ST.examSubmitted) return;
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q) return;
+  ST.answers[q.id] = n;
+  saveLocal();
+  redraw();
+};
+window.__bjtCheck = () => {
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q) return;
+  ST.revealed[q.id] = true;
+  if (q.subtitles?.length) {
+    ST.subtitleMode = "bilingual";
+    const ci = q.subtitles.findIndex(s => s.role === "clue");
+    if (ci >= 0) ST.openScript[`${q.id}#${ci}`] = true;
+  }
+  saveLocal();
+  redraw();
+};
+window.__bjtHide = () => {
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q) return;
+  delete ST.revealed[q.id];
+  delete ST.answers[q.id];
+  ST.subtitleMode = "hidden";
+  saveLocal();
+  redraw();
+};
+window.__bjtSubmitExam = () => { ST.examSubmitted = true; ST.subtitleMode = "bilingual"; redraw(); };
+window.__bjtResetExam = () => {
+  getQuestionsForExam(ST.examId).forEach(q => delete ST.answers[q.id]);
+  ST.examSubmitted = false; ST.subtitleMode = "hidden"; saveLocal(); redraw();
+};
+window.__bjtSubMode = (m) => { ST.subtitleMode = m; redraw(); };
+window.__bjtRewind = () => { const a = document.getElementById("bjt-audio"); if (a) a.currentTime = Math.max(0, a.currentTime - 5); };
+window.__bjtAudioRate = (r) => { const a = document.getElementById("bjt-audio"); if (a) a.playbackRate = r; };
+window.__bjtSpeak = (t) => speakJp(t);
+window.__bjtPlayClip = (s, e) => playClip(s, e);
+window.__bjtPlayTtsAll = () => {
+  if (ST.ttsPlaying) { stopTts(); return; }
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q?.subtitles?.length) return;
+  if (ST.subtitleMode === "hidden") { ST.subtitleMode = "bilingual"; redraw(); setTimeout(() => playTtsSeq(q.subtitles), 50); }
+  else playTtsSeq(q.subtitles);
+};
+window.__bjtSubClick = (i, s, e) => {
+  playClip(s, e);
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  const rev = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[q?.id]);
+  if (q && rev) {
+    ST.openScript[`${q.id}#${i}`] = true;
+    redraw();
+    setTimeout(() => document.getElementById(`bjt-sc-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  }
+};
+window.__bjtToggleScript = (i) => {
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q) return;
+  const k = `${q.id}#${i}`;
+  ST.openScript[k] = !ST.openScript[k];
+  redraw();
+};
+window.__bjtToggleAllScript = (open) => {
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q?.subtitles) return;
+  q.subtitles.forEach((_, i) => { if (open) ST.openScript[`${q.id}#${i}`] = true; else delete ST.openScript[`${q.id}#${i}`]; });
+  redraw();
+};
+window.__bjtModal = (w, fcId) => openModal(w, fcId);
+window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-holder"); if (h) h.innerHTML = ""; };
+window.__bjtModalMaster = (fcId) => { ST.mastered[fcId] = !ST.mastered[fcId]; saveLocal(); openModal("", fcId); };
+window.__bjtModalToFc = (fcId) => {
+  window.__bjtCloseModal();
+  const fc = DATA.fcById[fcId];
+  if (!fc) return;
+  const rel = DATA.flashcards.filter(x => x.id !== fcId && x.categories.some(c => fc.categories.includes(c))).slice(0, 29).map(x => x.id);
+  ST.fcDeckIds = [fcId, ...rel];
+  ST.fcDeckTitle = `Pembelajaran: ${fc.front_jp} (+ Sekategori)`;
+  ST.fcSource = ST.examId ? { examId: ST.examId, qIndex: ST.qIndex } : null;
+  ST.fcIndex = 0; ST.fcFlipped = false; ST.tab = "flashcard";
+  redraw();
+};
+window.__bjtEnterQuestionDeck = () => {
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q) return;
+  const ids = [], seen = new Set();
+  for (const v of (q.vocab_notes || [])) { const fc = findFc(v.fc_id || v.word); if (fc && !seen.has(fc.id)) { seen.add(fc.id); ids.push(fc.id); } }
+  for (const s of (q.subtitles || [])) for (const h of (s.vocab_hits || [])) { const fc = findFc(h.fc_id || h.word); if (fc && !seen.has(fc.id)) { seen.add(fc.id); ids.push(fc.id); } }
+  if (!ids.length) DATA.flashcards.slice(0, 20).forEach(f => ids.push(f.id));
+  ST.fcDeckIds = ids;
+  ST.fcDeckTitle = `Deck Pembelajaran Soal ${q.id} (${ids.length} Kosakata)`;
+  ST.fcSource = { examId: ST.examId, qIndex: ST.qIndex };
+  ST.fcIndex = 0; ST.fcFlipped = false; ST.tab = "flashcard";
+  redraw();
+};
+window.__bjtLearnOpt = (txt) => {
+  const fc = findFc(txt);
+  if (fc) openModal(fc.front_jp, fc.id);
+  else window.__bjtEnterQuestionDeck();
+};
+window.__bjtBackToQ = () => {
+  if (!ST.fcSource) return;
+  ST.tab = "ujian"; ST.examId = ST.fcSource.examId; ST.qIndex = ST.fcSource.qIndex;
+  redraw();
+};
+window.__bjtResetDeck = () => { ST.fcDeckIds = null; ST.fcSource = null; ST.fcIndex = 0; ST.fcFlipped = false; redraw(); };
+window.__bjtFcFilter = (v) => { ST.fcFilter = v; ST.fcIndex = 0; ST.fcFlipped = false; redraw(); };
+window.__bjtFcSearch = (v) => { ST.fcSearch = v; ST.fcIndex = 0; ST.fcFlipped = false; redraw(); };
+window.__bjtFcFlip = () => { ST.fcFlipped = !ST.fcFlipped; redraw(); };
+window.__bjtFcMove = (d) => { ST.fcIndex = Math.max(0, ST.fcIndex + d); ST.fcFlipped = false; redraw(); };
+window.__bjtFcMaster = (fcId) => { ST.mastered[fcId] = !ST.mastered[fcId]; saveLocal(); if (ST.mastered[fcId]) ST.fcIndex++; ST.fcFlipped = false; redraw(); };
+window.__bjtSilSearch = (v) => { ST.silSearch = v; redraw(); };
+window.__bjtSumSearch = (v) => { ST.sumSearch = v; redraw(); };
+
+async function renderBjtPage(initialTab = "ujian") {
+  stopTts();
+  if (!CTX?.state?.user) {
+    setTimeout(() => window.route && window.route("login"), 0);
+    return `<div class="panel">Memuat…</div>`;
+  }
+  if (!hasBjtAccess()) return renderLocked();
+  loadLocal();
+  ST.tab = initialTab;
+  try {
+    await ensureData();
+  } catch (e) {
+    return `<div class="panel bjt-wrap">${CSS}<h3>Gagal memuat data BJT</h3><p>${esc(e.message || e)}</p></div>`;
+  }
+  setTimeout(redraw, 0);
+  return `<div class="panel bjt-wrap">${CSS}<div id="bjt-root">Memuat BJT Business Japanese Center…</div></div>`;
+}
+
+export const BJT_ROUTES = {
+  bjt: () => renderBjtPage("ujian"),
+  "bjt-ujian": () => renderBjtPage("ujian"),
+  "bjt-flashcard": () => renderBjtPage("flashcard"),
+  "bjt-silabus": () => renderBjtPage("silabus"),
+  "bjt-rangkuman": () => renderBjtPage("rangkuman")
+};
