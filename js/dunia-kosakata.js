@@ -9,7 +9,7 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { JP, labelId } from "./dunia-label.js?v=20261231b";
+import { JP, labelId } from "./dunia-label.js?v=20261231d";
 import { romaji } from "./dunia-kata-taman.js?v=20261230a";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 非常口[ひじょうぐち]|pintu darurat; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
@@ -37,6 +37,28 @@ const KOSA = {
   "Keberangkatan": ["Shuppatsu artinya keberangkatan. Untuk penerbangan internasional, datanglah sekitar dua sampai tiga jam sebelumnya.", "搭乗口[とうじょうぐち]|gerbang naik pesawat; 旅券[りょけん]|paspor; 出国[しゅっこく]|keluar dari suatu negara", "", "出発[しゅっぱつ]"],
   "Stasiun monorel": ["Monorēru adalah kereta satu rel. Dari Haneda, monorel berjalan sampai Hamamatsuchō di pusat Tokyo, tidak jauh dari Tokyo Tower.", "駅[えき]|stasiun; 電車[でんしゃ]|kereta; 切符[きっぷ]|tiket", "", "モノレール駅[えき]"],
   "Taksi": ["Pintu belakang taksi Jepang dibuka dan ditutup oleh sopirnya, jadi tidak perlu kamu pegang. Tip juga tidak perlu.", "運転手[うんてんしゅ]|sopir; 料金[りょうきん]|tarif; 止[と]まる|berhenti", "", "タクシー"],
+  // Shibuya
+  "Stasiun Shibuya": ["Salah satu stasiun tersibuk di Jepang. Kalau mau ke patung anjing, cari pintu keluar bertuliskan ハチ公口 (Hachikō-guchi).", "改札[かいさつ]|gerbang tiket; 乗[の]り換[か]え|ganti kereta; 電車[でんしゃ]|kereta", "渋谷駅[しぶやえき]で電車[でんしゃ]に乗[の]ります。|Saya naik kereta di Stasiun Shibuya."],
+  "Patung Hachiko": ["Hachikō adalah anjing Akita yang terus menunggu tuannya di stasiun selama hampir sepuluh tahun setelah tuannya meninggal. Sekarang patungnya jadi tempat janjian paling terkenal di Tokyo.", "犬[いぬ]|anjing; 待[ま]つ|menunggu; 約束[やくそく]|janji", ""],
+  "Penyeberangan Shibuya": ["Saat lampu hijau, semua kendaraan berhenti dan orang menyeberang ke segala arah, termasuk menyilang. Karena itu disebut scramble, artinya campur aduk.", "渡[わた]る|menyeberang; 信号[しんごう]|lampu lalu lintas; 斜[なな]め|miring, diagonal", ""],
+  "Shirose 100 · Belanja": ["Kaimono artinya belanja. Menara bulat di persimpangan Shibuya ini isinya toko baju anak muda. Tulisan 新春服 di papannya berarti baju tahun baru.", "服[ふく]|baju; 店[みせ]|toko; 流行[りゅうこう]|tren", "渋谷[しぶや]で服[ふく]を買[か]います。|Saya membeli baju di Shibuya."],
+  "Kafe & Buku · Cerita": ["Kafe yang digabung dengan toko buku. Dari jendela atasnya orang suka menonton keramaian penyeberangan.", "本[ほん]|buku; 飲[の]み物[もの]|minuman; 読[よ]む|membaca", "カフェで本[ほん]を読[よ]みます。|Saya membaca buku di kafe."],
+  "Toko Musik · Choukai": ["Ongaku artinya musik: 音 (suara) dan 楽 (senang). Di toko ini kamu bisa melatih pendengaran.", "歌[うた]|lagu; 聞[き]く|mendengar; 歌手[かしゅ]|penyanyi", "毎日[まいにち]音楽[おんがく]を聞[き]きます。|Saya mendengarkan musik setiap hari."],
+  "Game Center": ["Tempat main mesin permainan, sering disingkat ゲーセン (gēsen). Mesin capit boneka disebut クレーンゲーム (kurēn gēmu).", "遊[あそ]ぶ|bermain; 機械[きかい]|mesin; 百円玉[ひゃくえんだま]|koin 100 yen", "友達[ともだち]とゲームセンターで遊[あそ]びます。|Saya bermain di game center dengan teman."],
+  "Gang ramen": ["Yokochō adalah gang kecil yang penuh tempat makan. Di gang ramen kamu bisa membandingkan rasa miso, shoyu, dan shio.", "味噌[みそ]|miso; 醤油[しょうゆ]|kecap asin; 塩[しお]|garam", ""],
+  "Department store": ["Hyakkaten berarti toko seratus barang. Sehari-hari orang lebih sering menyebutnya デパート (depāto). Lantai bawah tanahnya biasanya penuh makanan dan disebut デパ地下 (depa-chika).", "階[かい]|lantai; 売[う]り場[ば]|bagian penjualan; 地下[ちか]|bawah tanah", ""],
+  "Pos polisi": ["Kōban adalah pos polisi kecil di dekat stasiun dan perempatan. Tempat bertanya jalan, melapor barang hilang, atau menyerahkan barang temuan.", "警察官[けいさつかん]|polisi; 道[みち]|jalan; 落[お]とし物[もの]|barang hilang", ""],
+  // Shinjuku
+  "Stasiun Shinjuku": ["Tercatat di Guinness sebagai stasiun tersibuk di dunia, dengan sekitar 200 pintu keluar. Di papan ini tertulis 東口, pintu timur. Orang Jepang pun sering tersesat di sini.", "東口[ひがしぐち]|pintu timur; 西口[にしぐち]|pintu barat; 迷[まよ]う|tersesat", "新宿駅[しんじゅくえき]はとても大[おお]きいです。|Stasiun Shinjuku sangat besar."],
+  "Gerbang Kabukicho": ["Kawasan hiburan malam terbesar di Tokyo: bioskop, karaoke, dan rumah makan. Namanya dari rencana membangun gedung kabuki yang akhirnya tidak jadi.", "夜[よる]|malam; 門[もん]|gerbang; 賑[にぎ]やか|ramai", ""],
+  "Bioskop naga": ["Eigakan artinya bioskop: 映画 (film) ditambah 館 (gedung). Naga di atapnya terinspirasi monster raksasa yang mengintip dari atap hotel di Kabukicho.", "映画[えいが]|film; 席[せき]|kursi; 切符[きっぷ]|tiket", ""],
+  "Kucing raksasa": ["Kyodai berarti raksasa. Layarnya melengkung di sudut gedung, jadi kucingnya kelihatan tiga dimensi dan seolah keluar dari layar, padahal cuma gambar.", "猫[ねこ]|kucing; 画面[がめん]|layar; 立体[りったい]|tiga dimensi", ""],
+  "Gang kenangan": ["Omoide berarti kenangan. Deretan kedai mungil di sebelah stasiun ini tumbuh dari pasar setelah perang, dan satu kedai cuma muat beberapa orang.", "思[おも]い出[で]|kenangan; 焼[や]き鳥[とり]|sate ayam; 狭[せま]い|sempit", ""],
+  "Golden Gai · Kaiwa": ["Gai berarti kawasan jalan. Di gang sempit ini berjejer sekitar 200 bar mungil, jadi orang gampang mengobrol dengan yang duduk di sebelahnya. Cocok untuk latihan kaiwa.", "話[はな]す|berbicara; 隣[となり]|sebelah; 狭[せま]い|sempit", "隣[となり]の人[ひと]と話[はな]しました。|Saya mengobrol dengan orang di sebelah.", "ゴールデン街[がい]"],
+  "Toko Buku · Rangkuman": ["Honya artinya toko buku. Toko besar di Shinjuku punya satu bagian khusus buku pelajaran bahasa Jepang untuk orang asing.", "辞書[じしょ]|kamus; 文法[ぶんぽう]|tata bahasa; 探[さが]す|mencari", "本屋[ほんや]で辞書[じしょ]を探[さが]しています。|Saya sedang mencari kamus di toko buku."],
+  "Toko elektronik": ["Kaden artinya alat elektronik rumah tangga. Di toko besar seperti ini turis bisa belanja bebas pajak, 免税 (menzei), dengan menunjukkan paspor.", "免税[めんぜい]|bebas pajak; 保証[ほしょう]|garansi; 値段[ねだん]|harga", ""],
+  "Menara kembar": ["Tochō adalah kantor pemerintah Tokyo. Tingginya 243 meter, dan ruang pandang di lantai 45 bisa dikunjungi gratis.", "展望室[てんぼうしつ]|ruang pandang; 無料[むりょう]|gratis; 高[たか]い|tinggi", ""],
+
   // pintu keluar
   "Keluar": KELUAR, "Ke halaman": KELUAR, "Keluar dari arena": KELUAR,
   "Ke Sendagi": ["Sendagi adalah lingkungan perumahan tua di Bunkyo, Tokyo, yang masih punya banyak gang kecil dan toko lama. Akhiran へ (dibaca e) artinya ke arah.", "町[まち]|kota, lingkungan; 道[みち]|jalan; 帰[かえ]る|pulang", "千駄木[せんだぎ]へ帰[かえ]ります。|Saya pulang ke Sendagi.", "千駄木[せんだぎ]"],
@@ -192,6 +214,8 @@ const KOSA = {
 const KOTAK = {
   akihabara: { "Halte bus": [11.5, 81.5, 14.3, 10.5], "Game center": [8.8, 26.5, 18, 31], "Toko elektronik": [0, 29.5, 8.8, 28], "Toko manga": [26.8, 28.5, 13, 29], "Komponen radio": [60, 24.5, 14.8, 33], "Maid café": [75, 30.5, 11, 27], "Stasiun Akihabara": [86, 38.2, 14, 19.5], "Kios takoyaki": [64.4, 73, 7.4, 13.2] },
   asakusa: { "Halte bus": [11, 81.5, 14.5, 10.5], "Kaminarimon": [38.8, 57.5, 22.6, 27.5], "Jalan Nakamise": [43, 43.5, 14, 14], "Kuil Sensoji": [35, 3.5, 30, 24.5], "Pagoda": [15.2, 6, 9.6, 34], "Ramalan": [31.8, 32.2, 6, 9], "Toko senbei": [68.7, 43, 14.3, 21], "Becak Jepang": [66, 82.3, 7.3, 9.5] },
+  shibuya: { "Stasiun Shibuya": [73.5, 62.5, 26, 24], "Halte bus": [17.4, 90, 13.5, 8.5], "Patung Hachiko": [56.5, 68.5, 10, 17], "Shirose 100 · Belanja": [10.8, 17.5, 11.8, 39], "Kafe & Buku · Cerita": [41, 13, 13.2, 32.5], "Toko Musik · Choukai": [71.8, 0, 10.8, 21.5], "Game Center": [40.3, 1.5, 7.3, 11.5], "Gang ramen": [23.6, 4.2, 8.4, 23], "Department store": [70.3, 23.4, 13.7, 29.5], "Pos polisi": [68.4, 69.5, 5.4, 10.5] },
+  shinjuku: { "Stasiun Shinjuku": [1.5, 71.5, 31.5, 21.5], "Halte bus": [57, 79, 13.5, 7.2], "Gerbang Kabukicho": [44, 52.2, 12, 5.8], "Bioskop naga": [43.3, 8.2, 13.4, 29], "Kucing raksasa": [68.5, 4.6, 12.3, 27], "Gang kenangan": [1.2, 36, 32.7, 12.5], "Golden Gai · Kaiwa": [61.8, 51, 38, 11.7], "Toko Buku · Rangkuman": [57.6, 2, 8, 22], "Toko elektronik": [84, 7.5, 12.2, 23.5], "Menara kembar": [1.5, 0, 14.8, 31], "Pos polisi": [38.5, 75, 6.5, 10] },
   haneda: { "Halte bus": [11.7, 69.3, 13.9, 10.5], "Kedatangan": [19, 58.6, 13, 7], "Masuk lobi Penerbangan": [34.2, 56.8, 31.8, 8.5], "Keberangkatan": [68, 58.6, 13.2, 7], "Stasiun monorel": [0, 56.8, 11, 7.5], "Taksi": [58.6, 75.8, 16.9, 9.5] },
   kerajaan: { "Shirose House": [60, 23, 12, 28], "Shirose Mart": [10, 67.5, 16.2, 17], "Klinik": [26.5, 66.5, 10, 18], "Bar Shirose · Game": [90.8, 31.7, 8.2, 18], "Halte bus": [.8, 65.3, 12.5, 7], "Akademi": [23.1, 37, 8.6, 18], "Toko Baju": [41.4, 34.2, 8, 17.5],
     "Salon": [55.4, 17.3, 4.8, 17.5], "Perpustakaan": [51.9, 0, 8, 18.7], "Kuil Hafalan": [28.5, 23.3, 4.7, 12.4], "Juku · Ujian": [62.6, 81, 8.6, 17.6], "Kafe Cerita": [52.2, 58.5, 8.4, 18.5] },
@@ -206,6 +230,23 @@ const KOTAK = {
 const TANAMAN = (k) => ["Tanaman hias", "観葉植物[かんようしょくぶつ]", k, "Tanaman yang dipelihara untuk dinikmati daunnya. Potnya disebut 植木鉢 (uekibachi).", "葉[は]|daun; 緑[みどり]|hijau; 水[みず]|air", "植物[しょくぶつ]に水[みず]をやります。|Saya menyiram tanaman."];
 const SEPEDA = (k) => ["Sepeda", "自転車[じてんしゃ]", k, "Kendaraan harian banyak orang Jepang. Parkirnya harus di tempat khusus, 駐輪場 (chūrinjō). Kalau sembarangan, sepedanya bisa diangkut petugas.", "乗[の]る|naik; 鍵[かぎ]|kunci; 止[と]める|memarkir", "自転車[じてんしゃ]で学校[がっこう]へ行[い]きます。|Saya pergi ke sekolah naik sepeda."];
 const LAIN = {
+  shibuya: [
+    ["Layar raksasa", "大型[おおがた]ビジョン", [42.2, 25.5, 10.7, 13], "Layar iklan besar di dinding gedung. Tulisannya 日本へようこそ, selamat datang di Jepang.", "広告[こうこく]|iklan; 画面[がめん]|layar; 大[おお]きい|besar", "大[おお]きい画面[がめん]に富士山[ふじさん]が見[み]えます。|Di layar besar terlihat Gunung Fuji."],
+    ["Kereta", "電車[でんしゃ]", [83, 14, 8.5, 36], "Kereta hijau yang berputar mengelilingi pusat Tokyo. Satu putaran sekitar satu jam dan lewat Shibuya, Shinjuku, serta Ueno.", "緑[みどり]|hijau; 駅[えき]|stasiun; 次[つぎ]|berikutnya", "電車[でんしゃ]が来[き]ました。|Keretanya datang."],
+    ["Lampu lalu lintas", "信号[しんごう]", [[36.6, 42.3, 2.5, 5.2], [56.5, 42.5, 2.4, 5.2], [35, 63.2, 2.6, 5.5], [58.6, 63, 2.6, 5.5]], "Lampu hijau di Jepang disebut 青 (ao), biru, bukan 緑 (midori). Itu kebiasaan lama yang masih dipakai sampai sekarang.", "青[あお]|hijau (lampu), biru; 赤[あか]|merah; 止[と]まる|berhenti", "信号[しんごう]が青[あお]になりました。|Lampunya sudah hijau."],
+    ["Gerbang Center-gai", "センター街[がい]", [33.7, 36.4, 7, 5.6], "Jalan pejalan kaki yang ramai anak muda, penuh toko baju, makanan cepat saji, dan game center.", "若者[わかもの]|anak muda; 歩[ある]く|berjalan kaki; 店[みせ]|toko", "センター街[がい]を歩[ある]きます。|Saya berjalan di Center-gai."],
+    ["Kedai gyudon", "牛丼[ぎゅうどん]", [.3, 66.5, 11.4, 21], "Nasi dengan irisan daging sapi manis asin. Murah, cepat, dan kedainya buka 24 jam, 24時間 (nijūyo-jikan).", "牛肉[ぎゅうにく]|daging sapi; ご飯[はん]|nasi; 安[やす]い|murah", "牛丼[ぎゅうどん]を一[ひと]つください。|Minta satu gyudon."],
+    ["Kafe manga", "まんが喫茶[きっさ]", [23, 62, 10.5, 24.5], "Kafe tempat membaca komik sepuasnya, bayarnya per jam. Biasanya ada komputer dan bilik pribadi. Singkatannya まんきつ (mankitsu).", "読[よ]む|membaca; 時間[じかん]|jam, waktu; 個室[こしつ]|bilik pribadi", "まんが喫茶[きっさ]で漫画[まんが]を読[よ]みます。|Saya membaca komik di kafe manga."],
+    ["Pencakar langit", "超高層[ちょうこうそう]ビル", [93.2, 0, 6.8, 50], "Gedung yang sangat tinggi. Dari atapnya Shibuya terlihat seperti maket, apalagi malam hari.", "高[たか]い|tinggi; 屋上[おくじょう]|atap; 景色[けしき]|pemandangan", "屋上[おくじょう]から景色[けしき]を見[み]ます。|Saya melihat pemandangan dari atap."],
+  ],
+  shinjuku: [
+    ["Menara kepompong", "高層[こうそう]ビル", [20.8, 0, 8.2, 31], "Gedung berbentuk kepompong yang isinya sekolah. Bentuk itu lambang murid yang dirawat sampai siap terbang.", "学校[がっこう]|sekolah; 学生[がくせい]|murid; 形[かたち]|bentuk", "このビルの中[なか]に学校[がっこう]があります。|Di dalam gedung ini ada sekolah."],
+    ["Air mancur", "噴水[ふんすい]", [49, 80.5, 6.2, 8.2], "Air mancur di alun-alun depan stasiun, tempat orang duduk sambil menunggu teman.", "水[みず]|air; 広場[ひろば]|alun-alun; 涼[すず]しい|sejuk", "噴水[ふんすい]の前[まえ]で待[ま]っています。|Saya menunggu di depan air mancur."],
+    ["Toko obat", "ドラッグストア", [75.7, 36, 10, 13.7], "Menjual obat, kosmetik, sampo, sampai camilan. Harganya sering lebih murah daripada minimarket.", "薬[くすり]|obat; 化粧品[けしょうひん]|kosmetik; 安[やす]い|murah", "ドラッグストアで薬[くすり]を買[か]います。|Saya membeli obat di toko obat."],
+    ["Kedai ramen", "ラーメン屋[や]", [87.3, 36, 11, 13.7], "Akhiran 屋 (ya) berarti toko atau kedai. Banyak kedai ramen di Shinjuku buka sampai lewat tengah malam.", "麺[めん]|mi; 熱[あつ]い|panas; 並[なら]ぶ|mengantre", "ラーメン屋[や]の前[まえ]に人[ひと]が並[なら]んでいます。|Orang mengantre di depan kedai ramen."],
+    ["Karaoke", "カラオケ", [42, 39, 2.2, 11], "Singkatan dari 空 (kara, kosong) dan オーケストラ (ōkesutora): orkestra kosong, alias musik tanpa penyanyi. Bayarnya per jam per orang.", "歌[うた]う|menyanyi; 部屋[へや]|ruangan; 声[こえ]|suara", "カラオケで日本[にほん]の歌[うた]を歌[うた]います。|Saya menyanyikan lagu Jepang di karaoke."],
+    ["Kereta jingga", "電車[でんしゃ]", [45.5, 90.5, 54.5, 9.5], "Kereta jingga ini jalur cepat dari Shinjuku ke Stasiun Tokyo. Kereta cepat disebut 快速 (kaisoku), yang berhenti di semua stasiun 各駅停車 (kakueki teisha).", "快速[かいそく]|kereta cepat; 速[はや]い|cepat; 駅[えき]|stasiun", "この電車[でんしゃ]は速[はや]いです。|Kereta ini cepat."],
+  ],
   haneda: [
     ["Pesawat", "飛行機[ひこうき]", [[62, 2.3, 15.4, 14.2], [26.9, 6, 13.6, 12.5], [12.5, 13.3, 19.5, 25], [40.2, 13.3, 19.6, 25], [68, 13.3, 19.6, 25]], "Pesawat terbang. 飛 berarti terbang, 機 berarti mesin. Pesawat yang lepas landas disebut 離陸 (ririku), yang mendarat 着陸 (chakuriku).", "飛[と]ぶ|terbang; 空[そら]|langit; 乗[の]る|naik", "飛行機[ひこうき]に乗[の]ります。|Saya naik pesawat."],
     ["Landasan pacu", "滑走路[かっそうろ]", [0, 11.5, 26, 6.5], "Jalur panjang tempat pesawat lepas landas dan mendarat. Haneda punya empat landasan.", "長[なが]い|panjang; 離陸[りりく]|lepas landas; 着陸[ちゃくりく]|mendarat", "滑走路[かっそうろ]はとても長[なが]いです。|Landasannya sangat panjang."],

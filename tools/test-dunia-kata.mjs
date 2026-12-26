@@ -47,7 +47,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
     ok(!salah.length, "data semua benda lengkap dan bisa diketuk " + salah.join("; "));
   }
   // tiap benda di tiap layar: terlihat utuh dan tidak tertutup kartunya
-  for (const id of ["kerajaan", "desa", "konbini", "klinik", "kafe", "sekolah", "halaman", "aula", "pelabuhan", "pulau-kaigo", "arena", "baju", "kelas-n5", "ueno", "sudou", "haneda", "tokyotower", "kamar"].filter(id => !process.env.TEMPAT || id === "kamar" || process.env.TEMPAT.split(",").includes(id))) {   // kamar terakhir: tes ketuk di bawah memakai kamar
+  for (const id of ["kerajaan", "desa", "konbini", "klinik", "kafe", "sekolah", "halaman", "aula", "pelabuhan", "pulau-kaigo", "arena", "baju", "kelas-n5", "ueno", "sudou", "haneda", "tokyotower", "shibuya", "shinjuku", "kamar"].filter(id => !process.env.TEMPAT || id === "kamar" || process.env.TEMPAT.split(",").includes(id))) {   // kamar terakhir: tes ketuk di bawah memakai kamar
     if (!await pg.evaluate(id => !!window.__m.SCENES[id], id)) continue;
     await pg.evaluate(id => DN.pergi(id), id); await pg.waitForFunction(() => document.querySelector(".dn-muat.selesai") || !document.querySelector(".dn-muat"), null, { timeout: 30000 }); await pg.waitForTimeout(900);
     if (foto && id !== "kamar") { await pg.screenshot({ path: `${foto}/peta-${nama}-${id}.png` }); await pg.evaluate(() => DN.kata(1)); await pg.waitForTimeout(700); await pg.screenshot({ path: `${foto}/zoom-${nama}-${id}.png` }); await pg.evaluate(() => DN.tutupDlg()); }
