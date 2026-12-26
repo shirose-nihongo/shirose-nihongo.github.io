@@ -233,6 +233,37 @@ export async function buat3D(svgTeks, nAura = 0, bentuk = {}) {
   return grup;
 }
 
+/* pose selfie: tangan di sisi `pegang` (+1/-1 = sumbu x) menyodor ke kamera seperti memegang HP, tangan satunya naik membentuk peace ✌️ */
+export function poseSelfie(grup, pegang, kulit) {
+  const BAHU = new THREE.Vector3(48, 212, 0), Z = new THREE.Vector3(0, 0, 1), X = new THREE.Vector3(1, 0, 0), v = new THREE.Vector3();
+  const putarTitik = (s, w) => {   // w 0..1: melengkung halus mulai dari bahu
+    const pusat = BAHU.clone().setX(BAHU.x * s);
+    v.sub(pusat);
+    if (s === pegang) v.applyAxisAngle(X, -.95 * w).applyAxisAngle(Z, s * .8 * w);
+    else v.applyAxisAngle(Z, s * 2.55 * w).add(new THREE.Vector3(0, 0, 34 * w));
+    return v.add(pusat);
+  };
+  const ujung = { [-pegang]: [] };
+  for (const m of grup.children) {
+    if (m.name !== "tangan") continue;
+    const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i); const s = v.x < 0 ? -1 : 1;
+      if (s !== pegang) ujung[s].push(v.clone());
+      putarTitik(s, halus(0, 45, BAHU.y - v.y)); p.setXYZ(i, v.x, v.y, v.z);
+    }
+    p.needsUpdate = true; m.geometry.computeVertexNormals();
+  }
+  const s = -pegang, t = ujung[s]; if (!t.length) return;
+  const bawah = Math.min(...t.map(a => a.y)), telapak = t.filter(a => a.y < bawah + 16).reduce((a, b) => a.add(b), new THREE.Vector3()).divideScalar(t.filter(a => a.y < bawah + 16).length);
+  v.copy(telapak); putarTitik(s, 1);
+  const bahan = new THREE.MeshStandardMaterial({ color: kulit, roughness: .8 });
+  for (const sudut of [-.3, .3]) {   // dua jari
+    const jari = new THREE.Mesh(new THREE.CapsuleGeometry(5.5, 24, 4, 10), bahan);
+    jari.position.set(v.x - Math.sin(sudut) * 20, v.y + Math.cos(sudut) * 20, v.z + 6); jari.rotation.z = sudut; jari.castShadow = true; grup.add(jari);
+  }
+}
+
 /** putar karakter; aura selalu menghadap kamera di belakang badan */
 export function putar(grup, sudut) {
   grup.rotation.y = sudut;
