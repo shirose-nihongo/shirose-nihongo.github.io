@@ -25,8 +25,7 @@ if (ada) {
   cek(!/Ganti baju/.test(await pg.locator("#dn-dlg").innerText()), "kartu profil tanpa tombol ganti baju");
   await pg.evaluate(() => DN.tutupDlg());
   const lemari = pg.locator(".dn-act button", { hasText: "Lemari" });
-  await pg.locator(".dn-lb-kt", { hasText: "Ganti baju" }).evaluate(b => b.click());   // papan nama lemari -> kartu kosakata -> jalan ke sana
-  await pg.locator("#dn-dlg .dn-kt-j").evaluate(b => b.click());
+  await pg.locator(".dn-lb-kt", { hasText: "Ganti baju" }).evaluate(b => b.click());   // papan nama lemari diketuk dari jauh = jalan ke sana
   await lemari.first().waitFor({ state: "attached", timeout: 30000 }).catch(() => {});
   await lemari.first().evaluate(b => b.click()).catch(e => console.error(e.message.split("\n")[0]));
   cek(await pg.waitForFunction(() => /Wardrobe/.test(document.getElementById("app").innerText) && document.querySelectorAll("#app .item-card").length > 3, null, { timeout: 30000 }).then(() => true, () => false), "lemari di kamar membuka ganti baju");
