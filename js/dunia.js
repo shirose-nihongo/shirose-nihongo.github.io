@@ -8,7 +8,7 @@ import { papanNama, furi } from "./dunia-label.js?v=20261231b";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261230f";   // benda yang bisa diketuk
 import { lengkapi } from "./dunia-kosakata.js?v=20261231b";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
-import { Musik, GAYA } from "./musik.js?v=20261231d";
+import { Musik, GAYA } from "./musik.js?v=20261232a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261230f";
 import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261231b";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
@@ -30,7 +30,7 @@ export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228a";
-import { pasangRumah } from "./dunia-rumah.js?v=20261229a";   // tidur, masak, kartu profil
+import { pasangRumah } from "./dunia-rumah.js?v=20261232a";   // tidur, masak, kartu profil
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261229d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261231a";
@@ -363,7 +363,7 @@ let W = null;              // keadaan dunia yang sedang jalan
 
 const root = () => document.getElementById("dn-root");
 for (const sc of Object.values(SCENES)) for (const t of sc.titik) if (t.kata) t.kata = [...t.kata, ...(KATA_TAMBAH[t.label] || [])];
-const stop = () => { simpanPos(); if (W) { clearInterval(W.gerakT); cancelAnimationFrame(W.raf); document.removeEventListener("keydown", W.kd); document.removeEventListener("keyup", W.ku); window.removeEventListener("resize", W.rs); W = null; } document.body.classList.remove("dn-aktif"); Musik.berhenti(); };
+const stop = () => { simpanPos(); if (W) { clearInterval(W.gerakT); cancelAnimationFrame(W.raf); document.removeEventListener("keydown", W.kd); document.removeEventListener("keyup", W.ku); window.removeEventListener("resize", W.rs); W = null; } document.body.classList.remove("dn-aktif"); Musik.tutupPeta(); };
 const simpanPos = () => { if (W && W.pos) window.__duniaPos = { s: W.scene, x: W.pos.x, y: W.pos.y }; };
 
 /* di dunia SSW (pelabuhan & pulau) pemain menjadi KING SSW: wajah tetap milik pemain, tapi rambut jabrik, mahkota, dan jubah */
@@ -390,6 +390,17 @@ function penanda(t) {
 
 const suaraSaya = () => (karSaya().body === "female" ? "w" : "c");
 const GAYA_JALAN = () => { try { return gayaJalan(senjataFx(karSaya().equipped?.item_tangan)); } catch (e) { return "k-kosong"; } };
+/* bunyi saat pindah tempat, disusul bunyi khas tempat yang baru didatangi */
+const TIBA = { haneda: "bandara", sekolah: "bel", asakusa: "kuil", kuil: "kuil", arena: "bos", konbini: "toko", serbaada: "toko", kafe: "toko", ramen: "toko", baju: "toko", salon: "toko", lapakbuku: "toko" };
+function bunyiPindah(ke, dari) {
+  if (!SCENES[dari]) return;
+  const dua = (f) => f(ke) && f(dari), bis = dua(k => BUS.some(([b]) => b === k));
+  if (dua(k => /^shi(buya|njuku)$/.test(k))) Musik.sfx("kereta"); else if (bis) Musik.sfx("bus"); else if (dua(k => /^(pelabuhan|pulau)/.test(k))) Musik.sfx("perahu"); else if (!dua(k => SCENES[k].luas)) Musik.sfx("pintu");
+  if (TIBA[ke] && SCENES[dari].induk !== ke) setTimeout(() => { if (W?.scene === ke) Musik.sfx(TIBA[ke]); }, bis ? 2600 : 500);
+}
+/* benda yang dilihat → bunyinya */
+const BUNYI = [[/Kuil|Balai Benten|Gubuk|Pagoda/, "doa"], [/おみくじ/, "omikuji"], [/Keberangkatan/, "pesawat"], [/Kedatangan/, "koper"], [/Stasiun/, "monorel"], [/Taksi/, "taksi"], [/Becak/, "becak"], [/Penyeberangan/, "lampu"], [/^Tokyo Tower|Menara kembar/, "menara"], [/Koinobori|Tanjakan/, "angin"],
+  [/Game center/, "arkade"], [/krep|takoyaki|dango|senbei|Gang (ramen|kenangan)/, "goreng"], [/Mesin minuman|Kopi & ATM/, "kaleng"], [/perahu|air terjun|kolam|Teratai|Akuarium/, "cipratan"], [/Rak buku|Majalah|manga/, "halaman"]];
 function masukScene(id, dariId) {
   const sc = SCENES[id]; if (!sc) return;
   const el = root(); if (!el) return;
@@ -479,7 +490,7 @@ function masukScene(id, dariId) {
   };
   mini.onclick = (e) => { if (e.target === mini) mini.classList.remove("buka"); };
   ukur();
-  if (id === "pelabuhan" || id.startsWith("pulau")) Musik.laut(); else Musik.lobi(id.startsWith("desa") ? "desa" : "kerajaan");
+  Musik.peta(id, suasana()); bunyiPindah(id, dariId); W.dBunyi = null;
   // layar "Memuat…" sampai gambar peta selesai dimuat, supaya tidak ada kilatan kosong saat pindah dunia
   const kj = KANJI[id] || (id.startsWith("pulau") ? "島" : "世");
   const tut = document.createElement("div"); tut.className = "dn-muat";
@@ -607,6 +618,7 @@ function loop(t0) {
   if (!root()) { stop(); return; }   // halaman sudah pindah
   const now = performance.now(), dt = Math.min(.05, (now - (W.t || now)) / 1000); W.t = now;
   if (now - W.masuk > 6000 && Grafik.pantau(now)) terapGrafik();   // 6 detik pertama selalu berat (memuat gambar), tidak dihitung
+  if (W.dialog !== W.dBunyi) { Musik.sfx(!W.dialog ? "tutup" : NPC[W.dialog] && !Suara.aktif() ? "ngomong" : "buka"); W.dBunyi = W.dialog; }   // kotak dialog dibuka / ditutup
   let dx = 0, dy = 0;
   if (W.keys.left) dx -= 1; if (W.keys.right) dx += 1; if (W.keys.up) dy -= 1; if (W.keys.down) dy += 1;
   if ((dx || dy) && W.zoom) DN.tutupDlg();   // mulai jalan = kamera kembali ke karakter
@@ -630,7 +642,7 @@ function loop(t0) {
     tampil();
   }
   const meA = document.getElementById("dn-me"); if (meA) meA.classList.toggle("jalan", !!(dx || dy) && !(W.tbk > now));
-  if (dx || dy) Musik.langkah(W.scene === "pelabuhan" || W.scene.startsWith("pulau"));   // animasi langkah hanya saat bergerak
+  if (dx || dy) Musik.langkah();   // animasi langkah hanya saat bergerak
   if (!W.jalur && !(dx || dy)) { const m = document.getElementById("dn-tuju"); if (m && !m.hidden) m.hidden = true; }
   W.wdt = (W.wdt || 0) + dt; if ((W.wk = (W.wk || 0) + 1) % 2 === 0) { gerakWarga(W.wdt); W.wdt = 0; }   // warga digeser tiap 2 frame (30 fps cukup untuk langkah pelan, hemat render)
   const t = dekat(), wd = wargaDekat(), act = document.getElementById("dn-act");
@@ -690,7 +702,7 @@ const DN = window.DN = {
     const lg = document.getElementById("dn-sr-log"); if (lg) lg.scrollTop = lg.scrollHeight;
     const i = document.getElementById("dn-sr-i"); if (i) i.focus({ preventScroll: true });
   },
-  shiriKirim() { const Z = W.shiri, i = document.getElementById("dn-sr-i"); if (!Z || !i) return; Z.pesan = jawabShiri(Z.S, i.value) || ""; DN.shiriTampil(); },
+  shiriKirim() { const Z = W.shiri, i = document.getElementById("dn-sr-i"); if (!Z || !i) return; Z.pesan = jawabShiri(Z.S, i.value) || ""; Musik.sfx(Z.S.tamat ? (Z.S.hasil === "menang" ? "menang" : "kalah") : Z.pesan ? "salah" : "benar"); DN.shiriTampil(); },
   shiriPetunjuk() { const Z = W.shiri; if (!Z) return; const k = petunjuk(Z.S); Z.pesan = k ? `Petunjuk: ${k} (${arti(k)})` : "Tidak ada petunjuk, kamu bisa menang!"; DN.shiriTampil(); },
   pilih(ssw) {
     const el = root(), a = ANAK[ssw]; if (!el || !a) return;
@@ -715,6 +727,7 @@ const DN = window.DN = {
     const el = root(); if (!el) return;
     W.dialog = "info"; W.infoT = t; W.infoI = i % t.kata.length; document.getElementById("dn-dlg")?.remove();
     const [jp, baca, arti] = t.kata[W.infoI], klip = Suara.kunci(jp); Suara.putar(klip);
+    if (!i) Musik.sfx(BUNYI.find(([re]) => re.test(t.label))?.[1], .7);
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${esc(t.label)}</b><p class="dn-jp">「${esc(jp)}」 ${tombolSuara(klip)}</p><p><i>${esc(baca)}</i><br>${esc(arti)}</p>${t.catatan ? `<p><small>${esc(t.catatan)}</small></p>` : ""}
       ${t.kata.length > 1 ? `<button class="btn" onclick="DN.infoLagi()">Kalimat lain (${W.infoI + 1}/${t.kata.length})</button> ` : ""}<button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
     const st = document.getElementById("dn-stage");
