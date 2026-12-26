@@ -8,15 +8,15 @@ export const SPOT = {
   akihabara: ["秋葉原", "Akihabara"],
   haneda: ["羽田空港", "Bandara Haneda"],
 };
-/* gaya foto: arah hadap karakter (0 = depan, 1/7 = serong), sisi (-1 kiri, 1 kanan), kemiringan HP */
-const GAYA = [[0, 1, -.05], [7, -1, .06], [1, 1, .03], [0, -1, -.04]];
+/* gaya foto: arah hadap (0 = depan, 1 = serong 45°), sisi (-1 kiri, 1 kanan), kemiringan HP */
+const GAYA = [[0, 1, -.05], [-.3, -1, .06], [.3, 1, .03], [0, -1, -.04]];
 const L = 1080, T = 1350, SKALA = 2.15;   // SKALA = piksel foto per satuan karakter: kepala dan dada memenuhi bagian bawah
 
 const gambarDari = (src) => new Promise((ok, no) => { const g = new Image(); g.onload = () => ok(g); g.onerror = () => no(new Error("gambar gagal: " + src)); g.src = src; });
 
 /* karakter satu arah, tajam; tanpa WebGL → gambar 2D biasa */
 async function tokoh(kar, arah, sisi, svg) {
-  try { const m = await import("./sprite-3d.js?v=20261233b"); return await m.potretSatu(kar, SKALA, arah, sisi); }
+  try { const m = await import("./sprite-3d.js?v=20261233c"); return await m.potretSatu(kar, SKALA, arah, sisi); }
   catch (e) {
     console.warn("selfie 3D", e);
     const s = svg().replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900"');

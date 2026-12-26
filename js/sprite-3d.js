@@ -4,7 +4,7 @@
  * Gagal (tanpa WebGL, dll.) → karakter SVG biasa tetap tampil.
  * ===================================================================== */
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu, panggung, poseSelfie, putar } from "./karakter-3d.js?v=20261233b";
+import { karakter3D, mutu, panggung, poseSelfie, putar } from "./karakter-3d.js?v=20261233c";
 
 const LEBAR = 700, TINGGI = 660, KAKI = 60, ELEV = 24 * Math.PI / 180;   // bidang potret (satuan SVG); telapak kaki 60 di atas tepi bawah
 const LANGKAH = [0, 1, -1], URUT = [1, 0, 2, 0], TEMPO = 125;
@@ -42,14 +42,13 @@ function buang(grup) { grup.traverse(m => { if (m.isMesh) { m.geometry.dispose()
 
 async function potret(kar, px, satu, pose) {   // satu = hanya arah itu (foto selfie beresolusi tinggi); pose = sisi tangan pemegang HP
   const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px);
-  if (!P) {
-    P = panggung(w, h); const c = (TINGGI / 2 - KAKI) / Math.cos(ELEV);
-    P.kam.position.set(0, c + 2400 * Math.sin(ELEV), 2400 * Math.cos(ELEV)); P.kam.lookAt(0, c, 0);
-  }
+  P ||= panggung(w, h);
+  const e = pose ? .1 : ELEV, c = (TINGGI / 2 - KAKI) / Math.cos(e);   // selfie setinggi mata, sama dengan latarnya
+  P.kam.position.set(0, c + 2400 * Math.sin(e), 2400 * Math.cos(e)); P.kam.lookAt(0, c, 0);
   P.r.setSize(w, h, false);
   Object.assign(P.kam, { left: -LEBAR / 2, right: LEBAR / 2, top: TINGGI / 2, bottom: -TINGGI / 2 }); P.kam.updateProjectionMatrix();
   mutu(px < .4);
-  const g = await karakter3D(C, kar.equipped || {}, kar.skinTone || "light", { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk });
+  const g = await karakter3D(C, pose ? { ...kar.equipped, item_tangan: "none" } : kar.equipped || {}, kar.skinTone || "light", { selfie: !!pose, hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk });
   const k = document.createElement("canvas"); k.width = satu == null ? w * 8 : w; k.height = satu == null ? h * LANGKAH.length : h;
   const x = k.getContext("2d");
   P.s.add(g);

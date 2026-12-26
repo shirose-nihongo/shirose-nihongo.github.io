@@ -12,6 +12,8 @@ const spot = await pg.evaluate(async ([B, css]) => {
   const kode = await (await fetch(B + "js/dunia.js")).text();
   const m = await import(B + "js/dunia.js"), F = await import(B + "js/" + kode.match(/dunia-selfie\.js\?v=\w+/)[0]);
   document.body.innerHTML = await m.renderDunia(); DN.mulai();
+  const C = await import(B + "js/character.js?v=20261208a"), d = document.createElement("div");   // baju apa pun: lengannya bisa dilepas untuk berpose
+  for (const body of ["male", "female"]) for (const k of Object.keys(C.CATALOG.pakaian)) { d.innerHTML = C.renderCharacter({ pakaian: k }, "light", { body, selfie: true, wide: true }); if (!d.querySelector('[data-slot="item_tangan"]')) return ["TIDAK ADA lengan " + body + " " + k]; }
   return Object.keys(F.SPOT).map(id => (m.SCENES[id] ? id : "TIDAK ADA " + id));
 }, [B, css]);
 assert(spot.length >= 4 && !spot.some(x => x.startsWith("TIDAK")), spot.join());
