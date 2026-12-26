@@ -9,13 +9,29 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { JP, labelId } from "./dunia-label.js?v=20261229d";
+import { JP, labelId } from "./dunia-label.js?v=20261231b";
 import { romaji } from "./dunia-kata-taman.js?v=20261230a";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 非常口[ひじょうぐち]|pintu darurat; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
 const RUANG = (lv, isi) => [`Kyōshitsu artinya ruang kelas. Ruangan ini untuk belajar ${lv}: ${isi}`, "黒板[こくばん]|papan tulis; 先生[せんせい]|guru; 授業[じゅぎょう]|pelajaran", "教室[きょうしつ]に入[はい]ってください。|Silakan masuk ke kelas.", "教室[きょうしつ]"];
 
 const KOSA = {
+  // Akihabara
+  "Game center": ["Tempat main mesin capit, game ritme, dan foto stiker. Kebanyakan mesin memakai koin 100 yen.", "ぬいぐるみ|boneka; 両替機[りょうがえき]|mesin penukar uang; 遊[あそ]ぶ|bermain", ""],
+  "Toko elektronik": ["Kaden artinya peralatan elektronik rumah tangga. Akihabara dijuluki 電気街, kota elektronik. Untuk beli bebas pajak, bawa paspor aslinya.", "電気街[でんきがい]|kota elektronik; 免税[めんぜい]|bebas pajak; 保証書[ほしょうしょ]|kartu garansi", ""],
+  "Toko manga": ["Manga artinya komik. Edisi untuk pembaca muda biasanya memakai furigana, jadi cocok untuk latihan membaca.", "本屋[ほんや]|toko buku; 新刊[しんかん]|terbitan baru; 中古[ちゅうこ]|barang bekas", ""],
+  "Komponen radio": ["Akihabara tumbuh dari kios-kios komponen radio sesudah perang. Sampai sekarang masih ada toko kecil yang menjual kabel, lampu, dan komponen satuan.", "部品[ぶひん]|komponen; 電池[でんち]|baterai; 電子[でんし]|elektron, elektronik", ""],
+  "Maid café": ["Kafe dengan pelayan berseragam maid. Tamu disapa seperti tuan rumah yang baru pulang. Tanya dulu sebelum memotret pelayannya.", "店員[てんいん]|pegawai toko; 注文[ちゅうもん]|pesanan; 写真[しゃしん]|foto", ""],
+  "Stasiun Akihabara": ["Beberapa jalur kereta bertemu di sini. Untuk ke deretan toko elektronik, cari pintu keluar 電気街口.", "改札[かいさつ]|gerbang tiket; 出口[でぐち]|pintu keluar; 乗[の]り換[か]え|ganti kereta", ""],
+  "Kios takoyaki": ["Bola tepung berisi potongan gurita, makanan khas Osaka. Dalamnya sangat panas, jadi tunggu sebentar sebelum digigit.", "たこ|gurita; 熱[あつ]い|panas; 屋台[やたい]|kios kaki lima", ""],
+  // Asakusa
+  "Kaminarimon": ["Gerbang luar Kuil Sensoji. Namanya berarti Gerbang Petir. Di kiri kanannya berdiri dewa angin dan dewa petir.", "雷[かみなり]|petir; 門[もん]|gerbang; 提灯[ちょうちん]|lentera kertas", ""],
+  "Jalan Nakamise": ["Jalan belanja menuju kuil, penuh toko oleh-oleh dan camilan. Makan di depan tokonya, jangan sambil berjalan.", "商店街[しょうてんがい]|jalan pertokoan; お土産[みやげ]|oleh-oleh; 混[こ]む|ramai, padat", ""],
+  "Kuil Sensoji": ["Kuil Buddha tertua di Tokyo. Akhiran 寺 dibaca ji di nama kuil, tetapi kalau berdiri sendiri dibaca tera.", "お寺[てら]|kuil Buddha; 線香[せんこう]|dupa; お参[まい]り|berdoa ke kuil", ""],
+  "Pagoda": ["Gojū no tō artinya menara lima tingkat. Bangunan seperti ini ada di banyak kuil Buddha di Jepang.", "塔[とう]|menara; 屋根[やね]|atap; 高[たか]い|tinggi", ""],
+  "Ramalan": ["Kertas ramalan nasib di kuil. Kalau hasilnya buruk, banyak orang mengikat kertasnya di tempat yang disediakan.", "大吉[だいきち]|keberuntungan besar; 凶[きょう]|nasib buruk; 運[うん]|nasib", ""],
+  "Toko senbei": ["Senbei adalah kerupuk beras panggang, biasanya berasa kecap asin.", "米[こめ]|beras; 醤油[しょうゆ]|kecap asin; 焼[や]く|memanggang", ""],
+  "Becak Jepang": ["Jinrikisha ditarik oleh orang yang berlari. Kata Indonesia rikshaw juga berasal dari sini. Penariknya sekaligus menjadi pemandu wisata.", "引[ひ]く|menarik; 案内[あんない]|panduan; 車夫[しゃふ]|penarik becak", ""],
   // Bandara Haneda
   "Kedatangan": ["Tōchaku artinya kedatangan. Di pintu ini kamu keluar setelah melewati imigrasi, mengambil bagasi, dan lewat bea cukai.", "荷物[にもつ]|barang bawaan, bagasi; 入国[にゅうこく]|masuk ke suatu negara; 迎[むか]える|menjemput", "", "到着[とうちゃく]"],
   "Keberangkatan": ["Shuppatsu artinya keberangkatan. Untuk penerbangan internasional, datanglah sekitar dua sampai tiga jam sebelumnya.", "搭乗口[とうじょうぐち]|gerbang naik pesawat; 旅券[りょけん]|paspor; 出国[しゅっこく]|keluar dari suatu negara", "", "出発[しゅっぱつ]"],
@@ -174,6 +190,8 @@ const KOSA = {
 };
 
 const KOTAK = {
+  akihabara: { "Halte bus": [11.5, 81.5, 14.3, 10.5], "Game center": [8.8, 26.5, 18, 31], "Toko elektronik": [0, 29.5, 8.8, 28], "Toko manga": [26.8, 28.5, 13, 29], "Komponen radio": [60, 24.5, 14.8, 33], "Maid café": [75, 30.5, 11, 27], "Stasiun Akihabara": [86, 38.2, 14, 19.5], "Kios takoyaki": [64.4, 73, 7.4, 13.2] },
+  asakusa: { "Halte bus": [11, 81.5, 14.5, 10.5], "Kaminarimon": [38.8, 57.5, 22.6, 27.5], "Jalan Nakamise": [43, 43.5, 14, 14], "Kuil Sensoji": [35, 3.5, 30, 24.5], "Pagoda": [15.2, 6, 9.6, 34], "Ramalan": [31.8, 32.2, 6, 9], "Toko senbei": [68.7, 43, 14.3, 21], "Becak Jepang": [66, 82.3, 7.3, 9.5] },
   haneda: { "Halte bus": [11.7, 69.3, 13.9, 10.5], "Kedatangan": [19, 58.6, 13, 7], "Masuk lobi Penerbangan": [34.2, 56.8, 31.8, 8.5], "Keberangkatan": [68, 58.6, 13.2, 7], "Stasiun monorel": [0, 56.8, 11, 7.5], "Taksi": [58.6, 75.8, 16.9, 9.5] },
   kerajaan: { "Shirose House": [60, 23, 12, 28], "Shirose Mart": [10, 67.5, 16.2, 17], "Klinik": [26.5, 66.5, 10, 18], "Bar Shirose · Game": [90.8, 31.7, 8.2, 18], "Halte bus": [.8, 65.3, 12.5, 7], "Akademi": [23.1, 37, 8.6, 18], "Toko Baju": [41.4, 34.2, 8, 17.5],
     "Salon": [55.4, 17.3, 4.8, 17.5], "Perpustakaan": [51.9, 0, 8, 18.7], "Kuil Hafalan": [28.5, 23.3, 4.7, 12.4], "Juku · Ujian": [62.6, 81, 8.6, 17.6], "Kafe Cerita": [52.2, 58.5, 8.4, 18.5] },
