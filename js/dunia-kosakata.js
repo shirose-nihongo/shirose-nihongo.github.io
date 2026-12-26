@@ -9,13 +9,15 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { JP, labelId } from "./dunia-label.js?v=20261231d";
+import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261233d";
+import { JP, labelId } from "./dunia-label.js?v=20261233d";
 import { romaji } from "./dunia-kata-taman.js?v=20261232q";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 出[で]る|keluar; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
 const RUANG = (lv, isi) => [`Kyōshitsu artinya ruang kelas. Ruangan ini untuk belajar ${lv}: ${isi}`, "机[つくえ]|meja; 先生[せんせい]|guru; 勉強[べんきょう]|belajar", "教室[きょうしつ]に入[はい]ってください。|Silakan masuk ke kelas.", "教室[きょうしつ]"];
 
 const KOSA = {
+  ...KOSA_GEDUNG,
   // Akihabara
   "Game center": ["Tempat main mesin capit, game musik, dan foto stiker. Kebanyakan mesin memakai koin 100 yen.", "ゲーム|game; 遊[あそ]ぶ|bermain; 百円[ひゃくえん]|seratus yen", ""],
   "Toko elektronik": ["Kaden artinya alat elektronik rumah, seperti TV dan kulkas. Turis bisa belanja bebas pajak di toko besar kalau membawa paspor.", "カメラ|kamera; 安[やす]い|murah; 買[か]う|membeli", ""],
@@ -33,6 +35,11 @@ const KOSA = {
   "Toko senbei": ["Senbei adalah kerupuk beras panggang, biasanya rasa kecap asin.", "おいしい|enak; お茶[ちゃ]|teh; 食[た]べる|makan", ""],
   "Becak Jepang": ["Jinrikisha ditarik oleh orang yang berlari. Penariknya juga bercerita tentang tempat yang dilewati.", "乗[の]る|naik; 人[ひと]|orang; 道[みち]|jalan", ""],
   // Bandara Haneda
+  "Kios kode QR": ["Sebelum terbang, isi data imigrasi dan bea cukai di situs Visit Japan Web. Hasilnya kode QR yang ditempelkan di kios dan loket.", "電話[でんわ]|ponsel, telepon; 名前[なまえ]|nama; 見[み]せる|memperlihatkan", "ここにQRコードをかざしてください。|Tempelkan kode QR-nya di sini."],
+  "Imigrasi": ["Nyūkoku shinsa artinya pemeriksaan masuk negara. Petugas memeriksa paspor dan visa, mengambil sidik jari dan foto, lalu memberikan kartu izin tinggal (在留カード).", "指[ゆび]|jari; 在留[ざいりゅう]カード|kartu izin tinggal; 写真[しゃしん]|foto", "パスポートと在留資格認定証明書[ざいりゅうしかくにんていしょうめいしょ]を出[だ]してください。|Tolong keluarkan paspor dan sertifikat kelayakan izin tinggalnya."],
+  "Pengambilan bagasi": ["Tempat mengambil koper. Cari nomor penerbanganmu di layar, lalu tunggu di ban berjalan yang sesuai.", "荷物[にもつ]|barang bawaan; 番号[ばんごう]|nomor; 取[と]る|mengambil", "私[わたし]の荷物[にもつ]がまだ出[で]てきません。|Bagasi saya belum keluar."],
+  "Bea cukai": ["Zeikan artinya bea cukai. Daging, buah, dan tanaman tidak boleh dibawa masuk sembarangan, termasuk makanan olahan daging seperti rendang.", "肉[にく]|daging; 果物[くだもの]|buah; だめ|tidak boleh", "申告[しんこく]するものはありません。|Tidak ada barang yang perlu dilaporkan."],
+  "Penjemput": ["Tōroku shien kikan artinya lembaga pendukung terdaftar. Lembaga ini membantu pekerja Tokutei Ginou: menjemput di bandara, mencari tempat tinggal, membuka rekening, dan mengurus dokumen.", "手伝[てつだ]う|membantu; 会[あ]う|bertemu; 住[す]む|tinggal", "空港[くうこう]まで迎[むか]えに来[き]てくれました。|Mereka datang menjemput saya di bandara."],
   "Kedatangan": ["Tōchaku artinya kedatangan. Di pintu ini kamu keluar setelah melewati imigrasi, mengambil bagasi, dan lewat bea cukai.", "荷物[にもつ]|barang bawaan, bagasi; 人[ひと]|orang; 会[あ]う|bertemu", "", "到着[とうちゃく]"],
   "Keberangkatan": ["Shuppatsu artinya keberangkatan. Untuk penerbangan internasional, datanglah sekitar dua sampai tiga jam sebelumnya.", "飛行機[ひこうき]|pesawat; パスポート|paspor; 行[い]く|pergi", "", "出発[しゅっぱつ]"],
   "Stasiun monorel": ["Monorēru adalah kereta satu rel. Dari Haneda, monorel berjalan sampai Hamamatsuchō di pusat Tokyo, tidak jauh dari Tokyo Tower.", "駅[えき]|stasiun; 電車[でんしゃ]|kereta; 切符[きっぷ]|tiket", "", "モノレール駅[えき]"],

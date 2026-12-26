@@ -1,24 +1,6 @@
 /* Obrolan & Shiritori dengan NPC Dunia Shirose. Tanpa aset: kamus mini + aturan shiritori di sini. */
 
 /* ---------- Obrolan tentang kota ---------- */
-const OBROL = [
-  ["おはよう！ きょうも いい てんきですね。", "Selamat pagi! Hari ini cuaca bagus ya. — Di Sendagi, pagi dimulai dari suara pintu toko yang dibuka."],
-  ["しろせハウスは とても おおきいですよ。", "Shirose House besar sekali lho. — Mahasiswa dari banyak negara tinggal di asrama itu."],
-  ["いちばは あさから にぎやかです。", "Pasar ramai dari pagi. — Kalau mau menawar, pakai bahasa Jepang sopan: 「まけてください」."],
-  ["おんせんに はいると げんきに なります。", "Berendam di onsen bikin segar. — Bu Sri di onsen selalu menanyakan satu kata sebelum kamu masuk."],
-  ["おてらの さくらは はるが いちばん きれいです。", "Sakura di kuil paling cantik saat musim semi. — Pendeta kuil hafal ribuan kanji sambil menyapu."],
-  ["バスと ふねで SSWの しまへ いけます。", "Naik bus ke pelabuhan, lalu naik kapal ke pulau SSW. — Tiap pulau punya bidang kerja berbeda: restoran, kaigo, konstruksi…"],
-  ["ラーメンは いちばの おみせが いちばん おいしいです。", "Ramen di kedai pasar paling enak. — Kuahnya direbus 18 jam, katanya."],
-  ["アリーナの ボスは とても つよいですよ。", "Bos di arena kuat sekali. — Jawab soal dengan benar supaya serangannya kena."],
-  ["がっこうで まいにち にほんごを べんきょうします。", "Aku belajar bahasa Jepang tiap hari di akademi. — Konsisten 15 menit lebih baik daripada 3 jam sekali."],
-  ["JLPTの しけんは しちがつと じゅうにがつです。", "Ujian JLPT ada bulan Juli dan Desember. — Mulai dari N5, naik pelan-pelan."],
-  ["きょうの ばんごはんは なににしますか。", "Makan malam hari ini mau apa? — Coba bilang: 「わたしは ごはんが すきです」."],
-  ["この まちの ひとは みんな しんせつです。", "Orang-orang di kota ini ramah semua. — Sapa mereka dulu, biasanya mereka bercerita."],
-  ["あしたは おまつりが あります。いっしょに いきませんか。", "Besok ada festival. Mau pergi bersama? — Ajakan sopan: 「〜ませんか」."],
-  ["いちばの おくに おおきな おにの もんが あります。", "Di ujung pasar ada gerbang Oni yang besar. — Di baliknya ada arena bos."],
-  ["ありがとうございます。また はなしましょう。", "Terima kasih. Ayo ngobrol lagi nanti. — 「また あした」 artinya sampai jumpa besok."],
-];
-export const obrol = (id, n) => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 997; return OBROL[(h + n) % OBROL.length]; };
 
 /* ---------- Shiritori ---------- */
 const DATA = `あめ:hujan あき:musim gugur あさ:pagi あし:kaki あお:biru あか:merah あたま:kepala あひる:bebek

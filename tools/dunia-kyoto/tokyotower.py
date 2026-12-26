@@ -172,8 +172,6 @@ def tokyotower():
     for x, w, h, mm, p in ((3, 10, 9, "dindingputih", 0), (10.5, 9, 12, "biru", 0), (18, 10, 8, "salem", 0), (25.5, 9, 11, "beton2", 2), (33, 9, 9, "krempucat", 0), (67, 9, 10, "beton2", 0), (74.5, 10, 12, "dindinggelap", 2), (82.5, 10, 8.4, "krem", 0), (90, 9, 11.4, "biru", 0), (97.5, 9, 9, "dindingputih", 0)):
         teluk.menara(x, 19, w, 6, h, mm, p)
     kota.SKALA = 1.1
-    for x, y, c, yaw in ((12, 24.6, "tomat", 0), (30, 24.6, "kuningcat", 0), (78, 24.6, "biru", 180), (93, 24.6, "nasi", 0)):
-        kota.mobil(x, y, c, yaw, .7)
     menara_tokyo(50, DASAR)
     # kuil Zojoji: gerbang merah, balai utama
     b.balai(17, 52, 24, 11, H=7, tiang="merah", papan="増上寺", s=1.02)
@@ -195,7 +193,6 @@ def tokyotower():
     kota.SKALA = 1.35
     kota.halte(18, 91, .8, tujuan="千駄木・羽田空港"), kota.sepeda(31, 91.4, "tomat"), kota.sepeda(34, 91.4, "biru"), kota.papan_lipat(41, 90, ("塔", "展"))
     kota.SKALA = 1.25
-    kota.mobil(70, 97.2, "kuningcat", 0, 1), kota.mobil(88, 101.5, "nasi", 180, 1)
     kota.SKALA = 1.0
     for x, y, j, q in ((3, 34, "sakura", 1.3), (11, 33, "daun", 1.3), (24, 33, "sakura", 1.35), (32, 37, "daun", 1.25), (31, 50, "sakura", 1.2), (32, 62, "sakura", 1.15), (68, 37, "sakura", 1.3), (76, 34, "daun", 1.3), (85, 35, "sakura", 1.35), (95, 34, "daun", 1.3), (67.5, 50, "sakura", 1.2),
                        (3, 60, "sakura", 1.2), (4, 88, "sakura", 1.15), (80, 90.5, "sakura", 1.15), (96, 90, "sakura", 1.15)):

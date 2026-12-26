@@ -64,9 +64,12 @@ async function tanam(svg) {
   }));
 }
 
-async function kanvas(svg, e) {
+/* grup senjata di dalam slot item_tangan (weapon-anim.js): geser > putar > gambar; belati kedua mendahului yang utama, jadi ambil yang terakhir */
+const senjataDi = (e) => [...e.querySelectorAll("[data-wa] > g")].filter(g => !g.hasAttribute("opacity") && g.querySelector(":scope > g > animateTransform[type=rotate] ~ g")).pop();
+async function kanvas(svg, e, bagian) {
   const c = svg.cloneNode(true), asal = [...svg.querySelectorAll("*")], sal = [...c.querySelectorAll("*")];
   let n = sal[asal.indexOf(e)];
+  if (bagian) { const q = senjataDi(n); if (bagian === "lengan") q.remove(); else for (const s of [...q.parentNode.children]) if (s !== q) s.remove(); }
   while (n !== c) {   // buang semua saudara kecuali definisi
     for (const s of [...n.parentNode.children]) if (s !== n && s.tagName !== "defs") s.remove();
     n = n.parentNode;
@@ -164,19 +167,19 @@ export function karakter3D(C, eq = {}, kulit = "light", opsi = {}) {
   const set = C.CATALOG.set[eq.set]?.parts, aura = C.AURAS[set?.aura || eq.aura]?.svg, t = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   if (aura) t.innerHTML = aura();
   // bentuk badan dipatok 1: penyesuaian lebar memakai <use> beriris yang tidak bisa dipisah per lapisan
-  return buat3D(C.renderCharacter(eq, kulit, { ...opsi, wide: true, bentuk: { ...opsi.bentuk, wajah: 1, badan: 1, kaki: 1 } }), t.children.length, opsi.bentuk);
+  return buat3D(C.renderCharacter(eq, kulit, { ...opsi, wide: true, bentuk: { ...opsi.bentuk, wajah: 1, badan: 1, kaki: 1 } }), t.children.length, opsi.bentuk, opsi.pisah);
 }
 
 /** svgTeks (hasil renderCharacter/charSvg) → THREE.Group; tinggi ±470 satuan, kaki di y=0, menghadap +z */
-export async function buat3D(svgTeks, nAura = 0, bentuk = {}) {
+export async function buat3D(svgTeks, nAura = 0, bentuk = {}, pisah = false) {   // pisah: senjata jadi mesh sendiri (nama "senjata") supaya bisa diayun utuh
   const wadah = document.createElement("div"); wadah.style.cssText = "position:fixed;left:-9999px;top:0;width:400px;height:500px;visibility:hidden";
   wadah.innerHTML = svgTeks; document.body.append(wadah);
   const svg = wadah.querySelector("svg"), grup = new THREE.Group();
   try {
     await tanam(svg);
-    const lap = lapisan(svg, nAura), kan = await Promise.all(lap.map(([e]) => kanvas(svg, e)));
+    const lap = lapisan(svg, nAura).flatMap(([e, j]) => pisah && senjataDi(e) ? [[e, j, "lengan"], [e, j, "senjata"]] : [[e, j]]), kan = await Promise.all(lap.map(([e, , b]) => kanvas(svg, e, b)));
     const depan = new Float32Array(NX * NY), blk = new Float32Array(NX * NY), kepala = new Uint8Array(NX * NY);
-    lap.forEach(([, jenis], u) => {
+    lap.forEach(([el, jenis, bagian], u) => {
       const J = JENIS[jenis], [k, x] = kan[u], px = x.getImageData(0, 0, k.width, k.height).data, m = new Uint8Array(NX * NY), ambang = jenis === "wajah" || jenis === "coret" || jenis === "aura" ? 8 : 110;
       let ada = 0;
       for (let y = 0; y < NY; y++) for (let i = 0; i < NX; i++) { const p = (Math.min(k.height - 1, y * S * L) * k.width + Math.min(k.width - 1, i * S * L)) * 4 + 3; if (px[p] > ambang) { m[y * NX + i] = 1; ada++; } }
@@ -191,7 +194,7 @@ export async function buat3D(svgTeks, nAura = 0, bentuk = {}) {
         else if (J.k && J.tebal > 12) z[i] = Math.max(m[i] ? depan[i] + 1.5 : 0, g);   // badan: gembung sendiri, tetap di luar lapisan bawah
         else z[i] = (m[i] || depan[i] ? depan[i] + .7 : 0) + g, kap && m[i] && (z[i] = Math.max(z[i], volume(i) + 3));   // tempelan: mengikuti permukaan di bawahnya
       }
-      const pasang = (r) => { if (!r) return; r.name = jenis; r.renderOrder = u; grup.add(r); };
+      const pasang = (r) => { if (!r) return; r.name = jenis; if (bagian === "senjata") { const [gx, gy] = senjataDi(el).firstElementChild.getAttribute("values").split(";")[0].split(" ").map(Number); r.name = "senjata"; r.userData.genggam = proporsi("tangan", gx - 200, 470 - gy, 0, bentuk); } r.renderOrder = u; grup.add(r); };
       pasang(lembar(z, m, 1, warna, { jenis, bentuk, bening: jenis === "aura", halus: jenis === "wajah" || jenis === "coret", d: PADAT.has(jenis) && d }));
       if (jenis === "kepala") kepala.set(m);
       if (jenis === "topi") {   // kaca helm: bidang tembus pandang yang luas di gambar menjadi kubah

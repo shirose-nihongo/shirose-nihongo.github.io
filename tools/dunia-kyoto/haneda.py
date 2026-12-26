@@ -234,7 +234,6 @@ def haneda():
             X, Y = rakit.dunia(a, yy)
             g.tiang("lampulandas", X, Y, 0, .22, .5, n=8)
     g.selesai()
-    jet(70, 17, 0, .9, "tomat", 5, 9, "SHIROSE AIR"), jet(34, 16, 0, .78, "hijautoko")
     # apron: tiga pesawat menghadap terminal
     for a, c in ((22, "biru"), (50, "tomat"), (78, "fuji")):
         jet(a, 32.5, -90, 1.05, c), garbarata(a - 8, 46, 9.2, 12)
@@ -254,7 +253,7 @@ def haneda():
     kota.halte(18, 79, .8, tujuan="千駄木・東京タワー"), kota.mesin_minum(35.6, 68.2, "biru"), kota.mesin_minum(38, 68.2, "tomat")
     kota.SKALA = 1.0
     bus_bandara(36, 86.4), bus_bandara(87, 86.4, "biru")
-    taksi(62.5, 85, "kuningcat"), taksi(71.5, 85, "hijautoko"), taksi(20, 92.4, "karet", 180)
+    taksi(62.5, 85, "kuningcat"), taksi(71.5, 85, "hijautoko")   # jalur jalan dibiarkan kosong: kendaraannya bergerak (js/dunia-kendaraan.js)
     troli(38.5, 75), troli(63, 73, ("hijautoko", "kuningcat", "fuji")), troli(69, 71.5, ("jingga", "biru"))
     for a in (42.6, 57.4):
         teluk.pohon_pot(a, 77.5)
