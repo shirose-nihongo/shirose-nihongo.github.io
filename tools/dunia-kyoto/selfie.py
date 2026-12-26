@@ -15,14 +15,24 @@ from PIL import Image
 
 import akihabara
 import haneda
+import pelabuhan
 import peta
 import rakit as r
 import tokyotower
 
+
+def bandara():
+    """Haneda tanpa bus, pohon pot, dan lampu yang berdiri tepat di antara kamera dan pintu terminal"""
+    asli = haneda.bus_bandara, pelabuhan.pohon_pot, pelabuhan.lampu
+    kosong = lambda f, kiri=30, kanan=70: lambda x, *a, **k: None if kiri < x < kanan else f(x, *a, **k)
+    haneda.bus_bandara, pelabuhan.pohon_pot, pelabuhan.lampu = map(kosong, asli)
+    haneda.haneda()
+
+
 # tempat: (pembangun peta, x, y kaki bangunan (persen peta), jarak kamera, tinggi kamera, tinggi titik yang dibidik, sudut pandang tegak°)
 TEMPAT = {
     "tokyotower": (tokyotower.tokyotower, 50, 69, 50, 3.5, 17, 70),
-    "haneda": (haneda.haneda, 50, 66, 58, 14, 7, 66),
+    "haneda": (bandara, 50, 66, 37, 3.4, 6.5, 80),
     "akihabara": (akihabara.akihabara, 19, 56, 38, 3.2, 7.5, 66),
     "shibuya": (peta.shibuya, 47, 40, 42, 3.5, 9, 66),
 }
