@@ -1,10 +1,10 @@
 /* DUNIA — mode Immerse: karakter di sekitar pemain menyapa dan mengajak ngobrol sendiri (salju, musim, jam, tempat, cerita mereka), dan benda yang diketuk memunculkan orang yang berbicara, bukan definisi.
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
-import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261233a";
-import { furi } from "./dunia-label.js?v=20261233a";
-import { KATA, kana } from "./dunia-kata.js?v=20261230f";
-import { NPC } from "./dunia-npc.js?v=20261233a";
-import * as Suara from "./dunia-suara.js?v=20261233a";
+import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261233d";
+import { furi } from "./dunia-label.js?v=20261233d";
+import { KATA, kana } from "./dunia-kata.js?v=20261232q";
+import { NPC } from "./dunia-npc.js?v=20261233d";
+import * as Suara from "./dunia-suara.js?v=20261233d";
 
 const K = "shirose-dunia-immerse", acak = (a) => a[Math.floor(Math.random() * a.length)], polos = (jp) => jp.replace(/\[[^\]]*\]/g, "");
 export const immerse = () => { try { return localStorage.getItem(K) === "1"; } catch (e) { return false; } };

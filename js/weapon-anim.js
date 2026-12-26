@@ -380,6 +380,13 @@ function stripArms(svg) {
   svg = svg.replace(/<path d="M(?:115 296 L135 326|285 296 L265 326)"[^>]*\/>/g, "");
   return svg.replace(/<circle cx="(?:123|277)" cy="325" r="11"[^>]*\/>/g, "");
 }
+/* gaun cewek menggambar lengannya sendiri: lepaskan untuk pose selfie, warnanya dibaca dulu (lengan panjang/lebar, pendek, atau kulit) */
+export function lepasLenganGaun(svg, skin) {
+  const isi = (d) => (svg.match(new RegExp(`<path d="${esc(d)}" fill="(#[0-9a-fA-F]+)"( stroke)?`)) || []), lebar = "M135 203 Q96 232 92 308 L134 312 Q142 252 156 214 Z", lebarR = "M265 203 Q304 232 308 308 L266 312 Q258 252 244 214 Z";
+  const [, panjang] = isi(SLV_L), [, wide] = isi(lebar), [, pendek, garis] = isi(SH_L), c = wide || (panjang && panjang !== "#f5d4b3" ? panjang : skin);
+  for (const d of [lebar, lebarR]) svg = svg.replace(new RegExp(`<path d="${esc(d)}"[^>]*/>`, "g"), "");
+  return { svg: stripArms(svg), lengan: { c, d: darken(c, .25), pendek: garis && pendek } };
+}
 function sleeveOf(overlaySvg) {
   const m = /d="M135 200 Q200 180 265 200 L270 345 L130 345 Z"[^>]*?fill="(#[0-9a-fA-F]{3,8})"(?:[^>]*?stroke="(#[0-9a-fA-F]{3,8})")?/.exec(overlaySvg || "");
   if (m) return { c: m[1], d: m[2] || darken(m[1], .35) };
@@ -388,9 +395,9 @@ function sleeveOf(overlaySvg) {
 export function animTypeOf(item) { return item && item.animType && SPEC[item.animType] ? item.animType : null; }
 
 /* lengan RAMPING saat tidak memegang senjata (gaya yang sama dengan lengan berpose senjata) */
-export function restArms({ pakaianOverlay, skin }) {
-  const sl = sleeveOf(pakaianOverlay), sk = skin || "#f5d4b3";
-  const one = (sh, hx, out) => { const d = armPath(sh[0], sh[1], hx, 322, out); return `<path d="${d}" stroke="${sl.d}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${sl.c}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="326" r="11" fill="${sk}" stroke="${darken(sk, .25)}" stroke-width="1.2"/>`; };
+export function restArms({ pakaianOverlay, skin, lengan }) {
+  const sl = lengan || sleeveOf(pakaianOverlay), sk = skin || "#f5d4b3";
+  const one = (sh, hx, out) => { const d = armPath(sh[0], sh[1], hx, 322, out); return `<path d="${d}" stroke="${sl.d}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${sl.c}" stroke-width="18" fill="none" stroke-linecap="round"/>${sl.pendek ? `<path d="${d}" stroke="${sl.pendek}" stroke-width="22" fill="none" stroke-dasharray="46 999"/>` : ""}<circle cx="${hx}" cy="326" r="11" fill="${sk}" stroke="${darken(sk, .25)}" stroke-width="1.2"/>`; };
   return one(SHL, 140, -1) + one(SHR, 260, 1);
 }
 export { stripArms };

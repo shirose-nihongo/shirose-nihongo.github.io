@@ -459,3 +459,12 @@ button.dn-koin{background:none;border:0;padding:0;box-shadow:none}
 @media (max-width:700px){.dn-misi{top:calc(74px + env(safe-area-inset-top));padding:4px 12px;font-size:.85rem}}
 /* kendaraan bergerak */
 .dn-knd{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;height:auto;max-width:none}.dn-knd[hidden]{display:none}.dn-lajur{position:absolute;inset:0;pointer-events:none}
+/* selfie */
+.dn-selfie{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 118px);z-index:60;min-height:44px;padding:8px 14px;border:2px solid #161b36;border-radius:999px;background:#ffd166;color:#161b36;font-family:var(--font-sans);font-weight:700;font-size:.9rem}
+.dn-fokus .dn-selfie{visibility:hidden}
+.dn-dlg.dn-foto{position:fixed;inset:0;z-index:200;max-width:none;max-height:none;width:auto;margin:0;border-radius:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:12px;overflow:auto;background:rgba(10,14,40,.94);transform:none}
+.dn-foto #dn-foto{flex-basis:100%;text-align:center;color:#fff}
+.dn-foto img{display:block;margin:0 auto;width:min(100%,calc((100dvh - 170px) * .8),480px);aspect-ratio:4/5;border-radius:14px;background:#161b36;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:dn-jepret .5s}
+.dn-foto.proses img{opacity:.35;animation:none}
+.dn-foto p:empty{display:none}
+@keyframes dn-jepret{from{filter:brightness(4)}to{filter:none}}

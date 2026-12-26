@@ -4,7 +4,7 @@
  * Gagal (tanpa WebGL, dll.) → karakter SVG biasa tetap tampil.
  * ===================================================================== */
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu, panggung, putar } from "./karakter-3d.js?v=20261233a";
+import { karakter3D, mutu, panggung, poseSelfie, putar } from "./karakter-3d.js?v=20261233d";
 
 const LEBAR = 700, TINGGI = 660, KAKI = 60, ELEV = 24 * Math.PI / 180;   // bidang potret (satuan SVG); telapak kaki 60 di atas tepi bawah
 const LANGKAH = [0, 1, -1], URUT = [1, 0, 2, 0], TEMPO = 125;
@@ -61,21 +61,23 @@ function kuda(grup, [senjata, lain, kaki, condong, gelang]) {
 
 function buang(grup) { grup.traverse(m => { if (m.isMesh) { m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose(); } }); }
 
-async function potret(kar, px, arah) {   // arah diisi = lembar gerakan bertarung untuk satu arah itu
+async function potret(kar, px, satu, pose) {   // satu = hanya arah itu (foto selfie beresolusi tinggi); pose = sisi tangan pemegang HP, atau "tarung" = lembar semua gerakan bertarung
+  const tarung = pose === "tarung"; if (tarung) pose = 0;
   const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px);
-  if (!P) {
-    P = panggung(w, h); const c = (TINGGI / 2 - KAKI) / Math.cos(ELEV);
-    P.kam.position.set(0, c + 2400 * Math.sin(ELEV), 2400 * Math.cos(ELEV)); P.kam.lookAt(0, c, 0);
-  }
+  P ||= panggung(w, h);
+  const e = pose ? .1 : ELEV, c = (TINGGI / 2 - KAKI) / Math.cos(e);   // selfie setinggi mata, sama dengan latarnya
+  P.kam.position.set(0, c + 2400 * Math.sin(e), 2400 * Math.cos(e)); P.kam.lookAt(0, c, 0);
   P.r.setSize(w, h, false);
   Object.assign(P.kam, { left: -LEBAR / 2, right: LEBAR / 2, top: TINGGI / 2, bottom: -TINGGI / 2 }); P.kam.updateProjectionMatrix();
   mutu(px < .4);
-  const g = await karakter3D(C, kar.equipped || {}, kar.skinTone || "light", { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk, pisah: arah != null });
-  const k = document.createElement("canvas"); k.width = arah == null ? w * 8 : w; k.height = h * (arah == null ? LANGKAH : POSE).length;
+  const g = await karakter3D(C, pose ? { ...kar.equipped, item_tangan: "none" } : kar.equipped || {}, kar.skinTone || "light", { selfie: !!pose, hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk, pisah: tarung });
+  const k = document.createElement("canvas"); k.width = satu == null ? w * 8 : w; k.height = h * (tarung ? POSE.length : satu == null ? LANGKAH.length : 1);
   const x = k.getContext("2d");
   P.s.add(g);
   try {
-    if (arah != null) POSE.forEach((n, j) => { kuda(g, JURUS[n]); putar(g, arah * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, 0, j * h); });
+    if (pose) poseSelfie(g, pose, (C.SKIN_TONES[kar.skinTone] || C.SKIN_TONES.light).skin);
+    if (tarung) POSE.forEach((n, j) => { kuda(g, JURUS[n]); putar(g, satu * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, 0, j * h); });
+    else if (satu != null) { putar(g, satu * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, 0, 0); }
     else LANGKAH.forEach((s, j) => { ayun(g, s); for (let i = 0; i < 8; i++) { putar(g, i * Math.PI / 4); P.r.render(P.s, P.kam); x.drawImage(P.r.domElement, i * w, j * h); } });
   } finally { P.s.remove(g); buang(g); }
   return { k, w, h };
@@ -108,6 +110,8 @@ export function ambil(kar, px, dulu, id) {
   return lembar.get(kunci);
 }
 
+export const potretSatu = (kar, px, arah = 0, pose) => jadwal(() => potret(kar, px, arah, pose), true).then(f => f.k);
+
 /** Satu potret 3D (arah 0 = depan) sebagai kanvas. */
 export async function potretDepan(kar, px = .62, arah = 0, id) {
   const { k, w, h } = await ambil(kar, px, true, id), c = document.createElement("canvas");
@@ -118,7 +122,7 @@ export async function potretDepan(kar, px = .62, arah = 0, id) {
 /** Karakter duel: kanvas yang bisa memainkan urutan pose, mis. main([["angkat", 200], ["tebas", 150]]); sesudahnya kembali ke kuda-kuda. */
 export async function petarung(kar, px = .62, arah = 1) {
   const kunci = "tarung" + JSON.stringify([px, arah, kar.equipped, kar.skinTone, kar.hairColor, kar.body, kar.bentuk]);
-  if (!lembar.has(kunci)) { const p = jadwal(() => potret(kar, px, arah), true); p.catch(() => lembar.delete(kunci)); lembar.set(kunci, p); }
+  if (!lembar.has(kunci)) { const p = jadwal(() => potret(kar, px, arah, "tarung"), true); p.catch(() => lembar.delete(kunci)); lembar.set(kunci, p); }
   const { k, w, h } = await lembar.get(kunci), c = document.createElement("canvas"), x = c.getContext("2d"); c.width = w; c.height = h; c.className = "dn-3d";
   const pose = (n) => { x.clearRect(0, 0, w, h); x.drawImage(k, 0, POSE.indexOf(n) * h, w, h, 0, 0, w, h); c.dataset.pose = n; };
   let jam = 0; const main = (urut) => { clearTimeout(jam); if (!urut.length) { pose("siap"); return; } pose(urut[0][0]); jam = setTimeout(() => main(urut.slice(1)), urut[0][1]); };

@@ -1,12 +1,12 @@
 /* DUNIA — belanja seperti di Jepang: ambil barang dari rak (atau pesan dari menu), bawa ke kasir, jawab pertanyaan kasir, lalu bayar dengan uang yen dan terima kembaliannya.
  * Uangnya uang latihan (bukan koin game): disimpan di perangkat dan diisi lagi tiap hari.
  * RAK[kunci] = { nama, pesan: 1 bila dipesan ke pelayan, isi: [[tulisan Jepang, arti, harga yen, gambar, "h" bila bisa dihangatkan | "b" bila bukan makanan]] } */
-import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261233a";
-import { SKRIP } from "./dunia-cakap.js?v=20261233a";
-import { furi } from "./dunia-label.js?v=20261233a";
-import { kana } from "./dunia-kata.js?v=20261230f";
-import { immerse } from "./dunia-hidup.js?v=20261233a";
-import * as Suara from "./dunia-suara.js?v=20261233a";
+import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261233d";
+import { SKRIP } from "./dunia-cakap.js?v=20261233d";
+import { furi } from "./dunia-label.js?v=20261233d";
+import { kana } from "./dunia-kata.js?v=20261232q";
+import { immerse } from "./dunia-hidup.js?v=20261233d";
+import * as Suara from "./dunia-suara.js?v=20261233d";
 
 export const RAK = {
   minuman: { nama: "飲[の]み物[もの]", isi: [["お茶[ちゃ]", "Teh hijau", 160, "🍵"], ["水[みず]", "Air mineral", 120, "💧"], ["麦茶[むぎちゃ]", "Teh jelai", 150, "🫖"], ["牛乳[ぎゅうにゅう]", "Susu", 210, "🥛"], ["オレンジジュース", "Jus jeruk", 170, "🧃"], ["コーラ", "Kola", 180, "🥤"], ["豆乳[とうにゅう]", "Susu kedelai", 140, "🫘"], ["スポーツドリンク", "Minuman isotonik", 190, "🧴"]] },

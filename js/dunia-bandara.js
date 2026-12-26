@@ -1,10 +1,10 @@
 /* DUNIA — baru tiba di Jepang: kode QR → imigrasi → bagasi → bea cukai → dijemput lembaga pendukung (登録支援機関) → naik mobil ke kamar di Sendagi.
  * Tiap langkah = percakapan bersuara + satu permainan kecil. Kemajuan disimpan di perangkat; bisa diulang dari Kedatangan di Haneda. */
-import { SKRIP } from "./dunia-cakap.js?v=20261233a";
-import { furi } from "./dunia-label.js?v=20261233a";
-import { immerse } from "./dunia-hidup.js?v=20261233a";
-import { tempat } from "./dunia-kendaraan.js?v=20261233a";
-import * as Suara from "./dunia-suara.js?v=20261233a";
+import { SKRIP } from "./dunia-cakap.js?v=20261233d";
+import { furi } from "./dunia-label.js?v=20261233d";
+import { immerse } from "./dunia-hidup.js?v=20261233d";
+import { tempat } from "./dunia-kendaraan.js?v=20261233d";
+import * as Suara from "./dunia-suara.js?v=20261233d";
 
 const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* urutan langkah = titik di ruangan bandara (aksi "bandara", langkah ke-) */
