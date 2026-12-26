@@ -25,10 +25,12 @@ export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228a";
-import { pasangRumah } from "./dunia-rumah.js?v=20261225b";   // tidur, masak, kartu profil
+import { pasangRumah } from "./dunia-rumah.js?v=20261229a";   // tidur, masak, kartu profil
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261225d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261223c";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261229a";
+import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261229a";
+import * as Suara from "./dunia-suara.js?v=20261229a";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -297,6 +299,7 @@ const R = 5.5, KEC = 28;   // R: jarak (persen) untuk memicu tombol aksi; KEC: k
 let W = null;              // keadaan dunia yang sedang jalan
 
 const root = () => document.getElementById("dn-root");
+for (const sc of Object.values(SCENES)) for (const t of sc.titik) if (t.kata) t.kata = [...t.kata, ...(KATA_TAMBAH[t.label] || [])];
 const stop = () => { simpanPos(); if (W) { clearInterval(W.gerakT); cancelAnimationFrame(W.raf); document.removeEventListener("keydown", W.kd); document.removeEventListener("keyup", W.ku); window.removeEventListener("resize", W.rs); W = null; } document.body.classList.remove("dn-aktif"); Musik.berhenti(); };
 const simpanPos = () => { if (W && W.pos) window.__duniaPos = { s: W.scene, x: W.pos.x, y: W.pos.y }; };
 
@@ -320,10 +323,12 @@ function penanda(t) {
   return `${kotak}<span class="dn-lb${t.npc ? " dn-lb-npc" : ""}" style="${pos}">${papanNama(t.label)}</span>`;
 }
 
+const suaraSaya = () => (karSaya().body === "female" ? "w" : "c");
 const GAYA_JALAN = () => { try { return gayaJalan(senjataFx(karSaya().equipped?.item_tangan)); } catch (e) { return "k-kosong"; } };
 function masukScene(id, dariId) {
   const sc = SCENES[id]; if (!sc) return;
   const el = root(); if (!el) return;
+  const kata = Suara.pindah(id, dariId, suaraSaya()); if (kata) Suara.ucap(kata[0], kata[1]);
   let spawn = sc.spawn;
   if (dariId && sc.spawnDari && sc.spawnDari[dariId]) spawn = sc.spawnDari[dariId];   // lewat tepi peta
   else if (dariId && PINTU[dariId] && SCENES[dariId]?.induk === id) spawn = [PINTU[dariId][0], PINTU[dariId][1] + 4];   // keluar dari pintu bangunan
@@ -498,7 +503,7 @@ function jalankan(t) {
   else if (t.aksi === "route" || t.aksi === "fitur") {
     const jft = String(S().level || "").startsWith("ir");   // level JFT punya menu belajar sendiri
     const rute = jft ? ({ materi: "jft-belajar", hafalan: "jft-belajar", ujian: "jft-ujian", choukai: "jft-ujian", rangkuman: "jft-rangkuman", sylabus: "jft-belajar" }[t.route] || t.route) : t.route;
-    if (t.lawan) window.__duelLawan = t.lawan;
+    if (t.lawan) { window.__duelLawan = t.lawan; Suara.ucap("kakugo"); }
     window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = rute.split("/")[0];   // halaman tujuan tahu harus kembali ke sini (dan ke scene mana)
     stop(); window.route && window.route(rute);
   }
@@ -561,27 +566,31 @@ const GERAK = [["push", "🙇 Push up"], ["squat", "🦵 Squat"], ["lompat", "�
 const HITUNG = [["いち", "ichi"], ["に", "ni"], ["さん", "san"], ["し", "shi"], ["ご", "go"], ["ろく", "roku"], ["しち", "shichi"], ["はち", "hachi"], ["きゅう", "kyū"], ["じゅう", "jū"]];
 const berhentiGerak = () => { clearInterval(W?.gerakT); document.getElementById("dn-me")?.classList.remove(...GERAK.map(([k]) => "or-" + k)); };
 
+const tombolSuara = (klip) => `<button class="dn-spk" onclick="DN.putar('${klip}')" aria-label="Dengarkan lagi">🔊</button>`;
 const DN = window.DN = {
+  putar(klip) { if (!Suara.aktif()) Suara.setAktif(true); Suara.putar(klip); },   // menekan 🔊 = memang mau mendengar
+  ucap(id, npc) { Suara.ucap(id, npc ? Suara.suaraNpc(npc) : suaraSaya()); },
+  suara() { Suara.setAktif(!Suara.aktif()); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   bicara(id) {
     const n = NPC[id], el = root(); if (!n || !el) return;
     W.dialog = id; document.getElementById("dn-dlg")?.remove();
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><div class="dn-dlg-k"><div class="dn-dlg-av">${n.img ? `<img src="${IMG("npc3d-" + n.img)}" alt="">` : svgNpc(id)}</div>
       <div id="dn-dlg-isi"></div></div></div>`);
-    W.obn = 0; W.shiri = null; DN.menu0(id);
+    W.obn = 0; W.shiri = null; DN.menu0(id); Suara.ucap(Suara.salam(), Suara.suaraNpc(id));
     if (!n.img) import("./sprite-3d.js?v=20261228a").then(m => m.potretDepan(lawanNpc(id).kar, .5, 0, id)).then(c => document.querySelector("#dn-dlg .dn-dlg-av")?.replaceChildren(c)).catch(() => {});   // gagal: gambar 2D tetap tampil
   },
   /* menu utama NPC: cerita + pilihan duel / shiritori / ngobrol */
   menu0(id) {
     const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; W.shiri = null;
     b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small><p>${esc(n.cerita)}</p>
-      <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Duel</button> <button class="btn" onclick="DN.shiri('${id}')">🔤 Shiritori</button> <button class="btn" onclick="DN.ngobrol('${id}')">💬 Ngobrol</button> <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button>`;
+      <button class="btn" onclick="DN.duelNpc('${id}')">⚔️ Duel</button> <button class="btn" onclick="DN.shiri('${id}')">🔤 Shiritori</button> <button class="btn" onclick="DN.ngobrol('${id}')">💬 Ngobrol</button> <button class="btn ghost" onclick="DN.ucap('mata','${id}');DN.tutupDlg()">Tutup</button>`;
   },
   ngobrol(id) {
-    const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; const [jp, indo] = obrol(id, W.obn++);
-    b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.lv.toUpperCase())}</small><p class="dn-jp">「${esc(jp)}」</p><p>${esc(indo)}</p>
+    const n = NPC[id], b = document.getElementById("dn-dlg-isi"); if (!n || !b) return; const [jp, indo] = obrol(id, W.obn++), klip = Suara.kunci(jp) + "-" + Suara.suaraNpc(id); Suara.putar(klip);
+    b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.lv.toUpperCase())}</small><p class="dn-jp">「${esc(jp)}」 ${tombolSuara(klip)}</p><p>${esc(indo)}</p>
       <button class="btn" onclick="DN.ngobrol('${id}')">💬 Lanjut ngobrol</button> <button class="btn ghost" onclick="DN.menu0('${id}')">Kembali</button>`;
   },
-  shiri(id) { W.shiri = { id, S: mulaiShiri(NPC[id].lv), pesan: "" }; DN.shiriTampil(); },
+  shiri(id) { Suara.ucap("shiritori", Suara.suaraNpc(id)); W.shiri = { id, S: mulaiShiri(NPC[id].lv), pesan: "" }; DN.shiriTampil(); },
   shiriTampil() {
     const b = document.getElementById("dn-dlg-isi"), Z = W.shiri; if (!b || !Z) return; const { S, id } = Z, n = NPC[id];
     const baris = S.log.map(l => `<div class="dn-sr ${l.dari}"><b>${l.dari === "npc" ? esc(n.nama) : "Kamu"}</b> ${esc(l.k)} <small>${esc(arti(l.k))}</small></div>`).join("");
@@ -618,9 +627,9 @@ const DN = window.DN = {
   info(t, i = 0) {
     const el = root(); if (!el) return;
     W.dialog = "info"; W.infoT = t; W.infoI = i % t.kata.length; document.getElementById("dn-dlg")?.remove();
-    const [jp, baca, arti] = t.kata[W.infoI];
-    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${esc(t.label)}</b><p class="dn-jp">「${esc(jp)}」</p><p><i>${esc(baca)}</i><br>${esc(arti)}</p>${t.catatan ? `<p><small>${esc(t.catatan)}</small></p>` : ""}
-      ${t.kata.length > 1 ? `<button class="btn" onclick="DN.infoLagi()">Kalimat lain</button> ` : ""}<button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
+    const [jp, baca, arti] = t.kata[W.infoI], klip = Suara.kunci(jp); Suara.putar(klip);
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${esc(t.label)}</b><p class="dn-jp">「${esc(jp)}」 ${tombolSuara(klip)}</p><p><i>${esc(baca)}</i><br>${esc(arti)}</p>${t.catatan ? `<p><small>${esc(t.catatan)}</small></p>` : ""}
+      ${t.kata.length > 1 ? `<button class="btn" onclick="DN.infoLagi()">Kalimat lain (${W.infoI + 1}/${t.kata.length})</button> ` : ""}<button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
     const st = document.getElementById("dn-stage");
     if (t.asap && !st.querySelector(".dn-asap")) st.insertAdjacentHTML("beforeend", `<span class="dn-asap" style="left:${W.pos.x}%;top:${W.pos.y}%;z-index:${Math.round(W.pos.y * 10) + 2}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`);
   },
@@ -639,8 +648,8 @@ const DN = window.DN = {
     let n = 0;
     const hitung = () => {
       if (!p.isConnected) return berhentiGerak();
-      if (n === HITUNG.length) { berhentiGerak(); p.innerHTML = "<b>よくできました！</b> Yoku dekimashita! Sepuluh kali, mantap."; return; }
-      const [kj, baca] = HITUNG[n++]; p.innerHTML = `<b>${n}</b> · ${kj} (${baca})`;
+      if (n === HITUNG.length) { berhentiGerak(); Suara.ucap("yoku"); p.innerHTML = "<b>よくできました！</b> Yoku dekimashita! Sepuluh kali, mantap."; return; }
+      const [kj, baca] = HITUNG[n++]; Suara.ucap(n); p.innerHTML = `<b>${n}</b> · ${kj} (${baca})`;
     };
     hitung(); W.gerakT = setInterval(hitung, 1200);
   },
@@ -679,6 +688,7 @@ const DN = window.DN = {
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-set" id="dn-set"><b>Pengaturan</b>
       <div class="dn-mus dn-grf"><b>📱 Grafik</b> ${[["oto", "Otomatis"], ["hemat", "Hemat"], ["sedang", "Sedang"], ["tinggi", "Tinggi"]].map(([k, n]) => `<button class="btn ${Grafik.pilihan() === k ? "" : "ghost"}" onclick="DN.grafik('${k}')">${n}</button>`).join("")}
         <small>Pilih Hemat kalau HP terasa berat. Sekarang: ${Grafik.tingkat()}.</small></div>
+      <div class="dn-mus"><b>🔊 Suara karakter</b> <button class="btn ghost" onclick="DN.suara()">${Suara.aktif() ? "Nyala" : "Mati"}</button></div>
       <div class="dn-mus"><b>🎵 Musik</b> <button class="btn ghost" onclick="DN.musik('aktif')">${Musik.aktif() ? "Nyala" : "Mati"}</button>
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
         ${GAYA.map(g => `<button class="btn ${Musik.gaya() === g.id ? "" : "ghost"}" onclick="DN.musik('${g.id}')">${g.nama}<small>${g.ket}</small></button>`).join("")}
@@ -689,7 +699,7 @@ const DN = window.DN = {
   },
   keHalaman(r) { DN.tutupDlg(); jalankan({ aksi: "route", route: r }); },
   tutupDlg() { DN.bangun(); berhentiGerak(); if (W) W.dialog = null; document.querySelector(".dn-asap")?.remove(); document.getElementById("dn-dlg")?.remove(); document.getElementById("dn-set")?.remove(); },
-  duelNpc(id) { window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
+  duelNpc(id) { Suara.ucap("makemasen", Suara.suaraNpc(id)); window.__duniaAsal = true; window.__duniaScene = W.scene; window.__duniaRoot = "duel"; window.__duelNpc = lawanNpc(id); window.__duelLawan = "__npc"; window.route("duel"); },
   async mulai() {
     stop();
     const el = root(); if (!el) return;

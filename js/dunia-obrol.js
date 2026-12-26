@@ -11,7 +11,7 @@ const OBROL = [
   ["ラーメンは むらの おみせが いちばん おいしいです。", "Ramen di kedai desa paling enak. — Kuahnya direbus 18 jam, katanya."],
   ["アリーナの ボスは とても つよいですよ。", "Bos di arena kuat sekali. — Jawab soal dengan benar supaya serangannya kena."],
   ["がっこうで まいにち にほんごを べんきょうします。", "Aku belajar bahasa Jepang tiap hari di akademi. — Konsisten 15 menit lebih baik daripada 3 jam sekali."],
-  ["JLPTの しけんは ななつきと じゅうにがつです。", "Ujian JLPT ada bulan Juli dan Desember. — Mulai dari N5, naik pelan-pelan."],
+  ["JLPTの しけんは しちがつと じゅうにがつです。", "Ujian JLPT ada bulan Juli dan Desember. — Mulai dari N5, naik pelan-pelan."],
   ["きょうの ばんごはんは なににしますか。", "Makan malam hari ini mau apa? — Coba bilang: 「わたしは ごはんが すきです」."],
   ["この まちの ひとは みんな しんせつです。", "Orang-orang di kota ini ramah semua. — Sapa mereka dulu, biasanya mereka bercerita."],
   ["あしたは おまつりが あります。いっしょに いきませんか。", "Besok ada festival. Mau pergi bersama? — Ajakan sopan: 「〜ませんか」."],
