@@ -7,7 +7,7 @@ const OBROL = [
   ["いちばは あさから にぎやかです。", "Pasar ramai dari pagi. — Kalau mau menawar, pakai bahasa Jepang sopan: 「まけてください」."],
   ["おんせんに はいると げんきに なります。", "Berendam di onsen bikin segar. — Bu Sri di onsen selalu menanyakan satu kata sebelum kamu masuk."],
   ["おてらの さくらは はるが いちばん きれいです。", "Sakura di kuil paling cantik saat musim semi. — Pendeta kuil hafal ribuan kanji sambil menyapu."],
-  ["テレビから ふねで SSWの しまへ いけます。", "Dari TV di kamarmu kamu bisa naik kapal ke pulau SSW. — Tiap pulau punya bidang kerja berbeda: restoran, kaigo, konstruksi…"],
+  ["バスと ふねで SSWの しまへ いけます。", "Naik bus ke pelabuhan, lalu naik kapal ke pulau SSW. — Tiap pulau punya bidang kerja berbeda: restoran, kaigo, konstruksi…"],
   ["ラーメンは いちばの おみせが いちばん おいしいです。", "Ramen di kedai pasar paling enak. — Kuahnya direbus 18 jam, katanya."],
   ["アリーナの ボスは とても つよいですよ。", "Bos di arena kuat sekali. — Jawab soal dengan benar supaya serangannya kena."],
   ["がっこうで まいにち にほんごを べんきょうします。", "Aku belajar bahasa Jepang tiap hari di akademi. — Konsisten 15 menit lebih baik daripada 3 jam sekali."],

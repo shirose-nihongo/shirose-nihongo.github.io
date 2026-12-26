@@ -16,7 +16,7 @@ export function putar(id) {
 export const ucap = (id, s) => putar("u-" + id + (s ? "-" + s : ""));
 export const salam = (jam = new Date().getHours()) => (jam >= 4 && jam < 11 ? "ohayou" : jam < 18 && jam >= 11 ? "konnichiwa" : "konbanwa");
 
-const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"] };
+const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda", "pelabuhan"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"] };
 /** ucapan saat pindah tempat: [id, suara] atau null. s = suara pemain */
 export function pindah(ke, dari, s) {
   if (!dari) return null;

@@ -27,7 +27,6 @@ const KOSA = {
   "Ke aula": ["Rōka adalah lorong yang menghubungkan ruang-ruang kelas. Di sekolah Jepang ada aturan terkenal: jangan lari di lorong.", "教室[きょうしつ]|ruang kelas; 走[はし]る|berlari; 静[しず]か|tenang", "廊下[ろうか]を走[はし]らないでください。|Jangan lari di lorong.", "廊下[ろうか]"],
   "Ke halaman sekolah": ["Soto artinya luar. Lawannya 中 (naka), dalam.", "中[なか]|dalam; 校庭[こうてい]|halaman sekolah; 出[で]る|keluar", "外[そと]へ出[で]ましょう。|Ayo keluar.", "外[そと]"],
   "Ke pelabuhan": ["Minato artinya pelabuhan, tempat kapal berlabuh. Dari sini kamu berlayar ke pulau bidang kerja lain.", "船[ふね]|kapal; 海[うみ]|laut; 島[しま]|pulau", "港[みなと]に船[ふね]がいます。|Ada kapal di pelabuhan.", "港[みなと]"],
-  "Matikan TV": ["Kesu artinya mematikan, dipakai untuk TV, lampu, dan api. Lawannya つける (tsukeru), menyalakan.", "つける|menyalakan; 電気[でんき]|lampu, listrik; リモコン|remote", "テレビを消[け]してください。|Tolong matikan TV-nya."],
 
   // Sendagi
   "Shirose House": ["Hausu di papan ini berarti rumah kos atau share house, tempat beberapa penyewa tinggal di satu bangunan. Kamarmu ada di dalam.", "家[いえ]|rumah; 部屋[へや]|kamar; 家賃[やちん]|uang sewa", "シェアハウスに住[す]んでいます。|Saya tinggal di share house."],
@@ -63,7 +62,7 @@ const KOSA = {
   "Mesin minuman": ["Jidōhanbaiki adalah mesin penjual otomatis, sering disingkat 自販機 (jihanki). Tombol biru untuk minuman dingin, merah untuk yang hangat.", "冷[つめ]たい|dingin; 温[あたた]かい|hangat; お釣[つ]り|uang kembalian", ""],
   "Meja belajar": ["Tsukue adalah meja untuk belajar atau bekerja. Meja makan disebut テーブル (tēburu).", "椅子[いす]|kursi; 鉛筆[えんぴつ]|pensil; 消[け]しゴム|penghapus", "机[つくえ]の上[うえ]に本[ほん]があります。|Ada buku di atas meja."],
   "Lemari · Ganti baju": ["Kurōzetto adalah lemari baju yang menyatu dengan dinding. Lemari geser gaya Jepang untuk menyimpan futon disebut 押し入れ (oshiire).", "着替[きが]える|ganti baju; 帽子[ぼうし]|topi; 上着[うわぎ]|jaket", "服[ふく]をクローゼットに入[い]れます。|Saya memasukkan baju ke lemari."],
-  "TV & konsol game": ["Terebi berasal dari kata television yang dipendekkan. Dari TV ini kamu bisa pergi ke dunia SSW, arena bos, dan game lain.", "番組[ばんぐみ]|acara; 見[み]る|menonton; 音[おと]|suara", "毎晩[まいばん]テレビを見[み]ます。|Saya menonton TV setiap malam."],
+  "TV & konsol game": ["Terebi berasal dari kata television yang dipendekkan. Dari TV ini kamu bisa lawan monster dan bos, atau main game lain.", "番組[ばんぐみ]|acara; 見[み]る|menonton; 音[おと]|suara", "毎晩[まいばん]テレビを見[み]ます。|Saya menonton TV setiap malam."],
   "Kasur": ["Beddo adalah ranjang. Kasur lipat Jepang yang digelar di lantai disebut 布団 (futon).", "寝[ね]る|tidur; 起[お]きる|bangun; 枕[まくら]|bantal", "十一時[じゅういちじ]に寝[ね]ます。|Saya tidur jam sebelas."],
   "Dapur": ["Daidokoro artinya dapur. Orang juga memakai kata キッチン (kitchin). Coba masak di sini sambil membaca resep bahasa Jepang.", "冷蔵庫[れいぞうこ]|kulkas; 料理[りょうり]|masakan; 包丁[ほうちょう]|pisau dapur", "台所[だいどころ]で料理[りょうり]をします。|Saya memasak di dapur."],
   "Buku jadwal": ["Yoteichō adalah buku agenda. Yotei artinya rencana, chō artinya buku catatan.", "予定[よてい]|rencana; 今日[きょう]|hari ini; 来週[らいしゅう]|minggu depan", "明日[あした]の予定[よてい]は何[なん]ですか。|Apa rencana besok?"],

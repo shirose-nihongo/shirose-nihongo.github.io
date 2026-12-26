@@ -5,7 +5,7 @@
  * ===================================================================== */
 const JP = {
   // pintu keluar
-  "Keluar": "出口[でぐち]", "Ke halaman": "出口[でぐち]", "Ke Sendagi": "千駄木[せんだぎ]へ", "Ke aula": "廊下[ろうか]へ", "Ke halaman sekolah": "外[そと]へ", "Ke pelabuhan": "港[みなと]へ", "Matikan TV": "テレビを消[け]す", "Keluar dari arena": "出口[でぐち]",
+  "Keluar": "出口[でぐち]", "Ke halaman": "出口[でぐち]", "Ke Sendagi": "千駄木[せんだぎ]へ", "Ke aula": "廊下[ろうか]へ", "Ke halaman sekolah": "外[そと]へ", "Ke pelabuhan": "港[みなと]へ", "Keluar dari arena": "出口[でぐち]",
   // kota
   "Shirose House": "白瀬[しろせ]ハウス", "Shirose Mart": "コンビニ", "Klinik": "診療所[しんりょうじょ]", "Bar Shirose · Game": "ゲームバー", "Halte bus": "バス停[てい]", "Akademi": "学院[がくいん]",
   "Toko Baju": "服屋[ふくや]", "Salon": "美容院[びよういん]", "Perpustakaan": "図書館[としょかん]", "Kuil Hafalan": "お寺[てら]", "Juku · Ujian": "塾[じゅく]", "Kafe Cerita": "喫茶店[きっさてん]",
