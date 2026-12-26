@@ -4,7 +4,7 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { papanNama, furi } from "./dunia-label.js?v=20261229c";
+import { papanNama, furi } from "./dunia-label.js?v=20261229d";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261229b";   // benda yang bisa diketuk
 import { charSvg } from "./chibi.js";
 import { Musik, GAYA } from "./musik.js?v=20261227a";
@@ -30,9 +30,9 @@ const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg 
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228a";
 import { pasangRumah } from "./dunia-rumah.js?v=20261225b";   // tidur, masak, kartu profil
-import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261229c";
+import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261229d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
-import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261229c";
+import { obrol, mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261229d";
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
