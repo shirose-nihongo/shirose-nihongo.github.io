@@ -9,13 +9,18 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { JP, labelId } from "./dunia-label.js?v=20261229a";
+import { JP, labelId } from "./dunia-label.js?v=20261229c";
 import { romaji } from "./dunia-kata-taman.js?v=20261230a";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 非常口[ひじょうぐち]|pintu darurat; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
 const RUANG = (lv, isi) => [`Kyōshitsu artinya ruang kelas. Ruangan ini untuk belajar ${lv}: ${isi}`, "黒板[こくばん]|papan tulis; 先生[せんせい]|guru; 授業[じゅぎょう]|pelajaran", "教室[きょうしつ]に入[はい]ってください。|Silakan masuk ke kelas.", "教室[きょうしつ]"];
 
 const KOSA = {
+  // Bandara Haneda
+  "Kedatangan": ["Tōchaku artinya kedatangan. Di pintu ini kamu keluar setelah melewati imigrasi, mengambil bagasi, dan lewat bea cukai.", "荷物[にもつ]|barang bawaan, bagasi; 入国[にゅうこく]|masuk ke suatu negara; 迎[むか]える|menjemput", "", "到着[とうちゃく]"],
+  "Keberangkatan": ["Shuppatsu artinya keberangkatan. Untuk penerbangan internasional, datanglah sekitar dua sampai tiga jam sebelumnya.", "搭乗口[とうじょうぐち]|gerbang naik pesawat; 旅券[りょけん]|paspor; 出国[しゅっこく]|keluar dari suatu negara", "", "出発[しゅっぱつ]"],
+  "Stasiun monorel": ["Monorēru adalah kereta satu rel. Dari Haneda, monorel berjalan sampai Hamamatsuchō di pusat Tokyo, tidak jauh dari Tokyo Tower.", "駅[えき]|stasiun; 電車[でんしゃ]|kereta; 切符[きっぷ]|tiket", "", "モノレール駅[えき]"],
+  "Taksi": ["Pintu belakang taksi Jepang dibuka dan ditutup oleh sopirnya, jadi tidak perlu kamu pegang. Tip juga tidak perlu.", "運転手[うんてんしゅ]|sopir; 料金[りょうきん]|tarif; 止[と]まる|berhenti", "", "タクシー"],
   // pintu keluar
   "Keluar": KELUAR, "Ke halaman": KELUAR, "Keluar dari arena": KELUAR,
   "Ke Sendagi": ["Sendagi adalah lingkungan perumahan tua di Bunkyo, Tokyo, yang masih punya banyak gang kecil dan toko lama. Akhiran へ (dibaca e) artinya ke arah.", "町[まち]|kota, lingkungan; 道[みち]|jalan; 帰[かえ]る|pulang", "千駄木[せんだぎ]へ帰[かえ]ります。|Saya pulang ke Sendagi.", "千駄木[せんだぎ]"],
@@ -170,6 +175,7 @@ const KOSA = {
 };
 
 const KOTAK = {
+  haneda: { "Halte bus": [11.7, 69.3, 13.9, 10.5], "Kedatangan": [19, 58.6, 13, 7], "Masuk lobi Penerbangan": [34.2, 56.8, 31.8, 8.5], "Keberangkatan": [68, 58.6, 13.2, 7], "Stasiun monorel": [0, 56.8, 11, 7.5], "Taksi": [58.6, 75.8, 16.9, 9.5] },
   kerajaan: { "Shirose House": [60, 23, 12, 28], "Shirose Mart": [10, 67.5, 16.2, 17], "Klinik": [26.5, 66.5, 10, 18], "Bar Shirose · Game": [90.8, 31.7, 8.2, 18], "Halte bus": [.8, 65.3, 12.5, 7], "Akademi": [23.1, 37, 8.6, 18], "Toko Baju": [41.4, 34.2, 8, 17.5],
     "Salon": [55.4, 17.3, 4.8, 17.5], "Perpustakaan": [51.9, 0, 8, 18.7], "Kuil Hafalan": [28.5, 23.3, 4.7, 12.4], "Juku · Ujian": [62.6, 81, 8.6, 17.6], "Kafe Cerita": [52.2, 58.5, 8.4, 18.5] },
   desa: { "Rumah Pak Haryo": [14.8, 10.7, 17.5, 21], "Onsen (Santai)": [50.8, 8, 14.6, 18.8], "Toko Buku": [4.5, 50.3, 14.3, 20.5], "Toko Serba Ada": [23.2, 69.5, 14.2, 20.5], "Kedai Ramen": [45, 74.3, 13.6, 16.8], "Pasar": [33.3, 30.3, 15, 12.5], "Kolam mancing · Misi": [69.2, 68, 26, 28], "Gerbang Oni · Arena Bos": [81.8, 2.5, 12.3, 18] },
@@ -183,6 +189,18 @@ const KOTAK = {
 const TANAMAN = (k) => ["Tanaman hias", "観葉植物[かんようしょくぶつ]", k, "Tanaman yang dipelihara untuk dinikmati daunnya. Potnya disebut 植木鉢 (uekibachi).", "葉[は]|daun; 緑[みどり]|hijau; 水[みず]|air", "植物[しょくぶつ]に水[みず]をやります。|Saya menyiram tanaman."];
 const SEPEDA = (k) => ["Sepeda", "自転車[じてんしゃ]", k, "Kendaraan harian banyak orang Jepang. Parkirnya harus di tempat khusus, 駐輪場 (chūrinjō). Kalau sembarangan, sepedanya bisa diangkut petugas.", "乗[の]る|naik; 鍵[かぎ]|kunci; 止[と]める|memarkir", "自転車[じてんしゃ]で学校[がっこう]へ行[い]きます。|Saya pergi ke sekolah naik sepeda."];
 const LAIN = {
+  haneda: [
+    ["Pesawat", "飛行機[ひこうき]", [[62, 2.3, 15.4, 14.2], [26.9, 6, 13.6, 12.5], [12.5, 13.3, 19.5, 25], [40.2, 13.3, 19.6, 25], [68, 13.3, 19.6, 25]], "Pesawat terbang. 飛 berarti terbang, 機 berarti mesin. Pesawat yang lepas landas disebut 離陸 (ririku), yang mendarat 着陸 (chakuriku).", "飛[と]ぶ|terbang; 空[そら]|langit; 乗[の]る|naik", "飛行機[ひこうき]に乗[の]ります。|Saya naik pesawat."],
+    ["Landasan pacu", "滑走路[かっそうろ]", [0, 11.5, 26, 6.5], "Jalur panjang tempat pesawat lepas landas dan mendarat. Haneda punya empat landasan.", "長[なが]い|panjang; 離陸[りりく]|lepas landas; 着陸[ちゃくりく]|mendarat", "滑走路[かっそうろ]はとても長[なが]いです。|Landasannya sangat panjang."],
+    ["Menara pengawas", "管制塔[かんせいとう]", [89.5, 25.7, 9.3, 39.3], "Menara tempat petugas mengatur lalu lintas pesawat. 塔 berarti menara, seperti pada kata menara kuil.", "塔[とう]|menara; 高[たか]い|tinggi; 安全[あんぜん]|aman", "管制塔[かんせいとう]から空港[くうこう]が見[み]えます。|Dari menara pengawas, bandara terlihat."],
+    ["Kereta bagasi", "カート", [[26.7, 29.4, 13.9, 4.8], [54.7, 29.4, 13.9, 4.8]], "Kereta kecil yang menarik gerobak berisi bagasi dari terminal ke pesawat.", "荷物[にもつ]|bagasi; 運[はこ]ぶ|mengangkut; 重[おも]い|berat", "カートで荷物[にもつ]を運[はこ]びます。|Bagasi diangkut dengan kereta bagasi."],
+    ["Garbarata", "搭乗橋[とうじょうきょう]", [[13, 32.3, 8, 8], [41.3, 32.3, 7.5, 8], [69.5, 32.3, 7, 8]], "Lorong yang menghubungkan terminal dengan pintu pesawat. 橋 berarti jembatan.", "橋[はし]|jembatan; 入[はい]る|masuk; 機内[きない]|di dalam pesawat", "搭乗橋[とうじょうきょう]を通[とお]って飛行機[ひこうき]に乗[の]ります。|Saya naik pesawat lewat garbarata."],
+    ["Monorel", "モノレール", [0, 43.5, 10, 6.8], "Kereta yang berjalan di atas satu rel. Monorel Haneda dibuka tahun 1964, menjelang Olimpiade Tokyo.", "線路[せんろ]|rel; 速[はや]い|cepat; 窓[まど]|jendela", "モノレールの窓[まど]から海[うみ]が見[み]えます。|Dari jendela monorel terlihat laut."],
+    ["Bus bandara", "リムジンバス", [[25.2, 71, 21.4, 15.8], [76.2, 71, 22.1, 15.8]], "Bus langsung dari bandara ke stasiun besar dan hotel. Koper disimpan di bagasi bawah.", "空港[くうこう]|bandara; 予約[よやく]|pemesanan; 席[せき]|kursi", "リムジンバスでホテルへ行[い]きます。|Saya pergi ke hotel naik bus bandara."],
+    ["Mesin minuman", "自動販売機[じどうはんばいき]", [34.3, 61, 5, 7.4], "Mesin penjual otomatis, sering disingkat 自販機 (jihanki). Sisa uang yen receh bisa dihabiskan di sini sebelum pulang.", "小銭[こぜに]|uang receh; 水[みず]|air; 買[か]う|membeli", "自動販売機[じどうはんばいき]で水[みず]を買[か]います。|Saya membeli air di mesin minuman."],
+    ["Koper", "スーツケース", [[61, 65.8, 3.6, 7.5], [67.1, 66, 3.5, 5.7]], "Koper besar. Barang yang dibawa ke dalam kabin disebut 手荷物 (tenimotsu).", "荷物[にもつ]|barang bawaan; 旅行[りょこう]|perjalanan; 預[あず]ける|menitipkan", "スーツケースを預[あず]けます。|Saya menitipkan koper."],
+    ["Zebra cross", "横断歩道[おうだんほどう]", [46.1, 80.8, 8.2, 13], "Tempat menyeberang jalan. Tunggu lampu hijau walaupun jalannya kosong.", "渡[わた]る|menyeberang; 道[みち]|jalan; 右[みぎ]|kanan", "横断歩道[おうだんほどう]を渡[わた]ります。|Saya menyeberang di zebra cross.", 1],
+  ],
   kerajaan: [
     ["Toko sayur", "八百屋[やおや]", [12, 8.7, 8.6, 18.3], "Toko sayur dan buah. Kanjinya berarti delapan ratus, maksudnya menjual banyak sekali macam barang.", "野菜[やさい]|sayur; 果物[くだもの]|buah; 新鮮[しんせん]|segar", "八百屋[やおや]でトマトを買[か]います。|Saya beli tomat di toko sayur."],
     ["Pemandian umum", "銭湯[せんとう]", [2.5, 20.7, 9.2, 17.3], "Tempat mandi berbayar di lingkungan perumahan. Bedanya dengan onsen: airnya biasanya air biasa yang dipanaskan.", "お風呂[ふろ]|bak mandi; 男湯[おとこゆ]|pemandian pria; 女湯[おんなゆ]|pemandian wanita", "銭湯[せんとう]でお風呂[ふろ]に入[はい]ります。|Saya mandi di pemandian umum."],

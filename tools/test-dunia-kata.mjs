@@ -47,7 +47,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
     ok(!salah.length, "data semua benda lengkap dan bisa diketuk " + salah.join("; "));
   }
   // tiap benda di tiap layar: terlihat utuh dan tidak tertutup kartunya
-  for (const id of ["kerajaan", "desa", "konbini", "klinik", "kafe", "sekolah", "halaman", "aula", "pelabuhan", "pulau-kaigo", "arena", "baju", "kelas-n5", "ueno", "sudou", "tokyotower", "kamar"].filter(id => !process.env.TEMPAT || id === "kamar" || process.env.TEMPAT.split(",").includes(id))) {   // kamar terakhir: tes ketuk di bawah memakai kamar
+  for (const id of ["kerajaan", "desa", "konbini", "klinik", "kafe", "sekolah", "halaman", "aula", "pelabuhan", "pulau-kaigo", "arena", "baju", "kelas-n5", "ueno", "sudou", "haneda", "tokyotower", "kamar"].filter(id => !process.env.TEMPAT || id === "kamar" || process.env.TEMPAT.split(",").includes(id))) {   // kamar terakhir: tes ketuk di bawah memakai kamar
     if (!await pg.evaluate(id => !!window.__m.SCENES[id], id)) continue;
     await pg.evaluate(id => DN.pergi(id), id); await pg.waitForFunction(() => document.querySelector(".dn-muat.selesai") || !document.querySelector(".dn-muat"), null, { timeout: 30000 }); await pg.waitForTimeout(900);
     if (foto && id !== "kamar") { await pg.screenshot({ path: `${foto}/peta-${nama}-${id}.png` }); await pg.evaluate(() => DN.kata(1)); await pg.waitForTimeout(700); await pg.screenshot({ path: `${foto}/zoom-${nama}-${id}.png` }); await pg.evaluate(() => DN.tutupDlg()); }
@@ -78,7 +78,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
   });
   await pg.mouse.click(x, y); await pg.waitForTimeout(300);
   ok(!await judul(), `${nama}: ketuk ${jp} dari jauh = jalan, kartu tidak terbuka`);
-  await pg.waitForFunction(() => !document.getElementById("dn-me").classList.contains("jalan"), null, { timeout: 20000 }); await pg.waitForTimeout(200);
+  await pg.waitForFunction(() => document.getElementById("dn-tuju").hidden, null, { timeout: 20000 }); await pg.waitForTimeout(200);
   const lagi = await pg.evaluate((jp) => { const r = document.getElementById("dn-stage").getBoundingClientRect(), b = window.__k.KATA.kamar.find(b => b.jp === jp).k[0]; return [r.left + (b[0] + b[2] / 2) * r.width / 100, r.top + (b[1] + b[3] / 2) * r.height / 100]; }, jp);
   const awal = await pg.evaluate(() => document.getElementById("dn-stage").style.transform);
   await pg.evaluate(([x, y]) => document.getElementById("dn-stage").dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: x, clientY: y })), lagi); await pg.waitForTimeout(800);
@@ -90,7 +90,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
   await pg.mouse.move(kb.x + kb.width * .7, kb.y + 60); await pg.mouse.down(); await pg.mouse.move(kb.x + kb.width * .2, kb.y + 64, { steps: 4 }); await pg.mouse.up();
   ok(await judul() && await judul() !== sebelum, `${nama}: kartu digeser = benda berikutnya`);
   await pg.keyboard.press("ArrowLeft"); ok(await judul() === sebelum, `${nama}: panah kiri = benda sebelumnya`);
-  await pg.click(".dn-kt-x"); await pg.waitForTimeout(700);
+  await pg.click(".dn-kt-x"); await pg.waitForFunction((a) => document.getElementById("dn-stage").style.transform === a && !document.querySelector(".dn-fokus-gerak"), awal, { timeout: 5000 }).catch(() => {});
   ok(await pg.evaluate((a) => document.getElementById("dn-stage").style.transform === a && !document.querySelector(".dn-fokus,.dn-fokus-gerak,.dn-sorot,#dn-dlg"), awal), `${nama}: ditutup = kamera kembali`);
   await pg.evaluate(() => DN.ketuk(window.__k.KATA.kamar.findIndex(b => b.jp.startsWith("時計")))); ok(/^時計/.test(await judul()), `${nama}: benda yang tidak bisa didatangi terbuka dari jauh`);
   await pg.click(".dn-kt-x"); await pg.click(".dn-belajar"); ok(await judul(), `${nama}: tombol 📖 langsung membuka kartu`);
