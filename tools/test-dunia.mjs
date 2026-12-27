@@ -37,6 +37,10 @@ const tekan = async (t) => {
 ok(await judul() === kota, "mulai di " + kota);
 for (const t of S.kerajaan.titik.filter((_, i) => i % dari === bag)) {
   await pg.evaluate(() => DN.pergi("kerajaan")); await pg.waitForTimeout(800);
+  if (t.aksi === "info" && !t.npc) {   // di peta luar tempat tanpa isi tidak bertombol: kartunya lewat titik merah / ketukan benda
+    ok(await pg.evaluate(async ([B, l]) => { const v = (await (await fetch(B + "js/dunia.js")).text()).match(/dunia-kata\.js\?v=\w+/)[0], { KATA } = await import(B + "js/" + v); DN.kata(KATA.kerajaan.findIndex(b => b.ke === l)); await new Promise(r => setTimeout(r, 400)); const ada = !!document.querySelector(".dn-kt"); DN.tutupDlg(); return ada && ![...document.querySelectorAll(".dn-act button")].some(b => b.textContent.includes(l)); }, [B, t.label]), t.label + " tanpa tombol, kartu kosakata ada");
+    continue;
+  }
   const muncul = await tekan(t);
   if (t.menu) {   // halte: tiap tujuan benar-benar bisa didatangi
     for (const [i, m] of t.menu.entries()) { await pg.evaluate(() => DN.pergi("kerajaan")); await pg.evaluate(([l, i]) => { DN.kelas(window.__m.SCENES.kerajaan.titik.find(z => z.label === l)); DN.buka(i); }, [t.label, i]); ok(muncul && await tunggu(S[m.ke].nama), t.label + " ke " + S[m.ke].nama); }

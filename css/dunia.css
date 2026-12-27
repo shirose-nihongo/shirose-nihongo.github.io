@@ -221,12 +221,7 @@ body.dn-aktif{overflow:hidden}
 .dn-mini small{display:none;margin-top:4px;padding:2px 8px;border-radius:8px;background:rgba(15,27,61,.85);color:#fff;font-size:.7rem}
 .dn-mini.buka{inset:0;top:0;left:0;background:rgba(5,10,25,.7);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:auto;z-index:9000}
 .dn-mini.buka .dn-mini-peta{flex:none;margin:0 auto;width:max(92vw,min(128vh,1300px))}
-.dn-mini:not(.buka) .dn-mini-peta u{display:none}   /* peta kecil: hanya posisimu & bendera */
 .dn-mini.buka small{display:block;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
-.dn-mini-peta u em.bawah{bottom:auto;top:13px}.dn-mini-peta u em.atas2{bottom:29px}.dn-mini-peta u em.bawah2{bottom:auto;top:31px}.dn-mini-peta u em.atas3{bottom:47px}
-.dn-mini-peta u{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#e11d48;border:1.5px solid #fff;text-decoration:none}
-.dn-mini-peta u em{display:none;position:absolute;left:50%;bottom:11px;transform:translateX(-50%);white-space:nowrap;font:600 .68rem/1 system-ui;padding:2px 6px;border-radius:6px;background:rgba(15,27,61,.92);color:#fff;font-style:normal}
-.dn-mini.buka .dn-mini-peta u{width:12px;height:12px;margin:-6px 0 0 -6px}.dn-mini.buka .dn-mini-peta u em{display:block}
 .dn-mini-me{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#22d3ee;border:2px solid #fff;box-shadow:0 0 0 3px rgba(34,211,238,.4)}
 .dn-mini-flag{position:absolute;margin:-18px 0 0 -4px;font-size:1.05rem;line-height:1}
 .dn-mini-flag[hidden]{display:none}
@@ -647,3 +642,7 @@ body:has(#dn-root) #sv-bar{display:none!important}
 .dn-lihat .dn-stage{touch-action:none;cursor:grab}
 .dn-lihat .dn-act,.dn-lihat .dn-ttk{display:none}
 .dn-lihat .dn-stage .dn-kt-t{width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
+
+/* peta luar bersih: nama gedung hanya muncul saat karakter di depannya, titik merah hanya di mode Immerse */
+.dn-stage[data-peta] .dn-lb:not(.dekat),.dn-stage[data-peta] .dn-kt-t{display:none}
+.dn-lihat .dn-stage[data-peta] .dn-kt-t{display:block}
