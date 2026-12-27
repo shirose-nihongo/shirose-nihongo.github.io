@@ -137,7 +137,7 @@ export const GEDUNG = {
     orang(58, 48, 50, 44, "reina", "Koki sushi"),
   ], 5),
   bank: ruang("bank", "Bank 銀行", "nezu", [
-    { x: 37.4, y: 50, aksi: "dn", fn: "urusan", urusan: "bank", tombol: "🏦 Urus di loket", label: "Loket bank 窓口" },
+    { x: 37.4, y: 49.1, aksi: "dn", fn: "urusan", urusan: "bank", tombol: "🏦 Urus di loket", label: "Loket bank 窓口" },
     i(62.3, 77.4, "Mesin nomor antre 番号札", [["番号札を取ってください。", "Bangōfuda o totte kudasai.", "Silakan ambil nomor antrean."], ["番号が呼ばれたら、窓口へ行きます。", "Bangō ga yobaretara, madoguchi e ikimasu.", "Kalau nomor dipanggil, pergi ke loket."]]),
     i(19, 69, "ATM", [["お金をおろします。", "Okane o oroshimasu.", "Saya tarik uang."], ["暗証番号を入れてください。", "Anshō bangō o irete kudasai.", "Silakan masukkan PIN."], ["手数料はいくらですか。", "Tesūryō wa ikura desu ka.", "Biaya adminnya berapa?"]], { catatan: "Tutupi tangan saat memasukkan PIN. ATM bisa kena biaya tambahan di malam hari dan akhir pekan." }),
     i(50, 62.4, "Sofa tunggu 待合", [["ソファーで待ちます。", "Sofā de machimasu.", "Saya menunggu di sofa."], ["今、何番ですか。", "Ima, nanban desu ka.", "Sekarang nomor berapa?"]]),
@@ -145,7 +145,7 @@ export const GEDUNG = {
     i(75.1, 65.3, "Meja formulir 記入台", [["この用紙に名前と住所を書いてください。", "Kono yōshi ni namae to jūsho o kaite kudasai.", "Tolong tulis nama dan alamat di formulir ini."], ["ボールペンを借りてもいいですか。", "Bōrupen o karite mo ii desu ka.", "Boleh pinjam pulpen?"]]),
     i(84.9, 77.4, "Rak brosur パンフレット", [["このパンフレットをもらってもいいですか。", "Kono panfuretto o moratte mo ii desu ka.", "Boleh ambil brosur ini?"], ["英語のパンフレットはありますか。", "Eigo no panfuretto wa arimasu ka.", "Ada brosur bahasa Inggris?"]]),
     i(19.4, 39.3, "Jam dinding 時計", [["銀行は午後三時に閉まります。", "Ginkō wa gogo sanji ni shimarimasu.", "Bank tutup jam tiga sore."], ["土曜日と日曜日は休みです。", "Doyōbi to nichiyōbi wa yasumi desu.", "Sabtu dan Minggu libur."]], { catatan: "Loket bank di Jepang umumnya buka 09.00–15.00 pada hari kerja, jadi datang lebih awal." }),
-    orang(37.9, 40, 37.9, 36, "fitri", "Petugas loket"),
+    orang(37.9, 41.8, 37.9, 36, "fitri", "Petugas loket"),
   ], 4),
   supermarket: ruang("supermarket", "Supermarket スーパー", "nezu", [
     { x: 80.1, y: 73.4, aksi: "dn", fn: "urusan", urusan: "super", tombol: "🛒 Bayar di kasir", label: "Kasir レジ" },
