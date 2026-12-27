@@ -34,11 +34,6 @@ def titik(x, y, z, daya, warna=(1, .72, .45)):
     rakit.LAMPU.append((X, Y, z, daya, warna))
 
 
-def tiang_saja(g, xs):
-    """grup occ: hanya titik-titik ini (koordinat lokal) yang menghalangi"""
-    rakit.GRUP[g.id - 1][3] = {"tiang": [g.di(a, q) for a, q in xs], "r": [.8, .7]}
-
-
 # ------------------------------------------------------------ maskot Shiro-chan
 def shiro(g, x, y, z, s=1., m="awan"):
     """kelinci awan bulat: badan bola, kaki gumpalan awan, dua telinga panjang, pipi merah muda, pita persik"""
@@ -688,7 +683,7 @@ def kapal_bajak(x, y):
         g.tiang("kayu", mx, 0, 3, .45, h, .3, 8)
         for i, z in enumerate((7, 11.5, 15.5)[: 3 if h > 18 else 2]):
             w_ = 9 - i * 2
-            g.tabung("kayu", [(mx, -.5, z + 3.6), (mx, .5, z + 3.6)], .16, 5) if False else g.kotak("kayu", mx, -.6, z + 3.5, w_ + 1, .3, .25)
+            g.kotak("kayu", mx, -.6, z + 3.5, w_ + 1, .3, .25)
             pts = [(mx - w_ / 2, -.6, z + 3.5), (mx + w_ / 2, -.6, z + 3.5), (mx + w_ / 2 + .4, -1.6, z + .2), (mx - w_ / 2 - .4, -1.6, z + .2)]
             g.mesh("krimp" if i % 2 else "persik", pts, [(0, 1, 2, 3), (3, 2, 1, 0)])
         g.tiang("kayutua", mx, 0, 3 + h - 4, 1.3, 1, 1.5, 10)   # sarang gagak
@@ -775,4 +770,195 @@ def taman3():
     papan_info(96, 49.5, "フューチャー →", "Area Masa Depan", "biruangkasa")
 
 
-taman4 = taman1   # sementara
+
+
+# ------------------------------------------------------------ taman4: area masa depan
+def tiang_neon(daftar, warna=("lbiru", "lpink")):
+    """tiang lampu ramping bercincin menyala"""
+    for i, (x, y) in enumerate(daftar):
+        g = rakit.G(x, y, 0, 1, "occ", (.5, .35))
+        g.tiang("perak", 0, 0, 0, .5, .4, n=10), g.tiang("perak", 0, 0, .4, .14, 7.4, n=8)
+        m = warna[i % len(warna)]
+        g.tabung(m, [(math.cos(t) * .9, math.sin(t) * .9, 7) for t in np.linspace(0, 2 * math.pi, 17)], .14, 5)
+        g.gumpal(m, 0, 0, 7.9, .3, 1, 0, 6)
+        g.selesai()
+        titik(x, y - 1, 7.5, 600, (.55, .75, 1) if m == "lbiru" else (1, .5, .8))
+
+
+def kubah_angkasa(x, y):
+    """kubah putih raksasa bergaris biru menyala dengan rel roller coaster melingkar"""
+    g = rakit.G(x, y, 0, 1.2)
+    R = 17
+    g.tiang("perak", 0, 8, 0, R + 1.5, 1.2, n=40)
+    g.gumpal("putih", 0, 8, 1, R, .8, 0, 24)
+    for k in range(10):   # rusuk bercahaya
+        a = k * math.pi / 10
+        g.tabung("lbiru", [(math.cos(a) * R * math.sin(t) * 1.01, 8 - math.sin(a) * R * math.sin(t) * 1.01, 1 + math.cos(t) * R * .8 * 1.01) for t in np.linspace(-1.5, 1.5, 15)], .16, 5)
+    g.tabung("lpink", [(math.cos(t) * R * .62, 8 + math.sin(t) * R * .62, 1 + R * .8 * .78) for t in np.linspace(0, 2 * math.pi, 41)], .22, 5)
+    # pintu masuk berkanopi
+    g.kotak("perak", 0, -7, 0, 12, 4, 5.5), g.kotak("biruangkasa", 0, -9.05, .5, 9, .1, 4)
+    g.kotak("lbiru", 0, -9.1, .5, 3, .1, 3.2)
+    sb.papan(g, 0, -9.2, 6, "ほしぞらコースター", .8, "biruangkasa", "nkuning", tebal=.3)
+    g.selesai()
+    # rel coaster mengitari kubah, naik-turun
+    r = rakit.G(x, y, 0, 1.2, "occ", (.5, .4))
+    P = [(math.cos(t) * (R + 5), 6 - math.sin(t) * (R + 2), 4 + 3.5 * math.sin(3 * t) + 3) for t in np.linspace(-.25, math.pi + .25, 44)]
+    for s in (-.5, .5):
+        r.tabung("perak", [(p[0], p[1] + s, p[2]) for p in P], .18, 6)
+    r.tabung("lpink", [(p[0], p[1] - .7, p[2] - .3) for p in P], .07, 4)
+    for i, p in enumerate(P):
+        if i % 4 == 0:
+            r.tiang("perak", p[0], p[1], 0, .25, p[2], n=6)
+    for k, i in enumerate(range(16, 28, 3)):   # kereta roket
+        p = P[i]
+        r.tabung(("langitp", "putih", "pinkp", "putih")[k], [(p[0] - 1.4, p[1], p[2] + 1.1), (p[0] + 1.4, p[1], p[2] + 1.1)], 1, 10)
+        r.gumpal("kacabening", p[0], p[1] - .2, p[2] + 1.9, .6, .8, 0, 6)
+    r.selesai()
+    titik(x, y - 6, 6, 1500, (.5, .7, 1)), titik(x, y + 6, 18, 2200, (.6, .65, 1))
+
+
+def roket_putar(x, y):
+    """くるくるロケット: menara pusat, enam lengan memegang roket pastel"""
+    g = rakit.G(x, y, 0, 1.45, "occ", (6.4, 4))
+    g.tiang("perak", 0, 0, 0, 8, .6, n=32), g.tiang("biruangkasa", 0, 0, .6, 7.6, .2, n=32)
+    for k in range(16):
+        a = k * math.pi / 8
+        g.gumpal("lkuning" if k % 2 else "lbiru", math.cos(a) * 7.8, math.sin(a) * 7.8, .8, .2, 1, 0, 5)
+    g.tiang("perak", 0, 0, .8, 1.2, 8, .8, 14)
+    for z in (3, 6):
+        g.tiang("lbiru", 0, 0, z, 1.15, .3, n=14)
+    g.gumpal("langitp", 0, 0, 10, 2, .9, 0, 12), g.tiang("perak", 0, 0, 11.5, .1, 2, n=5), g.gumpal("lpink", 0, 0, 13.6, .35, 1, 0, 6)
+    warna = ("pinkp", "mint", "persik", "langitp", "lavender", "kuningcat")
+    for k in range(6):
+        a = k * math.pi / 3 + .3
+        ex, ey = math.cos(a) * 6.2, math.sin(a) * 6.2
+        zr = 5 + (k % 2) * 1.5
+        g.tabung("perak", [(0, 0, 9), (ex, ey, zr + .8)], .2, 6)
+        m = warna[k]
+        g.tabung(m, [(ex, ey - 1.8, zr), (ex, ey - .5, zr), (ex, ey + 1.6, zr)], [.4, 1, .8], 10)
+        g.gumpal("putih", ex, ey - 1.9, zr, .45, 1, 0, 6)
+        g.gumpal("kacabening", ex, ey - .4, zr + .8, .55, .8, 0, 6)
+        for sx in (-1, 1):
+            g.kotak("merah", ex + sx * .9, ey + 1.6, zr - .6, .2, 1, 1)
+    g.selesai()
+    titik(x, y, 6, 1100, (1, .55, .85))
+
+
+def panggung(x, y):
+    """teater pertunjukan: gedung lengkung ungu tua dengan marquee bohlam dan layar jadwal"""
+    g = rakit.G(x, y)
+    W, D, H = 30, 13, 9
+    g.kotak("perak", 0, D / 2, 0, W + 1, D + 1, .5)
+    g.kotak("biruangkasa", 0, D / 2, .5, W, D, H)
+    g.tabung("biruangkasa", [(a, D / 2, H + .5 + 3.5 * math.cos(a / W * math.pi)) for a in np.linspace(-W / 2, W / 2, 17)], 6.4, 12)
+    g.kotak("lavender", 0, -.1, .5, 14, .4, 6.4), g.kotak("ungutua", 0, -.2, 1, 11, .2, 4.8)
+    g.kotak("terang", 0, -.3, 1, 4, .2, 3)
+    for a in (-11, 11):   # poster pertunjukan
+        g.kotak("krimp", a, -.15, 1.6, 4.4, .2, 5)
+        shiro(g, a, -.5, 2, .5, "awan")
+    g.kotak("perak", 0, -1, 7.2, 18, 1.8, 2.6)
+    sb.papan(g, 0, -1.95, 7.5, "スターライトシアター", .85, "ungutua", "nkuning", tebal=.25)
+    for a in np.linspace(-8.6, 8.6, 15):
+        g.gumpal("lkuning", a, -2.1, 9.6, .2, 1, 0, 5), g.gumpal("lkuning", a, -2.1, 7.3, .2, 1, 0, 5)
+    g.selesai()
+    titik(x, y - 4, 6, 1600, (1, .75, .5)), titik(x, y - 2, 12, 900, (.75, .55, 1))
+
+
+def papan_jadwal(x, y):
+    g = rakit.G(x, y, 0, 1, "occ", (1, .4))
+    for a in (-1.8, 1.8):
+        g.tiang("perak", a, 0, 0, .14, 5.4, n=6)
+    g.kotak("biruangkasa", 0, -.05, 2, 4.4, .25, 3.4)
+    g.tulis("ショー", 0, -.22, 4.8, .55, "nkuning", tebal=.01)
+    g.tulis("15:00", 0, -.22, 3.6, .6, "putih", tebal=.01), g.tulis("19:30", 0, -.22, 2.6, .6, "putih", tebal=.01)
+    g.selesai()
+
+
+def kios_robot(x, y):
+    """kios jajanan berbentuk kepala robot: mata bulat menyala, antena, jendela layan di mulut"""
+    g = rakit.G(x, y, 0, 1.3)
+    g.kotak("perak", 0, 3.5, 0, 11, 7, .5)
+    g.kotak("langitp", 0, 3.5, .5, 10, 7, 7.5)
+    g.kotak("perak", 0, 3.5, 8, 10.6, 7.6, .6)
+    for sx in (-1, 1):
+        cakram(g, "perak", sx * 2.6, -.05, 5.6, 1.6, .2, 20), cakram(g, "lbiru", sx * 2.6, -.2, 5.6, 1.1, .1, 20)
+        g.kotak("perak", sx * 5.3, 3.5, 3.4, .8, 2.6, 2.6)
+    g.kotak("ungutua", 0, -.05, 1.1, 6.6, .2, 2.4), g.kotak("terang", 0, -.12, 1.3, 6, .2, 2)
+    g.kotak("perak", 0, -.8, 1.1, 7.2, 1.4, .3)
+    g.tiang("perak", 0, 3.5, 8.6, .15, 3, n=6), g.gumpal("lpink", 0, 3.5, 11.8, .45, 1, 0, 8)
+    sb.papan(g, 0, -.4, 8.9, "ロボット・スナック", .7, "biruangkasa", "nkuning", tebal=.2)
+    g.selesai()
+    titik(x, y - 2, 4, 800, (.6, .8, 1))
+
+
+def meja_payung(x, y, warna="#4fae92"):
+    g = rakit.G(x, y, 0, 1, "occ", (1.2, .8))
+    g.tiang("putih", 0, 0, 1.9, 1.4, .2, n=16)
+    g.tiang("perak", 0, 0, 0, .12, 6, n=6)
+    for sx in (-1, 1):
+        g.tiang("putih", sx * 2.2, 0, 0, .5, 1.2, n=10)
+    for i in range(8):
+        a0, a1 = i * math.pi / 4, (i + 1) * math.pi / 4
+        g.mesh(rakit.kain(warna) if i % 2 else "putih", [(0, 0, 6.3), (math.cos(a0) * 2.8, math.sin(a0) * 2.8, 5.2), (math.cos(a1) * 2.8, math.sin(a1) * 2.8, 5.2)], [(0, 1, 2), (2, 1, 0)])
+    g.selesai()
+
+
+def patung_astronot(x, y):
+    """Shiro-chan berhelm antariksa di atas tiang cincin menyala, tengah alun-alun"""
+    g = rakit.G(x, y, 0, 1, "occ", (2.6, 1.6))
+    g.tiang("perak", 0, 0, 0, 4, .6, n=24), g.tiang("biruangkasa", 0, 0, .6, 3.2, 2, 2.8, 24)
+    for z, m in ((3.2, "lbiru"), (4.4, "lpink")):
+        g.tabung(m, [(math.cos(t) * 3.4, math.sin(t) * 2.4, z + math.sin(t) * .5) for t in np.linspace(0, 2 * math.pi, 25)], .13, 5)
+    shiro(g, 0, 0, 2.6, .9)
+    g.gumpal("kacabening", 0, 0, 4.7, 2.5, .95, 0, 14)
+    g.selesai()
+    titik(x, y, 4, 900, (.6, .75, 1))
+
+
+def planet(x, y, m, cincin=None, s=1.):
+    """patung planet di atas tiang"""
+    g = rakit.G(x, y, 0, s, "occ", (.8 * s, .5 * s))
+    g.tiang("perak", 0, 0, 0, 1, .5, n=12), g.tiang("perak", 0, 0, .5, .2, 4, n=8)
+    g.gumpal(m, 0, 0, 6.2, 2.2, 1, .03, 14)
+    if cincin:
+        g.tabung(cincin, [(math.cos(t) * 3.4, math.sin(t) * 3.4 * .5, 6.2 + math.sin(t) * 1.2) for t in np.linspace(0, 2 * math.pi, 33)], .2, 5)
+    g.selesai()
+
+
+def taman4():
+    bahan_taman()
+    t = Tanah("rumput")
+    t.poli("beton", [(43, -5), (57, -5), (57, 60), (43, 60)])
+    t.poli("beton", [(-5, 53), (40, 53), (40, 64), (-5, 64)])
+    t.elips("ubin", 50, 59, 18, 13)
+    t.poli("beton", [(62, 64), (88, 64), (88, 84), (62, 84)])
+    t.poli("beton", [(14, 64), (38, 64), (38, 84), (14, 84)])
+    t.poli("beton", [(62, 38), (94, 38), (94, 50), (62, 50)])
+    t.jalan("beton", [(57, 48), (66, 44)], 6)
+    t.poli("beton", [(8, 40), (36, 40), (36, 53), (8, 53)])
+    for x0, y0, x1, y1 in ((44, 10, 44.3, 46), (55.7, 10, 56, 46), (0, 53.4, 32, 53.7), (0, 63.4, 32, 63.7)):   # garis lampu di tepi jalan
+        t.poli("marka", [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    t.bangun(4000)
+
+    kubah_angkasa(78, 24)
+    planet(36, 16, "persik", "lkuning"), planet(64, 8, "langitp"), planet(98, 44, "lavender", "lbiru", .9), planet(4, 72, "mint", "lpink", .9)
+    papan_antri(66, 46, 60, "ほしぞらコースター")
+    papan_info(90, 47, "身長制限 120cm", "ここで はかってね", "biruangkasa")
+    pagar_antri([(68, 43.5), (75, 43.5)])
+    roket_putar(22, 30)
+    papan_antri(34, 47.5, 25, "くるくるロケット")
+    pagar_antri([(14, 44), (30, 44)])
+    patung_astronot(50, 57)
+    panggung(75, 85)
+    papan_jadwal(64, 79)
+    kios_robot(26, 85)
+    for x, y, c in ((17, 74, "#4fae92"), (34, 75, "#d85f8f")):
+        meja_payung(x, y, c)
+    tiang_neon(((41, 50), (59, 50), (41, 67), (59, 67), (40, 30), (60, 30), (40, 10), (60, 10), (6, 66), (30, 51), (94, 66), (12, 51)))
+    pohon_hias(((4, 8, "daun", .9), (14, 14, "sakura", .85), (30, 6, "daun", .9), (2, 36, "sakura", .85), (98, 52, "daun", .85), (92, 99, "daun", .85),
+                (52, 99, "sakura", .85), (6, 98, "sakura", .85), (98, 76, "sakura", .8), (56, 80, "daun", .75)))
+    for x, y in ((44, 76), (56, 72)):
+        b.bangku(x, y)
+    bedeng(35, 64.5, 2, 1.2, ("lavender", "langitp", "bunga")), bedeng(65, 64.5, 2, 1.2, ("lavender", "langitp", "bunga"))
+    papan_info(38.5, 4, "↑ キャッスル", "Area Kastil", "mintua")
+    papan_info(8, 50, "← アドベンチャー", "Area Petualangan", "batuantua")
