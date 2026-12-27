@@ -17,7 +17,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const uid = () => CTX?.state?.user?.uid || "guest";
 const LS_KEY = () => `shirose-bjt-v1:${uid()}`;
 
-const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], sumizumi: { kata: [], bunpou: [], kataByW: {}, bpByP: {} }, syllabus: null, manifest: [], level: {}, kelas: {}, srs: {}, fcById: {}, fcByWord: {} };
+const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], sumizumi: { kata: [], bunpou: [], kataByW: {}, bpByP: {} }, svgCache: {}, syllabus: null, manifest: [], level: {}, kelas: {}, srs: {}, fcById: {}, fcByWord: {} };
 
 const ST = {
   tab: "ujian", // 'ujian' | 'flashcard' | 'silabus' | 'rangkuman'
@@ -135,7 +135,7 @@ async function ensureData() {
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
       fetch("./data/bjt/level.json").then(r => r.json()),
       fetch("./data/bjt/kelas_kata.json").then(r => r.json()),
-      fetch("./data/bjt/kamus_sumizumi.json?v=20261227k").then(r => r.ok ? r.json() : { kata: [], bunpou: [] }).catch(() => ({ kata: [], bunpou: [] })),
+      fetch("./data/bjt/kamus_sumizumi.json?v=20261227n").then(r => r.ok ? r.json() : { kata: [], bunpou: [] }).catch(() => ({ kata: [], bunpou: [] })),
     ]).then(([r, l, fc, bp, syl, level, kelas, sz]) => {
       DATA.kelas = kelas;
       DATA.reading = r;
@@ -343,6 +343,13 @@ const CSS = `<style>
 .bjt-inline-term.sz{background:rgba(139,92,246,.12);color:#ddd6fe;border:1px dashed rgba(167,139,250,.4);font-weight:600;}
 .bjt-inline-term.sz:hover{background:#8b5cf6;color:#fff;}
 .bjt-inline-term.saved{box-shadow:0 0 0 1.5px var(--gold);}
+.bjt-svg-live svg{display:block;width:100%;height:auto;max-height:540px;border-radius:10px;background:#fff;user-select:none;}
+.bjt-svg-live.zoom svg{max-height:84vh;max-width:94vw;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.bjt-svg-hit{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;}
+.bjt-svg-hit.kt{text-decoration-color:#0284c7;}
+.bjt-svg-hit.bp{text-decoration-color:#d97706;}
+.bjt-svg-hit.sz{text-decoration-color:#7c3aed;}
+.bjt-svg-hit:hover{fill:#db2777 !important;text-decoration-style:solid;}
 .bjt-sc-item{border:1px solid var(--border-light);border-radius:10px;background:rgba(22,27,54,.75);margin-bottom:7px;overflow:hidden;}
 .bjt-sc-item.clue{border-left:4px solid var(--green);}
 .bjt-sc-item.trap{border-left:4px solid var(--orange);}
@@ -581,7 +588,7 @@ function buildKamusAll() {
   return m;
 }
 
-function klikKata(teks, extraVocab = []) {
+function tokenizeJp(teks, extraVocab = []) {
   const kamus = buildKamusAll();
   const extra = new Map();
   for (const v of (extraVocab || [])) {
@@ -593,29 +600,28 @@ function klikKata(teks, extraVocab = []) {
     }
   }
   const t = String(teks || "");
-  let out = "";
-  const emitSpan = (surface, hit) => {
-    const saved = Boolean(ST.simpan[hit.key]);
-    const cls = `bjt-inline-term${hit.isBp ? " bp" : ""}${hit.jenis === "szc" ? " sz" : ""}${saved ? " saved" : ""}`;
-    const ttl = hit.isBp ? "Bunpou — klik untuk belajar & simpan" : "Kosakata — klik untuk belajar & simpan";
-    return `<span role="button" tabindex="0" class="${cls}" title="${ttl}" onclick="event.stopPropagation();window.__bjtTap('${hit.jenis}','${_escJs(hit.id)}','${_escJs(hit.hint || "")}','${_escJs(hit.rd || "")}')">${esc(surface)}</span>`;
-  };
-  const emitUnmatched = (chunk) => {
-    if (!chunk) return "";
-    if (!_jpRe.test(chunk)) return esc(chunk);
+  const out = [];
+  const pushUnmatched = (chunk) => {
+    if (!chunk) return;
+    if (!_jpRe.test(chunk)) { out.push({ text: chunk, hit: null }); return; }
     if (_segJa) {
-      let s = "";
       for (const seg of _segJa.segment(chunk)) {
         const w = seg.segment;
         if (seg.isWordLike && w.length >= 2 && _jpRe.test(w)) {
-          s += emitSpan(w, { jenis: "szc", id: w, key: `szc:${w}`, isBp: false });
+          out.push({ text: w, hit: { jenis: "szc", id: w, key: `szc:${w}`, isBp: false } });
         } else {
-          s += esc(w);
+          out.push({ text: w, hit: null });
         }
       }
-      return s;
+      return;
     }
-    return esc(chunk).replace(/([\u3400-\u9fff]{2,8}|[\u30a0-\u30ff]{2,10})/g, (w) => emitSpan(w, { jenis: "szc", id: w, key: `szc:${w}`, isBp: false }));
+    let last = 0;
+    for (const m of chunk.matchAll(/[\u3400-\u9fff]{2,8}|[\u30a0-\u30ff]{2,10}/g)) {
+      if (m.index > last) out.push({ text: chunk.slice(last, m.index), hit: null });
+      out.push({ text: m[0], hit: { jenis: "szc", id: m[0], key: `szc:${m[0]}`, isBp: false } });
+      last = m.index + m[0].length;
+    }
+    if (last < chunk.length) out.push({ text: chunk.slice(last), hit: null });
   };
 
   let buf = "";
@@ -628,21 +634,96 @@ function klikKata(teks, extraVocab = []) {
       if (h) { hit = h; matchLen = n; break; }
     }
     if (hit) {
-      if (buf) { out += emitUnmatched(buf); buf = ""; }
-      out += emitSpan(t.slice(i, i + matchLen), hit);
+      if (buf) { pushUnmatched(buf); buf = ""; }
+      out.push({ text: t.slice(i, i + matchLen), hit });
       i += matchLen;
     } else {
       buf += t[i++];
     }
   }
-  if (buf) out += emitUnmatched(buf);
+  if (buf) pushUnmatched(buf);
   return out;
+}
+
+function klikKata(teks, extraVocab = []) {
+  return tokenizeJp(teks, extraVocab).map(({ text, hit }) => {
+    if (!hit) return esc(text);
+    const saved = Boolean(ST.simpan[hit.key]);
+    const cls = `bjt-inline-term${hit.isBp ? " bp" : ""}${hit.jenis === "szc" ? " sz" : ""}${saved ? " saved" : ""}`;
+    const ttl = hit.isBp ? "Bunpou — klik untuk belajar & simpan" : "Kosakata — klik untuk belajar & simpan";
+    return `<span role="button" tabindex="0" class="${cls}" title="${ttl}" onclick="event.stopPropagation();window.__bjtTap('${hit.jenis}','${_escJs(hit.id)}','${_escJs(hit.hint || "")}','${_escJs(hit.rd || "")}')">${esc(text)}</span>`;
+  }).join("");
+}
+
+async function hydrateSvgContainer(container, url, extraVocab = [], isZoom = false) {
+  if (!container || !url) return;
+  try {
+    let raw = DATA.svgCache[url];
+    if (!raw) {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      raw = await res.text();
+      DATA.svgCache[url] = raw;
+    }
+    if (!container.isConnected) return;
+    let safeRaw = raw.replace(/<script[\s\S]*?<\/script>/gi, "");
+    // Scope embedded <style> so SVG rules never leak to main document
+    safeRaw = safeRaw.replace(/text\{/g, ".bjt-svg-live svg text{").replace(/\.m\{/g, ".bjt-svg-live svg .m{");
+    if (isZoom) safeRaw = safeRaw.replace(/id="sh"/g, 'id="sh-z"').replace(/url\(#sh\)/g, "url(#sh-z)");
+    const doc = new DOMParser().parseFromString(safeRaw, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (!svg || svg.nodeName.toLowerCase() !== "svg") return;
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const processNode = (el) => {
+      const children = Array.from(el.childNodes);
+      for (const ch of children) {
+        if (ch.nodeType === 3) {
+          const val = ch.nodeValue || "";
+          if (!_jpRe.test(val)) continue;
+          const toks = tokenizeJp(val, extraVocab);
+          if (!toks.some(x => x.hit)) continue;
+          const frag = doc.createDocumentFragment();
+          for (const { text, hit } of toks) {
+            if (!hit) {
+              frag.appendChild(doc.createTextNode(text));
+            } else {
+              const ts = doc.createElementNS(SVG_NS, "tspan");
+              ts.setAttribute("class", `bjt-svg-hit ${hit.isBp ? "bp" : (hit.jenis === "szc" ? "sz" : "kt")}`);
+              ts.setAttribute("data-j", hit.jenis);
+              ts.setAttribute("data-id", String(hit.id));
+              if (hit.hint) ts.setAttribute("data-hint", hit.hint);
+              if (hit.rd) ts.setAttribute("data-rd", hit.rd);
+              ts.textContent = text;
+              frag.appendChild(ts);
+            }
+          }
+          el.replaceChild(frag, ch);
+        } else if (ch.nodeType === 1 && ch.tagName.toLowerCase() === "tspan") {
+          processNode(ch);
+        }
+      }
+    };
+    svg.querySelectorAll("text").forEach(processNode);
+    const imported = document.importNode(svg, true);
+    imported.addEventListener("click", (e) => {
+      const hit = e.target?.closest?.(".bjt-svg-hit");
+      if (!hit) return;
+      e.stopPropagation();
+      window.__bjtTap(hit.dataset.j, hit.dataset.id, hit.dataset.hint || "", hit.dataset.rd || "");
+    });
+    container.innerHTML = "";
+    container.appendChild(imported);
+  } catch (e) {
+    console.warn("bjt svg hydrate:", e);
+  }
 }
 
 function ekstrakSumizumiSoal(q) {
   const kamus = buildKamusAll();
+  const cleanNote = String(q.context_visual_note_id || "").replace(/\[(?:資料・図表|Skenario Visual)[^\]]*\]/g, "");
   const full = [
-    q.question_prompt, q.passage, q.explanation_summary_id, q.official_note_jp,
+    q.question_prompt, q.passage, cleanNote, q.explanation_summary_id, q.official_note_jp,
     ...(q.options || []),
     ...(q.option_breakdown || []).flatMap(b => [b.text, b.reason_id]),
     ...(q.subtitles || []).flatMap(s => [s.jp, s.script_note_id])
@@ -778,11 +859,13 @@ function renderUjianRunner() {
         <div class="bjt-sub-box">${subLinesHtml}</div>
       </div>
       ${q.visual_image ? `<div style="background:rgba(13,16,36,.65);border:1px solid var(--border-light);border-radius:14px;padding:12px;margin:12px 0;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--gold);">
-          <span>${q.category === "part1_sec1" ? "🖼️ Ilustrasi Situasi (情景描写)" : (q.id === "chokai-cd1-36" ? "📐 Gambar 図面・看板 (聴解)" : "🖼️ Lembar 資料・図表 (聴読解)")}</span>
-          <button type="button" class="btn sm ghost" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227k')">🔍 Perbesar</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--gold);">
+          <span>${q.category === "part1_sec1" ? "🖼️ Ilustrasi Situasi (情景描写)" : (q.id === "chokai-cd1-36" ? "📐 Gambar 図面・看板 (聴解)" : "🖼️ Lembar 資料・図表・チラシ (聴読解)")}${!tertutup && q.visual_image.endsWith(".svg") ? ` <span style="font-size:11.5px;color:var(--cyan);font-weight:600;">· ✨ Kata/bunpou di gambar bisa diklik langsung!</span>` : ""}</span>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227n')">🔍 Perbesar</button>
         </div>
-        <img src="./${esc(q.visual_image)}?v=20261227k" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227k')" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in;" />
+        ${!tertutup && q.visual_image.endsWith(".svg")
+          ? `<div id="bjt-svg-live" class="bjt-svg-live" data-src="./${esc(q.visual_image)}?v=20261227n"><img src="./${esc(q.visual_image)}?v=20261227n" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;" /></div>`
+          : `<img src="./${esc(q.visual_image)}?v=20261227n" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227n')" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in;" />`}
       </div>` : (q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${teksSoal(q.context_visual_note_id)}</div>` : "")}
     `;
   } else {
@@ -1277,6 +1360,13 @@ function redraw() {
 
   root.innerHTML = `${sedangUjian() ? "" : renderTopHeader()}${body}`;   // tab disembunyikan selama ujian
 
+  // Hydrate inline clickable SVG (pamflet/chirashi/tabel/grafik/denah — kata & bunpou bisa diklik langsung!)
+  const liveSvgEl = document.getElementById("bjt-svg-live");
+  if (liveSvgEl && ST.examId) {
+    const qCur = getQuestionsForExam(ST.examId)[ST.qIndex];
+    hydrateSvgContainer(liveSvgEl, liveSvgEl.dataset.src, qCur?.vocab_notes || [], false);
+  }
+
   // Hook audio timeupdate for live synced subtitles
   const audioEl = document.getElementById("bjt-audio");
   if (audioEl && ST.examId) {
@@ -1465,7 +1555,12 @@ window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-ho
 window.__bjtZoomImg = (src) => {
   let h = document.getElementById("bjt-modal-holder");
   if (!h) { h = document.createElement("div"); h.id = "bjt-modal-holder"; document.body.appendChild(h); }
-  h.innerHTML = `<div class="bjt-modal-bg" onclick="window.__bjtCloseModal()"><div style="max-width:95vw;max-height:92vh;display:flex;flex-direction:column;align-items:flex-end;gap:8px;"><button type="button" class="btn sm">✕ Tutup</button><img src="${src}" style="max-width:94vw;max-height:84vh;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);" /></div></div>`;
+  const isSvg = /\.svg(\?|$)/i.test(src) && !sedangUjian();
+  h.innerHTML = `<div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()"><div style="max-width:95vw;max-height:92vh;display:flex;flex-direction:column;align-items:flex-end;gap:8px;"><div class="bjt-row" style="width:100%;justify-content:space-between;">${isSvg ? `<span style="font-size:12.5px;color:var(--cyan);font-weight:700;">✨ Klik langsung kata/bunpou di gambar ini untuk belajar &amp; simpan</span>` : `<span></span>`}<button type="button" class="btn sm" onclick="window.__bjtCloseModal()">✕ Tutup</button></div>${isSvg ? `<div id="bjt-svg-zoom" class="bjt-svg-live zoom" style="overflow:auto;max-height:84vh;width:min(94vw,960px);border-radius:12px;"><img src="${src}" style="width:100%;border-radius:12px;background:#fff;" /></div>` : `<img src="${src}" style="max-width:94vw;max-height:84vh;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);" />`}</div></div>`;
+  if (isSvg) {
+    const qCur = ST.examId ? getQuestionsForExam(ST.examId)[ST.qIndex] : null;
+    hydrateSvgContainer(document.getElementById("bjt-svg-zoom"), src, qCur?.vocab_notes || [], true);
+  }
 };
 window.__bjtEnterQuestionDeck = () => {
   const q = getQuestionsForExam(ST.examId)[ST.qIndex];
