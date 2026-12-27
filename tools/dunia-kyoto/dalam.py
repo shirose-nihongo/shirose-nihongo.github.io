@@ -1040,7 +1040,7 @@ def sushi():
         for y in (-11, -3, 5):   # meja box dengan tablet pesanan
             g = R(s * 20, y, 3.6, 4.8)
             g.kotak("kayumuda", 0, 2.4, 2.7, 3.6, 4.8, .25), g.kotak("kayutua", 0, 2.4, 0, .5, .5, 2.7), g.kotak("kayutua", 0, 2.4, 0, 2.4, 2.4, .15)
-            g.kotak("karet", 0, 4.2, 2.95, .8, .5, .3), g.kotak("karet", 0, 4.4, 3.2, 1.6, .2, 1.1, ry=0), g.kotak("layar", 0, 4.28, 3.3, 1.4, .05, .85)   # tablet
+            g.kotak("karet", 0, 4.2, 2.95, .8, .5, .3), g.kotak("karet", 0, 4.4, 3.2, 1.6, .2, 1.1), g.kotak("layar", 0, 4.28, 3.3, 1.4, .05, .85)   # tablet
             g.kotak("logam", s * 1.2, 4.3, 2.95, .5, .8, .7), g.kotak("sakura", -s * 1.2, 4.2, 2.95, .5, .6, .4), g.tiang("karet", -s * .6, 4.3, 2.95, .14, .6, .08, 8)
             for a, q, m in ((-.8, 1.2, "tomat"), (.8, 2.4, "kuningcat")):
                 g.tiang(m, a, q, 2.95, .5, .08, .55, 16), nigiri(g, a, q, 3.05, ("jingga", "tomat")[q > 2], .9)
@@ -1060,4 +1060,92 @@ def sushi():
     hias((-28, 13, 1.2, 1), (28, 13, 1.2, 0), (-28, -21, 1.1, 2), (28.4, -14, 1.1, 1)), keset("いらっしゃいませ", "tomat", 8.6), lampu((-16, 0, 16), 6000, (1, .86, .64))
 
 
-SEMUA = {f.__name__: f for f in (bandara, stasiun, ramen, gamecenter, elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban, sento, sushi)}
+# ---------------------------------------------------------------- bank
+def bank():
+    mulai(60, "ubin", "putih", "hijautoko", 10.4, 4.5)
+    d = dinding()
+    d.kotak("hijautoko", 0, -.2, 8.3, 22, .3, 1.6), d.tulis("シロセ銀行", 0, -.42, 9.1, 1.2, "nasi")
+    kota.cakram(d, "kayutua", -21, -.1, 7.6, 1.6, .14, 28), kota.cakram(d, "nasi", -21, -.26, 7.6, 1.38, .06, 28)   # jam dinding besar
+    for k in range(12):
+        t = k * math.pi / 6
+        d.kotak("hitam", -21 + math.cos(t) * 1.15, -.32, 7.55 + math.sin(t) * 1.15, .14, .04, .14)
+    d.kotak("hitam", -21, -.36, 7.6, .1, .04, .95), d.kotak("hitam", -20.7, -.38, 7.55, .7, .04, .1)
+    d.kotak("karet", 17, -.2, 6.4, 12, .3, 3.2), d.tulis("お呼び出し番号", 17, -.4, 9, .62, "nasi", tebal=.01)   # papan nomor panggilan
+    for i, (n, w) in enumerate((("0123", "1"), ("0124", "2"), ("0125", "3"))):
+        d.tulis(n, 14.2 + i * 2.9, -.4, 7.6, .72, "neon3", tebal=.01), d.tulis(f"{w}番", 14.2 + i * 2.9, -.4, 6.8, .5, "neon2", tebal=.01)
+    d.selesai()
+    for x in (-16, -4, 8):   # meja kantor di balik loket
+        g = R(x, 12.6, 7, 3)
+        g.kotak("nasi", 0, 1.5, 2.8, 7, 3, .2), g.kotak("logam", -3.2, 1.5, 0, .3, 2.8, 2.8), g.kotak("logam", 3.2, 1.5, 0, .3, 2.8, 2.8)
+        g.kotak("karet", -1.4, 2.2, 3, 2.4, .3, 1.6), g.kotak("layar", -1.4, 2.04, 3.1, 2.1, .05, 1.3), r.tumpukan(g, 1.8, 1.6, 3, 3)
+        g.selesai()
+    g = R(-6, 15.4, 36, 1.5, "solid")   # lemari arsip
+    g.kotak("logam", 0, .75, 0, 36, 1.5, 4.4)
+    for k in range(12):
+        for z in range(3):
+            g.kotak("abu", -16.5 + k * 3, -.03, .4 + z * 1.35, 2.8, .1, 1.15), g.kotak("karet", -16.5 + k * 3, -.1, .9 + z * 1.35, .8, .08, .14)
+    g.selesai()
+    g = R(-2, 7.2, 40, 3.6, "solid")   # konter loket (窓口)
+    g.kotak("nasi", 0, 1.8, 0, 40, 3.6, 3.3), g.kotak("hijautoko", 0, -.04, .3, 40, .1, .5), g.kotak("kayumuda", 0, 1.8, 3.3, 40.4, 4, .22)
+    for i in range(5):
+        a = -16 + i * 8
+        g.kotak("kacabening", a, 1.8, 3.52, 6.4, .1, 3.2), g.kotak("logam", a, 1.8, 6.7, 6.6, .3, .2), g.kotak("logam", a, 1.8, 3.52, 3, .3, .3)
+        g.kotak("hijautoko", a, 1.7, 7.2, 2.4, .3, 1.3), g.tulis(str(i + 1), a, 1.5, 7.85, .9, "nasi", tebal=.02)
+        g.kotak("karet", a + 1.4, 3, 3.52, 1.8, .2, 1.2), g.kotak("logam", a - 1.2, .8, 3.52, 1.6, 1.1, .12), g.tiang("karet", a + 1.4, .7, 3.52, .2, .5, n=10), g.tabung("hitam", [(a + 1.5, .7, 4), (a + 1.7, .5, 4.6)], .05, 5)
+        g.kotak("nasi", a, -.06, 1.6, 2.6, .06, .8), g.tulis("窓口", a, -.1, 2, .5, "hijautoko", tebal=.01)
+        g.kotak("logam", a + 4, 1.8, 3.52, .25, 3.6, 3.4)
+    g.selesai()
+    for i in range(5):   # kursi depan loket
+        g = R(-18 + i * 8, 4.4, 1.6, 1.6)
+        g.tiang("logam", 0, .8, 0, .6, .12, n=16), g.tiang("logam", 0, .8, .1, .13, 1.7), g.tiang("hijautoko", 0, .8, 1.8, .8, .4, n=20)
+        g.selesai()
+    g = R(24, 3.6, 9, 7.6)   # bilik konsultasi
+    for a in (-4.4, 4.4):
+        g.kotak("nasi", a, 3.8, 0, .3, 7.6, 5.4)
+    g.kotak("nasi", 0, 7.4, 0, 9, .3, 5.4), g.kotak("hijautoko", 0, -.2, 5.4, 9.2, .4, 1.3), g.tulis("ご相談窓口", 0, -.42, 6.05, .75, "nasi", tebal=.01)
+    g.kotak("kayumuda", 0, 4, 2.6, 5, 2.6, .2), g.kotak("logam", 0, 4, 0, .5, .5, 2.6), g.kotak("nasi", -1, 3.8, 2.8, 1.4, 1, .05), g.tiang("karet", .8, 3.6, 2.8, .1, .5)
+    for q in (1.6, 6.4):
+        g.kotak("hijautoko", 0, q, 1.4, 2, 1.8, .3), g.kotak("hijautoko", 0, q + (.8 if q > 4 else -.8), 1.7, 2, .3, 1.8)
+        for p in (-.8, .8):
+            g.kotak("logam", p, q, 0, .15, .15, 1.4)
+    tanam(g, 3.2, 6.6, .8, 1)
+    g.selesai()
+    g = R(-22.4, -9.4, 15, 1)   # sudut ATM
+    g.kotak("nasi", 0, .5, 0, 15, .6, 7.2), g.kotak("hijautoko", 0, .1, 6.2, 15, .3, 1), g.tulis("ATMコーナー", 0, -.08, 6.7, .7, "nasi", tebal=.01)
+    g.selesai()
+    for i, x in enumerate((-26.4, -22.4, -18.4)):
+        mesin(x, -12, "hijautoko", "ATM", 3.2, 6, "layar")
+    for x in (-24.4, -20.4, -16.3):
+        g = R(x, -12, .3, 2.6)
+        g.kotak("logam", 0, 1.3, 0, .2, 2.6, 5.2)
+        g.selesai()
+    for y in (-7, -2.4):   # sofa tunggu menghadap loket
+        for x in (-8, 6):
+            g = R(x, y, 11, 2.4)
+            g.kotak(kain("#3f7a63"), 0, 1.4, 0, 11, 2, 1.5), g.kotak(kain("#4f9a7c"), 0, 1.4, 1.5, 11, 2, .4), g.kotak(kain("#3f7a63"), 0, .3, 1.5, 11, .6, 1.7)
+            for a in (-5.5, 5.5):
+                g.kotak(kain("#3f7a63"), a, 1.3, 0, .6, 2.2, 2.4)
+            g.selesai()
+    mesin(8.6, -17.6, "biru", "番号札", 2.6, 5.4)
+    g = R(8.6, -17.6, .1, .1, "hias")
+    g.kotak("nasi", 0, -.25, 2.7, .7, .05, .5)
+    g.selesai()
+    g = R(18.4, -9.4, 7, 2.6)   # meja tulis formulir
+    g.kotak("kayumuda", 0, 1.3, 3.4, 7, 2.6, .2), g.kotak("logam", 0, 1.3, 0, .5, .5, 3.4), g.kotak("logam", 0, 1.3, 0, 3, 1.6, .15), g.kotak("logam", 0, 2.4, 3.6, 7, .3, 1.4)
+    for k in range(6):
+        g.kotak(("nasi", "sakura", "langit", "kuningcat", "nasi", "hijautoko")[k], -2.9 + k * 1.16, 2.2, 3.7, 1, .2, 1.1)
+    for a in (-2, 1.6):
+        g.kotak("nasi", a, 1, 3.6, 1.4, 1.8, .03), g.tabung("hitam", [(a + .6, .6, 3.65), (a + 1.4, .9, 3.65)], .05, 5)
+    g.selesai()
+    g = R(24.4, -17.6, 6, 2)   # rak brosur
+    g.kotak("logam", 0, 1.2, 0, 6, 1.6, 5.6), g.tulis("パンフレット", 0, -.08, 6.1, .6, "hijautoko", tebal=.01)
+    for z in range(4):
+        g.kotak("logam", 0, .2, .6 + z * 1.25, 6, .6, .1)
+        for k in range(4):
+            g.kotak(WARNA[(k + z * 2) % 8], -2.1 + k * 1.4, .25, .7 + z * 1.25, 1.1, .2, 1.1)
+    g.selesai()
+    hias((-28, 13, 1.2, 1), (28.4, -21, 1.2, 0), (-28.4, -21, 1.2, 2)), r.apar(28.4, 13.6)
+    tempat_sampah(14, -21.2), keset("いらっしゃいませ", "hijautoko", 9), lampu((-16, 0, 16), 7600, (1, .97, .92))
+
+
+SEMUA = {f.__name__: f for f in (bandara, stasiun, ramen, gamecenter, elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban, sento, sushi, bank)}
