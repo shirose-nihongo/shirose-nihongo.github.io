@@ -753,7 +753,7 @@ function renderUjianRunner() {
             <span style="font-size:11px;font-family:monospace;color:var(--gray);">${fmtSec(s.start)}</span>
             <div>
               <div style="font-size:14px;font-weight:600;">${tertutup ? esc(s.jp) : klikKata(s.jp, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>
-              ${subMode === "bilingual" && s.id ? `<div style="font-size:12px;color:var(--gray);">${esc(s.id)}</div>` : ""}
+              ${subMode === "bilingual" && s.id ? `<div style="font-size:12px;color:var(--gray);">${tertutup ? esc(s.id) : klikKata(s.id, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>` : ""}
             </div>
             <button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtSpeak('${esc(s.jp).replace(/'/g, "\\'")}')">🔊</button>
           </div>
@@ -794,7 +794,7 @@ function renderUjianRunner() {
     `;
   }
 
-  // Options
+  // Options (semua pilihan jawaban bisa diklik kotoba/bunpou-nya di mode Latihan & Pembahasan; terkunci hanya saat Ujian Asli berjalan)
   const optsHtml = (q.options || []).map((opt, idx) => {
     const n = idx + 1;
     let cls = "bjt-opt";
@@ -802,7 +802,7 @@ function renderUjianRunner() {
       if (n === q.answer) cls += " ok";
       else if (selected === n) cls += " ng";
     } else if (selected === n) cls += " sel";
-    return `<button type="button" class="${cls}" onclick="window.__bjtPick(${n})"><span class="bjt-optn">${n}</span><span>${revealed ? klikKata(opt, q.vocab_notes) : esc(opt)}</span></button>`;
+    return `<button type="button" class="${cls}" onclick="window.__bjtPick(${n})"><span class="bjt-optn">${n}</span><span>${tertutup ? esc(opt) : klikKata(opt, q.vocab_notes)}</span></button>`;
   }).join("");
 
   // Revealed Pembahasan + Clickable Script Breakdown + Enter Pembelajaran
@@ -836,7 +836,7 @@ function renderUjianRunner() {
                 <div>
                   <span class="bjt-tag ${s.role === "clue" ? "g" : (s.role === "trap" ? "w" : "b")}">${esc(s.role_label_id || "💬 Script")}</span>
                   <div style="font-weight:700;font-size:14.5px;margin-top:4px;">${klikKata(s.jp, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>
-                  ${s.id ? `<div style="font-size:12.5px;color:var(--gray);margin-top:2px;">${esc(s.id)}</div>` : ""}
+                  ${s.id ? `<div style="font-size:12.5px;color:var(--gray);margin-top:2px;">${klikKata(s.id, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>` : ""}
                 </div>
                 <span style="font-size:12px;color:var(--gold);font-weight:700;">${open ? "▲ Tutup" : "▼ Bedah"}</span>
               </button>
@@ -1176,7 +1176,7 @@ function bukaMateri(jenis, urut, pos, hintArti = "", hintRd = "") {
           <div style="font-size:30px;font-weight:800;">${esc(it.judul)}</div>
           ${it.baca ? `<div style="color:var(--cyan);">${esc(it.baca)}</div>` : ""}
           ${it.arti ? `<div style="font-size:18px;font-weight:700;color:#6ee7b7;margin-top:6px;">${esc(it.arti)}</div>` : ""}
-          ${it.mirip ? `<div style="font-size:16px;color:var(--gold);margin-top:6px;">${esc(it.mirip)}</div>` : ""}
+          ${it.mirip ? `<div style="font-size:16px;color:var(--gold);margin-top:6px;">${klikKata(it.mirip)}</div>` : ""}
         </div>
         ${it.custom ? `
           <div style="margin:8px 0;padding:10px;border-radius:10px;background:rgba(13,16,36,.6);border:1px solid var(--border-light);">
@@ -1185,9 +1185,9 @@ function bukaMateri(jenis, urut, pos, hintArti = "", hintRd = "") {
             <input id="bjt-custom-arti" type="text" value="${esc(it.arti)}" placeholder="Arti / catatan singkat (bahasa Indonesia)" style="width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;background:rgba(22,27,54,.9);color:#fff;border:1px solid var(--border-light);"/>
           </div>
         ` : ""}
-        ${it.penjelasan ? `<div style="margin-bottom:8px;font-size:14px;line-height:1.6;">${esc(it.penjelasan)}</div>` : ""}
-        ${it.rumus ? `<div style="font-size:13px;color:var(--gold);margin-bottom:8px;">📐 ${esc(it.rumus)}</div>` : ""}
-        ${it.contoh ? `<div class="bjt-box" style="margin-top:0;"><div>${esc(it.contoh)}</div><div style="color:var(--gray);font-size:13px;margin-top:4px;">${esc(it.artiContoh || "")}</div></div>` : ""}
+        ${it.penjelasan ? `<div style="margin-bottom:8px;font-size:14px;line-height:1.6;">${klikKata(it.penjelasan)}</div>` : ""}
+        ${it.rumus ? `<div style="font-size:13px;color:var(--gold);margin-bottom:8px;">📐 ${klikKata(it.rumus)}</div>` : ""}
+        ${it.contoh ? `<div class="bjt-box" style="margin-top:0;"><div style="line-height:1.7;">${klikKata(it.contoh)}</div><div style="color:var(--gray);font-size:13px;margin-top:4px;">${esc(it.artiContoh || "")}</div></div>` : ""}
         <div class="bjt-row" style="margin-top:12px;">
           <button type="button" class="btn sm gold" onclick="window.__bjtSimpan()">${saved ? "★ Tersimpan di Hafalan Khusus (Hapus)" : "⭐ Masukkan ke Hafalan Khusus Soal"}</button>
           <button type="button" class="btn sm ghost" onclick="window.__bjtSpeakKartu()">🔊</button>
