@@ -261,7 +261,7 @@ def sepeda(x, y, warna="biru"):
     g.selesai()
 
 
-def stasiun(x, y):
+def stasiun(x, y, nama="シロセ千駄木"):
     """pintu masuk kereta bawah tanah: tangga turun beratap"""
     g = G(x, y)
     w, d = 12, 9
@@ -281,7 +281,7 @@ def stasiun(x, y):
         g.tiang("logam", a, .3, .3, .12, 1.6)
     g.kotak("logam", 0, d / 2 + 1, 7.2, w + 1.4, d - .6, .35)
     g.kotak("biru", 0, 0, 6.6, w + 1.6, .5, 2.2)
-    g.tulis("シロセ千駄木", -1.1, -.3, 7.75, 1.4, "putih")
+    g.tulis(nama, -1.1, -.3, 7.75, 1.4 * min(1, 6 / len(nama)), "putih")
     cakram(g, "putih", 4.9, -.26, 7.7, .85, .1, 20)
     cakram(g, "hijautoko", 4.9, -.37, 7.7, .7, .06, 20)
     g.tulis("駅", 4.9, -.5, 7.7, .95, "putih")

@@ -9,15 +9,19 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261237b";
-import { JP, labelId } from "./dunia-label.js?v=20261237b";
+import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261238a";
+import { JP, labelId } from "./dunia-label.js?v=20261239a";
+import { SARANA } from "./dunia-sarana.js?v=20261239a";
 import { romaji } from "./dunia-kata-taman.js?v=20261232q";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 出[で]る|keluar; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
 const RUANG = (lv, isi) => [`Kyōshitsu artinya ruang kelas. Ruangan ini untuk belajar ${lv}: ${isi}`, "机[つくえ]|meja; 先生[せんせい]|guru; 勉強[べんきょう]|belajar", "教室[きょうしつ]に入[はい]ってください。|Silakan masuk ke kelas.", "教室[きょうしつ]"];
 
 const KOSA = {
-  ...KOSA_GEDUNG,
+  ...KOSA_GEDUNG, ...SARANA.KOSA,
+  "Ke Nezu": ["Nezu adalah kawasan di selatan Sendagi, terkenal dengan Kuil Nezu dan deretan torii merahnya. Di peta ini ada rumah sakit, pemadam kebakaran, dan kantor pos.", "神社[じんじゃ]|kuil Shinto; 病院[びょういん]|rumah sakit; 歩[ある]く|berjalan kaki", "根津[ねづ]まで歩[ある]いて行[い]きます。|Saya pergi ke Nezu dengan berjalan kaki.", "根津[ねづ]"],
+  "Pachinko": ["Permainan bola logam yang sangat ramai dan berisik. Umur di bawah 18 tahun dilarang masuk, dan uang bisa cepat habis.", "音[おと]|suara; 玉[たま]|bola; お金[かね]|uang", "ここは音[おと]が大[おお]きいです。|Di sini suaranya keras."],
+  "Diskotik": ["Di Jepang disebut クラブ (kurabu). Kebanyakan hanya untuk umur 20 tahun ke atas, dan kartu identitas diperiksa di pintu masuk.", "踊[おど]る|menari; 音楽[おんがく]|musik; 終電[しゅうでん]|kereta terakhir", "友達[ともだち]と踊[おど]りました。|Saya menari bersama teman."],
   // Akihabara
   "Game center": ["Tempat main mesin capit, game musik, dan foto stiker. Kebanyakan mesin memakai koin 100 yen.", "ゲーム|game; 遊[あそ]ぶ|bermain; 百円[ひゃくえん]|seratus yen", ""],
   "Toko elektronik": ["Kaden artinya alat elektronik rumah, seperti TV dan kulkas. Turis bisa belanja bebas pajak di toko besar kalau membawa paspor.", "カメラ|kamera; 安[やす]い|murah; 買[か]う|membeli", ""],
@@ -263,6 +267,7 @@ const KOSA = {
 };
 
 const KOTAK = {
+  ...SARANA.KOTAK,
   akihabara: { "Halte bus": [11.5, 81.5, 14.3, 10.5], "Game center": [8.8, 26.5, 18, 31], "Toko elektronik": [0, 29.5, 8.8, 28], "Toko manga": [26.8, 28.5, 13, 29], "Komponen radio": [60, 24.5, 14.8, 33], "Maid café": [75, 30.5, 11, 27], "Stasiun Akihabara": [86, 38.2, 14, 19.5], "Kios takoyaki": [64.4, 73, 7.4, 13.2] },
   asakusa: { "Halte bus": [11, 81.5, 14.5, 10.5], "Kaminarimon": [38.8, 57.5, 22.6, 27.5], "Jalan Nakamise": [43, 43.5, 14, 14], "Kuil Sensoji": [35, 3.5, 30, 24.5], "Pagoda": [15.2, 6, 9.6, 34], "Ramalan": [31.8, 32.2, 6, 9], "Toko senbei": [68.7, 43, 14.3, 21], "Becak Jepang": [66, 82.3, 7.3, 9.5] },
   shibuya: { "Stasiun Shibuya": [73.5, 62.5, 26, 24], "Halte bus": [17.4, 90, 13.5, 8.5], "Patung Hachiko": [56.5, 68.5, 10, 17], "Shirose 100 · Belanja": [10.8, 17.5, 11.8, 39], "Kafe & Buku · Cerita": [41, 13, 13.2, 32.5], "Toko Musik · Choukai": [71.8, 0, 10.8, 21.5], "Game Center": [40.3, 1.5, 7.3, 11.5], "Gang ramen": [23.6, 4.2, 8.4, 23], "Department store": [70.3, 23.4, 13.7, 29.5], "Pos polisi": [68.4, 69.5, 5.4, 10.5] },
@@ -281,6 +286,7 @@ const KOTAK = {
 const TANAMAN = (k) => ["Tanaman hias", "観葉植物[かんようしょくぶつ]", k, "Tanaman yang dipelihara untuk dinikmati daunnya. Potnya disebut 植木鉢 (uekibachi).", "葉[は]|daun; 緑[みどり]|hijau; 水[みず]|air", "毎日[まいにち]水[みず]をやります。|Saya menyiramnya setiap hari."];
 const SEPEDA = (k) => ["Sepeda", "自転車[じてんしゃ]", k, "Kendaraan harian banyak orang Jepang. Parkirnya harus di tempat khusus, 駐輪場 (chūrinjō). Kalau sembarangan, sepedanya bisa diangkut petugas.", "乗[の]る|naik; 鍵[かぎ]|kunci; 止[と]める|memarkir", "自転車[じてんしゃ]で学校[がっこう]へ行[い]きます。|Saya pergi ke sekolah naik sepeda."];
 const LAIN = {
+  ...SARANA.LAIN,
   shibuya: [
     ["Layar raksasa", "大型[おおがた]ビジョン", [42.2, 25.5, 10.7, 13], "Layar iklan besar di dinding gedung. Tulisannya 日本へようこそ, selamat datang di Jepang.", "テレビ|televisi; 見[み]る|melihat; 大[おお]きい|besar", "大[おお]きいテレビですね。|TV-nya besar, ya."],
     ["Kereta", "電車[でんしゃ]", [83, 14, 8.5, 36], "Kereta hijau yang berputar mengelilingi pusat Tokyo. Satu putaran sekitar satu jam dan lewat Shibuya, Shinjuku, serta Ueno.", "緑[みどり]|hijau; 駅[えき]|stasiun; 次[つぎ]|berikutnya", "電車[でんしゃ]が来[き]ました。|Keretanya datang."],
@@ -293,8 +299,8 @@ const LAIN = {
   shinjuku: [
     ["Menara kepompong", "高層[こうそう]ビル", [20.8, 0, 8.2, 31], "Gedung berbentuk kepompong yang isinya sekolah. Bentuk itu lambang murid yang dirawat sampai siap terbang.", "学校[がっこう]|sekolah; 学生[がくせい]|murid; 勉強[べんきょう]|belajar", "このビルの中[なか]に学校[がっこう]があります。|Di dalam gedung ini ada sekolah."],
     ["Air mancur", "噴水[ふんすい]", [49, 80.5, 6.2, 8.2], "Air mancur di alun-alun depan stasiun, tempat orang duduk sambil menunggu teman.", "水[みず]|air; 公園[こうえん]|taman; 涼[すず]しい|sejuk", "噴水[ふんすい]の前[まえ]で待[ま]っています。|Saya menunggu di depan air mancur."],
-    ["Toko obat", "ドラッグストア", [75.7, 36, 10, 13.7], "Menjual obat, kosmetik, sampo, sampai camilan. Harganya sering lebih murah daripada minimarket.", "薬[くすり]|obat; 店[みせ]|toko; 安[やす]い|murah", "ドラッグストアで薬[くすり]を買[か]います。|Saya membeli obat di toko obat."],
-    ["Kedai ramen", "ラーメン屋[や]", [87.3, 36, 11, 13.7], "Akhiran 屋 (ya) berarti toko atau kedai. Banyak kedai ramen di Shinjuku buka sampai lewat tengah malam.", "麺[めん]|mi; 熱[あつ]い|panas; 待[ま]つ|menunggu", "ラーメンはおいしいです。|Ramen itu enak."],
+    ["Toko obat", "ドラッグストア", [81.7, 32.5, 8, 13.7], "Menjual obat, kosmetik, sampo, sampai camilan. Harganya sering lebih murah daripada minimarket.", "薬[くすり]|obat; 店[みせ]|toko; 安[やす]い|murah", "ドラッグストアで薬[くすり]を買[か]います。|Saya membeli obat di toko obat."],
+    ["Kedai ramen", "ラーメン屋[や]", [90.3, 32.5, 9, 13.7], "Akhiran 屋 (ya) berarti toko atau kedai. Banyak kedai ramen di Shinjuku buka sampai lewat tengah malam.", "麺[めん]|mi; 熱[あつ]い|panas; 待[ま]つ|menunggu", "ラーメンはおいしいです。|Ramen itu enak."],
     ["Karaoke", "カラオケ", [42, 39, 2.2, 11], "Singkatan dari 空 (kara, kosong) dan オーケストラ (ōkesutora): orkestra kosong, alias musik tanpa penyanyi. Bayarnya per jam per orang.", "歌[うた]う|menyanyi; 部屋[へや]|ruangan; 声[こえ]|suara", "カラオケで日本[にほん]の歌[うた]を歌[うた]います。|Saya menyanyikan lagu Jepang di karaoke."],
     ["Kereta jingga", "電車[でんしゃ]", [45.5, 90.5, 54.5, 9.5], "Kereta jingga ini jalur cepat dari Shinjuku ke Stasiun Tokyo. Kereta cepat disebut 快速 (kaisoku), yang berhenti di semua stasiun 各駅停車 (kakueki teisha).", "乗[の]る|naik; 速[はや]い|cepat; 駅[えき]|stasiun", "この電車[でんしゃ]は速[はや]いです。|Kereta ini cepat."],
   ],

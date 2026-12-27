@@ -85,7 +85,7 @@ async function potret(kar, px, satu, pose) {   // satu = hanya arah itu (foto se
 
 /* NPC wajahnya tetap: lembarnya sudah dipotret di tools/dunia-kyoto/lembar-npc.mjs, HP tinggal membuka gambarnya */
 async function buka(id, px) {
-  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px), r = await fetch(`./assets/dunia/npc-lembar/${id}.webp?v=20261228a`);
+  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px), r = await fetch(`./assets/dunia/npc-lembar/${id}.webp?v=20261239a`);
   if (!r.ok) throw new Error("lembar " + id + " " + r.status);
   return { k: await createImageBitmap(await r.blob(), { resizeWidth: w * 8, resizeHeight: h * LANGKAH.length, resizeQuality: "high" }), w, h };   // dibuka di luar thread utama: jalan tidak tersendat
 }

@@ -628,12 +628,14 @@ def shinjuku():
     kucing_layar(74, 31.5)
     gedung_kota(89.4, 31, 18, 9, 5, "dindingputih", "pita", ("家電 CAMERA", "kuningtoko", "merahtoko"), [(-1, "カメラ", "nmerah", "nputih")], ("SHIROSE", "nbiru", "nputih"), rak=True)
     gedung_kota(61.4, 24, 13, 8, 5, "salem", "kotak", ("本 BOOKS", "birutua", "nputih"), [(1, "本屋", "nbiru", "nputih")])
-    gedung_kota(68.8, 50, 14, 7, 2, "dindinggelap", "kaca", ("パチンコ", "nungu", "nkuning"))
-    gedung_kota(80.4, 50, 14, 7, 2, "krempucat", "kotak", ("ドラッグストア", "hijautoko", "nputih"), rak=True)
-    gedung_kota(92.8, 50, 16, 7, 2, "bata", "kotak", ("らーめん 白瀬", "merahtoko", "nputih"))
+    gedung_kota(68.5, 46.5, 11, 7, 2, "dindinggelap", "kaca", ("パチンコ", "nungu", "nkuning"))
+    gedung_kota(77.1, 46.5, 11, 7, 3, "dindinggelap", "pita", ("クラブ DISCO", "ungutoko", "nputih"), [(-1, "クラブ", "nungu", "nputih")])
+    gedung_kota(85.7, 46.5, 11, 7, 2, "krempucat", "kotak", ("ドラッグストア", "hijautoko", "nputih"), rak=True)
+    gedung_kota(94.6, 46.5, 12.4, 7, 2, "bata", "kotak", ("らーめん 白瀬", "merahtoko", "nputih"))
+    neon(77.1, 46.5, PINK, 800, 5)
     warung_gang(80.6, 62.6, 11, (("BAR 月", "#5a3b7a"), ("スナック", "#b8315f"), ("BAR 猫", "#2f4a8a"), ("酒場", "#c8402f"), ("BAR 花", "#2f7d5b")), .92)
     b.nobori(62.4, 64.8, "#5b3a8c", "BAR")
-    neon(68.8, 50, UNGU, 600, 5)
+    neon(68.8, 46.5, UNGU, 600, 5)
     for x, w, n, m, ga, nm in ((58, 11, 3, "dindingabu", "kaca", None), (70, 13, 4, "krempucat", "kotak", ("ホテル", "birutua", "nputih")), (82.8, 14, 4, "salem", "pita", ("カラオケ館", "ungutoko", "nkuning")), (96, 14, 3, "dindinggelap", "kaca", ("ビリヤード", "hijautoko", "nputih"))):
         gedung_kota(x, 4.8, w, 7, n, m, ga, nm)
     # stasiun + kereta di tepi bawah

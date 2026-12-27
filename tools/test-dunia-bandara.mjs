@@ -8,7 +8,7 @@ await Promise.all([["hp", { width: 390, height: 844 }], ["laptop", { width: 1280
   pg.on("pageerror", e => cek(false, e.message)); await pg.goto(B + "bio.html"); pg.setDefaultTimeout(20000);
   await pg.evaluate(async ([B, css]) => {
     localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.klip = [];
-    HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(".mp3", "")); setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
+    HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(/\.mp3.*/, "")); setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
     window.m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai();
   }, [B, css]);
   const siap = () => pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 }), isi = () => pg.textContent("#dn-dlg"), tekan = (s) => pg.locator(s).first().click({ force: true });

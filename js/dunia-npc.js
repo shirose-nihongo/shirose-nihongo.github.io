@@ -86,7 +86,28 @@ export const WARGA = {
 
 const CEWEK = /^(fh_|hr_(long|ponytail|bob|twin|bun|kputri)$)/;
 const kar = (r) => ({ skinTone: r[0], hairColor: r[1], ...(CEWEK.test(r[2]) ? { body: "female" } : {}), equipped: { rambut: r[2], pakaian: r[3], ...(r[4] || {}) } });   // r[4] = perlengkapan: senjata (item_tangan), sayap, aura
+/* warga ganti baju menurut jam: siang seragam kantor, malam dandan + aura. NPC cerita (berdiri di titiknya) tetap. */
+const KANTOR = {
+  c: { pakaian: ["o2_kemeja_putih", "o_jas_navy", "kemeja_navy", "oc_jas_abu", "oc_jas_biru_slim"], celana: ["clc_bahan_hitam", "clc_bahan_abu"], sepatu: ["shirose_sepatu", "shc_pantofel"] },
+  w: { pakaian: ["gn_blouse_pita", "o2_kemeja_putih", "kemeja_navy", "o_jas_navy"], celana: ["rk_plisket_navy", "rk_panjang_hitam", "clc_bahan_hitam", "clc_bahan_abu"], sepatu: ["hl_pump_hitam", "hl_pump_nude"] },
+};
+const MALAM = {
+  c: { pakaian: ["oc_jas_maroon", "oc_trench", "oc_kulit_rider", "oc_jas_putih", "o2_jaket_neon", "oc_hiphop_varsity"], celana: ["clc_bahan_hitam", "cl_kulit_hitam", "cl_jeans_hitam"], sepatu: ["shc_chelsea", "sh_neon_ungu", "shc_basket_retro"] },
+  w: { pakaian: ["gn_gaun_malam_hitam", "gn_gaun_merah_pesta", "gn_gaun_pesta_biru", "gn_gaun_putri_pink", "gn_sweater_pink", "gn_blouse_pita"], celana: ["rk_mini_pink", "rk_jeans_mini", "rk_tartan_merah", "rk_tenis_putih"], sepatu: ["hl_pump_hitam", "hl_heels_tali_putih", "hl_boots_hak_putih"] },
+};
+const AURA = ["au_sakura", "au2_hati", "au_biru", "aura_ungu", "au2_tosca", "au2_emas_bintang", "au_pelangi", "au_galaxy", "au2_oranye", "au_es"];
+export const CEWEK_LAIN = ["kaede"];   // cewek menurut ceritanya walau rambutnya model cowok
+const SEMUA_WARGA = [...WARGA.kerajaan, ...WARGA.desa];
+export const busanaAda = (id) => SEMUA_WARGA.includes(id) && !!NPC[id]?.rupa;
+export function karBusana(id, waktu) {   // waktu: "siang" | "malam"
+  const k = kar(NPC[id].rupa), i = SEMUA_WARGA.indexOf(id), j = CEWEK_LAIN.includes(id) || k.body === "female" ? "w" : "c";
+  const set = (waktu === "malam" ? MALAM : KANTOR)[j], pilih = (l, geser = 0) => l[(i + geser) % l.length];
+  const equipped = { rambut: k.equipped.rambut, pakaian: pilih(set.pakaian), celana: pilih(set.celana, 1), sepatu: pilih(set.sepatu),
+    ...(waktu === "malam" ? { aura: pilih(AURA), ...(i % 4 === 0 ? { aksesori: "kacamata_hitam" } : {}) } : {}) };
+  if (/^gn_gaun/.test(equipped.pakaian)) delete equipped.celana;   // gaun tidak pakai rok lagi
+  return { ...k, ...(j === "w" ? { body: "female" } : {}), equipped };
+}
 /** Gambar SVG karakter NPC (hanya untuk NPC yang punya rupa) */
-export const svgNpc = (id) => { const r = NPC[id]?.rupa; return r ? charSvg(kar(r)) : ""; };
+export const svgNpc = (id, waktu) => { const r = NPC[id]?.rupa; return r ? charSvg(waktu && busanaAda(id) ? karBusana(id, waktu) : kar(r)) : ""; };
 /** Data lawan untuk duel (dipakai duel.js lewat window.__duelNpc) */
 export const lawanNpc = (id) => { const n = NPC[id]; if (!n) return null; return { id: n.img ? id : "npc-" + id, nama: n.nama, jp: n.jp, lv: n.lv, wait: n.wait, akurasi: n.akurasi, ...(n.img ? { img: "npc3d-" + n.img } : { svg: svgNpc(id), kar: kar(n.rupa) }) }; };

@@ -16,7 +16,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   const pg = await br.newPage({ viewport }); pg.on("pageerror", e => ok(false, nama + " " + e.message)); await pg.goto(B + "bio.html");
   await pg.evaluate(async ([B, css]) => {
     localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.klip = []; window.dibaca = []; window.speakJP = (t) => dibaca.push(t);
-    HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(".mp3", "")); setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
+    HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(/\.mp3.*/, "")); setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
     const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
     window.m = await import(B + "js/dunia.js"); window.bl = await import(v("dunia-belanja")); window.hd = await import(v("dunia-hidup")); window.np = await import(v("dunia-npc")); window.su = await import(v("dunia-suara"));
     window.ck = await import(B + "js/" + (await (await fetch(v("dunia-hidup"))).text()).match(/dunia-cakap\.js\?v=\w+/)[0]);
@@ -49,7 +49,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
     await pg.evaluate(() => { if (document.getElementById("dn-dlg")) DN.tutupDlg(); });   // ketukan bisa kena benda: tutup supaya warga bisa bicara
     balon = await pg.waitForSelector(".dn-ucap", { timeout: 2500 }).then(() => true, () => false);
   } ok(balon, nama + ": orang di sekitar bicara duluan");
-  if (balon) { ok(await pg.evaluate(() => /^(n-|\w+-[cw]$)/.test(klip.at(-1))), nama + ": balon bersuara"); if (G) await pg.screenshot({ path: `${G}/balon-${nama}.png` }); await pg.evaluate(() => document.querySelector(".dn-ucap-j").click()); }
+  if (balon) { ok(await pg.evaluate(() => /^(n-|\w+-(c[23]?|w)$)/.test(klip.at(-1))), nama + ": balon bersuara"); if (G) await pg.screenshot({ path: `${G}/balon-${nama}.png` }); await pg.evaluate(() => document.querySelector(".dn-ucap-j").click()); }
   else await pg.evaluate(() => DN.bicara("kasir"));
   await pg.waitForSelector("#dn-dlg-isi .btn"); if (G) await pg.screenshot({ path: `${G}/obrolan-${nama}.png` });
   ok(await pg.evaluate(() => { DN.tutupDlg(); DN.bicara("kasir"); DN.jawab("kasir", 0, 1); return document.querySelector(".dn-aku") && document.querySelector(".dn-jp rt") && !!document.querySelector("details.dn-arti"); }), nama + ": jawaban ditanggapi, arti tersembunyi");

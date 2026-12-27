@@ -538,7 +538,7 @@ button.dn-koin{background:none;border:0;padding:0;box-shadow:none}
 .dn-dlg .btn{margin-bottom:4px}
 
 /* badan HP */
-.dn-dlg.dn-ponsel{top:50%;bottom:auto;transform:translate(-50%,-50%) perspective(900px) rotateY(-6deg) rotateX(3deg);width:min(84vw,340px);height:min(84%,660px);max-height:92%;padding:10px;overflow:visible;border:0;border-radius:48px;background:linear-gradient(145deg,#8d93ad,#15182a 22%,#15182a 78%,#565c78);box-shadow:inset 0 0 0 2px #b9bfd9,10px 14px 0 -3px #0c0e1c,0 34px 60px rgba(0,0,0,.5);animation:dn-ponsel-naik .35s cubic-bezier(.2,.9,.3,1.2)}
+.dn-dlg.dn-ponsel{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(84vw,340px);height:min(84%,660px);max-height:92%;padding:10px;overflow:visible;border:0;border-radius:48px;background:linear-gradient(145deg,#8d93ad,#15182a 22%,#15182a 78%,#565c78);box-shadow:inset 0 0 0 2px #b9bfd9,10px 14px 0 -3px #0c0e1c,0 34px 60px rgba(0,0,0,.5);animation:dn-ponsel-naik .35s cubic-bezier(.2,.9,.3,1.2)}
 .dn-ponsel::before,.dn-ponsel::after{content:"";position:absolute;width:5px;border-radius:3px;background:#3a3f58}
 .dn-ponsel::before{left:-4px;top:110px;height:90px}.dn-ponsel::after{right:-4px;top:150px;height:56px}
 @keyframes dn-ponsel-naik{from{opacity:0;translate:0 60px}}
@@ -637,3 +637,5 @@ button.dn-koin{background:none;border:0;padding:0;box-shadow:none}
 #dn-root[data-musim=dingin] :is(.dn-ngobrol #dn-dlg-isi>p:not(.dn-arti,.dn-aku,.dn-akrab),.dn-widget){position:relative}
 #dn-root[data-musim=dingin] :is(.dn-ngobrol #dn-dlg-isi>p:not(.dn-arti,.dn-aku,.dn-akrab),.dn-widget)::after{content:"";position:absolute;left:14px;right:22px;top:-9px;height:13px;pointer-events:none;background:radial-gradient(ellipse 15px 9px at 15px 9px,#fff 96%,transparent) 0 0/26px 13px repeat-x,radial-gradient(ellipse 11px 7px at 11px 8px,#fff 96%,transparent) 13px 1px/34px 13px repeat-x;filter:drop-shadow(0 3px 1px rgba(74,163,223,.55));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
 
+/* di Dunia suara tetap jalan, tapi bar pemutar suara situs disembunyikan */
+body:has(#dn-root) #sv-bar{display:none!important}
