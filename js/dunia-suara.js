@@ -24,11 +24,13 @@ export const ucap = (id, s) => putar("u-" + id + (s ? "-" + s : ""));
 export const salam = (jam = new Date().getHours()) => (jam >= 4 && jam < 11 ? "ohayou" : jam < 18 && jam >= 11 ? "konnichiwa" : "konbanwa");
 
 const BUS = ["kerajaan", "ueno", "sekolah", "tokyotower", "haneda", "shibuya", "shinjuku", "akihabara", "asakusa", "pelabuhan"], TOKO = { konbini: ["irasshaimase", "w", "arigatou"], kafe: ["osukina", "", "arigatou"], klinik: ["douzo", "", "odaiji"], ...Object.fromEntries(["ramen", "gamecenter", "elektronik", "manga", "maid", "depato", "bioskop", "oleholeh"].map(k => [k, ["irasshaimase", "w", "arigatou"]])) };
+/* tujuan baru yang pengumuman 次は-nya direkam dengan ElevenLabs (assets/dunia/suara/u-bus-<id>-c|w.mp3); hanya diputar saat naik dari peta rute */
+const NAIK = ["nezu", "yushima", "ochanomizu", "otemachi", "sudou", "skytree", "taman1", "tsukiji", "odaiba", "yokohama", "kamakura", "ameyoko", "ikebukuro", "harajuku", "fuji", "fushimi", "kinkakuji", "nara", "dotonbori", "osakajo", "miyajima"];
 let giliran = Math.random() < .5;   // penyiar bus bergantian cowok & cewek
 /** ucapan saat pindah tempat: [id, suara] atau null. s = suara pemain */
-export function pindah(ke, dari, s) {
+export function pindah(ke, dari, s, naik = false) {
   if (!dari) return null;
-  if (BUS.includes(ke) && BUS.includes(dari)) return ["bus-" + ke, (giliran = !giliran) ? "c" : "w"];
+  if ((naik && (BUS.includes(ke) || NAIK.includes(ke))) || (BUS.includes(ke) && BUS.includes(dari))) return ["bus-" + ke, (giliran = !giliran) ? "c" : "w"];
   if (TOKO[ke]) return TOKO[ke];
   if (TOKO[dari]) return [TOKO[dari][2]];
   if (dari === "halaman" && ke === "kamar") return ["tadaima", s];

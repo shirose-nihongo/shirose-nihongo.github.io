@@ -666,3 +666,14 @@ body:has(#dn-root) #sv-bar{display:none!important}
 /* peta luar bersih: nama gedung hanya muncul saat karakter di depannya, titik merah hanya di mode Immerse */
 .dn-stage[data-peta] .dn-lb:not(.dekat),.dn-stage[data-peta] .dn-kt-t{display:none}
 .dn-lihat .dn-stage[data-peta] .dn-kt-t{display:block}
+
+/* bus kota Shirose: daftar semua tempat di bawah peta rute */
+.dn-rt-semua{margin:2px 0 8px}
+.dn-rt-semua>b{display:block;font-size:12.5px;margin-bottom:6px}
+.dn-rt-semua>div{display:flex;flex-wrap:wrap;gap:6px}
+.dn-rt-c{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1.5px solid #161b36;background:#fff;color:#161b36;cursor:pointer}
+.dn-rt-c:hover,.dn-rt-c:focus-visible{background:#ffd84a}
+.dn-rt-c.di{border-color:#e0245e;color:#e0245e;cursor:default}
+
+/* Immerse: semua karakter (pemain, warga, NPC) disembunyikan, peta dijelajahi bebas dan bendanya bisa diketuk */
+.dn-lihat .dn-npc,.dn-lihat .dn-me,.dn-lihat .dn-nm,.dn-lihat .dn-lb-npc{display:none!important}

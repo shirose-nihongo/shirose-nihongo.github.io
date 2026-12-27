@@ -52,10 +52,15 @@ export function petaRute(ada, kini) {
   s += `<text x="${tx + 8}" y="${y0 - 8}" class="dn-rt-l">Shinkansen &amp; bus jauh</text>`;
   JAUH.forEach(([n, k, id], i) => { const x = 34 + i * (340 / (JAUH.length - 1)), ujung = i === JAUH.length - 1; s += dot(x, y0, n, k, id, false, [ujung ? x + 6 : x, y0 + 15 + (i % 2) * 10, ujung ? "end" : "middle"]); });
   s += `<text x="${CX - 30}" y="${CY + 30}" text-anchor="middle" class="dn-rt-l">山手線</text><text x="${CX - 30}" y="${CY + 42}" text-anchor="middle" class="dn-rt-s">Yamanote (melingkar)</text>`;
+  /* bus kota Shirose: di luar jalur asli, berhenti di semua tempat. Daftar tombol terpisah dari peta jalur */
+  const semua = [...new Map([...JALUR.flatMap(j => j[2].map(t => [t[4], t[2]])), ...YAMANOTE.map(y => [y[2], y[0]]), ...JAUH.map(j => [j[2], j[0]])]
+    .filter(([id]) => id && ada(id)).map(([id, n]) => [id, id === "otemachi" ? "Tokyo · Otemachi" : id === "ameyoko" ? "Ameyoko · Okachimachi" : n])).entries()];
+  const bus = semua.map(([id, n]) => id === kini ? `<span class="dn-rt-c di">${esc(n)}</span>` : `<button type="button" class="dn-rt-c" onclick="DN.naik('${id}')">${esc(n)}</button>`).join("");
   const legenda = JALUR.map(([w, l]) => `<span><i style="background:${w}"></i>${esc(l)}</span>`).join("");
   return `<div class="dn-rute"><svg viewBox="0 30 404 336" role="img" aria-label="Peta rute kereta dan bus">${s}</svg>
     <p class="dn-rt-leg"><span><i style="background:#8cc63f"></i>Yamanote</span>${legenda}</p>
-    <p class="dn-rt-ket"><b class="ada">●</b> ketuk untuk pergi · <b class="di">●</b> kamu di sini · <b class="kosong">●</b> belum ada petanya</p></div>`;
+    <p class="dn-rt-ket"><b class="ada">●</b> ketuk untuk pergi · <b class="di">●</b> kamu di sini · <b class="kosong">●</b> belum ada petanya</p>
+    <div class="dn-rt-semua"><b>🚌 Bus kota Shirose · berhenti di semua tempat</b><div>${bus}</div></div></div>`;
 }
 
 /** semua id peta yang ada di peta rute: menu kendaraan yang tujuannya semua di sini diganti peta rute */
