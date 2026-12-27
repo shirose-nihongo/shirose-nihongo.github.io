@@ -13,7 +13,7 @@ from scipy import ndimage as nd
 src, repo, *hanya = sys.argv[1:]
 PULAU = ("kebersihan", "kaigo", "makanan", "restoran", "pertanian", "konstruksi", "akomodasi", "peternakan", "perikanan", "mobil", "industri", "kayu", "angkutan", "hutan", "linen", "kereta", "perkapalan", "logistik", "daurulang")
 DALAM = ("aula", *("kelas-" + n for n in ("n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana")))   # bagian dalam sekolah
-RUANG = ("bandara", "stasiun", "ramen", "gamecenter", "elektronik", "manga", "maid", "depato", "bioskop", "oleholeh", "dek", "aulakuil", "koban")   # dalam.py
+RUANG = ("bandara", "stasiun", "ramen", "gamecenter", "elektronik", "manga", "maid", "depato", "bioskop", "oleholeh", "dek", "aulakuil", "koban", "sento", "sushi", "bank", "supermarket")   # dalam.py
 DALAM += RUANG
 SALJU = ("kuyaku", "gakuen", "rumahsakit", "pemadam", "kantorpos", "kuyakusho", "fudousan", "tk", "sd", "smp", "sma", "pachinko", "diskotik")   # hanya musim dingin
 PETA = {"sendagi": "kerajaan", "nezu": "nezu", "yushima": "yushima", "ochanomizu": "ochanomizu", "otemachi": "otemachi", "ueno": "ueno", "tokyotower": "tokyotower", "haneda": "haneda", "akihabara": "akihabara", "asakusa": "asakusa", "shibuya": "shibuya", "shinjuku": "shinjuku", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{n: n for n in DALAM + SALJU}, **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
