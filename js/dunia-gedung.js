@@ -133,7 +133,7 @@ export const JP_GEDUNG = {
   "Panggung": "ステージ", "Meja omurice": "オムライス", "Aturan foto": "写真[しゃしん]", "Kosmetik": "化粧品[けしょうひん]", "Eskalator": "エスカレーター", "Baju wanita": "婦人服[ふじんふく]", "Rak baju": "洋服[ようふく]", "Meja tas": "かばん",
   "Mesin tiket bioskop": "チケット", "Pintu studio": "上映室[じょうえいしつ]", "Poster film": "ポスター", "Barang film": "グッズ", "Sofa tunggu": "ソファー", "Rak oleh-oleh": "お土産[みやげ]", "Panggangan senbei": "手焼[てや]きせんべい", "Daruma": "だるま", "Gantungan kunci": "キーホルダー",
   "Teropong": "望遠鏡[ぼうえんきょう]", "Pemandangan kota": "景色[けしき]", "Terbang di atas kota": "空[そら]の旅[たび]", "Lantai kaca": "ガラスの床[ゆか]", "Maket menara": "模型[もけい]", "Suvenir menara": "お土産[みやげ]", "Kotak persembahan": "賽銭箱[さいせんばこ]", "Undian nasib": "おみくじ", "Jimat": "お守[まも]り", "Tatami": "畳[たたみ]",
-  "Barang hilang": "落[お]とし物[もの]", "Peta wilayah": "地図[ちず]", "Nomor darurat": "110番[ひゃくとおばん]", "Sepeda": "自転車[じてんしゃ]",
+  "Barang hilang": "落[お]とし物[もの]", "Peta wilayah": "地図[ちず]", "Nomor darurat": "通報番号[つうほうばんごう]", "Sepeda": "自転車[じてんしゃ]",
 };
 
 /* [penjelasan, "kata Jepang|arti; ...", "contoh|arti" untuk titik tanpa kalimat sendiri] */

@@ -167,7 +167,6 @@ export const HIBURAN = {
     sd: [
       ["Papan tulis kelas", "黒板[こくばん]", [36.7, 13.6, 26.6, 11.6], "今日のめあて adalah tujuan belajar hari ini: menghafal perkalian. Tabel perkalian disebut 九九 (kuku).", "数字[すうじ]|angka; 覚[おぼ]える|menghafal; 今日[きょう]|hari ini", "黒板[こくばん]を見[み]てください。|Lihat papan tulis."],
       ["Jam dinding", "時計[とけい]", [48.9, 10.8, 2.2, 3.5], "Tokei artinya jam. Tiap jam pelajaran di SD biasanya 45 menit.", "時間[じかん]|waktu; 何時[なんじ]|jam berapa; 分[ふん]|menit", "今[いま]、何時[なんじ]ですか。|Sekarang jam berapa?"],
-      ["Meja guru SD", "先生[せんせい]の机[つくえ]", [45.5, 26.6, 9.1, 10.4], "Guru dipanggil 先生 (sensei). Jangan memakai kata itu untuk menyebut dirimu sendiri; pekerjaan guru disebut 教師 (kyōshi).", "先生[せんせい]|guru; 本[ほん]|buku; 机[つくえ]|meja", "先生[せんせい]、質問[しつもん]があります。|Bu Guru, saya mau bertanya."],
       ["Panci sup", "なべ", [65.2, 63.7, 4.1, 7.4], "Nabe adalah panci. Sup untuk satu kelas dibagikan dari panci besar ini.", "スープ|sup; 熱[あつ]い|panas; おかわり|tambah porsi", "スープは熱[あつ]いです。|Supnya panas."],
       ["Susu", "牛乳[ぎゅうにゅう]", [74.4, 65.5, 4.4, 5.7], "Secara harfiah susu sapi. Di sekolah hampir selalu ada di menu makan siang.", "飲[の]む|minum; 白[しろ]い|putih; 冷[つめ]たい|dingin", "毎日[まいにち]牛乳[ぎゅうにゅう]を飲[の]みます。|Saya minum susu setiap hari."],
       ["Kursi murid", "椅子[いす]", [21.7, 40.3, 3.2, 6], "Isu artinya kursi. Sebelum pulang, kursi sering dinaikkan ke meja supaya lantai mudah disapu.", "座[すわ]る|duduk; 立[た]つ|berdiri; 青[あお]い|biru", "椅子[いす]に座[すわ]ってください。|Silakan duduk di kursi."],
