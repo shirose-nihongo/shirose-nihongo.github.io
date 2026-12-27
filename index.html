@@ -2686,6 +2686,7 @@ const routes = {
   kanji: () => renderMateriList("kanji"),
   bunpou: () => renderMateriList("bunpou"),
   hafalan: renderHafalan,
+  bjt: () => { location.href = "./bjt/index.html"; return '<div class="loading">Memuat…</div>'; },
   rangkuman: () => renderRangkuman(),
   "ssw-rangkuman": () => renderRangkuman("ssw"),
   "jft-rangkuman": () => renderRangkuman("jft"),
@@ -2970,7 +2971,9 @@ window.route = (path) => {
   renderLevelPills();
 
   // Enforce JLPT access before rendering level-scoped content.
-  if (LEVEL_SCOPED_ROUTES.has(name) && !state.user){
+  // Flashcard dari modul BJT (bjt/) boleh tanpa login: progres tersimpan di perangkat.
+  const _hafBJT = name === "hafalan" && /"lvl":"ssw-bjt"/.test(sessionStorage.getItem("shirose-ssw-hafsess") || "");
+  if (LEVEL_SCOPED_ROUTES.has(name) && !state.user && !_hafBJT){
     const app = document.getElementById("app");
     app.innerHTML = `
       <div class="panel">
