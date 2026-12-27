@@ -562,4 +562,217 @@ def taman2():
     papan_info(4, 50.5, "← エントランス", "Gerbang", "persiktua")
 
 
-taman3 = taman4 = taman1   # sementara
+
+
+# ------------------------------------------------------------ taman3: area petualangan
+def palem(x, y, s=1., kelas="occ"):
+    """pohon kelapa: batang melengkung bercincin, pelepah melengkung, buah kelapa"""
+    g = rakit.G(x, y, rng.uniform(0, 360), s, kelas, (.7 * s, .5 * s))
+    lengkung = rng.uniform(.8, 1.8)
+    P = [(lengkung * (t ** 2), 0, t * 10) for t in np.linspace(0, 1, 7)]
+    g.tabung("batang", P, [.55, .5, .45, .42, .4, .38, .36], 8)
+    for p in P[1:-1]:
+        g.tiang("batuantua", p[0], 0, p[2], .5, .18, n=8)
+    top = P[-1]
+    for k in range(8):
+        a = k * math.pi / 4 + rng.uniform(-.2, .2)
+        pts = [(top[0] + math.cos(a) * 4.2 * t, math.sin(a) * 4.2 * t, top[2] + .4 + 1.6 * t - 3.2 * t * t) for t in np.linspace(0, 1, 6)]
+        g.tabung("daunzamrud" if k % 2 else "daun", pts, [.5, .62, .55, .42, .25, .08], 5)
+    for k in range(3):
+        g.gumpal("batuantua", top[0] + math.cos(k * 2.1) * .5, math.sin(k * 2.1) * .5, top[2] - .2, .38, 1, .1, 5)
+    return g.selesai()
+
+
+def gunung_tambang(x, y):
+    """gunung batu merah-cokelat dengan rel kereta tambang kayu yang melilit di depannya"""
+    g = rakit.G(x, y)
+    for px, py, pz, r, h in ((0, 10, 3, 13, .9), (-8, 8, 2, 9, 1), (8, 9, 2, 9.5, .95), (-3, 12, 12, 8, 1.3), (5, 13, 11.5, 6, 1.5), (-9, 12, 10, 5, 1.6), (2, 14, 18.5, 4, 1.3), (9, 6, 8, 5, 1.3)):
+        g.gumpal("batuan" if (px + py) % 2 else "batuantua", px, py, pz, r, h, .14, 12)
+    for px, py, pz in ((-6, 3, 1), (7, 2, 1), (-12, 5, 1), (12, 4, .8)):
+        g.gumpal("batuantua", px, py, pz, 2.2, .7, .2, 7)
+    # mulut terowongan
+    g.gumpal("hitam", -2, 1.5, 3, 2.6, 1, 0, 10), g.kotak("kayutua", -2, .2, 0, 6.4, .8, .7)
+    for a in (-4.6, .6):
+        g.kotak("kayutua", a, .2, 0, .6, .6, 5.6)
+    g.kotak("kayutua", -2, .2, 5.3, 6.4, .7, .6)
+    g.selesai()
+    # rel melingkar di depan gunung
+    r = rakit.G(x, y, 0, 1, "occ", (.5, .4))
+    jalur_ = [(math.cos(t) * 20, -2.5 - math.sin(t) * 5, 3 + 3 * math.sin(2 * t + .8) + 2) for t in np.linspace(.1, math.pi - .1, 34)]
+    jalur_ = [(12, 6, 5)] + jalur_ + [(-12, 6, 5)]
+    for sisi in (-.6, .6):
+        r.tabung("merah", [(p[0], p[1] + sisi, p[2] + .5) for p in jalur_], .2, 6)
+    for i, p in enumerate(jalur_):
+        r.kotak("kayutua", p[0], p[1], p[2] + .2, .3, 1.8, .25)
+        if i % 3 == 0:
+            r.tiang("kayu", p[0], p[1] - .6, 0, .18, p[2] + .2, n=6), r.tiang("kayu", p[0], p[1] + .6, 0, .18, p[2] + .2, n=6)
+            r.tabung("kayu", [(p[0], p[1] - .6, 0), (p[0], p[1] + .6, p[2])], .1, 4)
+    for k, i in enumerate(range(11, 26, 4)):   # kereta tambang
+        p = jalur_[i]
+        r.kotak("persiktua" if k % 2 else "kayu", p[0], p[1], p[2] + .8, 3.2, 2.4, 1.6)
+        r.kotak("emas", p[0], p[1] - 1.02, p[2] + 1.9, 2.6, .1, .2)
+        r.gumpal("kuningcat", p[0], p[1], p[2] + 2.4, .45, 1, 0, 5)
+    r.selesai()
+    titik(x, y - 2, 6, 1200, (1, .62, .35))
+
+
+def stasiun_tambang(x, y):
+    """pondok kayu tempat naik kereta tambang"""
+    g = rakit.G(x, y, 0, 1)
+    g.kotak("batuantua", 0, 3, 0, 12, 6, .6), g.kotak("papan", 0, 3, .6, 11, 6, 4.6)
+    g.kotak("terang", -2, -.05, 1, 3, .2, 2.4), g.kotak("terang", 2.8, -.05, 1, 2, .2, 2.4)
+    g.atap("pelana", 13, 8, 2.6, 5.2, y=3, m="kayutua", rusuk=0, naik=.3, lekuk=.05)
+    sb.papan(g, 0, -.6, 6.4, "ドキドキ鉱山コースター", .62, "kayutua", "nkuning", tebal=.25)
+    for a in (-5.6, 5.6):
+        b.lampion(g, a, -.6, 4.4, "lampionk", .45)
+    g.selesai()
+    titik(x, y - 2, 4, 700, (1, .65, .35))
+
+
+def gubuk(x, y, teks, warna, isi="kuningcat"):
+    """kios tropis beratap jerami: buah dan minuman di meja depan"""
+    g = rakit.G(x, y, 0, 1, "occ", (3.6, 1.4))
+    for a in (-4.6, 4.6):
+        for q in (0, 4):
+            g.tiang("batang", a, q, 0, .3, 4.6, n=7)
+    g.kotak("papan", 0, 2, 0, 9.6, 4.4, 1.6), g.kotak("kayutua", 0, -.2, 1.6, 10, .9, .3)
+    for i in range(7):
+        g.gumpal((isi, "jeruk", "pinkp", "kuningcat")[i % 4], -3.6 + i * 1.2, -.2, 2.2, .45, .9, .2, 6)
+    g.atap("limas", 12, 7.6, 3.4, 4.6, y=2, m="jerami", rusuk=0, naik=.2, lekuk=.05)
+    sb.papan(g, 0, -1.1, 5.3, teks, .62, rakit.kain(warna), "putih", tebal=.2)
+    b.lampion(g, -5, -.3, 4, "lampion", .4), b.lampion(g, 5, -.3, 4, "lampion", .4)
+    g.selesai()
+    titik(x, y - 1.5, 4, 450, (1, .68, .4))
+
+
+def perahu(x, y, warna, yaw=0, s=1.):
+    """perahu sungai berkanopi garis"""
+    g = rakit.G(x, y, yaw, s, "hias", z=-.6)
+    g.tabung("krimp", [(-5, 0, .6), (-3, 0, .3), (3, 0, .3), (5, 0, .6)], [.4, 1.6, 1.6, .4], 10)
+    g.kotak("kayu", 0, 0, .8, 7, 2.6, .3)
+    for a in (-2.6, 2.6):
+        for q in (-1.1, 1.1):
+            g.tiang("logam", a, q, 1, .08, 2.6, n=5)
+    for i in range(7):
+        g.kotak("putih" if i % 2 else rakit.kain(warna), -3 + i, 0, 3.6, 1, 3, .2)
+    for i in range(3):
+        g.gumpal(("awan", "pinkp", "langitp")[i], -1.5 + i * 1.5, 0, 1.6, .45, 1.2, 0, 6)
+    g.selesai()
+
+
+def kapal_bajak(x, y):
+    """Kapal petualang 'Umikaze-go': lambung kayu, dua tiang dengan layar persik-krem, bendera Shiro-chan, jendela bundar"""
+    g = rakit.G(x, y, 0, 1, "occ", (9, 2.2), z=-.8)
+    L, n = 34, 16
+    ts = np.linspace(0, 1, n)
+    lebar = [3.6 * math.sin(math.pi * (.1 + .8 * t)) ** .6 for t in ts]
+    atas = [3.4 + 2.6 * t ** 3 + 1.6 * (1 - t) ** 4 for t in ts]
+    v, f = [], []
+    for t, w, z in zip(ts, lebar, atas):
+        xx = -L / 2 + t * L
+        v += [(xx, -w, z), (xx, -w * .85, z * .4), (xx, 0, -1.2), (xx, w * .85, z * .4), (xx, w, z)]
+    for i in range(n - 1):
+        for k in range(4):
+            f.append((i * 5 + k, (i + 1) * 5 + k, (i + 1) * 5 + k + 1, i * 5 + k + 1))
+    g.mesh("kayutua", v, f)
+    g.tabung("emas", [(-L / 2 + t * L, -w - .05, z) for t, w, z in zip(ts, lebar, atas)], .18, 5)
+    g.tabung("persiktua", [(-L / 2 + t * L, -w * .95, z * .62) for t, w, z in zip(ts, lebar, atas)], .25, 5)
+    g.kotak("papan", 0, 0, 3, L * .8, 5.6, .3)
+    g.kotak("kayu", L / 2 - 4, 0, 3, 6, 6.4, 3.6), g.kotak("emas", L / 2 - 4, -3.25, 6.3, 6, .1, .3)   # buritan
+    for a in (L / 2 - 6, L / 2 - 2.2):
+        g.kotak("terang", a, -3.25, 4.2, 1.2, .1, 1)
+    for a in np.linspace(-L / 2 + 6, L / 2 - 9, 6):   # jendela bundar
+        cakram(g, "emas", a, -3.4, 2, .45, .1, 12), cakram(g, "terang", a, -3.48, 2, .3, .05, 12)
+    g.tabung("kayu", [(-L / 2 + 1, 0, 5.2), (-L / 2 - 6, 0, 8)], .3, 6)   # cucur haluan
+    for mx, h in ((-6, 20), (5, 17)):
+        g.tiang("kayu", mx, 0, 3, .45, h, .3, 8)
+        for i, z in enumerate((7, 11.5, 15.5)[: 3 if h > 18 else 2]):
+            w_ = 9 - i * 2
+            g.tabung("kayu", [(mx, -.5, z + 3.6), (mx, .5, z + 3.6)], .16, 5) if False else g.kotak("kayu", mx, -.6, z + 3.5, w_ + 1, .3, .25)
+            pts = [(mx - w_ / 2, -.6, z + 3.5), (mx + w_ / 2, -.6, z + 3.5), (mx + w_ / 2 + .4, -1.6, z + .2), (mx - w_ / 2 - .4, -1.6, z + .2)]
+            g.mesh("krimp" if i % 2 else "persik", pts, [(0, 1, 2, 3), (3, 2, 1, 0)])
+        g.tiang("kayutua", mx, 0, 3 + h - 4, 1.3, 1, 1.5, 10)   # sarang gagak
+    # bendera Shiro-chan di puncak tiang depan
+    g.kotak(rakit.kain("#2b3f86"), -4.2, 0, 22, 3.6, .1, 2.3)
+    cakram(g, "awan", -4.2, -.08, 23.1, .75, .06, 16)
+    for sx in (-1, 1):
+        g.tabung("awan", [(-4.2 + sx * .35, -.1, 23.6), (-4.2 + sx * .55, -.1, 24.6)], .17, 5)
+    for p, q in (((-6, 0, 23), (-L / 2 - 6, 0, 8)), ((-6, 0, 23), (5, 0, 20)), ((5, 0, 20), (L / 2 - 1, 0, 6.6))):
+        g.tabung("hitam", [p, q], .05, 4)
+    g.selesai()
+    titik(x, y - 3, 7, 1100, (1, .7, .42))
+
+
+def gapura_kayu(x, y, teks):
+    """gapura gelondong kayu dengan papan nama; jalan lewat di bawahnya"""
+    g = rakit.G(x, y, 0, 1, "occ")
+    W = 11
+    for sx in (-1, 1):
+        g.tiang("batang", sx * W, 0, 0, .7, 10, .55, 8)
+        g.gumpal("batuan", sx * W, 0, .6, 1.4, .6, .2, 7)
+        b.lampion(g, sx * W, -.9, 7.6, "lampionk", .45)
+    g.tabung("batang", [(-W - 1.4, 0, 9.2), (0, 0, 9.8), (W + 1.4, 0, 9.2)], .55, 8)
+    sb.papan(g, 0, -.6, 7, teks, .95, "kayutua", "nkuning", tebal=.3)
+    for sx in (-1, 1):
+        g.tabung("hitam", [(sx * 4, -.4, 9.6), (sx * 4, -.4, 8.6)], .04, 4)
+    rakit.GRUP[g.id - 1][3] = {"tiang": [g.di(a, 0) for a in (-W, W)], "r": [.9, .7]}
+    g.selesai()
+    titik(x, y - 2, 7, 600, (1, .65, .35))
+
+
+def taman3():
+    bahan_taman()
+    t = Tanah("rumput")
+    t.poli("tanah", [(43, -5), (57, -5), (57, 66), (43, 66)])
+    t.poli("tanah", [(8, 52), (105, 52), (105, 65), (8, 65)])
+    t.poli("tanah", [(56, 34), (100, 34), (100, 52), (56, 52)])
+    t.poli("trotoar", [(10, 64), (36, 64), (36, 71), (10, 71)])          # dermaga perahu
+    t.poli("trotoar", [(58, 64), (100, 64), (100, 69), (58, 69)])        # dek pandang laguna
+    t.jalan("tanah", [(36, 50), (36, 44)], 6)
+    # sungai rimba mengalir ke laguna
+    t.jalan("air", [(-6, 82), (8, 79), (20, 84), (34, 79), (48, 84), (58, 80)], 13)
+    t.poli("air", [(54, 69.5), (105, 69.5), (105, 105), (44, 105), (44, 88)])
+    t.bangun(4000)
+
+    gunung_tambang(20, 33)
+    stasiun_tambang(36, 44)
+    papan_antri(28.5, 50.5, 45, "鉱山コースター")
+    papan_info(43, 49, "身長制限 110cm", "ここで はかってね", "batuantua")
+    pagar_antri([(22, 51.5), (31.5, 51.5)])
+    gubuk(66, 40, "トロピカルジュース", "#e98a64", "jeruk")
+    gubuk(82, 40, "やきとうもろこし", "#4fae92", "kuningcat")
+    gubuk(96, 40, "マンゴーアイス", "#d85f8f", "kuningcat")
+    for x, y in ((64, 48), (79, 48), (94, 48)):
+        b.payung(x, y)
+    # dermaga perahu sungai rimba
+    g = rakit.G(23, 71, 0, 1, "occ", (6, .6))
+    g.kotak("kayu", 0, 1, -.5, 30, 3, .6)
+    for a in np.linspace(-14, 14, 8):
+        g.tiang("kayutua", a, -.5, -1.6, .25, 3.2, n=6)
+    g.selesai()
+    perahu(16, 78, "#4fae92", 6), perahu(32, 81, "#e98a64", -8), perahu(4, 84, "#d85f8f", 10, .9)
+    papan_info(13, 63, "ジャングルリバー", "のりば  待ち時間 20分", "mintua")
+    kapal_bajak(76, 84)
+    pagar_taman(58, 69, 100.5, 69), pagar_taman(36, 71, 44, 71)
+    papan_info(70, 62.5, "うみかぜ号", "冒険船  Umikaze-go", "biruangkasa")
+    # rimba: kelapa, bambu, semak di tepi
+    for x, y, s in ((4, 50, 1), (2, 64, .95), (40, 70, .9), (52, 72, .9), (60, 32, .95), (99, 30, 1), (62, 8, 1), (74, 18, .95), (90, 10, 1), (98, 60, .9),
+                    (2, 96, 1), (14, 99, .95), (28, 97, 1), (40, 99, .9), (38, 6, 1), (3, 4, .95)):
+        palem(x, y, s)
+    for x, y in ((80, 24), (68, 26), (88, 28), (40, 30), (40, 18)):
+        b.semak(x, y, 1.1, "bungak")
+    b.bambu(50, 96, 8, .7), b.bambu(8, 40, 7, .6)
+    for x, y in ((60, 60), (90, 60)):
+        b.bangku(x, y)
+    kota.lampu_taman(((42, 46), (58, 46), (42, 64), (58, 30), (42, 20), (99, 63)))
+    lampu_untai([(60, 52), (74, 52), (88, 52), (100, 52)], 5.6)
+    for x, y, z, p in ((15, 68, 5, 900), (30, 68, 5, 900), (12, 38, 7, 900), (30, 38, 7, 900), (20, 60, 5, 600), (80, 60, 5, 600)):
+        titik(x, y, z, p, (1, .66, .38))
+    gapura_kayu(50, 22, "アドベンチャーランド")
+    for x, y, j in ((39, 50, 0), (40.5, 51.5, 1), (60, 58.5, 2), (31, 60, 1)):
+        b.peti(x, y, .9, j)
+    papan_info(58.5, 4, "↑ エントランス", "Gerbang", "persiktua")
+    papan_info(96, 49.5, "フューチャー →", "Area Masa Depan", "biruangkasa")
+
+
+taman4 = taman1   # sementara
