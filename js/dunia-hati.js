@@ -129,6 +129,7 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
     const di = (e) => ({ x: parseFloat(e.style.left), y: parseFloat(e.style.top), w: e.offsetWidth / st.offsetWidth * 100, h: e.offsetHeight / st.offsetHeight * 100 });
     const lawan = [...st.querySelectorAll(`.dn-npc[data-n="${id}"]`)].map(e => [e, Math.hypot(di(e).x - w.pos.x, di(e).y - w.pos.y)]).sort((a, b) => a[1] - b[1])[0]?.[0]; if (!lawan) return;
     const n = di(lawan), m = di(me);
+    if (root().classList.contains("dn-lihat")) { w.zoom = [n.x - n.w * 1.5, n.y - n.h, n.w * 4, n.h * 1.1]; root().classList.add("dn-hadap", "dn-fokus-gerak"); tampil(); return; }   // Immerse: pemain tidak dipindah
     let arah = 4;   // penjaga loket di balik meja: pemain menghadap ke atas, ke arahnya
     if (lawan.classList.contains("dn-warga")) {
       const jarak = Math.max(n.w, m.w), dulu = w.pos.x >= n.x ? 1 : -1;

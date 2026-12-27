@@ -1,4 +1,4 @@
-/* DUNIA — mode Immerse: karakter di sekitar pemain menyapa dan mengajak ngobrol sendiri (salju, musim, jam, tempat, cerita mereka), dan benda yang diketuk memunculkan orang yang berbicara, bukan definisi.
+/* DUNIA — orang di sekitar pemain menyapa duluan (salju, musim, jam, tempat, cerita mereka) dan obrolannya. Immerse = mode lihat-lihat (kamera menjauh, diatur dunia.js): tidak ada yang bicara sendiri.
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261234a";
 import { furi } from "./dunia-label.js?v=20261239a";
@@ -60,7 +60,7 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
 
   /** dipanggil tiap frame dari loop(): warga yang dekat menyapa duluan */
   function detik(now) {
-    const w = W(); if (!immerse() || w.dialog || now < jeda) return;
+    const w = W(); if (immerse() || w.dialog || now < jeda) return;
     jeda = now + 700;
     const d = siapDekat(12); if (!d || now - w.masuk < 2500) return;
     jeda = now + 11000 + Math.random() * 6000;
@@ -75,9 +75,9 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
     kaiwa(k) { DN.keHalaman("kaiwa-lihat/" + k); window.__duniaRoot = "kaiwa-lihat/" + k; },
     immerse() {
       localStorage.setItem(K, immerse() ? "0" : "1"); const on = immerse(); jeda = 0;
-      document.querySelector(".dn-ucap")?.remove(); if (on && !Suara.aktif()) Suara.setAktif(true);
+      document.querySelector(".dn-ucap")?.remove(); DN.pandang();
       document.getElementById("dn-imr")?.replaceWith(document.createRange().createContextualFragment(tombol()));
-      (window.toast || (() => {}))(on ? "Immerse nyala: orang di sekitarmu akan mengajak ngobrol." : "Immerse mati.");
+      (window.toast || (() => {}))(on ? "Immerse nyala: lihat-lihat dari jauh. Ketuk titik merah atau orang." : "Immerse mati.");
     },
     /* satu topik milik karakter ini: ia membuka obrolan, pemain menjawab, ia menanggapi jawabannya */
     ngobrol(id, sama) {
@@ -99,16 +99,6 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
       b.innerHTML = `<b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small><p class="dn-aku" lang="ja">${furi(j)}</p><p class="dn-jp" lang="ja">「${furi(r)}」 ${spk(k)}</p>${arti(ra)}
         <button class="btn" onclick="DN.ngobrol('${id}')">💬 Lanjut ngobrol</button> <button class="btn ghost" onclick="DN.tutupDlg()">Sampai nanti</button>`;
     },
-    /* benda diketuk saat Immerse: orang terdekat (atau pemain sendiri) mengatakan kalimat yang memang diucapkan orang di depan benda itu */
-    celetuk(i, kalimat = 0) {
-      const w = W(), b = KATA[w.scene]?.[i], el = root(); if (!b || !el) return;
-      const t = b.ke && SCENES[w.scene].titik.find(z => z.label === b.ke && z.kata), semua = [...(t ? t.kata : []), ...(b.contoh?.[0] ? [b.contoh] : [])];
-      if (!semua.length) { DN.kata(i); return; }
-      const [jp, , a] = semua[kalimat % semua.length], d = siapDekat(22), id = Suara.kunci(polos(jp)); Suara.putar(id, kana(jp));
-      DN.tutupDlg(); w.dialog = "celetuk"; w.jalur = null;
-      el.insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b>${d ? esc(NPC[d.n].nama) : "Kamu"}</b><p class="dn-jp" lang="ja">「${furi(jp)}」 ${spk(id)}</p>${arti(a)}
-        <button class="btn" onclick="DN.celetuk(${i},${kalimat + 1})">${semua.length > 1 ? "それから？" : "もう一度お願いします。"}</button> <button class="btn ghost" onclick="DN.kata(${i})">📖 これは何ですか。</button> <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
-    },
     musim() {
       const m = MUSIM[musim()], w = W(); if (!m) return; DN.tutupDlg(); w.dialog = "musim";
       root().insertAdjacentHTML("beforeend", `<div class="dn-dlg" id="dn-dlg"><b lang="ja">${furi(m[0])}</b><div class="dn-jwb">${m[1].map(([t], i) => `<button class="btn" onclick="DN.musimAksi(${i})"><span lang="ja">${furi(t)}</span></button>`).join("")}</div><button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
@@ -118,7 +108,7 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
       DN.tutupDlg(); balon("dn-me", null, fj, a);
       document.getElementById("dn-stage").insertAdjacentHTML("beforeend", `<span class="dn-mainan" style="left:${w.pos.x + 3.5}%;top:${w.pos.y}%;z-index:${Math.round(w.pos.y * 10) + 2}" aria-hidden="true">${gb}</span>`);
       Suara.putar(klip(jp, suara())); jeda = performance.now() + 5000;
-      if (d && immerse()) setTimeout(() => { if (W()?.scene !== w.scene || w.dialog) return; const [r, ra] = baru(SUASANA[musim()]); Suara.putar(klip(r, Suara.klipNpc(d.n))); balon(d.el, d.n, r, ra); }, 3200);
+      if (d && !immerse()) setTimeout(() => { if (W()?.scene !== w.scene || w.dialog) return; const [r, ra] = baru(SUASANA[musim()]); Suara.putar(klip(r, Suara.klipNpc(d.n))); balon(d.el, d.n, r, ra); }, 3200);
     },
   });
   const tombol = () => `<div class="dn-imr" id="dn-imr"><button type="button" class="${immerse() ? "nyala" : ""}" aria-pressed="${immerse()}" onclick="DN.immerse()">🎧 Immerse</button>${W() && MUSIM[musim()] ? `<button type="button" onclick="DN.musim()" lang="ja">${furi(MUSIM[musim()][0])}</button>` : ""}</div>`;
