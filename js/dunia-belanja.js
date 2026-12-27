@@ -4,14 +4,13 @@
  *   ciri (huruf, boleh digabung): "h" bisa dihangatkan, "s" diberi sumpit, "p" diberi sendok, "b" bukan makanan
  *   id bahan (opsional): kunci BAHAN di dunia-kulkas.js; sesudah dibayar barangnya masuk kulkas
  * Harga = harga termasuk pajak: makanan 8% (dibawa pulang), lainnya 10%. Makan di dalam konbini: makanan siap santap kena 10%. */
-import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261237a";
+import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261237b";
 import { BAHAN, tambah } from "./dunia-kulkas.js?v=20261234a";
 import { SKRIP } from "./dunia-cakap.js?v=20261234a";
-import { furi } from "./dunia-label.js?v=20261237a";
+import { furi } from "./dunia-label.js?v=20261237b";
 import { kana } from "./dunia-kata.js?v=20261235c";
-import { immerse } from "./dunia-hidup.js?v=20261237a";
+import { immerse } from "./dunia-hidup.js?v=20261237b";
 import * as Suara from "./dunia-suara.js?v=20261233d";
-import { lawanNpc } from "./dunia-npc.js?v=20261233d";
 
 /* bahan masak: [id BAHAN, harga, kemasan] -> barang rak biasa dengan id bahan di kolom ke-6 */
 const bahan = (a) => a.map(([id, h, k]) => [BAHAN[id][0], BAHAN[id][1] + " · " + k, h, BAHAN[id][2], "", id]);
@@ -174,16 +173,7 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara, kar }) {
     beri(u) { if (!B) return; if (!u) B.beri = 0; else if (B.beri + u > dompet()) { (window.toast || alert)("Uang di dompetmu tidak cukup untuk itu."); return; } else B.beri += u; tahap.uang(1); window.Musik?.sfx("koin", .5); },
     serahkan() { if (!B || B.beri < B.total) return; B.kembali = B.beri - B.total; lunas(); },
     tempel() { if (!B) return; if (B.total > dompet()) { (window.toast || alert)("Saldo latihanmu tidak cukup."); return; } window.Musik?.sfx("koin", .6); B.beri = B.total; B.kembali = 0; lunas(); },   // kartu IC / QR: cukup sekali ketuk
-    santap(gb) {   // Kedai Ramen: cutscene 3D (dunia-adegan.js); tempat lain, atau 3D tidak bisa jalan: kotak lama
-      if (W().scene === "ramen" && !DN.adeganJalan) {
-        DN.adeganJalan = 1; DN.tutupDlg(); const lama = () => DN.santapLama(gb);
-        import("./dunia-adegan.js?v=20261237a").then(m => m.main("ramen", { kar: kar?.(), npc: lawanNpc("gen")?.kar, isi: dimakan, suara: suara() }))
-          .then(ok => { if (!ok) lama(); }, lama).finally(() => { DN.adeganJalan = 0; });
-        return;
-      }
-      DN.santapLama(gb);
-    },
-    santapLama(gb) { kotak(`<div class="dn-dapat dn-santap" aria-hidden="true">${gb}</div><b lang="ja">いただきます。</b><p>Selamat makan!</p><button class="btn" lang="ja" onclick="DN.tutupDlg()">ごちそうさまでした。</button>`); DN.ucap("itadakimasu"); },
+    santap(gb) { kotak(`<div class="dn-dapat dn-santap" aria-hidden="true">${gb}</div><b lang="ja">いただきます。</b><p>Selamat makan!</p><button class="btn" lang="ja" onclick="DN.tutupDlg()">ごちそうさまでした。</button>`); DN.ucap("itadakimasu"); },
     /* makan di イートイン konbini, lalu pilah sampahnya sendiri */
     makanSini() { if (!sisa.length) return; kotak(`<div class="dn-dapat dn-santap" aria-hidden="true">${sisa.map(x => barang(x)[3]).join(" ")}</div><b lang="ja">いただきます。</b><p>Kamu makan di イートイン, meja makan di dalam konbini. Sesudah makan, sampahnya dibuang sendiri sesuai jenisnya.</p><button class="btn" lang="ja" onclick="DN.pilahSampah(0)">ごちそうさまでした。</button>`); DN.ucap("itadakimasu"); },
     pilahSampah(i, salah = "") {
