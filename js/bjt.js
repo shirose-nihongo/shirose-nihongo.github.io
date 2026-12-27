@@ -794,16 +794,28 @@ function renderUjianRunner() {
     `;
   }
 
-  // Options (semua pilihan jawaban bisa diklik kotoba/bunpou-nya di mode Latihan & Pembahasan; terkunci hanya saat Ujian Asli berjalan)
-  const optsHtml = (q.options || []).map((opt, idx) => {
-    const n = idx + 1;
-    let cls = "bjt-opt";
-    if (revealed) {
-      if (n === q.answer) cls += " ok";
-      else if (selected === n) cls += " ng";
-    } else if (selected === n) cls += " sel";
-    return `<button type="button" class="${cls}" onclick="window.__bjtPick(${n})"><span class="bjt-optn">${n}</span><span>${tertutup ? esc(opt) : klikKata(opt, q.vocab_notes)}</span></button>`;
-  }).join("");
+  // Options: di 聴解 Part 1 (Sec 1 情景描写, Sec 2 会話応答/Respon, Sec 3 総合聴解) semua opsi 1-4 dibacakan di audio,
+  // jadi sebelum dijawab/dibuka pembahasan hanya tampil tombol 1 2 3 4 tanpa teks (persis format BJT asli).
+  // Setelah dijawab/pembahasan dibuka, teks penuh opsi tampil & semua kotoba/bunpou bisa diklik.
+  const audioOnlyOpts = !revealed && /^part1_sec[123]$/.test(q.category || "");
+  const optsHtml = audioOnlyOpts
+    ? `<div style="font-size:12.5px;color:var(--gray);margin-bottom:8px;">🎧 Pilihan <b>1–4</b> dibacakan langsung di audio — pilih nomor jawabanmu di bawah (teks &amp; pembahasan muncul setelah menjawab).</div>
+       <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
+         ${(q.options || []).map((_, idx) => {
+           const n = idx + 1;
+           const cls = `bjt-opt${selected === n ? " sel" : ""}`;
+           return `<button type="button" class="${cls}" style="justify-content:center;align-items:center;padding:16px 8px;margin-bottom:0;" onclick="window.__bjtPick(${n})"><span class="bjt-optn" style="min-width:34px;height:34px;font-size:16px;">${n}</span></button>`;
+         }).join("")}
+       </div>`
+    : (q.options || []).map((opt, idx) => {
+        const n = idx + 1;
+        let cls = "bjt-opt";
+        if (revealed) {
+          if (n === q.answer) cls += " ok";
+          else if (selected === n) cls += " ng";
+        } else if (selected === n) cls += " sel";
+        return `<button type="button" class="${cls}" onclick="window.__bjtPick(${n})"><span class="bjt-optn">${n}</span><span>${tertutup ? esc(opt) : klikKata(opt, q.vocab_notes)}</span></button>`;
+      }).join("");
 
   // Revealed Pembahasan + Clickable Script Breakdown + Enter Pembelajaran
   let explainHtml = "";
