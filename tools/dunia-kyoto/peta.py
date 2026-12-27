@@ -24,6 +24,7 @@ import pelabuhan as teluk
 import pulau
 import ruang
 import tokyotower
+import taman
 from rakit import G, Tanah, kain, rng
 from sendagi import sekolah, sendagi, sudou, ueno
 from shibuya import shibuya, shinjuku
@@ -206,8 +207,8 @@ for _m in ("darurat", "warga", "hiburan"):   # Nezu musim dingin lama (nezu_salj
             TAMBAHAN |= importlib.import_module(_m).SEMUA
         except Exception as e:   # satu berkas rusak tidak boleh menghentikan render peta lain
             print("lewati", _m, e, file=sys.stderr)
-PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **TAMBAHAN, "nezu": nezu.nezu, "yushima": yushima.yushima, "ochanomizu": ochanomizu.ochanomizu, "otemachi": otemachi.otemachi,**{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
-CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku", "nezu", "kuyaku", "gakuen", "yushima", "ochanomizu", "otemachi") else {}
+PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **TAMBAHAN, "nezu": nezu.nezu, "yushima": yushima.yushima, "ochanomizu": ochanomizu.ochanomizu, "otemachi": otemachi.otemachi, "taman1": taman.taman1, "taman2": taman.taman2, "taman3": taman.taman3, "taman4": taman.taman4, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
+CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku", "nezu", "kuyaku", "gakuen", "yushima", "ochanomizu", "otemachi", "taman1", "taman2", "taman3", "taman4") else {}
 
 
 if __name__ == "__main__":
