@@ -1447,7 +1447,9 @@ const DN = window.DN = {
   /* ruang kelas sekolah: pilih apa yang mau dipelajari (level dipindah otomatis ke level ruangan itu) */
   kelas(t) {
     const el = root(); if (!el) return;
-    if (t.menu === "PULANG" || (Array.isArray(t.menu) && t.menu.length > 1 && t.menu.every(m => m.ke && ID_RUTE.has(m.ke)))) { DN.rute(t); return; }   // kendaraan: peta rute
+    const kendaraan = t.menu === "PULANG" || /^(Halte|Stasiun|Dermaga)/.test(labelId(t.label)) || /naik (bus|kereta)/i.test(t.tanya || "")
+      || (Array.isArray(t.menu) && t.menu.length > 1 && t.menu.every(m => m.ke && ID_RUTE.has(m.ke)));
+    if (kendaraan) { DN.rute(t); return; }   // halte, stasiun, dermaga: selalu peta rute (+ bus kota ke semua tempat)
     W.kelasT = t;
     if (t.menu.length === 1) { DN.buka(0); return; }
     W.dialog = "kelas"; document.getElementById("dn-dlg")?.remove();
