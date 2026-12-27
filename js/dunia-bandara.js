@@ -2,9 +2,9 @@
  * Tiap langkah = percakapan bersuara + satu permainan kecil. Kemajuan disimpan di perangkat; bisa diulang dari Kedatangan di Haneda. */
 import { SKRIP } from "./dunia-cakap.js?v=20261234a";
 import { furi } from "./dunia-label.js?v=20261237b";
-import { immerse } from "./dunia-hidup.js?v=20261237b";
+import { immerse } from "./dunia-hidup.js?v=20261239a";
 import { tempat } from "./dunia-kendaraan.js?v=20261233d";
-import * as Suara from "./dunia-suara.js?v=20261233d";
+import * as Suara from "./dunia-suara.js?v=20261239a";
 
 const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* urutan langkah = titik di ruangan bandara (aksi "bandara", langkah ke-) */

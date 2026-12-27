@@ -3,8 +3,8 @@
 import { review } from "./fsrs.js";
 import { furi } from "./dunia-label.js?v=20261237b";
 import { kana } from "./dunia-kata.js?v=20261235c";
-import * as Suara from "./dunia-suara.js?v=20261233d";
-import { NPC } from "./dunia-npc.js?v=20261233d";
+import * as Suara from "./dunia-suara.js?v=20261239a";
+import { NPC } from "./dunia-npc.js?v=20261239a";
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";
 /* yang ikut pindah HP; pengaturan perangkat (suara, grafik, immerse) sengaja tidak */

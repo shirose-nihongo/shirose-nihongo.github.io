@@ -3,8 +3,8 @@
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261234a";
 import { furi } from "./dunia-label.js?v=20261237b";
 import { KATA, kana } from "./dunia-kata.js?v=20261235c";
-import { NPC } from "./dunia-npc.js?v=20261233d";
-import * as Suara from "./dunia-suara.js?v=20261233d";
+import { NPC } from "./dunia-npc.js?v=20261239a";
+import * as Suara from "./dunia-suara.js?v=20261239a";
 
 const K = "shirose-dunia-immerse", acak = (a) => a[Math.floor(Math.random() * a.length)], polos = (jp) => jp.replace(/\[[^\]]*\]/g, "");
 export const immerse = () => { try { return localStorage.getItem(K) === "1"; } catch (e) { return false; } };
