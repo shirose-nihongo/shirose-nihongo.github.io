@@ -48,7 +48,11 @@ const ST = {
   ttsCancel: false,
   simpan: {},      // kata dari ujian yang dimasukkan ke hafalan: fcId → true
   saring: "all",   // saringan review setelah ujian
-  bpSearch: ""
+  bpSearch: "",
+  bagian: "all",
+  view: "setup",   // setup → run → result (alur ujian ala JLPT)
+  hasil: {},       // riwayat nilai per paket: examId → [hasil]
+  bpUrut: []       // indeks bunpou yang sedang tampil, untuk geser-geser di modal
 };
 
 let _audioStopTimer = null;
@@ -63,6 +67,7 @@ function loadLocal() {
     if (p.bookmarks) ST.bookmarks = p.bookmarks;
     if (p.mastered) ST.mastered = p.mastered;
     if (p.simpan) ST.simpan = p.simpan;
+    if (p.hasil) ST.hasil = p.hasil;
   } catch (e) {}
 }
 
@@ -73,7 +78,8 @@ function saveLocal() {
       revealed: ST.revealed,
       bookmarks: ST.bookmarks,
       mastered: ST.mastered,
-      simpan: ST.simpan
+      simpan: ST.simpan,
+      hasil: ST.hasil
     }));
   } catch (e) {}
 }
@@ -372,6 +378,125 @@ function renderUjianPicker() {
   `;
 }
 
+/* ===== Alur ujian ala JLPT: persiapan → ujian berwaktu → nilai → pembahasan ===== */
+const SESI_KEY = () => `${LS_KEY()}:sesi`;
+let _jam = null;
+const bacaSesi = () => { try { return JSON.parse(localStorage.getItem(SESI_KEY()) || "null"); } catch (e) { return null; } };
+const tulisSesi = (v) => { try { v ? localStorage.setItem(SESI_KEY(), JSON.stringify(v)) : localStorage.removeItem(SESI_KEY()); } catch (e) {} };
+const sedangUjian = () => ST.tab === "ujian" && ST.examId && ST.view === "run" && ST.mode === "exam" && !ST.examSubmitted;
+const PILIHAN_MENIT = [10, 20, 30, 45];
+
+function renderSetup() {
+  const meta = DATA.manifest.find(m => m.exam_id === ST.examId);
+  const list = getQuestionsForExam(ST.examId);
+  const def = meta.recommended_minutes || 20;
+  const menit = [...new Set([...PILIHAN_MENIT, def])].sort((a, b) => a - b);
+  const h0 = (ST.hasil[meta.exam_id] || [])[0];
+  const isi = [...new Set(list.map(q => q.section_name))].map(n => `<li>${esc(n)} — ${list.filter(q => q.section_name === n).length} soal</li>`).join("");
+  return `
+    <div class="jx">
+      <button type="button" class="btn sm ghost" onclick="window.__bjtCloseExam()">← Daftar paket</button>
+      <h2>${esc(meta.title)}</h2>
+      ${h0 ? `<div class="jx-box" style="margin-bottom:12px;border-color:var(--gold,#f5b942);"><h4>📌 Hasil ujian sebelumnya</h4>
+        <div style="font-size:34px;font-weight:800;">${h0.skor}<small style="font-size:16px;">%</small> <span style="font-size:14px;color:var(--gray);">${h0.benar}/${h0.total} benar</span></div>
+        <div class="jx-row wrap"><button type="button" class="btn gold" onclick="window.__bjtReview()">📖 Review hasil sebelumnya</button></div></div>` : ""}
+      <div class="jx-setup">
+        <div class="jx-box">
+          <h4>Isi paket</h4>
+          <ul class="jx-list">${isi}</ul>
+          <div class="jx-muted">Total <b>${list.length}</b> soal · tiap soal pilih 1 dari 4</div>
+        </div>
+        <div class="jx-box">
+          <h4>⏱ Pengaturan waktu</h4>
+          <p class="jx-muted">Rekomendasi: <b>${def} menit</b>. Kamu boleh memilih sendiri.</p>
+          <div class="jx-times" id="jx-times">
+            ${menit.map(m => `<button type="button" class="jx-time ${m === def ? "on" : ""}" data-m="${m}" onclick="window.__bjtWaktu(${m})">${m} menit${m === def ? " ★" : ""}</button>`).join("")}
+          </div>
+          <ul class="jx-list small">
+            <li>Timer tetap berjalan walau halaman di-refresh atau ditutup.</li>
+            <li>Jawaban tersimpan otomatis di perangkat ini.</li>
+            <li>Jika waktu habis, ujian dikumpulkan otomatis.</li>
+            <li>Kunci, terjemahan, dan script baru tampil setelah dikumpulkan.</li>
+          </ul>
+          <button type="button" class="btn gold jx-start" onclick="window.__bjtMulai()">▶ ${h0 ? "Mulai ujian ulang" : "Mulai Ujian"}</button>
+          <button type="button" class="btn ghost" style="margin-top:8px;width:100%;" onclick="window.__bjtLatihan()">Latihan santai (kunci per soal, tanpa timer)</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderHasil() {
+  const meta = DATA.manifest.find(m => m.exam_id === ST.examId);
+  const list = getQuestionsForExam(ST.examId);
+  const h = (ST.hasil[meta.exam_id] || [])[0];
+  if (!h) { ST.view = "setup"; return renderSetup(); }
+  const warna = (p) => p >= 80 ? "var(--green)" : p >= 60 ? "var(--gold)" : "var(--red)";
+  const kat = [...new Set(list.map(q => q.section_name))].map(n => {
+    const qs = list.filter(q => q.section_name === n), ok = qs.filter(q => ST.answers[q.id] === q.answer).length;
+    const pct = Math.round(ok / qs.length * 100);
+    return `<div class="row"><span class="k">${esc(n)}</span><div class="jx-bar big"><i style="width:${pct}%; background:${warna(pct)}"></i></div><span class="v">${ok}/${qs.length} · ${pct}%</span></div>`;
+  }).join("");
+  return `
+    <div class="jx jx-result">
+      <div class="jx-res-head">
+        <div class="skor" style="--c:${warna(h.skor)}"><b>${h.skor}</b><span>%</span><div class="jx-muted">${estLevel(h.skor)} · estimasi</div></div>
+        <div class="meta">
+          <div><span>Paket</span><b>${esc(meta.title)}</b></div>
+          <div><span>Status</span><b>${h.habis ? "⏰ Waktu habis (otomatis)" : "✔ Selesai"}</b></div>
+          <div><span>Benar / Salah / Kosong</span><b><i class="g">${h.benar}</i> / <i class="r">${h.salah}</i> / <i>${h.kosong}</i> dari ${h.total}</b></div>
+          <div><span>Waktu dipilih</span><b>${h.menit} menit</b></div>
+          <div><span>Waktu terpakai</span><b>${fmtSec(h.pakai)}</b></div>
+          <div><span>Rata-rata per soal</span><b>${Math.round(h.pakai / h.total)} detik</b></div>
+        </div>
+      </div>
+      <h3>Analisis per bagian</h3>
+      <div class="jx-kat">${kat}</div>
+      <div class="jx-muted">Persentase di atas bukan skor resmi BJT (0–800).</div>
+      <h3>Selanjutnya?</h3>
+      <div class="jx-row wrap">
+        <button type="button" class="btn gold" onclick="window.__bjtReview()">📖 Lihat Pembahasan</button>
+        <button type="button" class="btn ghost" onclick="window.__bjtOpenExam('${meta.exam_id}')">🔄 Ulangi ujian</button>
+        <button type="button" class="btn ghost" onclick="window.__bjtCloseExam()">← Daftar paket</button>
+      </div>
+    </div>`;
+}
+
+function kumpulkan(habis) {
+  const sesi = bacaSesi();
+  if (!sesi) return;
+  clearInterval(_jam); _jam = null;
+  const list = getQuestionsForExam(sesi.examId);
+  const benar = list.filter(q => ST.answers[q.id] === q.answer).length;
+  const kosong = list.filter(q => ST.answers[q.id] === undefined).length;
+  const h = { benar, kosong, salah: list.length - benar - kosong, total: list.length, skor: Math.round(benar / list.length * 100),
+    menit: sesi.menit, pakai: Math.round((Math.min(Date.now(), sesi.endAt) - sesi.startAt) / 1000), habis: Boolean(habis), selesai: Date.now() };
+  ST.hasil[sesi.examId] = [h, ...(ST.hasil[sesi.examId] || [])].slice(0, 10);
+  tulisSesi(null);
+  Object.assign(ST, { tab: "ujian", examId: sesi.examId, mode: "exam", examSubmitted: true, view: "result" });
+  saveLocal(); redraw(); window.scrollTo(0, 0);
+}
+
+function detak() {
+  clearInterval(_jam);
+  const tick = () => {
+    const sesi = bacaSesi();
+    if (!sesi || !document.getElementById("bjt-root")) { clearInterval(_jam); _jam = null; return; }
+    const sisa = Math.ceil((sesi.endAt - Date.now()) / 1000);
+    if (sisa <= 0) return kumpulkan(true);
+    const el = document.getElementById("bjt-sisa");
+    if (el) { el.textContent = fmtSec(sisa); el.style.color = sisa <= 60 ? "var(--red)" : sisa <= 300 ? "var(--gold)" : ""; }
+  };
+  _jam = setInterval(tick, 1000);
+  tick();
+}
+
+// Muat ulang halaman di tengah ujian: lanjutkan (atau kumpulkan kalau waktunya sudah habis).
+function pulihkanSesi() {
+  const sesi = bacaSesi();
+  if (!sesi || !getQuestionsForExam(sesi.examId).length) return tulisSesi(null);
+  Object.assign(ST, { tab: "ujian", examId: sesi.examId, mode: "exam", examSubmitted: false, view: "run", qIndex: 0, saring: "all" });
+}
+
 function renderUjianRunner() {
   const meta = DATA.manifest.find(m => m.exam_id === ST.examId);
   const list = getQuestionsForExam(ST.examId);
@@ -382,7 +507,8 @@ function renderUjianRunner() {
   const isListening = meta.skill !== "reading";
   const selected = ST.answers[q.id];
   const revealed = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[q.id]);
-  const subMode = revealed && ST.subtitleMode === "hidden" ? "bilingual" : ST.subtitleMode;
+  const tertutup = ST.mode === "exam" && !ST.examSubmitted;
+  const subMode = tertutup ? "hidden" : revealed && ST.subtitleMode === "hidden" ? "bilingual" : ST.subtitleMode;
 
   const doneCount = list.filter(x => ST.answers[x.id] !== undefined).length;
   const okCount = list.filter(x => ST.answers[x.id] === x.answer).length;
@@ -412,7 +538,7 @@ function renderUjianRunner() {
     const segs = q.subtitles || [];
     const audioSrc = r2AudioUrl(q.audio_rel_path);
     const subLinesHtml = subMode === "hidden"
-      ? `<div style="text-align:center;padding:12px;font-size:13px;color:var(--gray);">Subtitle disembunyikan (Mode Tes). Klik <b>日本語</b> / <b>JP+ID</b> atau selesaikan soal untuk otomatis membuka <b>Bedah Script Whisper Interaktif</b>.</div>`
+      ? `<div style="text-align:center;padding:12px;font-size:13px;color:var(--gray);">${tertutup ? "Mode Ujian: script dibuka setelah ujian dikumpulkan." : "Subtitle disembunyikan. Klik <b>日本語</b> / <b>JP+ID</b> atau cek jawaban untuk membuka script."}</div>`
       : segs.map((s, i) => `
           <div class="bjt-sub-line" onclick="window.__bjtSubClick(${i}, ${s.start || 0}, ${s.end || 0})">
             <span style="font-size:11px;font-family:monospace;color:var(--gray);">${fmtSec(s.start)}</span>
@@ -428,17 +554,17 @@ function renderUjianRunner() {
       <div class="bjt-audio-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <span class="bjt-tag g">🎧 ${esc(q.track_id)} (R2 CDN)</span>
-          <div class="bjt-row">
+          ${tertutup ? "" : `<div class="bjt-row">
             <button type="button" class="btn sm ${subMode === "hidden" ? "" : "ghost"}" onclick="window.__bjtSubMode('hidden')">Sembunyikan</button>
             <button type="button" class="btn sm ${subMode === "jp" ? "" : "ghost"}" onclick="window.__bjtSubMode('jp')">日本語</button>
             <button type="button" class="btn sm ${subMode === "bilingual" ? "" : "ghost"}" onclick="window.__bjtSubMode('bilingual')">JP + ID</button>
-          </div>
+          </div>`}
         </div>
         <audio id="bjt-audio" controls preload="metadata" src="${audioSrc}"></audio>
         <div class="bjt-row">
           <button type="button" class="btn sm ghost" onclick="window.__bjtRewind()">⏪ -5s</button>
           ${[0.8, 1.0, 1.2].map(r => `<button type="button" class="btn sm ghost" onclick="window.__bjtAudioRate(${r})">${r}x</button>`).join("")}
-          <button type="button" class="btn sm" id="bjt-tts-btn" onclick="window.__bjtPlayTtsAll()">▶ Putar TTS Jepang (Sinkron Subtitle)</button>
+          ${tertutup ? "" : `<button type="button" class="btn sm" id="bjt-tts-btn" onclick="window.__bjtPlayTtsAll()">▶ Putar TTS Jepang (Sinkron Subtitle)</button>`}
         </div>
         <div class="bjt-sub-box">${subLinesHtml}</div>
       </div>
@@ -583,20 +709,15 @@ function renderUjianRunner() {
 
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <button type="button" class="btn sm ghost" onclick="window.__bjtCloseExam()">← Pilih Paket Lain</button>
+      <button type="button" class="btn sm ghost" onclick="window.__bjtCloseExam()">← ${ST.mode === "exam" && !ST.examSubmitted ? "Batalkan ujian" : "Daftar paket"}</button>
       <div style="font-weight:700;font-size:14px;">${esc(meta.title)}</div>
-      <div class="bjt-row">
-        <button type="button" class="btn sm ${ST.mode === "study" ? "" : "ghost"}" onclick="window.__bjtMode('study')">Mode Latihan</button>
-        <button type="button" class="btn sm ${ST.mode === "exam" ? "" : "ghost"}" onclick="window.__bjtMode('exam')">Mode Ujian</button>
-      </div>
     </div>
 
     ${ST.mode === "exam" ? `
-      <div class="bjt-box" style="margin-top:0;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div><b>${ST.examSubmitted ? `Hasil Ujian: ${okCount}/${list.length} Benar (${pctScore}% · Estimasi ${estLevel(pctScore)})` : `Mode Ujian: ${doneCount}/${list.length} soal dijawab`}</b></div>
-        <div class="bjt-row">
-          ${!ST.examSubmitted ? `<button type="button" class="btn sm" onclick="window.__bjtSubmitExam()">Selesai &amp; Buka Kunci + Pembahasan + Script</button>` : `<button type="button" class="btn sm ghost" onclick="window.__bjtResetExam()">Ulangi Paket Ini</button>`}
-        </div>
+      <div class="bjt-box" style="margin-top:0;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;${ST.examSubmitted ? "" : "position:sticky;top:0;z-index:5;background:#141838;"}">
+        ${ST.examSubmitted
+          ? `<b>Pembahasan · ${okCount}/${list.length} benar</b><button type="button" class="btn sm ghost" onclick="window.__bjtKeHasil()">← Lihat nilai</button>`
+          : `<div>Sisa <b id="bjt-sisa" style="font-size:24px;">--:--</b></div><div id="bjt-terjawab">Dijawab <b>${doneCount}</b>/${list.length}</div><button type="button" class="btn sm gold" onclick="window.__bjtSubmitExam()">📤 Kumpulkan Ujian</button>`}
       </div>
     ` : ""}
 
@@ -710,10 +831,13 @@ function renderFlashcardTab() {
 
 function renderBunpouTab() {
   const s = ST.bpSearch.trim().toLowerCase();
-  const list = DATA.bunpou.filter(b => !s || JSON.stringify(b).toLowerCase().includes(s));
+  const list = DATA.bunpou.filter(b => (ST.bagian === "all" || b.bagian === ST.bagian) && (!s || JSON.stringify(b).toLowerCase().includes(s)));
+  const bagian = [...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))];
+  ST.bpUrut = list.map(b => DATA.bunpou.indexOf(b));
   return `
+    <div class="haf-chip-row" style="margin-bottom:10px;">${["all", ...bagian].map((v, i) => `<button type="button" class="haf-chip ${ST.bagian === v ? "on" : ""}" onclick="window.__bjtBagian(${i})">${v === "all" ? "Semua" : esc(v)}</button>`).join("")}</div>
     <div class="bjt-row" style="margin-bottom:12px;">
-      <button type="button" class="btn gold" onclick="window.__bjtPilih('materi','bunpou');window.__bjtTab('flashcard')">▶ Hafalkan ${DATA.bunpou.length} bunpou</button>
+      <button type="button" class="btn gold" ${list.length ? "" : "disabled"} onclick="window.__bjtBpFlash(0)">▶ Flashcard ${list.length} bunpou</button>
     </div>
     ${renderBunpouList(list)}`;
 }
@@ -724,11 +848,13 @@ function bukaBunpou(i) {
   let holder = document.getElementById("bjt-modal-holder");
   if (!holder) { holder = document.createElement("div"); holder.id = "bjt-modal-holder"; document.body.appendChild(holder); }
   const ada = ST.simpan[`bjtbp:${b.pola}`];
+  const urut = ST.bpUrut.includes(i) ? ST.bpUrut : DATA.bunpou.map((_, n) => n);
+  const pos = urut.indexOf(i);
   holder.innerHTML = `
     <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
-      <div class="bjt-modal">
+      <div class="bjt-modal" tabindex="-1" style="touch-action:pan-y;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="bjt-tag b">${esc(b.bagian || "BUNPOU")}</span>
+          <span class="bjt-tag b">${esc(b.bagian || "BUNPOU")} · ${pos + 1}/${urut.length}</span>
           <button type="button" class="btn sm ghost" onclick="window.__bjtCloseModal()">✕</button>
         </div>
         <div style="font-size:26px;font-weight:800;color:var(--gold);">${esc(b.pola)}</div>
@@ -737,9 +863,27 @@ function bukaBunpou(i) {
         <div class="bjt-row">
           <button type="button" class="btn sm gold" onclick="window.__bjtSimpanBp(${i})">${ada ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>
           <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak(window.__bjtContoh(${i}))">🔊 TTS</button>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtBpFlash(${pos})">🃏 Flashcard dari sini</button>
+        </div>
+        <div class="bjt-row" style="justify-content:space-between;margin-top:12px;">
+          <button type="button" class="btn ghost" data-geser="-1" ${pos > 0 ? "" : "disabled"}>← Sebelumnya</button>
+          <span style="font-size:12px;color:var(--gray);">geser kartunya</span>
+          <button type="button" class="btn" data-geser="1" ${pos < urut.length - 1 ? "" : "disabled"}>Berikutnya →</button>
         </div>
       </div>
     </div>`;
+  const geser = (arah) => { const n = urut[pos + arah]; if (n !== undefined) bukaBunpou(n); };
+  holder.querySelectorAll("[data-geser]").forEach(t => { t.onclick = () => geser(Number(t.dataset.geser)); });
+  const kartu = holder.querySelector(".bjt-modal");
+  let x = null, y = 0;
+  kartu.onpointerdown = (e) => { if (!e.target.closest("button")) { x = e.clientX; y = e.clientY; } };
+  kartu.onpointerup = (e) => {
+    if (x === null) return;
+    const dx = e.clientX - x, dy = e.clientY - y; x = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) geser(dx < 0 ? 1 : -1);
+  };
+  kartu.onkeydown = (e) => { if (e.key === "ArrowLeft") geser(-1); if (e.key === "ArrowRight") geser(1); if (e.key === "Escape") window.__bjtCloseModal(); };
+  kartu.focus({ preventScroll: true });
 }
 
 function renderSilabusTab() {
@@ -826,13 +970,13 @@ function redraw() {
   const root = document.getElementById("bjt-root");
   if (!root) return;
   let body = "";
-  if (ST.tab === "ujian") body = ST.examId ? renderUjianRunner() : renderUjianPicker();
+  if (ST.tab === "ujian") body = !ST.examId ? renderUjianPicker() : ST.view === "setup" ? renderSetup() : ST.view === "result" ? renderHasil() : renderUjianRunner();
   else if (ST.tab === "flashcard") body = renderFlashcardTab();
   else if (ST.tab === "silabus") body = renderSilabusTab();
   else if (ST.tab === "bunpou") body = renderBunpouTab();
   else body = renderRangkumanTab();
 
-  root.innerHTML = `${renderTopHeader()}${body}`;
+  root.innerHTML = `${sedangUjian() ? "" : renderTopHeader()}${body}`;   // tab disembunyikan selama ujian
 
   // Hook audio timeupdate for live synced subtitles
   const audioEl = document.getElementById("bjt-audio");
@@ -888,15 +1032,31 @@ function openModal(word, fcId) {
 
 // Global handlers for inline onclick
 window.__bjtTab = (t) => { ST.tab = t; if (t === "flashcard") { ST.fcDeckIds = null; ST.fcSource = null; } redraw(); };
-window.__bjtOpenExam = (eid, idx = 0) => { ST.tab = "ujian"; ST.examId = eid; ST.qIndex = idx; ST.examSubmitted = false; ST.saring = "all"; ST.subtitleMode = "hidden"; redraw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
-window.__bjtCloseExam = () => { ST.examId = null; redraw(); };
-window.__bjtMode = (m) => { ST.saring = "all"; ST.mode = m; ST.examSubmitted = false; ST.subtitleMode = "hidden"; redraw(); };
+window.__bjtOpenExam = (eid) => { Object.assign(ST, { tab: "ujian", examId: eid, qIndex: 0, view: "setup", saring: "all", subtitleMode: "hidden" }); redraw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+window.__bjtCloseExam = () => {
+  const keluar = () => { if (sedangUjian()) { tulisSesi(null); clearInterval(_jam); } ST.examId = null; redraw(); };
+  if (!sedangUjian()) return keluar();
+  window.confirmExit({ title: "Batalkan ujian?", note: "Jawaban ujian ini tidak dinilai.", exitLabel: "Ya, batalkan", stayLabel: "Lanjut ujian" }, keluar);
+};
+window.__bjtWaktu = (m) => document.querySelectorAll("#jx-times .jx-time").forEach(b => b.classList.toggle("on", Number(b.dataset.m) === m));
+window.__bjtMulai = () => {
+  const list = getQuestionsForExam(ST.examId);
+  const menit = Number(document.querySelector("#jx-times .jx-time.on")?.dataset.m) || 20;
+  list.forEach(q => { delete ST.answers[q.id]; delete ST.bookmarks[q.id]; });
+  const now = Date.now();
+  tulisSesi({ examId: ST.examId, menit, startAt: now, endAt: now + menit * 60000 });
+  Object.assign(ST, { mode: "exam", view: "run", examSubmitted: false, qIndex: 0, saring: "all", subtitleMode: "hidden" });
+  saveLocal(); redraw(); detak(); window.scrollTo(0, 0);
+};
+window.__bjtLatihan = () => { Object.assign(ST, { mode: "study", view: "run", examSubmitted: false, qIndex: 0, saring: "all", subtitleMode: "hidden" }); redraw(); };
+window.__bjtReview = () => { Object.assign(ST, { mode: "exam", view: "run", examSubmitted: true, qIndex: 0, saring: "all", subtitleMode: "bilingual" }); redraw(); window.scrollTo(0, 0); };
+window.__bjtKeHasil = () => { ST.view = "result"; redraw(); window.scrollTo(0, 0); };
 window.__bjtJumpIdx = (i) => { ST.qIndex = Math.max(0, i); if (ST.mode === "exam" && !ST.examSubmitted) ST.subtitleMode = "hidden"; redraw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 window.__bjtJumpQId = (qid) => {
   window.__bjtCloseModal();
   const hit = findExamOfQuestion(qid);
   if (!hit) return;
-  ST.tab = "ujian"; ST.examId = hit.examId; ST.qIndex = hit.qIndex; ST.mode = "study";
+  ST.tab = "ujian"; ST.examId = hit.examId; ST.qIndex = hit.qIndex; ST.mode = "study"; ST.view = "run";
   redraw();
   window.scrollTo({ top: 0, behavior: "smooth" });
 };
@@ -906,7 +1066,11 @@ window.__bjtPick = (n) => {
   if (!q) return;
   ST.answers[q.id] = n;
   saveLocal();
-  redraw();
+  if (!sedangUjian()) return redraw();
+  document.querySelectorAll(".bjt-opt").forEach((b, i) => b.classList.toggle("sel", i + 1 === n));
+  document.querySelectorAll(".bjt-qgrid .bjt-qnum")[ST.qIndex]?.classList.add("ans");
+  const list = getQuestionsForExam(ST.examId), el = document.querySelector("#bjt-terjawab b");
+  if (el) el.textContent = list.filter(x => ST.answers[x.id] !== undefined).length;
 };
 window.__bjtCheck = () => {
   const q = getQuestionsForExam(ST.examId)[ST.qIndex];
@@ -929,10 +1093,9 @@ window.__bjtHide = () => {
   saveLocal();
   redraw();
 };
-window.__bjtSubmitExam = () => { ST.examSubmitted = true; ST.subtitleMode = "bilingual"; redraw(); };
-window.__bjtResetExam = () => {
-  getQuestionsForExam(ST.examId).forEach(q => delete ST.answers[q.id]);
-  ST.examSubmitted = false; ST.saring = "all"; ST.subtitleMode = "hidden"; saveLocal(); redraw();
+window.__bjtSubmitExam = () => {
+  const belum = getQuestionsForExam(ST.examId).filter(q => ST.answers[q.id] === undefined).length;
+  window.confirmExit({ title: "Kumpulkan ujian?", note: belum ? `Masih ada ${belum} soal belum dijawab.` : "Semua soal sudah dijawab.", exitLabel: "Kumpulkan", stayLabel: "Periksa lagi" }, () => kumpulkan(false));
 };
 window.__bjtSubMode = (m) => { ST.subtitleMode = m; redraw(); };
 window.__bjtRewind = () => { const a = document.getElementById("bjt-audio"); if (a) a.currentTime = Math.max(0, a.currentTime - 5); };
@@ -1011,6 +1174,8 @@ window.__bjtBpSearch = (v) => { ST.bpSearch = v; redraw(); };
 window.__bjtHafal = (mode) => hafalkan(pilihanKartu().pool, mode);
 window.__bjtPilih = (f, v) => { ST[f] = v; if (f === "materi" || f === "kelas") ST.nomor = -1; redraw(); };
 window.__bjtBp = (i) => bukaBunpou(i);
+window.__bjtBpFlash = (dari) => { window.__bjtCloseModal(); hafalkan(ST.bpUrut.slice(dari).map(n => kartuBunpou(DATA.bunpou[n], n)), "flashcard"); };
+window.__bjtBagian = (i) => { ST.bagian = ["all", ...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))][i]; redraw(); };
 window.__bjtContoh = (i) => DATA.bunpou[i]?.contoh || DATA.bunpou[i]?.pola || "";
 window.__bjtSimpanBp = (i) => { const k = `bjtbp:${DATA.bunpou[i].pola}`; if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true; saveLocal(); redraw(); bukaBunpou(i); };
 window.__bjtSimpan = (fcId) => { if (ST.simpan[fcId]) delete ST.simpan[fcId]; else ST.simpan[fcId] = true; saveLocal(); redraw(); openModal("", fcId); };
@@ -1038,8 +1203,9 @@ async function renderBjtPage(initialTab = "ujian") {
   } catch (e) {
     return `<div class="panel bjt-wrap">${CSS}<h3>Gagal memuat data BJT</h3><p>${esc(e.message || e)}</p></div>`;
   }
-  setTimeout(redraw, 0);
-  return `<div class="panel bjt-wrap">${CSS}<div id="bjt-root">Memuat BJT Business Japanese Center…</div></div>`;
+  pulihkanSesi();
+  setTimeout(() => { redraw(); if (bacaSesi()) detak(); }, 0);
+  return `<div class="panel bjt-wrap"><link rel="stylesheet" href="./css/jlpt-center.css">${CSS}<div id="bjt-root">Memuat BJT Business Japanese Center…</div></div>`;
 }
 
 export const BJT_ROUTES = {
