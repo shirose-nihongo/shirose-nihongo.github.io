@@ -19,8 +19,8 @@ window.LANDING_CONFIG = {
     { id: "tahun", label: "📆 Paket 1 Tahun", teks: "Halo admin Shirose Nihongo, saya mau membeli Paket 1 TAHUN. Mohon info harga dan cara pembayarannya." }
   ],
 
-  /* Bayar otomatis Duitku: alamat worker cloudflare/duitku-worker.js, contoh "https://shirose-bayar.xxx.workers.dev".
-     Kosong = tombol harga tetap lewat WhatsApp admin. Setelah harga di bawah diubah, jalankan node tools/bayar-produk.mjs
+  /* Bayar otomatis Midtrans: alamat worker cloudflare/midtrans-worker.js, contoh "https://shirose-bayar.xxx.workers.dev".
+     Kosong = tombol harga tetap lewat WhatsApp admin. Setelah harga di bawah diubah, jalankan node tools/midtrans-produk.mjs
      lalu tempel ulang worker-nya, karena worker menagih harga dari daftarnya sendiri. */
   bayar: { url: "" },
 

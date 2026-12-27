@@ -1,5 +1,5 @@
-// node tools/bayar-produk.mjs         -> tulis PRODUK ke cloudflare/duitku-worker.js
-// node tools/bayar-produk.mjs --cek   -> gagal kalau PRODUK di worker sudah beda dengan js/landing-config.js
+// node tools/midtrans-produk.mjs         -> tulis PRODUK ke cloudflare/midtrans-worker.js
+// node tools/midtrans-produk.mjs --cek   -> gagal kalau PRODUK di worker sudah beda dengan js/landing-config.js
 // Jalankan ulang (lalu tempel ulang worker ke Cloudflare) setiap kali harga atau paket di landing-config.js berubah:
 // worker menagih harga dari PRODUK, bukan dari halaman.
 import assert from "node:assert/strict";
@@ -48,13 +48,13 @@ for (const jenis of ["jlpt", "jft", "ssw"]) {
   }
 }
 
-const FILE = new URL("../cloudflare/duitku-worker.js", import.meta.url);
+const FILE = new URL("../cloudflare/midtrans-worker.js", import.meta.url);
 const src = readFileSync(FILE, "utf8"), BLOK = /\/\*PRODUK\*\/[\s\S]*?\/\*\/PRODUK\*\//;
 assert.match(src, BLOK, "penanda /*PRODUK*/ tidak ada di worker");
 const baru = src.replace(BLOK, "/*PRODUK*/" + JSON.stringify(PRODUK) + "/*/PRODUK*/");
 if (process.argv.includes("--cek")) {
-  assert.equal(src, baru, "PRODUK di cloudflare/duitku-worker.js beda dengan js/landing-config.js: jalankan node tools/bayar-produk.mjs");
-  console.log("OK bayar-produk (" + Object.keys(PRODUK).length + " paket)");
+  assert.equal(src, baru, "PRODUK di cloudflare/midtrans-worker.js beda dengan js/landing-config.js: jalankan node tools/midtrans-produk.mjs");
+  console.log("OK midtrans-produk (" + Object.keys(PRODUK).length + " paket)");
 } else {
   writeFileSync(FILE, baru);
   console.log("PRODUK ditulis: " + Object.keys(PRODUK).length + " paket");
