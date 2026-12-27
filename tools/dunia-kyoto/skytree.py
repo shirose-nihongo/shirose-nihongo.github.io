@@ -1,5 +1,5 @@
 """Tokyo Skytree & Oshiage (東京スカイツリー・押上): menara rangka putih kebiruan (terpotong tepi atas, dek pandang terlihat),
-kompleks belanja di kakinya (nama rekaan), kanal Kitajukken (北十間川) dengan dua jembatan, tepian sakura, jalan Asakusa-dori dan pintu masuk stasiun Oshiage.
+kompleks belanja di kakinya (nama rekaan), kanal Kitajikken (北十間川) dengan dua jembatan, tepian sakura, jalan Asakusa-dori dan pintu masuk stasiun Oshiage.
 
 Denah dipadatkan: utara di atas (menara dan kompleks), kanal mendatar di tengah, jalan dan stasiun di depan. Kiri = barat (arah Asakusa), kanan = timur.
 Semua bangunan rancangan sendiri, nama usaha rekaan, tanpa logo asli."""
@@ -110,7 +110,7 @@ def skytree():
     t = Tanah("rumput")
     t.poli("beton", [(-5, -5), (105, -5), (105, 53), (-5, 53)])
     t.poli("ubin", [(-5, 53), (105, 53), (105, 60.5), (-5, 60.5)])   # tepian utara
-    t.poli("air", [(-5, 61.5), (105, 61.5), (105, 69.5), (-5, 69.5)])   # kanal Kitajukken
+    t.poli("air", [(-5, 61.5), (105, 61.5), (105, 69.5), (-5, 69.5)])   # kanal Kitajikken
     t.poli("ubin", [(-5, 70.4), (105, 70.4), (105, 75.5), (-5, 75.5)])   # tepian selatan
     t.poli("aspal", [(-5, 76.5), (105, 76.5), (105, 85.5), (-5, 85.5)])   # Asakusa-dori
     t.poli("trotoar", [(-5, 75.5), (105, 75.5), (105, 76.5), (-5, 76.5)]), t.poli("trotoar", [(-5, 85.5), (105, 85.5), (105, 105), (-5, 105)])
