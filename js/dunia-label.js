@@ -64,7 +64,8 @@ export const labelId = (l) => String(l ?? "").replace(/^[^\p{L}\p{N}]+/u, "").re
 export const furi = (jp) => esc(jp).replace(/([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu, "<ruby>$1<rt>$2</rt></ruby>");
 /** HTML papan nama: tulisan Jepang + furigana, dengan arti Indonesia kecil di bawahnya */
 export function papanNama(label) {
-  const id = labelId(label), jp = id.startsWith("Masuk lobi ") ? "受付[うけつけ]" : JP[id];
+  const id = labelId(label), ekor = String(label ?? "").match(/\s([\u3040-\u30ff\u4e00-\u9fff々]+)$/u)?.[1];   // tanpa entri JP: pakai tulisan Jepang di label (tanpa furigana)
+  const jp = id.startsWith("Masuk lobi ") ? "受付[うけつけ]" : JP[id] || ekor;
   if (!jp) return `<b>${esc(id)}</b>`;
   return `<b lang="ja">${furi(jp)}</b><i>${esc(id)}</i>`;
 }

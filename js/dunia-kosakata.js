@@ -132,7 +132,7 @@ const KOSA = {
   // halaman & kamar
   "Rumah kamu": ["Heya artinya kamar atau ruangan. Ukuran kamar di Jepang sering dihitung dengan jumlah tatami, satuannya 畳 (jō).", "鍵[かぎ]|kunci; 窓[まど]|jendela; 広[ひろ]い|luas", "私[わたし]の部屋[へや]は狭[せま]いです。|Kamar saya sempit."],
   "Papan info": ["Keijiban adalah papan pengumuman. Di apartemen biasanya berisi jadwal buang sampah dan pemberitahuan untuk warga.", "紙[かみ]|kertas; 見[み]る|melihat; ごみ|sampah", "掲示板[けいじばん]を見[み]てください。|Silakan lihat papan pengumuman."],
-  "Jalan ke kota": ["Papan petunjuk jalan ke kota: rumah sakit, kantor kelurahan, kantor pos, bank, supermarket, toko HP, dan taman evakuasi.", "病院[びょういん]|rumah sakit; 区役所[くやくしょ]|kantor kelurahan; 銀行[ぎんこう]|bank", ""],
+  "Jalan ke Nezu": ["Jalan ke Nezu, kota di sebelah Sendagi: rumah sakit, kantor kelurahan, kantor pos, bank, supermarket, toko HP, dan taman evakuasi.", "病院[びょういん]|rumah sakit; 区役所[くやくしょ]|kantor kelurahan; 銀行[ぎんこう]|bank", ""],
   "Tempat ngerokok": ["Kitsuenjo adalah area khusus merokok. Di luar area ini, banyak kota di Jepang melarang merokok di jalan.", "だめ|tidak boleh; たばこ|rokok; 吸[す]う|mengisap", ""],
   "Mesin minuman": ["Jidōhanbaiki adalah mesin penjual otomatis, sering disingkat 自販機 (jihanki). Tombol biru untuk minuman dingin, merah untuk yang hangat.", "冷[つめ]たい|dingin; 温[あたた]かい|hangat; お金[かね]|uang", ""],
   "Meja belajar": ["Tsukue adalah meja untuk belajar atau bekerja. Meja makan disebut テーブル (tēburu).", "椅子[いす]|kursi; 鉛筆[えんぴつ]|pensil; 消[け]しゴム|penghapus", "机[つくえ]の上[うえ]に本[ほん]があります。|Ada buku di atas meja."],

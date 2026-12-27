@@ -138,7 +138,7 @@ export const SCENES = {
       { x: 30.8, y: 37.9, aksi: "masuk", ke: "kuil", label: "Kuil Hafalan" },
       { x: 66.9, y: 98.6, aksi: "masuk", ke: "senjata", label: "Juku · Ujian" },
       { x: 56.4, y: 78.1, aksi: "masuk", ke: "kafe", label: "Kafe Cerita" },
-      { x: 22.0, y: 96.0, aksi: "dn", fn: "kota", tombol: "🚏 Jalan ke kota bawah", label: "Jalan ke kota 案内板" },   // jalan kosong di tepi bawah: urusan kota di dunia-kota.js
+      { x: 98.5, y: 58.0, aksi: "dn", fn: "kota", tombol: "🚏 Jalan ke Nezu", label: "Jalan ke Nezu 根津" },   // jalan di samping Bar Shirose ke arah Nezu: urusan kota di dunia-kota.js
       /* toko yang hanya tergambar di peta: berdiri di depan tokonya = kalimat yang dipakai di sana */
       { x: 16.3, y: 28.0, aksi: "info", label: "Toko sayur 八百屋", kata: [["このトマトはいくらですか。", "Kono tomato wa ikura desu ka.", "Tomat ini berapa?"], ["りんごを三つください。", "Ringo o mittsu kudasai.", "Minta apel tiga buah."], ["今日は何が安いですか。", "Kyō wa nani ga yasui desu ka.", "Hari ini apa yang murah?"]], catatan: "Sayur dan buah musiman (旬, shun) biasanya paling murah dan segar." },
       { x: 7.0, y: 38.4, aksi: "info", label: "Pemandian umum 銭湯", kata: [["大人一人お願いします。", "Otona hitori onegai shimasu.", "Dewasa satu orang."], ["タオルを借りられますか。", "Taoru o kariraremasu ka.", "Bisa pinjam handuk?"], ["入る前に体を洗ってください。", "Hairu mae ni karada o aratte kudasai.", "Cuci badan dulu sebelum masuk bak."]], catatan: "Mandi tanpa pakaian, pria dan wanita terpisah (男湯・女湯). Handuk kecil jangan dicelupkan ke bak. Sebagian tempat menolak tamu bertato." },
@@ -149,7 +149,7 @@ export const SCENES = {
       { x: 90.5, y: 75.6, aksi: "info", label: "Kedai sushi 寿司", kata: [["二人です。カウンターでもいいですか。", "Futari desu. Kauntā demo ii desu ka.", "Dua orang. Di konter juga boleh?"], ["わさび抜きでお願いします。", "Wasabi nuki de onegai shimasu.", "Tanpa wasabi, ya."], ["お会計をお願いします。", "Okaikei o onegai shimasu.", "Minta tagihannya."]], catatan: "Kecap asin dicolek ke ikannya, bukan nasinya. Saus manis tertentu bisa mengandung alkohol (みりん)." },
       { x: 89.6, y: 29.0, aksi: "info", label: "Apartemen 花見荘", kata: [["駅から近い部屋はありますか。", "Eki kara chikai heya wa arimasu ka.", "Ada kamar yang dekat stasiun?"], ["家賃はいくらですか。", "Yachin wa ikura desu ka.", "Sewanya berapa?"], ["外国人でも借りられますか。", "Gaikokujin demo kariraremasu ka.", "Orang asing juga bisa menyewa?"]], catatan: "Sewa apartemen biasanya perlu uang jaminan (敷金), uang terima kasih (礼金), dan penjamin atau perusahaan penjamin (保証会社). Tanyakan dulu ke perusahaan atau lembaga pendukungmu." },
       { x: 15.4, y: 90.5, aksi: "info", label: "Lapak festival 屋台", kata: [["焼きそばを一つください。", "Yakisoba o hitotsu kudasai.", "Minta yakisoba satu."], ["これは何が入っていますか。", "Kore wa nani ga haitte imasu ka.", "Ini isinya apa?"], ["お祭りは何時までですか。", "Omatsuri wa nanji made desu ka.", "Festivalnya sampai jam berapa?"]], catatan: "Yakisoba sering memakai daging babi; tanyakan dulu isinya." },
-      { x: 86.0, y: 12.0, aksi: "masuk", ke: "sudou", label: "Sudou Kouen" },
+      { x: 37.5, y: 4.0, aksi: "masuk", ke: "sudou", label: "Sudou Kouen" },   // jalan atas Sendagi
     ],
   },
   /* ===== KERAJAAN SHIROSE (dunia game, masuk dari TV kamar): istana 御所 di atas, jalan kanan → pasar → kanan atas → arena monster ===== */
