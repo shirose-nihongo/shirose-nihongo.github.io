@@ -88,15 +88,17 @@ const WAKTU = [["santai", "🐢 Santai"], ["normal", "⏱ Normal"], ["cepat", "�
 const waktuBar = () => `<div class="gc-lv gc-opt gc-wk"><small>Waktu per soal:</small>${WAKTU.map(([k, n]) => `<button class="${OPT.waktu === k ? "on" : ""}" onclick="GC.setWaktu('${k}')">${n}</button>`).join("")}</div>`;
 const bidangSaya = () => BIDANG.filter(([k]) => bidangBuka(k));
 const MATERI = [["jlpt", "JLPT"], ["jft", "JFT"], ["ssw", "SSW"]];
-const materiBar = () => `<div class="gc-lv gc-mat"><small>Pilih materi:</small>${MATERI.filter(([k]) => k !== "ssw" || bidangSaya().length).map(([k, n]) => `<button class="${k === mat ? "on" : ""}" onclick="GC.setMateri('${k}')">${n}</button>`).join("")}</div>`;
+const hanyaN5 = () => !!window.akunTerkunci?.();   // demo habis / belum berlangganan: hanya N5
+const materiBar = () => hanyaN5() ? "" : `<div class="gc-lv gc-mat"><small>Pilih materi:</small>${MATERI.filter(([k]) => k !== "ssw" || bidangSaya().length).map(([k, n]) => `<button class="${k === mat ? "on" : ""}" onclick="GC.setMateri('${k}')">${n}</button>`).join("")}</div>`;
 const bidangBar = () => `<div class="gc-lv gc-bid">${bidangSaya().map(([k, n]) => `<button class="${k === bid ? "on" : ""}" onclick="GC.setBidang('${k}')">${n}</button>`).join("")}</div>`;
 const tingkatBar = () => mat === "jlpt" ? lvBar() : mat === "ssw" ? bidangBar() : `<p class="gc-sub" style="text-align:center;margin:0 0 10px">Kosakata JFT-Basic (A1–A2)</p>`;
-const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lvl ? "on" : ""}" onclick="GC.lv('${l}')">${l.toUpperCase()}</button>`).join("")}</div>`;
+const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lvl ? "on" : ""}" onclick="GC.lv('${l}')">${hanyaN5() && l !== "n5" ? "🔒" : ""}${l.toUpperCase()}</button>`).join("")}</div>`;
 
 /* ============================== hub ============================== */
 export async function renderGameHub() {
   if (!SSWK) { try { SSWK = await import("./ssw-core.js?v=20261226b"); await SSWK.loadKelasAkses(); } catch (e) {} }
   if (mat === "ssw" && !bidangBuka(bid)) { const b0 = bidangSaya()[0]; if (b0) bid = b0[0]; else mat = "jlpt"; }   // pilihan lama yang belum/tidak lagi terbuka
+  if (hanyaN5()) { mat = "jlpt"; lvl = "n5"; }
   musik("ruanggame");
   const kartu = Object.entries(GAMES).map(([id, g]) => `
     <div class="gc-row">
@@ -120,11 +122,12 @@ const GC = window.GC = {
   setWaktu(w) { OPT.waktu = w; LS.set("shirose-game-waktu", w); this.hub(); },
   optIn(k) { if (k === "musik") { musik().then(M => { if (!M) return; M.setAktif(!M.aktif()); if (window.__musikSync) window.__musikSync(); document.querySelectorAll(".gc-om [data-k=musik]").forEach(b => b.classList.toggle("on", M.aktif())); }); return; } OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); document.querySelectorAll(`.gc-om [data-k=${k}]`).forEach(b => b.classList.toggle("on", OPT[k])); },
   opt(k) { if (k === "musik") { musik().then(M => { if (M) M.setAktif(!M.aktif()); this.hub(); }); return; } OPT[k] = !OPT[k]; LS.set("shirose-game-" + k, OPT[k]); this.hub(); },
-  lv(l) { lvl = l; LS.set("shirose-game-lv", l); this.hub(); },
+  lv(l) { if (hanyaN5() && l !== "n5") return window.openPricing?.(0); lvl = l; LS.set("shirose-game-lv", l); this.hub(); },
   async hub() { stop(); const el = root(); if (el) el.outerHTML = await renderGameHub(); },
   async mulai(id) {
     stop();
     const el = root(); if (!el) return;
+    if (id === "yt" && hanyaN5()) return window.openPricing?.(0);
     if (id === "yt") return GC.yt();
     el.innerHTML = `<div class="gc-msg">Memuat…</div>`;
     let v;

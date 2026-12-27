@@ -71,11 +71,12 @@ export async function renderDuel() {
   if (langsung) setTimeout(() => window.DU && window.DU.mulai(langsung), 400);
   const bosTerbuka = (i) => i === 0 || p[LAWAN[i - 1].id];
   const kartu = (l, i) => {
-    const kunci = l.bos && !bosTerbuka(i);
+    const bayar = window.akunTerkunci?.() && l.lv !== "n5";   // demo habis: hanya lawan N5
+    const kunci = bayar || (l.bos && !bosTerbuka(i));
     return `<button class="du-card ${kunci ? "kunci" : ""}" ${kunci ? "disabled" : `onclick="DU.mulai('${l.id}')"`}>
       <img src="./assets/dunia/${l.img}.webp" alt="" loading="lazy">
       <b>${esc(l.nama)}</b><span class="du-jp">${esc(l.jp)}</span>
-      <span class="du-st">${kunci ? "🔒 Kalahkan bos sebelumnya" : (p[l.id] ? "✅ Menang · " : "") + l.lv.toUpperCase()}</span></button>`;
+      <span class="du-st">${bayar ? "🔒 " + l.lv.toUpperCase() + " · Tambah Kelas" : kunci ? "🔒 Kalahkan bos sebelumnya" : (p[l.id] ? "✅ Menang · " : "") + l.lv.toUpperCase()}</span></button>`;
   };
   return `<div class="du-wrap" id="du-root">
     <div class="du-head"><div class="jp">決闘</div><h1>Arena Duel</h1>
@@ -90,6 +91,7 @@ const DU = window.DU = {
     stop();
     const el = root(); if (!el) return;
     const l = (id === "__npc" && window.__duelNpc) || LAWAN.find(x => x.id === id); if (!l) return;
+    if (window.akunTerkunci?.() && l.lv !== "n5") return window.openPricing?.(0);
     el.innerHTML = `<div class="du-msg">Memuat…</div>`;
     let v; try { v = await vocab(l.lv); } catch (e) { el.innerHTML = `<div class="du-msg">${esc(e.message)}</div><button class="btn" onclick="DU.menu()">Kembali</button>`; return; }
     Musik.tema(l.bos ? "bos" : "npc"); if (l.bos) Musik.sfx("bos");
