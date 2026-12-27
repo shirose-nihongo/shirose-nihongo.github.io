@@ -1,146 +1,150 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="salju">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://media.shirosenihongo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <title>Shirose Tokyo — jalan-jalan di Tokyo sambil belajar bahasa Jepang</title>
-<meta name="description" content="Shirose Tokyo: kota Tokyo di dalam Shirose Nihongo. Punya kamar sendiri, belanja di konbini, makan ramen, ngobrol dengan warga dalam bahasa Jepang. Coba gratis, login pakai Google atau akunmu."/>
-<meta name="theme-color" content="#161b36"/>
+<meta name="description" content="Shirose Tokyo: kota Tokyo di dalam Shirose Nihongo. Punya kamar sendiri, belanja di konbini, makan ramen, ngobrol dengan warga dalam bahasa Jepang. Bikin akun gratis, bisa pakai Google."/>
+<meta name="theme-color" content="#18283a"/>
 <meta property="og:title" content="Shirose Tokyo"/>
-<meta property="og:description" content="Jalan-jalan di Tokyo sambil belajar bahasa Jepang. Coba gratis."/>
-<meta property="og:image" content="https://shirosenihongo.com/assets/dunia/sendagi/kerajaan-semi-kecil.webp"/>
+<meta property="og:description" content="Jalan-jalan di Tokyo sambil belajar bahasa Jepang. Bikin akun gratis."/>
+<meta property="og:image" content="https://shirosenihongo.com/assets/dunia/sendagi/kerajaan-dingin-kecil.webp"/>
 <link rel="manifest" href="./manifest.webmanifest"/>
 <link rel="icon" href="./icon-192.png"/>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./css/logo.css"/>
 <style>
-:root{--navy:#161b36;--navy-2:#1f2650;--navy-4:#0d1024;--pink:#ef6a9a;--gold:#ffd700;--white:#fff;--gray:#b9bfd9;--border:#2a3060;
-  --jp:'Shippori Mincho B1','Noto Serif JP',serif;--sans:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif}
+/* Tema salju (sama dengan html[data-theme="salju"] di css/themes.css); mawar logo jadi biru lewat --rose-* */
+:root{--navy:#243a52;--navy-2:#2f4b69;--navy-4:#18283a;--pink:#9bd7ff;--pink-light:#cdeaff;--pink-dark:#4aa3df;--white:#fff;--gray:#c3d3e6;--border:#3d5d7c;
+  --rose-hue:-133.5deg;--rose-sat:.70;--rose-br:1.06;
+  --font-jp:'Shippori Mincho B1','Noto Serif JP',serif;--font-sans:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--navy-4);color:var(--white);font-family:var(--sans);line-height:1.6}
-a{color:inherit}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(13,16,36,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-.brand{font-family:var(--jp);font-weight:800;text-decoration:none;font-size:18px}.brand span{color:var(--pink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 20px;font:700 15px var(--sans);cursor:pointer;text-decoration:none;background:var(--pink);color:#fff;min-height:44px}
-.btn.ghost{background:transparent;border:1.5px solid var(--border);color:var(--white)}
-.btn.kecil{padding:8px 14px;font-size:13px;min-height:36px}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;padding:32px 18px 40px;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,16,36,.15) 20%,rgba(13,16,36,.95))}
-.hero .isi{position:relative;z-index:1;max-width:640px}
-.jp{font-family:var(--jp);color:var(--gold);font-size:15px;letter-spacing:2px}
-h1{font-family:var(--jp);font-size:clamp(34px,9vw,58px);line-height:1.1;margin:6px 0 12px}
-.hero p{color:#e3e6f5;font-size:16px;max-width:520px}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(205,234,255,.2) 0%,transparent 55%),linear-gradient(to bottom,var(--navy-4),var(--navy));color:var(--white);font-family:var(--font-sans);line-height:1.6;min-height:100vh}
+a{color:var(--pink-light)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;background:rgba(24,40,58,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 20px;font:700 15px var(--font-sans);cursor:pointer;text-decoration:none;background:var(--pink);color:#0f1c2c;min-height:44px}
+.btn.ghost{background:rgba(24,40,58,.5);border:1.5px solid var(--pink);color:var(--white)}
+.btn.kecil{padding:8px 14px;font-size:13px;min-height:38px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero{position:relative;min-height:80vh;display:flex;align-items:flex-end;padding:32px 18px 44px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(24,40,58,.1) 25%,rgba(24,40,58,.95))}
+.hero .isi{position:relative;z-index:2;max-width:640px}
+.jp{font-family:var(--font-jp);color:var(--pink-light);font-size:15px;letter-spacing:2px}
+h1{font-family:var(--font-jp);font-size:clamp(36px,9vw,60px);line-height:1.1;margin:6px 0 12px}
+.hero p{color:#e3f3ff;font-size:16px;max-width:520px}
 .aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-section{max-width:1000px;margin:0 auto;padding:44px 18px}
-h2{font-family:var(--jp);font-size:26px;margin-bottom:6px}
-.sub{color:var(--gray);margin-bottom:18px}
-.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.galeri button{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:var(--navy-2);border:1px solid var(--border)}
-.galeri button:focus-visible{outline:3px solid var(--gold)}
-.galeri img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.galeri span{display:block;padding:8px 12px;font-size:14px}
+section{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:40px 18px}
+h2{font-family:var(--font-jp);font-size:26px;margin-bottom:6px}
+h3{font-size:17px;margin:26px 0 10px;color:var(--pink-light)}
+.sub{color:var(--gray);margin-bottom:8px}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.galeri button{all:unset;cursor:pointer;display:block;border-radius:12px;overflow:hidden;background:var(--navy-2);border:1px solid var(--border)}
+.galeri button:focus-visible{outline:3px solid #fff}
+.galeri img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--navy-4)}
+.galeri span{display:block;padding:6px 10px;font-size:13px}
 .langkah{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:l}
-.langkah div{background:var(--navy-2);border:1px solid var(--border);border-radius:14px;padding:16px}
-.langkah div::before{counter-increment:l;content:counter(l);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--pink);align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.langkah div{background:rgba(47,75,105,.7);border:1px solid var(--border);border-radius:14px;padding:16px}
+.langkah div::before{counter-increment:l;content:counter(l);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#0f1c2c;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
 .langkah b{display:block}.langkah p{color:var(--gray);font-size:14px}
-.akhir{text-align:center}
-.akhir .aksi{justify-content:center}
-footer{text-align:center;color:var(--gray);font-size:13px;padding:24px 16px 40px;border-top:1px solid var(--border)}
-#lb{position:fixed;inset:0;z-index:50;background:rgba(5,8,20,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.akhir{text-align:center}.akhir .aksi{justify-content:center}
+footer{position:relative;z-index:2;text-align:center;color:var(--gray);font-size:13px;padding:24px 16px 40px;border-top:1px solid var(--border)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,18,30,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 #lb.buka{display:flex}
-#lb img{max-width:100%;max-height:78vh;border-radius:12px}
+#lb img{max-width:100%;max-height:76vh;border-radius:12px}
 #lb p{margin-top:10px}
-#lb .nav{display:flex;gap:10px;margin-top:12px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#lb .nav{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+#salju{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#salju i{position:absolute;top:-6vh;background:#fff;border-radius:50%;width:.38em;height:.38em;opacity:.8;box-shadow:0 0 6px rgba(255,255,255,.7);animation:jatuh linear infinite}
+@keyframes jatuh{0%{transform:translate(0,0)}50%{transform:translate(30px,55vh)}100%{transform:translate(-15px,112vh)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#salju{display:none}}
 </style>
 </head>
 <body>
+<div id="salju" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="./landing.html">シロセ <span>Tokyo</span></a>
-  <button class="btn kecil" data-main>Masuk</button>
+  <a class="brand logo" href="./landing.html" aria-label="Shirose Nihongo"><span class="logo-rose logo-rose-img" aria-hidden="true"><img class="lr-leaf" src="./assets/logo-rose-leaf.png" alt="" width="34" height="37"/><img class="lr-pet" src="./assets/logo-rose-petal.png" alt="" width="34" height="37"/></span>
+    <span class="logo-text l2"><span class="l2-jp">シロセ</span><span class="l2-en"><i></i>TOKYO<i></i></span></span></a>
+  <button class="btn ghost kecil" data-masuk="masuk">Masuk</button>
 </header>
 
 <main>
 <div class="hero">
-  <img src="./assets/dunia/sendagi/kerajaan-semi-kecil.webp" alt="Peta kota Shirose Tokyo di musim semi" fetchpriority="high"/>
+  <img src="./assets/dunia/sendagi/kerajaan-dingin-kecil.webp" alt="Peta kota Shirose Tokyo di musim dingin" fetchpriority="high"/>
   <div class="isi">
     <div class="jp">シロセ東京へようこそ</div>
     <h1>Shirose Tokyo</h1>
     <p>Jalan-jalan di kota Tokyo sambil belajar bahasa Jepang. Punya kamar sendiri, belanja di konbini, makan ramen, naik kereta, dan ngobrol dengan warga pakai bahasa Jepang.</p>
     <div class="aksi">
-      <a class="btn ghost" href="#demo">Lihat demo</a>
-      <button class="btn" data-main>Main sekarang</button>
+      <button class="btn" data-masuk="demo">Bikin akun gratis</button>
+      <a class="btn ghost" href="#demo">Lihat semua peta</a>
     </div>
   </div>
 </div>
 
 <section id="demo">
-  <h2>Lihat isinya dulu</h2>
-  <p class="sub">Ketuk gambar untuk memperbesar.</p>
-  <div class="galeri" id="galeri"></div>
+  <h2>Semua peta di Shirose Tokyo</h2>
+  <p class="sub">Peta kota, tempat wisata, dalam gedung, sampai pulau kerja SSW. Ketuk gambar untuk memperbesar.</p>
+  <div id="galeri"></div>
 </section>
 
 <section>
   <h2>Cara mulai</h2>
   <div class="langkah">
-    <div><b>Bikin akun atau login</b><p>Pakai Google, email, atau nomor WhatsApp. Akun baru bisa coba gratis 1 hari.</p></div>
+    <div><b>Bikin akun</b><p>Pakai Google, email, atau nomor WhatsApp. Akun baru bisa coba gratis 1 hari.</p></div>
     <div><b>Isi nomor WhatsApp</b><p>Sekali saja waktu bikin akun, supaya admin bisa bantu kalau ada kendala.</p></div>
-    <div><b>Langsung main</b><p>Habis login kamu langsung masuk Shirose Tokyo, tidak perlu lewat menu lain.</p></div>
+    <div><b>Langsung main</b><p>Habis masuk kamu langsung ada di Shirose Tokyo, tidak perlu lewat menu lain.</p></div>
   </div>
 </section>
 
 <section class="akhir">
   <h2>Siap jalan-jalan?</h2>
   <p class="sub">Mau belajar JLPT, JFT, atau SSW juga? Semuanya ada di <a href="./landing.html">Shirose Nihongo</a>.</p>
-  <div class="aksi"><button class="btn" data-main>Main sekarang</button></div>
+  <div class="aksi"><button class="btn" data-masuk="demo">Bikin akun gratis</button><button class="btn ghost" data-masuk="masuk">Sudah punya akun? Masuk</button></div>
 </section>
 </main>
 
 <footer>© Shirose Nihongo · <a href="./landing.html">Beranda</a></footer>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Gambar demo">
+<div id="lb" role="dialog" aria-modal="true" aria-label="Gambar peta">
   <img alt=""/>
   <p></p>
   <div class="nav"><button class="btn ghost kecil" data-geser="-1">‹ Sebelumnya</button><button class="btn ghost kecil" data-tutup>Tutup</button><button class="btn ghost kecil" data-geser="1">Berikutnya ›</button></div>
 </div>
 
 <script>
-(function(){
-  var G = [
-    ["kerajaan-semi-kecil", "Kota Sendagi, tempat kamu tinggal"],
-    ["kamar-siang-kecil", "Kamar sendiri yang bisa kamu tata"],
-    ["konbini-siang-kecil", "Belanja di konbini"],
-    ["ramen-siang-kecil", "Makan di kedai ramen"],
-    ["kelas-n5-siang-kecil", "Kelas JLPT di sekolah"],
-    ["stasiun-siang-kecil", "Naik kereta keliling Tokyo"],
-    ["shibuya-semi-kecil", "Jalan-jalan ke Shibuya"],
-    ["asakusa-malam-kecil", "Asakusa di malam hari"]
-  ];
-  var gal = document.getElementById("galeri"), lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbTx = lb.querySelector("p"), ke = 0;
-  G.forEach(function(g, i){
-    var b = document.createElement("button");
-    b.innerHTML = '<img loading="lazy" src="./assets/dunia/sendagi/' + g[0] + '.webp" alt=""/><span></span>';
-    b.querySelector("span").textContent = g[1];
-    b.querySelector("img").alt = g[1];
-    b.onclick = function(){ buka(i); };
-    gal.appendChild(b);
-  });
-  function buka(i){ ke = (i + G.length) % G.length; lbImg.src = "./assets/dunia/sendagi/" + G[ke][0] + ".webp"; lbImg.alt = G[ke][1]; lbTx.textContent = G[ke][1]; lb.classList.add("buka"); lb.querySelector("[data-tutup]").focus(); }
-  function tutup(){ lb.classList.remove("buka"); }
-  lb.onclick = function(e){ var g = e.target.closest("[data-geser]"); if (g) buka(ke + Number(g.dataset.geser)); else if (e.target === lb || e.target.closest("[data-tutup]")) tutup(); };
-  document.addEventListener("keydown", function(e){ if (!lb.classList.contains("buka")) return; if (e.key === "Escape") tutup(); if (e.key === "ArrowRight") buka(ke + 1); if (e.key === "ArrowLeft") buka(ke - 1); });
-  // Tanda untuk aplikasi: sesudah login langsung masuk Dunia (dibaca index.html, _keDunia)
-  document.querySelectorAll("[data-main]").forEach(function(b){ b.onclick = function(){
-    try { localStorage.setItem("shirose-ke-dunia", String(Date.now())); } catch (e) {}
-    location.href = "./#login";
-  }; });
-})();
+/* Tombol Bikin akun / Masuk: tandai supaya sesudah login aplikasi langsung membuka Dunia (index.html _keDunia) */
+document.querySelectorAll("[data-masuk]").forEach(function(b){ b.onclick = function(){
+  try { localStorage.setItem("shirose-ke-dunia", String(Date.now())); sessionStorage.setItem("shirose-login-awal", b.dataset.masuk); } catch (e) {}
+  location.href = "./#login";
+}; });
+(function(){ var w = document.getElementById("salju"), h = "", i, r = function(a, b){ return a + Math.random() * (b - a); };
+  for (i = 0; i < 26; i++) h += '<i style="left:' + r(0, 100).toFixed(1) + '%;font-size:' + r(12, 24).toFixed(0) + 'px;animation-duration:' + r(7, 14).toFixed(1) + 's;animation-delay:-' + r(0, 14).toFixed(1) + 's"></i>';
+  w.innerHTML = h; })();
+</script>
+<script type="module">
+import { DEMO } from "./js/dunia-demo.js?v=20261227w";
+const gal = document.getElementById("galeri"), lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbTx = lb.querySelector("p");
+const SEMUA = DEMO.flatMap(g => g[1]);
+let ke = 0;
+for (const [judul, isi] of DEMO) {
+  const h = document.createElement("h3"); h.textContent = `${judul} (${isi.length})`; gal.append(h);
+  const g = document.createElement("div"); g.className = "galeri"; gal.append(g);
+  for (const p of isi) {
+    const b = document.createElement("button"), img = document.createElement("img"), s = document.createElement("span");
+    img.loading = "lazy"; img.decoding = "async"; img.src = p.src; img.alt = p.label; s.textContent = p.label;
+    b.append(img, s); b.onclick = () => buka(SEMUA.indexOf(p)); g.append(b);
+  }
+}
+function buka(i) { ke = (i + SEMUA.length) % SEMUA.length; lbImg.src = SEMUA[ke].src; lbImg.alt = SEMUA[ke].label; lbTx.textContent = SEMUA[ke].label; lb.classList.add("buka"); lb.querySelector("[data-tutup]").focus(); }
+const tutup = () => lb.classList.remove("buka");
+lb.onclick = (e) => { const g = e.target.closest("[data-geser]"); if (g) buka(ke + Number(g.dataset.geser)); else if (e.target === lb || e.target.closest("[data-tutup]")) tutup(); };
+document.addEventListener("keydown", (e) => { if (!lb.classList.contains("buka")) return; if (e.key === "Escape") tutup(); if (e.key === "ArrowRight") buka(ke + 1); if (e.key === "ArrowLeft") buka(ke - 1); });
 </script>
 </body>
 </html>
