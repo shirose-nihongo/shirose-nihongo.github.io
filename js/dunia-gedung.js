@@ -134,7 +134,7 @@ export const GEDUNG = {
     i(17.9, 37.1, "Papan harga piring お皿の色と値段", [["お皿の色で値段がちがいます。", "Osara no iro de nedan ga chigaimasu.", "Harga berbeda menurut warna piring."], ["黄色いお皿は百二十円です。", "Kiiroi osara wa hyaku nijū-en desu.", "Piring kuning 120 yen."], ["金色のお皿は一番高いです。", "Kin'iro no osara wa ichiban takai desu.", "Piring emas paling mahal."]]),
     i(81.5, 37.1, "Menu sushi メニュー", [["まぐろとサーモンが人気です。", "Maguro to sāmon ga ninki desu.", "Tuna dan salmon populer."], ["たまごは甘いです。", "Tamago wa amai desu.", "Tamago (telur dadar) rasanya manis."], ["いかを食べたことがありますか。", "Ika o tabeta koto ga arimasu ka.", "Pernah makan cumi?"]]),
     i(78.9, 80.5, "Kasir お会計", [["お会計お願いします。", "Okaikei onegai shimasu.", "Minta bayar, ya."], ["お皿は全部で十枚です。", "Osara wa zenbu de jūmai desu.", "Piringnya semuanya sepuluh."], ["カードで払えますか。", "Kādo de haraemasu ka.", "Bisa bayar pakai kartu?"]], { catatan: "Tumpuk piringmu rapi di meja supaya staf mudah menghitungnya." }),
-    orang(50, 47, 50, 44, "reina", "Koki sushi"),
+    orang(58, 48, 50, 44, "reina", "Koki sushi"),
   ], 5),
   bank: ruang("bank", "Bank 銀行", "nezu", [
     { x: 37.4, y: 50, aksi: "dn", fn: "urusan", urusan: "bank", tombol: "🏦 Urus di loket", label: "Loket bank 窓口" },
