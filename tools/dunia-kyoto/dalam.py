@@ -960,4 +960,104 @@ def sento():
     hias((-28.4, -15, 1.2, 1), (28.4, -15, 1.2, 0)), keset("ゆ", "biru", 6), lampu((-15, 0, 15), 6000, (1, .86, .66))
 
 
-SEMUA = {f.__name__: f for f in (bandara, stasiun, ramen, gamecenter, elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban, sento)}
+# ---------------------------------------------------------------- sushi ban berjalan (kaiten)
+PIRING = (("kuningcat", 120), ("hijautoko", 180), ("tomat", 240), ("biru", 300), ("emas", 500))
+
+
+def jalur_u(r, y0=-2.8, y1=12, n=9):
+    """garis tengah meja lidah berbentuk U (ujung bulat menghadap pintu), digeser sejauh r dari sumbunya"""
+    kiri = [(-r, y) for y in np.linspace(y1, y0, n)]
+    bulat = [(r * math.cos(a), y0 + r * math.sin(a)) for a in np.linspace(math.pi, 2 * math.pi, 17)[1:-1]]
+    return kiri + bulat + [(r, y) for y in np.linspace(y0, y1, n)]
+
+
+def pita_u(g, m, r1, r2, z1, z2, dy):
+    """balok melengkung mengikuti jalur U antara jari-jari r1 dan r2"""
+    a, b = jalur_u(r1), jalur_u(r2)
+    v = [p for (x1, y1), (x2, y2) in zip(a, b) for p in ((x2, y2 + dy, z1), (x2, y2 + dy, z2), (x1, y1 + dy, z2), (x1, y1 + dy, z1))]
+    f = [(i * 4 + k, (i + 1) * 4 + k, (i + 1) * 4 + (k + 1) % 4, i * 4 + (k + 1) % 4) for i in range(len(a) - 1) for k in range(4)]
+    g.mesh(m, v, f + [(0, 1, 2, 3), tuple(len(v) - 1 - k for k in range(4))])
+
+
+def nigiri(g, x, y, z, m, s=1):
+    for q in (-.3, .3):
+        g.gumpal("nasi", x + q * s, y, z + .12 * s, .26 * s, .6, .05, 6), g.kotak(m, x + q * s, y, z + .2 * s, .36 * s, .62 * s, .1 * s, rot=.1)
+
+
+def sushi():
+    mulai(60, "kayu", "krem", "kayutua", 10, 4.5)
+    d = dinding()
+    d.kotak("kayutua", 0, -.2, 8.1, 30, .3, 1.7), d.tulis("回転寿司 シロセ丸", 0, -.42, 8.95, 1.25, "nasi")
+    d.kotak("nasi", -22, -.1, 4.2, 12, .1, 4.4), d.tulis("お皿の色と値段", -22, -.2, 7.9, .7, "hitam", tebal=.01)   # papan harga warna piring
+    for i, (m, h) in enumerate(PIRING):
+        a = -26.4 + i * 2.2
+        kota.cakram(d, m, a, -.2, 6.2, .8, .1, 20), kota.cakram(d, "nasi", a, -.3, 6.2, .5, .04, 16), d.tulis(f"{h}円", a, -.2, 4.85, .62, "tomat" if m == "emas" else "hitam", tebal=.01)
+    for i, (t_, m) in enumerate((("まぐろ", "tomat"), ("サーモン", "jingga"), ("たまご", "kuningcat"), ("えび", "salem"), ("いか", "nasi"))):   # kartu menu
+        a = 12 + i * 3.6
+        d.kotak("nasi", a, -.1, 4.4, 3, .08, 3.4), d.tulis(t_, a, -.18, 7.2, .5 if len(t_) > 3 else .62, "hitam", tebal=.01), nigiri(d, a, -.4, 5.2, m, 1.6)
+    d.selesai()
+    g = R(0, 12.4, 46, 3.4, "solid")   # dapur: lemari kaca ikan dan wadah nasi
+    g.kotak("logam", 0, 1.7, 0, 46, 3.4, 3.3), g.kotak("nasi", 0, 1.7, 3.3, 46, 3.4, .14)
+    for s in (-1, 1):
+        a = s * 14
+        g.kotak("logam", a, 1.4, 3.44, 13, 2, .3), g.kotak("kacabening", a, 1.4, 3.74, 13, 2, 1.4), g.kotak("logam", a, 1.4, 5.1, 13, 2, .12)
+        for k in range(8):
+            g.kotak(("tomat", "jingga", "nasi", "salem")[(k + (s > 0)) % 4], a - 5.4 + k * 1.55, 1.3, 3.76, 1.3, 1.2, .35)
+        g.tiang("kayumuda", s * 5, 1.7, 3.44, 1.3, .7, n=24), g.tiang("nasi", s * 5, 1.7, 4.1, 1.15, .1, n=24)   # hangiri
+        g.kotak("kayumuda", s * 2.2, 1.2, 3.44, 2.2, 1.4, .2), g.kotak("logam", s * 2.2 + .5, 1, 3.66, 1.2, .2, .04)
+    g.selesai()
+    y0 = -8.4
+    g = R(0, y0, 11, 20.8)   # meja lidah dengan ban berjalan
+    pita_u(g, "kayutua", 2.8, 5.2, 0, 3.1, -y0), pita_u(g, "kayumuda", 4.2, 5.4, 3.1, 3.35, -y0), pita_u(g, "logam", 2.7, 3.1, 3.1, 3.6, -y0), pita_u(g, "karet", 3.1, 4.2, 3.1, 3.45, -y0)
+    jalan = jalur_u(3.65)
+    tot = [0] + list(np.cumsum([math.dist(p, q) for p, q in zip(jalan, jalan[1:])]))
+    for k, t in enumerate(np.arange(.8, tot[-1] - .6, 1.6)):   # piring di atas ban
+        if k % 7 == 6:
+            continue
+        i = int(np.searchsorted(tot, t)) - 1
+        u = (t - tot[i]) / (tot[i + 1] - tot[i])
+        x, y = (jalan[i][0] + (jalan[i + 1][0] - jalan[i][0]) * u, jalan[i][1] + (jalan[i + 1][1] - jalan[i][1]) * u - y0)
+        m = PIRING[(k * 3) % 5][0]
+        g.tiang(m, x, y, 3.45, .5, .08, .55, 16), g.tiang("nasi", x, y, 3.5, .36, .05, n=14)
+        if k % 4 == 3:
+            g.tiang("karet", x, y, 3.55, .26, .3, n=12), g.gumpal("jingga", x, y, 3.88, .2, .5, .2, 6)   # gunkan
+        else:
+            nigiri(g, x, y, 3.55, ("tomat", "jingga", "kuningcat", "salem", "nasi")[k % 5], .9)
+    for s in (-1, 1):   # keran air panas teh, acar jahe, kecap di tepi meja
+        for y in np.arange(-1.6, 11, 4.8):
+            a = s * 4.8
+            g.kotak("logam", a, y - y0, 3.35, .5, .8, .7), g.kotak("hitam", a - s * .26, y - y0, 3.7, .06, .3, .2), g.kotak("sakura", a, y - y0 + 1.1, 3.35, .5, .6, .4), g.tiang("karet", a, y - y0 - 1, 3.35, .14, .6, .08, 8)
+            g.tiang("nasi", a + s * .1, y - y0 + 2.2, 3.35, .22, .5, n=10), g.tiang("hijautoko", a + s * .1, y - y0 + 2.2, 3.6, .23, .12, n=10)
+    for a, y, n, m in ((-4.9, 3, 4, "kuningcat"), (4.9, -2, 3, "tomat"), (4.9, 7.6, 5, "hijautoko")):   # tumpukan piring habis dimakan
+        for k in range(n):
+            g.tiang(PIRING[(k + int(y)) % 3][0] if k % 2 else m, a, y - y0, 3.35 + k * .1, .5, .09, .55, 14)
+    g.selesai()
+    for s in (-1, 1):
+        for y in np.arange(-2.6, 10, 2.5):
+            g = R(s * 7.1, y, 1.5, 1.5)
+            g.tiang("logam", 0, .75, 0, .6, .12, n=16), g.tiang("logam", 0, .75, .1, .13, 1.9), g.tiang("tomat", 0, .75, 2, .8, .4, n=20)
+            g.selesai()
+        for y in (-11, -3, 5):   # meja box dengan tablet pesanan
+            g = R(s * 20, y, 3.6, 4.8)
+            g.kotak("kayumuda", 0, 2.4, 2.7, 3.6, 4.8, .25), g.kotak("kayutua", 0, 2.4, 0, .5, .5, 2.7), g.kotak("kayutua", 0, 2.4, 0, 2.4, 2.4, .15)
+            g.kotak("karet", 0, 4.2, 2.95, .8, .5, .3), g.kotak("karet", 0, 4.4, 3.2, 1.6, .2, 1.1, ry=0), g.kotak("layar", 0, 4.28, 3.3, 1.4, .05, .85)   # tablet
+            g.kotak("logam", s * 1.2, 4.3, 2.95, .5, .8, .7), g.kotak("sakura", -s * 1.2, 4.2, 2.95, .5, .6, .4), g.tiang("karet", -s * .6, 4.3, 2.95, .14, .6, .08, 8)
+            for a, q, m in ((-.8, 1.2, "tomat"), (.8, 2.4, "kuningcat")):
+                g.tiang(m, a, q, 2.95, .5, .08, .55, 16), nigiri(g, a, q, 3.05, ("jingga", "tomat")[q > 2], .9)
+            for a in (-1, 1):
+                g.tiang("nasi", a * 1.1, .6, 2.95, .22, .5, n=10), g.tiang("hijautoko", a * 1.1, .6, 3.2, .23, .12, n=10)
+            g.selesai()
+            for q in (-1, 1):   # kursi sofa di kiri kanan meja
+                g = R(s * 20 + q * 3.2, y, 2.4, 4.8)
+                g.kotak(kain("#8e2a33"), 0, 2.4, 0, 2.2, 4.6, 1.5), g.kotak(kain("#b8323a"), 0, 2.4, 1.5, 2.2, 4.6, .35), g.kotak(kain("#8e2a33"), q * .85, 2.4, 1.5, .5, 4.6, 2.4)
+                g.selesai()
+    mesin(-9.4, -19.4, "tomat", "受付", 3.2, 5.8)
+    bangku(-21, -20.4, 4, "tomat", "nasi"), kasir(20, -20, 9, "tomat", "お会計", 1)
+    for a in (-12, -4, 4, 12):
+        g = R(a, 2, .1, .1, "hias")
+        g.gumpal("lampion", 0, 0, 8.2, .8, 1.15, 0, 14), g.tiang("karet", 0, 0, 9.05, .3, .2, n=12), g.tiang("karet", 0, 0, 7.1, .3, .2, n=12)
+        g.selesai()
+    hias((-28, 13, 1.2, 1), (28, 13, 1.2, 0), (-28, -21, 1.1, 2), (28.4, -14, 1.1, 1)), keset("いらっしゃいませ", "tomat", 8.6), lampu((-16, 0, 16), 6000, (1, .86, .64))
+
+
+SEMUA = {f.__name__: f for f in (bandara, stasiun, ramen, gamecenter, elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban, sento, sushi)}
