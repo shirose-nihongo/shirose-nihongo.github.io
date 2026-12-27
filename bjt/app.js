@@ -24,9 +24,56 @@ const UNG = UNGKAPAN.map(([p, baca, arti, jelas, contoh, ct]) => kartu("ungkapan
 let KANJI = [], BUNPOU = [], hari = [];
 const json = async f => { const r = await fetch(`../data/${f}.json`); if (!r.ok) throw new Error(f); return r.json(); };
 
+/* ===== Kata bisa dipencet di pembahasan, lalu dimasukkan ke hafalan ===== */
+const kamus = new Map();   // kata → kartu
+let simpan = load("bjt-simpan", []);
+const adaKanji = t => /[\u3400-\u9fff]/.test(t);
+async function muatKamus(kanji) {
+  for (const k of kanji) kamus.set(k.k, kartu("kanji", k.k, [k.on, k.kun].filter(Boolean).join(" / "), k.a));
+  try {
+    for (const v of (await Promise.all([1, 2, 3, 4, 5].map(n => json("kosakata-n" + n)))).flat()) {
+      const kata = String(v.kata || "").replace(/[（(][^）)]*[）)]|[～〜]/g, "").trim();
+      if (kata.length > 1 && adaKanji(kata)) kamus.set(kata, kartu("kotoba", kata, v.kana || "", v.arti || ""));
+    }
+  } catch (e) { console.warn("kamus:", e.message); }
+  for (const c of [...KOTOBA, ...UNG]) kamus.set(c.front, c);
+}
+// Potong teks: cocokkan kata terpanjang dulu; yang ada di kamus jadi tombol.
+function pencet(teks) {
+  const hasil = []; let sisa = "";
+  for (let i = 0; i < teks.length;) {
+    let n = Math.min(14, teks.length - i);
+    while (n > 0 && !kamus.has(teks.slice(i, i + n))) n--;
+    if (!n) { sisa += teks[i++]; continue; }
+    const c = kamus.get(teks.slice(i, i + n));
+    const b = el("span", c.front, "kata"); b.tabIndex = 0; b.setAttribute("role", "button");
+    b.onclick = () => bukaKata(c);
+    b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bukaKata(c); } };
+    hasil.push(sisa, b); sisa = ""; i += n;
+  }
+  return [...hasil, sisa];
+}
+const tersimpan = c => simpan.some(x => x.front === c.front);
+function bukaKata(c) {
+  const t = el("button");
+  const tulis = () => t.textContent = tersimpan(c) ? "✓ Ada di hafalan ujian (pencet untuk hapus)" : "➕ Masukin ke hafalan";
+  t.onclick = () => { simpan = tersimpan(c) ? simpan.filter(x => x.front !== c.front) : [...simpan, c]; save("bjt-simpan", simpan); tulis(); gambarSimpan(); };
+  tulis();
+  const tutup = el("button", "Tutup"); tutup.onclick = () => $("kamus").close();
+  $("kamus").replaceChildren(el("h3", c.front), el("p", c.reading), el("p", c.back), tbl("div", { className: "row" }, t, tutup));
+  $("kamus").showModal();
+}
+function gambarSimpan() {
+  $("hafalUjian").textContent = `▶ Hafalkan kata dari ujian (${simpan.length})`;
+  $("hafalUjian").disabled = !simpan.length;
+}
+$("hafalUjian").onclick = () => hafalkan(simpan, pilihan());
+gambarSimpan();
+
 async function siapkan() {
   try {
     const kanji = (await Promise.all([5, 4, 3, 2, 1].map(n => json("kanji-n" + n)))).flat();
+    await muatKamus(kanji);
     const peta = new Map(kanji.map(k => [k.k, k]));
     KANJI = [...new Set(KOTOBA.flatMap(c => [...c.front]))].filter(ch => peta.has(ch)).map(ch => {
       const k = peta.get(ch);
@@ -45,9 +92,9 @@ async function siapkan() {
     kanji.forEach(k => sudah.add(k.front));
     return { kotoba, kanji, bunpou: porsi(BUNPOU, i) };
   });
-  const semua = [...KOTOBA, ...KANJI, ...BUNPOU];
-  $("total").textContent = `${semua.length} kartu: ${KOTOBA.length} kotoba, ${KANJI.length} kanji, ${BUNPOU.length} bunpou & ungkapan.`;
-  $("mulai").onclick = () => hafalkan(semua, pilihan());
+  const dasar = [...KOTOBA, ...KANJI, ...BUNPOU];
+  $("total").textContent = `${dasar.length} kartu: ${KOTOBA.length} kotoba, ${KANJI.length} kanji, ${BUNPOU.length} bunpou & ungkapan.`;
+  $("mulai").onclick = () => hafalkan([...dasar, ...simpan.filter(c => !dasar.some(d => d.front === c.front))], pilihan());
   $("hafalBunpou").onclick = () => hafalkan(BUNPOU, pilihan());
   $("daftarBunpou").replaceChildren(...BUNPOU.map(c => tbl("details", { className: "box" }, el("summary", `${c.front} — ${c.back}`), tbl("p", { innerHTML: c.fungsi }))));
   gambarSilabus();
@@ -131,11 +178,13 @@ function tampilSoal() {
   const isi = [el("p", `Soal ${i + 1} · ${s.bagian}`)];
   if (selesai) isi.push(el("p", { benar: "✓ BENAR", salah: "✗ SALAH", kosong: "◯ TIDAK DIJAWAB" }[status(s)], "badge"),
     el("p", `Jawabanmu: ${s.pilih ? huruf(s.pilih) : "—"} · Jawaban benar: ${huruf(s.o[0])}`));
-  if (s.bacaan) isi.push(el("p", s.bacaan, "passage"));
-  isi.push(el("p", `${i + 1}. ${s.q}`));
+  const teks = t => selesai ? pencet(t) : [t];
+  if (selesai) isi.push(el("p", "Pencet kata bergaris bawah untuk lihat arti dan masukin ke hafalan."));
+  if (s.bacaan) isi.push(tbl("p", { className: "passage" }, ...teks(s.bacaan)));
+  isi.push(tbl("p", {}, `${i + 1}. `, ...teks(s.q)));
   for (const o of s.opsi) {
-    const b = el("button", `${huruf(o)}. ${o}`, "opt");
-    if (selesai) { b.disabled = true; if (o === s.o[0]) { b.classList.add("ok"); b.append(" ✓ Jawaban benar"); } else if (o === s.pilih) { b.classList.add("no"); b.append(" ✗ Jawabanmu"); } }
+    const b = tbl(selesai ? "div" : "button", { className: "opt" }, `${huruf(o)}. `, ...teks(o));
+    if (selesai) { if (o === s.o[0]) { b.classList.add("ok"); b.append(" ✓ Jawaban benar"); } else if (o === s.pilih) { b.classList.add("no"); b.append(" ✗ Jawabanmu"); } }
     else { b.setAttribute("aria-pressed", s.pilih === o); b.onclick = () => { s.pilih = o; tampilSoal(); }; }
     isi.push(b);
   }
@@ -145,7 +194,7 @@ function tampilSoal() {
 }
 function pembahasan(s, huruf) {
   const bagian = (n, jp, id, ...isi) => [tbl("h5", {}, `${n}. ${jp} `, el("small", id)), ...isi];
-  const daftar = a => tbl("ul", {}, ...a.map(t => el("li", t)));
+  const daftar = a => tbl("ul", {}, ...a.map(t => tbl("li", {}, ...pencet(t))));
   const teks = [s.bacaan, s.q, ...s.o].join(" ");
   const kosakata = [...KOTOBA, ...UNG].filter(c => teks.includes(c.front)).map(c => `${c.front}（${c.reading}） — ${c.back}`);
   return tbl("div", { className: "jx" },
