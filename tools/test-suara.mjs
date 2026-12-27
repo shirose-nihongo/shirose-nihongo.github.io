@@ -7,7 +7,7 @@ pg.on("pageerror", e => ok(false, e.message)); await pg.goto(B + "bio.html");
 const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8");
 const h = await pg.evaluate(async ([B, css]) => {
   localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};
-  const klip = []; HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(".mp3", "")); return Promise.resolve(); };
+  const klip = []; HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(/\.mp3.*/, "")); return Promise.resolve(); };
   const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
   const m = await import(B + "js/dunia.js"), S = await import(v("dunia-suara")), K = await import(v("dunia-kalimat")), N = await import(v("dunia-npc"));
   const perlu = new Set(), label = new Set(); let kalimat = 0;

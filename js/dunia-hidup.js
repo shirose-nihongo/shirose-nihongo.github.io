@@ -86,7 +86,7 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
       const i = w.obn++ % 3, kepala = `<b>${esc(n.nama)}</b> <small>${esc(n.jp)} · ${esc(n.lv.toUpperCase())}</small>`;
       const bawah = `${ekstra(id)}<button class="btn ghost" onclick="DN.menu0('${id}')">⚔️ Duel & lainnya</button> <button class="btn ghost" onclick="DN.tutupDlg()">Sampai nanti</button>`;
       if (i === 2) {   // sesudah dua cerita miliknya: obrolan ringan tentang sekitar
-        const [jp, a] = baru(suasanaKini()), k = klip(jp, Suara.suaraNpc(id)); Suara.putar(k);
+        const [jp, a] = baru(suasanaKini()), k = klip(jp, Suara.klipNpc(id)); Suara.putar(k);
         b.innerHTML = `${kepala}<p class="dn-jp" lang="ja">「${furi(jp)}」 ${spk(k)}</p>${arti(a)}<button class="btn" onclick="DN.ngobrol('${id}')">そうですね。</button> ${bawah}`; return;
       }
       const [jp, a, jawab] = t[i], k = `n-${id}-${i}`; Suara.putar(k, polos(jp));
@@ -118,7 +118,7 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
       DN.tutupDlg(); balon("dn-me", null, fj, a);
       document.getElementById("dn-stage").insertAdjacentHTML("beforeend", `<span class="dn-mainan" style="left:${w.pos.x + 3.5}%;top:${w.pos.y}%;z-index:${Math.round(w.pos.y * 10) + 2}" aria-hidden="true">${gb}</span>`);
       Suara.putar(klip(jp, suara())); jeda = performance.now() + 5000;
-      if (d && immerse()) setTimeout(() => { if (W()?.scene !== w.scene || w.dialog) return; const [r, ra] = baru(SUASANA[musim()]); Suara.putar(klip(r, Suara.suaraNpc(d.n))); balon(d.el, d.n, r, ra); }, 3200);
+      if (d && immerse()) setTimeout(() => { if (W()?.scene !== w.scene || w.dialog) return; const [r, ra] = baru(SUASANA[musim()]); Suara.putar(klip(r, Suara.klipNpc(d.n))); balon(d.el, d.n, r, ra); }, 3200);
     },
   });
   const tombol = () => `<div class="dn-imr" id="dn-imr"><button type="button" class="${immerse() ? "nyala" : ""}" aria-pressed="${immerse()}" onclick="DN.immerse()">🎧 Immerse</button>${W() && MUSIM[musim()] ? `<button type="button" onclick="DN.musim()" lang="ja">${furi(MUSIM[musim()][0])}</button>` : ""}</div>`;
