@@ -53,7 +53,7 @@ export function yomi(n) {
 /** pecahan uang kembali, dari yang terbesar */
 export const pecah = (n) => UANG.flatMap(u => { const j = Math.floor(n / u); n -= j * u; return Array(j).fill(u); });
 
-export function pasangBelanja(DN, { root, W, esc, SCENES, suara, kar }) {
+export function pasangBelanja(DN, { root, W, esc, SCENES, suara, kar, latar }) {
   let isi = [], B = null, sisa = [], dimakan = [];   // dimakan = nama barang untuk cutscene makan   // isi = barang yang dipegang [rak, nomor]; B = pembayaran yang sedang jalan; sisa = yang dimakan di konbini
   for (const [id, t] of Object.entries(TOKO)) for (const p of SCENES[id]?.titik || []) {
     if (t.rak?.[p.label]) { p.rak = t.rak[p.label]; p.tombol = "🛒 " + (RAK[p.rak].pesan ? "Pesan" : "Ambil barang"); }
@@ -174,10 +174,10 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara, kar }) {
     beri(u) { if (!B) return; if (!u) B.beri = 0; else if (B.beri + u > dompet()) { (window.toast || alert)("Uang di dompetmu tidak cukup untuk itu."); return; } else B.beri += u; tahap.uang(1); window.Musik?.sfx("koin", .5); },
     serahkan() { if (!B || B.beri < B.total) return; B.kembali = B.beri - B.total; lunas(); },
     tempel() { if (!B) return; if (B.total > dompet()) { (window.toast || alert)("Saldo latihanmu tidak cukup."); return; } window.Musik?.sfx("koin", .6); B.beri = B.total; B.kembali = 0; lunas(); },   // kartu IC / QR: cukup sekali ketuk
-    santap(gb) {   // Kedai Ramen: cutscene 3D (dunia-adegan.js); tempat lain, atau 3D tidak bisa jalan: kotak lama
+    santap(gb) {   // Kedai Ramen: cutscene di ruangan aslinya (dunia-sinema.js); tempat lain, atau cutscene dimatikan/gagal: kotak lama
       if (W().scene === "ramen" && !DN.adeganJalan) {
-        DN.adeganJalan = 1; DN.tutupDlg(); const lama = () => DN.santapLama(gb);
-        import("./dunia-adegan.js?v=20261236a").then(m => m.main("ramen", { kar: kar?.(), npc: lawanNpc("gen")?.kar, isi: dimakan, suara: suara() }))
+        DN.adeganJalan = 1; DN.tutupDlg(); const lama = () => DN.santapLama(gb), g = lawanNpc("gen");
+        import("./dunia-sinema.js?v=20261236b").then(m => m.putar("ramen", { ...latar?.("ramen"), kar: kar?.(), npc: { nama: g?.nama, kar: g?.kar, suara: Suara.suaraNpc("gen") }, isi: dimakan, suara: suara() }))
           .then(ok => { if (!ok) lama(); }, lama).finally(() => { DN.adeganJalan = 0; });
         return;
       }

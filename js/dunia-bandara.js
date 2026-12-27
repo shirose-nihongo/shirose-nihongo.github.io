@@ -42,7 +42,8 @@ const qr = (benih) => {
   return `<svg viewBox="-1 -1 23 23" aria-hidden="true"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/><path fill-rule="evenodd" fill="#161b36" d="${kotak}${m(0, 0)}${m(14, 0)}${m(0, 14)}"/></svg>`;
 };
 
-export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar }) {
+const KS = "shirose-dunia-sinema", SINEMA = { 0: "qr", 1: "imigrasi", 3: "zeikan" };   // langkah → cutscene (dunia-sinema.js)
+export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar, occ, kar }) {
   let koperKu = 0, jam = 0;
   const titik = (n) => SCENES.bandara.titik.find(t => t.n === n);
   const langkah = () => { const n = +localStorage.getItem(K); return n >= 0 && n < 6 ? n : 0; };
@@ -152,10 +153,15 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar })
   Object.assign(DN, {
     bandara(n) {
       const l = langkah(); if (n > l) { kotak(`<b lang="ja">${furi(LANGKAH[l])}</b><p>Selesaikan dulu langkah ini, baru ke <span lang="ja">${furi(LANGKAH[n])}</span>.</p><button class="btn" onclick="DN.keLangkah()">🚶 Jalan ke sana</button> ${tutup}`); return; }
-      MAIN[n]();
+      // cutscene di lobi asli sebelum langkahnya dimainkan; sekali per kedatangan (diulang lewat "baru tiba" di Haneda)
+      const id = SINEMA[n], sudah = (localStorage.getItem(KS) || "").split(",");
+      if (!id || sudah.includes(id) || DN.sinemaJalan) { MAIN[n](); return; }
+      DN.tutupDlg(); DN.sinemaJalan = 1;
+      import("./dunia-sinema.js?v=20261236b").then(m => m.putar(id, { bg: gambar("bandara"), occ: occ?.("bandara"), kar: kar?.(), suara: suara(), nama: esc(nama()), qr }))
+        .then(ok => { if (ok) localStorage.setItem(KS, [...sudah, id].join(",")); }, () => {}).finally(() => { DN.sinemaJalan = 0; MAIN[n](); });
     },
     keLangkah() { DN.tutupDlg(); const t = titik(Math.min(4, langkah())); W().jalanKe(t.x, t.y); },
-    baruTiba() { document.querySelector(".dn-tawar")?.remove(); localStorage.setItem(K, 0); window.__duniaScene = null; DN.pergi("bandara"); },
+    baruTiba() { document.querySelector(".dn-tawar")?.remove(); localStorage.setItem(K, 0); localStorage.removeItem(KS); window.__duniaScene = null; DN.pergi("bandara"); },
     tujuanPilih(k) {
       const t = TUJUAN[k]; if (!t) return; localStorage.setItem(KT, k); window.Musik?.sfx("benar");
       kotak(`<b>Kak Nisa</b><p class="dn-aku" lang="ja">${furi(SKRIP[t.jp][0])}</p>${kata(t.jawab, "w", 0)}${jelas(t)}${pergiKe(k)} ${t.ke ? tutup : ""}`);
