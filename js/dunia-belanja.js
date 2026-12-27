@@ -11,6 +11,7 @@ import { furi } from "./dunia-label.js?v=20261234a";
 import { kana } from "./dunia-kata.js?v=20261235c";
 import { immerse } from "./dunia-hidup.js?v=20261235c";
 import * as Suara from "./dunia-suara.js?v=20261233d";
+import { lawanNpc } from "./dunia-npc.js?v=20261233d";
 
 /* bahan masak: [id BAHAN, harga, kemasan] -> barang rak biasa dengan id bahan di kolom ke-6 */
 const bahan = (a) => a.map(([id, h, k]) => [BAHAN[id][0], BAHAN[id][1] + " · " + k, h, BAHAN[id][2], "", id]);
@@ -52,8 +53,8 @@ export function yomi(n) {
 /** pecahan uang kembali, dari yang terbesar */
 export const pecah = (n) => UANG.flatMap(u => { const j = Math.floor(n / u); n -= j * u; return Array(j).fill(u); });
 
-export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
-  let isi = [], B = null, sisa = [];   // isi = barang yang dipegang [rak, nomor]; B = pembayaran yang sedang jalan; sisa = yang dimakan di konbini
+export function pasangBelanja(DN, { root, W, esc, SCENES, suara, kar }) {
+  let isi = [], B = null, sisa = [], dimakan = [];   // dimakan = nama barang untuk cutscene makan   // isi = barang yang dipegang [rak, nomor]; B = pembayaran yang sedang jalan; sisa = yang dimakan di konbini
   for (const [id, t] of Object.entries(TOKO)) for (const p of SCENES[id]?.titik || []) {
     if (t.rak?.[p.label]) { p.rak = t.rak[p.label]; p.tombol = "🛒 " + (RAK[p.rak].pesan ? "Pesan" : "Ambil barang"); }
     if (p.label === t.kasir) p.kasir = 1;
@@ -128,7 +129,7 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
         ${B.resi ? struk(B) : ""}${petugas(urut.at(-1), 0)}<div class="dn-dapat" aria-hidden="true">${beli.map(x => barang(x)[3]).join(" ")}</div>
         ${kulkas.length ? `<p>🧊 Masuk kulkas di kamarmu: <span lang="ja">${kulkas.map(x => furi(barang(x)[0])).join("、")}</span></p>` : ""}
         ${santap ? `<button class="btn" lang="ja" onclick="DN.${konbini ? "makanSini()" : `santap('${siapMakan.map(x => barang(x)[3]).join(" ")}')`}">いただきます。</button> ` : ""}${tutup(pesan ? "ごちそうさまでした。" : "ありがとうございました。")}`);
-      Suara.putarUrut(urut.map(jp => Suara.kunci(jp) + "-" + k), urut); sisa = makan ? beli.filter(siap) : []; B = null;
+      Suara.putarUrut(urut.map(jp => Suara.kunci(jp) + "-" + k), urut); sisa = makan ? beli.filter(siap) : []; dimakan = siapMakan.map(x => barang(x)[0]); B = null;
     },
   };
   const lanjut = () => { const t = B.langkah.shift(); B.kini = t; tahap[t](); };
@@ -173,7 +174,16 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
     beri(u) { if (!B) return; if (!u) B.beri = 0; else if (B.beri + u > dompet()) { (window.toast || alert)("Uang di dompetmu tidak cukup untuk itu."); return; } else B.beri += u; tahap.uang(1); window.Musik?.sfx("koin", .5); },
     serahkan() { if (!B || B.beri < B.total) return; B.kembali = B.beri - B.total; lunas(); },
     tempel() { if (!B) return; if (B.total > dompet()) { (window.toast || alert)("Saldo latihanmu tidak cukup."); return; } window.Musik?.sfx("koin", .6); B.beri = B.total; B.kembali = 0; lunas(); },   // kartu IC / QR: cukup sekali ketuk
-    santap(gb) { kotak(`<div class="dn-dapat dn-santap" aria-hidden="true">${gb}</div><b lang="ja">いただきます。</b><p>Selamat makan!</p><button class="btn" lang="ja" onclick="DN.tutupDlg()">ごちそうさまでした。</button>`); DN.ucap("itadakimasu"); },
+    santap(gb) {   // Kedai Ramen: cutscene 3D (dunia-adegan.js); tempat lain, atau 3D tidak bisa jalan: kotak lama
+      if (W().scene === "ramen" && !DN.adeganJalan) {
+        DN.adeganJalan = 1; DN.tutupDlg(); const lama = () => DN.santapLama(gb);
+        import("./dunia-adegan.js?v=20261236a").then(m => m.main("ramen", { kar: kar?.(), npc: lawanNpc("gen")?.kar, isi: dimakan, suara: suara() }))
+          .then(ok => { if (!ok) lama(); }, lama).finally(() => { DN.adeganJalan = 0; });
+        return;
+      }
+      DN.santapLama(gb);
+    },
+    santapLama(gb) { kotak(`<div class="dn-dapat dn-santap" aria-hidden="true">${gb}</div><b lang="ja">いただきます。</b><p>Selamat makan!</p><button class="btn" lang="ja" onclick="DN.tutupDlg()">ごちそうさまでした。</button>`); DN.ucap("itadakimasu"); },
     /* makan di イートイン konbini, lalu pilah sampahnya sendiri */
     makanSini() { if (!sisa.length) return; kotak(`<div class="dn-dapat dn-santap" aria-hidden="true">${sisa.map(x => barang(x)[3]).join(" ")}</div><b lang="ja">いただきます。</b><p>Kamu makan di イートイン, meja makan di dalam konbini. Sesudah makan, sampahnya dibuang sendiri sesuai jenisnya.</p><button class="btn" lang="ja" onclick="DN.pilahSampah(0)">ごちそうさまでした。</button>`); DN.ucap("itadakimasu"); },
     pilahSampah(i, salah = "") {

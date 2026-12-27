@@ -636,3 +636,13 @@ button.dn-koin{background:none;border:0;padding:0;box-shadow:none}
 /* musim dingin: salju menumpuk di atas balon, kartu, dan HP */
 #dn-root[data-musim=dingin] :is(.dn-ngobrol #dn-dlg-isi>p:not(.dn-arti,.dn-aku,.dn-akrab),.dn-widget){position:relative}
 #dn-root[data-musim=dingin] :is(.dn-ngobrol #dn-dlg-isi>p:not(.dn-arti,.dn-aku,.dn-akrab),.dn-widget)::after{content:"";position:absolute;left:14px;right:22px;top:-9px;height:13px;pointer-events:none;background:radial-gradient(ellipse 15px 9px at 15px 9px,#fff 96%,transparent) 0 0/26px 13px repeat-x,radial-gradient(ellipse 11px 7px at 11px 8px,#fff 96%,transparent) 13px 1px/34px 13px repeat-x;filter:drop-shadow(0 3px 1px rgba(74,163,223,.55));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+
+/* cutscene 3D (js/dunia-adegan.js): layar penuh, pita hitam atas-bawah, teks Jepang di bawah, tombol lewati */
+.dn-adegan{position:fixed;inset:0;z-index:9000;background:#1a100b;color:#fff;--gelap:1}
+.dn-adegan>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dn-adegan::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--gelap);pointer-events:none}
+.dn-adg-pita{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:1}.dn-adg-pita.atas{top:0}.dn-adg-pita.bawah{bottom:0}
+.dn-adg-muat{position:absolute;inset:0;display:grid;place-items:center;margin:0;z-index:3;font-weight:700}
+.dn-adg-teks{position:absolute;left:50%;bottom:calc(9vh + 12px);transform:translateX(-50%);width:min(92vw,640px);z-index:2;background:rgba(20,12,8,.78);border:1px solid rgba(255,214,150,.35);border-radius:14px;padding:10px 16px;text-align:center}
+.dn-adg-teks:empty{display:none}.dn-adg-teks b{color:#ffcf7a;font-size:.85rem}.dn-adg-teks .dn-jp{font-size:1.35rem;font-weight:700;margin:2px 0;color:#fff}.dn-adg-teks small{opacity:.75}.dn-adg-teks p{margin:2px 0}
+.dn-adg-tombol{position:absolute;top:calc(9vh + 10px);right:12px;z-index:4;display:flex;gap:8px}.dn-adg-tombol .btn{font-size:.8rem;padding:6px 12px}
