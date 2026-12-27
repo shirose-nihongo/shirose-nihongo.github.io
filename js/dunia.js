@@ -54,6 +54,7 @@ import { pasangBandara } from "./dunia-bandara.js?v=20261239a";   // baru tiba: 
 import { pasangKota } from "./dunia-kota.js?v=20261239a";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261239a";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261239a";   // terbang di atas Shirose Tokyo (DN.terbang)
+import { petaRute, ID_RUTE } from "./dunia-rute.js?v=20261240a";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
@@ -1110,6 +1111,7 @@ const DN = window.DN = {
   /* ruang kelas sekolah: pilih apa yang mau dipelajari (level dipindah otomatis ke level ruangan itu) */
   kelas(t) {
     const el = root(); if (!el) return;
+    if (t.menu === "PULANG" || (Array.isArray(t.menu) && t.menu.length > 1 && t.menu.every(m => m.ke && ID_RUTE.has(m.ke)))) { DN.rute(t); return; }   // kendaraan: peta rute
     W.kelasT = t;
     if (t.menu.length === 1) { DN.buka(0); return; }
     W.dialog = "kelas"; document.getElementById("dn-dlg")?.remove();
@@ -1118,6 +1120,13 @@ const DN = window.DN = {
       ${t.menu.map((m, i) => `<button class="btn" style="display:block;width:100%;margin:6px 0" onclick="DN.buka(${i})">${kunci(m) ? "🔒 " : ""}${esc(m.label)}</button>`).join("")}
       <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
   },
+  /* halte & stasiun: peta rute semua tempat; ketuk titik untuk pergi */
+  rute(t) {
+    const el = root(); if (!el) return;
+    W.dialog = "rute"; document.getElementById("dn-dlg")?.remove();
+    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-dlg-rute" id="dn-dlg"><b>${esc(t.label)} · Peta rute</b><p>Ketuk tempat yang mau kamu tuju.</p>${petaRute(id => !!SCENES[id], W.scene)}<button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
+  },
+  naik(id) { if (!SCENES[id] || id === W.scene) return; DN.tutupDlg(); window.__duniaScene = null; masukScene(id, W.scene); },
   /* benda di ruangan: satu kalimat Jepang yang dipakai di situ; di tempat merokok, karakter mengepulkan asap */
   info(t, i = t.acak ? Math.floor(Math.random() * t.kata.length) : 0) {
     const el = root(); if (!el) return;

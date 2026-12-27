@@ -639,3 +639,23 @@ button.dn-koin{background:none;border:0;padding:0;box-shadow:none}
 
 /* di Dunia suara tetap jalan, tapi bar pemutar suara situs disembunyikan */
 body:has(#dn-root) #sv-bar{display:none!important}
+/* peta rute kereta & bus (js/dunia-rute.js): dialog lebih lebar, peta bisa digulir di layar pendek */
+.dn-dlg.dn-dlg-rute{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(96%,720px);max-height:94%;padding:10px 12px}
+.dn-rute svg{display:block;width:100%;height:auto;background:#fbfaf6;border-radius:12px}
+.dn-rt-t{font-size:7.5px;fill:#2a2f4a;font-family:var(--font-sans,sans-serif);pointer-events:none}
+.dn-rt-t.ada,.dn-rt-t.di{font-weight:700}
+.dn-rt-t.kosong{fill:#9aa0ae;font-size:6.2px}
+.dn-rt-t.di{fill:#e0245e}
+.dn-rt-d.ada{fill:#fff;stroke:#161b36;stroke-width:2}
+.dn-rt-d.di{fill:#e0245e;stroke:#fff;stroke-width:2;animation:dn-rt-kedip 1.2s ease-in-out infinite}
+.dn-rt-d.kosong{fill:#e3e5ea;stroke:#a7acb8;stroke-width:1}
+.dn-rt-g{cursor:pointer;outline:none}
+.dn-rt-g:hover .dn-rt-d,.dn-rt-g:focus .dn-rt-d{fill:#ffd84a}
+.dn-rt-l{font-size:9px;font-weight:700;fill:#161b36}
+.dn-rt-s{font-size:6px;fill:#6b7080}
+.dn-rt-leg{display:flex;flex-wrap:wrap;gap:4px 10px;margin:8px 0 2px;font-size:12px}
+.dn-rt-leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.dn-rt-ket{margin:2px 0 8px;font-size:12px;color:#5a5f70}
+.dn-rt-ket .ada{color:#161b36}.dn-rt-ket .di{color:#e0245e}.dn-rt-ket .kosong{color:#b9bdc7}
+@keyframes dn-rt-kedip{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.dn-rt-d.di{animation:none}}
