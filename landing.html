@@ -87,6 +87,11 @@ nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .chip{font-size:13px;padding:6px 13px;border-radius:999px;border:1px solid var(--navy-3);color:var(--gray);background:rgba(255,255,255,.03)}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero .art{order:-1}}
 
+/* game Shirose Tokyo (sesudah hero) */
+.gt-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;-webkit-overflow-scrolling:touch}
+.gt-strip figure{flex:0 0 min(70%,260px);scroll-snap-align:start;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--navy-2)}
+.gt-strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gt-strip figcaption{padding:7px 12px;font-size:13px;color:var(--gray)}
 /* orbit hero */
 .orbit{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin:0 auto;container-type:inline-size}
 .orbit .glow{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(239,106,154,.42),rgba(255,183,213,.16) 55%,transparent 72%)}
@@ -533,6 +538,18 @@ footer .jp{font-family:var(--font-jp);color:var(--gray);font-size:16px;margin-bo
     </div>
   </div>
 </header>
+
+<section id="game-tokyo">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">シロセ東京</div>
+      <h2>Main game <span class="grad">Shirose Tokyo</span></h2>
+      <p class="lead">Hidup di kota Tokyo versi Shirose: punya kamar sendiri, belanja di konbini, makan ramen, naik kereta ke Asakusa dan Gunung Fuji, ngobrol dengan warga pakai bahasa Jepang. Belajar sambil jalan-jalan.</p>
+    </div>
+    <div class="gt-strip rv"><figure><img loading="lazy" src="./assets/dunia/sendagi/kerajaan-dingin-kecil.webp" alt="Kota Sendagi"/><figcaption>Kota Sendagi</figcaption></figure><figure><img loading="lazy" src="./assets/dunia/sendagi/kamar-siang-kecil.webp" alt="Kamar sendiri"/><figcaption>Kamar sendiri</figcaption></figure><figure><img loading="lazy" src="./assets/dunia/sendagi/konbini-siang-kecil.webp" alt="Konbini"/><figcaption>Konbini</figcaption></figure><figure><img loading="lazy" src="./assets/dunia/sendagi/ramen-siang-kecil.webp" alt="Kedai ramen"/><figcaption>Kedai ramen</figcaption></figure><figure><img loading="lazy" src="./assets/dunia/sendagi/asakusa-siang-kecil.webp" alt="Asakusa"/><figcaption>Asakusa</figcaption></figure><figure><img loading="lazy" src="./assets/dunia/sendagi/shibuya-dingin-kecil.webp" alt="Shibuya"/><figcaption>Shibuya</figcaption></figure><figure><img loading="lazy" src="./assets/dunia/sendagi/fuji-siang-kecil.webp" alt="Gunung Fuji"/><figcaption>Gunung Fuji</figcaption></figure><figure><img loading="lazy" src="./assets/dunia/sendagi/taman1-siang-kecil.webp" alt="Shirose Dreamland"/><figcaption>Shirose Dreamland</figcaption></figure></div>
+    <div class="center rv" style="margin-top:18px"><a class="btn primary big" href="./dunia">🎮 Lihat &amp; main Shirose Tokyo</a></div>
+  </div>
+</section>
 
 <section class="promo-end" id="promo-bawah">
   <div class="wrap">
