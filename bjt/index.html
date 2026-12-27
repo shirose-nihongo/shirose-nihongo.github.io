@@ -18,6 +18,7 @@
   .opt{display:block;width:100%;text-align:left;margin:6px 0}
   .opt.ok{border:2px solid #2e9e5b}.opt.no{border:2px solid var(--accent)}
   .num{min-width:44px}.num.isi{background:#8883}.num.ok{background:#2e9e5b;color:#fff}.num.no{background:var(--accent);color:#fff}
+  .jx h5{margin:14px 0 4px}.badge{border:1px solid var(--line);border-radius:99px;padding:2px 10px}.num.flag{outline:2px solid orange}.num.dim{opacity:.3}
   .passage{white-space:pre-line;border-left:3px solid var(--line);padding-left:10px}
   #jam{font-weight:700;font-variant-numeric:tabular-nums}
   audio,textarea,#kunci{width:100%;box-sizing:border-box}
@@ -28,17 +29,21 @@
 <p><a href="../">← Shirose Nihongo</a></p>
 <h1>Modul BJT</h1>
 <nav>
-  <button data-t="kartu">Flashcard</button><button data-t="silabus">Silabus</button><button data-t="ujian">Ujian</button><button data-t="choukai">聴解・聴読解</button><button data-t="intro">Pengenalan</button><button data-t="modul">10 Modul</button>
+  <button data-t="kartu">Flashcard</button><button data-t="silabus">Silabus</button><button data-t="bunpou">Bunpou</button><button data-t="ujian">Ujian</button><button data-t="choukai">聴解・聴読解</button><button data-t="intro">Pengenalan</button><button data-t="modul">10 Modul</button>
 </nav>
 
 <section id="kartu">
-  <p>Memakai mesin hafalan yang sama dengan situs utama: flashcard geser, matching, pilihan ganda, dan jadwal ulang FSRS.</p>
-  <div class="row"><label for="isi">Materi</label><select id="isi"></select></div>
+  <p>Semua kartu sekaligus (kotoba, kanji, bunpou, ungkapan), diacak. Mesin hafalannya sama dengan situs utama.</p>
+  <p id="total"></p>
   <div class="row"><label for="mode">Mode</label><select id="mode"><option value="flashcard">🃏 Flashcard</option><option value="matching">🔗 Matching</option><option value="multiple">✅ Pilihan ganda</option></select>
     <label for="arah">Arah</label><select id="arah"><option value="jp2id">Jepang → Indonesia</option><option value="id2jp">Indonesia → Jepang</option></select></div>
-  <div class="row"><label for="jml">Jumlah (0 = semua)</label><input type="number" id="jml" min="0" value="20" style="width:90px">
-    <label><input type="checkbox" id="acak" checked> Diacak</label></div>
-  <button id="mulai" style="width:100%">▶ Mulai hafalan</button>
+  <button id="mulai" style="width:100%">▶ Gas hafalan semua</button>
+</section>
+
+<section id="bunpou">
+  <p>Pola bunpou dan ungkapan bisnis yang butuh penjelasan. Semuanya ikut masuk hafalan.</p>
+  <button id="hafalBunpou">▶ Hafalkan bunpou &amp; ungkapan</button>
+  <div id="daftarBunpou"></div>
 </section>
 
 <section id="silabus">
@@ -55,8 +60,9 @@
     <p id="riwayat"></p>
   </div>
   <div id="kerja" hidden>
-    <div class="row"><span id="jam"></span><button id="kumpul">Kumpulkan</button><button id="keluar">← Daftar paket</button></div>
+    <div class="row"><span id="jam"></span><button id="tandai">🚩 Tandai</button><button id="kumpul">Kumpulkan</button><button id="keluar">← Daftar paket</button></div>
     <p id="nilai"></p>
+    <div class="row" id="saring"></div>
     <div class="row" id="nomor"></div>
     <div id="lembar" class="box"></div>
     <div class="row"><button id="sblm">← Sebelumnya</button><button id="brkt">Berikutnya →</button></div>
@@ -136,6 +142,8 @@
 
 <script src="data.js"></script>
 <script src="paket.js"></script>
+<script src="ungkapan.js"></script>
+<script src="pembahasan.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

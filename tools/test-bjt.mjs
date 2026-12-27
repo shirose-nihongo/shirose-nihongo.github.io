@@ -8,7 +8,11 @@ import { extname } from "node:path";
 
 const root = new URL("..", import.meta.url);
 const baca = f => readFileSync(new URL(f, root), "utf8");
-const { VOCAB, SOAL, PAKET } = new Function(baca("bjt/data.js") + baca("bjt/paket.js") + ";return {VOCAB,SOAL,PAKET}")();
+const { VOCAB, SOAL, PAKET, BAHAS } = new Function(["data", "paket", "pembahasan"].map(f => baca(`bjt/${f}.js`)).join("\n") + ";return {VOCAB,SOAL,PAKET,BAHAS}")();
+for (const [nama, rows] of Object.entries(BAHAS)) {
+  assert.equal(rows.length, nama === "Pola lanjutan" ? 10 : 30, "jumlah bahasan " + nama);
+  for (const [t, a] of rows) assert.ok(t && a.split("|").length === 4, "arti pilihan kurang: " + t);
+}
 const words = Object.values(VOCAB).flat().map(v => v[0]);
 assert.equal(new Set(words).size, words.length, "kosakata dobel");
 for (const list of [SOAL, ...Object.values(PAKET)].flatMap(Object.values)) {
@@ -35,9 +39,10 @@ page.on("dialog", d => d.accept());
 const lebar = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "halaman melebar di HP");
 
 await page.goto(base + "/bjt/");
-await page.waitForSelector("#isi option", { state: "attached" });
-const materi = await page.locator("#isi option").allTextContents();
-assert.ok(materi.includes("Semua bunpou (22)"), "bunpou tidak lengkap: " + materi[2]);
+await page.waitForFunction(() => document.querySelector("#total").textContent);
+assert.match(await page.textContent("#total"), /46 bunpou & ungkapan/);
+await page.click("[data-t=bunpou]");
+assert.equal(await page.locator("#daftarBunpou details").count(), 46);
 await lebar();
 
 await page.click("[data-t=silabus]");
@@ -54,6 +59,9 @@ await page.click("#kumpul");
 assert.match(await page.textContent("#nilai"), /Nilai: \d+\/30/);
 await page.click("#nomor button >> nth=29");
 assert.equal(await page.locator("#lembar .opt.ok").count(), 1);
+assert.equal(await page.locator("#lembar .jx li").count() >= 4, true);
+await page.click("#saring button >> nth=3");
+assert.match(await page.textContent("#lembar"), /TIDAK DIJAWAB/);
 await lebar();
 
 await page.click("[data-t=choukai]");
@@ -69,7 +77,7 @@ assert.deepEqual(errors, []);
 await page.click("[data-t=kartu]");
 await page.click("#mulai");
 await page.waitForSelector("#flash-card", { timeout: 30000 });
-assert.match(await page.textContent("#flash-card .no-pill"), /BJT · KOTOBA/);
+assert.match(await page.textContent("#flash-card .no-pill"), /BJT · /);
 await page.click("#flash-card");
 await page.click(".flash-btn.ingat");
 await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("shirose-srs-ssw-bjt") || "{}")).length === 1);

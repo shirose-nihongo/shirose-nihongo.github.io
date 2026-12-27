@@ -1,0 +1,27 @@
+// Ungkapan yang susah dipahami lewat kartu saja: [ungkapan, bacaan, arti, penjelasan, contoh, arti contoh]
+const UNGKAPAN = [
+  ["お世話になっております","おせわになっております","Salam pembuka ke rekan bisnis","Bukan benar-benar berterima kasih karena dirawat. Dipakai membuka telepon dan email ke pihak luar, mirip 'halo, terima kasih atas kerja samanya'. Ke sesama karyawan pakai お疲れ様です.","いつもお世話になっております。みなと商事の林です。","Halo, saya Hayashi dari Minato Shoji."],
+  ["お疲れ様です / ご苦労様です","おつかれさまです","Salam antar rekan kerja","お疲れ様です aman ke siapa saja di dalam kantor. ご苦労様です hanya dari atasan ke bawahan; jangan dipakai ke atasan.","お疲れ様です。お先に失礼します。","Terima kasih atas kerjanya. Saya pulang duluan."],
+  ["承知しました / かしこまりました","しょうちしました","Baik, saya mengerti dan akan laksanakan","承知しました ke atasan atau klien. かしこまりました lebih tinggi lagi, biasa ke pelanggan. 了解しました dianggap kurang sopan ke atasan.","かしこまりました。すぐにご用意いたします。","Baik, segera kami siapkan."],
+  ["〜させていただく","させていただく","Izinkan saya ...","Untuk tindakan sendiri yang butuh izin atau berdampak ke lawan bicara. Jangan dipakai untuk semua kata kerja karena terdengar berlebihan.","本日は休ませていただきます。","Hari ini saya izin libur."],
+  ["お〜いただく / ご〜いただく","おいただく","Anda melakukan ... (dan saya menerima manfaatnya)","Pelakunya lawan bicara. Bedakan dengan お〜する yang pelakunya diri sendiri.","ご確認いただけますでしょうか。","Bisakah Anda memeriksanya?"],
+  ["おります / いらっしゃいます","おります","Ada / sedang (merendah vs meninggikan)","おる untuk diri sendiri dan orang sekantor saat bicara ke luar. いらっしゃる untuk lawan bicara atau tamu.","田中は外出しております。","Tanaka sedang keluar."],
+  ["拝見する / ご覧になる","はいけんする","Melihat (saya) / melihat (Anda)","拝見 hanya untuk diri sendiri. ご覧 hanya untuk orang yang dihormati. Sering jadi jebakan.","資料を拝見しました。","Saya sudah melihat dokumennya."],
+  ["申す / おっしゃる","もうす","Berkata (saya) / berkata (Anda)","Ucapan atasan sendiri yang disampaikan ke pihak luar tetap pakai 申す.","山本がよろしくと申しておりました。","Yamamoto titip salam."],
+  ["ウチ・ソト","うちそと","Orang dalam dan orang luar","Saat bicara ke pihak luar, atasan sendiri disebut tanpa さん/部長 dan tindakannya direndahkan.","部長の田中はまもなく参ります。","Kepala bagian kami, Tanaka, segera datang."],
+  ["恐れ入りますが","おそれいりますが","Maaf merepotkan, tetapi ...","クッション言葉: bantalan sebelum meminta atau bertanya supaya tidak terdengar menyuruh.","恐れ入りますが、こちらでお待ちください。","Maaf, mohon tunggu di sini."],
+  ["あいにく","あいにく","Sayangnya","Dipakai sebelum memberi kabar yang tidak diharapkan lawan bicara.","あいにく、本日は満席でございます。","Sayangnya hari ini penuh."],
+  ["差し支えなければ","さしつかえなければ","Kalau tidak keberatan","Meminta informasi yang boleh saja ditolak.","差し支えなければ、ご連絡先を教えてください。","Kalau tidak keberatan, mohon kontaknya."],
+  ["ご査収ください","ごさしゅう","Mohon diterima dan diperiksa","Khusus untuk kiriman yang isinya perlu dicek: berkas, tagihan, penawaran.","見積書を添付しますので、ご査収ください。","Penawaran terlampir, mohon diperiksa."],
+  ["追って","おって","Menyusul nanti","Memberi tahu bahwa detail akan dikirim belakangan.","詳細は追ってご連絡いたします。","Detailnya kami kabari menyusul."],
+  ["何卒","なにとぞ","Dengan sangat (mohon)","Versi formal dari どうか; muncul di penutup surat.","何卒よろしくお願い申し上げます。","Mohon kerja samanya."],
+  ["ご了承ください","ごりょうしょう","Mohon dimaklumi","Memberi tahu keputusan yang sudah tetap dan meminta diterima. Bukan meminta izin.","売り切れの場合はご了承ください。","Mohon maklum jika habis."],
+  ["弊社・御社・貴社","へいしゃ・おんしゃ・きしゃ","Perusahaan kami / Anda","弊社 = kami (merendah). 御社 dipakai saat lisan, 貴社 saat tulisan.","貴社ますますご清栄のこととお喜び申し上げます。","Semoga perusahaan Anda makin maju."],
+  ["報連相","ほうれんそう","Lapor, kabari, konsultasi","報告 (lapor hasil), 連絡 (kabari info), 相談 (konsultasi sebelum memutuskan). Kebiasaan dasar di kantor Jepang.","トラブルはすぐに報連相してください。","Kalau ada masalah, segera laporkan."],
+  ["根回し","ねまわし","Melobi sebelum rapat","Bicara satu per satu dengan pihak terkait sebelum rapat supaya keputusan lancar. Asal katanya menyiapkan akar pohon sebelum dipindah.","会議の前に部長に根回ししておく。","Melobi kepala bagian sebelum rapat."],
+  ["稟議","りんぎ","Persetujuan berjenjang lewat dokumen","Usulan ditulis di 稟議書 lalu diedarkan ke atasan satu per satu untuk dicap.","稟議が通ったら発注します。","Kalau pengajuan disetujui, kami pesan."],
+  ["難色を示す","なんしょくをしめす","Tampak keberatan","Penolakan tidak langsung: belum bilang tidak, tetapi jelas kurang setuju.","先方は価格に難色を示している。","Pihak sana tampak keberatan soal harga."],
+  ["色をつける","いろをつける","Memberi sedikit tambahan atau keringanan","Ungkapan saat negosiasi: menambah bonus atau menurunkan harga sedikit. Tidak berhubungan dengan warna.","今回は少し色をつけておきます。","Kali ini saya beri sedikit tambahan."],
+  ["検討します","けんとうします","Akan kami pertimbangkan","Di bisnis Jepang sering berarti penolakan halus, terutama tanpa tenggat. Lihat konteksnya.","一度持ち帰って検討いたします。","Kami bawa pulang dulu untuk dipertimbangkan."],
+  ["結構です","けっこうです","Cukup / tidak usah / boleh","Artinya tergantung nada dan konteks: menolak (tidak usah) atau menyetujui (itu sudah baik).","いいえ、お茶は結構です。","Tidak usah tehnya, terima kasih."]
+];
