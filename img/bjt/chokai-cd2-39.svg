@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;} .m{font-family:"Consolas","Menlo",monospace;}</style><filter id="sh" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/></filter></defs><rect width="920" height="560" fill="#f8fafc"/>
+<rect x="24" y="20" width="872" height="68" rx="12" fill="#1e3a8a"/>
+<text x="44" y="50" font-size="22" font-weight="800" fill="#ffffff">セントラル貸し会議室 5階フロア見取り図</text>
+<text x="44" y="74" font-size="13.5" fill="#cbd5e1">各会議室・化粧室・受付および方角の案内</text>
+<rect x="788" y="38" width="92" height="32" rx="16" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)"/>
+<text x="834.0" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">フロア図</text>
+<rect x="24" y="104" width="872" height="432" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<!-- Compass Rose Top-Right -->
+<circle cx="826" cy="166" r="36" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+<polygon points="826,134 834,164 826,158 818,164" fill="#dc2626"/>
+<polygon points="826,198 834,168 826,174 818,168" fill="#94a3b8"/>
+<text x="826" y="124" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">北 (N)</text>
+<text x="826" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">南 (S)</text>
+<text x="776" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">西 (W)</text>
+<text x="876" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">東 (E)</text>
+
+<!-- West sun indicator strip -->
+<rect x="52" y="138" width="52" height="330" rx="8" fill="#ffedd5" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="78" y="212" text-anchor="middle" font-size="22">☀️</text>
+<text x="78" y="270" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c" transform="rotate(-90 78 270)">西側 全面窓（午後から西日）</text>
+
+<!-- Building outer frame -->
+<rect x="116" y="138" width="624" height="330" fill="#f8fafc" stroke="#0f172a" stroke-width="3.5"/>
+<!-- West glass window line -->
+<line x1="116" y1="146" x2="116" y2="460" stroke="#f97316" stroke-width="6"/>
+
+<!-- Top row: Reception/EV | Room 1 | Room 2 -->
+<rect x="118" y="140" width="206" height="114" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<text x="221" y="190" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">受付・エレベータ</text>
+<text x="221" y="216" text-anchor="middle" font-size="13" fill="#64748b">（出入口）</text>
+
+<rect x="324" y="140" width="208" height="114" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="428" y="204" text-anchor="middle" font-size="21" font-weight="800" fill="#1e3a8a">第1会議室</text>
+
+<rect x="532" y="140" width="206" height="114" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="635" y="204" text-anchor="middle" font-size="21" font-weight="800" fill="#1e3a8a">第2会議室</text>
+
+<!-- Middle row: Restroom | Corridor -->
+<rect x="118" y="254" width="206" height="96" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="221" y="298" text-anchor="middle" font-size="19" font-weight="800" fill="#92400e">🚻 化粧室</text>
+<text x="221" y="322" text-anchor="middle" font-size="12.5" fill="#b45309">（西側窓あり）</text>
+
+<rect x="324" y="254" width="414" height="96" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="531" y="308" text-anchor="middle" font-size="19" font-weight="700" fill="#64748b" letter-spacing="10">廊　下</text>
+
+<!-- Bottom row: Room 4 | Room 3 | Pantry -->
+<rect x="118" y="350" width="206" height="116" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="221" y="414" text-anchor="middle" font-size="21" font-weight="800" fill="#1e3a8a">第4会議室</text>
+
+<rect x="324" y="350" width="208" height="116" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="428" y="414" text-anchor="middle" font-size="21" font-weight="800" fill="#1e3a8a">第3会議室</text>
+
+<rect x="532" y="350" width="206" height="116" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<text x="635" y="414" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">☕ 給湯室</text>
+
+<!-- Footnote -->
+<rect x="52" y="484" width="816" height="38" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+<text x="460" y="508" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">※ 西側壁面は全面窓になっており、午後からは西日が当たります。</text>
+</svg>

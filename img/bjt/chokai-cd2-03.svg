@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;}</style></defs><rect width="920" height="460" fill="#f1f5f9"/><rect x="24" y="18" width="872" height="62" rx="12" fill="#334155"/><text x="44" y="46" font-size="20" font-weight="800" fill="#ffffff">状況イラスト（3番）</text><text x="44" y="69" font-size="13" fill="#cbd5e1">2人の社員がオフィスで話しています</text><rect x="24" y="94" width="872" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="44" y="114" width="832" height="304" rx="10" fill="#f8fafc"/>
+        <!-- Project board behind -->
+        <rect x="330" y="130" width="260" height="110" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+        <text x="460" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">新規企画ボード</text>
+        <line x1="360" y1="184" x2="560" y2="184" stroke="#cbd5e1" stroke-width="6"/>
+        <line x1="360" y1="208" x2="500" y2="208" stroke="#cbd5e1" stroke-width="6"/>
+        <line x1="355" y1="172" x2="565" y2="222" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+        <line x1="565" y1="172" x2="355" y2="222" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M248,374 Q250,302 290,296 Q330,302 332,374 Z" fill="#334155"/>
+      <polygon points="278,298 290,326 302,298" fill="#ffffff"/>
+      <polygon points="286,304 294,304 292,326 288,326" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="282" y="276" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="290" cy="258" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M266,254 Q268,230 290,231 Q312,230 314,254 Q302,244 290,246 Q278,244 266,254 Z" fill="#1e293b"/>
+      <circle cx="282" cy="258" r="2.6" fill="#0f172a"/>
+      <circle cx="298" cy="258" r="2.6" fill="#0f172a"/>
+      <line x1="284" y1="270" x2="296" y2="270" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M588,374 Q590,302 630,296 Q670,302 672,374 Z" fill="#1e40af"/>
+      <polygon points="618,298 630,326 642,298" fill="#ffffff"/>
+      <polygon points="626,304 634,304 632,326 628,326" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="622" y="276" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="630" cy="258" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M606,254 Q608,230 630,231 Q652,230 654,254 Q642,244 630,246 Q618,244 606,254 Z" fill="#1e293b"/>
+      <circle cx="622" cy="258" r="2.6" fill="#0f172a"/>
+      <circle cx="638" cy="258" r="2.6" fill="#0f172a"/>
+      <path d="M623,272 Q630,267 637,272" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        <text x="290" y="404" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">社員 A</text>
+        <text x="630" y="404" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">社員 B</text>
+        </svg>

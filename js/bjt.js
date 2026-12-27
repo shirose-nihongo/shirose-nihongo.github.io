@@ -17,7 +17,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const uid = () => CTX?.state?.user?.uid || "guest";
 const LS_KEY = () => `shirose-bjt-v1:${uid()}`;
 
-const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], syllabus: null, manifest: [], level: {}, kelas: {}, srs: {}, fcById: {}, fcByWord: {} };
+const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], sumizumi: { kata: [], bunpou: [], kataByW: {}, bpByP: {} }, svgCache: {}, syllabus: null, manifest: [], level: {}, kelas: {}, srs: {}, fcById: {}, fcByWord: {} };
 
 const ST = {
   tab: "ujian", // 'ujian' | 'flashcard' | 'silabus' | 'rangkuman'
@@ -129,13 +129,14 @@ async function ensureData() {
   if (!DATA.loading) {
     DATA.loading = Promise.all([
       fetch("./data/bjt/reading_bank.json").then(r => r.json()),
-      fetch("./data/bjt/listening_bank.json").then(r => r.json()),
-      fetch("./data/bjt/flashcards_index.json").then(r => r.json()),
+      fetch("./data/bjt/listening_bank.json?v=20261227k").then(r => r.json()),
+      fetch("./data/bjt/flashcards_index.json?v=20261227o").then(r => r.json()),
       fetch("./data/bunpou-bjt.json").then(r => r.json()),
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
       fetch("./data/bjt/level.json").then(r => r.json()),
       fetch("./data/bjt/kelas_kata.json").then(r => r.json()),
-    ]).then(([r, l, fc, bp, syl, level, kelas]) => {
+      fetch("./data/bjt/kamus_sumizumi.json?v=20261227o").then(r => r.ok ? r.json() : { kata: [], bunpou: [] }).catch(() => ({ kata: [], bunpou: [] })),
+    ]).then(([r, l, fc, bp, syl, level, kelas, sz]) => {
       DATA.kelas = kelas;
       DATA.reading = r;
       DATA.listening = l;
@@ -143,8 +144,13 @@ async function ensureData() {
       DATA.bunpou = bp;
       DATA.syllabus = syl;
       DATA.level = level;
+      const szKata = sz?.kata || [], szBp = sz?.bunpou || [];
+      DATA.sumizumi = { kata: szKata, bunpou: szBp, kataByW: {}, bpByP: {} };
+      szKata.forEach(x => { DATA.sumizumi.kataByW[x.w] = x; });
+      szBp.forEach(x => { DATA.sumizumi.bpByP[x.p] = x; });
       DATA.manifest = susunPaket();
       fc.forEach(x => { DATA.fcById[x.id] = x; DATA.fcByWord[x.front_jp] = x; });
+      _kamusAll = null;
       DATA.loaded = true;
     }).catch(e => { DATA.loading = null; throw e; });
   }
@@ -330,8 +336,20 @@ const CSS = `<style>
 .bjt-sub-line.active{background:rgba(239,106,154,.22);border-left:3px solid var(--pink);}
 .bjt-box{background:rgba(13,16,36,.55);border:1px solid var(--border-light);border-radius:12px;padding:14px;margin-top:12px;}
 .bjt-box h4{margin:0 0 8px;font-size:13.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;}
-.bjt-inline-term{background:rgba(34,211,238,.16);color:#67e8f9;border:1px solid rgba(34,211,238,.4);border-radius:6px;padding:1px 6px;font-weight:700;cursor:pointer;font-size:.95em;margin:0 1px;}
+.bjt-inline-term{display:inline;background:rgba(34,211,238,.15);color:#67e8f9;border:1px solid rgba(34,211,238,.38);border-radius:5px;padding:0 5px;font-weight:700;cursor:pointer;font-size:.96em;margin:0 1px;line-height:1.5;}
 .bjt-inline-term:hover{background:var(--cyan);color:#0d1024;}
+.bjt-inline-term.bp{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.48);text-decoration:underline dotted rgba(252,211,77,.65);}
+.bjt-inline-term.bp:hover{background:var(--gold);color:#0d1024;}
+.bjt-inline-term.sz{background:rgba(139,92,246,.12);color:#ddd6fe;border:1px dashed rgba(167,139,250,.4);font-weight:600;}
+.bjt-inline-term.sz:hover{background:#8b5cf6;color:#fff;}
+.bjt-inline-term.saved{box-shadow:0 0 0 1.5px var(--gold);}
+.bjt-svg-live svg{display:block;width:100%;height:auto;max-height:540px;border-radius:10px;background:#fff;user-select:none;}
+.bjt-svg-live.zoom svg{max-height:84vh;max-width:94vw;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.bjt-svg-hit{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;}
+.bjt-svg-hit.kt{text-decoration-color:#0284c7;}
+.bjt-svg-hit.bp{text-decoration-color:#d97706;}
+.bjt-svg-hit.sz{text-decoration-color:#7c3aed;}
+.bjt-svg-hit:hover{fill:#db2777 !important;text-decoration-style:solid;}
 .bjt-sc-item{border:1px solid var(--border-light);border-radius:10px;background:rgba(22,27,54,.75);margin-bottom:7px;overflow:hidden;}
 .bjt-sc-item.clue{border-left:4px solid var(--green);}
 .bjt-sc-item.trap{border-left:4px solid var(--orange);}
@@ -376,6 +394,7 @@ function renderTopHeader() {
       <div class="bjt-row">
         <span class="bjt-tag g">Dijawab: ${done}/${allQ.length} (${done ? Math.round(ok/done*100) : 0}%)</span>
         <span class="bjt-tag b">Flashcard Hafal: ${mast}/${DATA.flashcards.length + DATA.bunpou.length}</span>
+        <button type="button" class="btn sm ghost" onclick="window.__bjtOpenSimpan()">⭐ Hafalan Soal (${kartuSimpanan().length})</button>
         <button class="btn sm ghost" onclick="route('pilih-level')">← Menu Utama</button>
       </div>
     </div>
@@ -528,24 +547,243 @@ function pulihkanSesi() {
   Object.assign(ST, { tab: "ujian", examId: sesi.examId, mode: "exam", examSubmitted: false, view: "run", qIndex: 0, saring: "all" });
 }
 
-// Kata yang ada di kosakata BJT jadi tombol (cocokkan yang terpanjang dulu).
-let _kamus = null;
-function klikKata(teks) {
-  if (!_kamus) {
-    _kamus = new Map();
-    for (const f of DATA.flashcards) { const k = f.front_jp.replace(/[〜～]/g, ""); if (k.length > 1 && /[\u3400-\u9fff\u30a0-\u30ff]/.test(k)) _kamus.set(k, f); }
+// Mesin klik sumizumi: semua Kotoba BJT (1.052) + Bunpou BJT (247) + Sumizumi JLPT N1-N5 (1.458 kata + 223 bunpou) + fallback kata Kanji/Katakana.
+let _kamusAll = null;
+const _segJa = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
+const _jpRe = /[\u3400-\u9fff\u30a0-\u30ff]/;
+const _escJs = (s) => esc(String(s ?? "")).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+function buildKamusAll() {
+  if (_kamusAll) return _kamusAll;
+  const m = new Map();
+  // 1. BJT Bunpou (247)
+  DATA.bunpou.forEach((b, idx) => {
+    for (const seg of String(b.pola || "").split(/[／/・、\s]+/)) {
+      const k = seg.replace(/[〜～（）()【】「」]/g, "").trim();
+      if (k.length < 2) continue;
+      if (k.length <= 2 && !_jpRe.test(k)) continue;
+      if (!m.has(k)) m.set(k, { jenis: "bunpou", id: idx, key: `bjtbp:${b.pola}`, isBp: true });
+    }
+  });
+  // 2. BJT Kotoba (1.052)
+  for (const f of DATA.flashcards) {
+    const k = String(f.front_jp || "").replace(/[〜～（）()]/g, "").trim();
+    if (k.length < 2) continue;
+    if (!_jpRe.test(k) && k.length < 3) continue;
+    if (!m.has(k)) m.set(k, { jenis: "kata", id: f.id, key: f.id, isBp: false });
+  }
+  // 3. Sumizumi JLPT Bunpou (223)
+  for (const b of (DATA.sumizumi?.bunpou || [])) {
+    for (const k of (b.k || [])) {
+      if (k.length < 2 || (k.length <= 2 && !_jpRe.test(k))) continue;
+      if (!m.has(k)) m.set(k, { jenis: "szbp", id: b.p, key: `szb:${b.p}`, isBp: true });
+    }
+  }
+  // 4. Sumizumi JLPT Kotoba (1.458)
+  for (const x of (DATA.sumizumi?.kata || [])) {
+    const k = String(x.w || "").trim();
+    if (k.length >= 2 && !m.has(k)) m.set(k, { jenis: "szkata", id: k, key: `szk:${k}`, isBp: false });
+  }
+  _kamusAll = m;
+  return m;
+}
+
+function tokenizeJp(teks, extraVocab = []) {
+  const kamus = buildKamusAll();
+  const extra = new Map();
+  for (const v of (extraVocab || [])) {
+    const w = String(v?.word || "").replace(/[〜～（）()]/g, "").split(/[／/・]/)[0].trim();
+    if (w.length >= 2 && !kamus.has(w)) {
+      const fc = findFc(v.fc_id || v.word);
+      if (fc) extra.set(w, { jenis: "kata", id: fc.id, key: fc.id, isBp: false });
+      else extra.set(w, { jenis: "szc", id: w, key: `szc:${w}`, isBp: false, hint: v.meaning_id || "", rd: v.reading || "" });
+    }
   }
   const t = String(teks || "");
-  let out = "";
+  const out = [];
+  const pushUnmatched = (chunk) => {
+    if (!chunk) return;
+    if (!_jpRe.test(chunk)) { out.push({ text: chunk, hit: null }); return; }
+    if (_segJa) {
+      for (const seg of _segJa.segment(chunk)) {
+        const w = seg.segment;
+        if (seg.isWordLike && w.length >= 2 && _jpRe.test(w)) {
+          out.push({ text: w, hit: { jenis: "szc", id: w, key: `szc:${w}`, isBp: false } });
+        } else {
+          out.push({ text: w, hit: null });
+        }
+      }
+      return;
+    }
+    let last = 0;
+    for (const m of chunk.matchAll(/[\u3400-\u9fff]{2,8}|[\u30a0-\u30ff]{2,10}/g)) {
+      if (m.index > last) out.push({ text: chunk.slice(last, m.index), hit: null });
+      out.push({ text: m[0], hit: { jenis: "szc", id: m[0], key: `szc:${m[0]}`, isBp: false } });
+      last = m.index + m[0].length;
+    }
+    if (last < chunk.length) out.push({ text: chunk.slice(last), hit: null });
+  };
+
+  let buf = "";
   for (let i = 0; i < t.length;) {
-    let n = Math.min(14, t.length - i);
-    while (n > 1 && !_kamus.has(t.slice(i, i + n))) n--;
-    const f = n > 1 ? _kamus.get(t.slice(i, i + n)) : null;
-    if (!f) { out += esc(t[i++]); continue; }
-    out += `<button type="button" class="bjt-inline-term" onclick="window.__bjtModal('','${esc(f.id)}')">${esc(t.slice(i, i + n))}</button>`;
-    i += n;
+    let hit = null, matchLen = 0;
+    const maxN = Math.min(16, t.length - i);
+    for (let n = maxN; n >= 2; n--) {
+      const sub = t.slice(i, i + n);
+      const h = kamus.get(sub) || extra.get(sub);
+      if (h) { hit = h; matchLen = n; break; }
+    }
+    if (hit) {
+      if (buf) { pushUnmatched(buf); buf = ""; }
+      out.push({ text: t.slice(i, i + matchLen), hit });
+      i += matchLen;
+    } else {
+      buf += t[i++];
+    }
   }
+  if (buf) pushUnmatched(buf);
   return out;
+}
+
+function klikKata(teks, extraVocab = []) {
+  return tokenizeJp(teks, extraVocab).map(({ text, hit }) => {
+    if (!hit) return esc(text);
+    const saved = Boolean(ST.simpan[hit.key]);
+    const cls = `bjt-inline-term${hit.isBp ? " bp" : ""}${hit.jenis === "szc" ? " sz" : ""}${saved ? " saved" : ""}`;
+    const ttl = hit.isBp ? "Bunpou — klik untuk belajar & simpan" : "Kosakata — klik untuk belajar & simpan";
+    return `<span role="button" tabindex="0" class="${cls}" title="${ttl}" onclick="event.stopPropagation();window.__bjtTap('${hit.jenis}','${_escJs(hit.id)}','${_escJs(hit.hint || "")}','${_escJs(hit.rd || "")}')">${esc(text)}</span>`;
+  }).join("");
+}
+
+async function hydrateSvgContainer(container, url, extraVocab = [], isZoom = false) {
+  if (!container || !url) return;
+  try {
+    let raw = DATA.svgCache[url];
+    if (!raw) {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      raw = await res.text();
+      DATA.svgCache[url] = raw;
+    }
+    if (!container.isConnected) return;
+    let safeRaw = raw.replace(/<script[\s\S]*?<\/script>/gi, "");
+    // Scope embedded <style> so SVG rules never leak to main document
+    safeRaw = safeRaw.replace(/text\{/g, ".bjt-svg-live svg text{").replace(/\.m\{/g, ".bjt-svg-live svg .m{");
+    if (isZoom) safeRaw = safeRaw.replace(/id="sh"/g, 'id="sh-z"').replace(/url\(#sh\)/g, "url(#sh-z)");
+    const doc = new DOMParser().parseFromString(safeRaw, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (!svg || svg.nodeName.toLowerCase() !== "svg") return;
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const processNode = (el) => {
+      const children = Array.from(el.childNodes);
+      for (const ch of children) {
+        if (ch.nodeType === 3) {
+          const val = ch.nodeValue || "";
+          if (!_jpRe.test(val)) continue;
+          const toks = tokenizeJp(val, extraVocab);
+          if (!toks.some(x => x.hit)) continue;
+          const frag = doc.createDocumentFragment();
+          for (const { text, hit } of toks) {
+            if (!hit) {
+              frag.appendChild(doc.createTextNode(text));
+            } else {
+              const ts = doc.createElementNS(SVG_NS, "tspan");
+              ts.setAttribute("class", `bjt-svg-hit ${hit.isBp ? "bp" : (hit.jenis === "szc" ? "sz" : "kt")}`);
+              ts.setAttribute("data-j", hit.jenis);
+              ts.setAttribute("data-id", String(hit.id));
+              if (hit.hint) ts.setAttribute("data-hint", hit.hint);
+              if (hit.rd) ts.setAttribute("data-rd", hit.rd);
+              ts.textContent = text;
+              frag.appendChild(ts);
+            }
+          }
+          el.replaceChild(frag, ch);
+        } else if (ch.nodeType === 1 && ch.tagName.toLowerCase() === "tspan") {
+          processNode(ch);
+        }
+      }
+    };
+    svg.querySelectorAll("text").forEach(processNode);
+    const imported = document.importNode(svg, true);
+    imported.addEventListener("click", (e) => {
+      const hit = e.target?.closest?.(".bjt-svg-hit");
+      if (!hit) return;
+      e.stopPropagation();
+      window.__bjtTap(hit.dataset.j, hit.dataset.id, hit.dataset.hint || "", hit.dataset.rd || "");
+    });
+    container.innerHTML = "";
+    container.appendChild(imported);
+  } catch (e) {
+    console.warn("bjt svg hydrate:", e);
+  }
+}
+
+function ekstrakSumizumiSoal(q) {
+  const kamus = buildKamusAll();
+  const cleanNote = String(q.context_visual_note_id || "").replace(/\[(?:資料・図表|Skenario Visual)[^\]]*\]/g, "");
+  const full = [
+    q.question_prompt, q.passage, cleanNote, q.explanation_summary_id, q.official_note_jp,
+    ...(q.options || []),
+    ...(q.option_breakdown || []).flatMap(b => [b.text, b.reason_id]),
+    ...(q.subtitles || []).flatMap(s => [s.jp, s.script_note_id])
+  ].filter(Boolean).join("\n");
+  const bpList = [], kataList = [], seen = new Set();
+  const pushHit = (h) => {
+    if (!h || seen.has(h.key)) return;
+    seen.add(h.key);
+    if (h.isBp) bpList.push(h);
+    else kataList.push(h);
+  };
+  for (const v of (q.vocab_notes || [])) {
+    const fc = findFc(v.fc_id || v.word);
+    if (fc) pushHit({ jenis: "kata", id: fc.id, key: fc.id, isBp: false });
+  }
+  for (const s of (q.subtitles || [])) {
+    for (const h of (s.vocab_hits || [])) {
+      const fc = findFc(h.fc_id || h.word);
+      if (fc) pushHit({ jenis: "kata", id: fc.id, key: fc.id, isBp: false });
+    }
+  }
+  for (let i = 0; i < full.length;) {
+    let hit = null, matchLen = 0;
+    const maxN = Math.min(16, full.length - i);
+    for (let n = maxN; n >= 2; n--) {
+      const h = kamus.get(full.slice(i, i + n));
+      if (h) { hit = h; matchLen = n; break; }
+    }
+    if (hit) { pushHit(hit); i += matchLen; } else i++;
+  }
+  return { bpList, kataList };
+}
+
+function infoItem(jenis, id) {
+  if (jenis === "kata") {
+    const x = DATA.fcById[id];
+    if (!x) return null;
+    return { jenis, id, key: x.id, badge: "BJT · KOTOBA", judul: x.front_jp, baca: x.reading !== x.front_jp ? (x.reading || "") : "", arti: x.back_id || "", mirip: x.mirip || "", penjelasan: "", rumus: "", contoh: x.example_jp || "", artiContoh: x.example_id || "", speak: x.reading || x.front_jp };
+  }
+  if (jenis === "bunpou") {
+    const x = DATA.bunpou[Number(id)];
+    if (!x) return null;
+    return { jenis, id: Number(id), key: `bjtbp:${x.pola}`, badge: `BJT · BUNPOU${x.bagian ? " · " + x.bagian : ""}`, judul: x.pola, baca: "", arti: x.arti || "", mirip: x.mirip || "", penjelasan: x.penjelasan || "", rumus: x.rumus || "", contoh: x.contoh || "", artiContoh: x.arti_contoh || "", speak: x.contoh || x.pola };
+  }
+  if (jenis === "szkata") {
+    const x = DATA.sumizumi?.kataByW?.[id];
+    if (!x) return null;
+    return { jenis, id, key: `szk:${x.w}`, badge: `SUMIZUMI · ${x.lv || "JP"} KOTOBA`, judul: x.w, baca: x.r !== x.w ? (x.r || "") : "", arti: x.a || "", mirip: x.m || "", kanji: x.kj || "", penjelasan: "", rumus: "", contoh: x.ex || "", artiContoh: x.exi || "", speak: x.r || x.w };
+  }
+  if (jenis === "szbp") {
+    const x = DATA.sumizumi?.bpByP?.[id];
+    if (!x) return null;
+    return { jenis, id, key: `szb:${x.p}`, badge: `SUMIZUMI · ${x.lv || "JP"} BUNPOU`, judul: x.p, baca: "", arti: x.a || "", mirip: x.m || "", kanji: "", penjelasan: x.pen || "", rumus: x.ru || "", contoh: x.ex || "", artiContoh: x.exi || "", speak: x.ex || x.p };
+  }
+  if (jenis === "szc") {
+    const saved = ST.simpan[`szc:${id}`];
+    const obj = (saved && typeof saved === "object") ? saved : {};
+    return { jenis, id, key: `szc:${id}`, badge: "SUMIZUMI · CATATAN KATA", judul: String(id), baca: obj.r || "", arti: obj.a || "", mirip: "", penjelasan: "", rumus: "", contoh: obj.ex || "", artiContoh: "", speak: String(id), custom: true };
+  }
+  return null;
 }
 
 function renderUjianRunner() {
@@ -555,11 +793,11 @@ function renderUjianRunner() {
   if (ST.qIndex >= list.length) ST.qIndex = 0;
 
   const q = list[ST.qIndex];
-  const isListening = meta.skill !== "reading";
+  const isListening = Boolean(q.audio_rel_path);
   const selected = ST.answers[q.id];
   const revealed = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[q.id]);
   const tertutup = ST.mode === "exam" && !ST.examSubmitted;
-  const teksSoal = (t) => ST.mode === "study" || ST.examSubmitted ? klikKata(t) : esc(t);
+  const teksSoal = (t) => ST.mode === "study" || ST.examSubmitted ? klikKata(t, q.vocab_notes) : esc(t);
   const subMode = tertutup ? "hidden" : revealed && ST.subtitleMode === "hidden" ? "bilingual" : ST.subtitleMode;
 
   const doneCount = list.filter(x => ST.answers[x.id] !== undefined).length;
@@ -595,8 +833,8 @@ function renderUjianRunner() {
           <div class="bjt-sub-line" onclick="window.__bjtSubClick(${i}, ${s.start || 0}, ${s.end || 0})">
             <span style="font-size:11px;font-family:monospace;color:var(--gray);">${fmtSec(s.start)}</span>
             <div>
-              <div style="font-size:14px;font-weight:600;">${esc(s.jp)}</div>
-              ${subMode === "bilingual" && s.id ? `<div style="font-size:12px;color:var(--gray);">${esc(s.id)}</div>` : ""}
+              <div style="font-size:14px;font-weight:600;">${tertutup ? esc(s.jp) : klikKata(s.jp, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>
+              ${subMode === "bilingual" && s.id ? `<div style="font-size:12px;color:var(--gray);">${tertutup ? esc(s.id) : klikKata(s.id, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>` : ""}
             </div>
             <button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtSpeak('${esc(s.jp).replace(/'/g, "\\'")}')">🔊</button>
           </div>
@@ -620,7 +858,15 @@ function renderUjianRunner() {
         </div>
         <div class="bjt-sub-box">${subLinesHtml}</div>
       </div>
-      ${q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${teksSoal(q.context_visual_note_id)}</div>` : ""}
+      ${q.visual_image ? `<div style="background:rgba(13,16,36,.65);border:1px solid var(--border-light);border-radius:14px;padding:12px;margin:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--gold);">
+          <span>${q.category === "part1_sec1" ? "🖼️ Ilustrasi Situasi (情景描写)" : (q.id === "chokai-cd1-36" ? "📐 Gambar 図面・看板 (聴解)" : "🖼️ Lembar 資料・図表・チラシ (聴読解)")}${!tertutup && q.visual_image.endsWith(".svg") ? ` <span style="font-size:11.5px;color:var(--cyan);font-weight:600;">· ✨ Kata/bunpou di gambar bisa diklik langsung!</span>` : ""}</span>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227n')">🔍 Perbesar</button>
+        </div>
+        ${!tertutup && q.visual_image.endsWith(".svg")
+          ? `<div id="bjt-svg-live" class="bjt-svg-live" data-src="./${esc(q.visual_image)}?v=20261227n"><img src="./${esc(q.visual_image)}?v=20261227n" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;" /></div>`
+          : `<img src="./${esc(q.visual_image)}?v=20261227n" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227n')" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in;" />`}
+      </div>` : (q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${teksSoal(q.context_visual_note_id)}</div>` : "")}
     `;
   } else {
     mediaHtml = `
@@ -631,16 +877,28 @@ function renderUjianRunner() {
     `;
   }
 
-  // Options
-  const optsHtml = (q.options || []).map((opt, idx) => {
-    const n = idx + 1;
-    let cls = "bjt-opt";
-    if (revealed) {
-      if (n === q.answer) cls += " ok";
-      else if (selected === n) cls += " ng";
-    } else if (selected === n) cls += " sel";
-    return `<button type="button" class="${cls}" onclick="window.__bjtPick(${n})"><span class="bjt-optn">${n}</span><span>${esc(opt)}</span></button>`;
-  }).join("");
+  // Options: di 聴解 Part 1 (Sec 1 情景描写, Sec 2 会話応答/Respon, Sec 3 総合聴解) semua opsi 1-4 dibacakan di audio,
+  // jadi sebelum dijawab/dibuka pembahasan hanya tampil tombol 1 2 3 4 tanpa teks (persis format BJT asli).
+  // Setelah dijawab/pembahasan dibuka, teks penuh opsi tampil & semua kotoba/bunpou bisa diklik.
+  const audioOnlyOpts = !revealed && /^part1_sec[123]$/.test(q.category || "");
+  const optsHtml = audioOnlyOpts
+    ? `<div style="font-size:12.5px;color:var(--gray);margin-bottom:8px;">🎧 Pilihan <b>1–4</b> dibacakan langsung di audio — pilih nomor jawabanmu di bawah (teks &amp; pembahasan muncul setelah menjawab).</div>
+       <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
+         ${(q.options || []).map((_, idx) => {
+           const n = idx + 1;
+           const cls = `bjt-opt${selected === n ? " sel" : ""}`;
+           return `<button type="button" class="${cls}" style="justify-content:center;align-items:center;padding:16px 8px;margin-bottom:0;" onclick="window.__bjtPick(${n})"><span class="bjt-optn" style="min-width:34px;height:34px;font-size:16px;">${n}</span></button>`;
+         }).join("")}
+       </div>`
+    : (q.options || []).map((opt, idx) => {
+        const n = idx + 1;
+        let cls = "bjt-opt";
+        if (revealed) {
+          if (n === q.answer) cls += " ok";
+          else if (selected === n) cls += " ng";
+        } else if (selected === n) cls += " sel";
+        return `<button type="button" class="${cls}" onclick="window.__bjtPick(${n})"><span class="bjt-optn">${n}</span><span>${tertutup ? esc(opt) : klikKata(opt, q.vocab_notes)}</span></button>`;
+      }).join("");
 
   // Revealed Pembahasan + Clickable Script Breakdown + Enter Pembelajaran
   let explainHtml = "";
@@ -672,14 +930,14 @@ function renderUjianRunner() {
                 <span style="font-size:11px;font-family:monospace;color:var(--gray);">${fmtSec(s.start)}</span>
                 <div>
                   <span class="bjt-tag ${s.role === "clue" ? "g" : (s.role === "trap" ? "w" : "b")}">${esc(s.role_label_id || "💬 Script")}</span>
-                  <div style="font-weight:700;font-size:14.5px;margin-top:4px;">${esc(s.jp)}</div>
-                  ${s.id ? `<div style="font-size:12.5px;color:var(--gray);margin-top:2px;">${esc(s.id)}</div>` : ""}
+                  <div style="font-weight:700;font-size:14.5px;margin-top:4px;">${klikKata(s.jp, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>
+                  ${s.id ? `<div style="font-size:12.5px;color:var(--gray);margin-top:2px;">${klikKata(s.id, [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>` : ""}
                 </div>
                 <span style="font-size:12px;color:var(--gold);font-weight:700;">${open ? "▲ Tutup" : "▼ Bedah"}</span>
               </button>
               ${open ? `
                 <div class="bjt-sc-det">
-                  <div style="font-size:13.5px;margin-bottom:8px;"><b style="color:var(--cyan);">🔍 Pembahasan Baris:</b> ${esc(s.script_note_id || "")}</div>
+                  <div style="font-size:13.5px;margin-bottom:8px;"><b style="color:var(--cyan);">🔍 Pembahasan Baris:</b> ${klikKata(s.script_note_id || "", [...(q.vocab_notes || []), ...(s.vocab_hits || [])])}</div>
                   <div class="bjt-row" style="margin-bottom:8px;">
                     <button type="button" class="btn sm" onclick="window.__bjtPlayClip(${s.start || 0}, ${s.end || 0})">▶ Putar Klip MP3 (${fmtSec(s.start)}–${fmtSec(s.end)})</button>
                     <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(s.jp).replace(/'/g, "\\'")}')">🗣️ Putar TTS Baris Ini</button>
@@ -700,9 +958,9 @@ function renderUjianRunner() {
       <div style="padding:10px 12px;border-radius:10px;border:1px solid ${b.is_correct ? "var(--green)" : "var(--border-light)"};background:${b.is_correct ? "rgba(16,185,129,.12)" : "rgba(22,27,54,.7)"};margin-bottom:8px;">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
           <span class="bjt-tag ${b.is_correct ? "g" : "r"}">${b.is_correct ? "✓ BENAR" : "✗ SALAH"} · Opsi ${b.option}</span>
-          <b>${esc(b.text)}</b>
+          <b>${klikKata(b.text, q.vocab_notes)}</b>
         </div>
-        <div style="font-size:13.5px;">${clickableExplainHtml(b.reason_id, q.vocab_notes)}</div>
+        <div style="font-size:13.5px;">${klikKata(b.reason_id, q.vocab_notes)}</div>
         <div class="bjt-row" style="margin-top:8px;">
           <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(b.text).replace(/'/g, "\\'")}')">🔊 Dengar Opsi (TTS)</button>
           <button type="button" class="btn sm ghost" onclick="window.__bjtLearnOpt('${esc(b.text).replace(/'/g, "\\'")}')">📚 Pelajari Opsi Ini →</button>
@@ -710,21 +968,38 @@ function renderUjianRunner() {
       </div>
     `).join("");
 
-    const vocabChips = (q.vocab_notes || []).length ? `
+    const { bpList, kataList } = ekstrakSumizumiSoal(q);
+    const renderChipList = (items) => items.map(h => {
+      const it = infoItem(h.jenis, h.id);
+      if (!it) return "";
+      const saved = Boolean(ST.simpan[it.key]);
+      return `
+        <div class="bjt-vchip" style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;${saved ? "border-color:var(--gold);" : ""}" onclick="window.__bjtTap('${it.jenis}','${_escJs(it.id)}')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+              <span class="bjt-tag ${h.isBp ? "w" : "b"}" style="font-size:10px;">${esc(it.badge)}</span>
+              <button type="button" class="btn sm ${saved ? "gold" : "ghost"}" style="padding:2px 8px;font-size:11px;min-height:24px;" onclick="event.stopPropagation();window.__bjtToggleSimpanKey('${_escJs(it.key)}')" title="Simpan ke Hafalan Khusus Soal (terpisah dari hafalan utama)">${saved ? "★ Tersimpan" : "☆ Simpan"}</button>
+            </div>
+            <div style="margin-top:4px;"><b>${esc(it.judul)}</b> <span style="font-size:12px;color:var(--cyan);">${esc(it.baca)}</span></div>
+            <div style="font-size:12.5px;color:var(--gray);margin-top:2px;">${esc(it.arti)}</div>
+            ${it.mirip ? `<div style="font-size:12px;color:var(--gold);margin-top:3px;font-weight:700;">💡 ${esc(it.mirip)}</div>` : (it.kanji ? `<div style="font-size:11.5px;color:#94a3b8;margin-top:3px;">🈷️ ${esc(it.kanji)}</div>` : "")}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const sumizumiPanel = (bpList.length || kataList.length) ? `
       <div class="bjt-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h4 style="margin:0;">📚 Kosakata &amp; Ekspresi Kunci (Klik untuk Masuk Pembelajaran)</h4>
-          <button type="button" class="btn sm" onclick="window.__bjtEnterQuestionDeck()">🚀 Pelajari Semua di Flashcard →</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h4 style="margin:0;">🔎 Semua Kotoba &amp; Bunpou Sumizumi di Soal Ini (${bpList.length} Bunpou · ${kataList.length} Kotoba)</h4>
+          <div class="bjt-row">
+            <button type="button" class="btn sm gold" onclick="window.__bjtSimpanSemuaSoal()">⭐ Simpan Semua ke Hafalan Khusus</button>
+            <button type="button" class="btn sm ghost" onclick="window.__bjtOpenSimpan()">🃏 Buka Hafalan Khusus (${kartuSimpanan().length})</button>
+          </div>
         </div>
-        <div class="bjt-vgrid">
-          ${q.vocab_notes.map(v => `
-            <button type="button" class="bjt-vchip" onclick="window.__bjtModal('${esc(v.word).replace(/'/g, "\\'")}','${esc(v.fc_id || "")}')">
-              <div><b>${esc(v.word)}</b> <span style="font-size:12px;color:var(--cyan);">${esc(v.reading || "")}</span></div>
-              <div style="font-size:12.5px;color:var(--gray);margin-top:3px;">${esc(v.meaning_id)}</div>
-              <div style="font-size:11px;color:var(--pink-light);font-weight:700;margin-top:5px;">${v.freq ? `Muncul di ${v.freq} soal · ` : ""}Pelajari →</div>
-            </button>
-          `).join("")}
-        </div>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:10px;">Klik kartu mana saja untuk lihat detail &amp; TTS, atau tekan <b>☆ Simpan</b> untuk masuk ke <b>Hafalan Khusus Soal</b> (terpisah dari hafalan utama).</div>
+        ${bpList.length ? `<div style="font-size:12px;font-weight:800;color:var(--gold);margin:6px 0;">📘 BUNPOU &amp; POLA (${bpList.length})</div><div class="bjt-vgrid" style="margin-bottom:10px;">${renderChipList(bpList)}</div>` : ""}
+        ${kataList.length ? `<div style="font-size:12px;font-weight:800;color:var(--cyan);margin:6px 0;">📖 KOTOBA &amp; KOSAKATA SUMIZUMI (${kataList.length})</div><div class="bjt-vgrid">${renderChipList(kataList)}</div>` : ""}
       </div>
     ` : "";
 
@@ -732,29 +1007,29 @@ function renderUjianRunner() {
       <div style="margin-top:16px;">
         <div style="padding:12px 16px;border-radius:12px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;${bannerStyle}">
           <span>${bannerTxt}</span>
-          <span>正答: [${q.answer}] ${esc((q.options || [])[q.answer - 1] || "")}</span>
+          <span>正答: [${q.answer}] ${klikKata((q.options || [])[q.answer - 1] || "", q.vocab_notes)}</span>
         </div>
 
         <div class="bjt-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <h4 style="margin:0;">💡 Pembahasan Detail (Klik kata yang disorot untuk langsung belajar)</h4>
-            <button type="button" class="btn sm" onclick="window.__bjtEnterQuestionDeck()">📚 Masuk Pembelajaran Soal Ini →</button>
+            <h4 style="margin:0;">💡 Pembahasan Detail (Klik kata <span style="color:#67e8f9;">biru=kotoba</span> / <span style="color:#fcd34d;">emas=bunpou</span> untuk belajar &amp; simpan)</h4>
+            <button type="button" class="btn sm gold" onclick="window.__bjtOpenSimpan()">⭐ Hafalan Khusus Soal (${kartuSimpanan().length})</button>
           </div>
-          <div style="font-size:14.5px;line-height:1.7;">${clickableExplainHtml(q.explanation_summary_id, q.vocab_notes)}</div>
+          <div style="font-size:14.5px;line-height:1.7;">${klikKata(q.explanation_summary_id, q.vocab_notes)}</div>
         </div>
 
         ${scriptAccordion}
 
-        ${q.translation_id ? `<div class="bjt-box"><h4>🌐 Terjemahan / Ringkasan</h4><div style="font-size:14px;white-space:pre-wrap;">${esc(q.translation_id)}</div></div>` : ""}
+        ${q.translation_id ? `<div class="bjt-box"><h4>🌐 Terjemahan / Ringkasan</h4><div style="font-size:14px;white-space:pre-wrap;">${klikKata(q.translation_id, q.vocab_notes)}</div></div>` : ""}
 
         <div class="bjt-box">
           <h4>🔍 Bedah Semua 4 Opsi</h4>
           ${breakdownHtml}
         </div>
 
-        ${q.official_note_jp ? `<div class="bjt-box"><h4>📖 Catatan Resmi Buku (解法)</h4><div style="font-size:14px;">${esc(q.official_note_jp)}</div></div>` : ""}
+        ${q.official_note_jp ? `<div class="bjt-box"><h4>📖 Catatan Resmi Buku (解法)</h4><div style="font-size:14px;line-height:1.7;">${klikKata(q.official_note_jp, q.vocab_notes)}</div></div>` : ""}
 
-        ${vocabChips}
+        ${sumizumiPanel}
       </div>
     `;
   }
@@ -827,7 +1102,39 @@ function kartuBunpou(b, i) {
   return { tipe: "ssw", no: i + 1, idx: i, skey: `bjtbp:${b.pola}`, badge: "BJT · BUNPOU", front: b.pola, reading: "", back: [b.arti, b.mirip].filter(Boolean).join(" · "), fungsi: [b.penjelasan, b.contoh && `${b.contoh} — ${b.arti_contoh || ""}`].filter(Boolean).join(" ") };
 }
 function kartuSimpanan() {
-  return [...DATA.flashcards.filter(f => ST.simpan[f.id]).map(kartuKata), ...DATA.bunpou.map(kartuBunpou).filter((k) => ST.simpan[k.skey])];
+  const out = [];
+  let idx = 0;
+  for (const [k, val] of Object.entries(ST.simpan || {})) {
+    if (!val) continue;
+    let it = null;
+    if (k.startsWith("bjtbp:")) {
+      const pola = k.slice(6);
+      const bi = DATA.bunpou.findIndex(b => b.pola === pola);
+      if (bi >= 0) it = infoItem("bunpou", bi);
+    } else if (k.startsWith("szk:")) {
+      it = infoItem("szkata", k.slice(4));
+    } else if (k.startsWith("szb:")) {
+      it = infoItem("szbp", k.slice(4));
+    } else if (k.startsWith("szc:")) {
+      it = infoItem("szc", k.slice(4));
+    } else if (DATA.fcById[k]) {
+      it = infoItem("kata", k);
+    }
+    if (!it) continue;
+    out.push({
+      tipe: "ssw",
+      no: idx + 1,
+      idx: idx++,
+      _simpanKey: k,
+      skey: `bjtsimpan:${k}`, // TERPISAH dari progres hafalan utama (bjt:* / JLPT / SSW)
+      badge: `KHUSUS SOAL · ${it.badge}`,
+      front: it.judul,
+      reading: it.baca || "",
+      back: [it.arti || "(belum ada arti — klik edit di modal)", it.mirip].filter(Boolean).join(" · "),
+      fungsi: [it.penjelasan, it.rumus && `📐 ${it.rumus}`, it.contoh && `${it.contoh}${it.artiContoh ? ` — ${it.artiContoh}` : ""}`].filter(Boolean).join(" ")
+    });
+  }
+  return out;
 }
 async function hafalkan(items, mode) {
   window.__sswSlug = () => "bjt";
@@ -865,13 +1172,32 @@ function renderFlashcardTab() {
   const nomor = Array.from({ length: Math.ceil(dasar.length / PER_KELOMPOK) }, (_, i) => chip("nomor", i, `${i * PER_KELOMPOK + 1}–${Math.min((i + 1) * PER_KELOMPOK, dasar.length)}`)).join("");
   const adaKelas = !ST.fcDeckIds && (ST.materi === "semua" || ST.materi === "kosakata");
   const mulai = (mode, label, cls) => `<button type="button" class="btn ${cls}" ${pool.length < (mode === "flashcard" ? 1 : 2) ? "disabled" : ""} onclick="window.__bjtHafal('${mode}')">${label}</button>`;
+  const simpanList = ST.materi === "simpan" && !ST.fcDeckIds ? `
+    <div style="margin-top:12px;padding:12px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div><b>⭐ Hafalan Khusus dari Soal (Terpisah dari Hafalan Utama)</b><div style="font-size:12.5px;color:var(--gray);">Semua kotoba, bunpou, &amp; kosakata sumizumi yang kamu simpan dari soal/pembahasan hanya masuk ke sini — tidak mencampuri hafalan utama.</div></div>
+        ${dasar.length ? `<button type="button" class="btn sm ghost" onclick="window.__bjtClearSimpan()">🗑 Kosongkan Semua</button>` : ""}
+      </div>
+      ${dasar.length ? `<div class="bjt-vgrid" style="margin-top:10px;max-height:260px;overflow-y:auto;">${dasar.map(k => `
+        <div class="bjt-vchip" style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+          <div style="min-width:0;">
+            <div style="font-size:10px;color:var(--gold);font-weight:700;">${esc(k.badge)}</div>
+            <div><b>${esc(k.front)}</b> <span style="font-size:11.5px;color:var(--cyan);">${esc(k.reading)}</span></div>
+            <div style="font-size:12px;color:var(--gray);">${esc(k.back)}</div>
+          </div>
+          <button type="button" class="btn sm ghost" style="padding:2px 7px;min-height:24px;font-size:11px;" onclick="window.__bjtToggleSimpanKey('${_escJs(k._simpanKey)}')" title="Hapus dari hafalan khusus">✕</button>
+        </div>
+      `).join("")}</div>` : `<div style="margin-top:8px;font-size:13px;color:var(--gray);">Belum ada kata/bunpou tersimpan. Klik kata atau bunpou di soal/pembahasan lalu tekan <b>⭐ Simpan ke Hafalan Khusus Soal</b>.</div>`}
+    </div>
+  ` : "";
   return `
     <div class="bjt-box" style="margin-top:0;">
       ${ST.fcDeckIds ? `<h3 style="margin:0;">${esc(ST.fcDeckTitle)}</h3>
         <div class="bjt-row" style="margin-top:8px;">
           ${ST.fcSource ? `<button type="button" class="btn sm" onclick="window.__bjtBackToQ()">← Kembali ke Soal</button>` : ""}
           <button type="button" class="btn sm ghost" onclick="window.__bjtResetDeck()">Semua kartu</button>
-        </div>` : baris("1. Materi", chip("materi", "semua", "✨ Semua") + chip("materi", "kosakata", "📖 Kosakata") + chip("materi", "bunpou", "📘 Bunpou") + chip("materi", "simpan", `⭐ Dari ujian (${kartuSimpanan().length})`))}
+        </div>` : baris("1. Materi", chip("materi", "semua", "✨ Semua") + chip("materi", "kosakata", "📖 Kosakata") + chip("materi", "bunpou", "📘 Bunpou") + chip("materi", "simpan", `⭐ Khusus Soal (${kartuSimpanan().length})`))}
+      ${simpanList}
       ${adaKelas ? baris("2. Jenis kata", KELAS.map(([v, l]) => chip("kelas", v, l)).join("")) : ""}
       ${baris("3. Nomor", chip("nomor", -1, "Semua") + nomor)}
       ${baris("4. Status hafalan", STATUS.map(([v, l]) => chip("status", v, l)).join(""))}
@@ -923,38 +1249,48 @@ const kartuDari = (jenis, ids) => jenis === "kata"
   ? ids.map((id, i) => kartuKata(DATA.fcById[id], i))
   : ids.map((id) => kartuBunpou(DATA.bunpou[id], Number(id)));
 
-function bukaMateri(jenis, urut, pos) {
-  const x = jenis === "kata" ? DATA.fcById[urut[pos]] : DATA.bunpou[urut[pos]];
-  if (!x) return;
-  ST.modal = { jenis, urut, pos };
+function bukaMateri(jenis, urut, pos, hintArti = "", hintRd = "") {
+  const it = infoItem(jenis, urut[pos]);
+  if (!it) return;
+  if (it.custom && hintArti && !it.arti) it.arti = hintArti;
+  if (it.custom && hintRd && !it.baca) it.baca = hintRd;
+  ST.modal = { jenis, urut, pos, it };
   let holder = document.getElementById("bjt-modal-holder");
   if (!holder) { holder = document.createElement("div"); holder.id = "bjt-modal-holder"; document.body.appendChild(holder); }
-  const kata = jenis === "kata";
-  const judul = kata ? x.front_jp : x.pola;
-  const kunci = kata ? x.id : `bjtbp:${x.pola}`;
-  const contoh = kata ? x.example_jp : x.contoh;
-  const artiContoh = kata ? x.example_id : x.arti_contoh;
+  const saved = Boolean(ST.simpan[it.key]);
   holder.innerHTML = `
     <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
       <div class="bjt-modal" tabindex="-1" style="touch-action:pan-y;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="bjt-tag b">${pos + 1}/${urut.length}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div class="bjt-row">
+            <span class="bjt-tag ${jenis === "bunpou" || jenis === "szbp" ? "w" : "b"}">${esc(it.badge)}</span>
+            ${urut.length > 1 ? `<span class="bjt-tag">${pos + 1}/${urut.length}</span>` : ""}
+          </div>
           <button type="button" class="btn sm ghost" onclick="window.__bjtCloseModal()">✕</button>
         </div>
         <div style="text-align:center;margin:10px 0;">
-          <div style="font-size:30px;font-weight:800;">${esc(judul)}</div>
-          ${kata && x.reading !== x.front_jp ? `<div style="color:var(--cyan);">${esc(x.reading || "")}</div>` : ""}
-          <div style="font-size:18px;font-weight:700;color:#6ee7b7;margin-top:6px;">${esc(kata ? x.back_id : x.arti)}</div>
-          ${x.mirip ? `<div style="font-size:18px;color:var(--gold);margin-top:6px;">${esc(x.mirip)}</div>` : ""}
+          <div style="font-size:30px;font-weight:800;">${esc(it.judul)}</div>
+          ${it.baca ? `<div style="color:var(--cyan);">${esc(it.baca)}</div>` : ""}
+          ${it.arti ? `<div style="font-size:18px;font-weight:700;color:#6ee7b7;margin-top:6px;">${esc(it.arti)}</div>` : ""}
+          ${it.mirip ? `<div style="display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45);color:var(--gold);font-size:15px;font-weight:700;">💡 Kantan: ${klikKata(it.mirip)}</div>` : ""}
+          ${it.kanji ? `<div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">🈷️ Unsur Kanji: ${esc(it.kanji)}</div>` : ""}
         </div>
-        ${x.penjelasan ? `<div style="margin-bottom:8px;">${esc(x.penjelasan)}</div>` : ""}
-        ${x.rumus ? `<div style="font-size:13px;color:var(--gray);margin-bottom:8px;">📐 ${esc(x.rumus)}</div>` : ""}
-        ${contoh ? `<div class="bjt-box" style="margin-top:0;"><div>${esc(contoh)}</div><div style="color:var(--gray);font-size:13px;margin-top:4px;">${esc(artiContoh || "")}</div></div>` : ""}
-        <div class="bjt-row" style="margin-top:10px;">
-          <button type="button" class="btn sm gold" onclick="window.__bjtSimpan()">${ST.simpan[kunci] ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>
+        ${it.custom ? `
+          <div style="margin:8px 0;padding:10px;border-radius:10px;background:rgba(13,16,36,.6);border:1px solid var(--border-light);">
+            <div style="font-size:12px;color:var(--gray);margin-bottom:6px;">Kata ini di luar kamus utama — tulis bacaan &amp; artinya sendiri (opsional) sebelum simpan ke Hafalan Khusus Soal:</div>
+            <input id="bjt-custom-rd" type="text" value="${esc(it.baca)}" placeholder="Cara baca (kana, opsional)" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:7px 10px;border-radius:8px;background:rgba(22,27,54,.9);color:#fff;border:1px solid var(--border-light);"/>
+            <input id="bjt-custom-arti" type="text" value="${esc(it.arti)}" placeholder="Arti / catatan singkat (bahasa Indonesia)" style="width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;background:rgba(22,27,54,.9);color:#fff;border:1px solid var(--border-light);"/>
+          </div>
+        ` : ""}
+        ${it.penjelasan ? `<div style="margin-bottom:8px;font-size:14px;line-height:1.6;">${klikKata(it.penjelasan)}</div>` : ""}
+        ${it.rumus ? `<div style="font-size:13px;color:var(--gold);margin-bottom:8px;">📐 ${klikKata(it.rumus)}</div>` : ""}
+        ${it.contoh ? `<div class="bjt-box" style="margin-top:0;"><div style="line-height:1.7;">${klikKata(it.contoh)}</div><div style="color:var(--gray);font-size:13px;margin-top:4px;">${esc(it.artiContoh || "")}</div></div>` : ""}
+        <div class="bjt-row" style="margin-top:12px;">
+          <button type="button" class="btn sm gold" onclick="window.__bjtSimpan()">${saved ? "★ Tersimpan di Hafalan Khusus (Hapus)" : "⭐ Masukkan ke Hafalan Khusus Soal"}</button>
           <button type="button" class="btn sm ghost" onclick="window.__bjtSpeakKartu()">🔊</button>
-          <button type="button" class="btn sm ghost" onclick="window.__bjtFlashDari()">🃏 Flashcard dari sini</button>
+          ${(jenis === "kata" || jenis === "bunpou") ? `<button type="button" class="btn sm ghost" onclick="window.__bjtFlashDari()">🃏 Flashcard dari sini</button>` : `<button type="button" class="btn sm ghost" onclick="window.__bjtOpenSimpan()">🃏 Buka Hafalan Khusus (${kartuSimpanan().length})</button>`}
         </div>
+        <div style="font-size:11.5px;color:var(--gray);margin-top:6px;">ℹ️ Tersimpan di deck terpisah <b>⭐ Khusus Soal</b> — tidak mencampuri hafalan utama.</div>
         ${urut.length > 1 ? `<div class="bjt-row" style="justify-content:space-between;margin-top:12px;">
           <button type="button" class="btn ghost" data-geser="-1" ${pos > 0 ? "" : "disabled"}>← Sebelumnya</button>
           <button type="button" class="btn" data-geser="1" ${pos < urut.length - 1 ? "" : "disabled"}>Berikutnya →</button>
@@ -965,14 +1301,14 @@ function bukaMateri(jenis, urut, pos) {
   holder.querySelectorAll("[data-geser]").forEach(t => { t.onclick = () => geser(Number(t.dataset.geser)); });
   const kartu = holder.querySelector(".bjt-modal");
   let x0 = null, y0 = 0;
-  kartu.onpointerdown = (e) => { if (!e.target.closest("button")) { x0 = e.clientX; y0 = e.clientY; } };
+  kartu.onpointerdown = (e) => { if (!e.target.closest("button,input")) { x0 = e.clientX; y0 = e.clientY; } };
   kartu.onpointerup = (e) => {
     if (x0 === null) return;
     const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) geser(dx < 0 ? 1 : -1);
   };
-  kartu.onkeydown = (e) => { if (e.key === "ArrowLeft") geser(-1); if (e.key === "ArrowRight") geser(1); if (e.key === "Escape") window.__bjtCloseModal(); };
-  kartu.focus({ preventScroll: true });
+  kartu.onkeydown = (e) => { if (e.key === "ArrowLeft" && !e.target.closest("input")) geser(-1); if (e.key === "ArrowRight" && !e.target.closest("input")) geser(1); if (e.key === "Escape") window.__bjtCloseModal(); };
+  if (!it.custom) kartu.focus({ preventScroll: true });
 }
 
 /* ===== Silabus harian ===== */
@@ -1026,6 +1362,13 @@ function redraw() {
 
   root.innerHTML = `${sedangUjian() ? "" : renderTopHeader()}${body}`;   // tab disembunyikan selama ujian
 
+  // Hydrate inline clickable SVG (pamflet/chirashi/tabel/grafik/denah — kata & bunpou bisa diklik langsung!)
+  const liveSvgEl = document.getElementById("bjt-svg-live");
+  if (liveSvgEl && ST.examId) {
+    const qCur = getQuestionsForExam(ST.examId)[ST.qIndex];
+    hydrateSvgContainer(liveSvgEl, liveSvgEl.dataset.src, qCur?.vocab_notes || [], false);
+  }
+
   // Hook audio timeupdate for live synced subtitles
   const audioEl = document.getElementById("bjt-audio");
   if (audioEl && ST.examId) {
@@ -1044,7 +1387,11 @@ function redraw() {
 
 function openModal(word, fcId) {
   const fc = findFc(fcId) || findFc(word);
-  if (fc) bukaMateri("kata", [fc.id], 0);
+  if (fc) return bukaMateri("kata", [fc.id], 0);
+  const clean = String(word || "").replace(/[〜～（）()]/g, "").trim();
+  const hit = buildKamusAll().get(clean);
+  if (hit) return bukaMateri(hit.jenis, [hit.id], 0);
+  if (clean) bukaMateri("szc", [clean], 0);
 }
 
 // Global handlers for inline onclick
@@ -1151,20 +1498,72 @@ window.__bjtToggleAllScript = (open) => {
   redraw();
 };
 window.__bjtModal = (w, fcId) => openModal(w, fcId);
+window.__bjtTap = (jenis, id, hint = "", rd = "") => bukaMateri(jenis, [jenis === "bunpou" ? Number(id) : id], 0, hint, rd);
+window.__bjtOpenSimpan = () => {
+  window.__bjtCloseModal();
+  ST.fcDeckIds = null;
+  ST.fcSource = ST.examId ? { examId: ST.examId, qIndex: ST.qIndex } : null;
+  ST.materi = "simpan";
+  ST.nomor = -1;
+  ST.status = "all";
+  ST.tab = "flashcard";
+  redraw();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+window.__bjtToggleSimpanKey = (k) => {
+  if (!k) return;
+  if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true;
+  saveLocal(); redraw();
+};
+window.__bjtSimpanSemuaSoal = () => {
+  const q = getQuestionsForExam(ST.examId)[ST.qIndex];
+  if (!q) return;
+  const { bpList, kataList } = ekstrakSumizumiSoal(q);
+  let added = 0;
+  for (const h of [...bpList, ...kataList]) {
+    if (!ST.simpan[h.key]) { ST.simpan[h.key] = true; added++; }
+  }
+  saveLocal(); redraw();
+  if (window.toast) window.toast(added ? `⭐ +${added} kata & bunpou masuk ke Hafalan Khusus Soal!` : "Semua kata & bunpou soal ini sudah ada di Hafalan Khusus.");
+};
+window.__bjtClearSimpan = () => {
+  if (!confirm("Kosongkan semua kata & bunpou di Hafalan Khusus Soal?")) return;
+  ST.simpan = {};
+  saveLocal(); redraw();
+};
 window.__bjtLevel = (v) => { Object.assign(ST, { level: v, examId: null, hari: null, mBlok: 0, nomor: -1, fcDeckIds: null }); saveLocal(); redraw(); };
 window.__bjtBuka = (jenis, pos, el) => bukaMateri(jenis, el.dataset.ids.split(",").map(v => jenis === "kata" ? v : Number(v)), pos);
 window.__bjtMateri = (f, v) => { ST[f] = v; if (f !== "mBlok") ST.mBlok = 0; if (f === "mJenis") ST.mKelas = "all"; redraw(); };
 window.__bjtFlashDaftar = (jenis, ids) => hafalkan(kartuDari(jenis, ids.split(",").map(v => jenis === "kata" ? v : Number(v))), "flashcard");
 window.__bjtFlashDari = () => { const m = ST.modal; window.__bjtCloseModal(); hafalkan(kartuDari(m.jenis, m.urut.slice(m.pos)), "flashcard"); };
 window.__bjtSimpan = () => {
-  const { jenis, urut, pos } = ST.modal, k = jenis === "kata" ? urut[pos] : `bjtbp:${DATA.bunpou[urut[pos]].pola}`;
-  if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true;
+  const { jenis, urut, pos, it } = ST.modal;
+  const k = it.key;
+  if (ST.simpan[k]) {
+    delete ST.simpan[k];
+  } else if (jenis === "szc") {
+    const r = (document.getElementById("bjt-custom-rd")?.value || "").trim();
+    const a = (document.getElementById("bjt-custom-arti")?.value || "").trim();
+    ST.simpan[k] = { w: String(it.judul), r, a };
+  } else {
+    ST.simpan[k] = true;
+  }
   saveLocal(); redraw(); bukaMateri(jenis, urut, pos);
 };
-window.__bjtSpeakKartu = () => { const { jenis, urut, pos } = ST.modal; const x = jenis === "kata" ? DATA.fcById[urut[pos]] : DATA.bunpou[urut[pos]]; speakJp(jenis === "kata" ? x.reading || x.front_jp : x.contoh || x.pola); };
+window.__bjtSpeakKartu = () => { const it = ST.modal?.it; if (it) speakJp(it.speak || it.judul); };
 window.__bjtHari = (h) => { ST.hari = h || null; redraw(); window.scrollTo(0, 0); };
 window.__bjtSelesai = (h) => { const k = `${ST.level}-${h}`; ST.hariSelesai[k] = !ST.hariSelesai[k]; saveLocal(); redraw(); };
 window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-holder"); if (h) h.innerHTML = ""; };
+window.__bjtZoomImg = (src) => {
+  let h = document.getElementById("bjt-modal-holder");
+  if (!h) { h = document.createElement("div"); h.id = "bjt-modal-holder"; document.body.appendChild(h); }
+  const isSvg = /\.svg(\?|$)/i.test(src) && !sedangUjian();
+  h.innerHTML = `<div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()"><div style="max-width:95vw;max-height:92vh;display:flex;flex-direction:column;align-items:flex-end;gap:8px;"><div class="bjt-row" style="width:100%;justify-content:space-between;">${isSvg ? `<span style="font-size:12.5px;color:var(--cyan);font-weight:700;">✨ Klik langsung kata/bunpou di gambar ini untuk belajar &amp; simpan</span>` : `<span></span>`}<button type="button" class="btn sm" onclick="window.__bjtCloseModal()">✕ Tutup</button></div>${isSvg ? `<div id="bjt-svg-zoom" class="bjt-svg-live zoom" style="overflow:auto;max-height:84vh;width:min(94vw,960px);border-radius:12px;"><img src="${src}" style="width:100%;border-radius:12px;background:#fff;" /></div>` : `<img src="${src}" style="max-width:94vw;max-height:84vh;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);" />`}</div></div>`;
+  if (isSvg) {
+    const qCur = ST.examId ? getQuestionsForExam(ST.examId)[ST.qIndex] : null;
+    hydrateSvgContainer(document.getElementById("bjt-svg-zoom"), src, qCur?.vocab_notes || [], true);
+  }
+};
 window.__bjtEnterQuestionDeck = () => {
   const q = getQuestionsForExam(ST.examId)[ST.qIndex];
   if (!q) return;

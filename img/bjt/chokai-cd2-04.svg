@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;}</style></defs><rect width="920" height="460" fill="#f1f5f9"/><rect x="24" y="18" width="872" height="62" rx="12" fill="#c2410c"/><text x="44" y="46" font-size="20" font-weight="800" fill="#ffffff">状況イラスト（4番）</text><text x="44" y="69" font-size="13" fill="#cbd5e1">男の人と女の人がオフィスで話しています</text><rect x="24" y="94" width="872" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="44" y="114" width="832" height="304" rx="10" fill="#fff7ed"/>
+        <rect x="130" y="346" width="660" height="62" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+        <!-- White envelope on desk -->
+        <rect x="424" y="324" width="72" height="44" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <line x1="424" y1="324" x2="460" y2="348" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="496" y1="324" x2="460" y2="348" stroke="#94a3b8" stroke-width="1.5"/>
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M258,350 Q260,278 300,272 Q340,278 342,350 Z" fill="#1e3a8a"/>
+      <polygon points="288,274 300,302 312,274" fill="#ffffff"/>
+      <polygon points="296,280 304,280 302,302 298,302" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="292" y="252" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="300" cy="234" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M276,230 Q278,206 300,207 Q322,206 324,230 Q312,220 300,222 Q288,220 276,230 Z" fill="#1e293b"/>
+      <circle cx="292" cy="234" r="2.6" fill="#0f172a"/>
+      <circle cx="308" cy="234" r="2.6" fill="#0f172a"/>
+      <path d="M293,248 Q300,243 307,248" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        
+    <g>
+      <path d="M596,228 Q592,252 602,260 L638,260 Q648,252 644,228 Z" fill="#1e293b"/>
+      <!-- Torso / Suit -->
+      <path d="M578,350 Q580,278 620,272 Q660,278 662,350 Z" fill="#7c2d12"/>
+      <polygon points="608,274 620,302 632,274" fill="#ffffff"/>
+      
+      <!-- Neck & Head -->
+      <rect x="612" y="252" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="620" cy="234" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M596,230 Q598,206 620,207 Q642,206 644,230 Q632,220 620,222 Q608,220 596,230 Z" fill="#1e293b"/>
+      <circle cx="612" cy="234" r="2.6" fill="#0f172a"/>
+      <circle cx="628" cy="234" r="2.6" fill="#0f172a"/>
+      <path d="M613,248 Q620,243 627,248" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        <circle cx="460" cy="184" r="24" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+        <text x="460" y="193" text-anchor="middle" font-size="24" font-weight="900" fill="#dc2626">…</text>
+        </svg>

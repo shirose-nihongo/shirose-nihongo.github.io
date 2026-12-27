@@ -1566,7 +1566,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261225a"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261239a"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261242a"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261224a"/>
@@ -1740,7 +1740,7 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261239a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=20261242a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261240b").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -1756,7 +1756,7 @@ const _LAZY = {
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261227a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   bjt: { names: ["bjt","bjt-ujian","bjt-flashcard","bjt-silabus","bjt-bunpou","bjt-rangkuman"],
-    load: () => import("./js/bjt.js?v=20261227i").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
+    load: () => import("./js/bjt.js?v=20261227o").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],

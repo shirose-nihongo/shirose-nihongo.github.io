@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;}</style></defs><rect width="920" height="460" fill="#f1f5f9"/><rect x="24" y="18" width="872" height="62" rx="12" fill="#1d4ed8"/><text x="44" y="46" font-size="20" font-weight="800" fill="#ffffff">状況イラスト（5番）</text><text x="44" y="69" font-size="13" fill="#cbd5e1">男の人と女の人が電話で話しています</text><rect x="24" y="94" width="872" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <!-- Split phone call screen -->
+        <rect x="44" y="114" width="404" height="304" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+        <rect x="472" y="114" width="404" height="304" rx="10" fill="#fdf2f8" stroke="#f9a8d4"/>
+        <text x="246" y="148" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e3a8a">📞 佐藤コーポレーション（営業部）</text>
+        <text x="674" y="148" text-anchor="middle" font-size="15.5" font-weight="800" fill="#9d174d">📞 電話をかけてきた相手</text>
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M204,370 Q206,298 246,292 Q286,298 288,370 Z" fill="#1e3a8a"/>
+      <polygon points="234,294 246,322 258,294" fill="#ffffff"/>
+      <polygon points="242,300 250,300 248,322 244,322" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="238" y="272" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="246" cy="254" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M222,250 Q224,226 246,227 Q268,226 270,250 Q258,240 246,242 Q234,240 222,250 Z" fill="#1e293b"/>
+      <circle cx="238" cy="254" r="2.6" fill="#0f172a"/>
+      <circle cx="254" cy="254" r="2.6" fill="#0f172a"/>
+      <line x1="240" y1="266" x2="252" y2="266" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        
+    <g>
+      <path d="M650,248 Q646,272 656,280 L692,280 Q702,272 698,248 Z" fill="#1e293b"/>
+      <!-- Torso / Suit -->
+      <path d="M632,370 Q634,298 674,292 Q714,298 716,370 Z" fill="#be185d"/>
+      <polygon points="662,294 674,322 686,294" fill="#ffffff"/>
+      
+      <!-- Neck & Head -->
+      <rect x="666" y="272" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="674" cy="254" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M650,250 Q652,226 674,227 Q696,226 698,250 Q686,240 674,242 Q662,240 650,250 Z" fill="#1e293b"/>
+      <circle cx="666" cy="254" r="2.6" fill="#0f172a"/>
+      <circle cx="682" cy="254" r="2.6" fill="#0f172a"/>
+      <line x1="668" y1="266" x2="680" y2="266" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        <circle cx="460" cy="266" r="28" fill="#1e293b"/>
+        <text x="460" y="275" text-anchor="middle" font-size="24">☎️</text>
+        </svg>

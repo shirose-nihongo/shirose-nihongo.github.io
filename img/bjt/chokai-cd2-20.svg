@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;} .m{font-family:"Consolas","Menlo",monospace;}</style><filter id="sh" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/></filter></defs><rect width="920" height="480" fill="#f8fafc"/>
+<rect x="24" y="20" width="872" height="68" rx="12" fill="#0f766e"/>
+<text x="44" y="50" font-size="22" font-weight="800" fill="#ffffff">荷物同封メモ（送付のご案内）</text>
+<text x="44" y="74" font-size="13.5" fill="#cbd5e1">株式会社東亜企画　松本より</text>
+<rect x="788" y="38" width="92" height="32" rx="16" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)"/>
+<text x="834.0" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">同封文書</text>
+<rect x="56" y="108" width="808" height="344" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<text x="92" y="152" font-size="19" font-weight="800">〇〇市民会館 ご担当者様</text>
+<text x="828" y="152" text-anchor="end" font-size="14" fill="#64748b">株式会社東亜企画　松本</text>
+<line x1="92" y1="168" x2="828" y2="168" stroke="#cbd5e1"/>
+<text x="92" y="206" font-size="16">いつも大変お世話になっております。</text>
+<text x="92" y="236" font-size="16">明後日（15日）開催の「地域ビジネスセミナー」で使用する資料と備品をお送りいたします。</text>
+<rect x="92" y="258" width="736" height="106" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+<text x="114" y="290" font-size="16.5" font-weight="800" fill="#115e59">■ お願い事項</text>
+<text x="114" y="320" font-size="16">・当日の朝まで貴館の倉庫にてお預かりください。</text>
+<text x="114" y="348" font-size="16">・開催当日の午前8時30分までに「第2ホール」へ運び入れをお願いいたします。</text>
+<rect x="92" y="378" width="736" height="52" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="114" y="410" font-size="15.5" font-weight="700" fill="#92400e">※中身の開封および配布準備は当日弊社スタッフが行いますので、そのまま保管をお願いいたします。</text>
+</svg>
