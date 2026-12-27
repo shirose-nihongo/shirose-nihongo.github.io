@@ -373,8 +373,9 @@ export const SCENES = {
     ],
   },
   ueno: {
-    bg: "sendagi/ueno", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, jumlah: 9, nama: "Taman Ueno · Kolam Shinobazu", spawn: [21, 93], spawnDari: { nezu: [48, 11] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/ueno", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, jumlah: 9, nama: "Taman Ueno · Kolam Shinobazu", spawn: [21, 93], spawnDari: { nezu: [48, 11], ameyoko: [94, 94] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
+      { x: 96, y: 94, aksi: "masuk", ke: "ameyoko", label: "Jalan ke Ameyoko アメ横" },   // pasar di bawah rel, arah Okachimachi
       { x: 48, y: 5.5, aksi: "masuk", ke: "nezu", label: "Ke Nezu" },
       { x: 18, y: 92.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("ueno") },
       { x: 38, y: 50, aksi: "info", label: "Balai Benten 弁天堂", kata: [["このお寺は古いです。", "Kono o-tera wa furui desu.", "Kuil ini tua."]] },
