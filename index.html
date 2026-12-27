@@ -2970,9 +2970,7 @@ window.route = (path) => {
   renderLevelPills();
 
   // Enforce JLPT access before rendering level-scoped content.
-  // Flashcard dari modul BJT (bjt/) boleh tanpa login: progres tersimpan di perangkat.
-  const _hafBJT = name === "hafalan" && /"lvl":"ssw-bjt"/.test(sessionStorage.getItem("shirose-ssw-hafsess") || "");
-  if (LEVEL_SCOPED_ROUTES.has(name) && !state.user && !_hafBJT){
+  if (LEVEL_SCOPED_ROUTES.has(name) && !state.user){
     const app = document.getElementById("app");
     app.innerHTML = `
       <div class="panel">
