@@ -970,5 +970,348 @@
     "arti_contoh": "A: Ada apa?\nB: Itu lho, pelanggan merengek meminta hal yang berat kepada saya, katanya 'tolong turunkan lagi harganya'...",
     "bagian": "表現・敬語 (Sec 2)",
     "sumber_id": "ed1-s2-29"
+  },
+  {
+    "pola": "かねない",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Bisa-bisa berakibat buruk. Dipakai buat ngingetin risiko di rapat atau laporan. Cuma untuk hasil negatif, jangan ketuker sama 〜かねる (tidak bisa).",
+    "contoh": "このまま対応が遅れると、取引停止になりかねない。",
+    "arti_contoh": "Kalau penanganannya terus telat begini, bisa-bisa transaksinya dihentikan."
+  },
+  {
+    "pola": "次第です",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Demikianlah alasannya / begitulah ceritanya'. Penutup formal di email atau laporan ke klien dan atasan, setelah jelasin latar belakang.",
+    "contoh": "ご意見を伺いたく、ご連絡を差し上げた次第です。",
+    "arti_contoh": "Demikian, saya menghubungi Anda karena ingin meminta pendapat."
+  },
+  {
+    "pola": "次第（すぐに）",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Begitu ~, langsung ~'. Nempel ke bentuk masu tanpa ます. Buat janji tindak lanjut ke klien. Klausa belakangnya bukan hal yang sudah lewat.",
+    "contoh": "在庫が確認でき次第、ご連絡いたします。",
+    "arti_contoh": "Begitu stoknya sudah terkonfirmasi, kami akan hubungi."
+  },
+  {
+    "pola": "に伴い",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Seiring dengan / sehubungan dengan'. Gaya tulis buat pengumuman resmi: pindah kantor, ganti sistem, ganti harga.",
+    "contoh": "システム更新に伴い、明日はサービスを一時停止いたします。",
+    "arti_contoh": "Sehubungan dengan pembaruan sistem, besok layanan kami hentikan sementara."
+  },
+  {
+    "pola": "につきまして",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Versi sopan dari について, 'mengenai'. Standar buat buka topik di email atau pas ngomong ke klien.",
+    "contoh": "お見積もりの件につきまして、ご説明いたします。",
+    "arti_contoh": "Mengenai penawaran harga, izinkan saya jelaskan."
+  },
+  {
+    "pola": "にあたり",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Dalam rangka / saat akan melakukan' momen penting. Formal, sering di sambutan, kontrak, dan panduan.",
+    "contoh": "新規契約を結ぶにあたり、条件を改めて確認したい。",
+    "arti_contoh": "Menjelang menandatangani kontrak baru, saya ingin mengecek lagi syarat-syaratnya."
+  },
+  {
+    "pola": "に際して",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Pada saat / ketika' suatu kejadian khusus. Mirip にあたり tapi lebih kaku, sering di pemberitahuan dan aturan.",
+    "contoh": "ご来社に際しては、受付で身分証をご提示ください。",
+    "arti_contoh": "Saat berkunjung ke kantor kami, mohon tunjukkan kartu identitas di resepsionis."
+  },
+  {
+    "pola": "を受けて",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Menanggapi / sebagai dampak dari'. Dipakai buat bilang tindakan kita muncul gara-gara suatu kejadian atau masukan.",
+    "contoh": "原材料の値上がりを受けて、価格の見直しを検討しています。",
+    "arti_contoh": "Menanggapi kenaikan harga bahan baku, kami sedang meninjau ulang harga."
+  },
+  {
+    "pola": "をもって",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Terhitung per / dengan ini' atau 'dengan cara'. Sangat formal, khas pengumuman penghentian layanan atau penutupan acara.",
+    "contoh": "本サービスは三月末をもって終了いたします。",
+    "arti_contoh": "Layanan ini berakhir terhitung akhir Maret."
+  },
+  {
+    "pola": "を皮切りに",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Diawali dengan'. Buat cerita ekspansi atau rangkaian kegiatan yang terus berlanjut.",
+    "contoh": "大阪店を皮切りに、全国へ出店する予定です。",
+    "arti_contoh": "Diawali toko Osaka, kami berencana membuka gerai di seluruh negeri."
+  },
+  {
+    "pola": "に先立ち",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Sebelum / mendahului' acara atau peluncuran. Formal, biasa dipakai MC atau di undangan.",
+    "contoh": "発売に先立ち、取引先向けの説明会を開きます。",
+    "arti_contoh": "Sebelum mulai dijual, kami akan mengadakan sesi penjelasan untuk mitra bisnis."
+  },
+  {
+    "pola": "を問わず",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Tanpa memandang'. Sering di lowongan, syarat, dan aturan perusahaan.",
+    "contoh": "この研修は、経験の有無を問わず参加できます。",
+    "arti_contoh": "Pelatihan ini bisa diikuti tanpa memandang ada atau tidaknya pengalaman."
+  },
+  {
+    "pola": "に限らず",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Tidak terbatas pada'. Buat memperluas cakupan pas presentasi atau diskusi pasar.",
+    "contoh": "この問題は営業部に限らず、全社の課題です。",
+    "arti_contoh": "Masalah ini bukan cuma urusan bagian penjualan, tapi tantangan seluruh perusahaan."
+  },
+  {
+    "pola": "からといって",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Bukan berarti cuma karena ~ lalu ~'. Buat menahan kesimpulan yang terlalu cepat; ujungnya biasanya わけではない.",
+    "contoh": "売上が伸びたからといって、利益が増えたわけではない。",
+    "arti_contoh": "Penjualan naik bukan berarti labanya ikut bertambah."
+  },
+  {
+    "pola": "わけにはいかない",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Nggak bisa begitu saja' karena alasan tanggung jawab atau etika, bukan karena nggak mampu.",
+    "contoh": "お客様と約束した以上、納期を遅らせるわけにはいきません。",
+    "arti_contoh": "Karena sudah janji ke pelanggan, kami tidak bisa begitu saja menunda pengiriman."
+  },
+  {
+    "pola": "以上は",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Selama sudah ~, ya harus ~'. Menyatakan komitmen atau kewajiban, sering diikuti べきだ atau つもりだ.",
+    "contoh": "引き受けた以上は、最後まで責任を持ちます。",
+    "arti_contoh": "Karena sudah menyanggupi, saya akan bertanggung jawab sampai selesai."
+  },
+  {
+    "pola": "上で",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Setelah ~ dulu, baru ~'. Aman banget buat menunda jawaban: cek dulu, konsultasi dulu.",
+    "contoh": "社内で検討した上で、お返事いたします。",
+    "arti_contoh": "Setelah kami pertimbangkan secara internal, baru kami jawab."
+  },
+  {
+    "pola": "ないことには",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Kalau belum ~, nggak bisa ~'. Buat menjelaskan prasyarat, agak lisan.",
+    "contoh": "現物を見ないことには、判断できません。",
+    "arti_contoh": "Kalau belum lihat barang aslinya, saya tidak bisa memutuskan."
+  },
+  {
+    "pola": "かねてより",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Sejak dulu / sudah sejak lama'. Versi resmi dari 前から, dipakai ke klien atau di sambutan.",
+    "contoh": "かねてより準備してまいりました新製品が完成しました。",
+    "arti_contoh": "Produk baru yang sudah lama kami siapkan akhirnya rampung."
+  },
+  {
+    "pola": "見合わせる",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "'Menunda / tidak jadi dulu'. Cara halus bilang batal atau menolak, sering dalam bentuk 見合わせることにした.",
+    "contoh": "予算の都合により、今回の発注は見合わせることになりました。",
+    "arti_contoh": "Karena soal anggaran, pemesanan kali ini kami tunda dulu."
+  },
+  {
+    "pola": "前倒し",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Memajukan jadwal (lawannya 後ろ倒し atau 延期). Umum di rapat soal jadwal.",
+    "contoh": "納品を一週間前倒しできないでしょうか。",
+    "arti_contoh": "Apakah pengirimannya bisa dimajukan seminggu?"
+  },
+  {
+    "pola": "根回し",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Lobi atau minta restu informal ke pihak terkait sebelum rapat resmi. Netral dalam budaya kantor Jepang.",
+    "contoh": "会議の前に、関係部署に根回ししておきましょう。",
+    "arti_contoh": "Sebelum rapat, kita dekati dulu bagian-bagian terkait."
+  },
+  {
+    "pola": "白紙に戻す",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Balik ke nol / membatalkan rencana yang sudah dibicarakan.",
+    "contoh": "方針の変更により、この計画は白紙に戻されました。",
+    "arti_contoh": "Karena perubahan kebijakan, rencana ini dikembalikan ke nol."
+  },
+  {
+    "pola": "折り合いがつく",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Ketemu titik tengah dalam negosiasi (harga, syarat). Kebalikannya 折り合いがつかない.",
+    "contoh": "価格の面で折り合いがつけば、契約したいと考えています。",
+    "arti_contoh": "Kalau soal harga bisa ketemu titik tengah, kami ingin teken kontrak."
+  },
+  {
+    "pola": "目処が立つ",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Sudah kelihatan arah atau perkiraan selesainya. Buat lapor progres ke atasan.",
+    "contoh": "復旧の目処が立ちましたら、ご報告いたします。",
+    "arti_contoh": "Begitu perkiraan pemulihannya sudah kelihatan, akan saya laporkan."
+  },
+  {
+    "pola": "手配する",
+    "bagian": "語彙・文法 (Sec 1)",
+    "arti": "Mengurus atau menyiapkan (kendaraan, barang, tempat, orang). Kata kerja wajib di urusan operasional.",
+    "contoh": "代替品はすぐに手配いたします。",
+    "arti_contoh": "Barang penggantinya segera kami urus."
+  },
+  {
+    "pola": "いたします（謙譲語）",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Bentuk merendah dari する untuk tindakan sendiri atau pihak kita. Jangan dipakai buat tindakan lawan bicara.",
+    "contoh": "詳しい資料は本日中にお送りいたします。",
+    "arti_contoh": "Dokumen detailnya akan kami kirim hari ini juga."
+  },
+  {
+    "pola": "させていただきます",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Izinkan saya melakukan'. Pas kalau ada unsur izin atau kebaikan dari lawan; kalau dipakai di semua kalimat jadi terasa berlebihan.",
+    "contoh": "本日は私が司会を務めさせていただきます。",
+    "arti_contoh": "Hari ini izinkan saya yang menjadi pembawa acara."
+  },
+  {
+    "pola": "申し上げます",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Merendah dari 言う, sangat sopan. Dipakai buat salam, terima kasih, dan permintaan maaf resmi.",
+    "contoh": "ご迷惑をおかけしましたことを、深くお詫び申し上げます。",
+    "arti_contoh": "Kami mohon maaf sedalam-dalamnya atas gangguan yang kami timbulkan."
+  },
+  {
+    "pola": "存じております",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Merendah dari 知っている / 思う. Kalau nanya ke lawan pakai ご存じですか, jangan 存じていますか.",
+    "contoh": "御社のお取り組みは、以前から存じております。",
+    "arti_contoh": "Kami sudah lama mengetahui kegiatan perusahaan Anda."
+  },
+  {
+    "pola": "拝受いたしました",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Sudah kami terima'. Merendah, khas email ke klien saat konfirmasi terima dokumen atau barang.",
+    "contoh": "ご注文書、確かに拝受いたしました。",
+    "arti_contoh": "Surat pesanan Anda sudah kami terima dengan baik."
+  },
+  {
+    "pola": "頂戴できますでしょうか",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Minta sesuatu (waktu, kartu nama, pendapat) dengan merendah. Ke klien atau atasan.",
+    "contoh": "少しお時間を頂戴できますでしょうか。",
+    "arti_contoh": "Bolehkah saya minta waktunya sebentar?"
+  },
+  {
+    "pola": "お越しください",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Bentuk hormat dari 来てください atau 行ってください. Buat undangan ke tamu atau klien.",
+    "contoh": "展示会にはぜひお気軽にお越しください。",
+    "arti_contoh": "Silakan mampir ke pameran kami."
+  },
+  {
+    "pola": "お見えになる",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Hormat dari 来る. Buat ngabarin kalau tamu sudah datang.",
+    "contoh": "部長、ABC商事の佐藤様がお見えになりました。",
+    "arti_contoh": "Pak Kepala Bagian, Bapak Sato dari ABC Shoji sudah datang."
+  },
+  {
+    "pola": "お召し上がりください",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Hormat dari 食べる dan 飲む. Buat menyuguhi tamu atau di layanan pelanggan.",
+    "contoh": "どうぞ冷めないうちにお召し上がりください。",
+    "arti_contoh": "Silakan dinikmati selagi masih hangat."
+  },
+  {
+    "pola": "ご査収ください",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Mohon dicek dan diterima'. Khas email yang ada lampiran atau kiriman dokumen.",
+    "contoh": "請求書を添付いたしましたので、ご査収ください。",
+    "arti_contoh": "Tagihan sudah kami lampirkan, mohon dicek dan diterima."
+  },
+  {
+    "pola": "ご了承ください",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Mohon dimaklumi'. Buat menyampaikan hal yang kurang enak tapi sudah ketentuan. Ke pelanggan.",
+    "contoh": "天候により配送が遅れる場合がございますので、ご了承ください。",
+    "arti_contoh": "Pengiriman bisa terlambat karena cuaca, mohon dimaklumi."
+  },
+  {
+    "pola": "恐れ入りますが",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Maaf mengganggu, tapi... Bantalan serbaguna sebelum minta tolong atau bertanya ke tamu dan klien.",
+    "contoh": "恐れ入りますが、もう一度お名前を伺えますか。",
+    "arti_contoh": "Maaf, boleh saya tahu nama Anda sekali lagi?"
+  },
+  {
+    "pola": "お含みおきください",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Mohon diingat / dipahami dulu'. Buat kasih tahu kemungkinan atau kondisi sebelumnya. Sopan, ke pihak luar atau atasan.",
+    "contoh": "仕様は変更になる可能性がございますので、お含みおきください。",
+    "arti_contoh": "Spesifikasinya bisa berubah, mohon diingat sebelumnya."
+  },
+  {
+    "pola": "お取り計らいください",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Minta lawan mengurus atau mengatur dengan bijak. Sangat formal, biasanya tertulis.",
+    "contoh": "ご担当の方にお渡しくださいますよう、お取り計らいください。",
+    "arti_contoh": "Mohon diatur agar ini sampai ke penanggung jawabnya."
+  },
+  {
+    "pola": "いただければ幸いです",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Senang sekali kalau Anda berkenan'. Permintaan halus di email, nggak terkesan memaksa.",
+    "contoh": "金曜日までにご回答いただければ幸いです。",
+    "arti_contoh": "Kami sangat berterima kasih kalau bisa dijawab sebelum Jumat."
+  },
+  {
+    "pola": "お手数ですが",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Kalimat bantalan sebelum minta orang melakukan sesuatu yang butuh usaha.",
+    "contoh": "お手数ですが、こちらにご記入をお願いいたします。",
+    "arti_contoh": "Maaf merepotkan, mohon diisi di sini."
+  },
+  {
+    "pola": "あいにく",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Sayang sekali'. Bantalan sebelum menolak atau bilang orangnya nggak ada.",
+    "contoh": "あいにく、田中は席を外しております。",
+    "arti_contoh": "Sayang sekali, Tanaka sedang tidak di tempat."
+  },
+  {
+    "pola": "差し支えなければ",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Kalau tidak keberatan'. Sebelum nanya hal yang agak pribadi, misalnya alasan atau kontak.",
+    "contoh": "差し支えなければ、ご用件を伺ってもよろしいでしょうか。",
+    "arti_contoh": "Kalau tidak keberatan, boleh saya tahu keperluannya?"
+  },
+  {
+    "pola": "念のため",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Sekadar memastikan'. Biar konfirmasi ulang nggak terdengar nuduh.",
+    "contoh": "念のため、明日の時間をもう一度確認させてください。",
+    "arti_contoh": "Sekadar memastikan, izinkan saya cek lagi jam untuk besok."
+  },
+  {
+    "pola": "お言葉ですが",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Maaf, tapi menurut saya...'. Buat membantah atasan atau klien. Masih terasa tegas, pakai hati-hati.",
+    "contoh": "お言葉ですが、この日程では品質の確保が難しいかと存じます。",
+    "arti_contoh": "Maaf, tapi menurut saya dengan jadwal ini kualitas sulit dijaga."
+  },
+  {
+    "pola": "ご無沙汰しております",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "'Lama tidak berkabar'. Salam ke orang yang sudah lama nggak kontak, sopan untuk klien dan atasan.",
+    "contoh": "ご無沙汰しております。その後、お変わりございませんか。",
+    "arti_contoh": "Lama tidak berkabar. Apakah Anda baik-baik saja?"
+  },
+  {
+    "pola": "お力添え",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Bantuan atau dukungan dari pihak lawan, bahasa hormat. Jangan dipakai buat bantuan kita sendiri.",
+    "contoh": "今後ともお力添えのほど、よろしくお願い申し上げます。",
+    "arti_contoh": "Mohon terus dukungan Anda ke depannya."
+  },
+  {
+    "pola": "お引き立て",
+    "bagian": "表現・敬語 (Sec 2)",
+    "arti": "Dukungan sebagai pelanggan setia. Frasa pembuka surat bisnis resmi.",
+    "contoh": "平素は格別のお引き立てを賜り、厚く御礼申し上げます。",
+    "arti_contoh": "Terima kasih banyak atas dukungan istimewa Anda selama ini."
   }
 ]

@@ -17,7 +17,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const uid = () => CTX?.state?.user?.uid || "guest";
 const LS_KEY = () => `shirose-bjt-v1:${uid()}`;
 
-const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], syllabus: null, manifest: [], fcById: {}, fcByWord: {} };
+const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], syllabus: null, manifest: [], kelas: {}, srs: {}, fcById: {}, fcByWord: {} };
 
 const ST = {
   tab: "ujian", // 'ujian' | 'flashcard' | 'silabus' | 'rangkuman'
@@ -31,7 +31,10 @@ const ST = {
   revealed: {},
   bookmarks: {},
   mastered: {},
-  fcFilter: "all",
+  materi: "semua",
+  kelas: "all",
+  nomor: -1,
+  status: "all",
   fcSearch: "",
   fcDeckIds: null,
   fcDeckTitle: "",
@@ -85,7 +88,9 @@ async function ensureData() {
       fetch("./data/bunpou-bjt.json").then(r => r.json()),
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
       fetch("./data/bjt/exam_manifest.json").then(r => r.json()),
-    ]).then(([r, l, fc, bp, syl, man]) => {
+      fetch("./data/bjt/kelas_kata.json").then(r => r.json()),
+    ]).then(([r, l, fc, bp, syl, man, kelas]) => {
+      DATA.kelas = kelas;
       DATA.reading = r;
       DATA.listening = l;
       DATA.flashcards = fc;
@@ -314,7 +319,7 @@ function renderTopHeader() {
   const allQ = getAllQuestions();
   const done = Object.keys(ST.answers).filter(id => allQ.some(q => q.id === id)).length;
   const ok = Object.keys(ST.answers).filter(id => { const q = allQ.find(x => x.id === id); return q && ST.answers[id] === q.answer; }).length;
-  const mast = Object.values(ST.mastered).filter(Boolean).length;
+  const mast = Object.entries(DATA.srs).filter(([k, c]) => k.startsWith("bjt") && c && c.mastered).length;
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
       <div>
@@ -323,7 +328,7 @@ function renderTopHeader() {
       </div>
       <div class="bjt-row">
         <span class="bjt-tag g">Dijawab: ${done}/${allQ.length} (${done ? Math.round(ok/done*100) : 0}%)</span>
-        <span class="bjt-tag b">Flashcard Hafal: ${mast}/${DATA.flashcards.length}</span>
+        <span class="bjt-tag b">Flashcard Hafal: ${mast}/${DATA.flashcards.length + DATA.bunpou.length}</span>
         <button class="btn sm ghost" onclick="route('pilih-level')">← Menu Utama</button>
       </div>
     </div>
@@ -636,48 +641,70 @@ function renderUjianRunner() {
   `;
 }
 
-function getFcList() {
-  let pool = ST.fcDeckIds ? ST.fcDeckIds.map(id => DATA.fcById[id]).filter(Boolean) : DATA.flashcards;
-  if (!ST.fcDeckIds) {
-    if (ST.fcFilter === "top") pool = pool.filter(x => x.corpus_question_hits >= 5);
-    else if (ST.fcFilter === "repeat") pool = pool.filter(x => x.corpus_question_hits >= 2);
-    else if (ST.fcFilter === "unmastered") pool = pool.filter(x => !ST.mastered[x.id]);
-    else if (ST.fcFilter === "mastered") pool = pool.filter(x => ST.mastered[x.id]);
-    else if (ST.fcFilter !== "all") pool = pool.filter(x => (x.categories || []).includes(ST.fcFilter));
-  }
-  const s = ST.fcSearch.trim().toLowerCase();
-  if (s) pool = pool.filter(x => x.front_jp.toLowerCase().includes(s) || (x.reading || "").toLowerCase().includes(s) || (x.back_id || "").toLowerCase().includes(s));
-  return pool;
-}
+const KELAS = [["all", "Semua"], ["kk", "KK · Kata kerja"], ["ks", "KS · Kata sifat"], ["kb", "KB · Kata benda"], ["kt", "Kata keterangan"], ["ug", "Ungkapan & pola"]];
+const STATUS = [["all", "Semua"], ["new", "Baru"], ["due", "Due hari ini"], ["notmastered", "Belum mastered"], ["mastered", "Sudah mastered"]];
+const PER_KELOMPOK = 50;
 
 // Kartu untuk mesin hafalan situs (flashcard, pasangkan, pilihan ganda — progres FSRS "ssw-bjt").
 function kartuKata(fc, i) {
-  return { tipe: "ssw", no: i + 1, idx: i, skey: `bjt:${fc.id}`, badge: "BJT · KOSAKATA", front: fc.front_jp, reading: fc.reading || "", back: fc.back_id || "", fungsi: fc.example_jp ? `${fc.example_jp}${fc.example_id ? ` — ${fc.example_id}` : ""}` : "" };
+  const k = (KELAS.find(x => x[0] === DATA.kelas[fc.id]) || ["", "Kosakata"])[1].split(" · ")[0];
+  return { tipe: "ssw", no: i + 1, idx: i, skey: `bjt:${fc.id}`, badge: `BJT · ${k.toUpperCase()}`, front: fc.front_jp, reading: fc.reading || "", back: fc.back_id || "", fungsi: fc.example_jp ? `${fc.example_jp}${fc.example_id ? ` — ${fc.example_id}` : ""}` : "" };
 }
 function kartuBunpou(b, i) {
   return { tipe: "ssw", no: i + 1, idx: i, skey: `bjtbp:${b.pola}`, badge: "BJT · BUNPOU", front: b.pola, reading: "", back: b.arti || "", fungsi: b.contoh ? `${b.contoh}${b.arti_contoh ? ` — ${b.arti_contoh}` : ""}` : "" };
 }
-function semuaKartu() {
-  return [...DATA.flashcards.map(kartuKata), ...DATA.bunpou.map(kartuBunpou)];
-}
 function kartuSimpanan() {
-  return DATA.flashcards.filter(f => ST.simpan[f.id]).map(kartuKata);
+  return [...DATA.flashcards.filter(f => ST.simpan[f.id]).map(kartuKata), ...DATA.bunpou.map(kartuBunpou).filter((k) => ST.simpan[k.skey])];
 }
 async function hafalkan(items, mode) {
   window.__sswSlug = () => "bjt";
-  const jml = window.hafPref().jml;
-  window.hafPrefSet("jml", 0);   // semua kartu; pilihan jumlah milik modul lain dikembalikan sesudahnya
-  try { await window.sswHafalStart({ items, mode, back: "bjt-flashcard", sudahPilih: true }); }
-  finally { window.hafPrefSet("jml", jml); }
+  await window.sswHafalStart({ items, mode, back: "bjt-flashcard", sudahPilih: true });   // urutan & jumlah: pilihan hafPrefHtml()
 }
-function renderHafalanBox() {
-  const n = DATA.flashcards.length + DATA.bunpou.length, k = kartuSimpanan().length;
-  const btn = (sumber, mode, label, cls) => `<button type="button" class="btn ${cls}" onclick="window.__bjtHafal('${sumber}','${mode}')">${label}</button>`;
+
+// Daftar kartu menurut pilihan di menu: materi → jenis kata → nomor (per 50) → status FSRS.
+function pilihanKartu() {
+  let dasar;
+  if (ST.fcDeckIds) dasar = ST.fcDeckIds.map(id => DATA.fcById[id]).filter(Boolean).map(kartuKata);
+  else if (ST.materi === "bunpou") dasar = DATA.bunpou.map(kartuBunpou);
+  else if (ST.materi === "simpan") dasar = kartuSimpanan();
+  else {
+    dasar = DATA.flashcards.filter(f => ST.kelas === "all" || DATA.kelas[f.id] === ST.kelas).map(kartuKata);
+    if (ST.materi === "semua" && ST.kelas === "all") dasar = dasar.concat(DATA.bunpou.map(kartuBunpou));
+  }
+  if (ST.nomor * PER_KELOMPOK >= dasar.length) ST.nomor = -1;
+  const rentang = ST.nomor < 0 ? dasar : dasar.slice(ST.nomor * PER_KELOMPOK, (ST.nomor + 1) * PER_KELOMPOK);
+  const now = Date.now();
+  const pool = rentang.filter(k => {
+    const c = DATA.srs[k.skey];
+    if (ST.status === "new") return !c;
+    if (ST.status === "due") return c && c.due <= now;
+    if (ST.status === "notmastered") return !c || !c.mastered;
+    if (ST.status === "mastered") return Boolean(c && c.mastered);
+    return true;
+  });
+  return { dasar, pool };
+}
+
+function renderFlashcardTab() {
+  const { dasar, pool } = pilihanKartu();
+  const chip = (f, v, l) => `<button type="button" class="haf-chip ${ST[f] === v ? "on" : ""}" onclick="window.__bjtPilih('${f}',${typeof v === "number" ? v : `'${v}'`})">${l}</button>`;
+  const baris = (judul, isi) => `<h3 style="margin:16px 0 8px;">${judul}</h3><div class="haf-chip-row">${isi}</div>`;
+  const nomor = Array.from({ length: Math.ceil(dasar.length / PER_KELOMPOK) }, (_, i) => chip("nomor", i, `${i * PER_KELOMPOK + 1}–${Math.min((i + 1) * PER_KELOMPOK, dasar.length)}`)).join("");
+  const adaKelas = !ST.fcDeckIds && (ST.materi === "semua" || ST.materi === "kosakata");
+  const mulai = (mode, label, cls) => `<button type="button" class="btn ${cls}" ${pool.length < (mode === "flashcard" ? 1 : 2) ? "disabled" : ""} onclick="window.__bjtHafal('${mode}')">${label}</button>`;
   return `
-    <div class="bjt-box" style="margin-top:0;margin-bottom:14px;">
-      <h4>🧠 Hafalan semua sekaligus (${n} kartu: kosakata + bunpou)</h4>
-      <div class="bjt-row">${btn("semua", "flashcard", "▶ Flashcard", "gold")}${btn("semua", "matching", "Pasangkan", "ghost")}${btn("semua", "multiple", "Pilihan ganda", "ghost")}</div>
-      ${k ? `<div class="bjt-row" style="margin-top:8px;">${btn("simpan", "flashcard", `▶ Hafalkan kata dari ujian (${k})`, "")}</div>` : `<div style="font-size:12.5px;color:var(--gray);margin-top:8px;">Kata yang kamu masukkan dari pembahasan ujian akan muncul di sini.</div>`}
+    <div class="bjt-box" style="margin-top:0;">
+      ${ST.fcDeckIds ? `<h3 style="margin:0;">${esc(ST.fcDeckTitle)}</h3>
+        <div class="bjt-row" style="margin-top:8px;">
+          ${ST.fcSource ? `<button type="button" class="btn sm" onclick="window.__bjtBackToQ()">← Kembali ke Soal</button>` : ""}
+          <button type="button" class="btn sm ghost" onclick="window.__bjtResetDeck()">Semua kartu</button>
+        </div>` : baris("1. Materi", chip("materi", "semua", "✨ Semua") + chip("materi", "kosakata", "📖 Kosakata") + chip("materi", "bunpou", "📘 Bunpou") + chip("materi", "simpan", `⭐ Dari ujian (${kartuSimpanan().length})`))}
+      ${adaKelas ? baris("2. Jenis kata", KELAS.map(([v, l]) => chip("kelas", v, l)).join("")) : ""}
+      ${baris("3. Nomor", chip("nomor", -1, "Semua") + nomor)}
+      ${baris("4. Status hafalan", STATUS.map(([v, l]) => chip("status", v, l)).join(""))}
+      ${window.hafPrefHtml()}
+      <h3 style="margin:16px 0 8px;">Mulai · ${pool.length} kartu cocok</h3>
+      <div class="bjt-row">${mulai("flashcard", "▶ Flashcard", "gold")}${mulai("matching", "Pasangkan", "ghost")}${mulai("multiple", "Pilihan ganda", "ghost")}</div>
     </div>`;
 }
 
@@ -686,76 +713,33 @@ function renderBunpouTab() {
   const list = DATA.bunpou.filter(b => !s || JSON.stringify(b).toLowerCase().includes(s));
   return `
     <div class="bjt-row" style="margin-bottom:12px;">
-      <button type="button" class="btn gold" onclick="window.__bjtHafal('bunpou','flashcard')">▶ Hafalkan ${DATA.bunpou.length} bunpou</button>
+      <button type="button" class="btn gold" onclick="window.__bjtPilih('materi','bunpou');window.__bjtTab('flashcard')">▶ Hafalkan ${DATA.bunpou.length} bunpou</button>
     </div>
     ${renderBunpouList(list)}`;
 }
 
-function renderFlashcardTab() {
-  const list = getFcList();
-  if (ST.fcIndex >= list.length) ST.fcIndex = Math.max(0, list.length - 1);
-  const fc = list[ST.fcIndex];
-  const mast = fc && ST.mastered[fc.id];
-
-  return `
-    ${ST.fcDeckIds ? "" : renderHafalanBox()}
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-      <div>
-        <h3 style="margin:0;">${esc(ST.fcDeckIds ? ST.fcDeckTitle : "Flashcard Kosakata Bisnis BJT (1.052 Kartu)")}</h3>
-        <div style="font-size:12.5px;color:var(--gray);">Klik kartu untuk balik JP ↔ ID, dengarkan TTS Jepang, atau klik soal terkait di bawah!</div>
-      </div>
-      <div class="bjt-row">
-        ${ST.fcSource ? `<button type="button" class="btn sm" onclick="window.__bjtBackToQ()">← Kembali ke Soal Asal</button>` : ""}
-        ${ST.fcDeckIds ? `<button type="button" class="btn sm ghost" onclick="window.__bjtResetDeck()">Semua 1.052 Kartu</button>` : ""}
-      </div>
-    </div>
-
-    <div class="bjt-row" style="margin-bottom:14px;">
-      ${!ST.fcDeckIds ? `
-        <select onchange="window.__bjtFcFilter(this.value)" style="min-height:40px;padding:6px 10px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);">
-          ${[["top","🔥 Top Sering Keluar (≥ 5 soal)"],["repeat","⭐ Sering Berulang (≥ 2 soal)"],["all","📚 Semua 1.052 Kosakata"],["unmastered","⏳ Belum Hafal"],["mastered","✅ Sudah Hafal"],["Keigo & Ekspresi","🤝 Keigo & Ekspresi"],["Tata Bahasa & Kolokasi","📘 Tata Bahasa & Kolokasi"],["Dokumen & Bacaan Bisnis","📄 Dokumen Bisnis"],["Listening & 聴読解 Bisnis","🎧 Listening & 聴読解"]].map(([v,l]) => `<option value="${v}" ${ST.fcFilter === v ? "selected" : ""}>${l}</option>`).join("")}
-        </select>
-      ` : ""}
-      <input type="search" value="${esc(ST.fcSearch)}" placeholder="Cari kanji, kana, arti..." oninput="window.__bjtFcSearch(this.value)" style="flex:1;min-width:180px;min-height:40px;padding:6px 10px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
-      <span class="bjt-tag b">${list.length ? `${ST.fcIndex + 1} / ${list.length}` : "0 / 0"}</span>
-    </div>
-
-    ${!fc ? `<div class="bjt-card">Tidak ada kosakata yang cocok dengan filter ini.</div>` : `
-      <div class="bjt-fc" onclick="window.__bjtFcFlip()">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-          <div class="bjt-row">
-            <span class="bjt-tag b">Rank #${fc.rank}</span>
-            <span class="bjt-tag g">Muncul di ${fc.corpus_question_hits} soal</span>
-          </div>
-          <button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtSpeak('${esc(fc.reading || fc.front_jp).replace(/'/g, "\\'")}')">🔊 TTS Jepang</button>
+function bukaBunpou(i) {
+  const b = DATA.bunpou[i];
+  if (!b) return;
+  let holder = document.getElementById("bjt-modal-holder");
+  if (!holder) { holder = document.createElement("div"); holder.id = "bjt-modal-holder"; document.body.appendChild(holder); }
+  const ada = ST.simpan[`bjtbp:${b.pola}`];
+  holder.innerHTML = `
+    <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
+      <div class="bjt-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="bjt-tag b">${esc(b.bagian || "BUNPOU")}</span>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtCloseModal()">✕</button>
         </div>
-        <div style="margin:20px 0;">
-          <div style="font-size:34px;font-weight:800;">${esc(fc.front_jp)}</div>
-          <div style="font-size:17px;color:var(--cyan);margin-top:6px;">${ST.fcFlipped ? esc(fc.reading || "") : "👆 Klik kartu untuk lihat cara baca & arti"}</div>
-        </div>
-        ${ST.fcFlipped ? `
-          <div style="border-top:1px dashed var(--border-light);padding-top:14px;">
-            <div style="font-size:20px;font-weight:800;color:#6ee7b7;margin-bottom:10px;">${esc(fc.back_id)}</div>
-            ${fc.example_jp ? `<div style="background:rgba(13,16,36,.6);padding:10px 12px;border-radius:10px;text-align:left;font-size:13.5px;"><div><b>Contoh:</b> ${esc(fc.example_jp)}</div>${fc.example_id ? `<div style="color:var(--gray);margin-top:3px;">${esc(fc.example_id)}</div>` : ""}</div>` : ""}
-          </div>
-        ` : `<div style="font-size:12.5px;color:var(--gray);">Ketuk kartu untuk membalik</div>`}
-      </div>
-
-      <div class="bjt-row" style="justify-content:center;margin-top:14px;">
-        <button type="button" class="btn ghost" ${ST.fcIndex <= 0 ? "disabled" : ""} onclick="window.__bjtFcMove(-1)">← Sebelumnya</button>
-        <button type="button" class="btn ghost" onclick="window.__bjtFcFlip()">🔄 Balik</button>
-        <button type="button" class="btn" onclick="window.__bjtFcMaster('${fc.id}')">${mast ? "✅ Sudah Hafal" : "✓ Hafal & Lanjut"}</button>
-        <button type="button" class="btn ghost" ${ST.fcIndex >= list.length - 1 ? "disabled" : ""} onclick="window.__bjtFcMove(1)">Berikutnya →</button>
-      </div>
-
-      <div class="bjt-box" style="margin-top:16px;">
-        <h4>🔗 Soal BJT yang Memakai 「${esc(fc.front_jp)}」 (Klik untuk Buka Soal)</h4>
-        <div class="bjt-grid">
-          ${(fc.question_ids || []).slice(0, 6).map(qid => `<button type="button" class="bjt-vchip" onclick="window.__bjtJumpQId('${qid}')"><b>${esc(qid)}</b><div style="font-size:12px;color:var(--pink-light);margin-top:3px;">Buka soal &amp; konteks →</div></button>`).join("")}
+        <div style="font-size:26px;font-weight:800;color:var(--gold);">${esc(b.pola)}</div>
+        <div style="font-size:16px;line-height:1.7;margin:10px 0;">${esc(b.arti)}</div>
+        ${b.contoh ? `<div class="bjt-box"><h4>Contoh</h4><div style="font-size:16px;">${esc(b.contoh)}</div><div style="color:var(--gray);margin-top:4px;">${esc(b.arti_contoh)}</div></div>` : ""}
+        <div class="bjt-row">
+          <button type="button" class="btn sm gold" onclick="window.__bjtSimpanBp(${i})">${ada ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak(window.__bjtContoh(${i}))">🔊 TTS</button>
         </div>
       </div>
-    `}
-  `;
+    </div>`;
 }
 
 function renderSilabusTab() {
@@ -785,15 +769,15 @@ function renderSilabusTab() {
 function renderBunpouList(bpList) {
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <h3 style="margin:0;">📘 81 Pola Tata Bahasa &amp; Ekspresi Keigo Bisnis (${bpList.length} tampil)</h3>
+      <h3 style="margin:0;">📘 ${DATA.bunpou.length} Pola Tata Bahasa &amp; Ekspresi Keigo Bisnis (${bpList.length} tampil)</h3>
       <input type="search" value="${esc(ST.bpSearch)}" placeholder="Cari pola / keigo..." oninput="window.__bjtBpSearch(this.value)" style="min-width:220px;min-height:38px;padding:6px 10px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
     </div>
     <div class="bjt-grid">
       ${bpList.map(b => `
-        <div class="bjt-card">
+        <div class="bjt-card click" onclick="window.__bjtBp(${DATA.bunpou.indexOf(b)})">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <span class="bjt-tag b">${esc(b.bagian || "BJT")}</span>
-            <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(b.contoh || b.pola).replace(/'/g, "\\'")}')">🔊</button>
+            <button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtSpeak('${esc(b.contoh || b.pola).replace(/'/g, "\\'")}')">🔊</button>
           </div>
           <div style="font-size:17px;font-weight:800;color:var(--gold);">${esc(b.pola)}</div>
           <div style="font-size:13px;line-height:1.55;">${esc(b.arti)}</div>
@@ -801,7 +785,7 @@ function renderBunpouList(bpList) {
             <div>${esc(b.contoh)}</div>
             <div style="color:var(--gray);font-size:12px;margin-top:3px;">${esc(b.arti_contoh)}</div>
           </div>
-          ${b.sumber_id ? `<button type="button" class="btn sm ghost" onclick="window.__bjtJumpQId('${b.sumber_id}')">Buka Soal Asli (${esc(b.sumber_id)}) →</button>` : ""}
+          ${b.sumber_id ? `<button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtJumpQId('${b.sumber_id}')">Buka Soal Asli (${esc(b.sumber_id)}) →</button>` : ""}
         </div>
       `).join("")}
     </div>
@@ -874,7 +858,6 @@ function openModal(word, fcId) {
   const r = fc ? fc.reading : "";
   const m = fc ? fc.back_id : "Istilah bisnis BJT";
   const freq = fc ? fc.corpus_question_hits : 1;
-  const mast = fc && ST.mastered[fc.id];
 
   holder.innerHTML = `
     <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
@@ -892,7 +875,6 @@ function openModal(word, fcId) {
         <div class="bjt-row" style="margin-bottom:12px;">
           <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(r || w).replace(/'/g, "\\'")}')">🔊 Putar TTS Jepang</button>
           ${fc ? `<button type="button" class="btn sm gold" onclick="window.__bjtSimpan('${fc.id}')">${ST.simpan[fc.id] ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>` : ""}
-          ${fc ? `<button type="button" class="btn sm ghost" onclick="window.__bjtModalMaster('${fc.id}')">${mast ? "✅ Sudah Hafal" : "✓ Tandai Hafal"}</button>` : ""}
           ${fc ? `<button type="button" class="btn sm" onclick="window.__bjtModalToFc('${fc.id}')">🃏 Buka di Flashcard →</button>` : ""}
         </div>
         ${fc?.question_ids?.length ? `
@@ -989,7 +971,6 @@ window.__bjtToggleAllScript = (open) => {
 };
 window.__bjtModal = (w, fcId) => openModal(w, fcId);
 window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-holder"); if (h) h.innerHTML = ""; };
-window.__bjtModalMaster = (fcId) => { ST.mastered[fcId] = !ST.mastered[fcId]; saveLocal(); openModal("", fcId); };
 window.__bjtModalToFc = (fcId) => {
   window.__bjtCloseModal();
   const fc = DATA.fcById[fcId];
@@ -1024,15 +1005,14 @@ window.__bjtBackToQ = () => {
   ST.tab = "ujian"; ST.examId = ST.fcSource.examId; ST.qIndex = ST.fcSource.qIndex;
   redraw();
 };
-window.__bjtResetDeck = () => { ST.fcDeckIds = null; ST.fcSource = null; ST.fcIndex = 0; ST.fcFlipped = false; redraw(); };
-window.__bjtFcFilter = (v) => { ST.fcFilter = v; ST.fcIndex = 0; ST.fcFlipped = false; redraw(); };
-window.__bjtFcSearch = (v) => { ST.fcSearch = v; ST.fcIndex = 0; ST.fcFlipped = false; redraw(); };
-window.__bjtFcFlip = () => { ST.fcFlipped = !ST.fcFlipped; redraw(); };
-window.__bjtFcMove = (d) => { ST.fcIndex = Math.max(0, ST.fcIndex + d); ST.fcFlipped = false; redraw(); };
-window.__bjtFcMaster = (fcId) => { ST.mastered[fcId] = !ST.mastered[fcId]; saveLocal(); if (ST.mastered[fcId]) ST.fcIndex++; ST.fcFlipped = false; redraw(); };
+window.__bjtResetDeck = () => { ST.fcDeckIds = null; ST.fcSource = null; redraw(); };
 window.__bjtSilSearch = (v) => { ST.silSearch = v; redraw(); };
 window.__bjtBpSearch = (v) => { ST.bpSearch = v; redraw(); };
-window.__bjtHafal = (sumber, mode) => hafalkan(sumber === "bunpou" ? DATA.bunpou.map(kartuBunpou) : sumber === "simpan" ? kartuSimpanan() : semuaKartu(), mode);
+window.__bjtHafal = (mode) => hafalkan(pilihanKartu().pool, mode);
+window.__bjtPilih = (f, v) => { ST[f] = v; if (f === "materi" || f === "kelas") ST.nomor = -1; redraw(); };
+window.__bjtBp = (i) => bukaBunpou(i);
+window.__bjtContoh = (i) => DATA.bunpou[i]?.contoh || DATA.bunpou[i]?.pola || "";
+window.__bjtSimpanBp = (i) => { const k = `bjtbp:${DATA.bunpou[i].pola}`; if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true; saveLocal(); redraw(); bukaBunpou(i); };
 window.__bjtSimpan = (fcId) => { if (ST.simpan[fcId]) delete ST.simpan[fcId]; else ST.simpan[fcId] = true; saveLocal(); redraw(); openModal("", fcId); };
 window.__bjtTandai = (qid) => { ST.bookmarks[qid] = !ST.bookmarks[qid]; saveLocal(); redraw(); };
 window.__bjtSaring = (v) => {
@@ -1053,6 +1033,8 @@ async function renderBjtPage(initialTab = "ujian") {
   ST.tab = initialTab;
   try {
     await ensureData();
+    // progres FSRS dibaca ulang tiap buka halaman, untuk saringan status
+    try { DATA.srs = (await CTX.FB.loadSRS("ssw-bjt")) || {}; } catch (e) { console.warn("bjt srs:", e.message); DATA.srs = {}; }
   } catch (e) {
     return `<div class="panel bjt-wrap">${CSS}<h3>Gagal memuat data BJT</h3><p>${esc(e.message || e)}</p></div>`;
   }
