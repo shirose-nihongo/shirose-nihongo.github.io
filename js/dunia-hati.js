@@ -3,7 +3,7 @@
 import { review } from "./fsrs.js";
 import { furi } from "./dunia-label.js?v=20261241a";
 import { kana } from "./dunia-kata.js?v=20261235c";
-import * as Suara from "./dunia-suara.js?v=20261240a";
+import * as Suara from "./dunia-suara.js?v=20261242a";
 import { NPC } from "./dunia-npc.js?v=20261240a";
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";

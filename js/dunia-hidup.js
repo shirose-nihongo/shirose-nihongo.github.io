@@ -4,7 +4,7 @@ import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261234a";
 import { furi } from "./dunia-label.js?v=20261241a";
 import { KATA, kana } from "./dunia-kata.js?v=20261235c";
 import { NPC } from "./dunia-npc.js?v=20261240a";
-import * as Suara from "./dunia-suara.js?v=20261240a";
+import * as Suara from "./dunia-suara.js?v=20261242a";
 
 const K = "shirose-dunia-immerse", acak = (a) => a[Math.floor(Math.random() * a.length)], polos = (jp) => jp.replace(/\[[^\]]*\]/g, "");
 export const immerse = () => { try { return localStorage.getItem(K) === "1"; } catch (e) { return false; } };
