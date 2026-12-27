@@ -174,8 +174,8 @@ export function kataDi(scene, x, y, minW = 0, minH = 0) {
 /** 冷蔵庫[れいぞうこ] -> れいぞうこ (untuk suara, supaya kanjinya tidak salah dibaca) */
 export const kana = (jp) => jp.replace(/[\u4e00-\u9fff々]+\[([\u3040-\u309f]+)\]/gu, "$1");
 /** Kamera: benda (kotak persen) dipusatkan di ruang kosong layar yang tidak tertutup kartu. d = { sw, sh, vw, vh } dalam px. */
-export function kamera([l, t, w, h], d) {
-  const samping = d.vw >= 700 || d.vw > d.vh;   // layar lebar: kartu di kanan; HP tegak: kartu di bawah
+export function kamera([l, t, w, h], d, bawah = false) {
+  const samping = !bawah && (d.vw >= 700 || d.vw > d.vh);   // layar lebar: kartu di kanan; HP tegak: kartu di bawah
   const rw = d.vw * (samping ? .54 : 1), rh = d.vh * (samping ? 1 : .46);
   const s = Math.min(4.5, rw * .6 / (w / 100 * d.sw), rh * .6 / (h / 100 * d.sh));
   const cx = (l + w / 2) / 100 * d.sw, cy = (t + h / 2) / 100 * d.sh;

@@ -1372,6 +1372,16 @@ if (typeof window !== "undefined") {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") simpanSekarang(); });
 }
 
+/* ========== PROGRES DUNIA: siswa/{uid}/dunia/main (rules wildcard /siswa/{sid}/{sub}/{docId}) ========== */
+export async function loadDunia() {   // melempar bila gagal: pemanggil tidak boleh menimpa server dengan data kosong
+  if (!currentUser) throw new Error("belum masuk");
+  const snap = await getDocFromServer(doc(db, "siswa", currentUser.uid, "dunia", "main"));
+  return snap.exists() ? snap.data() : null;
+}
+export async function saveDunia(data) {
+  if (currentUser) await setDoc(doc(db, "siswa", currentUser.uid, "dunia", "main"), data);
+}
+
 /* ========== SRS (hafalan) ========== */
 /* Progres hafalan dikirim tiap 100 kartu (atau saat simpanSekarang), bukan tiap kartu.
  * Salinan terbaru disimpan di localStorage supaya tidak hilang kalau tab tertutup. */
