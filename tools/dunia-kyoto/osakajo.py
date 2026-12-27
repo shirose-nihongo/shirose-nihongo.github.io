@@ -196,10 +196,10 @@ def osakajo():
     # menara utama
     tenshu(50, 41, .86)
     # alun-alun Honmaru: kios oleh-oleh, pohon
-    b.kios(27, 47, "#c8402f", "buah", s=1.15), b.kios(73, 47, "#2c5aa0", "kain", s=1.15)
-    b.nobori(32.5, 46, "#c8402f", "お土産"), b.nobori(67.5, 46, "#2c5aa0", "大阪城"), b.nobori(22, 46, "#2f8f45", "抹茶")
+    b.kios(19, 47, "#c8402f", "buah", s=1.15), b.kios(73, 47, "#2c5aa0", "kain", s=1.15)
+    b.nobori(24.5, 46, "#c8402f", "お土産"), b.nobori(67.5, 46, "#2c5aa0", "大阪城"), b.nobori(13.5, 46, "#2f8f45", "抹茶")
     b.machiya(87, 44, 15, 9, "#2f5d50", "土産", "お土産", lantai=1, s=.95)
-    b.payung(38, 49), b.payung(62, 49)
+    b.payung(43, 47), b.payung(62, 49)
     for x, y, j in ((9, 33, "sakura"), (21, 27, "sakura"), (79, 27, "sakura"), (92, 32, "sakura"), (5, 47, "daun"), (14, 41, "sakura"), (95, 47, "daun")):
         b.pohon(x, y, kota.pohon_musim(j), 1.05)
     b.matsu(36, 33, .95), b.matsu(64, 33, .95)
@@ -212,7 +212,7 @@ def osakajo():
     jembatan_tanah(PS + 1.2, PU - 1.5)
     b.gerbang(50, 54, 12, 7, H=3.6, papan="桜門", s=.86)
     yagura(12, PU - .6, HW), yagura(88, PU - .6, HW)
-    takoishi(33, 52)
+    takoishi(34, 50.5)
     # taman selatan: sakura di kiri, kebun plum di kanan
     for x, y in ((6, 73), (17, 71.5), (29, 72.5), (39, 73), (10, 83), (25, 85), (36, 84.5)):
         b.pohon(x, y, kota.pohon_musim("sakura"), rng.uniform(.95, 1.1))
@@ -225,6 +225,6 @@ def osakajo():
     kota.halte(17, 91.5, .8, tujuan="大阪城公園駅・森ノ宮")
     kota.mesin_minum(96, 90, "tomat")
     kota.SKALA = 1.0
-    kota.lampu_taman(((42, 86.5), (58, 86.5), (30, 89), (75, 89), (42, 72), (58, 72), (40, 50), (60, 50)))
-    for x, y, z, p in ((27, 50, 6, 900), (73, 50, 6, 900), (87, 48, 5, 800), (50, 56, 7, 1400), (12, 57, HW + 4, 700), (88, 57, HW + 4, 700)):
+    kota.lampu_taman(((42, 86.5), (58, 86.5), (30, 89), (75, 89), (42, 72), (58, 72), (43, 51), (60, 50)))
+    for x, y, z, p in ((19, 50, 6, 900), (73, 50, 6, 900), (87, 48, 5, 800), (50, 56, 7, 1400), (12, 57, HW + 4, 700), (88, 57, HW + 4, 700)):
         lampu(x, y, z, p)
