@@ -23,6 +23,10 @@ const JALUR = [
 /* luar kota: shinkansen & bus jauh dari Tokyo, digambar di baris paling bawah */
 const JAUH = [["Fuji · Kawaguchiko", "富士山", "fuji"], ["Kyoto · Fushimi Inari", "伏見稲荷", "fushimi"], ["Kyoto · Kinkakuji", "金閣寺", "kinkakuji"], ["Nara", "奈良", "nara"], ["Osaka · Dōtonbori", "道頓堀", "dotonbori"], ["Osaka · Istana", "大阪城", "osakajo"], ["Hiroshima · Miyajima", "宮島", "miyajima"]];
 
+/* letak tulisan khusus untuk stasiun yang tulisannya bertabrakan dengan tetangga atau garis: [geser x, geser y, anchor] */
+const LETAK = { Uguisudani: [-6, 11, "end"], "Ōtsuka": [-8, 3, "end"], Shibuya: [-9, 4, "end"], Ebisu: [0, 13, "middle"], Shinagawa: [7, 14, "start"], "Takanawa Gateway": [-7, -2, "end"],
+  Tokyo: [8, -7, "start"], "Yūrakuchō": [-8, 3, "end"], Shinbashi: [-8, 3, "end"], "Hamamatsuchō": [-9, 3, "end"] };
+
 function titikY(nama) { const i = YAMANOTE.findIndex(s => s[0] === nama); return posY(i); }
 
 /** HTML peta rute. ada(id) = petanya sudah ada; kini = id peta tempat pemain sekarang */
@@ -40,7 +44,7 @@ export function petaRute(ada, kini) {
     const p = tt.map(([x, y, n]) => x == null ? titikY(n) : [x, y]);
     s += `<polyline points="${p.map(q => q.join(",")).join(" ")}" fill="none" stroke="${warna}" stroke-width="3.5" stroke-linejoin="round"${warna === "#e8771a" ? ' stroke-dasharray="5 3"' : ""}/>`;
   }
-  YAMANOTE.forEach(([n, k, id], i) => { const [x, y] = posY(i), atas = y < CY - 62, bawah = y > CY + 62, sel = i % 2 ? 10 : 0; s += dot(x, y, n, k, id, x < CX - 4, atas ? [x, y - 8 - sel, "middle"] : bawah ? [x, y + 13 + sel, "middle"] : null); });
+  YAMANOTE.forEach(([n, k, id], i) => { const [x, y] = posY(i), atas = y < CY - 62, bawah = y > CY + 62, sel = i % 2 ? 10 : 0; s += dot(x, y, n, k, id, x < CX - 4, LETAK[n] ? [x + LETAK[n][0], y + LETAK[n][1], LETAK[n][2]] : atas ? [x, y - 8 - sel, "middle"] : bawah ? [x, y + 13 + sel, "middle"] : null); });
   for (const [, , tt] of JALUR) for (const [x, y, n, k, id, l] of tt) if (x != null) s += dot(x, y, n, k, id, l === "k", l === "a" ? [x, y - 9, "middle"] : l === "b" ? [x, y + 14, "middle"] : null);
   /* shinkansen */
   const [tx, ty] = titikY("Shinagawa"), y0 = 336;
