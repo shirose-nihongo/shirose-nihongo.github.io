@@ -7,7 +7,7 @@ const peta = (id, nama, spawn, spawnDari, titik) => ({ bg: "sendagi/" + id, vari
 
 const SCENES = {
   kuyaku: peta("kuyaku", "Kawasan Kantor Distrik", [8, 53.5], { nezu: [8, 53.5], gakuen: [92, 53.5], kuyakusho: [50, 47], fudousan: [33.4, 86.5], koban: [73.6, 48.4] }, [
-    pintu(2.6, 53.5, "nezu", "Jalan ke Nezu"),
+    pintu(2.6, 53.5, "nezu", "Kembali ke Nezu"),
     pintu(97.4, 53.5, "gakuen", "Ke kawasan sekolah"),
     pintu(50, 43.8, "kuyakusho", "Kantor Kelurahan 区役所"),
     pintu(73.6, 45.4, "koban", "Pos polisi distrik 交番"),
@@ -35,14 +35,14 @@ const SCENES = {
 };
 
 const JP = {
-  "Jalan ke Nezu": "根津[ねづ]へ", "Ke kawasan sekolah": "学校[がっこう]へ", "Kantor Kelurahan": "区役所[くやくしょ]", "Pos polisi distrik": "交番[こうばん]", "Agen properti": "不動産屋[ふどうさんや]", "Bank Shirose": "銀行[ぎんこう]",
+  "Kembali ke Nezu": "根津[ねづ]へ", "Ke kawasan sekolah": "学校[がっこう]へ", "Kantor Kelurahan": "区役所[くやくしょ]", "Pos polisi distrik": "交番[こうばん]", "Agen properti": "不動産屋[ふどうさんや]", "Bank Shirose": "銀行[ぎんこう]",
   "Toko ponsel": "携帯[けいたい]ショップ", "Supermarket Shirose": "スーパー", "Titik evakuasi": "避難場所[ひなんばしょ]", "Perpustakaan distrik": "図書館[としょかん]",
   "Ke kantor distrik": "区役所[くやくしょ]へ", "TK Shirose": "幼稚園[ようちえん]", "SD Shirose": "小学校[しょうがっこう]", "SMP Shirose": "中学校[ちゅうがっこう]", "SMA Shirose": "高校[こうこう]",
   "Halte depan sekolah": "バス停[てい]", "Toko alat tulis": "文房具屋[ぶんぼうぐや]", "Penyeberangan sekolah": "横断歩道[おうだんほどう]",
 };
 
 const KOSA = {
-  "Jalan ke Nezu": ["Jalan ke barat menuju Nezu, tempat rumah sakit, pemadam kebakaran, kantor pos, dan kuil. Partikel へ (dibaca e) menunjukkan arah.", "西[にし]|barat; 道[みち]|jalan; 行[い]く|pergi", "根津[ねづ]へ行[い]きます。|Saya pergi ke Nezu."],
+  "Kembali ke Nezu": ["Jalan ke barat menuju Nezu, tempat rumah sakit, pemadam kebakaran, kantor pos, dan kuil. Partikel へ (dibaca e) menunjukkan arah.", "西[にし]|barat; 道[みち]|jalan; 行[い]く|pergi", "根津[ねづ]へ行[い]きます。|Saya pergi ke Nezu."],
   "Ke kawasan sekolah": ["Jalan ke timur menuju kawasan sekolah. Di sana ada TK, SD, SMP, dan SMA.", "東[ひがし]|timur; 学校[がっこう]|sekolah; 近[ちか]い|dekat", "学校[がっこう]はこの先[さき]です。|Sekolahnya ada di depan sana."],
   "Kantor Kelurahan": ["Kuyakusho adalah kantor pemerintah tingkat distrik (区, ku), seperti yang ada di 23 distrik Tokyo. Setelah pindah rumah, orang asing yang menetap wajib melaporkan alamat barunya dalam 14 hari.", "住所[じゅうしょ]|alamat; 窓口[まどぐち]|loket; 書類[しょるい]|dokumen", "区役所[くやくしょ]で住所[じゅうしょ]を変[か]えます。|Saya mengubah alamat di kantor distrik."],
   "Pos polisi distrik": ["Kōban adalah pos polisi kecil di lingkungan warga. Kamu bisa bertanya jalan atau melaporkan barang hilang di sini. Untuk keadaan darurat, telepon polisi di nomor 110.", "警察[けいさつ]|polisi; 道[みち]|jalan; 聞[き]く|bertanya", "交番[こうばん]で道[みち]を聞[き]きました。|Saya bertanya jalan di pos polisi."],
@@ -64,7 +64,7 @@ const KOSA = {
 
 const KOTAK = {
   kuyaku: {
-    "Jalan ke Nezu": [0, 49.5, 7, 8], "Ke kawasan sekolah": [93, 49.5, 7, 8], "Kantor Kelurahan": [36.9, 3.5, 26.2, 38.3], "Pos polisi distrik": [70.7, 34.6, 5.8, 9], "Agen properti": [28.1, 60.8, 10.3, 19.4], "Bank Shirose": [81.1, 21.8, 14.1, 19.1],
+    "Kembali ke Nezu": [0, 49.5, 7, 8], "Ke kawasan sekolah": [93, 49.5, 7, 8], "Kantor Kelurahan": [36.9, 3.5, 26.2, 38.3], "Pos polisi distrik": [70.7, 34.6, 5.8, 9], "Agen properti": [28.1, 60.8, 10.3, 19.4], "Bank Shirose": [81.1, 21.8, 14.1, 19.1],
     "Toko ponsel": [40.4, 58.6, 9.8, 21.6], "Supermarket Shirose": [4.3, 62.8, 20.3, 19], "Titik evakuasi": [63.5, 64, 7.3, 8.5], "Perpustakaan distrik": [7.6, 23.3, 18, 17.4],
   },
   gakuen: {

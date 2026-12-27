@@ -9,9 +9,9 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261234a";
-import { SARANA } from "./dunia-sarana.js?v=20261236a";
-import { JP, labelId } from "./dunia-label.js?v=20261236a";
+import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261238a";
+import { JP, labelId } from "./dunia-label.js?v=20261238a";
+import { SARANA } from "./dunia-sarana.js?v=20261238a";
 import { romaji } from "./dunia-kata-taman.js?v=20261232q";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 出[で]る|keluar; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
@@ -136,7 +136,7 @@ const KOSA = {
   // halaman & kamar
   "Rumah kamu": ["Heya artinya kamar atau ruangan. Ukuran kamar di Jepang sering dihitung dengan jumlah tatami, satuannya 畳 (jō).", "鍵[かぎ]|kunci; 窓[まど]|jendela; 広[ひろ]い|luas", "私[わたし]の部屋[へや]は狭[せま]いです。|Kamar saya sempit."],
   "Papan info": ["Keijiban adalah papan pengumuman. Di apartemen biasanya berisi jadwal buang sampah dan pemberitahuan untuk warga.", "紙[かみ]|kertas; 見[み]る|melihat; ごみ|sampah", "掲示板[けいじばん]を見[み]てください。|Silakan lihat papan pengumuman."],
-  "Jalan ke kota": ["Papan petunjuk jalan ke kota: rumah sakit, kantor kelurahan, kantor pos, bank, supermarket, toko HP, dan taman evakuasi.", "病院[びょういん]|rumah sakit; 区役所[くやくしょ]|kantor kelurahan; 銀行[ぎんこう]|bank", ""],
+  "Jalan ke Nezu": ["Jalan ke Nezu, kota di sebelah Sendagi: rumah sakit, kantor kelurahan, kantor pos, bank, supermarket, toko HP, dan taman evakuasi.", "病院[びょういん]|rumah sakit; 区役所[くやくしょ]|kantor kelurahan; 銀行[ぎんこう]|bank", "案内板[あんないばん]を見[み]ます。|Saya melihat papan petunjuk."],
   "Tempat ngerokok": ["Kitsuenjo adalah area khusus merokok. Di luar area ini, banyak kota di Jepang melarang merokok di jalan.", "だめ|tidak boleh; たばこ|rokok; 吸[す]う|mengisap", ""],
   "Mesin minuman": ["Jidōhanbaiki adalah mesin penjual otomatis, sering disingkat 自販機 (jihanki). Tombol biru untuk minuman dingin, merah untuk yang hangat.", "冷[つめ]たい|dingin; 温[あたた]かい|hangat; お金[かね]|uang", ""],
   "Meja belajar": ["Tsukue adalah meja untuk belajar atau bekerja. Meja makan disebut テーブル (tēburu).", "椅子[いす]|kursi; 鉛筆[えんぴつ]|pensil; 消[け]しゴム|penghapus", "机[つくえ]の上[うえ]に本[ほん]があります。|Ada buku di atas meja."],
@@ -225,6 +225,12 @@ const KOSA = {
   "Ruang Game": ["Gēmu artinya permainan. Pusat permainan di Jepang disebut ゲームセンター, sering disingkat ゲーセン.", "遊[あそ]ぶ|bermain; 楽[たの]しい|menyenangkan; 点[てん]|poin", "一緒[いっしょ]にゲームをしましょう。|Ayo main game bersama."],
   "Hafalan": ["Anki artinya menghafal. Aplikasi kartu hafalan Anki mengambil nama dari kata ini.", "覚[おぼ]える|mengingat; 忘[わす]れる|lupa; 言葉[ことば]|kata", "漢字[かんじ]を覚[おぼ]えます。|Saya menghafal kanji."],
   "Kalender": ["Karendā adalah kalender. Tanggal di Jepang ditulis tahun, bulan, lalu hari.", "月[つき]|bulan; 日曜日[にちようび]|hari Minggu; 休[やす]み|hari libur", "カレンダーを見[み]てください。|Lihat kalendernya."],
+  "Toko sayur": ["Yaoya adalah toko sayur dan buah. Penjualnya sering menyebut harga dengan suara keras.", "野菜[やさい]|sayur; 果物[くだもの]|buah; 安[やす]い|murah", "八百屋[やおや]で野菜[やさい]を買[か]います。|Saya membeli sayur di toko sayur.", "八百屋[やおや]"],
+  "Pemandian umum": ["Sentō adalah pemandian umum berbayar. Badan dicuci dulu sebelum masuk bak.", "お湯[ゆ]|air panas; 洗[あら]う|mencuci; 入[はい]る|masuk", "銭湯[せんとう]に行[い]きます。|Saya pergi ke pemandian umum.", "銭湯[せんとう]"],
+  "Toko bunga": ["Hanaya adalah toko bunga. Anyelir banyak dibeli untuk Hari Ibu.", "花[はな]|bunga; 贈[おく]る|menghadiahkan; きれい|cantik", "花屋[はなや]で花[はな]を買[か]います。|Saya membeli bunga di toko bunga.", "花屋[はなや]"],
+  "Kedai sushi": ["Di kedai sushi, sushi bisa dipesan satu per satu langsung ke koki.", "魚[さかな]|ikan; お茶[ちゃ]|teh; おいしい|enak", "寿司[すし]を食[た]べます。|Saya makan sushi.", "寿司[すし]"],
+  "Apartemen": ["Hanami-sō adalah nama apartemen. Akhiran 荘 (sō) sering dipakai untuk apartemen kecil yang lama.", "部屋[へや]|kamar; 家賃[やちん]|sewa; 住[す]む|tinggal", "花見荘[はなみそう]に住[す]んでいます。|Saya tinggal di Hanami-so.", "花見荘[はなみそう]"],
+  "Lapak festival": ["Yatai adalah lapak makanan, ramai saat matsuri.", "祭[まつ]り|festival; 食[た]べ物[もの]|makanan; 並[なら]ぶ|antre", "屋台[やたい]で焼[や]きそばを買[か]います。|Saya membeli yakisoba di lapak.", "屋台[やたい]"],
   "Masuk lobi": ["Uketsuke adalah meja penerimaan. Dari lobi ini kamu masuk ke pelajaran bidang kerja di pulau ini.", "", "受付[うけつけ]はどこですか。|Meja penerimaannya di mana?", "受付[うけつけ]"],
   "Ujian keterampilan": ["Shiken sentā artinya pusat ujian. Di sini ada kuis tiap bab dan ujian penuh untuk latihan ujian keterampilan SSW (技能評価試験). Soalnya latihan buatan Shirose, bukan soal resmi.", "試験[しけん]|ujian; 問題[もんだい]|soal; 合格[ごうかく]|lulus", "試験[しけん]に合格[ごうかく]したいです。|Saya ingin lulus ujian."],
   "Kaiwa kerja": ["Shokuba no kaiwa artinya percakapan di tempat kerja. Isinya adegan kerja bidang ini, seperti apel pagi, memakai alat, dan melapor ke atasan, lengkap dengan suara dan artinya.", "職場[しょくば]|tempat kerja; 先輩[せんぱい]|senior; 報告[ほうこく]|laporan", "わからないときは、先輩[せんぱい]に聞[き]きます。|Kalau tidak mengerti, saya bertanya ke senior."],

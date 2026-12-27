@@ -1,0 +1,81 @@
+// HP, bab cerita, tetangga yang ingat, kerja, keluarga, buku harian, suara, simpan ke akun. Server: python3 -m http.server 8765. node tools/test-dunia-hati.mjs [folder gambar]
+import { createRequire } from "module"; import fs from "fs";
+const { chromium } = createRequire(import.meta.url)("playwright"), B = process.env.B || "http://localhost:8765/", G = process.argv[2];
+let gagal = 0; const ok = (y, n) => { console.log((y ? "ok - " : "GAGAL: ") + n); if (!y) gagal++; };
+const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8");
+const br = await chromium.launch();
+for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", { width: 1280, height: 720 }]]) {
+  const pg = await br.newPage({ viewport }); pg.on("pageerror", e => ok(false, nama + " " + e.message)); await pg.goto(B + "bio.html");
+  await pg.evaluate(async ([B, css]) => {
+    localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.speakJP = () => {};
+    HTMLMediaElement.prototype.play = function () { setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
+    window.SpeechRecognition = class { abort() {} start() { setTimeout(() => this.onresult({ results: [[{ transcript: window.dengar }]] }), 30); } };
+    const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
+    window.m = await import(B + "js/dunia.js"); window.h = await import(v("dunia-hati"));
+    document.body.innerHTML = await m.renderDunia(); await DN.mulai();
+  }, [B, css]);
+  const muat = () => pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 });
+  await muat();
+  const teks = () => pg.evaluate(() => document.getElementById("dn-dlg")?.textContent || "");
+
+  if (nama === "hp") {
+    const d = await pg.evaluate(async () => {
+      const s = h.baca(); let tamat = null; for (const e of ["sapa", "sapa", "sapa", "belanja", "masak"]) tamat ||= h.catatKe(s, e);
+      const belum = s.bab; const akhir = h.catatKe(s, "tidur");
+      let server = null, rusak = false; const fb = { uid: () => "a", muat: async () => { if (rusak) throw new Error("putus"); return server; }, simpan: async (x) => { server = x; } };
+      localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "kerja"); const r1 = await h.sinkron(fb);
+      localStorage.clear(); const r2 = await h.sinkron(fb), balik = localStorage.getItem("shirose-dunia-tujuan");
+      rusak = true; localStorage.clear(); const r3 = await h.sinkron(fb).catch(() => "gagal"), aman = server.isi["shirose-dunia-tujuan"];
+      rusak = false; await h.sinkron(fb); const lain = { uid: () => "b", muat: async () => null, simpan: async (x) => { window.bocor = x; } }; const r4 = await h.sinkron(lain);
+      const sisa = localStorage.getItem("shirose-dunia-tujuan"); localStorage.clear();
+      return { belum, akhir: akhir?.[0], r1, r2, balik, r3, aman, r4, sisa, bocor: window.bocor || null,
+        c: [h.cocok([["はい、三円です。", "はい、さんえんです。"], ["あちらです。", "あちらです。"]], ["はい さんえんです"]), h.cocok([["あちらです。", "あちらです。"]], ["おはよう"])] };
+    });
+    ok(d.belum === 0 && d.akhir === "Minggu pertama di Sendagi", "bab tamat hanya sesudah semua tugasnya");
+    ok(d.r1 === "kirim" && d.r2 === "ambil" && d.balik === "kerja", "progres naik ke akun dan turun lagi di perangkat baru");
+    ok(d.r3 === "gagal" && d.aman === "kerja", "server gagal dibaca: data akun tidak ditimpa");
+    ok(d.sisa === null && d.bocor === null, "ganti akun: progres akun lama tidak ikut");
+    ok(d.c[0] === 0 && d.c[1] === -1, "pencocokan suara " + d.c);
+  }
+
+  ok(await pg.isVisible(".dn-hp"), nama + ": tombol HP ada");
+  ok(await pg.evaluate(() => /^(dingin|semi|panas|gugur)$/.test(document.getElementById("dn-root").dataset.musim)), nama + ": warna ikut musim");
+  await pg.click(".dn-hp"); ok((await teks()).includes("Bab 1"), "HP menampilkan bab"); if (G) await pg.screenshot({ path: `${G}/hp-${nama}.png` });
+  const sapa = await pg.evaluate(() => { DN.tutupDlg(); DN.bicara("kasir"); const a = document.querySelector(".dn-akrab")?.textContent; DN.tutupDlg(); DN.bicara("kasir"); return [a, h.baca().hit.sapa, h.baca().akrab.kasir.n]; });
+  ok(sapa[0]?.includes("Baru kenal") && sapa[1] === 1 && sapa[2] === 1, "sapa dihitung sekali sehari, keakraban tampil");
+
+  // ngobrol: balon kata, kamera mendekat, berhadapan
+  await pg.evaluate(() => { DN.tutupDlg(); const w = document.querySelector(".dn-warga[data-n]"); window.__n = w.dataset.n; DN.bicara(w.dataset.n); DN.ngobrol(w.dataset.n); });
+  await pg.waitForTimeout(1400);
+  const z = await pg.evaluate(() => { const st = document.getElementById("dn-stage"), a = st.querySelector(`.dn-warga[data-n="${__n}"]`).getBoundingClientRect(), b = document.getElementById("dn-me").getBoundingClientRect(); return { balon: !!document.querySelector(".dn-ngobrol"), zoom: /scale/.test(st.style.transform), tampak: getComputedStyle(document.getElementById("dn-me")).visibility, jarak: Math.abs(a.x - b.x), lebar: innerWidth, tinggi: Math.round(a.height), atas: Math.min(a.top, b.top) }; });
+  ok(z.balon && z.zoom && z.tampak === "visible" && z.jarak < z.lebar * .6 && z.tinggi > 70 && z.atas > 0, nama + ": ngobrol pakai balon, kamera mendekat " + JSON.stringify(z));
+  if (G) await pg.screenshot({ path: `${G}/ngobrol-${nama}.png` });
+  ok(await pg.evaluate(() => { DN.tutupDlg(); return !document.querySelector(".dn-hadap") && !/scale/.test(document.getElementById("dn-stage").style.transform); }), nama + ": selesai ngobrol kamera kembali");
+  if (G) for (const [f, x] of [["telepon", "telepon"], ["chat", "chat"], ["beranda", "hp"]]) { await pg.evaluate((x) => DN[x](), x); await pg.waitForTimeout(700); await pg.screenshot({ path: `${G}/${f}-${nama}.png` }); }
+
+  await pg.evaluate(() => { DN.tutupDlg(); DN.kerja(); }); await pg.waitForSelector("text=Shift 1/5", { timeout: 60000 });
+  ok(/konbini|Konbini|Mart/.test(await pg.locator(".dn-bar b").textContent()), nama + ": kerja membawa ke konbini");
+  if (G) await pg.screenshot({ path: `${G}/shift-${nama}.png` });
+  for (let n = 1; n <= 5; n++) {
+    await pg.waitForSelector(`text=Shift ${n}/5`); const benar = await pg.evaluate(() => h.SHIFT.find(q => document.querySelector("#dn-dlg .dn-jp").textContent.includes(q[1]) || document.querySelector("#dn-dlg .dn-arti").textContent === q[1])[2]);
+    if (n === 1) { await pg.evaluate((b) => { window.dengar = b.replace(/\[[^\]]*\]/g, ""); }, benar); await pg.click(".dn-mik"); }
+    else await pg.evaluate((b) => { const p = b.replace(/\[[^\]]*\]/g, ""); [...document.querySelectorAll("#dn-dlg .dn-jwb .btn")].find(x => { const c = x.cloneNode(true); c.querySelectorAll("rt").forEach(r => r.remove()); return c.textContent.trim() === p; }).click(); }, benar);
+    await pg.waitForSelector("text=⭕");
+  }
+  await pg.waitForSelector("text=Uang shift"); const k = await pg.evaluate(() => [JSON.parse(localStorage["shirose-dunia-dompet"]).yen, h.baca().hit.kerja]);
+  ok(k[0] === 11000 && k[1] === 1, "shift 5/5 (jawaban pertama lewat suara) dibayar " + k);
+
+  const u = await pg.evaluate(() => { DN.telepon(); document.querySelector("#dn-dlg .dn-jwb .btn").click(); DN.kirimUang(3000); DN.chat(); document.querySelector("#dn-dlg .dn-jwb .btn").click(); const s = h.baca(); return [s.hit.telepon, s.kirim, s.hit.chat, JSON.parse(localStorage["shirose-dunia-dompet"]).yen]; });
+  ok(u.join() === "1,3000,1,8000", "telepon, kirim uang, chat " + u);
+  await pg.evaluate(() => { DN.tutupDlg(); for (let i = 0; i < 6; i++) { DN.kata(i); DN.tutupDlg(); } DN.harian(); });
+  ok((await teks()).includes("6 kata"), "buku harian mencatat kata"); if (G) await pg.screenshot({ path: `${G}/harian-${nama}.png` });
+  await pg.evaluate(() => DN.tes());
+  for (let n = 1; n <= 5; n++) {
+    await pg.waitForSelector(`text=📝 ${n}/5`);
+    await pg.evaluate(() => { const c = document.querySelector("#dn-dlg .dn-jp").cloneNode(true); c.querySelectorAll("rt").forEach(r => r.remove()); const x = Object.entries(h.baca().kata).find(([k]) => k === c.textContent)[1].arti; [...document.querySelectorAll("#dn-dlg .dn-jwb .btn")].find(b => b.textContent === x).click(); });
+  }
+  await pg.waitForSelector("text=Lulus"); ok(await pg.evaluate(() => h.baca().hit.ujian === 1), "tes kecil lulus 5/5");
+  ok(await pg.evaluate(() => { DN.kejadian(0); document.querySelector("#dn-dlg .dn-jwb .btn").click(); return JSON.parse(localStorage["shirose-dunia-dompet"]).yen === 7500; }), "kejadian hujan: beli payung ¥500");
+  await pg.close();
+}
+await br.close(); console.log(gagal ? `GAGAL ${gagal}` : "SEMUA LOLOS"); process.exit(gagal ? 1 : 0);

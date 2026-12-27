@@ -515,7 +515,7 @@ async function _daftarCepat({ email, password, nama, demo }) {
 /* ===== Akun KOSONG (daftar tanpa kode & tanpa demo): semua terkunci; bisa mulai demo 1 hari (sekali) atau berlangganan ===== */
 /** Guru sudah membuka sesuatu (JLPT/JFT/SSW/Kaiwa) atau membership masih aktif → tanda "kosong" tidak lagi mengunci. */
 const _sudahDiberiAkses = (d) => Object.values(d.aksesLevel || {}).some(v => v === true)
-  || d.aksesJft === true || d.aksesSsw === true || d.aksesKaiwa === true
+  || d.aksesJft === true || d.aksesSsw === true || d.aksesKaiwa === true || d.aksesBjt === true
   || d.memberPaket === "permanen" || memberSisaMs(d) > 0;
 /** "ok" | "demo" (aktif) | "demo_habis" (terkunci) | "kosong" (terkunci, belum pernah demo). */
 export function akunStatus(d) {
@@ -1370,6 +1370,16 @@ async function _kirimAntrean() {
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", () => simpanSekarang());
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") simpanSekarang(); });
+}
+
+/* ========== PROGRES DUNIA: siswa/{uid}/dunia/main (rules wildcard /siswa/{sid}/{sub}/{docId}) ========== */
+export async function loadDunia() {   // melempar bila gagal: pemanggil tidak boleh menimpa server dengan data kosong
+  if (!currentUser) throw new Error("belum masuk");
+  const snap = await getDocFromServer(doc(db, "siswa", currentUser.uid, "dunia", "main"));
+  return snap.exists() ? snap.data() : null;
+}
+export async function saveDunia(data) {
+  if (currentUser) await setDoc(doc(db, "siswa", currentUser.uid, "dunia", "main"), data);
 }
 
 /* ========== SRS (hafalan) ========== */
@@ -2544,6 +2554,11 @@ export async function setAksesKaiwa(uid, v) {
 export async function setAksesJft(uid, on) {
   if (!userIsGuru()) throw new Error("Hanya guru");
   await updateDoc(doc(db, "siswa", uid), { aksesJft: !!on });
+}
+/* siswa/{uid}.aksesBjt (boolean; kosong/false = ditutup) — hanya guru yang boleh mengubah (rules). */
+export async function setAksesBjt(uid, on) {
+  if (!userIsGuru()) throw new Error("Hanya guru");
+  await updateDoc(doc(db, "siswa", uid), { aksesBjt: !!on });
 }
 /* siswa/{uid}.aksesJftLevel {ir0,ir1,ir2: boolean}; false = level itu ditutup. */
 export async function setAksesJftLevel(uid, map) {

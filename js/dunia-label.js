@@ -3,8 +3,8 @@
  * Furigana ditulis dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ].
  * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
  * ===================================================================== */
-import { JP_GEDUNG } from "./dunia-gedung.js?v=20261234a";
-import { SARANA } from "./dunia-sarana.js?v=20261236a";   // sarana masyarakat, pachinko, diskotik
+import { JP_GEDUNG } from "./dunia-gedung.js?v=20261238a";
+import { SARANA } from "./dunia-sarana.js?v=20261238a";   // sarana masyarakat, pachinko, diskotik
 const JP = {
   ...JP_GEDUNG, ...SARANA.JP,
   "Ke Nezu": "根津[ねづ]", "Pachinko": "パチンコ", "Diskotik": "クラブ",
@@ -19,6 +19,11 @@ const JP = {
   "Istana": "御所[ごしょ]", "Matikan game · kembali ke kamar": "部屋[へや]へ", "Dojo · Duel": "道場[どうじょう]", "Toko Kimono": "呉服屋[ごふくや]", "Penata rambut": "髪結[かみゆい]", "Balai Ilmu · Materi": "学問所[がくもんじょ]",
   "Balai Permainan · Game": "遊技場[ゆうぎじょう]", "Kuil Shinto · Hafalan": "神社[じんじゃ]", "Jembatan": "橋[はし]", "Kedai teh": "茶屋[ちゃや]",
   "Baju zirah": "鎧[よろい]", "Rak pedang": "刀掛[かたなか]け", "Pedupaan": "香炉[こうろ]", "Layar lipat": "屏風[びょうぶ]",
+  // ruangan Sendagi: akademi, perpustakaan, kuil, dojo
+  "Papan tulis": "黒板[こくばん]", "Bendera Jepang": "日[ひ]の丸[まる]", "Buku pelajaran": "教科書[きょうかしょ]", "Meja murid": "机[つくえ]", "Bantal duduk": "座布団[ざぶとん]", "Lampu andon": "行灯[あんどん]", "Jendela shoji": "障子[しょうじ]",
+  "Lukisan gantung": "掛[か]け軸[じく]", "Buku baru": "新[あたら]しい本[ほん]", "Gulungan kuno": "巻物[まきもの]", "Meja kaligrafi": "書道[しょどう]", "Buku yang dikembalikan": "返[かえ]す本[ほん]", "Lampu baca": "明[あ]かり", "Rak kamus": "辞書[じしょ]",
+  "Bendera kuil": "幟[のぼり]", "Lentera": "灯籠[とうろう]", "Altar": "祭壇[さいだん]", "Persembahan": "お供[そな]え", "Lampion kertas": "提灯[ちょうちん]", "Tempat dupa": "香炉[こうろ]",
+  "Pajangan katana": "刀[かたな]", "Mesin kasir": "レジ", "Tombak & perisai": "槍[やり]と盾[たて]", "Tungku api": "炉[ろ]", "Landasan besi": "金床[かなとこ]", "Batu asah": "砥石[といし]", "Rak pedang latihan": "刀掛[かたなか]け", "Peti pedang": "刀[かたな]の箱[はこ]", "Tong kayu": "樽[たる]", "Pisau dapur": "包丁[ほうちょう]",
   // ruangan di pasar
   "Futon": "布団[ふとん]", "Meja teh": "ちゃぶ台[だい]", "Bonsai": "盆栽[ぼんさい]", "Bak air panas": "湯船[ゆぶね]", "Ruang ganti": "脱衣所[だついじょ]", "Handuk": "タオル", "Tempat istirahat": "休憩所[きゅうけいじょ]",
   "Meja baca": "机[つくえ]", "Gulungan": "巻物[まきもの]", "Kuas tulis": "筆[ふで]", "Buku murah": "古本[ふるほん]", "Yukata": "浴衣[ゆかた]", "Gantungan baju": "ハンガー", "Rak handuk": "タオル", "Furoshiki": "風呂敷[ふろしき]",
@@ -61,7 +66,8 @@ export const labelId = (l) => String(l ?? "").replace(/^[^\p{L}\p{N}]+/u, "").re
 export const furi = (jp) => esc(jp).replace(/([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu, "<ruby>$1<rt>$2</rt></ruby>");
 /** HTML papan nama: tulisan Jepang + furigana, dengan arti Indonesia kecil di bawahnya */
 export function papanNama(label) {
-  const id = labelId(label), jp = id.startsWith("Masuk lobi ") ? "受付[うけつけ]" : JP[id];
+  const id = labelId(label), ekor = String(label ?? "").match(/\s([\u3040-\u30ff\u4e00-\u9fff々]+)$/u)?.[1];   // tanpa entri JP: pakai tulisan Jepang di label (tanpa furigana)
+  const jp = id.startsWith("Masuk lobi ") ? "受付[うけつけ]" : JP[id] || ekor;
   if (!jp) return `<b>${esc(id)}</b>`;
   return `<b lang="ja">${furi(jp)}</b><i>${esc(id)}</i>`;
 }

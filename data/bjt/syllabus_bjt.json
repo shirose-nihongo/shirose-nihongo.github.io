@@ -1,0 +1,81 @@
+{
+  "course_id": "bjt-business-japanese-complete",
+  "title": "BJT Business Japanese Mastery (読解 + 聴解・聴読解 Lengkap)",
+  "total_exams": 10,
+  "total_questions": 251,
+  "total_reading_questions": 124,
+  "total_listening_questions": 127,
+  "total_flashcards": 1052,
+  "units": [
+    {
+      "unit_id": "unit-1-vocab-grammar",
+      "order": 1,
+      "title": "Unit 1: Kosakata & Tata Bahasa Bisnis Formal (語彙・文法)",
+      "target_level": "J3 → J1",
+      "exam_ids": [
+        "bjt-dokkai-ed2-sec1"
+      ],
+      "focus_points": [
+        "Kolokasi bisnis baku (売り上げに貢献する, 原案を揉む, 話を詰める, 名刺を切らす)",
+        "Tata bahasa tulisan formal N1/BJT (〜にほかならない, 〜ざるをえない, 〜余儀なくされる, 〜極まりない, 〜いかんでは)"
+      ]
+    },
+    {
+      "unit_id": "unit-2-keigo-etiquette",
+      "order": 2,
+      "title": "Unit 2: Keigo, Etiket Kantor & Respon Situasional (表現読解 & 会話応答)",
+      "target_level": "J2 → J1",
+      "exam_ids": [
+        "bjt-dokkai-ed2-sec2",
+        "bjt-chokai-p1-sec2"
+      ],
+      "focus_points": [
+        "Uchi vs Soto (自社 vs 取引先) & pembedaan Sonkeigo vs Kenjougo",
+        "Frasa telepon, penerimaan tamu, permintaan maaf, dan negosiasi halus"
+      ]
+    },
+    {
+      "unit_id": "unit-3-business-documents",
+      "order": 3,
+      "title": "Unit 3: Membaca Dokumen, Email, Surat Resmi & Artikel Ekonomi (総合読解)",
+      "target_level": "J2 → J1+",
+      "exam_ids": [
+        "bjt-dokkai-ed2-sec3",
+        "bjt-dokkai-ed1-bonus"
+      ],
+      "focus_points": [
+        "Struktur surat resmi (拝啓〜敬具, つきましては, なお, ただし)",
+        "Skimming cepat inti permintaan, tenggat waktu, syarat pengecualian, dan data angka"
+      ]
+    },
+    {
+      "unit_id": "unit-4-listening-situations",
+      "order": 4,
+      "title": "Unit 4: Listening Situasi Kantor & Dialog Bisnis Panjang (聴解 Part 1)",
+      "target_level": "J3 → J1+",
+      "exam_ids": [
+        "bjt-chokai-p1-sec1",
+        "bjt-chokai-p1-sec3"
+      ],
+      "focus_points": [
+        "Kosakata visual aktivitas kantor & logistik (朝礼, 回覧, 決裁, 捺印, 梱包, 陳列)",
+        "Menangkap siapa melakukan apa selanjutnya & jebakan revisi rencana di akhir dialog"
+      ]
+    },
+    {
+      "unit_id": "unit-5-listening-reading",
+      "order": 5,
+      "title": "Unit 5: Listening-Reading Grafik, Tabel, Laporan Keuangan & Dokumen (聴読解 Part 2)",
+      "target_level": "J2 → J1+",
+      "exam_ids": [
+        "bjt-choudokkai-p2-sec1",
+        "bjt-choudokkai-p2-sec2",
+        "bjt-choudokkai-p2-sec3"
+      ],
+      "focus_points": [
+        "Membaca 損益計算書 (売上高, 営業利益, 経常利益), grafik penjualan, daftar tarif & jadwal",
+        "Verifikasi silang antara ucapan audio dengan dokumen/daftar koreksi (お中元, 見積書, 発注書)"
+      ]
+    }
+  ]
+}

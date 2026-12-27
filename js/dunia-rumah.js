@@ -1,6 +1,6 @@
 /* DUNIA — kegiatan di rumah pemain: tidur, masak langkah demi langkah (isi kulkas + resep), rutinitas harian (pagi, mandi, cuci baju, keluar rumah),
  * memilah sampah, dan kartu profil dengan karakter berputar. Kalimat Jepang ditulis dengan furigana 漢字[かな] (lihat furi() di dunia-label.js). */
-import { furi } from "./dunia-label.js?v=20261236a";
+import { furi } from "./dunia-label.js?v=20261238a";
 import * as Suara from "./dunia-suara.js?v=20261233d";
 import { romaji } from "./dunia-kata-taman.js?v=20261232q";
 import { BAHAN, isi, tambah, pakai } from "./dunia-kulkas.js?v=20261234a";
@@ -106,7 +106,7 @@ export const RUTIN = {
     ["乾[かわ]いたら、たたみます。", "Kawaitara, tatamimasu.", "Kalau sudah kering, lipat.", ["👐|服[ふく]をたたむ|melipat baju", "💧|もう一度[いちど]洗[あら]う|mencuci lagi", "🗑️|捨[す]てる|membuang"]]],
     akhir: ["きれいになりました！", "Kirei ni narimashita!", "Sudah bersih!"],
     catatan: "Di apartemen, jangan menyalakan mesin cuci larut malam atau pagi buta karena suaranya mengganggu tetangga. Tidak punya mesin cuci? Pakai コインランドリー (laundry koin)." },
-  pergi: { judul: "出[で]かける", id: "Keluar rumah", ikon: "🚪", langkah: [
+  berangkat: { judul: "出[で]かける", id: "Keluar rumah", ikon: "🚪", langkah: [
     ["出[で]かける前[まえ]に、窓[まど]を閉[し]めます。", "Dekakeru mae ni, mado o shimemasu.", "Sebelum pergi, tutup jendela.", ["🪟|窓[まど]を閉[し]める|menutup jendela", "🌬️|窓[まど]を開[あ]ける|membuka jendela", "🎐|カーテンを開[あ]ける|membuka gorden"]],
     ["電気[でんき]を消[け]します。", "Denki o keshimasu.", "Matikan lampu.", ["💡|電気[でんき]を消[け]す|mematikan lampu", "🔆|電気[でんき]をつける|menyalakan lampu", "📺|テレビをつける|menyalakan TV"]],
     ["コンロの火[ひ]は大丈夫[だいじょうぶ]ですか。", "Konro no hi wa daijōbu desu ka.", "Api kompor sudah aman?", ["✅|火[ひ]が消[き]えている|apinya sudah mati", "🔥|火[ひ]がついている|apinya masih menyala", "🍳|料理[りょうり]を始[はじ]める|mulai memasak"]],
@@ -262,7 +262,7 @@ export function pasangRumah(DN, { root, W, esc, S, nama, level, avatar }) {
       ${kalimat("お皿[さら]を洗[あら]います。", "Osara o araimasu.", "Cuci piringnya.", false)}<p><small>Dapur bersama di asrama langsung dibersihkan sesudah dipakai.</small></p>${tutup}`);
   };
 
-  /* ---------- rutinitas kamar: DN.pagi, DN.mandi, DN.cuci, DN.pergi ---------- */
+  /* ---------- rutinitas kamar: DN.pagi, DN.mandi, DN.cuci, DN.berangkat ---------- */
   const rutin = (kunci) => {
     const R = RUTIN[kunci], mulai = () => { rt = { judul: R.judul, ikon: R.ikon, langkah: R.langkah.map(langkahRutin), selesai: () => rutinSelesai(R) }; langkahKe(0); };
     if (!R.pembuka) { mulai(); return; }

@@ -4,12 +4,12 @@
  *   ciri (huruf, boleh digabung): "h" bisa dihangatkan, "s" diberi sumpit, "p" diberi sendok, "b" bukan makanan
  *   id bahan (opsional): kunci BAHAN di dunia-kulkas.js; sesudah dibayar barangnya masuk kulkas
  * Harga = harga termasuk pajak: makanan 8% (dibawa pulang), lainnya 10%. Makan di dalam konbini: makanan siap santap kena 10%. */
-import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261234a";
+import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261238a";
 import { BAHAN, tambah } from "./dunia-kulkas.js?v=20261234a";
 import { SKRIP } from "./dunia-cakap.js?v=20261234a";
-import { furi } from "./dunia-label.js?v=20261236a";
-import { kana } from "./dunia-kata.js?v=20261234a";
-import { immerse } from "./dunia-hidup.js?v=20261236a";
+import { furi } from "./dunia-label.js?v=20261238a";
+import { kana } from "./dunia-kata.js?v=20261235c";
+import { immerse } from "./dunia-hidup.js?v=20261238a";
 import * as Suara from "./dunia-suara.js?v=20261233d";
 
 /* bahan masak: [id BAHAN, harga, kemasan] -> barang rak biasa dengan id bahan di kolom ke-6 */
@@ -52,16 +52,17 @@ export function yomi(n) {
 /** pecahan uang kembali, dari yang terbesar */
 export const pecah = (n) => UANG.flatMap(u => { const j = Math.floor(n / u); n -= j * u; return Array(j).fill(u); });
 
-export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
-  let isi = [], B = null, sisa = [];   // isi = barang yang dipegang [rak, nomor]; B = pembayaran yang sedang jalan; sisa = yang dimakan di konbini
+export function pasangBelanja(DN, { root, W, esc, SCENES, suara, kar }) {
+  let isi = [], B = null, sisa = [], dimakan = [];   // dimakan = nama barang untuk cutscene makan   // isi = barang yang dipegang [rak, nomor]; B = pembayaran yang sedang jalan; sisa = yang dimakan di konbini
   for (const [id, t] of Object.entries(TOKO)) for (const p of SCENES[id]?.titik || []) {
     if (t.rak?.[p.label]) { p.rak = t.rak[p.label]; p.tombol = "🛒 " + (RAK[p.rak].pesan ? "Pesan" : "Ambil barang"); }
     if (p.label === t.kasir) p.kasir = 1;
   }
   const hari = () => new Date().toDateString();
-  const dompet = (ubah) => {   // shortcut: uang saku kembali ¥10.000 tiap hari baru; pakai saldo server bila nanti ingin dilombakan
+  const dompet = (ubah) => {   // modal awal ¥10.000; selebihnya dari kerja (dunia-hati.js)
     let d = null; try { d = JSON.parse(localStorage.getItem(K)); } catch (e) {}
-    if (!d || d.hari !== hari() || !(d.yen >= 0)) d = { hari: hari(), yen: Math.max(SAKU, +d?.yen || 0) };
+    if (!d || !(d.yen >= 0)) d = { hari: hari(), yen: SAKU };
+    if (d.hari !== hari()) d = { hari: hari(), yen: Math.max(1000, d.yen) };   // tidak pernah benar-benar kehabisan
     if (ubah) d.yen += ubah; localStorage.setItem(K, JSON.stringify(d)); return d.yen;
   };
   const barang = ([r, i]) => RAK[r].isi[i], rp = (n) => "¥" + n.toLocaleString("ja-JP"), TAS = 3;
@@ -127,11 +128,11 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
         ${B.resi ? struk(B) : ""}${petugas(urut.at(-1), 0)}<div class="dn-dapat" aria-hidden="true">${beli.map(x => barang(x)[3]).join(" ")}</div>
         ${kulkas.length ? `<p>🧊 Masuk kulkas di kamarmu: <span lang="ja">${kulkas.map(x => furi(barang(x)[0])).join("、")}</span></p>` : ""}
         ${santap ? `<button class="btn" lang="ja" onclick="DN.${konbini ? "makanSini()" : `santap('${siapMakan.map(x => barang(x)[3]).join(" ")}')`}">いただきます。</button> ` : ""}${tutup(pesan ? "ごちそうさまでした。" : "ありがとうございました。")}`);
-      Suara.putarUrut(urut.map(jp => Suara.kunci(jp) + "-" + k), urut); sisa = makan ? beli.filter(siap) : []; B = null;
+      Suara.putarUrut(urut.map(jp => Suara.kunci(jp) + "-" + k), urut); sisa = makan ? beli.filter(siap) : []; dimakan = siapMakan.map(x => barang(x)[0]); B = null;
     },
   };
   const lanjut = () => { const t = B.langkah.shift(); B.kini = t; tahap[t](); };
-  const lunas = () => { dompet(-B.total); B.beli = isi; isi = []; B.beli.forEach(x => barang(x)[5] && tambah(barang(x)[5], 1)); lanjut(); };   // bahan masak langsung masuk kulkas
+  const lunas = () => { DN.catat?.("belanja"); dompet(-B.total); B.beli = isi; isi = []; B.beli.forEach(x => barang(x)[5] && tambah(barang(x)[5], 1)); lanjut(); };   // bahan masak langsung masuk kulkas
   /* sampah sesudah makan di konbini: [gambar, nama, tempat sampah] */
   const GOMI = { moe: "燃[も]えるごみ", pet: "ペットボトル", kan: "缶[かん]", bin: "びん" };
   const sampah = () => [...new Map(sisa.map(x => { const [jp, arti, , gb] = barang(x);
@@ -143,6 +144,7 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara }) {
     ambil(r, i) { if (isi.length >= 12) { (window.toast || alert)("Tanganmu sudah penuh, bayar dulu."); return; } isi.push([r, i]); window.Musik?.sfx("koper", .5); sebut(RAK[r].isi[i][0]); gambarRak(r); },
     taruh(r, i) { const n = isi.findIndex(x => x[0] === r && x[1] === i); if (n >= 0) isi.splice(n, 1); gambarRak(r); },
     dipegang: () => isi.length,
+    dompet,
     keKasir() { const p = SCENES[W().scene].titik.find(t => t.kasir); DN.tutupDlg(); if (!p) return; if (Math.hypot(p.x - W().pos.x, (p.y - W().pos.y) * 1.3) < 5.5) DN.bayarToko(); else W().jalanKe(p.x, p.y); },
     menuToko() { const t = TOKO[W().scene]; isi = isi.filter(x => x[0] === t.menu); gambarRak(t.menu); },
     bayarToko() {
