@@ -1,7 +1,7 @@
 /* DUNIA — terbang di atas Shirose Tokyo: kamera melayang pelan di atas peta tiap tempat (gambar peta dimiringkan dengan CSS 3D), awan lewat di antara tempat.
  * Dibuka dengan DN.terbang() (TV kamar, dek Tokyo Tower). Ketuk judul tempat = langsung pergi ke sana. Gaya: .dn-atas di css/dunia.css. */
-import { furi } from "./dunia-label.js?v=20261234a";
-import { Musik } from "./musik.js?v=20261234a";
+import { furi } from "./dunia-label.js?v=20261236a";
+import { Musik } from "./musik.js?v=20261236a";
 
 /* [scene, nama Jepang, romaji, nama Indonesia]; "pulau" = salah satu pulau SSW, diacak tiap terbang */
 export const RUTE = [

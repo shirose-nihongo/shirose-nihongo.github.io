@@ -4,7 +4,7 @@
  * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
  * ===================================================================== */
 import { JP_GEDUNG } from "./dunia-gedung.js?v=20261234a";
-import { SARANA } from "./dunia-sarana.js?v=20261235a";   // sarana masyarakat, pachinko, diskotik
+import { SARANA } from "./dunia-sarana.js?v=20261236a";   // sarana masyarakat, pachinko, diskotik
 const JP = {
   ...JP_GEDUNG, ...SARANA.JP,
   "Ke Nezu": "根津[ねづ]", "Pachinko": "パチンコ", "Diskotik": "クラブ",

@@ -10,8 +10,8 @@
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
 import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261234a";
-import { SARANA } from "./dunia-sarana.js?v=20261235a";
-import { JP, labelId } from "./dunia-label.js?v=20261234a";
+import { SARANA } from "./dunia-sarana.js?v=20261236a";
+import { JP, labelId } from "./dunia-label.js?v=20261236a";
 import { romaji } from "./dunia-kata-taman.js?v=20261232q";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 出[で]る|keluar; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
