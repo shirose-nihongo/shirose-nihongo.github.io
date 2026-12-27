@@ -145,7 +145,14 @@ def selimut_salju():
         nt.links.new(pisah.outputs[2], tambah.inputs[2])
         r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 1.28, 1.31   # tepi salju tegas
         nt.links.new(tambah.outputs[0], r.inputs[0])
-        nt.links.new(r.outputs[0], campur.inputs[0])
+        tutup = r.outputs[0]
+        if BULAT:   # dalam ruangan: hanya benda di luar dinding (bendera "luar") yang bersalju
+            di_luar, kali = baru("Attribute"), baru("Math")
+            di_luar.attribute_type, di_luar.attribute_name, kali.operation = "OBJECT", "luar", "MULTIPLY"
+            nt.links.new(tutup, kali.inputs[0])
+            nt.links.new(di_luar.outputs["Fac"], kali.inputs[1])
+            tutup = kali.outputs[0]
+        nt.links.new(tutup, campur.inputs[0])
         if warna.is_linked:
             nt.links.new(warna.links[0].from_socket, campur.inputs[1])
         else:
@@ -154,7 +161,7 @@ def selimut_salju():
         nt.links.new(campur.outputs[0], warna)
         halus = baru("Mix")   # salju sedikit lebih mengilap daripada dinding
         halus.inputs[2].default_value, halus.inputs[3].default_value = b.inputs["Roughness"].default_value, .42
-        nt.links.new(r.outputs[0], halus.inputs[0])
+        nt.links.new(tutup, halus.inputs[0])
         nt.links.new(halus.outputs[0], b.inputs["Roughness"])
 
 
@@ -398,7 +405,7 @@ class G:
                 t = o.modifiers.new("tumpul", "BEVEL")
                 t.width, t.segments, t.limit_method, t.angle_limit, t.harden_normals = BULAT, 2, "ANGLE", math.radians(50), True
             o.visible_shadow = not s.tanpa_bayangan
-            o["luar"] = LUAR
+            o["luar"] = float(LUAR)   # pecahan supaya terbaca node Attribute di selimut_salju
             bpy.context.collection.objects.link(o)
         return s
 

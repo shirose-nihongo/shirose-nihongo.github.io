@@ -4,8 +4,10 @@
  * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
  * ===================================================================== */
 import { JP_GEDUNG } from "./dunia-gedung.js?v=20261234a";
+import { SARANA } from "./dunia-sarana.js?v=20261235a";   // sarana masyarakat, pachinko, diskotik
 const JP = {
-  ...JP_GEDUNG,
+  ...JP_GEDUNG, ...SARANA.JP,
+  "Ke Nezu": "根津[ねづ]", "Pachinko": "パチンコ", "Diskotik": "クラブ",
   // pintu keluar
   "Keluar": "出口[でぐち]", "Ke halaman": "出口[でぐち]", "Ke Sendagi": "千駄木[せんだぎ]へ", "Ke aula": "廊下[ろうか]へ", "Ke halaman sekolah": "外[そと]へ", "Ke pelabuhan": "港[みなと]へ", "Keluar dari arena": "出口[でぐち]",
   // kota
