@@ -177,5 +177,7 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar })
     if (localStorage.getItem(K + "-tawar") || !root()) return; localStorage.setItem(K + "-tawar", "1");
     root().insertAdjacentHTML("beforeend", `<div class="dn-tawar" role="status"><b>✈️ Rasakan hari pertama di Jepang</b><p>Turun di Bandara Haneda, lewati imigrasi, lalu dijemput ke kamarmu di Sendagi.</p><button class="btn" onclick="DN.baruTiba()">Mulai dari bandara</button> <button class="btn ghost" onclick="this.closest('.dn-tawar').remove()">Nanti saja</button></div>`);
   };
-  return { tanda, tawarkan };
+  /** pemain baru (belum pernah ditawari): langsung mulai di Bandara Haneda, seperti baru mendarat di Jepang */
+  const pertama = () => { if (localStorage.getItem(K + "-tawar")) return false; localStorage.setItem(K + "-tawar", "1"); localStorage.setItem(K, 0); return true; };
+  return { tanda, tawarkan, pertama };
 }

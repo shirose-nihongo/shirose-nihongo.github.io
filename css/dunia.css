@@ -677,3 +677,23 @@ body:has(#dn-root) #sv-bar{display:none!important}
 
 /* Immerse: semua karakter (pemain, warga, NPC) disembunyikan, peta dijelajahi bebas dan bendanya bisa diketuk */
 .dn-lihat .dn-npc,.dn-lihat .dn-me,.dn-lihat .dn-nm,.dn-lihat .dn-lb-npc{display:none!important}
+
+/* peta rute = peta Jepang besar yang digeser (js/dunia-rute.js) */
+.dn-jp{position:relative;height:min(58vh,480px);overflow:auto;border-radius:14px;background:#cfe8f5;margin:8px 0 6px;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.dn-jp.tarik{cursor:grabbing;user-select:none}
+.dn-jp-isi{position:relative}
+.dn-jp-isi>svg{position:absolute;inset:0;display:block}
+.dn-jp-darat{fill:#f3ecd9;stroke:#b9a27a;stroke-width:2.5;stroke-linejoin:round}
+.dn-jp-kotak{fill:#fbf7ee;stroke:#b9a27a;stroke-width:3}
+.dn-jp-zoom{stroke:#b9a27a;stroke-width:2;stroke-dasharray:6 6;fill:none}
+.dn-jp-shin{stroke:#1d3f8a;stroke-width:3;stroke-dasharray:10 6;fill:none;opacity:.55}
+.dn-jp-garis{stroke:#5a5f70;stroke-width:1.5;opacity:.6}
+.dn-jp-t{fill:#1d3f8a}.dn-jp-tk{fill:#e0245e;stroke:#fff;stroke-width:3}
+.dn-jp-lbl{font:700 22px var(--font-jp,sans-serif);fill:#161b36}
+.dn-jp-judul{font:700 26px var(--font-sans,sans-serif);fill:#161b36}
+.dn-jp-sub{font:15px var(--font-sans,sans-serif);fill:#5a5f70}
+.dn-jp-k{position:absolute;display:flex;align-items:center;gap:8px;max-width:200px;padding:6px 12px 6px 6px;border-radius:999px;border:2px solid #161b36;background:#fff;color:#161b36;font:600 14px/1.2 var(--font-sans,sans-serif);box-shadow:0 3px 0 #161b36;cursor:pointer;text-align:left}
+.dn-jp-k:hover,.dn-jp-k:focus-visible{background:#ffd84a;outline:none}
+.dn-jp-i{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#eef4fb;font-size:21px}
+.dn-jp-k.di{border-color:#e0245e;box-shadow:0 3px 0 #e0245e;cursor:default;flex-wrap:wrap}
+.dn-jp-k.di small{flex-basis:100%;margin:-2px 0 0 44px;color:#e0245e;font-weight:700;font-size:11px}
