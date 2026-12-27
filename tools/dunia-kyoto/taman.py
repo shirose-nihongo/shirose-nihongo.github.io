@@ -395,4 +395,171 @@ def taman1():
         titik(x, y, z, p, (1, .75, .5))
 
 
-taman2 = taman3 = taman4 = taman1   # sementara
+
+
+# ------------------------------------------------------------ taman2: istana & area dongeng
+def kubah(g, x, y, z, r, m, garis=None, tinggi=1.2):
+    """kubah bawang lembut di atas menara bulat, berpucuk emas"""
+    g.tiang("krimp", x, y, z, r + .35, .45, n=20)
+    g.gumpal(m, x, y, z + .4 + r * .55, r * 1.08, tinggi, 0, 14)
+    if garis:
+        for k in range(8):
+            a = k * math.pi / 4
+            g.tabung(garis, [(x + math.cos(a) * r * 1.08 * math.sin(t), y + math.sin(a) * r * 1.08 * math.sin(t), z + .4 + r * .55 + math.cos(t) * r * 1.08 * tinggi) for t in np.linspace(.15, 1.6, 8)], .1, 4)
+    zt = z + .4 + r * .55 + r * 1.08 * tinggi
+    g.tiang("emas", x, y, zt - .1, .22, 1.6, .06, 8), g.gumpal("emas", x, y, zt + .5, .3, 1, 0, 6)
+    return zt
+
+
+def menara(g, x, y, z, r, h, dinding, atap, garis=None, jendela_=2):
+    g.tiang(dinding, x, y, z, r, h, n=20)
+    for i in range(jendela_):
+        zz = z + h * (i + 1) / (jendela_ + 1)
+        g.kotak("terang", x, y - r + .05, zz - .9, r * .55, .2, 1.8), g.gumpal("terang", x, y - r + .1, zz + .9, r * .28, .3, 0, 6)
+        g.kotak("krimp", x, y - r - .05, zz - 1.1, r * .8, .3, .2)
+    return kubah(g, x, y, z + h, r, atap, garis)
+
+
+def istana(x, y):
+    """Istana Mimpi (ゆめのお城): tembok dasar krem, aula persik, menara bulat berkubah mint & persik, lambang Shiro-chan di menara utama"""
+    g = rakit.G(x, y, 0, 1.15)
+    W, D, Hb = 44, 18, 5
+    g.kotak("batumuda", 0, D / 2, 0, W + 2, D + 2, .5)
+    g.kotak("krimp", 0, D / 2, .5, W, D, Hb)
+    for a in np.arange(-W / 2 + 1, W / 2, 2):   # puncak tembok bergigi
+        g.kotak("krimp", a, .5, Hb + .5, 1.1, 1, .9)
+    g.kotak("mint", 0, -.05, Hb - .3, W, .3, .4)
+    # gerbang lengkung di tengah
+    g.kotak("kayutua", 0, -.1, .5, 5, .3, 3.4), g.gumpal("kayutua", 0, -.1, 3.9, 2.5, .55, 0, 12)
+    g.kotak("terang", 0, -.2, .5, 3.6, .2, 3), g.kotak("persik", 0, -.4, 6.1, 6.6, .4, 1.4), g.tulis("ゆめのお城", 0, -.66, 6.8, .8, "ungutua", tebal=.02)
+    # aula tengah
+    g.kotak("persik", 0, 9, Hb + .5, 24, 12, 9)
+    for a in np.linspace(-9, 9, 6):
+        g.kotak("terang", a, 2.95, Hb + 3, 1.5, .2, 2.6), g.gumpal("terang", a, 2.95, Hb + 5.6, .75, .25, 0, 6)
+        g.kotak("krimp", a, 2.8, Hb + 2.7, 2.2, .5, .3)
+    g.kotak("krimp", 0, 9, Hb + 9.5, 25, 13, .5)
+    g.atap("limas", 25, 13, 3, Hb + 10, y=9, m="mint", rusuk=0, naik=.3, lekuk=.1)
+    # menara utama dengan lambang Shiro-chan
+    zt = menara(g, 0, 7, Hb + 9, 4.6, 10, "krimp", "mint", "persik", 1)
+    cakram(g, "awan", 0, 7 - 4.55, Hb + 15.2, 2.2, .3, 24)
+    for sx in (-1, 1):
+        g.tabung("awan", [(sx * .9, 2.3, Hb + 16.7), (sx * 1.4, 2.3, Hb + 18.9)], [.45, .35], 8)
+        g.gumpal("hitam", sx * .7, 2.05, Hb + 15.6, .2, 1.2, 0, 5), g.gumpal("pipi", sx * 1.3, 2.1, Hb + 14.8, .3, .6, 0, 5)
+    g.kotak("krimp", 0, 2.2, Hb + 12.5, 6, 1.4, .4)   # balkon
+    for a in np.linspace(-2.6, 2.6, 7):
+        g.tiang("krimp", a, 1.7, Hb + 12.9, .1, 1.1, n=5)
+    # menara pengapit dan menara sudut
+    for sx in (-1, 1):
+        menara(g, sx * 10, 4, Hb + 9, 2.6, 8, "krimp", "persik", "mint", 2)
+        menara(g, sx * 21, 0, 0, 3.2, 13, "persik", "mint", "persik", 3)
+        menara(g, sx * 18, 15, Hb, 2.6, 10, "krimp", "lavender", None, 2)
+        bendera(g, sx * 10, 4, Hb + 22.6, "#f0607f")
+    g.selesai()
+    for a, z, w in ((0, 4, (1, .75, .5)), (0, 18, (1, .7, .8)), (-21, 8, (.7, 1, .85)), (21, 8, (.7, 1, .85)), (-10, 16, (1, .8, .6)), (10, 16, (1, .8, .6))):
+        titik(x + a * 1.15 / 1.6, y - 2.5, z, 1300, w)
+    titik(x, y - 8, 12, 2500, (1, .7, .85))
+
+
+def korsel(x, y):
+    """メリーゴーランド: panggung bundar, kelinci Shiro dan angsa bertiang, atap kerucut belang berumbai"""
+    g = rakit.G(x, y, 0, 1, "occ", (5, 3.4))
+    R = 8
+    g.tiang("krimp", 0, 0, 0, R + .4, .9, n=32), g.tiang("lavender", 0, 0, .9, R, .3, n=32)
+    g.tiang("emas", 0, 0, 1.2, 1.3, 7, n=16)
+    g.tiang("persik", 0, 0, 1.2, 1.6, 2.2, n=16)
+    for k in range(10):
+        a = k * math.pi / 5 + .3
+        px, py = math.cos(a) * 5.8, math.sin(a) * 5.8
+        zz = 2.2 + (k % 2) * .9
+        g.tiang("emas", px, py, 1.2, .1, 6.8, n=6)
+        if k % 2:
+            shiro(g, px, py, zz - .2, .42, ("awan", "pinkp", "langitp", "awan", "mint")[k // 2])
+        else:   # angsa
+            g.gumpal("awan", px, py, zz + .6, 1.1, .7, .05, 8)
+            g.tabung("awan", [(px, py - .7, zz + .7), (px, py - 1.2, zz + 2), (px, py - 1, zz + 2.6)], [.3, .25, .25], 6)
+            g.gumpal("jingga", px, py - 1.35, zz + 2.55, .2, .7, 0, 5)
+            g.gumpal(("pinkp", "mint", "persik", "langitp", "kuningcat")[k // 2], px, py + .2, zz + .9, .7, .4, 0, 6)
+    g.tiang("krimp", 0, 0, 8, R + .6, .8, n=32)
+    for i in range(16):   # atap kerucut belang
+        a0, a1 = i * math.pi / 8, (i + 1) * math.pi / 8
+        g.mesh("persik" if i % 2 else "krimp", [(0, 0, 13), (math.cos(a0) * (R + .8), math.sin(a0) * (R + .8), 8.8), (math.cos(a1) * (R + .8), math.sin(a1) * (R + .8), 8.8)], [(0, 1, 2), (2, 1, 0)])
+        am = (a0 + a1) / 2
+        g.gumpal("persiktua" if i % 2 else "mint", math.cos(am) * (R + .6), math.sin(am) * (R + .6), 8.1, .7, .6, 0, 6)
+        g.gumpal("lampionk", math.cos(a0) * (R + .5), math.sin(a0) * (R + .5), 8.4, .2, 1, 0, 5)
+    g.gumpal("emas", 0, 0, 13.3, .5, 1, 0, 8)
+    bendera(g, 0, 0, 13.6, "#4fae92")
+    g.selesai()
+    titik(x, y, 6, 1400, (1, .78, .5))
+
+
+def tulip_cup(x, y):
+    """くるくるチューリップ: cangkir tulip raksasa berputar di atas piringan, tulip besar di tengah"""
+    g = rakit.G(x, y, 0, 1, "occ", (5.4, 3.6))
+    R = 9
+    g.tiang("krimp", 0, 0, 0, R + .4, .7, n=32), g.tiang("mint", 0, 0, .7, R, .25, n=32)
+    for k in range(16):
+        a = k * math.pi / 8
+        g.gumpal("lampionk", math.cos(a) * (R + .2), math.sin(a) * (R + .2), .95, .18, 1, 0, 5)
+    warna = ("pinkp", "kuningcat", "lavender", "persik", "merah", "langitp")
+    for k in range(6):
+        a = k * math.pi / 3 + .4
+        px, py = math.cos(a) * 5.6, math.sin(a) * 5.6
+        m = warna[k]
+        g.tiang("mintua", px, py, .9, 2.3, .3, n=16)
+        g.tabung(m, [(px, py, 1.2), (px, py, 1.6), (px, py, 2.8), (px, py, 3.6)], [1.1, 1.7, 1.9, 1.75], 14)
+        for j in range(5):   # kelopak di bibir cangkir
+            b_ = j * 2 * math.pi / 5
+            g.gumpal(m, px + math.cos(b_) * 1.6, py + math.sin(b_) * 1.6, 4.2, .5, 2.2, 0, 6)
+        g.tiang("krimp", px, py, 3, 1.5, .3, n=12)
+    # tulip besar di tengah
+    g.tiang("mintua", 0, 0, .9, .45, 6, n=10)
+    for sx in (-1, 1):
+        g.gumpal("daun", sx * 1.2, 0, 3, 1.4, .5, .05, 8)
+    for j in range(5):
+        b_ = j * 2 * math.pi / 5
+        g.gumpal("pinkp", math.cos(b_) * 1, math.sin(b_) * 1, 7.6, 1.2, 1.6, .05, 8)
+    g.gumpal("kuningcat", 0, 0, 8.4, .6, 1, 0, 6)
+    g.selesai()
+    titik(x, y, 5, 1200, (1, .7, .85))
+
+
+def taman2():
+    bahan_taman()
+    t = Tanah("rumput")
+    t.poli("trotoar", [(-5, 53), (34, 53), (34, 64), (-5, 64)])                       # jalan dari gerbang
+    t.poli("trotoar", [(24, 40), (76, 40), (78, 74), (22, 74)])                       # alun-alun istana
+    t.elips("ubin", 50, 60, 12, 9)
+    t.poli("trotoar", [(44, 72), (56, 72), (56, 105), (44, 105)])                     # ke area masa depan
+    t.jalan("trotoar", [(26, 72), (22, 76)], 7), t.jalan("trotoar", [(74, 72), (78, 76)], 7)
+    t.elips("ubin", 20, 84, 13, 10), t.elips("ubin", 80, 84, 13, 10)
+    t.poli("trotoar", [(76, 52), (105, 52), (105, 63), (76, 63)])
+    t.bangun(4000)
+
+    istana(50, 41.5)
+    air_mancur(50, 60, 1.35)
+    korsel(20, 84)
+    tulip_cup(80, 84)
+    papan_antri(10.5, 75.5, 15, "メリーゴーランド")
+    papan_antri(91, 75.5, 20, "くるくるチューリップ")
+    pagar_antri([(5, 77), (14, 77)]), pagar_antri([(86.5, 77), (95.5, 77)])
+    toko(90, 52, 14, "mint", "プリンセスドレス", "#d85f8f", latar="pinkp", huruf="ungutua")
+    gerobak_jajan(70, 76, "アイス", "#4fae92", "pinkp")
+    gerobak_jajan(30, 76, "ポップコーン", "#e98a64", "kuningcat")
+    for x, y in ((35, 47), (65, 47), (38, 70), (62, 70)):
+        b.bangku(x, y)
+    bedeng(30, 60, 3.4, 2.6), bedeng(70, 60, 3.4, 2.6)
+    for sx in (-1, 1):   # pagar tanaman di kaki istana, topiari Shiro-chan
+        bedeng(50 + sx * 20, 38, 4, 1.6, ("mint", "pinkp", "bunga"))
+        g = rakit.G(50 + sx * 30, 36, 0, 1, "occ", (1.6, 1))
+        g.tiang("krimp", 0, 0, 0, 2.2, 1, 2, 16), shiro(g, 0, 0, 1, .9, "daunm")
+        g.selesai()
+    pohon_hias(((4, 20, "sakura", .95), (14, 10, "daun", .9), (20, 30, "sakura", .9), (8, 42, "daun", .85), (76, 14, "sakura", .9), (88, 8, "daun", .9),
+                (96, 22, "sakura", .95), (82, 32, "daun", .85), (98, 42, "sakura", .85), (2, 98, "daun", .85), (36, 96, "sakura", .85), (64, 96, "sakura", .85),
+                (98, 98, "daun", .85), (99, 70, "sakura", .8), (1, 72, "sakura", .8)))
+    lampu_untai([(24, 52.6), (34, 52.6)], 6), lampu_untai([(66, 52), (76, 52)], 6)
+    kota.lampu_taman(((24, 41), (76, 41), (26, 73), (74, 73), (43, 90), (57, 90), (6, 64.5), (98, 64)))
+    papan_info(39, 97, "フューチャー ↓", "Area Masa Depan", "biruangkasa")
+    papan_info(4, 50.5, "← エントランス", "Gerbang", "persiktua")
+
+
+taman3 = taman4 = taman1   # sementara
