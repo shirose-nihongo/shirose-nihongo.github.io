@@ -1740,7 +1740,7 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261236a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=20261235c").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20261234a").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -1755,8 +1755,8 @@ const _LAZY = {
     load: () => import("./js/mensetsu.js?v=20261227a").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
     load: () => import("./js/jft.js?v=20261227a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
-  bjt: { names: ["bjt","bjt-ujian","bjt-flashcard","bjt-silabus","bjt-rangkuman"],
-    load: () => import("./js/bjt.js?v=20261236a").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
+  bjt: { names: ["bjt","bjt-ujian","bjt-flashcard","bjt-silabus","bjt-bunpou","bjt-rangkuman"],
+    load: () => import("./js/bjt.js?v=20261227a").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
@@ -2964,7 +2964,7 @@ window.route = (path) => {
   }
   // Alur wajib: LOGIN → PEMILIHAN JLPT → CHARACTER → fitur. Selama siswa
   // belum memilih level di sesi ini, semua halaman diarahkan ke #pilih-level.
-  if (state.user && !BEBAS_PILIH_LEVEL.has(name) && !String(name).startsWith("ssw") && !String(name).startsWith("jft") && !(window.__sswBack && /^(shop|gacha|profile)$/.test(name)) && !(name === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess") || (state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkBidang && state._rkBidang !== "jlpt"))) && !levelSudahDipilih()){
+  if (state.user && !BEBAS_PILIH_LEVEL.has(name) && !String(name).startsWith("ssw") && !String(name).startsWith("jft") && !String(name).startsWith("bjt") && !(window.__sswBack && /^(shop|gacha|profile)$/.test(name)) && !(name === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess") || (state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkBidang && state._rkBidang !== "jlpt"))) && !levelSudahDipilih()){
     return route("pilih-level");
   }
   renderLevelPills();
