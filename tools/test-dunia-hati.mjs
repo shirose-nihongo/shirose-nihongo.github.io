@@ -54,6 +54,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   if (G) for (const [f, x] of [["telepon", "telepon"], ["chat", "chat"], ["beranda", "hp"]]) { await pg.evaluate((x) => DN[x](), x); await pg.waitForTimeout(700); await pg.screenshot({ path: `${G}/${f}-${nama}.png` }); }
 
   await pg.evaluate(() => { DN.tutupDlg(); DN.kerja(); }); await pg.waitForSelector("text=Shift 1/5", { timeout: 60000 });
+  ok(/konbini|Konbini|Mart/.test(await pg.locator(".dn-bar b").textContent()), nama + ": kerja membawa ke konbini");
   if (G) await pg.screenshot({ path: `${G}/shift-${nama}.png` });
   for (let n = 1; n <= 5; n++) {
     await pg.waitForSelector(`text=Shift ${n}/5`); const benar = await pg.evaluate(() => h.SHIFT.find(q => document.querySelector("#dn-dlg .dn-jp").textContent.includes(q[1]) || document.querySelector("#dn-dlg .dn-arti").textContent === q[1])[2]);

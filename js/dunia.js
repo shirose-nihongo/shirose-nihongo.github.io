@@ -6,7 +6,7 @@
  * ===================================================================== */
 import { labelId, papanNama, furi } from "./dunia-label.js?v=20261234a";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261235c";   // benda yang bisa diketuk
-import { lengkapi } from "./dunia-kosakata.js?v=20261234a";   // kartu untuk semua papan nama
+import { lengkapi } from "./dunia-kosakata.js?v=20261236a";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
 import { Musik } from "./musik.js?v=20261234a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
@@ -31,14 +31,14 @@ export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228a";
-import { pasangRumah } from "./dunia-rumah.js?v=20261234a";   // tidur, masak, kartu profil
+import { pasangRumah } from "./dunia-rumah.js?v=20261236a";   // tidur, masak, kartu profil
 import { pasangSelfie, SPOT } from "./dunia-selfie.js?v=20261233d";   // selfie di tempat terkenal
 import { NPC, WARGA, svgNpc, lawanNpc } from "./dunia-npc.js?v=20261233d";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
 import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261233d";
-import { pasangBelanja } from "./dunia-belanja.js?v=20261235c";   // rak, kasir, uang yen
+import { pasangBelanja } from "./dunia-belanja.js?v=20261236a";   // rak, kasir, uang yen
 import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261234a";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261233d";   // mobil, bus, pesawat yang bergerak
 import { pasangHati } from "./dunia-hati.js?v=20261235c";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
@@ -274,7 +274,7 @@ export const SCENES = {
       { x: 42.0, y: 68.5, kecil: 1, aksi: "dn", fn: "mandi", tombol: "🛁 Mandi", label: "Perlengkapan mandi" },
       { x: 82.5, y: 47.0, kecil: 1, aksi: "dn", fn: "cuci", tombol: "🧺 Cuci baju", label: "Mesin cuci" },
       { x: 47.5, y: 32.5, kecil: 1, aksi: "dn", fn: "gomi", tombol: "🗑️ Pilah sampah", label: "Tempat sampah" },
-      { x: 64.5, y: 76.5, kecil: 1, aksi: "dn", fn: "pergi", tombol: "👟 Siap keluar", label: "Rak sepatu" },
+      { x: 64.5, y: 76.5, kecil: 1, aksi: "dn", fn: "berangkat", tombol: "👟 Siap keluar", label: "Rak sepatu" },
     ],
   },
   konbini: {
@@ -589,7 +589,8 @@ function masukScene(id, dariId) {
   }).catch(() => {});
   document.querySelectorAll("#dn-stage svg").forEach(s => { try { s.__frozen = 1; s.setCurrentTime(0.04); s.pauseAnimations(); } catch (e) {} });   // __frozen: js/perf.js tidak menggerakkan ulang SVG ini (dulu setCurrentTime + getBoundingClientRect ~8x/detik per warga)   // animasi SMIL aksesori NPC dihentikan: tiap frame mengubah atribut SVG dan membuat jalan tersendat
   const jalanKe = (x, y) => {
-    const pintu = sc.titik.find(t => jarak(sc, t.x - x, t.y - y) < 2.6 || (t.ky && jarak(sc, t.x - x, t.ky - y) < 3));   // ketuk dekat pintu atau kapalnya = jalan ke sana
+    const d = (t) => Math.min(jarak(sc, t.x - x, t.y - y), t.ky ? jarak(sc, t.x - x, t.ky - y) : 99);
+    const pintu = sc.titik.filter(t => jarak(sc, t.x - x, t.y - y) < 2.6 || (t.ky && jarak(sc, t.x - x, t.ky - y) < 3)).sort((a, b) => d(a) - d(b))[0];   // ketuk dekat pintu atau kapalnya = jalan ke yang TERDEKAT
     const tuju = pintu ? { x: pintu.x, y: pintu.y } : { x: Math.max(2, Math.min(98, x)), y: Math.max(4, Math.min(98, y)) };
     W.jalur = carijalan(W.scene, W.pos, tuju);   // jalan memutar menghindari rintangan
     W.tujuan = null; W.tiba = !W.jalur.length;

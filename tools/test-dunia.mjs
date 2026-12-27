@@ -47,6 +47,7 @@ for (const t of S.kerajaan.titik.filter((_, i) => i % dari === bag)) {
     await pg.evaluate(async () => { document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); });   // rute menghentikan peta
     continue;
   }
+  if (!t.ke) { ok(muncul && await pg.locator("#dn-dlg").count() > 0, t.label + " membuka kartu"); continue; }   // bukan pintu: info / menu di tempat
   if (!await tunggu(S[t.ke].nama)) { ok(false, "masuk " + t.label); continue; }
   ok(true, "masuk " + t.label);
   await pg.waitForTimeout(800);
