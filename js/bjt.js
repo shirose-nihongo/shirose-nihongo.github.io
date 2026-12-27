@@ -130,12 +130,12 @@ async function ensureData() {
     DATA.loading = Promise.all([
       fetch("./data/bjt/reading_bank.json").then(r => r.json()),
       fetch("./data/bjt/listening_bank.json?v=20261227k").then(r => r.json()),
-      fetch("./data/bjt/flashcards_index.json").then(r => r.json()),
+      fetch("./data/bjt/flashcards_index.json?v=20261227o").then(r => r.json()),
       fetch("./data/bunpou-bjt.json").then(r => r.json()),
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
       fetch("./data/bjt/level.json").then(r => r.json()),
       fetch("./data/bjt/kelas_kata.json").then(r => r.json()),
-      fetch("./data/bjt/kamus_sumizumi.json?v=20261227n").then(r => r.ok ? r.json() : { kata: [], bunpou: [] }).catch(() => ({ kata: [], bunpou: [] })),
+      fetch("./data/bjt/kamus_sumizumi.json?v=20261227o").then(r => r.ok ? r.json() : { kata: [], bunpou: [] }).catch(() => ({ kata: [], bunpou: [] })),
     ]).then(([r, l, fc, bp, syl, level, kelas, sz]) => {
       DATA.kelas = kelas;
       DATA.reading = r;
@@ -771,12 +771,12 @@ function infoItem(jenis, id) {
   if (jenis === "szkata") {
     const x = DATA.sumizumi?.kataByW?.[id];
     if (!x) return null;
-    return { jenis, id, key: `szk:${x.w}`, badge: `SUMIZUMI · ${x.lv || "JP"} KOTOBA`, judul: x.w, baca: x.r !== x.w ? (x.r || "") : "", arti: x.a || "", mirip: "", penjelasan: "", rumus: "", contoh: x.ex || "", artiContoh: x.exi || "", speak: x.r || x.w };
+    return { jenis, id, key: `szk:${x.w}`, badge: `SUMIZUMI · ${x.lv || "JP"} KOTOBA`, judul: x.w, baca: x.r !== x.w ? (x.r || "") : "", arti: x.a || "", mirip: x.m || "", kanji: x.kj || "", penjelasan: "", rumus: "", contoh: x.ex || "", artiContoh: x.exi || "", speak: x.r || x.w };
   }
   if (jenis === "szbp") {
     const x = DATA.sumizumi?.bpByP?.[id];
     if (!x) return null;
-    return { jenis, id, key: `szb:${x.p}`, badge: `SUMIZUMI · ${x.lv || "JP"} BUNPOU`, judul: x.p, baca: "", arti: x.a || "", mirip: "", penjelasan: x.pen || "", rumus: x.ru || "", contoh: x.ex || "", artiContoh: x.exi || "", speak: x.ex || x.p };
+    return { jenis, id, key: `szb:${x.p}`, badge: `SUMIZUMI · ${x.lv || "JP"} BUNPOU`, judul: x.p, baca: "", arti: x.a || "", mirip: x.m || "", kanji: "", penjelasan: x.pen || "", rumus: x.ru || "", contoh: x.ex || "", artiContoh: x.exi || "", speak: x.ex || x.p };
   }
   if (jenis === "szc") {
     const saved = ST.simpan[`szc:${id}`];
@@ -982,6 +982,7 @@ function renderUjianRunner() {
             </div>
             <div style="margin-top:4px;"><b>${esc(it.judul)}</b> <span style="font-size:12px;color:var(--cyan);">${esc(it.baca)}</span></div>
             <div style="font-size:12.5px;color:var(--gray);margin-top:2px;">${esc(it.arti)}</div>
+            ${it.mirip ? `<div style="font-size:12px;color:var(--gold);margin-top:3px;font-weight:700;">💡 ${esc(it.mirip)}</div>` : (it.kanji ? `<div style="font-size:11.5px;color:#94a3b8;margin-top:3px;">🈷️ ${esc(it.kanji)}</div>` : "")}
           </div>
         </div>
       `;
@@ -1271,7 +1272,8 @@ function bukaMateri(jenis, urut, pos, hintArti = "", hintRd = "") {
           <div style="font-size:30px;font-weight:800;">${esc(it.judul)}</div>
           ${it.baca ? `<div style="color:var(--cyan);">${esc(it.baca)}</div>` : ""}
           ${it.arti ? `<div style="font-size:18px;font-weight:700;color:#6ee7b7;margin-top:6px;">${esc(it.arti)}</div>` : ""}
-          ${it.mirip ? `<div style="font-size:16px;color:var(--gold);margin-top:6px;">${klikKata(it.mirip)}</div>` : ""}
+          ${it.mirip ? `<div style="display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45);color:var(--gold);font-size:15px;font-weight:700;">💡 Kantan: ${klikKata(it.mirip)}</div>` : ""}
+          ${it.kanji ? `<div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">🈷️ Unsur Kanji: ${esc(it.kanji)}</div>` : ""}
         </div>
         ${it.custom ? `
           <div style="margin:8px 0;padding:10px;border-radius:10px;background:rgba(13,16,36,.6);border:1px solid var(--border-light);">

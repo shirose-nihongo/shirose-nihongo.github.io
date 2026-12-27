@@ -180,7 +180,7 @@
     "example_jp": "お昼に行こうとしたら、課長に＿＿＿＿。",
     "example_id": "Begitu saya hendak pergi makan siang, saya malah dicegat/dikasih urusan oleh kepala seksi.",
     "rank": 3,
-    "mirip": ""
+    "mirip": "≒ 課のリーダー・上の人"
   },
   {
     "id": "bjt-fc-0004",
@@ -318,7 +318,7 @@
     "example_jp": "男の人は、この後何をしなければなりませんか？",
     "example_id": "Seorang karyawan pria menelepon staf wanita di Bagian Umum (総務) mengenai kecelakaan motor yang dialaminya bulan Juli saat pulang kerja. Ia sudah berobat ke ruma",
     "rank": 7,
-    "mirip": ""
+    "mirip": "≒ 会社全体の世話をする部署"
   },
   {
     "id": "bjt-fc-0008",
@@ -909,7 +909,7 @@
     "example_jp": "11月に部内旅行を計画しています。一人あたりの予算が1万2千円の場合、どのコースを選びますか？",
     "example_id": "Kami merencanakan wisata departemen pada bulan November. Jika anggaran per orang sebesar 12.000 yen, paket wisata manakah yang dipilih?",
     "rank": 28,
-    "mirip": ""
+    "mirip": "≒ 使えるお金の予定"
   },
   {
     "id": "bjt-fc-0029",
@@ -959,7 +959,7 @@
     "example_jp": "女の人は、この後何をしますか？",
     "example_id": "Pak Arai menelepon Ibu Ichikawa di Japan Travel Cabang Sapporo karena dompet oleh-oleh (di dalam kantong toko bebas bea) tertinggal di samping telepon kamar di ",
     "rank": 30,
-    "mirip": ""
+    "mirip": "≒ 別の場所にある会社の店・オフィス"
   },
   {
     "id": "bjt-fc-0031",
@@ -1251,7 +1251,7 @@
     "example_jp": "部下は、この後何をしますか？",
     "example_id": "Kepala Seksi (wanita) yang rapatnya di Yamada Shoji molor hingga lewat pukul 3 menelepon bawahannya (pria) di kantor untuk menanyakan hal-hal yang terjadi pagi ",
     "rank": 42,
-    "mirip": ""
+    "mirip": "≒ いくらかかるか書いた紙"
   },
   {
     "id": "bjt-fc-0043",
@@ -1797,7 +1797,7 @@
     "example_jp": "取引先の人が来ました。受付の人は担当者に何と知らせますか？",
     "example_id": "Situasi & Pertanyaan: Orang dari perusahaan mitra telah datang. Bagaimana petugas resepsionis memberitahukannya kepada penanggung jawab (担当者)?",
     "rank": 66,
-    "mirip": ""
+    "mirip": "≒ 入口で人を案内する所"
   },
   {
     "id": "bjt-fc-0067",
@@ -1819,7 +1819,7 @@
     "example_jp": "状況（イラスト説明）に最も合う描写を1〜4から選びなさい。",
     "example_id": "1. Sedang menginput data.",
     "rank": 67,
-    "mirip": ""
+    "mirip": "≒ 約束を書いた大事な紙"
   },
   {
     "id": "bjt-fc-0068",
@@ -1863,7 +1863,7 @@
     "example_jp": "A：制度そのものを抜本的に変える必要があると思いますが。",
     "example_id": "A: Menurut saya, kita perlu mengubah sistem itu sendiri secara mendasar.",
     "rank": 69,
-    "mirip": ""
+    "mirip": "≒ ほかのことへの変わり方・はたらき"
   },
   {
     "id": "bjt-fc-0070",
@@ -2125,7 +2125,7 @@
     "example_jp": "送信者：○○株式会社　経理部　○○",
     "example_id": "Email pemberitahuan transfer dana dari bagian akuntansi mitra bisnis. Mereka menginformasikan telah mentransfer biaya 'bel keamanan portabel' sebesar ¥168.000 s",
     "rank": 81,
-    "mirip": ""
+    "mirip": "≒ お金の計算をする部署"
   },
   {
     "id": "bjt-fc-0082",
@@ -2272,7 +2272,7 @@
     "example_jp": "まだ決まっていないのは、何の数字ですか？",
     "example_id": "Atasan menanyakan progres rencana pendapatan periode mendatang (来期の収益計画) yang hampir mendekati akhir periode. Bawahan menjelaskan bahwa perkiraan biaya (経費) dar",
     "rank": 88,
-    "mirip": ""
+    "mirip": "≒ 社長など偉い人たちの会議"
   },
   {
     "id": "bjt-fc-0089",
@@ -2419,7 +2419,7 @@
     "example_jp": "二人はどの部ですか？",
     "example_id": "Seorang pria dan seorang wanita dari departemen yang sama membaca email internal mengenai instruksi penurunan rasio biaya pokok (原価率). Wanita mengeluh bahwa sej",
     "rank": 95,
-    "mirip": ""
+    "mirip": "≒ 中心のオフィス・まとめ役"
   },
   {
     "id": "bjt-fc-0096",
@@ -2831,7 +2831,7 @@
     "example_jp": "何について話していますか？",
     "example_id": "Seorang pria menyampaikan laporan gambaran umum dalam rapat. Di tengah kondisi ekonomi dengan konsumsi pribadi yang masih lesu, perusahaan telah melaksanakan be",
     "rank": 115,
-    "mirip": ""
+    "mirip": "≒ 本業でもうけたお金"
   },
   {
     "id": "bjt-fc-0116",
@@ -3015,7 +3015,7 @@
     "example_jp": "○○○○年2月5日",
     "example_id": "Pertanyaan: Dokumen berikut diterima. Jika seseorang yang berencana membeli tanah dengan uang pensiun ingin berkonsultasi mengenai pajak selama bulan Maret, apa",
     "rank": 124,
-    "mirip": ""
+    "mirip": "≒ 社員へのうれしいサービス・手当"
   },
   {
     "id": "bjt-fc-0125",
@@ -3356,7 +3356,7 @@
     "example_jp": "申し訳ございません。ただいま名刺を＿＿＿＿おりまして……。",
     "example_id": "Mohon maaf sekali. Kebetulan saat ini saya sedang kehabisan kartu nama...",
     "rank": 141,
-    "mirip": ""
+    "mirip": "≒ 名前と会社を書いたカード"
   },
   {
     "id": "bjt-fc-0142",
@@ -3416,7 +3416,7 @@
     "example_jp": "これは、あるコンピューター会社の問い合わせ先一覧です。市役所で新しい機種に買い替えたい場合、どこに連絡しますか？",
     "example_id": "Ini adalah daftar kontak sebuah perusahaan komputer. Jika kantor balai kota (shiyakusho) ingin mengganti ke model/tipe baru, bagian manakah yang harus dihubungi",
     "rank": 144,
-    "mirip": ""
+    "mirip": "≒ 市の役所（町の手続きをする所）"
   },
   {
     "id": "bjt-fc-0145",
@@ -3536,7 +3536,7 @@
     "example_jp": "今度の支店長には、ぜひ現場の声を＿＿＿＿もらいたいですね。",
     "example_id": "Kami sangat berharap kepala cabang yang baru nanti mau menampung dan menyerap suara/aspirasi dari lapangan.",
     "rank": 150,
-    "mirip": ""
+    "mirip": "≒ 支店のリーダー（一番上の人）"
   },
   {
     "id": "bjt-fc-0151",
@@ -3556,7 +3556,7 @@
     "example_jp": "どこの部分について話していますか？",
     "example_id": "Dalam acara sosialisasi/rekrutmen perusahaan HS Kenchiku, pembicara pria menjelaskan moto perusahaan bahwa pertumbuhan karyawan berdampak pada layanan pelanggan",
     "rank": 151,
-    "mirip": ""
+    "mirip": "≒ 新しく卒業する人・もう卒業した人"
   },
   {
     "id": "bjt-fc-0152",
@@ -3616,7 +3616,7 @@
     "example_jp": "外出先から戻って自分の席に着くとメモが置いてありました。メモを見て、まず初めにどうしますか。",
     "example_id": "Ketika kembali dari dinas luar dan duduk di meja sendiri, ada sebuah memo yang diletakkan di sana. Setelah melihat memo itu, hal apakah yang harus Anda lakukan ",
     "rank": 154,
-    "mirip": ""
+    "mirip": "≒ 使ったお金をまとめて出す紙"
   },
   {
     "id": "bjt-fc-0155",
@@ -3656,7 +3656,7 @@
     "example_jp": "会社で男の人が発表しています。男の人が説明しているのはどのグラフですか。",
     "example_id": "Pria (Presentasi): Berikutnya, silakan lihat ringkasan evaluasi biaya dan risiko untuk 5 proyek yang diajukan oleh para penanggung jawab.",
     "rank": 156,
-    "mirip": ""
+    "mirip": "≒ いいか悪いか決めること"
   },
   {
     "id": "bjt-fc-0157",
@@ -3945,7 +3945,7 @@
     "example_jp": "女の人は、この後どんな看板を作りますか？",
     "example_id": "Seorang klien pria membawa gambar rancangan papan pameran Makuhari Messe (90 cm × 720 cm) kepada pembuat papan (wanita). Wanita menyarankan mengganti jenis papa",
     "rank": 171,
-    "mirip": ""
+    "mirip": "≒ 作り方を書いた設計の絵"
   },
   {
     "id": "bjt-fc-0172",
@@ -3964,7 +3964,7 @@
     "example_jp": "基本合意には至ったが、詳細については、話を＿＿＿＿なければならない。",
     "example_id": "Meskipun sudah mencapai kesepakatan dasar, mengenai rinciannya kita masih harus membahas dan mematangkan pembicaraan lebih lanjut.",
     "rank": 172,
-    "mirip": ""
+    "mirip": "≒ だいたいの約束ができたこと"
   },
   {
     "id": "bjt-fc-0173",
@@ -4022,7 +4022,7 @@
     "example_jp": "20XX年6月25日",
     "example_id": "Pertanyaan: Dokumen berikut diedarkan di perusahaan. Mulai tanggal berlaku dan seterusnya, ke mana laporan pencapaian penjualan (売上実績報告) dikirimkan?",
     "rank": 175,
-    "mirip": ""
+    "mirip": "≒ どれくらい売れたかの報告"
   },
   {
     "id": "bjt-fc-0176",
@@ -4060,7 +4060,7 @@
     "example_jp": "〇〇株式会社",
     "example_id": "Pertanyaan: Surat berikut telah tiba. Apa maksud/keperluan surat ini?",
     "rank": 177,
-    "mirip": ""
+    "mirip": "≒ 毎年ひらく株主の大会議"
   },
   {
     "id": "bjt-fc-0178",
@@ -4099,7 +4099,7 @@
     "example_jp": "今年の新人の態度は、失礼極＿＿＿＿。",
     "example_id": "Sikap karyawan baru tahun ini sungguh sangat tidak sopan.",
     "rank": 179,
-    "mirip": ""
+    "mirip": "≒ ふるまい・ようす"
   },
   {
     "id": "bjt-fc-0180",
@@ -4234,7 +4234,7 @@
     "example_jp": "男の人は、この後何を持っていきますか？",
     "example_id": "Bawahan (wanita) mengabarkan bahwa Kepala Divisi (本部長) memanggil Kepala Seksi (pria) dan meminta proyeksi penjualan luar negeri periode mendatang (海外の来期の売上見込み).",
     "rank": 186,
-    "mirip": ""
+    "mirip": "≒ 本部のリーダー（一番上の人）"
   },
   {
     "id": "bjt-fc-0187",
@@ -4350,7 +4350,7 @@
     "example_jp": "稟議書",
     "example_id": "Pertanyaan: Surat persetujuan internal (稟議書 / ringisho) berikut diedarkan. Mengapa mereka ingin merenovasi kantor?",
     "rank": 192,
-    "mirip": ""
+    "mirip": "≒ 上の人のOKをもらうための紙"
   },
   {
     "id": "bjt-fc-0193",
@@ -4734,7 +4734,7 @@
     "example_jp": "近くまで来たものですから、ご挨拶＿＿＿＿と思いまして。",
     "example_id": "Kebetulan saya sedang berada di dekat sini, jadi saya pikir setidaknya ingin mampir menyapa (memberi salam) sebentar...",
     "rank": 212,
-    "mirip": ""
+    "mirip": "≒ あいさつ（ていねい）"
   },
   {
     "id": "bjt-fc-0213",
@@ -4867,7 +4867,7 @@
     "example_jp": "男の人と女の人が広告を作成しています。どのように直しますか。",
     "example_id": "Wanita: Cetakan uji pertama (初校) brosur sudah jadi, bisakah Anda melihatnya?",
     "rank": 219,
-    "mirip": ""
+    "mirip": "≒ セールやイベントをする間"
   },
   {
     "id": "bjt-fc-0220",
@@ -4924,7 +4924,7 @@
     "example_jp": "この表は、ある商品の4社の売上高をまとめたものです。下期の実績が、上期の実績を大きく下回った会社はどれですか。",
     "example_id": "Tabel ini merangkum nilai penjualan suatu produk dari 4 perusahaan. Perusahaan manakah yang realisasi semester kedua (下期) jauh di bawah (大きく下回った) realisasi seme",
     "rank": 222,
-    "mirip": ""
+    "mirip": "≒ 1年の前半（4月〜9月）"
   },
   {
     "id": "bjt-fc-0223",
@@ -4943,7 +4943,7 @@
     "example_jp": "何について話していますか？",
     "example_id": "Seorang pria menyampaikan laporan gambaran umum dalam rapat. Di tengah kondisi ekonomi dengan konsumsi pribadi yang masih lesu, perusahaan telah melaksanakan be",
     "rank": 223,
-    "mirip": ""
+    "mirip": "≒ 1年の前半と後半"
   },
   {
     "id": "bjt-fc-0224",
@@ -4962,7 +4962,7 @@
     "example_jp": "この表は、ある商品の4社の売上高をまとめたものです。下期の実績が、上期の実績を大きく下回った会社はどれですか。",
     "example_id": "Tabel ini merangkum nilai penjualan suatu produk dari 4 perusahaan. Perusahaan manakah yang realisasi semester kedua (下期) jauh di bawah (大きく下回った) realisasi seme",
     "rank": 224,
-    "mirip": ""
+    "mirip": "≒ 1年の後半（10月〜3月）"
   },
   {
     "id": "bjt-fc-0225",
@@ -4981,7 +4981,7 @@
     "example_jp": "どの会社について話していますか？",
     "example_id": "Seorang pria dan seorang wanita membaca artikel koran mengenai laporan keuangan tengah tahun (中間決算) dari 4 perusahaan besar. Meskipun secara umum kinerja bisnis",
     "rank": 225,
-    "mirip": ""
+    "mirip": "≒ 半年の売上・もうけのまとめ"
   },
   {
     "id": "bjt-fc-0226",
@@ -5057,7 +5057,7 @@
     "example_jp": "A：部長、すみません、＿＿＿＿の時にこちらの企画書を見ていただきたいのですが。",
     "example_id": "A: Pak/Bu Kepala Departemen, permisi, di saat Anda sedang senggang, saya ingin meminta Anda memeriksa proposal ini.",
     "rank": 229,
-    "mirip": ""
+    "mirip": "≒ アイデア・計画を書いた紙"
   },
   {
     "id": "bjt-fc-0230",
@@ -5114,7 +5114,7 @@
     "example_jp": "女の人は何を急いで見たいと言っていますか？",
     "example_id": "Pria (pihak pemasok) menelepon wanita (klien) untuk menyampaikan bahwa ia akan segera datang membawa katalog produk baru. Wanita meminta agar dokumen riset pasa",
     "rank": 232,
-    "mirip": ""
+    "mirip": "≒ 値段の一覧表"
   },
   {
     "id": "bjt-fc-0233",
@@ -5133,7 +5133,7 @@
     "example_jp": "男の人と女の人が取引先のお中元リストについて話しています。女の人はリストをどのように訂正しますか。",
     "example_id": "Kawaguchi (Penjualan 1): Ya, Kawaguchi.",
     "rank": 233,
-    "mirip": ""
+    "mirip": "≒ メモ・注意を書くところ"
   },
   {
     "id": "bjt-fc-0234",
@@ -5323,7 +5323,7 @@
     "example_jp": "目的地に一番近い出口はどれですか？",
     "example_id": "Seorang pria (Takahashi) dan seorang wanita baru turun dari kereta bawah tanah dan memeriksa peta stasiun agar tidak tersesat. Wanita itu menyebutkan petunjuk l",
     "rank": 243,
-    "mirip": ""
+    "mirip": "≒ 道の反対がわ"
   },
   {
     "id": "bjt-fc-0244",
@@ -5456,7 +5456,7 @@
     "example_jp": "女の人は何を急いで見たいと言っていますか？",
     "example_id": "Pria (pihak pemasok) menelepon wanita (klien) untuk menyampaikan bahwa ia akan segera datang membawa katalog produk baru. Wanita meminta agar dokumen riset pasa",
     "rank": 250,
-    "mirip": ""
+    "mirip": "≒ お客さんや流行を調べること"
   },
   {
     "id": "bjt-fc-0251",
@@ -5475,7 +5475,7 @@
     "example_jp": "常務から電話がかかってきました。女の人はどのスケジュールの人にメッセージを伝えますか。",
     "example_id": "Wanita: Departemen Penjualan Sakura Shoji.",
     "rank": 251,
-    "mirip": ""
+    "mirip": "≒ 社長の次のクラスの偉い人"
   },
   {
     "id": "bjt-fc-0252",
@@ -5722,7 +5722,7 @@
     "example_jp": "〇〇〇〇年〇月〇日",
     "example_id": "Pertanyaan: Anda menerima surat berikut. Apa maksud/keperluan surat ini?",
     "rank": 264,
-    "mirip": ""
+    "mirip": "≒ お返事の手紙のはじめの言葉"
   },
   {
     "id": "bjt-fc-0265",
@@ -5779,7 +5779,7 @@
     "example_jp": "同業のメーカー4社の損益計算書です。営業利益に営業外損益を加減した数字、いわゆる経常利益で、最も儲かっているのは、どの会社ですか？",
     "example_id": "Ini adalah laporan laba rugi 4 produsen sejenis. Berdasarkan angka laba operasional yang ditambah/dikurangi laba-rugi non-operasional — yaitu laba biasa (keijō ",
     "rank": 267,
-    "mirip": ""
+    "mirip": "≒ 売上ともうけをまとめた表"
   },
   {
     "id": "bjt-fc-0268",
@@ -5855,7 +5855,7 @@
     "example_jp": "常務から電話がかかってきました。女の人はどのスケジュールの人にメッセージを伝えますか。",
     "example_id": "Wanita: Departemen Penjualan Sakura Shoji.",
     "rank": 271,
-    "mirip": ""
+    "mirip": "≒ みんなでする昼ごはんの会"
   },
   {
     "id": "bjt-fc-0272",
@@ -5931,7 +5931,7 @@
     "example_jp": "X社との業務提携が実現したのは、ヤマダ産業の社長が＿＿＿＿くれたからだ。",
     "example_id": "Kerja sama bisnis dengan Perusahaan X bisa terwujud karena presiden direktur Yamada Sangyo bersedia menjadi perantara/penengah bagi kami.",
     "rank": 275,
-    "mirip": ""
+    "mirip": "≒ 会社どうしで手を組むこと"
   },
   {
     "id": "bjt-fc-0276",
@@ -5950,7 +5950,7 @@
     "example_jp": "何について話していますか？",
     "example_id": "Seorang pria menyampaikan laporan gambaran umum dalam rapat. Di tengah kondisi ekonomi dengan konsumsi pribadi yang masih lesu, perusahaan telah melaksanakan be",
     "rank": 276,
-    "mirip": ""
+    "mirip": "≒ だいたいのようす・まとめ"
   },
   {
     "id": "bjt-fc-0277",
@@ -6045,7 +6045,7 @@
     "example_jp": "留守番電話に取引先からメッセージが入っていました。請求書控えのどこを確認しますか。",
     "example_id": "Mesin Penjawab: Ada 1 pesan.",
     "rank": 281,
-    "mirip": ""
+    "mirip": "≒ 商品を届けたときに渡す紙"
   },
   {
     "id": "bjt-fc-0282",
@@ -6064,7 +6064,7 @@
     "example_jp": "何について話していますか？",
     "example_id": "Seorang pria menyampaikan laporan gambaran umum dalam rapat. Di tengah kondisi ekonomi dengan konsumsi pribadi yang masih lesu, perusahaan telah melaksanakan be",
     "rank": 282,
-    "mirip": ""
+    "mirip": "≒ 最後にのこる本当のもうけ"
   },
   {
     "id": "bjt-fc-0283",
@@ -6121,7 +6121,7 @@
     "example_jp": "「3割引でやらせていただきます」とは＿＿＿＿、部長を説得する自信がない。",
     "example_id": "Meskipun sudah telanjur mengatakan 'Kami akan mengerjakannya dengan diskon 30%', saya tidak yakin bisa meyakinkan kepala departemen.",
     "rank": 285,
-    "mirip": ""
+    "mirip": "≒ 「できる！」と思う気持ち"
   },
   {
     "id": "bjt-fc-0286",
@@ -6140,7 +6140,7 @@
     "example_jp": "〇〇〇〇年7月10日締結の物品売買契約書に付随する支払覚書",
     "example_id": "Pertanyaan: Dokumen berikut adalah nota kesepakatan (memorandum/覚書) mengenai pembayaran. Jika total tagihan bulan Juli adalah 650.000 yen, bagaimana Pihak Perta",
     "rank": 286,
-    "mirip": ""
+    "mirip": "≒ 忘れないように書いた約束のメモ"
   },
   {
     "id": "bjt-fc-0287",
@@ -6197,7 +6197,7 @@
     "example_jp": "留守番電話に取引先からメッセージが入っていました。請求書控えのどこを確認しますか。",
     "example_id": "Mesin Penjawab: Ada 1 pesan.",
     "rank": 289,
-    "mirip": ""
+    "mirip": "≒ 請求書のコピー（手元に残す分）"
   },
   {
     "id": "bjt-fc-0290",
@@ -6216,7 +6216,7 @@
     "example_jp": "〇〇株式会社",
     "example_id": "Pertanyaan: Surat berikut telah tiba. Apa maksud/keperluan surat ini?",
     "rank": 290,
-    "mirip": ""
+    "mirip": "≒ とてもていねいな手紙の初めと終わり"
   },
   {
     "id": "bjt-fc-0291",
@@ -6254,7 +6254,7 @@
     "example_jp": "　製紙業界2位のダイトウと5位の東京製紙が資本・業務提携することが明らかになった。東京製紙が得意とする段ボール事業の製造・技術面で連携するほか、相互に株を持ち合う方向で調整している。",
     "example_id": "Terungkap bahwa Daito (peringkat ke-2 industri kertas) dan Tokyo Seishi (peringkat ke-5) akan menjalin aliansi modal dan bisnis, bekerja sama dalam manufaktur d",
     "rank": 292,
-    "mirip": ""
+    "mirip": "≒ お金と仕事で会社どうしが手を組むこと"
   },
   {
     "id": "bjt-fc-0293",
@@ -6273,7 +6273,7 @@
     "example_jp": "どこの部分について話していますか？",
     "example_id": "Dalam acara sosialisasi/rekrutmen perusahaan HS Kenchiku, pembicara pria menjelaskan moto perusahaan bahwa pertumbuhan karyawan berdampak pada layanan pelanggan",
     "rank": 293,
-    "mirip": ""
+    "mirip": "≒ テストに受かって免許をとること"
   },
   {
     "id": "bjt-fc-0294",
@@ -6443,7 +6443,7 @@
     "example_jp": "社員特別優待のお知らせです。何についてのお知らせですか？",
     "example_id": "Ini adalah pemberitahuan program keistimewaan khusus karyawan (shain tokubetsu yūtai). Pemberitahuan tentang apakah ini?",
     "rank": 302,
-    "mirip": ""
+    "mirip": "≒ 1晩とまって朝と夜のごはん付き"
   },
   {
     "id": "bjt-fc-0303",
@@ -6659,7 +6659,7 @@
     "example_jp": "A：どうしたの。",
     "example_id": "A: Ada apa?",
     "rank": 314,
-    "mirip": ""
+    "mirip": "≒ むずかしいお願いをされて困る"
   },
   {
     "id": "bjt-fc-0315",
@@ -6803,7 +6803,7 @@
     "example_jp": "男の人と女の人が取引先のお中元リストについて話しています。女の人はリストをどのように訂正しますか。",
     "example_id": "Kawaguchi (Penjualan 1): Ya, Kawaguchi.",
     "rank": 322,
-    "mirip": ""
+    "mirip": "≒ 夏に感謝して贈るプレゼント"
   },
   {
     "id": "bjt-fc-0323",
@@ -7037,7 +7037,7 @@
     "example_jp": "〇〇〇〇年〇月〇日",
     "example_id": "Pertanyaan: Anda menerima surat berikut. Apa maksud/keperluan surat ini?",
     "rank": 335,
-    "mirip": ""
+    "mirip": "≒ おっしゃったこと・お願い（ていねい）"
   },
   {
     "id": "bjt-fc-0336",
@@ -7091,7 +7091,7 @@
     "example_jp": "取引先を訪問してお茶を出してもらいました。何と答えますか？",
     "example_id": "Situasi & Pertanyaan: Anda mengunjungi kantor mitra bisnis dan disuguhi teh. Apa yang Anda ucapkan?",
     "rank": 338,
-    "mirip": ""
+    "mirip": "≒ お客さんにお茶をもって行く"
   },
   {
     "id": "bjt-fc-0339",
@@ -7145,7 +7145,7 @@
     "example_jp": "拝復　このたびはご丁重なお見舞い状を賜り、心より御礼申し上げます。社員一同どれだけ励みになったか、言葉に尽くせません。",
     "example_id": "Pertanyaan: Surat berikut telah tiba. Apa maksud/keperluan surat ini?",
     "rank": 341,
-    "mirip": ""
+    "mirip": "≒ 病気や災害のときに出す心配の手紙"
   },
   {
     "id": "bjt-fc-0342",
@@ -7271,7 +7271,7 @@
     "example_jp": "不備があったのは、どの部分ですか？",
     "example_id": "Staf bagian administrasi/keuangan wanita memeriksa formulir klaim biaya perjalanan dinas (出張経費精算書) yang diserahkan seorang karyawan pria. Ada tiga hal yang ia t",
     "rank": 348,
-    "mirip": ""
+    "mirip": "≒ ぴたっと付く・はなれない"
   },
   {
     "id": "bjt-fc-0349",
@@ -8459,7 +8459,7 @@
     "example_jp": "男の人と女の人が書類を見ながら話しています。何の書類ですか。",
     "example_id": "Wanita: Kalau begini kurang menonjol ya?",
     "rank": 414,
-    "mirip": ""
+    "mirip": "≒ はっきりした色のちがい・めりはり"
   },
   {
     "id": "bjt-fc-0415",
@@ -8495,7 +8495,7 @@
     "example_jp": "女の人はセミナーの後、何をしますか？",
     "example_id": "Seorang pria memberi tahu rekan wanitanya bahwa daftar peserta seminar hari Jumat telah masuk dan sudah ia teruskan ke komputer wanita itu, serta memintanya mem",
     "rank": 416,
-    "mirip": ""
+    "mirip": "≒ 紙をこまかく切る機械にかける"
   },
   {
     "id": "bjt-fc-0417",
@@ -8531,7 +8531,7 @@
     "example_jp": "状況（イラスト説明）に最も合う描写を1〜4から選びなさい。",
     "example_id": "1. Sedang berpidato di sebuah pesta.",
     "rank": 418,
-    "mirip": ""
+    "mirip": "≒ みんなの前で話すこと"
   },
   {
     "id": "bjt-fc-0419",
@@ -8675,7 +8675,7 @@
     "example_jp": "状況（イラスト説明）に最も合う描写を1〜4から選びなさい。",
     "example_id": "1. Sedang membongkar dan membereskan stan pameran.",
     "rank": 426,
-    "mirip": ""
+    "mirip": "≒ 展示会の自分たちのコーナー"
   },
   {
     "id": "bjt-fc-0427",
@@ -9233,7 +9233,7 @@
     "example_jp": "長年の取引先について経営不安があるので、調査会社を使って調べました。調査報告書はどのファイルに綴じますか？",
     "example_id": "Karena ada kekhawatiran terkait stabilitas manajemen mitra bisnis lama kami, kami menggunakan perusahaan investigasi untuk memeriksanya. Laporan hasil investiga",
     "rank": 457,
-    "mirip": ""
+    "mirip": "≒ 取引先がちゃんとお金を払えるかチェック"
   },
   {
     "id": "bjt-fc-0458",
@@ -9269,7 +9269,7 @@
     "example_jp": "どの項目の話ですか？",
     "example_id": "Dalam seminar ekonomi, pembicara pria menjelaskan bahwa untuk suku bunga jangka pendek (短期の利率), mengingat stabilnya laju ekonomi dan harga saham, level saat ini",
     "rank": 459,
-    "mirip": ""
+    "mirip": "≒ 少し長めに預けたときのふえ方"
   },
   {
     "id": "bjt-fc-0460",
@@ -9287,7 +9287,7 @@
     "example_jp": "次の表は、社内の主任への昇格筆記試験の結果です。合格している社員は誰ですか。",
     "example_id": "Tabel berikut adalah hasil ujian tertulis promosi jabatan menjadi shunin (主任) di perusahaan. Karyawan manakah yang dinyatakan lulus?",
     "rank": 460,
-    "mirip": ""
+    "mirip": "≒ チームの少し上の先輩リーダー"
   },
   {
     "id": "bjt-fc-0461",
@@ -9341,7 +9341,7 @@
     "example_jp": "お客様から電話がかかってきました。男の人はどの区間を利用しますか。",
     "example_id": "Petugas ABC Airlines: Ya, Pusat Tiket ABC Airlines.",
     "rank": 463,
-    "mirip": ""
+    "mirip": "≒ 予約ができたことを知らせる紙"
   },
   {
     "id": "bjt-fc-0464",
@@ -9503,7 +9503,7 @@
     "example_jp": "女の人はどこに連絡しますか？",
     "example_id": "Seorang staf wanita menanyakan pengaturan kendaraan kepada Bucho untuk kunjungan klien dari CNG bulan depan (kunjungan ke pabrik Shizuoka, pusat riset Yokohama,",
     "rank": 472,
-    "mirip": ""
+    "mirip": "≒ 商品を買うチームのナンバー2"
   },
   {
     "id": "bjt-fc-0473",
@@ -9593,7 +9593,7 @@
     "example_jp": "女の人は何を急いで見たいと言っていますか？",
     "example_id": "Pria (pihak pemasok) menelepon wanita (klien) untuk menyampaikan bahwa ia akan segera datang membawa katalog produk baru. Wanita meminta agar dokumen riset pasa",
     "rank": 477,
-    "mirip": ""
+    "mirip": "≒ 新しいアイデアを決める会議"
   },
   {
     "id": "bjt-fc-0478",
@@ -9665,7 +9665,7 @@
     "example_jp": "女の人は、いつ避難訓練に参加しますか？",
     "example_id": "Seorang pria (Yoshida) dan seorang wanita membicarakan jadwal latihan evakuasi tahunan di kantor. Yoshida dari bagian sales mengatakan ia berencana ikut sesi pa",
     "rank": 481,
-    "mirip": ""
+    "mirip": "≒ お金の紙（レシートや伝票）を片づける"
   },
   {
     "id": "bjt-fc-0482",
@@ -9791,7 +9791,7 @@
     "example_jp": "これは本社会議室の使用予定表です。13時から海外支店と90分のビデオ会議をします。本社の出席者は8人です。使える会議室はどれですか。",
     "example_id": "Ini adalah jadwal penggunaan ruang rapat kantor pusat. Mulai pukul 13.00 akan diadakan rapat video (ビデオ会議) selama 90 menit bersama cabang luar negeri. Peserta d",
     "rank": 488,
-    "mirip": ""
+    "mirip": "≒ いつ誰が使うか書いた表"
   },
   {
     "id": "bjt-fc-0489",
@@ -9989,7 +9989,7 @@
     "example_jp": "自分の信念を曲げて＿＿＿＿、出世したいとは思わない。",
     "example_id": "Saya tidak ingin naik jabatan sampai harus mengorbankan/membengkokkan prinsip saya sendiri.",
     "rank": 499,
-    "mirip": ""
+    "mirip": "≒ まげない強い考え・気持ち"
   },
   {
     "id": "bjt-fc-0500",
@@ -10079,7 +10079,7 @@
     "example_jp": "どの広告ですか？",
     "example_id": "Dua rekan kerja membicarakan iklan koran produk baru perusahaan mereka yang sedang laris. Produk tersebut berupa kemasan satu pak praktis bernutrisi seimbang (ワ",
     "rank": 504,
-    "mirip": ""
+    "mirip": "≒ 体によい食べ物・サプリ"
   },
   {
     "id": "bjt-fc-0505",
@@ -10187,7 +10187,7 @@
     "example_jp": "土地開発のあおりを受けて、地元の人々は先祖代々の土地からの移転を＿＿＿＿されている。",
     "example_id": "Terkena imbas pengembangan lahan, warga setempat terpaksa harus pindah dari tanah warisan leluhur mereka.",
     "rank": 510,
-    "mirip": ""
+    "mirip": "≒ むかしのおじいさんの代からずっと"
   },
   {
     "id": "bjt-fc-0511",
@@ -10295,7 +10295,7 @@
     "example_jp": "Date : Mon, xx xxx xxxx xx : xx : xx",
     "example_id": "Pertanyaan: Email berikut diterima. Jika ingin masuk ke pabrik selama masa libur, apa yang diperlukan?",
     "rank": 516,
-    "mirip": ""
+    "mirip": "≒ 中に入っていいとわかるカード"
   },
   {
     "id": "bjt-fc-0517",
@@ -10313,7 +10313,7 @@
     "example_jp": "取引先を訪問して駐車場に車を止めました。3時間止めた場合、駐車料金はいくらですか？",
     "example_id": "Saya mengunjungi mitra bisnis dan memarkir mobil di area parkir. Jika memarkir selama 3 jam, berapa biaya parkir yang harus dibayar?",
     "rank": 517,
-    "mirip": ""
+    "mirip": "≒ そのビルに入っている会社"
   },
   {
     "id": "bjt-fc-0518",
@@ -10493,7 +10493,7 @@
     "example_jp": "男の人と女の人が駅に出す広告について話しています。来期はどの駅と契約しますか。",
     "example_id": "Wanita: Pak Kabag, daftar harga iklan stasiun periode depan sudah datang.",
     "rank": 527,
-    "mirip": ""
+    "mirip": "≒ 古い町を新しく作り直すこと"
   },
   {
     "id": "bjt-fc-0528",
@@ -10799,7 +10799,7 @@
     "example_jp": "A：キャンペーン初日で大変だろうから、営業から応援に行かせるよ。",
     "example_id": "A: Hari pertama kampanye pasti bakal sangat sibuk, jadi saya akan mengirim tenaga bantuan dari divisi sales ke sana ya.",
     "rank": 544,
-    "mirip": ""
+    "mirip": "≒ 一番はじめの日"
   },
   {
     "id": "bjt-fc-0545",
@@ -10997,7 +10997,7 @@
     "example_jp": "〇〇〇〇年3月10日",
     "example_id": "Pertanyaan: Anda menerima surat berikut. Apa yang diminta oleh pihak pengirim agar dilakukan?",
     "rank": 555,
-    "mirip": ""
+    "mirip": "≒ 挨拶を省いてすぐ本題に入る手紙の言葉"
   },
   {
     "id": "bjt-fc-0556",
@@ -11051,7 +11051,7 @@
     "example_jp": "男の人と女の人が話しています。女の人はリストのどことどこを直しますか。",
     "example_id": "Pria: Ogawa, Bagian Hukum memberi tahu ada 2 kesalahan di daftar masa simpan dokumen.",
     "rank": 558,
-    "mirip": ""
+    "mirip": "≒ 働いている人の名前リスト"
   },
   {
     "id": "bjt-fc-0559",
@@ -11213,7 +11213,7 @@
     "example_jp": "二人はどの部ですか？",
     "example_id": "Seorang pria dan seorang wanita dari departemen yang sama membaca email internal mengenai instruksi penurunan rasio biaya pokok (原価率). Wanita mengeluh bahwa sej",
     "rank": 567,
-    "mirip": ""
+    "mirip": "≒ 作るのにかかったお金のわりあい"
   },
   {
     "id": "bjt-fc-0568",
@@ -11303,7 +11303,7 @@
     "example_jp": "まだ決まっていないのは、何の数字ですか？",
     "example_id": "Atasan menanyakan progres rencana pendapatan periode mendatang (来期の収益計画) yang hampir mendekati akhir periode. Bawahan menjelaskan bahwa perkiraan biaya (経費) dar",
     "rank": 572,
-    "mirip": ""
+    "mirip": "≒ どれくらいもうけるかの計画"
   },
   {
     "id": "bjt-fc-0573",
@@ -11321,7 +11321,7 @@
     "example_jp": "　国連の機関による地球温暖化についての最新報告書が10日発表された。今回の報告書ではこれまで情報不足でできなかった、地域ごとの被害予測を数値にして初めて明記した。",
     "example_id": "Laporan terbaru badan PBB mengenai pemanasan global dirilis pada tanggal 10, yang untuk pertama kalinya mencantumkan angka prediksi kerusakan per wilayah. Jika ",
     "rank": 573,
-    "mirip": ""
+    "mirip": "≒ とれた作物（米や野菜）の量"
   },
   {
     "id": "bjt-fc-0574",
@@ -11771,7 +11771,7 @@
     "example_jp": "御社の来期の商品戦略について、＿＿＿＿お聞かせいただけないでしょうか。",
     "example_id": "Mengenai strategi produk perusahaan Anda untuk periode mendatang, bolehkah Anda menceritakannya kepada kami sejauh yang diperkenankan/tidak keberatan?",
     "rank": 598,
-    "mirip": ""
+    "mirip": "≒ 商品をどう売るかの作戦"
   },
   {
     "id": "bjt-fc-0599",
@@ -11789,7 +11789,7 @@
     "example_jp": "男の人と女の人が話しています。女の人はどれを予約しますか。",
     "example_id": "Pria: Sato, soal inspeksi direksi kantor pusat ke Osaka, pengaturannya aman kan?",
     "rank": 599,
-    "mirip": ""
+    "mirip": "≒ 地域の会社が集まるグループ"
   },
   {
     "id": "bjt-fc-0600",
@@ -11915,7 +11915,7 @@
     "example_jp": "同業のメーカー4社の損益計算書です。営業利益に営業外損益を加減した数字、いわゆる経常利益で、最も儲かっているのは、どの会社ですか？",
     "example_id": "Ini adalah laporan laba rugi 4 produsen sejenis. Berdasarkan angka laba operasional yang ditambah/dikurangi laba-rugi non-operasional — yaitu laba biasa (keijō ",
     "rank": 606,
-    "mirip": ""
+    "mirip": "≒ 本業いがいのお金のプラス・マイナス"
   },
   {
     "id": "bjt-fc-0607",
@@ -12005,7 +12005,7 @@
     "example_jp": "グラフは何を表していますか？",
     "example_id": "Seorang bawahan menunjukkan hasil riset data pelanggan kepada Kacho mengenai seberapa banyak pembelian berdasarkan kelompok usia. Kacho berkomentar daya beli us",
     "rank": 611,
-    "mirip": ""
+    "mirip": "≒ 1970年代はじめに生まれた人が多い世代"
   },
   {
     "id": "bjt-fc-0612",
@@ -12383,7 +12383,7 @@
     "example_jp": "男の人と女の人が歯科医院の案内を見ながら話しています。男の人は何曜日に歯医者へ行きますか。",
     "example_id": "Pria: Sejak dua hari lalu gigi geraham saya sakit.",
     "rank": 632,
-    "mirip": ""
+    "mirip": "≒ いちばん奥にある大きい歯"
   },
   {
     "id": "bjt-fc-0633",
@@ -12401,7 +12401,7 @@
     "example_jp": "第十九回定時株主総会開催のご案内",
     "example_id": "Pertanyaan: Surat berikut telah diterima. Jika tidak bisa hadir (absen), apa yang diminta untuk dilakukan?",
     "rank": 633,
-    "mirip": ""
+    "mirip": "≒ 代わりに手続きをお願いする紙"
   },
   {
     "id": "bjt-fc-0634",
@@ -12545,7 +12545,7 @@
     "example_jp": "〇〇〇〇年3月10日",
     "example_id": "Pertanyaan: Anda menerima surat berikut. Apa yang diminta oleh pihak pengirim agar dilakukan?",
     "rank": 641,
-    "mirip": ""
+    "mirip": "≒ 便利なアイデアを守る権利"
   },
   {
     "id": "bjt-fc-0642",
@@ -12599,7 +12599,7 @@
     "example_jp": "新しいサービスによって、利便性は＿＿＿＿上がるだろう。",
     "example_id": "Dengan adanya layanan baru ini, kemudahan (bagi pengguna) akan meningkat secara drastis/pesat.",
     "rank": 644,
-    "mirip": ""
+    "mirip": "≒ 自分の気持ちを入れず公平に見ること"
   },
   {
     "id": "bjt-fc-0645",
@@ -12671,7 +12671,7 @@
     "example_jp": "A：では、池田専務がお戻りになりましたら、月曜日の2時に御社に伺わせていただくとお伝えください。",
     "example_id": "A: Baik, kalau Direktur Eksekutif Ikeda sudah kembali, tolong sampaikan bahwa saya akan berkunjung ke perusahaan Anda pada hari Senin pukul 2.",
     "rank": 648,
-    "mirip": ""
+    "mirip": "≒ 社長を助ける一番偉いクラスの役員"
   },
   {
     "id": "bjt-fc-0649",
@@ -12725,7 +12725,7 @@
     "example_jp": "これからは何をしなければならないと言っていますか？",
     "example_id": "Seorang pimpinan wanita berbicara di hadapan tim penjualan perusahaan sekuritas. Ia menyampaikan bahwa kinerja industri sekuritas telah pulih ke level sebelum k",
     "rank": 651,
-    "mirip": ""
+    "mirip": "≒ 少ない投資に税金がかからない制度（NISA）"
   },
   {
     "id": "bjt-fc-0652",
@@ -12941,7 +12941,7 @@
     "example_jp": "拝復　このたびはご丁重なお見舞い状を賜り、心より御礼申し上げます。社員一同どれだけ励みになったか、言葉に尽くせません。",
     "example_id": "Pertanyaan: Surat berikut telah tiba. Apa maksud/keperluan surat ini?",
     "rank": 663,
-    "mirip": ""
+    "mirip": "≒ 大雨で床の下まで水が入ること"
   },
   {
     "id": "bjt-fc-0664",
@@ -13067,7 +13067,7 @@
     "example_jp": "女の人は、この後どんな看板を作りますか？",
     "example_id": "Seorang klien pria membawa gambar rancangan papan pameran Makuhari Messe (90 cm × 720 cm) kepada pembuat papan (wanita). Wanita menyarankan mengganti jenis papa",
     "rank": 670,
-    "mirip": ""
+    "mirip": "≒ こわれにくさ・じょうぶさ"
   },
   {
     "id": "bjt-fc-0671",
@@ -13157,7 +13157,7 @@
     "example_jp": "　株式会社シェイプは、来月、携帯電話「S－220シリーズ」の新型モデルを発売する。シニア、ジュニア向けに売り出したこのシリーズは、基本機能に絞り、頻繁に連絡する相手を登録すれば専用ボタンによって少ない操作で電話やメールを発信できるのが特徴。",
     "example_id": "PT Shape akan merilis model baru ponsel 'Seri S-220' bulan depan. Seri yang dipasarkan untuk kalangan senior dan junior ini memiliki ciri khas berupa penyederha",
     "rank": 675,
-    "mirip": ""
+    "mirip": "≒ 使わずに電源を入れっぱなしにできる時間"
   },
   {
     "id": "bjt-fc-0676",
@@ -13949,7 +13949,7 @@
     "example_jp": "これからは何をしなければならないと言っていますか？",
     "example_id": "Seorang pimpinan wanita berbicara di hadapan tim penjualan perusahaan sekuritas. Ia menyampaikan bahwa kinerja industri sekuritas telah pulih ke level sebelum k",
     "rank": 719,
-    "mirip": ""
+    "mirip": "≒ プロにまかせてお金を増やすしくみ"
   },
   {
     "id": "bjt-fc-0720",
@@ -14237,7 +14237,7 @@
     "example_jp": "社員特別優待のお知らせです。何についてのお知らせですか？",
     "example_id": "Ini adalah pemberitahuan program keistimewaan khusus karyawan (shain tokubetsu yūtai). Pemberitahuan tentang apakah ini?",
     "rank": 735,
-    "mirip": ""
+    "mirip": "≒ 会社と提携しているホテルや旅館"
   },
   {
     "id": "bjt-fc-0736",
@@ -14417,7 +14417,7 @@
     "example_jp": "　今月6日、大手家電メーカー「ニシイ電気産業」が発売した、大容量冷蔵庫「丸ごとたっぷりらくらく」は、幅72センチの冷蔵庫としては業界最大級の容量560リットルを実現させた。厚みが従来の25ミリから9ミリと大幅に薄くなった新断熱材の使用によっ",
     "example_id": "Pada tanggal 6 bulan ini, produsen elektronik rumah tangga besar 'Nishii Denki Sangyo' meluncurkan kulkas berkapasitas besar 'Marugoto Tappuri Rakuraku' yang me",
     "rank": 745,
-    "mirip": ""
+    "mirip": "≒ 熱や冷たさを通さない材料"
   },
   {
     "id": "bjt-fc-0746",
@@ -14903,7 +14903,7 @@
     "example_jp": "これからは何をしなければならないと言っていますか？",
     "example_id": "Seorang pimpinan wanita berbicara di hadapan tim penjualan perusahaan sekuritas. Ia menyampaikan bahwa kinerja industri sekuritas telah pulih ke level sebelum k",
     "rank": 772,
-    "mirip": ""
+    "mirip": "≒ 株を買うときに証券会社へ払うお金"
   },
   {
     "id": "bjt-fc-0773",
@@ -15227,7 +15227,7 @@
     "example_jp": "男の人が見るのはどのファイルですか？",
     "example_id": "Seorang pria meminta tolong kepada Bu Yamamoto karena ia ingin memeriksa piutang usaha (売掛金) milik perusahaan SB Shoji. Ketika Yamamoto menanyakan bukankah bisa",
     "rank": 790,
-    "mirip": ""
+    "mirip": "≒ いくら残っているかまとめた表"
   },
   {
     "id": "bjt-fc-0791",
@@ -15335,7 +15335,7 @@
     "example_jp": "状況（イラスト説明）に最も合う描写を1〜4から選びなさい。",
     "example_id": "1. Sedang mencatat notulen rapat.",
     "rank": 796,
-    "mirip": ""
+    "mirip": "≒ 1年の売上ともうけの報告"
   },
   {
     "id": "bjt-fc-0797",
@@ -15407,7 +15407,7 @@
     "example_jp": "男の人と女の人が話しています。女の人はリストのどことどこを直しますか。",
     "example_id": "Pria: Ogawa, Bagian Hukum memberi tahu ada 2 kesalahan di daftar masa simpan dokumen.",
     "rank": 800,
-    "mirip": ""
+    "mirip": "≒ 法律や契約をチェックする部署"
   },
   {
     "id": "bjt-fc-0801",
@@ -15479,7 +15479,7 @@
     "example_jp": "コピー用紙を注文するため、注文書を書きました。注文書の控えはどのファイルにしまいますか？",
     "example_id": "Saya telah menulis surat pesanan untuk memesan kertas fotokopi. Salinan arsip (hikae) surat pesanan itu harus disimpan di file yang mana?",
     "rank": 804,
-    "mirip": ""
+    "mirip": "≒ 注文した紙のコピー（控え）"
   },
   {
     "id": "bjt-fc-0805",
@@ -15533,7 +15533,7 @@
     "example_jp": "部下はこの後何をしますか？",
     "example_id": "Seorang bawahan melapor kepada Kepala Bagian (課長) bahwa pegawai haken baru di timnya tidak memiliki kemampuan komputer—padahal perusahaan memesan tenaga bersert",
     "rank": 807,
-    "mirip": ""
+    "mirip": "≒ 別の会社から送られて働く社員"
   },
   {
     "id": "bjt-fc-0808",
@@ -15605,7 +15605,7 @@
     "example_jp": "〇〇〇〇年〇月〇日",
     "example_id": "Pertanyaan: Laporan berikut telah diterima. Berdasarkan hasil survei, apa yang dikatakan perlu diprioritaskan dalam pengembangan?",
     "rank": 811,
-    "mirip": ""
+    "mirip": "≒ おふろ場を暖かくする機械"
   },
   {
     "id": "bjt-fc-0812",
@@ -15623,7 +15623,7 @@
     "example_jp": "これは本社会議室の使用予定表です。13時から海外支店と90分のビデオ会議をします。本社の出席者は8人です。使える会議室はどれですか。",
     "example_id": "Ini adalah jadwal penggunaan ruang rapat kantor pusat. Mulai pukul 13.00 akan diadakan rapat video (ビデオ会議) selama 90 menit bersama cabang luar negeri. Peserta d",
     "rank": 812,
-    "mirip": ""
+    "mirip": "≒ 外国にある会社の支店"
   },
   {
     "id": "bjt-fc-0813",
@@ -15749,7 +15749,7 @@
     "example_jp": "これは企業100社を対象に、消費税増税の際の駆け込み購入について調査したグラフです。結果として、駆け込み購入を肯定的に考えている会社は何社ですか。",
     "example_id": "Ini adalah grafik hasil survei terhadap 100 perusahaan mengenai pembelian mendadak (駆け込み購入) menjelang kenaikan pajak konsumsi. Sebagai hasilnya, berapa perusaha",
     "rank": 819,
-    "mirip": ""
+    "mirip": "≒ 買い物にかかる税金が上がること"
   },
   {
     "id": "bjt-fc-0820",
@@ -16001,7 +16001,7 @@
     "example_jp": "お客様から電話がかかってきました。男の人はどの区間を利用しますか。",
     "example_id": "Petugas ABC Airlines: Ya, Pusat Tiket ABC Airlines.",
     "rank": 833,
-    "mirip": ""
+    "mirip": "≒ 飛行機などのガソリン代ぶんの追加料金"
   },
   {
     "id": "bjt-fc-0834",
@@ -16037,7 +16037,7 @@
     "example_jp": "〇〇〇〇年3月10日",
     "example_id": "Pertanyaan: Anda menerima surat berikut. Apa yang diminta oleh pihak pengirim agar dilakukan?",
     "rank": 835,
-    "mirip": ""
+    "mirip": "≒ 新しい発明を自分だけのものにする権利"
   },
   {
     "id": "bjt-fc-0836",
@@ -16289,7 +16289,7 @@
     "example_jp": "　製紙業界2位のダイトウと5位の東京製紙が資本・業務提携することが明らかになった。東京製紙が得意とする段ボール事業の製造・技術面で連携するほか、相互に株を持ち合う方向で調整している。",
     "example_id": "Terungkap bahwa Daito (peringkat ke-2 industri kertas) dan Tokyo Seishi (peringkat ke-5) akan menjalin aliansi modal dan bisnis, bekerja sama dalam manufaktur d",
     "rank": 849,
-    "mirip": ""
+    "mirip": "≒ 思ったのと逆になったおかしな結果"
   },
   {
     "id": "bjt-fc-0850",
@@ -16307,7 +16307,7 @@
     "example_jp": "男の人と女の人が話しています。女の人はリストのどことどこを直しますか。",
     "example_id": "Pria: Ogawa, Bagian Hukum memberi tahu ada 2 kesalahan di daftar masa simpan dokumen.",
     "rank": 850,
-    "mirip": ""
+    "mirip": "≒ 間違いがないか調べた結果の紙"
   },
   {
     "id": "bjt-fc-0851",
@@ -16469,7 +16469,7 @@
     "example_jp": "予算の都合で諦めたのは何ですか？",
     "example_id": "Seorang pria meminta rekomendasi restoran kepada Bu Kaneko untuk acara syukuran akhir periode (期末の打ち上げ). Berbagai kandidat dibahas dan gugur karena alasan berbe",
     "rank": 859,
-    "mirip": ""
+    "mirip": "≒ 相談にのったお礼のお金（冗談でごちそう）"
   },
   {
     "id": "bjt-fc-0860",
@@ -16559,7 +16559,7 @@
     "example_jp": "どの項目の話ですか？",
     "example_id": "Dalam seminar ekonomi, pembicara pria menjelaskan bahwa untuk suku bunga jangka pendek (短期の利率), mengingat stabilnya laju ekonomi dan harga saham, level saat ini",
     "rank": 864,
-    "mirip": ""
+    "mirip": "≒ 短い期間の利子のわりあい"
   },
   {
     "id": "bjt-fc-0865",
@@ -16577,7 +16577,7 @@
     "example_jp": "　株式会社シェイプは、来月、携帯電話「S－220シリーズ」の新型モデルを発売する。シニア、ジュニア向けに売り出したこのシリーズは、基本機能に絞り、頻繁に連絡する相手を登録すれば専用ボタンによって少ない操作で電話やメールを発信できるのが特徴。",
     "example_id": "PT Shape akan merilis model baru ponsel 'Seri S-220' bulan depan. Seri yang dipasarkan untuk kalangan senior dan junior ini memiliki ciri khas berupa penyederha",
     "rank": 865,
-    "mirip": ""
+    "mirip": "≒ ボタン少しで早くできる操作"
   },
   {
     "id": "bjt-fc-0866",
@@ -16595,7 +16595,7 @@
     "example_jp": "バスで研修旅行に行きます。人事課長は、後発のバスの前列に、研修担当者は、先発のバスの後方の席に座ります。それぞれどこに座りますか。",
     "example_id": "Kami akan pergi wisata pelatihan dengan bus. Kepala Seksi HRD (人事課長) duduk di barisan depan (前列) bus yang berangkat belakangan (後発), sedangkan penanggung jawab ",
     "rank": 866,
-    "mirip": ""
+    "mirip": "≒ 勉強もかねた会社の旅行"
   },
   {
     "id": "bjt-fc-0867",
@@ -17009,7 +17009,7 @@
     "example_jp": "次の表は、社内の主任への昇格筆記試験の結果です。合格している社員は誰ですか。",
     "example_id": "Tabel berikut adalah hasil ujian tertulis promosi jabatan menjadi shunin (主任) di perusahaan. Karyawan manakah yang dinyatakan lulus?",
     "rank": 889,
-    "mirip": ""
+    "mirip": "≒ 紙に書いて受けるテスト"
   },
   {
     "id": "bjt-fc-0890",
@@ -17117,7 +17117,7 @@
     "example_jp": "女の人は何を心配しましたか？",
     "example_id": "Tanaka (Bagian Penjualan) menelepon Sato (Bagian Akuntansi) karena klien Aoi Seiki ingin mengubah metode pembayaran dari tunai menjadi surat sanggup bayar (約束手形",
     "rank": 895,
-    "mirip": ""
+    "mirip": "≒ 後日お金を払うと約束する特別な紙"
   },
   {
     "id": "bjt-fc-0896",
@@ -17279,7 +17279,7 @@
     "example_jp": "男の人は、この後何を持っていきますか？",
     "example_id": "Bawahan (wanita) mengabarkan bahwa Kepala Divisi (本部長) memanggil Kepala Seksi (pria) dan meminta proyeksi penjualan luar negeri periode mendatang (海外の来期の売上見込み).",
     "rank": 904,
-    "mirip": ""
+    "mirip": "≒ 会社のこれからの方針を決める会議"
   },
   {
     "id": "bjt-fc-0905",
@@ -17297,7 +17297,7 @@
     "example_jp": "同業のメーカー4社の損益計算書です。営業利益に営業外損益を加減した数字、いわゆる経常利益で、最も儲かっているのは、どの会社ですか？",
     "example_id": "Ini adalah laporan laba rugi 4 produsen sejenis. Berdasarkan angka laba operasional yang ditambah/dikurangi laba-rugi non-operasional — yaitu laba biasa (keijō ",
     "rank": 905,
-    "mirip": ""
+    "mirip": "≒ 会社がふつうに稼いだもうけ"
   },
   {
     "id": "bjt-fc-0906",
@@ -17747,7 +17747,7 @@
     "example_jp": "日常の衛生管理で一番大切なことは何だと言っていますか？",
     "example_id": "Dalam apel pagi, seorang pimpinan toko berbicara tentang manajemen kebersihan sehari-hari (日常の衛生管理). Ia menegaskan bahwa hal yang wajib dilakukan adalah sterili",
     "rank": 930,
-    "mirip": ""
+    "mirip": "≒ きれいに保って病気を防ぐ管理"
   },
   {
     "id": "bjt-fc-0931",
@@ -17891,7 +17891,7 @@
     "example_jp": "送信者：○○株式会社　営業部　○○",
     "example_id": "Email dari bagian penjualan mitra bisnis kepada Bapak Suzuki (Bagian Pembelian). Setelah menanyakan kabar laptop yang dibeli sebelumnya, pengirim menginformasik",
     "rank": 938,
-    "mirip": ""
+    "mirip": "≒ いろいろな会社が商品を見せるイベント"
   },
   {
     "id": "bjt-fc-0939",
@@ -17963,7 +17963,7 @@
     "example_jp": "　製紙業界2位のダイトウと5位の東京製紙が資本・業務提携することが明らかになった。東京製紙が得意とする段ボール事業の製造・技術面で連携するほか、相互に株を持ち合う方向で調整している。",
     "example_id": "Terungkap bahwa Daito (peringkat ke-2 industri kertas) dan Tokyo Seishi (peringkat ke-5) akan menjalin aliansi modal dan bisnis, bekerja sama dalam manufaktur d",
     "rank": 942,
-    "mirip": ""
+    "mirip": "≒ 大きくすることでコストが安くなる良さ"
   },
   {
     "id": "bjt-fc-0943",
@@ -18179,7 +18179,7 @@
     "example_jp": "〇〇〇〇年〇月〇日",
     "example_id": "Pertanyaan: Laporan berikut telah diterima. Berdasarkan hasil survei, apa yang dikatakan perlu diprioritaskan dalam pengembangan?",
     "rank": 954,
-    "mirip": ""
+    "mirip": "≒ 電気や水道などの機械をつける工事"
   },
   {
     "id": "bjt-fc-0955",
@@ -18197,7 +18197,7 @@
     "example_jp": "11月に部内旅行を計画しています。一人あたりの予算が1万2千円の場合、どのコースを選びますか？",
     "example_id": "Kami merencanakan wisata departemen pada bulan November. Jika anggaran per orang sebesar 12.000 yen, paket wisata manakah yang dipilih?",
     "rank": 955,
-    "mirip": ""
+    "mirip": "≒ そのプランが使える期間"
   },
   {
     "id": "bjt-fc-0956",
@@ -18233,7 +18233,7 @@
     "example_jp": "　改正特許法が3日、与野党の賛成多数で可決、成立した。これまで、社員が職務として成した発明は発明者に帰属するため、企業は社員に相当額の対価を払い、権利を社員から譲り受ける仕組みだった。改正法によって、契約や勤務規則などで定めた場合は、はじめ",
     "example_id": "Pertanyaan: Artikel berikut mengenai paten. Apa poin utama dari revisi (undang-undang) kali ini?",
     "rank": 957,
-    "mirip": ""
+    "mirip": "≒ 裁判で訴えられるあぶなさ"
   },
   {
     "id": "bjt-fc-0958",
@@ -18431,7 +18431,7 @@
     "example_jp": "男の人は、この後何をしなければなりませんか？",
     "example_id": "Seorang karyawan pria menelepon staf wanita di Bagian Umum (総務) mengenai kecelakaan motor yang dialaminya bulan Juli saat pulang kerja. Ia sudah berobat ke ruma",
     "rank": 968,
-    "mirip": ""
+    "mirip": "≒ お金をもらうための手続き"
   },
   {
     "id": "bjt-fc-0969",
@@ -18737,7 +18737,7 @@
     "example_jp": "グラフは何を表していますか？",
     "example_id": "Seorang bawahan menunjukkan hasil riset data pelanggan kepada Kacho mengenai seberapa banyak pembelian berdasarkan kelompok usia. Kacho berkomentar daya beli us",
     "rank": 985,
-    "mirip": ""
+    "mirip": "≒ 商品を買うお金の力"
   },
   {
     "id": "bjt-fc-0986",
@@ -18827,7 +18827,7 @@
     "example_jp": "女の人はどこに連絡しますか？",
     "example_id": "Seorang staf wanita menanyakan pengaturan kendaraan kepada Bucho untuk kunjungan klien dari CNG bulan depan (kunjungan ke pabrik Shizuoka, pusat riset Yokohama,",
     "rank": 990,
-    "mirip": ""
+    "mirip": "≒ 小さくて維持費が安い車"
   },
   {
     "id": "bjt-fc-0991",
@@ -18845,7 +18845,7 @@
     "example_jp": "この表は本屋のフロアガイドです。中国語の辞書を探しています。何階に行きますか？",
     "example_id": "Tabel ini adalah panduan lantai sebuah toko buku. Saya sedang mencari kamus bahasa Mandarin (Chūgokugo no jisho). Harus pergi ke lantai berapa?",
     "rank": 991,
-    "mirip": ""
+    "mirip": "≒ 言葉の意味を調べる本"
   },
   {
     "id": "bjt-fc-0992",
@@ -18863,7 +18863,7 @@
     "example_jp": "男の人と女の人が話しています。何について話していますか。",
     "example_id": "Pria: Kalau tahu bakal jadi begini, seharusnya dulu aku tidak mengusulkan untuk menyerahkan pekerjaan itu kepada karyawan baru.",
     "rank": 992,
-    "mirip": ""
+    "mirip": "≒ 会社をやめますと書く紙"
   },
   {
     "id": "bjt-fc-0993",
@@ -19133,7 +19133,7 @@
     "example_jp": "道に迷ったお客様に、電話で店までの行き方を説明しています。最後に何と言いますか？",
     "example_id": "Situasi & Pertanyaan: Anda sedang menjelaskan arah jalan menuju toko lewat telepon kepada pelanggan yang tersesat di jalan. Di akhir telepon, apa yang Anda kata",
     "rank": 1007,
-    "mirip": ""
+    "mirip": "≒ どの道を行けばいいかわからなくなる"
   },
   {
     "id": "bjt-fc-1008",
@@ -19295,7 +19295,7 @@
     "example_jp": "ただ量を売ればいいというのは、時代遅れの考え方だと＿＿＿＿。",
     "example_id": "Anggapan bahwa yang penting hanya menjual dalam jumlah banyak mau tidak mau harus dikatakan sebagai pola pikir yang ketinggalan zaman.",
     "rank": 1016,
-    "mirip": ""
+    "mirip": "≒ どれくらいあるか（多さ・重さ）"
   },
   {
     "id": "bjt-fc-1017",
@@ -19313,7 +19313,7 @@
     "example_jp": "　ひかり銀行は教育ローンの金利を年1.3％から2.5％引き下げるキャンペーンを半年の期間限定で実施することを明らかにした。受験生を持つ家庭にとって、受験料や入学金など教育関連の負担が増大する時期だけに、金利優遇で教育ローンのニーズを取り込む",
     "example_id": "Bank Hikari mengumumkan kampanye penurunan suku bunga pinjaman pendidikan sebesar 1,3% hingga 2,5% per tahun selama periode terbatas enam bulan. Tujuannya adala",
     "rank": 1017,
-    "mirip": ""
+    "mirip": "≒ 利子をふつうより安く・よくしてくれること"
   },
   {
     "id": "bjt-fc-1018",
@@ -19385,7 +19385,7 @@
     "example_jp": "この店では、勉強会をいつどのようにやりますか？",
     "example_id": "Atasan memberi tahu bawahan bahwa ada keluhan pelanggan karena pegawai kurang memahami produk baru, sehingga ia mengusulkan sesi belajar bulanan. Bawahan menjel",
     "rank": 1021,
-    "mirip": ""
+    "mirip": "≒ お店を開くためのしたく"
   },
   {
     "id": "bjt-fc-1022",
@@ -19439,7 +19439,7 @@
     "example_jp": "送信者：○○株式会社　経理部　○○",
     "example_id": "Email pemberitahuan transfer dana dari bagian akuntansi mitra bisnis. Mereka menginformasikan telah mentransfer biaya 'bel keamanan portabel' sebesar ¥168.000 s",
     "rank": 1024,
-    "mirip": ""
+    "mirip": "≒ 危ないときに大きな音を出すブザー"
   },
   {
     "id": "bjt-fc-1025",
@@ -19529,7 +19529,7 @@
     "example_jp": "男の人と女の人がデータを見ながら話しています。男の人はデータのどのレベルを修正しますか。",
     "example_id": "Wanita: Ini jumlah gangguan 3 bulan terakhir ya.",
     "rank": 1029,
-    "mirip": ""
+    "mirip": "≒ システムが止まった回数"
   },
   {
     "id": "bjt-fc-1030",
@@ -19619,7 +19619,7 @@
     "example_jp": "上司と部下が話しています。何について話していますか。",
     "example_id": "Atasan: Penanganan teleponnya kurang baik ya?",
     "rank": 1034,
-    "mirip": ""
+    "mirip": "≒ 電話に出たときのやりとり"
   },
   {
     "id": "bjt-fc-1035",
@@ -19781,7 +19781,7 @@
     "example_jp": "部内で仕事の後、夕方から食べ放題のレストランへ行くことになりました。男性・女性10人ずつでは合計いくらかかりますか？",
     "example_id": "Rekan-rekan satu departemen memutuskan pergi ke restoran makan sepuasnya (tabehōdai) pada sore hari sepulang kerja. Untuk 10 pria dan 10 wanita, berapa total bi",
     "rank": 1043,
-    "mirip": ""
+    "mirip": "≒ いくら食べても同じ値段"
   },
   {
     "id": "bjt-fc-1044",
@@ -19889,7 +19889,7 @@
     "example_jp": "取引先を訪問して駐車場に車を止めました。3時間止めた場合、駐車料金はいくらですか？",
     "example_id": "Saya mengunjungi mitra bisnis dan memarkir mobil di area parkir. Jika memarkir selama 3 jam, berapa biaya parkir yang harus dibayar?",
     "rank": 1049,
-    "mirip": ""
+    "mirip": "≒ 車をとめるためのお金"
   },
   {
     "id": "bjt-fc-1050",
@@ -19907,7 +19907,7 @@
     "example_jp": "スポーツクラブの男の人と女の人が受講者の募集について話しています。どの人にはがきを送りますか。",
     "example_id": "Pria: Kali ini jangan lakukan akuisisi pelanggan baru dulu.",
     "rank": 1050,
-    "mirip": ""
+    "mirip": "≒ お年寄りむけの安い値段"
   },
   {
     "id": "bjt-fc-1051",
