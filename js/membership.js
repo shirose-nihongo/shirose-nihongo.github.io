@@ -17,12 +17,12 @@
     var u = ((C.langganan || {}).url || "").trim();
     return /^https:\/\/wa\.me\/\d{8,15}\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
-  /* ---------- bayar otomatis Midtrans (cloudflare/midtrans-worker.js): aktif kalau bayar.url diisi ---------- */
+  /* ---------- bayar otomatis Duitku (cloudflare/duitku-worker.js): aktif kalau bayar.url diisi ---------- */
   function bayarUrl() {
     var u = ((C.bayar || {}).url || "").trim();
     return /^https:\/\/[a-z0-9.-]+\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
-  // Harus sama dengan kodeOf() di tools/midtrans-produk.mjs.
+  // Harus sama dengan kodeOf() di tools/bayar-produk.mjs.
   function kodeOf(nama) { return String(nama).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   var DUR = { "1 Bulan": "1", "3 Bulan": "3", "1 Tahun": "12" };
   var SIBUK = false;
@@ -35,7 +35,7 @@
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           var u = x.j && x.j.redirect_url;
-          if (x.ok && /^https:\/\/app\.(sandbox\.)?midtrans\.com\//.test(u)) { location.href = u; return; }
+          if (x.ok && /^https:\/\/([a-z0-9-]+\.)*duitku\.com\//.test(u)) { location.href = u; return; }
           SIBUK = false; alert((x.j && x.j.error) || "Pembayaran belum bisa dibuka. Coba lagi sebentar lagi.");
         });
     }).catch(function () { SIBUK = false; alert("Koneksi gagal. Coba lagi sebentar lagi."); });

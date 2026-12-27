@@ -1,4 +1,4 @@
-// node tools/test-membership-kode.mjs — kode paket di tombol Bayar (js/membership.js) harus ada di PRODUK worker Midtrans.
+// node tools/test-membership-kode.mjs — kode paket di tombol Bayar (js/membership.js) harus ada di PRODUK worker Duitku.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
@@ -7,7 +7,7 @@ const baca = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const mb = baca("js/membership.js");
 const kodeOf = new Function("return " + /function kodeOf\(nama\) \{[^\n]*\}/.exec(mb)[0])();
 const DUR = JSON.parse(/var DUR = (\{[^}]*\})/.exec(mb)[1]);
-const P = JSON.parse(/\/\*PRODUK\*\/([\s\S]*?)\/\*\/PRODUK\*\//.exec(baca("cloudflare/midtrans-worker.js"))[1]);
+const P = JSON.parse(/\/\*PRODUK\*\/([\s\S]*?)\/\*\/PRODUK\*\//.exec(baca("cloudflare/duitku-worker.js"))[1]);
 const win = {};
 vm.runInNewContext(baca("js/landing-config.js"), { window: win });
 const M = win.LANDING_CONFIG.membership;
