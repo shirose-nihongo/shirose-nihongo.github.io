@@ -52,7 +52,10 @@ const ST = {
   bagian: "all",
   view: "setup",   // setup → run → result (alur ujian ala JLPT)
   hasil: {},       // riwayat nilai per paket: examId → [hasil]
-  bpUrut: []       // indeks bunpou yang sedang tampil, untuk geser-geser di modal
+  mJenis: "kosakata", mKelas: "all", mBlok: 0, mCari: "",
+  hari: null,        // silabus: hari yang dibuka
+  hariSelesai: {},
+  modal: null       // indeks bunpou yang sedang tampil, untuk geser-geser di modal
 };
 
 let _audioStopTimer = null;
@@ -68,6 +71,7 @@ function loadLocal() {
     if (p.mastered) ST.mastered = p.mastered;
     if (p.simpan) ST.simpan = p.simpan;
     if (p.hasil) ST.hasil = p.hasil;
+    if (p.hariSelesai) ST.hariSelesai = p.hariSelesai;
   } catch (e) {}
 }
 
@@ -79,7 +83,8 @@ function saveLocal() {
       bookmarks: ST.bookmarks,
       mastered: ST.mastered,
       simpan: ST.simpan,
-      hasil: ST.hasil
+      hasil: ST.hasil,
+      hariSelesai: ST.hariSelesai
     }));
   } catch (e) {}
 }
@@ -339,11 +344,10 @@ function renderTopHeader() {
       </div>
     </div>
     <div class="bjt-tabs">
-      <button class="${ST.tab === "ujian" ? "on" : ""}" onclick="window.__bjtTab('ujian')">📝 Ujian (10 Paket · 251 Soal)</button>
-      <button class="${ST.tab === "flashcard" ? "on" : ""}" onclick="window.__bjtTab('flashcard')">🃏 Flashcard (1.052)</button>
-      <button class="${ST.tab === "silabus" ? "on" : ""}" onclick="window.__bjtTab('silabus')">📖 Silabus</button>
-      <button class="${ST.tab === "bunpou" ? "on" : ""}" onclick="window.__bjtTab('bunpou')">📘 Bunpou &amp; Ungkapan</button>
-      <button class="${ST.tab === "rangkuman" ? "on" : ""}" onclick="window.__bjtTab('rangkuman')">📊 Rangkuman Master</button>
+      <button class="${ST.tab === "materi" ? "on" : ""}" onclick="window.__bjtTab('materi')">📚 Materi</button>
+      <button class="${ST.tab === "flashcard" ? "on" : ""}" onclick="window.__bjtTab('flashcard')">🃏 Hafalan</button>
+      <button class="${ST.tab === "ujian" ? "on" : ""}" onclick="window.__bjtTab('ujian')">📝 Ujian</button>
+      <button class="${ST.tab === "silabus" ? "on" : ""}" onclick="window.__bjtTab('silabus')">🗓️ Silabus</button>
     </div>
   `;
 }
@@ -769,10 +773,10 @@ const PER_KELOMPOK = 50;
 // Kartu untuk mesin hafalan situs (flashcard, pasangkan, pilihan ganda — progres FSRS "ssw-bjt").
 function kartuKata(fc, i) {
   const k = (KELAS.find(x => x[0] === DATA.kelas[fc.id]) || ["", "Kosakata"])[1].split(" · ")[0];
-  return { tipe: "ssw", no: i + 1, idx: i, skey: `bjt:${fc.id}`, badge: `BJT · ${k.toUpperCase()}`, front: fc.front_jp, reading: fc.reading || "", back: fc.back_id || "", fungsi: fc.example_jp ? `${fc.example_jp}${fc.example_id ? ` — ${fc.example_id}` : ""}` : "" };
+  return { tipe: "ssw", no: i + 1, idx: i, skey: `bjt:${fc.id}`, badge: `BJT · ${k.toUpperCase()}`, front: fc.front_jp, reading: fc.reading || "", back: [fc.back_id, fc.mirip].filter(Boolean).join(" · "), fungsi: fc.example_jp ? `${fc.example_jp}${fc.example_id ? ` — ${fc.example_id}` : ""}` : "" };
 }
 function kartuBunpou(b, i) {
-  return { tipe: "ssw", no: i + 1, idx: i, skey: `bjtbp:${b.pola}`, badge: "BJT · BUNPOU", front: b.pola, reading: "", back: b.arti || "", fungsi: b.contoh ? `${b.contoh}${b.arti_contoh ? ` — ${b.arti_contoh}` : ""}` : "" };
+  return { tipe: "ssw", no: i + 1, idx: i, skey: `bjtbp:${b.pola}`, badge: "BJT · BUNPOU", front: b.pola, reading: "", back: [b.arti, b.mirip].filter(Boolean).join(" · "), fungsi: [b.penjelasan, b.contoh && `${b.contoh} — ${b.arti_contoh || ""}`].filter(Boolean).join(" ") };
 }
 function kartuSimpanan() {
   return [...DATA.flashcards.filter(f => ST.simpan[f.id]).map(kartuKata), ...DATA.bunpou.map(kartuBunpou).filter((k) => ST.simpan[k.skey])];
@@ -829,140 +833,137 @@ function renderFlashcardTab() {
     </div>`;
 }
 
-function renderBunpouTab() {
-  const s = ST.bpSearch.trim().toLowerCase();
-  const list = DATA.bunpou.filter(b => (ST.bagian === "all" || b.bagian === ST.bagian) && (!s || JSON.stringify(b).toLowerCase().includes(s)));
-  const bagian = [...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))];
-  ST.bpUrut = list.map(b => DATA.bunpou.indexOf(b));
-  return `
-    <div class="haf-chip-row" style="margin-bottom:10px;">${["all", ...bagian].map((v, i) => `<button type="button" class="haf-chip ${ST.bagian === v ? "on" : ""}" onclick="window.__bjtBagian(${i})">${v === "all" ? "Semua" : esc(v)}</button>`).join("")}</div>
-    <div class="bjt-row" style="margin-bottom:12px;">
-      <button type="button" class="btn gold" ${list.length ? "" : "disabled"} onclick="window.__bjtBpFlash(0)">▶ Flashcard ${list.length} bunpou</button>
-    </div>
-    ${renderBunpouList(list)}`;
+/* ===== Materi: kosakata & bunpou, bisa dipencet dan digeser ===== */
+const PER_HARI = 30;   // lama silabus (hari)
+const chipM = (aktif, klik, label) => `<button type="button" class="haf-chip ${aktif ? "on" : ""}" onclick="${klik}">${label}</button>`;
+function barisMateri(jenis, ids) {
+  return `<div class="bjt-vgrid">${ids.map((id, n) => {
+    const x = jenis === "kata" ? DATA.fcById[id] : DATA.bunpou[id];
+    const judul = jenis === "kata" ? x.front_jp : x.pola;
+    const baca = jenis === "kata" && x.reading !== x.front_jp ? x.reading : "";
+    return `<button type="button" class="bjt-vchip" onclick="window.__bjtBuka('${jenis}',${n},this)" data-ids='${jenis === "kata" ? ids.join(",") : ids.join(",")}'>
+      <div><b style="font-size:17px;">${esc(judul)}</b> <span style="font-size:12px;color:var(--cyan);">${esc(baca || "")}</span></div>
+      <div style="font-size:13px;margin-top:3px;">${esc(jenis === "kata" ? x.back_id : x.arti)}</div>
+      ${x.mirip ? `<div style="font-size:12.5px;color:var(--gold);margin-top:3px;">${esc(x.mirip)}</div>` : ""}
+    </button>`;
+  }).join("")}</div>`;
 }
 
-function bukaBunpou(i) {
-  const b = DATA.bunpou[i];
-  if (!b) return;
+function renderMateriTab() {
+  const kata = ST.mJenis === "kosakata";
+  const cari = ST.mCari.trim().toLowerCase();
+  const cocok = (x) => !cari || [x.front_jp, x.pola, x.reading, x.back_id, x.arti, x.mirip].join(" ").toLowerCase().includes(cari);
+  const bagian = [...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))];
+  if (!kata && ST.mKelas !== "all" && !bagian.includes(ST.mKelas)) ST.mKelas = "all";
+  const semua = kata
+    ? DATA.flashcards.filter(f => (ST.mKelas === "all" || DATA.kelas[f.id] === ST.mKelas) && cocok(f)).map(f => f.id)
+    : DATA.bunpou.map((b, i) => i).filter(i => (ST.mKelas === "all" || DATA.bunpou[i].bagian === ST.mKelas) && cocok(DATA.bunpou[i]));
+  const blok = Math.ceil(semua.length / PER_KELOMPOK);
+  if (ST.mBlok >= blok) ST.mBlok = 0;
+  const ids = semua.slice(ST.mBlok * PER_KELOMPOK, (ST.mBlok + 1) * PER_KELOMPOK);
+  const saring = kata ? KELAS : [["all", "Semua"], ...bagian.map(b => [b, b])];
+  return `
+    <div class="haf-chip-row">${chipM(kata, "window.__bjtMateri('mJenis','kosakata')", `📖 Kosakata (${DATA.flashcards.length})`)}${chipM(!kata, "window.__bjtMateri('mJenis','bunpou')", `📘 Bunpou (${DATA.bunpou.length})`)}</div>
+    <div class="haf-chip-row" style="margin-top:8px;">${saring.map(([v, l]) => chipM(ST.mKelas === v, `window.__bjtMateri('mKelas','${v}')`, esc(l))).join("")}</div>
+    <input type="search" value="${esc(ST.mCari)}" placeholder="Cari kata / pola / arti, lalu Enter" onchange="window.__bjtMateri('mCari',this.value)" style="width:100%;box-sizing:border-box;margin:10px 0;min-height:40px;padding:6px 12px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
+    <div class="haf-chip-row" style="margin-bottom:10px;">${Array.from({ length: blok }, (_, i) => chipM(ST.mBlok === i, `window.__bjtMateri('mBlok',${i})`, `${i * PER_KELOMPOK + 1}–${Math.min((i + 1) * PER_KELOMPOK, semua.length)}`)).join("")}</div>
+    <div class="bjt-row" style="margin-bottom:10px;"><button type="button" class="btn gold" ${ids.length ? "" : "disabled"} onclick="window.__bjtFlashDaftar('${ST.mJenis === "kosakata" ? "kata" : "bunpou"}','${ids.join(",")}')">▶ Flashcard ${ids.length} ini</button></div>
+    ${ids.length ? barisMateri(kata ? "kata" : "bunpou", ids) : `<div class="bjt-card">Tidak ada yang cocok.</div>`}`;
+}
+
+const kartuDari = (jenis, ids) => jenis === "kata"
+  ? ids.map((id, i) => kartuKata(DATA.fcById[id], i))
+  : ids.map((id) => kartuBunpou(DATA.bunpou[id], Number(id)));
+
+function bukaMateri(jenis, urut, pos) {
+  const x = jenis === "kata" ? DATA.fcById[urut[pos]] : DATA.bunpou[urut[pos]];
+  if (!x) return;
+  ST.modal = { jenis, urut, pos };
   let holder = document.getElementById("bjt-modal-holder");
   if (!holder) { holder = document.createElement("div"); holder.id = "bjt-modal-holder"; document.body.appendChild(holder); }
-  const ada = ST.simpan[`bjtbp:${b.pola}`];
-  const urut = ST.bpUrut.includes(i) ? ST.bpUrut : DATA.bunpou.map((_, n) => n);
-  const pos = urut.indexOf(i);
+  const kata = jenis === "kata";
+  const judul = kata ? x.front_jp : x.pola;
+  const kunci = kata ? x.id : `bjtbp:${x.pola}`;
+  const contoh = kata ? x.example_jp : x.contoh;
+  const artiContoh = kata ? x.example_id : x.arti_contoh;
   holder.innerHTML = `
     <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
       <div class="bjt-modal" tabindex="-1" style="touch-action:pan-y;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="bjt-tag b">${esc(b.bagian || "BUNPOU")} · ${pos + 1}/${urut.length}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="bjt-tag b">${pos + 1}/${urut.length}</span>
           <button type="button" class="btn sm ghost" onclick="window.__bjtCloseModal()">✕</button>
         </div>
-        <div style="font-size:26px;font-weight:800;color:var(--gold);">${esc(b.pola)}</div>
-        <div style="font-size:16px;line-height:1.7;margin:10px 0;">${esc(b.arti)}</div>
-        ${b.contoh ? `<div class="bjt-box"><h4>Contoh</h4><div style="font-size:16px;">${esc(b.contoh)}</div><div style="color:var(--gray);margin-top:4px;">${esc(b.arti_contoh)}</div></div>` : ""}
-        <div class="bjt-row">
-          <button type="button" class="btn sm gold" onclick="window.__bjtSimpanBp(${i})">${ada ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>
-          <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak(window.__bjtContoh(${i}))">🔊 TTS</button>
-          <button type="button" class="btn sm ghost" onclick="window.__bjtBpFlash(${pos})">🃏 Flashcard dari sini</button>
+        <div style="text-align:center;margin:10px 0;">
+          <div style="font-size:30px;font-weight:800;">${esc(judul)}</div>
+          ${kata && x.reading !== x.front_jp ? `<div style="color:var(--cyan);">${esc(x.reading || "")}</div>` : ""}
+          <div style="font-size:18px;font-weight:700;color:#6ee7b7;margin-top:6px;">${esc(kata ? x.back_id : x.arti)}</div>
+          ${x.mirip ? `<div style="font-size:18px;color:var(--gold);margin-top:6px;">${esc(x.mirip)}</div>` : ""}
         </div>
-        <div class="bjt-row" style="justify-content:space-between;margin-top:12px;">
+        ${x.penjelasan ? `<div style="margin-bottom:8px;">${esc(x.penjelasan)}</div>` : ""}
+        ${x.rumus ? `<div style="font-size:13px;color:var(--gray);margin-bottom:8px;">📐 ${esc(x.rumus)}</div>` : ""}
+        ${contoh ? `<div class="bjt-box" style="margin-top:0;"><div>${esc(contoh)}</div><div style="color:var(--gray);font-size:13px;margin-top:4px;">${esc(artiContoh || "")}</div></div>` : ""}
+        <div class="bjt-row" style="margin-top:10px;">
+          <button type="button" class="btn sm gold" onclick="window.__bjtSimpan()">${ST.simpan[kunci] ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtSpeakKartu()">🔊</button>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtFlashDari()">🃏 Flashcard dari sini</button>
+        </div>
+        ${urut.length > 1 ? `<div class="bjt-row" style="justify-content:space-between;margin-top:12px;">
           <button type="button" class="btn ghost" data-geser="-1" ${pos > 0 ? "" : "disabled"}>← Sebelumnya</button>
-          <span style="font-size:12px;color:var(--gray);">geser kartunya</span>
           <button type="button" class="btn" data-geser="1" ${pos < urut.length - 1 ? "" : "disabled"}>Berikutnya →</button>
-        </div>
+        </div>` : ""}
       </div>
     </div>`;
-  const geser = (arah) => { const n = urut[pos + arah]; if (n !== undefined) bukaBunpou(n); };
+  const geser = (arah) => { if (urut[pos + arah] !== undefined) bukaMateri(jenis, urut, pos + arah); };
   holder.querySelectorAll("[data-geser]").forEach(t => { t.onclick = () => geser(Number(t.dataset.geser)); });
   const kartu = holder.querySelector(".bjt-modal");
-  let x = null, y = 0;
-  kartu.onpointerdown = (e) => { if (!e.target.closest("button")) { x = e.clientX; y = e.clientY; } };
+  let x0 = null, y0 = 0;
+  kartu.onpointerdown = (e) => { if (!e.target.closest("button")) { x0 = e.clientX; y0 = e.clientY; } };
   kartu.onpointerup = (e) => {
-    if (x === null) return;
-    const dx = e.clientX - x, dy = e.clientY - y; x = null;
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) geser(dx < 0 ? 1 : -1);
   };
   kartu.onkeydown = (e) => { if (e.key === "ArrowLeft") geser(-1); if (e.key === "ArrowRight") geser(1); if (e.key === "Escape") window.__bjtCloseModal(); };
   kartu.focus({ preventScroll: true });
 }
 
+/* ===== Silabus harian ===== */
+function isiHari(h) {   // h = 1..PER_HARI
+  const potong = (arr) => { const n = Math.ceil(arr.length / PER_HARI); return arr.slice((h - 1) * n, h * n); };
+  return {
+    kata: potong(DATA.flashcards.map(f => f.id)),
+    bunpou: potong(DATA.bunpou.map((_, i) => i)),
+    paket: h % 3 === 0 ? DATA.manifest[h / 3 - 1] : null
+  };
+}
+
 function renderSilabusTab() {
-  const units = DATA.syllabus?.units || [];
-  return `
-    <h3 style="margin:0 0 10px;">🗺️ 5 Unit Silabus BJT Terstruktur</h3>
-    <div class="bjt-grid" style="margin-bottom:20px;">
-      ${units.map(u => `
-        <div class="bjt-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="bjt-tag">Unit ${u.order}</span>
-            <span class="bjt-tag g">${esc(u.target_level)}</span>
-          </div>
-          <div style="font-weight:700;font-size:15px;">${esc(u.title)}</div>
-          <ul style="margin:4px 0 8px 18px;font-size:13px;color:var(--gray);line-height:1.55;">
-            ${(u.focus_points || []).map(fp => `<li>${esc(fp)}</li>`).join("")}
-          </ul>
-          <div class="bjt-row">
-            ${(u.exam_ids || []).map(eid => `<button type="button" class="btn sm" onclick="window.__bjtOpenExam('${eid}', 0)">Latihan ${esc(eid.replace("bjt-", ""))} →</button>`).join("")}
-          </div>
-        </div>
-      `).join("")}
-    </div>
-  `;
-}
-
-function renderBunpouList(bpList) {
-  return `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <h3 style="margin:0;">📘 ${DATA.bunpou.length} Pola Tata Bahasa &amp; Ekspresi Keigo Bisnis (${bpList.length} tampil)</h3>
-      <input type="search" value="${esc(ST.bpSearch)}" placeholder="Cari pola / keigo..." oninput="window.__bjtBpSearch(this.value)" style="min-width:220px;min-height:38px;padding:6px 10px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
-    </div>
-    <div class="bjt-grid">
-      ${bpList.map(b => `
-        <div class="bjt-card click" onclick="window.__bjtBp(${DATA.bunpou.indexOf(b)})">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span class="bjt-tag b">${esc(b.bagian || "BJT")}</span>
-            <button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtSpeak('${esc(b.contoh || b.pola).replace(/'/g, "\\'")}')">🔊</button>
-          </div>
-          <div style="font-size:17px;font-weight:800;color:var(--gold);">${esc(b.pola)}</div>
-          <div style="font-size:13px;line-height:1.55;">${esc(b.arti)}</div>
-          <div style="font-size:13px;background:rgba(13,16,36,.55);padding:8px 10px;border-radius:8px;">
-            <div>${esc(b.contoh)}</div>
-            <div style="color:var(--gray);font-size:12px;margin-top:3px;">${esc(b.arti_contoh)}</div>
-          </div>
-          ${b.sumber_id ? `<button type="button" class="btn sm ghost" onclick="event.stopPropagation();window.__bjtJumpQId('${b.sumber_id}')">Buka Soal Asli (${esc(b.sumber_id)}) →</button>` : ""}
-        </div>
-      `).join("")}
-    </div>
-  `;
-}
-
-function renderRangkumanTab() {
-  const s = ST.sumSearch.trim().toLowerCase();
-  const list = DATA.flashcards.filter(fc => !s || fc.front_jp.toLowerCase().includes(s) || (fc.reading || "").toLowerCase().includes(s) || (fc.back_id || "").toLowerCase().includes(s));
-  return `
-    <div class="bjt-box" style="margin-top:0;margin-bottom:14px;">
-      <h4>📊 Ringkasan Total Bank Soal &amp; Kosakata BJT</h4>
-      <div style="font-size:14px;line-height:1.7;">
-        • <b>10 Paket Ujian = 251 Soal Lengkap</b> (4 paket 読解 = 124 soal; 3 paket 聴解 CD1 = 51 soal; 3 paket 聴読解 CD2 = 76 soal).<br/>
-        • <b>1.052 Kosakata &amp; Ekspresi Bisnis Unik</b>: <b>21</b> sangat sering keluar (≥10 soal), <b>72</b> sering keluar (≥5 soal), <b>301</b> berulang (≥2 soal).<br/>
-        • Klik kartu kosakata mana saja di bawah untuk langsung belajar arti, TTS Jepang, dan soal aslinya!
+  if (ST.hari) {
+    const h = ST.hari, { kata, bunpou, paket } = isiHari(h);
+    return `
+      <div class="bjt-row" style="margin-bottom:10px;">
+        <button type="button" class="btn sm ghost" onclick="window.__bjtHari(0)">← Semua hari</button>
+        <button type="button" class="btn sm ${ST.hariSelesai[h] ? "" : "ghost"}" onclick="window.__bjtSelesai(${h})">${ST.hariSelesai[h] ? "✅ Selesai" : "Tandai selesai"}</button>
       </div>
-    </div>
-    <div class="bjt-row" style="margin-bottom:12px;">
-      <input type="search" value="${esc(ST.sumSearch)}" placeholder="Cari dari 1.052 kosakata BJT (kanji, kana, arti)..." oninput="window.__bjtSumSearch(this.value)" style="flex:1;min-height:40px;padding:6px 12px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
-      <span class="bjt-tag g">${list.length} kosakata</span>
-    </div>
-    <div class="bjt-vgrid">
-      ${list.slice(0, 120).map(fc => `
-        <button type="button" class="bjt-vchip" onclick="window.__bjtModal('${esc(fc.front_jp).replace(/'/g, "\\'")}','${fc.id}')">
-          <div><b>#${fc.rank} ${esc(fc.front_jp)}</b> <span style="font-size:12px;color:var(--cyan);">${esc(fc.reading || "")}</span></div>
-          <div style="font-size:12.5px;color:var(--gray);margin-top:3px;">${esc(fc.back_id)}</div>
-          <div style="font-size:11px;color:var(--pink-light);font-weight:700;margin-top:5px;">Muncul di ${fc.corpus_question_hits} soal · Pelajari →</div>
-        </button>
-      `).join("")}
-    </div>
-    ${list.length > 120 ? `<div style="text-align:center;margin-top:12px;font-size:13px;color:var(--gray);">Menampilkan 120 teratas — ketik kata kunci di kotak cari untuk menyaring semua ${list.length} kosakata, atau buka tab <b>Flashcard</b>.</div>` : ""}
-  `;
+      <h2 style="margin:0 0 10px;">Hari ${h}</h2>
+      <h3>📖 Kosakata (${kata.length})</h3>
+      <div class="bjt-row" style="margin-bottom:8px;"><button type="button" class="btn gold" onclick="window.__bjtFlashDaftar('kata','${kata.join(",")}')">▶ Flashcard kosakata hari ini</button></div>
+      ${barisMateri("kata", kata)}
+      <h3 style="margin-top:18px;">📘 Bunpou (${bunpou.length})</h3>
+      ${bunpou.length ? `<div class="bjt-row" style="margin-bottom:8px;"><button type="button" class="btn gold" onclick="window.__bjtFlashDaftar('bunpou','${bunpou.join(",")}')">▶ Flashcard bunpou hari ini</button></div>${barisMateri("bunpou", bunpou)}` : ""}
+      ${paket ? `<h3 style="margin-top:18px;">📝 Latihan soal</h3><button type="button" class="btn" onclick="window.__bjtOpenExam('${paket.exam_id}')">${esc(paket.title)} →</button>` : ""}`;
+  }
+  const beres = Object.values(ST.hariSelesai).filter(Boolean).length;
+  return `
+    <h3 style="margin:0 0 4px;">🗓️ Silabus ${PER_HARI} hari · selesai ${beres}/${PER_HARI}</h3>
+    <div class="jx-muted" style="margin-bottom:10px;font-size:13px;color:var(--gray);">Tiap hari: kosakata + bunpou. Setiap hari ke-3 ada satu paket soal.</div>
+    <div class="bjt-grid">${Array.from({ length: PER_HARI }, (_, i) => {
+      const h = i + 1, { kata, bunpou, paket } = isiHari(h);
+      return `<div class="bjt-card click" onclick="window.__bjtHari(${h})">
+        <div style="font-weight:800;">${ST.hariSelesai[h] ? "✅ " : ""}Hari ${h}</div>
+        <div style="font-size:13px;color:var(--gray);">${kata.length} kosakata · ${bunpou.length} bunpou${paket ? " · 📝 1 paket soal" : ""}</div>
+      </div>`;
+    }).join("")}</div>`;
 }
 
 function redraw() {
@@ -973,8 +974,7 @@ function redraw() {
   if (ST.tab === "ujian") body = !ST.examId ? renderUjianPicker() : ST.view === "setup" ? renderSetup() : ST.view === "result" ? renderHasil() : renderUjianRunner();
   else if (ST.tab === "flashcard") body = renderFlashcardTab();
   else if (ST.tab === "silabus") body = renderSilabusTab();
-  else if (ST.tab === "bunpou") body = renderBunpouTab();
-  else body = renderRangkumanTab();
+  else body = renderMateriTab();
 
   root.innerHTML = `${sedangUjian() ? "" : renderTopHeader()}${body}`;   // tab disembunyikan selama ujian
 
@@ -996,38 +996,7 @@ function redraw() {
 
 function openModal(word, fcId) {
   const fc = findFc(fcId) || findFc(word);
-  let holder = document.getElementById("bjt-modal-holder");
-  if (!holder) { holder = document.createElement("div"); holder.id = "bjt-modal-holder"; document.body.appendChild(holder); }
-  const w = fc ? fc.front_jp : word;
-  const r = fc ? fc.reading : "";
-  const m = fc ? fc.back_id : "Istilah bisnis BJT";
-  const freq = fc ? fc.corpus_question_hits : 1;
-
-  holder.innerHTML = `
-    <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
-      <div class="bjt-modal">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="bjt-tag b">PEMBELAJARAN CEPAT · Muncul di ${freq} soal</span>
-          <button type="button" class="btn sm ghost" onclick="window.__bjtCloseModal()">✕</button>
-        </div>
-        <div style="text-align:center;background:rgba(13,16,36,.6);border:1px solid var(--border-light);border-radius:12px;padding:16px;margin-bottom:12px;">
-          <div style="font-size:30px;font-weight:800;">${esc(w)}</div>
-          ${r ? `<div style="font-size:15px;color:var(--cyan);margin-top:4px;">${esc(r)}</div>` : ""}
-          <div style="font-size:17px;font-weight:700;color:#6ee7b7;margin-top:8px;">${esc(m)}</div>
-        </div>
-        ${fc?.example_jp ? `<div class="bjt-box" style="margin-top:0;margin-bottom:12px;"><h4>Contoh di Soal BJT</h4><div>${esc(fc.example_jp)}</div>${fc.example_id ? `<div style="color:var(--gray);font-size:13px;margin-top:4px;">${esc(fc.example_id)}</div>` : ""}</div>` : ""}
-        <div class="bjt-row" style="margin-bottom:12px;">
-          <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc(r || w).replace(/'/g, "\\'")}')">🔊 Putar TTS Jepang</button>
-          ${fc ? `<button type="button" class="btn sm gold" onclick="window.__bjtSimpan('${fc.id}')">${ST.simpan[fc.id] ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>` : ""}
-          ${fc ? `<button type="button" class="btn sm" onclick="window.__bjtModalToFc('${fc.id}')">🃏 Buka di Flashcard →</button>` : ""}
-        </div>
-        ${fc?.question_ids?.length ? `
-          <div style="font-size:12px;color:var(--gray);font-weight:700;margin-bottom:6px;">🔗 SOAL BJT YANG MEMAKAI ISTILAH INI:</div>
-          <div class="bjt-row">${fc.question_ids.slice(0, 8).map(qid => `<button type="button" class="bjt-vpill" onclick="window.__bjtJumpQId('${qid}')">${esc(qid)} →</button>`).join("")}</div>
-        ` : ""}
-      </div>
-    </div>
-  `;
+  if (fc) bukaMateri("kata", [fc.id], 0);
 }
 
 // Global handlers for inline onclick
@@ -1133,18 +1102,19 @@ window.__bjtToggleAllScript = (open) => {
   redraw();
 };
 window.__bjtModal = (w, fcId) => openModal(w, fcId);
-window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-holder"); if (h) h.innerHTML = ""; };
-window.__bjtModalToFc = (fcId) => {
-  window.__bjtCloseModal();
-  const fc = DATA.fcById[fcId];
-  if (!fc) return;
-  const rel = DATA.flashcards.filter(x => x.id !== fcId && x.categories.some(c => fc.categories.includes(c))).slice(0, 29).map(x => x.id);
-  ST.fcDeckIds = [fcId, ...rel];
-  ST.fcDeckTitle = `Pembelajaran: ${fc.front_jp} (+ Sekategori)`;
-  ST.fcSource = ST.examId ? { examId: ST.examId, qIndex: ST.qIndex } : null;
-  ST.fcIndex = 0; ST.fcFlipped = false; ST.tab = "flashcard";
-  redraw();
+window.__bjtBuka = (jenis, pos, el) => bukaMateri(jenis, el.dataset.ids.split(",").map(v => jenis === "kata" ? v : Number(v)), pos);
+window.__bjtMateri = (f, v) => { ST[f] = v; if (f !== "mBlok") ST.mBlok = 0; if (f === "mJenis") ST.mKelas = "all"; redraw(); };
+window.__bjtFlashDaftar = (jenis, ids) => hafalkan(kartuDari(jenis, ids.split(",").map(v => jenis === "kata" ? v : Number(v))), "flashcard");
+window.__bjtFlashDari = () => { const m = ST.modal; window.__bjtCloseModal(); hafalkan(kartuDari(m.jenis, m.urut.slice(m.pos)), "flashcard"); };
+window.__bjtSimpan = () => {
+  const { jenis, urut, pos } = ST.modal, k = jenis === "kata" ? urut[pos] : `bjtbp:${DATA.bunpou[urut[pos]].pola}`;
+  if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true;
+  saveLocal(); redraw(); bukaMateri(jenis, urut, pos);
 };
+window.__bjtSpeakKartu = () => { const { jenis, urut, pos } = ST.modal; const x = jenis === "kata" ? DATA.fcById[urut[pos]] : DATA.bunpou[urut[pos]]; speakJp(jenis === "kata" ? x.reading || x.front_jp : x.contoh || x.pola); };
+window.__bjtHari = (h) => { ST.hari = h || null; redraw(); window.scrollTo(0, 0); };
+window.__bjtSelesai = (h) => { ST.hariSelesai[h] = !ST.hariSelesai[h]; saveLocal(); redraw(); };
+window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-holder"); if (h) h.innerHTML = ""; };
 window.__bjtEnterQuestionDeck = () => {
   const q = getQuestionsForExam(ST.examId)[ST.qIndex];
   if (!q) return;
@@ -1169,23 +1139,14 @@ window.__bjtBackToQ = () => {
   redraw();
 };
 window.__bjtResetDeck = () => { ST.fcDeckIds = null; ST.fcSource = null; redraw(); };
-window.__bjtSilSearch = (v) => { ST.silSearch = v; redraw(); };
-window.__bjtBpSearch = (v) => { ST.bpSearch = v; redraw(); };
 window.__bjtHafal = (mode) => hafalkan(pilihanKartu().pool, mode);
 window.__bjtPilih = (f, v) => { ST[f] = v; if (f === "materi" || f === "kelas") ST.nomor = -1; redraw(); };
-window.__bjtBp = (i) => bukaBunpou(i);
-window.__bjtBpFlash = (dari) => { window.__bjtCloseModal(); hafalkan(ST.bpUrut.slice(dari).map(n => kartuBunpou(DATA.bunpou[n], n)), "flashcard"); };
-window.__bjtBagian = (i) => { ST.bagian = ["all", ...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))][i]; redraw(); };
-window.__bjtContoh = (i) => DATA.bunpou[i]?.contoh || DATA.bunpou[i]?.pola || "";
-window.__bjtSimpanBp = (i) => { const k = `bjtbp:${DATA.bunpou[i].pola}`; if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true; saveLocal(); redraw(); bukaBunpou(i); };
-window.__bjtSimpan = (fcId) => { if (ST.simpan[fcId]) delete ST.simpan[fcId]; else ST.simpan[fcId] = true; saveLocal(); redraw(); openModal("", fcId); };
 window.__bjtTandai = (qid) => { ST.bookmarks[qid] = !ST.bookmarks[qid]; saveLocal(); redraw(); };
 window.__bjtSaring = (v) => {
   ST.saring = v; redraw();
   const nomor = document.querySelector(".bjt-qgrid .bjt-qnum");
   if (nomor && !document.querySelector(".bjt-qgrid .bjt-qnum.cur")) nomor.click();
 };
-window.__bjtSumSearch = (v) => { ST.sumSearch = v; redraw(); };
 
 async function renderBjtPage(initialTab = "ujian") {
   stopTts();
@@ -1213,6 +1174,6 @@ export const BJT_ROUTES = {
   "bjt-ujian": () => renderBjtPage("ujian"),
   "bjt-flashcard": () => renderBjtPage("flashcard"),
   "bjt-silabus": () => renderBjtPage("silabus"),
-  "bjt-bunpou": () => renderBjtPage("bunpou"),
-  "bjt-rangkuman": () => renderBjtPage("rangkuman")
+  "bjt-bunpou": () => { ST.mJenis = "bunpou"; return renderBjtPage("materi"); },
+  "bjt-rangkuman": () => renderBjtPage("materi")
 };
