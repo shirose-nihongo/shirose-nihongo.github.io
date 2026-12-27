@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;}</style></defs><rect width="920" height="460" fill="#f1f5f9"/><rect x="24" y="18" width="872" height="62" rx="12" fill="#1e3a8a"/><text x="44" y="46" font-size="20" font-weight="800" fill="#ffffff">状況イラスト（1番）</text><text x="44" y="69" font-size="13" fill="#cbd5e1">上司と部下がオフィスで話しています</text><rect x="24" y="94" width="872" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="44" y="114" width="832" height="304" rx="10" fill="#eff6ff"/>
+        <rect x="64" y="136" width="210" height="120" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+        <line x1="169" y1="136" x2="169" y2="256" stroke="#93c5fd" stroke-width="2"/>
+        <!-- Desk & Office Phone -->
+        <rect x="130" y="348" width="660" height="70" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <rect x="420" y="324" width="76" height="26" rx="6" fill="#334155"/>
+        <rect x="426" y="318" width="64" height="10" rx="5" fill="#0f172a"/>
+        <text x="458" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">オフィス固定電話</text>
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M258,354 Q260,282 300,276 Q340,282 342,354 Z" fill="#1e3a8a"/>
+      <polygon points="288,278 300,306 312,278" fill="#ffffff"/>
+      <polygon points="296,284 304,284 302,306 298,306" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="292" y="256" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="300" cy="238" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M276,234 Q278,210 300,211 Q322,210 324,234 Q312,224 300,226 Q288,224 276,234 Z" fill="#334155"/>
+      <circle cx="292" cy="238" r="2.6" fill="#0f172a"/>
+      <circle cx="308" cy="238" r="2.6" fill="#0f172a"/>
+      <line x1="294" y1="250" x2="306" y2="250" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M568,354 Q570,282 610,276 Q650,282 652,354 Z" fill="#475569"/>
+      <polygon points="598,278 610,306 622,278" fill="#ffffff"/>
+      <polygon points="606,284 614,284 612,306 608,306" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="592" y="264" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="600" cy="246" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M576,242 Q578,218 600,219 Q622,218 624,242 Q612,232 600,234 Q588,232 576,242 Z" fill="#0f172a"/>
+      <circle cx="592" cy="246" r="2.6" fill="#0f172a"/>
+      <circle cx="608" cy="246" r="2.6" fill="#0f172a"/>
+      <path d="M593,260 Q600,255 607,260" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        <rect x="240" y="148" width="120" height="34" rx="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="300" y="170" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">上司</text>
+        <rect x="550" y="148" width="120" height="34" rx="17" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+        <text x="610" y="170" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">部下</text>
+        </svg>

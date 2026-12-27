@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;}</style></defs><rect width="920" height="460" fill="#f1f5f9"/><rect x="24" y="18" width="872" height="62" rx="12" fill="#0f766e"/><text x="44" y="46" font-size="20" font-weight="800" fill="#ffffff">状況イラスト（2番）</text><text x="44" y="69" font-size="13" fill="#cbd5e1">上司と部下が会場で話しています</text><rect x="24" y="94" width="872" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="44" y="114" width="832" height="304" rx="10" fill="#f0fdf4"/>
+        <!-- Event banner & neat chairs/tables -->
+        <rect x="260" y="128" width="400" height="44" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+        <text x="460" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#166534">会場セッティング・受付デスク</text>
+        <rect x="110" y="330" width="200" height="58" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <rect x="610" y="330" width="200" height="58" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="210" y="365" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">配布資料・名札</text>
+        <text x="710" y="365" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">来賓席・看板</text>
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M338,364 Q340,292 380,286 Q420,292 422,364 Z" fill="#1e3a8a"/>
+      <polygon points="368,288 380,316 392,288" fill="#ffffff"/>
+      <polygon points="376,294 384,294 382,316 378,316" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="372" y="266" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="380" cy="248" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M356,244 Q358,220 380,221 Q402,220 404,244 Q392,234 380,236 Q368,234 356,244 Z" fill="#334155"/>
+      <circle cx="372" cy="248" r="2.6" fill="#0f172a"/>
+      <circle cx="388" cy="248" r="2.6" fill="#0f172a"/>
+      <path d="M373,259 Q380,264 387,259" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        
+    <g>
+      <path d="M516,242 Q512,266 522,274 L558,274 Q568,266 564,242 Z" fill="#1e293b"/>
+      <!-- Torso / Suit -->
+      <path d="M498,364 Q500,292 540,286 Q580,292 582,364 Z" fill="#0f766e"/>
+      <polygon points="528,288 540,316 552,288" fill="#ffffff"/>
+      
+      <!-- Neck & Head -->
+      <rect x="532" y="266" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="540" cy="248" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M516,244 Q518,220 540,221 Q562,220 564,244 Q552,234 540,236 Q528,234 516,244 Z" fill="#1e293b"/>
+      <circle cx="532" cy="248" r="2.6" fill="#0f172a"/>
+      <circle cx="548" cy="248" r="2.6" fill="#0f172a"/>
+      <path d="M533,259 Q540,264 547,259" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        <rect x="415" y="196" width="90" height="32" rx="16" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="460" y="217" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">段取り OK!</text>
+        </svg>

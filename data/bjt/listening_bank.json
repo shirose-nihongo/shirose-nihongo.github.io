@@ -15427,7 +15427,8 @@
         "fc_id": "bjt-fc-0792",
         "freq": 1
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-01.svg"
   },
   {
     "id": "chokai-cd2-02",
@@ -15564,7 +15565,8 @@
         "fc_id": "bjt-fc-0320",
         "freq": 1
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-02.svg"
   },
   {
     "id": "chokai-cd2-03",
@@ -15723,7 +15725,8 @@
         "fc_id": "bjt-fc-0184",
         "freq": 2
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-03.svg"
   },
   {
     "id": "chokai-cd2-04",
@@ -15882,7 +15885,8 @@
         "fc_id": "bjt-fc-0992",
         "freq": 1
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-04.svg"
   },
   {
     "id": "chokai-cd2-05",
@@ -16064,7 +16068,8 @@
         "fc_id": "bjt-fc-0246",
         "freq": 2
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-05.svg"
   },
   {
     "id": "chokai-cd2-06",
@@ -16250,7 +16255,8 @@
         "fc_id": "bjt-fc-0541",
         "freq": 1
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-06.svg"
   },
   {
     "id": "chokai-cd2-07",
@@ -16409,7 +16415,8 @@
         "fc_id": "bjt-fc-0486",
         "freq": 1
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-07.svg"
   },
   {
     "id": "chokai-cd2-08",
@@ -16775,7 +16782,8 @@
         "fc_id": "bjt-fc-0025",
         "freq": 8
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-09.svg"
   },
   {
     "id": "chokai-cd2-10",
@@ -16906,7 +16914,8 @@
         "fc_id": "bjt-fc-0601",
         "freq": 1
       }
-    ]
+    ],
+    "visual_image": "img/bjt/chokai-cd2-10.svg"
   },
   {
     "id": "chokai-cd2-11",

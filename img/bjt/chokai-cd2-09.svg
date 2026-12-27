@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;}</style></defs><rect width="920" height="460" fill="#f1f5f9"/><rect x="24" y="18" width="872" height="62" rx="12" fill="#b45309"/><text x="44" y="46" font-size="20" font-weight="800" fill="#ffffff">状況イラスト（9番）</text><text x="44" y="69" font-size="13" fill="#cbd5e1">男の人が取引先と電話で話しています</text><rect x="24" y="94" width="872" height="344" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="44" y="114" width="832" height="304" rx="10" fill="#fefce8"/>
+        <rect x="130" y="346" width="660" height="62" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <!-- Calendar & Phone -->
+        <rect x="180" y="276" width="108" height="70" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+        <rect x="180" y="276" width="108" height="22" rx="4" fill="#dc2626"/>
+        <text x="234" y="292" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">カレンダー</text>
+        <text x="234" y="330" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">締切</text>
+        
+    <g>
+      
+      <!-- Torso / Suit -->
+      <path d="M418,350 Q420,278 460,272 Q500,278 502,350 Z" fill="#1e3a8a"/>
+      <polygon points="448,274 460,302 472,274" fill="#ffffff"/>
+      <polygon points="456,280 464,280 462,302 458,302" fill="#dc2626"/>
+      <!-- Neck & Head -->
+      <rect x="462" y="260" width="16" height="16" rx="6" fill="#fde68a"/>
+      <circle cx="470" cy="242" r="24" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+      <path d="M446,238 Q448,214 470,215 Q492,214 494,238 Q482,228 470,230 Q458,228 446,238 Z" fill="#1e293b"/>
+      <circle cx="462" cy="242" r="2.6" fill="#0f172a"/>
+      <circle cx="478" cy="242" r="2.6" fill="#0f172a"/>
+      <path d="M463,256 Q470,251 477,256" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    
+        <circle cx="566" cy="212" r="24" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+        <text x="566" y="220" text-anchor="middle" font-size="22">📞</text>
+        </svg>
