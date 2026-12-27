@@ -555,7 +555,7 @@ function renderUjianRunner() {
   if (ST.qIndex >= list.length) ST.qIndex = 0;
 
   const q = list[ST.qIndex];
-  const isListening = meta.skill !== "reading";
+  const isListening = Boolean(q.audio_rel_path);
   const selected = ST.answers[q.id];
   const revealed = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[q.id]);
   const tertutup = ST.mode === "exam" && !ST.examSubmitted;
@@ -620,7 +620,13 @@ function renderUjianRunner() {
         </div>
         <div class="bjt-sub-box">${subLinesHtml}</div>
       </div>
-      ${q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${teksSoal(q.context_visual_note_id)}</div>` : ""}
+      ${q.visual_image ? `<div style="background:rgba(13,16,36,.65);border:1px solid var(--border-light);border-radius:14px;padding:12px;margin:12px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--gold);">
+          <span>🖼️ ${q.category === "part1_sec1" ? "Ilustrasi Situasi (情景描写)" : "Lembar 資料・図表 (聴読解)"}</span>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}')">🔍 Perbesar</button>
+        </div>
+        <img src="./${esc(q.visual_image)}" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}')" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in;" />
+      </div>` : (q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${teksSoal(q.context_visual_note_id)}</div>` : "")}
     `;
   } else {
     mediaHtml = `
@@ -1165,6 +1171,11 @@ window.__bjtSpeakKartu = () => { const { jenis, urut, pos } = ST.modal; const x 
 window.__bjtHari = (h) => { ST.hari = h || null; redraw(); window.scrollTo(0, 0); };
 window.__bjtSelesai = (h) => { const k = `${ST.level}-${h}`; ST.hariSelesai[k] = !ST.hariSelesai[k]; saveLocal(); redraw(); };
 window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-holder"); if (h) h.innerHTML = ""; };
+window.__bjtZoomImg = (src) => {
+  let h = document.getElementById("bjt-modal-holder");
+  if (!h) { h = document.createElement("div"); h.id = "bjt-modal-holder"; document.body.appendChild(h); }
+  h.innerHTML = `<div class="bjt-modal-bg" onclick="window.__bjtCloseModal()"><div style="max-width:95vw;max-height:92vh;display:flex;flex-direction:column;align-items:flex-end;gap:8px;"><button type="button" class="btn sm">✕ Tutup</button><img src="${src}" style="max-width:94vw;max-height:84vh;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);" /></div></div>`;
+};
 window.__bjtEnterQuestionDeck = () => {
   const q = getQuestionsForExam(ST.examId)[ST.qIndex];
   if (!q) return;
