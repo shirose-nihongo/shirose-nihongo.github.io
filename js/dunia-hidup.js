@@ -1,7 +1,7 @@
 /* DUNIA — mode Immerse: karakter di sekitar pemain menyapa dan mengajak ngobrol sendiri (salju, musim, jam, tempat, cerita mereka), dan benda yang diketuk memunculkan orang yang berbicara, bukan definisi.
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261234a";
-import { furi } from "./dunia-label.js?v=20261234a";
+import { furi } from "./dunia-label.js?v=20261237a";
 import { KATA, kana } from "./dunia-kata.js?v=20261235c";
 import { NPC } from "./dunia-npc.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261233d";

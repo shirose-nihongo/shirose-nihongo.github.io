@@ -4,12 +4,12 @@
  *   ciri (huruf, boleh digabung): "h" bisa dihangatkan, "s" diberi sumpit, "p" diberi sendok, "b" bukan makanan
  *   id bahan (opsional): kunci BAHAN di dunia-kulkas.js; sesudah dibayar barangnya masuk kulkas
  * Harga = harga termasuk pajak: makanan 8% (dibawa pulang), lainnya 10%. Makan di dalam konbini: makanan siap santap kena 10%. */
-import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261234a";
+import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261237a";
 import { BAHAN, tambah } from "./dunia-kulkas.js?v=20261234a";
 import { SKRIP } from "./dunia-cakap.js?v=20261234a";
-import { furi } from "./dunia-label.js?v=20261234a";
+import { furi } from "./dunia-label.js?v=20261237a";
 import { kana } from "./dunia-kata.js?v=20261235c";
-import { immerse } from "./dunia-hidup.js?v=20261235c";
+import { immerse } from "./dunia-hidup.js?v=20261237a";
 import * as Suara from "./dunia-suara.js?v=20261233d";
 import { lawanNpc } from "./dunia-npc.js?v=20261233d";
 
@@ -177,7 +177,7 @@ export function pasangBelanja(DN, { root, W, esc, SCENES, suara, kar }) {
     santap(gb) {   // Kedai Ramen: cutscene 3D (dunia-adegan.js); tempat lain, atau 3D tidak bisa jalan: kotak lama
       if (W().scene === "ramen" && !DN.adeganJalan) {
         DN.adeganJalan = 1; DN.tutupDlg(); const lama = () => DN.santapLama(gb);
-        import("./dunia-adegan.js?v=20261236a").then(m => m.main("ramen", { kar: kar?.(), npc: lawanNpc("gen")?.kar, isi: dimakan, suara: suara() }))
+        import("./dunia-adegan.js?v=20261237a").then(m => m.main("ramen", { kar: kar?.(), npc: lawanNpc("gen")?.kar, isi: dimakan, suara: suara() }))
           .then(ok => { if (!ok) lama(); }, lama).finally(() => { DN.adeganJalan = 0; });
         return;
       }
