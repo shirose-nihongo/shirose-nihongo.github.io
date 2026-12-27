@@ -49,7 +49,8 @@ const ST = {
   simpan: {},      // kata dari ujian yang dimasukkan ke hafalan: fcId → true
   saring: "all",   // saringan review setelah ujian
   bpSearch: "",
-  bagian: "all"
+  bagian: "all",
+  bpUrut: []       // indeks bunpou yang sedang tampil, untuk geser-geser di modal
 };
 
 let _audioStopTimer = null;
@@ -383,7 +384,8 @@ function renderUjianRunner() {
   const isListening = meta.skill !== "reading";
   const selected = ST.answers[q.id];
   const revealed = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[q.id]);
-  const subMode = revealed && ST.subtitleMode === "hidden" ? "bilingual" : ST.subtitleMode;
+  const tertutup = ST.mode === "exam" && !ST.examSubmitted;
+  const subMode = tertutup ? "hidden" : revealed && ST.subtitleMode === "hidden" ? "bilingual" : ST.subtitleMode;
 
   const doneCount = list.filter(x => ST.answers[x.id] !== undefined).length;
   const okCount = list.filter(x => ST.answers[x.id] === x.answer).length;
@@ -413,7 +415,7 @@ function renderUjianRunner() {
     const segs = q.subtitles || [];
     const audioSrc = r2AudioUrl(q.audio_rel_path);
     const subLinesHtml = subMode === "hidden"
-      ? `<div style="text-align:center;padding:12px;font-size:13px;color:var(--gray);">Subtitle disembunyikan (Mode Tes). Klik <b>日本語</b> / <b>JP+ID</b> atau selesaikan soal untuk otomatis membuka <b>Bedah Script Whisper Interaktif</b>.</div>`
+      ? `<div style="text-align:center;padding:12px;font-size:13px;color:var(--gray);">${tertutup ? "Mode Ujian: script dibuka setelah ujian dikumpulkan." : "Subtitle disembunyikan. Klik <b>日本語</b> / <b>JP+ID</b> atau cek jawaban untuk membuka script."}</div>`
       : segs.map((s, i) => `
           <div class="bjt-sub-line" onclick="window.__bjtSubClick(${i}, ${s.start || 0}, ${s.end || 0})">
             <span style="font-size:11px;font-family:monospace;color:var(--gray);">${fmtSec(s.start)}</span>
@@ -429,17 +431,17 @@ function renderUjianRunner() {
       <div class="bjt-audio-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <span class="bjt-tag g">🎧 ${esc(q.track_id)} (R2 CDN)</span>
-          <div class="bjt-row">
+          ${tertutup ? "" : `<div class="bjt-row">
             <button type="button" class="btn sm ${subMode === "hidden" ? "" : "ghost"}" onclick="window.__bjtSubMode('hidden')">Sembunyikan</button>
             <button type="button" class="btn sm ${subMode === "jp" ? "" : "ghost"}" onclick="window.__bjtSubMode('jp')">日本語</button>
             <button type="button" class="btn sm ${subMode === "bilingual" ? "" : "ghost"}" onclick="window.__bjtSubMode('bilingual')">JP + ID</button>
-          </div>
+          </div>`}
         </div>
         <audio id="bjt-audio" controls preload="metadata" src="${audioSrc}"></audio>
         <div class="bjt-row">
           <button type="button" class="btn sm ghost" onclick="window.__bjtRewind()">⏪ -5s</button>
           ${[0.8, 1.0, 1.2].map(r => `<button type="button" class="btn sm ghost" onclick="window.__bjtAudioRate(${r})">${r}x</button>`).join("")}
-          <button type="button" class="btn sm" id="bjt-tts-btn" onclick="window.__bjtPlayTtsAll()">▶ Putar TTS Jepang (Sinkron Subtitle)</button>
+          ${tertutup ? "" : `<button type="button" class="btn sm" id="bjt-tts-btn" onclick="window.__bjtPlayTtsAll()">▶ Putar TTS Jepang (Sinkron Subtitle)</button>`}
         </div>
         <div class="bjt-sub-box">${subLinesHtml}</div>
       </div>
@@ -713,10 +715,11 @@ function renderBunpouTab() {
   const s = ST.bpSearch.trim().toLowerCase();
   const list = DATA.bunpou.filter(b => (ST.bagian === "all" || b.bagian === ST.bagian) && (!s || JSON.stringify(b).toLowerCase().includes(s)));
   const bagian = [...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))];
+  ST.bpUrut = list.map(b => DATA.bunpou.indexOf(b));
   return `
     <div class="haf-chip-row" style="margin-bottom:10px;">${["all", ...bagian].map((v, i) => `<button type="button" class="haf-chip ${ST.bagian === v ? "on" : ""}" onclick="window.__bjtBagian(${i})">${v === "all" ? "Semua" : esc(v)}</button>`).join("")}</div>
     <div class="bjt-row" style="margin-bottom:12px;">
-      <button type="button" class="btn gold" onclick="window.__bjtPilih('materi','bunpou');window.__bjtTab('flashcard')">▶ Hafalkan ${DATA.bunpou.length} bunpou</button>
+      <button type="button" class="btn gold" ${list.length ? "" : "disabled"} onclick="window.__bjtBpFlash(0)">▶ Flashcard ${list.length} bunpou</button>
     </div>
     ${renderBunpouList(list)}`;
 }
@@ -727,11 +730,13 @@ function bukaBunpou(i) {
   let holder = document.getElementById("bjt-modal-holder");
   if (!holder) { holder = document.createElement("div"); holder.id = "bjt-modal-holder"; document.body.appendChild(holder); }
   const ada = ST.simpan[`bjtbp:${b.pola}`];
+  const urut = ST.bpUrut.includes(i) ? ST.bpUrut : DATA.bunpou.map((_, n) => n);
+  const pos = urut.indexOf(i);
   holder.innerHTML = `
     <div class="bjt-modal-bg" onclick="if(event.target===this)window.__bjtCloseModal()">
-      <div class="bjt-modal">
+      <div class="bjt-modal" tabindex="-1" style="touch-action:pan-y;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="bjt-tag b">${esc(b.bagian || "BUNPOU")}</span>
+          <span class="bjt-tag b">${esc(b.bagian || "BUNPOU")} · ${pos + 1}/${urut.length}</span>
           <button type="button" class="btn sm ghost" onclick="window.__bjtCloseModal()">✕</button>
         </div>
         <div style="font-size:26px;font-weight:800;color:var(--gold);">${esc(b.pola)}</div>
@@ -740,9 +745,27 @@ function bukaBunpou(i) {
         <div class="bjt-row">
           <button type="button" class="btn sm gold" onclick="window.__bjtSimpanBp(${i})">${ada ? "✓ Ada di hafalan (hapus)" : "➕ Masukin ke hafalan"}</button>
           <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak(window.__bjtContoh(${i}))">🔊 TTS</button>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtBpFlash(${pos})">🃏 Flashcard dari sini</button>
+        </div>
+        <div class="bjt-row" style="justify-content:space-between;margin-top:12px;">
+          <button type="button" class="btn ghost" data-geser="-1" ${pos > 0 ? "" : "disabled"}>← Sebelumnya</button>
+          <span style="font-size:12px;color:var(--gray);">geser kartunya</span>
+          <button type="button" class="btn" data-geser="1" ${pos < urut.length - 1 ? "" : "disabled"}>Berikutnya →</button>
         </div>
       </div>
     </div>`;
+  const geser = (arah) => { const n = urut[pos + arah]; if (n !== undefined) bukaBunpou(n); };
+  holder.querySelectorAll("[data-geser]").forEach(t => { t.onclick = () => geser(Number(t.dataset.geser)); });
+  const kartu = holder.querySelector(".bjt-modal");
+  let x = null, y = 0;
+  kartu.onpointerdown = (e) => { if (!e.target.closest("button")) { x = e.clientX; y = e.clientY; } };
+  kartu.onpointerup = (e) => {
+    if (x === null) return;
+    const dx = e.clientX - x, dy = e.clientY - y; x = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) geser(dx < 0 ? 1 : -1);
+  };
+  kartu.onkeydown = (e) => { if (e.key === "ArrowLeft") geser(-1); if (e.key === "ArrowRight") geser(1); if (e.key === "Escape") window.__bjtCloseModal(); };
+  kartu.focus({ preventScroll: true });
 }
 
 function renderSilabusTab() {
@@ -1014,6 +1037,7 @@ window.__bjtBpSearch = (v) => { ST.bpSearch = v; redraw(); };
 window.__bjtHafal = (mode) => hafalkan(pilihanKartu().pool, mode);
 window.__bjtPilih = (f, v) => { ST[f] = v; if (f === "materi" || f === "kelas") ST.nomor = -1; redraw(); };
 window.__bjtBp = (i) => bukaBunpou(i);
+window.__bjtBpFlash = (dari) => { window.__bjtCloseModal(); hafalkan(ST.bpUrut.slice(dari).map(n => kartuBunpou(DATA.bunpou[n], n)), "flashcard"); };
 window.__bjtBagian = (i) => { ST.bagian = ["all", ...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))][i]; redraw(); };
 window.__bjtContoh = (i) => DATA.bunpou[i]?.contoh || DATA.bunpou[i]?.pola || "";
 window.__bjtSimpanBp = (i) => { const k = `bjtbp:${DATA.bunpou[i].pola}`; if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true; saveLocal(); redraw(); bukaBunpou(i); };
