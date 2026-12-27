@@ -48,7 +48,8 @@ const ST = {
   ttsCancel: false,
   simpan: {},      // kata dari ujian yang dimasukkan ke hafalan: fcId → true
   saring: "all",   // saringan review setelah ujian
-  bpSearch: ""
+  bpSearch: "",
+  bagian: "all"
 };
 
 let _audioStopTimer = null;
@@ -710,8 +711,10 @@ function renderFlashcardTab() {
 
 function renderBunpouTab() {
   const s = ST.bpSearch.trim().toLowerCase();
-  const list = DATA.bunpou.filter(b => !s || JSON.stringify(b).toLowerCase().includes(s));
+  const list = DATA.bunpou.filter(b => (ST.bagian === "all" || b.bagian === ST.bagian) && (!s || JSON.stringify(b).toLowerCase().includes(s)));
+  const bagian = [...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))];
   return `
+    <div class="haf-chip-row" style="margin-bottom:10px;">${["all", ...bagian].map((v, i) => `<button type="button" class="haf-chip ${ST.bagian === v ? "on" : ""}" onclick="window.__bjtBagian(${i})">${v === "all" ? "Semua" : esc(v)}</button>`).join("")}</div>
     <div class="bjt-row" style="margin-bottom:12px;">
       <button type="button" class="btn gold" onclick="window.__bjtPilih('materi','bunpou');window.__bjtTab('flashcard')">▶ Hafalkan ${DATA.bunpou.length} bunpou</button>
     </div>
@@ -1011,6 +1014,7 @@ window.__bjtBpSearch = (v) => { ST.bpSearch = v; redraw(); };
 window.__bjtHafal = (mode) => hafalkan(pilihanKartu().pool, mode);
 window.__bjtPilih = (f, v) => { ST[f] = v; if (f === "materi" || f === "kelas") ST.nomor = -1; redraw(); };
 window.__bjtBp = (i) => bukaBunpou(i);
+window.__bjtBagian = (i) => { ST.bagian = ["all", ...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))][i]; redraw(); };
 window.__bjtContoh = (i) => DATA.bunpou[i]?.contoh || DATA.bunpou[i]?.pola || "";
 window.__bjtSimpanBp = (i) => { const k = `bjtbp:${DATA.bunpou[i].pola}`; if (ST.simpan[k]) delete ST.simpan[k]; else ST.simpan[k] = true; saveLocal(); redraw(); bukaBunpou(i); };
 window.__bjtSimpan = (fcId) => { if (ST.simpan[fcId]) delete ST.simpan[fcId]; else ST.simpan[fcId] = true; saveLocal(); redraw(); openModal("", fcId); };
