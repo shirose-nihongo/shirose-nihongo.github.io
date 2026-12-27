@@ -16,6 +16,8 @@ import dalam
 import kelas
 import nezu
 import ochanomizu
+import otemachi
+import yushima
 import pelabuhan as teluk
 import pulau
 import ruang
@@ -195,8 +197,8 @@ def pasar():
         b.bambu(x, 97 if x > 75 else 71.5, 4, .42)
 
 
-PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "ochanomizu": ochanomizu.ochanomizu, "nezu": nezu.nezu, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
-CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku", "ochanomizu", "nezu") else {}
+PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "ochanomizu": ochanomizu.ochanomizu, "nezu": nezu.nezu, "yushima": yushima.yushima, "otemachi": otemachi.otemachi, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
+CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku", "ochanomizu", "nezu", "yushima", "otemachi") else {}
 
 
 if __name__ == "__main__":
