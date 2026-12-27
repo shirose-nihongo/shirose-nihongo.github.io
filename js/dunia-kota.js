@@ -132,6 +132,6 @@ export function pasangKota(DN, { root, W, esc }) {
       kotak(`<b>Jalan ke Nezu</b><p>Mau mengurus apa hari ini? Tiap tempat berisi percakapan langkah demi langkah.</p>
         <div class="dn-jwb">${Object.entries(URUSAN).map(([id, u]) => `<button class="btn" onclick="DN.urusan('${id}')">${u.ikon} ${esc(u.nama)} <span lang="ja">${furi(u.jp)}</span>${s.includes(id) ? " ✓" : ""}<small>${esc(u.ringkas)}</small></button>`).join("")}</div>${tutup}`);
     },
-    urusan(id) { if (URUSAN[id]) langkah(id, 0); },
+    urusan(id) { if (typeof id === "object") id = id?.urusan; if (URUSAN[id]) langkah(id, 0); },   // dari menu (id) atau dari gedung di peta Nezu (titik { urusan })
   });
 }
