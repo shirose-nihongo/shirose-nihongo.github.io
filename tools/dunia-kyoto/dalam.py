@@ -1148,4 +1148,119 @@ def bank():
     tempat_sampah(14, -21.2), keset("いらっしゃいませ", "hijautoko", 9), lampu((-16, 0, 16), 7600, (1, .97, .92))
 
 
-SEMUA = {f.__name__: f for f in (bandara, stasiun, ramen, gamecenter, elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban, sento, sushi, bank)}
+# ---------------------------------------------------------------- supermarket
+def kulkas_terbuka(x, y, w, teks, m, isi):
+    """lemari pendingin terbuka berlapis; isi = warna lauk di atas baki per papan"""
+    g = R(x, y, w, 3.6, "solid")
+    g.kotak("logam", 0, 3.3, 0, w, .6, 7.2), g.kotak("nasi", 0, .6, 0, w, 1.2, 1.6), g.kotak(m, 0, -.03, .5, w, .1, .6), g.kotak("logam", 0, 2.6, 7, w, 2, .5)
+    for a in (-w / 2, w / 2):
+        g.kotak("logam", a, 1.8, 0, .3, 3.6, 7.5)
+    papan_nama(g, teks, 0, .4, 7.4, min(w - 1, 1.2 * len(teks) + 3), m), g.kotak("dingin", 0, .3, 6.8, w - .4, .2, .15)
+    for i, z in enumerate((1.6, 3.2, 4.8)):
+        g.kotak("logam", 0, 1.2 + i * .3, z - .1, w, 2 - i * .3, .1)
+        for k in range(int(w / 1.6)):
+            a = -w / 2 + .8 + k * 1.6
+            c = isi[(k // 2 + i) % len(isi)]
+            g.kotak("nasi", a, .9 + i * .3, z, 1.3, 1, .15), g.kotak(c, a, .9 + i * .3, z + .15, 1.1, .8, .18), g.kotak("kacabening", a, .9 + i * .3, z + .33, 1.3, 1, .05)
+            if (k + i) % 4 == 0:
+                g.kotak("kuningcat", a, .38 + i * .3, z + .05, .7, .05, .26)
+    g.selesai()
+
+
+def meja_sayur(x, y, w, isi, teks, m):
+    """meja miring berisi peti sayur & buah"""
+    g = R(x, y, w, 4.4)
+    g.kotak("kayutua", 0, 2.2, 0, w, 4.4, 2), g.kotak(m, 0, -.04, .4, w, .1, 1.2), g.tulis(teks, 0, -.12, 1, .85, "nasi", tebal=.01)
+    n = len(isi)
+    for i, (c, b) in enumerate(isi):
+        a = (i - (n - 1) / 2) * w / n
+        for q, z in ((1.1, 2), (3.1, 2.6)):
+            g.kotak("kayumuda", a, q, z, w / n - .3, 1.9, .5)
+            for k in range(int((w / n - .6) / (b * 1.6))):
+                p = a - (w / n - .6) / 2 + b * .8 + k * b * 1.6
+                if c == "pisang":
+                    g.tabung("kuningcat", [(p - .4, q - .3, z + .6), (p, q, z + .75), (p + .4, q + .3, z + .6)], .16, 6)
+                else:
+                    g.gumpal(c, p, q - .3, z + .5 + b * .5, b * .8, .85, .12, 7), g.gumpal(c, p + .2, q + .4, z + .5 + b * .5, b * .8, .85, .12, 7)
+        g.kotak("nasi", a, -.1, 2.9, 1.8, .06, .6), g.tulis(f"{(i * 3 + 1) * 49 + 49}円", a, -.13, 3.2, .4, "tomat", tebal=.01)
+    g.selesai()
+
+
+def troli(g, x, y, z=0, m="logam"):
+    g.kotak(m, x, y, z + 1.6, 1.8, 2.6, .1)
+    for a in (-.9, .9):
+        g.tabung(m, [(x + a, y - 1.3, z + 3.2), (x + a, y - 1.3, z + 1.6), (x + a * .8, y + 1.3, z + 1.6), (x + a, y + 1.6, z + 3.2)], .07, 5)
+    g.tabung(m, [(x - .9, y - 1.3, z + 3.2), (x + .9, y - 1.3, z + 3.2)], .07, 5), g.tabung(m, [(x - .9, y + 1.6, z + 3.2), (x + .9, y + 1.6, z + 3.2)], .07, 5), g.tabung("tomat", [(x - .9, y + 1.9, z + 3.6), (x + .9, y + 1.9, z + 3.6)], .12, 6)
+    for a in (-.75, .75):
+        g.tabung(m, [(x + a, y + 1.6, z + 3.2), (x + a, y + 1.9, z + 3.6)], .06, 5)
+        for q in (-1.1, 1.1):
+            g.tabung("karet", [(x + a, y + q - .12, z + .25), (x + a, y + q + .12, z + .25)], .25, 8), g.tabung(m, [(x + a, y + q, z + .25), (x + a, y + q * .9, z + 1.6)], .05, 5)
+
+
+def supermarket():
+    bahan("ungu", "#5b2d6e", .5, .1)
+    mulai(64, "ubin", "putih", "tomat", 10.5, 5)
+    d = dinding()
+    d.kotak("tomat", -4, -.2, 9, 30, .3, 1.3), d.tulis("スーパー シロセ  毎日安い！", -4, -.42, 9.65, 1, "nasi")
+    d.selesai()
+    kulkas_terbuka(-20, 13, 22, "精肉", "tomat", ("salem", "tomat", "sakura", "salem"))
+    kulkas_terbuka(2, 13, 20, "鮮魚", "biru", ("jingga", "ikan", "nasi", "tomat"))
+    g = R(22, 12.2, 16, 4, "solid")   # tumpukan karung beras
+    g.kotak("kayumuda", 0, 2, 0, 16, 4, .5), papan_nama(g, "お米 5kg 1980円", 0, 3.6, 6, 10, "hijautoko")
+    for k in range(18):
+        a, q, z = -6 + (k % 6) * 2.4, 2.6 - .8 * ((k // 6) % 2), .5 + (k // 6) * 1.2
+        g.kotak(("nasi", "krem")[k % 2], a, q, z, 2.2, 1.6, 1.1), g.kotak(("hijautoko", "tomat", "biru")[k % 3], a, q - .82, z + .3, 1.4, .04, .5), g.tulis("米", a, q - .85, z + .55, .4, "nasi", tebal=.01)
+    g.selesai()
+    meja_sayur(-21, 2.4, 13, (("sayur", .5), ("tomat", .4), ("ungu", .38)), "野菜", "hijautoko")
+    meja_sayur(-21, -7.4, 13, (("jeruk", .42), ("pisang", .5), ("tomat", .5)), "果物", "jingga")
+    rak(1, 2.4, 16, ("kantong", "kotak", "kantong"), "お菓子", "jingga", .72)
+    rak(1, -7.4, 16, ("botol", "botol", "cup"), "飲み物・カップ麺", "biru", .72)
+    g = R(21, 4.8, 13, 3.6)   # bento & lauk, ada stiker setengah harga
+    g.kotak("logam", 0, 1.8, 0, 13, 3.6, 2.6), g.kotak("kuningcat", 0, -.04, .5, 13, .1, 1.2), g.tulis("お弁当・お惣菜", 0, -.12, 1.1, .8, "tomat", tebal=.01), g.kotak("kacabening", 0, 1.8, 2.6, 13, 3.6, .1)
+    for k in range(8):
+        a, q = -4.8 + (k % 4) * 3.2, 1 + (k // 4) * 1.8
+        g.kotak("karet", a, q, 2.7, 2.6, 1.6, .35), g.kotak("nasi", a - .6, q, 3.05, 1.2, 1.4, .1), g.gumpal("tomat", a - .6, q, 3.2, .18, 1, 0, 5), g.kotak(("jingga", "kayutua")[k % 2], a + .6, q + .3, 3.05, 1, .6, .2), g.kotak("daun", a + .4, q - .4, 3.05, .5, .5, .15), g.kotak("kacabening", a, q, 3.05, 2.6, 1.6, .3)
+        if k % 3 != 1:
+            g.tiang("kuningcat", a + .7, q - .3, 3.36, .42, .04, n=16), g.tulis("半額", a + .7, q - .3, 3.42, .26, "tomat", 0, .01)
+    g.selesai()
+    g = R(21, -7.4, 13, 3)   # roti
+    g.kotak("kayumuda", 0, 1.5, 0, 13, 3, .4), g.kotak("kayumuda", 0, 2.6, 0, 13, .4, 3.8), papan_nama(g, "パン", 0, 2.4, 3.8, 5, "jingga")
+    for i, z in enumerate((.4, 1.6, 2.8)):
+        g.kotak("kayumuda", 0, 1.4 - i * .2, z, 13, 2.2 - i * .4, .12)
+        for k in range(8):
+            a = -5.6 + k * 1.6
+            if (k + i) % 3 == 0:
+                g.gumpal("cokelatmuda", a, 1 - i * .2, z + .45, .55, .6, .1, 8), g.gumpal("cokelatmuda", a + .3, 1.4 - i * .2, z + .45, .5, .6, .1, 8)
+            else:
+                g.kotak("cokelatmuda", a, 1 - i * .2, z + .12, 1.2, 1.1, .7), g.kotak("kacabening", a, 1 - i * .2, z + .12, 1.3, 1.2, .78), g.kotak(WARNA[(k + i) % 8], a, .44 - i * .2, z + .3, .6, .04, .3)
+    g.selesai()
+    g = R(-13, -21.4, 9, 2.8)   # keranjang & troli belanja
+    for k in range(6):
+        g.kotak("tomat", -2.4, 1.2, k * .5, 2.6, 1.8, .55), g.kotak("nasi", -2.4, .28, k * .5 + .1, 1.6, .04, .25)
+    g.tabung("karet", [(-3.4, 1.2, 3.1), (-2.4, 1.2, 3.8), (-1.4, 1.2, 3.1)], .08, 6)
+    for k in range(3):
+        troli(g, 1.6 + k * .5, 1 + k * .45)
+    g.selesai()
+    for x in (6, 10.4):   # kasir mandiri
+        mesin(x, -15.2, "biru", "セルフ", 3.4, 5, "layar")
+    kasir(21.4, -15.2, 13, "tomat", "レジ", 2)
+    g = R(21.4, -15.2, .1, .1, "hias")
+    for a in (-3.25, 3.25):
+        g.tiang("logam", a + 2, -.2, 3.5, .08, 3.2), g.kotak("tomat", a + 2, -.2, 6.7, 1.4, .3, 1), g.tulis(str(1 + (a > 0)), a + 2, -.38, 7.2, .7, "nasi", tebal=.01)
+    g.selesai()
+    g = R(19, -21.6, 9, 2.6)   # meja kemas (サッカー台)
+    g.kotak("nasi", 0, 1.3, 0, 9, 2.6, 3), g.kotak("kayumuda", 0, 1.3, 3, 9.2, 2.8, .2), g.kotak("tomat", 0, -.04, 1.4, 9, .1, .8), g.tulis("サッカー台", 0, -.12, 1.8, .55, "nasi", tebal=.01)
+    g.kotak("logam", 3.6, 2.2, 3.2, .8, .6, 2.2), g.tiang("nasi", 3.6, 1.9, 4.6, .3, .7, n=10)
+    for a in (-2.6, 0):
+        g.kotak("tomat", a, 1.4, 3.2, 2.2, 1.6, 1), g.gumpal(("sayur", "jeruk")[a < 0], a, 1.4, 4.2, .5, .8, .1, 7)
+    g.selesai()
+    g = R(27.6, -21.6, 6, 2.4)   # kotak daur ulang
+    for k, (m, t_) in enumerate((("kuningcat", "パック"), ("hijautoko", "トレー"), ("biru", "ペット"))):
+        a = -2 + k * 2
+        g.kotak(m, a, 1.2, 0, 1.8, 2.2, 3.4), g.kotak("karet", a, .4, 3, 1, .3, .2), g.kotak("nasi", a, -.04, 1.3, 1.4, .06, 1), g.tulis(t_, a, -.08, 1.8, .4, "hitam", tebal=.01)
+    g.kotak("nasi", 0, 2.2, 3.4, 6, .2, 1.3), g.tulis("リサイクル", 0, 2.06, 4.05, .7, "hijautoko", tebal=.01)
+    g.selesai()
+    hias((-29.6, -21, 1.2, 1), (-29.8, 9, 1.1, 0)), tempat_sampah(12.4, -21.4), keset("いらっしゃいませ", "tomat", 9), lampu((-22, 0, 22), 8600, (1, .97, .92))
+
+
+SEMUA = {f.__name__: f for f in (bandara, stasiun, ramen, gamecenter, elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban, sento, sushi, bank, supermarket)}
