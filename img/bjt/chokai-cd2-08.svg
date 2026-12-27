@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;} .m{font-family:"Consolas","Menlo",monospace;}</style><filter id="sh" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/></filter></defs><rect width="920" height="500" fill="#f8fafc"/>
+<rect x="24" y="20" width="872" height="68" rx="12" fill="#334155"/>
+<text x="44" y="50" font-size="22" font-weight="800" fill="#ffffff">打ち合わせ用 確認資料（イメージ案）</text>
+<text x="44" y="74" font-size="13.5" fill="#cbd5e1">※音声を聞いて、二人が見ている書類が何かを選びなさい</text>
+<rect x="788" y="38" width="92" height="32" rx="16" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)"/>
+<text x="834.0" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">資料</text>
+<rect x="24" y="104" width="872" height="372" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<!-- Stage / counter frame -->
+<rect x="56" y="132" width="808" height="296" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8,4"/>
+<!-- Floor / counter base line -->
+<line x1="88" y1="382" x2="832" y2="382" stroke="#334155" stroke-width="4"/>
+<!-- Left tall pedestal + item -->
+<rect x="130" y="276" width="120" height="106" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+<rect x="155" y="182" width="70" height="94" rx="8" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+<circle cx="190" cy="212" r="14" fill="#60a5fa"/>
+<text x="190" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">台 A（高）</text>
+<!-- Center low pedestal + item (with dashed move arrow to right) -->
+<rect x="330" y="324" width="130" height="58" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+<rect x="358" y="256" width="74" height="68" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+<text x="395" y="360" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">台 B（低）</text>
+<!-- Curved arrow showing moving item to right -->
+<path d="M 442 260 Q 560 185 660 232" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="7,5"/>
+<polygon points="668,236 651,236 658,221" fill="#ef4444"/>
+<rect x="515" y="180" width="96" height="28" rx="14" fill="#fee2e2" stroke="#ef4444"/>
+<text x="563" y="199" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">右へ移動？</text>
+<!-- Right medium-tall pedestal + contrast item -->
+<rect x="640" y="298" width="140" height="84" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+<rect x="668" y="232" width="84" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="710" y="346" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">台 C（中）</text>
+<!-- Height indicator arrow on left -->
+<line x1="102" y1="182" x2="102" y2="380" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="102,182 97,192 107,192" fill="#64748b"/>
+<polygon points="102,380 97,370 107,370" fill="#64748b"/>
+<text x="95" y="284" text-anchor="middle" font-size="12" fill="#64748b" transform="rotate(-90 95 284)">高さ</text>
+<!-- Bottom caption -->
+<text x="460" y="454" text-anchor="middle" font-size="13.5" fill="#64748b">※ 高低差・配置バランス・コントラスト調整メモ</text>
+</svg>

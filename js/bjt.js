@@ -129,7 +129,7 @@ async function ensureData() {
   if (!DATA.loading) {
     DATA.loading = Promise.all([
       fetch("./data/bjt/reading_bank.json").then(r => r.json()),
-      fetch("./data/bjt/listening_bank.json").then(r => r.json()),
+      fetch("./data/bjt/listening_bank.json?v=20261227j").then(r => r.json()),
       fetch("./data/bjt/flashcards_index.json").then(r => r.json()),
       fetch("./data/bunpou-bjt.json").then(r => r.json()),
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
@@ -622,10 +622,10 @@ function renderUjianRunner() {
       </div>
       ${q.visual_image ? `<div style="background:rgba(13,16,36,.65);border:1px solid var(--border-light);border-radius:14px;padding:12px;margin:12px 0;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--gold);">
-          <span>🖼️ ${q.category === "part1_sec1" ? "Ilustrasi Situasi (情景描写)" : "Lembar 資料・図表 (聴読解)"}</span>
-          <button type="button" class="btn sm ghost" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}')">🔍 Perbesar</button>
+          <span>${q.category === "part1_sec1" ? "🖼️ Ilustrasi Situasi (情景描写)" : (q.id === "chokai-cd1-36" ? "📐 Gambar 図面・看板 (聴解)" : "🖼️ Lembar 資料・図表 (聴読解)")}</span>
+          <button type="button" class="btn sm ghost" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227j')">🔍 Perbesar</button>
         </div>
-        <img src="./${esc(q.visual_image)}" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}')" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in;" />
+        <img src="./${esc(q.visual_image)}?v=20261227j" onclick="window.__bjtZoomImg('./${esc(q.visual_image)}?v=20261227j')" alt="Visual ${esc(q.track_id)}" style="display:block;width:100%;max-height:500px;object-fit:contain;border-radius:10px;background:#fff;cursor:zoom-in;" />
       </div>` : (q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${teksSoal(q.context_visual_note_id)}</div>` : "")}
     `;
   } else {

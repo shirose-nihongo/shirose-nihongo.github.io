@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 335" width="880" height="335"><rect x="0" y="0" width="880" height="335" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><rect x="0" y="0" width="880" height="68" rx="14" fill="#16213e"/><rect x="0" y="54" width="880" height="14" fill="#16213e"/><rect x="36" y="18" width="96" height="30" rx="6" fill="#e94560"/><text x="84" y="38" text-anchor="middle" fill="#ffffff" font-family="'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="13" font-weight="700">聴読解 資料</text><text x="148" y="40" fill="#ffffff" font-family="'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="19" font-weight="700">電話伝言メモ（宛先：田島製薬 開発部 鈴木課長）</text><text x="844" y="39" text-anchor="end" fill="#94a3b8" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="12">BJTchokai_CD2-67</text><rect x="36" y="90" width="808" height="209" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4,2"/><text x="50" y="114" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">┌──────────────────────────────────────────┐</text><text x="50" y="135" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">│ 相手先：第一薬品　佐藤様                  │</text><text x="50" y="156" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">│ 件　名：新薬「MSSD」共同開発の件          │</text><text x="50" y="177" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">│ 内　容：開発スケジュールを3か月ほど前倒し │</text><text x="50" y="198" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">│         できないか相談したい。            │</text><text x="50" y="219" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">│ 対　応：お戻り次第、お電話にて            │</text><text x="50" y="240" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">│         （　　　　　　　　　　）をご連絡  │</text><text x="50" y="261" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">│         ください。                        │</text><text x="50" y="282" fill="#0f172a" font-family="'BIZ UDGothic', 'MS Gothic', 'Yu Gothic', monospace" font-size="13.5" xml:space="preserve">└──────────────────────────────────────────┘</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500"><defs><style>text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif;fill:#0f172a;} .m{font-family:"Consolas","Menlo",monospace;}</style><filter id="sh" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/></filter></defs><rect width="920" height="500" fill="#f8fafc"/>
+<rect x="24" y="20" width="872" height="68" rx="12" fill="#0f766e"/>
+<text x="44" y="50" font-size="22" font-weight="800" fill="#ffffff">電話伝言メモ（TEL MEMO）</text>
+<text x="44" y="74" font-size="13.5" fill="#cbd5e1">宛先：田島製薬 開発部 鈴木課長</text>
+<rect x="788" y="38" width="92" height="32" rx="16" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)"/>
+<text x="834.0" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">伝言メモ</text>
+<rect x="64" y="106" width="792" height="368" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#sh)"/>
+<!-- Top memo strip -->
+<rect x="64" y="106" width="792" height="46" rx="12" fill="#fef3c7"/>
+<rect x="64" y="136" width="792" height="16" fill="#fef3c7"/>
+<text x="92" y="136" font-size="17" font-weight="800" fill="#92400e">鈴木 課長 殿</text>
+<text x="828" y="136" text-anchor="end" font-size="14" fill="#78350f">☑ お電話がありました　　☐ 再度お電話します</text>
+<!-- Rows -->
+<line x1="92" y1="196" x2="828" y2="196" stroke="#fde68a" stroke-width="1.5"/>
+<text x="96" y="184" font-size="15" font-weight="800" fill="#92400e">相手先：</text>
+<text x="184" y="184" font-size="18" font-weight="800">第一薬品　佐藤 様</text>
+
+<line x1="92" y1="240" x2="828" y2="240" stroke="#fde68a" stroke-width="1.5"/>
+<text x="96" y="228" font-size="15" font-weight="800" fill="#92400e">件　名：</text>
+<text x="184" y="228" font-size="18" font-weight="800">新薬「MSSD」共同開発の件</text>
+
+<text x="96" y="274" font-size="15" font-weight="800" fill="#92400e">内　容：</text>
+<rect x="180" y="254" width="648" height="66" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+<text x="200" y="284" font-size="16.5">開発スケジュールを3か月ほど前倒しできないか相談したい。</text>
+<text x="200" y="309" font-size="14" fill="#64748b">（詳細について直接お打ち合わせのご希望あり）</text>
+
+<text x="96" y="360" font-size="15" font-weight="800" fill="#92400e">対　応：</text>
+<rect x="180" y="338" width="648" height="110" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<text x="200" y="370" font-size="16.5" font-weight="700">お戻り次第、お電話にて</text>
+<rect x="200" y="384" width="370" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="385" y="413" text-anchor="middle" font-size="18" font-weight="800" fill="#b45309">（　　　　　　　　　　　）</text>
+<text x="584" y="413" font-size="17" font-weight="700">をご連絡ください。</text>
+</svg>
