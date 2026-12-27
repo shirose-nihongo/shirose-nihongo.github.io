@@ -1677,9 +1677,9 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <div class="toast-wrap" id="toasts"></div>
 <script src="./js/themes.js?v=20261213b"></script>
 <script src="./js/fab-geser.js?v=20261220b"></script>
-<script src="./js/landing-config.js?v=20261215b"></script>
+<script src="./js/landing-config.js?v=20261227m"></script>
 <script src="./js/demo.js?v=20261213a"></script>
-<script src="./js/membership.js?v=20261215b"></script>
+<script src="./js/membership.js?v=20261227m"></script>
 <script src="./js/mobile-bar.js?v=20261232m"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
@@ -1705,6 +1705,7 @@ import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Ka
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
 import * as FB from "./js/firebase-sync.js?v=20261235c";
+window.__bayarToken = () => FB.getIdToken();   // js/membership.js: tombol Bayar Sekarang (Midtrans)
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";

@@ -17,6 +17,29 @@
     var u = ((C.langganan || {}).url || "").trim();
     return /^https:\/\/wa\.me\/\d{8,15}\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
+  /* ---------- bayar otomatis Midtrans (cloudflare/midtrans-worker.js): aktif kalau bayar.url diisi ---------- */
+  function bayarUrl() {
+    var u = ((C.bayar || {}).url || "").trim();
+    return /^https:\/\/[a-z0-9.-]+\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
+  }
+  // Harus sama dengan kodeOf() di tools/midtrans-produk.mjs.
+  function kodeOf(nama) { return String(nama).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  var DUR = { "1 Bulan": "1", "3 Bulan": "3", "1 Tahun": "12" };
+  var SIBUK = false;
+  function bayar(kode) {
+    if (SIBUK) return; SIBUK = true;
+    var tok = window.__bayarToken ? Promise.resolve(window.__bayarToken()).catch(function () { return null; }) : Promise.resolve(null);
+    tok.then(function (t) {
+      if (!t) { SIBUK = false; alert("Masuk ke akun siswamu dulu, lalu buka Berlangganan lagi."); location.href = "./index.html#login"; return; }
+      return fetch(bayarUrl() + "/bayar", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ produk: kode }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          var u = x.j && x.j.redirect_url;
+          if (x.ok && /^https:\/\/app\.(sandbox\.)?midtrans\.com\//.test(u)) { location.href = u; return; }
+          SIBUK = false; alert((x.j && x.j.error) || "Pembayaran belum bisa dibuka. Coba lagi sebentar lagi.");
+        });
+    }).catch(function () { SIBUK = false; alert("Koneksi gagal. Coba lagi sebentar lagi."); });
+  }
   function rupiah(n) { return "Rp" + Number(n).toLocaleString("id-ID"); }
   function hasPrice(v) { return typeof v === "number" && v > 0; }
   /* Harga 3 bulan = tigaBulanKali (default 2,5) x harga bulanan; harga coret = coretKali (default 5) x harga yang ditawarkan.
@@ -146,7 +169,7 @@
   /* ---------- komponen ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  function optCell(nama, durasi, harga, badge) {
+  function optCell(nama, durasi, harga, badge, kode) {
     if (harga === undefined) return el("div", "mb-opt na", durasi + ": tidak tersedia");
     var c = el("div", "mb-opt" + (badge ? " hot" : "")), pr = el("div", "mb-pr");
     if (badge) c.appendChild(el("div", "mb-badge", badge));
@@ -159,6 +182,12 @@
     pr.appendChild(el("div", "mb-price" + (hasPrice(harga) ? "" : " none"), hasPrice(harga) ? rupiah(harga) : "Harga belum diisi"));
     if (durasi === "3 Bulan" && hasPrice(harga)) pr.appendChild(el("div", "mb-per", "≈ " + rupiah(Math.round(harga / 3)) + " per bulan"));
     c.appendChild(pr);
+    if (bayarUrl() && kode && hasPrice(harga)) {
+      var bb = el("button", "mb-buy", "Bayar Sekarang"); bb.type = "button";
+      bb.onclick = function () { bayar(kode + "-" + DUR[durasi]); };
+      c.appendChild(bb);
+      return c;
+    }
     var href = waLink(nama, durasi, harga);
     var a = el("a", "mb-buy" + (href ? "" : " off"), hasPrice(harga) ? "Berlangganan Sekarang" : "Tanya Harga via WhatsApp");
     if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; } else { a.setAttribute("aria-disabled", "true"); }
@@ -282,10 +311,10 @@
       var sm = ringkas(p);
       if (sm) k.appendChild(sm);
     }
-    var o = el("div", "mb-opts");
-    o.appendChild(optCell(nama, "1 Bulan", p.bulanan));
-    o.appendChild(optCell(nama, "3 Bulan", tigaOf(p), tigaOf(p) !== undefined ? "⭐ REKOMENDASI" : ""));
-    o.appendChild(optCell(nama, "1 Tahun", p.tahun, hasPrice(p.tahun) && !hasPrice(p.bulanan) ? "📆 12 BULAN" : ""));
+    var o = el("div", "mb-opts"), kd = kodeOf(p.nama);
+    o.appendChild(optCell(nama, "1 Bulan", p.bulanan, "", kd));
+    o.appendChild(optCell(nama, "3 Bulan", tigaOf(p), tigaOf(p) !== undefined ? "⭐ REKOMENDASI" : "", kd));
+    o.appendChild(optCell(nama, "1 Tahun", p.tahun, hasPrice(p.tahun) && !hasPrice(p.bulanan) ? "📆 12 BULAN" : "", kd));
     k.appendChild(o);
     return k;
   }
@@ -362,8 +391,10 @@
     bar.appendChild(back); bar.appendChild(el("div", "mb-ttl", "Berlangganan Shirose Nihongo")); root.appendChild(bar);
     var wrap = el("div", "mb-wrap");
     var pr = el("div", "mb-promo"); pr.innerHTML = "🔥 <b>Harga promo, jauh di bawah harga normal.</b> Pilih 1 bulan, <b>3 bulan</b> (lebih hemat per bulan), atau <b>1 Tahun</b> (12 bulan). Harga promo bisa naik sewaktu-waktu."; wrap.appendChild(pr);
-    wrap.appendChild(el("p", "mb-lead", "Pilih kategori, pilih paket dan durasi, lalu ketuk Berlangganan Sekarang. Ketuk angka di tiap paket untuk melihat isinya. Pesanmu terisi otomatis di WhatsApp admin."));
-    if (!waBase()) wrap.appendChild(el("div", "mb-off-note", "Nomor WhatsApp admin belum diisi (js/landing-config.js → langganan.url). Tombol berlangganan nonaktif sementara."));
+    wrap.appendChild(el("p", "mb-lead", bayarUrl()
+      ? "Pilih kategori, pilih paket dan durasi, lalu ketuk Bayar Sekarang. Bayar lewat QRIS, e-wallet, atau transfer bank, dan paketmu aktif otomatis setelah lunas. Ketuk angka di tiap paket untuk melihat isinya."
+      : "Pilih kategori, pilih paket dan durasi, lalu ketuk Berlangganan Sekarang. Ketuk angka di tiap paket untuk melihat isinya. Pesanmu terisi otomatis di WhatsApp admin."));
+    if (!bayarUrl() && !waBase()) wrap.appendChild(el("div", "mb-off-note", "Nomor WhatsApp admin belum diisi (js/landing-config.js → langganan.url). Tombol berlangganan nonaktif sementara."));
     var tabs = el("div", "mb-tabs"); tabs.setAttribute("role", "tablist");
     var body = el("div"); body.id = "mb-body";
     function show(i) {
@@ -372,7 +403,9 @@
     }
     TABS.forEach(function (t, i) { var b = el("button", "mb-tab", t[0]); b.type = "button"; b.setAttribute("role", "tab"); b.onclick = function () { show(i); }; tabs.appendChild(b); });
     wrap.appendChild(tabs); wrap.appendChild(body);
-    wrap.appendChild(el("div", "mb-foot", "Setelah pembayaran dikonfirmasi admin, akses akunmu diaktifkan. Progres belajarmu tetap aman."));
+    wrap.appendChild(el("div", "mb-foot", bayarUrl()
+      ? "Paket aktif di akun yang sedang kamu pakai, biasanya beberapa menit setelah lunas. Progres belajarmu tetap aman."
+      : "Setelah pembayaran dikonfirmasi admin, akses akunmu diaktifkan. Progres belajarmu tetap aman."));
     root.appendChild(wrap); show(START_TAB);
     return root;
   }
@@ -431,9 +464,9 @@
       var k = el("div", "mb-k"); k.style.setProperty("--ac", c[4]);
       k.appendChild(el("div", "mb-tz-lb", c[1].toUpperCase())); k.appendChild(el("div", "mb-tz-t", c[0]));
       var o = el("div", "mb-opts");
-      o.appendChild(optCell(p.nama, "1 Bulan", p.bulanan));
-      o.appendChild(optCell(p.nama, "3 Bulan", tigaOf(p), "⭐ REKOMENDASI"));
-      o.appendChild(optCell(p.nama, "1 Tahun", p.tahun));
+      o.appendChild(optCell(p.nama, "1 Bulan", p.bulanan, "", kodeOf(p.nama)));
+      o.appendChild(optCell(p.nama, "3 Bulan", tigaOf(p), "⭐ REKOMENDASI", kodeOf(p.nama)));
+      o.appendChild(optCell(p.nama, "1 Tahun", p.tahun, "", kodeOf(p.nama)));
       k.appendChild(o);
       var more = el("button", "mb-buy", "Lihat semua paket " + c[0]); more.type = "button"; more.style.background = "transparent"; more.style.border = "1.5px solid " + c[4]; more.setAttribute("data-open-pricing", String(c[3]));
       k.appendChild(more); grid.appendChild(k);

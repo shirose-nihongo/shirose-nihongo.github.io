@@ -3,13 +3,17 @@ import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-const src = readFileSync(new URL("../cloudflare/midtrans-worker.js", import.meta.url), "utf8");
+const asli = readFileSync(new URL("../cloudflare/midtrans-worker.js", import.meta.url), "utf8");
+const P = JSON.parse(/\/\*PRODUK\*\/([\s\S]*?)\/\*\/PRODUK\*\//.exec(asli)[1]);
+assert.deepEqual(P["jlpt-n5-n4-3"], { nama: "JLPT N5 + N4 3 bulan", paket: "3", harga: 75000, aksesLevel: { n5: true, n4: true } });
+assert.deepEqual(P["construction-sipil-mensetsu-1"].aksesSswBidang, { construction: true, "construction-bangunan": false, "construction-lifeline": false }, "subbidang yang dijual terpisah tidak ikut terbuka");
+assert.deepEqual(P["kaigo-mensetsu-1"].aksesSswBidang, { kaigo: true, "kaigo-jp": true });
+const src = asli.replace(/\/\*PRODUK\*\/[\s\S]*?\/\*\/PRODUK\*\//, JSON.stringify({ "n5-1": { nama: "N5 1 bulan", paket: "1", harga: 20000, aksesLevel: { n5: true } } }));
 const worker = (await import("data:text/javascript," + encodeURIComponent(src))).default;
 const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048, privateKeyEncoding: { type: "pkcs8", format: "pem" }, publicKeyEncoding: { type: "spki", format: "pem" } });
 const env = {
   WEBHOOK_KUNCI: "rahasia", MIDTRANS_API: "https://api.mt.test", MIDTRANS_SNAP: "https://app.mt.test", MIDTRANS_SERVER_KEY: "sk",
   FIREBASE_SERVICE_ACCOUNT: JSON.stringify({ project_id: "p", client_email: "a@p", private_key: privateKey }),
-  PRODUK: JSON.stringify({ "n5-1": { nama: "N5 1 bulan", paket: "1", harga: 20000, aksesLevel: { n5: true } } }),
 };
 const ID = "shr-mjabc123-0a1b2c3d";
 
