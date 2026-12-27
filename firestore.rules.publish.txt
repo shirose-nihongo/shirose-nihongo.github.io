@@ -358,6 +358,16 @@ service cloud.firestore {
                 || me() in resource.data.get('siswa', [])));
       allow write: if isGuru();
     }
+    // Nomor WhatsApp yang diisi saat bikin akun. Daftar lengkap hanya bisa dibaca akun pemilik.
+    match /kontak_wa/{uid} {
+      allow read: if ownerEmail() || (signedIn() && me() == uid);
+      allow create, update: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['wa', 'nama', 'email', 'waktu'])
+        && request.resource.data.wa is string && request.resource.data.wa.matches('^62[0-9]{8,13}$')
+        && teksAman(request.resource.data.get('nama', ''), 60) && teksAman(request.resource.data.get('email', ''), 120)
+        && request.resource.data.waktu == request.time;
+      allow delete: if ownerEmail();
+    }
     match /saran/{sid} {
       allow create: if signedIn()
                     && request.resource.data.keys().hasOnly(['pesan', 'nama', 'kontak', 'kelas', 'uid', 'tgl'])

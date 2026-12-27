@@ -1382,6 +1382,20 @@ export async function saveDunia(data) {
   if (currentUser) await setDoc(doc(db, "siswa", currentUser.uid, "dunia", "main"), data);
 }
 
+/* ========== Nomor WhatsApp akun baru ==========
+ * kontak_wa/{uid}: { wa, nama, email, waktu }. Aturan Firestore: siswa hanya menulis miliknya sendiri,
+ * daftar lengkap hanya bisa dibaca akun pemilik (Radit) lewat teacher.html. */
+export async function simpanWa(wa) {
+  if (!currentUser) throw new Error("belum masuk");
+  await _setDoc0(doc(db, "kontak_wa", currentUser.uid), {
+    wa: String(wa), nama: namaSaatIni().replace(/[<>"`]/g, "").slice(0, 60), email: emailSaatIni().replace(/[<>"`]/g, "").slice(0, 120), waktu: serverTimestamp(),
+  });
+}
+export async function listKontakWa() {
+  const snap = await getDocs(query(collection(db, "kontak_wa"), orderBy("waktu", "desc"), limit(2000)));
+  return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+}
+
 /* ========== SRS (hafalan) ========== */
 /* Progres hafalan dikirim tiap 100 kartu (atau saat simpanSekarang), bukan tiap kartu.
  * Salinan terbaru disimpan di localStorage supaya tidak hilang kalau tab tertutup. */
