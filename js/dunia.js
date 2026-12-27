@@ -827,7 +827,7 @@ export const SCENES = {
       { x: 54, y: 61, aksi: "info", label: "Lentera batu 灯籠", kata: [["灯籠がたくさん並んでいますね。", "Tōrō ga takusan narande imasu ne.", "Banyak lentera berjajar, ya."], ["夜は明かりがついてきれいです。", "Yoru wa akari ga tsuite kirei desu.", "Malam hari lampunya menyala dan indah."]] },
       { x: 31, y: 62, aksi: "info", label: "Kolam Kagami-ike 鏡池", kata: [["池のそばで少し休みましょう。", "Ike no soba de sukoshi yasumimashō.", "Mari istirahat sebentar di dekat kolam."], ["大仏殿が池に映っています。", "Daibutsuden ga ike ni utsutte imasu.", "Daibutsuden terpantul di kolam."]] },
       { x: 50, y: 50, aksi: "info", label: "Gerbang Tengah 中門", kata: [["入口は左側です。", "Iriguchi wa hidarigawa desu.", "Pintu masuknya di sebelah kiri."], ["チケットはあちらで買えます。", "Chiketto wa achira de kaemasu.", "Tiket bisa dibeli di sana."]] },
-      { x: 45, y: 40, aksi: "info", label: "Aula Buddha Agung 大仏殿", kata: [["世界で一番大きい木の建物の一つです。", "Sekai de ichiban ōkii ki no tatemono no hitotsu desu.", "Salah satu bangunan kayu terbesar di dunia."], ["中に大きい大仏があります。", "Naka ni ōkii Daibutsu ga arimasu.", "Di dalamnya ada patung Buddha besar."], ["柱の穴をくぐると、いいことがあるそうです。", "Hashira no ana o kuguru to, ii koto ga aru sō desu.", "Katanya kalau melewati lubang tiang, akan dapat keberuntungan."]] },
+      { x: 45.5, y: 40.9, aksi: "info", label: "Aula Buddha Agung 大仏殿", kata: [["世界で一番大きい木の建物の一つです。", "Sekai de ichiban ōkii ki no tatemono no hitotsu desu.", "Salah satu bangunan kayu terbesar di dunia."], ["中に大きい大仏があります。", "Naka ni ōkii Daibutsu ga arimasu.", "Di dalamnya ada patung Buddha besar."], ["柱の穴をくぐると、いいことがあるそうです。", "Hashira no ana o kuguru to, ii koto ga aru sō desu.", "Katanya kalau melewati lubang tiang, akan dapat keberuntungan."]] },
     ],
   },
   dotonbori: {
