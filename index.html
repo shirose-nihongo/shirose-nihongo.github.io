@@ -2686,7 +2686,6 @@ const routes = {
   kanji: () => renderMateriList("kanji"),
   bunpou: () => renderMateriList("bunpou"),
   hafalan: renderHafalan,
-  bjt: () => { location.href = "./bjt/index.html"; return '<div class="loading">Memuat…</div>'; },
   rangkuman: () => renderRangkuman(),
   "ssw-rangkuman": () => renderRangkuman("ssw"),
   "jft-rangkuman": () => renderRangkuman("jft"),
@@ -2965,7 +2964,7 @@ window.route = (path) => {
   }
   // Alur wajib: LOGIN → PEMILIHAN JLPT → CHARACTER → fitur. Selama siswa
   // belum memilih level di sesi ini, semua halaman diarahkan ke #pilih-level.
-  if (state.user && !BEBAS_PILIH_LEVEL.has(name) && !String(name).startsWith("ssw") && !String(name).startsWith("jft") && !(window.__sswBack && /^(shop|gacha|profile)$/.test(name)) && !(name === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess") || (state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkBidang && state._rkBidang !== "jlpt"))) && !levelSudahDipilih()){
+  if (state.user && !BEBAS_PILIH_LEVEL.has(name) && !String(name).startsWith("ssw") && !String(name).startsWith("jft") && !String(name).startsWith("bjt") && !(window.__sswBack && /^(shop|gacha|profile)$/.test(name)) && !(name === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess") || (state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkBidang && state._rkBidang !== "jlpt"))) && !levelSudahDipilih()){
     return route("pilih-level");
   }
   renderLevelPills();
