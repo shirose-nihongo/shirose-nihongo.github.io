@@ -149,15 +149,15 @@ export const GEDUNG = {
   ], 4),
   supermarket: ruang("supermarket", "Supermarket スーパー", "nezu", [
     { x: 80.1, y: 73.4, aksi: "dn", fn: "urusan", urusan: "super", tombol: "🛒 Bayar di kasir", label: "Kasir レジ" },
-    i(27.6, 82.4, "Keranjang & troli かご・カート", [["かごを持って、買い物します。", "Kago o motte, kaimono shimasu.", "Saya belanja sambil membawa keranjang."], ["カートはどこですか。", "Kāto wa doko desu ka.", "Trolinya di mana?"]]),
+    i(27.6, 81.5, "Keranjang & troli かご・カート", [["かごを持って、買い物します。", "Kago o motte, kaimono shimasu.", "Saya belanja sambil membawa keranjang."], ["カートはどこですか。", "Kāto wa doko desu ka.", "Trolinya di mana?"]]),
     i(23.1, 49.8, "Sayur & buah 野菜・果物", [["このキャベツはいくらですか。", "Kono kyabetsu wa ikura desu ka.", "Kubis ini berapa?"], ["トマトを三つ買います。", "Tomato o mittsu kaimasu.", "Saya beli tiga tomat."], ["日本の果物は少し高いです。", "Nihon no kudamono wa sukoshi takai desu.", "Buah di Jepang agak mahal."]]),
     i(39.8, 37.6, "Daging & ikan 精肉・鮮魚", [["これは豚肉ですか、牛肉ですか。", "Kore wa butaniku desu ka, gyūniku desu ka.", "Ini daging babi atau sapi?"], ["鶏肉はどこにありますか。", "Toriniku wa doko ni arimasu ka.", "Daging ayam ada di mana?"], ["この魚は生で食べられますか。", "Kono sakana wa nama de taberaremasu ka.", "Ikan ini bisa dimakan mentah?"]], { catatan: "Cek labelnya: 豚 = babi, 牛 = sapi, 鶏 = ayam." }),
     i(51.3, 62.5, "Minuman & mi cup 飲み物・カップ麺", [["お茶とお水を買います。", "Ocha to omizu o kaimasu.", "Saya beli teh dan air."], ["カップ麺はお湯を入れて三分です。", "Kappumen wa oyu o irete sanpun desu.", "Mi cup: tuang air panas, tunggu tiga menit."]]),
     i(76.5, 46.8, "Bento & lauk お弁当・お惣菜", [["このお弁当は半額です。", "Kono obentō wa hangaku desu.", "Bento ini setengah harga."], ["夜になると、シールがはられます。", "Yoru ni naru to, shīru ga hararemasu.", "Kalau sudah malam, stiker ditempel."]], { catatan: "Stiker 半額 artinya setengah harga, biasanya muncul menjelang toko tutup." }),
     i(58.5, 73.7, "Kasir mandiri セルフレジ", [["バーコードをスキャンします。", "Bākōdo o sukyan shimasu.", "Saya pindai barkodenya."], ["使い方がわかりません。", "Tsukaikata ga wakarimasen.", "Saya tidak tahu cara pakainya."]]),
     i(79.1, 82.1, "Meja kemas サッカー台", [["買った物を袋に入れます。", "Katta mono o fukuro ni iremasu.", "Barang yang dibeli dimasukkan ke kantong."], ["重い物を下に入れましょう。", "Omoi mono o shita ni iremashō.", "Taruh barang berat di bawah."]], { catatan: "Di supermarket Jepang, kamu sendiri yang mengemas belanjaan di meja ini, bukan kasirnya." }),
-    i(90.2, 82.4, "Kotak daur ulang リサイクル", [["牛乳パックは洗って、ここに入れます。", "Gyūnyū pakku wa aratte, koko ni iremasu.", "Karton susu dicuci, lalu dimasukkan ke sini."], ["トレーとペットボトルも集めています。", "Torē to petto botoru mo atsumete imasu.", "Baki dan botol PET juga dikumpulkan."]]),
-    orang(75, 70, 75, 66.7, "reina", "Kasir"),
+    i(90.2, 81.5, "Kotak daur ulang リサイクル", [["牛乳パックは洗って、ここに入れます。", "Gyūnyū pakku wa aratte, koko ni iremasu.", "Karton susu dicuci, lalu dimasukkan ke sini."], ["トレーとペットボトルも集めています。", "Torē to petto botoru mo atsumete imasu.", "Baki dan botol PET juga dikumpulkan."]]),
+    orang(75, 71.8, 75, 66.7, "reina", "Kasir"),
   ], 6),
 };
 
