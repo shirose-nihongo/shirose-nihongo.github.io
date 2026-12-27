@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261235c"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261227w"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -1704,7 +1704,7 @@ import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261235c";
+import * as FB from "./js/firebase-sync.js?v=20261227w";
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
@@ -2302,7 +2302,10 @@ window.masukTamuNow = async () => {
   }
 };
 
-window._pastikanKeluarLogin = () => { let n = 0; const t = setInterval(() => { n++; try { if (state.user && /^(login|masuk|daftar)$/.test((location.hash.slice(1) || "").split("/")[0]) && !FB.lastAuthDenied) { clearInterval(t); _lupakanPilihanLevel(); route("pilih-level"); } } catch (_) {} if (n > 50) clearInterval(t); }, 400); };
+window._pastikanKeluarLogin = () => { let n = 0; const t = setInterval(() => { n++; try { if (state.user && /^(login|masuk|daftar)$/.test((location.hash.slice(1) || "").split("/")[0]) && !FB.lastAuthDenied) { clearInterval(t); _lupakanPilihanLevel(); route(_ambilKeDunia() ? "dunia" : "pilih-level"); } } catch (_) {} if (n > 50) clearInterval(t); }, 400); };
+// Tanda dari dunia.html (shirosenihongo.com/dunia): sesudah login langsung masuk Dunia. Berlaku 1 jam, dipakai sekali.
+function _keDunia() { try { return Date.now() - Number(localStorage.getItem("shirose-ke-dunia") || 0) < 3600000; } catch (_) { return false; } }
+function _ambilKeDunia() { const ya = _keDunia(); try { localStorage.removeItem("shirose-ke-dunia"); } catch (_) {} return ya; }
 window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
 function _gagalGoogle(e, el) {
   const c = e && e.code || "";
@@ -3370,7 +3373,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${daftarKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${semuaBuka ? "" : `<button class="btn" onclick="${terkunci ? "route('kunci')" : "openPricing(0)"}">💳 Berlangganan</button>`}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261241a').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261241b').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7557,7 +7560,11 @@ FB.onAuth(async (user, siswa) => {
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
-  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261241a").then(m => m.tampilkanPilihan()).catch(() => {}); }
+  if (user && !_sameUser) {
+    if (_keDunia()) { try { sessionStorage.setItem("shirose-tujuan", "1"); } catch (_) {} }   // datang dari shirosenihongo.com/dunia: langsung ke Dunia, tanpa layar pilihan tujuan
+    else import("./js/pilih-tujuan.js?v=20261241b").then(m => m.tampilkanPilihan()).catch(() => {});
+    import("./js/minta-wa.js?v=20261227w").then(m => m.mintaWa(FB, user)).catch(() => {});   // akun baru: tanya nomor WhatsApp sekali
+  }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
@@ -7607,9 +7614,9 @@ FB.onAuth(async (user, siswa) => {
     // Akun berhasil autentikasi tapi tidak terdaftar / nonaktif → tolak.
     route("login");
   } else if (user && (currentHash === "login" || currentHash === "masuk" || currentHash === "daftar")){
-    // Baru saja login → halaman pertama selalu pemilihan JLPT.
+    // Baru saja login → halaman pertama selalu pemilihan JLPT (kecuali datang dari halaman depan Dunia).
     _lupakanPilihanLevel();
-    route("pilih-level");
+    route(_ambilKeDunia() ? "dunia" : "pilih-level");
   } else if (!user && firstFire && (currentHash === "" || currentHash === "home")){
     route("login");
   } else if (_sameUser && !firstFire && (() => { try { return !!_exitActive(); } catch (_) { return false; } })()) {
