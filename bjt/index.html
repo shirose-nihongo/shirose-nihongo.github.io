@@ -7,19 +7,20 @@
 <style>
   :root{color-scheme:light dark;--line:#8884;--accent:#c0392b}
   body{font:16px/1.7 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:16px}
-  nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:Canvas;padding:8px 0;border-bottom:1px solid var(--line)}
-  button,select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}
-  nav button[aria-pressed=true]{background:var(--accent);color:#fff}
+  nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;background:Canvas;padding:8px 0;border-bottom:1px solid var(--line);z-index:1}
+  button,select,input[type=number],input[type=text]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}
+  button[aria-pressed=true]{background:var(--accent);color:#fff}
+  select{max-width:100%}
   .box{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
   table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
   .scroll{overflow-x:auto}
-  #card{display:block;width:100%;min-height:180px;font-size:2rem;margin:12px 0}
-  #card small{display:block;font-size:1rem}
   .opt{display:block;width:100%;text-align:left;margin:6px 0}
   .opt.ok{border:2px solid #2e9e5b}.opt.no{border:2px solid var(--accent)}
+  .num{min-width:44px}.num.isi{background:#8883}.num.ok{background:#2e9e5b;color:#fff}.num.no{background:var(--accent);color:#fff}
   .passage{white-space:pre-line;border-left:3px solid var(--line);padding-left:10px}
-  audio,textarea{width:100%}
-  select{max-width:100%}
+  #jam{font-weight:700;font-variant-numeric:tabular-nums}
+  audio,textarea,#kunci{width:100%;box-sizing:border-box}
   a{color:var(--accent)}
 </style>
 </head>
@@ -27,8 +28,67 @@
 <p><a href="../">← Shirose Nihongo</a></p>
 <h1>Modul BJT</h1>
 <nav>
-  <button data-t="intro">Pengenalan</button><button data-t="modul">10 Modul</button><button data-t="kartu">Flashcard</button><button data-t="dokkai">読解</button><button data-t="choukai">聴解・聴読解</button>
+  <button data-t="kartu">Flashcard</button><button data-t="silabus">Silabus</button><button data-t="ujian">Ujian</button><button data-t="choukai">聴解・聴読解</button><button data-t="intro">Pengenalan</button><button data-t="modul">10 Modul</button>
 </nav>
+
+<section id="kartu">
+  <p>Memakai mesin hafalan yang sama dengan situs utama: flashcard geser, matching, pilihan ganda, dan jadwal ulang FSRS.</p>
+  <div class="row"><label for="isi">Materi</label><select id="isi"></select></div>
+  <div class="row"><label for="mode">Mode</label><select id="mode"><option value="flashcard">🃏 Flashcard</option><option value="matching">🔗 Matching</option><option value="multiple">✅ Pilihan ganda</option></select>
+    <label for="arah">Arah</label><select id="arah"><option value="jp2id">Jepang → Indonesia</option><option value="id2jp">Indonesia → Jepang</option></select></div>
+  <div class="row"><label for="jml">Jumlah (0 = semua)</label><input type="number" id="jml" min="0" value="20" style="width:90px">
+    <label><input type="checkbox" id="acak" checked> Diacak</label></div>
+  <button id="mulai" style="width:100%">▶ Mulai hafalan</button>
+</section>
+
+<section id="silabus">
+  <p>12 hari: kotoba, kanji dari kotoba hari itu, dan bunpou bisnis. Centang kalau sudah selesai.</p>
+  <p id="progres"></p>
+  <div id="hari"></div>
+</section>
+
+<section id="ujian">
+  <div id="menu">
+    <p>Soal 読解 buatan sendiri, 30 soal, 30 menit. Boleh lompat soal, nilai keluar setelah dikumpulkan.</p>
+    <div class="row" id="daftarPaket"></div>
+    <p>Simulasi penuh 80 soal: kerjakan 聴解・聴読解 (50 soal) lewat lembar jawab di tab <b>聴解・聴読解</b>, lalu satu paket di sini.</p>
+    <p id="riwayat"></p>
+  </div>
+  <div id="kerja" hidden>
+    <div class="row"><span id="jam"></span><button id="kumpul">Kumpulkan</button><button id="keluar">← Daftar paket</button></div>
+    <p id="nilai"></p>
+    <div class="row" id="nomor"></div>
+    <div id="lembar" class="box"></div>
+    <div class="row"><button id="sblm">← Sebelumnya</button><button id="brkt">Berikutnya →</button></div>
+  </div>
+</section>
+
+<section id="choukai">
+  <div class="box">Audio di sini suara asli, tanpa suara sintetis. Foto, soal, dan kuncinya ada di sumber masing-masing.
+    <ol>
+      <li><a href="https://www.kanken.or.jp/bjt/about/level_sample/sample01/">Contoh resmi 聴解</a></li>
+      <li><a href="https://www.kanken.or.jp/bjt/about/level_sample/sample02/">Contoh resmi 聴読解</a></li>
+      <li><a href="https://www.3anet.co.jp/np/resrcs/497120/">Unduh MP3 buku 3A</a> (gratis), lalu putar di bawah.</li>
+    </ol>
+  </div>
+  <h2>Pemutar audio kamu</h2>
+  <p>Ekstrak zip-nya dulu, lalu pilih file MP3. File hanya dibaca di perangkat ini.</p>
+  <input type="file" id="file" accept="audio/*" multiple>
+  <div class="row"><select id="track" aria-label="Track"></select>
+    <label>Kecepatan <select id="rate"><option>0.75</option><option>0.9</option><option selected>1</option><option>1.15</option></select></label>
+    <label><input type="checkbox" id="loop"> Ulang</label></div>
+  <audio id="audio" controls></audio>
+  <h2>Lembar jawab</h2>
+  <p>Jawab sambil mendengarkan. Setelah selesai, ketik kunci dari buku (contoh: 3142…) untuk menghitung nilai.</p>
+  <div class="row"><label for="banyak">Jumlah soal</label><input type="number" id="banyak" min="1" max="100" value="50" style="width:90px"><button id="kosongkan">Kosongkan</button></div>
+  <div id="jawab"></div>
+  <p><label for="kunci">Kunci jawaban</label><input type="text" id="kunci" inputmode="numeric"></p>
+  <p id="hasilDengar"></p>
+  <h2>Playlist YouTube</h2>
+  <select id="pl" aria-label="Playlist"></select>
+  <iframe id="yt" title="Playlist YouTube" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p><a id="ytlink" target="_blank" rel="noopener">Buka di YouTube</a></p>
+</section>
 
 <section id="intro">
   <div class="box"><b>BJT (ビジネス日本語能力テスト)</b> mengukur kemampuan bahasa Jepang di situasi kerja. Penyelenggaranya 日本漢字能力検定協会 (Kanken). Ujiannya di komputer, pilihan ganda 4 opsi, <b>80 soal</b>. Tidak ada lulus/gagal, hanya skor dan level.</div>
@@ -49,7 +109,7 @@
   <h2>Ujian di mana dan cara daftar</h2>
   <ul>
     <li>Di test center Pearson VUE, di Jepang dan luar Jepang.</li>
-    <li>Daftar: buat akun di <a href="https://www.pearsonvue.com/jp/ja/bjt.html">Pearson VUE BJT</a>, pilih center dan jadwal, bayar pakai kartu kredit. Nama harus sama dengan kartu identitas.</li>
+    <li>Daftar di <a href="https://www.pearsonvue.com/jp/ja/bjt.html">Pearson VUE BJT</a>, bayar pakai kartu kredit. Nama harus sama dengan kartu identitas.</li>
     <li>Biaya: Jepang 8.000 yen, Indonesia USD 25 (<a href="https://www.kanken.or.jp/bjt/english/data/20260401_BJT_TestFeelist.pdf">daftar biaya April 2026</a>).</li>
     <li>Test center Jakarta belum terkonfirmasi dari sumber resmi. <a href="https://wsr.pearsonvue.com/testtaker/find/testcenter/BJT?locale=en_US">Cek di pencari test center</a>.</li>
     <li>Ubah/batal sampai 24 jam sebelumnya. Ujian ulang setelah 3 bulan.</li>
@@ -58,7 +118,7 @@
 </section>
 
 <section id="modul">
-  <p>Sembilan buku dan satu sumber gratis resmi. Yang dicek hanya data terbitan (judul, penerbit, audio); isi bukunya belum dibaca.</p>
+  <p>Sembilan buku dan satu sumber gratis resmi.</p>
   <div class="scroll"><table id="daftar">
     <tr><th>Modul</th><th>Bagian</th><th>Audio / catatan</th></tr>
     <tr><td><a href="https://www.kanken.or.jp/bjt/about/level_sample/">Contoh soal resmi BJT</a> (gratis)</td><td>semua</td><td>video dan kunci jawaban</td></tr>
@@ -74,156 +134,8 @@
   </table></div>
 </section>
 
-<section id="kartu">
-  <p>Disusun menurut tema yang lazim di situasi BJT. Ini bukan statistik frekuensi resmi.</p>
-  <select id="tema" aria-label="Tema"></select> <button id="acak">Acak</button> <button id="hafal">Sudah hafal ✓</button> <button id="reset">Ulangi semua</button>
-  <button id="card" aria-live="polite"></button>
-  <button id="prev">← Sebelumnya</button> <button id="next">Berikutnya →</button> <span id="info"></span>
-</section>
-
-<section id="dokkai">
-  <p>40 soal latihan buatan sendiri: format bagian 読解 (10 + 10 + 10) plus 10 pola lanjutan. Bukan soal dari buku atau ujian asli.</p>
-  <div class="box"><b>Strategi waktu:</b> 語彙・文法 dan 表現読解 sekitar 15 detik per soal, 総合読解 sekitar 2 menit per soal. Di surat resmi, lewati salam: situasi ada setelah <b>さて</b>, permintaan setelah <b>つきましては</b>, tambahan setelah <b>なお</b>.</div>
-  <button id="ulang">Ulangi dari awal</button> <b id="skor"></b>
-  <div id="soal"></div>
-</section>
-
-<section id="choukai">
-  <div class="box">Soal dengar di sini memakai suara asli dari penerbit dan penyelenggara, tanpa suara sintetis. Foto, soal, dan kuncinya ada di sumber masing-masing.
-    <ol>
-      <li><a href="https://www.kanken.or.jp/bjt/about/level_sample/sample01/">Contoh resmi 聴解</a></li>
-      <li><a href="https://www.kanken.or.jp/bjt/about/level_sample/sample02/">Contoh resmi 聴読解</a></li>
-      <li><a href="https://www.3anet.co.jp/np/resrcs/497120/">Unduh MP3 buku 3A</a> (gratis), lalu putar di bawah.</li>
-    </ol>
-  </div>
-  <h2>Playlist YouTube (suara asli pengajar)</h2>
-  <select id="pl" aria-label="Playlist"></select>
-  <iframe id="yt" title="Playlist YouTube" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  <p><a id="ytlink" target="_blank" rel="noopener">Buka di YouTube</a></p>
-  <h2>Pemutar audio kamu</h2>
-  <p>Ekstrak zip-nya dulu, lalu pilih file MP3. File hanya dibaca di perangkat ini, tidak diunggah.</p>
-  <input type="file" id="file" accept="audio/*" multiple>
-  <p><select id="track" aria-label="Track"></select>
-    <label>Kecepatan <select id="rate"><option>0.75</option><option>0.9</option><option selected>1</option><option>1.15</option></select></label>
-    <label><input type="checkbox" id="loop"> Ulang</label></p>
-  <audio id="audio" controls></audio>
-  <p><label for="catatan">Catatan / jawaban untuk track ini</label><textarea id="catatan" rows="6"></textarea></p>
-</section>
-
 <script src="data.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const el = (tag, text, cls) => Object.assign(document.createElement(tag), {textContent: text || "", className: cls || ""});
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-
-// tab
-function tab(t) {
-  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== t);
-  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
-}
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.t));
-tab("intro");
-
-// flashcard
-let hafal = load("bjt-hafal", []), deck = [], i = 0, balik = false;
-["Semua", ...Object.keys(VOCAB)].forEach(t => $("tema").add(new Option(t)));
-function muat() {
-  const t = $("tema").value;
-  deck = (t === "Semua" ? Object.values(VOCAB).flat() : VOCAB[t]).filter(v => !hafal.includes(v[0]));
-  i = 0; tampil();
-}
-function tampil() {
-  balik = false;
-  const v = deck[i];
-  $("card").replaceChildren(v ? v[0] : "Semua sudah hafal 🎉");
-  $("info").textContent = v ? `${i + 1}/${deck.length} · hafal ${hafal.length}` : "";
-}
-$("card").onclick = () => {
-  const v = deck[i]; if (!v) return;
-  balik = !balik;
-  if (balik) $("card").replaceChildren(v[0], el("small", v[1]), el("small", v[2])); else tampil();
-};
-const geser = n => { if (deck.length) { i = (i + n + deck.length) % deck.length; tampil(); } };
-$("prev").onclick = () => geser(-1);
-$("next").onclick = () => geser(1);
-$("acak").onclick = () => { shuffle(deck); i = 0; tampil(); };
-$("hafal").onclick = () => { if (!deck[i]) return; hafal.push(deck[i][0]); save("bjt-hafal", hafal); deck.splice(i, 1); if (i >= deck.length) i = 0; tampil(); };
-$("reset").onclick = () => { hafal = []; save("bjt-hafal", hafal); muat(); };
-$("tema").onchange = muat;
-muat();
-
-// soal 読解
-function latihan() {
-  let benar = 0, jawab = 0, no = 0;
-  const total = Object.values(SOAL).flat().length;
-  $("skor").textContent = `0 benar dari 0 dijawab (${total} soal)`;
-  $("soal").replaceChildren();
-  for (const [judul, list] of Object.entries(SOAL)) {
-    $("soal").append(el("h2", judul));
-    for (const s of list) {
-      const box = el("div", "", "box");
-      if (s.p) box.append(el("p", s.p, "passage"));
-      box.append(el("p", `${++no}. ${s.q}`));
-      const exp = el("p", s.e); exp.hidden = true;
-      const tombol = shuffle([...s.o]).map(o => {
-        const b = el("button", o, "opt");
-        b.onclick = () => {
-          const ok = o === s.o[0];
-          tombol.forEach(x => { x.disabled = true; if (x.textContent === s.o[0]) x.classList.add("ok"); });
-          if (!ok) b.classList.add("no");
-          benar += ok; jawab++; exp.hidden = false;
-          $("skor").textContent = `${benar} benar dari ${jawab} dijawab (${total} soal)`;
-        };
-        return b;
-      });
-      box.append(...tombol, exp);
-      $("soal").append(box);
-    }
-  }
-}
-$("ulang").onclick = latihan;
-latihan();
-
-// playlist YouTube
-[["ビジネス日本語 — Meshclass","PLkHEeWXju_r4eeLYIW05AWJkkylyFOVKM"],
- ["Business Japanese — Marina","PLHuF2kLQvlSUIwtdk4DLWVMU8aXcGsMTd"],
- ["ビジネス日本語 — UJS","PLOpG6qwwmWL-iSByKf0UqQl6dEQItRW8f"],
- ["しごとの日本語 — じゃぱすた","PLlpVIbtDLEPVIDWFRSWxL5EU5VQiC00WQ"],
- ["ビジネス日本語 & 文化 — Arai Academy","PLPQ5oki5hQdsvLYyZG_qIufAKr9Yn8GiL"],
- ["BJT — nihongo class","PL0NV2hsu0fB-UfRiQ9bhW5sOVxJUNvleJ"],
- ["仕事の日本語・敬語 — kt Japanese Learning","PL102pOGCTgO-6KPNjvzvB6fJJvXoJaqPw"],
- ["ビジネス日本語会話 — mirai sensei","PLIm6EWIP99E79yIwotEfEFzF9bOzUMgbd"],
- ["Shadowing — Haru Sensei","PLe_2fLQK424hl6RhGcaksHPN1xDSGxwsE"]
-].forEach(([n, id]) => $("pl").add(new Option(n, id)));
-const playlist = () => {
-  $("yt").src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + $("pl").value;
-  $("ytlink").href = "https://www.youtube.com/playlist?list=" + $("pl").value;
-};
-$("pl").onchange = playlist;
-playlist();
-
-// pemutar audio lokal
-let files = [], url = "";
-const catatanKey = () => "bjt-catatan:" + (files[$("track").selectedIndex]?.name || "");
-function putar() {
-  const f = files[$("track").selectedIndex]; if (!f) return;
-  URL.revokeObjectURL(url);
-  url = URL.createObjectURL(f);
-  $("audio").src = url;
-  $("audio").playbackRate = +$("rate").value;
-  $("catatan").value = load(catatanKey(), "");
-}
-$("file").onchange = () => {
-  files = [...$("file").files].sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
-  $("track").replaceChildren(...files.map(f => new Option(f.name)));
-  putar();
-};
-$("track").onchange = putar;
-$("rate").onchange = () => $("audio").playbackRate = +$("rate").value;
-$("loop").onchange = () => $("audio").loop = $("loop").checked;
-$("catatan").oninput = () => save(catatanKey(), $("catatan").value);
-</script>
+<script src="paket.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
