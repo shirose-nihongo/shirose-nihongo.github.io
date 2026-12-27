@@ -136,7 +136,7 @@ const PINTU_AULA = [["kana", 17.1, 33.4, "Ruang Hiragana・Katakana"], ["n5", 25
 export const SCENES = {
   // luas = lebar peta dalam px: peta lebih besar dari layar, kamera mengikuti karakter (bisa dijelajahi)
   kerajaan: {
-    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shirose Sendagi", spawn: [71.5, 52.5], spawnDari: { sudou: [39, 10], nezu: [96.5, 58], yushima: [96.5, 58], ochanomizu: [96.5, 58], otemachi: [96.5, 58], sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], akihabara: [7.6, 75.7], asakusa: [7.6, 75.7], haneda: [7.6, 75.7], shibuya: [7.6, 75.7], shinjuku: [7.6, 75.7], pelabuhan: [7.6, 75.7] }, warga: WARGA.kerajaan,
+    bg: "sendagi/kerajaan", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Sendagi · Shirose Tokyo", spawn: [71.5, 52.5], spawnDari: { sudou: [39, 10], nezu: [96.5, 58], yushima: [96.5, 58], ochanomizu: [96.5, 58], otemachi: [96.5, 58], sekolah: [7.6, 75.7], ueno: [7.6, 75.7], tokyotower: [7.6, 75.7], akihabara: [7.6, 75.7], asakusa: [7.6, 75.7], haneda: [7.6, 75.7], shibuya: [7.6, 75.7], shinjuku: [7.6, 75.7], pelabuhan: [7.6, 75.7] }, warga: WARGA.kerajaan,
     titik: [
       { x: 66.9, y: 51.8, aksi: "masuk", ke: "halaman", label: "Shirose House" },
       { x: 18.0, y: 85.7, aksi: "masuk", ke: "konbini", label: "Shirose Mart" },
@@ -1537,7 +1537,7 @@ const DN = window.DN = {
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
         <small>Lagunya otomatis mengikuti tempat.</small></div>
       ${document.documentElement.requestFullscreen ? `<button class="btn ghost" style="display:block;width:100%;margin-top:10px" onclick="DN.layar()">⛶ ${document.fullscreenElement ? "Keluar dari layar penuh" : "Layar penuh"}</button>` : ""}
-      <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari mode Shirose Sendagi</button>
+      <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari Shirose Tokyo</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
   keHalaman(r) { DN.tutupDlg(); jalankan({ aksi: "route", route: r }); },

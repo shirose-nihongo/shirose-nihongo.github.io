@@ -12,7 +12,7 @@ export const RUTE = [
   ["akihabara", "秋葉原[あきはばら]", "Akihabara", "Akihabara · Kota Elektronik"],
   ["asakusa", "浅草[あさくさ]", "Asakusa", "Asakusa · Kuil Sensoji"],
   ["ueno", "上野公園[うえのこうえん]", "Ueno Kōen", "Taman Ueno · Kolam Shinobazu"],
-  ["kerajaan", "千駄木[せんだぎ]", "Sendagi", "Shirose Sendagi · rumahmu"],
+  ["kerajaan", "千駄木[せんだぎ]", "Sendagi", "Sendagi · rumahmu"],
   ["pelabuhan", "白瀬[しろせ]の港[みなと]", "Shirose no minato", "Pelabuhan Shirose"],
   ["pulau", "特定技能[とくていぎのう]の島[しま]", "Tokutei ginō no shima", ""],
 ];
