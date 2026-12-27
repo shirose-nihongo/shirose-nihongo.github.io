@@ -55,7 +55,7 @@ import { pasangBandara } from "./dunia-bandara.js?v=20261228jp1";   // baru tiba
 import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228rt1";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
-import { petaRute, pasangGeser, ID_RUTE } from "./dunia-rute.js?v=20261228jp1";   // peta rute kereta & bus: ketuk tujuan
+import { petaRute, pasangGeser, ID_RUTE } from "./dunia-rute.js?v=20261228pt1";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img

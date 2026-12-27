@@ -1,80 +1,63 @@
-/* DUNIA — peta rute: peta Jepang besar yang bisa digeser. Tiap tempat punya ikon + nama dan berjauhan supaya tidak bertumpuk.
- * Kiri: pulau-pulau Jepang dengan tempat di luar Tokyo (Fuji, Kyoto, Nara, Osaka, Miyajima). Kanan: Tokyo & sekitarnya diperbesar.
- * Ketuk kartu tempat untuk naik ke sana (DN.naik). Di bawah peta: bus kota Shirose, daftar semua tempat. */
+/* DUNIA — peta rute: peta bergambar (aset dari Radit) yang bisa digeser, dua lembar:
+ * Tokyo (utama): semua tempat yang bisa dikunjungi, termasuk Yokohama & Kamakura. Ketuk penanda untuk naik ke sana (DN.naik).
+ * Jepang: kota di luar Tokyo hanya ditandai "segera hadir" dan belum bisa dikunjungi.
+ * Di bawah peta: bus kota Shirose, daftar semua tempat. Posisi penanda dalam piksel gambar asli. */
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ASET = "./assets/dunia/peta-rute/";
+const PETA = { tokyo: { src: "tokyo.webp?v=1", w: 1024, h: 1024, s: 1.8 }, jepang: { src: "japan.webp?v=1", w: 1152, h: 864, s: 1.4 } };
 
-const LEBAR = 2020, TINGGI = 1250;
-/* proyeksi sederhana untuk peta Jepang (sisi kiri kanvas) */
-const K = 52, X0 = 129, Y0 = 45.7, DX = 20, DY = 120;
-const titikJp = (lat, lon) => [DX + (lon - X0) * K, DY + (Y0 - lat) * K];
-const PULAU = [
-  [[41.4, 140.1], [42.0, 140.6], [42.5, 140.4], [43.2, 140.4], [43.3, 141.3], [44.2, 141.6], [45.4, 141.7], [45.5, 142.0], [44.6, 142.8], [44.1, 144.3], [43.9, 145.3], [43.3, 145.8], [43.0, 144.8], [42.9, 143.6], [42.0, 143.3], [42.3, 142.4], [42.6, 141.6], [42.3, 140.9], [41.8, 141.1], [41.5, 140.8]],
-  [[41.5, 140.9], [41.2, 141.4], [40.5, 141.6], [39.6, 142.0], [38.9, 141.6], [38.3, 141.1], [37.8, 141.0], [36.9, 140.8], [36.0, 140.6], [35.7, 140.9], [35.1, 140.4], [34.9, 139.9], [35.3, 139.7], [35.1, 139.2], [34.6, 138.9], [34.6, 138.2], [34.7, 137.3], [34.6, 136.8], [34.3, 136.9], [33.5, 135.8], [33.5, 135.3], [34.3, 135.1], [34.6, 135.2], [34.7, 134.5], [34.4, 133.4], [34.4, 132.4], [34.0, 131.5], [33.95, 131.0], [34.4, 130.9], [34.9, 131.7], [35.5, 132.6], [35.6, 133.3], [35.5, 134.3], [35.7, 135.2], [35.6, 135.9], [36.3, 136.1], [37.0, 136.7], [37.5, 137.3], [37.0, 137.0], [36.8, 137.3], [37.1, 138.2], [37.9, 139.0], [38.5, 139.5], [39.5, 140.0], [40.4, 139.9], [41.2, 140.2]],
-  [[34.2, 132.9], [34.4, 133.6], [34.3, 134.6], [33.9, 134.7], [33.3, 134.2], [32.7, 133.0], [33.0, 132.5], [33.5, 132.4]],
-  [[33.9, 130.9], [33.6, 130.4], [33.5, 129.8], [33.0, 129.6], [32.6, 129.7], [32.2, 130.1], [31.4, 130.2], [31.0, 130.7], [31.4, 131.4], [32.0, 131.5], [32.9, 131.9], [33.6, 131.7]],
-];
-
-/* tempat di luar Tokyo: [id, nama, ikon, lat, lon, letak kartu x, y] — kartu diberi garis ke titik aslinya */
-const LUAR = [
-  ["fuji", "Gunung Fuji · Kawaguchiko", "🗻", 35.36, 138.73, 600, 700],
-  ["kinkakuji", "Kyoto · Kinkakuji", "🍂", 35.04, 135.73, 250, 360],
-  ["fushimi", "Kyoto · Fushimi Inari", "🦊", 34.97, 135.77, 455, 455],
-  ["nara", "Nara", "🦌", 34.68, 135.84, 370, 830],
-  ["osakajo", "Osaka · Istana", "🏯", 34.69, 135.53, 150, 470],
-  ["dotonbori", "Osaka · Dōtonbori", "🦀", 34.67, 135.50, 215, 760],
-  ["miyajima", "Hiroshima · Miyajima", "⛩️", 34.30, 132.32, 30, 640],
-];
-/* Tokyo & sekitarnya diperbesar (kotak kanan): [id, nama, ikon, x, y] — disusun mengikuti arah aslinya, tapi direnggangkan */
-const TX = 960, TY = 40;
+/* [id, nama, ikon (file svg di ikon/ atau emoji), x, y] dalam piksel gambar tokyo (1024×1024) */
 const TOKYO = [
-  ["ikebukuro", "Ikebukuro", "🦉", 90, 150], ["sekolah", "Sekolah Shirose", "🏫", 250, 250], ["sudou", "Sudou Kōen", "🌳", 330, 120],
-  ["kerajaan", "Sendagi · rumahmu", "🏠", 470, 190], ["nezu", "Nezu", "⛩️", 500, 300], ["ueno", "Ueno", "🌸", 680, 230],
-  ["asakusa", "Asakusa", "🏮", 790, 150], ["skytree", "Skytree", "🌆", 800, 300], ["yushima", "Yushima", "🎓", 450, 410],
-  ["ameyoko", "Ameyoko", "🛍️", 650, 360], ["akihabara", "Akihabara", "🎮", 660, 480], ["ochanomizu", "Shin-Ochanomizu", "🎸", 420, 510],
-  ["shinjuku", "Shinjuku", "🌃", 80, 420], ["harajuku", "Harajuku", "🎀", 100, 560], ["shibuya", "Shibuya", "🚦", 140, 690],
-  ["otemachi", "Tokyo · Otemachi", "🚉", 560, 610], ["tokyotower", "Tokyo Tower", "🗼", 360, 720], ["tsukiji", "Tsukiji", "🍣", 650, 730],
-  ["taman1", "Maihama · Taman Shirose", "🎢", 790, 600], ["odaiba", "Odaiba", "🎡", 610, 850], ["pelabuhan", "Pelabuhan SSW", "⛵", 790, 920],
-  ["haneda", "Bandara Haneda", "✈️", 470, 1000], ["yokohama", "Yokohama", "⚓", 220, 1010], ["kamakura", "Kamakura", "🌊", 60, 1085],
+  ["ikebukuro", "Ikebukuro", "yamanote-train", 345, 245], ["sudou", "Sudou Kōen", "sudou-koen", 450, 205], ["sekolah", "Sekolah Shirose", "sekolah", 400, 300],
+  ["kerajaan", "Sendagi · rumahmu", "sendagi-home", 515, 270], ["nezu", "Nezu", "torii", 545, 325], ["ueno", "Ueno", "ueno", 620, 280],
+  ["asakusa", "Asakusa", "asakusa", 705, 290], ["yushima", "Yushima", "🎓", 530, 380], ["ameyoko", "Ameyoko", "🛍️", 625, 350],
+  ["skytree", "Skytree", "skytree", 720, 400], ["ochanomizu", "Shin-Ochanomizu", "🎸", 470, 420], ["akihabara", "Akihabara", "akihabara", 580, 420],
+  ["otemachi", "Tokyo · Otemachi", "yamanote-train", 560, 480], ["shinjuku", "Shinjuku", "shinjuku", 310, 440], ["harajuku", "Harajuku", "🎀", 325, 520],
+  ["shibuya", "Shibuya", "🚦", 345, 600], ["tokyotower", "Tokyo Tower", "tokyo-tower", 455, 575], ["tsukiji", "Tsukiji", "🍣", 600, 555],
+  ["taman1", "Maihama · Taman Shirose", "maihama", 890, 640], ["odaiba", "Odaiba", "odaiba", 660, 740], ["pelabuhan", "Pelabuhan SSW", "pelabuhan", 840, 860],
+  ["haneda", "Bandara Haneda", "haneda", 600, 925], ["kamakura", "Kamakura", "kamakura", 140, 880], ["yokohama", "Yokohama", "⚓", 280, 960],
 ];
-const SEMUA = [...TOKYO.map(([id, n, i]) => [id, n, i]), ...LUAR.map(([id, n, i]) => [id, n, i])];
+/* kota di luar Tokyo, belum dibuka: [nama, ikon, x, y, letak tulisan] dalam piksel gambar jepang (1152×864) */
+const SEGERA = [
+  ["Fuji · Kawaguchiko", "fuji", 715, 560, "b"], ["Kyoto", "kinkakuji", 552, 470, "a"], ["Osaka", "osaka-castle", 480, 640, "b"],
+  ["Nara", "nara", 625, 655, "b"], ["Hiroshima · Miyajima", "torii", 325, 590, "b"],
+];
+const TOKYO_DI_JEPANG = [815, 490];
 
-const kartu = (id, n, ikon, x, y, ada, kini) => {
-  if (!ada(id)) return "";
-  const di = id === kini, isi = `<span class="dn-jp-i" aria-hidden="true">${ikon}</span><span class="dn-jp-n">${esc(n)}</span>`;
-  return di ? `<span class="dn-jp-k di" style="left:${x}px;top:${y}px">${isi}<small>kamu di sini</small></span>`
-    : `<button type="button" class="dn-jp-k" style="left:${x}px;top:${y}px" onclick="DN.naik('${id}')" aria-label="Pergi ke ${esc(n)}">${isi}</button>`;
-};
+const ikon = (i) => /^[a-z-]+$/.test(i) ? `<img src="${ASET}ikon/${i}.svg" alt="" draggable="false">` : `<b aria-hidden="true">${i}</b>`;
+const pos = (p, x, y) => `left:${(x / PETA[p].w * 100).toFixed(2)}%;top:${(y / PETA[p].h * 100).toFixed(2)}%`;
 
 /** HTML peta rute. ada(id) = petanya sudah ada; kini = id peta tempat pemain sekarang */
 export function petaRute(ada, kini) {
-  const jalur = (p) => p.map(([la, lo]) => titikJp(la, lo).map(v => v.toFixed(1)).join(",")).join(" ");
-  const [tkx, tky] = titikJp(35.68, 139.7);
-  let svg = PULAU.map(p => `<polygon points="${jalur(p)}" class="dn-jp-darat"/>`).join("");
-  svg += `<path d="M${tkx} ${tky} L${TX - 20} ${TY + 28} M${tkx} ${tky} L${TX - 20} ${TINGGI - 48}" class="dn-jp-zoom"/><circle cx="${tkx}" cy="${tky}" r="9" class="dn-jp-tk"/>`;
-  svg += `<text x="${tkx - 14}" y="${tky + 30}" class="dn-jp-lbl" text-anchor="end">東京</text>`;
-  for (const [id, , , la, lo, kx, ky] of LUAR) {
-    if (!ada(id)) continue;
-    const [x, y] = titikJp(la, lo);
-    svg += `<path d="M${tkx} ${tky} Q${(tkx + x) / 2} ${Math.max(tky, y) + 60} ${x} ${y}" class="dn-jp-shin"/><line x1="${x}" y1="${y}" x2="${kx + 20}" y2="${ky + 20}" class="dn-jp-garis"/><circle cx="${x}" cy="${y}" r="5" class="dn-jp-t"/>`;
-  }
-  svg += `<rect x="${TX - 20}" y="${TY}" width="${LEBAR - TX}" height="${TINGGI - TY - 20}" rx="28" class="dn-jp-kotak"/><text x="${TX + 10}" y="${TY + 40}" class="dn-jp-judul">東京 · Tokyo dan sekitarnya</text>`;
-  svg += `<text x="40" y="70" class="dn-jp-judul">日本 · Jepang</text><text x="40" y="100" class="dn-jp-sub">Garis putus-putus: Shinkansen dan bus jauh dari Tokyo</text>`;
-  const kartuLuar = LUAR.map(([id, n, ikon, , , x, y]) => kartu(id, n, ikon, x, y, ada, kini)).join("");
-  const kartuTokyo = TOKYO.map(([id, n, ikon, x, y]) => kartu(id, n, ikon, TX + x, TY + 40 + y, ada, kini)).join("");
-  const bus = SEMUA.filter(([id]) => ada(id)).map(([id, n]) => id === kini ? `<span class="dn-rt-c di">${esc(n)}</span>` : `<button type="button" class="dn-rt-c" onclick="DN.naik('${id}')">${esc(n)}</button>`).join("");
-  return `<div class="dn-jp" id="dn-jp" tabindex="0" aria-label="Peta Jepang, geser untuk melihat semua tempat"><div class="dn-jp-isi" style="width:${LEBAR}px;height:${TINGGI}px">
-    <svg viewBox="0 0 ${LEBAR} ${TINGGI}" width="${LEBAR}" height="${TINGGI}" aria-hidden="true">${svg}</svg>${kartuLuar}${kartuTokyo}</div></div>
-    <p class="dn-rt-ket">Geser peta untuk melihat semua tempat, lalu ketuk tempat tujuanmu.</p>
+  const t = PETA.tokyo, j = PETA.jepang;
+  const tanda = TOKYO.filter(([id]) => ada(id)).map(([id, n, i, x, y]) => id === kini
+    ? `<span class="dn-pr-m di" style="${pos("tokyo", x, y)}"><i>${ikon(i)}</i><span>${esc(n)}</span><small>kamu di sini</small></span>`
+    : `<button type="button" class="dn-pr-m" style="${pos("tokyo", x, y)}" onclick="DN.naik('${id}')" aria-label="Pergi ke ${esc(n)}"><i>${ikon(i)}</i><span>${esc(n)}</span></button>`).join("");
+  const segera = SEGERA.map(([n, i, x, y, l]) => `<span class="dn-pr-m segera l-${l}" style="${pos("jepang", x, y)}" title="${esc(n)}: segera hadir"><i>${ikon(i)}</i><span>${esc(n)}<small>segera hadir</small></span></span>`).join("");
+  const keTokyo = `<button type="button" class="dn-pr-m l-r tokyo" style="${pos("jepang", ...TOKYO_DI_JEPANG)}" onclick="document.getElementById('dn-pr-t-tokyo').click()"><i>${ikon("tokyo-tower")}</i><span>Tokyo<small>buka peta Tokyo</small></span></button>`;
+  const bus = TOKYO.filter(([id]) => ada(id)).map(([id, n]) => id === kini ? `<span class="dn-rt-c di">${esc(n)}</span>` : `<button type="button" class="dn-rt-c" onclick="DN.naik('${id}')">${esc(n)}</button>`).join("");
+  return `<div class="dn-pr-tab" role="tablist"><button type="button" role="tab" id="dn-pr-t-tokyo" class="on" data-p="tokyo">🗼 Tokyo</button><button type="button" role="tab" id="dn-pr-t-jepang" data-p="jepang">🗾 Jepang</button></div>
+    <div class="dn-jp" id="dn-jp" tabindex="0" aria-label="Peta, geser untuk melihat semua tempat">
+      <div class="dn-pr-p" data-p="tokyo" style="width:${t.w * t.s}px;height:${t.h * t.s}px;background-image:url('${ASET}${t.src}')">${tanda}</div>
+      <div class="dn-pr-p" data-p="jepang" hidden style="width:${j.w * j.s}px;height:${j.h * j.s}px;background-image:url('${ASET}${j.src}')">${keTokyo}${segera}</div>
+    </div>
+    <p class="dn-rt-ket">Geser peta untuk melihat semua tempat, lalu ketuk tempat tujuanmu. Kota di luar Tokyo segera hadir.</p>
     <div class="dn-rt-semua"><b>🚌 Bus kota Shirose · berhenti di semua tempat</b><div>${bus}</div></div>`;
 }
 
-/** sesudah peta dipasang: bisa digeser dengan mouse (sentuh & roda sudah bawaan), dan langsung menengok ke tempat pemain */
+/** sesudah peta dipasang: tab Tokyo/Jepang, geser dengan mouse (sentuh & roda sudah bawaan), dan langsung menengok ke tempat pemain */
 export function pasangGeser(kini) {
   const el = document.getElementById("dn-jp"); if (!el) return;
-  const t = TOKYO.find(r => r[0] === kini), l = LUAR.find(r => r[0] === kini);
-  const [x, y] = t ? [TX + t[3], TY + 40 + t[4]] : l ? [l[5], l[6]] : [TX + 470, TY + 230];
-  el.scrollLeft = x - el.clientWidth / 2 + 80; el.scrollTop = y - el.clientHeight / 2;
+  const tengah = (p, x, y) => { el.scrollLeft = x * PETA[p].s - el.clientWidth / 2; el.scrollTop = y * PETA[p].s - el.clientHeight / 2; };
+  const buka = (p) => {
+    document.querySelectorAll(".dn-pr-tab button").forEach(b => { const on = b.dataset.p === p; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    el.querySelectorAll(".dn-pr-p").forEach(d => { d.hidden = d.dataset.p !== p; });
+    const t = TOKYO.find(r => r[0] === kini);
+    if (p === "tokyo") tengah(p, t ? t[3] : 515, t ? t[4] : 300); else tengah(p, 640, 560);
+  };
+  document.querySelectorAll(".dn-pr-tab button").forEach(b => { b.onclick = () => buka(b.dataset.p); });
+  buka("tokyo");
   let tarik = null, geser = false;
   el.onpointerdown = (e) => { if (e.pointerType !== "mouse") return; tarik = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop }; geser = false; };
   el.onpointermove = (e) => { if (!tarik) return; const dx = e.clientX - tarik.x, dy = e.clientY - tarik.y; if (!geser && Math.hypot(dx, dy) < 6) return; geser = true; el.classList.add("tarik"); el.scrollLeft = tarik.l - dx; el.scrollTop = tarik.t - dy; };
@@ -83,13 +66,12 @@ export function pasangGeser(kini) {
   el.addEventListener("click", (e) => { if (geser) { e.stopPropagation(); e.preventDefault(); geser = false; } }, true);   // ujung geseran bukan ketukan
 }
 
-/** semua id peta di peta rute: menu kendaraan yang tujuannya semua di sini diganti peta rute */
-export const ID_RUTE = new Set(SEMUA.map(s => s[0]));
+/** semua id peta yang bisa dituju dari peta rute (kota di luar Tokyo belum dibuka) */
+export const ID_RUTE = new Set(TOKYO.map(s => s[0]));
 
-/* tes kecil: id unik, dan kartu tidak saling menimpa (kartu ±190×52 px) */
+/* tes kecil: id unik, dan penanda Tokyo tidak saling menimpa (penanda ±130×70 px sesudah diperbesar) */
 export const _uji = () => {
-  const ids = SEMUA.map(s => s[0]);
-  const kotak = [...LUAR.map(r => [r[5], r[6]]), ...TOKYO.map(r => [TX + r[3], TY + 40 + r[4]])];
-  const tabrak = kotak.some(([x, y], i) => kotak.some(([u, v], j) => j > i && Math.abs(x - u) < 190 && Math.abs(y - v) < 56));
-  return new Set(ids).size === ids.length && !tabrak && kotak.every(([x, y]) => x >= 0 && x + 190 <= LEBAR && y >= 0 && y + 52 <= TINGGI);
+  const ids = TOKYO.map(s => s[0]), s = PETA.tokyo.s;
+  const tabrak = TOKYO.some(([, , , x, y], i) => TOKYO.some(([, , , u, v], k) => k > i && Math.abs(x - u) * s < 130 && Math.abs(y - v) * s < 70));
+  return new Set(ids).size === ids.length && !tabrak;
 };

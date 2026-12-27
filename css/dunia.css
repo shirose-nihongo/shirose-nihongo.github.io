@@ -697,3 +697,28 @@ body:has(#dn-root) #sv-bar{display:none!important}
 .dn-jp-i{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#eef4fb;font-size:21px}
 .dn-jp-k.di{border-color:#e0245e;box-shadow:0 3px 0 #e0245e;cursor:default;flex-wrap:wrap}
 .dn-jp-k.di small{flex-basis:100%;margin:-2px 0 0 44px;color:#e0245e;font-weight:700;font-size:11px}
+
+/* titik merah kosakata: hanya muncul di mode Immerse, di semua peta dan ruangan */
+.dn-stage .dn-kt-t{display:none}
+.dn-lihat .dn-stage .dn-kt-t{display:block}
+
+/* peta rute bergambar: tab Tokyo / Jepang (js/dunia-rute.js) */
+.dn-pr-tab{display:flex;gap:6px;margin:8px 0 0}
+.dn-pr-tab button{flex:1;font:600 13px var(--font-sans,sans-serif);padding:7px 10px;border-radius:999px;border:2px solid #161b36;background:#fff;color:#161b36;cursor:pointer}
+.dn-pr-tab button.on{background:#161b36;color:#fff}
+.dn-pr-p{position:relative;background-size:100% 100%;background-repeat:no-repeat}
+.dn-pr-p[hidden]{display:none}
+.dn-pr-m{position:absolute;transform:translate(-50%,-22px);display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;cursor:pointer;font:700 13px/1.15 var(--font-sans,sans-serif);color:#161b36;text-align:center}
+.dn-pr-m i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 0 #161b36,0 0 0 2px #161b36}
+.dn-pr-m i img{width:44px;height:44px;display:block}
+.dn-pr-m i b{font-size:24px;font-weight:400}
+.dn-pr-m>span{padding:2px 8px;border-radius:999px;background:#fffffff0;box-shadow:0 1px 3px rgba(0,0,0,.35);white-space:nowrap}
+.dn-pr-m small{display:block;font-size:10.5px;font-weight:700;color:#e0245e}
+.dn-pr-m:hover i,.dn-pr-m:focus-visible i{box-shadow:0 2px 0 #161b36,0 0 0 3px #ffd84a}
+.dn-pr-m:focus-visible{outline:none}
+.dn-pr-m.di{cursor:default}.dn-pr-m.di i{box-shadow:0 0 0 3px #e0245e}
+.dn-pr-m.segera{cursor:default;filter:grayscale(.35)}
+.dn-pr-m.segera small{color:#5a5f70}
+.dn-pr-m.l-k{flex-direction:row-reverse;transform:translate(calc(-100% + 22px),-22px)}
+.dn-pr-m.l-a{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 22px))}
+.dn-pr-m.l-r{flex-direction:row;transform:translate(-22px,-22px)}
