@@ -1,18 +1,21 @@
 /* DUNIA — suara karakter (rekaman di assets/dunia/suara/<id>.mp3, daftar teksnya di dunia-kalimat.js). Klip diunduh saat dibutuhkan saja; musik otomatis mengecil selama suara diputar (musik.js). */
-import { NPC, lawanNpc } from "./dunia-npc.js?v=20261233d";
+import { NPC, lawanNpc } from "./dunia-npc.js?v=20261240a";
 const K = "shirose-dunia-suara", CEWEK = new Set(["penjahit", "penjaga-buku", "penata-rias", "pendeta"]);
 const TEKS = {};   // id klip -> kalimatnya: tempat baru yang belum direkam dibacakan suara bawaan perangkat
 export const kunci = (s) => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; const id = h.toString(36); TEKS[id] = s; return id; };
 export const aktif = () => localStorage.getItem(K) !== "0";
 export const setAktif = (b) => { localStorage.setItem(K, b ? "1" : "0"); if (!b) alat?.pause(); };
 /** "c" = suara cowok, "w" = suara cewek; id kosong = pemain */
-export const suaraNpc = (id) => (CEWEK.has(id) || (NPC[id] && lawanNpc(id).kar?.body === "female") ? "w" : "c");
+/** akhiran klip kalimat suasana: "w" cewek, "c" cowok muda, "c2" dewasa, "c3" kakek (rekaman: tools/dunia-kyoto/cakap.py) */
+const DEWASA = /^(raja|pandai-besi|gen|takumi|haruto|daehyun|ryu|kazuki|tsubasa)$/, TUA = /^(haru|lapakbuku|guru)$/;
+export const klipNpc = (id) => suaraNpc(id) === "w" ? "w" : DEWASA.test(id) ? "c2" : TUA.test(id) ? "c3" : "c";
+export const suaraNpc = (id) => (id === "kaede" || CEWEK.has(id) || (NPC[id] && lawanNpc(id).kar?.body === "female") ? "w" : "c");
 
 let alat = null;   // satu elemen untuk semua klip: iPhone hanya mengizinkan elemen yang sudah pernah diputar lewat sentuhan
 export function putar(id, teks = TEKS[id], lalu = null) {   // teks = yang dibacakan suara perangkat bila klipnya tidak ada; lalu = dijalankan sesudah klip selesai
   if (!aktif()) return;
   if (teks) TEKS[id] = teks;
-  alat ||= new Audio(); alat.onerror = () => { if (teks) window.speakJP?.(teks); lalu && setTimeout(lalu, 1500); }; alat.onended = lalu; alat.src = `./assets/dunia/suara/${id}.mp3`;
+  alat ||= new Audio(); alat.onerror = () => { if (teks) window.speakJP?.(teks); lalu && setTimeout(lalu, 1500); }; alat.onended = lalu; alat.src = `./assets/dunia/suara/${id}.mp3?v=2`;
   alat.play()?.catch(() => {});   // gagal unduh / diblokir browser: permainan jalan terus tanpa suara
 }
 /** beberapa klip berurutan: pertanyaan lalu jawabannya */

@@ -20674,10 +20674,10 @@
     "question_prompt": "どの項目の話ですか？",
     "context_visual_note_id": "[資料・図表 Rekonstruksi dari Transkrip Audio]\n【経済・金融市場セミナー 配布資料（見通し項目一覧）】\n1. 景気動向の見通し（GDP成長率・個人消費・企業設備投資）\n2. 金利の今後の動向（短期利率・中長期国債利回り見通し）\n3. 株式市場の展望（日経平均・主要業種の株価トレンド）\n4. 物価とインフレ見通し（消費者物価指数・原油価格の影響）",
     "options": [
-      "1. 景気動向の見通し",
-      "2. 金利の今後の動向",
-      "3. 株式市場の展望",
-      "4. 物価とインフレ見通し"
+      "景気動向の見通し",
+      "金利の今後の動向",
+      "株式市場の展望",
+      "物価とインフレ見通し"
     ],
     "answer": 2,
     "subtitles": [
@@ -20790,25 +20790,25 @@
     "option_breakdown": [
       {
         "option": 1,
-        "text": "1. 景気動向の見通し",
+        "text": "景気動向の見通し",
         "is_correct": false,
         "reason_id": "「景気の足取り」 dan 「穏やかな景気回復傾向」 hanya disebut sebagai latar belakang penyebab, bukan topik utama yang sedang dianalisis angkanya."
       },
       {
         "option": 2,
-        "text": "2. 金利の今後の動向",
+        "text": "金利の今後の動向",
         "is_correct": true,
         "reason_id": "Tepat. Pembicara secara eksplisit membahas dua indikator suku bunga: 「短期の利率」 (bertahan di level saat ini) dan 「中長期の利回り」 (naik perlahan 0,5–0,8%)."
       },
       {
         "option": 3,
-        "text": "3. 株式市場の展望",
+        "text": "株式市場の展望",
         "is_correct": false,
         "reason_id": "Harga saham (株価が安定している) hanya disinggung sepintas sebagai faktor penstabil suku bunga jangka pendek."
       },
       {
         "option": 4,
-        "text": "4. 物価とインフレ見通し",
+        "text": "物価とインフレ見通し",
         "is_correct": false,
         "reason_id": "Risiko inflasi (急激なインフレのリスクは少なく) hanya disebut sebagai faktor pendukung prediksi kenaikan tipis imbal hasil."
       }
@@ -21624,10 +21624,10 @@
     "question_prompt": "研修に、どの教材を使いますか？",
     "context_visual_note_id": "[資料・図表 Rekonstruksi dari Transkrip Audio]\n【社内研修ファイル 教材一覧表】\n1. 『ビジネスマナー基礎と社内規定』\n   — 新卒入社者向け。敬語・名刺交換・就業規則の基本を学ぶ入門テキスト。\n2. 『企業理念と経営戦略入門』\n   — 当社の歴史・企業ビジョン・中期経営計画を理解するための講義資料。\n3. 『実践マネジメントとチーム育成』\n   — 管理職向け。部下指導・目標管理・人事評価の手法を学ぶ教材。\n4. 『キャリア棚卸し・自己分析ワーク』\n   — これまでの経験や能力を振り返り、自身の長所・短所・得意分野を具体的に確認する実践教材。",
     "options": [
-      "1. ビジネスマナー基礎と社内規定",
-      "2. 企業理念と経営戦略入門",
-      "3. 実践マネジメントとチーム育成",
-      "4. キャリア棚卸し・自己分析ワーク"
+      "ビジネスマナー基礎と社内規定",
+      "企業理念と経営戦略入門",
+      "実践マネジメントとチーム育成",
+      "キャリア棚卸し・自己分析ワーク"
     ],
     "answer": 4,
     "subtitles": [
@@ -21738,25 +21738,25 @@
     "option_breakdown": [
       {
         "option": 1,
-        "text": "1. ビジネスマナー基礎と社内規定",
+        "text": "ビジネスマナー基礎と社内規定",
         "is_correct": false,
         "reason_id": "Ditujukan untuk fresh graduate (新卒) tentang tata krama dasar, padahal peserta kali ini adalah rekrutan berpengalaman (中途採用者)."
       },
       {
         "option": 2,
-        "text": "2. 企業理念と経営戦略入門",
+        "text": "企業理念と経営戦略入門",
         "is_correct": false,
         "reason_id": "Berisi filosofi dan strategi perusahaan, bukan refleksi pengalaman dan kelebihan/kekurangan diri peserta."
       },
       {
         "option": 3,
-        "text": "3. 実践マネジメントとチーム育成",
+        "text": "実践マネジメントとチーム育成",
         "is_correct": false,
         "reason_id": "Ditujukan untuk manajer dalam membina bawahan, bukan analisis diri sebagai langkah pertama bergabung di perusahaan."
       },
       {
         "option": 4,
-        "text": "4. キャリア棚卸し・自己分析ワーク",
+        "text": "キャリア棚卸し・自己分析ワーク",
         "is_correct": true,
         "reason_id": "Tepat. Sesuai langsung dengan kalimat 「自分の経験や能力を見直して、長所や短所、得意分野を確認」 dan 「内容も具体的」."
       }
@@ -23747,10 +23747,10 @@
     "question_prompt": "どこの部分について話していますか？",
     "context_visual_note_id": "[資料・図表 Rekonstruksi dari Transkrip Audio]\n【HS建築 会社説明会パンフレット 目次構成】\n1. 会社概要・沿革（設立・資本金・所在地・代表挨拶）\n2. 主な建築実績・施工事例（商業施設・オフィス・住宅プロジェクト）\n3. 業績推移・財務ハイライト（直近5年間の売上・利益推移）\n4. 採用メッセージ・人材育成方針（応募資格・資格取得支援・職種紹介）",
     "options": [
-      "1. 会社概要・沿革",
-      "2. 主な建築実績・施工事例",
-      "3. 業績推移・財務ハイライト",
-      "4. 採用メッセージ・人材育成方針"
+      "会社概要・沿革",
+      "主な建築実績・施工事例",
+      "業績推移・財務ハイライト",
+      "採用メッセージ・人材育成方針"
     ],
     "answer": 4,
     "subtitles": [
@@ -23922,25 +23922,25 @@
     "option_breakdown": [
       {
         "option": 1,
-        "text": "1. 会社概要・沿革",
+        "text": "会社概要・沿革",
         "is_correct": false,
         "reason_id": "Tidak disebutkan informasi profil dasar perusahaan seperti tahun berdiri, modal, alamat kantor, atau sejarah perusahaan."
       },
       {
         "option": 2,
-        "text": "2. 主な建築実績・施工事例",
+        "text": "主な建築実績・施工事例",
         "is_correct": false,
         "reason_id": "Tidak ada pembahasan contoh proyek bangunan atau portofolio konstruksi yang telah diselesaikan."
       },
       {
         "option": 3,
-        "text": "3. 業績推移・財務ハイライト",
+        "text": "業績推移・財務ハイライト",
         "is_correct": false,
         "reason_id": "Tidak ada penyebutan angka omzet, laba, maupun grafik kinerja keuangan."
       },
       {
         "option": 4,
-        "text": "4. 採用メッセージ・人材育成方針",
+        "text": "採用メッセージ・人材育成方針",
         "is_correct": true,
         "reason_id": "Tepat. Membahas kriteria pelamar, subsidi sertifikasi, peningkatan kompensasi, variasi bidang kerja, dan ajakan bergabung."
       }
@@ -24002,10 +24002,10 @@
     "question_prompt": "予定表のどの部分について話していますか？",
     "context_visual_note_id": "[資料・図表 Rekonstruksi dari Transkrip Audio]\n【高田建設 工事進行予定表（お客様：山田様邸）】\n| 番号 | 予定日（現在：5月第2週） | 工程内容 | 備考 |\n| :---: | :---: | :--- | :--- |\n| 1 | 5月14日（木・今週） | メーカー資材・設備納品 | 現場搬入予定 |\n| 2 | 5月11日（月・今週初） | 解体・基礎準備 | 完了済み |\n| 3 | 5月22日（金・来週末） | 内装仕上げ工事 | 職人手配済み |\n| 4 | 5月29日（金・月末） | 最終検査・お引き渡し | 施主立会い |",
     "options": [
-      "1. メーカー資材・設備の納品（今週予定）",
-      "2. 解体・基礎準備（週初完了）",
-      "3. 内装仕上げ工事（来週末予定）",
-      "4. 最終検査・お引き渡し（月末予定）"
+      "メーカー資材・設備の納品（今週予定）",
+      "解体・基礎準備（週初完了）",
+      "内装仕上げ工事（来週末予定）",
+      "最終検査・お引き渡し（月末予定）"
     ],
     "answer": 1,
     "subtitles": [
@@ -24160,25 +24160,25 @@
     "option_breakdown": [
       {
         "option": 1,
-        "text": "1. メーカー資材・設備の納品（今週予定）",
+        "text": "メーカー資材・設備の納品（今週予定）",
         "is_correct": true,
         "reason_id": "Tepat. Sesuai langsung dengan 「メーカーから納品が遅れる」「今週は無理で週明けになってしまう」."
       },
       {
         "option": 2,
-        "text": "2. 解体・基礎準備（週初完了）",
+        "text": "解体・基礎準備（週初完了）",
         "is_correct": false,
         "reason_id": "Tahap pembongkaran/persiapan sudah selesai dan bukan pengiriman barang dari produsen."
       },
       {
         "option": 3,
-        "text": "3. 内装仕上げ工事（来週末予定）",
+        "text": "内装仕上げ工事（来週末予定）",
         "is_correct": false,
         "reason_id": "Ini adalah pekerjaan pengerjaan interior akhir pekan depan, bukan jadwal pengiriman minggu ini."
       },
       {
         "option": 4,
-        "text": "4. 最終検査・お引き渡し（月末予定）",
+        "text": "最終検査・お引き渡し（月末予定）",
         "is_correct": false,
         "reason_id": "Serah terima akhir bulan adalah jadwal akhir yang justru diupayakan agar keterlambatan sebelumnya bisa dikejar (取り返せる)."
       }
@@ -27143,10 +27143,10 @@
     "question_prompt": "男の人と女の人が話しています。女の人は文書のどこを直しますか。",
     "context_visual_note_id": "[資料・図表 Rekonstruksi dari Transkrip Audio]\n【メール下書き：ミーティングのお知らせ】\n関係各位　定例ミーティングを下記の通り開催いたします。\n------------------------------------------------------------\n① 日時：5月15日（木）14:00〜15:30\n② 場所：本社ビル 5階 第2会議室\n③ 議題（項目）：\n　 ・今期プロモーション計画の進捗報告\n　 ・新商品の位置付けについて（企画部との調整案件）\n④ 出席対象：営業部・企画部 担当者\n------------------------------------------------------------",
     "options": [
-      "① 日時（開催日を次回に延期する）",
-      "② 場所（別の会議室に変更する）",
-      "③ 議題（「新商品の位置付けについて」を削除し、項目を1つにする）",
-      "④ 出席対象（企画部を削除する）"
+      "日時（開催日を次回に延期する）",
+      "場所（別の会議室に変更する）",
+      "議題（「新商品の位置付けについて」を削除し、項目を1つにする）",
+      "出席対象（企画部を削除する）"
     ],
     "answer": 3,
     "subtitles": [
@@ -27272,25 +27272,25 @@
     "option_breakdown": [
       {
         "option": 1,
-        "text": "① 日時（開催日を次回に延期する）",
+        "text": "日時（開催日を次回に延期する）",
         "is_correct": false,
         "reason_id": "Rapat tidak ditunda secara keseluruhan; hanya satu topik saja (「この件だけ」) yang dibawa ke rapat berikutnya."
       },
       {
         "option": 2,
-        "text": "② 場所（別の会議室に変更する）",
+        "text": "場所（別の会議室に変更する）",
         "is_correct": false,
         "reason_id": "Tidak ada pembicaraan mengenai perubahan ruang rapat."
       },
       {
         "option": 3,
-        "text": "③ 議題（「新商品の位置付けについて」を削除し、項目を1つにする）",
+        "text": "議題（「新商品の位置付けについて」を削除し、項目を1つにする）",
         "is_correct": true,
         "reason_id": "Tepat. Sesuai ucapan 「この件だけ次回の会議に持ち越そう」 dan 「この部分、項目は一つってことですね」."
       },
       {
         "option": 4,
-        "text": "④ 出席対象（企画部を削除する）",
+        "text": "出席対象（企画部を削除する）",
         "is_correct": false,
         "reason_id": "Tidak ada instruksi menghapus Departemen Perencanaan dari daftar peserta; yang dihapus hanyalah satu poin agenda."
       }
@@ -27641,10 +27641,10 @@
     "question_prompt": "留守番電話に取引先からメッセージが入っていました。請求書控えのどこを確認しますか。",
     "context_visual_note_id": "[資料・図表 Rekonstruksi dari Transkrip Audio]\n【請求書控え（宛先：朝日工業株式会社 御中）】\n--------------------------------------------------------------------\nNo. | 品名       | 請求数量 | 単価      | 金額\n--------------------------------------------------------------------\n ① | 部品A-100  |   800    |   500円   | 400,000円  ← 600より多い！\n ② | 部品B-200  |   600    | 1,000円   | 600,000円  （既に600）\n ③ | 部品C-300  |   400    |   800円   | 320,000円  （600未満）\n ④ | 部品D-400  |   250    | 1,200円   | 300,000円  （600未満）\n--------------------------------------------------------------------\n※取引先の申出：発注時は請求書通りの数量だったが、後から『600に減らした』\n  （納品書も600）。請求書が元の多い数量のままになっている。",
     "options": [
-      "① 部品A-100（数量：800）",
-      "② 部品B-200（数量：600）",
-      "③ 部品C-300（数量：400）",
-      "④ 部品D-400（数量：250）"
+      "部品A-100（数量：800）",
+      "部品B-200（数量：600）",
+      "部品C-300（数量：400）",
+      "部品D-400（数量：250）"
     ],
     "answer": 1,
     "subtitles": [
@@ -27831,25 +27831,25 @@
     "option_breakdown": [
       {
         "option": 1,
-        "text": "① 部品A-100（数量：800）",
+        "text": "部品A-100（数量：800）",
         "is_correct": true,
         "reason_id": "Tepat. Satu-satunya item yang jumlah tagihannya masih di atas 600 (800), cocok dengan keterangan 「注文を600に減らした」 yang belum diperbarui di tagihan."
       },
       {
         "option": 2,
-        "text": "② 部品B-200（数量：600）",
+        "text": "部品B-200（数量：600）",
         "is_correct": false,
         "reason_id": "Jumlahnya sudah tercatat 600 di tagihan, padahal klien menelepon karena tagihan berbeda dari surat jalan yang berjumlah 600."
       },
       {
         "option": 3,
-        "text": "③ 部品C-300（数量：400）",
+        "text": "部品C-300（数量：400）",
         "is_correct": false,
         "reason_id": "Tidak mungkin dikurangi (減らす) dari 400 menjadi 600."
       },
       {
         "option": 4,
-        "text": "④ 部品D-400（数量：250）",
+        "text": "部品D-400（数量：250）",
         "is_correct": false,
         "reason_id": "Tidak mungkin dikurangi (減らす) dari 250 menjadi 600."
       }

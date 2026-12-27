@@ -650,6 +650,7 @@ def oleholeh():
 # ---------------------------------------------------------------- dek pandang Tokyo Tower
 def dek():
     mulai(64, "ubin", "putih", "tomat", 11, 5)
+    bahan("aspal", "#77757c", .9, .05)   # jalan jauh di bawah lantai kaca
     d = dinding()
     d.kotak("langit", 0, -.1, 1.2, 62, .1, 8.6)
     for lap, (m, s) in enumerate((("langit2", 1), ("kota1", .75), ("kota2", .5))):   # garis langit kota berlapis

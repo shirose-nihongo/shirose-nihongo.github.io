@@ -12,6 +12,8 @@ import rakit as r
 import akihabara
 import asakusa
 import haneda
+import importlib
+import importlib.util
 import dalam
 import kelas
 import nezu
@@ -197,8 +199,15 @@ def pasar():
         b.bambu(x, 97 if x > 75 else 71.5, 4, .42)
 
 
-PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "ochanomizu": ochanomizu.ochanomizu, "nezu": nezu.nezu, "yushima": yushima.yushima, "otemachi": otemachi.otemachi, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
-CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku", "ochanomizu", "nezu", "yushima", "otemachi") else {}
+TAMBAHAN = {}   # sarana masyarakat di selatan Sendagi + hiburan malam
+for _m in ("darurat", "warga", "hiburan"):   # Nezu musim dingin lama (nezu_salju.py) diganti Nezu 4 musim (nezu.py)
+    if importlib.util.find_spec(_m):
+        try:
+            TAMBAHAN |= importlib.import_module(_m).SEMUA
+        except Exception as e:   # satu berkas rusak tidak boleh menghentikan render peta lain
+            print("lewati", _m, e, file=sys.stderr)
+PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **TAMBAHAN, "nezu": nezu.nezu, "yushima": yushima.yushima, "ochanomizu": ochanomizu.ochanomizu, "otemachi": otemachi.otemachi,**{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
+CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku", "nezu", "kuyaku", "gakuen", "yushima", "ochanomizu", "otemachi") else {}
 
 
 if __name__ == "__main__":

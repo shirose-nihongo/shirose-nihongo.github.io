@@ -1,9 +1,10 @@
 /* DUNIA — kota bawah Sendagi: urusan sehari-hari (rumah sakit, kantor kelurahan, pos, bank, supermarket, toko HP, siaga bencana).
  * Tidak ada peta baru: tiap tempat = percakapan langkah demi langkah di kotak dialog, dibuka dari papan jalan di tepi bawah peta Sendagi.
  * Suara: suara perangkat (klip mp3-nya belum ada). Urusan yang sudah selesai disimpan di perangkat (tanda ✓). */
-import { furi } from "./dunia-label.js?v=20261237b";
-import { immerse } from "./dunia-hidup.js?v=20261237b";
-import * as Suara from "./dunia-suara.js?v=20261233d";
+import { furi } from "./dunia-label.js?v=20261239a";
+import { immerse } from "./dunia-hidup.js?v=20261239a";
+import { SARANA } from "./dunia-sarana.js?v=20261239a";
+import * as Suara from "./dunia-suara.js?v=20261240a";
 
 const K = "shirose-dunia-kota", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* langkah = [kalimat petugas, romaji, arti, pilihan, siapa (bila bukan petugas utama), catatan]; pilihan = [jp, romaji, arti, alasan salah]
@@ -82,6 +83,8 @@ export const URUSAN = {
     ] },
 };
 
+Object.assign(URUSAN, SARANA.URUSAN);
+
 /** alat = { root, W(), esc }: dipasang ke window.DN oleh dunia.js. Papan jalan di peta: { aksi: "dn", fn: "kota" } */
 export function pasangKota(DN, { root, W, esc }) {
   let jam = 0;
@@ -130,8 +133,8 @@ export function pasangKota(DN, { root, W, esc }) {
     kota() {
       const s = sudah();
       kotak(`<b>Jalan ke Nezu</b><p>Mau mengurus apa hari ini? Tiap tempat berisi percakapan langkah demi langkah.</p>
-        <div class="dn-jwb">${Object.entries(URUSAN).map(([id, u]) => `<button class="btn" onclick="DN.urusan('${id}')">${u.ikon} ${esc(u.nama)} <span lang="ja">${furi(u.jp)}</span>${s.includes(id) ? " ✓" : ""}<small>${esc(u.ringkas)}</small></button>`).join("")}</div>${tutup}`);
+        <div class="dn-jwb">${Object.entries(URUSAN).filter(([id]) => !/^(pachinko|diskotik)$/.test(id)).map(([id, u]) => `<button class="btn" onclick="DN.urusan('${id}')">${u.ikon} ${esc(u.nama)} <span lang="ja">${furi(u.jp)}</span>${s.includes(id) ? " ✓" : ""}<small>${esc(u.ringkas)}</small></button>`).join("")}</div>${tutup}`);
     },
-    urusan(id) { if (typeof id === "object") id = id?.urusan; if (URUSAN[id]) langkah(id, 0); },   // dari menu (id) atau dari gedung di peta Nezu (titik { urusan })
+    urusan(t) { const id = typeof t === "object" ? t?.urusan || t?.id : t; if (URUSAN[id]) langkah(id, 0); },   // id, atau titik peta { urusan } / { id }
   });
 }

@@ -17,18 +17,14 @@ import pykakasi
 D = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(D, "..", "..")
 E = "http://127.0.0.1:50021"
-# suara tiap NPC: (gaya VOICEVOX, tinggi nada, kecepatan). Tiap NPC beda.
-SUARA = {
-    "raja": (53, -.03, .95), "penjahit": (47, 0, 1), "pandai-besi": (21, -.05, 1), "penjaga-buku": (14, 0, .98), "penata-rias": (2, 0, 1.03), "guru": (42, 0, 1.05), "juru-masak": (11, 0, 1.08), "pendeta": (16, 0, .97),
-    "haru": (42, -.03, 1), "sumire": (47, -.03, .95), "gen": (21, 0, 1.1), "kasir": (12, 0, 1.05), "dokter": (16, -.03, 1), "barista": (52, .02, 1.02), "lapakbuku": (42, .03, .95), "serbaada": (9, -.02, 1.05),
-    "kaito": (11, .02, 1), "yuna": (8, 0, 1.08), "ren": (12, -.03, .95), "dewi": (10, .02, 1.05), "fitri": (54, 0, 1), "anggun": (14, .03, 1.02), "citra": (2, -.03, .95), "laras": (107, 0, 1), "bunga": (61, 0, 1),
-    "hana": (8, -.03, 1.05), "sota": (12, .03, 1.12), "mei": (23, 0, 1), "daichi": (52, -.02, 1), "rika": (109, 0, 1), "daiki": (100, .02, 1.05), "ryu": (11, -.06, .95), "seiya": (52, -.05, .93), "tsubasa": (53, 0, 1),
-    "ayame": (16, .03, 1), "kaede": (9, 0, .97), "hayate": (12, 0, 1.15), "joon": (100, 0, 1.02), "minho": (52, 0, 1), "mio": (54, .03, 1.05), "reina": (9, .03, 1), "kazuki": (21, -.02, .97), "sakurako": (10, .05, 1.1),
-    "haneul": (99, 0, 1), "seojun": (11, .04, 1), "rei": (99, -.03, .93), "daehyun": (53, .03, 1.05), "yuto": (100, -.03, .98), "taeyang": (39, 0, 1.08), "takumi": (21, .03, 1), "sakura": (47, .03, .92), "haruto": (99, .03, .97),
-    "nao": (108, 0, 1.05), "jiro": (11, -.02, 1.1), "emi": (23, -.02, 1), "kenta": (67, 0, 1.05), "tomoe": (109, -.03, .9), "shien": (10, 0, 1),
-}
-CW = {"c": (11, 0, 1.02), "w": (8, 0, 1.02)}      # warga siapa saja / petugas
-AKU = {"c": (52, .02, 1), "w": (14, .02, 1)}      # siswa
+# suara standar (pilihan pemilik): semua cewek satu suara, cowok menurut umur. (gaya VOICEVOX, tinggi nada, kecepatan)
+CEWEK, MUDA, DEWASA, TUA = (20, 0, 1.05), (11, 0, 1), (13, 0, .97), (53, 0, .95)   # もち子 / 玄野武宏 / 青山龍星 / 麒ヶ島宗麟
+NPC_CEWEK = "penjahit penjaga-buku penata-rias pendeta sumire dokter serbaada shien yuna dewi fitri anggun citra laras bunga hana mei rika ayame kaede mio reina sakurako sakura nao emi tomoe".split()
+NPC_UMUR = {**dict.fromkeys("haru lapakbuku guru".split(), TUA), **dict.fromkeys("raja pandai-besi gen takumi haruto daehyun ryu kazuki tsubasa".split(), DEWASA),
+            **dict.fromkeys("juru-masak kasir barista kaito ren sota daichi daiki seiya hayate joon minho haneul seojun rei yuto taeyang jiro kenta".split(), MUDA)}
+SUARA = {**dict.fromkeys(NPC_CEWEK, CEWEK), **NPC_UMUR}
+CW = {"c": MUDA, "w": CEWEK, "c2": DEWASA, "c3": TUA}      # warga; c2/c3 = kalimat suasana untuk cowok dewasa / kakek
+AKU = {"c": MUDA, "w": CEWEK}      # siswa
 # bacaan yang salah di pykakasi; dipakai apa adanya
 _BACA = open(os.path.join(D, "cakap-baca.txt"), encoding="utf-8").read().split()   # kata:bacaan; ! = VOICEVOX juga salah baca, jadi teks suaranya diganti kana
 BACA = dict(x.lstrip("!").split(":") for x in _BACA)
@@ -133,11 +129,16 @@ def tugas(cakap, suasana):
     for k, baris in suasana.items():
         for jp, _ in baris:
             siapa = k.split(":")[1] if k.startswith("skrip") else "cw"
-            for v in "cw" if siapa == "aku" else siapa:
+            for v in "cw" if siapa == "aku" else [*siapa, *(["c2", "c3"] if "c" in siapa else [])]:
                 t[f"{kunci(jp)}-{v}"] = (jp, (AKU if siapa == "aku" else CW)[v])
+    # sapaan NPC (UCAPAN di dunia-kalimat.js). Pengumuman bus (u-bus-*) rekaman ElevenLabs: tidak disentuh.
+    for i, jp, sv in re.findall(r'\["([^"]+)", "([^"]+)", "([cw]+)"\]', open(os.path.join(R, "js", "dunia-kalimat.js"), encoding="utf-8").read().split("export const UCAPAN")[1].split("\n];")[0]):
+        if not i.startswith("bus-"):
+            for v in sv:
+                t[f"u-{i}-{v}" if len(sv) > 1 else f"u-{i}"] = (jp, CW[v])
     benda = os.environ.get("BENDA")   # json [kalimat berfurigana, ...]: contoh kalimat kartu benda dan titik info
     for jp in json.load(open(benda)) if benda else []:
-        t.setdefault(kunci(re.sub(r"\[[^\]]*\]", "", jp)), (kana(jp), (16, 0, 1)))
+        t.setdefault(kunci(re.sub(r"\[[^\]]*\]", "", jp)), (kana(jp), CEWEK))
     return t
 
 
