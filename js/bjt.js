@@ -17,7 +17,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const uid = () => CTX?.state?.user?.uid || "guest";
 const LS_KEY = () => `shirose-bjt-v1:${uid()}`;
 
-const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], syllabus: null, manifest: [], kelas: {}, srs: {}, fcById: {}, fcByWord: {} };
+const DATA = { loaded: false, loading: null, reading: [], listening: [], flashcards: [], bunpou: [], syllabus: null, manifest: [], level: {}, kelas: {}, srs: {}, fcById: {}, fcByWord: {} };
 
 const ST = {
   tab: "ujian", // 'ujian' | 'flashcard' | 'silabus' | 'rangkuman'
@@ -55,7 +55,8 @@ const ST = {
   mJenis: "kosakata", mKelas: "all", mBlok: 0, mCari: "",
   hari: null,        // silabus: hari yang dibuka
   hariSelesai: {},
-  modal: null       // indeks bunpou yang sedang tampil, untuk geser-geser di modal
+  modal: null,
+  level: "j2"        // tingkat belajar: j2 (dasar) atau j1 (susah)       // indeks bunpou yang sedang tampil, untuk geser-geser di modal
 };
 
 let _audioStopTimer = null;
@@ -72,6 +73,7 @@ function loadLocal() {
     if (p.simpan) ST.simpan = p.simpan;
     if (p.hasil) ST.hasil = p.hasil;
     if (p.hariSelesai) ST.hariSelesai = p.hariSelesai;
+    if (p.level) ST.level = p.level;
   } catch (e) {}
 }
 
@@ -84,9 +86,42 @@ function saveLocal() {
       mastered: ST.mastered,
       simpan: ST.simpan,
       hasil: ST.hasil,
-      hariSelesai: ST.hariSelesai
+      hariSelesai: ST.hariSelesai,
+      level: ST.level
     }));
   } catch (e) {}
+}
+
+// Susunan BJT asli: 80 soal = 聴解 25 + 聴読解 25 + 読解 30.
+const FORMAT = [
+  { skill: "listening", nama: "聴解", menit: 45, bagian: [["場面把握", "Part 1 Sec 1", 5], ["発言聴解", "Part 1 Sec 2", 10], ["総合聴解", "Part 1 Sec 3", 10]] },
+  { skill: "listening_reading", nama: "聴読解", menit: 30, bagian: [["状況把握", "状況把握", 5], ["資料聴読解", "資料・データ", 10], ["総合聴読解", "総合聴読解", 10]] },
+  { skill: "reading", nama: "読解", menit: 30, bagian: [["語彙・文法", "セクション1", 10], ["表現読解", "セクション2", 10], ["総合読解", "セクション3", 10]] }
+];
+const lvSoal = (id) => DATA.level.soal?.[id] || "j2";
+const kataLevel = () => DATA.flashcards.filter(f => (DATA.level.kata?.[f.id] || "j2") === ST.level);
+const bunpouLevel = () => DATA.bunpou.map((_, i) => i).filter(i => (DATA.level.bunpou?.[DATA.bunpou[i].pola] || "j2") === ST.level);
+
+// Paket disusun dari bank soal per tingkat; bagian yang soalnya kurang dilengkapi dari tingkat satunya.
+function susunPaket() {
+  const semua = getAllQuestions(), paket = [];
+  for (const level of ["j2", "j1"]) {
+    const perSkill = FORMAT.map(f => {
+      const bagian = f.bagian.map(([, cari, n]) => {
+        const qs = semua.filter(q => q.section_name.includes(cari));
+        return { n, sendiri: qs.filter(q => lvSoal(q.id) === level), lain: qs.filter(q => lvSoal(q.id) !== level) };
+      });
+      const banyak = Math.max(1, Math.floor(bagian.reduce((t, b) => t + b.sendiri.length, 0) / bagian.reduce((t, b) => t + b.n, 0)));
+      return Array.from({ length: banyak }, (_, i) => bagian.flatMap(b => {
+        const pakai = b.sendiri.slice(i * b.n, (i + 1) * b.n);
+        return pakai.concat(b.lain.slice(i * b.n, i * b.n + b.n - pakai.length)).map(q => q.id);
+      }));
+    });
+    const tambah = (skill, no, nama, menit, ids) => paket.push({ exam_id: `${level}-${skill}-${no}`, level, skill, title: `${level.toUpperCase()} · ${nama} ${no}`, question_count: ids.length, recommended_minutes: menit, question_ids: ids });
+    for (let i = 0; i < Math.min(...perSkill.map(x => x.length)); i++) tambah("full", i + 1, "Simulasi penuh", 105, perSkill.flatMap(x => x[i]));
+    FORMAT.forEach((f, k) => perSkill[k].forEach((ids, i) => tambah(f.skill, i + 1, f.nama, f.menit, ids)));
+  }
+  return paket;
 }
 
 async function ensureData() {
@@ -98,16 +133,17 @@ async function ensureData() {
       fetch("./data/bjt/flashcards_index.json").then(r => r.json()),
       fetch("./data/bunpou-bjt.json").then(r => r.json()),
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
-      fetch("./data/bjt/exam_manifest.json").then(r => r.json()),
+      fetch("./data/bjt/level.json").then(r => r.json()),
       fetch("./data/bjt/kelas_kata.json").then(r => r.json()),
-    ]).then(([r, l, fc, bp, syl, man, kelas]) => {
+    ]).then(([r, l, fc, bp, syl, level, kelas]) => {
       DATA.kelas = kelas;
       DATA.reading = r;
       DATA.listening = l;
       DATA.flashcards = fc;
       DATA.bunpou = bp;
       DATA.syllabus = syl;
-      DATA.manifest = man;
+      DATA.level = level;
+      DATA.manifest = susunPaket();
       fc.forEach(x => { DATA.fcById[x.id] = x; DATA.fcByWord[x.front_jp] = x; });
       DATA.loaded = true;
     }).catch(e => { DATA.loading = null; throw e; });
@@ -343,6 +379,7 @@ function renderTopHeader() {
         <button class="btn sm ghost" onclick="route('pilih-level')">← Menu Utama</button>
       </div>
     </div>
+    <div class="haf-chip-row">${[["j2", "J2 · dasar dulu"], ["j1", "J1 · susah"]].map(([v, l]) => `<button type="button" class="haf-chip ${ST.level === v ? "on" : ""}" onclick="window.__bjtLevel('${v}')">${l}</button>`).join("")}</div>
     <div class="bjt-tabs">
       <button class="${ST.tab === "materi" ? "on" : ""}" onclick="window.__bjtTab('materi')">📚 Materi</button>
       <button class="${ST.tab === "flashcard" ? "on" : ""}" onclick="window.__bjtTab('flashcard')">🃏 Hafalan</button>
@@ -353,33 +390,23 @@ function renderTopHeader() {
 }
 
 function renderUjianPicker() {
+  const kartu = (m) => {
+    const h = (ST.hasil[m.exam_id] || [])[0];
+    const asli = getQuestionsForExam(m.exam_id).filter(q => lvSoal(q.id) === ST.level).length;
+    return `<div class="bjt-card click" onclick="window.__bjtOpenExam('${m.exam_id}')">
+      <div style="font-weight:700;font-size:15px;">${esc(m.title)}</div>
+      <div style="font-size:13px;color:var(--gray);">${m.question_count} soal · ${m.recommended_minutes} menit${asli < m.question_count ? ` · ${m.question_count - asli} soal tambahan dari ${ST.level === "j2" ? "J1" : "J2"}` : ""}</div>
+      <div style="font-size:12.5px;color:var(--gold);">${h ? `Nilai terakhir ${h.skor}%` : "Belum dikerjakan"}</div>
+    </div>`;
+  };
+  const grup = (skill, judul) => `<h3 style="margin:16px 0 8px;">${judul}</h3><div class="bjt-grid">${DATA.manifest.filter(m => m.level === ST.level && m.skill === skill).map(kartu).join("")}</div>`;
   return `
-    <div style="margin-bottom:12px;color:var(--gray);font-size:13.5px;">Pilih salah satu dari <b>10 Paket Ujian BJT</b> (124 soal 読解 + 127 track 聴解 &amp; 聴読解 hasil audit Whisper dengan audio MP3 + TTS + Bedah Script Interaktif):</div>
-    <div class="bjt-grid">
-      ${DATA.manifest.map((m, idx) => {
-        const qs = getQuestionsForExam(m.exam_id);
-        const done = qs.filter(q => ST.answers[q.id] !== undefined).length;
-        const ok = qs.filter(q => ST.answers[q.id] === q.answer).length;
-        const pct = qs.length ? Math.round(done / qs.length * 100) : 0;
-        const badgeCls = m.skill === "reading" ? "" : (m.skill === "listening" ? "g" : "b");
-        const badgeLbl = m.skill === "reading" ? "読解 Reading" : (m.skill === "listening" ? "聴解 Listening" : "聴読解 CD2");
-        return `
-          <div class="bjt-card click" onclick="window.__bjtOpenExam('${m.exam_id}', 0)">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span class="bjt-tag ${badgeCls}">Paket ${idx + 1} · ${badgeLbl}</span>
-              <span style="font-size:12px;color:var(--gold);font-weight:700;">${m.question_count} soal</span>
-            </div>
-            <div style="font-weight:700;font-size:14.5px;line-height:1.4;">${esc(m.title)}</div>
-            <div class="bjt-bar"><i style="width:${pct}%"></i></div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);">
-              <span>Selesai: ${done}/${m.question_count}</span>
-              <span>Benar: ${ok} · ~${m.recommended_minutes} mnt</span>
-            </div>
-          </div>
-        `;
-      }).join("")}
+    <div class="bjt-box" style="margin-top:0;">
+      <h4>Susunan ujian BJT asli: 80 soal</h4>
+      ${FORMAT.map(f => `<div style="font-size:14px;"><b>${f.nama} ${f.bagian.reduce((t, b) => t + b[2], 0)}</b> (±${f.menit} menit): ${f.bagian.map(([n, , j]) => `${n} ${j}`).join(" · ")}</div>`).join("")}
+      <div style="font-size:12.5px;color:var(--gray);margin-top:6px;">BJT asli tidak dipisah per level; J2/J1 di sini hanya tingkatan belajar.</div>
     </div>
-  `;
+    ${grup("full", "🏯 Simulasi penuh")}${grup("listening", "🎧 聴解")}${grup("listening_reading", "📊 聴読解")}${grup("reading", "📖 読解")}`;
 }
 
 /* ===== Alur ujian ala JLPT: persiapan → ujian berwaktu → nilai → pembahasan ===== */
@@ -422,8 +449,8 @@ function renderSetup() {
             <li>Jika waktu habis, ujian dikumpulkan otomatis.</li>
             <li>Kunci, terjemahan, dan script baru tampil setelah dikumpulkan.</li>
           </ul>
-          <button type="button" class="btn gold jx-start" onclick="window.__bjtMulai()">▶ ${h0 ? "Mulai ujian ulang" : "Mulai Ujian"}</button>
-          <button type="button" class="btn ghost" style="margin-top:8px;width:100%;" onclick="window.__bjtLatihan()">Latihan santai (kunci per soal, tanpa timer)</button>
+          <button type="button" class="btn gold jx-start" onclick="window.__bjtMulai()">📝 ${h0 ? "Ujian asli lagi" : "Ujian asli"}</button>
+          <button type="button" class="btn ghost" style="margin-top:8px;width:100%;" onclick="window.__bjtLatihan()">✏️ Latihan (jawaban & penjelasan langsung, kata bisa dipencet)</button>
         </div>
       </div>
     </div>`;
@@ -501,6 +528,26 @@ function pulihkanSesi() {
   Object.assign(ST, { tab: "ujian", examId: sesi.examId, mode: "exam", examSubmitted: false, view: "run", qIndex: 0, saring: "all" });
 }
 
+// Kata yang ada di kosakata BJT jadi tombol (cocokkan yang terpanjang dulu).
+let _kamus = null;
+function klikKata(teks) {
+  if (!_kamus) {
+    _kamus = new Map();
+    for (const f of DATA.flashcards) { const k = f.front_jp.replace(/[〜～]/g, ""); if (k.length > 1 && /[\u3400-\u9fff\u30a0-\u30ff]/.test(k)) _kamus.set(k, f); }
+  }
+  const t = String(teks || "");
+  let out = "";
+  for (let i = 0; i < t.length;) {
+    let n = Math.min(14, t.length - i);
+    while (n > 1 && !_kamus.has(t.slice(i, i + n))) n--;
+    const f = n > 1 ? _kamus.get(t.slice(i, i + n)) : null;
+    if (!f) { out += esc(t[i++]); continue; }
+    out += `<button type="button" class="bjt-inline-term" onclick="window.__bjtModal('','${esc(f.id)}')">${esc(t.slice(i, i + n))}</button>`;
+    i += n;
+  }
+  return out;
+}
+
 function renderUjianRunner() {
   const meta = DATA.manifest.find(m => m.exam_id === ST.examId);
   const list = getQuestionsForExam(ST.examId);
@@ -512,6 +559,7 @@ function renderUjianRunner() {
   const selected = ST.answers[q.id];
   const revealed = ST.mode === "exam" ? ST.examSubmitted : Boolean(ST.revealed[q.id]);
   const tertutup = ST.mode === "exam" && !ST.examSubmitted;
+  const teksSoal = (t) => ST.mode === "study" || ST.examSubmitted ? klikKata(t) : esc(t);
   const subMode = tertutup ? "hidden" : revealed && ST.subtitleMode === "hidden" ? "bilingual" : ST.subtitleMode;
 
   const doneCount = list.filter(x => ST.answers[x.id] !== undefined).length;
@@ -572,14 +620,14 @@ function renderUjianRunner() {
         </div>
         <div class="bjt-sub-box">${subLinesHtml}</div>
       </div>
-      ${q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${esc(q.context_visual_note_id)}</div>` : ""}
+      ${q.context_visual_note_id ? `<div class="bjt-passage"><b style="color:var(--gold);">📋 Lembar Soal / 資料:</b>\n${teksSoal(q.context_visual_note_id)}</div>` : ""}
     `;
   } else {
     mediaHtml = `
       <div style="display:flex;justify-content:flex-end;margin-top:8px;">
         <button type="button" class="btn sm ghost" onclick="window.__bjtSpeak('${esc((q.passage || "").replace(/＿+/g, "、なに、").replace(/\n/g, " ")).replace(/'/g, "\\'")}')">🔊 Bacakan Teks (TTS Jepang)</button>
       </div>
-      <div class="bjt-passage">${esc(q.passage)}</div>
+      <div class="bjt-passage">${teksSoal(q.passage)}</div>
     `;
   }
 
@@ -749,7 +797,7 @@ function renderUjianRunner() {
           <span style="font-size:13px;color:var(--gray);">Soal ${ST.qIndex + 1} / ${list.length}</span>
         </div>
       </div>
-      <div style="font-size:16px;font-weight:700;margin-top:4px;">${esc(q.question_prompt)}</div>
+      <div style="font-size:16px;font-weight:700;margin-top:4px;">${teksSoal(q.question_prompt)}</div>
       ${mediaHtml}
       <div style="margin-top:10px;">${optsHtml}</div>
       <div class="bjt-row" style="margin-top:6px;">
@@ -790,11 +838,11 @@ async function hafalkan(items, mode) {
 function pilihanKartu() {
   let dasar;
   if (ST.fcDeckIds) dasar = ST.fcDeckIds.map(id => DATA.fcById[id]).filter(Boolean).map(kartuKata);
-  else if (ST.materi === "bunpou") dasar = DATA.bunpou.map(kartuBunpou);
+  else if (ST.materi === "bunpou") dasar = bunpouLevel().map(i => kartuBunpou(DATA.bunpou[i], i));
   else if (ST.materi === "simpan") dasar = kartuSimpanan();
   else {
-    dasar = DATA.flashcards.filter(f => ST.kelas === "all" || DATA.kelas[f.id] === ST.kelas).map(kartuKata);
-    if (ST.materi === "semua" && ST.kelas === "all") dasar = dasar.concat(DATA.bunpou.map(kartuBunpou));
+    dasar = kataLevel().filter(f => ST.kelas === "all" || DATA.kelas[f.id] === ST.kelas).map(kartuKata);
+    if (ST.materi === "semua" && ST.kelas === "all") dasar = dasar.concat(bunpouLevel().map(i => kartuBunpou(DATA.bunpou[i], i)));
   }
   if (ST.nomor * PER_KELOMPOK >= dasar.length) ST.nomor = -1;
   const rentang = ST.nomor < 0 ? dasar : dasar.slice(ST.nomor * PER_KELOMPOK, (ST.nomor + 1) * PER_KELOMPOK);
@@ -856,14 +904,14 @@ function renderMateriTab() {
   const bagian = [...new Set(DATA.bunpou.map(b => b.bagian).filter(Boolean))];
   if (!kata && ST.mKelas !== "all" && !bagian.includes(ST.mKelas)) ST.mKelas = "all";
   const semua = kata
-    ? DATA.flashcards.filter(f => (ST.mKelas === "all" || DATA.kelas[f.id] === ST.mKelas) && cocok(f)).map(f => f.id)
-    : DATA.bunpou.map((b, i) => i).filter(i => (ST.mKelas === "all" || DATA.bunpou[i].bagian === ST.mKelas) && cocok(DATA.bunpou[i]));
+    ? kataLevel().filter(f => (ST.mKelas === "all" || DATA.kelas[f.id] === ST.mKelas) && cocok(f)).map(f => f.id)
+    : bunpouLevel().filter(i => (ST.mKelas === "all" || DATA.bunpou[i].bagian === ST.mKelas) && cocok(DATA.bunpou[i]));
   const blok = Math.ceil(semua.length / PER_KELOMPOK);
   if (ST.mBlok >= blok) ST.mBlok = 0;
   const ids = semua.slice(ST.mBlok * PER_KELOMPOK, (ST.mBlok + 1) * PER_KELOMPOK);
   const saring = kata ? KELAS : [["all", "Semua"], ...bagian.map(b => [b, b])];
   return `
-    <div class="haf-chip-row">${chipM(kata, "window.__bjtMateri('mJenis','kosakata')", `📖 Kosakata (${DATA.flashcards.length})`)}${chipM(!kata, "window.__bjtMateri('mJenis','bunpou')", `📘 Bunpou (${DATA.bunpou.length})`)}</div>
+    <div class="haf-chip-row">${chipM(kata, "window.__bjtMateri('mJenis','kosakata')", `📖 Kosakata (${kataLevel().length})`)}${chipM(!kata, "window.__bjtMateri('mJenis','bunpou')", `📘 Bunpou (${bunpouLevel().length})`)}</div>
     <div class="haf-chip-row" style="margin-top:8px;">${saring.map(([v, l]) => chipM(ST.mKelas === v, `window.__bjtMateri('mKelas','${v}')`, esc(l))).join("")}</div>
     <input type="search" value="${esc(ST.mCari)}" placeholder="Cari kata / pola / arti, lalu Enter" onchange="window.__bjtMateri('mCari',this.value)" style="width:100%;box-sizing:border-box;margin:10px 0;min-height:40px;padding:6px 12px;border-radius:10px;background:rgba(13,16,36,.7);color:#fff;border:1px solid var(--border-light);"/>
     <div class="haf-chip-row" style="margin-bottom:10px;">${Array.from({ length: blok }, (_, i) => chipM(ST.mBlok === i, `window.__bjtMateri('mBlok',${i})`, `${i * PER_KELOMPOK + 1}–${Math.min((i + 1) * PER_KELOMPOK, semua.length)}`)).join("")}</div>
@@ -931,9 +979,9 @@ function bukaMateri(jenis, urut, pos) {
 function isiHari(h) {   // h = 1..PER_HARI
   const potong = (arr) => { const n = Math.ceil(arr.length / PER_HARI); return arr.slice((h - 1) * n, h * n); };
   return {
-    kata: potong(DATA.flashcards.map(f => f.id)),
-    bunpou: potong(DATA.bunpou.map((_, i) => i)),
-    paket: h % 3 === 0 ? DATA.manifest[h / 3 - 1] : null
+    kata: potong(kataLevel().map(f => f.id)),
+    bunpou: potong(bunpouLevel()),
+    paket: h % 3 === 0 ? DATA.manifest.filter(m => m.level === ST.level && m.skill !== "full")[h / 3 - 1] : null
   };
 }
 
@@ -943,7 +991,7 @@ function renderSilabusTab() {
     return `
       <div class="bjt-row" style="margin-bottom:10px;">
         <button type="button" class="btn sm ghost" onclick="window.__bjtHari(0)">← Semua hari</button>
-        <button type="button" class="btn sm ${ST.hariSelesai[h] ? "" : "ghost"}" onclick="window.__bjtSelesai(${h})">${ST.hariSelesai[h] ? "✅ Selesai" : "Tandai selesai"}</button>
+        <button type="button" class="btn sm ${ST.hariSelesai[`${ST.level}-${h}`] ? "" : "ghost"}" onclick="window.__bjtSelesai(${h})">${ST.hariSelesai[`${ST.level}-${h}`] ? "✅ Selesai" : "Tandai selesai"}</button>
       </div>
       <h2 style="margin:0 0 10px;">Hari ${h}</h2>
       <h3>📖 Kosakata (${kata.length})</h3>
@@ -953,14 +1001,14 @@ function renderSilabusTab() {
       ${bunpou.length ? `<div class="bjt-row" style="margin-bottom:8px;"><button type="button" class="btn gold" onclick="window.__bjtFlashDaftar('bunpou','${bunpou.join(",")}')">▶ Flashcard bunpou hari ini</button></div>${barisMateri("bunpou", bunpou)}` : ""}
       ${paket ? `<h3 style="margin-top:18px;">📝 Latihan soal</h3><button type="button" class="btn" onclick="window.__bjtOpenExam('${paket.exam_id}')">${esc(paket.title)} →</button>` : ""}`;
   }
-  const beres = Object.values(ST.hariSelesai).filter(Boolean).length;
+  const beres = Object.entries(ST.hariSelesai).filter(([k, v]) => v && k.startsWith(ST.level)).length;
   return `
-    <h3 style="margin:0 0 4px;">🗓️ Silabus ${PER_HARI} hari · selesai ${beres}/${PER_HARI}</h3>
+    <h3 style="margin:0 0 4px;">🗓️ Silabus ${ST.level.toUpperCase()} · ${PER_HARI} hari · selesai ${beres}/${PER_HARI}</h3>
     <div class="jx-muted" style="margin-bottom:10px;font-size:13px;color:var(--gray);">Tiap hari: kosakata + bunpou. Setiap hari ke-3 ada satu paket soal.</div>
     <div class="bjt-grid">${Array.from({ length: PER_HARI }, (_, i) => {
       const h = i + 1, { kata, bunpou, paket } = isiHari(h);
       return `<div class="bjt-card click" onclick="window.__bjtHari(${h})">
-        <div style="font-weight:800;">${ST.hariSelesai[h] ? "✅ " : ""}Hari ${h}</div>
+        <div style="font-weight:800;">${ST.hariSelesai[`${ST.level}-${h}`] ? "✅ " : ""}Hari ${h}</div>
         <div style="font-size:13px;color:var(--gray);">${kata.length} kosakata · ${bunpou.length} bunpou${paket ? " · 📝 1 paket soal" : ""}</div>
       </div>`;
     }).join("")}</div>`;
@@ -1017,7 +1065,7 @@ window.__bjtMulai = () => {
   Object.assign(ST, { mode: "exam", view: "run", examSubmitted: false, qIndex: 0, saring: "all", subtitleMode: "hidden" });
   saveLocal(); redraw(); detak(); window.scrollTo(0, 0);
 };
-window.__bjtLatihan = () => { Object.assign(ST, { mode: "study", view: "run", examSubmitted: false, qIndex: 0, saring: "all", subtitleMode: "hidden" }); redraw(); };
+window.__bjtLatihan = () => { getQuestionsForExam(ST.examId).forEach(q => { delete ST.answers[q.id]; delete ST.revealed[q.id]; }); saveLocal(); Object.assign(ST, { mode: "study", view: "run", examSubmitted: false, qIndex: 0, saring: "all", subtitleMode: "hidden" }); redraw(); };
 window.__bjtReview = () => { Object.assign(ST, { mode: "exam", view: "run", examSubmitted: true, qIndex: 0, saring: "all", subtitleMode: "bilingual" }); redraw(); window.scrollTo(0, 0); };
 window.__bjtKeHasil = () => { ST.view = "result"; redraw(); window.scrollTo(0, 0); };
 window.__bjtJumpIdx = (i) => { ST.qIndex = Math.max(0, i); if (ST.mode === "exam" && !ST.examSubmitted) ST.subtitleMode = "hidden"; redraw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
@@ -1035,6 +1083,7 @@ window.__bjtPick = (n) => {
   if (!q) return;
   ST.answers[q.id] = n;
   saveLocal();
+  if (ST.mode === "study") return window.__bjtCheck();
   if (!sedangUjian()) return redraw();
   document.querySelectorAll(".bjt-opt").forEach((b, i) => b.classList.toggle("sel", i + 1 === n));
   document.querySelectorAll(".bjt-qgrid .bjt-qnum")[ST.qIndex]?.classList.add("ans");
@@ -1102,6 +1151,7 @@ window.__bjtToggleAllScript = (open) => {
   redraw();
 };
 window.__bjtModal = (w, fcId) => openModal(w, fcId);
+window.__bjtLevel = (v) => { Object.assign(ST, { level: v, examId: null, hari: null, mBlok: 0, nomor: -1, fcDeckIds: null }); saveLocal(); redraw(); };
 window.__bjtBuka = (jenis, pos, el) => bukaMateri(jenis, el.dataset.ids.split(",").map(v => jenis === "kata" ? v : Number(v)), pos);
 window.__bjtMateri = (f, v) => { ST[f] = v; if (f !== "mBlok") ST.mBlok = 0; if (f === "mJenis") ST.mKelas = "all"; redraw(); };
 window.__bjtFlashDaftar = (jenis, ids) => hafalkan(kartuDari(jenis, ids.split(",").map(v => jenis === "kata" ? v : Number(v))), "flashcard");
@@ -1113,7 +1163,7 @@ window.__bjtSimpan = () => {
 };
 window.__bjtSpeakKartu = () => { const { jenis, urut, pos } = ST.modal; const x = jenis === "kata" ? DATA.fcById[urut[pos]] : DATA.bunpou[urut[pos]]; speakJp(jenis === "kata" ? x.reading || x.front_jp : x.contoh || x.pola); };
 window.__bjtHari = (h) => { ST.hari = h || null; redraw(); window.scrollTo(0, 0); };
-window.__bjtSelesai = (h) => { ST.hariSelesai[h] = !ST.hariSelesai[h]; saveLocal(); redraw(); };
+window.__bjtSelesai = (h) => { const k = `${ST.level}-${h}`; ST.hariSelesai[k] = !ST.hariSelesai[k]; saveLocal(); redraw(); };
 window.__bjtCloseModal = () => { const h = document.getElementById("bjt-modal-holder"); if (h) h.innerHTML = ""; };
 window.__bjtEnterQuestionDeck = () => {
   const q = getQuestionsForExam(ST.examId)[ST.qIndex];
