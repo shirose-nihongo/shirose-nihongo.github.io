@@ -2,7 +2,7 @@
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261234a";
 import { furi } from "./dunia-label.js?v=20261234a";
-import { KATA, kana } from "./dunia-kata.js?v=20261235b";
+import { KATA, kana } from "./dunia-kata.js?v=20261235c";
 import { NPC } from "./dunia-npc.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261233d";
 

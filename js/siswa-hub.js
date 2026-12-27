@@ -146,6 +146,7 @@ async function tabAkses() {
   const nonaktif = s.status === "nonaktif";
   const jlpt = LVS.filter(C.canAccessLevel).map(l => `<button class="hub-tile" onclick="pilihLevel('${l}')"><b>JLPT ${l.toUpperCase()}</b><small>Terbuka · ketuk untuk belajar</small></button>`).join("");
   const jft = Object.entries(JFT_LV).filter(([l]) => C.canAccessLevel(l)).map(([, v]) => `<button class="hub-tile" onclick="route('jft')"><b>JFT ${v.jp}</b><small>${v.nama}</small></button>`).join("");
+  const bjt = C.canAccessLevel("bjt") ? `<button class="hub-tile" onclick="route('bjt')"><b>💼 BJT · Business Japanese</b><small>10 Paket Ujian (251 soal) · 1.052 Flashcard · Silabus</small></button>` : "";
   const bidang = await sswTersedia();
   const bidangBuka = bidang.filter(b => sswAllowed(b.slug) && b.hasContent !== false);
   const ssw = bidangBuka.map(b => `<button class="hub-tile" onclick="route('ssw-peta/${b.slug}')"><b>${esc(b.nama || b.slug)}</b><small>${esc(b.jp || "")} · Terbuka</small></button>`).join("");
@@ -166,6 +167,7 @@ async function tabAkses() {
     ${kelola}
     ${jlpt ? `<h3 class="hub-grp">🎌 JLPT</h3><div class="hub-grid">${jlpt}</div>` : ""}
     ${jft ? `<h3 class="hub-grp">📘 JFT-Basic</h3><div class="hub-grid">${jft}</div>` : ""}
+    ${bjt ? `<h3 class="hub-grp">💼 BJT (Business Japanese)</h3><div class="hub-grid">${bjt}</div>` : ""}
     ${ssw ? `<h3 class="hub-grp">🛠️ SSW 特定技能</h3><div class="hub-grid">${ssw}</div>` : ""}
     <h3 class="hub-grp">🎴 Dasar &amp; Wawancara</h3><div class="hub-grid">${dasar}</div>`;
 }
@@ -335,6 +337,8 @@ function siswaHtml(s) {
     <div>${LVS.map(l => chip(!!s.aksesLevel?.[l], l.toUpperCase(), `hubSiswaLv('${l}')`)).join("")}</div>
     <div class="hub-h">JFT-Basic</div>
     <div>${chip(!jftTutup, "JFT " + (jftTutup ? "Tutup" : "Buka"), "hubSiswaJft()")}${Object.entries(JFT_LV).map(([l, v]) => chip(!jftTutup && s.aksesJftLevel?.[l] !== false, v.jp, `hubSiswaJftLv('${l}')`)).join("")}</div>
+    <div class="hub-h">BJT (Business Japanese)</div>
+    <div>${chip(s.aksesBjt === true, "BJT " + (s.aksesBjt === true ? "Buka" : "Tutup"), "hubSiswaBjt()")}</div>
     <div class="hub-h">SSW — tiap bidang <span style="font-weight:400; color:var(--gray)">(Bawaan = ikut kelas)</span></div>
     <div class="hub-row"><span>Semua SSW (saklar utama)</span>${chip(s.aksesSsw !== false, s.aksesSsw === false ? "Ditutup" : "Terbuka", "hubSiswaSsw()")}</div>
     ${K.bidang.map(b => `<div class="hub-row"><span>${esc(b.nama || b.slug)}</span>${triSel(bol(b.slug), `hubSiswaBidang('${b.slug}',this.value)`)}</div>`).join("")}
@@ -351,6 +355,7 @@ window.hubSiswaStatus = (v) => { const s = cur(); jalan(async () => { await C.FB
 window.hubSiswaRole = (v) => { const s = cur(); jalan(async () => { await C.FB.setRole(s.uid, v); s.role = v; }, "Peran disimpan"); };
 window.hubSiswaLv = (l) => { const s = cur(); jalan(async () => { const m = { n5: false, n4: false, n3: false, n2: false, n1: false, ...(s.aksesLevel || {}) }; m[l] = !m[l]; await C.FB.updateAksesSiswa(s.uid, m); s.aksesLevel = m; }, "Akses JLPT " + l.toUpperCase() + " disimpan"); };
 window.hubSiswaJft = () => { const s = cur(); jalan(async () => { const baru = s.aksesJft === false; await C.FB.setAksesJft(s.uid, baru); s.aksesJft = baru; }, "Akses JFT disimpan"); };
+window.hubSiswaBjt = () => { const s = cur(); jalan(async () => { const baru = s.aksesBjt !== true; await C.FB.setAksesBjt(s.uid, baru); s.aksesBjt = baru; }, "Akses BJT disimpan"); };
 window.hubSiswaJftLv = (l) => { const s = cur(); jalan(async () => { const tutup = s.aksesJft === false, peta = {}; Object.keys(JFT_LV).forEach(k => peta[k] = tutup ? false : s.aksesJftLevel?.[k] !== false); peta[l] = !peta[l]; if (tutup) { await C.FB.setAksesJft(s.uid, true); s.aksesJft = true; } await C.FB.setAksesJftLevel(s.uid, peta); s.aksesJftLevel = peta; }, "Akses JFT disimpan"); };
 window.hubSiswaSsw = () => { const s = cur(); jalan(async () => { const baru = s.aksesSsw === false; await C.FB.setAksesSsw(s.uid, baru); s.aksesSsw = baru; }, "Saklar SSW disimpan"); };
 window.hubSiswaBidang = (slug, v) => { const s = cur(); jalan(async () => { const t = triVal(v); await C.FB.setAksesSswBidang(s.uid, slug, t); s.aksesSswBidang = { ...(s.aksesSswBidang || {}) }; if (t === null) delete s.aksesSswBidang[slug]; else s.aksesSswBidang[slug] = t; }, "Akses bidang disimpan"); };
