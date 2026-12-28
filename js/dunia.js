@@ -1636,7 +1636,12 @@ const DN = window.DN = {
     const lbl = document.getElementById("dn-cz-lbl"); if (lbl) lbl.textContent = Math.round(z * 100) + "%";
     const vw = document.getElementById("dn-view"), st = document.getElementById("dn-stage");
     if (vw) { vw.style.overflow = "hidden"; }
-    if (st) { st.style.transformOrigin = "center center"; st.style.scale = z <= 1.001 ? "" : String(z); }
+    if (st) {
+      const px = W?.pos ? Math.max(0, Math.min(100, W.pos.x)) : 50;
+      const py = W?.pos ? Math.max(0, Math.min(100, W.pos.y)) : 50;
+      st.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+      st.style.scale = z <= 1.001 ? "" : String(z);
+    }
   },
   layar() { layarPenuh(!document.fullscreenElement, true); DN.tutupDlg(); },
   keluarDunia() { layarPenuh(false); stop(); window.route && window.route("home"); },
