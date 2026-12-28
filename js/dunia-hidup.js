@@ -58,16 +58,9 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
     st.append(b); setTimeout(() => b.remove(), 9000);
   }
 
-  /** dipanggil tiap frame dari loop(): warga yang dekat menyapa duluan */
-  function detik(now) {
-    const w = W(); if (immerse() || w.dialog || now < jeda) return;
-    jeda = now + 700;
-    const d = siapDekat(12); if (!d || now - w.masuk < 2500) return;
-    jeda = now + 11000 + Math.random() * 6000;
-    const topik = CAKAP[d.n], i = Math.floor(Math.random() * 2), v = Suara.suaraNpc(d.n);
-    if (d.w) { d.w.jalur = null; d.w.tunggu = 8; }   // berhenti dulu selama berbicara
-    if (topik && Math.random() < .5) { w.topik = { id: d.n, i }; Suara.putar(`n-${d.n}-${i}`, polos(topik[i][0])); balon(d.el, d.n, topik[i][0], topik[i][1]); }
-    else { const [jp, a] = baru(suasanaKini()); w.topik = null; Suara.putar(klip(jp, v)); balon(d.el, d.n, jp, a); }
+  /** dinonaktifkan: NPC tidak lagi menyapa / ngomong sendiri saat pemain lewat */
+  function detik() {
+    return;
   }
 
   Object.assign(DN, {
