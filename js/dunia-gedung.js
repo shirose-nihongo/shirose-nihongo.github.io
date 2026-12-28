@@ -92,7 +92,7 @@ export const GEDUNG = {
   ]),
   dek: ruang("dek", "Dek Pandang Tokyo Tower", "tokyotower", [
     i(35.2, 41.9, "Teropong 望遠鏡", [["百円を入れると見えます。", "Hyaku-en o ireru to miemasu.", "Kalau dimasukkan seratus yen, kelihatan."], ["富士山はどちらですか。", "Fuji-san wa dochira desu ka.", "Gunung Fuji di sebelah mana?"]]),
-    i(53.6, 36.4, "Pemandangan kota 景色", [["景色がきれいですね。", "Keshiki ga kirei desu ne.", "Pemandangannya indah, ya."], ["あの高いビルは何ですか。", "Ano takai biru wa nan desu ka.", "Gedung tinggi itu apa?"]]),
+    i(53.6, 36.4, "Pemandangan kota 景色", [["景色がきれいですね。", "Keshiki ga kirei desu ne.", "Pemandangannya indah, ya."], ["あの高いビルは何ですか。", "Ano takai biru wa nan desu ka.", "Gedung tinggi itu apa?"]], { aksi: "dn", fn: "pemandangan", tombol: "🌆 Lihat pemandangan" }),   // js/dunia-pemandangan.js
     { x: 64.5, y: 40.5, aksi: "dn", fn: "terbang", tombol: "🛩️ Lihat Shirose Tokyo dari atas", label: "Terbang di atas kota 空の旅" },   // js/dunia-atas.js
     i(29.2, 70.2, "Lantai kaca ガラスの床", [["下を見ると、少し怖いです。", "Shita o miru to, sukoshi kowai desu.", "Kalau lihat ke bawah, agak seram."]]),
     i(70.4, 65.0, "Maket menara 模型", [["東京タワーは三百三十三メートルです。", "Tōkyō Tawā wa sanbyaku sanjūsan mētoru desu.", "Tokyo Tower tingginya 333 meter."]]),

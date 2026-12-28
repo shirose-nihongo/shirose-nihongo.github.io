@@ -56,6 +56,7 @@ import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261228km4";
 import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228quiet1";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
+import { pasangPemandangan } from "./dunia-pemandangan.js?v=20261242a";   // panorama kota dari dek Tokyo Tower (DN.pemandangan)
 import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228sn2";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
 import { pasangAksi } from "./dunia-aksi.js?v=20261242a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
@@ -1684,5 +1685,6 @@ pasangKota(DN, { root, W: () => W, esc });
 const Aksi = pasangAksi(DN, { root, W: () => W, SCENES, KATA, bebas, gambar: (id) => SCENES[id] && gambarPeta(SCENES[id]) });
 Hati = pasangHati(DN, { root, W: () => W, esc, nama: namaSaya, KATA, fb: akun, halangan: terhalang, tampil: () => tampil(), musim: () => suasana().split("-")[0] });
 pasangAtas(DN, { root, W: () => W, SCENES, suasana, gambar: (id) => gambarPeta(SCENES[id]) });
+pasangPemandangan(DN, { root, W: () => W, SCENES, suasana, hemat: () => Grafik.tingkat() === "hemat" });
 
 export const DUNIA_ROUTES = { dunia: () => { setTimeout(() => window.DN && window.DN.mulai(), 0); return renderDunia(); } };

@@ -2,18 +2,15 @@
 
 Gambar perantara tidak disimpan di repo, jadi langkah render di bawah dimulai dari awal. `$K` = folder kerja di luar repo. Jalankan paling banyak 2 render sekaligus (memori).
 
-## 1. Sembilan ruangan belum dirender
-elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban.
-Modelnya sudah ada di `dalam.py`; isi, pintu dari kota, kartu, rak belanja, dan suaranya sudah ada di `js/dunia-gedung.js`. Pintunya terbuka sendiri begitu gambarnya masuk `js/dunia-kyoto.js`.
-
-Untuk tiap ruangan `<r>`, dari folder ini:
+## 1. Ruangan dalam (selesai)
+Kesembilan ruangan (elektronik, manga, maid, depato, bioskop, oleholeh, dek, aulakuil, koban) sudah dirender, asetnya di repo, pintunya terbuka. Render ulang satu ruangan `<r>` dari folder ini:
 
     BENTUK=1 python3 peta.py $K <r> 8 .8
     MUSIM=semi MALAM=0 python3 peta.py $K <r> 12 .8
     MUSIM=semi MALAM=1 python3 peta.py $K <r> 12 .8
     python3 proses.py $K ../.. <r>
 
-Lalu `node tools/test-dunia-gedung.mjs [folder gambar]` dan lihat gambarnya (elektronik dan dek belum pernah dilihat pratinjaunya). Selesai semua: `KISI_KYOTO[id]` di `js/dunia.js` tidak perlu disaring lagi.
+Panorama dek Tokyo Tower (`js/dunia-pemandangan.js`): `python3 pemandangan.py ../.. [lihat]` membuat `assets/dunia/pemandangan/kota-*.webp` dan mencetak `KOTAK`, `ANGIN`, `ARAH` untuk ditempel ke modul itu. Jalankan lagi bila ada tempat Tokyo baru (tambahkan ke `TEMPAT` dan `NAMA`), lalu `node tools/test-dunia-pemandangan.mjs`.
 
 ## 2. Mobil, bus, dan pesawat bergerak (kode sudah ada, dimatikan)
 `js/dunia-kendaraan.js`: isi `SIAP` dengan nama map setelah jalannya bersih. Sekarang kosong karena gambar peta masih memuat kendaraan parkir di jalur.
