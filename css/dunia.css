@@ -276,7 +276,7 @@ body.dn-aktif{overflow:hidden}
 @keyframes dn-lompat{0%,100%{transform:scale(1.04,.92)}45%{transform:translateY(-34%)}}
 
 /* tidur: badan masuk selimut, layar meredup */
-.dn-me.or-tidur .dn-av{animation:none!important;clip-path:inset(-20% -40% 50% -40%)}
+.dn-me.or-tidur .dn-av{animation:none!important;clip-path:inset(-20% -40% 37% -40%)}
 .dn-me.or-tidur::after,.or-tidur~#nm-dn-me{display:none}
 .dn-gelap{position:absolute;inset:0;z-index:2000;background:rgba(6,10,34,.62);pointer-events:none;animation:dn-redup 1.2s ease-out}
 .dn-gelap span{position:absolute;left:23%;top:20%;color:#fff;font:700 28px/1 system-ui;opacity:0;animation:dn-zz 2.4s ease-in infinite}
@@ -767,3 +767,102 @@ p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0
 
 /* kamera HP mundur di peta luar: celah di tepi diisi peta yang sama, diburamkan */
 .dn-view::before{content:"";position:absolute;inset:-40px;z-index:0;background:var(--peta,none) center/cover;filter:blur(18px) brightness(.55);pointer-events:none}
+
+/* ===== Aksi karakter (js/dunia-aksi.js): pose = kelas .ak-* di #dn-me, efek di .ak-fx (kotak sprite: kepala ±37-60%, tangan ±76%, kaki 91%) ===== */
+.dn-me.ak .dn-av{animation:none!important;transition:transform .35s ease}
+.dn-me.ak~#nm-dn-me,.dn-me.ak:is(.ak-duduk,.ak-tidur,.ak-rendam)::after{display:none}
+.dn-me.ak-duduk .dn-av,.dn-me.ak-duduk .ak-fx{translate:0 8%}
+.dn-me.ak-duduk .dn-av{clip-path:inset(-30% -60% 16% -60%)}
+.dn-me.ak-tidur .dn-av{clip-path:inset(-30% -60% 37% -60%);rotate:var(--ak-r,0deg);transform-origin:50% 70%}
+.dn-me.ak-rendam .dn-av,.dn-me.ak-rendam .ak-fx{translate:0 25%}
+.dn-me.ak.ak-rendam .dn-av{clip-path:inset(-30% -60% 37% -60%);animation:ak-apung 3s ease-in-out infinite!important}
+.dn-me.ak.ak-joget .dn-av{transform-origin:50% 91%;animation:ak-joget .5s ease-in-out infinite!important}
+.dn-me.ak.ak-ayun .dn-av{transform-origin:50% -30%;animation:ak-ayun 2.2s ease-in-out infinite!important}
+.dn-me.ak.ak-getar .dn-av{animation:ak-getar .09s linear infinite!important}
+.dn-me.ak.ak-gemetar .dn-av{animation:ak-getar .16s linear infinite!important}
+.dn-me.ak.ak-hentak .dn-av{transform-origin:50% 91%;animation:ak-hentak .45s ease-out infinite!important}
+.dn-me.ak.ak-masak .dn-av{transform-origin:50% 91%;animation:ak-aduk .7s ease-in-out infinite!important}
+.dn-me.ak.ak-bungkuk .dn-av{transform-origin:50% 91%;transform:scaleY(.86) translateY(2%)}
+.dn-me.ak.ak-tangan .dn-av{transform-origin:50% 91%;transform:scale(.98,.97)}
+@keyframes ak-apung{50%{transform:translateY(1.5%)}}
+@keyframes ak-joget{0%,100%{transform:rotate(-5deg)}25%{transform:translateY(-4%) scale(.97,1.04)}50%{transform:rotate(5deg) scale(1.03,.96)}75%{transform:translateY(-4%) scale(.97,1.04)}}
+@keyframes ak-ayun{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
+@keyframes ak-getar{50%{transform:translateX(1.2%)}}
+@keyframes ak-hentak{0%{transform:scale(1.03,.95)}40%{transform:translateY(-2.5%)}}
+@keyframes ak-aduk{50%{transform:rotate(2.5deg) translateX(1%)}}
+.ak-fx{position:absolute;inset:0;pointer-events:none;font-size:calc(var(--ak-u,1px)*9)}
+.ak-fx>i{position:absolute;transform:translate(-50%,-50%);font-style:normal;line-height:1;white-space:nowrap}
+.ak-fx .ak-pop{font:800 calc(var(--ak-u,1px)*6.5)/1 'Zen Maru Gothic','Noto Sans JP',sans-serif;color:#fff;text-shadow:0 0 3px #3a2f3f,0 2px 0 #3a2f3f,0 0 8px rgba(58,47,63,.6);animation:ak-pop 1.1s ease-out forwards}
+@keyframes ak-pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-70%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-190%)}}
+.ak-fx .ak-rokok{width:calc(var(--ak-u,1px)*6);height:calc(var(--ak-u,1px)*1.1);transform:translate(0,-50%) rotate(12deg);border-radius:1px;background:linear-gradient(90deg,#d9a066 0 25%,#f5f2ea 25%)}
+.ak-rokok::after{content:"";position:absolute;right:-12%;top:-10%;width:22%;height:120%;border-radius:50%;background:#ff7a2e;box-shadow:0 0 calc(var(--ak-u,1px)*2) #ff5a1a;animation:ak-bara 3s ease-in-out infinite}
+@keyframes ak-bara{0%,55%,100%{opacity:.45}30%{opacity:1}}
+.ak-fx .ak-kepul{width:0;height:0}
+.ak-kepul b{position:absolute;left:0;top:0;width:calc(var(--ak-u,1px)*4);height:calc(var(--ak-u,1px)*4);margin:-50% 0 0 -50%;border-radius:50%;background:rgba(238,238,238,.85);filter:blur(1.5px);opacity:0;animation:ak-kepul 3s ease-out infinite}
+.ak-kepul b:nth-child(2){animation-delay:1s}.ak-kepul b:nth-child(3){animation-delay:2s}
+.ak-kepul.uap b{background:rgba(255,255,255,.7)}.ak-kepul.kecil b{width:calc(var(--ak-u,1px)*2.6);height:calc(var(--ak-u,1px)*2.6)}.ak-kepul.besar b{width:calc(var(--ak-u,1px)*7);height:calc(var(--ak-u,1px)*7);background:rgba(225,225,235,.75)}
+@keyframes ak-kepul{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--ak-u,1px)*6),calc(var(--ak-u,1px)*-26)) scale(2.6)}}
+.ak-fx .ak-zzz{width:0;height:0}
+.ak-zzz b{position:absolute;color:#fff;font:800 calc(var(--ak-u,1px)*6) sans-serif;text-shadow:0 0 4px #1c2350;opacity:0;animation:ak-zz 2.4s ease-in infinite}
+.ak-zzz b:nth-child(2){animation-delay:.8s;font-size:calc(var(--ak-u,1px)*4.5)}.ak-zzz b:nth-child(3){animation-delay:1.6s;font-size:calc(var(--ak-u,1px)*3.5)}
+@keyframes ak-zz{20%{opacity:1}100%{opacity:0;transform:translate(calc(var(--ak-u,1px)*10),calc(var(--ak-u,1px)*-18))}}
+.ak-fx .ak-koin{font-size:calc(var(--ak-u,1px)*5);animation:ak-koin .9s ease-in forwards}
+@keyframes ak-koin{0%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-260%) rotate(180deg)}100%{transform:translate(-50%,-420%) rotate(360deg) scale(.5);opacity:0}}
+.ak-fx .ak-ema,.ak-fx .ak-kertas{font:700 calc(var(--ak-u,1px)*6)/1 'Yuji Syuku','Noto Serif JP',serif;border-radius:calc(var(--ak-u,1px)*1.2);animation:ak-tulis 2.2s steps(6) both}
+.ak-fx .ak-ema{padding:calc(var(--ak-u,1px)*2.2) calc(var(--ak-u,1px)*2.2) calc(var(--ak-u,1px)*1.4);background:#e2b77a;color:#5a2a12;border:2px solid #8b5a2b;clip-path:polygon(0 22%,50% 0,100% 22%,100% 100%,0 100%)}
+.ak-fx .ak-kertas{background:#fffdf6;color:#1b1b1b;border:1px solid #d9cbb0;padding:calc(var(--ak-u,1px)*2) calc(var(--ak-u,1px)*3)}
+@keyframes ak-tulis{0%{color:transparent}}
+.ak-fx .ak-kilau{font-size:calc(var(--ak-u,1px)*6);animation:ak-kilau 1.4s ease-in-out infinite}.ak-kilau.k2{animation-delay:.45s}.ak-kilau.k3{animation-delay:.9s}
+@keyframes ak-kilau{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.5)}50%{opacity:1;transform:translate(-50%,-70%) scale(1.1)}}
+.ak-fx .ak-riak{width:calc(var(--ak-u,1px)*34);height:calc(var(--ak-u,1px)*7);border:2px solid rgba(255,255,255,.75);border-radius:50%;animation:ak-riak 2.2s ease-out infinite}
+@keyframes ak-riak{0%{transform:translate(-50%,-50%) scale(.6);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.ak-fx .ak-benda{font-size:calc(var(--ak-u,1px)*9);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.ak-fx .ak-teguk{transform-origin:30% 80%;animation:ak-teguk 2.6s ease-in-out infinite}
+@keyframes ak-teguk{0%,100%{transform:translate(-50%,-50%) rotate(0)}35%,60%{transform:translate(-80%,-120%) rotate(-50deg)}}
+.ak-fx .ak-mangkuk,.ak-fx .ak-senbei{animation:ak-goyang 1.8s ease-in-out infinite}
+@keyframes ak-goyang{50%{transform:translate(-50%,-56%) rotate(-4deg)}}
+.ak-fx .ak-buku{animation:ak-buka 2.4s ease-in-out infinite}
+@keyframes ak-buka{45%,55%{transform:translate(-50%,-50%) scaleX(-1)}}
+.ak-fx .ak-gitar{transform:translate(-50%,-50%) rotate(-30deg);animation:ak-petik .5s ease-in-out infinite}
+@keyframes ak-petik{50%{transform:translate(-50%,-48%) rotate(-26deg)}}
+.ak-fx .ak-nada{color:#fff;font:800 calc(var(--ak-u,1px)*6) sans-serif;text-shadow:0 0 4px #c8325a;opacity:0;animation:ak-nada 2.4s ease-out infinite}.ak-nada.n2{animation-delay:.8s}.ak-nada.n3{animation-delay:1.6s}
+@keyframes ak-nada{0%{opacity:0;transform:translate(-50%,0)}25%{opacity:1}100%{opacity:0;transform:translate(-20%,-260%) rotate(15deg)}}
+.ak-fx .ak-cahaya{width:calc(var(--ak-u,1px)*24);height:calc(var(--ak-u,1px)*14);border-radius:30%;background:radial-gradient(closest-side,rgba(120,220,255,.75),rgba(120,220,255,0));mix-blend-mode:screen;animation:ak-layar 1.2s steps(4) infinite}
+@keyframes ak-layar{25%{filter:hue-rotate(90deg)}50%{filter:hue-rotate(200deg);opacity:.6}75%{filter:hue-rotate(300deg)}}
+.ak-fx .ak-lempar::before,.ak-fx .ak-lempar::after{content:"";position:absolute;width:calc(var(--ak-u,1px)*1.4);height:calc(var(--ak-u,1px)*1.4);border-radius:50%;background:#a0622d;animation:ak-lempar 1.6s ease-in infinite}
+.ak-fx .ak-lempar::after{animation-delay:.5s}
+@keyframes ak-lempar{0%{transform:translate(0,0);opacity:1}100%{transform:translate(calc(var(--ak-u,1px)*4),calc(var(--ak-u,1px)*-30));opacity:0}}
+.ak-fx .ak-rusa{font-size:calc(var(--ak-u,1px)*16);animation:ak-rusa 3s ease-out forwards}
+@keyframes ak-rusa{0%{transform:translate(60%,-50%);opacity:0}40%{transform:translate(-50%,-50%);opacity:1}55%,62%{transform:translate(-50%,-50%) rotate(-25deg)}100%{transform:translate(-50%,-50%)}}
+.ak-fx .ak-gunting{font-size:calc(var(--ak-u,1px)*6);animation:ak-gunting .45s ease-in-out infinite}
+@keyframes ak-gunting{50%{transform:translate(-50%,-50%) rotate(-25deg)}}
+.ak-fx .ak-rambut{width:calc(var(--ak-u,1px)*1.6);height:calc(var(--ak-u,1px)*.6);background:#3b2a1f;animation:ak-rontok 1.5s ease-in infinite}.ak-rambut.r2{animation-delay:.7s}
+@keyframes ak-rontok{0%{opacity:0;transform:translate(0,-180%)}20%{opacity:1}100%{opacity:0;transform:translate(30%,600%) rotate(80deg)}}
+.ak-layar{position:absolute;pointer-events:none}
+.ak-redup{inset:0;z-index:1900;background:rgba(6,10,34,.62);transition:background 1.4s ease;animation:ak-masuk 1.2s ease-out}.ak-redup.pagi{background:rgba(255,214,150,.22)}
+.ak-lampu{position:absolute;inset:0;z-index:1950;pointer-events:none;background:rgba(4,6,24,.74);animation:ak-masuk .4s ease-out}
+@keyframes ak-masuk{from{opacity:0}}
+.ak-disko{inset:0;z-index:1500;overflow:hidden;mix-blend-mode:screen;animation:ak-masuk .6s ease-out}
+.ak-disko::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,80,200,.28),transparent 60%);animation:ak-denyut .5s ease-in-out infinite alternate}
+.ak-disko i{position:absolute;left:-20%;top:-60%;width:140%;height:200%;transform-origin:50% 40%;background:conic-gradient(from 0deg at 50% 40%,transparent 0 18deg,rgba(255,60,200,.32) 24deg,transparent 30deg 100deg,rgba(60,200,255,.32) 108deg,transparent 116deg 200deg,rgba(255,230,80,.28) 208deg,transparent 216deg);animation:ak-putar 7s linear infinite}
+.ak-disko i:nth-child(2){animation-duration:5s;animation-direction:reverse;opacity:.7}.ak-disko i:nth-child(3){animation-duration:11s;opacity:.5}
+@keyframes ak-putar{to{transform:rotate(360deg)}}
+@keyframes ak-denyut{to{opacity:.35}}
+.ak-wajan{transform:translate(-50%,-50%);z-index:290}.ak-wajan>span{display:block;font-style:normal;animation:ak-wajan .5s ease-in-out infinite}
+.ak-wajan .ak-kepul{position:absolute;left:50%;top:0}
+@keyframes ak-wajan{50%{transform:rotate(-12deg) translateY(-8%)}}
+.ak-air{transform:translate(-50%,-50%);z-index:5;width:var(--l,60px);height:calc(var(--l,60px)*.5)}
+.ak-air i{position:absolute;inset:0;border:2px solid rgba(255,255,255,.8);border-radius:50%;animation:ak-riak2 2s ease-out infinite}@keyframes ak-riak2{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.4);opacity:0}}.ak-air i+i{animation-delay:1s}
+.ak-air b{position:absolute;left:50%;top:50%;font-size:calc(var(--l,60px)*.32);animation:ak-renang 3s linear infinite}.ak-air b.b2{animation-delay:-1.5s}
+@keyframes ak-renang{from{transform:translate(-50%,-50%) rotate(0) translateX(70%) rotate(90deg)}to{transform:translate(-50%,-50%) rotate(360deg) translateX(70%) rotate(90deg)}}
+.ak-air s{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#a0622d;animation:ak-jatuh 1.4s ease-in infinite}.ak-air s:nth-of-type(2){left:40%;animation-delay:.4s}.ak-air s:nth-of-type(3){left:62%;animation-delay:.9s}
+@keyframes ak-jatuh{0%{transform:translateY(-300%);opacity:0}30%{opacity:1}100%{transform:translateY(0);opacity:0}}
+.ak-teropong{position:absolute;inset:0;z-index:5000;background:#05060c;pointer-events:none;animation:ak-masuk .5s ease-out}
+.ak-teropong i{position:absolute;inset:0;background:var(--v) var(--vx) var(--vy)/320% auto no-repeat;animation:ak-pan 16s ease-in-out infinite alternate;-webkit-mask:radial-gradient(circle 30vmin at 38% 52%,#000 96%,#0000 100%),radial-gradient(circle 30vmin at 62% 52%,#000 96%,#0000 100%);mask:radial-gradient(circle 30vmin at 38% 52%,#000 96%,#0000 100%),radial-gradient(circle 30vmin at 62% 52%,#000 96%,#0000 100%)}
+@keyframes ak-pan{from{background-position:calc(var(--vx) - 10%) var(--vy)}to{background-position:calc(var(--vx) + 10%) calc(var(--vy) + 4%)}}
+.ak-tanda{position:absolute;z-index:30;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:2px solid #fff;border-radius:50%;background:rgba(58,47,63,.62);font-size:14px;line-height:24px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ak-tanda:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+:is(.dn-fokus,.dn-hadap,.dn-lihat) .ak-tanda{visibility:hidden}
+[data-grafik="hemat"] .ak-disko i,[data-grafik="hemat"] .ak-teropong i{animation:none}
+[data-grafik="hemat"] .ak-kepul b:nth-child(3){display:none}
+@media (prefers-reduced-motion:reduce){.dn-me.ak .dn-av,.ak-disko i,.ak-disko::after,.ak-teropong i,.ak-air b{animation:none!important}}

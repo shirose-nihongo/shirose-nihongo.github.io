@@ -41,7 +41,7 @@ const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg 
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228cam1";
 import { pasangRumah } from "./dunia-rumah.js?v=20261228rt1";   // tidur, masak, kartu profil
-import { pasangSelfie, SPOT } from "./dunia-selfie.js?v=20261240a";   // selfie di tempat terkenal
+import { pasangSelfie } from "./dunia-selfie.js?v=20261240a";   // selfie di tempat terkenal
 import { NPC, WARGA, svgNpc, lawanNpc, karBusana, busanaAda, CEWEK_LAIN } from "./dunia-npc.js?v=20261240a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
@@ -58,6 +58,7 @@ import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228quiet1";   // m
 import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
 import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228sn2";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
+import { pasangAksi } from "./dunia-aksi.js?v=20261242a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -1026,7 +1027,7 @@ export const SCENES = {
 /* gedung kota yang bisa dimasuki; `bersama` = dipakai beberapa kota, jadi pintu keluarnya kembali ke tempat masuknya (ASAL) */
 const TAMBAHAN = { ...GEDUNG, ...SARANA.SCENES };
 for (const id in TAMBAHAN) if (KISI_KYOTO[id]) SCENES[id] = TAMBAHAN[id];   // hanya yang rendernya sudah ada
-SCENES.kafe.bersama = SCENES.bandara.bersama = 1;
+SCENES.kafe.bersama = SCENES.bandara.bersama = SCENES.konbini.bersama = 1;
 for (const sc of Object.values(TAMBAHAN)) { const tetap = sc.titik.map(t => t.npc); sc.warga = WARGA.kerajaan.concat(WARGA.desa).filter(n => !tetap.includes(n)); for (const t of sc.titik) if (t.menu === "GAME") t.menu = GAME; }
 for (const [kota, a] of Object.entries(BUKA)) for (const t of SCENES[kota].titik) { const ke = a[labelId(t.label)]; if (SCENES[ke]) { Object.assign(t, { aksi: "masuk", ke }); delete t.menu; delete t.route; delete t.tanya; } }
 const ASAL = {};
@@ -1126,7 +1127,7 @@ function masukScene(id, dariId) {
     <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" data-r="${sc.ratio.split("/").reduce((a, b) => a / b)}" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${bg}')">${sc.titik.map((t, i) => adaKotak(sc, t) ? `<button type="button" class="dn-mini-ttk" data-i="${i}" style="left:${t.x}%;top:${t.y}%" aria-label="${esc(labelId(t.nama || t.label))}"></button>` : "").join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b><div class="dn-mini-pop" id="dn-mini-pop" hidden></div></div>${TOMBOL_ZOOM}<small>Cubit atau + untuk memperbesar · ketuk kotak kuning atau tujuanmu · ketuk di luar untuk menutup</small></div>
     ${Hidup.tombol()}
     <button class="dn-pf" onclick="DN.profil()" aria-label="Buka profil"><span class="dn-pf-m"><span>${avatar()}</span><canvas id="dn-pf-k" width="96" height="96" hidden></canvas></span><span><b>${esc(namaSaya())}</b><small>${esc(levelSaya())}${S().gami?.level_karakter ? " · Lv " + esc(S().gami.level_karakter) : ""}</small></span></button>
-    ${SPOT[id] ? `<button class="btn dn-selfie" onclick="DN.selfie()">📸 Selfie</button>` : ""}
+    <button class="btn dn-selfie" onclick="DN.selfie()">📸 Selfie</button>
     ${KATA[id]?.length ? `<button class="btn dn-belajar" onclick="DN.belajar()" aria-label="Belajar kosakata tempat ini">📖 Kata</button>` : ""}
     <div class="dn-act" id="dn-act"></div>
     <p class="dn-hint${KATA[id] ? " dn-hint-kt" : ""}">${teksHint(id)}</p>`;
@@ -1389,14 +1390,14 @@ function loop(t0) {
   const t = dekat(), wd = wargaDekat(), act = document.getElementById("dn-act");
   if (act) {
     act.classList.toggle("naik", W.pos.y > 80);   // karakter di tepi bawah peta tidak tertutup tombol
-    const kunci = (t ? t.label + "|" + t.aksi + (t.kasir ? Belanja.jumlah() : "") : "") + "#" + (wd ? wd.n : "");
+    const kunci = (t ? t.label + "|" + t.aksi + (t.kasir ? Belanja.jumlah() : "") : "") + "#" + (wd ? wd.n : "") + Aksi.kunci();
     if (act.dataset.k !== kunci) {
       act.dataset.k = kunci;
       document.querySelectorAll("#dn-stage .dn-lb").forEach(b => b.classList.toggle("dekat", !!t && b.dataset.l === t.label));   // nama gedung muncul saat kita di depannya
       const bicara = (id) => `<button class="btn" onclick="DN.bicara('${id}')">💬 ${esc(NPC[id].nama)}</button>`;
       act.innerHTML = (t ? (t.aksi === "npc" ? bicara(t.npc) : t.aksi === "fitur"
         ? bicara(t.npc) + ` <button class="btn" onclick="DN.aksi()">${esc(t.label)}</button>`
-        : `<button class="btn" onclick="DN.aksi()">${t.tombol ? "" : { keluar: "⬅ ", kelas: "📖 ", info: "👀 " }[t.aksi] || "➡ "}${esc(t.tombol || t.label)}</button>`) : "") + Belanja.tombol(t) + (wd ? " " + bicara(wd.n) : "");
+        : `<button class="btn" onclick="DN.aksi()">${t.tombol ? "" : { keluar: "⬅ ", kelas: "📖 ", info: "👀 " }[t.aksi] || "➡ "}${esc(t.tombol || t.label)}</button>`) : "") + Belanja.tombol(t) + Aksi.tombol() + (wd ? " " + bicara(wd.n) : "");
     }
   }
   W.tiba = false;   // tiba di pintu TIDAK membuka pop-up sendiri (HP = laptop): pemain menekan tombol Masuk yang muncul di bawah
@@ -1677,9 +1678,10 @@ const DN = window.DN = {
 const Hidup = pasangHidup(DN, { root, W: () => W, esc, suara: suaraSaya, suasana, SCENES, siapDekat });
 const Bandara = pasangBandara(DN, { root, W: () => W, esc, nama: namaSaya, suara: suaraSaya, SCENES, gambar: (id) => gambarPeta(SCENES[id]) });
 const Belanja = pasangBelanja(DN, { root, W: () => W, esc, SCENES, suara: suaraSaya, kar: karSaya });
-pasangSelfie(DN, { root, W: () => W, latar: () => new URL(IMG("selfie/" + W.scene), location.href).href, kar: karSaya, svg: avatar, nama: namaSaya, level: levelSaya });
+pasangSelfie(DN, { root, W: () => W, latar: () => new URL(IMG("selfie/" + W.scene), location.href).href, peta: () => ({ src: gambarPeta(SCENES[W.scene]).replace("-kecil.webp", ".webp"), x: W.pos.x, y: W.pos.y, nama: SCENES[W.scene].nama, luar: !!SCENES[W.scene].luas }), kar: karSaya, svg: avatar, nama: namaSaya, level: levelSaya });
 pasangRumah(DN, { root, W: () => W, esc, S, nama: namaSaya, level: levelSaya, avatar });
 pasangKota(DN, { root, W: () => W, esc });
+const Aksi = pasangAksi(DN, { root, W: () => W, SCENES, KATA, bebas, gambar: (id) => SCENES[id] && gambarPeta(SCENES[id]) });
 Hati = pasangHati(DN, { root, W: () => W, esc, nama: namaSaya, KATA, fb: akun, halangan: terhalang, tampil: () => tampil(), musim: () => suasana().split("-")[0] });
 pasangAtas(DN, { root, W: () => W, SCENES, suasana, gambar: (id) => gambarPeta(SCENES[id]) });
 

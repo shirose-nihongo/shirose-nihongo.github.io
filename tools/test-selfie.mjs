@@ -1,4 +1,4 @@
-// Selfie Dunia: tombol hanya di tempat terkenal, foto 1080x1350 jadi di tiap spot, bagikan & simpan jalan.
+// Selfie Dunia: tombol di semua tempat (latar khusus di tempat terkenal), foto 1080x1350 jadi di tiap spot, bagikan & simpan jalan.
 // Jalankan: python3 -m http.server 8765 & node tools/test-selfie.mjs   (CONTOH=folder → foto contoh disimpan di situ)
 import { createRequire } from "module"; import fs from "fs"; import assert from "assert";
 const { chromium } = createRequire(import.meta.url)("playwright"), B = process.env.B || "http://localhost:8765/";
@@ -14,7 +14,7 @@ const spot = await pg.evaluate(async ([B, css]) => {
   document.body.innerHTML = await m.renderDunia(); DN.mulai();
   const C = await import(B + "js/character.js?v=20261208a"), d = document.createElement("div");   // baju apa pun: lengannya bisa dilepas untuk berpose
   for (const body of ["male", "female"]) for (const k of Object.keys(C.CATALOG.pakaian)) { d.innerHTML = C.renderCharacter({ pakaian: k }, "light", { body, selfie: true, wide: true }); if (!d.querySelector('[data-slot="item_tangan"]')) return ["TIDAK ADA lengan " + body + " " + k]; }
-  return Object.keys(F.SPOT).map(id => (m.SCENES[id] ? id : "TIDAK ADA " + id));
+  return [...Object.keys(F.SPOT), "kerajaan", "kamar"].map(id => (m.SCENES[id] ? id : "TIDAK ADA " + id));   // kerajaan & kamar: latar potongan gambar peta
 }, [B, css]);
 assert(spot.length >= 4 && !spot.some(x => x.startsWith("TIDAK")), spot.join());
 for (const [i, id] of spot.entries()) {
@@ -38,5 +38,4 @@ for (const [i, id] of spot.entries()) {
   }
   await pg.click(".dn-foto >> text=Tutup");
 }
-await pg.evaluate(() => DN.pergi("kerajaan")); assert.equal(await pg.locator(".dn-selfie").count(), 0);
 assert.deepEqual(galat, []); await br.close(); console.log("✅ selfie ok:", spot.length, "spot");
