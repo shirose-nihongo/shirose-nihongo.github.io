@@ -1584,8 +1584,9 @@ const DN = window.DN = {
       <div class="dn-mus dn-grf"><b>📱 Grafik</b> ${[["oto", "Otomatis"], ["hemat", "Hemat"], ["sedang", "Sedang"], ["tinggi", "Tinggi"], ["ultra", "Ultra"]].map(([k, n]) => `<button class="btn ${Grafik.pilihan() === k ? "" : "ghost"}" onclick="DN.grafik('${k}')">${n}</button>`).join("")}
         <small>Pilih Hemat kalau HP terasa berat. Sekarang: ${Grafik.tingkat()}.</small></div>
       <div class="dn-mus"><b>🎥 Ketinggian / Zoom Kamera</b> <span id="dn-cz-lbl" style="color:#7dd3fc;font-weight:800;">${Math.round(Grafik.camZoom() * 100)}%</span>
-        <input type="range" min="75" max="160" step="5" value="${Math.round(Grafik.camZoom() * 100)}" aria-label="Zoom Kamera" oninput="DN.camZoom(this.value/100)">
-        <div style="display:flex;gap:6px;margin-top:6px;">${[[0.8, "Jauh"], [1.0, "Normal"], [1.25, "Dekat"], [1.5, "Sangat Dekat"]].map(([v, l]) => `<button type="button" class="btn sm ${Math.abs(Grafik.camZoom() - v) < 0.06 ? "" : "ghost"}" onclick="DN.camZoom(${v});DN.menu();">${l}</button>`).join("")}</div>
+        <input type="range" min="100" max="180" step="5" value="${Math.round(Grafik.camZoom() * 100)}" aria-label="Zoom Kamera" oninput="DN.camZoom(this.value/100)">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${[[1.0, "Jauh"], [1.15, "Normal"], [1.35, "Dekat"], [1.6, "Sangat Dekat"]].map(([v, l]) => `<button type="button" class="btn sm ${Math.abs(Grafik.camZoom() - v) < 0.06 ? "" : "ghost"}" onclick="DN.camZoom(${v});DN.menu();">${l}</button>`).join("")}</div>
+        <small>Layar selalu penuh (tidak keluar batas) di semua pilihan zoom.</small>
       </div>
       <div class="dn-mus"><b>🔊 Suara karakter</b> <button class="btn ghost" onclick="DN.suara()">${Suara.aktif() ? "Nyala" : "Mati"}</button></div>
       <small class="dn-kredit">VOICEVOX: もち子(cv 明日葉よもぎ)・玄野武宏・青山龍星・麒ヶ島宗麟・九州そら</small>
@@ -1633,8 +1634,9 @@ const DN = window.DN = {
   camZoom(v) {
     const z = Grafik.setCamZoom(v);
     const lbl = document.getElementById("dn-cz-lbl"); if (lbl) lbl.textContent = Math.round(z * 100) + "%";
-    const st = document.getElementById("dn-stage");
-    if (st) { st.style.transformOrigin = "center center"; st.style.scale = z === 1 ? "" : String(z); }
+    const vw = document.getElementById("dn-view"), st = document.getElementById("dn-stage");
+    if (vw) { vw.style.overflow = "hidden"; }
+    if (st) { st.style.transformOrigin = "center center"; st.style.scale = z <= 1.001 ? "" : String(z); }
   },
   layar() { layarPenuh(!document.fullscreenElement, true); DN.tutupDlg(); },
   keluarDunia() { layarPenuh(false); stop(); window.route && window.route("home"); },
