@@ -1,22 +1,22 @@
 /* =====================================================================
- * SHIROSE BAYAR MIDTRANS — Cloudflare Worker: bayar membership lewat Midtrans Snap.
- * BELUM DIDEPLOY. Uji dulu di sandbox Midtrans.
+ * SHIROSE BAYAR DOKU — Cloudflare Worker: bayar membership lewat DOKU Checkout (QRIS, VA, e-wallet).
+ * BELUM DIDEPLOY. Uji dulu di sandbox DOKU.
  *
  * POST /bayar   Authorization: Bearer <Firebase ID token>, body { "produk": "<kode>" }
- *               -> { redirect_url } halaman bayar Midtrans (QRIS, VA, GoPay, ...).
- * POST /notif?k=<WEBHOOK_KUNCI>   URL notifikasi di Midtrans: Settings -> Payment -> Notification URL.
+ *               -> { redirect_url } halaman bayar DOKU Checkout.
+ * POST /notif?k=<WEBHOOK_KUNCI>   URL notifikasi, dikirim ke DOKU di tiap tagihan (override_notification_url).
  *
- * Secret: FIREBASE_SERVICE_ACCOUNT, MIDTRANS_SERVER_KEY, WEBHOOK_KUNCI (string acak panjang)
- * Variable:
- *   MIDTRANS_API  = https://api.sandbox.midtrans.com (sandbox) atau https://api.midtrans.com
- *   MIDTRANS_SNAP = https://app.sandbox.midtrans.com (sandbox) atau https://app.midtrans.com
+ * Secret:   FIREBASE_SERVICE_ACCOUNT, DOKU_SECRET_KEY (Secret Key di DOKU Back Office),
+ *           WEBHOOK_KUNCI (string acak panjang)
+ * Variable: DOKU_CLIENT_ID = Client ID di DOKU Back Office
+ *           DOKU_API       = https://api-sandbox.doku.com (sandbox) atau https://api.doku.com
  *
- * Daftar paket & harga (PRODUK di bawah) dibuat dari js/landing-config.js oleh `node tools/midtrans-produk.mjs`.
+ * Daftar paket & harga (PRODUK di bawah) dibuat dari js/landing-config.js oleh `node tools/bayar-produk.mjs`.
  * Jalankan ulang setiap harga berubah, lalu tempel ulang worker ini (terlalu besar untuk variable Cloudflare, batas 5 KB).
  *
- * Isi notifikasi TIDAK dipercaya: hanya order_id dipakai, lalu status & nominal dicek ulang ke API Midtrans.
- * Akun pembeli diikat saat /bayar (dari ID token), bukan dari email di notifikasi.
- * Catatan transaksi: koleksi midtrans_trx (menunggu -> aktif, atau perlu_cek untuk dicek admin).
+ * Isi notifikasi TIDAK dipercaya: hanya order.invoice_number dipakai, lalu status & nominal dicek ulang
+ * lewat Check Status API DOKU. Akun pembeli diikat saat /bayar (dari ID token), bukan dari email di notifikasi.
+ * Catatan transaksi: koleksi bayar_trx (menunggu -> aktif, atau perlu_cek untuk dicek admin).
  * ===================================================================== */
 const API_KEY = "AIzaSyCPdZmpHeAOIRcFNSfoiLj-HmNTHettrQo";
 const ORIGINS = ["https://shirosenihongo.com", "https://www.shirosenihongo.com", "https://shirose-nihongo.github.io"];
@@ -28,6 +28,18 @@ const PRODUK = /*PRODUK*/{"jlpt-n5-1":{"nama":"JLPT N5 1 bulan","paket":"1","har
 
 const b64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const b64uStr = (s) => b64u(new TextEncoder().encode(s));
+const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b)));
+
+/* Header tanda tangan DOKU (non-SNAP): HMAC-SHA256 base64 dari baris Client-Id, Request-Id, Request-Timestamp,
+   Request-Target, dan Digest (base64 SHA-256 body, hanya POST), dipisah \n, dengan Secret Key. */
+async function dokuHeaders(env, target, body) {
+  const id = crypto.randomUUID(), ts = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  const baris = ["Client-Id:" + env.DOKU_CLIENT_ID, "Request-Id:" + id, "Request-Timestamp:" + ts, "Request-Target:" + target];
+  if (body != null) baris.push("Digest:" + b64(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body))));
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.DOKU_SECRET_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = b64(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(baris.join("\n"))));
+  return { "Client-Id": env.DOKU_CLIENT_ID, "Request-Id": id, "Request-Timestamp": ts, Signature: "HMACSHA256=" + sig, "Content-Type": "application/json" };
+}
 
 async function accessToken(sa) {
   const now = Math.floor(Date.now() / 1000);
@@ -66,7 +78,7 @@ function firestore(sa, tok) {
       currentDocument: doc ? { updateTime: doc.updateTime } : { exists: false } }),
     commit: async (writes) => {
       const r = await fetch(api + root + ":commit", { method: "POST", headers: auth, body: JSON.stringify({ writes }) });
-      if (!r.ok) throw new Error("commit " + r.status); // Midtrans mengirim ulang; tidak ada yang tertulis separuh
+      if (!r.ok) throw new Error("commit " + r.status); // tidak ada yang tertulis separuh; admin bisa memproses ulang
     },
   };
 }
@@ -84,40 +96,45 @@ async function bayar(req, env, out) {
   const db = firestore(sa, await accessToken(sa));
   const orderId = "shr-" + Date.now().toString(36) + "-" + [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, "0")).join("");
   const email = String(u.email || "").toLowerCase();
-  await db.commit([db.tulis("midtrans_trx/" + orderId, { uid: u.localId, email, produk: kode, harga: produk.harga, status: "menunggu", waktu: Date.now() })]);
+  await db.commit([db.tulis("bayar_trx/" + orderId, { uid: u.localId, email, produk: kode, harga: produk.harga, status: "menunggu", waktu: Date.now() })]);
 
-  const snap = await fetch(env.MIDTRANS_SNAP + "/snap/v1/transactions", { method: "POST",
-    headers: { Authorization: "Basic " + btoa(env.MIDTRANS_SERVER_KEY + ":"), "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ transaction_details: { order_id: orderId, gross_amount: produk.harga },
-      item_details: [{ id: kode, name: String(produk.nama || "Membership Shirose").slice(0, 50), price: produk.harga, quantity: 1 }],
-      customer_details: email ? { email } : undefined }) });
-  if (!snap.ok) throw new Error("snap " + snap.status);
-  return out(200, { redirect_url: (await snap.json()).redirect_url });
+  const body = JSON.stringify({
+    order: { amount: produk.harga, invoice_number: orderId, line_items: [{ name: produk.nama, price: produk.harga, quantity: 1 }] },
+    payment: { payment_due_date: 60 },
+    customer: email ? { email } : undefined,
+    additional_info: { override_notification_url: new URL(req.url).origin + "/notif?k=" + encodeURIComponent(env.WEBHOOK_KUNCI) },
+  });
+  const r2 = await fetch(env.DOKU_API + "/checkout/v1/payment", { method: "POST", headers: await dokuHeaders(env, "/checkout/v1/payment", body), body });
+  if (!r2.ok) throw new Error("doku " + r2.status);
+  const url = (await r2.json())?.response?.payment?.url;
+  if (!url) throw new Error("doku tanpa url");
+  return out(200, { redirect_url: url });
 }
 
 async function notif(req, env, out) {
   if (!env.WEBHOOK_KUNCI || new URL(req.url).searchParams.get("k") !== env.WEBHOOK_KUNCI) return out(401, { error: "Ditolak." });
-  const id = String((await req.json().catch(() => null))?.order_id || "");
+  const id = String((await req.json().catch(() => null))?.order?.invoice_number || "");
   if (!ORDER.test(id)) return out(200, { abaikan: "bukan order Shirose" });
 
   const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
   const db = firestore(sa, await accessToken(sa));
-  const lama = await db.baca("midtrans_trx/" + id);
+  const lama = await db.baca("bayar_trx/" + id);
   if (!lama) return out(200, { abaikan: "order tidak dikenal" });
   const c = fields(lama);
   if (c.status === "aktif") return out(200, { ok: true, sudah: true });
 
-  const cek = await fetch(`${env.MIDTRANS_API}/v2/${id}/status`, { headers: { Authorization: "Basic " + btoa(env.MIDTRANS_SERVER_KEY + ":"), Accept: "application/json" } });
-  if (!cek.ok) throw new Error("midtrans " + cek.status);
+  const target = "/orders/v1/status/" + id;
+  const cek = await fetch(env.DOKU_API + target, { headers: await dokuHeaders(env, target, null) });
+  if (cek.status === 404) return out(200, { abaikan: "transaksi tidak ada di DOKU" });
+  if (!cek.ok) throw new Error("doku " + cek.status);
   const trx = await cek.json();
-  if (trx.order_id !== id || trx.status_code === "404") return out(200, { abaikan: "transaksi tidak ada di Midtrans" });
-  const lunas = trx.transaction_status === "settlement" || trx.transaction_status === "capture";
-  if (!lunas || (trx.fraud_status && trx.fraud_status !== "accept")) return out(200, { abaikan: "belum lunas" });
+  if (trx?.order?.invoice_number !== id) return out(200, { abaikan: "transaksi tidak ada di DOKU" });
+  if (trx?.transaction?.status !== "SUCCESS") return out(200, { abaikan: "belum lunas" });
 
-  const nominal = Math.round(Number(trx.gross_amount)) || 0;
+  const nominal = Math.round(Number(trx.order.amount)) || 0;
   const tunda = async (alasan) => {
     console.log("perlu_cek", id, alasan);
-    await db.commit([db.tulis("midtrans_trx/" + id, { status: "perlu_cek", alasan, nominal }, lama)]);
+    await db.commit([db.tulis("bayar_trx/" + id, { status: "perlu_cek", alasan, nominal }, lama)]);
     return out(200, { ok: false, alasan });
   };
   const produk = Object.hasOwn(PRODUK, c.produk) ? PRODUK[c.produk] : null;
@@ -145,7 +162,7 @@ async function notif(req, env, out) {
       kelas: "Membership " + BULAN[d.getUTCMonth()] + " " + d.getUTCFullYear(), status: "aktif", kosong: false,
       aksesLevel: produk.aksesLevel || {}, aksesJft: !!produk.aksesJft, aksesSsw: !!produk.aksesSsw, aksesSswBidang: produk.aksesSswBidang || {},
     }, doc),
-    db.tulis("midtrans_trx/" + id, { status: "aktif", nominal, dibayar: Date.now() }, lama),
+    db.tulis("bayar_trx/" + id, { status: "aktif", nominal, dibayar: Date.now() }, lama),
   ]);
   return out(200, { ok: true });
 }
