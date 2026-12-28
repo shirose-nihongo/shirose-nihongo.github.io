@@ -52,7 +52,7 @@ import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261241a";   // bagian dalam 
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261233d";   // mobil, bus, pesawat yang bergerak
 import { pasangHati } from "./dunia-hati.js?v=20261228rt1";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
 import { pasangBandara } from "./dunia-bandara.js?v=20261228jp4";   // baru tiba: imigrasi sampai kamar di Sendagi
-import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261228km2";
+import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261228km3";
 import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228rt1";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
@@ -1594,6 +1594,7 @@ const DN = window.DN = {
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
         <small>Lagunya otomatis mengikuti tempat.</small></div>
       ${document.documentElement.requestFullscreen ? `<button class="btn ghost" style="display:block;width:100%;margin-top:10px" onclick="DN.layar()">⛶ ${document.fullscreenElement ? "Keluar dari layar penuh" : "Layar penuh"}</button>` : ""}
+      <button class="btn ghost" style="display:block;width:100%;margin-top:8px" onclick="DN.tutupDlg();DN.baruTiba();">🎓 Ikuti Tutorial (Bandara → Sendagi)</button>
       <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari Shirose Tokyo</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
@@ -1635,12 +1636,23 @@ const DN = window.DN = {
     const z = Grafik.setCamZoom(v);
     const lbl = document.getElementById("dn-cz-lbl"); if (lbl) lbl.textContent = Math.round(z * 100) + "%";
     const vw = document.getElementById("dn-view"), st = document.getElementById("dn-stage");
-    if (vw) { vw.style.overflow = "hidden"; }
-    if (st) {
-      const px = W?.pos ? Math.max(0, Math.min(100, W.pos.x)) : 50;
-      const py = W?.pos ? Math.max(0, Math.min(100, W.pos.y)) : 50;
-      st.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
-      st.style.scale = z <= 1.001 ? "" : String(z);
+    if (vw) { vw.style.overflow = "hidden"; vw.style.maxWidth = "100vw"; vw.style.maxHeight = "100dvh"; }
+    const syncOrigin = () => {
+      const s = document.getElementById("dn-stage");
+      if (!s || !W) return;
+      const cz = Grafik.camZoom();
+      if (cz <= 1.001) { s.style.scale = ""; s.style.transformOrigin = "50% 50%"; return; }
+      const px = W.pos ? Math.max(0, Math.min(100, W.pos.x)) : 50;
+      const py = W.pos ? Math.max(0, Math.min(100, W.pos.y)) : 50;
+      s.style.transformOrigin = `${px.toFixed(1)}% ${py.toFixed(1)}%`;
+      s.style.scale = String(cz);
+    };
+    syncOrigin();
+    if (!window.__dnCamLoop) {
+      window.__dnCamLoop = setInterval(() => {
+        if (!document.getElementById("dn-stage")) { clearInterval(window.__dnCamLoop); window.__dnCamLoop = 0; return; }
+        if (Grafik.camZoom() > 1.001) syncOrigin();
+      }, 80);
     }
   },
   layar() { layarPenuh(!document.fullscreenElement, true); DN.tutupDlg(); },

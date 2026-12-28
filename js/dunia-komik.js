@@ -510,7 +510,22 @@ function ensureCss() {
       .dn-km-wrap{width:min(980px,100%);height:auto;max-height:94dvh;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:2px solid rgba(148,163,184,.35);}
       .dn-km-panel{min-height:0;aspect-ratio:16/9;max-height:54dvh;}
     }
-    @media (max-width:899px){ .dn-km-wrap{display:flex;flex-direction:column;width:100%;height:100%;} }
+    @media (max-width:899px){
+      .dn-km-wrap{display:flex;flex-direction:column;width:100%;height:100%;}
+      .dn-km-panel{min-height:46dvh;max-height:54dvh;}
+      .dn-km-bubble{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;max-height:44dvh;}
+      .dn-km-spk{padding:7px 10px;}
+      .dn-km-spk .jp{font-size:14.5px;line-height:1.35;}
+      .dn-km-spk .id{font-size:11.5px;margin-top:2px;}
+      .dn-km-w{padding:3px 8px;font-size:11.5px;}
+    }
+    /* Compact mobile NPC chat/kaiwa dialogs so they fit without scrolling */
+    @media (max-width:700px){
+      .dn-dlg{padding:10px 12px!important;max-height:46dvh!important;overflow-y:auto;font-size:13.5px!important;}
+      .dn-dlg p{margin:4px 0!important;line-height:1.4!important;}
+      .dn-dlg .dn-jwb{gap:6px!important;margin-top:6px!important;}
+      .dn-dlg .btn{padding:7px 10px!important;min-height:36px!important;font-size:13px!important;}
+    }
   `;
   document.head.appendChild(st);
 }
