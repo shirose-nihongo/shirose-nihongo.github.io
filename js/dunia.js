@@ -39,7 +39,7 @@ function daftarWarga(id, sc) {
 }
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
-import * as Grafik from "./dunia-grafik.js?v=20261228a";
+import * as Grafik from "./dunia-grafik.js?v=20261228cam1";
 import { pasangRumah } from "./dunia-rumah.js?v=20261228rt1";   // tidur, masak, kartu profil
 import { pasangSelfie, SPOT } from "./dunia-selfie.js?v=20261240a";   // selfie di tempat terkenal
 import { NPC, WARGA, svgNpc, lawanNpc, karBusana, busanaAda, CEWEK_LAIN } from "./dunia-npc.js?v=20261240a";
@@ -56,7 +56,7 @@ import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261228km1";
 import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228rt1";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
-import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228zm1";   // peta rute kereta & bus: ketuk tujuan
+import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228sn1";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
@@ -1581,8 +1581,12 @@ const DN = window.DN = {
     if (document.getElementById("dn-set")) { DN.tutupDlg(); return; }
     DN.tutupDlg(); W.dialog = "menu";
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-set" id="dn-set"><b>Pengaturan</b>
-      <div class="dn-mus dn-grf"><b>📱 Grafik</b> ${[["oto", "Otomatis"], ["hemat", "Hemat"], ["sedang", "Sedang"], ["tinggi", "Tinggi"]].map(([k, n]) => `<button class="btn ${Grafik.pilihan() === k ? "" : "ghost"}" onclick="DN.grafik('${k}')">${n}</button>`).join("")}
+      <div class="dn-mus dn-grf"><b>📱 Grafik</b> ${[["oto", "Otomatis"], ["hemat", "Hemat"], ["sedang", "Sedang"], ["tinggi", "Tinggi"], ["ultra", "Ultra"]].map(([k, n]) => `<button class="btn ${Grafik.pilihan() === k ? "" : "ghost"}" onclick="DN.grafik('${k}')">${n}</button>`).join("")}
         <small>Pilih Hemat kalau HP terasa berat. Sekarang: ${Grafik.tingkat()}.</small></div>
+      <div class="dn-mus"><b>🎥 Ketinggian / Zoom Kamera</b> <span id="dn-cz-lbl" style="color:#7dd3fc;font-weight:800;">${Math.round(Grafik.camZoom() * 100)}%</span>
+        <input type="range" min="75" max="160" step="5" value="${Math.round(Grafik.camZoom() * 100)}" aria-label="Zoom Kamera" oninput="DN.camZoom(this.value/100)">
+        <div style="display:flex;gap:6px;margin-top:6px;">${[[0.8, "Jauh"], [1.0, "Normal"], [1.25, "Dekat"], [1.5, "Sangat Dekat"]].map(([v, l]) => `<button type="button" class="btn sm ${Math.abs(Grafik.camZoom() - v) < 0.06 ? "" : "ghost"}" onclick="DN.camZoom(${v});DN.menu();">${l}</button>`).join("")}</div>
+      </div>
       <div class="dn-mus"><b>🔊 Suara karakter</b> <button class="btn ghost" onclick="DN.suara()">${Suara.aktif() ? "Nyala" : "Mati"}</button></div>
       <small class="dn-kredit">VOICEVOX: もち子(cv 明日葉よもぎ)・玄野武宏・青山龍星・麒ヶ島宗麟・九州そら</small>
       <div class="dn-mus"><b>🎵 Musik</b> <button class="btn ghost" onclick="DN.musik()">${Musik.aktif() ? "Nyala" : "Mati"}</button>
@@ -1609,6 +1613,7 @@ const DN = window.DN = {
     const map = { ArrowLeft: "left", a: "left", ArrowRight: "right", d: "right", ArrowUp: "up", w: "up", ArrowDown: "down", s: "down" };
     W.kd = (e) => {
       if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (e.key === "Escape" && (W?.dialog || document.getElementById("dn-dlg") || document.getElementById("dn-set"))) { e.preventDefault(); DN.tutupDlg(); return; }
       if (W?.zoom && W.dialog === "kata" && /^(Arrow(Left|Right)|Escape)$/.test(e.key)) { e.preventDefault(); if (e.key === "Escape") DN.tutupDlg(); else DN.kata(W.kataN + (e.key === "ArrowRight" ? 1 : -1)); return; }
       const k = map[e.key]; if (k && root()) { W.keys[k] = true; e.preventDefault(); } };
     W.ku = (e) => { const k = map[e.key]; if (k && W) W.keys[k] = false; };
@@ -1625,6 +1630,12 @@ const DN = window.DN = {
   aksi() { aksi(dekat()); },
   musik() { Musik.setAktif(!Musik.aktif()); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
   grafik(k) { Grafik.pilih(k); terapGrafik(); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
+  camZoom(v) {
+    const z = Grafik.setCamZoom(v);
+    const lbl = document.getElementById("dn-cz-lbl"); if (lbl) lbl.textContent = Math.round(z * 100) + "%";
+    const st = document.getElementById("dn-stage");
+    if (st) { st.style.transformOrigin = "center center"; st.style.scale = z === 1 ? "" : String(z); }
+  },
   layar() { layarPenuh(!document.fullscreenElement, true); DN.tutupDlg(); },
   keluarDunia() { layarPenuh(false); stop(); window.route && window.route("home"); },
   pergi(id) { if (W) masukScene(id, W.scene); },
