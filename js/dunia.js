@@ -51,7 +51,7 @@ import { pasangBelanja } from "./dunia-belanja.js?v=20261228rt1";   // rak, kasi
 import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261241a";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261233d";   // mobil, bus, pesawat yang bergerak
 import { pasangHati } from "./dunia-hati.js?v=20261228rt1";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=20261228jp1";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangBandara } from "./dunia-bandara.js?v=20261228jp2";   // baru tiba: imigrasi sampai kamar di Sendagi
 import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228rt1";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
@@ -1616,7 +1616,7 @@ const DN = window.DN = {
     layarPenuh(true);
     document.body.classList.add("dn-aktif");
     const balik = window.__duniaScene;   // pulang dari SSW → muncul lagi di pelabuhan; dihapus saat pemain pindah scene sendiri (route bisa merender dua kali)
-    masukScene(balik && SCENES[balik] ? balik : SCENES.bandara && Bandara.pertama() ? "bandara" : "kerajaan");   // pertama kali masuk: dari Bandara Haneda
+    masukScene(balik && SCENES[balik] ? balik : SCENES.bandara && (typeof Bandara.pertama === "function" ? Bandara.pertama() : localStorage.getItem("shirose-dunia-tiba-selesai") !== "1") ? "bandara" : "kerajaan");   // pertama kali masuk: dari Bandara Haneda
     const ps = window.__duniaPos; if (balik && ps && ps.s === W.scene) { W.pos = { x: ps.x, y: ps.y }; W.mati = performance.now() + 900; tampil(); }   // kembali dari fitur/game: berdiri di tempat yang sama
     W.raf = requestAnimationFrame(loop);
   },

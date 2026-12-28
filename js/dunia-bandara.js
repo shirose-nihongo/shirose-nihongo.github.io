@@ -11,8 +11,119 @@ const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sor
 export const LANGKAH = ["QRコード", "入国審査[にゅうこくしんさ]", "手荷物[てにもつ]", "税関[ぜいかん]", "登録支援機関[とうろくしえんきかん]"];
 const WARNA = { biru: "#2f6fc4", merah: "#d8453c", kuning: "#f0b92d", hijau: "#2f9464" };
 const KOPER = [["biru", 1, "青い大きいスーツケースです。"], ["merah", 0, "赤い小さいスーツケースです。"], ["kuning", 1, "黄色い大きいスーツケースです。"], ["hijau", 0, "緑の小さいスーツケースです。"]];
-/* perjalanan pulang: [gambar peta, jalannya di y %, dari x %, ke x %, ukuran mobil, kalimat pengantar, jawaban pemain] */
-const JALAN = [["haneda", 92, 72, 34, 1.65, "シートベルトを締めてくださいね。", "はい、締めました。"], ["tokyotower", 96.6, 22, 60, 1.75, "左に見えるのが東京タワーですよ。", "わあ、本当にきれいですね。"], ["kerajaan", 53.3, 58, 90, .93, "日本でも、車は左側を走ります。", "インドネシアと同じですね。"]];
+/* perjalanan pulang & tur pengenalan kota (2D Illustrated Map Cutscene non-3D menggunakan gambar peta asli):
+ * tiap slide punya gambar peta asli, pin/overlay informasi, kalimat Kak Nisa, dan jawaban pemain */
+const K_SELESAI = "shirose-dunia-tiba-selesai";
+const CS_SLIDES = [
+  {
+    peta: "haneda",
+    judul: "✈️ 1. Berangkat dari Bandara Haneda",
+    sub: "羽田空港 → 東京・千駄木 (TSK 登録支援機関)",
+    jp: "シートベルトを締めてくださいね。",
+    jawab: "はい、締めました。",
+    badge: "Mulai Perjalanan",
+    pins: [
+      { x: 72, y: 78, ico: "✈️", lbl: "Bandara Haneda", c: "#0284c7" },
+      { x: 30, y: 82, ico: "🚗", lbl: "Mobil TSK menuju Tokyo", c: "#16a34a" },
+    ],
+    rute: "M 72 78 Q 52 68 30 82",
+    tips: [
+      "Kak Nisa (TSK / 登録支援機関) menjemputmu dari Bandara Haneda langsung ke tempat tinggalmu di Sendagi.",
+      "Jangan lupa selalu pakai sabuk pengaman (シートベルト), termasuk di kursi belakang."
+    ]
+  },
+  {
+    peta: "tokyotower",
+    judul: "🗼 2. Melewati Ikon Tokyo",
+    sub: "東京タワー・都心の景色",
+    jp: "左に見えるのが東京タワーですよ。",
+    jawab: "わあ、本当にきれいですね。",
+    badge: "Perjalanan ke Tokyo",
+    pins: [
+      { x: 50, y: 34, ico: "🗼", lbl: "Tokyo Tower", c: "#e11d48" },
+      { x: 24, y: 82, ico: "🚗", lbl: "Dari Haneda", c: "#0284c7" },
+      { x: 76, y: 82, ico: "🏠", lbl: "Ke Sendagi", c: "#16a34a" },
+    ],
+    rute: "M 24 82 Q 50 72 76 82",
+    tips: [
+      "Di Jepang, mobil melaju di jalur KIRI — sama seperti di Indonesia.",
+      "Tokyo Tower juga bisa kamu kunjungi nanti kapan saja lewat Halte Bus di Sendagi."
+    ]
+  },
+  {
+    peta: "kerajaan",
+    judul: "🏠 3. Selamat Datang di Shirose Sendagi!",
+    sub: "千駄木 — Kota tempat tinggal & pusat aktivitas harianmu",
+    jp: "ここが千駄木です。便利なお店がたくさんありますよ。",
+    jawab: "わあ、いろんな場所がありますね。",
+    badge: "Peta Utama Sendagi",
+    pins: [
+      { x: 67, y: 50, ico: "🏠", lbl: "Shirose House", c: "#16a34a" },
+      { x: 18, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
+      { x: 31, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
+      { x: 7,  y: 73, ico: "🚌", lbl: "Halte Bus", c: "#d97706" },
+      { x: 27, y: 54, ico: "🏫", lbl: "Akademi", c: "#4f46e5" },
+      { x: 45, y: 52, ico: "👕", lbl: "Toko Baju", c: "#db2777" },
+      { x: 56, y: 22, ico: "📚", lbl: "Perpustakaan", c: "#0d9488" },
+      { x: 31, y: 37, ico: "⛩️", lbl: "Kuil Hafalan", c: "#b45309" },
+      { x: 56, y: 76, ico: "☕", lbl: "Kafe Cerita", c: "#7c2d12" },
+      { x: 93, y: 50, ico: "🎮", lbl: "Bar Shirose", c: "#7c3aed" },
+    ],
+    rute: "",
+    tips: [
+      "🏠 Shirose House: kamarmu & tempat Kak Nisa (TSK) standby.",
+      "🏪 Shirose Mart (konbini) & 🏥 Klinik ada di kiri bawah — cek label 豚肉 & bawa 在留カード.",
+      "📚 Perpustakaan, ⛩️ Kuil Hafalan, 🏫 Akademi, ☕ Kafe Cerita, 📝 Juku・Ujian, dan 🎮 Bar Shirose semuanya ada di satu peta ini!"
+    ]
+  },
+  {
+    peta: "nezu",
+    judul: "🚇 4. Akses Kereta: Jalur Chiyoda Line",
+    sub: "千駄木 → 根津 → 湯島 → 新御茶ノ水 → 大手町・東京",
+    jp: "駅のそばから、電車でいろんな町へ行けますよ。",
+    jawab: "分かりました。便利ですね。",
+    badge: "Akses Kereta & Taman",
+    pins: [
+      { x: 14, y: 56, ico: "🚇", lbl: "千駄木 Sendagi", c: "#059669" },
+      { x: 32, y: 56, ico: "🚇", lbl: "根津 Nezu", c: "#059669" },
+      { x: 50, y: 56, ico: "🚇", lbl: "湯島 Yushima", c: "#059669" },
+      { x: 68, y: 56, ico: "🚇", lbl: "新御茶ノ水", c: "#059669" },
+      { x: 86, y: 56, ico: "🏢", lbl: "大手町・東京", c: "#1d4ed8" },
+      { x: 38, y: 24, ico: "🌳", lbl: "須藤公園 Sudou Kouen", c: "#16a34a" },
+    ],
+    rute: "M 14 56 L 86 56",
+    tips: [
+      "Jalan ke kanan (samping Bar Shirose) dari Sendagi langsung tembus ke Nezu 根津.",
+      "Jalur bawah tanah Chiyoda Line menghubungkan 5 stasiun besar sampai pusat bisnis Otemachi・Tokyo.",
+      "Di sisi utara Sendagi ada taman asri Sudou Kouen (須藤公園) buat jalan santai."
+    ]
+  },
+  {
+    peta: "ueno",
+    judul: "🚌 5. Semua Kota & Pulau yang Bisa Dikunjungi",
+    sub: "Dari Halte Bus Sendagi → 9 Tujuan Utama di Jepang",
+    jp: "バスに乗れば、学校や観光地、特定技能の島にも行けますよ。",
+    jawab: "たくさん行けますね。楽しみです！",
+    badge: "Daftar Kota & Akses",
+    pins: [
+      { x: 20, y: 28, ico: "🏫", lbl: "Sekolah Shirose", c: "#4f46e5" },
+      { x: 50, y: 24, ico: "🌸", lbl: "Taman Ueno", c: "#ec4899" },
+      { x: 80, y: 28, ico: "🏮", lbl: "Asakusa", c: "#dc2626" },
+      { x: 18, y: 54, ico: "🎮", lbl: "Akihabara", c: "#7c3aed" },
+      { x: 50, y: 52, ico: "🗼", lbl: "Tokyo Tower", c: "#e11d48" },
+      { x: 82, y: 54, ico: "✈️", lbl: "Haneda", c: "#0284c7" },
+      { x: 22, y: 78, ico: "🚦", lbl: "Shibuya", c: "#d97706" },
+      { x: 50, y: 80, ico: "🌃", lbl: "Shinjuku", c: "#0f766e" },
+      { x: 80, y: 78, ico: "⛵", lbl: "Pelabuhan (20 Pulau SSW)", c: "#1d4ed8" },
+    ],
+    rute: "",
+    tips: [
+      "🏫 Sekolah Shirose (Hakusan): tempat belajar Kana, N5–N1, JFT, Kaiwa & Mensetsu.",
+      "⛵ Pelabuhan: ada 20 kapal menuju 20 pulau bidang kerja SSW (特定技能1号).",
+      "🌸 Ueno, Asakusa, Akihabara, Tokyo Tower, Shibuya, Shinjuku & Haneda semua bisa diakses dari Halte Bus di kiri Sendagi."
+    ]
+  }
+];
 /* keliling kamar: [benda, ikon, label titik di kamar (pemain berjalan ke sana), kalimat Kak Nisa, jawaban pemain, catatan] */
 const TUR = [
   ["鍵[かぎ]", "🔑", "", "出かけるときは、必ず鍵をかけてくださいね。", "はい、気をつけます。", "Kunci hilang? Segera kabari lembaga pendukung atau pengelola gedung (管理会社). Mengganti kunci bisa mahal."],
@@ -105,21 +216,127 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar })
     () => cakap("shien", "w", [["はじめまして。登録支援機関の者です。お待ちしていました。", "はじめまして。これからよろしくお願いします。", ["昨日、カレーを食べました。", 0]], ["長旅でお疲れでしょう。荷物を持ちましょうか？", "ありがとうございます。お願いします。", "大丈夫です。自分で持ちます。"], ["車を用意しました。千駄木のアパートまで一緒に行きましょう。", "はい、お願いします。"]], () => { localStorage.setItem(K, 5); DN.tutupDlg(); naik(0); }),
   ];
 
-  /* mobil melaju di atas peta aslinya; peta yang bergeser, mobil tetap di tengah layar */
+  /* 2D Illustrated Map Cutscene (non-3D): memakai gambar peta asli dengan pin berwarna, jalur animasi, & penjelasan Kak Nisa */
+  const pastikanCssCs = () => {
+    if (document.getElementById("dn-cs-css")) return;
+    const st = document.createElement("style"); st.id = "dn-cs-css";
+    st.textContent = `
+      .dn-cs{position:fixed;inset:0;z-index:260;background:#090d16;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;padding:0;margin:0;color:#fff;overflow:hidden;width:100vw;height:100dvh;}
+      .dn-cs-card{width:100%;height:100%;display:flex;flex-direction:column;background:#111827;border:0;border-radius:0;overflow:hidden;box-shadow:none;}
+      .dn-cs-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(148,163,184,.2);flex:none;}
+      .dn-cs-head h3{margin:0;font-size:clamp(15px,2.8vw,19px);font-weight:800;color:#fff;}
+      .dn-cs-head small{color:#94a3b8;font-size:12px;display:block;}
+      .dn-cs-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.45);}
+      .dn-cs-map{position:relative;width:100%;flex:1 1 auto;min-height:42dvh;background:#0f172a;overflow:hidden;}
+      .dn-cs-map img.bg{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.86) saturate(1.12);animation:dnCsPan 16s ease-in-out infinite alternate;}
+      @keyframes dnCsPan{from{transform:scale(1.16) translate(-1%,0)}to{transform:scale(1.26) translate(1%,-1%)}}
+      .dn-cs-map svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+      .dn-cs-route{fill:none;stroke:#fde047;stroke-width:1.1;stroke-dasharray:2.4 1.6;stroke-linecap:round;animation:dnCsDash 1.4s linear infinite;}
+      @keyframes dnCsDash{to{stroke-dashoffset:-8}}
+      .dn-cs-pin{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;color:#fff;font-size:clamp(10.5px,2.4vw,13px);font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.9);animation:dnCsPop .45s cubic-bezier(.2,.9,.3,1.3) both;}
+      @keyframes dnCsPop{from{transform:translate(-50%,-35%) scale(.5);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+      .dn-cs-body{padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;background:#111827;flex:none;max-height:46dvh;overflow-y:auto;}
+      .dn-cs-nisa{background:rgba(30,41,59,.88);border:1px solid rgba(148,163,184,.25);border-left:4px solid #f472b6;border-radius:12px;padding:9px 12px;}
+      .dn-cs-nisa b{color:#f9a8d4;font-size:13px;}
+      .dn-cs-tips{margin:0;padding-left:18px;font-size:12.5px;color:#cbd5e1;line-height:1.5;display:grid;gap:3px;}
+      .dn-cs-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+      .dn-cs-dots{display:flex;gap:6px;align-items:center;}
+      .dn-cs-dots i{width:9px;height:9px;border-radius:999px;background:#475569;display:block;transition:all .2s;}
+      .dn-cs-dots i.on{width:24px;background:#f472b6;}
+      @media (min-width:900px){
+        .dn-cs{padding:16px;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#1e293b,#090d16);}
+        .dn-cs-card{width:min(1040px,100%);height:auto;max-height:94dvh;border-radius:20px;border:1.5px solid rgba(148,163,184,.3);box-shadow:0 24px 60px rgba(0,0,0,.65);}
+        .dn-cs-map{min-height:0;aspect-ratio:16/9;max-height:56dvh;}
+      }
+    `;
+    document.head.appendChild(st);
+  };
+
   function naik(n) {
-    const el = root(); if (!el) return; document.querySelector(".dn-naik")?.remove();
-    if (n >= JALAN.length) { sampai(); return; }
-    const [peta, y, dari, ke, s, jp, jawab] = JALAN[n], mobil = "mobil-nasi-" + (ke > dari ? "e" : "w"), lw = tempat(mobil, 0, 0, s).w, lebar = Math.max(innerWidth * 2, innerHeight * 3.2), tinggi = lebar * 9 / 16; W().dialog = "naik";
-    el.insertAdjacentHTML("beforeend", `<div class="dn-naik" role="dialog" aria-label="Naik mobil ke Sendagi"><div class="dn-naik-p" style="width:${lebar}px;height:${tinggi}px;background-image:url('${gambar(peta)}')"><img src="./assets/dunia/kendaraan/${mobil}-${gambar(peta).includes("malam") ? "malam" : "siang"}.webp?v=20261233a" alt="" style="width:${lw}%"></div><div class="dn-dlg dn-bdr" id="dn-dlg"><b>Kak Nisa</b>${kata(jp, "w")}<div class="dn-jwb"><button class="btn" lang="ja">${furi(SKRIP[jawab][0])}</button></div></div></div>`);
-    const p = el.querySelector(".dn-naik-p"), m = p.querySelector("img"), pas = (x) => `translate(${innerWidth / 2 - x / 100 * lebar}px,${Math.min(0, Math.max(innerHeight - tinggi, innerHeight * .68 - y / 100 * tinggi))}px)`;
-    const jejak = (x) => { const t = tempat(mobil, x, y, s); return { left: t.x + "%", top: t.y + "%" }; }, o = { duration: 9000, easing: "ease-in-out", fill: "forwards" };
-    p.animate([{ transform: pas(dari) }, { transform: pas(ke) }], o); m.animate([jejak(dari), jejak(ke)], o); window.Musik?.sfx("taksi");
-    el.querySelector(".dn-naik .btn").onclick = (e) => { e.target.closest("button").disabled = true; let sudah = 0; const maju = () => { if (!sudah++ && p.isConnected) naik(n + 1); }; Suara.putar(Suara.kunci(jawab) + "-" + suara(), jawab, maju); setTimeout(maju, 3200); };
+    const el = root(); if (!el) return;
+    document.querySelector(".dn-cs")?.remove();
+    document.querySelector(".dn-naik")?.remove();
+    if (n >= CS_SLIDES.length) { sampai(); return; }
+    pastikanCssCs();
+    const sl = CS_SLIDES[n];
+    W().dialog = "naik";
+    const bgUrl = gambar(sl.peta);
+    const pinsHtml = (sl.pins || []).map((p, i) =>
+      `<span class="dn-cs-pin" style="left:${p.x}%;top:${p.y}%;background:${p.c};animation-delay:${i * 70}ms;"><span>${p.ico}</span><span>${esc(p.lbl)}</span></span>`
+    ).join("");
+    const routeHtml = sl.rute ? `<svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="dn-cs-route" d="${sl.rute}"/></svg>` : "";
+    const dotsHtml = CS_SLIDES.map((_, i) => `<i class="${i === n ? "on" : ""}"></i>`).join("");
+    const jpHtml = SKRIP[sl.jp] ? kata(sl.jp, "w") : `<p class="dn-jp" lang="ja">「${esc(sl.jp)}」</p>`;
+    const jwbTxt = SKRIP[sl.jawab] ? furi(SKRIP[sl.jawab][0]) : esc(sl.jawab);
+    const isLast = n === CS_SLIDES.length - 1;
+    el.insertAdjacentHTML("beforeend", `
+      <div class="dn-cs" role="dialog" aria-label="Pengenalan Kota bersama Kak Nisa">
+        <div class="dn-cs-card">
+          <div class="dn-cs-head">
+            <div><h3>${esc(sl.judul)}</h3><small>${esc(sl.sub)}</small></div>
+            <span class="dn-cs-badge">${esc(sl.badge)} · ${n + 1}/${CS_SLIDES.length}</span>
+          </div>
+          <div class="dn-cs-map">
+            <img class="bg" src="${bgUrl}" alt="${esc(sl.judul)}"/>
+            ${routeHtml}
+            ${pinsHtml}
+          </div>
+          <div class="dn-cs-body">
+            <div class="dn-cs-nisa">
+              <b>👩 Kak Nisa (TSK · 登録支援機関)</b>
+              ${jpHtml}
+            </div>
+            <ul class="dn-cs-tips">${(sl.tips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+            <div class="dn-cs-foot">
+              <div class="dn-cs-dots">${dotsHtml}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${n > 0 ? `<button type="button" class="btn ghost sm" id="dn-cs-prev">← Sebelumnya</button>` : `<button type="button" class="btn ghost sm" id="dn-cs-skip">Lewati ke Sendagi</button>`}
+                <button type="button" class="btn" id="dn-cs-next" lang="ja">${isLast ? "🏠 Turun di Sendagi bersama Kak Nisa →" : jwbTxt + " →"}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+    document.getElementById("dn-cs-prev")?.addEventListener("click", () => naik(n - 1));
+    document.getElementById("dn-cs-skip")?.addEventListener("click", () => sampai());
+    document.getElementById("dn-cs-next")?.addEventListener("click", (e) => {
+      e.target.closest("button").disabled = true;
+      window.Musik?.sfx("pilih");
+      naik(n + 1);
+    });
   }
   function sampai() {
-    document.querySelector(".dn-naik")?.remove(); localStorage.setItem(K, 0); window.__duniaScene = null; DN.pergi("kamar");
-    const tunggu = setInterval(() => { if (!W()) return clearInterval(tunggu); if (document.querySelector(".dn-muat")) return; clearInterval(tunggu);
-      cakap("shien", "w", [["着きました。ここがシロセハウスです。", "お世話になります。"], ["靴はここで脱いでください。", "はい、わかりました。"], ["これが鍵です。今日からここがあなたの家ですよ。", "ありがとうございます。お願いします。"], ["今日はゆっくり休んでください。明日、市役所に行きましょう。", "はい、お願いします。"]], () => { DN.ucap("tadaima"); window.Musik?.sfx("lulus"); tur(new Set()); });
+    document.querySelector(".dn-cs")?.remove();
+    document.querySelector(".dn-naik")?.remove();
+    localStorage.setItem(K, 0);
+    localStorage.setItem(K_SELESAI, "1");
+    window.__duniaScene = null;
+    DN.pergi("kerajaan");
+    const tunggu = setInterval(() => {
+      if (!W()) return clearInterval(tunggu);
+      if (document.querySelector(".dn-muat")) return;
+      clearInterval(tunggu);
+      kotak(`<b>👩 Kak Nisa (TSK · 登録支援機関)</b>
+        <p>Kita sudah sampai di <b>Shirose Sendagi</b>! Kamu sekarang berada tepat di depan <b>Shirose House</b>.</p>
+        <p>Mau langsung masuk ke kamarmu untuk keliling kamar bareng Kak Nisa, atau jalan-jalan dulu di Sendagi?</p>
+        <div class="dn-jwb">
+          <button type="button" class="btn" id="dn-sg-kamar">🏠 Masuk Shirose House (Keliling Kamar)</button>
+          <button type="button" class="btn ghost" id="dn-sg-tur">🗺️ Lihat Ulang Tur Peta &amp; Kota</button>
+          <button type="button" class="btn ghost" onclick="DN.tutupDlg()">🚶 Jalan-jalan di Sendagi dulu</button>
+        </div>`);
+      document.getElementById("dn-sg-kamar")?.addEventListener("click", () => {
+        DN.tutupDlg();
+        window.__duniaScene = null;
+        DN.pergi("kamar");
+        const t2 = setInterval(() => {
+          if (!W()) return clearInterval(t2);
+          if (document.querySelector(".dn-muat")) return;
+          clearInterval(t2);
+          cakap("shien", "w", [["着きました。ここがシロセハウスです。", "お世話になります。"], ["靴はここで脱いでください。", "はい、わかりました。"], ["これが鍵です。今日からここがあなたの家ですよ。", "ありがとうございます。お願いします。"]], () => { DN.ucap("tadaima"); window.Musik?.sfx("lulus"); tur(new Set()); });
+        }, 200);
+      });
+      document.getElementById("dn-sg-tur")?.addEventListener("click", () => { DN.tutupDlg(); naik(0); });
     }, 200);
   }
 
@@ -146,7 +363,7 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar })
   function tanda() {
     document.querySelector(".dn-misi")?.remove(); document.querySelector(".dn-panah")?.remove();
     if (W()?.scene !== "bandara") return; const n = Math.min(4, langkah()), t = titik(n);
-    root().insertAdjacentHTML("beforeend", `<button type="button" class="dn-misi" onclick="DN.keLangkah()"><small>Baru tiba ${n + 1}/5</small><b lang="ja">${furi(LANGKAH[n])}</b></button>`);
+    root().insertAdjacentHTML("beforeend", `<div class="dn-misi" style="display:flex;gap:8px;align-items:center;"><button type="button" style="background:none;border:0;color:inherit;text-align:left;cursor:pointer;padding:0;" onclick="DN.keLangkah()"><small>Baru tiba ${n + 1}/5</small><br><b lang="ja">${furi(LANGKAH[n])}</b></button><button type="button" class="btn sm ghost" style="padding:4px 8px;font-size:11px;min-height:28px;" onclick="DN.lewatiBandara()">Lewati →</button></div>`);
     document.getElementById("dn-stage")?.insertAdjacentHTML("beforeend", `<span class="dn-panah" style="left:${t.x}%;top:${t.y}%" aria-hidden="true">▼</span>`);
   }
   Object.assign(DN, {
@@ -155,6 +372,8 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar })
       MAIN[n]();
     },
     keLangkah() { DN.tutupDlg(); const t = titik(Math.min(4, langkah())); W().jalanKe(t.x, t.y); },
+    lewatiBandara() { localStorage.setItem(K_SELESAI, "1"); localStorage.setItem(K, 0); DN.tutupDlg(); naik(0); },
+    turKota() { naik(0); },
     baruTiba() { document.querySelector(".dn-tawar")?.remove(); localStorage.setItem(K, 0); window.__duniaScene = null; DN.pergi("bandara"); },
     tujuanPilih(k) {
       const t = TUJUAN[k]; if (!t) return; localStorage.setItem(KT, k); window.Musik?.sfx("benar");
