@@ -5,7 +5,7 @@ import { furi } from "./dunia-label.js?v=20261241a";
 import { immerse } from "./dunia-hidup.js?v=20261228rt1";
 import { tempat } from "./dunia-kendaraan.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { bukaKomik } from "./dunia-komik.js?v=20261228km2";
+import { bukaKomik } from "./dunia-komik.js?v=20261228km4";
 
 const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* urutan langkah = titik di ruangan bandara (aksi "bandara", langkah ke-) */

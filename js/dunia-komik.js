@@ -367,11 +367,11 @@ export const CERITA_KOMIK = {
   ],
   jalur_ssw: [
     {
-      peta: "kerajaan", judul: "💼 Misi: Kerja SSW (特定技能)",
-      pov: "Sudut Pandangmu: Kak Nisa menunjuk Halte Bus di kiri Sendagi dan arah stasiun kereta.",
+      peta: "kerajaan", judul: "💼 Misi: Bekerja (SSW 特定技能)",
+      pov: "Sudut Pandangmu: Kak Nisa (TSK) menunjuk Halte Bus & stasiun menuju Pelabuhan SSW.",
       pembicara: "Kak Nisa (TSK · 登録支援機関)",
-      jp: "特定技能の勉強をするなら、バスか電車で南の港へ行きましょう。",
-      id: "Kalau mau belajar kerja SSW, ayo naik bus atau kereta ke pelabuhan di selatan!",
+      jp: "特定技能で働きたいなら、バスか電車で南の港へ行きましょう。",
+      id: "Kalau mau bekerja sebagai SSW, ayo naik bus atau kereta ke pelabuhan di selatan!",
       jawab: "港へ行きます！",
       rute: "M 67 50 Q 38 66 8 74",
       pins: [
@@ -387,27 +387,28 @@ export const CERITA_KOMIK = {
       ]
     },
     {
-      peta: "pelabuhan", judul: "⛵ Naik Kapal ke Pulau Bidang SSW",
-      pov: "Sudut Pandangmu: Di dermaga, 20 kapal siap membawamu ke pulau bidang kerjamu.",
+      peta: "pelabuhan", judul: "⛵ 20 Pulau Bidang Kerja SSW",
+      pov: "Sudut Pandangmu: Di dermaga biru, 20 kapal siap membawamu ke pulau bidang kerjamu.",
       pembicara: "Kak Nisa (TSK · 登録支援機関)",
-      jp: "自分の仕事の船に乗ると、章ごとの教材や試験練習ができますよ。",
-      id: "Naik kapal bidang kerjamu untuk membuka materi per bab dan latihan ujian!",
-      jawab: "頑張ります！",
-      pins: [{ x: 50, y: 55, ico: "⛵", lbl: "20 Pulau SSW", c: "#1d4ed8" }],
+      jp: "20種類の仕事の船があります。続きを学ぶにはプランへの登録が必要です。",
+      id: "Ada 20 kapal bidang kerja (Kaigo, Restoran, Pabrik, Konstruksi, dll). ⚠️ Untuk membuka semua materi bab, kaiwa kerja & ujian SSW penuh, kamu perlu BERLANGGANAN.",
+      jawab: "分かりました！",
+      pins: [{ x: 50, y: 55, ico: "⛵", lbl: "20 Kapal SSW (Perlu Langganan)", c: "#1d4ed8" }],
       kata: [
         ["船", "ふね", "kapal"],
         ["教材", "きょうざい", "materi belajar"],
-        ["試験練習", "しけんれんしゅう", "latihan ujian"]
+        ["試験練習", "しけんれんしゅう", "latihan ujian"],
+        ["登録", "とうろく", "berlangganan / mendaftar"]
       ]
     }
   ],
   jalur_jlpt: [
     {
-      peta: "kerajaan", judul: "📚 Misi: Belajar N5–N1",
+      peta: "kerajaan", judul: "📚 Misi: Belajar JLPT N5–N1",
       pov: "Sudut Pandangmu: Kak Nisa menunjukkan jalan ke Halte Bus menuju Sekolah Shirose.",
       pembicara: "Kak Nisa (TSK · 登録支援機関)",
       jp: "日本語のＮ５からＮ１まで学ぶなら、バスで白山の学校へ行きましょう。",
-      id: "Kalau mau belajar bahasa Jepang N5 sampai N1, ayo naik bus ke Sekolah Shirose di Hakusan!",
+      id: "Kalau mau belajar bahasa Jepang N5, N4, N3, N2, sampai N1, ayo naik bus ke Sekolah Shirose!",
       jawab: "学校へ行きます！",
       rute: "M 67 50 Q 38 66 8 74",
       pins: [
@@ -422,56 +423,70 @@ export const CERITA_KOMIK = {
       ]
     },
     {
-      peta: "sekolah", judul: "🏫 Ruang Kelas N5–N1 & Mensetsu",
-      pov: "Sudut Pandangmu: Di dalam aula sekolah, semua pintu kelas berjajar rapi.",
+      peta: "sekolah", judul: "🏫 Kelas N5 · N4 · N3 · N2 · N1",
+      pov: "Sudut Pandangmu: Di aula Sekolah Shirose, pintu kelas N5 sampai N1 berjajar rapi.",
       pembicara: "Guru Shirose",
-      jp: "ひらがな・Ｎ５〜Ｎ１・ＪＦＴ・会話・面接、全部ここで練習できます。",
-      id: "Hiragana, N5–N1, JFT, Kaiwa, dan Mensetsu semuanya bisa dilatih di sini.",
+      jp: "Ｎ５〜Ｎ１・ＪＦＴ・面接が学べます。全部続けるには有料プランが必要です。",
+      id: "Kamu bisa belajar N5, N4, N3, N2, N1, JFT & Mensetsu. ⚠️ Untuk lanjut membuka semua level & ujian simulasi lengkap, kamu perlu BERLANGGANAN.",
       jawab: "よろしくお願いします！",
-      pins: [{ x: 50, y: 45, ico: "🏫", lbl: "Aula N5–N1", c: "#4f46e5" }],
+      pins: [
+        { x: 20, y: 46, ico: "📘", lbl: "N5–N4", c: "#10b981" },
+        { x: 50, y: 46, ico: "📗", lbl: "N3", c: "#8b5cf6" },
+        { x: 80, y: 46, ico: "📕", lbl: "N2–N1", c: "#ef4444" }
+      ],
       kata: [
         ["会話", "かいわ", "percakapan (kaiwa)"],
         ["面接", "めんせつ", "wawancara kerja"],
-        ["全部", "ぜんぶ", "semuanya"]
+        ["全部", "ぜんぶ", "semuanya"],
+        ["有料プラン", "ゆうりょうぷらん", "paket berlangganan"]
       ]
     }
   ],
   jalur_jalan: [
     {
-      peta: "kerajaan", judul: "🚶 Misi: Jalan-jalan dari Sendagi",
-      pov: "Sudut Pandangmu: Kamu melihat akses bus & stasiun kereta di sekitar Sendagi.",
+      peta: "kerajaan", judul: "🚌 Jalan-jalan Naik Bus dari Sendagi",
+      pov: "Sudut Pandangmu: Kak Nisa mengajakmu naik bus dari Sendagi keliling kota Tokyo!",
       pembicara: "Kak Nisa (TSK · 登録支援機関)",
-      jp: "左にバス停、右の根津方面に駅があります。東京のいろいろな町へ行けますよ。",
-      id: "Di kiri ada halte bus, di kanan arah Nezu ada stasiun. Kamu bisa ke berbagai kota di Tokyo!",
-      jawab: "すごいですね！",
+      jp: "今日はバスで渋谷と新宿に行ってみましょう！",
+      id: "Hari ini ayo naik bus jalan-jalan ke Shibuya dan Shinjuku!",
+      jawab: "はい、行きます！",
       pins: [
-        { x: 8,  y: 74, ico: "🚌", lbl: "Halte Bus", c: "#d97706" },
-        { x: 93, y: 58, ico: "🚇", lbl: "Stasiun Sendagi/Nezu", c: "#059669" },
+        { x: 8,  y: 74, ico: "🚌", lbl: "Halte Bus Sendagi", c: "#d97706" },
         { x: 67, y: 50, ico: "🏠", lbl: "Shirose House", c: "#16a34a" }
       ],
       kata: [
         ["バス停", "ばすてい", "halte bus"],
-        ["方面", "ほうめん", "arah"],
+        ["行ってみる", "いってみる", "mencoba pergi"],
         ["町", "まち", "kota / kawasan"]
       ]
     },
     {
-      peta: "ueno", judul: "🗼 Pilih Tujuan Wisatamu!",
-      pov: "Sudut Pandangmu: Ueno, Asakusa, Akihabara, Shibuya, Shinjuku & Tokyo Tower menanti.",
+      peta: "shibuya", judul: "🚦 Kota 1: Shibuya (渋谷)",
+      pov: "Sudut Pandangmu: Kamu turun di Shibuya — kota anak muda, fashion & Scramble Crossing!",
       pembicara: "Kak Nisa (TSK · 登録支援機関)",
-      jp: "地図を開いて、行きたい町をタップしてみてくださいね。",
-      id: "Buka peta rute lalu tap kota yang ingin kamu kunjungi ya!",
-      jawab: "行ってみます！",
-      pins: [
-        { x: 25, y: 30, ico: "🌸", lbl: "Ueno", c: "#ec4899" },
-        { x: 75, y: 30, ico: "🏮", lbl: "Asakusa", c: "#dc2626" },
-        { x: 25, y: 68, ico: "🎮", lbl: "Akihabara", c: "#7c3aed" },
-        { x: 75, y: 68, ico: "🚦", lbl: "Shibuya", c: "#d97706" }
-      ],
+      jp: "渋谷は若者に人気の町です。有名なスクランブル交差点を渡りましょう。",
+      id: "Shibuya adalah kota populer anak muda, pusat belanja & kafe. Ayo menyeberang di Scramble Crossing!",
+      jawab: "次は新宿ですね！",
+      pins: [{ x: 50, y: 55, ico: "🚦", lbl: "Scramble Crossing", c: "#d97706" }],
       kata: [
-        ["地図", "ちず", "peta"],
-        ["開く", "ひらく", "membuka"],
-        ["行きたい", "いきたい", "ingin pergi"]
+        ["若者", "わかもの", "anak muda"],
+        ["人気", "にんき", "populer / digemari"],
+        ["交差点", "こうさてん", "persimpangan jalan"],
+        ["渡る", "わたる", "menyeberang"]
+      ]
+    },
+    {
+      peta: "shinjuku", judul: "🌃 Kota 2: Shinjuku (新宿)",
+      pov: "Sudut Pandangmu: Kamu sampai di Shinjuku — pusat gedung tinggi & stasiun tersibuk di dunia!",
+      pembicara: "Kak Nisa (TSK · 登録支援機関)",
+      jp: "新宿はビルが多い大きな町です。出口が多いので案内板を見てください。",
+      id: "Shinjuku adalah kota besar penuh gedung tinggi. Pintu keluarnya banyak, jadi lihat papan petunjuk ya!",
+      jawab: "よく分かりました！",
+      pins: [{ x: 50, y: 42, ico: "🌃", lbl: "Gedung Shinjuku", c: "#0f766e" }],
+      kata: [
+        ["ビル", "びる", "gedung tinggi"],
+        ["出口", "でぐち", "pintu keluar"],
+        ["案内板", "あんないばん", "papan petunjuk"]
       ]
     }
   ]
