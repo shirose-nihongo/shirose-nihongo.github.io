@@ -5,6 +5,7 @@ import { furi } from "./dunia-label.js?v=20261241a";
 import { immerse } from "./dunia-hidup.js?v=20261228rt1";
 import { tempat } from "./dunia-kendaraan.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { bukaKomik } from "./dunia-komik.js?v=20261228km1";
 
 const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* urutan langkah = titik di ruangan bandara (aksi "bandara", langkah ke-) */
@@ -253,58 +254,9 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar })
   };
 
   function naik(n) {
-    const el = root(); if (!el) return;
     document.querySelector(".dn-cs")?.remove();
     document.querySelector(".dn-naik")?.remove();
-    if (n >= CS_SLIDES.length) { sampai(); return; }
-    pastikanCssCs();
-    const sl = CS_SLIDES[n];
-    W().dialog = "naik";
-    const bgUrl = gambar(sl.peta);
-    const pinsHtml = (sl.pins || []).map((p, i) =>
-      `<span class="dn-cs-pin" style="left:${p.x}%;top:${p.y}%;background:${p.c};animation-delay:${i * 70}ms;"><span>${p.ico}</span><span>${esc(p.lbl)}</span></span>`
-    ).join("");
-    const routeHtml = sl.rute ? `<svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="dn-cs-route" d="${sl.rute}"/></svg>` : "";
-    const dotsHtml = CS_SLIDES.map((_, i) => `<i class="${i === n ? "on" : ""}"></i>`).join("");
-    const jpHtml = SKRIP[sl.jp] ? kata(sl.jp, "w") : `<p class="dn-jp" lang="ja">「${esc(sl.jp)}」</p>`;
-    const jwbTxt = SKRIP[sl.jawab] ? furi(SKRIP[sl.jawab][0]) : esc(sl.jawab);
-    const isLast = n === CS_SLIDES.length - 1;
-    el.insertAdjacentHTML("beforeend", `
-      <div class="dn-cs" role="dialog" aria-label="Pengenalan Kota bersama Kak Nisa">
-        <div class="dn-cs-card">
-          <div class="dn-cs-head">
-            <div><h3>${esc(sl.judul)}</h3><small>${esc(sl.sub)}</small></div>
-            <span class="dn-cs-badge">${esc(sl.badge)} · ${n + 1}/${CS_SLIDES.length}</span>
-          </div>
-          <div class="dn-cs-map">
-            <img class="bg" src="${bgUrl}" alt="${esc(sl.judul)}"/>
-            ${routeHtml}
-            ${pinsHtml}
-          </div>
-          <div class="dn-cs-body">
-            <div class="dn-cs-nisa">
-              <b>👩 Kak Nisa (TSK · 登録支援機関)</b>
-              ${jpHtml}
-            </div>
-            <ul class="dn-cs-tips">${(sl.tips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-            <div class="dn-cs-foot">
-              <div class="dn-cs-dots">${dotsHtml}</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                ${n > 0 ? `<button type="button" class="btn ghost sm" id="dn-cs-prev">← Sebelumnya</button>` : `<button type="button" class="btn ghost sm" id="dn-cs-skip">Lewati ke Sendagi</button>`}
-                <button type="button" class="btn" id="dn-cs-next" lang="ja">${isLast ? "🏠 Turun di Sendagi bersama Kak Nisa →" : jwbTxt + " →"}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    `);
-    document.getElementById("dn-cs-prev")?.addEventListener("click", () => naik(n - 1));
-    document.getElementById("dn-cs-skip")?.addEventListener("click", () => sampai());
-    document.getElementById("dn-cs-next")?.addEventListener("click", (e) => {
-      e.target.closest("button").disabled = true;
-      window.Musik?.sfx("pilih");
-      naik(n + 1);
-    });
+    bukaKomik("arrival", { gambar, onDone: () => sampai() });
   }
   function sampai() {
     document.querySelector(".dn-cs")?.remove();
