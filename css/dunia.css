@@ -680,6 +680,7 @@ body:has(#dn-root) #sv-bar{display:none!important}
 
 /* peta rute = peta Jepang besar yang digeser (js/dunia-rute.js) */
 .dn-jp{position:relative;height:min(58vh,480px);overflow:auto;border-radius:14px;background:#cfe8f5;margin:8px 0 6px;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y}
+p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0;overflow:visible;border-radius:0;background:none;margin:4px 0;cursor:auto;touch-action:auto}
 .dn-jp.tarik{cursor:grabbing;user-select:none}
 .dn-jp-isi{position:relative}
 .dn-jp-isi>svg{position:absolute;inset:0;display:block}
