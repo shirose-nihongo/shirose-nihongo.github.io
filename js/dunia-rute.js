@@ -38,20 +38,16 @@ export function petaRute(ada, kini) {
   const keTokyo = `<button type="button" class="dn-pr-m l-r tokyo" style="${pos("jepang", ...TOKYO_DI_JEPANG)}" onclick="document.getElementById('dn-pr-t-tokyo').click()"><i>${ikon("tokyo-tower")}</i><span>Tokyo<small>buka peta Tokyo</small></span></button>`;
   const bus = TOKYO.filter(([id]) => ada(id)).map(([id, n, , x, y]) => id === kini
     ? `<span class="dn-rt-c dn-snow-chip di" data-id="${id}">📍 ${esc(n)}</span>`
-    : `<button type="button" class="dn-rt-c dn-snow-chip" data-id="${id}" data-x="${(x / t.w).toFixed(3)}" data-y="${(y / t.h).toFixed(3)}" data-n="${esc(n)}">❄️ ${esc(n)}</button>`).join("");
-  const salju = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7.3 + 3) % 100}%;animation-delay:${(i * 0.45).toFixed(2)}s;animation-duration:${(3.8 + (i % 4) * 0.9).toFixed(1)}s;"></i>`).join("");
+    : `<button type="button" class="dn-rt-c dn-snow-chip" data-id="${id}" data-x="${(x / t.w).toFixed(3)}" data-y="${(y / t.h).toFixed(3)}" data-n="${esc(n)}">${esc(n)}</button>`).join("");
   return `<style>
-    .dn-snow-list{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(14,116,144,.34),rgba(30,58,138,.48));border:1.5px solid rgba(125,211,252,.55);border-radius:14px;padding:10px;margin-top:8px;}
-    .dn-snow-list > b{position:relative;z-index:2;display:block;color:#e0f2fe;font-size:13px;margin-bottom:8px;}
-    .dn-snow-list > div{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;}
-    .dn-snow-fx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
-    .dn-snow-fx i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(186,230,253,.9);animation:dnSnowFall linear infinite;}
-    @keyframes dnSnowFall{to{transform:translateY(220px) translateX(12px);opacity:0;}}
+    .dn-snow-list{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(14,116,144,.38),rgba(30,58,138,.52));border:1.5px solid rgba(125,211,252,.55);border-radius:14px;padding:10px;margin-top:8px;}
+    .dn-snow-list > b{display:block;color:#e0f2fe;font-size:13px;margin-bottom:8px;}
+    .dn-snow-list > div{display:flex;flex-wrap:wrap;gap:6px;}
     .dn-snow-chip{background:rgba(14,165,233,.24)!important;border:1.5px solid rgba(125,211,252,.65)!important;color:#f0f9ff!important;font-weight:700;transition:all .15s;}
     .dn-snow-chip.fokus{background:#0284c7!important;border-color:#e0f2fe!important;color:#fff!important;box-shadow:0 0 12px rgba(56,189,248,.75);transform:translateY(-1px);}
     .dn-snow-chip.di{background:rgba(16,185,129,.28)!important;border-color:#6ee7b7!important;}
     .dn-pr-m.fokus{transform:translate(-50%,-50%) scale(1.22)!important;z-index:9!important;filter:drop-shadow(0 0 10px #38bdf8);}
-    .dn-rt-konfirm{position:relative;z-index:3;margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(15,23,42,.92);border:1.5px solid #38bdf8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;font-size:13px;}
+    .dn-rt-konfirm{margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(15,23,42,.92);border:1.5px solid #38bdf8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#fff;font-size:13px;}
   </style>
   <div class="dn-pr-tab" role="tablist"><button type="button" role="tab" id="dn-pr-t-tokyo" class="on" data-p="tokyo">🗼 Tokyo</button><button type="button" role="tab" id="dn-pr-t-jepang" data-p="jepang">🗾 Jepang</button></div>
     <div class="dn-pr-w"><div class="dn-jp" id="dn-jp" tabindex="0" aria-label="Peta, cubit atau pakai tombol + untuk memperbesar">
@@ -59,7 +55,8 @@ export function petaRute(ada, kini) {
       <div class="dn-pr-p" data-p="jepang" data-r="${j.w / j.h}" hidden style="aspect-ratio:${j.w} / ${j.h};background-image:url('${ASET}${j.src}')">${keTokyo}${segera}</div>
     </div>${TOMBOL_ZOOM}</div>
     <p class="dn-rt-ket">Ketuk <b>1×</b> daftar daerah di bawah untuk mengarahkan peta ke sana, ketuk <b>2×</b> untuk konfirmasi pindah.</p>
-    <div class="dn-snow-list"><div class="dn-snow-fx" aria-hidden="true">${salju}</div><b>❄️ Tokyo · Daftar Daerah (1× lihat peta · 2× pindah)</b><div>${bus}</div><div id="dn-rt-konfirm"></div></div>`;
+    <div class="dn-snow-list"><b>🗼 Tokyo · Daftar Daerah (1× lihat peta · 2× pindah)</b><div>${bus}</div><div id="dn-rt-konfirm"></div></div>
+    <button type="button" class="btn ghost" style="display:block;width:100%;margin-top:8px;" onclick="DN.tutupDlg();DN.baruTiba();">🎓 Ikuti Tutorial (Bandara → Sendagi)</button>`;
 }
 
 /** tombol zoom untuk peta mana saja (dipasang oleh pasangZoom) */
