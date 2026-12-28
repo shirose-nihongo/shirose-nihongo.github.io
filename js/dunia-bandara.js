@@ -5,7 +5,7 @@ import { furi } from "./dunia-label.js?v=20261241a";
 import { immerse } from "./dunia-hidup.js?v=20261228rt1";
 import { tempat } from "./dunia-kendaraan.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { bukaKomik } from "./dunia-komik.js?v=20261228km1";
+import { bukaKomik } from "./dunia-komik.js?v=20261228km2";
 
 const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* urutan langkah = titik di ruangan bandara (aksi "bandara", langkah ke-) */
@@ -333,8 +333,17 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, SCENES, gambar })
       Suara.putarUrut([Suara.kunci(t.jp) + "-" + suara(), Suara.kunci(t.jawab) + "-w"], [t.jp, t.jawab]);
     },
     tujuanKe(k) {
-      const ke = TUJUAN[k]?.ke; DN.tutupDlg(); if (!ke) return; window.__duniaScene = null; DN.pergi(ke);
-      if (k === "kerja") (window.toast || (() => {}))("⛵ Pilih kapal bidangmu, lalu ketuk gedung di pulaunya.");
+      const ke = TUJUAN[k]?.ke; DN.tutupDlg();
+      const kmKey = k === "kerja" ? "jalur_ssw" : k === "belajar" ? "jalur_jlpt" : "jalur_jalan";
+      bukaKomik(kmKey, {
+        gambar,
+        onDone: () => {
+          if (!ke) return;
+          window.__duniaScene = null;
+          DN.pergi(ke);
+          if (k === "kerja") (window.toast || (() => {}))("⛵ Pilih kapal bidangmu, lalu ketuk gedung di pulaunya.");
+        }
+      });
     },
     /* Kak Nisa di halaman: mengingatkan tujuan pemain dan menawarkan ganti */
     tujuan() {
