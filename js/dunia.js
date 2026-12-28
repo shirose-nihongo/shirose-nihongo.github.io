@@ -55,7 +55,7 @@ import { pasangBandara } from "./dunia-bandara.js?v=20261228jp1";   // baru tiba
 import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228rt1";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
-import { petaRute, pasangGeser, ID_RUTE } from "./dunia-rute.js?v=20261228pt1";   // peta rute kereta & bus: ketuk tujuan
+import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228zm1";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
@@ -1063,6 +1063,7 @@ export async function renderDunia() {
 /* Penanda di peta: kapal = koin bidang; sisanya = papan nama Jepang berfurigana di atas bendanya + kotak kuning di lantai tempat berdiri. */
 /* di peta luar, tempat yang tidak bisa dimasuki tidak diberi papan nama / tombol: cukup titik merah kosakata */
 const hanyaBaca = (sc, t) => !!sc.luas && t.aksi === "info" && !t.npc;
+const adaKotak = (sc, t) => !hanyaBaca(sc, t) && t.aksi !== "npc" && !t.polos;   // tempat yang diberi kotak kuning / kapal: ikut ditandai di peta kecil
 function penanda(t) {
   if (hanyaBaca(SCENES[W.scene], t)) return "";
   const pos = `left:${t.x}%;top:${t.y}%`, kotak = `<span class="dn-ttk" style="${pos}" aria-hidden="true"></span>`;
@@ -1108,7 +1109,7 @@ function masukScene(id, dariId) {
   root().classList.toggle("dn-lihat", immerse()); W.lihat = null;
   W.warga = daftarWarga(id, sc).slice(0, Math.min(sc.jumlah || 19, Grafik.WARGA_MAKS[Grafik.tingkat()])).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 }));
   const bg = gambarPeta(sc), cuaca = sc.salju ? "dingin" : sc.varian === "musim" ? suasana().split("-")[0] : "";
-  el.innerHTML = `<div class="dn-view" id="dn-view"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${sc.dekat ? " data-dekat=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="--peta:url('${bg}');background-image:var(--peta)">
+  el.innerHTML = `<div class="dn-view" id="dn-view" style="--peta:url('${bg}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${sc.dekat ? " data-dekat=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="--peta:url('${bg}');background-image:var(--peta)">
       ${id === "kerajaan" ? papanToko() : ""}${occ(id)}
       ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.nx ?? t.x}%;top:${t.ny ?? t.y}%;z-index:${Math.round((t.ny ?? t.y) * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.nx ?? t.x, t.ny ?? t.y, "dn-s" + n)).join("")}
       ${W.warga.map((w, i) => npcEl(w.n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="dn-w${i}"`) + nm(w.n, w.x, w.y, "dn-w" + i)).join("")}
@@ -1121,7 +1122,7 @@ function masukScene(id, dariId) {
     ${cuaca && cuaca !== "panas" ? `<div class="dn-cuaca dn-${cuaca}" aria-hidden="true"></div>` : ""}
     ${id === "kerajaan" ? `<a class="dn-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data peta © OpenStreetMap contributors</a>` : ""}
     <div class="dn-bar"><b>${esc(sc.nama)}</b><button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></div>
-    <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${bg}')"><i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b></div><small>Geser · ketuk tujuan · ketuk di luar untuk menutup</small></div>
+    <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" data-r="${sc.ratio.split("/").reduce((a, b) => a / b)}" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${bg}')">${sc.titik.map((t, i) => adaKotak(sc, t) ? `<button type="button" class="dn-mini-ttk" data-i="${i}" style="left:${t.x}%;top:${t.y}%" aria-label="${esc(labelId(t.nama || t.label))}"></button>` : "").join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b><div class="dn-mini-pop" id="dn-mini-pop" hidden></div></div>${TOMBOL_ZOOM}<small>Cubit atau + untuk memperbesar · ketuk kotak kuning atau tujuanmu · ketuk di luar untuk menutup</small></div>
     ${Hidup.tombol()}
     <button class="dn-pf" onclick="DN.profil()" aria-label="Buka profil"><span class="dn-pf-m"><span>${avatar()}</span><canvas id="dn-pf-k" width="96" height="96" hidden></canvas></span><span><b>${esc(namaSaya())}</b><small>${esc(levelSaya())}${S().gami?.level_karakter ? " · Lv " + esc(S().gami.level_karakter) : ""}</small></span></button>
     ${SPOT[id] ? `<button class="btn dn-selfie" onclick="DN.selfie()">📸 Selfie</button>` : ""}
@@ -1185,14 +1186,25 @@ function masukScene(id, dariId) {
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { W.geser = performance.now(); DN.kata(W.kataN + (dx < 0 ? 1 : -1)); }
   };
   const mini = document.getElementById("dn-mini"), mp = document.getElementById("dn-mini-peta");
-  mp.onclick = (e) => {   // peta kecil: ketuk sekali untuk membesar, ketuk lagi di titik tujuan = tandai bendera & jalan ke sana
+  const pop = document.getElementById("dn-mini-pop");
+  const zm = pasangZoom(mini, mp, mini.querySelector(".dn-zm"), null, 5, () => mini.classList.contains("buka"));
+  const tutupMini = () => { mini.classList.remove("buka"); mp.style.width = ""; pop.hidden = true; mini.scrollTo(0, 0); };
+  mp.onclick = (e) => {   // peta kecil: ketuk = buka utuh satu layar (bisa diperbesar). Kotak kuning = nama tempat + "Ke sana"; ketuk tempat lain = jalan ke situ
     e.stopPropagation();
-    if (!mini.classList.contains("buka")) { mini.classList.add("buka"); mini.scrollLeft = W.pos.x / 100 * mp.offsetWidth - mini.clientWidth / 2; return; }
+    if (!mini.classList.contains("buka")) { mini.classList.add("buka"); zm.atur(1); return; }
+    const kk = e.target.closest(".dn-mini-ttk"), ke = e.target.closest(".dn-mini-pop button");
+    if (kk) {
+      const t = sc.titik[+kk.dataset.i];
+      pop.innerHTML = `${t.nama ? `<b>${esc(t.nama)}</b>` : papanNama(t.label)}<button type="button" class="btn" data-i="${kk.dataset.i}">Ke sana</button>`;
+      pop.style.left = t.x + "%"; pop.style.top = t.y + "%"; pop.classList.toggle("bawah", t.y < 25); pop.classList.toggle("kiri", t.x < 15); pop.classList.toggle("kanan", t.x > 85); pop.hidden = false; return;
+    }
+    if (ke) { const t = sc.titik[+ke.dataset.i]; jalanKe(t.x, t.y); setTimeout(tutupMini, 350); return; }
+    if (e.target.closest(".dn-mini-pop")) return;
     const b = mp.getBoundingClientRect();
     jalanKe((e.clientX - b.left) / b.width * 100, (e.clientY - b.top) / b.height * 100);
-    setTimeout(() => mini.classList.remove("buka"), 350);
+    setTimeout(tutupMini, 350);
   };
-  mini.onclick = (e) => { if (e.target === mini) mini.classList.remove("buka"); };
+  mini.onclick = (e) => { if (e.target === mini) tutupMini(); };
   W.lalin = pasangKendaraan(st, id, bg.includes("malam"), Grafik.tingkat() === "hemat", () => Musik.sfx("pesawat"));
   if (id === "bandara") Bandara.tanda(); else if (id === "kerajaan" && !dariId) Bandara.tawarkan();
   ukur();
@@ -1227,10 +1239,11 @@ function layarPenuh(ya, paksa) {
 function ukur() {
   const v = document.getElementById("dn-view"), st = document.getElementById("dn-stage"); if (!v || !st || !W) return;
   const sc = SCENES[W.scene], [rw, rh] = sc.ratio.split("/").map(Number), r = rw / rh;
-  const hp = v.clientWidth < 700;   // HP: setinggi layar (sejauh mungkin tanpa bar kosong) + kamera mengikuti karakter; laptop/layar lebar: SELURUH peta muat dalam satu layar
+  const hp = v.clientWidth < 700, kecil = Math.min(v.clientWidth, v.clientHeight) < 520;   // kecil: layar HP, tegak maupun dimiringkan   // HP: setinggi layar (sejauh mungkin tanpa bar kosong) + kamera mengikuti karakter; laptop/layar lebar: SELURUH peta muat dalam satu layar
   const utuh = !sc.luas || /^(pulau|pelabuhan|arena)/.test(W.scene);
   const penuh = Math.max(v.clientWidth, v.clientHeight * r);   // "cover": peta memenuhi seluruh layar tanpa bar kosong
-  const w = immerse() ? (hp ? penuh * .62 : Math.min(v.clientWidth, v.clientHeight * r))   // Immerse: kamera menjauh
+  const w = immerse() ? (hp ? penuh * (sc.luas ? .5 : .62) : Math.min(v.clientWidth, v.clientHeight * r))   // Immerse: kamera menjauh
+    : kecil && sc.luas ? Math.max(v.clientWidth, penuh * .7)   // HP di peta luar: kamera mundur 30% (permintaan Radit), lebar tetap penuh
     : penuh * (hp ? 1 : utuh ? (/^sendagi/.test(sc.bg) && !sc.luas ? 1.16 : 1) : 1.22);   // selalu memenuhi layar; kamera ikut karakter
   if (hp) st.dataset.hp = 1; else delete st.dataset.hp;
   st.style.width = w + "px"; st.style.height = (w / r) + "px";

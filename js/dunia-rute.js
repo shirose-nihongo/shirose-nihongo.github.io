@@ -1,4 +1,4 @@
-/* DUNIA — peta rute: peta bergambar (aset dari Radit) yang bisa digeser, dua lembar:
+/* DUNIA — peta rute: peta bergambar (aset dari Radit), mulai utuh satu layar lalu bisa diperbesar & digeser, dua lembar:
  * Tokyo (utama): semua tempat yang bisa dikunjungi, termasuk Yokohama & Kamakura. Ketuk penanda untuk naik ke sana (DN.naik).
  * Jepang: kota di luar Tokyo hanya ditandai "segera hadir" dan belum bisa dikunjungi.
  * Di bawah peta: bus kota Shirose, daftar semua tempat. Posisi penanda dalam piksel gambar asli. */
@@ -38,32 +38,85 @@ export function petaRute(ada, kini) {
   const keTokyo = `<button type="button" class="dn-pr-m l-r tokyo" style="${pos("jepang", ...TOKYO_DI_JEPANG)}" onclick="document.getElementById('dn-pr-t-tokyo').click()"><i>${ikon("tokyo-tower")}</i><span>Tokyo<small>buka peta Tokyo</small></span></button>`;
   const bus = TOKYO.filter(([id]) => ada(id)).map(([id, n]) => id === kini ? `<span class="dn-rt-c di">${esc(n)}</span>` : `<button type="button" class="dn-rt-c" onclick="DN.naik('${id}')">${esc(n)}</button>`).join("");
   return `<div class="dn-pr-tab" role="tablist"><button type="button" role="tab" id="dn-pr-t-tokyo" class="on" data-p="tokyo">🗼 Tokyo</button><button type="button" role="tab" id="dn-pr-t-jepang" data-p="jepang">🗾 Jepang</button></div>
-    <div class="dn-jp" id="dn-jp" tabindex="0" aria-label="Peta, geser untuk melihat semua tempat">
-      <div class="dn-pr-p" data-p="tokyo" style="width:${t.w * t.s}px;height:${t.h * t.s}px;background-image:url('${ASET}${t.src}')">${tanda}</div>
-      <div class="dn-pr-p" data-p="jepang" hidden style="width:${j.w * j.s}px;height:${j.h * j.s}px;background-image:url('${ASET}${j.src}')">${keTokyo}${segera}</div>
-    </div>
-    <p class="dn-rt-ket">Geser peta untuk melihat semua tempat, lalu ketuk tempat tujuanmu. Kota di luar Tokyo segera hadir.</p>
+    <div class="dn-pr-w"><div class="dn-jp" id="dn-jp" tabindex="0" aria-label="Peta, cubit atau pakai tombol + untuk memperbesar">
+      <div class="dn-pr-p" data-p="tokyo" data-r="${t.w / t.h}" style="aspect-ratio:${t.w} / ${t.h};background-image:url('${ASET}${t.src}')">${tanda}</div>
+      <div class="dn-pr-p" data-p="jepang" data-r="${j.w / j.h}" hidden style="aspect-ratio:${j.w} / ${j.h};background-image:url('${ASET}${j.src}')">${keTokyo}${segera}</div>
+    </div>${TOMBOL_ZOOM}</div>
+    <p class="dn-rt-ket">Perbesar peta untuk membaca nama tempat, lalu ketuk tujuanmu. Kota di luar Tokyo segera hadir.</p>
     <div class="dn-rt-semua"><b>🚌 Bus kota Shirose · berhenti di semua tempat</b><div>${bus}</div></div>`;
 }
 
-/** sesudah peta dipasang: tab Tokyo/Jepang, geser dengan mouse (sentuh & roda sudah bawaan), dan langsung menengok ke tempat pemain */
+/** tombol zoom untuk peta mana saja (dipasang oleh pasangZoom) */
+export const TOMBOL_ZOOM = `<div class="dn-zm"><button type="button" data-z="+" aria-label="Perbesar peta">+</button><button type="button" data-z="-" aria-label="Perkecil peta">−</button><button type="button" data-z="0" aria-label="Lihat seluruh peta">⤢</button></div>`;
+
+/** sesudah peta dipasang: tab Tokyo/Jepang, peta mulai utuh satu layar lalu bisa diperbesar */
 export function pasangGeser(kini) {
   const el = document.getElementById("dn-jp"); if (!el) return;
-  const tengah = (p, x, y) => { el.scrollLeft = x * PETA[p].s - el.clientWidth / 2; el.scrollTop = y * PETA[p].s - el.clientHeight / 2; };
+  const aktif = () => el.querySelector(".dn-pr-p:not([hidden])");
+  const zm = pasangZoom(el, aktif, el.parentElement.querySelector(".dn-zm"), (z, lebar) => {
+    const k = lebar / PETA[aktif().dataset.p].w;   // skala piksel gambar asli
+    el.style.setProperty("--mk", Math.max(.5, Math.min(1, k / 1.25)).toFixed(2));
+    el.classList.toggle("jauh", k < 1.25);   // terlalu kecil: nama tempat disembunyikan supaya tidak bertumpuk
+    if (k >= 1.25) el.querySelectorAll(".pilih").forEach(m => m.classList.remove("pilih"));
+  });
   const buka = (p) => {
     document.querySelectorAll(".dn-pr-tab button").forEach(b => { const on = b.dataset.p === p; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     el.querySelectorAll(".dn-pr-p").forEach(d => { d.hidden = d.dataset.p !== p; });
-    const t = TOKYO.find(r => r[0] === kini);
-    if (p === "tokyo") tengah(p, t ? t[3] : 515, t ? t[4] : 300); else tengah(p, 640, 560);
+    zm.atur(1);
   };
   document.querySelectorAll(".dn-pr-tab button").forEach(b => { b.onclick = () => buka(b.dataset.p); });
   buka("tokyo");
-  let tarik = null, geser = false;
-  el.onpointerdown = (e) => { if (e.pointerType !== "mouse") return; tarik = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop }; geser = false; };
-  el.onpointermove = (e) => { if (!tarik) return; const dx = e.clientX - tarik.x, dy = e.clientY - tarik.y; if (!geser && Math.hypot(dx, dy) < 6) return; geser = true; el.classList.add("tarik"); el.scrollLeft = tarik.l - dx; el.scrollTop = tarik.t - dy; };
-  const lepas = () => { tarik = null; el.classList.remove("tarik"); };
-  el.onpointerup = el.onpointerleave = lepas;
-  el.addEventListener("click", (e) => { if (geser) { e.stopPropagation(); e.preventDefault(); geser = false; } }, true);   // ujung geseran bukan ketukan
+  /* peta kecil: ketukan pertama memunculkan nama tempat, ketukan kedua baru naik ke sana */
+  el.addEventListener("click", (e) => {
+    const m = e.target.closest(".dn-pr-m"); if (e.defaultPrevented || !m || !el.classList.contains("jauh") || m.classList.contains("di") || m.classList.contains("pilih")) return;
+    e.stopPropagation(); e.preventDefault();
+    el.querySelectorAll(".pilih").forEach(x => x.classList.remove("pilih")); m.classList.add("pilih");
+  }, true);
+}
+
+/** zoom peta: box = wadah yang bisa digulir, isi() = gambar peta (punya data-r = lebar/tinggi dan aspect-ratio).
+ *  z = 1 berarti seluruh peta pas satu layar; perbesar dengan cubit dua jari, roda mouse / trackpad, atau tombol.
+ *  Geser dengan jari (bawaan browser) atau tarik dengan mouse. Ujung geseran/cubitan tidak dihitung sebagai ketukan. */
+export function pasangZoom(box, isi, tombol, saatZoom, maks = 5, boleh = () => true) {
+  let z = 1, gerak = 0;
+  const ambil = typeof isi === "function" ? isi : () => isi;
+  const pas = () => Math.min(box.clientWidth, box.clientHeight * +ambil().dataset.r);
+  const atur = (nz, cx = box.clientWidth / 2, cy = box.clientHeight / 2) => {
+    const p = ambil(); if (!p || !box.isConnected || !boleh()) return;
+    nz = Math.max(1, Math.min(maks, nz));
+    const k = box.getBoundingClientRect(), b = p.getBoundingClientRect();
+    const fx = b.width ? (k.left + cx - b.left) / b.width : .5, fy = b.height ? (k.top + cy - b.top) / b.height : .5;   // titik di bawah jari/kursor tetap di tempatnya
+    z = nz; const lebar = pas() * z; p.style.width = lebar + "px";
+    const b2 = p.getBoundingClientRect();
+    box.scrollLeft += b2.left + fx * b2.width - (k.left + cx); box.scrollTop += b2.top + fy * b2.height - (k.top + cy);
+    saatZoom?.(z, lebar);
+  };
+  const xy = (e) => { const k = box.getBoundingClientRect(); return [e.clientX - k.left, e.clientY - k.top]; };
+  box.addEventListener("wheel", (e) => { if (!boleh()) return; e.preventDefault(); atur(z * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), ...xy(e)); }, { passive: false });
+  let cubit = null;
+  const dua = (t) => { const [a, b] = t; return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }; };
+  box.addEventListener("touchstart", (e) => { if (e.touches.length === 2 && boleh()) { const c = dua(e.touches); cubit = { d: c.d, z }; } }, { passive: true });
+  box.addEventListener("touchmove", (e) => {
+    if (!cubit || e.touches.length !== 2) return;
+    e.preventDefault(); gerak = performance.now();
+    const c = dua(e.touches); atur(cubit.z * c.d / cubit.d, ...xy(c));
+  }, { passive: false });
+  box.addEventListener("touchend", (e) => { if (e.touches.length < 2) cubit = null; });
+  box.addEventListener("gesturestart", (e) => { if (boleh()) e.preventDefault(); });   // iPhone: jangan perbesar seluruh halaman
+  let tarik = null;
+  box.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0 && boleh()) tarik = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop, jalan: false }; });
+  box.addEventListener("pointermove", (e) => {
+    if (!tarik) return; const dx = e.clientX - tarik.x, dy = e.clientY - tarik.y;
+    if (!tarik.jalan && Math.hypot(dx, dy) < 6) return;
+    tarik.jalan = true; gerak = performance.now(); box.classList.add("tarik"); box.scrollLeft = tarik.l - dx; box.scrollTop = tarik.t - dy;
+  });
+  const lepas = () => { tarik = null; box.classList.remove("tarik"); };
+  box.addEventListener("pointerup", lepas); box.addEventListener("pointerleave", lepas);
+  box.addEventListener("click", (e) => { if (boleh() && performance.now() - gerak < 350 && !e.target.closest(".dn-zm")) { e.stopPropagation(); e.preventDefault(); } }, true);   // ujung geseran bukan ketukan
+  tombol?.querySelectorAll("button").forEach(b => { b.onclick = (e) => { e.stopPropagation(); const d = b.dataset.z; atur(d === "0" ? 1 : z * (d === "+" ? 1.6 : 1 / 1.6)); }; });
+  const ubah = () => { if (!box.isConnected) return removeEventListener("resize", ubah); if (ambil()?.offsetParent && boleh()) atur(z); };
+  addEventListener("resize", ubah);
+  return { atur, z: () => z };
 }
 
 /** semua id peta yang bisa dituju dari peta rute (kota di luar Tokyo belum dibuka) */
