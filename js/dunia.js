@@ -1590,6 +1590,7 @@ const DN = window.DN = {
         <input type="range" min="0" max="100" value="${Math.round(Musik.vol() * 100)}" aria-label="Volume" oninput="Musik.setVol(this.value/100)">
         <small>Lagunya otomatis mengikuti tempat.</small></div>
       ${document.documentElement.requestFullscreen ? `<button class="btn ghost" style="display:block;width:100%;margin-top:10px" onclick="DN.layar()">⛶ ${document.fullscreenElement ? "Keluar dari layar penuh" : "Layar penuh"}</button>` : ""}
+      <button class="btn ghost" style="display:block;width:100%;margin-top:6px" onclick="DN.putarLayar()">🔄 Putar Layar (Potret / Lanskap)</button>
       <button class="btn" style="display:block;width:100%;margin:10px 0 6px" onclick="DN.keluarDunia()">🚪 Keluar dari Shirose Tokyo</button>
       <button class="btn ghost" style="display:block;width:100%" onclick="DN.tutupDlg()">Kembali bermain</button></div>`);
   },
@@ -1651,6 +1652,24 @@ const DN = window.DN = {
     }
   },
   layar() { layarPenuh(!document.fullscreenElement, true); DN.tutupDlg(); },
+  async putarLayar() {
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen().catch(() => {});
+      }
+      const ori = screen.orientation;
+      if (ori && ori.lock) {
+        const next = String(ori.type || "").startsWith("landscape") ? "portrait" : "landscape";
+        await ori.lock(next);
+        (window.toast || (() => {}))(next === "landscape" ? "🔄 Layar diputar ke Lanskap" : "🔄 Layar diputar ke Potret");
+      } else {
+        (window.toast || (() => {}))("Putar HP-mu secara manual (browser ini mengunci rotasi otomatis).");
+      }
+    } catch (e) {
+      (window.toast || (() => {}))("Putar HP-mu secara manual (aktifkan rotasi otomatis di HP).");
+    }
+    DN.tutupDlg();
+  },
   keluarDunia() { layarPenuh(false); stop(); window.route && window.route("home"); },
   pergi(id) { if (W) masukScene(id, W.scene); },
   komik(k) { const key = k || (W && CERITA_KOMIK[W.scene] ? W.scene : "arrival"); bukaKomik(key, { gambar: (id) => gambarPeta(SCENES[id] || SCENES.kerajaan) }); },
