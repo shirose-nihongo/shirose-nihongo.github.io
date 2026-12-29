@@ -866,3 +866,15 @@ p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0
 [data-grafik="hemat"] .ak-disko i,[data-grafik="hemat"] .ak-teropong i{animation:none}
 [data-grafik="hemat"] .ak-kepul b:nth-child(3){display:none}
 @media (prefers-reduced-motion:reduce){.dn-me.ak .dn-av,.ak-disko i,.ak-disko::after,.ak-teropong i,.ak-air b{animation:none!important}}
+
+/* cutscene komik POV per aksi (js/dunia-cutscene.js): panel potret 1080x1920, berganti dengan pudar */
+.dn-cs{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:rgba(6,10,24,.94);opacity:0;transition:opacity .35s ease;cursor:pointer}
+.dn-cs.buka{opacity:1}.dn-cs.hilang{opacity:0}
+.dn-cs-p{position:relative;flex:1 1 auto;min-height:0;width:100%;max-width:calc((100dvh - 140px) * 9 / 16);aspect-ratio:9 / 16;max-height:calc(100dvh - 140px)}
+.dn-cs-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease;border-radius:14px}
+.dn-cs-p img.on{opacity:1}
+.dn-cs-t{flex:none;max-width:560px;margin:0;padding:8px 14px;border-radius:12px;background:#fffaf0;color:#3a2f3f;font-size:1rem;line-height:1.35;text-align:center}
+.dn-cs-t[hidden]{display:none}
+.dn-cs-lewat{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px}
+.dn-cs-n{flex:none;color:#cdd5ea;font-size:.78rem}
+@media (prefers-reduced-motion:reduce){.dn-cs,.dn-cs-p img{transition:none}}

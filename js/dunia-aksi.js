@@ -6,6 +6,7 @@ import { furi } from "./dunia-label.js?v=20261241a";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { indeksArah } from "./arah.js?v=20261225b";
 
+import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229cs1";
 const K = (jp, r, a) => [jp, r, a];
 /* jenis aksi: ikon, tombol, judul (kata kerja Jepang), pose karakter, efek, kalimat, catatan, bunyi (sfx musik.js) */
 export const JENIS = {
@@ -258,8 +259,10 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
   };
 
   /* mulai aksi di tempat ke-n peta ini */
-  DN.aksiKu = (n) => {
+  DN.aksiKu = (n, sudahCs) => {
     const w = W(), s = w && daftar(w.scene)[n], me = document.getElementById("dn-me"); if (!s || !me) return;
+    const cs = w.scene + "-" + s.j;   // cutscene komik POV (js/dunia-cutscene.js), kalau sudah dibuat untuk aksi ini
+    if (!sudahCs && adaCutscene(cs)) { putarCutscene(cs).then(() => DN.aksiKu(n, true)); return; }
     if (s.j === "lampu") { lampu(s); return; }
     const J = JENIS[s.j];
     selesai(); DN.tutupDlg();
