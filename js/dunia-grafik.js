@@ -1,10 +1,13 @@
 /* Mutu grafik Dunia: pilihan pemain (menu ☰) atau otomatis menurut RAM perangkat, lalu turun sendiri bila fps rendah. */
-const K = "shirose-dunia-grafik", OTO = K + "-oto", URUT = ["hemat", "sedang", "tinggi"];
+const K = "shirose-dunia-grafik", OTO = K + "-oto", URUT = ["hemat", "sedang", "tinggi", "ultra"];
+const K_ZOOM = "shirose-dunia-camzoom";
 const baca = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-export const WARGA_MAKS = { hemat: 6, sedang: 12, tinggi: 19 };
+export const WARGA_MAKS = { hemat: 6, sedang: 12, tinggi: 19, ultra: 26 };
 export const pilihan = () => URUT.includes(baca(K)) ? baca(K) : "oto";
 export const pilih = (v) => { simpan(K, v); if (v === "oto") simpan(OTO, ""); };
+export const camZoom = () => { const v = parseFloat(baca(K_ZOOM)); return Number.isFinite(v) ? Math.max(1.0, Math.min(1.8, v)) : 1.0; };
+export const setCamZoom = (v) => { const c = Math.max(1.0, Math.min(1.8, +v || 1.0)); simpan(K_ZOOM, c.toFixed(2)); return c; };
 /** iPhone tidak memberi tahu RAM-nya: mulai dari sedang, penghitung fps yang menurunkan */
 export const tebak = (ram, hp) => ram && ram <= 4 ? (hp ? "hemat" : "sedang") : hp ? "sedang" : "tinggi";
 export function tingkat() {

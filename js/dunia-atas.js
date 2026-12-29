@@ -1,7 +1,7 @@
 /* DUNIA — terbang di atas Shirose Tokyo: kamera melayang pelan di atas peta tiap tempat (gambar peta dimiringkan dengan CSS 3D), awan lewat di antara tempat.
  * Dibuka dengan DN.terbang() (TV kamar, dek Tokyo Tower). Ketuk judul tempat = langsung pergi ke sana. Gaya: .dn-atas di css/dunia.css. */
-import { furi } from "./dunia-label.js?v=20261239a";
-import { Musik } from "./musik.js?v=20261238a";
+import { furi } from "./dunia-label.js?v=20261229gb1";
+import { Musik } from "./musik.js?v=20261229gb1";
 
 /* [scene, nama Jepang, romaji, nama Indonesia]; "pulau" = salah satu pulau SSW, diacak tiap terbang */
 export const RUTE = [
@@ -12,7 +12,7 @@ export const RUTE = [
   ["akihabara", "秋葉原[あきはばら]", "Akihabara", "Akihabara · Kota Elektronik"],
   ["asakusa", "浅草[あさくさ]", "Asakusa", "Asakusa · Kuil Sensoji"],
   ["ueno", "上野公園[うえのこうえん]", "Ueno Kōen", "Taman Ueno · Kolam Shinobazu"],
-  ["kerajaan", "千駄木[せんだぎ]", "Sendagi", "Shirose Sendagi · rumahmu"],
+  ["kerajaan", "千駄木[せんだぎ]", "Sendagi", "Sendagi · rumahmu"],
   ["pelabuhan", "白瀬[しろせ]の港[みなと]", "Shirose no minato", "Pelabuhan Shirose"],
   ["pulau", "特定技能[とくていぎのう]の島[しま]", "Tokutei ginō no shima", ""],
 ];

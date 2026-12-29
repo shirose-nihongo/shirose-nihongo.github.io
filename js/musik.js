@@ -273,6 +273,9 @@ const PETA = [
   [/./, "kamar", "kamar", null, "kayu"],
 ];
 PETA.forEach(([, a, b]) => { LAGU[a] ||= [a]; LAGU[b] ||= [b]; });
+LAGU.natal = ["natal"];
+/* 20–26 Desember: peta luar yang lagunya ikut musim memutar lagu Natal, siang dan malam */
+export const natal = (d = new Date()) => d.getMonth() === 11 && d.getDate() >= 20 && d.getDate() <= 26;
 // dunia = tempat yang sedang tampil di peta (null = di luar peta); amb/ambMau = suara suasana yang berputar/diminta
 let dunia = null, amb = null, ambMau = null;
 // mau = lagu yang diminta halaman; kini = lagu yang sedang diunduh/diputar; putaran = nomor urut supaya unduhan yang kedaluwarsa dibuang
@@ -318,7 +321,7 @@ async function suasana(n = ambMau) {
 function peta(id, cuaca) {
   const [, siang, malam, s, lantai] = PETA.find(([re]) => re.test(id)), [musim, gelap] = cuaca.split("-");
   const salju = musim === "dingin" && (s === "musim" || s === "shibuya");
-  dunia = { id, lagu: gelap ? malam : siang, laut: s === "laut", lantai: salju ? "salju" : lantai };
+  dunia = { id, lagu: s === "musim" && natal() ? "natal" : gelap ? malam : siang, laut: s === "laut", lantai: salju ? "salju" : lantai };
   suasana(s !== "musim" ? s : gelap && musim !== "dingin" ? "malam" : musim); laguPeta();
 }
 function laguPeta() { if (!hemat()) pilihLagu(dunia.lagu); else cadanganPeta(); }

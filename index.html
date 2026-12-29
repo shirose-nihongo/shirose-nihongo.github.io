@@ -35,7 +35,7 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261235c"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20261227w"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
@@ -1566,7 +1566,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261225a"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20261242a"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20261229gb1"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261224a"/>
@@ -1704,7 +1704,7 @@ import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261235c";
+import * as FB from "./js/firebase-sync.js?v=20261227w";
 window.__bayarToken = () => FB.getIdToken();   // js/membership.js: tombol Bayar Sekarang (DOKU)
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
@@ -1733,7 +1733,7 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261226b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261238b").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261229gb1").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1741,9 +1741,9 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20261242a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=20261229gb1").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=20261240b").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20261229gb1").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
     load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
@@ -2172,7 +2172,7 @@ function friendlyAuthError(e){
 }
 
 function renderLogin(){
-  if (state.user && !(FB.lastAuthDenied)) { setTimeout(() => { try { _lupakanPilihanLevel(); route("pilih-level"); } catch (_) {} }, 0); }
+  if (state.user && !(FB.lastAuthDenied)) { setTimeout(() => { try { _lupakanPilihanLevel(); route(_ambilKeDunia() ? "dunia" : "pilih-level"); } catch (_) {} }, 0); }
   // Pendaftaran mandiri & mode tamu ditutup — akun dibuat guru/moderator.
   state.authMode = "login";
   const denied = FB.getLastAuthDenied ? FB.getLastAuthDenied() : null;
@@ -2183,6 +2183,7 @@ function renderLogin(){
     ? "Akun ini belum terdaftar sebagai siswa. Minta guru/moderator mendaftarkan akunmu."
     : denied === "disabled" ? "Akun ini sedang dinonaktifkan. Hubungi guru/moderator." : denied === "member_expired" ? "Membership kamu sudah berakhir. Akun dan progresmu aman: isi username, password, dan kode membership baru di bawah untuk mengaktifkan lagi." : denied === "demo_expired" ? "Akun demo 1 harimu sudah habis. Akunmu terkunci: silakan berlangganan kalau ingin lanjut belajar. Setelah dapat kode dari admin, isi di bawah untuk mengaktifkan lagi." : "";
   if (denied) state.loginStep = "masuk";
+  if (!state.loginStep) { try { const a = sessionStorage.getItem("shirose-login-awal"); sessionStorage.removeItem("shirose-login-awal"); if (a === "demo" || a === "masuk") state.loginStep = a; } catch (_) {} }   // dari /dunia: Bikin akun / Masuk
   const step = state.loginStep || "pilih";
   const brandHtml = `<div class="brand-row"><span class="logo logo-lg" role="img" aria-label="Shirose Nihongo"><svg class="logo-rose" viewBox="0 0 48 52" aria-hidden="true" focusable="false">
               <path class="r-leaf" d="M24 39C16 38 10 42 7 49c9 1 16-3 17-10Z"/>
@@ -2303,7 +2304,15 @@ window.masukTamuNow = async () => {
   }
 };
 
-window._pastikanKeluarLogin = () => { let n = 0; const t = setInterval(() => { n++; try { if (state.user && /^(login|masuk|daftar)$/.test((location.hash.slice(1) || "").split("/")[0]) && !FB.lastAuthDenied) { clearInterval(t); _lupakanPilihanLevel(); route("pilih-level"); } } catch (_) {} if (n > 50) clearInterval(t); }, 400); };
+window._pastikanKeluarLogin = () => { let n = 0; const t = setInterval(() => { n++; try { if (state.user && /^(login|masuk|daftar)$/.test((location.hash.slice(1) || "").split("/")[0]) && !FB.lastAuthDenied) { clearInterval(t); _lupakanPilihanLevel(); route(_ambilKeDunia() ? "dunia" : "pilih-level"); } } catch (_) {} if (n > 50) clearInterval(t); }, 400); };
+// Tanda dari dunia.html (shirosenihongo.com/dunia): sesudah login langsung masuk Dunia. Berlaku 1 jam, dipakai sekali.
+function _keDunia() { try { return Date.now() - Number(localStorage.getItem("shirose-ke-dunia") || 0) < 3600000; } catch (_) { return false; } }
+// Halaman login dari /dunia: login yang sama, latarnya peta Shirose Tokyo yang bergeser (js/login-peta.js).
+function _latarLoginDunia(name) {
+  const on = /^(login|masuk|daftar)$/.test(name) && _keDunia();
+  if (on || document.getElementById("lp-bg")) import("./js/login-peta.js?v=20261227y").then(m => m.latarPeta(on)).catch(() => {});
+}
+function _ambilKeDunia() { const ya = _keDunia(); try { localStorage.removeItem("shirose-ke-dunia"); } catch (_) {} return ya; }
 window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
 function _gagalGoogle(e, el) {
   const c = e && e.code || "";
@@ -2952,6 +2961,7 @@ window.route = (path) => {
   if (window._routeStack.length > 40) window._routeStack.shift();
 
   _updateFabNav(name);
+  _latarLoginDunia(name);
   window._curName = name;
 
   // Masuk halaman JFT langsung dari kartu JFT (tanpa pilih level JLPT): tandai JFT sebagai "level terpilih"
@@ -3254,14 +3264,14 @@ function renderPilihLevel(){
       <button class="jlpt-card kana" data-kanji="他" onclick="route('lainnya')">
         <span class="lv">その他</span>
         <span class="jpname">Lainnya</span>
-        <span class="desc">Info Jepang, Shirose Sendagi, Arena Duel, Ruang Game, Cerita &amp; Berita, Peta Wisata, dan Dialek.</span>
+        <span class="desc">Info Jepang, Shirose Tokyo, Arena Duel, Ruang Game, Cerita &amp; Berita, Peta Wisata, dan Dialek.</span>
         <span class="st">Semua level</span>
       </button>`;
   const kartuDunia = `
-      <button class="jlpt-card kana" data-kanji="城" onclick="route('dunia')">
-        <span class="lv">王国</span>
-        <span class="jpname">Shirose Sendagi</span>
-        <span class="desc">Jalan-jalan di kota Sendagi, Tokyo: masuk toko, akademi, kuil, kampus, dan arena bos.</span>
+      <button class="jlpt-card kana" data-kanji="京" onclick="route('dunia')">
+        <span class="lv">東京</span>
+        <span class="jpname">Shirose Tokyo</span>
+        <span class="desc">Keliling Tokyo dan kota wisata Jepang naik kereta: rumahmu di Sendagi, toko, sento, kuil, Ameyoko, Shibuya, Yokohama, sampai Gunung Fuji.</span>
         <span class="st">Semua level</span>
       </button>`;
   const kartuSeputar = `
@@ -3371,7 +3381,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${daftarKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${semuaBuka ? "" : `<button class="btn" onclick="${terkunci ? "route('kunci')" : "openPricing(0)"}">💳 Berlangganan</button>`}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261226d').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20261241b').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7558,7 +7568,11 @@ FB.onAuth(async (user, siswa) => {
   try { const b = siswa?.karakter?.body; if (b) setBody(b); } catch(e) {}
   try { const bk = siswa?.karakter?.bentuk; if (bk) setBentuk(bk); } catch(e) {}
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
-  if (user && !_sameUser) { import("./js/pilih-tujuan.js?v=20261226d").then(m => m.tampilkanPilihan()).catch(() => {}); }
+  if (user && !_sameUser) {
+    if (_keDunia()) { try { sessionStorage.setItem("shirose-tujuan", "1"); } catch (_) {} }   // datang dari shirosenihongo.com/dunia: langsung ke Dunia, tanpa layar pilihan tujuan
+    else import("./js/pilih-tujuan.js?v=20261241b").then(m => m.tampilkanPilihan()).catch(() => {});
+    import("./js/minta-wa.js?v=20261227w").then(m => m.mintaWa(FB, user)).catch(() => {});   // akun baru: tanya nomor WhatsApp sekali
+  }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
@@ -7608,9 +7622,9 @@ FB.onAuth(async (user, siswa) => {
     // Akun berhasil autentikasi tapi tidak terdaftar / nonaktif → tolak.
     route("login");
   } else if (user && (currentHash === "login" || currentHash === "masuk" || currentHash === "daftar")){
-    // Baru saja login → halaman pertama selalu pemilihan JLPT.
+    // Baru saja login → halaman pertama selalu pemilihan JLPT (kecuali datang dari halaman depan Dunia).
     _lupakanPilihanLevel();
-    route("pilih-level");
+    route(_ambilKeDunia() ? "dunia" : "pilih-level");
   } else if (!user && firstFire && (currentHash === "" || currentHash === "home")){
     route("login");
   } else if (_sameUser && !firstFire && (() => { try { return !!_exitActive(); } catch (_) { return false; } })()) {
@@ -7661,7 +7675,7 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/musik.js?v=20261238a").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
+import("./js/musik.js?v=20261229gb1").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
 import("./js/transisi.js?v=20261223c").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW

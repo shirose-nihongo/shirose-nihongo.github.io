@@ -1,9 +1,9 @@
 /* DUNIA — "hati": tetangga yang ingat pemain, bab cerita, telepon keluarga, kerja & gaji, buku harian + ulang kata,
  * jawab pakai suara, dan kejadian tak terduga. Progres disimpan ke akun (siswa/{uid}/dunia/main). Tes: tools/test-dunia-hati.mjs */
 import { review } from "./fsrs.js";
-import { furi } from "./dunia-label.js?v=20261239a";
+import { furi } from "./dunia-label.js?v=20261229gb1";
 import { kana } from "./dunia-kata.js?v=20261235c";
-import * as Suara from "./dunia-suara.js?v=20261240a";
+import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { NPC } from "./dunia-npc.js?v=20261240a";
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";
@@ -173,10 +173,12 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
 
   /* ---------- HP ---------- */
   DN.hp = () => {
+    if (document.querySelector(".dn-ponsel")) { DN.tutupDlg(); return; }
     const s = baca(), bab = BAB[s.bab];
     ponsel(`<div class="dn-widget">${bab ? `<b>Bab ${s.bab + 1}: ${esc(bab[0])}</b><p>${esc(bab[1])}</p><ul>${progres(s).map(p => `<li>${p.ada >= p.n ? "✅" : "⬜"} ${esc(p.teks)} <small>${p.ada}/${p.n}</small></li>`).join("")}</ul>` : `<b>Semua bab tamat 🎉</b><p>Sendagi sudah jadi rumahmu.</p>`}</div>
       <div class="dn-apps">${app("toko", "Kerja", "kerja")}${app("telepon", "Telepon", "telepon")}${app("chat", "Chat", "chat")}${app("uang", "Kirim uang", "kirimUang")}${app("buku", "Harian", "harian")}${app("kue", "Ultah", "ultah")}</div>
-      <p class="dn-saldo">Dompet ${yen(dompet())}</p>`);
+      <p class="dn-saldo">Dompet ${yen(dompet())}</p>
+      <button type="button" class="btn ghost" style="width:100%;margin-top:8px;" onclick="DN.tutupDlg()">🏠 Home (Tutup HP)</button>`);
   };
 
   /* ---------- kerja ---------- */

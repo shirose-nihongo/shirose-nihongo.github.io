@@ -1,10 +1,10 @@
 /* DUNIA — orang di sekitar pemain menyapa duluan (salju, musim, jam, tempat, cerita mereka) dan obrolannya. Immerse = mode lihat-lihat (kamera menjauh, diatur dunia.js): tidak ada yang bicara sendiri.
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261234a";
-import { furi } from "./dunia-label.js?v=20261239a";
+import { furi } from "./dunia-label.js?v=20261229gb1";
 import { KATA, kana } from "./dunia-kata.js?v=20261235c";
 import { NPC } from "./dunia-npc.js?v=20261240a";
-import * as Suara from "./dunia-suara.js?v=20261240a";
+import * as Suara from "./dunia-suara.js?v=20261228rt1";
 
 const K = "shirose-dunia-immerse", acak = (a) => a[Math.floor(Math.random() * a.length)], polos = (jp) => jp.replace(/\[[^\]]*\]/g, "");
 export const immerse = () => { try { return localStorage.getItem(K) === "1"; } catch (e) { return false; } };
@@ -58,16 +58,9 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
     st.append(b); setTimeout(() => b.remove(), 9000);
   }
 
-  /** dipanggil tiap frame dari loop(): warga yang dekat menyapa duluan */
-  function detik(now) {
-    const w = W(); if (immerse() || w.dialog || now < jeda) return;
-    jeda = now + 700;
-    const d = siapDekat(12); if (!d || now - w.masuk < 2500) return;
-    jeda = now + 11000 + Math.random() * 6000;
-    const topik = CAKAP[d.n], i = Math.floor(Math.random() * 2), v = Suara.suaraNpc(d.n);
-    if (d.w) { d.w.jalur = null; d.w.tunggu = 8; }   // berhenti dulu selama berbicara
-    if (topik && Math.random() < .5) { w.topik = { id: d.n, i }; Suara.putar(`n-${d.n}-${i}`, polos(topik[i][0])); balon(d.el, d.n, topik[i][0], topik[i][1]); }
-    else { const [jp, a] = baru(suasanaKini()); w.topik = null; Suara.putar(klip(jp, v)); balon(d.el, d.n, jp, a); }
+  /** dinonaktifkan: NPC tidak lagi menyapa / ngomong sendiri saat pemain lewat */
+  function detik() {
+    return;
   }
 
   Object.assign(DN, {
