@@ -6,7 +6,7 @@
 | Harajuku | Lahan beton kosong di utara dan di samping stasiun | Deret toko belakang, plaza Natal, musim dingin |
 
 ## Kendaraan bergerak
-Aktif di Shibuya, Shinjuku, Haneda, Tokyo Tower, Asakusa, Akihabara. Kerajaan (Sendagi) belum: gambar petanya lebih lama daripada model, potongan jalan kosong tidak cocok; perlu render ulang penuh dulu.
+Aktif di Kerajaan (Sendagi), Shibuya, Shinjuku, Haneda, Tokyo Tower, Asakusa, Akihabara.
 
 ## Belum dikerjakan
 - Harajuku: Takeshita-dori masih berupa blok gedung, belum terasa lorong sempit. Perlu tata ulang (titik interaksi ikut berubah).

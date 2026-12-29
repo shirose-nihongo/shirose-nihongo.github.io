@@ -11,21 +11,18 @@ import { charSvg } from "./chibi.js";
 import { Musik } from "./musik.js?v=20261229gb1";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261230f";
-import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261229aw5";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
+import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261229aw6";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, KISI_KYOTO);
 GRID.ramen = (x, y) => KISI_KYOTO.ramen(x, y) || (x > 24 && x < 76 && y < 38);   // dapur di belakang konter: hanya untuk kokinya
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
 const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) => {
   const g = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round(dasar * 10)}`;
-  if (!SCENES[id].bg.startsWith("sendagi/")) return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20270101a" style="${g}">`;
+  if (!SCENES[id].bg.startsWith("sendagi/")) return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20270102a" style="${g}">`;
   // tempat bervarian: potongan diambil dari gambar peta yang sedang tampil, bentuknya dari topeng (satu set untuk semua suasana)
-  const m = `url(./assets/dunia/sendagi/${id}-${i}.webp?v=20270101a)`;
+  const m = `url(./assets/dunia/sendagi/${id}-${i}.webp?v=20270102a)`;
   return `<i class="dn-occ" style="${g};background:var(--peta) ${x / (100 - w) * 100}% ${y / (100 - h) * 100}% / ${10000 / w}% ${10000 / h}%;-webkit-mask:${m} 0 0/100% 100%;mask:${m} 0 0/100% 100%"></i>`;
 }).join("");
-/* shortcut: papan toko ditimpa di atas gambar peta; hapus bila peta kerajaan dirender ulang dari sendagi.py (tulisannya sudah dibetulkan di sana) */
-const papanToko = () => [["学院", 25.78, 47.75, 3.1, 1.45], ["服屋", 43.8, 44.4, 3.05, 1.9]].map(([s, x, y, w, h]) =>
-  `<svg class="dn-papan${suasana().endsWith("-malam") ? " malam" : ""}" aria-hidden="true" viewBox="0 0 ${w * 38.4} ${h * 21.6}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><rect width="100%" height="100%" fill="#3b2420"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="central" font-size="27" font-weight="700" fill="#f3efe6">${s}</text></svg>`).join("");
 /* suasana Sendagi mengikuti tanggal & jam perangkat: 4 musim (belahan utara) x siang (06.00-17.59) / malam */
 export const suasana = (t = new Date()) => ["dingin", "semi", "panas", "gugur"][Math.floor((t.getMonth() + 1) % 12 / 3)] + (t.getHours() >= 6 && t.getHours() < 18 ? "" : "-malam");
 const teksHint = (id) => immerse() ? "Geser · ketuk titik merah / orang" : KATA[id] ? "Dekati bendanya, lalu ketuk: kosakata" : "Ketuk peta untuk berjalan · atau tombol panah / WASD.";
@@ -47,20 +44,20 @@ import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
 import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261228rt1";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { pasangBelanja } from "./dunia-belanja.js?v=20261229aw5";   // rak, kasir, uang yen
+import { pasangBelanja } from "./dunia-belanja.js?v=20261229aw6";   // rak, kasir, uang yen
 import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261229gb1";   // bagian dalam gedung kota
-import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261229aw5";   // mobil, bus, pesawat yang bergerak
+import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261229aw6";   // mobil, bus, pesawat yang bergerak
 import { pasangHati } from "./dunia-hati.js?v=20261229gb1";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=20261229aw5";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangBandara } from "./dunia-bandara.js?v=20261229aw6";   // baru tiba: imigrasi sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261228km4";
-import { pasangKota } from "./dunia-kota.js?v=20261229aw5";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
-import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261229aw5";   // mode Immerse + obrolan tiap NPC
+import { pasangKota } from "./dunia-kota.js?v=20261229aw6";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
+import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261229aw6";   // mode Immerse + obrolan tiap NPC
 import { pasangAtas } from "./dunia-atas.js?v=20261229gb1";   // terbang di atas Shirose Tokyo (DN.terbang)
 import { pasangPemandangan } from "./dunia-pemandangan.js?v=20261229gb1";   // panorama kota dari dek Tokyo Tower (DN.pemandangan)
-import { pasangAwal } from "./dunia-awal.js?v=20261229aw5";
+import { pasangAwal } from "./dunia-awal.js?v=20261229aw6";
 import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228sn2";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi } from "./dunia-aksi.js?v=20261229aw5";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi } from "./dunia-aksi.js?v=20261229aw6";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -74,7 +71,7 @@ const S = () => window.__SHIROSE_STATE || window.state || {};
 const namaSaya = () => { const s = S(), u = s.user || {}; return String(s.siswa?.nama || s.siswa?.name || u.displayName || "Kamu").split(" ").slice(0, 2).join(" "); };
 const levelSaya = () => { const l = String(S().level || ""); return /^n[1-5]$/i.test(l) ? l.toUpperCase() : l ? l.toUpperCase() : "N5"; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const IMG = (n) => `./assets/dunia/${n}.webp?v=20270101a`;   // naikkan tiap gambar dirender ulang
+const IMG = (n) => `./assets/dunia/${n}.webp?v=20270102a`;   // naikkan tiap gambar dirender ulang
 
 /* Koordinat dalam persen gambar (x kanan, y bawah). Tempat pintu diperkirakan dari gambar; geser di sini kalau meleset. */
 /* tempat NPC berdiri di tiap ruangan: tepat di depan meja/altar supaya pemain bisa mendekat */
@@ -1114,7 +1111,7 @@ function masukScene(id, dariId) {
   W.warga = daftarWarga(id, sc).slice(0, Math.min(sc.jumlah || 19, Grafik.WARGA_MAKS[Grafik.tingkat()])).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 }));
   const bg = gambarPeta(sc), cuaca = sc.salju ? "dingin" : sc.varian === "musim" ? suasana().split("-")[0] : "";
   el.innerHTML = `<div class="dn-view" id="dn-view" style="--peta:url('${bg}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${sc.dekat ? " data-dekat=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="--peta:url('${bg}');background-image:var(--peta)">
-      ${id === "kerajaan" ? papanToko() : ""}${occ(id)}
+      ${occ(id)}
       ${sc.titik.filter(t => t.npc).map((t, n) => npcEl(t.npc, "", `left:${t.nx ?? t.x}%;top:${t.ny ?? t.y}%;z-index:${Math.round((t.ny ?? t.y) * 10)}`, ` id="dn-s${n}"`) + nm(t.npc, t.nx ?? t.x, t.ny ?? t.y, "dn-s" + n)).join("")}
       ${W.warga.map((w, i) => npcEl(w.n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="dn-w${i}"`) + nm(w.n, w.x, w.y, "dn-w" + i)).join("")}
       ${sc.titik.map(penanda).join("")}

@@ -1,6 +1,6 @@
 /* DUNIA — mobil & bus yang melaju di jalan dan pesawat di landasan Haneda. Gambarnya dari model Blender yang sama dengan peta (tools/dunia-kyoto/kendaraan.py).
  * Lalu lintas Jepang: lajur kiri, jadi yang ke timur di lajur atas, yang ke barat di lajur bawah. Kendaraan berhenti bila ada orang di depannya. */
-import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261229aw5";
+import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261229aw6";
 
 const WARNA = ["tomat", "biru", "nasi", "kuningcat"], acak = (a) => a[Math.floor(Math.random() * a.length)];
 /* jalur: ke = 1 timur / -1 barat · y = tinggi roda depan, angka atau titik [x, y] · s = ukuran mobil, b = ukuran bus (0 = tanpa bus) · n = jumlah · potong = bangunan yang menutupi jalan (poligon persen) */
@@ -22,11 +22,11 @@ const tinggiDi = (j, x) => { if (!Array.isArray(j.y)) return j.y; const i = Math
 const lubang = (p) => `polygon(evenodd,-20% -20%,120% -20%,120% 120%,-20% 120%,-20% -20%${p.map(a => "," + [...a, a[0]].map(([x, y]) => `${x}% ${y}%`).join(",") + ",-20% -20%").join("")})`;
 
 /** pasang di panggung peta; mengembalikan fungsi per frame (dt detik, orang = [{x, y}], pemain ikut di dalamnya) */
-const SIAP = ["shibuya", "shinjuku", "haneda", "tokyotower", "asakusa", "akihabara"];   // map yang jalannya sudah dirender tanpa kendaraan parkir (kerajaan belum: gambar petanya lebih lama daripada model, perlu render ulang)
+const SIAP = ["kerajaan", "shibuya", "shinjuku", "haneda", "tokyotower", "asakusa", "akihabara"];   // map yang jalannya sudah dirender tanpa kendaraan parkir
 export function pasangKendaraan(st, id, malam, hemat, bunyi) {
   if (!SIAP.includes(id)) return null;
   if (matchMedia("(prefers-reduced-motion:reduce)").matches || (!JALUR[id] && id !== "haneda")) return null;
-  const W = () => st.offsetWidth, H = () => st.offsetHeight, src = (n) => `./assets/dunia/kendaraan/${n}-${malam ? "malam" : "siang"}.webp?v=20270101a`;
+  const W = () => st.offsetWidth, H = () => st.offsetHeight, src = (n) => `./assets/dunia/kendaraan/${n}-${malam ? "malam" : "siang"}.webp?v=20270102a`;
   let lebar = 0, tinggi = 0, ukur = 0;
   const buat = (induk) => { const e = document.createElement("img"); e.className = "dn-knd"; e.alt = ""; e.draggable = false; e.setAttribute("aria-hidden", "true"); induk.append(e); return e; };
   const gambar = (k, x, y, miring = 0) => {
