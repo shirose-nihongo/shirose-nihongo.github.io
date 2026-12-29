@@ -18,8 +18,13 @@
     return /^https:\/\/wa\.me\/\d{8,15}\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
   /* ---------- bayar otomatis DOKU (cloudflare/doku-worker.js): aktif kalau bayar.url diisi ---------- */
+  /* Mode uji: buka halaman dengan ?ujibayar=1 (matikan: ?ujibayar=0). Hanya browser itu yang memakai bayar.uji;
+     pengunjung lain tetap memakai bayar.url (kosong = WhatsApp). */
+  try { var uq = new URLSearchParams(location.search).get("ujibayar"); if (uq === "1") localStorage.setItem("shiroseUjiBayar", "1"); else if (uq === "0") localStorage.removeItem("shiroseUjiBayar"); } catch (e) {}
   function bayarUrl() {
-    var u = ((C.bayar || {}).url || "").trim();
+    var B = C.bayar || {}, uji = false;
+    try { uji = localStorage.getItem("shiroseUjiBayar") === "1"; } catch (e) {}
+    var u = String((uji && B.uji) || B.url || "").trim();
     return /^https:\/\/[a-z0-9.-]+\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
   // Harus sama dengan kodeOf() di tools/bayar-produk.mjs.
