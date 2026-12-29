@@ -173,10 +173,12 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
 
   /* ---------- HP ---------- */
   DN.hp = () => {
+    if (document.querySelector(".dn-ponsel")) { DN.tutupDlg(); return; }
     const s = baca(), bab = BAB[s.bab];
     ponsel(`<div class="dn-widget">${bab ? `<b>Bab ${s.bab + 1}: ${esc(bab[0])}</b><p>${esc(bab[1])}</p><ul>${progres(s).map(p => `<li>${p.ada >= p.n ? "✅" : "⬜"} ${esc(p.teks)} <small>${p.ada}/${p.n}</small></li>`).join("")}</ul>` : `<b>Semua bab tamat 🎉</b><p>Sendagi sudah jadi rumahmu.</p>`}</div>
       <div class="dn-apps">${app("toko", "Kerja", "kerja")}${app("telepon", "Telepon", "telepon")}${app("chat", "Chat", "chat")}${app("uang", "Kirim uang", "kirimUang")}${app("buku", "Harian", "harian")}${app("kue", "Ultah", "ultah")}</div>
-      <p class="dn-saldo">Dompet ${yen(dompet())}</p>`);
+      <p class="dn-saldo">Dompet ${yen(dompet())}</p>
+      <button type="button" class="btn ghost" style="width:100%;margin-top:8px;" onclick="DN.tutupDlg()">🏠 Home (Tutup HP)</button>`);
   };
 
   /* ---------- kerja ---------- */

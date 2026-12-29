@@ -50,7 +50,7 @@ import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { pasangBelanja } from "./dunia-belanja.js?v=20261228rt1";   // rak, kasir, uang yen
 import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261241a";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261233d";   // mobil, bus, pesawat yang bergerak
-import { pasangHati } from "./dunia-hati.js?v=20261228rt1";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
+import { pasangHati } from "./dunia-hati.js?v=20261229hp1";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
 import { pasangBandara } from "./dunia-bandara.js?v=20261228jp5";   // baru tiba: imigrasi sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261228km4";
 import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
@@ -1243,9 +1243,7 @@ function ukur() {
   const hp = v.clientWidth < 700, kecil = Math.min(v.clientWidth, v.clientHeight) < 520;   // kecil: layar HP, tegak maupun dimiringkan   // HP: setinggi layar (sejauh mungkin tanpa bar kosong) + kamera mengikuti karakter; laptop/layar lebar: SELURUH peta muat dalam satu layar
   const utuh = !sc.luas || /^(pulau|pelabuhan|arena)/.test(W.scene);
   const penuh = Math.max(v.clientWidth, v.clientHeight * r);   // "cover": peta memenuhi seluruh layar tanpa bar kosong
-  const w = immerse() ? (hp ? penuh * (sc.luas ? .5 : .62) : Math.min(v.clientWidth, v.clientHeight * r))   // Immerse: kamera menjauh
-    : kecil && sc.luas ? Math.max(v.clientWidth, penuh * .7)   // HP di peta luar: kamera mundur 30% (permintaan Radit), lebar tetap penuh
-    : penuh * (hp ? 1 : utuh ? (/^sendagi/.test(sc.bg) && !sc.luas ? 1.16 : 1) : 1.22);   // selalu memenuhi layar; kamera ikut karakter
+  const w = penuh * (hp ? 1 : utuh ? (/^sendagi/.test(sc.bg) && !sc.luas ? 1.16 : 1) : 1.22);   // selalu penuh atas-bawah di HP maupun laptop; tidak ada bar kosong/kepotong
   if (hp) st.dataset.hp = 1; else delete st.dataset.hp;
   st.style.width = w + "px"; st.style.height = (w / r) + "px";
   W.d = { sw: st.offsetWidth, sh: st.offsetHeight, vw: v.clientWidth, vh: v.clientHeight };
