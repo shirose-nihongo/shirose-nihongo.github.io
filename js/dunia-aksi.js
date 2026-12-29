@@ -68,7 +68,7 @@ export const TEMPAT = {
   diskotik: [["joget", 50, 57, { a: 0 }], ["duduk", 79, 60.5, { a: 0, b: [79, 66] }], ["jus", 72, 46, { a: 4, b: [74, 50] }]],
   onsen: [["rendam", 26, 71, { a: 0, b: [39, 71] }], ["teh", 68.5, 73, { a: 2, b: [65, 77] }]],
   sento: [["rendam", 30, 32, { a: 0, b: [17, 42] }], ["pijat", 15.5, 49, { a: 0, b: [21, 56] }], ["susu", 42, 64, { a: 0, b: [42, 66] }]],
-  ramen: [["makan", 44.5, 47, { a: 4, b: [42, 54], m: "🍜" }]],
+  ramen: [["makan", 44.5, 47, { a: 4, z: 52, b: [42, 54], m: "🍜" }]],
   sushi: [["makan", 41.3, 46.5, { a: 2, b: [37.8, 50], m: "🍣" }]],
   maid: [["makan", 37.5, 59, { a: 6, b: [38, 64], m: "🍳", kal: K("おいしくなあれ、萌[も]え萌[も]えキュン！", "Oishiku naare, moe moe kyun!", "Jadilah enak, moe moe kyun! (mantra maid café sebelum makan omurice)") }]],
   kafe: [["kopi", 18, 69, { a: 1, b: [26, 76] }]],
@@ -178,6 +178,36 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
     f.lastElementChild.querySelectorAll('[begin="indefinite"]').forEach(a => a.beginElement?.());
   };
 
+  const kepal = () => `<circle r="4.2" fill="${kulit()}" stroke="#7a4a30" stroke-width=".6"/>`;
+  const geser = (nilai, T, d) => `<animateTransform attributeName="transform" type="translate" values="${nilai}" keyTimes="${T}" dur="${d}s" begin=".4s" repeatCount="indefinite"/>`;
+  const WADAH = {
+    "🍵": `<path d="M-5-6H5L4 4Q0 6-4 4Z" fill="#5d8a72" stroke="#1f3a2c" stroke-width=".6"/><ellipse cy="-6" rx="5" ry="1.5" fill="#b9d27a"/>`,
+    "☕": `<path d="M4.6-4q4 0 3 3.6q-.8 2.4-3.6 2" fill="none" stroke="#7a2f2f" stroke-width="1.3"/><path d="M-5-6H5L4.2 4Q0 6-4.2 4Z" fill="#b4453c" stroke="#4a1a16" stroke-width=".6"/><ellipse cy="-6" rx="5" ry="1.5" fill="#5a3418"/>`,
+    "🧃": `<path d="M-4.4-9H4.4L3.4 4Q0 5.4-3.4 4Z" fill="#dff2ff" opacity=".85" stroke="#456" stroke-width=".5"/><path d="M-3.9-5H3.9L3.1 3.4Q0 4.6-3.1 3.4Z" fill="#ff9a2e"/><path d="M1-4L4-15" stroke="#e0559a" stroke-width="1.2"/>`,
+    "🥛": `<path d="M-3.6 5V-5q0-2 1.6-3V-11h4v3q1.6 1 1.6 3V5Z" fill="#fff" stroke="#57677a" stroke-width=".6"/><rect x="-3.6" y="-3.5" width="7.2" height="4.6" fill="#3f7fd0"/><rect x="-2.4" y="-12" width="4.8" height="1.8" fill="#c8463a"/>`,
+  };
+  const teguk = (m) => {
+    const d = 3.6, T = "0;.22;.5;.72;1", w = WADAH[m] || WADAH["🧃"];
+    hadap(0);
+    tangan(`${lengan([61, 70], [["62 82", "55 67", "55 67", "62 82", "62 82"]], d, T, ".4s")}<g transform="translate(62 82)">${geser("62 82;55 67;55 67;62 82;62 82", T, d)}
+      <g><animateTransform attributeName="transform" type="rotate" values="0;-44;-62;0;0" keyTimes="${T}" dur="${d}s" begin=".4s" repeatCount="indefinite"/>${w}</g>${kepal()}</g>`);
+    const hirup = () => { sfx("teguk"); pop("ゴクゴク", 72, 46); };
+    nanti(1300, () => { hirup(); ulang(d * 1000, hirup); });
+  };
+  const suap = (m) => {
+    const d = 2.2, T = "0;.3;.55;.8;1", popcorn = m === "🍿";
+    const isi = m === "🍣" ? `<rect x="-9" y="-3.4" width="18" height="3.4" rx="1" fill="#c99a5b"/><ellipse cx="-4" cy="-4.4" rx="3.4" ry="2" fill="#fff"/><path d="M-7.4-5q3.4-3 6.8 0z" fill="#ff7a4d"/><ellipse cx="4" cy="-4.4" rx="3.4" ry="2" fill="#fff"/><path d="M.6-5q3.4-3 6.8 0z" fill="#c4343c"/>`
+      : popcorn ? `<path d="M-6-6H6L4.4 7H-4.4Z" fill="#fff" stroke="#7a1f1f" stroke-width=".6"/><path d="M-3.6-6L-2.8 7H-.8L-1.2-6ZM3.6-6L2.8 7H.8L1.2-6Z" fill="#d6413a"/>${[-4, -1.4, 1.4, 4].map(x => `<circle cx="${x}" cy="-7.4" r="2" fill="#ffe9a8" stroke="#b98d2e" stroke-width=".35"/>`).join("")}`
+      : `<ellipse cy="-4" rx="10" ry="3" fill="${m === "🍳" ? "#f6c445" : "#f3d9a0"}" stroke="#7a1f1f" stroke-width=".5"/><path d="M-10-4Q-9 6 0 6T10-4Q0 0-10-4Z" fill="#c4343c" stroke="#5a1418" stroke-width=".6"/><path d="M-6-1q6 2.4 12 0" stroke="#fff" stroke-width=".8" fill="none"/>`;
+    const alat = popcorn ? `<circle cx="-1" cy="-4.6" r="1.9" fill="#ffe9a8" stroke="#b98d2e" stroke-width=".35"/>`
+      : `<path d="M-6-6L6 3M-5.4-7.6L7 1.4" stroke="#8a5a2c" stroke-width=".9" stroke-linecap="round"/><path d="M-6.6-6.4q-1 3 .4 5.4M-5.4-6.2q-.2 2.6 1.2 4.6" stroke="#f0cf7a" stroke-width=".7" fill="none"/>`;
+    hadap(0);
+    tangan(`<g transform="translate(43 78)">${isi}<g transform="translate(-7 3)">${kepal()}</g></g>
+      ${lengan([61, 70], [["58 76", "58 66", "58 66", "58 76", "58 76"]], d, T, ".4s")}<g transform="translate(58 76)">${geser("58 76;58 66;58 66;58 76;58 76", T, d)}<g>${alat}</g>${kepal()}</g>
+      ${popcorn ? "" : [0, 1].map(n => `<circle cx="${40 + n * 6}" cy="70" r="1.2" fill="#fff" opacity="0"><animate attributeName="cy" values="72;56" dur="2.4s" begin="${n * 1.2}s" repeatCount="indefinite"/><animate attributeName="r" values=".8;3" dur="2.4s" begin="${n * 1.2}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.7;0" dur="2.4s" begin="${n * 1.2}s" repeatCount="indefinite"/></circle>`).join("")}`);
+    nanti(1100, () => { pop("もぐもぐ", 68, 50); ulang(d * 1000, () => pop("もぐもぐ", 68, 50)); });
+  };
+
   /* efek tiap jenis: dipasang saat aksi mulai. Koordinat dalam persen kotak sprite (kepala ±37-60%, mulut ±57%, tangan ±76%, kaki 91%) */
   const EFEK = {
     /* rokok: nyalakan korek, lalu berulang: tangan mengantar rokok ke mulut (bara menyala), turun, asap diembuskan */
@@ -227,12 +257,13 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
     kilau() { tambah(i("ak-kilau", 30, 40, "✨") + i("ak-kilau k2", 70, 50, "✨") + i("ak-kilau k3", 50, 26, "✨")); sfx("benar"); },
     rendam() { tambah(i("ak-riak", 50, 88) + kepul(30, 70, "uap") + kepul(70, 66, "uap")); },
     pijat() { pop("ブルブル", 50, 30); ulang(2200, () => pop("ブルブル", 40 + Math.random() * 20, 30)); },
-    minum() { tambah(i("ak-benda ak-teguk", 58, 70, aktif.s.m || aktif.J.m)); ulang(2600, () => pop("ゴクゴク", 66, 46)); },
+    /* minum (jus, susu botol): gelas/botol diangkat ke mulut, diteguk, diturunkan */
+    minum() { teguk(aktif.s.m || aktif.J.m); },
+    /* makan: mangkuk di tangan kiri, sumpit (atau jari, untuk popcorn) mengantar suapan ke mulut. Teh & kopi = diminum */
     makan(s) {
-      const m = s.m || aktif.J.m, depan = s.a === 0 || s.a === 1 || s.a === 7;
-      tambah(i("ak-benda ak-mangkuk", depan ? 50 : s.a > 4 ? 22 : 78, depan ? 84 : 66, m) + kepul(depan ? 50 : s.a > 4 ? 22 : 78, depan ? 80 : 62, "uap kecil"));
+      const m = s.m || aktif.J.m;
+      if (/🍵|☕/.test(m)) teguk(m); else suap(m);
       if (aktif.J.lalu) nanti(3200, () => { const k = aktif.J.lalu; bicara(k); pop(polos(k[0]), 50, 32); status(`<span lang="ja">${furi(k[0])}</span> ${k[1]} · ${k[2]}`); });
-      ulang(1800, () => pop("もぐもぐ", 64, 48));
     },
     buku() { tambah(i("ak-benda ak-buku", 50, aktif.s.a === 4 ? 48 : 80, "📖")); },
     kaligrafi() { tambah(i("ak-kertas", 50, 26, "夢")); },
