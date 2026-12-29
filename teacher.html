@@ -2801,7 +2801,9 @@ async function renderDiagnostikTab(){
 
       <button class="btn" onclick="jalankanDiagnosa()">▶️ Jalankan Diagnosa</button>
       <button class="btn ghost" onclick="scanAkunHilang()" style="margin-left:6px;">🔍 Scan Akun Hilang di Firestore</button>
+      ${FB.userIsDeveloper() ? `<button class="btn gold" onclick="muatKontakDev()" style="margin-left:6px;">📞 Lihat WA &amp; Email Siswa (Dev)</button>` : ""}
       <div id="diag-result" style="margin-top:14px;"></div>
+      <div id="dev-kontak-result" style="margin-top:14px;"></div>
     </div>
 
     <div class="panel">
@@ -2822,6 +2824,77 @@ async function renderDiagnostikTab(){
     </div>
   `;
 }
+
+window.muatKontakDev = async () => {
+  const mount = document.getElementById("dev-kontak-result");
+  if (!mount) return;
+  if (!FB.userIsDeveloper()) { mount.innerHTML = `<div style="color:var(--red);">Hanya akun developer (randitsmuhamad50@gmail.com) yang bisa melihat daftar WA & Email.</div>`; return; }
+  mount.innerHTML = `<div style="color:var(--gray);">Memuat gabungan daftar WhatsApp &amp; Email siswa…</div>`;
+  try {
+    const [waList, siswaList] = await Promise.all([
+      FB.listKontakWa().catch(() => []),
+      (FB.listSiswa ? FB.listSiswa() : Promise.resolve([])).catch(() => [])
+    ]);
+    const map = new Map();
+    const normWa = (raw) => {
+      const d = String(raw || "").replace(/\D/g, "");
+      if (!d) return "";
+      if (d.startsWith("0")) return "62" + d.slice(1);
+      return d;
+    };
+    for (const s of siswaList) {
+      const uid = s.uid || s.id;
+      const email = s.email || "";
+      // Jika login pakai nomor WA (format 08...@shirose.com), ekstrak nomor WA-nya juga
+      const waFromEmail = /^\d{9,15}@shirose\.com$/i.test(email) ? email.split("@")[0] : "";
+      map.set(uid, { uid, nama: s.nama || "-", email, wa: s.wa || s.noWa || waFromEmail || "", kelas: s.kelas || "-", sumber: waFromEmail ? "email-wa" : "siswa" });
+    }
+    for (const k of waList) {
+      const prev = map.get(k.uid) || { uid: k.uid, nama: "-", email: "", wa: "", kelas: "-" };
+      map.set(k.uid, {
+        ...prev,
+        nama: k.nama || prev.nama || "-",
+        email: k.email || prev.email || "",
+        wa: k.wa || prev.wa || "",
+        waktu: k.waktu?.toDate ? k.waktu.toDate().toLocaleString("id-ID") : (prev.waktu || "-")
+      });
+    }
+    const rows = [...map.values()].sort((a, b) => (a.nama || "").localeCompare(b.nama || ""));
+    mount.innerHTML = `
+      <div class="panel" style="padding:14px;border:1px solid rgba(56,189,248,.45);">
+        <h3 style="margin:0 0 8px;">📞 Gabungan Kontak WA &amp; Email Siswa (${rows.length})</h3>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:10px;">Akses khusus akun developer <b>randitsmuhamad50@gmail.com</b>. Klik nomor WA untuk langsung chat.</div>
+        <div style="overflow-x:auto;max-height:460px;overflow-y:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border);text-align:left;">
+                <th style="padding:8px;">Nama</th>
+                <th style="padding:8px;">Email</th>
+                <th style="padding:8px;">WhatsApp</th>
+                <th style="padding:8px;">Kelas</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => {
+                const waDig = normWa(r.wa);
+                const waHtml = waDig
+                  ? `<a href="https://wa.me/${waDig}" target="_blank" rel="noopener" style="color:#34d399;font-weight:700;">+${waDig}</a>`
+                  : `<span style="color:var(--gray);">-</span>`;
+                return `<tr style="border-bottom:1px solid rgba(255,255,255,.06);">
+                  <td style="padding:8px;"><b>${(r.nama || "-").replace(/[<>&]/g, "")}</b></td>
+                  <td style="padding:8px;">${(r.email || "-").replace(/[<>&]/g, "")}</td>
+                  <td style="padding:8px;">${waHtml}</td>
+                  <td style="padding:8px;">${(r.kelas || "-").replace(/[<>&]/g, "")}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  } catch (e) {
+    mount.innerHTML = `<div style="color:var(--red);">Gagal memuat kontak: ${e.message || e}</div>`;
+  }
+};
 
 window.jalankanDiagnosa = async () => {
   const mount = document.getElementById("diag-result");
