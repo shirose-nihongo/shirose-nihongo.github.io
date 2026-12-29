@@ -162,9 +162,39 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
   const kepul = (x, y, kelas = "") => i("ak-kepul " + kelas, x, y, "<b></b><b></b><b></b>");
   const status = (h) => { const p = document.getElementById("ak-st"); if (p) p.innerHTML = h; };
 
+  /* lengan & tangan digambar di atas sprite: viewBox 100×125 (kotak sprite; mulut ±50,59 · bahu ±61,70 · tangan turun ±65,90) */
+  const kulit = () => aktif?.me.querySelector('[data-slot="kepala"] [fill^="#"]')?.getAttribute("fill") || "#f2c29b";
+  const baju = () => aktif?.me.querySelector('[data-slot="pakaian-overlay"] [fill^="#"], [data-slot="pakaian"] [fill^="#"]')?.getAttribute("fill") || "#eef0f4";
+  const lengan = ([sx, sy], [ujung], dur, kunci, mulai) => {
+    const d = ujung.map(p => { const [x, y] = p.split(" ").map(Number); return `M${sx} ${sy}Q${(sx + x) / 2 + 9} ${(sy + y) / 2 + 6} ${x} ${y}`; });
+    const gerak = d.some(v => v !== d[0]) ? `<animate attributeName="d" values="${d.join(";")}" keyTimes="${kunci}" dur="${dur}s" ${mulai ? `begin="${mulai}" repeatCount="indefinite"` : `begin="indefinite" fill="freeze"`}/>` : "";
+    return [["#3a3344", 7.6], [baju(), 6.2]].map(([w, t]) => `<path d="${d[mulai ? 0 : d.length - 1]}" fill="none" stroke="${w}" stroke-width="${t}" stroke-linecap="round">${gerak}</path>`).join("");
+  };
+  /** ganti isi lapisan tangan; animasi ber-begin="indefinite" dimulai sekarang */
+  const tangan = (isi) => {
+    const f = fx(); if (!f) return;
+    f.querySelector(".ak-tgn")?.remove(); if (!isi) return;
+    f.insertAdjacentHTML("beforeend", `<svg class="ak-tgn" viewBox="0 0 100 125" aria-hidden="true">${isi}</svg>`);
+    f.lastElementChild.querySelectorAll('[begin="indefinite"]').forEach(a => a.beginElement?.());
+  };
+
   /* efek tiap jenis: dipasang saat aksi mulai. Koordinat dalam persen kotak sprite (kepala ±37-60%, mulut ±57%, tangan ±76%, kaki 91%) */
   const EFEK = {
-    rokok() { tambah(i("ak-rokok", 54, 58) + kepul(58, 57)); },
+    /* rokok: nyalakan korek, lalu berulang: tangan mengantar rokok ke mulut (bara menyala), turun, asap diembuskan */
+    rokok() {
+      const d = 4.2, T = "0;.18;.42;.6;1", gerak = (nilai) => `<animateTransform attributeName="transform" type="translate" values="${nilai}" keyTimes="${T}" dur="${d}s" begin="1s" repeatCount="indefinite" calcMode="spline" keySplines="${Array(4).fill(".4 0 .4 1").join(";")}"/>`;
+      tangan(`${lengan([61, 70], [["65 90", "53 63", "53 63", "65 90", "65 90"]], d, T, "1s")}
+        <g transform="translate(65 90)">${gerak("65 90;53 63;53 63;65 90;65 90")}
+          <circle r="4.4" fill="${kulit()}" stroke="#7a4a30" stroke-width=".6"/>
+          <g transform="rotate(14)"><rect x="-8" y="-3.6" width="3.4" height="1.9" rx=".5" fill="#d9914f"/><rect x="-4.8" y="-3.6" width="13" height="1.9" rx=".5" fill="#fff" stroke="#8a8a8a" stroke-width=".25"/>
+            <circle class="ak-bara" cx="8.6" cy="-2.65" r="1.4" fill="#ff6a1f"><animate attributeName="r" values="1.1;1.1;2;1.1;1.1" keyTimes="${T}" dur="${d}s" begin="1s" repeatCount="indefinite"/></circle>
+            ${[0, 1.1, 2.2].map(t => `<circle cx="9" cy="-4" r="1" fill="#e8e8ee" opacity="0"><animate attributeName="cy" values="-4;-26" dur="3.3s" begin="${t}s" repeatCount="indefinite"/><animate attributeName="r" values=".8;3.4" dur="3.3s" begin="${t}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.7;0" dur="3.3s" begin="${t}s" repeatCount="indefinite"/></circle>`).join("")}
+          </g></g>
+        <g class="ak-api" transform="translate(58 62)"><path d="M0 0C-3-4 0-6 0-10C3-6 4-3 0 0Z" fill="#ffb02e"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" dur="1s" fill="freeze"/></g>`);
+      sfx("korek");
+      const embus = () => { tambah(kepul(50, 47, "embus")); const a = fx()?.lastElementChild; setTimeout(() => a?.remove(), 2600); sfx("hembus"); };
+      nanti(1000 + d * 520, () => { embus(); ulang(d * 1000, embus); });
+    },
     tidur(s) {
       layar(`<div class="ak-layar ak-redup" aria-hidden="true"></div>`); tambah(i("ak-zzz", 62, 30, "<b>Z</b><b>z</b><b>z</b>"));
       nanti(6000, () => {
@@ -208,10 +238,32 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
     kaligrafi() { tambah(i("ak-kertas", 50, 26, "夢")); },
     arkade() { tambah(i("ak-cahaya", 50, 26)); ulang(1500, () => pop(["ピコピコ", "♪", "やった！"][Math.floor(Math.random() * 3)], 30 + Math.random() * 40, 30)); },
     taiko() { let n = 0; ulang(450, () => pop(n++ % 3 === 2 ? "カッ" : "ドン", n % 2 ? 36 : 64, 40)); },
+    /* mesin minuman: koin masuk → pencet tombol → minuman jatuh → diambil → dibuka → diminum → lega */
     kaleng(s) {
-      pop("ガコン！", 50, 70); hadap(4);
-      nanti(1100, () => { hadap(0); tambah(i("ak-benda ak-teguk", 58, 68, s.m || "🥤")); pop("ゴクゴク", 66, 46); });
-      nanti(2600, () => pop("ぷはー！", 50, 34));
+      const warna = /🥛/.test(s.m || "") ? "#f4f4f4" : /☕/.test(s.m || "") ? "#7a4a2a" : "#1f9d63";
+      const kaleng = `<rect x="-3.6" y="-9" width="7.2" height="12" rx="1.6" fill="${warna}" stroke="#14321f" stroke-width=".6"/><rect x="-3.6" y="-5.5" width="7.2" height="4.4" fill="#fff" opacity=".85"/><rect x="-2.8" y="-10" width="5.6" height="1.4" rx=".6" fill="#cfd6dd"/>`;
+      const genggam = `<circle cy="1" r="4.2" fill="${kulit()}" stroke="#7a4a30" stroke-width=".6"/>`;
+      const langkah = (teks) => status(teks);
+      hadap(4);
+      for (const [t, koin] of [[150, "100"], [950, "50"]]) nanti(t, () => {
+        tangan(`${lengan([61, 70], [["65 88", "72 66", "72 66"]], .75, "0;.6;1")}<g transform="translate(65 88)"><animateTransform attributeName="transform" type="translate" values="65 88;72 66;72 66" keyTimes="0;.6;1" dur=".75s" fill="freeze" begin="indefinite"/>${genggam}
+          <g><circle cy="-4" r="3.6" fill="#e7c34a" stroke="#8a6a12" stroke-width=".7"/><text y="-2.8" font-size="3.2" text-anchor="middle" fill="#6b5010" font-weight="700">${koin}</text><animate attributeName="opacity" values="1;1;0" keyTimes="0;.75;1" dur=".75s" fill="freeze" begin="indefinite"/></g></g>`);
+        nanti(t + 480, () => { sfx("koin"); pop("チャリン", 80, 44); });
+        langkah(`🪙 お金[かね]を入[い]れる — memasukkan koin ${koin} yen.`.replace(/\[[^\]]*\]/g, ""));
+      });
+      nanti(1900, () => { tangan(`${lengan([61, 70], [["72 66", "72 74"]], .25, "0;1")}<g transform="translate(72 74)">${genggam}</g>`); sfx("pilih"); pop("ピッ", 80, 52); langkah("👉 ボタンを押す — memencet tombol."); });
+      nanti(2500, () => { tangan(""); sfx("kaleng"); pop("ガコン！", 50, 80); langkah("🥤 Minumannya jatuh."); });
+      nanti(3200, () => { aktif.me.classList.add("ak-jongkok"); langkah("✋ 取る — mengambil minuman."); });
+      nanti(3900, () => { aktif.me.classList.remove("ak-jongkok"); hadap(0); tangan(`${lengan([61, 70], [["60 78", "60 78"]], 1, "0;1")}<g transform="translate(60 78)">${kaleng}${genggam}</g>`); });
+      nanti(4600, () => { sfx("buka-kaleng"); pop("プシュッ", 70, 56); langkah("🔓 開ける — membuka kaleng."); });
+      nanti(5500, () => {
+        aktif.me.classList.add("ak-teguk-kepala");
+        tangan(`${lengan([61, 70], [["60 78", "55 66", "55 66"]], .5, "0;.8;1")}<g transform="translate(55 66)"><animateTransform attributeName="transform" type="translate" values="60 78;55 66" dur=".4s" fill="freeze" begin="indefinite"/>
+          <g transform="rotate(-62)">${kaleng}<animateTransform attributeName="transform" type="rotate" values="-50;-78;-50" dur=".66s" repeatCount="indefinite" begin="indefinite"/></g>${genggam}</g>`);
+        sfx("teguk"); pop("ゴクゴク", 72, 46); langkah("😋 飲む — minum.");
+      });
+      nanti(6900, () => { sfx("teguk"); pop("ゴクゴク", 30, 44); });
+      nanti(8300, () => { aktif.me.classList.remove("ak-teguk-kepala"); tangan(`${lengan([61, 70], [["62 84", "62 84"]], 1, "0;1")}<g transform="translate(62 84)">${kaleng}${genggam}</g>`); sfx("hembus"); pop("ぷはー！", 50, 30); langkah("✨ ぷはー！ Segarnya."); });
     },
     ikan(s) {
       const [x, y] = s.tj || [s.x, s.y - 6];
@@ -235,7 +287,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
   const selesai = () => {
     if (!aktif) return;
     const { me, jam, iv } = aktif; jam.forEach(clearTimeout); iv.forEach(clearInterval); aktif = null;
-    me.classList.remove("ak", "ak-tangan", ...POSE.map(p => "ak-" + p)); me.style.removeProperty("--ak-r"); me.querySelector(".ak-fx")?.remove();
+    me.classList.remove("ak", "ak-tangan", "ak-jongkok", "ak-teguk-kepala", ...POSE.map(p => "ak-" + p)); me.style.removeProperty("--ak-r"); me.querySelector(".ak-fx")?.remove();
     document.querySelectorAll(".ak-layar,.ak-teropong").forEach(e => e.remove());
     const w = W(); if (w && me.isConnected) { me.style.left = w.pos.x + "%"; me.style.top = w.pos.y + "%"; me._z = Math.round(w.pos.y * 10) + 1; me.style.zIndex = me._z; }
     if (w?.dialog === "aksi") w.dialog = null;

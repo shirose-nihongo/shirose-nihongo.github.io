@@ -1,8 +1,8 @@
 /* DUNIA — baru tiba di Jepang: kode QR → imigrasi → bagasi → bea cukai → dijemput lembaga pendukung (登録支援機関) → naik mobil ke kamar di Sendagi.
  * Tiap langkah = percakapan bersuara + satu permainan kecil. Kemajuan disimpan di perangkat; bisa diulang dari Kedatangan di Haneda. */
-import { SKRIP } from "./dunia-cakap.js?v=20261234a";
+import { SKRIP } from "./dunia-cakap.js?v=20261229aw2";
 import { furi } from "./dunia-label.js?v=20261229gb1";
-import { immerse } from "./dunia-hidup.js?v=20261229gb1";
+import { immerse } from "./dunia-hidup.js?v=20261229aw2";
 import { tempat } from "./dunia-kendaraan.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { bukaKomik } from "./dunia-komik.js?v=20261228km4";
@@ -140,6 +140,8 @@ const TUJUAN = {
     info: "Pelabuhan Shirose ada di selatan, bisa juga didatangi naik bus. Di dermaganya ada 20 kapal, satu untuk tiap bidang SSW: naiki kapal bidangmu. Di pulaunya, gedung tengah (受付) membuka materi SSW 1 (特定技能1号) per bab, pintu 試験センター berisi latihan ujian keterampilan (技能評価試験), dan pojok 職場の会話 berisi kaiwa di tempat kerja." },
   belajar: { ikon: "📚", nama: "Belajar bahasa dulu", jp: "まず、日本語を勉強したいです。", jawab: "いいですね。白山のシロセ学校で勉強できますよ。", ke: "sekolah", tombol: "🏫 Antar ke sekolah",
     info: "Sekolah Shirose ada di Hakusan, bisa juga didatangi naik bus. Di aulanya ada ruang Hiragana・Katakana, N5 sampai N1, JFT, Kaiwa, dan Mensetsu (latihan wawancara kerja)." },
+  jft: { ikon: "📘", nama: "Belajar JFT", jp: "JFTの勉強がしたいです。", jawab: "いいですね。白山のシロセ学校で勉強できますよ。", ke: "kelas-jft", tombol: "📘 Antar ke ruang JFT",
+    info: "Ruang JFT ada di aula Sekolah Shirose: menu belajar dan ujian JFT-Basic." },
   hidup: { ikon: "🏠", nama: "Hidup sehari-hari dulu", jp: "まず、日本の生活に慣れたいです。", jawab: "いいですね。まず、近くのお店と病院を覚えましょう。", ke: "", tombol: "Mulai hidup di Jepang",
     info: "Kamu tetap di Sendagi. Yang perlu diingat:",
     tips: ["🏪 Shirose Mart (コンビニ) di kiri bawah Sendagi: makanan, minuman, bayar tagihan. Cek label 豚肉 (babi) dan アルコール.", "🏥 Klinik (診療所) di sebelah konbini. Bawa 在留カード dan kartu My Number (マイナ保険証) atau 資格確認書.", "🗑️ Buang sampah pagi hari di ゴミ置き場, sesuai jadwal 燃えるゴミ・燃えないゴミ・資源ゴミ.", "🚌 Halte bus di kiri Sendagi: ke sekolah, Ueno, Haneda, dan pelabuhan SSW.", "🙋 Ada masalah? Temui Kak Nisa di halaman Shirose House."] },
