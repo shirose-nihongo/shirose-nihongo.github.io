@@ -1,6 +1,6 @@
 /* DUNIA — mobil & bus yang melaju di jalan dan pesawat di landasan Haneda. Gambarnya dari model Blender yang sama dengan peta (tools/dunia-kyoto/kendaraan.py).
  * Lalu lintas Jepang: lajur kiri, jadi yang ke timur di lajur atas, yang ke barat di lajur bawah. Kendaraan berhenti bila ada orang di depannya. */
-import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261229aw4";
+import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261229aw5";
 
 const WARNA = ["tomat", "biru", "nasi", "kuningcat"], acak = (a) => a[Math.floor(Math.random() * a.length)];
 /* jalur: ke = 1 timur / -1 barat · y = tinggi roda depan, angka atau titik [x, y] · s = ukuran mobil, b = ukuran bus (0 = tanpa bus) · n = jumlah · potong = bangunan yang menutupi jalan (poligon persen) */
@@ -22,11 +22,11 @@ const tinggiDi = (j, x) => { if (!Array.isArray(j.y)) return j.y; const i = Math
 const lubang = (p) => `polygon(evenodd,-20% -20%,120% -20%,120% 120%,-20% 120%,-20% -20%${p.map(a => "," + [...a, a[0]].map(([x, y]) => `${x}% ${y}%`).join(",") + ",-20% -20%").join("")})`;
 
 /** pasang di panggung peta; mengembalikan fungsi per frame (dt detik, orang = [{x, y}], pemain ikut di dalamnya) */
-const SIAP = [];   // map yang jalannya sudah dirender tanpa kendaraan parkir
+const SIAP = ["shibuya", "shinjuku", "haneda", "tokyotower", "asakusa", "akihabara"];   // map yang jalannya sudah dirender tanpa kendaraan parkir (kerajaan belum: gambar petanya lebih lama daripada model, perlu render ulang)
 export function pasangKendaraan(st, id, malam, hemat, bunyi) {
   if (!SIAP.includes(id)) return null;
   if (matchMedia("(prefers-reduced-motion:reduce)").matches || (!JALUR[id] && id !== "haneda")) return null;
-  const W = () => st.offsetWidth, H = () => st.offsetHeight, src = (n) => `./assets/dunia/kendaraan/${n}-${malam ? "malam" : "siang"}.webp?v=20261233a`;
+  const W = () => st.offsetWidth, H = () => st.offsetHeight, src = (n) => `./assets/dunia/kendaraan/${n}-${malam ? "malam" : "siang"}.webp?v=20270101a`;
   let lebar = 0, tinggi = 0, ukur = 0;
   const buat = (induk) => { const e = document.createElement("img"); e.className = "dn-knd"; e.alt = ""; e.draggable = false; e.setAttribute("aria-hidden", "true"); induk.append(e); return e; };
   const gambar = (k, x, y, miring = 0) => {
@@ -44,7 +44,7 @@ export function pasangKendaraan(st, id, malam, hemat, bunyi) {
   return (dt, orang) => {
     if ((ukur -= dt) <= 0) { ukur = .5; lebar = W(); tinggi = H(); }
     for (const { j, isi, muncul } of jalur) for (const k of isi) {
-      if (k.tunda > 0) { if ((k.tunda -= dt) <= 0) { muncul(k, j.ke > 0 ? -16 : 116); k.e.hidden = false; } continue; }
+      if (k.tunda > 0) { if ((k.tunda -= dt) > 0) continue; muncul(k, j.ke > 0 ? -16 : 116); k.e.hidden = false; }   // digambar di frame yang sama, supaya tidak sekejap tampak di posisi lama
       const y = tinggiDi(j, k.x), depan = (x) => (x - k.x) * j.ke - k.p;   // jarak dari moncong
       let sisa = 99, siapa = null;
       for (const o of orang) if (o.y > y - 4.2 * k.s && o.y < y + 1.2) { const d = depan(o.x); if (d > -k.p && d < sisa) { sisa = d; siapa = o; } }

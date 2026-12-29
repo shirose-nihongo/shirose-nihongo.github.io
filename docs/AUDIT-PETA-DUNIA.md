@@ -5,6 +5,9 @@
 | Shiro Land 1–4 (taman1–4) | Rumput dan paving luas kosong, tidak ada suasana musim | Musim dingin + Natal: pohon Natal, manusia salju, kado, lampu untai, lapak tambahan |
 | Harajuku | Lahan beton kosong di utara dan di samping stasiun | Deret toko belakang, plaza Natal, musim dingin |
 
+## Kendaraan bergerak
+Aktif di Shibuya, Shinjuku, Haneda, Tokyo Tower, Asakusa, Akihabara. Kerajaan (Sendagi) belum: gambar petanya lebih lama daripada model, potongan jalan kosong tidak cocok; perlu render ulang penuh dulu.
+
 ## Belum dikerjakan
 - Harajuku: Takeshita-dori masih berupa blok gedung, belum terasa lorong sempit. Perlu tata ulang (titik interaksi ikut berubah).
 - Shiro Land: belum ada pengunjung di gambar peta.
