@@ -4,11 +4,11 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { labelId, papanNama, furi } from "./dunia-label.js?v=20261241a";
+import { labelId, papanNama, furi } from "./dunia-label.js?v=20261229gb1";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20261235c";   // benda yang bisa diketuk
-import { lengkapi } from "./dunia-kosakata.js?v=20261241a";   // kartu untuk semua papan nama
+import { lengkapi } from "./dunia-kosakata.js?v=20261229gb1";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261238a";
+import { Musik } from "./musik.js?v=20261229gb1";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, GRID } from "./dunia-rintangan.js?v=20261230f";
 import { DEPAN, KISI_KYOTO } from "./dunia-kyoto.js?v=20261241a";   // peta 3D Kyoto: kisi tabrakan + benda depan dari model Blender
@@ -40,26 +40,26 @@ function daftarWarga(id, sc) {
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20261228cam1";
-import { pasangRumah } from "./dunia-rumah.js?v=20261228rt1";   // tidur, masak, kartu profil
-import { pasangSelfie } from "./dunia-selfie.js?v=20261240a";   // selfie di tempat terkenal
+import { pasangRumah } from "./dunia-rumah.js?v=20261229gb1";   // tidur, masak, kartu profil
+import { pasangSelfie } from "./dunia-selfie.js?v=20261229gb1";   // selfie di tempat terkenal
 import { NPC, WARGA, svgNpc, lawanNpc, karBusana, busanaAda, CEWEK_LAIN } from "./dunia-npc.js?v=20261240a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
 import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20261228rt1";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { pasangBelanja } from "./dunia-belanja.js?v=20261228rt1";   // rak, kasir, uang yen
-import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261241a";   // bagian dalam gedung kota
+import { pasangBelanja } from "./dunia-belanja.js?v=20261229gb1";   // rak, kasir, uang yen
+import { GEDUNG, BUKA } from "./dunia-gedung.js?v=20261229gb1";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261233d";   // mobil, bus, pesawat yang bergerak
-import { pasangHati } from "./dunia-hati.js?v=20261229hp1";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=20261228jp5";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangHati } from "./dunia-hati.js?v=20261229gb1";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
+import { pasangBandara } from "./dunia-bandara.js?v=20261229gb1";   // baru tiba: imigrasi sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261228km4";
-import { pasangKota } from "./dunia-kota.js?v=20261228rt1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
-import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261228quiet1";   // mode Immerse + obrolan tiap NPC
-import { pasangAtas } from "./dunia-atas.js?v=20261241a";   // terbang di atas Shirose Tokyo (DN.terbang)
-import { pasangPemandangan } from "./dunia-pemandangan.js?v=20261242a";   // panorama kota dari dek Tokyo Tower (DN.pemandangan)
+import { pasangKota } from "./dunia-kota.js?v=20261229gb1";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
+import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261229gb1";   // mode Immerse + obrolan tiap NPC
+import { pasangAtas } from "./dunia-atas.js?v=20261229gb1";   // terbang di atas Shirose Tokyo (DN.terbang)
+import { pasangPemandangan } from "./dunia-pemandangan.js?v=20261229gb1";   // panorama kota dari dek Tokyo Tower (DN.pemandangan)
 import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228sn2";   // peta rute kereta & bus: ketuk tujuan
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi } from "./dunia-aksi.js?v=20261242a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi } from "./dunia-aksi.js?v=20261229gb1";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`

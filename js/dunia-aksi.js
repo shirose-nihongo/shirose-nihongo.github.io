@@ -2,11 +2,11 @@
  * Pemain mendekati bendanya → tombol aksi muncul di bawah → karakter (#dn-me) beranimasi di tempat itu (kelas .ak-* di dunia.css) + satu kalimat Jepang.
  * SCENES tidak ditambah titik: tempat aksi milik modul ini (TEMPAT + benda di KATA), penanda kecilnya ditaruh sendiri di #dn-stage.
  * Daftar lengkap aksi untuk komik: docs/dunia-aksi.md. */
-import { furi } from "./dunia-label.js?v=20261241a";
+import { furi } from "./dunia-label.js?v=20261229gb1";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { indeksArah } from "./arah.js?v=20261225b";
 
-import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229cs1";
+import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229gb1";
 const K = (jp, r, a) => [jp, r, a];
 /* jenis aksi: ikon, tombol, judul (kata kerja Jepang), pose karakter, efek, kalimat, catatan, bunyi (sfx musik.js) */
 export const JENIS = {

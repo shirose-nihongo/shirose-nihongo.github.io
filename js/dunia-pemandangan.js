@@ -1,7 +1,7 @@
 /* DUNIA — pemandangan dari dek Tokyo Tower: panorama 360° Shirose Tokyo (gambar: tools/dunia-kyoto/pemandangan.py) berisi semua tempat Tokyo,
  * dijejer menurut arah sebenarnya dari menara. Seret kiri-kanan (berputar terus), cubit / roda / tombol untuk zoom kecil.
  * Ketuk satu tempat = nama tempat + あそこに◯◯が見えます。 Dibuka dengan DN.pemandangan() dari jendela dek. */
-import { furi } from "./dunia-label.js?v=20261241a";
+import { furi } from "./dunia-label.js?v=20261229gb1";
 
 const ASET = "./assets/dunia/pemandangan/kota-";
 const RASIO = 7168 / 1152;   // lebar / tinggi gambar panorama

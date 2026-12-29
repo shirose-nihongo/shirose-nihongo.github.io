@@ -1,8 +1,8 @@
 /* DUNIA — baru tiba di Jepang: kode QR → imigrasi → bagasi → bea cukai → dijemput lembaga pendukung (登録支援機関) → naik mobil ke kamar di Sendagi.
  * Tiap langkah = percakapan bersuara + satu permainan kecil. Kemajuan disimpan di perangkat; bisa diulang dari Kedatangan di Haneda. */
 import { SKRIP } from "./dunia-cakap.js?v=20261234a";
-import { furi } from "./dunia-label.js?v=20261241a";
-import { immerse } from "./dunia-hidup.js?v=20261228rt1";
+import { furi } from "./dunia-label.js?v=20261229gb1";
+import { immerse } from "./dunia-hidup.js?v=20261229gb1";
 import { tempat } from "./dunia-kendaraan.js?v=20261233d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { bukaKomik } from "./dunia-komik.js?v=20261228km4";
