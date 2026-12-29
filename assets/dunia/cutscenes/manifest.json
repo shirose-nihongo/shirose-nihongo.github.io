@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "action_id": "nezu-doa",
+    "tempat": "Nezu",
+    "judul": "Berdoa di kuil",
+    "panel": [
+      "01.webp",
+      "02.webp",
+      "03.webp"
+    ],
+    "teks": [
+      "Gerbang torii Nezu adem banget di musim dingin... 鳥居を通ろう。",
+      "Lempar koin dulu ke kotak persembahan. お願いします！",
+      "Semoga bahasa Jepangku makin lancar! 日本語が上手になりますように。"
+    ]
+  },
+  {
+    "action_id": "halaman-rokok",
+    "tempat": "Halaman Shirose House",
+    "judul": "Istirahat di area merokok",
+    "panel": [
+      "01.webp",
+      "02.webp",
+      "03.webp"
+    ],
+    "teks": [
+      "Untung ada pojok khusus merokok di halaman. ここでタバコを吸ってもいいですか。",
+      "Rehat sebentar sambil nikmatin udara dingin Tokyo.",
+      "Jangan lupa matiin di asbak sampai bersih. マナーを守ろう。"
+    ]
+  },
+  {
+    "action_id": "ramen-makan",
+    "tempat": "Kedai Ramen",
+    "judul": "Makan ramen hangat",
+    "panel": [
+      "01.webp",
+      "02.webp",
+      "03.webp"
+    ],
+    "teks": [
+      "Anginnya dingin banget, mampir ke kedai ramen dulu ah. あったかい！",
+      "Akhirnya dateng juga... aromanya mantap! いただきます！",
+      "Kuahnya gurih, mienya pas banget. おいしい！"
+    ]
+  }
+]
