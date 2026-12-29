@@ -6,7 +6,7 @@ const css = [...fs.readFileSync(new URL("../index.html", import.meta.url), "utf8
 const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 1000, height: 700 } });
 pg.on("pageerror", e => ok(false, e.message)); await pg.goto(B + "bio.html");
 await pg.evaluate(async ([B, css]) => {
-  localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};
+  localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};
   const D = await import(B + "js/duel.js"), N = await import(B + "js/dunia-npc.js");
   window.__duelNpc = { ...N.lawanNpc("kaito"), id: "__npc" }; document.body.innerHTML = await D.renderDuel(); await DU.mulai("__npc");
 }, [B, css]);

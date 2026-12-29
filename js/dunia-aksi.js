@@ -163,8 +163,8 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
   const status = (h) => { const p = document.getElementById("ak-st"); if (p) p.innerHTML = h; };
 
   /* lengan & tangan digambar di atas sprite: viewBox 100×125 (kotak sprite; mulut ±50,59 · bahu ±61,70 · tangan turun ±65,90) */
-  const kulit = () => aktif?.me.querySelector('[data-slot="kepala"] [fill^="#"]')?.getAttribute("fill") || "#f2c29b";
-  const baju = () => aktif?.me.querySelector('[data-slot="pakaian-overlay"] [fill^="#"], [data-slot="pakaian"] [fill^="#"]')?.getAttribute("fill") || "#eef0f4";
+  const kulit = () => aktif?.me.querySelector('[data-slot="kepala"] [fill^="#"]')?.getAttribute?.("fill") || "#f2c29b";
+  const baju = () => aktif?.me.querySelector('[data-slot="pakaian-overlay"] [fill^="#"], [data-slot="pakaian"] [fill^="#"]')?.getAttribute?.("fill") || "#eef0f4";
   const lengan = ([sx, sy], [ujung], dur, kunci, mulai) => {
     const d = ujung.map(p => { const [x, y] = p.split(" ").map(Number); return `M${sx} ${sy}Q${(sx + x) / 2 + 9} ${(sy + y) / 2 + 6} ${x} ${y}`; });
     const gerak = d.some(v => v !== d[0]) ? `<animate attributeName="d" values="${d.join(";")}" keyTimes="${kunci}" dur="${dur}s" ${mulai ? `begin="${mulai}" repeatCount="indefinite"` : `begin="indefinite" fill="freeze"`}/>` : "";

@@ -15,7 +15,7 @@ const br = await chromium.launch();
 for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", { width: 1280, height: 720 }]]) {
   const pg = await br.newPage({ viewport }); pg.on("pageerror", e => ok(false, nama + " " + e.message)); await pg.goto(B + "bio.html");
   await pg.evaluate(async ([B, css]) => {
-    localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.klip = []; window.dibaca = []; window.speakJP = (t) => dibaca.push(t);
+    localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.klip = []; window.dibaca = []; window.speakJP = (t) => dibaca.push(t);
     HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(/\.mp3.*/, "")); setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
     const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
     window.m = await import(B + "js/dunia.js"); window.bl = await import(v("dunia-belanja")); window.hd = await import(v("dunia-hidup")); window.np = await import(v("dunia-npc")); window.su = await import(v("dunia-suara"));

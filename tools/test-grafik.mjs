@@ -8,9 +8,9 @@ await pg.goto(B + "bio.html");
 const t = await pg.evaluate(async B => {
   const g = await import(B + "js/dunia-grafik.js"), h = { tebak: [g.tebak(4, true), g.tebak(8, true), g.tebak(undefined, true), g.tebak(4, false), g.tebak(8, false)] };
   const jalan = (jeda) => { g.ulangPantau(); let turun = false; for (let k = 1e4; k < 14500; k += jeda) turun = g.pantau(k) || turun; return turun; };
-  localStorage.clear(); g.pilih("tinggi"); h.tetap = [jalan(100), g.tingkat()];
+  localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); g.pilih("tinggi"); h.tetap = [jalan(100), g.tingkat()];
   g.pilih("oto"); const awal = g.tingkat(); h.lancar = [jalan(16), g.tingkat() === awal]; localStorage.setItem("shirose-dunia-grafik-oto", "tinggi");
-  h.turun = [jalan(100), g.tingkat(), jalan(100), g.tingkat(), jalan(100), g.tingkat()]; localStorage.clear(); return h;
+  h.turun = [jalan(100), g.tingkat(), jalan(100), g.tingkat(), jalan(100), g.tingkat()]; localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); return h;
 }, B);
 ok(t.tebak.join() === "hemat,sedang,sedang,sedang,tinggi", "tebakan awal menurut RAM & ukuran layar");
 ok(t.tetap.join() === "false,tinggi", "pilihan pemain tidak diubah walau fps rendah");

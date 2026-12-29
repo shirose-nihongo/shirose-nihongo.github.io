@@ -15,6 +15,7 @@ import sendagi as kota
 from rakit import G, Tanah, bahan, dunia, kain, rng
 from sendagi import cakram, pohon_musim
 from shibuya import HANGAT, PINK, bahan_neon, gapura, gedung_kota, neon, papan, rel_layang
+import taman
 
 
 def torii_kayu(x, y, s=1.0):
@@ -136,7 +137,7 @@ TOKO = (  # (warna dinding, gaya, (nama, latar, huruf), papan tegak, papan atap)
 
 
 def harajuku():
-    bahan_neon()
+    taman.bahan_taman()
     bahan("hinoki", "#a88462", .85, .22, .9), bahan("hijaulumut", "#5e9a85", .6, .14, .5), bahan("atapdo", "#5e9a85", .6, .14, .5)
     t = Tanah("rumput")
     t.poli("rumput", [(-5, -5), (40, -5), (40, 86), (-5, 86)])   # lantai hutan
@@ -198,3 +199,15 @@ def harajuku():
     for x, y in ((20, 79), (20, 46), (31.4, 58), (8.6, 58)):
         X, Y = dunia(x, y)
         rakit.LAMPU.append((X, Y - 4, 6, 700, HANGAT))
+
+    # hiasan Natal: peta ini hanya punya versi musim dingin, jadi ikut di semua render
+    taman.natal(pohon=((9, 17, .75), (32, 17, .75), (57, 95, .55)), salju=((9.5, 72, .8), (31, 74, .8), (10, 28, .7)), hadiah=((12, 19), (29, 19), (61, 95)),
+                untai=([(12, 34), (20, 37), (28, 34)], [(64, 74), (73, 73), (82, 74), (91, 73), (101, 74)], [(8, 87), (20, 87), (32, 87)], [(66, 87), (78, 87), (90, 87), (102, 87)]))
+
+    # isi lahan kosong: deret toko paling belakang dan plaza Natal di antara rel dan Takeshita-dori
+    for i, xc in enumerate((60, 73, 86, 99)):
+        dinding, gaya, nama, tg, atas = TOKO[(i * 3 + 1) % len(TOKO)]
+        w = 2 * abs(dunia(xc + 6, 22)[0] - dunia(xc, 22)[0]) - .2
+        gedung_kota(xc, 22, w, 10, 4 + (i % 2), dinding, gaya, nama, [(1 if i % 2 else -1, tg, nama[1], "nputih")], atas, rak=True)
+    taman.natal(pohon=((55, 58, 1.0), (63, 66, .55), (51, 30, .7)), salju=((51, 68, .9), (62, 46, .7)), hadiah=((58.5, 62), (52, 58)),
+                untai=([(50, 42), (56, 46), (62, 42)], [(50, 72), (56, 75), (64, 72)]), lapak=((52, 48, "クレープ", "#b4383a"),))

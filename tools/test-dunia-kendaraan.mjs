@@ -6,7 +6,7 @@ const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8"
 pg.on("pageerror", e => ok(false, e.message)); await pg.goto(B + "bio.html");
 // logika tanpa peta: dijalankan dengan waktu buatan supaya cepat dan pasti
 const h = await pg.evaluate(async ([B, css]) => {
-  localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};
+  localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};
   const kode = await (await fetch(B + "js/dunia.js")).text(), K = await import(B + "js/" + kode.match(/dunia-kendaraan\.js\?v=\w+/)[0]), o = {};
   const xy = (e) => { const m = new DOMMatrix(e.style.transform); return { x: m.e / 10 + parseFloat(e.style.width) / 2, y: m.f / 5.625, n: e.src.split("/").pop().split(".")[0], sembunyi: e.hidden }; };
   for (const id of ["kerajaan", "shibuya", "shinjuku", "haneda", "asakusa", "akihabara", "tokyotower", "sekolah"]) {

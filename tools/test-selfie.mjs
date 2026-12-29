@@ -8,7 +8,7 @@ pg.on("pageerror", e => galat.push(e.message));
 await pg.goto(B + "bio.html");
 const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8");
 const spot = await pg.evaluate(async ([B, css]) => {
-  localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.toast = () => {};
+  localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.toast = () => {};
   const kode = await (await fetch(B + "js/dunia.js")).text();
   const m = await import(B + "js/dunia.js"), F = await import(B + "js/" + kode.match(/dunia-selfie\.js\?v=\w+/)[0]);
   document.body.innerHTML = await m.renderDunia(); DN.mulai();
