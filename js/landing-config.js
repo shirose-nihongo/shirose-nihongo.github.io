@@ -19,6 +19,12 @@ window.LANDING_CONFIG = {
     { id: "tahun", label: "📆 Paket 1 Tahun", teks: "Halo admin Shirose Nihongo, saya mau membeli Paket 1 TAHUN. Mohon info harga dan cara pembayarannya." }
   ],
 
+  /* Bayar otomatis DOKU: alamat worker cloudflare/doku-worker.js, contoh "https://shirose-bayar.xxx.workers.dev".
+     Kosong = tombol harga tetap lewat WhatsApp admin. Setelah harga di bawah diubah, jalankan node tools/bayar-produk.mjs
+     lalu tempel ulang worker-nya, karena worker menagih harga dari daftarnya sendiri.
+     uji = alamat yang dipakai hanya di browser yang membuka situs dengan ?ujibayar=1 (matikan dengan ?ujibayar=0). */
+  bayar: { url: "", uji: "https://shirose-bayar.shirose-nihongo.workers.dev" },
+
   /* MEMBERSHIP / BERLANGGANAN (halaman daftar harga dari js/membership.js).
      Harga dalam angka rupiah tanpa titik. Hapus bulanan atau tahun (1 tahun) kalau paket
      itu tidak punya opsi tersebut. "grup" dipakai untuk judul bagian di daftar. */
