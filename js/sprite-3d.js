@@ -4,7 +4,7 @@
  * Gagal (tanpa WebGL, dll.) → karakter SVG biasa tetap tampil.
  * ===================================================================== */
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu, panggung, poseSelfie, putar } from "./karakter-3d.js?v=20261233d";
+import { karakter3D, mutu, panggung, poseSelfie, putar } from "./karakter-3d.js?v=20261230d";
 
 const LEBAR = 700, TINGGI = 660, KAKI = 60, ELEV = 24 * Math.PI / 180;   // bidang potret (satuan SVG); telapak kaki 60 di atas tepi bawah
 const LANGKAH = [0, 1, -1], URUT = [1, 0, 2, 0], TEMPO = 125;
@@ -85,7 +85,7 @@ async function potret(kar, px, satu, pose) {   // satu = hanya arah itu (foto se
 
 /* NPC wajahnya tetap: lembarnya sudah dipotret di tools/dunia-kyoto/lembar-npc.mjs, HP tinggal membuka gambarnya */
 async function buka(id, px) {
-  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px), r = await fetch(`./assets/dunia/npc-lembar/${id}.webp?v=20261239a`);
+  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px), r = await fetch(`./assets/dunia/npc-lembar/${id}.webp?v=20261230d`);
   if (!r.ok) throw new Error("lembar " + id + " " + r.status);
   return { k: await createImageBitmap(await r.blob(), { resizeWidth: w * 8, resizeHeight: h * LANGKAH.length, resizeQuality: "high" }), w, h };   // dibuka di luar thread utama: jalan tidak tersendat
 }

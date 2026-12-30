@@ -26,3 +26,23 @@ Sesudahnya: `python3 tools/peta-kartu.py`, lalu naikkan `?v=` gambar di `js/duni
 ## Layar pilih tujuan dan adegan perjalanan
 - Peta Tokyo nyambung: `tools/dunia-kyoto/tokyo_peta.py` (MUSIM=dingin MALAM=0 dan 1, lalu `tokyo_peta.py <folder> jadi`). Letak pin: `TITIK` di berkas itu dan `LEMBAR` di `js/dunia-awal.js`.
 - Adegan naik kereta / bus: `tools/dunia-kyoto/perjalanan.py` (48 bingkai per video, lalu mode `rangkai`). Diputar oleh `js/dunia-perjalanan.js`.
+- Penumpang di dalam video = NPC repo (`npc-duduk.mjs` memotret model karakter duduk/berdiri untuk Blender). Di atas videonya berdiri karakter siswa sendiri + dua siswa lain dari papan peringkat, tanpa nama.
+
+## Mini game aksi dan wahana
+Ketuk aksi di peta → kamera mendekat ke karakter → panggung 3D layar penuh → hasil bintang + kalimat Jepang.
+- `js/main-mesin.js`: mesin bersama (kamera, tombol, stik, asap, bunyi, hasil). `js/main-dekat.js`: aksi close-up. `js/main-wahana.js`: wahana dan kendaraan. Dimuat hanya saat aksi dibuka, dari `main3D` di `js/dunia-aksi.js`.
+- Peta 3D untuk wahana: `assets/dunia/3d/`, diekspor `tools/dunia-kyoto/ekspor3d.py` dari model Blender peta yang sama. Kendaraan darat memakai kisi tabrakan peta 2D.
+- Tanpa WebGL 2: aksi lama tetap jalan sebagai animasi di peta.
+- Tambah aksi: isi `JENIS` + `TEMPAT` di `js/dunia-aksi.js`, lalu fungsi bernama sama di `DEKAT` atau `WAHANA`.
+- Uji: `node tools/test-dunia-main.mjs 1/4 [folder gambar]` (sampai `4/4`), tiap permainan dimainkan sampai tamat.
+
+| Tempat | Wahana |
+|---|---|
+| Shiro Land 2 | Komidi putar, cangkir putar |
+| Shiro Land 3 | Roller coaster, perahu sungai, kapal teluk |
+| Shiro Land 4 | Coaster angkasa, roket |
+| Gunung Fuji | Perahu angsa |
+| Odaiba | Bianglala |
+| Shibuya | Mobil |
+| Kerajaan (Sendagi) | Sepeda |
+| Asakusa | Becak tarik |

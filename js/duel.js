@@ -106,7 +106,7 @@ const DU = window.DU = {
     <div class="du-card-q" id="du-q"></div>
     <div class="du-foot"><button class="btn" onclick="DU.menu()">Menyerah</button></div>`;
     // petarung 3D: keduanya serong ke kanan, CSS mencerminkan lawan; gambar 2D tampil sampai siap
-    import("./sprite-3d.js?v=20261240a").then(m => [["du-p", S().siswa?.karakter || {}], ["du-l", l.kar]].forEach(([w, k]) => k && m.petarung(k).then(c => document.querySelector(`#${w} .du-av`)?.replaceChildren(c)).catch(() => {}))).catch(() => {});
+    import("./sprite-3d.js?v=20261230d").then(m => [["du-p", S().siswa?.karakter || {}], ["du-l", l.kar]].forEach(([w, k]) => k && m.petarung(k).then(c => document.querySelector(`#${w} .du-av`)?.replaceChildren(c)).catch(() => {}))).catch(() => {});
     setTimeout(() => DU.kartu(), 700);
   },
   kartu() {

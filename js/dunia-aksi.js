@@ -54,6 +54,19 @@ export const JENIS = {
   ojigi: { ikon: "🙇", tombol: "Membungkuk", judul: "お辞儀[じぎ]する", efek: "ojigi", kal: K("お目[め]にかかれて光栄[こうえい]です。", "Ome ni kakarete kōei desu.", "Suatu kehormatan bisa bertemu Anda."), catatan: "Makin dalam membungkuk, makin hormat: 15° salam biasa, 30° sopan, 45° sangat hormat." },
   potong: { ikon: "✂️", tombol: "Duduk di kursi salon", judul: "髪[かみ]を切[き]る", pose: "duduk", efek: "gunting", kal: K("少[すこ]し短[みじか]くしてください。", "Sukoshi mijikaku shite kudasai.", "Tolong pendekkan sedikit."), bunyi: "potong" },
   gitar: { ikon: "🎸", tombol: "Main gitar", judul: "ギターを弾[ひ]く", efek: "gitar", kal: K("ギターを弾[ひ]くのが好[す]きです。", "Gitā o hiku no ga suki desu.", "Saya suka main gitar.") },
+  /* wahana & kendaraan yang dikemudikan sendiri (js/main-wahana.js) */
+  coaster: { wahana: 1, ikon: "🎢", tombol: "Naik roller coaster", judul: "コースターに乗[の]る", kal: K("ジェットコースターに乗[の]ります。", "Jetto kōsutā ni norimasu.", "Saya naik roller coaster."), catatan: "ジェットコースター (jetto kōsutā) = roller coaster. Turunan paling seru sambil angkat tangan: バンザイ！" },
+  angkasa: { wahana: 1, ikon: "🌌", tombol: "Naik coaster bintang", judul: "宇宙[うちゅう]コースター", kal: K("暗[くら]い宇宙[うちゅう]を走[はし]ります。", "Kurai uchū o hashirimasu.", "Melaju di angkasa yang gelap.") },
+  jungle: { wahana: 1, ikon: "🛶", tombol: "Kemudikan perahu", judul: "船[ふね]に乗[の]る", kal: K("船[ふね]で川[かわ]を下[くだ]ります。", "Fune de kawa o kudarimasu.", "Saya menyusuri sungai naik perahu.") },
+  kapal: { wahana: 1, ikon: "⛵", tombol: "Berlayar di teluk", judul: "海[うみ]に出[で]る", kal: K("海[うみ]に出[で]ましょう！", "Umi ni demashō!", "Ayo berlayar ke laut!") },
+  angsa: { wahana: 1, ikon: "🦢", tombol: "Kayuh perahu angsa", judul: "スワンボートをこぐ", kal: K("二人[ふたり]でスワンボートをこぎます。", "Futari de suwan bōto o kogimasu.", "Berdua mengayuh perahu angsa.") },
+  mobil: { wahana: 1, ikon: "🚗", tombol: "Nyetir mobil", judul: "車[くるま]を運転[うんてん]する", kal: K("安全[あんぜん]運転[うんてん]でお願[ねが]いします。", "Anzen unten de onegai shimasu.", "Tolong menyetir dengan aman."), catatan: "Di Jepang mobil berjalan di sebelah kiri (左側通行[ひだりがわつうこう]), setirnya di kanan, sama seperti Indonesia." },
+  sepeda: { wahana: 1, ikon: "🚲", tombol: "Naik sepeda", judul: "自転車[じてんしゃ]に乗[の]る", kal: K("自転車[じてんしゃ]で町[まち]を走[はし]ります。", "Jitensha de machi o hashirimasu.", "Saya keliling kota naik sepeda."), catatan: "Sepeda di Jepang wajib berlampu saat malam, dan dilarang sambil memegang HP." },
+  becak: { wahana: 1, ikon: "🛺", tombol: "Tarik becak", judul: "人力車[じんりきしゃ]を引[ひ]く", kal: K("人力車[じんりきしゃ]で浅草[あさくさ]を回[まわ]ります。", "Jinrikisha de Asakusa o mawarimasu.", "Keliling Asakusa naik becak tarik.") },
+  korsel: { wahana: 1, ikon: "🎠", tombol: "Naik komidi putar", judul: "メリーゴーランド", kal: K("白鳥[はくちょう]に乗[の]りたいです。", "Hakuchō ni noritai desu.", "Saya mau naik yang angsa.") },
+  cangkir: { wahana: 1, ikon: "🌷", tombol: "Naik cangkir putar", judul: "くるくる回[まわ]る", kal: K("目[め]が回[まわ]ります！", "Me ga mawarimasu!", "Kepala saya pusing (mata berputar)!") },
+  roket: { wahana: 1, ikon: "🚀", tombol: "Terbang naik roket", judul: "ロケットに乗[の]る", kal: K("もっと高[たか]く飛[と]びましょう！", "Motto takaku tobimashō!", "Ayo terbang lebih tinggi!") },
+  bianglala: { wahana: 1, ikon: "🎡", tombol: "Naik bianglala", judul: "観覧車[かんらんしゃ]に乗[の]る", kal: K("上[うえ]から町[まち]が見[み]えます。", "Ue kara machi ga miemasu.", "Dari atas kotanya kelihatan.") },
 };
 
 /* tempat aksi per peta: [jenis, x, y, opsi] dalam persen gambar; x, y = tempat karakter tampil (kaki / pinggul saat duduk).
@@ -101,8 +114,18 @@ export const TEMPAT = {
   miyajima: [["doa", 52, 54.5, { a: 4, b: [52, 54.5] }], ["sapa", 24, 61, { a: 2 }]],
   nara: [["rusa", 40, 87, { a: 0 }], ["doa", 50, 37, { a: 4, tera: 1, b: [50, 37] }]],
   tsukiji: [["doa", 20, 67, { a: 4, tera: 1 }]],
-  fuji: [["teropong", 30, 37, { a: 4, b: [30, 37], v: ["fuji", 70, 20] }]],
+  fuji: [["teropong", 30, 37, { a: 4, b: [30, 37], v: ["fuji", 70, 20] }], ["angsa", 54.5, 68, { a: 4 }]],
+  /* wahana & kendaraan: di titik loket / pangkalannya */
+  taman2: [["korsel", 20, 91, { a: 4 }], ["cangkir", 80, 91.5, { a: 4 }]],
+  taman3: [["coaster", 36, 48.5, { a: 4 }], ["jungle", 22, 67, { a: 0 }], ["kapal", 76, 66.5, { a: 0 }]],
+  taman4: [["angkasa", 78, 40, { a: 4 }], ["roket", 22, 42, { a: 4 }]],
+  odaiba: [["bianglala", 89, 47, { a: 4 }]],
+  shibuya: [["mobil", 33, 70, { a: 0 }]],
+  kerajaan: [["sepeda", 61, 57, { a: 0 }]],
+  asakusa: [["becak", 68, 92, { a: 0 }]],
 };
+/* peta model 3D yang dipakai kendaraan (kisi tabrakannya sama dengan saat berjalan kaki) */
+const PETA_WAHANA = { mobil: "shibuya", sepeda: "kerajaan", becak: "asakusa" };
 /* benda di KATA (kartu kosakata) yang otomatis bisa dipakai: kata Jepang → jenis aksi */
 const DARI_KATA = [[/^ベンチ/, "duduk"], [/^自動販売機/, "minum"], [/^賽銭箱/, "doa"], [/^鯉\[こい\]$/, "ikan"], [/^望遠鏡/, "teropong"], [/^ブランコ/, "ayun"]];
 const POSE = ["duduk", "tidur", "rendam", "joget", "ayun", "getar", "hentak", "gemetar", "masak", "bungkuk"];
@@ -135,7 +158,7 @@ export function daftarTempat(scene, KATA = {}, bebas = (s, x, y) => ({ x, y })) 
 }
 
 /** alat = { root, W(), SCENES, KATA, bebas, gambar(id) }: dipasang ke window.DN oleh dunia.js. Kembalian: { kunci(), tombol() } untuk baris tombol aksi */
-export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
+export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, teman, malam, terhalang }) {
   const sfx = (n) => window.Musik?.sfx(n);
   const hemat = () => root()?.dataset.grafik === "hemat" || matchMedia("(prefers-reduced-motion:reduce)").matches;
   const tempat = {}, mati = new Set();   // tempat aksi per peta (dihitung sekali), ruangan yang lampunya dimatikan
@@ -341,12 +364,34 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
       <p><small>消[け]す (kesu) = mematikan, つける (tsukeru) = menyalakan. Dipakai juga untuk TV dan AC.</small></p><button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
   };
 
+  /* ---------- mini game close-up & wahana (main-mesin.js): kamera mendekat ke karakter, lalu panggung 3D layar penuh ---------- */
+  const bisa3D = (() => { let y; return () => y ??= (() => { try { return typeof WebGL2RenderingContext !== "undefined" && typeof DecompressionStream !== "undefined" && !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } })(); })();
+  const zoom = (me) => {   // peta diperbesar ke arah karakter sambil modul dimuat
+    const v = document.getElementById("dn-view"), r = v?.getBoundingClientRect(), m = me?.getBoundingClientRect(); if (!r || !m || !v.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return () => {};
+    const o = `${m.left + m.width / 2 - r.left}px ${m.top + m.height * .45 - r.top}px`, a = v.animate([{ transform: "scale(1)", transformOrigin: o }, { transform: "scale(3.4)", transformOrigin: o }], { duration: 650, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }); return () => a.cancel();
+  };
+  let memuat3D = false;
+  /** buka permainan jenis j; pulang(selesai) dipanggil saat layarnya ditutup. Kembalian false = perangkat tidak bisa 3D */
+  const main3D = (s, me, pulang) => {
+    if (!bisa3D() || !kar) return false; if (memuat3D) return true; memuat3D = true;
+    const w = W(), J = JENIS[s.j], k = s.kal || J.kal, balik = zoom(me), id = w.scene, mulai = Date.now(), tj = s.tj || [s.x, s.y - 4], sudah = () => { memuat3D = false; balik(); };
+    Promise.all([import("./main-mesin.js?v=20261230d"), J.wahana ? import("./main-wahana.js?v=20261230d") : import("./main-dekat.js?v=20261230d")]).then(async ([M, G]) => {
+      await new Promise(ok => setTimeout(ok, Math.max(0, 600 - (Date.now() - mulai)))); if (W() !== w || w.scene !== id) return sudah();
+      const f = (G.WAHANA || G.DEKAT)[s.j], src = gambar(id), vt = s.v || [id, 50, 50], pt = PETA_WAHANA[s.j];
+      await M.buka3D({ ikon: J.ikon, judul: J.judul, nama: s.j === "lampu" ? "Lampu" : J.tombol, kal: s.j === "lampu" ? null : k, catatan: s.tera && J.tera ? J.tera : J.catatan, kar: kar(), teman: teman?.(id) || [], hemat: root()?.dataset.grafik === "hemat", malam: J.wahana && !!malam?.(), rasio: J.wahana ? 1.6 : 2,
+        latar: J.wahana ? null : { src, x: Math.max(0, Math.min(100, tj[0] * 1.3 - 15)), y: Math.max(0, Math.min(100, tj[1] * 1.3 - 15)), kota: s.j === "kaca" ? gambar("shibuya") : null }, boleh: pt ? (x, y) => !terhalang(pt, x, y) : null,
+        teropong: s.j === "teropong" ? { gambarBesar: gambar(vt[0]), benda: (KATA[vt[0]] || []).filter(b => b.k[0][2] * b.k[0][3] > 9 && b.k.length < 4) } : null }, (S) => f(S, { ...s, scene: id }), pulang);
+      sudah();
+    }).catch(e => { console.warn("mini game:", e.message); sudah(); pulang?.(); window.toast?.("Mini game gagal dimuat. Cek koneksi internetmu, ya."); });
+    return true;
+  };
+
   /* mulai aksi di tempat ke-n peta ini */
   DN.aksiKu = (n, sudahCs) => {
     const w = W(), s = w && daftar(w.scene)[n], me = document.getElementById("dn-me"); if (!s || !me) return;
     const cs = w.scene + "-" + s.j;   // cutscene komik POV (js/dunia-cutscene.js), kalau sudah dibuat untuk aksi ini
     if (!sudahCs && adaCutscene(cs)) { putarCutscene(cs).then(() => DN.aksiKu(n, true)); return; }
-    if (s.j === "lampu") { lampu(s); return; }
+    if (s.j === "lampu") { DN.tutupDlg(); if (bisa3D() && kar) w.dialog = "aksi"; if (!main3D({ ...s, padam: !mati.has(w.scene) }, me, () => { w.dialog = null; lampu(s); })) lampu(s); return; }
     const J = JENIS[s.j];
     selesai(); DN.tutupDlg();
     aktif = { s, J, me, px: w.pos.x, py: w.pos.y, scene: w.scene, jam: [], iv: [] };
@@ -355,9 +400,10 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
     if (s.r) me.style.setProperty("--ak-r", s.r + "deg");
     me.insertAdjacentHTML("beforeend", `<span class="ak-fx" aria-hidden="true"></span>`);
     letak(); hadap(s.a);
+    if (main3D(s, me, () => { if (aktif?.me === me) selesai(); })) return;
     const k = s.kal || J.kal, { html } = kalimat(k), catatan = s.tera && J.tera ? J.tera : J.catatan;
     root()?.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-atas" id="dn-dlg"><b>${J.ikon} <span lang="ja">${furi(J.judul)}</span></b> <small>${J.tombol}</small>${html}
-      ${catatan ? `<p><small>${furi(catatan)}</small></p>` : ""}<p id="ak-st" role="status"></p>
+      ${catatan ? `<p><small>${furi(catatan)}</small></p>` : ""}${J.wahana ? `<p><small>Wahana 3D ini butuh perangkat yang mendukung WebGL 2.</small></p>` : ""}<p id="ak-st" role="status"></p>
       ${/doa|ema|kaleng|ikan|ojigi|rusa/.test(J.efek || "") ? `<button class="btn" onclick="DN.aksiKu(${n})">🔁 Lagi</button> ` : ""}<button class="btn ghost" onclick="DN.tutupDlg()">${J.pose ? "Berdiri" : "Selesai"}</button></div>`);
     if (J.efek !== "doa") bicara(k, s.kal ? null : J.ucap);
     if (J.bunyi) sfx(J.bunyi);
@@ -374,7 +420,9 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
 
   /* dapur kamar: karakter berdiri di depan kompor dengan wajan bergoyang, asap, dan bunyi tumis selama langkah masak */
   const masakMulai = DN.masakMulai, masakJadi = DN.masakJadi;
-  if (masakMulai) DN.masakMulai = (n) => {
+  if (masakMulai) DN.masakMulai = (n, sudah3D) => {
+    const me0 = document.getElementById("dn-me"), w0 = W();
+    if (!sudah3D && w0?.scene === "kamar" && bisa3D() && kar) { masakMulai(n); if (document.querySelector("#dn-dlg .dn-kulkas")) return; DN.tutupDlg(); w0.dialog = "aksi"; main3D({ j: "masak", x: 72, y: 31.5, tj: [72, 23] }, me0, () => { w0.dialog = null; DN.masakMulai(n, true); }); return; }
     masakMulai(n);
     const w = W(), me = document.getElementById("dn-me"); if (!w || w.scene !== "kamar" || !me || !document.getElementById("dn-dlg")) return;
     selesai();
@@ -391,7 +439,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
     const baru = u.replace(/-(siang|malam)(?=[-.])/, "-" + j), g = new Image();
     g.onload = () => { st.style.setProperty("--peta", baru); v?.style.setProperty("--peta", baru); }; g.src = baru.replace(/^url\(['"]?|['"]?\)$/g, "");
   };
-  if (tidur) DN.tidur = () => { selesai(); tidur(); if (document.querySelector(".dn-gelap")) { waktu("malam"); mati.delete("kamar"); gelap("kamar"); } };
+  if (tidur) DN.tidur = (sudah3D) => { const w0 = W(), me0 = document.getElementById("dn-me"); if (sudah3D !== true && w0 && bisa3D() && kar) { DN.tutupDlg(); w0.dialog = "aksi"; main3D({ j: "tidur", x: w0.pos.x, y: w0.pos.y }, me0, () => { w0.dialog = null; DN.tidur(true); }); return; } selesai(); tidur(); if (document.querySelector(".dn-gelap")) { waktu("malam"); mati.delete("kamar"); gelap("kamar"); } };
   if (bangun) DN.bangun = () => { const tidurTadi = document.getElementById("dn-me")?.classList.contains("or-tidur"); bangun(); if (tidurTadi) waktu("siang"); };
 
   /* penanda kecil di lantai: diketuk = berjalan ke sana */
@@ -412,6 +460,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar }) {
     /** dipanggil tiap frame oleh loop dunia.js: penanda peta baru, aksi berhenti bila pemain berjalan, kunci tombol */
     kunci() {
       const w = W(), st = document.getElementById("dn-stage"); if (!w || !st || !SCENES[w.scene]) return "";
+      if (document.getElementById("dn-main")) return aktif ? "ak!" : "";
       if (st !== stLama) { stLama = st; tanda(w.scene, st); }
       if (aktif) {
         if (!aktif.me.isConnected || aktif.scene !== w.scene) selesai();

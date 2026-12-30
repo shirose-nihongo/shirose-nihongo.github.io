@@ -31,6 +31,7 @@ function jenisDari(e) {
     if (e.getAttribute("ry") === "11") return "telinga";
   }
   const b = e.getBBox();
+  if (e.getAttribute("opacity") === ".5" && b.y > 130 && b.y < 160 && b.width < 30) return null;   // bayangan rahang 2D: di model 3D bayangannya asli
   if (b.y < 120 && b.height > 90 && b.width > 70) return "kepala";   // kepala cewek: bentuknya sudah diubah menjadi path
   if (e.tagName === "rect" && b.y > 160 && b.y < 180) return "leher";
   if (b.y > 325 && b.height > 14) return b.width > 60 ? "badan" : "kaki";   // rok & kaki lepas (badan cewek)
@@ -82,15 +83,35 @@ async function kanvas(svg, e, bagian) {
   return [k, x];
 }
 
-/* jarak ke tepi bentuk (chamfer 2 lintasan), satuan SVG */
-function jarak(m) {
+/* medan kepekatan halus (0..1) di kisi: letak garis tepi yang sebenarnya di antara titik-titik kisi */
+const TEPI = .43;
+function medan(px, w, h, m, mb = m) {
+  let f = new Float32Array(NX * NY); const o = S * L / 4, A = (x, y) => px[(Math.min(h - 1, Math.max(0, y | 0)) * w + Math.min(w - 1, Math.max(0, x | 0))) * 4 + 3];
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const i = y * NX + x, u = x * S * L, v = y * S * L;
+    f[i] = mb[i] && !m[i] ? 1 : m[i] && !mb[i] ? 0 : (A(u - o, v - o) + A(u + o, v - o) + A(u - o, v + o) + A(u + o, v + o)) / 1020;
+  }
+  for (let k = 0; k < 3; k++) for (const n of [1, NX]) { const a = f; f = a.slice(); for (let i = NX; i < f.length - NX; i++) f[i] = (a[i - n] + 2 * a[i] + a[i + n]) / 4; }
+  return f;
+}
+/* geseran (dalam sel kisi) dari titik i ke garis tepi, searah kemiringan medan; lebih = keluar sekian sel (lapisan atas menutupi lapisan di bawahnya) */
+function keTepi(f, i, lebih = 0) {
+  const gx = (f[i + 1] - f[i - 1]) / 2 || 0, gy = (f[i + NX] - f[i - NX]) / 2 || 0, n = gx * gx + gy * gy; if (n < 1e-4) return [0, 0];
+  const l = Math.sqrt(n), t = Math.max(-1.3, Math.min(1.3, (TEPI - f[i]) / l - lebih)) / l;
+  return [gx * t, gy * t];
+}
+
+/* jarak ke tepi bentuk (chamfer 2 lintasan), satuan SVG; f = medan(): jarak dihitung dari garis tepi halus, bukan dari anak tangga kisi */
+function jarak(m, f) {
   const d = new Float32Array(NX * NY), a = S, b = S * Math.SQRT2;
-  for (let i = 0; i < d.length; i++) d[i] = m[i] ? 1e6 : 0;
+  for (let i = 0; i < d.length; i++) d[i] = m[i] ? 1e6 : f ? 1e7 : 0;
+  if (f) for (let i = NX + 1; i < d.length - NX - 1; i++) if (m[i] && !(m[i - 1] && m[i + 1] && m[i - NX] && m[i + NX])) d[i] = Math.max(.1, Math.hypot(...keTepi(f, i))) * S;
   for (let y = 1; y < NY; y++) for (let x = 1; x < NX - 1; x++) { const i = y * NX + x; if (d[i]) d[i] = Math.min(d[i], d[i - 1] + a, d[i - NX] + a, d[i - NX - 1] + b, d[i - NX + 1] + b); }
   for (let y = NY - 2; y >= 0; y--) for (let x = NX - 2; x > 0; x--) { const i = y * NX + x; if (d[i]) d[i] = Math.min(d[i], d[i + 1] + a, d[i + NX] + a, d[i + NX + 1] + b, d[i + NX - 1] + b); }
+  if (f) for (let i = 0; i < d.length; i++) if (!m[i]) d[i] = 0;
   for (let k = 0; k < (S > 2 ? 4 : 14); k++) {   // haluskan: tanpa ini punggungan jarak terlihat sebagai garis-garis
     const a0 = d.slice();
-    for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) { const i = y * NX + x; if (m[i]) d[i] = (a0[i] * 2 + a0[i - 1] + a0[i + 1] + a0[i - NX] + a0[i + NX]) / 6; }
+    for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) { const i = y * NX + x; if (m[i] && (!f || (m[i - 1] && m[i + 1] && m[i - NX] && m[i + NX]))) d[i] = (a0[i] * 2 + a0[i - 1] + a0[i + 1] + a0[i - NX] + a0[i + NX]) / 6; }
   }
   return d;
 }
@@ -143,7 +164,7 @@ export function proporsi(jenis, x, y, z, bentuk = {}) {
 function lembar(z, m, sisi, kan, opsi) {
   const peta = new Int32Array(NX * NY).fill(-1), pos = [], uv = [], idx = [];
   const titik = (i) => {
-    if (peta[i] < 0) { const x = i % NX, y = i / NX | 0; const [gx, gy] = opsi.d ? masuk(opsi.d, i) : [0, 0]; peta[i] = pos.length / 3; pos.push(...proporsi(opsi.jenis, X0 + x * S - 200, 470 - (Y0 + y * S), z[i], opsi.bentuk)); uv.push((x * S + gx) / W, 1 - (y * S + gy) / H); }
+    if (peta[i] < 0) { const x = i % NX, y = i / NX | 0; const [gx, gy] = opsi.d ? masuk(opsi.d, i) : [0, 0], [tx, ty] = opsi.f && !m[i] ? keTepi(opsi.f, i, opsi.lebih?.call ? opsi.lebih(i) : opsi.lebih) : [0, 0]; peta[i] = pos.length / 3; pos.push(...proporsi(opsi.jenis, X0 + (x + tx) * S - 200, 470 - (Y0 + (y + ty) * S), z[i], opsi.bentuk)); uv.push(((x + tx) * S + gx) / W, 1 - ((y + ty) * S + gy) / H); }
     return peta[i];
   };
   for (let y = 0; y < NY - 1; y++) for (let x = 0; x < NX - 1; x++) {
@@ -156,7 +177,7 @@ function lembar(z, m, sisi, kan, opsi) {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
   const t = new THREE.CanvasTexture(kan); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  const mat = opsi.bening ? new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: t, roughness: .8, alphaTest: .45, ...(opsi.halus ? { transparent: true, alphaTest: .03, depthWrite: false } : {}) });
+  const mat = opsi.bening ? new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: t, roughness: .8, alphaTest: .45, side: opsi.jenis === "rambut" ? THREE.DoubleSide : THREE.FrontSide, ...(opsi.halus ? { transparent: true, alphaTest: .03, depthWrite: false } : {}) });
   const r = new THREE.Mesh(g, mat);
   r.castShadow = !opsi.bening && !opsi.halus; r.receiveShadow = !opsi.bening;
   return r;
@@ -184,7 +205,8 @@ export async function buat3D(svgTeks, nAura = 0, bentuk = {}, pisah = false) {  
       let ada = 0;
       for (let y = 0; y < NY; y++) for (let i = 0; i < NX; i++) { const p = (Math.min(k.height - 1, y * S * L) * k.width + Math.min(k.width - 1, i * S * L)) * 4 + 3; if (px[p] > ambang) { m[y * NX + i] = 1; ada++; } }
       if (!ada) return;
-      const d = jarak(m), z = new Float32Array(NX * NY), zb = new Float32Array(NX * NY), warna = jenis === "aura" ? k : tebalkan(k);
+      const f = jenis === "wajah" || jenis === "coret" || jenis === "aura" ? null : medan(px, k.width, k.height, m), d = jarak(m, f), z = new Float32Array(NX * NY), zb = new Float32Array(NX * NY), warna = f ? tebalkan(k) : k, lebih = J.kap || jenis === "topi" ? 1 : Math.min(.8, u * .07);
+      const lem = f ? m : m.map((v, i) => v || m[i - 1] || m[i + 1] || m[i - NX] || m[i + NX] ? 1 : 0);   // wajah: tepinya dari gambar, jadi lembarnya sedikit lebih lebar
       // rambut ikut volume kepala: siluet kepala+rambut digembungkan sebesar kepala
       const kap = J.kap && jarak(m.map((v, i) => v || kepala[i])), volume = (i) => kap ? gembung(kap[i], JENIS.kepala.tebal, JENIS.kepala.k) : 0;
       for (let i = 0; i < z.length; i++) {
@@ -194,8 +216,8 @@ export async function buat3D(svgTeks, nAura = 0, bentuk = {}, pisah = false) {  
         else if (J.k && J.tebal > 12) z[i] = Math.max(m[i] ? depan[i] + 1.5 : 0, g);   // badan: gembung sendiri, tetap di luar lapisan bawah
         else z[i] = (m[i] || depan[i] ? depan[i] + .7 : 0) + g, kap && m[i] && (z[i] = Math.max(z[i], volume(i) + 3));   // tempelan: mengikuti permukaan di bawahnya
       }
-      const pasang = (r) => { if (!r) return; r.name = jenis; if (bagian === "senjata") { const [gx, gy] = senjataDi(el).firstElementChild.getAttribute("values").split(";")[0].split(" ").map(Number); r.name = "senjata"; r.userData.genggam = proporsi("tangan", gx - 200, 470 - gy, 0, bentuk); } r.renderOrder = u; grup.add(r); };
-      pasang(lembar(z, m, 1, warna, { jenis, bentuk, bening: jenis === "aura", halus: jenis === "wajah" || jenis === "coret", d: PADAT.has(jenis) && d }));
+      const pasang = (r) => { if (!r) return; r.name = jenis; if (jenis === "telinga") r.castShadow = false; if (bagian === "senjata") { const [gx, gy] = senjataDi(el).firstElementChild.getAttribute("values").split(";")[0].split(" ").map(Number); r.name = "senjata"; r.userData.genggam = proporsi("tangan", gx - 200, 470 - gy, 0, bentuk); } r.renderOrder = u; grup.add(r); };
+      pasang(lembar(z, lem, 1, warna, { jenis, bentuk, bening: jenis === "aura", halus: jenis === "wajah" || jenis === "coret", f, lebih, d: PADAT.has(jenis) && d }));
       if (jenis === "kepala") kepala.set(m);
       if (jenis === "topi") {   // kaca helm: bidang tembus pandang yang luas di gambar menjadi kubah
         let n = 0, a = [1e9, 1e9, -1e9, -1e9];
@@ -221,13 +243,13 @@ export async function buat3D(svgTeks, nAura = 0, bentuk = {}, pisah = false) {  
           mb = Uint8Array.from(m);
           for (let y = (112 - Y0) / S; y < (175 - Y0) / S; y++) for (let i = (152 - X0) / S; i < (248 - X0) / S; i++) mb[y * NX + i] = 0;
         }
-        const db = mb === m ? d : jarak(mb);
+        const fb = mb === m ? f : medan(px, k.width, k.height, m, mb), db = mb === m ? d : jarak(mb, fb);
         for (let i = 0; i < zb.length; i++) {
           const g = gembung(db[i], J.tebal, J.k);
           zb[i] = J.lepas ? 20 - g : J.z ? J.z - g : J.k && J.tebal > 12 ? -Math.max(mb[i] ? blk[i] + 1.5 : 0, g) : -(mb[i] || blk[i] ? blk[i] + .7 : 0) - g;
           if (kap && mb[i]) zb[i] = Math.min(zb[i], -volume(i) - 4);
         }
-        pasang(lembar(zb, mb, -1, wb, { jenis, bentuk, d: PADAT.has(jenis) && db }));
+        pasang(lembar(zb, mb, -1, wb, { jenis, bentuk, f: fb, lebih: J.kap ? (i) => [-1, 0, 1].some(a => [-1, 0, 1].some(b => m[i + a + b * NX])) ? lebih : -.2 : lebih, d: PADAT.has(jenis) && db }));
         if (!J.lepas && !J.z) for (let i = 0; i < zb.length; i++) if (mb[i]) blk[i] = Math.max(blk[i], -zb[i]);
       }
       if (!J.lepas && !J.z && jenis !== "coret" && jenis !== "wajah") for (let i = 0; i < z.length; i++) if (m[i]) depan[i] = Math.max(depan[i], z[i]);

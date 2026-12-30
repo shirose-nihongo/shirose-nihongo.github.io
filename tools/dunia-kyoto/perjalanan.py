@@ -246,20 +246,37 @@ def luar(jarak, rel):
 
 
 # ------------------------------------------------------------ dalam kendaraan (kamera di y = 0 menghadap +y, lantai di z = 0)
-def penumpang(x, y, sisi, baju, topi):
-    """orang duduk menghadap ke lorong"""
-    k = bahan("#f2c29b", .7)
-    c = bahan("#2f3550", .8)
-    kotak(x - sisi * .22, y, .55, .5, .42, .18, c, bevel=.07)
-    batang((x - sisi * .44, y - .11, .62), (x - sisi * .46, y - .11, .05), .085, c)
-    batang((x - sisi * .44, y + .11, .62), (x - sisi * .46, y + .11, .05), .085, c)
-    kotak(x, y, .68, .34, .5, .62, bahan(baju, .85), bevel=.15)
-    bola(x - sisi * .02, y, 1.52, .21, k)
-    bola(x + sisi * .03, y, 1.58, .215, bahan("#2a2026", .6), s=(1, 1.02, .95))
-    if topi:   # topi Natal
-        kerucut(x, y, 1.87, .17, 0, .34, bahan("#d8333a", .8), rot=(0, sisi * .35, 0))
-        cincin(x, y, 1.73, .17, .045, bahan("#f7f7fb", .95), 0)
-        bola(x + sisi * .07, y, 2.04, .06, bahan("#f7f7fb", .95))
+NPC = os.environ.get("NPC", "")   # folder .glb hasil npc-duduk.mjs: penumpang = warga Dunia yang asli
+
+
+def npc(nama, x, y, z, hadap, skala=.0041, topi=False):
+    """warga dari npc-duduk.mjs. hadap: derajat; 0 = menghadap kamera, 90 = ke kanan, -90 = ke kiri, 180 = ke depan kendaraan"""
+    lama = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(NPC, nama + ".glb"))
+    baru = [o for o in bpy.data.objects if o not in lama]
+    w = bpy.data.objects.new(nama, None)
+    SC.collection.objects.link(w)
+    for o in baru:
+        if o.parent is None:
+            o.parent = w
+        if o.type == "MESH":
+            for sl in o.material_slots:
+                if sl.material and sl.material.use_nodes:
+                    for n in sl.material.node_tree.nodes:
+                        if n.type == "BSDF_PRINCIPLED":
+                            n.inputs["Roughness"].default_value = .75
+                            n.inputs["Metallic"].default_value = 0
+    w.location, w.scale = (x, y, z), (skala,) * 3
+    w.rotation_euler = (0, 0, math.radians(hadap))
+    if topi:   # topi Natal di atas kepala (tinggi model 445)
+        t = z + 392 * skala
+        kerucut(x, y, t + .17, .21, 0, .4, bahan("#d8333a", .8), rot=(0, .28, 0))
+        cincin(x, y, t, .21, .055, bahan("#f7f7fb", .95), 0)
+        bola(x + .07, y, t + .38, .07, bahan("#f7f7fb", .95))
+    if nama.endswith("-hp"):   # ponsel di tangan
+        a = math.radians(hadap)
+        lx, ly, lz = 1 * skala, -66 * skala, 172 * skala
+        kotak(x + lx * math.cos(a) - ly * math.sin(a), y + lx * math.sin(a) + ly * math.cos(a), z + lz - .02, .11, .02, .16, bahan("#20242f", .3), rot=a) if "rot" in kotak.__code__.co_varnames else None
 
 
 def rangkaian(x, sisi, y0, y1, bawah, atas, rangka, kaca_tiap):
@@ -295,8 +312,11 @@ def kereta():
             y = .6 + k * .55
             batang((x - sisi * .72, y, 2.18), (x - sisi * .72, y, 1.9), .008, bahan("#5a5f6e", .8), n=6)
             cincin(x - sisi * .72, y, 1.82, .07, .016, bahan("#f4f4f7", .5))
-    for x, y, sisi, baju, topi in ((-1.18, 3.3, -1, "#b4453c", True), (1.18, 4.2, 1, "#3f6fa8", False), (-1.18, 7.8, -1, "#e0b54a", False), (1.18, 8.6, 1, "#7a5a9c", True)):
-        penumpang(x, y, sisi, baju, topi)
+    for n, x, y, topi in (("dewi-duduk", -1.12, 2.75, True), ("joon-duduk", 1.12, 3.0, False), ("kaito-hp", 1.12, 3.95, False), ("mei-duduk", -1.12, 3.75, False), ("laras-duduk", -1.12, 7.4, False),
+                          ("hayate-duduk", 1.12, 7.3, False), ("fitri-hp", -1.12, 8.6, False), ("sota-duduk", 1.12, 8.7, True), ("citra-duduk", 1.12, 9.9, False), ("kazuki-hp", -1.12, 9.9, False)):
+        npc(n, x, y, .22, 90 if x < 0 else -90, topi=topi)
+    npc("ren-tiang", .85 - 66 * .0043, 4.87, 0, 0, .0043)
+    npc("rika-tiang2", -.85 + 66 * .0043, 6.67, 0, 0, .0043)
     kotak(0, 7, 2.65, 3.2, 18, .1, dinding)
     for sx in (-.75, .75):
         kotak(sx, 7, 2.6, .22, 16, .05, bahan("#fff8ea", .4, nyala=5.0 if MALAM else 2.2))
@@ -333,12 +353,10 @@ def bus():
             y = 1.0 + k * .68
             batang((x - sisi * .75, y, 2.2), (x - sisi * .75, y, 1.98), .008, bahan("#4a4f5e", .8), n=6)
             cincin(x - sisi * .75, y, 1.91, .065, .015, bahan("#f4f4f7", .5))
-    for x, y, sisi, baju, topi in ((-1.0, 4.6, -1, "#b4453c", True), (1.0, 3.4, 1, "#4a8f6a", False)):
-        kotak(x, y, .68, .5, .34, .55, bahan(baju, .85), bevel=.15)
-        bola(x, y, 1.42, .2, bahan("#2a2026", .6))
-        if topi:
-            kerucut(x, y, 1.69, .17, 0, .34, bahan("#d8333a", .8), rot=(0, .3, 0))
-            bola(x + .06, y, 1.87, .06, bahan("#f7f7fb", .95))
+    for n, x, y, topi in (("dewi-duduk", -1.0, 3.4, True), ("joon-duduk", 1.0, 3.4, False), ("mei-duduk", 1.0, 4.6, False), ("sota-duduk", -1.0, 5.8, False), ("citra-duduk", 1.0, 5.8, True)):
+        npc(n, x, y - .02, .3, 180, topi=topi)
+    npc("ren-tiang", .67 - 66 * .0043, 4.07, 0, 0, .0043)
+    npc("rika-tiang2", -.67 + 66 * .0043, 6.47, 0, 0, .0043)
     kotak(0, 4, 2.6, 3.0, 10, .1, krem)
     for sx in (-.6, .6):
         kotak(sx, 4, 2.56, .2, 8, .04, bahan("#fff8ea", .4, nyala=4.0 if MALAM else 1.8))
@@ -353,9 +371,7 @@ def bus():
     kotak(0, 8.47, 2.33, 1.3, .05, .26, bahan("#10151f", .3))
     tulis("次、停まります", 0, 8.42, 2.46, .15, bahan("#ffb547", .5, nyala=4))
     kotak(.75, 7.7, .55, .55, .5, .14, kursi, bevel=.06), kotak(.75, 7.45, .65, .55, .14, .75, kursi, bevel=.07)
-    kotak(.75, 7.72, .7, .46, .3, .58, bahan("#3a4a6a", .8), bevel=.13)
-    bola(.75, 7.72, 1.45, .19, bahan("#f2c29b", .7))
-    bola(.75, 7.7, 1.54, .2, bahan("#27304a", .6), s=(1, 1, .7))
+    npc("hayate-duduk", .75, 7.68, .35, 180)   # sopir
     cincin(.75, 8.12, 1.05, .2, .026, bahan("#1d1d24", .5), math.radians(62))
     kotak(.2, 8.2, .2, .26, .24, .9, merah, bevel=.04)   # mesin bayar
 
