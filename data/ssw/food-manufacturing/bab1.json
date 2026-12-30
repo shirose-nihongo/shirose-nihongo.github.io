@@ -33,22 +33,28 @@
     "full": {
      "id": [
       {
-       "h": "Bab 1 Keterampilan Yang Diperlukan Untuk Industri Pengolahan Makanan dan Minuman"
+       "h": "Bab 1 Keterampilan Yang Diperlukan Untuk Industri Pengolahan Makanan dan Minuman",
+       "s": 0
       },
       {
-       "h": "1. Berbagai Industri Pengolahan Makanan dan Minuman"
+       "h": "1. Berbagai Industri Pengolahan Makanan dan Minuman",
+       "s": 1
       },
       {
-       "p": "Makanan dan minuman sangat penting bagi kehidupan kita. **“Industri Pengolahan Makanan dan Minuman”** adalah kegiatan memproduksi minuman dan makanan di pabrik."
+       "p": "Makanan dan minuman sangat penting bagi kehidupan kita. **“Industri Pengolahan Makanan dan Minuman”** adalah kegiatan memproduksi minuman dan makanan di pabrik.",
+       "s": 2
       },
       {
-       "p": "Ada berbagai macam pengolahan makanan dan minuman, antara lain pengolahan makanan seperti ham dan sosis, ikan kaleng, bahan penyedap, roti dan manisan, makanan bekal (bento) dan lauk-pauk, dan makanan beku, serta industri pengolahan minuman seperti jus, teh, dan kopi."
+       "p": "Ada berbagai macam pengolahan makanan dan minuman, antara lain pengolahan makanan seperti ham dan sosis, ikan kaleng, bahan penyedap, roti dan manisan, makanan bekal (bento) dan lauk-pauk, dan makanan beku, serta industri pengolahan minuman seperti jus, teh, dan kopi.",
+       "s": 3
       },
       {
-       "p": "Menurut statistik Kementerian Pertanian, Kehutanan dan Perikanan, nilai produksi dalam negeri industri pengolahan makanan Jepang berjumlah sekitar **37 triliun yen** dalam beberapa tahun terakhir (perkiraan tahun 2021: **36,5 triliun yen**)."
+       "p": "Menurut statistik Kementerian Pertanian, Kehutanan dan Perikanan, nilai produksi dalam negeri industri pengolahan makanan Jepang berjumlah sekitar **37 triliun yen** dalam beberapa tahun terakhir (perkiraan tahun 2021: **36,5 triliun yen**).",
+       "s": 4
       },
       {
-       "h": "Produksi dalam negeri industri pengolahan makanan (Perkiraan tahun 2021)"
+       "h": "Produksi dalam negeri industri pengolahan makanan (Perkiraan tahun 2021)",
+       "s": 5
       },
       {
        "ul": [
@@ -65,40 +71,52 @@
         "**Makanan beku**: 0,6 triliun yen (2%)",
         "**Makanan kemasan siap saji**: 0,2 triliun yen (0%)",
         "**Lainnya**: 9,6 triliun yen (26%)"
-       ]
+       ],
+       "s": 6
       },
       {
-       "h": "2. Keterampilan Yang Diperlukan Untuk Pekerja Berketerampilan Spesifik 1 Industri Pengolahan Makanan dan Minuman"
+       "h": "2. Keterampilan Yang Diperlukan Untuk Pekerja Berketerampilan Spesifik 1 Industri Pengolahan Makanan dan Minuman",
+       "s": 8
       },
       {
-       "p": "Orang dengan izin tinggal Pekerja Berketerampilan Spesifik 1 Industri Pengolahan Makanan dan Minuman dapat bekerja di industri produk hasil peternakan, produk makanan laut, bahan penyedap, roti dan camilan, lauk bekal, makanan beku, minuman ringan, dan lainnya. Setiap industri memerlukan pengetahuan dan keterampilan dalam **“keamanan pangan”** dan **“keselamatan kerja”**."
+       "p": "Orang dengan izin tinggal Pekerja Berketerampilan Spesifik 1 Industri Pengolahan Makanan dan Minuman dapat bekerja di industri produk hasil peternakan, produk makanan laut, bahan penyedap, roti dan camilan, lauk bekal, makanan beku, minuman ringan, dan lainnya. Setiap industri memerlukan pengetahuan dan keterampilan dalam **“keamanan pangan”** dan **“keselamatan kerja”**.",
+       "s": 9
       },
       {
-       "h": "(1) Keamanan pangan"
+       "h": "(1) Keamanan pangan",
+       "s": 10
       },
       {
-       "p": "“Keamanan” berarti melindungi kehidupan (jiwa). **“Keamanan pangan”** (食品衛生) adalah upaya agar semua makanan tidak membuat orang sakit atau terluka."
+       "p": "“Keamanan” berarti melindungi kehidupan (jiwa). **“Keamanan pangan”** (食品衛生) adalah upaya agar semua makanan tidak membuat orang sakit atau terluka.",
+       "s": 11
       },
       {
-       "p": "**“Manajemen keamanan”** (衛生管理) dalam pengolahan makanan berarti memproduksi (mengelola) makanan agar orang yang mengonsumsinya tidak sakit atau terluka."
+       "p": "**“Manajemen keamanan”** (衛生管理) dalam pengolahan makanan berarti memproduksi (mengelola) makanan agar orang yang mengonsumsinya tidak sakit atau terluka.",
+       "s": 12
       },
       {
-       "p": "Manajemen keamanan yang tidak memadai akan menghasilkan makanan yang tidak aman dan membuat konsumen sakit atau terluka. Perusahaan yang membuat makanan tersebut akan kehilangan kredibilitas."
+       "p": "Manajemen keamanan yang tidak memadai akan menghasilkan makanan yang tidak aman dan membuat konsumen sakit atau terluka. Perusahaan yang membuat makanan tersebut akan kehilangan kredibilitas.",
+       "s": 13
       },
       {
-       "h": "(2) Keselamatan kerja"
+       "h": "(2) Keselamatan kerja",
+       "s": 14
       },
       {
-       "p": "Kecelakaan kerja seperti cedera dapat terjadi di pabrik pengolahan makanan."
+       "p": "Kecelakaan kerja seperti cedera dapat terjadi di pabrik pengolahan makanan.",
+       "s": 15
       },
       {
-       "p": "Untuk menghindari cedera di pabrik dan area kerja, pekerja harus mengenakan pakaian kerja, helm, dan perlengkapan keselamatan lainnya dengan benar."
+       "p": "Untuk menghindari cedera di pabrik dan area kerja, pekerja harus mengenakan pakaian kerja, helm, dan perlengkapan keselamatan lainnya dengan benar.",
+       "s": 16
       },
       {
-       "p": "Selain itu, Anda harus bekerja sesuai dengan peraturan dan prosedur kerja (作業手順書 / manual) yang ditetapkan oleh pabrik. Ketika menggunakan mesin dan peralatan, Anda juga harus mengikuti aturan dan prosedur kerja yang ditetapkan oleh pabrik."
+       "p": "Selain itu, Anda harus bekerja sesuai dengan peraturan dan prosedur kerja (作業手順書 / manual) yang ditetapkan oleh pabrik. Ketika menggunakan mesin dan peralatan, Anda juga harus mengikuti aturan dan prosedur kerja yang ditetapkan oleh pabrik.",
+       "s": 17
       },
       {
-       "p": "Yang dimaksud dengan **“keselamatan kerja”** (労働安全) adalah melindungi keselamatan dan kesehatan para pekerja."
+       "p": "Yang dimaksud dengan **“keselamatan kerja”** (労働安全) adalah melindungi keselamatan dan kesehatan para pekerja.",
+       "s": 18
       },
       {
        "note": "Sumber: Buku Pembelajaran Ujian Pengukuran Keterampilan Industri Pengolahan Makanan dan Minuman Edisi Ke-4 (Februari 2024), © OTAFF."
@@ -168,9 +186,11 @@
      "id": {
       "core": "Dua pilar kerja di pabrik pangan: kebersihan pangan dan keselamatan kerja.",
       "points": [
-       "Kebersihan pangan = makanan tidak membuat orang sakit/terluka.",
-       "Keselamatan kerja = menjaga keselamatan dan kesehatan pekerja.",
-       "Aturan pabrik dan SOP selalu diikuti."
+       "**Industri makanan dan minuman**: Produk: ham-sosis, ikan kaleng, bumbu, roti dan kue, bento dan lauk siap santap, makanan beku, minuman (jus, teh, kopi).",
+       "**Industri makanan dan minuman**: Nilai produksi industri pangan Jepang sekitar **37 triliun yen** per tahun.",
+       "**Industri makanan dan minuman**: Bidang kerja SSW 1: pangan hewani, hasil laut, bumbu, roti/kue, lauk siap santap (惣菜), makanan beku, minuman ringan, dll.",
+       "**Kebersihan pangan (食品衛生)**: melindungi orang agar tidak sakit atau terluka karena makanan. Pabrik yang lalai kehilangan kepercayaan.",
+       "**Keselamatan kerja (労働安全)**: melindungi keselamatan dan kesehatan pekerja — pakai pakaian dan APD dengan benar, patuhi aturan dan SOP (作業手順書)."
       ],
       "avoid": [
        "Mengabaikan aturan pabrik karena merasa sudah paham."

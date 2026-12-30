@@ -266,9 +266,18 @@ async function renderBab([slug, babId]) {
 }
 
 /* ============================== BACA MATERI ============================== */
-function blocksHTML(arr, anchors) {
-  return (arr || []).map((b, bi) => { const a = anchors && anchors.get(bi) || ""; return blockOne(b) + a; }).join("");
+function blocksHTML(arr, anchors, pasangan) {
+  return (arr || []).map((b, bi) => {
+    const a = anchors && anchors.get(bi) || "", tr = pasangan ? pasangan(b, bi) : [];
+    if (!tr.length) return blockOne(b) + a;
+    return `<div class="sw-pair" onclick="SSW.tr(event,this)">${blockOne(b)}<button type="button" class="sw-trb" aria-label="Tampilkan terjemahan" aria-expanded="false">⇄</button><div class="sw-tr" hidden>${tr.map(blockOne).join("")}</div></div>` + a;
+  }).join("");
 }
+// blok ID menyimpan "s" = indeks paragraf JP pasangannya
+const pasangBlok = (s, lang) => {
+  const jp = s.full?.jp, id = s.full?.id; if (!jp || !id) return null;
+  return lang === "jp" ? (b, bi) => id.filter(x => x.s === bi) : (b) => Number.isInteger(b.s) && jp[b.s] ? [jp[b.s]] : [];
+};
 function blockOne(b) {
   return [b].map(b => {
     if (b.h) return `<h3>${rich(b.h)}</h3>`;
@@ -354,7 +363,9 @@ async function renderBaca([slug, subId, mode, lang]) {
   const fgBlocks = s.full?.[lang] || s.full?.id;
   const fg = mode === "lengkap" ? figAnchors(pack, s, lang, fgBlocks) : { pick: [], map: new Map() };
   window.__swFig = { slug, subId: s.id, lang, pick: fg.pick, n: 0, title: plain(L(s.title, lang)) };
-  const body = mode === "lengkap" ? blocksHTML(fgBlocks, fg.map) : summaryHTML(s.summary?.[lang] || s.summary?.id, plain(L(s.title, lang)));
+  const pasang = mode === "lengkap" ? pasangBlok(s, lang) : null;
+  const adaPasang = !!pasang && (s.full?.id || []).some(x => Number.isInteger(x.s));
+  const body = mode === "lengkap" ? blocksHTML(fgBlocks, fg.map, adaPasang ? pasang : null) : summaryHTML(s.summary?.[lang] || s.summary?.id, plain(L(s.title, lang)));
   setTimeout(() => window.SSW.linkVocab(slug), 0);
   setTimeout(() => window.__swLangFloat && window.__swLangFloat(slug, subId, mode, lang), 0);
   return wrap(`
@@ -370,7 +381,8 @@ async function renderBaca([slug, subId, mode, lang]) {
         <div class="sw-seg sm"><button class="${mode === "lengkap" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/lengkap/${lang}')">Lengkap</button><button class="${mode === "ringkas" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/ringkas/${lang}')">Ringkas</button></div>
         <div class="sw-seg sm"><button class="${lang === "jp" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/${mode}/jp')">日本語</button><button class="${lang === "id" ? "on" : ""}" onclick="route('ssw-baca/${slug}/${subId}/${mode}/id')">ID</button></div>
         <button class="sw-chip" onclick="SSW.toggleRuby()">${ruby() ? "ふりがな ON" : "ふりがな OFF"}</button>
-                <button class="sw-chip" onclick="route('ssw-kosa/${slug}/${c.id}')">📚 Kosakata</button>
+        ${adaPasang ? `<button class="sw-chip" onclick="SSW.trAll(this)" aria-pressed="false">⇄ JP + ID</button>` : ""}
+        <button class="sw-chip" onclick="route('ssw-kosa/${slug}/${c.id}')">📚 Kosakata</button>
         <button class="sw-chip" onclick="route('ssw-hafal/${slug}/${c.id}')">🃏 Hafalan</button>
         <button class="sw-chip" onclick="route('ssw-bab/${slug}/${c.id}')">☰ Daftar isi</button>
       </div>
@@ -1002,6 +1014,15 @@ const SSW = window.SSW = {
     { const m0 = HF.mode || "flashcard"; await window.sswHafalStart({ items: hafItems(vocab), mode: m0 === "multiple-jp" ? "multiple" : m0, dir: m0 === "multiple-jp" ? "id2jp" : "jp2id", back: `ssw-hafal/${HF.slug}`, sudahPilih: true }); }
   },
   /* --- flashcard penjelasan (soal ↔ jawaban) --- */
+  tr(ev, el) {
+    if (ev.target.closest(".sw-w,a,figure") || String(getSelection()).length) return;
+    const box = el.querySelector(".sw-tr"), buka = box.hidden;
+    box.hidden = !buka; el.querySelector(".sw-trb").setAttribute("aria-expanded", buka);
+  },
+  trAll(btn) {
+    const buka = btn.getAttribute("aria-pressed") !== "true"; btn.setAttribute("aria-pressed", buka); btn.classList.toggle("on", buka);
+    document.querySelectorAll(".sw-lesson .sw-pair").forEach(el => { el.querySelector(".sw-tr").hidden = !buka; el.querySelector(".sw-trb").setAttribute("aria-expanded", buka); });
+  },
   async pjGo(gid) {
     const pj = HF.pj; if (!pj) return;
     const m0 = HF.mode || "flashcard", nama = Object.fromEntries(pj.grup.map(x => [x.id, x.nama]));

@@ -33,14 +33,119 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "Pekerja **kurang berpengalaman (<3 tahun)** paling banyak menjadi korban di industri pangan — sekitar **separuh** kecelakaan.",
-        "Tiga jenis terbanyak: ① **tergelincir/jatuh (転倒)**, ② **terjepit/terlilit**, ③ **teriris/tergesek**; total ±60%.",
-        "**転倒**: lantai licin, tersandung, membawa barang. **はさまれ・巻き込まれ**: tangan masuk mesin, membersihkan gigi konveyor — bisa fatal. **切れ・こすれ**: pisau/cutter. **落ちる**: tangga/tangga lipat. **やけど**: oven, air panas. **腰痛**: mengangkat berat. **熱中症**: kerja lama di suhu/kelembapan tinggi. **激突**: tabrakan dengan forklift."
-       ]
+       "h": "Bab 3 Keselamatan Kerja",
+       "s": 0
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "h": "1. Kecelakaan kerja di industri pengolahan makanan dan minuman",
+       "s": 1
+      },
+      {
+       "h": "(1) Hubungan pengalaman dengan kecelakaan kerja",
+       "s": 2
+      },
+      {
+       "p": "Di seluruh industri manufaktur, korban (meninggal atau terluka) pekerja belum terampil (pengalaman kurang dari 3 tahun) paling banyak ada di **industri pengolahan makanan**. Penting bekerja dengan hati-hati agar tidak terjadi kecelakaan.",
+       "s": 3
+      },
+      {
+       "p": "Pekerja belum terampil mencakup sekitar **separuh** kecelakaan kerja di industri makanan. Tempat kerja punya berbagai bahaya, dan orang yang kurang berpengalaman sulit menyadarinya, sehingga lebih mudah celaka daripada pekerja lama.",
+       "s": 4
+      },
+      {
+       "p": "(Catatan: lihat buku panduan pendidikan keselamatan dan kesehatan untuk pekerja belum terampil di manufaktur, Japan Industrial Safety and Health Consultant Association)",
+       "s": 5
+      },
+      {
+       "p": "Kecelakaan di pabrik makanan yang terbanyak berurutan: ① jatuh/terpeleset (転倒), ② terjepit/terlilit (はさまれ、巻き込まれ), ③ teriris/tergores (切れ、こすれ). Ketiganya sekitar **60%** dari seluruh kecelakaan.",
+       "s": 6
+      },
+      {
+       "p": "(Lihat diagram lingkaran di bawah)",
+       "s": 7
+      },
+      {
+       "p": "Kecelakaan menurut jenis di industri pengolahan makanan (2022)",
+       "s": 8
+      },
+      {
+       "p": "Jatuh/terpeleset 31,3%, terjepit/terlilit 19,2%, teriris/tergores 10,8%, jatuh dari ketinggian 8,4%, lainnya 31,3%",
+       "s": 9
+      },
+      {
+       "p": "(Sumber: Kementerian Kesehatan, Tenaga Kerja, dan Kesejahteraan, 2022)",
+       "s": 10
+      },
+      {
+       "h": "(2) Kecelakaan kerja utama",
+       "s": 11
+      },
+      {
+       "h": "① Jatuh/terpeleset (転倒)",
+       "s": 12
+      },
+      {
+       "p": "Terjadi saat berlari lalu terpeleset, tersandung barang, atau tidak bisa berjalan lurus karena membawa barang. Akibatnya kepala atau punggung terbentur, atau tulang tangan patah saat menahan.",
+       "s": 13
+      },
+      {
+       "h": "② Terjepit/terlilit (はさまれ、巻き込まれ)",
+       "s": 14
+      },
+      {
+       "p": "Terjadi saat memasukkan tangan ke mesin atau membersihkan gigi konveyor. Akibatnya tulang jari remuk; pada mesin besar lengan remuk atau tubuh terjepit sampai meninggal.",
+       "s": 15
+      },
+      {
+       "h": "③ Teriris/tergores (切れ、こすれ)",
+       "s": 16
+      },
+      {
+       "p": "Terjadi saat memakai pisau atau cutter, atau memasukkan tangan ketika bahan menyumbat mesin. Tangan bisa terluka atau jari terpotong.",
+       "s": 17
+      },
+      {
+       "h": "④ Jatuh dari ketinggian (落ちる)",
+       "s": 18
+      },
+      {
+       "p": "Terjadi saat turun tangga, atau bekerja di tempat tinggi memakai tangga atau tangga lipat. Kaki terkilir, tubuh terbentur, tulang patah.",
+       "s": 19
+      },
+      {
+       "h": "⑤ Luka bakar (やけど)",
+       "s": 20
+      },
+      {
+       "p": "Terjadi saat memakai oven, menangani air panas atau makanan panas. Bisa di tangan dan kaki, bahkan wajah dan seluruh tubuh.",
+       "s": 21
+      },
+      {
+       "h": "⑥ Sakit pinggang (腰痛)",
+       "s": 22
+      },
+      {
+       "p": "Terjadi saat mengangkat barang berat atau berulang membawa barang berat. Bisa lama tidak sembuh atau sering kambuh.",
+       "s": 23
+      },
+      {
+       "h": "⑦ Sengatan panas (熱中症)",
+       "s": 24
+      },
+      {
+       "p": "Terjadi saat bekerja lama di tempat bersuhu dan berkelembapan tinggi. Suhu tubuh naik, keseimbangan air dan garam terganggu, pengaturan suhu tubuh gagal, bisa meninggal.",
+       "s": 25
+      },
+      {
+       "h": "⑧ Tertabrak (激突)",
+       "s": 26
+      },
+      {
+       "p": "Terjadi misalnya saat pekerja berpindah lalu bertabrakan dengan forklift. Tertabrak forklift yang melaju cepat bisa menyebabkan kematian.",
+       "s": 27
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -60,10 +165,7 @@
        "p": "{食料品製造業|しょくりょうひんせいぞうぎょう}で{起|お}こる{労働災害|ろうどうさいがい}に{占|し}める{未熟練作業者|みじゅくれんさぎょうしゃ}の{割合|わりあい}は、{約半分|やくはんぶん}です。{作業場|さぎょうじょう}にはいろいろな{危険|きけん}がありますが、{特|とく}に、{経験|けいけん}が{少|すく}なくて{作|さ}{業|ぎょう}に{慣|な}れていない{人|ひと}は、{危険|きけん}になかなか{気|き}がつきません。そのため、{長|なが}く{働|たら}いている{人|ひと}よりも、{労働災害|ろうどうさいがい}が{起|お}こりやすいです。"
       },
       {
-       "p": "（{注|ちゅう}：…{一般社団法人日本労働安全衛生|いっぱんしゃだんほうじんにほんろうどうあんぜんえいせい}コンサルタント{協会|きょうかい}「{製造業|せいぞうぎょう}{向|む}け{未熟練労働|みじゅくれんろうどう}"
-      },
-      {
-       "p": "{者|しゃ}に{対|たい}する{安全衛生教育|あんぜんえいせいきょういく}マニュアル」{参照|さんしょう}）"
+       "p": "（{注|ちゅう}：…{一般社団法人日本労働安全衛生|いっぱんしゃだんほうじんにほんろうどうあんぜんえいせい}コンサルタント{協会|きょうかい}「{製造業|せいぞうぎょう}{向|む}け{未熟練労働|みじゅくれんろうどう}{者|しゃ}に{対|たい}する{安全衛生教育|あんぜんえいせいきょういく}マニュアル」{参照|さんしょう}）"
       },
       {
        "p": "{食品製造工場|しょくひんせいぞうこうじょう}で{起|お}きる{労働災害|ろうどうさいがい}は、{多|おお}い{順|じゅん}に、①{転倒|てんとう}、②はさまれ、{巻|ま}き{込|こ}まれ、③{切|き}れ、こすれ、です。この３つで、すべての{労働災害|ろうどうさいがい}の{約|やく}60％になります。"
@@ -137,9 +239,9 @@
      "id": {
       "core": "Pemula paling rawan kecelakaan; tiga jenis terbanyak: jatuh, terjepit, teriris.",
       "points": [
-       "Pekerja <3 tahun = separuh korban.",
-       "Delapan jenis kecelakaan utama.",
-       "Ikuti penanggung jawab dan aturan."
+       "Pekerja **kurang berpengalaman (<3 tahun)** paling banyak menjadi korban di industri pangan — sekitar **separuh** kecelakaan.",
+       "Tiga jenis terbanyak: ① **tergelincir/jatuh (転倒)**, ② **terjepit/terlilit**, ③ **teriris/tergesek**; total ±60%.",
+       "**転倒**: lantai licin, tersandung, membawa barang. **はさまれ・巻き込まれ**: tangan masuk mesin, membersihkan gigi konveyor — bisa fatal. **切れ・こすれ**: pisau/cutter. **落ちる**: tangga/tangga lipat. **やけど**: oven, air panas. **腰痛**: mengangkat berat. **熱中症**: kerja lama di suhu/kelembapan tinggi. **激突**: tabrakan dengan forklift."
       ],
       "avoid": [
        "Menganggap remeh bahaya karena sudah terbiasa."
@@ -171,14 +273,109 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "**5S** mencegah kecelakaan: rapi (jatuh berkurang), mesin bersih (kerusakan/terlilit berkurang), kebiasaan baik.",
-        "Pakaian kerja pas dan mudah bergerak; lengan panjang kancing ujung, jangan digulung.",
-        "**APD**: **helm** (kerja ≥2 m = 高所作業), **kacamata** (bahan kimia, serbuk, cuci tekanan tinggi), **sarung tangan karet** (panas/bahan kimia; jangan dimasukkan ke cairan panas), **sumbat telinga** (bising), **mitten** dan **celemek tahan panas**, **sarung tangan Mexel/rantai** (tahan sayatan; pisau, daging, labu), **sepatu pengaman** (ujung/tumit baja), **sepatu bot bertutup** (anti licin dan air panas)."
-       ]
+       "h": "2. Hal penting yang harus dipatuhi untuk menghilangkan kecelakaan kerja",
+       "s": 0
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Pekerja harus mengikuti instruksi penanggung jawab dan mematuhi aturan. Ikut juga kegiatan tempat kerja yang bertujuan menghilangkan kecelakaan.",
+       "s": 1
+      },
+      {
+       "p": "Untuk menghilangkan kecelakaan, hal berikut penting.",
+       "s": 2
+      },
+      {
+       "ul": [
+        "(1) 5S",
+        "(2) Berpakaian dengan benar",
+        "(3) Mematuhi prosedur kerja dan aturan",
+        "(4) Memakai mesin dengan benar",
+        "(5) Hati-hati pada pekerjaan dengan deterjen dan bahan kimia"
+       ],
+       "s": 3
+      },
+      {
+       "h": "(1) 5S",
+       "s": 4
+      },
+      {
+       "p": "Walau sibuk, penting menjaga tempat kerja selalu dalam kondisi sama dan memperhatikan keselamatan diri serta orang sekitar.",
+       "s": 5
+      },
+      {
+       "p": "5S yang dipelajari di “Bab 2 Keamanan Pangan” juga penting untuk mencegah kecelakaan.",
+       "s": 6
+      },
+      {
+       "ul": [
+        "a. Ringkas, rapi, resik: jaga agar tidak ada barang yang tidak perlu (ringkas)."
+       ],
+       "s": 7
+      },
+      {
+       "p": "Tentukan tempat alat dan bahan sehingga semua orang bergerak dengan cara sama (disebut **“alur gerak”, 動線**) agar mudah bekerja. Letakkan kotak dan palet di dalam garis atau sepanjang tape lantai (rapi).",
+       "s": 8
+      },
+      {
+       "p": "Ini mengurangi risiko jatuh.",
+       "s": 9
+      },
+      {
+       "p": "Jaga peralatan dan mesin selalu bersih (resik).",
+       "s": 10
+      },
+      {
+       "p": "Kerusakan mendadak berkurang dan mencegah kecelakaan seperti terlilit.",
+       "s": 11
+      },
+      {
+       "ul": [
+        "i. Rawat (清潔): berguna mencegah keracunan makanan dan juga penularan penyakit pada pekerja.",
+        "u. Pembiasaan: bekerja di tempat yang kondisinya sama setiap hari membuat tenang, sehingga mencegah kecelakaan."
+       ],
+       "s": 12
+      },
+      {
+       "h": "(2) Berpakaian dengan benar",
+       "s": 13
+      },
+      {
+       "p": "Untuk mencegah kecelakaan, harus bekerja dengan pakaian yang benar.",
+       "s": 14
+      },
+      {
+       "h": "① Pemakaian pakaian kerja",
+       "s": 15
+      },
+      {
+       "ul": [
+        "Pakai pakaian kerja aman yang ditentukan.",
+        "Pakaian harus mudah untuk bergerak dan sesuai ukuran badan.",
+        "Pada lengan panjang, tutup ujung lengan dan jangan digulung."
+       ],
+       "s": 16
+      },
+      {
+       "h": "② Pemakaian alat pelindung diri",
+       "s": 17
+      },
+      {
+       "p": "Jika diperintahkan memakai alat pelindung, pakai yang ditentukan dengan benar. Berikut alat pelindung yang sering dipakai di pabrik makanan.",
+       "s": 18
+      },
+      {
+       "ul": [
+        "Helm: melindungi kepala (kerja di ketinggian 2 m ke atas)",
+        "Kacamata pelindung: melindungi mata",
+        "Sarung tangan karet, mitten, celemek tahan panas: mencegah luka bakar",
+        "Penyumbat telinga: melindungi dari suara keras",
+        "Sarung tangan mexel / rantai: mencegah luka iris di jari",
+        "Sepatu pengaman: melindungi kaki / sepatu bot berpenutup: mencegah terpeleset dan luka bakar"
+       ],
+       "s": 19
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -192,19 +389,13 @@
        "p": "{労働災害|ろうどうさいがい}を{無|な}くすためには、{次|つぎ}のことが{大切|たいせつ}です。"
       },
       {
-       "h": "（１）５Ｓ"
-      },
-      {
-       "h": "（２）{正|ただ}しい{服装|ふくそう}"
-      },
-      {
-       "h": "（３）{作業手順書|さぎょうてじゅんしょ}とルールを{守|まも}る"
-      },
-      {
-       "h": "（４）{機械|きかい}を{正|ただ}しく{使|つか}う"
-      },
-      {
-       "h": "（５）{洗剤|せんざい}や{薬剤|やくざい}を{使|つか}う{作業|さぎょう}に{注意|ちゅうい}する"
+       "ul": [
+        "（１）５Ｓ",
+        "（２）{正|ただ}しい{服装|ふくそう}",
+        "（３）{作業手順書|さぎょうてじゅんしょ}とルールを{守|まも}る",
+        "（４）{機械|きかい}を{正|ただ}しく{使|つか}う",
+        "（５）{洗剤|せんざい}や{薬剤|やくざい}を{使|つか}う{作業|さぎょう}に{注意|ちゅうい}する"
+       ]
       },
       {
        "h": "（１）５Ｓ"
@@ -249,9 +440,9 @@
       },
       {
        "ul": [
-        "・{作業|さぎょう}するときは、{決|き}められた{安全|あんぜん}な{服装|ふくそう}（{作業服|さぎょうふく}）を{着用|ちゃくよう}します。",
-        "・{作業服|さぎょうふく}は、{動|うご}きやすくて、{体|からだ}の{大|おお}きさに{合|あ}ったものを{着用|ちゃくよう}します。",
-        "・{長袖|ながそで}の{作業服|さぎょうふく}は、{袖口|そでぐち}をしめて、{袖|そで}をまくり{上|あ}げないで{作業|さぎょう}します。"
+        "{作業|さぎょう}するときは、{決|き}められた{安全|あんぜん}な{服装|ふくそう}（{作業服|さぎょうふく}）を{着用|ちゃくよう}します。",
+        "{作業服|さぎょうふく}は、{動|うご}きやすくて、{体|からだ}の{大|おお}きさに{合|あ}ったものを{着用|ちゃくよう}します。",
+        "{長袖|ながそで}の{作業服|さぎょうふく}は、{袖口|そでぐち}をしめて、{袖|そで}をまくり{上|あ}げないで{作業|さぎょう}します。"
        ]
       },
       {
@@ -276,9 +467,9 @@
      "id": {
       "core": "Pakai pakaian dan APD sesuai perintah, dan benar.",
       "points": [
-       "Helm untuk kerja tinggi ≥2 m.",
-       "Sarung tangan tahan sayatan untuk pisau.",
-       "Sepatu pengaman cegah luka tertimpa."
+       "**5S** mencegah kecelakaan: rapi (jatuh berkurang), mesin bersih (kerusakan/terlilit berkurang), kebiasaan baik.",
+       "Pakaian kerja pas dan mudah bergerak; lengan panjang kancing ujung, jangan digulung.",
+       "**APD**: **helm** (kerja ≥2 m = 高所作業), **kacamata** (bahan kimia, serbuk, cuci tekanan tinggi), **sarung tangan karet** (panas/bahan kimia; jangan dimasukkan ke cairan panas), **sumbat telinga** (bising), **mitten** dan **celemek tahan panas**, **sarung tangan Mexel/rantai** (tahan sayatan; pisau, daging, labu), **sepatu pengaman** (ujung/tumit baja), **sepatu bot bertutup** (anti licin dan air panas)."
       ],
       "avoid": [
        "Memasukkan sarung tangan karet ke cairan panas."
@@ -310,14 +501,70 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "Patuhi **SOP**; aturan area: jangan berlari, jalan di jalur yang ditentukan, kontak mata dengan pengemudi **forklift**, jangan menerobos bawah konveyor, jangan berlari di tangga.",
-        "Aturan kerja: ikuti urutan, **指差呼称** (menunjuk dan menyebut) sebelum menyalakan, komunikasi saat kerja bersama, tidak lengah, alat di tempatnya, **laporkan bahaya**, tegur orang yang bekerja berbahaya, pamit sebelum meninggalkan tempat.",
-        "**Tanda keselamatan (安全標識)** harus dipahami."
-       ]
+       "h": "(3) Mematuhi prosedur kerja dan aturan",
+       "s": 0
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "h": "① Patuhi prosedur kerja",
+       "s": 1
+      },
+      {
+       "p": "Prosedur kerja (作業手順書) berisi hal yang harus dilakukan untuk mencegah kecelakaan. Bekerjalah sesuai isinya.",
+       "s": 2
+      },
+      {
+       "h": "② Patuhi aturan dasar tempat kerja",
+       "s": 3
+      },
+      {
+       "p": "Aturan di tempat kerja",
+       "s": 4
+      },
+      {
+       "ul": [
+        "Jangan berlari di tempat kerja.",
+        "Berjalan di jalur yang ditentukan dan patuhi cara menyeberang.",
+        "Saat forklift lewat, bertatapan dengan pengemudi untuk memastikan.",
+        "Jangan lewat di bawah konveyor.",
+        "Jangan berlari naik atau turun tangga."
+       ],
+       "s": 5
+      },
+      {
+       "p": "Aturan saat bekerja",
+       "s": 6
+      },
+      {
+       "ul": [
+        "Patuhi urutan kerja.",
+        "Sebelum menyalakan pekerjaan atau mesin, pastikan dengan **tunjuk-sebut (指差呼称)** (※).",
+        "Pada kerja bersama, beri kabar dan aba-aba dengan pasti.",
+        "Jangan melihat ke tempat lain atau mengobrol yang tidak perlu.",
+        "Patuhi cara dan tempat meletakkan perkakas dan pisau.",
+        "Jika menemukan bahaya, segera lapor ke penanggung jawab.",
+        "Jika melihat orang lain bekerja berbahaya, tegur.",
+        "Saat meninggalkan tempat, beri tahu penanggung jawab dulu."
+       ],
+       "s": 7
+      },
+      {
+       "p": "(※) Tunjuk-sebut: menunjuk sinyal, rambu, alat, atau objek kerja sambil menyebut nama atau keadaannya dengan suara. Dilakukan untuk mencegah bahaya dan memastikan keselamatan.",
+       "s": 8
+      },
+      {
+       "h": "③ Bekerja dengan memahami arti rambu keselamatan",
+       "s": 9
+      },
+      {
+       "p": "Rambu keselamatan menunjukkan dengan jelas apa yang harus dilakukan dan diwaspadai agar pekerja tidak terluka. Pahami artinya dan berhati-hatilah.",
+       "s": 10
+      },
+      {
+       "p": "(※) Untuk rambu keselamatan lihat materi tambahan.",
+       "s": 11
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -338,11 +585,11 @@
       },
       {
        "ul": [
-        "・{作業場|さぎょうじょう}の{中|なか}では、{走|はし}らない。",
-        "・…{決|き}められた{通路|つうろ}を{歩|ある}いて、{通路|つうろ}の{横断方法|おうだんほうほう}を{守|まも}る。",
-        "・…フォークリフトが{通|とお}るときは、{運転|うんてん}する{人|ひと}と{目|め}を{合|あ}わせて{確認|かくにん}しながら{歩|ある}く。",
-        "・コンベアの{下|した}をくぐらない。",
-        "・{階段|かいだん}を{走|はし}って{下|お}りたり、{走|はし}って{上|あ}がったりしない。"
+        "{作業場|さぎょうじょう}の{中|なか}では、{走|はし}らない。",
+        "{決|き}められた{通路|つうろ}を{歩|ある}いて、{通路|つうろ}の{横断方法|おうだんほうほう}を{守|まも}る。",
+        "フォークリフトが{通|とお}るときは、{運転|うんてん}する{人|ひと}と{目|め}を{合|あ}わせて{確認|かくにん}しながら{歩|ある}く。",
+        "コンベアの{下|した}をくぐらない。",
+        "{階段|かいだん}を{走|はし}って{下|お}りたり、{走|はし}って{上|あ}がったりしない。"
        ]
       },
       {
@@ -350,14 +597,14 @@
       },
       {
        "ul": [
-        "・{作業|さぎょう}の{手順|てじゅん}は、{必|かなら}ず{守|まも}る。",
-        "・…{作業|さぎょう}や{機械|きかい}のスイッチを{入|い}れる{前|まえ}には、{指差呼|しさこ}{称|しょう}（※）で{確認|かくにん}する。",
-        "・…{共同|きょうどう}でする{作業|さぎょう}は、{連絡|れんらく}や{合図|あいず}を{確実|かくじつ}におこなう。",
-        "・よそ{見|み}や、ムダ{話|ばなし}をしないで{作業|さぎょう}する。",
-        "・{工具|こうぐ}やナイフなどは{決|き}められた{置|お}き{方|かた}、{置|お}く{場所|ばじょ}を{守|まも}る。",
-        "・{危険|きけん}なところが{見|み}つかったら、{責任者|せきにんしゃ}にすぐに{報告|ほうこく}する。",
-        "・{他|ほか}の{人|ひと}が{危険|きけん}な{作業|さぎょう}をしているのを{見|み}たら、{声|こえ}をかけて{注意|ちゅうい}する。",
-        "・{職場|しょくば}を{離|はな}れるときは、{責任者|せきにんしゃ}に{声|こえ}をかけてから{離|はな}れる。"
+        "{作業|さぎょう}の{手順|てじゅん}は、{必|かなら}ず{守|まも}る。",
+        "{作業|さぎょう}や{機械|きかい}のスイッチを{入|い}れる{前|まえ}には、{指差呼|しさこ}{称|しょう}（※）で{確認|かくにん}する。",
+        "{共同|きょうどう}でする{作業|さぎょう}は、{連絡|れんらく}や{合図|あいず}を{確実|かくじつ}におこなう。",
+        "よそ{見|み}や、ムダ{話|ばなし}をしないで{作業|さぎょう}する。",
+        "{工具|こうぐ}やナイフなどは{決|き}められた{置|お}き{方|かた}、{置|お}く{場所|ばじょ}を{守|まも}る。",
+        "{危険|きけん}なところが{見|み}つかったら、{責任者|せきにんしゃ}にすぐに{報告|ほうこく}する。",
+        "{他|ほか}の{人|ひと}が{危険|きけん}な{作業|さぎょう}をしているのを{見|み}たら、{声|こえ}をかけて{注意|ちゅうい}する。",
+        "{職場|しょくば}を{離|はな}れるときは、{責任者|せきにんしゃ}に{声|こえ}をかけてから{離|はな}れる。"
        ]
       },
       {
@@ -378,9 +625,9 @@
      "id": {
       "core": "SOP dan aturan kerja menjaga keselamatan; menunjuk-dan-menyebut membantu memastikan.",
       "points": [
-       "Jangan berlari di area kerja.",
-       "Tunjuk dan sebut sebelum kerja.",
-       "Lapor bila melihat bahaya."
+       "Patuhi **SOP**; aturan area: jangan berlari, jalan di jalur yang ditentukan, kontak mata dengan pengemudi **forklift**, jangan menerobos bawah konveyor, jangan berlari di tangga.",
+       "Aturan kerja: ikuti urutan, **指差呼称** (menunjuk dan menyebut) sebelum menyalakan, komunikasi saat kerja bersama, tidak lengah, alat di tempatnya, **laporkan bahaya**, tegur orang yang bekerja berbahaya, pamit sebelum meninggalkan tempat.",
+       "**Tanda keselamatan (安全標識)** harus dipahami."
       ],
       "avoid": [
        "Berjalan di jalur forklift tanpa kontak mata."
@@ -413,16 +660,123 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "Kecelakaan besar banyak terjadi saat memakai mesin; bekerja teliti dan tenang. Berdua → saling memberi aba-aba; jika kurang orang jangan bekerja sendirian.",
-        "**Pemeriksaan sebelum mulai (始業前点検)**: kotoran/benda terselip, bau, suara dan getaran tak biasa, mata pisau, komponen hilang/baut kendor, alat pengaman, lampu.",
-        "**Kondisi abnormal**: jangan memasukkan tangan ke mesin yang tersambung listrik (benda tersangkut tampak berhenti tetapi bisa berputar); tekan **tombol berhenti darurat (非常停止ボタン)** — hal terpenting: **hentikan mesin dulu**.",
-        "**Fail-safe (フェールセーフ)**: mesin berhenti otomatis saat pintu dibuka/rusak. **Foolproof (フールプルーフ)**: penutup pengaman mencegah tangan masuk karena lalai.",
-        "Memperbaiki konveyor: **matikan listrik**; pasang papan 'sedang diperbaiki'; kunci saklar. Rencanakan **inspeksi dan perawatan** walau sibuk; periksa alat pengaman."
-       ]
+       "h": "(4) Memakai mesin dengan benar",
+       "s": 0
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Kecelakaan besar banyak terjadi saat memakai mesin. Bekerjalah dengan teliti dan tenang.",
+       "s": 1
+      },
+      {
+       "h": "① Memakai mesin dengan memahami prosedur",
+       "s": 2
+      },
+      {
+       "p": "Pahami prosedur kerja dengan benar. Jika berdua mengoperasikan mesin, harus saling memberi aba-aba.",
+       "s": 3
+      },
+      {
+       "p": "Saat kurang orang, jangan memaksakan bekerja sendirian.",
+       "s": 4
+      },
+      {
+       "h": "② Pemeriksaan sebelum mulai kerja",
+       "s": 5
+      },
+      {
+       "p": "Sebelum mulai memakai peralatan atau mesin, pastikan tidak ada kelainan seperti berikut.",
+       "s": 6
+      },
+      {
+       "p": "Ini disebut **“始業前点検”** dan penting untuk produksi harian yang stabil.",
+       "s": 7
+      },
+      {
+       "ul": [
+        "Apakah ada kotoran atau benda terjepit."
+       ],
+       "s": 8
+      },
+      {
+       "ul": [
+        "Apakah ada bau aneh.",
+        "Apakah ada suara atau getaran tidak biasa.",
+        "Apakah mata cutter atau slicer gompal.",
+        "Apakah bagian yang seharusnya tidak bergerak jadi goyang.",
+        "Apakah ada komponen, baut, atau sekrup yang hilang.",
+        "Apakah alat pengaman berfungsi normal.",
+        "Apakah lampu menyala dan mati dengan normal."
+       ],
+       "s": 9
+      },
+      {
+       "h": "③ Patuhi penanganan saat ada kelainan",
+       "s": 10
+      },
+      {
+       "p": "Jika mesin berhenti karena gangguan, gangguannya perlu disingkirkan. Penanganan yang salah bisa menyebabkan kecelakaan besar.",
+       "s": 11
+      },
+      {
+       "ul": [
+        "a. **Jangan memasukkan tangan saat sakelar masih ON.** Jangan pernah memasukkan tangan ke mesin yang bergerak. Mesin yang tersumbat tampak berhenti, padahal mata pisau atau screw bisa berputar di bagian yang tak terlihat. Saat sumbatan diambil, mesin bisa bergerak lagi dan melilit tangan. Jangan lakukan."
+       ],
+       "s": 12
+      },
+      {
+       "p": "Mesin yang bergerak pelan tenaganya kuat dan bisa tidak berhenti walau melilit tangan, jadi jangan pernah memasukkan tangan.",
+       "s": 13
+      },
+      {
+       "p": "i. **Tombol berhenti darurat**: panel operasi punya tombol darurat; jika ditekan mesin langsung berhenti. Saat terjadi kelainan, yang paling penting adalah **“hentikan mesin dulu”**.",
+       "s": 14
+      },
+      {
+       "ul": [
+        "u. **Alat pengaman**: mesin dengan alat pengaman (※ fail-safe) berhenti otomatis saat pintu dibuka, sehingga gangguan bisa disingkirkan saat berhenti. Manfaatkan mekanisme ini."
+       ],
+       "s": 15
+      },
+      {
+       "p": "(※) Fail-safe (フェールセーフ)",
+       "s": 16
+      },
+      {
+       "p": "Mekanisme mesin berhenti otomatis saat komponen rusak atau produk tersumbat. Alat pengaman pada mesin juga termasuk fail-safe agar tidak salah menyentuh mesin yang bergerak.",
+       "s": 17
+      },
+      {
+       "ul": [
+        "e. **Matikan sakelar saat memperbaiki konveyor.** Bagian rantai dan gigi konveyor diberi penutup pengaman (※ foolproof) agar tangan tidak masuk. Banyak kecelakaan terjadi karena penutup dibuka tanpa mematikan listrik. Setelah dimatikan, gantung panel seperti “sedang diperbaiki” di sakelar agar tidak dinyalakan orang lain."
+       ],
+       "s": 18
+      },
+      {
+       "p": "(※) Foolproof (フールプルーフ)",
+       "s": 19
+      },
+      {
+       "p": "Mekanisme agar tidak terjadi kecelakaan walau orang lengah atau salah paham. Penutup pengaman adalah foolproof agar tangan tidak bisa masuk.",
+       "s": 20
+      },
+      {
+       "h": "④ Periksa dan rawat agar mesin bekerja normal",
+       "s": 21
+      },
+      {
+       "p": "Pemeriksaan dan perawatan (maintenance) penting agar mesin stabil dan mencegah kecelakaan. Buat jadwalnya dan lakukan walau produksi sibuk. Tiga hal penting:",
+       "s": 22
+      },
+      {
+       "ul": [
+        "Tampilkan “sedang diperiksa” di panel operasi agar orang lain tahu.",
+        "Kunci sakelar listrik agar tidak bisa dinyalakan.",
+        "Periksa juga alat pengaman."
+       ],
+       "s": 23
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -452,18 +806,18 @@
       },
       {
        "ul": [
-        "・{汚|よご}れがないか、{何|なに}かはさまっていないか。"
+        "{汚|よご}れがないか、{何|なに}かはさまっていないか。"
        ]
       },
       {
        "ul": [
-        "・{変|へん}な{臭|にお}いがしないか。",
-        "・いつもと{違|ちが}う{音|おと}がしないか、いつもと{違|ちが}う{振動|しんどう}がしないか。",
-        "・カッターやスライサーの{刃|は}がかけていないか。",
-        "・{動|うご}かないはずの{部品|ぶひん}や{設備|せつび}・{機械|きかい}のある{所|ところ}が、{動|うご}かないか。",
-        "・{足|た}りない{部品|ぶひん}はないか。ボルトやネジがなくなっている{所|ところ}はないか。",
-        "・…{始業前点検|しぎょうまえてんけん}で{動作確認|どうさかくにん}をおこなうことになっている{安全装置|あんぜんそうち}は、{正常|せいじょう}に{働|はたら}くか。",
-        "・ランプは、{正常|せいじょう}に{点灯|てんとう}・{消灯|しょうとう}できるか。"
+        "{変|へん}な{臭|にお}いがしないか。",
+        "いつもと{違|ちが}う{音|おと}がしないか、いつもと{違|ちが}う{振動|しんどう}がしないか。",
+        "カッターやスライサーの{刃|は}がかけていないか。",
+        "{動|うご}かないはずの{部品|ぶひん}や{設備|せつび}・{機械|きかい}のある{所|ところ}が、{動|うご}かないか。",
+        "{足|た}りない{部品|ぶひん}はないか。ボルトやネジがなくなっている{所|ところ}はないか。",
+        "{始業前点検|しぎょうまえてんけん}で{動作確認|どうさかくにん}をおこなうことになっている{安全装置|あんぜんそうち}は、{正常|せいじょう}に{働|はたら}くか。",
+        "ランプは、{正常|せいじょう}に{点灯|てんとう}・{消灯|しょうとう}できるか。"
        ]
       },
       {
@@ -481,12 +835,7 @@
        "p": "また、ゆっくり{動|うご}いている{機械|きかい}は、{動|うご}く{力|ちから}が{強|つよ}くて、{巻|ま}き{込|こ}まれても{止|と}まらないことがあるので、{絶対|ぜったい}に{手|て}を{入|い}れてはいけません。"
       },
       {
-       "ul": [
-        "イ．{非常停止|ひじょうていし}ボタンを{使|つか}う{操作盤|そうさばん}には{非常停止|ひじょうていし}ボタンがついています。このボタンを{押|お}すと、すぐに{機械|きかい}が{止|と}まります。{異常|いじょう}なことが{起|お}こったときに{一番|いちばん}"
-       ]
-      },
-      {
-       "p": "{大切|たいせつ}なことは、「まず{機械|きかい}を{止|と}める」ことです。"
+       "p": "イ．{非常停止|ひじょうていし}ボタンを{使|つか}う{操作盤|そうさばん}には{非常停止|ひじょうていし}ボタンがついています。このボタンを{押|お}すと、すぐに{機械|きかい}が{止|と}まります。{異常|いじょう}なことが{起|お}こったときに{一番|いちばん}{大切|たいせつ}なことは、「まず{機械|きかい}を{止|と}める」ことです。"
       },
       {
        "ul": [
@@ -494,7 +843,7 @@
        ]
       },
       {
-       "p": "（※）フェールセーフ（fail…safe）"
+       "p": "（※）フェールセーフ（fail safe）"
       },
       {
        "p": "{部品|ぶひん}が{壊|こわ}れたり、{製品|せいひん}がつまったりしたときに、{機械|きかい}が{自動的|じどうてき}に{止|と}まる{仕組|しく}みを「フェールセーフ」と{言|い}います。{機械|きかい}についている{安全装置|あんぜんそうち}も、{動|うご}いている{機械|きかい}を{間違|まちが}って{触|さわ}らないためのフェールセーフの{仕組|しく}みです。"
@@ -505,7 +854,7 @@
        ]
       },
       {
-       "p": "（※）フールプルーフ（fool…proof）"
+       "p": "（※）フールプルーフ（fool proof）"
       },
       {
        "p": "{人|ひと}がうっかりしたり、{思|おも}い{違|ちが}いをしたりすることがあっても、{災害|さいがい}にならないように{工夫|くふう}された{仕組|しく}みを「フールプルーフ」と{言|い}います。{安全|あんぜん}カバーは、{手|て}は{入|はい}らないようにするためのフールプルーフの{仕組|しく}みです。"
@@ -518,9 +867,9 @@
       },
       {
        "ul": [
-        "・…{機械|きかい}の{操作|そうさ}パネルに「{点検整備中|てんけんせいびちゅう}」と{表示|ひょうじ}して、{他|ほか}の{人|ひと}にもわかるようにする。",
-        "・{電源|でんげん}のスイッチにカギをかけて{動|うご}かなくする。",
-        "・{安全装置|あんぜんそうち}も{必|かなら}ず{点検|てんけん}する。"
+        "{機械|きかい}の{操作|そうさ}パネルに「{点検整備中|てんけんせいびちゅう}」と{表示|ひょうじ}して、{他|ほか}の{人|ひと}にもわかるようにする。",
+        "{電源|でんげん}のスイッチにカギをかけて{動|うご}かなくする。",
+        "{安全装置|あんぜんそうち}も{必|かなら}ず{点検|てんけん}する。"
        ]
       }
      ]
@@ -529,9 +878,11 @@
      "id": {
       "core": "Hentikan mesin sebelum menangani masalah; pakai fail-safe dan foolproof.",
       "points": [
-       "始業前点検 setiap hari.",
-       "Kunci saklar saat perbaikan.",
-       "Tombol darurat menghentikan mesin dulu."
+       "Kecelakaan besar banyak terjadi saat memakai mesin; bekerja teliti dan tenang. Berdua → saling memberi aba-aba; jika kurang orang jangan bekerja sendirian.",
+       "**Pemeriksaan sebelum mulai (始業前点検)**: kotoran/benda terselip, bau, suara dan getaran tak biasa, mata pisau, komponen hilang/baut kendor, alat pengaman, lampu.",
+       "**Kondisi abnormal**: jangan memasukkan tangan ke mesin yang tersambung listrik (benda tersangkut tampak berhenti tetapi bisa berputar); tekan **tombol berhenti darurat (非常停止ボタン)** — hal terpenting: **hentikan mesin dulu**.",
+       "**Fail-safe (フェールセーフ)**: mesin berhenti otomatis saat pintu dibuka/rusak. **Foolproof (フールプルーフ)**: penutup pengaman mencegah tangan masuk karena lalai.",
+       "Memperbaiki konveyor: **matikan listrik**; pasang papan 'sedang diperbaiki'; kunci saklar. Rencanakan **inspeksi dan perawatan** walau sibuk; periksa alat pengaman."
       ],
       "avoid": [
        "Memasukkan tangan ke mesin yang hidup."
@@ -564,14 +915,72 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "Saat memakai deterjen/bahan kimia: pakai kacamata, sarung tangan, celemek; APD di tempat mudah diraih. **Detergen klorin + asam** tidak boleh dicampur (gas klorin beracun). Alkohol disinfektan jauh dari oven/fryer (kebakaran).",
-        "**Kondisi abnormal**: ① pastikan apa yang terjadi dan **beri tahu sekitar dengan suara keras**; ② bila bisa, **tekan tombol darurat**; ③ ikuti perintah penanggung jawab, jangan bertindak sendiri.",
-        "**Ada korban**: jangan mendekat tergesa — penolong bisa ikut celaka (**二次災害**); lakukan langkah ①–③. Latihan evakuasi dan tombol darurat dilakukan rutin."
-       ]
+       "h": "(5) Hati-hati pada pekerjaan dengan deterjen dan bahan kimia",
+       "s": 0
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Saat memakai deterjen dan bahan kimia, perhatikan hal berikut.",
+       "s": 1
+      },
+      {
+       "ul": [
+        "Pakai alat pelindung (kacamata, sarung tangan, celemek) agar tidak kena mata atau tangan.",
+        "Letakkan alat pelindung di tempat yang mudah dipakai.",
+        "**Mencampur deterjen klorin dengan deterjen asam menghasilkan gas klorin beracun.** Patuhi aturan pemakaian.",
+        "Alkohol disinfektan jangan diletakkan dekat mesin panas seperti oven atau fryer karena bisa terbakar."
+       ],
+       "s": 2
+      },
+      {
+       "h": "3. Penanganan saat terjadi kondisi abnormal atau kecelakaan kerja",
+       "s": 3
+      },
+      {
+       "h": "(1) Saat terjadi kondisi abnormal",
+       "s": 4
+      },
+      {
+       "p": "Jika menyadari ada yang tidak normal, lakukan berikut.",
+       "s": 5
+      },
+      {
+       "p": "① Pastikan apa yang terjadi, lalu beri tahu penanggung jawab dan pekerja di sekitar dengan suara keras.",
+       "s": 6
+      },
+      {
+       "p": "② Jika bisa memutuskan sendiri, hentikan mesin, misalnya dengan tombol darurat bila perlu.",
+       "s": 7
+      },
+      {
+       "h": "③ Bertindak sesuai instruksi penanggung jawab. Jangan bertindak sendiri.",
+       "s": 8
+      },
+      {
+       "h": "(2) Saat terjadi kecelakaan kerja",
+       "s": 9
+      },
+      {
+       "p": "Saat terjadi kecelakaan (menemukan orang terluka atau tergeletak), **jangan mendekat dengan panik**, karena penolong bisa ikut celaka (disebut **“kecelakaan sekunder” 二次災害**). Selanjutnya sama dengan (1).",
+       "s": 10
+      },
+      {
+       "p": "① Pastikan apa yang terjadi, lalu beri tahu sekitar dengan suara keras.",
+       "s": 11
+      },
+      {
+       "p": "② Jika bisa memutuskan sendiri, hentikan mesin, misalnya dengan tombol darurat bila perlu.",
+       "s": 12
+      },
+      {
+       "p": "③ Bertindak sesuai instruksi penanggung jawab. Jangan bertindak sendiri.",
+       "s": 13
+      },
+      {
+       "p": "Agar bisa bertindak benar saat darurat, latihan rutin penting: evakuasi kebakaran, evakuasi bencana lain, dan latihan menekan tombol darurat.",
+       "s": 14
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -583,10 +992,10 @@
       },
       {
        "ul": [
-        "・…{洗剤|せんざい}や{薬剤|やくざい}が{目|め}に{入|はい}ったり{手|て}についたりしないように、{保護|ほご}メガネや{手|て}{袋|ぶく}、エプロンなどの{安全保護具|あんぜんほごぐ}を{着用|ちゃくよう}します。",
-        "・{安全保護具|あんぜんほごぐ}は、いつも{使|つか}いやすい{場所|ばしょ}に{置|お}きます。",
-        "・…{塩素系|えんそけい}の{洗剤|せんざい}と{酸性洗剤|さんせいせんざい}を{混|ま}ぜて{同時|どうじ}に{使|つか}うと、{有毒|ゆうどく}な{塩素|えんそ}ガスが{発生|はっせい}して{危険|きけん}です。{洗剤|せんざい}を{使|つか}うルールを{守|まも}ってください。",
-        "・…{消毒用|しょうどくよう}アルコールは、オーブンやフライヤーなどの{高温|こうおん}になる{機械|きかい}の{近|ちか}くに{置|お}いてはいけません。アルコールに{火|ひ}がついて{火災|かさい}が{起|お}こることがあります。"
+        "{洗剤|せんざい}や{薬剤|やくざい}が{目|め}に{入|はい}ったり{手|て}についたりしないように、{保護|ほご}メガネや{手|て}{袋|ぶく}、エプロンなどの{安全保護具|あんぜんほごぐ}を{着用|ちゃくよう}します。",
+        "{安全保護具|あんぜんほごぐ}は、いつも{使|つか}いやすい{場所|ばしょ}に{置|お}きます。",
+        "{塩素系|えんそけい}の{洗剤|せんざい}と{酸性洗剤|さんせいせんざい}を{混|ま}ぜて{同時|どうじ}に{使|つか}うと、{有毒|ゆうどく}な{塩素|えんそ}ガスが{発生|はっせい}して{危険|きけん}です。{洗剤|せんざい}を{使|つか}うルールを{守|まも}ってください。",
+        "{消毒用|しょうどくよう}アルコールは、オーブンやフライヤーなどの{高温|こうおん}になる{機械|きかい}の{近|ちか}くに{置|お}いてはいけません。アルコールに{火|ひ}がついて{火災|かさい}が{起|お}こることがあります。"
        ]
       },
       {
@@ -599,46 +1008,28 @@
        "p": "{何|なに}か{異常|いじょう}に{気|き}がついたときは、{次|つぎ}のように{対応|たいおう}をします。"
       },
       {
-       "h": "①……{何|なに}が{起|お}こっているかを{確認|かくにん}し、{周|まわ}りにいる{責任者|せきにんしゃ}や{作業者|さぎょうしゃ}に{大|おお}きな{声|こえ}で"
+       "p": "①{何|なに}が{起|お}こっているかを{確認|かくにん}し、{周|まわ}りにいる{責任者|せきにんしゃ}や{作業者|さぎょうしゃ}に{大|おお}きな{声|こえ}で{知|し}らせます。"
       },
       {
-       "p": "{知|し}らせます。"
+       "p": "②{自分|じぶん}で{判断|はんだん}できるときは、{必要|ひつよう}に{応|おう}じて{緊急停止|きんきゅうていし}ボタンを{押|お}すなどして{動|うご}いている{機械|きかい}を{止|と}めます。"
       },
       {
-       "h": "②……{自分|じぶん}で{判断|はんだん}できるときは、{必要|ひつよう}に{応|おう}じて{緊急停止|きんきゅうていし}ボタンを{押|お}すなどして"
-      },
-      {
-       "p": "{動|うご}いている{機械|きかい}を{止|と}めます。"
-      },
-      {
-       "h": "③……{責任者|せきにんしゃ}の{指示|しじ}に{従|したが}って{対応|たいおう}します。{一人|ひとり}で{勝手|かって}な{行動|こうどう}をしてはいけません。"
+       "h": "③{責任者|せきにんしゃ}の{指示|しじ}に{従|したが}って{対応|たいおう}します。{一人|ひとり}で{勝手|かって}な{行動|こうどう}をしてはいけません。"
       },
       {
        "h": "（２）{労働災害|ろうどうさいがい}が{起|お}こったとき"
       },
       {
-       "p": "{労働災害|ろうどうさいがい}が{起|お}こったとき（ケガをした{人|ひと}や{倒|たお}れている{人|ひと}を{見|み}つけたとき）、"
+       "p": "{労働災害|ろうどうさいがい}が{起|お}こったとき（ケガをした{人|ひと}や{倒|たお}れている{人|ひと}を{見|み}つけたとき）、あわてて{近|ちか}づいてはいけません。{助|たす}けようとした{人|ひと}も{労働災害|ろうどうさいがい}に{合|あ}ってしまうことがあるからです（これを「{二次災害|にじさいがい}」と{言|い}います）。そして、{次|つぎ}におこなうことは、「（１）{異常事態|いじょうじたい}が{起|お}きたとき」と{同|おな}じです。"
       },
       {
-       "p": "あわてて{近|ちか}づいてはいけません。{助|たす}けようとした{人|ひと}も{労働災害|ろうどうさいがい}に{合|あ}ってしまうことがあるからです（これを「{二次災害|にじさいがい}」と{言|い}います）。そして、{次|つぎ}におこなうことは、「（１）{異常事態|いじょうじたい}が{起|お}きたとき」と{同|おな}じです。"
+       "p": "①{何|なに}が{起|お}こっているかを{確認|かくにん}し、{周|まわ}りにいる{責任者|せきにんしゃ}や{作業者|さぎょうしゃ}に{大|おお}きな{声|こえ}で{知|し}らせます。"
       },
       {
-       "h": "①……{何|なに}が{起|お}こっているかを{確認|かくにん}し、{周|まわ}りにいる{責任者|せきにんしゃ}や{作業者|さぎょうしゃ}に{大|おお}きな{声|こえ}で"
+       "p": "②{自分|じぶん}で{判断|はんだん}できるときは、{必要|ひつよう}に{応|おう}じて{緊急停止|きんきゅうていし}ボタンを{押|お}すなどして{動|うご}いている{機械|きかい}を{止|と}めます。"
       },
       {
-       "p": "{知|し}らせます。"
-      },
-      {
-       "h": "②……{自分|じぶん}で{判断|はんだん}できるときは、{必要|ひつよう}に{応|おう}じて{緊急停止|きんきゅうていし}ボタンを{押|お}すなどして"
-      },
-      {
-       "p": "{動|うご}いている{機械|きかい}を{止|と}めます。"
-      },
-      {
-       "h": "③……{責任者|せきにんしゃ}の{指示|しじ}に{従|したが}って{対応|たいおう}します。{一人|ひとり}で{勝手|かって}な{行動|こうどう}をしてはいけませ"
-      },
-      {
-       "p": "ん。"
+       "p": "③{責任者|せきにんしゃ}の{指示|しじ}に{従|したが}って{対応|たいおう}します。{一人|ひとり}で{勝手|かって}な{行動|こうどう}をしてはいけません。"
       },
       {
        "p": "{異常事態|いじょうじたい}や{労働災害|ろうどうさいがい}が{起|お}こったときに{正|ただ}しく{行動|こうどう}するためには、{日頃|ひごろ}から{訓練|くんれん}することが{重要|じゅうよう}です。{火災|かさい}の{避難訓練|ひなんくんれん}、その{他|ほか}の{災害|さいがい}を{想定|そうてい}した{避難訓|ひなんくん}{練|れん}、{緊急停止|きんきゅうていし}ボタンを{押|お}す{訓練|くんれん}などを、{定期的|ていきてき}にします。"
@@ -649,9 +1040,9 @@
      "id": {
       "core": "Hindari mencampur bahan kimia; saat kecelakaan jangan mendekat tergesa.",
       "points": [
-       "Klorin + asam = gas beracun.",
-       "Beri tahu sekitar, hentikan mesin, ikuti perintah.",
-       "Penolong bisa jadi korban kedua."
+       "Saat memakai deterjen/bahan kimia: pakai kacamata, sarung tangan, celemek; APD di tempat mudah diraih. **Detergen klorin + asam** tidak boleh dicampur (gas klorin beracun). Alkohol disinfektan jauh dari oven/fryer (kebakaran).",
+       "**Kondisi abnormal**: ① pastikan apa yang terjadi dan **beri tahu sekitar dengan suara keras**; ② bila bisa, **tekan tombol darurat**; ③ ikuti perintah penanggung jawab, jangan bertindak sendiri.",
+       "**Ada korban**: jangan mendekat tergesa — penolong bisa ikut celaka (**二次災害**); lakukan langkah ①–③. Latihan evakuasi dan tombol darurat dilakukan rutin."
       ],
       "avoid": [
        "Mencampur deterjen klorin dengan asam."
@@ -683,14 +1074,110 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "Pelajari **kasus kecelakaan** di dalam dan di luar perusahaan.",
-        "**ヒヤリ・ハット**: nyaris celaka. **Hukum Heinrich (ハインリッヒの法則)**: 1 kecelakaan berat : 29 ringan : **300 nyaris celaka**. Laporkan sebanyak mungkin, sekecil apa pun; dicatat dan dibagi untuk perbaikan.",
-        "**KYT (危険予知訓練)**: melatih menemukan bahaya tersembunyi sebelum terjadi, dan cara mencegahnya. Contoh: air panas masuk sepatu bot, forklift muncul, tumpukan barang jatuh, lantai licin (es di depan freezer, minyak di dapur), api kompor mati dan gas menyebar."
-       ]
+       "h": "4. Melatih kemampuan menyadari bahaya",
+       "s": 0
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Bagi pekerja belum terampil, kemampuan menyadari bahaya penting untuk mencegah kecelakaan. Latih kemampuan ini, dan jika menyadari ada bahaya di tempat kerja, laporkan ke penanggung jawab.",
+       "s": 1
+      },
+      {
+       "h": "(1) Belajar dari kasus kecelakaan",
+       "s": 2
+      },
+      {
+       "p": "Mengetahui kasus kecelakaan di industri makanan dan minuman sangat penting. Pelajari kasus yang diperkenalkan perusahaan, dan bekerjalah agar tidak menimbulkan atau mengalami kecelakaan yang sama.",
+       "s": 3
+      },
+      {
+       "h": "① Mengetahui kasus di dalam perusahaan",
+       "s": 4
+      },
+      {
+       "p": "Kasus di perusahaan sendiri adalah contoh terpenting karena dekat dan mudah dipahami bagi yang memakai peralatan dan melakukan pekerjaan sama. Pelajari dan ingat.",
+       "s": 5
+      },
+      {
+       "h": "② Belajar dari kasus di luar perusahaan",
+       "s": 6
+      },
+      {
+       "p": "Kasus dari luar perusahaan juga kadang diperkenalkan. Walau tempatnya beda, bahaya serupa mungkin ada, sehingga berguna untuk mencegah kejadian yang sama.",
+       "s": 7
+      },
+      {
+       "h": "(2) Ikut kegiatan hiyari-hatto",
+       "s": 8
+      },
+      {
+       "p": "Kadang saat bekerja kita hampir saja terluka. Ini disebut “hiyari” atau “hatto” (kaget, nyaris celaka).",
+       "s": 9
+      },
+      {
+       "p": "**Hukum Heinrich**: di balik 1 kecelakaan berat terdapat 29 kecelakaan ringan dan 300 kejadian nyaris celaka tanpa luka (hiyari-hatto) dengan penyebab yang sama.",
+       "s": 10
+      },
+      {
+       "p": "Menurut hukum ini, jika hiyari-hatto berkurang, kecelakaan besar akan sulit terjadi.",
+       "s": 11
+      },
+      {
+       "p": "Karena itu **“kegiatan hiyari-hatto”** dilakukan: saling melaporkan pengalaman, mencatat, membagikan ke semua pekerja dan penanggung jawab, memikirkan bersama penyebab dan pencegahannya, lalu memperbaiki pabrik.",
+       "s": 12
+      },
+      {
+       "p": "Yang penting mengeluarkan sebanyak mungkin pengalaman nyaris celaka, termasuk hal kecil, tanpa menganggap sepele. Dengan begitu perbaikan berjalan dan pabrik makin aman.",
+       "s": 13
+      },
+      {
+       "h": "(3) Ikut latihan prediksi bahaya (KYT)",
+       "s": 14
+      },
+      {
+       "p": "KYT adalah latihan agar bisa menyadari bahaya apa ada di mana, tanpa harus mengalaminya sendiri. Sebelum mulai kerja atau belajar pekerjaan baru, pikirkan bahaya tersembunyi, lalu bagaimana mencegah kecelakaannya. Disebut KYT dari Kiken Yochi Training.",
+       "s": 15
+      },
+      {
+       "ul": [
+        "Orang: mungkin terjepit, terlilit, jatuh, tertimpa, terbakar, tersetrum",
+        "Benda: mungkin bergerak, berputar, terlempar, jatuh, roboh, terbakar, bocor"
+       ],
+       "s": 16
+      },
+      {
+       "p": "(Dari “Manual keselamatan dan kesehatan untuk pekerja belum terampil”, Kementerian Kesehatan, Tenaga Kerja, dan Kesejahteraan)",
+       "s": 17
+      },
+      {
+       "p": "Ada berbagai cara KYT, misalnya menunjukkan foto atau ilustrasi mesin yang beroperasi dan postur pekerja, lalu tiap orang menjawab bahayanya. Berikut contoh latihan agar selalu waspada dengan berpikir “mungkin ada bahaya”.",
+       "s": 18
+      },
+      {
+       "p": "Air panas mungkin masuk ke sepatu bot dan membakar kaki.",
+       "s": 19
+      },
+      {
+       "p": "Forklift mungkin muncul lalu menabrak.",
+       "s": 20
+      },
+      {
+       "p": "Barang yang ditumpuk mungkin runtuh.",
+       "s": 21
+      },
+      {
+       "p": "Lantai depan pintu freezer mungkin berlapis es tipis dan licin.",
+       "s": 22
+      },
+      {
+       "p": "Lantai dapur mungkin licin karena minyak.",
+       "s": 23
+      },
+      {
+       "p": "Api kompor gas untuk rebusan mungkin padam tanpa disadari dan gas menyebar.",
+       "s": 24
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -698,10 +1185,7 @@
        "h": "４．{危険|きけん}に{気|き}がつく{力|ちから}をつける"
       },
       {
-       "p": "{未熟練作業者|みじゅくれんさぎょうしゃ}は、{危険|きけん}に{気|き}がつく{力|ちから}をつけることが、{労働災害|ろうどうさいがい}の{予防|よぼう}のために{大切|たいせつ}です。この{力|ちから}を{身|み}につけて、{職場|しょくば}で{危険|きけん}があると{気|き}がついたこと"
-      },
-      {
-       "p": "があれば、{責任者|せきにんしゃ}に{報告|ほうこく}します。"
+       "p": "{未熟練作業者|みじゅくれんさぎょうしゃ}は、{危険|きけん}に{気|き}がつく{力|ちから}をつけることが、{労働災害|ろうどうさいがい}の{予防|よぼう}のために{大切|たいせつ}です。この{力|ちから}を{身|み}につけて、{職場|しょくば}で{危険|きけん}があると{気|き}がついたことがあれば、{責任者|せきにんしゃ}に{報告|ほうこく}します。"
       },
       {
        "h": "（１）{労働災害|ろうどうさいがい}の{事例|じれい}を{学|まな}ぶ"
@@ -725,10 +1209,10 @@
        "h": "（２）ヒヤリ・ハット{活動|かつどう}に{参加|さんか}する"
       },
       {
-       "p": "{作業|さぎょう}をしていて、もう{少|すこ}しでケガをするところだった、ということがあります。これを「ヒヤリとした」 ハインリッヒの{法則|ほうそく}「ハッとした」と{言|い}います。"
+       "p": "{作業|さぎょう}をしていて、もう{少|すこ}しでケガをするところだった、ということがあります。これを「ヒヤリとした」「ハッとした」と{言|い}います。"
       },
       {
-       "p": "1{重|おも}い{災害|さいがい}１つの{大|おお}きな{労働災害|ろうどうさいがい}が{起|お}こるまでに、{同|おな}じ{原因|げんいん} 29{軽|かる}いケガで、{軽|かる}いケガや{小|ちい}さな{災害|さいがい}が29{件|けん}、ケガはなく{災害|さいがい}300にならなかったヒヤリ・ハットが300件起こってい ヒヤリ・ハットしたことるという{法則|ほうそく}があるといわれています。これを「ハインリッヒの{法則|ほうそく}」と{言|い}います。"
+       "p": "**ハインリッヒの{法則|ほうそく}**：1つの{大|おお}きな{労働災害|ろうどうさいがい}が{起|お}こるまでに、{同|おな}じ{原因|げんいん}で、{軽|かる}いケガや{小|ちい}さな{災害|さいがい}が29{件|けん}、ケガにならなかったヒヤリ・ハットが300{件|けん}{起|お}こっているという{法則|ほうそく}があるといわれています。"
       },
       {
        "p": "ハインリッヒの{法則|ほうそく}を{使|つか}って{考|かんが}えると、ヒヤリ・ハットが{少|すく}なくなれば、{大|おお}きな{労働災害|ろうどうさいがい}が{起|お}こりにくくなります。"
@@ -743,7 +1227,7 @@
        "h": "（３）{危険予知訓練|きけんよちくんれん}（KYT）に{参加|さんか}する"
       },
       {
-       "p": "{危険予知訓練|きけんよちくんれん}は、ヒヤリ・ハットのように{実際|じっさい}に{体験|たいけん}しなくても、{作業場|さぎょうじょう}や{作業|さぎょう}のどこに、どのような{危険|きけん}があるか、{気|き}がつくようになるための{訓練|くんれん}です。まず、{仕事|しごと}を{始|はじ}める{前|まえ}や{新|あたら}しい{作業|さぎょう}を{学|まな}ぶときに、どのような{危険|きけん}がかくれているか（{潜在的|せんざいてき}な{危険|きけん}）を{考|かんが}えます。そして、どうすればその{危険|きけん}から{起|お}こる{労働災害|ろうどうさいがい}を{防|ふせ}ぐことができるかを{考|かんが}える{力|ちから}をつける{訓練|くんれん}です。{危|き}{険予知訓練|けんよちくんれん}（Kiken…Yochi…Training）の{初|は}めの{文字|もじ}をとって、ＫＹＴという"
+       "p": "{危険予知訓練|きけんよちくんれん}は、ヒヤリ・ハットのように{実際|じっさい}に{体験|たいけん}しなくても、{作業場|さぎょうじょう}や{作業|さぎょう}のどこに、どのような{危険|きけん}があるか、{気|き}がつくようになるための{訓練|くんれん}です。まず、{仕事|しごと}を{始|はじ}める{前|まえ}や{新|あたら}しい{作業|さぎょう}を{学|まな}ぶときに、どのような{危険|きけん}がかくれているか（{潜在的|せんざいてき}な{危険|きけん}）を{考|かんが}えます。そして、どうすればその{危険|きけん}から{起|お}こる{労働災害|ろうどうさいがい}を{防|ふせ}ぐことができるかを{考|かんが}える{力|ちから}をつける{訓練|くんれん}です。{危|き}{険予知訓練|けんよちくんれん}（Kiken Yochi Training）の{初|は}めの{文字|もじ}をとって、ＫＹＴということもあります。"
       },
       {
        "ul": [
@@ -755,31 +1239,25 @@
        "p": "{厚生労働省|こうせいろうどうしょう}「{未熟練労働者|みじゅくれんろうどうしゃ}に{対|たい}する{安全衛生|あんぜんえいせい}マニュアル」…より"
       },
       {
-       "p": "こともあります。"
+       "p": "{危険予知訓練|きけんよちくんれん}には、{運転中|うんてんちゅう}の{設備|せつび}や{機械|きかい}の{様子|ようす}、{作業者|さぎょうしゃ}の{服装|ふくそう}や{姿勢|しせい}などを{写真|しゃしん}やイラストで{示|しめ}して、どこにどんな{危険|きけん}があるかを{一人|ひとり}ひとりに{答|こた}えさせるなど、いろいろな{方法|ほうほう}があります。{次|つぎ}は、いつも「（そんな{危険|きけん}がある）かもしれない」と{感|かん}じて、{警戒|けいかい}できるようになるための{訓練|くんれん}の{事例|じれい}です。"
       },
       {
-       "p": "{危険予知訓練|きけんよちくんれん}には、{運転中|うんてんちゅう}の{設備|せつび}や{機械|きかい}の{様子|ようす}、{作業者|さぎょうしゃ}の{服装|ふくそう}や{姿勢|しせい}などを{写真|しゃしん}やイラストで{示|しめ}して、どこにどんな{危険|きけん}があるかを{一人|ひとり}ひとりに{答|こた}えさせるなど、いろいろな{方法|ほうほう}があります。{次|つぎ}は、いつも「（そんな{危険|きけん}がある）"
+       "p": "{熱|あつ}い{湯|ゆ}が{長靴|ながぐつ}の{中|なか}に{入|はい}って、やけどするかもしれない。"
       },
       {
-       "p": "かもしれない」と{感|かん}じて、{警戒|けいかい}できるようになるための{訓練|くんれん}の{事例|じれい}です。"
+       "p": "フォークリフトが{出|で}てきて、ぶつかるかもしれない。"
       },
       {
-       "p": "◦…{熱|あつ}い{湯|ゆ}が{長靴|ながぐつ}の{中|なか}に{入|はい}って、やけどするかもしれない。"
+       "p": "{積|つ}まれた{荷物|にもつ}が、くずれて{落|お}ちるかもしれない。"
       },
       {
-       "p": "◦…フォークリフトが{出|で}てきて、ぶつかるかもしれない。"
+       "p": "{冷凍庫|れいとうこ}の{入|い}り{口|ぐち}の{前|まえ}の{床|ゆか}には、うすい{氷|こおり}ができていて、{滑|すべ}るかもしれない。"
       },
       {
-       "p": "◦…{積|つ}まれた{荷物|にもつ}が、くずれて{落|お}ちるかもしれない。"
+       "p": "{調理場|ちょうりば}の{床|ゆか}は、{油|あぶら}で{汚|よご}れていて、{滑|すべ}るかもしれない。"
       },
       {
-       "p": "◦……{冷凍庫|れいとうこ}の{入|い}り{口|ぐち}の{前|まえ}の{床|ゆか}には、うすい{氷|こおり}ができていて、{滑|すべ}るかもしれない。"
-      },
-      {
-       "p": "◦…{調理場|ちょうりば}の{床|ゆか}は、{油|あぶら}で{汚|よご}れていて、{滑|すべ}るかもしれない。"
-      },
-      {
-       "p": "◦……{煮物|にもの}を{作|つく}っているガスコンロの{火|ひ}が、{気|き}がつかないうちに{消|き}えて、ガスが{室内|しつない}に{広|ひろ}がっているかもしれない。"
+       "p": "{煮物|にもの}を{作|つく}っているガスコンロの{火|ひ}が、{気|き}がつかないうちに{消|き}えて、ガスが{室内|しつない}に{広|ひろ}がっているかもしれない。"
       }
      ]
     },
@@ -787,9 +1265,9 @@
      "id": {
       "core": "Laporkan nyaris celaka dan latih memprediksi bahaya.",
       "points": [
-       "Heinrich 1:29:300.",
-       "Laporkan semua nyaris celaka.",
-       "KYT = prediksi bahaya."
+       "Pelajari **kasus kecelakaan** di dalam dan di luar perusahaan.",
+       "**ヒヤリ・ハット**: nyaris celaka. **Hukum Heinrich (ハインリッヒの法則)**: 1 kecelakaan berat : 29 ringan : **300 nyaris celaka**. Laporkan sebanyak mungkin, sekecil apa pun; dicatat dan dibagi untuk perbaikan.",
+       "**KYT (危険予知訓練)**: melatih menemukan bahaya tersembunyi sebelum terjadi, dan cara mencegahnya. Contoh: air panas masuk sepatu bot, forklift muncul, tumpukan barang jatuh, lantai licin (es di depan freezer, minyak di dapur), api kompor mati dan gas menyebar."
       ],
       "avoid": [
        "Merasa laporan kecil tidak penting."
@@ -822,47 +1300,454 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "**Jatuh**: lantai basah (lap sampai kering); kotak kosong di jalur dan membawa tumpukan kotak (jangan simpan barang di jalur, cek jalur, bawa jumlah yang masih terlihat jalan)."
-       ]
+       "h": "5. Contoh nyaris celaka dan pencegahan kecelakaan utama",
+       "s": 0
+      },
+      {
+       "h": "(1) Jatuh/terpeleset",
+       "s": 1
+      },
+      {
+       "p": "Kasus 1",
+       "s": 2
+      },
+      {
+       "h": "[Situasi]",
+       "s": 3
       },
       {
        "ul": [
-        "**Terjepit/terlilit**: membuka penutup tanpa menekan tombol berhenti; membersihkan konveyor yang hidup → hentikan dan pastikan berhenti total."
-       ]
+        "Saat berjalan membawa nampan dengan dua tangan, hampir jatuh karena terpeleset di lantai basah."
+       ],
+       "s": 4
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 5
       },
       {
        "ul": [
-        "**Teriris**: memakai tangan menekan roti di slicer → pakai **papan pendorong**; memotong ikan beku tanpa **sarung tangan tahan sayatan**."
-       ]
+        "Air di lantai tidak dilap sampai bersih."
+       ],
+       "s": 6
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 7
       },
       {
        "ul": [
-        "**Jatuh dari tinggi**: tangga lipat tanpa pengunci pembuka → pasang pengunci, satu tangan bebas, dua orang bila barang besar."
-       ]
+        "Jika lantai basah, lap airnya sampai bersih."
+       ],
+       "s": 8
+      },
+      {
+       "p": "Kasus 2",
+       "s": 9
+      },
+      {
+       "h": "[Situasi]",
+       "s": 10
       },
       {
        "ul": [
-        "**Luka bakar**: pelat oven → pakai sarung tangan pelindung, cek suhu dulu."
-       ]
+        "Saat berjalan di parkiran menuju truk membawa kotak roti dengan dua tangan, tersandung kotak kosong di jalur dan hampir jatuh."
+       ],
+       "s": 11
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 12
       },
       {
        "ul": [
-        "**Nyeri pinggang**: dekatkan tubuh, tekuk lutut, bangun pelan; pakai troli."
-       ]
+        "Ada kotak kosong di jalur.",
+        "Kotak roti ditumpuk sehingga kaki sulit terlihat.",
+        "Keamanan jalur kurang diperiksa."
+       ],
+       "s": 13
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 14
       },
       {
        "ul": [
-        "**Sengatan panas**: istirahat, air dan garam, pakaian menyerap keringat. Gejala: lapor, pindah ke tempat sejuk, istirahat, longgarkan pakaian dan dinginkan leher/ketiak/pangkal paha, minum air garam/sports drink."
-       ]
+        "Jangan meninggalkan barang di jalur, termasuk barang kerja.",
+        "Periksa keamanan jalur sebelum mulai kerja.",
+        "Bawa tumpukan kotak sebanyak yang masih terlihat depan."
+       ],
+       "s": 15
+      },
+      {
+       "h": "(2) Terjepit/terlilit",
+       "s": 16
+      },
+      {
+       "p": "Kasus 1",
+       "s": 17
+      },
+      {
+       "h": "[Situasi]",
+       "s": 18
       },
       {
        "ul": [
-        "**Tabrakan**: forklift **berhenti sejenak** di pintu gudang dan **tunjuk-sebut**."
-       ]
+        "Mesin lini pengemasan berhenti karena produk tersumbat. Penutup dibuka tanpa menekan tombol berhenti; saat mengambil sumbatan mesin tiba-tiba bergerak dan tangan hampir terjepit."
+       ],
+       "s": 19
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "h": "[Penyebab]",
+       "s": 20
+      },
+      {
+       "ul": [
+        "Tombol berhenti tidak ditekan dan tidak dipastikan lini berhenti total.",
+        "Tidak ada alat pengaman yang menghentikan mesin otomatis saat penutup dibuka."
+       ],
+       "s": 21
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 22
+      },
+      {
+       "ul": [
+        "Pasang alat pengaman yang menghentikan mesin saat penutup dibuka.",
+        "Tekan tombol berhenti dan pastikan berhenti sebelum mulai."
+       ],
+       "s": 23
+      },
+      {
+       "p": "Kasus 2",
+       "s": 24
+      },
+      {
+       "h": "[Situasi]",
+       "s": 25
+      },
+      {
+       "ul": [
+        "Membersihkan konveyor tanpa menghentikannya, lap tersangkut dan tangan hampir terlilit."
+       ],
+       "s": 26
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 27
+      },
+      {
+       "ul": [
+        "Konveyor tidak dihentikan saat dibersihkan."
+       ],
+       "s": 28
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 29
+      },
+      {
+       "ul": [
+        "Saat membersihkan, mengambil benda asing, memeriksa, atau memperbaiki, tekan tombol berhenti dan pastikan mesin benar-benar berhenti."
+       ],
+       "s": 30
+      },
+      {
+       "h": "(3) Teriris/tergores",
+       "s": 31
+      },
+      {
+       "p": "Kasus 1",
+       "s": 32
+      },
+      {
+       "h": "[Situasi]",
+       "s": 33
+      },
+      {
+       "ul": [
+        "Saat mengiris roti tawar sambil menekan dengan tangan di meja kerja, jari hampir teriris pisau slicer."
+       ],
+       "s": 34
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 35
+      },
+      {
+       "ul": [
+        "Roti ditekan dengan tangan tanpa papan pendorong."
+       ],
+       "s": 36
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 37
+      },
+      {
+       "ul": [
+        "Saat memakai slicer, dorong roti dengan **papan pendorong**."
+       ],
+       "s": 38
+      },
+      {
+       "p": "Kasus 2",
+       "s": 39
+      },
+      {
+       "h": "[Situasi]",
+       "s": 40
+      },
+      {
+       "ul": [
+        "Saat memotong ikan beku, pisau di tangan kanan selip mengenai tangan kiri dan hampir terluka."
+       ],
+       "s": 41
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 42
+      },
+      {
+       "ul": [
+        "Tangan kiri tidak memakai **sarung tangan tahan sayatan**."
+       ],
+       "s": 43
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 44
+      },
+      {
+       "ul": [
+        "Atur postur, cara menahan, dan cara memotong sesuai ikan beku.",
+        "Pakai sarung tangan tahan sayatan."
+       ],
+       "s": 45
+      },
+      {
+       "h": "(4) Jatuh dari ketinggian",
+       "s": 46
+      },
+      {
+       "p": "Kasus",
+       "s": 47
+      },
+      {
+       "h": "[Situasi]",
+       "s": 48
+      },
+      {
+       "ul": [
+        "Saat mengambil produk dari rak lalu turun tangga lipat sambil memegangnya, tangga bergerak, keseimbangan hilang, hampir jatuh."
+       ],
+       "s": 49
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 50
+      },
+      {
+       "ul": [
+        "Pengunci pembuka (開き止め金具) tidak dipasang.",
+        "Tidak ada orang yang memegangi tangga."
+       ],
+       "s": 51
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 52
+      },
+      {
+       "ul": [
+        "Selalu pasang pengunci pembuka. Saat naik-turun, satu tangan bebas untuk memegang tangga.",
+        "Untuk produk besar, kerjakan berdua."
+       ],
+       "s": 53
+      },
+      {
+       "h": "(5) Luka bakar",
+       "s": 54
+      },
+      {
+       "p": "Kasus",
+       "s": 55
+      },
+      {
+       "h": "[Situasi]",
+       "s": 56
+      },
+      {
+       "ul": [
+        "Saat memindahkan loyang oven ke meja lain, hampir memegangnya dengan tangan kosong tanpa tahu masih panas."
+       ],
+       "s": 57
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 58
+      },
+      {
+       "ul": [
+        "Loyang yang baru keluar oven panas, tetapi dibawa dengan tangan kosong tanpa memeriksa suhunya."
+       ],
+       "s": 59
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 60
+      },
+      {
+       "ul": [
+        "Pakai sarung tangan pelindung saat membawa loyang, panci, atau ketel.",
+        "Periksa suhu sebelum membawa; jika panas, ingatkan orang sekitar."
+       ],
+       "s": 61
+      },
+      {
+       "h": "(6) Sakit pinggang",
+       "s": 62
+      },
+      {
+       "p": "Kasus",
+       "s": 63
+      },
+      {
+       "h": "[Situasi]",
+       "s": 64
+      },
+      {
+       "ul": [
+        "Saat mengangkat ketel berat dengan dua tangan, terasa sakit hebat di pinggang."
+       ],
+       "s": 65
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 66
+      },
+      {
+       "ul": [
+        "Mengangkat barang berat dengan postur tidak stabil."
+       ],
+       "s": 67
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 68
+      },
+      {
+       "ul": [
+        "Dekatkan badan ke barang, tekuk lutut, turunkan pinggang, peluk barang, lalu berdiri perlahan sambil meluruskan lutut.",
+        "Sebisa mungkin pakai troli."
+       ],
+       "s": 69
+      },
+      {
+       "h": "(7) Sengatan panas",
+       "s": 70
+      },
+      {
+       "p": "Kasus",
+       "s": 71
+      },
+      {
+       "h": "[Situasi]",
+       "s": 72
+      },
+      {
+       "ul": [
+        "Pada proses pasta kacang (生あん), berulang memasukkan kacang ke hopper dan menimbang; saat berpindah badan sempoyongan dan didiagnosis sengatan panas."
+       ],
+       "s": 73
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 74
+      },
+      {
+       "ul": [
+        "Terus bekerja tanpa istirahat di tempat panas dan lembap.",
+        "Banyak berkeringat tetapi tidak minum air dan garam."
+       ],
+       "s": 75
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 76
+      },
+      {
+       "ul": [
+        "Di tempat panas dan lembap, sering istirahat dan ambil air serta garam.",
+        "Pakai pakaian yang berpori, menyerap keringat, dan cepat kering."
+       ],
+       "s": 77
+      },
+      {
+       "p": "(※) Jika muncul gejala sengatan panas di tempat kerja:",
+       "s": 78
+      },
+      {
+       "h": "① Beri tahu penanggung jawab.",
+       "s": 79
+      },
+      {
+       "h": "② Pindah ke tempat sejuk.",
+       "s": 80
+      },
+      {
+       "h": "③ Istirahat dengan tenang.",
+       "s": 81
+      },
+      {
+       "h": "④ Longgarkan pakaian kerja dan dinginkan badan (terutama leher, ketiak, pangkal paha).",
+       "s": 82
+      },
+      {
+       "h": "⑤ Minum air bergaram atau minuman olahraga.",
+       "s": 83
+      },
+      {
+       "h": "(8) Tertabrak",
+       "s": 84
+      },
+      {
+       "p": "Kasus",
+       "s": 85
+      },
+      {
+       "h": "[Situasi]",
+       "s": 86
+      },
+      {
+       "ul": [
+        "Saat membawa kotak kosong ke luar dengan forklift, melewati pintu gudang tanpa berhenti sejenak dan hampir menabrak orang dari samping."
+       ],
+       "s": 87
+      },
+      {
+       "h": "[Penyebab]",
+       "s": 88
+      },
+      {
+       "ul": [
+        "Forklift tidak berhenti sejenak di depan pintu gudang."
+       ],
+       "s": 89
+      },
+      {
+       "h": "[Pencegahan]",
+       "s": 90
+      },
+      {
+       "ul": [
+        "Pengemudi forklift harus berhenti sejenak di depan pintu gudang dan memastikan keamanan dengan tunjuk-sebut."
+       ],
+       "s": 91
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -880,7 +1765,7 @@
       },
       {
        "ul": [
-        "・…トレーを{両手|りょうて}で{持|も}って、{歩|ある}いて{移動|いどう}しようとしたところ、{濡|ぬ}れた{床|ゆか}で{滑|すべ}って{転倒|てんとう}しそうになった。"
+        "トレーを{両手|りょうて}で{持|も}って、{歩|ある}いて{移動|いどう}しようとしたところ、{濡|ぬ}れた{床|ゆか}で{滑|すべ}って{転倒|てんとう}しそうになった。"
        ]
       },
       {
@@ -888,7 +1773,7 @@
       },
       {
        "ul": [
-        "・{床|ゆか}の{水|みず}をきちんとふき{取|と}ってなかった。"
+        "{床|ゆか}の{水|みず}をきちんとふき{取|と}ってなかった。"
        ]
       },
       {
@@ -896,7 +1781,7 @@
       },
       {
        "ul": [
-        "・{床|ゆか}が{濡|ぬ}れている{場合|ばあい}は{床|ゆか}の{水|みず}をきちんとふき{取|と}る。"
+        "{床|ゆか}が{濡|ぬ}れている{場合|ばあい}は{床|ゆか}の{水|みず}をきちんとふき{取|と}る。"
        ]
       },
       {
@@ -907,7 +1792,7 @@
       },
       {
        "ul": [
-        "・…パンが{入|はい}った{箱|はこ}（パン{箱|ばこ}）を{両手|りょうて}で{持|も}ち、トラックに{向|むか}って{駐車場|ちゅうしゃじょう}を{歩|ある}いていたとき、{通路|つうろ}に{置|お}かれていた{空箱|からばこ}につまずき{転倒|てんとう}しそうになった。"
+        "パンが{入|はい}った{箱|はこ}（パン{箱|ばこ}）を{両手|りょうて}で{持|も}ち、トラックに{向|むか}って{駐車場|ちゅうしゃじょう}を{歩|ある}いていたとき、{通路|つうろ}に{置|お}かれていた{空箱|からばこ}につまずき{転倒|てんとう}しそうになった。"
        ]
       },
       {
@@ -915,9 +1800,9 @@
       },
       {
        "ul": [
-        "・…{通路|つうろ}に{空箱|からばこ}が{置|お}かれていた。",
-        "・…パン{箱|ばこ}を{重|かさ}ねて{持|も}っていたため、{足元|あしもと}が{見|み}えにくかった。",
-        "・…{通路|つうろ}の{安全確認|あんぜんかくにん}が{十分|じゅうぶん}でなかった。"
+        "{通路|つうろ}に{空箱|からばこ}が{置|お}かれていた。",
+        "パン{箱|ばこ}を{重|かさ}ねて{持|も}っていたため、{足元|あしもと}が{見|み}えにくかった。",
+        "{通路|つうろ}の{安全確認|あんぜんかくにん}が{十分|じゅうぶん}でなかった。"
        ]
       },
       {
@@ -925,9 +1810,9 @@
       },
       {
        "ul": [
-        "・…{作業|さぎょう}で{使|つか}う{物|もの}でも、{通路|つうろ}に{物|もの}を{置|お}いたままにしない。",
-        "・…{作業開始前|さぎょうかいしまえ}には{通路|つうろ}の{安全|あんぜん}を{確認|かくにん}する。",
-        "・…{箱|はこ}を{重|かさ}ねて{運|はこ}ぶときは、{前|まえ}が{見|み}える{数|かず}の{箱|はこ}を{持|も}つこと。"
+        "{作業|さぎょう}で{使|つか}う{物|もの}でも、{通路|つうろ}に{物|もの}を{置|お}いたままにしない。",
+        "{作業開始前|さぎょうかいしまえ}には{通路|つうろ}の{安全|あんぜん}を{確認|かくにん}する。",
+        "{箱|はこ}を{重|かさ}ねて{運|はこ}ぶときは、{前|まえ}が{見|み}える{数|かず}の{箱|はこ}を{持|も}つこと。"
        ]
       },
       {
@@ -941,7 +1826,7 @@
       },
       {
        "ul": [
-        "・…{包装|ほうそう}ラインの{機械|きかい}が、{製品|せいひん}がつまって{止|と}まったので、{停止|ていし}ボタンを{押|お}さないでカバーを{開|あ}けて、つまった{製品|せいひん}を{取|と}り{除|のぞ}こうとしたら、{突然機械|とつぜんきかい}が{動|うご}き{出|だ}して、{手|て}がはさまれそうになった。"
+        "{包装|ほうそう}ラインの{機械|きかい}が、{製品|せいひん}がつまって{止|と}まったので、{停止|ていし}ボタンを{押|お}さないでカバーを{開|あ}けて、つまった{製品|せいひん}を{取|と}り{除|のぞ}こうとしたら、{突然機械|とつぜんきかい}が{動|うご}き{出|だ}して、{手|て}がはさまれそうになった。"
        ]
       },
       {
@@ -949,8 +1834,8 @@
       },
       {
        "ul": [
-        "・…{包装|ほうそう}ラインの{停止|ていし}ボタンを{押|お}し、{包装|ほうそう}ラインが{完全|かんぜん}に{停止|ていし}するのを{確|かく}{認|にん}しなかった。",
-        "・…カバーを{開|あ}けると{機械|きかい}が{自動的|じどうてき}に{止|と}まる{安全装置|あんぜんそうち}がついてなかった。"
+        "{包装|ほうそう}ラインの{停止|ていし}ボタンを{押|お}し、{包装|ほうそう}ラインが{完全|かんぜん}に{停止|ていし}するのを{確|かく}{認|にん}しなかった。",
+        "カバーを{開|あ}けると{機械|きかい}が{自動的|じどうてき}に{止|と}まる{安全装置|あんぜんそうち}がついてなかった。"
        ]
       },
       {
@@ -958,8 +1843,8 @@
       },
       {
        "ul": [
-        "・…カバーを{開|あ}けると{機械|きかい}が{自動的|じどうてき}に{止|と}まる{安全装置|あんぜんそうち}をつける。",
-        "・…{作業|さぎょう}をする{前|まえ}に{停止|ていし}ボタンを{押|お}して、{止|と}まるのを{確認|かくにん}してから{作業|さぎょう}を{始|はじ}める。"
+        "カバーを{開|あ}けると{機械|きかい}が{自動的|じどうてき}に{止|と}まる{安全装置|あんぜんそうち}をつける。",
+        "{作業|さぎょう}をする{前|まえ}に{停止|ていし}ボタンを{押|お}して、{止|と}まるのを{確認|かくにん}してから{作業|さぎょう}を{始|はじ}める。"
        ]
       },
       {
@@ -970,7 +1855,7 @@
       },
       {
        "ul": [
-        "・…ベルトコンベアを{止|と}めないで{清掃|せいそう}をおこなっていたところ、ぞうきんが{引|ひ}っ{掛|か}かって{手|て}が{巻|ま}き{込|こ}まれそうになった。"
+        "ベルトコンベアを{止|と}めないで{清掃|せいそう}をおこなっていたところ、ぞうきんが{引|ひ}っ{掛|か}かって{手|て}が{巻|ま}き{込|こ}まれそうになった。"
        ]
       },
       {
@@ -978,7 +1863,7 @@
       },
       {
        "ul": [
-        "・…{清掃|せいそう}するときにベルトコンベアを{止|と}めなかった。"
+        "{清掃|せいそう}するときにベルトコンベアを{止|と}めなかった。"
        ]
       },
       {
@@ -986,7 +1871,7 @@
       },
       {
        "ul": [
-        "・…{清掃|せいそう}、{異物|いぶつ}の{除去|じょきょ}、{検査|けんさ}、{修理等|しゅうりとう}の{作業|さぎょう}をするときは、{停止|ていし}ボタンを{押|お}して、{機械|きかい}が{確実|かくじつ}に{止|と}まったことを{確認|かくにん}してから{作業|さぎょう}をする。"
+        "{清掃|せいそう}、{異物|いぶつ}の{除去|じょきょ}、{検査|けんさ}、{修理等|しゅうりとう}の{作業|さぎょう}をするときは、{停止|ていし}ボタンを{押|お}して、{機械|きかい}が{確実|かくじつ}に{止|と}まったことを{確認|かくにん}してから{作業|さぎょう}をする。"
        ]
       },
       {
@@ -1000,7 +1885,7 @@
       },
       {
        "ul": [
-        "・…{作業台|さぎょうだい}で{食|しょく}パンを{手|て}で{押|お}しながらスライスしていたとき、{指|ゆび}がスライサーの{刃|は}で{切|き}れそうになった。"
+        "{作業台|さぎょうだい}で{食|しょく}パンを{手|て}で{押|お}しながらスライスしていたとき、{指|ゆび}がスライサーの{刃|は}で{切|き}れそうになった。"
        ]
       },
       {
@@ -1008,7 +1893,7 @@
       },
       {
        "ul": [
-        "・…{押|お}し{板|いた}を{使|つか}わないで、{手|て}で{食|しょく}パンを{押|お}しながらスライスしていた。"
+        "{押|お}し{板|いた}を{使|つか}わないで、{手|て}で{食|しょく}パンを{押|お}しながらスライスしていた。"
        ]
       },
       {
@@ -1016,7 +1901,7 @@
       },
       {
        "ul": [
-        "・…スライサーを{使|つか}うときは、{押|お}し{板|いた}を{使|つか}ってパンを{押|お}し{出|だ}す。"
+        "スライサーを{使|つか}うときは、{押|お}し{板|いた}を{使|つか}ってパンを{押|お}し{出|だ}す。"
        ]
       },
       {
@@ -1027,7 +1912,7 @@
       },
       {
        "ul": [
-        "・…{冷凍|れいとう}した{魚|さかな}を{包丁|ほうちょう}で{切|き}る{作業|さぎょう}をおこなっていたところ、{右手|みぎて}で{持|も}っていた{包丁|ほうちょう}が{滑|すべ}って{左手|ひだりて}にあたって{手|て}を{切|き}りそうになった。"
+        "{冷凍|れいとう}した{魚|さかな}を{包丁|ほうちょう}で{切|き}る{作業|さぎょう}をおこなっていたところ、{右手|みぎて}で{持|も}っていた{包丁|ほうちょう}が{滑|すべ}って{左手|ひだりて}にあたって{手|て}を{切|き}りそうになった。"
        ]
       },
       {
@@ -1035,7 +1920,7 @@
       },
       {
        "ul": [
-        "・…{左手|ひだりて}に{切|き}れ{防止用|ぼうしよう}の{保護手袋|ほごてぶくろ}（{耐切創手袋|たいせつそうてぶくろ}）をしていなかった。"
+        "{左手|ひだりて}に{切|き}れ{防止用|ぼうしよう}の{保護手袋|ほごてぶくろ}（{耐切創手袋|たいせつそうてぶくろ}）をしていなかった。"
        ]
       },
       {
@@ -1043,8 +1928,8 @@
       },
       {
        "ul": [
-        "・…{作業姿勢|さぎょうしせい}や{加工|かこう}する{冷凍|れいとう}した{魚|さかな}に{合|あ}わせた{押|お}さえ{方|かた}、{切|き}り{方|かた}をする。",
-        "・…{耐切創手袋|たいせつそうてぶくろ}を{着用|ちゃくよう}する。"
+        "{作業姿勢|さぎょうしせい}や{加工|かこう}する{冷凍|れいとう}した{魚|さかな}に{合|あ}わせた{押|お}さえ{方|かた}、{切|き}り{方|かた}をする。",
+        "{耐切創手袋|たいせつそうてぶくろ}を{着用|ちゃくよう}する。"
        ]
       },
       {
@@ -1058,7 +1943,7 @@
       },
       {
        "ul": [
-        "・…{棚|たな}から{製品|せいひん}を{取|と}り{出|だ}して、{手|て}に{持|も}って{脚立|きゃたつ}から{降|お}りようとしたときに、{脚立|きゃたつ}が{動|うご}いてバランスを{崩|くず}して、{落|お}ちそうになった。"
+        "{棚|たな}から{製品|せいひん}を{取|と}り{出|だ}して、{手|て}に{持|も}って{脚立|きゃたつ}から{降|お}りようとしたときに、{脚立|きゃたつ}が{動|うご}いてバランスを{崩|くず}して、{落|お}ちそうになった。"
        ]
       },
       {
@@ -1066,8 +1951,8 @@
       },
       {
        "ul": [
-        "・…{脚立|きゃたつ}の「{開|ひら}き{止|ど}め{金具|かなぐ}」をセットしていなかった。",
-        "・…{脚立|きゃたつ}が{倒|たお}れないように、{押|お}さえる{人|ひと}がいなかった。"
+        "{脚立|きゃたつ}の「{開|ひら}き{止|ど}め{金具|かなぐ}」をセットしていなかった。",
+        "{脚立|きゃたつ}が{倒|たお}れないように、{押|お}さえる{人|ひと}がいなかった。"
        ]
       },
       {
@@ -1075,8 +1960,8 @@
       },
       {
        "ul": [
-        "・…{脚立|きゃたつ}は、{必|かなら}ず「{開|ひら}き{止|ど}め{金具|かなぐ}」をセットして{使|つか}う。{乗|の}り{降|お}りをするときは{片手|かたて}を{空|あ}けて、{脚立|きゃたつ}をつかむようにする。",
-        "・…{大|おお}きな{製品|せいひん}の{場合|ばあい}は、{二人|ふたり}で{作業|さぎょう}する。"
+        "{脚立|きゃたつ}は、{必|かなら}ず「{開|ひら}き{止|ど}め{金具|かなぐ}」をセットして{使|つか}う。{乗|の}り{降|お}りをするときは{片手|かたて}を{空|あ}けて、{脚立|きゃたつ}をつかむようにする。",
+        "{大|おお}きな{製品|せいひん}の{場合|ばあい}は、{二人|ふたり}で{作業|さぎょう}する。"
        ]
       },
       {
@@ -1090,7 +1975,7 @@
       },
       {
        "ul": [
-        "・…オーブンの{鉄板|てっぱん}を{別|べつ}の{作業台|さぎょうだい}に{移|うつ}そうとしたとき、{鉄板|てっぱん}が{高温|こうおん}であることが{分|わ}からないで{素手|すで}で{触|さわ}りそうになった。"
+        "オーブンの{鉄板|てっぱん}を{別|べつ}の{作業台|さぎょうだい}に{移|うつ}そうとしたとき、{鉄板|てっぱん}が{高温|こうおん}であることが{分|わ}からないで{素手|すで}で{触|さわ}りそうになった。"
        ]
       },
       {
@@ -1098,7 +1983,7 @@
       },
       {
        "ul": [
-        "・…オーブンから{取|と}り{出|だ}した{直後|ちょくご}の{鉄板|てっぱん}は{高温|こうおん}なのに、{鉄板|てっぱん}の{温度|おんど}を{確認|かくにん}しないで{素手|すで}で{運|はこ}ぼうとした。"
+        "オーブンから{取|と}り{出|だ}した{直後|ちょくご}の{鉄板|てっぱん}は{高温|こうおん}なのに、{鉄板|てっぱん}の{温度|おんど}を{確認|かくにん}しないで{素手|すで}で{運|はこ}ぼうとした。"
        ]
       },
       {
@@ -1106,8 +1991,8 @@
       },
       {
        "ul": [
-        "・…{鉄板|てっぱん}、{鍋|なべ}、{釜|かま}などを{持|も}って{運|はこ}ぶときは、{保護手袋|ほごてぶくろ}を{着用|ちゃくよう}する。",
-        "・…{運|はこ}ぶ{前|まえ}に{温度|おんど}を{確認|かくにん}して、{高温|こうおん}の{場合|ばあい}はまわりの{人|ひと}にも{気|き}をつけるように{声|こえ}をかける。"
+        "{鉄板|てっぱん}、{鍋|なべ}、{釜|かま}などを{持|も}って{運|はこ}ぶときは、{保護手袋|ほごてぶくろ}を{着用|ちゃくよう}する。",
+        "{運|はこ}ぶ{前|まえ}に{温度|おんど}を{確認|かくにん}して、{高温|こうおん}の{場合|ばあい}はまわりの{人|ひと}にも{気|き}をつけるように{声|こえ}をかける。"
        ]
       },
       {
@@ -1121,7 +2006,7 @@
       },
       {
        "ul": [
-        "・…{重|おも}い{釜|かま}を{両手|りょうて}で{持|も}ち{上|あ}げたとき、{腰|こし}に{強|つよ}い{痛|いた}みを{感|かん}じた。"
+        "{重|おも}い{釜|かま}を{両手|りょうて}で{持|も}ち{上|あ}げたとき、{腰|こし}に{強|つよ}い{痛|いた}みを{感|かん}じた。"
        ]
       },
       {
@@ -1129,7 +2014,7 @@
       },
       {
        "ul": [
-        "・…{不安定|ふあんてい}な{姿勢|しせい}のまま、{重|おも}い{物|もの}を{持|も}ち{上|あ}げようとした。"
+        "{不安定|ふあんてい}な{姿勢|しせい}のまま、{重|おも}い{物|もの}を{持|も}ち{上|あ}げようとした。"
        ]
       },
       {
@@ -1137,8 +2022,8 @@
       },
       {
        "ul": [
-        "・…{重|おも}い{物|もの}を{持|も}ち{上|あ}げるときは、{身体|からだ}を{重|おも}い{物|もの}に{近|ちか}づけて、{膝|ひざ}を{曲|ま}げて、{腰|こし}を{下|お}ろして{重|おも}い{物|もの}を{抱|かか}えて、{膝|ひざ}を{伸|の}ばしながらゆっくり{立|た}ち{上|あ}がる｡",
-        "・…{重|おも}い{物|もの}を{運|はこ}ぶときは、できるだけ{台|だい}{車|しゃ}を{使用|しよう}する。"
+        "{重|おも}い{物|もの}を{持|も}ち{上|あ}げるときは、{身体|からだ}を{重|おも}い{物|もの}に{近|ちか}づけて、{膝|ひざ}を{曲|ま}げて、{腰|こし}を{下|お}ろして{重|おも}い{物|もの}を{抱|かか}えて、{膝|ひざ}を{伸|の}ばしながらゆっくり{立|た}ち{上|あ}がる｡",
+        "{重|おも}い{物|もの}を{運|はこ}ぶときは、できるだけ{台|だい}{車|しゃ}を{使用|しよう}する。"
        ]
       },
       {
@@ -1152,7 +2037,7 @@
       },
       {
        "ul": [
-        "・…{生|せい}あん{工程|こうてい}で、ホッパーへの{豆|まめ}を{入|い}れる{作業|さぎょう}と{計量作業|けいりょうさぎょう}をくりかえしていたところ、{移動|いどう}するときにふらつき、{熱中症|ねっちゅうしょう}と{診断|しんだん}された。"
+        "{生|せい}あん{工程|こうてい}で、ホッパーへの{豆|まめ}を{入|い}れる{作業|さぎょう}と{計量作業|けいりょうさぎょう}をくりかえしていたところ、{移動|いどう}するときにふらつき、{熱中症|ねっちゅうしょう}と{診断|しんだん}された。"
        ]
       },
       {
@@ -1160,8 +2045,8 @@
       },
       {
        "ul": [
-        "・…{気温|きおん}と{湿度|しつど}が{高|たか}い{場所|ばしょ}で、{休憩|きゅうけい}を{取|と}らないで{作業|さぎょう}を{続|つづ}けた。",
-        "・…{汗|あせ}をたくさんかいていたが、{水分|すいぶん}や{塩分|えんぶん}をとらなかった。"
+        "{気温|きおん}と{湿度|しつど}が{高|たか}い{場所|ばしょ}で、{休憩|きゅうけい}を{取|と}らないで{作業|さぎょう}を{続|つづ}けた。",
+        "{汗|あせ}をたくさんかいていたが、{水分|すいぶん}や{塩分|えんぶん}をとらなかった。"
        ]
       },
       {
@@ -1169,27 +2054,27 @@
       },
       {
        "ul": [
-        "・…{気温|きおん}と{湿度|しつど}が{高|たか}い{場所|ばしょ}で{作業|さぎょう}するときは、よく{休憩|きゅうけい}を{取|と}って、{水分|すいぶん}や{塩分|えんぶん}をとる。",
-        "・…{空気|くうき}を{通|とお}して、{汗|あせ}や{水分|すいぶん}を{吸|す}って、{乾|かわ}きやすい{衣服|いふく}を{着用|ちゃくよう}する。"
+        "{気温|きおん}と{湿度|しつど}が{高|たか}い{場所|ばしょ}で{作業|さぎょう}するときは、よく{休憩|きゅうけい}を{取|と}って、{水分|すいぶん}や{塩分|えんぶん}をとる。",
+        "{空気|くうき}を{通|とお}して、{汗|あせ}や{水分|すいぶん}を{吸|す}って、{乾|かわ}きやすい{衣服|いふく}を{着用|ちゃくよう}する。"
        ]
       },
       {
        "p": "（※）…{作業場|さぎょうじょう}で{熱中症|ねっちゅうしょう}のような{症状|しょうじょう}がでたときは、{次|つぎ}のように{対応|たいおう}します。"
       },
       {
-       "h": "①…{責任者|せきにんしゃ}に{知|し}らせます。"
+       "h": "①{責任者|せきにんしゃ}に{知|し}らせます。"
       },
       {
-       "h": "②…{涼|すず}しいところに{移動|いどう}します。"
+       "h": "②{涼|すず}しいところに{移動|いどう}します。"
       },
       {
-       "h": "③…{安静|あんせい}にします。"
+       "h": "③{安静|あんせい}にします。"
       },
       {
-       "h": "④…{作業服|さぎょうふく}をゆるめ、{体|から}({特|とく}に{首|くび}、{脇|わき}の{下|した}、{足|あし}のつけ{根|ね})を{冷|ひ}やします。"
+       "h": "④{作業服|さぎょうふく}をゆるめ、{体|から}({特|とく}に{首|くび}、{脇|わき}の{下|した}、{足|あし}のつけ{根|ね})を{冷|ひ}やします。"
       },
       {
-       "h": "⑤…{塩分|えんぶん}を{含|ふく}む{水|みず}やスポーツドリンクを{飲|の}みます。"
+       "h": "⑤{塩分|えんぶん}を{含|ふく}む{水|みず}やスポーツドリンクを{飲|の}みます。"
       },
       {
        "h": "（８）「{激突|げきとつ}」{災害|さいがい}"
@@ -1202,7 +2087,7 @@
       },
       {
        "ul": [
-        "・…フォークリフトで{空箱|からばこ}を{作業場|さぎょうじょう}の{外|そと}の{置|お}き{場|ば}に{運|はこ}ぶため、{倉庫|そうこ}の{入口|いりぐち}を{一|いち}{時停止|じていし}しないで{通過|つうか}したとき、{横|よこ}から{来|き}た{人|ひと}とぶつかりそうになった。"
+        "フォークリフトで{空箱|からばこ}を{作業場|さぎょうじょう}の{外|そと}の{置|お}き{場|ば}に{運|はこ}ぶため、{倉庫|そうこ}の{入口|いりぐち}を{一|いち}{時停止|じていし}しないで{通過|つうか}したとき、{横|よこ}から{来|き}た{人|ひと}とぶつかりそうになった。"
        ]
       },
       {
@@ -1210,7 +2095,7 @@
       },
       {
        "ul": [
-        "・…フォークリフトが、{倉庫|そうこ}の{入|い}り{口|ぐち}の{前|まえ}で{一時停止|いちじていし}をしなかった。"
+        "フォークリフトが、{倉庫|そうこ}の{入|い}り{口|ぐち}の{前|まえ}で{一時停止|いちじていし}をしなかった。"
        ]
       },
       {
@@ -1218,7 +2103,7 @@
       },
       {
        "ul": [
-        "・…フォークリフトの{運転者|うんてんしゃ}は、{倉庫|そうこ}の{入口|いりぐち}の{前|まえ}で{一時停止|いちじていし}し、{指差呼称|しさこしょう}をして{安全確認|あんぜんかくにん}を{必|かなら}ずおこなう。"
+        "フォークリフトの{運転者|うんてんしゃ}は、{倉庫|そうこ}の{入口|いりぐち}の{前|まえ}で{一時停止|いちじていし}し、{指差呼称|しさこしょう}をして{安全確認|あんぜんかくにん}を{必|かなら}ずおこなう。"
        ]
       }
      ]
@@ -1227,9 +2112,14 @@
      "id": {
       "core": "Setiap contoh kasus memberi pelajaran: sebab dan tindakan pencegahan.",
       "points": [
-       "Tekan tombol berhenti dan pastikan mesin berhenti.",
-       "Pakai sarung tangan tahan sayatan dan pelindung panas.",
-       "Forklift berhenti sejenak di pintu."
+       "**Jatuh**: lantai basah (lap sampai kering); kotak kosong di jalur dan membawa tumpukan kotak (jangan simpan barang di jalur, cek jalur, bawa jumlah yang masih terlihat jalan).",
+       "**Terjepit/terlilit**: membuka penutup tanpa menekan tombol berhenti; membersihkan konveyor yang hidup → hentikan dan pastikan berhenti total.",
+       "**Teriris**: memakai tangan menekan roti di slicer → pakai **papan pendorong**; memotong ikan beku tanpa **sarung tangan tahan sayatan**.",
+       "**Jatuh dari tinggi**: tangga lipat tanpa pengunci pembuka → pasang pengunci, satu tangan bebas, dua orang bila barang besar.",
+       "**Luka bakar**: pelat oven → pakai sarung tangan pelindung, cek suhu dulu.",
+       "**Nyeri pinggang**: dekatkan tubuh, tekuk lutut, bangun pelan; pakai troli.",
+       "**Sengatan panas**: istirahat, air dan garam, pakaian menyerap keringat. Gejala: lapor, pindah ke tempat sejuk, istirahat, longgarkan pakaian dan dinginkan leher/ketiak/pangkal paha, minum air garam/sports drink.",
+       "**Tabrakan**: forklift **berhenti sejenak** di pintu gudang dan **tunjuk-sebut**."
       ],
       "avoid": [
        "Membersihkan konveyor yang masih hidup."
@@ -1262,72 +2152,62 @@
     "full": {
      "id": [
       {
-       "ul": [
-        "Contoh tanda yang dipakai di tempat kerja: larangan masuk, larangan berlari, larangan membiarkan pintu terbuka, larangan menyentuh dengan tangan, peringatan bahaya jatuh/terpeleset, bahaya terpotong, bahaya terlilit mesin, bahaya sengatan listrik, wajib helm, **wajib kacamata**, **petunjuk pintu darurat**, **lokasi alat pemadam**.",
-        "Lihat gambar tanda pada halaman buku."
-       ]
+       "h": "Materi tambahan",
+       "s": 0
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Contoh rambu keselamatan utama yang dipakai di tempat kerja",
+       "s": 1
+      },
+      {
+       "ul": [
+        "① Dilarang masuk",
+        "② Dilarang berlari",
+        "③ Dilarang membiarkan pintu terbuka",
+        "④ Dilarang menyentuh",
+        "⑤ Bahaya terjepit",
+        "⑥ Bahaya luka bakar",
+        "⑦ Bahaya terpeleset/jatuh",
+        "⑧ Bahaya jatuh dari ketinggian",
+        "⑨ Bahaya terpotong",
+        "⑩ Bahaya terlilit mesin",
+        "⑪ Bahaya tersengat listrik",
+        "⑫ Bahaya kepala terbentur",
+        "⑬ Wajib melindungi mata",
+        "⑭ Lokasi pintu darurat untuk evakuasi",
+        "⑮ Lokasi alat pemadam api"
+       ],
+       "s": 2
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
       {
-       "p": "{補|ほ}{足|そく}{資|し}{料|りょう}"
+       "h": "{補足資料|ほそくしりょう}"
       },
       {
-       "p": "{作業場|さぎょうじょう}で{使|つか}う{安全標識|あんぜんひょうしき}の{例|れい}{主|おも}な{安全標識|あんぜんひょうしき}"
+       "p": "{作業場|さぎょうば}で{使|つか}う{主|おも}な{安全標識|あんぜんひょうしき}の{例|れい}"
       },
       {
-       "h": "③ …{扉|とびら}をあけっ{放|ぱな}しにするこ"
-      },
-      {
-       "h": "①…{入|はい}ることを{禁止|きんし}する{標識|ひょうしき} ②…{走|はし}ることを{禁止|きんし}する{標識|ひょうしき}"
-      },
-      {
-       "p": "とを{禁止|きんし}する{標識|ひょうしき}"
-      },
-      {
-       "h": "④{手|て}で{触|ふ}れることを{禁止|きんし}する{標識|ひょうしき}"
-      },
-      {
-       "h": "⑤ はさまれる{危険|きけん}を{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "h": "⑥ やけどをする{危険|きけん}を{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "h": "⑦ …{転|ころ}ぶ{危険|きけん}を{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "h": "⑨ …{切断|せつだん}する{危険|きけん}を{知|し}らせる"
-      },
-      {
-       "h": "⑧ …{転落|てんらく}する{危険|きけん}を{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "p": "{標識|ひょうしき}"
-      },
-      {
-       "h": "⑩ …{機械|きかい}に{巻|ま}き{込|こ}まれる{危険|きけん}を{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "h": "⑪ …{感電|かんでん}する{危険|きけん}を{知|し}らせる"
-      },
-      {
-       "h": "⑫{頭|あたま}をぶつける{危険|きけん}を{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "p": "{標識|ひょうしき}"
-      },
-      {
-       "h": "⑬{目|め}を{保護|ほご}する{必要|ひつよう}があることを{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "h": "⑭{避難|ひなん}するための{非常口|ひじょうぐち}の{場所|ばしょ}を{知|し}らせる{標識|ひょうしき}"
-      },
-      {
-       "h": "⑮{消火器|しょうかき}の{場所|ばしょ}を{知|し}らせる{標識|ひょうしき}"
+       "ul": [
+        "①{入|はい}ることを{禁止|きんし}",
+        "②{走|はし}ることを{禁止|きんし}",
+        "③{扉|とびら}をあけっ{放|ぱな}しにすることを{禁止|きんし}",
+        "④{手|て}で{触|ふ}れることを{禁止|きんし}",
+        "⑤はさまれる{危険|きけん}",
+        "⑥やけどをする{危険|きけん}",
+        "⑦{転|ころ}ぶ{危険|きけん}",
+        "⑧{転落|てんらく}する{危険|きけん}",
+        "⑨{切断|せつだん}する{危険|きけん}",
+        "⑩{機械|きかい}に{巻|ま}き{込|こ}まれる{危険|きけん}",
+        "⑪{感電|かんでん}する{危険|きけん}",
+        "⑫{頭|あたま}をぶつける{危険|きけん}",
+        "⑬{目|め}を{保護|ほご}する{必要|ひつよう}がある",
+        "⑭{避難|ひなん}するための{非常口|ひじょうぐち}の{場所|ばしょ}",
+        "⑮{消火器|しょうかき}の{場所|ばしょ}"
+       ]
       }
      ]
     },
@@ -1335,8 +2215,8 @@
      "id": {
       "core": "Kenali arti tanda keselamatan di tempat kerja.",
       "points": [
-       "Tanda larangan, peringatan, kewajiban, dan petunjuk.",
-       "Hafalkan lokasi pintu darurat dan alat pemadam."
+       "Contoh tanda yang dipakai di tempat kerja: larangan masuk, larangan berlari, larangan membiarkan pintu terbuka, larangan menyentuh dengan tangan, peringatan bahaya jatuh/terpeleset, bahaya terpotong, bahaya terlilit mesin, bahaya sengatan listrik, wajib helm, **wajib kacamata**, **petunjuk pintu darurat**, **lokasi alat pemadam**.",
+       "Lihat gambar tanda pada halaman buku."
       ],
       "avoid": [
        "Mengabaikan tanda keselamatan."
