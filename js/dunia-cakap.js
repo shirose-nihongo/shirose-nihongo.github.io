@@ -203,5 +203,6 @@ export const SKRIP = {
   "ありがとうございます。助かります。": ["ありがとうございます。助[たす]かります。","Terima kasih. Sangat membantu."],
   "特定技能の仕事がしたいです。": ["特定技能[とくていぎのう]の仕事[しごと]がしたいです。","Saya ingin bekerja di bidang SSW."],
   "まず、日本語を勉強したいです。": ["まず、日本語[にほんご]を勉強[べんきょう]したいです。","Saya ingin belajar bahasa Jepang dulu."],
+  "JFTの勉強がしたいです。": ["JFTの勉強[べんきょう]がしたいです。","Saya ingin belajar untuk JFT."],
   "まず、日本の生活に慣れたいです。": ["まず、日本[にほん]の生活[せいかつ]に慣[な]れたいです。","Saya ingin terbiasa dengan hidup di Jepang dulu."]
 };

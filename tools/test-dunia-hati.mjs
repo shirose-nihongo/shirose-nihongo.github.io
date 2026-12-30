@@ -7,7 +7,7 @@ const br = await chromium.launch();
 for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", { width: 1280, height: 720 }]]) {
   const pg = await br.newPage({ viewport }); pg.on("pageerror", e => ok(false, nama + " " + e.message)); await pg.goto(B + "bio.html");
   await pg.evaluate(async ([B, css]) => {
-    localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.speakJP = () => {};
+    localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.speakJP = () => {};
     HTMLMediaElement.prototype.play = function () { setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
     window.SpeechRecognition = class { abort() {} start() { setTimeout(() => this.onresult({ results: [[{ transcript: window.dengar }]] }), 30); } };
     const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
@@ -23,11 +23,11 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
       const s = h.baca(); let tamat = null; for (const e of ["sapa", "sapa", "sapa", "belanja", "masak"]) tamat ||= h.catatKe(s, e);
       const belum = s.bab; const akhir = h.catatKe(s, "tidur");
       let server = null, rusak = false; const fb = { uid: () => "a", muat: async () => { if (rusak) throw new Error("putus"); return server; }, simpan: async (x) => { server = x; } };
-      localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "kerja"); const r1 = await h.sinkron(fb);
-      localStorage.clear(); const r2 = await h.sinkron(fb), balik = localStorage.getItem("shirose-dunia-tujuan");
-      rusak = true; localStorage.clear(); const r3 = await h.sinkron(fb).catch(() => "gagal"), aman = server.isi["shirose-dunia-tujuan"];
+      localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); localStorage.setItem("shirose-dunia-tujuan", "kerja"); const r1 = await h.sinkron(fb);
+      localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const r2 = await h.sinkron(fb), balik = localStorage.getItem("shirose-dunia-tujuan");
+      rusak = true; localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const r3 = await h.sinkron(fb).catch(() => "gagal"), aman = server.isi["shirose-dunia-tujuan"];
       rusak = false; await h.sinkron(fb); const lain = { uid: () => "b", muat: async () => null, simpan: async (x) => { window.bocor = x; } }; const r4 = await h.sinkron(lain);
-      const sisa = localStorage.getItem("shirose-dunia-tujuan"); localStorage.clear();
+      const sisa = localStorage.getItem("shirose-dunia-tujuan"); localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup");
       return { belum, akhir: akhir?.[0], r1, r2, balik, r3, aman, r4, sisa, bocor: window.bocor || null,
         c: [h.cocok([["はい、三円です。", "はい、さんえんです。"], ["あちらです。", "あちらです。"]], ["はい さんえんです"]), h.cocok([["あちらです。", "あちらです。"]], ["おはよう"])] };
     });

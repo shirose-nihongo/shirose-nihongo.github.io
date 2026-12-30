@@ -265,6 +265,56 @@ def pohon_hias(daftar):
         b.pohon(x, y, pohon_musim(j), s)
 
 
+# ------------------------------------------------------------ hiasan Natal
+def pohon_natal(x, y, s=1.):
+    """pohon Natal bertingkat: salju di tepi tiap tingkat, bola lampu, bintang"""
+    g = rakit.G(x, y, 0, s, "occ", (2.2 * s, 1.5 * s))
+    g.tiang("kayu", 0, 0, 0, .8, 2.2, n=8)
+    for k, (z, r) in enumerate(((1.8, 5.6), (4.8, 4.6), (7.8, 3.6), (10.6, 2.6))):
+        g.tiang("putih", 0, 0, z, r + .15, .35, r, 18), g.tiang("daun", 0, 0, z + .25, r, 4.4, .25, 18)
+        for i in range(int(r * 2.6)):
+            a = i * 2 * math.pi / int(r * 2.6) + k * .7
+            h = .25 + (i % 3) * .85
+            q = r * (1 - h / 4.4) + .2
+            g.gumpal(("lampionk", "lkuning", "lpink", "emas")[(i + k) % 4], math.cos(a) * q, math.sin(a) * q, z + h + .2, .34, 1, 0, 6)
+    g.gumpal("lkuning", 0, 0, 15.3, .9, 1.2, 0, 5), g.gumpal("emas", 0, 0, 15.3, 1.1, .35, 0, 5)
+    g.selesai()
+    titik(x, y - 2, 6, 900, (1, .82, .55))
+
+
+def manusia_salju(x, y, s=1.):
+    g = rakit.G(x, y, 0, s, "occ", (1.1 * s, .8 * s))
+    g.gumpal("awan", 0, 0, 1.3, 1.6, .95, .04, 12), g.gumpal("awan", 0, 0, 3.4, 1.15, .95, .04, 12), g.gumpal("awan", 0, 0, 5, .85, 1, .02, 12)
+    for a in (-.3, .3):
+        g.gumpal("hitam", a, -.8, 5.2, .12, 1, 0, 6)
+    g.tiang("persiktua", 0, -.9, 4.85, .16, .25, .05, 6)
+    g.tiang("merah", 0, 0, 4.1, .9, .4, n=14), g.tiang("merah", 0, 0, 5.7, .85, 1.4, .1, 14), g.gumpal("putih", 0, 0, 7.2, .28, 1, 0, 6)
+    g.selesai()
+
+
+def kado(x, y, s=1.):
+    g = rakit.G(x, y, 0, s, "hias")
+    for dx, dy, u, m in ((0, 0, 2.2, "merah"), (2.2, .4, 1.5, "mintua"), (-1.9, -.4, 1.2, "emas")):
+        g.kotak(m, dx, dy, 0, u, u, u), g.kotak("putih", dx, dy, 0, u * .18, u + .04, u + .04), g.kotak("putih", dx, dy, 0, u + .04, u * .18, u + .04)
+        for a in (-.25, .25):
+            g.gumpal("putih", dx + a * u, dy, u + .2, u * .2, .7, 0, 6)
+    g.selesai()
+
+
+def natal(pohon=(), salju=(), hadiah=(), untai=(), lapak=()):
+    """dipanggil di akhir tiap peta taman. Peta taman hanya punya versi musim dingin, jadi benda ikut di semua render (id dan warna cocok)."""
+    for p in pohon:
+        pohon_natal(*p)
+    for p in salju:
+        manusia_salju(*p)
+    for p in hadiah:
+        kado(*p)
+    for u in untai:
+        lampu_untai(u, 6.5)
+    for x, y, teks, warna in lapak:
+        gerobak_jajan(x, y, teks, warna)
+
+
 # ------------------------------------------------------------ taman1: gerbang & jalan utama
 def stasiun_monorel(x, y):
     """stasiun 'Yume Line' Maihama: gedung kaca pastel, rel tunggal layang di atasnya dengan kereta kapsul"""
@@ -388,7 +438,7 @@ def taman1():
     papan_info(97.5, 70, "キャッスル →", "Area Kastil", "mintua")
     for x, y, z, p in ((70, 30, 14, 1500), (20, 33, 3, 800), (48, 52, 6, 600), (62, 52, 6, 600), (76, 52, 6, 600), (90, 52, 6, 600), (12, 21, 5, 700)):
         titik(x, y, z, p, (1, .75, .5))
-
+    natal(pohon=((49, 27, 1.15), (86, 25, 1.0), (31, 13, .7), (6, 50, .55)), salju=((57, 13), (94, 31), (41, 17, .9), (39, 78, .9), (59, 92)), hadiah=((53, 30), (45, 29), (90, 27), (27, 42)), untai=([(44, 36), (56, 34), (68, 36)], [(70, 36), (84, 34), (96, 36)], [(4, 40), (13, 44), (28, 45), (38, 40)]), lapak=((42, 36, "ホットココア", "#b4383a"), (95, 37, "やきいも", "#8a5d3e"), (60, 79, "クリスマス", "#2f7d4a")))
 
 
 
@@ -555,7 +605,7 @@ def taman2():
     kota.lampu_taman(((24, 41), (76, 41), (26, 73), (74, 73), (43, 90), (57, 90), (6, 64.5), (98, 64)))
     papan_info(39, 97, "フューチャー ↓", "Area Masa Depan", "biruangkasa")
     papan_info(4, 50.5, "← エントランス", "Gerbang", "persiktua")
-
+    natal(pohon=((16, 26, 1.2), (84, 26, 1.2), (8, 46, .65), (93, 46, .65)), salju=((27, 14), (73, 14), (10, 14, .9), (91, 16, .9), (37, 93), (64, 93)), hadiah=((20, 30), (80, 30), (12, 30), (88, 31)), untai=([(4, 36), (14, 38), (26, 34)], [(74, 34), (86, 38), (96, 36)], [(3, 92), (16, 94), (30, 92)], [(70, 92), (84, 94), (97, 92)]), lapak=((23, 44, "ホットココア", "#b4383a"), (78, 44, "クレープ", "#7a4bb0")))
 
 
 
@@ -768,7 +818,7 @@ def taman3():
         b.peti(x, y, .9, j)
     papan_info(58.5, 4, "↑ エントランス", "Gerbang", "persiktua")
     papan_info(96, 49.5, "フューチャー →", "Area Masa Depan", "biruangkasa")
-
+    natal(pohon=((80, 27, 1.2), (60, 15, .8), (93, 42, .65)), salju=((68, 33), (90, 17), (35, 12, .9), (72, 12), (6, 62, .8)), hadiah=((75, 31), (85, 31), (63, 19)), untai=([(62, 38), (74, 36), (86, 38), (97, 36)], [(56, 8), (68, 6), (82, 8), (96, 6)]), lapak=((70, 45, "ホットココア", "#b4383a"), (87, 47, "やきいも", "#8a5d3e")))
 
 
 
@@ -962,3 +1012,5 @@ def taman4():
     bedeng(35, 64.5, 2, 1.2, ("lavender", "langitp", "bunga")), bedeng(65, 64.5, 2, 1.2, ("lavender", "langitp", "bunga"))
     papan_info(38.5, 4, "↑ キャッスル", "Area Kastil", "mintua")
     papan_info(8, 50, "← アドベンチャー", "Area Petualangan", "batuantua")
+    natal(pohon=((33, 27, 1.0), (7, 14, .9), (93, 22, 1.0), (62, 93, .5)), salju=((38, 14), (6, 40, .9), (61, 13), (95, 45, .9), (25, 93), (8, 93, .9)), hadiah=((28, 31), (38, 31), (89, 27)), untai=([(3, 30), (14, 34), (26, 30)], [(3, 90), (14, 93), (28, 90)], [(70, 36), (84, 40), (97, 36)]), lapak=((34, 45, "ホットココア", "#b4383a"), (60, 45, "クリスマス", "#2f7d4a")))
+

@@ -6,7 +6,7 @@ let gagal = 0; const ok = (y, n) => { console.log((y ? "ok - " : "GAGAL: ") + n)
 const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8"), br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 1280, height: 720 } });
 pg.on("console", c => /^belum/.test(c.text()) && console.log(c.text())); pg.on("pageerror", e => ok(false, e.message)); await pg.goto(B + "bio.html");
 const awal = await pg.evaluate(async ([B, css]) => {
-  localStorage.clear(); localStorage.setItem("shirose-dunia-tiba-tawar", "1"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.speakJP = () => {};
+  localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); localStorage.setItem("shirose-dunia-tiba-tawar", "1"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.speakJP = () => {};
   const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
   window.m = await import(B + "js/dunia.js"); window.r0 = await import(v("dunia-rintangan"));
   const { GEDUNG, BUKA } = await import(v("dunia-gedung")), { KATA } = await import(v("dunia-kata")), { labelId } = await import(v("dunia-label")), { RAK, TOKO } = await import(v("dunia-belanja")), o = { salah: [], pintu: [], gbr: [], id: Object.keys(GEDUNG).filter(id => m.SCENES[id]) }; console.log("belum dirender: " + Object.keys(GEDUNG).filter(id => !m.SCENES[id]).join(" "));

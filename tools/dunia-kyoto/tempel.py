@@ -47,7 +47,7 @@ else:
     berkas = "kerajaan" if peta == "sendagi" else peta
     for s in ("dingin", "semi", "panas", "gugur"):
         for m, t in (("", "siang"), ("-malam", "malam")):
-            for nm in (f"{berkas}-{s}-{t}", f"{berkas}-{t}", f"{peta}-{s}-{t}"):
+            for nm in dict.fromkeys((f"{berkas}-{s}{m}", f"{berkas}-{s}-{t}", f"{berkas}-{t}", f"{peta}-{s}-{t}")):   # nama siang peta 4 musim tanpa akhiran
                 f = A + nm + ".webp"
                 q = [S + f"kosong/{peta}-{s}{m}-kosong-{n}-warna.png" for n in range(len(KOSONG[peta]))]
                 if not os.path.exists(f) or not all(map(os.path.exists, q)): continue
