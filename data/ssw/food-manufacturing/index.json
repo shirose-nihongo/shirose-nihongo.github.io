@@ -23,5 +23,10 @@
  "vocab": "vocab.json",
  "quiz": "quiz.json",
  "figs": "figs.json",
- "unified": true
+ "unified": true,
+ "rentang": true,
+ "bukuResmi": {
+  "label": "Buku resmi OTAFF (Bahasa Indonesia, ed. 4)",
+  "url": "https://otaff1.jp/img/file/i_gakusyutext_in.pdf"
+ }
 }
