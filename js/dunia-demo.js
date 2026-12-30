@@ -14,6 +14,7 @@ const L = {
   "kelas-n1": "Kelas N1", "kelas-n2": "Kelas N2", "kelas-n3": "Kelas N3", "kelas-n4": "Kelas N4", "kelas-n5": "Kelas N5",
   klinik: "Klinik", koban: "Koban", konbini: "Konbini", kuyaku: "Kantor kelurahan", kuyakusho: "Kuyakusho", maid: "Maid cafe", manga: "Toko manga",
   oleholeh: "Toko oleh-oleh", pachinko: "Pachinko", pemadam: "Pemadam kebakaran", ramen: "Kedai ramen", rumahsakit: "Rumah sakit",
+  rumahwarga: "Rumah warga", bunga: "Toko bunga", apotek: "Apotek", roti: "Toko roti", musik: "Toko musik", izakaya: "Izakaya", karaoke: "Karaoke", kantor: "Kantor", baju: "Toko baju", perpus: "Perpustakaan", salon: "Salon", kedai: "Kedai permainan", senjata: "Dojo ujian", istana: "Istana",
   sd: "SD", sento: "Sento", sma: "SMA", smp: "SMP", stasiun: "Stasiun", supermarket: "Supermarket", sushi: "Kedai sushi", tk: "TK",
 };
 const KOTA = ["kerajaan", "halaman", "nezu", "yushima", "ochanomizu", "otemachi", "ueno", "sudou", "sekolah", "shibuya", "shinjuku"];
@@ -22,7 +23,8 @@ const JALAN = ["akihabara", "ameyoko", "asakusa", "harajuku", "ikebukuro", "odai
 const DALAM = ["kamar", "konbini", "ramen", "sushi", "kafe", "supermarket", "depato", "elektronik", "manga", "maid", "gamecenter", "bioskop", "diskotik",
   "pachinko", "oleholeh", "sento", "bank", "kantorpos", "kuyaku", "kuyakusho", "fudousan", "klinik", "rumahsakit", "koban", "pemadam", "stasiun",
   "tk", "sd", "smp", "sma", "gakuen", "aula", "aulakuil", "kelas-kana", "kelas-n5", "kelas-n4", "kelas-n3", "kelas-n2", "kelas-n1",
-  "kelas-jft", "kelas-kaiwa", "kelas-mensetsu"];
+  "kelas-jft", "kelas-kaiwa", "kelas-mensetsu",
+  "rumahwarga", "izakaya", "karaoke", "kantor", "bunga", "roti", "musik", "apotek", "baju", "perpus", "salon", "kedai", "senjata", "istana"];
 const PULAU = ["akomodasi", "angkutan", "daurulang", "hutan", "industri", "kaigo", "kayu", "kebersihan", "kereta", "konstruksi", "linen", "logistik",
   "makanan", "mobil", "perikanan", "perkapalan", "pertanian", "peternakan", "restoran"];
 const DIR = "./assets/dunia/sendagi/";

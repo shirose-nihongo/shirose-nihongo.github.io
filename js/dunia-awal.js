@@ -23,7 +23,7 @@ const LEMBAR = {
     ["odaiba", "Odaiba", 62, 77, "Teluk, bianglala, Rainbow Bridge"], ["taman1", "Shiro Land", 87, 63, "Taman hiburan di Maihama", ["taman2", "taman3", "taman4"]],
     ["yokohama", "Yokohama →", 12, 92, "Pelabuhan dan Minato Mirai"], ["kamakura", "Kamakura →", 8, 84, "Patung Buddha besar"],
   ] },
-  jepang: { nama: "🗾 Jepang", rasio: 1152 / 864, gambar: () => "peta-rute/japan.webp", segera: true, tempat: [
+  jepang: { nama: "🗾 Jepang", rasio: 1152 / 864, gambar: () => "peta-rute/japan.webp", tempat: [
     ["fuji", "Fuji · Kawaguchiko", 62, 65, "Gunung Fuji dan danau"], ["kinkakuji", "Kyoto · Kinkakuji", 48, 52, "Paviliun emas"],
     ["fushimi", "Kyoto · Fushimi Inari", 50, 59, "Ribuan torii merah"], ["nara", "Nara", 54, 76, "Rusa dan Buddha raksasa"],
     ["dotonbori", "Osaka · Dotonbori", 40, 70, "Lampu dan jajanan"], ["osakajo", "Osaka · Kastel", 45, 80, "Kastel Osaka"],
@@ -125,17 +125,17 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
       peta.style.background = kini === "tokyo" ? `url(${ASET}peta-tokyo/${waktu()}-kecil.webp) 0 0/100% 100%` : "";   // versi buram 20 KB tampil seketika sampai peta tajamnya selesai
       const saran = tujuan()[5];
       peta.innerHTML = `<img src="${ASET}${L.gambar(waktu())}" alt="Peta ${kini === "tokyo" ? "Tokyo" : "Jepang"}" draggable="false">` + L.tempat.filter(t => SCENES[t[0]]).map(([id, nama, px, py]) =>
-        `<button type="button" class="dna-pin${id === saran ? " saran" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${id === saran ? "⭐ " : W().scene === id ? "📍 " : ""}${esc(nama)}</button>`).join("");
+        `<button type="button" class="dna-pin${id === saran ? " saran" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${DN.berbayar?.(id) ? "🔒 " : id === saran ? "⭐ " : W().scene === id ? "📍 " : ""}${esc(nama)}</button>`).join("");
       el.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === kini));
     };
     const pilih = (id) => {
-      bersih(); const [, nama, px, py, ket, lain] = LEMBAR[kini].tempat.find(t => t[0] === id), segera = LEMBAR[kini].segera;
+      bersih(); const [, nama, px, py, ket, lain] = LEMBAR[kini].tempat.find(t => t[0] === id);
       peta.querySelector(`[data-t="${id}"]`).classList.add("on");
       const isi = [...new Set((SCENES[id].titik || []).map(t => t.label).filter(Boolean))].filter(t => !/^(Keluar|Ke |Pulang)/.test(t));
       const tuju = tujuan()[0] === "jft" && id === "sekolah" && SCENES["kelas-jft"] ? "kelas-jft" : id;
       el.insertAdjacentHTML("beforeend", `<div class="dna-kotak"><img alt="" src="${gambar(id).replace(/assets\/dunia\/sendagi\/(.*?)(-kecil)?\.webp/, "assets/dunia/kartu/$1.webp")}"><b>${esc(nama)}</b><br><small>${esc(ket)}</small>
         ${isi.length ? `<ul>${isi.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join("")}${isi.length > 8 ? `<li>+${isi.length - 8} lagi</li>` : ""}</ul>` : ""}
-        ${segera ? `<button type="button" class="dna-masuk" disabled>Segera hadir</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">🚃 Pergi ke ${esc(nama.replace(" →", ""))}</button>`}
+        ${DN.berbayar?.(tuju) ? `<button type="button" class="dna-masuk" data-a="langganan">🔒 Buka dengan berlangganan</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">🚃 Pergi ke ${esc(nama.replace(" →", ""))}</button>`}
         ${lain ? `<div class="dna-lain">${lain.filter(i => SCENES[i]).map(i => `<button type="button" data-ke="${i}">${esc(SCENES[i].nama.replace(/^.*· */, ""))}</button>`).join("")}</div>` : ""}</div>`);
       ke(px, py, Math.max(zMin() * 2.2, .9), true, .18);   // sesudah kartu terpasang: tempatnya tampil di atas kartu
       window.Musik?.sfx("benar", .5);
@@ -149,6 +149,7 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
       else if (b.dataset.ke) {
         tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(b.dataset.ke);
       }
+      else if (b.dataset.a === "langganan") window.openPricing?.(0);
       else if (b.dataset.a === "semua") semua();
       else if (b.dataset.a === "ganti") pertanyaan();
       else if (b.dataset.a === "tutup") batal();

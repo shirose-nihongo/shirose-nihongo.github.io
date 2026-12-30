@@ -14,10 +14,10 @@ await pg.evaluate(async ([css, links, B]) => {
   const s = document.createElement("style"); s.textContent = css; document.head.append(s);
   links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
   window.route = () => {};
-  window.__m = await import(B + "js/dunia.js"); window.__r = await import(B + "js/dunia-rintangan.js?v=20261228a"); window.__a = await import(B + "js/arah.js?v=20261225a");
+  window.__m = await import(B + "js/dunia.js"); window.__r = await import(B + "js/" + (await (await fetch(B + "js/dunia.js")).text()).match(/dunia-rintangan\.js\?v=\w+/)[0]); window.__a = await import(B + "js/arah.js?v=20261225a");
   document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); DN.tutupAwal();
 }, [css, fs.readdirSync("css").filter(f => f.endsWith(".css")), B]);
-for (const id of ["kerajaan", "ueno", "tokyotower", "akihabara", "asakusa", "haneda", "shibuya", "shinjuku", "sudou", "halaman", "kamar", "konbini", "klinik", "kafe", "miyako", "istana", "desa", "pelabuhan", "sekolah", "aula", ...["n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana"].map(n => "kelas-" + n)]) {
+for (const id of ["kerajaan", "ueno", "tokyotower", "akihabara", "asakusa", "haneda", "shibuya", "shinjuku", "sudou", "halaman", "kamar", "konbini", "klinik", "kafe", "miyako", "istana", "baju", "buku", "salon", "kedai", "senjata", "rumah", "onsen", "kuil", "akademi", "desa", "pelabuhan", "sekolah", "aula", ...["n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana"].map(n => "kelas-" + n)]) {
   const putus = await pg.evaluate((id) => {
     const { SCENES } = window.__m, { carijalan, bebas, terhalang } = window.__r, sc = SCENES[id];
     const awal = [sc.spawn, ...Object.values(sc.spawnDari || {})].map(p => bebas(id, ...p)), out = [];

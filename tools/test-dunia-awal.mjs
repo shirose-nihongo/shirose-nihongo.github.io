@@ -26,6 +26,13 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   await pg.click(".dna-masuk"); await pg.waitForSelector(".dn-muat"); await foto("7muat");
   await pg.waitForSelector(".dn-muat", { state: "detached" });
   cek(/Harajuku|原宿/i.test(await pg.textContent(".dn-bar b")), "masuk ke tempat yang dipilih");
+  /* akun gratis: hanya Sendagi, Haneda, dan pelabuhan + pulau SSW; yang lain membuka harga */
+  const kunci = await pg.evaluate(async (B) => {
+    const { SCENES } = await import(B + "js/dunia.js"), o = {}; let harga = 0; window.akunTerkunci = () => true; window.openPricing = () => harga++; window.toast = () => {};
+    o.buka = ["kerajaan", "halaman", "kamar", "haneda", "bandara", "pelabuhan", ...Object.keys(SCENES).filter(k => k.startsWith("pulau-"))].filter(id => SCENES[id] && DN.berbayar(id)); o.tutup = ["sekolah", "aula", "kelas-n5", "shibuya", "harajuku", "fuji", "tokyotower", "taman1"].filter(id => !DN.berbayar(id));
+    DN.pergi("shibuya"); o.harga = harga; o.di = document.querySelector(".dn-bar b").textContent; window.akunTerkunci = () => false; o.bayar = Object.keys(SCENES).filter(id => DN.berbayar(id)).length; return o;
+  }, B);
+  cek(!kunci.buka.length && !kunci.tutup.length && !kunci.bayar, "peta gratis dan berbayar benar " + JSON.stringify(kunci)); cek(kunci.harga === 1 && !/Shibuya/i.test(kunci.di), "peta terkunci membuka harga, pemain tetap di tempat");
   await pg.evaluate(() => { DN.tutupDlg(); DN.peta3d(); }); await pg.waitForSelector("#dn-awal .dna-pin"); await pg.click('[data-a="tutup"]');
   cek(await pg.locator("#dn-awal").count() === 0, "peta bisa dibuka lagi dan ditutup");
   await pg.evaluate(async () => { window.route = () => {}; window.__duniaScene = null; localStorage.setItem("shirose-dunia-tiba-selesai", "1"); const m = await import("/js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai(); });

@@ -22,6 +22,7 @@ import peta
 import rakit as r
 import sendagi as kota
 import taman
+from padat import padatkan
 
 KE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "dunia", "3d")
 SKALA = 64   # langkah int16 per satuan
@@ -179,22 +180,20 @@ def tulis_bin(path, V, F, W, T, ao=None, halus=42):
     pet = np.empty(len(urut), int)
     pet[urut] = np.arange(len(urut))
     i, idx = i[urut], pet[balik.reshape(-1)]
-    kep = json.dumps({"titik": len(i), "segi": len(idx) // 3, "skala": SKALA}).encode()
-    kep += b" " * (-len(kep) % 4)
-    P4 = np.zeros((len(i), 4), "<i2")
-    P4[:, :3] = P[i]
-    N4 = np.zeros((len(i), 4), "i1")
-    N4[:, :3] = Nn[i]
     os.makedirs(KE, exist_ok=True)
     with open(path, "wb") as f:
-        f.write(gzip.compress(struct.pack("<I", len(kep)) + kep + P4.tobytes() + N4.tobytes() + C[i].tobytes() + idx.astype("<u4").tobytes(), 9, mtime=0))
+        f.write(padatkan({"titik": len(i), "segi": len(idx) // 3, "skala": SKALA}, P[i], Nn[i], C[i], idx))
     print(os.path.basename(path), len(i), "titik", len(idx) // 3, "segi", os.path.getsize(path) // 1024, "KB", flush=True)
 
 
 def ekspor_peta(nama):
     r.siap()
     r.TINGGI = None
-    peta.PETA_FUNGSI[nama]()
+    if nama == "tokyo":   # Tokyo utuh (peta layar awal): terbang dan berlayar
+        import tokyo_peta
+        tokyo_peta.tokyo()
+    else:
+        peta.PETA_FUNGSI[nama]()
     tanah = bpy.data.objects["tanah"]
     im = bpy.data.images["tanah"]
     a = np.empty(im.size[0] * im.size[1] * 4, "f4")

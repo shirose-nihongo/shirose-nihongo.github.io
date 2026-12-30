@@ -216,7 +216,7 @@ def pasar():
 
 
 TAMBAHAN = {}   # sarana masyarakat di selatan Sendagi + hiburan malam
-for _m in ("darurat", "warga", "hiburan"):   # Nezu musim dingin lama (nezu_salju.py) diganti Nezu 4 musim (nezu.py)
+for _m in ("darurat", "warga", "hiburan", "toko"):   # Nezu musim dingin lama (nezu_salju.py) diganti Nezu 4 musim (nezu.py)
     if importlib.util.find_spec(_m):
         try:
             TAMBAHAN |= importlib.import_module(_m).SEMUA
