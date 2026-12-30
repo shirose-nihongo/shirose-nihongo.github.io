@@ -27,11 +27,11 @@ export function perjalanan({ moda = "kereta", tujuan = "", lama = 3600, penumpan
   document.getElementById("dn-jalan")?.remove();
   const jam = new Date().getHours(), waktu = jam >= 6 && jam < 18 ? "siang" : "malam", nama = `${ASET}${moda}-${waktu}`;
   const diam = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  document.body.insertAdjacentHTML("beforeend", `<div id="dn-jalan" class="${moda} ${waktu}" role="status"><div><video muted playsinline loop preload="auto" poster="${nama}.webp?v=20261230g"${diam ? "" : " autoplay"} src="${nama}.mp4?v=20261230g"></video></div>
+  document.body.insertAdjacentHTML("beforeend", `<div id="dn-jalan" class="${moda} ${waktu}" role="status"><div><video muted playsinline loop preload="auto" poster="${nama}.webp?v=20261230h"${diam ? "" : " autoplay"} src="${nama}.mp4?v=20261230h"></video></div>
     <p><b lang="ja">次は ${esc(tujuan)}</b><small>Naik ${moda} · ketuk untuk melewati</small></p></div>`);
   const el = document.getElementById("dn-jalan"), v = el.querySelector("video");
   if (!diam) v.play?.()?.catch(() => {});
-  penumpang && Promise.all([import("./sprite-3d.js?v=20261230g"), penumpang()]).then(([{ potretDepan }, l]) => (l || []).filter(Boolean).slice(0, 3).forEach((k, i) => potretDepan(k, .62, TEMPAT[i][3]).then(c => {
+  penumpang && Promise.all([import("./sprite-3d.js?v=20261230h"), penumpang()]).then(([{ potretDepan }, l]) => (l || []).filter(Boolean).slice(0, 3).forEach((k, i) => potretDepan(k, .62, TEMPAT[i][3]).then(c => {
     if (!el.isConnected) return; const [x, y, t] = TEMPAT[i], o = document.createElement("div"); o.className = "dnj-o"; c.className = ""; o.style.cssText = `left:${x}%;top:${y}%;height:${t}%;aspect-ratio:700/660;z-index:${Math.round(y)}`; c.style.animationDelay = `-${i * .5}s`; o.append(c); el.firstElementChild.append(o);
   }))).catch(() => {});   // tanpa WebGL / belum masuk akun: keretanya tetap jalan
   window.Musik?.sfx(moda, .8);
