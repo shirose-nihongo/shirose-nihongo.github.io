@@ -1,6 +1,6 @@
 /* DUNIA — layar awal: peta Tokyo nyambung (render Blender, tools/dunia-kyoto/tokyo_peta.py) dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
  * Geser, cubit, atau roda untuk melihat-lihat. Ketuk satu tempat = mendekat dan muncul kartu gambarnya (assets/dunia/kartu/, tools/peta-kartu.py); "Pergi" = naik kereta ke sana. */
-import { perjalanan } from "./dunia-perjalanan.js?v=20261230h";
+import { perjalanan } from "./dunia-perjalanan.js?v=20261230i";
 const KT = "shirose-dunia-tujuan";
 const PILIH = [
   ["kerja", "💼", "Kerja SSW", "特定技能", "Materi, ujian, dan kaiwa kerja per bidang", "pelabuhan"],
@@ -75,6 +75,8 @@ const waktu = () => (new Date().getHours() >= 6 && new Date().getHours() < 18 ? 
 export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
   let lepas = null, mulaiDari = null;
   const tutup = () => { lepas?.(); lepas = null; mulaiDari = null; document.getElementById("dn-awal")?.remove(); if (W()?.dialog === "awal") W().dialog = null; };
+  let kePulang = null;
+  const batal = () => { tutup(); const p = kePulang; kePulang = null; p?.(); };
   const tujuan = () => PILIH.find(p => p[0] === localStorage.getItem(KT)) || PILIH[3];
 
   function pertanyaan() {
@@ -93,7 +95,7 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
     tutup();
     if (!document.getElementById("dna-css")) document.head.insertAdjacentHTML("beforeend", `<style id="dna-css">${CSS}</style>`);
     W().dialog = "awal";
-    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas"><button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button><button type="button" data-a="ganti">🎯 Tujuan</button><button type="button" data-a="tutup" aria-label="Tutup peta">✕</button></div></div>`);
+    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas"><button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button><button type="button" data-a="ganti">🎯 Tujuan</button>${kePulang ? `<button type="button" data-a="tutup">${W().scene === "bandara" ? "🛬 Mulai dari bandara" : "🏠 Ke kamarku"}</button>` : `<button type="button" data-a="tutup" aria-label="Tutup peta">✕</button>`}</div></div>`);
     const el = document.getElementById("dn-awal"), lihat = el.querySelector(".dna-lihat"), peta = el.querySelector(".dna-peta");
     let kini = "tokyo", x = 0, y = 0, z = 1, W0 = 1600, H0 = 900;
     const zMin = () => Math.min(lihat.clientWidth / W0, lihat.clientHeight / H0);
@@ -121,6 +123,7 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
       kini = kunci; const L = LEMBAR[kini]; bersih();
       W0 = 1600; H0 = Math.round(W0 / L.rasio);
       peta.style.width = W0 + "px"; peta.style.height = H0 + "px";
+      peta.style.background = kini === "tokyo" ? `url(${ASET}peta-tokyo/${waktu()}-kecil.webp) 0 0/100% 100%` : "";   // versi buram 20 KB tampil seketika sampai peta tajamnya selesai
       const saran = tujuan()[5];
       peta.innerHTML = `<img src="${ASET}${L.gambar(waktu())}" alt="Peta ${kini === "tokyo" ? "Tokyo" : "Jepang"}" draggable="false">` + L.tempat.filter(t => SCENES[t[0]]).map(([id, nama, px, py]) =>
         `<button type="button" class="dna-pin${id === saran ? " saran" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${id === saran ? "⭐ " : W().scene === id ? "📍 " : ""}${esc(nama)}</button>`).join("");
@@ -137,6 +140,7 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
         ${lain ? `<div class="dna-lain">${lain.filter(i => SCENES[i]).map(i => `<button type="button" data-ke="${i}">${esc(SCENES[i].nama.replace(/^.*· */, ""))}</button>`).join("")}</div>` : ""}</div>`);
       ke(px, py, Math.max(zMin() * 2.2, .9), true, .18);   // sesudah kartu terpasang: tempatnya tampil di atas kartu
       window.Musik?.sfx("benar", .5);
+      new Image().src = gambar(tuju);   // peta tempatnya mulai diunduh sejak pin diketuk
     };
 
     el.addEventListener("click", (e) => {
@@ -145,11 +149,11 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
       else if (b.dataset.t) { if (!geser) pilih(b.dataset.t); }
       else if (b.dataset.ke) {
         const id = b.dataset.ke, tuju = SCENES[id].nama || id; tutup(); DN.tutupDlg();
-        perjalanan({ moda: "kereta", tujuan: tuju, penumpang, selesai: () => { window.__duniaScene = null; DN.pergi(id); } });
+        perjalanan({ moda: "kereta", tujuan: tuju, penumpang, mulai: () => { window.__duniaScene = null; DN.pergi(id); } });
       }
       else if (b.dataset.a === "semua") semua();
       else if (b.dataset.a === "ganti") pertanyaan();
-      else if (b.dataset.a === "tutup") tutup();
+      else if (b.dataset.a === "tutup") batal();
     });
 
     /* geser satu jari / mouse, cubit dua jari atau roda untuk zoom */
@@ -172,7 +176,7 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
     mulaiDari();
     if (tanya) pertanyaan();
   }
-  Object.assign(DN, { peta3d: () => buka(!localStorage.getItem(KT)), tutupAwal: tutup });
-  /** pemain yang belum memilih tujuan langsung ditanya dulu, dengan peta di belakangnya */
-  return { sambut: () => { if (!localStorage.getItem(KT)) buka(true); }, tutup };
+  Object.assign(DN, { peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal });
+  /** masuk Dunia selalu lewat peta (belum memilih tujuan: ditanya dulu). pulang() = peta ditutup tanpa memilih tempat */
+  return { sambut: (pulang) => { kePulang = pulang; buka(!localStorage.getItem(KT)); }, batal };
 }

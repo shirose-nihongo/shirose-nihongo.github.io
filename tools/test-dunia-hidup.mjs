@@ -20,7 +20,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
     const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
     window.m = await import(B + "js/dunia.js"); window.bl = await import(v("dunia-belanja")); window.hd = await import(v("dunia-hidup")); window.np = await import(v("dunia-npc")); window.su = await import(v("dunia-suara"));
     window.ck = await import(B + "js/" + (await (await fetch(v("dunia-hidup"))).text()).match(/dunia-cakap\.js\?v=\w+/)[0]);
-    document.body.innerHTML = await m.renderDunia(); DN.mulai();
+    document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
   }, [B, css]);
   await pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 });
   if (nama === "hp") {

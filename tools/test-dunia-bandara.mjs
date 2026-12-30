@@ -9,7 +9,7 @@ await Promise.all([["hp", { width: 390, height: 844 }], ["laptop", { width: 1280
   await pg.evaluate(async ([B, css]) => {
     localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.klip = [];
     HTMLMediaElement.prototype.play = function () { klip.push(this.src.split("/").pop().replace(/\.mp3.*/, "")); setTimeout(() => this.onended?.(), 30); return Promise.resolve(); };
-    window.m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai();
+    window.m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
   }, [B, css]);
   const siap = () => pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 }), isi = () => pg.textContent("#dn-dlg"), tekan = (s) => pg.locator(s).first().click({ force: true });
   const jawab = async (t) => { await pg.locator(`#dn-dlg [data-t^="${t}"]`).click(); await pg.waitForFunction(t => !document.querySelector(`#dn-dlg [data-t^="${t}"]`), t); };

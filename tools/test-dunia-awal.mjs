@@ -29,6 +29,10 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   cek(/Harajuku|原宿/i.test(await pg.textContent(".dn-bar b")), "masuk ke tempat yang dipilih");
   await pg.evaluate(() => { DN.tutupDlg(); DN.peta3d(); }); await pg.waitForSelector("#dn-awal .dna-pin"); await pg.click('[data-a="tutup"]');
   cek(await pg.locator("#dn-awal").count() === 0, "peta bisa dibuka lagi dan ditutup");
+  await pg.evaluate(async () => { window.route = () => {}; window.__duniaScene = null; localStorage.setItem("shirose-dunia-tiba-selesai", "1"); const m = await import("/js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai(); });
+  cek(await pg.locator("#dn-awal .dna-pin").count() === 24 && await pg.locator("#dn-stage, .dn-muat, [data-k]").count() === 0, "masuk lagi: langsung di peta, tidak memuat kamar");
+  await pg.click('[data-a="tutup"]'); await pg.waitForSelector("#dn-stage"); await pg.waitForSelector(".dn-muat", { state: "detached" });
+  cek(await pg.locator("#dn-awal").count() === 0, "tombol pulang membuka ruangan");
   await pg.close();
 }
 await br.close(); process.exit(gagal ? 1 : 0);

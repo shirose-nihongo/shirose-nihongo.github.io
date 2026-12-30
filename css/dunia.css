@@ -1,7 +1,7 @@
 /* Dunia Kerajaan Shirose (js/dunia.js) + pilihan tujuan (js/pilih-tujuan.js) */
 /* LAYAR PENUH: dunia menutupi seluruh layar (HP maupun desktop); kamera mengikuti karakter */
 body.dn-aktif{overflow:hidden}
-.dn-wrap{position:fixed;inset:0;height:100dvh;z-index:7000;background:#1c3a2a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.dn-wrap{position:fixed;inset:0;height:100dvh;z-index:7000;background:radial-gradient(circle at 50% 40%,#25406a,#0b1426 70%);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .dn-view{position:absolute;inset:0;overflow:hidden}
 .dn-stage{position:absolute;left:0;top:0;max-width:none;background-size:100% 100%;cursor:pointer;will-change:transform}
 .dn-me{position:absolute;width:4.2%;transform:translate(-50%,-92%);z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
@@ -52,7 +52,7 @@ body.dn-aktif{overflow:hidden}
 .dn-koin small{display:block;margin-top:3px;background:rgba(63,18,34,.85);color:#fff3c4;font-size:.6rem;font-weight:700;padding:1px 7px;border-radius:8px;white-space:nowrap}
 .dn-act{min-height:48px;margin-top:8px;text-align:center}
 .dn-hint{text-align:center;color:var(--gray);font-size:.8rem;margin:4px 0}
-.dn-msg{padding:30px;text-align:center}
+.dn-msg{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3ff;font-weight:700}
 #tj-ov{position:fixed;inset:0;z-index:9000;background:rgba(8,12,30,.72);display:flex;align-items:center;justify-content:center;padding:14px}
 .tj-box{background:var(--white);color:var(--navy);border-radius:18px;padding:18px;max-width:520px;width:100%;text-align:center;max-height:92vh;overflow:auto}
 .tj-box h2{margin:0 0 12px}
