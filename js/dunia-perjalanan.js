@@ -31,7 +31,7 @@ export function perjalanan({ moda = "kereta", tujuan = "", lama = 3600, penumpan
     <p><b lang="ja">次は ${esc(tujuan)}</b><small>Naik ${moda} · ketuk untuk melewati</small></p></div>`);
   const el = document.getElementById("dn-jalan"), v = el.querySelector("video");
   if (!diam) v.play?.()?.catch(() => {});
-  penumpang && Promise.all([import("./sprite-3d.js?v=20261230d"), penumpang()]).then(([{ potretDepan }, l]) => (l || []).filter(Boolean).slice(0, 3).forEach((k, i) => potretDepan(k, .62, TEMPAT[i][3]).then(c => {
+  penumpang && Promise.all([import("./sprite-3d.js?v=20261230e"), penumpang()]).then(([{ potretDepan }, l]) => (l || []).filter(Boolean).slice(0, 3).forEach((k, i) => potretDepan(k, .62, TEMPAT[i][3]).then(c => {
     if (!el.isConnected) return; const [x, y, t] = TEMPAT[i], o = document.createElement("div"); o.className = "dnj-o"; c.className = ""; o.style.cssText = `left:${x}%;top:${y}%;height:${t}%;aspect-ratio:700/660;z-index:${Math.round(y)}`; c.style.animationDelay = `-${i * .5}s`; o.append(c); el.firstElementChild.append(o);
   }))).catch(() => {});   // tanpa WebGL / belum masuk akun: keretanya tetap jalan
   window.Musik?.sfx(moda, .8);

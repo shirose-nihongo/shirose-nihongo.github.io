@@ -3,8 +3,8 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import * as THREE from "./vendor/three.module.min.js";
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20261230d";
-import { rangka } from "./karakter-rangka.js?v=20261230d";
+import { karakter3D, mutu } from "./karakter-3d.js?v=20261230e";
+import { rangka } from "./karakter-rangka.js?v=20261230e";
 import { furi } from "./dunia-label.js?v=20261229gb1";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 export { THREE };
