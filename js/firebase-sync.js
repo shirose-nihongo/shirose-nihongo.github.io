@@ -2377,6 +2377,22 @@ export async function setMembership(uid, paket) {
   return { ...mf };
 }
 
+/** Guru: atur paket akun siswa yang sudah ada — akses (JLPT / JFT / SSW per bidang) + durasi sekaligus.
+ *  Sama seperti aktivasi bayar DOKU: akses diganti dengan pilihan ini, durasi ditambahkan ke sisa hari. */
+export async function aturPaketSiswa(uid, { paket, akses }) {
+  if (!userIsGuru()) throw new Error("Hanya guru/moderator");
+  if (!MEMBER_HARI[paket]) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau 1 tahun");
+  const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
+  if ((sn.data().role || "student") !== "student") throw new Error("Hanya untuk akun siswa");
+  const sb = {}; Object.keys(akses?.aksesSswBidang || {}).forEach(k => sb[k] = !!akses.aksesSswBidang[k]);
+  const ak = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSsw: Object.values(sb).some(Boolean), aksesSswBidang: sb };
+  if (!Object.values(ak.aksesLevel).some(Boolean) && !ak.aksesJft && !ak.aksesSsw) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
+  const mf = _memberFields(paket, sn.data().memberSampai);
+  const upd = { ...ak, memberPaket: mf.memberPaket, memberSampai: mf.memberSampai, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField(), kosong: false };
+  await updateDoc(ref, upd);
+  return { ...ak, ...mf, status: "aktif", kelas: upd.kelas, kosong: false };
+}
+
 /** Aktifkan / nonaktifkan akun (akun nonaktif tidak bisa login & ditolak Rules). */
 export async function setStatusSiswa(uid, aktif) {
   if (!userIsGuru()) throw new Error("Hanya guru/moderator");

@@ -2,7 +2,7 @@
    Tidak menambah read: daftar siswa dipakai ulang dari state.siswaList; kode dibaca hanya saat tombol "Muat kode" ditekan. */
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const LV = ["n5", "n4", "n3", "n2", "n1"];
-let FBm = null, CTX = null, FILTER = "semua", KODE_BARU = [], KODE_BEBAS = null;
+let FBm = null, CTX = null, FILTER = "semua", KODE_BARU = [], KODE_BEBAS = null, PK_UID = null, PK_CARI = "";
 const fmtTgl = (t) => new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
 function sisaTeks(s) {
   const x = FBm.memberSisaMs(s);
@@ -57,6 +57,7 @@ export async function renderMemberTab(FB, ctx, bidang) {
       <button class="btn ghost sm" style="margin:8px 0" onclick="mbMuatKode()">Muat kode (1x baca, maks 60)</button>
       <div id="mb-bebas">${KODE_BEBAS ? hasilKode(KODE_BEBAS, true) : '<span style="color:var(--gray);font-size:13px">Belum dimuat.</span>'}</div>
     </details>
+    ${panelPaket(st.siswaList || [], bidang || [])}
     <h3 style="margin:16px 0 8px">Siswa dengan masa membership</h3>
     <div class="seg" style="margin-bottom:10px">${chip("semua", "Semua (" + list.length + ")")}${chip("hampir", "Hampir habis (" + cnt("hampir") + ")")}${chip("habis", "Kedaluwarsa / nonaktif (" + cnt("habis") + ")")}${chip("aktif", "Aktif (" + cnt("aktif") + ")")}${chip("permanen", "Permanen (" + cnt("permanen") + ")")}</div>
     ${rows.length ? `<div style="display:grid;gap:8px">${rows.map(({ s, k }) => `
@@ -67,6 +68,7 @@ export async function renderMemberTab(FB, ctx, bidang) {
           <button class="btn sm" onclick="mbAtur('${s.uid}','1')">+1 bulan</button>
           <button class="btn sm" onclick="mbAtur('${s.uid}','3')">+3 bulan</button>
           <button class="btn sm ghost" onclick="mbAtur('${s.uid}','12')">📆 1 Tahun</button>
+          <button class="btn sm ghost" onclick="pkPilih('${s.uid}')">✏️ Ubah paket</button>
           ${s.status === "nonaktif" ? "" : `<button class="btn sm ghost" onclick="toggleStatus('${s.uid}', false)">Nonaktifkan</button>`}
         </div></div>`).join("")}</div>`
       : '<div style="color:var(--gray);font-size:13px">Belum ada siswa dengan masa membership di kelompok ini.</div>'}
@@ -104,4 +106,65 @@ window.mbAtur = async (uid, paket) => {
     if (sl) { sl.memberPaket = r.memberPaket; if (r.memberSampai) sl.memberSampai = r.memberSampai; else delete sl.memberSampai; sl.status = "aktif"; sl.kelas = FBm.kelasMembership(); }
     CTX.toast("Membership diatur: " + FBm.memberLabel(paket)); _rer();
   } catch (e) { CTX.toast("Gagal: " + (e.message || e)); }
+};
+
+/* ---- Atur paket akun siswa yang sudah ada: akses + durasi sekaligus (sama dengan aktivasi bayar DOKU) ---- */
+function cariSiswa(arr) {
+  const q = PK_CARI.trim().toLowerCase(); if (!q) return [];
+  return arr.filter((s) => (s.role || "student") === "student" && (String(s.nama || "").toLowerCase().includes(q) || String(s.email || "").toLowerCase().includes(q))).slice(0, 12);
+}
+function hasilCari(arr) {
+  if (!PK_CARI.trim()) return '<span style="color:var(--gray);font-size:13px">Ketik nama atau email siswa.</span>';
+  const r = cariSiswa(arr);
+  return r.length ? r.map((s) => `<button type="button" class="btn sm ghost" style="margin:3px" onclick="pkPilih('${s.uid}')">${esc(s.nama || s.email)} <small style="color:var(--gray)">${esc(s.email || "")}</small></button>`).join("")
+    : '<span style="color:var(--gray);font-size:13px">Tidak ada siswa yang cocok.</span>';
+}
+function formPaket(s, bidang) {
+  const lv = s.aksesLevel || {}, sb = s.aksesSswBidang || {}, sswOn = s.aksesSsw !== false;
+  const belum = FBm.memberSisaMs(s) === null && s.memberPaket !== "permanen";
+  return `<div style="margin-top:10px;padding:10px;border:1px solid var(--border,#334);border-radius:10px">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(s.nama || s.email)}</b><span style="font-size:13px">${belum ? "Belum ada membership" : sisaTeks(s)}</span></div>
+    <div style="font-size:12px;color:var(--gray)">${esc(s.email || "")} · ${esc(s.kelas || "-")}${s.status === "nonaktif" ? " · nonaktif" : ""}</div>
+    <div class="ba-sec"><b>Akses JLPT</b></div>
+    <div class="ba-row">${LV.map((l) => `<label><input type="checkbox" class="pk-lv" data-l="${l}" ${lv[l] === true ? "checked" : ""}/> ${l.toUpperCase()}</label>`).join("")}</div>
+    <div class="ba-sec"><b>Akses JFT</b></div>
+    <div class="ba-row"><label><input type="checkbox" id="pk-jft" ${s.aksesJft !== false ? "checked" : ""}/> JFT-Basic</label></div>
+    <div class="ba-sec"><b>Akses SSW</b> <small style="color:var(--gray)"><a href="#" onclick="pkSemua(true);return false">pilih semua</a> · <a href="#" onclick="pkSemua(false);return false">kosongkan</a></small></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;max-height:220px;overflow:auto;padding:8px;border:1px solid var(--border,#334);border-radius:8px;font-size:13px">
+      ${bidang.map((b) => `<label><input type="checkbox" class="pk-sb" data-slug="${esc(b.slug)}" ${sswOn && sb[b.slug] === true ? "checked" : ""}/> ${esc((b.nama || b.slug) + (b.jp ? " · " + b.jp : ""))}</label>`).join("")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
+      <select id="pk-paket"><option value="1">Durasi: 1 bulan</option><option value="3">Durasi: 3 bulan</option><option value="12">Durasi: 1 tahun</option></select>
+      <button class="btn" id="pk-simpan" onclick="pkSimpan()">💾 Simpan &amp; aktifkan</button>
+      <button class="btn ghost sm" onclick="pkBatal()">Batal</button>
+    </div>
+    <p style="color:var(--gray);font-size:12px;margin:6px 0 0">Akses diganti dengan pilihan di atas. Durasi ditambahkan ke sisa hari yang masih ada, sama seperti siswa yang bayar sendiri (30, 90 atau 365 hari).</p>
+  </div>`;
+}
+function panelPaket(arr, bidang) {
+  const s = PK_UID && arr.find((x) => x.uid === PK_UID);
+  return `<details ${PK_UID || PK_CARI ? "open" : ""} id="pk-box" style="margin:12px 0;padding:12px;border:1px solid var(--pink);border-radius:10px">
+      <summary style="cursor:pointer;font-weight:700;color:var(--pink)">🧑‍🎓 Atur paket akun siswa yang sudah ada</summary>
+      <p style="color:var(--gray);font-size:13px;margin:8px 0">Cari siswanya, pilih aksesnya (JLPT, JFT, SSW), lalu pilih 1 bulan, 3 bulan, atau 1 tahun.</p>
+      <input type="search" id="pk-cari" placeholder="Cari nama atau email siswa" value="${esc(PK_CARI)}" oninput="pkCari(this.value)" style="width:100%"/>
+      <div id="pk-hasil" style="margin-top:6px">${s ? "" : hasilCari(arr)}</div>
+      <div id="pk-form">${s ? formPaket(s, bidang) : ""}</div>
+    </details>`;
+}
+window.pkCari = (q) => { PK_CARI = q; PK_UID = null; const f = document.getElementById("pk-form"); if (f) f.innerHTML = ""; const h = document.getElementById("pk-hasil"); if (h) h.innerHTML = hasilCari(window.state.siswaList || []); };
+window.pkPilih = (uid) => { PK_UID = uid; _rer(); setTimeout(() => document.getElementById("pk-box")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); };
+window.pkBatal = () => { PK_UID = null; _rer(); };
+window.pkSemua = (on) => document.querySelectorAll(".pk-sb").forEach((c) => { c.checked = on; });
+window.pkSimpan = async () => {
+  const btn = document.getElementById("pk-simpan"); if (btn) btn.disabled = true;
+  try {
+    const s = (window.state.siswaList || []).find((x) => x.uid === PK_UID); if (!s) throw new Error("Siswa tidak ditemukan");
+    const aksesLevel = {}; document.querySelectorAll(".pk-lv").forEach((c) => { aksesLevel[c.dataset.l] = c.checked; });
+    const sb = {}; document.querySelectorAll(".pk-sb").forEach((c) => { sb[c.dataset.slug] = c.checked; });
+    const paket = document.getElementById("pk-paket").value;
+    if (!confirm(`Atur paket ${s.nama || s.email}: ${FBm.memberLabel(paket)}?`)) { if (btn) btn.disabled = false; return; }
+    const r = await FBm.aturPaketSiswa(PK_UID, { paket, akses: { aksesLevel, aksesJft: !!document.getElementById("pk-jft").checked, aksesSswBidang: sb } });
+    Object.assign(s, r); delete s.demoSejak;
+    CTX.toast("✓ Paket diatur: " + FBm.memberLabel(paket) + " s/d " + fmtTgl(r.memberSampai));
+    PK_UID = null; PK_CARI = ""; _rer();
+  } catch (e) { CTX.toast("Gagal: " + (e.message || e)); if (btn) btn.disabled = false; }
 };
