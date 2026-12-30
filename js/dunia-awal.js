@@ -1,6 +1,6 @@
-/* DUNIA — layar awal: peta Jepang berisi kartu dari peta-peta Dunia yang sudah dirender, dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
- * Ketuk kartu = kamera mendekat (gambar penuh + isi tempat); "Lihat semua" = menjauh lagi. Kartu = assets/dunia/kartu/ (tools/peta-kartu.py).
- * three.js baru diunduh saat layar ini dibuka. */
+/* DUNIA — layar awal: peta Tokyo nyambung (render Blender, tools/dunia-kyoto/tokyo_peta.py) dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
+ * Geser, cubit, atau roda untuk melihat-lihat. Ketuk satu tempat = mendekat dan muncul kartu gambarnya (assets/dunia/kartu/, tools/peta-kartu.py); "Pergi" = naik kereta ke sana. */
+import { perjalanan } from "./dunia-perjalanan.js?v=20261230b";
 const KT = "shirose-dunia-tujuan";
 const PILIH = [
   ["kerja", "💼", "Kerja SSW", "特定技能", "Materi, ujian, dan kaiwa kerja per bidang", "pelabuhan"],
@@ -8,54 +8,45 @@ const PILIH = [
   ["jft", "📘", "Belajar JFT", "JFT-Basic", "Bahasa sehari-hari untuk syarat visa", "sekolah"],
   ["hidup", "🗾", "Keliling Jepang", "散歩", "Jalan-jalan bebas sambil belajar", "kerajaan"],
 ];
-/* lembar peta: alas = gambar peta lukis (piksel aslinya w×h). tempat: [id scene, nama, x, y, kalimat pendek] */
+/* letak pin Tokyo dalam persen gambar (sama dengan TITIK di tokyo_peta.py); tempat: [id scene, nama, x, y, kalimat pendek] */
 const LEMBAR = {
-  tokyo: { nama: "🗼 Tokyo", src: "peta-rute/tokyo.webp", w: 1024, h: 1024, tempat: [
-    ["kerajaan", "Sendagi · rumahmu", 515, 270, "Rumahmu di Jepang"], ["sekolah", "Sekolah Shirose", 400, 300, "Kelas kana, JLPT, JFT, kaiwa, mensetsu"],
-    ["pelabuhan", "Pelabuhan SSW", 840, 860, "Kapal ke pulau 20 bidang kerja"], ["haneda", "Bandara Haneda", 600, 925, "Hari pertama tiba di Jepang"],
-    ["shibuya", "Shibuya", 345, 600, "Penyeberangan raksasa dan Hachiko"], ["shinjuku", "Shinjuku", 310, 440, "Gedung tinggi dan lampu malam"],
-    ["harajuku", "Harajuku", 325, 520, "Meiji Jingu dan Takeshita-dori"], ["akihabara", "Akihabara", 580, 420, "Elektronik, manga, dan anime"],
-    ["asakusa", "Asakusa", 705, 290, "Gerbang Kaminarimon dan kuil Sensoji"], ["ueno", "Ueno", 620, 280, "Taman, kolam teratai, dan sakura"],
-    ["tokyotower", "Tokyo Tower", 455, 575, "Menara merah putih"], ["skytree", "Skytree", 720, 400, "Menara tertinggi di Jepang"],
-    ["nezu", "Nezu", 545, 325, "Lorong torii dan bunga azalea"], ["yushima", "Yushima", 530, 380, "Kuil dewa ilmu: doa lulus ujian"],
-    ["ochanomizu", "Shin-Ochanomizu", 470, 420, "Jalan toko alat musik"], ["ameyoko", "Ameyoko", 625, 350, "Pasar jalanan yang ramai"],
-    ["otemachi", "Tokyo · Otemachi", 560, 480, "Stasiun bata merah dan kantor"], ["tsukiji", "Tsukiji", 600, 555, "Pasar ikan dan sushi"],
-    ["ikebukuro", "Ikebukuro", 345, 245, "Patung burung hantu dan pertokoan"], ["sudou", "Sudou Kōen", 450, 205, "Taman kecil berkolam"],
-    ["odaiba", "Odaiba", 660, 740, "Teluk, bianglala, Rainbow Bridge"], ["yokohama", "Yokohama", 280, 960, "Pelabuhan dan Minato Mirai"],
-    ["kamakura", "Kamakura", 140, 880, "Patung Buddha besar"], ["taman1", "Shiro Land · Gerbang", 870, 610, "Taman hiburan di Maihama"],
-    ["taman2", "Shiro Land · Fantasy", 900, 560, "Kastel dan komidi putar"], ["taman3", "Shiro Land · Adventure", 930, 660, "Gunung, sungai, dan kapal"],
-    ["taman4", "Shiro Land · Future", 900, 700, "Kubah roller coaster dan teater"],
+  tokyo: { nama: "🗼 Tokyo", rasio: 16 / 9, gambar: (w) => `peta-tokyo/${w}.webp`, tempat: [
+    ["kerajaan", "Sendagi · rumahmu", 47, 22, "Rumahmu di Jepang"], ["sekolah", "Sekolah Shirose", 34, 27, "Kelas kana, JLPT, JFT, kaiwa, mensetsu"],
+    ["pelabuhan", "Pelabuhan SSW", 83, 86, "Kapal ke pulau 20 bidang kerja"], ["haneda", "Bandara Haneda", 50, 89, "Hari pertama tiba di Jepang"],
+    ["shibuya", "Shibuya", 23, 65, "Penyeberangan raksasa dan Hachiko"], ["shinjuku", "Shinjuku", 21, 41, "Gedung tinggi dan lampu malam"],
+    ["harajuku", "Harajuku", 22, 52, "Meiji Jingu dan Takeshita-dori"], ["akihabara", "Akihabara", 57, 45, "Elektronik, manga, dan anime"],
+    ["asakusa", "Asakusa", 75, 25, "Gerbang Kaminarimon dan kuil Sensoji"], ["ueno", "Ueno", 61, 24, "Taman, kolam teratai, dan sakura"],
+    ["tokyotower", "Tokyo Tower", 41, 67, "Menara merah putih"], ["skytree", "Skytree", 80, 41, "Menara tertinggi di Jepang"],
+    ["nezu", "Nezu", 51, 31, "Lorong torii dan bunga azalea"], ["yushima", "Yushima", 48.5, 38.5, "Kuil dewa ilmu: doa lulus ujian"],
+    ["ochanomizu", "Shin-Ochanomizu", 41, 45, "Jalan toko alat musik"], ["ameyoko", "Ameyoko", 61, 35, "Pasar jalanan yang ramai"],
+    ["otemachi", "Tokyo · Otemachi", 52.5, 53, "Stasiun bata merah dan kantor"], ["tsukiji", "Tsukiji", 55, 62, "Pasar ikan dan sushi"],
+    ["ikebukuro", "Ikebukuro", 27, 18, "Patung burung hantu dan pertokoan"], ["sudou", "Sudou Kōen", 40, 13, "Taman kecil berkolam"],
+    ["odaiba", "Odaiba", 62, 77, "Teluk, bianglala, Rainbow Bridge"], ["taman1", "Shiro Land", 87, 63, "Taman hiburan di Maihama", ["taman2", "taman3", "taman4"]],
+    ["yokohama", "Yokohama →", 12, 92, "Pelabuhan dan Minato Mirai"], ["kamakura", "Kamakura →", 8, 84, "Patung Buddha besar"],
   ] },
-  jepang: { nama: "🗾 Jepang", src: "peta-rute/japan.webp", w: 1152, h: 864, segera: true, tempat: [
-    ["fuji", "Fuji · Kawaguchiko", 715, 560, "Gunung Fuji dan danau"], ["kinkakuji", "Kyoto · Kinkakuji", 552, 450, "Paviliun emas"],
-    ["fushimi", "Kyoto · Fushimi Inari", 570, 500, "Ribuan torii merah"], ["nara", "Nara", 625, 655, "Rusa dan Buddha raksasa"],
-    ["dotonbori", "Osaka · Dotonbori", 480, 620, "Lampu dan jajanan"], ["osakajo", "Osaka · Kastel", 500, 660, "Kastel Osaka"],
-    ["miyajima", "Hiroshima · Miyajima", 325, 590, "Torii di laut"],
+  jepang: { nama: "🗾 Jepang", rasio: 1152 / 864, gambar: () => "peta-rute/japan.webp", segera: true, tempat: [
+    ["fuji", "Fuji · Kawaguchiko", 62, 65, "Gunung Fuji dan danau"], ["kinkakuji", "Kyoto · Kinkakuji", 48, 52, "Paviliun emas"],
+    ["fushimi", "Kyoto · Fushimi Inari", 50, 59, "Ribuan torii merah"], ["nara", "Nara", 54, 76, "Rusa dan Buddha raksasa"],
+    ["dotonbori", "Osaka · Dotonbori", 40, 70, "Lampu dan jajanan"], ["osakajo", "Osaka · Kastel", 45, 80, "Kastel Osaka"],
+    ["miyajima", "Hiroshima · Miyajima", 28, 68, "Torii di laut"],
   ] },
 };
-/* ukuran dalam satuan dunia: lebar alas, lalu kartu (gambar 16:9 + pita nama) */
-const ALAS = 120, KW = 15, KG = KW * 9 / 16, KH = KG + 2.6;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const natal = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 7);
 const TOPI = `<svg class="dna-topi" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C12 16 28 4 44 9c9 3 13 12 14 22l-8-8c-2 8-2 12-2 17z" fill="#e3342f" stroke="#7d1512" stroke-width="2"/><rect x="3" y="37" width="50" height="12" rx="6" fill="#fff" stroke="#9fb6d4" stroke-width="2"/><circle cx="56" cy="33" r="7" fill="#fff" stroke="#9fb6d4" stroke-width="2"/></svg>`;
-/** geser kartu yang saling menimpa, tetap sedekat mungkin dengan letak aslinya */
-export function susun(titik, w = KW + 1.2, h = KH + 1.4, putaran = 600) {
-  const p = titik.map(([x, z]) => ({ x, z }));
-  for (let n = 0; n < putaran; n++) {
-    let tabrak = false;
-    for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) {
-      const a = p[i], b = p[j], dx = b.x - a.x, dz = b.z - a.z, ox = w - Math.abs(dx), oz = h - Math.abs(dz);
-      if (ox <= 0 || oz <= 0) continue;
-      tabrak = true;
-      if (ox / w < oz / h) { const d = (ox / 2 + .02) * (dx < 0 ? -1 : 1); a.x -= d; b.x += d; }
-      else { const d = (oz / 2 + .02) * (dz < 0 ? -1 : 1); a.z -= d; b.z += d; }
-    }
-    if (!tabrak) break;
-  }
-  return p;
-}
 const CSS = `#dn-awal{position:fixed;inset:0;z-index:2000;background:#5f9fd8;color:#10264a;font-size:14px;overflow:hidden;touch-action:none}
-#dn-awal canvas{display:block;width:100%;height:100%}
+.dna-lihat{position:absolute;inset:0;overflow:hidden;cursor:grab}
+.dna-peta{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.dna-peta.halus{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.dna-peta>img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.dna-pin{position:absolute;transform:translate(-50%,-100%) scale(var(--balik,1));transform-origin:50% 100%;background:#fff;border:2px solid #1e5aa8;border-radius:99px;padding:3px 9px;font-weight:700;font-size:12px!important;white-space:nowrap;box-shadow:0 3px 8px #06203f66}
+.dna-pin::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top:8px solid #1e5aa8}
+.dna-pin.saran{background:#ffd23f;border-color:#b7791f;z-index:2}.dna-pin.saran::after{border-top-color:#b7791f}
+.dna-pin.on{background:#1e5aa8;color:#fff;z-index:3}
+.dna-peta.jauh .dna-pin:not(.saran,.on){width:16px;height:16px;padding:0;font-size:0!important;background:#1e5aa8;border-color:#fff}
+.dna-peta.jauh .dna-pin:not(.saran,.on)::after{display:none}
+.dna-kotak>img{display:block;width:100%;aspect-ratio:16/9;max-height:24vh;object-fit:cover;border-radius:10px;border:2px solid #1e5aa8;margin-bottom:8px;background:#9cc7ee}
+.dna-lain{display:flex;gap:6px;margin-top:6px}.dna-lain button{flex:1;background:#fff;border:2px solid #1e5aa8;border-radius:10px;padding:6px;font-size:12px}
 :where(#dn-awal) :where(button){font:inherit;cursor:pointer;color:#10264a;line-height:1.35}
 body:has(#dn-awal) :is(.dn-hp,.dn-tawar){display:none}
 .dna-salju{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(2.5px 2.5px at 30px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 130px 110px,#fff,transparent),radial-gradient(2px 2px at 210px 20px,#fff,transparent),radial-gradient(3px 3px at 80px 190px,#fffc,transparent);background-size:260px 260px;animation:dna-salju 9s linear infinite}
@@ -74,15 +65,15 @@ body:has(#dn-awal) :is(.dn-hp,.dn-tawar){display:none}
 .dna-atas button{pointer-events:auto;background:linear-gradient(#f4fbff,#cbe6ff);border:2px solid #1e5aa8;border-radius:99px;padding:7px 13px;font-weight:700;box-shadow:0 3px 0 #123a70}
 .dna-atas button.on{background:#1e5aa8;color:#fff}
 @media (max-width:460px){.dna-atas{gap:4px}.dna-atas button{font-size:11.5px;padding:6px 8px}}
-.dna-kotak{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(94%,480px);max-height:40%;overflow:auto;background:linear-gradient(170deg,#f4fbff,#d3eaff);border:2px solid #1e5aa8;border-radius:16px;padding:12px 14px;touch-action:pan-y;box-shadow:0 8px 24px #06203f88}
+.dna-kotak{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(94%,480px);max-height:62%;overflow:auto;background:linear-gradient(170deg,#f4fbff,#d3eaff);border:2px solid #1e5aa8;border-radius:16px;padding:12px 14px;touch-action:pan-y;box-shadow:0 8px 24px #06203f88}
 .dna-kotak ul{display:flex;flex-wrap:wrap;gap:5px;padding:0;margin:8px 0;list-style:none}.dna-kotak li{background:#fff;border-radius:8px;padding:3px 8px;font-size:12px}
 .dna-kotak .dna-masuk{width:100%;background:#1e5aa8;color:#fff;border:2px solid #0d2f5e;border-radius:12px;padding:10px;font-weight:700;margin-top:4px}
-.dna-muat{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#fff}`;
+`;
 const ASET = new URL("../assets/dunia/", import.meta.url).href;
-const muatGambar = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const waktu = () => (new Date().getHours() >= 6 && new Date().getHours() < 18 ? "siang" : "malam");
 
 export function pasangAwal(DN, { root, W, SCENES, gambar }) {
-  let lepas = null, mulaiDari = null;   // lepas = hentikan peta yang sedang jalan
+  let lepas = null, mulaiDari = null;
   const tutup = () => { lepas?.(); lepas = null; mulaiDari = null; document.getElementById("dn-awal")?.remove(); if (W()?.dialog === "awal") W().dialog = null; };
   const tujuan = () => PILIH.find(p => p[0] === localStorage.getItem(KT)) || PILIH[3];
 
@@ -95,154 +86,91 @@ export function pasangAwal(DN, { root, W, SCENES, gambar }) {
     const p = el.querySelector(".dna-pilih");
     p.querySelectorAll("[data-k]").forEach(b => { b.onclick = (e) => {
       e.stopPropagation(); localStorage.setItem(KT, b.dataset.k); window.Musik?.sfx("benar"); p.remove(); mulaiDari?.();
-      if (el.classList.contains("tanpa-peta")) tutup();
     }; });
   }
 
-  async function buka(tanya) {
+  function buka(tanya) {
     tutup();
     if (!document.getElementById("dna-css")) document.head.insertAdjacentHTML("beforeend", `<style id="dna-css">${CSS}</style>`);
-    W().dialog = "awal"; root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-muat">Menyiapkan peta…</div></div>`);
-    const el = document.getElementById("dn-awal");
-    if (tanya) pertanyaan();
-    let THREE, r;
-    try {
-      THREE = await import("./vendor/three.module.min.js");
-      if (!el.isConnected) return;
-      r = new THREE.WebGLRenderer({ antialias: true, powerPreference: "low-power" });
-    } catch (e) {
-      console.warn("peta awal gagal", e); if (!el.isConnected) return;
-      el.querySelector(".dna-muat")?.remove();
-      if (!el.querySelector(".dna-pilih")) { tutup(); (window.toast || (() => {}))("Peta tidak bisa dibuka di perangkat ini. Pakai peta rute di halte bus."); }
-      else el.classList.add("tanpa-peta");
-      return;
-    }
-    el.querySelector(".dna-muat")?.remove();
-    el.insertAdjacentHTML("afterbegin", `<div class="dna-salju"></div><div class="dna-atas"><button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button><button type="button" data-a="ganti">🎯 Tujuan</button><button type="button" data-a="tutup" aria-label="Tutup peta">✕</button></div>`);
-    el.prepend(r.domElement);
-    const scene = new THREE.Scene(), kam = new THREE.PerspectiveCamera(36, 1, 1, 1500), pemuat = new THREE.TextureLoader();
-    scene.background = new THREE.Color("#5f9fd8");
-    const tajam = r.capabilities.getMaxAnisotropy();
-    const tekstur = (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = tajam; return t; };
-    const bidang = (w, h, bahan, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial(bahan)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); return m; };
-
-    const lembar = {};
-    let kini = "tokyo", dipilih = null, penuh = null;
-    const buatLembar = (kunci) => {
-      const L = LEMBAR[kunci], g = new THREE.Group(), skala = ALAS / L.w, tinggi = L.h * skala;
-      const asli = L.tempat.filter(t => SCENES[t[0]]).map(t => [t, (t[2] - L.w / 2) * skala, (t[3] - L.h / 2) * skala]);
-      const letak = susun(asli.map(a => [a[1], a[2]]));
-      g.add(bidang(ALAS, tinggi, { map: tekstur(pemuat.load(ASET + L.src)) }, 0, 0, 0));
-      const kartu = asli.map(([[id, nama, , , ket], ax, az], i) => {
-        const { x, z } = letak[i], c = document.createElement("canvas"); c.width = 512; c.height = Math.round(512 * KH / KW);
-        const peta = tekstur(new THREE.CanvasTexture(c)); let img = null;
-        const lukis = () => {
-          const k = c.getContext("2d"), t = 512 * KG / KW, saran = id === tujuan()[5];
-          k.fillStyle = saran ? "#ffd23f" : "#f4fbff"; k.fillRect(0, 0, c.width, c.height);
-          if (img) k.drawImage(img, 10, 10, c.width - 20, t - 14); else { k.fillStyle = "#9cc7ee"; k.fillRect(10, 10, c.width - 20, t - 14); }
-          k.strokeStyle = saran ? "#b7791f" : "#1e5aa8"; k.lineWidth = 8; k.strokeRect(4, 4, c.width - 8, c.height - 8);
-          k.fillStyle = "#10264a"; k.textAlign = "center"; k.textBaseline = "middle"; k.font = "700 46px 'Zen Kaku Gothic New',sans-serif";
-          k.fillText((saran ? "⭐ " : W().scene === id ? "📍 " : "") + nama, c.width / 2, (t + c.height) / 2, c.width - 30);
-          peta.needsUpdate = true;
-        };
-        lukis();
-        muatGambar(gambar(id).replace(/assets\/dunia\/sendagi\/(.*?)(-kecil)?\.webp/, "assets/dunia/kartu/$1.webp")).then(i2 => { img = i2; if (el.isConnected) lukis(); });
-        const m = bidang(KW, KH, { map: peta }, x, 1.6 + i * .004, z); m.userData = { id, nama, ket, lukis };
-        g.add(bidang(KW + .5, KH + .5, { color: "#06203f", transparent: true, opacity: .25 }, x + .7, .25 + i * .002, z + .8));
-        if (Math.hypot(x - ax, z - az) > 2) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax, .5, az), new THREE.Vector3(x, 1.5, z)]), new THREE.LineBasicMaterial({ color: "#d8402c" })));   // kartu tergeser: tali ke letak aslinya
-        const titik = new THREE.Mesh(new THREE.SphereGeometry(.7, 12, 8), new THREE.MeshBasicMaterial({ color: "#d8402c" })); titik.position.set(ax, .7, az);
-        g.add(titik, m);
-        return m;
-      });
-      const xs = kartu.map(m => m.position.x), zs = kartu.map(m => m.position.z);
-      const batas = { x0: Math.min(...xs) - KW / 2, x1: Math.max(...xs) + KW / 2, z0: Math.min(...zs) - KH / 2, z1: Math.max(...zs) + KH / 2 };
-      scene.add(g); return (lembar[kunci] = { g, kartu, batas });
+    W().dialog = "awal";
+    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas"><button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button><button type="button" data-a="ganti">🎯 Tujuan</button><button type="button" data-a="tutup" aria-label="Tutup peta">✕</button></div></div>`);
+    const el = document.getElementById("dn-awal"), lihat = el.querySelector(".dna-lihat"), peta = el.querySelector(".dna-peta");
+    let kini = "tokyo", x = 0, y = 0, z = 1, W0 = 1600, H0 = 900;
+    const zMin = () => Math.min(lihat.clientWidth / W0, lihat.clientHeight / H0);
+    const terap = (halus) => {
+      const lw = lihat.clientWidth, lh = lihat.clientHeight;
+      z = Math.max(zMin(), Math.min(2.2, z));
+      x = W0 * z <= lw ? (lw - W0 * z) / 2 : Math.min(0, Math.max(lw - W0 * z, x));
+      const sisa = el.querySelector(".dna-kotak") ? lh * .7 : 0;   // kartu menutupi bawah: peta boleh digeser lebih tinggi
+      y = H0 * z <= lh && !sisa ? (lh - H0 * z) / 2 : Math.min(Math.max(0, (lh - H0 * z) / 2), Math.max(Math.min(0, lh - H0 * z) - sisa, y));
+      peta.classList.toggle("jauh", z < .5);
+      peta.classList.toggle("halus", !!halus);
+      peta.style.transform = `translate(${x}px,${y}px) scale(${z})`;
+      peta.style.setProperty("--balik", (Math.max(.75, Math.min(1.15, .55 + z)) / z).toFixed(3));
     };
-
-    const lihat = new THREE.Vector3(), mau = new THREE.Vector3(); let jarak = 300, mauJarak = 200, sudut = 1.1, mauSudut = 1.1;
-    const tg = () => Math.tan(kam.fov * Math.PI / 360);
-    const muatLebar = (w, h) => Math.max(w / 2 / (tg() * kam.aspect), h / 2 / tg());
-    const lepasPenuh = () => { if (!penuh) return; penuh.removeFromParent(); penuh.material.map?.dispose(); penuh.material.dispose(); penuh.geometry.dispose(); penuh = null; };
-    const bersih = () => { dipilih = null; lepasPenuh(); el.querySelector(".dna-kotak")?.remove(); mauSudut = 1.1; };
-    const semua = () => {
-      bersih(); const b = lembar[kini].batas;
-      mau.set((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2); mauJarak = muatLebar(b.x1 - b.x0 + 4, (b.z1 - b.z0 + 4) * .95 + 14);
-    };
-    const dekati = (id) => {   // dekati sekelompok kartu di sekitar satu tempat
-      bersih(); const m = lembar[kini].kartu.find(k => k.userData.id === id); if (!m) return semua();
-      mau.copy(m.position).setY(0); mauJarak = muatLebar(kam.aspect < 1 ? KW * 2.3 : KW * 5, KH * 4);
+    const ke = (px, py, skala, halus = true, geserY = .5) => { z = Math.max(zMin(), Math.min(2.2, skala)); x = lihat.clientWidth / 2 - px / 100 * W0 * z; y = lihat.clientHeight * geserY - py / 100 * H0 * z; terap(halus); };
+    const bersih = () => { el.querySelector(".dna-kotak")?.remove(); peta.querySelector(".dna-pin.on")?.classList.remove("on"); };
+    const semua = () => { bersih(); ke(50, 50, zMin()); };
+    /* pandangan awal: peta memenuhi tinggi layar, berpusat di tempat yang disarankan */
+    const dekati = (id) => {
+      bersih(); const t = LEMBAR[kini].tempat.find(t => t[0] === id);
+      const penuh = Math.max(lihat.clientWidth / W0, lihat.clientHeight / H0);
+      ke(t ? t[2] : 50, t ? t[3] : 50, penuh * (lihat.clientWidth < lihat.clientHeight ? 1 : 1.25));
     };
     const ganti = (kunci) => {
-      kini = kunci; if (!lembar[kini]) buatLembar(kini);
-      for (const k in lembar) lembar[k].g.visible = k === kini;
+      kini = kunci; const L = LEMBAR[kini]; bersih();
+      W0 = 1600; H0 = Math.round(W0 / L.rasio);
+      peta.style.width = W0 + "px"; peta.style.height = H0 + "px";
+      const saran = tujuan()[5];
+      peta.innerHTML = `<img src="${ASET}${L.gambar(waktu())}" alt="Peta ${kini === "tokyo" ? "Tokyo" : "Jepang"}" draggable="false">` + L.tempat.filter(t => SCENES[t[0]]).map(([id, nama, px, py]) =>
+        `<button type="button" class="dna-pin${id === saran ? " saran" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${id === saran ? "⭐ " : W().scene === id ? "📍 " : ""}${esc(nama)}</button>`).join("");
       el.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === kini));
     };
-    const pilihKartu = (m) => {
-      bersih(); dipilih = m; const { id, nama, ket } = m.userData, segera = LEMBAR[kini].segera;
-      mauSudut = 1.5; mauJarak = muatLebar(KW * 1.04, KH * 1.9);
-      mau.set(m.position.x, 0, m.position.z + mauJarak * tg() * .36);   // kartu di atas kotak keterangan
-      pemuat.load(gambar(id), (t) => {
-        if (dipilih !== m || !el.isConnected) return t.dispose();
-        lepasPenuh(); penuh = bidang(KW - .3, KG - .25, { map: tekstur(t) }, m.position.x, m.position.y + .3, m.position.z - (KH - KG) / 2); lembar[kini].g.add(penuh);
-      });
-      const isi = [...new Set((SCENES[id].titik || []).map(x => x.label).filter(Boolean))].filter(x => !/^(Keluar|Ke |Pulang)/.test(x));
+    const pilih = (id) => {
+      bersih(); const [, nama, px, py, ket, lain] = LEMBAR[kini].tempat.find(t => t[0] === id), segera = LEMBAR[kini].segera;
+      peta.querySelector(`[data-t="${id}"]`).classList.add("on");
+      const isi = [...new Set((SCENES[id].titik || []).map(t => t.label).filter(Boolean))].filter(t => !/^(Keluar|Ke |Pulang)/.test(t));
       const tuju = tujuan()[0] === "jft" && id === "sekolah" && SCENES["kelas-jft"] ? "kelas-jft" : id;
-      el.insertAdjacentHTML("beforeend", `<div class="dna-kotak"><b>${esc(nama)}</b><br><small>${esc(ket)}</small>
-        ${isi.length ? `<ul>${isi.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join("")}${isi.length > 12 ? `<li>+${isi.length - 12} lagi</li>` : ""}</ul>` : ""}
-        ${segera ? `<button type="button" class="dna-masuk" disabled>Segera hadir</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">Masuk ${esc(nama)} →</button>`}</div>`);
+      el.insertAdjacentHTML("beforeend", `<div class="dna-kotak"><img alt="" src="${gambar(id).replace(/assets\/dunia\/sendagi\/(.*?)(-kecil)?\.webp/, "assets/dunia/kartu/$1.webp")}"><b>${esc(nama)}</b><br><small>${esc(ket)}</small>
+        ${isi.length ? `<ul>${isi.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join("")}${isi.length > 8 ? `<li>+${isi.length - 8} lagi</li>` : ""}</ul>` : ""}
+        ${segera ? `<button type="button" class="dna-masuk" disabled>Segera hadir</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">🚃 Pergi ke ${esc(nama.replace(" →", ""))}</button>`}
+        ${lain ? `<div class="dna-lain">${lain.filter(i => SCENES[i]).map(i => `<button type="button" data-ke="${i}">${esc(SCENES[i].nama.replace(/^.*· */, ""))}</button>`).join("")}</div>` : ""}</div>`);
+      ke(px, py, Math.max(zMin() * 2.2, .9), true, .18);   // sesudah kartu terpasang: tempatnya tampil di atas kartu
       window.Musik?.sfx("benar", .5);
     };
 
     el.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.l) { ganti(b.dataset.l); semua(); }
-      else if (b.dataset.ke) { const id = b.dataset.ke; tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(id); }
+      else if (b.dataset.t) { if (!geser) pilih(b.dataset.t); }
+      else if (b.dataset.ke) {
+        const id = b.dataset.ke, tuju = SCENES[id].nama || id; tutup(); DN.tutupDlg();
+        perjalanan({ moda: "kereta", tujuan: tuju, selesai: () => { window.__duniaScene = null; DN.pergi(id); } });
+      }
       else if (b.dataset.a === "semua") semua();
       else if (b.dataset.a === "ganti") pertanyaan();
       else if (b.dataset.a === "tutup") tutup();
     });
 
-    /* geser satu jari / mouse, cubit dua jari atau roda untuk zoom, ketuk kartu untuk mendekat */
-    const jari = new Map(), sinar = new THREE.Raycaster(); let gerak = 0, sela = 0;
-    const zoom = (f) => { mauJarak = Math.max(18, Math.min(muatLebar(ALAS * 1.3, ALAS * 1.3), mauJarak * f)); };
-    const c = r.domElement;
-    c.onpointerdown = (e) => { c.setPointerCapture(e.pointerId); jari.set(e.pointerId, e); if (jari.size === 1) gerak = 0; sela = 0; };
-    c.onpointermove = (e) => {
+    /* geser satu jari / mouse, cubit dua jari atau roda untuk zoom */
+    const jari = new Map(); let gerak = 0, sela = 0, geser = false;
+    const zoom = (f, cx, cy) => { const k = lihat.getBoundingClientRect(), px = cx - k.left, py = cy - k.top, lama = z; z = Math.max(zMin(), Math.min(2.2, z * f)); x = px - (px - x) * z / lama; y = py - (py - y) * z / lama; terap(); };
+    lihat.onpointerdown = (e) => { jari.set(e.pointerId, e); if (jari.size === 1) { gerak = 0; geser = false; } sela = 0; };
+    lihat.onpointermove = (e) => {
       const a = jari.get(e.pointerId); if (!a) return; jari.set(e.pointerId, e);
-      if (jari.size === 2) { const [p, q] = [...jari.values()], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); if (sela) zoom(sela / d); sela = d; gerak += 9; return; }
-      const dx = e.clientX - a.clientX, dy = e.clientY - a.clientY, s = jarak * 2 * tg() / el.clientHeight;
-      gerak += Math.abs(dx) + Math.abs(dy);
-      mau.x = Math.max(-ALAS / 1.6, Math.min(ALAS / 1.6, mau.x - dx * s)); mau.z = Math.max(-ALAS / 1.6, Math.min(ALAS / 1.6, mau.z - dy * s)); lihat.copy(mau);
+      if (jari.size === 2) { const [p, q] = [...jari.values()], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); if (sela) zoom(d / sela, (p.clientX + q.clientX) / 2, (p.clientY + q.clientY) / 2); sela = d; geser = true; return; }
+      const dx = e.clientX - a.clientX, dy = e.clientY - a.clientY; gerak += Math.abs(dx) + Math.abs(dy);
+      if (gerak > 8) { geser = true; lihat.setPointerCapture(e.pointerId); x += dx; y += dy; terap(); }
     };
-    c.onpointerup = (e) => {
-      jari.delete(e.pointerId); sela = 0; if (gerak > 8 || jari.size) return;
-      const k = c.getBoundingClientRect();
-      sinar.setFromCamera(new THREE.Vector2((e.clientX - k.left) / k.width * 2 - 1, 1 - (e.clientY - k.top) / k.height * 2), kam);
-      const m = sinar.intersectObjects(lembar[kini].kartu, false)[0]?.object;
-      if (m) pilihKartu(m); else if (dipilih) semua();
-    };
-    c.onpointercancel = (e) => { jari.delete(e.pointerId); sela = 0; };
-    c.onwheel = (e) => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0012)); };
+    lihat.onpointerup = lihat.onpointercancel = (e) => { jari.delete(e.pointerId); sela = 0; if (!geser && !e.target.closest("button") && el.querySelector(".dna-kotak")) semua(); };
+    lihat.onwheel = (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0012), e.clientX, e.clientY); };
 
-    const ukur = () => { const w = el.clientWidth, h = el.clientHeight; r.setPixelRatio(Math.min(2, devicePixelRatio)); r.setSize(w, h, false); kam.aspect = w / h; kam.updateProjectionMatrix(); };
-    let raf = 0, lalu = 0;
-    const bingkai = (now) => {
-      if (!el.isConnected) return lepas?.();
-      raf = requestAnimationFrame(bingkai);
-      const f = 1 - Math.exp(-Math.max(0, now - lalu) / 170); lalu = now;
-      lihat.lerp(mau, f); jarak += (mauJarak - jarak) * f; sudut += (mauSudut - sudut) * f;
-      kam.position.set(lihat.x, Math.sin(sudut) * jarak, lihat.z + Math.cos(sudut) * jarak); kam.lookAt(lihat); kam.updateMatrixWorld();
-      r.render(scene, kam);
-    };
-    el.__kartu = () => lembar[kini].kartu.map(m => { const v = m.position.clone().project(kam); return [m.userData.id, (v.x + 1) / 2 * el.clientWidth, (1 - v.y) / 2 * el.clientHeight]; });   // untuk tes
+    const ukur = () => { if (!el.isConnected) return lepas?.(); terap(); };
     addEventListener("resize", ukur);
-    lepas = () => {
-      cancelAnimationFrame(raf); removeEventListener("resize", ukur); lepasPenuh();
-      scene.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.(); }); r.dispose(); r.forceContextLoss();
-      lepas = null;
-    };
-    mulaiDari = () => { ganti("tokyo"); lembar.tokyo.kartu.forEach(m => m.userData.lukis()); dekati(tujuan()[5]); };
-    ukur(); mulaiDari(); lihat.copy(mau); jarak = mauJarak * 1.6; lalu = performance.now(); raf = requestAnimationFrame(bingkai);
+    lepas = () => { removeEventListener("resize", ukur); lepas = null; };
+    mulaiDari = () => { ganti("tokyo"); dekati(tujuan()[5]); };
+    mulaiDari();
+    if (tanya) pertanyaan();
   }
   Object.assign(DN, { peta3d: () => buka(!localStorage.getItem(KT)), tutupAwal: tutup });
   /** pemain yang belum memilih tujuan langsung ditanya dulu, dengan peta di belakangnya */

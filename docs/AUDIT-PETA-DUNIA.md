@@ -22,3 +22,7 @@ Dari `tools/dunia-kyoto` (butuh `pip install bpy numpy pillow scipy`):
     python3 proses.py $K ../.. <r>
 
 Sesudahnya: `python3 tools/peta-kartu.py`, lalu naikkan `?v=` gambar di `js/dunia.js`.
+
+## Layar pilih tujuan dan adegan perjalanan
+- Peta Tokyo nyambung: `tools/dunia-kyoto/tokyo_peta.py` (MUSIM=dingin MALAM=0 dan 1, lalu `tokyo_peta.py <folder> jadi`). Letak pin: `TITIK` di berkas itu dan `LEMBAR` di `js/dunia-awal.js`.
+- Adegan naik kereta / bus: `tools/dunia-kyoto/perjalanan.py` (48 bingkai per video, lalu mode `rangkai`). Diputar oleh `js/dunia-perjalanan.js`.
