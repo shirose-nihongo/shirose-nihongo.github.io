@@ -58,5 +58,20 @@
       "Cek suhu airnya dulu, hangat pas banget!",
       "Aah, lega banget rasanya. いいお湯ですね。"
     ]
+  },
+  {
+    "action_id": "rumah-tidur",
+    "tempat": "Rumah Pak Haryo",
+    "judul": "Tidur di kamar tatami",
+    "panel": [
+      "01.webp",
+      "02.webp",
+      "03.webp"
+    ],
+    "teks": [
+      "Futonnya udah rapi dan empuk banget nih... 寝ようかな。",
+      "Selimutnya hangat banget buat malam musim dingin di Tokyo.",
+      "Matikan lampu dulu. おやすみなさい。"
+    ]
   }
 ]
