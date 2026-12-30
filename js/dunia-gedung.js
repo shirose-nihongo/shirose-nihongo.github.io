@@ -1,6 +1,6 @@
 /* DUNIA — bagian dalam gedung-gedung kota (render: tools/dunia-kyoto/dalam.py). Satu ruangan dipakai beberapa kota: pintu keluarnya kembali ke tempat kamu masuk.
  * Titik memakai bentuk yang sama dengan SCENES di dunia.js. GEDUNG = ruangan, BUKA = pintunya di kota, JP_GEDUNG = papan nama, KOSA_GEDUNG = kartu kosakata, TOKO_GEDUNG = rak & kasir (barangnya di dunia-belanja.js). */
-import { TOKO, BUKA_TOKO, JP_TOKO, KOSA_TOKO, PINDAH } from "./dunia-toko.js?v=20261231a";
+import { TOKO, BUKA_TOKO, JP_TOKO, KOSA_TOKO, PINDAH } from "./dunia-toko.js?v=20261231c";
 const ruang = (id, nama, induk, titik, jumlah = 4) => ({ bg: "sendagi/" + id, varian: "jam", ratio: "1344/756", jumlah, nama, spawn: [50, 77.3], induk, bersama: 1, titik: [{ x: 50, y: 82.3, aksi: "keluar", label: "Keluar" }, ...titik] });
 const i = (x, y, label, kata, lain) => ({ x, y, aksi: "info", label, kata, ...lain });
 const orang = (x, y, nx, ny, npc, label) => ({ x, y, nx, ny, npc, aksi: "npc", label });

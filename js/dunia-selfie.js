@@ -17,7 +17,7 @@ const gambarDari = (src) => new Promise((ok, no) => { const g = new Image(); g.o
 
 /* karakter satu arah, tajam; tanpa WebGL → gambar 2D biasa */
 async function tokoh(kar, arah, sisi, svg) {
-  try { const m = await import("./sprite-3d.js?v=20261231a"); return await m.potretSatu(kar, SKALA, arah, sisi); }
+  try { const m = await import("./sprite-3d.js?v=20261231c"); return await m.potretSatu(kar, SKALA, arah, sisi); }
   catch (e) {
     console.warn("selfie 3D", e);
     const s = svg().replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900"');
