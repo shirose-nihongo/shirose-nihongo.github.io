@@ -1,6 +1,6 @@
 /* DUNIA — mobil & bus yang melaju di jalan dan pesawat di landasan Haneda. Gambarnya dari model Blender yang sama dengan peta (tools/dunia-kyoto/kendaraan.py).
  * Lalu lintas Jepang: lajur kiri, jadi yang ke timur di lajur atas, yang ke barat di lajur bawah. Kendaraan berhenti bila ada orang di depannya. */
-import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261230f";
+import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261230g";
 
 const WARNA = ["tomat", "biru", "nasi", "kuningcat"], acak = (a) => a[Math.floor(Math.random() * a.length)];
 /* jalur: ke = 1 timur / -1 barat · y = tinggi roda depan, angka atau titik [x, y] · s = ukuran mobil, b = ukuran bus (0 = tanpa bus) · n = jumlah · potong = bangunan yang menutupi jalan (poligon persen) */
