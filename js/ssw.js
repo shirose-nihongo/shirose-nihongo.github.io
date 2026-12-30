@@ -221,6 +221,7 @@ async function renderPeta([slug]) {
       <button class="btn ghost" onclick="route('ssw-hafal/${slug}')">🃏 Flashcard${st.due ? ` · ${st.due} jatuh tempo` : ""}</button>
       <button class="btn ghost" onclick="route('ssw-kosa/${slug}/all')">📚 Kosakata (${st.total})</button>${(await pusAda(slug)).map(k => `<button class="btn ghost" onclick="route('ssw-pustaka/${slug}/${k}')">${PUS_IKON[k]} ${PUS_T[k][1]}</button>`).join("")}
       ${pack.idx.diagram ? `<button class="btn ghost" onclick="route('ssw-diagram/${slug}')">🔧 Diagram Interaktif</button>` : ""}
+      ${pack.idx.bukuResmi ? `<a class="btn ghost" href="${esc(pack.idx.bukuResmi.url)}" target="_blank" rel="noopener">📕 ${esc(pack.idx.bukuResmi.label)}</a>` : ""}
       ${pack.idx.nobook || _dm() ? "" : `<button class="btn ghost" onclick="route('ssw-buku/${slug}/${getLang()}/1')">📖 Buku interaktif</button>`}
       <button class="btn ghost" onclick="route('ssw-kuis/${slug}')">📝 Kuis</button>
       <button class="btn" onclick="route('ssw-hafal/${slug}')">🃏 Hafalan</button>
@@ -519,13 +520,22 @@ async function renderHafal([slug, pre]) {
   const groups = chs.map(c => `<div class="sw-panel hf-g"><label class="hf-bab"><input type="checkbox" ${(!pre || pre === c.id) ? "checked" : ""} onchange="SSW.hafalBab('${c.id}',this.checked)"> <b>BAB ${c.no} — ${esc(plain(L(c.title, "id")))}</b></label>
     <div class="hf-subs">${c.subs.map(s => { const lk = _dm() && cntFull(s.id) > 0 && !cnt(s.id); return `<label class="hf-sub ${cnt(s.id) ? "" : "off"}${lk ? " demo-lock" : ""}"${lk ? ' onclick="event.preventDefault();DEMO.lockToast()"' : ""}><input type="checkbox" data-sub="${s.id}" data-bab="${c.id}" ${(!pre || pre === c.id) && cnt(s.id) ? "checked" : ""} ${cnt(s.id) ? "" : "disabled"} onchange="SSW.hafalCount()"><span>${c.no}.${s.no} ${esc(plain(L(s.title, "id")))}</span><small>${lk ? "🔒 " : ""}${_dm() ? cntFull(s.id) : cnt(s.id)} kata</small></label>`; }).join("")}</div></div>`).join("");
   const adaAlat = !!pack.idx.alat;
-  setTimeout(() => { SSW.hafalCount(); SSW.pickRender(slug); if (adaAlat) SSW.alatInit(slug); }, 0);
+  // Hafalan per rentang nomor: nomor = urutan kata di dalam babnya (dari daftar penuh, jadi tetap sama di semua akun).
+  const rg = !pack.idx.rentang ? [] : chs.map(c => ({ id: c.id, no: c.no, words: pack.vocab.filter(v => v.bab === c.id) })).filter(c => c.words.length);
+  HF.rg = rg;
+  setTimeout(() => { if (rg.length) SSW.rgBab(rg[0].id); SSW.hafalCount(); SSW.pickRender(slug); if (adaAlat) SSW.alatInit(slug); }, 0);
   return wrap(`${crumbs([{ t: "SSW", go: "route('ssw')" }, { t: esc(b.nama), go: `route('ssw-peta/${slug}')` }, { t: "Hafalan kosakata" }])}
     <div class="sw-head compact"><div class="jp">単語暗記</div><h1>Hafalan Kosakata</h1><p>Pilih subbab (boleh banyak). Kata yang sama dari beberapa subbab hanya muncul sekali.</p></div>
     <div class="sw-panel pk-p"><h2>📒 Rangkuman SSW <small class="sw-muted">(kata pilihanmu · <b id="pk-n">0</b> kata)</small></h2>
       <p class="sw-muted">Kata yang kamu masukkan lewat pop-up kosakata. Terpisah dari Hafalan Penuh di bawah.</p><p><a class="btn ghost sm" onclick="route('ssw-rangkuman')">Buka halaman Rangkuman SSW</a></p><div id="pk-box"></div>
       <div class="sw-actions left"><button class="btn" onclick="SSW.pickGo('flashcard')">🃏 Flashcard</button><button class="btn ghost" onclick="SSW.pickGo('multiple')">✅ Pilihan ganda</button><button class="btn ghost" onclick="SSW.pickGo('matching')">🔗 Matching</button><button class="btn ghost" onclick="SSW.pickGo('mixed')">🎲 Campur</button></div></div>
     <div class="sw-head compact" style="margin-top:6px"><h2>📚 Hafalan Penuh <small class="sw-muted">(semua kosakata per subbab)</small></h2></div>
+    ${!rg.length ? "" : `<div class="sw-panel rg-p"><h2>🔢 Hafalan per nomor</h2><p class="sw-muted">Pilih bab, lalu nomor awal dan akhir. Mode, arah, dan filter mengikuti pilihan di bawah.</p>
+      <div class="rg-row"><label>Bab<select id="rg-bab" onchange="SSW.rgBab(this.value)">${rg.map(c => `<option value="${c.id}">BAB ${c.no} (1–${c.words.length})</option>`).join("")}</select></label>
+      <label>Dari no.<input id="rg-a" type="number" inputmode="numeric" min="1" oninput="SSW.rgInfo()"></label>
+      <label>Sampai no.<input id="rg-z" type="number" inputmode="numeric" min="1" oninput="SSW.rgInfo()"></label></div>
+      <div class="rg-chips" id="rg-chips"></div><p class="sw-muted" id="rg-info"></p>
+      <button class="btn sw-big" onclick="SSW.rgGo()">HAFALKAN NOMOR INI ›</button></div>`}
     ${!adaAlat ? "" : `<div class="sw-panel alat-p" id="alat-p"><h2><span id="alat-ttl">🧰 Flashcard Peralatan</span> <span class="jp" id="alat-jp">ビルクリーニング用具</span></h2><p class="sw-muted" id="alat-desc">Gambar peralatan dari buku (hal. 81–82). Gambar tampil di depan — tebak namanya.</p><div id="alat-body"><p class="sw-muted">Memuat…</p></div></div>`}
     <div class="sw-panel"><div class="hf-stats"><span>Baru <b>${st.baru}</b></span><span>Belum <b>${st.belum}</b></span><span>Perlu ulang <b>${st.due}</b></span><span>Hafal <b>${st.hafal}</b></span><span>Kuasa <b>${st.kuasa}</b></span></div></div>
     <div class="hf-f sw-seg sm" style="flex-wrap:wrap;border-radius:18px">${[["semua", "Semua"], ["baru", "Baru"], ["belum", "Belum hafal"], ["ulang", "Perlu diulang"], ["hafal", "Sudah hafal"]].map(([k, t]) => `<button data-f="${k}" class="${k === "semua" ? "on" : ""}" onclick="SSW.hafalFilter('${k}')">${t}</button>`).join("")}</div>
@@ -980,6 +990,33 @@ const SSW = window.SSW = {
     const sel = HF.sel; const vocab = filterByState(HF.P, HF.vocab.filter(w => (w.src || []).some(x => sel.includes(x))), HF.f);
     if (!vocab.length) return toast("Tidak ada kosakata dengan filter ini");
     { const m0 = HF.mode || "flashcard"; await window.sswHafalStart({ items: hafItems(vocab), mode: m0 === "multiple-jp" ? "multiple" : m0, dir: m0 === "multiple-jp" ? "id2jp" : "jp2id", back: `ssw-hafal/${HF.slug}`, sudahPilih: true }); }
+  },
+  /* --- hafalan per rentang nomor --- */
+  rgBab(id) {
+    const c = HF.rg.find(x => x.id === id); if (!c) return;
+    const n = c.words.length, set = [];
+    for (let a = 1; a <= n; a += 25) { const z = Math.min(a + 24, n); set.push(`<button class="sw-chip" onclick="SSW.rgSet(${a},${z})">${a}–${z}</button>`); }
+    const box = document.getElementById("rg-chips"); if (box) box.innerHTML = set.join("");
+    SSW.rgSet(1, Math.min(25, n));
+  },
+  rgSet(a, z) { const x = document.getElementById("rg-a"), y = document.getElementById("rg-z"); if (x && y) { x.value = a; y.value = z; SSW.rgInfo(); } },
+  rgAmbil() {
+    const c = HF.rg.find(x => x.id === document.getElementById("rg-bab")?.value); if (!c) return null;
+    const a = Math.floor(+document.getElementById("rg-a").value), z = Math.min(Math.floor(+document.getElementById("rg-z").value), c.words.length);
+    if (!(a >= 1 && z >= a)) return null;
+    const buka = new Set(HF.vocab.map(w => w.id));
+    return { c, a, z, words: c.words.slice(a - 1, z).filter(w => buka.has(w.id)) };
+  },
+  rgInfo() {
+    const r = SSW.rgAmbil(), el = document.getElementById("rg-info"); if (!el) return;
+    el.textContent = !r ? "Nomor belum benar." : `BAB ${r.c.no} no. ${r.a}–${r.z} · ${r.z - r.a + 1} kata (${r.c.words[r.a - 1].kata} … ${r.c.words[r.z - 1].kata})${r.words.length < r.z - r.a + 1 ? " · sebagian terkunci 🔒" : ""}`;
+  },
+  async rgGo() {
+    const r = SSW.rgAmbil(); if (!r) return toast("Nomor belum benar");
+    const vocab = filterByState(HF.P, r.words, HF.f);
+    if (!vocab.length) return toast("Tidak ada kosakata dengan filter ini");
+    const m0 = HF.mode || "flashcard";
+    await window.sswHafalStart({ items: hafItems(vocab), mode: m0 === "multiple-jp" ? "multiple" : m0, dir: m0 === "multiple-jp" ? "id2jp" : "jp2id", back: `ssw-hafal/${HF.slug}`, sudahPilih: true, semua: true });
   },
   rankScope(slug, sc) { RANK_SCOPE = sc; route(`ssw-rank/${slug}`); },
   /* --- hub --- */
