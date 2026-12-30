@@ -1086,8 +1086,8 @@ def sendagi():
         gedung(data[i][1], data[i][0], n[4], n)
     # bangunan berfungsi lain: urutan dan sisi jalan sesuai lokasi asli
     bar(*ps(198, 262.6), .95)
-    konbini(*ps(66, 314.5), 0, 1)
-    klinik(*ps(89, 314.5), .95)
+    konbini(*ps(70.6, 314.5), 0, .68)   # gang di kiri (ke halte) dan kanan (jalan raya - lapak): karakter tidak perlu memutar
+    klinik(*ps(92.4, 314.5), .72)
     # toko-toko pengisi: karangan, bukan bangunan asli
     for x, y, w, l, c, isi, nama, garis in (
             (51, 273.4, 13, 2, "dindingputih", (), "くすり", "#2f7d5b"), (82, 270.6, 13, 2, "krempucat", ("biru", "tomat"), "学院", "#2f6a8a"), (97.5, 268.8, 12, 3, "bata", (), "ラーメン", "#c8402f"),
@@ -1097,7 +1097,7 @@ def sendagi():
             (190.6, 301, 8, 2, "bata", (), "寿司", "#2f4a8a"), (150, 337, 13, 2, "krempucat", (), "塾", "#5a4a9c")):
         ruko(*ps(x, y), w, l, c, isi, nama, garis)
         lampu(x, y + 3.6, 4.5, 420)
-    lampu(66, 319, 4.5, 900, (1, .8, .56)), lampu(56, 318.6, 4.5, 500, (1, .8, .56)), lampu(89, 318.6, 4.5, 500, (1, .82, .6)), lampu(198, 266.6, 4.5, 700, (1, .5, .55)), lampu(150, 265, 4, 600), lampu(170, 265, 4, 500), lampu(44.6, 301, 4, 400, (1, .8, .56))
+    lampu(70.6, 319, 4.5, 900, (1, .8, .56)), lampu(62, 318.6, 4.5, 500, (1, .8, .56)), lampu(92.4, 318.6, 4.5, 500, (1, .82, .6)), lampu(198, 266.6, 4.5, 700, (1, .5, .55)), lampu(150, 265, 4, 600), lampu(170, 265, 4, 500), lampu(44.6, 301, 4, 400, (1, .8, .56))
     g = G(*ps(88, 236), 0, .9)   # kuil Inari kecil
     g.kotak("batumuda", 0, 2, 0, 6.6, 5, .6), g.kotak("merah", 0, 2.4, .6, 4.4, 3.4, 3.8), g.kotak("shoji", 0, .65, 1.2, 2, .1, 2.6)
     g.atap("irimoya", 7.4, 6.4, 2.5, 4.5, y=2, naik=.5, tebal=.3, rusuk=.6, nok="merah")
@@ -1124,7 +1124,7 @@ def sendagi():
         rakit.ID_BERSAMA = None
     for x, y in ((44, 325), (56, 328.6), (68, 328.6)):
         b.kios(*ps(x, y), ("#d5402e", "#2f67a8", "#f0b83a")[int(x) % 3], "buah" if x == 56 else "sayur", s=.62)
-    for x, y, c, k in ((75.6, 324, "#d5402e", "祭り"), (89.6, 270, "#d5402e", "らーめん"), (156.6, 303.6, "#b8315f", "ケーキ"), (180.4, 268.4, "#2f67a8", "国際寮")):
+    for x, y, c, k in ((62, 329.4, "#d5402e", "祭り"), (89.6, 270, "#d5402e", "らーめん"), (156.6, 303.6, "#b8315f", "ケーキ"), (180.4, 268.4, "#2f67a8", "国際寮")):
         b.nobori(*ps(x, y), c, k)
     for x, y in ((64, 277), (105, 270.6), (134, 266), (156, 282.6), (194, 281), (101, 319), (124, 285), (170, 304.6), (56, 249), (76, 331)):
         bak_bunga(*ps(x, y))
