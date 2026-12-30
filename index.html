@@ -1567,7 +1567,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261225a"/>
 <link rel="stylesheet" href="./css/dunia.css?v=20261230h"/>
-<link rel="stylesheet" href="./css/ssw.css?v=20261215a"/>
+<link rel="stylesheet" href="./css/ssw.css?v=20261230a"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261224a"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261218a"/>
@@ -1751,7 +1751,7 @@ const _LAZY = {
   info: { names: ["info-jepang","info-gaji","info-nenkin"],
     load: () => import("./js/info-jepang.js?v=20261219b").then(m => m.INFO_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
-    load: () => import("./js/ssw.js?v=20261227b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
+    load: () => import("./js/ssw.js?v=20261230a").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
     load: () => import("./js/mensetsu.js?v=20261227a").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
@@ -5161,7 +5161,7 @@ window.sswHafalStart = async (o0) => {
   await _loadSrs();
   if (dir === "id2jp") { try { localStorage.setItem("shirose-haf-dir", "id2jp"); } catch (_) {} }
   state.hafalan = { tipe: "ssw", mode: mode || "flashcard", dir: _hafDir(), range: "all", filter: "all" };
-  state.hafalan_queue = hafSusun(items);
+  state.hafalan_queue = hafSusun(items, o0.semua);
   state.hafalan_pos = 0; state.hafalan_score = { benar: 0, salah: 0 };
   _sswSaveSess();
   route("hafalan/go");
