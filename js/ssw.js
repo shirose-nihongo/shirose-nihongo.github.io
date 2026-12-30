@@ -294,6 +294,8 @@ function figAnchors(pack, s, lang, blocks) {
   pick.forEach((f, n) => {
     const pos = Math.min(0.999, Math.max(0, (f.page - p1 + (f.y || 0)) / span));
     let bi = cum.findIndex(v => v >= pos); if (bi < 0) bi = blocks.length - 1;
+    // posisi manual (figs.json "at") lebih akurat daripada tebakan proporsi halaman
+    if (Number.isInteger(f.at?.[lang])) bi = Math.min(f.at[lang], blocks.length - 1);
     const btn = `<button type="button" class="sw-figbtn" onclick="SSW.figOpen('${pack.slug}','${s.id}',${n})" aria-label="Lihat gambar">🖼 <b>Gambar ${n + 1}</b><span>hal. ${f.page}</span></button>`;
     map.set(bi, (map.get(bi) || "") + btn);
   });
@@ -482,6 +484,9 @@ let FC = null;
 const figLinks = (v) => (v.fig || []).map(f => `<button type="button" class="btn ghost sm" style="margin:2px 4px 2px 0" onclick="event.stopPropagation();SSW.zoomPage('${esc(f.src)}')">🖼 Gambar ${f.n} · no. ${f.p} — ${esc(f.t)}</button>`).join("");
 /* Fungsi komponen + sumber halaman (bila ada di data). Fungsi = materi buatan Shirose (ORIGINAL LEARNING CONTENT). */
 const fungsiInfo = (v) => (v.fungsi ? `<p class="sw-muted" style="margin:6px 0 0"><b>Fungsi:</b> ${esc(v.fungsi)}</p>` : "") + (v.hal_sumber ? `<p class="sw-muted" style="margin:2px 0 0;font-size:12px">Sumber gambar: JICA「かいて おぼえる イラスト集」hal. ${esc(v.hal_sumber.hal_cetak)}</p>` : "");
+const rubyHTML = (t) => esc(t).replace(/\{([^|{}]*)\|([^{}]*)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+const _pj = {};
+const muatPenjelasan = (slug) => _pj[slug] || (_pj[slug] = fetch(`./data/ssw/${slug}/penjelasan.json?v=20261230b`).then(r => { if (!r.ok) throw new Error("penjelasan"); return r.json(); }).catch(() => { delete _pj[slug]; return null; }));
 const hafItems = (vocab) => vocab.map(v => ({ tipe: "ssw", idx: vnum(v) - 1, no: vnum(v), front: v.kata, reading: v.kana || "", back: (v.arti || "") + (v.pecah ? "\n＝ " + v.pecah : ""), vid: v.id }));
 /** Flashcard/hafalan = mesin JLPT (index.html: sswHafalStart). Rute lama ssw-kartu hanya meluncurkan mesin itu. */
 async function renderKartu([slug, scope = "all", mode = "semua"]) {
@@ -523,6 +528,8 @@ async function renderHafal([slug, pre]) {
   // Hafalan per rentang nomor: nomor = urutan kata di dalam babnya (dari daftar penuh, jadi tetap sama di semua akun).
   const rg = !pack.idx.rentang ? [] : chs.map(c => ({ id: c.id, no: c.no, words: pack.vocab.filter(v => v.bab === c.id) })).filter(c => c.words.length);
   HF.rg = rg;
+  const pj = pack.idx.penjelasan ? await muatPenjelasan(slug) : null;
+  HF.pj = pj;
   setTimeout(() => { if (rg.length) SSW.rgBab(rg[0].id); SSW.hafalCount(); SSW.pickRender(slug); if (adaAlat) SSW.alatInit(slug); }, 0);
   return wrap(`${crumbs([{ t: "SSW", go: "route('ssw')" }, { t: esc(b.nama), go: `route('ssw-peta/${slug}')` }, { t: "Hafalan kosakata" }])}
     <div class="sw-head compact"><div class="jp">単語暗記</div><h1>Hafalan Kosakata</h1><p>Pilih subbab (boleh banyak). Kata yang sama dari beberapa subbab hanya muncul sekali.</p></div>
@@ -530,6 +537,9 @@ async function renderHafal([slug, pre]) {
       <p class="sw-muted">Kata yang kamu masukkan lewat pop-up kosakata. Terpisah dari Hafalan Penuh di bawah.</p><p><a class="btn ghost sm" onclick="route('ssw-rangkuman')">Buka halaman Rangkuman SSW</a></p><div id="pk-box"></div>
       <div class="sw-actions left"><button class="btn" onclick="SSW.pickGo('flashcard')">🃏 Flashcard</button><button class="btn ghost" onclick="SSW.pickGo('multiple')">✅ Pilihan ganda</button><button class="btn ghost" onclick="SSW.pickGo('matching')">🔗 Matching</button><button class="btn ghost" onclick="SSW.pickGo('mixed')">🎲 Campur</button></div></div>
     <div class="sw-head compact" style="margin-top:6px"><h2>📚 Hafalan Penuh <small class="sw-muted">(semua kosakata per subbab)</small></h2></div>
+    ${!pj ? "" : `<div class="sw-panel" id="pj-p"><h2>📝 Flashcard Penjelasan <small class="sw-muted">(soal → jawaban, ${pj.kartu.length} kartu)</small></h2>
+      <p class="sw-muted">${esc(pj.catatan)} Ketuk tema. Mode dan arah kartu mengikuti pilihan di bawah.</p>
+      <div class="sw-actions left"><button class="btn" onclick="SSW.pjGo('semua')">Semua tema</button>${pj.grup.map(x => `<button class="btn ghost" onclick="SSW.pjGo('${x.id}')">${esc(x.nama)} (${pj.kartu.filter(k => k.g === x.id).length})</button>`).join("")}</div></div>`}
     ${!rg.length ? "" : `<div class="sw-panel rg-p"><h2>🔢 Hafalan per nomor</h2><p class="sw-muted">Pilih bab, lalu nomor awal dan akhir. Mode, arah, dan filter mengikuti pilihan di bawah.</p>
       <div class="rg-row"><label>Bab<select id="rg-bab" onchange="SSW.rgBab(this.value)">${rg.map(c => `<option value="${c.id}">BAB ${c.no} (1–${c.words.length})</option>`).join("")}</select></label>
       <label>Dari no.<input id="rg-a" type="number" inputmode="numeric" min="1" oninput="SSW.rgInfo()"></label>
@@ -744,10 +754,10 @@ const SSW = window.SSW = {
       let el = document.getElementById("sw-figpop"); if (!el) { el = document.createElement("div"); el.id = "sw-figpop"; document.body.append(el); }
       el.innerHTML = `<div class="sw-fp-bg" onclick="SSW.figClose()"></div><div class="sw-fp-in" role="dialog" aria-label="Gambar materi">
         <div class="sw-fp-h"><b>🖼 Gambar ${F.n + 1}/${F.pick.length}</b><span class="sw-fp-nav"><button type="button" onclick="SSW.figOpen(null,null,${F.n - 1})" ${F.n === 0 ? "disabled" : ""} aria-label="Sebelumnya">‹</button><button type="button" onclick="SSW.figOpen(null,null,${F.n + 1})" ${F.n === F.pick.length - 1 ? "disabled" : ""} aria-label="Berikutnya">›</button><button type="button" onclick="SSW.figClose()" aria-label="Tutup">✕</button></span></div>
-        <div class="sw-fp-b"><button type="button" class="sw-fig-img" onclick="SSW.figZoom('${f.src}')" aria-label="Perbesar gambar"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(f.cap?.[lang] || f.cap?.id || "")}"></button>
-        <b class="${lang === "jp" ? "jp" : ""}">${esc((f.auto && F.title) || f.cap?.[lang] || f.cap?.id || "")}</b><p>${esc(f.exp?.[lang] || f.exp?.id || "")}</p>
+        <div class="sw-fp-b"><button type="button" class="sw-fig-img" onclick="SSW.figZoom('${f.src}')" aria-label="Perbesar gambar"><img src="${f.src}" width="${f.w}" height="${f.h}" alt="${esc(plain(f.cap?.[lang] || f.cap?.id || ""))}"></button>
+        <b class="${lang === "jp" ? "jp" : ""}">${rich((f.auto && F.title) || f.cap?.[lang] || f.cap?.id || "")}</b>${f.exp ? `<p>${rich(f.exp[lang] || f.exp.id || "")}</p>` : ""}
         ${chips ? `<div class="sw-vchips">${chips}</div>` : ""}
-        <details><summary>${oname}</summary><p><b class="${other === "jp" ? "jp" : ""}">${esc(f.cap?.[other] || "")}</b></p><p>${esc(f.exp?.[other] || "")}</p></details>
+        <details><summary>${oname}</summary><p><b class="${other === "jp" ? "jp" : ""}">${rich(f.cap?.[other] || "")}</b></p>${f.exp ? `<p>${rich(f.exp[other] || "")}</p>` : ""}</details>
         <small class="sw-muted">Hal. buku ${f.page}${f.auto ? " · penjelasan otomatis, perlu ditinjau" : ""}</small></div></div>`;
       el.hidden = false; document.body.classList.add("sw-figopen");
     });
@@ -990,6 +1000,16 @@ const SSW = window.SSW = {
     const sel = HF.sel; const vocab = filterByState(HF.P, HF.vocab.filter(w => (w.src || []).some(x => sel.includes(x))), HF.f);
     if (!vocab.length) return toast("Tidak ada kosakata dengan filter ini");
     { const m0 = HF.mode || "flashcard"; await window.sswHafalStart({ items: hafItems(vocab), mode: m0 === "multiple-jp" ? "multiple" : m0, dir: m0 === "multiple-jp" ? "id2jp" : "jp2id", back: `ssw-hafal/${HF.slug}`, sudahPilih: true }); }
+  },
+  /* --- flashcard penjelasan (soal ↔ jawaban) --- */
+  async pjGo(gid) {
+    const pj = HF.pj; if (!pj) return;
+    const m0 = HF.mode || "flashcard", nama = Object.fromEntries(pj.grup.map(x => [x.id, x.nama]));
+    // skey "p:n" supaya progres kartu penjelasan tidak bertabrakan dengan nomor kosakata ("s:n").
+    const buka = _dm() ? pj.kartu.slice(0, window.DEMO.cap(pj.kartu.length)) : pj.kartu;   // akun demo: 10% pertama
+    if (!buka.some(k => gid === "semua" || k.g === gid)) return window.DEMO.lockToast();
+    const items = buka.filter(k => gid === "semua" || k.g === gid).map(k => ({ tipe: "ssw", panjang: true, idx: k.n - 1, no: k.n, skey: "p:" + k.n, badge: "SOAL · " + nama[k.g], front: rubyHTML(k.q), fraw: k.q.replace(/\{([^|{}]*)\|[^{}]*\}/g, "$1"), reading: esc(k.q_id), back: `<b>${rubyHTML(k.a)}</b><br>${esc(k.a_id)}` }));
+    await window.sswHafalStart({ items, mode: m0 === "multiple-jp" ? "multiple" : m0, dir: m0 === "multiple-jp" ? "id2jp" : "jp2id", back: `ssw-hafal/${HF.slug}` });
   },
   /* --- hafalan per rentang nomor --- */
   rgBab(id) {
