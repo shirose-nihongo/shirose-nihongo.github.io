@@ -557,6 +557,7 @@ async function renderHafal([slug, pre]) {
       <label>Dari no.<input id="rg-a" type="number" inputmode="numeric" min="1" oninput="SSW.rgInfo()"></label>
       <label>Sampai no.<input id="rg-z" type="number" inputmode="numeric" min="1" oninput="SSW.rgInfo()"></label></div>
       <div class="rg-chips" id="rg-chips"></div><p class="sw-muted" id="rg-info"></p>
+      <div class="haf-pref"><div class="haf-chip-row" style="margin-bottom:10px">${[["acak", "🔀 Acak"], ["urut", "🔢 Urut nomor"]].map(([v, t]) => `<button type="button" class="haf-chip ${(window.hafPref ? window.hafPref().urut : "acak") === v ? "on" : ""}" data-u="${v}" onclick="hafPrefSet('urut','${v}')">${t}</button>`).join("")}</div></div>
       <button class="btn sw-big" onclick="SSW.rgGo()">HAFALKAN NOMOR INI ›</button></div>`}
     ${!adaAlat ? "" : `<div class="sw-panel alat-p" id="alat-p"><h2><span id="alat-ttl">🧰 Flashcard Peralatan</span> <span class="jp" id="alat-jp">ビルクリーニング用具</span></h2><p class="sw-muted" id="alat-desc">Gambar peralatan dari buku (hal. 81–82). Gambar tampil di depan — tebak namanya.</p><div id="alat-body"><p class="sw-muted">Memuat…</p></div></div>`}
     <div class="sw-panel"><div class="hf-stats"><span>Baru <b>${st.baru}</b></span><span>Belum <b>${st.belum}</b></span><span>Perlu ulang <b>${st.due}</b></span><span>Hafal <b>${st.hafal}</b></span><span>Kuasa <b>${st.kuasa}</b></span></div></div>
