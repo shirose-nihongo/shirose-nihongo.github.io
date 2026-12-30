@@ -4,7 +4,7 @@
 import * as THREE from "./vendor/three.module.min.js";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20261230h";
-import { rangka } from "./karakter-rangka.js?v=20261230h";
+import { rangka } from "./karakter-rangka.js?v=20261230j";
 import { furi } from "./dunia-label.js?v=20261229gb1";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 export { THREE };

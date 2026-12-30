@@ -23,9 +23,8 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   await semua(); cek(await pg.locator(".dna-kotak").count() === 0, "lihat semua menutup kartu");
   await pg.click('[data-l="jepang"]'); await pg.waitForTimeout(1000); await foto("5jepang"); cek(await pg.locator(".dna-pin").count() === 7, "lembar Jepang: 7 kota");
   await pg.click('[data-l="tokyo"]'); await pg.waitForTimeout(800); await pg.click('[data-t="harajuku"]'); await pg.waitForTimeout(1500); await foto("6harajuku");
-  await pg.click(".dna-masuk"); await pg.waitForSelector("#dn-jalan video"); await pg.waitForTimeout(1500); await foto("7jalan");
-  cek(await pg.textContent("#dn-jalan p").then(t => /Harajuku|原宿/i.test(t)), "adegan naik kereta menyebut tujuan");
-  await pg.waitForSelector("#dn-jalan", { state: "detached" }); await pg.waitForSelector(".dn-muat", { state: "detached" });
+  await pg.click(".dna-masuk"); await pg.waitForSelector(".dn-muat"); await foto("7muat");
+  await pg.waitForSelector(".dn-muat", { state: "detached" });
   cek(/Harajuku|原宿/i.test(await pg.textContent(".dn-bar b")), "masuk ke tempat yang dipilih");
   await pg.evaluate(() => { DN.tutupDlg(); DN.peta3d(); }); await pg.waitForSelector("#dn-awal .dna-pin"); await pg.click('[data-a="tutup"]');
   cek(await pg.locator("#dn-awal").count() === 0, "peta bisa dibuka lagi dan ditutup");

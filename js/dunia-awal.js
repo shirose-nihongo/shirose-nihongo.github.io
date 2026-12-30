@@ -1,6 +1,5 @@
 /* DUNIA — layar awal: peta Tokyo nyambung (render Blender, tools/dunia-kyoto/tokyo_peta.py) dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
  * Geser, cubit, atau roda untuk melihat-lihat. Ketuk satu tempat = mendekat dan muncul kartu gambarnya (assets/dunia/kartu/, tools/peta-kartu.py); "Pergi" = naik kereta ke sana. */
-import { perjalanan } from "./dunia-perjalanan.js?v=20261230i";
 const KT = "shirose-dunia-tujuan";
 const PILIH = [
   ["kerja", "💼", "Kerja SSW", "特定技能", "Materi, ujian, dan kaiwa kerja per bidang", "pelabuhan"],
@@ -72,7 +71,7 @@ body:has(#dn-awal) :is(.dn-hp,.dn-tawar){display:none}
 const ASET = new URL("../assets/dunia/", import.meta.url).href;
 const waktu = () => (new Date().getHours() >= 6 && new Date().getHours() < 18 ? "siang" : "malam");
 
-export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
+export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
   let lepas = null, mulaiDari = null;
   const tutup = () => { lepas?.(); lepas = null; mulaiDari = null; document.getElementById("dn-awal")?.remove(); if (W()?.dialog === "awal") W().dialog = null; };
   let kePulang = null;
@@ -148,8 +147,7 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
       if (b.dataset.l) { ganti(b.dataset.l); semua(); }
       else if (b.dataset.t) { if (!geser) pilih(b.dataset.t); }
       else if (b.dataset.ke) {
-        const id = b.dataset.ke, tuju = SCENES[id].nama || id; tutup(); DN.tutupDlg();
-        perjalanan({ moda: "kereta", tujuan: tuju, penumpang, mulai: () => { window.__duniaScene = null; DN.pergi(id); } });
+        tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(b.dataset.ke);
       }
       else if (b.dataset.a === "semua") semua();
       else if (b.dataset.a === "ganti") pertanyaan();
@@ -175,6 +173,7 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
     mulaiDari = () => { ganti("tokyo"); dekati(tujuan()[5]); };
     mulaiDari();
     if (tanya) pertanyaan();
+    if (kePulang) setTimeout(() => siapkan?.(), 1200);   // selagi memilih di peta: karakter pemain dipotret lebih dulu, jadi tempat yang dipilih cepat terbuka
   }
   Object.assign(DN, { peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal });
   /** masuk Dunia selalu lewat peta (belum memilih tujuan: ditanya dulu). pulang() = peta ditutup tanpa memilih tempat */

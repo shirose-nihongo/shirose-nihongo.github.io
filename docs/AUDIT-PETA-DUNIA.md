@@ -23,10 +23,8 @@ Dari `tools/dunia-kyoto` (butuh `pip install bpy numpy pillow scipy`):
 
 Sesudahnya: `python3 tools/peta-kartu.py`, lalu naikkan `?v=` gambar di `js/dunia.js`.
 
-## Layar pilih tujuan dan adegan perjalanan
+## Layar pilih tujuan
 - Peta Tokyo nyambung: `tools/dunia-kyoto/tokyo_peta.py` (MUSIM=dingin MALAM=0 dan 1, lalu `tokyo_peta.py <folder> jadi`). Letak pin: `TITIK` di berkas itu dan `LEMBAR` di `js/dunia-awal.js`.
-- Adegan naik kereta / bus: `tools/dunia-kyoto/perjalanan.py` (48 bingkai per video, lalu mode `rangkai`). Diputar oleh `js/dunia-perjalanan.js`.
-- Penumpang di dalam video = NPC repo (`npc-duduk.mjs` memotret model karakter duduk/berdiri untuk Blender). Di atas videonya berdiri karakter siswa sendiri + dua siswa lain dari papan peringkat, tanpa nama.
 
 ## Mini game aksi dan wahana
 Ketuk aksi di peta → kamera mendekat ke karakter → panggung 3D layar penuh → hasil bintang + kalimat Jepang.

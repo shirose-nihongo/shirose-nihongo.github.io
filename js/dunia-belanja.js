@@ -8,8 +8,8 @@ import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20261229gb1";
 import { BAHAN, tambah } from "./dunia-kulkas.js?v=20261234a";
 import { SKRIP } from "./dunia-cakap.js?v=20261230h";
 import { furi } from "./dunia-label.js?v=20261229gb1";
-import { kana } from "./dunia-kata.js?v=20261230i";
-import { immerse } from "./dunia-hidup.js?v=20261230i";
+import { kana } from "./dunia-kata.js?v=20261230j";
+import { immerse } from "./dunia-hidup.js?v=20261230j";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 
 /* bahan masak: [id BAHAN, harga, kemasan] -> barang rak biasa dengan id bahan di kolom ke-6 */
