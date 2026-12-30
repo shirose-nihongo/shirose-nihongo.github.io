@@ -457,3 +457,11 @@ body.bk-focus .sw-book-top{top:0!important}
 #bk-scroll.bk-h .bk-pgw{flex:0 0 100%; width:100%; max-width:none; scroll-snap-align:start; margin-inline:0}
 #bk-scroll.bk-h.bk-zoomed{scroll-snap-type:none}
 #bk-scroll.bk-h.bk-zoomed .bk-pgw{flex:0 0 calc(100% * var(--bkz,1)); width:calc(100% * var(--bkz,1)); max-width:none}
+
+/* Baca materi: ketuk paragraf untuk lihat terjemahan JP⇄ID */
+.sw-pair{position:relative; padding-right:30px; cursor:pointer;}
+.sw-trb{position:absolute; top:2px; right:-4px; width:28px; height:28px; border:0; border-radius:8px; background:rgba(255,255,255,.07); color:var(--gold); font-size:14px; cursor:pointer;}
+.sw-trb[aria-expanded="true"]{background:var(--gold); color:#141838;}
+.sw-tr{margin:2px 0 10px; padding:6px 10px; border-left:3px solid var(--gold); border-radius:0 8px 8px 0; background:rgba(255,255,255,.05); font-size:.93em;}
+.sw-tr h3{margin:2px 0 !important; font-size:1em !important;}
+.sw-tr .sw-note{margin:4px 0;}

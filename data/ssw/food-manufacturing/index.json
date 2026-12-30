@@ -25,6 +25,7 @@
  "figs": "figs.json",
  "unified": true,
  "rentang": true,
+ "penjelasan": "penjelasan.json",
  "bukuResmi": {
   "label": "Buku resmi OTAFF (Bahasa Indonesia, ed. 4)",
   "url": "https://otaff1.jp/img/file/i_gakusyutext_in.pdf"

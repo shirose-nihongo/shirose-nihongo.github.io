@@ -1,6 +1,6 @@
 {
 "slug": "food-manufacturing",
-"note": "Gambar dipotong otomatis dari halaman buku resmi; judul/penjelasan disusun dari teks pada gambar + kosakata (auto:true = perlu penyuntingan manusia).",
+"note": "Caption dan posisi (at = indeks paragraf) disunting manual.",
 "figs": [
 {
 "id": "food-manufacturing-jp-p007-0",
@@ -12,17 +12,16 @@
 "w": 771,
 "h": 184,
 "cap": {
-"id": "Industri dan Keterampilan yang Dibutuhkan",
-"jp": "ーー"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 7, untuk subbab «Industri dan Keterampilan yang Dibutuhkan». Istilah yang tampak di gambar: 飲食料品製造業 (industri pengolahan makanan dan minuman).",
-"jp": "テキスト7ページ「飲食料品製造業の仕事」の図。図の中の用語：飲食料品製造業。"
+"id": "Contoh produk industri makanan dan minuman",
+"jp": "{飲食料品|いんしょくりょうひん}の{例|れい}"
 },
 "terms": [
 "fm-012"
 ],
-"auto": true
+"at": {
+"id": 3,
+"jp": 3
+}
 },
 {
 "id": "food-manufacturing-jp-p007-1",
@@ -34,15 +33,14 @@
 "w": 729,
 "h": 692,
 "cap": {
-"id": "Industri dan Keterampilan yang Dibutuhkan",
-"jp": "Oeesや"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 7, untuk subbab «Industri dan Keterampilan yang Dibutuhkan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト7ページ「飲食料品製造業の仕事」の図。"
+"id": "Grafik nilai produksi industri pangan",
+"jp": "{生産額|せいさんがく}のグラフ"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 6,
+"jp": 6
+}
 },
 {
 "id": "food-manufacturing-jp-p008-0",
@@ -54,15 +52,14 @@
 "w": 166,
 "h": 210,
 "cap": {
-"id": "Industri dan Keterampilan yang Dibutuhkan",
-"jp": "飲食料品製造業の仕事"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 8, untuk subbab «Industri dan Keterampilan yang Dibutuhkan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト8ページ「飲食料品製造業の仕事」の図。"
+"id": "Pekerja membawa SOP dan manual",
+"jp": "{作業手順書|さぎょうてじゅんしょ}を{持|も}つ{作業者|さぎょうしゃ}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 16,
+"jp": 17
+}
 },
 {
 "id": "food-manufacturing-jp-p011-0",
@@ -74,15 +71,14 @@
 "w": 401,
 "h": 306,
 "cap": {
-"id": "Kebersihan Pangan, Bahaya Fisik dan Kimia",
-"jp": "要管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 11, untuk subbab «Kebersihan Pangan, Bahaya Fisik dan Kimia». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト11ページ「危害要因：物理的・化学的」の図。"
+"id": "Piramida: higiene umum di dasar, CCP di atas",
+"jp": "{一般衛生管理|いっぱんえいせいかんり}と{重要管理点|じゅうようかんりてん}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 11,
+"jp": 11
+}
 },
 {
 "id": "food-manufacturing-jp-p012-0",
@@ -94,15 +90,14 @@
 "w": 745,
 "h": 170,
 "cap": {
-"id": "Kebersihan Pangan, Bahaya Fisik dan Kimia",
-"jp": "3とモくべん"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 12, untuk subbab «Kebersihan Pangan, Bahaya Fisik dan Kimia». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト12ページ「危害要因：物理的・化学的」の図。"
+"id": "Asal benda asing: logam, kaca, plastik, batu",
+"jp": "{硬質異物|こうしついぶつ}の{例|れい}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 19,
+"jp": 19
+}
 },
 {
 "id": "food-manufacturing-jp-p014-0",
@@ -114,15 +109,14 @@
 "w": 376,
 "h": 208,
 "cap": {
-"id": "Kebersihan Pangan, Bahaya Fisik dan Kimia",
-"jp": "あわび"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 14, untuk subbab «Kebersihan Pangan, Bahaya Fisik dan Kimia». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト14ページ「危害要因：物理的・化学的」の図。"
+"id": "Alergen yang dianjurkan dicantumkan (表示推奨)",
+"jp": "{表示|ひょうじ}が{推奨|すいしょう}されるアレルゲン"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 33,
+"jp": 33
+}
 },
 {
 "id": "food-manufacturing-jp-p016-0",
@@ -134,15 +128,14 @@
 "w": 765,
 "h": 847,
 "cap": {
-"id": "Bahaya Biologis: Bakteri, Virus, Jamur, Parasit",
-"jp": "食中"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 16, untuk subbab «Bahaya Biologis: Bakteri, Virus, Jamur, Parasit». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト16ページ「生物的危害要因」の図。"
+"id": "Tabel bakteri keracunan makanan",
+"jp": "{食中毒菌|しょくちゅうどくきん}の{表|ひょう}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 5,
+"jp": 5
+}
 },
 {
 "id": "food-manufacturing-jp-p024-0",
@@ -154,15 +147,14 @@
 "w": 201,
 "h": 208,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "上MM"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 24, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト24ページ「作業者の衛生管理」の図。"
+"id": "Kuku: salah (×) dan benar (○)",
+"jp": "{爪|つめ}の{例|れい}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 3,
+"jp": 3
+}
 },
 {
 "id": "food-manufacturing-jp-p025-0",
@@ -174,15 +166,14 @@
 "w": 136,
 "h": 151,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "作業者の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 25, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト25ページ「作業者の衛生管理」の図。"
+"id": "Memakai hairnet / tudung kepala",
+"jp": "ヘアーネットをかぶる"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 9,
+"jp": 9
+}
 },
 {
 "id": "food-manufacturing-jp-p025-1",
@@ -194,15 +185,14 @@
 "w": 161,
 "h": 163,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "作業者の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 25, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト25ページ「作業者の衛生管理」の図。"
+"id": "Periksa pakaian di cermin",
+"jp": "{鏡|かがみ}で{確認|かくにん}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 17,
+"jp": 17
+}
 },
 {
 "id": "food-manufacturing-jp-p026-0",
@@ -214,15 +204,14 @@
 "w": 295,
 "h": 356,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "作業者の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 26, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト26ページ「作業者の衛生管理」の図。"
+"id": "Ruang air shower",
+"jp": "エアーシャワー"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 20,
+"jp": 20
+}
 },
 {
 "id": "food-manufacturing-jp-p026-1",
@@ -234,15 +223,14 @@
 "w": 143,
 "h": 213,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "作業者の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 26, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト26ページ「作業者の衛生管理」の図。"
+"id": "Roller lengket pembersih rambut/debu",
+"jp": "{粘着|ねんちゃく}ローラー"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 20,
+"jp": 20
+}
 },
 {
 "id": "food-manufacturing-jp-p027-0",
@@ -254,17 +242,16 @@
 "w": 766,
 "h": 671,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "へアーネットを"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 27, untuk subbab «Kebersihan Pekerja». Istilah yang tampak di gambar: 作業服 (pakaian kerja).",
-"jp": "テキスト27ページ「作業者の衛生管理」の図。図の中の用語：作業服。"
+"id": "Ciri pakaian kerja yang benar",
+"jp": "{正|ただ}しい{作業服|さぎょうふく}"
 },
 "terms": [
 "fm-050"
 ],
-"auto": true
+"at": {
+"id": 23,
+"jp": 23
+}
 },
 {
 "id": "food-manufacturing-jp-p027-1",
@@ -276,15 +263,14 @@
 "w": 185,
 "h": 266,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "作業者の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 27, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト27ページ「作業者の衛生管理」の図。"
+"id": "Celemek dan penutup lengan",
+"jp": "エプロンと{腕|うで}カバー"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 23,
+"jp": 23
+}
 },
 {
 "id": "food-manufacturing-jp-p028-0",
@@ -296,15 +282,14 @@
 "w": 741,
 "h": 744,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "io湯科gi"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 28, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト28ページ「作業者の衛生管理」の図。"
+"id": "Cara benar memakai topi dan masker",
+"jp": "{帽子|ぼうし}とマスクの{着|つ}け{方|かた}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 23,
+"jp": 23
+}
 },
 {
 "id": "food-manufacturing-jp-p028-1",
@@ -316,15 +301,14 @@
 "w": 741,
 "h": 272,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "まちがっている着け方"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 28, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト28ページ「作業者の衛生管理」の図。"
+"id": "Sarung tangan: benar dan salah",
+"jp": "{手袋|てぶくろ}の{着|つ}け{方|かた}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 33,
+"jp": 33
+}
 },
 {
 "id": "food-manufacturing-jp-p030-0",
@@ -336,15 +320,14 @@
 "w": 308,
 "h": 1007,
 "cap": {
-"id": "Kebersihan Pekerja",
-"jp": "aこ"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 30, untuk subbab «Kebersihan Pekerja». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト30ページ「作業者の衛生管理」の図。"
+"id": "Urutan cuci tangan",
+"jp": "{手洗|てあら}いの{順番|じゅんばん}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 27,
+"jp": 27
+}
 },
 {
 "id": "food-manufacturing-jp-p034-0",
@@ -356,15 +339,14 @@
 "w": 729,
 "h": 766,
 "cap": {
-"id": "Kebersihan Bahan Baku dan Proses Produksi",
-"jp": "てゅるい"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 34, untuk subbab «Kebersihan Bahan Baku dan Proses Produksi». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト34ページ「原材料・製造工程の衛生管理」の図。"
+"id": "Tabel suhu simpan bahan baku",
+"jp": "{原材料|げんざいりょう}の{保存温度|ほぞんおんど}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 8,
+"jp": 8
+}
 },
 {
 "id": "food-manufacturing-jp-p038-0",
@@ -376,12 +358,8 @@
 "w": 706,
 "h": 140,
 "cap": {
-"id": "Kebersihan Bahan Baku dan Proses Produksi",
-"jp": "FRIアタ"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 38, untuk subbab «Kebersihan Bahan Baku dan Proses Produksi». Istilah yang tampak di gambar: 芽胞 (spora bakteri); セレウス菌 (bakteri Bacillus cereus); 中心温度 (suhu bagian tengah); ノロウイルス (norovirus).",
-"jp": "テキスト38ページ「原材料・製造工程の衛生管理」の図。図の中の用語：芽胞、セレウス菌、中心温度、ノロウイルス。"
+"id": "Tabel suhu dan waktu pemanasan",
+"jp": "{加熱温度|かねつおんど}と{時間|じかん}"
 },
 "terms": [
 "fm-101",
@@ -389,7 +367,10 @@
 "fm-086",
 "fm-027"
 ],
-"auto": true
+"at": {
+"id": 37,
+"jp": 37
+}
 },
 {
 "id": "food-manufacturing-jp-p039-0",
@@ -401,15 +382,14 @@
 "w": 264,
 "h": 246,
 "cap": {
-"id": "Kebersihan Bahan Baku dan Proses Produksi",
-"jp": "原材料・製造工程の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 39, untuk subbab «Kebersihan Bahan Baku dan Proses Produksi». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト39ページ「原材料・製造工程の衛生管理」の図。"
+"id": "Mesin pencuci sayuran",
+"jp": "{野菜|やさい}の{洗浄機|せんじょうき}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 29,
+"jp": 29
+}
 },
 {
 "id": "food-manufacturing-jp-p040-0",
@@ -421,15 +401,14 @@
 "w": 248,
 "h": 215,
 "cap": {
-"id": "Kebersihan Bahan Baku dan Proses Produksi",
-"jp": "原材料・製造工程の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 40, untuk subbab «Kebersihan Bahan Baku dan Proses Produksi». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト40ページ「原材料・製造工程の衛生管理」の図。"
+"id": "Detektor logam",
+"jp": "{金属探知機|きんぞくたんちき}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 53,
+"jp": 53
+}
 },
 {
 "id": "food-manufacturing-jp-p041-0",
@@ -441,15 +420,14 @@
 "w": 140,
 "h": 277,
 "cap": {
-"id": "Kebersihan Bahan Baku dan Proses Produksi",
-"jp": "原材料・製造工程の衛生管理"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 41, untuk subbab «Kebersihan Bahan Baku dan Proses Produksi». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト41ページ「原材料・製造工程の衛生管理」の図。"
+"id": "Detektor benda asing sinar-X",
+"jp": "Ｘ{線異物検出機|せんいぶつけんしゅつき}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 57,
+"jp": 57
+}
 },
 {
 "id": "food-manufacturing-jp-p045-0",
@@ -461,15 +439,14 @@
 "w": 177,
 "h": 244,
 "cap": {
-"id": "Pengelolaan Higiene dengan HACCP",
-"jp": "RY月"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 45, untuk subbab «Pengelolaan Higiene dengan HACCP». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト45ページ「ＨＡＣＣＰ」の図。"
+"id": "Petugas mencatat hasil pemeriksaan",
+"jp": "{記録|きろく}をする{作業者|さぎょうしゃ}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 36,
+"jp": 36
+}
 },
 {
 "id": "food-manufacturing-jp-p048-0",
@@ -481,15 +458,14 @@
 "w": 325,
 "h": 334,
 "cap": {
-"id": "Kecelakaan Kerja di Industri Pangan",
-"jp": "労働災害"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 48, untuk subbab «Kecelakaan Kerja di Industri Pangan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト48ページ「労働災害」の図。"
+"id": "Diagram jenis kecelakaan kerja",
+"jp": "{事故|じこ}の{型|かた}のグラフ"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 9,
+"jp": 9
+}
 },
 {
 "id": "food-manufacturing-jp-p052-0",
@@ -501,18 +477,17 @@
 "w": 754,
 "h": 928,
 "cap": {
-"id": "5S, Pakaian, dan Alat Pelindung Diri",
-"jp": "とうugし"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 52, untuk subbab «5S, Pakaian, dan Alat Pelindung Diri». Istilah yang tampak di gambar: ヘルメット (helm); 保護メガネ (kacamata pelindung).",
-"jp": "テキスト52ページ「５Ｓ・服装・保護具」の図。図の中の用語：ヘルメット、保護メガネ。"
+"id": "Daftar alat pelindung diri (APD)",
+"jp": "{安全保護具|あんぜんほごぐ}"
 },
 "terms": [
 "fm-121",
 "fm-125"
 ],
-"auto": true
+"at": {
+"id": 19,
+"jp": 19
+}
 },
 {
 "id": "food-manufacturing-jp-p053-0",
@@ -524,15 +499,14 @@
 "w": 233,
 "h": 155,
 "cap": {
-"id": "Patuhi SOP, Aturan, dan Tanda Keselamatan",
-"jp": "作業手順書とルール"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 53, untuk subbab «Patuhi SOP, Aturan, dan Tanda Keselamatan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト53ページ「作業手順書とルール」の図。"
+"id": "Salah: berlari di area kerja",
+"jp": "×{作業場|さぎょうば}で{走|はし}る"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 5,
+"jp": 5
+}
 },
 {
 "id": "food-manufacturing-jp-p053-1",
@@ -544,15 +518,14 @@
 "w": 211,
 "h": 127,
 "cap": {
-"id": "Patuhi SOP, Aturan, dan Tanda Keselamatan",
-"jp": "作業手順書とルール"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 53, untuk subbab «Patuhi SOP, Aturan, dan Tanda Keselamatan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト53ページ「作業手順書とルール」の図。"
+"id": "Salah: bercanda/lengah saat bekerja",
+"jp": "×よそ{見|み}やおしゃべり"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 7,
+"jp": 7
+}
 },
 {
 "id": "food-manufacturing-jp-p054-0",
@@ -564,15 +537,14 @@
 "w": 174,
 "h": 163,
 "cap": {
-"id": "Patuhi SOP, Aturan, dan Tanda Keselamatan",
-"jp": "ーデ"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 54, untuk subbab «Patuhi SOP, Aturan, dan Tanda Keselamatan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト54ページ「作業手順書とルール」の図。"
+"id": "Menunjuk dan menyebut (指差呼称)",
+"jp": "{指差呼称|しさこしょう}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 8,
+"jp": 8
+}
 },
 {
 "id": "food-manufacturing-jp-p055-0",
@@ -584,15 +556,14 @@
 "w": 275,
 "h": 175,
 "cap": {
-"id": "Memakai Mesin dengan Benar",
-"jp": "機械を正しく使う"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 55, untuk subbab «Memakai Mesin dengan Benar». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト55ページ「機械を正しく使う」の図。"
+"id": "Tombol berhenti darurat pada mesin",
+"jp": "{非常停止|ひじょうていし}ボタン"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 14,
+"jp": 14
+}
 },
 {
 "id": "food-manufacturing-jp-p058-0",
@@ -604,15 +575,14 @@
 "w": 717,
 "h": 446,
 "cap": {
-"id": "Melatih Kepekaan terhadap Bahaya",
-"jp": "においがします"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 58, untuk subbab «Melatih Kepekaan terhadap Bahaya». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト58ページ「危険に気づく力」の図。"
+"id": "Tanda kelainan yang harus dilaporkan",
+"jp": "{異常|いじょう}に{気|き}づく"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 1,
+"jp": 1
+}
 },
 {
 "id": "food-manufacturing-jp-p059-0",
@@ -624,15 +594,14 @@
 "w": 176,
 "h": 201,
 "cap": {
-"id": "Melatih Kepekaan terhadap Bahaya",
-"jp": "ーー"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 59, untuk subbab «Melatih Kepekaan terhadap Bahaya». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト59ページ「危険に気づく力」の図。"
+"id": "Piramida Heinrich 1 : 29 : 300",
+"jp": "ハインリッヒの{法則|ほうそく}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 10,
+"jp": 10
+}
 },
 {
 "id": "food-manufacturing-jp-p060-0",
@@ -644,15 +613,14 @@
 "w": 393,
 "h": 340,
 "cap": {
-"id": "Melatih Kepekaan terhadap Bahaya",
-"jp": "人は"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 60, untuk subbab «Melatih Kepekaan terhadap Bahaya». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト60ページ「危険に気づく力」の図。"
+"id": "KYT: orang bisa terkena apa saja",
+"jp": "KYT「{人|ひと}は…かもしれない」"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 16,
+"jp": 16
+}
 },
 {
 "id": "food-manufacturing-jp-p060-1",
@@ -664,15 +632,14 @@
 "w": 320,
 "h": 340,
 "cap": {
-"id": "Melatih Kepekaan terhadap Bahaya",
-"jp": "穫は"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 60, untuk subbab «Melatih Kepekaan terhadap Bahaya». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト60ページ「危険に気づく力」の図。"
+"id": "KYT: benda bisa berbuat apa saja",
+"jp": "KYT「モノは…かもしれない」"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 16,
+"jp": 16
+}
 },
 {
 "id": "food-manufacturing-jp-p061-0",
@@ -684,15 +651,14 @@
 "w": 206,
 "h": 175,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "/ぞ"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 61, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト61ページ「事例と予防」の図。"
+"id": "Terpeleset di lantai basah",
+"jp": "{濡|ぬ}れた{床|ゆか}で{転倒|てんとう}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 1,
+"jp": 1
+}
 },
 {
 "id": "food-manufacturing-jp-p062-0",
@@ -704,15 +670,14 @@
 "w": 242,
 "h": 228,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 62, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト62ページ「事例と予防」の図。"
+"id": "Tersandung kotak kosong di jalur",
+"jp": "{通路|つうろ}の{空箱|からばこ}で{転倒|てんとう}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 9,
+"jp": 9
+}
 },
 {
 "id": "food-manufacturing-jp-p062-1",
@@ -724,15 +689,14 @@
 "w": 262,
 "h": 185,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 62, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト62ページ「事例と予防」の図。"
+"id": "Tangan terjepit mesin pengemas",
+"jp": "{包装機|ほうそうき}にはさまれる"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 16,
+"jp": 16
+}
 },
 {
 "id": "food-manufacturing-jp-p063-0",
@@ -744,15 +708,14 @@
 "w": 226,
 "h": 163,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 63, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト63ページ「事例と予防」の図。"
+"id": "Tangan terlilit konveyor saat dibersihkan",
+"jp": "コンベアに{巻|ま}き{込|こ}まれる"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 26,
+"jp": 26
+}
 },
 {
 "id": "food-manufacturing-jp-p063-1",
@@ -764,15 +727,14 @@
 "w": 192,
 "h": 177,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "みあ"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 63, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト63ページ「事例と予防」の図。"
+"id": "Tangan teriris di slicer roti",
+"jp": "スライサーで{手|て}を{切|き}る"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 31,
+"jp": 31
+}
 },
 {
 "id": "food-manufacturing-jp-p064-0",
@@ -784,15 +746,14 @@
 "w": 174,
 "h": 156,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 64, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト64ページ「事例と予防」の図。"
+"id": "Teriris saat memotong ikan beku",
+"jp": "{冷凍|れいとう}の{魚|さかな}を{切|き}るときのけが"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 41,
+"jp": 41
+}
 },
 {
 "id": "food-manufacturing-jp-p065-0",
@@ -804,15 +765,14 @@
 "w": 261,
 "h": 263,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 65, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト65ページ「事例と予防」の図。"
+"id": "Jatuh dari tangga lipat",
+"jp": "{脚立|きゃたつ}から{落|お}ちる"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 46,
+"jp": 46
+}
 },
 {
 "id": "food-manufacturing-jp-p065-1",
@@ -824,15 +784,14 @@
 "w": 174,
 "h": 151,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 65, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト65ページ「事例と予防」の図。"
+"id": "Luka bakar dari loyang oven panas",
+"jp": "{熱|あつ}い{鉄板|てっぱん}でやけど"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 54,
+"jp": 54
+}
 },
 {
 "id": "food-manufacturing-jp-p066-0",
@@ -844,15 +803,14 @@
 "w": 181,
 "h": 172,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "にフリ"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 66, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト66ページ「事例と予防」の図。"
+"id": "Nyeri pinggang saat angkat ketel berat",
+"jp": "{重|おも}い{釜|かま}で{腰痛|ようつう}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 62,
+"jp": 62
+}
 },
 {
 "id": "food-manufacturing-jp-p066-1",
@@ -864,15 +822,14 @@
 "w": 329,
 "h": 198,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 66, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト66ページ「事例と予防」の図。"
+"id": "Cara angkat barang: benar (○) dan salah (×)",
+"jp": "{重|おも}い{物|もの}の{持|も}ち{方|かた}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 69,
+"jp": 69
+}
 },
 {
 "id": "food-manufacturing-jp-p067-0",
@@ -884,15 +841,14 @@
 "w": 283,
 "h": 261,
 "cap": {
-"id": "Contoh Kasus dan Pencegahan",
-"jp": "事例と予防"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 67, untuk subbab «Contoh Kasus dan Pencegahan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト67ページ「事例と予防」の図。"
+"id": "Tertabrak forklift",
+"jp": "フォークリフトとの{激突|げきとつ}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 84,
+"jp": 84
+}
 },
 {
 "id": "food-manufacturing-jp-p068-0",
@@ -904,15 +860,14 @@
 "w": 769,
 "h": 1042,
 "cap": {
-"id": "Tanda Keselamatan",
-"jp": "ーー"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 68, untuk subbab «Tanda Keselamatan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト68ページ「安全標識」の図。"
+"id": "Rambu larangan, terjepit, dan luka bakar",
+"jp": "{禁止|きんし}・はさまれ・やけどの{標識|ひょうしき}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 2,
+"jp": 2
+}
 },
 {
 "id": "food-manufacturing-jp-p069-0",
@@ -924,15 +879,14 @@
 "w": 769,
 "h": 1110,
 "cap": {
-"id": "Tanda Keselamatan",
-"jp": "険を知らせる標識"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 69, untuk subbab «Tanda Keselamatan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト69ページ「安全標識」の図。"
+"id": "Rambu bahaya jatuh, teriris, terlilit, listrik",
+"jp": "{転倒|てんとう}・{切断|せつだん}・{感電|かんでん}などの{標識|ひょうしき}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 2,
+"jp": 2
+}
 },
 {
 "id": "food-manufacturing-jp-p070-0",
@@ -944,15 +898,14 @@
 "w": 520,
 "h": 840,
 "cap": {
-"id": "Tanda Keselamatan",
-"jp": "@自を保護する必要があることを知らせる標識"
-},
-"exp": {
-"id": "Gambar dari buku teks resmi, hal. 70, untuk subbab «Tanda Keselamatan». Ketuk gambar untuk memperbesar; tulisan pada gambar tetap sama dengan buku.",
-"jp": "テキスト70ページ「安全標識」の図。"
+"id": "Rambu kacamata, pintu darurat, alat pemadam",
+"jp": "{保護|ほご}メガネ・{非常口|ひじょうぐち}・{消火器|しょうかき}の{標識|ひょうしき}"
 },
 "terms": [],
-"auto": true
+"at": {
+"id": 2,
+"jp": 2
+}
 }
 ]
 }
