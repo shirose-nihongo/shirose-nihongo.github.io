@@ -4,7 +4,7 @@
 import * as THREE from "./vendor/three.module.min.js";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20261230h";
-import { rangka } from "./karakter-rangka.js?v=20261230j";
+import { rangka } from "./karakter-rangka.js?v=20261230k";
 import { furi } from "./dunia-label.js?v=20261229gb1";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 export { THREE };
@@ -130,7 +130,7 @@ function geometri(b) {
 export async function model(nama, malam = false) { const [g, s] = geometri(await buka(D3 + "m-" + nama + ".bin" + VER)), m = new THREE.Mesh(g, bahanPeta(malam, false)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return kumpul(m); }
 /** peta utuh → { grup, tinggi(x, z), air: y permukaan air } */
 export async function peta(nama, { malam = false, air = -.75, bayangan = true } = {}) {
-  const tl = new THREE.TextureLoader(), [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + VER), buka(D3 + nama + "-tanah.bin" + VER), tl.loadAsync(D3 + nama + "-tanah.webp" + VER)]);
+  const v = nama === "sendagi" ? "?v=20270104a" : VER, tl = new THREE.TextureLoader(), [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah.webp" + v)]);
   const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, true)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m);
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];
   for (let i = 0; i < n; i++) { pos.set([q[i * 4] / 64, q[i * 4 + 1] / 64, q[i * 4 + 2] / 64], i * 3); const gx = (i % k.nx) / (k.nx - 1) * 108 - 4, gy = Math.floor(i / k.nx) / (k.ny - 1) * 108 - 4; uv[i * 2] = gx / 100; uv[i * 2 + 1] = 1 - gy / 100; const a = .45 + .55 * q[i * 4 + 3] / 1000; w.fill(a * a, i * 3, i * 3 + 3); }

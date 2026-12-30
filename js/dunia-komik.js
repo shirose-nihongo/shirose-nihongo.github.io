@@ -81,8 +81,8 @@ export const CERITA_KOMIK = {
       jawab: "すごく便利ですね！",
       pins: [
         { x: 67, y: 50, ico: "🏠", lbl: "Shirose House", c: "#16a34a" },
-        { x: 18, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
-        { x: 31, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
+        { x: 21, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
+        { x: 33, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
         { x: 7,  y: 73, ico: "🚌", lbl: "Halte Bus", c: "#d97706" },
         { x: 27, y: 54, ico: "🏫", lbl: "Akademi", c: "#4f46e5" },
         { x: 56, y: 22, ico: "📚", lbl: "Perpustakaan", c: "#0d9488" },
@@ -155,8 +155,8 @@ export const CERITA_KOMIK = {
       jawab: "ありがとう、よく分かりました！",
       pins: [
         { x: 67, y: 50, ico: "🏠", lbl: "Shirose House", c: "#16a34a" },
-        { x: 18, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
-        { x: 31, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
+        { x: 21, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
+        { x: 33, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
         { x: 56, y: 22, ico: "📚", lbl: "Perpustakaan", c: "#0d9488" },
         { x: 93, y: 50, ico: "🎮", lbl: "Bar Shirose", c: "#7c3aed" }
       ],
