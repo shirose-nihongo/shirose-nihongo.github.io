@@ -1,7 +1,8 @@
-"""Peta Ueno dari denah asli: ueno() = selatan (Kolam Shinobazu), ueno_utara() = taman museum.
+"""Peta Ueno dari denah asli, satu peta berisi area wisata saja: Kolam Shinobazu di kiri, museum di kanan.
 
+Peta diputar: utara ke KANAN, timur ke BAWAH, supaya muat di layar lebar; letak antar tempat tetap asli.
 Jalan, kolam, rel, dan tapak bangunan dari ueno-*.json (dibuat dari keluaran nyata.py):
-(c) OpenStreetMap contributors, Overture Maps Foundation (ODbL). Posisi asli; ikon sengaja dibesarkan."""
+(c) OpenStreetMap contributors, Overture Maps Foundation (ODbL). Ikon sengaja dibesarkan."""
 import json
 import math
 import os
@@ -13,12 +14,20 @@ import rakit
 from rakit import Tanah, bahan, dunia, rng
 from sendagi import bahan_kota, halte, pohon_musim
 
-MX, MY = 8.14, 7.12   # meter per persen
+MX, MY = 11.5, 10.06   # meter per persen
+X0_M, Y0_M = 150, -100  # meter di tepi kiri dan atas
 FOLDER = os.path.dirname(os.path.abspath(__file__))
+# batas area wisata, meter (timur, selatan) sebelum diputar
+WISATA = [(40, 540), (250, 470), (420, 300), (560, 40), (800, 100), (810, 500), (800, 960), (700, 1010), (610, 1150), (520, 1140), (470, 1060), (380, 1210), (130, 1260), (20, 1100), (10, 800)]
+
+
+def R(e, s):
+    """(timur, selatan) asli -> meter di peta yang diputar"""
+    return 1343 - s, e
 
 
 def P(x, y):
-    return x / MX, y / MY
+    return (x - X0_M) / MX, (y - Y0_M) / MY
 
 
 def G(x, y, skala=1, kelas="solid", jari=None, yaw=0):
@@ -48,9 +57,27 @@ def jarak_garis(q, garis):
     return np.linalg.norm(p + v * t[:, None] - q, axis=1).min()
 
 
-def baca(nama):
-    with open(os.path.join(FOLDER, f"ueno-{nama}.json")) as f:
-        return json.load(f)
+def baca():
+    """dua potongan denah digabung (potongan selatan mulai s >= 672), diputar, hanya area wisata"""
+    d = {k: [] for k in ("gedung", "jalan", "rel", "air", "plaza", "taman")}
+    for nama, de, ds, pakai in (("selatan", 0, 633, lambda s: s >= 672), ("utara", 36, 0, lambda s: s < 672)):
+        with open(os.path.join(FOLDER, f"ueno-{nama}.json")) as f:
+            x = json.load(f)
+        asli = lambda q: [(a + de, c + ds) for a, c in q]
+        ya = lambda q: pakai(np.mean([c for _, c in q]))
+        putar = lambda q: [R(*p) for p in q]
+        for q, lantai in x["gedung"]:
+            if ya(asli(q)):
+                d["gedung"].append((putar(asli(q)), lantai, tuple(np.mean(asli(q), 0))))
+        for jenis, q in x["jalan"]:
+            q = asli(q)
+            if ya(q) and (jenis in ("trunk", "primary", "secondary", "tertiary") or any(dalam(p, WISATA) for p in q)):
+                d["jalan"].append((jenis, putar(q)))
+        d["rel"] += [putar(asli(q)) for q in x["rel"] if ya(asli(q))]
+        d["air"] += [(putar(asli(q)), [putar(asli(h)) for h in lubang]) for q, lubang in x["air"] if ya(asli(q))]
+        for k in ("plaza", "taman"):
+            d[k] += [putar(asli(q)) for q in x[k] if ya(asli(q))]
+    return d
 
 
 LEBAR = {"motorway": 15, "trunk": 19, "primary": 15, "secondary": 13, "tertiary": 10, "unclassified": 7.5, "residential": 7.5, "service": 6, "pedestrian": 9, "footway": 5, "path": 4, "steps": 6}
@@ -58,7 +85,8 @@ SETAPAK = ("pedestrian", "footway", "path", "steps")
 
 
 def tanah(d, hijau):
-    t = Tanah("beton")
+    t = Tanah("rumput")
+    t.polos = True
     ke = lambda q: [P(*p) for p in q]
     for q in d["taman"] + hijau:
         t.poli("rumput", ke(q))
@@ -78,8 +106,8 @@ def tanah(d, hijau):
     for jenis, q in d["jalan"]:   # setapak di atas kolam = pematang/jembatan
         if jenis in SETAPAK:
             t.jalan("air", ke(q), 7 / MX, 0)
-    t.bangun(0)
-    g = G(0, 0, kelas="hias")   # rel: dua batang terang
+    t.bangun(2500)
+    g = G(X0_M, Y0_M, kelas="hias")   # rel: dua batang terang
     for q in d["rel"]:
         for a, c in zip(q, q[1:]):
             A, C = (np.array(dunia(*P(*p))[:2]) for p in (a, c))
@@ -88,7 +116,7 @@ def tanah(d, hijau):
             if L < .01:
                 continue
             n = np.array([-v[1], v[0]]) / L * .28
-            x0, y0 = dunia(*P(0, 0))[:2]
+            x0, y0 = dunia(0, 0)[:2]
             for s in (-1, 1):
                 m = (A + C) / 2 + n * s - (x0, y0)
                 g.kotak("logam", *m, .05, L, .14, .12, rot=math.atan2(v[1], v[0]))
@@ -98,51 +126,56 @@ def tanah(d, hijau):
 DINDING = ("dindingputih", "krempucat", "dindingabu", "cokelatmuda", "bata", "salem", "krem", "dindingputih")
 
 
-def gedung_kota(d, kosong, papan_tiap=0):
-    """tapak asli diekstrusi; `kosong` = [(x, y, jari meter)] tempat ikon"""
-    g = G(0, 0)
-    X0, Y0 = dunia(*P(0, 0))[:2]
-    for i, (q, lantai) in enumerate(d["gedung"]):
+def gedung_kota(d, kosong, ramai):
+    """tapak asli diekstrusi: hanya fasilitas besar di area wisata dan ruko di sekitar `ramai`; `kosong` = tempat ikon"""
+    g = G(X0_M, Y0_M)
+    OX, OY = dunia(0, 0)[:2]
+    ada = []
+    for i, (q, lantai, asli) in enumerate(d["gedung"]):
         c = np.mean(q, 0)
-        if any(math.dist(c, (x, y)) < r for x, y, r in kosong) or not (-20 < c[0] < 830 and -20 < c[1] < 725):
+        if any(math.dist(c, (x, y)) < r for x, y, r in kosong) or not (130 < c[0] < 1320 and -100 < c[1] < 900):
             continue
-        Q = np.array([dunia(*P(*p))[:2] for p in q]) - (X0, Y0)
+        luas = abs(sum(q[j - 1][0] * q[j][1] - q[j][0] * q[j - 1][1] for j in range(len(q)))) / 2
+        dekat = any(math.dist(c, (x, y)) < r for x, y, r in ramai)
+        if not (dekat or (dalam(asli, WISATA) and luas > 450)):
+            continue
+        ada.append(tuple(c))
+        Q = np.array([dunia(*P(*p))[:2] for p in q]) - (OX, OY)
+        g.M = rakit.Matrix.Translation((OX, OY, 0))
         if sum(Q[j - 1][0] * Q[j][1] - Q[j][0] * Q[j - 1][1] for j in range(len(Q))) < 0:
             Q = Q[::-1]
-        H = min(9, max(1.6, (lantai or 2 + i % 3) * .75))
+        H = min(6, max(1.3, (lantai or 2 + i % 3) * .55))
         m = len(Q)
         g.mesh(DINDING[i * 7 % len(DINDING)], [(*p, 0) for p in Q] + [(*p, H) for p in Q], [(j, (j + 1) % m, (j + 1) % m + m, j + m) for j in range(m)])
-        g.mesh(("dakabu", "dakterang", "abu", "dakhijau", "genterabu", "atapbata")[i * 5 % 6], [(*p, H) for p in Q], [tuple(range(m))])
-        for j in range(m):   # jendela berupa pita di sisi yang menghadap kamera
+        g.mesh(("dakabu", "dakterang", "dakhijau", "genterabu", "atapbata")[i * 3 % 5], [(*p, H) for p in Q], [tuple(range(m))])
+        for j in range(m):
             a, c_ = Q[j], Q[(j + 1) % m]
             v = c_ - a
             L = np.linalg.norm(v)
-            if L < 1.2 or v[0] / L < .35:
+            if L < 1 or v[0] / L < .35:
                 continue
             o = np.array([v[1], -v[0]]) / L * .06
-            rot = math.atan2(v[1], v[0])
-            for z in np.arange(.5, H - .5, .9):
-                g.kotak("terang" if rng.random() < .2 else "kaca", *((a + c_) / 2 + o), z, L - .5, .06, .42, rot=rot)
+            for z in np.arange(.4, H - .4, .7):
+                g.kotak("terang" if rng.random() < .2 else "kaca", *((a + c_) / 2 + o), z, L - .35, .06, .34, rot=math.atan2(v[1], v[0]))
     g.selesai()
+    return ada
 
 
 def pohon_taman(d, n, hindar, seed=3, jenis=("sakura", "daun", "sakura", "ginkgo", "matsu", "daun", "momiji")):
+    """pohon mengisi semua tanah kosong, termasuk yang di luar area wisata"""
     r = np.random.default_rng(seed)
-    tapak = [q for q, _ in d["gedung"]]
     air = [q for q, _ in d["air"]]
     ada = []
-    for _ in range(20000):
+    for _ in range(40000):
         if len(ada) >= n:
             break
-        q = r.uniform((0, 0), (814, 705))
-        if not any(dalam(q, t) for t in d["taman"]) or any(dalam(q, t) for t in air):
+        q = r.uniform((160, -90), (1290, 890))
+        if any(dalam(q, t) for t in air) or any(math.dist(q, (x, y)) < h for x, y, h in hindar) or any(math.dist(q, a) < 24 for a in ada):
             continue
-        if any(math.dist(q, (x, y)) < h for x, y, h in hindar) or any(math.dist(q, a) < 20 for a in ada):
+        if any(jarak_garis(q, w) < 11 for _, w in d["jalan"]) or any(jarak_garis(q, w) < 16 for w in d["rel"]) or any(jarak_garis(q, a) < 10 for a in air):
             continue
-        if any(math.dist(q, np.mean(t, 0)) < 45 and (dalam(q, t) or jarak_garis(q, t) < 7) for t in tapak) or any(jarak_garis(q, w) < 9 for _, w in d["jalan"]):
-            continue
-        ada.append(q)
-        pohon(*q, jenis[int(r.integers(len(jenis)))], r.uniform(.45, .62))
+        ada.append(tuple(q))
+        pohon(*q, jenis[int(r.integers(len(jenis)))], r.uniform(.4, .55))
 
 
 def pohon(x, y, m, s=.55):
@@ -196,7 +229,7 @@ def kiyomizu(x, y):
     g.atap("irimoya", 11.6, 9.4, 3, 7, y=4.2, naik=1, rusuk=.7)
     g.kotak("kayutua", 0, -.1, 6, 6.2, .14, 1), g.tulis("清水観音堂", 0, -.22, 6.5, .9, "emas")
     g.selesai()
-    g = G(x - 40, y + 14, 1.1, "occ", (1.4, 1))
+    g = G(x - 55, y + 14, 1.1, "occ", (1.4, 1))
     g.tabung("batang", [(1.6, 0, 0), (1.1, 0, 1.6), (0, 0, 2.2)], [.5, .4, .32], 8)
     lingkar = [(2.2 * math.sin(a), 0, 4.4 - 2.2 * math.cos(a)) for a in np.linspace(0, 2 * math.pi, 26)]
     g.tabung("batang", lingkar, .26, 7)
@@ -240,7 +273,7 @@ def ameyoko_gerbang(x, y):
     g.kotak("tomat", 0, 0, 4.6, 9, .5, 2), g.tulis("アメ横", 0, -.32, 5.6, 1.6, "nasi")
     g.kotak("kuningcat", 0, 0, 6.6, 9.4, .7, .35), g.kotak("kuningcat", 0, 0, 4.2, 9.4, .7, .35)
     g.selesai()
-    for i, (dx, dy) in enumerate(((-16, 34), (20, 52), (-12, 82), (26, 108), (-8, 134), (30, 160))):
+    for i, (dx, dy) in enumerate(((-30, 26), (-52, -22), (-86, 24), (-108, -24), (-140, 22), (-164, -20))):
         b.kios(*P(x + dx, y + dy), ("#c8402f", "#2f6a8a", "#e0912b", "#2f7d5b")[i % 4], ("sayur", "buah")[i % 2], 0, .75)
         lampu(x + dx, y + dy + 12, 4, 450)
 
@@ -282,33 +315,6 @@ def teratai(d, pusat, rx, ry, n):
         if rng.random() < .25 and rakit.MUSIM == "panas":
             g.gumpal("sakura", X - X0, Y - Y0, -.05, .38, .9, .2, 7)
     g.selesai()
-
-
-def ueno():
-    """selatan: Kolam Shinobazu, Bentendo, Kiyomizu, patung Saigo, stasiun, Ameyoko"""
-    bahan_kota()
-    d = baca("selatan")
-    rel = [[(520, 710), (560, 600), (558, 470), (570, 390), (640, 260), (760, 40), (800, -10), (815, 60), (700, 260), (640, 390), (600, 480), (600, 710)]]
-    tanah(d, [[(315, 0), (600, 0), (490, 360), (430, 480), (370, 300), (300, 110)], [(0, 90), (350, 90), (385, 500), (360, 590), (90, 640), (0, 450)]])
-    bn, ky, sg, st, am = (232, 300), (447, 245), (505, 350), (722, 285), (556, 436)
-    ikon = [(*bn, 75), (*ky, 50), (*sg, 55), (*st, 85), (*am, 40), (407, 258, 25), (163, 296, 30), (480, 410, 30)]
-    gedung_kota(d, ikon)
-    bentendo(*bn), kiyomizu(*ky), saigo(*sg), stasiun_ueno(*st), ameyoko_gerbang(*am)
-    b.torii(*P(236, 345), .7)
-    for x in (214, 258):
-        b.lentera(*P(x, 340), .8), b.kios(*P(x + (x - 236) * .7, 362), "#c8402f", "buah", 0, .6)
-    for x, y, m in ((80, 300, "nasi"), (120, 390, "sakura"), (95, 450, "kuningcat"), (60, 260, "sakura")):
-        perahu(x, y, m)
-    dermaga(163, 296)
-    halte(*P(480, 405), .6)
-    teratai(d, (265, 450), 85, 110, 210), teratai(d, (270, 200), 80, 50, 70)
-    papan(100, 215, "不忍池", 1.5), papan(470, 372, "上野公園", 1.3, "hijautoko")
-    for x, y in ((470, 165), (468, 200), (462, 232), (490, 180), (486, 215), (480, 255), (456, 300), (480, 310)):   # lorong sakura
-        pohon(x, y, "sakura", .7)
-    pohon_taman(d, 100, ikon + [(470, 210, 45)])
-    for x, y in ((380, 250), (385, 330), (392, 410), (370, 505), (180, 580), (80, 600), (232, 380), (450, 270), (505, 380), (556, 470), (720, 320)):
-        b.lentera(*P(x, y), .55), lampu(x, y, 3, 420)
-    lampu(*bn, 9, 1800), lampu(*st, 8, 1500), lampu(*ky, 7, 900), lampu(*am, 6, 900)
 
 
 # ------------------------------------------------------------- ikon utara
@@ -420,23 +426,39 @@ def toshogu(x, y):
             b.lentera(*P(x + 26 + i * 24, y + 20 + s * 17), .6)
 
 
-def ueno_utara():
-    """utara: air mancur, museum, gerbang kebun binatang, Toshogu, pagoda"""
+def ueno():
+    """satu peta wisata Ueno"""
     bahan_kota()
-    d = baca("utara")
-    tanah(d, [[(0, 380), (170, 370), (420, 420), (640, 700), (0, 710)], [(600, 0), (814, 140), (814, 470), (500, 260)]])
-    am, hk, sb, ms, gz, ts, pg = (548, 411), (678, 185), (596, 583), (690, 490), (356, 505), (148, 585), (255, 556)
-    ikon = [(*am, 45), (*hk, 105), (*sb, 65), (*ms, 90), (*gz, 45), (*ts, 55), (*pg, 36)]
-    gedung_kota(d, ikon)
-    air_mancur(*am), honkan(*hk), seni_barat(*sb), museum_sains(*ms), gerbang_zoo(*gz), toshogu(*ts)
-    b.pagoda(*P(*pg), s=.72)
-    for x, y in ((655, 250), (700, 275)):
-        pohon(x, y, "ginkgo", .8)
-    for i in range(6):   # sakura dan ginkgo mengapit alun-alun
-        pohon(430 + i * 22, 540 - i * 38, "sakura", .65), pohon(520 + i * 22, 590 - i * 38, "ginkgo", .65)
-    pohon_taman(d, 105, ikon + [(480, 470, 50), (200, 585, 40)], 5)
-    for x, y in ((380, 640), (430, 590), (470, 530), (600, 470), (520, 350), (620, 330), (320, 560), (200, 600), (560, 620), (660, 530)):
-        b.lentera(*P(x, y), .55), lampu(x, y, 3, 420)
-    for x, y in ((470, 430), (600, 390), (400, 600), (560, 480)):
-        b.bangku(*P(x, y), 0)
-    lampu(*hk, 10, 1900), lampu(*am, 6, 1400, (.7, .85, 1)), lampu(*gz, 6, 900), lampu(*ts, 7, 1100), lampu(*pg, 9, 1200), lampu(*ms, 8, 1100), lampu(*sb, 8, 900)
+    d = baca()
+    tanah(d, [])
+    S = lambda e, y: R(e, y + 633)     # titik di denah selatan
+    U = lambda e, y: R(e + 36, y)      # titik di denah utara
+    bn, ky, sg, st, am = S(232, 300), S(447, 245), S(505, 350), S(722, 285), S(556, 436)
+    af, hk, sb, ms, gz, ts, pg = U(548, 411), U(678, 185), U(596, 583), U(690, 490), U(356, 505), U(148, 585), U(255, 556)
+    dm, hl = S(163, 296), S(420, 440)
+    ikon = [(*bn, 90), (*ky, 65), (*sg, 60), (*st, 105), (*am, 45), (*dm, 40), (*hl, 40), (*af, 55), (*hk, 140), (*sb, 80), (*ms, 110), (*gz, 60), (*ts, 75), (*pg, 50)]
+    gedung = gedung_kota(d, ikon, [(*am, 170), (*st, 190)])
+    bentendo(*bn), kiyomizu(*ky), saigo(*sg), stasiun_ueno(*st), ameyoko_gerbang(*am)
+    air_mancur(*af), honkan(*hk), seni_barat(*sb), museum_sains(*ms), gerbang_zoo(*gz), toshogu(*ts)
+    b.pagoda(*P(*pg), s=.68)
+    dermaga(*dm), halte(*P(*hl), .55)
+    b.torii(*P(bn[0] - 52, bn[1] + 6), .65)
+    for dy in (-30, 34):
+        b.lentera(*P(bn[0] - 48, bn[1] + dy), .7), b.kios(*P(bn[0] - 80, bn[1] + dy), "#c8402f", "buah", 0, .55)
+    for e, y, m in ((80, 300, "nasi"), (120, 390, "sakura"), (95, 450, "kuningcat"), (60, 260, "sakura")):
+        perahu(*S(e, y), m)
+    teratai(d, S(265, 450), 110, 85, 200), teratai(d, S(270, 200), 50, 80, 70)
+    papan(*S(100, 215), "不忍池", 1.4), papan(*S(455, 385), "上野公園", 1.3, "hijautoko")
+    sakura = [S(e, y) for e, y in ((470, 165), (468, 200), (462, 232), (492, 180), (488, 215), (482, 255), (456, 300), (482, 310))] + [U(430 + i * 24, 590 - i * 42) for i in range(7)]
+    for q in sakura:
+        pohon(*q, "sakura", .62)
+    for q in (U(655, 255), U(700, 285)):
+        pohon(*q, "ginkgo", .7)
+    pohon_taman(d, 170, ikon + [(*q, 45) for q in gedung] + [(*q, 22) for q in sakura] + [(*U(480, 470), 60)])
+    for q in (S(380, 250), S(385, 330), S(392, 410), S(370, 505), S(180, 580), S(80, 600), S(505, 380), U(380, 640), U(470, 530), U(600, 470), U(520, 350), U(320, 560), U(200, 600), U(560, 620)):
+        b.lentera(*P(*q), .5), lampu(*q, 3, 420)
+    for q in (U(470, 430), U(600, 390), U(400, 600)):
+        b.bangku(*P(*q), 0)
+    for q, z, p in ((bn, 9, 1800), (st, 8, 1500), (ky, 7, 900), (am, 6, 900), (hk, 10, 1900), (gz, 6, 900), (ts, 7, 1100), (pg, 9, 1200), (ms, 8, 1100), (sb, 8, 900)):
+        lampu(*q, z, p)
+    lampu(*af, 6, 1400, (.7, .85, 1))
