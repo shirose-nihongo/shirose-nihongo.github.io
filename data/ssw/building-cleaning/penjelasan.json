@@ -1,0 +1,1019 @@
+{
+ "catatan": "Soal latihan buatan Shirose (bukan soal resmi), disusun dari materi Bab 1–4.",
+ "grup": [
+  {
+   "id": "dasar",
+   "nama": "Pengantar & arti pekerjaan"
+  },
+  {
+   "id": "kerja",
+   "nama": "Masuk, istirahat, pulang"
+  },
+  {
+   "id": "tata",
+   "nama": "Penampilan, jenis pembersihan, salam"
+  },
+  {
+   "id": "shokuba",
+   "nama": "Tempat kerja & Hourensou"
+  },
+  {
+   "id": "junbi",
+   "nama": "Persiapan, keamanan & debu"
+  },
+  {
+   "id": "houki",
+   "nama": "Sapu, pengki & dust cloth"
+  },
+  {
+   "id": "mop",
+   "nama": "Mop / pel"
+  },
+  {
+   "id": "souji",
+   "nama": "Penyedot debu"
+  },
+  {
+   "id": "taoru",
+   "nama": "Lap meja & kaca"
+  },
+  {
+   "id": "toire",
+   "nama": "Toilet"
+  },
+  {
+   "id": "haikibutsu",
+   "nama": "Limbah, kebersihan diri, K3"
+  },
+  {
+   "id": "yuka",
+   "nama": "Lantai, kotoran, pembersih"
+  },
+  {
+   "id": "polisher",
+   "nama": "Polisher"
+  },
+  {
+   "id": "glass",
+   "nama": "Membersihkan kaca"
+  },
+  {
+   "id": "kyaku",
+   "nama": "Kamar tamu"
+  }
+ ],
+ "kartu": [
+  {
+   "n": 1,
+   "g": "dasar",
+   "q": "JBMAは{日本語|にほんご}で{何|なん}という{団体|だんたい}ですか。",
+   "q_id": "JBMA itu organisasi apa (nama Jepangnya)?",
+   "a": "{日本|にほん}ビルメンテナンス{協会|きょうかい}",
+   "a_id": "Japan Building Maintenance Association"
+  },
+  {
+   "n": 2,
+   "g": "dasar",
+   "q": "JBMAは{何年|なんねん}に{設立|せつりつ}されましたか。",
+   "q_id": "JBMA didirikan tahun berapa?",
+   "a": "1996{年|ねん}",
+   "a_id": "tahun 1996"
+  },
+  {
+   "n": 3,
+   "g": "dasar",
+   "q": "{外国人材|がいこくじんざい}の{採用|さいよう}と{教育|きょういく}を{支援|しえん}する{団体|だんたい}は{何|なん}ですか。",
+   "q_id": "Organisasi yang mendukung perekrutan dan pelatihan tenaga asing?",
+   "a": "ASCF（{外国人材受入|がいこくじんざいうけい}れサポートセンター）",
+   "a_id": "ASCF, pusat dukungan penerimaan tenaga asing"
+  },
+  {
+   "n": 4,
+   "g": "dasar",
+   "q": "{特定技能|とくていぎのう}１{号|ごう}ビルクリーニングの{試験|しけん}は、{技能検定|ぎのうけんてい}の{何級|なんきゅう}と{同|おな}じレベルですか。",
+   "q_id": "Ujian Tokutei Ginou No.1 Building Cleaning setara level berapa di ujian keterampilan nasional?",
+   "a": "３{級|きゅう}",
+   "a_id": "level 3"
+  },
+  {
+   "n": 5,
+   "g": "dasar",
+   "q": "ビルクリーニングの{仕事|しごと}の３つの{意味|いみ}は？",
+   "q_id": "Tiga makna pekerjaan Building Cleaning?",
+   "a": "キレイの{維持|いじ}・{建材|けんざい}の{維持|いじ}・{安全性|あんぜんせい}の{維持|いじ}（ごみや{汚|よご}れを{取|と}り{除|のぞ}いて）",
+   "a_id": "menjaga kebersihan, menjaga bahan bangunan, menjaga keamanan (dengan membuang sampah dan kotoran)"
+  },
+  {
+   "n": 6,
+   "g": "dasar",
+   "q": "ワックスなどで{予防|よぼう}してビルを{長持|ながも}ちさせることは、{何|なん}の{維持|いじ}ですか。",
+   "q_id": "Mencegah kerusakan dengan wax agar gedung awet, itu menjaga apa?",
+   "a": "{建材|けんざい}の{維持|いじ}",
+   "a_id": "pemeliharaan bahan bangunan"
+  },
+  {
+   "n": 7,
+   "g": "dasar",
+   "q": "{害虫|がいちゅう}や{病気|びょうき}から{人々|ひとびと}を{守|まも}ることは、{何|なん}の{維持|いじ}ですか。",
+   "q_id": "Melindungi orang dari hama dan penyakit, itu menjaga apa?",
+   "a": "{安全性|あんぜんせい}の{維持|いじ}",
+   "a_id": "menjaga keamanan"
+  },
+  {
+   "n": 8,
+   "g": "kerja",
+   "q": "{遅刻|ちこく}や{欠勤|けっきん}は{誰|だれ}に{迷惑|めいわく}をかけますか。",
+   "q_id": "Terlambat dan bolos merepotkan siapa?",
+   "a": "{仲間|なかま}やお{客様|きゃくさま}",
+   "a_id": "rekan kerja dan tamu"
+  },
+  {
+   "n": 9,
+   "g": "kerja",
+   "q": "１{日|にち}の{仕事|しごと}の{流|なが}れは？",
+   "q_id": "Alur kerja dalam satu hari?",
+   "a": "{出勤|しゅっきん}→ミーティング・{準備|じゅんび}→{清掃作業|せいそうさぎょう}→{作業報告|さぎょうほうこく}・{後片付|あとかたづ}け→{退勤|たいきん}",
+   "a_id": "masuk → rapat & persiapan → bersih-bersih → lapor & beres-beres → pulang"
+  },
+  {
+   "n": 10,
+   "g": "kerja",
+   "q": "{休憩|きゅうけい}はいつ、どこで{取|と}りますか。",
+   "q_id": "Istirahat kapan dan di mana?",
+   "a": "{定|さだ}められた{時間|じかん}に{指定|してい}の{場所|ばしょ}で",
+   "a_id": "pada waktu dan tempat yang ditentukan"
+  },
+  {
+   "n": 11,
+   "g": "kerja",
+   "q": "{退勤|たいきん}する{前|まえ}に{何|なに}をしますか。",
+   "q_id": "Sebelum pulang harus apa?",
+   "a": "{仕事|しごと}の{完了|かんりょう}を{確認|かくにん}し、{責任者|せきにんしゃ}に{報告|ほうこく}する",
+   "a_id": "pastikan pekerjaan selesai lalu lapor ke PIC"
+  },
+  {
+   "n": 12,
+   "g": "kerja",
+   "q": "{器材|きざい}に{不具合|ふぐあい}があったらどうしますか。",
+   "q_id": "Kalau ada kerusakan pada peralatan?",
+   "a": "{責任者|せきにんしゃ}へ{必|かなら}ず{報告|ほうこく}する",
+   "a_id": "wajib lapor ke PIC"
+  },
+  {
+   "n": 13,
+   "g": "kerja",
+   "q": "{病気|びょうき}で{出勤|しゅっきん}できないときはどうしますか。",
+   "q_id": "Kalau sakit dan tidak bisa masuk?",
+   "a": "{必|かなら}ず{連絡|れんらく}や{届出|とどけで}をする",
+   "a_id": "wajib memberi kabar/melapor"
+  },
+  {
+   "n": 14,
+   "g": "kerja",
+   "q": "{現場|げんば}のカギで{注意|ちゅうい}することは？",
+   "q_id": "Apa yang harus diperhatikan soal kunci gedung?",
+   "a": "{指示|しじ}に{従|したが}って{使|つか}う。{持|も}ち{帰|かえ}ったり{紛失|ふんしつ}したりしない",
+   "a_id": "pakai sesuai perintah; jangan terbawa pulang atau hilang"
+  },
+  {
+   "n": 15,
+   "g": "kerja",
+   "q": "{会社|かいしゃ}の{電話|でんわ}やコピー{機|き}を{私用|しよう}に{使|つか}ってもいいですか。",
+   "q_id": "Bolehkah telepon/fotokopi kantor dipakai pribadi?",
+   "a": "いいえ、{使|つか}わない",
+   "a_id": "tidak boleh"
+  },
+  {
+   "n": 16,
+   "g": "tata",
+   "q": "{事故防止|じこぼうし}のために{外|はず}すものは？",
+   "q_id": "Apa yang dilepas demi mencegah kecelakaan?",
+   "a": "ピアスや{指輪|ゆびわ}などのアクセサリー",
+   "a_id": "anting, cincin, dan aksesori"
+  },
+  {
+   "n": 17,
+   "g": "tata",
+   "q": "{靴|くつ}で{注意|ちゅうい}することは？",
+   "q_id": "Soal sepatu, apa yang dilarang?",
+   "a": "かかとを{踏|ふ}まない",
+   "a_id": "jangan menginjak bagian tumit sepatu"
+  },
+  {
+   "n": 18,
+   "g": "tata",
+   "q": "{毎日|まいにち}{行|おこな}ってキレイを{維持|いじ}する{清掃|せいそう}は？",
+   "q_id": "Pembersihan tiap hari untuk menjaga kebersihan disebut?",
+   "a": "{日常清掃|にちじょうせいそう}",
+   "a_id": "pembersihan harian"
+  },
+  {
+   "n": 19,
+   "g": "tata",
+   "q": "{普段|ふだん}{除去|じょきょ}できない{汚|よご}れを{取|と}り{除|のぞ}く{清掃|せいそう}は？",
+   "q_id": "Pembersihan untuk kotoran yang biasanya tidak bisa hilang?",
+   "a": "{定期清掃|ていきせいそう}",
+   "a_id": "pembersihan berkala"
+  },
+  {
+   "n": 20,
+   "g": "tata",
+   "q": "ビルクリーニングの5{原則|げんそく}は？",
+   "q_id": "Lima prinsip Cleaning Service?",
+   "a": "{建材|けんざい}・{汚|よご}れ・{洗剤|せんざい}・{作業方法|さぎょうほうほう}・{予防策|よぼうさく}の{知識|ちしき}",
+   "a_id": "pengetahuan bahan bangunan, kotoran, pembersih, cara kerja, pencegahan"
+  },
+  {
+   "n": 21,
+   "g": "tata",
+   "q": "お{辞儀|じぎ}の{角度|かくど}はどれくらいですか。",
+   "q_id": "Sudut ojigi berapa?",
+   "a": "15°〜45°（{腰|こし}から{折|お}る）",
+   "a_id": "15°–45°, membungkuk dari pinggang"
+  },
+  {
+   "n": 22,
+   "g": "tata",
+   "q": "お{客様|きゃくさま}を{待|ま}たせたときのあいさつは？",
+   "q_id": "Ucapan saat tamu sudah menunggu?",
+   "a": "お{待|ま}たせしました",
+   "a_id": "maaf sudah menunggu"
+  },
+  {
+   "n": 23,
+   "g": "tata",
+   "q": "「{分|わ}かりました」を{丁寧|ていねい}に{言|い}うと？",
+   "q_id": "Cara sopan bilang \"mengerti\"?",
+   "a": "{承知|しょうち}しました（かしこまりました）",
+   "a_id": "baik, saya mengerti"
+  },
+  {
+   "n": 24,
+   "g": "shokuba",
+   "q": "{職場|しょくば}での{仕事|しごと}に{責任|せきにん}を{持|も}つ{人|ひと}は？",
+   "q_id": "Orang yang bertanggung jawab atas pekerjaan di lapangan?",
+   "a": "{責任者|せきにんしゃ}（{上司|じょうし}）",
+   "a_id": "PIC / atasan"
+  },
+  {
+   "n": 25,
+   "g": "shokuba",
+   "q": "{困|こま}った{時|とき}はどうしますか。",
+   "q_id": "Saat kesulitan harus bagaimana?",
+   "a": "{勝手|かって}に{判断|はんだん}せず、{相談|そうだん}する",
+   "a_id": "jangan putuskan sendiri, konsultasikan"
+  },
+  {
+   "n": 26,
+   "g": "shokuba",
+   "q": "ホウレンソウは{何|なん}の{略|りゃく}ですか。",
+   "q_id": "HOURENSOU singkatan apa?",
+   "a": "{報告|ほうこく}・{連絡|れんらく}・{相談|そうだん}",
+   "a_id": "lapor, komunikasi, konsultasi"
+  },
+  {
+   "n": 27,
+   "g": "shokuba",
+   "q": "{指示|しじ}された{仕事|しごと}が{終|お}わったら{何|なに}をしますか。",
+   "q_id": "Setelah tugas yang diperintahkan selesai?",
+   "a": "{指示|しじ}をもらった{方|かた}へ{報告|ほうこく}する",
+   "a_id": "lapor ke pemberi perintah"
+  },
+  {
+   "n": 28,
+   "g": "shokuba",
+   "q": "{共有|きょうゆう}すべき{情報|じょうほう}や{問題|もんだい}は、{何|なに}を{明確|めいかく}にして{連絡|れんらく}しますか。",
+   "q_id": "Info/masalah disampaikan dengan memperjelas apa?",
+   "a": "5W1H",
+   "a_id": "5W1H"
+  },
+  {
+   "n": 29,
+   "g": "shokuba",
+   "q": "お{客様|きゃくさま}からクレームを{受|う}けたら？",
+   "q_id": "Kalau dikomplain tamu, apa yang dilakukan?",
+   "a": "{言|い}い{訳|わけ}をせずメモし、{謝|あやま}って、すぐ{責任者|せきにんしゃ}に{報告|ほうこく}する",
+   "a_id": "jangan mengelak, catat, minta maaf, segera lapor PIC"
+  },
+  {
+   "n": 30,
+   "g": "junbi",
+   "q": "エントランスや{廊下|ろうか}の{清掃|せいそう}はいつを{避|さ}けますか。",
+   "q_id": "Pintu masuk dan koridor: waktu mana yang dihindari?",
+   "a": "お{客様|きゃくさま}の{出勤時間|しゅっきんじかん}",
+   "a_id": "jam masuk kerja tamu"
+  },
+  {
+   "n": 31,
+   "g": "junbi",
+   "q": "トイレ{清掃|せいそう}はいつまでに{済|す}ませておくとよいですか。",
+   "q_id": "Toilet sebaiknya sudah dibersihkan sebelum kapan?",
+   "a": "お{客様|きゃくさま}の{出社前|しゅっしゃまえ}",
+   "a_id": "sebelum tamu masuk kantor"
+  },
+  {
+   "n": 32,
+   "g": "junbi",
+   "q": "{作業|さぎょう}カートから{離|はな}れるときはどこに{置|お}きますか。",
+   "q_id": "Saat meninggalkan troli, taruh di mana?",
+   "a": "{歩行動線|ほこうどうせん}を{避|さ}けた{場所|ばしょ}",
+   "a_id": "di luar jalur orang lewat"
+  },
+  {
+   "n": 33,
+   "g": "junbi",
+   "q": "{作業中|さぎょうちゅう}であることを{示|しめ}すために{設置|せっち}するものは？",
+   "q_id": "Apa yang dipasang untuk menandakan sedang bekerja?",
+   "a": "フロアサイン",
+   "a_id": "floor sign"
+  },
+  {
+   "n": 34,
+   "g": "junbi",
+   "q": "カーペットの{床|ゆか}のホコリには{何|なに}を{使|つか}いますか。",
+   "q_id": "Debu di karpet pakai apa?",
+   "a": "{専用|せんよう}の{掃除機|そうじき}",
+   "a_id": "penyedot debu khusus karpet"
+  },
+  {
+   "n": 35,
+   "g": "junbi",
+   "q": "{石材|せきざい}の{床|ゆか}の{土砂|どしゃ}には{何|なに}を{使|つか}いますか。",
+   "q_id": "Pasir di lantai batu pakai apa?",
+   "a": "{自在|じざい}ぼうきやデッキブラシ",
+   "a_id": "sapu ruangan atau deck brush"
+  },
+  {
+   "n": 36,
+   "g": "junbi",
+   "q": "{水汚|みずよご}れのある{床|ゆか}には{何|なに}を{使|つか}いますか。",
+   "q_id": "Lantai bernoda air pakai apa?",
+   "a": "モップ",
+   "a_id": "mop/pel"
+  },
+  {
+   "n": 37,
+   "g": "junbi",
+   "q": "{肉眼|にくがん}で{見|み}えない{汚|よご}れの{例|れい}は？",
+   "q_id": "Contoh kotoran yang tidak terlihat mata?",
+   "a": "ウイルス・{細菌|さいきん}・タバコ{煙|けむり}・カビ{胞子|ほうし}",
+   "a_id": "virus, bakteri, asap rokok, spora jamur"
+  },
+  {
+   "n": 38,
+   "g": "junbi",
+   "q": "{肉眼|にくがん}で{見|み}える{汚|よご}れの{例|れい}は？",
+   "q_id": "Contoh kotoran yang terlihat mata?",
+   "a": "{土砂|どしゃ}・{毛髪|もうはつ}・ほこり・{花粉|かふん}・ダニ",
+   "a_id": "tanah, rambut, debu, serbuk bunga, kutu"
+  },
+  {
+   "n": 39,
+   "g": "junbi",
+   "q": "{肉眼|にくがん}で{見|み}えない{汚|よご}れに{必要|ひつよう}な{作業|さぎょう}は？",
+   "q_id": "Kotoran tak terlihat perlu tindakan apa?",
+   "a": "{消毒|しょうどく}や{漂白|ひょうはく}",
+   "a_id": "disinfeksi atau pemutihan"
+  },
+  {
+   "n": 40,
+   "g": "houki",
+   "q": "{自在|じざい}ぼうきはどんな{場所|ばしょ}で{使|つか}いますか。",
+   "q_id": "Sapu ruangan dipakai di tempat seperti apa?",
+   "a": "ダストクロスが{使|つか}えない{場所|ばしょ}（タイル・{石材|せきざい}・{階段|かいだん}）",
+   "a_id": "tempat yang tak bisa pakai dust cloth: tile, batu, tangga"
+  },
+  {
+   "n": 41,
+   "g": "houki",
+   "q": "{自在|じざい}ぼうきの{先端|せんたん}はどの{指|ゆび}で{押|お}さえますか。なぜですか。",
+   "q_id": "Ujung sapu ditahan jari apa dan kenapa?",
+   "a": "{親指|おやゆび}。{人|ひと}にぶつかったときのクッションになる",
+   "a_id": "ibu jari, sebagai bantalan bila mengenai orang"
+  },
+  {
+   "n": 42,
+   "g": "houki",
+   "q": "{壁際|かべぎわ}を{掃|は}くとき、{何|なに}に{触|ふ}れないようにしますか。",
+   "q_id": "Menyapu pinggir dinding, jangan kena apa?",
+   "a": "{幅木|はばき}",
+   "a_id": "plint dinding"
+  },
+  {
+   "n": 43,
+   "g": "houki",
+   "q": "{階段|かいだん}のゴミはどうやって{集|あつ}めますか。",
+   "q_id": "Sampah di tangga dikumpulkan bagaimana?",
+   "a": "{両端|りょうはし}から{中央|ちゅうおう}に{集|あつ}め、{静|しず}かに{落|お}とす",
+   "a_id": "dari kedua tepi ke tengah, jatuhkan pelan"
+  },
+  {
+   "n": 44,
+   "g": "houki",
+   "q": "{使|つか}った{自在|じざい}ぼうきはどう{保管|ほかん}しますか。",
+   "q_id": "Sapu ruangan disimpan bagaimana?",
+   "a": "{毛先|けさき}を{上|うえ}にする",
+   "a_id": "ujung bulu menghadap ke atas"
+  },
+  {
+   "n": 45,
+   "g": "houki",
+   "q": "ダストクロスはどんな{床|ゆか}に{使|つか}いますか。",
+   "q_id": "Dust cloth dipakai di lantai apa?",
+   "a": "ツルツルした{床|ゆか}（ビニル{系|けい}・リノリウム・フローリング）",
+   "a_id": "lantai licin: vinil, linoleum, flooring"
+  },
+  {
+   "n": 46,
+   "g": "houki",
+   "q": "ダストクロスでの{清掃|せいそう}は{前進|ぜんしん}ですか、{後退|こうたい}ですか。",
+   "q_id": "Dust cloth: maju atau mundur?",
+   "a": "{前進|ぜんしん}",
+   "a_id": "maju"
+  },
+  {
+   "n": 47,
+   "g": "houki",
+   "q": "ダストクロスを{床|ゆか}から{浮|う}かせるとどうなりますか。",
+   "q_id": "Kalau dust cloth diangkat, apa yang terjadi?",
+   "a": "ゴミが{落|お}ちる",
+   "a_id": "sampah jatuh"
+  },
+  {
+   "n": 48,
+   "g": "houki",
+   "q": "ダストクロスのヘッドは{何分|なんぶん}の{何|なに}{重|かさ}ねて{進|すす}みますか。",
+   "q_id": "Lebar kepala pel ditumpuk berapa?",
+   "a": "1/4くらい",
+   "a_id": "sekitar 1/4"
+  },
+  {
+   "n": 49,
+   "g": "mop",
+   "q": "{赤|あか}いラーグは{何用|なによう}ですか。",
+   "q_id": "Kain pel merah untuk apa?",
+   "a": "トイレ{用|よう}",
+   "a_id": "untuk toilet"
+  },
+  {
+   "n": 50,
+   "g": "mop",
+   "q": "モップは{前進|ぜんしん}ですか、{後退|こうたい}ですか。",
+   "q_id": "Mop: maju atau mundur?",
+   "a": "{後退|こうたい}（{拭|ふ}いた{所|ところ}を{踏|ふ}まないように）",
+   "a_id": "mundur, agar bagian yang sudah dipel tidak terinjak"
+  },
+  {
+   "n": 51,
+   "g": "mop",
+   "q": "モップの{効率的|こうりつてき}な{順路|じゅんろ}は？",
+   "q_id": "Rute mop yang efisien?",
+   "a": "{一筆書|ひとふでが}きのように、{入口|いりぐち}から{始|はじ}めて{入口|いりぐち}へ{戻|もど}る",
+   "a_id": "satu garis: mulai dari pintu masuk, kembali ke pintu masuk"
+  },
+  {
+   "n": 52,
+   "g": "mop",
+   "q": "モップはまずどこから{拭|ふ}きますか。",
+   "q_id": "Mop mulai dari bagian mana?",
+   "a": "{壁際|かべぎわ}",
+   "a_id": "pinggir dinding"
+  },
+  {
+   "n": 53,
+   "g": "mop",
+   "q": "ラーグは{何|なん}メートルくらい{拭|ふ}いたら{裏返|うらがえ}しますか。",
+   "q_id": "Kain pel dibalik setelah kira-kira berapa meter?",
+   "a": "２メートルほど",
+   "a_id": "sekitar 2 meter"
+  },
+  {
+   "n": 54,
+   "g": "souji",
+   "q": "{硬|かた}い{床|ゆか}{用|よう}の{掃除機|そうじき}は？",
+   "q_id": "Penyedot debu untuk lantai keras?",
+   "a": "ポッド{型|がた}（{乾式|かんしき}）",
+   "a_id": "tipe pod (kering)"
+  },
+  {
+   "n": 55,
+   "g": "souji",
+   "q": "カーペット{用|よう}の{掃除機|そうじき}は？",
+   "q_id": "Penyedot debu untuk karpet?",
+   "a": "アップライト{型|がた}",
+   "a_id": "tipe upright"
+  },
+  {
+   "n": 56,
+   "g": "souji",
+   "q": "{汚水|おすい}を{吸|す}う{掃除機|そうじき}は？",
+   "q_id": "Penyedot debu untuk air kotor?",
+   "a": "ウエット{型|がた}",
+   "a_id": "tipe wet"
+  },
+  {
+   "n": 57,
+   "g": "souji",
+   "q": "{狭|せま}い{場所|ばしょ}やコンセントがない{所|ところ}で{使|つか}う{掃除機|そうじき}は？",
+   "q_id": "Untuk tempat sempit/tanpa stop kontak?",
+   "a": "ハンディ{型|がた}",
+   "a_id": "tipe handy"
+  },
+  {
+   "n": 58,
+   "g": "souji",
+   "q": "{掃除機|そうじき}を{往復|おうふく}させる{速|はや}さは？",
+   "q_id": "Kecepatan maju-mundur penyedot debu?",
+   "a": "1{往復|おうふく}2{秒|びょう}くらい",
+   "a_id": "sekitar 2 detik per bolak-balik"
+  },
+  {
+   "n": 59,
+   "g": "souji",
+   "q": "プラグを{抜|ぬ}くときにしてはいけないことは？",
+   "q_id": "Saat mencabut colokan, dilarang apa?",
+   "a": "コードを{引|ひ}っ{張|ぱ}ること",
+   "a_id": "menarik kabel"
+  },
+  {
+   "n": 60,
+   "g": "souji",
+   "q": "{紙袋|かみぶくろ}はゴミがどれくらい{溜|た}まったら{交換|こうかん}しますか。",
+   "q_id": "Kantong diganti saat terisi berapa?",
+   "a": "2／3ほど",
+   "a_id": "sekitar 2/3"
+  },
+  {
+   "n": 61,
+   "g": "souji",
+   "q": "アップライト{型|がた}はカーペットのどこを{重点的|じゅうてんてき}に{清掃|せいそう}しますか。",
+   "q_id": "Tipe upright diutamakan di bagian mana?",
+   "a": "{歩行動線|ほこうどうせん}（{中央|ちゅうおう}）",
+   "a_id": "jalur orang lewat (tengah)"
+  },
+  {
+   "n": 62,
+   "g": "taoru",
+   "q": "{机|つくえ}を{拭|ふ}くとき、{床用|ゆかよう}のタオルを{使|つか}ってもいいですか。",
+   "q_id": "Bolehkah lap lantai dipakai untuk meja?",
+   "a": "いいえ",
+   "a_id": "tidak boleh"
+  },
+  {
+   "n": 63,
+   "g": "taoru",
+   "q": "{机|つくえ}{用|よう}のタオルは{何|なん}つ{折|お}りにしますか。",
+   "q_id": "Lap meja dilipat jadi berapa?",
+   "a": "8つ{折|お}り",
+   "a_id": "8 lipatan"
+  },
+  {
+   "n": 64,
+   "g": "taoru",
+   "q": "{机|つくえ}はどこから{拭|ふ}きますか。",
+   "q_id": "Meja dilap mulai dari mana?",
+   "a": "{隅|すみ}（{外周|がいしゅう}）から、そのあと{中央|ちゅうおう}",
+   "a_id": "dari sudut/tepi, lalu tengah"
+  },
+  {
+   "n": 65,
+   "g": "taoru",
+   "q": "ガラスは{何向|なにむ}きに{拭|ふ}きますか。",
+   "q_id": "Kaca dilap ke arah mana?",
+   "a": "{上|うえ}から{下|した}へ{一筆書|ひとふでが}きのように（グルグルはダメ）",
+   "a_id": "atas ke bawah sekali tarik, jangan memutar"
+  },
+  {
+   "n": 66,
+   "g": "taoru",
+   "q": "{窓枠|まどわく}の{角|かど}はどの{指|ゆび}を{使|つか}って{拭|ふ}きますか。",
+   "q_id": "Sudut bingkai dibersihkan dengan jari apa?",
+   "a": "{中指|なかゆび}",
+   "a_id": "jari tengah"
+  },
+  {
+   "n": 67,
+   "g": "taoru",
+   "q": "{水拭|みずぶ}きのあと、{何|なに}で{仕上|しあ}げますか。",
+   "q_id": "Setelah lap basah, diselesaikan dengan apa?",
+   "a": "{乾|かわ}いたタオル",
+   "a_id": "lap kering"
+  },
+  {
+   "n": 68,
+   "g": "toire",
+   "q": "トイレ{清掃|せいそう}の{順番|じゅんばん}は？",
+   "q_id": "Urutan membersihkan toilet?",
+   "a": "ゴミ{箱|ばこ}・{補充|ほじゅう}→{洗面台|せんめんだい}→{小便器|しょうべんき}→{大便器|だいべんき}→{床|ゆか}",
+   "a_id": "tempat sampah & isi ulang → wastafel → urinoir → kloset → lantai"
+  },
+  {
+   "n": 69,
+   "g": "toire",
+   "q": "トイレは{汚|よご}れがどんな{所|ところ}から{始|はじ}めますか。",
+   "q_id": "Toilet dimulai dari bagian yang bagaimana?",
+   "a": "{汚|よご}れの{少|すく}ない{所|ところ}から{多|おお}い{所|ところ}へ",
+   "a_id": "dari yang sedikit kotor ke yang banyak"
+  },
+  {
+   "n": 70,
+   "g": "toire",
+   "q": "トイレットペーパーはどれくらい{残|のこ}ったら{交換|こうかん}・{補充|ほじゅう}しますか。",
+   "q_id": "Tisu toilet diganti saat tersisa berapa?",
+   "a": "1/3ほど",
+   "a_id": "sekitar 1/3"
+  },
+  {
+   "n": 71,
+   "g": "toire",
+   "q": "{洗面台|せんめんだい}の{清掃|せいそう}の{順番|じゅんばん}は？",
+   "q_id": "Urutan membersihkan wastafel?",
+   "a": "{蛇口|じゃぐち}→{洗面器|せんめんき}→{排水口|はいすいこう}",
+   "a_id": "keran → bak wastafel → lubang pembuangan"
+  },
+  {
+   "n": 72,
+   "g": "toire",
+   "q": "{小便器|しょうべんき}の{清掃|せいそう}を{始|はじ}める{前|まえ}にタオルで{覆|おお}うものは？",
+   "q_id": "Sebelum membersihkan urinoir, apa yang ditutup lap?",
+   "a": "{人感|じんかん}センサー",
+   "a_id": "sensor manusia"
+  },
+  {
+   "n": 73,
+   "g": "toire",
+   "q": "{目皿|めざら}が{汚|よご}れていると{何|なん}の{原因|げんいん}になりますか。",
+   "q_id": "Kalau penutup lubang urinoir kotor, menyebabkan apa?",
+   "a": "{悪臭|あくしゅう}",
+   "a_id": "bau tidak sedap"
+  },
+  {
+   "n": 74,
+   "g": "toire",
+   "q": "{大便器|だいべんき}の{中|なか}で{汚|よご}れがつきやすい{所|ところ}は？",
+   "q_id": "Bagian dalam kloset yang mudah kotor?",
+   "a": "リムの{裏側|うらがわ}",
+   "a_id": "sisi belakang rim"
+  },
+  {
+   "n": 75,
+   "g": "toire",
+   "q": "{温水洗浄|おんすいせんじょう}ノズルを{洗|あら}うとき、タオルで{覆|おお}うものは？",
+   "q_id": "Saat mencuci nosel bidet, apa yang ditutup?",
+   "a": "{温水洗浄|おんすいせんじょう}スイッチ",
+   "a_id": "tombol bidet"
+  },
+  {
+   "n": 76,
+   "g": "toire",
+   "q": "{大便器|だいべんき}の{仕上|しあ}げに{乾拭|からぶ}きするのはどんな{所|ところ}ですか。",
+   "q_id": "Bagian mana yang dilap kering di akhir?",
+   "a": "{手|て}が{触|ふ}れる{所|ところ}",
+   "a_id": "bagian yang tersentuh tangan"
+  },
+  {
+   "n": 77,
+   "g": "toire",
+   "q": "トイレの{床|ゆか}を{拭|ふ}くとき、モップを{何|なに}にぶつけないようにしますか。",
+   "q_id": "Mengepel toilet, jangan sampai menabrak apa?",
+   "a": "{便器|べんき}（{割|わ}れるので）",
+   "a_id": "kloset/urinoir karena bisa pecah"
+  },
+  {
+   "n": 78,
+   "g": "haikibutsu",
+   "q": "ゴミの{分別|ぶんべつ}はいつしますか。",
+   "q_id": "Kapan sampah dipilah?",
+   "a": "{全|すべ}てのゴミを{回収|かいしゅう}した{後|あと}",
+   "a_id": "setelah semua sampah terkumpul"
+  },
+  {
+   "n": 79,
+   "g": "haikibutsu",
+   "q": "ゴミかどうか{判別|はんべつ}できないものはどうしますか。",
+   "q_id": "Barang yang tidak jelas sampah atau bukan?",
+   "a": "{回収|かいしゅう}せず、{責任者|せきにんしゃ}に{相談|そうだん}する",
+   "a_id": "jangan diambil, konsultasikan ke PIC"
+  },
+  {
+   "n": 80,
+   "g": "haikibutsu",
+   "q": "{手|て}は{何秒以上|なんびょういじょう}かけて{洗|あら}いますか。",
+   "q_id": "Cuci tangan minimal berapa detik?",
+   "a": "20{秒以上|びょういじょう}",
+   "a_id": "lebih dari 20 detik"
+  },
+  {
+   "n": 81,
+   "g": "haikibutsu",
+   "q": "ビルクリーニングの{労働災害|ろうどうさいがい}で{一番|いちばん}{多|おお}いのは？",
+   "q_id": "Kecelakaan kerja terbanyak di Cleaning Service?",
+   "a": "{転倒|てんとう}（4{割|わり}）",
+   "a_id": "terjungkal/jatuh, 40%"
+  },
+  {
+   "n": 82,
+   "g": "haikibutsu",
+   "q": "{墜落|ついらく}・{転落|てんらく}は{労働災害|ろうどうさいがい}の{何割|なんわり}ですか。",
+   "q_id": "Jatuh dari ketinggian berapa persen?",
+   "a": "2{割|わり}",
+   "a_id": "20%"
+  },
+  {
+   "n": 83,
+   "g": "haikibutsu",
+   "q": "{混|ま}ぜると{中毒|ちゅうどく}を{起|お}こす{洗剤|せんざい}の{組|く}み{合|あ}わせは？",
+   "q_id": "Campuran pembersih apa yang bisa meracuni?",
+   "a": "{塩素系|えんそけい}と{酸性|さんせい}",
+   "a_id": "berbahan klorin dengan asam"
+  },
+  {
+   "n": 84,
+   "g": "haikibutsu",
+   "q": "ポリッシャーを{濡|ぬ}れた{手|て}で{動|うご}かすと{何|なに}が{起|お}こりますか。",
+   "q_id": "Menggerakkan polisher dengan tangan basah bisa apa?",
+   "a": "{感電|かんでん}",
+   "a_id": "tersetrum"
+  },
+  {
+   "n": 85,
+   "g": "haikibutsu",
+   "q": "{落|お}ちている{注射針|ちゅうしゃばり}はどうしますか。",
+   "q_id": "Menemukan jarum suntik, bagaimana?",
+   "a": "ガムテープやトングで{取|と}り、{責任者|せきにんしゃ}に{報告|ほうこく}する",
+   "a_id": "ambil dengan selotip/penjepit, lapor PIC"
+  },
+  {
+   "n": 86,
+   "g": "yuka",
+   "q": "ビニル{系|けい}の{床|ゆか}は{何|なん}という{床材|ゆかざい}ですか。",
+   "q_id": "Lantai vinil termasuk jenis material apa?",
+   "a": "{弾性床材|だんせいゆかざい}",
+   "a_id": "material lantai elastis"
+  },
+  {
+   "n": 87,
+   "g": "yuka",
+   "q": "{石材|せきざい}やコンクリートは{何|なん}という{床材|ゆかざい}ですか。",
+   "q_id": "Batu dan beton termasuk jenis apa?",
+   "a": "{硬性床材|こうせいゆかざい}",
+   "a_id": "material lantai keras"
+  },
+  {
+   "n": 88,
+   "g": "yuka",
+   "q": "フローリングやコルクは{何|なん}という{床材|ゆかざい}ですか。",
+   "q_id": "Flooring dan cork termasuk jenis apa?",
+   "a": "{木質床材|もくしつゆかざい}",
+   "a_id": "material lantai kayu"
+  },
+  {
+   "n": 89,
+   "g": "yuka",
+   "q": "ヒールマークは{何性|なにせい}の{汚|よご}れですか。",
+   "q_id": "Bekas hak sepatu termasuk kotoran apa?",
+   "a": "{油溶性|ゆようせい}",
+   "a_id": "larut minyak"
+  },
+  {
+   "n": 90,
+   "g": "yuka",
+   "q": "{飲|の}み{物|もの}の{染|し}みは{何性|なにせい}の{汚|よご}れですか。",
+   "q_id": "Noda minuman termasuk kotoran apa?",
+   "a": "{水溶性|すいようせい}",
+   "a_id": "larut air"
+  },
+  {
+   "n": 91,
+   "g": "yuka",
+   "q": "{清掃|せいそう}では{落|お}ちない{汚|よご}れの{例|れい}は？",
+   "q_id": "Contoh yang tidak hilang dengan pembersihan biasa?",
+   "a": "{日焼|ひや}け",
+   "a_id": "bekas terbakar matahari"
+  },
+  {
+   "n": 92,
+   "g": "yuka",
+   "q": "{鉄|てつ}サビ{落|お}としに{使|つか}う{洗剤|せんざい}の{液性|えきせい}は？",
+   "q_id": "Pembersih karat besi bersifat apa?",
+   "a": "{酸性|さんせい}",
+   "a_id": "asam"
+  },
+  {
+   "n": 93,
+   "g": "yuka",
+   "q": "カビ{取|と}り{剤|ざい}やハクリ{剤|ざい}の{液性|えきせい}は？",
+   "q_id": "Pembersih jamur dan pengelupas wax bersifat apa?",
+   "a": "アルカリ{性|せい}（pH 11〜14）",
+   "a_id": "alkali, pH 11–14"
+  },
+  {
+   "n": 94,
+   "g": "yuka",
+   "q": "{洗剤|せんざい}が{目|め}に{入|はい}ったら？",
+   "q_id": "Kalau pembersih masuk mata?",
+   "a": "すぐに{病院|びょういん}へ{行|い}く",
+   "a_id": "segera ke rumah sakit"
+  },
+  {
+   "n": 95,
+   "g": "yuka",
+   "q": "{清掃|せいそう}の{動線|どうせん}の{基本|きほん}は？",
+   "q_id": "Dasar rute pembersihan?",
+   "a": "{上|うえ}から{下|した}、{奥|おく}から{手前|てまえ}、{狭|せま}い{所|ところ}から{広|ひろ}い{所|ところ}",
+   "a_id": "atas→bawah, dalam→depan, sempit→luas"
+  },
+  {
+   "n": 96,
+   "g": "yuka",
+   "q": "{床|ゆか}を{汚|よご}れから{守|まも}るために{塗|ぬ}るものは？",
+   "q_id": "Apa yang dioleskan untuk melindungi lantai?",
+   "a": "{床維持剤|ゆかいじざい}（ワックス）",
+   "a_id": "bahan perawatan lantai (wax)"
+  },
+  {
+   "n": 97,
+   "g": "polisher",
+   "q": "{床面清掃|ゆかめんせいそう}の{流|なが}れは？",
+   "q_id": "Alur membersihkan permukaan lantai?",
+   "a": "{除塵|じょじん}→{床面清掃|ゆかめんせいそう}→{汚水回収|おすいかいしゅう}・{水拭|みずぶ}き→{床維持剤塗布|ゆかいじざいとふ}",
+   "a_id": "buang debu → cuci lantai → kumpulkan air kotor & pel → aplikasikan wax"
+  },
+  {
+   "n": 98,
+   "g": "polisher",
+   "q": "{資器材|しきざい}は{何|なん}の{上|うえ}に{置|お}きますか。",
+   "q_id": "Peralatan ditaruh di atas apa?",
+   "a": "{養生|ようじょう}マット",
+   "a_id": "curing mat"
+  },
+  {
+   "n": 99,
+   "g": "polisher",
+   "q": "ポリッシャーの{右|みぎ}レバーと{左|ひだり}レバーの{働|はたら}きは？",
+   "q_id": "Fungsi tuas kanan dan kiri polisher?",
+   "a": "{右|みぎ}＝{軸|じく}の{回転|かいてん}、{左|ひだり}＝{洗剤散布|せんざいさんぷ}",
+   "a_id": "kanan = putaran, kiri = semprot pembersih"
+  },
+  {
+   "n": 100,
+   "g": "polisher",
+   "q": "ポリッシャーが{勝手|かって}に{動|うご}きまわったらどうしますか。",
+   "q_id": "Polisher bergerak sendiri, bagaimana?",
+   "a": "レバーを{離|はな}す",
+   "a_id": "lepaskan tuas"
+  },
+  {
+   "n": 101,
+   "g": "polisher",
+   "q": "ハンドルを{少|すこ}し{上|あ}げると、どちらに{進|すす}みますか。",
+   "q_id": "Pegangan dinaikkan sedikit, maju ke mana?",
+   "a": "{右|みぎ}",
+   "a_id": "kanan"
+  },
+  {
+   "n": 102,
+   "g": "polisher",
+   "q": "ハンドルを{少|すこ}し{下|さ}げると、どちらに{進|すす}みますか。",
+   "q_id": "Pegangan diturunkan sedikit, maju ke mana?",
+   "a": "{左|ひだり}",
+   "a_id": "kiri"
+  },
+  {
+   "n": 103,
+   "g": "polisher",
+   "q": "ポリッシャーの{清掃|せいそう}はどこから{始|はじ}めますか。",
+   "q_id": "Polisher mulai dari mana?",
+   "a": "{電源|でんげん}から{一番|いちばん}{遠|とお}い{所|ところ}",
+   "a_id": "titik terjauh dari stop kontak"
+  },
+  {
+   "n": 104,
+   "g": "polisher",
+   "q": "パッドはどれくらい{重|かさ}ねて{清掃|せいそう}しますか。",
+   "q_id": "Lebar pad ditumpuk berapa?",
+   "a": "1/3ほど",
+   "a_id": "sekitar 1/3"
+  },
+  {
+   "n": 105,
+   "g": "polisher",
+   "q": "パッドを{外|はず}す{前|まえ}にすることは？",
+   "q_id": "Sebelum melepas pad harus apa?",
+   "a": "{電源|でんげん}からプラグを{抜|ぬ}く",
+   "a_id": "cabut colokan"
+  },
+  {
+   "n": 106,
+   "g": "glass",
+   "q": "ガラス{清掃|せいそう}の{作業工程|さぎょうこうてい}は？",
+   "q_id": "Proses membersihkan kaca?",
+   "a": "{洗剤|せんざい}の{塗布|とふ}→{汚|よご}れの{除去|じょきょ}→{水拭|みずぶ}き",
+   "a_id": "oleskan sabun → buang kotoran → lap basah"
+  },
+  {
+   "n": 107,
+   "g": "glass",
+   "q": "{洗剤|せんざい}を{塗|ぬ}る{道具|どうぐ}と、{汚|よご}れを{取|と}る{道具|どうぐ}は？",
+   "q_id": "Alat pengoles sabun dan alat pembuang kotoran?",
+   "a": "シャンパーとウインドスクイジー",
+   "a_id": "window washer dan squeegee"
+  },
+  {
+   "n": 108,
+   "g": "glass",
+   "q": "{洗剤|せんざい}はガラスのどこから{塗|ぬ}りますか。",
+   "q_id": "Sabun dioleskan mulai dari mana?",
+   "a": "{四隅|よすみ}",
+   "a_id": "empat sudut"
+  },
+  {
+   "n": 109,
+   "g": "glass",
+   "q": "スクイジーは{下|した}から{何|なん}cmのところまで{引|ひ}き{降|お}ろしますか。",
+   "q_id": "Squeegee ditarik sampai berapa cm dari bawah?",
+   "a": "20cm",
+   "a_id": "20 cm"
+  },
+  {
+   "n": 110,
+   "g": "glass",
+   "q": "スクイジーを1{回|かい}{引|ひ}くごとに{何|なに}をしますか。",
+   "q_id": "Setiap satu tarikan squeegee lakukan apa?",
+   "a": "タオルで{洗剤|せんざい}を{拭|ふ}き{取|と}る",
+   "a_id": "lap sisa sabun"
+  },
+  {
+   "n": 111,
+   "g": "kyaku",
+   "q": "{客室清掃|きゃくしつせいそう}で{入室|にゅうしつ}のときに{言|い}う{言葉|ことば}は？",
+   "q_id": "Ucapan saat masuk kamar tamu?",
+   "a": "「ハウスキーピングです」",
+   "a_id": "\"Housekeeping!\""
+  },
+  {
+   "n": 112,
+   "g": "kyaku",
+   "q": "{換気|かんき}では{何|なに}をしますか。",
+   "q_id": "Saat ventilasi, apa yang dilakukan?",
+   "a": "{窓|まど}を{開|あ}ける",
+   "a_id": "buka jendela"
+  },
+  {
+   "n": 113,
+   "g": "kyaku",
+   "q": "{外|はず}したリネンで{注意|ちゅうい}することは？",
+   "q_id": "Linen kotor tidak boleh ditaruh di mana?",
+   "a": "{床|ゆか}に{置|お}かない",
+   "a_id": "jangan di lantai"
+  },
+  {
+   "n": 114,
+   "g": "kyaku",
+   "q": "{客室清掃|きゃくしつせいそう}の{基本|きほん}ルールは？",
+   "q_id": "Aturan dasar urutan bersih kamar?",
+   "a": "{上|うえ}から{下|した}へ、{奥|おく}から{出口|でぐち}へ、{乾|かわ}いた{作業|さぎょう}が{先|さき}",
+   "a_id": "atas→bawah, dalam→pintu, kering dulu"
+  },
+  {
+   "n": 115,
+   "g": "kyaku",
+   "q": "ベッドの{角|かど}を{三角|さんかく}に{折|お}る{方法|ほうほう}を{何|なん}と{言|い}いますか。",
+   "q_id": "Teknik melipat sudut seprai jadi segitiga?",
+   "a": "{三角折|さんかくお}り（ホスピタルコーナー）",
+   "a_id": "sudut segitiga / hospital corner"
+  },
+  {
+   "n": 116,
+   "g": "kyaku",
+   "q": "ベッドメイクで{腰|こし}を{守|まも}るにはどうしますか。",
+   "q_id": "Cara menjaga pinggang saat bed making?",
+   "a": "ひざを{曲|ま}げる（{腰|こし}だけで{持|も}たない）",
+   "a_id": "tekuk lutut, jangan hanya pakai pinggang"
+  },
+  {
+   "n": 117,
+   "g": "kyaku",
+   "q": "JBMA{実技|じつぎ}{課題|かだい}2のシーツの{扱|あつか}いの{標準時間|ひょうじゅんじかん}は？",
+   "q_id": "Waktu standar ujian praktik kadai 2 (seprai)?",
+   "a": "2{分|ふん}（{最大|さいだい}3{分|ぷん}）",
+   "a_id": "2 menit, maksimal 3 menit"
+  },
+  {
+   "n": 118,
+   "g": "kyaku",
+   "q": "お{客様|きゃくさま}の{忘|わす}れ{物|もの}はどうしますか。",
+   "q_id": "Barang tamu tertinggal diapakan?",
+   "a": "{捨|す}てたり{持|も}ち{帰|かえ}ったりせず、{上|うえ}の{人|ひと}に{報告|ほうこく}する",
+   "a_id": "jangan dibuang/dibawa pulang, lapor atasan"
+  },
+  {
+   "n": 119,
+   "g": "kyaku",
+   "q": "{客室|きゃくしつ}で{見|み}たことを{人|ひと}に{話|はな}してもいいですか。",
+   "q_id": "Bolehkah cerita apa yang dilihat di kamar?",
+   "a": "いいえ（プライバシーを{守|まも}る）",
+   "a_id": "tidak, jaga privasi"
+  }
+ ]
+}
