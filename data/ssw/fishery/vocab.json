@@ -2975,7 +2975,7 @@
    "kata": "続けて",
    "kana": "つづけて",
    "romaji": "tsuzukete",
-   "arti": "terus-menerus",
+   "arti": "berturut-turut; terus-menerus",
    "cat": "",
    "bab": "bab1",
    "src": [
@@ -10592,7 +10592,7 @@
    "kata": "急いで",
    "kana": "いそいで",
    "romaji": "isoide",
-   "arti": "dengan terburu-buru",
+   "arti": "dengan terburu-buru; segera",
    "cat": "",
    "bab": "bab1",
    "src": [
@@ -14654,7 +14654,7 @@
    "kata": "登る",
    "kana": "のぼる",
    "romaji": "noboru",
-   "arti": "memanjat, naik",
+   "arti": "naik; mendaki",
    "cat": "",
    "bab": "bab2",
    "src": [
@@ -15766,7 +15766,7 @@
    "kata": "詰まらない",
    "kana": "つまらない",
    "romaji": "tsumaranai",
-   "arti": "tidak menarik",
+   "arti": "tidak tersumbat/macet",
    "cat": "",
    "bab": "bab2",
    "src": [
@@ -17164,7 +17164,7 @@
    "kata": "戻る",
    "kana": "もどる",
    "romaji": "modoru",
-   "arti": "kembali",
+   "arti": "kembali; pulih",
    "cat": "",
    "bab": "bab3",
    "src": [
@@ -26349,7 +26349,7 @@
    "kata": "土俵",
    "kana": "どひょう",
    "romaji": "dohyou",
-   "arti": "ring (gelanggang)",
+   "arti": "karung pasir pemberat (dohyou)",
    "cat": "",
    "bab": "bab6",
    "src": [
@@ -32448,7 +32448,7 @@
    "kata": "後方",
    "kana": "こうほう",
    "romaji": "kouhou",
-   "arti": "belakang",
+   "arti": "di belakang",
    "cat": "",
    "bab": "bab9",
    "src": [
@@ -36897,7 +36897,7 @@
    "kata": "案内",
    "kana": "あんない",
    "romaji": "annai",
-   "arti": "Informasi",
+   "arti": "informasi",
    "cat": "Kosakata tambahan",
    "bab": "bab1",
    "src": [],
@@ -37103,19 +37103,6 @@
    "src": [],
    "rb": [
     "両船|りょうせん"
-   ]
-  },
-  {
-   "id": "fy-2395",
-   "kata": "間沖合",
-   "kana": "あいだおきあい",
-   "romaji": "aidaokiai",
-   "arti": "di antara lepas pantai (sekitar laut lepas)",
-   "cat": "Kosakata tambahan",
-   "bab": "bab1",
-   "src": [],
-   "rb": [
-    "間沖合|あいだおきあい"
    ]
   },
   {
@@ -40844,7 +40831,7 @@
    "kata": "節",
    "kana": "せつ",
    "romaji": "setsu",
-   "arti": "kesempatan; waktu; bagian",
+   "arti": "ruas; bagian",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -41681,7 +41668,7 @@
    "kata": "水産",
    "kana": "すいさん",
    "romaji": "suisan",
-   "arti": "Produk Akuatik; Perikanan",
+   "arti": "perikanan; hasil laut",
    "cat": "Umum",
    "bab": "bab7",
    "src": [
@@ -41983,7 +41970,7 @@
    "kata": "玉",
    "kana": "たま",
    "romaji": "tama",
-   "arti": "bola; Globe; manik",
+   "arti": "bola; manik",
    "cat": "Umum",
    "bab": "bab11",
    "src": [
@@ -42011,7 +41998,7 @@
    "kata": "蓋",
    "kana": "ふた",
    "romaji": "futa",
-   "arti": "penutup; tutup; topi",
+   "arti": "penutup; tutup",
    "cat": "Umum",
    "bab": "bab11",
    "src": [
@@ -42402,7 +42389,7 @@
    "kata": "クラブ",
    "kana": "くらぶ",
    "romaji": "kurabu",
-   "arti": "klub",
+   "arti": "clove (simpul cengkeh, clove hitch)",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -44908,7 +44895,7 @@
    "kata": "平均",
    "kana": "へいきん",
    "romaji": "heikin",
-   "arti": "rata -rata; berarti",
+   "arti": "rata-rata",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -44950,7 +44937,7 @@
    "kata": "千",
    "kana": "せん",
    "romaji": "sen",
-   "arti": "seribu; angka seribu dalam sistem bilangan Jepang",
+   "arti": "seribu",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -45118,7 +45105,7 @@
    "kata": "有害",
    "kana": "ゆうがい",
    "romaji": "yuugai",
-   "arti": "berbahaya; ↔HarmLess",
+   "arti": "berbahaya",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -45334,7 +45321,7 @@
    "kata": "門",
    "kana": "もん",
    "romaji": "mon",
-   "arti": "Gerbang",
+   "arti": "gerbang",
    "cat": "Umum",
    "bab": "bab5",
    "src": [
@@ -45419,7 +45406,7 @@
    "kata": "興奮",
    "kana": "こうふん",
    "romaji": "koufun",
-   "arti": "Kegembiraan yang intens",
+   "arti": "kegembiraan meluap; rangsangan",
    "cat": "Umum",
    "bab": "bab8",
    "src": [
@@ -45461,7 +45448,7 @@
    "kata": "日",
    "kana": "ひ",
    "romaji": "hi",
-   "arti": "hari; hari -hari",
+   "arti": "hari; matahari",
    "cat": "Umum",
    "bab": "bab10",
    "src": [

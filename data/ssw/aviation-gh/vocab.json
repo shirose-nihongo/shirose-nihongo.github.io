@@ -5354,7 +5354,7 @@
    "kata": "最近",
    "kana": "さいきん",
    "romaji": "saikin",
-   "arti": "baru -baru ini; akhir-akhir ini",
+   "arti": "baru-baru ini; akhir-akhir ini",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -6073,7 +6073,7 @@
    "kata": "食品",
    "kana": "しょくひん",
    "romaji": "shokuhin",
-   "arti": "makanan; produk makanan",
+   "arti": "makanan",
    "cat": "Pembersihan Kabin & Perlengkapan Kabin",
    "bab": "bab5",
    "src": [
@@ -8915,7 +8915,7 @@
    "kata": "高さ",
    "kana": "たかさ",
    "romaji": "takasa",
-   "arti": "tinggi; ketinggian; tingkat",
+   "arti": "tinggi; ketinggian",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -10670,7 +10670,7 @@
    "kata": "清水",
    "kana": "しみず",
    "romaji": "shimizu",
-   "arti": "Air Mata Air; air jernih",
+   "arti": "air jernih",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -11160,7 +11160,7 @@
    "kata": "耳",
    "kana": "みみ",
    "romaji": "mimi",
-   "arti": "telinga; pendengaran; tepi",
+   "arti": "telinga; tepi",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -12101,7 +12101,7 @@
    "kata": "待つ",
    "kana": "まつ",
    "romaji": "matsu",
-   "arti": "menunggu; menantikan; mengantisipasi",
+   "arti": "menunggu",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -14443,7 +14443,7 @@
    "kata": "検査",
    "kana": "けんさ",
    "romaji": "kensa",
-   "arti": "inspeksi (mis. Bea cukai, pabrik); penyelidikan",
+   "arti": "inspeksi; pemeriksaan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [

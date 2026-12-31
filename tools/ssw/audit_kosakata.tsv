@@ -1,5 +1,6 @@
 # kata	kana_lama	arti_lama	kana_baru	arti_baru
 持つ	もつ	memegang	もつ	memegang; membawa
+確認	かくにん	konfirmasi; verifikasi	かくにん	konfirmasi; pengecekan
 料理	りょうり	memasak; memasak	りょうり	masakan; memasak
 業務	ぎょうむ	bisnis; urusan	ぎょうむ	pekerjaan; tugas operasional
 対応	たいおう	korespondensi (ke); persamaan derajatnya	たいおう	penanganan; tanggapan
@@ -24,6 +25,7 @@
 客室	きゃくしつ	kamar tamu (di hotel); Kabin Tamu (di atas kapal)	きゃくしつ	kamar tamu
 注意	ちゅうい	peringatan; berhati -hati	ちゅうい	hati-hati; perhatian
 フォーク	フォーク	garpu; orang	フォーク	garpu
+食品	しょくひん	makanan; produk makanan	しょくひん	makanan
 仕事	しごと	bekerja; pekerjaan	しごと	pekerjaan
 宿泊施設	しゅくはくしせつ	fasilitas Akomodasi (mis. Hotel); Fasilitas Penginapan	しゅくはくしせつ	fasilitas penginapan
 状態	じょうたい	negara; kondisi	じょうたい	keadaan; kondisi
@@ -32,6 +34,7 @@
 氏名	しめい	(Lengkap) Nama; identitas	しめい	nama lengkap
 日本	にほん	jepang	にほん	Jepang
 施設	しせつ	institusi; pembentukan	しせつ	fasilitas; lembaga
+客層	きゃくそう	pelanggan; strata pelanggan	きゃくそう	lapisan pelanggan; golongan tamu
 責任者	せきにんしゃ	orang yang bertanggung jawab (termasuk peran pengawasan untuk staf lain); orang yang berta	せきにんしゃ	penanggung jawab
 報告	ほうこく	laporan; informasi	ほうこく	laporan; melapor
 前傾	ぜんけい	kecenderungan ke depan (dari tubuh); membungkuk ke depan	ぜんけい	condong ke depan
@@ -48,6 +51,8 @@
 防止	ぼうし	pencegahan; memeriksa	ぼうし	pencegahan
 有無	うむ	keberadaan atau tidak ada; ada atau tidak ada	うむ	ada atau tidaknya
 保管	ほかん	mengenakan biaya; hak asuh	ほかん	penyimpanan
+場所	ばしょ	tempat; Lokasi	ばしょ	tempat; lokasi
+注文	ちゅうもん	pesanan (untuk suatu item); permintaan	ちゅうもん	pesanan; memesan
 内容	ないよう	isi; isi	ないよう	isi; konten
 旅館	りょかん	ryokan; penginapan tradisional	りょかん	penginapan tradisional Jepang (ryokan)
 レストラン	レストラン	restoran (terutama gaya barat)	レストラン	restoran
@@ -57,32 +62,40 @@
 オンライン	オンライン	on line	オンライン	daring (online)
 自社	じしゃ	perusahaan seseorang; Perusahaan satu bekerja untuk	じしゃ	perusahaan sendiri
 運用方法	うんようほうほう	aplikasi; penggunaan	うんようほうほう	cara pengoperasian
+活用	かつよう	penggunaan Praktis; aplikasi	かつよう	pemanfaatan; penerapan
 定期的	ていきてき	berkala; biasa	ていきてき	berkala; rutin
 コンテンツ	コンテンツ	isi; isi	コンテンツ	konten
 基本	きほん	dasar -dasar; Fundamental	きほん	dasar
 元気	げんき	lively; penuh semangat	げんき	sehat; bersemangat
+気持	きもち	perasaan; sensasi	きもち	perasaan
 失礼	しつれい	discourtesy; ketidaksopanan	しつれい	tidak sopan; permisi
 休憩	きゅうけい	istirahat; merusak	きゅうけい	istirahat
 名前	なまえ	nama; Nama yang diberikan	なまえ	nama
+右手	みぎて	tangan kanan; sisi kanan	みぎて	tangan kanan
 種類	しゅるい	varietas; baik	しゅるい	jenis
 リクエスト	リクエスト	meminta	リクエスト	permintaan
 上司	じょうし	(seseorang) Superior; bos (seseorang)	じょうし	atasan
 エレベーター	エレベーター	lift; mengangkat	エレベーター	lift
 ポイント	ポイント	poin; poin (dari kereta api)	ポイント	poin; hal penting
+洋食	ようしょく	masakan barat; Makanan bergaya barat	ようしょく	masakan Barat
 プレート	プレート	piring (sering seperti pada "pelat tektonik")	プレート	piring; pelat
 使用	しよう	menggunakan; aplikasi	しよう	penggunaan
 アルコール	アルコール	alkohol; (berbasis alkohol) Pembersih tangan	アルコール	alkohol; cairan antiseptik beralkohol
 セッティング	セッティング	pengaturan; menginstal	セッティング	penataan; penyiapan
 リスク	リスク	mempertaruhkan	リスク	risiko
+万一	まんいち	darurat; acara yang tidak mungkin	まんいち	keadaan darurat; kalau-kalau terjadi sesuatu
 急病人	きゅうびょうにん	kasus darurat; orang yang tiba -tiba sakit	きゅうびょうにん	orang yang mendadak sakit
 避難	ひなん	berlindung; menemukan tempat berlindung	ひなん	mengungsi; evakuasi
 連絡	れんらく	untuk dihubungi; untuk menghubungi	れんらく	menghubungi; kontak
 衛生管理	えいせいかんり	manajemen Kebersihan; Kontrol Kebersihan	えいせいかんり	manajemen kebersihan
+レセプション	レセプション	penerimaan	レセプション	resepsionis
 担当	たんとう	bertanggung jawab (dari bidang tanggung jawab); bertanggung jawab (untuk peran kerja, dll.	たんとう	penanggung jawab; petugas
 礼儀作法	れいぎさほう	label label; kesopanan	れいぎさほう	tata krama; etiket
 タイプ	タイプ	tipe; baik	タイプ	tipe; jenis
 ツインルーム	ツインルーム	kamar dobel; Kamar Twin	ツインルーム	kamar twin (dua ranjang tunggal)
 オプション	オプション	opsi; memilih opsi	オプション	opsi; pilihan tambahan
+販売	はんばい	penjualan; penjualan	はんばい	penjualan
+景色	けしき	pemandangan; pemandangan	けしき	pemandangan
 行事	ぎょうじ	peristiwa; fungsi	ぎょうじ	acara; kegiatan
 交通手段	こうつうしゅだん	alat transportasi; Sistem Transportasi	こうつうしゅだん	sarana transportasi
 最高	さいこう	kebanyakan; paling tinggi	さいこう	terbaik; tertinggi
@@ -90,6 +103,7 @@
 受付	うけつけ	penerimaan (meja); Meja Informasi	うけつけ	resepsionis; penerimaan tamu
 清潔感	せいけつかん	(rasa) kebersihan; (rasa) kesegaran	せいけつかん	kesan bersih
 把握	はあく	mencengkeram; menangkap	はあく	memahami; mengetahui dengan pasti
+最初	さいしょ	awal; awal	さいしょ	awal; pertama
 アメニティ	アメニティ	kemudahan	アメニティ	amenitas (perlengkapan tamu)
 手配	てはい	pengaturan; persiapan	てはい	pengurusan; pengaturan
 兼務	けんむ	melayani secara bersamaan; memegang jabatan tambahan	けんむ	merangkap tugas
@@ -98,13 +112,16 @@
 精算	せいさん	perhitungan yang tepat; mengkuadratkan akun	せいさん	pelunasan (hitung akhir pembayaran)
 会計	かいけい	akun; keuangan	かいけい	pembayaran; kasir
 チップ	チップ	tip; persen	チップ	tip
+宿泊料金	しゅくはくりょうきん	biaya akomodasi; Biaya Penginapan	しゅくはくりょうきん	biaya penginapan
 記載	きさい	sebutkan (dalam dokumen); catatan	きさい	mencantumkan; pencatatan
 請求	せいきゅう	mengeklaim; tuntutan	せいきゅう	penagihan
 イベント	イベント	peristiwa	イベント	acara
 開発	かいはつ	perkembangan; eksploitasi	かいはつ	pengembangan
+設計	せっけい	rencana; desain	せっけい	rancangan; desain
 設定	せってい	pendirian; penciptaan	せってい	pengaturan; setelan
 スイートルーム	スイートルーム	suite	スイートルーム	suite room
 富裕層	ふゆうそう	orang kaya; orang kaya	ふゆうそう	orang kaya (kalangan atas)
+夕食	ゆうしょく	makan malam; makan malam	ゆうしょく	makan malam
 保証	ほしょう	menjamin; keamanan	ほしょう	jaminan
 契約	けいやく	kontrak; kompak	けいやく	kontrak
 自由	じゆう	kebebasan; kebebasan	じゆう	bebas; kebebasan
@@ -115,16 +132,22 @@
 活動	かつどう	aktivitas (dari seseorang, organisasi, hewan, gunung berapi, dll.); tindakan	かつどう	kegiatan; aktivitas
 商品	しょうひん	komoditi; Artikel Perdagangan	しょうひん	produk; barang dagangan
 情報発信	じょうほうはっしん	transmisi informasi	じょうほうはっしん	penyebaran informasi
+旅行者	りょこうしゃ	wisatawan; wisatawan	りょこうしゃ	wisatawan
 株主	かぶぬし	pemegang saham; pemegang saham	かぶぬし	pemegang saham
 関係	かんけい	relasi; hubungan	かんけい	hubungan
+ホームページ	ホームページ	situs web; situs web	ホームページ	situs web
+ウェブサイト	ウェブサイト	situs web; situs web	ウェブサイト	situs web
 充実	じゅうじつ	kepenuhan; penyelesaian	じゅうじつ	lengkap; memadai
+写真	しゃしん	foto; foto	しゃしん	foto
 動画	どうが	video; film	どうが	video
 導入	どうにゅう	perkenalan; membawa	どうにゅう	penerapan; mengadopsi
 検索	けんさく	mencari (mis. Kata dalam kamus); Pengambilan (mis. Data)	けんさく	pencarian
+最適化	さいてきか	optimasi; optimasi	さいてきか	optimasi
 収集	しゅうしゅう	mengumpulkan; menumpuk	しゅうしゅう	pengumpulan
 策定	さくてい	formulasi (dari rencana, kebijakan, dll.); keputusan	さくてい	penyusunan (rencana/kebijakan)
 投稿	とうこう	kontribusi (ke koran, majalah, dll.); penyerahan	とうこう	unggahan; kiriman
 活性化	かっせいか	aktivasi; Stimulasi (mis. Ekonomi)	かっせいか	menghidupkan; menggiatkan
+質問	しつもん	pertanyaan; pertanyaan	しつもん	pertanyaan
 返信	へんしん	balas (mis. Email, faks, surat); menjawab	へんしん	balasan
 分析	ぶんせき	analisa	ぶんせき	analisis
 改善	かいぜん	betterment; peningkatan	かいぜん	perbaikan
@@ -134,12 +157,14 @@
 退勤	たいきん	meninggalkan pekerjaan; waktu keluar	たいきん	pulang kerja
 背筋	せすじ	tulang belakang; Garis tulang punggung	せすじ	punggung
 位置	いち	tempat; situasi	いち	posisi; letak
+男性	だんせい	pria; pria	だんせい	laki-laki; pria
 表情	ひょうじょう	ekspresi wajah; wajah	ひょうじょう	ekspresi wajah
 敬礼	けいれい	salute; busur	けいれい	hormat dengan membungkuk
 場面	ばめん	adegan; pengaturan	ばめん	situasi; adegan
 敬語	けいご	sebutan kehormatan; istilah rasa hormat	けいご	bahasa hormat (keigo)
 目上	めうえ	unggul; atasan	めうえ	atasan; orang yang lebih tua/tinggi kedudukannya
 敬意	けいい	menghormati; menghormati	けいい	rasa hormat
+満足	まんぞく	kepuasan; kepuasan	まんぞく	kepuasan
 様子	ようす	negara bagian; keadaan	ようす	keadaan; situasi
 歩調	ほちょう	laju; melangkah	ほちょう	irama langkah
 通過	つうか	melewati (terowongan, stasiun, kota, dll.); lewat (mis. dari topan)	つうか	lewat; melintas
@@ -152,6 +177,7 @@
 筆記用具	ひっきようぐ	menulis Implement; alat menulis	ひっきようぐ	alat tulis
 用意	ようい	persiapan; pengaturan	ようい	persiapan
 名乗	なのり	memberi nama seseorang (atau pangkat, dll.); perkenalan diri	なのり	menyebutkan nama (perkenalan diri)
+会社名	かいしゃめい	nama perusahaan; Nama perusahaan	かいしゃめい	nama perusahaan
 受話器	じゅわき	(Telepon) Penerima	じゅわき	gagang telepon
 苦情	くじょう	keluhan; masalah	くじょう	keluhan
 不快	ふかい	ketidaksenangan; tidak nyaman	ふかい	tidak nyaman; tidak senang
@@ -179,6 +205,7 @@
 グラス	グラス	gelas (kapal minum); gelas	グラス	gelas kaca
 コップ	コップ	gelas (kapal minum); segelas	コップ	gelas; cangkir
 和食	わしょく	makanan Jepang; Makanan bergaya Jepang	わしょく	masakan Jepang
+季節	きせつ	musim; waktu tahun	きせつ	musim
 献立	こんだて	menu; Bill of Fare	こんだて	daftar menu
 左奥	ひだりおく	kiri belakang (sudut, dll.); di sebelah kiri dan di belakang	ひだりおく	kiri belakang
 右奥	みぎおく	kanan belakang (sudut, dll.); di sebelah kanan dan di akhir	みぎおく	kanan belakang
@@ -218,6 +245,7 @@
 メニュー	メニュー	menu; jadwal	メニュー	menu
 個々	ここ	individu; satu per satu	ここ	masing-masing
 専門職	せんもんしょく	pekerjaan profesional; profesi	せんもんしょく	profesi ahli
+テイクアウト	テイクアウト	take-out; membawa pergi	テイクアウト	dibawa pulang (take-out)
 調理	ちょうり	memasak; persiapan makanan	ちょうり	memasak
 豚肉	ぶたにく	babi	ぶたにく	daging babi
 シミュレーション	シミュレーション	simulasi; Simulasi (busuk)	シミュレーション	simulasi
@@ -228,8 +256,10 @@
 訓練	くんれん	pelatihan; mengebor	くんれん	pelatihan; latihan
 想定	そうてい	hipotesa; anggapan	そうてい	perkiraan; asumsi
 避難訓練	ひなんくんれん	bor bencana	ひなんくんれん	latihan evakuasi
+火災報知器	かさいほうちき	alarm kebakaran; → Alarm Kebakaran [Alarm Kebakaran]	かさいほうちき	alarm kebakaran
 消火器	しょうかき	aLAT PEMADAM API	しょうかき	alat pemadam api
 マニュアル	マニュアル	(instruksi) manual; Manual Operasi	マニュアル	buku panduan (manual)
+緊急事態	きんきゅうじたい	keadaan darurat; keadaan darurat	きんきゅうじたい	keadaan darurat
 実行	じっこう	eksekusi (mis. Rencana); melaksanakan	じっこう	pelaksanaan
 病気	びょうき	penyakit (Usu. Tidak termasuk penyakit ringan, mis. Pilek); penyakit	びょうき	penyakit
 伝染病	でんせんびょう	penyakit menular; penyakit menular	でんせんびょう	penyakit menular
@@ -278,6 +308,7 @@
 前に	まえに	di depan; sebelum; yang lalu	まえに	di depan; sebelumnya
 明る	あかる	menjadi terang; menjadi jelas	あかる	menjadi terang; ceria
 配る	くばる	mendistribusikan; membagikan; mengirimkan	くばる	membagikan
+皿	さら	piring; cakram; porsi	さら	piring
 人数	にんずう	jumlah orang; banyak orang; sejumlah besar orang	にんずう	jumlah orang
 離れる	はなれる	dipisahkan; berpisah; menjadi jauh	はなれる	menjauh; berpisah
 取扱い	とりあつかい	perlakuan; melayani; penanganan	とりあつかい	penanganan; perlakuan
@@ -285,14 +316,18 @@
 下に	しもに	turun; di bawah; ke bawah	しもに	ke bawah; di bawah
 言葉づかい	ことばづかい	pidato; ekspresi; susunan kata	ことばづかい	cara berbicara; pilihan kata
 出入り	でいり	masuk dan keluar; memasuki dan keluar; berkunjung secara teratur	でいり	keluar-masuk
+高さ	たかさ	tinggi; ketinggian; tingkat	たかさ	tinggi; ketinggian
 示す	しめす	(mengambil dan) menunjukkan; menunjukkan; memberi tahu	しめす	menunjukkan
 席	せき	kursi; lokasi	せき	tempat duduk
+待つ	まつ	menunggu; menantikan; mengantisipasi	まつ	menunggu
 足	あし	kaki; mengais; lengan	あし	kaki
 音	おと	suara; kebisingan; laporan	おと	suara; bunyi
 味	あじ	rasa; mencicipi; pesona	あじ	rasa
 込める	こめる	memuat (senjata, dll; mengisi; dimasukkan ke dalam	こめる	memasukkan; mencurahkan (perasaan)
 さらに	さらに	selanjutnya; lagi; bagaimanapun	さらに	lebih lanjut; selain itu
 手すり	てすり	pegangan tangan; pagar; Banister	てすり	pegangan tangan (handrail)
+正しい	ただしい	benar; tepat; adil	ただしい	benar; tepat
+近く	ちかく	dekat; lingkungan; di sekitarnya	ちかく	dekat; sekitar
 絶対に	ぜったいに	sangat; tanpa syarat; Never	ぜったいに	sama sekali; mutlak
 大変	たいへん	sangat; sangat besar; Besar	たいへん	sangat; berat (merepotkan)
 横に	よこに	secara horizontal; datar; lintas	よこに	ke samping; mendatar
@@ -341,6 +376,7 @@
 左前	ひだりまえ	mengenakan kimono dengan sisi kanan di atas kiri (biasanya digunakan hanya untuk orang mati; Going Badly	ひだりまえ	kimono ditutup terbalik (kanan di atas kiri, hanya untuk jenazah)
 速やか	すみやか	cepat; mengingatkan	すみやか	segera; cepat
 動作	どうさ	tindakan; gerakan; bantalan	どうさ	gerakan
+洗う	あらう	mencuci; membersihkan; bilas	あらう	mencuci; membersihkan; membilas
 順序	じゅんじょ	memesan; urutan; prosedur	じゅんじょ	urutan
 見える	みえる	dilihat; terlihat; melihat	みえる	terlihat
 対策	たいさく	ukuran; persediaan; melangkah	たいさく	langkah penanggulangan
@@ -375,6 +411,8 @@
 所在	しょざい	dimana; tempat di mana seseorang berada; posisi	しょざい	keberadaan; lokasi
 表記	ひょうき	ekspresi secara tertulis; representasi tertulis; notasi	ひょうき	penulisan
 通じて	つうじて	sampai; melalui; di seluruh	つうじて	melalui
+時には	ときには	kadang; kadang-kadang	ときには	kadang-kadang
+ご自身	ごじしん	diri; dirimu sendiri	ごじしん	diri Anda sendiri
 上記	じょうき	di atas yang disebutkan; di atas bernama; di atas	じょうき	yang disebut di atas
 予定日	よていび	Tanggal Terjadwal; tanggal yang diharapkan; 〘〘〘〘〘〘〘〘〘〘〘〘〘〘〘〘〘〘〘〘〘	よていび	tanggal yang dijadwalkan
 必ず	かならず	selalu; tanpa terkecuali; perlu	かならず	pasti; harus
@@ -391,6 +429,7 @@
 提示	ていじ	presentasi; pameran; menyarankan	ていじ	menunjukkan; memperlihatkan
 付ける	つける	melampirkan; bergabung; menambahkan	つける	memasang; menempelkan
 迷う	まよう	kehilangan jalan; tersesat; goyah	まよう	tersesat; bimbang
+範囲内	はんいない	dalam jangkauan; di dalam batas (dari; di dalam	はんいない	dalam jangkauan; dalam batas
 入る	はいる	masuk; ↔out 1; menerobos	はいる	masuk
 高い	たかい	tinggi; ↔LOW 1; mahal	たかい	tinggi; mahal
 違い	ちがい	perbedaan; kesalahan	ちがい	perbedaan
@@ -444,6 +483,7 @@
 低下	ていか	jatuh; menolak; penurunan	ていか	penurunan
 表す	あらわす	mewakili; menandakan; berdiri	あらわす	menyatakan; mewakili
 経営状況	けいえいじょうきょう	kondisi bisnis; kondisi perdagangan; situasi keuangan	けいえいじょうきょう	kondisi usaha
+業界	ぎょうかい	dunia usaha; Lingkaran Bisnis; Industri	ぎょうかい	industri; dunia usaha
 在庫	ざいこ	inventaris; saham; persediaan	ざいこ	persediaan (stok)
 産業	さんぎょう	industri; mata pencaharian; pekerjaan	さんぎょう	industri
 価値	かち	nilai; bernilai; kemampuan	かち	nilai
@@ -484,7 +524,9 @@
 数回	すうかい	beberapa kali; Antara dua dan enam kali	すうかい	beberapa kali
 タイミング	たいみんぐ	waktu	たいみんぐ	momen yang tepat (timing)
 コミュニティ	こみゅにてぃ	masyarakat	こみゅにてぃ	komunitas
+観光協会	かんこうきょうかい	Asosiasi Pariwisata; Asosiasi Turis; Biro Pariwisata	かんこうきょうかい	asosiasi pariwisata
 タッグ	たっぐ	tag; label; permainan tag	たっぐ	kerja sama tim (tag)
+タグ	たぐ	tag; label; permainan tag	たぐ	tag; label
 共同	きょうどう	melakukan bersama (setara; membagikan; umum	きょうどう	bersama
 全体	ぜんたい	utuh; keseluruhan; Apapun	ぜんたい	keseluruhan
 観光	かんこう	tamasya; pariwisata	かんこう	pariwisata
@@ -518,12 +560,14 @@
 手のひら	てのひら	palm	てのひら	telapak tangan
 渡す	わたす	mengangkut di seberang	わたす	menyerahkan
 方向	ほうこう	arah; orientasi; bantalan	ほうこう	arah
+車いす	くるまいす	kursi roda; Lipat kursi dorong	くるまいす	kursi roda
 お手伝い	おてつだい	pelayan; pembantu; bantuan	おてつだい	membantu
 出来る	できる	dapat dilakukan	できる	bisa dilakukan
 声かけ	こえかけ	mengatakan sesuatu (kepada seseorang; salam; mendekati	こえかけ	menyapa
 杖	つえ	tebu; tongkat jalan; staf	つえ	tongkat
 名乗る	なのる	memberi nama seseorang (As; memperkenalkan diri	なのる	menyebutkan nama diri
 置く	おく	menempatkan; pergi (di belakang; membangun	おく	meletakkan
+更なる	さらなる	bahkan lebih; Lebih banyak lagi; lebih jauh	さらなる	lebih lagi; lebih jauh
 接する	せっする	menyentuh; berhubungan dengan; berbatasan dengan	せっする	bersentuhan; melayani (berhadapan)
 伝える	つたえる	menyampaikan; melaporkan; mentransmisikan	つたえる	menyampaikan
 意味	いみ	arti; makna; nalar	いみ	arti; makna
@@ -533,6 +577,7 @@
 心から	こころから	dari lubuk hati seseorang; dengan sungguh -sungguh; sungguh-sungguh	こころから	dengan tulus
 親しみ	したしみ	keintiman; kasih sayang; keakraban	したしみ	keakraban
 良好	りょうこう	bagus; bagus sekali; baik	りょうこう	baik
+築く	きずく	membangun; mendirikan; To Amass	きずく	membangun; membina
 求め	もとめ	permintaan; menarik; mengeklaim	もとめ	permintaan
 避ける	さける	menghindari (kontak fisik dengan; menghindari	さける	menghindari
 独自	どくじ	asli; unik; berbeda	どくじ	khas; tersendiri
@@ -569,6 +614,7 @@
 増して	まして	lagi; tidak mengatakan apa -apa; belum lagi	まして	apalagi
 努める	つとめる	To Endeavour	つとめる	berusaha
 無駄使い	むだづかい	limbah	むだづかい	pemborosan
+初版	しょはん	Edisi Pertama	しょはん	edisi pertama
 管理	かんり	kontrol; Manajemen (mis. Bisnis)	かんり	pengelolaan
 開店	かいてん	pembukaan toko	かいてん	buka toko
 閉店	へいてん	penutupan toko	へいてん	tutup toko
@@ -588,6 +634,7 @@
 受け	うけ	popularitas; kebaikan; penerimaan	うけ	penerimaan; penopang
 勝手に	かってに	secara sewenang -wenang; atas kemauannya sendiri; secara sukarela	かってに	seenaknya; tanpa izin
 影響	えいきょう	pengaruh; memengaruhi	えいきょう	pengaruh; dampak
+耳	みみ	telinga; pendengaran; tepi	みみ	telinga; tepi
 従い	したがい	menurut; bawahan ke	したがい	mengikuti; sesuai
 実際	じっさい	kepraktisan; praktis	じっさい	kenyataan; praktik sebenarnya
 作り	つくり	membuat; menghasilkan; manufaktur	つくり	pembuatan; konstruksi
@@ -598,6 +645,7 @@
 見え	みえ	udara; pretensi; menunjukkan	みえ	tampilan; kelihatan
 運転	うんてん	operasi (mesin, dll.); beroperasi	うんてん	mengemudi; mengoperasikan (mesin)
 分	ぶん	bagian; segmen; membagikan	ぶん	bagian; porsi
+診断	しんだん	diagnosa; Pemeriksaan Medis	しんだん	diagnosis; pemeriksaan
 早めに	はやめに	lebih awal; lebih awal dari biasanya; sebelumnya	はやめに	lebih awal; segera
 遅れ	おくれ	menunda; ketinggalan; penundaan	おくれ	keterlambatan
 慣れ	なれ	praktik; berlatih; pengalaman	なれ	keterbiasaan
@@ -610,6 +658,7 @@
 破れ	やぶれ	air mata; merobek; melanggar	やぶれ	robek; sobekan
 法定	ほうてい	legal; ditunjuk oleh hukum	ほうてい	ditetapkan hukum
 事業	じぎょう	proyek; perusahaan	じぎょう	usaha; proyek
+約半分	やくはんぶん	kira -kira setengahnya	やくはんぶん	kira-kira setengahnya
 左側	ひだりが	kiri; sisi kiri (tangan)	ひだりがわ	sisi kiri
 予測	よそく	ramalan; perkiraan	よそく	prakiraan
 期限	きげん	istilah; periode	きげん	batas waktu
@@ -625,6 +674,7 @@
 折れ	おれ	melipat; membengkokkan; bagian yang rusak	おれ	patah; tertekuk
 抜け	ぬけ	kelalaian; tergelincir; kesalahan	ぬけ	terlewat; kelalaian
 決め	きめ	perjanjian; aturan	きめ	ketentuan; keputusan
+検査	けんさ	inspeksi (mis. Bea cukai, pabrik); penyelidikan	けんさ	inspeksi; pemeriksaan
 物の	ものの	hanya; tidak lebih dari; masalah	ものの	memang...tetapi; hanyalah
 伝え	つたえ	legenda; tradisi	つたえ	penyampaian; tradisi lisan
 無理	むり	tidak masuk akal; tidak wajar	むり	mustahil; memaksakan diri
@@ -651,6 +701,7 @@
 誰	だれ	WHO	だれ	siapa
 件	けん	urusan; kasus; barang	けん	perkara; kasus
 重	おも	kepala; utama; kepala sekolah	おも	berat; utama
+グループ	グループ	kelompok (Usu. Orang)	グループ	kelompok
 破壊	はかい	penghancuran; gangguan	はかい	kerusakan; penghancuran
 物質	ぶっしつ	materi; zat	ぶっしつ	zat
 異	い	perbedaan	い	berbeda; tidak biasa
@@ -661,6 +712,7 @@
 行き	いき	cara ke sana; kaki keluar; perjalanan keluar	いき	pergi (perjalanan ke sana)
 出し	だし	dashi	だし	kaldu (dashi); mengeluarkan
 直し	なおし	koreksi; pembetulan; memperbaiki	なおし	perbaikan; koreksi
+最近	さいきん	baru -baru ini; akhir-akhir ini	さいきん	baru-baru ini; akhir-akhir ini
 読み	よみ	membaca; Membaca (dari Kanji, esp. Kun Reading; Membaca	よみ	cara baca; membaca
 防ぎ	ふせぎ	pertahanan; melindungi; mencegah	ふせぎ	pencegahan
 担当	たんとう	bertanggung jawab (dari bidang tanggung jawab; bertanggung jawab	たんとう	penanggung jawab; petugas
@@ -686,6 +738,7 @@
 示し	しめし	pelajaran; disiplin; Contoh	しめし	teladan; penunjukan
 通	つう	otoritas; pakar; Connoisseur	つう	pakar; (satuan) lembar surat
 約	やく	kira -kira; tentang; janji	やく	kira-kira; sekitar
+清水	しみず	Air Mata Air; air jernih	しみず	air jernih
 生	なま	mentah; segar; alami	なま	mentah; segar
 本来	ほんらい	awalnya; terutama	ほんらい	semula; seharusnya
 満	まん	menjadi penuh; penghitungan) tahun selesai (mis. Saat menghitung usia; penuh	まん	genap; penuh
@@ -711,6 +764,7 @@
 場合によって	ばあいによって	tergantung situasinya; Haruskah waktu dan keadaan memungkinkan	ばあいによって	tergantung situasi
 命	いのち	hidup; kekuatan hidup; seumur hidup	いのち	nyawa
 電工	でんこう	tukang listrik; Teknik Listrik; Pekerjaan Listrik	でんこう	teknisi listrik
+切断機	せつだんき	pemotong; mesin pemotong; guillotine	せつだんき	mesin pemotong
 丸い	まるい	putaran; bundar; bulat	まるい	bulat
 印	しるし	tanda; simbol; lambang	しるし	tanda
 穂	ほ	telinga (tanaman; kepala	ほ	bulir (padi)
@@ -719,11 +773,13 @@
 同様に	どうように	identik; dengan cara yang sama	どうように	sama; dengan cara serupa
 傷	きず	luka; cedera; memotong	きず	luka; goresan
 赤	あか	merah; merah tua; kirmizi	あか	merah
+緑	みどり	hijau; Greenery	みどり	hijau
 明るい	あかるい	cahaya; dengan baik; Terang baik	あかるい	terang
 差し	さし	antara	さし	menusukkan; sisipan
 振り	ふり	ayunan; menggoyang; melambai	ふり	ayunan
 円錐	まるぎり	gimlet bundar	まるぎり	bor bulat (gimlet)
 束ね	たばね	bundel; kontrol; pengelolaan	たばね	ikatan; mengikat
+尖った	とがった	runcing; tajam; Sharp	とがった	runcing; tajam
 竹	たけ	bambu (rumput mana pun dari subfamili bambusoideae; tengah	たけ	bambu
 脚	あし	kaki; mengais; lengan	あし	kaki
 曲げる	まげる	menekuk; ke Crook; membungkuk	まげる	menekuk
@@ -742,6 +798,7 @@
 磨く	みがく	memoles; bersinar; menyikat	みがく	memoles; menggosok
 研ぐ	とぐ	mempertajam; mengasah; membangkitkan	とぐ	mengasah
 上あご	うわあご	rahang atas; selera	うわあご	rahang atas
+下あご	したあご	Rahang Bawah	したあご	rahang bawah
 優れて	すぐれて	sangat; mencolok; sejauh ini	すぐれて	unggul
 回す	まわす	berbalik; memutar; berputar	まわす	memutar
 端	はし	end	はし	ujung; tepi
@@ -781,6 +838,7 @@
 振りかぶる	ふりかぶる	menahan tinggi	ふりかぶる	mengayun ke atas
 後ろ	うしろ	kembali; di belakang; belakang	うしろ	belakang
 何度も	なんども	berkali -kali lipat; sering	なんども	berkali-kali
+ゆっくり	ゆっくり	perlahan; tanpa tergesa -gesa; santai	ゆっくり	perlahan; santai
 面する	めんする	menghadapi; melihat ke luar	めんする	menghadap
 下水道管渠	げすいどうかんきょ	pipa limbah	げすいどうかんきょ	saluran pipa air limbah
 挟む	はさむ	menahan antara (mis. Jari -jari seseorang, sumpit; menggenggam	はさむ	menjepit
@@ -788,11 +846,15 @@
 下ろし	おろし	menjatuhkan; pembongkaran; menghapus	おろし	menurunkan
 下ろす	おろす	menjatuhkan; menurunkan (tangan, bendera, rana, dll; menjatuhkan	おろす	menurunkan
 引っかけ	ひっかけ	kait; mengobrol; SNARE	ひっかけ	mengaitkan
+踏む	ふむ	menginjak; melangkah; menginjak -injak	ふむ	menginjak
+急に	きゅうに	dengan cepat; langsung; tergesa -gesa	きゅうに	tiba-tiba; mendadak
 降りる	おりる	turun (mis. Gunung; turun; turun	おりる	turun
 控え	ひかえ	cadangan; meluangkan; Catatan	ひかえ	cadangan; salinan
 歩み	あゆみ	berjalan; Kemajuan; maju	あゆみ	langkah; perjalanan
 付き	つき	dilengkapi dengan; termasuk; melekat pada	つき	disertai; dilengkapi
 先	さき	sebelumnya; mantan; Pertama	さき	ujung; depan; lebih dulu
+根	ね	akar (tanaman; akar (gigi, rambut, dll; pusat	ね	akar
+指	ゆび	jari; kaki; angka	ゆび	jari
 用金	ようきん	uang publik	ようきん	logam kelengkapan
 工作	こうさく	kerajinan tangan; bekerja; konstruksi	こうさく	pekerjaan konstruksi; prakarya
 入り	いり	masuk; Pengaturan	いり	masuk
@@ -819,7 +881,9 @@
 傷つける	きずつける	luka; melukai; melukai perasaan seseorang	きずつける	melukai; merusak
 指揮者	しきしゃ	konduktor	しきしゃ	pemberi aba-aba (komando)
 鉛直	えんちょく	jujur; vertikal; tegak lurus	えんちょく	tegak lurus
+始める	はじめる	memulai; berasal; memulai	はじめる	memulai
 計	けい	rencana; meter; perangkat pengukur	けい	total; alat ukur
+移る	うつる	pindah (rumah; mentransfer	うつる	pindah; berpindah
 仕	し	resmi; Layanan Sipil	し	mengerjakan
 覆い	おおい	menutupi; mantel; kain kafan	おおい	penutup
 割	わり	tingkat; perbandingan; proporsi	わり	rasio; persentase
@@ -834,6 +898,7 @@
 活用	かつよう	Penggunaan Praktis; aplikasi; konjugasi	かつよう	pemanfaatan
 崩し	くずし	penyederhanaan	くずし	merobohkan; bentuk sederhana
 転ぶ	ころぶ	jatuh; jatuh; keluar	ころぶ	terguling; jatuh
+有害	ゆうがい	berbahaya; ↔HarmLess	ゆうがい	berbahaya
 触れる	ふれる	menyentuh; merasakan; menyentuh	ふれる	menyentuh
 型	かた	model; Ketik	かた	cetakan; tipe
 滑らす	すべらす	membiarkan slip; meluncur	すべらす	menggelincirkan
@@ -841,6 +906,7 @@
 飛ばし	とばし	menjual atau mendivestasi di stok yang tidak diinginkan; menyembunyikan pinjaman yang buruk	とばし	melewati; lemparan
 飛んで	とんで	nol; Oh; terbang	とんで	melayang; terbang
 相手にする	あいてにする	menemani; mendengarkan; bergaul dengan	あいてにする	menanggapi; meladeni
+件数	けんすう	jumlah acara	けんすう	jumlah kasus
 作業場	さぎょうば	pekerjaan; bengkel	さぎょうば	tempat kerja; area kerja
 右	みぎ	benar; sisi kanan; ↔Left [lipat]	みぎ	kanan
 自身	じしん	seseorang diri; diri	じしん	diri sendiri
@@ -848,6 +914,7 @@
 搔き	かき	stroke	かき	menggaruk; mengais
 落盤	らくばん	gua-in	らくばん	keruntuhan atap tambang/terowongan
 切羽	きりは	wajah (dinding batu bara atau bijih, dll; wajah kerja	きりは	muka galian (terowongan)
+注意深く	ちゅういぶかく	dengan penuh perhatian; dengan hati -hati; dengan hati-hati	ちゅういぶかく	dengan penuh perhatian; dengan hati-hati
 太	ふと	lemak; berlemak; Grand	ふと	tebal; gemuk
 立入り	たちいり	masuk; pergi ke	たちいり	memasuki (area)
 所長	しょちょう	ketua; Kepala	しょちょう	kepala (kantor/proyek)
@@ -862,6 +929,8 @@
 吐く	はく	muntah; meludah; memancarkan	はく	memuntahkan; mengembuskan
 規程	きてい	peraturan resmi; aturan batin	きてい	peraturan kerja
 固まり	かたまり	benjolan; massa; bundel	かたまり	gumpalan
+衛生管理	えいせいかんり	Manajemen Kebersihan; Kontrol Kebersihan; kebersihan	えいせいかんり	manajemen kebersihan
+基本方針	きほんほうしん	Kebijakan Dasar; Kebijakan mendasar; Rencana tindakan mendasar	きほんほうしん	kebijakan dasar
 請負業者	うけおいぎょうしゃ	kontraktor independen	うけおいぎょうしゃ	perusahaan kontraktor
 前職	ぜんしょく	posisi terakhir; pekerjaan sebelumnya; pendahulu	ぜんしょく	pekerjaan sebelumnya
 光線	こうせん	balok; sinar cahaya	こうせん	sinar
@@ -869,6 +938,7 @@
 現れ	あらわれ	perwujudan; manifestasi; materialisasi	あらわれ	perwujudan; tanda
 死に	しに	sekarat; kematian; ↔Live 1	しに	mati
 至る	いたる	tiba di (mis. Keputusan; mencapai	いたる	sampai; mencapai
+扇風機	せんぷうき	Kipas Listrik	せんぷうき	kipas angin listrik
 時刻	じこく	kali; The jam; waktu yang menguntungkan	じこく	waktu; jam
 退社	たいしゃ	pengunduran diri; meninggalkan kantor; Meninggalkan pekerjaan	たいしゃ	pulang kantor; keluar dari perusahaan
 涼しい	すずしい	keren; menyegarkan; CLEAR	すずしい	sejuk
@@ -877,12 +947,17 @@
 出来	でき	pengerjaan; keahlian; eksekusi	でき	hasil pengerjaan
 知らない	しらない	tidak diketahui; aneh; Saya tidak peduli	しらない	tidak tahu; tidak dikenal
 初めて	はじめて	pertama kalinya; hanya setelah ... apakah itu; hanya saat ... apakah kamu	はじめて	pertama kali
+慣れる	なれる	terbiasa; menjadi terbiasa; menjadi terbiasa	なれる	terbiasa
 当る	あたる	dipukul; yang lebih ketat; ↔ Hapus 5	あたる	terkena
 慌てる	あわてる	menjadi bingung	あわてる	panik
+若いころ	わかいころ	masa muda; kehidupan awal; Hari -hari awal seseorang	わかいころ	masa muda
+一緒に	いっしょに	bersama; pada saat yang sama; dalam benjolan	いっしょに	bersama
 次	つぎ	berikutnya; mengikuti; setelah	つぎ	berikutnya
 害	がい	cedera; menyakiti; pengaruh jahat	がい	bahaya; kerugian
 洗い	あらい	mencuci; Sashimi dingin dalam air es	あらい	mencuci
+水	みず	air (khususnya air dingin, air tawar, mis. Air minum; cairan	みず	air (dingin/tawar)
 土	つち	bumi; tanah; kotoran	つち	tanah
+外	そと	di luar; luar; Open	そと	di luar; luar
 例	れい	kustom; praktik; kebiasaan	れい	contoh
 立てて	たてて	khususnya; dengan sepenuh hati	たてて	terutama
 用	よう	bisnis; tugas; pertunangan	よう	keperluan; untuk
@@ -912,31 +987,38 @@
 混ぜる	まぜる	mencampur; Berhenti; berbaur	まぜる	mencampur
 中には	なかには	di antara (mereka; dari	なかには	di antaranya
 開ける	あける	membuka (pintu, dll; membuka bungkus	あける	membuka
+日	ひ	hari; hari -hari; matahari	ひ	hari; matahari
 製	せい	-dibuat; membuat	せい	buatan
 流れる	ながれる	streaming; mengalir (cairan, waktu, dll; menjalankan	ながれる	mengalir
 網	あみ	net; kelambu; web	あみ	jaring
 重たい	おもたい	berat; berat	おもたい	berat
 上げる	あげる	menaikkan; mengangkat; melakukan	あげる	menaikkan; mengangkat
+急いで	いそいで	dengan tergesa -gesa; terburu -buru; dengan cepat	いそいで	dengan terburu-buru; segera
 気	き	semangat; pikiran; jantung	き	perhatian; perasaan
 押して	おして	secara paksa; dengan paksaan; dgn mendesak	おして	memaksakan; dengan mendesak
 滑る	すべる	meluncur; meluncur	すべる	licin; tergelincir
+読む	よむ	membaca; menghitung; menebak	よむ	membaca
 欠け	かけ	fragmen; terpecah; berkurang	かけ	pecahan; bagian yang somplak
 缶	かん	bisa; timah; makanan kaleng	かん	kaleng
 抜き	ぬき	meninggalkan; menghilangkan; Melewati	ぬき	tanpa; dicabut
 際に	さいに	dalam hal; saat itu; saat ini	さいに	pada saat
 聞こえ	きこえ	bisa mendengar sesuatu (jelas; kejernihan suara; Penerimaan	きこえ	terdengarnya (suara)
+対する	たいする	menghadapi (satu sama lain; menghadapi; diarahkan ke	たいする	terhadap; menghadapi
 布	ぬの	kain; Bujian	ぬの	kain
 返し	かえし	pembalikan; kembali; Hadiah Kembali	かえし	pengembalian; balasan
 足りない	たりない	tidak cukup; kekurangan; ↔Sen cukup 1	たりない	kurang
 結び	むすび	berakhir; kesimpulan; Bergabunglah	むすび	simpul; penutup
 所	ところ	tempat; titik; pemandangan	ところ	tempat
+間違える	まちがえる	membuat kesalahan (dalam; melakukan kesalahan	まちがえる	salah; keliru
 知る	しる	diperhatikan; mengetahui; sadar	しる	mengetahui
 折り	おり	peluang; kesempatan; waktu	おり	kesempatan; lipatan
 替え	かえ	perubahan; pengganti; meluangkan	かえ	pengganti; cadangan
+深い	ふかい	dalam; ↔Shallow 1; mendalam	ふかい	dalam; mendalam
 壊す	こわす	istirahat; menghancurkan; rusak	こわす	merusak
 台	だい	dudukan; rak; meja	だい	dudukan; meja; rak
 残った	のこった	tersisa; sisa; Anda masih di dalamnya!	のこった	tersisa
 請け	うけ	popularitas; kebaikan; penerimaan	うけ	penerimaan (borongan)
+どちら	どちら	ke arah mana; arah mana; Di mana	どちら	yang mana; arah mana
 図	ず	menggambar; gambar; diagram	ず	gambar; diagram
 合い	あい	pakaian antara musim; Pakaian Musim Semi dan Musim Gugur; Pakaian Musim Semi dan Jatuh	あい	sambungan; musim peralihan (pakaian)
 従って	したがって	karena itu; akibatnya; demikian	したがって	oleh karena itu
@@ -954,6 +1036,7 @@
 所属	しょぞく	milik (grup, organisasi, dll; Afiliasi	しょぞく	tergabung (afiliasi)
 予知	よち	tinjauan ke masa depan; ramalan; isyarat	よち	prediksi (antisipasi)
 動く	うごく	bergerak; Berhenti; bergeser	うごく	bergerak
+組	くみ	set (item; kelompok (orang; kelas	くみ	regu; kelompok; set
 出	で	keluar; aliran keluar; penghabisan	で	keluar
 分かれ	わかれ	cabang; garpu	わかれ	percabangan; perpisahan
 締め	しめ	dasi; mengikat; pengancing	しめ	pengencangan
@@ -975,6 +1058,7 @@
 年間	ねんかん	periode setahun; Selama era	ねんかん	tahunan; selama setahun
 月経	げっけい	haid; periode menstruasi	げっけい	menstruasi
 掲げる	かかげる	memasang (pemberitahuan, tanda, dll; nongkrong (mis. spanduk; terbang	かかげる	memasang; mengusung
+無	む	tidak ada; nol; dan-	む	tanpa; tidak ada (awalan)
 雇い	やとい	karyawan; pekerjaan	やとい	mempekerjakan
 時	とき	kali; jam; momen	とき	waktu; saat
 労災	ろうさい	cedera terkait pekerjaan; penyakit terkait pekerjaan; kematian terkait pekerjaan	ろうさい	kecelakaan kerja (asuransinya)
@@ -1020,6 +1104,7 @@
 立つ	たつ	berdiri; bangkit; menemukan diri sendiri	たつ	berdiri
 市街地	しがいち	Area Kota; daerah perkotaan; Area Metropolitan	しがいち	daerah perkotaan
 率	りつ	kecepatan; perbandingan; proporsi	りつ	persentase; rasio
+斜線	しゃせん	garis miring; Slash ke depan	しゃせん	garis miring
 促す	うながす	mendesak; mendorong; menekan	うながす	mendorong; mendesak
 防止法	ぼうしほう	anti -... hukum	ぼうしほう	undang-undang pencegahan
 許容	きょよう	izin; uang saku; penerimaan	きょよう	toleransi; diizinkan
@@ -1029,11 +1114,13 @@
 道府県	どうふけん	hokkai-do, Osaka-Fu, Kyoto-Fu dan Prefektur yang tersisa	どうふけん	prefektur (selain Tokyo)
 屋内	おくない	indoor	おくない	dalam ruangan
 消火栓	しょうかせん	Hydrant Api	しょうかせん	hidran kebakaran
+消防	しょうぼう	pemadam kebakaran; Departemen Pemadam Kebakaran	しょうぼう	pemadam kebakaran
 鉛	なまり	lead	なまり	timbal
 漏れ	もれ	kebocoran; kelalaian; pengawasan	もれ	kebocoran; terlewat
 人身	じんしん	tubuh manusia; orangnya	じんしん	orang; tubuh manusia
 業法	ぎょうほう	Hukum Industri; Hukum yang mengatur industri tertentu; pekerjaan yang diwajibkan untuk dilaksanakan	ぎょうほう	undang-undang usaha
 起こす	おこす	menaikkan; membangkitkan; mengatur	おこす	membangunkan; menimbulkan
+公共工事	こうきょうこうじ	pekerjaan Umum	こうきょうこうじ	pekerjaan umum
 円滑	えんかつ	mulus; tak terganggu; tidak terputus	えんかつ	lancar
 資する	しする	berkontribusi; berperan; membantu	しする	berkontribusi
 調節	ちょうせつ	peraturan; pengaturan; kontrol	ちょうせつ	pengaturan; penyetelan
@@ -1050,6 +1137,8 @@
 通る	とおる	pergi; melewati; ikut	とおる	lewat
 掘る	ほる	untukmu; menggali; hampa	ほる	menggali
 吊り	つり	menggantung; menangguhkan; Sling	つり	penggantungan
+造成	ぞうせい	pembangunan (tanah; Persiapan	ぞうせい	pembukaan/pematangan lahan
+土木	どぼく	pabrik mesin; teknik Sipil; pekerjaan Umum	どぼく	teknik sipil
 区画整理	くかくせいり	penyesuaian kembali tanah; perencanaan kota	くかくせいり	penataan ulang lahan
 固め	かため	pengerasan; Benteng; janji	かため	pengerasan
 柱	はしら	pil; pos; dukungan	はしら	tiang; kolom
@@ -1059,7 +1148,9 @@
 囲い	かこい	kandang; pagar; dinding	かこい	pagar pembatas
 用事	ようじ	tugas; hal -hal yang harus dilakukan; bisnis	ようじ	keperluan; urusan
 崩れ	くずれ	hancur; runtuh; menghancurkan	くずれ	keruntuhan
+仮	かり	sementara; interim; fiktif	かり	sementara
 締める	しめる	mengikat; mengencangkan; ↔Relax 1	しめる	mengencangkan
+内外	ないがい	di dalam dan di luar; interior dan eksterior; di dalam dan di luar negeri	ないがい	dalam dan luar (negeri)
 石工	いしく	mason; Tukang batu	いしく	tukang batu
 揺れ	ゆれ	gemetar; menggoyang; sentakan	ゆれ	guncangan
 耐える	たえる	menanggung; berdiri; bertahan	たえる	tahan
@@ -1070,6 +1161,7 @@
 防災	ぼうさい	pencegahan kerusakan akibat bencana alam; perlindungan terhadap bencana	ぼうさい	penanggulangan bencana
 過ごす	すごす	lulus (waktu; dibelanjakan; to overdo	すごす	melewatkan waktu
 主要	しゅよう	ketua; utama; kepala sekolah	しゅよう	utama
+受信機	じゅしんき	televisi, radio, dll. Penerima	じゅしんき	penerima (receiver)
 火薬	かやく	bubuk mesiu; bubuk	かやく	bahan peledak (mesiu)
 平ら	たいら	datar; tingkat; bahkan	たいら	rata; datar
 叩く	たたく	menyerang; bertepuk tangan; mengetuk	たたく	memukul; mengetuk
@@ -1098,6 +1190,7 @@
 植栽	しょくさい	memelihara pohon dan tanaman	しょくさい	penanaman pohon dan tanaman
 広場	ひろば	Lapangan Umum; persegi; Plaza	ひろば	alun-alun; lapangan
 材	ざい	kayu; bahan	ざい	bahan; kayu
+似	に	terlihat seperti (seseorang; mengambil setelah	に	mirip
 造作	ぞうさく	bangunan	ぞうさく	pekerjaan kayu interior
 お寺	おてら	temple; Monk	おてら	kuil (Buddha)
 家	いえ	rumah; tempat tinggal; keluarga	いえ	rumah
@@ -1105,9 +1198,13 @@
 雨どい	あまどい	drainspout; Talang hujan	あまどい	talang air
 板金工	ばんきんこう	pekerja lembaran logam	ばんきんこう	tukang pelat logam
 薄い	うすい	tipis; pucat; lampu	うすい	tipis
+落ちる	おちる	jatuh; menjatuhkan; jatuh	おちる	jatuh
+火災発生	かさいはっせい	pecahnya api	かさいはっせい	terjadinya kebakaran
 煙	けむり	merokok; uap	けむり	asap
+暖かい	あたたかい	hangat; lembut; menyenangkan panas	あたたかい	hangat (cuaca)
 天工	てんこう	pekerjaan alam	てんこう	karya alam
 貼る	はる	tetap; menempel; membubuhkan	はる	menempel
+畳	たたみ	Tatami Mat; Penutup lantai jerami Jepang	たたみ	tatami
 幕	まく	tirai; bendera; ACT	まく	tirai
 表装	ひょうそう	pemasangan (gambar; mengikat	ひょうそう	pembingkaian; pelapisan (kertas)
 機	き	kesempatan; peluang; mesin	き	mesin; kesempatan
@@ -1120,8 +1217,10 @@
 空気調和機	くうきちょうわき	Unit AC; AC	くうきちょうわき	unit pendingin udara (AC)
 業務用	ぎょうむよう	penggunaan bisnis; tujuan bisnis	ぎょうむよう	untuk keperluan usaha
 組立て	くみたて	konstruksi; kerangka; pemasangan	くみたて	perakitan
+温かい	あたたかい	hangat; lembut; menyenangkan panas	あたたかい	hangat
 温か	あたたか	hangat; lembut; ramah	あたたか	hangat
 抑える	おさえる	tetap dalam batas (mis. Pengeluaran; menahan	おさえる	menahan; menekan
+家庭ごみ	かていごみ	sampah rumah tangga; Tolak rumah tangga	かていごみ	sampah rumah tangga
 炉	ろ	perapian; tungku; tempat pembakaran	ろ	tungku
 鉄	てつ	besi (Fe; kuat dan keras	てつ	besi
 焼鈍	しょうどん	anil	しょうどん	annealing (pelunakan logam)
@@ -1136,6 +1235,7 @@
 労う	ねぎらう	menunjukkan penghargaan atas	ねぎらう	menghargai jerih payah
 ご苦労さま	ごくろうさま	terima kasih atas kerja keras Anda; Saya menghargai usaha Anda	ごくろうさま	terima kasih atas kerja kerasnya
 お先に	おさきに	sebelumnya; di depan; maafkan saya karena pergi	おさきに	permisi (pergi) duluan
+叫ぶ	さけぶ	berteriak; menangis; berteriak	さけぶ	berteriak
 芯	しん	sumbu; sumsum; Staple	しん	inti; sumbu
 指し	さし	antara	さし	penunjukan; alat tusuk
 墨	すみ	sumi; Tinta India; Tinta Cina	すみ	tinta hitam (sumi); garis penanda
@@ -1161,8 +1261,10 @@
 何人	なにびと	siapa pun; siapapun	なにびと	siapa pun
 建込む	たてこむ	dibangun; dipenuhi rumah	たてこむ	memasang (cetakan); berhimpitan
 掛	かけ	kredit; uang terhutang pada sebuah akun; tagihan	かけ	gantungan; kait
+片	かた	satu	かた	satu (dari sepasang); sebelah
 別	べつ	perbedaan; diskriminasi; terpisah	べつ	berbeda; terpisah
 固まる	かたまる	mengeras; memperkuat; menjadi tegas	かたまる	mengeras
+練り	ねり	meremas; gloss; tempering	ねり	mengaduk/menguleni adonan; melatih
 差す	さす	bersinar; menjadi terlihat; diwarnai	さす	menyisipkan; menyinari
 指す	さす	menunjuk; mencalonkan; memilih seseorang	さす	menunjuk
 取っておく	とっておく	mengesampingkan; tetap cadangan; berpegang pada	とっておく	menyimpan untuk nanti
@@ -1202,6 +1304,7 @@
 緩める	ゆるめる	melonggarkan; mengendur; ↔Tighten 1	ゆるめる	melonggarkan
 定置	ていち	memperbaiki	ていち	dipasang tetap
 縛り	しばり	mengikat; Peraturan; membatasi	しばり	ikatan; pembatasan
+熱する	ねっする	memanaskan; memanas	ねっする	memanaskan
 炎	ほのお	api; Api	ほのお	nyala api
 厚み	あつみ	ketebalan; kedalaman	あつみ	ketebalan
 合う	あう	berkumpul; bergabung; bersatu	あう	cocok; pas
@@ -1305,6 +1408,7 @@
 意思	いし	maksud; mengharapkan	いし	kehendak; maksud
 退職	たいしょく	pengunduran diri; pensiun	たいしょく	pengunduran diri (dari pekerjaan)
 毎月	まいつき	setiap bulan; setiap bulan	まいつき	setiap bulan
+年度	ねんど	tahun fiskal (Usu. April hingga Maret di Jepang); tahun keuangan	ねんど	tahun fiskal (di Jepang April–Maret)
 医師	いし	dokter; dokter	いし	dokter
 物価	ぶっか	harga komoditas; Harga (secara umum)	ぶっか	harga barang
 病院	びょういん	rSUD	びょういん	rumah sakit
@@ -1328,12 +1432,14 @@
 責任者	せきにんしゃ	orang yang bertanggung jawab (termasuk peran pengawasan untuk staf lain); orang	せきにんしゃ	penanggung jawab
 安全靴	あんぜんぐつ	sepatu bot pengaman; sepatu pengaman	あんぜんぐつ	sepatu pelindung (safety shoes)
 刃物	はもの	alat bermata; Alat makan	はもの	benda tajam
+怪我	けが	cedera (ke objek hidup); terluka	けが	cedera; terluka
 仕方	しかた	jalan; metode	しかた	cara
 自覚	じかく	kesadaran diri; Kesadaran diri	じかく	kesadaran diri
 平面	へいめん	permukaan datar; pesawat	へいめん	bidang datar
 均等	きんとう	persamaan; keseragaman	きんとう	merata
 通常	つうじょう	biasa; biasa	つうじょう	biasa; normal
 指定	してい	penamaan; spesifikasi	してい	penunjukan; ditentukan
+着工	ちゃっこう	dimulainya pekerjaan	ちゃっこう	dimulainya pekerjaan konstruksi
 計算	けいさん	perhitungan; perhitungan	けいさん	perhitungan
 大小	だいしょう	ukuran; besar dan kecil (ukuran)	だいしょう	besar-kecil
 水性	すいせい	berbasis air; encer	すいせい	berbahan dasar air
@@ -1343,17 +1449,20 @@
 階段	かいだん	tangga; tangga	かいだん	tangga
 入口	いりぐち	pintu masuk; pintu masuk	いりぐち	pintu masuk
 軽油	けいゆ	minyak diesel; minyak gas	けいゆ	minyak solar (diesel)
+四角	しかく	berbentuk persegi; persegi	しかく	persegi; segi empat
 数字	すうじ	angka; angka	すうじ	angka
 盛る	もる	disajikan (dalam mangkuk, di atas piring, dll; menghidangkan; mengisi	もる	menumpuk; menata makanan di piring
 溶融	ようゆう	meleleh; fusi	ようゆう	peleburan
 張り	ばり	dalam gaya	ばり	tempelan
 打診	だしん	perkusi; penyadapan; memeriksa dengan perkusi	だしん	pemeriksaan ketuk
 浮き	うき	mengambang; kemampuan mengapung; float float	うき	pelampung; mengapung
+玉	たま	bola; Globe; manik	たま	bola; manik
 円	えん	yen; Unit Moneter Jepang; lingkaran	えん	yen; lingkaran
 位置決め	いちぎめ	pendaftaran	いちぎめ	penentuan posisi
 染み	しみ	noda; titik; aib	しみ	noda
 柔らか	やわらか	lembut; lemas; Tunduk (warna atau cahaya)	やわらか	lunak; lembut
 平	ひら	sesuatu yang luas dan datar; Umum; biasa	ひら	datar; biasa
+槌	つち	palu; martil; Sledge	つち	palu
 完	かん	akhir; penyelesaian; kesimpulan	かん	selesai
 仕口	しくち	metode; jalan	しくち	sambungan kayu
 数多く	かずおおく	dalam jumlah yang bagus	かずおおく	banyak sekali
@@ -1371,18 +1480,22 @@
 痛める	いためる	sakit; melukai; menyebabkan rasa sakit	いためる	menyakiti; merusak
 度	ど	derajat (sudut, suhu, skala, dll; penghitung untuk kejadian; kekuatan	ど	derajat; kali
 影	かげ	bayangan; bayangan hitam; angka	かげ	bayangan
+角	かど	sudut; tepian; jalan sudut	かど	sudut
 離	り	li	り	ri (satuan jarak)
 裏	うら	sisi berlawanan; dasar; sisi lain	うら	sisi belakang
+浅い	あさい	dangkal; ↔ dalam 1; sedikit	あさい	dangkal
 化粧	けしょう	rias; kosmetik	けしょう	riasan; lapisan akhir permukaan
 木質	もくしつ	woody; dr kayu	もくしつ	berbahan kayu
 難しい	むずかしい	sulit; keras; rumit	むずかしい	sulit
 滑らせる	すべらせる	membiarkan slip; meluncur	すべらせる	menggelincirkan
+開き	ひらき	pembukaan; celah; ikan kering dan dibuka	ひらき	bukaan; celah
 縦	たて	vertikal; tinggi; front-to-back	たて	vertikal; panjang (arah tegak)
 栓	せん	stopper; gabus; steker	せん	sumbat
 混合	こんごう	kerahasiaan; campuran; berbaur	こんごう	campuran
 納め	おさめ	akhir (dari; terakhir kali	おさめ	penutup; terakhir kali
 溶着	ようちゃく	las; pengelasan; deposisi	ようちゃく	pengelasan; penyatuan lebur
 間引く	まびく	menipiskan	まびく	menjarangkan
+緩み	ゆるみ	kendur; kelonggaran; bermain	ゆるみ	kendur; kelonggaran
 搬入	はんにゅう	membawa	はんにゅう	memasukkan barang
 死傷	ししょう	korban; cedera dan kematian	ししょう	korban tewas dan luka
 先取り	さきどり	menerima sebelumnya; mengambil sebelum orang lain; prefetch	さきどり	mendahului
@@ -1390,6 +1503,7 @@
 首	くび	leher; kepala; pemecatan	くび	leher
 継ぎ	つぎ	tambalan; Bergabunglah; bergabung	つぎ	sambungan
 足し	たし	suplemen; Top up; melengkapi	たし	tambahan
+登る	のぼる	naik; mendaki; naik	のぼる	naik; mendaki
 横	よこ	horizontal (berbeda dengan vertikal; berbaring; sisi-ke-sisi	よこ	samping; horizontal
 尻	しり	bokong; di belakang; pantat	しり	bokong; bagian belakang
 糊	のり	pasta; lem; pati pakaian	のり	lem; kanji
@@ -1397,10 +1511,12 @@
 壁塗り	かべぬり	plesteran	かべぬり	pelesteran dinding
 体重	たいじゅう	(Tubuh) Berat	たいじゅう	berat badan
 剥く	むく	dikupas; kulit; pare	むく	mengupas
+過大	かだい	berlebihan; Terlalu banyak; tidak masuk akal	かだい	terlalu besar; berlebihan
 差込	さしこみ	penyisipan; plug; outlet	さしこみ	colokan; penyisipan
 覆われ	おおわれ	tutupi	おおわれ	tertutup
 軽い	かるい	cahaya (mis. Tidak berat; Merasa ringan	かるい	ringan
 伝送	でんそう	penularan; komunikasi; sirkulasi	でんそう	transmisi
+小さい	ちいさい	kecil; sedikit; Di bawah rata -rata	ちいさい	kecil
 軟質	なんしつ	kelembutan	なんしつ	lunak
 流体	りゅうたい	cairan	りゅうたい	fluida
 際	さい	pada kesempatan; keadaan; titik waktu	さい	pada saat
@@ -1410,6 +1526,7 @@
 小さ	ちいさ	sayang; bayi	ちいさ	kecil
 継目	つぎめ	persendian; lapisan; Titik Bergabung	つぎめ	sambungan
 冷やす	ひやす	hingga dingin	ひやす	mendinginkan
+冷房	れいぼう	pendinginan; AC; ↔Heating	れいぼう	pendinginan (AC)
 暖房	だんぼう	dalam ruangan pemanas; ↔ Pendinginan	だんぼう	pemanas ruangan
 大便	だいべん	kotoran	だいべん	tinja
 弁	べん	pidato; lidah; bicara	べん	katup
@@ -1429,6 +1546,7 @@
 大口	おおぐち	mulut besar; Mulut terbuka lebar; pidato yang sombong	おおぐち	besar (jumlah/diameter); mulut besar
 開先	かいさき	alur	かいさき	alur las (kampuh)
 飲み	のみ	minuman; minum; keran	のみ	minum
+きれい	きれい	cantik; adil; bersih	きれい	bersih; cantik
 外面	がいめん	permukaan luar; pulasan; di luar	がいめん	permukaan luar
 削り	けずり	mencukur; planing; pemotongan	けずり	penyerutan; pengikisan
 腹	はら	perut; rahim; pikiran seseorang	はら	perut
@@ -1467,12 +1585,14 @@
 呼水	よびみず	priming pompa; meriah; stimulasi	よびみず	air pancingan (priming)
 送水	そうすい	pasokan air	そうすい	penyaluran air
 不能	ふのう	tidak mungkin; tidak mampu (melakukan; tidak dapat	ふのう	tidak bisa
+事によって	ことによって	via; melalui; dengan melakukan	ことによって	dengan melakukan; melalui
 帯電	たいでん	elektrifikasi	たいでん	bermuatan listrik statis
 張替え	はりかえ	pelapis ulang; penutup ulang; Repapering	はりかえ	penggantian lapisan
 生き	いき	hidup; menjadi hidup; ↔Death 1	いき	hidup
 段差	だんさ	perbedaan kelas (mis. Dalam go, shoji, dll; Perbedaan level	だんさ	perbedaan ketinggian (undakan)
 水道	すいどう	pasokan air; Layanan Air; bangunan air	すいどう	saluran air bersih
 小節	こぶし	ornamen atau hiasan melodi bergelombang, esp.dalam lagu -lagu rakyat dan populer; unit pengukuran kayu	こぶし	bonggol; kepalan
+教科書	きょうかしょ	buku pelajaran; Buku Cours; buku sekolah	きょうかしょ	buku pelajaran
 相	そう	penampilan; Lihat; wajah	そう	fase; rupa
 収める	おさめる	mendedikasikan; membuat penawaran; membayar	おさめる	menyimpan; memasukkan
 表	おもて	permukaan; ↔Back 1; wajah	おもて	permukaan depan; tabel
@@ -1488,8 +1608,10 @@
 注意事項	ちゅういじこう	tindakan pencegahan; peringatan	ちゅういじこう	hal yang perlu diperhatikan
 歩行者	ほこうしゃ	pejalan kaki; pejalan	ほこうしゃ	pejalan kaki
 付近	ふきん	lingkungan; lingkungan	ふきん	sekitar
+屋内	おくない	indoor (pengadilan, kolam renang, dll.)	おくない	dalam ruangan
 長靴	ながぐつ	sepatu bot kulit; sepatu karet	ながぐつ	sepatu bot
 交差	こうさ	persimpangan; genetik menyeberang	こうさ	persilangan
+水産	すいさん	Produk Akuatik; Perikanan	すいさん	perikanan; hasil laut
 動物性	どうぶつせい	hewan (di alam; Hewan	どうぶつせい	hewani
 ズボン	ズボン	celana panjang; celana	ズボン	celana panjang
 株式会社	かぶしきかいしゃ	perusahaan publik; perusahaan	かぶしきがいしゃ	perseroan terbatas
@@ -1498,48 +1620,68 @@
 一旦	いったん	sekali; untuk waktu yang singkat	いったん	sementara; untuk sekali waktu
 清涼飲料	せいりょういんりょう	minuman ringan; minuman menyegarkan	せいりょういんりょう	minuman ringan
 安全保護	あんぜんほご	keamanan	あんぜんほご	perlindungan keselamatan
+作業手順	さぎょうてじゅん	prosedur kerja; Prosedur operasional	さぎょうてじゅん	prosedur kerja
 生物	せいぶつ	makhluk hidup; organisme; makhluk	せいぶつ	organisme; makhluk hidup
 卵焼き	たまごやき	Telur Gulung; omelet rolled	たまごやき	telur dadar gulung (tamagoyaki)
 増える	ふえる	meningkat; melipatgandakan; ↔Reduced	ふえる	bertambah
+おにぎり	おにぎり	onigiri; Bola beras	おにぎり	onigiri (nasi kepal)
 瓶詰め	びんづめ	pembotolan; botol	びんづめ	produk dalam botol
 次亜	じあ	hipo-	じあ	hipo- (awalan kimia)
+いつも	いつも	SELALU; biasanya; setiap saat	いつも	selalu; biasanya
+続けて	つづけて	berturut -turut; terus menerus	つづけて	berturut-turut; terus-menerus
 水産物	すいさんぶつ	Produk Laut	すいさんぶつ	hasil perikanan
 先入れ	さきいれ	pertama di	さきいれ	masuk lebih dulu (first in)
 先出し	さきだし	pertama keluar	さきだし	keluar lebih dulu (first out)
 魚介	ぎょかい	Produk Laut; hidangan laut; ikan dan kerang	ぎょかい	hasil laut
 死	し	kematian; hukuman mati (dengan pencekikan atau pemenggalan kepala; an) out	し	kematian
 間違え	まちがえ	kesalahan; kesalahan ceroboh; kecelakaan	まちがえ	keliru
+見つける	みつける	menemukan; menemukan	みつける	menemukan
 提供	ていきょう	penawaran; lembut; memberikan	ていきょう	menyediakan; penyediaan
 形状	けいじょう	membentuk	けいじょう	bentuk
+不良品	ふりょうひん	barang yang lebih rendah; produk yang rusak; barang yang rusak	ふりょうひん	produk cacat
 製造業者	せいぞうぎょうしゃ	pabrikan; pembuat	せいぞうぎょうしゃ	produsen
 実際に	じっさいに	secara virtual; praktis; dalam praktiknya	じっさいに	pada kenyataannya
 所が	ところが	meski begitu; Namun; tetap	ところが	namun
+何	なに	apa; Berapa banyak; sejumlah besar	なに	apa
 青い	あおい	biru; biru langit; hijau	あおい	biru
 脇	わき	ketiak; di bawah lengan seseorang; samping	わき	samping; ketiak
 学び	まなび	sedang belajar; belajar	まなび	pembelajaran
 無いと	ないと	harus	ないと	kalau tidak ada
 漏れる	もれる	bocor; melarikan diri; datang	もれる	bocor
 答え	こたえ	menjawab; membalas; tanggapan	こたえ	jawaban
+素手で	すでで	dengan tangan kosong; dgn tangan kosong; tak bersenjata	すでで	dengan tangan kosong
 膝	ひざ	lutut; lap; lutut dan paha	ひざ	lutut
 汗	あせ	keringat; kelembaban; kondensasi	あせ	keringat
 コンベア	コンベア	konveyor	コンベア	konveyor (ban berjalan)
 法則	ほうそく	hukum; aturan	ほうそく	hukum; kaidah
 黄色	おうしょく	kuning; amber	おうしょく	kuning
 球菌	きゅうきん	coccus	きゅうきん	bakteri kokus
+二人	ふたり	dua orang; dua orang	ふたり	dua orang
+緊急停止	きんきゅうていし	berhenti darurat; ditutup darurat	きんきゅうていし	berhenti darurat
 排水溝	はいすいこう	drainase; selokan	はいすいこう	saluran pembuangan air
 スライス	スライス	mengiris	スライス	irisan
 一方	いっぽう	satu (khususnya dua); yang lain	いっぽう	di sisi lain; satu pihak
 穀類	こくるい	biji -bijian	こくるい	serealia
 寄生	きせい	parasitisme	きせい	parasit
+更衣室	こういしつ	ruang ganti; ruang ganti	こういしつ	ruang ganti
+指輪	ゆびわ	(jari) cincin	ゆびわ	cincin
+腕輪	うでわ	gelang; gelang	うでわ	gelang
+履物	はきもの	alas kaki; alas kaki	はきもの	alas kaki
 自主的	じしゅてき	mandiri; otonom	じしゅてき	sukarela; atas inisiatif sendiri
 テープ	テープ	tape	テープ	selotip; pita
 繊維	せんい	serat; serat	せんい	serat
 ステンレス	ステンレス	stainless steel; → Stainless steel	ステンレス	baja tahan karat (stainless)
+回転	かいてん	rotasi (usu. di sekitar sesuatu); revolusi	かいてん	putaran; rotasi
+有毒	ゆうどく	beracun; beracun	ゆうどく	beracun
+爆発	ばくはつ	ledakan; ledakan	ばくはつ	ledakan
 ガスコンロ	ガスコンロ	kompor gas; kompor gas	ガスコンロ	kompor gas
 トラック	トラック	truk; truk	トラック	truk
 非常口	ひじょうぐち	keluar darurat	ひじょうぐち	pintu darurat
 従事者	じゅうじしゃ	seseorang yang terlibat dalam pengejaran tertentu; praktisi; pekerja	じゅうじしゃ	pekerja yang menangani
 細菌性	さいきんせい	bakteri; Bacillary	さいきんせい	bakteri (bersifat)
+殺す	ころす	membunuh; disembelih; menekan	ころす	membunuh
+東京都	とうきょうと	Tokyo Metropolis; Area Metropolitan Tokyo	とうきょうと	Metropolitan Tokyo
+研究	けんきゅう	belajar; riset; penyelidikan	けんきゅう	penelitian
 牛	うし	ternak	うし	sapi
 腸	ちょう	nyali; usus	ちょう	usus
 病原	びょうげん	asal penyakit; menyebabkan penyakit; patogenesis	びょうげん	patogen
@@ -1570,11 +1712,13 @@
 霜降り	しもふり	berbintik -bintik dengan putih; garam-dan-lada (pola, kain, dll; marmer	しもふり	marbling (lemak pada daging)
 焼	やき	memasak, esp.menggoreng atau menggoreng; pemanas; tempering	やき	bakaran; panggangan
 炒め	いため	hidangan goreng	いため	tumisan
+協議会	きょうぎかい	konferensi; dewan; konvensi	きょうぎかい	dewan; perhimpunan
 角切り	かくぎり	dipotong menjadi kubus; potong dadu	かくぎり	potong dadu
 煮込む	にこむ	mendidih dengan baik; Steve; mendidih	にこむ	merebus lama
 骨付き	ほねつき	di tulang	ほねつき	bertulang (masih pada tulang)
 照り	てり	cahaya matahari; cuaca kering; kilau	てり	kilap (saus)
 茶わん	ちゃわん	tempat nasi; cangkir teh; Teh	ちゃわん	mangkuk nasi (chawan)
+骨	ほね	tulang; bingkai; Garis Besar	ほね	tulang; rangka
 胸	むね	peti; dada; payudara	むね	dada
 春	はる	Musim Semi; Tahun Baru; Prime	はる	musim semi
 菜	な	sayuran; pemerkosaan	な	sayuran daun
@@ -1588,6 +1732,7 @@
 米	こめ	butir husked beras; tahun	こめ	beras
 化する	かする	berubah menjadi; dikonversi menjadi; mengubah	かする	berubah menjadi
 茹で	ゆで	mendidih	ゆで	rebusan
+美味しい	おいしい	lezat; manis; menarik	おいしい	lezat; enak
 調味	ちょうみ	bumbu	ちょうみ	pembumbuan
 五目	ごもく	campuran bahan (awalnya lima; Campuran sayuran, ikan, dan daging cincang, dicampur dengan pati (nasi, mie; Gomoku	ごもく	aneka campuran (gomoku)
 直火	じかび	buka api; panas langsung	じかび	api langsung
@@ -1605,6 +1750,7 @@
 返り	かえり	berbalik; membalik; Balas	かえり	balikan; balasan
 誰も	だれも	semuanya; siapa pun; Tidak ada	だれも	siapa pun; semua orang
 手荒れ	てあれ	tangan kasar; tangan merah	てあれ	tangan pecah-pecah
+茶碗蒸	ちゃわんむし	chawanmushi; Custard telur kukus gurih dengan ayam, jamur, dll	ちゃわんむし	chawanmushi (telur kukus gurih dengan ayam dan jamur)
 拍子	ひょうし	Musik Waktu; tempo; mengalahkan	ひょうし	irama; ketukan
 関係団体	かんけいだんたい	afiliasi	かんけいだんたい	organisasi terkait
 社団法人	しゃだんほうじん	orang yuridis perusahaan; Tubuh Terkumpul; perusahaan	しゃだんほうじん	badan hukum perkumpulan
@@ -1613,7 +1759,10 @@
 削除	さくじょ	penghapusan; eliminasi; mengejutkan	さくじょ	penghapusan
 払い	はらい	pembayaran; tagihan; akun	はらい	pembayaran
 盛付け	もりつけ	pengaturan makanan (di atas hidangan; melayani makanan	もりつけ	penataan makanan di piring
+歩き	あるき	berjalan; sedang berjalan; Foot Messenger	あるき	berjalan kaki
 寄り	より	mendorong lawannya saat terkunci di tempat dekat; memiliki kecenderungan; dekat dengan	より	condong; mendekat
+腕組み	うでぐみ	melipat tangannya	うでぐみ	bersedekap (melipat tangan)
+足もと	あしもと	di kaki seseorang; Di bawah kaki; Langkah seseorang	あしもと	area dekat kaki; pijakan
 お会計	おかいけい	bill	おかいけい	tagihan pembayaran
 著	ちょ	bekerja; buku; buku oleh	ちょ	karya tulis (oleh)
 利き	きき	efektivitas; kemanjuran; dominasi	きき	tangan dominan
@@ -1624,9 +1773,16 @@
 和え	あえ	makanan dengan saus di atasnya	あえ	salad berbumbu (aemono)
 座り	すわり	duduk; stabilitas	すわり	duduk; kestabilan
 床	とこ	tempat tidur; seperai; Ranjang Sakit	とこ	alas tidur
+遠い	とおい	jauh; di kejauhan; jauh	とおい	jauh
+右回り	みぎまわり	rotasi searah jarum jam; Cw; rotasi tangan kanan	みぎまわり	searah jarum jam
 寄せ	よせ	gerakan terakhir	よせ	langkah penutup; mengumpulkan
+盛りつけ	もりつけ	pengaturan makanan (di atas hidangan; melayani makanan	もりつけ	penataan makanan di piring
 生み	うみ	produksi; Membawa ke Dunia; fisik kelahiran	うみ	menghasilkan; melahirkan
 和やか	なごやか	lembut; tenang; diam	なごやか	hangat dan akrab (suasana)
+人それぞれ	ひとそれぞれ	masing -masing miliknya; orang berbeda; orang yang berbeda	ひとそれぞれ	tiap orang berbeda-beda
+白	しろ	putih; tidak bersalah; orang yang tidak bersalah	しろ	putih
+出来立て	できたて	baru saja dibuat; segar (dari oven; yang baru dibangun	できたて	baru matang; baru jadi
+無駄にしない	むだにしない	memanfaatkan; Manfaatkan sebaik -baiknya	むだにしない	memanfaatkan sebaik-baiknya; tidak menyia-nyiakan
 経過	けいか	bagian	けいか	berlalunya waktu; perkembangan
 お召し	おめし	memanggil; panggilan; berkuda	おめし	memanggil; mengenakan (sopan)
 申し	もうし	permisi!	もうし	menyampaikan (rendah hati)
@@ -1634,6 +1790,7 @@
 用語表	ようごひょう	Daftar Dasar	ようごひょう	tabel istilah
 お水	おみず	secangkir air; bersemangat; Mengejutkan	おみず	air minum (sopan)
 預かり	あずかり	di bawah tahanan; di bawah pengawasan; pertandingan yang belum diputuskan	あずかり	titipan
+お客さん	おきゃくさん	tamu; pengunjung; 〘pelanggan	おきゃくさん	tamu; pelanggan
 お子様	おこさま	orang lain anak; anak	おこさま	anak (sopan)
 お使い	おつかい	tugas; misi; pergi sebagai utusan	おつかい	disuruh; pesuruh
 ご用	ごよう	anda bisnis; Anda perhatian; Anda kebutuhan	ごよう	keperluan (sopan)
@@ -1641,9 +1798,11 @@
 お一人様	おひとりさま	satu orang; satu pelanggan; wanita yang belum menikah dan tanpa anak	おひとりさま	satu orang (tamu)
 僕	ぼく	i; Saya; Anda	ぼく	saya (laki-laki)
 存じ	ぞんじ	tahu	ぞんじ	tahu (rendah hati)
+あいにく	あいにく	sayangnya; Maaf, tapi	あいにく	sayangnya; mohon maaf
 お越し	おこし	datang; pergi	おこし	datang (sopan)
 お立ち	おたち	keberangkatan; meninggalkan; Mulai	おたち	berangkat (sopan)
 相づち	あいづち	channeling kembali; Interjeksi menunjukkan bahwa seseorang memperhatikan; Dua Smiths memalu pada suatu objek pada gilira	あいづち	sahutan tanda menyimak (aizuchi)
+聞き	きき	pendengaran; suara yang dapat didengar; rumor	きき	pendengaran; hasil mendengar
 ぶどう	ぶどう	anggur	ぶどう	buah anggur
 麦	むぎ	gandum; jelai; oat	むぎ	gandum/jelai
 全日本	ぜんにほん	all-Japan; Kejuaraan All-Jepang; Jepang Kejuaraan Nasional	ぜんにほん	seluruh Jepang
@@ -1651,19 +1810,27 @@
 大豆	だいず	bean kedelai	だいず	kedelai
 麺	めん	mie; tepung	めん	mi
 梅干し	うめぼし	prem prem; acar kering; Plum kering acar	うめぼし	acar plum (umeboshi)
+開店	かいてん	membuka toko baru; Membuka toko	かいてん	buka toko (mulai beroperasi)
 閉店	へいてん	TOPO TUTUP UP	へいてん	tutup toko
+並び	ならび	garis; baris; pangkat	ならび	susunan; deretan
 銭	せん	ratus yen; koin terbuat dari bahan non-hormat; seperseribu dari KAN	せん	sen (seperseratus yen)
 拭く	ふく	menghapus; mengeringkan	ふく	mengelap
 誇り	ほこり	kebanggaan; membanggakan; Kredit	ほこり	kebanggaan
 現在	げんざい	sekarang; saat ini; hadiah	げんざい	saat ini
-仕込	しこ	pelatihan; pendidikan	しこみ	pelatihan; pendidikan
+戻る	もどる	kembali (mis. Setengah jalan; kembali; pulih	もどる	kembali; pulih
+どうわ	どうわ	cerita anak -anak; dongeng	どうわ	cerita anak; dongeng
+仕込	しこ	pelatihan; pendidikan	しこみ	persiapan bahan
+魚介	ぎょかい	produk Laut; hidangan laut	ぎょかい	hasil laut; makanan laut
 厨房	ちゅうぼう	dapur; gali	ちゅうぼう	dapur
 決済	けっさい	hunian; pembayaran akun	けっさい	pembayaran (transaksi)
+手引書	てびきしょ	buku Pegangan; manual	てびきしょ	buku panduan; manual
 編集	へんしゅ	pengeditan; kompilasi	へんしゅう	pengeditan; kompilasi
 ロース	ロース	sirloin; Loin Babi	ロース	daging has luar (loin)
 辞儀	じぎ	(membungkuk dan) salam; → Bow	じぎ	membungkuk memberi salam
 症状	しょうじょ	gejala; kondisi (dari pasien)	しょうじょう	gejala
 荷物	にもつ	bagasi; bagasi	にもつ	barang bawaan
+来店	らいてん	datang ke toko (restoran, bar, toko, dll.)	らいてん	datang ke toko
+カタログ	カタログ	katalog; katalog	カタログ	katalog
 上体	じょうたい	tubuh bagian atas; → Tubuh Bawah	じょうたい	tubuh bagian atas
 ブドウ	ブドウ	anggur; anggur	ブドウ	buah anggur
 受入	うけい	menerima; penerimaan	うけいれ	penerimaan
@@ -1673,11 +1840,16 @@
 御協力	ごきょうりょ	kerja sama; kolaborasi	ごきょうりょく	kerja sama (sopan)
 権利	けんり	kanan; hak istimewa	けんり	hak
 手前	てまえ	sebelum diri sendiri; di depan satu	てまえ	bagian depan (di hadapan)
+大皿	おおざら	piring besar; piring	おおざら	piring besar
 千円札	せんえんさつ	1.tagihan yen	せんえんさつ	uang kertas seribu yen
 包装	ほうそう	sedang mengemas; pembungkus	ほうそう	pengemasan
+外観	がいかん	pulasan; penampilan eksterior	がいかん	tampilan luar
 生肉	なまにく	daging mentah; Daging segar	なまにく	daging mentah
+部分	ぶぶん	bagian; bagian	ぶぶん	bagian
+一例	いちれい	contoh; contoh	いちれい	satu contoh
 チェック	チェック	periksa; kotak -kotak	チェック	cek; motif kotak-kotak
 危険	きけ	bahaya; bahaya	きけん	bahaya
+赤身	あかみ	daging merah (dari ikan); Ikan berdaging merah (mis. Tuna)	あかみ	daging merah; ikan berdaging merah
 中骨	なかぼね	tulang punggung (dari ikan)	なかぼね	tulang tengah (ikan)
 ショーケース	ショーケース	memamerkan; Tampilan Kasing	ショーケース	etalase pajangan
 状況	じょうきょ	keadaan (di sekitar Anda); situasi	じょうきょう	situasi; kondisi
@@ -1688,30 +1860,40 @@
 海水	かいすい	air laut; asin	かいすい	air laut
 真水	まみず	air tawar; pengeluaran fiskal	まみず	air tawar
 吐物	とぶつ	muntah; muntah	とぶつ	muntahan
+庫内	こない	di dalam (lemari es, gudang, dll.)	こない	di dalam (lemari es, gudang)
 作業着	さぎょうぎ	pakaian kerja; kelelahan	さぎょうぎ	pakaian kerja
 腕時計	うでとけい	jam tangan	うでどけい	jam tangan
 ピアス	ピアス	anting (untuk telinga yang ditusuk); penusuk telinga	ピアス	anting tindik
+不必要	ふひつよう	tidak perlu; tidak perlu	ふひつよう	tidak perlu
 普通	ふつう	jenderal; biasa	ふつう	biasa
 ビニール	ビニール	vinil; Vinyl Record	ビニール	plastik vinil
 ランプ	ランプ	lampu; lampu	ランプ	lampu
 濃厚	のうこう	kaya (dalam rasa, warna, bau, dll.); tebal	のうこう	pekat; kental
 カルビ	カルビ	daerah pedalaman; Tulang rusuk barbecued yang diasinkan dengan Korea	カルビ	daging iga (karubi)
-幅広	はばひろ	lebar lebar (mis. kain); luas	はばびろ	lebar lebar (mis. kain); luas
-緑色	みどりい	hijau; Hijau zamrud	みどりいろ	hijau; Hijau zamrud
+幅広	はばひろ	lebar lebar (mis. kain); luas	はばびろ	lebar; luas
+変色	へんしょく	perubahan warna; perubahan warna	へんしょく	perubahan warna
+機会	きかい	peluang; peluang	きかい	kesempatan; peluang
+緑色	みどりい	hijau; Hijau zamrud	みどりいろ	warna hijau
 美味	おい	rasa enak; rasa enak	HAPUS	enak
+ソフト	ソフト	lunak; ↔Hard 1	ソフト	lunak; lembut
 ドレッシング	ドレッシング	berpakaian; berpakaian	ドレッシング	saus salad (dressing)
 プレハブ	プレハブ	prefab; Pabrikan	プレハブ	prefab (rakitan pabrik)
-強力	きょうりょ	kuat; kuat	きょうりょく	kuat; kuat
+強力	きょうりょ	kuat; kuat	きょうりょく	kuat; bertenaga
+中華鍋	ちゅうかなべ	wok; Pan Cina	ちゅうかなべ	wajan (wok)
 カップ	カップ	cangkir (kapal minum, ukur, brassiere, hadiah, dll.); → cangkir 1	カップ	cangkir takar; gelas
 段差	だんさ	perbedaan kelas (mis. Dalam go, shoji, dll.); Perbedaan level (mis. Jalan, jalan setapak)	だんさ	perbedaan ketinggian (undakan)
 学識経験者	がくしきけいけんしゃ	orang belajar dan pengalaman	がくしきけいけんしゃ	orang berpengetahuan dan berpengalaman (akademisi)
 一般	いっぱん	jenderal; universal	いっぱん	umum
 一般社団法人	いっぱんしゃだんほうじん	asosiasi General Incorporated; → Perusahaan Menengah [Chukan Hojin]	いっぱんしゃだんほうじん	badan hukum perkumpulan umum
+帰属	きぞく	milik; anggapan	きぞく	kepemilikan; afiliasi
 明示	めいじ	penjelasan; pernyataan eksplisit	めいじ	pernyataan tegas
 態様	たいよう	negara; kondisi	たいよう	bentuk/keadaan
 免責	めんせき	pembebasan dari tanggung jawab; penafian	めんせき	pembebasan tanggung jawab
+日本人	にほんじん	orang Jepang; Orang Jepang	にほんじん	orang Jepang
 異臭	いしゅう	bau ofensif; off-rasa	いしゅう	bau tidak normal
 両端	りょうはし	kedua ujungnya; keduanya akhir	りょうはし	kedua ujung
+化粧	けしょう	rias; rias	けしょう	rias wajah
+客席	きゃくせき	tempat duduk tamu (mis. Teater, stadion); Kursi Penumpang (mis. Taksi)	きゃくせき	kursi tamu
 手先	てさき	jari; ujung jari	てさき	ujung jari; keterampilan tangan
 席順	せきじゅ	pesanan tempat duduk	せきじゅん	urutan tempat duduk
 順番	じゅんば	berbalik (sejalan); urutan barang	じゅんばん	urutan; giliran
@@ -1723,19 +1905,30 @@
 ワッペン	ワッペン	lencana (dijahit dengan pakaian); lencana bersulam	ワッペン	emblem (badge kain)
 調子	ちょうし	tune; nada	ちょうし	kondisi; nada
 乳製品	にゅうせいひ	produk susu	にゅうせいひん	produk susu
+ムスリム	ムスリム	muslim; Muslim	ムスリム	muslim
 楽天	らくてん	optimisme	らくてん	optimisme; Rakuten
 スマホ	スマホ	smartphone Smartphone; ponsel pintar	スマホ	ponsel pintar
 ゲリラ	ゲリラ	gerilya; Perang Gerilya	ゲリラ	gerilya; mendadak (hujan lebat)
+下記	かき	berikut; ↔Mata di atas	かき	di bawah ini
+途中	とちゅう	dalam perjalanan; dalam perjalanan	とちゅう	di tengah jalan; dalam perjalanan
 センター	センター	tengah; tengah	センター	pusat
+出血	しゅっけつ	pendarahan; pendarahan	しゅっけつ	pendarahan
 豆類	まめるい	pulsa (benih yang dapat dimakan dari berbagai tanaman pudi); Denyut nadi yang menghasilkan	まめるい	kacang-kacangan
 香辛料	こうしんりょう	membumbui; rempah -rempah	こうしんりょう	rempah-rempah
 腸管	ちょうかん	saluran pencernaan	ちょうかん	saluran usus
+煮沸消毒	しゃふつしょうどく	sterilisasi dengan mendidih; Sterilisasi dengan mendidih	しゃふつしょうどく	sterilisasi dengan cara direbus
+スポンジ	スポンジ	sepon	スポンジ	spons
+衛生	えいせい	kebersihan; kebersihan	えいせい	kebersihan; sanitasi
 取組	とりくみ	pertarungan (dalam olahraga, dll.); cocok	とりくみ	upaya; penanganan
 略称	りゃくしょ	singkatan	りゃくしょう	singkatan
 肉汁	にくじる	sup daging; air kaldu	にくじる	kaldu daging
 米国	べいこく	(Amerika Serikat; Amerika Serikat	べいこく	Amerika Serikat
+腹痛	ふくつう	sakit perut; Nyeri perut	ふくつう	sakit perut
 イワシ	イワシ	pilchard (esp. Jepang Pilchard, Sardinops Melanostictus); sarden	イワシ	ikan sarden
 生食	なましょく	makan sesuatu yang mentah	なましょく	dimakan mentah
+証拠	しょうこ	bukti; bukti	しょうこ	bukti
+保健所	ほけんじょ	pusat Perawatan Kesehatan; Pusat Perawatan Kesehatan	ほけんじょ	pusat kesehatan masyarakat
+厚生労働省	こうせいろうどうしょう	kementerian Kesehatan, Tenaga Kerja dan Kesejahteraan	こうせいろうどうしょう	Kementerian Kesehatan, Tenaga Kerja, dan Kesejahteraan
 手引	てび	bimbingan; memimpin	てびき	panduan
 リブロース	リブロース	iga panggang	リブロース	daging iga (rib roast)
 霜降	しもふ	berbintik -bintik dengan putih; garam-dan-lada (pola, kain, dll.)	しもふり	marbling (lemak pada daging)
@@ -1743,8 +1936,12 @@
 果菜類	かさいるい	buah dan sayuran	かさいるい	sayuran buah
 三枚	さんまい	tiga benda datar (lembaran kertas, potongan kain, dll.); → gambar [mai] 1	さんまい	tiga lembar; potongan tiga bagian (ikan)
 ジューシー	ジューシー	juicy (mis. Memiliki banyak jus atau cairan); Nasi Okinawa Meal Gerbu	ジューシー	berair (juicy)
+組織	そしき	organisasi; organisasi	そしき	organisasi; jaringan (tubuh)
 角煮	かくに	rebusan daging atau ikan yang dadu (terutama perut babi atau tuna)	かくに	semur potongan kotak (kakuni)
+蒸発	じょうはつ	penguapan; Hilangnya (orang sengaja menyembunyikan keberadaan mereka)	じょうはつ	penguapan
 西京焼	さいきょうや	ikan panggang bergaya kyoto; Irisan ikan acar semalaman dalam pasta kacang putih manis ber	さいきょうやき	bakar bumbu miso Saikyo
+水蒸気	すいじょうき	uap air; uap air	すいじょうき	uap air
+傾向	けいこう	kecenderungan; kecenderungan	けいこう	kecenderungan
 中華	ちゅうか	makanan Cina; → Masakan Cina	ちゅうか	masakan Tionghoa
 麺類	めんるい	mie; Vermicelli	めんるい	aneka mi
 中型	ちゅうが	ukuran sedang	ちゅうがた	ukuran sedang
@@ -1752,12 +1949,22 @@
 大丈夫	だいじょうぶ	aman; aman	だいじょうぶ	tidak apa-apa
 仕様	しよう	jalan; metode	しよう	spesifikasi; cara
 勝手	かって	kenyamanan sendiri; jalannya	かって	seenaknya; cara pakai
+障害物	しょうがいぶつ	rintangan; rintangan	しょうがいぶつ	rintangan
+別々	べつべつ	memisahkan; masing -masing	べつべつ	terpisah; masing-masing
 手荒	てあ	brutal; kasar	てあ	kasar
+不手際	ふてぎわ	kecanggungan; kejanggalan	ふてぎわ	kesalahan penanganan; kelalaian
 マッチ	マッチ	pertandingan (kontes); untuk mencocokkan dengan	マッチ	korek api; cocok
+直射日光	ちょくしゃにっこう	sinar matahari langsung; Sinar matahari langsung	ちょくしゃにっこう	sinar matahari langsung
+日頃	ひごろ	biasanya; biasanya	ひごろ	sehari-hari; biasanya
 東京	とうきょう	tokyo	とうきょう	Tokyo
 誘致	ゆうち	daya tarik; memancing	ゆうち	menarik (mengundang datang)
+キーワード	キーワード	kata kunci; kata kunci	キーワード	kata kunci
 フォーム	フォーム	busa; bentuk	フォーム	bentuk; formulir
+イメージ	イメージ	(seseorang) gambar; kesan	イメージ	citra; gambaran; kesan
 見合	みあ	wawancara Pernikahan Formal; rapat pernikahan	みあい	perjodohan (miai)
+素材	そざい	bahan; (bahan mentah	そざい	bahan; material
+均一化	きんいつか	homogenisasi; homogenisasi	きんいつか	penyeragaman
+ハード	ハード	keras; keras	ハード	keras; berat
 ニコリ	ニコリ	manis (tersenyum); secara luas (nyengir)	ニコリ	senyum ramah
 清楚	せいそ	rapi dan bersih; rapi	せいそ	rapi dan anggun
 整髪	せいはつ	penata rambut	せいはつ	merapikan rambut
@@ -1767,16 +1974,19 @@
 腕組	うでぐ	melipat tangannya	うでぐみ	melipat tangan
 左奥	ひだりお	kiri belakang (sudut, dll.); di sebelah kiri dan di belakang	ひだりおく	kiri belakang
 農林水産省	のうりんすいさんしょう	kementerian Pertanian, Kehutanan dan Perikanan; Maff	のうりんすいさんしょう	Kementerian Pertanian, Kehutanan, dan Perikanan
+役職	やくしょく	posting; posisi resmi	やくしょく	jabatan
 料亭	りょうてい	ryotei; Restoran Jepang Tradisional (terutama yang mewah)	りょうてい	restoran Jepang mewah (ryōtei)
 茶碗	ちゃわん	tempat nasi; cangkir teh	ちゃわん	mangkuk nasi (chawan)
 スープスプーン	スープスプーン	souppoon; sendok sup	スープスプーン	sendok sup
 ホスト	ホスト	tuan rumah (pesta, puncak, dll.); tuan rumah (klub tuan rumah pria)	ホスト	tuan rumah
-気持	きも	perasaan; sensasi	きもち	perasaan; sensasi
+気持	きも	perasaan; sensasi	きもち	perasaan
 悪気	わるぎ	sakit hati; kebencian	わるぎ	niat buruk
 法人	ほうじん	badan perusahaan; perusahaan	ほうじん	badan hukum
+認定	にんてい	otorisasi; otorisasi	にんてい	pengesahan; sertifikasi
 狂犬病	きょうけんびょ	rabies; penyakit anjing gila	きょうけんびょう	rabies; penyakit anjing gila
 胴着	どうぎ	(lengan) pakaian dalam; kaos empuk	どうぎ	rompi; baju pelindung badan
 マタニティマーク	マタニティマーク	lencana (atau keyring, dll.) Digunakan untuk memberi tahu orang lain bahwa pemakainya hami	マタニティマーク	tanda ibu hamil
+無駄	むだ	kegagalan; limbah	むだ	sia-sia; pemborosan
 老人	ろうじん	orang tua; Warga Senior	ろうじん	lansia
 中年	ちゅうね	usia paruh baya; usia paruh baya	ちゅうねん	usia paruh baya
 旦那	だんな	master (rumah, toko, dll.); suami	だんな	suami; majikan
@@ -1790,10 +2000,14 @@
 不在	ふざい	absen; mengabaikan	ふざい	sedang tidak ada
 飲物	のみもの	minum; minuman	のみもの	minuman
 一層	いっそう	lebih banyak lagi; Lebih banyak lagi	いっそう	semakin
+評価	ひょうか	penilaian; penilaian	ひょうか	penilaian
 コール	コール	(Telepon) Panggilan; (Telepon) Ring	コール	panggilan
 少々	しょうしょ	tunggu sebentar; jumlah kecil	しょうしょう	sebentar; sedikit
 人口	じんこう	populasi; pembicaraan umum	じんこう	jumlah penduduk
+品目	ひんもく	barang; komoditi	ひんもく	jenis barang; item
+酵母	こうぼ	ragi; ragi	こうぼ	ragi
 蒸留	じょうりゅ	distilasi	じょうりゅう	distilasi
+比較的	ひかくてき	relatif; relatif	ひかくてき	relatif
 度数	どすう	frekuensi; berapa kali	どすう	kadar (derajat); frekuensi
 仲間	なかま	perusahaan; rekan	なかま	rekan; teman
 植物油	しょくぶつあぶ	minyak Sayuran	しょくぶつゆ	minyak nabati
@@ -1812,7 +2026,11 @@
 ロッカー	ロッカー	loker; rocker	ロッカー	loker
 赤字	あかじ	(berada di) merah; defisit	あかじ	defisit; rugi
 本書	ほんか	teks; naskah	ほんしょ	buku ini
+ブランド	ブランド	merek; hambar	ブランド	merek
+携帯電話	けいたいでんわ	telepon seluler; telepon seluler	けいたいでんわ	telepon seluler
 購入	こうにゅう	pembelian; membeli	こうにゅう	pembelian
+的確	てきかく	tepat; tepat	てきかく	tepat; akurat
+店舗	てんぽ	toko; toko	てんぽ	toko
 同席	どうせき	kehadiran; duduk dengan	どうせき	hadir bersama
 現物	げんぶつ	artikel atau barang aktual; tempat (saham, valuta asing, komoditas, dll.)	げんぶつ	barang asli
 雑巾	ぞうきん	kumpel rumah; kain debu	ぞうきん	kain lap
@@ -1853,6 +2071,7 @@
 予知	よち	tinjauan ke masa depan; ramalan	よち	prediksi
 横断	おうだん	persimpangan; melintasi	おうだん	menyeberang; melintang
 懐	ふところ	saku, kantong, tempat penyimpanan uang, dalam; sentimen atau rasa dekat, nostalgia, atau	ふところ	dada baju/saku dalam; rindu (nostalgia)
+非常時	ひじょうじ	waktu darurat; (dalam sebuah darurat	ひじょうじ	waktu darurat
 置	お	meletakkan (置く)	HAPUS	meletakkan (置く)
 込	こ	masuk ke dalam / memasukkan (込む, 〜込む)	HAPUS	masuk ke dalam / memasukkan (込む, 〜込む)
 逃	に	melarikan diri / membuang (逃がす)	HAPUS	melarikan diri / membuang (逃がす)
@@ -2033,6 +2252,7 @@
 困難	こんなん	kesulitan; kesulitan	こんなん	kesulitan
 土質	つちしつ	tanah; Kualitas Tanah	どしつ	sifat tanah
 基地	きち	pangkalan (Militer, Ekspedisi, dll.)	きち	pangkalan
+後方	こうほう	di belakang; di belakang	こうほう	di belakang
 捨石	すていし	batu kebun hias (tampaknya ditempatkan secara acak untuk memberi taman penampilan yang leb	すていし	batu penahan dasar (rip-rap)
 排水量	はいすいりょう	perpindahan (mis. Kapal); volume air limbah	はいすいりょう	volume air buangan
 採取	さいしゅ	pemetikan; mengumpulkan	さいしゅ	pengambilan (sampel/bahan)
@@ -2052,6 +2272,7 @@
 車輪	しゃりん	roda (kendaraan)	しゃりん	roda
 選別	せんべつ	pilihan; klasifikasi	せんべつ	pemilahan
 風化	ふうか	pelapukan; memudar (dari kenangan)	ふうか	pelapukan
+遣り方	やりかた	Yarikata — “Pagar sementara” yang dibuat sedemikian rupa hingga garis-garis acuan untuk membangun bangunan (pusat tiang atau dinding, garis…	やりかた	yarikata: pagar sementara (batter board) untuk menandai garis acuan bangunan
 Okori	Okori	Kata yang mengacu pada garis atau permukaan melengkung yang telah menjadi cembung	HAPUS	HAPUS
 Ikuti	Ikuti	Mengeluarkan dimensi dari posisi referensi	HAPUS	HAPUS
 ふかす	ふかす	mengukus	ふかす	mengukus; mengecat/melapisi lebih tebal (fukasu)
@@ -2147,8 +2368,10 @@ Ikuti	Ikuti	Mengeluarkan dimensi dari posisi referensi	HAPUS	HAPUS
 陥没	かんぼつ	gua-in; runtuh	かんぼつ	amblas
 隆起	りゅうき	tonjolan; tonjolan	りゅうき	tonjolan
 電力会社	でんりょくがいしゃ	perusahaan Daya (Listrik)	でんりょくがいしゃ	perusahaan listrik
+戻る	もどる	kembali	もどる	kembali; pulih
 吊下	つりさ	menggantung ke bawah	つりさげ	menggantung ke bawah
 舷側	げんがわ	sisi lambung kapal	げんそく	sisi lambung kapal
+続けて	つづけて	terus-menerus	つづけて	berturut-turut; terus-menerus
 針	ばり	kail, jarum	はり	kail, jarum
 海底近	かいていちか	dekat dasar laut	HAPUS	dekat dasar laut
 回巻	かいま	penggulungan berputar	かいまき	penggulungan berputar
@@ -2165,6 +2388,7 @@ Ikuti	Ikuti	Mengeluarkan dimensi dari posisi referensi	HAPUS	HAPUS
 二重結	ふたえむす	simpul ganda	ふたえむすび	simpul ganda
 真結	まむす	simpul mati (reef knot)	まむすび	simpul mati (reef knot)
 作業	ぷさぎょう	pekerjaan, kerja	さぎょう	pekerjaan, kerja
+急いで	いそいで	dengan terburu-buru	いそいで	dengan terburu-buru; segera
 巻付	まきつ	melilit	まきつけ	melilit
 巻結	まきむす	simpul lilit	まきむすび	simpul lilit
 枝縄巻	えだなわま	penggulung tali cabang	えだなわまき	penggulung tali cabang
@@ -2182,8 +2406,10 @@ Ikuti	Ikuti	Mengeluarkan dimensi dari posisi referensi	HAPUS	HAPUS
 式	きしき	jenis, cara, rumus	しき	jenis, cara, rumus
 式	としき	jenis, cara, rumus	しき	jenis, cara, rumus
 等	つなど	dan sebagainya	など	dan sebagainya
+登る	のぼる	memanjat, naik	のぼる	naik; mendaki
 等	ぷなど	dan sebagainya	など	dan sebagainya
 回転	かいてんべ	putaran	かいてん	putaran
+詰まらない	つまらない	tidak menarik	つまらない	tidak tersumbat/macet
 足	たあし	kaki	あし	kaki
 救助	きゅうじょろ	penyelamatan	きゅうじょ	penyelamatan
 投網	とうもう	penebaran jaring	とあみ	penebaran jaring
@@ -2204,6 +2430,7 @@ Ikuti	Ikuti	Mengeluarkan dimensi dari posisi referensi	HAPUS	HAPUS
 作業	さぎょうす	pekerjaan, kerja	さぎょう	pekerjaan, kerja
 船側	せんがわ	sisi kapal	せんそく	sisi kapal
 投網	とうあみ	penebaran jaring	とあみ	penebaran jaring
+土俵	どひょう	ring (gelanggang)	どひょう	karung pasir pemberat (dohyou)
 類	にるい	jenis, golongan	るい	jenis, golongan
 類	びるい	jenis, golongan	るい	jenis, golongan
 多段巻上	ただんまきあげう	penggulung bertingkat	ただんまきあげ	penggulung bertingkat
@@ -2216,6 +2443,7 @@ Ikuti	Ikuti	Mengeluarkan dimensi dari posisi referensi	HAPUS	HAPUS
 餌釣	えさつ	memancing dengan umpan	えさつり	memancing dengan umpan
 餌投	えさな	melempar umpan	えさなげ	melempar umpan
 手不足	でぶそく	kekurangan tenaga	てぶそく	kekurangan tenaga
+後方	こうほう	belakang	こうほう	di belakang
 角	かつの	sudut, siku	つの	sudut, siku
 角	かづの	sudut, siku	つの	sudut, siku
 灯	どとう	lampu	とう	lampu
@@ -2244,50 +2472,144 @@ Ikuti	Ikuti	Mengeluarkan dimensi dari posisi referensi	HAPUS	HAPUS
 三方	さんぽうろ	tiga sisi	さんぽう	tiga sisi
 遠洋	えんようま	laut jauh	えんよう	laut jauh
 漁船	ろぎょせん	kapal ikan	ぎょせん	kapal ikan
+案内	あんない	Informasi	あんない	informasi
 碇綱	いかりつな	tali jangkar	いかりづな	tali jangkar
+間沖合	あいだおきあい	di antara lepas pantai (sekitar laut lepas)	HAPUS	HAPUS
 日位	にちくらい	sekitar … hari	HAPUS	sekitar … hari
 汲上	すくいあ	mengangkat/menciduk ke atas	くみあげ	mengangkat/menciduk ke atas
 動物	どうぶつぷ	hewan	どうぶつ	hewan
 植物	しょくぶつぷ	tanaman; flora; tumbuhan	しょくぶつ	tanaman; flora; tumbuhan
 鰓抜	えらぬ	membuang insang	えらぬき	membuang insang
 取舵	とかじ	kemudi ke kiri (belok kiri)	とりかじ	kemudi ke kiri (belok kiri)
+節	せつ	kesempatan; waktu; bagian	せつ	ruas; bagian
 浮	う	mengapung / naik (浮く)	HAPUS	mengapung / naik (浮く)
 沈	しず	tenggelam (沈む)	HAPUS	tenggelam (沈む)
 保	たも	menjaga / mempertahankan (保つ)	HAPUS	menjaga / mempertahankan (保つ)
 子	ば	anak, cabang kecil	HAPUS	anak, cabang kecil
 似	じ	mirip	HAPUS	mirip
+蓋	ふた	penutup; tutup; topi	ふた	penutup; tutup
+クラブ	くらぶ	klub	くらぶ	clove (simpul cengkeh, clove hitch)
+平均	へいきん	rata -rata; berarti	へいきん	rata-rata
+千	せん	seribu; angka seribu dalam sistem bilangan Jepang	せん	seribu
+門	もん	Gerbang	もん	gerbang
+興奮	こうふん	Kegembiraan yang intens	こうふん	kegembiraan meluap; rangsangan
+日	ひ	hari; hari -hari	ひ	hari; matahari
+噴く	ふく	mengelap	ふく	menyembur
+急に	きゅうに	tiba-tiba	きゅうに	tiba-tiba; mendadak
 受入	うけい	penerimaan (barang)	うけいれ	penerimaan (barang)
 手洗	てあら	cuci tangan	てあらい	cuci tangan
 身近	みじか	di sekitar kita	みぢか	di sekitar kita
+くらい	くらい	gelap; kira-kira	くらい	kira-kira; sebatas
 赤身魚	あかみさかな	ikan merah	あかみざかな	ikan merah
 装飾品	しょうしょくひん	perhiasan	そうしょくひん	perhiasan
+日誌	にっし	diari/catatan harian	にっし	catatan harian
 焼き魚	やきさかな	ikan bakar	やきざかな	ikan bakar
+うぐいす骨	うぐいすぼね	tulang ikan (bagian uguisu-bone)	うぐいすぼね	tulang dada ikan (uguisu-bone)
+ごぼう	ごぼう	ketela Jepang (gobou)	ごぼう	akar burdock (gobo)
 刺身包丁	さしみほうちょう	pisau sashimi	さしみぼうちょう	pisau sashimi
+さやいんげん	さやいんげん	kacang panjang	さやいんげん	buncis
 デジタル中心温度計	でじたるはかりちゅしんおんどけい	termometer jarum digital	でじたるちゅうしんおんどけい	termometer jarum digital
 芋焼酎	いもしょうちゅう	shochu ubi	いもじょうちゅう	shochu ubi
+習慣	しゅうかん	kebiasaan (syukan)	しゅうかん	kebiasaan (shuukan)
+ふぐ	ふぐ	ikan kembung/fugu	ふぐ	ikan buntal (fugu)
+熱中症	ねっちゅうしょう	kelelahan panas (heat stroke)	ねっちゅうしょう	heat stroke (sengatan panas)
 ホール素子	ほーるもとこ	Elemen Hall	ほーるそし	Elemen Hall
+工業包装	こうぎょうほうそう	Pengertian Kemasan Industri	こうぎょうほうそう	kemasan industri
+プリント配線基板	ぷりんとはいせんきばん	Pengertian Papan Sirkuit Cetak (PCB)	ぷりんとはいせんきばん	papan sirkuit cetak (PCB)
 強力	きょうりょ	kuat	きょうりょく	kuat
-得意	とくい／とくいな	Mahir; pandai	とくい	Mahir; pandai
+得意	とくい／とくいな	Mahir; pandai	とくい	mahir; pandai
+無限	むげん	Tak terbatas; tidak ada akhir; tanpa batas	むげん	tak terbatas
 型半導体	がたはんどうたい	semikonduktor tipe (P / N)	HAPUS	semikonduktor tipe (P / N)
+中和	ちゅうわ	Netralisasi	ちゅうわ	netralisasi
+不明	ふめい	Tidak jelas; tidak diketahui; tidak dapat dipahami	ふめい	tidak jelas; tidak diketahui
+電動機	でんどうき	Motor Listrik	でんどうき	motor listrik
+落ち着く	おちつく	Tenang	おちつく	tenang
+去る	さる	Pergi, meninggalkan; Berlalu, lewat (terutama waktu atau suatu peristiwa); Memisahkan diri dari	さる	pergi; meninggalkan
+大気	たいき	Atmosfer; Suasana	たいき	atmosfer; udara
 潜	ひそ	bersembunyi (潜む), menyelam (潜る)	HAPUS	bersembunyi (潜む), menyelam (潜る)
 含	ふく	mengandung / termasuk (含む)	HAPUS	mengandung / termasuk (含む)
 滑	すべ	tergelincir / licin (滑る)	HAPUS	tergelincir / licin (滑る)
 呼	よ	memanggil / disebut (呼ぶ, 呼ばれる)	HAPUS	memanggil / disebut (呼ぶ, 呼ばれる)
 伸	の	memanjang / meregang (伸びる, 伸ばす)	HAPUS	memanjang / meregang (伸びる, 伸ばす)
+注	ちゅう	anotasi; Catatan Penjelasan; komentar	ちゅう	catatan penjelasan
 掘	ほ	menggali (掘る)	HAPUS	menggali (掘る)
 繰	く	mengulang (繰り返す)	HAPUS	mengulang (繰り返す)
+尺度	しゃくど	Skala	しゃくど	skala
 描	えが	menggambar (描く)	HAPUS	menggambar (描く)
+加	か	tambahan; meningkatkan; Kanada	か	penambahan
+将来	しょうらい	Masa depan	しょうらい	masa depan
+料	りょう	biaya; mengenakan biaya; kecepatan	りょう	biaya
 挟	はさ	menjepit / mengapit (挟む)	HAPUS	menjepit / mengapit (挟む)
+域	いき	wilayah; batas; panggung	いき	wilayah
+殻	から	kerang; sekam; lambung kapal	から	cangkang; kulit elektron (shell)
 間違	まちが	salah / keliru (間違う, 間違っている = salah)	HAPUS	salah / keliru (間違う, 間違っている = salah)
 埋	う	mengubur / menimbun (埋める)	HAPUS	mengubur / menimbun (埋める)
+補償	ほしょう	ganti rugi; kompensasi	ほしょう	kompensasi
 溶	と	melarutkan / mencair (溶かす, 溶ける)	HAPUS	melarutkan / mencair (溶かす, 溶ける)
 膨	ふく	mengembang (膨らむ)	HAPUS	mengembang (膨らむ)
+プロット	プロット	memplot	プロット	plot
+メーク	メーク	membuat (make)	メーク	make (kontak NO)
+ブレーク	ブレーク	istirahat/putus	ブレーク	break (kontak NC)
+ホルマル	ホルマル	formal (nama lain)	ホルマル	formal (jenis enamel kawat)
+フリー	フリー	Satu ukuran / satu ukuran cocok untuk semua	フリー	bebas (free)
+ステートリレー	ステートリレー	relai keadaan	ステートリレー	solid state relay (bagian nama)
+ダイヤルゲージ	ダイヤルゲージ	Piranti Ukur Dial	ダイヤルゲージ	dial gauge (jam ukur)
+相	そう	penampilan; Lihat	そう	fase
+施行	しこう	eksekusi; menegakkan	しこう	pelaksanaan; pemberlakuan
+何でも	なんでも	Apapun	なんでも	apa pun
+社団法人	しゃだんほうじん	orang yuridis perusahaan; Tubuh Terkumpul	しゃだんほうじん	badan hukum perkumpulan
 話し合い	しい	pembahasan	はなしあい	pembahasan
+全身	ぜんしん	keseluruhan (tubuh); full-length (mis. Potret)	ぜんしん	seluruh tubuh
+伴う	ともなう	menemani; mengikuti; menjadi pasangan	ともなう	disertai; mengikuti
+避難する	ひなんする	Mengungsi; evakuasi	ひなんする	mengungsi; evakuasi
+文書	ぶんしょ	dokumen; menulis	ぶんしょ	dokumen
+危険有害性	きけんゆうがいせい	sifat bahaya dan berbahaya	きけんゆうがいせい	sifat berbahaya dan merugikan
+使用する	しようする	Menggunakan	しようする	menggunakan
+取って	とって	(Tolong) ambilkan.	とって	ambil (bentuk sambung)
 引張強	ひっぱりつよ	kekuatan tarik (引張強さ)	HAPUS	kekuatan tarik (引張強さ)
+消える	きえる	keluar; menghilang	きえる	padam; menghilang
 硬さ試験	がたさしけん	Uji Kekerasan	かたさしけん	Uji Kekerasan
+触れ	ふれ	proklamasi; Pemberitahuan resmi; sentuh	ふれ	sentuhan
+脆い	もろい	rapuh; lemah; sekecil mungkin	もろい	rapuh; getas
+五感	ごかん	Lima indera; Lima indra	ごかん	panca indra
+矯正	きょうせい	perbaikan; penyempurnaan	きょうせい	koreksi; pelurusan
+リンギング	リンギング	ringing (getaran sinyal)	リンギング	wringing (merekatkan blok ukur)
+サークル	サークル	Klub	サークル	lingkaran; kelompok kecil (circle)
+非	ひ	kesalahan; berjalan buruk	ひ	bukan; non-
+賞味	しょうみ	menikmati; semangat	しょうみ	menikmati rasa
+工作	こうさく	kerajinan tangan; bekerja	こうさく	pengerjaan; prakarya
+楽にする	らくにする	Anggap saja seperti di rumah sendiri	らくにする	bersantai; meringankan
 近づける	ちかちかずづける	mendekatkan; membuat sesuatu agar lebih dekat; memindahkan sesuatu agar berada di dekat	ちかづける	mendekatkan; membuat sesuatu agar lebih dekat; memindahkan sesuatu agar berada di dekat
+その他の公害	そのほかのこうがい	Pencemaran Lingkungan Lainya	そのほかのこうがい	Pencemaran Lingkungan Lainnya
 色合わせ	いろあいわせ	Pencocokan Warna	いろあわせ	Pencocokan Warna
 化傾向	かけいこう	kecenderungan ionisasi (イオン化傾向)	HAPUS	kecenderungan ionisasi (イオン化傾向)
+めっき	めっき	Pengertian Pelapisan Logam	めっき	pelapisan logam (plating)
 受け取り	けり	penerimaan	うけとり	penerimaan
+見栄	みえ	Keinginan	みえ	penampilan; gengsi
+噴く	ふく	memancarkan; menyemburkan; percepatan	ふく	menyembur
+速	そく	gigi; Kecepatan	そく	kecepatan
+滝	たき	Air terjun	たき	air terjun
+パフォーマンス	パフォーマンス	Penampilan	パフォーマンス	kinerja
+ピンク	ピンク	Pink; merah muda; merah jambu	ピンク	merah muda
+ドレッシング	ドレッシング	berpakaian	ドレッシング	dressing (merapikan permukaan roda poles)
+学者	がくしゃ	ilmuan	がくしゃ	ilmuwan; akademisi
+井戸水	いどみず	air yang baik	いどみず	air sumur
+苦しい	くるしい	menderita	くるしい	sesak; menderita
+むせる	むせる	cegukan	むせる	tersedak
+足元	あしもと	kaki	あしもと	area kaki; pijakan
 間違	まちが	salah, keliru	HAPUS	salah, keliru
+ストレス	ストレス	Stres: Kondisi ternak yang tersakiti secara mental.	ストレス	stres (pada ternak)
+分娩間隔	ぶんべんかんかく	Calving periode: Jarak antara hari melahirkan sapi yang sudah >2x melahirkan, dengan hari melahirkan sebelumnya.	ぶんべんかんかく	Calving interval: jarak antara hari melahirkan sapi yang sudah >2x melahirkan dengan hari melahirkan sebelumnya.
+餌付け	えづけ	Pemberian Umpan: Pemberian pakan ternak pertama kali pada anak binatang yang baru lahir, dengan mempergunakan susu afkir.	えづけ	Pemberian pakan awal: pemberian pakan pertama pada anak ternak yang baru lahir, menggunakan susu pengganti.
+人工乳	じんこうにゅう	Pakan ternak yang diberikan pada anak babi pada masa perawatan, terdapat susu afkir A yang diberikan selama bobot hingga 10 kg dan susu afkir B yang diberikan selama…	じんこうにゅう	Susu pengganti (milk replacer) untuk anak babi pada masa perawatan; tipe A diberikan sampai bobot 10 kg, tipe B sesudahnya.
+育雛	いくすう	Pelihara: Memelihara anak ayam yang baru menetas.	いくすう	pemeliharaan anak ayam yang baru menetas
+グリット	グリット	Grid: Kerikil kecil yang menggiling butiran yang ada di perut ayam.	グリット	Grit: kerikil kecil yang menggiling butiran di perut ayam.
+実用鶏	じつようけい	Ayam praktek: Disebut juga dengan ayam komersial. Varietas ayam yang hasil telur dan dagingnya tinggi, ayam yang umumnya populer.	じつようけい	Ayam komersial: varietas dengan hasil telur dan daging tinggi, umum dipelihara.
+三元豚	さんげんぶた	Metode pembuatan babi blaster dari 3 varietas atau 3 keturunan. Babi yang dibuat dengan mengawinkan jantan varietas ketiga pada babi indukan (betina) dua silangan.	さんげんぶた	Babi silangan tiga ras (sangenbuta): pejantan ras ketiga dikawinkan dengan induk hasil silangan dua ras.
+線	せん	baris; garis	せん	jalur; garis
+タッピング	タッピング	ulir sekrup tap	タッピング	tapping (pembuatan ulir dalam)
+ローレット	ローレット	kartel	ローレット	knurling (kartel)
+不良	ふりょう	buruk; miskin	ふりょう	cacat; tidak baik
+減量化	げんりょうか	pengurangan berat	げんりょうか	pengurangan jumlah limbah
+スリーバー	すりーばー	chip terlalu besar (oversize)	すりーばー	serpihan panjang (sliver)
 植	う	menanam (植える)	HAPUS	menanam (植える)

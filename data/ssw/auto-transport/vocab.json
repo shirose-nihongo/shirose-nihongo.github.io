@@ -3510,7 +3510,7 @@
    "kata": "約半分",
    "kana": "やくはんぶん",
    "romaji": "yakuhanbun",
-   "arti": "kira -kira setengahnya",
+   "arti": "kira-kira setengahnya",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -7741,7 +7741,7 @@
    "kata": "耳",
    "kana": "みみ",
    "romaji": "mimi",
-   "arti": "telinga; pendengaran; tepi",
+   "arti": "telinga; tepi",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -8893,7 +8893,7 @@
    "kata": "診断",
    "kana": "しんだん",
    "romaji": "shindan",
-   "arti": "diagnosa; Pemeriksaan Medis",
+   "arti": "diagnosis; pemeriksaan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
