@@ -1,9 +1,9 @@
 /* MAIN · JALAN — mode 3D Dunia: peta yang sama dilihat dari belakang karakter (atau dari matanya, atau dari atas).
  * Posisi pemain, warga, tombol, dan dialog tetap milik dunia.js (W.pos dalam persen gambar); modul ini hanya menggambar dan menggerakkan W.pos.
  * Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, buka3D, campur, dariPersen, jepit, kanvas, kePersen, kumpul } from "./main-mesin.js?v=20270108g";
-import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270108g";
-import { warga3D } from "./karakter-warga.js?v=20270108g";
+import { THREE, V, bidang, buka3D, campur, dariPersen, jepit, kanvas, kePersen, kumpul, model } from "./main-mesin.js?v=20270109f";
+import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270109f";
+import { warga3D } from "./karakter-warga.js?v=20270109f";
 import { JP, labelId } from "./dunia-label.js?v=20261231c";
 
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
@@ -60,6 +60,7 @@ export async function bukaJalan(o) {
 
 async function susun(S, o) {
   const { W } = o, D = await dunia(S, o.peta, o.laut ? { luas: 1 } : {}), P = D.P, O = await S.orang(), { bebas, pijak } = padat(P), pemain = new THREE.Group(), badan = new THREE.Group();
+  for (const b of o.bilik || []) { const g = await model("rokok", S.info.malam), [bx, bz] = dariPersen(b.x, b.y); g.position.set(bx, pijak(bx, bz), bz); S.scene.add(g); }   // 喫煙所 di pinggir jalan
   O.grup.scale.setScalar(SK); badan.add(O.grup); pemain.add(badan); S.scene.add(pemain);
   const santai = (t = 0, k = 0) => { O.kanan.ke(-60 + k * 6, 121 + k * 12 + Math.max(0, -t) * 16, 8 - t * 40 + k * 8); O.kiri.ke(60 - k * 6, 121 + k * 12 + Math.max(0, t) * 16, 8 + t * 40 + k * 8); }; santai();   // tangan berlawanan dengan kaki
   const stik = S.kemudi([]); let sudut = localStorage.getItem(K_SUDUT) || "belakang"; if (!SUDUT.includes(sudut)) sudut = "belakang";

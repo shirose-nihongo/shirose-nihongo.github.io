@@ -736,6 +736,8 @@ p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0
 @keyframes ak-jatuh{0%{transform:translateY(-300%);opacity:0}30%{opacity:1}100%{transform:translateY(0);opacity:0}}
 @keyframes ak-pan{from{background-position:calc(var(--vx) - 10%) var(--vy)}to{background-position:calc(var(--vx) + 10%) calc(var(--vy) + 4%)}}
 .ak-tanda{position:absolute;z-index:30;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:2px solid #fff;border-radius:50%;background:rgba(58,47,63,.62);font-size:14px;line-height:24px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ak-bilik{position:absolute;width:9.5%;transform:translate(-50%,-94%);pointer-events:none}
+.ak-bilik.malam{filter:brightness(.62) saturate(.9)}
 .ak-tanda:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 :is(.dn-fokus,.dn-hadap,.dn-lihat) .ak-tanda{visibility:hidden}
 [data-grafik="hemat"] .ak-disko i{animation:none}

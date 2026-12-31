@@ -28,6 +28,9 @@ const jenis = new Set(semua.map(s => s.j));
 for (const j of ["duduk", "tidur", "rokok", "lampu", "joget", "doa", "rendam", "makan", "baca", "arkade", "minum", "ikan", "sepeda", "prosotan", "menari", "pesawat", "capit", "pachinko", "karaoke", "crossing"]) ok(jenis.has(j), "ada aksi " + j);
 ok(semua.some(s => s.id === "sudou") && semua.some(s => s.id === "kerajaan"), "Sendagi & Sudou Kouen punya aksi");
 
+/* tiap aksi harus punya bendanya: merokok hanya di smoking area, tidak ada dua aksi sama yang berdempetan */
+const ROKOK = ["halaman", "pachinko"]; for (const s of semua) { if (s.j === "rokok") ok(s.bilik || ROKOK.includes(s.id), `merokok di smoking area: ${s.id}`); if (s.j !== "duduk") ok(!semua.some(q => q !== s && q.id === s.id && q.j === s.j && q.i > s.i && Math.hypot(q.bx - s.bx, q.by - s.by) < 3), `tidak dobel: ${s.id} ${s.j} (${s.bx}, ${s.by})`); }
+
 /* jalankan tiap jenis aksi sekali di DOM tiruan: tidak boleh galat, dan karakter kembali normal sesudah ditutup */
 const tiruan = (id) => {
   const e = { id, cls: new Set(), html: [], dataset: {}, isConnected: true, offsetWidth: 120, __sprite: () => {}, _z: 0, remove() { e.isConnected = false; if (id === "dn-dlg") dlg = null; },
@@ -43,9 +46,10 @@ globalThis.document = { getElementById: (k) => (k === "dn-dlg" ? dlg : el[k] || 
 globalThis.setTimeout = (f) => (jam.push(f), jam.length); globalThis.setInterval = (f) => (jam.push(f), jam.length); globalThis.clearTimeout = globalThis.clearInterval = noop;
 const putar = () => { const j = jam; jam = []; j.forEach(f => f()); };
 const DN = { tutupDlg() { dlg = null; }, ucap: noop, putar: noop };
-const Wd = { scene: "kamar", pos: { x: 50, y: 50 }, jalanKe: noop }, AK = A.pasangAksi(DN, { root: () => el["dn-root"], W: () => Wd, SCENES: m.SCENES, KATA, bebas: r.bebas, gambar: () => "x.webp" });
+const Wd = { scene: "kamar", pos: { x: 50, y: 50 }, jalanKe: noop }, AK = A.pasangAksi(DN, { root: () => el["dn-root"], W: () => Wd, SCENES: m.SCENES, KATA, bebas: r.bebas, gambar: () => "x.webp", musim: () => Wd.musim });
 for (const j of jenis) {
-  const s = semua.find(s => s.j === j); Wd.scene = s.id; Wd.pos = { x: s.bx, y: s.by }; el["dn-me"].cls = new Set(["dn-me"]);
+  const s = semua.find(s => s.j === j); Wd.scene = s.id; Wd.musim = s.musim || "semi"; Wd.pos = { x: s.bx, y: s.by }; el["dn-me"].cls = new Set(["dn-me"]);
+  if (A.JENIS[j].panggil) { let n = 0; DN[A.JENIS[j].panggil] = () => n++; ok(AK.tombol().includes("DN.aksiKu("), "tombol muncul di dekat " + j); DN.aksiKu(+AK.tombol().match(/aksiKu\((\d+)/)[1]); ok(n === 1, "memanggil DN." + A.JENIS[j].panggil); continue; }
   try {
     ok(AK.kunci().startsWith("ak") && AK.tombol().includes("DN.aksiKu(" + s.i + ")"), "tombol muncul di dekat " + j);
     DN.aksiKu(s.i); putar(); putar(); putar();

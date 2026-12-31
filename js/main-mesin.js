@@ -3,10 +3,10 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { PARKIR } from "./data-parkir.js?v=20270108g";
+import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20270108g";
-import { rangka } from "./karakter-rangka.js?v=20270108g";
+import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
+import { rangka } from "./karakter-rangka.js?v=20270109f";
 import { furi } from "./dunia-label.js?v=20261231c";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 export { THREE };
@@ -134,7 +134,14 @@ export async function model(nama, malam = false) { const [g, s] = geometri(await
 /* sepeda parkir disamakan ukurannya dengan sepeda pemain (roda 1,2 satuan), berputar di tempatnya masing-masing */
 function kecilkanParkir(g, s, L) {
   if (!L) return; const p = g.attributes.position, D = L.map(([x, z, a, h]) => ({ x: x / s, z: z / s, c: Math.cos(a), n: Math.sin(a), u: h * 1.52 / s, v: h * .6 / s, t: h * 2.1 / s, k: 1.2 / h }));
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); for (const d of D) { const dx = x - d.x, dz = z - d.z; if (y > d.t || Math.abs(dx) > d.u || Math.abs(dz) > d.u || Math.abs(dx * d.c + dz * d.n) > d.u || Math.abs(dz * d.c - dx * d.n) > d.v) continue; p.setXYZ(i, d.x + dx * d.k, y * d.k, d.z + dz * d.k); break; } }
+  /* titik di sekitar sepeda dikumpulkan per bagian yang menyatu (roda, rangka, keranjang), lalu tiap bagian ikut sepeda yang paling dekat: sepeda yang berdempetan tidak saling menarik */
+  const dekat = new Uint8Array(p.count), induk = new Map(), cari = (i) => { let r = i; while (induk.get(r) !== r) r = induk.get(r); while (induk.get(i) !== r) { const n = induk.get(i); induk.set(i, r); i = n; } return r; };
+  const milik = (d, x, z) => { const dx = x - d.x, dz = z - d.z; return Math.abs(dx) <= d.u && Math.abs(dz) <= d.u && Math.abs(dx * d.c + dz * d.n) <= d.u && Math.abs(dz * d.c - dx * d.n) <= d.v; };
+  const sama = new Map(); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (!D.some(d => y <= d.t && milik(d, x, z))) continue; dekat[i] = 1; const k = x + "," + y + "," + z, a = sama.get(k); if (a == null) { sama.set(k, i); induk.set(i, i); } else induk.set(i, cari(a)); }
+  const I = g.index.array; for (let i = 0; i < I.length; i += 3) { const a = I[i], b = I[i + 1], c = I[i + 2]; for (const [m, n] of [[a, b], [b, c]]) if (dekat[m] && dekat[n]) induk.set(cari(m), cari(n)); }
+  const bagian = new Map(); for (const i of induk.keys()) { const r = cari(i), b = bagian.get(r) || bagian.set(r, { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }).get(r), x = p.getX(i), z = p.getZ(i); b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.z0 = Math.min(b.z0, z); b.z1 = Math.max(b.z1, z); }
+  for (const b of bagian.values()) { const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; b.d = D.reduce((a, d) => Math.hypot(d.x - x, d.z - z) < Math.hypot(a.x - x, a.z - z) ? d : a); }
+  for (const i of induk.keys()) { const d = bagian.get(cari(i)).d; p.setXYZ(i, d.x + (p.getX(i) - d.x) * d.k, p.getY(i) * d.k, d.z + (p.getZ(i) - d.z) * d.k); }
 }
 export async function peta(nama, { malam = false, air = -.75, bayangan = true, luas = 0 } = {}) {
   const v = VER, tl = new THREE.TextureLoader(), [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah.webp" + v)]);

@@ -2,8 +2,8 @@
  * Kaki dan tangan diayun di shader (rumus kaki sama dengan karakter-kaki.js). Satuan model: tinggi ±445, menghadap +z. */
 import * as THREE from "./vendor/three.module.min.js";
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20270108g";
-import { GLSL_KAKI, sikapJalan, tungkai } from "./karakter-kaki.js?v=20270108g";
+import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
+import { GLSL_KAKI, sikapJalan, tungkai } from "./karakter-kaki.js?v=20270109f";
 
 /* potongan gambar yang dipakai tiap lapisan disusun ke satu kanvas; skala terbesar yang masih muat */
 function susun(kotak, N) {

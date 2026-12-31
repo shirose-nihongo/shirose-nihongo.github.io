@@ -1,7 +1,7 @@
 /* MAIN · WAHANA — kendaraan & wahana yang dikendalikan sendiri di dalam model asli peta Dunia (assets/dunia/3d, tools/dunia-kyoto/ekspor3d.py).
  * kendara: perahu, angsa kayuh, mobil, sepeda, becak (kumpulkan huruf kana sampai jadi kata); lintas: dua roller coaster; putar: komidi, cangkir, roket, bianglala.
  * Tombol 👁 menukar sudut pandang orang pertama ↔ ketiga. info.boleh(x%, y%) = kisi tabrakan peta yang sama dengan saat berjalan. */
-import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, tabung, teks, ucapkan } from "./main-mesin.js?v=20270108g";
+import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, tabung, teks, ucapkan } from "./main-mesin.js?v=20270109f";
 
 const LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), HITAM = () => cat("#23262e", .5), TAU = Math.PI * 2;
 
@@ -81,7 +81,7 @@ const ARAH = { jungle: { peta: "taman3", model: "perahu", air: 1, mulai: [24, 83
   sepeda: { peta: "sendagi", model: "sepeda", mulai: [22, 60], a: .1, kata: ["じてんしゃ", "自転車[じてんしゃ]", "sepeda"], v: 11, belok: 2.1, kursi: [-.75, 1.98, 0], cam: [6.4, 3.9], kayuh: 1, jari: .7 },
   becak: { peta: "asakusa", model: "becak", mulai: [60, 80], a: 0, besar: .74, kata: ["あさくさ", "浅草[あさくさ]", "Asakusa"], v: 9, belok: 1.8, tarik: [4.2, 0, 0], teman: [-.55, 1.45, 0], cam: [12, 6.6], samping: 2.5, jari: 1.1 } };
 async function kendara(S, s) {
-  const K0 = ARAH[s.j], sini = !s.peta || s.peta === K0.peta, K = sini ? K0 : { ...K0, peta: s.peta, mulai: [s.bx, s.by] }, D = await dunia(S, K.peta, K.air ? { luas: 1 } : {}), P = D.P, SK = .62, mob = new THREE.Group(), badan = new THREE.Group(); mob.add(badan); S.scene.add(mob);
+  const K0 = ARAH[s.j], sini = !s.peta || s.peta === K0.peta, K = { ...K0, ...(sini ? {} : { peta: s.peta, mulai: [s.bx, s.by] }), ...(s.kata ? { kata: s.kata } : {}) }, D = await dunia(S, K.peta, K.air ? { luas: 1 } : {}), P = D.P, SK = .62, mob = new THREE.Group(), badan = new THREE.Group(); mob.add(badan); S.scene.add(mob);
   const kecil = K.model === "sepeda" ? await sepedaKecil(S.info.malam) : null, [M, O] = await Promise.all([kecil ? kecil.grup : model(K.model, S.info.malam), S.orang()]); badan.add(M); let kap = null; if (K.dash) M.position.z = 1.55; if (K.besar) M.scale.setScalar(K.besar);
   if (K.dash) {   // mobil: atapnya dibuka supaya penumpang kelihatan, jadi mobil terbuka
     kap = pisah(M.children[0], (x, y) => y > 2.25); badan.add(kotak(.12, .95, 2.7, kaca("#cfe8ff", .35), 1.05, 2.45, 0, 0, 0, .3, .05), ...[.75, -.75].map(z => kotak(.35, 1.1, 1, cat("#2b2e3a", .6), -1.5, 2.3, z, 0, 0, .14, .12)), donat(.36, .05, HITAM(), .55, 2.42, .75, 0, Math.PI / 2 - .35, 0));

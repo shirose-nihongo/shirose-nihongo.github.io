@@ -224,7 +224,24 @@ def ekspor_peta(nama):
         f.write(gzip.compress(struct.pack("<I", len(kep)) + kep + T4.tobytes(), 9, mtime=0))
 
 
+def tempat_rokok():
+    """喫煙所 kecil di kota: sekat kaca, atap bertuliskan 喫煙所, dan dua asbak berdiri (seukuran orang di mode 3D)"""
+    g = r.G(50, 60, kelas="occ")
+    for a in (-4.2, -1.4, 1.4, 4.2):
+        g.kotak("logam", a, 1.2, 0, .16, .16, 3.9)
+    for a in (-2.8, 0, 2.8):
+        g.kotak("kacabening", a, 1.2, .35, 2.6, .06, 2.7)
+    for a in (-4.2, 4.2):
+        g.kotak("logam", a, -1.2, 0, .16, .16, 2.6), g.kotak("kacabening", a, 0, .35, .06, 2.2, 2.1)
+    g.kotak("hijautoko", 0, .9, 3.8, 8.9, 1.7, .2), g.kotak("nasi", 0, .02, 3.45, 8.9, .1, 1), g.tulis("喫煙所", .7, -.06, 3.92, .8, "hitam")
+    kota.cakram(g, "tomat", -2.6, -.02, 3.95, .42), kota.cakram(g, "nasi", -2.6, -.1, 3.95, .31), g.kotak("hitam", -2.7, -.17, 3.9, .4, .04, .1), g.kotak("jingga", -2.42, -.17, 3.9, .1, .04, .1)
+    for a in (-2, 2):
+        g.tiang("besi", a, -.2, 0, .38, .1, n=16), g.tiang("logam", a, -.2, .1, .26, 1.15, n=16), g.tiang("karet", a, -.2, 1.25, .34, .12, n=16), g.tiang("krem", a, -.2, 1.36, .25, .03, n=16)
+    g.selesai()
+
+
 MODEL = {
+    "rokok": tempat_rokok,
     "angsa": lambda: fuji.angsa(50, 60, 0, 1.3), "korsel": lambda: taman.korsel(50, 60), "cangkir": lambda: taman.tulip_cup(50, 60), "roket": lambda: taman.roket_putar(50, 60),
     "perahu": lambda: taman.perahu(50, 60, "#4fae92", 0, 1), "mobil": lambda: kota.mobil(50, 60, "tomat", 0, .8), "bus": lambda: kota.bus(50, 60, .8, 0),
     "sepeda": lambda: kota.sepeda(50, 60, "tomat"), "becak": lambda: asakusa.becak(50, 60), "bianglala": lambda: pelabuhan.bianglala(50, 60),
@@ -235,6 +252,9 @@ def ekspor_model(nama):
     r.siap()
     r.TINGGI = None
     kota.bahan_kota(), taman.bahan_taman()
+    if nama == "rokok":
+        import ruang
+        ruang.bahan_ruang() if hasattr(ruang, "bahan_ruang") else None
     MODEL[nama]()
     V, F, W, T = gabung([o for o in bpy.data.objects if o.type in ("MESH", "FONT")])
     x, y = r.dunia(50, 60, 0)
