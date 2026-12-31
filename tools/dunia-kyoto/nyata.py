@@ -1,13 +1,18 @@
 """Data peta asli (c) OpenStreetMap contributors (ODbL), untuk dipakai pembuat peta Dunia.
 
-  python3 nyata.py ringkas <folder .osm> ueno   -> nyata/ueno.json.gz (diambil dari api.openstreetmap.org/api/0.6/map)
+  python3 nyata.py ambil <folder kerja> <nama>...  -> unduh dari api.openstreetmap.org lalu ringkas ke nyata/<nama>.json.gz
   python3 nyata.py denah ueno <keluar.png>      -> gambar denah untuk dicocokkan
 Koordinat: meter dari PUSAT, x ke timur, y ke utara."""
 import glob, gzip, json, math, os, sys
 import xml.etree.ElementTree as ET
 
 DI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nyata")
-PUSAT = {"ueno": (35.71450, 139.77350)}
+# (lintang, bujur) pusat tiap kawasan
+PUSAT = {"ueno": (35.71450, 139.77350), "asakusa": (35.71250, 139.79650), "skytree": (35.71000, 139.81070), "akihabara": (35.70000, 139.77200),
+         "ameyoko": (35.70900, 139.77470), "shibuya": (35.65930, 139.70100), "shinjuku": (35.69250, 139.70100), "harajuku": (35.67250, 139.70250),
+         "tokyotower": (35.65800, 139.74650), "tsukiji": (35.66550, 139.77050), "ikebukuro": (35.73000, 139.71300), "odaiba": (35.62750, 139.77600),
+         "ochanomizu": (35.70050, 139.76500), "yushima": (35.70780, 139.76850), "nezu": (35.72050, 139.76200), "otemachi": (35.68200, 139.76400)}
+SETENGAH = (450, 350)   # setengah lebar dan tinggi kotak unduhan, meter
 KUNCI = ("building", "highway", "railway", "natural", "water", "waterway", "leisure", "tourism", "amenity", "historic", "man_made", "barrier", "shop", "landuse")
 SIMPAN = KUNCI + ("name", "name:en", "name:ja", "height", "building:levels", "bridge", "tunnel", "layer", "area", "species", "genus", "leaf_type", "artwork_type", "religion")
 
@@ -85,6 +90,27 @@ def persen(peta, p):
     return (p[0] - x0) / (x1 - x0) * 100, (y1 - p[1]) / (y1 - y0) * 100
 
 
+def ambil(kerja, nama, ubin=2):
+    import subprocess, time
+    lat0, lon0 = PUSAT[nama]
+    dx, dy = SETENGAH[0] / (111320 * math.cos(math.radians(lat0))), SETENGAH[1] / 110950
+    folder = os.path.join(kerja, nama)
+    os.makedirs(folder, exist_ok=True)
+    for i in range(ubin):
+        for j in range(ubin):
+            bb = ",".join(f"{v:.5f}" for v in (lon0 - dx + 2 * dx * i / ubin, lat0 - dy + 2 * dy * j / ubin, lon0 - dx + 2 * dx * (i + 1) / ubin, lat0 - dy + 2 * dy * (j + 1) / ubin))
+            for coba in range(4):
+                if subprocess.run(["curl", "-sSf", "-m", "120", "-A", "map-fetch/1.0", "https://api.openstreetmap.org/api/0.6/map?bbox=" + bb, "-o", f"{folder}/u{i}{j}.osm"]).returncode == 0:
+                    break
+                time.sleep(15 * (coba + 1))
+            else:
+                if ubin < 8:
+                    return ambil(kerja, nama, ubin * 2)
+                raise SystemExit(f"{nama}: gagal mengunduh {bb}")
+            time.sleep(1)
+    ringkas(folder, nama)
+
+
 def denah(nama, keluar, skala=1.6):
     from PIL import Image, ImageDraw, ImageFont
     data = muat(nama)
@@ -125,7 +151,9 @@ def denah(nama, keluar, skala=1.6):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "ringkas":
-        ringkas(sys.argv[2], sys.argv[3])
+    if sys.argv[1] == "ambil":
+        for n in sys.argv[3:]:
+            print(n, end=" ", flush=True)
+            ambil(sys.argv[2], n)
     else:
         denah(sys.argv[2], sys.argv[3])
