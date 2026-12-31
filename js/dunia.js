@@ -376,18 +376,32 @@ export const SCENES = {
       { x: 34.0, y: 48.0, aksi: "info", label: "Meja berdua 席", kata: [["二人です。", "Futari desu.", "Kami berdua."], ["窓の近くの席がいいです。", "Mado no chikaku no seki ga ii desu.", "Saya mau kursi dekat jendela."], ["お水のおかわりをお願いします。", "O-mizu no okawari o onegai shimasu.", "Minta tambah air putih lagi."]] },
     ],
   },
-  ueno: {
-    bg: "sendagi/ueno", varian: "musim", ratio: "1344/756", luas: 2100, dekat: 1, jumlah: 9, nama: "Taman Ueno · Kolam Shinobazu", spawn: [21, 93], spawnDari: { nezu: [48, 11], ameyoko: [94, 94] }, induk: "kerajaan", warga: WARGA.kerajaan,
+  ueno: {   // denah asli: tools/dunia-kyoto/ueno.py
+    bg: "sendagi/ueno", varian: "musim", ratio: "1344/756", luas: 2400, dekat: 1, jumlah: 9, nama: "Ueno · Kolam Shinobazu", spawn: [59, 58], spawnDari: { uenoutara: [59, 5], ameyoko: [68.5, 66] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 96, y: 94, aksi: "masuk", ke: "ameyoko", label: "Jalan ke Ameyoko アメ横" },   // pasar di bawah rel, arah Okachimachi
-      { x: 48, y: 5.5, aksi: "masuk", ke: "nezu", label: "Ke Nezu" },
-      { x: 18, y: 92.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("ueno") },
-      { x: 38, y: 50, aksi: "info", label: "Balai Benten 弁天堂", kata: [["このお寺は古いです。", "Kono o-tera wa furui desu.", "Kuil ini tua."]] },
-      { x: 66, y: 71, aksi: "info", label: "Sewa perahu 貸ボート", kata: [["ボートに乗りましょう。", "Bōto ni norimashō.", "Ayo naik perahu."], ["一時間いくらですか。", "Ichijikan ikura desu ka.", "Satu jam berapa?"]] },
-      { x: 27, y: 70, aksi: "info", label: "Teratai 蓮", kata: [["夏に蓮の花が咲きます。", "Natsu ni hasu no hana ga sakimasu.", "Bunga teratai mekar di musim panas."], ["不忍池はとても広いです。", "Shinobazu no ike wa totemo hiroi desu.", "Kolam Shinobazu sangat luas."]] },
-      { x: 89, y: 56, aksi: "info", label: "Patung samurai 銅像", kata: [["この人は誰ですか。", "Kono hito wa dare desu ka.", "Orang ini siapa?"]] },
-      { x: 78, y: 91, aksi: "info", label: "Warung dango", kata: [["お団子を二本ください。", "O-dango o nihon kudasai.", "Minta dua tusuk dango."]] },
-      { x: 80, y: 40, aksi: "route", route: "peta", label: "Wisata Jepang" },
+      { x: 68.3, y: 63, aksi: "masuk", ke: "ameyoko", label: "Jalan ke Ameyoko アメ横" },
+      { x: 59, y: 3, aksi: "masuk", ke: "uenoutara", label: "Ke Taman Museum Ueno 上野公園" },
+      { x: 59, y: 57.5, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("ueno") },
+      { x: 28.5, y: 48.5, aksi: "info", label: "Balai Benten 弁天堂", kata: [["このお寺は古いです。", "Kono o-tera wa furui desu.", "Kuil ini tua."]] },
+      { x: 20, y: 43, aksi: "info", label: "Sewa perahu 貸ボート", kata: [["ボートに乗りましょう。", "Bōto ni norimashō.", "Ayo naik perahu."], ["一時間いくらですか。", "Ichijikan ikura desu ka.", "Satu jam berapa?"]] },
+      { x: 43, y: 62, aksi: "info", label: "Teratai 蓮", kata: [["夏に蓮の花が咲きます。", "Natsu ni hasu no hana ga sakimasu.", "Bunga teratai mekar di musim panas."], ["不忍池はとても広いです。", "Shinobazu no ike wa totemo hiroi desu.", "Kolam Shinobazu sangat luas."]] },
+      { x: 62, y: 52, aksi: "info", label: "Patung Saigo 西郷さん", kata: [["この人は誰ですか。", "Kono hito wa dare desu ka.", "Orang ini siapa?"]] },
+      { x: 26.3, y: 51.5, aksi: "info", label: "Warung dango", kata: [["お団子を二本ください。", "O-dango o nihon kudasai.", "Minta dua tusuk dango."]] },
+      { x: 57.7, y: 52.5, aksi: "route", route: "peta", label: "Wisata Jepang" },
+    ],
+  },
+  uenoutara: {
+    bg: "sendagi/uenoutara", varian: "musim", ratio: "1344/756", luas: 2400, dekat: 1, jumlah: 9, nama: "Ueno · Taman Museum", spawn: [55, 94], spawnDari: { ueno: [55, 94], nezu: [6, 30] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    titik: [
+      { x: 55, y: 97, aksi: "masuk", ke: "ueno", label: "Ke Kolam Shinobazu 不忍池" },
+      { x: 3, y: 30, aksi: "masuk", ke: "nezu", label: "Ke Nezu 根津" },
+      { x: 67, y: 63, aksi: "info", label: "Air mancur besar 大噴水", kata: [["噴水がきれいですね。", "Funsui ga kirei desu ne.", "Air mancurnya cantik, ya."]] },
+      { x: 83, y: 30, aksi: "info", label: "Museum Nasional 東京国立博物館", kata: [["博物館は何時までですか。", "Hakubutsukan wa nan-ji made desu ka.", "Museumnya buka sampai jam berapa?"]] },
+      { x: 73, y: 86, aksi: "info", label: "Museum Seni Barat 美術館", kata: [["美術館で絵を見ます。", "Bijutsukan de e o mimasu.", "Saya melihat lukisan di museum seni."]] },
+      { x: 85, y: 72, aksi: "info", label: "Museum Sains 科学博物館", kata: [["大きいくじらですね。", "Ōkii kujira desu ne.", "Paus yang besar, ya."]] },
+      { x: 44, y: 73, aksi: "info", label: "Gerbang kebun binatang 上野動物園", kata: [["大人一枚ください。", "Otona ichimai kudasai.", "Minta satu tiket dewasa."]] },
+      { x: 18, y: 87, aksi: "info", label: "Kuil Toshogu 東照宮", kata: [["金色の門です。", "Kin'iro no mon desu.", "Ini gerbang emas."]] },
+      { x: 31, y: 82, aksi: "info", label: "Pagoda lima tingkat 五重塔", kata: [["あの塔は高いですね。", "Ano tō wa takai desu ne.", "Menara itu tinggi, ya."]] },
     ],
   },
   /* Tokyo ramai: Shibuya & Shinjuku (model: tools/dunia-kyoto/shibuya.py), dicapai dengan bus dari Sendagi, saling terhubung dengan kereta */
@@ -577,11 +591,11 @@ export const SCENES = {
   ]),
   /* ---- jalur Chiyoda: Sendagi → Nezu → Yushima → Shin-Ochanomizu → Otemachi (Tokyo). Jalan kaki lewat tepi kiri/kanan, atau naik kereta bawah tanah dari pintu stasiun ---- */
   nezu: {
-    bg: "sendagi/nezu", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Nezu", spawn: [4, 58.5], spawnDari: { kerajaan: [4, 58.5], yushima: [96, 58.5], ueno: [60, 95], kuyaku: [91, 95], ochanomizu: [45.5, 58], otemachi: [45.5, 58] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/nezu", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Nezu", spawn: [4, 58.5], spawnDari: { kerajaan: [4, 58.5], yushima: [96, 58.5], uenoutara: [60, 95], kuyaku: [91, 95], ochanomizu: [45.5, 58], otemachi: [45.5, 58] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 1.5, y: 58.5, aksi: "masuk", ke: "kerajaan", label: "Jalan ke Sendagi 千駄木" },
       { x: 98.5, y: 58.5, aksi: "masuk", ke: "yushima", label: "Jalan ke Yushima 湯島" },
-      { x: 60, y: 98, aksi: "masuk", ke: "ueno", label: "Jalan ke Ueno 上野" },
+      { x: 60, y: 98, aksi: "masuk", ke: "uenoutara", label: "Jalan ke Ueno 上野" },
       { x: 45.5, y: 55.5, aksi: "kelas", label: "Stasiun Nezu 根津駅", tanya: "Naik kereta Chiyoda ke mana?", menu: chiyoda("nezu") },
       { x: 74, y: 71.5, aksi: "kelas", label: "Stasiun Nezu 根津駅", tanya: "Naik kereta Chiyoda ke mana?", menu: chiyoda("nezu") },
       /* tempat urusan sehari-hari: percakapan langkah demi langkah di dunia-kota.js */
@@ -1134,7 +1148,7 @@ function masukScene(id, dariId) {
       <span class="dn-nm dn-nm-me" id="nm-dn-me"><b>${esc(namaSaya())}</b><i>${jadiKing() ? "👑 KING SSW" : esc(levelSaya())}</i></span>
     </div></div>
     ${cuaca && cuaca !== "panas" ? `<div class="dn-cuaca dn-${cuaca}" aria-hidden="true"></div>` : ""}
-    ${id === "kerajaan" ? `<a class="dn-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data peta © OpenStreetMap contributors</a>` : ""}
+    ${["kerajaan", "ueno", "uenoutara"].includes(id) ? `<a class="dn-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data peta © OpenStreetMap contributors${id === "kerajaan" ? "" : ", Overture Maps Foundation"}</a>` : ""}
     <div class="dn-bar"><b>${esc(sc.nama)}</b><span style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn sm ghost" style="padding:5px 10px;min-height:32px;font-size:12px;" onclick="DN.peta3d()" aria-label="Buka peta Jepang">🗾 Peta</button>${CERITA_KOMIK[id] ? `<button type="button" class="btn sm ghost" style="padding:5px 10px;min-height:32px;font-size:12px;" onclick="DN.komik('${id}')" aria-label="Putar komik POV kota ini">🎬 Komik</button>` : ""}<button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></span></div>
     <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" data-r="${sc.ratio.split("/").reduce((a, b) => a / b)}" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${bg}')">${sc.titik.map((t, i) => adaKotak(sc, t) ? `<button type="button" class="dn-mini-ttk" data-i="${i}" style="left:${t.x}%;top:${t.y}%" aria-label="${esc(labelId(t.nama || t.label))}"></button>` : "").join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b><div class="dn-mini-pop" id="dn-mini-pop" hidden></div></div>${TOMBOL_ZOOM}<small>Cubit atau + untuk memperbesar · ketuk kotak kuning atau tujuanmu · ketuk di luar untuk menutup</small></div>
     ${Hidup.tombol()}
@@ -1242,7 +1256,7 @@ function masukScene(id, dariId) {
 }
 
 /* huruf di kartu layar muat */
-const KANJI = { nezu: "根", kuyaku: "区", gakuen: "学", rumahsakit: "病", pemadam: "消", kantorpos: "郵", kuyakusho: "役", fudousan: "家", tk: "幼", sd: "小", smp: "中", sma: "高", pachinko: "玉", diskotik: "踊", sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", halaman: "寮", kamar: "室", klinik: "医", kafe: "珈", ueno: "桜", tokyotower: "塔", akihabara: "電", asakusa: "雷", haneda: "空", bandara: "着", shibuya: "渋", shinjuku: "宿", sudou: "園", lapakbuku: "本", serbaada: "店", konbini: "店", kerajaan: "都", miyako: "王", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺", stasiun: "駅", gamecenter: "遊", elektronik: "電", manga: "漫", maid: "茶", depato: "百", bioskop: "映", oleholeh: "産", dek: "眺", aulakuil: "堂", koban: "交", rumahwarga: "家", izakaya: "飲", bunga: "花", musik: "音", apotek: "薬", roti: "麦", karaoke: "歌", kantor: "社", harajuku: "原", ameyoko: "市", skytree: "塔", tsukiji: "魚", ikebukuro: "池", odaiba: "湾", yokohama: "浜", kamakura: "鎌", fuji: "富", kinkakuji: "金", fushimi: "稲", nara: "鹿", dotonbori: "食", osakajo: "城", miyajima: "宮", yushima: "湯", ochanomizu: "茶", otemachi: "手", taman1: "楽", taman2: "楽", taman3: "楽", taman4: "楽", supermarket: "店", sento: "湯", sushi: "寿", bank: "銀" };
+const KANJI = { nezu: "根", kuyaku: "区", gakuen: "学", rumahsakit: "病", pemadam: "消", kantorpos: "郵", kuyakusho: "役", fudousan: "家", tk: "幼", sd: "小", smp: "中", sma: "高", pachinko: "玉", diskotik: "踊", sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", halaman: "寮", kamar: "室", klinik: "医", kafe: "珈", ueno: "桜", uenoutara: "博", tokyotower: "塔", akihabara: "電", asakusa: "雷", haneda: "空", bandara: "着", shibuya: "渋", shinjuku: "宿", sudou: "園", lapakbuku: "本", serbaada: "店", konbini: "店", kerajaan: "都", miyako: "王", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺", stasiun: "駅", gamecenter: "遊", elektronik: "電", manga: "漫", maid: "茶", depato: "百", bioskop: "映", oleholeh: "産", dek: "眺", aulakuil: "堂", koban: "交", rumahwarga: "家", izakaya: "飲", bunga: "花", musik: "音", apotek: "薬", roti: "麦", karaoke: "歌", kantor: "社", harajuku: "原", ameyoko: "市", skytree: "塔", tsukiji: "魚", ikebukuro: "池", odaiba: "湾", yokohama: "浜", kamakura: "鎌", fuji: "富", kinkakuji: "金", fushimi: "稲", nara: "鹿", dotonbori: "食", osakajo: "城", miyajima: "宮", yushima: "湯", ochanomizu: "茶", otemachi: "手", taman1: "楽", taman2: "楽", taman3: "楽", taman4: "楽", supermarket: "店", sento: "湯", sushi: "寿", bank: "銀" };
 
 /* jarak untuk ketukan dekat pintu: persen y dibobot 1,5 karena peta lebih lebar daripada tinggi */
 const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;

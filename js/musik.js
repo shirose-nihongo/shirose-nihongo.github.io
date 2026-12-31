@@ -238,7 +238,7 @@ const HALAMAN = [
 const PETA = [
   [/^kerajaan$/, "sendagi_siang", "sendagi_malam", "musim", "batu"],
   [/^halaman$/, "sendagi_siang", "sendagi_malam", "musim", "tanah"],
-  [/^(ueno|sudou)$/, "taman", "sendagi_malam", "musim", "tanah"],
+  [/^(ueno|uenoutara|sudou)$/, "taman", "sendagi_malam", "musim", "tanah"],
   [/^nezu$/, "taman", "sendagi_malam", "musim", "batu"],
   [/^(kuyaku|gakuen)$/, "sendagi_siang", "sendagi_malam", "musim", "batu"],
   [/^(tk|sd|smp|sma)$/, "sekolah", "sekolah", null, "kayu"],
