@@ -8,7 +8,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   const pg = await br.newPage({ viewport }), cek = (y, n) => ok(y, nama + ": " + n), foto = (n) => G && pg.screenshot({ path: `${G}/${nama}-${n}.png` });
   pg.on("pageerror", e => cek(false, e.message)); pg.setDefaultTimeout(60000); await pg.goto(B + "bio.html");
   await pg.evaluate(async ([B, css]) => {
-    localStorage.clear(); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};
+    localStorage.clear(); localStorage.setItem("shirose-tokyo-main", "0"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};   // peta biasa; permainannya diuji test-dunia-tokyo.mjs
     const m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai();
   }, [B, css]);
   await pg.waitForSelector("#dn-awal [data-k]"); await pg.waitForSelector(".dn-muat", { state: "detached" }); await pg.waitForSelector("#dn-awal .dna-pin"); await pg.waitForTimeout(4000); await foto("1pilih");

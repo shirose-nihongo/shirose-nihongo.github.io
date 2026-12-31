@@ -5,6 +5,7 @@ PWA belajar bahasa Jepang + game "Dunia". JavaScript murni (ES module), tanpa bu
 ## Kode
 - `js/dunia*.js` = dunia & peta, `js/main-*.js` = mini game dan mode 3D, `js/karakter-*.js` = karakter 3D. three.js r180 ada di `js/vendor/`.
 - File js/css yang berubah harus dapat tag `?v=` baru: `python3 tools/dunia-kyoto/naik.py <tag>`. Kalau `main` sudah lebih maju, naikkan juga `CACHE` di `sw.js`.
+- `js/main-tokyo*.js` = game Tokyo di layar awal, `js/main-musim.js` = musim 3D. Berkas di `assets/dunia/3d/` dibuat Blender lewat `tools/dunia-kyoto/ekspor3d.py`, jangan disunting tangan.
 - `data/` berisi materi pelajaran, bukan data balancing game: jangan ganti nama atau struktur filenya.
 
 ## Tes
