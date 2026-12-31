@@ -763,3 +763,17 @@ p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0
 @media (max-width:700px){.dn-tiga .dn-act,.dn-tiga .dn-act.naik{left:152px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 84px);display:flex;flex-direction:column;gap:6px;align-items:flex-end}}
 @media (max-width:700px),(pointer:coarse){.dn-tiga .dn-hint{display:none}}
 @media (hover:hover) and (pointer:fine){#dn-3d .mn-stik{display:none}}
+
+/* pemilih mode: kartu dengan cuplikan bergerak */
+.dn-dlg.dn-mode{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(94%,720px);max-height:88%}
+.dn-mode-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.dn-mode-g button{display:flex;flex-direction:column;gap:3px;padding:0 0 8px;border:3px solid #d9c39a;border-radius:12px;background:#fff;color:#3b2a14;text-align:left;font:inherit;cursor:pointer;overflow:hidden}
+.dn-mode-g img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#e9dcc0}
+.dn-mode-g :is(b,small){padding:0 9px}.dn-mode-g small{line-height:1.35}
+.dn-mode-g button.kini{border-color:#c8325a}
+.dn-mode-g button:hover{border-color:#ef6a9a}.dn-mode-g button:focus-visible{outline:3px solid #ef6a9a;outline-offset:2px}
+@media (max-width:560px){.dn-mode-g{grid-template-columns:repeat(2,1fr)}}
+.dn-tiga.dn-sikap .dn-dlg{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-height:50%}
+.dn-tiga.dn-sikap .dn-act{display:none}
+@media (min-width:700px),(orientation:landscape){.dn-tiga.dn-sikap .dn-dlg{left:auto;right:max(3%,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);width:min(46%,460px);max-height:94%}}
+@media (max-height:520px){.dn-mode small{display:none}}

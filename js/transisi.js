@@ -1,4 +1,5 @@
-/* Transisi kartu (kanji + zoom) untuk SEMUA perpindahan halaman: JFT, JLPT, SSW, Kana, Kaiwa, dst. Dunia punya kartunya sendiri. */
+/* Transisi kartu (kanji + zoom) untuk perpindahan halaman: JFT, JLPT, SSW, Kana, Kaiwa, dst. Dunia punya kartunya sendiri.
+ * Paling awal tanpa kartu: halaman pertama sesudah masuk, dan pindah dari layar "Mau ke mana hari ini?" (pilih-tujuan.js menyetel __langsung). */
 const KJ = {
   home: ["家", "Beranda"], "pilih-level": ["道", "Pilih Materi"], jft: ["試", "JFT Basic"], jlpt: ["級", "JLPT"], ssw: ["労", "SSW"], "ssw-peta": ["労", "SSW"],
   kana: ["仮名", "Kana"], kaiwa: ["話", "Kaiwa"], kanji: ["漢字", "Kanji"], profile: ["人", "Profil"], shop: ["店", "Toko"], misi: ["任", "Misi"],
@@ -12,7 +13,7 @@ export function pasangTransisi() {
   const asli = window.route; if (!asli || asli.__transisi) return;
   const baru = function (path, ...r) {
     const p = String(path || "home"), seg = p.split("/")[0];
-    if (seg !== "dunia" && p !== window._curPath && !matchMedia("(prefers-reduced-motion: reduce)").matches) kartu(p);
+    if (window._curPath && !/^login/.test(window._curPath) && !window.__langsung && !document.getElementById("tj-ov") && seg !== "dunia" && p !== window._curPath && !matchMedia("(prefers-reduced-motion: reduce)").matches) kartu(p);
     return asli.call(this, path, ...r);
   };
   baru.__transisi = true; window.route = baru;

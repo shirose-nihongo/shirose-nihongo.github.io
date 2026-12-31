@@ -1,29 +1,34 @@
 /* =====================================================================
- * RINTANGAN dunia: area yang tidak boleh ditembus. Kisinya dari model 3D (KISI_KYOTO di dunia-kyoto.js), didaftarkan ke GRID oleh dunia.js.
+ * RINTANGAN dunia: area yang tidak boleh ditembus: bangunan besar, pagar, dan air. Kisinya dari model 3D (dunia-langkah.js), didaftarkan ke GRID oleh dunia.js.
  * Semua koordinat dalam persen gambar peta (x kanan, y bawah).
  * ===================================================================== */
 /* true bila titik kaki (x%, y%) menabrak rintangan di scene itu */
-export const GRID = {};   // peta luar (dunia-kyoto.js) mendaftarkan fungsi tabrakannya di sini
-export function terhalang(scene, x, y) {
-  return GRID[scene] ? GRID[scene](x, y) : false;
+export const GRID = {};   // fungsi tabrakan tiap peta (x, y, tiga)
+/* mode 3D: hanya tapak bangunan yang menghalangi. Mode atas: seluruh siluetnya, karena karakter digambar di atas gambar peta */
+let tiga = false;
+export const pakai3D = (v) => { tiga = !!v; };
+export function terhalang(scene, x, y, t = tiga) {
+  return GRID[scene] ? GRID[scene](x, y, t) : false;
 }
 
-/* titik bebas terdekat dari (x, y) — dipakai untuk tempat muncul */
+/* titik bebas terdekat dari (x, y) — dipakai untuk tempat muncul dan tempat beraksi, jadi selalu yang bebas di kedua mode */
 export function bebas(scene, x, y) {
-  if (!terhalang(scene, x, y)) return { x, y };
+  if (!terhalang(scene, x, y, false)) return { x, y };
   for (let r = 1; r < 60; r++) for (let a = 0; a < 360; a += 15) {
     const nx = x + Math.cos(a * Math.PI / 180) * r, ny = y + Math.sin(a * Math.PI / 180) * r * .8;
-    if (nx > 3 && nx < 97 && ny > 4 && ny < 97 && !terhalang(scene, nx, ny)) return { x: nx, y: ny };
+    if (nx > 3 && nx < 97 && ny > 4 && ny < 97 && !terhalang(scene, nx, ny, false)) return { x: nx, y: ny };
   }
   return { x, y };
 }
 /* Peta tidak berubah, jadi hasil terhalang() disimpan: kisi kasar 1% untuk BFS. */
 const _M = {};
-const memo = (scene) => _M[scene] ??= { c: new Int8Array(101 * 101) };
+const memo = (scene) => _M[scene + tiga] ??= { c: new Int8Array(101 * 101) };
 const bebasKasar = (scene, cx, cy) => { const m = memo(scene), k = cy * 101 + cx; return m.c[k] || (m.c[k] = terhalang(scene, cx, cy) ? 2 : 1); };
-const lurus = (scene, a, b) => {   // tiap 0,1%: kotak kisi tabrakan selebar 0,5%, jadi tiang tertipis pun terdeteksi
-  const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / .1);
-  for (let i = 1; i < n; i++) if (terhalang(scene, a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n)) return false;
+const lurus = (scene, a, b) => {   // tepat: diperiksa satu kali di tiap petak kisi (200 x 112) yang dilewati garisnya, jadi sudut setipis apa pun terdeteksi
+  const dx = b.x - a.x, dy = b.y - a.y, t = [0, 1];
+  for (const [p, d, n] of [[a.x, dx, 2], [a.y, dy, 1.12]]) if (d) { const lo = Math.min(p, p + d) * n, hi = Math.max(p, p + d) * n; for (let k = Math.floor(lo) + 1; k < hi; k++) t.push((k / n - p) / d); }
+  t.sort((p, q) => p - q);
+  for (let i = 1; i < t.length; i++) { for (const m of [(t[i] + t[i - 1]) / 2, i < t.length - 1 ? t[i] : .5]) if (terhalang(scene, a.x + dx * m, a.y + dy * m)) return false; }
   return true;
 };
 

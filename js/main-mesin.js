@@ -3,7 +3,7 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270110a";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270111a";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
@@ -110,7 +110,7 @@ const asapTex = () => _asap ||= kanvas(128, 128, (x) => { const g = x.createRadi
 /* ---------- pemuat model peta & kendaraan ---------- */
 const _b = new Map();
 const buka = (u) => { if (!_b.has(u)) { const p = fetch(u).then(r => { if (!r.ok) throw Error(r.status + " " + u); return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }); p.catch(() => _b.delete(u)); _b.set(u, p); if (_b.size > 6) _b.delete(_b.keys().next().value); } return _b.get(u); };
-const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270110a";
+const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270111a";
 const kepala = (b) => { const n = new DataView(b).getUint32(0, true); return [JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), 4 + n]; };
 /* musim: "" = benda tanpa salju (ruangan, kendaraan). Tanda 6 x nomor jenis = tumbuhan, warnanya dari palet musim */
 function bahanPeta(malam, musim) {
