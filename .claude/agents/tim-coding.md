@@ -21,14 +21,13 @@ Cara kerja:
 
 Skill lokal tambahan (pakai hanya yang cocok dengan stack proyek; jangan muat semuanya):
 - Audit menyeluruh: `audit`, `repo-security-review`, `full-review`, `owasp-security`
-- Auth dan akses: `auth`, `better-auth-security`, `oauth-oidc-security`, `privilege-escalation`, `multi-tenant-isolation`
-- Database: `database`, `postgres-security`, `prisma-security`, `convex-security`, `data-access`, `data-integrity`
-- API dan web: `api-surface`, `web-vulns`, `rate-limiting`, `proxy-trust`, `webhook-security`, `realtime-security`, `rich-text-security`, `object-storage-security`
+- Auth dan akses: `auth`, `oauth-oidc-security`, `privilege-escalation`
+- Database: `database`, `data-access`, `data-integrity`
+- API dan web: `api-surface`, `web-vulns`, `rate-limiting`, `proxy-trust`, `webhook-security`, `realtime-security`, `object-storage-security`
 - Rahasia, dependensi, kripto, log: `secrets`, `supply-chain`, `framework-versions`, `cryptography`, `logging-monitoring`
-- Deploy dan infra: `deployment`, `cloudflare-workers-security`, `ci-cd-security`, `docker-security`, `kubernetes-security`, `iac-security`
-- Bahasa dan platform: `python-web-security`, `php-security`, `react-native-security`, `expo-security`, `discord-bot-security`, `fivem-security`
-- AI, agent, pembayaran: `ai-integration`, `mcp-agent-security`, `payments`, `revenuecat-security`
-- Animasi web: `gsap-core`, `gsap-scrolltrigger`, `gsap-performance`, `gsap-react`
+- Deploy dan infra: `deployment`, `cloudflare-workers-security`, `ci-cd-security`
+- AI, agent, pembayaran: `ai-integration`, `payments`
+- Animasi web: `gsap-core`, `gsap-scrolltrigger`, `gsap-performance`
 - Three.js: mulai dari `threejs-fundamentals`; lambat: `threejs-performance`; hasil render salah: `threejs-errors-rendering`; model: `threejs-loaders`, `threejs-asset-pipeline`
 - Tes: `webapp-testing`, `front-end-test`, `dynamic-verification` (hanya ke aplikasi milik sendiri)
 

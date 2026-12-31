@@ -28,12 +28,3 @@ dist/
 .dev.vars.*
 *.pem
 service-account*.json
-
-# Catatan sesi & setelan pribadi Game Studios
-project.local.yaml
-CLAUDE.local.md
-.claude/settings.local.json
-.claude/agent-memory/
-.claude/worktrees/
-production/session-logs/
-production/session-state/
