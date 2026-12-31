@@ -3,9 +3,10 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
+import { PARKIR } from "./data-parkir.js?v=20270108g";
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20261230h";
-import { rangka } from "./karakter-rangka.js?v=20261231c";
+import { karakter3D, mutu } from "./karakter-3d.js?v=20270108g";
+import { rangka } from "./karakter-rangka.js?v=20270108g";
 import { furi } from "./dunia-label.js?v=20261231c";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 export { THREE };
@@ -130,9 +131,14 @@ function geometri(b) {
 /** satu benda (mobil, angsa, …); alasnya di y = 0, menghadap +x */
 export async function model(nama, malam = false) { const [g, s] = geometri(await buka(D3 + "m-" + nama + ".bin" + VER)), m = new THREE.Mesh(g, bahanPeta(malam, false)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return kumpul(m); }
 /** peta utuh → { grup, tinggi(x, z), air: y permukaan air } */
+/* sepeda parkir disamakan ukurannya dengan sepeda pemain (roda 1,2 satuan), berputar di tempatnya masing-masing */
+function kecilkanParkir(g, s, L) {
+  if (!L) return; const p = g.attributes.position, D = L.map(([x, z, a, h]) => ({ x: x / s, z: z / s, c: Math.cos(a), n: Math.sin(a), u: h * 1.52 / s, v: h * .6 / s, t: h * 2.1 / s, k: 1.2 / h }));
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); for (const d of D) { const dx = x - d.x, dz = z - d.z; if (y > d.t || Math.abs(dx) > d.u || Math.abs(dz) > d.u || Math.abs(dx * d.c + dz * d.n) > d.u || Math.abs(dz * d.c - dx * d.n) > d.v) continue; p.setXYZ(i, d.x + dx * d.k, y * d.k, d.z + dz * d.k); break; } }
+}
 export async function peta(nama, { malam = false, air = -.75, bayangan = true, luas = 0 } = {}) {
   const v = VER, tl = new THREE.TextureLoader(), [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah.webp" + v)]);
-  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, true)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m);
+  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, true)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m);
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];
   for (let i = 0; i < n; i++) { pos.set([q[i * 4] / 64, q[i * 4 + 1] / 64, q[i * 4 + 2] / 64], i * 3); const gx = (i % k.nx) / (k.nx - 1) * 108 - 4, gy = Math.floor(i / k.nx) / (k.ny - 1) * 108 - 4; uv[i * 2] = gx / 100; uv[i * 2 + 1] = 1 - gy / 100; const a = .45 + .55 * q[i * 4 + 3] / 1000; w.fill(a * a, i * 3, i * 3 + 3); }
   for (let y = 0; y < k.ny - 1; y++) for (let x = 0; x < k.nx - 1; x++) { const a = y * k.nx + x; idx.push(a, a + k.nx, a + 1, a + 1, a + k.nx, a + k.nx + 1); }

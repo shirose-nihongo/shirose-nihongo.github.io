@@ -388,7 +388,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
   const main3D = (s, me, pulang) => {
     if (!bisa3D() || !kar) return false; if (memuat3D) return true; memuat3D = true;
     const w = W(), J = JENIS[s.j], k = s.kal || J.kal, balik = zoom(me), id = w.scene, mulai = Date.now(), tj = s.tj || [s.x, s.y - 4], sudah = () => { memuat3D = false; balik(); };
-    Promise.all([import("./main-mesin.js?v=20270107c"), J.wahana === 4 ? import("./main-kerja.js?v=20270107c") : J.wahana === 3 ? import("./main-ramai.js?v=20270107c") : J.wahana === 2 ? import("./main-seru.js?v=20270107c") : J.wahana ? import("./main-wahana.js?v=20270107c") : import("./main-dekat.js?v=20270107c")]).then(async ([M, G]) => {
+    Promise.all([import("./main-mesin.js?v=20270108g"), J.wahana === 4 ? import("./main-kerja.js?v=20270108g") : J.wahana === 3 ? import("./main-ramai.js?v=20270108g") : J.wahana === 2 ? import("./main-seru.js?v=20270108g") : J.wahana ? import("./main-wahana.js?v=20270108g") : import("./main-dekat.js?v=20270108g")]).then(async ([M, G]) => {
       await new Promise(ok => setTimeout(ok, Math.max(0, 600 - (Date.now() - mulai)))); if (W() !== w || w.scene !== id) return sudah();
       const f = (G.WAHANA || G.SERU || G.RAMAI || G.KERJA || G.DEKAT)[s.j], src = gambar(id);
       await M.buka3D({ ikon: J.ikon, judul: J.judul, nama: s.j === "lampu" ? "Lampu" : J.tombol, kal: s.j === "lampu" ? null : k, catatan: s.tera && J.tera ? J.tera : J.catatan, kar: kar(), teman: teman?.(id) || [], hemat: root()?.dataset.grafik === "hemat", malam: J.wahana && !!malam?.(), rasio: J.wahana ? 1.6 : 2,

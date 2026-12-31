@@ -1,11 +1,12 @@
 /* MAIN · JALAN — mode 3D Dunia: peta yang sama dilihat dari belakang karakter (atau dari matanya, atau dari atas).
  * Posisi pemain, warga, tombol, dan dialog tetap milik dunia.js (W.pos dalam persen gambar); modul ini hanya menggambar dan menggerakkan W.pos.
  * Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, buka3D, campur, dariPersen, jepit, kanvas, kePersen, kumpul, model } from "./main-mesin.js?v=20270107c";
-import { dunia } from "./main-wahana.js?v=20270107c";
+import { THREE, V, bidang, buka3D, campur, dariPersen, jepit, kanvas, kePersen, kumpul } from "./main-mesin.js?v=20270108g";
+import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270108g";
+import { warga3D } from "./karakter-warga.js?v=20270108g";
 import { JP, labelId } from "./dunia-label.js?v=20261231c";
 
-const SK = .62, U = Math.PI * 2, LARI = 7.5, GOWES = 13;
+const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
 const beda = (a, b) => { const d = (a - b) % U; return d > Math.PI ? d - U : d < -Math.PI ? d + U : d; };
 const SUDUT = ["belakang", "mata", "atas"], K_SUDUT = "shirose-dunia-sudut";
 
@@ -21,16 +22,20 @@ function papanPintu(label) {
 }
 
 /* benda padat untuk kamera: kotak-kotak .5 satuan dari segitiga modelnya. Kabel dan tiang tipis dilewati supaya kamera tidak tersentak.
- * Kembalian bebas(a, arah, jauh) = jarak yang bisa ditempuh kamera dari a sebelum mengenai tembok */
+ * Kembalian { bebas, pijak }: bebas(a, arah, jauh) = jarak yang bisa ditempuh kamera dari a sebelum mengenai tembok */
 function padat(P) {
-  const m = P.grup.children[0], g = m.geometry, p = g.attributes.position, ix = g.index.array, s = m.scale.x, N = 340, T = 44, isi = new Uint8Array(N * N * T), A = V(), B = V(), C = V(), e1 = V(), e2 = V(), q = V();
+  const m = P.grup.children[0], g = m.geometry, p = g.attributes.position, ix = g.index.array, s = m.scale.x, N = 340, T = 44, isi = new Uint8Array(N * N * T), lantai = new Float32Array(N * N).fill(-99), A = V(), B = V(), C = V(), e1 = V(), e2 = V(), q = V();
   const no = (x, y, z) => { const i = Math.floor(x * 2 + N / 2), j = Math.floor(y * 2 + 4), k = Math.floor(z * 2 + N / 2); return i < 0 || k < 0 || j < 0 || i >= N || k >= N || j >= T ? -1 : (k * N + i) * T + j; };
   for (let i = 0; i < ix.length; i += 3) {
     A.fromBufferAttribute(p, ix[i]).multiplyScalar(s); B.fromBufferAttribute(p, ix[i + 1]).multiplyScalar(s); C.fromBufferAttribute(p, ix[i + 2]).multiplyScalar(s); if (Math.min(A.y, B.y, C.y) > 18) continue;
-    e1.subVectors(B, A); e2.subVectors(C, A); const pj = Math.max(e1.length(), e2.length(), B.distanceTo(C)), luas = q.crossVectors(e1, e2).length(); if (luas / (pj || 1) < .16) continue;
-    const n = Math.min(400, Math.ceil(pj / .4)); for (let u = 0; u <= n; u++) for (let w = 0; w <= n - u; w++) { const k = no(A.x + (e1.x * u + e2.x * w) / n, A.y + (e1.y * u + e2.y * w) / n, A.z + (e1.z * u + e2.z * w) / n); if (k >= 0) isi[k] = 1; }
+    e1.subVectors(B, A); e2.subVectors(C, A); const pj = Math.max(e1.length(), e2.length(), B.distanceTo(C)), luas = q.crossVectors(e1, e2).length(); if (luas / (pj || 1) < .34) continue; const datar = Math.abs(q.y) > luas * .8, dasar = datar ? P.tinggi((A.x + B.x + C.x) / 3, (A.z + B.z + C.z) / 3) : 0, batas = dasar + (P.air != null && dasar < P.air ? 4.5 : 1.1);
+    const n = Math.min(400, Math.ceil(pj / .4)); for (let u = 0; u <= n; u++) for (let w = 0; w <= n - u; w++) { if (datar) { const y = A.y + (e1.y * u + e2.y * w) / n, i2 = Math.floor((A.x + (e1.x * u + e2.x * w) / n) * 2 + N / 2), k2 = Math.floor((A.z + (e1.z * u + e2.z * w) / n) * 2 + N / 2); if (y < batas && i2 >= 0 && k2 >= 0 && i2 < N && k2 < N && y > lantai[k2 * N + i2]) lantai[k2 * N + i2] = y; } const k = no(A.x + (e1.x * u + e2.x * w) / n, A.y + (e1.y * u + e2.y * w) / n, A.z + (e1.z * u + e2.z * w) / n); if (k >= 0) isi[k] = 1; }
   }
-  return (a, d, jauh) => { for (let t = .5; t < jauh + .4; t += .25) { const k = no(a.x + d.x * t, a.y + d.y * t, a.z + d.z * t); if (k >= 0 && isi[k]) return Math.max(.9, t - .55); } return jauh; };
+  const bebas = (a, d, jauh) => { for (let t = .5; t < jauh + .4; t += .25) { const k = no(a.x + d.x * t, a.y + d.y * t, a.z + d.z * t); if (k >= 0 && isi[k]) return Math.max(.9, t - .55); } return jauh; };
+  /* tinggi pijakan: tanah, atau trotoar / jembatan / dermaga di atasnya */
+  const L8 = [[3, 0], [2, 2], [0, 3], [-2, 2], [-3, 0], [-2, -2], [0, -3], [2, -2]], di = (i, k) => i >= 0 && k >= 0 && i < N && k < N ? lantai[k * N + i] : -99;   // alas tiang yang sempit tidak dihitung pijakan
+  const pijak = (x, z) => { const t = P.tinggi(x, z), i = Math.floor(x * 2 + N / 2), k = Math.floor(z * 2 + N / 2), l = di(i, k); return l > t && L8.filter(([a, b]) => di(i + a, k + b) > l - .4).length >= 4 ? l : t; };
+  return { bebas, pijak };
 }
 
 /* warga: lembar potret 8 arah x 3 langkah yang sama dengan mode atas, dipasang di papan tegak yang selalu menghadap kamera */
@@ -54,20 +59,28 @@ export async function bukaJalan(o) {
 }
 
 async function susun(S, o) {
-  const { W } = o, D = await dunia(S, o.peta, {}), P = D.P, O = await S.orang(), bebas = padat(P), pemain = new THREE.Group(), badan = new THREE.Group();
+  const { W } = o, D = await dunia(S, o.peta, o.laut ? { luas: 1 } : {}), P = D.P, O = await S.orang(), { bebas, pijak } = padat(P), pemain = new THREE.Group(), badan = new THREE.Group();
   O.grup.scale.setScalar(SK); badan.add(O.grup); pemain.add(badan); S.scene.add(pemain);
-  const santai = (t = 0) => { O.kanan.ke(-61, 121 + Math.abs(t) * 5, 8 - t * 34); O.kiri.ke(61, 121 + Math.abs(t) * 5, 8 + t * 34); }; santai();
+  const santai = (t = 0, k = 0) => { O.kanan.ke(-60 + k * 6, 121 + k * 12 + Math.max(0, -t) * 16, 8 - t * 40 + k * 8); O.kiri.ke(60 - k * 6, 121 + k * 12 + Math.max(0, t) * 16, 8 + t * 40 + k * 8); }; santai();   // tangan berlawanan dengan kaki
   const stik = S.kemudi([]); let sudut = localStorage.getItem(K_SUDUT) || "belakang"; if (!SUDUT.includes(sudut)) sudut = "belakang";
-  let h = Math.PI / 2, yaw = Math.PI / 2, dongak = .3, jauh = 8.2, tinggiAtas = 46, bebasGeser = 0, kaki = 0, ayun = 0, laju = 0, miring = 0, awal = true, sepeda = null, naik = false;
+  let h = Math.PI / 2, yaw = Math.PI / 2, dongak = .3, jauh = 8.2, tinggiAtas = 46, bebasGeser = 0, kaki = 0, ayun = 0, kuat = 0, laju = 0, miring = 0, awal = true, sepeda = null, naik = false;
   /* malam: lampu hangat yang ikut pemain, dan langit yang lebih terang supaya jalan tetap kelihatan */
   const lampu = new THREE.PointLight("#ffd9a0", S.info.malam ? 60 : 0, 26, 1.5); S.scene.add(lampu); if (S.info.malam) { S.langit.intensity = 2.5; S.langit.color.set("#a9b8f0"); S.langit.groundColor.set("#5d5f86"); S.surya.intensity = 1.5; S.r.toneMappingExposure = 1.25; }
-  const kini = V(), tanah = (x, z) => P.tinggi(x, z) + .02;
+  const kini = V(), tanah = (x, z) => pijak(x, z) + .02;
 
   /* pintu & tempat beraksi: petak kuning di tanah + papan nama */
   const petak = new THREE.MeshBasicMaterial({ color: "#ffd23f", transparent: true, opacity: .8, depthWrite: false, toneMapped: false }), tanda = o.pintu.map(t => { const [x, z] = dariPersen(t.x, t.y), p = bidang(1.7, 1.2, petak, x, tanah(x, z) + .07, z, -Math.PI / 2), s = papanPintu(t.nama || t.label); p.castShadow = p.receiveShadow = false; s.position.set(x, tanah(x, z) + 4.3, z); S.scene.add(p, s); return { t, s, x, z }; });
 
   /* warga: papan bergambar */
   const by = bayangT(), warga = new Map(), WT = new THREE.Group(); S.scene.add(WT);
+  /* model 3D warga dibuat satu per satu, yang terdekat dulu, supaya permainan tidak tersendat */
+  const orang = new Map(), MAKS = o.hemat ? 5 : S.W < 700 ? 9 : 14; S.lepas(() => { for (const v of orang.values()) v.o?.buang(); });
+  const calon = () => o.warga().map(w => { const [x, z] = dariPersen(w.x, w.y); return { w, d: Math.hypot(x - kini.x, z - kini.z) }; }).sort((a, b) => a.d - b.d);
+  const cetak = async () => {
+    const dekat = calon().slice(0, MAKS), n = dekat.find(k => k.w.kar && !orang.has(k.w.kunci) && k.d < DEKAT + 10); if (!n) return false;
+    if (orang.size >= MAKS + 4) { const pakai = new Set(dekat.map(k => k.w.kunci)); for (const [k, v] of orang) if (!pakai.has(k) && v.o) { WT.remove(v.o.grup); v.o.buang(); orang.delete(k); break; } }
+    const v = {}; orang.set(n.w.kunci, v); try { v.o = await warga3D(n.w.kar(), o.hemat ? 512 : 1024); if (!S.hidup()) { v.o.buang(); return false; } v.o.grup.scale.setScalar(SK / 100); v.o.grup.visible = false; WT.add(v.o.grup); } catch (e) { console.warn("warga 3D:", e.message); } return true;
+  };
   const letakWarga = (dt, t) => {
     const ada = new Set();
     for (const w of o.warga()) {
@@ -77,8 +90,10 @@ async function susun(S, o) {
       if (d > .002 && d < 3) { q.h += beda(Math.atan2(dx, dz), q.h) * Math.min(1, dt * 8); q.gerak = .15; } else q.gerak -= dt;   // h = putaran badan: 0 menghadap +z
       if (W.dialog === w.n) q.h += beda(Math.atan2(kini.x - x, kini.z - z), q.h) * Math.min(1, dt * 6);
       const cx = S.kam.position.x - x, cz = S.kam.position.z - z, dk = Math.hypot(cx, cz); q.g.visible = dk < 90 && dk > 1.6; if (!q.g.visible) continue;
-      const f = Math.atan2(cx, cz); q.g.position.set(x, tanah(x, z), z); q.m.rotation.y = f; q.pose((Math.round(beda(q.h, f) / (Math.PI / 4)) + 8) % 8, q.gerak > 0 ? URUT[Math.floor(t * 8) % 4] : 0);
+      const f = Math.atan2(cx, cz), jl = q.gerak > 0 ? 1 : 0, y = tanah(x, z); q.g.position.set(x, y, z); q.kuat = campur(q.kuat || 0, jl * .8, Math.min(1, dt * 7)); q.fase = (q.fase || 0) + dt * (jl ? 3 + Math.min(4, d / Math.max(dt, .001)) * 2.4 : 2);
+      const m3 = q.m3 = dk < DEKAT || q.m3 && dk < DEKAT + 4 ? orang.get(w.kunci)?.o : null; q.m.visible = !m3; if (m3) { m3.grup.position.set(x, y, z); m3.grup.rotation.y = q.h; m3.jalan(q.fase, q.kuat); m3.grup.visible = true; m3.pakai = t; } else { q.m.rotation.y = f; q.pose((Math.round(beda(q.h, f) / (Math.PI / 4)) + 8) % 8, jl ? URUT[Math.floor(t * 8) % 4] : 0); }
     }
+    for (const v of orang.values()) if (v.o && v.o.pakai !== t) v.o.grup.visible = false;
     for (const [k, q] of warga) if (!ada.has(k)) { WT.remove(q.g); q.m.material.map.dispose(); q.m.material.dispose(); warga.delete(k); }
   };
 
@@ -128,18 +143,19 @@ async function susun(S, o) {
   S.tiap((dt, t) => {
     letak(); const q = lawan(); if (q) h += beda(Math.atan2(-(q.z - kini.z), q.x - kini.x), h) * Math.min(1, dt * 6);
     pemain.position.set(kini.x, campur(pemain.position.y, kini.y, awal ? 1 : Math.min(1, dt * 12)), kini.z);
-    if (naik) { badan.rotation.y = h; O.grup.rotation.y = Math.PI / 2; const b = beda(h, miring); miring = h; badan.rotation.x = campur(badan.rotation.x, jepit(-b / Math.max(dt, .001) * .05, -.25, .25), Math.min(1, dt * 6)); if (laju > .4) { kaki += dt * laju; O.R.duduk([.72 + Math.sin(kaki * 1.3) * .28, .72 - Math.sin(kaki * 1.3) * .28], false); } }
+    if (naik) { badan.rotation.y = h; const b = beda(h, miring); miring = h; badan.rotation.x = campur(badan.rotation.x, jepit(-b / Math.max(dt, .001) * .05, -.25, .25), Math.min(1, dt * 6)); if (laju > .4) { kaki += dt * laju; sepeda.kayuh(O, kaki * 1.5); } }
     else {
-      badan.rotation.set(0, h, 0); O.grup.rotation.y = Math.PI / 2; const a = jepit(laju / LARI) * .72; if (a > .04) { kaki += dt * (3.5 + laju); ayun = Math.sin(kaki) * a; O.R.langkah(ayun); santai(ayun); O.grup.position.y = Math.abs(Math.cos(kaki)) * .07 * a; } else if (ayun) { ayun = 0; O.R.langkah(0); santai(0); O.grup.position.y = 0; }
+      badan.rotation.set(0, h, 0); O.grup.rotation.y = Math.PI / 2; kuat = campur(kuat, jepit(laju / LARI), Math.min(1, dt * 9));
+      if (kuat > .02) { kaki += dt * (3 + laju * 1.9); O.grup.position.y = -O.R.jalan(kaki, kuat) * SK / 100; santai(Math.sin(kaki) * kuat, kuat); O.bungkuk(kuat * .13); ayun = 1; } else if (ayun) { ayun = 0; kuat = 0; O.R.jalan(0, 0); santai(); O.grup.position.y = 0; O.bungkuk(0); }
     }
-    letakWarga(dt, t); for (const k of tanda) { const d = k.s.position.distanceTo(S.kam.position); k.s.visible = sudut === "atas" ? d < 75 : d < 42; k.s.material.opacity = sudut === "atas" ? 1 : jepit((42 - d) / 8); const b = jepit(d / 24, .4, sudut === "atas" ? 1.7 : 1.15); k.s.scale.set(4.6 * b, 1.8 * b, 1); } petak.opacity = .62 + Math.sin(t * 3) * .18; lampu.position.set(kini.x + Math.cos(yaw) * -1.5, pemain.position.y + 5, kini.z + Math.sin(yaw) * 1.5 + 1); D.ikut(pemain.position);
+    letakWarga(dt, t); for (const k of tanda) { const d = k.s.position.distanceTo(S.kam.position); k.s.visible = sudut === "atas" ? d < 75 : d < 42 && d > 5; k.s.material.opacity = sudut === "atas" ? 1 : Math.min(jepit((42 - d) / 8), jepit((d - 5) / 3)); const b = jepit(d / 24, .4, sudut === "atas" ? 1.7 : 1.15); k.s.scale.set(4.6 * b, 1.8 * b, 1); } petak.opacity = .62 + Math.sin(t * 3) * .18; lampu.position.set(kini.x + Math.cos(yaw) * -1.5, pemain.position.y + 5, kini.z + Math.sin(yaw) * 1.5 + 1); D.ikut(pemain.position);
   });
   S.kamBebas((dt) => {
     const pot = S.W < S.H, q = lawan(), y = pemain.position.y; O.pov(false);
-    if (sudut === "atas") { S.kam.fov = 32; const j = tinggiAtas * (pot ? 1.15 : 1); tj.set(kini.x, y + j * .5446, kini.z + j * .8387); lh.set(kini.x, y + 1.2, kini.z); }
-    else if (sudut === "mata" && !q) { S.kam.fov = pot ? 72 : 60; O.pov(true); mata.set(kini.x + Math.cos(yaw) * .25, y + (naik ? 2.75 : 2.45) + Math.abs(ayun) * .06, kini.z - Math.sin(yaw) * .25); S.kam.position.copy(mata); const e = dongak - .3; S.kam.lookAt(mata.x + Math.cos(yaw) * Math.cos(e), mata.y - Math.sin(e), mata.z - Math.sin(yaw) * Math.cos(e)); awal = true; S.kam.updateProjectionMatrix(); return; }
+    if (sudut === "atas") { S.kam.fov = 32; const j = tinggiAtas * (pot ? 1.15 : 1); tj.set(kini.x, y + j * .78, kini.z + j * .626); lh.set(kini.x, y + 1.2, kini.z); }
+    else if (sudut === "mata" && !q) { S.kam.fov = pot ? 72 : 60; O.pov(true); mata.set(kini.x + Math.cos(yaw) * .25, y + (naik ? 2.75 : 2.62) + Math.abs(Math.sin(kaki)) * .05 * kuat, kini.z - Math.sin(yaw) * .25); S.kam.position.copy(mata); const e = dongak - .3; S.kam.lookAt(mata.x + Math.cos(yaw) * Math.cos(e), mata.y - Math.sin(e), mata.z - Math.sin(yaw) * Math.cos(e)); awal = true; S.kam.updateProjectionMatrix(); return; }
     else {
-      S.kam.fov = pot ? 56 : 46; let a = yaw, e = dongak, j = jauh * (pot ? 1.1 : 1); lh.set(kini.x, y + 2, kini.z);
+      S.kam.fov = pot ? 56 : 46; let a = yaw, e = dongak, j = jauh * (pot ? 1.1 : 1); lh.set(kini.x, y + 2.2, kini.z);
       if (q) { const r = Math.hypot(q.x - kini.x, q.z - kini.z); e = .18; j = Math.max(pot ? 7.5 : 6, r * (pot ? 1.9 : 1.1) + 2.5); lh.set((q.x + kini.x) / 2, y + (pot ? -.6 : .6), (q.z + kini.z) / 2); if (ngobrol !== q) { ngobrol = q; const k = Math.atan2(-(q.z - kini.z), q.x - kini.x); lh.y += 1; sisi = arahLega(lh, k + .8, e, j, [0, -1.6, .5, -2.1, 1, -2.6, -.5, 1.6]); lh.y -= 1; } a = sisi; } else ngobrol = null;   // mengobrol: keduanya terlihat dari samping
       tj.set(lh.x - Math.cos(a) * Math.cos(e) * j, lh.y + Math.sin(e) * j, lh.z + Math.sin(a) * Math.cos(e) * j);
       const dr = tj.clone().sub(lh).normalize(), bs = bebas(lh, dr, j); if (bs < j) tj.copy(lh).addScaledVector(dr, bs); pendek = campur(pendek, bs, awal || bs < pendek ? 1 : 1 - Math.exp(-dt * 3)); if (pendek < j) tj.copy(lh).addScaledVector(dr, pendek);   // tembok di belakang: kamera langsung maju, mundurnya pelan
@@ -147,15 +163,18 @@ async function susun(S, o) {
     }
     if (awal) { cx.copy(tj); cl.copy(lh); } else { cx.lerp(tj, 1 - Math.exp(-dt * 7)); cl.lerp(lh, 1 - Math.exp(-dt * 12)); } awal = false; S.kam.position.copy(cx); S.kam.lookAt(cl); S.kam.updateProjectionMatrix(); O.pov(sudut === "belakang" && !q && cx.distanceTo(cl) < 1.7);
   });
-  letak(); yaw = h = arahLega(kini.clone().setY(kini.y + 2), Math.PI / 2, dongak, jauh, LEGA); let memuat = false;
+  letak(); for (let i = 0; i < 3; i++) await cetak();   // tiga orang terdekat sudah 3D sejak layar terbuka
+  (async () => { while (S.hidup()) { await S.tunggu(450); if (!document.getElementById("dn-main")) await cetak(); } })();
+  /* arah hadap pertama: jalan di depan lapang, kamera di belakang tidak terjepit, dan sebisanya ke tengah peta */
+  const arahAwal = () => { const p = kini.clone().setY(kini.y + 2), d = V(), tengah = Math.atan2(kini.z, -kini.x); let k = Math.PI / 2, m = -1e9; for (let i = 0; i < 24; i++) { const a = i / 24 * U, c = Math.cos(a), s = Math.sin(a); d.set(-c * Math.cos(dongak), Math.sin(dongak), s * Math.cos(dongak)); const blk = bebas(p, d, jauh), dpn = Math.min(...[-.35, 0, .35].map(b => bebas(p, d.set(Math.cos(a + b), .03, -Math.sin(a + b)), 26))), n = blk / jauh * 2 + dpn / 26 * 2 + Math.cos(a - tengah) * .9; if (n > m) { m = n; k = a; } } return k; };
+  letak(); yaw = h = arahAwal(); let memuat = false;
   return {
-    langkah, S, sudut: () => sudut, naik: () => naik, info: () => ({ x: kini.x, z: kini.z, h, yaw, warga: warga.size }),
+    langkah, S, sudut: () => sudut, naik: () => naik, info: () => ({ x: kini.x, z: kini.z, h, yaw, kedalaman: P.air == null ? 0 : P.air - kini.y, warga: warga.size, orang: [...orang.values()].filter(v => v.o).length }),
     gantiSudut() { sudut = SUDUT[(SUDUT.indexOf(sudut) + 1) % 3]; localStorage.setItem(K_SUDUT, sudut); dongak = .3; yaw = sudut === "belakang" ? arahLega(kini.clone().setY(kini.y + 2), h, dongak, jauh, LEGA) : h; awal = true; return sudut; },
     async sepeda() {
-      if (memuat) return naik; if (!sepeda) { memuat = true; try { sepeda = await model("sepeda", S.info.malam); badan.add(sepeda); } finally { memuat = false; } }
-      naik = !naik; sepeda.visible = naik; miring = h; badan.rotation.set(0, h, 0);
-      if (naik) { const x = -.75, y = 1.98 - .92 * SK + .5; O.R.duduk([.72, .72]); O.grup.position.set(x, y, 0); const hx = [(.95 - x) / SK * 100, (2.62 - y) / SK * 100, .5 / SK * 100]; O.kanan.ke(-hx[2], hx[1], hx[0]); O.kiri.ke(hx[2], hx[1], hx[0]); }
-      else { O.grup.position.set(0, 0, 0); O.R.duduk(0); O.R.langkah(0); santai(); ayun = 0; }
+      if (memuat) return naik; if (!sepeda) { memuat = true; try { sepeda = await sepedaKecil(S.info.malam); badan.add(sepeda.grup); } finally { memuat = false; } }
+      naik = !naik; sepeda.grup.visible = naik; miring = h; badan.rotation.set(0, h, 0);
+      if (naik) sepeda.naik(O); else { O.grup.position.set(0, 0, 0); O.R.jalan(0, 0); santai(); O.bungkuk(0); ayun = kuat = 0; }
       return naik;
     },
   };
