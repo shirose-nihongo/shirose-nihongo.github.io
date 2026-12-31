@@ -415,7 +415,7 @@ export const SCENES = {
       { x: 71.6, y: 16.6, aksi: "info", label: "Gorila ゴリラ", kata: [["とても大きいですね。", "Totemo ōkii desu ne.", "Besar sekali, ya."], ["ここでは静かにしてください。", "Koko de wa shizuka ni shite kudasai.", "Di sini harap tenang."]] },
       { x: 43.6, y: 59.4, aksi: "info", label: "Penguin ペンギン", kata: [["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."], ["水がきれいですね。", "Mizu ga kirei desu ne.", "Airnya bersih, ya."]] },
       { x: 19.4, y: 66.8, aksi: "info", label: "Burung shoebill ハシビロコウ", kata: [["ここはとても静かですね。", "Koko wa totemo shizuka desu ne.", "Di sini sangat tenang, ya."], ["写真を撮ってもいいですか。", "Shashin o totte mo ii desu ka.", "Boleh saya memotret?"]] },
-      { x: 28.6, y: 67, aksi: "info", label: "Flamingo フラミンゴ", kata: [["とてもきれいですね。", "Totemo kirei desu ne.", "Indah sekali ya."], ["一緒に写真を撮りましょう。", "Issho ni shashin o torimashō.", "Ayo foto bersama."]] },
+      { x: 28.6, y: 67, aksi: "info", label: "Flamingo フラミンゴ", kata: [["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."], ["一緒に写真を撮りましょう。", "Issho ni shashin o torimashō.", "Ayo foto bersama."]] },
       { x: 16, y: 81.8, aksi: "info", label: "Jerapah & zebra キリン・シマウマ", kata: [["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."], ["写真を撮ってもいいですか。", "Shashin o totte mo ii desu ka.", "Boleh saya memotret?"]] },
       { x: 30.6, y: 75.4, aksi: "info", label: "Kuda nil & badak カバ・サイ", kata: [["とても大きいですね。", "Totemo ōkii desu ne.", "Besar sekali, ya."], ["池の水は冷たいです。", "Ike no mizu wa tsumetai desu.", "Air kolamnya dingin."]] },
       { x: 18.6, y: 93.4, aksi: "info", label: "Rumah reptil 両生爬虫類館", kata: [["中は静かにしてください。", "Naka wa shizuka ni shite kudasai.", "Di dalam, harap tenang."], ["触らないでください。", "Sawaranaide kudasai.", "Tolong jangan disentuh."]] },
