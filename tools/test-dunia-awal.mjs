@@ -26,6 +26,16 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   await pg.click(".dna-masuk"); await pg.waitForSelector(".dn-muat"); await foto("7muat");
   await pg.waitForSelector(".dn-muat", { state: "detached" });
   cek(/Harajuku|原宿/i.test(await pg.textContent(".dn-bar b")), "masuk ke tempat yang dipilih");
+  /* halte & stasiun: peta yang sama, pemain ditandai, naik ke tujuan */
+  for (const [dari, label, ke] of [["kerajaan", "Halte bus", "ueno"], ["otemachi", "Stasiun Tokyo 東京駅", "shibuya"], ["fuji", null, "nara"]]) {
+    await pg.evaluate(async ([B, dari, label]) => { const { SCENES } = await import(B + "js/dunia.js"); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(dari); window.__halte = SCENES[dari].titik.find(t => label ? t.label === label : /^(Halte|Stasiun)/.test(t.label)); }, [B, dari, label]);
+    await pg.waitForSelector(".dn-muat"); if (dari === "kerajaan") { await pg.waitForTimeout(500); await foto("8kartu"); } await pg.waitForSelector(".dn-muat", { state: "detached" });
+    await pg.evaluate(() => DN.kelas(window.__halte)); await pg.waitForSelector("#dn-awal .dna-pin.sini"); await pg.waitForTimeout(1500); await foto("9halte-" + dari);
+    cek(await pg.locator("#dn-awal .dna-pin.sini").getAttribute("data-t") === dari && await pg.locator("#dn-awal [data-k], .dn-dlg-rute").count() === 0, "halte " + dari + ": peta yang sama, posisimu ditandai");
+    await pg.evaluate((ke) => document.querySelector(`.dna-pin[data-t="${ke}"]`).click(), ke); await pg.waitForSelector(`.dna-masuk[data-ke="${ke}"]`); if (dari === "kerajaan") { await pg.waitForTimeout(900); await foto("9naik"); }
+    await pg.click(`.dna-masuk[data-ke="${ke}"]`); await pg.waitForSelector(".dn-muat"); await pg.waitForSelector(".dn-muat", { state: "detached" });
+    cek(await pg.evaluate(async ([B, ke]) => { const { SCENES } = await import(B + "js/dunia.js"); return document.querySelector(".dn-bar b").textContent === SCENES[ke].nama; }, [B, ke]), "naik dari " + dari + " sampai di " + ke);
+  }
   /* akun gratis: hanya Sendagi, Haneda, dan pelabuhan + pulau SSW; yang lain membuka harga */
   const kunci = await pg.evaluate(async (B) => {
     const { SCENES } = await import(B + "js/dunia.js"), o = {}; let harga = 0; window.akunTerkunci = () => true; window.openPricing = () => harga++; window.toast = () => {};

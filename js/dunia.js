@@ -54,8 +54,8 @@ import { pasangBandara } from "./dunia-bandara.js?v=20261231c";   // baru tiba: 
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20261231c";
 import { pasangKota } from "./dunia-kota.js?v=20261231c";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangHidup, immerse } from "./dunia-hidup.js?v=20261231c";   // mode Immerse + obrolan tiap NPC
-import { pasangAwal } from "./dunia-awal.js?v=20261231c";
-import { petaRute, pasangGeser, ID_RUTE, pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20261228sn2";   // peta rute kereta & bus: ketuk tujuan
+import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270106b";
+import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270106b";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
 import { pasangAksi } from "./dunia-aksi.js?v=20261231c";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
@@ -1220,17 +1220,23 @@ function masukScene(id, dariId) {
   ukur();
   Musik.peta(id, sc.salju ? suasana().replace(/^\w+/, "dingin") : suasana()); bunyiPindah(id, dariId); W.dBunyi = null;
   // layar "Memuat…" sampai gambar peta selesai dimuat, supaya tidak ada kilatan kosong saat pindah dunia
-  const tut = document.createElement("div"); tut.className = "dn-muat"; tut.style.backgroundImage = `url("${bg.replace(/(-kecil)?\.webp/, "-kecil.webp")}")`;   // latarnya peta tujuan sendiri
-  tut.innerHTML = `<div class="dn-tunggu"><b>${esc(sc.nama)}</b><span><i></i></span><small class="dn-persen" role="status">Menyiapkan…</small></div>`; document.body.appendChild(tut);
-  maju = (p) => { tut.querySelector("i").style.transform = `scaleX(${p})`; tut.querySelector(".dn-persen").textContent = `Menyiapkan… ${Math.round(p * 100)}%`; };
+  const tut = document.createElement("div"); tut.className = "dn-muat"; tut.style.backgroundImage = `url("${bg.replace(/(-kecil)?\.webp/, "-kecil.webp")}")`;   // latarnya langsung peta tujuan
+  const kj = KANJI[id] || (id.startsWith("pulau") ? "島" : "世");
+  tut.innerHTML = `<div class="dn-kartu"><i>${kj}</i><b class="jp">${kj}</b><h3>${esc(sc.nama)}</h3><span class="dn-garis"></span><small class="dn-persen" role="status">Menyiapkan…</small></div>`; document.body.appendChild(tut);
+  maju = (p) => { tut.querySelector(".dn-garis").style.transform = `scaleX(${p})`; tut.querySelector(".dn-persen").textContent = `Menyiapkan… ${Math.round(p * 100)}%`; };
   let gambar = false, waktu = false, siap = false, selesai = false; tokoh.then(() => { siap = true; beres(); });
   const beres = () => { if (selesai || !gambar || !waktu || !siap) return; selesai = true; Grafik.ulangPantau(); W && (W.masuk = performance.now()); tut.classList.add("selesai"); st.classList.add("dn-zoom"); setTimeout(() => tut.remove(), 800);
     setTimeout(() => { const r = root(); if (!r || !W) return; r.classList.add("dn-judul-off"); setTimeout(() => { try { ukur(); } catch (e) {} }, 420); }, 3000); };   // judul tempat tampil 3 detik lalu hilang (peta jadi layar penuh, ☰ tetap ada)
-  const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); }; im.src = bg; if (im.complete) gambar = true;
+  /* sesudah peta tujuan selesai diunduh, latarnya bergeser ke peta-peta Shirose lain */
+  const slide = () => { if (!selesai) import("./peta-slide.js?v=20261231c").then(m => { if (tut.isConnected && !selesai) m.pasangSlide(tut, 1600); }).catch(() => {}); };
+  const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); setTimeout(slide, 900); }; im.src = bg; if (im.complete) gambar = true;
   setTimeout(() => { waktu = true; beres(); }, 700); setTimeout(() => { gambar = waktu = siap = true; beres(); }, 15000);   // jaringan/HP sangat lambat: jangan mengurung pemain
   Hati?.masuk(id);
   W.raf ||= requestAnimationFrame(loop);
 }
+
+/* huruf di kartu layar muat */
+const KANJI = { nezu: "根", kuyaku: "区", gakuen: "学", rumahsakit: "病", pemadam: "消", kantorpos: "郵", kuyakusho: "役", fudousan: "家", tk: "幼", sd: "小", smp: "中", sma: "高", pachinko: "玉", diskotik: "踊", sekolah: "校", aula: "校", "kelas-n5": "五", "kelas-n4": "四", "kelas-n3": "三", "kelas-n2": "二", "kelas-n1": "一", "kelas-jft": "日", "kelas-kaiwa": "話", "kelas-mensetsu": "面", "kelas-kana": "仮", halaman: "寮", kamar: "室", klinik: "医", kafe: "珈", ueno: "桜", tokyotower: "塔", akihabara: "電", asakusa: "雷", haneda: "空", bandara: "着", shibuya: "渋", shinjuku: "宿", sudou: "園", lapakbuku: "本", serbaada: "店", konbini: "店", kerajaan: "都", miyako: "王", desa: "市", pelabuhan: "港", arena: "闘", istana: "城", baju: "服", senjata: "試", buku: "本", salon: "髪", akademi: "学", kedai: "遊", kuil: "社", rumah: "家", onsen: "湯", ramen: "麺", stasiun: "駅", gamecenter: "遊", elektronik: "電", manga: "漫", maid: "茶", depato: "百", bioskop: "映", oleholeh: "産", dek: "眺", aulakuil: "堂", koban: "交", rumahwarga: "家", izakaya: "飲", bunga: "花", musik: "音", apotek: "薬", roti: "麦", karaoke: "歌", kantor: "社", harajuku: "原", ameyoko: "市", skytree: "塔", tsukiji: "魚", ikebukuro: "池", odaiba: "湾", yokohama: "浜", kamakura: "鎌", fuji: "富", kinkakuji: "金", fushimi: "稲", nara: "鹿", dotonbori: "食", osakajo: "城", miyajima: "宮", yushima: "湯", ochanomizu: "茶", otemachi: "手", taman1: "楽", taman2: "楽", taman3: "楽", taman4: "楽", supermarket: "店", sento: "湯", sushi: "寿", bank: "銀" };
 
 /* jarak untuk ketukan dekat pintu: persen y dibobot 1,5 karena peta lebih lebar daripada tinggi */
 const jarak = (sc, dx, dy) => Math.hypot(dx, dy * 1.5) / 3;
@@ -1469,7 +1475,7 @@ const DN = window.DN = {
     const el = root(); if (!el) return;
     const kendaraan = t.menu === "PULANG" || /^(Halte|Stasiun|Dermaga)/.test(labelId(t.label)) || /naik (bus|kereta)/i.test(t.tanya || "")
       || (Array.isArray(t.menu) && t.menu.length > 1 && t.menu.every(m => m.ke && ID_RUTE.has(m.ke)));
-    if (kendaraan) { DN.rute(t); return; }   // halte, stasiun, dermaga: selalu peta rute (+ bus kota ke semua tempat)
+    if (kendaraan) { DN.rute(t); return; }   // halte, stasiun, dermaga: peta yang sama dengan saat masuk Dunia (dunia-awal.js)
     W.kelasT = t;
     if (t.menu.length === 1) { DN.buka(0); return; }
     W.dialog = "kelas"; document.getElementById("dn-dlg")?.remove();
@@ -1478,18 +1484,10 @@ const DN = window.DN = {
       ${t.menu.map((m, i) => `<button class="btn" style="display:block;width:100%;margin:6px 0" onclick="DN.buka(${i})">${kunci(m) ? "🔒 " : ""}${esc(m.label)}</button>`).join("")}
       <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
   },
-  /* halte & stasiun: peta rute semua tempat; ketuk titik untuk pergi */
-  rute(t) {
-    W.moda = /bus/i.test(t.label) ? "bus" : "kereta";
-    const el = root(); if (!el) return;
-    W.dialog = "rute"; document.getElementById("dn-dlg")?.remove();
-    el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-dlg-rute" id="dn-dlg"><b>${esc(t.label)} · Peta rute</b>${petaRute(id => !!SCENES[id], W.scene)}<button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button></div>`);
-    pasangGeser(W.scene);
-  },
   naik(id) {
     if (!SCENES[id] || id === W.scene) return; DN.tutupDlg(); const dari = W.scene;
     window.__duniaScene = null; W.naik = true; Musik.sfx(W.moda || "kereta", .8); masukScene(id, dari);
-  },   // naik kendaraan dari peta rute: penyiar menyebut tujuannya
+  },   // naik kendaraan dari peta: penyiar menyebut tujuannya
   /* benda di ruangan: satu kalimat Jepang yang dipakai di situ; di tempat merokok, karakter mengepulkan asap */
   info(t, i = t.acak ? Math.floor(Math.random() * t.kata.length) : 0) {
     const el = root(); if (!el) return;

@@ -22,7 +22,7 @@ function kartu(p) {
   clearTimeout(timer); cur && cur.remove();
   const [kj, nama] = info(p), d = document.createElement("div");
   d.className = "dn-muat tr-kartu"; d.setAttribute("aria-hidden", "true");
-  d.innerHTML = `<div class="dn-tunggu"><b lang="ja">${kj}</b><small>${nama.replace(/[<>&]/g, "")}</small><span><i></i></span></div>`;
+  d.innerHTML = `<div class="dn-kartu"><b>${kj}</b><h3>${nama.replace(/[<>&]/g, "")}</h3><span class="dn-garis"></span><i>${kj[0]}</i></div>`;
   document.body.appendChild(d); cur = d;
   timer = setTimeout(() => { d.classList.add("selesai"); setTimeout(() => { d.remove(); if (cur === d) cur = null; }, 800); }, 650);
 }
