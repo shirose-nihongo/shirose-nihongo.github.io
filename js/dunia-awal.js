@@ -1,4 +1,5 @@
 /* DUNIA — layar awal: peta Tokyo nyambung (render Blender, tools/dunia-kyoto/tokyo_peta.py) dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
+ * Peta yang sama dipakai di halte, stasiun, dan dermaga (rute): ketuk tujuan, lalu naik ke sana.
  * Geser, cubit, atau roda untuk melihat-lihat. Ketuk satu tempat = mendekat dan muncul kartu gambarnya (assets/dunia/kartu/, tools/peta-kartu.py); "Pergi" = naik kereta ke sana. */
 const KT = "shirose-dunia-tujuan";
 const PILIH = [
@@ -30,6 +31,8 @@ const LEMBAR = {
     ["miyajima", "Hiroshima · Miyajima", 28, 68, "Torii di laut"],
   ] },
 };
+/** semua id peta yang bisa dituju dari peta ini */
+export const ID_RUTE = new Set(Object.values(LEMBAR).flatMap(l => l.tempat.flatMap(([id, , , , , lain]) => [id, ...(lain || [])])));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const natal = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 7);
 const TOPI = `<svg class="dna-topi" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C12 16 28 4 44 9c9 3 13 12 14 22l-8-8c-2 8-2 12-2 17z" fill="#e3342f" stroke="#7d1512" stroke-width="2"/><rect x="3" y="37" width="50" height="12" rx="6" fill="#fff" stroke="#9fb6d4" stroke-width="2"/><circle cx="56" cy="33" r="7" fill="#fff" stroke="#9fb6d4" stroke-width="2"/></svg>`;
@@ -41,9 +44,10 @@ const CSS = `#dn-awal{position:fixed;inset:0;z-index:2000;background:#5f9fd8;col
 .dna-pin{position:absolute;transform:translate(-50%,-100%) scale(var(--balik,1));transform-origin:50% 100%;background:#fff;border:2px solid #1e5aa8;border-radius:99px;padding:3px 9px;font-weight:700;font-size:12px!important;white-space:nowrap;box-shadow:0 3px 8px #06203f66}
 .dna-pin::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top:8px solid #1e5aa8}
 .dna-pin.saran{background:#ffd23f;border-color:#b7791f;z-index:2}.dna-pin.saran::after{border-top-color:#b7791f}
+.dna-pin.sini{background:#e5383b;border-color:#8d1518;color:#fff;z-index:2}.dna-pin.sini::after{border-top-color:#8d1518}
 .dna-pin.on{background:#1e5aa8;color:#fff;z-index:3}
-.dna-peta.jauh .dna-pin:not(.saran,.on){width:16px;height:16px;padding:0;font-size:0!important;background:#1e5aa8;border-color:#fff}
-.dna-peta.jauh .dna-pin:not(.saran,.on)::after{display:none}
+.dna-peta.jauh .dna-pin:not(.saran,.sini,.on){width:16px;height:16px;padding:0;font-size:0!important;background:#1e5aa8;border-color:#fff}
+.dna-peta.jauh .dna-pin:not(.saran,.sini,.on)::after{display:none}
 .dna-kotak>img{display:block;width:100%;aspect-ratio:16/9;max-height:24vh;object-fit:cover;border-radius:10px;border:2px solid #1e5aa8;margin-bottom:8px;background:#9cc7ee}
 .dna-lain{display:flex;gap:6px;margin-top:6px}.dna-lain button{flex:1;background:#fff;border:2px solid #1e5aa8;border-radius:10px;padding:6px;font-size:12px}
 :where(#dn-awal) :where(button){font:inherit;cursor:pointer;color:#10264a;line-height:1.35}
@@ -62,20 +66,23 @@ body:has(#dn-awal) :is(.dn-hp,.dn-tawar){display:none}
 .dna-topi{position:absolute;left:-10px;top:-20px;width:46px;transform:rotate(-18deg);filter:drop-shadow(0 2px 2px #0005);pointer-events:none}
 .dna-atas{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:3;pointer-events:none}
 .dna-atas button{pointer-events:auto;background:linear-gradient(#f4fbff,#cbe6ff);border:2px solid #1e5aa8;border-radius:99px;padding:7px 13px;font-weight:700;box-shadow:0 3px 0 #123a70}
+.dna-judul{flex-basis:100%;text-align:center;font-weight:700;color:#fff;text-shadow:0 1px 5px #06203f,0 0 3px #06203f;font-size:15px}
 .dna-atas button.on{background:#1e5aa8;color:#fff}
 @media (max-width:460px){.dna-atas{gap:4px}.dna-atas button{font-size:11.5px;padding:6px 8px}}
 .dna-kotak{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(94%,480px);max-height:62%;overflow:auto;background:linear-gradient(170deg,#f4fbff,#d3eaff);border:2px solid #1e5aa8;border-radius:16px;padding:12px 14px;touch-action:pan-y;box-shadow:0 8px 24px #06203f88}
 .dna-kotak ul{display:flex;flex-wrap:wrap;gap:5px;padding:0;margin:8px 0;list-style:none}.dna-kotak li{background:#fff;border-radius:8px;padding:3px 8px;font-size:12px}
-.dna-kotak .dna-masuk{width:100%;background:#1e5aa8;color:#fff;border:2px solid #0d2f5e;border-radius:12px;padding:10px;font-weight:700;margin-top:4px}
+.dna-kotak .dna-masuk:disabled{opacity:.6;cursor:default}.dna-kotak .dna-masuk{width:100%;background:#1e5aa8;color:#fff;border:2px solid #0d2f5e;border-radius:12px;padding:10px;font-weight:700;margin-top:4px}
 `;
 const ASET = new URL("../assets/dunia/", import.meta.url).href;
 const waktu = () => (new Date().getHours() >= 6 && new Date().getHours() < 18 ? "siang" : "malam");
 
 export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
-  let lepas = null, mulaiDari = null;
+  let lepas = null, mulaiDari = null, naik = null;   // naik = { label, bus }: peta dibuka dari halte / stasiun
   const tutup = () => { lepas?.(); lepas = null; mulaiDari = null; document.getElementById("dn-awal")?.remove(); if (W()?.dialog === "awal") W().dialog = null; };
   let kePulang = null;
   const batal = () => { tutup(); const p = kePulang; kePulang = null; p?.(); };
+  /* tempat di peta yang memuat scene pemain sekarang: ruangan ikut kotanya, pulau SSW ikut pelabuhan */
+  const sini = () => { let id = W().scene; for (let i = 0; i < 5 && id && !ID_RUTE.has(id); i++) id = id.startsWith("pulau-") ? "pelabuhan" : SCENES[id]?.induk; return id; };
   const tujuan = () => PILIH.find(p => p[0] === localStorage.getItem(KT)) || PILIH[3];
 
   function pertanyaan() {
@@ -90,11 +97,11 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
     }; });
   }
 
-  function buka(tanya) {
-    tutup();
+  function buka(tanya, dari = null) {
+    tutup(); naik = dari;
     if (!document.getElementById("dna-css")) document.head.insertAdjacentHTML("beforeend", `<style id="dna-css">${CSS}</style>`);
     W().dialog = "awal";
-    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas"><button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button><button type="button" data-a="ganti">🎯 Tujuan</button>${kePulang ? `<button type="button" data-a="tutup">${W().scene === "bandara" ? "🛬 Mulai dari bandara" : "🏠 Ke kamarku"}</button>` : `<button type="button" data-a="tutup" aria-label="Tutup peta">✕</button>`}</div></div>`);
+    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas">${naik ? `<div class="dna-judul">${naik.bus ? "🚌" : "🚃"} ${esc(naik.label)} · mau ke mana?</div>` : ""}<button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button>${naik ? `<button type="button" data-a="tur">🎓 Tutorial</button>` : `<button type="button" data-a="ganti">🎯 Tujuan</button>`}${kePulang ? `<button type="button" data-a="tutup">${W().scene === "bandara" ? "🛬 Mulai dari bandara" : "🏠 Ke kamarku"}</button>` : `<button type="button" data-a="tutup" aria-label="Tutup peta">✕</button>`}</div></div>`);
     const el = document.getElementById("dn-awal"), lihat = el.querySelector(".dna-lihat"), peta = el.querySelector(".dna-peta");
     let kini = "tokyo", x = 0, y = 0, z = 1, W0 = 1600, H0 = 900;
     const zMin = () => Math.min(lihat.clientWidth / W0, lihat.clientHeight / H0);
@@ -118,14 +125,15 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
       const penuh = Math.max(lihat.clientWidth / W0, lihat.clientHeight / H0);
       ke(t ? t[2] : 50, t ? t[3] : 50, penuh * (lihat.clientWidth < lihat.clientHeight ? 1 : 1.25));
     };
+    const di = (id) => { const t = LEMBAR[kini].tempat.find(t => t[0] === id); return id === sini() || !!t?.[5]?.includes(sini()); };   // pemain sedang di sini
     const ganti = (kunci) => {
       kini = kunci; const L = LEMBAR[kini]; bersih();
       W0 = 1600; H0 = Math.round(W0 / L.rasio);
       peta.style.width = W0 + "px"; peta.style.height = H0 + "px";
       peta.style.background = kini === "tokyo" ? `url(${ASET}peta-tokyo/${waktu()}-kecil.webp) 0 0/100% 100%` : "";   // versi buram 20 KB tampil seketika sampai peta tajamnya selesai
-      const saran = tujuan()[5];
+      const saran = naik ? null : tujuan()[5];
       peta.innerHTML = `<img src="${ASET}${L.gambar(waktu())}" alt="Peta ${kini === "tokyo" ? "Tokyo" : "Jepang"}" draggable="false">` + L.tempat.filter(t => SCENES[t[0]]).map(([id, nama, px, py]) =>
-        `<button type="button" class="dna-pin${id === saran ? " saran" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${DN.berbayar?.(id) ? "🔒 " : id === saran ? "⭐ " : W().scene === id ? "📍 " : ""}${esc(nama)}</button>`).join("");
+        `<button type="button" class="dna-pin${id === saran ? " saran" : ""}${di(id) ? " sini" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${DN.berbayar?.(id) ? "🔒 " : id === saran ? "⭐ " : di(id) ? "📍 " : ""}${esc(nama)}</button>`).join("");
       el.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === kini));
     };
     const pilih = (id) => {
@@ -135,8 +143,8 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
       const tuju = tujuan()[0] === "jft" && id === "sekolah" && SCENES["kelas-jft"] ? "kelas-jft" : id;
       el.insertAdjacentHTML("beforeend", `<div class="dna-kotak"><img alt="" src="${gambar(id).replace(/assets\/dunia\/sendagi\/(.*?)(-kecil)?\.webp/, "assets/dunia/kartu/$1.webp")}"><b>${esc(nama)}</b><br><small>${esc(ket)}</small>
         ${isi.length ? `<ul>${isi.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join("")}${isi.length > 8 ? `<li>+${isi.length - 8} lagi</li>` : ""}</ul>` : ""}
-        ${DN.berbayar?.(tuju) ? `<button type="button" class="dna-masuk" data-a="langganan">🔒 Buka dengan berlangganan</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">🚃 Pergi ke ${esc(nama.replace(" →", ""))}</button>`}
-        ${lain ? `<div class="dna-lain">${lain.filter(i => SCENES[i]).map(i => `<button type="button" data-ke="${i}">${esc(SCENES[i].nama.replace(/^.*· */, ""))}</button>`).join("")}</div>` : ""}</div>`);
+        ${naik && id === W().scene ? `<button type="button" class="dna-masuk" disabled>📍 Kamu di sini</button>` : DN.berbayar?.(tuju) ? `<button type="button" class="dna-masuk" data-a="langganan">🔒 Buka dengan berlangganan</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">${naik ? (naik.bus ? "🚌 Naik bus ke" : "🚃 Naik kereta ke") : "🚃 Pergi ke"} ${esc(nama.replace(" →", ""))}</button>`}
+        ${lain ? `<div class="dna-lain">${lain.filter(i => SCENES[i] && !(naik && i === W().scene)).map(i => `<button type="button" data-ke="${i}">${esc(SCENES[i].nama.replace(/^.*· */, ""))}</button>`).join("")}</div>` : ""}</div>`);
       ke(px, py, Math.max(zMin() * 2.2, .9), true, .18);   // sesudah kartu terpasang: tempatnya tampil di atas kartu
       window.Musik?.sfx("benar", .5);
       new Image().src = gambar(tuju);   // peta tempatnya mulai diunduh sejak pin diketuk
@@ -147,11 +155,12 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
       if (b.dataset.l) { ganti(b.dataset.l); semua(); }
       else if (b.dataset.t) { if (!geser) pilih(b.dataset.t); }
       else if (b.dataset.ke) {
-        tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(b.dataset.ke);
+        const n = naik; tutup(); DN.tutupDlg(); if (n) return DN.naik(b.dataset.ke); window.__duniaScene = null; DN.pergi(b.dataset.ke);
       }
       else if (b.dataset.a === "langganan") window.openPricing?.(0);
       else if (b.dataset.a === "semua") semua();
       else if (b.dataset.a === "ganti") pertanyaan();
+      else if (b.dataset.a === "tur") { tutup(); DN.baruTiba(); }   // hari pertama: bandara → Sendagi
       else if (b.dataset.a === "tutup") batal();
     });
 
@@ -171,12 +180,17 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
     const ukur = () => { if (!el.isConnected) return lepas?.(); terap(); };
     addEventListener("resize", ukur);
     lepas = () => { removeEventListener("resize", ukur); lepas = null; };
-    mulaiDari = () => { ganti("tokyo"); dekati(tujuan()[5]); };
+    mulaiDari = () => {
+      const lembar = naik && Object.keys(LEMBAR).find(k => LEMBAR[k].tempat.some(t => t[0] === sini() || t[5]?.includes(sini())));
+      ganti(lembar || "tokyo"); dekati(naik ? LEMBAR[kini].tempat.find(t => di(t[0]))?.[0] : tujuan()[5]);
+    };
     mulaiDari();
     if (tanya) pertanyaan();
     if (kePulang) setTimeout(() => siapkan?.(), 1200);   // selagi memilih di peta: karakter pemain dipotret lebih dulu, jadi tempat yang dipilih cepat terbuka
   }
-  Object.assign(DN, { peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal });
+  Object.assign(DN, { peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal,
+    /* halte, stasiun, dermaga */
+    rute: (t) => { const bus = /bus/i.test(t.label); kePulang = null; W().moda = bus ? "bus" : "kereta"; buka(false, { label: t.label, bus }); } });
   /** masuk Dunia selalu lewat peta (belum memilih tujuan: ditanya dulu). pulang() = peta ditutup tanpa memilih tempat */
   return { sambut: (pulang) => { kePulang = pulang; buka(!localStorage.getItem(KT)); }, batal };
 }

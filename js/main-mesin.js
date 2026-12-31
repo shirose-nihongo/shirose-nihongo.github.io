@@ -3,9 +3,10 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
+import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20261230h";
-import { rangka } from "./karakter-rangka.js?v=20261231c";
+import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
+import { rangka } from "./karakter-rangka.js?v=20270109f";
 import { furi } from "./dunia-label.js?v=20261231c";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 export { THREE };
@@ -60,6 +61,8 @@ const CSS = `body:has(#dn-main) #dn-root{visibility:hidden}#dn-main{position:fix
 .mn-jempol button.k{width:60px;height:60px;background:linear-gradient(#f4fbff,#bfe0ff);color:#10264a;font-size:12px}
 .mn-jempol button.tekan{transform:translateY(4px);box-shadow:0 1px 0 #123a70}
 body:has(#dn-main) :is(.dn-hp,.dn-tawar){display:none}
+#dn-3d{position:absolute;inset:0;z-index:10;overflow:hidden;touch-action:none;background:#0d1c36;animation:mn-masuk3 .5s ease both}#dn-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#dn-3d :is(.mn-atas,.mn-bawah,.mn-muat,.mn-jempol){display:none}
+@keyframes mn-masuk3{from{opacity:0}}
 @media (max-height:480px){.mn-judul p{display:none}.mn-tombol button{min-height:44px;padding:5px 14px}.mn-bawah{gap:5px;padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){#dn-main,.mn-pop{animation-duration:.01s}}`;
 
@@ -128,9 +131,21 @@ function geometri(b) {
 /** satu benda (mobil, angsa, …); alasnya di y = 0, menghadap +x */
 export async function model(nama, malam = false) { const [g, s] = geometri(await buka(D3 + "m-" + nama + ".bin" + VER)), m = new THREE.Mesh(g, bahanPeta(malam, false)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return kumpul(m); }
 /** peta utuh → { grup, tinggi(x, z), air: y permukaan air } */
+/* sepeda parkir disamakan ukurannya dengan sepeda pemain (roda 1,2 satuan), berputar di tempatnya masing-masing */
+function kecilkanParkir(g, s, L) {
+  if (!L) return; const p = g.attributes.position, D = L.map(([x, z, a, h]) => ({ x: x / s, z: z / s, c: Math.cos(a), n: Math.sin(a), u: h * 1.52 / s, v: h * .6 / s, t: h * 2.1 / s, k: 1.2 / h }));
+  /* titik di sekitar sepeda dikumpulkan per bagian yang menyatu (roda, rangka, keranjang), lalu tiap bagian ikut sepeda yang paling dekat: sepeda yang berdempetan tidak saling menarik */
+  const dekat = new Uint8Array(p.count), induk = new Map(), cari = (i) => { let r = i; while (induk.get(r) !== r) r = induk.get(r); while (induk.get(i) !== r) { const n = induk.get(i); induk.set(i, r); i = n; } return r; };
+  const milik = (d, x, z) => { const dx = x - d.x, dz = z - d.z; return Math.abs(dx) <= d.u && Math.abs(dz) <= d.u && Math.abs(dx * d.c + dz * d.n) <= d.u && Math.abs(dz * d.c - dx * d.n) <= d.v; };
+  const sama = new Map(); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (!D.some(d => y <= d.t && milik(d, x, z))) continue; dekat[i] = 1; const k = x + "," + y + "," + z, a = sama.get(k); if (a == null) { sama.set(k, i); induk.set(i, i); } else induk.set(i, cari(a)); }
+  const I = g.index.array; for (let i = 0; i < I.length; i += 3) { const a = I[i], b = I[i + 1], c = I[i + 2]; for (const [m, n] of [[a, b], [b, c]]) if (dekat[m] && dekat[n]) induk.set(cari(m), cari(n)); }
+  const bagian = new Map(); for (const i of induk.keys()) { const r = cari(i), b = bagian.get(r) || bagian.set(r, { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }).get(r), x = p.getX(i), z = p.getZ(i); b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.z0 = Math.min(b.z0, z); b.z1 = Math.max(b.z1, z); }
+  for (const b of bagian.values()) { const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; b.d = D.reduce((a, d) => Math.hypot(d.x - x, d.z - z) < Math.hypot(a.x - x, a.z - z) ? d : a); }
+  for (const i of induk.keys()) { const d = bagian.get(cari(i)).d; p.setXYZ(i, d.x + (p.getX(i) - d.x) * d.k, p.getY(i) * d.k, d.z + (p.getZ(i) - d.z) * d.k); }
+}
 export async function peta(nama, { malam = false, air = -.75, bayangan = true, luas = 0 } = {}) {
   const v = VER, tl = new THREE.TextureLoader(), [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah.webp" + v)]);
-  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, true)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m);
+  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, true)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m);
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];
   for (let i = 0; i < n; i++) { pos.set([q[i * 4] / 64, q[i * 4 + 1] / 64, q[i * 4 + 2] / 64], i * 3); const gx = (i % k.nx) / (k.nx - 1) * 108 - 4, gy = Math.floor(i / k.nx) / (k.ny - 1) * 108 - 4; uv[i * 2] = gx / 100; uv[i * 2 + 1] = 1 - gy / 100; const a = .45 + .55 * q[i * 4 + 3] / 1000; w.fill(a * a, i * 3, i * 3 + 3); }
   for (let y = 0; y < k.ny - 1; y++) for (let x = 0; x < k.nx - 1; x++) { const a = y * k.nx + x; idx.push(a, a + k.nx, a + 1, a + 1, a + k.nx, a + k.nx + 1); }
@@ -183,24 +198,25 @@ export const tutupMain = () => kini?.tutup();
  * main(S) membangun permainan; S.tamat(bintang 1-3, pesan) menampilkan hasil. pulang() dipanggil sekali saat layar ditutup.
  */
 export async function buka3D(info, main, pulang) {
-  kini?.tutup();
+  const lapis = info.lapis;   // mode 3D Dunia: panggung di dalam halaman peta, di bawah tombol & dialognya; papan tik tetap milik peta
+  if (!lapis) kini?.tutup();
   if (!document.getElementById("mn-css")) document.head.insertAdjacentHTML("beforeend", `<style id="mn-css">${CSS}</style>`);
-  const el = document.createElement("div"); el.id = "dn-main"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", info.nama);
+  const el = document.createElement("div"); el.id = lapis ? "dn-3d" : "dn-main"; el.setAttribute("role", lapis ? "application" : "dialog"); el.setAttribute("aria-label", info.nama);
   const L = info.latar;
   el.innerHTML = `${L ? `<div class="mn-latar" style="background-image:url('${L.src}');background-size:auto ${(L.zum || 3) * 100}%;background-position:${L.x}% ${L.y}%"></div>` : ""}
     <div class="mn-atas"><div class="mn-judul"><b>${info.ikon} <span lang="ja">${furi(info.judul)}</span></b> <small>${esc(info.nama)}</small>${info.kal ? `<p><span lang="ja">「${furi(info.kal[0])}」</span><button type="button" data-u aria-label="Dengarkan">🔊</button><br><small>${esc(info.kal[2])}</small></p>` : ""}</div><div class="mn-kanan"><button type="button" class="mn-bulat" data-p hidden aria-label="Ganti sudut pandang">👁</button><button type="button" class="mn-bulat" data-x aria-label="Selesai">✕</button></div></div>
     <div class="mn-bawah"><div class="mn-kata" role="status"></div><div class="mn-ukur" hidden><u></u><i></i><s hidden></s></div><div class="mn-tombol"></div></div><div class="mn-muat">Menyiapkan…</div>`;
-  document.body.append(el);
+  (lapis || document.body).append(el);
   let hidup = true, raf = 0, r = null; const lepas = [], tiap = new Set(), jam = new Set();
   const q = (s) => el.querySelector(s);
   const S = { el, info, V, hidup: () => hidup, sfx: (n, k) => window.Musik?.sfx(n, k), bunyi };
   S.tutup = () => { if (!hidup) return; hidup = false; if (kini === S) kini = null; cancelAnimationFrame(raf); jam.forEach(clearTimeout); lepas.forEach(f => { try { f(); } catch (e) {} }); el.remove(); if (r) { S.scene.traverse(o => { if (o.isMesh || o.isPoints || o.isSprite) { o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { if (![..._m.values()].includes(m)) { m.map?.dispose?.(); m.dispose?.(); } } } }); r.dispose(); r.forceContextLoss(); } pulang?.(); };
-  kini = S; q("[data-x]").onclick = S.tutup; if (q("[data-u]")) q("[data-u]").onclick = () => ucapkan(info.kal[0]);
+  if (!lapis) kini = S; q("[data-x]").onclick = S.tutup; if (q("[data-u]")) q("[data-u]").onclick = () => ucapkan(info.kal[0]);
   /* papan tik milik permainan ini saja: karakter di peta tidak ikut berjalan. Enter/spasi/tab pada tombol tetap bekerja biasa */
   const petaTombol = []; const tik = (e) => { const t = e.type === "keydown"; if (e.key === "Escape") { e.stopImmediatePropagation(); if (t) S.tutup(); return; } if (e.target?.tagName === "BUTTON" && el.contains(e.target) && ["Enter", " ", "Tab"].includes(e.key)) return; e.stopImmediatePropagation(); for (const m of petaTombol) { const f = m[e.key] || m[e.key.toLowerCase()]; if (f) { e.preventDefault(); if (!e.repeat) f(t); } } };
-  for (const j of ["keydown", "keyup"]) { addEventListener(j, tik, true); lepas.push(() => removeEventListener(j, tik, true)); }
+  if (!lapis) for (const j of ["keydown", "keyup"]) { addEventListener(j, tik, true); lepas.push(() => removeEventListener(j, tik, true)); }
   for (const j of ["keydown", "keyup", "click", "pointerdown", "pointerup", "touchstart", "mousedown", "wheel"]) el.addEventListener(j, e => e.stopPropagation(), { passive: true });
-  el.tabIndex = -1; el.focus({ preventScroll: true });
+  if (!lapis) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
   try {
     r = new THREE.WebGLRenderer({ antialias: !info.hemat, alpha: !!L, powerPreference: "high-performance" });
   } catch (e) { S.tutup(); throw e; }
@@ -218,7 +234,7 @@ export async function buka3D(info, main, pulang) {
   S.kamBebas = (f) => { K.lepas = f; };
   let bawah = 0;   // tinggi bagian layar yang dipakai tombol: isi digeser ke atasnya
   const ukur = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r.setPixelRatio(info.hemat || S.lambat ? 1 : Math.min(info.rasio || 2, devicePixelRatio)); r.setSize(w, h, false); kam.aspect = w / h; S.W = w; S.H = h; kam.updateProjectionMatrix(); };
-  addEventListener("resize", ukur); lepas.push(() => removeEventListener("resize", ukur)); ukur();
+  addEventListener("resize", ukur); lepas.push(() => removeEventListener("resize", ukur)); ukur(); if (lapis) { const ro = new ResizeObserver(ukur); ro.observe(el); lepas.push(() => ro.disconnect()); }
   const kamera = (dt) => {
     if (K.lepas) { if (kam.view?.enabled) kam.clearViewOffset(); K.lepas(dt); return; }
     const f = 1 - Math.exp(-dt * 3.4); K.u.lerp(K.c, f); K.ud.lerp(K.d, f).normalize(); K.uw += (K.w - K.uw) * f; K.uh += (K.h - K.uh) * f;
@@ -304,12 +320,12 @@ export async function buka3D(info, main, pulang) {
   el.__S = S;   // untuk tes
   let lalu = performance.now(), t = 0, nb = 0, lb = 0, lama = lalu;
   const bingkai = (now) => {
-    if (!hidup) return; if (!el.isConnected) return S.tutup(); raf = requestAnimationFrame(bingkai); const dt = Math.min(.05, Math.max(0, (now - lalu) / 1000)); lalu = now; t += dt; S.t = t;
+    if (!hidup) return; if (!el.isConnected) return S.tutup(); raf = requestAnimationFrame(bingkai); if (lapis && document.getElementById("dn-main")) { lalu = lama = now; return; } const dt = Math.min(.05, Math.max(0, (now - lalu) / 1000)); lalu = now; t += dt; S.t = t;
     if (nb >= 0 && t > 4) { lb += now - lama; if (++nb === 50) { if (lb / nb > 36) { if (!S.lambat) { S.lambat = true; ukur(); nb = lb = 0; } else { r.shadowMap.enabled = false; S.surya.castShadow = false; nb = -1; } } else nb = -1; } }   // perangkat pelan: turunkan resolusi, lalu matikan bayangan
     lama = now;
     for (const f of [...tiap]) f(dt, t); kamera(dt); r.render(scene, kam);
   };
   kamera(0); raf = requestAnimationFrame(bingkai);   // gambar berjalan terus; permainan (main) menunggu gerak & tombol di atasnya
-  Promise.resolve().then(() => main(S)).catch((e) => { if (!hidup) return; console.error("mini game gagal", info.nama, e); S.tutup(); window.toast?.("Mini game tidak bisa dibuka. Coba lagi, ya."); });
+  Promise.resolve().then(() => main(S)).catch((e) => { if (!hidup) return; console.error("mini game gagal", info.nama, e); S.tutup(); window.toast?.(lapis ? "Mode 3D tidak bisa dibuka. Cek koneksi internetmu, ya." : "Mini game tidak bisa dibuka. Coba lagi, ya."); });
   return S;
 }

@@ -104,6 +104,6 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
       if (d && !immerse()) setTimeout(() => { if (W()?.scene !== w.scene || w.dialog) return; const [r, ra] = baru(SUASANA[musim()]); Suara.putar(klip(r, Suara.klipNpc(d.n))); balon(d.el, d.n, r, ra); }, 3200);
     },
   });
-  const tombol = () => `<div class="dn-imr" id="dn-imr"><button type="button" class="${immerse() ? "nyala" : ""}" aria-pressed="${immerse()}" onclick="DN.immerse()">🎧 Immerse</button>${W() && MUSIM[musim()] ? `<button type="button" onclick="DN.musim()" lang="ja">${furi(MUSIM[musim()][0])}</button>` : ""}</div>`;
+  const tombol = () => `<div class="dn-imr" id="dn-imr"><button type="button" class="${immerse() ? "nyala" : ""}" aria-pressed="${immerse()}" onclick="DN.immerse()">🎧 Immerse</button>${DN.tombol3D?.() || ""}${W() && MUSIM[musim()] ? `<button type="button" onclick="DN.musim()" lang="ja">${furi(MUSIM[musim()][0])}</button>` : ""}</div>`;
   return { tombol, detik };
 }

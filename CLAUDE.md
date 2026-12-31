@@ -1,0 +1,17 @@
+# Shirose Nihongo
+
+PWA belajar bahasa Jepang + game "Dunia". JavaScript murni (ES module), tanpa build dan tanpa `package.json`. Bahasa antarmuka dan komentar: Indonesia.
+
+## Kode
+- `js/dunia*.js` = dunia & peta, `js/main-*.js` = mini game dan mode 3D, `js/karakter-*.js` = karakter 3D. three.js r180 ada di `js/vendor/`.
+- File js/css yang berubah harus dapat tag `?v=` baru: `python3 tools/dunia-kyoto/naik.py <tag>`. Kalau `main` sudah lebih maju, naikkan juga `CACHE` di `sw.js`.
+- `data/` berisi materi pelajaran, bukan data balancing game: jangan ganti nama atau struktur filenya.
+
+## Tes
+- `python3 -m http.server 8765`, lalu `node tools/test-dunia-*.mjs`. Yang panjang menerima `bagian/jumlah`.
+- Di `main` sudah gagal sejak lama: `test-dunia-hidup`, `-layar`, `-kata`, `-bandara`.
+
+## Agent & skill
+- Agent `tim-*` khusus Shirose dan didahulukan. Jangan memanggil subagent kecuali diminta (boros token).
+- Claude Code Game Studios ada di `tools/game-studio/`, sengaja di luar daftar skill supaya hemat token. Baca satu berkas yang perlu saja, misalnya `tools/game-studio/.claude/skills/balance-check/SKILL.md`. Jangan menyalinnya ke `.claude/`.
+- Skill yang tidak sesuai stack (React, PHP, Docker, dan sejenisnya) sudah dibuang; `audit` masih menyebut beberapa di antaranya, lewati saja.
