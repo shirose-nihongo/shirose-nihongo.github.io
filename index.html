@@ -3971,7 +3971,7 @@ window.showMateri = async (tipe, idx, vno) => {
     const kata = _v.kata;
     const kana = _v.kana;
     const _gl = {1:"Gol. 1 (godan)",2:"Gol. 2 (ichidan)",3:"Gol. 3 (tak beraturan)"};
-    const _vinfo = it.km ? `<div style="font-size:13px;color:var(--gray);margin:-4px 0 8px;">${_gl[it.g]||""} · 辞書形: ${_cleanKata(it.kata)} (${it.kana}) · ます形: ${it.km} (${it.ms})</div>` : "";
+    const _vinfo = it.km ? `<div style="font-size:13px;color:var(--gray);margin:-4px 0 8px;">${_gl[it.g]||""} · 辞書形: ${_cleanKata(it.kata)} (${it.kana}) · ます形: ${_cleanKata(it.km)} (${_cleanKata(it.ms)})</div>` : "";
     const arti = it.arti || it.a || "";
     const _c0 = it.contoh || it.ej || "";
     const contohArti = it.arti_contoh || it.et || "";
