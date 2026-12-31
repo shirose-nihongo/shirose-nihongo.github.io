@@ -2317,8 +2317,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "気持",
-  "kana": "きも",
+  "kata": "気持ち",
+  "kana": "きもち",
   "arti": "perasaan",
   "contoh": "さわやかな気持[きも]ちで仕事[しごと]にかかろう",
   "arti_contoh": ""
@@ -2737,8 +2737,8 @@
   "arti_contoh": "Menghargai pembersihan harian."
  },
  {
-  "kata": "毎日行",
-  "kana": "まいにちおこな",
+  "kata": "毎日行う",
+  "kana": "まいにちおこなう",
   "arti": "dilakukan tiap hari",
   "contoh": "**日常清掃[にちじょうせいそう]**：毎日行[まいにちおこな]う清掃[せいそう]で、キレイを維持[いじ]するための清掃[せいそう]。（日々[ひび]の清掃[せいそう]）",
   "arti_contoh": ""
@@ -3038,8 +3038,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "互",
-  "kana": "たが",
+  "kata": "互い",
+  "kana": "たがい",
   "arti": "saling",
   "contoh": "職場[しょくば]とプライベートははっきり分[わ]けて、職場[しょくば]ではお互[たが]いに認[みと]め合[あ]って仕事[しごと]をしましょう。",
   "arti_contoh": ""
@@ -3626,8 +3626,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "気配",
-  "kana": "きくば",
+  "kata": "気配り",
+  "kana": "きくばり",
   "arti": "perhatian",
   "contoh": "エレベーターの使用中[しようちゅう]にお客様[きゃくさま]が待[ま]っていたら、いったん外[そと]に出[で]て譲[ゆず]るなどの気配[きくば]りも必要[ひつよう]",
   "arti_contoh": ""
@@ -3759,8 +3759,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "水",
-  "kana": "みず",
+  "kata": "水たまり",
+  "kana": "みずたまり",
   "arti": "genangan air",
   "contoh": "水[みず]たまりは拭[ふ]き取[と]る・フロアサイン",
   "arti_contoh": ""
@@ -3810,7 +3810,7 @@
  {
   "kata": "自在",
   "kana": "じざい",
-  "arti": "sapu serbaguna",
+  "arti": "bebas diatur (自在ぼうき: sapu lantai berkepala lentur)",
   "contoh": "石材[せきざい]：自在[じざい]ぼうき・デッキブラシ",
   "arti_contoh": ""
  },
@@ -4130,8 +4130,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "周",
-  "kana": "まわ",
+  "kata": "周り",
+  "kana": "まわり",
   "arti": "sekeliling",
   "contoh": "階段[かいだん]は特[とく]に注意[ちゅうい]が必要[ひつよう]！事故[じこ]を起[お]こさないように周[まわ]りや資器材[しざい]を置[お]く場所[ばしょ]など気配[きくば]りを忘[わす]れないでね！",
   "arti_contoh": ""
@@ -4263,8 +4263,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "特",
-  "kana": "とく",
+  "kata": "特に",
+  "kana": "とくに",
   "arti": "khususnya",
   "contoh": "階段[かいだん]は特[とく]に注意[ちゅうい]が必要[ひつよう]！事故[じこ]を起[お]こさないように周[まわ]りや資器材[しざい]を置[お]く場所[ばしょ]など気配[きくば]りを忘[わす]れないでね！",
   "arti_contoh": ""
@@ -4306,7 +4306,7 @@
  },
  {
   "kata": "資器材",
-  "kana": "しざい",
+  "kana": "しきざい",
   "arti": "alat dan bahan",
   "contoh": "階段[かいだん]は特[とく]に注意[ちゅうい]が必要[ひつよう]！事故[じこ]を起[お]こさないように周[まわ]りや資器材[しざい]を置[お]く場所[ばしょ]など気配[きくば]りを忘[わす]れないでね！",
   "arti_contoh": ""
@@ -4676,8 +4676,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "水洗",
-  "kana": "みずあら",
+  "kata": "水洗い",
+  "kana": "みずあらい",
   "arti": "cuci dengan air",
   "contoh": "汚[よご]れたラーグはハンドルから外[はず]して水洗[みずあら]い。",
   "arti_contoh": ""
@@ -4977,9 +4977,9 @@
   "arti_contoh": ""
  },
  {
-  "kata": "真っ",
-  "kana": "まっ",
-  "arti": "tepat, sangat",
+  "kata": "真っ直ぐ",
+  "kana": "まっすぐ",
+  "arti": "lurus",
   "contoh": "ヘッド幅[はば]を重[かさ]ねるようにヘッドを前後[ぜんご]させる：①真[ま]っ直[す]ぐ往復[おうふく]してから②横位置[よこいち]にずらす。",
   "arti_contoh": ""
  },
@@ -5222,8 +5222,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "乾拭",
-  "kana": "からぶ",
+  "kata": "乾拭き",
+  "kana": "からぶき",
   "arti": "lap kering",
   "contoh": "ガラスは上[うえ]から下[した]へ一筆書[ひとふでが]き、グルグル禁止[きんし]。四隅[よすみ]は中指[なかゆび]。スプレーなしは水拭[みずぶ]き→乾拭[からぶ]き。",
   "arti_contoh": ""
@@ -5369,8 +5369,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "汚物入",
-  "kana": "おぶつい",
+  "kata": "汚物入れ",
+  "kana": "おぶついれ",
   "arti": "wadah benda kotor",
   "contoh": "次[つぎ]に汚物入[おぶつい]れとゴミ箱[ばこ]の中身[なかみ]を回収[かいしゅう]。ゴミ処理用手袋[しょりようてぶくろ]、新[あたら]しい袋[ふくろ]を装着[そうちゃく]。",
   "arti_contoh": ""
@@ -5726,8 +5726,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "直接触",
-  "kana": "ちょくせつさわ",
+  "kata": "直接触れる",
+  "kana": "ちょくせつふれる",
   "arti": "bersentuhan langsung",
   "contoh": "便器外側[べんきそとがわ]の乾拭[からぶ]き（①②→汚物[おぶつ]が直接触[ちょくせつさわ]れるところ、③→人[ひと]が触[さわ]る場所[ばしょ]）",
   "arti_contoh": ""
@@ -5775,7 +5775,7 @@
   "arti_contoh": ""
  },
  {
-  "kata": "汚物入",
+  "kata": "汚物入れ",
   "kana": "おぶついれ",
   "arti": "wadah benda kotor",
   "contoh": "汚物入[おぶついれ]やゴミ箱[ばこ]の下[した]も忘[わす]れずに拭[ふ]いておいてね。",
@@ -5873,9 +5873,9 @@
   "arti_contoh": ""
  },
  {
-  "kata": "袋",
-  "kana": "ぶくろ",
-  "arti": "kantong",
+  "kata": "ゴミ袋",
+  "kana": "ごみぶくろ",
+  "arti": "kantong sampah",
   "contoh": "共用[きょうよう]スペースのゴミ箱[ばこ]はゴミ袋[ぶくろ]を交換[こうかん]しておこう。内部[ないぶ]が汚[よご]れていたら拭[ふ]いておく。",
   "arti_contoh": ""
  },
@@ -6021,7 +6021,7 @@
  },
  {
   "kata": "会社",
-  "kana": "がいしゃ",
+  "kana": "かいしゃ",
   "arti": "perusahaan",
   "contoh": "会社[かいしゃ]の電話[でんわ]、携帯電話[けいたいでんわ]、コピー機[き]などを私用[しよう]に使[つか]わない",
   "arti_contoh": "Jangan menggunakan telepon perusahaan, HP, dan mesin foto copy untuk keperluan pribadi."
@@ -6041,8 +6041,8 @@
   "arti_contoh": "Memeriksa peralatan sebelum dan sesudah dipakai."
  },
  {
-  "kata": "使用済",
-  "kana": "しようず",
+  "kata": "使用済み",
+  "kana": "しようずみ",
   "arti": "sudah dipakai",
   "contoh": "使用済[しようず]のタオルは分[わ]けて洗[あら]う。",
   "arti_contoh": "Lap yang sudah dipakai dicuci terpisah."
@@ -6804,8 +6804,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "汚水取",
-  "kana": "おすいと",
+  "kata": "汚水取り",
+  "kana": "おすいとり",
   "arti": "pengambilan air kotor",
   "contoh": "汚水取[おすいと]り、バケツ、ポリッシャー、送風機[そうふうき]、タオル。",
   "arti_contoh": ""
@@ -7098,8 +7098,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "横引",
-  "kana": "よこび",
+  "kata": "横引き",
+  "kana": "よこびき",
   "arti": "tarikan menyamping",
   "contoh": "下[した]20cmは横引[よこび]き",
   "arti_contoh": ""
@@ -7196,7 +7196,7 @@
   "arti_contoh": ""
  },
  {
-  "kata": "手押",
+  "kata": "手押し",
   "kana": "ておし",
   "arti": "didorong tangan",
   "contoh": "計量[けいりょう]カップ、プランジャー、作業[さぎょう]カート、廃棄物[はいきぶつ]コレクター、手押[ておし]し台車[だいしゃ]。",
@@ -7232,9 +7232,9 @@
  },
  {
   "kata": "超極細繊維",
-  "kana": "ちょうごくさいせんい",
+  "kana": "ちょうごくぼそせんい",
   "arti": "serat sangat halus",
-  "contoh": "タオル、超極細繊維[ちょうごくさいせんい]クロス、毛[け]かき、バケツ、モップ絞[しぼ]り器[き]。",
+  "contoh": "タオル、超極細繊維[ちょうごくぼそせんい]クロス、毛[け]かき、バケツ、モップ絞[しぼ]り器[き]。",
   "arti_contoh": ""
  },
  {
@@ -7742,9 +7742,9 @@
   "arti_contoh": "Merekatkan kantong dengan lakban."
  },
  {
-  "kata": "テープ",
-  "kana": "テープ",
-  "arti": "pita; selotip",
+  "kata": "ステープル",
+  "kana": "ステープル",
+  "arti": "staples",
   "contoh": "**オフィスの床[ゆか]：**髪[かみ]・ゴミ、ステープルの芯[しん]・クリップなど。",
   "arti_contoh": "Lantai kantor: rambut dan sampah, isi staples dan clip."
  },
@@ -8085,9 +8085,9 @@
   "arti_contoh": "Mohon bantuannya."
  },
  {
-  "kata": "はい",
-  "kana": "はい",
-  "arti": "ya",
+  "kata": "いくつか",
+  "kana": "いくつか",
+  "arti": "beberapa",
   "contoh": "作業[さぎょう]にはいくつか基本的[きほんてき]な進[すす]め方[かた]があるんだよ：",
   "arti_contoh": "Saat membersihkan ada beberapa teknik yang bisa digunakan:"
  },

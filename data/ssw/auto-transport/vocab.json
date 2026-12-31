@@ -4230,7 +4230,7 @@
    "kata": "以内",
    "kana": "いない",
    "romaji": "inai",
-   "arti": "di dalam; Kurang dari",
+   "arti": "dalam (batas); tidak lebih dari",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -5025,7 +5025,7 @@
    "kata": "見え",
    "kana": "みえ",
    "romaji": "mie",
-   "arti": "udara; pretensi; menunjukkan",
+   "arti": "penampilan luar; gengsi",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -6041,7 +6041,7 @@
    "kata": "移す",
    "kana": "うつす",
    "romaji": "utsusu",
-   "arti": "berubah; bertukar; menggantikan",
+   "arti": "memindahkan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab5",
    "src": [
@@ -8595,7 +8595,7 @@
    "kata": "期限",
    "kana": "きげん",
    "romaji": "kigen",
-   "arti": "istilah; periode",
+   "arti": "batas waktu; tenggat",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
