@@ -1,20 +1,21 @@
 /* MAIN · JALAN — mode 3D Dunia: peta yang sama dilihat dari belakang karakter (atau dari matanya, atau dari atas).
  * Posisi pemain, warga, tombol, dan dialog tetap milik dunia.js (W.pos dalam persen gambar); modul ini hanya menggambar dan menggerakkan W.pos.
  * Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, buka3D, campur, dariPersen, jepit, kanvas, kePersen, kumpul, model } from "./main-mesin.js?v=20270109f";
-import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270109f";
+import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270111a";
+import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270111a";
 import { warga3D } from "./karakter-warga.js?v=20270109f";
 import { JP, labelId } from "./dunia-label.js?v=20261231c";
 
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
+const LAYANG = new Set(["hitodama", "karakasa"]);   // monster yang melayang
 const beda = (a, b) => { const d = (a - b) % U; return d > Math.PI ? d - U : d < -Math.PI ? d + U : d; };
 const SUDUT = ["belakang", "mata", "atas"], K_SUDUT = "shirose-dunia-sudut";
 
 /* papan nama di atas pintu: tulisan Jepang besar, artinya kecil di bawah */
-function papanPintu(label) {
-  const id = labelId(label), jp = (JP[id] || String(label).match(/\s([\u3040-\u30ff\u4e00-\u9fff々]+)$/u)?.[1] || "").replace(/\[[^\]]*\]/g, "");
+function papanPintu(label, tulis) {
+  const id = labelId(label), jp = (tulis || JP[id] || String(label).match(/\s([\u3040-\u30ff\u4e00-\u9fff々]+)$/u)?.[1] || "").replace(/\[[^\]]*\]/g, "");
   const k = kanvas(512, 200, (x) => {
-    x.font = "800 74px 'Zen Kaku Gothic New','Noto Sans JP',sans-serif"; const a = jp ? x.measureText(jp).width : 0; x.font = "700 40px 'Zen Kaku Gothic New',sans-serif"; const b = x.measureText(id).width, w = Math.min(504, Math.max(a, b) + 56);
+    x.font = "800 74px 'Zen Kaku Gothic New','Noto Sans JP',sans-serif"; const a = jp ? x.measureText(jp).width : 0; x.font = `700 ${jp ? 38 : 52}px 'Zen Kaku Gothic New',sans-serif`; const b = x.measureText(id).width, w = Math.min(504, Math.max(a, b) + 56);
     x.fillStyle = "rgba(15,27,61,.9)"; x.strokeStyle = "#ffd23f"; x.lineWidth = 6; x.beginPath(); x.roundRect(256 - w / 2, 20, w, 160, 30); x.fill(); x.stroke(); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff";
     if (jp) { x.font = "800 74px 'Zen Kaku Gothic New','Noto Sans JP',sans-serif"; x.fillText(jp, 256, 78, 480); } x.font = `700 ${jp ? 38 : 52}px 'Zen Kaku Gothic New',sans-serif`; x.fillText(id, 256, jp ? 142 : 100, 480);
   });
@@ -24,17 +25,19 @@ function papanPintu(label) {
 /* benda padat untuk kamera: kotak-kotak .5 satuan dari segitiga modelnya. Kabel dan tiang tipis dilewati supaya kamera tidak tersentak.
  * Kembalian { bebas, pijak }: bebas(a, arah, jauh) = jarak yang bisa ditempuh kamera dari a sebelum mengenai tembok */
 function padat(P) {
-  const m = P.grup.children[0], g = m.geometry, p = g.attributes.position, ix = g.index.array, s = m.scale.x, N = 340, T = 44, isi = new Uint8Array(N * N * T), lantai = new Float32Array(N * N).fill(-99), A = V(), B = V(), C = V(), e1 = V(), e2 = V(), q = V();
-  const no = (x, y, z) => { const i = Math.floor(x * 2 + N / 2), j = Math.floor(y * 2 + 4), k = Math.floor(z * 2 + N / 2); return i < 0 || k < 0 || j < 0 || i >= N || k >= N || j >= T ? -1 : (k * N + i) * T + j; };
+  const m = P.grup.children[0], g = m.geometry, p = g.attributes.position, ix = g.index.array, s = m.scale.x * P.grup.scale.x, rg = P.kotak, H = rg ? 5 : 2, N = rg ? 300 : 340, T = 44, tipis = rg ? .13 : .34, langkah = rg ? .16 : .4, isi = new Uint8Array(N * N * T), lantai = new Float32Array(N * N).fill(-99), A = V(), B = V(), C = V(), e1 = V(), e2 = V(), q = V();
+  const no = (x, y, z) => { const i = Math.floor(x * H + N / 2), j = Math.floor(y * H + 4), k = Math.floor(z * H + N / 2); return i < 0 || k < 0 || j < 0 || i >= N || k >= N || j >= T ? -1 : (k * N + i) * T + j; };
   for (let i = 0; i < ix.length; i += 3) {
     A.fromBufferAttribute(p, ix[i]).multiplyScalar(s); B.fromBufferAttribute(p, ix[i + 1]).multiplyScalar(s); C.fromBufferAttribute(p, ix[i + 2]).multiplyScalar(s); if (Math.min(A.y, B.y, C.y) > 18) continue;
-    e1.subVectors(B, A); e2.subVectors(C, A); const pj = Math.max(e1.length(), e2.length(), B.distanceTo(C)), luas = q.crossVectors(e1, e2).length(); if (luas / (pj || 1) < .34) continue; const datar = Math.abs(q.y) > luas * .8, dasar = datar ? P.tinggi((A.x + B.x + C.x) / 3, (A.z + B.z + C.z) / 3) : 0, batas = dasar + (P.air != null && dasar < P.air ? 4.5 : 1.1);
-    const n = Math.min(400, Math.ceil(pj / .4)); for (let u = 0; u <= n; u++) for (let w = 0; w <= n - u; w++) { if (datar) { const y = A.y + (e1.y * u + e2.y * w) / n, i2 = Math.floor((A.x + (e1.x * u + e2.x * w) / n) * 2 + N / 2), k2 = Math.floor((A.z + (e1.z * u + e2.z * w) / n) * 2 + N / 2); if (y < batas && i2 >= 0 && k2 >= 0 && i2 < N && k2 < N && y > lantai[k2 * N + i2]) lantai[k2 * N + i2] = y; } const k = no(A.x + (e1.x * u + e2.x * w) / n, A.y + (e1.y * u + e2.y * w) / n, A.z + (e1.z * u + e2.z * w) / n); if (k >= 0) isi[k] = 1; }
+    e1.subVectors(B, A); e2.subVectors(C, A); const pj = Math.max(e1.length(), e2.length(), B.distanceTo(C)), luas = q.crossVectors(e1, e2).length(); if (luas / (pj || 1) < tipis) continue; const datar = Math.abs(q.y) > luas * .8, dasar = datar ? P.tinggi((A.x + B.x + C.x) / 3, (A.z + B.z + C.z) / 3) : 0, batas = rg ? .4 : dasar + (P.air != null && dasar < P.air ? 4.5 : 1.1);
+    const n = Math.min(400, Math.ceil(pj / langkah)); for (let u = 0; u <= n; u++) for (let w = 0; w <= n - u; w++) { if (datar) { const y = A.y + (e1.y * u + e2.y * w) / n, i2 = Math.floor((A.x + (e1.x * u + e2.x * w) / n) * H + N / 2), k2 = Math.floor((A.z + (e1.z * u + e2.z * w) / n) * H + N / 2); if (y < batas && i2 >= 0 && k2 >= 0 && i2 < N && k2 < N && y > lantai[k2 * N + i2]) lantai[k2 * N + i2] = y; } const k = no(A.x + (e1.x * u + e2.x * w) / n, A.y + (e1.y * u + e2.y * w) / n, A.z + (e1.z * u + e2.z * w) / n); if (k >= 0) isi[k] = 1; }
   }
-  const bebas = (a, d, jauh) => { for (let t = .5; t < jauh + .4; t += .25) { const k = no(a.x + d.x * t, a.y + d.y * t, a.z + d.z * t); if (k >= 0 && isi[k]) return Math.max(.9, t - .55); } return jauh; };
+  const bebas = (a, d, jauh, buka) => {   // buka: dinding depan & langit-langit ruangan boleh ditembus (disembunyikan)
+    if (rg) for (const [p0, v, l, h] of [[a.x, d.x, rg[0], rg[1]], [a.y, d.y, -9, buka ? 99 : rg[4]], [a.z, d.z, rg[2], buka ? 99 : rg[3]]]) if (v) jauh = Math.max(.6, Math.min(jauh, ((v > 0 ? h - .35 : l + .35) - p0) / v));   // dinding & langit-langit ruangan
+    for (let t = .5; t < jauh + .4; t += .25) { const k = no(a.x + d.x * t, a.y + d.y * t, a.z + d.z * t); if (k >= 0 && isi[k]) return Math.max(rg ? .7 : .9, t - (rg ? .3 : .55)); } return jauh; };
   /* tinggi pijakan: tanah, atau trotoar / jembatan / dermaga di atasnya */
   const L8 = [[3, 0], [2, 2], [0, 3], [-2, 2], [-3, 0], [-2, -2], [0, -3], [2, -2]], di = (i, k) => i >= 0 && k >= 0 && i < N && k < N ? lantai[k * N + i] : -99;   // alas tiang yang sempit tidak dihitung pijakan
-  const pijak = (x, z) => { const t = P.tinggi(x, z), i = Math.floor(x * 2 + N / 2), k = Math.floor(z * 2 + N / 2), l = di(i, k); return l > t && L8.filter(([a, b]) => di(i + a, k + b) > l - .4).length >= 4 ? l : t; };
+  const pijak = (x, z) => { const t = P.tinggi(x, z), i = Math.floor(x * H + N / 2), k = Math.floor(z * H + N / 2), l = di(i, k); return l > t && L8.filter(([a, b]) => di(i + a, k + b) > l - .4).length >= 4 ? l : t; };
   return { bebas, pijak };
 }
 
@@ -59,18 +62,25 @@ export async function bukaJalan(o) {
 }
 
 async function susun(S, o) {
-  const { W } = o, D = await dunia(S, o.peta, o.laut ? { luas: 1 } : {}), P = D.P, O = await S.orang(), { bebas, pijak } = padat(P), pemain = new THREE.Group(), badan = new THREE.Group();
+  const { W } = o, dlm = !!o.ruang, sk = o.skala || 1, dariPersen = (x, y) => dariP(x, y).map(v => v * sk), kePersen = (x, z) => keP(x / sk, z / sk), D = await dunia(S, o.peta, dlm ? { ruang: 1, skala: sk } : { skala: sk, ...(o.laut ? { luas: 1 } : {}) }), P = D.P, O = await S.orang(), { bebas, pijak } = padat(P), pemain = new THREE.Group(), badan = new THREE.Group();
   for (const b of o.bilik || []) { const g = await model("rokok", S.info.malam), [bx, bz] = dariPersen(b.x, b.y); g.position.set(bx, pijak(bx, bz), bz); S.scene.add(g); }   // 喫煙所 di pinggir jalan
   O.grup.scale.setScalar(SK); badan.add(O.grup); pemain.add(badan); S.scene.add(pemain);
   const santai = (t = 0, k = 0) => { O.kanan.ke(-60 + k * 6, 121 + k * 12 + Math.max(0, -t) * 16, 8 - t * 40 + k * 8); O.kiri.ke(60 - k * 6, 121 + k * 12 + Math.max(0, t) * 16, 8 + t * 40 + k * 8); }; santai();   // tangan berlawanan dengan kaki
   const stik = S.kemudi([]); let sudut = localStorage.getItem(K_SUDUT) || "belakang"; if (!SUDUT.includes(sudut)) sudut = "belakang";
-  let h = Math.PI / 2, yaw = Math.PI / 2, dongak = .3, jauh = 8.2, tinggiAtas = 46, bebasGeser = 0, kaki = 0, ayun = 0, kuat = 0, laju = 0, miring = 0, awal = true, sepeda = null, naik = false;
+  let h = Math.PI / 2, yaw = Math.PI / 2, dongak = .3, jauh = dlm ? 6 : 8.2, tinggiAtas = dlm ? 30 : 46, bebasGeser = 0, kaki = 0, ayun = 0, kuat = 0, laju = 0, miring = 0, awal = true, sepeda = null, naik = false;
   /* malam: lampu hangat yang ikut pemain, dan langit yang lebih terang supaya jalan tetap kelihatan */
-  const lampu = new THREE.PointLight("#ffd9a0", S.info.malam ? 60 : 0, 26, 1.5); S.scene.add(lampu); if (S.info.malam) { S.langit.intensity = 2.5; S.langit.color.set("#a9b8f0"); S.langit.groundColor.set("#5d5f86"); S.surya.intensity = 1.5; S.r.toneMappingExposure = 1.25; }
+  const lampu = new THREE.PointLight("#ffd9a0", S.info.malam && !dlm ? 60 : 0, 26, 1.5); S.scene.add(lampu); if (S.info.malam && !dlm && !o.bos?.length) { S.langit.intensity = 2.5; S.langit.color.set("#a9b8f0"); S.langit.groundColor.set("#5d5f86"); S.surya.intensity = 1.5; S.r.toneMappingExposure = 1.25; }
   const kini = V(), tanah = (x, z) => pijak(x, z) + .02;
 
   /* pintu & tempat beraksi: petak kuning di tanah + papan nama */
-  const petak = new THREE.MeshBasicMaterial({ color: "#ffd23f", transparent: true, opacity: .8, depthWrite: false, toneMapped: false }), tanda = o.pintu.map(t => { const [x, z] = dariPersen(t.x, t.y), p = bidang(1.7, 1.2, petak, x, tanah(x, z) + .07, z, -Math.PI / 2), s = papanPintu(t.nama || t.label); p.castShadow = p.receiveShadow = false; s.position.set(x, tanah(x, z) + 4.3, z); S.scene.add(p, s); return { t, s, x, z }; });
+  const petak = new THREE.MeshBasicMaterial({ color: "#ffd23f", transparent: true, opacity: .8, depthWrite: false, toneMapped: false }), tanda = o.pintu.map(t => { const [x, z] = dariPersen(t.x, t.y), p = bidang(dlm ? 1.1 : 1.7, dlm ? .8 : 1.2, petak, x, tanah(x, z) + .07, z, -Math.PI / 2), s = papanPintu(t.nama || t.label, t.bos && t.jp); p.castShadow = p.receiveShadow = false; s.position.set(x, tanah(x, z) + (t.bos ? 7.4 : dlm ? 3.7 : 4.3), z); S.scene.add(p, s); return { t, s, x, z }; });
+
+  /* monster arena: berdiri di belakang petaknya, bernapas, dan menoleh ke pemain yang mendekat */
+  const monster = [], BM = .62; for (const t of o.bos || []) { const [x, z] = dariPersen(t.x, t.y), g = new THREE.Group(); g.position.set(x, tanah(x, z), z - 2.2); S.scene.add(g); monster.push({ t, g, h: 0, f: monster.length * 1.7 }); }
+  /* yang terdekat dimuat dulu */
+  const antre = [...monster].sort((a, b) => Math.hypot(a.t.x - W.pos.x, a.t.y - W.pos.y) - Math.hypot(b.t.x - W.pos.x, b.t.y - W.pos.y)); for (let n = 0; n < 3; n++) (async () => { for (let b; b = antre.shift();) { try { const m = await model("bos-" + b.t.bos, S.info.malam); if (!S.hidup()) return; m.scale.setScalar(BM); b.g.add(m); b.m = m; } catch (e) { console.warn("monster 3D:", e.message); } } })();
+  if (monster.length) S.tiap((dt, t) => { const kx = S.kam.position.x, kz = S.kam.position.z, gx = kini.x - kx, gz = kini.z - kz, gg = gx * gx + gz * gz || 1; for (const b of monster) { if (!b.m) continue; const u = Math.min(1, Math.max(0, ((b.g.position.x - kx) * gx + (b.g.position.z - kz) * gz) / gg)); b.m.visible = S.kam.position.y > 7 || u > .8 || Math.hypot(kx + gx * u - b.g.position.x, kz + gz * u - b.g.position.z) > 2; /* yang menghalangi kamera disembunyikan */ const dx = kini.x - b.g.position.x, dz = kini.z - b.g.position.z, d = Math.hypot(dx, dz), a = Math.sin(t * 2.2 + b.f), marah = d < 7; b.h += beda(d < 20 ? Math.atan2(dx, dz) : 0, b.h) * Math.min(1, dt * 3); b.g.rotation.y = b.h; b.m.scale.set(BM * (1 - a * .018), BM * (1 + a * .03), BM * (1 - a * .018)); b.m.position.y = marah ? Math.abs(Math.sin(t * 5 + b.f)) * .35 : LAYANG.has(b.t.bos) ? .5 + a * .25 : 0; b.m.rotation.z = marah ? Math.sin(t * 5 + b.f) * .05 : 0; } });
+
 
   /* warga: papan bergambar */
   const by = bayangT(), warga = new Map(), WT = new THREE.Group(); S.scene.add(WT);
@@ -139,30 +149,55 @@ async function susun(S, o) {
 
   /* arah pandang yang paling lega, dimulai dari yang diinginkan */
   const arahLega = (dari, a0, e, j, l) => { let k = a0, m = -1; const d = V(); for (const x of l) { const a = a0 + x; d.set(-Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)); const b = bebas(dari, d, j); if (b > m + .6) { m = b; k = a; } if (m >= j * .8) break; } return k; }, LEGA = [0, .5, -.5, 1, -1, 1.6, -1.6, 2.3, -2.3, 3.1];
+  /* sikap yang sama dengan mode atas, dibaca dari kelas karakter di peta (dn-me): olahraga, tidur, dan mengerjakan sesuatu (masak, mandi, mencuci). Lampu padam = layar meredup */
+  const elMe = () => document.getElementById("dn-me"), terang0 = S.r.toneMappingExposure; let sikap = "", tSikap = 0, redup = 1, sisiS = 0, selimut = null, uapT = 0;
+  const bacaSikap = () => { const m = elMe()?.className.match(/\bor-(push|squat|lompat|tidur)\b/); return m ? m[1] : W.dialog === "rumah" && document.getElementById("dn-mk") ? "kerja" : ""; };
+  const KASUR = [24.6, 35.2, 1.02];   // kaki tidur di sini (persen peta kamar) dan tinggi kasurnya
+  const pose = (dt, k) => {
+    if (k !== sikap) {
+      if (sikap) { O.R.jalan(0, 0); santai(); O.bungkuk(0); O.kepala(0, 0); O.grup.position.set(0, 0, 0); badan.rotation.set(0, h, 0); badan.position.set(0, 0, 0); if (selimut) selimut.visible = false; }
+      sikap = k; tSikap = 0; ayun = kuat = 0; if (k) { const p = kini.clone(); p.y += 1.6; sisiS = k === "tidur" ? Math.PI / 2 + .5 : arahLega(p, k === "kerja" ? h - .8 : h + Math.PI - .7, .25, 6, [0, 1.4, .5, -.5, 2, 2.6, -1.2, 3.2]); }
+    }
+    if (!k) return false; tSikap += dt; const f = tSikap / 1.2 * U, n = (1 - Math.cos(f)) / 2, s = SK / 100;
+    badan.rotation.set(0, h, 0); O.grup.rotation.y = Math.PI / 2;
+    if (k === "push") { const a = .47 - n * .3, c = 182; badan.rotation.z = a - Math.PI / 2; O.R.jalan(0, 0); O.grup.position.y = 0; for (const [l, x] of [[O.kanan, -66], [O.kiri, 66]]) l.ke(x, c * Math.cos(a), c * Math.sin(a) - 8, [Math.sign(x), -.2, -.6]); O.kepala(0, -.35); }
+    else if (k === "squat") { const d = n * 44; O.R.pijak([[10 + d, 4 - n * 6], [10 + d, 4 - n * 6]]); O.grup.position.y = -d * s; O.bungkuk(n * .22); O.kanan.ke(-40, 150 + n * 42, 30 + n * 62); O.kiri.ke(40, 150 + n * 42, 30 + n * 62); }
+    else if (k === "lompat") { const q = Math.max(0, Math.sin(f)), d = Math.max(0, -Math.sin(f)) * 22; O.R.pijak([[10 + d, 0], [10 + d, 0]]); O.grup.position.y = q * 1.15 - d * s; const y = 130 + q * 130, x = 62 + Math.sin(q * Math.PI) * 34; O.kanan.ke(-x, y, 10); O.kiri.ke(x, y, 10); }
+    else if (k === "kerja") { const a = Math.sin(tSikap * 5) * 9, b = Math.cos(tSikap * 5) * 7; O.R.jalan(0, 0); O.grup.position.y = 0; O.bungkuk(.1); O.kepala(0, .22); O.kanan.ke(-26 + a, 148 + b, 62); O.kiri.ke(30, 142, 58); if (document.querySelector(".dn-asap") && (uapT -= dt) < 0) { uapT = .22; const p = V(kini.x + Math.cos(h) * 1.5, kini.y + 1.9, kini.z - Math.sin(h) * 1.5); S.asap?.({ p: [p.x, p.y, p.z], v: [.1, .7, 0], ke: .5, keruh: .4 }); } }
+    else {   // tidur: telentang di kasur, kepala di bantal, berselimut
+      const [x, z] = dariPersen(KASUR[0], KASUR[1]), y = tanah(x, z) + KASUR[2]; if (!selimut) { const g = new THREE.SphereGeometry(1, 28, 16); selimut = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: "#5b7fc4", roughness: .95 })); selimut.scale.set(1.05, .5, 1.45); selimut.castShadow = selimut.receiveShadow = true; S.scene.add(selimut); }
+      pemain.position.set(x, y, z); badan.rotation.set(0, 0, 0); O.grup.rotation.set(-Math.PI / 2, 0, 0); O.R.jalan(0, 0); O.kanan.ke(-46, 118, 16); O.kiri.ke(46, 118, 16); selimut.visible = true; selimut.position.set(x, y + .02 + Math.sin(tSikap * 1.6) * .02, z - 1.15);
+    }
+    if (k !== "tidur") O.grup.rotation.x = 0; return true;
+  };
   let ngobrol = null, sisi = 0, pendek = 99;
   const lawan = () => { for (const q of warga.values()) if (q.n === W.dialog) return q; return null; }, mata = V(), tj = V(), lh = V(), cx = V(), cl = V();
   S.tiap((dt, t) => {
     letak(); const q = lawan(); if (q) h += beda(Math.atan2(-(q.z - kini.z), q.x - kini.x), h) * Math.min(1, dt * 6);
     pemain.position.set(kini.x, campur(pemain.position.y, kini.y, awal ? 1 : Math.min(1, dt * 12)), kini.z);
-    if (naik) { badan.rotation.y = h; const b = beda(h, miring); miring = h; badan.rotation.x = campur(badan.rotation.x, jepit(-b / Math.max(dt, .001) * .05, -.25, .25), Math.min(1, dt * 6)); if (laju > .4) { kaki += dt * laju; sepeda.kayuh(O, kaki * 1.5); } }
+    const st = document.getElementById("dn-stage"), rd = st?.querySelector(".dn-gelap") ? .3 : st?.querySelector(".ak-lampu") ? .26 : 1; redup = campur(redup, rd, Math.min(1, dt * 4)); S.r.toneMappingExposure = terang0 * redup;
+    const sk = bacaSikap(); document.getElementById("dn-root")?.classList.toggle("dn-sikap", !!sk || W.dialog === "rumah");
+    if (!naik && pose(dt, sk)) { /* sikap khusus */ }
+    else if (naik) { badan.rotation.y = h; const b = beda(h, miring); miring = h; badan.rotation.x = campur(badan.rotation.x, jepit(-b / Math.max(dt, .001) * .05, -.25, .25), Math.min(1, dt * 6)); if (laju > .4) { kaki += dt * laju; sepeda.kayuh(O, kaki * 1.5); } }
     else {
       badan.rotation.set(0, h, 0); O.grup.rotation.y = Math.PI / 2; kuat = campur(kuat, jepit(laju / LARI), Math.min(1, dt * 9));
       if (kuat > .02) { kaki += dt * (3 + laju * 1.9); O.grup.position.y = -O.R.jalan(kaki, kuat) * SK / 100; santai(Math.sin(kaki) * kuat, kuat); O.bungkuk(kuat * .13); ayun = 1; } else if (ayun) { ayun = 0; kuat = 0; O.R.jalan(0, 0); santai(); O.grup.position.y = 0; O.bungkuk(0); }
     }
-    letakWarga(dt, t); for (const k of tanda) { const d = k.s.position.distanceTo(S.kam.position); k.s.visible = sudut === "atas" ? d < 75 : d < 42 && d > 5; k.s.material.opacity = sudut === "atas" ? 1 : Math.min(jepit((42 - d) / 8), jepit((d - 5) / 3)); const b = jepit(d / 24, .4, sudut === "atas" ? 1.7 : 1.15); k.s.scale.set(4.6 * b, 1.8 * b, 1); } petak.opacity = .62 + Math.sin(t * 3) * .18; lampu.position.set(kini.x + Math.cos(yaw) * -1.5, pemain.position.y + 5, kini.z + Math.sin(yaw) * 1.5 + 1); D.ikut(pemain.position);
+    letakWarga(dt, t); for (const k of tanda) { const d = k.s.position.distanceTo(S.kam.position); k.s.visible = sudut === "atas" ? d < 75 : dlm ? d < 14 && d > 2 : d < 42 && d > 5; k.s.material.opacity = sudut === "atas" ? 1 : dlm ? jepit((14 - d) / 3) : Math.min(jepit((42 - d) / 8), jepit((d - 5) / 3)); const b = dlm ? jepit(d / 26, .26, 1) : jepit(d / 24, .4, sudut === "atas" ? 1.7 : 1.15); k.s.scale.set(4.6 * b, 1.8 * b, 1); } petak.opacity = .62 + Math.sin(t * 3) * .18; lampu.position.set(kini.x + Math.cos(yaw) * -1.5, pemain.position.y + 5, kini.z + Math.sin(yaw) * 1.5 + 1); D.ikut(pemain.position);
   });
   S.kamBebas((dt) => {
-    const pot = S.W < S.H, q = lawan(), y = pemain.position.y; O.pov(false);
+    const pot = S.W < S.H, q = lawan(), y = pemain.position.y, px = pemain.position.x, pz = pemain.position.z; O.pov(false);
     if (sudut === "atas") { S.kam.fov = 32; const j = tinggiAtas * (pot ? 1.15 : 1); tj.set(kini.x, y + j * .78, kini.z + j * .626); lh.set(kini.x, y + 1.2, kini.z); }
-    else if (sudut === "mata" && !q) { S.kam.fov = pot ? 72 : 60; O.pov(true); mata.set(kini.x + Math.cos(yaw) * .25, y + (naik ? 2.75 : 2.62) + Math.abs(Math.sin(kaki)) * .05 * kuat, kini.z - Math.sin(yaw) * .25); S.kam.position.copy(mata); const e = dongak - .3; S.kam.lookAt(mata.x + Math.cos(yaw) * Math.cos(e), mata.y - Math.sin(e), mata.z - Math.sin(yaw) * Math.cos(e)); awal = true; S.kam.updateProjectionMatrix(); return; }
+    else if (sudut === "mata" && !q && !sikap) { S.kam.fov = pot ? 72 : 60; O.pov(true); if (P.tutup) P.tutup.visible = true; mata.set(kini.x + Math.cos(yaw) * .25, y + (naik ? 2.75 : 2.62) + Math.abs(Math.sin(kaki)) * .05 * kuat, kini.z - Math.sin(yaw) * .25); S.kam.position.copy(mata); const e = dongak - .3; S.kam.lookAt(mata.x + Math.cos(yaw) * Math.cos(e), mata.y - Math.sin(e), mata.z - Math.sin(yaw) * Math.cos(e)); awal = true; S.kam.updateProjectionMatrix(); return; }
     else {
       S.kam.fov = pot ? 56 : 46; let a = yaw, e = dongak, j = jauh * (pot ? 1.1 : 1); lh.set(kini.x, y + 2.2, kini.z);
-      if (q) { const r = Math.hypot(q.x - kini.x, q.z - kini.z); e = .18; j = Math.max(pot ? 7.5 : 6, r * (pot ? 1.9 : 1.1) + 2.5); lh.set((q.x + kini.x) / 2, y + (pot ? -.6 : .6), (q.z + kini.z) / 2); if (ngobrol !== q) { ngobrol = q; const k = Math.atan2(-(q.z - kini.z), q.x - kini.x); lh.y += 1; sisi = arahLega(lh, k + .8, e, j, [0, -1.6, .5, -2.1, 1, -2.6, -.5, 1.6]); lh.y -= 1; } a = sisi; } else ngobrol = null;   // mengobrol: keduanya terlihat dari samping
+      if (q) { const r = Math.hypot(q.x - kini.x, q.z - kini.z); e = .18; j = Math.max(pot ? 7.5 : 6, r * (pot ? 1.9 : 1.1) + 2.5); lh.set((q.x + kini.x) / 2, y + (pot ? -.6 : .6), (q.z + kini.z) / 2); if (ngobrol !== q) { ngobrol = q; const k = Math.atan2(-(q.z - kini.z), q.x - kini.x); lh.y += 1; sisi = arahLega(lh, k + .8, e, j, [0, -1.6, .5, -2.1, 1, -2.6, -.5, 1.6]); lh.y -= 1; } a = sisi; } else { ngobrol = null; if (sikap) { a = sisiS; e = sikap === "tidur" ? .75 : .25; j = (sikap === "tidur" ? 5.4 : sikap === "kerja" ? 5 : 6) * (pot ? 1.25 : 1); lh.set(px, y + (sikap === "tidur" ? .2 : pot ? 1.1 : 1.8), pz - (sikap === "tidur" ? 1.4 : 0)); } }   // mengobrol: keduanya terlihat dari samping
       tj.set(lh.x - Math.cos(a) * Math.cos(e) * j, lh.y + Math.sin(e) * j, lh.z + Math.sin(a) * Math.cos(e) * j);
-      const dr = tj.clone().sub(lh).normalize(), bs = bebas(lh, dr, j); if (bs < j) tj.copy(lh).addScaledVector(dr, bs); pendek = campur(pendek, bs, awal || bs < pendek ? 1 : 1 - Math.exp(-dt * 3)); if (pendek < j) tj.copy(lh).addScaledVector(dr, pendek);   // tembok di belakang: kamera langsung maju, mundurnya pelan
+      const dr = tj.clone().sub(lh).normalize(); let bs = bebas(lh, dr, j); if (dlm && bs < 4) bs = Math.max(bs, bebas(lh, dr, j, 1)); if (bs < j) tj.copy(lh).addScaledVector(dr, bs); pendek = campur(pendek, bs, awal || bs < pendek ? 1 : 1 - Math.exp(-dt * 3)); if (pendek < j) tj.copy(lh).addScaledVector(dr, pendek);   // tembok di belakang: kamera langsung maju, mundurnya pelan
       tj.y = Math.max(tj.y, tanah(tj.x, tj.z) + .5);
+      if (sikap) { const g = Math.min(pendek, j) * Math.tan(S.kam.fov * Math.PI / 360) * (pot ? .42 : .44 * S.W / S.H), gx = pot ? 0 : Math.sin(a) * g, gz = pot ? 0 : Math.cos(a) * g, gy = pot ? -g : 0; tj.x += gx; tj.y += gy * .3; tj.z += gz; lh.x += gx; lh.y += gy; lh.z += gz; }   // kotak dialog di kanan (HP berdiri: di bawah), orangnya di sisi yang kosong
     }
-    if (awal) { cx.copy(tj); cl.copy(lh); } else { cx.lerp(tj, 1 - Math.exp(-dt * 7)); cl.lerp(lh, 1 - Math.exp(-dt * 12)); } awal = false; S.kam.position.copy(cx); S.kam.lookAt(cl); S.kam.updateProjectionMatrix(); O.pov(sudut === "belakang" && !q && cx.distanceTo(cl) < 1.7);
+    if (awal) { cx.copy(tj); cl.copy(lh); } else { cx.lerp(tj, 1 - Math.exp(-dt * 7)); cl.lerp(lh, 1 - Math.exp(-dt * 12)); } awal = false; S.kam.position.copy(cx); if (P.tutup) P.tutup.visible = sudut !== "atas" && cx.z < P.kotak[3] - .3 && cx.y < P.kotak[4] - .2; S.kam.lookAt(cl); S.kam.updateProjectionMatrix(); O.pov(sudut === "belakang" && !q && cx.distanceTo(cl) < 1.7);
   });
   letak(); for (let i = 0; i < 3; i++) await cetak();   // tiga orang terdekat sudah 3D sejak layar terbuka
   (async () => { while (S.hidup()) { await S.tunggu(450); if (!document.getElementById("dn-main")) await cetak(); } })();

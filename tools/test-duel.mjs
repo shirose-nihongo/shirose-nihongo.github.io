@@ -17,8 +17,8 @@ await pg.evaluate(async ([css, links, B]) => {
   document.body.innerHTML = await m.renderDuel();
 }, [css, links, B]);
 const ok = (c, msg) => { if (!c) { console.error("GAGAL:", msg); process.exitCode = 1; } else console.log("ok:", msg); };
-ok(await pg.locator(".du-card").count() === 14, "14 lawan di menu");
-ok(await pg.locator(".du-card.kunci").count() === 5, "bos ke-2..6 terkunci");
+ok(await pg.locator(".du-card").count() === 22, "22 lawan di menu (14 monster + 8 warga)");
+ok(await pg.locator(".du-card.kunci").count() === 13, "selain bos pertama, 13 bos terkunci");
 
 // MENANG: jawab benar tiap kartu; lawan dibuat lambat
 const v = await (await fetch(B + "data/kosakata-n5.json")).json();

@@ -20,6 +20,7 @@ Dari `tools/dunia-kyoto` (butuh `pip install bpy numpy pillow scipy`):
     MUSIM=dingin MALAM=0 python3 peta.py $K <r> 12 .8
     MUSIM=dingin MALAM=1 python3 peta.py $K <r> 12 .8
     python3 proses.py $K ../.. <r>
+    python3 langkah.py            # sesudah ekspor3d.py: petak jalan mode atas dan 3D (js/dunia-langkah.js)
 
 Sesudahnya: `python3 tools/peta-kartu.py`, lalu naikkan `?v=` gambar di `js/dunia.js`.
 

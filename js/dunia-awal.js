@@ -1,7 +1,9 @@
 /* DUNIA — layar awal: peta Tokyo nyambung (render Blender, tools/dunia-kyoto/tokyo_peta.py) dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
  * Peta yang sama dipakai di halte, stasiun, dan dermaga (rute): ketuk tujuan, lalu naik ke sana.
+ * Tab Tokyo langsung bisa dimainkan (main-tokyo.js): berjalan, naik perahu, misi, yokai. "Peta biasa" kembali ke gambar dan pin.
  * Geser, cubit, atau roda untuk melihat-lihat. Ketuk satu tempat = mendekat dan muncul kartu gambarnya (assets/dunia/kartu/, tools/peta-kartu.py); "Pergi" = naik kereta ke sana. */
 const KT = "shirose-dunia-tujuan";
+const K_MAIN = "shirose-tokyo-main";   // "0" = pemain memilih peta biasa
 const PILIH = [
   ["kerja", "💼", "Kerja SSW", "特定技能", "Materi, ujian, dan kaiwa kerja per bidang", "pelabuhan"],
   ["belajar", "📚", "Belajar JLPT", "N5〜N1", "Kana, kosakata, kanji, bunpou, ujian", "sekolah"],
@@ -67,6 +69,8 @@ body:has(#dn-awal) :is(.dn-hp,.dn-tawar){display:none}
 .dna-atas{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;z-index:3;pointer-events:none}
 .dna-atas button{pointer-events:auto;background:linear-gradient(#f4fbff,#cbe6ff);border:2px solid #1e5aa8;border-radius:99px;padding:7px 13px;font-weight:700;box-shadow:0 3px 0 #123a70}
 .dna-judul{flex-basis:100%;text-align:center;font-weight:700;color:#fff;text-shadow:0 1px 5px #06203f,0 0 3px #06203f;font-size:15px}
+.dna-main{position:absolute;inset:0;z-index:2}.dna-main #dn-3d{z-index:0;background:none}#dn-awal.main .dna-lihat,#dn-awal.main .dna-salju,#dn-awal.main [data-a="semua"]{visibility:hidden}#dn-awal.main [data-a="semua"]{display:none}
+.dna-tunggu{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;background:rgba(9,28,64,.82);color:#fff;border-radius:99px;padding:7px 16px;font-weight:700;pointer-events:none;white-space:nowrap}
 .dna-atas button.on{background:#1e5aa8;color:#fff}
 @media (max-width:460px){.dna-atas{gap:4px}.dna-atas button{font-size:11.5px;padding:6px 8px}}
 .dna-kotak{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(94%,480px);max-height:62%;overflow:auto;background:linear-gradient(170deg,#f4fbff,#d3eaff);border:2px solid #1e5aa8;border-radius:16px;padding:12px 14px;touch-action:pan-y;box-shadow:0 8px 24px #06203f88}
@@ -76,9 +80,10 @@ body:has(#dn-awal) :is(.dn-hp,.dn-tawar){display:none}
 const ASET = new URL("../assets/dunia/", import.meta.url).href;
 const waktu = () => (new Date().getHours() >= 6 && new Date().getHours() < 18 ? "siang" : "malam");
 
-export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
-  let lepas = null, mulaiDari = null, naik = null;   // naik = { label, bus }: peta dibuka dari halte / stasiun
-  const tutup = () => { lepas?.(); lepas = null; mulaiDari = null; document.getElementById("dn-awal")?.remove(); if (W()?.dialog === "awal") W().dialog = null; };
+export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan, main }) {
+  let game = null;   // permainan Tokyo yang sedang terbuka
+  let lepas = null, mulaiDari = null, mainkan = null, naik = null;   // naik = { label, bus }: peta dibuka dari halte / stasiun
+  const tutup = () => { lepas?.(); lepas = null; mulaiDari = null; const g = game; game = null; g?.tutup?.(); document.getElementById("dn-awal")?.remove(); if (W()?.dialog === "awal") W().dialog = null; };
   let kePulang = null;
   const batal = () => { tutup(); const p = kePulang; kePulang = null; p?.(); };
   /* tempat di peta yang memuat scene pemain sekarang: ruangan ikut kotanya, pulau SSW ikut pelabuhan */
@@ -93,7 +98,7 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
       `<button type="button" data-k="${k}">${topi}<i>${i}</i><span><b>${n} <span lang="ja">${jp}</span></b><small>${ket}</small></span></button>`).join("")}</div></div></div>`);
     const p = el.querySelector(".dna-pilih");
     p.querySelectorAll("[data-k]").forEach(b => { b.onclick = (e) => {
-      e.stopPropagation(); localStorage.setItem(KT, b.dataset.k); window.Musik?.sfx("benar"); p.remove(); mulaiDari?.();
+      e.stopPropagation(); localStorage.setItem(KT, b.dataset.k); window.Musik?.sfx("benar"); p.remove(); mulaiDari?.(); mainkan?.();
     }; });
   }
 
@@ -101,7 +106,7 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
     tutup(); naik = dari;
     if (!document.getElementById("dna-css")) document.head.insertAdjacentHTML("beforeend", `<style id="dna-css">${CSS}</style>`);
     W().dialog = "awal";
-    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas">${naik ? `<div class="dna-judul">${naik.bus ? "🚌" : "🚃"} ${esc(naik.label)} · mau ke mana?</div>` : ""}<button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button>${naik ? `<button type="button" data-a="tur">🎓 Tutorial</button>` : `<button type="button" data-a="ganti">🎯 Tujuan</button>`}${kePulang ? `<button type="button" data-a="tutup">${W().scene === "bandara" ? "🛬 Mulai dari bandara" : "🏠 Ke kamarku"}</button>` : `<button type="button" data-a="tutup" aria-label="Tutup peta">✕</button>`}</div></div>`);
+    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas">${naik ? `<div class="dna-judul">${naik.bus ? "🚌" : "🚃"} ${esc(naik.label)} · mau ke mana?</div>` : ""}<button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button>${naik ? "" : `<button type="button" data-a="main" hidden></button>`}<button type="button" data-a="semua">🔍 Lihat semua</button>${naik ? `<button type="button" data-a="tur">🎓 Tutorial</button>` : `<button type="button" data-a="ganti">🎯 Tujuan</button>`}${kePulang ? `<button type="button" data-a="tutup">${W().scene === "bandara" ? "🛬 Mulai dari bandara" : "🏠 Ke kamarku"}</button>` : `<button type="button" data-a="tutup" aria-label="Tutup peta">✕</button>`}</div></div>`);
     const el = document.getElementById("dn-awal"), lihat = el.querySelector(".dna-lihat"), peta = el.querySelector(".dna-peta");
     let kini = "tokyo", x = 0, y = 0, z = 1, W0 = 1600, H0 = 900;
     const zMin = () => Math.min(lihat.clientWidth / W0, lihat.clientHeight / H0);
@@ -136,6 +141,21 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
         `<button type="button" class="dna-pin${id === saran ? " saran" : ""}${di(id) ? " sini" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${DN.berbayar?.(id) ? "🔒 " : id === saran ? "⭐ " : di(id) ? "📍 " : ""}${esc(nama)}</button>`).join("");
       el.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === kini));
     };
+    /* permainan 3D di atas peta: gambar petanya tetap tampil sampai dunianya siap */
+    const tmain = el.querySelector('[data-a="main"]'), segar = () => { if (tmain) { tmain.hidden = !main?.bisa(); tmain.textContent = game ? "🗺️ Peta biasa" : "🎮 Main di Tokyo"; } el.classList.toggle("main", !!game?.siap); const t = el.querySelector(".dna-atas"); el.style.setProperty("--atas", t.offsetTop + t.offsetHeight + "px"); };
+    const berhenti = () => { const g = game; game = null; g?.tutup?.(); g?.wadah.remove(); el.querySelector(".dna-tunggu")?.remove(); segar(); };
+    const mulaiMain = async () => {
+      if (naik || game || kini !== "tokyo" || !main?.bisa() || localStorage.getItem(K_MAIN) === "0" || el.querySelector(".dna-pilih")) return segar();
+      bersih(); const g = game = { wadah: document.createElement("div") }; g.wadah.className = "dna-main"; g.wadah.style.visibility = "hidden"; el.querySelector(".dna-salju").after(g.wadah); segar();
+      el.insertAdjacentHTML("beforeend", `<div class="dna-tunggu" role="status">🎮 Tokyo sedang disiapkan…</div>`);
+      try {
+        const J = await main.buka({ wadah: g.wadah, mulai: LEMBAR.tokyo.tempat.find(t => di(t[0]))?.[0] || "kerajaan", jeda: () => !!document.querySelector(".dna-pilih,.modal.show"), berbayar: () => window.openPricing?.(0),
+          tempat: LEMBAR.tokyo.tempat.filter(t => SCENES[t[0]]).map(([id, nama, x, y, ket]) => ({ id, nama, x, y, ket, kunci: !!DN.berbayar?.(id) })),
+          masuk: (id) => { const t = LEMBAR.tokyo.tempat.find(t => t[0] === id); if (t[5]) { berhenti(); localStorage.setItem(K_MAIN, "1"); pilih(id); return; } tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(id); }, tutup: () => { if (game === g) berhenti(); } });
+        if (game !== g) return J.tutup(); g.tutup = J.tutup; g.J = J; g.siap = true; g.wadah.style.visibility = "";
+      } catch (e) { if (game === g) { berhenti(); if (e.message !== "ditutup") { console.warn("Tokyo 3D:", e.message); window.toast?.("Tokyo 3D belum bisa dimuat. Pakai peta biasa dulu, ya."); } } return; }
+      el.querySelector(".dna-tunggu")?.remove(); segar();
+    };
     const pilih = (id) => {
       bersih(); const [, nama, px, py, ket, lain] = LEMBAR[kini].tempat.find(t => t[0] === id);
       peta.querySelector(`[data-t="${id}"]`).classList.add("on");
@@ -152,14 +172,15 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
 
     el.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.l) { ganti(b.dataset.l); semua(); }
+      if (b.dataset.l) { berhenti(); ganti(b.dataset.l); semua(); if (b.dataset.l === "tokyo") mainkan?.(); }
       else if (b.dataset.t) { if (!geser) pilih(b.dataset.t); }
       else if (b.dataset.ke) {
         const n = naik; tutup(); DN.tutupDlg(); if (n) return DN.naik(b.dataset.ke); window.__duniaScene = null; DN.pergi(b.dataset.ke);
       }
       else if (b.dataset.a === "langganan") window.openPricing?.(0);
+      else if (b.dataset.a === "main") { if (game) { localStorage.setItem(K_MAIN, "0"); berhenti(); semua(); } else { localStorage.setItem(K_MAIN, "1"); if (kini !== "tokyo") ganti("tokyo"); mainkan?.(); } }
       else if (b.dataset.a === "semua") semua();
-      else if (b.dataset.a === "ganti") pertanyaan();
+      else if (b.dataset.a === "ganti") { berhenti(); pertanyaan(); }
       else if (b.dataset.a === "tur") { tutup(); DN.baruTiba(); }   // hari pertama: bandara → Sendagi
       else if (b.dataset.a === "tutup") batal();
     });
@@ -177,18 +198,18 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
     lihat.onpointerup = lihat.onpointercancel = (e) => { jari.delete(e.pointerId); sela = 0; if (!geser && !e.target.closest("button") && el.querySelector(".dna-kotak")) semua(); };
     lihat.onwheel = (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0012), e.clientX, e.clientY); };
 
-    const ukur = () => { if (!el.isConnected) return lepas?.(); terap(); };
+    const ukur = () => { if (!el.isConnected) return lepas?.(); terap(); segar(); };
     addEventListener("resize", ukur);
-    lepas = () => { removeEventListener("resize", ukur); lepas = null; };
+    lepas = () => { removeEventListener("resize", ukur); lepas = null; mainkan = null; };
     mulaiDari = () => {
       const lembar = naik && Object.keys(LEMBAR).find(k => LEMBAR[k].tempat.some(t => t[0] === sini() || t[5]?.includes(sini())));
       ganti(lembar || "tokyo"); dekati(naik ? LEMBAR[kini].tempat.find(t => di(t[0]))?.[0] : tujuan()[5]);
     };
-    mulaiDari();
-    if (tanya) pertanyaan();
+    mulaiDari(); mainkan = mulaiMain; segar();
+    if (tanya) pertanyaan(); else mulaiMain();
     if (kePulang) setTimeout(() => siapkan?.(), 1200);   // selagi memilih di peta: karakter pemain dipotret lebih dulu, jadi tempat yang dipilih cepat terbuka
   }
-  Object.assign(DN, { peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal,
+  Object.assign(DN, { tokyoGame: () => game?.J, peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal,
     /* halte, stasiun, dermaga */
     rute: (t) => { const bus = /bus/i.test(t.label); kePulang = null; W().moda = bus ? "bus" : "kereta"; buka(false, { label: t.label, bus }); } });
   /** masuk Dunia selalu lewat peta (belum memilih tujuan: ditanya dulu). pulang() = peta ditutup tanpa memilih tempat */

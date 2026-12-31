@@ -9,6 +9,7 @@ Kesembilan ruangan (elektronik, manga, maid, depato, bioskop, oleholeh, dek, aul
     MUSIM=semi MALAM=0 python3 peta.py $K <r> 12 .8
     MUSIM=semi MALAM=1 python3 peta.py $K <r> 12 .8
     python3 proses.py $K ../.. <r>
+    python3 langkah.py            # sesudah ekspor3d.py: petak jalan mode atas dan 3D (js/dunia-langkah.js)
 
 Panorama dek Tokyo Tower (`js/dunia-pemandangan.js`): `python3 pemandangan.py ../.. [lihat]` membuat `assets/dunia/pemandangan/kota-*.webp` dan mencetak `KOTAK`, `ANGIN`, `ARAH` untuk ditempel ke modul itu. Jalankan lagi bila ada tempat Tokyo baru (tambahkan ke `TEMPAT` dan `NAMA`), lalu `node tools/test-dunia-pemandangan.mjs`.
 

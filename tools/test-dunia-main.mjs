@@ -45,6 +45,7 @@ const main = async () => {
     try {
       pg = await buka(t.id, er);
       await pg.evaluate(async ([j, t, k]) => { if (t.tidur) DN.tidur(); else if (j === "masak") { const K = await import(k); Object.keys(K.BAHAN).forEach(b => K.tambah(b, 5)); DN.masakMulai(0); } else DN.aksiKu(t.i, true); }, [j, t, B + "js/" + rumah.match(/dunia-kulkas\.js\?v=\w+/)[0]]);
+      const beda = { gowes: ".dn-tiga button.nyala[onclick='DN.sepeda3D()']", foto: "text=Ganti gaya", pilah: "text=ゴミの" }[j]; if (beda) { await pg.waitForSelector(beda); ok(!er.length, j + ": terbuka (bukan mini game), tanpa galat " + er.join(" | ").slice(0, 400)); await pg.close(); continue; }
       await pg.waitForSelector("#dn-main canvas", { state: "attached" }); await pg.waitForSelector("#dn-main .mn-muat", { state: "detached" }); await pg.waitForTimeout(700); if (G) await pg.screenshot({ path: `${G}/${j}-1.png` });
       await pg.evaluate(jari); const foto = G && (async () => { await pg.waitForTimeout(7000); await pg.screenshot({ path: `${G}/${j}-2.png` }).catch(() => {}); })();
       const h = await pg.waitForFunction(() => document.querySelector(".mn-hasil") ? "hasil" : !document.getElementById("dn-main") ? "tutup" : 0, null, { timeout: LAMA * 1000 }).then(h => h.jsonValue()).catch(() => ""); await foto; if (G && h !== "tutup") await pg.screenshot({ path: `${G}/${j}-3.png` });

@@ -23,7 +23,7 @@ out = os.path.join(repo, "assets/dunia/kyoto")
 EMPAT = {m + j: m + j for m in ("semi", "panas", "gugur", "dingin") for j in ("", "-malam")}
 VARIAN = {"sendagi": EMPAT, "ameyoko": {"semi": "siang", "semi-malam": "malam"}, "skytree": {"semi": "siang", "semi-malam": "malam"}, "harajuku": {"dingin": "siang", "dingin-malam": "malam"}, "tsukiji": {"semi": "siang", "semi-malam": "malam"}, "ikebukuro": {"semi": "siang", "semi-malam": "malam"}, "odaiba": {"semi": "siang", "semi-malam": "malam"}, "yokohama": {"semi": "siang", "semi-malam": "malam"}, "fushimi": {"semi": "siang", "semi-malam": "malam"}, "kinkakuji": {"semi": "siang", "semi-malam": "malam"}, "nara": {"semi": "siang", "semi-malam": "malam"}, "dotonbori": {"semi": "siang", "semi-malam": "malam"}, "osakajo": {"semi": "siang", "semi-malam": "malam"}, "fuji": {"semi": "siang", "semi-malam": "malam"}, "miyajima": {"semi": "siang", "semi-malam": "malam"}, "kamakura": {"semi": "siang", "semi-malam": "malam"}, "taman1": {"dingin": "siang", "dingin-malam": "malam"}, "taman2": {"dingin": "siang", "dingin-malam": "malam"}, "taman3": {"dingin": "siang", "dingin-malam": "malam"}, "taman4": {"dingin": "siang", "dingin-malam": "malam"}, "nezu": EMPAT, "yushima": EMPAT, "ochanomizu": EMPAT, "otemachi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "shibuya": EMPAT, "shinjuku": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan", "tokyotower", "haneda", "akihabara", "asakusa", *DALAM)}, **{n: {"dingin": "siang", "dingin-malam": "malam"} for n in SALJU}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
 kota = os.path.join(repo, "assets/dunia/sendagi")   # tempat bervarian: satu gambar per suasana + satu set topeng benda depan
-js = os.path.join(repo, "js/dunia-kyoto.js")
+js, KISI = os.path.join(repo, "js/dunia-kyoto.js"), os.path.join(repo, "tools/dunia-kyoto/kisi.json")
 assert set(hanya) <= set(PETA), set(hanya) - set(PETA)
 kerja = {n: s for n, s in PETA.items() if not hanya or n in hanya}
 for d in (out, kota):   # kedua folder ini seluruhnya hasil generate
@@ -33,9 +33,10 @@ for d in (out, kota):   # kedua folder ini seluruhnya hasil generate
             os.remove(os.path.join(d, f))
 grid, occ = {}, {}
 if hanya:   # peta lain tetap memakai hasil sebelumnya
+    with open(KISI) as f:
+        grid = json.load(f)
     with open(js) as f:
-        lama = f.read()
-    grid, occ = (json.loads(re.search(p, lama, re.M)[1]) for p in (r"^const KISI = (.*);$", r"^export const DEPAN = (.*);$"))
+        occ = json.loads(re.search(r"^export const DEPAN = (.*);$", f.read(), re.M)[1])
     grid, occ = ({s: v for s, v in d.items() if s in PETA.values()} for d in (grid, occ))   # peta yang sudah dihapus ikut hilang
 
 
@@ -124,12 +125,11 @@ with multiprocessing.get_context("fork").Pool(int(os.environ.get("PEKERJA", 3)))
         occ.pop(scene, None)
         if daftar:
             occ[scene] = daftar
+with open(KISI, "w") as f:   # bahan langkah.py: jalankan sesudah ini (dan sesudah ekspor3d.py) supaya js/dunia-langkah.js ikut baru
+    json.dump(grid, f)
 with open(js, "w") as f:
     f.write("/* Dibuat otomatis oleh tools/dunia-kyoto/proses.py dari model Blender. JANGAN diedit manual.\n"
-            " * KISI: 1 = terhalang. DEPAN: benda yang digambar di atas karakter di belakangnya [x, y, lebar, tinggi, dasar] dalam persen. */\n")
-    f.write(f"const W = {GW}, H = {GH};\nconst KISI = {json.dumps(grid)};\n")
+            " * DEPAN: benda yang digambar di atas karakter di belakangnya [x, y, lebar, tinggi, dasar] dalam persen. Petak yang menghalangi jalan: dunia-langkah.js. */\n")
     f.write(f"export const DEPAN = {json.dumps(occ, separators=(',', ':'))};\n")
-    f.write('export const KISI_KYOTO = Object.fromEntries(Object.entries(KISI).map(([id, d]) => [id, (x, y) =>\n'
-            '  d[Math.min(H - 1, Math.max(0, Math.floor(y / 100 * H))) * W + Math.min(W - 1, Math.max(0, Math.floor(x / 100 * W)))] === "1"]));\n')
 for d in (out, kota):
     print(d, sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d)) // 1024, "KB")
