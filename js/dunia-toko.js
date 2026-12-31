@@ -71,7 +71,7 @@ export const BUKA_TOKO = {
   yushima: { "Kedai manisan": "kafe", "Hotel": "rumahwarga", "Izakaya": "izakaya", "Toko kue Jepang": "roti", "Aula utama": "aulakuil" },
   ochanomizu: { "Stasiun Ochanomizu": "stasiun", "Toko gitar": "musik", "Toko musik": "musik", "Toko gitar bekas": "musik", "Toko drum": "musik", "Aula Konghucu": "aulakuil" },
   otemachi: { "Pintu utara": "stasiun", "Pintu selatan": "stasiun", "Gedung kantor": "kantor", "Toko roti": "roti", "Restoran": "izakaya" },
-  ameyoko: { "Sepatu & baju": "baju", "Izakaya bangku jalan": "izakaya", "Toko kolong rel": "oleholeh" },
+  ameyoko: { "Sepatu & baju": "baju", "Izakaya bangku jalan": "izakaya", "Toko kolong rel": "oleholeh", "Kuil Tokudaiji": "aulakuil", "Stasiun Okachimachi": "stasiun" },
   harajuku: { "Aula utama Meiji Jingu": "aulakuil", "Toko barang lucu": "oleholeh", "Toko baju bekas": "baju" },
   tsukiji: { "Kuil Tsukiji Hongwanji": "aulakuil", "Kedai tuna": "sushi", "Kaisendon": "sushi" },
   ikebukuro: { "Karaoke": "karaoke", "Toko game bekas": "elektronik" },
