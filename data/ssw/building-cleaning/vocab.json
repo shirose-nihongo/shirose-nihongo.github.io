@@ -1342,7 +1342,7 @@
    "kata": "発熱",
    "kana": "はつねつ",
    "romaji": "hatsunetsu",
-   "arti": "panas berlebih",
+   "arti": "demam; timbul panas",
    "cat": "Keselamatan",
    "bab": "bab2",
    "src": [
@@ -2564,7 +2564,7 @@
    "kata": "アルカリ性",
    "kana": "アルカリせい",
    "romaji": "arukarisei",
-   "arti": "alkali",
+   "arti": "bersifat basa (alkali)",
    "cat": "Karbol",
    "bab": "bab3",
    "src": [
@@ -6658,7 +6658,7 @@
    "kata": "普段除去",
    "kana": "ふだんじょきょ",
    "romaji": "fudanjokyo",
-   "arti": "tidak terangkat biasanya",
+   "arti": "pembersihan sehari-hari",
    "cat": "Istilah materi",
    "bab": "bab1",
    "src": [
@@ -9403,7 +9403,7 @@
    "kata": "水",
    "kana": "みず",
    "romaji": "mizu",
-   "arti": "genangan air",
+   "arti": "air",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -14616,28 +14616,11 @@
    "arti_contoh": "4 jenis penyedot debu"
   },
   {
-   "id": "bc-665",
-   "kata": "型掃除機",
-   "kana": "がたそうじき",
-   "romaji": "gatasoujiki",
-   "arti": "penyedot debu tipe",
-   "cat": "Istilah materi",
-   "bab": "bab2",
-   "src": [
-    "b2s16"
-   ],
-   "rb": [
-    "型掃除機|がたそうじき"
-   ],
-   "contoh": "{床|ゆか}にゴミが{溜|た}まるので{自在|じざい}ぼうきやハンディ{型掃除機|がたそうじき}で{回収|かいしゅう}してから（{自在|じざい}ぼうき P.22）。",
-   "arti_contoh": ""
-  },
-  {
    "id": "bc-666",
    "kata": "汚垂石",
    "kana": "おだれいし",
    "romaji": "odareishi",
-   "arti": "ambang pelindung bawah",
+   "arti": "batu alas di bawah urinoir (penahan tetesan)",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -14934,7 +14917,7 @@
    "kata": "十分注意",
    "kana": "じゅうぶんちゅうい",
    "romaji": "juubunchuui",
-   "arti": "cukup hati-hati",
+   "arti": "sangat berhati-hati",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -15764,7 +15747,7 @@
    "kata": "深酒",
    "kana": "ふかざけ",
    "romaji": "fukazake",
-   "arti": "mabuk berat",
+   "arti": "minum alkohol berlebihan",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -17145,23 +17128,6 @@
    ],
    "contoh": "{床維持剤塗布|ゆかいじざいとふ}のあとは、よく{乾|かわ}かす。",
    "arti_contoh": "Setelah pelapisan wax lantai, keringkan dengan baik."
-  },
-  {
-   "id": "bc-812",
-   "kata": "性洗剤",
-   "kana": "せいせんざい",
-   "romaji": "seisenzai",
-   "arti": "deterjen berjenis",
-   "cat": "Istilah materi",
-   "bab": "bab3",
-   "src": [
-    "b3s5"
-   ],
-   "rb": [
-    "性洗剤|せいせんざい"
-   ],
-   "contoh": "{養生|ようじょう}マット、アルカリ{性洗剤|せいせんざい}、{樹脂|じゅし}ワックス、フロアサイン。",
-   "arti_contoh": ""
   },
   {
    "id": "bc-813",
@@ -19611,7 +19577,7 @@
    "kata": "アクセサリー",
    "kana": "アクセサリー",
    "romaji": "akusesarii",
-   "arti": "aksesoris",
+   "arti": "aksesori",
    "cat": "Katakana",
    "bab": "bab1",
    "src": [

@@ -527,7 +527,7 @@
  {
   "kata": "発熱",
   "kana": "はつねつ",
-  "arti": "panas berlebih",
+  "arti": "demam; timbul panas",
   "contoh": "本体[ほんたい]が発熱[はつねつ]していないか確認[かくにん]する。",
   "arti_contoh": "Periksa apakah bodi mesin tidak panas berlebihan."
  },
@@ -1080,7 +1080,7 @@
  {
   "kata": "アルカリ性",
   "kana": "アルカリせい",
-  "arti": "alkali",
+  "arti": "bersifat basa (alkali)",
   "contoh": "**弱[じゃく]アルカリ性[せい]（pH 8）：**表面洗浄剤[ひょうめんせんじょうざい]、一般住宅用洗剤[いっぱんじゅうたくようせんざい]、アルカリ性[せい]トイレクリーナー。",
   "arti_contoh": "Tipe alkali rendah (pH 8): karbol untuk permukaan lantai, karbol umum di pasaran, pembersih toilet tipe alkali."
  },
@@ -2725,7 +2725,7 @@
  {
   "kata": "普段除去",
   "kana": "ふだんじょきょ",
-  "arti": "tidak terangkat biasanya",
+  "arti": "pembersihan sehari-hari",
   "contoh": "**定期清掃[ていきせいそう]**：定期的[ていきてき]に行[おこな]うもので、普段除去[ふだんじょきょ]できない汚[よご]れを取[と]り除[のぞ]く清掃[せいそう]。",
   "arti_contoh": ""
  },
@@ -3747,7 +3747,7 @@
  {
   "kata": "水",
   "kana": "みず",
-  "arti": "genangan air",
+  "arti": "air",
   "contoh": "水[みず]たまりは拭[ふ]き取[と]る・フロアサイン",
   "arti_contoh": ""
  },
@@ -5733,16 +5733,9 @@
   "arti_contoh": "4 jenis penyedot debu"
  },
  {
-  "kata": "型掃除機",
-  "kana": "がたそうじき",
-  "arti": "penyedot debu tipe",
-  "contoh": "床[ゆか]にゴミが溜[た]まるので自在[じざい]ぼうきやハンディ型掃除機[がたそうじき]で回収[かいしゅう]してから（自在[じざい]ぼうき P.22）。",
-  "arti_contoh": ""
- },
- {
   "kata": "汚垂石",
   "kana": "おだれいし",
-  "arti": "ambang pelindung bawah",
+  "arti": "batu alas di bawah urinoir (penahan tetesan)",
   "contoh": "硬[かた]く絞[しぼ]ったモップで床[ゆか]を水拭[みずぶ]きしよう（モップ P.30）。汚垂石[おだれいし]は汚[よご]れやすい。",
   "arti_contoh": ""
  },
@@ -5861,7 +5854,7 @@
  {
   "kata": "十分注意",
   "kana": "じゅうぶんちゅうい",
-  "arti": "cukup hati-hati",
+  "arti": "sangat berhati-hati",
   "contoh": "マスクやキャップ、手袋[てぶくろ]が必要[ひつよう]な現場[げんば]もあるからね。衛生面[えいせいめん]には十分注意[じゅうぶんちゅうい]しよう。",
   "arti_contoh": ""
  },
@@ -6197,7 +6190,7 @@
  {
   "kata": "深酒",
   "kana": "ふかざけ",
-  "arti": "mabuk berat",
+  "arti": "minum alkohol berlebihan",
   "contoh": "睡眠[すいみん]・深酒[ふかざけ]をつつしむ",
   "arti_contoh": ""
  },
@@ -6760,13 +6753,6 @@
   "arti": "pengolesan bahan perawat lantai",
   "contoh": "床維持剤塗布[ゆかいじざいとふ]のあとは、よく乾[かわ]かす。",
   "arti_contoh": "Setelah pelapisan wax lantai, keringkan dengan baik."
- },
- {
-  "kata": "性洗剤",
-  "kana": "せいせんざい",
-  "arti": "deterjen berjenis",
-  "contoh": "養生[ようじょう]マット、アルカリ性洗剤[せいせんざい]、樹脂[じゅし]ワックス、フロアサイン。",
-  "arti_contoh": ""
  },
  {
   "kata": "散布",
@@ -7863,7 +7849,7 @@
  {
   "kata": "アクセサリー",
   "kana": "アクセサリー",
-  "arti": "aksesoris",
+  "arti": "aksesori",
   "contoh": "アクセサリーは外[はず]す",
   "arti_contoh": "Lepaskan aksesoris."
  },

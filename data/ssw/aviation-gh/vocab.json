@@ -4465,7 +4465,7 @@
    "kata": "重い",
    "kana": "おもい",
    "romaji": "omoi",
-   "arti": "berat; ↔light 1",
+   "arti": "berat",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4772,7 +4772,7 @@
    "kata": "見て",
    "kana": "みて",
    "romaji": "mite",
-   "arti": "Lihat itu!",
+   "arti": "lihat",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4954,7 +4954,7 @@
    "kata": "閉めて",
    "kana": "しめて",
    "romaji": "shimete",
-   "arti": "(Tolong) tutup.",
+   "arti": "tutup (bentuk perintah: tutuplah)",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -6494,7 +6494,7 @@
    "kata": "降りる",
    "kana": "おりる",
    "romaji": "oriru",
-   "arti": "turun (mis. Gunung; turun",
+   "arti": "turun",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -8471,7 +8471,7 @@
    "kata": "油断",
    "kana": "ゆだん",
    "romaji": "yudan",
-   "arti": "Ketidakwaspadaan; kelengahan",
+   "arti": "kelengahan",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab8",
    "src": [
@@ -8541,7 +8541,7 @@
    "kata": "信頼",
    "kana": "しんらい",
    "romaji": "shinrai",
-   "arti": "kepercayaan; ketergantungan; keyakinan kepada seseorang atau sesuatu",
+   "arti": "kepercayaan",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab8",
    "src": [
@@ -9097,7 +9097,7 @@
    "kata": "電池",
    "kana": "でんち",
    "romaji": "denchi",
-   "arti": "Baterai",
+   "arti": "baterai",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -11174,7 +11174,7 @@
    "kata": "妊娠",
    "kana": "にんしん",
    "romaji": "ninshin",
-   "arti": "Kehamilan",
+   "arti": "kehamilan",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -12073,7 +12073,7 @@
    "kata": "横断",
    "kana": "おうだん",
    "romaji": "oudan",
-   "arti": "persimpangan; melintasi; melintasi secara horizontal",
+   "arti": "menyeberang; melintang",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -12551,7 +12551,7 @@
    "kata": "ポジション",
    "kana": "ポジション",
    "romaji": "pojishon",
-   "arti": "posisi; tempat atau peran dalam konteks pekerjaan,; posisi tempat berdirinya sesuatu",
+   "arti": "posisi",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -12713,7 +12713,7 @@
    "kata": "ロック",
    "kana": "ロック",
    "romaji": "rokku",
-   "arti": "musik rock",
+   "arti": "kunci; penguncian",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -13061,7 +13061,7 @@
    "kata": "ガラス",
    "kana": "ガラス",
    "romaji": "garasu",
-   "arti": "kaca/serpihan kaca",
+   "arti": "kaca",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -13261,7 +13261,7 @@
    "kata": "サービサー",
    "kana": "サービサー",
    "romaji": "saabisaa",
-   "arti": "servis (penyedia layanan)",
+   "arti": "servicer (kendaraan pengisi bahan bakar dari hidran)",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -13416,7 +13416,7 @@
    "kata": "ゲート",
    "kana": "ゲート",
    "romaji": "geeto",
-   "arti": "gerbang/pintu masuk (gate)",
+   "arti": "pintu belakang (gate)",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -13586,7 +13586,7 @@
    "kata": "ストレッチャー",
    "kana": "ストレッチャー",
    "romaji": "sutoretchaa",
-   "arti": "tandu/ alat peregang",
+   "arti": "tandu (stretcher)",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -13966,7 +13966,7 @@
    "kata": "ヒヤリ",
    "kana": "ヒヤリ",
    "romaji": "hiyari",
-   "arti": "(merasakan dingin atau menggigil) tiba -tiba; (Merasa) dingin",
+   "arti": "kaget/merinding (nyaris celaka)",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab8",
    "src": [
@@ -14261,7 +14261,7 @@
    "kata": "空調",
    "kana": "くうちょう",
    "romaji": "kuuchou",
-   "arti": "AC — Menyesuaikan suhu, kelembapan, dll. ruangan",
+   "arti": "AC; pengondisian udara",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -14303,7 +14303,7 @@
    "kata": "動力",
    "kana": "どうりょく",
    "romaji": "douryoku",
-   "arti": "kekuatan; kekuatan motif",
+   "arti": "tenaga penggerak",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -14457,7 +14457,7 @@
    "kata": "超過",
    "kana": "ちょうか",
    "romaji": "chouka",
-   "arti": "Melebihi batas; Jumlah yang melebihi",
+   "arti": "kelebihan (melebihi batas)",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -14499,7 +14499,7 @@
    "kata": "時刻",
    "kana": "じこく",
    "romaji": "jikoku",
-   "arti": "kali; The jam",
+   "arti": "waktu; jam",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -14734,7 +14734,7 @@
    "kata": "順位",
    "kana": "じゅんい",
    "romaji": "juni",
-   "arti": "memesan; pangkat",
+   "arti": "urutan; peringkat",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -14818,7 +14818,7 @@
    "kata": "難聴",
    "kana": "なんちょう",
    "romaji": "nanchou",
-   "arti": "kekerasan pendengaran; Bradyacusia",
+   "arti": "gangguan pendengaran",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
