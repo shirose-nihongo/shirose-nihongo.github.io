@@ -84,10 +84,10 @@ async function potret(kar, px, satu, pose) {   // satu = hanya arah itu (foto se
 }
 
 /* NPC wajahnya tetap: lembarnya sudah dipotret di tools/dunia-kyoto/lembar-npc.mjs, HP tinggal membuka gambarnya */
-async function buka(id, px) {
-  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px), r = await fetch(`./assets/dunia/npc-lembar/${id}.webp?v=20261230d`);
-  if (!r.ok) throw new Error("lembar " + id + " " + r.status);
-  return { k: await createImageBitmap(await r.blob(), { resizeWidth: w * 8, resizeHeight: h * LANGKAH.length, resizeQuality: "high" }), w, h };   // dibuka di luar thread utama: jalan tidak tersendat
+const unduh = (id) => fetch(`./assets/dunia/npc-lembar/${id}.webp?v=20261230d`).then(r => { if (!r.ok) throw new Error("lembar " + id + " " + r.status); return r.blob(); });
+async function buka(blob, px) {
+  const w = Math.round(LEBAR * px), h = Math.round(TINGGI * px);
+  return { k: await createImageBitmap(await blob, { resizeWidth: w * 8, resizeHeight: h * LANGKAH.length, resizeQuality: "high" }), w, h };   // dibuka di luar thread utama: jalan tidak tersendat
 }
 
 /* lembar karakter siswa disimpan di perangkat: memotretnya hanya sekali per baju. Service worker membuang simpanan ini tiap rilis baru, jadi gambar lama tidak tertinggal. */
@@ -104,7 +104,8 @@ export function ambil(kar, px, dulu, id) {
   const kunci = id ? id + px : JSON.stringify([px, kar.equipped, kar.skinTone, kar.hairColor, kar.body, kar.bentuk]);
   if (!lembar.has(kunci)) {
     if (lembar.size > 40) lembar.delete(lembar.keys().next().value);
-    const p = jadwal(() => id ? buka(id, px).catch(() => potret(kar, px)) : dariSimpanan(kunci, px, () => potret(kar, px)), dulu);
+    const blob = id && unduh(id); blob && blob.catch(() => {});   // semua lembar diunduh bersamaan; hanya membukanya yang bergiliran
+    const p = jadwal(() => id ? buka(blob, px).catch(() => potret(kar, px)) : dariSimpanan(kunci, px, () => potret(kar, px)), dulu);
     p.catch(() => lembar.delete(kunci)); lembar.set(kunci, p);
   }
   return lembar.get(kunci);
@@ -141,7 +142,7 @@ export function pasang3D(me, kar, px = .48, id) {
     gambar(me.__hadap ?? 0, 0);
     me.__lembar = { k, w, h };   // dipakai kartu profil
     me.__sprite = (arah, kini, jalan) => {
-      gambar(arah, jalan ? URUT[Math.floor(kini / TEMPO) % 4] : 0);
+      gambar(arah, jalan ? URUT[Math.floor(kini / (me.id === "dn-me" ? 80 : TEMPO)) % 4] : 0);   // pemain berjalan lebih cepat daripada warga
       clearTimeout(henti); if (jalan) henti = setTimeout(() => gambar(me.__hadap ?? 0, 0), 160);
     };
   }).catch(e => console.warn("sprite 3D gagal, pakai gambar 2D:", e?.message || e));

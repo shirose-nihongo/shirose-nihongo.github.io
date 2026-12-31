@@ -3,7 +3,7 @@
  * Furigana ditulis dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ].
  * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
  * ===================================================================== */
-import { JP_GEDUNG } from "./dunia-gedung.js?v=20261229gb1";
+import { JP_GEDUNG } from "./dunia-gedung.js?v=20261231c";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // sarana masyarakat, pachinko, diskotik
 const JP = {
   ...JP_GEDUNG, ...SARANA.JP,

@@ -1,6 +1,5 @@
 /* DUNIA — layar awal: peta Tokyo nyambung (render Blender, tools/dunia-kyoto/tokyo_peta.py) dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
  * Geser, cubit, atau roda untuk melihat-lihat. Ketuk satu tempat = mendekat dan muncul kartu gambarnya (assets/dunia/kartu/, tools/peta-kartu.py); "Pergi" = naik kereta ke sana. */
-import { perjalanan } from "./dunia-perjalanan.js?v=20261230h";
 const KT = "shirose-dunia-tujuan";
 const PILIH = [
   ["kerja", "💼", "Kerja SSW", "特定技能", "Materi, ujian, dan kaiwa kerja per bidang", "pelabuhan"],
@@ -24,7 +23,7 @@ const LEMBAR = {
     ["odaiba", "Odaiba", 62, 77, "Teluk, bianglala, Rainbow Bridge"], ["taman1", "Shiro Land", 87, 63, "Taman hiburan di Maihama", ["taman2", "taman3", "taman4"]],
     ["yokohama", "Yokohama →", 12, 92, "Pelabuhan dan Minato Mirai"], ["kamakura", "Kamakura →", 8, 84, "Patung Buddha besar"],
   ] },
-  jepang: { nama: "🗾 Jepang", rasio: 1152 / 864, gambar: () => "peta-rute/japan.webp", segera: true, tempat: [
+  jepang: { nama: "🗾 Jepang", rasio: 1152 / 864, gambar: () => "peta-rute/japan.webp", tempat: [
     ["fuji", "Fuji · Kawaguchiko", 62, 65, "Gunung Fuji dan danau"], ["kinkakuji", "Kyoto · Kinkakuji", 48, 52, "Paviliun emas"],
     ["fushimi", "Kyoto · Fushimi Inari", 50, 59, "Ribuan torii merah"], ["nara", "Nara", 54, 76, "Rusa dan Buddha raksasa"],
     ["dotonbori", "Osaka · Dotonbori", 40, 70, "Lampu dan jajanan"], ["osakajo", "Osaka · Kastel", 45, 80, "Kastel Osaka"],
@@ -72,9 +71,11 @@ body:has(#dn-awal) :is(.dn-hp,.dn-tawar){display:none}
 const ASET = new URL("../assets/dunia/", import.meta.url).href;
 const waktu = () => (new Date().getHours() >= 6 && new Date().getHours() < 18 ? "siang" : "malam");
 
-export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
+export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan }) {
   let lepas = null, mulaiDari = null;
   const tutup = () => { lepas?.(); lepas = null; mulaiDari = null; document.getElementById("dn-awal")?.remove(); if (W()?.dialog === "awal") W().dialog = null; };
+  let kePulang = null;
+  const batal = () => { tutup(); const p = kePulang; kePulang = null; p?.(); };
   const tujuan = () => PILIH.find(p => p[0] === localStorage.getItem(KT)) || PILIH[3];
 
   function pertanyaan() {
@@ -93,7 +94,7 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
     tutup();
     if (!document.getElementById("dna-css")) document.head.insertAdjacentHTML("beforeend", `<style id="dna-css">${CSS}</style>`);
     W().dialog = "awal";
-    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas"><button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button><button type="button" data-a="ganti">🎯 Tujuan</button><button type="button" data-a="tutup" aria-label="Tutup peta">✕</button></div></div>`);
+    root().insertAdjacentHTML("beforeend", `<div id="dn-awal" role="dialog" aria-label="Peta awal"><div class="dna-lihat"><div class="dna-peta"></div></div><div class="dna-salju"></div><div class="dna-atas"><button type="button" data-l="tokyo">${LEMBAR.tokyo.nama}</button><button type="button" data-l="jepang">${LEMBAR.jepang.nama}</button><button type="button" data-a="semua">🔍 Lihat semua</button><button type="button" data-a="ganti">🎯 Tujuan</button>${kePulang ? `<button type="button" data-a="tutup">${W().scene === "bandara" ? "🛬 Mulai dari bandara" : "🏠 Ke kamarku"}</button>` : `<button type="button" data-a="tutup" aria-label="Tutup peta">✕</button>`}</div></div>`);
     const el = document.getElementById("dn-awal"), lihat = el.querySelector(".dna-lihat"), peta = el.querySelector(".dna-peta");
     let kini = "tokyo", x = 0, y = 0, z = 1, W0 = 1600, H0 = 900;
     const zMin = () => Math.min(lihat.clientWidth / W0, lihat.clientHeight / H0);
@@ -121,22 +122,24 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
       kini = kunci; const L = LEMBAR[kini]; bersih();
       W0 = 1600; H0 = Math.round(W0 / L.rasio);
       peta.style.width = W0 + "px"; peta.style.height = H0 + "px";
+      peta.style.background = kini === "tokyo" ? `url(${ASET}peta-tokyo/${waktu()}-kecil.webp) 0 0/100% 100%` : "";   // versi buram 20 KB tampil seketika sampai peta tajamnya selesai
       const saran = tujuan()[5];
       peta.innerHTML = `<img src="${ASET}${L.gambar(waktu())}" alt="Peta ${kini === "tokyo" ? "Tokyo" : "Jepang"}" draggable="false">` + L.tempat.filter(t => SCENES[t[0]]).map(([id, nama, px, py]) =>
-        `<button type="button" class="dna-pin${id === saran ? " saran" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${id === saran ? "⭐ " : W().scene === id ? "📍 " : ""}${esc(nama)}</button>`).join("");
+        `<button type="button" class="dna-pin${id === saran ? " saran" : ""}" data-t="${id}" style="left:${px}%;top:${py}%">${DN.berbayar?.(id) ? "🔒 " : id === saran ? "⭐ " : W().scene === id ? "📍 " : ""}${esc(nama)}</button>`).join("");
       el.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === kini));
     };
     const pilih = (id) => {
-      bersih(); const [, nama, px, py, ket, lain] = LEMBAR[kini].tempat.find(t => t[0] === id), segera = LEMBAR[kini].segera;
+      bersih(); const [, nama, px, py, ket, lain] = LEMBAR[kini].tempat.find(t => t[0] === id);
       peta.querySelector(`[data-t="${id}"]`).classList.add("on");
       const isi = [...new Set((SCENES[id].titik || []).map(t => t.label).filter(Boolean))].filter(t => !/^(Keluar|Ke |Pulang)/.test(t));
       const tuju = tujuan()[0] === "jft" && id === "sekolah" && SCENES["kelas-jft"] ? "kelas-jft" : id;
       el.insertAdjacentHTML("beforeend", `<div class="dna-kotak"><img alt="" src="${gambar(id).replace(/assets\/dunia\/sendagi\/(.*?)(-kecil)?\.webp/, "assets/dunia/kartu/$1.webp")}"><b>${esc(nama)}</b><br><small>${esc(ket)}</small>
         ${isi.length ? `<ul>${isi.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join("")}${isi.length > 8 ? `<li>+${isi.length - 8} lagi</li>` : ""}</ul>` : ""}
-        ${segera ? `<button type="button" class="dna-masuk" disabled>Segera hadir</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">🚃 Pergi ke ${esc(nama.replace(" →", ""))}</button>`}
+        ${DN.berbayar?.(tuju) ? `<button type="button" class="dna-masuk" data-a="langganan">🔒 Buka dengan berlangganan</button>` : `<button type="button" class="dna-masuk" data-ke="${tuju}">🚃 Pergi ke ${esc(nama.replace(" →", ""))}</button>`}
         ${lain ? `<div class="dna-lain">${lain.filter(i => SCENES[i]).map(i => `<button type="button" data-ke="${i}">${esc(SCENES[i].nama.replace(/^.*· */, ""))}</button>`).join("")}</div>` : ""}</div>`);
       ke(px, py, Math.max(zMin() * 2.2, .9), true, .18);   // sesudah kartu terpasang: tempatnya tampil di atas kartu
       window.Musik?.sfx("benar", .5);
+      new Image().src = gambar(tuju);   // peta tempatnya mulai diunduh sejak pin diketuk
     };
 
     el.addEventListener("click", (e) => {
@@ -144,12 +147,12 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
       if (b.dataset.l) { ganti(b.dataset.l); semua(); }
       else if (b.dataset.t) { if (!geser) pilih(b.dataset.t); }
       else if (b.dataset.ke) {
-        const id = b.dataset.ke, tuju = SCENES[id].nama || id; tutup(); DN.tutupDlg();
-        perjalanan({ moda: "kereta", tujuan: tuju, penumpang, selesai: () => { window.__duniaScene = null; DN.pergi(id); } });
+        tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(b.dataset.ke);
       }
+      else if (b.dataset.a === "langganan") window.openPricing?.(0);
       else if (b.dataset.a === "semua") semua();
       else if (b.dataset.a === "ganti") pertanyaan();
-      else if (b.dataset.a === "tutup") tutup();
+      else if (b.dataset.a === "tutup") batal();
     });
 
     /* geser satu jari / mouse, cubit dua jari atau roda untuk zoom */
@@ -171,8 +174,9 @@ export function pasangAwal(DN, { penumpang, root, W, SCENES, gambar }) {
     mulaiDari = () => { ganti("tokyo"); dekati(tujuan()[5]); };
     mulaiDari();
     if (tanya) pertanyaan();
+    if (kePulang) setTimeout(() => siapkan?.(), 1200);   // selagi memilih di peta: karakter pemain dipotret lebih dulu, jadi tempat yang dipilih cepat terbuka
   }
-  Object.assign(DN, { peta3d: () => buka(!localStorage.getItem(KT)), tutupAwal: tutup });
-  /** pemain yang belum memilih tujuan langsung ditanya dulu, dengan peta di belakangnya */
-  return { sambut: () => { if (!localStorage.getItem(KT)) buka(true); }, tutup };
+  Object.assign(DN, { peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal });
+  /** masuk Dunia selalu lewat peta (belum memilih tujuan: ditanya dulu). pulang() = peta ditutup tanpa memilih tempat */
+  return { sambut: (pulang) => { kePulang = pulang; buka(!localStorage.getItem(KT)); }, batal };
 }

@@ -9,10 +9,10 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261229gb1";
-import { JP, labelId } from "./dunia-label.js?v=20261229gb1";
+import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20261231c";
+import { JP, labelId } from "./dunia-label.js?v=20261231c";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";
-import { romaji } from "./dunia-kata-taman.js?v=20261232q";
+import { romaji } from "./dunia-kata-taman.js?v=20261231c";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 出[で]る|keluar; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
 const RUANG = (lv, isi) => [`Kyōshitsu artinya ruang kelas. Ruangan ini untuk belajar ${lv}: ${isi}`, "机[つくえ]|meja; 先生[せんせい]|guru; 勉強[べんきょう]|belajar", "教室[きょうしつ]に入[はい]ってください。|Silakan masuk ke kelas.", "教室[きょうしつ]"];
@@ -273,7 +273,7 @@ const KOTAK = {
   shibuya: { "Stasiun Shibuya": [73.5, 62.5, 26, 24], "Halte bus": [17.4, 90, 13.5, 8.5], "Patung Hachiko": [56.5, 68.5, 10, 17], "Shirose 100 · Belanja": [10.8, 17.5, 11.8, 39], "Kafe & Buku · Cerita": [41, 13, 13.2, 32.5], "Toko Musik · Choukai": [71.8, 0, 10.8, 21.5], "Game Center": [40.3, 1.5, 7.3, 11.5], "Gang ramen": [23.6, 4.2, 8.4, 23], "Department store": [70.3, 23.4, 13.7, 29.5], "Pos polisi": [68.4, 69.5, 5.4, 10.5] },
   shinjuku: { "Stasiun Shinjuku": [1.5, 71.5, 31.5, 21.5], "Halte bus": [57, 79, 13.5, 7.2], "Gerbang Kabukicho": [44, 52.2, 12, 5.8], "Bioskop naga": [43.3, 8.2, 13.4, 29], "Kucing raksasa": [68.5, 4.6, 12.3, 27], "Gang kenangan": [1.2, 36, 32.7, 12.5], "Golden Gai · Kaiwa": [61.8, 51, 38, 11.7], "Toko Buku · Rangkuman": [57.6, 2, 8, 22], "Toko elektronik": [84, 7.5, 12.2, 23.5], "Menara kembar": [1.5, 0, 14.8, 31], "Pos polisi": [38.5, 75, 6.5, 10] },
   haneda: { "Halte bus": [11.7, 69.3, 13.9, 10.5], "Kedatangan": [19, 58.6, 13, 7], "Masuk lobi Penerbangan": [34.2, 56.8, 31.8, 8.5], "Keberangkatan": [68, 58.6, 13.2, 7], "Stasiun monorel": [0, 56.8, 11, 7.5], "Taksi": [58.6, 75.8, 16.9, 9.5] },
-  kerajaan: { "Shirose House": [60, 23, 12, 28], "Shirose Mart": [10, 67.5, 16.2, 17], "Klinik": [26.5, 66.5, 10, 18], "Bar Shirose · Game": [90.8, 31.7, 8.2, 18], "Halte bus": [.8, 65.3, 12.5, 7], "Akademi": [23.1, 37, 8.6, 18], "Toko Baju": [41.4, 34.2, 8, 17.5],
+  kerajaan: { "Shirose House": [60, 23, 12, 28], "Shirose Mart": [14.1, 71.5, 13.1, 12.8], "Klinik": [28.8, 69, 9, 15.8], "Bar Shirose · Game": [90.8, 31.7, 8.2, 18], "Halte bus": [.8, 65.3, 12.5, 7], "Akademi": [23.1, 37, 8.6, 18], "Toko Baju": [41.4, 34.2, 8, 17.5],
     "Salon": [55.4, 17.3, 4.8, 17.5], "Perpustakaan": [51.9, 0, 8, 18.7], "Kuil Hafalan": [28.5, 23.3, 4.7, 12.4], "Juku · Ujian": [62.6, 81, 8.6, 17.6], "Kafe Cerita": [52.2, 58.5, 8.4, 18.5] },
   desa: { "Rumah Pak Haryo": [14.8, 10.7, 17.5, 21], "Onsen (Santai)": [50.8, 8, 14.6, 18.8], "Toko Buku": [4.5, 50.3, 14.3, 20.5], "Toko Serba Ada": [23.2, 69.5, 14.2, 20.5], "Kedai Ramen": [45, 74.3, 13.6, 16.8], "Pasar": [33.3, 30.3, 15, 12.5], "Kolam mancing · Misi": [69.2, 68, 26, 28], "Gerbang Oni · Arena Bos": [81.8, 2.5, 12.3, 18] },
   konbini: { "Kasir · Shop": [63.1, 34.2, 27.7, 14.2], "Minuman": [10.8, 15.1, 29.3, 20.3], "Onigiri & bento": [41.8, 16.4, 17.9, 19.2], "Camilan": [11.7, 37.9, 32.8, 11.6], "Mi cup": [8.5, 56.2, 35.6, 12.6], "Es krim": [49.5, 50.8, 13.0, 13.2], "Majalah": [71.8, 50.3, 21.1, 16.8], "Kopi & ATM": [62.6, 17.1, 5.0, 18.7], "Bahan masak": [10.8, 15.1, 8.2, 20.3] },

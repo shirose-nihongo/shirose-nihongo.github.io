@@ -14,7 +14,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
   await pg.evaluate(async ([css, links, B]) => {
     const s = document.createElement("style"); s.textContent = css; document.head.append(s);
     links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
-    localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; window.__m = await import(B + "js/dunia.js"); document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
+    localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; window.__m = await import(B + "js/dunia.js"); document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); DN.tutupAwal();
   }, [css, links, B]);
   await pg.waitForFunction(() => document.querySelector(".dn-judul-off"), null, { timeout: 40000 });
   await pg.waitForTimeout(900);   // judul selesai menghilang: ruang peta melebar

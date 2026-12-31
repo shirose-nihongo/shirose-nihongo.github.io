@@ -1,35 +1,11 @@
 /* =====================================================================
- * RINTANGAN dunia: area yang tidak boleh ditembus (bangunan, pohon, sungai, laut).
- * Semua koordinat dalam persen gambar peta (x kanan, y bawah). Diukur dari gambar di assets/dunia.
- *   r = [x, y, lebar, tinggi]   p = [[x,y],...] poligon   buka = elips [x,y,rx,ry] yang DIBOLEHKAN (menimpa blok)
- *   lantai = [poligon,...] daerah yang boleh dijalani (di luarnya otomatis terhalang)
+ * RINTANGAN dunia: area yang tidak boleh ditembus. Kisinya dari model 3D (KISI_KYOTO di dunia-kyoto.js), didaftarkan ke GRID oleh dunia.js.
+ * Semua koordinat dalam persen gambar peta (x kanan, y bawah).
  * ===================================================================== */
-const RUANG = (r) => ({ r, p: [], buka: [], lantai: [[[22, 36], [78, 36], [92, 82], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88], [8, 80]]] });
-
-export const RINTANGAN = {
-  onsen: { r: [[38, 26, 24, 13], [14, 60, 24, 22], [19, 40, 17, 20], [64, 40, 18, 20]], p: [], buka: [], lantai: [[[24, 27], [76, 27], [90, 60], [90, 88], [58, 88], [58, 100], [42, 100], [42, 88], [10, 88], [10, 70]]] },
-  ramen: { r: [[34, 36, 32, 16], [13, 56, 17, 14], [70, 56, 17, 14]], p: [], buka: [], lantai: [[[17, 33], [83, 33], [92, 80], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88], [8, 80]]] },
-  baju: RUANG([[38, 33, 24, 13], [26, 44, 12, 16], [21, 60, 12, 14], [17, 42, 10, 13], [7, 55, 8, 18], [77, 36, 6, 13], [70, 57, 14, 10], [85, 60, 6, 15]]),
-  buku: RUANG([[38, 33, 24, 14], [8, 45, 10, 32], [23, 52, 16, 22], [66, 43, 12, 14], [68, 60, 12, 16], [80, 52, 9, 10]]),
-  salon: RUANG([[39, 33, 23, 13], [13, 36, 20, 19], [13, 56, 20, 19], [68, 35, 10, 15], [78, 48, 8, 14], [61, 63, 6, 10], [70, 65, 10, 8], [83, 62, 7, 12]]),
-  akademi: RUANG([[40, 33, 20, 13], [25, 37, 13, 9], [21, 49, 12, 11], [31, 47, 13, 11], [17, 62, 11, 12], [28, 61, 12, 12], [61, 48, 13, 11], [73, 47, 13, 11], [61, 62, 13, 12], [73, 62, 14, 12]]),
-  kedai: RUANG([[38, 33, 24, 14], [21, 43, 14, 16], [19, 60, 14, 14], [70, 57, 14, 10]]),
-  senjata: RUANG([[36, 37, 28, 14], [24, 53, 13, 10], [63, 53, 13, 10], [69, 40, 8, 10], [10, 72, 10, 13], [80, 72, 10, 13]]),
-  kuil: RUANG([[46, 38, 8, 5], [19, 45, 6, 35], [76, 45, 6, 35], [23, 55, 7, 12], [70, 55, 7, 12]]),
-  rumah: RUANG([[37, 33, 26, 10], [62, 53, 17, 17], [8, 73, 17, 12]]),
-  istana: { r: [[15, 70, 6, 16], [81, 70, 6, 16]], p: [], buka: [], lantai: [[[8, 48], [92, 48], [92, 88], [58, 88], [58, 100], [42, 100], [42, 88], [8, 88]], [[43, 30], [57, 30], [57, 48], [43, 48]]] },
-};
-Object.assign(RINTANGAN, { lapakbuku: RINTANGAN.buku, serbaada: RINTANGAN.baju });   // toko di pasar memakai gambar ruangan yang sama
-const dalamPoli = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
-
 /* true bila titik kaki (x%, y%) menabrak rintangan di scene itu */
 export const GRID = {};   // peta luar (dunia-kyoto.js) mendaftarkan fungsi tabrakannya di sini
 export function terhalang(scene, x, y) {
-  if (GRID[scene]) return GRID[scene](x, y);
-  const o = RINTANGAN[scene]; if (!o) return false;
-  if (o.lantai && !o.lantai.some(p => dalamPoli(p, x, y))) return true;
-  if (o.buka.some(([cx, cy, rx, ry]) => ((cx - x) / rx) ** 2 + ((cy - y) / ry) ** 2 < 1)) return false;
-  return o.r.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h) || o.p.some(p => dalamPoli(p, x, y));
+  return GRID[scene] ? GRID[scene](x, y) : false;
 }
 
 /* titik bebas terdekat dari (x, y) — dipakai untuk tempat muncul */
@@ -53,7 +29,7 @@ const lurus = (scene, a, b) => {   // tiap 0,1%: kotak kisi tabrakan selebar 0,5
 
 /* Cari jalan memutar (BFS grid 1%) dari a ke b. Mengembalikan daftar titik, atau null bila tak terjangkau → ambil titik terdekat. */
 export function carijalan(scene, a, b) {
-  const N = 100, W1 = N + 1, id = (cx, cy) => cy * W1 + cx, ok = (cx, cy) => cx >= 2 && cx <= 98 && cy >= 3 && cy <= 98 && bebasKasar(scene, cx, cy) === 1;
+  const N = 100, W1 = N + 1, id = (cx, cy) => cy * W1 + cx, ok = (cx, cy) => cx >= 2 && cx <= 98 && cy >= 3 && cy <= 99 && bebasKasar(scene, cx, cy) === 1;
   // mulai dari titik kisi terdekat yang benar-benar bisa didatangi dari posisi sekarang
   const s = [[Math.round(a.x), Math.round(a.y)], ...[0, 1, 2, 3].map(i => [Math.floor(a.x) + (i & 1), Math.floor(a.y) + (i >> 1)])].find(([x, y]) => ok(x, y) && lurus(scene, a, { x, y })) || [Math.round(a.x), Math.round(a.y)];
   let t = [Math.round(b.x), Math.round(b.y)];

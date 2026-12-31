@@ -1,12 +1,12 @@
 /* MAIN · DEKAT — mini game close-up untuk aksi Dunia (dunia-aksi.js): satu fungsi per jenis aksi, dijalankan di panggung main-mesin.js.
  * s = tempat aksi { j, m, tera, tj, v, … }; benda dibuat dari bentuk halus, karakter & latarnya milik permainan sendiri.
  * Goresan 夢・合・格: KanjiVG (© Ulrich Apel, CC BY-SA 3.0). */
-import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, jepit, kaca, kanvas, kotak, kumpul, licin, papan, pilihAcak, pipa, polos, tabung, teks, ucapkan } from "./main-mesin.js?v=20261230h";
+import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, jepit, kaca, kanvas, kotak, kumpul, licin, papan, pilihAcak, pipa, polos, tabung, teks, ucapkan } from "./main-mesin.js?v=20261231c";
 
 const KAYU = () => cat("#b98656", .5, { clearcoat: .35 }), HITAM = () => cat("#23262e", .45), EMAS = () => cat("#e2b33c", .28, { metalness: .85 }), PUTIH = () => cat("#fbfaf6", .32, { clearcoat: .6 }), LOGAM = () => cat("#cfd6df", .25, { metalness: .9 });
 const NOL = "一二三四五六七八九十".split("");
 /* sudut pandang: orang ketiga (wajah) ↔ orang pertama (dari mata) */
-const mata = (S, P, [c, d, w, h], lihat = [0, 2.02, 1.7], dari = [0, 3.05, .3]) => {
+const mata = (S, P, [c, d, w, h], lihat = [-.3, 1.86, 1.5], dari = [0, 3.12, .22]) => {
   let satu = false; const goyang = V();
   const pasang = () => { P.pov(satu); if (satu) S.kamBebas(() => { goyang.set(Math.sin((S.t || 0) * 1.1) * .02, Math.sin((S.t || 0) * 1.7) * .015, 0); S.kam.fov = S.W < S.H ? 62 : 48; S.kam.updateProjectionMatrix(); S.kam.position.set(...dari).add(goyang); S.kam.lookAt(...lihat); }); else { S.kam.fov = 32; S.kam.updateProjectionMatrix(); S.bingkai(c, d, w, h); } };
   S.pov(() => { satu = !satu; pasang(); }); return { ganti: (b) => { satu = b; pasang(); }, satu: () => satu };
@@ -39,9 +39,11 @@ async function minum(S, s) {
   const tmb = () => S.tombol([...(w.panas ? [["tiup", "🌬️ Tiup", "ふーふー"]] : []), ["teguk", "😋 Teguk", "tahan · 飲む", { utama: 1 }]]); tmb();
   S.kata(w.panas ? "🔥 熱い！ Masih panas. Tiup dulu sampai pas." : "Tahan <b>Teguk</b> untuk minum. Lepas untuk ambil napas.");
   let jeda = 0, uapT = 0;
+  /* bibir gelas (ujung sedotan, mulut botol, atau tepi cangkir yang dekat wajah) digeser tepat ke mulut */
+  const bb = m === "🧃" ? [.2, .47, 0] : m === "🥛" ? [0, .35, 0] : [0, w.bibir, -.165], ub = V(); const keMulut = (k) => { const q = jepit((k - .62) / .36, 0, 1); if (q <= 0) return; P.grup.updateWorldMatrix(true, true); w.g.localToWorld(ub.set(...bb)); const t = P.kanan.pos.clone(); P.kanan.ke(t.x + (mx - ub.x * 100) * q, t.y + (my + 1 - ub.y * 100) * q, t.z + (mz + 3 - ub.z * 100) * q, [-1, -.5, .1]); };
   const henti = S.tiap((dt, t) => {
     const tg = S.tekan.teguk && !batuk, tp = S.tekan.tiup; naik = campur(naik, tg ? 1 : tp ? .62 : 0, 1 - Math.exp(-dt * 7));
-    P.kanan.ke(campur(-26, mx - 2, naik), campur(178, my - 30, naik), campur(86, mz + 20, naik), [-1, -.5, .1]); poros.rotation.x = -(tg ? naik * campur(.75, 1.35, 1 - isi) : 0); P.kepala(0, tg ? -.22 * naik : Math.sin(t * 1.3) * .03);
+    P.kanan.ke(campur(-26, mx - 2, naik), campur(178, my - 30, naik), campur(86, mz + 20, naik), [-1, -.5, .1]); poros.rotation.x = -(tg ? naik * campur(.75, 1.35, 1 - isi) : 0); keMulut(naik); P.kepala(0, tg ? -.22 * naik : Math.sin(t * 1.3) * .03);
     if (tp) { suhu = Math.max(0, suhu - dt * .34); uapT += dt; if (uapT > .07) { uapT = 0; S.asap({ p: [0, 2.46, mz / 100 + .05], v: [0, -.12, 1], lama: .7, dari: .05, ke: .3, keruh: .4 }); } if (suhu < .25 && !P.siap) { P.siap = 1; S.pop("ちょうどいい！"); S.kata("👌 Suhunya pas. Sekarang teguk."); S.sfx("benar"); } }
     if (tg && naik > .85) {
       if (suhu > .4) { batuk = 1.2; S.pop("あちっ！"); S.sfx("salah"); S.kata("🥵 あちっ！ Kepanasan. Tiup lagi."); }
@@ -50,7 +52,7 @@ async function minum(S, s) {
     if (batuk) { batuk = Math.max(0, batuk - dt); P.grup.rotation.x = Math.sin(t * 40) * .02 * batuk; }
     if (w.tutup) { w.isi.position.y = w.dasar + w.tinggi * isi; w.isi.scale.set(.7 + .3 * isi, 1, .7 + .3 * isi); w.isi.visible = isi > .02; } else { w.isi.scale.y = Math.max(.001, isi); w.isi.position.y = w.dasar + w.tinggi * isi / 2; w.isi.visible = isi > .02; }
     S.ukur(isi, null, w.panas && suhu > .25 ? suhu : null);
-    if (isi <= 0) { henti(); S.tombol(); S.gerak(700, k => { P.kanan.ke(campur(mx, -30, k), campur(my - 30, 170, k), campur(mz + 20, 84, k), [-1, -.5, .1]); poros.rotation.x = -1.3 * (1 - k); }).then(() => { S.pop("ぷはーっ！"); S.sfx("hembus"); S.tamat(3 - tarik); }); }
+    if (isi <= 0) { henti(); S.tombol(); S.gerak(700, k => { P.kanan.ke(campur(mx, -30, k), campur(my - 30, 170, k), campur(mz + 20, 84, k), [-1, -.5, .1]); poros.rotation.x = -1.3 * (1 - k); keMulut(1 - k); }).then(() => { S.pop("ぷはーっ！"); S.sfx("hembus"); S.tamat(3 - tarik); }); }
   });
 }
 
@@ -64,12 +66,15 @@ const mangkukRamen = () => {
   g.add(kotak(.3, .36, .015, cat("#1f3327", .7), -.08, .64, -.36, -.2, .15, 0, .02)); for (let i = 0; i < 16; i++) g.add(donat(.022, .009, cat("#59a83c", .5), acak(-.1, .25), .462, acak(-.3, .1), Math.PI / 2 + acak(-.3, .3)));
   const naruto = tabung(.09, .09, .025, new THREE.MeshStandardMaterial({ map: kanvas(128, 128, (x) => { x.fillStyle = "#fff"; x.fillRect(0, 0, 128, 128); x.strokeStyle = "#ff6f9c"; x.lineWidth = 11; x.beginPath(); for (let a = 0; a < 13; a += .1) x.lineTo(64 + Math.cos(a) * a * 3.6, 64 + Math.sin(a) * a * 3.6); x.stroke(); }).tex }), .06, .475, .32, .15); g.add(naruto); return g;
 };
-const sumpit = () => { const m = cat("#7a2a22", .35, { clearcoat: .6 }); const a = tabung(.013, .022, 1.05, m, -.03, 0, .12, 0, 0, 0), b = tabung(.013, .022, 1.05, m, .03, 0, .12, 0, 0, 0), g = kumpul(a, b); return { g, buka(v) { a.rotation.z = -v * .12; b.rotation.z = v * .12; } }; };
+/** sumpit yang ujungnya selalu tepat di titik yang diminta; tangan kanan mengikuti gagangnya. ke(ujung, arah gagang) dalam satuan dunia */
+const sumpitTepat = (S, P) => {
+  const m = cat("#7a2a22", .35, { clearcoat: .6 }), a = tabung(.026, .012, 1.1, m, 0, .55, 0), b = tabung(.026, .012, 1.1, m, 0, .55, 0), ga = kumpul(a), gb = kumpul(b), g = kumpul(ga, gb), Y = V(0, 1, 0), ujung = V(), arah = V(-.5, .8, 0), q = new THREE.Quaternion(); S.scene.add(g);
+  const o = { g, ujung, arah, buka(v) { ga.position.x = -.012 - v * .05; gb.position.x = .012 + v * .05; ga.rotation.z = -.03 + v * .045; gb.rotation.z = .03 - v * .045; }, ke(u, d) { ujung.copy(u); arah.copy(d).normalize(); g.position.copy(u); g.quaternion.copy(q.setFromUnitVectors(Y, arah)); const h = V().copy(u).addScaledVector(arah, .74); P.kanan.ke(h.x * 100 - 3, h.y * 100 - 2, h.z * 100 - 7, [-1, -.7, 0]); }, async gerak(ms, u, d, lengkung = 0) { const u0 = ujung.clone(), d0 = arah.clone(), t = V(), e = V(); await S.gerak(ms, k => { t.lerpVectors(u0, u, k); t.y += Math.sin(k * Math.PI) * lengkung; o.ke(t, e.lerpVectors(d0, d, k)); }); } }; o.buka(.3); return o;
+};
 /** makan: jarum bergerak, tekan di zona hijau untuk menjepit, lalu tahan untuk menyeruput / menyuap */
 async function makan(S, s) {
   const m = s.m || (s.j === "popcorn" ? "🍿" : "🍜"); if (m === "🍵") return minum(S, s); if (m === "🍳") return omurice(S, s); if (m === "🍿") return popcorn(S, s);
-  const sushi = m === "🍣", P = await siapkan(S, { duduk: true, meja: true, bingkai: [[0, 2.05, .75], [.25, .3, 1], 2.4, 2.5] }), sp = sumpit(), [mx, my, mz] = P.mulut; mata(S, P, [[0, 2.05, .75], [.25, .3, 1], 2.4, 2.5], [0, 1.5, 1.15], [0, 3.05, .35]);
-  const hold = new THREE.Group(); hold.add(sp.g); sp.g.position.set(0, -.36, 0); P.pegang(P.kanan, hold, 0, 0, 6); hold.rotation.set(-.55, 0, -.35);
+  const sushi = m === "🍣", BK = [[0, 2.12, .6], [.2, .16, 1], 2.4, 2.5], P = await siapkan(S, { duduk: true, meja: true, bingkai: BK }), sp = sumpitTepat(S, P), [mx, my, mz] = P.mulut.map(v => v / 100); mata(S, P, BK, [0, 1.35, 1.2], [0, 3, .15]);
   let piring, isi = [], kecap, bawa = null; const MEJA = 1.28;
   if (sushi) {
     piring = kumpul(kotak(1.1, .07, .5, cat("#3a2418", .4, { clearcoat: .6 }), 0, .1, 0), kotak(.1, .1, .5, cat("#3a2418", .5), -.4, .03, 0), kotak(.1, .1, .5, cat("#3a2418", .5), .4, .03, 0)); const neta = ["#ff7a4d", "#c4343c", "#ffe08a", "#f7b7a3"];
@@ -77,25 +82,27 @@ async function makan(S, s) {
     kecap = kumpul(bubut([[0, 0], [.13, 0], [.17, .06], [.155, .06], [.12, .02], [0, .02]], PUTIH()), tabung(.14, .13, .012, cat("#2b120a", .1, { clearcoat: 1 }), 0, .035, 0)); kecap.position.set(.42, MEJA, 1.3); S.scene.add(kecap);
   } else { piring = mangkukRamen(); uap(S, [0, MEJA + .6, 1.1]); }
   piring.position.set(0, MEJA, 1.1); S.scene.add(piring); P.kiri.ke(sushi ? 40 : 58, 150, sushi ? 90 : 104);
-  const mie = kumpul(...[-.05, -.02, .015, .05].map((x, i) => { const p = pipa([[x, 0, 0], [x + .02, -.16, .02], [x - .02, -.34, -.01], [x + .01, -.5, .01]], .014, cat("#f5d78a", .4, { clearcoat: .5 })); return p; })); mie.visible = false; S.scene.add(mie);
-  const ujung = V(), HABIS = sushi ? 4 : 5; let n = 0, tepat = 0; const posAmbil = () => sushi ? [-36 + n * 24 - 20, 196, 122] : [-20, 212, 132];
-  const tangan = (a, k) => P.kanan.ke(campur(-34, a[0], k), campur(186, a[1], k), campur(96, a[2], k), [-1, -.6, 0]); tangan([0, 0, 0], 0);
-  const ikut = S.tiap(() => { sp.g.updateWorldMatrix(true, false); ujung.set(0, -.52, .12).applyMatrix4(sp.g.matrixWorld); if (bawa) bawa.position.copy(ujung).sub(V(0, .02, 0)); if (mie.visible) mie.position.copy(ujung); });
+  /* helai mie menggantung dari ujung sumpit (y = 0) ke bawah; saat diseruput bagian atasnya sudah di dalam mulut */
+  const mie = kumpul(...[-.075, -.045, -.015, .015, .045, .075].map((x, i) => pipa([[x * .5, .02, 0], [x, -.16, .02], [x * 1.1 - .015, -.34, -.012], [x + .012, -.52, .012], [x, -.7, 0]], .017, cat("#f7d98c", .4, { clearcoat: .5 })))); mie.visible = false; S.scene.add(mie);
+  const HABIS = sushi ? 4 : 5, DA = V(-.52, .8, .12), DM = V(-.72, .16, .62), atas = V(0, MEJA + .78, 1.05), M0 = V(mx, my - .02, mz + .035); let n = 0, tepat = 0; const ambil = () => sushi ? V(-.36 + n * .24, MEJA + .27, 1.1) : V([-.12, .1, -.02, .16, -.16][n % 5], MEJA + .4, 1.14), siaga = () => ambil().add(V(0, .3, 0)); sp.ke(siaga(), DA);
+  const ikut = S.tiap(() => { if (bawa) bawa.position.copy(sp.ujung).add(V(0, -.03, 0)); if (mie.visible && !mie.userData.lepas) mie.position.copy(sp.ujung); });
   while (n < HABIS && S.hidup()) {
     S.kata(sushi ? `🥢 Tekan <b>Jepit</b> saat jarum di zona hijau (${n + 1}/${HABIS})` : `🥢 Jepit mie saat jarum di zona hijau (${n + 1}/${HABIS})`);
-    const z0 = acak(.25, .6), zona = [z0, z0 + .24 - n * .02]; let fase = acak(6), v = 0, jep; const cepat = 1.5 + n * .22;
-    const h = S.tiap((dt) => { fase += dt * cepat; v = (Math.sin(fase) + 1) / 2; S.ukur(0, zona, v); sp.buka(.6 + Math.sin(fase * 2) * .4); tangan(posAmbil(), .55); });
-    await new Promise(ok => { S.tombol([["jepit", "🥢 Jepit", "つまむ", { utama: 1, turun: ok }]]); }); h(); jep = v >= zona[0] - .02 && v <= zona[1] + .02; S.tombol(); if (!S.hidup()) return;
-    const a = posAmbil(); sp.buka(1); await S.gerak(280, k => { tangan(a, campur(.55, 1, k)); }); sp.buka(jep ? .1 : 0);
-    if (!jep) { S.sfx("salah"); S.pop("つるっ"); S.kata("😅 Lepas! Coba lagi."); tepat -= .34; await S.gerak(420, k => tangan(a, 1 - k * .45)); continue; }
-    S.sfx("pilih"); if (sushi) { bawa = isi[n]; S.scene.attach(bawa); bawa.rotation.set(0, 0, 0); } else { mie.visible = true; mie.scale.y = 1; }
-    if (sushi) { await S.gerak(420, k => P.kanan.ke(campur(a[0], 20, k), campur(a[1], 192, k) + Math.sin(k * 3.1) * 20, campur(a[2], 142, k), [-1, -.6, 0])); S.pop("しょうゆ", .66, .55); await S.tunggu(260); }
-    const b = [...P.kanan.pos.toArray()]; S.ukur(); S.kata(sushi ? "Tahan <b>Makan</b>" : "Tahan <b>Seruput</b>: ズルズル di Jepang itu sopan!");
-    await new Promise(ok => { let k = 0, bn = 0; S.tombol([["suap", sushi ? "😋 Makan" : "🍜 Seruput", sushi ? "食べる" : "ズルズル", { utama: 1 }]]); const g = S.tiap((dt) => { if (S.tekan.suap) k = Math.min(1.7, k + dt * 1.15); const t = licin(k); P.kanan.ke(campur(b[0], mx - 14, t), campur(b[1], my + 26, t), campur(b[2], mz + 44, t), [-1, -.5, .1]); P.kepala(0, .12 * t); S.ukur(k / 1.7); if (k > 1 && !sushi) { mie.scale.y = Math.max(.05, 1 - (k - 1) / .7); bn -= dt; if (bn < 0 && S.tekan.suap) { bn = .16; bunyi.desis(.13, 1500 + Math.random() * 900, .16, 1.6); } } if (k >= (sushi ? 1.15 : 1.7)) { g(); ok(); } }); });
-    mie.visible = false; if (bawa) { bawa.visible = false; bawa = null; } n++; tepat++; S.tombol(); S.ukur(); S.pop(pilihAcak(["もぐもぐ", "おいしい！", "うまい！"])); if (n === 1) ucapkan("おいしい！"); else S.sfx("benar", .5);
-    const c = P.kanan.pos.toArray(); let g2 = 0; const kunyah = S.tiap((dt) => { g2 += dt; P.kepala(Math.sin(g2 * 6) * .04, .03 + Math.abs(Math.sin(g2 * 11)) * .05); }); await S.gerak(700, k => P.kanan.ke(campur(c[0], -34, k), campur(c[1], 186, k), campur(c[2], 96, k), [-1, -.6, 0])); kunyah();
+    const z0 = acak(.22, .5), zona = [z0, z0 + .32 - n * .02]; let fase = acak(6), v = 0, jep; const cepat = 1.3 + n * .16, sg = siaga(), tm = V();
+    const h = S.tiap((dt) => { fase += dt * cepat; v = (Math.sin(fase) + 1) / 2; S.ukur(0, zona, v); sp.buka(.6 + Math.sin(fase * 2) * .4); sp.ke(tm.copy(sg).add(V(0, Math.sin(fase * 2) * .03, 0)), DA); });
+    await new Promise(ok => { S.tombol([["jepit", "🥢 Jepit", "つまむ", { utama: 1, turun: ok }]]); }); h(); jep = v >= zona[0] - .03 && v <= zona[1] + .03; S.tombol(); if (!S.hidup()) return;
+    sp.buka(1); await sp.gerak(240, ambil(), DA); sp.buka(jep ? .08 : 0); await S.tunggu(110);
+    if (!jep) { S.sfx("salah"); S.pop("つるっ", .5, .74); S.kata("😅 Lepas! Coba lagi."); tepat -= .34; await sp.gerak(320, sg, DA); continue; }
+    S.sfx("pilih"); if (sushi) { bawa = isi[n]; S.scene.attach(bawa); bawa.rotation.set(0, 0, 0); } else { mie.visible = true; mie.userData.lepas = 0; mie.scale.set(1, .35, 1); }
+    if (sushi) { await sp.gerak(420, V(.42, MEJA + .17, 1.3), DA, .3); S.pop("しょうゆ", .66, .74); await S.tunggu(240); await sp.gerak(320, atas, DA); }
+    else { const u0 = sp.ujung.clone(), t = V(); await S.gerak(560, k => { sp.ke(t.lerpVectors(u0, atas, k), DA); mie.scale.y = campur(.35, 1, k); }); }
+    const u0 = sp.ujung.clone(), t = V(), d = V(); S.ukur(); S.kata(sushi ? "Tahan <b>Makan</b>" : "Tahan <b>Seruput</b>: ズルズル di Jepang itu sopan!");
+    await new Promise(ok => { let k = 0, bn = 0; S.tombol([["suap", sushi ? "😋 Makan" : "🍜 Seruput", sushi ? "食べる" : "ズルズル", { utama: 1 }]]); const g = S.tiap((dt) => { if (S.tekan.suap) k = Math.min(1.7, k + dt * 1.15); const e = licin(Math.min(1, k)); sp.ke(t.lerpVectors(u0, M0, e), d.lerpVectors(DA, DM, e)); P.kepala(0, .05 * e); S.ukur(k / 1.7); if (k > 1 && !sushi) { mie.scale.y = Math.max(.03, 1 - (k - 1) / .7); mie.scale.x = 1 - (k - 1) * .4; mie.rotation.z = Math.sin(k * 60) * .05; bn -= dt; if (bn < 0 && S.tekan.suap) { bn = .16; bunyi.desis(.13, 1500 + Math.random() * 900, .16, 1.6); } } if (k >= (sushi ? 1.1 : 1.7)) { g(); ok(); } }); });
+    mie.visible = false; if (bawa) { bawa.visible = false; bawa = null; } n++; tepat++; S.tombol(); S.ukur(); S.pop(pilihAcak(["もぐもぐ", "おいしい！", "うまい！"]), .5, .74); if (n === 1) ucapkan("おいしい！"); else S.sfx("benar", .5); if (!sushi && piring.userData.surut) piring.userData.surut(1 - n / HABIS);
+    let g2 = 0; const kunyah = S.tiap((dt) => { g2 += dt; P.kepala(Math.sin(g2 * 6) * .04, .02 + Math.abs(Math.sin(g2 * 11)) * .05); }); await sp.gerak(650, siaga(), DA); kunyah();
   }
-  ikut(); P.kanan.ke(-8, 176, 92); P.kiri.ke(8, 176, 92); P.kanan.bentuk("datar"); P.kiri.bentuk("datar"); hold.visible = false; S.kataJp("ごちそうさまでした。", "Terima kasih atas makanannya (diucapkan sesudah makan)."); await S.tunggu(1500); S.tamat(tepat >= HABIS - .4 ? 3 : tepat >= HABIS - 1.4 ? 2 : 1);
+  sp.g.visible = false;
+  ikut(); P.kanan.ke(-8, 176, 92); P.kiri.ke(8, 176, 92); P.kanan.bentuk("datar"); P.kiri.bentuk("datar"); S.kataJp("ごちそうさまでした。", "Terima kasih atas makanannya (diucapkan sesudah makan)."); await S.tunggu(1500); S.tamat(tepat >= HABIS - .4 ? 3 : tepat >= HABIS - 1.4 ? 2 : 1);
 }
 async function popcorn(S) {
   const P = await siapkan(S, { duduk: true, bingkai: [[0, 2.55, .5], [.25, .05, 1], 2.4, 2.9] }), [mx, my, mz] = P.mulut; S.scene.add(kotak(1.7, 1.5, .5, cat("#a5273a", .85), 0, 1.35, -.62, 0, 0, 0, .2), kotak(1.7, .4, 1.1, cat("#a5273a", .85), 0, .72, .1, 0, 0, 0, .16));
@@ -224,7 +231,7 @@ async function mesin(S, s) {
 
 /* ================= irama: taiko, joget, gitar ================= */
 /** satu jalur not bergerak ke lingkaran; l = [[id, label, warna, keterangan]], pola = "0.1.02" (0..9 = jenis not, . = diam), kena(jenis, nilai) */
-function irama(S, l, pola, bpm, { kena, iringan }) {
+export function irama(S, l, pola, bpm, { kena, iringan }) {
   return new Promise(selesai => {
     const c = document.createElement("canvas"); c.style.cssText = "position:static;width:min(96vw,640px);height:84px;border-radius:16px;background:rgba(9,28,64,.82);border:2px solid #7db7ff"; S.el.querySelector(".mn-bawah").insertBefore(c, S.el.querySelector(".mn-tombol")); const x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio);
     const b = 60 / bpm / 2, not = [...pola.replace(/\s/g, "")].map((k, i) => k === "." ? null : { j: +k, t: 2.4 + i * b, s: 0 }).filter(Boolean), akhir = not.at(-1).t + 1.2; let t = 0, combo = 0, max = 0, n = 0, ketuk = -1;
@@ -474,16 +481,7 @@ async function rusa(S, s) {
   dasar(); S.tamat(salah ? salah < 3 ? 2 : 1 : 3);
 }
 
-/* ================= teropong & lantai kaca ================= */
-async function teropong(S, s) {
-  const { gambarBesar, benda } = S.info.teropong || {}, el = S.el, kv = S.r.domElement; kv.style.display = "none"; el.querySelector(".mn-latar")?.remove(); const im = new Image(); im.src = gambarBesar; await im.decode().catch(() => {}); const RT = (im.naturalWidth || 16) / (im.naturalHeight || 9);
-  const w = document.createElement("div"); w.style.cssText = "position:absolute;inset:0;background:#05070d;touch-action:none;cursor:grab"; w.innerHTML = `<div style="position:absolute;inset:0;overflow:hidden"><img src="${gambarBesar}" alt="" draggable="false" style="position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform"></div><div class="tk" style="position:absolute;inset:0;pointer-events:none"></div>`; el.insertBefore(w, el.querySelector(".mn-atas")); const img = w.querySelector("img"), tk = w.querySelector(".tk"); let zum = 5.2, x = 50, y = 50, lx = 0, ly = 0;
-  const L = benda?.length ? kocok(benda).slice(0, 3) : []; const atur = () => { const W = el.clientWidth, H = el.clientHeight, r = Math.min(W * .47, H * .33), lebar = Math.max(W, H * RT) * zum / 2.2, cx = W / 2, cy = H * .44; img.style.width = lebar + "px"; img.style.transform = `translate(${cx - x / 100 * lebar + lx}px,${cy - y / 100 * lebar / RT + ly}px)`; tk.style.background = `radial-gradient(circle ${r}px at ${cx}px ${cy}px,transparent 92%,rgba(5,7,13,.85) 97%,#05070d 100%)`; atur.l = lebar; atur.r = r; }; atur(); S.tiap((dt, t) => { lx = Math.sin(t * 1.3) * 3; ly = Math.sin(t * 1.9) * 2.4; atur(); });
-  let salah = 0; w.onpointerdown = (e) => { w.setPointerCapture(e.pointerId); w._l = [e.clientX, e.clientY]; }; w.onpointermove = (e) => { if (!w._l) return; x = jepit(x - (e.clientX - w._l[0]) / atur.l * 100, 4, 96); y = jepit(y - (e.clientY - w._l[1]) / atur.l * RT * 100, 5, 95); w._l = [e.clientX, e.clientY]; }; w.onpointerup = w.onpointercancel = () => { w._l = null; }; w.onwheel = (e) => { e.preventDefault(); zum = jepit(zum * Math.exp(-e.deltaY * .001), 3, 10); }; S.sfx("koin"); S.nanti(500, () => S.sfx("menara"));
-  const zm = [["m", "🔍−", "", { turun: () => { zum = jepit(zum / 1.35, 3, 10); } }], ["p", "🔍＋", "", { turun: () => { zum = jepit(zum * 1.35, 3, 10); } }]]; if (!L.length) { S.kata("🔭 Geser untuk melihat-lihat"); await new Promise(ok => S.tombol([...zm, ["s", "Sudah", "", { utama: 1, turun: ok }]])); S.tamat(3); return; }
-  for (const [i, b] of L.entries()) { if (!S.hidup()) return; const [kx, ky, kw, kh] = b.k[0]; S.kataJp(b.jp, `Cari: ${b.arti}. Taruh di tengah teropong, lalu tekan Ketemu. (${i + 1}/${L.length})`); let g = 0; S.sedia = { ke: () => { x = kx + kw / 2; y = ky + kh / 2; } }; await new Promise(ok => { S.tombol([...zm, ["c", "📸 Ketemu!", "見つけた", { utama: 1, turun: () => { const y2 = b.k.some(([a, c, d, e]) => Math.abs(a + d / 2 - x) < Math.max(3.2, d / 2 + 1) && Math.abs(c + e / 2 - y) < Math.max(4.5, e / 2 + 1.5)); if (y2) { S.sfx("benar"); S.pop("見つけた！", .5, .44); ok(); } else { salah++; g++; S.sfx("salah"); const dx = kx + kw / 2 - x, dy = ky + kh / 2 - y; S.kata(`Belum. Petunjuk: geser ke <b>${Math.abs(dx) * 1.78 > Math.abs(dy) ? dx > 0 ? "kanan 右" : "kiri 左" : dy > 0 ? "bawah 下" : "atas 上"}</b> · cari ${b.arti}`); } } }]]); }); await S.tunggu(600); }
-  S.tombol(); S.tamat(salah < 3 ? 3 : salah < 8 ? 2 : 1, L.map(b => `<span lang="ja">${furi(b.jp)}</span> = ${b.arti}`).join("<br>"));
-}
+/* ================= lantai kaca ================= */
 async function lantaiKaca(S) {
   const P = await S.orang(); S.scene.add(P.grup); P.grup.rotation.y = Math.PI; const tex = await new THREE.TextureLoader().loadAsync(S.info.latar?.kota || S.info.latar.src); tex.colorSpace = THREE.SRGBColorSpace; const kota = new THREE.Mesh(new THREE.PlaneGeometry(64, 36), new THREE.MeshBasicMaterial({ map: tex })); kota.rotation.x = -Math.PI / 2; kota.position.set(0, -20, -5); S.scene.add(kota); S.el.querySelector(".mn-latar")?.remove(); S.scene.background = new THREE.Color("#a9c8ea"); const N = 8, kc = kaca("#cfeaff", .22), bs = LOGAM(); for (let i = 0; i <= N; i++) { S.scene.add(kotak(2.2, .08, 1.9, i && i < N ? kc : cat("#5a6172", .6), 0, -.05, -i * 2, 0, 0, 0, .03), kotak(2.4, .12, .08, bs, 0, -.05, -i * 2 + 1)); } S.scene.add(kotak(.1, .14, N * 2 + 2, bs, -1.15, -.03, -N), kotak(.1, .14, N * 2 + 2, bs, 1.15, -.03, -N));
   let i = 0, jt = .5, f = 0, takut = 0, z = 0, sibuk = false, jatuh = 0; S.kamBebas((dt) => { S.kam.fov = S.W < S.H ? 58 : 44; S.kam.updateProjectionMatrix(); S.kam.position.set(1.2 + Math.sin((S.t || 0) * .7) * .06, 6.6, z + 4.6); S.kam.lookAt(0, .7, z - 1.1); }); S.kata("😱 Tekan <b>Melangkah</b> saat jantungmu tenang (zona hijau)");
@@ -491,4 +489,4 @@ async function lantaiKaca(S) {
   S.tombol(); S.titikKonfeti = [0, 3, z + 1]; S.tamat(jatuh ? jatuh < 3 ? 2 : 1 : 3);
 }
 
-export const DEKAT = { duduk, tunggu, kereta, belajar, tidur, rokok, joget, jus: minum, susu: minum, teh: minum, kopi: minum, minum: mesin, makan, popcorn: makan, doa, dupa, ema, elus, rendam, pijat, shogi, baca, manga: baca, kaligrafi, arkade, taiko, ikan, rusa, sapa: rusa, ayun, teropong, kaca: lantaiKaca, ojigi, potong, gitar, masak, lampu };
+export const DEKAT = { duduk, tunggu, kereta, belajar, tidur, rokok, joget, jus: minum, susu: minum, teh: minum, kopi: minum, minum: mesin, makan, popcorn: makan, doa, dupa, ema, elus, rendam, pijat, shogi, baca, manga: baca, kaligrafi, arkade, taiko, ikan, rusa, sapa: rusa, ayun, kaca: lantaiKaca, ojigi, potong, gitar, masak, lampu };

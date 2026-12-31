@@ -1,5 +1,5 @@
 /* KARAKTER · RANGKA — sendi untuk model karakter-3d.js: dua lengan ber-siku yang tangannya bisa diarahkan ke titik mana pun, telapak berjari, kaki duduk, dan kepala yang bisa menoleh.
- * Dipakai mini game close-up (js/main-dekat.js, js/main-wahana.js), penumpang kereta (tools/dunia-kyoto/npc-duduk.mjs), dan foto penumpang berdiri. Satuan = satuan model (tinggi ±445, kaki di y = 0, menghadap +z). */
+ * Dipakai mini game close-up (js/main-dekat.js, js/main-wahana.js). Satuan = satuan model (tinggi ±445, kaki di y = 0, menghadap +z). */
 import * as THREE from "./vendor/three.module.min.js";
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
