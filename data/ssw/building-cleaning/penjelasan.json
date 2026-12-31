@@ -1014,6 +1014,14 @@
    "q_id": "Bolehkah cerita apa yang dilihat di kamar?",
    "a": "いいえ（プライバシーを{守|まも}る）",
    "a_id": "tidak, jaga privasi"
+  },
+  {
+   "n": 120,
+   "g": "kyaku",
+   "q": "{浴室|よくしつ}・トイレの{掃除|そうじ}の{順番|じゅんばん}は？",
+   "q_id": "Urutan membersihkan kamar mandi & toilet di kamar tamu?",
+   "a": "{洗面台|せんめんだい}→{便器|べんき}→{浴槽|よくそう}→{床|ゆか}",
+   "a_id": "wastafel → kloset → bak mandi → lantai"
   }
  ]
 }
