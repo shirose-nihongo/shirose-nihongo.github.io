@@ -13,6 +13,6 @@ PWA belajar bahasa Jepang + game "Dunia". JavaScript murni (ES module), tanpa bu
 - Di `main` sudah gagal sejak lama: `test-dunia-hidup`, `-layar`, `-kata`, `-bandara`.
 
 ## Agent & skill
-- Agent `tim-*` khusus Shirose dan didahulukan. 49 agent + 75 skill dari Claude Code Game Studios (MIT) ada di `.claude/`; setelannya di `project.yaml`, panduannya di `docs/WORKFLOW-GUIDE.md`.
-- Agent dan skill Godot, Unity, dan Unreal tidak berlaku untuk proyek ini.
-- Jangan membuat ulang proyek dengan `/setup-engine` atau `/start`: mesinnya sudah ditentukan.
+- Agent `tim-*` khusus Shirose dan didahulukan.
+- Dari Claude Code Game Studios (MIT) hanya dipasang yang perlu. Skill: `balance-check`, `perf-profile`, `playtest-report`, `quick-design`, `ux-review`, `brainstorm`, `bug-report`, `asset-audit`. Agent: `economy-designer`, `level-designer`, `performance-analyst`, `technical-artist`, `ux-designer`, `qa-tester`. Setelannya di `project.yaml`.
+- Hemat token: jangan memanggil subagent kecuali diminta. Kalau skill menyebut agent atau skill yang tidak ada di sini, kerjakan bagian itu sendiri.
