@@ -1,15 +1,15 @@
 /* MAIN · MESIN — panggung three.js layar penuh untuk mini game Dunia: karakter pemain yang asli (karakter-3d.js + karakter-rangka.js), kamera yang mendekat halus,
  * tombol besar di jangkauan jempol, partikel asap/percikan, bunyi sintetis, dan pemuat model peta (assets/dunia/3d, dibuat tools/dunia-kyoto/ekspor3d.py).
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
-import { urai } from "./main-padat.js?v=20261231c";
+import { urai } from "./main-padat.js?v=ueno1";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270111a";
-import { PARKIR } from "./data-parkir.js?v=20270109f";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=ueno1";
+import { PARKIR } from "./data-parkir.js?v=ueno1";
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
-import { rangka } from "./karakter-rangka.js?v=20270109f";
-import { furi } from "./dunia-label.js?v=20261231c";
-import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { karakter3D, mutu } from "./karakter-3d.js?v=ueno1";
+import { rangka } from "./karakter-rangka.js?v=ueno1";
+import { furi } from "./dunia-label.js?v=ueno1";
+import * as Suara from "./dunia-suara.js?v=ueno1";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

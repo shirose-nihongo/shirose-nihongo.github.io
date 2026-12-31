@@ -1,5 +1,5 @@
 /* DUNIA — pesawat yang lepas landas dan mendarat di landasan Haneda. Gambarnya dari model Blender yang sama dengan peta (tools/dunia-kyoto/kendaraan.py). */
-import { UKURAN } from "./dunia-kendaraan-gambar.js?v=20261231c";
+import { UKURAN } from "./dunia-kendaraan-gambar.js?v=ueno1";
 
 /** letak gambar kendaraan yang roda depannya di x, y (persen peta) */
 export const tempat = (n, x, y, s) => { const [w, h, gx] = UKURAN[n], gy = UKURAN[n.replace(/-w$/, "-e")][3]; return { w: w * s, h: h * s, x: x + gx * s, y: y + gy * s }; };

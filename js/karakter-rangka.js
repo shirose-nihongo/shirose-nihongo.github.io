@@ -1,7 +1,7 @@
 /* KARAKTER · RANGKA — sendi untuk model karakter-3d.js: dua lengan ber-siku yang tangannya bisa diarahkan ke titik mana pun, telapak berjari, kaki duduk, dan kepala yang bisa menoleh.
  * Dipakai mini game close-up (js/main-dekat.js, js/main-wahana.js). Satuan = satuan model (tinggi ±445, kaki di y = 0, menghadap +z). */
 import * as THREE from "./vendor/three.module.min.js";
-import { jangkau, sikapJalan, tungkai } from "./karakter-kaki.js?v=20270109f";
+import { jangkau, sikapJalan, tungkai } from "./karakter-kaki.js?v=ueno1";
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const N = 22, R = 12, ATAS = 50, BAWAH = 50;
