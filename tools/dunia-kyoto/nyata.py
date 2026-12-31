@@ -75,6 +75,16 @@ def muat(nama):
         return json.load(g)
 
 
+# kotak tiap peta dalam meter: (x barat, x timur, y selatan, y utara); rasio 16:9 seperti gambar peta
+KOTAK = {"ueno": (-420, 200, -440, -91), "uenokoen": (-300, 400, 66, 460)}
+
+
+def persen(peta, p):
+    """meter -> persen gambar peta (yang dipakai rakit.Tanah dan sendagi.G); y persen ke bawah = selatan"""
+    x0, x1, y0, y1 = KOTAK[peta]
+    return (p[0] - x0) / (x1 - x0) * 100, (y1 - p[1]) / (y1 - y0) * 100
+
+
 def denah(nama, keluar, skala=1.6):
     from PIL import Image, ImageDraw, ImageFont
     data = muat(nama)
