@@ -753,3 +753,11 @@ p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0
 .dn-cs-lewat{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px}
 .dn-cs-n{flex:none;color:#cdd5ea;font-size:.78rem}
 @media (prefers-reduced-motion:reduce){.dn-cs,.dn-cs-p img{transition:none}}
+/* mode 3D: panggung three.js menggantikan peta; tombol & dialog tetap di atasnya */
+.dn-3d-w{position:absolute;inset:0;z-index:10}
+.dn-tiga :is(.dn-view,.dn-view *){visibility:hidden!important;animation-play-state:paused!important}
+.dn-tiga :is(.dn-cuaca,.dn-belajar,.dn-imr>button[onclick*=immerse],.dn-imr>button[onclick*=musim],.dn-tawar){display:none}
+.dn-tiga .dn-osm{z-index:11}
+@media (max-width:700px){.dn-tiga .dn-act,.dn-tiga .dn-act.naik{left:152px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 84px);display:flex;flex-direction:column;gap:6px;align-items:flex-end}}
+@media (max-width:700px),(pointer:coarse){.dn-tiga .dn-hint{display:none}}
+@media (hover:hover) and (pointer:fine){#dn-3d .mn-stik{display:none}}
