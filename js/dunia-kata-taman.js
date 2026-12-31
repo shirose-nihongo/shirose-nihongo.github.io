@@ -27,24 +27,33 @@ const TERATAI = (k) => ["Teratai", "蓮[はす]", k, "Tumbuh dari lumpur tapi bu
 
 const BENDA = {
   ueno: [
-    ["Balai Benten", "弁天堂[べんてんどう]", [[38, 33.5, 13.8, 23]], "Balai bersegi delapan di tengah Kolam Shinobazu, tempat memuja Benten, dewi musik dan kebijaksanaan. Akhiran 堂 (dō) dipakai untuk bangunan ibadah atau balai besar.", "島[しま]|pulau; 音楽[おんがく]|musik; お寺[てら]|kuil Buddha", "弁天堂[べんてんどう]はきれいです。|Balai Benten indah."],
-    ["Perahu angsa", "スワンボート", [[54.5, 40.7, 5.6, 8.4], [61.5, 50.7, 5.6, 8.4], [51.5, 56.8, 5.6, 8.4]], "Perahu berbentuk angsa yang dikayuh pakai kaki, seperti sepeda. Swan ditulis スワン, sedangkan angsa dalam bahasa Jepang asli adalah 白鳥 (hakuchō).", "鳥[とり]|burung; 乗[の]る|naik; 二人[ふたり]|berdua", "二人[ふたり]でスワンボートに乗[の]りました。|Kami berdua naik perahu angsa."],
-    ["Sewa perahu", "貸[か]しボート", [[65.3, 61, 10.4, 11.4]], "貸し (kashi) berasal dari 貸す, meminjamkan. Kalau kamu yang meminjam, katanya 借りる (kariru). Dua kata ini sering tertukar.", "貸[か]す|meminjamkan; 借[か]りる|meminjam; 一時間[いちじかん]|satu jam", "ボートに乗[の]りたいです。|Saya ingin naik perahu."],
-    TERATAI([[21, 51.6, 24, 22]]),
-    ["Kolam Shinobazu", "不忍池[しのばずのいけ]", [[57, 29.5, 8, 5], [36, 46, 52, 32]], "Kolam besar di Taman Ueno. Musim panas penuh teratai, musim dingin didatangi burung air yang bermigrasi.", "池[いけ]|kolam; 水[みず]|air; 鳥[とり]|burung; 広[ひろ]い|luas", "池[いけ]のまわりを散歩[さんぽ]します。|Saya jalan-jalan keliling kolam."],
-    JEMBATAN([[38, 60, 5, 20]]), TORII([[38, 72.3, 7.8, 4.6]]),
-    ["Patung perunggu", "銅像[どうぞう]", [[92, 43.3, 5.8, 15.4]], "Di Taman Ueno yang asli ada patung Saigō Takamori, samurai dari Kagoshima, bersama anjingnya. Tempat ini terkenal sebagai titik janjian.", "犬[いぬ]|anjing; 有名[ゆうめい]|terkenal; 会[あ]う|bertemu", "銅像[どうぞう]の前[まえ]で会[あ]いましょう。|Ayo ketemu di depan patung."],
-    ["Museum", "博物館[はくぶつかん]", [[62, 5.8, 11.6, 11.6]], "Museum benda sejarah atau alam. Tokyo National Museum di Ueno adalah museum tertua di Jepang. Museum seni punya kata sendiri: 美術館 (bijutsukan).", "絵[え]|lukisan; 古[ふる]い|tua, lama; 切符[きっぷ]|tiket", "博物館[はくぶつかん]は何時[なんじ]までですか。|Museumnya buka sampai jam berapa?"],
-    ["Stasiun Ueno", "上野駅[うえのえき]", [[80, 5.8, 13.2, 11.6]], "Stasiun besar tempat berangkat ke arah utara Jepang. Pintu tiketnya disebut 改札 (kaisatsu). Kalau janjian, sebut nama pintu keluarnya juga.", "駅[えき]|stasiun; 人[ひと]|orang; 電車[でんしゃ]|kereta; 切符[きっぷ]|tiket", "上野駅[うえのえき]で電車[でんしゃ]を降[お]ります。|Saya turun dari kereta di Stasiun Ueno."],
-    ["Hotel", "ホテル", [[10, 5.8, 13.2, 11.6]], "Penginapan gaya Barat. Yang bergaya Jepang dengan tatami dan futon namanya 旅館 (ryokan).", "旅行[りょこう]|perjalanan; 部屋[へや]|kamar; 寝[ね]る|tidur; 泊[と]まる|menginap", "ホテルはどこですか。|Hotelnya di mana?"],
-    KEDAI_KOPI([[27, 5.8, 11.6, 11.6]]), HALTE([[18.6, 85, 15, 12.3]]),
-    ["Kios kaki lima", "屋台[やたい]", [[66, 85.4, 5.4, 9.6], [78, 85.4, 5.4, 9.6]], "Kios kecil beratap kain, ramai saat festival dan musim sakura. Biasanya makan sambil berdiri di dekat kiosnya.", "祭[まつ]り|festival; 食[た]べ物[もの]|makanan; おいしい|enak", "屋台[やたい]でたこ焼[や]きを買[か]いました。|Saya membeli takoyaki di kios."],
-    ["Bendera dango", "だんご", [[72.5, 84.5, 1.6, 7.6]], "Dango adalah bola tepung beras yang ditusuk. Pepatah 花より団子 (hana yori dango) artinya lebih suka dango daripada bunga: orang yang memilih makanan daripada pemandangan.", "食[た]べる|makan; 甘[あま]い|manis; 一本[いっぽん]|satu tusuk", "だんごを三本[さんぼん]ください。|Minta tiga tusuk dango."],
-    ["Bendera teh", "お茶[ちゃ]", [[60.5, 84.5, 1.6, 7.6]], "Kalau orang Jepang bilang ocha, biasanya maksudnya teh hijau tanpa gula. Bendera panjang seperti ini namanya のぼり (nobori).", "飲[の]む|minum; 熱[あつ]い|panas; 冷[つめ]たい|dingin", "冷[つめ]たいお茶[ちゃ]をください。|Minta teh dingin."],
-    SAKURA([[90, 66.2, 8, 15.5], [4, 25, 7.5, 15.6], [4, 63, 7.7, 16], [17, 67.2, 7, 15], [8, 82.4, 7, 12.5], [55, 69, 7.2, 13.3], [50, 84, 6.8, 13.6], [75, 68, 7.6, 13], [97, 60, 6, 13], [74, 49, 6.5, 13.3], [72, 27.5, 6.6, 12.6], [88, 26.3, 7.7, 15], [92.2, 14, 8.8, 15.6], [97, 31, 5.6, 13.6], [93, 84, 6.4, 13.4], [45, 7.7, 7, 14]]),
-    MATSU([[29.7, 33.6, 4.8, 8.2], [47, 34.8, 4.8, 7.6]]), LENTERA([[30.5, 79.8, 2, 5.8], [45.5, 79.8, 2, 5.8]]),
-    LAMPU([[78, 57, 1.6, 10.3], [22, 16, 1.6, 10.3], [50, 16, 1.6, 10.3], [78.5, 40, 1.6, 10.3], [70, 73, 1.6, 10.3], [85, 74, 1.6, 10.3], [33, 81, 1.6, 10.3], [12, 77, 1.6, 6]]),
-    BANGKU([[64, 76.7, 2.8, 2.4], [24, 76.2, 2.8, 2.4]]), PAPAN([[27, 88, 2.4, 4.8]], "Yang ini bertuliskan 上野 (Ueno)."),
+    ["Balai Benten", "弁天堂[べんてんどう]", [[33, 33, 14, 25]], "Balai bersegi delapan di tengah Kolam Shinobazu, tempat memuja Benten, dewi musik dan kebijaksanaan. Akhiran 堂 (dō) dipakai untuk bangunan ibadah atau balai besar.", "島[しま]|pulau; 音楽[おんがく]|musik; お寺[てら]|kuil Buddha", "弁天堂[べんてんどう]はきれいです。|Balai Benten indah."],
+    ["Perahu angsa", "スワンボート", [[5, 33, 5, 7], [13, 36, 5, 7], [6, 46, 5, 7], [16, 55, 5, 7], [8, 66, 5, 7]], "Perahu berbentuk angsa yang dikayuh pakai kaki, seperti sepeda. Swan ditulis スワン, sedangkan angsa dalam bahasa Jepang asli adalah 白鳥 (hakuchō).", "鳥[とり]|burung; 乗[の]る|naik; 二人[ふたり]|berdua", "二人[ふたり]でスワンボートに乗[の]りました。|Kami berdua naik perahu angsa."],
+    ["Sewa perahu", "貸[か]しボート", [[24, 40.5, 6, 13]], "貸し (kashi) berasal dari 貸す, meminjamkan. Kalau kamu yang meminjam, katanya 借りる (kariru). Dua kata ini sering tertukar.", "貸[か]す|meminjamkan; 借[か]りる|meminjam; 一時間[いちじかん]|satu jam", "ボートに乗[の]りたいです。|Saya ingin naik perahu."],
+    TERATAI([[38, 60, 26, 37]]),
+    ["Kolam Shinobazu", "不忍池[しのばずのいけ]", [[20, 8, 32, 20]], "Kolam besar di Taman Ueno. Musim panas penuh teratai, musim dingin didatangi burung air yang bermigrasi.", "池[いけ]|kolam; 水[みず]|air; 鳥[とり]|burung; 広[ひろ]い|luas", "池[いけ]のまわりを散歩[さんぽ]します。|Saya jalan-jalan keliling kolam."],
+    TORII([[52, 30, 3.5, 11]]),
+    ["Patung perunggu", "銅像[どうぞう]", [[78.3, 39.5, 6, 20]], "Di Taman Ueno yang asli ada patung Saigō Takamori, samurai dari Kagoshima, bersama anjingnya. Tempat ini terkenal sebagai titik janjian.", "犬[いぬ]|anjing; 有名[ゆうめい]|terkenal; 会[あ]う|bertemu", "銅像[どうぞう]の前[まえ]で会[あ]いましょう。|Ayo ketemu di depan patung."],
+    ["Balai Kiyomizu", "清水観音堂[きよみずかんのんどう]", [[67.5, 15, 13, 17]], "Kuil berpanggung merah di atas bukit Ueno, meniru Kiyomizu-dera di Kyoto. 舞台 (butai) artinya panggung.", "舞台[ぶたい]|panggung; 丘[おか]|bukit", "舞台[ぶたい]から池[いけ]を見[み]ます。|Saya melihat kolam dari panggung."],
+    MATSU([[66, 28.5, 5.2, 9.5]]),
+    SAKURA([[72.5, 4.5, 4.2, 7.5], [53, 34.5, 4, 8], [55, 52, 4, 8], [23, 75, 5, 8], [46, 59, 4, 8], [70, 39, 4, 9]]),
+    ["Kios kaki lima", "屋台[やたい]", [[41.5, 36.5, 3.3, 6.5], [45.5, 35, 3.3, 6], [50, 33, 3.3, 6]], "Kios kecil beratap kain, ramai saat festival dan musim sakura. Biasanya makan sambil berdiri di dekat kiosnya.", "祭[まつ]り|festival; 食[た]べ物[もの]|makanan; おいしい|enak", "屋台[やたい]でたこ焼[や]きを買[か]いました。|Saya membeli takoyaki di kios."],
+    HALTE([[77.7, 63.5, 6.5, 6]]),
+    ["Stasiun Ueno", "上野駅[うえのえき]", [[74, 70, 11, 12], [92, 52, 9.5, 4.5]], "Stasiun besar tempat berangkat ke arah utara Jepang. Pintu tiketnya disebut 改札 (kaisatsu). Kalau janjian, sebut nama pintu keluarnya juga.", "駅[えき]|stasiun; 人[ひと]|orang; 電車[でんしゃ]|kereta; 切符[きっぷ]|tiket", "上野駅[うえのえき]で電車[でんしゃ]を降[お]ります。|Saya turun dari kereta di Stasiun Ueno."],
+  ],
+
+  uenokoen: [
+    ["Museum", "博物館[はくぶつかん]", [[79.5, 1, 19, 21]], "Gedung utama Museum Nasional Tokyo, museum tertua di Jepang. Museum seni punya kata sendiri: 美術館 (bijutsukan).", "古[ふる]い|tua, lama; 切符[きっぷ]|tiket", "博物館[はくぶつかん]は何時[なんじ]までですか。|Museumnya buka sampai jam berapa?"],
+    ["Air mancur", "噴水[ふんすい]", [[66.8, 32, 6, 12]], "Kolam air mancur panjang di tengah taman, tempat janjian yang mudah dicari.", "水[みず]|air; 待[ま]つ|menunggu", "噴水[ふんすい]の前[まえ]で待[ま]ちます。|Saya menunggu di depan air mancur."],
+    ["Paus biru", "くじら", [[85.5, 32, 10, 6.5]], "Patung paus biru seukuran asli di luar Museum Sains.", "大[おお]きい|besar; 海[うみ]|laut", "くじらは大[おお]きいです。|Paus itu besar."],
+    ["Lokomotif uap", "機関車[きかんしゃ]", [[79, 46, 7, 5]], "Lokomotif D51 dipajang di samping Museum Sains. Orang Jepang menyebutnya デゴイチ (degoichi).", "汽車[きしゃ]|kereta uap; 古[ふる]い|tua", "古[ふる]い機関車[きかんしゃ]です。|Ini lokomotif tua."],
+    ["Patung Pemikir", "考[かんが]える人[ひと]", [[72.4, 56.5, 3.2, 13]], "Patung karya Rodin di halaman Museum Seni Barat.", "考[かんが]える|berpikir; 像[ぞう]|patung", "何[なに]を考[かんが]えていますか。|Sedang memikirkan apa?"],
+    ["Kebun binatang", "動物園[どうぶつえん]", [[40, 42, 11, 16]], "Kebun binatang tertua di Jepang, dibuka tahun 1882.", "象[ぞう]|gajah; 見[み]る|melihat", "動物園[どうぶつえん]へ行[い]きたいです。|Saya ingin ke kebun binatang."],
+    ["Kuil Toshogu", "東照宮[とうしょうぐう]", [[11, 51, 16, 15]], "Kuil berlapis emas untuk Tokugawa Ieyasu, pendiri keshogunan Edo.", "金[きん]|emas; 神社[じんじゃ]|kuil Shinto", "東照宮[とうしょうぐう]は金色[きんいろ]です。|Toshogu berwarna emas."],
+    ["Pagoda", "五重塔[ごじゅうのとう]", [[26, 39, 6.5, 21]], "Menara lima tingkat peninggalan kuil Kan'ei-ji.", "塔[とう]|menara; 五[ご]|lima", "高[たか]い塔[とう]ですね。|Menaranya tinggi, ya."],
+    TORII([[37.5, 56, 3.5, 12]]),
+    HALTE([[93.8, 66.5, 2.5, 9]]),
+    ["Stasiun Ueno", "上野駅[うえのえき]", [[84.8, 83, 17, 13]], "Pintu Koen adalah pintu keluar yang langsung menghadap taman.", "駅[えき]|stasiun; 出口[でぐち]|pintu keluar", "公園口[こうえんぐち]を出[で]てください。|Keluarlah lewat pintu Koen."],
   ],
 
   sudou: [
@@ -105,7 +114,8 @@ const BENDA = {
 
 const KE = {
   tokyotower: { "東京タワー": "Tokyo Tower 東京タワー", "増上寺": "Kuil Zojoji 増上寺", "喫茶店": "Kafe 喫茶店", "お土産屋": "Toko oleh-oleh お土産", "クレープ": "Kios krep クレープ", "鯉のぼり": "Koinobori こいのぼり", "バス停": "Halte bus" },
-  ueno: { "弁天堂": "Balai Benten 弁天堂", "貸しボート": "Sewa perahu 貸ボート", "蓮": "Teratai 蓮", "銅像": "Patung samurai 銅像", "バス停": "Halte bus" },
+  ueno: { "弁天堂": "Balai Benten 弁天堂", "貸しボート": "Sewa perahu 貸ボート", "蓮": "Teratai 蓮", "銅像": "Patung Saigo 西郷さん", "清水観音堂": "Kiyomizu Kannon-do 清水観音堂", "バス停": "Halte bus" },
+  uenokoen: { "博物館": "Museum Nasional 東京国立博物館", "動物園": "Kebun binatang 上野動物園", "東照宮": "Kuil Toshogu 東照宮", "五重塔": "Pagoda 五重塔", "噴水": "Air mancur 大噴水", "バス停": "Halte bus" },
   sudou: { "弁財天": "Kuil Benten 弁財天", "階段": "Tangga 階段", "滝": "Atas air terjun 滝", "お堂": "Gubuk kuil お堂", "坂": "Tanjakan 坂道", "池": "Tepi kolam 池" },
 };
 const FURI = /([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu;

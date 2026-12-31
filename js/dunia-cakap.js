@@ -76,6 +76,7 @@ export const SUASANA = {
   "klinik": [["風邪[かぜ]、はやっているらしいよ。マスクしてる？","Katanya lagi musim flu. Pakai masker?"],["待[ま]つ時間[じかん]って、長[なが]く感[かん]じるよね。","Waktu menunggu terasa lama, ya."]],
   "kafe": [["ここ、落[お]ち着[つ]くよね。つい長[なが]くいちゃう。","Di sini nyaman, ya. Jadi betah berlama-lama."],["隣[となり]、空[あ]いていますよ。どうぞ。","Sebelah sini kosong. Silakan."]],
   "ueno": [["池[いけ]の鳥[とり]、寒[さむ]くないのかな？","Burung di kolam itu tidak kedinginan, ya?"],["動物園[どうぶつえん]のパンダ、見[み]たことある？","Pernah lihat panda di kebun binatang?"]],
+  "uenokoen": [["噴水[ふんすい]、気持[きも]ちいいね。","Air mancurnya sejuk, ya."],["博物館[はくぶつかん]と動物園[どうぶつえん]、どっちから行[い]く？","Museum atau kebun binatang dulu?"]],
   "shibuya": [["人[ひと]が多[おお]いね。はぐれないでね。","Ramai sekali. Jangan sampai terpisah, ya."],["青[あお]になった。今[いま]だ、渡[わた]ろう。","Sudah hijau. Sekarang, ayo menyeberang."]],
   "shinjuku": [["新宿駅[しんじゅくえき]って、出口[でぐち]がたくさんあって迷[まよ]うよね。","Stasiun Shinjuku pintunya banyak, jadi gampang tersesat, ya."],["あの猫[ねこ]、飛[と]び出[だ]してきそう。","Kucing itu seperti mau melompat keluar."]],
   "tokyotower": [["何回[なんかい]見[み]ても、わくわくするなあ。","Dilihat berapa kali pun tetap berdebar."],["一緒[いっしょ]に写真[しゃしん]、撮[と]ろうよ。","Foto bareng, yuk."]],
