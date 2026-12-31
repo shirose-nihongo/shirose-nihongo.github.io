@@ -3710,7 +3710,7 @@
    "kata": "伝え",
    "kana": "つたえ",
    "romaji": "tsutae",
-   "arti": "legenda; tradisi",
+   "arti": "penyampaian; tradisi lisan",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -3757,7 +3757,7 @@
    "kata": "契約",
    "kana": "けいやく",
    "romaji": "keiyaku",
-   "arti": "kontrak; kompak",
+   "arti": "kontrak",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -3806,7 +3806,7 @@
    "kata": "人数",
    "kana": "にんずう",
    "romaji": "ninzuu",
-   "arti": "jumlah orang; banyak orang; sejumlah besar orang",
+   "arti": "jumlah orang",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -3838,7 +3838,7 @@
    "kata": "決め",
    "kana": "きめ",
    "romaji": "kime",
-   "arti": "perjanjian; aturan",
+   "arti": "ketentuan; keputusan",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -3856,7 +3856,7 @@
    "kata": "全員",
    "kana": "ぜんいん",
    "romaji": "zenin",
-   "arti": "semua anggota; semua tangan",
+   "arti": "semua orang",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -3920,7 +3920,7 @@
    "kata": "待ち",
    "kana": "まち",
    "romaji": "machi",
-   "arti": "menunggu; Waktu tunggu; Tunggu Ubin",
+   "arti": "menunggu",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -4070,7 +4070,7 @@
    "kata": "付け",
    "kana": "つけ",
    "romaji": "tsuke",
-   "arti": "tagihan; Bill of Sale; faktur pembayaran",
+   "arti": "dipasangi; (tanggal) per",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -4236,7 +4236,7 @@
    "kata": "従い",
    "kana": "したがい",
    "romaji": "shitagai",
-   "arti": "menurut; bawahan ke",
+   "arti": "mengikuti; sesuai",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab1",
    "src": [
@@ -4315,7 +4315,7 @@
    "kata": "使い",
    "kana": "つかい",
    "romaji": "tsukai",
-   "arti": "tugas; misi; pergi sebagai utusan",
+   "arti": "disuruh pergi; pesuruh",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4378,7 +4378,7 @@
    "kata": "切り",
    "kana": "きり",
    "romaji": "kiri",
-   "arti": "akhir; menyelesaikan; berhenti",
+   "arti": "memotong; potongan",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4420,7 +4420,7 @@
    "kata": "運び",
    "kana": "はこび",
    "romaji": "hakobi",
-   "arti": "kemajuan; laju; pengangkutan",
+   "arti": "pengangkutan; kelancaran (kerja)",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4495,7 +4495,7 @@
    "kata": "離れる",
    "kana": "はなれる",
    "romaji": "hanareru",
-   "arti": "dipisahkan; berpisah; menjadi jauh",
+   "arti": "menjauh; berpisah",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4509,7 +4509,7 @@
    "kata": "前に",
    "kana": "まえに",
    "romaji": "maeni",
-   "arti": "di depan; sebelum; yang lalu",
+   "arti": "di depan; sebelumnya",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4569,7 +4569,7 @@
    "kata": "落ち",
    "kana": "おち",
    "romaji": "ochi",
-   "arti": "slip; kelalaian; hasil",
+   "arti": "terlewat; kekurangan",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4585,7 +4585,7 @@
    "kata": "倒れ",
    "kana": "たおれ",
    "romaji": "taore",
-   "arti": "runtuh; kematian; hutang buruk",
+   "arti": "roboh; tumbang",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4633,7 +4633,7 @@
    "kata": "受け",
    "kana": "うけ",
    "romaji": "uke",
-   "arti": "popularitas; kebaikan; penerimaan",
+   "arti": "penerimaan; penopang",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4648,7 +4648,7 @@
    "kata": "取り",
    "kana": "とり",
    "romaji": "tori",
-   "arti": "mengambil; pengambil; mengumpulkan",
+   "arti": "mengambil; pengambilan",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4726,7 +4726,7 @@
    "kata": "行き",
    "kana": "いき",
    "romaji": "iki",
-   "arti": "cara ke sana; kaki keluar; perjalanan keluar",
+   "arti": "pergi (perjalanan ke sana)",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4805,7 +4805,7 @@
    "kata": "取扱い",
    "kana": "とりあつかい",
    "romaji": "toriatsukai",
-   "arti": "perlakuan; melayani; penanganan",
+   "arti": "penanganan; perlakuan",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -4923,7 +4923,7 @@
    "kata": "実際",
    "kana": "じっさい",
    "romaji": "jissai",
-   "arti": "kepraktisan; praktis",
+   "arti": "kenyataan; praktik sebenarnya",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -5011,7 +5011,7 @@
    "kata": "入れ",
    "kana": "いれ",
    "romaji": "ire",
-   "arti": "wadah",
+   "arti": "memasukkan; wadah",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -5043,7 +5043,7 @@
    "kata": "出し",
    "kana": "だし",
    "romaji": "dashi",
-   "arti": "dashi",
+   "arti": "kaldu (dashi); mengeluarkan",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -5150,7 +5150,7 @@
    "kata": "直し",
    "kana": "なおし",
    "romaji": "naoshi",
-   "arti": "koreksi; pembetulan; memperbaiki",
+   "arti": "perbaikan; koreksi",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -5240,7 +5240,7 @@
    "kata": "電気",
    "kana": "でんき",
    "romaji": "denki",
-   "arti": "listrik; (listrik) cahaya",
+   "arti": "listrik; lampu listrik",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -5488,7 +5488,7 @@
    "kata": "読み",
    "kana": "よみ",
    "romaji": "yomi",
-   "arti": "membaca; Membaca (dari Kanji, esp. Kun Reading; Membaca",
+   "arti": "cara baca; membaca",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5516,7 +5516,7 @@
    "kata": "防ぎ",
    "kana": "ふせぎ",
    "romaji": "fusegi",
-   "arti": "pertahanan; melindungi; mencegah",
+   "arti": "pencegahan",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5532,7 +5532,7 @@
    "kata": "担当",
    "kana": "たんとう",
    "romaji": "tantou",
-   "arti": "bertanggung jawab (dari bidang tanggung jawab; bertanggung jawab",
+   "arti": "penanggung jawab; petugas",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5546,7 +5546,7 @@
    "kata": "担当者",
    "kana": "たんとうしゃ",
    "romaji": "tantousha",
-   "arti": "orang yang bertanggung jawab (dari area pekerjaan); orang yang bertanggung jawab",
+   "arti": "petugas penanggung jawab",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5560,7 +5560,7 @@
    "kata": "作り",
    "kana": "つくり",
    "romaji": "tsukuri",
-   "arti": "membuat; menghasilkan; manufaktur",
+   "arti": "pembuatan; konstruksi",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5590,7 +5590,7 @@
    "kata": "渡し",
    "kana": "わたし",
    "romaji": "watashi",
-   "arti": "feri",
+   "arti": "menyerahkan; penyerahan",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5651,7 +5651,7 @@
    "kata": "周り",
    "kana": "まわり",
    "romaji": "mawari",
-   "arti": "lingkar; ketebalan; lingkungan",
+   "arti": "sekeliling; sekitar",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5665,7 +5665,7 @@
    "kata": "知らせ",
    "kana": "しらせ",
    "romaji": "shirase",
-   "arti": "berita; kata; kabar",
+   "arti": "pemberitahuan; kabar",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5754,7 +5754,7 @@
    "kata": "日陰",
    "kana": "ひかげ",
    "romaji": "hikage",
-   "arti": "naungan; bayangan",
+   "arti": "tempat teduh",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5796,7 +5796,7 @@
    "kata": "重ね",
    "kana": "かさね",
    "romaji": "kasane",
-   "arti": "tumpukan; Lapisan (mis. Pakaian; Set",
+   "arti": "tumpukan; lapisan",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5811,7 +5811,7 @@
    "kata": "持ち",
    "kana": "もち",
    "romaji": "mochi",
-   "arti": "tahan; mengenakan biaya; tetap memiliki",
+   "arti": "daya tahan; membawa",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5828,7 +5828,7 @@
    "kata": "上げ",
    "kana": "あげ",
    "romaji": "age",
-   "arti": "tuck (mis. Dalam gaun; kenaikan",
+   "arti": "menaikkan; mengangkat",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5843,7 +5843,7 @@
    "kata": "下に",
    "kana": "しもに",
    "romaji": "shimoni",
-   "arti": "turun; di bawah; ke bawah",
+   "arti": "ke bawah; di bawah",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5857,7 +5857,7 @@
    "kata": "以内",
    "kana": "いない",
    "romaji": "inai",
-   "arti": "di dalam; Kurang dari",
+   "arti": "dalam (batas); tidak lebih dari",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -5974,7 +5974,7 @@
    "kata": "流し",
    "kana": "ながし",
    "romaji": "nagashi",
-   "arti": "wastafel (mis. Di dapur; Cruising (mis. Taksi; berjalan -jalan",
+   "arti": "bak cuci; mengalirkan",
    "cat": "Pembersihan Kabin & Perlengkapan Kabin",
    "bab": "bab5",
    "src": [
@@ -6115,7 +6115,7 @@
    "kata": "低く",
    "kana": "ひくく",
    "romaji": "hikuku",
-   "arti": "penurunan; menjatuhkan",
+   "arti": "rendah; merendahkan",
    "cat": "Pembersihan Kabin & Perlengkapan Kabin",
    "bab": "bab5",
    "src": [
@@ -6317,7 +6317,7 @@
    "kata": "方式",
    "kana": "ほうしき",
    "romaji": "houshiki",
-   "arti": "membentuk; metode",
+   "arti": "metode; sistem",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -6376,7 +6376,7 @@
    "kata": "地下",
    "kana": "ちか",
    "romaji": "chika",
-   "arti": "basement; gudang di bawah tanah",
+   "arti": "bawah tanah",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -6420,7 +6420,7 @@
    "kata": "品質",
    "kana": "ひんしつ",
    "romaji": "hinshitsu",
-   "arti": "kualitas (materi)",
+   "arti": "mutu; kualitas",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -6464,7 +6464,7 @@
    "kata": "確実",
    "kana": "かくじつ",
    "romaji": "kakujitsu",
-   "arti": "kepastian; keandalan",
+   "arti": "pasti; andal",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -6542,7 +6542,7 @@
    "kata": "預け",
    "kana": "あずけ",
    "romaji": "azuke",
-   "arti": "hak asuh; penyimpanan",
+   "arti": "penitipan",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6571,7 +6571,7 @@
    "kata": "日本語",
    "kana": "にほんご",
    "romaji": "nihongo",
-   "arti": "bahasa Jepang); → Jepang [Kokugo] 2",
+   "arti": "bahasa Jepang",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6585,7 +6585,7 @@
    "kata": "英語",
    "kana": "えいご",
    "romaji": "eigo",
-   "arti": "bahasa Inggris (Bahasa)",
+   "arti": "bahasa Inggris",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6613,7 +6613,7 @@
    "kata": "食事",
    "kana": "しょくじ",
    "romaji": "shokuji",
-   "arti": "makan; makan malam",
+   "arti": "makan; hidangan",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6713,7 +6713,7 @@
    "kata": "組み",
    "kana": "くみ",
    "romaji": "kumi",
-   "arti": "set (item; kelompok (orang; kelas",
+   "arti": "set; regu",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6741,7 +6741,7 @@
    "kata": "決まり",
    "kana": "きまり",
    "romaji": "kimari",
-   "arti": "aturan; peraturan; Penyelesaian",
+   "arti": "aturan; ketetapan",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6811,7 +6811,7 @@
    "kata": "酸素",
    "kana": "さんそ",
    "romaji": "sanso",
-   "arti": "oksigen (o)",
+   "arti": "oksigen",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6825,7 +6825,7 @@
    "kata": "込み",
    "kana": "こみ",
    "romaji": "komi",
-   "arti": "termasuk; komi; Poin tambahan yang diberikan kepada pemain kulit putih sebagai kompensasi untuk bermain kedua",
+   "arti": "sudah termasuk",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6853,7 +6853,7 @@
    "kata": "手配",
    "kana": "てはい",
    "romaji": "tehai",
-   "arti": "pengaturan; persiapan",
+   "arti": "pengurusan; pengaturan",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -6896,7 +6896,7 @@
    "kata": "無事に",
    "kana": "ぶじに",
    "romaji": "bujini",
-   "arti": "dengan aman; dengan damai; pelan",
+   "arti": "dengan selamat",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -6983,7 +6983,7 @@
    "kata": "考え",
    "kana": "かんがえ",
    "romaji": "kangae",
-   "arti": "berpikir; pikiran; melihat",
+   "arti": "pemikiran; pendapat",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7055,7 +7055,7 @@
    "kata": "処理",
    "kana": "しょり",
    "romaji": "shori",
-   "arti": "pengolahan; berurusan dengan",
+   "arti": "penanganan; pengolahan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7083,7 +7083,7 @@
    "kata": "失う",
    "kana": "うしなう",
    "romaji": "ushinau",
-   "arti": "kalah; melewatkan (perubahan, peluang; Kehilangan",
+   "arti": "kehilangan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7153,7 +7153,7 @@
    "kata": "動き",
    "kana": "うごき",
    "romaji": "ugoki",
-   "arti": "gerakan; bergerak; tren",
+   "arti": "gerakan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7168,7 +7168,7 @@
    "kata": "見え",
    "kana": "みえ",
    "romaji": "mie",
-   "arti": "udara; pretensi; menunjukkan",
+   "arti": "tampilan; kelihatan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7199,7 +7199,7 @@
    "kata": "高価",
    "kana": "こうか",
    "romaji": "kouka",
-   "arti": "harga Sangat; mahal",
+   "arti": "mahal; berharga",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7397,7 +7397,7 @@
    "kata": "離れ",
    "kana": "はなれ",
    "romaji": "hanare",
-   "arti": "bangunan terpisah; rumah soliter; kamar terlepas dari rumah utama",
+   "arti": "terpisah; bangunan terpisah",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7646,7 +7646,7 @@
    "kata": "影響",
    "kana": "えいきょう",
    "romaji": "eikyou",
-   "arti": "pengaruh; memengaruhi",
+   "arti": "pengaruh; dampak",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7660,7 +7660,7 @@
    "kata": "把握",
    "kana": "はあく",
    "romaji": "haaku",
-   "arti": "mencengkeram; menangkap",
+   "arti": "memahami; mengetahui dengan pasti",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -7919,7 +7919,7 @@
    "kata": "巻き",
    "kana": "まき",
    "romaji": "maki",
-   "arti": "gulung (mis. Kain; belitan (mis. Tonton; volume",
+   "arti": "gulungan; lilitan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8073,7 +8073,7 @@
    "kata": "社内",
    "kana": "しゃない",
    "romaji": "shanai",
-   "arti": "dalam sebuah perusahaan; di rumah",
+   "arti": "di dalam perusahaan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8115,7 +8115,7 @@
    "kata": "放置",
    "kana": "ほうち",
    "romaji": "houchi",
-   "arti": "pergi seperti apa adanya; pergi sendiri",
+   "arti": "dibiarkan begitu saja",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8261,7 +8261,7 @@
    "kata": "立ち",
    "kana": "たち",
    "romaji": "tachi",
-   "arti": "keberangkatan; berangkat; awal",
+   "arti": "berdiri",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8303,7 +8303,7 @@
    "kata": "作業者",
    "kana": "さぎょうしゃ",
    "romaji": "sagyousha",
-   "arti": "operator; pekerja",
+   "arti": "pekerja",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8345,7 +8345,7 @@
    "kata": "感じ",
    "kana": "かんじ",
    "romaji": "kanji",
-   "arti": "merasa; nalar; kesan",
+   "arti": "perasaan; kesan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8359,7 +8359,7 @@
    "kata": "以上",
    "kana": "いじょう",
    "romaji": "ijou",
-   "arti": "tidak kurang dari; dan banyak lagi",
+   "arti": "...ke atas; lebih dari",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8373,7 +8373,7 @@
    "kata": "運転",
    "kana": "うんてん",
    "romaji": "unten",
-   "arti": "operasi (mesin, dll.); beroperasi",
+   "arti": "mengemudi; mengoperasikan (mesin)",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8429,7 +8429,7 @@
    "kata": "客室",
    "kana": "きゃくしつ",
    "romaji": "kyakushitsu",
-   "arti": "kamar tamu (di hotel); Kabin Tamu (di atas kapal)",
+   "arti": "kamar tamu",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab8",
    "src": [
@@ -8485,7 +8485,7 @@
    "kata": "起こり",
    "kana": "おこり",
    "romaji": "okori",
-   "arti": "sumber; asal; menyebabkan",
+   "arti": "asal mula",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab8",
    "src": [
@@ -8639,7 +8639,7 @@
    "kata": "言葉づかい",
    "kana": "ことばづかい",
    "romaji": "kotobazukai",
-   "arti": "pidato; ekspresi; susunan kata",
+   "arti": "cara berbicara; pilihan kata",
    "cat": "Dasar Ground Handling, Proses, dan Informasi",
    "bab": "bab8",
    "src": [
@@ -8765,7 +8765,7 @@
    "kata": "意識",
    "kana": "いしき",
    "romaji": "ishiki",
-   "arti": "kesadaran; menjadi sadar",
+   "arti": "kesadaran",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab8",
    "src": [
@@ -8777,8 +8777,8 @@
   {
    "id": "avgh-542",
    "kata": "集中",
-   "kana": "しゅうちゅ",
-   "romaji": "shuuchu",
+   "kana": "しゅうちゅう",
+   "romaji": "shuuchuu",
    "arti": "konsentrasi; fokus",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab8",
@@ -8887,7 +8887,7 @@
    "kata": "示し",
    "kana": "しめし",
    "romaji": "shimeshi",
-   "arti": "pelajaran; disiplin; Contoh",
+   "arti": "teladan; penunjukan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -8901,7 +8901,7 @@
    "kata": "出入り",
    "kana": "でいり",
    "romaji": "deiri",
-   "arti": "masuk dan keluar; memasuki dan keluar; berkunjung secara teratur",
+   "arti": "keluar-masuk",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -9125,7 +9125,7 @@
    "kata": "危険性",
    "kana": "きけんせい",
    "romaji": "kikensei",
-   "arti": "berisiko; (level) bahaya",
+   "arti": "tingkat bahaya",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -9139,7 +9139,7 @@
    "kata": "示す",
    "kana": "しめす",
    "romaji": "shimesu",
-   "arti": "(mengambil dan) menunjukkan; menunjukkan; memberi tahu",
+   "arti": "menunjukkan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -9153,7 +9153,7 @@
    "kata": "適切",
    "kana": "てきせつ",
    "romaji": "tekisetsu",
-   "arti": "bersangkutan; sesuai",
+   "arti": "tepat; sesuai",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -10136,7 +10136,7 @@
    "kata": "車",
    "kana": "くるま",
    "romaji": "kuruma",
-   "arti": "mobil; kendaraan; roda",
+   "arti": "mobil; kendaraan",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -10150,22 +10150,6 @@
     "b8s6",
     "b8s7",
     "b8s9"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "avgh-631",
-   "kata": "置",
-   "kana": "お",
-   "romaji": "o",
-   "arti": "meletakkan (置く)",
-   "cat": "Pekerjaan Pengangkutan (搬送作業)",
-   "bab": "bab2",
-   "src": [
-    "b2s1",
-    "b4s2",
-    "b8s6"
    ],
    "audit": true,
    "sumber": "kata materi (ketuk) · audit lanjutan"
@@ -10228,7 +10212,7 @@
    "kata": "分",
    "kana": "ぶん",
    "romaji": "bun",
-   "arti": "bagian; segmen; membagikan",
+   "arti": "bagian; porsi",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -10328,7 +10312,7 @@
    "kata": "通",
    "kana": "つう",
    "romaji": "tsuu",
-   "arti": "otoritas; pakar; Connoisseur",
+   "arti": "pakar; (satuan) lembar surat",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -10595,7 +10579,7 @@
    "kata": "約",
    "kana": "やく",
    "romaji": "yaku",
-   "arti": "kira -kira; tentang; janji",
+   "arti": "kira-kira; sekitar",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -10661,21 +10645,6 @@
     "b3s2",
     "b4s2",
     "b6s1"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "avgh-663",
-   "kata": "使",
-   "kana": "つか",
-   "romaji": "tsuka",
-   "arti": "menggunakan",
-   "cat": "Pekerjaan Badan Pesawat (機体作業)",
-   "bab": "bab3",
-   "src": [
-    "b3s2",
-    "b8s9"
    ],
    "audit": true,
    "sumber": "kata materi (ketuk) · audit lanjutan"
@@ -10805,7 +10774,7 @@
    "kata": "生",
    "kana": "なま",
    "romaji": "nama",
-   "arti": "mentah; segar; alami",
+   "arti": "mentah; segar",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -10976,7 +10945,7 @@
    "kata": "席",
    "kana": "せき",
    "romaji": "seki",
-   "arti": "kursi; lokasi",
+   "arti": "tempat duduk",
    "cat": "Pembersihan Kabin & Perlengkapan Kabin",
    "bab": "bab5",
    "src": [
@@ -11065,7 +11034,7 @@
    "kata": "本来",
    "kana": "ほんらい",
    "romaji": "honrai",
-   "arti": "awalnya; terutama",
+   "arti": "semula; seharusnya",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -11079,7 +11048,7 @@
    "kata": "満",
    "kana": "まん",
    "romaji": "man",
-   "arti": "menjadi penuh; penghitungan) tahun selesai (mis. Saat menghitung usia; penuh",
+   "arti": "genap; penuh",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -11121,7 +11090,7 @@
    "kata": "切",
    "kana": "きり",
    "romaji": "kiri",
-   "arti": "akhir; menyelesaikan; berhenti",
+   "arti": "memotong; potongan",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -11219,7 +11188,7 @@
    "kata": "人工",
    "kana": "じんこう",
    "romaji": "jinkou",
-   "arti": "palsu; buatan manusia; pekerjaan manusia",
+   "arti": "buatan manusia",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -11399,22 +11368,6 @@
    "sumber": "kata materi (ketuk) · audit lanjutan"
   },
   {
-   "id": "avgh-714",
-   "kata": "燃",
-   "kana": "も",
-   "romaji": "mo",
-   "arti": "terbakar (燃える)",
-   "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
-   "bab": "bab8",
-   "src": [
-    "b8s2",
-    "b8s4",
-    "b8s10"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
    "id": "avgh-715",
    "kata": "視界",
    "kana": "しかい",
@@ -11473,8 +11426,8 @@
   {
    "id": "avgh-719",
    "kata": "灯",
-   "kana": "ととう",
-   "romaji": "totou",
+   "kana": "とう",
+   "romaji": "tou",
    "arti": "lampu",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
@@ -11616,20 +11569,6 @@
    "kana": "がわ",
    "romaji": "gawa",
    "arti": "sisi",
-   "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
-   "bab": "bab8",
-   "src": [
-    "b8s3"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "avgh-730",
-   "kata": "吸",
-   "kana": "す",
-   "romaji": "su",
-   "arti": "menghisap",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -12148,7 +12087,7 @@
    "kata": "区域",
    "kana": "くいき",
    "romaji": "kuiki",
-   "arti": "batas; domain; daerah",
+   "arti": "wilayah; area",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -12302,7 +12241,7 @@
    "kata": "可燃性",
    "kana": "かねんせい",
    "romaji": "kanensei",
-   "arti": "combusces; perangsangan",
+   "arti": "mudah terbakar",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -12316,7 +12255,7 @@
    "kata": "物質",
    "kana": "ぶっしつ",
    "romaji": "busshitsu",
-   "arti": "materi; zat",
+   "arti": "zat",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -12420,7 +12359,7 @@
    "kata": "件",
    "kana": "けん",
    "romaji": "ken",
-   "arti": "urusan; kasus; barang",
+   "arti": "perkara; kasus",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -12817,7 +12756,7 @@
    "kata": "スペース",
    "kana": "スペース",
    "romaji": "supeesu",
-   "arti": "ruang (ruang, area, ruang angkasa)",
+   "arti": "ruang; tempat kosong",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -12861,7 +12800,7 @@
    "kata": "トイレ",
    "kana": "トイレ",
    "romaji": "toire",
-   "arti": "toilet Toilet; kamar kecil",
+   "arti": "toilet",
    "cat": "Pekerjaan Badan Pesawat (機体作業)",
    "bab": "bab3",
    "src": [
@@ -13136,7 +13075,7 @@
    "kata": "フォーク",
    "kana": "フォーク",
    "romaji": "fuooku",
-   "arti": "garpu; orang",
+   "arti": "garpu",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -13179,7 +13118,7 @@
    "kata": "セット",
    "kana": "セット",
    "romaji": "setto",
-   "arti": "set; mengatur makanan",
+   "arti": "set; menata",
    "cat": "Pembersihan Kabin & Perlengkapan Kabin",
    "bab": "bab5",
    "src": [
@@ -13250,7 +13189,7 @@
    "kata": "サービス",
    "kana": "サービス",
    "romaji": "saabisu",
-   "arti": "layanan; membantu",
+   "arti": "layanan; servis",
    "cat": "Pembersihan Kabin & Perlengkapan Kabin",
    "bab": "bab5",
    "src": [
@@ -13294,7 +13233,7 @@
    "kata": "タバコ",
    "kana": "タバコ",
    "romaji": "tabako",
-   "arti": "tembakau; rokok",
+   "arti": "rokok; tembakau",
    "cat": "Pembersihan Kabin & Perlengkapan Kabin",
    "bab": "bab5",
    "src": [
@@ -13336,7 +13275,7 @@
    "kata": "マニュアル",
    "kana": "マニュアル",
    "romaji": "manyuaru",
-   "arti": "(instruksi) manual; Manual Operasi",
+   "arti": "buku panduan (manual)",
    "cat": "Pengisian Bahan Bakar (給油作業)",
    "bab": "bab6",
    "src": [
@@ -13857,7 +13796,7 @@
    "kata": "カード",
    "kana": "カード",
    "romaji": "kaado",
-   "arti": "kartu; dadih",
+   "arti": "kartu",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -13886,7 +13825,7 @@
    "kata": "ボタン",
    "kana": "ボタン",
    "romaji": "botan",
-   "arti": "pohon Peony (Paeonia Suffruticosa); Seseorang membicarakannya",
+   "arti": "kancing; tombol",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -14097,7 +14036,7 @@
    "kata": "エプロン",
    "kana": "エプロン",
    "romaji": "epuron",
-   "arti": "celemek; celemek (bandara)",
+   "arti": "celemek",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -14139,7 +14078,7 @@
    "kata": "マニキュア",
    "kana": "マニキュア",
    "romaji": "manikyua",
-   "arti": "manikur; → Pedikur",
+   "arti": "cat kuku; manikur",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -14153,7 +14092,7 @@
    "kata": "ポイント",
    "kana": "ポイント",
    "romaji": "pointo",
-   "arti": "poin; poin (dari kereta api)",
+   "arti": "poin; hal penting",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -14275,26 +14214,11 @@
    "sumber": "bagian dari kata panjang"
   },
   {
-   "id": "avgh-915",
-   "kata": "指差",
-   "kana": "ゆびさ",
-   "romaji": "yubisa",
-   "arti": "menunjuk; → point",
-   "cat": "Pekerjaan Pengangkutan (搬送作業)",
-   "bab": "bab2",
-   "src": [
-    "b2s2",
-    "b8s8"
-   ],
-   "audit": true,
-   "sumber": "bagian dari kata panjang"
-  },
-  {
    "id": "avgh-916",
    "kata": "呼称",
    "kana": "こしょう",
    "romaji": "koshou",
-   "arti": "kami; memberi nama",
+   "arti": "penyebutan; nama",
    "cat": "Pekerjaan Pengangkutan (搬送作業)",
    "bab": "bab2",
    "src": [
@@ -14391,9 +14315,9 @@
   {
    "id": "avgh-923",
    "kata": "取扱",
-   "kana": "とりあつ",
-   "romaji": "toriatsu",
-   "arti": "perlakuan; melayani",
+   "kana": "とりあつかい",
+   "romaji": "toriatsukai",
+   "arti": "penanganan",
    "cat": "Bagasi & Kargo",
    "bab": "bab4",
    "src": [
@@ -14684,7 +14608,7 @@
    "kata": "身分",
    "kana": "みぶん",
    "romaji": "mibun",
-   "arti": "posisi sosial; status sosial",
+   "arti": "status; identitas",
    "cat": "Layanan Penumpang (Ground Staff) & Kode Bandara",
    "bab": "bab7",
    "src": [
@@ -14740,7 +14664,7 @@
    "kata": "対策",
    "kana": "たいさく",
    "romaji": "taisaku",
-   "arti": "ukuran; persediaan",
+   "arti": "langkah penanggulangan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [
@@ -14754,7 +14678,7 @@
    "kata": "進行",
    "kana": "しんこう",
    "romaji": "shinkou",
-   "arti": "bergerak maju (mis. Kendaraan); gerakan selanjutnya",
+   "arti": "maju; kemajuan",
    "cat": "Keselamatan & Kualitas (Teks 1 Resmi)",
    "bab": "bab8",
    "src": [

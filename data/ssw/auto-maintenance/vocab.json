@@ -9277,7 +9277,7 @@
    "kata": "工場",
    "kana": "こうじょう",
    "romaji": "koujou",
-   "arti": "pabrik; tanaman; bengkel",
+   "arti": "pabrik",
    "cat": "Di dalam mobil",
    "bab": "bab1",
    "src": [
@@ -9471,7 +9471,7 @@
    "kata": "持ち",
    "kana": "もち",
    "romaji": "mochi",
-   "arti": "tahan; mengenakan biaya; tetap memiliki",
+   "arti": "daya tahan; membawa",
    "cat": "Alat pelumasan dan pengangkat",
    "bab": "bab2",
    "src": [
@@ -9746,7 +9746,7 @@
    "kata": "車",
    "kana": "くるま",
    "romaji": "kuruma",
-   "arti": "mobil; kendaraan; roda",
+   "arti": "mobil; kendaraan",
    "cat": "Di dalam mobil",
    "bab": "bab1",
    "src": [
@@ -10256,7 +10256,7 @@
    "kata": "フロント",
    "kana": "フロント",
    "romaji": "furonto",
-   "arti": "depan (aspek, cuaca, front perang, dll.); Resepsi (mis. Di hotel)",
+   "arti": "resepsionis (front desk)",
    "cat": "Luar mobil: depan",
    "bab": "bab1",
    "src": [
@@ -10286,7 +10286,7 @@
    "kata": "プレート",
    "kana": "プレート",
    "romaji": "pureeto",
-   "arti": "piring (sering seperti pada \"pelat tektonik\")",
+   "arti": "piring; pelat",
    "cat": "Luar mobil: depan",
    "bab": "bab1",
    "src": [
@@ -11991,7 +11991,7 @@
    "kata": "電気",
    "kana": "でんき",
    "romaji": "denki",
-   "arti": "listrik; (listrik) cahaya",
+   "arti": "listrik; lampu listrik",
    "cat": "Kelistrikan, rangka, dan bodi",
    "bab": "bab4",
    "src": [
@@ -12131,7 +12131,7 @@
    "kata": "自動",
    "kana": "じどう",
    "romaji": "jidou",
-   "arti": "otomatis; ↔Manual",
+   "arti": "otomatis",
    "cat": "Alat uji kendaraan dan mesin bengkel",
    "bab": "bab2",
    "src": [

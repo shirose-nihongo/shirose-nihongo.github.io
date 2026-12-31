@@ -3,8 +3,8 @@
   {
    "id": "fj-001",
    "kata": "赤身魚",
-   "kana": "あかみさかな",
-   "romaji": "akamisakana",
+   "kana": "あかみざかな",
+   "romaji": "akamizakana",
    "arti": "ikan merah",
    "cat": "Pengawasan Kebersihan",
    "bab": "bab1",
@@ -12,7 +12,7 @@
     "j1s1"
    ],
    "rb": [
-    "赤身魚|あかみさかな"
+    "赤身魚|あかみざかな"
    ]
   },
   {
@@ -846,8 +846,8 @@
   {
    "id": "fj-059",
    "kata": "装飾品",
-   "kana": "しょうしょくひん",
-   "romaji": "shoushokuhin",
+   "kana": "そうしょくひん",
+   "romaji": "soushokuhin",
    "arti": "perhiasan",
    "cat": "Pengawasan Kebersihan",
    "bab": "bab1",
@@ -855,7 +855,7 @@
     "j1s3"
    ],
    "rb": [
-    "装飾品|しょうしょくひん"
+    "装飾品|そうしょくひん"
    ]
   },
   {
@@ -1878,8 +1878,8 @@
   {
    "id": "fj-131",
    "kata": "焼き魚",
-   "kana": "やきさかな",
-   "romaji": "yakisakana",
+   "kana": "やきざかな",
+   "romaji": "yakizakana",
    "arti": "ikan bakar",
    "cat": "Pengawasan Kebersihan",
    "bab": "bab1",
@@ -1887,7 +1887,7 @@
     "j1s4"
    ],
    "rb": [
-    "焼き魚|やきさかな"
+    "焼き魚|やきざかな"
    ]
   },
   {
@@ -3162,8 +3162,8 @@
   {
    "id": "fj-227",
    "kata": "刺身包丁",
-   "kana": "さしみほうちょう",
-   "romaji": "sashimihouchou",
+   "kana": "さしみぼうちょう",
+   "romaji": "sashimibouchou",
    "arti": "pisau sashimi",
    "cat": "Persiapan Makanan dan Minuman",
    "bab": "bab2",
@@ -3171,7 +3171,7 @@
     "j2s4"
    ],
    "rb": [
-    "刺身包丁|さしみほうちょう"
+    "刺身包丁|さしみぼうちょう"
    ]
   },
   {
@@ -4224,8 +4224,8 @@
   {
    "id": "fj-306",
    "kata": "デジタル中心温度計",
-   "kana": "でじたるはかりちゅしんおんどけい",
-   "romaji": "dejitaruhakarichushinondokei",
+   "kana": "でじたるちゅうしんおんどけい",
+   "romaji": "dejitaruchuushinondokei",
    "arti": "termometer jarum digital",
    "cat": "Persiapan Makanan dan Minuman",
    "bab": "bab2",
@@ -4233,7 +4233,7 @@
     "j2s4"
    ],
    "rb": [
-    "デジタル中心温度計|でじたるはかりちゅしんおんどけい"
+    "デジタル中心温度計|でじたるちゅうしんおんどけい"
    ]
   },
   {
@@ -6123,8 +6123,8 @@
   {
    "id": "fj-447",
    "kata": "芋焼酎",
-   "kana": "いもしょうちゅう",
-   "romaji": "imoshouchuu",
+   "kana": "いもじょうちゅう",
+   "romaji": "imojouchuu",
    "arti": "shochu ubi",
    "cat": "Layanan Pelanggan",
    "bab": "bab3",
@@ -6132,7 +6132,7 @@
     "j3s4"
    ],
    "rb": [
-    "芋焼酎|いもしょうちゅう"
+    "芋焼酎|いもじょうちゅう"
    ]
   },
   {
