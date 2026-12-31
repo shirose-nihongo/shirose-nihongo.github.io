@@ -41,7 +41,7 @@ export const SERU_PETA = {
   "yushima": [["gowes",75.4,90], ["gowes",29.5,89.5], ["makan",14.5,91,{"m":"🍜","t":"Makan ramen"}], ["teh",79,92]],
   "ochanomizu": [["gitar",89.5,54.5], ["gitar",69.5,91,{"t":"Coba gitar bekas"}], ["foto",70,49,{"t":"Foto di katedral"}], ["doa",14.5,50]],
   "otemachi": [["foto",75,47,{"t":"Foto di Stasiun Tokyo"}], ["kopi",13.5,92], ["rokok",63,95,{"bilik":1,"b":[63,96.5]}]],
-  "ameyoko": [["foto",17.5,79,{"t":"Foto di gerbang Ameyoko"}], ["jajan",56.1,82,{"t":"Jajan di yatai","isi":["yakitori","takoyaki"]}], ["jajan",65.1,80.6,{"t":"Jajan di yatai","isi":["ringo","pisang"]}], ["jajan",88.7,76.6,{"t":"Jajan takoyaki","isi":["takoyaki"]}], ["doa",63.4,70,{"tera":1}], ["teh",91,62,{"t":"Duduk di izakaya"}]],
+  "ameyoko": [["foto",17.5,79,{"t":"Foto di gerbang Ameyoko"}], ["jajan",56.1,82,{"t":"Jajan kebab","isi":["kebab"]}], ["jajan",65.1,80.6,{"t":"Jajan buah tusuk","isi":["buah"]}], ["jajan",88.7,76.6,{"t":"Jajan takoyaki","isi":["takoyaki"]}], ["doa",63.4,70,{"tera":1}], ["teh",91,62,{"t":"Duduk di izakaya"}]],
   "kebun": [["foto",25.5,58.5,{"t":"Foto dengan panda"}], ["foto",67,33.6,{"t":"Foto dengan gajah"}], ["foto",46,60.6,{"t":"Foto dengan penguin"}], ["foto",89,37.4,{"t":"Foto di gerbang"}], ["jajan",90.6,42,{"t":"Jajan kue panda","isi":["panda"]}], ["jajan",97.4,44.6,{"t":"Jajan es krim","isi":["es"]}], ["jajan",46.5,65.6,{"t":"Jajan sosis tusuk","isi":["sosis"]}], ["doa",68.4,50.4]],
   "skytree": [["kapal",50,72,{"t":"Naik perahu sungai"}], ["hanabi",60,72,{"t":"Lihat kembang api sungai"}], ["foto",50,54,{"t":"Foto dengan Skytree"}]],
   "harajuku": [["foto",75.5,79,{"t":"Foto purikura"}], ["foto",55,64,{"t":"Foto pohon Natal"}], ["menari",68,92,{"t":"Joget di Takeshita-dori"}], ["salju",30,80]],
