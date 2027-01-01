@@ -80,7 +80,7 @@ export const BUKA_TOKO = {
   fushimi: { "Toko kitsune udon": "ramen", "Toko inari-zushi": "sushi", "Aula utama": "aulakuil" },
   kinkakuji: { "Rumah teh": "kafe" },
   nara: { "Aula Buddha Agung": "aulakuil" },
-  dotonbori: { "Restoran ikan buntal": "izakaya", "Okonomiyaki": "izakaya", "Arkade Shinsaibashi": "depato" },
+  dotonbori: { "Restoran ikan buntal": "izakaya", "Restoran kepiting": "izakaya", "Kushikatsu": "izakaya", "Okonomiyaki": "izakaya", "Arkade Shinsaibashi": "depato" },
   osakajo: { "Menara utama": "aulakuil" },
   fuji: { "Kedai hōtō": "ramen", "Penginapan tradisional": "rumahwarga" },
   miyajima: { "Kuil Itsukushima": "aulakuil", "Nasi belut laut": "izakaya" },
