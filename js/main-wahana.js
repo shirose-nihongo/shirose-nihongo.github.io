@@ -1,8 +1,8 @@
 /* MAIN · WAHANA — kendaraan & wahana yang dikendalikan sendiri di dalam model asli peta Dunia (assets/dunia/3d, tools/dunia-kyoto/ekspor3d.py).
  * kendara: perahu, angsa kayuh, mobil, sepeda, becak (kumpulkan huruf kana sampai jadi kata); lintas: dua roller coaster; putar: komidi, cangkir, roket, bianglala.
  * Tombol 👁 menukar sudut pandang orang pertama ↔ ketiga. info.boleh(x%, y%) = kisi tabrakan peta yang sama dengan saat berjalan. */
-import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=20270113d";
-import { LANGIT, musimKini, udara } from "./main-musim.js?v=20270113b";
+import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=adem2";
+import { LANGIT, musimKini, udara } from "./main-musim.js?v=adem2";
 
 const LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), HITAM = () => cat("#23262e", .5), TAU = Math.PI * 2;
 
@@ -30,18 +30,18 @@ export async function dunia(S, nama, opsi = {}) {
   const m = !!S.info.malam, sc = S.scene, musim = opsi.salju ? "dingin" : S.info.musim || musimKini(), neraka = nama === "arena", L = neraka ? ["#12060f", "#4a1420", "#d8532a", "#5a2028", "#2a1420"] : LANGIT[musim][m ? 1 : 0], lg = kanvas(8, 512, (x) => { const g = x.createLinearGradient(0, 0, 0, 512); [["0", L[0]], [".4", L[1]], [".52", L[2]], ["1", L[3]]].forEach(([a, c]) => g.addColorStop(+a, c)); x.fillStyle = g; x.fillRect(0, 0, 8, 512); });
   const kub = new THREE.Mesh(new THREE.SphereGeometry(640, 32, 24), new THREE.MeshBasicMaterial({ map: lg.tex, side: THREE.BackSide, fog: false, depthWrite: false })); sc.add(kub); sc.fog = new THREE.Fog(L[3], neraka ? 40 : 70, neraka ? 200 : 330);
   S.langit.color.set(m ? "#8fa4e8" : "#ffffff"); S.langit.groundColor.set(m ? "#3a3f66" : "#c3c8cf"); S.langit.intensity = m ? 1.15 : 1.35; S.surya.color.set(m ? "#b9ccff" : "#fff1dd"); S.surya.intensity = m ? .9 : 2.3; S.tepi.intensity = m ? .5 : .35; sc.environmentIntensity = m ? .25 : .35;
-  Object.assign(S.surya.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 190 }); S.surya.shadow.camera.updateProjectionMatrix(); S.surya.shadow.mapSize.set(2048, 2048); S.surya.shadow.normalBias = .12; S.r.shadowMap.autoUpdate = false; let n = 0;
+ 
   const P = nama ? await peta(nama, { malam: m, musim, hemat: S.info.hemat, ...opsi }) : null; if (P) sc.add(P.grup); if (opsi.luas) { sc.fog.near = 120; sc.fog.far = 560; }
   if (neraka) { S.langit.color.set("#ffc9a8"); S.langit.groundColor.set("#a33a22"); S.langit.intensity = .95; S.surya.color.set("#ffb98a"); S.surya.intensity = 1.35; S.tepi.color.set("#ff6a3a"); S.tepi.intensity = 1.4; }
   else { const u = udara(sc, musim, { malam: m, hemat: S.info.hemat }); S.tiap((dt) => u(dt, S.kam.position)); }
-  const D = { P, ikut(p) { S.surya.target.position.copy(p); S.surya.position.set(p.x - 42, p.y + 72, p.z + 48); if (n++ % 2 === 0) S.r.shadowMap.needsUpdate = true; kub.position.copy(S.kam.position); if (P?.laut) { const nm = P.laut.material.normalMap; nm.offset.x += .0006; nm.offset.y += .0004; } } };
+  const D = { P, ikut(p) { S.surya.target.position.copy(p); S.surya.position.set(p.x - 42, p.y + 72, p.z + 48); kub.position.copy(S.kam.position); if (P?.laut) { const nm = P.laut.material.normalMap; nm.offset.x += .0006; nm.offset.y += .0004; } } };
   return D;
 }
 async function ruangan(S, nama, opsi) {
   const m = !!S.info.malam, sc = S.scene, P = await ruang(nama, { malam: m, skala: opsi.skala }); sc.background = new THREE.Color(m ? "#131a36" : "#33446e"); sc.add(P.grup); const [x0, x1, z0, z1, t] = P.kotak, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   S.langit.color.set(m ? "#ffe6c4" : "#fffaf2"); S.langit.groundColor.set(m ? "#b08a6c" : "#e6d6c4"); S.langit.intensity = m ? 1.7 : 2.3; S.surya.color.set(m ? "#ffd9a6" : "#fff0d8"); S.surya.intensity = m ? .9 : 1.6; S.tepi.color.set("#fff1dc"); S.tepi.position.set(6, 3, 8); S.tepi.intensity = m ? .35 : .6; sc.environmentIntensity = m ? .08 : .45;
-  const j = Math.max(x1 - x0, z1 - z0) * .62; Object.assign(S.surya.shadow.camera, { left: -j, right: j, top: j, bottom: -j, near: 1, far: 120 }); S.surya.shadow.camera.updateProjectionMatrix(); S.surya.shadow.mapSize.set(2048, 2048); S.surya.shadow.normalBias = .05; S.surya.target.position.set(cx, 0, cz); S.surya.position.set(cx - 12, 46, cz + 14); S.r.shadowMap.autoUpdate = false; let n = 0;
-  return { P, ikut() { if (n++ % 2 === 0) S.r.shadowMap.needsUpdate = true; } };
+  S.surya.target.position.set(cx, 0, cz); S.surya.position.set(cx - 12, 46, cz + 14);
+  return { P, ikut() {} };
 }
 /** penumpang: warga Dunia (kar dari info.teman) duduk di sebelah; menyusul sesudah permainan mulai */
 const teman = async (S, induk, x, y, z, ry, skala) => { const k = S.info.teman?.[0]; if (!k || S.info.hemat) return null; await S.tunggu(900); const T = await S.orang(k, true); T.duduk(); T.grup.scale.setScalar(skala); T.grup.position.set(x, y, z); T.grup.rotation.y = ry; T.kanan.ke(-26, 128, 56); T.kiri.ke(26, 128, 56); induk.add(T.grup); return T; };
