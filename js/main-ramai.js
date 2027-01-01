@@ -1,6 +1,6 @@
 /* MAIN · RAMAI — hiburan kota: mesin capit, pachinko (bola saja, tanpa uang), karaoke (main-karaoke.js), pelayanan maid café (main-maid.js), dan sinematik Penyeberangan Shibuya. Panggung: main-mesin.js. */
 import { THREE, V, acak, bidang, bola, bunyi, campur, cat, dariPersen, furi, jepit, kaca, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270102c";
-import { dunia } from "./main-wahana.js?v=20270114g";
+import { dunia } from "./main-wahana.js?v=20270102c";
 
 const TAU = Math.PI * 2, LOGAM = () => cat("#cfd6df", .2, { metalness: .95 }), HITAM = () => cat("#1d2028", .5);
 

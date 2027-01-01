@@ -7,14 +7,14 @@
  * Mesh asli disembunyikan, bukan dibuang: tabrakan (padat di main-jalan.js) tetap memakai bentuk penuhnya. */
 import { THREE } from "./main-mesin.js?v=20270102c";
 
-export const JARAK = { sedang: 25, jauh: 60 };
+export const JARAK = { sedang: 25, jauh: 45 };   // jarak pandang main-petak.js 60: kotaknya harus mulai di dalam kabut
 const HISTERESIS = .08;        // baru kembali ke detail sesudah 8% lebih dekat, supaya tidak berkedip di batas
 const BESAR = 1;               // diagonal bagian (satuan) yang masih digambar di level sedang
 const MAKS_LEBAR = 9;          // bagian yang berdekatan digabung jadi satu bangunan selama tidak lebih lebar dari ini
 const PETAK = 12;              // benda lepas (di luar bangunan) dikelompokkan per petak
 
 /** mesh peta → { mesh, grup, ubah(kamera), info } */
-export function buatLOD(asal, jarakJauh = JARAK.jauh) {
+export function buatLOD(asal) {
   const g = asal.geometry, P = g.attributes.position, Nr = g.attributes.normal, C = g.attributes.color, ix = g.index.array, s = asal.scale.x, n = P.count;
 
   /* 1. bagian yang tersambung lewat indeks. Titik di posisi sama sengaja TIDAK disatukan: kalau disatukan, makanan dan huruf
@@ -55,7 +55,7 @@ export function buatLOD(asal, jarakJauh = JARAK.jauh) {
     const u = B.k.getSize(new THREE.Vector3()), kotakkan = B.gedung && Math.min(u.x, u.z) >= 1.5 && u.y <= 14 && beratap(B, u);   // pohon, tiang, gerbang, & menara tinggi tidak dikotakkan
     const jauh = kotakkan ? kotak(B) : B.gedung ? sedang : indeks(B.isi.filter(b => diag(b) >= 1.5));
     const lod = new THREE.LOD(), c = B.k.getCenter(new THREE.Vector3()), r = Math.hypot(u.x, u.z) / 2;   // jarak dihitung dari tepi bangunan, bukan tengahnya
-    lod.position.copy(c); lod.addLevel(new THREE.Object3D(), 0); lod.addLevel(new THREE.Object3D(), JARAK.sedang + r, HISTERESIS); lod.addLevel(new THREE.Object3D(), jarakJauh + r, HISTERESIS);
+    lod.position.copy(c); lod.addLevel(new THREE.Object3D(), 0); lod.addLevel(new THREE.Object3D(), JARAK.sedang + r, HISTERESIS); lod.addLevel(new THREE.Object3D(), JARAK.jauh + r, HISTERESIS);
     return { lod, r, level: [penuh, sedang, jauh], kini: -1, gedung: !!B.gedung };
   });
 
@@ -120,13 +120,12 @@ export function buatLOD(asal, jarakJauh = JARAK.jauh) {
 const _f = new THREE.Frustum(), _m = new THREE.Matrix4(), _s = new THREE.Sphere(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _k = new THREE.Box3();
 
 /** pasang di peta luar: mesh asli disembunyikan, versi LOD mengikuti kamera. Matikan untuk membandingkan: localStorage "shirose-dunia-lod" = "0" */
-/* pemain = acuan jarak di mode jalan; tanpa pemain, jarak dihitung dari kamera. Dipasang dunia() (main-wahana.js) dan main-jalan.js. */
-export function pasangLOD(S, P, pemain, jarakJauh) {
+export function pasangLOD(S, P, pemain) {
   if (localStorage.getItem("shirose-dunia-lod") === "0") return null;
-  const t0 = performance.now(), asal = P.grup.children[0], L = buatLOD(asal, jarakJauh); L.info.ms = Math.round(performance.now() - t0); asal.visible = false; P.grup.add(L.grup);
+  const t0 = performance.now(), asal = P.grup.children[0], L = buatLOD(asal); L.info.ms = Math.round(performance.now() - t0); asal.visible = false; P.grup.add(L.grup);
   /* jarak dihitung dari titik paling jauh 9 satuan dari pemain ke arah kamera: di mode Atas kameranya tinggi,
    * tapi yang di sekitar pemain tetap harus detail penuh */
   const acuan = { matrixWorld: new THREE.Matrix4(), zoom: 1 }, t = new THREE.Vector3();
-  S.tiap(() => { if (pemain) { t.subVectors(S.kam.position, pemain.position); if (t.length() > 9) t.setLength(9); acuan.matrixWorld.setPosition(t.add(pemain.position)); } else acuan.matrixWorld.setPosition(t.setFromMatrixPosition(S.kam.matrixWorld)); if (L.ubah(acuan, S.kam)) S.r.shadowMap.needsUpdate = true; });
+  S.tiap(() => { t.subVectors(S.kam.position, pemain.position); if (t.length() > 9) t.setLength(9); acuan.matrixWorld.setPosition(t.add(pemain.position)); if (L.ubah(acuan, S.kam)) S.r.shadowMap.needsUpdate = true; });
   S.lod = L; return L;
 }
