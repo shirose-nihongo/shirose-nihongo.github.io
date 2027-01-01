@@ -38,7 +38,7 @@ function daftarWarga(id, sc) {
   return cewek.flatMap((c, i) => i % 2 ? [c, cowok[i >> 1]] : [c]).filter(Boolean);
 }
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
-const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
+const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && innerWidth < 1200 && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20270112b";
 import { pasangRumah } from "./dunia-rumah.js?v=20270113d";   // tidur, masak, kartu profil
 import { pasangSelfie } from "./dunia-selfie.js?v=20270109f";   // selfie di tempat terkenal
@@ -1295,7 +1295,9 @@ function masukScene(id, dariId) {
     setTimeout(() => { const r = root(); if (!r || !W) return; r.classList.add("dn-judul-off"); setTimeout(() => { try { ukur(); } catch (e) {} }, 420); }, 3000); };   // judul tempat tampil 3 detik lalu hilang (peta jadi layar penuh, ☰ tetap ada)
   /* sesudah peta tujuan selesai diunduh, latarnya bergeser ke peta-peta Shirose lain */
   const slide = () => { if (!selesai) import("./peta-slide.js?v=20270113b").then(m => { if (tut.isConnected && !selesai) m.pasangSlide(tut, 1600); }).catch(() => {}); };
-  const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); setTimeout(slide, 900); }; im.src = bg; if (im.complete) gambar = true;
+  const im = new Image(); let ulang = 0;   // unduhan gagal (jaringan putus, situs baru diperbarui): coba lagi dua kali, lalu pasang ulang latarnya
+  im.onload = () => { if (ulang && st.isConnected) for (const e of [st, st.parentElement]) { e.style.setProperty("--peta", "none"); void e.offsetWidth; e.style.setProperty("--peta", `url('${bg}')`); } const m = document.getElementById("dn-mini-peta"); if (ulang && m) { m.style.backgroundImage = "none"; void m.offsetWidth; m.style.backgroundImage = `url('${bg}')`; } gambar = true; beres(); setTimeout(slide, 900); };
+  im.onerror = () => { if (ulang++ < 2) setTimeout(() => { im.src = ""; im.src = bg; }, 1500); else { gambar = true; beres(); } }; im.src = bg; if (im.complete) gambar = true;
   setTimeout(() => { waktu = true; beres(); }, 700); setTimeout(() => { gambar = waktu = siap = true; beres(); }, 15000);   // jaringan/HP sangat lambat: jangan mengurung pemain
   Hati?.masuk(id);
   W.raf ||= requestAnimationFrame(loop);
