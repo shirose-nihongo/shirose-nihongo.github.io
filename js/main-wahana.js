@@ -34,7 +34,7 @@ export async function dunia(S, nama, opsi = {}) {
   const P = nama ? await peta(nama, { malam: m, musim, hemat: S.info.hemat, ...opsi }) : null; if (P) sc.add(P.grup); if (opsi.luas) { sc.fog.near = 120; sc.fog.far = 560; }
   if (neraka) { S.langit.color.set("#ffc9a8"); S.langit.groundColor.set("#a33a22"); S.langit.intensity = .95; S.surya.color.set("#ffb98a"); S.surya.intensity = 1.35; S.tepi.color.set("#ff6a3a"); S.tepi.intensity = 1.4; }
   else { const u = udara(sc, musim, { malam: m, hemat: S.info.hemat }); S.tiap((dt) => u(dt, S.kam.position)); }
-  const D = { P, ikut(p) { S.surya.target.position.copy(p); S.surya.position.set(p.x - 42, p.y + 72, p.z + 48); if (n++ % 2 === 0) S.r.shadowMap.needsUpdate = true; kub.position.copy(S.kam.position); if (P?.laut) { const nm = P.laut.material.normalMap; nm.offset.x += .0006; nm.offset.y += .0004; } } };
+  const D = { P, kubah: kub, cakrawala: L[2], ikut(p) { S.surya.target.position.copy(p); S.surya.position.set(p.x - 42, p.y + 72, p.z + 48); if (n++ % 2 === 0) S.r.shadowMap.needsUpdate = true; kub.position.copy(S.kam.position); if (P?.laut) { const nm = P.laut.material.normalMap; nm.offset.x += .0006; nm.offset.y += .0004; } } };
   return D;
 }
 async function ruangan(S, nama, opsi) {
