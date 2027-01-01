@@ -35,12 +35,12 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20261227w"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20270101c"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
 <link rel="modulepreload" href="./js/jlpt-center.js?v=20261227a"/>
-<link rel="modulepreload" href="./js/ssw-core.js?v=20261226b"/>
+<link rel="modulepreload" href="./js/ssw-core.js?v=20270101c"/>
 <link rel="modulepreload" href="./js/deck-siswa.js?v=20261215b"/>
 <link rel="modulepreload" href="./js/login-reward.js?v=20261227a"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
@@ -1683,7 +1683,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <script src="./js/fab-geser.js?v=20261220b"></script>
 <script src="./js/landing-config.js?v=20261227m"></script>
 <script src="./js/demo.js?v=20261213a"></script>
-<script src="./js/membership.js?v=20270101a"></script>
+<script src="./js/membership.js?v=20270101c"></script>
 <script src="./js/mobile-bar.js?v=20261232m"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
@@ -1708,7 +1708,7 @@ import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20261227w";
+import * as FB from "./js/firebase-sync.js?v=20270101c";
 window.__bayarToken = () => FB.getIdToken();   // js/membership.js: tombol Bayar Sekarang (DOKU)
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
@@ -1718,7 +1718,7 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
-import { initSswCore, KAIWA_BIDANG_SLUG, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20261226b";
+import { initSswCore, KAIWA_BIDANG_SLUG, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20270101c";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
 import * as FSRS from "./js/fsrs.js?v=20261223c";   // jadwal ulang flashcard
@@ -1768,7 +1768,7 @@ const _LAZY = {
     load: () => import("./js/silabus-harian.js?v=20261227a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
-    load: () => import("./js/siswa-hub.js?v=20270101a").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
+    load: () => import("./js/siswa-hub.js?v=20270101c").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
 };
 const _lazyP = {};
 function _lazyLoad(k){
@@ -2521,6 +2521,11 @@ function canAccessLevel(lvl){
   const stAkun = FB.akunStatus ? FB.akunStatus(state.siswa) : "ok";
   if (stAkun === "kosong" || stAkun === "demo_habis") return false;
   if (lvl === "bjt" && stAkun === "demo") return true;
+  // Paket berbayar punya tanggal berakhir sendiri (siswa.aksesSampai); yang sudah lewat langsung tertutup di sini,
+  // dan server bayar menutup flag-nya tiap jam.
+  const habis = (k) => { const t = state.siswa?.aksesSampai?.[k]; return typeof t === "number" && t <= Date.now(); };
+  if (String(lvl).startsWith("ir") && habis("jft")) return false;
+  if (habis(lvl)) return false;
   if (String(lvl).startsWith("ir")) return state.siswa?.aksesJft !== false && state.siswa?.aksesJftLevel?.[lvl] !== false;   // JFT: terbuka kecuali guru menutup (siswa.aksesJft === false)
   if (lvl === "bjt") return state.siswa?.aksesBjt === true;   // BJT: default tertutup sampai guru membuka akses siswa (siswa.aksesBjt === true)
   const akses = state.siswa?.aksesLevel;
