@@ -36,13 +36,13 @@
 <link rel="modulepreload" href="./js/shop-seed.js?v=20270102a"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
-<link rel="modulepreload" href="./js/firebase-sync.js?v=20270101c"/>
+<link rel="modulepreload" href="./js/firebase-sync.js?v=20270102b"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
 <link rel="modulepreload" href="./js/save-data.js?v=20270102a"/>
-<link rel="modulepreload" href="./js/jlpt-center.js?v=20261227a"/>
+<link rel="modulepreload" href="./js/jlpt-center.js?v=20270102b"/>
 <link rel="modulepreload" href="./js/ssw-core.js?v=20270101c"/>
-<link rel="modulepreload" href="./js/deck-siswa.js?v=20261215b"/>
+<link rel="modulepreload" href="./js/deck-siswa.js?v=20270102b"/>
 <link rel="modulepreload" href="./js/login-reward.js?v=20270102a"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin/>
@@ -1572,6 +1572,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 .hidden{display:none !important;}
 .kimg{display:block;max-width:min(100%,360px);max-height:240px;margin:10px auto;border-radius:12px;object-fit:contain}
 .vf-row{margin:8px 0;font-size:13px;color:var(--gray);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vf-sw{display:inline-flex;gap:6px}
+.home-kamus{margin-bottom:12px}
 </style>
 <link rel="stylesheet" href="./css/shirose-extra.css?v=20261223t"/>
 <link rel="stylesheet" href="./css/jlpt-center.css?v=20261224a"/>
@@ -1689,11 +1690,11 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 
 <!-- ============ TOASTS ============ -->
 <div class="toast-wrap" id="toasts"></div>
-<script src="./js/themes.js?v=20270102a"></script>
+<script src="./js/themes.js?v=20270102b"></script>
 <script src="./js/fab-geser.js?v=20261220b"></script>
 <script src="./js/landing-config.js?v=20261227m"></script>
 <script src="./js/demo.js?v=20261213a"></script>
-<script src="./js/membership.js?v=20270101d"></script>
+<script src="./js/membership.js?v=20270102b"></script>
 <script src="./js/mobile-bar.js?v=20261232m"></script>
 <script src="./js/perf.js?v=20261210p"></script>
 
@@ -1718,13 +1719,13 @@ import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
 // ?v=20261108h — cache-buster, lihat catatan sama di teacher.html.
-import * as FB from "./js/firebase-sync.js?v=20270101c";
+import * as FB from "./js/firebase-sync.js?v=20270102b";
 window.__bayarToken = () => FB.getIdToken();   // js/membership.js: tombol Bayar Sekarang (DOKU)
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
 import { initSaveData } from "./js/save-data.js?v=20270102a";
-import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTerakhir } from "./js/jlpt-center.js?v=20261227a";
+import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTerakhir } from "./js/jlpt-center.js?v=20270102b";
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
 // SSW 特定技能 (Floating Learning Islands, peta bab, materi ID/JP, kosakata, flashcard SM-2, kuis)
@@ -1734,7 +1735,7 @@ initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau v
 import * as BL from "./js/bunpou-latih.js?v=20270102a";   // soal rumpang, rumus terpasang, kalimat tanya & kosakata tiap bunpou
 import * as FSRS from "./js/fsrs.js?v=20261223c";   // jadwal ulang flashcard
 window.FSRS = FSRS;
-import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261215b";
+import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20270102b";
 window.bukaPelajaran = async () => { if (await bolehPelajaran()) route("pelajaran"); else toast("Menu Pelajaran tidak tersedia untuk akunmu."); };
 window.bukaHafalan = window.bukaPelajaran;
 /* ===== LAZY-LOAD per program (perf) =====
@@ -1744,11 +1745,13 @@ window.bukaHafalan = window.bukaPelajaran;
  * Versi ?v= sama dengan import lama supaya instance modul tidak dobel. */
 const _LAZY = {
   kana: { names: ["kana-baca","kana-aturan","kana","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres"],
-    load: () => import("./js/kana-center.js?v=20270101a").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
+    load: () => import("./js/kana-center.js?v=20270102b").then(m => { m.initKana(FB); return m.KANA_ROUTES; }) },
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261226b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
     load: () => import("./js/game-center.js?v=20270102a").then(m => m.GAME_ROUTES) },
+  kamus: { names: ["kamus"],
+    load: () => import("./js/kamus.js?v=20270102b").then(m => m.KAMUS_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1766,17 +1769,17 @@ const _LAZY = {
   info: { names: ["info-jepang","info-gaji","info-nenkin"],
     load: () => import("./js/info-jepang.js?v=20261219b").then(m => m.INFO_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
-    load: () => import("./js/ssw.js?v=20261230b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
+    load: () => import("./js/ssw.js?v=20270102b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
     load: () => import("./js/mensetsu.js?v=20261227a").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
-    load: () => import("./js/jft.js?v=20270102a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
+    load: () => import("./js/jft.js?v=20270102b").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   bjt: { names: ["bjt","bjt-ujian","bjt-flashcard","bjt-silabus","bjt-bunpou","bjt-rangkuman"],
-    load: () => import("./js/bjt.js?v=20270102a").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
+    load: () => import("./js/bjt.js?v=20270102b").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
-    load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
+    load: () => import("./js/buku1.js?v=20270102b").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20270102a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20270102b").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20270101c").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -2647,12 +2650,12 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
-const MATERI_JFT_V = "20270102a";   // naikkan setiap data/*-ir0.json berubah
+const MATERI_JFT_V = "20270102b";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
     const _kt = tipe === "kanji" && ["n5", "n4", "n3", "n2", "n1"].includes(lvl);   // N5-N1: tiap kata kanji = 1 item (data/kanji-kata-<lv>.json)
-    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20270102a"}`);
+    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20270102b"}`);
     let d = await r.json();
     // Entri yang pindah/digabung ke level lain tetap ada di berkas (posisi = progres), hanya tidak ditampilkan.
     if (d.some(it => it.pindah || it.dari)) { d.forEach((it, i) => { it._i = i; it.no ??= i + 1; }); d = d.filter(it => !it.pindah); }
@@ -2761,6 +2764,7 @@ const routes = {
   // Buku 1 digital: Pulau Pelajaran JFT (js/buku1.js)
   ..._lazyRoutes("buku1"),
   // Fitur "Seputar Jepang" + Kerajaan Shirose (modul lazy; tanpa baris ini rutenya tidak terdaftar)
+  ..._lazyRoutes("kamus"),
   ..._lazyRoutes("game"), ..._lazyRoutes("dialek"), ..._lazyRoutes("peta"), ..._lazyRoutes("cerita"), ..._lazyRoutes("info"),
   ..._lazyRoutes("lainnya"), ..._lazyRoutes("dunia"), ..._lazyRoutes("duel"), ..._lazyRoutes("budaya"),
 };
@@ -2797,7 +2801,7 @@ window.addEventListener("popstate", () => {
 });
 
 // Mapel dipisah: JLPT, Kana, dan SSW tidak saling terhubung. Pindah mapel hanya lewat layar "pilih-level".
-const _subjectOf = (path) => { const n = String(path || "").split("/")[0]; if (n.startsWith("ssw")) return "ssw"; if (n.startsWith("kana")) return "kana"; if (n === "game") return "game"; if (n.startsWith("kaiwa")) return "kaiwa"; if (n === "jft" || n.startsWith("jft-")) return "jft";
+const _subjectOf = (path) => { const n = String(path || "").split("/")[0]; if (n.startsWith("ssw")) return "ssw"; if (n.startsWith("kana")) return "kana"; if (n === "game") return "game"; if (n === "kamus") return "kamus"; if (n.startsWith("kaiwa")) return "kaiwa"; if (n === "jft" || n.startsWith("jft-")) return "jft";
   if (n === "hafalan" && (state.hafalan_ctx === "ssw" || sessionStorage.getItem("shirose-ssw-hafsess"))) return "ssw";
   if (n === "hafalan" && state.hafalan && state.hafalan.tipe === "rangkuman" && state._rkBidang && state._rkBidang !== "jlpt") return state._rkBidang;
   return "jlpt"; };
@@ -2824,7 +2828,7 @@ const _parentOf = (path) => {
   if (n === "jft-ujian" || n === "jft-tryout") return "jft";
   if (n === "jft-paket" && /^(try|sim)/.test(slug)) return "jft-tryout";
   if (n.startsWith("jft-")) return "jft-ujian";
-  if (n === "kana" || n === "kaiwa") return "pilih-level";
+  if (n === "kana" || n === "kaiwa" || n === "kamus") return "pilih-level";
   if (n === "kaiwa-umum" || n === "kaiwa-ssw") return "kaiwa";
   if (n === "kaiwa-lihat") return "kaiwa-umum";
   if (n === "kaiwa-ssw-lihat") return "kaiwa-ssw";
@@ -2895,7 +2899,7 @@ window.goHomeFab = () => {
   const cur = here.split("/")[0];
   const sub = _subjectOf(here);
   if (window.__sswBack && /^(shop|gacha|profile)$/.test(cur)){ const b = window.__sswBack; window.__sswBack = null; route(b); return; }
-  const awal = sub === "game" ? "pilih-level" : sub === "ssw" ? "ssw" : sub === "kana" ? "kana" : sub === "kaiwa" ? "kaiwa" : sub === "jft" ? "jft" : "home";
+  const awal = sub === "game" || sub === "kamus" ? "pilih-level" : sub === "ssw" ? "ssw" : sub === "kana" ? "kana" : sub === "kaiwa" ? "kaiwa" : sub === "jft" ? "jft" : "home";
   route(cur === awal ? "pilih-level" : awal);
 };
 
@@ -2970,7 +2974,7 @@ window.route = (path) => {
   location.hash = path;
   const [name, ...rest] = path.split("/");
   // Akun terkunci (belum berlangganan / demo habis): tetap bisa Hiragana/Katakana, Kerajaan, Ruang Game, Arena Duel, profil.
-  if (akunTerkunci() && !/^(kana|login|masuk|daftar|pilih-level|profile|profil|kunci|dunia$|game$|duel$)/.test(name)) {
+  if (akunTerkunci() && !/^(kana|kamus|login|masuk|daftar|pilih-level|profile|profil|kunci|dunia$|game$|duel$)/.test(name)) {
     if (name !== "home" && name !== "") toast("🔒 Belum terbuka untuk akunmu. Pencet Berlangganan kalau mau buka.");
     return route("pilih-level");   // dibuka dari peta Kerajaan → kembali ke peta
   }
@@ -3129,6 +3133,8 @@ function renderCharaOrbital(){
       <button class="btn ghost" onclick="route('profile')">Profil</button>
     </div>
 
+    <div class="hub-card home-kamus" onclick="route('kamus')"><div class="ico">🔎</div><div class="info"><div class="ttl">Kamus</div><div class="sub">Cari kosakata Jepang ⇄ Indonesia</div></div></div>
+
     <div class="journey-title">
       <h1 class="jp-title">日本語への冒険</h1>
       <div class="jp-subtitle">YOUR LEARNING JOURNEY</div>
@@ -3195,7 +3201,7 @@ function renderCharaOrbital(){
 /* ========== PEMILIHAN JLPT (halaman utama siswa setelah login) ========== */
 // Halaman yang boleh dibuka sebelum memilih level.
 // Rute kana berdiri sendiri (tidak butuh level JLPT) → boleh dibuka sebelum memilih level.
-const BEBAS_PILIH_LEVEL = new Set(["pilih-level","kunci","jft","login","masuk","daftar","profile",
+const BEBAS_PILIH_LEVEL = new Set(["pilih-level","kamus","kunci","jft","login","masuk","daftar","profile",
   "kana","kana-baca","kana-aturan","kana-tabel","kana-order","kana-tulis","kana-hafalan","kana-tes","kana-progres","kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat",
   "ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-progres",
   // Seputar Jepang, Kerajaan Shirose, dan permainan tidak terikat level JLPT (kalau tidak masuk sini, setelah login selalu dilempar ke pilih-level)
@@ -3258,6 +3264,13 @@ function renderPilihLevel(){
         <span class="jpname">Kaiwa · Percakapan</span>
         <span class="desc">Percakapan bergambar dengan suara. Pilih: <b>Umum</b> (dari langganan JLPT/JFT) atau <b>Kaiwa SSW</b> (per bidang kerjamu).</span>
         <span class="st">Umum &amp; SSW</span>
+      </button>`;
+  const kartuKamus = `
+      <button class="jlpt-card kana" data-kanji="辞" onclick="route('kamus')">
+        <span class="lv">辞書</span>
+        <span class="jpname">Kamus · Cari kosakata</span>
+        <span class="desc">Cari kata Jepang, romaji, atau arti bahasa Indonesia. Lebih dari 200.000 entri dari Jitendex, lengkap dengan contoh kalimat.</span>
+        <span class="st">Semua level</span>
       </button>`;
   const kartuGame = `
       <button class="jlpt-card kana" data-kanji="遊" onclick="route('game')">
@@ -3388,7 +3401,7 @@ function renderPilihLevel(){
       </button>`;
   // Hanya yang terbuka untuk akun ini yang tampil; sisanya lewat kartu Tambah Kelas.
   const daftarKartu = [
-    ...cardsArr, jftBuka && kartuJft, bjtBuka && kartuBjt, kartuKana, gate.kaiwa && kartuKaiwa, gate.ssw && kartuSsw, gate.ssw && kartuMensetsu,
+    kartuKamus, ...cardsArr, jftBuka && kartuJft, bjtBuka && kartuBjt, kartuKana, gate.kaiwa && kartuKaiwa, gate.ssw && kartuSsw, gate.ssw && kartuMensetsu,
     !terkunci && kartuSeputar, kartuDunia, kartuGame, terkunci && kartuDuel, !semuaBuka && kartuTambah
   ].filter(Boolean).join("");
   return `
@@ -3821,7 +3834,8 @@ async function renderMateriList(tipe){
   state.materiChunk = state.materiChunk || {};
   const ck = `${tipe}-${state.level}`;
   const aktif = Math.min(state.materiChunk[ck] || 0, nChunk - 1);
-  const chunkAttr = (idx) => _babMode ? "" : `data-chunk="${chunkOf(idx)}" style="${chunkOf(idx) === aktif ? "" : "display:none"}"`;
+  // Hanya bagian aktif (50 item) yang masuk DOM; semua item disimpan di memori untuk ganti bagian & pencarian.
+  const chunkAttr = (idx) => _babMode ? "" : `data-chunk="${chunkOf(idx)}"`;
   const babHead = !_babMode ? "" : sel.length === 1
     ? `<b>Bab ${sel[0]}</b> · ${tipe === "bunpou" ? temaBab(sel[0]) : dataB.length + " " + _satuan}`
     : `<b>${sel.length ? "Bab " + sel.join(", ") : "Semua bab"}</b> · ${dataB.length} ${_satuan}`;
@@ -3832,13 +3846,19 @@ async function renderMateriList(tipe){
     : nChunk > 1 ? `<div class="chunk-tabs" id="chunk-tabs-${tipe}">${Array.from({length:nChunk}, (_, c) =>
       `<button class="${c === aktif ? "on" : ""}" onclick="setMateriChunk('${tipe}', ${c})">${c*PER + 1}–${Math.min((c+1)*PER, view.length)}</button>`).join("")}</div>` : "";
   const grup = tipe === "bunpou" && !_babMode && /^n[1-5]$/.test(state.level) ? await _bpGrup(state.level, data) : null;
-  const list = grup ? grup.map(g => _bpGrupHtml(g, data, chunkAttr(g.anggota[0].i), _lk)).join("") : view.map((o, vi) => {
+  const entries = grup ? [] : view.map((o, vi) => {
     const it = o.it, idx = o.i;
     const _f = posCur !== "all" || tpCur !== "all";
     const baru = _f || tipe === "kanji";   // nomor & bagian mengikuti urutan tampil; kunci progres tetap dari item
     const no = fmtNo(!baru ? itemNo(it, idx) : vi + 1);
-    return _materiItemHtml(tipe, it, idx, no, chunkAttr(tipe === "bunpou" ? idx : vi), _lk(idx), !baru ? null : vi + 1);
-  }).join("");
+    const pos = tipe === "bunpou" ? idx : vi;
+    return { html: _materiItemHtml(tipe, it, idx, no, chunkAttr(pos), _lk(idx), !baru ? null : vi + 1), chunk: _babMode ? -1 : chunkOf(pos) };
+  });
+  window.__materiAll = window.__materiAll || {};
+  if (_babMode || grup) delete window.__materiAll[tipe];   // daftar bab & daftar bergrup tetap ditulis semua
+  else window.__materiAll[tipe] = { key: ck, entries };
+  const list = grup ? grup.map(g => _bpGrupHtml(g, data, chunkAttr(g.anggota[0].i) + (chunkOf(g.anggota[0].i) === aktif ? "" : ' style="display:none"'), _lk)).join("")
+    : entries.filter(e => _babMode || e.chunk === aktif).map(e => e.html).join("");
 
   const kanjiBar = tipe !== "kanji" ? "" : (() => {
     const c = (window.KC && window.KC.kanjiCounts(state.level)) || { studied: 0, mastered: 0 };
@@ -3861,18 +3881,34 @@ async function renderMateriList(tipe){
       ${displayBar("materi")}
       ${tipe === "bunpou" && ["n5", "n4", "ir0"].includes(state.level) ? `<button class="kk-lesson-card" onclick="openKKLesson('${state.level}')"><b>📘 Pelajaran: Perubahan Kata Kerja ${({ ir0: "JFT-Basic · 50 Bab" })[state.level] || _lvTag()}</b><span>Tabel rumus, penjelasan singkat, dan banyak contoh kalimat. Ketuk untuk membuka.</span></button>` : ""}
       ${_babMode ? "" : tabs}
-      <div class="materi-list" id="materi-list-${tipe}">${list}</div>${emptyPos}
+      <div class="materi-list" id="materi-list-${tipe}"${_babMode ? "" : ' data-lazy="1"'}>${list}</div>${emptyPos}
     </div>
   `;
 }
+// Teks polos dari HTML item (setara textContent) untuk pencarian tanpa DOM.
+const _htmlTxt = (h) => h.replace(/<[^>]*>/g, "").replace(/&(lt|gt|quot|#39|amp);/g, (m, k) => ({ lt: "<", gt: ">", quot: '"', "#39": "'", amp: "&" })[k]).toLowerCase();
+let _filterT = null;
 window.filterMateri = (tipe, q) => {
   const container = document.getElementById(`materi-list-${tipe}`);
   if (!container) return;
-  const items = [...container.children];   // kartu biasa atau <details> grup bunpou
   const query = q.toLowerCase().trim();
   const aktif = String((state.materiChunk || {})[`${tipe}-${state.level}`] || 0);
   const tabs = document.getElementById(`chunk-tabs-${tipe}`);
   if (tabs) tabs.style.opacity = query ? ".4" : "";
+  // Daftar materi JLPT: cari di data (semua bagian), tampilkan hanya yang cocok; tanpa kata kunci → bagian aktif.
+  const store = (window.__materiAll || {})[tipe];
+  if (container.dataset.lazy === "1" && store && store.key === `${tipe}-${state.level}`) {
+    clearTimeout(_filterT);
+    const paint = () => {
+      const pilih = query
+        ? store.entries.filter(e => (e.txt || (e.txt = _htmlTxt(e.html))).includes(query))
+        : store.entries.filter(e => String(e.chunk) === aktif);
+      container.innerHTML = pilih.map(e => e.html).join("");
+    };
+    if (query) _filterT = setTimeout(paint, 150); else paint();
+    return;
+  }
+  const items = [...container.children];   // kartu biasa atau <details> grup bunpou
   items.forEach(el => {
     // Saat mencari: cari di SEMUA bagian. Tanpa kata kunci: tampilkan bagian aktif.
     if (query) { const ada = el.textContent.toLowerCase().includes(query); el.style.display = ada ? "" : "none"; if (el.tagName === "DETAILS") el.open = ada; }
@@ -4746,7 +4782,17 @@ function _posPool(pool, cfg){
   return out;
 }
 
+// Tamu (belum login): peta SRS ditulis ke localStorage ~1,5 detik setelah geseran terakhir, dan langsung saat tab disembunyikan/ditutup.
+let _srsGuest = null, _srsGuestT = null;
+function _srsGuestFlush(){
+  clearTimeout(_srsGuestT); _srsGuestT = null;
+  const g = _srsGuest; _srsGuest = null; if (!g) return;
+  try { localStorage.setItem(g.k, JSON.stringify(g.srs)); } catch (e) { console.warn("_saveSrs:", e.message); }
+}
+window.addEventListener("pagehide", _srsGuestFlush);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") _srsGuestFlush(); });
 async function _loadSrs(){
+  _srsGuestFlush();   // tulis dulu yang tertunda supaya yang dibaca adalah versi terbaru
   let srs = {};
   try {
     if (state.user) srs = await FB.loadSRS(state._srsLevel || state.level);
@@ -4769,7 +4815,12 @@ async function _srsPindah(lv, srs){
 async function _saveSrs(){
   try {
     if (state.user) await FB.saveSRS(state._srsLevel || state.level, state.srs);
-    else localStorage.setItem(`shirose-srs-${state._srsLevel || state.level}`, JSON.stringify(state.srs));
+    else {
+      const k = `shirose-srs-${state._srsLevel || state.level}`;
+      if (_srsGuest && _srsGuest.k !== k) _srsGuestFlush();   // level lain → tulis yang lama dulu
+      _srsGuest = { k, srs: state.srs };
+      clearTimeout(_srsGuestT); _srsGuestT = setTimeout(_srsGuestFlush, 1500);
+    }
   } catch (e) { console.warn("_saveSrs:", e.message); }
   // Progres SSW (poin & peringkat) langsung dihitung tiap kartu digeser, tidak menunggu sesi selesai.
   if (String(state._srsLevel || "").startsWith("ssw-") && window.sswOnProgress) window.sswOnProgress();
@@ -5528,7 +5579,8 @@ function _hafPostRender(){
   _hafFit();
   // font Jepang bisa baru selesai dimuat setelah render → ukur ulang (penyebab teks nabrak tepi di HP)
   try { document.fonts && document.fonts.ready.then(() => _hafFit()); } catch (e) {}
-  [120, 400, 1000, 2200].forEach(ms => setTimeout(_hafFit, ms));
+  (window.__hafT || []).forEach(clearTimeout);   // batalkan ukur-ulang milik kartu sebelumnya
+  window.__hafT = [120, 400, 1000, 2200].map(ms => setTimeout(_hafFit, ms));
   try { if (window.ResizeObserver) { if (window.__hafRO) window.__hafRO.disconnect(); window.__hafRO = new ResizeObserver(() => _hafFit()); window.__hafRO.observe(card); } } catch (e) {}
 }
 // Ukuran huruf otomatis: kata panjang / banyak furigana dikecilkan sampai muat di kartu (HP).
@@ -5537,10 +5589,10 @@ window._hafFit = function(){
   f.style.fontSize = "";                                   // mulai dari ukuran CSS
   const maxW = card.clientWidth - 40, maxH = Math.max(120, Math.min(window.innerHeight * 0.42, 300));
   let fs = parseFloat(getComputedStyle(f).fontSize) || 72, n = 0;
-  const lim = () => card.getBoundingClientRect().right - 26, lim0 = () => card.getBoundingClientRect().left + 26;
   const over = () => {   // ada baris/ruby yang keluar dari kartu?
+    const cr = card.getBoundingClientRect(), lim = cr.right - 26, lim0 = cr.left + 26;
     const r = document.createRange(); r.selectNodeContents(f);
-    for (const q of r.getClientRects()) if (q.right > lim() || q.left < lim0()) return true;
+    for (const q of r.getClientRects()) if (q.right > lim || q.left < lim0) return true;
     return f.scrollWidth > maxW || f.scrollHeight > maxH || card.scrollHeight > card.clientHeight + 1;
   };
   while (n++ < 40 && fs > 18 && over()) { fs *= 0.88; f.style.fontSize = fs + "px"; }
@@ -5647,8 +5699,15 @@ function _bindFlashSwipe(card){
   card.addEventListener("touchcancel", cancel);
   // Mouse (desktop)
   card.addEventListener("mousedown",  (e) => { onDown(e.clientX, e.clientY); });
-  window.addEventListener("mousemove", (e) => { if (dragging) onMove(e.clientX, e.clientY); });
-  window.addEventListener("mouseup",   () => { if (dragging) onUp(); });
+  // Listener window dipasang SEKALI saja; tiap kartu baru hanya mengganti handler aktif (dulu bertambah 2 listener per kartu).
+  const W = window.__flashWin || (window.__flashWin = {});
+  W.move = (e) => { if (dragging) onMove(e.clientX, e.clientY); };
+  W.up = () => { if (dragging) onUp(); };
+  if (!W.bound) {
+    W.bound = true;
+    window.addEventListener("mousemove", (e) => W.move(e));
+    window.addEventListener("mouseup",   (e) => W.up(e));
+  }
 }
 
 let _hafBusy = false, _hafBg = Promise.resolve();
@@ -6140,6 +6199,8 @@ function _fmtTime(sec){
 function _stopUjianTimer(){
   if (_ujianTimerId){ clearInterval(_ujianTimerId); _ujianTimerId = null; }
 }
+// Ganti isi teks tanpa membuat node baru (tidak memicu MutationObserver childList tiap detik).
+window._setTxt = (el, s) => { const n = el.firstChild; if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== s) n.nodeValue = s; } else el.textContent = s; };
 function _startUjianTimer(){
   _stopUjianTimer();
   const tick = () => {
@@ -6147,7 +6208,7 @@ function _startUjianTimer(){
     const el = document.getElementById("timer");
     if (!u || !el){ _stopUjianTimer(); return; }
     const remaining = Math.max(0, Math.floor((u.endTime - Date.now()) / 1000));
-    el.textContent = "⏱ " + _fmtTime(remaining); window.Musik?.hampir(remaining);
+    window._setTxt(el, "⏱ " + _fmtTime(remaining)); window.Musik?.hampir(remaining);
     if (remaining <= 60) el.classList.add("time-danger");
     else el.classList.remove("time-danger");
     if (remaining === 0 && !u.autoSubmitted){
@@ -7736,6 +7797,8 @@ updateChips();
 window.addEventListener("hashchange", () => {
   const h = location.hash.slice(1) || "home";
   const byRoute = window._navByRoute; window._navByRoute = false;
+  // Perubahan hash ini berasal dari route() untuk halaman yang SUDAH dirender → jangan render ulang (dulu tiap klik menu = 2x render).
+  if (byRoute && h === window._curPath) return;
   if (state.user && !byRoute) {
     // Tombol back bawaan HP/browser: dari lobby (pilih-level) → Profil; dari Profil → keluar ke web penjelasan.
     if (window._curName === "pilih-level" && h !== "pilih-level") { try { history.replaceState(null, "", "#profile"); } catch (_) {} route("profile"); return; }

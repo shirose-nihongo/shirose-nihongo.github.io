@@ -17,7 +17,7 @@ let _book = null;
 async function loadBook() {
   if (_book) return _book;
   try {
-    const r = await fetch("./data/buku1/book.json?v=20261216a");
+    const r = await fetch("./data/buku1/book.json?v=20270102b");
     if (!r.ok) throw new Error(r.status);
     _book = await r.json();
     _book.babs = [];
