@@ -4,7 +4,7 @@ import numpy as np
 import benda as b
 import sendagi as kota
 from rakit import G
-from shibuya import BIRU, PINK, UNGU, neon, papan, shinjuku as dasar, tegak
+from shibuya import BIRU, PINK, UNGU, gedung_kota, neon, papan, shinjuku as dasar, tegak
 
 HANGAT = (1, .55, .28)
 
@@ -101,12 +101,29 @@ def papan_atap(x, y, teks, latar, huruf, z, uk=1.8):
     g.selesai()
 
 
+def gedung_belakang():
+    """deretan gedung pengisi di belakang (bagian atas peta)"""
+    M, T = ("merahtoko", "nputih"), ("birutua", "nputih")
+    U, H, K, J = ("ungutoko", "nputih"), ("hijautoko", "nputih"), ("karet", "nkuning"), ("kuningtoko", "merahtoko")
+    for x, y, w, n, dinding, gaya, nama, c, tg in (
+            (1.8, 13, 7, 4, "salem", "kotak", "銀行", T, None), (2, 26, 7.4, 3, "bata", "pita", "そば", M, None),
+            (18.2, 4.5, 8.4, 4, "dindingabu", "kaca", None, None, None), (17.4, 18, 7, 5, "krempucat", "kotak", "保険", H, "英会話"),
+            (31.6, 4.5, 8, 5, "dindinggelap", "kaca", "ホテル", T, None), (32.6, 31, 7, 3, "salem", "pita", "寿司", K, None),
+            (3.6, 2.5, 8, 5, "dindingputih", "pita", None, None, None), (43.6, 4, 7.6, 4, "bata", "kotak", "居酒屋", M, "酒"),
+            (43.2, 24, 6.6, 5, "dindingabu", "pita", "麻雀", H, "麻雀"), (52, 3, 8.4, 6, "dindinggelap", "kaca", None, None, None),
+            (52.4, 14.5, 8, 4, "krempucat", "pita", "カフェ", J, None), (64.8, 13.5, 7, 5, "salem", "kotak", "映画", U, "漫画"),
+            (67.8, 27.5, 5.6, 5, "dindingabu", "kaca", "占い", U, None), (75.6, 13.5, 8.6, 4, "dindingputih", "pita", "百貨店", M, None),
+            (82.4, 20.5, 6.4, 5, "bata", "kotak", "整体", H, "整体"), (82.2, 33, 5.6, 3, "krempucat", "kotak", "花屋", H, None),
+            (98.6, 22, 7, 5, "dindinggelap", "pita", "焼肉", K, "焼肉"), (97.6, 33.5, 6, 3, "salem", "kotak", "靴", T, None),
+            (88.6, 14, 8, 5, "dindingabu", "kaca", "銀行", T, None)):
+        gedung_kota(x, y, w, 7, n, dinding, gaya, (nama,) + c if nama else None, [(1 if x < 50 else -1, tg, "nungu", "nputih")] if tg else ())
+
+
 def shinjuku():
     dasar()
     kota.SKALA = 1.0
-    # untaian lampion: Kabukicho, gang Omoide, Golden Gai, jalan utama
-    for y in (55.5, 49, 42):
-        untaian(43.4, y, 56.6, y, 7)
+    gedung_belakang()
+    # untaian lampion: gang Omoide, Golden Gai, jalan utama (jalan di belakang gerbang Kabukicho dibiarkan lapang)
     untaian(1, 55.6, 34, 55.6, 16, 6.6)
     untaian(63, 55.8, 99, 55.8, 17, 6.6)
     untaian(1, 76.2, 33, 76.2, 13, 7, ("lampion", "putih"))
@@ -127,7 +144,7 @@ def shinjuku():
     # pernak-pernik trotoar
     gachapon(71.6, 51.4), gachapon(89.8, 51.4, 5), gachapon(35.2, 85.6, 3)
     kucing_keberuntungan(57.2, 35.6, 1.1), kucing_keberuntungan(32.6, 96.6, .85)
-    balon(44.6, 78.6), balon(79.4, 93.6), balon(55.6, 44.2, 4)
+    balon(44.6, 78.6), balon(79.4, 93.6)
     kota.SKALA = .72
     for x, y, c in ((2.6, 38.8, "tomat"), (5.2, 38.8, "biru"), (31, 38.8, "dindingputih"), (33.4, 38.8, "tomat"), (73, 38.8, "biru"), (75.4, 38.8, "tomat"), (1.6, 96.8, "biru")):
         kota.mesin_minum(x, y, c)
@@ -137,12 +154,12 @@ def shinjuku():
     for x, y, c in ((18.5, 80.4, "tomat"), (21.5, 80.4, "karet"), (24.5, 80.4, "biru")):
         motor(x, y, c)
     for x, y, t, g_ in ((10.4, 55.2, ("生ビール", "300円"), True), (26.6, 55.4, ("営業中",), False), (71, 55.6, ("BAR", "2F"), True),
-                        (92, 55.6, ("朝まで",), True), (63.4, 51.4, ("特売",), False), (44.4, 42.4, ("無料案内",), True), (55.4, 51.2, ("映画",), False)):
+                        (92, 55.6, ("朝まで",), True), (63.4, 51.4, ("特売",), False),):
         kota.papan_lipat(x, y, t, g_)
     for x, y, w, t in ((1.4, 47.4, "#c8402f", "大衆酒場"), (34.4, 56.4, "#d9822b", "ホルモン"), (65.2, 64.6, "#b8315f", "スナック"),
                        (98.8, 51.6, "#2f7d5b", "クスリ"), (40.6, 82.6, "#2f67a8", "新宿祭"), (73.6, 78.4, "#c8402f", "新宿祭"), (31.8, 80.6, "#5b3a8c", "占い")):
         b.nobori(x, y, w, t)
     for x, y in ((47, 74.8 + 4), (53.4, 78.8), (70.4, 78.2), (95, 79), (15.4, 38.4), (60.8, 78.4)):
         kota.bak_bunga(x, y)
-    for x, y, c, d in ((43.6, 49, PINK, 500), (56.4, 49, UNGU, 500), (17, 56, HANGAT, 500), (81, 56, PINK, 500), (72, 89, HANGAT, 400), (46, 91, BIRU, 300)):
+    for x, y, c, d in ((17, 56, HANGAT, 500), (81, 56, PINK, 500), (72, 89, HANGAT, 400), (46, 91, BIRU, 300)):
         neon(x, y, c, d, 5, 0)
