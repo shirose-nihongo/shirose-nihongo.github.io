@@ -1,15 +1,36 @@
-"""Otemachi / Tokyo Station: gedung bata merah Marunouchi berkubah dua, alun-alun depan stasiun, jalan Gyoko-dori berderet ginkgo menuju parit dan tembok batu istana berpinus, menara kaca Otemachi.
+"""Otemachi / Tokyo Station (東京駅・丸の内), letaknya mengikuti denah asli (c) OpenStreetMap contributors, dilihat dari sisi istana (atas gambar = timur, kiri = utara):
+stasiun bata merah berkubah dua dengan shinkansen di belakangnya, alun-alun Marunouchi, dua gedung Marunouchi mengapit jalan Gyoko-dori berginkgo yang lurus ke arah istana,
+jalan Hibiya-dori, lalu parit: Jembatan dan Taman Air Mancur Wadakura serta menara Tatsumi di kiri, parit Babasaki dan jembatan batu Nijubashi di kanan.
 
-Kiri = utara (ke Shin-Ochanomizu), jalan utama di y 56-63 tembus dari tepi kiri ke tepi kanan. Tata letak dipadatkan, nama gedung rekaan, tanpa logo asli."""
+Dipadatkan (Nijubashi aslinya 500 m lebih ke barat daya); nama gedung dan toko rekaan, tanpa logo asli."""
 import math
 
 import numpy as np
 
 import benda as b
 import rakit
-from rakit import G, Tanah, bahan, dunia, rng
+from rakit import G, Tanah, bahan, dunia, persen, rng
+import sendagi as kota
 from sendagi import ac, atap_datar, cakram, garis_putus, halte, lampu_taman, pohon_musim
 from shibuya import bahan_neon, gedung_kota, pos_polisi, zebra
+
+
+def W(X, Y):
+    """titik dunia -> persen"""
+    return persen((X, Y, 0))[:2]
+
+
+def cahaya(X, Y, z, daya, warna=(1, .72, .45)):
+    rakit.LAMPU.append((X, Y, z, daya, warna))
+
+
+def atap_batu(g, w, d, h, z, x=0, y=0, puncak=.45):
+    """atap batu tulis gaya Eropa: bidang miring lurus, puncak datar berpagar tipis"""
+    a, c = w / 2, d / 2
+    p, q = a - c * (1 - puncak), c * puncak
+    v = [(x + i, y + j, z) for i, j in ((-a, -c), (a, -c), (a, c), (-a, c))] + [(x + i, y + j, z + h) for i, j in ((-p, -q), (p, -q), (p, q), (-p, q))]
+    g.mesh("gentergelap", v, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)])
+    g.kotak("genterabu", x, y, z + h, 2 * p + .3, 2 * q + .3, .35)
 
 
 def putar(g, m, x, y, profil, n=8):
@@ -73,7 +94,11 @@ def stasiun_tokyo(cx, y, x0, x1):
             jendela_bata(g, a, -.04, z)
         if j % 3 == 0:
             g.kotak("putih", a + w / n / 2, -.06, 1.8, .45, .14, H - 1.8)
-    g.atap("limas", w - 2 * R, d + .8, 3.4, H + .5, y=d / 2, m="gentergelap", rusuk=0, naik=0, lekuk=0, nok="genterabu", tebal=.4)
+    atap_batu(g, w - 2 * R, d + .8, 3.6, H + .5, y=d / 2)
+    for j in range(12):   # jendela atap
+        a = (j - 5.5) * (w - 4 * R) / 12
+        if abs(a) > 8 and abs(abs(a) - w / 4) > 4.4:
+            g.kotak("putih", a, .9, H + 1, 1.4, 1.6, 1.7), g.kotak("kacatua", a, .08, H + 1.3, .9, .1, 1.1)
     # paviliun tengah (pintu kehormatan) dan dua paviliun kecil
     for p, lw, hh, dd in ((0, 13, H + 2.6, 2), (-w / 4, 6.4, H + 1.4, 1), (w / 4, 6.4, H + 1.4, 1)):
         g.kotak("bata", p, d / 2 - dd / 2, .4, lw, d + dd, hh)
@@ -84,7 +109,7 @@ def stasiun_tokyo(cx, y, x0, x1):
             if lw > 8 or k == 0:
                 for z in (5.6, 9.4):
                     jendela_bata(g, p + k * 3.4, -dd - .04, z, 1.2)
-        g.atap("limas", lw + .8, min(lw, d + dd) + .4, 4.6 if lw > 8 else 3.6, hh + .5, x=p, y=d / 2 - dd / 2, m="gentergelap", rusuk=0, naik=0, lekuk=.2, nok="genterabu", tebal=.4)
+        atap_batu(g, lw + .8, min(lw, d + dd) + .4, 4.6 if lw > 8 else 3.6, hh + .5, x=p, y=d / 2 - dd / 2, puncak=.3)
         g.tiang("emas", p, d / 2 - dd / 2, hh + (5.6 if lw > 8 else 4.6), .12, 1.2, n=6)
     for k in (-3.6, 0, 3.6):   # tiga lengkung pintu tengah
         g.kotak("putih", k, -2.05, 1.4, 2.8, .14, 3.4), g.kotak("terang", k, -2.12, 1.5, 2.1, .12, 3), g.tiang("putih", k, -2.1, 4.6, 1.4, .14, n=12)
@@ -148,9 +173,11 @@ def ishigaki(x0, x1, y, h=3.2):
     g.selesai()
 
 
-def yagura(x, y, s=1):
+def yagura(x, y, s=1, tinggi=0):
     """menara jaga putih bertingkat tiga di sudut istana"""
     g = G(x, y, 0, s)
+    if tinggi:
+        g.kotak("batu", 0, 3, 0, 12, 8, tinggi)
     g.kotak("batu", 0, 3, 0, 12, 8, 1.4)
     for i, (w, d, h) in enumerate(((10, 7, 4), (7.4, 5.4, 3.2), (5, 4, 2.8))):
         z = 1.4 + sum(q[2] + 1.2 for q in ((10, 7, 4), (7.4, 5.4, 3.2), (5, 4, 2.8))[:i])
@@ -198,90 +225,196 @@ def air_mancur(x, y):
     g.selesai()
 
 
+def shinkansen(X, Y, yaw, garis, z=2.6):
+    """kereta peluru di peron belakang stasiun: badan putih, hidung panjang"""
+    g = G(*W(X, Y), yaw, kelas="hias")
+    L, l, h = 64, 5, 5
+    g.kotak("beton2", 0, 0, 0, L + 180, 8, z)
+    g.kotak("putih", 0, 0, z + .5, L, l, h), g.kotak(garis, 0, 0, z + 1.5, L + .05, l + .1, .8), g.kotak(garis, 0, 0, z + h + .5, L, l - 1, .35)
+    for a in np.arange(-L / 2 + 2, L / 2 - 1, 2.1):
+        g.kotak("terang" if rakit.MALAM else "kacatua", a, 0, z + 3.3, 1.3, l + .12, 1.2)
+    cincin = [(L / 2 + 12 * t, l / 2 * (1 - t ** 2.2 * .75), z + .5 + .3 * t, z + .5 + h * (1 - .82 * t ** 1.3)) for t in np.linspace(0, 1, 8)]
+    v = [p for a, r, b0, b1 in cincin for p in ((a, -r, b0), (a, r, b0), (a, r * .8, b1), (a, -r * .8, b1))]
+    g.mesh("putih", v, [(k * 4 + j, k * 4 + 4 + j, k * 4 + 4 + (j + 1) % 4, k * 4 + (j + 1) % 4) for k in range(7) for j in range(4)] + [(28, 29, 30, 31)])
+    g.kotak("kacatua", L / 2 + 3.4, 0, z + 4, 2.2, l * .78, 1)
+    g.selesai()
+
+
+def gedung_marunouchi(X, Y, nama, toko):
+    """kaki batu krem bergaris lama 31 m berisi toko, menara kaca mundur di atasnya. toko = [(geser, lebar, tulisan, warna)]"""
+    g = G(*W(X, Y))
+    w, d, P, H = 28, 12, 8.4, 20.5
+    g.kotak("dakabu", 0, d / 2, 0, w + .6, d + .6, .3), g.kotak("krempucat", 0, d / 2, .3, w, d, P)
+    for a in np.linspace(-w / 2 + .6, w / 2 - .6, 11):   # pilar batu
+        g.kotak("batumuda", a, -.1, .3, .8, .5, P)
+    for a in np.linspace(-w / 2 + .6, w / 2 - .6, 11)[:-1] + 1.44:
+        g.kotak("terang", a, -.03, .5, 1.9, .16, 2.9)
+        for z in (4.9, 6.8):
+            g.kotak("terang" if rng.random() < (.6 if rakit.MALAM else .1) else "kacatua", a, -.03, z, 1.5, .16, 1.3)
+    g.kotak("batumuda", 0, d / 2, P + .3, w + .6, d + .6, .5)
+    for a, l, tulis, m in toko:
+        g.kotak(m, a, -.55, 3.5, l, .6, 1.25), g.tulis(tulis, a, -.9, 4.12, .95, "nputih", gemuk=.02)
+    tw, td = w - 5, d - 4
+    g.kotak("kacabiru", 0, d / 2 + .8, P + .8, tw, td, H - P)
+    for a in np.linspace(-tw / 2, tw / 2, 14):
+        g.kotak("krempucat", a, d / 2 + .8 - td / 2 - .1, P + .8, .42, .4, H - P)
+    for z in np.arange(P + 2.6, H + .6, 2.1):
+        g.kotak("krempucat", 0, d / 2 + .8, z, tw + .2, td + .2, .32)
+        for a in np.linspace(-tw / 2, tw / 2, 14)[:-1] + tw / 26:
+            if rng.random() < (.5 if rakit.MALAM else .05):
+                g.kotak("terang", a, d / 2 + .8 - td / 2 - .04, z - 1.7, 1.4, .1, 1.5)
+    g.kotak("krempucat", 0, d / 2 + .8, H + .8, tw + .5, td + .5, .9), g.kotak("dakabu", 0, d / 2 + 1, H + 1.7, tw * .6, td * .5, 1.2)
+    g.kotak("karet", 0, d / 2 + .8 - td / 2 - .5, H - 1.3, len(nama) * 1.5 + 1, .4, 1.9), g.tulis(nama, 0, d / 2 + .8 - td / 2 - .75, H - .35, 1.3, "nputih")
+    g.selesai()
+    cahaya(X - 8, Y - 4, 4, 500), cahaya(X + 8, Y - 4, 4, 500)
+
+
+def gedung_sudut(X, Y, w, nama, warna, dinding="putih"):
+    """gedung lima lantai di samping alun-alun, jendela kotak berderet"""
+    g = G(*W(X, Y))
+    d, H = 11, 12
+    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak(dinding, 0, d / 2, .3, w, d, H)
+    g.kotak("terang", 0, -.04, .5, w - 1, .16, 2.9)
+    for a in np.linspace(-w / 2 + .5, w / 2 - .5, 7):
+        g.kotak(dinding, a, -.12, .3, .5, .3, 3.3)
+    for z in (5.4, 7.7, 10):
+        for a in np.linspace(-w / 2 + 1.5, w / 2 - 1.5, 7):
+            g.kotak("terang" if rng.random() < (.5 if rakit.MALAM else .08) else "kacatua", a, -.04, z, 1.5, .14, 1.5)
+    g.kotak(warna, 0, -.35, 3.6, w + .3, .6, 1.4), g.tulis(nama, 0, -.7, 4.3, 1.05, "nputih", gemuk=.02)
+    atap_datar(g, w, d, H + .3)
+    for a in (-4, 1, 5):
+        ac(g, a, 6, H + .6)
+    g.selesai(), cahaya(X, Y - 4, 4, 500)
+
+
+def nijubashi(X, Y, L=30):
+    """jembatan batu dua lengkung di muka gerbang istana, pagar batu dan lampu perunggu"""
+    g = G(*W(X, Y), kelas="hias")
+    l, zd, n = 6, 5, 60
+    for i in range(n):
+        a = -L / 2 + (i + .5) * L / n
+        bawah = -1
+        for c in (-L / 4 + .6, L / 4 - .6):
+            u = (a - c) / 5.7
+            if abs(u) < 1:
+                bawah = -.6 + 4.3 * math.sqrt(1 - u * u)
+        g.kotak("batumuda", a, 0, bawah, L / n + .01, l, zd - bawah)
+    for c in (-L / 4 + .6, L / 4 - .6):   # batu lengkung
+        for t in np.linspace(.06, math.pi - .06, 15):
+            g.kotak("batu", c + 5.9 * math.cos(t), -l / 2 - .04, -.6 + 4.5 * math.sin(t) - .3, .75, .2, .75)
+    g.kotak("batu", 0, -l / 2 - .5, -1, 2.6, 1.4, 3.4)
+    for s in (-1, 1):
+        g.kotak("batu", 0, s * (l / 2), zd, L, .5, .35), g.kotak("batumuda", 0, s * (l / 2), zd + 1.3, L, .5, .3)
+        for a in np.arange(-L / 2 + .6, L / 2, 1.1):
+            g.kotak("batumuda", a, s * (l / 2), zd + .3, .35, .35, 1.05)
+        for a in (-L / 2, 0, L / 2):
+            g.kotak("batu", a, s * (l / 2), zd, 1.1, 1.1, 2), g.tiang("tembagatua", a, s * (l / 2), zd + 2, .16, 2, n=6), g.gumpal("terang", a, s * (l / 2), zd + 4.4, .55, 1, 0, 8)
+    g.selesai()
+    cahaya(X - 8, Y - 5, 14, 330), cahaya(X + 8, Y - 5, 14, 330)
+
+
+def paviliun_kafe(X, Y):
+    """kafe kaca di taman air mancur"""
+    g = G(*W(X, Y))
+    w, d = 11, 5.5
+    g.kotak("batumuda", 0, d / 2, 0, w + 1, d + 1, .3), g.kotak("terang" if rakit.MALAM else "kacabiru", 0, d / 2, .3, w, d, 3.9)
+    for a in np.linspace(-w / 2, w / 2, 8):
+        g.kotak("putih", a, -.06, .3, .22, .22, 3.9)
+    g.kotak("putih", 0, d / 2 - .8, 4.2, w + 2, d + 2.4, .55)
+    g.kotak("hijautoko", 0, -1.95, 3.5, 9, .3, 1.35), g.tulis("噴水カフェ", 0, -2.15, 4.18, 1, "nputih", gemuk=.02)
+    g.selesai(), cahaya(X, Y - 4, 3, 450)
+
+
 def otemachi():
     bahan_neon()
     m = rakit.MALAM
-    bahan("bata", "#b0533b", .8, .12), bahan("genterabu", "#5f6670", .5, .08, logam=.2), bahan("gentergelap", "#454b55", .6, .1)
+    bahan("bata", "#ad4b35", .8, .12), bahan("genterabu", "#5f6670", .5, .08, logam=.2), bahan("gentergelap", "#454b55", .6, .1), bahan("tembagatua", "#4f8f80", .6, .1), bahan("beton2", "#d6dade", .8, .04)
     bahan("kacabiru", "#7aa7c4" if not m else "#33506b", .1, .06, logam=.2)
     ginkgo = "daunm" if rakit.MUSIM == "semi" else pohon_musim("ginkgo")
+    P = lambda *p: [W(*k) for k in p]
     t = Tanah("rumput")
-    t.poli("beton", [(46, -5), (105, -5), (105, 30), (46, 30)])
-    t.poli("air", [(-5, 17.5), (44, 17.5), (47, 20), (47.5, 27), (44, 29.5), (-5, 29.5)])
-    t.jalan("kerikil", [(-4, 33), (20, 33), (44, 32.5), (49, 30)], 3)
-    t.poli("ubin", [(48, 33), (105, 33), (105, 56), (48, 56)])
-    for x0, x1 in ((58, 67), (83, 92)):
-        t.poli("ubin", [(x0, 44), (x1, 44), (x1, 51), (x0, 51)], 0)   # hapus ubin: rumput dasar tampak
-    t.jalan("ubin", [(55, 50), (40, 42), (22, 33.5)], 9)
-    t.jalan("batu", [(54, 49.5), (40, 42), (24, 34)], 2.6)
-    t.poli("trotoar", [(-5, 54.5), (105, 54.5), (105, 57.5), (-5, 57.5)])
-    t.poli("aspal", [(-5, 57.5), (105, 57.5), (105, 63.5), (-5, 63.5)])
-    t.poli("trotoar", [(-5, 63.5), (105, 63.5), (105, 105), (-5, 105)])
-    t.poli("trotoar", [(36, 72), (66, 72), (66, 89), (36, 89)], 0), t.poli("ubin", [(36, 72), (66, 72), (66, 89), (36, 89)])
-    t.elips("air", 51, 80.5, 6, 3.6)
-    garis_putus(t, [(-3, 60.5), (103, 60.5)])
-    zebra(t, (26, 57.2), (26, 63.8), 4), zebra(t, (74, 57.2), (74, 63.8), 4)
-    t.bangun(2500)
+    petak = lambda X0, Y0, X1, Y1: P((X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1))
+    t.poli("trotoar", petak(-120, -26, 120, 125))
+    def ganti(jenis, q):   # ubin dan rumput digambar di bawah trotoar: trotoarnya dilubangi dulu
+        t.poli("trotoar", q, 0), (jenis != "rumput" and t.poli(jenis, q))
+    t.poli("beton", petak(-120, 54, 120, 125))
+    ganti("ubin", petak(-36, 1, 36, 43)), ganti("ubin", petak(-13, -13, 13, 1))   # alun-alun Marunouchi, Gyoko-dori
+    for s in (-1, 1):   # halaman rumput alun-alun
+        q = petak(min(s * 13, s * 32), 11, max(s * 13, s * 32), 32)
+        t.poli("ubin", q, 0)
+    t.poli("batu", petak(-6, -13, 6, 43)), t.poli("ubin", petak(-6, -13, 6, 43), 0)
+    t.poli("aspal", petak(-120, -23, 120, -14))   # Hibiya-dori
+    garis_putus(t, P((-100, -18.5), (100, -18.5)))
+    zebra(t, W(0, -22.6), W(0, -14.4), 9), zebra(t, W(-39, -22.6), W(-39, -14.4), 4), zebra(t, W(48, -22.6), W(48, -14.4), 4)
+    t.poli("ubin", petak(-14.5, -90, 14.5, -26)), t.poli("batu", petak(-6, -90, 6, -26)), t.poli("ubin", petak(-6, -90, 6, -26), 0)
+    # parit Wadakura (kiri) dan Babasaki (kanan)
+    t.poli("air", petak(-130, -37, -19, -28)), t.poli("air", petak(-53, -100, -45, -33)), t.poli("air", petak(-130, -100, -49, -59))
+    t.poli("air", petak(19, -37, 130, -28)), t.poli("air", petak(27, -100, 130, -47))
+    t.poli("ubin", petak(-43, -72, -17, -39)), t.poli("air", petak(-43, -72, -17, -39), 0)   # taman air mancur
+    t.elips("air", *W(-30, -57.5), 6, 3.6)
+    t.poli("kerikil", petak(15, -45, 100, -40)), t.poli("kerikil", petak(16, -72, 23, -40))
+    t.poli("trotoar", petak(-120, -28, 120, -23))
+    t.bangun(2600)
 
-    # istana di seberang parit: hutan, tembok batu, menara jaga
-    for x, y, s in ((3, 6, 1), (10, 3, 1.1), (30, 4, 1.1), (37, 9, 1), (43, 4, 1), (5, 13, .9), (40, 14, .9), (14, 11, .9)):
-        b.matsu(x, y, s)
-    b.pohon(34, 13, pohon_musim("daun"), .9), b.pohon(24, 2, pohon_musim("daun"), 1)
-    yagura(22, 12.5, .95)
-    ishigaki(-5, 46, 17.6)
-    # tepi parit: pinus hitam Kokyo Gaien dan sakura
-    for x, y, s in ((3, 37.5, .95), (12, 36, 1), (33, 37.5, .9), (40, 36, .95), (6, 30.5, .75), (17, 30.5, .8), (31, 30.5, .75), (44, 33.5, .8)):
-        b.matsu(x, y, s)
-    b.pohon(23, 30, pohon_musim("sakura"), .8)
-    # Gyoko-dori: dua deret ginkgo
-    for k in range(6):
-        u = k / 5
-        x, y = 51 - u * 25, 46.6 - u * 11.6
-        b.pohon(x - 1.6, y - 4.2, ginkgo, .62), b.pohon(x + 1.4, y + 4.2, ginkgo, .62)
-    lampu_taman([(50, 40.5), (37, 34.6), (44, 48), (31, 42.5)])
+    # Yaesu di belakang rel: menara kembar GranTokyo dan gedung lain
+    for X, w, h, kc in ((-82, 16, 20, "kacatua"), (-56, 15, 34, "kacabiru"), (-30, 15, 16, "kacatua"), (-5, 18, 13, "kacabiru"), (21, 15, 17, "kacatua"), (50, 15, 34, "kacabiru"), (80, 16, 22, "kacatua")):
+        menara_kaca(*W(X, 88), w, 9, h, kaca=kc)
+    shinkansen(-6, 78, 0, "hijautoko"), shinkansen(-27, 69, 180, "birutua")
+    for s in (-1, 1):   # atap peron
+        g = G(*W(s * 80, 59.5), kelas="hias")
+        g.kotak("beton2", 0, 0, 0, 52, 5, 2.4), g.kotak("genterabu", 0, 0, 7.4, 52, 5.6, .5), g.kotak("putih", 0, -2.8, 7.2, 52, .2, .5)
+        for a in np.arange(-24, 25, 6):
+            g.tiang("putih", a, 0, 2.4, .25, 5, n=6)
+        g.selesai(), cahaya(s * 72, 57, 6, 400)
+    x0, y = W(-50, 43)
+    stasiun_tokyo(50, y, x0, W(50, 43)[0])
+    gedung_sudut(-81.5, 12, 14, "大手町書店", "birutua", "krempucat"), gedung_sudut(81.5, 12, 14, "郵便局ビル", "tomat")
+    gedung_marunouchi(-59, 1, "シロセ丸の内ビル", ((0, 13, "オフィス受付", "karet"),))
+    gedung_marunouchi(59, 1, "丸の内プラザ", ((-7.5, 9, "パン屋", "merahtoko"), (6.5, 12, "レストラン", "gelapkayu")))
 
-    # gedung kaca Marunouchi di belakang stasiun
-    for x, y, w, h, nm, kc in ((53, 12, 14, 40, None, "kacabiru"), (68, 6, 16, 46, None, "kacatua"), (84, 9, 15, 42, None, "kacabiru"), (98, 16, 12, 34, None, "kacatua")):
-        menara_kaca(x, y, w, 10, h, nm, kaca=kc)
-    # menara kantor Otemachi di kiri jalan
-    menara_kaca(8, 51.5, 18, 10, 22, "シロセ大手町タワー", kaca="kacatua")
-    stasiun_tokyo(75, 37.5, 52, 98)
-    # alun-alun Marunouchi
-    for x in (62.5, 87.5):
-        for y in (45, 50):
-            b.semak(x - 4.5, y, .8), b.semak(x + 4.5, y, .8)
-    for x in (54, 96):
-        b.pohon(x, 53, pohon_musim("daun"), .7)
-    lampu_taman([(69, 45), (81, 45), (69, 53), (81, 53), (53, 44), (97, 44)])
-    for x in (63, 87):
-        b.bangku(x, 53.2)
-    pos_polisi(44, 52.5)
+    # alun-alun
+    for s in (-1, 1):
+        for X, Y, j in ((17, 29, "daun"), (28, 29, "sakura"), (28, 15, "daun")):
+            b.pohon(*W(s * X, Y), pohon_musim(j), .7)
+        for X, Y in ((15, 13), (22, 13), (30, 22), (15, 21)):
+            b.semak(*W(s * X, Y), .8)
+        b.bangku(*W(s * 22, 9.4))
+        b.pohon(*W(s * 41, 6), pohon_musim("daun"), .7)
+    pos_polisi(*W(42, -9.5))
+    # Gyoko-dori: dua deret ginkgo sampai ke parit
+    for s in (-1, 1):
+        for Y in (-4, -32, -41, -50, -59):
+            b.pohon(*W(s * 11.2, Y), ginkgo, .68)
+    kota.SKALA = 1.0
+    lampu_taman([W(X, Y) for X, Y in ((-10, 36), (10, 36), (-9, 8), (9, 8), (-34, 36), (34, 36), (-8.5, -27), (8.5, -27), (-8.5, -46), (8.5, -46), (-66, -8), (66, -8), (-29.6, -51), (22.5, -55))])
+    pintu_metro(*W(-25, -12.4)), halte(*W(26, -10.5), .8, tujuan="東京駅丸の内")
 
-    # selatan jalan: pintu metro, halte, gedung rendah
-    pintu_metro(20, 69)
-    halte(56, 68.5, .8, tujuan="東京駅丸の内")
-    g = G(89, 70)
-    w, d = 20, 10
-    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak("dindingputih", 0, d / 2, .3, w, d, 9.5)
-    g.kotak("kacabiru", 0, -.04, 4.4, w - 1, .14, 4.6)
-    for a in np.linspace(-w / 2 + .5, w / 2 - .5, 9):
-        g.kotak("logam", a, -.14, .3, .16, .16, 9)
-    g.kotak("terang", 0, -.04, .5, w - 1, .16, 3.2), g.kotak("hijautoko", 0, -.3, 3.6, w + .3, .5, 1), g.tulis("シロセテラス", 0, -.6, 4.1, .8, "nputih")
-    atap_datar(g, w, d, 9.8)
-    for a in (-6, 0, 6):
-        ac(g, a, 6, 10.1)
+    # Wadakura: jembatan kayu, kolam air mancur, kafe
+    b.jembatan(*W(-34, -39), w=7, p=12.5, naik=.5, merah=False)
+    X, Y = -30, -57.5
+    air_mancur(*W(X, Y))
+    g = G(*W(X, Y), kelas="hias")
+    for k in range(10):   # pancaran tinggi
+        a = k * math.pi / 5
+        g.tabung("kacabening", [(math.cos(a) * 5.6, math.sin(a) * 3.1, .2), (math.cos(a) * 5.5, math.sin(a) * 3, 3), (math.cos(a) * 4.9, math.sin(a) * 2.7, 3.7), (math.cos(a) * 4.3, math.sin(a) * 2.4, 2.8)], .13, 5)
     g.selesai()
-    for x, y in ((6, 70), (34, 69), (38, 88), (64, 88), (71, 72)):
-        b.pohon(x, y, pohon_musim("sakura" if x < 50 else "daun"), .72)
-    for x, y in ((38, 75), (64, 75), (30, 93), (60, 94), (82, 93)):
-        b.semak(x, y, .85, "azalea")
-    for x in (41, 61):
-        b.bangku(x, 84, 0)
-    air_mancur(51, 80.5)
-    # deret toko rendah Marunouchi di tepi bawah
-    for x, w, dd, gy, nm in ((9, 16, "bata", "kotak", ("丸の内カフェ", "hijautoko", "nputih")), (26, 13, "krempucat", "kaca", ("書店", "birutua", "nputih")),
-                             (77, 14, "krempucat", "kotak", ("パン屋", "merahtoko", "nputih")), (93, 15, "bata", "kaca", ("レストラン", "gelapkayu", "nkuning"))):
-        gedung_kota(x, 88.5, w, 9, 3, dd, gy, nm)
-    lampu_taman([(12, 66), (40, 66), (72, 66), (100, 66), (2, 66), (86, 66)])
-    for x, y, p in ((51, 84, 1100), (20, 80, 600)):
-        X, Y = dunia(x, y)
-        rakit.LAMPU.append((X, Y, 6, p, (1, .72, .45)))
+    paviliun_kafe(-24, -46)
+    for X, Y, j in ((-41, -46, "sakura"), (-19, -62.5, "sakura"), (-41, -64, "daun")):
+        b.pohon(*W(X, Y), pohon_musim(j), .66)
+    b.bangku(*W(-35, -50))
+    # menara Tatsumi di sudut parit
+    ishigaki(-20, W(-53, -57)[0], W(-60, -57)[1], 3.4), yagura(*W(-60.5, -53.5), .86, 4)
+    for X, Y in ((-71, -46), (-57, -41.5)):
+        b.matsu(*W(X, Y), .75)
+    # Kokyo Gaien: pinus hitam di tepi parit Babasaki
+    for X, Y, s in ((28, -40, .72), (38, -43.5, .66), (47, -40, .74), (57, -43, .68), (67, -40, .72), (20, -66, .7)):
+        b.matsu(*W(X, Y), s)
+    # Nijubashi
+    nijubashi(41, -54.5)
+    g = G(*W(24.5, -58), kelas="solid")
+    g.kotak("batu", 0, 3.5, -1, 4, 9, 3.4), g.kotak("batu", 1, 3.5, 2.4, 2.4, 8, 2.4)
+    g.selesai()
+    ishigaki(W(56, -59)[0], 120, W(60, -59)[1], 5), yagura(*W(64, -55), .72, 7)
+    for X in (-24, 0, 24):
+        cahaya(X, 30, 7, 700)
+    cahaya(-58, -59, 15, 700), cahaya(61, -60, 15, 600)
