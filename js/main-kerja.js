@@ -1,6 +1,6 @@
 /* MAIN · KERJA — シゴト di pulau SSW: atasan minta barang dalam bahasa Jepang, pemain mengambilkan peti yang benar. Kosakata per bidang. Panggung: main-mesin.js. */
-import { THREE, V, bunyi, campur, cat, dariPersen, donat, furi, kanvas, kotak, kumpul, pilihAcak, tabung, ucapkan } from "./main-mesin.js?v=tokyo4";
-import { dunia } from "./main-wahana.js?v=tokyo4";
+import { THREE, V, bunyi, campur, cat, dariPersen, donat, furi, kanvas, kotak, kumpul, pilihAcak, tabung, ucapkan } from "./main-mesin.js?v=tokyo5";
+import { dunia } from "./main-wahana.js?v=tokyo5";
 
 /* tiap barang: emoji | Jepang[furigana] | arti */
 const B = (s) => s.split(";").map(a => a.split("|").map(x => x.trim()));

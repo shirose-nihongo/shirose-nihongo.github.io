@@ -4,12 +4,12 @@
  *   ciri (huruf, boleh digabung): "h" bisa dihangatkan, "s" diberi sumpit, "p" diberi sendok, "b" bukan makanan
  *   id bahan (opsional): kunci BAHAN di dunia-kulkas.js; sesudah dibayar barangnya masuk kulkas
  * Harga = harga termasuk pajak: makanan 8% (dibawa pulang), lainnya 10%. Makan di dalam konbini: makanan siap santap kena 10%. */
-import { TOKO_GEDUNG } from "./dunia-gedung.js?v=tokyo4";
+import { TOKO_GEDUNG } from "./dunia-gedung.js?v=tokyo5";
 import { BAHAN, tambah } from "./dunia-kulkas.js?v=20261234a";
 import { SKRIP } from "./dunia-cakap.js?v=20261230h";
-import { furi } from "./dunia-label.js?v=tokyo4";
-import { kana } from "./dunia-kata.js?v=tokyo4";
-import { immerse } from "./dunia-hidup.js?v=tokyo4";
+import { furi } from "./dunia-label.js?v=tokyo5";
+import { kana } from "./dunia-kata.js?v=tokyo5";
+import { immerse } from "./dunia-hidup.js?v=tokyo5";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 
 /* bahan masak: [id BAHAN, harga, kemasan] -> barang rak biasa dengan id bahan di kolom ke-6 */
