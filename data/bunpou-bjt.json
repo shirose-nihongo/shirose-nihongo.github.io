@@ -5,7 +5,7 @@
     "arti": "berkontribusi pada",
     "mirip": "≒ 役に立つ (lebih resmi)",
     "penjelasan": "Sering dipakai di laporan hasil; sasarannya ditandai に, bukan を.",
-    "rumus": "N + に貢献する",
+    "rumus": "KB + に貢献する",
     "contoh": "海外事業が売り上げの増加に貢献した。",
     "arti_contoh": "Bisnis luar negeri berkontribusi pada kenaikan penjualan."
   },
@@ -15,7 +15,7 @@
     "arti": "bisa saja, bukan tidak mungkin",
     "mirip": "≒ 〜かもしれない",
     "penjelasan": "Setuju setengah hati; dipakai saat memberi celah dalam negosiasi.",
-    "rumus": "V-nai + くもない",
+    "rumus": "KKない + くもない",
     "contoh": "条件次第では、引き受けなくもないです。",
     "arti_contoh": "Tergantung syaratnya, bisa saja kami terima."
   },
@@ -25,7 +25,7 @@
     "arti": "kalau ... sih masih wajar",
     "mirip": "≒ 〜なら別だけど",
     "penjelasan": "Membandingkan kasus yang bisa dimaklumi dengan kenyataan yang tidak bisa.",
-    "rumus": "N / V-biasa + なら + いざしらず",
+    "rumus": "KB / KK biasa + なら + いざしらず",
     "contoh": "新人ならいざしらず、ベテランがこんなミスをするとは。",
     "arti_contoh": "Kalau anak baru sih wajar, ini senior kok salah begini."
   },
@@ -35,7 +35,7 @@
     "arti": "tidak lain adalah",
     "mirip": "≒ まさに〜だ",
     "penjelasan": "Menegaskan satu-satunya sebab atau inti; bernada resmi.",
-    "rumus": "N + にほかならない",
+    "rumus": "KB + にほかならない",
     "contoh": "成功は皆様の努力の成果にほかなりません。",
     "arti_contoh": "Keberhasilan ini tidak lain berkat usaha Anda semua."
   },
@@ -45,7 +45,7 @@
     "arti": "melonjak drastis",
     "mirip": "≒ ぐんと／すごく",
     "penjelasan": "Untuk kemajuan atau kenaikan besar, bukan penurunan kecil.",
-    "rumus": "飛躍的に + V",
+    "rumus": "飛躍的に + KK",
     "contoh": "新システムで作業効率が飛躍的に上がった。",
     "arti_contoh": "Efisiensi kerja melonjak berkat sistem baru."
   },
@@ -55,7 +55,7 @@
     "arti": "tidak terelakkan",
     "mirip": "≒ 避けられない",
     "penjelasan": "Gaya tulisan resmi; biasanya untuk hal yang buruk.",
-    "rumus": "N + は不可避だ",
+    "rumus": "KB + は不可避だ",
     "contoh": "このままでは計画の延期は不可避だ。",
     "arti_contoh": "Kalau begini, penundaan rencana tidak terelakkan."
   },
@@ -65,7 +65,7 @@
     "arti": "tergantung pada",
     "mirip": "≒ 〜次第で",
     "penjelasan": "Versi kaku dari 次第; hasil berubah mengikuti N.",
-    "rumus": "N(の) + いかんで",
+    "rumus": "KB(の) + いかんで",
     "contoh": "交渉の進め方いかんで、結果は変わります。",
     "arti_contoh": "Hasilnya tergantung cara negosiasinya."
   },
@@ -75,7 +75,7 @@
     "arti": "dikhawatirkan",
     "mirip": "≒ 心配される",
     "penjelasan": "Untuk risiko di berita atau laporan; lebih objektif daripada 心配.",
-    "rumus": "N + が懸念される",
+    "rumus": "KB + が懸念される",
     "contoh": "原材料の不足が懸念されています。",
     "arti_contoh": "Kekurangan bahan baku dikhawatirkan."
   },
@@ -85,7 +85,7 @@
     "arti": "walaupun, tapi",
     "mirip": "≒ 〜けど (lebih resmi)",
     "penjelasan": "Sudah terjadi, tetapi hasilnya tidak sesuai harapan.",
-    "rumus": "V・A biasa + ものの",
+    "rumus": "KK / KSい biasa + ものの",
     "contoh": "引き受けたものの、間に合うか不安です。",
     "arti_contoh": "Sudah saya sanggupi, tapi saya ragu bisa keburu."
   },
@@ -95,7 +95,7 @@
     "arti": "terpaksa",
     "mirip": "≒ 〜するしかなくなる",
     "penjelasan": "Terpaksa karena keadaan luar, bukan kemauan sendiri.",
-    "rumus": "N + を余儀なくされる",
+    "rumus": "KB + を余儀なくされる",
     "contoh": "台風で工場は操業停止を余儀なくされた。",
     "arti_contoh": "Pabrik terpaksa berhenti beroperasi karena topan."
   },
@@ -105,7 +105,7 @@
     "arti": "sedang kehabisan",
     "mirip": "≒ 今ありません (lebih sopan)",
     "penjelasan": "Khas untuk kartu nama atau stok yang sedang habis.",
-    "rumus": "N + を切らしております",
+    "rumus": "KB + を切らしております",
     "contoh": "申し訳ございません、名刺を切らしております。",
     "arti_contoh": "Mohon maaf, kartu nama saya sedang habis."
   },
@@ -115,7 +115,7 @@
     "arti": "saya kurang tahu (sopan)",
     "mirip": "≒ わかりません (ke pelanggan)",
     "penjelasan": "かねる berarti sulit dilakukan; bentuknya positif tapi artinya negatif.",
-    "rumus": "V-masu + かねます",
+    "rumus": "KKます (buang ます) + かねます",
     "contoh": "その件は私ではわかりかねます。",
     "arti_contoh": "Soal itu saya kurang tahu."
   },
@@ -135,7 +135,7 @@
     "arti": "menggodok rancangan",
     "mirip": "≒ よく話し合って直す",
     "penjelasan": "Rancangan dibahas berkali-kali sebelum diajukan.",
-    "rumus": "N(案) + を揉む",
+    "rumus": "KB(案) + を揉む",
     "contoh": "この案は会議の前にもう少し揉みましょう。",
     "arti_contoh": "Kita godok lagi usulan ini sebelum rapat."
   },
@@ -155,7 +155,7 @@
     "arti": "secara kasar, garis besar",
     "mirip": "≒ だいたい",
     "penjelasan": "Ragam santai; hati-hati memakainya kepada pelanggan.",
-    "rumus": "ざっくり(と) + V",
+    "rumus": "ざっくり(と) + KK",
     "contoh": "まず、ざっくりと費用を出してください。",
     "arti_contoh": "Hitung dulu biayanya secara kasar."
   },
@@ -165,7 +165,7 @@
     "arti": "mencari-cari jalan",
     "mirip": "≒ 探す",
     "penjelasan": "Mencari solusi yang belum jelas dengan coba-coba.",
-    "rumus": "N + を模索する",
+    "rumus": "KB + を模索する",
     "contoh": "新しい販売方法を模索しています。",
     "arti_contoh": "Kami sedang mencari cara penjualan baru."
   },
@@ -175,7 +175,7 @@
     "arti": "menurunkan jadi bentuk konkret",
     "mirip": "≒ 具体的にする",
     "penjelasan": "Mengubah ide abstrak menjadi rencana yang bisa dijalankan.",
-    "rumus": "N + に落とし込む",
+    "rumus": "KB + に落とし込む",
     "contoh": "このアイデアを行動計画に落とし込んでください。",
     "arti_contoh": "Turunkan ide ini jadi rencana aksi."
   },
@@ -185,7 +185,7 @@
     "arti": "sengaja, justru memilih",
     "mirip": "≒ わざと (tanpa kesan jahil)",
     "penjelasan": "Berani memilih hal yang biasanya dihindari, dengan alasan.",
-    "rumus": "あえて + V",
+    "rumus": "あえて + KK",
     "contoh": "今回はあえて値下げをしません。",
     "arti_contoh": "Kali ini kami sengaja tidak menurunkan harga."
   },
@@ -195,7 +195,7 @@
     "arti": "berspesialisasi pada",
     "mirip": "≒ 〜だけに力を入れる",
     "penjelasan": "Fokus sempit pada satu bidang atau target.",
-    "rumus": "N + に特化する",
+    "rumus": "KB + に特化する",
     "contoh": "当社は女性向けの商品に特化しています。",
     "arti_contoh": "Perusahaan kami fokus pada produk untuk wanita."
   },
@@ -205,7 +205,7 @@
     "arti": "memperhatikan sekeliling",
     "mirip": "≒ よく気をつける",
     "penjelasan": "Memperhatikan banyak hal atau orang sekaligus.",
-    "rumus": "N + に目を配る",
+    "rumus": "KB + に目を配る",
     "contoh": "リーダーは部下の様子に目を配る必要がある。",
     "arti_contoh": "Pemimpin perlu memperhatikan kondisi bawahan."
   },
@@ -215,7 +215,7 @@
     "arti": "menampung aspirasi",
     "mirip": "≒ 意見を聞いて生かす",
     "penjelasan": "Atasan menangkap pendapat dari bawah untuk ditindaklanjuti.",
-    "rumus": "N(声) + をくみ上げる",
+    "rumus": "KB(声) + をくみ上げる",
     "contoh": "現場の声をくみ上げる仕組みが必要です。",
     "arti_contoh": "Perlu sistem untuk menampung suara lapangan."
   },
@@ -345,7 +345,7 @@
     "arti": "mohon tidak melakukan",
     "mirip": "≒ しないでください (ke pelanggan)",
     "penjelasan": "Larangan halus untuk pengumuman dan layanan.",
-    "rumus": "N の／お〜は + お控えください",
+    "rumus": "KB の／お〜は + お控えください",
     "contoh": "館内での撮影はお控えください。",
     "arti_contoh": "Mohon tidak memotret di dalam gedung."
   },
@@ -375,7 +375,7 @@
     "arti": "dianggap batal",
     "mirip": "≒ 取り消す／断る",
     "penjelasan": "Membatalkan atau menolak tawaran secara tidak langsung.",
-    "rumus": "N は + なかったことにする",
+    "rumus": "KB は + なかったことにする",
     "contoh": "今回のお話はなかったことにしてください。",
     "arti_contoh": "Mohon pembicaraan kali ini dianggap batal."
   },
@@ -385,7 +385,7 @@
     "arti": "buntu, tak bertemu",
     "mirip": "≒ 意見が合わないまま",
     "penjelasan": "Perundingan jalan terus tapi posisi tidak mendekat.",
-    "rumus": "N は平行線だ",
+    "rumus": "KB は平行線だ",
     "contoh": "価格の話し合いは平行線のままだ。",
     "arti_contoh": "Pembahasan harga masih buntu."
   },
@@ -405,7 +405,7 @@
     "arti": "setidaknya sekadar",
     "mirip": "≒ 〜だけは",
     "penjelasan": "Menunjukkan hal minimal yang ingin dilakukan.",
-    "rumus": "N + だけでも",
+    "rumus": "KB + だけでも",
     "contoh": "ご挨拶だけでもと思い、伺いました。",
     "arti_contoh": "Saya mampir sekadar untuk menyapa."
   },
@@ -415,7 +415,7 @@
     "arti": "menerima, meminta",
     "mirip": "≒ もらう (merendah)",
     "penjelasan": "Kenjougo untuk barang, waktu, atau pendapat dari pihak lain.",
-    "rumus": "N + を頂戴する",
+    "rumus": "KB + を頂戴する",
     "contoh": "少々お時間を頂戴できますでしょうか。",
     "arti_contoh": "Boleh minta waktunya sebentar?"
   },
@@ -425,7 +425,7 @@
     "arti": "mohon dimaklumi",
     "mirip": "≒ 許してください (resmi)",
     "penjelasan": "Meminta maklum atau menolak permintaan yang tak bisa dipenuhi.",
-    "rumus": "N(の点)は + ご容赦ください",
+    "rumus": "KB(の点)は + ご容赦ください",
     "contoh": "これ以上の値引きはご容赦ください。",
     "arti_contoh": "Mohon maklum, diskon tidak bisa ditambah."
   },
@@ -465,7 +465,7 @@
     "arti": "lumayan",
     "mirip": "≒ まあまあ (sedikit lebih baik)",
     "penjelasan": "Cukup baik walau belum istimewa.",
-    "rumus": "まずまず + だ／の + N",
+    "rumus": "まずまず + だ／の + KB",
     "contoh": "今月の売り上げはまずまずです。",
     "arti_contoh": "Penjualan bulan ini lumayan."
   },
@@ -505,7 +505,7 @@
     "arti": "dibuat susah oleh",
     "mirip": "≒ 〜にとても困る",
     "penjelasan": "Pasif gangguan; yang menyusahkan ditandai に.",
-    "rumus": "N + に泣かされる",
+    "rumus": "KB + に泣かされる",
     "contoh": "今年は円安に泣かされました。",
     "arti_contoh": "Tahun ini kami dibuat susah oleh yen lemah."
   },
@@ -525,7 +525,7 @@
     "arti": "bukan saatnya untuk",
     "mirip": "≒ 〜する余裕はない",
     "penjelasan": "Keadaan tidak memungkinkan hal itu sama sekali.",
-    "rumus": "N / V-辞書形 + どころではない",
+    "rumus": "KB / KKる + どころではない",
     "contoh": "忙しくて、旅行どころではない。",
     "arti_contoh": "Saking sibuknya, bukan saatnya liburan."
   },
@@ -535,7 +535,7 @@
     "arti": "sangat, keterlaluan",
     "mirip": "≒ とても〜だ (negatif)",
     "penjelasan": "Penekanan keras, hampir selalu untuk hal buruk.",
-    "rumus": "な-adj(こと) + 極まりない",
+    "rumus": "KSな(こと) + 極まりない",
     "contoh": "その対応は失礼極まりない。",
     "arti_contoh": "Penanganan itu sangat tidak sopan."
   },
@@ -555,7 +555,7 @@
     "arti": "mau tak mau harus",
     "mirip": "≒ 〜しなければならない (terpaksa)",
     "penjelasan": "Terpaksa walau tak ingin; する menjadi せざるを得ない.",
-    "rumus": "V-nai(tanpa ない) + ざるを得ない",
+    "rumus": "KKない (buang ない) + ざるを得ない",
     "contoh": "予算不足で、中止せざるを得ない。",
     "arti_contoh": "Karena anggaran kurang, terpaksa dibatalkan."
   },
@@ -575,7 +575,7 @@
     "arti": "keterlaluan, tak bisa diterima",
     "mirip": "≒ 絶対に許せない",
     "penjelasan": "Kecaman sangat keras; jangan dipakai sembarangan.",
-    "rumus": "N は言語道断だ",
+    "rumus": "KB は言語道断だ",
     "contoh": "確認せずに発送するなど言語道断だ。",
     "arti_contoh": "Mengirim tanpa mengecek itu keterlaluan."
   },
@@ -585,7 +585,7 @@
     "arti": "selama tidak",
     "mirip": "≒ 〜なければ (ditekankan)",
     "penjelasan": "Selama syarat itu belum terjadi, keadaan tetap.",
-    "rumus": "V-nai + 限り",
+    "rumus": "KKない + 限り",
     "contoh": "上司の許可がない限り、値引きできません。",
     "arti_contoh": "Selama atasan tak mengizinkan, tak bisa diskon."
   },
@@ -605,7 +605,7 @@
     "arti": "membaca sekilas, memeriksa",
     "mirip": "≒ ざっと読む／確認する",
     "penjelasan": "Umum untuk meminta orang memeriksa dokumen.",
-    "rumus": "N + に目を通す",
+    "rumus": "KB + に目を通す",
     "contoh": "会議の前に資料に目を通してください。",
     "arti_contoh": "Tolong baca materinya sebelum rapat."
   },
@@ -625,7 +625,7 @@
     "arti": "mematangkan pembicaraan",
     "mirip": "≒ 細かいことまで決める",
     "penjelasan": "Sepakat garis besar, lalu rincian difinalkan.",
-    "rumus": "N(話／詳細) + を詰める",
+    "rumus": "KB(話／詳細) + を詰める",
     "contoh": "条件の詳細はこれから詰めましょう。",
     "arti_contoh": "Detail syaratnya kita matangkan sekarang."
   },
@@ -635,7 +635,7 @@
     "arti": "memberi bonus atau potongan tambahan",
     "mirip": "≒ 少しおまけする",
     "penjelasan": "Menambah sedikit keuntungan untuk lawan transaksi.",
-    "rumus": "N に色をつける",
+    "rumus": "KB に色をつける",
     "contoh": "今回は少し色をつけておきます。",
     "arti_contoh": "Kali ini kami beri tambahan sedikit."
   },
@@ -645,7 +645,7 @@
     "arti": "baik, dimengerti",
     "mirip": "≒ わかりました (ke atasan atau klien)",
     "penjelasan": "Jawaban aman di kantor; 了解 kurang sopan ke atasan.",
-    "rumus": "jawaban / N + を承知しました",
+    "rumus": "jawaban / KB + を承知しました",
     "contoh": "承知しました。すぐに対応します。",
     "arti_contoh": "Baik, segera saya tangani."
   },
@@ -655,7 +655,7 @@
     "arti": "menurut saya sebaiknya",
     "mirip": "≒ 〜たほうがいい (lebih halus)",
     "penjelasan": "かと思います melunakkan saran agar tidak menggurui.",
-    "rumus": "V-ta + ほうがいいかと思います",
+    "rumus": "KKた + ほうがいいかと思います",
     "contoh": "もう一度検討したほうがいいかと思います。",
     "arti_contoh": "Menurut saya sebaiknya ditinjau lagi."
   },
@@ -665,7 +665,7 @@
     "arti": "diputuskan bahwa",
     "mirip": "≒ 〜ことに決まりました",
     "penjelasan": "Mengabarkan keputusan, terkesan bukan kemauan pribadi.",
-    "rumus": "V-辞書形 + ことになりました",
+    "rumus": "KKる + ことになりました",
     "contoh": "来月、大阪へ転勤することになりました。",
     "arti_contoh": "Bulan depan saya dipindahtugaskan ke Osaka."
   },
@@ -675,7 +675,7 @@
     "arti": "dengan mempertimbangkan",
     "mirip": "≒ 〜を考えて",
     "penjelasan": "Hasil atau fakta dijadikan bahan sebelum bertindak.",
-    "rumus": "N + を踏まえて",
+    "rumus": "KB + を踏まえて",
     "contoh": "調査結果を踏まえて、計画を見直します。",
     "arti_contoh": "Rencana ditinjau berdasarkan hasil survei."
   },
@@ -685,7 +685,7 @@
     "arti": "bisa-bisa berakibat",
     "mirip": "≒ 〜かもしれない (hal buruk)",
     "penjelasan": "Hanya untuk risiko buruk.",
-    "rumus": "V-masu + かねない",
+    "rumus": "KKます (buang ます) + かねない",
     "contoh": "対応が遅れると、信用を失いかねない。",
     "arti_contoh": "Kalau lambat, bisa-bisa kita kehilangan kepercayaan."
   },
@@ -695,7 +695,7 @@
     "arti": "begitulah sebabnya",
     "mirip": "≒ 〜わけです (resmi)",
     "penjelasan": "Menjelaskan alasan atau keadaan di surat bisnis.",
-    "rumus": "V-ta / ている + 次第です",
+    "rumus": "KKた / ている + 次第です",
     "contoh": "ご相談したく、ご連絡した次第です。",
     "arti_contoh": "Itulah sebabnya kami menghubungi untuk berkonsultasi."
   },
@@ -705,7 +705,7 @@
     "arti": "segera setelah",
     "mirip": "≒ 〜たら、すぐ",
     "penjelasan": "Diikuti tindakan atau niat ke depan, bukan kejadian lampau.",
-    "rumus": "V-masu + 次第",
+    "rumus": "KKます (buang ます) + 次第",
     "contoh": "詳細が決まり次第、お知らせします。",
     "arti_contoh": "Segera setelah detailnya pasti, kami kabari."
   },
@@ -715,7 +715,7 @@
     "arti": "seiring dengan",
     "mirip": "≒ 〜と一緒に／〜ので",
     "penjelasan": "Satu perubahan memicu perubahan lain.",
-    "rumus": "N / V-辞書形 + に伴い",
+    "rumus": "KB / KKる + に伴い",
     "contoh": "移転に伴い、電話番号が変わります。",
     "arti_contoh": "Seiring pindah kantor, nomor telepon berubah."
   },
@@ -725,7 +725,7 @@
     "arti": "mengenai",
     "mirip": "≒ 〜について (lebih sopan)",
     "penjelasan": "Versi halus untuk pelanggan dan surat.",
-    "rumus": "N + につきまして",
+    "rumus": "KB + につきまして",
     "contoh": "納期につきまして、ご相談があります。",
     "arti_contoh": "Mengenai tenggat kirim, ada yang ingin kami bahas."
   },
@@ -735,7 +735,7 @@
     "arti": "dalam rangka, saat akan",
     "mirip": "≒ 〜するとき (momen penting)",
     "penjelasan": "Untuk momen penting yang perlu persiapan.",
-    "rumus": "N / V-辞書形 + にあたり",
+    "rumus": "KB / KKる + にあたり",
     "contoh": "開店にあたり、ご挨拶申し上げます。",
     "arti_contoh": "Dalam rangka pembukaan toko, kami menyapa Anda."
   },
@@ -745,7 +745,7 @@
     "arti": "pada saat",
     "mirip": "≒ 〜するとき (resmi)",
     "penjelasan": "Mirip にあたり, sering untuk aturan atau pemberitahuan.",
-    "rumus": "N / V-辞書形 + に際して",
+    "rumus": "KB / KKる + に際して",
     "contoh": "ご利用に際して、次の点にご注意ください。",
     "arti_contoh": "Saat memakai, perhatikan hal berikut."
   },
@@ -755,7 +755,7 @@
     "arti": "menyusul, sebagai tanggapan atas",
     "mirip": "≒ 〜があったので",
     "penjelasan": "Tindakan diambil akibat suatu kejadian.",
-    "rumus": "N + を受けて",
+    "rumus": "KB + を受けて",
     "contoh": "苦情を受けて、包装を変更した。",
     "arti_contoh": "Menyusul keluhan, kemasan diubah."
   },
@@ -765,7 +765,7 @@
     "arti": "terhitung sampai, dengan",
     "mirip": "≒ 〜で (sangat resmi)",
     "penjelasan": "Menandai batas waktu berakhirnya sesuatu, atau cara.",
-    "rumus": "N(日時) + をもって",
+    "rumus": "KB(日時) + をもって",
     "contoh": "当店は今月末をもって閉店します。",
     "arti_contoh": "Toko kami tutup terhitung akhir bulan ini."
   },
@@ -775,7 +775,7 @@
     "arti": "diawali dengan",
     "mirip": "≒ 〜から始めて",
     "penjelasan": "Langkah pertama yang disusul rentetan serupa.",
-    "rumus": "N + を皮切りに",
+    "rumus": "KB + を皮切りに",
     "contoh": "東京を皮切りに、各地で説明会を開きます。",
     "arti_contoh": "Diawali Tokyo, sosialisasi digelar di berbagai daerah."
   },
@@ -785,7 +785,7 @@
     "arti": "sebelum, mendahului",
     "mirip": "≒ 〜の前に (acara resmi)",
     "penjelasan": "Persiapan sebelum acara besar.",
-    "rumus": "N / V-辞書形 + に先立ち",
+    "rumus": "KB / KKる + に先立ち",
     "contoh": "契約に先立ち、条件をご説明します。",
     "arti_contoh": "Sebelum kontrak, kami jelaskan syaratnya."
   },
@@ -795,7 +795,7 @@
     "arti": "tanpa memandang",
     "mirip": "≒ 〜に関係なく",
     "penjelasan": "Sering di lowongan dan ketentuan.",
-    "rumus": "N + を問わず",
+    "rumus": "KB + を問わず",
     "contoh": "年齢を問わず、応募できます。",
     "arti_contoh": "Bisa melamar tanpa memandang usia."
   },
@@ -805,7 +805,7 @@
     "arti": "tidak hanya",
     "mirip": "≒ 〜だけじゃなく",
     "penjelasan": "Cakupannya lebih luas daripada contoh yang disebut.",
-    "rumus": "N + に限らず",
+    "rumus": "KB + に限らず",
     "contoh": "若者に限らず、高齢者にも人気です。",
     "arti_contoh": "Tak hanya anak muda, lansia juga suka."
   },
@@ -825,7 +825,7 @@
     "arti": "tidak bisa begitu saja",
     "mirip": "≒ 〜できない (karena tanggung jawab)",
     "penjelasan": "Bisa secara fisik, tapi tidak pantas secara moral.",
-    "rumus": "V-辞書形 + わけにはいかない",
+    "rumus": "KKる + わけにはいかない",
     "contoh": "大事な会議なので、休むわけにはいかない。",
     "arti_contoh": "Rapatnya penting, saya tidak bisa bolos."
   },
@@ -835,7 +835,7 @@
     "arti": "karena sudah ..., maka",
     "mirip": "≒ 〜のだから",
     "penjelasan": "Diikuti kewajiban atau tekad.",
-    "rumus": "V biasa + 以上(は)",
+    "rumus": "KK biasa + 以上(は)",
     "contoh": "約束した以上は、守るべきだ。",
     "arti_contoh": "Sudah berjanji, harus ditepati."
   },
@@ -845,7 +845,7 @@
     "arti": "setelah ... dulu",
     "mirip": "≒ 〜てから",
     "penjelasan": "Tindakan kedua didasarkan pada hasil yang pertama.",
-    "rumus": "V-ta / N の + 上で",
+    "rumus": "KKた / KB の + 上で",
     "contoh": "内容を確認した上で、署名してください。",
     "arti_contoh": "Cek isinya dulu, baru tanda tangan."
   },
@@ -855,7 +855,7 @@
     "arti": "kalau tidak ... dulu",
     "mirip": "≒ 〜なければ",
     "penjelasan": "Syarat mutlak; diikuti kalimat negatif.",
-    "rumus": "V-nai + ことには",
+    "rumus": "KKない + ことには",
     "contoh": "上司に聞かないことには、返事できません。",
     "arti_contoh": "Belum tanya atasan, belum bisa jawab."
   },
@@ -865,7 +865,7 @@
     "arti": "sejak lama",
     "mirip": "≒ 前から",
     "penjelasan": "Gaya resmi untuk pengumuman.",
-    "rumus": "かねてより + V",
+    "rumus": "かねてより + KK",
     "contoh": "かねてより検討していた案が決まりました。",
     "arti_contoh": "Usulan yang lama dikaji sudah diputuskan."
   },
@@ -875,7 +875,7 @@
     "arti": "menunda, tidak jadi dulu",
     "mirip": "≒ やめておく",
     "penjelasan": "Penolakan halus: untuk saat ini tidak dilakukan.",
-    "rumus": "N + を見合わせる",
+    "rumus": "KB + を見合わせる",
     "contoh": "大雪のため、出荷を見合わせます。",
     "arti_contoh": "Karena salju lebat, pengiriman ditunda."
   },
@@ -885,7 +885,7 @@
     "arti": "memajukan jadwal",
     "mirip": "≒ 早める",
     "penjelasan": "Kebalikannya 後ろ倒し atau 延期.",
-    "rumus": "N + を前倒しする",
+    "rumus": "KB + を前倒しする",
     "contoh": "会議を一日前倒しできますか。",
     "arti_contoh": "Bisakah rapat dimajukan sehari?"
   },
@@ -895,7 +895,7 @@
     "arti": "lobi pendahuluan",
     "mirip": "≒ 前もって相談しておく",
     "penjelasan": "Menggalang persetujuan sebelum rapat resmi.",
-    "rumus": "N に根回しする",
+    "rumus": "KB に根回しする",
     "contoh": "提案の前に部長に根回しした。",
     "arti_contoh": "Sebelum mengusulkan, saya lobi manajer dulu."
   },
@@ -905,7 +905,7 @@
     "arti": "membatalkan, mulai dari nol",
     "mirip": "≒ 最初からやり直す",
     "penjelasan": "Keputusan atau rencana dianggap belum ada.",
-    "rumus": "N を白紙に戻す",
+    "rumus": "KB を白紙に戻す",
     "contoh": "出店計画は白紙に戻された。",
     "arti_contoh": "Rencana buka cabang dibatalkan."
   },
@@ -915,7 +915,7 @@
     "arti": "tercapai titik temu",
     "mirip": "≒ 話がまとまる",
     "penjelasan": "Kedua pihak sama-sama mengalah sedikit.",
-    "rumus": "N で／と折り合いがつく",
+    "rumus": "KB で／と折り合いがつく",
     "contoh": "納期の点で折り合いがついた。",
     "arti_contoh": "Soal tenggat sudah ada titik temu."
   },
@@ -925,7 +925,7 @@
     "arti": "sudah ada gambaran kapan",
     "mirip": "≒ 見通しがつく",
     "penjelasan": "Perkiraan selesai atau berhasil mulai jelas.",
-    "rumus": "N の目処が立つ",
+    "rumus": "KB の目処が立つ",
     "contoh": "修理の目処が立ちました。",
     "arti_contoh": "Sudah ada gambaran kapan perbaikan selesai."
   },
@@ -935,7 +935,7 @@
     "arti": "mengurus, menyiapkan",
     "mirip": "≒ 準備する",
     "penjelasan": "Untuk mengatur barang, kendaraan, atau orang.",
-    "rumus": "N を手配する",
+    "rumus": "KB を手配する",
     "contoh": "車を手配いたします。",
     "arti_contoh": "Kami siapkan kendaraannya."
   },
@@ -945,7 +945,7 @@
     "arti": "saya lakukan (merendah)",
     "mirip": "≒ します (buat merendahkan diri)",
     "penjelasan": "Hanya untuk tindakan pihak sendiri, jangan untuk tamu.",
-    "rumus": "N + いたします",
+    "rumus": "KB + いたします",
     "contoh": "明日、ご連絡いたします。",
     "arti_contoh": "Besok saya hubungi."
   },
@@ -955,7 +955,7 @@
     "arti": "izinkan saya",
     "mirip": "≒ します (terkesan atas izin lawan)",
     "penjelasan": "Jangan dipakai berlebihan; cocok bila ada izin atau manfaat.",
-    "rumus": "V-させて + いただきます",
+    "rumus": "KK-させて + いただきます",
     "contoh": "本日は休業させていただきます。",
     "arti_contoh": "Hari ini kami izin tutup."
   },
@@ -975,7 +975,7 @@
     "arti": "saya tahu (merendah)",
     "mirip": "≒ 知っています",
     "penjelasan": "Untuk orang biasa pakai 存じ上げております.",
-    "rumus": "N を存じております",
+    "rumus": "KB を存じております",
     "contoh": "その件は存じております。",
     "arti_contoh": "Soal itu saya sudah tahu."
   },
@@ -985,7 +985,7 @@
     "arti": "sudah kami terima",
     "mirip": "≒ 受け取りました (sangat sopan)",
     "penjelasan": "Khas email untuk dokumen atau barang dari pihak lain.",
-    "rumus": "N を拝受いたしました",
+    "rumus": "KB を拝受いたしました",
     "contoh": "メールを拝受いたしました。",
     "arti_contoh": "Email Anda sudah kami terima."
   },
@@ -1025,7 +1025,7 @@
     "arti": "mohon diterima dan dicek",
     "mirip": "≒ 確認してください (untuk lampiran)",
     "penjelasan": "Khusus kiriman dokumen atau berkas, bukan untuk janji temu.",
-    "rumus": "N を + ご査収ください",
+    "rumus": "KB を + ご査収ください",
     "contoh": "見積書を添付しますので、ご査収ください。",
     "arti_contoh": "Penawaran harga terlampir, mohon dicek."
   },
@@ -1055,7 +1055,7 @@
     "arti": "mohon diingat",
     "mirip": "≒ 覚えておいてください",
     "penjelasan": "Meminta lawan memahami kemungkinan yang akan terjadi.",
-    "rumus": "N を／〜点を + お含みおきください",
+    "rumus": "KB を／〜点を + お含みおきください",
     "contoh": "価格は変わる場合があります。お含みおきください。",
     "arti_contoh": "Harga bisa berubah, mohon diingat."
   },
@@ -1115,7 +1115,7 @@
     "arti": "untuk jaga-jaga",
     "mirip": "≒ 一応",
     "penjelasan": "Sebelum konfirmasi ulang agar tak terkesan meragukan.",
-    "rumus": "念のため + V",
+    "rumus": "念のため + KK",
     "contoh": "念のため、資料を再送します。",
     "arti_contoh": "Untuk jaga-jaga, materinya saya kirim ulang."
   },
@@ -1165,7 +1165,7 @@
     "arti": "melakukan (hormat)",
     "mirip": "≒ する (buat ninggiin orang lain)",
     "penjelasan": "Jangan untuk diri sendiri.",
-    "rumus": "N(を) + なさる",
+    "rumus": "KB(を) + なさる",
     "contoh": "社長はゴルフをなさいます。",
     "arti_contoh": "Pak direktur bermain golf."
   },
@@ -1195,7 +1195,7 @@
     "arti": "melihat (hormat)",
     "mirip": "≒ 見る (buat orang lain)",
     "penjelasan": "Ajakan melihat: ご覧ください.",
-    "rumus": "N を ご覧になる",
+    "rumus": "KB を ご覧になる",
     "contoh": "こちらの資料をご覧ください。",
     "arti_contoh": "Silakan lihat materi ini."
   },
@@ -1205,7 +1205,7 @@
     "arti": "Anda tahu (hormat)",
     "mirip": "≒ 知っています (buat orang lain)",
     "penjelasan": "Diri sendiri pakai 存じております.",
-    "rumus": "N を ご存じです",
+    "rumus": "KB を ご存じです",
     "contoh": "このサービスをご存じですか。",
     "arti_contoh": "Apakah Anda tahu layanan ini?"
   },
@@ -1215,7 +1215,7 @@
     "arti": "memberi kepada saya (hormat)",
     "mirip": "≒ くれる",
     "penjelasan": "Subjeknya orang yang dihormati.",
-    "rumus": "N を／V-て + くださる",
+    "rumus": "KB を／KKて + くださる",
     "contoh": "社長が声をかけてくださいました。",
     "arti_contoh": "Pak direktur berkenan menyapa saya."
   },
@@ -1225,7 +1225,7 @@
     "arti": "melakukan (pola hormat)",
     "mirip": "≒ 〜する (buat ninggiin orang lain)",
     "penjelasan": "お untuk kata Jepang asli, ご untuk kata serapan Cina.",
-    "rumus": "お + V-masu + になる／ご + N + になる",
+    "rumus": "お + KKます (buang ます) + になる／ご + KB + になる",
     "contoh": "部長はもうお帰りになりました。",
     "arti_contoh": "Manajer sudah pulang."
   },
@@ -1235,7 +1235,7 @@
     "arti": "silakan (hormat)",
     "mirip": "≒ 〜てください (buat pelanggan)",
     "penjelasan": "お untuk kata Jepang asli, ご untuk kata serapan Cina.",
-    "rumus": "お + V-masu／ご + N + ください",
+    "rumus": "お + KKます (buang ます)／ご + KB + ください",
     "contoh": "内容をご確認ください。",
     "arti_contoh": "Silakan periksa isinya."
   },
@@ -1245,7 +1245,7 @@
     "arti": "sedang atau akan (hormat)",
     "mirip": "≒ 〜ていますか (lebih hormat)",
     "penjelasan": "Singkat dan sopan untuk menanyai pelanggan.",
-    "rumus": "お + V-masu + です",
+    "rumus": "お + KKます (buang ます) + です",
     "contoh": "何かお探しですか。",
     "arti_contoh": "Sedang mencari sesuatu?"
   },
@@ -1255,7 +1255,7 @@
     "arti": "bentuk hormat ringan",
     "mirip": "≒ します (sedikit meninggikan)",
     "penjelasan": "Bentuknya sama dengan pasif; lihat konteks.",
-    "rumus": "V-nai + れる／られる",
+    "rumus": "KKない + れる／られる",
     "contoh": "課長は出張されます。",
     "arti_contoh": "Kepala seksi akan dinas luar."
   },
@@ -1265,7 +1265,7 @@
     "arti": "saya lakukan untuk Anda",
     "mirip": "≒ 〜します (buat merendahkan diri)",
     "penjelasan": "Untuk tindakan kita yang menyangkut lawan; jangan untuk tindakan lawan.",
-    "rumus": "お + V-masu + する／ご + N + いたす",
+    "rumus": "お + KKます (buang ます) + する／ご + KB + いたす",
     "contoh": "お荷物をお持ちします。",
     "arti_contoh": "Saya bawakan barangnya."
   },
@@ -1275,7 +1275,7 @@
     "arti": "Anda berkenan (kami terbantu)",
     "mirip": "≒ 〜てもらう (lebih hormat)",
     "penjelasan": "Pelakunya lawan, ditandai に; berterima kasih atasnya.",
-    "rumus": "お + V-masu／ご + N + いただく",
+    "rumus": "お + KKます (buang ます)／ご + KB + いただく",
     "contoh": "多くの方にご利用いただいています。",
     "arti_contoh": "Banyak orang berkenan memakainya."
   },
@@ -1305,7 +1305,7 @@
     "arti": "melihat (merendah)",
     "mirip": "≒ 見る (buat diri sendiri)",
     "penjelasan": "Jangan bilang 拝見してください ke lawan.",
-    "rumus": "N を拝見する",
+    "rumus": "KB を拝見する",
     "contoh": "企画書を拝見しました。",
     "arti_contoh": "Proposalnya sudah saya baca."
   },
@@ -1325,7 +1325,7 @@
     "arti": "ada, sedang (merendah)",
     "mirip": "≒ います (diri sendiri atau orang dalam)",
     "penjelasan": "Orang sekantor di depan klien pakai おる, tanpa さん.",
-    "rumus": "V-て + おります",
+    "rumus": "KKて + おります",
     "contoh": "担当者は外出しております。",
     "arti_contoh": "Petugasnya sedang keluar."
   },
@@ -1335,7 +1335,7 @@
     "arti": "menerima, makan (merendah)",
     "mirip": "≒ もらう・食べる",
     "penjelasan": "Subjeknya diri sendiri.",
-    "rumus": "N を いただく",
+    "rumus": "KB を いただく",
     "contoh": "お土産をいただきました。",
     "arti_contoh": "Saya mendapat oleh-oleh."
   },
@@ -1345,7 +1345,7 @@
     "arti": "memberikan (merendah)",
     "mirip": "≒ あげる",
     "penjelasan": "Ke lawan langsung bisa terkesan menonjolkan jasa.",
-    "rumus": "N を差し上げる",
+    "rumus": "KB を差し上げる",
     "contoh": "こちらからお電話を差し上げます。",
     "arti_contoh": "Kami yang akan menelepon."
   },
@@ -1355,7 +1355,7 @@
     "arti": "menerima, menyimak (merendah)",
     "mirip": "≒ 受ける・聞く",
     "penjelasan": "Khas layanan untuk pesanan dan pesan.",
-    "rumus": "N を承る",
+    "rumus": "KB を承る",
     "contoh": "ご注文は私が承ります。",
     "arti_contoh": "Pesanannya saya terima."
   },
@@ -1395,7 +1395,7 @@
     "arti": "memperlihatkan (merendah)",
     "mirip": "≒ 見せる",
     "penjelasan": "Jangan tertukar dengan お目にかかる (bertemu).",
-    "rumus": "N を お目にかける",
+    "rumus": "KB を お目にかける",
     "contoh": "試作品をお目にかけます。",
     "arti_contoh": "Kami perlihatkan purwarupanya."
   },
@@ -1405,7 +1405,7 @@
     "arti": "adalah (sangat sopan)",
     "mirip": "≒ 〜です",
     "penjelasan": "Khas telepon dan layanan pelanggan.",
-    "rumus": "N + でございます",
+    "rumus": "KB + でございます",
     "contoh": "受付はこちらでございます。",
     "arti_contoh": "Resepsionis di sebelah sini."
   },
@@ -1415,7 +1415,7 @@
     "arti": "ada (sangat sopan)",
     "mirip": "≒ あります",
     "penjelasan": "Untuk benda atau hal, bukan untuk keberadaan tamu.",
-    "rumus": "N が ございます",
+    "rumus": "KB が ございます",
     "contoh": "ご質問がございましたら、どうぞ。",
     "arti_contoh": "Jika ada pertanyaan, silakan."
   },
@@ -1425,7 +1425,7 @@
     "arti": "bentuk sopan dasar",
     "mirip": "≒ 〜だ・〜る (versi sopan)",
     "penjelasan": "Standar aman untuk rekan kerja; belum meninggikan siapa pun.",
-    "rumus": "N + です／V-masu + ます",
+    "rumus": "KB + です／KKます (buang ます) + ます",
     "contoh": "会議は三時からです。",
     "arti_contoh": "Rapat mulai jam tiga."
   },
@@ -1435,7 +1435,7 @@
     "arti": "perusahaan kami, perusahaan Anda",
     "mirip": "≒ うちの会社・そちらの会社",
     "penjelasan": "御社 untuk lisan, 貴社 untuk tulisan, 弊社 merendah.",
-    "rumus": "弊社の／御社の + N",
+    "rumus": "弊社の／御社の + KB",
     "contoh": "弊社の担当者が御社に伺います。",
     "arti_contoh": "Petugas kami akan ke perusahaan Anda."
   },
@@ -1445,7 +1445,7 @@
     "arti": "bisa tolong?",
     "mirip": "≒ 〜てください (lebih halus)",
     "penjelasan": "Untuk rekan atau bawahan; bentuk ませんか lebih lembut.",
-    "rumus": "V-て + もらえますか",
+    "rumus": "KKて + もらえますか",
     "contoh": "これをコピーしてもらえませんか。",
     "arti_contoh": "Bisa tolong kopikan ini?"
   },
@@ -1455,7 +1455,7 @@
     "arti": "maukah tolong?",
     "mirip": "≒ 〜てくれる？ (agak sopan)",
     "penjelasan": "Hanya untuk teman atau bawahan.",
-    "rumus": "V-て + くれませんか",
+    "rumus": "KKて + くれませんか",
     "contoh": "この書類を確認してくれませんか。",
     "arti_contoh": "Maukah tolong cek dokumen ini?"
   },
@@ -1465,7 +1465,7 @@
     "arti": "berkenankah Anda?",
     "mirip": "≒ 〜てくれますか (hormat)",
     "penjelasan": "Meninggikan lawan; ませんか lebih halus.",
-    "rumus": "V-て + くださいますか",
+    "rumus": "KKて + くださいますか",
     "contoh": "こちらにサインしてくださいますか。",
     "arti_contoh": "Berkenankah tanda tangan di sini?"
   },
@@ -1475,7 +1475,7 @@
     "arti": "bisakah saya dibantu?",
     "mirip": "≒ 〜てもらえますか (buat atasan atau klien)",
     "penjelasan": "Permintaan sopan standar di bisnis.",
-    "rumus": "V-て + いただけますか",
+    "rumus": "KKて + いただけますか",
     "contoh": "納期を教えていただけますか。",
     "arti_contoh": "Boleh diberi tahu tenggatnya?"
   },
@@ -1485,7 +1485,7 @@
     "arti": "apakah berkenan membantu?",
     "mirip": "≒ 〜てもらえませんか (sangat sopan)",
     "penjelasan": "Untuk permintaan berat.",
-    "rumus": "V-て + いただけないでしょうか",
+    "rumus": "KKて + いただけないでしょうか",
     "contoh": "三日ほどお待ちいただけないでしょうか。",
     "arti_contoh": "Berkenankah menunggu sekitar tiga hari?"
   },
@@ -1495,7 +1495,7 @@
     "arti": "saya ingin minta tolong",
     "mirip": "≒ 〜てほしいんですが",
     "penjelasan": "Kalimat menggantung agar lawan yang menanggapi.",
-    "rumus": "V-て + いただきたいのですが",
+    "rumus": "KKて + いただきたいのですが",
     "contoh": "日程を変更していただきたいのですが。",
     "arti_contoh": "Saya ingin minta jadwalnya diubah."
   },
@@ -1505,7 +1505,7 @@
     "arti": "apakah memungkinkan untuk?",
     "mirip": "≒ 〜てもらえますか (negosiasi)",
     "penjelasan": "Menanyakan kemungkinan, jadi mudah ditolak tanpa sungkan.",
-    "rumus": "V-て + いただくことは可能でしょうか",
+    "rumus": "KKて + いただくことは可能でしょうか",
     "contoh": "値段を下げていただくことは可能でしょうか。",
     "arti_contoh": "Apakah harganya bisa diturunkan?"
   },
@@ -1515,7 +1515,7 @@
     "arti": "mohon lakukan",
     "mirip": "≒ 〜てください (resmi)",
     "penjelasan": "Untuk pengumuman; versi halusnya 願えますでしょうか.",
-    "rumus": "お + V-masu／ご + N + 願います",
+    "rumus": "お + KKます (buang ます)／ご + KB + 願います",
     "contoh": "足元にご注意願います。",
     "arti_contoh": "Mohon perhatikan langkah Anda."
   },
@@ -1525,7 +1525,7 @@
     "arti": "bolehkah saya?",
     "mirip": "≒ 〜てもいいですか (sangat sopan)",
     "penjelasan": "Saya yang bertindak; lebih halus lagi: ないでしょうか.",
-    "rumus": "V-させて + いただけませんか",
+    "rumus": "KK-させて + いただけませんか",
     "contoh": "今日は早退させていただけないでしょうか。",
     "arti_contoh": "Bolehkah hari ini saya pulang cepat?"
   },
@@ -1535,7 +1535,7 @@
     "arti": "apakah boleh saya?",
     "mirip": "≒ 〜てもいいですか",
     "penjelasan": "Minta izin ke atasan atau klien.",
-    "rumus": "V-て + もよろしいでしょうか",
+    "rumus": "KKて + もよろしいでしょうか",
     "contoh": "窓を開けてもよろしいでしょうか。",
     "arti_contoh": "Bolehkah jendelanya saya buka?"
   },
@@ -1545,7 +1545,7 @@
     "arti": "bagaimana kalau?",
     "mirip": "≒ どうですか (sopan)",
     "penjelasan": "Untuk menawarkan atau mengusulkan.",
-    "rumus": "N は／で いかがでしょうか",
+    "rumus": "KB は／で いかがでしょうか",
     "contoh": "お飲み物はいかがでしょうか。",
     "arti_contoh": "Mau minuman?"
   },
@@ -1615,7 +1615,7 @@
     "arti": "sesuai dengan, mengikuti",
     "mirip": "≒ 〜によって変えて",
     "penjelasan": "Sesuatu berubah mengikuti kondisi.",
-    "rumus": "N + に応じて",
+    "rumus": "KB + に応じて",
     "contoh": "経験に応じて給料を決めます。",
     "arti_contoh": "Gaji ditentukan sesuai pengalaman."
   },
@@ -1625,7 +1625,7 @@
     "arti": "mengikuti, sejalan dengan",
     "mirip": "≒ 〜の通りに",
     "penjelasan": "Mengikuti kebijakan, rencana, atau garis.",
-    "rumus": "N + に沿って",
+    "rumus": "KB + に沿って",
     "contoh": "計画に沿って進めます。",
     "arti_contoh": "Kami jalankan sesuai rencana."
   },
@@ -1635,7 +1635,7 @@
     "arti": "berdasarkan",
     "mirip": "≒ 〜をもとに (aturan atau data)",
     "penjelasan": "Dasarnya tegas, seperti hukum atau kontrak.",
-    "rumus": "N + に基づき",
+    "rumus": "KB + に基づき",
     "contoh": "規定に基づき、手当を支給します。",
     "arti_contoh": "Tunjangan dibayar berdasarkan ketentuan."
   },
@@ -1645,7 +1645,7 @@
     "arti": "berbahan dasar",
     "mirip": "≒ 〜を使って",
     "penjelasan": "Bahan diolah menjadi sesuatu yang baru.",
-    "rumus": "N + をもとに",
+    "rumus": "KB + をもとに",
     "contoh": "顧客の声をもとに商品を開発した。",
     "arti_contoh": "Produk dibuat dari masukan pelanggan."
   },
@@ -1655,7 +1655,7 @@
     "arti": "menuju, demi",
     "mirip": "≒ 〜のために",
     "penjelasan": "Persiapan ke arah target atau acara.",
-    "rumus": "N + に向けて",
+    "rumus": "KB + に向けて",
     "contoh": "目標達成に向けて努力します。",
     "arti_contoh": "Kami berusaha demi mencapai target."
   },
@@ -1665,7 +1665,7 @@
     "arti": "berkenaan dengan",
     "mirip": "≒ 〜について (sopan)",
     "penjelasan": "Lebih resmi daripada につきまして dalam membuka topik.",
-    "rumus": "N + に関しまして",
+    "rumus": "KB + に関しまして",
     "contoh": "料金に関しまして、ご案内します。",
     "arti_contoh": "Berkenaan dengan tarif, kami informasikan."
   },
@@ -1675,7 +1675,7 @@
     "arti": "terhadap, menanggapi",
     "mirip": "≒ 〜に (arah tanggapan)",
     "penjelasan": "Menunjukkan sasaran tanggapan atau sikap.",
-    "rumus": "N + に対しまして",
+    "rumus": "KB + に対しまして",
     "contoh": "ご質問に対しまして、お答えします。",
     "arti_contoh": "Kami jawab pertanyaan Anda."
   },
@@ -1685,7 +1685,7 @@
     "arti": "berhubung",
     "mirip": "≒ 〜ので (papan pengumuman)",
     "penjelasan": "Bahasa tulis untuk alasan; juga berarti per satuan.",
-    "rumus": "N + につき",
+    "rumus": "KB + につき",
     "contoh": "工事中につき、通行止めです。",
     "arti_contoh": "Berhubung ada proyek, jalan ditutup."
   },
@@ -1695,7 +1695,7 @@
     "arti": "sepanjang, mencakup",
     "mirip": "≒ 〜の間ずっと",
     "penjelasan": "Menekankan rentang waktu atau cakupan yang luas.",
-    "rumus": "N(期間・範囲) + にわたって",
+    "rumus": "KB(期間・範囲) + にわたって",
     "contoh": "三年にわたって調査を続けた。",
     "arti_contoh": "Survei berlanjut selama tiga tahun."
   },
@@ -1705,7 +1705,7 @@
     "arti": "melalui; sepanjang",
     "mirip": "≒ 〜で／〜の間ずっと",
     "penjelasan": "Menyatakan perantara atau sepanjang periode.",
-    "rumus": "N + を通じて",
+    "rumus": "KB + を通じて",
     "contoh": "知人を通じて紹介された。",
     "arti_contoh": "Dikenalkan lewat kenalan."
   },
@@ -1715,7 +1715,7 @@
     "arti": "mengikuti; seiring",
     "mirip": "≒ 〜の通りに／〜につれて",
     "penjelasan": "Dengan perintah berarti patuh; dengan perubahan berarti seiring.",
-    "rumus": "N / V-辞書形 + にしたがって",
+    "rumus": "KB / KKる + にしたがって",
     "contoh": "マニュアルにしたがって操作します。",
     "arti_contoh": "Operasikan sesuai manual."
   },
@@ -1725,7 +1725,7 @@
     "arti": "tergantung",
     "mirip": "≒ 〜によって",
     "penjelasan": "Hasil ditentukan sepenuhnya oleh N.",
-    "rumus": "N + 次第で",
+    "rumus": "KB + 次第で",
     "contoh": "天気次第で、予定を変えます。",
     "arti_contoh": "Jadwal diubah tergantung cuaca."
   },
@@ -1735,7 +1735,7 @@
     "arti": "khusus, hanya untuk",
     "mirip": "≒ 〜だけ",
     "penjelasan": "Perlakuan istimewa bagi yang disebut.",
-    "rumus": "N + に限り",
+    "rumus": "KB + に限り",
     "contoh": "会員に限り、送料が無料です。",
     "arti_contoh": "Khusus anggota, ongkir gratis."
   },
@@ -1745,7 +1745,7 @@
     "arti": "sejauh, selama",
     "mirip": "≒ 〜の範囲では／〜間は",
     "penjelasan": "Membatasi pernyataan pada pengetahuan atau kondisi.",
-    "rumus": "V biasa / N の + 限り",
+    "rumus": "KK biasa / KB の + 限り",
     "contoh": "私が知る限り、変更はありません。",
     "arti_contoh": "Sejauh yang saya tahu, tak ada perubahan."
   },
@@ -1755,7 +1755,7 @@
     "arti": "kecuali",
     "mirip": "≒ 〜以外",
     "penjelasan": "Mengecualikan sesuatu dari keseluruhan.",
-    "rumus": "N + を除いて",
+    "rumus": "KB + を除いて",
     "contoh": "水曜日を除いて営業しています。",
     "arti_contoh": "Kami buka kecuali hari Rabu."
   },
@@ -1765,7 +1765,7 @@
     "arti": "apalagi, sudah tentu",
     "mirip": "≒ 〜はもちろん",
     "penjelasan": "Yang pertama sudah pasti, yang kedua pun ikut.",
-    "rumus": "N + はもとより",
+    "rumus": "KB + はもとより",
     "contoh": "品質はもとより、サービスも好評です。",
     "arti_contoh": "Bukan cuma mutu, layanannya pun dipuji."
   },
@@ -1775,7 +1775,7 @@
     "arti": "tidak hanya",
     "mirip": "≒ 〜だけでなく",
     "penjelasan": "Bahasa tulis; diikuti も.",
-    "rumus": "N / biasa + のみならず",
+    "rumus": "KB / biasa + のみならず",
     "contoh": "国内のみならず、海外でも販売します。",
     "arti_contoh": "Tak hanya di dalam negeri, juga dijual di luar."
   },
@@ -1785,7 +1785,7 @@
     "arti": "soal ... belakangan dulu",
     "mirip": "≒ 〜は置いておいて",
     "penjelasan": "Ada hal lain yang lebih penting.",
-    "rumus": "N + はともかく",
+    "rumus": "KB + はともかく",
     "contoh": "値段はともかく、品質が心配だ。",
     "arti_contoh": "Soal harga nanti, mutunya yang dikhawatirkan."
   },
@@ -1795,7 +1795,7 @@
     "arti": "meskipun",
     "mirip": "≒ 〜のに (resmi)",
     "penjelasan": "Hasil bertolak belakang dengan dugaan.",
-    "rumus": "biasa / N + にもかかわらず",
+    "rumus": "biasa / KB + にもかかわらず",
     "contoh": "雨にもかかわらず、多くの方が来ました。",
     "arti_contoh": "Meski hujan, banyak yang datang."
   },
@@ -1805,7 +1805,7 @@
     "arti": "terlepas dari",
     "mirip": "≒ 〜に関係なく",
     "penjelasan": "Tanpa も; jangan tertukar dengan にもかかわらず (meskipun).",
-    "rumus": "N / V辞書形・ない + にかかわらず",
+    "rumus": "KB / V辞書形・ない + にかかわらず",
     "contoh": "経験の有無にかかわらず、採用します。",
     "arti_contoh": "Diterima terlepas punya pengalaman atau tidak."
   },
@@ -1815,7 +1815,7 @@
     "arti": "sedang dalam proses menjadi",
     "mirip": "≒ だんだん〜ている",
     "penjelasan": "Untuk perubahan yang belum selesai.",
-    "rumus": "V-masu + つつある",
+    "rumus": "KKます (buang ます) + つつある",
     "contoh": "景気は良くなりつつある。",
     "arti_contoh": "Ekonomi sedang membaik."
   },
@@ -1825,7 +1825,7 @@
     "arti": "walau; sambil",
     "mirip": "≒ 〜けど／〜ながら",
     "penjelasan": "Dengan も biasanya berarti walau tahu atau berpikir.",
-    "rumus": "V-masu + つつ(も)",
+    "rumus": "KKます (buang ます) + つつ(も)",
     "contoh": "悪いと思いつつも、断れなかった。",
     "arti_contoh": "Walau merasa tak enak, saya tak bisa menolak."
   },
@@ -1835,7 +1835,7 @@
     "arti": "mungkin terjadi",
     "mirip": "≒ 〜ことがある／できる",
     "penjelasan": "Dibaca うる atau える; negatifnya えない.",
-    "rumus": "V-masu + 得る",
+    "rumus": "KKます (buang ます) + 得る",
     "contoh": "誰にでも起こり得るミスです。",
     "arti_contoh": "Kesalahan yang bisa terjadi pada siapa saja."
   },
@@ -1845,7 +1845,7 @@
     "arti": "dikhawatirkan akan",
     "mirip": "≒ 〜かもしれない (bahaya)",
     "penjelasan": "Peringatan resmi untuk hal buruk.",
-    "rumus": "V-辞書形 / N の + 恐れがある",
+    "rumus": "KKる / KB の + 恐れがある",
     "contoh": "情報が漏れる恐れがあります。",
     "arti_contoh": "Informasi dikhawatirkan bocor."
   },
@@ -1855,7 +1855,7 @@
     "arti": "tidak ada cara untuk",
     "mirip": "≒ 〜ことができない",
     "penjelasan": "Mau, tetapi caranya memang tak ada.",
-    "rumus": "V-masu + ようがない",
+    "rumus": "KKます (buang ます) + ようがない",
     "contoh": "連絡先がわからず、知らせようがない。",
     "arti_contoh": "Tak tahu kontaknya, tak bisa memberi tahu."
   },
@@ -1865,7 +1865,7 @@
     "arti": "bukan berarti tidak",
     "mirip": "≒ 少しは〜",
     "penjelasan": "Pengakuan sebagian dengan negatif ganda.",
-    "rumus": "V-nai + わけではない",
+    "rumus": "KKない + わけではない",
     "contoh": "気持ちがわからないわけではありません。",
     "arti_contoh": "Bukan berarti saya tak paham perasaannya."
   },
@@ -1895,7 +1895,7 @@
     "arti": "lebih baik kalau",
     "mirip": "≒ 〜ほうがいい",
     "penjelasan": "Saran umum yang jelas menguntungkan.",
-    "rumus": "V-辞書形 / A + に越したことはない",
+    "rumus": "KKる / A + に越したことはない",
     "contoh": "確認するに越したことはない。",
     "arti_contoh": "Lebih baik dicek."
   },
@@ -1935,7 +1935,7 @@
     "arti": "ketentuannya adalah",
     "mirip": "≒ 〜という決まりです",
     "penjelasan": "Menjelaskan aturan tanpa terkesan keputusan pribadi.",
-    "rumus": "V-辞書形・ない + ことになっております",
+    "rumus": "KKる・ない + ことになっております",
     "contoh": "入館には身分証が必要ということになっております。",
     "arti_contoh": "Ketentuannya, masuk gedung wajib bawa identitas."
   },
@@ -1945,7 +1945,7 @@
     "arti": "tanpa",
     "mirip": "≒ 〜なしで",
     "penjelasan": "Menghilangkan sesuatu yang biasanya ada.",
-    "rumus": "N + 抜きで",
+    "rumus": "KB + 抜きで",
     "contoh": "堅い話は抜きで、食事しましょう。",
     "arti_contoh": "Makan saja, tanpa bahasan serius."
   },
@@ -1955,7 +1955,7 @@
     "arti": "karena sudah ..., harus",
     "mirip": "≒ 〜以上は",
     "penjelasan": "Diikuti tekad atau tuntutan.",
-    "rumus": "V biasa + からには",
+    "rumus": "KK biasa + からには",
     "contoh": "やるからには、成功させたい。",
     "arti_contoh": "Sudah dikerjakan, saya ingin berhasil."
   },
@@ -1965,7 +1965,7 @@
     "arti": "setelah bersusah payah",
     "mirip": "≒ 〜た後でやっと",
     "penjelasan": "Hasil akhir sesudah proses panjang.",
-    "rumus": "V-ta / N の + 末に",
+    "rumus": "KKた / KB の + 末に",
     "contoh": "悩んだ末に、転職を決めた。",
     "arti_contoh": "Setelah lama bimbang, saya putuskan pindah kerja."
   },
@@ -1975,7 +1975,7 @@
     "arti": "ujung-ujungnya",
     "mirip": "≒ 〜た後、結局 (hasil buruk)",
     "penjelasan": "Akhirnya mengecewakan.",
-    "rumus": "V-ta / N の + あげく",
+    "rumus": "KKた / KB の + あげく",
     "contoh": "何度も直したあげく、没になった。",
     "arti_contoh": "Direvisi berkali-kali, ujungnya ditolak."
   },
@@ -1995,7 +1995,7 @@
     "arti": "kalau begitu saja sudah",
     "mirip": "≒ 〜なら、だめだ",
     "penjelasan": "Teguran; diikuti penilaian buruk.",
-    "rumus": "V biasa + ようでは",
+    "rumus": "KK biasa + ようでは",
     "contoh": "遅刻するようでは、信用されない。",
     "arti_contoh": "Kalau telat begitu, tak akan dipercaya."
   },
@@ -2005,7 +2005,7 @@
     "arti": "tanpa pernah",
     "mirip": "≒ 〜ないで",
     "penjelasan": "Gaya resmi untuk hal yang tidak dilakukan.",
-    "rumus": "V-辞書形 + ことなく",
+    "rumus": "KKる + ことなく",
     "contoh": "休むことなく作業を続けた。",
     "arti_contoh": "Terus bekerja tanpa istirahat."
   },
@@ -2015,7 +2015,7 @@
     "arti": "berawal dari momen",
     "mirip": "≒ 〜をきっかけに",
     "penjelasan": "Peristiwa penting yang memicu perubahan.",
-    "rumus": "N + を契機に",
+    "rumus": "KB + を契機に",
     "contoh": "合併を契機に、制度を変えた。",
     "arti_contoh": "Sejak momen merger, sistem diubah."
   },
@@ -2025,7 +2025,7 @@
     "arti": "seputar (yang diperebutkan)",
     "mirip": "≒ 〜について (ada perselisihan)",
     "penjelasan": "Topik yang memancing debat atau sengketa.",
-    "rumus": "N + をめぐって",
+    "rumus": "KB + をめぐって",
     "contoh": "契約条件をめぐって対立した。",
     "arti_contoh": "Terjadi pertentangan soal syarat kontrak."
   },
@@ -2035,7 +2035,7 @@
     "arti": "soal keahlian ini",
     "mirip": "≒ 〜なら (pujian)",
     "penjelasan": "Memuji kemampuan yang unggul.",
-    "rumus": "N + にかけては",
+    "rumus": "KB + にかけては",
     "contoh": "営業にかけては彼が一番だ。",
     "arti_contoh": "Soal jualan, dia nomor satu."
   },
@@ -2045,7 +2045,7 @@
     "arti": "tidak bisa terus",
     "mirip": "≒ 〜ている場合じゃない",
     "penjelasan": "Keadaan mendesak untuk segera bertindak.",
-    "rumus": "V-て + はいられない",
+    "rumus": "KKて + はいられない",
     "contoh": "黙って見てはいられない。",
     "arti_contoh": "Saya tak bisa diam menonton."
   },
@@ -2055,7 +2055,7 @@
     "arti": "menimbang keadaan",
     "mirip": "≒ 〜を考えて (sangat resmi)",
     "penjelasan": "Khas pengumuman dan dokumen resmi.",
-    "rumus": "N + に鑑みて",
+    "rumus": "KB + に鑑みて",
     "contoh": "現状に鑑みて、計画を中止します。",
     "arti_contoh": "Menimbang keadaan, rencana dibatalkan."
   },
@@ -2065,7 +2065,7 @@
     "arti": "selaras dengan kenyataan",
     "mirip": "≒ 〜に合わせて",
     "penjelasan": "Menyesuaikan dengan fakta atau kondisi nyata.",
-    "rumus": "N + に即して",
+    "rumus": "KB + に即して",
     "contoh": "実情に即して対応します。",
     "arti_contoh": "Ditangani selaras kondisi nyata."
   },
@@ -2075,7 +2075,7 @@
     "arti": "sesuai aturan",
     "mirip": "≒ 〜に従って (aturan)",
     "penjelasan": "Patuh pada hukum, aturan, atau tradisi.",
-    "rumus": "N + に則り",
+    "rumus": "KB + に則り",
     "contoh": "法律に則り、手続きします。",
     "arti_contoh": "Diproses sesuai hukum."
   },
@@ -2085,7 +2085,7 @@
     "arti": "ditinjau dari",
     "mirip": "≒ 〜と比べて判断して",
     "penjelasan": "Menilai dengan tolok ukur tertentu.",
-    "rumus": "N + に照らして",
+    "rumus": "KB + に照らして",
     "contoh": "規定に照らして判断します。",
     "arti_contoh": "Diputuskan dengan mengacu ketentuan."
   },
@@ -2095,7 +2095,7 @@
     "arti": "dengan asumsi, atas dasar",
     "mirip": "≒ 〜と決めた上で",
     "penjelasan": "Syarat yang dianggap pasti sebelum membahas.",
-    "rumus": "N + を前提に",
+    "rumus": "KB + を前提に",
     "contoh": "値上げを前提に話を進める。",
     "arti_contoh": "Pembahasan jalan dengan asumsi harga naik."
   },
@@ -2105,7 +2105,7 @@
     "arti": "memanfaatkan momen",
     "mirip": "≒ 〜をきっかけに",
     "penjelasan": "Momen dipakai untuk memulai hal baru.",
-    "rumus": "N + を機に",
+    "rumus": "KB + を機に",
     "contoh": "昇進を機に、引っ越しました。",
     "arti_contoh": "Momen naik jabatan, saya pindah rumah."
   },
@@ -2115,7 +2115,7 @@
     "arti": "menjelang",
     "mirip": "≒ 〜の前で",
     "penjelasan": "Acara penting sudah dekat.",
-    "rumus": "N + を控えて",
+    "rumus": "KB + を控えて",
     "contoh": "展示会を控えて、準備に忙しい。",
     "arti_contoh": "Menjelang pameran, sibuk bersiap."
   },
@@ -2125,7 +2125,7 @@
     "arti": "di, melalui",
     "mirip": "≒ 〜で (tulisan resmi)",
     "penjelasan": "Untuk tempat atau cara di email dan undangan.",
-    "rumus": "N + にて",
+    "rumus": "KB + にて",
     "contoh": "会議は本社にて行います。",
     "arti_contoh": "Rapat diadakan di kantor pusat."
   },
@@ -2135,7 +2135,7 @@
     "arti": "karena",
     "mirip": "≒ 〜ので (gaya klasik)",
     "penjelasan": "Alasan bergaya sastra atau sangat resmi.",
-    "rumus": "N(の) / biasa + ゆえ",
+    "rumus": "KB(の) / biasa + ゆえ",
     "contoh": "経験不足ゆえ、ご指導ください。",
     "arti_contoh": "Karena minim pengalaman, mohon bimbingan."
   },
@@ -2145,7 +2145,7 @@
     "arti": "maklum karena",
     "mirip": "≒ 〜なので、許して",
     "penjelasan": "Dipakai untuk minta maklum.",
-    "rumus": "N の + こととて",
+    "rumus": "KB の + こととて",
     "contoh": "慣れぬこととて、失礼いたしました。",
     "arti_contoh": "Maklum belum terbiasa, mohon maaf."
   },
@@ -2155,7 +2155,7 @@
     "arti": "karena sedang momen",
     "mirip": "≒ 〜なので (situasi khusus)",
     "penjelasan": "Menjelaskan akibat wajar dari situasi istimewa.",
-    "rumus": "N / biasa + とあって",
+    "rumus": "KB / biasa + とあって",
     "contoh": "連休とあって、駅は混んでいる。",
     "arti_contoh": "Karena libur panjang, stasiun penuh."
   },
@@ -2165,7 +2165,7 @@
     "arti": "kalau demi atau karena itu",
     "mirip": "≒ 〜なら",
     "penjelasan": "Syarat istimewa yang membuat kita mau bertindak.",
-    "rumus": "N / biasa + とあれば",
+    "rumus": "KB / biasa + とあれば",
     "contoh": "お客様のためとあれば、何でもします。",
     "arti_contoh": "Kalau demi pelanggan, apa pun kami lakukan."
   },
@@ -2175,7 +2175,7 @@
     "arti": "kalau sudah sekelas",
     "mirip": "≒ 〜になると",
     "penjelasan": "Tingkat tinggi membawa keadaan berbeda.",
-    "rumus": "N + ともなると",
+    "rumus": "KB + ともなると",
     "contoh": "社長ともなると、毎日忙しい。",
     "arti_contoh": "Kalau sudah direktur, tiap hari sibuk."
   },
@@ -2185,7 +2185,7 @@
     "arti": "sebagai seorang yang berstatus",
     "mirip": "≒ 〜である人は",
     "penjelasan": "Menuntut sikap sesuai kedudukan.",
-    "rumus": "N + たる者",
+    "rumus": "KB + たる者",
     "contoh": "社会人たる者、時間を守るべきだ。",
     "arti_contoh": "Sebagai pekerja, wajib tepat waktu."
   },
@@ -2195,7 +2195,7 @@
     "arti": "sekelas ... kok bisa",
     "mirip": "≒ 〜なのに (kecewa)",
     "penjelasan": "Kecewa karena pihak terpandang berbuat buruk.",
-    "rumus": "N + ともあろう + 人／者",
+    "rumus": "KB + ともあろう + 人／者",
     "contoh": "役員ともあろう人が、規則を破った。",
     "arti_contoh": "Sekelas direksi kok melanggar aturan."
   },
@@ -2205,7 +2205,7 @@
     "arti": "tak pantas bagi",
     "mirip": "≒ 〜がしてはいけない",
     "penjelasan": "Kecaman atas perbuatan yang melanggar martabat peran.",
-    "rumus": "N(立場) + にあるまじき + N",
+    "rumus": "KB(立場) + にあるまじき + KB",
     "contoh": "それは担当者にあるまじき発言だ。",
     "arti_contoh": "Itu ucapan yang tak pantas dari petugas."
   },
@@ -2215,7 +2215,7 @@
     "arti": "demi, agar bisa",
     "mirip": "≒ 〜ために",
     "penjelasan": "Gaya resmi; する bisa menjadi すべく.",
-    "rumus": "V-辞書形 + べく",
+    "rumus": "KKる + べく",
     "contoh": "品質を高めるべく、研究しています。",
     "arti_contoh": "Kami meneliti demi meningkatkan mutu."
   },
@@ -2225,7 +2225,7 @@
     "arti": "demi mencapai",
     "mirip": "≒ どうしても〜ために",
     "penjelasan": "Tekad sangat kuat, gaya kaku.",
-    "rumus": "V-nai(tanpa ない) + んがため",
+    "rumus": "KKない (buang ない) + んがため",
     "contoh": "勝たんがため、手段を選ばなかった。",
     "arti_contoh": "Demi menang, segala cara dipakai."
   },
@@ -2235,7 +2235,7 @@
     "arti": "tak bisa lolos tanpa",
     "mirip": "≒ 必ず〜ことになる",
     "penjelasan": "Akibat atau kewajiban yang tak terhindarkan.",
-    "rumus": "V-nai(tanpa ない) + ずには済まない",
+    "rumus": "KKない (buang ない) + ずには済まない",
     "contoh": "弁償せずには済まないだろう。",
     "arti_contoh": "Sepertinya mau tak mau harus ganti rugi."
   },
@@ -2245,7 +2245,7 @@
     "arti": "bukan tidak mungkin",
     "mirip": "≒ 〜なくもない",
     "penjelasan": "Celah bersyarat, khas negosiasi.",
-    "rumus": "V-nai + ものでもない",
+    "rumus": "KKない + ものでもない",
     "contoh": "納期次第では、受けないものでもない。",
     "arti_contoh": "Tergantung tenggat, bisa saja kami terima."
   },
@@ -2255,7 +2255,7 @@
     "arti": "walau tak sampai",
     "mirip": "≒ 〜ないとしても、せめて",
     "penjelasan": "Turun dari harapan tinggi ke minimal.",
-    "rumus": "V-nai + までも",
+    "rumus": "KKない + までも",
     "contoh": "毎日とは言わないまでも、週に一度は報告して。",
     "arti_contoh": "Tak usah tiap hari, lapor seminggu sekali."
   },
@@ -2265,7 +2265,7 @@
     "arti": "kalau ... masih mending",
     "mirip": "≒ 〜ならいいけど",
     "penjelasan": "Yang pertama bisa diterima, kenyataannya tidak.",
-    "rumus": "N / biasa + ならまだしも",
+    "rumus": "KB / biasa + ならまだしも",
     "contoh": "小さな傷ならまだしも、これは不良品だ。",
     "arti_contoh": "Kalau lecet kecil masih mending, ini produk cacat."
   },
@@ -2275,7 +2275,7 @@
     "arti": "jangankan",
     "mirip": "≒ 〜どころか",
     "penjelasan": "Diikuti も atau さえ, biasanya negatif.",
-    "rumus": "N + はおろか",
+    "rumus": "KB + はおろか",
     "contoh": "黒字はおろか、赤字が増えている。",
     "arti_contoh": "Jangankan untung, rugi malah bertambah."
   },
@@ -2285,7 +2285,7 @@
     "arti": "... memang, tapi juga",
     "mirip": "≒ 〜もそうだが、それ以上に",
     "penjelasan": "Memuji A lalu menonjolkan B.",
-    "rumus": "N + もさることながら",
+    "rumus": "KB + もさることながら",
     "contoh": "味もさることながら、見た目もいい。",
     "arti_contoh": "Rasanya enak, tampilannya pun bagus."
   },
@@ -2295,7 +2295,7 @@
     "arti": "tidak berhenti di",
     "mirip": "≒ 〜だけでなく",
     "penjelasan": "Pengaruhnya meluas melewati batas.",
-    "rumus": "N + にとどまらず",
+    "rumus": "KB + にとどまらず",
     "contoh": "人気は若者にとどまらず広がっている。",
     "arti_contoh": "Popularitasnya meluas, tak hanya anak muda."
   },
@@ -2305,7 +2305,7 @@
     "arti": "walaupun",
     "mirip": "≒ 〜けれども",
     "penjelasan": "Pertentangan pada keadaan; bukan arti sambil.",
-    "rumus": "V-masu / N / A + ながら(も)",
+    "rumus": "KKます (buang ます) / KB / A + ながら(も)",
     "contoh": "狭いながらも、快適な事務所です。",
     "arti_contoh": "Walau sempit, kantornya nyaman."
   },
@@ -2315,7 +2315,7 @@
     "arti": "sekalipun",
     "mirip": "≒ 〜でも (kaku)",
     "penjelasan": "Bahkan yang istimewa tidak terkecuali.",
-    "rumus": "N / biasa + といえども",
+    "rumus": "KB / biasa + といえども",
     "contoh": "新人といえども、責任はある。",
     "arti_contoh": "Sekalipun baru, tetap punya tanggung jawab."
   },
@@ -2325,7 +2325,7 @@
     "arti": "apa pun",
     "mirip": "≒ 〜に関係なく",
     "penjelasan": "Versi kaku untuk ketentuan.",
-    "rumus": "N の + いかんによらず",
+    "rumus": "KB の + いかんによらず",
     "contoh": "結果のいかんによらず、報告してください。",
     "arti_contoh": "Apa pun hasilnya, laporkan."
   },
@@ -2335,7 +2335,7 @@
     "arti": "tanpa ... mustahil",
     "mirip": "≒ 〜がなければ",
     "penjelasan": "Diikuti kalimat negatif.",
-    "rumus": "N + なくして(は)",
+    "rumus": "KB + なくして(は)",
     "contoh": "努力なくして、成長はない。",
     "arti_contoh": "Tanpa usaha, tak ada kemajuan."
   },
@@ -2355,7 +2355,7 @@
     "arti": "justru karena",
     "mirip": "≒ 〜からこそ",
     "penjelasan": "Menekankan alasan positif.",
-    "rumus": "V-ば + こそ",
+    "rumus": "KK-ば + こそ",
     "contoh": "信頼していればこそ、任せるのです。",
     "arti_contoh": "Justru karena percaya, saya serahkan."
   },
@@ -2365,7 +2365,7 @@
     "arti": "sungguh-sungguh berharap",
     "mirip": "≒ 心から〜ている",
     "penjelasan": "Untuk harapan atau rasa hormat dalam pidato.",
-    "rumus": "V-て + やまない",
+    "rumus": "KKて + やまない",
     "contoh": "ご成功を願ってやみません。",
     "arti_contoh": "Kami sungguh mendoakan keberhasilan Anda."
   },
@@ -2375,7 +2375,7 @@
     "arti": "teramat sangat",
     "mirip": "≒ とても〜",
     "penjelasan": "Ungkapan upacara: 光栄の至り, 恐縮の至り.",
-    "rumus": "N + の至り",
+    "rumus": "KB + の至り",
     "contoh": "お招きいただき、光栄の至りです。",
     "arti_contoh": "Sungguh suatu kehormatan diundang."
   },
@@ -2385,7 +2385,7 @@
     "arti": "tak kuasa menahan rasa",
     "mirip": "≒ 〜と思わずにいられない",
     "penjelasan": "Untuk emosi seperti kaget atau marah; bahasa tulis.",
-    "rumus": "N(感情) + を禁じ得ない",
+    "rumus": "KB(感情) + を禁じ得ない",
     "contoh": "突然の発表に戸惑いを禁じ得ない。",
     "arti_contoh": "Tak kuasa bingung atas pengumuman mendadak itu."
   },
@@ -2395,7 +2395,7 @@
     "arti": "tak terhingga; tak tahan",
     "mirip": "≒ とても〜だ／〜ていられない",
     "penjelasan": "Dengan kata rasa berarti sangat; dengan 見る berarti tak tahan.",
-    "rumus": "N + に堪えない",
+    "rumus": "KB + に堪えない",
     "contoh": "ご厚意には感謝に堪えません。",
     "arti_contoh": "Kami sangat berterima kasih atas kebaikan Anda."
   },
@@ -2405,7 +2405,7 @@
     "arti": "tidak perlu sampai",
     "mirip": "≒ 〜なくていいです",
     "penjelasan": "Menolak dengan sopan bantuan atau kerepotan.",
-    "rumus": "V-辞書形 / N + には及びません",
+    "rumus": "KKる / KB + には及びません",
     "contoh": "ご心配には及びません。",
     "arti_contoh": "Tidak perlu khawatir."
   },
@@ -2415,7 +2415,7 @@
     "arti": "mudah dibayangkan",
     "mirip": "≒ 簡単に〜できる",
     "penjelasan": "Hampir selalu dengan 想像 atau 理解.",
-    "rumus": "N / V-辞書形 + にかたくない",
+    "rumus": "KB / KKる + にかたくない",
     "contoh": "社長の苦労は想像にかたくない。",
     "arti_contoh": "Susahnya direktur mudah dibayangkan."
   },
@@ -2425,7 +2425,7 @@
     "arti": "cenderung (jelek)",
     "mirip": "≒ 〜しがちだ",
     "penjelasan": "Untuk kebiasaan yang kurang baik.",
-    "rumus": "V-辞書形 / N の + きらいがある",
+    "rumus": "KKる / KB の + きらいがある",
     "contoh": "部長は人の話を聞かないきらいがある。",
     "arti_contoh": "Manajer cenderung tak mendengar orang."
   },
@@ -2435,7 +2435,7 @@
     "arti": "sampai-sampai parah begini",
     "mirip": "≒ 結局〜という悪い結果だ",
     "penjelasan": "Keluhan atas akhir yang buruk.",
-    "rumus": "V-辞書形 + 始末だ",
+    "rumus": "KKる + 始末だ",
     "contoh": "ついには遅刻を繰り返す始末だ。",
     "arti_contoh": "Sampai-sampai jadi telat berulang kali."
   },
@@ -2445,7 +2445,7 @@
     "arti": "pada kesempatan",
     "mirip": "≒ 〜とき (sopan)",
     "penjelasan": "Khas surat dan undangan halus.",
-    "rumus": "V biasa / N の + 折に",
+    "rumus": "KK biasa / KB の + 折に",
     "contoh": "上京の折には、ご連絡ください。",
     "arti_contoh": "Kalau sedang ke Tokyo, kabari kami."
   },
@@ -2455,7 +2455,7 @@
     "arti": "sekalian, sambil",
     "mirip": "≒ 〜を兼ねて",
     "penjelasan": "Satu kunjungan untuk dua tujuan resmi.",
-    "rumus": "N + かたがた",
+    "rumus": "KB + かたがた",
     "contoh": "お礼かたがた、ご報告に伺います。",
     "arti_contoh": "Saya datang melapor sekaligus berterima kasih."
   },
@@ -2465,7 +2465,7 @@
     "arti": "mohon berkenan memberi",
     "mirip": "≒ 〜てくれるように (sangat hormat)",
     "penjelasan": "賜る adalah kenjougo dari もらう, khas penutup surat.",
-    "rumus": "N を賜りますよう + お願いします",
+    "rumus": "KB を賜りますよう + お願いします",
     "contoh": "ご理解を賜りますよう、お願いいたします。",
     "arti_contoh": "Kami mohon pengertian Anda."
   }

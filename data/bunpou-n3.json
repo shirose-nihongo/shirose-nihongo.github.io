@@ -1,13 +1,15 @@
 [
  {
-  "pola": "疑問[ぎもん]詞[し] + ばいいですか",
-  "kata": "疑問詞 + ばいいですか",
-  "kana": "ぎもんし ばいいですか",
-  "arti": "Sebaiknya ... bagaimana / ke mana / siapa? (meminta saran)",
-  "penjelasan": "Dipakai untuk bertanya apa yang sebaiknya dilakukan. Kata tanya (誰[だれ]・どこ・何[なん]・どう) dikombinasikan dengan bentuk ば.",
+  "pola": "Kata tanya + KKば + いいですか",
+  "kata": "Kata tanya + KKば + いいですか",
+  "kana": "Kata tanya (ぎもんし) + 〜ばいいですか",
+  "arti": "Sebaiknya ... siapa / apa / ke mana / kapan / bagaimana? (meminta saran)",
+  "penjelasan": "Dipakai untuk bertanya apa yang sebaiknya dilakukan. Kalimat dimulai dengan kata tanya (疑問詞[ぎもんし]): 何[なに] apa, 誰[だれ] siapa, どこ di mana / ke mana, いつ kapan, どう bagaimana, どれ yang mana. Kata kerjanya diubah ke bentuk ば, lalu ditambah いいですか. Tanpa kata tanya polanya jadi 「〜ばいいですか」 = \"apakah cukup / sebaiknya ...?\". Ke teman: 〜ばいい？",
   "rumus": [
-   "Kata tanya + KK bentuk ば + いいですか",
-   "例[れい]: 食[た]べる → 食[た]べれば / 行[い]く → 行[い]けば / する → すれば / 来[く]る → 来[く]れば"
+   "Kata tanya + (partikel) + KKば + いいですか",
+   "Cara membuat KKば: 行[い]く → 行[い]けば / 食[た]べる → 食[た]べれば / する → すれば / 来[く]る → 来[く]れば",
+   "Ke teman: Kata tanya + KKば + いい？",
+   "Sama arti: Kata tanya + KKた + らいいですか (lebih lisan)"
   ],
   "contoh": "道[みち]の案内[あんない]を、誰[だれ]に聞[き]けばいいですか。",
   "arti_contoh": "Sebaiknya saya bertanya kepada siapa tentang petunjuk jalan?",
@@ -22,8 +24,8 @@
   "arti": "Seharusnya; sudah semestinya (kewajiban atau nasihat moral).",
   "penjelasan": "Menyatakan pendapat bahwa sesuatu sudah seharusnya dilakukan. Mirip dengan なければならない. Untuk kata する, boleh すべき atau するべき.",
   "rumus": [
-   "KK bentuk kamus + べきだ",
-   "KK bentuk kamus + べきです",
+   "KKる + べきだ",
+   "KKる + べきです",
    "する → すべき / するべき"
   ],
   "contoh": "太[ふと]っている人[ひと]は運動[うんどう]をすべきだと思[おも]う。",
@@ -52,7 +54,7 @@
   "arti": "Setelah ... (baru) ...; dalam hal ...",
   "penjelasan": "Pola 1: setelah melakukan A, lalu melakukan B yang merupakan langkah lanjutan yang tepat. Pola 2: KB + の + 上[うえ]で berarti \"dalam hal / dalam rangka\".",
   "rumus": [
-   "KK bentuk た + 上[うえ]で + keputusan/tindakan lanjutan",
+   "KKた + 上[うえ]で + keputusan/tindakan lanjutan",
    "KB + の + 上[うえ]で + KK / KSい / KSな"
   ],
   "contoh": "家族[かぞく]とよく相談[そうだん]した上[うえ]で、仕事[しごと]を辞[や]めることにしました。",
@@ -68,8 +70,8 @@
   "arti": "Sebaiknya ...; yang penting adalah ... (saran / nasihat)",
   "penjelasan": "Dipakai memberi nasihat kepada orang lain mengenai tindakan yang sebaiknya dilakukan. Tidak dipakai untuk menasihati atasan.",
   "rumus": [
-   "KK bentuk kamus + ことだ / ことです",
-   "KK bentuk ない + ことだ / ことです"
+   "KKる + ことだ / ことです",
+   "KKない + ことだ / ことです"
   ],
   "contoh": "明日[あした]大切[たいせつ]な試合[しあい]があるから、今日[きょう]は早[はや]く寝[ね]ることだ。",
   "arti_contoh": "Karena besok ada pertandingan penting, sebaiknya hari ini tidur lebih awal.",
@@ -85,10 +87,10 @@
   "arti": "Katanya ...; kabarnya ... (mengabarkan informasi dari orang lain)",
   "penjelasan": "Menyampaikan informasi yang didengar dari orang lain atau berita. Berbeda dengan そうだ (kelihatannya) yang memakai bentuk ます dicoret.",
   "rumus": [
-   "KK bentuk biasa + そうだ (食[た]べる / 食[た]べた / 食[た]べない / 食[た]べなかった)",
-   "KSい bentuk biasa + そうだ (高[たか]い / 高[たか]かった / 高[たか]くない)",
-   "KSな bentuk biasa + そうだ (静[しず]かだ / 静[しず]かだった / 静[しず]かではない)",
-   "KB bentuk biasa + そうだ (学生[がくせい]だ / 学生[がくせい]だった / 学生[がくせい]ではない)"
+   "KK biasa + そうだ (食[た]べる / 食[た]べた / 食[た]べない / 食[た]べなかった)",
+   "KSい biasa + そうだ (高[たか]い / 高[たか]かった / 高[たか]くない)",
+   "KSな biasa + そうだ (静[しず]かだ / 静[しず]かだった / 静[しず]かではない)",
+   "KB biasa + そうだ (学生[がくせい]だ / 学生[がくせい]だった / 学生[がくせい]ではない)"
   ],
   "contoh": "トムの彼女[かのじょ]は女優[じょゆう]だそうだ。",
   "arti_contoh": "Katanya pacar Tom adalah seorang aktris.",
@@ -106,7 +108,7 @@
   "arti": "Sampai (tingkat) ...; sebegitu ... sehingga ...",
   "penjelasan": "Menggambarkan tingkat suatu keadaan dengan membandingkannya dengan keadaan ekstrem yang mudah dibayangkan.",
   "rumus": [
-   "KK bentuk biasa (kamus / ない) + ほど + KSい / KSな / KK",
+   "KK biasa (kamus / ない) + ほど + KSい / KSな / KK",
    "KSい + ほど",
    "KSな + な + ほど",
    "KB + ほど"
@@ -165,9 +167,9 @@
   "arti": "Demi ...; untuk ...; karena ...",
   "penjelasan": "Menyatakan tujuan (untuk) atau alasan (karena). Tujuan dipakai dengan kata kerja yang disengaja (volitional). Alasan biasanya untuk hal yang objektif.",
   "rumus": [
-   "Tujuan: KK bentuk kamus + ために",
+   "Tujuan: KKる + ために",
    "Tujuan: KB + の + ために",
-   "Alasan: KK bentuk biasa + ために",
+   "Alasan: KK biasa + ために",
    "Alasan: KSい + ために",
    "Alasan: KSな + な + ために",
    "Alasan: KB + の + ために"
@@ -200,7 +202,7 @@
   "arti": "Semakin ... semakin ...",
   "penjelasan": "Menyatakan bahwa jika suatu keadaan/tindakan bertambah, hasilnya juga ikut bertambah.",
   "rumus": [
-   "KK bentuk ば + KK bentuk kamus + ほど (食[た]べれば食[た]べるほど)",
+   "KKば + KKる + ほど (食[た]べれば食[た]べるほど)",
    "KSい (い → ければ) + KSい bentuk kamus + ほど (高[たか]ければ高[たか]いほど)",
    "KSな (〜なら(ば)) + KSな + ほど (静[しず]かなら(ば)静[しず]かなほど)",
    "KB (KBなら(ば)) + KB + ほど"
@@ -219,8 +221,8 @@
   "arti": "Seharusnya (dulu) ...; andai saja ... (penyesalan)",
   "penjelasan": "Menyatakan penyesalan atas hal yang tidak dilakukan (atau yang sudah dilakukan, dengan bentuk ない) di masa lalu.",
   "rumus": [
-   "KK bentuk ば + よかった",
-   "KK bentuk ない → なければ + よかった (menyesal telah melakukan)",
+   "KKば + よかった",
+   "KKない → なければ + よかった (menyesal telah melakukan)",
    "KSい / KSな / KB: 〜ければ / 〜なら + よかった"
   ],
   "contoh": "私[わたし]のパソコンを持[も]ってくればよかった。",
@@ -238,7 +240,7 @@
   "arti": "Tidak seharusnya ...; tidak boleh ...",
   "penjelasan": "Lawan dari べき. Menyatakan bahwa suatu tindakan sebaiknya tidak dilakukan.",
   "rumus": [
-   "KK bentuk kamus + べきではない",
+   "KKる + べきではない",
    "する → すべきではない / するべきではない"
   ],
   "contoh": "腐[くさ]っている食[た]べ物[もの]を食[た]べるべきではない。",
@@ -254,7 +256,7 @@
   "arti": "Selama ...; selagi ... (suatu kejadian terjadi dalam rentang waktu itu)",
   "penjelasan": "Menyatakan bahwa dalam rentang waktu tertentu terjadi suatu kejadian atau dilakukan suatu tindakan (sekali, dalam rentang itu).",
   "rumus": [
-   "KK bentuk ている + 間[あいだ]に",
+   "KKている + 間[あいだ]に",
    "KSい + 間[あいだ]に",
    "KSな + な + 間[あいだ]に",
    "KB + の + 間[あいだ]に"
@@ -272,8 +274,8 @@
   "arti": "Selagi masih ...; mumpung ...; sebelum ...",
   "penjelasan": "Melakukan sesuatu selama keadaan tertentu masih berlangsung, sebelum keadaan itu berubah. Dengan bentuk ない berarti \"sebelum (keadaan) terjadi\".",
   "rumus": [
-   "KK bentuk ている + うちに",
-   "KK bentuk ない + うちに",
+   "KKている + うちに",
+   "KKない + うちに",
    "KSい + うちに",
    "KSな + な + うちに",
    "KB + の + うちに"
@@ -292,8 +294,8 @@
   "arti": "Sebaiknya ...; alangkah baiknya jika ... (saran)",
   "penjelasan": "Dipakai untuk memberi saran atau menyatakan harapan. ばいい juga bisa dipakai dengan makna serupa.",
   "rumus": [
-   "KK bentuk た + ら + いい (ですよ / よ)",
-   "KK bentuk kamus + と + いい (ですよ / よ)"
+   "KKた + ら + いい (ですよ / よ)",
+   "KKる + と + いい (ですよ / よ)"
   ],
   "contoh": "日本[にほん]語[ご]が上手[じょうず]になりたかったら、日本[にほん]人[にん]と話[はな]したらいいですよ。",
   "arti_contoh": "Kalau ingin pandai bahasa Jepang, sebaiknya bicara dengan orang Jepang.",
@@ -309,10 +311,10 @@
   "arti": "Habisnya ... sih; soalnya ...",
   "penjelasan": "Dipakai dalam percakapan santai untuk menyatakan alasan atau pembelaan, sering dengan nada manja atau merajuk. Tidak untuk bahasa tulis.",
   "rumus": [
-   "KK bentuk biasa + もの / もん",
+   "KK biasa + もの / もん",
    "KSい + もの / もん",
-   "KSな + な + もの / もん",
-   "KB + な + もの / もん"
+   "KSな + だ / なんだ + もの / もん",
+   "KB + だ / なんだ + もの / もん"
   ],
   "contoh": "だって、彼女[かのじょ]は嘘[うそ]をついているもの。",
   "arti_contoh": "Habisnya, dia memang berbohong sih.",
@@ -345,7 +347,7 @@
   "arti": "Karena ... (alasan objektif / akibat peristiwa)",
   "penjelasan": "Menyatakan sebab yang logis atau alamiah, sering dipakai untuk berita, pengumuman, dan tulisan. Kalimat akibat tidak berupa perintah atau ajakan.",
   "rumus": [
-   "KK bentuk biasa + ため",
+   "KK biasa + ため",
    "KSい + ため",
    "KSな + な + ため",
    "KB + の + ため"
@@ -365,7 +367,7 @@
   "arti": "Itu berarti ...; katanya ...; jadi intinya ...",
   "penjelasan": "Dipakai untuk menarik kesimpulan dari informasi yang sudah disampaikan, atau menyampaikan kabar yang didengar.",
   "rumus": [
-   "KK bentuk biasa + ということだ / ということです",
+   "KK biasa + ということだ / ということです",
    "KSい + ということだ",
    "KSな + だ + ということだ",
    "KB + だ + ということだ"
@@ -398,7 +400,7 @@
   "arti": "Tidak begitu ...; tidak terlalu ...",
   "penjelasan": "Dipakai dengan bentuk negatif untuk menyatakan tingkat yang tidak tinggi. あまり + bentuk positif kadang berarti \"terlalu\" (dalam pola あまりの KB に).",
   "rumus": [
-   "あまり + KK bentuk ない / ません",
+   "あまり + KKない / ません",
    "あまり + KSい (〜くない)",
    "あまり + KSな (〜じゃない / ではない)"
   ],
@@ -417,8 +419,8 @@
   "penjelasan": "Menyatakan bahwa sesuatu hampir selalu atau hanya hal itu saja yang terjadi, biasanya dengan nuansa kurang baik.",
   "rumus": [
    "KB + ばかり + KK",
-   "KK bentuk て + ばかり + いる",
-   "KB + を + KK bentuk て + ばかり + いる"
+   "KKて + ばかり + いる",
+   "KB + を + KKて + ばかり + いる"
   ],
   "contoh": "彼[かれ]はいつも嘘[うそ]ばかり言[い]っている。",
   "arti_contoh": "Dia selalu saja berkata bohong.",
@@ -433,7 +435,7 @@
   "arti": "Bagaimanapun ...; sebanyak/seberapa pun ... tetap ...",
   "penjelasan": "Menyatakan bahwa hasil tidak berubah, seberapa pun tingkat atau usaha yang dilakukan. Bagian akhir kalimat tidak mengikuti harapan.",
   "rumus": [
-   "どんなに + KK bentuk て + も",
+   "どんなに + KKて + も",
    "どんなに + KSい (い → くて) + も",
    "どんなに + KSな + でも",
    "どんなに + KB + でも"
@@ -453,7 +455,7 @@
   "rumus": [
    "KB1 は KB2 ほど + KSい (い → くない)",
    "KB1 は KB2 ほど + KSな (な → じゃない / ではない)",
-   "KB1 は KB2 ほど + KK bentuk ない"
+   "KB1 は KB2 ほど + KKない"
   ],
   "contoh": "今日[きょう]は昨日[きのう]ほど寒[さむ]くない。",
   "arti_contoh": "Hari ini tidak sedingin kemarin.",
@@ -468,9 +470,9 @@
   "arti": "Pernah ...; kadang-kadang ...",
   "penjelasan": "Bentuk た menyatakan pengalaman; bentuk kamus/ない menyatakan kejadian yang kadang-kadang terjadi.",
   "rumus": [
-   "KK bentuk た + ことがある (pernah)",
-   "KK bentuk kamus + ことがある (kadang-kadang)",
-   "KK bentuk ない + ことがある (kadang tidak)"
+   "KKた + ことがある (pernah)",
+   "KKる + ことがある (kadang-kadang)",
+   "KKない + ことがある (kadang tidak)"
   ],
   "contoh": "学校[がっこう]に送[おく]ってもらうことがある。",
   "arti_contoh": "Kadang-kadang saya diantar ke sekolah.",
@@ -489,8 +491,8 @@
   "rumus": [
    "KSい + ものだ",
    "KSな + な + ものだ",
-   "KK bentuk kamus + ものだ (sifat umum)",
-   "KK bentuk た + ものだ (nostalgia)"
+   "KKる + ものだ (sifat umum)",
+   "KKた + ものだ (nostalgia)"
   ],
   "contoh": "子[こ]どもは元気[げんき]なものだ。",
   "arti_contoh": "Anak-anak itu memang pada dasarnya penuh semangat.",
@@ -507,7 +509,7 @@
   "penjelasan": "Membandingkan dua hal atau dua keadaan, atau menunjukkan perubahan dibanding sebelumnya.",
   "rumus": [
    "KB + に比[くら]べて + kalimat",
-   "KK / KSい / KSな bentuk biasa + の + に比[くら]べて"
+   "KK / KSい / KSな biasa + の + に比[くら]べて"
   ],
   "contoh": "一[いち]学期[がっき]に比[くら]べて、成績[せいせき]がよくなった。",
   "arti_contoh": "Dibandingkan semester pertama, nilai saya menjadi lebih baik.",
@@ -537,7 +539,7 @@
   "arti": "Tepat di tengah-tengah ...; ketika sedang asyik ...",
   "penjelasan": "Menyatakan bahwa sesuatu yang tak terduga terjadi tepat saat suatu kegiatan sedang berlangsung. Biasanya hal yang mengganggu.",
   "rumus": [
-   "KK bentuk ている + 最中[さいちゅう]に + kejadian",
+   "KKている + 最中[さいちゅう]に + kejadian",
    "KB (kegiatan) + の + 最中[さいちゅう]に + kejadian"
   ],
   "contoh": "映画[えいが]を見[み]ている最中[さいちゅう]に、彼[かれ]から電話[でんわ]がかかってきた。",
@@ -553,7 +555,7 @@
   "arti": "Walaupun dibilang ..., (sebenarnya) ...",
   "penjelasan": "Mengakui pernyataan awal tetapi menambahkan bahwa kenyataannya tidak sebesar/sehebat yang dibayangkan.",
   "rumus": [
-   "KK bentuk biasa + と言[い]っても",
+   "KK biasa + と言[い]っても",
    "KSい + と言[い]っても",
    "KSな + (だ) + と言[い]っても",
    "KB + (だ) + と言[い]っても"
@@ -585,10 +587,10 @@
   "arti": "Pantas saja ...; jadi wajar kalau ...",
   "penjelasan": "Menyatakan kesimpulan yang wajar dari fakta atau penjelasan sebelumnya.",
   "rumus": [
-   "KK bentuk biasa + わけだ",
+   "KK biasa + わけだ",
    "KSい + わけだ",
    "KSな + な + わけだ",
-   "KB + の + わけだ"
+   "KB + な / である + わけだ"
   ],
   "contoh": "雪[ゆき]が降[ふ]っていた。寒[さむ]いわけだ。",
   "arti_contoh": "Ternyata sedang turun salju. Pantas saja dingin.",
@@ -619,7 +621,7 @@
   "arti": "Terus-menerus menjadi ...; makin lama makin ...",
   "penjelasan": "Menyatakan keadaan yang terus berubah ke arah tertentu (biasanya memburuk).",
   "rumus": [
-   "KK bentuk kamus + ばかりだ (増[ふ]える・悪[わる]くなる)",
+   "KKる + ばかりだ (増[ふ]える・悪[わる]くなる)",
    "KB + に + なっていく + ばかりだ",
    "KSい (い → く) + なっていく + ばかりだ",
    "KSな + に + なっていく + ばかりだ"
@@ -637,7 +639,7 @@
   "arti": "Seberapa pun ... tetap ...",
   "penjelasan": "Sama seperti どんなに〜ても: menyatakan bahwa hasil tetap sama walau tingkatnya dinaikkan.",
   "rumus": [
-   "いくら + KK bentuk て + も",
+   "いくら + KKて + も",
    "いくら + KSい (い → くて) + も",
    "いくら + KSな + でも",
    "いくら + KB + でも"
@@ -655,7 +657,7 @@
   "arti": "Tidak perlu ...; tidak ada gunanya ...",
   "penjelasan": "Menyatakan bahwa tindakan tidak perlu dilakukan. Sering dipakai untuk menenangkan lawan bicara.",
   "rumus": [
-   "KK bentuk kamus + ことはない"
+   "KKる + ことはない"
   ],
   "contoh": "これ以上[いじょう]何[なん]も言[い]うことはない。",
   "arti_contoh": "Tidak ada lagi yang perlu saya katakan.",
@@ -670,7 +672,7 @@
   "arti": "Sampai-sampai ...; kira-kira sampai tingkat ...",
   "penjelasan": "Menyatakan tingkat atau batas suatu keadaan dengan perbandingan ringan. くらい sama dengan ほど.",
   "rumus": [
-   "KK bentuk kamus / ない + くらい + KSい / KK",
+   "KKる / ない + くらい + KSい / KK",
    "KSい + くらい",
    "KSな + な + くらい",
    "KB + くらい"
@@ -688,8 +690,8 @@
   "arti": "Dalam keadaan tetap ...; tanpa berubah ...",
   "penjelasan": "Menyatakan bahwa suatu keadaan tetap berlangsung tanpa berubah, sementara hal lain dilakukan.",
   "rumus": [
-   "KK bentuk た + まま",
-   "KK bentuk ない + まま",
+   "KKた + まま",
+   "KKない + まま",
    "KSい + まま",
    "KSな + な + まま",
    "KB + の + まま"
@@ -724,7 +726,7 @@
   "rumus": [
    "KB + に対[たい]して + KK / KSい / KSな",
    "KB + に対[たい]する + KB",
-   "KK bentuk biasa + のに対[たい]して (kontras)"
+   "KK biasa + のに対[たい]して (kontras)"
   ],
   "contoh": "先生[せんせい]は、学生[がくせい]の質問[しつもん]に対[たい]して、丁寧[ていねい]に答[こた]えてくれた。",
   "arti_contoh": "Guru menjawab dengan sopan terhadap pertanyaan murid-murid.",
@@ -741,7 +743,7 @@
   "arti": "Berkat ...; karena bantuan ... (hasil baik)",
   "penjelasan": "Menyatakan bahwa hasil yang baik terjadi karena orang atau hal tertentu, dengan rasa terima kasih.",
   "rumus": [
-   "KK bentuk biasa + おかげで",
+   "KK biasa + おかげで",
    "KSい + おかげで",
    "KSな + な + おかげで",
    "KB + の + おかげで"
@@ -761,8 +763,8 @@
   "arti": "Tidak apa-apa walau ...; boleh ...",
   "penjelasan": "Menyatakan izin atau bahwa suatu keadaan dapat diterima. Mirip てもいい tetapi lebih lunak.",
   "rumus": [
-   "KK bentuk て + も + かまわない / かまいません",
-   "KK bentuk ない → なくても + かまわない"
+   "KKて + も + かまわない / かまいません",
+   "KKない → なくても + かまわない"
   ],
   "contoh": "ここに座[すわ]ってもかまいませんか。",
   "arti_contoh": "Tidak apa-apa kalau saya duduk di sini?",
@@ -779,7 +781,7 @@
   "penjelasan": "Mengangkat suatu topik yang sedang dibicarakan lalu menyebutkan hal yang berkaitan atau teringat.",
   "rumus": [
    "KB + といえば + kalimat yang relevan",
-   "KK / KSい bentuk biasa + といえば"
+   "KK / KSい biasa + といえば"
   ],
   "contoh": "日本[にほん]の食[た]べ物[もの]といえば、すしが有名[ゆうめい]です。",
   "arti_contoh": "Kalau bicara soal makanan Jepang, sushi yang terkenal.",
@@ -796,7 +798,7 @@
   "arti": "Bukan berarti ...; tidak selalu ...",
   "penjelasan": "Menyangkal kesimpulan yang mungkin muncul dari pernyataan sebelumnya (negasi sebagian).",
   "rumus": [
-   "KK bentuk biasa + わけではない",
+   "KK biasa + わけではない",
    "KSい + わけではない",
    "KSな + な + わけではない",
    "KB + の / である + わけではない"
@@ -816,7 +818,7 @@
   "arti": "Gara-gara (hanya karena) ...",
   "penjelasan": "Menyatakan bahwa hanya karena satu hal itu, terjadi akibat buruk yang disesalkan.",
   "rumus": [
-   "KK bentuk biasa + ばかりに",
+   "KK biasa + ばかりに",
    "KSい + ばかりに",
    "KSな + な + ばかりに",
    "KB + である + ばかりに"
@@ -860,8 +862,8 @@
   "arti": "Betapa ...!; alangkah ...!",
   "penjelasan": "Ungkapan perasaan yang kuat. Sering dipakai dengan どれだけ / 何[なん]回[かい] / どんなに.",
   "rumus": [
-   "どれだけ / どんなに + KK bentuk た / KSい / KSな + ことか",
-   "何[なん]回[かい] / 何[なん]度[ど] + KK bentuk た + ことか"
+   "どれだけ / どんなに + KKた / KSい / KSな + ことか",
+   "何[なん]回[かい] / 何[なん]度[ど] + KKた + ことか"
   ],
   "contoh": "合格[ごうかく]の知[し]らせを聞[き]いて、どんなにうれしかったことか。",
   "arti_contoh": "Betapa bahagianya saya saat mendengar kabar kelulusan.",
@@ -876,7 +878,7 @@
   "arti": "Katanya ...; kudengar ... (percakapan santai)",
   "penjelasan": "Bentuk santai untuk menyampaikan kabar yang didengar dari orang lain.",
   "rumus": [
-   "KK bentuk biasa + んだって",
+   "KK biasa + んだって",
    "KSい + んだって",
    "KSな + な + んだって",
    "KB + な + んだって"
@@ -909,7 +911,7 @@
   "penjelasan": "Menyebut contoh yang ekstrem untuk menunjukkan bahwa hal lain jelas berlaku, atau menekankan \"hanya itu saja\".",
   "rumus": [
    "KB + さえ (+ partikel) + kalimat",
-   "KB + さえ + KK bentuk ない (bahkan ... pun tidak)"
+   "KB + さえ + KKない (bahkan ... pun tidak)"
   ],
   "contoh": "忙[いそが]しくて、食事[しょくじ]をする時間[じかん]さえない。",
   "arti_contoh": "Saya sangat sibuk, sampai-sampai tidak punya waktu untuk makan.",
@@ -924,7 +926,7 @@
   "arti": "Tidak ada pilihan lain selain ...; terpaksa ...",
   "penjelasan": "Menyatakan bahwa hanya satu cara yang tersisa.",
   "rumus": [
-   "KK bentuk kamus + しかない",
+   "KKる + しかない",
    "KB + しかない (hanya ...)"
   ],
   "contoh": "終電[しゅうでん]に間[ま]に合[あ]わなかったので、歩[ある]いて帰[かえ]るしかない。",
@@ -942,7 +944,7 @@
   "rumus": [
    "KB1 + というより + KB2",
    "KSい / KSな + というより + KSい / KSな",
-   "KK bentuk biasa + というより + KK"
+   "KK biasa + というより + KK"
   ],
   "contoh": "このチョコレートは甘[あま]いというより、苦[にが]い。",
   "arti_contoh": "Cokelat ini lebih tepat disebut pahit daripada manis.",
@@ -959,7 +961,7 @@
   "arti": "Kalau (seandainya) ...; andaikan ...",
   "penjelasan": "Menyatakan pengandaian atau dugaan, lalu membahas konsekuensinya.",
   "rumus": [
-   "KK bentuk biasa + としたら / とすれば / とすると",
+   "KK biasa + としたら / とすれば / とすると",
    "KSい + としたら",
    "KSな + (だ) + としたら",
    "KB + (だ) + としたら"
@@ -991,7 +993,7 @@
   "arti": "Tidak mungkin ...",
   "penjelasan": "Menyatakan keyakinan kuat bahwa sesuatu tidak mungkin terjadi.",
   "rumus": [
-   "KK bentuk biasa + わけがない",
+   "KK biasa + わけがない",
    "KSい + わけがない",
    "KSな + な + わけがない",
    "KB + の + わけがない"
@@ -1011,7 +1013,7 @@
   "arti": "Rasanya seperti ...; kayaknya ...",
   "penjelasan": "Menyatakan kesan atau firasat subjektif pembicara.",
   "rumus": [
-   "KK bentuk biasa (kamus / ない) + ような気[き]がする",
+   "KK biasa (kamus / ない) + ような気[き]がする",
    "KSい + ような気[き]がする",
    "KSな + な + ような気[き]がする",
    "KB + の + ような気[き]がする"
@@ -1032,7 +1034,7 @@
   "penjelasan": "Menambah informasi lain selain hal yang pertama (bentuk lebih formal dari だけでなく).",
   "rumus": [
    "KB + ばかりでなく + KB + も",
-   "KK bentuk biasa + ばかりでなく + KK + も",
+   "KK biasa + ばかりでなく + KK + も",
    "KSい + ばかりでなく ... も",
    "KSな + な + ばかりでなく ... も"
   ],
@@ -1051,7 +1053,7 @@
   "arti": "Tidak ada yang khusus; tidak juga ...",
   "penjelasan": "Menyatakan bahwa tidak ada yang istimewa atau tidak ada alasan khusus. Sering dipakai untuk menjawab singkat.",
   "rumus": [
-   "別[べつ]に + KK bentuk ない",
+   "別[べつ]に + KKない",
    "別[べつ]に + KSい (〜くない)",
    "別[べつ]に + KSな (〜じゃない)"
   ],
@@ -1068,7 +1070,7 @@
   "arti": "Sulit untuk ...; (hampir) tidak bisa ...",
   "penjelasan": "Menyatakan sesuatu sulit dilakukan secara perasaan atau pertimbangan, bukan karena kemampuan. Dipakai dengan sedikit kata kerja (信[しん]じる・理解[りかい]する・認[みと]める).",
   "rumus": [
-   "KK bentuk ます dicoret + がたい"
+   "KKます (buang ます) + がたい"
   ],
   "contoh": "彼[かれ]が犯人[はんにん]だとは信[しん]じがたい。",
   "arti_contoh": "Sulit dipercaya bahwa dialah pelakunya.",
@@ -1096,7 +1098,7 @@
   "arti": "Karena (dilihat dari fakta) ...; dari fakta bahwa ...",
   "penjelasan": "Menyatakan alasan atau dasar suatu kesimpulan atau nama berdasarkan fakta tertentu.",
   "rumus": [
-   "KK bentuk biasa + ことから",
+   "KK biasa + ことから",
    "KSい + ことから",
    "KSな + な + ことから",
    "KB + である + ことから"
@@ -1116,7 +1118,7 @@
   "arti": "Seolah-olah ...; bagaikan ...",
   "penjelasan": "Perumpamaan. まるで memperkuat ようだ.",
   "rumus": [
-   "まるで + KK bentuk biasa + ようだ",
+   "まるで + KK biasa + ようだ",
    "まるで + KSい + ようだ",
    "まるで + KSな + な + ようだ",
    "まるで + KB + の + ようだ"
@@ -1149,7 +1151,7 @@
   "arti": "Meskipun ...; sekalipun ...",
   "penjelasan": "Mengakui pernyataan sebelumnya, tetapi kenyataan/pendapat setelahnya tidak berubah. Bentuk lain: にしろ / にせよ.",
   "rumus": [
-   "KK bentuk biasa + にしても",
+   "KK biasa + にしても",
    "KSい + にしても",
    "KSな + (だ) + にしても",
    "KB + (だ) + にしても"
@@ -1182,8 +1184,8 @@
   "arti": "Asalkan ... saja, pasti ...",
   "penjelasan": "Menyatakan bahwa satu syarat saja sudah cukup.",
   "rumus": [
-   "KB + さえ + KK bentuk ば",
-   "KK bentuk ます dicoret + さえ + すれば",
+   "KB + さえ + KKば",
+   "KKます (buang ます) + さえ + すれば",
    "KSい (い → く) + さえ + あれば / なれば",
    "KSな + で + さえ + あれば"
   ],
@@ -1214,8 +1216,8 @@
   "arti": "Tidak bisa (karena tidak pantas / tidak boleh) ...",
   "penjelasan": "Menyatakan bahwa tindakan itu tidak bisa dilakukan karena alasan moral, sosial, atau keadaan.",
   "rumus": [
-   "KK bentuk kamus + わけにはいかない",
-   "KK bentuk ない + わけにはいかない (tidak bisa tidak ...)"
+   "KKる + わけにはいかない",
+   "KKない + わけにはいかない (tidak bisa tidak ...)"
   ],
   "contoh": "明日[あした]は試験[しけん]なので、今夜[こんや]は遊[あそ]ぶわけにはいかない。",
   "arti_contoh": "Karena besok ujian, malam ini saya tidak bisa bermain-main.",
@@ -1231,7 +1233,7 @@
   "arti": "Hendak ...; berusaha ...; nyaris ...",
   "penjelasan": "Menyatakan tindakan yang hendak/sedang dicoba atau hampir terjadi.",
   "rumus": [
-   "KK bentuk volisional (意向[いこう]形[けい]) + とする",
+   "KKよう (bentuk ajakan) + とする",
    "食[た]べる → 食[た]べよう / 書[か]く → 書[か]こう / 読[よ]む → 読[よ]もう",
    "する → しよう / 来[く]る → 来[こ]よう"
   ],
@@ -1248,7 +1250,7 @@
   "arti": "Sama sekali tidak ...; tidak akan pernah ...",
   "penjelasan": "Menyatakan penolakan atau tekad yang kuat. Selalu dipakai dengan bentuk negatif.",
   "rumus": [
-   "決[けっ]して + KK bentuk ない",
+   "決[けっ]して + KKない",
    "決[けっ]して + KSい (〜くない)",
    "決[けっ]して + KSな (〜ではない)"
   ],
@@ -1265,7 +1267,7 @@
   "arti": "Pura-pura ...",
   "penjelasan": "Menyatakan bahwa seseorang berlagak seolah-olah dalam keadaan tertentu padahal tidak.",
   "rumus": [
-   "KK bentuk biasa + ふりをする",
+   "KK biasa + ふりをする",
    "KSい + ふりをする",
    "KSな + な + ふりをする",
    "KB + の + ふりをする"
@@ -1287,7 +1289,7 @@
   "rumus": [
    "KSい + ことに + kalimat (残念[ざんねん]な・うれしい・驚[おどろ]いた)",
    "KSな + な + ことに + kalimat",
-   "KK bentuk た + ことに + kalimat"
+   "KKた + ことに + kalimat"
   ],
   "contoh": "残念[ざんねん]なことに、試合[しあい]は中止[ちゅうし]になった。",
   "arti_contoh": "Sayangnya, pertandingan dibatalkan.",
@@ -1302,7 +1304,7 @@
   "arti": "Jarang sekali ...",
   "penjelasan": "Menyatakan frekuensi yang sangat rendah. Hanya dipakai dengan bentuk negatif.",
   "rumus": [
-   "めったに + KK bentuk ない"
+   "めったに + KKない"
   ],
   "contoh": "父[ちち]はめったにテレビを見[み]ない。",
   "arti_contoh": "Ayah jarang sekali menonton televisi.",
@@ -1330,7 +1332,7 @@
   "arti": "Untuk ukuran ...; padahal ...",
   "penjelasan": "Menyatakan bahwa kenyataan berbeda dari yang diharapkan jika dilihat dari kriteria tertentu.",
   "rumus": [
-   "KK bentuk biasa + にしては",
+   "KK biasa + にしては",
    "KSい + にしては",
    "KSな + (だ) + にしては",
    "KB + (だ) + にしては"
@@ -1350,7 +1352,7 @@
   "arti": "Gara-gara ...; karena ... (akibat buruk)",
   "penjelasan": "Menyatakan penyebab dari hasil yang negatif; kadang menyalahkan.",
   "rumus": [
-   "KK bentuk biasa + せいで",
+   "KK biasa + せいで",
    "KSい + せいで",
    "KSな + な + せいで",
    "KB + の + せいで"
@@ -1370,8 +1372,8 @@
   "arti": "Kelihatannya tidak akan ...; tampaknya mustahil ...",
   "penjelasan": "Menyatakan dugaan bahwa suatu hal tidak mungkin terjadi.",
   "rumus": [
-   "KK bentuk ます dicoret + そうもない",
-   "KK bentuk ます dicoret + そうにもない"
+   "KKます (buang ます) + そうもない",
+   "KKます (buang ます) + そうにもない"
   ],
   "contoh": "仕事[しごと]が多[おお]すぎて、今日[きょう]は終[お]わりそうもない。",
   "arti_contoh": "Pekerjaan terlalu banyak, sepertinya hari ini tidak akan selesai.",
@@ -1386,7 +1388,7 @@
   "arti": "Sekalipun ...; walaupun ...",
   "penjelasan": "Menyatakan pengandaian yang ekstrem, dan hasilnya tetap tidak berubah. Biasanya diikuti pernyataan tekad.",
   "rumus": [
-   "たとえ + KK bentuk て + も",
+   "たとえ + KKて + も",
    "たとえ + KSい (い → くて) + も",
    "たとえ + KSな + でも",
    "たとえ + KB + でも"
@@ -1404,7 +1406,7 @@
   "arti": "Baru setelah ... (barulah) ...",
   "penjelasan": "Menyatakan bahwa suatu hal baru disadari atau dialami setelah suatu kejadian.",
   "rumus": [
-   "KK bentuk て + 初[はじ]めて + kalimat"
+   "KKて + 初[はじ]めて + kalimat"
   ],
   "contoh": "病気[びょうき]になって初[はじ]めて、健康[けんこう]の大切[たいせつ]さが分[わ]かった。",
   "arti_contoh": "Baru setelah jatuh sakit, saya mengerti pentingnya kesehatan.",
@@ -1419,7 +1421,7 @@
   "arti": "Belum tentu ...; tidak selalu ...",
   "penjelasan": "Menyatakan bahwa hal yang dianggap umum tidak selalu benar.",
   "rumus": [
-   "KK bentuk biasa + とは限[かぎ]らない",
+   "KK biasa + とは限[かぎ]らない",
    "KSい + とは限[かぎ]らない",
    "KSな + (だ) + とは限[かぎ]らない",
    "KB + (だ) + とは限[かぎ]らない"
@@ -1439,7 +1441,7 @@
   "arti": "Tidak mau ...; sama sekali tidak berusaha ...",
   "penjelasan": "Menyatakan bahwa seseorang sama sekali tidak mau mencoba melakukan sesuatu.",
   "rumus": [
-   "KK bentuk volisional + としない"
+   "KKよう (bentuk ajakan) + としない"
   ],
   "contoh": "息子[むすこ]は自分[じぶん]の部屋[へや]を片付[かたづ]けようとしない。",
   "arti_contoh": "Anak laki-laki saya sama sekali tidak mau membereskan kamarnya.",
@@ -1454,7 +1456,7 @@
   "arti": "Terus ...; semakin lama semakin ...",
   "penjelasan": "Menyatakan bahwa perubahan berlangsung ke satu arah saja.",
   "rumus": [
-   "KK bentuk kamus + 一方[いっぽう]だ",
+   "KKる + 一方[いっぽう]だ",
    "KSい (い → く) + なる + 一方[いっぽう]だ",
    "KSな + に + なる + 一方[いっぽう]だ"
   ],
@@ -1472,7 +1474,7 @@
   "penjelasan": "Menyatakan penggantian suatu hal atau imbal-balik (sebagai imbalan).",
   "rumus": [
    "KB + の + 代[か]わりに",
-   "KK bentuk kamus / biasa + 代[か]わりに",
+   "KKる / biasa + 代[か]わりに",
    "KSい + 代[か]わりに",
    "KSな + な + 代[か]わりに"
   ],
@@ -1489,7 +1491,7 @@
   "arti": "... sampai habis; ... tuntas",
   "penjelasan": "Menyatakan bahwa suatu tindakan dilakukan sampai tuntas.",
   "rumus": [
-   "KK bentuk ます dicoret + 切[き]る"
+   "KKます (buang ます) + 切[き]る"
   ],
   "contoh": "彼[かれ]は全力[ぜんりょく]を出[だ]し切[き]った。",
   "arti_contoh": "Dia mengerahkan seluruh tenaganya sampai tuntas.",
@@ -1504,8 +1506,8 @@
   "arti": "Diputuskan bahwa ...; jadinya ...",
   "penjelasan": "Menyatakan keputusan yang bukan dari kehendak pembicara sendiri (aturan, rencana organisasi), atau hasil alami.",
   "rumus": [
-   "KK bentuk kamus + ことになる",
-   "KK bentuk ない + ことになる",
+   "KKる + ことになる",
+   "KKない + ことになる",
    "KSい / KSな + ことになる"
   ],
   "contoh": "来月[らいげつ]から、大阪[おおさか]で働[はたら]くことになりました。",
@@ -1523,7 +1525,7 @@
   "arti": "Mungkin saja ...; jangan-jangan ...",
   "penjelasan": "Menyatakan kemungkinan yang kecil tetapi nyata.",
   "rumus": [
-   "もしかしたら + KK bentuk biasa + かもしれない",
+   "もしかしたら + KK biasa + かもしれない",
    "もしかしたら + KSい + かもしれない",
    "もしかしたら + KSな / KB + かもしれない"
   ],
@@ -1542,7 +1544,7 @@
   "arti": "Walaupun ...; meskipun ...",
   "penjelasan": "Menyatakan hubungan berlawanan dalam satu subjek. Bahasa tulis atau formal.",
   "rumus": [
-   "KK bentuk ます dicoret + ながらも",
+   "KKます (buang ます) + ながらも",
    "KSい + ながらも",
    "KSな (語幹[ごかん]) + ながらも",
    "KB + でありながらも"
@@ -1560,7 +1562,7 @@
   "arti": "Pasti ...; tidak diragukan lagi ...",
   "penjelasan": "Menyatakan keyakinan kuat berdasarkan alasan tertentu.",
   "rumus": [
-   "KK bentuk biasa + に違[ちが]いない",
+   "KK biasa + に違[ちが]いない",
    "KSい + に違[ちが]いない",
    "KSな + (だ) + に違[ちが]いない",
    "KB + (だ) + に違[ちが]いない"
@@ -1605,7 +1607,7 @@
   "arti": "Sesuai dengan ...; seperti ...",
   "penjelasan": "Menyatakan bahwa sesuatu sesuai dengan keadaan atau informasi tertentu.",
   "rumus": [
-   "KK bentuk kamus / た + とおり",
+   "KKる / た + とおり",
    "KB + の + とおり",
    "KB + どおり"
   ],
@@ -1622,7 +1624,7 @@
   "arti": "Sekalian ...; sambil lewat ...",
   "penjelasan": "Menyatakan melakukan hal lain sekalian mumpung melakukan kegiatan utama.",
   "rumus": [
-   "KK bentuk kamus / た + ついでに",
+   "KKる / た + ついでに",
    "KB + の + ついでに"
   ],
   "contoh": "コンビニに行[い]くついでに、手紙[てがみ]を出[だ]してきた。",
@@ -1639,7 +1641,7 @@
   "penjelasan": "Menyatakan \"bersama\" atau perubahan yang terjadi bersamaan.",
   "rumus": [
    "KB + と共[とも]に",
-   "KK bentuk kamus + と共[とも]に"
+   "KKる + と共[とも]に"
   ],
   "contoh": "時代[じだい]の変化[へんか]と共[とも]に、人々[ひとびと]の生活[せいかつ]も変[か]わった。",
   "arti_contoh": "Seiring perubahan zaman, kehidupan orang-orang pun berubah.",
@@ -1654,7 +1656,7 @@
   "arti": "Di satu sisi ..., di sisi lain ...",
   "penjelasan": "Menyatakan dua hal atau dua sisi yang berbeda atau bertentangan.",
   "rumus": [
-   "KK bentuk biasa + 一方[いっぽう]で",
+   "KK biasa + 一方[いっぽう]で",
    "KSい + 一方[いっぽう]で",
    "KSな + である + 一方[いっぽう]で",
    "KB + である + 一方[いっぽう]で"
@@ -1674,7 +1676,7 @@
   "arti": "Tidak bisa ... sampai habis; tidak sanggup ...",
   "penjelasan": "Menyatakan bahwa jumlah terlalu banyak sehingga tidak bisa dituntaskan.",
   "rumus": [
-   "KK bentuk ます dicoret + 切[き]れない"
+   "KKます (buang ます) + 切[き]れない"
   ],
   "contoh": "料理[りょうり]が多[おお]すぎて、食[た]べ切[き]れない。",
   "arti_contoh": "Masakannya terlalu banyak, tidak bisa dihabiskan.",
@@ -1689,8 +1691,8 @@
   "arti": "Memutuskan untuk ...",
   "penjelasan": "Menyatakan keputusan atas kehendak sendiri.",
   "rumus": [
-   "KK bentuk kamus + ことにする",
-   "KK bentuk ない + ことにする"
+   "KKる + ことにする",
+   "KKない + ことにする"
   ],
   "contoh": "健康[けんこう]のために、毎朝[まいあさ]走[はし]ることにした。",
   "arti_contoh": "Demi kesehatan, saya memutuskan untuk berlari setiap pagi.",
@@ -1707,7 +1709,7 @@
   "arti": "Padahal ...; meskipun ... (nada menyalahkan/mencela)",
   "penjelasan": "Menyatakan hasil yang bertentangan dengan harapan, disertai rasa kesal atau mencela. Tidak dipakai untuk diri sendiri dengan nada hormat atau untuk atasan.",
   "rumus": [
-   "KK bentuk biasa + くせに",
+   "KK biasa + くせに",
    "KSい + くせに",
    "KSな + な + くせに",
    "KB + の + くせに"
@@ -1728,7 +1730,7 @@
   "penjelasan": "なんか menyebut contoh dengan nada meremehkan atau merendah. なんて menyatakan keterkejutan atau penilaian rendah atas isi kalimat.",
   "rumus": [
    "KB + なんか + (partikel) + kalimat",
-   "KK / KSい / KSな bentuk biasa + なんて + 思[おも]わなかった / ひどい / ..."
+   "KK / KSい / KSな biasa + なんて + 思[おも]わなかった / ひどい / ..."
   ],
   "contoh": "あの強[つよ]いチームに勝[か]つなんて、思[おも]わなかった。",
   "arti_contoh": "Saya tidak menyangka bisa mengalahkan tim sekuat itu.",
@@ -1757,7 +1759,7 @@
   "arti": "Seiring dengan ...; semakin ... semakin ...",
   "penjelasan": "Menyatakan bahwa dua hal berubah secara bertahap bersamaan.",
   "rumus": [
-   "KK bentuk kamus + につれて",
+   "KKる + につれて",
    "KB + につれて"
   ],
   "contoh": "木[き]が大[おお]きくなるにつれて、影[かげ]も広[ひろ]がった。",
@@ -1773,7 +1775,7 @@
   "arti": "Dibiarkan ...; terus-menerus dalam keadaan ...",
   "penjelasan": "Menyatakan bahwa keadaan dibiarkan tanpa diurus, atau suatu keadaan terus berlangsung (biasanya tidak baik).",
   "rumus": [
-   "KK bentuk ます dicoret + っぱなし (開[あ]けっぱなし・つけっぱなし)"
+   "KKます (buang ます) + っぱなし (開[あ]けっぱなし・つけっぱなし)"
   ],
   "contoh": "誰[だれ]かがドアを開[あ]けっぱなしにした。",
   "arti_contoh": "Seseorang membiarkan pintunya terbuka.",
@@ -1788,7 +1790,7 @@
   "arti": "Begitu ...; segera setelah ...; tergantung ...",
   "penjelasan": "Pola 1: begitu suatu hal selesai, langsung melakukan hal berikutnya. Pola 2: KB + 次第[しだい] berarti \"tergantung pada\".",
   "rumus": [
-   "KK bentuk ます dicoret + 次第[しだい] + kalimat",
+   "KKます (buang ます) + 次第[しだい] + kalimat",
    "KB + 次第[しだい]だ (tergantung KB)"
   ],
   "contoh": "映画[えいが]が終[お]わり次第[しだい]、連絡[れんらく]してください。迎[むか]えに行[い]きます。",
@@ -1804,7 +1806,7 @@
   "arti": "Setiap kali ...",
   "penjelasan": "Menyatakan bahwa kejadian yang sama selalu terjadi setiap kali suatu hal terjadi.",
   "rumus": [
-   "KK bentuk kamus + たびに",
+   "KKる + たびに",
    "KB + の + たびに"
   ],
   "contoh": "この映画[えいが]を見[み]るたびに、泣[な]いてしまう。",
@@ -1820,7 +1822,7 @@
   "arti": "Untuk ukuran ...; padahal ...",
   "penjelasan": "Menyatakan bahwa kenyataan tidak sebanding dengan perkiraan atau kriteria.",
   "rumus": [
-   "KK bentuk biasa + 割[わり]に",
+   "KK biasa + 割[わり]に",
    "KSい + 割[わり]に",
    "KSな + な + 割[わり]に",
    "KB + の + 割[わり]に"
@@ -1840,7 +1842,7 @@
   "arti": "Tanpa ...",
   "penjelasan": "Bentuk formal dari ないで. する → せずに.",
   "rumus": [
-   "KK bentuk ない (ない → ず) + に",
+   "KKない (ない → ず) + に",
    "する → せずに"
   ],
   "contoh": "彼[かれ]は朝[あさ]ご飯[はん]を食[た]べずに、仕事[しごと]に行[い]った。",
@@ -1856,7 +1858,7 @@
   "arti": "Jangankan ..., malah ...; bukannya ... justru ...",
   "penjelasan": "Menyangkal pernyataan sebelumnya dengan menyebut kenyataan yang jauh berbeda atau ekstrem.",
   "rumus": [
-   "KK bentuk biasa + どころか",
+   "KK biasa + どころか",
    "KSい + どころか",
    "KSな + (な) + どころか",
    "KB + どころか"
@@ -1876,7 +1878,7 @@
   "arti": "Cenderung ...; sering ... (biasanya hal yang kurang baik)",
   "penjelasan": "Menyatakan kecenderungan yang sering terjadi.",
   "rumus": [
-   "KK bentuk ます dicoret + がち",
+   "KKます (buang ます) + がち",
    "KB + がち"
   ],
   "contoh": "私[わたし]の息子[むすこ]は病気[びょうき]がちだ。",
@@ -1892,7 +1894,7 @@
   "arti": "Agak ...; rasanya sedikit ...",
   "penjelasan": "Menyatakan bahwa ada sedikit tanda-tanda suatu keadaan (biasanya tidak menyenangkan).",
   "rumus": [
-   "KK bentuk ます dicoret + 気味[きみ]",
+   "KKます (buang ます) + 気味[きみ]",
    "KB + 気味[きみ]"
   ],
   "contoh": "彼女[かのじょ]は風邪[かぜ]気味[きみ]だと言[い]っていた。",
@@ -1908,8 +1910,8 @@
   "arti": "Setengah ...; belum selesai ...",
   "penjelasan": "Menyatakan bahwa suatu kegiatan sudah dimulai tetapi belum selesai. Juga dipakai di depan kata benda (食[た]べかけのパン).",
   "rumus": [
-   "KK bentuk ます dicoret + かけだ",
-   "KK bentuk ます dicoret + かけの + KB"
+   "KKます (buang ます) + かけだ",
+   "KKます (buang ます) + かけの + KB"
   ],
   "contoh": "今日[きょう]の宿題[しゅくだい]は、まだやりかけです。",
   "arti_contoh": "PR hari ini baru dikerjakan setengah.",
@@ -1924,7 +1926,7 @@
   "arti": "... ya? (mengingat sesuatu yang lupa)",
   "penjelasan": "Akhiran percakapan untuk menanyakan hal yang hampir diingat atau mengonfirmasi ingatan.",
   "rumus": [
-   "KK / KSい bentuk biasa + っけ",
+   "KK / KSい biasa + っけ",
    "KSな / KB + だった + っけ"
   ],
   "contoh": "トムの友達[ともだち]に、会[あ]ったことあったっけ？",
@@ -1942,7 +1944,7 @@
   "arti": "Setelah ... tidak pernah lagi ...; hanya berdua / hanya ...",
   "penjelasan": "Pola 1 (KK た + きり): sejak melakukan itu, tidak ada kelanjutannya. Pola 2 (KB + きり): hanya itu saja.",
   "rumus": [
-   "KK bentuk た + きり + KK bentuk ない",
+   "KKた + きり + KKない",
    "KB + っきり"
   ],
   "contoh": "彼[かれ]とは卒業[そつぎょう]したきり、会[あ]っていません。",
@@ -1959,7 +1961,7 @@
   "arti": "Bukan berarti tidak ...; sebenarnya bisa juga ...",
   "penjelasan": "Negasi ganda yang menyatakan \"ada kemungkinan\" dengan nada lunak atau ragu.",
   "rumus": [
-   "KK bentuk ない + ことはない",
+   "KKない + ことはない",
    "KSい (い → くない) + ことはない",
    "KSな (な → ではない / じゃない) + ことはない"
   ],
@@ -1990,7 +1992,7 @@
   "penjelasan": "Menyatakan bahwa suatu hal terlihat atau terasa bersifat seperti itu, atau mudah melakukan sesuatu.",
   "rumus": [
    "KB + っぽい (子[こ]どもっぽい・男[おとこ]っぽい)",
-   "KK bentuk ます dicoret + っぽい (忘[わす]れっぽい・怒[おこ]りっぽい)",
+   "KKます (buang ます) + っぽい (忘[わす]れっぽい・怒[おこ]りっぽい)",
    "KSい (語幹[ごかん]) + っぽい (安[やす]っぽい)"
   ],
   "contoh": "トムは記憶[きおく]力[りょく]がいいどころか、忘[わす]れっぽい。",
@@ -2006,7 +2008,7 @@
   "arti": "Begitu ... langsung ...",
   "penjelasan": "Menyatakan bahwa kejadian kedua yang tak terduga terjadi tepat setelah kejadian pertama. Tidak dipakai untuk kalimat perintah/kehendak.",
   "rumus": [
-   "KK bentuk た + とたん(に)"
+   "KKた + とたん(に)"
   ],
   "contoh": "外[そと]に出[で]たとたんに、雨[あめ]が降[ふ]り始[はじ]めた。",
   "arti_contoh": "Begitu saya keluar, hujan mulai turun.",
@@ -2021,7 +2023,7 @@
   "arti": "Coba ... deh",
   "penjelasan": "Mengajak/menyuruh orang lain (terutama anak kecil atau orang yang lebih rendah) untuk mencoba sesuatu.",
   "rumus": [
-   "KK bentuk て + ごらん"
+   "KKて + ごらん"
   ],
   "contoh": "その景色[けしき]を見[み]てごらん。きれいだよ。",
   "arti_contoh": "Coba lihat pemandangan itu. Indah, lho.",
@@ -2036,7 +2038,7 @@
   "arti": "Tidak bisa tidak ...; tidak tahan untuk ...",
   "penjelasan": "Menyatakan dorongan yang tidak tertahankan untuk melakukan sesuatu.",
   "rumus": [
-   "KK bentuk ない (ない → ず) + にはいられない",
+   "KKない (ない → ず) + にはいられない",
    "する → せずにはいられない"
   ],
   "contoh": "その話[はなし]を聞[き]いて、泣[な]かずにはいられなかった。",
@@ -2054,7 +2056,7 @@
   "rumus": [
    "KB + って + kalimat (menggantikan は)",
    "KB1 + って + KB2 (menggantikan という)",
-   "KK / KSい bentuk biasa + って (menggantikan と)"
+   "KK / KSい biasa + って (menggantikan と)"
   ],
   "contoh": "このパスタって、おいしいよね。",
   "arti_contoh": "Pasta ini enak ya.",
@@ -2085,7 +2087,7 @@
   "penjelasan": "Dengan bentuk positif berarti \"cukup/lumayan (lebih dari yang diduga)\". Dengan bentuk negatif berarti \"tidak mudah / lama tidak\".",
   "rumus": [
    "なかなか + KSい / KSな / KK (positif)",
-   "なかなか + KK bentuk ない (negatif)"
+   "なかなか + KKない (negatif)"
   ],
   "contoh": "ここの会員[かいいん]になるのは、なかなか難[むずか]しい。",
   "arti_contoh": "Menjadi anggota di sini cukup sulit.",
@@ -2112,7 +2114,7 @@
   "arti": "Sama sekali tidak ...",
   "penjelasan": "Menyatakan penyangkalan total.",
   "rumus": [
-   "全[まった]く + KK bentuk ない",
+   "全[まった]く + KKない",
    "全[まった]く + KSい (〜くない)",
    "全[まった]く + KSな (〜ではない)"
   ],
@@ -2129,7 +2131,7 @@
   "arti": "Untuk ...; guna ... (tujuan / kegunaan)",
   "penjelasan": "Menyatakan tujuan atau kegunaan; diikuti kata seperti 使[つか]う・便利[べんり]・必要[ひつよう]・かかる.",
   "rumus": [
-   "KK bentuk kamus + のに + 使[つか]う / 便利[べんり]だ / かかる"
+   "KKる + のに + 使[つか]う / 便利[べんり]だ / かかる"
   ],
   "contoh": "宿題[しゅくだい]をするのに、3時間[じかん]かかった。",
   "arti_contoh": "Untuk mengerjakan PR saja butuh 3 jam.",
@@ -2145,7 +2147,7 @@
   "penjelasan": "Menyatakan hal yang membuat sesuatu atau seseorang terkenal.",
   "rumus": [
    "KB1 + は + KB2 + で + 有名[ゆうめい]だ",
-   "KB1 + は + KK / KSい bentuk biasa + ことで + 有名[ゆうめい]だ"
+   "KB1 + は + KK / KSい biasa + ことで + 有名[ゆうめい]だ"
   ],
   "contoh": "彼[かれ]は憲法[けんぽう]に詳[くわ]しいことで有名[ゆうめい]です。",
   "arti_contoh": "Dia terkenal karena pengetahuannya yang luas tentang konstitusi.",
@@ -2175,8 +2177,8 @@
   "arti": "Tidak mudah ...; lama tidak ...",
   "penjelasan": "Menyatakan bahwa sesuatu tidak mudah terjadi atau lama tidak terjadi.",
   "rumus": [
-   "なかなか + KK bentuk ない",
-   "なかなか + KK bentuk られない / KK (potensial) ない"
+   "なかなか + KKない",
+   "なかなか + KKられない / KK (potensial) ない"
   ],
   "contoh": "このシステムは、なかなか改善[かいぜん]されない。",
   "arti_contoh": "Sistem ini tidak mudah diperbaiki.",
@@ -2204,7 +2206,7 @@
   "arti": "Justru karena ...",
   "penjelasan": "Menekankan bahwa alasan itulah yang benar-benar menjadi penyebab.",
   "rumus": [
-   "KK bentuk biasa + からこそ",
+   "KK biasa + からこそ",
    "KSい + からこそ",
    "KSな + だからこそ",
    "KB + だからこそ"
@@ -2236,7 +2238,7 @@
   "arti": "Nyaris ...; hampir saja ...",
   "penjelasan": "Menyatakan bahwa suatu hal hampir terjadi tetapi tidak jadi.",
   "rumus": [
-   "KK bentuk kamus + ところだった"
+   "KKる + ところだった"
   ],
   "contoh": "もう少[すこ]しで船[ふね]から落[お]ちるところだった。",
   "arti_contoh": "Nyaris saja saya jatuh dari kapal.",
@@ -2283,7 +2285,7 @@
   "arti": "Sebelum ...; selagi belum ...",
   "penjelasan": "Melakukan sesuatu selagi keadaan belum berubah atau tanpa disadari.",
   "rumus": [
-   "KK bentuk ない + うちに"
+   "KKない + うちに"
   ],
   "contoh": "雨[あめ]が降[ふ]らないうちに、帰[かえ]りましょう。",
   "arti_contoh": "Mari pulang sebelum hujan turun.",
@@ -2299,7 +2301,7 @@
   "penjelasan": "Dalam percakapan, だって menggantikan でも / も, menyatakan \"bahkan ... pun\".",
   "rumus": [
    "KB + だって + kalimat",
-   "疑問[ぎもん]詞[し] + だって + KK (bentuk positif / negatif)"
+   "Kata tanya + だって + KK (bentuk positif / negatif)"
   ],
   "contoh": "子[こ]どもだって、それくらい知[し]っているよ。",
   "arti_contoh": "Anak kecil pun tahu hal sebegitu."
@@ -2311,7 +2313,7 @@
   "arti": "Bersamaan dengan ...; begitu ... langsung ...",
   "penjelasan": "Menyatakan dua hal terjadi pada saat yang sama atau berurutan sangat cepat.",
   "rumus": [
-   "KK bentuk kamus + と同時[どうじ]に",
+   "KKる + と同時[どうじ]に",
    "KB + と同時[どうじ]に"
   ],
   "contoh": "演技[えんぎ]が終[お]わると同時[どうじ]に、観客[かんきゃく]から拍手[はくしゅ]が起[お]こった。",
@@ -2339,7 +2341,7 @@
   "arti": "... itu adalah fakta",
   "penjelasan": "Mengaitkan suatu isi dengan keterangan \"fakta/kenyataan\".",
   "rumus": [
-   "KK / KSい bentuk biasa + というのは + 事実[じじつ]だ / 本当[ほんとう]だ",
+   "KK / KSい biasa + というのは + 事実[じじつ]だ / 本当[ほんとう]だ",
    "KSな / KB + だ + というのは + 事実[じじつ]だ"
   ],
   "contoh": "彼[かれ]が俳優[はいゆう]だというのは、事実[じじつ]だ。",
@@ -2357,7 +2359,7 @@
   "arti": "Baik ... maupun tidak ...",
   "penjelasan": "Menyatakan bahwa hasil sama saja baik kondisi A terjadi maupun tidak.",
   "rumus": [
-   "KK bentuk て + も + KK bentuk なくて + も",
+   "KKて + も + KKなくて + も",
    "KSい: 〜くても + 〜くなくても",
    "KSな: 〜でも + 〜でなくても",
    "KB: 〜でも + 〜でなくても"
@@ -2413,8 +2415,8 @@
   "arti": "Sama sekali tidak bisa ...; mustahil ...",
   "penjelasan": "Menyatakan bahwa sesuatu tidak mungkin dilakukan.",
   "rumus": [
-   "とても + KK bentuk potensial ない (できない・食[た]べられない)",
-   "とても + KK bentuk ない"
+   "とても + KK potensial ない (できない・食[た]べられない)",
+   "とても + KKない"
   ],
   "contoh": "こんなに難[むずか]しい問題[もんだい]は、とても解[と]けない。",
   "arti_contoh": "Soal sesulit ini sama sekali tidak bisa saya pecahkan.",
@@ -2503,7 +2505,7 @@
   "arti": "Masa sih ...; tidak mungkin ...",
   "penjelasan": "Menyatakan keterkejutan atau ketidakpercayaan atas hal tak terduga.",
   "rumus": [
-   "まさか + KK bentuk biasa + なんて / とは / でしょう"
+   "まさか + KK biasa + なんて / とは / でしょう"
   ],
   "contoh": "まさか、こんな所[ところ]であなたに会[あ]えるなんて！",
   "arti_contoh": "Masa sih, saya bisa bertemu kamu di tempat seperti ini!",
@@ -2539,13 +2541,13 @@
   "arti_contoh": "Yang bisa saya lakukan dengan baik hanyalah memasak."
  },
  {
-  "pola": "連用[れんよう]形[けい]（〜、〜）",
-  "kata": "連用形（〜、〜）",
+  "pola": "KKます + 、〜 (連用形[れんようけい])",
+  "kata": "KKます + 、〜 (連用形)",
   "kana": "れんようけい",
   "arti": "Bentuk penghubung kalimat (bentuk ます dicoret)",
   "penjelasan": "Dalam ragam tulis, bentuk ます dicoret dipakai untuk menghubungkan dua klausa seperti bentuk て.",
   "rumus": [
-   "KK bentuk ます dicoret + 、 + kalimat",
+   "KKます (buang ます) + 、 + kalimat",
    "KSい (い → く) + 、 + kalimat"
   ],
   "contoh": "風[かぜ]が吹[ふ]き、悪魔[あくま]が現[あらわ]れた。",
@@ -2561,7 +2563,7 @@
   "arti": "Kalau bisa ...; sebisa mungkin ...",
   "penjelasan": "Menyampaikan permintaan atau keinginan secara halus.",
   "rumus": [
-   "できれば + KK bentuk て + ほしい / いただきたい"
+   "できれば + KKて + ほしい / いただきたい"
   ],
   "contoh": "できれば、お弁当[べんとう]を作[つく]ってほしいな。",
   "arti_contoh": "Kalau bisa, aku ingin kamu membuatkan bekal.",
@@ -2576,8 +2578,8 @@
   "arti": "Paling baik ...; tidak ada yang lebih baik daripada ...",
   "penjelasan": "Menyatakan bahwa sesuatu adalah pilihan terbaik.",
   "rumus": [
-   "KK bentuk kamus + に限[かぎ]る",
-   "KK bentuk ない + に限[かぎ]る",
+   "KKる + に限[かぎ]る",
+   "KKない + に限[かぎ]る",
    "KB + に限[かぎ]る"
   ],
   "contoh": "ダイエットをしたいなら、運動[うんどう]するに限[かぎ]る。",
@@ -2623,7 +2625,7 @@
   "arti": "Sebenarnya ...?; apa sih sebenarnya ...?",
   "penjelasan": "Dipakai dengan kata tanya untuk menyatakan rasa heran atau menuntut jawaban.",
   "rumus": [
-   "一体[いったい] + 疑問[ぎもん]詞[し] (何[なん]・どう・なぜ・いつ) + KK / KSい / KSな"
+   "一体[いったい] + Kata tanya (何[なん]・どう・なぜ・いつ) + KK / KSい / KSな"
   ],
   "contoh": "いったい、いつになったら外出[がいしゅつ]の準備[じゅんび]ができるんだろう。",
   "arti_contoh": "Sebenarnya kapan sih aku bisa siap untuk keluar?"
@@ -2673,8 +2675,8 @@
   "arti": "Selesai ...; ... sampai tuntas",
   "penjelasan": "Akhiran yang menyatakan bahwa sesuatu dikerjakan sampai selesai atau menjadi lengkap.",
   "rumus": [
-   "KK bentuk ます dicoret + 上[あ]がる (jidoushi: 出来上[できあ]がる・仕上[しあ]がる)",
-   "KK bentuk ます dicoret + 上[あ]げる (tadoushi: 書[か]き上[あ]げる・作[つく]り上[あ]げる)"
+   "KKます (buang ます) + 上[あ]がる (jidoushi: 出来上[できあ]がる・仕上[しあ]がる)",
+   "KKます (buang ます) + 上[あ]げる (tadoushi: 書[か]き上[あ]げる・作[つく]り上[あ]げる)"
   ],
   "contoh": "やっと、絵[え]が描[えが]き上[あ]がった。",
   "arti_contoh": "Akhirnya gambarnya selesai dibuat.",
@@ -2702,7 +2704,7 @@
   "penjelasan": "Menambahkan hal lain yang juga berlaku. Bentuk percakapan: だけじゃなくて.",
   "rumus": [
    "KB + だけでなく + KB + も",
-   "KK / KSい bentuk biasa + だけでなく + ... + も",
+   "KK / KSい biasa + だけでなく + ... + も",
    "KSな + な / である + だけでなく ... も"
   ],
   "contoh": "アイスクリームだけじゃなくて、プリンも買[か]いました。",
@@ -2721,7 +2723,7 @@
   "arti": "Berusaha ... tetapi ...",
   "penjelasan": "Menyatakan bahwa seseorang berusaha melakukan sesuatu tetapi hasilnya berbeda.",
   "rumus": [
-   "KK bentuk volisional + としたが / としたけど"
+   "KKよう (bentuk ajakan) + としたが / としたけど"
   ],
   "contoh": "僕[ぼく]と彼[かれ]は同時[どうじ]にジャンプしようとしたけれど、失敗[しっぱい]した。",
   "arti_contoh": "Aku dan dia berusaha melompat bersamaan, tetapi gagal.",
@@ -2736,7 +2738,7 @@
   "arti": "Baru saja ...; masih segar ...",
   "penjelasan": "Menyatakan bahwa sesuatu baru saja selesai dibuat/dilakukan dan masih segar.",
   "rumus": [
-   "KK bentuk ます dicoret + たて (焼[や]きたて・取[と]れたて・できたて)"
+   "KKます (buang ます) + たて (焼[や]きたて・取[と]れたて・できたて)"
   ],
   "contoh": "釣[つ]りたての魚[さかな]を食[た]べるのは最高[さいこう]だ。",
   "arti_contoh": "Memakan ikan yang baru saja ditangkap itu luar biasa.",
@@ -2751,7 +2753,7 @@
   "arti": "Sudah ...; telah ...",
   "penjelasan": "Adverbia formal untuk menyatakan bahwa sesuatu sudah terjadi sebelum waktu bicara.",
   "rumus": [
-   "すでに + KK bentuk た / ている"
+   "すでに + KKた / ている"
   ],
   "contoh": "すでにご存[ぞん]じかもしれませんが、確認[かくにん]のためもう一[いち]度[ど]お聞[き]きします。",
   "arti_contoh": "Mungkin Anda sudah tahu, tetapi sekadar memastikan, saya tanyakan sekali lagi.",
@@ -2766,8 +2768,8 @@
   "arti": "Akhirnya ...; pada akhirnya",
   "penjelasan": "Menyatakan bahwa hal yang ditunggu akhirnya terjadi, atau (dengan negatif) tidak terjadi sampai akhir.",
   "rumus": [
-   "ついに + KK bentuk た",
-   "ついに + KK bentuk ない (tidak pernah ... sampai akhir)"
+   "ついに + KKた",
+   "ついに + KKない (tidak pernah ... sampai akhir)"
   ],
   "contoh": "ついに、論文[ろんぶん]を書[か]き上[あ]げた。",
   "arti_contoh": "Akhirnya saya selesai menulis tesis.",
@@ -2784,7 +2786,7 @@
   "penjelasan": "Menyangkal bahwa suatu hal selalu benar. Selalu dipakai dengan negatif (とは限[かぎ]らない・わけではない).",
   "rumus": [
    "必[かなら]ずしも + KK / KSい / KSな / KB + とは限[かぎ]らない",
-   "必[かなら]ずしも + KK bentuk ない"
+   "必[かなら]ずしも + KKない"
   ],
   "contoh": "男[おとこ]の人[ひと]が必[かなら]ずしも運転[うんてん]が上手[じょうず]とは限[かぎ]らない。",
   "arti_contoh": "Laki-laki belum tentu pandai mengemudi.",
@@ -2799,7 +2801,7 @@
   "arti": "Dulu sering ...; (mengenang) ...",
   "penjelasan": "Mengenang kebiasaan yang sering dilakukan di masa lalu dengan rasa nostalgia.",
   "rumus": [
-   "KK bentuk た + ものだ"
+   "KKた + ものだ"
   ],
   "contoh": "子[こ]どもの頃[ころ]は、よく海[うみ]へ泳[およ]ぎに行[い]ったものだ。",
   "arti_contoh": "Waktu kecil, saya dulu sering pergi berenang di laut.",
@@ -2814,7 +2816,7 @@
   "arti": "Tanpa sengaja ...; terlanjur ...",
   "penjelasan": "Menyatakan bahwa tindakan dilakukan tanpa disengaja atau karena tidak bisa menahan diri.",
   "rumus": [
-   "つい + KK bentuk た / てしまう"
+   "つい + KKた / てしまう"
   ],
   "contoh": "ダイエット中[ちゅう]なのに、ついアイスクリームを食[た]べてしまった。",
   "arti_contoh": "Padahal sedang diet, saya tak sengaja memakan es krim.",
@@ -2829,7 +2831,7 @@
   "arti": "Hanya ... saja (tidak ada yang lain)",
   "penjelasan": "Gabungan だけ dan しか~ない untuk menekankan jumlah yang sedikit.",
   "rumus": [
-   "KB + だけしか + KK bentuk ない"
+   "KB + だけしか + KKない"
   ],
   "contoh": "この時間[じかん]、医師[いし]は一人[ひとり]だけしかいません。",
   "arti_contoh": "Pada jam ini hanya ada satu dokter saja.",
@@ -2856,8 +2858,8 @@
   "arti": "Bagaimanapun juga ...; (dengan negatif) sama sekali tidak bisa ...",
   "penjelasan": "Dengan bentuk positif: sangat ingin / harus. Dengan negatif: sekeras apa pun usahanya tidak bisa.",
   "rumus": [
-   "どうしても + KK bentuk たい / KK bentuk ます dicoret + たい",
-   "どうしても + KK bentuk ない / 〜れない"
+   "どうしても + KKたい / KKます (buang ます) + たい",
+   "どうしても + KKない / 〜れない"
   ],
   "contoh": "どうしてもお土産[みやげ]を買[か]いたい。",
   "arti_contoh": "Bagaimanapun saya ingin membeli oleh-oleh.",
@@ -2885,7 +2887,7 @@
   "arti": "Seandainya ... (maka / pun) ...",
   "penjelasan": "もしも menekankan pengandaian dibanding もし.",
   "rumus": [
-   "もしも + KK bentuk biasa + なら / としても",
+   "もしも + KK biasa + なら / としても",
    "もしも + KSい + なら / くても",
    "もしも + KB + なら / でも"
   ],
@@ -2930,7 +2932,7 @@
   "arti": "Apakah ... berbeda-beda tergantung ...",
   "penjelasan": "Menyatakan bahwa penilaian atau jawaban berbeda menurut orang atau kondisi.",
   "rumus": [
-   "KK / KSい / KSな bentuk biasa + か + は + KB + によって + 違[ちが]う"
+   "KK / KSい / KSな biasa + か + は + KB + によって + 違[ちが]う"
   ],
   "contoh": "音楽[おんがく]が好[す]きか嫌[きら]いかは、人[ひと]によって違[ちが]う。",
   "arti_contoh": "Suka atau tidak suka musik berbeda-beda tergantung orangnya.",
@@ -2941,8 +2943,8 @@
   ]
  },
  {
-  "pola": "助詞 + の（との・での・からの）",
-  "kata": "助詞 + の（との・での・からの）",
+  "pola": "Partikel + の (との・での・からの)",
+  "kata": "Partikel + の (との・での・からの)",
   "kana": "じょしのの",
   "arti": "Partikel + の (untuk menghubungkan ke kata benda)",
   "penjelasan": "Untuk memodifikasi kata benda dengan frasa berpartikel, tambahkan の setelah partikel (との, での, への, からの, までの).",
@@ -3000,7 +3002,7 @@
   "arti": "Saling ...; bersama-sama ...",
   "penjelasan": "Akhiran kata kerja yang menyatakan tindakan timbal balik.",
   "rumus": [
-   "KK bentuk ます dicoret + 合[あ]う"
+   "KKます (buang ます) + 合[あ]う"
   ],
   "contoh": "友達[ともだち]が苦[くる]しんでいる時[とき]は、助[たす]け合[あ]うべきだ。",
   "arti_contoh": "Saat teman sedang kesulitan, kita seharusnya saling membantu.",
@@ -3015,7 +3017,7 @@
   "arti": "Dapat dikatakan ...",
   "penjelasan": "Menyatakan penilaian atau kesimpulan dengan hati-hati.",
   "rumus": [
-   "KK / KSい bentuk biasa + と言[い]える",
+   "KK / KSい biasa + と言[い]える",
    "KSな / KB + だ + と言[い]える"
   ],
   "contoh": "昨[さく]年度[ねんど]に比[くら]べて、今[こん]年度[ねんど]は成功[せいこう]だと言[い]えるでしょう。",
@@ -3046,7 +3048,7 @@
   "arti": "Yang ... adalah pihak ...",
   "penjelasan": "Menekankan pihak mana yang melakukan atau terkait suatu hal.",
   "rumus": [
-   "KK bentuk biasa + のは + KB + の方[ほう]だ",
+   "KK biasa + のは + KB + の方[ほう]だ",
    "KSい / KSな + のは + KB + の方[ほう]だ"
   ],
   "contoh": "悪[わる]いのは君[きみ]ではない。謝[あやま]るべきなのは、僕[ぼく]の方[ほう]だ。",
@@ -3065,7 +3067,7 @@
   "penjelasan": "Menyatakan aturan, ketentuan, atau keadaan yang sudah ditetapkan.",
   "rumus": [
    "KB1 + は + KB2 + と + なっている",
-   "KK bentuk kamus + こと + に + なっている"
+   "KKる + こと + に + なっている"
   ],
   "contoh": "この国[くに]では、20歳[さい]未満[みまん]の飲酒[いんしゅ]は違法[いほう]となっている。",
   "arti_contoh": "Di negara ini, minum alkohol di bawah 20 tahun adalah melanggar hukum.",
@@ -3105,7 +3107,7 @@
   "arti": "Dalam hal ...; dari segi ...",
   "penjelasan": "Menunjukkan aspek atau sudut pandang suatu penilaian.",
   "rumus": [
-   "KK / KSい bentuk biasa + という点[てん]で",
+   "KK / KSい biasa + という点[てん]で",
    "KB + という点[てん]で",
    "KB + の点[てん]で"
   ],
@@ -3124,7 +3126,7 @@
   "arti": "Dengan alasan ...",
   "penjelasan": "Menyatakan alasan yang dikemukakan.",
   "rumus": [
-   "KK / KSい bentuk biasa + という理由[りゆう]で",
+   "KK / KSい biasa + という理由[りゆう]で",
    "KSな / KB + だ + という理由[りゆう]で"
   ],
   "contoh": "病気[びょうき]だという理由[りゆう]で、会議[かいぎ]を休[やす]んだ。",
@@ -3142,8 +3144,8 @@
   "arti": "Susah payah ...; sayang kalau tidak ...",
   "penjelasan": "Menyatakan bahwa sudah susah payah, atau bahwa kesempatan langka sayang jika disia-siakan.",
   "rumus": [
-   "せっかく + KK bentuk た + のに + kalimat negatif",
-   "せっかく + KK bentuk た + から + kalimat ajakan"
+   "せっかく + KKた + のに + kalimat negatif",
+   "せっかく + KKた + から + kalimat ajakan"
   ],
   "contoh": "せっかく勉強[べんきょう]したのに、試験[しけん]に落[お]ちてしまった。",
   "arti_contoh": "Sudah susah payah belajar, tetapi saya gagal ujian.",
@@ -3159,7 +3161,7 @@
   "penjelasan": "Menyatakan bahwa sesuatu sudah sangat jelas sehingga tidak perlu dikatakan; sering diikuti hal yang lebih jauh.",
   "rumus": [
    "KB + は + 言[い]うまでもない",
-   "KK / KSい bentuk biasa + のは + 言[い]うまでもない"
+   "KK / KSい biasa + のは + 言[い]うまでもない"
   ],
   "contoh": "困[こま]っている人[ひと]を助[たす]けるべきなのは、言[い]うまでもない。",
   "arti_contoh": "Tidak perlu dikatakan lagi bahwa kita harus menolong orang yang kesulitan.",
@@ -3182,7 +3184,7 @@
   "arti": "Kalau ditanya apakah ..., (jawabannya) ...",
   "penjelasan": "Menyatakan \"kalau ditanya mengapa/apakah...\" lalu menjelaskan jawabannya.",
   "rumus": [
-   "KK / KSい bentuk biasa + かというと",
+   "KK / KSい biasa + かというと",
    "KSな / KB + かというと"
   ],
   "contoh": "なぜ買[か]わなかったかというと、前[まえ]に買[か]って二[に]週間[しゅうかん]で壊[こわ]れたからだ。",
@@ -3268,7 +3270,7 @@
   "penjelasan": "Menyatakan bahwa sesuatu tidak masuk akal atau tidak mungkin.",
   "rumus": [
    "KB + は + 考[かんが]えられない",
-   "KK bentuk biasa + ことは + 考[かんが]えられない"
+   "KK biasa + ことは + 考[かんが]えられない"
   ],
   "contoh": "子[こ]どもがそんな難[むずか]しい問題[もんだい]を解[と]くとは、考[かんが]えられない。",
   "arti_contoh": "Tidak masuk akal kalau anak kecil bisa memecahkan soal sesulit itu.",
@@ -3298,7 +3300,7 @@
   "arti": "Masuk ke dalam ...; sampai habis/sungguh-sungguh ...",
   "penjelasan": "Akhiran yang menyatakan masuk ke dalam (持[も]ち込[こ]む), atau melakukan sesuatu secara mendalam / penuh (黙[だま]り込[こ]む・考[かんが]え込[こ]む).",
   "rumus": [
-   "KK bentuk ます dicoret + 込[こ]む"
+   "KKます (buang ます) + 込[こ]む"
   ],
   "contoh": "ドラゴンを教室[きょうしつ]に持[も]ち込[こ]むのは、ルール違反[いはん]じゃないか。",
   "arti_contoh": "Membawa naga ke dalam kelas bukankah melanggar aturan?",
@@ -3313,8 +3315,8 @@
   ]
  },
  {
-  "pola": "さ（語尾[ごび]・フィラー・感嘆[かんたん]）",
-  "kata": "さ（語尾・フィラー・感嘆）",
+  "pola": "さ (partikel percakapan)",
+  "kata": "さ (partikel percakapan)",
   "kana": "さ",
   "arti": "Partikel percakapan \"sa\" (memantapkan, pengisi, ajakan)",
   "penjelasan": "Dipakai dalam percakapan santai: sebagai pengisi/pemanis kalimat, untuk menegaskan pernyataan, atau seruan ajakan.",
@@ -3356,7 +3358,7 @@
   "arti": "Sosok ...; wujud ...; penampilan ...",
   "penjelasan": "Menyatakan penampilan atau keadaan yang tampak dari seseorang saat melakukan sesuatu.",
   "rumus": [
-   "KK bentuk biasa + 姿[すがた]",
+   "KK biasa + 姿[すがた]",
    "KB + の + 姿[すがた]"
   ],
   "contoh": "あなたの動[うご]く姿[すがた]が好[す]きです。",
