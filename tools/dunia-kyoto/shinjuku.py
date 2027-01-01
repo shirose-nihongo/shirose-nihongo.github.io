@@ -113,8 +113,10 @@ def gedung_belakang():
             (43.2, 24, 6.6, 5, "dindingabu", "pita", "麻雀", H, "麻雀"), (52, 3, 8.4, 6, "dindinggelap", "kaca", None, None, None),
             (52.4, 14.5, 8, 4, "krempucat", "pita", "カフェ", J, None), (64.8, 13.5, 7, 5, "salem", "kotak", "映画", U, "漫画"),
             (67.8, 27.5, 5.6, 5, "dindingabu", "kaca", "占い", U, None), (75.6, 13.5, 8.6, 4, "dindingputih", "pita", "百貨店", M, None),
-            (82.4, 20.5, 6.4, 5, "bata", "kotak", "整体", H, "整体"), (82.2, 33, 5.6, 3, "krempucat", "kotak", "花屋", H, None),
-            (98.6, 22, 7, 5, "dindinggelap", "pita", "焼肉", K, "焼肉"), (97.6, 33.5, 6, 3, "salem", "kotak", "靴", T, None),
+            (82.4, 20.5, 6.4, 5, "bata", "kotak", "整体", H, "整体"),
+           
+            (98.6, 22, 7, 5, "dindinggelap", "pita", "焼肉", K, "焼肉"),
+           
             (88.6, 14, 8, 5, "dindingabu", "kaca", "銀行", T, None)):
         gedung_kota(x, y, w, 7, n, dinding, gaya, (nama,) + c if nama else None, [(1 if x < 50 else -1, tg, "nungu", "nputih")] if tg else ())
 
