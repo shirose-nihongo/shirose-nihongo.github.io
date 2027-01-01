@@ -6,7 +6,7 @@ import { jangkau, sikapJalan, tungkai } from "./karakter-kaki.js?v=20270109f";
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const N = 22, R = 12, ATAS = 50, BAWAH = 50;
 
-/** telapak dengan empat jari + jempol. bentuk: "genggam" (melingkari benda di sumbu y), "datar", "tunjuk" */
+/** telapak dengan empat jari + jempol. bentuk: "genggam" (melingkari benda di sumbu y), "datar", "tunjuk", "peace" */
 export function telapak(kulit, bentuk = "genggam", sisi = 1) {
   const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: kulit, roughness: .72 });
   const m = (geo, x, y, z, rx = 0, ry = 0, rz = 0, s) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); if (s) o.scale.set(...s); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
@@ -14,6 +14,7 @@ export function telapak(kulit, bentuk = "genggam", sisi = 1) {
   for (let i = 0; i < 4; i++) {
     const t = i - 1.5;
     if (bentuk === "datar") { const p = [15, 18, 17, 13][i]; m(new THREE.CapsuleGeometry(3.3, p, 5, 12), t * 5.6, 13 + p / 2 - Math.abs(t) * 1.5, 0, 0, 0, -t * .09); }
+    else if (bentuk === "peace" && (sisi > 0 ? i < 2 : i > 1)) { const r = (i === 0 || i === 3 ? .24 : -.16) * sisi; m(new THREE.CapsuleGeometry(3.6, 19, 5, 12), t * 5 - Math.sin(r) * 12, 21, 2, 0, 0, r); }
     else if (bentuk === "tunjuk" && i === (sisi > 0 ? 0 : 3)) m(new THREE.CapsuleGeometry(3.5, 18, 5, 12), t * 5.2, 19, 2);
     else { m(new THREE.CapsuleGeometry(3.5, 9, 5, 12), 5 * sisi, t * -5.4, 9.5, 0, 0, Math.PI / 2 - .1 * sisi); m(new THREE.CapsuleGeometry(3.3, 7, 5, 12), -5.5 * sisi, t * -5.4, 14, 0, .9 * sisi, Math.PI / 2); }   // ruas pangkal & ujung jari melingkar
   }

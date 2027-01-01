@@ -1,7 +1,7 @@
 /* DUNIA — "hati": tetangga yang ingat pemain, bab cerita, telepon keluarga, kerja & gaji, buku harian + ulang kata,
  * jawab pakai suara, dan kejadian tak terduga. Progres disimpan ke akun (siswa/{uid}/dunia/main). Tes: tools/test-dunia-hati.mjs */
 import { review } from "./fsrs.js";
-import { furi } from "./dunia-label.js?v=20270113d";
+import { furi } from "./dunia-label.js?v=20270116a";
 import { kana } from "./dunia-kata.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { NPC } from "./dunia-npc.js?v=20270102a";
