@@ -87,7 +87,7 @@ def sayap(x, y, w, H, d=8):
         g.gumpal("daunm", a, d * .72, H + .95, .9, .7, .2, 6)
     for i in range(int(w / 2.4)):   # kanopi toko warna-warni
         a = -w / 2 + 1.3 + i * 2.4
-        g.atap("pelana", 2.1, 1.3, .35, 2.05, x=a, y=-.55, m=("tomat", "nasi", "hijautoko", "kuningcat")[i % 4], rusuk=0, naik=0, nok="nasi", tebal=.14)
+        g.kotak(("tomat", "nasi", "hijautoko", "kuningcat")[i % 4], a, -.55, 2.1, 2.2, 1.1, .18), g.kotak("nasi", a, -1.08, 1.86, 2.2, .06, .26)
     g.selesai()
 
 
@@ -109,7 +109,7 @@ def akuarium(x, y):
     g.kotak("nasi", 0, -.1, 4.15, 9.2, .2, 1.25), g.tulis("すみだ水族館", 0, -.24, 4.77, .95, "birutua")
     g.selesai()
     for i, dx in enumerate((-40, 44)):
-        g = G(x + dx / 14 * BESAR, y + 2.8 * BESAR, 1.15, "occ", (1, .7))
+        g = G(x + dx / 14 * BESAR, y + 2.8 * BESAR, .68, "occ", (1, .7))
         g.kotak("batumuda", 0, 0, 0, 1.9, 1.4, .5), g.gumpal("karet", 0, 0, 1.7, .8, 1.5, 0, 10), g.gumpal("nasi", 0, -.4, 1.55, .58, 1.5, 0, 10)
         g.gumpal("karet", 0, -.05, 3.05, .58, 1, 0, 10), g.gumpal("jingga", 0, -.66, 2.95, .18, .8, 0, 6)
         for s in (-1, 1):
