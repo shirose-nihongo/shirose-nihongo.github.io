@@ -180,7 +180,7 @@ export const BUKA = {
   ochanomizu: { "Shirose Mart": "konbini" },
   harajuku: { "Purikura": "gamecenter", "Stasiun Harajuku": "stasiun" },
   skytree: { "Pusat belanja": "depato", "Sayap timur 天空タウン": "depato" },
-  odaiba: { "Kios oleh-oleh": "oleholeh" },
+  odaiba: { "Kios oleh-oleh": "oleholeh", "Mal": "depato" },
   kamakura: { "Toko senbei": "oleholeh" },
   miyajima: { "Toko momiji manjū": "oleholeh" },
   dotonbori: { "Toko oleh-oleh": "oleholeh" },
