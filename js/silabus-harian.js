@@ -79,7 +79,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : /(kanji-kata|kanji|kosakata|bunpou)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20261226a" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20270101a" : /(kanji-kata|kanji|kosakata|bunpou)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20270101a" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -1192,7 +1192,8 @@ async function viewMateri() {
   if (!h || h.jenis !== "belajar" || !kat || !h.materi[kat] || !h.materi[kat].length || tungguTanggal(p)) return tungguRoute();
   const ids = h.materi[kat], tipe = TIPE_MATERI[kat];
   const level = String(S().level || "").toLowerCase();
-  const sama = ids.every(id => fileOf(id) === `${tipe}-${level}`);
+  // Kanji JLPT ada di berkas kanji-kata-<lv> (bukan kanji-<lv>): tetap daftar yang sama dengan menu Kanji, jadi kartunya bisa diketuk.
+  const sama = ids.every(id => fileOf(id).replace("kanji-kata-", "kanji-") === `${tipe}-${level}`);
   let daftar;
   if (sama && window.silabusMateriHtml) daftar = await window.silabusMateriHtml(tipe, ids.map(id => +id.split("#")[1]));
   else { const kset = await kanjiJlpt(); const items = await muatItems(ids); daftar = `<div class="sh-cards">${ids.map(id => kartuMateri(kat, items[id], kset)).join("")}</div>`; }
@@ -1201,7 +1202,7 @@ async function viewMateri() {
   return `<div class="panel sh">
     <div class="sh-row"><button class="btn ghost sm" onclick="route('sylabus')">← Silabus</button></div>
     <h2>📖 ${KAT_NAMA[kat]} · Hari ${p.pos + 1} <small>(${ids.length})</small></h2>
-    <p class="sh-muted small">Ketuk kartu untuk detail lengkap (bacaan, contoh kalimat, audio${kat === "kanji" ? ", urutan goresan" : ""}) — sama seperti menu ${tipe === "bunpou" ? "Bunpou" : KAT_NAMA[kat]}.</p>
+    <p class="sh-muted small">Ketuk kartu untuk detail lengkap (bacaan, contoh kalimat, audio${kat === "kanji" ? ", urutan goresan, latihan menulis" : ""}) — sama seperti menu ${tipe === "bunpou" ? "Bunpou" : KAT_NAMA[kat]}.</p>
     ${daftar}
     <div class="sh-row"><button class="btn gold sh-mulai" onclick="SH.latih('${kat}','flashcard')">🃏 ${sudahF ? "Flashcard lagi" : "Lanjut: Flashcard"}</button></div>
   </div>`;
