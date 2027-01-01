@@ -1,8 +1,8 @@
 /* MAIN · WAHANA — kendaraan & wahana yang dikendalikan sendiri di dalam model asli peta Dunia (assets/dunia/3d, tools/dunia-kyoto/ekspor3d.py).
  * kendara: perahu, angsa kayuh, mobil, sepeda, becak (kumpulkan huruf kana sampai jadi kata); lintas: dua roller coaster; putar: komidi, cangkir, roket, bianglala.
  * Tombol 👁 menukar sudut pandang orang pertama ↔ ketiga. info.boleh(x%, y%) = kisi tabrakan peta yang sama dengan saat berjalan. */
-import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=adem3";
-import { LANGIT, musimKini, udara } from "./main-musim.js?v=adem3";
+import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=adem4";
+import { LANGIT, musimKini, udara } from "./main-musim.js?v=20270113b";
 
 const LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), HITAM = () => cat("#23262e", .5), TAU = Math.PI * 2;
 
@@ -34,7 +34,7 @@ export async function dunia(S, nama, opsi = {}) {
   const P = nama ? await peta(nama, { malam: m, musim, hemat: S.info.hemat, ...opsi }) : null; if (P) sc.add(P.grup); if (opsi.luas) { sc.fog.near = 120; sc.fog.far = 560; }
   if (neraka) { S.langit.color.set("#ffc9a8"); S.langit.groundColor.set("#a33a22"); S.langit.intensity = .95; S.surya.color.set("#ffb98a"); S.surya.intensity = 1.35; S.tepi.color.set("#ff6a3a"); S.tepi.intensity = 1.4; }
   else { const u = udara(sc, musim, { malam: m, hemat: S.info.hemat }); S.tiap((dt) => u(dt, S.kam.position)); }
-  const D = { P, ikut(p) { S.surya.target.position.copy(p); S.surya.position.set(p.x - 42, p.y + 72, p.z + 48); kub.position.copy(S.kam.position); if (P?.laut) { const nm = P.laut.material.normalMap; nm.offset.x += .0006; nm.offset.y += .0004; } } };
+  const D = { P, kubah: kub, cakrawala: L[2], ikut(p) { S.surya.target.position.copy(p); S.surya.position.set(p.x - 42, p.y + 72, p.z + 48); kub.position.copy(S.kam.position); if (P?.laut) { const nm = P.laut.material.normalMap; nm.offset.x += .0006; nm.offset.y += .0004; } } };
   return D;
 }
 async function ruangan(S, nama, opsi) {

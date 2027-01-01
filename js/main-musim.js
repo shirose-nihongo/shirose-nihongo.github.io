@@ -54,13 +54,13 @@ export function dedaunan(b, o, { n, skala }, musim, { hemat, malam } = {}) {
   }
   const kt = new THREE.PlaneGeometry(2, 2), g = new THREE.InstancedBufferGeometry(); g.index = kt.index; g.setAttribute("position", kt.attributes.position); g.setAttribute("normal", kt.attributes.normal); g.setAttribute("uv", kt.attributes.uv); g.instanceCount = pakai;
   g.setAttribute("aP", new THREE.InstancedBufferAttribute(P, 4)); g.setAttribute("aN", new THREE.InstancedBufferAttribute(N, 4)); g.setAttribute("aW", new THREE.InstancedBufferAttribute(W, 4, true));
-  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 260); const uT = { value: 0 }, uJ = { value: 1e4 }, map = lembarDaun(), salju = musim === "dingin";
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 260); const uT = { value: 0 }, map = lembarDaun(), salju = musim === "dingin";
   /* helai yang terlalu dekat kamera menyusut supaya pandangan tidak tertutup */
-  const titik = `float px = aW.a * 6.283 + sin(uT * 1.1 + aP.x * .35 + aP.z * .22) * .1; vec2 qd = mat2(cos(px), sin(px), -sin(px), cos(px)) * position.xy * aP.w; vec4 mvPosition = viewMatrix * vec4(aP.xyz, 1.); mvPosition.xy += qd * smoothstep(1., 3.6, -mvPosition.z) * step(-mvPosition.z, uJ); mvPosition.x += sin(uT * 1.5 + aP.x * .5) * .05; gl_Position = projectionMatrix * mvPosition;`;   // uJ (jarak render): helai di luarnya berukuran nol
-  const uvd = `float jd = aN.w; vUd = (vec2(mod(jd, ${KOLOM}.), floor(jd / ${KOLOM}. + .01)) + vec2(uv.x, 1. - uv.y)) / vec2(${KOLOM}., 2.);`, kepala = `attribute vec4 aP, aN, aW; uniform float uT, uJ; varying vec2 vUd;`;
+  const titik = `float px = aW.a * 6.283 + sin(uT * 1.1 + aP.x * .35 + aP.z * .22) * .1; vec2 qd = mat2(cos(px), sin(px), -sin(px), cos(px)) * position.xy * aP.w; vec4 mvPosition = viewMatrix * vec4(aP.xyz, 1.); mvPosition.xy += qd * smoothstep(1., 3.6, -mvPosition.z); mvPosition.x += sin(uT * 1.5 + aP.x * .5) * .05; gl_Position = projectionMatrix * mvPosition;`;
+  const uvd = `float jd = aN.w; vUd = (vec2(mod(jd, ${KOLOM}.), floor(jd / ${KOLOM}. + .01)) + vec2(uv.x, 1. - uv.y)) / vec2(${KOLOM}., 2.);`, kepala = `attribute vec4 aP, aN, aW; uniform float uT; varying vec2 vUd;`;
   const m = new THREE.MeshStandardMaterial({ roughness: .9, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
-    s.uniforms.uT = uT; s.uniforms.uJ = uJ; s.uniforms.uD = { value: map };
+    s.uniforms.uT = uT; s.uniforms.uD = { value: map };
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${kepala} varying vec3 vWd; varying float vAt;`)
       .replace("#include <beginnormal_vertex>", "vec3 objectNormal = normalize(aN.xyz);").replace("#include <begin_vertex>", `vec3 transformed = aP.xyz; ${uvd} vWd = aW.rgb * aW.rgb; vAt = normalize(aN.xyz).y;`).replace("#include <project_vertex>", titik);
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform sampler2D uD; varying vec2 vUd; varying vec3 vWd; varying float vAt;")
@@ -71,11 +71,11 @@ export function dedaunan(b, o, { n, skala }, musim, { hemat, malam } = {}) {
   m.customProgramCacheKey = () => "daun" + salju + !!malam;
   const md = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
   md.onBeforeCompile = (s) => {
-    s.uniforms.uT = uT; s.uniforms.uJ = uJ; s.uniforms.uD = { value: map };
+    s.uniforms.uT = uT; s.uniforms.uD = { value: map };
     s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${kepala}`).replace("#include <begin_vertex>", `vec3 transformed = aP.xyz; ${uvd}`).replace("#include <project_vertex>", titik);
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform sampler2D uD; varying vec2 vUd;").replace("#include <alphatest_fragment>", "if (texture2D(uD, vUd).a < .42) discard;");
   };
-  const o3 = new THREE.Mesh(g, m); o3.customDepthMaterial = md; o3.castShadow = o3.receiveShadow = true; o3.frustumCulled = false; o3.onBeforeRender = () => { uT.value = performance.now() / 1000 % 1000; }; o3.name = "daun"; o3.userData.jauh = uJ; return o3;
+  const o3 = new THREE.Mesh(g, m); o3.customDepthMaterial = md; o3.castShadow = o3.receiveShadow = true; o3.frustumCulled = false; o3.onBeforeRender = () => { uT.value = performance.now() / 1000 % 1000; }; o3.name = "daun"; return o3;
 }
 
 /** butiran di udara: salju, kelopak sakura, daun gugur; kunang-kunang di malam musim panas. Kembalian: langkah(dt, posisi kamera) */

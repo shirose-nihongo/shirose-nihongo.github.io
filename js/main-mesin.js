@@ -3,7 +3,7 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=adem3";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270113b";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
@@ -11,7 +11,7 @@ import { rangka } from "./karakter-rangka.js?v=20270109f";
 import { furi } from "./dunia-label.js?v=20270113d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
-import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem3";
+import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem4";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -157,8 +157,8 @@ export async function ruang(nama, { malam = false, skala = 1 } = {}) {
 }
 export async function peta(nama, { malam = false, air = -.75, bayangan = true, luas = 0, musim = musimKini(), skala = 1, hemat = false } = {}) {
   const v = VER, tl = new THREE.TextureLoader(), arena = nama === "arena"; if (arena) { musim = "semi"; air = null; } const [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah-" + musim + ".webp" + v)]);
-  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, musim)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); m.userData.potong = true; grup.add(m); if (skala !== 1) grup.scale.setScalar(skala);
-  { const kt = kepala(t)[0], [d, h] = await Promise.all([kt.daun && buka(D3 + nama + "-daun.bin" + v), kt.hias && musim === "dingin" && buka(D3 + nama + "-hias.bin" + v)]); if (d) { const [kd, od] = kepala(d), dn = dedaunan(d, od, kd, musim, { hemat, malam }); dn.castShadow = dn.receiveShadow = bayangan; grup.add(dn); } if (h) { const [gh, sh] = geometri(h), x = new THREE.Mesh(gh, bahanPeta(malam, "")); x.scale.setScalar(sh); x.userData.potong = true; grup.add(x); } }
+  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, musim)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); grup.add(m); if (skala !== 1) grup.scale.setScalar(skala);
+  { const kt = kepala(t)[0], [d, h] = await Promise.all([kt.daun && buka(D3 + nama + "-daun.bin" + v), kt.hias && musim === "dingin" && buka(D3 + nama + "-hias.bin" + v)]); if (d) { const [kd, od] = kepala(d), dn = dedaunan(d, od, kd, musim, { hemat, malam }); dn.castShadow = dn.receiveShadow = bayangan; grup.add(dn); } if (h) { const [gh, sh] = geometri(h), x = new THREE.Mesh(gh, bahanPeta(malam, "")); x.scale.setScalar(sh); grup.add(x); } }
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];
   for (let i = 0; i < n; i++) { pos.set([q[i * 4] / 64, q[i * 4 + 1] / 64, q[i * 4 + 2] / 64], i * 3); const gx = (i % k.nx) / (k.nx - 1) * 108 - 4, gy = Math.floor(i / k.nx) / (k.ny - 1) * 108 - 4; uv[i * 2] = gx / 100; uv[i * 2 + 1] = 1 - gy / 100; const a = .45 + .55 * q[i * 4 + 3] / 1000; w.fill(a * a, i * 3, i * 3 + 3); }
   let alas = -4; { let d = 0; for (let i = 0; i < n; i++) d = Math.min(d, pos[i * 3 + 1]); if (d < -2.5) { alas = d - 1.5; if (air != null) air = d + .55; } }   // peta berjurang: airnya di dasar jurang, bukan setinggi jalan
