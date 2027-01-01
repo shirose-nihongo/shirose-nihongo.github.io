@@ -3,7 +3,7 @@
  * Furigana ditulis dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ].
  * Label yang sudah memuat tulisan Jepang di belakangnya ("Camilan お菓子") dicari dengan bagian Indonesianya.
  * ===================================================================== */
-import { JP_GEDUNG } from "./dunia-gedung.js?v=20261231c";
+import { JP_GEDUNG } from "./dunia-gedung.js?v=20270113d";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // sarana masyarakat, pachinko, diskotik
 const JP = {
   ...JP_GEDUNG, ...SARANA.JP,
@@ -44,7 +44,10 @@ const JP = {
   "Game center": "ゲームセンター", "Toko elektronik": "家電[かでん]", "Toko manga": "漫画[まんが]", "Komponen radio": "ラジオ会館[かいかん]", "Maid café": "メイド喫茶[きっさ]", "Stasiun Akihabara": "秋葉原駅[あきはばらえき]", "Kios takoyaki": "たこ焼[や]き",
   "Kaminarimon": "雷門[かみなりもん]", "Jalan Nakamise": "仲見世[なかみせ]", "Kuil Sensoji": "浅草寺[せんそうじ]", "Pagoda": "五重塔[ごじゅうのとう]", "Ramalan": "おみくじ", "Toko senbei": "煎餅屋[せんべいや]", "Becak Jepang": "人力車[じんりきしゃ]",
   // ueno, sudou, sekolah
-  "Balai Benten": "弁天堂[べんてんどう]", "Sewa perahu": "貸[か]しボート", "Teratai": "蓮[はす]", "Patung samurai": "銅像[どうぞう]", "Warung dango": "お団子屋[だんごや]", "Wisata Jepang": "観光案内[かんこうあんない]",
+  "Gajah": "ゾウ", "Gunung monyet": "サル山[やま]", "Beruang kutub": "ホッキョクグマ", "Harimau": "トラ", "Gorila": "ゴリラ", "Penguin": "ペンギン", "Burung shoebill": "ハシビロコウ", "Flamingo": "フラミンゴ", "Jerapah & zebra": "キリン・シマウマ",
+  "Kuda nil & badak": "カバ・サイ", "Rumah reptil": "両生爬虫類館[りょうせいはちゅうるいかん]", "Kebun binatang anak": "こども動物園[どうぶつえん]", "Jembatan Isoppu": "いそっぷ橋[ばし]", "Kolam pelikan": "ペリカン", "Alun-alun air mancur": "噴水[ふんすい]", "Yatai": "屋台[やたい]",
+  "Ke Taman Ueno": "上野公園[うえのこうえん]", "Gedung Ameyoko Center": "アメ横[よこ]センタービル", "Kuil Tokudaiji": "徳大寺[とくだいじ]", "Stasiun Okachimachi": "御徒町駅[おかちまちえき]",
+  "Balai Benten": "弁天堂[べんてんどう]", "Museum Nasional": "国立博物館[こくりつはくぶつかん]", "Paus biru": "シロナガスクジラ", "Kebun binatang Ueno": "上野動物園[うえのどうぶつえん]", "Panda": "パンダ", "Kuil Toshogu": "上野東照宮[うえのとうしょうぐう]", "Kiyomizu Kannon-do": "清水観音堂[きよみずかんのんどう]", "Museum Seni Barat": "西洋美術館[せいようびじゅつかん]", "Stasiun Ueno": "上野駅[うえのえき]", "Sewa perahu": "貸[か]しボート", "Teratai": "蓮[はす]", "Patung Saigo": "西郷隆盛像[さいごうたかもりぞう]", "Warung dango": "お団子屋[だんごや]", "Wisata Jepang": "観光案内[かんこうあんない]",
   "Kuil Benten": "弁財天[べんざいてん]", "Tangga": "階段[かいだん]", "Atas air terjun": "滝[たき]", "Gubuk kuil": "お堂[どう]", "Tanjakan": "坂道[さかみち]", "Taman bermain": "遊[あそ]び場[ば]", "Tepi kolam": "池[いけ]",
   "Sekolah Shirose": "学校[がっこう]", "Gedung 8": "八号館[はちごうかん]", "Kantin": "学食[がくしょく]", "Patung pendiri": "銅像[どうぞう]", "Loket · Daftar JLPT": "受付[うけつけ]・JLPT",
   "Ruang N5": "N5の教室[きょうしつ]", "Ruang N4": "N4の教室[きょうしつ]", "Ruang N3": "N3の教室[きょうしつ]", "Ruang N2": "N2の教室[きょうしつ]", "Ruang N1": "N1の教室[きょうしつ]",

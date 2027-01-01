@@ -2,11 +2,11 @@
  * Pemain mendekati bendanya → tombol aksi muncul di bawah → karakter (#dn-me) beranimasi di tempat itu (kelas .ak-* di dunia.css) + satu kalimat Jepang.
  * SCENES tidak ditambah titik: tempat aksi milik modul ini (TEMPAT + benda di KATA), penanda kecilnya ditaruh sendiri di #dn-stage.
  * Daftar lengkap aksi untuk komik: docs/dunia-aksi.md. */
-import { furi } from "./dunia-label.js?v=20261231c";
+import { furi } from "./dunia-label.js?v=20270113d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { indeksArah } from "./arah.js?v=20261225b";
 
-import { SERU_PETA } from "./dunia-seru-peta.js?v=20270109f";
+import { SERU_PETA } from "./dunia-seru-peta.js?v=20270113d";
 import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229gb1";
 const K = (jp, r, a) => [jp, r, a];
 /* jenis aksi: ikon, tombol, judul (kata kerja Jepang), pose karakter, efek, kalimat, catatan, bunyi (sfx musik.js) */
@@ -35,6 +35,8 @@ export const JENIS = {
   susu: { ikon: "🥛", tombol: "Minum susu botol", judul: "牛乳[ぎゅうにゅう]", efek: "minum", m: "🥛", kal: K("お風呂[ふろ]上[あ]がりの牛乳[ぎゅうにゅう]は最高[さいこう]！", "Ofuro-agari no gyūnyū wa saikō!", "Susu sehabis mandi paling mantap!"),
     catatan: "Minum susu botol (sering コーヒー牛乳, susu kopi) sambil bertolak pinggang sehabis mandi adalah kebiasaan klasik 銭湯." },
   makan: { ikon: "🍜", tombol: "Makan", judul: "食[た]べる", pose: "duduk", efek: "makan", m: "🍜", kal: K("いただきます！", "Itadakimasu!", "Selamat makan! (terima kasih atas makanannya)"), lalu: K("おいしい！", "Oishii!", "Enak!"), ucap: "itadakimasu" },
+  jajan: { ikon: "🍢", tombol: "Jajan di yatai", judul: "屋台[やたい]", efek: "makan", m: "🍿", kal: K("これをください。", "Kore o kudasai.", "Saya mau yang ini."), lalu: K("おいしい！", "Oishii!", "Enak!"),
+    catatan: "屋台[やたい] adalah kios makanan di pinggir jalan dan festival. Biasanya dimakan di dekat kiosnya, bukan sambil berjalan." },
   teh: { ikon: "🍵", tombol: "Minum teh", judul: "お茶[ちゃ]を飲[の]む", pose: "duduk", efek: "makan", m: "🍵", kal: K("お茶[ちゃ]がおいしいです。", "Ocha ga oishii desu.", "Tehnya enak.") },
   kopi: { ikon: "☕", tombol: "Minum kopi", judul: "コーヒーを飲[の]む", pose: "duduk", efek: "makan", m: "☕", kal: K("コーヒーを一[ひと]つお願[ねが]いします。", "Kōhī o hitotsu onegai shimasu.", "Kopinya satu, ya.") },
   popcorn: { ikon: "🍿", tombol: "Duduk makan popcorn", judul: "映画[えいが]を待[ま]つ", pose: "duduk", efek: "makan", m: "🍿", kal: K("映画[えいが]は何時[なんじ]からですか。", "Eiga wa nanji kara desu ka.", "Filmnya mulai jam berapa?") },
@@ -132,13 +134,13 @@ export const TEMPAT = {
   tokyotower: [],
   nezu: [["doa", 26, 28, { a: 4 }], ["ikan", 13.5, 50, { a: 4, tj: [13.5, 46.5] }]],
   yushima: [["doa", 71.5, 27, { a: 4, b: [71.5, 27] }], ["ema", 63.5, 27, { a: 4, b: [63.5, 27] }], ["elus", 86, 29, { a: 4, b: [86, 29] }]],
-  harajuku: [["doa", 20, 25, { a: 4, b: [20, 25] }]],
+  harajuku: [["doa", 24.6, 21, { a: 4, b: [24.6, 21] }]],
   fushimi: [["doa", 50, 34, { a: 4, b: [50, 34] }], ["ema", 35, 45, { a: 4, b: [35, 45] }]],
   kamakura: [["doa", 19, 22, { a: 4, b: [19, 22] }], ["doa", 61, 57, { a: 4, tera: 1, b: [61, 57] }]],
   sudou: [["doa", 90, 28.5, { a: 4, b: [90, 28.5], tj: [93.5, 22] }]],
   miyajima: [["doa", 47.5, 57, { a: 4, b: [47.5, 57] }], ["sapa", 24, 61, { a: 2 }]],
   nara: [["rusa", 40, 87, { a: 0 }], ["doa", 50, 37, { a: 4, tera: 1, b: [50, 37] }]],
-  tsukiji: [["doa", 20, 67, { a: 4, tera: 1 }]],
+  tsukiji: [["doa", 23.4, 60, { a: 4, tera: 1 }]],
   fuji: [["angsa", 54.5, 68, { a: 4 }]],
   /* wahana & kendaraan: di titik loket / pangkalannya */
   taman2: [["korsel", 20, 91, { a: 4 }], ["cangkir", 80, 91.5, { a: 4 }]],
@@ -396,7 +398,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
   const main3D = (s, me, pulang) => {
     if (!bisa3D() || !kar) return false; if (memuat3D) return true; memuat3D = true;
     const w = W(), J = JENIS[s.j], k = s.kal || J.kal, balik = zoom(me), id = w.scene, mulai = Date.now(), tj = s.tj || [s.x, s.y - 4], sudah = () => { memuat3D = false; balik(); };
-    Promise.all([import("./main-mesin.js?v=20270111a"), J.olah ? import("./main-olah.js?v=20270111a") : J.wahana === 4 ? import("./main-kerja.js?v=20270111a") : J.wahana === 3 ? import("./main-ramai.js?v=20270111a") : J.wahana === 2 ? import("./main-seru.js?v=20270111a") : J.wahana ? import("./main-wahana.js?v=20270111a") : import("./main-dekat.js?v=20270111a")]).then(async ([M, G]) => {
+    Promise.all([import("./main-mesin.js?v=20270113d"), J.olah ? import("./main-olah.js?v=20270113d") : J.wahana === 4 ? import("./main-kerja.js?v=20270113d") : J.wahana === 3 ? import("./main-ramai.js?v=20270113d") : J.wahana === 2 ? import("./main-seru.js?v=20270113d") : J.wahana ? import("./main-wahana.js?v=20270113d") : import("./main-dekat.js?v=20270113d")]).then(async ([M, G]) => {
       await new Promise(ok => setTimeout(ok, Math.max(0, 600 - (Date.now() - mulai)))); if (W() !== w || w.scene !== id) return sudah();
       const f = (G.OLAH || G.WAHANA || G.SERU || G.RAMAI || G.KERJA || G.DEKAT)[s.j], src = gambar(id);
       await M.buka3D({ ikon: J.ikon, judul: s.judul || J.judul, nama: s.j === "lampu" ? "Lampu" : s.t || J.tombol, kal: s.j === "lampu" ? null : k, catatan: s.tera && J.tera ? J.tera : J.catatan, kar: kar(), teman: teman?.(id) || [], hemat: root()?.dataset.grafik === "hemat", malam: J.wahana && !!malam?.(), rasio: J.wahana ? 1.6 : 2,

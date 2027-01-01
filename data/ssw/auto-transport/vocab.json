@@ -1156,8 +1156,8 @@
   {
    "id": "tr-064",
    "kata": "内輪差",
-   "kana": "うちわさ",
-   "romaji": "uchiwasa",
+   "kana": "ないりんさ",
+   "romaji": "nairinsa",
    "arti": "selisih lintasan roda dalam (saat belok)",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
@@ -3265,7 +3265,7 @@
    "kata": "以上",
    "kana": "いじょう",
    "romaji": "ijou",
-   "arti": "tidak kurang dari; dan banyak lagi",
+   "arti": "...ke atas; lebih dari",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3301,7 +3301,7 @@
    "kata": "商品",
    "kana": "しょうひん",
    "romaji": "shouhin",
-   "arti": "komoditi; Artikel Perdagangan",
+   "arti": "produk; barang dagangan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3467,7 +3467,7 @@
    "kata": "大きく",
    "kana": "おおきく",
    "romaji": "ookiku",
-   "arti": "dgn cara besar; dalam skala besar",
+   "arti": "secara besar",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3481,7 +3481,7 @@
    "kata": "重い",
    "kana": "おもい",
    "romaji": "omoi",
-   "arti": "berat; ↔light 1",
+   "arti": "berat",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3496,7 +3496,7 @@
    "kata": "重大",
    "kana": "じゅうだい",
    "romaji": "juudai",
-   "arti": "serius; penting",
+   "arti": "serius",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3510,7 +3510,7 @@
    "kata": "約半分",
    "kana": "やくはんぶん",
    "romaji": "yakuhanbun",
-   "arti": "kira -kira setengahnya",
+   "arti": "kira-kira setengahnya",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3604,7 +3604,7 @@
    "kata": "定期",
    "kana": "ていき",
    "romaji": "teiki",
-   "arti": "periode tetap; Istilah tetap; biasa",
+   "arti": "berkala",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3634,7 +3634,7 @@
    "kata": "受け",
    "kana": "うけ",
    "romaji": "uke",
-   "arti": "popularitas; kebaikan; penerimaan",
+   "arti": "penerimaan; penopang",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3713,7 +3713,7 @@
    "kata": "見て",
    "kana": "みて",
    "romaji": "mite",
-   "arti": "Lihat itu!",
+   "arti": "lihat",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3745,7 +3745,7 @@
    "kata": "言葉づかい",
    "kana": "ことばづかい",
    "romaji": "kotobazukai",
-   "arti": "pidato; ekspresi; susunan kata",
+   "arti": "cara berbicara; pilihan kata",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3759,7 +3759,7 @@
    "kata": "明る",
    "kana": "あかる",
    "romaji": "akaru",
-   "arti": "menjadi terang; menjadi jelas",
+   "arti": "menjadi terang; ceria",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3773,7 +3773,7 @@
    "kata": "話し",
    "kana": "はなし",
    "romaji": "hanashi",
-   "arti": "bicara; pidato; mengobrol",
+   "arti": "pembicaraan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3801,7 +3801,7 @@
    "kata": "使い",
    "kana": "つかい",
    "romaji": "tsukai",
-   "arti": "tugas; misi; pergi sebagai utusan",
+   "arti": "disuruh pergi; pesuruh",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -3818,7 +3818,7 @@
    "kata": "慣れ",
    "kana": "なれ",
    "romaji": "nare",
-   "arti": "praktik; berlatih; pengalaman",
+   "arti": "keterbiasaan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -4050,7 +4050,7 @@
    "kata": "落とし",
    "kana": "おとし",
    "romaji": "otoshi",
-   "arti": "jatuh; kekalahan; item yang hilang",
+   "arti": "menjatuhkan; potongan yang jatuh",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -4143,7 +4143,7 @@
    "kata": "前に",
    "kana": "まえに",
    "romaji": "maeni",
-   "arti": "di depan; sebelum; yang lalu",
+   "arti": "di depan; sebelumnya",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -4188,7 +4188,7 @@
    "kata": "長い",
    "kana": "ながい",
    "romaji": "nagai",
-   "arti": "panjang (jarak; panjang",
+   "arti": "panjang",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -4230,7 +4230,7 @@
    "kata": "以内",
    "kana": "いない",
    "romaji": "inai",
-   "arti": "di dalam; Kurang dari",
+   "arti": "dalam (batas); tidak lebih dari",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -4290,7 +4290,7 @@
    "kata": "運転",
    "kana": "うんてん",
    "romaji": "unten",
-   "arti": "operasi (mesin, dll.); beroperasi",
+   "arti": "mengemudi; mengoperasikan (mesin)",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -4474,7 +4474,7 @@
    "kata": "渡し",
    "kana": "わたし",
    "romaji": "watashi",
-   "arti": "feri",
+   "arti": "menyerahkan; penyerahan",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -4532,7 +4532,7 @@
    "kata": "作り",
    "kana": "つくり",
    "romaji": "tsukuri",
-   "arti": "membuat; menghasilkan; manufaktur",
+   "arti": "pembuatan; konstruksi",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -4685,7 +4685,7 @@
    "kata": "知らせ",
    "kana": "しらせ",
    "romaji": "shirase",
-   "arti": "berita; kata; kabar",
+   "arti": "pemberitahuan; kabar",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -4701,7 +4701,7 @@
    "kata": "逃げ",
    "kana": "にげ",
    "romaji": "nige",
-   "arti": "Nige — Ini mengacu pada kelonggaran dalam hal dimensi dan osamari yang disisihkan sebelumnya",
+   "arti": "nige (kelonggaran ukuran yang disisakan)",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -4715,7 +4715,7 @@
    "kata": "勝手に",
    "kana": "かってに",
    "romaji": "katteni",
-   "arti": "secara sewenang -wenang; atas kemauannya sendiri; secara sukarela",
+   "arti": "seenaknya; tanpa izin",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -4746,7 +4746,7 @@
    "kata": "遅れ",
    "kana": "おくれ",
    "romaji": "okure",
-   "arti": "menunda; ketinggalan; penundaan",
+   "arti": "keterlambatan",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -4774,7 +4774,7 @@
    "kata": "上げ",
    "kana": "あげ",
    "romaji": "age",
-   "arti": "tuck (mis. Dalam gaun; kenaikan",
+   "arti": "menaikkan; mengangkat",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -4978,9 +4978,9 @@
   {
    "id": "tr-320",
    "kata": "左側",
-   "kana": "ひだりが",
-   "romaji": "hidariga",
-   "arti": "kiri; sisi kiri (tangan)",
+   "kana": "ひだりがわ",
+   "romaji": "hidarigawa",
+   "arti": "sisi kiri",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -5011,7 +5011,7 @@
    "kata": "実際",
    "kana": "じっさい",
    "romaji": "jissai",
-   "arti": "kepraktisan; praktis",
+   "arti": "kenyataan; praktik sebenarnya",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -5025,7 +5025,7 @@
    "kata": "見え",
    "kana": "みえ",
    "romaji": "mie",
-   "arti": "udara; pretensi; menunjukkan",
+   "arti": "tampilan; kelihatan",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -5111,7 +5111,7 @@
    "kata": "破れ",
    "kana": "やぶれ",
    "romaji": "yabure",
-   "arti": "air mata; merobek; melanggar",
+   "arti": "robek; sobekan",
    "cat": "Pekerjaan Bongkar Muat",
    "bab": "bab3",
    "src": [
@@ -5298,7 +5298,7 @@
    "kata": "大切に",
    "kana": "たいせつに",
    "romaji": "taisetsuni",
-   "arti": "dengan hati-hati; dengan hati -hati; dengan sangat hati -hati",
+   "arti": "dengan hati-hati; menjaga baik-baik",
    "cat": "Pekerjaan Bongkar Muat",
    "bab": "bab3",
    "src": [
@@ -5412,7 +5412,7 @@
    "kata": "下に",
    "kana": "しもに",
    "romaji": "shimoni",
-   "arti": "turun; di bawah; ke bawah",
+   "arti": "ke bawah; di bawah",
    "cat": "Pekerjaan Bongkar Muat",
    "bab": "bab3",
    "src": [
@@ -5526,7 +5526,7 @@
    "kata": "変わり",
    "kana": "かわり",
    "romaji": "kawari",
-   "arti": "perubahan; perbedaan; sesuatu yang salah",
+   "arti": "perubahan; kelainan",
    "cat": "Pekerjaan Bongkar Muat",
    "bab": "bab3",
    "src": [
@@ -5596,7 +5596,7 @@
    "kata": "従い",
    "kana": "したがい",
    "romaji": "shitagai",
-   "arti": "menurut; bawahan ke",
+   "arti": "mengikuti; sesuai",
    "cat": "Pekerjaan Bongkar Muat",
    "bab": "bab3",
    "src": [
@@ -5682,7 +5682,7 @@
    "kata": "予測",
    "kana": "よそく",
    "romaji": "yosoku",
-   "arti": "ramalan; perkiraan",
+   "arti": "prakiraan",
    "cat": "Latihan Antisipasi Bahaya (KYT)",
    "bab": "bab4",
    "src": [
@@ -5710,7 +5710,7 @@
    "kata": "考え",
    "kana": "かんがえ",
    "romaji": "kangae",
-   "arti": "berpikir; pikiran; melihat",
+   "arti": "pemikiran; pendapat",
    "cat": "Latihan Antisipasi Bahaya (KYT)",
    "bab": "bab4",
    "src": [
@@ -5740,7 +5740,7 @@
    "kata": "早めに",
    "kana": "はやめに",
    "romaji": "hayameni",
-   "arti": "lebih awal; lebih awal dari biasanya; sebelumnya",
+   "arti": "lebih awal; segera",
    "cat": "Latihan Antisipasi Bahaya (KYT)",
    "bab": "bab4",
    "src": [
@@ -5867,7 +5867,7 @@
    "kata": "規制",
    "kana": "きせい",
    "romaji": "kisei",
-   "arti": "peraturan; (Lalu Lintas) Pemolisian",
+   "arti": "pembatasan; regulasi",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -5952,7 +5952,7 @@
    "kata": "事業",
    "kana": "じぎょう",
    "romaji": "jigyou",
-   "arti": "proyek; perusahaan",
+   "arti": "usaha; proyek",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -6041,7 +6041,7 @@
    "kata": "移す",
    "kana": "うつす",
    "romaji": "utsusu",
-   "arti": "berubah; bertukar; menggantikan",
+   "arti": "memindahkan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab5",
    "src": [
@@ -6111,7 +6111,7 @@
    "kata": "確かめ",
    "kana": "たしかめ",
    "romaji": "tashikame",
-   "arti": "konfirmasi; sertifikasi; Kepastian",
+   "arti": "memastikan",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -6125,7 +6125,7 @@
    "kata": "鳴く",
    "kana": "なく",
    "romaji": "naku",
-   "arti": "mengeong (seperti kucing); mengembek (seperti kambing)",
+   "arti": "berbunyi (hewan/burung/serangga)",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -6251,7 +6251,7 @@
    "kata": "閉めて",
    "kana": "しめて",
    "romaji": "shimete",
-   "arti": "(Tolong) tutup.",
+   "arti": "tutup (bentuk perintah: tutuplah)",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -6298,7 +6298,7 @@
    "kata": "切り",
    "kana": "きり",
    "romaji": "kiri",
-   "arti": "akhir; menyelesaikan; berhenti",
+   "arti": "memotong; potongan",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -6326,7 +6326,7 @@
    "kata": "付け",
    "kana": "つけ",
    "romaji": "tsuke",
-   "arti": "tagihan; Bill of Sale; faktur pembayaran",
+   "arti": "dipasangi; (tanggal) per",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -6452,7 +6452,7 @@
    "kata": "混雑",
    "kana": "こんざつ",
    "romaji": "konzatsu",
-   "arti": "kemacetan; menghancurkan",
+   "arti": "keramaian; kepadatan",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -6932,7 +6932,7 @@
    "kata": "運び",
    "kana": "はこび",
    "romaji": "hakobi",
-   "arti": "kemajuan; laju; pengangkutan",
+   "arti": "pengangkutan; kelancaran (kerja)",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -7009,7 +7009,7 @@
    "kata": "車",
    "kana": "くるま",
    "romaji": "kuruma",
-   "arti": "mobil; kendaraan; roda",
+   "arti": "mobil; kendaraan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -7136,7 +7136,7 @@
    "kata": "分",
    "kana": "ぶん",
    "romaji": "bun",
-   "arti": "bagian; segmen; membagikan",
+   "arti": "bagian; porsi",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -7316,8 +7316,8 @@
   {
    "id": "tr-481",
    "kata": "長",
-   "kana": "くちょう",
-   "romaji": "kuchou",
+   "kana": "ちょう",
+   "romaji": "chou",
    "arti": "panjang; kepala/pemimpin",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
@@ -7643,7 +7643,7 @@
    "kata": "板",
    "kana": "いた",
    "romaji": "ita",
-   "arti": "papan; lembar (logam; piring",
+   "arti": "papan; pelat",
    "cat": "Dasar Sopir Truk",
    "bab": "bab5",
    "src": [
@@ -7658,20 +7658,6 @@
    "kana": "どう",
    "romaji": "dou",
    "arti": "bergerak",
-   "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
-   "bab": "bab5",
-   "src": [
-    "b5s4"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "tr-506",
-   "kata": "使",
-   "kana": "つか",
-   "romaji": "tsuka",
-   "arti": "menggunakan",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -7713,25 +7699,11 @@
    "kata": "行って",
    "kana": "いって",
    "romaji": "itte",
-   "arti": "Anda harus pergi; Pergilah.",
+   "arti": "pergi (bentuk sambung)",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
     "b5s5"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "tr-510",
-   "kata": "吸",
-   "kana": "す",
-   "romaji": "su",
-   "arti": "menghisap",
-   "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
-   "bab": "bab5",
-   "src": [
-    "b5s6"
    ],
    "audit": true,
    "sumber": "kata materi (ketuk) · audit lanjutan"
@@ -7755,7 +7727,7 @@
    "kata": "接しる",
    "kana": "せっしる",
    "romaji": "sesshiru",
-   "arti": "disentuh; berhubungan dengan; berbatasan dengan",
+   "arti": "bersentuhan; melayani (berhadapan)",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -7769,7 +7741,7 @@
    "kata": "耳",
    "kana": "みみ",
    "romaji": "mimi",
-   "arti": "telinga; pendengaran; tepi",
+   "arti": "telinga; tepi",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -7893,7 +7865,7 @@
    "kata": "アルコール",
    "kana": "アルコール",
    "romaji": "arukooru",
-   "arti": "alkohol; (berbasis alkohol) Pembersih tangan",
+   "arti": "alkohol; cairan antiseptik beralkohol",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -8209,7 +8181,7 @@
    "kata": "ボタン",
    "kana": "ボタン",
    "romaji": "botan",
-   "arti": "pohon Peony (Paeonia Suffruticosa); Seseorang membicarakannya",
+   "arti": "kancing; tombol",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -8251,7 +8223,7 @@
    "kata": "ロック",
    "kana": "ロック",
    "romaji": "rokku",
-   "arti": "musik rock",
+   "arti": "kunci; penguncian",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -8307,7 +8279,7 @@
    "kata": "脇",
    "kana": "わき",
    "romaji": "waki",
-   "arti": "ketiak; di bawah lengan seseorang",
+   "arti": "samping; ketiak",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -8363,7 +8335,7 @@
    "kata": "法定",
    "kana": "ほうてい",
    "romaji": "houtei",
-   "arti": "legal; ditunjuk oleh hukum",
+   "arti": "ditetapkan hukum",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -8466,7 +8438,7 @@
    "kata": "日常",
    "kana": "にちじょう",
    "romaji": "nichijou",
-   "arti": "setiap hari; sehari-hari",
+   "arti": "sehari-hari",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -8495,7 +8467,7 @@
    "kata": "過労",
    "kana": "かろう",
    "romaji": "karou",
-   "arti": "kelebihan kerja; bekerja terlalu keras",
+   "arti": "kelelahan akibat kerja berlebihan",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -8553,7 +8525,7 @@
    "kata": "賠償",
    "kana": "ばいしょう",
    "romaji": "baishou",
-   "arti": "kompensasi; reparasi",
+   "arti": "ganti rugi",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -8567,7 +8539,7 @@
    "kata": "用具",
    "kana": "ようぐ",
    "romaji": "yougu",
-   "arti": "alat; melaksanakan",
+   "arti": "peralatan",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -8595,7 +8567,7 @@
    "kata": "期限",
    "kana": "きげん",
    "romaji": "kigen",
-   "arti": "istilah; periode",
+   "arti": "batas waktu",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -8651,7 +8623,7 @@
    "kata": "速報",
    "kana": "そくほう",
    "romaji": "sokuhou",
-   "arti": "berita terkini; laporan cepat mengenai suatu kejadian",
+   "arti": "berita kilat",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -8666,7 +8638,7 @@
    "kata": "労働",
    "kana": "ろうどう",
    "romaji": "roudou",
-   "arti": "tenaga kerja manual; bekerja keras",
+   "arti": "kerja; tenaga kerja",
    "cat": "Pekerjaan Bongkar Muat",
    "bab": "bab3",
    "src": [
@@ -8680,7 +8652,7 @@
    "kata": "予知",
    "kana": "よち",
    "romaji": "yochi",
-   "arti": "tinjauan ke masa depan; ramalan",
+   "arti": "prediksi",
    "cat": "Latihan Antisipasi Bahaya (KYT)",
    "bab": "bab4",
    "src": [
@@ -8708,7 +8680,7 @@
    "kata": "横断",
    "kana": "おうだん",
    "romaji": "oudan",
-   "arti": "persimpangan; melintasi",
+   "arti": "menyeberang; melintang",
    "cat": "Latihan Antisipasi Bahaya (KYT)",
    "bab": "bab4",
    "src": [
@@ -8737,7 +8709,7 @@
    "kata": "第",
    "kana": "だい",
    "romaji": "dai",
-   "arti": "awalan untuk membentuk bilangan ordinal",
+   "arti": "awalan urutan (ke-)",
    "cat": "Khusus Sopir Bus (Teks Asosiasi Bus)",
    "bab": "bab5",
    "src": [
@@ -8906,7 +8878,7 @@
    "kata": "最高",
    "kana": "さいこう",
    "romaji": "saikou",
-   "arti": "kebanyakan; paling tinggi",
+   "arti": "terbaik; tertinggi",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -8921,7 +8893,7 @@
    "kata": "診断",
    "kana": "しんだん",
    "romaji": "shindan",
-   "arti": "diagnosa; Pemeriksaan Medis",
+   "arti": "diagnosis; pemeriksaan",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [
@@ -8963,7 +8935,7 @@
    "kata": "懐",
    "kana": "ふところ",
    "romaji": "futokoro",
-   "arti": "saku, kantong, tempat penyimpanan uang, dalam; sentimen atau rasa dekat, nostalgia, atau",
+   "arti": "dada baju/saku dalam; rindu (nostalgia)",
    "cat": "Pekerjaan Pengoperasian",
    "bab": "bab2",
    "src": [
@@ -9047,7 +9019,7 @@
    "kata": "影響",
    "kana": "えいきょう",
    "romaji": "eikyou",
-   "arti": "pengaruh; memengaruhi",
+   "arti": "pengaruh; dampak",
    "cat": "Dasar Sopir Truk",
    "bab": "bab1",
    "src": [

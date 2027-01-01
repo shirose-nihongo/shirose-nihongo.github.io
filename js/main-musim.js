@@ -55,7 +55,8 @@ export function dedaunan(b, o, { n, skala }, musim, { hemat, malam } = {}) {
   const kt = new THREE.PlaneGeometry(2, 2), g = new THREE.InstancedBufferGeometry(); g.index = kt.index; g.setAttribute("position", kt.attributes.position); g.setAttribute("normal", kt.attributes.normal); g.setAttribute("uv", kt.attributes.uv); g.instanceCount = pakai;
   g.setAttribute("aP", new THREE.InstancedBufferAttribute(P, 4)); g.setAttribute("aN", new THREE.InstancedBufferAttribute(N, 4)); g.setAttribute("aW", new THREE.InstancedBufferAttribute(W, 4, true));
   g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 260); const uT = { value: 0 }, map = lembarDaun(), salju = musim === "dingin";
-  const titik = `float px = aW.a * 6.283 + sin(uT * 1.1 + aP.x * .35 + aP.z * .22) * .1; vec2 qd = mat2(cos(px), sin(px), -sin(px), cos(px)) * position.xy * aP.w; vec4 mvPosition = viewMatrix * vec4(aP.xyz, 1.); mvPosition.xy += qd; mvPosition.x += sin(uT * 1.5 + aP.x * .5) * .05; gl_Position = projectionMatrix * mvPosition;`;
+  /* helai yang terlalu dekat kamera menyusut supaya pandangan tidak tertutup */
+  const titik = `float px = aW.a * 6.283 + sin(uT * 1.1 + aP.x * .35 + aP.z * .22) * .1; vec2 qd = mat2(cos(px), sin(px), -sin(px), cos(px)) * position.xy * aP.w; vec4 mvPosition = viewMatrix * vec4(aP.xyz, 1.); mvPosition.xy += qd * smoothstep(1., 3.6, -mvPosition.z); mvPosition.x += sin(uT * 1.5 + aP.x * .5) * .05; gl_Position = projectionMatrix * mvPosition;`;
   const uvd = `float jd = aN.w; vUd = (vec2(mod(jd, ${KOLOM}.), floor(jd / ${KOLOM}. + .01)) + vec2(uv.x, 1. - uv.y)) / vec2(${KOLOM}., 2.);`, kepala = `attribute vec4 aP, aN, aW; uniform float uT; varying vec2 vUd;`;
   const m = new THREE.MeshStandardMaterial({ roughness: .9, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {

@@ -120,7 +120,7 @@ def tokyo():
     taman.bahan_taman()
     shibuya.bahan_neon()
     m = rakit.MALAM
-    for n, c in (("bajaoranye", "#ec4a1c"), ("bajaputih", "#fbf4ea"), ("menarasky", "#e9eef5"), ("jpputih", "#f4f3ee")):
+    for n, c in (("bajaoranye", "#ec4a1c"), ("bajaputih", "#fbf4ea"), ("menarasky", "#e9eef5"), ("intisky", "#93a7c4"), ("jpputih", "#f4f3ee")):
         bahan(n, c, .5, .04, nyala=.35 if m else 0)
     for n, c in (("bajatulis", "#d8431c"), ("kacakota", "#4f86ab"), ("kacagelap", "#2c4358"), ("kacatv", "#3b5874"), ("sayap", "#cdd4da"), ("beton2", "#d6dade"), ("beton3", "#bcc3ca"),
                  ("langit", "#8fc8ee"), ("merahtua", "#8a2417"), ("perunggu", "#6f6a4c"), ("hinoki", "#a88462"), ("hijaulumut", "#5e9a85"), ("atapdo", "#5e9a85"),

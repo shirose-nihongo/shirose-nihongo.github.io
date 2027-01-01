@@ -9277,7 +9277,7 @@
    "kata": "工場",
    "kana": "こうじょう",
    "romaji": "koujou",
-   "arti": "pabrik; tanaman; bengkel",
+   "arti": "pabrik",
    "cat": "Di dalam mobil",
    "bab": "bab1",
    "src": [
@@ -9471,7 +9471,7 @@
    "kata": "持ち",
    "kana": "もち",
    "romaji": "mochi",
-   "arti": "tahan; mengenakan biaya; tetap memiliki",
+   "arti": "daya tahan; membawa",
    "cat": "Alat pelumasan dan pengangkat",
    "bab": "bab2",
    "src": [
@@ -9746,7 +9746,7 @@
    "kata": "車",
    "kana": "くるま",
    "romaji": "kuruma",
-   "arti": "mobil; kendaraan; roda",
+   "arti": "mobil; kendaraan",
    "cat": "Di dalam mobil",
    "bab": "bab1",
    "src": [
@@ -10256,7 +10256,7 @@
    "kata": "フロント",
    "kana": "フロント",
    "romaji": "furonto",
-   "arti": "depan (aspek, cuaca, front perang, dll.); Resepsi (mis. Di hotel)",
+   "arti": "resepsionis (front desk)",
    "cat": "Luar mobil: depan",
    "bab": "bab1",
    "src": [
@@ -10286,7 +10286,7 @@
    "kata": "プレート",
    "kana": "プレート",
    "romaji": "pureeto",
-   "arti": "piring (sering seperti pada \"pelat tektonik\")",
+   "arti": "piring; pelat",
    "cat": "Luar mobil: depan",
    "bab": "bab1",
    "src": [
@@ -10316,7 +10316,7 @@
    "kata": "ガラス",
    "kana": "ガラス",
    "romaji": "garasu",
-   "arti": "kaca/serpihan kaca",
+   "arti": "kaca",
    "cat": "Luar mobil: depan",
    "bab": "bab1",
    "src": [
@@ -10402,7 +10402,7 @@
    "kata": "ゲート",
    "kana": "ゲート",
    "romaji": "geeto",
-   "arti": "gerbang/pintu masuk (gate)",
+   "arti": "pintu belakang (gate)",
    "cat": "Luar mobil: belakang",
    "bab": "bab1",
    "src": [
@@ -11088,7 +11088,7 @@
    "kata": "テスト",
    "kana": "テスト",
    "romaji": "tesuto",
-   "arti": "tes; ujian; pemeriksaan (seperti ujian sekolah atau pengujian)",
+   "arti": "tes; uji",
    "cat": "Perkakas dasar",
    "bab": "bab2",
    "src": [
@@ -11200,7 +11200,7 @@
    "kata": "ボール",
    "kana": "ボール",
    "romaji": "booru",
-   "arti": "mangkuk",
+   "arti": "bola",
    "cat": "Perkakas dasar",
    "bab": "bab2",
    "src": [
@@ -11481,7 +11481,7 @@
    "kata": "ロック",
    "kana": "ロック",
    "romaji": "rokku",
-   "arti": "musik rock",
+   "arti": "kunci; penguncian",
    "cat": "Kata kerja lain",
    "bab": "bab3",
    "src": [
@@ -11621,7 +11621,7 @@
    "kata": "ライニング",
    "kana": "らいにんぐ",
    "romaji": "rainingu",
-   "arti": "Lining (pelapisan) — Melapisi permukaan pipa dan saluran dengan film tipis dan juga disebut “coating”. Bergantung pada ketebalan pelapis, pelapis yang lebih…",
+   "arti": "kampas (lapisan rem); pelapisan",
    "cat": "Kemudi dan rem",
    "bab": "bab4",
    "src": [
@@ -11691,7 +11691,7 @@
    "kata": "定期",
    "kana": "ていき",
    "romaji": "teiki",
-   "arti": "periode tetap; Istilah tetap",
+   "arti": "berkala",
    "cat": "Istilah lain di bengkel",
    "bab": "bab1",
    "src": [
@@ -11719,7 +11719,7 @@
    "kata": "保全",
    "kana": "ほぜん",
    "romaji": "hozen",
-   "arti": "Pengertian Pemeliharaan",
+   "arti": "pemeliharaan",
    "cat": "Istilah lain di bengkel",
    "bab": "bab1",
    "src": [
@@ -11837,7 +11837,7 @@
    "kata": "動力",
    "kana": "どうりょく",
    "romaji": "douryoku",
-   "arti": "kekuatan; kekuatan motif",
+   "arti": "tenaga penggerak",
    "cat": "Penerus tenaga dan suspensi",
    "bab": "bab4",
    "src": [
@@ -11991,7 +11991,7 @@
    "kata": "電気",
    "kana": "でんき",
    "romaji": "denki",
-   "arti": "listrik; (listrik) cahaya",
+   "arti": "listrik; lampu listrik",
    "cat": "Kelistrikan, rangka, dan bodi",
    "bab": "bab4",
    "src": [
@@ -12131,7 +12131,7 @@
    "kata": "自動",
    "kana": "じどう",
    "romaji": "jidou",
-   "arti": "otomatis; ↔Manual",
+   "arti": "otomatis",
    "cat": "Alat uji kendaraan dan mesin bengkel",
    "bab": "bab2",
    "src": [
