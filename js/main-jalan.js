@@ -9,7 +9,7 @@ import { JP, labelId } from "./dunia-label.js?v=20270113d";
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
 const LAYANG = new Set(["hitodama", "karakasa"]);   // monster yang melayang
 const beda = (a, b) => { const d = (a - b) % U; return d > Math.PI ? d - U : d < -Math.PI ? d + U : d; };
-const SUDUT = ["belakang", "mata", "atas"], K_SUDUT = "shirose-dunia-sudut";
+const SUDUT = ["belakang", "atas"], K_SUDUT = "shirose-dunia-sudut";
 
 /* papan nama di atas pintu: tulisan Jepang besar, artinya kecil di bawah */
 function papanPintu(label, tulis) {
@@ -207,7 +207,7 @@ async function susun(S, o) {
   letak(); yaw = h = arahAwal(); let memuat = false;
   return {
     langkah, S, sudut: () => sudut, naik: () => naik, info: () => ({ x: kini.x, z: kini.z, h, yaw, kedalaman: P.air == null ? 0 : P.air - kini.y, warga: warga.size, orang: [...orang.values()].filter(v => v.o).length }),
-    gantiSudut() { sudut = SUDUT[(SUDUT.indexOf(sudut) + 1) % 3]; localStorage.setItem(K_SUDUT, sudut); dongak = .3; yaw = sudut === "belakang" ? arahLega(kini.clone().setY(kini.y + 2), h, dongak, jauh, LEGA) : h; awal = true; return sudut; },
+    gantiSudut() { sudut = SUDUT[(SUDUT.indexOf(sudut) + 1) % SUDUT.length]; localStorage.setItem(K_SUDUT, sudut); dongak = .3; yaw = sudut === "belakang" ? arahLega(kini.clone().setY(kini.y + 2), h, dongak, jauh, LEGA) : h; awal = true; return sudut; },
     async sepeda() {
       if (memuat) return naik; if (!sepeda) { memuat = true; try { sepeda = await sepedaKecil(S.info.malam); badan.add(sepeda.grup); } finally { memuat = false; } }
       naik = !naik; sepeda.grup.visible = naik; miring = h; badan.rotation.set(0, h, 0);

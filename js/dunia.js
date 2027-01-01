@@ -47,15 +47,15 @@ import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
 import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { pasangBelanja } from "./dunia-belanja.js?v=20270113d";   // rak, kasir, uang yen
+import { pasangBelanja } from "./dunia-belanja.js?v=20270114tm";   // rak, kasir, uang yen
 import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=20270113d";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261231c";   // mobil, bus, pesawat yang bergerak
 import { pasangHati } from "./dunia-hati.js?v=20270113d";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=20270113d";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangBandara } from "./dunia-bandara.js?v=20270114tm";   // baru tiba: imigrasi sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20270113b";
-import { pasangKota } from "./dunia-kota.js?v=20270113d";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
-import { pasangMode } from "./dunia-mode.js?v=20270111a";
-import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270113d";   // mode Immerse + obrolan tiap NPC
+import { pasangKota } from "./dunia-kota.js?v=20270114tm";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
+import { pasangMode } from "./dunia-mode.js?v=20270114tm";
+import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270114tm";   // mode Immerse + obrolan tiap NPC
 import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270113b";
 import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
@@ -1736,8 +1736,8 @@ const DN = window.DN = {
       }, 80);
     }
   },
-  /** tombol di bawah Immerse: pemilih mode berpratinjau (dunia-mode.js) dan tombol cepat mode 3D */
-  tombol3D() { const t = W?.tiga; return !W || !PETA_3D[W.scene] ? "" : `<button type="button" class="dn-tg" onclick="DN.pilihMode()">🎬 Mode</button>${t ? `<button type="button" onclick="DN.sudut3D()" aria-label="Ganti sudut pandang">👁 ${{ belakang: "Belakang", mata: "Mata", atas: "Atas" }[t.sudut()]}</button>${!bersepeda(W.scene) ? "" : `<button type="button" class="${t.naik() ? "nyala" : ""}" aria-pressed="${t.naik()}" onclick="DN.sepeda3D()">🚲 Sepeda</button>`}` : ""}`; },
+  /** tombol di bawah peta kecil: pemilih mode berpratinjau (dunia-mode.js) dan tombol cepat sudut 3D. Sepeda hanya dari tempat sepeda (aksi "gowes") */
+  tombol3D() { const t = W?.tiga; return !W || !PETA_3D[W.scene] ? "" : `<button type="button" class="dn-tg" onclick="DN.pilihMode()">🎬 Mode</button>${t ? `<button type="button" onclick="DN.sudut3D()" aria-label="Ganti sudut pandang">👁 ${{ belakang: "Belakang", atas: "Atas" }[t.sudut()]}</button>` : ""}`; },
   segar3D() { root()?.classList.toggle("dn-tiga", !!W?.tiga); document.getElementById("dn-imr")?.replaceWith(document.createRange().createContextualFragment(Hidup.tombol())); const h = document.querySelector(".dn-hint"); if (h && W) h.textContent = W.tiga ? "WASD = jalan · geser = putar pandangan · klik tanah = jalan ke situ" : teksHint(W.scene); },
   sudut3D() { W?.tiga?.gantiSudut(); DN.segar3D(); },
   async sepeda3D() { if (!bersepeda(W.scene)) return; try { await W?.tiga?.sepeda(); } catch (e) { (window.toast || alert)("Sepeda gagal dimuat. Cek koneksi internetmu, ya."); } DN.segar3D(); },
@@ -1757,7 +1757,7 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270113d"), import("./main-mesin.js?v=20270113d")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270114tm"), import("./main-mesin.js?v=20270113d")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();
@@ -1798,7 +1798,7 @@ const Awal = pasangAwal(DN, { root, W: () => W, SCENES, gambar: (id) => gambarPe
   main: { bisa: () => Grafik.tingkat() !== "hemat" && bisaWebgl(), buka: async (o) => (await import("./main-tokyo.js?v=20270113d")).bukaTokyo({ ...o, kar: karSaya(), hemat: false, malam: suasana().endsWith("-malam"), hadiah: (xp, koin) => { try { window.awardXP?.(xp, koin); } catch (e) {} } }) } });
 const Hidup = pasangHidup(DN, { root, W: () => W, esc, suara: suaraSaya, suasana, SCENES, siapDekat });
 const Bandara = pasangBandara(DN, { root, W: () => W, esc, nama: namaSaya, suara: suaraSaya, SCENES, gambar: (id) => gambarPeta(SCENES[id]) });
-pasangMode(DN, { root, W: () => W, bersepeda, immerse, ada3D: (id) => !!PETA_3D[id] });
+pasangMode(DN, { root, W: () => W, ada3D: (id) => !!PETA_3D[id] });
 const Belanja = pasangBelanja(DN, { root, W: () => W, esc, SCENES, suara: suaraSaya, kar: karSaya });
 pasangSelfie(DN, { root, W: () => W, latar: () => new URL(IMG("selfie/" + W.scene), location.href).href, peta: () => ({ src: gambarPeta(SCENES[W.scene]).replace("-kecil.webp", ".webp"), x: W.pos.x, y: W.pos.y, nama: SCENES[W.scene].nama, luar: !!SCENES[W.scene].luas }), kar: karSaya, svg: avatar, nama: namaSaya, level: levelSaya });
 pasangRumah(DN, { root, W: () => W, esc, S, nama: namaSaya, level: levelSaya, avatar });
