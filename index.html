@@ -858,6 +858,11 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 .bp-ringkas{font-size:14px; color:var(--gray); margin-top:8px; line-height:1.5;}
 .bp-buka{font-size:13px; color:var(--gray-dim); margin-top:10px;}
 .bp-buka::before{content:"▸ ";} .bp-grup[open] .bp-buka::before{content:"▾ ";}
+/* Grup dibuka: hanya grup itu yang tampil, sisanya disembunyikan sampai siswa kembali. */
+.bp-fokus > :not(.materi-list):not(.bp-balik){display:none !important;}
+.bp-fokus > .materi-list > :not(.fokus){display:none !important;}
+.bp-fokus .bp-grup.fokus{display:block !important;} .bp-fokus .fokus > summary{cursor:default;} .bp-fokus .fokus .bp-buka{display:none;}
+.bp-balik{margin-bottom:14px;}
 .bp-beda{font-size:15px; margin-top:10px; line-height:1.5;}
 .bp-ex{font-family:var(--font-jp); font-size:16px; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); line-height:1.9;}
 .bp-ex small{display:block; font-family:var(--font-sans); font-size:13px; color:var(--gray); line-height:1.5;}
@@ -2786,18 +2791,21 @@ window.backFromDetail = async (fromPop) => {
   const d = window._materiDetail; if (!d) return false;
   if (!fromPop && d.pushed){ history.back(); return true; }   // popstate yang menutup
   window._materiDetail = null;
+  const grupLama = window._bpFokus;   // detail dibuka dari dalam grup: kembalinya ke grup itu, bukan ke daftar penuh
   route(d.back);
   for (let i = 0; i < 40; i++){
     await new Promise(r => setTimeout(r, 60));
     const el = document.querySelector(`.materi-item[onclick="showMateri('${d.tipe}', ${d.idx})"]`);
-    if (el){ const gr = el.closest("details"); if (gr) gr.open = true; el.scrollIntoView({ block: "center" }); el.classList.add("just-viewed"); setTimeout(() => el.classList.remove("just-viewed"), 1500); return true; }
+    if (el){ const gr = el.closest("details"); if (gr) window.bpFokus(gr, !!(grupLama && grupLama.pushed)); el.scrollIntoView({ block: "center" }); el.classList.add("just-viewed"); setTimeout(() => el.classList.remove("just-viewed"), 1500); return true; }
   }
   window.scrollTo(0, d.scroll || 0);
   return true;
 };
 window.addEventListener("popstate", () => {
   const d = window._materiDetail;
-  if (d && d.pushed && (location.hash.slice(1) || "") === d.back){ d.pushed = false; window.backFromDetail(true); }
+  if (d && d.pushed && (location.hash.slice(1) || "") === d.back){ d.pushed = false; window.backFromDetail(true); return; }
+  const f = window._bpFokus;
+  if (!d && f && (location.hash.slice(1) || "") === f.back) window.bpTutup(true);
 });
 
 // Mapel dipisah: JLPT, Kana, dan SSW tidak saling terhubung. Pindah mapel hanya lewat layar "pilih-level".
@@ -2865,6 +2873,7 @@ window.goBack = () => {
   if (window.__duniaAsal && window.__duniaRoot && (location.hash.slice(1) || "") === window.__duniaRoot) { route("dunia"); return; }   // dari peta, halaman fitur paling atas → kembali ke peta
   if (window._exitGuard && window._exitGuard(() => window.goBack())) return;   // konfirmasi dulu, sebelum _routeStack diubah
   if (window._materiDetail && (location.hash.slice(1) || "") === window._materiDetail.back){ window.backFromDetail(); return; }
+  if (window._bpFokus && !window._materiDetail && (location.hash.slice(1) || "") === window._bpFokus.back){ window.bpTutup(); return; }
   const here = location.hash.slice(1) || "home";
   const cur = here.split("/")[0];
   const sub = _subjectOf(here);
@@ -2965,7 +2974,7 @@ window.route = (path) => {
   window._curPath = path;
   if (/^(home|pilih-level|dunia)$/.test(path.split("/")[0])) window.__duniaAsal = false;   // asal Kerajaan hanya berlaku selama di dalam SSW
   if (/^(home|pilih-level)$/.test(path.split("/")[0])) window.__duniaScene = null;
-  window._materiDetail = null;
+  window._materiDetail = null; window._bpFokus = null;
   if (path !== "sylabus-materi") window._mvScope = null;   // lingkup materi silabus hanya berlaku di halaman materi silabus
   if (location.hash.slice(1) !== path) window._navByRoute = true;   // hashchange ini dari route(), bukan tombol back
   { const _n = path.split("/")[0], _h = location.hash.slice(1) || "";
@@ -3793,13 +3802,36 @@ function _bpGrupHtml(g, data, attr, lock){
     const it = data[a.i];   // item terkunci (demo): beda & contoh tidak ikut ditampilkan
     return kartu(a, lock(a.i) ? "" : `<div class="bp-beda">${_ruby(a.beda)}</div>${it.contoh ? `<div class="bp-ex">${_ruby(it.contoh)}<small>${it.arti_contoh || it.et || ""}</small></div>` : ""}`, "");
   }).join("");
-  return `<details class="bp-grup" ${attr}><summary class="materi-item"><span class="no-badge">${g.anggota.length} pola</span>
+  return `<details class="bp-grup" ${attr}><summary class="materi-item" onclick="event.preventDefault(); bpFokus(this.parentElement)"><span class="no-badge">${g.anggota.length} pola</span>
       <div class="bp-judul">${_ruby(g.judul)}</div>
       <div class="bp-pola">${g.anggota.map(a => _ruby(data[a.i].pola)).join("　/　")}</div>
       <div class="bp-ringkas">${_ruby(g.ringkasan)}</div>
       <div class="bp-buka">Ketuk untuk melihat sub-bunpou</div>
     </summary><div class="materi-list">${sub}</div></details>`;
 }
+/* Buka satu grup bunpou: kartu lain hilang dulu. Tombol kembali (di halaman, melayang, atau bawaan HP) menutupnya lagi. */
+window._bpFokus = null;
+window.bpFokus = (gr, pushed) => {
+  const panel = gr.closest(".panel"); if (!panel || panel.classList.contains("bp-fokus")) return;
+  if (!pushed) { try { history.pushState({ bpGrup: true }, "", location.href); pushed = true; } catch (_) {} }
+  window._bpFokus = { gr, pushed, back: location.hash.slice(1) || "" };
+  gr.open = true; gr.classList.add("fokus"); panel.classList.add("bp-fokus");
+  panel.insertAdjacentHTML("afterbegin", `<button class="btn ghost sm bp-balik" onclick="bpTutup()">← Semua bunpou</button>`);
+  window.scrollTo(0, 0); document.body.scrollTop = 0;
+};
+window.bpTutup = (fromPop) => {
+  const f = window._bpFokus; if (!f) return false;
+  if (!fromPop && f.pushed) { history.back(); return true; }   // popstate yang menutup
+  window._bpFokus = null;
+  const gr = f.gr, panel = gr.closest(".panel"); if (!panel) return true;
+  panel.querySelector(".bp-balik")?.remove(); panel.classList.remove("bp-fokus"); gr.classList.remove("fokus"); gr.open = false;
+  const cari = document.getElementById("search-bunpou")?.value || "";
+  const ck = `bunpou-${state.level}`, c = Number(gr.dataset.chunk || 0);
+  if (!cari && c !== (state.materiChunk[ck] || 0)) { state.materiChunk[ck] = c; document.querySelectorAll("#chunk-tabs-bunpou button").forEach((b, i) => b.classList.toggle("on", i === c)); }
+  filterMateri("bunpou", cari);   // tampilkan lagi bagian / hasil pencarian tadi
+  gr.scrollIntoView({ block: "center" }); gr.firstElementChild.classList.add("just-viewed"); setTimeout(() => gr.firstElementChild.classList.remove("just-viewed"), 1500);
+  return true;
+};
 async function renderMateriList(tipe){
   window._mvScope = null;   // daftar materi biasa: navigasi detail memakai filter bab/kelas kata
   // Akun demo: semua item tampil (jumlah sama), hanya 10% pertama yang bisa dibuka; sisanya terkunci.
