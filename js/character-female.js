@@ -201,6 +201,9 @@ function dress(o) {
   if (fold) for (let i = 0; i < 5; i++) { const t = (i - 2) / 2; s += `<path d="M${200 + t * 56} 300 L${200 + t * (hw - 6)} ${hem - 2}" stroke="${d}" stroke-opacity=".35" stroke-width="1.6" fill="none"/>`; }
   return s + deco;
 }
+/* seragam pelayan maid café: dipakai NPC saja (harga 0 = tidak dijual) */
+const maid = () => dress({ c: "#232a42", d: "#0b0f1e", top: "short", hem: 400, fl: 18, deco: `<path d="M112 256 L146 264 M288 256 L254 264" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M168 226 Q200 236 232 226 L236 300 H164Z" fill="#fff" stroke="#c9cfdd" stroke-width="1.6"/><path d="M150 298 H250 L264 380 Q255 390 246 381 Q236 392 226 383 Q213 394 200 384 Q187 394 174 383 Q164 392 154 381 Q145 390 136 380Z" fill="#fff" stroke="#c9cfdd" stroke-width="1.6"/><path d="M136 292 H264 V304 H136Z" fill="#fff" stroke="#c9cfdd" stroke-width="1.4"/><path d="M162 202 Q200 232 238 202 L232 196 Q200 214 168 196Z" fill="#fff" stroke="#c9cfdd" stroke-width="1.4"/><path d="M200 222 l-18 -11 v22z M200 222 l18 -11 v22z" fill="#ff5f8f" stroke="#b02a56" stroke-width="1.2"/><circle cx="200" cy="222" r="5" fill="#ff8fb2"/>` });
+const BANDO = `<path d="M150 104 Q200 50 250 104 L243 110 Q200 68 157 110Z" fill="#232a42"/>` + [[156, 96], [168, 84], [183, 75], [200, 72], [217, 75], [232, 84], [244, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#c9cfdd" stroke-width="1.4"/>`).join("");
 const PITA_D = `<path d="M200 258 l-14 -9 v18z M200 258 l14 -9 v18z" fill="#ef4444"/>`;
 const DRESS = [
   ["sundress", "Sundress Kuning Musim Panas", "common", () => dress({ c: "#fde68a", d: "#b45309", c2: "#fbbf24", hem: 396, fl: 6, deco: `<g fill="#f59e0b" opacity=".7"><circle cx="160" cy="330" r="4"/><circle cx="215" cy="345" r="4"/><circle cx="240" cy="320" r="4"/><circle cx="180" cy="370" r="4"/></g>` })],
@@ -296,6 +299,8 @@ export const FEM_DEFAULT_HAIR = (c) => HAIR[1][3](c);
 export function extendFemale(C) {
   Object.assign(C.HAIR_STYLES, mark(build(HAIR, "fh_")), mark(build(HAIRCOL, "fh_")));
   Object.assign(C.OUTFITS, mark(build(DRESS, "gn_")));
+  Object.assign(C.OUTFITS, { gn_maid: { nama: "Seragam Maid Café", rarity: "common", harga: 0, g: "f", svg: maid } });
+  C.ACCESSORIES.fa_bando_maid = { nama: "Bando Maid", rarity: "common", harga: 0, g: "f", svg: () => BANDO };
   Object.assign(C.CELANA, mark(build(ROK, "rk_")));
   Object.assign(C.SHOES, mark(build(HEELS, "hl_")));
   Object.assign(C.ACCESSORIES, mark(build(ACC, "fa_")));
