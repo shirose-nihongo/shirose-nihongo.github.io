@@ -105,7 +105,8 @@ async function bayar(req, env, out) {
   await db.commit([db.tulis("bayar_trx/" + orderId, { uid: u.localId, email, produk: kode, harga: produk.harga, status: "menunggu", waktu: Date.now() })]);
 
   const body = JSON.stringify({
-    order: { amount: produk.harga, invoice_number: orderId, line_items: [{ name: produk.nama, price: produk.harga, quantity: 1 }] },
+    order: { amount: produk.harga, invoice_number: orderId,
+      callback_url: (ORIGINS.includes(req.headers.get("Origin")) ? req.headers.get("Origin") : ORIGINS[0]) + "/?bayar=" + orderId, line_items: [{ name: produk.nama, price: produk.harga, quantity: 1 }] },
     payment: { payment_due_date: 60 },
     customer: email ? { email } : undefined,
     additional_info: { override_notification_url: new URL(req.url).origin + "/notif?k=" + encodeURIComponent(env.WEBHOOK_KUNCI) },
@@ -124,7 +125,16 @@ async function notif(req, env, out) {
   const mentah = await req.text().catch(() => "");
   let id = "";
   try { id = JSON.parse(mentah)?.order?.invoice_number || ""; } catch (e) { id = new URLSearchParams(mentah).get("INVOICE") || ""; }
-  id = String(id);
+  return proses(String(id), env, out);
+}
+
+// Dipanggil situs saat siswa kembali dari DOKU (dan oleh tombol cek). Tanpa login pun aman: yang diaktifkan
+// hanya akun yang tercatat di order itu, dan hanya setelah DOKU sendiri menyatakan lunas.
+async function cek(req, env, out) {
+  return proses(String((await req.json().catch(() => null))?.order || ""), env, out);
+}
+
+async function proses(id, env, out) {
   if (!ORDER.test(id)) return out(200, { abaikan: "bukan order Shirose" });
 
   const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
@@ -194,6 +204,7 @@ export default {
     try {
       if (path === "/bayar") return await bayar(req, env, out);
       if (path === "/notif") return await notif(req, env, out);
+      if (path === "/cek") return await cek(req, env, out);
       return out(404, { error: "Tidak ada." });
     } catch (e) { console.log("gagal", e && e.message); return out(500, { error: "Gagal diproses." }); }
   },

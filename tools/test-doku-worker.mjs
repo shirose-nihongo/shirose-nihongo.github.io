@@ -70,6 +70,7 @@ assert.equal(order.fields.uid.stringValue, "u1");
 assert.equal(order.fields.harga.integerValue, "20000");
 assert.equal(bayarBody.order.amount, 20000);
 assert.equal(bayarBody.order.invoice_number, oid);
+assert.equal(bayarBody.order.callback_url, "https://shirosenihongo.com/?bayar=" + oid);
 assert.equal(bayarBody.customer.email, "a@x.com");
 assert.equal(bayarBody.additional_info.override_notification_url, "https://w.test/notif?k=rahasia");
 assert.equal((await kirim("/bayar", { produk: "n5-1" }, { Authorization: "Bearer jahat" })).status, 401);
@@ -111,6 +112,14 @@ assert.equal(f.aksesLevel.mapValue.fields.n4, undefined);
 assert.equal(f.aksesJft.booleanValue, false);
 
 assert.equal((await notif({}, "salah")).status, 401);
+// situs memanggil /cek saat siswa kembali dari DOKU: tanpa kunci, tapi tetap dicek ulang ke DOKU
+await notif(); commits = [];
+r = await kirim("/cek", { order: ID });
+assert.equal(r.body.ok, true);
+assert.equal(commits.length, 1);
+dunia.trx = { order: { invoice_number: ID, amount: 20000 }, transaction: { status: "PENDING" } }; commits = [];
+assert.equal((await kirim("/cek", { order: ID })).body.abaikan, "belum lunas");
+assert.equal(commits.length, 0);
 // notifikasi QRIS berbentuk form juga diproses lewat cek status
 await notif(); commits = [];
 r = await worker.fetch(new Request("https://w.test/notif?k=rahasia", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "INVOICE=" + ID + "&TXNSTATUS=S" }), env).then((x) => x.json());

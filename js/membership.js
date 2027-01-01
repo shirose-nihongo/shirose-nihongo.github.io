@@ -28,6 +28,19 @@
     return /^https:\/\/[a-z0-9.-]+\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
   // Harus sama dengan kodeOf() di tools/bayar-produk.mjs.
+  /* Kembali dari halaman DOKU (?bayar=<order>): minta server cek ke DOKU, lalu aktifkan paket kalau sudah lunas. */
+  (function () {
+    var oid = ""; try { oid = new URLSearchParams(location.search).get("bayar") || ""; } catch (e) {}
+    if (!/^shr-[a-z0-9]{6,12}-[a-f0-9]{8}$/.test(oid) || !bayarUrl()) return;
+    try { var u = new URL(location.href); u.searchParams.delete("bayar"); history.replaceState(history.state, "", u.toString()); } catch (e) {}
+    fetch(bayarUrl() + "/cek", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order: oid }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) { alert("Pembayaran diterima, paketmu sudah aktif. Halaman dimuat ulang supaya aksesmu terbuka."); location.reload(); }
+        else if (j && j.alasan) alert("Pembayaran diterima, tapi paketmu perlu dicek admin dulu. Hubungi admin lewat WhatsApp ya.");
+        else alert("Pembayaranmu belum kami terima. Kalau sudah bayar, tunggu sebentar lalu buka Berlangganan lagi.");
+      }).catch(function () {});
+  })();
   function kodeOf(nama) { return String(nama).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   var DUR = { "1 Bulan": "1", "3 Bulan": "3", "1 Tahun": "12" };
   var SIBUK = false;
