@@ -59,7 +59,7 @@ const enc = (v) => typeof v === "string" ? { stringValue: v } : typeof v === "bo
   : typeof v === "number" ? { integerValue: String(Math.round(v)) } : { mapValue: { fields: encMap(v) } };
 const encMap = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, enc(v)]));
 const dec = (v) => !v ? undefined : "stringValue" in v ? v.stringValue : "integerValue" in v ? Number(v.integerValue)
-  : "doubleValue" in v ? v.doubleValue : "booleanValue" in v ? v.booleanValue : undefined;
+  : "doubleValue" in v ? v.doubleValue : "booleanValue" in v ? v.booleanValue : "mapValue" in v ? fields(v.mapValue) : undefined;
 const fields = (doc) => Object.fromEntries(Object.entries(doc?.fields || {}).map(([k, v]) => [k, dec(v)]));
 
 function firestore(sa, tok) {
@@ -94,12 +94,19 @@ async function bayar(req, env, out) {
 
   const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
   const db = firestore(sa, await accessToken(sa));
-  const orderId = "shr-" + Date.now().toString(36) + "-" + [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, "0")).join("");
+  // Tolak sebelum siswa membayar, supaya uang tidak masuk untuk akun yang tidak bisa diaktifkan.
+  const prof = await db.baca("siswa/" + u.localId);
+  if (!prof) return out(400, { error: "Profil siswamu belum ada. Buka halaman utama Shirose sekali, lalu coba lagi." });
+  const ps = fields(prof);
+  if ((ps.role || "student") !== "student") return out(400, { error: "Akun guru/admin tidak perlu berlangganan." });
+  if (ps.memberPaket === "permanen") return out(400, { error: "Akunmu sudah punya akses permanen, jadi tidak perlu berlangganan lagi." });
+  const orderId ="shr-" + Date.now().toString(36) + "-" + [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, "0")).join("");
   const email = String(u.email || "").toLowerCase();
   await db.commit([db.tulis("bayar_trx/" + orderId, { uid: u.localId, email, produk: kode, harga: produk.harga, status: "menunggu", waktu: Date.now() })]);
 
   const body = JSON.stringify({
-    order: { amount: produk.harga, invoice_number: orderId, line_items: [{ name: produk.nama, price: produk.harga, quantity: 1 }] },
+    order: { amount: produk.harga, invoice_number: orderId,
+      callback_url: (ORIGINS.includes(req.headers.get("Origin")) ? req.headers.get("Origin") : ORIGINS[0]) + "/?bayar=" + orderId, line_items: [{ name: produk.nama, price: produk.harga, quantity: 1 }] },
     payment: { payment_due_date: 60 },
     customer: email ? { email } : undefined,
     additional_info: { override_notification_url: new URL(req.url).origin + "/notif?k=" + encodeURIComponent(env.WEBHOOK_KUNCI) },
@@ -113,7 +120,21 @@ async function bayar(req, env, out) {
 
 async function notif(req, env, out) {
   if (!env.WEBHOOK_KUNCI || new URL(req.url).searchParams.get("k") !== env.WEBHOOK_KUNCI) return out(401, { error: "Ditolak." });
-  const id = String((await req.json().catch(() => null))?.order?.invoice_number || "");
+  // Notifikasi Checkout berupa JSON; notifikasi QRIS lama berupa form (INVOICE=...). Isinya tidak dipercaya,
+  // hanya nomor order yang diambil, lalu status dicek ulang ke DOKU.
+  const mentah = await req.text().catch(() => "");
+  let id = "";
+  try { id = JSON.parse(mentah)?.order?.invoice_number || ""; } catch (e) { id = new URLSearchParams(mentah).get("INVOICE") || ""; }
+  return proses(String(id), env, out);
+}
+
+// Dipanggil situs saat siswa kembali dari DOKU (dan oleh tombol cek). Tanpa login pun aman: yang diaktifkan
+// hanya akun yang tercatat di order itu, dan hanya setelah DOKU sendiri menyatakan lunas.
+async function cek(req, env, out) {
+  return proses(String((await req.json().catch(() => null))?.order || ""), env, out);
+}
+
+async function proses(id, env, out) {
   if (!ORDER.test(id)) return out(200, { abaikan: "bukan order Shirose" });
 
   const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
@@ -154,13 +175,18 @@ async function notif(req, env, out) {
   if (s.memberPaket === "permanen") return tunda("sudah permanen");
   if (s.status === "nonaktif" && !(sampai && sampai < Date.now())) return tunda("akun dinonaktifkan");
 
-  // Sama seperti mayar-worker: akses diganti sesuai paket yang dibeli, masa berlaku ditambah.
+  // Masa berlaku ditambah ke sisa hari. Akses yang masih aktif tetap ada dan digabung dengan paket baru
+  // (misal punya N5 lalu beli N4 = N5 + N4); kalau sudah habis, akses diganti paket baru.
   const d = new Date(Date.now() + 25200000); // WIB
+  const masih = sampai > Date.now();
+  const gabung = (a, b) => { const o = {}; for (const m of [masih ? a : null, b]) for (const [k, v] of Object.entries(m || {})) o[k] = !!(o[k] || v); return o; };
+  const aksesSswBidang = gabung(s.aksesSswBidang, produk.aksesSswBidang);
   await db.commit([
     db.tulis("siswa/" + c.uid, {
       memberPaket: produk.paket, memberSampai: Math.max(Date.now(), sampai) + HARI[produk.paket] * 86400000,
       kelas: "Membership " + BULAN[d.getUTCMonth()] + " " + d.getUTCFullYear(), status: "aktif", kosong: false,
-      aksesLevel: produk.aksesLevel || {}, aksesJft: !!produk.aksesJft, aksesSsw: !!produk.aksesSsw, aksesSswBidang: produk.aksesSswBidang || {},
+      aksesLevel: gabung(s.aksesLevel, produk.aksesLevel), aksesJft: !!produk.aksesJft || (masih && !!s.aksesJft),
+      aksesSsw: Object.values(aksesSswBidang).some(Boolean) || !!produk.aksesSsw || (masih && !!s.aksesSsw), aksesSswBidang,
     }, doc),
     db.tulis("bayar_trx/" + id, { status: "aktif", nominal, dibayar: Date.now() }, lama),
   ]);
@@ -178,6 +204,7 @@ export default {
     try {
       if (path === "/bayar") return await bayar(req, env, out);
       if (path === "/notif") return await notif(req, env, out);
+      if (path === "/cek") return await cek(req, env, out);
       return out(404, { error: "Tidak ada." });
     } catch (e) { console.log("gagal", e && e.message); return out(500, { error: "Gagal diproses." }); }
   },

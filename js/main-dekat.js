@@ -1,7 +1,7 @@
 /* MAIN · DEKAT — mini game close-up untuk aksi Dunia (dunia-aksi.js): satu fungsi per jenis aksi, dijalankan di panggung main-mesin.js.
  * s = tempat aksi { j, m, tera, tj, v, … }; benda dibuat dari bentuk halus, karakter & latarnya milik permainan sendiri.
  * Goresan 夢・合・格: KanjiVG (© Ulrich Apel, CC BY-SA 3.0). */
-import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, jepit, kaca, kanvas, kotak, kumpul, licin, papan, pilihAcak, pipa, polos, tabung, teks, ucapkan } from "./main-mesin.js?v=tokyo5";
+import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, jepit, kaca, kanvas, kotak, kumpul, licin, papan, pilihAcak, pipa, polos, tabung, teks, ucapkan } from "./main-mesin.js?v=tokyo6";
 
 const KAYU = () => cat("#b98656", .5, { clearcoat: .35 }), HITAM = () => cat("#23262e", .45), EMAS = () => cat("#e2b33c", .28, { metalness: .85 }), PUTIH = () => cat("#fbfaf6", .32, { clearcoat: .6 }), LOGAM = () => cat("#cfd6df", .25, { metalness: .9 });
 const NOL = "一二三四五六七八九十".split("");

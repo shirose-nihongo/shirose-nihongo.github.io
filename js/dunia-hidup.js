@@ -1,8 +1,8 @@
 /* DUNIA — orang di sekitar pemain menyapa duluan (salju, musim, jam, tempat, cerita mereka) dan obrolannya. Immerse = mode lihat-lihat (kamera menjauh, diatur dunia.js): tidak ada yang bicara sendiri.
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261230h";
-import { furi } from "./dunia-label.js?v=tokyo5";
-import { KATA, kana } from "./dunia-kata.js?v=tokyo5";
+import { furi } from "./dunia-label.js?v=tokyo6";
+import { KATA, kana } from "./dunia-kata.js?v=tokyo6";
 import { NPC } from "./dunia-npc.js?v=20261240a";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 
