@@ -229,6 +229,7 @@
       "#mb-bg{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 20% 30%,rgba(139,92,246,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(239,106,154,.15) 0%,transparent 50%),linear-gradient(to bottom,var(--navy-4,#0d1024),var(--navy,#161b36));}",
       "html.mb-open #wx{z-index:100000}",
       ".mb-buy{transition:transform .08s ease,filter .15s ease,background .15s ease}.mb-buy:active{transform:scale(.95);filter:brightness(.88)}",
+      ".mb-wa{display:block;margin-top:6px;text-align:center;font-size:12px;color:#86efac;text-decoration:underline;text-underline-offset:2px}.mb-wa:hover{color:#bbf7d0}",
       ".mb-buy.wait{background:#6b7280!important;color:#e5e7eb!important;cursor:wait;pointer-events:none;transform:none}",
       ".mb-off-note{color:#ffcf99;font-size:13px;margin-bottom:12px}",
       ".mb-saya{border:1px solid rgba(16,185,129,.55);background:rgba(16,185,129,.1);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.5;color:#ebe9f5}",
@@ -260,6 +261,9 @@
       var bb = el("button", "mb-buy", "Bayar Sekarang"); bb.type = "button";
       bb.onclick = function () { bayar(kode + "-" + DUR[durasi], bb); };
       c.appendChild(bb);
+      // pilihan kedua: bayar lewat admin di WhatsApp (diaktifkan manual oleh admin)
+      var wa = waLink(nama, durasi, harga);
+      if (wa) { var aw = el("a", "mb-wa", "atau lewat Admin WhatsApp"); aw.href = wa; aw.target = "_blank"; aw.rel = "noopener noreferrer"; c.appendChild(aw); }
       return c;
     }
     var href = waLink(nama, durasi, harga);
