@@ -42,7 +42,7 @@ export const SERU_PETA = {
   "ochanomizu": [["gitar",89.5,54.5], ["gitar",69.5,91,{"t":"Coba gitar bekas"}], ["foto",70,49,{"t":"Foto di katedral"}], ["doa",14.5,50]],
   "otemachi": [["foto",75,47,{"t":"Foto di Stasiun Tokyo"}], ["kopi",13.5,92], ["rokok",63,95,{"bilik":1,"b":[63,96.5]}]],
   "ameyoko": [["foto",20.5,92,{"t":"Foto di gerbang Ameyoko"}], ["teh",91,93,{"t":"Duduk di izakaya"}]],
-  "skytree": [["hanabi",38,76,{"t":"Lihat kembang api"}], ["foto",50,84,{"t":"Foto dengan Skytree"}]],
+  "skytree": [["kapal",56,71,{"t":"Naik perahu sungai"}], ["hanabi",40,89,{"t":"Lihat kembang api sungai"}], ["foto",60,89,{"t":"Foto dengan Skytree"}]],
   "harajuku": [["foto",75.5,79,{"t":"Foto purikura"}], ["foto",55,64,{"t":"Foto pohon Natal"}], ["menari",68,92,{"t":"Joget di Takeshita-dori"}], ["salju",30,80]],
   "tsukiji": [["makan",72.8,87.5,{"m":"🍣","t":"Makan sushi"}], ["makan",51.5,69,{"m":"🍣","t":"Makan kaisendon"}]],
   "ikebukuro": [["capit",51.5,63], ["karaoke",87.5,63], ["arkade",62,91,{"t":"Main game bekas"}], ["foto",26,87,{"t":"Foto patung burung hantu"}], ["makan",49,91,{"m":"🍜","t":"Makan ramen"}], ["rokok",29.5,95,{"bilik":1,"b":[29.5,96.5]}]],
