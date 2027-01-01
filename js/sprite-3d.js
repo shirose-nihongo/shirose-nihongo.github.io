@@ -3,7 +3,7 @@
  * sebagai pengganti gambar SVG. Memotret sekali jauh lebih ringan daripada merender 20 model tiap frame di HP.
  * Gagal (tanpa WebGL, dll.) → karakter SVG biasa tetap tampil.
  * ===================================================================== */
-import * as C from "./character.js?v=20270101km";
+import * as C from "./character.js?v=20270101kn";
 import { karakter3D, mutu, panggung, poseSelfie, putar } from "./karakter-3d.js?v=20270109f";
 
 const LEBAR = 700, TINGGI = 660, KAKI = 60, ELEV = 24 * Math.PI / 180;   // bidang potret (satuan SVG); telapak kaki 60 di atas tepi bawah
