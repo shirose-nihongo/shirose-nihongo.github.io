@@ -6,7 +6,7 @@ import { furi } from "./dunia-label.js?v=20261231c";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { indeksArah } from "./arah.js?v=20261225b";
 
-import { SERU_PETA } from "./dunia-seru-peta.js?v=20270109f";
+import { SERU_PETA } from "./dunia-seru-peta.js?v=20270101a";
 import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229gb1";
 const K = (jp, r, a) => [jp, r, a];
 /* jenis aksi: ikon, tombol, judul (kata kerja Jepang), pose karakter, efek, kalimat, catatan, bunyi (sfx musik.js) */

@@ -182,7 +182,7 @@ const KOSA = {
   "Balai Benten": ["Bentendō adalah balai untuk Benten, dewi musik dan kebijaksanaan. Yang asli berdiri di pulau kecil di tengah Kolam Shinobazu.", "大[おお]きい|besar; 島[しま]|pulau; 音楽[おんがく]|musik", ""],
   "Sewa perahu": ["Kashibōto adalah perahu sewaan. 貸す (kasu) artinya meminjamkan. Di Shinobazu ada perahu dayung dan perahu angsa.", "貸[か]す|meminjamkan; 漕[こ]ぐ|mendayung; 一時間[いちじかん]|satu jam", ""],
   "Teratai": ["Hasu adalah teratai. Di musim panas, bunganya mekar di pagi hari dan menutup lagi menjelang siang.", "花[はな]|bunga; 咲[さ]く|mekar; 葉[は]|daun", ""],
-  "Patung Saigo": ["Dōzō adalah patung perunggu. Patung terkenal di Ueno adalah Saigō Takamori bersama anjingnya, tempat favorit untuk janjian.", "侍[さむらい]|samurai; 有名[ゆうめい]|terkenal; 会[あ]う|bertemu", ""],
+  "Patung samurai": ["Dōzō adalah patung perunggu. Patung terkenal di Ueno adalah Saigō Takamori bersama anjingnya, tempat favorit untuk janjian.", "侍[さむらい]|samurai; 有名[ゆうめい]|terkenal; 会[あ]う|bertemu", ""],
   "Warung dango": ["Dango adalah bola tepung beras yang ditusuk seperti sate, sering diberi saus kecap manis.", "甘[あま]い|manis; おいしい|enak; 食[た]べる|makan", ""],
   "Wisata Jepang": ["Kankō annai adalah informasi wisata. Di stasiun besar biasanya ada 観光案内所, tempat bertanya dan mengambil peta gratis.", "地図[ちず]|peta; 旅行[りょこう]|perjalanan; 行[い]く|pergi", "地図[ちず]をください。|Minta petanya."],
 

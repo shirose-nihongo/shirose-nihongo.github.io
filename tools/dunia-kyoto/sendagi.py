@@ -773,6 +773,100 @@ def sekolah():
     SKALA = 1.0
 
 
+def ueno():
+    """Taman Ueno + Kolam Shinobazu: teratai, perahu angsa, balai Benten di pulau, patung, warung, halte bus"""
+    global SKALA
+    SKALA = 1.7
+    bahan_kota()
+    t = Tanah("rumput")
+    t.elips("air", 36, 46, 36, 23)
+    t.jalan("ubin", [(-4, 82), (18, 80), (38, 79.5), (58, 80), (78, 82), (104, 83)], 6)
+    t.jalan("ubin", [(80, 82), (82, 68), (82, 52), (79, 36), (70, 24), (54, 17), (34, 15), (12, 19), (-4, 25)], 4.6)
+    t.jalan("ubin", [(82, 56), (92, 55)], 5)
+    t.poli("ubin", [(84, 43), (101, 43), (101, 60), (84, 60)])
+    t.poli("aspal", [(-2, 92), (102, 92), (102, 103), (-2, 103)]), t.poli("trotoar", [(-2, 87.5), (102, 87.5), (102, 92), (-2, 92)])
+    garis_putus(t, [(-2, 97.5), (102, 97.5)])
+    t.bangun(5000)
+    # balai Benten: bangunan segi delapan beratap hijau di pulau
+    g = G(38, 42, kelas="lantai")
+    g.gumpal("daun", 0, 1, -1.7, 8.4, .24, .04, 16)
+    g.selesai()
+    g = G(38, 43, 0, 1.25, "occ", (6.4, 4.6))
+    g.tiang("batumuda", 0, 2.6, 0, 4.3, .7, n=8), g.tiang("putih", 0, 2.6, .7, 3.1, 4, n=8)
+    for i in range(8):
+        a = math.pi / 8 + i * math.pi / 4
+        g.tiang("merah", math.cos(a) * 3.2, 2.6 + math.sin(a) * 3.2, .7, .2, 4.1), g.tabung("merah", [(math.cos(a) * 3.9, 2.6 + math.sin(a) * 3.9, 1.6), (math.cos(a + math.pi / 4) * 3.9, 2.6 + math.sin(a + math.pi / 4) * 3.9, 1.6)] if i not in (4, 5, 6) else [(math.cos(a) * 3.9, 2.6 + math.sin(a) * 3.9, .7), (math.cos(a) * 3.9, 2.6 + math.sin(a) * 3.9, 1.7)], .1)
+    g.kotak("shoji", 0, -.32, .9, 1.9, .1, 2.9)
+    for a in (-.95, 0, .95):
+        g.kotak("merah", a, -.4, .9, .12, .1, 2.9)
+    g.kotak("kayutua", 0, -.75, 4, 2.4, .14, .9), g.tulis("弁天堂", 0, -.86, 4.45, .62, "emas")
+    g.tiang("nok", 0, 2.6, 4.6, 5.2, .22, n=8), g.tiang("hijautoko", 0, 2.6, 4.8, 5.1, 2.1, 1.7, 8), g.tiang("hijautoko", 0, 2.6, 6.9, 1.7, 1.5, .3, 8), g.gumpal("emas", 0, 2.6, 8.8, .5, 1.2, 0, 8)
+    g.selesai()
+    b.jembatan(38, 73.5, 8, 34, 2)
+    b.torii(38, 80, 1.1)
+    for x in (30.5, 45.5):
+        b.lentera(x, 82, 1.1)
+    g = G(20, 52, kelas="hias")   # hamparan teratai
+    for _ in range(95):
+        x, y = rng.uniform(-10, 12), rng.uniform(-9, 9)
+        if (x / 12) ** 2 + (y / 9) ** 2 > 1:
+            continue
+        r = rng.uniform(.5, 1)
+        g.tiang("daun", x, y, rng.uniform(-.36, -.2), r, .06, n=14)
+        if rng.random() < .3 and MUSIM_BUNGA():
+            g.gumpal("sakura", x, y, .1, .36, .9, .2, 7)
+    g.selesai()
+    for x, y, m in ((55, 42, "nasi"), (62, 52, "sakura"), (52, 58, "kuningcat")):   # perahu angsa
+        g = G(x, y, 0, 1.05, "hias")
+        g.gumpal("nasi", 0, 0, .1, 1.9, .5, .03, 14), g.kotak(m, .2, 0, .8, 1.7, 1.5, .3), g.kotak(m, .3, 0, 2.5, 2, 1.8, .16)
+        for p in (-.6, 1.1):
+            for q in (-.7, .7):
+                g.tiang("logam", p, q, 1, .06, 1.5)
+        g.tabung("nasi", [(-1.6, 0, .6), (-2.1, 0, 1.6), (-1.8, 0, 2.5), (-2.2, 0, 2.9)], [.42, .28, .24, .32], 9)
+        g.tiang("jingga", -2.65, 0, 2.7, .16, .24, .05, 8), g.gumpal("karet", -2.3, -.28, 3, .07, 1, 0, 5)
+        g.selesai()
+    g = G(66.5, 66, kelas="occ", jari=(4.4, 2))   # dermaga sewa perahu
+    g.kotak("kayumuda", -1.4, 1.5, .1, 9, 4, .3)
+    for a in (-5.4, -1.4, 2.6):
+        g.tiang("kayutua", a, -.3, -.8, .2, 1.9)
+    g.kotak("krem", 1, 2.4, .4, 4.4, 2.4, 3.2), g.kotak("karet", 1, 1.15, 1.6, 3, .1, 1.2), g.kotak("tomat", 1, 2, 3.6, 5.2, 3.8, .3), g.kotak("nasi", 1, .05, 3, 3.6, .1, .8), g.tulis("貸ボート", 1, -.05, 3.4, .68, "biru")
+    g.selesai()
+    # alun-alun patung: samurai berjalan bersama anjingnya
+    g = G(92, 51, 0, 1.15, "occ", (3.2, 2.2))
+    g.kotak("batu", 0, 1.8, 0, 4.6, 3.6, .7), g.kotak("batumuda", 0, 1.8, .7, 3.4, 2.6, 2.8), g.kotak("besi", 0, .45, 1.6, 1.6, .1, .8)
+    g.tiang("besi", -.4, 1.8, 3.5, .75, 1.7, .5, 10), g.gumpal("besi", -.4, 1.8, 5.8, .8, 1.15, .04, 9), g.gumpal("besi", -.4, 1.7, 7.1, .46, 1.1, .02, 9)
+    g.tabung("besi", [(-1.1, 1.7, 6.1), (-1.5, 1.3, 5.2), (-1, 1, 4.8)], .2, 7), g.tabung("besi", [(.3, 1.7, 6.1), (.8, 1.3, 5.3), (.7, 1, 4.6)], .2, 7), g.tabung("besi", [(.1, 1.2, 4.9), (1.1, 2, 3.9)], .08, 5)
+    g.gumpal("besi", 1.1, 1.3, 4.1, .42, .8, .02, 8), g.gumpal("besi", 1.5, 1.2, 4.5, .26, 1, .02, 7), g.tiang("besi", 1.1, 1.3, 3.5, .3, .5)
+    g.selesai()
+    b.kios(66, 90, "#c8402f", "sayur"), b.kios(78, 90, "#2f6a8a", "buah")
+    halte(18, 90, .8), papan_lipat(27, 90, ("上野",))
+    b.nobori(72, 88, "#c8402f", "だんご"), b.nobori(60, 88, "#2f7d5b", "お茶")
+    # kota di seberang taman
+    for x, w, l, c, nama, garis in ((10, 15, 3, "krempucat", "ホテル", "#2f4a8a"), (27, 13, 2, "dindingputih", "喫茶", "#d9822b"), (62, 13, 3, "bata", "博物館", "#5a4a9c"), (80, 15, 3, "dindingputih", "上野駅", "#c8402f")):
+        ruko(x, 11.5, w * .8, l, c, (), nama, garis)
+    for x, y, m, q in ((4, 32, "sakura", 1.35), (45, 14, "sakura", 1.3), (92, 21, "sakura", 1.5), (72, 33, "sakura", 1.2), (88, 33, "sakura", 1.45), (97, 37, "ginkgo", 1.3), (74, 55, "sakura", 1.2), (75, 74, "sakura", 1.25), (90, 73, "sakura", 1.45),
+                       (97, 66, "momiji", 1.2), (4, 70, "sakura", 1.4), (17, 74, "sakura", 1.3), (55, 75, "sakura", 1.25), (8, 88, "momiji", 1.15), (50, 90, "sakura", 1.2), (93, 90, "sakura", 1.25)):
+        b.pohon(x, y, pohon_musim(m), q)
+    b.matsu(30, 37, .8), b.matsu(47, 38, .75)
+    for x, y in ((24, 77), (64, 77.5), (86, 62), (98, 62)):
+        b.bangku(x, y, 0)
+    for a in np.linspace(.12, 2 * math.pi, 34):   # batu tepi kolam, kecuali di jembatan dan dermaga
+        x, y = 36 + math.cos(a) * 36.4, 46 + math.sin(a) * 23.6
+        if 31 < x < 45 and y > 60 or x > 60 and y > 58:
+            continue
+        b.batu(x, y, .75)
+    lampu_taman(((12, 84), (33, 86), (52, 84.5), (70, 78), (85, 79), (78, 62), (78.5, 45), (74, 28), (50, 21), (22, 21)))
+    for x, y, z, p in ((38, 47, 8, 1900), (66, 92, 7, 1000), (78, 92, 7, 1000), (92, 55, 8, 900)):
+        X, Y = rakit.dunia(x, y)
+        rakit.LAMPU.append((X, Y, z, p, (1, .72, .42)))
+    SKALA = 1.0
+
+
+def MUSIM_BUNGA():
+    """teratai mekar di musim panas; angka acak tetap diambil supaya tata letak sama di semua musim"""
+    return rakit.MUSIM == "panas"
+
+
 MX, MY, MU = 35.0, 189.0, 1.72   # meter di tepi kiri/atas peta, meter per persen-x
 FL = 3.4                         # tinggi satu lantai
 
