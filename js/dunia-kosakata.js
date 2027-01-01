@@ -9,8 +9,8 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20270113d";
-import { JP, labelId } from "./dunia-label.js?v=20270113d";
+import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20270102c";
+import { JP, labelId } from "./dunia-label.js?v=20270102c";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";
 import { romaji } from "./dunia-kata-taman.js?v=20270113b";
 

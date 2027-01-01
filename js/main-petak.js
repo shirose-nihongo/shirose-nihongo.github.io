@@ -1,8 +1,9 @@
 /* PETAK — supaya HP tidak panas di mode 3D: peta luar dipotong per petak 20 × 20, jarak pandang dibatasi,
  * dan petak di luar jarak itu disembunyikan. Titik-titik modelnya dipakai bersama; yang dipotong hanya urutan segitiganya. */
-import { THREE } from "./main-mesin.js?v=20270114tp";
+import { dengarKualitas, kualitas } from "./main-hemat.js?v=adem4";   // jarak pandang ikut Low / Medium
+import { THREE } from "./main-mesin.js?v=20270102c";
 
-const UKURAN = 20, JAUH = 60;
+const UKURAN = 20;
 const kunci = (x, z) => Math.floor(x / UKURAN) + "," + Math.floor(z / UKURAN);
 const kelompok = (n, di) => { const m = new Map(); for (let i = 0; i < n; i++) { const k = di(i), a = m.get(k); if (a) a.push(i); else m.set(k, [i]); } return [...m.values()]; };
 const tiru = (asal, g) => { const o = new THREE.Mesh(g, asal.material); o.position.copy(asal.position); o.quaternion.copy(asal.quaternion); o.scale.copy(asal.scale); for (const s of ["name", "castShadow", "receiveShadow", "renderOrder", "customDepthMaterial", "onBeforeRender"]) o[s] = asal[s]; o.frustumCulled = true; return o; };
@@ -46,17 +47,19 @@ export function pasangPetak(S, peta, kubah, warna) {
     peta.remove(m); g.dispose(); peta.add(grup); grup.updateMatrixWorld(true);
     for (const o of baru) { const bola = o.geometry.boundingSphere.clone().applyMatrix4(o.matrixWorld); petak.push({ o, bola }); tinggi = Math.max(tinggi, bola.center.y + (o.geometry.boundingBox ? o.geometry.boundingBox.max.y * o.matrixWorld.getMaxScaleOnAxis() - bola.center.y : 0)); }
   }
-  const dasar = Math.max(JAUH, tinggi + 25);   // peta bermenara (Skytree, Tokyo Tower): puncaknya harus tetap kelihatan saat mendongak
+  const dasar = () => Math.max(kualitas().jauh, tinggi + 25);   // peta bermenara (Skytree, Tokyo Tower): puncaknya harus tetap kelihatan saat mendongak
   const kabut = S.scene.fog; kabut.color.set(warna);
   const kamera = S.kam.position;
   function updateVisibility() {
     const batas = S.kam.far;
     for (const { o, bola } of petak) o.visible = Math.hypot(bola.center.x - kamera.x, bola.center.z - kamera.z) - bola.radius < batas;
   }
+  let jarakAtas = 0;
   const atur = (jarak) => {
-    const jauh = jarak ? Math.max(dasar, jarak + 45) : dasar; if (S.kam.far === jauh) return;
+    jarakAtas = jarak; const jauh = jarak ? Math.max(dasar(), jarak + 45) : dasar(); if (S.kam.far === jauh) return;
     S.kam.far = jauh; kabut.near = jauh * .6; kabut.far = jauh * .97; kubah.scale.setScalar(jauh * .92 / kubah.geometry.parameters.radius); updateVisibility();   // projection matrix diperbarui pemanggil
   };
   atur(0); const jam = setInterval(updateVisibility, 200); S.lepas(() => clearInterval(jam));
+  S.lepas(dengarKualitas(() => { atur(jarakAtas); S.kam.updateProjectionMatrix(); }));
   return { atur };
 }

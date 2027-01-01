@@ -24,7 +24,7 @@ export function muatKamus() {
     const M = new Map(), stem = new Map(); let maks = 1;
     const tambah = (key, e, m = M) => { if (!key) return; const a = m.get(key) || []; if (a.length < 3 && !a.some(x => x.jp === e.jp && x.arti === e.arti)) a.push(e); m.set(key, a); maks = Math.max(maks, key.length); };
     for (const lv of ["ir0"]) {
-      const [bun, kos, kan] = await Promise.all(["bunpou", "kosakata", "kanji"].map(t => getJ(`./data/${t}-${lv}.json`)));
+      const [bun, kos, kan] = await Promise.all(["bunpou", "kosakata", "kanji"].map(t => getJ(`./data/${t}-${lv}.json?v=20270102b`)));
       bun.forEach(b => { const e = { t: "bunpou", lv, bab: b.bab, no: b.no, jp: polos(b.kata || b.pola), judul: b.pola, arti: b.arti, ket: b.penjelasan, rumus: b.rumus || [], contoh: b.contoh, ct: b.arti_contoh }; potonganPola(b.kata || b.pola).forEach(f => tambah(f, e)); });
       kos.forEach(k => {
         if (!k.kata || !k.arti) return;

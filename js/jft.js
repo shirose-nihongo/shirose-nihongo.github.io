@@ -11,7 +11,7 @@
  * Route: #jft, #jft-ujian, #jft-tryout, #jft-paket/{b0p0|sim0|try0}, #jft-tes, #jft-hasil
  * ===================================================================== */
 import { adegan, tebakAdegan } from "./jft-adegan.js?v=20261201a";
-import { tautkanIstilah } from "./jft-istilah.js?v=20261212i";
+import { tautkanIstilah } from "./jft-istilah.js?v=20270102b";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -62,7 +62,7 @@ function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => 
 
 /* ---------- data ---------- */
 const _cache = {};
-const DATA_V = "20261225m";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
+const DATA_V = "20270102b";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
 async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + DATA_V)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
 const tryoutD = async () => { const d = await dat("./data/jft/tryout.json"); return d && d.paket ? d : { paket: [] }; };
 /* Daftar paket tanpa soal (data/jft/tryout-index.json, dibuat tools/build-tryout-index.mjs) — hub & daftar Tryout tidak perlu
@@ -438,13 +438,15 @@ async function mulaiLatihan(sek) {
   J = { mode: "latihan", kode: "latihan-" + sek, lv: S().level, judul: "Latihan " + SEK[sek].nama, daftar: [sek], flat: false, qs, ans: {}, plays: {}, idx: 0, mulai: Date.now(), endAt: 0, menit: 0, selesai: false, konfirm: false };
 }
 
+// Ganti isi teks tanpa membuat node baru (tidak memicu MutationObserver childList tiap detik).
+const setTxt = (el, s) => { const n = el.firstChild; if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== s) n.nodeValue = s; } else el.textContent = s; };
 function startTick() {
   clearInterval(_tick);
   if (!J || !J.endAt || J.paused) return;
   _tick = setInterval(() => {
     if (!J || J.selesai) { clearInterval(_tick); return; }
     const el = $("jft-timer"); const s = sisaDetik();
-    if (el) { el.textContent = mmss(s); el.classList.toggle("warn", s <= 300); } window.Musik?.hampir(s);
+    if (el) { setTxt(el, mmss(s)); el.classList.toggle("warn", s <= 300); } window.Musik?.hampir(s);
     if (s <= 0) { clearInterval(_tick); selesaiSesi(); }
   }, 1000);
 }

@@ -498,7 +498,7 @@ const figLinks = (v) => (v.fig || []).map(f => `<button type="button" class="btn
 const fungsiInfo = (v) => (v.fungsi ? `<p class="sw-muted" style="margin:6px 0 0"><b>Fungsi:</b> ${esc(v.fungsi)}</p>` : "") + (v.hal_sumber ? `<p class="sw-muted" style="margin:2px 0 0;font-size:12px">Sumber gambar: JICA「かいて おぼえる イラスト集」hal. ${esc(v.hal_sumber.hal_cetak)}</p>` : "");
 const rubyHTML = (t) => esc(t).replace(/\{([^|{}]*)\|([^{}]*)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
 const _pj = {};
-const muatPenjelasan = (slug) => _pj[slug] || (_pj[slug] = fetch(`./data/ssw/${slug}/penjelasan.json?v=20261230b`).then(r => { if (!r.ok) throw new Error("penjelasan"); return r.json(); }).catch(() => { delete _pj[slug]; return null; }));
+const muatPenjelasan = (slug) => _pj[slug] || (_pj[slug] = fetch(`./data/ssw/${slug}/penjelasan.json?v=20270102b`).then(r => { if (!r.ok) throw new Error("penjelasan"); return r.json(); }).catch(() => { delete _pj[slug]; return null; }));
 const hafItems = (vocab) => vocab.map(v => ({ tipe: "ssw", idx: vnum(v) - 1, no: vnum(v), front: v.kata, reading: v.kana || "", back: (v.arti || "") + (v.pecah ? "\n＝ " + v.pecah : ""), vid: v.id }));
 /** Flashcard/hafalan = mesin JLPT (index.html: sswHafalStart). Rute lama ssw-kartu hanya meluncurkan mesin itu. */
 async function renderKartu([slug, scope = "all", mode = "semua"]) {
@@ -984,7 +984,7 @@ const SSW = window.SSW = {
   async alatInit(slug) {
     try {
       if (ALAT.slug !== slug || !ALAT.items) {
-        const j = await (await fetch(`./data/ssw/${slug}/alat.json?v=20261117a`)).json();
+        const j = await (await fetch(`./data/ssw/${slug}/alat.json?v=20270102b`)).json();
         ALAT = { items: j.items, f: "semua", mode: "flashcard", srs: {}, slug, groups: j.groups || null, info: j.info || null };
       }
       if (window.sswSrsLoad) ALAT.srs = await window.sswSrsLoad();
@@ -1114,7 +1114,7 @@ const SSW = window.SSW = {
         window.onkeydown = (e) => { if (!document.getElementById("bk-scroll")) { window.onkeydown = null; return; } if (SSW.bookPanKey && SSW.bookPanKey(e)) return; if (e.key === "ArrowRight") SSW.bookGo(1); if (e.key === "ArrowLeft") SSW.bookGo(-1); };
         return;
       }
-      const cur = () => { const y = window.innerHeight * 0.4; let k = 0; for (let i = 0; i < wr.length; i++) { const r = wr[i].getBoundingClientRect(); if (r.top <= y) k = i; else break; } return k; };
+      const cur = () => { const wr = document.querySelectorAll("#bk-scroll .bk-pgw"), y = window.innerHeight * 0.4; let k = 0; for (let i = 0; i < wr.length; i++) { const r = wr[i].getBoundingClientRect(); if (r.top <= y) k = i; else break; } return k; };
       let raf = 0;
       const upd = () => { raf = 0; if (!document.getElementById("bk-scroll")) { window.removeEventListener("scroll", onS, true); return; } const k = cur(); if (k !== BOOK.pg) { BOOK.pg = k; const el = document.getElementById("bk-n"); if (el) el.textContent = k; const r = document.getElementById("bk-range"); if (r) r.value = k; } };
       const onS = () => { if (!raf) raf = requestAnimationFrame(upd); };
@@ -1510,7 +1510,8 @@ export const SSW_ROUTES = {
 
 // tinggi topbar → --tbh (agar toolbar sticky tidak separuh tertutup topbar)
 (() => {
-  const set = () => { const t = document.querySelector(".topbar"); const h = t && t.offsetParent !== null ? Math.round(t.getBoundingClientRect().height) : 0; document.documentElement.style.setProperty("--tbh", h + "px"); };
+  let last = null;
+  const set = () => { const t = document.querySelector(".topbar"); const h = t && t.offsetParent !== null ? Math.round(t.getBoundingClientRect().height) : 0; if (h === last) return; last = h; document.documentElement.style.setProperty("--tbh", h + "px"); };
   set(); addEventListener("resize", set); addEventListener("load", set);
   try { const t = document.querySelector(".topbar"); if (t && window.ResizeObserver) new ResizeObserver(set).observe(t); } catch (e) {}
   setInterval(set, 1500);
