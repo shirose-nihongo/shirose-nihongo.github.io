@@ -38,7 +38,7 @@ function daftarWarga(id, sc) {
   return cewek.flatMap((c, i) => i % 2 ? [c, cowok[i >> 1]] : [c]).filter(Boolean);
 }
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
-const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
+const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && innerWidth < 1200 && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20270112b";
 import { pasangRumah } from "./dunia-rumah.js?v=20270113d";   // tidur, masak, kartu profil
 import { pasangSelfie } from "./dunia-selfie.js?v=20270109f";   // selfie di tempat terkenal
@@ -59,7 +59,7 @@ import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270114tp";   // mode 
 import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270114tp";
 import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270114tp";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270114b";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -1295,7 +1295,9 @@ function masukScene(id, dariId) {
     setTimeout(() => { const r = root(); if (!r || !W) return; r.classList.add("dn-judul-off"); setTimeout(() => { try { ukur(); } catch (e) {} }, 420); }, 3000); };   // judul tempat tampil 3 detik lalu hilang (peta jadi layar penuh, ☰ tetap ada)
   /* sesudah peta tujuan selesai diunduh, latarnya bergeser ke peta-peta Shirose lain */
   const slide = () => { if (!selesai) import("./peta-slide.js?v=20270113b").then(m => { if (tut.isConnected && !selesai) m.pasangSlide(tut, 1600); }).catch(() => {}); };
-  const im = new Image(); im.onload = im.onerror = () => { gambar = true; beres(); setTimeout(slide, 900); }; im.src = bg; if (im.complete) gambar = true;
+  const im = new Image(); let ulang = 0;   // unduhan gagal (jaringan putus, situs baru diperbarui): coba lagi dua kali, lalu pasang ulang latarnya
+  im.onload = () => { if (ulang && st.isConnected) for (const e of [st, st.parentElement]) { e.style.setProperty("--peta", "none"); void e.offsetWidth; e.style.setProperty("--peta", `url('${bg}')`); } const m = document.getElementById("dn-mini-peta"); if (ulang && m) { m.style.backgroundImage = "none"; void m.offsetWidth; m.style.backgroundImage = `url('${bg}')`; } gambar = true; beres(); setTimeout(slide, 900); };
+  im.onerror = () => { if (ulang++ < 2) setTimeout(() => { im.src = ""; im.src = bg; }, 1500); else { gambar = true; beres(); } }; im.src = bg; if (im.complete) gambar = true;
   setTimeout(() => { waktu = true; beres(); }, 700); setTimeout(() => { gambar = waktu = siap = true; beres(); }, 15000);   // jaringan/HP sangat lambat: jangan mengurung pemain
   Hati?.masuk(id);
   W.raf ||= requestAnimationFrame(loop);
@@ -1756,7 +1758,7 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270114tp"), import("./main-mesin.js?v=20270114tp")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270114b"), import("./main-mesin.js?v=20270114tp")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();
