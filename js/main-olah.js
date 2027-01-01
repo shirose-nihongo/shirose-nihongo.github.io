@@ -1,5 +1,5 @@
 /* MAIN · OLAH — mini game yang hanya ada di tempat yang cocok (dunia-aksi.js): mancing di dermaga, panen di kebun, memadamkan api di pos pemadam, penalti di lapangan sekolah. Panggung: main-mesin.js. */
-import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, jepit, kanvas, kotak, kumpul, licin, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270101kn";
+import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, jepit, kanvas, kotak, kumpul, licin, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270102a";
 
 const KAYU = () => cat("#a9774a", .8), GELAP = () => cat("#23262e", .5), TAU = Math.PI * 2;
 const kocok = (l) => { l = [...l]; for (let i = l.length; i-- > 1;) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };

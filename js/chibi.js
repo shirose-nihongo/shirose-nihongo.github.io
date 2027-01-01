@@ -6,7 +6,7 @@
    chibiSvg() (kepala besar) tetap dipakai untuk profil leaderboard.
    Dipakai bersama oleh Hafalan, Matching, Pilihan Ganda, JLPT, JFT, SSW. API: window.Chibi
    ======================================================================== */
-import { renderCharacter, DEFAULT_EQUIPPED, SKIN_TONES, AURAS, SAYAP, CATALOG } from "./character.js?v=20270101kn";
+import { renderCharacter, DEFAULT_EQUIPPED, SKIN_TONES, AURAS, SAYAP, CATALOG } from "./character.js?v=20270102a";
 import { PET } from "./character-pet.js?v=20261119u";
 
 let _src = () => ({});

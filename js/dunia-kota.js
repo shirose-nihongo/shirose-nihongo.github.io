@@ -2,9 +2,9 @@
  * Tidak ada peta baru: tiap tempat = percakapan langkah demi langkah di kotak dialog, dibuka dari papan jalan di tepi bawah peta Sendagi.
  * Suara: suara perangkat (klip mp3-nya belum ada). Urusan yang sudah selesai disimpan di perangkat (tanda ✓). */
 import { furi } from "./dunia-label.js?v=20270113d";
-import { immerse } from "./dunia-hidup.js?v=20270101kn";
+import { immerse } from "./dunia-hidup.js?v=20270102a";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";
-import * as Suara from "./dunia-suara.js?v=20270101kn";
+import * as Suara from "./dunia-suara.js?v=20270102a";
 
 const K = "shirose-dunia-kota", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* langkah = [kalimat petugas, romaji, arti, pilihan, siapa (bila bukan petugas utama), catatan]; pilihan = [jp, romaji, arti, alasan salah]

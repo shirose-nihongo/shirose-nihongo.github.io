@@ -1,7 +1,7 @@
 /* KARAKTER · WARGA — model karakter-3d.js diringkas jadi satu mesh dengan satu tekstur, supaya belasan warga 3D bisa berjalan bersamaan di HP.
  * Kaki dan tangan diayun di shader (rumus kaki sama dengan karakter-kaki.js). Satuan model: tinggi ±445, menghadap +z. */
 import * as THREE from "./vendor/three.module.min.js";
-import * as C from "./character.js?v=20270101kn";
+import * as C from "./character.js?v=20270102a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { GLSL_KAKI, sikapJalan, tungkai } from "./karakter-kaki.js?v=20270109f";
 

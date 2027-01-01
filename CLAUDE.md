@@ -8,6 +8,7 @@ PWA belajar bahasa Jepang + game "Dunia". JavaScript murni (ES module), tanpa bu
 - `js/main-tokyo*.js` = game Tokyo di layar awal, `js/main-musim.js` = musim 3D. Berkas di `assets/dunia/3d/` dibuat Blender lewat `tools/dunia-kyoto/ekspor3d.py`, jangan disunting tangan.
 - `js/dunia-langkah.js` (petak yang menghalangi jalan) dibuat `tools/dunia-kyoto/langkah.py` dari model 3D: hanya bangunan besar, pagar, dan air. `assets/pratinjau/mode-*.webp` dibuat `tools/potret-mode.mjs` lalu `potret-mode.py`.
 - `js/lagu-karaoke.js` dan `assets/dunia/karaoke/` dibuat `tools/karaoke/buat.py` (VOICEVOX + FluidSynth) dari `tools/karaoke/lagu/*.abc`. Hanya lagu bebas hak cipta (not CC0 dari c1t0d0s0/music-abc). Suara pelayan maid: `tools/karaoke/maid.py`. Tes: `tools/test-karaoke.mjs`.
+- `data/bunpou-latih-*.json` (soal rumpang, kosakata, kalimat tanya tiap bunpou) dibuat `tools/bunpou-latih/build.py`; kuncinya posisi pola di `data/bunpou-*.json`. Koreksi lewat `manual.json`, lalu `node tools/test-bunpou-latih.mjs`.
 - `data/` berisi materi pelajaran, bukan data balancing game: jangan ganti nama atau struktur filenya.
 
 ## Tes

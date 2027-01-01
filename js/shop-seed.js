@@ -1,5 +1,5 @@
 /* Shop items that match character.js CATALOG. Seeded at runtime. */
-import { CATALOG, CATALOG_LABELS } from "./character.js?v=20270101kn";
+import { CATALOG, CATALOG_LABELS } from "./character.js?v=20270102a";
 
 export const HARGA_FAKTOR = 0.5;
 export function allShopItems(termasukGacha = false) {
