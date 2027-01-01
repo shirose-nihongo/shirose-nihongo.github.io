@@ -18,7 +18,7 @@
  * Route: #sylabus (beranda), #sylabus-ujian (ujian hari aktif), #sylabus-hafal (tes hafalan),
  *        #sylabus-jadwal (jadwal bertanggal + target hafalan kumulatif)
  * ===================================================================== */
-import * as BL from "./bunpou-latih.js?v=20270101b";   // soal kalimat rumpang
+import * as BL from "./bunpou-latih.js?v=20270101c";   // soal kalimat rumpang
 import { buildKanjiVocab, vocabToCard, cleanKata } from "./kanji-vocab.js?v=20261116n";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
