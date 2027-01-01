@@ -70,10 +70,19 @@ assert.equal(order.fields.uid.stringValue, "u1");
 assert.equal(order.fields.harga.integerValue, "20000");
 assert.equal(bayarBody.order.amount, 20000);
 assert.equal(bayarBody.order.invoice_number, oid);
+assert.equal(bayarBody.order.callback_url, "https://shirosenihongo.com/?bayar=" + oid);
 assert.equal(bayarBody.customer.email, "a@x.com");
 assert.equal(bayarBody.additional_info.override_notification_url, "https://w.test/notif?k=rahasia");
 assert.equal((await kirim("/bayar", { produk: "n5-1" }, { Authorization: "Bearer jahat" })).status, 401);
 assert.equal((await kirim("/bayar", { produk: "__proto__" }, { Authorization: "Bearer baik" })).status, 400);
+// akun permanen / staf ditolak sebelum DOKU dipanggil, jadi tidak ada uang yang masuk
+for (const siswa of [{ memberPaket: { stringValue: "permanen" } }, { role: { stringValue: "guru" } }]) {
+  dunia = { siswa }; commits = []; bayarBody = null;
+  r = await kirim("/bayar", { produk: "n5-1" }, { Authorization: "Bearer baik" });
+  assert.equal(r.status, 400);
+  assert.equal(commits.length, 0);
+  assert.equal(bayarBody, null);
+}
 
 // /notif lunas -> membership aktif 30 hari
 r = await notif();
@@ -89,7 +98,32 @@ const nanti = Date.now() + 10 * 86400000;
 await notif({ siswa: { memberSampai: { integerValue: String(nanti) } } });
 assert.equal(Number(commits[0][0].update.fields.memberSampai.integerValue), nanti + 30 * 86400000);
 
+// masih aktif: akses lama digabung dengan paket baru (N4 + JFT tetap ada, N5 ditambah)
+const lv = (o) => ({ mapValue: { fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { booleanValue: v }])) } });
+await notif({ siswa: { memberSampai: { integerValue: String(nanti) }, aksesLevel: lv({ n4: true }), aksesJft: { booleanValue: true } } });
+let f = commits[0][0].update.fields;
+assert.equal(f.aksesLevel.mapValue.fields.n4.booleanValue, true);
+assert.equal(f.aksesLevel.mapValue.fields.n5.booleanValue, true);
+assert.equal(f.aksesJft.booleanValue, true);
+// sudah habis: akses lama tidak ikut, hanya paket baru
+await notif({ siswa: { memberSampai: { integerValue: String(Date.now() - 86400000) }, aksesLevel: lv({ n4: true }), aksesJft: { booleanValue: true } } });
+f = commits[0][0].update.fields;
+assert.equal(f.aksesLevel.mapValue.fields.n4, undefined);
+assert.equal(f.aksesJft.booleanValue, false);
+
 assert.equal((await notif({}, "salah")).status, 401);
+// situs memanggil /cek saat siswa kembali dari DOKU: tanpa kunci, tapi tetap dicek ulang ke DOKU
+await notif(); commits = [];
+r = await kirim("/cek", { order: ID });
+assert.equal(r.body.ok, true);
+assert.equal(commits.length, 1);
+dunia.trx = { order: { invoice_number: ID, amount: 20000 }, transaction: { status: "PENDING" } }; commits = [];
+assert.equal((await kirim("/cek", { order: ID })).body.abaikan, "belum lunas");
+assert.equal(commits.length, 0);
+// notifikasi QRIS berbentuk form juga diproses lewat cek status
+await notif(); commits = [];
+r = await worker.fetch(new Request("https://w.test/notif?k=rahasia", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "INVOICE=" + ID + "&TXNSTATUS=S" }), env).then((x) => x.json());
+assert.equal(r.ok, true);
 await notif({ catatan: { uid: "u1", produk: "n5-1", harga: 20000, status: "aktif" } });
 assert.equal(commits.length, 0, "order yang sama tidak boleh diproses dua kali");
 await notif({ catatan: null });
