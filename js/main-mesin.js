@@ -8,7 +8,7 @@ import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { rangka } from "./karakter-rangka.js?v=20270109f";
-import { furi } from "./dunia-label.js?v=20270113b";
+import { furi } from "./dunia-label.js?v=20270113d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
 export { THREE };
