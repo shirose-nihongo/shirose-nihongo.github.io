@@ -4,15 +4,15 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { labelId, papanNama, furi } from "./dunia-label.js?v=20270116a";
+import { labelId, papanNama, furi } from "./dunia-label.js?v=20270102c";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20270113b";   // benda yang bisa diketuk
-import { lengkapi } from "./dunia-kosakata.js?v=20270116a";   // kartu untuk semua papan nama
+import { lengkapi } from "./dunia-kosakata.js?v=20270102c";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
 import { Musik } from "./musik.js?v=20270102a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, pakai3D, koreksi3D, GRID } from "./dunia-rintangan.js?v=20270113e";
-import { DEPAN } from "./dunia-kyoto.js?v=20270116a";   // benda depan dari model Blender
-import { LANGKAH } from "./dunia-langkah.js?v=20270116a";   // petak yang menghalangi jalan
+import { DEPAN } from "./dunia-kyoto.js?v=20270102c";   // benda depan dari model Blender
+import { LANGKAH } from "./dunia-langkah.js?v=20270102c";   // petak yang menghalangi jalan
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, LANGKAH);
 GRID.shinjuku = (x, y, t) => LANGKAH.shinjuku(x, y, t) && !(x > 80.9 && x < 82.1 && y > 33 && y < 47);   // gang sempit ke toko kamera di belakang
@@ -41,26 +41,26 @@ const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg 
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && innerWidth < 1200 && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20270112b";
 import { namaKualitas, pilihKualitas } from "./main-hemat.js?v=adem4";   // kualitas mode 3D
-import { pasangRumah } from "./dunia-rumah.js?v=20270116a";   // tidur, masak, kartu profil
-import { pasangSelfie } from "./dunia-selfie.js?v=20270116a";   // selfie di tempat terkenal
+import { pasangRumah } from "./dunia-rumah.js?v=20270102c";   // tidur, masak, kartu profil
+import { pasangSelfie } from "./dunia-selfie.js?v=20270102c";   // selfie di tempat terkenal
 import { NPC, WARGA, svgNpc, lawanNpc, karBusana, busanaAda, CEWEK_LAIN } from "./dunia-npc.js?v=20270102a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
 import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
-import { pasangBelanja } from "./dunia-belanja.js?v=20270116a";   // rak, kasir, uang yen
-import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=20270116a";   // bagian dalam gedung kota
+import { pasangBelanja } from "./dunia-belanja.js?v=20270102c";   // rak, kasir, uang yen
+import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=20270102c";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261231c";   // mobil, bus, pesawat yang bergerak
-import { pasangHati } from "./dunia-hati.js?v=20270116a";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=20270116a";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangHati } from "./dunia-hati.js?v=20270102c";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
+import { pasangBandara } from "./dunia-bandara.js?v=20270102c";   // baru tiba: imigrasi sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20270113b";
-import { pasangKota } from "./dunia-kota.js?v=20270116a";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
+import { pasangKota } from "./dunia-kota.js?v=20270102c";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangMode } from "./dunia-mode.js?v=20270114tp";
-import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270116a";   // mode Immerse + obrolan tiap NPC
+import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270102c";   // mode Immerse + obrolan tiap NPC
 import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270114tp";
 import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270116a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270102c";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -1767,7 +1767,7 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270116a"), import("./main-mesin.js?v=20270116a")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270102c"), import("./main-mesin.js?v=20270102c")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();
