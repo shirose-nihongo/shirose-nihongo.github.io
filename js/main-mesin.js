@@ -3,13 +3,14 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270111a";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270113b";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { rangka } from "./karakter-rangka.js?v=20270109f";
-import { furi } from "./dunia-label.js?v=20261231c";
+import { furi } from "./dunia-label.js?v=20270113d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -110,7 +111,7 @@ const asapTex = () => _asap ||= kanvas(128, 128, (x) => { const g = x.createRadi
 /* ---------- pemuat model peta & kendaraan ---------- */
 const _b = new Map();
 const buka = (u) => { if (!_b.has(u)) { const p = fetch(u).then(r => { if (!r.ok) throw Error(r.status + " " + u); return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }); p.catch(() => _b.delete(u)); _b.set(u, p); if (_b.size > 6) _b.delete(_b.keys().next().value); } return _b.get(u); };
-const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270111a";
+const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270112a";
 const kepala = (b) => { const n = new DataView(b).getUint32(0, true); return [JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), 4 + n]; };
 /* musim: "" = benda tanpa salju (ruangan, kendaraan). Tanda 6 x nomor jenis = tumbuhan, warnanya dari palet musim */
 function bahanPeta(malam, musim) {
@@ -119,10 +120,11 @@ function bahanPeta(malam, musim) {
   m.onBeforeCompile = (s) => {
     if (tumbuh) s.uniforms.uTb = tumbuh;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vDn; varying float vNy; varying float vTd;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nif (color.a > .9) transformed += normalize(objectNormal) * (.04 / length(modelMatrix[0].xyz));")   // bidang menyala (panel terang, jendela) sering rata dengan dinding: dimajukan 4 cm supaya tidak berebut kedalaman (garis-garis berkedip)
       .replace("#include <color_vertex>", "#include <color_vertex>\nvTd = color.a; vColor.rgb = pow(color.rgb, vec3(2.2)); vDn = (modelMatrix * vec4(position, 1.)).xyz; vNy = normalize(mat3(modelMatrix) * normal).y;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${tumbuh ? "uniform vec3 uTb[11];" : ""}varying vec3 vDn; varying float vNy; varying float vTd;
       float acakS(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float derauS(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(acakS(i),acakS(i+vec2(1,0)),f.x),mix(acakS(i+vec2(0,1)),acakS(i+vec2(1,1)),f.x),f.y);}`)
-      .replace("#include <color_fragment>", `#include <color_fragment>\ndiffuseColor.a = 1.; ${tumbuh ? "if(vTd<.3){ int jt=int(floor(vTd*42.5+.5)); if(jt>0) diffuseColor.rgb*=uTb[jt]; }" : ""} ${salju ? "if(vTd<.3){ float n=derauS(vDn.xz*.7)*.65+derauS(vDn.xz*2.3)*.35; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.92,1.),smoothstep(1.22,1.3,vNy+n*.6)); }" : ""}`)
+      .replace("#include <color_fragment>", `#include <color_fragment>\ndiffuseColor.a = 1.; ${tumbuh ? "if(vTd<.3){ int jt=int(floor(vTd*42.5+.5)); if(jt>0){ if(vDn.y>2.2&&distance(vDn,cameraPosition)<6.5) discard; diffuseColor.rgb*=uTb[jt]; } }" : ""} ${salju ? "if(vTd<.3){ float n=derauS(vDn.xz*.7)*.65+derauS(vDn.xz*2.3)*.35; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.92,1.),smoothstep(1.22,1.3,vNy+n*.6)); }" : ""}`)
       .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\nif(vTd>.51&&vTd<.53){ ${malam ? "diffuseColor.rgb = vec3(.02,.035,.1); totalEmissiveRadiance += vec3(.012,.022,.07);" : "totalEmissiveRadiance += diffuseColor.rgb * .55;"} }\nif(vTd>.9) totalEmissiveRadiance += diffuseColor.rgb * ${malam ? "1.7" : ".35"};`);
   };
   m.customProgramCacheKey = () => "peta" + malam + musim; return m;
@@ -158,14 +160,15 @@ export async function peta(nama, { malam = false, air = -.75, bayangan = true, l
   { const kt = kepala(t)[0], [d, h] = await Promise.all([kt.daun && buka(D3 + nama + "-daun.bin" + v), kt.hias && musim === "dingin" && buka(D3 + nama + "-hias.bin" + v)]); if (d) { const [kd, od] = kepala(d), dn = dedaunan(d, od, kd, musim, { hemat, malam }); dn.castShadow = dn.receiveShadow = bayangan; grup.add(dn); } if (h) { const [gh, sh] = geometri(h), x = new THREE.Mesh(gh, bahanPeta(malam, "")); x.scale.setScalar(sh); x.castShadow = x.receiveShadow = bayangan; grup.add(x); } }
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];
   for (let i = 0; i < n; i++) { pos.set([q[i * 4] / 64, q[i * 4 + 1] / 64, q[i * 4 + 2] / 64], i * 3); const gx = (i % k.nx) / (k.nx - 1) * 108 - 4, gy = Math.floor(i / k.nx) / (k.ny - 1) * 108 - 4; uv[i * 2] = gx / 100; uv[i * 2 + 1] = 1 - gy / 100; const a = .45 + .55 * q[i * 4 + 3] / 1000; w.fill(a * a, i * 3, i * 3 + 3); }
+  let alas = -4; { let d = 0; for (let i = 0; i < n; i++) d = Math.min(d, pos[i * 3 + 1]); if (d < -2.5) { alas = d - 1.5; if (air != null) air = d + .55; } }   // peta berjurang: airnya di dasar jurang, bukan setinggi jalan
   for (let y = 0; y < k.ny - 1; y++) for (let x = 0; x < k.nx - 1; x++) { const a = y * k.nx + x; idx.push(a, a + k.nx, a + 1, a + 1, a + k.nx, a + k.nx + 1); }
   const gt = new THREE.BufferGeometry(); gt.setAttribute("position", new THREE.BufferAttribute(pos, 3)); gt.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); gt.setAttribute("color", new THREE.BufferAttribute(w, 3)); gt.setIndex(idx); gt.computeVertexNormals();
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const tanah = new THREE.Mesh(gt, new THREE.MeshStandardMaterial({ map: tex, vertexColors: true, roughness: .95 })); tanah.receiveShadow = true; grup.add(tanah);
   const luar = new THREE.Mesh(new THREE.RingGeometry(60, 700, 48, 1), new THREE.MeshStandardMaterial({ color: arena ? "#2a1420" : LANGIT[musim][malam ? 1 : 0][4], roughness: 1 })); luar.rotation.x = -Math.PI / 2; luar.position.y = -2.2; if (!luas) grup.add(luar);
   if (luas) {   // laut luas di sekeliling peta: tepi tanahnya diberi tebing
     const tp = [], ti = [], sisi = []; for (let x = 0; x < k.nx; x++) sisi.push(x); for (let y = 1; y < k.ny; y++) sisi.push(y * k.nx + k.nx - 1); for (let x = k.nx - 2; x >= 0; x--) sisi.push((k.ny - 1) * k.nx + x); for (let y = k.ny - 2; y >= 0; y--) sisi.push(y * k.nx);
-    sisi.forEach((q, i) => { tp.push(pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2], pos[q * 3], -4, pos[q * 3 + 2]); if (i) ti.push(i * 2, i * 2 - 1, i * 2 - 2, i * 2, i * 2 + 1, i * 2 - 1); }); const tg = new THREE.BufferGeometry(); tg.setAttribute("position", new THREE.Float32BufferAttribute(tp, 3)); tg.setIndex(ti); tg.computeVertexNormals(); grup.add(new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: malam ? "#5a5a70" : "#a08a72", roughness: 1, side: THREE.DoubleSide })));
-    const ds = new THREE.Mesh(new THREE.CircleGeometry(700, 48), new THREE.MeshStandardMaterial({ color: malam ? "#0d2b52" : "#1f6f9f", roughness: 1 })); ds.rotation.x = -Math.PI / 2; ds.position.y = -4; grup.add(ds);
+    sisi.forEach((q, i) => { tp.push(pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2], pos[q * 3], alas, pos[q * 3 + 2]); if (i) ti.push(i * 2, i * 2 - 1, i * 2 - 2, i * 2, i * 2 + 1, i * 2 - 1); }); const tg = new THREE.BufferGeometry(); tg.setAttribute("position", new THREE.Float32BufferAttribute(tp, 3)); tg.setIndex(ti); tg.computeVertexNormals(); grup.add(new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: malam ? "#5a5a70" : "#a08a72", roughness: 1, side: THREE.DoubleSide })));
+    const ds = new THREE.Mesh(new THREE.CircleGeometry(700, 48), new THREE.MeshStandardMaterial({ color: malam ? "#0d2b52" : "#1f6f9f", roughness: 1 })); ds.rotation.x = -Math.PI / 2; ds.position.y = alas; grup.add(ds);
   }
   /* tinggi tanah: kisi tidak rata di z (perspektif peta), jadi baris dicari dulu, lalu kolom */
   const tinggi = (px, pz) => {
@@ -234,6 +237,8 @@ export async function buka3D(info, main, pulang) {
   try {
     r = new THREE.WebGLRenderer({ antialias: !info.hemat, alpha: !!L, powerPreference: "high-performance" });
   } catch (e) { S.tutup(); throw e; }
+  /* GPU kehabisan memori: tutup panggungnya, jangan biarkan layar hitam, dan pakai mutu Hemat sesudahnya */
+  r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (!hidup) return; turunkanKeHemat(); S.tutup(); window.toast?.("HP-mu kehabisan memori grafis. Mutu diturunkan ke Hemat."); });
   S.r = r; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.shadowMap.enabled = !info.hemat; r.shadowMap.type = THREE.PCFSoftShadowMap;
   el.insertBefore(r.domElement, q(".mn-atas"));
   const scene = S.scene = new THREE.Scene(), kam = S.kam = new THREE.PerspectiveCamera(32, 1, .05, 900);

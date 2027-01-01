@@ -1,8 +1,8 @@
 /* DUNIA — kota bawah Sendagi: urusan sehari-hari (rumah sakit, kantor kelurahan, pos, bank, supermarket, toko HP, siaga bencana).
  * Tidak ada peta baru: tiap tempat = percakapan langkah demi langkah di kotak dialog, dibuka dari papan jalan di tepi bawah peta Sendagi.
  * Suara: suara perangkat (klip mp3-nya belum ada). Urusan yang sudah selesai disimpan di perangkat (tanda ✓). */
-import { furi } from "./dunia-label.js?v=20261231c";
-import { immerse } from "./dunia-hidup.js?v=20270109f";
+import { furi } from "./dunia-label.js?v=20270113d";
+import { immerse } from "./dunia-hidup.js?v=20270114tp";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 

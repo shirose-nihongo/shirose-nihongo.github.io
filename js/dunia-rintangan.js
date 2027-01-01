@@ -8,15 +8,20 @@ export const GRID = {};   // fungsi tabrakan tiap peta (x, y, tiga)
 let tiga = false;
 export const pakai3D = (v) => { tiga = !!v; };
 export function terhalang(scene, x, y, t = tiga) {
-  return GRID[scene] ? GRID[scene](x, y, t) : false;
+  const k = t && KOREKSI[scene]?.[Math.min(111, Math.max(0, Math.floor(y * 1.12 + 1e-9))) * 200 + Math.min(199, Math.max(0, Math.floor(x * 2 + 1e-9)))];
+  return k === 1 || (GRID[scene] ? GRID[scene](x, y, t) : false);
 }
+/* koreksi mode 3D dari model yang sedang digambar (koreksi() di main-jalan.js) */
+const KOREKSI = {};
+export const koreksi3D = (scene, m) => { KOREKSI[scene] = m; delete _M[scene + true]; };
 
 /* titik bebas terdekat dari (x, y) — dipakai untuk tempat muncul dan tempat beraksi, jadi selalu yang bebas di kedua mode */
 export function bebas(scene, x, y) {
-  if (!terhalang(scene, x, y, false)) return { x, y };
+  const kena = (a, b) => terhalang(scene, a, b, false) || terhalang(scene, a, b);
+  if (!kena(x, y)) return { x, y };
   for (let r = 1; r < 60; r++) for (let a = 0; a < 360; a += 15) {
     const nx = x + Math.cos(a * Math.PI / 180) * r, ny = y + Math.sin(a * Math.PI / 180) * r * .8;
-    if (nx > 3 && nx < 97 && ny > 4 && ny < 97 && !terhalang(scene, nx, ny, false)) return { x: nx, y: ny };
+    if (nx > 3 && nx < 97 && ny > 4 && ny < 97 && !kena(nx, ny)) return { x: nx, y: ny };
   }
   return { x, y };
 }

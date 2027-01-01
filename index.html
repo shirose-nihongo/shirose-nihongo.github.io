@@ -23,7 +23,7 @@
 <link rel="modulepreload" href="./js/panduan.js"/>
 <link rel="modulepreload" href="./js/character.js?v=20261208a"/>
 <link rel="modulepreload" href="./js/character-more.js?v=20261116m"/>
-<link rel="modulepreload" href="./js/weapon-anim.js?v=20261118z6"/>
+<link rel="modulepreload" href="./js/weapon-anim.js?v=20261233c"/>
 <link rel="modulepreload" href="./js/shirose-set.js?v=20261116m"/>
 <link rel="modulepreload" href="./js/character-more2.js?v=20261116m"/>
 <link rel="modulepreload" href="./js/character-set.js?v=20261119r"/>
@@ -1570,13 +1570,13 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261225a"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20270111a"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20270114tp"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261230b"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261224a"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261218a"/>
-<link rel="stylesheet" href="./css/logo.css?v=20261122c"/>
-<link rel="stylesheet" href="./css/themes.css?v=20261213d"/>
+<link rel="stylesheet" href="./css/logo.css?v=20261120b"/>
+<link rel="stylesheet" href="./css/themes.css?v=20261209e"/>
 </head>
 <body>
 
@@ -1745,7 +1745,7 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20270111a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=20270114tp").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20270111a").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -2314,7 +2314,7 @@ function _keDunia() { try { return Date.now() - Number(localStorage.getItem("shi
 // Halaman login dari /dunia: login yang sama, latarnya peta Shirose Tokyo yang bergeser (js/login-peta.js).
 function _latarLoginDunia(name) {
   const on = /^(login|masuk|daftar)$/.test(name) && _keDunia();
-  if (on || document.getElementById("lp-bg")) import("./js/login-peta.js?v=20261231c").then(m => m.latarPeta(on)).catch(() => {});
+  if (on || document.getElementById("lp-bg")) import("./js/login-peta.js?v=20270113b").then(m => m.latarPeta(on)).catch(() => {});
 }
 function _ambilKeDunia() { const ya = _keDunia(); try { localStorage.removeItem("shirose-ke-dunia"); } catch (_) {} return ya; }
 window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
@@ -2636,7 +2636,7 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
-const MATERI_JFT_V = "20261216b";   // naikkan setiap data/*-ir0.json berubah
+const MATERI_JFT_V = "20261231b";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
@@ -3976,7 +3976,7 @@ window.showMateri = async (tipe, idx, vno) => {
     const kata = _v.kata;
     const kana = _v.kana;
     const _gl = {1:"Gol. 1 (godan)",2:"Gol. 2 (ichidan)",3:"Gol. 3 (tak beraturan)"};
-    const _vinfo = it.km ? `<div style="font-size:13px;color:var(--gray);margin:-4px 0 8px;">${_gl[it.g]||""} · 辞書形: ${_cleanKata(it.kata)} (${it.kana}) · ます形: ${it.km} (${it.ms})</div>` : "";
+    const _vinfo = it.km ? `<div style="font-size:13px;color:var(--gray);margin:-4px 0 8px;">${_gl[it.g]||""} · 辞書形: ${_cleanKata(it.kata)} (${it.kana}) · ます形: ${_cleanKata(it.km)} (${_cleanKata(it.ms)})</div>` : "";
     const arti = it.arti || it.a || "";
     const _c0 = it.contoh || it.ej || "";
     const contohArti = it.arti_contoh || it.et || "";

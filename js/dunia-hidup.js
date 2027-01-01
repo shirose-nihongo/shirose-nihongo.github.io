@@ -1,13 +1,14 @@
 /* DUNIA — orang di sekitar pemain menyapa duluan (salju, musim, jam, tempat, cerita mereka) dan obrolannya. Immerse = mode lihat-lihat (kamera menjauh, diatur dunia.js): tidak ada yang bicara sendiri.
  * Bahan obrolannya js/dunia-cakap.js (dibuat tools/dunia-kyoto/cakap.py), suaranya VOICEVOX di assets/dunia/suara/. Tanpa mode Immerse, obrolan tetap sama tetapi artinya langsung terlihat. */
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261230h";
-import { furi } from "./dunia-label.js?v=20261231c";
-import { KATA, kana } from "./dunia-kata.js?v=20261231c";
+import { furi } from "./dunia-label.js?v=20270113d";
+import { KATA, kana } from "./dunia-kata.js?v=20270113b";
 import { NPC } from "./dunia-npc.js?v=20261240a";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 
-const K = "shirose-dunia-immerse", acak = (a) => a[Math.floor(Math.random() * a.length)], polos = (jp) => jp.replace(/\[[^\]]*\]/g, "");
-export const immerse = () => { try { return localStorage.getItem(K) === "1"; } catch (e) { return false; } };
+const acak = (a) => a[Math.floor(Math.random() * a.length)], polos = (jp) => jp.replace(/\[[^\]]*\]/g, "");
+// mode Immerse sudah dihapus (Jan 2027): selalu mati, nilai lama di localStorage diabaikan. Cabang immerse() di modul lain jadi tidak pernah jalan.
+export const immerse = () => false;
 /* yang bisa dilakukan dengan musimnya, di luar ruangan: [tulisan tombol, kalimat yang diucapkan pemain (ada di SKRIP), gambar yang muncul] */
 const MUSIM = {
   dingin: ["❄️ 雪[ゆき]", [["雪[ゆき]だるまを作[つく]る", "見て、雪だるまができた。", "⛄"], ["雪[ゆき]を投[な]げる", "それ、雪合戦だ。", "❄️"], ["雪[ゆき]を触[さわ]る", "冷たい。でも、ふわふわだね。", "🧤"]]],
@@ -66,12 +67,6 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
   Object.assign(DN, {
     /* buka adegan kaiwa; tombol kembali di halamannya pulang ke tempat ini di peta */
     kaiwa(k) { DN.keHalaman("kaiwa-lihat/" + k); window.__duniaRoot = "kaiwa-lihat/" + k; },
-    immerse() {
-      localStorage.setItem(K, immerse() ? "0" : "1"); const on = immerse(); jeda = 0;
-      document.querySelector(".dn-ucap")?.remove(); DN.pandang();
-      document.getElementById("dn-imr")?.replaceWith(document.createRange().createContextualFragment(tombol()));
-      (window.toast || (() => {}))(on ? "Immerse nyala: lihat-lihat dari jauh. Ketuk titik merah atau orang." : "Immerse mati.");
-    },
     /* satu topik milik karakter ini: ia membuka obrolan, pemain menjawab, ia menanggapi jawabannya */
     ngobrol(id, sama) {
       const w = W(), n = NPC[id], b = document.getElementById("dn-dlg-isi"), t = CAKAP[id]; if (!n || !b || !t) return;
@@ -104,6 +99,6 @@ export function pasangHidup(DN, { root, W, esc, suara, suasana, SCENES, siapDeka
       if (d && !immerse()) setTimeout(() => { if (W()?.scene !== w.scene || w.dialog) return; const [r, ra] = baru(SUASANA[musim()]); Suara.putar(klip(r, Suara.klipNpc(d.n))); balon(d.el, d.n, r, ra); }, 3200);
     },
   });
-  const tombol = () => `<div class="dn-imr" id="dn-imr"><button type="button" class="${immerse() ? "nyala" : ""}" aria-pressed="${immerse()}" onclick="DN.immerse()">🎧 Immerse</button>${DN.tombol3D?.() || ""}${W() && MUSIM[musim()] ? `<button type="button" onclick="DN.musim()" lang="ja">${furi(MUSIM[musim()][0])}</button>` : ""}</div>`;
+  const tombol = () => `<div class="dn-imr" id="dn-imr">${DN.tombol3D?.() || ""}${W() && MUSIM[musim()] ? `<button type="button" onclick="DN.musim()" lang="ja">${furi(MUSIM[musim()][0])}</button>` : ""}</div>`;
   return { tombol, detik };
 }
