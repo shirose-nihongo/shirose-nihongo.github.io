@@ -74,7 +74,7 @@ export const BUKA_TOKO = {
   ameyoko: { "Sepatu & baju": "baju", "Izakaya bangku jalan": "izakaya", "Toko kolong rel": "oleholeh", "Kuil Tokudaiji": "aulakuil", "Stasiun Okachimachi": "stasiun" },
   harajuku: { "Aula utama Meiji Jingu": "aulakuil", "Toko barang lucu": "oleholeh", "Toko baju bekas": "baju" },
   tsukiji: { "Kuil Tsukiji Hongwanji": "aulakuil", "Kedai tuna": "sushi", "Kaisendon": "sushi" },
-  ikebukuro: { "Karaoke": "karaoke", "Toko game bekas": "elektronik" },
+  ikebukuro: { "Karaoke": "karaoke", "Toko game bekas": "elektronik", "Toko kamera": "elektronik" },
   odaiba: { "Gedung stasiun TV": "kantor" },
   yokohama: { "Gedung pencakar langit": "kantor", "Gudang Bata Merah": "depato", "Restoran Tionghoa": "izakaya" },
   fushimi: { "Toko kitsune udon": "ramen", "Toko inari-zushi": "sushi", "Aula utama": "aulakuil" },

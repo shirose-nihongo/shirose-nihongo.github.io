@@ -1,6 +1,6 @@
 /* Slide peta Shirose Tokyo yang bergeser ke kiri, dipakai sebagai latar: halaman login dari /dunia (login-peta.js)
  * dan layar "Menyiapkan…" saat masuk/pindah tempat di Dunia (dunia.js). pasangSlide(el, ms) mengembalikan fungsi berhenti. */
-import { SLIDE } from "./dunia-demo.js?v=tokyo2";
+import { SLIDE } from "./dunia-demo.js?v=tokyo3";
 
 const CSS = `.ps-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .ps-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
