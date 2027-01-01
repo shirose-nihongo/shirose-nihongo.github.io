@@ -1142,7 +1142,7 @@
    "kata": "熱中症",
    "kana": "ねっちゅうしょう",
    "romaji": "necchuushou",
-   "arti": "kelelahan panas (heat stroke)",
+   "arti": "heat stroke (sengatan panas)",
    "cat": "Ujian Tulis: Penebangan, Chainsaw & K3",
    "bab": "bab5",
    "src": [
@@ -1613,7 +1613,7 @@
    "kata": "地下",
    "kana": "ちか",
    "romaji": "chika",
-   "arti": "basement; gudang di bawah tanah",
+   "arti": "bawah tanah",
    "cat": "APD, Alat & Syarat Diskualifikasi",
    "bab": "bab3",
    "src": [
@@ -1683,7 +1683,7 @@
    "kata": "労働",
    "kana": "ろうどう",
    "romaji": "roudou",
-   "arti": "tenaga kerja manual; bekerja keras",
+   "arti": "kerja; tenaga kerja",
    "cat": "Ujian Tulis: Penebangan, Chainsaw & K3",
    "bab": "bab5",
    "src": [
