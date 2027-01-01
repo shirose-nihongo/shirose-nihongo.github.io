@@ -18,7 +18,7 @@ Object.assign(GRID, LANGKAH);
 GRID.shinjuku = (x, y, t) => LANGKAH.shinjuku(x, y, t) && !(x > 80.9 && x < 82.1 && y > 33 && y < 47);   // gang sempit ke toko kamera di belakang
 GRID.ramen = (x, y, t) => LANGKAH.ramen(x, y, t) || (x > 24 && x < 76 && y < 38);   // dapur di belakang konter: hanya untuk kokinya
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
-const VG = (n) => /^sendagi\/(asakusa|shinjuku)-/.test(n) ? "tokyo4" : /^sendagi\/(ueno|kebun|ameyoko|tsukiji|ikebukuro|harajuku|odaiba)-/.test(n) ? "20270112a" : n.startsWith("sendagi/kerajaan-") ? "20270104a" : "20270102a";   // versi gambar: naikkan untuk peta yang dirender ulang saja
+const VG = (n) => /^sendagi\/(asakusa|shinjuku)-/.test(n) ? "tokyo5" : /^sendagi\/(ueno|kebun|ameyoko|tsukiji|ikebukuro|harajuku|odaiba)-/.test(n) ? "20270112a" : n.startsWith("sendagi/kerajaan-") ? "20270104a" : "20270102a";   // versi gambar: naikkan untuk peta yang dirender ulang saja
 const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) => {
   const g = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round(dasar * 10)}`;
   if (!SCENES[id].bg.startsWith("sendagi/")) return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20270102a" style="${g}">`;
