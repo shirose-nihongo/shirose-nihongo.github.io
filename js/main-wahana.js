@@ -87,7 +87,7 @@ export async function sepedaKecil(malam) {
 const ARAH = { jungle: { peta: "taman3", model: "perahu", air: 1, mulai: [24, 83], a: 0, kata: ["ぼうけん", "冒険[ぼうけん]", "petualangan"], v: 19, belok: 1.25, kursi: [1.3, .95, 0], teman: [-1.2, .95, 0], cam: [10, 5.2], suara: "perahu" },
   kapal: { peta: "taman3", model: "perahu", air: 1, mulai: [60, 76], a: 0, kata: ["うみかぜ", "海風[うみかぜ]", "angin laut"], v: 22, belok: 1.15, kursi: [1.3, .95, 0], teman: [-1.2, .95, 0], cam: [10, 5.2], suara: "perahu" },
   angsa: { peta: "fuji", model: "angsa", air: 1, mulai: [58, 58], a: .3, kata: ["はくちょう", "白鳥[はくちょう]", "angsa"], v: 14, belok: 1.5, kursi: [.35, .72, .62], teman: [.35, .72, -.62], cam: [9.5, 5], kayuh: 1, suara: "cipratan" },
-  mobil: { peta: "shibuya", model: "mobil", mulai: [18, 66], a: 0, kata: ["しぶや", "渋谷[しぶや]", "Shibuya"], v: 17, belok: 1.55, kursi: [-.55, 1.12, .75], teman: [-.55, 1.12, -.75], cam: [11, 5.6], mesin: 1, dash: 1, jari: 1.5 },
+  mobil: { peta: "shibuya", model: "mobil", mulai: [22, 63.4], a: 0, kata: ["しぶや", "渋谷[しぶや]", "Shibuya"], v: 17, belok: 1.55, kursi: [-.55, 1.12, .75], teman: [-.55, 1.12, -.75], cam: [11, 5.6], mesin: 1, dash: 1, jari: 1.5 },
   sepeda: { peta: "sendagi", model: "sepeda", mulai: [22, 60], a: .1, kata: ["じてんしゃ", "自転車[じてんしゃ]", "sepeda"], v: 11, belok: 2.1, kursi: [-.75, 1.98, 0], cam: [6.4, 3.9], kayuh: 1, jari: .7 },
   becak: { peta: "asakusa", model: "becak", mulai: [60, 80], a: 0, besar: .74, kata: ["あさくさ", "浅草[あさくさ]", "Asakusa"], v: 9, belok: 1.8, tarik: [4.2, 0, 0], teman: [-.55, 1.45, 0], cam: [12, 6.6], samping: 2.5, jari: 1.1 } };
 async function kendara(S, s) {

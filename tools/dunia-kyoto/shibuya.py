@@ -6,7 +6,6 @@ import math
 import numpy as np
 
 import benda as b
-import osm
 import rakit
 import sendagi as kota
 from rakit import G, Tanah, bahan, dunia, persen, rng
@@ -184,17 +183,15 @@ def gerbong(g, x0, L, y, z, garis, ujung=0):
             g.kotak("nputih", a + ujung * .06, y + s, z + 1.3, .24, .7, .45)
 
 
-def rel_layang(x0, x1, y, garis, z=6.6, mulai=.1, gerbong_=3, tegak_=False, ujung=-1, kelas="solid"):
+def rel_layang(x0, x1, y, garis, z=6.6, mulai=.1, gerbong_=3, tegak_=False, ujung=-1):
     """jalur kereta layang. x0..x1 persen sepanjang sumbu x di garis y; tegak_ = membujur utara-selatan (x tetap = y, x0..x1 = persen-y)"""
     if tegak_:
         X = dunia(y, 50)[0]
         A, B = dunia(50, x1)[1], dunia(50, x0)[1]   # selatan -> utara
-        g, L = G(*persen((X, (A + B) / 2, 0)), 90, kelas=kelas), B - A
+        g, L = G(*persen((X, (A + B) / 2, 0)), 90), B - A
     else:
         (A, Y), (B, _) = dunia(x0, y), dunia(x1, y)
-        g, L = G(*persen(((A + B) / 2, Y, 0)), kelas=kelas), B - A
-    if kelas == "occ":
-        rakit.GRUP[g.id - 1][2] = 99   # selalu di atas orang yang lewat di bawahnya
+        g, L = G(*persen(((A + B) / 2, Y, 0))), B - A
     d = 8.4
     g.kotak("peron", 0, 0, z, L, d, 1.1), g.kotak("dakabu", 0, 0, z - .7, L, d - 2.4, .7)
     for s in (-1, 1):
@@ -260,6 +257,41 @@ def lampu_lalin(x, y):
     g.selesai()
 
 
+def menara_silinder(x, y):
+    """menara belanja silinder perak di percabangan jalan"""
+    g = G(x, y)
+    r, H = 7.4, 30
+    g.tiang("dakabu", 0, r, 0, r + .5, .35, n=40), g.tiang("terang", 0, r, .35, r - .1, 4, n=40)
+    for k in range(20):
+        a = k / 20 * 2 * math.pi
+        g.tiang("logam", math.cos(a) * r, r + math.sin(a) * r, .3, .18, 4.2, n=6)
+    g.tiang("merahtoko", 0, r, 4.3, r + .5, 1.6, n=40)
+    g.tiang("logam", 0, r, 5.9, r, H - 5.9, n=48)
+    for z in np.arange(7.4, H - 7, 1.7):
+        g.tiang("dakterang", 0, r, z, r + .09, .14, n=48)
+    for sx in (-3.9, 3.9):
+        yy = r - math.sqrt(r * r - sx * sx)
+        g.kotak("kacabiru", sx, yy - .1, 7, 1.7, .7, H - 14.5)
+    g.kotak("lpink", 0, -.25, 7.2, 4.2, .5, 12), g.kotak("tanda", 0, -.4, 7.6, 3.6, .4, 11.2)   # poster tegak di lengkungan
+    for i, c in enumerate("新春服"):
+        g.tulis(c, 0, -.72, 16.9 - i * 3.7, 2.9, "merahtoko")
+    g.tiang("tanda", 0, r, H - 6.2, r + .25, 4.4, n=48)
+    for z in (H - 6.5, H - 1.8):
+        g.tiang("merahtoko", 0, r, z, r + .4, .4, n=48)
+    for i, c in enumerate("SHIROSE100"):   # huruf mengikuti lengkungan
+        a = (i - 4.5) * .2
+        X, Y = math.sin(a) * (r + .5), r - math.cos(a) * (r + .5)
+        h = G(x, y, math.degrees(a) * 1.0)
+        rakit.GRUP.pop()
+        h.id, h.M = g.id, g.M @ rakit.Matrix.Translation((X, Y, 0)) @ rakit.Matrix.Rotation(a, 4, "Z")
+        h.tulis(c, 0, 0, H - 4, 2.7, "merahtoko")
+    g.tiang("dakabu", 0, r, H, r - .1, .5, n=48), g.tiang("putih", 0, r, H + .5, r * .5, 1.6, n=24)
+    ac(g, 0, r - 5.4, H + .5)
+    g.tiang("tomat", 0, r, H + 2, .22, 5, .08), g.gumpal("nmerah", 0, r, H + 7.1, .3, 1, 0, 6)
+    g.selesai()
+    neon(x, y, PINK, 1300, 9, 5)
+
+
 def gapura(x, y, teks, m, huruf, s=1, besar=False):
     """gerbang jalan perbelanjaan; lorong di tengahnya terbuka. besar = gerbang merah Kabukicho bertabur lampu"""
     w, h = (18, 8.6) if besar else (12, 7)
@@ -288,272 +320,130 @@ def taksi(x, y, yaw=0, warna="kuningcat", s=.72):
     kota.mobil(x, y, warna, yaw, s)
 
 
-# ---------------------------------------------------------------- Shibuya: susunan asli (data (c) OpenStreetMap contributors)
-# meter dari pusat data (x timur, y utara) -> persen gambar; perempatan dibesarkan seperti peta wisata, utara tetap di atas
-_XM, _XP = (-700, -260, -200, -130, -69, -54, -47, -27, -23, 0, 25, 60, 115, 170, 600), (-68, -8, 4, 14, 22, 36.5, 43, 61, 65, 72, 76, 83, 93, 103, 180)
-_YM, _YP = (-500, -220, -105, -45, -27, 6, 12, 22, 35, 38, 65, 100, 180, 300, 420, 700), (150, 116, 103, 92, 86, 75.5, 70, 58, 43, 41, 33, 27, 17, 7, -4, -34)
-
-
-def nyata(x, y):
-    return float(np.interp(x, _XM, _XP)), float(np.interp(y, _YM, _YP))
-
-
-# sudut penyeberangan scramble (meter, dari garis penyeberangan OSM): barat laut QFRONT, timur laut MAGNET, tenggara Hachiko, barat daya
-SUDUT = {"bl": (-54, 35), "tl": (-23, 38), "tg": (-27, 6), "bd": (-69, 12)}
-
-
-def jalan_asli(t):
-    """jalan raya dan gang dari data OSM; terowongan dan jembatan penyeberangan dilewati"""
-    raya = {"primary": (7.4, 5.4), "secondary": (6.4, 4.6), "tertiary": (11, 8.8)}
-    gang = ("unclassified", "residential", "pedestrian", "living_street")
-    ada = [o for o in osm.muat("shibuya") if len(o.get("garis", [])) > 1 and "highway" in o["t"] and not o["t"].get("tunnel") and not o["t"].get("bridge") and "building" not in o["t"]]
-    ada = [(o["t"], [nyata(*p) for p in o["garis"]]) for o in ada if any(-330 < x < 210 and -190 < y < 400 for x, y in o["garis"])]
-    for tag, q in ada:
-        if tag["highway"] in gang and "area" not in tag and q[0] != q[-1]:
-            t.jalan("trotoar", q, 2.6 if "センター街" in tag.get("name", "") else 1.7)
-    for lebar, jenis in ((0, "ubin"), (1, "aspal")):
-        for tag, q in ada:
-            if tag["highway"] in raya:
-                t.jalan(jenis, q, raya[tag["highway"]][lebar])
-    for tag, q in ada:
-        if "センター街" in tag.get("name", ""):   # Center-gai: jalan pejalan kaki berubin terang
-            t.jalan("ubin", q, 3.6)
-    for tag, q in ada:
-        if tag["highway"] in raya:
-            garis_putus(t, [p for p in q if not (18 < p[0] < 70 and 36 < p[1] < 80)] or q[:1])
-
-
-def menara_109(x, y, s=1):
-    """Shibuya 109: menara silinder aluminium di percabangan Dogenzaka dan Bunkamura-dori, sayap gedung di belakangnya"""
-    g = G(x, y, 0, s)
-    r, H = 6.6, 29
-    g.kotak("dakabu", -4.5, r + 5, 0, 15, 10, .3), g.kotak("dindingputih", -4.5, r + 5, .3, 14.4, 9.4, 21)
-    for z in np.arange(5.5, 20, 3.4):
-        g.kotak("kacatua", -4.5, r + .2, z, 13.6, .3, 1.5)
-    g.tiang("dakabu", 0, r, 0, r + .5, .35, n=40), g.tiang("terang", 0, r, .35, r - .1, 4, n=40)
-    for k in range(18):
-        a = k / 18 * 2 * math.pi
-        g.tiang("logam", math.cos(a) * r, r + math.sin(a) * r, .3, .18, 4.2, n=6)
-    g.tiang("karet", 0, r, 4.3, r + .45, 1.5, n=40)
-    g.tiang("logam", 0, r, 5.8, r, H - 5.8, n=48)
-    for z in np.arange(7.2, H - 8, 1.5):
-        g.tiang("dakterang", 0, r, z, r + .08, .14, n=48)
-    g.kotak("karet", 0, -.2, 7.4, 5.2, .5, 10.6), g.kotak("lpink", 0, -.4, 7.7, 4.7, .4, 10)   # iklan tegak raksasa
-    for i, c in enumerate("新春服"):
-        g.tulis(c, 0, -.72, 15.6 - i * 3.2, 2.7, "nputih")
-    g.tiang("putih", 0, r, H - 8, r + .25, 6.4, n=48)
-    g.tiang("merahtoko", 0, r, H - 8.2, r + .4, .35, n=48), g.tiang("merahtoko", 0, r, H - 1.8, r + .4, .35, n=48)
-    for i, c in enumerate("109"):   # angka besar mengikuti lengkungan
-        a = (i - 1) * .5
-        h = G(x, y)
-        rakit.GRUP.pop()
-        h.id, h.M = g.id, g.M @ rakit.Matrix.Translation((math.sin(a) * (r + .55), r - math.cos(a) * (r + .55), 0)) @ rakit.Matrix.Rotation(a, 4, "Z")
-        h.tulis(c, 0, 0, H - 4.8, 5.4, "merahtoko", gemuk=.05)
-    g.kotak("karet", 0, -.5, 4.5, 8.4, .6, 1.3), g.tulis("SHIBUYA 109", 0, -.85, 5.15, 1.15, "nputih")
-    g.tiang("dakabu", 0, r, H, r - .1, .5, n=48), g.tiang("putih", 0, r, H + .5, r * .5, 1.6, n=24)
-    g.selesai()
-    neon(x, y, PINK, 1300, 9, 5)
-
-
-def qfront(x, y, s=1):
-    """QFRONT: muka kaca dengan layar raksasa menghadap penyeberangan (SHIBUYA TSUTAYA, kafe dan buku)"""
-    g = G(x, y, 0, s)
-    w, d, H = 18.5, 10, 25
-    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak("kacatua", 0, d / 2, .3, w, d, H)
-    for z in np.arange(5.4, H, 3.4):
-        g.kotak("dakterang", 0, d / 2, z, w + .3, d + .3, .25)
-    for a in np.linspace(-w / 2, w / 2, 9):
-        g.kotak("logam", a, -.12, 5.4, .14, .16, H - 5.2)
-    g.kotak("terang", 0, -.05, .4, w - .8, .2, 3.7), g.kotak("birutua", 0, -.35, 4, w + .4, .9, 1.7), g.tulis("SHIBUYA TSUTAYA", 0, -.86, 4.85, 1.35, "nasi")
-    for a in np.linspace(-w / 2 + .5, w / 2 - .5, 8):
-        g.kotak("logam", a, -.2, .3, .2, .2, 3.8)
-    layar(g, 0, -.6, 7.4, 16.6, 13.6, "fuji")
-    g.kotak("karet", 0, -.5, 22, w + .3, .5, 3), g.tulis("QFRONT", 0, -.82, 23.5, 2.5, "nputih")
-    atap_datar(g, w, d, H + .3), isi_atap(g, w, d, H + .3)
-    g.selesai()
-    neon(x, y, BIRU, 1500, 10, 6), neon(x - 4, y, HANGAT, 420, 4.5), neon(x + 4, y, HANGAT, 420, 4.5)
-
-
-def magnet(x, y, s=1):
-    """MAGNET: gedung di sudut timur laut perempatan, layar di muka dan teras pandang di atap"""
-    g = G(x, y, 0, s)
-    w, d, H = 11.5, 9, 17
-    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak("dindingputih", 0, d / 2, .3, w, d, H)
-    g.kotak("terang", 0, -.05, .4, w - .8, .2, 3.4), g.kotak("karet", 0, -.35, 3.9, w + .3, .9, 1.9), g.tulis("MAGNET", 0, -.86, 4.85, 1.6, "nputih")
-    layar(g, 0, -.5, 7, 10, 8.4, "musik")
-    atap_datar(g, w, d, H + .3)
-    for a in np.linspace(-w / 2, w / 2, 9):   # pagar teras pandang
-        g.kotak("logam", a, .1, H + .3, .15, .15, 2)
-    g.kotak("kacabening", 0, .1, H + .9, w, .08, 1.2), g.kotak("logam", 0, .1, H + 2.3, w, .2, .18)
-    g.selesai()
-    neon(x, y, UNGU, 800, 7, 5)
-
-
-def scramble_square(x, y):
-    """Shibuya Scramble Square: menara kaca tertinggi; di atapnya dek pandang terbuka Shibuya Sky berpagar kaca"""
-    g = G(x, y)
-    w, d, H = 14.5, 11, 45
-    g.kotak("dakabu", 0, d / 2, 0, w + 3.5, d + 1, .3)
-    g.kotak("dindingputih", 0, d / 2, .3, w + 2.6, d + .4, 9)   # podium
-    for z in (2.8, 5.8):
-        g.kotak("kacabiru", 0, -.24, z, w + 1.6, .2, 2)
-    g.kotak("terang", 0, -.3, .4, 8, .2, 2.2)
-    g.kotak("kacatua", 0, d / 2, 9.3, w, d, H - 9.3)
-    for z in np.arange(10, H - 1, 2.5):
-        g.kotak("kacabiru", 0, d / 2, z, w + .2, d + .2, 1.5)
-        for a in np.linspace(-w / 2 + 1.4, w / 2 - 1.4, 5):
-            if rng.random() < .3:
-                g.kotak("terang", a, -.06, z + .1, 2.1, .16, 1.3)
-    for a in np.linspace(-w / 2, w / 2, 7):
-        g.kotak("logam", a, -.16, 9.3, .2, .25, H - 9.3)
-    for s in (-1, 1):   # sirip putih di kedua sudut
-        g.kotak("putih", s * (w / 2), -.1, 9.3, .9, .7, H - 9.3)
-    g.kotak("birutua", 0, -.35, 7.4, w + .8, .6, 2), g.tulis("SCRAMBLE SQUARE", 0, -.72, 8.4, 1.35, "nputih")
-    g.kotak("birutua", 0, -.35, H - 4.4, w + .4, .6, 3), g.tulis("SHIBUYA SKY", 0, -.72, H - 2.9, 2.1, "nputih")
-    g.kotak("putih", 0, d / 2, H, w + .6, d + .6, .6), g.kotak("peron", 0, d / 2, H + .6, w - .4, d - .4, .15)
-    for p, q, l, t in ((0, -.1, w + .4, .12), (0, d + .1, w + .4, .12), (-w / 2 - .1, d / 2, .12, d), (w / 2 + .1, d / 2, .12, d)):
-        g.kotak("kacabening", p, q, H + .6, l, t, 2.6), g.kotak("logam", p, q, H + 3.2, l + .1, t + .12, .18)
-    g.kotak("daunm", -3.5, d * .6, H + .75, 5, 4.4, .12)
-    cakram(g, "nkuning", 4.2, d * .55, H + 1.1, .2)
-    g.tiang("putih", 4, d * .55, H + .7, 2.2, .14, n=24), g.tiang("nmerah", 4, d * .55, H + .85, 1.6, .06, n=24)   # lingkaran helipad
-    for a, c, m in ((-1, 2.4, "tomat"), (1.2, 1.5, "biru"), (-5.4, 1.8, "kuningcat")):   # pengunjung di dek
-        g.tiang(m, a, c, H + .75, .34, 1.1, .22, 8), g.gumpal("salem", a, c, H + 2.2, .34, 1, 0, 6)
-    g.selesai()
-    neon(x, y, BIRU, 1200, 8, 5), neon(x, y, HANGAT, 500, 3.5)
-
-
-def miyashita_park(x, y, w=12.5, d=44):
-    """Miyashita Park: gedung toko memanjang utara-selatan, atapnya taman dengan lengkung-lengkung kanopi baja"""
-    g = G(x, y)
-    H = 8.6
-    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak("dindingabu", 0, d / 2, .3, w, d, H)
-    g.kotak("terang", 0, -.05, .4, w - 1, .2, 3), g.kotak("putih", 0, d / 2, 3.9, w + .8, d + .8, .45)
-    g.kotak("karet", 0, -.5, 5.1, w + .2, .5, 2.6), g.tulis("MIYASHITA PARK", 0, -.82, 6.4, 1.38, "nputih")
-    for z in (1.2, 5.6):
-        for a in np.arange(2.5, d - 1.5, 3.6):
-            for s in (-1, 1):
-                g.kotak("terang" if rng.random() < .35 else "kacatua", s * w / 2, a, z, .25, 2.6, 2.2)
-    g.kotak("daunm", 0, d / 2, H + .3, w - .6, d - .6, .2), g.kotak("peron", 0, d / 2, H + .5, 3, d - 1, .08)
-    for s in (-1, 1):
-        g.kotak("putih", s * (w / 2 - .1), d / 2, H + .3, .3, d, 1.1)
-    for a in np.arange(3, d, 6.4):   # lengkung kanopi
-        P = [(math.cos(k) * (w / 2 - .2), a, H + .5 + math.sin(k) * 5.2) for k in np.linspace(0, math.pi, 17)]
-        g.tabung("putih", P, .22, 6)
-    for k in (.6, math.pi / 2, math.pi - .6):
-        g.tabung("logam", [(math.cos(k) * (w / 2 - .2), a, H + .5 + math.sin(k) * 5.2) for a in (3, 3 + 6.4 * int((d - 3) / 6.4))], .1, 5)
-    for i, a in enumerate(np.arange(6, d - 2, 6.4)):
-        s = -1 if i % 2 else 1
-        g.tiang("batang", s * 3.6, a, H + .4, .2, 1.4), g.gumpal("sakura" if rakit.MUSIM in ("", "semi") else "momiji" if rakit.MUSIM == "gugur" else "daun", s * 3.6, a, H + 2.5, 1.35, .85, .2, 8)
-        g.kotak("kayumuda", -s * 3.4, a, H + .5, 2.4, .8, .6)
-    g.selesai()
-    neon(x, y, HANGAT, 700, 4.5)
-
-
-def pejalan(titik, sebar=1.6):
-    """kerumunan pejalan kaki kecil di sekitar titik-titik (persen); hiasan, tidak menghalangi"""
-    g = G(50, 50, kelas="hias")
-    O = np.array(dunia(50, 50))
-    for x, y in titik:
-        a, c = np.array(dunia(x, y)) - O + rng.uniform(-sebar, sebar, 2) * .5
-        baju = ("tomat", "biru", "kuningcat", "hijautoko", "nasi", "magenta", "karet", "jingga")[int(rng.integers(8))]
-        for q in (-.24, .24):
-            g.tiang("karet", a + q, c, 0, .17, 1, n=6)
-        g.tiang(baju, a, c, .9, .55, 1.45, .36, 8), g.gumpal("salem", a, c, 2.85, .48, 1, 0, 6), g.gumpal("karet" if rng.random() < .6 else "gentercokelat", a, c + .1, 3.08, .46, .75, 0, 6)
-        if rng.random() < .18:   # payung
-            g.tiang("logam", a + .4, c, 1.8, .05, 2.2, n=5), g.tiang(("tomat", "biru", "nasi")[int(rng.integers(3))], a + .4, c, 3.9, 1.35, .5, .05, 10)
-    g.selesai()
-
-
 def shibuya():
     kota.SKALA = 1.0
     bahan_neon()
     t = Tanah("beton")
-    jalan_asli(t)
-    S = {k: np.array(nyata(*v)) for k, v in SUDUT.items()}   # bl (36.5,43) tl (65,41) tg (61,75.5) bd (22,70)
-    t.poli("trotoar", [(63, 73), (88, 73), (88, 101), (52, 101), (55, 86)])   # alun-alun Hachiko
-    tengah = np.mean(list(S.values()), 0)
-    t.poli("trotoar", [tuple(tengah + (S[k] - tengah) * 1.34) for k in ("bl", "tl", "tg", "bd")])
-    t.poli("aspal", [tuple(tengah + (S[k] - tengah) * 1.2) for k in ("bl", "tl", "tg", "bd")])
-    # empat sisi + satu garis serong (dari Center-gai ke Hachiko), palang tebal
-    for a, c, k in (("bl", "tl", .11), ("tl", "tg", .11), ("tg", "bd", .11), ("bd", "bl", .11), ("bl", "tg", .09)):
-        P, Q = S[a], S[c]
-        zebra(t, tuple(P + (Q - P) * k), tuple(Q - (Q - P) * k), 9.6, 3)
-    t.poli("kuning", [(67, 98.4), (83, 98.4), (83, 99.3), (67, 99.3)])
+    BARAT, BARATLAUT = [(48, 61), (34, 61), (18, 65), (-5, 70)], [(46, 60), (33, 50), (22, 39), (8, 29), (-5, 23)]
+    UTARA, TIMUR, SELATAN = [(50, 60), (58, 50), (63, 32), (66, 14), (67, -5)], [(48, 61), (62, 61), (80, 61), (105, 61)], [(48, 60), (45, 72), (41, 88), (38, 106)]
+    for q, l in ((BARAT, 11.4), (BARATLAUT, 9), (UTARA, 10.4), (TIMUR, 11.4), (SELATAN, 11)):
+        t.jalan("ubin", q, l)
+    t.poli("trotoar", [(51, 72), (104, 71), (104, 104), (45, 104), (47, 88)])   # alun-alun depan stasiun
+    t.poli("trotoar", [(-4, 76), (18, 72), (38, 71), (36, 88), (32, 104), (-4, 104)])
+    t.jalan("trotoar", [(38, 46), (36, 32), (35, 14), (35, -5)], 5.4)   # Center-gai
+    t.poli("trotoar", [(68, 47), (104, 47), (104, 55), (66, 55)])
+    for q, l in ((BARAT, 8.4), (BARATLAUT, 6.2), (UTARA, 7.6), (TIMUR, 8.4), (SELATAN, 7.6)):
+        t.jalan("aspal", q, l)
+    t.poli("aspal", [(40, 52), (56, 52), (58, 70), (38, 70)])
+    for q in ([(33, 61.2), (18, 65), (-3, 69.6)], [(31, 48.3), (22, 39), (8, 29), (-3, 23.8)], [(62, 36), (65.4, 16), (67, -3)], [(66, 61), (102, 61)], [(43, 80), (41, 88), (38.4, 103)]):
+        garis_putus(t, q)
+    A, B, C, D = (40.6, 53), (55.6, 53), (57.4, 69), (38.6, 69)
+    for p, q in ((A, B), (B, C), (C, D), (D, A)):
+        zebra(t, p, q, 3.6)
+    zebra(t, A, C, 3.6), zebra(t, B, D, 3.6)
+    zebra(t, (12, 62.2), (14.4, 71), 3)
+    t.poli("kuning", [(76, 88.6), (98, 88.6), (98, 89.6), (76, 89.6)])
     t.bangun(0)
 
-    # gedung berlayar memagari perempatan
-    qfront(35.4, 35.6, 1.16)
-    magnet(64.4, 34.4, 1.16)
-    menara_109(10.6, 60, 1.1)
-    gedung_kota(11.4, 99, 14, 8, 4, "dindinggelap", "kaca", ("渋谷駅前ビル", "birutua", "nputih"), layar_=("belajar", 2, 2))
-    neon(11.4, 99, PINK, 900, 8, 5)
-    # Center-gai: gerbang + toko
-    gapura(25.6, 38.4, "センター街", "biru", "merahtoko", .72)
-    gedung_kota(23.2, 52.6, 8.6, 6, 2, "bata", "kotak", ("らーめん", "merahtoko", "nputih"))
-    gedung_kota(15, 17.6, 9.6, 6, 2, "dindinggelap", "pita", ("ゲームセンター", "ungutoko", "nkuning"))
-    neon(30, 34, PINK, 500, 6, 0), neon(19, 32, BIRU, 500, 6, 0)
-    # utara: Seibu, Tower Records di ujung jalan
-    gedung_kota(23, 18.6, 14, 8, 3, "dindingputih", "kotak", ("SEIBU 西武渋谷店", "birutua", "nputih"))
-    gedung_kota(50.4, 11.6, 13, 8, 2, "kuningtoko", "pita", ("TOWER RECORDS", "merahtoko", "nkuning"))
-    gedung_kota(2.6, 17, 9, 8, 3, "dindingabu", "pita", ("楽器", "gelapkayu", "nkuning"))
-    # timur laut
-    miyashita_park(86, 33, 11.5, 38)
-    gedung_kota(96.8, 17.4, 9, 8, 3, "krempucat", "kaca", ("まんが喫茶", "birutua", "nkuning"))
-    # rel Yamanote di atas jalan layang: masuk Stasiun Shibuya dari utara (orang lewat di bawahnya)
-    rel_layang(-6, 84, 74.6, "keretahijau", mulai=.08, gerbong_=3, tegak_=True, kelas="occ")
-    # Stasiun Shibuya, pintu Hachiko
-    g = G(75.8, 97)
-    w, d = 18, 10
-    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak("dindingputih", 0, d / 2, .3, w, d, 10)
-    g.kotak("kacabiru", 0, -.05, 7.2, w - 1.6, .2, 2.4)
-    for a in np.linspace(-w / 2 + .8, w / 2 - .8, 11):
-        g.kotak("logam", a, -.18, 7.2, .16, .16, 2.4)
-    g.kotak("keretahijau", 0, -.3, 6.7, w + .3, .7, .45), g.kotak("tanda", 0, -.3, 4.4, w + .3, .8, 2.3)
-    g.tulis("JR 渋谷駅", -3.9, -.76, 5.5, 1.65, "hijautoko"), g.tulis("ハチ公口", 4.6, -.76, 5.5, 1.35, "karet")
-    pintu_masuk(g, 0, 9.6, 3.6), g.kotak("dakterang", 0, -1.3, 4, 12, 2.6, .35)
-    for a in (-7.2, 7.2):
-        g.kotak("terang", a, -.05, .8, 3.2, .2, 2.9)
-    atap_datar(g, w, d, 10.3)
-    for a in (-5.8, 0, 5.8):
-        ac(g, a, 5.6, 10.6)
+    menara_silinder(17, 56.5)
+    # sudut layar raksasa di utara perempatan
+    g = G(47.6, 45)
+    w, d, n = 20, 10, 7
+    H = 5.4 + 6 * LT + .6
+    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak("kacatua", 0, d / 2, .3, w, d, H)
+    for z in np.arange(5.4, H, LT):
+        g.kotak("dakterang", 0, d / 2, z, w + .3, d + .3, .3)
+    for a in np.linspace(-w / 2, w / 2, 11):
+        g.kotak("logam", a, -.12, 5.4, .14, .16, H - 5.2)
+    g.kotak("terang", 0, -.05, .4, w - .8, .2, 3.7), g.kotak("hijautoko", 0, -.35, 4, w + .4, .9, 1.7), g.tulis("SHIROSE CAFE & BOOKS", 0, -.86, 4.85, 1.25, "nasi")
+    for a in np.linspace(-w / 2 + .5, w / 2 - .5, 8):
+        g.kotak("logam", a, -.2, .3, .2, .2, 3.8)
+    layar(g, 0, -.6, 8, 16.4, 12.6, "fuji")
+    g.kotak("karet", 0, -.5, 22.4, w + .3, .5, 2.6), g.tulis("SHIBUYA CROSSING", 0, -.82, 23.7, 1.75, "nbiru")
+    atap_datar(g, w, d, H + .3), isi_atap(g, w, d, H + .3)
     g.selesai()
-    neon(75.8, 97, HANGAT, 1100, 4.6), neon(70.4, 97, HANGAT, 500, 4.4), neon(81.2, 97, HANGAT, 500, 4.4)
-    scramble_square(89.8, 96)
-    # alun-alun Hachiko
-    g = G(63.6, 88.6, kelas="lantai")
-    g.tiang("batumuda", 0, 1.2, 0, 6.2, .12, n=32), g.tiang("siar", 0, 1.2, .02, 5.3, .14, n=32)
+    neon(47.6, 45, BIRU, 1500, 10, 6), neon(43, 45, HANGAT, 420, 4.5), neon(52, 45, HANGAT, 420, 4.5)
+    # Center-gai: gerbang + dua deret toko
+    gapura(37.2, 44.5, "センター街", "biru", "merahtoko", .78)
+    gedung_kota(28.2, 27, 13, 9, 5, "krempucat", "kotak", ("ラーメン横丁", "merahtoko", "nputih"), [(1, "ラーメン", "nmerah", "nputih")])
+    gedung_kota(44, 23.5, 12, 8, 5, "dindinggelap", "pita", ("ゲームセンター", "ungutoko", "nkuning"), [(-1, "ゲーム", "nungu", "nputih")])
+    gedung_kota(54.4, 25.5, 13, 9, 5, "dindingputih", "kaca", ("古着 VINTAGE", "birutua", "nputih"), [(1, "古着屋", "nbiru", "nputih")])
+    gedung_kota(43.6, 4, 14, 8, 4, "bata", "kotak", ("クレープ", "sakura", "magenta"))
+    gedung_kota(28, 6, 12, 8, 4, "salem", "kotak", ("たこ焼き", "merahtoko", "nputih"), [(1, "カラオケ", "nhijau", "nputih")])
+    neon(36, 34, PINK, 500, 6, 0), neon(35.6, 20, BIRU, 500, 6, 0)
+    # barat laut
+    gedung_kota(8, 12, 17, 9, 4, "dindingabu", "pita", ("家電 SHIROSE", "kuningtoko", "merahtoko"), rak=True)
+    gedung_kota(17.4, 22, 11, 8, 4, "bata", "kotak", ("楽器", "gelapkayu", "nkuning"), [(-1, "ギター", "noranye", "nputih")])
+    gedung_kota(4.6, 47, 14, 9, 5, "krempucat", "kaca", ("くすり", "hijautoko", "nputih"), [(1, "薬局", "nhijau", "nputih")], rak=True)
+    # sebelah timur jalan utara
+    gedung_kota(76.4, 52.5, 19, 10, 6, "dindingputih", "kaca", ("SHIROSE DEPARTMENT", "merahtoko", "nputih"), [(-1, "百貨店", "nmerah", "nputih")], None, ("belajar", 3, 3))
+    neon(76.4, 52.5, PINK, 1100, 10, 6)
+    gedung_kota(76.6, 21, 17, 9, 5, "kuningtoko", "pita", ("SHIROSE RECORDS", "merahtoko", "nkuning"), [(1, "音楽", "nmerah", "nputih")])
+    # menara pandang kaca
+    g = G(98.2, 51)
+    g.kotak("dakabu", 0, 6, 0, 15, 12.5, .3), g.kotak("kacatua", 0, 6, .3, 14, 11.6, 70)
+    for z in np.arange(6, 70, 2.6):
+        g.kotak("kacabiru", 0, 6, z, 14.2, 11.8, 1.5)
+        for a in np.linspace(-6, 6, 6):
+            if rng.random() < .35:
+                g.kotak("terang", a, -.0, z + .1, 2, .24, 1.3)
+    for a in np.linspace(-7, 7, 8):
+        g.kotak("logam", a, .06, 5, .2, .3, 65)
+    g.kotak("terang", 0, .1, .4, 12.6, .2, 4), g.kotak("birutua", 0, -.2, 4.3, 14.6, .9, 1.7), g.tulis("SHIROSE SKY", -1, -.72, 5.15, 1.3, "nputih")
     g.selesai()
-    anjing(63.6, 88.6, 1.5)
-    X, Y = dunia(63.6, 91)
+    neon(97, 51, BIRU, 700, 5)
+    # rel layang masuk ke stasiun
+    rel_layang(-5, 70, 87.6, "keretahijau", mulai=.12, gerbong_=3, tegak_=True)
+    g = G(86.4, 86)
+    w, d = 34, 12
+    g.kotak("dakabu", 0, d / 2, 0, w + .5, d + .5, .3), g.kotak("dindingputih", 0, d / 2, .3, w, d, 13)
+    g.kotak("kacabiru", 0, -.05, 8.7, w - 2, .2, 3.4)
+    for a in np.linspace(-w / 2 + 1, w / 2 - 1, 16):
+        g.kotak("logam", a, -.18, 8.7, .16, .16, 3.4)
+    g.kotak("keretahijau", 0, -.3, 8, w + .3, .7, .55), g.kotak("tanda", 0, -.3, 5.4, w + .3, .8, 2.6)
+    g.tulis("渋谷駅", -8, -.76, 6.7, 2.1, "hijautoko"), g.tulis("SHIBUYA STATION", 5.6, -.76, 6.7, 1.55, "karet")
+    pintu_masuk(g, 0, 13), g.kotak("dakterang", 0, -1.5, 4.9, 16, 3, .4)
+    for a in (-12.4, 12.4):
+        g.kotak("terang", a, -.05, .8, 6.4, .2, 3.6), kota.kanopi(g, a, -.1, 5, 7.4, 1.8, "#c8402f" if a < 0 else "#2f7d5b")
+    cakram(g, "karet", 15, -.35, 11, 1.5, .2, 24), cakram(g, "nputih", 15, -.5, 11, 1.3, .1, 24), g.kotak("karet", 15, -.72, 11, .16, .06, 1), g.kotak("karet", 15.35, -.72, 10.95, .8, .06, .16)
+    atap_datar(g, w, d, 13.3)
+    for a in (-12, -6, 6, 12):
+        ac(g, a, 7, 13.6)
+    g.selesai()
+    neon(86.4, 86, HANGAT, 1100, 4.6), neon(78, 86, HANGAT, 500, 4.4), neon(94.6, 86, HANGAT, 500, 4.4)
+    # alun-alun anjing setia
+    anjing(61.5, 82, 1.35)
+    X, Y = dunia(61.5, 84)
     rakit.LAMPU.append((X + 3, Y - 4, 9, 1100, HANGAT))
-    pos_polisi(71.6, 70.4)
-    # sisi barat: depan stasiun dan Mark City
-    gedung_kota(2.6, 82, 10, 8, 3, "salem", "kotak", ("牛丼", "noranye", "nputih"))
-    kota.halte(31, 96.6, .82, tujuan="千駄木・新宿")
-    # kerumunan di penyeberangan dan di sudut-sudut jalan
-    jalan_kaki = []
-    for a, c, n in (("bl", "tl", 7), ("tl", "tg", 8), ("tg", "bd", 10), ("bd", "bl", 8), ("bl", "tg", 11)):
-        jalan_kaki += [tuple(S[a] + (S[c] - S[a]) * k) for k in rng.uniform(.14, .86, n)]
-    pejalan(jalan_kaki, 5)
-    pejalan([(30, 42), (31.6, 41), (33, 43), (68.4, 42), (70, 44), (69, 40), (17, 70.6), (18.6, 72), (16, 73.4), (57, 81), (60, 82.6), (73, 79), (75.4, 78), (58, 91), (72, 92), (44, 37), (55, 36.6), (46.6, 33)], 2)
-    for x, y, m, s in ((57.6, 96.4, "sakura", .68), (73, 84, "ginkgo", .62), (2, 68, "sakura", .6), (89.6, 52, "ginkgo", .6), (96.6, 60, "sakura", .58), (70, 30, "ginkgo", .46),
-                       (93.4, 18, "ginkgo", .6), (93, 5, "sakura", .56), (38, 10, "ginkgo", .5), (63, 8, "sakura", .46), (2, 34, "sakura", .58), (18, 103, "ginkgo", .6), (22.6, 82, "ginkgo", .64)):
-        b.pohon(x, y, pohon_musim(m), s)
-    for x, y in ((59, 94.6), (72.6, 88), (43, 88)):
+    g = G(61.5, 79.2, kelas="lantai")
+    g.tiang("batumuda", 0, -1.6, 0, 7.4, .12, n=32), g.tiang("siar", 0, -1.6, .02, 6.4, .14, n=32)
+    g.selesai()
+    pos_polisi(71.6, 79.5)
+    for x, y in ((55.4, 80), (67.4, 88.6), (55, 91), (70, 97), (59, 100), (47.8, 97)):
+        b.pohon(x, y, pohon_musim("sakura" if x < 60 else "ginkgo"), .8)
+    for x, y in ((57.4, 86), (65.6, 85.6), (62, 93.5), (78, 95)):
         b.bangku(x, y)
-    for k, dx, dy in (("bl", -4.6, -.4), ("tl", 4.6, -.4), ("tg", 4.6, 2.6), ("bd", -4.8, 2.4)):
-        lampu_lalin(S[k][0] + dx, S[k][1] + dy)
-    taksi(8, 70, -6, "tomat"), taksi(87, 59, 0, "putih"), taksi(46.6, 91, 82, "kuningcat"), taksi(50.6, 24, 90, "biru")
+    # barat daya: toko kecil dan halte
+    gedung_kota(6.6, 88, 15, 9, 3, "salem", "kotak", ("牛丼", "noranye", "nputih"), [(1, "24時間", "nmerah", "nputih")])
+    gedung_kota(17.8, 87.4, 14, 9, 3, "dindingputih", "kaca", ("SHIROSE MART", "hijautoko", "nputih"), rak=True)
+    gedung_kota(28.6, 86.8, 13, 9, 4, "dindinggelap", "pita", ("まんが喫茶", "birutua", "nkuning"), [(1, "まんが", "nbiru", "nputih")])
+    kota.halte(23, 97.5, .85, tujuan="千駄木・新宿")
+    for x, y in ((3.4, 76.4), (36.6, 77), (34, 92), (7, 98), (66.8, 56.6), (57.6, 40.4), (71, 34), (24.8, 34), (11.6, 40)):
+        b.pohon(x, y, pohon_musim("ginkgo" if int(x) % 2 else "sakura"), .66)
+    for x, y in ((38, 51.2), (57.6, 51.6), (59.8, 72.4), (36.6, 72.6)):
+        lampu_lalin(x, y)
+    x, y = persen((*dunia(8, 68.4), 0))
+    taksi(65.4, 24, 97, "putih"), taksi(24, 43.6, 137, "tomat"), taksi(39.8, 96, 76, "kuningcat")   # jalur jalan dibiarkan kosong: kendaraannya bergerak (js/dunia-kendaraan.js)
     kota.SKALA = .72
-    for x, y, c in ((22, 90, "tomat"), (43.6, 83, "biru"), (94, 38, "hijautoko")):
+    for x, y, c in ((12.4, 89.4, "tomat"), (23.4, 88.6, "biru"), (69.2, 53.6, "hijautoko"), (74.4, 87.2, "tomat")):
         kota.mesin_minum(x, y, c)
-    for x, y, c in ((19.4, 84, "biru"), (17.6, 50, "tomat")):
+    for x, y, c in ((33.6, 87.6, "biru"), (12, 51, "tomat"), (2.4, 49, "kuningcat")):
         kota.sepeda(x, y, c)
     kota.SKALA = 1.0
-    kota.papan_lipat(28, 55, ("らーめん", "850円"), True), kota.papan_lipat(71, 93.4, ("待合せ",))
-    b.nobori(18, 42, "#c8402f", "セール"), b.nobori(2.6, 45, "#2f67a8", "古着")
-    kota.bak_bunga(60.6, 78.6), kota.bak_bunga(56, 90)
-    lampu_taman(((57, 86), (74, 80), (45, 85), (20, 78), (2, 96), (88, 66), (72, 52), (30, 24), (44, 24), (58, 22), (80, 40), (93, 28), (18, 34)))
+    kota.papan_lipat(33, 30, ("らーめん", "850円"), True), kota.papan_lipat(40.4, 25.4, ("ゲーム",)), kota.papan_lipat(70.6, 90, ("待合せ",))
+    b.nobori(23.4, 28, "#c8402f", "味噌")
+    kota.bak_bunga(55, 73.6), kota.bak_bunga(65, 74), kota.bak_bunga(33, 74.4), kota.bak_bunga(80, 73.2)
+    lampu_taman(((52.6, 77), (66.4, 78.6), (74.6, 92), (52, 99), (30, 74.4), (12, 76.6), (68, 48.6), (33.4, 40), (60, 51)))
 
 
 def menara_kembar(x, y):
