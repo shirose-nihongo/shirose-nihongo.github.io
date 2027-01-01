@@ -66,7 +66,7 @@ export const SERU_PETA = {
   "kuyaku": [["gowes",25,45], ["gowes",81,46], ["gowes",37,89], ["prosotan",89,95], ["salju",84,83], ["tali",78,90], ["mobil",17,97,{"t":"Nyetir mobil parkir"}]],
   "gakuen": [["gowes",59,45], ["gowes",82.4,45.5], ["gowes",27,84.5], ["prosotan",6,43], ["bola",30,88], ["tali",58,89], ["salju",82,90]],
   "gamecenter": [["capit",30,39], ["joget",49,54,{"t":"Main mesin joget","a":0}]],
-  "maid": [["karaoke",31,40,{"t":"Nyanyi di panggung"}]],
+  "maid": [["karaoke",31,40,{"t":"Nyanyi di panggung"}], ["layanan",62,60]],
   "kelas-mensetsu": [["ojigi",50,62]],
   "koban": [["tunggu",33,64]],
   "rumahwarga": [["teh",46,58], ["baca",24,42], ["joget",50,43,{"t":"Joget depan TV","a":0}]],

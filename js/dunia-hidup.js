@@ -3,8 +3,8 @@
 import { CAKAP, SUASANA, SKRIP } from "./dunia-cakap.js?v=20261230h";
 import { furi } from "./dunia-label.js?v=20270113d";
 import { KATA, kana } from "./dunia-kata.js?v=20270113b";
-import { NPC } from "./dunia-npc.js?v=20261240a";
-import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { NPC } from "./dunia-npc.js?v=20270101kr";
+import * as Suara from "./dunia-suara.js?v=20270101kr";
 
 const acak = (a) => a[Math.floor(Math.random() * a.length)], polos = (jp) => jp.replace(/\[[^\]]*\]/g, "");
 // mode Immerse sudah dihapus (Jan 2027): selalu mati, nilai lama di localStorage diabaikan. Cabang immerse() di modul lain jadi tidak pernah jalan.

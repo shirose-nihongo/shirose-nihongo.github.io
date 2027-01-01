@@ -1,6 +1,6 @@
-/* MAIN · RAMAI — hiburan kota: mesin capit, pachinko (bola saja, tanpa uang), karaoke 「さくら」 (lagu rakyat), dan sinematik Penyeberangan Shibuya. Panggung: main-mesin.js. */
-import { THREE, V, acak, bidang, bola, bunyi, campur, cat, dariPersen, furi, jepit, kaca, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270114tp";
-import { dunia } from "./main-wahana.js?v=20270114tp";
+/* MAIN · RAMAI — hiburan kota: mesin capit, pachinko (bola saja, tanpa uang), karaoke (main-karaoke.js), pelayanan maid café (main-maid.js), dan sinematik Penyeberangan Shibuya. Panggung: main-mesin.js. */
+import { THREE, V, acak, bidang, bola, bunyi, campur, cat, dariPersen, furi, jepit, kaca, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270101kr";
+import { dunia } from "./main-wahana.js?v=20270101kr";
 
 const TAU = Math.PI * 2, LOGAM = () => cat("#cfd6df", .2, { metalness: .95 }), HITAM = () => cat("#1d2028", .5);
 
@@ -52,18 +52,9 @@ async function pachinko(S) {
   S.tombol(); S.titikKonfeti = [0, 2, 1]; S.tamat(menang ? 3 : kena > 2 ? 2 : 1, `${kena} bola masuk スタート · <span lang="ja">${furi("大当[おおあ]たり")}</span> (jackpot) ${menang}×`);
 }
 
-/* ================= karaoke: さくらさくら (lagu rakyat Jepang) ================= */
-async function karaoke(S) {
-  S.scene.background = LATAR("#2a1c66", "#c24fa0");
-  const { irama } = await import("./main-dekat.js?v=20270114tp"), P = await S.orang(), T = (S.info.teman || [])[0] && !S.info.hemat ? await S.orang(S.info.teman[0], true) : null; S.scene.add(P.grup); P.grup.position.set(T ? -.9 : 0, 0, .3); if (T) { T.grup.position.set(1.3, 0, -.5); T.grup.rotation.y = -.3; S.scene.add(T.grup); }
-  const lr = kanvas(1024, 512, () => {}), LIRIK = [["さくら　さくら", "Sakura, sakura"], ["やよいの空は", "Langit bulan Maret"], ["見わたすかぎり", "Sejauh mata memandang"], ["かすみか雲か", "Kabut atau awan?"]]; let br = -1; const tulis = (i) => { if (i === br) return; br = i; const x = lr.x, g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, "#ffd9ea"); g.addColorStop(1, "#8fc6ff"); x.fillStyle = g; x.fillRect(0, 0, 1024, 512); x.fillStyle = "#ff9ec4"; for (let k = 0; k < 40; k++) { x.beginPath(); x.ellipse(acak(1024), acak(512), 16, 9, acak(3), 0, 7); x.fill(); } const [a, b] = LIRIK[i % 4]; x.textAlign = "center"; x.lineJoin = "round"; x.font = "900 88px 'Zen Kaku Gothic New','Noto Sans JP',sans-serif"; x.lineWidth = 18; x.strokeStyle = "#1e3a78"; x.strokeText(a, 512, 170); x.fillStyle = "#fff"; x.fillText(a, 512, 170); x.font = "700 46px sans-serif"; x.fillStyle = "#10264a"; x.fillText(b, 512, 270); lr.tex.needsUpdate = true; }; tulis(0);
-  S.scene.add(kotak(7.4, 3.9, .2, HITAM(), 0, 4.1, -3), bidang(7, 3.5, new THREE.MeshBasicMaterial({ map: lr.tex }), 0, 4.1, -2.87), tabung(5, 5, .1, cat("#3a2a6a", .25, { clearcoat: .8 }), 0, -.06, 0)); const mk = kumpul(tabung(.05, .04, .5, HITAM(), 0, 0, 0), bola(.11, LOGAM(), 0, .3, 0)); P.pegang(P.kanan, mk, 0, 4, 10); const ls = ["#ff4fa3", "#4fc3f7"].map((c, i) => { const l = new THREE.SpotLight(c, 70, 14, .5, .6); l.position.set(i ? 3 : -3, 6.5, 3); S.scene.add(l, l.target); return l; }); S.langit.intensity = .9; S.bingkai([0, 3.1, 0], [.12, .06, 1], 6.6, 6, 1.5); S.nanti(30, () => S.bingkai([0, 3.3, -.6], [.1, .05, 1], 6.6, 6));
-  /* nada: A A B | A A B | A B C B A B-A F ; 0 rendah, 1 tengah, 2 tinggi */
-  const F = { f: 349.2, e: 329.6, a: 440, b: 493.9, c: 523.3 }, LG = "a.a.b...a.a.b...a.b.c.b.a.b.f...e.c.e.f.e...a.b.c.b.a.b.f...a.a.b...a.a.b...", pola = [...LG].map(k => k === "." ? "." : "eF".includes(k) || k === "f" ? 0 : k === "a" ? 1 : 2).join(""), nd = [...LG].filter(k => k !== "."); let no = 0, ny = 0, tg = 0; const jam = [...LG].reduce((o, k, i) => { if (k !== ".") o.push(i); return o; }, []);
-  const h = S.tiap((dt, t) => { ny = Math.max(0, ny - dt * 2.4); P.kanan.ke(-26, 218 + Math.sin(t * 3) * 3, 60); P.kiri.ke(60 + tg * 30, 150 + tg * 130 + Math.sin(t * 3) * 10, 30); tg = Math.max(0, tg - dt * 1.5); P.kepala(Math.sin(t * 1.6) * .14, -ny * .18); P.grup.rotation.z = Math.sin(t * 2.4) * .035; if (T) { T.kanan.ke(-34 + Math.abs(Math.sin(t * 5)) * 18, 190, 60); T.kiri.ke(34 - Math.abs(Math.sin(t * 5)) * 18, 190, 60); T.grup.rotation.z = Math.sin(t * 2.4 + 1) * .05; } ls.forEach((l, i) => l.target.position.set(Math.sin(t * 1.2 + i * 2) * 2, 0, 0)); });
-  S.kata("🎤 Nyanyikan nadanya: rendah, tengah, atau tinggi saat not sampai di lingkaran"); const r = await irama(S, [["r", "🔽 Rendah", "#2f7fe0", "低い", null, ["ArrowDown"], "低"], ["t", "⏺ Tengah", "#22a565", "中", null, ["ArrowRight"], "中"], ["a", "🔼 Tinggi", "#ff4fa3", "高い", null, ["ArrowUp"], "高"]], pola, 104, { iringan: (k) => { tulis(Math.max(0, Math.floor(k / 16)) % 4); const i = jam.indexOf(k); if (i >= 0) { no = i; bunyi.petik(F[nd[i]] / 2, .06); } if (k % 4 === 0) bunyi.nada(110, .3, "sine", .1); }, kena: (j, v) => { if (v) { ny = 1; tg = 1; bunyi.nada(F[nd[no]] || 440, .5, "triangle", .22); bunyi.nada((F[nd[no]] || 440) * 2, .4, "sine", .06); } } }); h();
-  S.titikKonfeti = [0, 4, 1]; const nl = Math.round(60 + r.nilai * 40); S.pop(nl + "点！"); S.sfx("menang", .6); await S.tunggu(900); S.tamat(r.nilai > .8 ? 3 : r.nilai > .5 ? 2 : 1, `Nilai karaoke: <b>${nl}点</b> · combo ${r.max}<br><span lang="ja">${furi("桜[さくら]")}</span> = bunga sakura`);
-}
+/* ================= karaoke & pelayanan maid café: modul sendiri, dimuat saat dibuka ================= */
+const karaoke = async (S, s) => (await import("./main-karaoke.js?v=20270101kr")).karaoke(S, s);
+const layanan = async (S, s) => (await import("./main-maid.js?v=20270101kr")).layanan(S, s);
 
 /* ================= sinematik Penyeberangan Shibuya ================= */
 async function crossing(S, s) {
@@ -87,5 +78,5 @@ async function crossing(S, s) {
   f(); h(); ds.henti(); S.titikKonfeti = G.position.clone().add(V(0, 4, 0)).toArray(); S.tamat(3, `<span lang="ja">${furi("交差点[こうさてん]")}</span> = persimpangan · <span lang="ja">${furi("渡[わた]る")}</span> = menyeberang`);
 }
 const turun = (O) => { O.kanan.ke(-52, 118, 14); O.kiri.ke(52, 118, 14); };
-export const RAMAI = { capit, pachinko, karaoke, crossing };
+export const RAMAI = { capit, pachinko, karaoke, layanan, crossing };
 
