@@ -120,6 +120,7 @@ function bahanPeta(malam, musim) {
   m.onBeforeCompile = (s) => {
     if (tumbuh) s.uniforms.uTb = tumbuh;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vDn; varying float vNy; varying float vTd;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nif (color.a > .9) transformed += normalize(objectNormal) * (.04 / length(modelMatrix[0].xyz));")   // bidang menyala (panel terang, jendela) sering rata dengan dinding: dimajukan 4 cm supaya tidak berebut kedalaman (garis-garis berkedip)
       .replace("#include <color_vertex>", "#include <color_vertex>\nvTd = color.a; vColor.rgb = pow(color.rgb, vec3(2.2)); vDn = (modelMatrix * vec4(position, 1.)).xyz; vNy = normalize(mat3(modelMatrix) * normal).y;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${tumbuh ? "uniform vec3 uTb[11];" : ""}varying vec3 vDn; varying float vNy; varying float vTd;
       float acakS(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float derauS(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(acakS(i),acakS(i+vec2(1,0)),f.x),mix(acakS(i+vec2(0,1)),acakS(i+vec2(1,1)),f.x),f.y);}`)

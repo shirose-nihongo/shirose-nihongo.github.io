@@ -1,7 +1,7 @@
 /* MAIN · SERU — permainan yang bisa dipasang di semua peta luar: perosotan raksasa & kereta salju (meluncur di atas kota), perang salju, lompat tali, menari bersama warga,
  * kembang api, pesawat kecil (cincin huruf di atas peta ini, atau bebas di atas seluruh Tokyo). Panggung: main-mesin.js; dunia 3D & lintasan: main-wahana.js. */
-import { THREE, V, acak, bola, bunyi, campur, cat, dariPersen, donat, furi, jepit, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270113d";
-import { atap, dunia, huruf, panah } from "./main-wahana.js?v=20270113d";
+import { THREE, V, acak, bola, bunyi, campur, cat, dariPersen, donat, furi, jepit, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270114tp";
+import { atap, dunia, huruf, panah } from "./main-wahana.js?v=20270114tp";
 
 const TAU = Math.PI * 2, SK = .62, KAYU = () => cat("#a8743f", .7), LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), SALJU = () => cat("#f3f8ff", .85), bilang = "いち に さん し ご ろく なな はち きゅう じゅう".split(" ");
 const angka = (n) => n <= 10 ? bilang[n - 1] : (n >= 20 ? (n >= 30 ? bilang[Math.floor(n / 10) - 1] : "に") : "") + "じゅう" + (n % 10 ? bilang[n % 10 - 1] : "");
@@ -94,7 +94,7 @@ async function lompatTali(S, s) {
 
 /* ================= menari bersama warga ================= */
 async function menari(S, s) {
-  const { irama } = await import("./main-dekat.js?v=20270113d"), { G } = await lapangan(S, s), O = await S.orang(), L = await warga(S, 4), SKL = .8, semua = [O, ...L], X = [[0, 1.6], [-3, 0], [3, 0], [-1.6, -2], [1.6, -2]]; semua.forEach((o, i) => { o.grup.scale.setScalar(SKL); o.grup.position.set(X[i][0], .08, X[i][1]); G.add(o.grup); });
+  const { irama } = await import("./main-dekat.js?v=20270114tp"), { G } = await lapangan(S, s), O = await S.orang(), L = await warga(S, 4), SKL = .8, semua = [O, ...L], X = [[0, 1.6], [-3, 0], [3, 0], [-1.6, -2], [1.6, -2]]; semua.forEach((o, i) => { o.grup.scale.setScalar(SKL); o.grup.position.set(X[i][0], .08, X[i][1]); G.add(o.grup); });
   const m = !!S.info.malam, WN = ["#ff4fa3", "#4fc3f7", "#ffd23f", "#7ee08a"], ubin = []; for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) { const k = new THREE.Mesh(new THREE.BoxGeometry(1.5, .1, 1.5), new THREE.MeshStandardMaterial({ color: "#27336b", emissive: pilihAcak(WN), emissiveIntensity: .2, roughness: .25 })); k.position.set(i * 1.56, .02, j * 1.56 - .2); k.receiveShadow = true; G.add(k); ubin.push(k); }
   for (const x of [-6.2, 6.2]) G.add(tabung(.1, .12, 6.4, KAYU(), x, 3.2, -3.6)); G.add(pipa(Array.from({ length: 13 }, (_, i) => { const u = i / 6 - 1; return [u * 6.2, 5.6 + u * u * .8, -3.6]; }), .03, cat("#3a2a20"))); const lp = Array.from({ length: 9 }, (_, i) => { const u = (i + .5) / 4.5 - 1, l = kumpul(bola(.42, new THREE.MeshStandardMaterial({ color: "#e23b2e", emissive: "#ff5a2a", emissiveIntensity: m ? 1.5 : .5 }), 0, 0, 0, [1, 1.15, 1]), tabung(.2, .2, .1, cat("#222"), 0, .5, 0), tabung(.2, .2, .1, cat("#222"), 0, -.5, 0)); l.position.set(u * 6.2, 5 + u * u * .8, -3.6); G.add(l); return l; });
   const POSE = [[[-105, 290, 20], [40, 130, 40], -.16], [[-60, 325, 10], [60, 325, 10], 0], [[-78, 120, 62], [78, 120, 62], 0], [[-40, 130, 40], [105, 290, 20], .16]], st = semua.map(() => ({ kn: V(-58, 130, 20), kr: V(58, 130, 20), a: V(-58, 130, 20), b: V(58, 130, 20), mr: 0, tm: 0, lompat: 0 })), jurus = (j) => () => semua.forEach((_, i) => S.nanti(i ? 60 + i * 45 : 0, () => { const q = st[i]; q.a.set(...POSE[j][0]); q.b.set(...POSE[j][1]); q.tm = POSE[j][2]; q.lompat = 1; }));

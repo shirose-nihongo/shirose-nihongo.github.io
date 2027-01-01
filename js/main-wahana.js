@@ -1,7 +1,7 @@
 /* MAIN · WAHANA — kendaraan & wahana yang dikendalikan sendiri di dalam model asli peta Dunia (assets/dunia/3d, tools/dunia-kyoto/ekspor3d.py).
  * kendara: perahu, angsa kayuh, mobil, sepeda, becak (kumpulkan huruf kana sampai jadi kata); lintas: dua roller coaster; putar: komidi, cangkir, roket, bianglala.
  * Tombol 👁 menukar sudut pandang orang pertama ↔ ketiga. info.boleh(x%, y%) = kisi tabrakan peta yang sama dengan saat berjalan. */
-import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=20270113d";
+import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=20270114tp";
 import { LANGIT, musimKini, udara } from "./main-musim.js?v=20270113b";
 
 const LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), HITAM = () => cat("#23262e", .5), TAU = Math.PI * 2;
