@@ -28,6 +28,19 @@
     return /^https:\/\/[a-z0-9.-]+\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
   // Harus sama dengan kodeOf() di tools/bayar-produk.mjs.
+  /* Kembali dari halaman DOKU (?bayar=<order>): minta server cek ke DOKU, lalu aktifkan paket kalau sudah lunas. */
+  (function () {
+    var oid = ""; try { oid = new URLSearchParams(location.search).get("bayar") || ""; } catch (e) {}
+    if (!/^shr-[a-z0-9]{6,12}-[a-f0-9]{8}$/.test(oid) || !bayarUrl()) return;
+    try { var u = new URL(location.href); u.searchParams.delete("bayar"); history.replaceState(history.state, "", u.toString()); } catch (e) {}
+    fetch(bayarUrl() + "/cek", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order: oid }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) { alert("Pembayaran diterima, paketmu sudah aktif. Halaman dimuat ulang supaya aksesmu terbuka."); location.reload(); }
+        else if (j && j.alasan) alert("Pembayaran diterima, tapi paketmu perlu dicek admin dulu. Hubungi admin lewat WhatsApp ya.");
+        else alert("Pembayaranmu belum kami terima. Kalau sudah bayar, tunggu sebentar lalu buka Berlangganan lagi.");
+      }).catch(function () {});
+  })();
   function kodeOf(nama) { return String(nama).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   var DUR = { "1 Bulan": "1", "3 Bulan": "3", "1 Tahun": "12" };
   var SIBUK = false;
@@ -44,6 +57,41 @@
           SIBUK = false; alert((x.j && x.j.error) || "Pembayaran belum bisa dibuka. Coba lagi sebentar lagi.");
         });
     }).catch(function () { SIBUK = false; alert("Koneksi gagal. Coba lagi sebentar lagi."); });
+  }
+  /* ---------- langganan akun yang sedang login (dipakai juga di Profil / Akses lewat window) ---------- */
+  var PERM = false;
+  function rapi(k) { return String(k).split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); }
+  function ringkasLangganan(s, nama) {
+    if (!s || (s.role || "student") !== "student") return null;
+    var perm = s.memberPaket === "permanen", t = Number(s.memberSampai) || 0;
+    if (!perm && !t) return null;   // akun kelas biasa (diatur guru), bukan membership
+    var a = [], lv = s.aksesLevel || {}, sb = s.aksesSswBidang || {}, ks = Object.keys(sb).filter(function (k) { return sb[k]; });
+    ["n5", "n4", "n3", "n2", "n1"].forEach(function (l) { if (lv[l]) a.push("JLPT " + l.toUpperCase()); });
+    if (s.aksesJft) a.push("JFT-Basic");
+    // subbidang yang ikut terbuka bersama induknya (misal kaigo-jp) tidak ditulis dua kali
+    ks.forEach(function (k) { if (!ks.some(function (p) { return p !== k && k.indexOf(p + "-") === 0; })) a.push("SSW " + ((nama && nama[k]) || rapi(k))); });
+    var sisa = t ? Math.ceil((t - Date.now()) / 86400000) : null;
+    return { perm: perm, habis: !perm && sisa <= 0, sisa: sisa, akses: a,
+      sampai: t ? new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "" };
+  }
+  function teksLangganan(r) {
+    if (r.perm) return "Akses permanen";
+    if (r.habis) return "Sudah habis sejak " + r.sampai;
+    return "Aktif sampai " + r.sampai + " (" + r.sisa + " hari lagi)";
+  }
+  window.ringkasLangganan = ringkasLangganan; window.teksLangganan = teksLangganan;
+  function kotakSaya() {
+    var st = window.state, me = st && st.user && st.siswa ? ringkasLangganan(st.siswa) : null;
+    PERM = !!(me && me.perm);
+    if (!me) return null;
+    var box = el("div", "mb-saya");
+    box.appendChild(el("b", null, "Langganan saya"));
+    box.appendChild(el("div", null, teksLangganan(me)));
+    box.appendChild(el("div", null, "Akses: " + (me.akses.join(", ") || "diatur guru")));
+    box.appendChild(el("small", null, me.perm ? "Akunmu sudah permanen, jadi tidak perlu berlangganan lagi."
+      : me.habis ? "Pilih paket di bawah untuk membuka aksesmu lagi. Progres belajarmu tetap aman."
+      : "Beli lagi untuk menambah masa aktif. Sisa harimu tidak hangus, dan paket baru digabung dengan aksesmu sekarang."));
+    return box;
   }
   function rupiah(n) { return "Rp" + Number(n).toLocaleString("id-ID"); }
   function hasPrice(v) { return typeof v === "number" && v > 0; }
@@ -165,6 +213,8 @@
       ".mb-note ul{margin:0;padding-left:18px}",
       ".mb-foot{margin-top:14px;font-size:13px;color:var(--gray,#b9bfd9);text-align:center}",
       ".mb-off-note{color:#ffcf99;font-size:13px;margin-bottom:12px}",
+      ".mb-saya{border:1px solid rgba(16,185,129,.55);background:rgba(16,185,129,.1);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.5;color:#ebe9f5}",
+      ".mb-saya b{display:block;color:#6ee7b7;margin-bottom:2px}.mb-saya small{display:block;color:#b9b6cc;margin-top:4px}",
       ".mb-nav-btn{white-space:nowrap}",
       "@media(max-width:560px){.mb-cards{grid-template-columns:1fr}.mb-opt{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.mb-opt .mb-pr{display:flex;flex-direction:column}.mb-opt.na{min-height:0;padding:8px}}"
     ].join("\n");
@@ -187,6 +237,7 @@
     pr.appendChild(el("div", "mb-price" + (hasPrice(harga) ? "" : " none"), hasPrice(harga) ? rupiah(harga) : "Harga belum diisi"));
     if (durasi === "3 Bulan" && hasPrice(harga)) pr.appendChild(el("div", "mb-per", "≈ " + rupiah(Math.round(harga / 3)) + " per bulan"));
     c.appendChild(pr);
+    if (PERM) { c.appendChild(el("div", "mb-buy off", "Akses permanen aktif")); return c; }
     if (bayarUrl() && kode && hasPrice(harga)) {
       var bb = el("button", "mb-buy", "Bayar Sekarang"); bb.type = "button";
       bb.onclick = function () { bayar(kode + "-" + DUR[durasi]); };
@@ -399,6 +450,7 @@
     wrap.appendChild(el("p", "mb-lead", bayarUrl()
       ? "Pilih kategori, pilih paket dan durasi, lalu ketuk Bayar Sekarang. Bayar lewat QRIS, e-wallet, atau transfer bank, dan paketmu aktif otomatis setelah lunas. Ketuk angka di tiap paket untuk melihat isinya."
       : "Pilih kategori, pilih paket dan durasi, lalu ketuk Berlangganan Sekarang. Ketuk angka di tiap paket untuk melihat isinya. Pesanmu terisi otomatis di WhatsApp admin."));
+    var saya = kotakSaya(); if (saya) wrap.insertBefore(saya, wrap.lastChild);
     if (!bayarUrl() && !waBase()) wrap.appendChild(el("div", "mb-off-note", "Nomor WhatsApp admin belum diisi (js/landing-config.js → langganan.url). Tombol berlangganan nonaktif sementara."));
     var tabs = el("div", "mb-tabs"); tabs.setAttribute("role", "tablist");
     var body = el("div"); body.id = "mb-body";

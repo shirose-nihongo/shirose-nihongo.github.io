@@ -156,6 +156,9 @@ def olah(id, lama, gambar=None):
         naik = kasar(t)
         tebing = nd.maximum_filter(naik, 3) - nd.minimum_filter(naik, 3) > 1.3   # undakan & dinding tanah: lewat tangganya saja
         air = kasar((t < -.45).astype(float)) > .4 if id != "arena" else lama
+        if id in ("ueno", "kebun"):   # kolam di balik daun pohon: gambarnya pohon, kakinya tetap air (tidak ada jembatan di atas air di peta ini)
+            air = kasar((t < -.4).astype(float)) > .05   # tepinya curam: petak yang kena air sedikit pun sudah dalam
+            lama = lama | air
         muka = np.zeros((GH, GW), bool)   # muka tebing di gambar: dari kakinya sampai tepi atasnya
         for a, b_ in zip(*np.where(tebing)):
             atasnya = ke_persen(*dari_persen((b_ + .5) / GW * 100, (a + .5) / GH * 100), naik[max(0, a - 2):a + 3, b_].max())[1]

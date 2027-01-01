@@ -17,7 +17,7 @@ const LEMBAR = {
     ["pelabuhan", "Pelabuhan SSW", 83, 86, "Kapal ke pulau 20 bidang kerja"], ["haneda", "Bandara Haneda", 50, 89, "Hari pertama tiba di Jepang"],
     ["shibuya", "Shibuya", 23, 65, "Penyeberangan raksasa dan Hachiko"], ["shinjuku", "Shinjuku", 21, 41, "Gedung tinggi dan lampu malam"],
     ["harajuku", "Harajuku", 22, 52, "Meiji Jingu dan Takeshita-dori"], ["akihabara", "Akihabara", 57, 45, "Elektronik, manga, dan anime"],
-    ["asakusa", "Asakusa", 75, 25, "Gerbang Kaminarimon dan kuil Sensoji"], ["ueno", "Ueno", 61, 24, "Taman, kolam teratai, dan sakura"],
+    ["asakusa", "Asakusa", 75, 25, "Gerbang Kaminarimon dan kuil Sensoji"], ["ueno", "Ueno", 61, 24, "Taman, kolam teratai, dan sakura", ["kebun"]],
     ["tokyotower", "Tokyo Tower", 41, 67, "Menara merah putih"], ["skytree", "Skytree", 80, 41, "Menara tertinggi di Jepang"],
     ["nezu", "Nezu", 51, 31, "Lorong torii dan bunga azalea"], ["yushima", "Yushima", 48.5, 38.5, "Kuil dewa ilmu: doa lulus ujian"],
     ["ochanomizu", "Shin-Ochanomizu", 41, 45, "Jalan toko alat musik"], ["ameyoko", "Ameyoko", 61, 35, "Pasar jalanan yang ramai"],
@@ -151,7 +151,7 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan, main }) {
       try {
         const J = await main.buka({ wadah: g.wadah, mulai: LEMBAR.tokyo.tempat.find(t => di(t[0]))?.[0] || "kerajaan", jeda: () => !!document.querySelector(".dna-pilih,.modal.show"), berbayar: () => window.openPricing?.(0),
           tempat: LEMBAR.tokyo.tempat.filter(t => SCENES[t[0]]).map(([id, nama, x, y, ket]) => ({ id, nama, x, y, ket, kunci: !!DN.berbayar?.(id) })),
-          masuk: (id) => { const t = LEMBAR.tokyo.tempat.find(t => t[0] === id); if (t[5]) { berhenti(); localStorage.setItem(K_MAIN, "1"); pilih(id); return; } tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(id); }, tutup: () => { if (game === g) berhenti(); } });
+          masuk: (id) => { const t = LEMBAR.tokyo.tempat.find(t => t[0] === id); if (t[5]?.length > 1) { berhenti(); localStorage.setItem(K_MAIN, "1"); pilih(id); return; } tutup(); DN.tutupDlg(); window.__duniaScene = null; DN.pergi(id); }, tutup: () => { if (game === g) berhenti(); } });
         if (game !== g) return J.tutup(); g.tutup = J.tutup; g.J = J; g.siap = true; g.wadah.style.visibility = "";
       } catch (e) { if (game === g) { berhenti(); if (e.message !== "ditutup") { console.warn("Tokyo 3D:", e.message); window.toast?.("Tokyo 3D belum bisa dimuat. Pakai peta biasa dulu, ya."); } } return; }
       el.querySelector(".dna-tunggu")?.remove(); segar();

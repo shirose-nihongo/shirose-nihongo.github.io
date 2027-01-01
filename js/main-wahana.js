@@ -1,8 +1,8 @@
 /* MAIN · WAHANA — kendaraan & wahana yang dikendalikan sendiri di dalam model asli peta Dunia (assets/dunia/3d, tools/dunia-kyoto/ekspor3d.py).
  * kendara: perahu, angsa kayuh, mobil, sepeda, becak (kumpulkan huruf kana sampai jadi kata); lintas: dua roller coaster; putar: komidi, cangkir, roket, bianglala.
  * Tombol 👁 menukar sudut pandang orang pertama ↔ ketiga. info.boleh(x%, y%) = kisi tabrakan peta yang sama dengan saat berjalan. */
-import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=20270101e";
-import { LANGIT, musimKini, udara } from "./main-musim.js?v=20270111a";
+import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=20270113d";
+import { LANGIT, musimKini, udara } from "./main-musim.js?v=20270113b";
 
 const LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), HITAM = () => cat("#23262e", .5), TAU = Math.PI * 2;
 
@@ -174,7 +174,7 @@ let _bt = null; const bintangT = () => _bt ||= kanvas(64, 64, (x) => { const g =
 /* ================= putar: komidi, cangkir, roket, bianglala ================= */
 const POROS = { korsel: ["taman2", 20, 84], cangkir: ["taman2", 80, 84], roket: ["taman4", 22, 30], bianglala: ["odaiba", 89, 44] };
 /* bianglala per peta: x, y, jari-jari, dua sasaran foto [jepang, arti, x%, y%, tinggi] */
-const RODA = { odaiba: [89, 44, 12], yokohama: [48, 43, 13, ["赤[あか]レンガ倉庫[そうこ]", "gudang bata merah", 78, 52, 4], ["海[うみ]", "laut", 20, 30, 0]], taman1: [70, 26, 11, ["入口[いりぐち]", "gerbang masuk", 22, 60, 5], ["お店[みせ]", "deretan toko", 48, 50, 4]] };
+const RODA = { odaiba: [89, 44, 12, ["橋[はし]", "jembatan", 51, 24, 9], ["海[うみ]", "laut", 46, 36, 0]], yokohama: [48, 43, 13, ["赤[あか]レンガ倉庫[そうこ]", "gudang bata merah", 78, 52, 4], ["海[うみ]", "laut", 20, 30, 0]], taman1: [70, 26, 11, ["入口[いりぐち]", "gerbang masuk", 22, 60, 5], ["お店[みせ]", "deretan toko", 48, 50, 4]] };
 const putarBing = (S, cari) => { let y = 0, p = 0; S.sentuh({ geser: (e, dx, dy) => { y += dx * .006; p = jepit(p + dy * .004, -.7, .7); } }); return () => [y, p]; };
 async function korsel(S) {
   const [pt, px, py] = POROS.korsel, D = await dunia(S, pt), [X, Z] = dariPersen(px, py), G = new THREE.Group(), M = await model("korsel", S.info.malam); G.position.set(X, D.P.tinggi(X, Z), Z); S.scene.add(G); G.add(M); const ang = 54 * Math.PI / 180, dk = (x, z) => { let d = Math.atan2(z, x) - ang; return Math.abs(Math.atan2(Math.sin(d), Math.cos(d))); }, kd = pisah(M.children[0], (x, y, z) => { const r = Math.hypot(x, z); return r > 4.4 && r < 7.6 && y > 1.95 && y < 5 && dk(x, z) < .24; }), kg = kumpul(kd); G.add(kg);

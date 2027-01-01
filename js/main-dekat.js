@@ -1,7 +1,7 @@
 /* MAIN · DEKAT — mini game close-up untuk aksi Dunia (dunia-aksi.js): satu fungsi per jenis aksi, dijalankan di panggung main-mesin.js.
  * s = tempat aksi { j, m, tera, tj, v, … }; benda dibuat dari bentuk halus, karakter & latarnya milik permainan sendiri.
  * Goresan 夢・合・格: KanjiVG (© Ulrich Apel, CC BY-SA 3.0). */
-import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, jepit, kaca, kanvas, kotak, kumpul, licin, papan, pilihAcak, pipa, polos, tabung, teks, ucapkan } from "./main-mesin.js?v=20270101e";
+import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, jepit, kaca, kanvas, kotak, kumpul, licin, papan, pilihAcak, pipa, polos, tabung, teks, ucapkan } from "./main-mesin.js?v=20270113d";
 
 const KAYU = () => cat("#b98656", .5, { clearcoat: .35 }), HITAM = () => cat("#23262e", .45), EMAS = () => cat("#e2b33c", .28, { metalness: .85 }), PUTIH = () => cat("#fbfaf6", .32, { clearcoat: .6 }), LOGAM = () => cat("#cfd6df", .25, { metalness: .9 });
 const NOL = "一二三四五六七八九十".split("");
@@ -117,6 +117,40 @@ async function popcorn(S) {
     lempar.visible = false; if (hasil) { kena++; S.pop("ぱくっ！"); S.sfx("benar"); } else { S.pop("ポロッ"); S.sfx("salah"); } S.tombol(); await S.tunggu(500);
   }
   S.tamat(kena >= 5 ? 3 : kena >= 3 ? 2 : 1, `${kena} dari ${N} masuk mulut.`);
+}
+/* ================= jajan yatai: pilih, bayar, lalu digigit sambil berdiri ================= */
+const JAJAN = {
+  takoyaki: ["たこ焼[や]き", "takoyaki", 500, () => [.16, .4, .64].map(y => kumpul(bola(.15, cat("#c98a45", .5, { clearcoat: .4 }), 0, y, 0), bola(.146, cat("#4a2412", .25, { clearcoat: 1 }), 0, y + .034, .012, [1, .84, 1]), ...[0, 1, 2, 3].map(i => kotak(.05, .012, .03, cat("#5f8f3a", .8), Math.cos(i * 1.7) * .08, y + .125, Math.sin(i * 1.7) * .08, 0, i, 0)))), 1],
+  yakitori: ["焼[や]き鳥[とり]", "sate ayam", 300, () => [.1, .27, .44, .61].map((y, i) => i % 2 ? tabung(.07, .07, .13, cat("#8fbf5a", .5), 0, y, 0) : kotak(.24, .16, .18, cat("#a8622c", .35, { clearcoat: .8 }), 0, y, 0, 0, i * .4, 0, .05)), 1],
+  ringo: ["りんご飴[あめ]", "apel permen", 500, () => [.24, .4].map((y, i) => i ? bola(.165, cat("#d81f26", .08, { clearcoat: 1 }), 0, y - .05, 0, [1, .72, 1]) : bola(.19, cat("#d81f26", .08, { clearcoat: 1 }), 0, y, 0, [1, .88, 1])), .3],
+  pisang: ["チョコバナナ", "pisang cokelat", 400, () => [.12, .3, .48, .64].map((y, i) => kumpul(tabung(.105 - (i === 3 ? .02 : 0), .11, .19, cat("#4a2413", .22, { clearcoat: 1 }), 0, y, 0), ...[0, 1, 2, 3, 4].map(k => kotak(.035, .012, .012, cat(["#ff6fa5", "#ffe14d", "#58c7f0", "#fff"][(k + i) % 4], .6), Math.cos(k * 1.3) * .11, y + (k % 3 - 1) * .05, Math.sin(k * 1.3) * .11, 0, 0, k)))), 1],
+  krep: ["クレープ", "krep", 550, () => [.1, .34, .52].map((y, i) => i === 0 ? tabung(.2, .06, .42, cat("#f0c987", .6), 0, y, 0) : i === 1 ? bola(.2, cat("#fffaf0", .5), 0, y, 0, [1, .55, 1]) : kumpul(bola(.1, cat("#e2323a", .3, { clearcoat: .8 }), .05, y - .04, .05), bola(.12, cat("#fff6f2", .5), -.05, y - .06, 0)))],
+  es: ["ソフトクリーム", "es krim", 400, () => [.02, .235, .335, .425].map((y, i) => i === 0 ? tabung(.13, .05, .34, cat("#d99a52", .7), 0, y, 0) : kumpul(donat(.135 - i * .032, .08 - i * .01, cat("#fffaf2", .45, { clearcoat: .4 }), 0, y, 0, Math.PI / 2), bola(.15 - i * .03, cat("#fffaf2", .45), 0, y + .02, 0, [1, .8, 1])))],
+  panda: ["パンダ焼[や]き", "kue panda", 300, () => [.12, .36].map((y, i) => i ? kumpul(bola(.22, cat("#e8b56a", .55, { clearcoat: .3 }), 0, y, 0, [1, .9, .5]), ...[-1, 1].flatMap(k => [bola(.075, cat("#7a451f", .5), k * .16, y + .17, 0, [1, 1, .6]), bola(.05, cat("#7a451f", .5), k * .08, y + .03, .1, [.9, 1.2, .5])]), bola(.028, cat("#7a451f", .5), 0, y - .05, .12)) : bola(.2, cat("#dca458", .55, { clearcoat: .3 }), 0, y, 0, [.9, 1, .55]))],
+  kebab: ["ケバブ", "kebab", 600, () => [.12, .36, .47].map((y, i) => i === 0 ? tabung(.2, .13, .44, cat("#e9c793", .7), 0, y, 0) : kumpul(...[0, 1, 2, 3, 4].map(k => kotak(.13, .07, .11, cat(["#9a5528", "#6fae3f", "#7d4220", "#d8392f", "#b0683a"][k], .5), Math.cos(k * 1.26 + i) * (.1 - i * .04), y, Math.sin(k * 1.26 + i) * (.1 - i * .04), .3, k, .2, .025))))],
+  buah: ["フルーツ串[くし]", "buah tusuk", 300, () => [["#7ec86a", .1], ["#ffd23f", .28], ["#e2323a", .45], ["#8fd47a", .62]].map(([c, y], i) => i === 2 ? bola(.11, cat(c, .3, { clearcoat: .8 }), 0, y, 0, [1, 1.05, 1]) : kotak(.2, .16, .15, cat(c, .3, { clearcoat: .6 }), 0, y, 0, 0, i * .5, 0, .04)), 1],
+  sosis: ["フランクフルト", "sosis tusuk", 400, () => [.12, .3, .48, .64].map((y, i) => kumpul(i === 3 ? bola(.1, cat("#a8402a", .25, { clearcoat: 1 }), 0, y - .03, 0) : tabung(.1, .1, .19, cat("#a8402a", .25, { clearcoat: 1 }), 0, y, 0), bola(.03, cat("#f2c230", .3), (i % 2 ? .04 : -.04), y, .095, [1, 1.8, .5]))), 1],
+};
+async function jajan(S, s) {
+  const BK = [[0, 2.32, .45], [.3, .08, 1], 2.1, 2.1], P = await siapkan(S, { bingkai: BK }), [mx, my, mz] = P.mulut; mata(S, P, BK);
+  P.kiri.ke(52, 96, 8); P.kanan.ke(-30, 160, 60, [-1, -.5, .1]);
+  const isi = (s.isi || Object.keys(JAJAN)).slice(0, 4); let id = isi[0];
+  if (isi.length > 1) { S.kata("🏮 Mau jajan apa? <b>Pilih satu</b>"); id = await new Promise(ok => S.tombol(isi.map(k => [k, polos(JAJAN[k][0]), JAJAN[k][1], { turun: () => ok(k) }]))); if (!S.hidup()) return; }
+  const [jp, arti, yen, buat, tusuk] = JAJAN[id]; S.tombol(); S.sfx("koin"); S.kataJp(`${jp}を一[ひと]つください。`, `Minta satu ${arti}. ${yen}円.`);
+  const g = new THREE.Group(), potong = buat(); if (tusuk) { const p = tusuk === 1 ? .69 : tusuk; g.add(tabung(.014, .014, p + .25, cat("#e3c38d", .7), 0, (p - .25) / 2, 0)); }; g.add(...potong); g.scale.setScalar(1.1);
+  const benda = P.pegang(P.kanan, g, 0, 0, 13); await S.tunggu(1300); if (!S.hidup()) return;
+  const puncak = (i) => { const k = new THREE.Box3().setFromObject(potong[i]), v = V(); k.getCenter(v); v.y = campur(v.y, k.max.y, .5); return g.worldToLocal(v); };
+  let naik = 0, tuju = 0, titik = puncak(potong.length - 1); const u = V();
+  const henti = S.tiap((dt, t) => {
+    naik = campur(naik, tuju, 1 - Math.exp(-dt * 8)); P.kanan.ke(campur(-30, mx - 3, naik), campur(158, my - 34, naik), campur(66, mz + 16, naik), [-1, -.5, .1]);
+    if (naik > .3) { P.grup.updateWorldMatrix(true, true); g.localToWorld(u.copy(titik)); const q = jepit((naik - .3) / .6, 0, 1), k = P.kanan.pos.clone(); P.kanan.ke(k.x + (mx - u.x * 100) * q, k.y + (my - u.y * 100) * q, k.z + (mz + 4 - u.z * 100) * q, [-1, -.5, .1]); }
+    if (!naik || tuju < .5) P.kepala(Math.sin(t * 6) * .03, Math.abs(Math.sin(t * 9)) * .035);
+  });
+  for (let n = potong.length; n-- > 0 && S.hidup();) {
+    titik = puncak(n); S.ukur((n + 1) / potong.length); S.kata("Tekan <b>Gigit</b>"); await new Promise(ok => S.tombol([["gigit", "😋 Gigit", "食べる", { utama: 1, turun: ok }]])); S.tombol(); if (!S.hidup()) return;
+    tuju = 1; await S.tunggu(520); potong[n].visible = false; S.sfx("pilih"); S.pop(pilihAcak(["パクッ", "もぐもぐ", "おいしい！"]), .5, .74); if (n === potong.length - 1) ucapkan("おいしい！"); await S.tunggu(160); tuju = 0; await S.tunggu(620);
+  }
+  S.ukur(); henti(); S.kataJp("ごちそうさまでした。", "Terima kasih atas makanannya. Tusuk dan bungkusnya buang di tempat sampah kiosnya."); await S.tunggu(1500); S.tamat(3);
 }
 /** omurice maid café: gambar hati dengan saus tomat, mantra, lalu makan */
 async function omurice(S) {
@@ -490,4 +524,4 @@ async function lantaiKaca(S) {
   S.tombol(); S.titikKonfeti = [0, 3, z + 1]; S.tamat(jatuh ? jatuh < 3 ? 2 : 1 : 3);
 }
 
-export const DEKAT = { duduk, tunggu, kereta, belajar, tidur, rokok, joget, jus: minum, susu: minum, teh: minum, kopi: minum, minum: mesin, makan, popcorn: makan, doa, dupa, ema, elus, rendam, pijat, shogi, baca, manga: baca, kaligrafi, arkade, taiko, ikan, rusa, sapa: rusa, ayun, kaca: lantaiKaca, ojigi, potong, gitar, masak, lampu };
+export const DEKAT = { duduk, tunggu, kereta, belajar, tidur, rokok, joget, jus: minum, susu: minum, teh: minum, kopi: minum, minum: mesin, makan, popcorn: makan, jajan, doa, dupa, ema, elus, rendam, pijat, shogi, baca, manga: baca, kaligrafi, arkade, taiko, ikan, rusa, sapa: rusa, ayun, kaca: lantaiKaca, ojigi, potong, gitar, masak, lampu };

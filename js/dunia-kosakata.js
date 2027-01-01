@@ -9,10 +9,10 @@
  *   LAIN  : benda tanpa titik, [arti, tulisan Jepang, kotak, penjelasan, kata, contoh]
  * Furigana dalam kurung siku sesudah kanjinya: 冷蔵庫[れいぞうこ]. Titik "info" memakai kalimat `kata` miliknya, jadi contoh boleh kosong.
  * ===================================================================== */
-import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20270101e";
-import { JP, labelId } from "./dunia-label.js?v=20270101e";
+import { KOSA_GEDUNG } from "./dunia-gedung.js?v=20270113d";
+import { JP, labelId } from "./dunia-label.js?v=20270113d";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";
-import { romaji } from "./dunia-kata-taman.js?v=20261231c";
+import { romaji } from "./dunia-kata-taman.js?v=20270113b";
 
 const KELUAR = ["Deguchi artinya pintu keluar. Tulisan 出口 ada di stasiun, toko, dan gedung mana pun di Jepang, jadi ini salah satu kanji pertama yang wajib kamu kenali.", "入口[いりぐち]|pintu masuk; 出[で]る|keluar; 外[そと]|luar", "出口[でぐち]はどこですか。|Pintu keluarnya di mana?"];
 const RUANG = (lv, isi) => [`Kyōshitsu artinya ruang kelas. Ruangan ini untuk belajar ${lv}: ${isi}`, "机[つくえ]|meja; 先生[せんせい]|guru; 勉強[べんきょう]|belajar", "教室[きょうしつ]に入[はい]ってください。|Silakan masuk ke kelas.", "教室[きょうしつ]"];
@@ -182,7 +182,33 @@ const KOSA = {
   "Balai Benten": ["Bentendō adalah balai untuk Benten, dewi musik dan kebijaksanaan. Yang asli berdiri di pulau kecil di tengah Kolam Shinobazu.", "大[おお]きい|besar; 島[しま]|pulau; 音楽[おんがく]|musik", ""],
   "Sewa perahu": ["Kashibōto adalah perahu sewaan. 貸す (kasu) artinya meminjamkan. Di Shinobazu ada perahu dayung dan perahu angsa.", "貸[か]す|meminjamkan; 漕[こ]ぐ|mendayung; 一時間[いちじかん]|satu jam", ""],
   "Teratai": ["Hasu adalah teratai. Di musim panas, bunganya mekar di pagi hari dan menutup lagi menjelang siang.", "花[はな]|bunga; 咲[さ]く|mekar; 葉[は]|daun", ""],
-  "Patung samurai": ["Dōzō adalah patung perunggu. Patung terkenal di Ueno adalah Saigō Takamori bersama anjingnya, tempat favorit untuk janjian.", "侍[さむらい]|samurai; 有名[ゆうめい]|terkenal; 会[あ]う|bertemu", ""],
+  "Patung Saigo": ["Saigō Takamori adalah samurai dari Kagoshima. Patungnya bersama anjing Tsun jadi tempat favorit untuk janjian di Ueno.", "侍[さむらい]|samurai; 有名[ゆうめい]|terkenal; 会[あ]う|bertemu; 犬[いぬ]|anjing", ""],
+  "Museum Nasional": ["Museum tertua di Jepang. Koleksinya pedang, baju zirah, patung Buddha, dan kimono dari berbagai zaman.", "古[ふる]い|tua, lama; 刀[かたな]|pedang; 切符[きっぷ]|tiket", ""],
+  "Paus biru": ["Patung paus biru seukuran aslinya di samping Museum Sains Nasional. Panjangnya sekitar 30 meter.", "海[うみ]|laut; 大[おお]きい|besar; 青[あお]い|biru", ""],
+  "Gajah": ["Zō adalah gajah. Kalimat terkenal di buku tata bahasa: 象は鼻が長い, gajah itu belalainya panjang.", "鼻[はな]|hidung, belalai; 長[なが]い|panjang; 大[おお]きい|besar", ""],
+  "Gunung monyet": ["Saruyama, bukit batu tempat kawanan monyet Jepang hidup bersama, sudah ada sejak 1932.", "猿[さる]|monyet; 山[やま]|gunung; 子供[こども]|anak", ""],
+  "Beruang kutub": ["Hokkyokuguma, beruang dari Kutub Utara. Sering juga disebut shirokuma, beruang putih.", "熊[くま]|beruang; 白[しろ]い|putih; 寒[さむ]い|dingin", ""],
+  "Harimau": ["Tora adalah harimau. Di Ueno yang dipelihara harimau Sumatra, sama dengan yang ada di Indonesia.", "虎[とら]|harimau; 強[つよ]い|kuat; 森[もり]|hutan", ""],
+  "Gorila": ["Gorira, gorila dataran rendah yang hidup sekeluarga dengan jantan berpunggung perak.", "家族[かぞく]|keluarga; 強[つよ]い|kuat; 黒[くろ]い|hitam", ""],
+  "Penguin": ["Pengin, burung yang tidak bisa terbang tapi jago berenang.", "鳥[とり]|burung; 泳[およ]ぐ|berenang; 魚[さかな]|ikan", ""],
+  "Burung shoebill": ["Hashibirokō, burung besar dari Afrika yang terkenal karena bisa diam lama sekali.", "鳥[とり]|burung; 動[うご]く|bergerak; 有名[ゆうめい]|terkenal", ""],
+  "Flamingo": ["Furamingo, burung merah muda yang tidur dengan satu kaki.", "足[あし]|kaki; 赤[あか]い|merah; 立[た]つ|berdiri", ""],
+  "Jerapah & zebra": ["Kirin adalah jerapah, shimauma adalah zebra. Shima artinya garis, uma artinya kuda.", "首[くび]|leher; 長[なが]い|panjang; 馬[うま]|kuda", ""],
+  "Kuda nil & badak": ["Kaba adalah kuda nil, sai adalah badak. Kalau dibaca terbalik, kaba jadi baka (bodoh), bahan bercanda anak Jepang.", "水[みず]|air; 口[くち]|mulut; 重[おも]い|berat", ""],
+  "Rumah reptil": ["Tempat ular, kura-kura, katak, dan buaya di gedung kaca yang hangat.", "蛇[へび]|ular; 亀[かめ]|kura-kura; 暖[あたた]かい|hangat", ""],
+  "Kebun binatang anak": ["Di sini anak-anak bisa melihat kambing dan kelinci dari dekat.", "山羊[やぎ]|kambing; 兎[うさぎ]|kelinci; 触[さわ]る|menyentuh", ""],
+  "Jembatan Isoppu": ["Jembatan yang menyambung taman timur dan taman barat, dihiasi tokoh dongeng Aesop.", "橋[はし]|jembatan; 渡[わた]る|menyeberang; 話[はなし]|cerita", ""],
+  "Kolam pelikan": ["Kebun binatang ini mencakup sebagian Kolam Shinobazu, rumah burung pelikan dan kormoran.", "池[いけ]|kolam; 鳥[とり]|burung; 白[しろ]い|putih", ""],
+  "Alun-alun air mancur": ["Funsui adalah air mancur. Kolam persegi panjang ini jadi pusat Taman Ueno.", "水[みず]|air; 広[ひろ]い|luas; 休[やす]む|istirahat", ""],
+  "Yatai": ["Yatai adalah kios makanan yang bisa dipindah. Selalu ada di festival.", "食[た]べる|makan; 祭[まつ]り|festival; 安[やす]い|murah", ""],
+  "Gedung Ameyoko Center": ["Gedung pertokoan berujung runcing, tanda pengenal pertigaan Ameyoko.", "買[か]い物[もの]|belanja; 店[みせ]|toko; 地下[ちか]|bawah tanah", ""],
+  "Kuil Tokudaiji": ["Kuil dewi Marishiten yang berdiri di lantai atas, di tengah keramaian pasar.", "お寺[てら]|kuil Buddha; 階段[かいだん]|tangga; 上[のぼ]る|naik", ""],
+  "Kebun binatang Ueno": ["Kebun binatang tertua di Jepang, dibuka tahun 1882. Letaknya di dalam Taman Ueno.", "動物[どうぶつ]|hewan, binatang; 入口[いりぐち]|pintu masuk; 子供[こども]|anak-anak", ""],
+  "Panda": ["Panda adalah lambang Ueno. Kue dan boneka panda jadi oleh-oleh khas di sini.", "かわいい|lucu, imut; 竹[たけ]|bambu; 食[た]べる|makan", ""],
+  "Kuil Toshogu": ["Kuil berlapis emas untuk shogun Tokugawa Ieyasu, berdiri sejak tahun 1651.", "金[きん]|emas; 神社[じんじゃ]|kuil Shinto; 将軍[しょうぐん]|shogun", ""],
+  "Kiyomizu Kannon-do": ["Kuil merah di lereng bukit dengan panggung kayu, meniru Kiyomizu-dera di Kyoto. Di depannya ada pinus berdahan bulat.", "お寺[てら]|kuil Buddha; 上[うえ]|atas; 見[み]える|terlihat", ""],
+  "Museum Seni Barat": ["Gedung karya Le Corbusier yang masuk Warisan Dunia UNESCO. Koleksinya lukisan Eropa, termasuk Monet.", "絵[え]|lukisan; 見[み]る|melihat; 有名[ゆうめい]|terkenal", ""],
+  "Stasiun Ueno": ["Pintu gerbang Tokyo ke arah utara. Gedung utamanya yang bertembok krem dibangun tahun 1932.", "駅[えき]|stasiun; 電車[でんしゃ]|kereta; 切符[きっぷ]|tiket", "上野駅[うえのえき]で電車[でんしゃ]を降[お]ります。|Saya turun dari kereta di Stasiun Ueno."],
   "Warung dango": ["Dango adalah bola tepung beras yang ditusuk seperti sate, sering diberi saus kecap manis.", "甘[あま]い|manis; おいしい|enak; 食[た]べる|makan", ""],
   "Wisata Jepang": ["Kankō annai adalah informasi wisata. Di stasiun besar biasanya ada 観光案内所, tempat bertanya dan mengambil peta gratis.", "地図[ちず]|peta; 旅行[りょこう]|perjalanan; 行[い]く|pergi", "地図[ちず]をください。|Minta petanya."],
 
@@ -277,7 +303,7 @@ const KOSA = {
 const KOTAK = {
   ...SARANA.KOTAK,
   akihabara: { "Halte bus": [11.5, 81.5, 14.3, 10.5], "Game center": [8.8, 26.5, 18, 31], "Toko elektronik": [0, 29.5, 8.8, 28], "Toko manga": [26.8, 28.5, 13, 29], "Komponen radio": [60, 24.5, 14.8, 33], "Maid café": [75, 30.5, 11, 27], "Stasiun Akihabara": [86, 38.2, 14, 19.5], "Kios takoyaki": [64.4, 73, 7.4, 13.2] },
-  asakusa: { "Halte bus": [11, 81.5, 14.5, 10.5], "Kaminarimon": [38.8, 57.5, 22.6, 27.5], "Jalan Nakamise": [43, 43.5, 14, 14], "Kuil Sensoji": [35, 3.5, 30, 24.5], "Pagoda": [15.2, 6, 9.6, 34], "Ramalan": [31.8, 32.2, 6, 9], "Toko senbei": [68.7, 43, 14.3, 21], "Becak Jepang": [66, 82.3, 7.3, 9.5] },
+  asakusa: { "Halte bus": [11.5, 82, 14, 10], "Kaminarimon": [32.5, 66.5, 22, 22.5], "Jalan Nakamise": [36, 53, 11, 13], "Kuil Sensoji": [29, 1, 26, 27], "Pagoda": [15.5, 10, 10, 32], "Ramalan": [26.5, 28, 6, 8.5], "Toko senbei": [14.5, 62, 12, 18.5], "Becak Jepang": [50.5, 82.5, 7.5, 9.5] },
   shibuya: { "Stasiun Shibuya": [73.5, 62.5, 26, 24], "Halte bus": [17.4, 90, 13.5, 8.5], "Patung Hachiko": [56.5, 68.5, 10, 17], "Shirose 100 · Belanja": [10.8, 17.5, 11.8, 39], "Kafe & Buku · Cerita": [41, 13, 13.2, 32.5], "Toko Musik · Choukai": [71.8, 0, 10.8, 21.5], "Game Center": [40.3, 1.5, 7.3, 11.5], "Gang ramen": [23.6, 4.2, 8.4, 23], "Department store": [70.3, 23.4, 13.7, 29.5], "Pos polisi": [68.4, 69.5, 5.4, 10.5] },
   shinjuku: { "Stasiun Shinjuku": [1.5, 71.5, 31.5, 21.5], "Halte bus": [57, 79, 13.5, 7.2], "Gerbang Kabukicho": [44, 52.2, 12, 5.8], "Bioskop naga": [43.3, 8.2, 13.4, 29], "Kucing raksasa": [68.5, 4.6, 12.3, 27], "Gang kenangan": [1.2, 36, 32.7, 12.5], "Golden Gai · Kaiwa": [61.8, 51, 38, 11.7], "Toko Buku · Rangkuman": [57.6, 2, 8, 22], "Toko elektronik": [84, 7.5, 12.2, 23.5], "Menara kembar": [1.5, 0, 14.8, 31], "Pos polisi": [38.5, 75, 6.5, 10] },
   haneda: { "Halte bus": [11.7, 69.3, 13.9, 10.5], "Kedatangan": [19, 58.6, 13, 7], "Masuk lobi Penerbangan": [34.2, 56.8, 31.8, 8.5], "Keberangkatan": [68, 58.6, 13.2, 7], "Stasiun monorel": [0, 56.8, 11, 7.5], "Taksi": [58.6, 75.8, 16.9, 9.5] },

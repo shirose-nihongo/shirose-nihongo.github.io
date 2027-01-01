@@ -1,10 +1,10 @@
 /* MAIN · JALAN — mode 3D Dunia: peta yang sama dilihat dari belakang karakter (atau dari matanya, atau dari atas).
  * Posisi pemain, warga, tombol, dan dialog tetap milik dunia.js (W.pos dalam persen gambar); modul ini hanya menggambar dan menggerakkan W.pos.
  * Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270101e";
-import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270101e";
+import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270113d";
+import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270113d";
 import { warga3D } from "./karakter-warga.js?v=20270109f";
-import { JP, labelId } from "./dunia-label.js?v=20270101e";
+import { JP, labelId } from "./dunia-label.js?v=20270113d";
 
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
 const LAYANG = new Set(["hitodama", "karakasa"]);   // monster yang melayang
@@ -29,7 +29,7 @@ function padat(P) {
   const no = (x, y, z) => { const i = Math.floor(x * H + N / 2), j = Math.floor(y * H + 4), k = Math.floor(z * H + N / 2); return i < 0 || k < 0 || j < 0 || i >= N || k >= N || j >= T ? -1 : (k * N + i) * T + j; };
   for (let i = 0; i < ix.length; i += 3) {
     A.fromBufferAttribute(p, ix[i]).multiplyScalar(s); B.fromBufferAttribute(p, ix[i + 1]).multiplyScalar(s); C.fromBufferAttribute(p, ix[i + 2]).multiplyScalar(s); if (Math.min(A.y, B.y, C.y) > 18) continue;
-    e1.subVectors(B, A); e2.subVectors(C, A); const pj = Math.max(e1.length(), e2.length(), B.distanceTo(C)), luas = q.crossVectors(e1, e2).length(); if (luas / (pj || 1) < tipis) continue; const datar = Math.abs(q.y) > luas * .8, dasar = datar ? P.tinggi((A.x + B.x + C.x) / 3, (A.z + B.z + C.z) / 3) : 0, batas = rg ? .4 : dasar + (P.air != null && dasar < P.air ? 4.5 : 1.1);
+    e1.subVectors(B, A); e2.subVectors(C, A); const pj = Math.max(e1.length(), e2.length(), B.distanceTo(C)), luas = q.crossVectors(e1, e2).length(); if (luas / (pj || 1) < tipis) continue; const datar = Math.abs(q.y) > luas * .8, dasar = datar ? P.tinggi((A.x + B.x + C.x) / 3, (A.z + B.z + C.z) / 3) : 0, batas = rg ? .4 : dasar < -2.1 * (P.skala || 1) ? .9 : dasar + (P.air != null && dasar < P.air ? 4.5 : 1.1);   // jurang dalam: jembatannya setinggi jalan
     const n = Math.min(400, Math.ceil(pj / langkah)); for (let u = 0; u <= n; u++) for (let w = 0; w <= n - u; w++) { if (datar) { const y = A.y + (e1.y * u + e2.y * w) / n, i2 = Math.floor((A.x + (e1.x * u + e2.x * w) / n) * H + N / 2), k2 = Math.floor((A.z + (e1.z * u + e2.z * w) / n) * H + N / 2); if (y < batas && i2 >= 0 && k2 >= 0 && i2 < N && k2 < N && y > lantai[k2 * N + i2]) lantai[k2 * N + i2] = y; } const k = no(A.x + (e1.x * u + e2.x * w) / n, A.y + (e1.y * u + e2.y * w) / n, A.z + (e1.z * u + e2.z * w) / n); if (k >= 0) isi[k] = 1; }
   }
   const bebas = (a, d, jauh, buka) => {   // buka: dinding depan & langit-langit ruangan boleh ditembus (disembunyikan)
