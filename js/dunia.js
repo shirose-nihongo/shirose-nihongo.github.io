@@ -10,7 +10,7 @@ import { lengkapi } from "./dunia-kosakata.js?v=20270111a";   // kartu untuk sem
 import { charSvg } from "./chibi.js";
 import { Musik } from "./musik.js?v=20261229gb1";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, pakai3D, GRID } from "./dunia-rintangan.js?v=20270111a";
+import { terhalang, carijalan, bebas, pakai3D, koreksi3D, GRID } from "./dunia-rintangan.js?v=20270111b";
 import { DEPAN } from "./dunia-kyoto.js?v=20270111a";   // benda depan dari model Blender
 import { LANGKAH } from "./dunia-langkah.js?v=20270111a";   // petak yang menghalangi jalan
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
@@ -59,7 +59,7 @@ import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270109f";   // mode I
 import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270111a";
 import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi } from "./dunia-aksi.js?v=20270111a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270111a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -1696,12 +1696,12 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270111a"), import("./main-mesin.js?v=20270111a")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270111b"), import("./main-mesin.js?v=20270111a")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();
     let J = null; try {
-      J = await M.bukaJalan({ wadah, W: w, bilik: Aksi.bilik(id), peta: PETA_3D[id], ruang: !sc.luas, skala: !sc.luas ? SKALA_RUANG : id === "arena" ? SKALA_ARENA : 1, bos: sc.titik.filter(t => t.bos), laut: /^(pelabuhan|pulau)/.test(id), kar: karSaya(), hemat: Grafik.tingkat() === "hemat", malam: suasana().endsWith("-malam"), terhalang: (x, y) => terhalang(id, x, y, true), pintu: sc.titik.filter(t => adaKotak(sc, t)),
+      J = await M.bukaJalan({ wadah, W: w, bilik: Aksi.bilik(id), peta: PETA_3D[id], ruang: !sc.luas, skala: !sc.luas ? SKALA_RUANG : id === "arena" ? SKALA_ARENA : 1, bos: sc.titik.filter(t => t.bos), laut: /^(pelabuhan|pulau)/.test(id), kar: karSaya(), hemat: Grafik.tingkat() === "hemat", malam: suasana().endsWith("-malam"), terhalang: (x, y) => terhalang(id, x, y, true), kisi: (x, y) => !!GRID[id]?.(x, y, true), koreksi: (m) => koreksi3D(id, m), asal: sc.spawn, tujuan: [...sc.titik.filter(t => !t.ky && !t.lihat).map(t => [t.x, t.y]), ...daftarTempat(id, KATA, bebas).filter(a => a.x != null).map(a => [a.bx, a.by])], pintu: sc.titik.filter(t => adaKotak(sc, t)),
         warga: () => [...penjaga, ...w.warga.map((g, i) => ({ id: "dn-w" + i, n: g.n, kunci: g.n + (busanaAda(g.n) ? "-" + wb : ""), kar: () => busanaAda(g.n) ? karBusana(g.n, wb) : lawanNpc(g.n).kar, x: g.x, y: g.y }))], ketuk: (x, y) => w.jalanKe(x, y), bicara: (n) => DN.bicara(n), tutup: () => { wadah.remove(); if (J && w.tiga === J) { w.tiga = null; keluar3D(w); DN.segar3D(); } } });
     } catch (e) { wadah.remove(); throw e; }
     if (W !== w || w.scene !== id) { J.tutup(); return; }
