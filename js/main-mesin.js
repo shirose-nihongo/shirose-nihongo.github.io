@@ -5,11 +5,11 @@ import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
 import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270113b";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
-import * as C from "./character.js?v=20261208a";
+import * as C from "./character.js?v=20270102a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
-import { rangka } from "./karakter-rangka.js?v=20270115a";
-import { furi } from "./dunia-label.js?v=20270115a";
-import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { rangka } from "./karakter-rangka.js?v=20270116a";
+import { furi } from "./dunia-label.js?v=20270116a";
+import * as Suara from "./dunia-suara.js?v=20270102a";
 import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
 import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem4";
 export { THREE };
@@ -18,7 +18,7 @@ export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const jepit = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), campur = (a, b, t) => a + (b - a) * t, acak = (a = 1, b) => b == null ? Math.random() * a : a + Math.random() * (b - a);
 export const licin = (t) => { t = jepit(t); return t * t * (3 - 2 * t); };
 export const pilihAcak = (l) => l[Math.floor(Math.random() * l.length)];
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const FURI = /([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu;
 export const polos = (s) => s.replace(FURI, "$1"), kana = (s) => s.replace(FURI, "$2");
 export const ucapkan = (jp) => Suara.putar(Suara.kunci(polos(jp)), kana(jp));
@@ -71,8 +71,8 @@ body:has(#dn-main) :is(.dn-hp,.dn-tawar){display:none}
 
 /* ---------- bunyi sintetis (ketukan, nada, desis) ---------- */
 let ac = null;
-const konteks = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; };
-const senyap = () => localStorage.getItem("shirose-dunia-suara") === "0" || window.Musik?.aktif?.() === false;
+export const konteks = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; };
+export const senyap = () => localStorage.getItem("shirose-dunia-suara") === "0" || window.Musik?.aktif?.() === false;
 export const bunyi = {
   nada(f, lama = .25, jenis = "triangle", keras = .16, geser = 0) { const a = !senyap() && konteks(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = jenis; o.frequency.setValueAtTime(f, t); if (geser) o.frequency.exponentialRampToValueAtTime(Math.max(20, f * geser), t + lama); g.gain.setValueAtTime(keras, t); g.gain.exponentialRampToValueAtTime(.0008, t + lama); o.connect(g).connect(a.destination); o.start(t); o.stop(t + lama + .02); },
   desis(lama = .2, f = 2000, keras = .12, q = .8) { const a = !senyap() && konteks(); if (!a) return; const n = Math.max(1, a.sampleRate * lama | 0), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = a.createBufferSource(), p = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; p.type = "bandpass"; p.frequency.value = f; p.Q.value = q; g.gain.value = keras; s.connect(p).connect(g).connect(a.destination); s.start(); },

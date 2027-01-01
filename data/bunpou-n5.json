@@ -102,7 +102,7 @@
   "rumus": [
    "KK / KSい bentuk sopan + か",
    "KB / KSな (batang) + ですか",
-   "Biasa: KK / KS bentuk biasa + か (nada naik)"
+   "Biasa: KK / KS biasa + か (nada naik)"
   ],
   "contoh": "これは 本[ほん]ですか。",
   "arti_contoh": "Apakah ini buku?",
@@ -218,8 +218,8 @@
   "arti": "Nominalisasi の + は (yang ...)",
   "penjelasan": "の mengubah kalimat menjadi kata benda 'yang ...', lalu は menjadikannya topik.",
   "rumus": [
-   "KK bentuk biasa + の + は",
-   "KK bentuk biasa + の + が + すき / じょうず"
+   "KK biasa + の + は",
+   "KK biasa + の + が + すき / じょうず"
   ],
   "kk": [
    "jisho",
@@ -236,7 +236,7 @@
   "arti": "Penegasan / minta penjelasan (〜んです)",
   "penjelasan": "んです dipakai untuk meminta atau memberi alasan atau penjelasan. Lebih akrab daripada のです.",
   "rumus": [
-   "KK / KSい bentuk biasa + んです",
+   "KK / KSい biasa + んです",
    "KSな / KB + なんです"
   ],
   "kk": [
@@ -254,7 +254,7 @@
   "arti": "Mungkin ... (dugaan biasa)",
   "penjelasan": "だろう adalah bentuk biasa dari でしょう, menyatakan dugaan.",
   "rumus": [
-   "KK / KSい bentuk biasa + だろう",
+   "KK / KSい biasa + だろう",
    "KB / KSな + だろう"
   ],
   "kk": [
@@ -380,8 +380,8 @@
   "arti": "Sedang ...; (kondisi berlangsung)",
   "penjelasan": "ている menyatakan kegiatan sedang berlangsung. Bentuk sopan: ています.",
   "rumus": [
-   "KK bentuk て + いる",
-   "KK bentuk て + います (sopan)"
+   "KKて + いる",
+   "KKて + います (sopan)"
   ],
   "kk": [
    "te"
@@ -463,7 +463,7 @@
   "arti": "Suka melakukan ...",
   "penjelasan": "の menjadikan kalimat sebagai kata benda; が + すき menyatakan suka.",
   "rumus": [
-   "KK bentuk kamus + の + が + すき",
+   "KKる + の + が + すき",
    "KB + が + すき"
   ],
   "kk": [
@@ -473,14 +473,14 @@
   "arti_contoh": "Saya suka bermain sepak bola."
  },
  {
-  "pola": "KK[て]もいい",
-  "kata": "KK[て]もいい",
-  "kana": "KK[て]もいい",
+  "pola": "KKて + もいい",
+  "kata": "てもいい",
+  "kana": "てもいい",
   "arti": "Boleh ... (meminta izin)",
   "penjelasan": "Dipakai untuk meminta atau memberi izin.",
   "rumus": [
-   "KK bentuk て + も + いい",
-   "KK bentuk て + も + いいですか"
+   "KKて + も + いい",
+   "KKて + も + いいですか"
   ],
   "kk": [
    "te"
@@ -541,14 +541,14 @@
   "arti_contoh": "Itu cantik (dulu)."
  },
  {
-  "pola": "kata kerja[た]",
-  "kata": "kata kerja[た]",
-  "kana": "kata kerja[た]",
+  "pola": "KKた (bentuk lampau)",
+  "kata": "KKた (bentuk lampau)",
+  "kana": "KKた (bentuk lampau)",
   "arti": "Telah ... (bentuk lampau biasa)",
   "penjelasan": "Bentuk た menyatakan perbuatan yang sudah dilakukan.",
   "rumus": [
-   "KK bentuk た",
-   "KK bentuk た + (sopan: ました)",
+   "KKた",
+   "Sopan: KKました",
    "Cara bentuk た: lihat tabel perubahan kata kerja"
   ],
   "kk": [
@@ -564,8 +564,8 @@
   "arti": "Sudah ... / lagi (もう)",
   "penjelasan": "もう + lampau = sudah. もう + negatif = tidak lagi.",
   "rumus": [
-   "もう + KK bentuk た (ました)",
-   "もう + KK bentuk ない"
+   "もう + KKた (ました)",
+   "もう + KKない"
   ],
   "kk": [
    "ta",
@@ -610,7 +610,7 @@
   "penjelasan": "から menyatakan alasan. Alasan diletakkan di depan.",
   "rumus": [
    "Klausa (alasan) + から、+ klausa (hasil)",
-   "KK / KS bentuk biasa + から"
+   "KK / KS biasa + から"
   ],
   "kk": [
    "jisho",
@@ -627,8 +627,8 @@
   "arti": "Walaupun ... juga boleh",
   "penjelasan": "〜てもいい: 'boleh / tidak apa-apa walaupun ...'. Dengan KS: く + てもいい.",
   "rumus": [
-   "KK bentuk て + もいい",
-   "KSい (く) + てもいい",
+   "KKて + もいい",
+   "KSい (buang い) + くてもいい",
    "KB / KSな + でもいい"
   ],
   "kk": [
@@ -651,13 +651,13 @@
   "arti_contoh": "Orang itu adalah Tom."
  },
  {
-  "pola": "KK + にいく",
-  "kata": "KK + にいく",
-  "kana": "KK + にいく",
+  "pola": "KKます + に行[い]く",
+  "kata": "KKます + に行く",
+  "kana": "KKます + に行く",
   "arti": "Pergi untuk ... (tujuan)",
   "penjelasan": "Bentuk ます dicoret + に menyatakan tujuan perjalanan.",
   "rumus": [
-   "KK bentuk ます dicoret + に + 行[い]く / 来[く]る",
+   "KKます (buang ます) + に + 行[い]く / 来[く]る",
    "KB (kegiatan) + に + 行[い]く"
   ],
   "kk": [
@@ -693,13 +693,13 @@
   "arti_contoh": "Tadi bukan apel."
  },
  {
-  "pola": "kata kerja[ない]",
-  "kata": "kata kerja[ない]",
-  "kana": "kata kerja[ない]",
+  "pola": "KKない (bentuk negatif)",
+  "kata": "KKない (bentuk negatif)",
+  "kana": "KKない (bentuk negatif)",
   "arti": "Tidak ...(bentuk ない)",
   "penjelasan": "Bentuk ない menyatakan negatif biasa kata kerja.",
   "rumus": [
-   "KK bentuk ない",
+   "KKない",
    "Sopan: ません",
    "Cara bentuk ない: lihat tabel perubahan kata kerja"
   ],
@@ -729,7 +729,7 @@
   "arti": "Sebelum ... (まえに)",
   "penjelasan": "〜まえに: kegiatan di belakang berlangsung sebelum kegiatan di depan. KK selalu bentuk kamus.",
   "rumus": [
-   "KK bentuk kamus + 前[まえ]に",
+   "KKる + 前[まえ]に",
    "KB + の + 前[まえ]に",
    "Jumlah waktu + 前[まえ]に"
   ],
@@ -746,7 +746,7 @@
   "arti": "Tetapi; walaupun (けれども)",
   "penjelasan": "けれども menyatakan kontras. Bentuk akrab: けど.",
   "rumus": [
-   "KK / KS bentuk biasa + けれども",
+   "KK / KS biasa + けれども",
    "KB / KSな (batang) + だけれども"
   ],
   "kk": [
@@ -804,9 +804,9 @@
   "arti_contoh": "Menjadi sulit."
  },
  {
-  "pola": "[kata benda]+まで",
-  "kata": "[kata benda]+まで",
-  "kana": "[kata benda]+まで",
+  "pola": "KB + まで",
+  "kata": "KB + まで",
+  "kana": "KB + まで",
   "arti": "Sampai (まで)",
   "penjelasan": "まで menandai batas akhir tempat atau waktu.",
   "rumus": [
@@ -823,7 +823,7 @@
   "arti": "Ingin melakukan ...",
   "penjelasan": "たい menyatakan keinginan melakukan sesuatu. Berperilaku seperti KSい.",
   "rumus": [
-   "KK bentuk ます dicoret + たい",
+   "KKます (buang ます) + たい",
    "Negatif: たくない / lampau: たかった"
   ],
   "kk": [
@@ -839,8 +839,8 @@
   "arti": "Tolong ... (meminta)",
   "penjelasan": "〜てください: meminta orang melakukan sesuatu.",
   "rumus": [
-   "KK bentuk て + ください",
-   "KK bentuk て + くださいませんか (lebih sopan)"
+   "KKて + ください",
+   "KKて + くださいませんか (lebih sopan)"
   ],
   "kk": [
    "te"
@@ -856,7 +856,7 @@
   "penjelasan": "くらい dipakai untuk perkiraan jumlah, waktu, atau tingkat.",
   "rumus": [
    "Jumlah / waktu + くらい / ぐらい",
-   "KK bentuk biasa + くらい"
+   "KK biasa + くらい"
   ],
   "kk": [
    "jisho",
@@ -873,7 +873,7 @@
   "arti": "Karena (ので)",
   "penjelasan": "ので menyatakan alasan secara objektif dan lebih lembut dari から.",
   "rumus": [
-   "KK / KSい bentuk biasa + ので",
+   "KK / KSい biasa + ので",
    "KB / KSな (batang) + なので"
   ],
   "kk": [
@@ -891,7 +891,7 @@
   "arti": "Pernah ... (pengalaman)",
   "penjelasan": "〜たことがある menyatakan pengalaman pernah melakukan sesuatu.",
   "rumus": [
-   "KK bentuk た + ことがある",
+   "KKた + ことがある",
    "Sopan: たことがあります"
   ],
   "kk": [
@@ -907,7 +907,7 @@
   "arti": "Setelah ... (てから)",
   "penjelasan": "〜てから: kegiatan di belakang dilakukan setelah kegiatan di depan selesai.",
   "rumus": [
-   "KK bentuk て + から",
+   "KKて + から",
    "Bentuk て: lihat tabel perubahan kata kerja"
   ],
   "kk": [
@@ -923,7 +923,7 @@
   "arti": "Tolong jangan ...",
   "penjelasan": "〜ないでください: meminta orang tidak melakukan sesuatu.",
   "rumus": [
-   "KK bentuk ない + で + ください",
+   "KKない + で + ください",
    "Cara bentuk ない: lihat tabel perubahan kata kerja"
   ],
   "kk": [
@@ -939,7 +939,7 @@
   "arti": "Jangan ...! (larangan kasar)",
   "penjelasan": "KK kamus + な = larangan kasar. Dipakai antar teman atau saat darurat.",
   "rumus": [
-   "KK bentuk kamus + な",
+   "KKる + な",
    "例[れい]: 行[い]くな!  食[た]べるな!"
   ],
   "kk": [
@@ -955,8 +955,8 @@
   "arti": "Tidak boleh ... (〜てはいけない)",
   "penjelasan": "〜てはいけません menyatakan larangan atau aturan. Bentuk lisan akrab: 〜ちゃだめ.",
   "rumus": [
-   "KK bentuk て + は + いけません",
-   "Lisan: KK bentuk て + ちゃ + だめ"
+   "KKて + は + いけません",
+   "Lisan: KKて + ちゃ + だめ"
   ],
   "kk": [
    "te"
@@ -971,8 +971,8 @@
   "arti": "Sebaiknya ... (saran)",
   "penjelasan": "〜たほうがいい menyarankan melakukan sesuatu.",
   "rumus": [
-   "KK bentuk た + ほうがいい",
-   "Negatif: KK bentuk ない + ほうがいい"
+   "KKた + ほうがいい",
+   "Negatif: KKない + ほうがいい"
   ],
   "kk": [
    "ta",
@@ -988,7 +988,7 @@
   "arti": "Sebaiknya jangan ...",
   "penjelasan": "〜ないほうがいい: menyarankan agar tidak melakukan sesuatu.",
   "rumus": [
-   "KK bentuk ない + ほうがいい"
+   "KKない + ほうがいい"
   ],
   "kk": [
    "nai"
@@ -1003,7 +1003,7 @@
   "arti": "Mari ...! (ajakan sopan)",
   "penjelasan": "〜ましょう mengajak lawan bicara melakukan sesuatu bersama.",
   "rumus": [
-   "KK bentuk ます dicoret + ましょう",
+   "KKます (buang ます) + ましょう",
    "Biasa: bentuk volisional 意向[いこう]形[けい]"
   ],
   "kk": [
@@ -1034,7 +1034,7 @@
   "penjelasan": "まだ + KK/KS = masih. まだ + negatif = belum.",
   "rumus": [
    "まだ + KK / KS",
-   "まだ + KK bentuk ない / ていません"
+   "まだ + KKない / ていません"
   ],
   "kk": [
    "nai"
@@ -1062,7 +1062,7 @@
   "arti": "Harus ... (percakapan)",
   "penjelasan": "なくちゃ / なきゃ adalah bentuk lisan dari なければならない 'harus'.",
   "rumus": [
-   "KK bentuk ない (buang い) + くちゃ / きゃ",
+   "KKない (buang い) + くちゃ / きゃ",
    "Penuh: 〜なくてはいけない / 〜なければならない"
   ],
   "kk": [
@@ -1078,7 +1078,7 @@
   "arti": "Bagaimana kalau kita ...? (tawaran)",
   "penjelasan": "〜ましょうか menawarkan bantuan atau mengajak dengan lembut.",
   "rumus": [
-   "KK bentuk ます dicoret + ましょうか"
+   "KKます (buang ます) + ましょうか"
   ],
   "kk": [
    "masu"
@@ -1093,7 +1093,7 @@
   "arti": "Terlalu ...",
   "penjelasan": "すぎる menyatakan 'melampaui batas'. Diperlakukan seperti KK2.",
   "rumus": [
-   "KK bentuk ます dicoret + すぎる",
+   "KKます (buang ます) + すぎる",
    "KSい (buang い) + すぎる",
    "KSな (batang) + すぎる"
   ],
@@ -1110,7 +1110,7 @@
   "arti": "Pandai dalam ...",
   "penjelasan": "のがじょうず: pandai melakukan sesuatu.",
   "rumus": [
-   "KK bentuk kamus + の + が + 上手[じょうず]です",
+   "KKる + の + が + 上手[じょうず]です",
    "KB + が + 上手[じょうず]です"
   ],
   "kk": [
@@ -1139,7 +1139,7 @@
   "arti": "Melakukan ini dan itu (contoh kegiatan)",
   "penjelasan": "〜たり〜たりする menyebut beberapa kegiatan sebagai contoh.",
   "rumus": [
-   "KK bentuk た + り + KK bentuk た + り + する",
+   "KKた + り + KKた + り + する",
    "KS / KB + だったり + ..."
   ],
   "kk": [
@@ -1155,8 +1155,8 @@
   "arti": "Berencana ...",
   "penjelasan": "つもりだ menyatakan niat atau rencana.",
   "rumus": [
-   "KK bentuk kamus + つもりだ",
-   "KK bentuk ない + つもりだ (berencana tidak)"
+   "KKる + つもりだ",
+   "KKない + つもりだ (berencana tidak)"
   ],
   "kk": [
    "jisho",
@@ -1184,7 +1184,7 @@
   "arti": "Maukah ...? (ajakan)",
   "penjelasan": "〜ませんか mengajak dengan sopan.",
   "rumus": [
-   "KK bentuk ます dicoret + ませんか"
+   "KKます (buang ます) + ませんか"
   ],
   "kk": [
    "masu"
@@ -1199,7 +1199,7 @@
   "arti": "Belum ...",
   "penjelasan": "まだ〜ていません: belum melakukan.",
   "rumus": [
-   "まだ + KK bentuk て + いません"
+   "まだ + KKて + いません"
   ],
   "kk": [
    "te"
@@ -1226,7 +1226,7 @@
   "arti": "Buruk dalam ...",
   "penjelasan": "のがへた: tidak pandai melakukan sesuatu.",
   "rumus": [
-   "KK bentuk kamus + の + が + 下手[へた]だ",
+   "KKる + の + が + 下手[へた]だ",
    "KB + が + 下手[へた]だ"
   ],
   "kk": [
@@ -1236,14 +1236,14 @@
   "arti_contoh": "Saya buruk dalam bermain catur."
  },
  {
-  "pola": "がある + kata benda",
-  "kata": "がある + kata benda",
-  "kana": "がある + kata benda",
+  "pola": "KB1 がある KB2",
+  "kata": "KB1 がある KB2",
+  "kana": "KB1 がある KB2",
   "arti": "... yang ada ... (menerangkan benda)",
   "penjelasan": "Kalimat dengan ある dipakai sebagai keterangan kata benda di belakangnya.",
   "rumus": [
    "KB1 + が + ある + KB2",
-   "KK bentuk biasa + KB (menerangkan benda)"
+   "KK biasa + KB (menerangkan benda)"
   ],
   "kk": [
    "jisho",
@@ -1261,7 +1261,7 @@
   "penjelasan": "と mengutip ucapan atau pikiran.",
   "rumus": [
    "Kutipan + と + 言[い]う / 思[おも]う",
-   "KK bentuk biasa + と + 言[い]う / 思[おも]う"
+   "KK biasa + と + 言[い]う / 思[おも]う"
   ],
   "kk": [
    "jisho",
@@ -1272,13 +1272,13 @@
   "arti_contoh": "Dia bilang, 'Boleh dilihat.'"
  },
  {
-  "pola": "kata kerja[た] + kata benda",
-  "kata": "kata kerja[た] + kata benda",
-  "kana": "kata kerja[た] + kata benda",
+  "pola": "KKた + KB",
+  "kata": "KKた + KB",
+  "kana": "KKた + KB",
   "arti": "KK bentuk た + KB (menerangkan benda)",
   "penjelasan": "Bentuk た dipakai langsung sebelum kata benda untuk menerangkan benda itu.",
   "rumus": [
-   "KK bentuk た + KB",
+   "KKた + KB",
    "例[れい]: 勉強[べんきょう]した 生徒[せいと]"
   ],
   "kk": [
@@ -1294,7 +1294,7 @@
   "arti": "Kutipan lisan: って (= と)",
   "penjelasan": "って adalah bentuk lisan dari と untuk mengutip.",
   "rumus": [
-   "KK / KS bentuk biasa + って + 言[い]う / 思[おも]う",
+   "KK / KS biasa + って + 言[い]う / 思[おも]う",
    "KB / KSな + だって + 言[い]う"
   ],
   "contoh": "彼[かれ]は「 彼女[かのじょ]が 綺麗[きれい]になった」って 言[い]った。",
@@ -1319,13 +1319,13 @@
   "arti_contoh": "Tidak usah, terima kasih."
  },
  {
-  "pola": "KK + まで",
-  "kata": "KK + まで",
-  "kana": "KK + まで",
+  "pola": "KKる + まで",
+  "kata": "KKる + まで",
+  "kana": "KKる + まで",
   "arti": "Sampai ... (kegiatan berlangsung)",
   "penjelasan": "〜まで: sampai kegiatan lain terjadi.",
   "rumus": [
-   "KK bentuk kamus + まで",
+   "KKる + まで",
    "KB + まで"
   ],
   "kk": [
@@ -1341,7 +1341,7 @@
   "arti": "Tetapi (けど・だけど)",
   "penjelasan": "けど adalah bentuk lisan dari けれども 'tetapi'.",
   "rumus": [
-   "KK / KS bentuk biasa + けど",
+   "KK / KS biasa + けど",
    "KB / KSな + だけど"
   ],
   "kk": [
@@ -1353,13 +1353,13 @@
   "arti_contoh": "Praktis, tetapi mahal."
  },
  {
-  "pola": "kata kerja[て]",
-  "kata": "kata kerja[て]",
-  "kana": "kata kerja[て]",
+  "pola": "KKて (bentuk sambung)",
+  "kata": "KKて (bentuk sambung)",
+  "kana": "KKて (bentuk sambung)",
   "arti": "Bentuk て kata kerja",
   "penjelasan": "Bentuk て dipakai menyambung kegiatan, meminta, dan membentuk banyak pola (〜ている, 〜てもいい).",
   "rumus": [
-   "KK bentuk て: lihat tabel perubahan kata kerja",
+   "KKて: lihat tabel perubahan kata kerja",
    "KK1: う・つ・る → って / む・ぬ・ぶ → んで / く → いて / ぐ → いで / す → して",
    "KK2: buang る + て"
   ],
@@ -1428,7 +1428,7 @@
   "penjelasan": "すき 'suka', KSな. Objek dengan が.",
   "rumus": [
    "KB + が + 好[す]きです",
-   "KK bentuk kamus + の + が + 好[す]きです"
+   "KKる + の + が + 好[す]きです"
   ],
   "kk": [
    "jisho"
@@ -1456,7 +1456,7 @@
   "penjelasan": "何[なん]か 'sesuatu' (tanya), 何[なん]も + negatif 'tidak ada apa pun'.",
   "rumus": [
    "何[なん]か + KK / ありますか",
-   "何[なん]も + KK bentuk ない"
+   "何[なん]も + KKない"
   ],
   "kk": [
    "nai"
@@ -1465,9 +1465,9 @@
   "arti_contoh": "Apakah saya melakukan sesuatu yang tidak menyenangkan?"
  },
  {
-  "pola": "kata sifat + の(は)",
-  "kata": "kata sifat + の(は)",
-  "kana": "kata sifat + の(は)",
+  "pola": "KS + の(は)",
+  "kata": "KS + の(は)",
+  "kana": "KS + の(は)",
   "arti": "KS + の: 'yang ...' (pengganti benda)",
   "penjelasan": "の menggantikan benda yang sudah jelas: 'yang ...'.",
   "rumus": [
@@ -1479,9 +1479,9 @@
   "arti_contoh": "Yang baru adalah mobilnya."
  },
  {
-  "pola": "の - Prokata benda 'one'",
-  "kata": "の - Prokata benda 'one'",
-  "kana": "の - Prokata benda 'one'",
+  "pola": "KB + の (pengganti benda)",
+  "kata": "KB + の (pengganti benda)",
+  "kana": "KB + の (pengganti benda)",
   "arti": "の sebagai pengganti benda (milik)",
   "penjelasan": "の di akhir menggantikan kata benda yang sudah jelas ('punya ...').",
   "rumus": [
@@ -1498,7 +1498,7 @@
   "penjelasan": "Seri: だれか・どこか (ada) dan だれも・どこにも (tidak ada).",
   "rumus": [
    "だれか / どこか / 何[なん]か",
-   "だれも / どこにも / 何[なん]も + KK bentuk ない"
+   "だれも / どこにも / 何[なん]も + KKない"
   ],
   "kk": [
    "nai"
@@ -1565,7 +1565,7 @@
   "arti": "Kebiasaan (ている)",
   "penjelasan": "ている juga menyatakan kegiatan yang berulang atau kebiasaan.",
   "rumus": [
-   "Keterangan waktu + KK bentuk て + いる",
+   "Keterangan waktu + KKて + いる",
    "例[れい]: 毎週[まいしゅう] 行[い]っている"
   ],
   "kk": [
@@ -1575,9 +1575,9 @@
   "arti_contoh": "Setiap Jumat malam saya pergi ke supermarket."
  },
  {
-  "pola": "kata sifat[て]・kata benda[て]",
-  "kata": "kata sifat[て]・kata benda[て]",
-  "kana": "kata sifat[て]・kata benda[て]",
+  "pola": "KSて・KBで",
+  "kata": "KSて・KBで",
+  "kana": "KSて・KBで",
   "arti": "KS bentuk て (menyambung)",
   "penjelasan": "KSい: buang い + くて. KSな / KB: で. Dipakai menyambung sifat.",
   "rumus": [
@@ -1588,13 +1588,13 @@
   "arti_contoh": "Baru → baru dan ..."
  },
  {
-  "pola": "kata kerja[て] + tindakan kedua",
-  "kata": "kata kerja[て] + tindakan kedua",
-  "kana": "kata kerja[て] + tindakan kedua",
+  "pola": "KKて、KK (berurutan)",
+  "kata": "KKて、KK (berurutan)",
+  "kana": "KKて、KK (berurutan)",
   "arti": "KK bentuk て: kegiatan berurutan",
   "penjelasan": "Bentuk て menyambung kegiatan yang terjadi berurutan.",
   "rumus": [
-   "KK1 bentuk て + KK2 bentuk て + ... + KK akhir",
+   "KKて + KKて + ... + KK akhir",
    "Bentuk て: lihat tabel perubahan kata kerja"
   ],
   "kk": [
@@ -1604,9 +1604,9 @@
   "arti_contoh": "Makan malam lalu sikat gigi."
  },
  {
-  "pola": "kata sifat[て] + tindakan kedua",
-  "kata": "kata sifat[て] + tindakan kedua",
-  "kana": "kata sifat[て] + tindakan kedua",
+  "pola": "KSて + KS",
+  "kata": "KSて + KS",
+  "kana": "KSて + KS",
   "arti": "KS bentuk て: menyambung dua sifat",
   "penjelasan": "Menyambung dua sifat atau keadaan: 'dan'.",
   "rumus": [
@@ -1623,7 +1623,7 @@
   "arti": "Sambil ...",
   "penjelasan": "ながら: dua kegiatan berlangsung bersamaan oleh pelaku yang sama; kegiatan utama di belakang.",
   "rumus": [
-   "KK bentuk ます dicoret + ながら + KK",
+   "KKます (buang ます) + ながら + KK",
    "例[れい]: 音楽[おんがく]を 聞[き]きながら 勉強[べんきょう]する"
   ],
   "kk": [
@@ -1667,7 +1667,7 @@
   "arti": "Mudah ...",
   "penjelasan": "やすい: sesuatu mudah dilakukan atau mudah terjadi. Berperilaku seperti KSい.",
   "rumus": [
-   "KK bentuk ます dicoret + やすい",
+   "KKます (buang ます) + やすい",
    "Negatif: やすくない / lampau: やすかった",
    "例[れい]: 書[か]きやすい ペン / 壊[こわ]れやすい"
   ],
@@ -1732,7 +1732,7 @@
   "arti": "Mulai ...",
   "penjelasan": "はじめる: awal sebuah kegiatan.",
   "rumus": [
-   "KK bentuk ます dicoret + はじめる",
+   "KKます (buang ます) + はじめる",
    "Sopan: はじめます",
    "Lawan: おわる / つづける"
   ],
@@ -1776,7 +1776,7 @@
   "arti": "Kalau memang ... (kalau begitu)",
   "penjelasan": "なら: menanggapi topik yang dibawa lawan bicara atau kondisi yang ditetapkan.",
   "rumus": [
-   "KK / KSい bentuk biasa + なら",
+   "KK / KSい biasa + なら",
    "KB / KSな + なら",
    "例[れい]: 行[い]くなら 早[はや]く 行[い]って"
   ],
@@ -1802,7 +1802,7 @@
   "arti": "Kelihatannya akan ...",
   "penjelasan": "そう: dugaan dari penampilan atau tanda yang terlihat langsung.",
   "rumus": [
-   "KK bentuk ます dicoret + そう",
+   "KKます (buang ます) + そう",
    "KSい (buang い) + そう / KSな (batang) + そう",
    "Khusus: いい → よさそう / ない → なさそう"
   ],

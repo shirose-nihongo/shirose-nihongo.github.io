@@ -1,11 +1,11 @@
 /* MAIN · JALAN — mode 3D Dunia: peta yang sama dilihat dari belakang karakter (atau dari matanya, atau dari atas).
  * Posisi pemain, warga, tombol, dan dialog tetap milik dunia.js (W.pos dalam persen gambar); modul ini hanya menggambar dan menggerakkan W.pos.
  * Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270115a";
-import { pasangPetak } from "./main-petak.js?v=20270115a";
-import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270115a";
-import { warga3D } from "./karakter-warga.js?v=20270109f";
-import { JP, labelId } from "./dunia-label.js?v=20270115a";
+import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270116a";
+import { pasangPetak } from "./main-petak.js?v=20270116a";
+import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270116a";
+import { warga3D } from "./karakter-warga.js?v=20270102a";
+import { JP, labelId } from "./dunia-label.js?v=20270116a";
 
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
 const LAYANG = new Set(["hitodama", "karakasa"]);   // monster yang melayang

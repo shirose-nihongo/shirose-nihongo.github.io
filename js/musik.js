@@ -218,6 +218,7 @@ const pilihan = () => PILIHAN.some(l => l.id === P.lagu) ? P.lagu : null;
 export const Musik = {
   lobi, tempur, tema(id) { tutupPeta(); pilihLagu(id); }, sfx, hampir, halaman, peta, tutupPeta, berhenti() { dunia = null; suasana(null); berhenti(); hentiFile(); }, aktif: () => P.aktif, vol: () => P.vol,
   setAktif(b) { P.aktif = !!b; simpan(); if (master) master.gain.linearRampToValueAtTime(P.aktif ? P.vol : 0, ctx.currentTime + 0.3); if (mau) { if (P.aktif) bukaFile(); else matikan(); } suasana(); },
+  hening(b) { diam = !!b; aturBus(.4); if (master && mode) master.gain.linearRampToValueAtTime(P.aktif && !diam ? P.vol : 0, ctx.currentTime + .4); },
   daftar: PILIHAN, lagu: pilihan,
   setLagu(id) { P.lagu = id; if (mau === "belajar") kini = null; Musik.setAktif(true); if (!mau) halaman(); },
   setVol(v) { P.vol = Math.max(0, Math.min(1, v)); simpan(); if (master && P.aktif) master.gain.linearRampToValueAtTime(P.vol, ctx.currentTime + 0.1); aturBus(); },
@@ -285,9 +286,10 @@ const ambil = async (n) => {
   const r = await fetch("./assets/musik/" + n + ".mp3"); if (!r.ok) throw new Error(n + " " + r.status);
   const d = await r.arrayBuffer(); return new Promise((ok, no) => ctx.decodeAudioData(d, ok, no));
 };
+let diam = false;   // karaoke memakai iringannya sendiri: lagu peta didiamkan dulu
 function aturBus(detik = 0.3) {
   if (!bus) return; const t = ctx.currentTime;
-  bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(P.aktif ? P.vol * (tRedup ? 0.08 : 0.75) : 0, t + detik);
+  bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(P.aktif && !diam ? P.vol * (tRedup ? 0.08 : 0.75) : 0, t + detik);
 }
 function matikan() {
   putaran++; kini = null; if (!main) return;

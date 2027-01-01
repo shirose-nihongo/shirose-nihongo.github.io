@@ -131,7 +131,7 @@ async function ensureData() {
       fetch("./data/bjt/reading_bank.json").then(r => r.json()),
       fetch("./data/bjt/listening_bank.json?v=20261227k").then(r => r.json()),
       fetch("./data/bjt/flashcards_index.json?v=20261227o").then(r => r.json()),
-      fetch("./data/bunpou-bjt.json").then(r => r.json()),
+      fetch("./data/bunpou-bjt.json?v=20270101a").then(r => r.json()),
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
       fetch("./data/bjt/level.json").then(r => r.json()),
       fetch("./data/bjt/kelas_kata.json").then(r => r.json()),

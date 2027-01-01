@@ -2,11 +2,11 @@
  * Pemain mendekati bendanya → tombol aksi muncul di bawah → karakter (#dn-me) beranimasi di tempat itu (kelas .ak-* di dunia.css) + satu kalimat Jepang.
  * SCENES tidak ditambah titik: tempat aksi milik modul ini (TEMPAT + benda di KATA), penanda kecilnya ditaruh sendiri di #dn-stage.
  * Daftar lengkap aksi untuk komik: docs/dunia-aksi.md. */
-import { furi } from "./dunia-label.js?v=20270115a";
-import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { furi } from "./dunia-label.js?v=20270116a";
+import * as Suara from "./dunia-suara.js?v=20270102a";
 import { indeksArah } from "./arah.js?v=20261225b";
 
-import { SERU_PETA } from "./dunia-seru-peta.js?v=20270115a";
+import { SERU_PETA } from "./dunia-seru-peta.js?v=20270116a";
 import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229gb1";
 const K = (jp, r, a) => [jp, r, a];
 /* jenis aksi: ikon, tombol, judul (kata kerja Jepang), pose karakter, efek, kalimat, catatan, bunyi (sfx musik.js) */
@@ -79,7 +79,8 @@ export const JENIS = {
   /* hiburan kota (js/main-ramai.js) */
   capit: { wahana: 3, ikon: "🧸", tombol: "Main mesin capit", judul: "クレーンゲーム", kal: K("ぬいぐるみを取[と]りたいです。", "Nuigurumi o toritai desu.", "Saya mau ambil bonekanya."), catatan: "Mesin capit disebut クレーンゲーム atau UFOキャッチャー. Kalau susah, petugas boleh dimintai menggeser hadiahnya." },
   pachinko: { wahana: 3, ikon: "🎰", tombol: "Main pachinko", judul: "パチンコ", kal: K("玉[たま]が入[はい]りました！", "Tama ga hairimashita!", "Bolanya masuk!"), catatan: "Pachinko di Jepang hanya untuk 18 tahun ke atas. Di sini cuma main bola, tanpa uang. Di dunia nyata mudah bikin rugi, jadi tahu batasnya." },
-  karaoke: { wahana: 3, ikon: "🎤", tombol: "Karaoke", judul: "カラオケで歌[うた]う", kal: K("一緒[いっしょ]に歌[うた]いましょう！", "Issho ni utaimashō!", "Ayo nyanyi bareng!"), catatan: "カラオケ = 空[から] (kosong) + オーケストラ (orkestra). Di Jepang biasanya menyewa ruang kecil per jam. Lagu ini 「さくらさくら」, lagu rakyat." },
+  karaoke: { wahana: 3, ikon: "🎤", tombol: "Karaoke", judul: "カラオケで歌[うた]う", kal: K("一緒[いっしょ]に歌[うた]いましょう！", "Issho ni utaimashō!", "Ayo nyanyi bareng!"), catatan: "カラオケ = 空[から] (kosong) + オーケストラ (orkestra). Di Jepang biasanya menyewa ruang kecil per jam. Semua lagu di sini lagu klasik Jepang yang bebas hak cipta." },
+  layanan: { wahana: 3, latar: 1, ikon: "🎀", tombol: "Minta dilayani maid", judul: "メイド喫茶[きっさ]", kal: K("お帰[かえ]りなさいませ！", "Okaerinasaimase!", "Selamat datang kembali! (sambutan khas maid café)"), catatan: "Di maid café tamu dianggap pulang ke rumah: disambut お帰[かえ]りなさいませ, dilepas 行[い]ってらっしゃいませ. Jangan memotret atau menyentuh pelayan tanpa izin." },
   kerja: { wahana: 4, ikon: "💼", tombol: "Kerja: ambilkan barang", judul: "仕事[しごと]をする", kal: K("それを取[と]ってください。", "Sore o totte kudasai.", "Tolong ambilkan itu."), catatan: "「〜を取ってください」 paling sering terdengar di tempat kerja. Jawab dulu 「はい、わかりました」, baru ambil." },
   crossing: { wahana: 3, ikon: "🎬", tombol: "Sinematik Shibuya Crossing", judul: "スクランブル交差点[こうさてん]", kal: K("信号[しんごう]が青[あお]になりました。", "Shingō ga ao ni narimashita.", "Lampunya sudah hijau.") },
   /* hanya di tempat yang bendanya memang ada (js/main-olah.js) */
@@ -398,11 +399,11 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
   const main3D = (s, me, pulang) => {
     if (!bisa3D() || !kar) return false; if (memuat3D) return true; memuat3D = true;
     const w = W(), J = JENIS[s.j], k = s.kal || J.kal, balik = zoom(me), id = w.scene, mulai = Date.now(), tj = s.tj || [s.x, s.y - 4], sudah = () => { memuat3D = false; balik(); };
-    Promise.all([import("./main-mesin.js?v=20270115a"), J.olah ? import("./main-olah.js?v=20270115a") : J.wahana === 4 ? import("./main-kerja.js?v=20270115a") : J.wahana === 3 ? import("./main-ramai.js?v=20270115a") : J.wahana === 2 ? import("./main-seru.js?v=20270115a") : J.wahana ? import("./main-wahana.js?v=20270115a") : import("./main-dekat.js?v=20270115a")]).then(async ([M, G]) => {
+    Promise.all([import("./main-mesin.js?v=20270116a"), J.olah ? import("./main-olah.js?v=20270116a") : J.wahana === 4 ? import("./main-kerja.js?v=20270116a") : J.wahana === 3 ? import("./main-ramai.js?v=20270116a") : J.wahana === 2 ? import("./main-seru.js?v=20270116a") : J.wahana ? import("./main-wahana.js?v=20270116a") : import("./main-dekat.js?v=20270116a")]).then(async ([M, G]) => {
       await new Promise(ok => setTimeout(ok, Math.max(0, 600 - (Date.now() - mulai)))); if (W() !== w || w.scene !== id) return sudah();
       const f = (G.OLAH || G.WAHANA || G.SERU || G.RAMAI || G.KERJA || G.DEKAT)[s.j], src = gambar(id);
       await M.buka3D({ ikon: J.ikon, judul: s.judul || J.judul, nama: s.j === "lampu" ? "Lampu" : s.t || J.tombol, kal: s.j === "lampu" ? null : k, catatan: s.tera && J.tera ? J.tera : J.catatan, kar: kar(), teman: teman?.(id) || [], hemat: root()?.dataset.grafik === "hemat", malam: J.wahana && !!malam?.(), rasio: J.wahana ? 1.6 : 2,
-        latar: J.wahana ? null : { src, x: Math.max(0, Math.min(100, tj[0] * 1.3 - 15)), y: Math.max(0, Math.min(100, tj[1] * 1.3 - 15)), kota: s.j === "kaca" ? gambar("shibuya") : null }, boleh: J.wahana ? (x, y) => !terhalang(SCENES[id].luas ? id : "kerajaan", x, y) : null,
+        latar: J.wahana && !J.latar ? null : { src, x: Math.max(0, Math.min(100, tj[0] * 1.3 - 15)), y: Math.max(0, Math.min(100, tj[1] * 1.3 - 15)), kota: s.j === "kaca" ? gambar("shibuya") : null }, boleh: J.wahana ? (x, y) => !terhalang(SCENES[id].luas ? id : "kerajaan", x, y) : null,
         kota: s.kota || null }, (S) => f(S, { ...s, scene: id, peta: SCENES[id].luas ? peta3D(id) : null }), pulang);
       sudah();
     }).catch(e => { console.warn("mini game:", e.message); sudah(); pulang?.(); window.toast?.("Mini game gagal dimuat. Cek koneksi internetmu, ya."); });

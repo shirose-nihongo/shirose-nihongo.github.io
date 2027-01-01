@@ -18,10 +18,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="SHIROSE"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<meta name="theme-color" content="#161b36"/>
+<meta name="theme-color" content="#2e1f4a"/>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("shirose-theme")||"semi")}catch(e){}</script>
 <!-- Perf: unduh modul awal (±750 KB JS + Firebase) PARALEL, bukan berantai satu per satu -->
 <link rel="modulepreload" href="./js/panduan.js"/>
-<link rel="modulepreload" href="./js/character.js?v=20261208a"/>
+<link rel="modulepreload" href="./js/character.js?v=20270102a"/>
 <link rel="modulepreload" href="./js/character-more.js?v=20261116m"/>
 <link rel="modulepreload" href="./js/weapon-anim.js?v=20261233c"/>
 <link rel="modulepreload" href="./js/shirose-set.js?v=20261116m"/>
@@ -30,19 +31,19 @@
 <link rel="modulepreload" href="./js/character-pet.js?v=20261119u"/>
 <link rel="modulepreload" href="./js/character-cowok.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/character-tato.js?v=20261205b"/>
-<link rel="modulepreload" href="./js/character-female.js?v=20261123a"/>
-<link rel="modulepreload" href="./js/chibi.js?v=20261227a"/>
-<link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
+<link rel="modulepreload" href="./js/character-female.js?v=20270102a"/>
+<link rel="modulepreload" href="./js/chibi.js?v=20270102a"/>
+<link rel="modulepreload" href="./js/shop-seed.js?v=20270102a"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
 <link rel="modulepreload" href="./js/firebase-sync.js?v=20270101c"/>
 <link rel="modulepreload" href="./js/choukai-jlpt.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/voice.js?v=20261205c"/>
-<link rel="modulepreload" href="./js/save-data.js?v=20261118a"/>
+<link rel="modulepreload" href="./js/save-data.js?v=20270102a"/>
 <link rel="modulepreload" href="./js/jlpt-center.js?v=20261227a"/>
 <link rel="modulepreload" href="./js/ssw-core.js?v=20270101c"/>
 <link rel="modulepreload" href="./js/deck-siswa.js?v=20261215b"/>
-<link rel="modulepreload" href="./js/login-reward.js?v=20261227a"/>
+<link rel="modulepreload" href="./js/login-reward.js?v=20270102a"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin/>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js" crossorigin/>
@@ -1444,6 +1445,15 @@ html.anim-off *, html.anim-off *::before, html.anim-off *::after{animation-play-
 .bp-b{font-size:22px; line-height:1.6;}   /* penjelasan & arti sebesar terjemahan contoh kalimat */
 .bp-rumus{margin:0; padding-left:0; list-style:none; display:grid; gap:6px;}
 .bp-rumus li{background:rgba(255,255,255,.05); border-left:3px solid var(--pink,#ec4899); border-radius:8px; padding:10px 12px; font-size:22px; line-height:1.5; font-family:var(--font-jp,inherit);}
+.bl-notasi{display:grid; gap:4px; margin:8px 0 0; font-size:15px; line-height:1.5; color:var(--gray);} .bl-not b{color:var(--gold,#fbbf24); font-weight:800; margin-right:4px;}
+.bl-tabel{margin-top:8px; font-family:var(--font-jp,inherit);} .bl-rumus{font-weight:800; font-size:18px; margin-bottom:4px;}
+.bl-baris{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:2px 20px; font-size:20px; line-height:1.9;} .bl-baris i,.bl-jadi i{font-style:normal; color:var(--gray); margin:0 4px;} .bl-baris b,.bl-jadi b{color:var(--gold,#fbbf24);}
+.bl-tanya{padding:8px 0; border-bottom:1px solid var(--border); font-size:20px; line-height:1.8; font-family:var(--font-jp,inherit);} .bl-tanya:last-child{border-bottom:0;} .bl-tanya small{font-size:15px; color:var(--gray);}
+.bl-kosa{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:0 20px;} .bl-kosa div{display:flex; gap:12px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--border); min-width:0;} .bl-kosa b{font-size:20px; font-family:var(--font-jp,inherit); flex:none; max-width:55%;} .bl-kosa span{font-size:15px; color:var(--gray);}
+.bl-sil{display:block; margin:8px 0;} .bl-sil:empty{display:none;}
+.rp-q{font-size:clamp(21px,5.4vw,30px); line-height:2; font-weight:700; font-family:var(--font-jp,inherit); text-wrap:balance;} .rp-q rt{font-size:.5em; font-weight:600;} .rp-isi{color:var(--gold,#fbbf24); border-bottom:2px solid currentColor;}
+.rp-arti{color:var(--gray); font-size:16px; line-height:1.5; margin-top:4px;} .rp-ket{font-size:14px; color:var(--gray); margin-top:6px;} .opsi rt{font-size:.5em;}
+.bl-ops{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px;} .bl-ops .opsi{font-size:19px; padding:12px 14px; min-height:52px; font-family:var(--font-jp,inherit);} .bl-hasil{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; font-weight:700;}
 .bp-tbl .kk-t{font-size:18px;} .bp-tbl .kk-t th{font-size:14px;} .bp-tbl .kk-inl-h{font-size:18px;}
 @media (max-width:640px){ .bp-b,.bp-rumus li{font-size:19px;} .bp-h{font-size:14px;} .bp-tbl .kk-t,.bp-tbl .kk-inl-h{font-size:16px;} }
 .bp-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 12px; padding-right:34px;}
@@ -1570,7 +1580,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261225a"/>
-<link rel="stylesheet" href="./css/dunia.css?v=20270115a"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20270116a"/>
 <link rel="stylesheet" href="./css/ssw.css?v=20261230b"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261224a"/>
@@ -1679,7 +1689,7 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 
 <!-- ============ TOASTS ============ -->
 <div class="toast-wrap" id="toasts"></div>
-<script src="./js/themes.js?v=20261213b"></script>
+<script src="./js/themes.js?v=20270102a"></script>
 <script src="./js/fab-geser.js?v=20261220b"></script>
 <script src="./js/landing-config.js?v=20261227m"></script>
 <script src="./js/demo.js?v=20261213a"></script>
@@ -1698,12 +1708,12 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <script type="module">
 import { panduanRute, pilihPanduan } from "./js/panduan.js";
 window.pilihPanduan = pilihPanduan;
-import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261208a";
-import Chibi from "./js/chibi.js?v=20261227a";
+import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20270102a";
+import Chibi from "./js/chibi.js?v=20270102a";
 window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
-import { allShopItems } from "./js/shop-seed.js?v=20261205b";
+import { allShopItems } from "./js/shop-seed.js?v=20270102a";
 import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261226a";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
@@ -1713,7 +1723,7 @@ window.__bayarToken = () => FB.getIdToken();   // js/membership.js: tombol Bayar
 import { renderChoukaiJLPT, displayBar, applyDisplayPrefs } from "./js/choukai-jlpt.js?v=20261205b";
 window.__displayBar = displayBar;
 import SV from "./js/voice.js?v=20261205c";
-import { initSaveData } from "./js/save-data.js?v=20261118a";
+import { initSaveData } from "./js/save-data.js?v=20270102a";
 import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTerakhir } from "./js/jlpt-center.js?v=20261227a";
 // Sesi Hiragana & Katakana + latihan menulis (berdiri sendiri, tidak terkait level JLPT)
 // Kaiwa 会話: percakapan umum bergambar (di luar tema SSW), berdiri sendiri
@@ -1721,6 +1731,7 @@ import { renderJlpt, renderRiwayatJlpt, renderReviewJlpt, initJlpt, ringkasanTer
 import { initSswCore, KAIWA_BIDANG_SLUG, kaiwaUmumBoleh, kaiwaBidangBoleh, sswAdaAkses, loadKelasAkses } from "./js/ssw-core.js?v=20270101c";
 initSswCore(FB);   // modul ssw-core milik index harus dapat FB sendiri (kalau versi import beda dari ssw.js, FB null → akun moderator ikut terkunci)
 // SILABUS HARIAN: target belajar per hari + hafalan + ujian harian (kunci ≥ 80%), fukushu, simulasi, jadwal bertanggal (js/silabus-harian.js)
+import * as BL from "./js/bunpou-latih.js?v=20270102a";   // soal rumpang, rumus terpasang, kalimat tanya & kosakata tiap bunpou
 import * as FSRS from "./js/fsrs.js?v=20261223c";   // jadwal ulang flashcard
 window.FSRS = FSRS;
 import { DECK_ROUTES, DECK_PUBLIC, initDeckSiswa, bolehPelajaran } from "./js/deck-siswa.js?v=20261215b";
@@ -1737,7 +1748,7 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261226b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261229gb1").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20270102a").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1745,9 +1756,9 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=20270115a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=20270116a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=20270111a").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20270102a").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
     load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
@@ -1759,13 +1770,13 @@ const _LAZY = {
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
     load: () => import("./js/mensetsu.js?v=20261227a").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
-    load: () => import("./js/jft.js?v=20261227a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
+    load: () => import("./js/jft.js?v=20270102a").then(m => { m.initJft(FB, (t, l) => loadMateri(t, l)); return m.JFT_ROUTES; }) },
   bjt: { names: ["bjt","bjt-ujian","bjt-flashcard","bjt-silabus","bjt-bunpou","bjt-rangkuman"],
-    load: () => import("./js/bjt.js?v=20261227o").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
+    load: () => import("./js/bjt.js?v=20270102a").then(m => { m.initBjt({ FB, state, canAccessLevel }); return m.BJT_ROUTES; }) },
   buku1: { names: ["jft-belajar","jft-bab","jft-buku","jft-hafal"],
     load: () => import("./js/buku1.js?v=20261218a").then(m => m.BUKU1_ROUTES) },
   silabus: { names: ["sylabus","sylabus-ujian","sylabus-hafal","sylabus-jadwal","sylabus-materi","sylabus-hafalan"],
-    load: () => import("./js/silabus-harian.js?v=20270101a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
+    load: () => import("./js/silabus-harian.js?v=20270102a").then(m => { m.initSilabus(FB); return m.SILABUS_ROUTES; }) },
   // Profil siswa (#profile): siswa-hub.js tidak mengekspor *_ROUTES, jadi rutenya dibungkus di sini.
   profil: { names: ["profile"],
     load: () => import("./js/siswa-hub.js?v=20270101c").then(m => { m.initHub({ FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }); return { profile: (p) => m.renderHub(p) }; }) },
@@ -1800,7 +1811,7 @@ function _lazyRoutes(k){
 }
 const MENSETSU_PUBLIC = _LAZY.mensetsu.names;
 const GACHA_ON = false;   // gacha DIHAPUS (Nov 2026) — barang langka kini dari Peti Reward Login
-import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261227a";
+import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20270102a";
 initJlpt(FB);
 // MENSETSU 面接: simulasi wawancara kerja Jepang 20 bidang SSW (js/mensetsu.js)
 initDeckSiswa(FB);   // HAFALAN 暗記: deck kosakata buatan guru per kelas (js/deck-siswa.js → js/deck-teacher.js)
@@ -2636,12 +2647,12 @@ async function _loadMateriCached(tipe, lvl){
   if (window.__mPending[key]) return window.__mPending[key];
   return (window.__mPending[key] = _loadMateri(tipe, lvl).finally(() => { delete window.__mPending[key]; }));
 }
-const MATERI_JFT_V = "20270101a";   // naikkan setiap data/*-ir0.json berubah
+const MATERI_JFT_V = "20270102a";   // naikkan setiap data/*-ir0.json berubah
 async function _loadMateri(tipe, lvl){
   try {
     // JFT: data kurikulum sering berubah → pakai versi supaya cache browser/CDN tidak menyajikan file lama.
     const _kt = tipe === "kanji" && ["n5", "n4", "n3", "n2", "n1"].includes(lvl);   // N5-N1: tiap kata kanji = 1 item (data/kanji-kata-<lv>.json)
-    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20270101a"}`);
+    const r = await fetch(`./data/${_kt ? "kanji-kata" : tipe}-${lvl}.json${String(lvl).startsWith("ir") ? "?v=" + MATERI_JFT_V : "?v=20270102a"}`);
     let d = await r.json();
     // Entri yang pindah/digabung ke level lain tetap ada di berkas (posisi = progres), hanya tidak ditampilkan.
     if (d.some(it => it.pindah || it.dari)) { d.forEach((it, i) => { it._i = i; it.no ??= i + 1; }); d = d.filter(it => !it.pindah); }
@@ -4032,12 +4043,13 @@ window.showMateri = async (tipe, idx, vno) => {
         </div>`).join("");
     const _kk = (Array.isArray(it.kk) ? it.kk : []).filter(Boolean);
     const _kkBtn = _kk.length ? `<button class="kk-open" onclick="openKK('${_kk.join(",")}')">📋 Perubahan Kata Kerja (${_kk.length}) — ketuk untuk lihat tabel</button>` : "";
-    const _bn = data.length;
+    const _blv = String(state.level).toLowerCase(), _bi = it._i ?? idx;   // data latihan memakai posisi di berkas
+    await BL.muat(_blv);
     const _nav = _mvNav("bunpou", idx, data);
     body = `
       <div class="kanji-detail bp-card" data-bp="1">
         ${_nav}
-        <div class="no-pill">${no} · ${_lvTag()}</div>
+        <div class="no-pill">${no} · ${_lvTag()}</div> <span class="bl-sil" id="bl-sil"></span>
         <div class="big-k" style="font-size:${_cleanKata(pola).length > 12 ? 34 : 60}px;">${_ruby(pola)}</div>
         ${kana && kana !== pola ? `<div class="readings"><div class="r">${kana}</div></div>` : ""}
         ${baru ? `
@@ -4045,9 +4057,13 @@ window.showMateri = async (tipe, idx, vno) => {
         ${it.nanti ? `<div class="bp-sec"><div class="bp-h">⏳ Belum perlu dipelajari mendalam</div><div class="bp-b">${_ruby(it.nanti)}</div></div>` : ""}
         ${it.asal ? `<div class="bp-sec"><div class="bp-h">Asal-usul Bentuk</div><div class="bp-b">${_ruby(it.asal)}</div></div>` : ""}
         <div class="bp-sec"><div class="bp-h">${it.asal ? "Fungsi" : "Penjelasan"}</div><div class="bp-b">${_ruby(penjelasan)}</div></div>
-        <div class="bp-sec"><div class="bp-h">Rumus Bunpou</div><ul class="bp-rumus">${rumus.map(r => `<li>${_ruby(r)}</li>`).join("")}</ul>${_kk.length ? `<div class="kk-inline" data-kk="${_kk.join(",")}"></div>` : ""}${_kkBtn}</div>
+        <div class="bp-sec"><div class="bp-h">Rumus Bunpou</div><ul class="bp-rumus">${rumus.map(r => `<li>${_ruby(r)}</li>`).join("")}</ul>${BL.notasiHtml(it)}${_kk.length ? `<div class="kk-inline" data-kk="${_kk.join(",")}"></div>` : ""}${_kkBtn}</div>
+        ${BL.tabelHtml(_blv, _bi)}
         ${_bpTabel(it)}
-        <div class="bp-sec"><div class="bp-h">Contoh</div>${contohHtml}</div>` : `
+        <div class="bp-sec"><div class="bp-h">Contoh</div>${contohHtml}</div>
+        ${BL.kosakataHtml(_blv, _bi)}
+        ${BL.tanyaHtml(_blv, _bi)}
+        ${BL.latihanHtml(_blv, _bi)}` : `
         <div class="bp-b" style="margin:12px 0; text-align:left; background:rgba(255,255,255,.04); padding:14px; border-radius:10px; white-space:pre-wrap;">${_ruby(penjelasan)}</div>
         ${_kk.length ? `<div class="bp-sec"><div class="bp-h">Perubahan Kata Kerja</div><div class="kk-inline" data-kk="${_kk.join(",")}"></div>${_kkBtn}</div>` : ""}
         ${contohHtml}`}
@@ -4070,8 +4086,17 @@ window.showMateri = async (tipe, idx, vno) => {
     </div>
   `;
   window.scrollTo(0, 0);
-  if (tipe === "bunpou") _kkFillInline();
+  if (tipe === "bunpou") { _kkFillInline(); _blSilabus(it._i ?? idx); }
 };
+/* Hari keberapa pola ini di Silabus Harian (tempo siswa, atau tempo standar kalau belum mulai). */
+async function _blSilabus(i){
+  const lv = String(state.level).toLowerCase();
+  try {
+    await _lazyLoad("silabus");
+    const h = await window.SH.hariMateri(`bunpou-${lv}#${i}`), e = document.getElementById("bl-sil"), d = window._materiDetail;
+    if (e && h && d && d.tipe === "bunpou") e.innerHTML = `<button class="btn ghost sm" onclick="route('sylabus')">Silabus hari ${h.hari}${h.kini ? " (hari ini)" : ""}</button>`;
+  } catch (_) {}
+}
 /* ===== Furigana: teks "漢字[かんじ]" → <ruby> (dipakai bunpou JLPT + Perubahan Kata Kerja) ===== */
 function _ruby(t){ return String(t == null ? "" : t).replace(/([\u3400-\u9fff々]+)\[([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>"); }
 /* Tabel ringkasan bunpou (data it.tabel = [{j, h, r, c?}]), gaya sama dengan tabel Perubahan Kata Kerja. */
@@ -4792,11 +4817,14 @@ async function renderHafalanSelect(){
       </div>`;
   }
 }
+/* Kartu bunpou untuk menu Hafalan utama: kunci SRS sama dengan Silabus, jadi progresnya menyatu. */
+const _hafBunpou = (bun) => _silNorm(bun.map((it, idx) => ({ tipe: "bunpou", it, idx })), /^ir/.test(String(state.level)) ? "jft" : state.level);
 async function _renderHafalanSelectImpl(){
   // Load the two base datasets. Rangkuman only loaded in Rangkuman context.
-  const [kos, knj] = await Promise.all([
+  const [kos, knj, bun] = await Promise.all([
     loadMateri("kosakata", state.level).catch(() => []),
     loadMateri("kanji", state.level).catch(() => []),
+    loadMateri("bunpou", state.level).catch(() => []),
   ]);
   let rangList = [];
   if (state._rangkumanContext && state.user) {
@@ -4817,6 +4845,7 @@ async function _renderHafalanSelectImpl(){
     } else {
       if (cfg.tipe === "kosakata" || cfg.tipe === "semua") push("kosakata", kos);
       if (cfg.tipe === "kanji"    || cfg.tipe === "semua") { const kv = _kanjiDeckCards(knj, kos, cfg.tipe); if (kv) kv.forEach(c => pool.push(c)); else push("kanji", knj); }
+      if (cfg.tipe === "bunpou"   || cfg.tipe === "semua") pool.push(..._hafBunpou(bun));
     }
     return pool;
   }
@@ -4883,7 +4912,8 @@ async function _renderHafalanSelectImpl(){
           ${_kvOn()
             ? typeBtn("kanji", "🈷️ Kosakata Kanji", (_kanjiDeckCards(knj, kos, "kanji") || []).length + " kata")
             : typeBtn("kanji", "🈷️ Kanji", knj.length + " kanji")}
-          ${typeBtn("semua",    "✨ Semua",     (kos.length + (_kvOn() ? (_kanjiDeckCards(knj, kos, "semua") || []).length : knj.length)) + " item")}
+          ${typeBtn("bunpou",   "📐 Bunpou",    bun.length + " pola")}
+          ${typeBtn("semua",    "✨ Semua",     (kos.length + bun.length + (_kvOn() ? (_kanjiDeckCards(knj, kos, "semua") || []).length : knj.length)) + " item")}
         `}
       </div>
 
@@ -4941,7 +4971,7 @@ async function _renderHafalanSelectImpl(){
           <div class="ico">🔗</div><div class="lbl">Matching</div><div class="sub">Pasangkan kata & arti</div>
         </button>
         <button class="haf-mode ${cfg.mode==='multiple'?'on':''}" onclick="hafCfg('mode','multiple')">
-          <div class="ico">✅</div><div class="lbl">Pilihan Ganda</div><div class="sub">Pilih arti yang benar</div>
+          <div class="ico">✅</div><div class="lbl">Pilihan Ganda</div><div class="sub">${["kanji", "rangkuman"].includes(cfg.tipe) ? "Pilih arti yang benar" : "Isi kalimat rumpang"}</div>
         </button>
       </div>
 
@@ -4982,6 +5012,7 @@ window.hafStart = async () => {
     loadMateri("kosakata", state.level),
     loadMateri("kanji", state.level),
   ];
+  const bun = ["bunpou", "semua"].includes(cfg.tipe) ? await loadMateri("bunpou", state.level) : [];
   if (cfg.tipe === "rangkuman" && state.user){
     promises.push(FB.listRangkuman(state._rkBidang || "jlpt").catch(() => []));
   } else {
@@ -4997,6 +5028,7 @@ window.hafStart = async () => {
   } else {
     if (cfg.tipe === "kosakata" || cfg.tipe === "semua") push("kosakata", kos);
     if (cfg.tipe === "kanji"    || cfg.tipe === "semua") { const kv = _kanjiDeckCards(knj, kos, cfg.tipe); if (kv) kv.forEach(c => pool.push(c)); else push("kanji", knj); }
+      if (cfg.tipe === "bunpou"   || cfg.tipe === "semua") pool.push(..._hafBunpou(bun));
   }
   pool = _posPool(pool, cfg);
 
@@ -5267,7 +5299,7 @@ function _silNorm(kartu, lv) {
       return { tipe: "bunpou", idx, no: itemNo(it, idx), skey: `b:${lv}:${itemNo(it, idx)}`,
         front: pola.replace(/\[[^\]]*\]/g, ""), fraw: pola.replace(/\[[^\]]*\]/g, ""), fr: /\[/.test(pola) ? pola : "",
         reading: it.kata && it.kata !== pola ? String(it.kata).replace(/\[[^\]]*\]/g, "") : "", back: it.arti || "",
-        contoh: it.contoh || "", ac: it.arti_contoh || "" };
+        contoh: it.contoh || "", ac: it.arti_contoh || "", bl: lv === "jft" ? "ir0" : String(lv).toLowerCase(), bi: it._i ?? idx, rumus: it.rumus || [] };
     }
     return _normalizeItem(tipe, it, idx);
   });
@@ -5322,7 +5354,7 @@ window.silabusHafalanMenuHtml = async (data) => {
             return `<div class="status-item" style="background:${st.bg}; border-color:${st.color}44;"><span class="no-badge">${fmtNo(p.no)}</span><div class="status-jp">${p.front}</div><div class="status-mean">${p.back}</div><span class="status-chip" style="color:${st.color}; border-color:${st.color};">${st.label}</span></div>`; }).join("")}</div>
         </details>` : `<p style="text-align:center; color:var(--gray-dim); margin:12px 0;">Tidak ada kartu dengan filter ini.</p>`}
       <h3 style="margin:16px 0 8px;">4. Mode belajar</h3>
-      <div class="haf-mode-row">${modeBtn("flashcard","🃏","Flashcard","Lihat kartu, tandai hafal")}${modeBtn("matching","🔗","Matching","Pasangkan kata & arti")}${modeBtn("multiple","✅","Pilihan Ganda","Pilih arti yang benar")}</div>
+      <div class="haf-mode-row">${modeBtn("flashcard","🃏","Flashcard","Lihat kartu, tandai hafal")}${modeBtn("matching","🔗","Matching","Pasangkan kata & arti")}${modeBtn("multiple","✅","Pilihan Ganda",cfg.tipe === "kanji" ? "Pilih arti yang benar" : "Isi kalimat rumpang")}</div>
       <h3 style="margin:16px 0 8px;">5. Arah kartu</h3>
       <div class="haf-chip-row">
         <button class="haf-chip ${_hafDir()==='jp2id'?'on':''}" data-hafdir="jp2id" onclick="hafSetDir('jp2id')">🇯🇵 Jepang → 🇮🇩 Indonesia</button>
@@ -5393,7 +5425,7 @@ async function renderHafalanSession(){
 
   if (mode === "flashcard") return renderHafalanFlashcard();
   if (mode === "matching")  return renderHafalanMatching();
-  if (mode === "multiple")  return renderHafalanMultiple();
+  if (mode === "multiple")  { await Promise.all([...new Set(q.map(x => x.bl).filter(Boolean))].map(BL.muat)); return renderHafalanMultiple(); }
   return renderHafalanFlashcard();
 }
 
@@ -5792,26 +5824,31 @@ function renderHafalanMultiple(){
   const dir = _hafDir();
   const val = (x) => dir === "id2jp" ? _plain(x.fraw || x.front) : x.back;
   const correctVal = val(it);
+  const soal = _hafRumpang(it, dir);
+  state.mc_soal = soal;
   // Build 4 options: 1 correct, 3 distractors drawn from the rest of the queue (or pool).
   const distractors = q.filter((_, i) => i !== pos).map(val).filter(b => b && b !== correctVal);
   const shuffled = Array.from(new Set(distractors)).sort(() => Math.random() - 0.5).slice(0, 3);
   while (shuffled.length < 3) shuffled.push("—");
-  const options = [correctVal, ...shuffled].sort(() => Math.random() - 0.5);
-  state.mc_correct = correctVal;
+  const options = soal ? soal.opts : [correctVal, ...shuffled].sort(() => Math.random() - 0.5);
+  state.mc_correct = soal ? soal.benar : correctVal;
   state.mc_map = {}; q.forEach(x => { const k = val(x); if (k && !state.mc_map[k]) state.mc_map[k] = x; });
   state.mc_map[correctVal] = it;
+  if (soal) state.mc_map = {};
 
   return `
     <div class="panel">
       <div class="haf-topbar">
         <button class="btn ghost sm" onclick="route('${_hafMenu()}')">← Kembali</button>
         <span style="color:var(--gray); font-size:13px;">${pos+1} / ${q.length}</span>
-        ${_hafDirBtn()}${_hafFuriBtn()}
+        ${_hafDirBtn()}${_hafFuriBtn()}${it.tipe === "kosakata" ? `<button class="btn ghost sm" onclick="hafToggleRumpang()" title="Ganti jenis soal kosakata">${_hafRpOn() ? "Soal: kalimat" : "Soal: arti"}</button>` : ""}
         <button class="btn ghost sm" onclick="route('${_hafHome()}')">${_hafHomeLbl()}</button>
       </div>
       <div class="kanji-detail" style="padding:12px 0;">
         <div class="no-pill">${fmtNo(it.dno ?? it.no)} · ${_hafBadge(it)}</div>
-        ${it.img ? `<img class="mc-img" src="${it.img}" alt="Gambar" draggable="false"><p style="color:var(--gray); margin-top:8px;">${dir === "id2jp" ? "Gambar ini bernama apa dalam bahasa Jepang?" : "Apa arti/nama bagian ini?"}</p>`
+        ${soal ? `<div class="rp-q">${soal.q}</div><div class="rp-arti">${SV.escAttr(soal.arti)}</div>
+        <div class="rp-ket">${soal.kamus ? `Pilih bentuk yang benar dari ${_ruby(soal.kamus)}` : it.tipe === "bunpou" ? "Isi bagian yang kosong dengan pola yang tepat" : soal.ubah ? "Isi bagian yang kosong (pilihan ditulis dalam bentuk kamus)" : "Isi bagian yang kosong dengan kata yang tepat"}</div>`
+          : it.img ? `<img class="mc-img" src="${it.img}" alt="Gambar" draggable="false"><p style="color:var(--gray); margin-top:8px;">${dir === "id2jp" ? "Gambar ini bernama apa dalam bahasa Jepang?" : "Apa arti/nama bagian ini?"}</p>`
           : dir === "id2jp" ? `<div class="big-k" style="font-size:30px;line-height:1.3">${_plain(it.back)}</div><p style="color:var(--gray); margin-top:8px;">Apa bahasa Jepangnya?</p>`
           : `<div class="big-k haf-r" style="font-size:72px;">${_hafFront(it)}</div>
         <p style="color:var(--gray); margin-top:8px;">Apa arti kata di atas?</p>`}
@@ -5819,7 +5856,7 @@ function renderHafalanMultiple(){
       <div class="opsi-list" id="mc-opts">
         ${options.map((o, i) => `
           <button class="opsi" data-ans="${encodeURIComponent(o)}" onclick="mcPick('${encodeURIComponent(o)}', this)">
-            ${String.fromCharCode(65+i)}. ${o}
+            ${String.fromCharCode(65+i)}. ${soal ? BL.tampilJawab(o) : o}
           </button>`).join("")}
       </div>
       <div id="mc-feedback" style="display:none; margin-top:14px; padding:12px; border-radius:10px;"></div>
@@ -5829,23 +5866,38 @@ function renderHafalanMultiple(){
     </div>
   `;
 }
+/* Soal kalimat rumpang: bunpou selalu (dua arah), kosakata selama pilihannya "kalimat". null = soal arti biasa. */
+const _hafRpOn = () => { try { return localStorage.getItem("shirose-haf-rumpang") !== "0"; } catch (_) { return true; } };
+window.hafToggleRumpang = () => { try { localStorage.setItem("shirose-haf-rumpang", _hafRpOn() ? "0" : "1"); } catch (_) {} renderHafalanSession().then(h => { document.getElementById("app").innerHTML = h; }); };
+function _hafRumpang(it, dir){
+  if (it.tipe === "bunpou") return BL.soalBunpou(it.bl, it.bi);
+  if (it.tipe !== "kosakata" || !_hafRpOn() || dir === "id2jp") return null;
+  const q = state.hafalan_queue.filter(x => x.tipe === "kosakata");
+  return BL.soalKosakata(it, q) || BL.soalKosakata(it, q.concat((state.materi.kosakata[state.level] || []).map(x => ({ kata: x.kata, arti: x.arti, pos: x.pos }))));
+}
 /* Pembahasan PG hafalan (JLPT & JFT): arti, bacaan, contoh kalimat, dan kata asli dari tiap pilihan */
 function _pembahasanPG(it, picked, correct){
   const e = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const word = (x) => `<b>${_hafFront(x) || e(x.front)}</b>${x.reading && x.reading !== x.front ? ` <span style="opacity:.8">(${e(String(x.reading).replace(/<[^>]+>/g, ""))})</span>` : ""}`;
   let h = `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border,#555);font-size:14px;line-height:1.65;text-align:left;">`;
   h += `<div style="font-weight:800;margin-bottom:4px;">📖 Pembahasan</div>`;
+  const sl = state.mc_soal;
+  if (sl) h += `<div style="font-size:18px;line-height:1.9;margin-bottom:6px;">${sl.penuh} <button class="say-mini" title="Dengarkan" data-say="${SV.escAttr(sl.baca)}" data-role="bunpou-contoh" onclick="SV.btn(this)">🔊</button><br><span style="opacity:.85;font-size:14px;">${e(sl.arti)}</span></div>`;
   h += `<div>${word(it)} = <b>${e(it.back)}</b>${it.fungsi ? `<br><span style="opacity:.85">${e(it.fungsi)}</span>` : ""}</div>`;
   if (it.tipe === "kanji") {
     if (it.on || it.kun) h += `<div style="margin-top:4px;">On: <b>${e(it.on || "—")}</b> · Kun: <b>${e(it.kun || "—")}</b></div>`;
     (it.cs || []).slice(0, 3).forEach(c => { h += `<div style="opacity:.9">• ${e(c.k)} (${e(c.r)}) = ${e(c.a)}</div>`; });
     const k0 = (it.kal || [])[0]; if (k0) h += `<div style="margin-top:4px;">例: ${_frHtml(k0.j)}<br><span style="opacity:.85">${e(k0.a)}</span></div>`;
-  } else if (it.contoh) {
+  } else if (it.tipe === "bunpou" && sl) {
+    if ((it.rumus || []).length) h += `<div style="margin-top:4px;">${it.rumus.slice(0, 3).map(r => `• ${_ruby(r)}`).join("<br>")}</div>`;
+    const ks = (BL.ada(it.bl, it.bi) || {}).k || [];
+    if (ks.length) h += `<div style="margin-top:6px;">Kosakata: ${ks.slice(0, 6).map(k => `<b>${e(k[0])}</b>${k[1] ? `（${e(k[1])}）` : ""} ${e(k[2])}`).join(" · ")}</div>`;
+  } else if (it.contoh && !sl) {
     h += `<div style="margin-top:4px;">例: ${_frHtml(it.contoh)}${it.ac ? `<br><span style="opacity:.85">${e(it.ac)}</span>` : ""}</div>`;
   }
   if (!correct && picked) {
     const w = (state.mc_map || {})[picked];
-    h += `<div style="margin-top:6px;color:#fca5a5;">✗ Kamu memilih “${e(picked)}”${w ? ` — itu arti dari ${word(w)}` : " — bukan arti kata ini"}.</div>`;
+    h += `<div style="margin-top:6px;color:#fca5a5;">✗ Kamu memilih “${sl ? BL.tampilJawab(picked) : e(picked)}”${sl ? " — tidak cocok dengan kalimat dan artinya" : w ? ` — itu arti dari ${word(w)}` : " — bukan arti kata ini"}.</div>`;
   }
   const others = [...document.querySelectorAll("#mc-opts .opsi")].map(b => decodeURIComponent(b.dataset.ans)).filter(a => a !== it.back && a !== picked && (state.mc_map || {})[a]);
   if (others.length) h += `<div style="margin-top:6px;opacity:.9;">Pilihan lain:<br>${others.map(a => `• “${e(a)}” = ${word(state.mc_map[a])}`).join("<br>")}</div>`;
@@ -5866,13 +5918,13 @@ window.mcPick = async (encoded, btn) => {
     playJurus();
     fb.style.background = "rgba(16,185,129,.15)";
     fb.style.border = "1px solid var(--green)";
-    fb.innerHTML = `<b>✓ Benar!</b> ${state.mc_correct}`;
+    fb.innerHTML = `<b>✓ Benar!</b> ${state.mc_soal ? BL.tampilJawab(state.mc_correct) : state.mc_correct}`;
     state.hafalan_score.benar++;
     _hafAdd(3, 2);
   } else {
     fb.style.background = "rgba(239,68,68,.15)";
     fb.style.border = "1px solid var(--red)";
-    fb.innerHTML = `<b>✗ Belum tepat.</b> Jawaban: ${state.mc_correct}`; try { Chibi.react(false); } catch (_) {}
+    fb.innerHTML = `<b>✗ Belum tepat.</b> Jawaban: ${state.mc_soal ? BL.tampilJawab(state.mc_correct) : state.mc_correct}`; try { Chibi.react(false); } catch (_) {}
     state.hafalan_score.salah++;
     _hafAdd(1, 0);
   }
@@ -5950,7 +6002,7 @@ function _hafReviewHtml(){
               <span class="haf-rv-chip">${LBL[r.st]}</span>
             </div>
             <div class="haf-rv-ans">Jawaban benar: <b>${it.back}</b>${rd && !it.img ? ` <span style="color:var(--gray-dim);">· ${rd}</span>` : ""}</div>
-            ${r.wrong.length ? `<div class="haf-rv-wrong">Pilihanmu yang salah: ${r.wrong.map(w => `<s>${w}</s>`).join(", ")}</div>` : ""}
+            ${r.wrong.length ? `<div class="haf-rv-wrong">Pilihanmu yang salah: ${r.wrong.map(w => `<s>${BL.tampilJawab(w)}</s>`).join(", ")}</div>` : ""}
             ${r.st === "skip" ? `<div class="haf-rv-wrong">Belum dipasangkan (kelompok dilewati).</div>` : ""}
           </div>`;
         }).join("") : `<div style="color:var(--gray); text-align:center; padding:14px;">Tidak ada item di filter ini.</div>`}
@@ -7591,7 +7643,8 @@ FB.onAuth(async (user, siswa) => {
     else import("./js/pilih-tujuan.js?v=20270111a").then(m => m.tampilkanPilihan()).catch(() => {});
     import("./js/minta-wa.js?v=20261227w").then(m => m.mintaWa(FB, user)).catch(() => {});   // akun baru: tanya nomor WhatsApp sekali
   }
-  try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
+  // Tema: akun berlangganan (akses sudah dibuka) dan guru → semua tema langsung terbuka. Demo / akun kosong ikut syarat level & gacha.
+  try { if (window.SHIROSE_THEME) window.SHIROSE_THEME.setFree(!!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins() || (siswa && FB.akunStatus(siswa) === "ok")))); } catch(e){}
   const btn = document.getElementById("btn-auth");
   if (user) {
     try { localStorage.setItem("shirose-returning","1"); } catch(e){}
@@ -7693,7 +7746,7 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/musik.js?v=20261229gb1").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
+import("./js/musik.js?v=20270102a").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
 import("./js/transisi.js?v=20270111a").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW
