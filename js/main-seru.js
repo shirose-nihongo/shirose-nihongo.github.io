@@ -1,7 +1,7 @@
 /* MAIN · SERU — permainan yang bisa dipasang di semua peta luar: perosotan raksasa & kereta salju (meluncur di atas kota), perang salju, lompat tali, menari bersama warga,
  * kembang api, pesawat kecil (cincin huruf di atas peta ini, atau bebas di atas seluruh Tokyo). Panggung: main-mesin.js; dunia 3D & lintasan: main-wahana.js. */
 import { THREE, V, acak, bola, bunyi, campur, cat, dariPersen, donat, furi, jepit, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270114tp";
-import { atap, dunia, huruf, panah } from "./main-wahana.js?v=20270114tp";
+import { atap, dunia, huruf, panah } from "./main-wahana.js?v=20270114b";
 
 const TAU = Math.PI * 2, SK = .62, KAYU = () => cat("#a8743f", .7), LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), SALJU = () => cat("#f3f8ff", .85), bilang = "いち に さん し ご ろく なな はち きゅう じゅう".split(" ");
 const angka = (n) => n <= 10 ? bilang[n - 1] : (n >= 20 ? (n >= 30 ? bilang[Math.floor(n / 10) - 1] : "に") : "") + "じゅう" + (n % 10 ? bilang[n % 10 - 1] : "");
