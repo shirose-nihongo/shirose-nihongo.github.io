@@ -3,7 +3,6 @@
 const MODE = [
   ["peta", "🗺️ Peta", "Lihat dari atas. Ketuk jalannya untuk berjalan. Paling ringan."],
   ["belakang", "🚶 3D Belakang", "Jalan kaki, kamera di belakang karakter."],
-  ["atas", "🚁 3D Atas", "Kota 3D dilihat dari udara."],
 ];
 const gambar = (k) => new URL(`../assets/pratinjau/mode-${k}.webp?v=1`, import.meta.url).href;
 
@@ -19,7 +18,6 @@ export function pasangMode(DN, { root, W, ada3D }) {
   DN.pakaiMode = async (k) => {
     const w = W(); if (!w) return; DN.tutupDlg(); if (k === kini()) return;
     if (k === "peta") { if (w.tiga) await DN.mode3D(); return; }
-    if (!w.tiga) { await DN.mode3D(); if (W() !== w || !w.tiga) return; }
-    for (let i = 0; i < 2 && w.tiga.sudut() !== k; i++) w.tiga.gantiSudut(); DN.segar3D();
+    if (!w.tiga) await DN.mode3D();
   };
 }

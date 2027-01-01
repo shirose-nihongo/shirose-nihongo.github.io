@@ -3,7 +3,7 @@
 import { createRequire } from "module"; import fs from "fs";
 const { chromium } = createRequire(import.meta.url)("playwright"), B = "http://localhost:8765/", G = process.argv[2], pilih = process.argv.slice(3), css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8");
 const br = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-for (const mode of ["peta", "belakang", "atas"]) {
+for (const mode of ["peta", "belakang"]) {
   if (pilih.length && !pilih.includes(mode)) continue;
   const datar = mode === "peta" || mode === "immerse", pg = await br.newPage({ viewport: datar ? { width: 1280, height: 720 } : { width: 480, height: 270 } }); pg.on("pageerror", e => console.log(mode, e.message)); await pg.goto(B + "bio.html");
   await pg.addInitScript(() => {}); await pg.evaluate(async ([B, css, mode]) => {

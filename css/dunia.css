@@ -766,7 +766,7 @@ p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0
 
 /* pemilih mode: kartu dengan cuplikan bergerak */
 .dn-dlg.dn-mode{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(94%,720px);max-height:88%}
-.dn-mode-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.dn-mode-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
 .dn-mode-g button{display:flex;flex-direction:column;gap:3px;padding:0 0 8px;border:3px solid #d9c39a;border-radius:12px;background:#fff;color:#3b2a14;text-align:left;font:inherit;cursor:pointer;overflow:hidden}
 .dn-mode-g img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#e9dcc0}
 .dn-mode-g :is(b,small){padding:0 9px}.dn-mode-g small{line-height:1.35}
