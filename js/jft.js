@@ -11,7 +11,7 @@
  * Route: #jft, #jft-ujian, #jft-tryout, #jft-paket/{b0p0|sim0|try0}, #jft-tes, #jft-hasil
  * ===================================================================== */
 import { adegan, tebakAdegan } from "./jft-adegan.js?v=20261201a";
-import { tautkanIstilah } from "./jft-istilah.js?v=20270102a";
+import { tautkanIstilah } from "./jft-istilah.js?v=20270102b";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -62,7 +62,7 @@ function withOpts(q, opts, ans, extra) { const idx = shuffle(opts.map((o, i) => 
 
 /* ---------- data ---------- */
 const _cache = {};
-const DATA_V = "20261225m";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
+const DATA_V = "20270102b";   // naikkan setiap data/jft/*.json berubah, supaya cache browser/CDN tidak menyajikan soal lama
 async function dat(url) { if (!_cache[url]) { try { _cache[url] = await (await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + DATA_V)).json(); } catch (e) { _cache[url] = []; } } return _cache[url]; }
 const tryoutD = async () => { const d = await dat("./data/jft/tryout.json"); return d && d.paket ? d : { paket: [] }; };
 /* Daftar paket tanpa soal (data/jft/tryout-index.json, dibuat tools/build-tryout-index.mjs) — hub & daftar Tryout tidak perlu

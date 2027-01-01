@@ -2,7 +2,7 @@
  * KAMUS 辞書 — halaman cari kosakata (#kamus)
  * Mesin : js/kamus-cari.js — Data: data/kamus/ (Jitendex JP-ID, CC BY-SA 4.0)
  * ===================================================================== */
-import { buatMesin } from "./kamus-cari.js?v=20261231a";
+import { buatMesin } from "./kamus-cari.js?v=20270102b";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const V = "20261231a";   // naikkan bila data/kamus dibangun ulang
@@ -96,7 +96,7 @@ window.KM = {
 
 export async function renderKamus(params) {
   if (!document.querySelector('link[data-km]')) {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "./css/kamus.css?v=20261231a"; l.dataset.km = "1";
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "./css/kamus.css?v=20270102b"; l.dataset.km = "1";
     await new Promise(ok => { l.onload = l.onerror = ok; document.head.appendChild(l); });
   }
   const awal = params?.[0] ? decodeURIComponent(params[0]) : terakhir;

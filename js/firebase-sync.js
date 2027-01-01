@@ -1405,10 +1405,10 @@ export async function saveSRS(level, kartu, { segera = false } = {}) {
   if (!currentUser) return;
   const p = _srsPend[level] || (_srsPend[level] = { n: 0, kartu: null });
   p.kartu = kartu; p.n++;
-  // Salinan lokal ditulis ~1,5 detik setelah geseran terakhir (dulu tiap kartu: JSON.stringify seluruh peta SRS di main thread).
+  // Salinan lokal ditulis paling lama 1,5 detik setelah geseran (dulu tiap kartu: JSON.stringify seluruh peta SRS di main thread).
   // Saat tab disembunyikan/ditutup langsung ditulis (_srsLsFlushAll), jadi yang berisiko hanya crash di jeda itu.
   p.lsKey = _srsLsKey(level);
-  clearTimeout(_srsLsT[level]); _srsLsT[level] = setTimeout(() => _srsLsFlush(level), 1500);
+  if (!_srsLsT[level]) _srsLsT[level] = setTimeout(() => _srsLsFlush(level), 1500);
   _jadwalSimpan();
   if (segera || p.n >= 100) await _srsTulis(level);
 }

@@ -498,7 +498,7 @@ const figLinks = (v) => (v.fig || []).map(f => `<button type="button" class="btn
 const fungsiInfo = (v) => (v.fungsi ? `<p class="sw-muted" style="margin:6px 0 0"><b>Fungsi:</b> ${esc(v.fungsi)}</p>` : "") + (v.hal_sumber ? `<p class="sw-muted" style="margin:2px 0 0;font-size:12px">Sumber gambar: JICA「かいて おぼえる イラスト集」hal. ${esc(v.hal_sumber.hal_cetak)}</p>` : "");
 const rubyHTML = (t) => esc(t).replace(/\{([^|{}]*)\|([^{}]*)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
 const _pj = {};
-const muatPenjelasan = (slug) => _pj[slug] || (_pj[slug] = fetch(`./data/ssw/${slug}/penjelasan.json?v=20261230b`).then(r => { if (!r.ok) throw new Error("penjelasan"); return r.json(); }).catch(() => { delete _pj[slug]; return null; }));
+const muatPenjelasan = (slug) => _pj[slug] || (_pj[slug] = fetch(`./data/ssw/${slug}/penjelasan.json?v=20270102b`).then(r => { if (!r.ok) throw new Error("penjelasan"); return r.json(); }).catch(() => { delete _pj[slug]; return null; }));
 const hafItems = (vocab) => vocab.map(v => ({ tipe: "ssw", idx: vnum(v) - 1, no: vnum(v), front: v.kata, reading: v.kana || "", back: (v.arti || "") + (v.pecah ? "\n＝ " + v.pecah : ""), vid: v.id }));
 /** Flashcard/hafalan = mesin JLPT (index.html: sswHafalStart). Rute lama ssw-kartu hanya meluncurkan mesin itu. */
 async function renderKartu([slug, scope = "all", mode = "semua"]) {
@@ -984,7 +984,7 @@ const SSW = window.SSW = {
   async alatInit(slug) {
     try {
       if (ALAT.slug !== slug || !ALAT.items) {
-        const j = await (await fetch(`./data/ssw/${slug}/alat.json?v=20261117a`)).json();
+        const j = await (await fetch(`./data/ssw/${slug}/alat.json?v=20270102b`)).json();
         ALAT = { items: j.items, f: "semua", mode: "flashcard", srs: {}, slug, groups: j.groups || null, info: j.info || null };
       }
       if (window.sswSrsLoad) ALAT.srs = await window.sswSrsLoad();
