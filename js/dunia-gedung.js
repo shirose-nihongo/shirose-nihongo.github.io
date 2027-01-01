@@ -165,7 +165,7 @@ export const GEDUNG = {
 export const BUKA = {
   haneda: { "Keberangkatan": "bandara", "Stasiun monorel": "stasiun" },
   shibuya: { "Stasiun Shibuya": "stasiun", "Kafe & Buku · Cerita": "kafe", "Game Center": "gamecenter", "Gang ramen": "ramen", "Department store": "depato", "Pos polisi": "koban" },
-  shinjuku: { "Stasiun Shinjuku": "stasiun", "Bioskop naga": "bioskop", "Gang kenangan": "ramen", "Toko Buku · Rangkuman": "manga", "Toko elektronik": "elektronik", "Pos polisi": "koban" },
+  shinjuku: { "Stasiun Shinjuku": "stasiun", "Bioskop kaiju": "bioskop", "Gang kenangan": "ramen", "Toko Buku · Rangkuman": "manga", "Toko elektronik": "elektronik", "Pos polisi": "koban" },
   akihabara: { "Game center": "gamecenter", "Toko elektronik": "elektronik", "Toko manga": "manga", "Komponen radio": "elektronik", "Maid café": "maid", "Stasiun Akihabara": "stasiun" },
   asakusa: { "Jalan Nakamise": "oleholeh", "Kuil Sensoji": "aulakuil", "Ramalan": "aulakuil", "Toko senbei": "oleholeh" },
   tokyotower: { "Tokyo Tower": "dek", "Kuil Zojoji": "aulakuil", "Kafe": "kafe", "Toko oleh-oleh": "oleholeh" },

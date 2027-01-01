@@ -15,7 +15,6 @@ import { DEPAN } from "./dunia-kyoto.js?v=tokyo3";   // benda depan dari model B
 import { LANGKAH } from "./dunia-langkah.js?v=tokyo3";   // petak yang menghalangi jalan
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, LANGKAH);
-GRID.shinjuku = (x, y, t) => LANGKAH.shinjuku(x, y, t) && !(x > 80.9 && x < 82.1 && y > 33 && y < 47);   // gang sempit ke toko kamera di belakang
 GRID.ramen = (x, y, t) => LANGKAH.ramen(x, y, t) || (x > 24 && x < 76 && y < 38);   // dapur di belakang konter: hanya untuk kokinya
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
 const VG = (n) => /^sendagi\/(ueno|kebun|ameyoko|tsukiji|ikebukuro|harajuku)-/.test(n) ? "20270112a" : n.startsWith("sendagi/kerajaan-") ? "20270104a" : "20270102a";   // versi gambar: naikkan untuk peta yang dirender ulang saja
@@ -428,37 +427,37 @@ export const SCENES = {
   },
   /* Tokyo ramai: Shibuya & Shinjuku (model: tools/dunia-kyoto/shibuya.py), dicapai dengan bus dari Sendagi, saling terhubung dengan kereta */
   shibuya: {
-    bg: "sendagi/shibuya", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shibuya", spawn: [35, 97], spawnDari: { shinjuku: [70.4, 96.5] }, induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/shibuya", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shibuya", spawn: [42, 97], spawnDari: { shinjuku: [67.5, 99] }, induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
-      { x: 70.4, y: 94.5, aksi: "kelas", label: "Stasiun Shibuya", tanya: "Mau naik kereta ke mana?", menu: "PULANG" },
-      { x: 27.4, y: 97.6, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shibuya") },
-      { x: 50.6, y: 84, aksi: "info", label: "Patung Hachiko ハチ公", kata: [["銅像の前で会いましょう。", "Dōzō no mae de aimashō.", "Mari bertemu di depan patung."], ["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."]] },
-      { x: 45, y: 58, aksi: "info", label: "Penyeberangan Shibuya スクランブル交差点", kata: [["信号が青になりました。", "Shingō ga ao ni narimashita.", "Lampunya sudah hijau."],  ["人が多いですね。", "Hito ga ōi desu ne.", "Orangnya banyak, ya."]] },
-      { x: 13.4, y: 63, aksi: "route", route: "shop", label: "Shirose 100 · Belanja" },
-      { x: 39.6, y: 47.5, aksi: "route", route: "cerita", label: "Kafe & Buku · Cerita" },
-      { x: 59, y: 15.6, aksi: "route", route: "choukai", label: "Toko Musik · Choukai" },
-      { x: 21.4, y: 33.4, aksi: "route", route: "game", label: "Game Center" },
-      { x: 22.4, y: 49.8, aksi: "info", label: "Gang ramen ラーメン横丁", kata: [["ラーメンを一つお願いします。", "Rāmen o hitotsu onegai shimasu.", "Minta satu ramen."], ["豚肉が入っていますか。", "Butaniku ga haitte imasu ka.", "Ada daging babinya?"]] },
-      { x: 29.4, y: 24.4, aksi: "info", label: "Department store 百貨店", kata: [["これをください。", "Kore o kudasai.", "Saya mau yang ini."], ["もう少し大きいサイズはありますか。", "Mō sukoshi ōkii saizu wa arimasu ka.", "Ada ukuran yang sedikit lebih besar?"], ["カードで払えますか。", "Kādo de haraemasu ka.", "Bisa bayar pakai kartu?"]] },
-      { x: 61.4, y: 73.8, aksi: "info", label: "Pos polisi 交番", kata: [["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["まっすぐ行って、右に曲がってください。", "Massugu itte, migi ni magatte kudasai.", "Jalan lurus, lalu belok kanan."]] },
+      { x: 75.8, y: 99, aksi: "kelas", label: "Stasiun Shibuya", tanya: "Mau naik kereta ke mana?", menu: "PULANG" },
+      { x: 31, y: 98.4, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shibuya") },
+      { x: 63.6, y: 92, aksi: "info", label: "Patung Hachiko ハチ公", kata: [["銅像の前で会いましょう。", "Dōzō no mae de aimashō.", "Mari bertemu di depan patung."], ["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."]] },
+      { x: 45, y: 60, aksi: "info", label: "Penyeberangan Shibuya スクランブル交差点", kata: [["信号が青になりました。", "Shingō ga ao ni narimashita.", "Lampunya sudah hijau."],  ["人が多いですね。", "Hito ga ōi desu ne.", "Orangnya banyak, ya."]] },
+      { x: 10.6, y: 63, aksi: "route", route: "shop", label: "Shirose 100 · Belanja" },
+      { x: 35.4, y: 38, aksi: "route", route: "cerita", label: "Kafe & Buku · Cerita" },
+      { x: 50.4, y: 13.6, aksi: "route", route: "choukai", label: "Toko Musik · Choukai" },
+      { x: 15.4, y: 19.4, aksi: "route", route: "game", label: "Game Center" },
+      { x: 23.2, y: 55, aksi: "info", label: "Gang ramen ラーメン横丁", kata: [["ラーメンを一つお願いします。", "Rāmen o hitotsu onegai shimasu.", "Minta satu ramen."], ["豚肉が入っていますか。", "Butaniku ga haitte imasu ka.", "Ada daging babinya?"]] },
+      { x: 23, y: 20.8, aksi: "info", label: "Department store 百貨店", kata: [["これをください。", "Kore o kudasai.", "Saya mau yang ini."], ["もう少し大きいサイズはありますか。", "Mō sukoshi ōkii saizu wa arimasu ka.", "Ada ukuran yang sedikit lebih besar?"], ["カードで払えますか。", "Kādo de haraemasu ka.", "Bisa bayar pakai kartu?"]] },
+      { x: 71.6, y: 73, aksi: "info", label: "Pos polisi 交番", kata: [["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["まっすぐ行って、右に曲がってください。", "Massugu itte, migi ni magatte kudasai.", "Jalan lurus, lalu belok kanan."]] },
     ],
   },
   shinjuku: {
-    bg: "sendagi/shinjuku", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shinjuku", spawn: [59, 89.6], spawnDari: { shibuya: [20, 97] }, induk: "kerajaan", warga: WARGA.desa,
+    bg: "sendagi/shinjuku", varian: "musim", ratio: "1344/756", luas: 2400, nama: "Shinjuku", spawn: [56, 96], spawnDari: { shibuya: [47.4, 97.6] }, induk: "kerajaan", warga: WARGA.desa,
     titik: [
-      { x: 17.6, y: 95.6, aksi: "kelas", label: "Stasiun Shinjuku", tanya: "Mau naik kereta ke mana?", menu: "PULANG" },
-      { x: 62, y: 88.6, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shinjuku") },
-      { x: 50, y: 60, aksi: "info", label: "Gerbang Kabukicho 歌舞伎町", kata: [["夜の新宿はにぎやかです。", "Yoru no Shinjuku wa nigiyaka desu.", "Shinjuku di malam hari ramai."], ["けっこうです。", "Kekkō desu.", "Tidak, terima kasih (menolak ajakan)."], ["駅はどこですか。", "Eki wa doko desu ka.", "Stasiunnya di mana?"]], catatan: "Kalau ada orang di jalan yang mengajak masuk ke bar (客引き), tolak dengan sopan dan jalan terus." },
-      { x: 50, y: 40.4, aksi: "info", label: "Bioskop naga 映画館", kata: [["大人二枚ください。", "Otona nimai kudasai.", "Minta dua tiket dewasa."],  ["映画は何時に始まりますか。", "Eiga wa nan-ji ni hajimarimasu ka.", "Filmnya mulai jam berapa?"]] },
-      { x: 74, y: 34.6, aksi: "info", label: "Kucing raksasa 巨大な猫", kata: [["大きい猫が見えます。", "Ōkii neko ga miemasu.", "Terlihat kucing besar."], ["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."], ["一緒に写真を撮りましょう。", "Issho ni shashin o torimashō.", "Ayo foto bersama."]] },
-      { x: 17.6, y: 51, aksi: "info", label: "Gang kenangan 思い出横丁", kata: [["焼き鳥を三本ください。", "Yakitori o sanbon kudasai.", "Minta tiga tusuk yakitori."], ["お酒は飲めません。", "Osake wa nomemasen.", "Saya tidak bisa minum alkohol."], ["お茶をお願いします。", "Ocha o onegai shimasu.", "Minta teh."]], catatan: "Banyak kedai kecil di sini menyajikan alkohol dan daging babi. Tanya dulu: 豚肉が入っていますか。" },
-      { x: 68.5, y: 47.5, aksi: "masuk", ke: "pachinko", label: "Pachinko" },
-      { x: 76.5, y: 47.5, aksi: "masuk", ke: "diskotik", label: "Diskotik" },
-      { x: 80.6, y: 65.6, aksi: "route", route: "kaiwa", label: "Golden Gai · Kaiwa" },
-      { x: 61.4, y: 26.6, aksi: "route", route: "rangkuman", label: "Toko Buku · Rangkuman" },
-      { x: 89.4, y: 34.4, aksi: "info", label: "Toko elektronik 家電量販店", kata: [["このカメラはいくらですか。", "Kono kamera wa ikura desu ka.", "Kamera ini berapa harganya?"], ["もう少し安くなりますか。", "Mō sukoshi yasuku narimasu ka.", "Bisa lebih murah sedikit?"], ["これをください。", "Kore o kudasai.", "Saya mau yang ini."]] },
-      { x: 9.4, y: 34.4, aksi: "info", label: "Menara kembar 都庁", kata: [["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."], ["天気がいい日は富士山が見えます。", "Tenki ga ii hi wa Fuji-san ga miemasu.", "Kalau cuaca cerah, Gunung Fuji terlihat."]] },
-      { x: 42, y: 87.6, aksi: "info", label: "Pos polisi 交番", kata: [["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["東口はどちらですか。", "Higashi-guchi wa dochira desu ka.", "Pintu keluar timur di sebelah mana?"], ["地図を見せてください。", "Chizu o misete kudasai.", "Tolong perlihatkan petanya."]] },
+      { x: 47.4, y: 95.8, aksi: "kelas", label: "Stasiun Shinjuku", tanya: "Mau naik kereta ke mana?", menu: "PULANG" },
+      { x: 87.5, y: 97.8, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("shinjuku") },
+      { x: 51.5, y: 51, aksi: "info", label: "Gerbang Kabukicho 歌舞伎町", kata: [["夜の新宿はにぎやかです。", "Yoru no Shinjuku wa nigiyaka desu.", "Shinjuku di malam hari ramai."], ["けっこうです。", "Kekkō desu.", "Tidak, terima kasih (menolak ajakan)."], ["駅はどこですか。", "Eki wa doko desu ka.", "Stasiunnya di mana?"]], catatan: "Kalau ada orang di jalan yang mengajak masuk ke bar (客引き), tolak dengan sopan dan jalan terus." },
+      { x: 66.5, y: 39.5, aksi: "info", label: "Bioskop kaiju 映画館", kata: [["大人二枚ください。", "Otona nimai kudasai.", "Minta dua tiket dewasa."],  ["映画は何時に始まりますか。", "Eiga wa nan-ji ni hajimarimasu ka.", "Filmnya mulai jam berapa?"]] },
+      { x: 70, y: 89.6, aksi: "info", label: "Kucing raksasa 巨大な猫", kata: [["大きい猫が見えます。", "Ōkii neko ga miemasu.", "Terlihat kucing besar."], ["とてもかわいいですね。", "Totemo kawaii desu ne.", "Lucu banget, ya."], ["一緒に写真を撮りましょう。", "Issho ni shashin o torimashō.", "Ayo foto bersama."]] },
+      { x: 15, y: 78.4, aksi: "info", label: "Gang kenangan 思い出横丁", kata: [["焼き鳥を三本ください。", "Yakitori o sanbon kudasai.", "Minta tiga tusuk yakitori."], ["お酒は飲めません。", "Osake wa nomemasen.", "Saya tidak bisa minum alkohol."], ["お茶をお願いします。", "Ocha o onegai shimasu.", "Minta teh."]], catatan: "Banyak kedai kecil di sini menyajikan alkohol dan daging babi. Tanya dulu: 豚肉が入っていますか。" },
+      { x: 40.8, y: 51.4, aksi: "masuk", ke: "pachinko", label: "Pachinko" },
+      { x: 43, y: 32, aksi: "masuk", ke: "diskotik", label: "Diskotik" },
+      { x: 84.4, y: 47.4, aksi: "route", route: "kaiwa", label: "Golden Gai · Kaiwa" },
+      { x: 42.6, y: 73.4, aksi: "route", route: "rangkuman", label: "Toko Buku · Rangkuman" },
+      { x: 95.6, y: 84.6, aksi: "info", label: "Toko elektronik 家電量販店", kata: [["このカメラはいくらですか。", "Kono kamera wa ikura desu ka.", "Kamera ini berapa harganya?"], ["もう少し安くなりますか。", "Mō sukoshi yasuku narimasu ka.", "Bisa lebih murah sedikit?"], ["これをください。", "Kore o kudasai.", "Saya mau yang ini."]] },
+      { x: 11.6, y: 51.4, aksi: "info", label: "Menara kembar 都庁", kata: [["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."], ["天気がいい日は富士山が見えます。", "Tenki ga ii hi wa Fuji-san ga miemasu.", "Kalau cuaca cerah, Gunung Fuji terlihat."]] },
+      { x: 62, y: 98.6, aksi: "info", label: "Pos polisi 交番", kata: [["道を教えてください。", "Michi o oshiete kudasai.", "Tolong tunjukkan jalannya."], ["東口はどちらですか。", "Higashi-guchi wa dochira desu ka.", "Pintu keluar timur di sebelah mana?"], ["地図を見せてください。", "Chizu o misete kudasai.", "Tolong perlihatkan petanya."]] },
     ],
   },
   tokyotower: {
