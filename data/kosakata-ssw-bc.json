@@ -3745,8 +3745,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "水",
-  "kana": "みず",
+  "kata": "水たまり",
+  "kana": "みずたまり",
   "arti": "air",
   "contoh": "水[みず]たまりは拭[ふ]き取[と]る・フロアサイン",
   "arti_contoh": ""
@@ -3796,7 +3796,7 @@
  {
   "kata": "自在",
   "kana": "じざい",
-  "arti": "sapu serbaguna",
+  "arti": "bebas diatur (自在ぼうき: sapu lantai berkepala lentur)",
   "contoh": "石材[せきざい]：自在[じざい]ぼうき・デッキブラシ",
   "arti_contoh": ""
  },
@@ -4242,8 +4242,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "特",
-  "kana": "とく",
+  "kata": "特に",
+  "kana": "とくに",
   "arti": "khususnya",
   "contoh": "階段[かいだん]は特[とく]に注意[ちゅうい]が必要[ひつよう]！事故[じこ]を起[お]こさないように周[まわ]りや資器材[しざい]を置[お]く場所[ばしょ]など気配[きくば]りを忘[わす]れないでね！",
   "arti_contoh": ""
@@ -4956,9 +4956,9 @@
   "arti_contoh": ""
  },
  {
-  "kata": "真っ",
-  "kana": "まっ",
-  "arti": "tepat, sangat",
+  "kata": "真っ直ぐ",
+  "kana": "まっすぐ",
+  "arti": "lurus",
   "contoh": "ヘッド幅[はば]を重[かさ]ねるようにヘッドを前後[ぜんご]させる：①真[ま]っ直[す]ぐ往復[おうふく]してから②横位置[よこいち]にずらす。",
   "arti_contoh": ""
  },
@@ -5348,7 +5348,7 @@
   "arti_contoh": ""
  },
  {
-  "kata": "汚物入",
+  "kata": "汚物入れ",
   "kana": "おぶついれ",
   "arti": "wadah benda kotor",
   "contoh": "次[つぎ]に汚物入[おぶつい]れとゴミ箱[ばこ]の中身[なかみ]を回収[かいしゅう]。ゴミ処理用手袋[しょりようてぶくろ]、新[あたら]しい袋[ふくろ]を装着[そうちゃく]。",
@@ -6006,8 +6006,8 @@
   "arti_contoh": "Memeriksa peralatan sebelum dan sesudah dipakai."
  },
  {
-  "kata": "使用済",
-  "kana": "しようず",
+  "kata": "使用済み",
+  "kana": "しようずみ",
   "arti": "sudah dipakai",
   "contoh": "使用済[しようず]のタオルは分[わ]けて洗[あら]う。",
   "arti_contoh": "Lap yang sudah dipakai dicuci terpisah."
@@ -6762,8 +6762,8 @@
   "arti_contoh": ""
  },
  {
-  "kata": "汚水取",
-  "kana": "おすいと",
+  "kata": "汚水取り",
+  "kana": "おすいとり",
   "arti": "pengambilan air kotor",
   "contoh": "汚水取[おすいと]り、バケツ、ポリッシャー、送風機[そうふうき]、タオル。",
   "arti_contoh": ""
@@ -7154,7 +7154,7 @@
   "arti_contoh": ""
  },
  {
-  "kata": "手押",
+  "kata": "手押し",
   "kana": "ておし",
   "arti": "didorong tangan",
   "contoh": "計量[けいりょう]カップ、プランジャー、作業[さぎょう]カート、廃棄物[はいきぶつ]コレクター、手押[ておし]し台車[だいしゃ]。",
@@ -7190,9 +7190,9 @@
  },
  {
   "kata": "超極細繊維",
-  "kana": "ちょうごくさいせんい",
+  "kana": "ちょうごくぼそせんい",
   "arti": "serat sangat halus",
-  "contoh": "タオル、超極細繊維[ちょうごくさいせんい]クロス、毛[け]かき、バケツ、モップ絞[しぼ]り器[き]。",
+  "contoh": "タオル、超極細繊維[ちょうごくぼそせんい]クロス、毛[け]かき、バケツ、モップ絞[しぼ]り器[き]。",
   "arti_contoh": ""
  },
  {
@@ -7700,9 +7700,9 @@
   "arti_contoh": "Merekatkan kantong dengan lakban."
  },
  {
-  "kata": "テープ",
-  "kana": "テープ",
-  "arti": "pita; selotip",
+  "kata": "ステープル",
+  "kana": "ステープル",
+  "arti": "staples",
   "contoh": "**オフィスの床[ゆか]：**髪[かみ]・ゴミ、ステープルの芯[しん]・クリップなど。",
   "arti_contoh": "Lantai kantor: rambut dan sampah, isi staples dan clip."
  },
@@ -8043,9 +8043,9 @@
   "arti_contoh": "Mohon bantuannya."
  },
  {
-  "kata": "はい",
-  "kana": "はい",
-  "arti": "ya",
+  "kata": "いくつか",
+  "kana": "いくつか",
+  "arti": "beberapa",
   "contoh": "作業[さぎょう]にはいくつか基本的[きほんてき]な進[すす]め方[かた]があるんだよ：",
   "arti_contoh": "Saat membersihkan ada beberapa teknik yang bisa digunakan:"
  },
