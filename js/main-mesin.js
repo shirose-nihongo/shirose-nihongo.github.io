@@ -5,11 +5,11 @@ import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
 import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270113b";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
-import * as C from "./character.js?v=20270101kr";
+import * as C from "./character.js?v=20270101km";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { rangka } from "./karakter-rangka.js?v=20270109f";
 import { furi } from "./dunia-label.js?v=20270113d";
-import * as Suara from "./dunia-suara.js?v=20270101kr";
+import * as Suara from "./dunia-suara.js?v=20270101km";
 import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
 export { THREE };
 

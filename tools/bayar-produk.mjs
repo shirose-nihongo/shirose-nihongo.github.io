@@ -51,9 +51,13 @@ for (const jenis of ["jlpt", "jft", "ssw"]) {
 const FILE = new URL("../cloudflare/doku-worker.js", import.meta.url);
 const src = readFileSync(FILE, "utf8"), BLOK = /\/\*PRODUK\*\/[\s\S]*?\/\*\/PRODUK\*\//;
 assert.match(src, BLOK, "penanda /*PRODUK*/ tidak ada di worker");
-const baru = src.replace(BLOK, "/*PRODUK*/" + JSON.stringify(PRODUK) + "/*/PRODUK*/");
+// fungsi masa aktif per paket disalin dari js/akses-paket.js supaya worker (satu file) dan situs memakai aturan yang sama
+const AK = /\/\*AKSES\*\/[\s\S]*?\/\*\/AKSES\*\//;
+const blokAkses = AK.exec(readFileSync(new URL("../js/akses-paket.js", import.meta.url), "utf8"));
+assert.ok(blokAkses && AK.test(src), "penanda /*AKSES*/ tidak ada di js/akses-paket.js atau di worker");
+const baru = src.replace(BLOK, "/*PRODUK*/" + JSON.stringify(PRODUK) + "/*/PRODUK*/").replace(AK, () => blokAkses[0]);
 if (process.argv.includes("--cek")) {
-  assert.equal(src, baru, "PRODUK di cloudflare/doku-worker.js beda dengan js/landing-config.js: jalankan node tools/bayar-produk.mjs");
+  assert.equal(src, baru, "PRODUK atau fungsi akses di cloudflare/doku-worker.js sudah beda: jalankan node tools/bayar-produk.mjs");
   console.log("OK bayar-produk (" + Object.keys(PRODUK).length + " paket)");
 } else {
   writeFileSync(FILE, baru);
