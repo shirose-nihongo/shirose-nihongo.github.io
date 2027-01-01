@@ -1,6 +1,6 @@
 /* DUNIA — layar awal: peta Tokyo nyambung (render Blender, tools/dunia-kyoto/tokyo_peta.py) dan pertanyaan tujuan (SSW / JLPT / JFT / keliling) di atasnya.
  * Peta yang sama dipakai di halte, stasiun, dan dermaga (rute): ketuk tujuan, lalu naik ke sana.
- * Tab Tokyo langsung bisa dimainkan (main-tokyo.js): berjalan, naik perahu, misi, yokai. "Peta biasa" kembali ke gambar dan pin.
+ * Jalan-jalan 3D di tab Tokyo (main-tokyo.js) dimatikan sejak Jan 2027: dunia.js tidak memberi opsi main, jadi peta selalu gambar dan pin.
  * Geser, cubit, atau roda untuk melihat-lihat. Ketuk satu tempat = mendekat dan muncul kartu gambarnya (assets/dunia/kartu/, tools/peta-kartu.py); "Pergi" = naik kereta ke sana. */
 const KT = "shirose-dunia-tujuan";
 const K_MAIN = "shirose-tokyo-main";   // "0" = pemain memilih peta biasa

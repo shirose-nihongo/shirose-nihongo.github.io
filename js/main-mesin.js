@@ -3,7 +3,7 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=adem2";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=adem3";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
@@ -11,7 +11,7 @@ import { rangka } from "./karakter-rangka.js?v=20270109f";
 import { furi } from "./dunia-label.js?v=20270113d";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
 import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
-import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem2";
+import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem3";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -121,6 +121,7 @@ function bahanPeta(malam, musim) {
   m.onBeforeCompile = (s) => {
     if (tumbuh) s.uniforms.uTb = tumbuh;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vDn; varying float vNy; varying float vTd;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nif (color.a > .9) transformed += normalize(objectNormal) * (.04 / length(modelMatrix[0].xyz));")   // bidang menyala (panel terang, jendela) sering rata dengan dinding: dimajukan 4 cm supaya tidak berebut kedalaman (garis-garis berkedip)
       .replace("#include <color_vertex>", "#include <color_vertex>\nvTd = color.a; vColor.rgb = pow(color.rgb, vec3(2.2)); vDn = (modelMatrix * vec4(position, 1.)).xyz; vNy = normalize(mat3(modelMatrix) * normal).y;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${tumbuh ? "uniform vec3 uTb[11];" : ""}varying vec3 vDn; varying float vNy; varying float vTd;
       float acakS(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float derauS(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(acakS(i),acakS(i+vec2(1,0)),f.x),mix(acakS(i+vec2(0,1)),acakS(i+vec2(1,1)),f.x),f.y);}`)

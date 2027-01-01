@@ -78,7 +78,7 @@ def kedai(X, Y, w, jenis, nama, warna, noren=None, lantai=1):
     g = G(x, y)
     g.kotak("dakabu", 0, d / 2, 0, w + .4, d + .4, .3)
     g.kotak("krempucat" if lantai > 1 else "dindingabu", 0, d / 2 + .6, .3, w, d - 1.2, H)
-    g.kotak("terang", 0, 1.3, .3, w - 1, .2, 4.4)
+    g.kotak("terang", 0, 1.15, .3, w - 1, .2, 4.4)   # sisi depannya 0,15 di depan dinding gedung (dulu rata di 1,2 dan berkedip di mode 3D)
     kota.atap_datar(g, w, d, H + .3)
     if jenis == "sushi":   # konter dengan bangku bundar
         g.kotak("kayumuda", 0, .2, 0, w - 1.2, 1.4, 1.5)
