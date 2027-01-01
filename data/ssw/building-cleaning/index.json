@@ -28,5 +28,6 @@
  "vocab": "vocab.json",
  "quiz": "quiz.json",
  "alat": true,
- "figs": "figs.json"
+ "figs": "figs.json",
+ "penjelasan": "penjelasan.json"
 }

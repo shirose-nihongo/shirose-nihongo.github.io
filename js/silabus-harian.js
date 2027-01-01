@@ -80,7 +80,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20270102a" : /(kanji-kata|kanji|kosakata|bunpou)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20270102a" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20270102b" : /(kanji-kata|kanji|kosakata|bunpou)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20270102b" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -949,7 +949,9 @@ function mulaiTimer() {
     const el = document.getElementById("sh-timer");
     if (!el) { stopTimer(); return; }
     const s = sisaWaktu();
-    el.textContent = `⏱ ${fmt(s)}`; window.Musik?.hampir(s);
+    const t = `⏱ ${fmt(s)}`, n = el.firstChild;   // ganti teks tanpa node baru (tidak memicu MutationObserver tiap detik)
+    if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== t) n.nodeValue = t; } else el.textContent = t;
+    window.Musik?.hampir(s);
     if (s <= 0) { stopTimer(); toast("Waktu habis — jawaban dikumpulkan."); window.SH.kumpul(true); }
   }, 1000);
 }

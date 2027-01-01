@@ -135,7 +135,7 @@ async function ensureData() {
       fetch("./data/bjt/syllabus_bjt.json").then(r => r.json()),
       fetch("./data/bjt/level.json").then(r => r.json()),
       fetch("./data/bjt/kelas_kata.json").then(r => r.json()),
-      fetch("./data/bjt/kamus_sumizumi.json?v=20261227o").then(r => r.ok ? r.json() : { kata: [], bunpou: [] }).catch(() => ({ kata: [], bunpou: [] })),
+      fetch("./data/bjt/kamus_sumizumi.json?v=20270102b").then(r => r.ok ? r.json() : { kata: [], bunpou: [] }).catch(() => ({ kata: [], bunpou: [] })),
     ]).then(([r, l, fc, bp, syl, level, kelas, sz]) => {
       DATA.kelas = kelas;
       DATA.reading = r;

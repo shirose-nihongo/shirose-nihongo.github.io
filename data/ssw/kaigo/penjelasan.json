@@ -1,0 +1,1095 @@
+{
+ "catatan": "Soal latihan buatan Shirose (bukan soal resmi), disusun dari materi Bab 1–4.",
+ "grup": [
+  {
+   "id": "songen",
+   "nama": "Martabat & kemandirian"
+  },
+  {
+   "id": "rinri",
+   "nama": "Etika, kekerasan & tim"
+  },
+  {
+   "id": "anzen",
+   "nama": "Observasi, pinggang & kecelakaan"
+  },
+  {
+   "id": "kansen",
+   "nama": "Infeksi & kebersihan"
+  },
+  {
+   "id": "kokoro",
+   "nama": "Mental, memori & kebutuhan"
+  },
+  {
+   "id": "karada",
+   "nama": "Vital & tubuh"
+  },
+  {
+   "id": "rouka",
+   "nama": "Penuaan & gejala"
+  },
+  {
+   "id": "byouki",
+   "nama": "Penyakit & disabilitas"
+  },
+  {
+   "id": "ninchi",
+   "nama": "Demensia"
+  },
+  {
+   "id": "komyu",
+   "nama": "Komunikasi"
+  },
+  {
+   "id": "idou",
+   "nama": "Berpindah"
+  },
+  {
+   "id": "shokuji",
+   "nama": "Makan"
+  },
+  {
+   "id": "haisetsu",
+   "nama": "Ekskresi"
+  },
+  {
+   "id": "midashinami",
+   "nama": "Merapikan diri & mulut"
+  },
+  {
+   "id": "nyuuyoku",
+   "nama": "Mandi"
+  },
+  {
+   "id": "kaji",
+   "nama": "Pekerjaan rumah"
+  }
+ ],
+ "kartu": [
+  {
+   "n": 1,
+   "g": "songen",
+   "q": "{人|ひと}が{個人|こじん}として{尊重|そんちょう}されるという、{支援|しえん}の{基本|きほん}となる{考|かんが}えは？",
+   "q_id": "Konsep dasar dukungan: tiap orang dihormati sebagai individu, disebut?",
+   "a": "{尊厳|そんげん}",
+   "a_id": "martabat"
+  },
+  {
+   "n": 2,
+   "g": "songen",
+   "q": "{生活|せいかつ}の{主体|しゅたい}は{誰|だれ}ですか。",
+   "q_id": "Siapa pelaku utama kehidupan?",
+   "a": "{利用者|りようしゃ}{本人|ほんにん}",
+   "a_id": "pengguna layanan sendiri"
+  },
+  {
+   "n": 3,
+   "g": "songen",
+   "q": "QOLとは{何|なん}ですか。",
+   "q_id": "Apa itu QOL?",
+   "a": "{生活|せいかつ}の{質|しつ}（{満足感|まんぞくかん}・{幸福感|こうふくかん}・{生|い}きがい）",
+   "a_id": "kualitas hidup: puas, bahagia, alasan hidup"
+  },
+  {
+   "n": 4,
+   "g": "songen",
+   "q": "{障害|しょうがい}があってもなくても、{同|おな}じように{地域|ちいき}で{普通|ふつう}に{暮|く}らせるという{考|かんが}え{方|かた}は？",
+   "q_id": "Penyandang disabilitas hidup normal di masyarakat seperti orang lain, disebut?",
+   "a": "ノーマライゼーション",
+   "a_id": "normalisasi"
+  },
+  {
+   "n": 5,
+   "g": "songen",
+   "q": "{本人|ほんにん}の{決定|けってい}に{基|もと}づいて{生活|せいかつ}できるように{助|たす}けることは？",
+   "q_id": "Membantu pengguna hidup sesuai keputusannya sendiri disebut?",
+   "a": "{自立支援|じりつしえん}",
+   "a_id": "dukungan kemandirian"
+  },
+  {
+   "n": 6,
+   "g": "songen",
+   "q": "{何|なに}をするかは{誰|だれ}が{決|き}めますか。これを{何|なん}と{言|い}いますか。",
+   "q_id": "Siapa yang memutuskan, dan disebut apa?",
+   "a": "{利用者|りようしゃ}。{自己選択|じこせんたく}・{自己決定|じこけってい}",
+   "a_id": "pengguna; pilihan & keputusan sendiri"
+  },
+  {
+   "n": 7,
+   "g": "rinri",
+   "q": "{利用者|りようしゃ}の{個人情報|こじんじょうほう}を{許可|きょか}なく{話|はな}さないことは？",
+   "q_id": "Tidak membicarakan data pribadi pengguna tanpa izin, disebut?",
+   "a": "{秘密保持|ひみつほじ}",
+   "a_id": "menjaga kerahasiaan"
+  },
+  {
+   "n": 8,
+   "g": "rinri",
+   "q": "ベッドを{柵|さく}で{囲|かこ}んだり、ひもで{縛|しば}ったりして{自由|じゆう}を{奪|うば}うことは？",
+   "q_id": "Memagari atau mengikat sehingga kebebasan hilang, disebut?",
+   "a": "{身体拘束|しんたいこうそく}（{禁止|きんし}）",
+   "a_id": "pembatasan fisik (dilarang)"
+  },
+  {
+   "n": 9,
+   "g": "rinri",
+   "q": "{身体拘束|しんたいこうそく}をするとどうなりますか。",
+   "q_id": "Dampak pembatasan fisik?",
+   "a": "{身体機能|しんたいきのう}が{低下|ていか}し、{認知症|にんちしょう}が{悪化|あっか}する",
+   "a_id": "fungsi fisik turun dan demensia memburuk"
+  },
+  {
+   "n": 10,
+   "g": "rinri",
+   "q": "{虐待|ぎゃくたい}の5つの{種類|しゅるい}は？",
+   "q_id": "Lima jenis kekerasan?",
+   "a": "{身体的|しんたいてき}・{心理的|しんりてき}・ネグレクト・{経済的|けいざいてき}・{性的|せいてき}",
+   "a_id": "fisik, psikis, pengabaian, ekonomi, seksual"
+  },
+  {
+   "n": 11,
+   "g": "rinri",
+   "q": "{必要|ひつよう}な{世話|せわ}をしないで{放|ほう}っておく{虐待|ぎゃくたい}は？",
+   "q_id": "Kekerasan berupa menelantarkan?",
+   "a": "ネグレクト（{介護放棄|かいごほうき}）",
+   "a_id": "neglect / pengabaian"
+  },
+  {
+   "n": 12,
+   "g": "rinri",
+   "q": "{利用者|りようしゃ}の{財産|ざいさん}を{勝手|かって}に{使|つか}う{虐待|ぎゃくたい}は？",
+   "q_id": "Memakai harta pengguna semaunya, jenis kekerasan apa?",
+   "a": "{経済的虐待|けいざいてきぎゃくたい}",
+   "a_id": "kekerasan ekonomi"
+  },
+  {
+   "n": 13,
+   "g": "rinri",
+   "q": "{歩|ある}くなどの{動作|どうさ}を{訓練|くんれん}する{専門職|せんもんしょく}は？",
+   "q_id": "Profesi yang melatih gerak seperti berjalan?",
+   "a": "{理学療法士|りがくりょうほうし}（PT）",
+   "a_id": "terapis fisik (PT)"
+  },
+  {
+   "n": 14,
+   "g": "rinri",
+   "q": "{日常生活|にちじょうせいかつ}の{作業|さぎょう}を{訓練|くんれん}する{専門職|せんもんしょく}は？",
+   "q_id": "Profesi yang melatih tindakan aktivitas sehari-hari?",
+   "a": "{作業療法士|さぎょうりょうほうし}（OT）",
+   "a_id": "terapis okupasi (OT)"
+  },
+  {
+   "n": 15,
+   "g": "rinri",
+   "q": "{話|はな}すことや{飲|の}み{込|こ}みを{訓練|くんれん}する{専門職|せんもんしょく}は？",
+   "q_id": "Profesi yang melatih bicara dan menelan?",
+   "a": "{言語聴覚士|げんごちょうかくし}（ST）",
+   "a_id": "terapis wicara (ST)"
+  },
+  {
+   "n": 16,
+   "g": "rinri",
+   "q": "{介護職|かいごしょく}は{原則|げんそく}として{医療行為|いりょうこうい}をしてもいいですか。",
+   "q_id": "Bolehkah staf perawat lansia melakukan tindakan medis?",
+   "a": "いいえ、{原則|げんそく}としてしない",
+   "a_id": "pada prinsipnya tidak"
+  },
+  {
+   "n": 17,
+   "g": "rinri",
+   "q": "デイサービスはどんなサービスですか。",
+   "q_id": "Day service itu layanan apa?",
+   "a": "{利用者|りようしゃ}が{昼間|ひるま}に{施設|しせつ}へ{通|かよ}う",
+   "a_id": "pengguna datang ke fasilitas pada siang hari"
+  },
+  {
+   "n": 18,
+   "g": "rinri",
+   "q": "{介護過程|かいごかてい}の{順番|じゅんばん}は？",
+   "q_id": "Urutan proses perawatan lansia?",
+   "a": "アセスメント→{計画|けいかく}の{立案|りつあん}→{実施|じっし}→{評価|ひょうか}",
+   "a_id": "penilaian → rencana → pelaksanaan → evaluasi"
+  },
+  {
+   "n": 19,
+   "g": "anzen",
+   "q": "{利用者|りようしゃ}の{状態|じょうたい}を{知|し}るために{注意|ちゅうい}{深|ぶか}く{見|み}ることは？",
+   "q_id": "Melihat cermat untuk tahu kondisi pengguna disebut?",
+   "a": "{観察|かんさつ}",
+   "a_id": "observasi"
+  },
+  {
+   "n": 20,
+   "g": "anzen",
+   "q": "{少|すく}ない{力|ちから}で{安全|あんぜん}に{介護|かいご}するための{体|からだ}の{使|つか}い{方|かた}は？",
+   "q_id": "Cara memakai tubuh agar aman dengan sedikit tenaga?",
+   "a": "ボディメカニクス",
+   "a_id": "mekanika tubuh"
+  },
+  {
+   "n": 21,
+   "g": "anzen",
+   "q": "{体|からだ}を{安定|あんてい}させるには、{支持基底面|しじきていめん}と{重心|じゅうしん}をどうしますか。",
+   "q_id": "Agar stabil, landasan penopang dan pusat berat diapakan?",
+   "a": "{支持基底面|しじきていめん}を{広|ひろ}くし、{重心|じゅうしん}を{低|ひく}くする",
+   "a_id": "landasan diperlebar, pusat berat direndahkan"
+  },
+  {
+   "n": 22,
+   "g": "anzen",
+   "q": "{利用者|りようしゃ}を{動|うご}かすとき、{押|お}すのと{引|ひ}くのはどちらがいいですか。",
+   "q_id": "Lebih baik mendorong atau menarik?",
+   "a": "{手前|てまえ}に{引|ひ}く（{摩擦|まさつ}が{小|ちい}さい）",
+   "a_id": "tarik mendekat, gesekan lebih kecil"
+  },
+  {
+   "n": 23,
+   "g": "anzen",
+   "q": "{介護職|かいごしょく}がなりやすい{体|からだ}の{不調|ふちょう}は？",
+   "q_id": "Gangguan yang rentan dialami staf?",
+   "a": "{腰痛|ようつう}",
+   "a_id": "sakit pinggang"
+  },
+  {
+   "n": 24,
+   "g": "anzen",
+   "q": "{危険|きけん}を{予測|よそく}して{事故|じこ}を{組織的|そしきてき}に{防|ふせ}ぐことは？",
+   "q_id": "Memperkirakan bahaya dan mencegah kecelakaan secara sistematik disebut?",
+   "a": "リスクマネジメント",
+   "a_id": "manajemen risiko"
+  },
+  {
+   "n": 25,
+   "g": "anzen",
+   "q": "{車|くるま}いすへ{移乗|いじょう}するとき、{必|かなら}ず{確認|かくにん}することは？",
+   "q_id": "Saat pindah ke kursi roda wajib pastikan apa?",
+   "a": "ブレーキがかかっていること",
+   "a_id": "rem aktif"
+  },
+  {
+   "n": 26,
+   "g": "kansen",
+   "q": "{感染|かんせん}の3{要素|ようそ}は？",
+   "q_id": "Tiga elemen infeksi?",
+   "a": "{感染源|かんせんげん}・{感染経路|かんせんけいろ}・{宿主|しゅくしゅ}",
+   "a_id": "sumber infeksi, jalur infeksi, inang"
+  },
+  {
+   "n": 27,
+   "g": "kansen",
+   "q": "{感染対策|かんせんたいさく}の{基本|きほん}の3つは？",
+   "q_id": "Tiga dasar pengendalian infeksi?",
+   "a": "{持|も}ち{込|こ}まない・{持|も}ち{出|だ}さない・{広|ひろ}げない",
+   "a_id": "tidak membawa masuk, tidak membawa keluar, tidak menyebarkan"
+  },
+  {
+   "n": 28,
+   "g": "kansen",
+   "q": "インフルエンザの{主|おも}な{感染経路|かんせんけいろ}は？",
+   "q_id": "Jalur utama penularan influenza?",
+   "a": "{飛沫感染|ひまつかんせん}",
+   "a_id": "droplet"
+  },
+  {
+   "n": 29,
+   "g": "kansen",
+   "q": "{結核|けっかく}や{麻|ま}しんの{感染経路|かんせんけいろ}は？",
+   "q_id": "Jalur penularan tuberkulosis dan campak?",
+   "a": "{空気感染|くうきかんせん}",
+   "a_id": "udara"
+  },
+  {
+   "n": 30,
+   "g": "kansen",
+   "q": "ノロウイルスやO157の{感染経路|かんせんけいろ}は？",
+   "q_id": "Jalur norovirus dan O157 menurut materi?",
+   "a": "{接触感染|せっしょくかんせん}",
+   "a_id": "kontak"
+  },
+  {
+   "n": 31,
+   "g": "kansen",
+   "q": "{血液|けつえき}や{排泄物|はいせつぶつ}などをすべて{感染|かんせん}の{危険|きけん}があると{考|かんが}える{予防策|よぼうさく}は？",
+   "q_id": "Menganggap semua darah, cairan tubuh, dll. berisiko infeksi, disebut?",
+   "a": "スタンダード・プリコーション（{標準予防策|ひょうじゅんよぼうさく}）",
+   "a_id": "kewaspadaan standar"
+  },
+  {
+   "n": 32,
+   "g": "kansen",
+   "q": "{手袋|てぶくろ}をしていたら{手洗|てあら}いは{不要|ふよう}ですか。",
+   "q_id": "Kalau sudah pakai sarung tangan, apakah tak perlu cuci tangan?",
+   "a": "いいえ、{手洗|てあら}いをする",
+   "a_id": "tetap cuci tangan"
+  },
+  {
+   "n": 33,
+   "g": "kansen",
+   "q": "{手洗|てあら}いで{洗|あら}い{残|のこ}しやすい{所|ところ}は？",
+   "q_id": "Bagian tangan yang mudah terlewat?",
+   "a": "{指先|ゆびさき}・{指|ゆび}の{間|あいだ}・{手|て}の{甲|こう}・{親指|おやゆび}の{付|つ}け{根|ね}・{手首|てくび}",
+   "a_id": "ujung jari, sela jari, punggung tangan, pangkal ibu jari, pergelangan"
+  },
+  {
+   "n": 34,
+   "g": "kokoro",
+   "q": "{何|なに}かをしたいという{気持|きも}ちは？",
+   "q_id": "Perasaan ingin melakukan sesuatu disebut?",
+   "a": "{意欲|いよく}",
+   "a_id": "semangat / motivasi"
+  },
+  {
+   "n": 35,
+   "g": "kokoro",
+   "q": "{記憶|きおく}の{過程|かてい}は？",
+   "q_id": "Proses memori?",
+   "a": "{記銘|きめい}→{保持|ほじ}→{想起|そうき}",
+   "a_id": "menghafal → menyimpan → memanggil"
+  },
+  {
+   "n": 36,
+   "g": "kokoro",
+   "q": "{体|からだ}で{覚|おぼ}えている{記憶|きおく}は？",
+   "q_id": "Memori yang diingat tubuh?",
+   "a": "{手続|てつづ}き{記憶|きおく}",
+   "a_id": "memori prosedural"
+  },
+  {
+   "n": 37,
+   "g": "kokoro",
+   "q": "{自分|じぶん}の{体験|たいけん}についての{記憶|きおく}は？",
+   "q_id": "Memori tentang pengalaman sendiri?",
+   "a": "エピソード{記憶|きおく}",
+   "a_id": "memori episodik"
+  },
+  {
+   "n": 38,
+   "g": "kokoro",
+   "q": "マズローの{欲求|よっきゅう}の5{段階|だんかい}を{下|した}から{順|じゅん}に{言|い}うと？",
+   "q_id": "Hierarki Maslow dari bawah?",
+   "a": "{生理的|せいりてき}→{安全|あんぜん}→{所属|しょぞく}と{愛|あい}→{承認|しょうにん}→{自己実現|じこじつげん}",
+   "a_id": "fisiologis → aman → memiliki & kasih sayang → penghargaan → aktualisasi diri"
+  },
+  {
+   "n": 39,
+   "g": "karada",
+   "q": "{体|からだ}の{状態|じょうたい}を{一定|いってい}に{保|たも}つ{働|はたら}きは？",
+   "q_id": "Fungsi menjaga kondisi tubuh tetap stabil?",
+   "a": "ホメオスタシス（{恒常性|こうじょうせい}）",
+   "a_id": "homeostasis"
+  },
+  {
+   "n": 40,
+   "g": "karada",
+   "q": "バイタルサインの4つは？",
+   "q_id": "Empat tanda vital?",
+   "a": "{体温|たいおん}・{呼吸|こきゅう}・{脈拍|みゃくはく}・{血圧|けつあつ}",
+   "a_id": "suhu, napas, nadi, tekanan darah"
+  },
+  {
+   "n": 41,
+   "g": "karada",
+   "q": "{成人|せいじん}の{正常|せいじょう}な{呼吸数|こきゅうすう}は1{分間|ぷんかん}に{何回|なんかい}ですか。",
+   "q_id": "Napas normal dewasa per menit?",
+   "a": "12〜18{回|かい}",
+   "a_id": "12–18 kali"
+  },
+  {
+   "n": 42,
+   "g": "karada",
+   "q": "{唇|くちびる}や{爪|つめ}が{青紫色|あおむらさきいろ}になることは？",
+   "q_id": "Bibir dan kuku membiru disebut?",
+   "a": "チアノーゼ",
+   "a_id": "sianosis"
+  },
+  {
+   "n": 43,
+   "g": "karada",
+   "q": "{脈拍|みゃくはく}は{一般的|いっぱんてき}にどこで{測|はか}りますか。",
+   "q_id": "Nadi biasanya diukur di mana?",
+   "a": "{手首|てくび}（{橈骨動脈|とうこつどうみゃく}）",
+   "a_id": "pergelangan tangan (arteri radialis)"
+  },
+  {
+   "n": 44,
+   "g": "karada",
+   "q": "{麻痺|まひ}がある{人|ひと}の{体温|たいおん}はどちら{側|がわ}で{測|はか}りますか。",
+   "q_id": "Suhu pengguna lumpuh diukur sisi mana?",
+   "a": "{麻痺|まひ}がない{側|がわ}（{健側|けんそく}）",
+   "a_id": "sisi yang tidak lumpuh"
+  },
+  {
+   "n": 45,
+   "g": "karada",
+   "q": "{心臓|しんぞう}が{収縮|しゅうしゅく}するときの{血圧|けつあつ}は？",
+   "q_id": "Tekanan darah saat jantung berkontraksi?",
+   "a": "{収縮期血圧|しゅうしゅくきけつあつ}（{最高血圧|さいこうけつあつ}）",
+   "a_id": "sistolik"
+  },
+  {
+   "n": 46,
+   "g": "karada",
+   "q": "{活動|かつどう}や{緊張|きんちょう}のときに{働|はたら}く{自律神経|じりつしんけい}は？",
+   "q_id": "Saraf otonom yang bekerja saat aktif/tegang?",
+   "a": "{交感神経|こうかんしんけい}",
+   "a_id": "saraf simpatik"
+  },
+  {
+   "n": 47,
+   "g": "karada",
+   "q": "リラックスしているときに{働|はたら}く{自律神経|じりつしんけい}は？",
+   "q_id": "Saraf otonom saat santai/tidur?",
+   "a": "{副交感神経|ふくこうかんしんけい}",
+   "a_id": "saraf parasimpatik"
+  },
+  {
+   "n": 48,
+   "g": "karada",
+   "q": "{栄養|えいよう}を{主|おも}に{吸収|きゅうしゅう}する{臓器|ぞうき}は？",
+   "q_id": "Organ utama penyerap gizi?",
+   "a": "{小腸|しょうちょう}",
+   "a_id": "usus halus"
+  },
+  {
+   "n": 49,
+   "g": "karada",
+   "q": "{尿|にょう}を{作|つく}る{臓器|ぞうき}は？",
+   "q_id": "Organ pembuat urine?",
+   "a": "{腎臓|じんぞう}",
+   "a_id": "ginjal"
+  },
+  {
+   "n": 50,
+   "g": "karada",
+   "q": "{夢|ゆめ}を{見|み}ることが{多|おお}い{浅|あさ}い{睡眠|すいみん}は？",
+   "q_id": "Tidur dangkal dan bermimpi?",
+   "a": "レム{睡眠|すいみん}",
+   "a_id": "tidur REM"
+  },
+  {
+   "n": 51,
+   "g": "karada",
+   "q": "{高齢者|こうれいしゃ}の{睡眠|すいみん}の{特徴|とくちょう}は？",
+   "q_id": "Ciri tidur lansia?",
+   "a": "{時間|じかん}が{短|みじか}く、{深|ふか}い{睡眠|すいみん}が{減|へ}り、よく{目|め}が{覚|さ}める",
+   "a_id": "singkat, tidur nyenyak berkurang, sering terbangun"
+  },
+  {
+   "n": 52,
+   "g": "rouka",
+   "q": "{高齢者|こうれいしゃ}が{聞|き}き{取|と}りにくくなる{音|おと}は？",
+   "q_id": "Suara apa yang sulit didengar lansia?",
+   "a": "{高|たか}い{音|おと}",
+   "a_id": "nada tinggi"
+  },
+  {
+   "n": 53,
+   "g": "rouka",
+   "q": "{高齢者|こうれいしゃ}の{病気|びょうき}の{特徴|とくちょう}は？",
+   "q_id": "Ciri penyakit lansia?",
+   "a": "{複数|ふくすう}の{病気|びょうき}があり、{慢性化|まんせいか}しやすく、{症状|しょうじょう}が{分|わ}かりにくい",
+   "a_id": "banyak penyakit, mudah kronis, gejala sulit terlihat"
+  },
+  {
+   "n": 54,
+   "g": "rouka",
+   "q": "{体|からだ}の{水分|すいぶん}が{足|た}りなくなることは？",
+   "q_id": "Tubuh kekurangan cairan disebut?",
+   "a": "{脱水|だっすい}",
+   "a_id": "dehidrasi"
+  },
+  {
+   "n": 55,
+   "g": "rouka",
+   "q": "{脱水|だっすい}のサインは？",
+   "q_id": "Tanda dehidrasi?",
+   "a": "{口|くち}や{皮膚|ひふ}の{乾燥|かんそう}・{尿|にょう}が{少|すく}ない・{脈|みゃく}が{速|はや}い",
+   "a_id": "mulut/kulit kering, urine sedikit, nadi cepat"
+  },
+  {
+   "n": 56,
+   "g": "rouka",
+   "q": "{便秘|べんぴ}の{予防|よぼう}に{必要|ひつよう}なことは？",
+   "q_id": "Pencegahan konstipasi?",
+   "a": "{食物繊維|しょくもつせんい}、{適度|てきど}な{運動|うんどう}、{食後|しょくご}にトイレに{座|すわ}る{習慣|しゅうかん}",
+   "a_id": "serat, olahraga, biasakan ke toilet setelah makan"
+  },
+  {
+   "n": 57,
+   "g": "rouka",
+   "q": "むくみ（{浮腫|ふしゅ}）が{出|で}やすいのは{麻痺|まひ}の{側|がわ}と{反対側|はんたいがわ}のどちらですか。",
+   "q_id": "Edema mudah muncul di sisi mana?",
+   "a": "{麻痺|まひ}がある{側|がわ}",
+   "a_id": "sisi yang lumpuh"
+  },
+  {
+   "n": 58,
+   "g": "byouki",
+   "q": "{脳|のう}の{血管|けっかん}が{詰|つ}まる{病気|びょうき}は？",
+   "q_id": "Pembuluh otak tersumbat disebut?",
+   "a": "{脳梗塞|のうこうそく}",
+   "a_id": "infark serebral"
+  },
+  {
+   "n": 59,
+   "g": "byouki",
+   "q": "{食|た}べ{物|もの}が{気管|きかん}に{入|はい}って{起|お}こる{肺炎|はいえん}は？",
+   "q_id": "Pneumonia karena makanan masuk trakea?",
+   "a": "{誤嚥性肺炎|ごえんせいはいえん}",
+   "a_id": "pneumonia aspirasi"
+  },
+  {
+   "n": 60,
+   "g": "byouki",
+   "q": "{骨|ほね}がもろくなり{骨折|こっせつ}しやすくなる{病気|びょうき}は？",
+   "q_id": "Tulang rapuh dan mudah patah?",
+   "a": "{骨粗鬆症|こつそしょうしょう}",
+   "a_id": "osteoporosis"
+  },
+  {
+   "n": 61,
+   "g": "byouki",
+   "q": "{糖尿病|とうにょうびょう}の{合併症|がっぺいしょう}は？",
+   "q_id": "Komplikasi diabetes?",
+   "a": "{網膜症|もうまくしょう}・{腎不全|じんふぜん}・{神経障害|しんけいしょうがい}",
+   "a_id": "retinopati, gagal ginjal, gangguan saraf"
+  },
+  {
+   "n": 62,
+   "g": "byouki",
+   "q": "{話|はな}したり{理解|りかい}したりすることが{難|むずか}しくなる{障害|しょうがい}は？",
+   "q_id": "Gangguan bicara/bahasa disebut?",
+   "a": "{失語症|しつごしょう}",
+   "a_id": "afasia"
+  },
+  {
+   "n": 63,
+   "g": "byouki",
+   "q": "ペースメーカーを{使|つか}っている{人|ひと}が{避|さ}けることは？",
+   "q_id": "Pengguna alat pacu jantung harus hindari apa?",
+   "a": "{胸|むね}への{衝撃|しょうげき}",
+   "a_id": "benturan di dada"
+  },
+  {
+   "n": 64,
+   "g": "byouki",
+   "q": "{透析|とうせき}のシャントがある{腕|うで}で{注意|ちゅうい}することは？",
+   "q_id": "Lengan ber-shunt dialisis, jangan apa?",
+   "a": "{重|おも}い{荷物|にもつ}を{持|も}たない",
+   "a_id": "jangan bawa beban berat"
+  },
+  {
+   "n": 65,
+   "g": "byouki",
+   "q": "{酸素療法|さんそりょうほう}をしている{人|ひと}の{周|まわ}りで{注意|ちゅうい}することは？",
+   "q_id": "Di sekitar terapi oksigen waspada apa?",
+   "a": "{火気|かき}を{近|ちか}づけない",
+   "a_id": "jauhkan api"
+  },
+  {
+   "n": 66,
+   "g": "ninchi",
+   "q": "{加齢|かれい}による{物忘|ものわす}れと{違|ちが}う、{認知症|にんちしょう}の{忘|わす}れ{方|かた}は？",
+   "q_id": "Bedanya lupa pada demensia?",
+   "a": "{体験|たいけん}の{全部|ぜんぶ}を{忘|わす}れ、{自覚|じかく}がない",
+   "a_id": "seluruh pengalaman terlupa dan tidak disadari"
+  },
+  {
+   "n": 67,
+   "g": "ninchi",
+   "q": "{認知症|にんちしょう}で{一番|いちばん}{知|し}られ、{記憶障害|きおくしょうがい}からゆっくり{始|はじ}まるのは？",
+   "q_id": "Demensia yang mulai pelan dari gangguan memori?",
+   "a": "アルツハイマー{型認知症|がたにんちしょう}",
+   "a_id": "demensia Alzheimer"
+  },
+  {
+   "n": 68,
+   "g": "ninchi",
+   "q": "{幻視|げんし}や{小刻|こきざ}み{歩行|ほこう}が{見|み}られる{認知症|にんちしょう}は？",
+   "q_id": "Demensia dengan halusinasi visual dan langkah kecil?",
+   "a": "レビー{小体型認知症|しょうたいがたにんちしょう}",
+   "a_id": "demensia badan Lewy"
+  },
+  {
+   "n": 69,
+   "g": "ninchi",
+   "q": "{性格|せいかく}が{変|か}わることが{目立|めだ}つ{認知症|にんちしょう}は？",
+   "q_id": "Demensia yang menonjol perubahan kepribadian?",
+   "a": "{前頭側頭型認知症|ぜんとうそくとうがたにんちしょう}",
+   "a_id": "demensia frontotemporal"
+  },
+  {
+   "n": 70,
+   "g": "ninchi",
+   "q": "{時間|じかん}・{場所|ばしょ}・{人|ひと}が{分|わ}からなくなる{症状|しょうじょう}は？",
+   "q_id": "Tidak tahu waktu, tempat, orang disebut?",
+   "a": "{見当識障害|けんとうしきしょうがい}",
+   "a_id": "disorientasi"
+  },
+  {
+   "n": 71,
+   "g": "ninchi",
+   "q": "BPSDとは{何|なん}ですか。",
+   "q_id": "Apa itu BPSD?",
+   "a": "{行動|こうどう}・{心理症状|しんりしょうじょう}（{不安|ふあん}・{妄想|もうそう}・{徘徊|はいかい}など）",
+   "a_id": "gejala perilaku dan psikologis"
+  },
+  {
+   "n": 72,
+   "g": "ninchi",
+   "q": "{認知症|にんちしょう}の{人|ひと}が{事実|じじつ}と{違|ちが}うことを{言|い}ったらどうしますか。",
+   "q_id": "Pengguna demensia bicara tak sesuai fakta, bagaimana?",
+   "a": "{否定|ひてい}せず{受|う}け{止|と}める",
+   "a_id": "terima, jangan dibantah"
+  },
+  {
+   "n": 73,
+   "g": "komyu",
+   "q": "{表情|ひょうじょう}や{身|み}ぶりによるコミュニケーションは？",
+   "q_id": "Komunikasi lewat ekspresi dan gerak tubuh?",
+   "a": "{非言語|ひげんご}コミュニケーション",
+   "a_id": "komunikasi non-verbal"
+  },
+  {
+   "n": 74,
+   "g": "komyu",
+   "q": "{注意|ちゅうい}{深|ぶか}く{熱心|ねっしん}に{聴|き}くことは？",
+   "q_id": "Mendengarkan penuh perhatian disebut?",
+   "a": "{傾聴|けいちょう}",
+   "a_id": "menyimak"
+  },
+  {
+   "n": 75,
+   "g": "komyu",
+   "q": "{相手|あいて}の{気持|きも}ちを{相手|あいて}の{立場|たちば}で{感|かん}じることは？",
+   "q_id": "Merasakan perasaan lawan bicara dari posisinya?",
+   "a": "{共感|きょうかん}",
+   "a_id": "empati"
+  },
+  {
+   "n": 76,
+   "g": "komyu",
+   "q": "{相手|あいて}を{否定|ひてい}せず、ありのまま{受|う}け{入|い}れることは？",
+   "q_id": "Menerima tanpa menyangkal atau menilai?",
+   "a": "{受容|じゅよう}",
+   "a_id": "penerimaan"
+  },
+  {
+   "n": 77,
+   "g": "komyu",
+   "q": "「はい・いいえ」で{答|こた}えられる{質問|しつもん}は？",
+   "q_id": "Pertanyaan yang dijawab ya/tidak?",
+   "a": "{閉|と}じられた{質問|しつもん}（クローズドクエスチョン）",
+   "a_id": "pertanyaan tertutup"
+  },
+  {
+   "n": 78,
+   "g": "komyu",
+   "q": "{自由|じゆう}に{答|こた}えられる{質問|しつもん}は？",
+   "q_id": "Pertanyaan yang dijawab bebas?",
+   "a": "{開|ひら}かれた{質問|しつもん}（オープンクエスチョン）",
+   "a_id": "pertanyaan terbuka"
+  },
+  {
+   "n": 79,
+   "g": "komyu",
+   "q": "{説明|せつめい}を{受|う}けて{納得|なっとく}した{上|うえ}で{同意|どうい}することは？",
+   "q_id": "Setuju setelah dijelaskan dan paham?",
+   "a": "インフォームド・コンセント",
+   "a_id": "informed consent"
+  },
+  {
+   "n": 80,
+   "g": "komyu",
+   "q": "{視覚障害|しかくしょうがい}の{人|ひと}に{食事|しょくじ}の{位置|いち}を{伝|つた}える{方法|ほうほう}は？",
+   "q_id": "Cara memberi tahu posisi makanan pada tunanetra?",
+   "a": "クロックポジション（{時計|とけい}の{位置|いち}）",
+   "a_id": "metode posisi jam"
+  },
+  {
+   "n": 81,
+   "g": "komyu",
+   "q": "{難聴|なんちょう}の{人|ひと}にはどう{話|はな}しますか。",
+   "q_id": "Bicara ke pengguna gangguan dengar?",
+   "a": "{正面|しょうめん}から、ゆっくりはっきり",
+   "a_id": "dari depan, pelan dan jelas"
+  },
+  {
+   "n": 82,
+   "g": "komyu",
+   "q": "{仕事|しごと}を{交代|こうたい}するときの{引|ひ}き{継|つ}ぎを{何|なん}と{言|い}いますか。",
+   "q_id": "Serah terima saat ganti shift disebut?",
+   "a": "{申|もう}し{送|おく}り",
+   "a_id": "moushiokuri / serah terima"
+  },
+  {
+   "n": 83,
+   "g": "komyu",
+   "q": "{記録|きろく}を{書|か}くときの{基本|きほん}は？",
+   "q_id": "Dasar menulis catatan?",
+   "a": "{正確|せいかく}な{日時|にちじ}で{事実|じじつ}を、5W1Hで{書|か}く",
+   "a_id": "tanggal-jam akurat, tulis fakta dengan 5W1H"
+  },
+  {
+   "n": 84,
+   "g": "komyu",
+   "q": "「{痛|いた}くない」という{利用者|りようしゃ}の{言葉|ことば}は、{客観的|きゃっかんてき}{情報|じょうほう}ですか、{主観的|しゅかんてき}{情報|じょうほう}ですか。",
+   "q_id": "Ucapan pengguna \"tidak sakit\" termasuk informasi apa?",
+   "a": "{主観的情報|しゅかんてきじょうほう}",
+   "a_id": "subjektif"
+  },
+  {
+   "n": 85,
+   "g": "idou",
+   "q": "ADLとは{何|なん}ですか。",
+   "q_id": "Apa itu ADL?",
+   "a": "{日常生活動作|にちじょうせいかつどうさ}",
+   "a_id": "aktivitas dasar kehidupan sehari-hari"
+  },
+  {
+   "n": 86,
+   "g": "idou",
+   "q": "{買|か}い{物|もの}や{金銭管理|きんせんかんり}などの{能力|のうりょく}は？",
+   "q_id": "Kemampuan belanja, kelola uang, dll.?",
+   "a": "IADL（{手段的日常生活動作|しゅだんてきにちじょうせいかつどうさ}）",
+   "a_id": "IADL"
+  },
+  {
+   "n": 87,
+   "g": "idou",
+   "q": "{仰向|あおむ}けに{寝|ね}た{姿勢|しせい}は？",
+   "q_id": "Posisi telentang?",
+   "a": "{仰臥位|ぎょうがい}",
+   "a_id": "supinasi"
+  },
+  {
+   "n": 88,
+   "g": "idou",
+   "q": "{横向|よこむ}きに{寝|ね}た{姿勢|しせい}は？",
+   "q_id": "Posisi miring?",
+   "a": "{側臥位|そくがい}",
+   "a_id": "lateral"
+  },
+  {
+   "n": 89,
+   "g": "idou",
+   "q": "ベッドの{端|はし}に{座|すわ}った{姿勢|しせい}は？",
+   "q_id": "Duduk di tepi tempat tidur?",
+   "a": "{端座位|たんざい}",
+   "a_id": "duduk tegak di tepi ranjang"
+  },
+  {
+   "n": 90,
+   "g": "idou",
+   "q": "{長|なが}い{安静|あんせい}で{心身|しんしん}の{機能|きのう}が{低下|ていか}することは？",
+   "q_id": "Kemunduran akibat istirahat/kurang gerak lama?",
+   "a": "{廃用症候群|はいようしょうこうぐん}",
+   "a_id": "sindrom disuse"
+  },
+  {
+   "n": 91,
+   "g": "idou",
+   "q": "{同|おな}じ{所|ところ}が{圧迫|あっぱく}されて{皮膚|ひふ}が{傷|きず}つくことは？",
+   "q_id": "Kulit rusak karena tertekan lama?",
+   "a": "{褥瘡|じょくそう}（{床|とこ}ずれ）",
+   "a_id": "dekubitus"
+  },
+  {
+   "n": 92,
+   "g": "idou",
+   "q": "{褥瘡|じょくそう}ができやすい{場所|ばしょ}は？",
+   "q_id": "Lokasi rawan dekubitus?",
+   "a": "{仙骨部|せんこつぶ}・かかと・{肘|ひじ}・{肩甲骨部|けんこうこつぶ}・{後頭部|こうとうぶ}",
+   "a_id": "sakral, tumit, siku, belikat, belakang kepala"
+  },
+  {
+   "n": 93,
+   "g": "idou",
+   "q": "{片麻痺|かたまひ}の{人|ひと}を{介助|かいじょ}するとき、{介護職|かいごしょく}はどちら{側|がわ}に{立|た}ちますか。",
+   "q_id": "Saat membantu hemiplegia, staf berdiri di sisi mana?",
+   "a": "{患側|かんそく}",
+   "a_id": "sisi yang sakit"
+  },
+  {
+   "n": 94,
+   "g": "idou",
+   "q": "{杖歩行|つえほこう}の3{動作|どうさ}の{順番|じゅんばん}は？",
+   "q_id": "Urutan 3 gerakan jalan bertongkat?",
+   "a": "{杖|つえ}→{患側|かんそく}の{足|あし}→{健側|けんそく}の{足|あし}",
+   "a_id": "tongkat → kaki sakit → kaki sehat"
+  },
+  {
+   "n": 95,
+   "g": "idou",
+   "q": "{階段|かいだん}を{上|のぼ}るときの{順番|じゅんばん}は？",
+   "q_id": "Urutan naik tangga?",
+   "a": "{杖|つえ}→{健側|けんそく}→{患側|かんそく}",
+   "a_id": "tongkat → kaki sehat → kaki sakit"
+  },
+  {
+   "n": 96,
+   "g": "idou",
+   "q": "{階段|かいだん}を{下|お}りるときの{順番|じゅんばん}は？",
+   "q_id": "Urutan turun tangga?",
+   "a": "{杖|つえ}→{患側|かんそく}→{健側|けんそく}",
+   "a_id": "tongkat → kaki sakit → kaki sehat"
+  },
+  {
+   "n": 97,
+   "g": "idou",
+   "q": "{車|くるま}いすはベッドのどちら{側|がわ}に{置|お}きますか。",
+   "q_id": "Kursi roda ditaruh di sisi mana?",
+   "a": "{健側|けんそく}",
+   "a_id": "sisi sehat"
+  },
+  {
+   "n": 98,
+   "g": "idou",
+   "q": "{急|きゅう}な{坂|さか}を{車|くるま}いすで{下|くだ}るときは？",
+   "q_id": "Turun lereng curam dengan kursi roda?",
+   "a": "{後|うし}ろ{向|む}きで{下|くだ}る",
+   "a_id": "menghadap belakang (mundur)"
+  },
+  {
+   "n": 99,
+   "g": "shokuji",
+   "q": "{摂食|せっしょく}・{嚥下|えんげ}の5つの{段階|だんかい}は？",
+   "q_id": "Lima fase makan dan menelan?",
+   "a": "{先行期|せんこうき}→{準備期|じゅんびき}→{口腔期|こうくうき}→{咽頭期|いんとうき}→{食道期|しょくどうき}",
+   "a_id": "pendahuluan → persiapan → rongga mulut → faring → esofagus"
+  },
+  {
+   "n": 100,
+   "g": "shokuji",
+   "q": "{食|た}べ{物|もの}が{気管|きかん}に{入|はい}らないように{閉|と}じるものは？",
+   "q_id": "Apa yang menutup agar makanan tak masuk trakea?",
+   "a": "{喉頭蓋|こうとうがい}",
+   "a_id": "epiglotis"
+  },
+  {
+   "n": 101,
+   "g": "shokuji",
+   "q": "{水分|すいぶん}でむせないようにするには？",
+   "q_id": "Agar tidak tersedak cairan?",
+   "a": "とろみをつける",
+   "a_id": "dikentalkan"
+  },
+  {
+   "n": 102,
+   "g": "shokuji",
+   "q": "{食事|しょくじ}のときの{顎|あご}はどうしますか。",
+   "q_id": "Posisi dagu saat makan?",
+   "a": "{引|ひ}く（{上|あ}がると{誤嚥|ごえん}しやすい）",
+   "a_id": "diturunkan; dagu terangkat berisiko aspirasi"
+  },
+  {
+   "n": 103,
+   "g": "shokuji",
+   "q": "{食事|しょくじ}の{最初|さいしょ}に{何|なに}をすすめますか。",
+   "q_id": "Makan dimulai dengan apa?",
+   "a": "お{茶|ちゃ}や{汁物|しるもの}（{口|くち}を{湿|しめ}らせる）",
+   "a_id": "teh atau kuah untuk membasahi mulut"
+  },
+  {
+   "n": 104,
+   "g": "shokuji",
+   "q": "{麻痺|まひ}がある{人|ひと}には{口|くち}のどちら{側|がわ}から{食|た}べ{物|もの}を{入|い}れますか。",
+   "q_id": "Suapan dari sudut mulut sisi mana?",
+   "a": "{健側|けんそく}",
+   "a_id": "sisi sehat"
+  },
+  {
+   "n": 105,
+   "g": "shokuji",
+   "q": "{食後|しょくご}はどれくらい{座|すわ}ったままにしますか。",
+   "q_id": "Setelah makan tetap duduk berapa lama?",
+   "a": "30{分|ぷん}くらい",
+   "a_id": "sekitar 30 menit"
+  },
+  {
+   "n": 106,
+   "g": "haisetsu",
+   "q": "{膀胱|ぼうこう}にどれくらい{尿|にょう}がたまると{尿意|にょうい}を{感|かん}じますか。",
+   "q_id": "Ingin berkemih saat kandung kemih terisi berapa?",
+   "a": "200〜300ml",
+   "a_id": "200–300 ml"
+  },
+  {
+   "n": 107,
+   "g": "haisetsu",
+   "q": "{排便|はいべん}しやすい{姿勢|しせい}は？",
+   "q_id": "Postur yang memudahkan BAB?",
+   "a": "{前|まえ}かがみ",
+   "a_id": "condong ke depan"
+  },
+  {
+   "n": 108,
+   "g": "haisetsu",
+   "q": "{正常|せいじょう}な{尿|にょう}の{回数|かいすう}と{量|りょう}は（1{日|にち}）？",
+   "q_id": "Frekuensi & jumlah urine normal per hari?",
+   "a": "4〜6{回|かい}、1000〜1500ml",
+   "a_id": "4–6 kali, 1000–1500 ml"
+  },
+  {
+   "n": 109,
+   "g": "haisetsu",
+   "q": "せきやくしゃみで{尿|にょう}がもれる{失禁|しっきん}は？",
+   "q_id": "Mengompol saat batuk/bersin?",
+   "a": "{腹圧性尿失禁|ふくあつせいにょうしっきん}",
+   "a_id": "inkontinensia stres"
+  },
+  {
+   "n": 110,
+   "g": "haisetsu",
+   "q": "トイレに{間|ま}に{合|あ}わずもれる{失禁|しっきん}は？",
+   "q_id": "Tidak sempat sampai toilet?",
+   "a": "{切迫性尿失禁|せっぱくせいにょうしっきん}",
+   "a_id": "inkontinensia urgensi"
+  },
+  {
+   "n": 111,
+   "g": "haisetsu",
+   "q": "{認知症|にんちしょう}でトイレの{場所|ばしょ}が{分|わ}からずもらす{失禁|しっきん}は？",
+   "q_id": "Mengompol karena tidak tahu letak toilet?",
+   "a": "{機能性尿失禁|きのうせいにょうしっきん}",
+   "a_id": "inkontinensia fungsional"
+  },
+  {
+   "n": 112,
+   "g": "haisetsu",
+   "q": "{下痢|げり}のときに{一番|いちばん}{注意|ちゅうい}することは？",
+   "q_id": "Saat diare paling waspada apa?",
+   "a": "{脱水|だっすい}",
+   "a_id": "dehidrasi"
+  },
+  {
+   "n": 113,
+   "g": "haisetsu",
+   "q": "{夜間|やかん}やトイレまで{行|い}けない{人|ひと}が{使|つか}うものは？",
+   "q_id": "Dipakai malam hari / tak bisa ke toilet?",
+   "a": "ポータブルトイレ",
+   "a_id": "toilet portabel"
+  },
+  {
+   "n": 114,
+   "g": "haisetsu",
+   "q": "{女性|じょせい}の{陰部|いんぶ}はどの{方向|ほうこう}に{拭|ふ}きますか。",
+   "q_id": "Area genital wanita dibersihkan ke arah mana?",
+   "a": "{前|まえ}（{尿道|にょうどう}）から{後|うし}ろ（{肛門|こうもん}）",
+   "a_id": "depan ke belakang"
+  },
+  {
+   "n": 115,
+   "g": "midashinami",
+   "q": "{麻痺|まひ}がある{人|ひと}の{着替|きが}えの{原則|げんそく}は？",
+   "q_id": "Prinsip berganti pakaian pada lumpuh?",
+   "a": "{脱健着患|だっけんちゃっかん}（{脱|ぬ}ぐのは{健側|けんそく}から、{着|き}るのは{患側|かんそく}から）",
+   "a_id": "lepas dari sisi sehat, pakai dari sisi sakit"
+  },
+  {
+   "n": 116,
+   "g": "midashinami",
+   "q": "ひげそりで{電気|でんき}かみそりは{肌|はだ}にどう{当|あ}てますか。",
+   "q_id": "Cukur listrik ditempel bagaimana?",
+   "a": "{直角|ちょっかく}に{当|あ}て、しわを{伸|の}ばす",
+   "a_id": "tegak lurus sambil meregangkan kulit"
+  },
+  {
+   "n": 117,
+   "g": "midashinami",
+   "q": "{爪|つめ}はいつ{切|き}るといいですか。",
+   "q_id": "Kapan sebaiknya potong kuku?",
+   "a": "{入浴後|にゅうよくご}（{爪|つめ}が{軟|やわ}らかい）",
+   "a_id": "setelah mandi, kuku lunak"
+  },
+  {
+   "n": 118,
+   "g": "midashinami",
+   "q": "{口腔|こうくう}ケアは{何|なん}の{予防|よぼう}になりますか。",
+   "q_id": "Perawatan mulut mencegah apa yang berbahaya?",
+   "a": "{虫歯|むしば}・{歯周病|ししゅうびょう}・{誤嚥性肺炎|ごえんせいはいえん}",
+   "a_id": "gigi berlubang, penyakit gusi, pneumonia aspirasi"
+  },
+  {
+   "n": 119,
+   "g": "midashinami",
+   "q": "{外|はず}した{入|い}れ{歯|ば}はどう{保管|ほかん}しますか。",
+   "q_id": "Gigi palsu disimpan bagaimana?",
+   "a": "{水|みず}に{入|い}れた{容器|ようき}で（{乾|かわ}くと{割|わ}れる）",
+   "a_id": "dalam wadah berisi air; kering bisa retak"
+  },
+  {
+   "n": 120,
+   "g": "nyuuyoku",
+   "q": "{温度差|おんどさ}で{血圧|けつあつ}が{急|きゅう}に{変|か}わることは？",
+   "q_id": "Perubahan tekanan darah mendadak karena beda suhu?",
+   "a": "ヒートショック",
+   "a_id": "heat shock"
+  },
+  {
+   "n": 121,
+   "g": "nyuuyoku",
+   "q": "{食事|しょくじ}の{前後|ぜんご}{何時間|なんじかん}は{入浴|にゅうよく}を{避|さ}けますか。",
+   "q_id": "Hindari mandi berapa jam sebelum/sesudah makan?",
+   "a": "1{時間|じかん}",
+   "a_id": "1 jam"
+  },
+  {
+   "n": 122,
+   "g": "nyuuyoku",
+   "q": "お{湯|ゆ}の{温度|おんど}は{誰|だれ}が{先|さき}に{確認|かくにん}しますか。",
+   "q_id": "Suhu air dicek siapa dulu?",
+   "a": "{介護職|かいごしょく}（そのあと{利用者|りようしゃ}）",
+   "a_id": "staf dulu, lalu pengguna"
+  },
+  {
+   "n": 123,
+   "g": "nyuuyoku",
+   "q": "{浴槽|よくそう}にはどちら{側|がわ}の{足|あし}から{入|はい}りますか。",
+   "q_id": "Masuk bak dari sisi mana?",
+   "a": "{健側|けんそく}",
+   "a_id": "sisi sehat"
+  },
+  {
+   "n": 124,
+   "g": "nyuuyoku",
+   "q": "{浴槽|よくそう}から{出|で}るときに{注意|ちゅうい}することは？",
+   "q_id": "Keluar bak waspada apa?",
+   "a": "{起立性低血圧|きりつせいていけつあつ}（ゆっくり{出|で}る）",
+   "a_id": "hipotensi ortostatik; keluar pelan"
+  },
+  {
+   "n": 125,
+   "g": "nyuuyoku",
+   "q": "{入浴|にゅうよく}できないときに{体|からだ}を{拭|ふ}くことは？",
+   "q_id": "Menyeka tubuh saat tak bisa mandi?",
+   "a": "{清拭|せいしき}",
+   "a_id": "mandi seka"
+  },
+  {
+   "n": 126,
+   "g": "nyuuyoku",
+   "q": "{手足|てあし}を{拭|ふ}くときはどの{方向|ほうこう}ですか。",
+   "q_id": "Menyeka tangan-kaki ke arah mana?",
+   "a": "{末端|まったん}から{心臓|しんぞう}に{向|む}かって",
+   "a_id": "dari ujung ke arah jantung"
+  },
+  {
+   "n": 127,
+   "g": "kaji",
+   "q": "{利用者|りようしゃ}の{物|もの}を{捨|す}てるときはどうしますか。",
+   "q_id": "Sebelum membuang barang pengguna?",
+   "a": "{本人|ほんにん}に{確認|かくにん}して{同意|どうい}を{得|え}る",
+   "a_id": "pastikan dan minta persetujuan"
+  },
+  {
+   "n": 128,
+   "g": "kaji",
+   "q": "{感染症|かんせんしょう}の{人|ひと}の{血液|けつえき}がついた{衣類|いるい}はどう{洗濯|せんたく}しますか。",
+   "q_id": "Pakaian kena darah pengguna berpenyakit menular?",
+   "a": "ほかの{物|もの}と{分|わ}けて{洗|あら}う",
+   "a_id": "dicuci terpisah"
+  }
+ ]
+}

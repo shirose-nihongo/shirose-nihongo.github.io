@@ -2,7 +2,7 @@
 
 Adegan lv01–lv60 (tema & dialog: `tools/kaiwa-ssw/src/`). Berkas grid: `lv-grid1` … `lv-grid15`.
 
-## lv-grid1 — lv01, lv02, lv03, lv04
+## lv-grid1 — lv01, lv02, lv03, lv04  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -13,7 +13,7 @@ bottom-left: worker attaching a milking machine to a cow, a milk tank with a tem
 bottom-right: worker cleaning the barn floor with a pitchfork and wheelbarrow, spreading fresh straw. Situation: "Membersihkan kandang". Also draw these related items or actions clearly visible (as objects only, no text labels): pembersihan, kotoran, jerami, garpu jerami, gerobak roda satu, menghamparkan.
 ```
 
-## lv-grid2 — lv05, lv06, lv07, lv08
+## lv-grid2 — lv05, lv06, lv07, lv08  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -24,7 +24,7 @@ bottom-left: workers dipping boots in a disinfectant tank and washing hands at t
 bottom-right: worker writing milk volume on a clipboard, a newborn calf nearby, reporting to the farm owner. Situation: "Mencatat dan melapor ke pemilik". Also draw these related items or actions clearly visible (as objects only, no text labels): catatan, jumlah susu perahan, jumlah ekor, kelahiran, anak sapi, pemilik usaha.
 ```
 
-## lv-grid3 — lv09, lv10, lv11, lv12
+## lv-grid3 — lv09, lv10, lv11, lv12  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -35,7 +35,7 @@ bottom-left: worker inspecting milking machine hoses and teat cups in a milking 
 bottom-right: worker pouring ground corn into a feed mixer wagon, another loading hay with a loader, a tall silo in the background, a feeding chart pinned on a board, cows watching from the barn. Situation: "Menyiapkan pakan dan campurannya". Also draw these related items or actions clearly visible (as objects only, no text labels): pakan campuran, silo, mixer pakan, mengaduk, takaran.
 ```
 
-## lv-grid4 — lv13, lv14, lv15, lv16
+## lv-grid4 — lv13, lv14, lv15, lv16  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -46,7 +46,7 @@ bottom-left: worker reading the temperature display on a large stainless bulk mi
 bottom-right: two workers rinsing milking cups and hoses over a stainless sink with steaming water, an automatic wash cycle controller on the wall, detergent drums, hung cups drying on a rack. Situation: "Mencuci dan mensanitasi peralatan perah". Also draw these related items or actions clearly visible (as objects only, no text labels): pencucian, sterilisasi, air panas, deterjen, pembilasan.
 ```
 
-## lv-grid5 — lv17, lv18, lv19, lv20
+## lv-grid5 — lv17, lv18, lv19, lv20  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -57,7 +57,7 @@ bottom-left: worker feeding a newborn calf with a large milk bottle in a calf hu
 bottom-right: two workers holding a calf steady in a handling chute while a third attaches a numbered ear tag with pliers, an identification register book on a post, calves waiting in a pen, a vet bag nearby. Situation: "Memotong tanduk dan memasang tanda telinga". Also draw these related items or actions clearly visible (as objects only, no text labels): tanda telinga, identifikasi individu, nomor, menahan hewan, pemotongan tanduk.
 ```
 
-## lv-grid6 — lv21, lv22, lv23, lv24
+## lv-grid6 — lv21, lv22, lv23, lv24  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -68,7 +68,7 @@ bottom-left: worker touching a swollen udder with a gloved hand while a vet with
 bottom-right: vet giving an injection to a cow in a headlock while a worker holds the tail and another records on a clipboard, vaccine vials and syringes on a tray, a sharps container, a calendar on the wall. Situation: "Memberi vaksin dan obat". Also draw these related items or actions clearly visible (as objects only, no text labels): vaksin, suntikan, pemberian obat, catatan, masa henti obat.
 ```
 
-## lv-grid7 — lv25, lv26, lv27, lv28
+## lv-grid7 — lv25, lv26, lv27, lv28  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -79,7 +79,7 @@ bottom-left: worker guiding a calf onto a walk-on scale in a pen, another readin
 bottom-right: workers calmly herding a line of cows through an open gate toward a green pasture, one holding a flag on a stick, hills and fence lines, a barn behind, a farm dog trotting alongside. Situation: "Mengatur kawanan: memindahkan sapi". Also draw these related items or actions clearly visible (as objects only, no text labels): kawanan sapi, menggiring, pintu pagar, penggembalaan, kandang pagar.
 ```
 
-## lv-grid8 — lv29, lv30, lv31, lv32
+## lv-grid8 — lv29, lv30, lv31, lv32  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -90,7 +90,7 @@ bottom-left: worker walking through a long poultry house checking automatic feed
 bottom-right: workers sorting eggs on a moving belt in an egg room, one removing a cracked egg into a bin, trays of clean eggs stacked, an egg washer machine, a candling light and scales on a bench. Situation: "Mengumpulkan dan memeriksa telur". Also draw these related items or actions clearly visible (as objects only, no text labels): telur, pengumpulan telur, telur pecah, penyortiran, pencucian telur.
 ```
 
-## lv-grid9 — lv33, lv34, lv35, lv36
+## lv-grid9 — lv33, lv34, lv35, lv36  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -101,7 +101,7 @@ bottom-left: worker in protective gear checking a bird-proof net around a poultr
 bottom-right: workers in white aprons, caps and boots at a clean processing line in a small poultry plant, chilled carcasses on hooks, an inspector with a clipboard, stainless tables and a sanitizing station. Situation: "Menyembelih ayam: higiene dan prosedur dasar". Also draw these related items or actions clearly visible (as objects only, no text labels): penyembelihan, higiene, jeroan, pendinginan, pemeriksaan.
 ```
 
-## lv-grid10 — lv37, lv38, lv39, lv40
+## lv-grid10 — lv37, lv38, lv39, lv40  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -112,7 +112,7 @@ bottom-left: worker hanging a fly trap and spraying a deodorizing mist along the
 bottom-right: experienced worker showing a trainee the safe side of a cow with a red kick-zone shown on the floor, a milking stall with a cow kicking out, a warning sign picture, helmets and gloves hanging on the wall. Situation: "Bahaya dari sapi: tendangan dan terinjak". Also draw these related items or actions clearly visible (as objects only, no text labels): ditendang, terinjak, titik buta, belakang, menyapa dulu.
 ```
 
-## lv-grid11 — lv41, lv42, lv43, lv44
+## lv-grid11 — lv41, lv42, lv43, lv44  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
