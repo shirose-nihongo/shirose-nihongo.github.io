@@ -43,20 +43,27 @@
   })();
   function kodeOf(nama) { return String(nama).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   var DUR = { "1 Bulan": "1", "3 Bulan": "3", "1 Tahun": "12" };
-  var SIBUK = false;
-  function bayar(kode) {
+  var SIBUK = false, TOMBOL = null;
+  function selesai() {
+    SIBUK = false;
+    if (TOMBOL) { TOMBOL.classList.remove("wait"); TOMBOL.disabled = false; TOMBOL.textContent = "Bayar Sekarang"; TOMBOL = null; }
+  }
+  // Kembali dari DOKU lewat tombol Back: browser bisa memulihkan halaman lama dengan tombol masih "Memproses".
+  window.addEventListener("pageshow", function () { SIBUK = false; [].forEach.call(document.querySelectorAll(".mb-buy.wait"), function (b) { b.classList.remove("wait"); b.disabled = false; b.textContent = "Bayar Sekarang"; }); TOMBOL = null; });
+  function bayar(kode, btn) {
     if (SIBUK) return; SIBUK = true;
+    if (btn) { TOMBOL = btn; btn.classList.add("wait"); btn.disabled = true; btn.textContent = "Memproses…"; }
     var tok = window.__bayarToken ? Promise.resolve(window.__bayarToken()).catch(function () { return null; }) : Promise.resolve(null);
     tok.then(function (t) {
-      if (!t) { SIBUK = false; alert("Masuk ke akun siswamu dulu, lalu buka Berlangganan lagi."); location.href = "./index.html#login"; return; }
+      if (!t) { selesai(); alert("Masuk ke akun siswamu dulu, lalu buka Berlangganan lagi."); location.href = "./index.html#login"; return; }
       return fetch(bayarUrl() + "/bayar", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ produk: kode }) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           var u = x.j && x.j.redirect_url;
-          if (x.ok && /^https:\/\/([a-z0-9-]+\.)*doku\.com\//.test(u)) { location.href = u; return; }
-          SIBUK = false; alert((x.j && x.j.error) || "Pembayaran belum bisa dibuka. Coba lagi sebentar lagi.");
+          if (x.ok && /^https:\/\/([a-z0-9-]+\.)*doku\.com\//.test(u)) { location.href = u; setTimeout(selesai, 8000); return; }
+          selesai(); alert((x.j && x.j.error) || "Pembayaran belum bisa dibuka. Coba lagi sebentar lagi.");
         });
-    }).catch(function () { SIBUK = false; alert("Koneksi gagal. Coba lagi sebentar lagi."); });
+    }).catch(function () { selesai(); alert("Koneksi gagal. Coba lagi sebentar lagi."); });
   }
   /* ---------- langganan akun yang sedang login (dipakai juga di Profil / Akses lewat window) ---------- */
   var PERM = false;
@@ -119,7 +126,7 @@
     if (document.getElementById("mb-style")) return;
     var s = document.createElement("style"); s.id = "mb-style";
     s.textContent = [
-      "#mb-root{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 20% 30%,rgba(139,92,246,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(239,106,154,.15) 0%,transparent 50%),linear-gradient(to bottom,var(--navy-4,#0d1024),var(--navy,#161b36));color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif;line-height:1.5}",
+      "#mb-root{position:fixed;inset:0;z-index:100000;background:transparent;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif;line-height:1.5}",
       "#mb-root *{box-sizing:border-box}",
       ".mb-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 16px;background:color-mix(in srgb,var(--navy-4,#0d1024) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--pink-light,#ffb7d5) 25%,transparent)}",
       ".mb-back{border:1px solid color-mix(in srgb,var(--pink-light,#ffb7d5) 50%,transparent);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:42px;white-space:nowrap;flex:none}",
@@ -212,6 +219,10 @@
       ".mb-note b{display:block;margin-bottom:4px;color:var(--pink-light,#ffb7c5)}",
       ".mb-note ul{margin:0;padding-left:18px}",
       ".mb-foot{margin-top:14px;font-size:13px;color:var(--gray,#b9bfd9);text-align:center}",
+      "#mb-bg{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 20% 30%,rgba(139,92,246,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(239,106,154,.15) 0%,transparent 50%),linear-gradient(to bottom,var(--navy-4,#0d1024),var(--navy,#161b36));}",
+      "html.mb-open #wx{z-index:100000}",
+      ".mb-buy{transition:transform .08s ease,filter .15s ease,background .15s ease}.mb-buy:active{transform:scale(.95);filter:brightness(.88)}",
+      ".mb-buy.wait{background:#6b7280!important;color:#e5e7eb!important;cursor:wait;pointer-events:none;transform:none}",
       ".mb-off-note{color:#ffcf99;font-size:13px;margin-bottom:12px}",
       ".mb-saya{border:1px solid rgba(16,185,129,.55);background:rgba(16,185,129,.1);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.5;color:#ebe9f5}",
       ".mb-saya b{display:block;color:#6ee7b7;margin-bottom:2px}.mb-saya small{display:block;color:#b9b6cc;margin-top:4px}",
@@ -240,7 +251,7 @@
     if (PERM) { c.appendChild(el("div", "mb-buy off", "Akses permanen aktif")); return c; }
     if (bayarUrl() && kode && hasPrice(harga)) {
       var bb = el("button", "mb-buy", "Bayar Sekarang"); bb.type = "button";
-      bb.onclick = function () { bayar(kode + "-" + DUR[durasi]); };
+      bb.onclick = function () { bayar(kode + "-" + DUR[durasi], bb); };
       c.appendChild(bb);
       return c;
     }
@@ -473,6 +484,7 @@
     if (OPEN) return;
     START_TAB = typeof i === "number" ? i : 0;
     lastFocus = document.activeElement;
+    var bg = el("div"); bg.id = "mb-bg"; document.body.appendChild(bg); document.documentElement.classList.add("mb-open");
     document.body.appendChild(build());
     document.documentElement.style.overflow = "hidden";
     OPEN = true;
@@ -483,6 +495,7 @@
     if (!OPEN) return;
     OPEN = false;
     if (root && root.parentNode) root.parentNode.removeChild(root);
+    var bg = document.getElementById("mb-bg"); if (bg) bg.parentNode.removeChild(bg); document.documentElement.classList.remove("mb-open");
     root = null; document.documentElement.style.overflow = "";
     try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
   }
