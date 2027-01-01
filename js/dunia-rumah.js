@@ -1,8 +1,8 @@
 /* DUNIA — kegiatan di rumah pemain: tidur, masak langkah demi langkah (isi kulkas + resep), rutinitas harian (pagi, mandi, cuci baju, keluar rumah),
  * memilah sampah, dan kartu profil dengan karakter berputar. Kalimat Jepang ditulis dengan furigana 漢字[かな] (lihat furi() di dunia-label.js). */
-import { furi } from "./dunia-label.js?v=20261231c";
+import { furi } from "./dunia-label.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { romaji } from "./dunia-kata-taman.js?v=20261231c";
+import { romaji } from "./dunia-kata-taman.js?v=20270113b";
 import { BAHAN, isi, tambah, pakai } from "./dunia-kulkas.js?v=20261234a";
 
 /* alat dapur: [tulisan Jepang, arti, ikon] */

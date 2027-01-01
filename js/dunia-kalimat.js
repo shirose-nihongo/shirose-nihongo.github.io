@@ -96,7 +96,7 @@ export const KATA_TAMBAH = {
     ["蓮の葉は大きいです。", "Hasu no ha wa ōkii desu.", "Daun teratai itu besar."],
     ["冬は花が咲いていません。", "Fuyu wa hana ga saite imasen.", "Di musim dingin bunganya tidak mekar."],
   ],
-  "Patung samurai 銅像": [
+  "Patung Saigo 西郷隆盛像": [
     ["犬も一緒にいます。", "Inu mo issho ni imasu.", "Anjingnya juga ada bersamanya."],
     ["この銅像はとても有名です。", "Kono dōzō wa totemo yūmei desu.", "Patung ini sangat terkenal."],
   ],
