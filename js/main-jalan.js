@@ -1,8 +1,8 @@
 /* MAIN · JALAN — mode 3D Dunia: peta yang sama dilihat dari belakang karakter (atau dari matanya, atau dari atas).
  * Posisi pemain, warga, tombol, dan dialog tetap milik dunia.js (W.pos dalam persen gambar); modul ini hanya menggambar dan menggerakkan W.pos.
  * Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270111a";
-import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270111a";
+import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270112b";
+import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270112b";
 import { warga3D } from "./karakter-warga.js?v=20270109f";
 import { JP, labelId } from "./dunia-label.js?v=20261231c";
 
