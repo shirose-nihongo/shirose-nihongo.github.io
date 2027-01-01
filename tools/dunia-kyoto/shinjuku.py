@@ -111,8 +111,8 @@ def shinjuku():
     untaian(63, 55.8, 99, 55.8, 17, 6.6)
     untaian(1, 76.2, 33, 76.2, 13, 7, ("lampion", "putih"))
     # jajanan
-    yatai(66.5, 95.5, "たこ焼き", "merahtoko"), yatai(76, 96.5, "クレープ", "magenta")
-    yatai(45.5, 96.2, "ラーメン", "birutua"), yatai(8.5, 38.2, "焼きいも", "jingga")
+    yatai(69.6, 87.5, "たこ焼き", "merahtoko"), yatai(76.5, 90.5, "クレープ", "magenta")
+    yatai(45.6, 90.5, "ラーメン", "birutua"), yatai(8.5, 38.2, "焼きいも", "jingga")
     yatai(20.5, 38.4, "わたあめ", "hijautoko")
     # papan neon tegak
     for x, y, t, w, h in ((34.6, 47.5, "酒場横丁", "merahtoko", 8), (1.6, 63.6, "思い出", "karet", 8), (41.2, 61.5, "カラオケ", "ungutoko", 8.6),
@@ -144,5 +144,5 @@ def shinjuku():
         b.nobori(x, y, w, t)
     for x, y in ((47, 74.8 + 4), (53.4, 78.8), (70.4, 78.2), (95, 79), (15.4, 38.4), (60.8, 78.4)):
         kota.bak_bunga(x, y)
-    for x, y, c, d in ((43.6, 49, PINK, 500), (56.4, 49, UNGU, 500), (17, 56, HANGAT, 500), (81, 56, PINK, 500), (71, 95, HANGAT, 400), (46, 95, BIRU, 300)):
+    for x, y, c, d in ((43.6, 49, PINK, 500), (56.4, 49, UNGU, 500), (17, 56, HANGAT, 500), (81, 56, PINK, 500), (72, 89, HANGAT, 400), (46, 91, BIRU, 300)):
         neon(x, y, c, d, 5, 0)

@@ -55,7 +55,7 @@ const JP = {
   // shibuya, shinjuku
   "Stasiun Shibuya": "渋谷駅[しぶやえき]", "Patung Hachiko": "ハチ公[こう]", "Penyeberangan Shibuya": "スクランブル交差点[こうさてん]", "Shirose 100 · Belanja": "買[か]い物[もの]", "Kafe & Buku · Cerita": "カフェと本[ほん]", "Toko Musik · Choukai": "音楽[おんがく]の店[みせ]",
   "Game Center": "ゲームセンター", "Gang ramen": "ラーメン横丁[よこちょう]", "Department store": "百貨店[ひゃっかてん]", "Pos polisi": "交番[こうばん]",
-  "Stasiun Shinjuku": "新宿駅[しんじゅくえき]", "Gerbang Kabukicho": "歌舞伎町[かぶきちょう]", "Bioskop kaiju": "映画館[えいがかん]", "Kucing raksasa": "巨大[きょだい]な猫[ねこ]", "Gang kenangan": "思[おも]い出[で]横丁[よこちょう]",
+  "Stasiun Shinjuku": "新宿駅[しんじゅくえき]", "Gerbang Kabukicho": "歌舞伎町[かぶきちょう]", "Bioskop naga": "映画館[えいがかん]", "Kucing raksasa": "巨大[きょだい]な猫[ねこ]", "Gang kenangan": "思[おも]い出[で]横丁[よこちょう]",
   "Golden Gai · Kaiwa": "ゴールデン街[がい]", "Toko Buku · Rangkuman": "本屋[ほんや]", "Toko elektronik": "家電量販店[かでんりょうはんてん]", "Menara kembar": "都庁[とちょう]",
   // fitur di ruangan lama
   "Shop & lemari": "お店[みせ]", "Shop": "お店[みせ]", "Shiken (Ujian)": "試験[しけん]", "Choukai (Listening)": "聴解[ちょうかい]", "Rangkuman": "まとめ", "Seputar Jepang": "日本[にほん]のこと", "Ubah penampilan": "ヘアカット",
