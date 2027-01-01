@@ -1,8 +1,8 @@
 /* MAIN · TOKYO — peta awal yang dimainkan: berjalan (atau bersepeda) di atas Tokyo mini, naik perahu begitu masuk air,
  * mengerjakan misi おつかい berbahasa Jepang, mengumpulkan kata, dan menghadapi yokai yang berkeliaran.
  * Dibuka oleh layar awal (dunia-awal.js). Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, bunyi, buka3D, campur, dariPersen, donat, jepit, kanvas, kePersen, kumpul, model, gugus, pisah, tabung, cat, ucapkan } from "./main-mesin.js?v=20270113d";
-import { dunia, panah, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270114a";
+import { THREE, V, bidang, bunyi, buka3D, campur, dariPersen, donat, jepit, kanvas, kePersen, kumpul, model, gugus, pisah, tabung, cat, ucapkan } from "./main-mesin.js?v=20270114tp";
+import { dunia, panah, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270114b";
 import { LAWAN, buatKartu, vocab } from "./duel.js?v=20270111a";
 import { MISI, KATA_KOTA, NAMA_JP } from "./main-tokyo-data.js?v=20270111a";
 

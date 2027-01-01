@@ -1,6 +1,6 @@
 /* MAIN · RAMAI — hiburan kota: mesin capit, pachinko (bola saja, tanpa uang), karaoke 「さくら」 (lagu rakyat), dan sinematik Penyeberangan Shibuya. Panggung: main-mesin.js. */
-import { THREE, V, acak, bidang, bola, bunyi, campur, cat, dariPersen, furi, jepit, kaca, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270113d";
-import { dunia } from "./main-wahana.js?v=20270114a";
+import { THREE, V, acak, bidang, bola, bunyi, campur, cat, dariPersen, furi, jepit, kaca, kanvas, kotak, kumpul, papan, pilihAcak, pipa, tabung, ucapkan } from "./main-mesin.js?v=20270114tp";
+import { dunia } from "./main-wahana.js?v=20270114b";
 
 const TAU = Math.PI * 2, LOGAM = () => cat("#cfd6df", .2, { metalness: .95 }), HITAM = () => cat("#1d2028", .5);
 
@@ -55,7 +55,7 @@ async function pachinko(S) {
 /* ================= karaoke: さくらさくら (lagu rakyat Jepang) ================= */
 async function karaoke(S) {
   S.scene.background = LATAR("#2a1c66", "#c24fa0");
-  const { irama } = await import("./main-dekat.js?v=20270113d"), P = await S.orang(), T = (S.info.teman || [])[0] && !S.info.hemat ? await S.orang(S.info.teman[0], true) : null; S.scene.add(P.grup); P.grup.position.set(T ? -.9 : 0, 0, .3); if (T) { T.grup.position.set(1.3, 0, -.5); T.grup.rotation.y = -.3; S.scene.add(T.grup); }
+  const { irama } = await import("./main-dekat.js?v=20270114tp"), P = await S.orang(), T = (S.info.teman || [])[0] && !S.info.hemat ? await S.orang(S.info.teman[0], true) : null; S.scene.add(P.grup); P.grup.position.set(T ? -.9 : 0, 0, .3); if (T) { T.grup.position.set(1.3, 0, -.5); T.grup.rotation.y = -.3; S.scene.add(T.grup); }
   const lr = kanvas(1024, 512, () => {}), LIRIK = [["さくら　さくら", "Sakura, sakura"], ["やよいの空は", "Langit bulan Maret"], ["見わたすかぎり", "Sejauh mata memandang"], ["かすみか雲か", "Kabut atau awan?"]]; let br = -1; const tulis = (i) => { if (i === br) return; br = i; const x = lr.x, g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, "#ffd9ea"); g.addColorStop(1, "#8fc6ff"); x.fillStyle = g; x.fillRect(0, 0, 1024, 512); x.fillStyle = "#ff9ec4"; for (let k = 0; k < 40; k++) { x.beginPath(); x.ellipse(acak(1024), acak(512), 16, 9, acak(3), 0, 7); x.fill(); } const [a, b] = LIRIK[i % 4]; x.textAlign = "center"; x.lineJoin = "round"; x.font = "900 88px 'Zen Kaku Gothic New','Noto Sans JP',sans-serif"; x.lineWidth = 18; x.strokeStyle = "#1e3a78"; x.strokeText(a, 512, 170); x.fillStyle = "#fff"; x.fillText(a, 512, 170); x.font = "700 46px sans-serif"; x.fillStyle = "#10264a"; x.fillText(b, 512, 270); lr.tex.needsUpdate = true; }; tulis(0);
   S.scene.add(kotak(7.4, 3.9, .2, HITAM(), 0, 4.1, -3), bidang(7, 3.5, new THREE.MeshBasicMaterial({ map: lr.tex }), 0, 4.1, -2.87), tabung(5, 5, .1, cat("#3a2a6a", .25, { clearcoat: .8 }), 0, -.06, 0)); const mk = kumpul(tabung(.05, .04, .5, HITAM(), 0, 0, 0), bola(.11, LOGAM(), 0, .3, 0)); P.pegang(P.kanan, mk, 0, 4, 10); const ls = ["#ff4fa3", "#4fc3f7"].map((c, i) => { const l = new THREE.SpotLight(c, 70, 14, .5, .6); l.position.set(i ? 3 : -3, 6.5, 3); S.scene.add(l, l.target); return l; }); S.langit.intensity = .9; S.bingkai([0, 3.1, 0], [.12, .06, 1], 6.6, 6, 1.5); S.nanti(30, () => S.bingkai([0, 3.3, -.6], [.1, .05, 1], 6.6, 6));
   /* nada: A A B | A A B | A B C B A B-A F ; 0 rendah, 1 tengah, 2 tinggi */

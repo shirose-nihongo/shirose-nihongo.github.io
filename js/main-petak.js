@@ -1,6 +1,6 @@
 /* PETAK — supaya HP tidak panas di mode 3D: peta luar dipotong per petak 20 × 20, jarak pandang dibatasi,
  * dan petak di luar jarak itu disembunyikan. Titik-titik modelnya dipakai bersama; yang dipotong hanya urutan segitiganya. */
-import { THREE } from "./main-mesin.js?v=20270113d";
+import { THREE } from "./main-mesin.js?v=20270114tp";
 
 const UKURAN = 20, JAUH = 60;
 const kunci = (x, z) => Math.floor(x / UKURAN) + "," + Math.floor(z / UKURAN);
