@@ -2373,6 +2373,15 @@ export async function setMembership(uid, paket) {
   const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
   const mf = _memberFields(paket, sn.data().memberSampai);
   const upd = { memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField() };
+  // Siswa yang membeli lewat DOKU punya masa aktif per paket (js/akses-paket.js): perpanjangan guru menambah semua paketnya
+  // yang masih aktif dengan jumlah hari yang sama, supaya server bayar tidak menutupnya lebih awal.
+  const as = sn.data().aksesSampai, h = MEMBER_HARI[paket];
+  if (as && h && mf.memberSampai !== undefined) {
+    const now = Date.now(), baru = {};
+    for (const [k, t] of Object.entries(as)) if (Number(t) > now) baru[k] = Number(t) + h * 86400000;
+    const w = Object.values(baru);
+    if (w.length) { upd.aksesSampai = baru; upd.aksesHabis = Math.min(...w); upd.memberSampai = Math.max(mf.memberSampai, ...w); mf.memberSampai = upd.memberSampai; }
+  }
   await updateDoc(ref, upd);
   return { ...mf };
 }
