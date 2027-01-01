@@ -52,7 +52,7 @@ export const SERU_PETA = {
   "fushimi": [["foto",61,40,{"t":"Foto di Senbon Torii"}]],
   "kinkakuji": [["foto",44,77,{"t":"Foto Paviliun Emas"}], ["ikan",60,75], ["teh",84.5,31]],
   "nara": [["rusa",72,78]],
-  "dotonbori": [["kapal",78,48,{"t":"Naik perahu kanal"}], ["foto",50,45,{"t":"Foto di Jembatan Ebisu"}], ["menari",50,80,{"t":"Joget di gerbang Dotonbori"}], ["rokok",56,93,{"bilik":1,"b":[56,94.5]}]],
+  "dotonbori": [["kapal",80.5,52.5,{"t":"Naik perahu kanal"}], ["foto",46,42.5,{"t":"Foto pose pelari"}], ["foto",53,50,{"t":"Foto di Jembatan Ebisu"}], ["foto",68,80,{"t":"Foto dengan kepiting raksasa"}], ["menari",50,86,{"t":"Joget di gerbang Dotonbori"}], ["jajan",11.5,79,{"t":"Jajan takoyaki","isi":["takoyaki"]}], ["doa",80,98.5,{"t":"Siram dan berdoa di Hozenji"}], ["rokok",94.5,96.5,{"bilik":1,"b":[97,98]}]],
   "osakajo": [["teh",43,55], ["teh",62,56], ["teh",19,51], ["foto",50,58,{"t":"Foto Kastel Osaka"}]],
   "fuji": [["foto",31,41,{"t":"Foto Gunung Fuji"}], ["pancing",70,71], ["hanabi",82,71,{"t":"Lihat kembang api danau"}], ["makan",38.5,76,{"m":"🍜","t":"Makan hōtō"}], ["sori",16,34,{"musim":"dingin"}]],
   "miyajima": [["kapal",14,92,{"t":"Naik feri"}], ["foto",24,54,{"t":"Foto Torii Besar"}], ["hanabi",56,54,{"t":"Lihat kembang api laut"}]],
