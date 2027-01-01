@@ -2,7 +2,7 @@
  * Gambar: assets/dunia/sendagi/<nama>-kecil.webp (pratinjau ±200 KB). Peta luar memakai versi musim dingin. */
 const L = {
   halaman: "Halaman rumah", kerajaan: "Kota Sendagi", nezu: "Nezu", ochanomizu: "Ochanomizu", otemachi: "Otemachi", sekolah: "Sekolah",
-  shibuya: "Shibuya", shinjuku: "Shinjuku", sudou: "Taman Sudou", ueno: "Ueno", uenokoen: "Museum Ueno", yushima: "Yushima",
+  shibuya: "Shibuya", shinjuku: "Shinjuku", sudou: "Taman Sudou", ueno: "Ueno", kebun: "Kebun Binatang Ueno", yushima: "Yushima",
   akihabara: "Akihabara", ameyoko: "Ameyoko", asakusa: "Asakusa", dotonbori: "Dotonbori, Osaka", fuji: "Gunung Fuji", fushimi: "Fushimi Inari, Kyoto",
   harajuku: "Harajuku", ikebukuro: "Ikebukuro", kamakura: "Kamakura", kinkakuji: "Kinkakuji, Kyoto", miyajima: "Miyajima", nara: "Nara",
   odaiba: "Odaiba", osakajo: "Kastil Osaka", skytree: "Tokyo Skytree", tokyotower: "Tokyo Tower", tsukiji: "Tsukiji", yokohama: "Yokohama",
@@ -17,7 +17,7 @@ const L = {
   rumahwarga: "Rumah warga", bunga: "Toko bunga", apotek: "Apotek", roti: "Toko roti", musik: "Toko musik", izakaya: "Izakaya", karaoke: "Karaoke", kantor: "Kantor", baju: "Toko baju", perpus: "Perpustakaan", salon: "Salon", kedai: "Kedai permainan", senjata: "Dojo ujian", istana: "Istana",
   sd: "SD", sento: "Sento", sma: "SMA", smp: "SMP", stasiun: "Stasiun", supermarket: "Supermarket", sushi: "Kedai sushi", tk: "TK",
 };
-const KOTA = ["kerajaan", "halaman", "nezu", "yushima", "ochanomizu", "otemachi", "ueno", "uenokoen", "sudou", "sekolah", "shibuya", "shinjuku"];
+const KOTA = ["kerajaan", "halaman", "nezu", "yushima", "ochanomizu", "otemachi", "ueno", "kebun", "sudou", "sekolah", "shibuya", "shinjuku"];
 const JALAN = ["akihabara", "ameyoko", "asakusa", "harajuku", "ikebukuro", "odaiba", "skytree", "tokyotower", "tsukiji", "yokohama", "kamakura",
   "fuji", "kinkakuji", "fushimi", "nara", "osakajo", "dotonbori", "miyajima", "taman1", "taman2", "taman3", "taman4", "haneda", "bandara", "pelabuhan", "dek", "desa"];
 const DALAM = ["kamar", "konbini", "ramen", "sushi", "kafe", "supermarket", "depato", "elektronik", "manga", "maid", "gamecenter", "bioskop", "diskotik",

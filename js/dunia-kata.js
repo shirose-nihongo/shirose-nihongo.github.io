@@ -11,7 +11,7 @@
  *   ke     : (opsional) label titik di SCENES: papan namanya membuka kartu ini, dan kartu diberi tombol jalan ke sana
  * Benda yang bertumpuk: yang kotaknya paling kecil yang terpilih. Sesudah menambah, jalankan tools/test-dunia-kata.mjs.
  * ===================================================================== */
-import { TAMAN } from "./dunia-kata-taman.js?v=ueno1";   // Ueno, Sudou Kouen, Tokyo Tower
+import { TAMAN } from "./dunia-kata-taman.js?v=20270112a";   // Ueno, Sudou Kouen, Tokyo Tower
 
 export const KATA = {
   ...TAMAN,

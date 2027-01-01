@@ -1570,8 +1570,8 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <link rel="stylesheet" href="./css/game-center.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/pintu.css?v=20261219b"/>
 <link rel="stylesheet" href="./css/duel.css?v=20261225a"/>
-<link rel="stylesheet" href="./css/dunia.css?v=ueno1"/>
-<link rel="stylesheet" href="./css/ssw.css?v=ueno1"/>
+<link rel="stylesheet" href="./css/dunia.css?v=20270111a"/>
+<link rel="stylesheet" href="./css/ssw.css?v=20261230b"/>
 <link rel="stylesheet" href="./css/mensetsu.css?v=20261214d"/>
 <link rel="stylesheet" href="./css/jft.css?v=20261224a"/>
 <link rel="stylesheet" href="./css/silabus.css?v=20261218a"/>
@@ -1737,7 +1737,7 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261226b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=ueno1").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20261229gb1").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1745,9 +1745,9 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=ueno1").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=20270112a").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=ueno1").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20270111a").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
     load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
@@ -1755,7 +1755,7 @@ const _LAZY = {
   info: { names: ["info-jepang","info-gaji","info-nenkin"],
     load: () => import("./js/info-jepang.js?v=20261219b").then(m => m.INFO_ROUTES) },
   ssw: { names: ["ssw-pustaka","ssw","ssw-peta","ssw-bab","ssw-baca","ssw-buku","ssw-kosa","ssw-kartu","ssw-kuis","ssw-rank","ssw-hafal","ssw-diagram","ssw-progres"],
-    load: () => import("./js/ssw.js?v=ueno1").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
+    load: () => import("./js/ssw.js?v=20261230b").then(m => { m.initSsw(FB); return m.SSW_ROUTES; }) },
   mensetsu: { names: ["mensetsu","mensetsu-bidang","mensetsu-bank","mensetsu-persiapan","mensetsu-hafalan","mensetsu-prompt","mensetsu-flash"],
     load: () => import("./js/mensetsu.js?v=20261227a").then(m => { m.initMensetsu(FB); return m.MENSETSU_ROUTES; }) },
   jft: { names: ["jft","jft-ujian","jft-tryout","jft-paket","jft-tes","jft-hasil","jft-riwayat"],
@@ -2314,7 +2314,7 @@ function _keDunia() { try { return Date.now() - Number(localStorage.getItem("shi
 // Halaman login dari /dunia: login yang sama, latarnya peta Shirose Tokyo yang bergeser (js/login-peta.js).
 function _latarLoginDunia(name) {
   const on = /^(login|masuk|daftar)$/.test(name) && _keDunia();
-  if (on || document.getElementById("lp-bg")) import("./js/login-peta.js?v=ueno1").then(m => m.latarPeta(on)).catch(() => {});
+  if (on || document.getElementById("lp-bg")) import("./js/login-peta.js?v=20270112a").then(m => m.latarPeta(on)).catch(() => {});
 }
 function _ambilKeDunia() { const ya = _keDunia(); try { localStorage.removeItem("shirose-ke-dunia"); } catch (_) {} return ya; }
 window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
@@ -3385,7 +3385,7 @@ function renderPilihLevel(){
       <div class="jlpt-grid">${daftarKartu}${kartuHafalan}${kartuSaran}${kartuGuru}</div>
       <div class="foot">
         ${semuaBuka ? "" : `<button class="btn" onclick="${terkunci ? "route('kunci')" : "openPricing(0)"}">💳 Berlangganan</button>`}
-        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=ueno1').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
+        <div style="margin-top:12px;"><button class="btn ghost" onclick="bukaFitur()">✨ Fitur</button> <button class="btn ghost" onclick="import('./js/pilih-tujuan.js?v=20270111a').then(m => m.tampilkanPilihan(true))">🧭 Tujuan</button> <button class="btn ghost" onclick="logout()">Keluar</button></div>
       </div>
     </div>`;
 }
@@ -7575,7 +7575,7 @@ FB.onAuth(async (user, siswa) => {
   // Claim harian sementara tidak ditampilkan otomatis; sesudah login muncul pilihan tujuan (Belajar / Seputar Jepang / Kerajaan Shirose)
   if (user && !_sameUser) {
     if (_keDunia()) { try { sessionStorage.setItem("shirose-tujuan", "1"); } catch (_) {} }   // datang dari shirosenihongo.com/dunia: langsung ke Dunia, tanpa layar pilihan tujuan
-    else import("./js/pilih-tujuan.js?v=ueno1").then(m => m.tampilkanPilihan()).catch(() => {});
+    else import("./js/pilih-tujuan.js?v=20270111a").then(m => m.tampilkanPilihan()).catch(() => {});
     import("./js/minta-wa.js?v=20261227w").then(m => m.mintaWa(FB, user)).catch(() => {});   // akun baru: tanya nomor WhatsApp sekali
   }
   try { window.SHIROSE_THEME_FREE = !!(user && (FB.userIsGuru() || FB.hasUnlimitedCoins())); if (window.SHIROSE_THEME) window.SHIROSE_THEME.refresh(); } catch(e){}
@@ -7680,8 +7680,8 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/musik.js?v=ueno1").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
-import("./js/transisi.js?v=ueno1").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
+import("./js/musik.js?v=20261229gb1").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
+import("./js/transisi.js?v=20270111a").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW
 if ("serviceWorker" in navigator) {

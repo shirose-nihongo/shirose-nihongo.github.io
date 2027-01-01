@@ -1,15 +1,15 @@
 /* MAIN · MESIN — panggung three.js layar penuh untuk mini game Dunia: karakter pemain yang asli (karakter-3d.js + karakter-rangka.js), kamera yang mendekat halus,
  * tombol besar di jangkauan jempol, partikel asap/percikan, bunyi sintetis, dan pemuat model peta (assets/dunia/3d, dibuat tools/dunia-kyoto/ekspor3d.py).
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
-import { urai } from "./main-padat.js?v=ueno1";
+import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=ueno1";
-import { PARKIR } from "./data-parkir.js?v=ueno1";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270112a";
+import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=ueno1";
-import { rangka } from "./karakter-rangka.js?v=ueno1";
-import { furi } from "./dunia-label.js?v=ueno1";
-import * as Suara from "./dunia-suara.js?v=ueno1";
+import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
+import { rangka } from "./karakter-rangka.js?v=20270109f";
+import { furi } from "./dunia-label.js?v=20270112a";
+import * as Suara from "./dunia-suara.js?v=20261228rt1";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -110,7 +110,7 @@ const asapTex = () => _asap ||= kanvas(128, 128, (x) => { const g = x.createRadi
 /* ---------- pemuat model peta & kendaraan ---------- */
 const _b = new Map();
 const buka = (u) => { if (!_b.has(u)) { const p = fetch(u).then(r => { if (!r.ok) throw Error(r.status + " " + u); return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }); p.catch(() => _b.delete(u)); _b.set(u, p); if (_b.size > 6) _b.delete(_b.keys().next().value); } return _b.get(u); };
-const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270111a";
+const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270112a";
 const kepala = (b) => { const n = new DataView(b).getUint32(0, true); return [JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), 4 + n]; };
 /* musim: "" = benda tanpa salju (ruangan, kendaraan). Tanda 6 x nomor jenis = tumbuhan, warnanya dari palet musim */
 function bahanPeta(malam, musim) {
@@ -122,7 +122,7 @@ function bahanPeta(malam, musim) {
       .replace("#include <color_vertex>", "#include <color_vertex>\nvTd = color.a; vColor.rgb = pow(color.rgb, vec3(2.2)); vDn = (modelMatrix * vec4(position, 1.)).xyz; vNy = normalize(mat3(modelMatrix) * normal).y;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${tumbuh ? "uniform vec3 uTb[11];" : ""}varying vec3 vDn; varying float vNy; varying float vTd;
       float acakS(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float derauS(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(acakS(i),acakS(i+vec2(1,0)),f.x),mix(acakS(i+vec2(0,1)),acakS(i+vec2(1,1)),f.x),f.y);}`)
-      .replace("#include <color_fragment>", `#include <color_fragment>\ndiffuseColor.a = 1.; ${tumbuh ? "if(vTd<.3){ int jt=int(floor(vTd*42.5+.5)); if(jt>0) diffuseColor.rgb*=uTb[jt]; }" : ""} ${salju ? "if(vTd<.3){ float n=derauS(vDn.xz*.7)*.65+derauS(vDn.xz*2.3)*.35; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.92,1.),smoothstep(1.22,1.3,vNy+n*.6)); }" : ""}`)
+      .replace("#include <color_fragment>", `#include <color_fragment>\ndiffuseColor.a = 1.; ${tumbuh ? "if(vTd<.3){ int jt=int(floor(vTd*42.5+.5)); if(jt>0){ if(vDn.y>2.2&&distance(vDn,cameraPosition)<6.5) discard; diffuseColor.rgb*=uTb[jt]; } }" : ""} ${salju ? "if(vTd<.3){ float n=derauS(vDn.xz*.7)*.65+derauS(vDn.xz*2.3)*.35; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.92,1.),smoothstep(1.22,1.3,vNy+n*.6)); }" : ""}`)
       .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\nif(vTd>.51&&vTd<.53){ ${malam ? "diffuseColor.rgb = vec3(.02,.035,.1); totalEmissiveRadiance += vec3(.012,.022,.07);" : "totalEmissiveRadiance += diffuseColor.rgb * .55;"} }\nif(vTd>.9) totalEmissiveRadiance += diffuseColor.rgb * ${malam ? "1.7" : ".35"};`);
   };
   m.customProgramCacheKey = () => "peta" + malam + musim; return m;

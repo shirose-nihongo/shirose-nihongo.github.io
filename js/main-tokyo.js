@@ -1,10 +1,10 @@
 /* MAIN · TOKYO — peta awal yang dimainkan: berjalan (atau bersepeda) di atas Tokyo mini, naik perahu begitu masuk air,
  * mengerjakan misi おつかい berbahasa Jepang, mengumpulkan kata, dan menghadapi yokai yang berkeliaran.
  * Dibuka oleh layar awal (dunia-awal.js). Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, bunyi, buka3D, campur, dariPersen, donat, jepit, kanvas, kePersen, kumpul, model, gugus, pisah, tabung, cat, ucapkan } from "./main-mesin.js?v=ueno1";
-import { dunia, panah, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=ueno1";
-import { LAWAN, buatKartu, vocab } from "./duel.js?v=ueno1";
-import { MISI, KATA_KOTA, NAMA_JP } from "./main-tokyo-data.js?v=ueno1";
+import { THREE, V, bidang, bunyi, buka3D, campur, dariPersen, donat, jepit, kanvas, kePersen, kumpul, model, gugus, pisah, tabung, cat, ucapkan } from "./main-mesin.js?v=20270112a";
+import { dunia, panah, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270112a";
+import { LAWAN, buatKartu, vocab } from "./duel.js?v=20270111a";
+import { MISI, KATA_KOTA, NAMA_JP } from "./main-tokyo-data.js?v=20270111a";
 
 const U = Math.PI * 2, SK = SK_SEPEDA * .8, C = .4, NX = 500, NZ = 460, OZ = 285, JALAN = 9, GOWES = 16, LAYAR = 15, MASUK = 5.5, BADAN = .5;
 const beda = (a, b) => { const d = (a - b) % U; return d > Math.PI ? d - U : d < -Math.PI ? d + U : d; };
