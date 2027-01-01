@@ -25,7 +25,7 @@ for (const id of Object.keys(m.SCENES)) {
   }
 }
 const jenis = new Set(semua.map(s => s.j));
-for (const j of ["duduk", "tidur", "rokok", "lampu", "joget", "doa", "rendam", "makan", "baca", "arkade", "minum", "ikan", "sepeda", "prosotan", "menari", "pesawat", "capit", "pachinko", "karaoke", "crossing"]) ok(jenis.has(j), "ada aksi " + j);
+for (const j of ["duduk", "tidur", "rokok", "lampu", "joget", "doa", "rendam", "makan", "baca", "arkade", "minum", "ikan", "sepeda", "prosotan", "menari", "pesawat", "capit", "pachinko", "karaoke", "layanan", "crossing"]) ok(jenis.has(j), "ada aksi " + j);
 ok(semua.some(s => s.id === "sudou") && semua.some(s => s.id === "kerajaan"), "Sendagi & Sudou Kouen punya aksi");
 
 /* tiap aksi harus punya bendanya: merokok hanya di smoking area, tidak ada dua aksi sama yang berdempetan */

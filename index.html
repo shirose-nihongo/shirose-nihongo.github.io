@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#161b36"/>
 <!-- Perf: unduh modul awal (±750 KB JS + Firebase) PARALEL, bukan berantai satu per satu -->
 <link rel="modulepreload" href="./js/panduan.js"/>
-<link rel="modulepreload" href="./js/character.js?v=20261208a"/>
+<link rel="modulepreload" href="./js/character.js?v=20270101kn"/>
 <link rel="modulepreload" href="./js/character-more.js?v=20261116m"/>
 <link rel="modulepreload" href="./js/weapon-anim.js?v=20261233c"/>
 <link rel="modulepreload" href="./js/shirose-set.js?v=20261116m"/>
@@ -30,9 +30,9 @@
 <link rel="modulepreload" href="./js/character-pet.js?v=20261119u"/>
 <link rel="modulepreload" href="./js/character-cowok.js?v=20261205b"/>
 <link rel="modulepreload" href="./js/character-tato.js?v=20261205b"/>
-<link rel="modulepreload" href="./js/character-female.js?v=20261123a"/>
-<link rel="modulepreload" href="./js/chibi.js?v=20261227a"/>
-<link rel="modulepreload" href="./js/shop-seed.js?v=20261205b"/>
+<link rel="modulepreload" href="./js/character-female.js?v=20270101kn"/>
+<link rel="modulepreload" href="./js/chibi.js?v=20270101kn"/>
+<link rel="modulepreload" href="./js/shop-seed.js?v=20270101kn"/>
 <link rel="modulepreload" href="./js/kanji-vocab.js?v=20261116n"/>
 <link rel="modulepreload" href="./js/achievements.js"/>
 <link rel="modulepreload" href="./js/firebase-sync.js?v=20270101c"/>
@@ -42,7 +42,7 @@
 <link rel="modulepreload" href="./js/jlpt-center.js?v=20261227a"/>
 <link rel="modulepreload" href="./js/ssw-core.js?v=20270101c"/>
 <link rel="modulepreload" href="./js/deck-siswa.js?v=20261215b"/>
-<link rel="modulepreload" href="./js/login-reward.js?v=20261227a"/>
+<link rel="modulepreload" href="./js/login-reward.js?v=20270101kn"/>
 <link rel="modulepreload" href="./cloudflare/gacha-items.js"/>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin/>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js" crossorigin/>
@@ -1698,12 +1698,12 @@ body.kt-furi-off .materi-item .kanji rt,body.kt-furi-off .big-k rt,body.kt-furi-
 <script type="module">
 import { panduanRute, pilihPanduan } from "./js/panduan.js";
 window.pilihPanduan = pilihPanduan;
-import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20261208a";
-import Chibi from "./js/chibi.js?v=20261227a";
+import { renderCharacter, CATALOG, CATALOG_LABELS, DEFAULT_EQUIPPED, getBody, setBody, itemOk, getBentuk, setBentuk, MATA_LIST } from "./js/character.js?v=20270101kn";
+import Chibi from "./js/chibi.js?v=20270101kn";
 window.Chibi = Chibi;
 // Karakter yang dipakai siswa → teman belajar chibi (hafalan, matching, pilihan ganda, soal, ujian).
 Chibi.setSource(() => { const k = (state && state.siswa && state.siswa.karakter) || {}; return { equipped: k.equipped, skinTone: k.skinTone, hairColor: k.hairColor, body: k.body || getBody(), bentuk: k.bentuk || getBentuk() }; });
-import { allShopItems } from "./js/shop-seed.js?v=20261205b";
+import { allShopItems } from "./js/shop-seed.js?v=20270101kn";
 import { levelAsal, salinSrs, urutKanjiKata } from "./js/kanji-pindah.js?v=20261226a";
 import * as KV from "./js/kanji-vocab.js?v=20261116n";   // kosakata berbasis Kanji (N5-N1)
 import { ACHIEVEMENTS } from "./js/achievements.js";
@@ -1737,7 +1737,7 @@ const _LAZY = {
   kaiwa: { names: ["kaiwa","kaiwa-umum","kaiwa-lihat","kaiwa-ssw","kaiwa-ssw-lihat"],
     load: () => import("./js/kaiwa.js?v=20261226b").then(m => m.KAIWA_ROUTES) },
   game: { names: ["game"],
-    load: () => import("./js/game-center.js?v=20261229gb1").then(m => m.GAME_ROUTES) },
+    load: () => import("./js/game-center.js?v=20270101kn").then(m => m.GAME_ROUTES) },
   dialek: { names: ["dialek"],
     load: () => import("./js/dialek.js?v=20261219b").then(m => m.DIALEK_ROUTES) },
   lainnya: { names: ["lainnya","sj-cara","sj-gaji","sj-biaya","sj-berkas","sj-aturan","sj-halal","sj-ibadah","sj-darurat","sj-kirim","sj-cuaca","sj-lpk","sj-kuliah"],
@@ -1745,9 +1745,9 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=adem4").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=20270101kn").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
-    load: () => import("./js/duel.js?v=20270111a").then(m => m.DUEL_ROUTES) },
+    load: () => import("./js/duel.js?v=20270101kn").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
     load: () => import("./js/peta.js?v=20261219b").then(m => m.PETA_ROUTES) },
   cerita: { names: ["cerita"],
@@ -1800,7 +1800,7 @@ function _lazyRoutes(k){
 }
 const MENSETSU_PUBLIC = _LAZY.mensetsu.names;
 const GACHA_ON = false;   // gacha DIHAPUS (Nov 2026) — barang langka kini dari Peti Reward Login
-import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20261227a";
+import { initLoginReward, cekLoginReward } from "./js/login-reward.js?v=20270101kn";
 initJlpt(FB);
 // MENSETSU 面接: simulasi wawancara kerja Jepang 20 bidang SSW (js/mensetsu.js)
 initDeckSiswa(FB);   // HAFALAN 暗記: deck kosakata buatan guru per kelas (js/deck-siswa.js → js/deck-teacher.js)
@@ -7693,7 +7693,7 @@ window.addEventListener("hashchange", () => {
   route(h);
 });
 
-import("./js/musik.js?v=20261229gb1").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
+import("./js/musik.js?v=20270101kn").catch(() => {});   // musik & SFX: lagu dipilih dari alamat halaman
 import("./js/transisi.js?v=20270111a").then(m => m.pasangTransisi()).catch(() => {});   // kartu kanji + zoom di setiap perpindahan halaman
 
 // Register SW

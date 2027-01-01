@@ -9,8 +9,8 @@ import { BAHAN, tambah } from "./dunia-kulkas.js?v=20261234a";
 import { SKRIP } from "./dunia-cakap.js?v=20261230h";
 import { furi } from "./dunia-label.js?v=20270113d";
 import { kana } from "./dunia-kata.js?v=20270113b";
-import { immerse } from "./dunia-hidup.js?v=20270114tp";
-import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { immerse } from "./dunia-hidup.js?v=20270101kn";
+import * as Suara from "./dunia-suara.js?v=20270101kn";
 
 /* bahan masak: [id BAHAN, harga, kemasan] -> barang rak biasa dengan id bahan di kolom ke-6 */
 const bahan = (a) => a.map(([id, h, k]) => [BAHAN[id][0], BAHAN[id][1] + " · " + k, h, BAHAN[id][2], "", id]);
