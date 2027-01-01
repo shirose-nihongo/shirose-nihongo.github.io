@@ -2,8 +2,9 @@
  * Posisi pemain, warga, tombol, dan dialog tetap milik dunia.js (W.pos dalam persen gambar); modul ini hanya menggambar dan menggerakkan W.pos.
  * Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
 import { THREE, V, bidang, buka3D, campur, dariPersen as dariP, jepit, kanvas, kePersen as keP, kumpul, model } from "./main-mesin.js?v=20270102c";
-import { pasangPetak } from "./main-petak.js?v=20270102c";
+import { pasangPetak } from "./main-petak.js?v=20270114h";
 import { dunia, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270102c";
+import { pasangLOD } from "./main-lod.js?v=20270114h";
 import { warga3D } from "./karakter-warga.js?v=20270102a";
 import { JP, labelId } from "./dunia-label.js?v=20270102c";
 
@@ -137,6 +138,7 @@ async function susun(S, o) {
   O.grup.scale.setScalar(SK); badan.add(O.grup); pemain.add(badan); S.scene.add(pemain);
   /* blob milik pemain diam di tanah, tidak ikut melompat atau berbaring */
   O.alas.scale.setScalar(SK); pemain.add(O.alas);
+  if (!dlm) pasangLOD(S, P, pemain);   // sesudah padat(): tabrakan memakai mesh penuh
   const santai = (t = 0, k = 0) => { O.kanan.ke(-60 + k * 6, 121 + k * 12 + Math.max(0, -t) * 16, 8 - t * 40 + k * 8); O.kiri.ke(60 - k * 6, 121 + k * 12 + Math.max(0, t) * 16, 8 + t * 40 + k * 8); }; santai();   // tangan berlawanan dengan kaki
   const stik = S.kemudi([]); let sudut = localStorage.getItem(K_SUDUT) || "belakang"; if (!SUDUT.includes(sudut)) sudut = "belakang";
   let h = Math.PI / 2, yaw = Math.PI / 2, dongak = .3, jauh = dlm ? 6 : 8.2, tinggiAtas = dlm ? 30 : 46, bebasGeser = 0, kaki = 0, ayun = 0, kuat = 0, laju = 0, miring = 0, awal = true, sepeda = null, naik = false;

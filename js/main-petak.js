@@ -42,7 +42,7 @@ export function pasangPetak(S, peta, kubah, warna) {
   peta.updateMatrixWorld(true);
   for (const m of [...peta.children]) {
     const g = m.geometry, daun = g?.isInstancedBufferGeometry;
-    if (!m.isMesh || !daun && !(g.index && g.index.count > 6000)) continue;   // laut, cincin, tebing: segelintir segitiga, biarkan
+    if (!m.isMesh || !m.visible || !daun && !(g.index && g.index.count > 6000)) continue;   // laut, cincin, tebing: segelintir segitiga, biarkan. Tersembunyi = mesh asli yang diganti main-lod.js
     const baru = daun ? potongDaun(m) : potongJala(m), grup = new THREE.Group(); grup.add(...baru);
     peta.remove(m); g.dispose(); peta.add(grup); grup.updateMatrixWorld(true);
     for (const o of baru) { const bola = o.geometry.boundingSphere.clone().applyMatrix4(o.matrixWorld); petak.push({ o, bola }); tinggi = Math.max(tinggi, bola.center.y + (o.geometry.boundingBox ? o.geometry.boundingBox.max.y * o.matrixWorld.getMaxScaleOnAxis() - bola.center.y : 0)); }
