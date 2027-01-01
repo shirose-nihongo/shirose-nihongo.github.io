@@ -1745,7 +1745,7 @@ const _LAZY = {
   budaya: { names: ["budaya"],
     load: () => import("./js/budaya.js?v=20261223c").then(m => m.BUDAYA_ROUTES) },
   dunia: { names: ["dunia"],
-    load: () => import("./js/dunia.js?v=tokyo3").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
+    load: () => import("./js/dunia.js?v=tokyo4").then(m => { m.initDunia(FB, state); return m.DUNIA_ROUTES; }) },
   duel: { names: ["duel"],
     load: () => import("./js/duel.js?v=20270111a").then(m => m.DUEL_ROUTES) },
   peta: { names: ["peta"],
@@ -2314,7 +2314,7 @@ function _keDunia() { try { return Date.now() - Number(localStorage.getItem("shi
 // Halaman login dari /dunia: login yang sama, latarnya peta Shirose Tokyo yang bergeser (js/login-peta.js).
 function _latarLoginDunia(name) {
   const on = /^(login|masuk|daftar)$/.test(name) && _keDunia();
-  if (on || document.getElementById("lp-bg")) import("./js/login-peta.js?v=tokyo3").then(m => m.latarPeta(on)).catch(() => {});
+  if (on || document.getElementById("lp-bg")) import("./js/login-peta.js?v=tokyo4").then(m => m.latarPeta(on)).catch(() => {});
 }
 function _ambilKeDunia() { const ya = _keDunia(); try { localStorage.removeItem("shirose-ke-dunia"); } catch (_) {} return ya; }
 window.setLoginStep = (st) => { state.loginStep = st; if (FB.clearAuthDenied) FB.clearAuthDenied(); route("login"); };
