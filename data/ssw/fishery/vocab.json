@@ -1996,8 +1996,8 @@
   {
    "id": "fy-0120",
    "kata": "吊下",
-   "kana": "つりさ",
-   "romaji": "tsurisa",
+   "kana": "つりさげ",
+   "romaji": "tsurisage",
    "arti": "menggantung ke bawah",
    "cat": "",
    "bab": "bab1",
@@ -2008,7 +2008,7 @@
     "b8s1"
    ],
    "rb": [
-    "吊下|つりさ"
+    "吊下|つりさげ"
    ]
   },
   {
@@ -2247,8 +2247,8 @@
   {
    "id": "fy-0135",
    "kata": "舷側",
-   "kana": "げんがわ",
-   "romaji": "gengawa",
+   "kana": "げんそく",
+   "romaji": "gensoku",
    "arti": "sisi lambung kapal",
    "cat": "",
    "bab": "bab1",
@@ -2259,7 +2259,7 @@
     "b8s2"
    ],
    "rb": [
-    "舷側|げんがわ"
+    "舷側|げんそく"
    ]
   },
   {
@@ -2975,7 +2975,7 @@
    "kata": "続けて",
    "kana": "つづけて",
    "romaji": "tsuzukete",
-   "arti": "terus-menerus",
+   "arti": "berturut-turut; terus-menerus",
    "cat": "",
    "bab": "bab1",
    "src": [
@@ -3922,8 +3922,8 @@
   {
    "id": "fy-0235",
    "kata": "針",
-   "kana": "ばり",
-   "romaji": "bari",
+   "kana": "はり",
+   "romaji": "hari",
    "arti": "kail, jarum",
    "cat": "",
    "bab": "bab1",
@@ -3933,7 +3933,7 @@
     "b12s1"
    ],
    "rb": [
-    "針|ばり"
+    "針|はり"
    ]
   },
   {
@@ -5118,23 +5118,6 @@
    ]
   },
   {
-   "id": "fy-0307",
-   "kata": "海底近",
-   "kana": "かいていちか",
-   "romaji": "kaiteichika",
-   "arti": "dekat dasar laut",
-   "cat": "",
-   "bab": "bab1",
-   "src": [
-    "b1s1",
-    "b1s4",
-    "b12s1"
-   ],
-   "rb": [
-    "海底近|かいていちか"
-   ]
-  },
-  {
    "id": "fy-0308",
    "kata": "漁労長",
    "kana": "ぎょろうちょう",
@@ -5713,8 +5696,8 @@
   {
    "id": "fy-0346",
    "kata": "回巻",
-   "kana": "かいま",
-   "romaji": "kaima",
+   "kana": "かいまき",
+   "romaji": "kaimaki",
    "arti": "penggulungan berputar",
    "cat": "",
    "bab": "bab1",
@@ -5722,7 +5705,7 @@
     "b1s5"
    ],
    "rb": [
-    "回巻|かいま"
+    "回巻|かいまき"
    ]
   },
   {
@@ -5999,8 +5982,8 @@
   {
    "id": "fy-0363",
    "kata": "航海",
-   "kana": "こうかいぷ",
-   "romaji": "koukaipu",
+   "kana": "こうかい",
+   "romaji": "koukai",
    "arti": "pelayaran",
    "cat": "",
    "bab": "bab1",
@@ -6008,7 +5991,7 @@
     "b1s6"
    ],
    "rb": [
-    "航海|こうかいぷ"
+    "航海|こうかい"
    ]
   },
   {
@@ -7149,8 +7132,8 @@
   {
    "id": "fy-0438",
    "kata": "等",
-   "kana": "となど",
-   "romaji": "tonado",
+   "kana": "など",
+   "romaji": "nado",
    "arti": "dan sebagainya",
    "cat": "",
    "bab": "bab1",
@@ -7159,7 +7142,7 @@
     "b2s1"
    ],
    "rb": [
-    "等|となど"
+    "等|など"
    ]
   },
   {
@@ -7443,8 +7426,8 @@
   {
    "id": "fy-0458",
    "kata": "等",
-   "kana": "んなど",
-   "romaji": "nnado",
+   "kana": "など",
+   "romaji": "nado",
    "arti": "dan sebagainya",
    "cat": "",
    "bab": "bab1",
@@ -7453,7 +7436,7 @@
     "b2s3"
    ],
    "rb": [
-    "等|んなど"
+    "等|など"
    ]
   },
   {
@@ -7512,8 +7495,8 @@
   {
    "id": "fy-0462",
    "kata": "環巻",
-   "kana": "かんまきう",
-   "romaji": "kanmakiu",
+   "kana": "かんまき",
+   "romaji": "kanmaki",
    "arti": "penggulungan cincin",
    "cat": "",
    "bab": "bab1",
@@ -7522,7 +7505,7 @@
     "b8s2"
    ],
    "rb": [
-    "環巻|かんまきう"
+    "環巻|かんまき"
    ]
   },
   {
@@ -8217,8 +8200,8 @@
   {
    "id": "fy-0508",
    "kata": "灯",
-   "kana": "ととう",
-   "romaji": "totou",
+   "kana": "とう",
+   "romaji": "tou",
    "arti": "lampu",
    "cat": "",
    "bab": "bab1",
@@ -8226,7 +8209,7 @@
     "b1s2"
    ],
    "rb": [
-    "灯|ととう"
+    "灯|とう"
    ]
   },
   {
@@ -8497,8 +8480,8 @@
   {
    "id": "fy-0526",
    "kata": "長",
-   "kana": "くちょう",
-   "romaji": "kuchou",
+   "kana": "ちょう",
+   "romaji": "chou",
    "arti": "kepala, pemimpin",
    "cat": "",
    "bab": "bab1",
@@ -8506,7 +8489,7 @@
     "b1s2"
    ],
    "rb": [
-    "長|くちょう"
+    "長|ちょう"
    ]
   },
   {
@@ -9317,8 +9300,8 @@
   {
    "id": "fy-0581",
    "kata": "暖流",
-   "kana": "てだんりゅう",
-   "romaji": "tedanryuu",
+   "kana": "だんりゅう",
+   "romaji": "danryuu",
    "arti": "arus hangat",
    "cat": "",
    "bab": "bab1",
@@ -9326,7 +9309,7 @@
     "b1s3"
    ],
    "rb": [
-    "暖流|てだんりゅう"
+    "暖流|だんりゅう"
    ]
   },
   {
@@ -9347,8 +9330,8 @@
   {
    "id": "fy-0583",
    "kata": "南",
-   "kana": "みなみし",
-   "romaji": "minamishi",
+   "kana": "みなみ",
+   "romaji": "minami",
    "arti": "selatan",
    "cat": "",
    "bab": "bab1",
@@ -9356,14 +9339,14 @@
     "b1s3"
    ],
    "rb": [
-    "南|みなみし"
+    "南|みなみ"
    ]
   },
   {
    "id": "fy-0584",
    "kata": "海",
-   "kana": "なかい",
-   "romaji": "nakai",
+   "kana": "うみ",
+   "romaji": "umi",
    "arti": "laut",
    "cat": "",
    "bab": "bab1",
@@ -9371,7 +9354,7 @@
     "b1s3"
    ],
    "rb": [
-    "海|なかい"
+    "海|うみ"
    ]
   },
   {
@@ -9536,8 +9519,8 @@
   {
    "id": "fy-0594",
    "kata": "大陸",
-   "kana": "あたいりく",
-   "romaji": "atairiku",
+   "kana": "たいりく",
+   "romaji": "tairiku",
    "arti": "benua",
    "cat": "",
    "bab": "bab1",
@@ -9545,14 +9528,14 @@
     "b1s3"
    ],
    "rb": [
-    "大陸|あたいりく"
+    "大陸|たいりく"
    ]
   },
   {
    "id": "fy-0595",
    "kata": "海流",
-   "kana": "んかいりゅう",
-   "romaji": "nkairyuu",
+   "kana": "かいりゅう",
+   "romaji": "kairyuu",
    "arti": "arus laut",
    "cat": "",
    "bab": "bab1",
@@ -9560,7 +9543,7 @@
     "b1s3"
    ],
    "rb": [
-    "海流|んかいりゅう"
+    "海流|かいりゅう"
    ]
   },
   {
@@ -9977,8 +9960,8 @@
   {
    "id": "fy-0623",
    "kata": "二重結",
-   "kana": "ふたえむす",
-   "romaji": "futaemusu",
+   "kana": "ふたえむすび",
+   "romaji": "futaemusubi",
    "arti": "simpul ganda",
    "cat": "",
    "bab": "bab1",
@@ -9986,7 +9969,7 @@
     "b1s4"
    ],
    "rb": [
-    "二重結|ふたえむす"
+    "二重結|ふたえむすび"
    ]
   },
   {
@@ -10212,8 +10195,8 @@
   {
    "id": "fy-0639",
    "kata": "真結",
-   "kana": "まむす",
-   "romaji": "mamusu",
+   "kana": "まむすび",
+   "romaji": "mamusubi",
    "arti": "simpul mati (reef knot)",
    "cat": "",
    "bab": "bab1",
@@ -10221,7 +10204,7 @@
     "b1s5"
    ],
    "rb": [
-    "真結|まむす"
+    "真結|まむすび"
    ]
   },
   {
@@ -10557,8 +10540,8 @@
   {
    "id": "fy-0662",
    "kata": "作業",
-   "kana": "ぷさぎょう",
-   "romaji": "pusagyou",
+   "kana": "さぎょう",
+   "romaji": "sagyou",
    "arti": "pekerjaan, kerja",
    "cat": "",
    "bab": "bab1",
@@ -10566,7 +10549,7 @@
     "b1s5"
    ],
    "rb": [
-    "作業|ぷさぎょう"
+    "作業|さぎょう"
    ]
   },
   {
@@ -10609,7 +10592,7 @@
    "kata": "急いで",
    "kana": "いそいで",
    "romaji": "isoide",
-   "arti": "dengan terburu-buru",
+   "arti": "dengan terburu-buru; segera",
    "cat": "",
    "bab": "bab1",
    "src": [
@@ -10637,8 +10620,8 @@
   {
    "id": "fy-0667",
    "kata": "巻付",
-   "kana": "まきつ",
-   "romaji": "makitsu",
+   "kana": "まきつけ",
+   "romaji": "makitsuke",
    "arti": "melilit",
    "cat": "",
    "bab": "bab1",
@@ -10646,7 +10629,7 @@
     "b1s5"
    ],
    "rb": [
-    "巻付|まきつ"
+    "巻付|まきつけ"
    ]
   },
   {
@@ -10682,8 +10665,8 @@
   {
    "id": "fy-0670",
    "kata": "巻結",
-   "kana": "まきむす",
-   "romaji": "makimusu",
+   "kana": "まきむすび",
+   "romaji": "makimusubi",
    "arti": "simpul lilit",
    "cat": "",
    "bab": "bab1",
@@ -10691,7 +10674,7 @@
     "b1s5"
    ],
    "rb": [
-    "巻結|まきむす"
+    "巻結|まきむすび"
    ]
   },
   {
@@ -10977,8 +10960,8 @@
   {
    "id": "fy-0690",
    "kata": "枝縄巻",
-   "kana": "えだなわま",
-   "romaji": "edanawama",
+   "kana": "えだなわまき",
+   "romaji": "edanawamaki",
    "arti": "penggulung tali cabang",
    "cat": "",
    "bab": "bab1",
@@ -10986,14 +10969,14 @@
     "b1s6"
    ],
    "rb": [
-    "枝縄巻|えだなわま"
+    "枝縄巻|えだなわまき"
    ]
   },
   {
    "id": "fy-0691",
    "kata": "状",
-   "kana": "こいるじょう",
-   "romaji": "koirujou",
+   "kana": "じょう",
+   "romaji": "jou",
    "arti": "berbentuk",
    "cat": "",
    "bab": "bab1",
@@ -11001,7 +10984,7 @@
     "b1s6"
    ],
    "rb": [
-    "状|こいるじょう"
+    "状|じょう"
    ]
   },
   {
@@ -11117,8 +11100,8 @@
   {
    "id": "fy-0699",
    "kata": "環巻",
-   "kana": "かんまきだ",
-   "romaji": "kanmakida",
+   "kana": "かんまき",
+   "romaji": "kanmaki",
    "arti": "penggulungan cincin",
    "cat": "",
    "bab": "bab1",
@@ -11126,7 +11109,7 @@
     "b1s6"
    ],
    "rb": [
-    "環巻|かんまきだ"
+    "環巻|かんまき"
    ]
   },
   {
@@ -11233,8 +11216,8 @@
   {
    "id": "fy-0706",
    "kata": "回転",
-   "kana": "かいてんぼ",
-   "romaji": "kaitenbo",
+   "kana": "かいてん",
+   "romaji": "kaiten",
    "arti": "putaran",
    "cat": "",
    "bab": "bab1",
@@ -11242,7 +11225,7 @@
     "b1s6"
    ],
    "rb": [
-    "回転|かいてんぼ"
+    "回転|かいてん"
    ]
   },
   {
@@ -11414,8 +11397,8 @@
   {
    "id": "fy-0717",
    "kata": "色",
-   "kana": "じいろ",
-   "romaji": "jiiro",
+   "kana": "いろ",
+   "romaji": "iro",
    "arti": "warna",
    "cat": "",
    "bab": "bab1",
@@ -11423,7 +11406,7 @@
     "b1s6"
    ],
    "rb": [
-    "色|じいろ"
+    "色|いろ"
    ]
   },
   {
@@ -11599,8 +11582,8 @@
   {
    "id": "fy-0729",
    "kata": "漁労",
-   "kana": "ぎょろうぷ",
-   "romaji": "gyoroupu",
+   "kana": "ぎょろう",
+   "romaji": "gyorou",
    "arti": "penangkapan ikan",
    "cat": "",
    "bab": "bab1",
@@ -11608,7 +11591,7 @@
     "b1s6"
    ],
    "rb": [
-    "漁労|ぎょろうぷ"
+    "漁労|ぎょろう"
    ]
   },
   {
@@ -11664,7 +11647,7 @@
   {
    "id": "fy-0733",
    "kata": "情報",
-   "kana": "ーじょうほう",
+   "kana": "じょうほう",
    "romaji": "jouhou",
    "arti": "informasi",
    "cat": "",
@@ -11673,7 +11656,7 @@
     "b1s6"
    ],
    "rb": [
-    "情報|ーじょうほう"
+    "情報|じょうほう"
    ]
   },
   {
@@ -11919,8 +11902,8 @@
   {
    "id": "fy-0751",
    "kata": "距離環",
-   "kana": "きょりわ",
-   "romaji": "kyoriwa",
+   "kana": "きょりかん",
+   "romaji": "kyorikan",
    "arti": "lingkaran jarak",
    "cat": "",
    "bab": "bab1",
@@ -11928,7 +11911,7 @@
     "b1s6"
    ],
    "rb": [
-    "距離環|きょりわ"
+    "距離環|きょりかん"
    ]
   },
   {
@@ -11954,8 +11937,8 @@
   {
    "id": "fy-0753",
    "kata": "距離環",
-   "kana": "きょりかんれ",
-   "romaji": "kyorikanre",
+   "kana": "きょりかん",
+   "romaji": "kyorikan",
    "arti": "lingkaran jarak",
    "cat": "",
    "bab": "bab1",
@@ -11963,7 +11946,7 @@
     "b1s6"
    ],
    "rb": [
-    "距離環|きょりかんれ"
+    "距離環|きょりかん"
    ]
   },
   {
@@ -13889,8 +13872,8 @@
   {
    "id": "fy-0878",
    "kata": "手袋",
-   "kana": "むてぶくろ",
-   "romaji": "mutebukuro",
+   "kana": "てぶくろ",
+   "romaji": "tebukuro",
    "arti": "sarung tangan",
    "cat": "",
    "bab": "bab2",
@@ -13898,7 +13881,7 @@
     "b2s1"
    ],
    "rb": [
-    "手袋|むてぶくろ"
+    "手袋|てぶくろ"
    ]
   },
   {
@@ -14057,21 +14040,6 @@
    ]
   },
   {
-   "id": "fy-0889",
-   "kata": "安全靴及",
-   "kana": "あんぜんぐつおよ",
-   "romaji": "anzengutsuoyo",
-   "arti": "sepatu keselamatan dan",
-   "cat": "",
-   "bab": "bab2",
-   "src": [
-    "b2s1"
-   ],
-   "rb": [
-    "安全靴及|あんぜんぐつおよ"
-   ]
-  },
-  {
    "id": "fy-0890",
    "kata": "高所作業",
    "kana": "こうしょさぎょう",
@@ -14109,8 +14077,8 @@
   {
    "id": "fy-0892",
    "kata": "安全",
-   "kana": "あんぜんべ",
-   "romaji": "anzenbe",
+   "kana": "あんぜん",
+   "romaji": "anzen",
    "arti": "keselamatan",
    "cat": "",
    "bab": "bab2",
@@ -14118,7 +14086,7 @@
     "b2s1"
    ],
    "rb": [
-    "安全|あんぜんべ"
+    "安全|あんぜん"
    ]
   },
   {
@@ -14169,8 +14137,8 @@
   {
    "id": "fy-0896",
    "kata": "式",
-   "kana": "きしき",
-   "romaji": "kishiki",
+   "kana": "しき",
+   "romaji": "shiki",
    "arti": "jenis, cara, rumus",
    "cat": "",
    "bab": "bab2",
@@ -14178,7 +14146,7 @@
     "b2s1"
    ],
    "rb": [
-    "式|きしき"
+    "式|しき"
    ]
   },
   {
@@ -14214,8 +14182,8 @@
   {
    "id": "fy-0899",
    "kata": "式",
-   "kana": "としき",
-   "romaji": "toshiki",
+   "kana": "しき",
+   "romaji": "shiki",
    "arti": "jenis, cara, rumus",
    "cat": "",
    "bab": "bab2",
@@ -14223,7 +14191,7 @@
     "b2s1"
    ],
    "rb": [
-    "式|としき"
+    "式|しき"
    ]
   },
   {
@@ -14514,8 +14482,8 @@
   {
    "id": "fy-0919",
    "kata": "等",
-   "kana": "つなど",
-   "romaji": "tsunado",
+   "kana": "など",
+   "romaji": "nado",
    "arti": "dan sebagainya",
    "cat": "",
    "bab": "bab2",
@@ -14523,7 +14491,7 @@
     "b2s2"
    ],
    "rb": [
-    "等|つなど"
+    "等|など"
    ]
   },
   {
@@ -14686,7 +14654,7 @@
    "kata": "登る",
    "kana": "のぼる",
    "romaji": "noboru",
-   "arti": "memanjat, naik",
+   "arti": "naik; mendaki",
    "cat": "",
    "bab": "bab2",
    "src": [
@@ -14719,8 +14687,8 @@
   {
    "id": "fy-0932",
    "kata": "等",
-   "kana": "ぷなど",
-   "romaji": "punado",
+   "kana": "など",
+   "romaji": "nado",
    "arti": "dan sebagainya",
    "cat": "",
    "bab": "bab2",
@@ -14728,7 +14696,7 @@
     "b2s2"
    ],
    "rb": [
-    "等|ぷなど"
+    "等|など"
    ]
   },
   {
@@ -15205,8 +15173,8 @@
   {
    "id": "fy-0961",
    "kata": "回転",
-   "kana": "かいてんべ",
-   "romaji": "kaitenbe",
+   "kana": "かいてん",
+   "romaji": "kaiten",
    "arti": "putaran",
    "cat": "",
    "bab": "bab2",
@@ -15214,7 +15182,7 @@
     "b2s2"
    ],
    "rb": [
-    "回転|かいてんべ"
+    "回転|かいてん"
    ]
   },
   {
@@ -15798,7 +15766,7 @@
    "kata": "詰まらない",
    "kana": "つまらない",
    "romaji": "tsumaranai",
-   "arti": "tidak menarik",
+   "arti": "tidak tersumbat/macet",
    "cat": "",
    "bab": "bab2",
    "src": [
@@ -16101,8 +16069,8 @@
   {
    "id": "fy-1023",
    "kata": "足",
-   "kana": "たあし",
-   "romaji": "taashi",
+   "kana": "あし",
+   "romaji": "ashi",
    "arti": "kaki",
    "cat": "",
    "bab": "bab2",
@@ -16110,7 +16078,7 @@
     "b2s3"
    ],
    "rb": [
-    "足|たあし"
+    "足|あし"
    ]
   },
   {
@@ -16206,8 +16174,8 @@
   {
    "id": "fy-1030",
    "kata": "救助",
-   "kana": "きゅうじょろ",
-   "romaji": "kyuujoro",
+   "kana": "きゅうじょ",
+   "romaji": "kyuujo",
    "arti": "penyelamatan",
    "cat": "",
    "bab": "bab2",
@@ -16215,7 +16183,7 @@
     "b2s3"
    ],
    "rb": [
-    "救助|きゅうじょろ"
+    "救助|きゅうじょ"
    ]
   },
   {
@@ -16306,8 +16274,8 @@
   {
    "id": "fy-1038",
    "kata": "投網",
-   "kana": "とうもう",
-   "romaji": "toumou",
+   "kana": "とあみ",
+   "romaji": "toami",
    "arti": "penebaran jaring",
    "cat": "",
    "bab": "bab3",
@@ -16318,7 +16286,7 @@
     "b5s2"
    ],
    "rb": [
-    "投網|とうもう"
+    "投網|とあみ"
    ]
   },
   {
@@ -16396,8 +16364,8 @@
   {
    "id": "fy-1043",
    "kata": "綱",
-   "kana": "づな",
-   "romaji": "zuna",
+   "kana": "つな",
+   "romaji": "tsuna",
    "arti": "tali tambang",
    "cat": "",
    "bab": "bab3",
@@ -16407,7 +16375,7 @@
     "b8s2"
    ],
    "rb": [
-    "綱|づな"
+    "綱|つな"
    ]
   },
   {
@@ -16536,8 +16504,8 @@
   {
    "id": "fy-1051",
    "kata": "魚汲",
-   "kana": "うおく",
-   "romaji": "uoku",
+   "kana": "うおくみ",
+   "romaji": "uokumi",
    "arti": "pompa/penciduk ikan (fish pump)",
    "cat": "",
    "bab": "bab3",
@@ -16548,7 +16516,7 @@
     "b8s2"
    ],
    "rb": [
-    "魚汲|うおく"
+    "魚汲|うおくみ"
    ]
   },
   {
@@ -17075,8 +17043,8 @@
   {
    "id": "fy-1083",
    "kata": "環巻",
-   "kana": "かんま",
-   "romaji": "kanma",
+   "kana": "かんまき",
+   "romaji": "kanmaki",
    "arti": "penggulungan cincin",
    "cat": "",
    "bab": "bab3",
@@ -17085,14 +17053,14 @@
     "b3s2"
    ],
    "rb": [
-    "環巻|かんま"
+    "環巻|かんまき"
    ]
   },
   {
    "id": "fy-1085",
    "kata": "魚捕",
-   "kana": "うおと",
-   "romaji": "uoto",
+   "kana": "うおとり",
+   "romaji": "uotori",
    "arti": "bagian penangkap ikan (jaring)",
    "cat": "",
    "bab": "bab3",
@@ -17102,7 +17070,7 @@
     "b6s2"
    ],
    "rb": [
-    "魚捕|うおと"
+    "魚捕|うおとり"
    ]
   },
   {
@@ -17176,8 +17144,8 @@
   {
    "id": "fy-1090",
    "kata": "魚群",
-   "kana": "ぎょぐんた",
-   "romaji": "gyogunta",
+   "kana": "ぎょぐん",
+   "romaji": "gyogun",
    "arti": "gerombolan ikan",
    "cat": "",
    "bab": "bab3",
@@ -17188,7 +17156,7 @@
     "b8s2"
    ],
    "rb": [
-    "魚群|ぎょぐんた"
+    "魚群|ぎょぐん"
    ]
   },
   {
@@ -17196,7 +17164,7 @@
    "kata": "戻る",
    "kana": "もどる",
    "romaji": "modoru",
-   "arti": "kembali",
+   "arti": "kembali; pulih",
    "cat": "",
    "bab": "bab3",
    "src": [
@@ -17721,8 +17689,8 @@
   {
    "id": "fy-1125",
    "kata": "環綱",
-   "kana": "かんづなだ",
-   "romaji": "kanzunada",
+   "kana": "かんづな",
+   "romaji": "kanzuna",
    "arti": "tali cincin (purse line)",
    "cat": "",
    "bab": "bab3",
@@ -17730,7 +17698,7 @@
     "b3s1"
    ],
    "rb": [
-    "環綱|かんづなだ"
+    "環綱|かんづな"
    ]
   },
   {
@@ -18259,8 +18227,8 @@
   {
    "id": "fy-1162",
    "kata": "網漁業",
-   "kana": "もうぎょぎょう",
-   "romaji": "mougyogyou",
+   "kana": "あみぎょぎょう",
+   "romaji": "amigyogyou",
    "arti": "perikanan jaring",
    "cat": "",
    "bab": "bab3",
@@ -18268,7 +18236,7 @@
     "b3s1"
    ],
    "rb": [
-    "網漁業|もうぎょぎょう"
+    "網漁業|あみぎょぎょう"
    ]
   },
   {
@@ -18349,8 +18317,8 @@
   {
    "id": "fy-1168",
    "kata": "各種",
-   "kana": "かくしゅう",
-   "romaji": "kakushuu",
+   "kana": "かくしゅ",
+   "romaji": "kakushu",
    "arti": "berbagai macam",
    "cat": "",
    "bab": "bab3",
@@ -18358,7 +18326,7 @@
     "b3s1"
    ],
    "rb": [
-    "各種|かくしゅう"
+    "各種|かくしゅ"
    ]
   },
   {
@@ -18644,8 +18612,8 @@
   {
    "id": "fy-1186",
    "kata": "球形",
-   "kana": "きゅうけいご",
-   "romaji": "kyuukeigo",
+   "kana": "きゅうけい",
+   "romaji": "kyuukei",
    "arti": "bentuk bola",
    "cat": "",
    "bab": "bab3",
@@ -18653,7 +18621,7 @@
     "b3s2"
    ],
    "rb": [
-    "球形|きゅうけいご"
+    "球形|きゅうけい"
    ]
   },
   {
@@ -18934,8 +18902,8 @@
   {
    "id": "fy-1206",
    "kata": "船",
-   "kana": "せんび",
-   "romaji": "senbi",
+   "kana": "せん",
+   "romaji": "sen",
    "arti": "kapal, perahu",
    "cat": "",
    "bab": "bab3",
@@ -18943,7 +18911,7 @@
     "b3s3"
    ],
    "rb": [
-    "船|せんび"
+    "船|せん"
    ]
   },
   {
@@ -19854,8 +19822,8 @@
   {
    "id": "fy-1267",
    "kata": "中通",
-   "kana": "なかとお",
-   "romaji": "nakatoo",
+   "kana": "なかどおり",
+   "romaji": "nakadoori",
    "arti": "bagian tengah",
    "cat": "",
    "bab": "bab4",
@@ -19863,7 +19831,7 @@
     "b4s2"
    ],
    "rb": [
-    "中通|なかとお"
+    "中通|なかどおり"
    ]
   },
   {
@@ -21790,8 +21758,8 @@
   {
    "id": "fy-1396",
    "kata": "網地",
-   "kana": "あみち",
-   "romaji": "amichi",
+   "kana": "あみじ",
+   "romaji": "amiji",
    "arti": "bahan jaring, kain jaring",
    "cat": "",
    "bab": "bab4",
@@ -21799,7 +21767,7 @@
     "b4s2"
    ],
    "rb": [
-    "網地|あみち"
+    "網地|あみじ"
    ]
   },
   {
@@ -21840,8 +21808,8 @@
   {
    "id": "fy-1399",
    "kata": "縁編",
-   "kana": "ふちあ",
-   "romaji": "fuchia",
+   "kana": "ふちあみ",
+   "romaji": "fuchiami",
    "arti": "rajutan tepi",
    "cat": "",
    "bab": "bab4",
@@ -21849,7 +21817,7 @@
     "b4s2"
    ],
    "rb": [
-    "縁編|ふちあ"
+    "縁編|ふちあみ"
    ]
   },
   {
@@ -21870,8 +21838,8 @@
   {
    "id": "fy-1401",
    "kata": "逆撚",
-   "kana": "ぎゃくよ",
-   "romaji": "gyakuyo",
+   "kana": "ぎゃくより",
+   "romaji": "gyakuyori",
    "arti": "pilinan terbalik",
    "cat": "",
    "bab": "bab4",
@@ -21879,7 +21847,7 @@
     "b4s2"
    ],
    "rb": [
-    "逆撚|ぎゃくよ"
+    "逆撚|ぎゃくより"
    ]
   },
   {
@@ -22005,8 +21973,8 @@
   {
    "id": "fy-1410",
    "kata": "作業",
-   "kana": "さぎょうす",
-   "romaji": "sagyousu",
+   "kana": "さぎょう",
+   "romaji": "sagyou",
    "arti": "pekerjaan, kerja",
    "cat": "",
    "bab": "bab4",
@@ -22014,7 +21982,7 @@
     "b4s2"
    ],
    "rb": [
-    "作業|さぎょうす"
+    "作業|さぎょう"
    ]
   },
   {
@@ -23273,8 +23241,8 @@
   {
    "id": "fy-1493",
    "kata": "船側",
-   "kana": "せんがわ",
-   "romaji": "sengawa",
+   "kana": "せんそく",
+   "romaji": "sensoku",
    "arti": "sisi kapal",
    "cat": "",
    "bab": "bab5",
@@ -23282,7 +23250,7 @@
     "b5s2"
    ],
    "rb": [
-    "船側|せんがわ"
+    "船側|せんそく"
    ]
   },
   {
@@ -23303,8 +23271,8 @@
   {
    "id": "fy-1495",
    "kata": "投網",
-   "kana": "とうあみ",
-   "romaji": "touami",
+   "kana": "とあみ",
+   "romaji": "toami",
    "arti": "penebaran jaring",
    "cat": "",
    "bab": "bab5",
@@ -23312,7 +23280,7 @@
     "b5s2"
    ],
    "rb": [
-    "投網|とうあみ"
+    "投網|とあみ"
    ]
   },
   {
@@ -26381,7 +26349,7 @@
    "kata": "土俵",
    "kana": "どひょう",
    "romaji": "dohyou",
-   "arti": "ring (gelanggang)",
+   "arti": "karung pasir pemberat (dohyou)",
    "cat": "",
    "bab": "bab6",
    "src": [
@@ -27607,8 +27575,8 @@
   {
    "id": "fy-1770",
    "kata": "類",
-   "kana": "にるい",
-   "romaji": "nirui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab7",
@@ -27616,14 +27584,14 @@
     "b7s1"
    ],
    "rb": [
-    "類|にるい"
+    "類|るい"
    ]
   },
   {
    "id": "fy-1771",
    "kata": "類",
-   "kana": "びるい",
-   "romaji": "birui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab7",
@@ -27631,7 +27599,7 @@
     "b7s1"
    ],
    "rb": [
-    "類|びるい"
+    "類|るい"
    ]
   },
   {
@@ -29211,8 +29179,8 @@
   {
    "id": "fy-1883",
    "kata": "多段巻上",
-   "kana": "ただんまきあげう",
-   "romaji": "tadanmakiageu",
+   "kana": "ただんまきあげ",
+   "romaji": "tadanmakiage",
    "arti": "penggulung bertingkat",
    "cat": "",
    "bab": "bab8",
@@ -29220,7 +29188,7 @@
     "b8s1"
    ],
    "rb": [
-    "多段巻上|ただんまきあげう"
+    "多段巻上|ただんまきあげ"
    ],
    "bagian": [
     "fy-2955",
@@ -29307,8 +29275,8 @@
   {
    "id": "fy-1889",
    "kata": "船側",
-   "kana": "ふねがわ",
-   "romaji": "funegawa",
+   "kana": "せんそく",
+   "romaji": "sensoku",
    "arti": "sisi kapal",
    "cat": "",
    "bab": "bab8",
@@ -29316,7 +29284,7 @@
     "b8s1"
    ],
    "rb": [
-    "船側|ふねがわ"
+    "船側|せんそく"
    ]
   },
   {
@@ -29822,8 +29790,8 @@
   {
    "id": "fy-1922",
    "kata": "船型",
-   "kana": "ふねかた",
-   "romaji": "funekata",
+   "kana": "せんけい",
+   "romaji": "senkei",
    "arti": "bentuk kapal",
    "cat": "",
    "bab": "bab8",
@@ -29831,7 +29799,7 @@
     "b8s1"
    ],
    "rb": [
-    "船型|ふねかた"
+    "船型|せんけい"
    ]
   },
   {
@@ -30132,8 +30100,8 @@
   {
    "id": "fy-1942",
    "kata": "吊下",
-   "kana": "つりさげわ",
-   "romaji": "tsurisagewa",
+   "kana": "つりさげ",
+   "romaji": "tsurisage",
    "arti": "menggantung ke bawah",
    "cat": "",
    "bab": "bab8",
@@ -30141,7 +30109,7 @@
     "b8s1"
    ],
    "rb": [
-    "吊下|つりさげわ"
+    "吊下|つりさげ"
    ]
   },
   {
@@ -30192,8 +30160,8 @@
   {
    "id": "fy-1946",
    "kata": "多段巻上",
-   "kana": "ただんまきあ",
-   "romaji": "tadanmakia",
+   "kana": "ただんまきあげ",
+   "romaji": "tadanmakiage",
    "arti": "penggulung bertingkat",
    "cat": "",
    "bab": "bab8",
@@ -30201,7 +30169,7 @@
     "b8s1"
    ],
    "rb": [
-    "多段巻上|ただんまきあ"
+    "多段巻上|ただんまきあげ"
    ],
    "bagian": [
     "fy-2955",
@@ -30281,8 +30249,8 @@
   {
    "id": "fy-1951",
    "kata": "舷側",
-   "kana": "げんそくぶ",
-   "romaji": "gensokubu",
+   "kana": "げんそく",
+   "romaji": "gensoku",
    "arti": "sisi lambung kapal",
    "cat": "",
    "bab": "bab8",
@@ -30290,7 +30258,7 @@
     "b8s1"
    ],
    "rb": [
-    "舷側|げんそくぶ"
+    "舷側|げんそく"
    ]
   },
   {
@@ -30793,8 +30761,8 @@
   {
    "id": "fy-1982",
    "kata": "網締",
-   "kana": "あみじ",
-   "romaji": "amiji",
+   "kana": "あみじめ",
+   "romaji": "amijime",
    "arti": "pengencangan jaring",
    "cat": "",
    "bab": "bab8",
@@ -30802,7 +30770,7 @@
     "b8s2"
    ],
    "rb": [
-    "網締|あみじ"
+    "網締|あみじめ"
    ]
   },
   {
@@ -31678,8 +31646,8 @@
   {
    "id": "fy-2040",
    "kata": "餌釣",
-   "kana": "えさつ",
-   "romaji": "esatsu",
+   "kana": "えさつり",
+   "romaji": "esatsuri",
    "arti": "memancing dengan umpan",
    "cat": "",
    "bab": "bab9",
@@ -31688,7 +31656,7 @@
     "b9s2"
    ],
    "rb": [
-    "餌釣|えさつ"
+    "餌釣|えさつり"
    ]
   },
   {
@@ -31813,8 +31781,8 @@
   {
    "id": "fy-2049",
    "kata": "餌投",
-   "kana": "えさな",
-   "romaji": "esana",
+   "kana": "えさなげ",
+   "romaji": "esanage",
    "arti": "melempar umpan",
    "cat": "",
    "bab": "bab9",
@@ -31822,7 +31790,7 @@
     "b9s2"
    ],
    "rb": [
-    "餌投|えさな"
+    "餌投|えさなげ"
    ]
   },
   {
@@ -32041,8 +32009,8 @@
   {
    "id": "fy-2066",
    "kata": "手不足",
-   "kana": "でぶそく",
-   "romaji": "debusoku",
+   "kana": "てぶそく",
+   "romaji": "tebusoku",
    "arti": "kekurangan tenaga",
    "cat": "",
    "bab": "bab9",
@@ -32050,7 +32018,7 @@
     "b9s1"
    ],
    "rb": [
-    "手不足|でぶそく"
+    "手不足|てぶそく"
    ]
   },
   {
@@ -32480,7 +32448,7 @@
    "kata": "後方",
    "kana": "こうほう",
    "romaji": "kouhou",
-   "arti": "belakang",
+   "arti": "di belakang",
    "cat": "",
    "bab": "bab9",
    "src": [
@@ -33149,8 +33117,8 @@
   {
    "id": "fy-2137",
    "kata": "角",
-   "kana": "かつの",
-   "romaji": "katsuno",
+   "kana": "つの",
+   "romaji": "tsuno",
    "arti": "sudut, siku",
    "cat": "",
    "bab": "bab10",
@@ -33158,7 +33126,7 @@
     "b10s1"
    ],
    "rb": [
-    "角|かつの"
+    "角|つの"
    ]
   },
   {
@@ -33244,8 +33212,8 @@
   {
    "id": "fy-2144",
    "kata": "角",
-   "kana": "かづの",
-   "romaji": "kazuno",
+   "kana": "つの",
+   "romaji": "tsuno",
    "arti": "sudut, siku",
    "cat": "",
    "bab": "bab10",
@@ -33253,7 +33221,7 @@
     "b10s1"
    ],
    "rb": [
-    "角|かづの"
+    "角|つの"
    ]
   },
   {
@@ -33304,8 +33272,8 @@
   {
    "id": "fy-2148",
    "kata": "灯",
-   "kana": "どとう",
-   "romaji": "dotou",
+   "kana": "とう",
+   "romaji": "tou",
    "arti": "lampu",
    "cat": "",
    "bab": "bab10",
@@ -33313,14 +33281,14 @@
     "b10s1"
    ],
    "rb": [
-    "灯|どとう"
+    "灯|とう"
    ]
   },
   {
    "id": "fy-2149",
    "kata": "灯",
-   "kana": "んとう",
-   "romaji": "ntou",
+   "kana": "とう",
+   "romaji": "tou",
    "arti": "lampu",
    "cat": "",
    "bab": "bab10",
@@ -33328,14 +33296,14 @@
     "b10s1"
    ],
    "rb": [
-    "灯|んとう"
+    "灯|とう"
    ]
   },
   {
    "id": "fy-2150",
    "kata": "集魚灯",
-   "kana": "どしゅうぎょとう",
-   "romaji": "doshuugyotou",
+   "kana": "しゅうぎょとう",
+   "romaji": "shuugyotou",
    "arti": "lampu pemikat ikan",
    "cat": "",
    "bab": "bab10",
@@ -33343,7 +33311,7 @@
     "b10s1"
    ],
    "rb": [
-    "集魚灯|どしゅうぎょとう"
+    "集魚灯|しゅうぎょとう"
    ]
   },
   {
@@ -33454,8 +33422,8 @@
   {
    "id": "fy-2157",
    "kata": "後",
-   "kana": "あとぱ",
-   "romaji": "atopa",
+   "kana": "あと",
+   "romaji": "ato",
    "arti": "belakang, setelah",
    "cat": "",
    "bab": "bab10",
@@ -33463,7 +33431,7 @@
     "b10s2"
    ],
    "rb": [
-    "後|あとぱ"
+    "後|あと"
    ]
   },
   {
@@ -33604,8 +33572,8 @@
   {
    "id": "fy-2166",
    "kata": "沿岸",
-   "kana": "えんがんい",
-   "romaji": "engani",
+   "kana": "えんがん",
+   "romaji": "engan",
    "arti": "pantai",
    "cat": "",
    "bab": "bab10",
@@ -33613,14 +33581,14 @@
     "b10s2"
    ],
    "rb": [
-    "沿岸|えんがんい"
+    "沿岸|えんがん"
    ]
   },
   {
    "id": "fy-2167",
    "kata": "近海",
-   "kana": "きんかいい",
-   "romaji": "kinkaii",
+   "kana": "きんかい",
+   "romaji": "kinkai",
    "arti": "laut dekat pantai",
    "cat": "",
    "bab": "bab10",
@@ -33628,14 +33596,14 @@
     "b10s2"
    ],
    "rb": [
-    "近海|きんかいい"
+    "近海|きんかい"
    ]
   },
   {
    "id": "fy-2168",
    "kata": "釣船",
-   "kana": "かつりぶね",
-   "romaji": "katsuribune",
+   "kana": "つりぶね",
+   "romaji": "tsuribune",
    "arti": "perahu pancing",
    "cat": "",
    "bab": "bab10",
@@ -33643,13 +33611,13 @@
     "b10s2"
    ],
    "rb": [
-    "釣船|かつりぶね"
+    "釣船|つりぶね"
    ]
   },
   {
    "id": "fy-2169",
    "kata": "収納",
-   "kana": "ーしゅうのう",
+   "kana": "しゅうのう",
    "romaji": "shuunou",
    "arti": "penyimpanan",
    "cat": "",
@@ -33658,7 +33626,7 @@
     "b10s2"
    ],
    "rb": [
-    "収納|ーしゅうのう"
+    "収納|しゅうのう"
    ]
   },
   {
@@ -33739,8 +33707,8 @@
   {
    "id": "fy-2175",
    "kata": "箱",
-   "kana": "るはこ",
-   "romaji": "ruhako",
+   "kana": "はこ",
+   "romaji": "hako",
    "arti": "kotak",
    "cat": "",
    "bab": "bab10",
@@ -33748,7 +33716,7 @@
     "b10s2"
    ],
    "rb": [
-    "箱|るはこ"
+    "箱|はこ"
    ]
   },
   {
@@ -34114,8 +34082,8 @@
   {
    "id": "fy-2198",
    "kata": "縄待",
-   "kana": "なわま",
-   "romaji": "nawama",
+   "kana": "なわまち",
+   "romaji": "nawamachi",
    "arti": "menunggu tali (longline)",
    "cat": "",
    "bab": "bab11",
@@ -34124,7 +34092,7 @@
     "b12s2"
    ],
    "rb": [
-    "縄待|なわま"
+    "縄待|なわまち"
    ]
   },
   {
@@ -34160,8 +34128,8 @@
   {
    "id": "fy-2201",
    "kata": "状",
-   "kana": "るじょう",
-   "romaji": "rujou",
+   "kana": "じょう",
+   "romaji": "jou",
    "arti": "berbentuk",
    "cat": "",
    "bab": "bab11",
@@ -34169,7 +34137,7 @@
     "b11s2"
    ],
    "rb": [
-    "状|るじょう"
+    "状|じょう"
    ]
   },
   {
@@ -34507,8 +34475,8 @@
   {
    "id": "fy-2224",
    "kata": "類",
-   "kana": "ろるい",
-   "romaji": "rorui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab11",
@@ -34516,14 +34484,14 @@
     "b11s1"
    ],
    "rb": [
-    "類|ろるい"
+    "類|るい"
    ]
   },
   {
    "id": "fy-2225",
    "kata": "類",
-   "kana": "きるい",
-   "romaji": "kirui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab11",
@@ -34531,7 +34499,7 @@
     "b11s1"
    ],
    "rb": [
-    "類|きるい"
+    "類|るい"
    ]
   },
   {
@@ -34552,8 +34520,8 @@
   {
    "id": "fy-2227",
    "kata": "類",
-   "kana": "めるい",
-   "romaji": "merui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab11",
@@ -34561,14 +34529,14 @@
     "b11s1"
    ],
    "rb": [
-    "類|めるい"
+    "類|るい"
    ]
   },
   {
    "id": "fy-2228",
    "kata": "類",
-   "kana": "じるい",
-   "romaji": "jirui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab11",
@@ -34576,7 +34544,7 @@
     "b11s1"
    ],
    "rb": [
-    "類|じるい"
+    "類|るい"
    ]
   },
   {
@@ -34647,8 +34615,8 @@
   {
    "id": "fy-2233",
    "kata": "製",
-   "kana": "くせい",
-   "romaji": "kusei",
+   "kana": "せい",
+   "romaji": "sei",
    "arti": "buatan",
    "cat": "",
    "bab": "bab11",
@@ -34656,7 +34624,7 @@
     "b11s1"
    ],
    "rb": [
-    "製|くせい"
+    "製|せい"
    ]
   },
   {
@@ -34979,8 +34947,8 @@
   {
    "id": "fy-2254",
    "kata": "数",
-   "kana": "すうめ",
-   "romaji": "suume",
+   "kana": "すう",
+   "romaji": "suu",
    "arti": "jumlah, bilangan",
    "cat": "",
    "bab": "bab11",
@@ -34988,7 +34956,7 @@
     "b11s2"
    ],
    "rb": [
-    "数|すうめ"
+    "数|すう"
    ]
   },
   {
@@ -35061,8 +35029,8 @@
   {
    "id": "fy-2259",
    "kata": "式",
-   "kana": "るしき",
-   "romaji": "rushiki",
+   "kana": "しき",
+   "romaji": "shiki",
    "arti": "jenis, cara, rumus",
    "cat": "",
    "bab": "bab11",
@@ -35070,7 +35038,7 @@
     "b11s2"
    ],
    "rb": [
-    "式|るしき"
+    "式|しき"
    ]
   },
   {
@@ -35247,8 +35215,8 @@
   {
    "id": "fy-2270",
    "kata": "等",
-   "kana": "ろなど",
-   "romaji": "ronado",
+   "kana": "など",
+   "romaji": "nado",
    "arti": "dan sebagainya",
    "cat": "",
    "bab": "bab11",
@@ -35256,7 +35224,7 @@
     "b11s3"
    ],
    "rb": [
-    "等|ろなど"
+    "等|など"
    ]
   },
   {
@@ -36207,8 +36175,8 @@
   {
    "id": "fy-2333",
    "kata": "類",
-   "kana": "するい",
-   "romaji": "surui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab12",
@@ -36216,7 +36184,7 @@
     "b12s1"
    ],
    "rb": [
-    "類|するい"
+    "類|るい"
    ]
   },
   {
@@ -36272,8 +36240,8 @@
   {
    "id": "fy-2337",
    "kata": "直接",
-   "kana": "ちょくせつは",
-   "romaji": "chokusetsuha",
+   "kana": "ちょくせつ",
+   "romaji": "chokusetsu",
    "arti": "langsung",
    "cat": "",
    "bab": "bab12",
@@ -36281,7 +36249,7 @@
     "b12s1"
    ],
    "rb": [
-    "直接|ちょくせつは"
+    "直接|ちょくせつ"
    ]
   },
   {
@@ -36317,8 +36285,8 @@
   {
    "id": "fy-2340",
    "kata": "類",
-   "kana": "いるい",
-   "romaji": "irui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab12",
@@ -36326,14 +36294,14 @@
     "b12s1"
    ],
    "rb": [
-    "類|いるい"
+    "類|るい"
    ]
   },
   {
    "id": "fy-2341",
    "kata": "類",
-   "kana": "るるい",
-   "romaji": "rurui",
+   "kana": "るい",
+   "romaji": "rui",
    "arti": "jenis, golongan",
    "cat": "",
    "bab": "bab12",
@@ -36341,7 +36309,7 @@
     "b12s1"
    ],
    "rb": [
-    "類|るるい"
+    "類|るい"
    ]
   },
   {
@@ -36703,8 +36671,8 @@
   {
    "id": "fy-2363",
    "kata": "三方",
-   "kana": "さんぽうろ",
-   "romaji": "sanpouro",
+   "kana": "さんぽう",
+   "romaji": "sanpou",
    "arti": "tiga sisi",
    "cat": "",
    "bab": "bab12",
@@ -36712,14 +36680,14 @@
     "b12s2"
    ],
    "rb": [
-    "三方|さんぽうろ"
+    "三方|さんぽう"
    ]
   },
   {
    "id": "fy-2364",
    "kata": "遠洋",
-   "kana": "えんようま",
-   "romaji": "enyouma",
+   "kana": "えんよう",
+   "romaji": "enyou",
    "arti": "laut jauh",
    "cat": "",
    "bab": "bab12",
@@ -36727,14 +36695,14 @@
     "b12s2"
    ],
    "rb": [
-    "遠洋|えんようま"
+    "遠洋|えんよう"
    ]
   },
   {
    "id": "fy-2365",
    "kata": "漁船",
-   "kana": "ろぎょせん",
-   "romaji": "rogyosen",
+   "kana": "ぎょせん",
+   "romaji": "gyosen",
    "arti": "kapal ikan",
    "cat": "",
    "bab": "bab12",
@@ -36742,7 +36710,7 @@
     "b12s2"
    ],
    "rb": [
-    "漁船|ろぎょせん"
+    "漁船|ぎょせん"
    ]
   },
   {
@@ -36929,7 +36897,7 @@
    "kata": "案内",
    "kana": "あんない",
    "romaji": "annai",
-   "arti": "Informasi",
+   "arti": "informasi",
    "cat": "Kosakata tambahan",
    "bab": "bab1",
    "src": [],
@@ -37062,14 +37030,14 @@
   {
    "id": "fy-2389",
    "kata": "碇綱",
-   "kana": "いかりつな",
-   "romaji": "ikaritsuna",
+   "kana": "いかりづな",
+   "romaji": "ikarizuna",
    "arti": "tali jangkar",
    "cat": "Kosakata tambahan",
    "bab": "bab1",
    "src": [],
    "rb": [
-    "碇綱|いかりつな"
+    "碇綱|いかりづな"
    ]
   },
   {
@@ -37135,32 +37103,6 @@
    "src": [],
    "rb": [
     "両船|りょうせん"
-   ]
-  },
-  {
-   "id": "fy-2395",
-   "kata": "間沖合",
-   "kana": "あいだおきあい",
-   "romaji": "aidaokiai",
-   "arti": "di antara lepas pantai (sekitar laut lepas)",
-   "cat": "Kosakata tambahan",
-   "bab": "bab1",
-   "src": [],
-   "rb": [
-    "間沖合|あいだおきあい"
-   ]
-  },
-  {
-   "id": "fy-2396",
-   "kata": "日位",
-   "kana": "にちくらい",
-   "romaji": "nichikurai",
-   "arti": "sekitar … hari",
-   "cat": "Kosakata tambahan",
-   "bab": "bab1",
-   "src": [],
-   "rb": [
-    "日位|にちくらい"
    ]
   },
   {
@@ -37270,14 +37212,14 @@
   {
    "id": "fy-2405",
    "kata": "汲上",
-   "kana": "すくいあ",
-   "romaji": "sukuia",
+   "kana": "くみあげ",
+   "romaji": "kumiage",
    "arti": "mengangkat/menciduk ke atas",
    "cat": "Kosakata tambahan",
    "bab": "bab1",
    "src": [],
    "rb": [
-    "汲上|すくいあ"
+    "汲上|くみあげ"
    ]
   },
   {
@@ -37296,14 +37238,14 @@
   {
    "id": "fy-2407",
    "kata": "動物",
-   "kana": "どうぶつぷ",
-   "romaji": "doubutsupu",
+   "kana": "どうぶつ",
+   "romaji": "doubutsu",
    "arti": "hewan",
    "cat": "Kosakata tambahan",
    "bab": "bab1",
    "src": [],
    "rb": [
-    "動物|どうぶつぷ"
+    "動物|どうぶつ"
    ]
   },
   {
@@ -37361,14 +37303,14 @@
   {
    "id": "fy-2412",
    "kata": "植物",
-   "kana": "しょくぶつぷ",
-   "romaji": "shokubutsupu",
+   "kana": "しょくぶつ",
+   "romaji": "shokubutsu",
    "arti": "tanaman; flora; tumbuhan",
    "cat": "Kosakata tambahan",
    "bab": "bab1",
    "src": [],
    "rb": [
-    "植物|しょくぶつぷ"
+    "植物|しょくぶつ"
    ]
   },
   {
@@ -37413,14 +37355,14 @@
   {
    "id": "fy-2416",
    "kata": "鰓抜",
-   "kana": "えらぬ",
-   "romaji": "eranu",
+   "kana": "えらぬき",
+   "romaji": "eranuki",
    "arti": "membuang insang",
    "cat": "Kosakata tambahan",
    "bab": "bab1",
    "src": [],
    "rb": [
-    "鰓抜|えらぬ"
+    "鰓抜|えらぬき"
    ]
   },
   {
@@ -37851,8 +37793,8 @@
   {
    "id": "fy-2443",
    "kata": "取舵",
-   "kana": "とかじ",
-   "romaji": "tokaji",
+   "kana": "とりかじ",
+   "romaji": "torikaji",
    "arti": "kemudi ke kiri (belok kiri)",
    "cat": "",
    "bab": "bab1",
@@ -37860,7 +37802,7 @@
     "b1s2"
    ],
    "rb": [
-    "取舵|とかじ"
+    "取舵|とりかじ"
    ]
   },
   {
@@ -40345,25 +40287,11 @@
    "kata": "動物性",
    "kana": "どうぶつせい",
    "romaji": "doubutsusei",
-   "arti": "hewan (di alam; Hewan",
+   "arti": "hewani",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
     "b1s1"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · kamus Shirose"
-  },
-  {
-   "id": "fy-2598",
-   "kata": "十分気",
-   "kana": "じゅうぶんき",
-   "romaji": "juubunki",
-   "arti": "dengan penuh perhatian",
-   "cat": "Umum",
-   "bab": "bab1",
-   "src": [
-    "b1s3"
    ],
    "audit": true,
    "sumber": "kata materi (ketuk) · kamus Shirose"
@@ -40387,7 +40315,7 @@
    "kata": "接しる",
    "kana": "せっしる",
    "romaji": "sesshiru",
-   "arti": "disentuh; berhubungan dengan; berbatasan dengan",
+   "arti": "bersentuhan; melayani (berhadapan)",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40401,7 +40329,7 @@
    "kata": "立つ",
    "kana": "たつ",
    "romaji": "tatsu",
-   "arti": "berdiri; bangkit; menemukan diri sendiri",
+   "arti": "berdiri",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40444,7 +40372,7 @@
    "kata": "配る",
    "kana": "くばる",
    "romaji": "kubaru",
-   "arti": "mendistribusikan; membagikan; mengirimkan",
+   "arti": "membagikan",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -40672,7 +40600,7 @@
    "kata": "味",
    "kana": "あじ",
    "romaji": "aji",
-   "arti": "rasa; mencicipi; pesona",
+   "arti": "rasa",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40688,39 +40616,11 @@
    "sumber": "kata materi (ketuk) · audit lanjutan"
   },
   {
-   "id": "fy-2618",
-   "kata": "置",
-   "kana": "お",
-   "romaji": "o",
-   "arti": "meletakkan (置く)",
-   "cat": "Umum",
-   "bab": "bab1",
-   "src": [
-    "b1s3",
-    "b1s6",
-    "b2s2",
-    "b2s3",
-    "b3s2",
-    "b3s3",
-    "b5s2",
-    "b7s3",
-    "b9s1",
-    "b9s2",
-    "b10s1",
-    "b10s2",
-    "b11s1",
-    "b11s3",
-    "b12s1"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
    "id": "fy-2619",
    "kata": "字",
    "kana": "じ",
    "romaji": "ji",
-   "arti": "karakter",
+   "arti": "huruf",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40750,7 +40650,7 @@
    "kata": "度",
    "kana": "ど",
    "romaji": "do",
-   "arti": "derajat (sudut, suhu, skala, dll; penghitung untuk kejadian; kekuatan",
+   "arti": "derajat; kali",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40862,7 +40762,7 @@
    "kata": "交差",
    "kana": "こうさ",
    "romaji": "kousa",
-   "arti": "persimpangan; genetik menyeberang",
+   "arti": "persilangan",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40916,7 +40816,7 @@
    "kata": "同士",
    "kana": "どうし",
    "romaji": "doushi",
-   "arti": "rekan; saling; pendamping",
+   "arti": "sesama",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40931,7 +40831,7 @@
    "kata": "節",
    "kana": "せつ",
    "romaji": "setsu",
-   "arti": "kesempatan; waktu; bagian",
+   "arti": "ruas; bagian",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -40973,26 +40873,11 @@
    "kata": "一旦",
    "kana": "いったん",
    "romaji": "ittan",
-   "arti": "sekali; untuk waktu yang singkat",
+   "arti": "sementara; untuk sekali waktu",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
     "b1s5"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "fy-2636",
-   "kata": "使",
-   "kana": "つか",
-   "romaji": "tsuka",
-   "arti": "menggunakan",
-   "cat": "Umum",
-   "bab": "bab1",
-   "src": [
-    "b1s5",
-    "b6s2"
    ],
    "audit": true,
    "sumber": "kata materi (ketuk) · audit lanjutan"
@@ -41169,50 +41054,6 @@
    "sumber": "kata materi (ketuk) · audit lanjutan"
   },
   {
-   "id": "fy-2647",
-   "kata": "浮",
-   "kana": "う",
-   "romaji": "u",
-   "arti": "mengapung / naik (浮く)",
-   "cat": "Umum",
-   "bab": "bab1",
-   "src": [
-    "b1s6",
-    "b2s3",
-    "b3s2",
-    "b4s1",
-    "b4s2",
-    "b6s1",
-    "b6s2",
-    "b7s2",
-    "b8s1",
-    "b11s1",
-    "b11s2",
-    "b12s1"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "fy-2648",
-   "kata": "沈",
-   "kana": "しず",
-   "romaji": "shizu",
-   "arti": "tenggelam (沈む)",
-   "cat": "Umum",
-   "bab": "bab1",
-   "src": [
-    "b1s6",
-    "b3s2",
-    "b3s3",
-    "b4s1",
-    "b4s2",
-    "b10s2"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
    "id": "fy-2649",
    "kata": "段",
    "kana": "だん",
@@ -41262,9 +41103,9 @@
   {
    "id": "fy-2652",
    "kata": "株式会社",
-   "kana": "かぶしきかいしゃ",
-   "romaji": "kabushikikaisha",
-   "arti": "perusahaan publik; perusahaan",
+   "kana": "かぶしきがいしゃ",
+   "romaji": "kabushikigaisha",
+   "arti": "perseroan terbatas",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -41278,28 +41119,6 @@
     "fy-2976"
    ],
    "pecah": "株 (saham) + 式 (jenis, cara, rumus) + 会社 (perusahaan)"
-  },
-  {
-   "id": "fy-2653",
-   "kata": "保",
-   "kana": "たも",
-   "romaji": "tamo",
-   "arti": "menjaga / mempertahankan (保つ)",
-   "cat": "Umum",
-   "bab": "bab1",
-   "src": [
-    "b1s6",
-    "b2s1",
-    "b2s3",
-    "b4s1",
-    "b6s1",
-    "b6s2",
-    "b7s2",
-    "b8s1",
-    "b8s2"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
   },
   {
    "id": "fy-2654",
@@ -41338,7 +41157,7 @@
    "kata": "皮",
    "kana": "かわ",
    "romaji": "kawa",
-   "arti": "kulit; bersembunyi; melempari",
+   "arti": "kulit",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -41531,7 +41350,7 @@
    "kata": "人工",
    "kana": "じんこう",
    "romaji": "jinkou",
-   "arti": "palsu; buatan manusia; pekerjaan manusia",
+   "arti": "buatan manusia",
    "cat": "Umum",
    "bab": "bab3",
    "src": [
@@ -41551,28 +41370,6 @@
    "src": [
     "b3s1",
     "b8s2"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "fy-2671",
-   "kata": "子",
-   "kana": "ば",
-   "romaji": "ba",
-   "arti": "anak, cabang kecil",
-   "cat": "Umum",
-   "bab": "bab3",
-   "src": [
-    "b3s2",
-    "b4s1",
-    "b4s2",
-    "b6s1",
-    "b7s3",
-    "b8s1",
-    "b11s1",
-    "b11s2",
-    "b12s1"
    ],
    "audit": true,
    "sumber": "kata materi (ketuk) · audit lanjutan"
@@ -41611,7 +41408,7 @@
    "kata": "分",
    "kana": "ぶん",
    "romaji": "bun",
-   "arti": "bagian; segmen; membagikan",
+   "arti": "bagian; porsi",
    "cat": "Umum",
    "bab": "bab3",
    "src": [
@@ -41727,7 +41524,7 @@
    "kata": "切",
    "kana": "きり",
    "romaji": "kiri",
-   "arti": "akhir; menyelesaikan; berhenti",
+   "arti": "memotong; potongan",
    "cat": "Umum",
    "bab": "bab6",
    "src": [
@@ -41871,7 +41668,7 @@
    "kata": "水産",
    "kana": "すいさん",
    "romaji": "suisan",
-   "arti": "Produk Akuatik; Perikanan",
+   "arti": "perikanan; hasil laut",
    "cat": "Umum",
    "bab": "bab7",
    "src": [
@@ -42072,25 +41869,11 @@
    "kata": "下に",
    "kana": "しもに",
    "romaji": "shimoni",
-   "arti": "turun; di bawah; ke bawah",
+   "arti": "ke bawah; di bawah",
    "cat": "Umum",
    "bab": "bab8",
    "src": [
     "b8s1"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
-   "id": "fy-2707",
-   "kata": "吸",
-   "kana": "す",
-   "romaji": "su",
-   "arti": "menghisap",
-   "cat": "Umum",
-   "bab": "bab8",
-   "src": [
-    "b8s2"
    ],
    "audit": true,
    "sumber": "kata materi (ketuk) · audit lanjutan"
@@ -42183,25 +41966,11 @@
    "sumber": "kata materi (ketuk) · audit lanjutan"
   },
   {
-   "id": "fy-2714",
-   "kata": "似",
-   "kana": "じ",
-   "romaji": "ji",
-   "arti": "mirip",
-   "cat": "Umum",
-   "bab": "bab10",
-   "src": [
-    "b10s1"
-   ],
-   "audit": true,
-   "sumber": "kata materi (ketuk) · audit lanjutan"
-  },
-  {
    "id": "fy-2715",
    "kata": "玉",
    "kana": "たま",
    "romaji": "tama",
-   "arti": "bola; Globe; manik",
+   "arti": "bola; manik",
    "cat": "Umum",
    "bab": "bab11",
    "src": [
@@ -42229,7 +41998,7 @@
    "kata": "蓋",
    "kana": "ふた",
    "romaji": "futa",
-   "arti": "penutup; tutup; topi",
+   "arti": "penutup; tutup",
    "cat": "Umum",
    "bab": "bab11",
    "src": [
@@ -42276,7 +42045,7 @@
    "kata": "異",
    "kana": "い",
    "romaji": "i",
-   "arti": "perbedaan",
+   "arti": "berbeda; tidak biasa",
    "cat": "Umum",
    "bab": "bab12",
    "src": [
@@ -42389,7 +42158,7 @@
    "kata": "コース",
    "kana": "コース",
    "romaji": "koosu",
-   "arti": "kursus; rute",
+   "arti": "paket menu (course); jalur",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -42403,7 +42172,7 @@
    "kata": "ローマ",
    "kana": "ローマ",
    "romaji": "rooma",
-   "arti": "rOME",
+   "arti": "Roma",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -42620,7 +42389,7 @@
    "kata": "クラブ",
    "kana": "くらぶ",
    "romaji": "kurabu",
-   "arti": "klub",
+   "arti": "clove (simpul cengkeh, clove hitch)",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -42755,7 +42524,7 @@
    "kata": "ボール",
    "kana": "ボール",
    "romaji": "booru",
-   "arti": "mangkuk",
+   "arti": "bola",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -42925,7 +42694,7 @@
    "kata": "ズボン",
    "kana": "ズボン",
    "romaji": "zubon",
-   "arti": "celana panjang; celana",
+   "arti": "celana panjang",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -42939,7 +42708,7 @@
    "kata": "ボタン",
    "kana": "ボタン",
    "romaji": "botan",
-   "arti": "pohon Peony (Paeonia Suffruticosa); Seseorang membicarakannya",
+   "arti": "kancing; tombol",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -43494,7 +43263,7 @@
    "kata": "スペース",
    "kana": "スペース",
    "romaji": "supeesu",
-   "arti": "ruang (ruang, area, ruang angkasa)",
+   "arti": "ruang; tempat kosong",
    "cat": "Umum",
    "bab": "bab4",
    "src": [
@@ -43723,7 +43492,7 @@
    "kata": "アメリカ",
    "kana": "あめりか",
    "romaji": "amerika",
-   "arti": "amerika",
+   "arti": "Amerika",
    "cat": "Umum",
    "bab": "bab7",
    "src": [
@@ -44172,7 +43941,7 @@
    "kata": "スロープ",
    "kana": "スロープ",
    "romaji": "suroopu",
-   "arti": "lereng",
+   "arti": "bidang landai (ramp)",
    "cat": "Umum",
    "bab": "bab9",
    "src": [
@@ -44186,7 +43955,7 @@
    "kata": "ポイント",
    "kana": "ポイント",
    "romaji": "pointo",
-   "arti": "poin; poin (dari kereta api)",
+   "arti": "poin; hal penting",
    "cat": "Umum",
    "bab": "bab9",
    "src": [
@@ -44270,7 +44039,7 @@
    "kata": "フロント",
    "kana": "フロント",
    "romaji": "furonto",
-   "arti": "depan (aspek, cuaca, front perang, dll.); Resepsi (mis. Di hotel)",
+   "arti": "resepsionis (front desk)",
    "cat": "Umum",
    "bab": "bab10",
    "src": [
@@ -44998,7 +44767,7 @@
    "kata": "探知機",
    "kana": "たんちき",
    "romaji": "tanchiki",
-   "arti": "detektor; Locator",
+   "arti": "alat pendeteksi",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -45053,9 +44822,9 @@
   {
    "id": "fy-2916",
    "kata": "反対",
-   "kana": "はんた",
-   "romaji": "hanta",
-   "arti": "oposisi; perlawanan",
+   "kana": "はんたい",
+   "romaji": "hantai",
+   "arti": "berlawanan",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -45126,7 +44895,7 @@
    "kata": "平均",
    "kana": "へいきん",
    "romaji": "heikin",
-   "arti": "rata -rata; berarti",
+   "arti": "rata-rata",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -45140,7 +44909,7 @@
    "kata": "通行",
    "kana": "つうこう",
    "romaji": "tsuukou",
-   "arti": "lalu lintas; lewat",
+   "arti": "lalu lintas; melintas",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -45168,7 +44937,7 @@
    "kata": "千",
    "kana": "せん",
    "romaji": "sen",
-   "arti": "seribu; angka seribu dalam sistem bilangan Jepang",
+   "arti": "seribu",
    "cat": "Umum",
    "bab": "bab1",
    "src": [
@@ -45196,7 +44965,7 @@
    "kata": "対策",
    "kana": "たいさく",
    "romaji": "taisaku",
-   "arti": "ukuran; persediaan",
+   "arti": "langkah penanggulangan",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -45306,9 +45075,9 @@
   {
    "id": "fy-2934",
    "kata": "立入",
-   "kana": "たちい",
-   "romaji": "tachii",
-   "arti": "masuk; pergi ke",
+   "kana": "たちいり",
+   "romaji": "tachiiri",
+   "arti": "memasuki (area)",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -45322,7 +45091,7 @@
    "kata": "労働",
    "kana": "ろうどう",
    "romaji": "roudou",
-   "arti": "tenaga kerja manual; bekerja keras",
+   "arti": "kerja; tenaga kerja",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -45336,7 +45105,7 @@
    "kata": "有害",
    "kana": "ゆうがい",
    "romaji": "yuugai",
-   "arti": "berbahaya; ↔HarmLess",
+   "arti": "berbahaya",
    "cat": "Umum",
    "bab": "bab2",
    "src": [
@@ -45392,7 +45161,7 @@
    "kata": "終了後",
    "kana": "しゅうりょうご",
    "romaji": "shuuryougo",
-   "arti": "setelah akhir (sesuatu); pos-",
+   "arti": "setelah selesai",
    "cat": "Umum",
    "bab": "bab3",
    "src": [
@@ -45482,7 +45251,7 @@
    "kata": "製品",
    "kana": "せいひん",
    "romaji": "seihin",
-   "arti": "barang manufaktur; barang jadi",
+   "arti": "produk",
    "cat": "Umum",
    "bab": "bab4",
    "src": [
@@ -45510,7 +45279,7 @@
    "kata": "主要",
    "kana": "しゅよう",
    "romaji": "shuyou",
-   "arti": "ketua; utama",
+   "arti": "utama",
    "cat": "Umum",
    "bab": "bab5",
    "src": [
@@ -45552,7 +45321,7 @@
    "kata": "門",
    "kana": "もん",
    "romaji": "mon",
-   "arti": "Gerbang",
+   "arti": "gerbang",
    "cat": "Umum",
    "bab": "bab5",
    "src": [
@@ -45593,9 +45362,9 @@
   {
    "id": "fy-2954",
    "kata": "地形",
-   "kana": "けい",
-   "romaji": "kei",
-   "arti": "medan; Fitur Geografis",
+   "kana": "ちけい",
+   "romaji": "chikei",
+   "arti": "medan; bentuk tanah",
    "cat": "Umum",
    "bab": "bab7",
    "src": [
@@ -45637,7 +45406,7 @@
    "kata": "興奮",
    "kana": "こうふん",
    "romaji": "koufun",
-   "arti": "Kegembiraan yang intens",
+   "arti": "kegembiraan meluap; rangsangan",
    "cat": "Umum",
    "bab": "bab8",
    "src": [
@@ -45679,7 +45448,7 @@
    "kata": "日",
    "kana": "ひ",
    "romaji": "hi",
-   "arti": "hari; hari -hari",
+   "arti": "hari; matahari",
    "cat": "Umum",
    "bab": "bab10",
    "src": [
@@ -45693,7 +45462,7 @@
    "kata": "設定",
    "kana": "せってい",
    "romaji": "settei",
-   "arti": "pendirian; penciptaan",
+   "arti": "pengaturan; setelan",
    "cat": "Umum",
    "bab": "bab11",
    "src": [
@@ -45735,7 +45504,7 @@
    "kata": "冷蔵",
    "kana": "れいぞう",
    "romaji": "reizou",
-   "arti": "penyimpanan dingin; pendinginan",
+   "arti": "pendinginan (chiller)",
    "cat": "Umum",
    "bab": "bab11",
    "src": [
