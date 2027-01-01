@@ -5,9 +5,9 @@
  *   jauh   (60) : satu kotak berwarna dinding & atapnya
  * THREE.LOD hanya MEMILIH levelnya. Yang digambar tetap satu mesh dengan satu bahan (1 draw call): indeksnya disusun ulang saat ada level berubah.
  * Mesh asli disembunyikan, bukan dibuang: tabrakan (padat di main-jalan.js) tetap memakai bentuk penuhnya. */
-import { THREE } from "./main-mesin.js?v=20270113d";
+import { THREE } from "./main-mesin.js?v=20270114tp";
 
-export const JARAK = { sedang: 25, jauh: 60 };
+export const JARAK = { sedang: 25, jauh: 45 };   // jarak pandang main-petak.js 60: kotaknya harus mulai di dalam kabut
 const HISTERESIS = .08;        // baru kembali ke detail sesudah 8% lebih dekat, supaya tidak berkedip di batas
 const BESAR = 1;               // diagonal bagian (satuan) yang masih digambar di level sedang
 const MAKS_LEBAR = 9;          // bagian yang berdekatan digabung jadi satu bangunan selama tidak lebih lebar dari ini
@@ -56,7 +56,7 @@ export function buatLOD(asal) {
     const jauh = kotakkan ? kotak(B) : B.gedung ? sedang : indeks(B.isi.filter(b => diag(b) >= 1.5));
     const lod = new THREE.LOD(), c = B.k.getCenter(new THREE.Vector3()), r = Math.hypot(u.x, u.z) / 2;   // jarak dihitung dari tepi bangunan, bukan tengahnya
     lod.position.copy(c); lod.addLevel(new THREE.Object3D(), 0); lod.addLevel(new THREE.Object3D(), JARAK.sedang + r, HISTERESIS); lod.addLevel(new THREE.Object3D(), JARAK.jauh + r, HISTERESIS);
-    return { lod, level: [penuh, sedang, jauh], kini: -1, gedung: !!B.gedung };
+    return { lod, r, level: [penuh, sedang, jauh], kini: -1, gedung: !!B.gedung };
   });
 
   /* luas bidang yang menghadap ke atas (diproyeksikan ke tanah) minimal 85% tapaknya: rumah dan kios beratap, pohon dan tiang tidak */
@@ -100,27 +100,32 @@ export function buatLOD(asal) {
   const grup = new THREE.Group(); grup.add(mesh); for (const k of kelompok) { k.lod.autoUpdate = false; grup.add(k.lod); }   // level diatur ubah(), bukan renderer
 
   /** panggil tiap bingkai; true = ada bangunan yang berganti level */
-  function ubah(kam) {
+  function ubah(kam, mata) {
     let beda = false;
-    for (const k of kelompok) { k.lod.update(kam); const l = k.lod.getCurrentLevel(); if (l !== k.kini) { k.kini = l; beda = true; } }
+    if (mata) _f.setFromProjectionMatrix(_m.multiplyMatrices(mata.projectionMatrix, mata.matrixWorldInverse));
+    for (const k of kelompok) {
+      k.lod.update(kam);
+      /* di luar jarak pandang kamera (mata.far): tidak digambar sama sekali */
+      _s.center.setFromMatrixPosition(k.lod.matrixWorld); _s.radius = k.r + 6;
+      const luar = mata && !_f.intersectsSphere(_s), l = luar ? 3 : k.lod.getCurrentLevel();
+      if (l !== k.kini) { k.kini = l; beda = true; }
+    }
     if (!beda) return false;
-    let o = 0; for (const k of kelompok) { buf.set(k.level[k.kini], o); o += k.level[k.kini].length; }
+    let o = 0; for (const k of kelompok) { const a = k.level[k.kini]; if (a) { buf.set(a, o); o += a.length; } }
     gb.setDrawRange(0, o); ib.clearUpdateRanges(); ib.addUpdateRange(0, o); ib.needsUpdate = true; return true;
   }
   const jumlah = (l) => kelompok.reduce((a, k) => a + k.level[l].length / 3, 0);
   return { mesh, grup, ubah, dipakai: () => gb.drawRange.count / 3, info: { bangunan: bangunan.length, petak: petak.size, segitiga: [jumlah(0), jumlah(1), jumlah(2)] } };
 }
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _k = new THREE.Box3();
+const _f = new THREE.Frustum(), _m = new THREE.Matrix4(), _s = new THREE.Sphere(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _k = new THREE.Box3();
 
 /** pasang di peta luar: mesh asli disembunyikan, versi LOD mengikuti kamera. Matikan untuk membandingkan: localStorage "shirose-dunia-lod" = "0" */
 export function pasangLOD(S, P, pemain) {
   if (localStorage.getItem("shirose-dunia-lod") === "0") return null;
   const t0 = performance.now(), asal = P.grup.children[0], L = buatLOD(asal); L.info.ms = Math.round(performance.now() - t0); asal.visible = false; P.grup.add(L.grup);
-  /* kabut mulai sedikit lebih dekat supaya pergantian ke kotak tersamar; yang dekat kamera tidak terkena */
-  if (S.scene.fog && S.scene.fog.near === 70) S.scene.fog.near = 50;
   /* jarak dihitung dari titik paling jauh 9 satuan dari pemain ke arah kamera: di mode Atas kameranya tinggi,
    * tapi yang di sekitar pemain tetap harus detail penuh */
   const acuan = { matrixWorld: new THREE.Matrix4(), zoom: 1 }, t = new THREE.Vector3();
-  S.tiap(() => { t.subVectors(S.kam.position, pemain.position); if (t.length() > 9) t.setLength(9); acuan.matrixWorld.setPosition(t.add(pemain.position)); if (L.ubah(acuan)) S.r.shadowMap.needsUpdate = true; });
+  S.tiap(() => { t.subVectors(S.kam.position, pemain.position); if (t.length() > 9) t.setLength(9); acuan.matrixWorld.setPosition(t.add(pemain.position)); if (L.ubah(acuan, S.kam)) S.r.shadowMap.needsUpdate = true; });
   S.lod = L; return L;
 }
