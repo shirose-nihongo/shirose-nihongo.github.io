@@ -1,7 +1,7 @@
 /* MAIN · FOTO — studio foto Dunia: karakter pemain benar-benar berdiri di peta 3D, lalu dipotret dengan kamera perspektif yang dibidikkan ke tempat ikoniknya.
  * Sudut kamera tiap tempat ada di js/dunia-sudut.js (dicari & diperiksa dengan tools/foto-sudut.mjs). Dipakai js/dunia-selfie.js. */
 import { THREE, V, buka3D, jepit } from "./main-mesin.js?v=20270102c";
-import { dunia } from "./main-wahana.js?v=20270102c";
+import { dunia } from "./main-wahana.js?v=20270114g";
 
 const RAD = Math.PI / 180, RASIO = .8, SK = .72, MATA = 1.72, JAUH = 1.4;   // SK = ukuran pemain di peta 3D (sama dengan main-jalan.js); MATA = tinggi lensa dari tanah: sedikit di bawah mata karakter
 /* gaya: selfie (HP di tangan sendiri) atau difotokan teman dari jauh (badan utuh, kaki menapak). sisi = tempat karakter di foto */

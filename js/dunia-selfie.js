@@ -74,7 +74,7 @@ export function pasangSelfie(DN, { root, W, latar, peta, tiga, kar, svg, nama, l
   const bukaStudio = async (el) => {
     const M = await import("./main-mesin.js?v=20270102c"), o = tiga?.(); if (!o || !M.bisa3D()) return null;
     const wadah = document.createElement("div"); wadah.className = "dn-studio"; el.append(wadah);
-    const F = await import("./main-foto.js?v=20270102c"), T = await F.studio(wadah, { ...o, kar: kar() }); return { ...T, GAYA: F.GAYA, ruang: F.ruangan };
+    const F = await import("./main-foto.js?v=20270114g"), T = await F.studio(wadah, { ...o, kar: kar() }); return { ...T, GAYA: F.GAYA, ruang: F.ruangan };
   };
   const namaFile = () => `shirose-${W().scene}.jpg`;
   const jepret = async () => {

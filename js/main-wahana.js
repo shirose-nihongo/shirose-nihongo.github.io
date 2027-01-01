@@ -1,6 +1,7 @@
 /* MAIN · WAHANA — kendaraan & wahana yang dikendalikan sendiri di dalam model asli peta Dunia (assets/dunia/3d, tools/dunia-kyoto/ekspor3d.py).
  * kendara: perahu, angsa kayuh, mobil, sepeda, becak (kumpulkan huruf kana sampai jadi kata); lintas: dua roller coaster; putar: komidi, cangkir, roket, bianglala.
  * Tombol 👁 menukar sudut pandang orang pertama ↔ ketiga. info.boleh(x%, y%) = kisi tabrakan peta yang sama dengan saat berjalan. */
+import { pasangLOD } from "./main-lod.js?v=20270114g";
 import { THREE, V, acak, bola, bubut, bunyi, campur, cat, dariPersen, donat, furi, gugus, jepit, kaca, kanvas, kePersen, kotak, kumpul, licin, model, papan, peta, pilihAcak, pipa, pisah, ruang, tabung, teks, ucapkan } from "./main-mesin.js?v=20270102c";
 import { LANGIT, musimKini, udara } from "./main-musim.js?v=20270113b";
 
@@ -31,7 +32,10 @@ export async function dunia(S, nama, opsi = {}) {
   const kub = new THREE.Mesh(new THREE.SphereGeometry(640, 32, 24), new THREE.MeshBasicMaterial({ map: lg.tex, side: THREE.BackSide, fog: false, depthWrite: false })); sc.add(kub); sc.fog = new THREE.Fog(L[3], neraka ? 40 : 70, neraka ? 200 : 330);
   S.langit.color.set(m ? "#8fa4e8" : "#ffffff"); S.langit.groundColor.set(m ? "#3a3f66" : "#c3c8cf"); S.langit.intensity = m ? 1.15 : 1.35; S.surya.color.set(m ? "#b9ccff" : "#fff1dd"); S.surya.intensity = m ? .9 : 2.3; S.tepi.intensity = m ? .5 : .35; sc.environmentIntensity = m ? .25 : .35;
  
-  const P = nama ? await peta(nama, { malam: m, musim, hemat: S.info.hemat, ...opsi }) : null; if (P) sc.add(P.grup); if (opsi.luas) { sc.fog.near = 120; sc.fog.far = 560; }
+  const P = nama ? await peta(nama, { malam: m, musim, hemat: S.info.hemat, ...opsi }) : null; if (P) sc.add(P.grup);
+  /* LOD dipasang pada bingkai pertama: sesudah pemanggil selesai memotong mesh (mis. roda bianglala) */
+  if (P && !opsi.tanpaLOD) { let siap = false; S.tiap(() => { if (!siap) { siap = true; pasangLOD(S, P); } }); }
+  if (opsi.luas) { sc.fog.near = 120; sc.fog.far = 560; }
   if (neraka) { S.langit.color.set("#ffc9a8"); S.langit.groundColor.set("#a33a22"); S.langit.intensity = .95; S.surya.color.set("#ffb98a"); S.surya.intensity = 1.35; S.tepi.color.set("#ff6a3a"); S.tepi.intensity = 1.4; }
   else { const u = udara(sc, musim, { malam: m, hemat: S.info.hemat }); S.tiap((dt) => u(dt, S.kam.position)); }
   const D = { P, kubah: kub, cakrawala: L[2], ikut(p) { S.surya.target.position.copy(p); S.surya.position.set(p.x - 42, p.y + 72, p.z + 48); kub.position.copy(S.kam.position); if (P?.laut) { const nm = P.laut.material.normalMap; nm.offset.x += .0006; nm.offset.y += .0004; } } };
