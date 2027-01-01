@@ -1,0 +1,14 @@
+// Pemilih mode Dunia tanpa browser: hanya Peta dan 3D Belakang, berpindah dengan benar. node tools/test-dunia-mode.mjs
+import { pasangMode } from "../js/dunia-mode.js";
+let gagal = 0; const ok = (y, n) => { console.log((y ? "ok - " : "GAGAL: ") + n); if (!y) gagal++; };
+const html = [], w = { scene: "sendagi", tiga: null };
+const DN = { tutupDlg() {}, segar3D() {}, async mode3D() { w.tiga = w.tiga ? null : { sudut: () => "belakang" }; } };
+pasangMode(DN, { root: () => ({ insertAdjacentHTML: (_, h) => html.push(h) }), W: () => w, ada3D: (id) => id === "sendagi" });
+DN.pilihMode(); const isi = html.at(-1);
+ok((isi.match(/DN\.pakaiMode/g) || []).length === 2 && !/3D Mata|Sepeda|Immerse|3D Atas/.test(isi.replace(/mode-\w+\.webp/g, "")), "menu cuma Peta dan 3D Belakang");
+ok(/class="kini"[^>]*pakaiMode\('peta'\)/.test(isi), "di peta 2D, Peta yang ditandai");
+await DN.pakaiMode("belakang"); ok(w.tiga?.sudut() === "belakang", "pilih 3D Belakang dari Peta");
+await DN.pakaiMode("belakang"); ok(!!w.tiga, "pilih mode yang sama tidak menutup 3D");
+await DN.pakaiMode("peta"); ok(!w.tiga, "kembali ke Peta");
+w.scene = "kamar"; DN.pilihMode(); ok((html.at(-1).match(/DN\.pakaiMode/g) || []).length === 1, "tempat tanpa 3D: hanya Peta");
+process.exit(gagal ? 1 : 0);
