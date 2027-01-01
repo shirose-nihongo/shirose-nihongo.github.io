@@ -42,4 +42,15 @@ function hitungAkses(s, paket, hari, now) {
   };
 }
 /*/AKSES*/
-export { kunciPaket, hitungAkses, HABIS_KOSONG };
+/* Guru mengatur paket dari dashboard: yang dicentang = paket yang aktif. Paket yang dicentang diperpanjang persis seperti
+   membeli (hitungAkses), paket yang tidak dicentang ditutup. akses = { aksesLevel, aksesJft, aksesSswBidang } lengkap true/false. */
+function aturPaketGuru(s, akses, hari, now) {
+  const r = hitungAkses(s, akses, hari, now), pilih = new Set(kunciPaket(akses)), aktif = {};
+  for (const [k, t] of Object.entries(r.aksesSampai)) if (pilih.has(k)) aktif[k] = t;
+  const aksesLevel = {}; for (const l of ["n5", "n4", "n3", "n2", "n1"]) aksesLevel[l] = (akses.aksesLevel || {})[l] === true;
+  const aksesSswBidang = {}; for (const [k, v] of Object.entries(akses.aksesSswBidang || {})) aksesSswBidang[k] = v === true;
+  const t = Object.values(aktif);
+  return { aksesSampai: aktif, aksesHabis: t.length ? Math.min(...t) : HABIS_KOSONG, memberSampai: t.length ? Math.max(...t) : now + hari * 86400000,
+    aksesLevel, aksesJft: akses.aksesJft === true, aksesSswBidang, aksesSsw: Object.values(aksesSswBidang).some(Boolean) };
+}
+export { kunciPaket, hitungAkses, aturPaketGuru, HABIS_KOSONG };

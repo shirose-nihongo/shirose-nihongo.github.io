@@ -15,6 +15,7 @@
    ============================================================ */
 
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { aturPaketGuru } from "./akses-paket.js?v=20270102p";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import {
   getAuth, onAuthStateChanged,
@@ -2394,6 +2395,23 @@ export async function setMembership(uid, paket) {
   }
   await updateDoc(ref, upd);
   return { ...mf };
+}
+
+/** Guru: atur paket akun siswa yang sudah ada — akses (JLPT / JFT / SSW per bidang) + durasi sekaligus.
+ *  Sama seperti aktivasi bayar DOKU: akses diganti dengan pilihan ini, durasi ditambahkan ke sisa hari. */
+export async function aturPaketSiswa(uid, { paket, akses }) {
+  if (!userIsGuru()) throw new Error("Hanya guru/moderator");
+  if (!MEMBER_HARI[paket]) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau 1 tahun");
+  const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
+  if ((sn.data().role || "student") !== "student") throw new Error("Hanya untuk akun siswa");
+  const sb = {}; Object.keys(akses?.aksesSswBidang || {}).forEach(k => sb[k] = !!akses.aksesSswBidang[k]);
+  const pilih = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSswBidang: sb };
+  if (!Object.values(pilih.aksesLevel).some(Boolean) && !pilih.aksesJft && !Object.values(sb).some(Boolean)) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
+  // Masa aktif per paket, sama dengan server bayar DOKU (js/akses-paket.js).
+  const ak = aturPaketGuru(sn.data(), pilih, MEMBER_HARI[paket], Date.now());
+  const upd = { ...ak, memberPaket: paket, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField(), kosong: false };
+  await updateDoc(ref, upd);
+  return { ...ak, memberPaket: paket, status: "aktif", kelas: upd.kelas, kosong: false };
 }
 
 /** Aktifkan / nonaktifkan akun (akun nonaktif tidak bisa login & ditolak Rules). */
