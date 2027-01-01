@@ -2,7 +2,7 @@
 
 Adegan ac01–ac60 (tema & dialog: `tools/kaiwa-ssw/src/`). Berkas grid: `ac-grid1` … `ac-grid15`.
 
-## ac-grid1 — ac01, ac02, ac03, ac04
+## ac-grid1 — ac01, ac02, ac03, ac04  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -13,7 +13,7 @@ bottom-left: housekeeper making a bed with fresh sheets, replacing towels and am
 bottom-right: staff serving breakfast buffet in a hotel dining room, refilling bread trays, guests choosing food. Situation: "Melayani sarapan di restoran hotel". Also draw these related items or actions clearly visible (as objects only, no text labels): ruang sarapan, prasmanan, piring, pengisian ulang, tambah, silakan santai.
 ```
 
-## ac-grid2 — ac05, ac06, ac07, ac08
+## ac-grid2 — ac05, ac06, ac07, ac08  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -24,7 +24,7 @@ bottom-left: guest checking out at the front desk paying with a credit card, rec
 bottom-right: staff guiding guests calmly down a staircase during an earthquake evacuation, emergency exit sign in the hall. Situation: "Gempa dan evakuasi tamu". Also draw these related items or actions clearly visible (as objects only, no text labels): gempa, evakuasi, pintu darurat, tenang, tangga, pemandu.
 ```
 
-## ac-grid3 — ac09, ac10, ac11, ac12
+## ac-grid3 — ac09, ac10, ac11, ac12  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -35,7 +35,7 @@ bottom-left: two hotel staff arranging flowers on a lobby table and straightenin
 bottom-right: two staff inspecting a hotel room with a checklist, one testing a TV remote and bedside lamp, the other checking the shower in the open bathroom, made bed, slippers and towels neatly arranged. Situation: "Mengecek kamar sebelum tamu masuk". Also draw these related items or actions clearly visible (as objects only, no text labels): kamar tamu, pemeriksaan, bohlam, remote, daftar periksa.
 ```
 
-## ac-grid4 — ac13, ac14, ac15, ac16
+## ac-grid4 — ac13, ac14, ac15, ac16  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -46,7 +46,7 @@ bottom-left: staff showing illustrated bath etiquette signs to a guest at the en
 bottom-right: two staff in kimono-style uniforms laying futon bedding in a tatami room, a low table with tea set, sliding shoji doors, folded yukata and pillows ready. Situation: "Menata futon dan layanan kamar tatami". Also draw these related items or actions clearly visible (as objects only, no text labels): kamar tatami, futon, tatami, bantal, menggelar.
 ```
 
-## ac-grid5 — ac17, ac18, ac19, ac20
+## ac-grid5 — ac17, ac18, ac19, ac20  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -57,7 +57,7 @@ bottom-left: two staff arranging a long breakfast buffet counter with steaming m
 bottom-right: staff clearing a hotel dining room: one stacking dishes on a trolley, another wiping tables, a third emptying a bin, remaining guests finishing coffee in the corner, buffet counters being covered. Situation: "Membersihkan ruang makan setelah sarapan". Also draw these related items or actions clearly visible (as objects only, no text labels): beres-beres, nampan, peralatan makan, mengelap, sampah.
 ```
 
-## ac-grid6 — ac21, ac22, ac23, ac24
+## ac-grid6 — ac21, ac22, ac23, ac24  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -68,7 +68,7 @@ bottom-left: doorman in white gloves opening the door of a taxi for a guest with
 bottom-right: receptionist looking at a computer screen showing room availability while a guest waits at the desk, key cards and a calendar, a luggage cart and other guests checking in behind. Situation: "Melayani tamu yang meminta perpanjangan menginap". Also draw these related items or actions clearly visible (as objects only, no text labels): memperpanjang menginap, kamar kosong, biaya, satu malam lagi, pengecekan.
 ```
 
-## ac-grid7 — ac25, ac26, ac27, ac28
+## ac-grid7 — ac25, ac26, ac27, ac28  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -79,7 +79,7 @@ bottom-left: housekeeper pushing a large linen cart through a service corridor t
 bottom-right: staff vacuuming a long hotel corridor carpet, stopping to let a guest pass with a bow, an elevator hall with plants and a floor lamp, a cleaning cart at the end of the corridor. Situation: "Membersihkan area umum dan lorong". Also draw these related items or actions clearly visible (as objects only, no text labels): koridor, area lift, asbak, karpet, penyedot debu.
 ```
 
-## ac-grid8 — ac29, ac30, ac31, ac32
+## ac-grid8 — ac29, ac30, ac31, ac32  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -90,7 +90,7 @@ bottom-left: staff sweeping fallen leaves at a ryokan entrance, another watering
 bottom-right: two housekeepers standing in a messy hotel room with scattered bottles, a stained carpet and an overturned trash bin, one taking a photo with a phone, cleaning supplies cart in the doorway. Situation: "Membersihkan kamar yang ditinggalkan dalam keadaan berantakan". Also draw these related items or actions clearly visible (as objects only, no text labels): berantakan, tempat sampah, noda, pembersihan khusus, laporan.
 ```
 
-## ac-grid9 — ac33, ac34, ac35, ac36
+## ac-grid9 — ac33, ac34, ac35, ac36  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -101,7 +101,7 @@ bottom-left: hotel lobby with staff kneeling beside a collapsed guest, another r
 bottom-right: staff showing a security guard a suspicious person on a CCTV monitor in a small security room, a key cabinet, radios and a floor plan on the wall, a corridor camera visible on screen. Situation: "Mencegah pencurian dan masuk tanpa izin". Also draw these related items or actions clearly visible (as objects only, no text labels): pencegahan kejahatan, orang mencurigakan, kamera pengawas, kunci, petugas keamanan.
 ```
 
-## ac-grid10 — ac37, ac38, ac39, ac40
+## ac-grid10 — ac37, ac38, ac39, ac40  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -112,7 +112,7 @@ bottom-left: split scene in one cell: receptionist at the front desk on an inter
 bottom-right: housekeeper pointing to a leaking ceiling in a hotel bathroom to a maintenance worker with a toolbox, a bucket catching drips, towels on the floor, a wet-floor sign at the door. Situation: "Melapor kerusakan fasilitas". Also draw these related items or actions clearly visible (as objects only, no text labels): kerusakan, perbaikan, AC, kebocoran air, petugas fasilitas.
 ```
 
-## ac-grid11 — ac41, ac42, ac43, ac44
+## ac-grid11 — ac41, ac42, ac43, ac44  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -123,7 +123,7 @@ bottom-left: guest filling a feedback card at a lounge table while a staff membe
 bottom-right: day-shift and night-shift receptionists at the front desk, one handing over a key ring and a handover notebook, the lobby lights dim with evening outside, a clock showing 9 pm. Situation: "Serah terima kunci dan barang antar-shift". Also draw these related items or actions clearly visible (as objects only, no text labels): kunci, serah terima, shift malam, shift siang, catatan.
 ```
 
-## ac-grid12 — ac45, ac46, ac47, ac48
+## ac-grid12 — ac45, ac46, ac47, ac48  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -134,7 +134,7 @@ bottom-left: receptionist politely explaining house rules with a pictogram sheet
 bottom-right: receptionist typing into a reservation system on a computer while the guest writes on a registration card at the desk, a printer, key cards, a passport scanner on the counter. Situation: "Mengecek in-out dan mencatat di sistem". Also draw these related items or actions clearly visible (as objects only, no text labels): sistem reservasi, input, daftar tamu, alamat, pengecekan.
 ```
 
-## ac-grid13 — ac49, ac50, ac51, ac52
+## ac-grid13 — ac49, ac50, ac51, ac52  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -145,7 +145,7 @@ bottom-left: training room where a trainer shows slides with a picture of a smil
 bottom-right: ryokan staff demonstrating how to wear a yukata to a guest in front of a mirror, folded obi and zori sandals on a tatami mat, a hanger with a kimono, a paper screen. Situation: "Memakai kimono dan etiket di ryokan". Also draw these related items or actions clearly visible (as objects only, no text labels): kimono, yukata, obi, sandal zori, cara berpakaian.
 ```
 
-## ac-grid14 — ac53, ac54, ac55, ac56
+## ac-grid14 — ac53, ac54, ac55, ac56  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
@@ -156,7 +156,7 @@ bottom-left: hotel staff in helmets gathered in a parking lot for an evacuation 
 bottom-right: receptionist warmly greeting a repeat guest by name, a customer profile card on screen, a welcome sweet on the counter, bellboy carrying the guest's bag, lobby flowers. Situation: "Merawat tamu VIP dan tamu tetap". Also draw these related items or actions clearly visible (as objects only, no text labels): pelanggan tetap, kesukaan, catatan, permintaan kamar, memanggil dengan nama.
 ```
 
-## ac-grid15 — ac57, ac58, ac59, ac60
+## ac-grid15 — ac57, ac58, ac59, ac60  ✅ foto sudah ada
 
 ```
 One high-resolution 4:3 landscape image divided into an exact 2x2 grid of FOUR separate illustrations of equal size, separated by thin white lines. Each cell contains exactly ONE scene, a full 4:3 composition, nothing overlapping between cells.
