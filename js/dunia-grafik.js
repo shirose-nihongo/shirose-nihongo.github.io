@@ -25,3 +25,17 @@ export function pantau(kini) {
   simpan(OTO, URUT[i - 1]); return true;
 }
 export const ulangPantau = () => { mulai = 0; };
+
+/* Pengaman force close: selama Dunia tampil, ada tanda di penyimpanan. Tanda dihapus saat keluar, ditutup, atau app disembunyikan.
+ * Kalau tanda masih ada saat modul dimuat lagi, sesi lalu mati mendadak (biasanya RAM habis): mutu otomatis langsung ke Hemat. */
+const JALAN = K + "-jalan";
+let aktif = false;
+const tandai = () => { if (aktif && !document.hidden) simpan(JALAN, "1"); else simpan(JALAN, ""); };
+export const turunkanKeHemat = () => { if (pilihan() === "oto") simpan(OTO, "hemat"); };
+export const jaga = (ya) => { aktif = ya; tandai(); };
+if (baca(JALAN)) { turunkanKeHemat(); simpan(JALAN, ""); }
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("visibilitychange", tandai);
+  addEventListener("pagehide", () => simpan(JALAN, ""));
+  addEventListener("pageshow", tandai);
+}
