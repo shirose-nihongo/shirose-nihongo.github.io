@@ -422,7 +422,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
     const cs = w.scene + "-" + s.j;   // cutscene komik POV (js/dunia-cutscene.js), kalau sudah dibuat untuk aksi ini
     if (!sudahCs && adaCutscene(cs)) { putarCutscene(cs).then(() => DN.aksiKu(n, true)); return; }
     if (s.j === "lampu") { DN.tutupDlg(); if (bisa3D() && kar) w.dialog = "aksi"; if (!main3D({ ...s, padam: !mati.has(w.scene) }, me, () => { w.dialog = null; lampu(s); })) lampu(s); return; }
-    const J = JENIS[s.j]; if (J.panggil) { DN.tutupDlg(); DN[J.panggil]?.(); return; }
+    const J = JENIS[s.j]; if (J.panggil) { DN.tutupDlg(); DN[J.panggil]?.(s); return; }
     selesai(); DN.tutupDlg();
     aktif = { s, J, me, px: w.pos.x, py: w.pos.y, scene: w.scene, jam: [], iv: [] };
     w.dialog = "aksi"; me.classList.remove("jalan", "flip");

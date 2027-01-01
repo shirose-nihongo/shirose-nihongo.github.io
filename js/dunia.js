@@ -41,7 +41,7 @@ const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg 
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
 import * as Grafik from "./dunia-grafik.js?v=20270112b";
 import { pasangRumah } from "./dunia-rumah.js?v=20270114a";   // tidur, masak, kartu profil
-import { pasangSelfie } from "./dunia-selfie.js?v=20270109f";   // selfie di tempat terkenal
+import { pasangSelfie } from "./dunia-selfie.js?v=20270114a";   // selfie di tempat terkenal
 import { NPC, WARGA, svgNpc, lawanNpc, karBusana, busanaAda, CEWEK_LAIN } from "./dunia-npc.js?v=20261240a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
@@ -1806,11 +1806,13 @@ const Hidup = pasangHidup(DN, { root, W: () => W, esc, suara: suaraSaya, suasana
 const Bandara = pasangBandara(DN, { root, W: () => W, esc, nama: namaSaya, suara: suaraSaya, SCENES, gambar: (id) => gambarPeta(SCENES[id]) });
 pasangMode(DN, { root, W: () => W, bersepeda, immerse, ada3D: (id) => !!PETA_3D[id] });
 const Belanja = pasangBelanja(DN, { root, W: () => W, esc, SCENES, suara: suaraSaya, kar: karSaya });
-pasangSelfie(DN, { root, W: () => W, latar: () => new URL(IMG("selfie/" + W.scene), location.href).href, peta: () => ({ src: gambarPeta(SCENES[W.scene]).replace("-kecil.webp", ".webp"), x: W.pos.x, y: W.pos.y, nama: SCENES[W.scene].nama, luar: !!SCENES[W.scene].luas }), kar: karSaya, svg: avatar, nama: namaSaya, level: levelSaya });
+/* busana beberapa warga peta ini, dipilih acak: penumpang wahana & orang lewat di foto */
+const temanDi = (id, n) => acak((SCENES[id].warga || WARGA.kerajaan).filter(n => lawanNpc(n).kar)).slice(0, n).map(n => busanaAda(n) ? karBusana(n, waktuBusana()) : lawanNpc(n).kar);
+pasangSelfie(DN, { root, W: () => W, latar: () => new URL(IMG("selfie/" + W.scene), location.href).href, peta: () => ({ src: gambarPeta(SCENES[W.scene]).replace("-kecil.webp", ".webp"), x: W.pos.x, y: W.pos.y, nama: SCENES[W.scene].nama, luar: !!SCENES[W.scene].luas }), tiga: () => { const id = W.scene, sc = SCENES[id]; return PETA_3D[id] && { peta: PETA_3D[id], ruang: !sc.luas, skala: !sc.luas ? SKALA_RUANG : id === "arena" ? SKALA_ARENA : 1, laut: /^(pelabuhan|pulau)/.test(id), malam: suasana().endsWith("-malam"), hemat: Grafik.tingkat() === "hemat", teman: sc.luas ? temanDi(id, 3) : [] }; }, kar: karSaya, svg: avatar, nama: namaSaya, level: levelSaya });
 pasangRumah(DN, { root, W: () => W, esc, S, nama: namaSaya, level: levelSaya, avatar });
 pasangKota(DN, { root, W: () => W, esc });
 const Aksi = pasangAksi(DN, { root, W: () => W, SCENES, KATA, bebas, gambar: (id) => SCENES[id] && gambarPeta(SCENES[id]), kar: karSaya, terhalang, malam: () => suasana().endsWith("-malam"), musim: () => suasana().split("-")[0],
-  teman: (id) => { const l = (SCENES[id].warga || WARGA.kerajaan).filter(n => lawanNpc(n).kar); return acak(l).slice(0, 5).map(n => busanaAda(n) ? karBusana(n, waktuBusana()) : lawanNpc(n).kar); } });
+  teman: (id) => temanDi(id, 5) });
 Hati = pasangHati(DN, { root, W: () => W, esc, nama: namaSaya, KATA, fb: akun, halangan: terhalang, tampil: () => tampil(), musim: () => suasana().split("-")[0] });
 
 export const DUNIA_ROUTES = { dunia: () => { setTimeout(() => window.DN && window.DN.mulai(), 0); return renderDunia(); } };

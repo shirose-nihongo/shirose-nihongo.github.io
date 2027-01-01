@@ -482,6 +482,7 @@ button.dn-koin{background:none;border:0;padding:0;box-shadow:none}
 .dn-dlg.dn-foto{position:fixed;inset:0;z-index:200;max-width:none;max-height:none;width:auto;margin:0;border-radius:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:12px;overflow:auto;background:rgba(10,14,40,.94);transform:none}
 .dn-foto #dn-foto{flex-basis:100%;text-align:center;color:#fff}
 .dn-foto img{display:block;margin:0 auto;width:min(100%,calc((100dvh - 170px) * .8),480px);aspect-ratio:4/5;border-radius:14px;background:#161b36;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:dn-jepret .5s}
+.dn-studio{position:fixed;left:-500px;top:0;width:270px;height:338px;overflow:hidden;pointer-events:none}
 .dn-foto.proses img{opacity:.35;animation:none}
 .dn-foto p:empty{display:none}
 @keyframes dn-jepret{from{filter:brightness(4)}to{filter:none}}
