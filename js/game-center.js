@@ -96,7 +96,7 @@ const lvBar = () => `<div class="gc-lv">${LV.map(l => `<button class="${l === lv
 
 /* ============================== hub ============================== */
 export async function renderGameHub() {
-  if (!SSWK) { try { SSWK = await import("./ssw-core.js?v=20261226b"); await SSWK.loadKelasAkses(); } catch (e) {} }
+  if (!SSWK) { try { SSWK = await import("./ssw-core.js?v=20270101c"); await SSWK.loadKelasAkses(); } catch (e) {} }
   if (mat === "ssw" && !bidangBuka(bid)) { const b0 = bidangSaya()[0]; if (b0) bid = b0[0]; else mat = "jlpt"; }   // pilihan lama yang belum/tidak lagi terbuka
   if (hanyaN5()) { mat = "jlpt"; lvl = "n5"; }
   musik("ruanggame");

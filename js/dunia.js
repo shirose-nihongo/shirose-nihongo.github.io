@@ -1216,7 +1216,7 @@ function masukScene(id, dariId) {
   }).catch(() => {});
   const tiga = mode3D() && PETA_3D[id] ? DN.buka3D().catch(() => {}) : null;   // terakhir dimainkan dalam mode 3D: langsung 3D lagi
   /* pelabuhan: bidang yang belum dibuka guru untuk akunmu diberi gembok (aturan akses sama dengan halaman SSW) */
-  if (id === "pelabuhan") import("./ssw-core.js?v=20261226b").then(async m => {
+  if (id === "pelabuhan") import("./ssw-core.js?v=20270101c").then(async m => {
     try { await m.loadKelasAkses(); } catch (e) {}
     if (!W || W.scene !== "pelabuhan") return;
     KAPAL.forEach(k => { if (!m.sswAllowed(k.ssw)) document.querySelector(`.dn-koin[data-s="${k.slug}"]`)?.classList.add("kunci"); });
@@ -1756,7 +1756,7 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270114c"), import("./main-mesin.js?v=20270114tp")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270114d"), import("./main-mesin.js?v=20270114tp")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();

@@ -9,7 +9,7 @@
  * Route: #profile, #profile/akses, #profile/nilai
  * Hanya MEMBACA data yang sudah ada (tidak mengubah aturan akses).
  * ===================================================================== */
-import { initSswCore, kaiwaUmumBoleh, sswAdaAkses, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261226b";
+import { initSswCore, kaiwaUmumBoleh, sswAdaAkses, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20270101c";
 
 const LOADERS = {};
 let C = null;   // { FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }
@@ -82,8 +82,9 @@ async function langgananHtml(bidang) {
   const warna = r.habis ? "rgba(248,113,113,.6)" : "rgba(16,185,129,.55)";
   return `<div style="text-align:left; border:1px solid ${warna}; border-radius:12px; padding:12px 14px; margin:12px 0; font-size:14px; line-height:1.5">
     <b style="display:block; margin-bottom:2px">💳 Langganan saya</b>
-    <div>${esc(window.teksLangganan(r))}</div>
-    <div>Akses: ${esc(r.akses.join(", ") || "diatur guru")}</div>
+    ${!r.perm && r.paket && r.paket.length
+      ? r.paket.map(p => `<div>${esc(p.nama)}: sampai ${esc(p.sampai)} <small style="color:var(--gray)">(${p.sisa} hari lagi)</small></div>`).join("")
+      : `<div>${esc(window.teksLangganan(r))}</div><div>Akses: ${esc(r.akses.join(", ") || "diatur guru")}</div>`}
     ${r.perm ? "" : `<button class="btn sm" style="margin-top:8px" data-open-pricing>${r.habis ? "Aktifkan lagi" : "Tambah masa aktif"}</button>`}
   </div>`;
 }
