@@ -6,19 +6,19 @@
  * ===================================================================== */
 import { labelId, papanNama, furi } from "./dunia-label.js?v=20270113b";
 import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20270113b";   // benda yang bisa diketuk
-import { lengkapi } from "./dunia-kosakata.js?v=20270113b";   // kartu untuk semua papan nama
+import { lengkapi } from "./dunia-kosakata.js?v=20270113c";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
 import { Musik } from "./musik.js?v=20261229gb1";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, pakai3D, GRID } from "./dunia-rintangan.js?v=20270111a";
-import { DEPAN } from "./dunia-kyoto.js?v=20270113b";   // benda depan dari model Blender
-import { LANGKAH } from "./dunia-langkah.js?v=20270113b";   // petak yang menghalangi jalan
+import { DEPAN } from "./dunia-kyoto.js?v=20270113c";   // benda depan dari model Blender
+import { LANGKAH } from "./dunia-langkah.js?v=20270113c";   // petak yang menghalangi jalan
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, LANGKAH);
 GRID.shinjuku = (x, y, t) => LANGKAH.shinjuku(x, y, t) && !(x > 80.9 && x < 82.1 && y > 33 && y < 47);   // gang sempit ke toko kamera di belakang
 GRID.ramen = (x, y, t) => LANGKAH.ramen(x, y, t) || (x > 24 && x < 76 && y < 38);   // dapur di belakang konter: hanya untuk kokinya
 /* Benda depan (pohon, torii, kios, lentera): potongan gambar peta yang digambar lagi di atas karakter bila kakinya di belakang benda (z-index = y × 10). */
-const VG = (n) => /^sendagi\/(ueno|kebun|ameyoko|tsukiji|ikebukuro|harajuku|odaiba|otemachi|ochanomizu)-/.test(n) ? "20270112a" : n.startsWith("sendagi/kerajaan-") ? "20270104a" : "20270102a";   // versi gambar: naikkan untuk peta yang dirender ulang saja
+const VG = (n) => /^sendagi\/(asakusa|shinjuku)-/.test(n) ? "tokyo7" : /^sendagi\/(ueno|kebun|ameyoko|tsukiji|ikebukuro|harajuku|odaiba|otemachi|ochanomizu)-/.test(n) ? "20270112a" : n.startsWith("sendagi/kerajaan-") ? "20270104a" : "20270102a";   // versi gambar: naikkan untuk peta yang dirender ulang saja
 const occ = (id) => (DEPAN[id] || []).map(([x, y, w, h, dasar], i) => {
   const g = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;z-index:${Math.round(dasar * 10)}`;
   if (!SCENES[id].bg.startsWith("sendagi/")) return `<img class="dn-occ" alt="" draggable="false" src="./assets/dunia/kyoto/${id}-${i}.webp?v=20270102a" style="${g}">`;
@@ -59,7 +59,7 @@ import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270113b";   // mode I
 import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270113b";
 import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi } from "./dunia-aksi.js?v=20270113b";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi } from "./dunia-aksi.js?v=20270113c";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -487,16 +487,16 @@ export const SCENES = {
     ],
   },
   asakusa: {
-    bg: "sendagi/asakusa", varian: "jam", ratio: "1344/756", luas: 2100, jumlah: 9, nama: "Asakusa · Kuil Sensoji", spawn: [26, 87], induk: "kerajaan", warga: WARGA.kerajaan,
+    bg: "sendagi/asakusa", varian: "jam", ratio: "1344/756", luas: 2100, jumlah: 9, nama: "Asakusa · Kuil Sensoji", spawn: [26, 89], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 18, y: 92, aksi: "kelas", label: "Halte bus", tanya: "Mau naik bus ke mana?", menu: bus("asakusa") },
-      { x: 50, y: 88, aksi: "info", polos: 1, label: "Kaminarimon 雷門", kata: [["とても大きいですね。", "Totemo ōkii desu ne.", "Besar sekali, ya."], ["門の前で写真を撮りましょう。", "Mon no mae de shashin o torimashō.", "Ayo foto di depan gerbang."]] },
-      { x: 50, y: 53, aksi: "info", label: "Jalan Nakamise 仲見世", kata: [["お土産を買いたいです。", "O-miyage o kaitai desu.", "Saya ingin beli oleh-oleh."], ["これは何ですか。", "Kore wa nan desu ka.", "Ini apa?"]] },
-      { x: 60, y: 33, aksi: "info", label: "Kuil Sensoji 浅草寺", kata: [["古いお寺ですね。", "Furui o-tera desu ne.", "Kuilnya tua, ya."], ["人がたくさんいます。", "Hito ga takusan imasu.", "Orangnya banyak."]] },
-      { x: 20, y: 44, aksi: "info", label: "Pagoda 五重塔", kata: [["あれは何ですか。", "Are wa nan desu ka.", "Yang di sana itu apa?"], ["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."]] },
-      { x: 35, y: 44, aksi: "info", label: "Ramalan おみくじ", kata: [["おみくじは百円です。", "O-mikuji wa hyaku-en desu.", "Kertas ramalannya seratus yen."], ["今日はいい日です。", "Kyō wa ii hi desu.", "Hari ini hari yang baik."]] },
-      { x: 75.6, y: 67, aksi: "info", label: "Toko senbei 煎餅", kata: [["せんべいはおいしいです。", "Senbei wa oishii desu.", "Senbei itu enak."], ["ここで食べてもいいですか。", "Koko de tabete mo ii desu ka.", "Boleh makan di sini?"]] },
-      { x: 65, y: 90, aksi: "info", label: "Becak Jepang 人力車", kata: [["いっしょに乗りましょう。", "Issho ni norimashō.", "Ayo naik bareng."], ["一時間いくらですか。", "Ichi-jikan ikura desu ka.", "Satu jam berapa?"]] },
+      { x: 42, y: 91, aksi: "info", polos: 1, label: "Kaminarimon 雷門", kata: [["とても大きいですね。", "Totemo ōkii desu ne.", "Besar sekali, ya."], ["門の前で写真を撮りましょう。", "Mon no mae de shashin o torimashō.", "Ayo foto di depan gerbang."]] },
+      { x: 42, y: 64, aksi: "info", label: "Jalan Nakamise 仲見世", kata: [["お土産を買いたいです。", "O-miyage o kaitai desu.", "Saya ingin beli oleh-oleh."], ["これは何ですか。", "Kore wa nan desu ka.", "Ini apa?"]] },
+      { x: 42, y: 31.5, aksi: "info", label: "Kuil Sensoji 浅草寺", kata: [["古いお寺ですね。", "Furui o-tera desu ne.", "Kuilnya tua, ya."], ["人がたくさんいます。", "Hito ga takusan imasu.", "Orangnya banyak."]] },
+      { x: 20.5, y: 47, aksi: "info", label: "Pagoda 五重塔", kata: [["あれは何ですか。", "Are wa nan desu ka.", "Yang di sana itu apa?"], ["とても高いですね。", "Totemo takai desu ne.", "Tinggi sekali, ya."]] },
+      { x: 29.5, y: 39, aksi: "info", label: "Ramalan おみくじ", kata: [["おみくじは百円です。", "O-mikuji wa hyaku-en desu.", "Kertas ramalannya seratus yen."], ["今日はいい日です。", "Kyō wa ii hi desu.", "Hari ini hari yang baik."]] },
+      { x: 27, y: 83, aksi: "info", label: "Toko senbei 煎餅", kata: [["せんべいはおいしいです。", "Senbei wa oishii desu.", "Senbei itu enak."], ["ここで食べてもいいですか。", "Koko de tabete mo ii desu ka.", "Boleh makan di sini?"]] },
+      { x: 65, y: 91.5, aksi: "info", label: "Becak Jepang 人力車", kata: [["いっしょに乗りましょう。", "Issho ni norimashō.", "Ayo naik bareng."], ["一時間いくらですか。", "Ichi-jikan ikura desu ka.", "Satu jam berapa?"]] },
     ],
   },
   haneda: {   // tujuan kapal Penerbangan di pelabuhan, juga bisa didatangi naik bus
@@ -1194,7 +1194,7 @@ function masukScene(id, dariId) {
       <span class="dn-nm dn-nm-me" id="nm-dn-me"><b>${esc(namaSaya())}</b><i>${jadiKing() ? "👑 KING SSW" : esc(levelSaya())}</i></span>
     </div></div>
     ${cuaca && cuaca !== "panas" ? `<div class="dn-cuaca dn-${cuaca}" aria-hidden="true"></div>` : ""}
-    ${["kerajaan", "ueno", "kebun", "ameyoko", "tsukiji", "ikebukuro", "harajuku", "odaiba", "otemachi", "ochanomizu"].includes(id) ? `<a class="dn-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data peta © OpenStreetMap contributors</a>` : ""}
+    ${["kerajaan", "ueno", "kebun", "ameyoko", "tsukiji", "ikebukuro", "harajuku", "odaiba", "otemachi", "ochanomizu", "asakusa", "shinjuku"].includes(id) ? `<a class="dn-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data peta © OpenStreetMap contributors</a>` : ""}
     <div class="dn-bar"><b>${esc(sc.nama)}</b><span style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn sm ghost" style="padding:5px 10px;min-height:32px;font-size:12px;" onclick="DN.peta3d()" aria-label="Buka peta Jepang">🗾</button>${CERITA_KOMIK[id] ? `<button type="button" class="btn sm ghost" style="padding:5px 10px;min-height:32px;font-size:12px;" onclick="DN.komik('${id}')" aria-label="Putar komik POV kota ini">🎬</button>` : ""}<button class="btn dn-hamb" aria-label="Pengaturan" onclick="DN.menu()">☰</button></span></div>
     <div class="dn-mini" id="dn-mini"><div class="dn-mini-peta" id="dn-mini-peta" data-r="${sc.ratio.split("/").reduce((a, b) => a / b)}" style="aspect-ratio:${sc.ratio.replace("/", " / ")};background-image:url('${bg}')">${sc.titik.map((t, i) => adaKotak(sc, t) ? `<button type="button" class="dn-mini-ttk" data-i="${i}" style="left:${t.x}%;top:${t.y}%" aria-label="${esc(labelId(t.nama || t.label))}"></button>` : "").join("")}<i class="dn-mini-me" id="dn-mini-me"></i><b class="dn-mini-flag" id="dn-mini-flag" hidden>🚩</b><div class="dn-mini-pop" id="dn-mini-pop" hidden></div></div>${TOMBOL_ZOOM}<small>Cubit atau + untuk memperbesar · ketuk kotak kuning atau tujuanmu · ketuk di luar untuk menutup</small></div>
     ${Hidup.tombol()}

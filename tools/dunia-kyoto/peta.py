@@ -44,7 +44,8 @@ from rakit import G, Tanah, kain, rng
 from sendagi import sekolah, sendagi, sudou
 from ueno import ueno
 from kebun import kebun
-from shibuya import shibuya, shinjuku
+from shibuya import shibuya
+from shinjuku import shinjuku
 
 
 def tepi_hutan(titik, jenis=("daun", "matsu", "daun")):

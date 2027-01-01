@@ -35,7 +35,7 @@ export const SERU_PETA = {
   "shinjuku": [["karaoke",43,51], ["pachinko",69,50], ["mobil",36.5,27], ["menari",50,48,{"t":"Joget di alun-alun bioskop"}], ["foto",73,30,{"t":"Foto kucing raksasa"}], ["makan",94,48,{"m":"🍜","t":"Makan ramen"}], ["gowes",97,53], ["gowes",5,66], ["gowes",66,28], ["rokok",38,96,{"bilik":1,"b":[38,97.5]}]],
   "tokyotower": [["gowes",32.5,93], ["foto",50,84,{"t":"Foto di huruf TOKYO"}], ["teh",69,66], ["teh",94,69], ["doa",21.5,56,{"tera":1}]],
   "akihabara": [["capit",13,61], ["karaoke",38,59], ["arkade",23,61], ["menari",50,91,{"t":"Joget di huruf AKIBA"}], ["gowes",32.5,93], ["rokok",60.5,92,{"bilik":1,"b":[60.5,93.5]}]],
-  "asakusa": [["dupa",64.5,43], ["teh",29,83], ["teh",73,83], ["foto",50,87,{"t":"Foto di Kaminarimon"}]],
+  "asakusa": [["dupa",42,43], ["teh",27,71], ["teh",73,83], ["foto",46,93,{"t":"Foto di Kaminarimon"}]],
   "haneda": [["pesawat",79,69,{"t":"Terbang dari Haneda"}], ["mobil",63,87,{"t":"Nyetir taksi"}], ["kerja",63,75,{"t":"Kerja: angkut bagasi"}], ["foto",50,97,{"t":"Foto di papan bandara"}], ["rokok",92,71,{"bilik":1,"b":[92,72.5]}]],
   "nezu": [["gowes",41.5,76], ["foto",8,45,{"t":"Foto di terowongan torii"}], ["minum",39,69]],
   "yushima": [["gowes",75.4,90], ["gowes",29.5,89.5], ["makan",14.5,91,{"m":"🍜","t":"Makan ramen"}], ["teh",79,92]],
