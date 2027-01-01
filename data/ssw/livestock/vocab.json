@@ -5,7 +5,7 @@
    "kata": "ストレス",
    "kana": "ストレス",
    "romaji": "sutoresu",
-   "arti": "Stres: Kondisi ternak yang tersakiti secara mental.",
+   "arti": "stres (pada ternak)",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [
@@ -29,7 +29,7 @@
    "kata": "分娩間隔",
    "kana": "ぶんべんかんかく",
    "romaji": "bunbenkankaku",
-   "arti": "Calving periode: Jarak antara hari melahirkan sapi yang sudah >2x melahirkan, dengan hari melahirkan sebelumnya.",
+   "arti": "Calving interval: jarak antara hari melahirkan sapi yang sudah >2x melahirkan dengan hari melahirkan sebelumnya.",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [
@@ -98,7 +98,7 @@
    "kata": "餌付け",
    "kana": "えづけ",
    "romaji": "ezuke",
-   "arti": "Pemberian Umpan: Pemberian pakan ternak pertama kali pada anak binatang yang baru lahir, dengan mempergunakan susu afkir.",
+   "arti": "Pemberian pakan awal: pemberian pakan pertama pada anak ternak yang baru lahir, menggunakan susu pengganti.",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [
@@ -113,7 +113,7 @@
    "kata": "人工乳",
    "kana": "じんこうにゅう",
    "romaji": "jinkounyuu",
-   "arti": "Pakan ternak yang diberikan pada anak babi pada masa perawatan, terdapat susu afkir A yang diberikan selama bobot hingga 10 kg dan susu afkir B yang diberikan selama…",
+   "arti": "Susu pengganti (milk replacer) untuk anak babi pada masa perawatan; tipe A diberikan sampai bobot 10 kg, tipe B sesudahnya.",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [
@@ -143,7 +143,7 @@
    "kata": "育雛",
    "kana": "いくすう",
    "romaji": "ikusuu",
-   "arti": "Pelihara: Memelihara anak ayam yang baru menetas.",
+   "arti": "pemeliharaan anak ayam yang baru menetas",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [
@@ -203,7 +203,7 @@
    "kata": "グリット",
    "kana": "グリット",
    "romaji": "guritto",
-   "arti": "Grid: Kerikil kecil yang menggiling butiran yang ada di perut ayam.",
+   "arti": "Grit: kerikil kecil yang menggiling butiran di perut ayam.",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [
@@ -215,7 +215,7 @@
    "kata": "実用鶏",
    "kana": "じつようけい",
    "romaji": "jitsuyoukei",
-   "arti": "Ayam praktek: Disebut juga dengan ayam komersial. Varietas ayam yang hasil telur dan dagingnya tinggi, ayam yang umumnya populer.",
+   "arti": "Ayam komersial: varietas dengan hasil telur dan daging tinggi, umum dipelihara.",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [
@@ -263,19 +263,6 @@
    "src": [],
    "rb": [
     "本文|ほんぶん"
-   ]
-  },
-  {
-   "id": "ls-0056",
-   "kata": "間違",
-   "kana": "まちが",
-   "romaji": "machiga",
-   "arti": "salah, keliru",
-   "cat": "Kosakata tambahan",
-   "bab": "b1",
-   "src": [],
-   "rb": [
-    "間違|まちが"
    ]
   },
   {
@@ -1185,7 +1172,7 @@
    "kata": "三元豚",
    "kana": "さんげんぶた",
    "romaji": "sangenbuta",
-   "arti": "Metode pembuatan babi blaster dari 3 varietas atau 3 keturunan. Babi yang dibuat dengan mengawinkan jantan varietas ketiga pada babi indukan (betina) dua silangan.",
+   "arti": "Babi silangan tiga ras (sangenbuta): pejantan ras ketiga dikawinkan dengan induk hasil silangan dua ras.",
    "cat": "Istilah Jepang",
    "bab": "bab3",
    "src": [

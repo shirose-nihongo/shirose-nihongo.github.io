@@ -3,13 +3,14 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=tokyo8";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270113b";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20261208a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { rangka } from "./karakter-rangka.js?v=20270109f";
-import { furi } from "./dunia-label.js?v=tokyo8";
+import { furi } from "./dunia-label.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -235,6 +236,8 @@ export async function buka3D(info, main, pulang) {
   try {
     r = new THREE.WebGLRenderer({ antialias: !info.hemat, alpha: !!L, powerPreference: "high-performance" });
   } catch (e) { S.tutup(); throw e; }
+  /* GPU kehabisan memori: tutup panggungnya, jangan biarkan layar hitam, dan pakai mutu Hemat sesudahnya */
+  r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (!hidup) return; turunkanKeHemat(); S.tutup(); window.toast?.("HP-mu kehabisan memori grafis. Mutu diturunkan ke Hemat."); });
   S.r = r; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.shadowMap.enabled = !info.hemat; r.shadowMap.type = THREE.PCFSoftShadowMap;
   el.insertBefore(r.domElement, q(".mn-atas"));
   const scene = S.scene = new THREE.Scene(), kam = S.kam = new THREE.PerspectiveCamera(32, 1, .05, 900);
