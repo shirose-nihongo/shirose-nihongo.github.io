@@ -1,8 +1,8 @@
-"""Odaiba (お台場): pantai Odaiba Kaihin Koen dengan dek kayu, Rainbow Bridge putih melintasi teluk dengan gedung Tokyo di seberang,
-replika Patung Liberty di ujung barat pantai, gedung stasiun TV berbola (nama rekaan) dan bianglala di timur, jalur kereta layang otomatis (nama rekaan) di depan.
+"""Odaiba (お台場), letaknya mengikuti denah asli (c) OpenStreetMap contributors, dilihat dari tenggara (atas gambar = barat laut, teluk dan Shibaura):
+Rainbow Bridge menapak di kanan lalu menyerong ke seberang, pulau benteng lama Daiba di depannya, pantai melengkung dengan Patung Liberty di ujung kiri,
+dua mal panjang di tepi pantai, jalur kereta layang otomatis, gedung stasiun TV berbola, lalu mal dengan robot raksasa di plazanya.
 
-Denah dipadatkan: atas = utara (teluk, Shibaura), kiri = barat (ujung jembatan, patung), kanan = timur (gedung TV, bianglala; bianglala aslinya lebih ke tenggara).
-Halte bus di kiri bawah (16, 91). Tanpa patung robot raksasa, tanpa logo asli."""
+Dipadatkan; nama usaha rekaan, robot rancangan sendiri, tanpa logo asli. Bianglala aslinya dibongkar tahun 2022; dipertahankan karena jadi wahana permainan."""
 import math
 
 import numpy as np
@@ -11,10 +11,18 @@ import benda as b
 import pelabuhan as teluk
 import rakit
 import sendagi as kota
-from rakit import Tanah, bahan, dunia, rng
+from rakit import Tanah, bahan, dunia, persen, rng
 from sendagi import pohon_musim
+import taman
 
-JY = 24.5      # garis jembatan (persen y)
+
+def W(X, Y):
+    """titik dunia -> persen"""
+    return persen((X, Y, 0))[:2]
+
+
+def cahaya(X, Y, z, daya, warna=(1, .78, .55)):
+    rakit.LAMPU.append((X, Y, z, daya, warna))
 
 
 def tiang_blok(g, titik, r=(.9, .7)):
@@ -23,23 +31,23 @@ def tiang_blok(g, titik, r=(.9, .7)):
 
 
 def jembatan_pelangi():
-    """jembatan gantung putih dua lantai; menapak di daratan kiri, lanjut keluar peta di kanan"""
-    xc = 50
-    g = rakit.G(xc, JY, kelas="hias")
-    X0, X1 = dunia(4, JY)[0] - dunia(xc, JY)[0], dunia(108, JY)[0] - dunia(xc, JY)[0]
-    A, B = X0 + (X1 - X0) * .27, X0 + (X1 - X0) * .66   # dua menara
-    zd, H, lebar = 6.4, 27, 6
+    """jembatan gantung putih dua lantai; menapak di daratan kanan, menyerong ke seberang lalu keluar peta di kiri"""
+    X, Y, yaw = 14, 47, 170
+    g = rakit.G(*W(X, Y), yaw, kelas="hias")
+    X0, X1 = -66, 112
+    A, B = -34, 40   # dua menara
+    zd, H, lebar = 6.4, 23, 6
     L = X1 - X0
     g.kotak("dakabu", (X0 + X1) / 2, 0, zd - 1.8, L, lebar - .6, 1.6)          # lantai bawah (rel + jalan kaki)
     g.kotak("jpputih", (X0 + X1) / 2, 0, zd - .2, L, lebar, .9)               # lantai atas (jalan tol)
     for a in np.arange(X0 + 1, X1, 2.2):   # rangka di antara lantai
         g.kotak("jpputih", a, -lebar / 2 + .1, zd - 1.9, .25, .2, 1.8), g.kotak("jpputih", a, lebar / 2 - .1, zd - 1.9, .25, .2, 1.8)
-    g.kotak("jpputih", (X0 + X1) / 2, -lebar / 2 + .1, zd - 1.9, L, .2, .3)
-    g.kotak("strip", (X0 + X1) / 2, -lebar / 2 - .02, zd + .5, L, .1, .2)
+    for s in (-1, 1):
+        g.kotak("jpputih", (X0 + X1) / 2, s * (lebar / 2 - .1), zd - 1.9, L, .2, .3), g.kotak("strip", (X0 + X1) / 2, s * (lebar / 2 + .02), zd + .5, L, .1, .2)
     for a in (A, B):   # menara: dua kaki, palang, kepala
         for s in (-1, 1):
             g.kotak("jpputih", a, s * 2.7, -1, 1.5, 1.3, H + 1)
-        for z in (zd - 2.6, 15, 22, H - 1.2):
+        for z in (zd - 2.6, 14, H - 1.2):
             g.kotak("jpputih", a, 0, z, 1.3, 6.6, 1.1)
         g.kotak("dakabu", a, 0, -1.4, 3.6, 8.4, 1.5)
         for s in (-1, 1):
@@ -52,13 +60,13 @@ def jembatan_pelangi():
         for x in np.arange(X0 + 2, X1, 2.4):
             if abs(x - A) > 1 and abs(x - B) > 1 and z_kabel(x) > zd + 1.3:
                 g.tabung("kabel", [(x, s * 2.7, zd + .7), (x, s * 2.7, z_kabel(x))], .06, 4)
-    g.kotak("beton2", X0 + 2.5, 1, -1, 9, 9, zd + .6)   # angkur di daratan barat
+    g.kotak("beton2", X0 + 2.5, 1, -1, 9, 9, zd + .6)   # angkur di daratan
     g.selesai()
-    X, Y = dunia(xc, JY)
-    for x in np.linspace(X0, X1, 9):
-        rakit.LAMPU.append((X + x, Y - 4, zd + 3, 900, (.85, .9, 1)))
-    for a in (A, B):
-        rakit.LAMPU.append((X + a, Y - 3, H - 4, 1200, (.9, .92, 1)))
+    c, q = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    for x in np.linspace(X0, X1 - 14, 8):
+        cahaya(X + x * c, Y + x * q - 4, zd + 3, 330, (.85, .9, 1))
+    for k, a in enumerate((A, B)):   # malam: menara bermandikan cahaya
+        cahaya(X + a * c, Y + a * q - 4, H - 4, 750, ((1, .35, .65), (.3, .6, 1))[k]), cahaya(X + a * c, Y + a * q - 4, 11, 500, ((1, .7, .3), (.3, 1, .6))[k])
 
 
 def liberty(x, y, s=1.15):
@@ -82,31 +90,117 @@ def liberty(x, y, s=1.15):
     rakit.LAMPU.append((X, Y - 3, 5, 900, (1, .82, .55))), rakit.LAMPU.append((X + 1, Y, 19 * s, 400, (1, .7, .3)))
 
 
-def gedung_tv(x, y):
-    """gedung stasiun TV: dua menara berkisi putih disambung jembatan udara, bola titanium di puncak (nama rekaan)"""
-    g = rakit.G(x, y)
-    w, d, H, celah = 10, 12, 24, 7
-    g.kotak("beton2", 0, d / 2, 0, 2 * w + celah + 2, d + 2, .4)
-    for c in (-(w + celah) / 2, (w + celah) / 2):
-        g.kotak("kacakota" if not rakit.MALAM else "kacatv", c, d / 2, .4, w - .6, d - .6, H)
-        for a in np.linspace(c - w / 2, c + w / 2, 6):
-            g.kotak("jpputih", a, -.1, .4, .45, .45, H + .3)
-            g.kotak("jpputih", c - w / 2, a - c + d / 2, .4, .45, .45, H + .3)
-        for z in np.arange(3, H + 1, 3):
-            g.kotak("jpputih", c, -.1, z, w + .4, .5, .45), g.kotak("jpputih", c - w / 2, d / 2, z, .5, d, .45)
-        g.kotak("jpputih", c, d / 2, H + .4, w + .6, d + .6, .6)
-    for z, l in ((8.5, 2), (14.5, 2), (20.5, 2.3)):   # jembatan udara
-        g.kotak("jpputih", 0, d / 2, z, celah + 1, d - 3, l), g.kotak("terang" if rakit.MALAM else "kacakota", 0, d / 2 - (d - 3) / 2 - .05, z + .5, celah, .1, l - 1)
-    g.kotak("jpputih", 0, d / 2, H - .4, celah + 1, d, .9)
-    g.gumpal("bola", 0, 2.5, H - 3.4, 4.6, 1, 0, 18)   # bola di antara menara
-    g.tiang("jpputih", 0, 2.5, H - 8.6, .5, 1.5)
-    # lobi: kaca dan papan nama
-    g.kotak("terang", 0, -.3, .4, celah + 2 * w - 2, .2, 3)
-    g.kotak("biru", 0, -.6, 3.6, 16, .4, 1.5), g.tulis("うみかぜテレビ", 0, -.85, 4.35, 1.05, "nasi", tebal=.02)
+def gedung_tv(X, Y):
+    """gedung stasiun TV: menara media (kanan) dan kantor (kiri) berkisi logam, tiga jembatan udara, bola titanium di kanan atas, tangga raksasa di muka (nama rekaan)"""
+    g = rakit.G(*W(X, Y))
+    d, H = 12, 24
+    g.kotak("beton2", 0, d / 2, 0, 42, d + 2, .4)
+    kaca = "kacatv" if rakit.MALAM else "kacakota"
+    g.kotak("tvputih", 0, d / 2, .4, 39, d, 4.4), g.kotak("terang", 0, -.1, .7, 37, .2, 3)   # badan bawah
+    for c, w in ((-13, 13), (14, 11)):
+        g.kotak(kaca, c, d / 2, 4.8, w - .6, d - .6, H - 4.4)
+        for a in np.linspace(c - w / 2, c + w / 2, 8):
+            g.kotak("tvputih", a, -.1, 4.8, .5, .5, H - 4.4)
+        for a in np.linspace(0, d, 6):
+            for e in (-1, 1):
+                g.kotak("tvputih", c + e * w / 2, a, 4.8, .45, .45, H - 4.4)
+        for z in np.arange(6.8, H + .5, 2.15):
+            g.kotak("tvputih", c, -.1, z, w + .7, .74, .42)
+            for e in (-1, 1):
+                g.kotak("tvputih", c + e * w / 2, d / 2, z, .7, d, .38)
+        for a in np.linspace(c - w / 2 + 1, c + w / 2 - 1, 7):   # jendela menyala
+            for z in np.arange(7.5, H - 1, 2.15):
+                if rng.random() < (.5 if rakit.MALAM else .08):
+                    g.kotak("terang", a, .12, z, 1.1, .2, 1.1)
+        g.kotak("tvputih", c, d / 2, H + .4, w + .6, d + .6, .7)
+    for z in (8, 13.6, 20.6):   # jembatan udara
+        g.kotak("tvputih", 1, d / 2, z, 17, 6, 2.2), g.kotak("terang" if rakit.MALAM else "kacakota", 1, d / 2 - 3.05, z + .5, 15, .1, 1.2)
+    for a in np.linspace(-5.4, 7.4, 5):
+        g.kotak("tvputih", a, 3.2, 4.8, .5, .5, H - 4.4), g.kotak("tvputih", a, d - 1, 4.8, .5, .5, H - 4.4)
+    g.kotak("tvputih", 1, d / 2, H - .3, 17, d - 3, .8)
+    g.gumpal("bola", 3.6, 1.6, H - 3.6, 4.7, 1, 0, 24), g.tabung("tvputih", [(3.6 + math.cos(t) * 4.75, 1.6 + math.sin(t) * 4.75, H - 3.6) for t in np.linspace(0, 2 * math.pi, 33)], .3, 6)
+    g.tiang("tvputih", -13, 6, H + 1, .35, 7, .1, 8), g.kotak("lampumerah", -13, 6, H + 8, .5, .5, .5)
+    # tangga raksasa dari plaza ke lantai atas
+    for i in range(14):
+        g.kotak("batumuda", -4, -7.6 + i * .55, .1, 9, .6, .35 + i * .34)
+    for a in (-8.7, .7):
+        g.tabung("logam", [(a, -7.8, 1.6), (a, 0, 6.4)], .14, 6)
+    g.kotak("biru", 12.5, -.5, 4.2, 13, .5, 2), g.tulis("うみかぜテレビ", 12.5, -.8, 5.2, 1.4, "nasi", tebal=.02)
     g.selesai()
-    X, Y = dunia(x, y)
-    for a, z, p in ((0, H - 3, 1600), (-8.5, 10, 900), (8.5, 10, 900), (0, 3, 1100)):
-        rakit.LAMPU.append((X + a, Y - 5, z, p, (1, .78, .55)))
+    for a, z, p in ((3, H - 2, 600), (-13, 12, 260), (14, 12, 260), (0, 4, 650)):
+        cahaya(X + a, Y - 6, z, p)
+
+
+def mal_pantai(X, Y, w, nama, warna, dinding):
+    """mal panjang di tepi pantai: teras kafe bertingkat menghadap dek, pintu kaca menghadap jalan"""
+    g = rakit.G(*W(X, Y))
+    d, h = 9, 7
+    g.kotak("dakabu", 0, d / 2, 0, w + .8, d + .8, .3), g.kotak(dinding, 0, d / 2, .3, w, d, h)
+    for z in (.6, 4.3):
+        g.kotak("terang", 0, -.06, z, w - 1.4, .2, 2.4)
+        for a in np.linspace(-w / 2 + .7, w / 2 - .7, int(w / 2.6)):
+            g.kotak(dinding, a, -.16, z, .45, .3, 2.5)
+    g.kotak("kacakota", 0, -.4, .3, 6, 1, h + 1.6), g.kotak("tvputih", 0, -.4, h + 1.9, 6.6, 1.4, .4)
+    for a in (-2, 0, 2):
+        g.kotak("tvputih", a, -.95, .3, .2, .1, h + 1.6)
+    g.kotak(warna, 0, -1, 3.1, w * .62, .4, 1.7), g.tulis(nama, 0, -1.25, 3.95, 1.25, "nasi", gemuk=.03)
+    g.kotak("dakterang", 0, d / 2, h + .3, w + .5, d + .5, .4)
+    for a in np.linspace(-w / 2 + 3, w / 2 - 3, 4):
+        if abs(a) > 3.4:
+            kota.ac(g, a, d * .62, h + .7)
+    for a in np.linspace(-w / 2 + 1.5, w / 2 - 1.5, 7):
+        g.gumpal("daunm", a, 1, h + 1, .6, .8, .12, 6)
+    g.selesai(), cahaya(X, Y - 5, 4, 1000)
+
+
+def mal_robot(X, Y):
+    """mal besar di belakang robot: dinding abu muda berpanel, layar lebar, pintu kaca tinggi"""
+    g = rakit.G(*W(X, Y))
+    w, d, h = 34, 12, 11
+    g.kotak("dakabu", 0, d / 2, 0, w + .8, d + .8, .3), g.kotak("beton2", 0, d / 2, .3, w, d, h)
+    for a in np.linspace(-w / 2 + 2, w / 2 - 2, 13):
+        g.kotak("beton3", a, -.08, 5.4, .16, .2, h - 5.2)
+    g.kotak("terang", 0, -.1, .5, w - 2, .2, 3.6)
+    for a in np.linspace(-w / 2 + 1, w / 2 - 1, 13):
+        g.kotak("logam", a, -.24, .3, .3, .3, 4)
+    g.kotak("tomat", 0, -.3, 4.4, w, .6, .5)
+    for a, t, m in ((-10.6, "ショッピング", "biru"), (10.6, "フードコート", "jingga")):
+        g.kotak(m, a, -.35, 6.4, 9.6, .5, 2.6), g.tulis(t, a, -.65, 7.7, 1.25, "nasi", gemuk=.03)
+    g.kotak("dakterang", 0, d / 2, h + .3, w + .5, d + .5, .5)
+    g.kotak("kacatv", 0, -.35, 4.9, 9.4, .6, h - 2.6), g.kotak("beton3", 0, -.3, h + 2.2, 10.4, 1, .5)   # kaca gelap di belakang robot
+    for a in (-3.1, 0, 3.1):
+        g.kotak("beton3", a, -.7, 4.9, .2, .1, h - 2.6)
+    for a in (-12, -7, 7, 12):
+        kota.ac(g, a, 7, h + .8)
+    g.selesai()
+    cahaya(X - 9, Y - 5, 5, 900), cahaya(X + 9, Y - 5, 5, 900)
+
+
+def robot(X, Y, s=1.0):
+    """robot putih raksasa bertanduk tunggal di atas panggung, rangka dalam menyala merah muda (rancangan sendiri)"""
+    g = rakit.G(*W(X, Y), 0, s, "occ", (3.6, 2.2))
+    k = g.kotak
+    k("beton3", 0, 0, 0, 9.6, 7, .7), k("tvputih", 0, 0, .7, 8.4, 5.8, .25), k("strip", 0, -3.55, .3, 9, .06, .16)
+    for a in (-1, 1):   # kaki
+        k("robot", a * 1.75, -.5, .95, 1.9, 3.2, .8), k("robotabu", a * 1.75, -1.7, .95, 1.5, 1, .55)
+        k("robot", a * 1.7, 0, 1.8, 1.8, 2, 3.3), k("nyalapink", a * 1.7, -1.03, 2.4, .32, .08, 2.3), k("robotabu", a * 1.6, 0, 5, 1.2, 1.4, .8)
+        k("robot", a * 1.6, -1, 4.7, 1.5, .5, 1.5), k("robot", a * 1.45, 0, 5.6, 1.7, 1.8, 2.6), k("nyalapink", a * 1.45, -.93, 6, .28, .08, 1.7)
+        k("robot", a * 1.5, -.9, 7.9, 1.5, .5, 1.5)   # pelindung pinggul
+        # bahu, lengan, tangan
+        k("robot", a * 3.7, 0, 11.2, 2, 2.2, 2.2), k("nyalapink", a * 3.7, -1.13, 11.9, 1.4, .08, .28), k("robotabu", a * 3.7, 0, 9.9, 1, 1.1, 1.4)
+        k("robot", a * 3.8, -.1, 7.2, 1.45, 1.6, 2.9), k("nyalapink", a * 3.8, -.93, 7.6, .25, .08, 2), k("robotabu", a * 3.8, -.1, 6.4, .9, 1, .9)
+        k("robotabu", a * 1.2, 1.5, 10.2, 1, 1, 3.2)   # pendorong punggung
+    k("robotabu", 0, 0, 7.9, 1.6, 1.5, 1.4), k("robot", 0, 0, 9, 2.4, 1.8, 1.1)
+    k("robot", 0, 0, 10, 4.9, 2.3, 2.8), k("robotabu", 0, -1.2, 10.9, 1.2, .2, 1.3), k("nyalapink", -1.5, -1.19, 11, .9, .08, .3), k("nyalapink", 1.5, -1.19, 11, .9, .08, .3)
+    k("kuningcat", 0, -1.3, 10.3, .7, .2, .4), k("nyalapink", 0, -.95, 9.2, .5, .1, .7)
+    k("robotabu", 0, 0, 12.8, .9, .9, .5), k("robot", 0, -.05, 13.2, 1.5, 1.6, 1.5), k("robotabu", 0, -.87, 13.4, .9, .1, .55), k("hijaumata", -.3, -.92, 14, .36, .08, .18), k("hijaumata", .3, -.92, 14, .36, .08, .18)
+    k("nyalapink", 0, -.93, 13.25, .5, .08, .14)
+    for a in (-1, 1):   # tanduk terbelah
+        g.mesh("kuningcat", [(a * .1, -.95, 14.3), (a * .25, -.95, 14.75), (a * 1.7, -.9, 16.4)], [(0, 1, 2), (2, 1, 0)])
+        k("robot", a * .85, 0, 13.6, .25, .9, .9)
+    k("robot", 0, 0, 14.7, .5, 1, .4)
+    g.selesai()
+    cahaya(X, Y - 7, 7, 420, (1, .8, .9)), cahaya(X, Y - 6, 15 * s, 170, (1, .5, .7))
 
 
 def rel_layang(y, x0, x1, z=7.4, stasiun_x=None, kereta_x=30):
@@ -196,68 +290,78 @@ def palem(x, y, s=1.0):
 def odaiba():
     kota.bahan_kota()
     m = rakit.MALAM
-    bahan("jpputih", "#f4f3ee" if not m else "#e8ecf6", .6, .03, nyala=0 if not m else .25), bahan("kabel", "#eeeeea" if not m else "#dfe9ff", .5, .02, nyala=0 if not m else .9)
+    bahan("jpputih", "#f4f3ee" if not m else "#e8ecf6", .6, .03, nyala=0 if not m else .05), bahan("tvputih", "#f4f3ee" if not m else "#dfe2ee", .6, .03), bahan("kabel", "#eeeeea" if not m else "#dfe9ff", .5, .02, nyala=0 if not m else .45)
     bahan("tembaga", "#6fae96", .7, .1), bahan("tembagatua", "#4f8c78", .7, .1), bahan("api", "#ffc54a", .5, 0, nyala=1.6 if m else .6)
     bahan("bola", "#c9ccd3", .22, .05, logam=.7), bahan("kacatv", "#3b5874", .2, .05), bahan("lampumerah", "#ff3b2a", .6, 0, nyala=2.4)
     bahan("kacakota", "#4f86ab", .12, .08), bahan("beton2", "#d6dade", .8, .04), bahan("beton3", "#bcc3ca", .8, .04), bahan("strip", "#c9f3ff", .6, 0, nyala=1.6 if m else .3)
     bahan("langit", "#8fc8ee", .5, .06), bahan("batangpalem", "#8a6a45", .9, .2), bahan("daunpalem", "#4d8f3a", .9, .2, .5)
+    bahan("robot", "#f3f4f6", .45, .05), bahan("robotabu", "#6c7480", .6, .1, logam=.2), bahan("nyalapink", "#ff5f9e", .5, 0, nyala=2.2 if m else .9), bahan("hijaumata", "#58ffb0", .5, 0, nyala=2.4)
+    taman.bahan_taman()
+    P = lambda *p: [W(*k) for k in p]
     t = Tanah("rumput")
-    t.poli("beton", [(-5, -5), (105, -5), (105, 12), (-5, 12)])                   # Shibaura di seberang
-    t.poli("air", [(-5, 12.5), (105, 12.5), (105, 35), (80, 35), (70, 37.5), (60, 39), (45, 39.5), (32, 39), (22, 37.5), (16, 34), (14, 26), (8, 21), (-5, 20)])
-    t.poli("tanah", [(15, 37), (22, 38.5), (32, 40), (45, 40.6), (60, 40), (70, 38.6), (76, 36.5), (80, 36), (82, 45), (15, 45)], 200)   # pantai pasir
-    t.poli("ubin", [(-5, 45), (105, 45), (105, 51), (-5, 51)])                    # dek tepi pantai
-    t.poli("beton", [(-5, 20.5), (8, 21.5), (14, 27), (15.5, 35), (15, 45), (-5, 45)])
-    t.poli("beton", [(80, 35.5), (105, 35.5), (105, 45), (80, 45)])
-    t.poli("ubin", [(58, 51), (98, 51), (98, 70), (58, 70)])                      # alun-alun gedung TV
-    t.jalan("ubin", [(10, 51), (14, 60), (22, 70)], 3.4), t.jalan("ubin", [(40, 51), (40, 70)], 3.4)
-    t.poli("ubin", [(-5, 68), (105, 68), (105, 86), (-5, 86)])                    # dek di bawah rel layang
-    t.poli("trotoar", [(-5, 86), (105, 86), (105, 105), (-5, 105)])
+    pantai = [(-130, 34), (-84, 30), (-66, 22), (-52, 17), (-30, 19), (-8, 22.5), (14, 23), (36, 20.5), (54, 17), (68, 17.5), (76, 25), (84, 40), (130, 44)]
+    t.poli("air", P(*pantai, (130, 92), (-130, 92)))
+    t.poli("beton", P((-130, 92), (130, 92), (130, 130), (-130, 130)))
+    t.poli("rumput", P((-130, 92), (130, 92), (130, 130), (-130, 130)), 0)
+    pasir = [(-52, 17), (-30, 19), (-8, 22.5), (14, 23), (36, 20.5), (54, 17), (54, 10), (-52, 10)]
+    t.poli("tanah", P(*pasir))   # pantai pasir
+    def petak(jenis, *q):   # rumput digambar paling bawah
+        t.poli(jenis, P(*q))
+    petak("ubin", (-100, 3), (110, 3), (110, 11), (-100, 11))   # dek kayu tepi pantai
+    petak("beton", (54, -60), (110, -60), (110, 18), (54, 18))
+    petak("ubin", (-60, -50.5), (-48, -50.5), (-48, 11), (-60, 11))   # promenade
+    petak("ubin", (-48, -50.5), (74, -50.5), (74, 3), (-48, 3))
+    petak("aspal", (-120, -13.5), (120, -13.5), (120, -20.5), (-120, -20.5))   # jalan di bawah rel
+    kota.garis_putus(t, P((-100, -17), (100, -17)))
+    from shibuya import zebra
+    zebra(t, W(-54, -20), W(-54, -14), 5), zebra(t, W(-13.5, -20), W(-13.5, -14), 4), zebra(t, W(28.4, -20), W(28.4, -14), 4)
+    petak("trotoar", (-120, -50), (120, -50), (120, -100), (-120, -100))
+    # pulau benteng lama
+    t.poli("air", P((24, 29), (42, 29), (42, 41), (24, 41)), 0), t.poli("rumput", P((24, 29), (42, 29), (42, 41), (24, 41)))
     t.bangun(3000)
 
     # kota Tokyo di seberang teluk
-    for i, x in enumerate(np.arange(1, 101, 7.4)):
-        teluk.menara(x, 7.5, 9, 6, (10, 13, 8, 12, 9.5, 14)[i % 6], ("beton2", "dindingputih", "langit", "krempucat", "beton3", "kacakota")[i % 6], 2 if i % 4 == 1 else 0)
-    for i, x in enumerate(np.arange(4., 100, 9)):
-        teluk.menara(x, 11.8, 8, 5, (7, 9, 6, 8.5)[i % 4], ("dindingputih", "beton3", "krem", "salem")[i % 4], 0)
+    for i, X in enumerate(np.arange(-98, 106, 12.5)):
+        teluk.menara(*W(X, 95), 9, 6, (10, 13, 8, 12, 9.5, 14)[i % 6], ("beton2", "dindingputih", "langit", "krempucat", "beton3", "kacakota")[i % 6], 2 if i % 4 == 1 else 0)
     jembatan_pelangi()
-    yakatabune(36, 32.5, .9, 4), yakatabune(58, 34, .9, -6), kapal_bus(78, 29, .85)
-    # daratan barat: ujung jembatan, pohon
-    for x, y in ((3, 30), (9, 38), (4, 41), (11, 31.5)):
-        b.pohon(x, y, pohon_musim("daun"), .8)
-    liberty(16.5, 47.5, 1.4)
-    # timur: bianglala dan gedung TV
+    # pulau Daiba: tanggul batu persegi, pohon pinus
+    g = rakit.G(*W(33, 29), kelas="solid")
+    for a, c, w, d in ((0, 0, 19, 1.2), (0, 12, 19, 1.2), (-9, 6, 1.2, 12), (9, 6, 1.2, 12)):
+        g.kotak("batu", a, c, -1, w, d, 2.2)
+    g.selesai()
+    for X, Y in ((27, 32), (38.5, 33), (30, 38), (36, 38.6)):
+        b.matsu(*W(X, Y), .62)
+    yakatabune(*W(-34, 32), .85, 6), yakatabune(*W(3, 33), .8, -8), kapal_bus(*W(-8, 43), .8)
+    liberty(*W(-65, 11), 1.25)
     teluk.bianglala(89, 44, 12)
-    gedung_tv(73, 64)
-    # dek pantai: palem, lampu, bangku
-    for x in (24, 38, 52, 66):
-        palem(x, 45.6, .95)
-    for x in (31, 45, 59):
-        b.bangku(x, 50)
-    for x, y in ((30, 42), (54, 42.4)):
-        b.payung(x, y)
-    teluk.lampu(8, 50.6), teluk.lampu(73, 50.6), teluk.lampu(96, 50.6)
-    # taman di antara dek dan rel
-    for x, y, j in ((4, 60, "sakura"), (27, 57, "daun"), (32, 64, "sakura"), (50, 57.5, "sakura"), (52, 64.5, "daun"), (6, 66, "daun"), (100, 64, "sakura")):
-        b.pohon(x, y, pohon_musim(j), .78)
-    for x, y in ((20, 55), (46, 55), (34, 55), (24, 66), (60, 56)):
-        b.semak(x, y, .85, "azalea")
-    for x in (30, 46):
-        b.bangku(x, 61)
-    rel_layang(73, -6, 106, stasiun_x=36, kereta_x=5)
+    # mal tepi pantai, rel, gedung TV, mal robot
+    mal_pantai(-31, -10, 29, "アクアモール", "biru", "krempucat"), mal_pantai(40, -10, 21, "シーサイドデッキ", "jingga", "dindingputih")
+    rel_layang(W(0, -25)[1], -8, 108, stasiun_x=W(-43, -25)[0], kereta_x=W(-18, -25)[0])
+    gedung_tv(7, -42), mal_robot(50, -42), robot(49, -51, .98)
+    # dek pantai
+    for X in (-46, -24, -2, 20, 46):
+        palem(*W(X, 11), .85)
+    for X in (-35, -13, 9, 33):
+        b.bangku(*W(X, 5))
+    for X, Y in ((-37, 14), (-13, 16), (9, 17)):
+        b.payung(*W(X, Y))
+    for X in (-56, 27, 60):
+        teluk.lampu(*W(X, 6))
+    for X, Y, j in ((-72, 2, "sakura"), (-66, -8, "daun"), (-76, -12, "sakura"), (-64, -26, "sakura"), (-70, -36, "daun"), (-63, -42, "sakura"), (-78, -28, "sakura"), (-76, 20, "daun")):
+        b.pohon(*W(X, Y), pohon_musim(j), .72)
+    for X, Y in ((-68, -1), (-62, -33), (-72, -20)):
+        b.semak(*W(X, Y), .85, "azalea")
     # depan: halte, mesin minum, kios
     kota.SKALA = 1.25
     kota.halte(16, 90, .85, tujuan="お台場・東京テレポート")
     kota.mesin_minum(29, 88.5, "biru")
     kota.SKALA = 1.0
-    b.kios(62, 83, "#2c8fc8", "buah", s=1.1), b.nobori(67.5, 82.5, "#2c8fc8", "かき氷")
-    b.kios(80, 83, "#e0559a", "kain", s=1.1), b.nobori(85.5, 82.5, "#e0559a", "おみやげ")
-    for x, y, j in ((4, 83, "sakura"), (99, 83, "daun"), (6, 98, "sakura"), (94, 98, "sakura")):
-        b.pohon(x, y, pohon_musim(j), .7)
-    for x, y in ((40, 96), (60, 96), (75, 95), (47, 82), (24, 82)):
-        b.semak(x, y, .85, "azalea")
-    for x in (52, 72):
-        b.bangku(x, 90)
-    kota.lampu_taman(((12, 80), (32, 80), (56, 80), (92, 80), (8, 88), (38, 88), (66, 88), (90, 88)))
-    for x, y, z, p in ((30, 44, 4, 700), (45, 44, 4, 700), (60, 44, 4, 700)):
-        X, Y = dunia(x, y)
-        rakit.LAMPU.append((X, Y, z, p, (1, .72, .45)))
+    b.kios(*W(-26, -44), "#2c8fc8", "buah", s=.95), b.nobori(*W(-20, -44), "#2c8fc8", "かき氷")
+    b.kios(*W(28.4, -50), "#e0559a", "kain", s=.9), b.nobori(*W(34, -50), "#e0559a", "おみやげ")
+    for X, Y in ((-14, -61), (20, -61), (57, -61), (-62, -60)):
+        b.pohon(*W(X, Y), pohon_musim("sakura"), .68)
+    for X in (2, 38):
+        b.bangku(*W(X, -60))
+    kota.lampu_taman([W(X, Y) for X, Y in ((-46.5, -44), (-15, -48), (19, -54), (62, -52), (-58.6, -8), (-34, -52))])
+    for X in (-30, 0, 30):
+        cahaya(X, 12, 4, 700, (1, .72, .45))

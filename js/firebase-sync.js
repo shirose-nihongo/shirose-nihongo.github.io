@@ -15,6 +15,7 @@
    ============================================================ */
 
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { aturPaketGuru } from "./akses-paket.js?v=20270102p";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import {
   getAuth, onAuthStateChanged,
@@ -1368,8 +1369,8 @@ async function _kirimAntrean() {
   if (Object.keys(lbXp).length) await _lbPush(lbXp, lbLv);
 }
 if (typeof window !== "undefined") {
-  window.addEventListener("pagehide", () => simpanSekarang());
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") simpanSekarang(); });
+  window.addEventListener("pagehide", () => { _srsLsFlushAll(); simpanSekarang(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { _srsLsFlushAll(); simpanSekarang(); } });
 }
 
 /* ========== PROGRES DUNIA: siswa/{uid}/dunia/main (rules wildcard /siswa/{sid}/{sub}/{docId}) ========== */
@@ -1405,10 +1406,20 @@ export async function saveSRS(level, kartu, { segera = false } = {}) {
   if (!currentUser) return;
   const p = _srsPend[level] || (_srsPend[level] = { n: 0, kartu: null });
   p.kartu = kartu; p.n++;
-  try { localStorage.setItem(_srsLsKey(level), JSON.stringify(kartu)); } catch (e) {}
+  // Salinan lokal ditulis paling lama 1,5 detik setelah geseran (dulu tiap kartu: JSON.stringify seluruh peta SRS di main thread).
+  // Saat tab disembunyikan/ditutup langsung ditulis (_srsLsFlushAll), jadi yang berisiko hanya crash di jeda itu.
+  p.lsKey = _srsLsKey(level);
+  if (!_srsLsT[level]) _srsLsT[level] = setTimeout(() => _srsLsFlush(level), 1500);
   _jadwalSimpan();
   if (segera || p.n >= 100) await _srsTulis(level);
 }
+const _srsLsT = {};   // level -> timer tulis localStorage yang tertunda
+function _srsLsFlush(level) {
+  clearTimeout(_srsLsT[level]); delete _srsLsT[level];
+  const p = _srsPend[level]; if (!p || !p.kartu || !p.n || !p.lsKey) return;
+  try { localStorage.setItem(p.lsKey, JSON.stringify(p.kartu)); } catch (e) {}
+}
+function _srsLsFlushAll() { for (const lv of Object.keys(_srsLsT)) _srsLsFlush(lv); }
 async function _srsTulis(level) {
   const p = _srsPend[level]; if (!p || !p.n || !currentUser) return;
   let kartu = p.kartu;
@@ -1417,7 +1428,7 @@ async function _srsTulis(level) {
   const n = p.n; p.n = 0;
   try {
     await setDoc(doc(db, "siswa", currentUser.uid, "srs", level), { kartu, updated: serverTimestamp() }, { merge: true });
-    if (!p.n) { try { localStorage.removeItem(_srsLsKey(level)); } catch (e) {} }
+    if (!p.n) { clearTimeout(_srsLsT[level]); delete _srsLsT[level]; try { localStorage.removeItem(_srsLsKey(level)); } catch (e) {} }
   } catch (e) { p.n += n; console.warn("saveSRS failed:", e.message); }
 }
 export async function loadSRS(level) {
@@ -2373,6 +2384,15 @@ export async function setMembership(uid, paket) {
   const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
   const mf = _memberFields(paket, sn.data().memberSampai);
   const upd = { memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField() };
+  // Siswa yang membeli lewat DOKU punya masa aktif per paket (js/akses-paket.js): perpanjangan guru menambah semua paketnya
+  // yang masih aktif dengan jumlah hari yang sama, supaya server bayar tidak menutupnya lebih awal.
+  const as = sn.data().aksesSampai, h = MEMBER_HARI[paket];
+  if (as && h && mf.memberSampai !== undefined) {
+    const now = Date.now(), baru = {};
+    for (const [k, t] of Object.entries(as)) if (Number(t) > now) baru[k] = Number(t) + h * 86400000;
+    const w = Object.values(baru);
+    if (w.length) { upd.aksesSampai = baru; upd.aksesHabis = Math.min(...w); upd.memberSampai = Math.max(mf.memberSampai, ...w); mf.memberSampai = upd.memberSampai; }
+  }
   await updateDoc(ref, upd);
   return { ...mf };
 }
@@ -2385,12 +2405,13 @@ export async function aturPaketSiswa(uid, { paket, akses }) {
   const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
   if ((sn.data().role || "student") !== "student") throw new Error("Hanya untuk akun siswa");
   const sb = {}; Object.keys(akses?.aksesSswBidang || {}).forEach(k => sb[k] = !!akses.aksesSswBidang[k]);
-  const ak = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSsw: Object.values(sb).some(Boolean), aksesSswBidang: sb };
-  if (!Object.values(ak.aksesLevel).some(Boolean) && !ak.aksesJft && !ak.aksesSsw) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
-  const mf = _memberFields(paket, sn.data().memberSampai);
-  const upd = { ...ak, memberPaket: mf.memberPaket, memberSampai: mf.memberSampai, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField(), kosong: false };
+  const pilih = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSswBidang: sb };
+  if (!Object.values(pilih.aksesLevel).some(Boolean) && !pilih.aksesJft && !Object.values(sb).some(Boolean)) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
+  // Masa aktif per paket, sama dengan server bayar DOKU (js/akses-paket.js).
+  const ak = aturPaketGuru(sn.data(), pilih, MEMBER_HARI[paket], Date.now());
+  const upd = { ...ak, memberPaket: paket, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField(), kosong: false };
   await updateDoc(ref, upd);
-  return { ...ak, ...mf, status: "aktif", kelas: upd.kelas, kosong: false };
+  return { ...ak, memberPaket: paket, status: "aktif", kelas: upd.kelas, kosong: false };
 }
 
 /** Aktifkan / nonaktifkan akun (akun nonaktif tidak bisa login & ditolak Rules). */

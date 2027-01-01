@@ -14,15 +14,16 @@ src, repo, *hanya = sys.argv[1:]
 PULAU = ("kebersihan", "kaigo", "makanan", "restoran", "pertanian", "konstruksi", "akomodasi", "peternakan", "perikanan", "mobil", "industri", "kayu", "angkutan", "hutan", "linen", "kereta", "perkapalan", "logistik", "daurulang")
 DALAM = ("aula", *("kelas-" + n for n in ("n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana")))   # bagian dalam sekolah
 RUANG = ("bandara", "stasiun", "ramen", "gamecenter", "elektronik", "manga", "maid", "depato", "bioskop", "oleholeh", "dek", "aulakuil", "koban", "sento", "sushi", "bank", "supermarket")   # dalam.py
+RUANG += ("rumahwarga", "bunga", "apotek", "roti", "musik", "izakaya", "karaoke", "kantor", "baju", "perpus", "salon", "kedai", "senjata", "istana")   # toko.py
 DALAM += RUANG
 SALJU = ("kuyaku", "gakuen", "rumahsakit", "pemadam", "kantorpos", "kuyakusho", "fudousan", "tk", "sd", "smp", "sma", "pachinko", "diskotik")   # hanya musim dingin
-PETA = {"sendagi": "kerajaan", "ameyoko": "ameyoko", "skytree": "skytree", "harajuku": "harajuku", "tsukiji": "tsukiji", "ikebukuro": "ikebukuro", "odaiba": "odaiba", "yokohama": "yokohama", "fushimi": "fushimi", "kinkakuji": "kinkakuji", "nara": "nara", "dotonbori": "dotonbori", "osakajo": "osakajo", "fuji": "fuji", "miyajima": "miyajima", "kamakura": "kamakura", "taman1": "taman1", "taman2": "taman2", "taman3": "taman3", "taman4": "taman4", "nezu": "nezu", "yushima": "yushima", "ochanomizu": "ochanomizu", "otemachi": "otemachi", "ueno": "ueno", "tokyotower": "tokyotower", "haneda": "haneda", "akihabara": "akihabara", "asakusa": "asakusa", "shibuya": "shibuya", "shinjuku": "shinjuku", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{n: n for n in DALAM + SALJU}, **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
+PETA = {"sendagi": "kerajaan", "ameyoko": "ameyoko", "skytree": "skytree", "harajuku": "harajuku", "tsukiji": "tsukiji", "ikebukuro": "ikebukuro", "odaiba": "odaiba", "yokohama": "yokohama", "fushimi": "fushimi", "kinkakuji": "kinkakuji", "nara": "nara", "dotonbori": "dotonbori", "osakajo": "osakajo", "fuji": "fuji", "miyajima": "miyajima", "kamakura": "kamakura", "taman1": "taman1", "taman2": "taman2", "taman3": "taman3", "taman4": "taman4", "nezu": "nezu", "yushima": "yushima", "ochanomizu": "ochanomizu", "otemachi": "otemachi", "ueno": "ueno", "kebun": "kebun", "tokyotower": "tokyotower", "haneda": "haneda", "akihabara": "akihabara", "asakusa": "asakusa", "shibuya": "shibuya", "shinjuku": "shinjuku", "sudou": "sudou", "halaman": "halaman", "kamar": "kamar", "konbini": "konbini", "klinik": "klinik", "kafe": "kafe", "pasar": "desa", "pelabuhan": "pelabuhan", "sekolah": "sekolah", "arena": "arena", **{n: n for n in DALAM + SALJU}, **{f"pulau-{n}": f"pulau-{n}" for n in PULAU}}   # nama render -> id scene
 GW, GH = 200, 112
 out = os.path.join(repo, "assets/dunia/kyoto")
 EMPAT = {m + j: m + j for m in ("semi", "panas", "gugur", "dingin") for j in ("", "-malam")}
-VARIAN = {"sendagi": EMPAT, "ameyoko": {"semi": "siang", "semi-malam": "malam"}, "skytree": {"semi": "siang", "semi-malam": "malam"}, "harajuku": {"dingin": "siang", "dingin-malam": "malam"}, "tsukiji": {"semi": "siang", "semi-malam": "malam"}, "ikebukuro": {"semi": "siang", "semi-malam": "malam"}, "odaiba": {"semi": "siang", "semi-malam": "malam"}, "yokohama": {"semi": "siang", "semi-malam": "malam"}, "fushimi": {"semi": "siang", "semi-malam": "malam"}, "kinkakuji": {"semi": "siang", "semi-malam": "malam"}, "nara": {"semi": "siang", "semi-malam": "malam"}, "dotonbori": {"semi": "siang", "semi-malam": "malam"}, "osakajo": {"semi": "siang", "semi-malam": "malam"}, "fuji": {"semi": "siang", "semi-malam": "malam"}, "miyajima": {"semi": "siang", "semi-malam": "malam"}, "kamakura": {"semi": "siang", "semi-malam": "malam"}, "taman1": {"dingin": "siang", "dingin-malam": "malam"}, "taman2": {"dingin": "siang", "dingin-malam": "malam"}, "taman3": {"dingin": "siang", "dingin-malam": "malam"}, "taman4": {"dingin": "siang", "dingin-malam": "malam"}, "nezu": EMPAT, "yushima": EMPAT, "ochanomizu": EMPAT, "otemachi": EMPAT, "ueno": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "shibuya": EMPAT, "shinjuku": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan", "tokyotower", "haneda", "akihabara", "asakusa", *DALAM)}, **{n: {"dingin": "siang", "dingin-malam": "malam"} for n in SALJU}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
+VARIAN = {"sendagi": EMPAT, "ameyoko": {"semi": "siang", "semi-malam": "malam"}, "skytree": {"semi": "siang", "semi-malam": "malam"}, "harajuku": {"dingin": "siang", "dingin-malam": "malam"}, "tsukiji": {"semi": "siang", "semi-malam": "malam"}, "ikebukuro": {"semi": "siang", "semi-malam": "malam"}, "odaiba": {"semi": "siang", "semi-malam": "malam"}, "yokohama": {"semi": "siang", "semi-malam": "malam"}, "fushimi": {"semi": "siang", "semi-malam": "malam"}, "kinkakuji": {"semi": "siang", "semi-malam": "malam"}, "nara": {"semi": "siang", "semi-malam": "malam"}, "dotonbori": {"semi": "siang", "semi-malam": "malam"}, "osakajo": {"semi": "siang", "semi-malam": "malam"}, "fuji": {"semi": "siang", "semi-malam": "malam"}, "miyajima": {"semi": "siang", "semi-malam": "malam"}, "kamakura": {"semi": "siang", "semi-malam": "malam"}, "taman1": {"dingin": "siang", "dingin-malam": "malam"}, "taman2": {"dingin": "siang", "dingin-malam": "malam"}, "taman3": {"dingin": "siang", "dingin-malam": "malam"}, "taman4": {"dingin": "siang", "dingin-malam": "malam"}, "nezu": EMPAT, "yushima": EMPAT, "ochanomizu": EMPAT, "otemachi": EMPAT, "ueno": EMPAT, "kebun": EMPAT, "sudou": EMPAT, "sekolah": EMPAT, "shibuya": EMPAT, "shinjuku": EMPAT, "halaman": EMPAT, **{n: {"semi": "siang", "semi-malam": "malam"} for n in ("kamar", "konbini", "klinik", "kafe", "pasar", "pelabuhan", "tokyotower", "haneda", "akihabara", "asakusa", *DALAM)}, **{n: {"dingin": "siang", "dingin-malam": "malam"} for n in SALJU}, "arena": {"semi-malam": ""}, **{f"pulau-{n}": {"semi": ""} for n in PULAU}}   # render -> akhiran gambar di game
 kota = os.path.join(repo, "assets/dunia/sendagi")   # tempat bervarian: satu gambar per suasana + satu set topeng benda depan
-js = os.path.join(repo, "js/dunia-kyoto.js")
+js, KISI = os.path.join(repo, "js/dunia-kyoto.js"), os.path.join(repo, "tools/dunia-kyoto/kisi.json")
 assert set(hanya) <= set(PETA), set(hanya) - set(PETA)
 kerja = {n: s for n, s in PETA.items() if not hanya or n in hanya}
 for d in (out, kota):   # kedua folder ini seluruhnya hasil generate
@@ -32,9 +33,10 @@ for d in (out, kota):   # kedua folder ini seluruhnya hasil generate
             os.remove(os.path.join(d, f))
 grid, occ = {}, {}
 if hanya:   # peta lain tetap memakai hasil sebelumnya
+    with open(KISI) as f:
+        grid = json.load(f)
     with open(js) as f:
-        lama = f.read()
-    grid, occ = (json.loads(re.search(p, lama, re.M)[1]) for p in (r"^const KISI = (.*);$", r"^export const DEPAN = (.*);$"))
+        occ = json.loads(re.search(r"^export const DEPAN = (.*);$", f.read(), re.M)[1])
     grid, occ = ({s: v for s, v in d.items() if s in PETA.values()} for d in (grid, occ))   # peta yang sudah dihapus ikut hilang
 
 
@@ -108,7 +110,7 @@ def olah(nama):
             alas |= ((px - x) / jari[0]) ** 2 + ((py - y + jari[1] * .5) / jari[1]) ** 2 < 1
     blok |= alas
     kecil = np.asarray(Image.fromarray((blok * 255).astype("u1")).resize((GW, GH), Image.BOX)) > 110
-    if nama in ("ameyoko", "skytree", "harajuku", "tsukiji", "ikebukuro", "odaiba", "yokohama", "fushimi", "kinkakuji", "nara", "dotonbori", "osakajo", "fuji", "miyajima", "kamakura", "taman1", "taman2", "taman3", "taman4", "nezu", "yushima", "ochanomizu", "otemachi", "ueno", "tokyotower", "haneda", "akihabara", "asakusa", "shibuya", "shinjuku", "sudou", "sekolah", "halaman", "kamar", "konbini", "klinik", "kafe", *DALAM, *SALJU):   # tutup kantong yang tak tersambung (belakang kasir, luar dinding)
+    if nama in ("ameyoko", "skytree", "harajuku", "tsukiji", "ikebukuro", "odaiba", "yokohama", "fushimi", "kinkakuji", "nara", "dotonbori", "osakajo", "fuji", "miyajima", "kamakura", "taman1", "taman2", "taman3", "taman4", "nezu", "yushima", "ochanomizu", "otemachi", "ueno", "kebun", "tokyotower", "haneda", "akihabara", "asakusa", "shibuya", "shinjuku", "sudou", "sekolah", "halaman", "kamar", "konbini", "klinik", "kafe", *DALAM, *SALJU):   # tutup kantong yang tak tersambung (belakang kasir, luar dinding)
         if nama == "haneda":   # apron di belakang terminal lebih luas daripada trotoar, tetapi bukan tempat berjalan
             kecil[:int(GH * .6)] = True
         bagian, _ = nd.label(~kecil)
@@ -123,12 +125,11 @@ with multiprocessing.get_context("fork").Pool(int(os.environ.get("PEKERJA", 3)))
         occ.pop(scene, None)
         if daftar:
             occ[scene] = daftar
+with open(KISI, "w") as f:   # bahan langkah.py: jalankan sesudah ini (dan sesudah ekspor3d.py) supaya js/dunia-langkah.js ikut baru
+    json.dump(grid, f)
 with open(js, "w") as f:
     f.write("/* Dibuat otomatis oleh tools/dunia-kyoto/proses.py dari model Blender. JANGAN diedit manual.\n"
-            " * KISI: 1 = terhalang. DEPAN: benda yang digambar di atas karakter di belakangnya [x, y, lebar, tinggi, dasar] dalam persen. */\n")
-    f.write(f"const W = {GW}, H = {GH};\nconst KISI = {json.dumps(grid)};\n")
+            " * DEPAN: benda yang digambar di atas karakter di belakangnya [x, y, lebar, tinggi, dasar] dalam persen. Petak yang menghalangi jalan: dunia-langkah.js. */\n")
     f.write(f"export const DEPAN = {json.dumps(occ, separators=(',', ':'))};\n")
-    f.write('export const KISI_KYOTO = Object.fromEntries(Object.entries(KISI).map(([id, d]) => [id, (x, y) =>\n'
-            '  d[Math.min(H - 1, Math.max(0, Math.floor(y / 100 * H))) * W + Math.min(W - 1, Math.max(0, Math.floor(x / 100 * W)))] === "1"]));\n')
 for d in (out, kota):
     print(d, sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d)) // 1024, "KB")

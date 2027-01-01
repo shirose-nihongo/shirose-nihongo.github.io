@@ -1,0 +1,32 @@
+/* Kamus 辞書 (js/kamus.js) */
+.km-wrap{max-width:760px; margin:0 auto; padding:4px 0 40px;}
+.km-head{text-align:center; margin-bottom:14px;}
+.km-head .jp{font-family:var(--font-jp); font-size:28px; color:var(--pink);}
+.km-head p{color:var(--gray); font-size:13px;}
+.km-form{position:sticky; top:var(--tb-h, 0px); z-index:5; padding:8px 0; background:var(--navy-4);}
+.km-form input{width:100%; background:var(--navy); color:var(--white); border:2px solid var(--border-light); border-radius:14px; padding:13px 16px; font:inherit; font-size:16px;}
+.km-form input:focus{outline:none; border-color:var(--pink);}
+.km-judul{font-size:13px; color:var(--gray); margin:16px 2px 8px;}
+.km-kartu{background:var(--navy-2); border:1px solid var(--border); border-radius:14px; margin-bottom:8px; overflow:hidden;}
+.km-kepala{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; width:100%; text-align:left; background:none; border:0; color:var(--white); font:inherit; padding:12px 14px; cursor:pointer;}
+.km-kata{font-size:21px; font-weight:700;}
+.km-baca{font-size:14px; color:var(--cyan);}
+.km-umum{font-size:10px; border:1px solid var(--green); color:var(--green); border-radius:20px; padding:0 7px;}
+.km-arti{flex-basis:100%; font-size:14px; color:var(--off);}
+.km-dari{flex-basis:100%; font-size:12px; color:var(--gold);}
+.km-rinci{border-top:1px solid var(--border); padding:12px 14px; font-size:14px;}
+.km-baris{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px;}
+.km-suara{background:var(--navy-3); color:var(--white); border:1px solid var(--border-light); border-radius:20px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer;}
+.km-kelas{display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;}
+.km-kelas span{font-size:11px; background:var(--navy-3); border-radius:6px; padding:2px 8px;}
+.km-makna{padding-left:20px; margin-bottom:8px;}
+.km-makna li{margin-bottom:6px;}
+.km-makna small{display:block; color:var(--gray); font-size:12px;}
+.km-konsep{color:var(--gray); margin-bottom:8px; font-size:13px; line-height:1.6;}
+.km-contoh{border-left:3px solid var(--pink); padding:2px 0 2px 10px; margin:8px 0;}
+.km-contoh .jp{font-size:15px;}
+.km-contoh div+div{color:var(--gray); font-size:13px;}
+.km-lain{font-size:12px; color:var(--gray); margin-top:8px;}
+.km-kosong{text-align:center; color:var(--gray); padding:28px 10px; font-size:14px; line-height:1.9;}
+.km-sumber{margin-top:24px; font-size:11px; color:var(--gray-dim); text-align:center; line-height:1.7;}
+.km-sumber a{color:var(--gray);}

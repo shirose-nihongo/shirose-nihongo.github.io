@@ -164,15 +164,15 @@ const SG = {
   async file(inp) {
     const f = inp.files && inp.files[0]; if (!f) return;
     try {
-      if (!window.XLSX) return toast("Pustaka Excel belum termuat");
+      await window.ensureXlsx();
       const wb = /\.csv$/i.test(f.name) ? XLSX.read(await f.text(), { type: "string" }) : XLSX.read(await f.arrayBuffer(), { type: "array" });
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "", raw: false });
       const { hasil, gagal } = parseBaris(rows); if (!hasil.length) return toast("Tidak ada soal terbaca. Pakai kolom: Soal, A, B, C, D, Jawaban, Penjelasan");
       V.set.items.push(...hasil); await simpan(); paint(); toast(`✓ ${hasil.length} soal diimpor` + (gagal.length ? ` · baris dilewati: ${gagal.join(", ")}` : ""));
     } catch (e) { toast("❌ " + (e.message || e)); }
   },
-  template() {
-    if (!window.XLSX) return toast("Pustaka Excel belum termuat");
+  async template() {
+    try { await window.ensureXlsx(); } catch (e) { return; }
     const ws = XLSX.utils.aoa_to_sheet([["Soal", "A", "B", "C", "D", "Jawaban", "Penjelasan"],
       ["関係[かんけい]がありません。の読み方は？", "かんけい", "かんけえ", "かんがい", "かんげい", "A", "関係 dibaca かんけい = hubungan."],
       ["「ありがとう」artinya?", "Maaf", "Terima kasih", "Selamat pagi", "Permisi", "B", "ありがとう = terima kasih."]]);

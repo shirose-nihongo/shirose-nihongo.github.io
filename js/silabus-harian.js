@@ -18,6 +18,7 @@
  * Route: #sylabus (beranda), #sylabus-ujian (ujian hari aktif), #sylabus-hafal (tes hafalan),
  *        #sylabus-jadwal (jadwal bertanggal + target hafalan kumulatif)
  * ===================================================================== */
+import * as BL from "./bunpou-latih.js?v=20270102a";   // soal kalimat rumpang
 import { buildKanjiVocab, vocabToCard, cleanKata } from "./kanji-vocab.js?v=20261116n";
 const S = () => window.__SHIROSE_STATE || window.state || {};
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -79,7 +80,7 @@ const _cache = {};
 async function dat(url) {
   if (!(url in _cache)) {
     // data JFT (ir0 / silabus jft) sering berubah: versi supaya cache browser/CDN tidak menyajikan file lama
-    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20261216b" : /(kanji-kata|kanji|kosakata|bunpou)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20261226a" : "";
+    const v = /-ir0\.json|silabus\/jft\.json/.test(url) ? (url.includes("?") ? "&" : "?") + "v=20270102b" : /(kanji-kata|kanji|kosakata|bunpou)-n[1-5]\.json|silabus\/n[1-5]\.json/.test(url) ? "?v=20270102b" : "";
     _cache[url] = fetch(url + v).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _cache[url];
@@ -303,6 +304,8 @@ function soalSederhana(kat, id, it, kolam, kset) {
       const pool = kolam.kosakata.map(x => x.kana).filter(x => x && Math.abs(x.length - it.kana.length) <= 2);
       mk("漢字読み", `<u class="jp">${esc(k)}</u> の よみかたは？`, it.kana, pool, `${k} dibaca ${it.kana}.`);
     }
+    const rp = BL.soalKosakata(it, kolam.kosakata);   // kata dikosongkan di contoh kalimatnya
+    if (rp) out.push({ item: id, cat: kat, tipe_jp: "文脈規定", q: `${rp.q}<br><small>${esc(rp.arti)}${rp.ubah ? " · pilihan dalam bentuk kamus" : ""}</small>`, opts: rp.opts, ans: rp.opts.indexOf(rp.benar), ex: { jawaban: rp.benar, alasan: `${polos(rp.baca)} = ${rp.arti}. ${k}（${it.kana}）= ${pendek(it.arti)}` } });
     const kl = kolam.ksetLv || kset;
     const kk = tulisKata(it, kl);
     mk("意味から語へ", `「${esc(pendek(it.arti))}」は 日本語で？`, kk, kolam.kosakata.map(x => tulisKata(x, kl)), `${pendek(it.arti)} = ${k}（${it.kana}）`);
@@ -321,6 +324,13 @@ function soalSederhana(kat, id, it, kolam, kset) {
       mk("漢字読み", `<u class="jp">${esc(c.k)}</u> の よみかたは？`, c.r, pool, `${c.k} dibaca ${c.r} = ${pendek(c.a)}`);
     }
   } else {
+    // Kalimat rumpang yang sama dengan detail bunpou & Hafalan (data/bunpou-latih-<lv>.json).
+    const [, lvb, ib] = id.match(/^bunpou-(\w+)#(\d+)$/) || [];
+    for (const s of lvb ? BL.soalPola(lvb, +ib) : []) {
+      out.push({ item: id, cat: kat, tipe_jp: s.kamus ? "文の形" : "文法形式の判断", q: `<span class="jp">${s.q}</span><br><small>${esc(s.arti)}${s.kamus ? ` · bentuk yang benar dari ${BL.ruby(s.kamus)}` : ""}</small>`,
+        opts: s.opts.map(BL.tampilJawab), ans: s.opts.indexOf(s.benar), ex: { jawaban: polos(s.benar).replace("／", " … "), alasan: `${polos(s.baca)} = ${s.arti}. Pola: ${polos(it.pola)} (${pendek(it.arti)})` } });
+    }
+    if (out.length) return out;
     mk("文法の意味", `「<b class="jp">${ruby(it.pola)}</b>」の いみは？`, pendek(it.arti), kolam.bunpo.map(x => pendek(x.arti)), `${polos(it.pola)} = ${it.arti}`);
     const kata = polos(it.kata || it.pola).replace(/[（(].*$/, "");
     const ct = polos(it.contoh || "");
@@ -400,7 +410,7 @@ async function soalPool(lv, blokNo) {
   if (lv === "jft") return {};
   return (await dat(`./data/silabus/${lv}-soal-${blokNo}.json`)) || {};
 }
-const FORMAT_AWAL = new Set(["語彙の意味", "漢字読み", "漢字の意味", "漢字の読み", "文法の意味", "意味から語へ", "文法形式の判断"]);
+const FORMAT_AWAL = new Set(["語彙の意味", "漢字読み", "漢字の意味", "漢字の読み", "文法の意味", "意味から語へ", "文法形式の判断", "文の形", "文脈規定"]);
 async function kandidat(lv, R, ids, fase, kset, kolam) {
   // Soal per materi: fase awal → soal pengenalan (arti / baca); tengah & akhir → format ujian asli dulu.
   const blokNos = [...new Set(ids.map(id => R.blok[id]).filter(x => x !== undefined))];
@@ -445,6 +455,7 @@ function ambilMerata(per, ids, n, utama = [], stem = new Set()) {
 async function kolamLevel(lv) {
   const files = lv === "jft" ? ["ir0"] : [lv];
   const ambil = async (pre) => (await Promise.all(files.map(f => dat(`./data/${pre}-${f}.json`)))).flat().filter(x => x && !x.pindah);
+  await Promise.all(files.map(BL.muat));
   return { kosakata: await ambil("kosakata"), kanji: await ambil("kanji"), bunpo: await ambil("bunpou") };
 }
 function idsHari(R, idxs) { const o = { kosakata: [], kanji: [], bunpo: [] }; for (const i of idxs) { const h = R.hari[i]; if (h && h.materi) KAT.forEach(k => o[k].push(...h.materi[k])); } return o; }
@@ -938,7 +949,9 @@ function mulaiTimer() {
     const el = document.getElementById("sh-timer");
     if (!el) { stopTimer(); return; }
     const s = sisaWaktu();
-    el.textContent = `⏱ ${fmt(s)}`; window.Musik?.hampir(s);
+    const t = `⏱ ${fmt(s)}`, n = el.firstChild;   // ganti teks tanpa node baru (tidak memicu MutationObserver tiap detik)
+    if (n && n.nodeType === 3 && !n.nextSibling) { if (n.nodeValue !== t) n.nodeValue = t; } else el.textContent = t;
+    window.Musik?.hampir(s);
     if (s <= 0) { stopTimer(); toast("Waktu habis — jawaban dikumpulkan."); window.SH.kumpul(true); }
   }, 1000);
 }
@@ -946,7 +959,7 @@ function mulaiTimer() {
 async function susunHafalan(lv, R, idx, kat) {
   // Satu soal per materi hari itu; tipe pengenalan (arti / baca / arti → kata), urutan & pilihan acak tiap percobaan.
   const h = R.hari[idx];
-  const SUKA = { kosakata: ["語彙の意味", "意味から語へ", "漢字読み"], kanji: ["漢字の意味", "漢字の読み"], bunpo: ["文法の意味"] };
+  const SUKA = { kosakata: ["文脈規定", "語彙の意味", "意味から語へ", "漢字読み"], kanji: ["漢字の意味", "漢字の読み"], bunpo: ["文法形式の判断", "文の形", "文法の意味"] };
   const kset = await kanjiJlpt();
   const kolam = await kolamLevel(lv);
   kolam.ksetLv = await kanjiSampai(lv);
@@ -1133,6 +1146,15 @@ window.SH = {
     window.silabusHafalan(await kartuLatihan(h, kat), mode, { lv, idx: p.pos, kat });
   },
   langkahSelesai(L) { if (L) return tandaiLangkah(L.lv, L.idx, L.kat, L.mode === "matching" ? "c" : "f"); },
+  /* Materi (id "bunpou-n5#12") ada di hari keberapa: memakai tempo siswa, atau tempo standar kalau silabusnya belum dimulai. */
+  async hariMateri(id) {
+    const lv = levelAktif(), std = await dat(`./data/silabus/${lv}.json`);
+    if (!std) return null;
+    const p = S().user ? await muatProgres(lv).catch(() => null) : null;
+    const R = await rencana(lv, p && p.tempo ? p.tempo : tempoStd(std)), kat = id.startsWith("bunpou") ? "bunpo" : id.startsWith("kanji") ? "kanji" : "kosakata";
+    const i = R.hari.findIndex(h => h.materi && h.materi[kat].includes(id));
+    return i < 0 ? null : { hari: i + 1, kini: !!(p && p.pos === i) };
+  },
   hafal(kat) { _hafalKat = kat; if (U && U.mode === "hafal") U = null; window.route("sylabus-hafal"); },
   ulangUjian() { U = null; window.route("sylabus-ujian"); },
   jawab(i) {
@@ -1192,7 +1214,8 @@ async function viewMateri() {
   if (!h || h.jenis !== "belajar" || !kat || !h.materi[kat] || !h.materi[kat].length || tungguTanggal(p)) return tungguRoute();
   const ids = h.materi[kat], tipe = TIPE_MATERI[kat];
   const level = String(S().level || "").toLowerCase();
-  const sama = ids.every(id => fileOf(id) === `${tipe}-${level}`);
+  // Kanji JLPT ada di berkas kanji-kata-<lv> (bukan kanji-<lv>): tetap daftar yang sama dengan menu Kanji, jadi kartunya bisa diketuk.
+  const sama = ids.every(id => fileOf(id).replace("kanji-kata-", "kanji-") === `${tipe}-${level}`);
   let daftar;
   if (sama && window.silabusMateriHtml) daftar = await window.silabusMateriHtml(tipe, ids.map(id => +id.split("#")[1]));
   else { const kset = await kanjiJlpt(); const items = await muatItems(ids); daftar = `<div class="sh-cards">${ids.map(id => kartuMateri(kat, items[id], kset)).join("")}</div>`; }
@@ -1201,7 +1224,7 @@ async function viewMateri() {
   return `<div class="panel sh">
     <div class="sh-row"><button class="btn ghost sm" onclick="route('sylabus')">← Silabus</button></div>
     <h2>📖 ${KAT_NAMA[kat]} · Hari ${p.pos + 1} <small>(${ids.length})</small></h2>
-    <p class="sh-muted small">Ketuk kartu untuk detail lengkap (bacaan, contoh kalimat, audio${kat === "kanji" ? ", urutan goresan" : ""}) — sama seperti menu ${tipe === "bunpou" ? "Bunpou" : KAT_NAMA[kat]}.</p>
+    <p class="sh-muted small">Ketuk kartu untuk detail lengkap (bacaan, contoh kalimat, audio${kat === "kanji" ? ", urutan goresan, latihan menulis" : ""}) — sama seperti menu ${tipe === "bunpou" ? "Bunpou" : KAT_NAMA[kat]}.</p>
     ${daftar}
     <div class="sh-row"><button class="btn gold sh-mulai" onclick="SH.latih('${kat}','flashcard')">🃏 ${sudahF ? "Flashcard lagi" : "Lanjut: Flashcard"}</button></div>
   </div>`;

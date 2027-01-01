@@ -26,7 +26,7 @@ for (const [hp, width] of [[true, 390], [false, 1280]]) {
   await p.goto("http://localhost:8765/bio.html");
   await p.evaluate(async () => {
     localStorage.setItem("shirose-musik", JSON.stringify({ aktif: true, vol: .5, gaya: "koto", lagu: "belajar2", v: 2 })); window.route = () => {}; location.hash = "dunia";
-    const m = await import("/js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai();
+    const m = await import("/js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
   });
   await p.mouse.click(200, 400);
   for (const [id, lagu] of [["akihabara", ["akihabara"]], ["asakusa", ["asakusa", "asakusa_malam"]], ["shibuya", ["shibuya"]], ["haneda", ["haneda", "kota_malam"]], ["konbini", ["konbini"]], ["kerajaan", ["sendagi_siang", "sendagi_malam"]]]) {

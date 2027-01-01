@@ -41,8 +41,11 @@ import ruang
 import tokyotower
 import taman
 from rakit import G, Tanah, kain, rng
-from sendagi import sekolah, sendagi, sudou, ueno
-from shibuya import shibuya, shinjuku
+from sendagi import sekolah, sendagi, sudou
+from ueno import ueno
+from kebun import kebun
+from shibuya import shibuya
+from shinjuku import shinjuku
 
 
 def tepi_hutan(titik, jenis=("daun", "matsu", "daun")):
@@ -216,14 +219,14 @@ def pasar():
 
 
 TAMBAHAN = {}   # sarana masyarakat di selatan Sendagi + hiburan malam
-for _m in ("darurat", "warga", "hiburan"):   # Nezu musim dingin lama (nezu_salju.py) diganti Nezu 4 musim (nezu.py)
+for _m in ("darurat", "warga", "hiburan", "toko"):   # Nezu musim dingin lama (nezu_salju.py) diganti Nezu 4 musim (nezu.py)
     if importlib.util.find_spec(_m):
         try:
             TAMBAHAN |= importlib.import_module(_m).SEMUA
         except Exception as e:   # satu berkas rusak tidak boleh menghentikan render peta lain
             print("lewati", _m, e, file=sys.stderr)
-PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **TAMBAHAN, "nezu": nezu.nezu, "yushima": yushima.yushima, "ochanomizu": ochanomizu.ochanomizu, "otemachi": otemachi.otemachi, "taman1": taman.taman1, "taman2": taman.taman2, "taman3": taman.taman3, "taman4": taman.taman4, "dotonbori": dotonbori.dotonbori, "osakajo": osakajo.osakajo, "fuji": fuji.fuji, "miyajima": miyajima.miyajima, "odaiba": odaiba.odaiba, "yokohama": yokohama.yokohama, "fushimi": fushimi.fushimi, "kinkakuji": kinkakuji.kinkakuji, "kamakura": kamakura.kamakura, "nara": nara.nara, "ameyoko": ameyoko.ameyoko, "skytree": skytree.skytree, "harajuku": harajuku.harajuku, "tsukiji": tsukiji.tsukiji, "ikebukuro": ikebukuro.ikebukuro,**{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
-CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "sekolah", "shibuya", "shinjuku", "nezu", "kuyaku", "gakuen", "yushima", "ochanomizu", "otemachi", "ameyoko", "skytree", "harajuku", "tsukiji", "ikebukuro", "odaiba", "yokohama", "fushimi", "kinkakuji", "kamakura", "nara", "dotonbori", "osakajo", "fuji", "miyajima", "taman1", "taman2", "taman3", "taman4") else {}
+PETA_FUNGSI = {"kota": kota, "pasar": pasar, "pelabuhan": teluk.pelabuhan, "sekolah": sekolah, "sendagi": sendagi, "sudou": sudou, "ueno": ueno, "kebun": kebun, "tokyotower": tokyotower.tokyotower, "haneda": haneda.haneda, "akihabara": akihabara.akihabara, "asakusa": asakusa.asakusa, "shibuya": shibuya, "shinjuku": shinjuku, "klinik": ruang.klinik, "kafe": ruang.kafe, "halaman": ruang.halaman, "kamar": ruang.kamar, "konbini": ruang.konbini, "arena": pulau.arena, **kelas.SEMUA, **dalam.SEMUA, **TAMBAHAN, "nezu": nezu.nezu, "yushima": yushima.yushima, "ochanomizu": ochanomizu.ochanomizu, "otemachi": otemachi.otemachi, "taman1": taman.taman1, "taman2": taman.taman2, "taman3": taman.taman3, "taman4": taman.taman4, "dotonbori": dotonbori.dotonbori, "osakajo": osakajo.osakajo, "fuji": fuji.fuji, "miyajima": miyajima.miyajima, "odaiba": odaiba.odaiba, "yokohama": yokohama.yokohama, "fushimi": fushimi.fushimi, "kinkakuji": kinkakuji.kinkakuji, "kamakura": kamakura.kamakura, "nara": nara.nara, "ameyoko": ameyoko.ameyoko, "skytree": skytree.skytree, "harajuku": harajuku.harajuku, "tsukiji": tsukiji.tsukiji, "ikebukuro": ikebukuro.ikebukuro,**{"pulau-" + n: lambda n=n: pulau.pulau(n) for n in pulau.BIDANG}}
+CAHAYA = lambda nama: {"langit": "#ffd9bd", "surya": 3.4} if nama in ("sendagi", "sudou", "ueno", "kebun", "sekolah", "shibuya", "shinjuku", "nezu", "kuyaku", "gakuen", "yushima", "ochanomizu", "otemachi", "ameyoko", "skytree", "harajuku", "tsukiji", "ikebukuro", "odaiba", "yokohama", "fushimi", "kinkakuji", "kamakura", "nara", "dotonbori", "osakajo", "fuji", "miyajima", "taman1", "taman2", "taman3", "taman4") else {}
 
 
 if __name__ == "__main__":

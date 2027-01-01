@@ -9,7 +9,10 @@ import * as THREE from "./vendor/three.module.min.js";
 const X0 = -150, Y0 = -90, W = 700, H = 620;   // daerah gambar (satuan SVG); S = langkah kisi, L = piksel per satuan
 let S = 2, L = 2, NX = W / S + 1, NY = H / S + 1;
 /* ringan = kisi & kanvas setengah ukuran (±4x lebih cepat) untuk sosok kecil. Berlaku global: buat model satu per satu. */
-export const mutu = (ringan) => { S = ringan ? 4 : 2; L = ringan ? 1 : 2; NX = W / S + 1; NY = H / S + 1; };
+const pakaiMutu = (ringan) => { S = ringan ? 4 : 2; L = ringan ? 1 : 2; NX = W / S + 1; NY = H / S + 1; };
+let mau = false, antre = Promise.resolve();
+/** mutu untuk model yang diminta sesudah ini. Dicatat saat buat3D dipanggil; model dicetak bergiliran karena ukuran kisinya dipakai bersama */
+export const mutu = (ringan) => { mau = !!ringan; };
 const WAJAH = new Set(["mata", "mulut", "wajah-cewek", "kumis"]);
 /* tebal: jari-jari gembung, k: kepipihan, dua: punggung ikut digambar, polos: punggung tanpa gambar depan */
 const JENIS = {
@@ -192,7 +195,10 @@ export function karakter3D(C, eq = {}, kulit = "light", opsi = {}) {
 }
 
 /** svgTeks (hasil renderCharacter/charSvg) → THREE.Group; tinggi ±470 satuan, kaki di y=0, menghadap +z */
-export async function buat3D(svgTeks, nAura = 0, bentuk = {}, pisah = false) {   // pisah: senjata jadi mesh sendiri (nama "senjata") supaya bisa diayun utuh
+export function buat3D(...a) {
+  const r = mau, j = antre.then(() => { pakaiMutu(r); return cetak3D(...a); }); antre = j.catch(() => {}); return j;
+}
+async function cetak3D(svgTeks, nAura = 0, bentuk = {}, pisah = false) {   // pisah: senjata jadi mesh sendiri (nama "senjata") supaya bisa diayun utuh
   const wadah = document.createElement("div"); wadah.style.cssText = "position:fixed;left:-9999px;top:0;width:400px;height:500px;visibility:hidden";
   wadah.innerHTML = svgTeks; document.body.append(wadah);
   const svg = wadah.querySelector("svg"), grup = new THREE.Group();

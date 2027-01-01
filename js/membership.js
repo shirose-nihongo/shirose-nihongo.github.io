@@ -28,22 +28,84 @@
     return /^https:\/\/[a-z0-9.-]+\/?$/i.test(u) ? u.replace(/\/$/, "") : "";
   }
   // Harus sama dengan kodeOf() di tools/bayar-produk.mjs.
+  /* Kembali dari halaman DOKU (?bayar=<order>): minta server cek ke DOKU, lalu aktifkan paket kalau sudah lunas. */
+  (function () {
+    var oid = ""; try { oid = new URLSearchParams(location.search).get("bayar") || ""; } catch (e) {}
+    if (!/^shr-[a-z0-9]{6,12}-[a-f0-9]{8}$/.test(oid) || !bayarUrl()) return;
+    try { var u = new URL(location.href); u.searchParams.delete("bayar"); history.replaceState(history.state, "", u.toString()); } catch (e) {}
+    fetch(bayarUrl() + "/cek", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order: oid }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) { alert("Pembayaran diterima, paketmu sudah aktif. Halaman dimuat ulang supaya aksesmu terbuka."); location.reload(); }
+        else if (j && j.alasan) alert("Pembayaran diterima, tapi paketmu perlu dicek admin dulu. Hubungi admin lewat WhatsApp ya.");
+        else alert("Pembayaranmu belum kami terima. Kalau sudah bayar, tunggu sebentar lalu buka Berlangganan lagi.");
+      }).catch(function () {});
+  })();
   function kodeOf(nama) { return String(nama).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   var DUR = { "1 Bulan": "1", "3 Bulan": "3", "1 Tahun": "12" };
-  var SIBUK = false;
-  function bayar(kode) {
+  var SIBUK = false, TOMBOL = null;
+  function selesai() {
+    SIBUK = false;
+    if (TOMBOL) { TOMBOL.classList.remove("wait"); TOMBOL.disabled = false; TOMBOL.textContent = "Bayar Sekarang"; TOMBOL = null; }
+  }
+  // Kembali dari DOKU lewat tombol Back: browser bisa memulihkan halaman lama dengan tombol masih "Memproses".
+  window.addEventListener("pageshow", function () { SIBUK = false; [].forEach.call(document.querySelectorAll(".mb-buy.wait"), function (b) { b.classList.remove("wait"); b.disabled = false; b.textContent = "Bayar Sekarang"; }); TOMBOL = null; });
+  function bayar(kode, btn) {
     if (SIBUK) return; SIBUK = true;
+    if (btn) { TOMBOL = btn; btn.classList.add("wait"); btn.disabled = true; btn.textContent = "Memproses…"; }
     var tok = window.__bayarToken ? Promise.resolve(window.__bayarToken()).catch(function () { return null; }) : Promise.resolve(null);
     tok.then(function (t) {
-      if (!t) { SIBUK = false; alert("Masuk ke akun siswamu dulu, lalu buka Berlangganan lagi."); location.href = "./index.html#login"; return; }
+      if (!t) { selesai(); alert("Masuk ke akun siswamu dulu, lalu buka Berlangganan lagi."); location.href = "./index.html#login"; return; }
       return fetch(bayarUrl() + "/bayar", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ produk: kode }) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           var u = x.j && x.j.redirect_url;
-          if (x.ok && /^https:\/\/([a-z0-9-]+\.)*doku\.com\//.test(u)) { location.href = u; return; }
-          SIBUK = false; alert((x.j && x.j.error) || "Pembayaran belum bisa dibuka. Coba lagi sebentar lagi.");
+          if (x.ok && /^https:\/\/([a-z0-9-]+\.)*doku\.com\//.test(u)) { location.href = u; setTimeout(selesai, 8000); return; }
+          selesai(); alert((x.j && x.j.error) || "Pembayaran belum bisa dibuka. Coba lagi sebentar lagi.");
         });
-    }).catch(function () { SIBUK = false; alert("Koneksi gagal. Coba lagi sebentar lagi."); });
+    }).catch(function () { selesai(); alert("Koneksi gagal. Coba lagi sebentar lagi."); });
+  }
+  /* ---------- langganan akun yang sedang login (dipakai juga di Profil / Akses lewat window) ---------- */
+  var PERM = false;
+  function rapi(k) { return String(k).split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); }
+  function ringkasLangganan(s, nama) {
+    if (!s || (s.role || "student") !== "student") return null;
+    var perm = s.memberPaket === "permanen", t = Number(s.memberSampai) || 0;
+    if (!perm && !t) return null;   // akun kelas biasa (diatur guru), bukan membership
+    var a = [], lv = s.aksesLevel || {}, sb = s.aksesSswBidang || {}, ks = Object.keys(sb).filter(function (k) { return sb[k]; });
+    ["n5", "n4", "n3", "n2", "n1"].forEach(function (l) { if (lv[l]) a.push("JLPT " + l.toUpperCase()); });
+    if (s.aksesJft) a.push("JFT-Basic");
+    // subbidang yang ikut terbuka bersama induknya (misal kaigo-jp) tidak ditulis dua kali
+    ks.forEach(function (k) { if (!ks.some(function (p) { return p !== k && k.indexOf(p + "-") === 0; })) a.push("SSW " + ((nama && nama[k]) || rapi(k))); });
+    var sisa = t ? Math.ceil((t - Date.now()) / 86400000) : null;
+    // masa aktif per paket (siswa.aksesSampai, lihat js/akses-paket.js); subbidang yang ikut induknya tidak ditulis dua kali
+    var as = s.aksesSampai || {}, pk = Object.keys(as).filter(function (k) { return as[k] > Date.now(); });
+    var paket = pk.filter(function (k) { return !(k.indexOf("ssw_") === 0 && pk.some(function (p) { return p !== k && p.indexOf("ssw_") === 0 && k.indexOf(p + "-") === 0; })); })
+      .map(function (k) {
+        var n = k === "jft" ? "JFT-Basic" : k.indexOf("ssw_") === 0 ? "SSW " + ((nama && nama[k.slice(4)]) || rapi(k.slice(4))) : /^n[1-5]$/.test(k) ? "JLPT " + k.toUpperCase() : rapi(k);
+        return { nama: n, t: as[k], sisa: Math.ceil((as[k] - Date.now()) / 86400000), sampai: tgl(as[k]) };
+      }).sort(function (x, y) { return x.t - y.t; });
+    return { perm: perm, habis: !perm && sisa <= 0, sisa: sisa, akses: a, paket: paket, sampai: t ? tgl(t) : "" };
+  }
+  function tgl(t) { return new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); }
+  function teksLangganan(r) {
+    if (r.perm) return "Akses permanen";
+    if (r.habis) return "Sudah habis sejak " + r.sampai;
+    return "Aktif sampai " + r.sampai + " (" + r.sisa + " hari lagi)";
+  }
+  window.ringkasLangganan = ringkasLangganan; window.teksLangganan = teksLangganan;
+  function kotakSaya() {
+    var st = window.state, me = st && st.user && st.siswa ? ringkasLangganan(st.siswa) : null;
+    PERM = !!(me && me.perm);
+    if (!me) return null;
+    var box = el("div", "mb-saya");
+    box.appendChild(el("b", null, "Langganan saya"));
+    if (!me.perm && me.paket.length) me.paket.forEach(function (p) { box.appendChild(el("div", null, p.nama + ": sampai " + p.sampai + " (" + p.sisa + " hari lagi)")); });
+    else { box.appendChild(el("div", null, teksLangganan(me))); box.appendChild(el("div", null, "Akses: " + (me.akses.join(", ") || "diatur guru"))); }
+    box.appendChild(el("small", null, me.perm ? "Akunmu sudah permanen, jadi tidak perlu berlangganan lagi."
+      : me.habis ? "Pilih paket di bawah untuk membuka aksesmu lagi. Progres belajarmu tetap aman."
+      : "Beli paket yang sama untuk menambah masa aktifnya. Sisa harinya tidak hangus, dan tiap paket punya tanggal berakhir sendiri."));
+    return box;
   }
   function rupiah(n) { return "Rp" + Number(n).toLocaleString("id-ID"); }
   function hasPrice(v) { return typeof v === "number" && v > 0; }
@@ -71,7 +133,7 @@
     if (document.getElementById("mb-style")) return;
     var s = document.createElement("style"); s.id = "mb-style";
     s.textContent = [
-      "#mb-root{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 20% 30%,rgba(139,92,246,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(239,106,154,.15) 0%,transparent 50%),linear-gradient(to bottom,var(--navy-4,#0d1024),var(--navy,#161b36));color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif;line-height:1.5}",
+      "#mb-root{position:fixed;inset:0;z-index:100000;background:transparent;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Zen Kaku Gothic New',system-ui,-apple-system,sans-serif;line-height:1.5}",
       "#mb-root *{box-sizing:border-box}",
       ".mb-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 16px;background:color-mix(in srgb,var(--navy-4,#0d1024) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--pink-light,#ffb7d5) 25%,transparent)}",
       ".mb-back{border:1px solid color-mix(in srgb,var(--pink-light,#ffb7d5) 50%,transparent);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:42px;white-space:nowrap;flex:none}",
@@ -164,7 +226,14 @@
       ".mb-note b{display:block;margin-bottom:4px;color:var(--pink-light,#ffb7c5)}",
       ".mb-note ul{margin:0;padding-left:18px}",
       ".mb-foot{margin-top:14px;font-size:13px;color:var(--gray,#b9bfd9);text-align:center}",
+      "#mb-bg{position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 20% 30%,rgba(139,92,246,.15) 0%,transparent 50%),radial-gradient(ellipse at 80% 70%,rgba(239,106,154,.15) 0%,transparent 50%),linear-gradient(to bottom,var(--navy-4,#0d1024),var(--navy,#161b36));}",
+      "html.mb-open #wx{z-index:100000}",
+      ".mb-buy{transition:transform .08s ease,filter .15s ease,background .15s ease}.mb-buy:active{transform:scale(.95);filter:brightness(.88)}",
+      ".mb-wa{display:block;margin-top:6px;text-align:center;font-size:12px;color:#86efac;text-decoration:underline;text-underline-offset:2px}.mb-wa:hover{color:#bbf7d0}",
+      ".mb-buy.wait{background:#6b7280!important;color:#e5e7eb!important;cursor:wait;pointer-events:none;transform:none}",
       ".mb-off-note{color:#ffcf99;font-size:13px;margin-bottom:12px}",
+      ".mb-saya{border:1px solid rgba(16,185,129,.55);background:rgba(16,185,129,.1);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.5;color:#ebe9f5}",
+      ".mb-saya b{display:block;color:#6ee7b7;margin-bottom:2px}.mb-saya small{display:block;color:#b9b6cc;margin-top:4px}",
       ".mb-nav-btn{white-space:nowrap}",
       "@media(max-width:560px){.mb-cards{grid-template-columns:1fr}.mb-opt{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.mb-opt .mb-pr{display:flex;flex-direction:column}.mb-opt.na{min-height:0;padding:8px}}"
     ].join("\n");
@@ -187,10 +256,14 @@
     pr.appendChild(el("div", "mb-price" + (hasPrice(harga) ? "" : " none"), hasPrice(harga) ? rupiah(harga) : "Harga belum diisi"));
     if (durasi === "3 Bulan" && hasPrice(harga)) pr.appendChild(el("div", "mb-per", "≈ " + rupiah(Math.round(harga / 3)) + " per bulan"));
     c.appendChild(pr);
+    if (PERM) { c.appendChild(el("div", "mb-buy off", "Akses permanen aktif")); return c; }
     if (bayarUrl() && kode && hasPrice(harga)) {
       var bb = el("button", "mb-buy", "Bayar Sekarang"); bb.type = "button";
-      bb.onclick = function () { bayar(kode + "-" + DUR[durasi]); };
+      bb.onclick = function () { bayar(kode + "-" + DUR[durasi], bb); };
       c.appendChild(bb);
+      // pilihan kedua: bayar lewat admin di WhatsApp (diaktifkan manual oleh admin)
+      var wa = waLink(nama, durasi, harga);
+      if (wa) { var aw = el("a", "mb-wa", "atau lewat Admin WhatsApp"); aw.href = wa; aw.target = "_blank"; aw.rel = "noopener noreferrer"; c.appendChild(aw); }
       return c;
     }
     var href = waLink(nama, durasi, harga);
@@ -200,7 +273,7 @@
     return c;
   }
   var ART = null;   // modul gambar pulau SSW (js/ssw-art.js), dimuat sekali dan hanya untuk tab SSW
-  function loadArt() { if (!ART) { try { ART = import("./ssw-art.js").catch(function () { return null; }); } catch (e) { ART = Promise.resolve(null); } } return ART; }
+  function loadArt() { if (!ART) { try { ART = import("./ssw-art.js?v=20261118k").catch(function () { return null; }); } catch (e) { ART = Promise.resolve(null); } } return ART; }
 
   /* ---------- ringkasan kartu: 4 angka utama (ketuk = detail), dihitung dari teks rincian ---------- */
   function num(x) { return parseInt(String(x).replace(/\./g, ""), 10) || 0; }
@@ -399,6 +472,7 @@
     wrap.appendChild(el("p", "mb-lead", bayarUrl()
       ? "Pilih kategori, pilih paket dan durasi, lalu ketuk Bayar Sekarang. Bayar lewat QRIS, e-wallet, atau transfer bank, dan paketmu aktif otomatis setelah lunas. Ketuk angka di tiap paket untuk melihat isinya."
       : "Pilih kategori, pilih paket dan durasi, lalu ketuk Berlangganan Sekarang. Ketuk angka di tiap paket untuk melihat isinya. Pesanmu terisi otomatis di WhatsApp admin."));
+    var saya = kotakSaya(); if (saya) wrap.insertBefore(saya, wrap.lastChild);
     if (!bayarUrl() && !waBase()) wrap.appendChild(el("div", "mb-off-note", "Nomor WhatsApp admin belum diisi (js/landing-config.js → langganan.url). Tombol berlangganan nonaktif sementara."));
     var tabs = el("div", "mb-tabs"); tabs.setAttribute("role", "tablist");
     var body = el("div"); body.id = "mb-body";
@@ -421,6 +495,7 @@
     if (OPEN) return;
     START_TAB = typeof i === "number" ? i : 0;
     lastFocus = document.activeElement;
+    var bg = el("div"); bg.id = "mb-bg"; document.body.appendChild(bg); document.documentElement.classList.add("mb-open");
     document.body.appendChild(build());
     document.documentElement.style.overflow = "hidden";
     OPEN = true;
@@ -431,6 +506,7 @@
     if (!OPEN) return;
     OPEN = false;
     if (root && root.parentNode) root.parentNode.removeChild(root);
+    var bg = document.getElementById("mb-bg"); if (bg) bg.parentNode.removeChild(bg); document.documentElement.classList.remove("mb-open");
     root = null; document.documentElement.style.overflow = "";
     try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {}
   }

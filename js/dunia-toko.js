@@ -1,0 +1,153 @@
+/* DUNIA — ruangan untuk gedung yang dulu hanya papan nama: rumah warga, toko bunga, apotek, toko roti, toko musik, izakaya, karaoke, kantor (render: tools/dunia-kyoto/toko.py).
+ * Digabung ke GEDUNG, JP_GEDUNG, KOSA_GEDUNG, dan BUKA di dunia-gedung.js. */
+const ruang = (id, nama, induk, titik, jumlah = 4) => ({ bg: "sendagi/" + id, varian: "jam", ratio: "1344/756", jumlah, nama, spawn: [50, 77.3], induk, bersama: 1, titik: [{ x: 50, y: 82.3, aksi: "keluar", label: "Keluar" }, ...titik] });
+const i = (x, y, label, ...kata) => ({ x, y, aksi: "info", label, kata });
+const orang = (x, y, nx, ny, npc, label) => ({ x, y, nx, ny, npc, aksi: "npc", label });
+
+export const TOKO = {
+  rumahwarga: ruang("rumahwarga", "Rumah Warga", "kerajaan", [
+    i(48.7, 58, "Kotatsu こたつ", ["こたつに入ってください。", "Kotatsu ni haitte kudasai.", "Silakan masuk ke kotatsu."], ["暖かくて、眠くなります。", "Atatakakute, nemuku narimasu.", "Hangat, jadi mengantuk."]),
+    i(48.7, 40, "TV ruang keluarga テレビ", ["テレビをつけてもいいですか。", "Terebi o tsukete mo ii desu ka.", "Boleh saya nyalakan TV?"], ["ニュースを見ながら、朝ご飯を食べます。", "Nyūsu o minagara, asagohan o tabemasu.", "Saya sarapan sambil menonton berita."]),
+    i(66, 42, "Dapur 台所", ["台所でみそ汁を作ります。", "Daidokoro de misoshiru o tsukurimasu.", "Saya membuat sup miso di dapur."], ["お皿を洗ってくれますか。", "Osara o aratte kuremasu ka.", "Bisa tolong cuci piringnya?"]),
+    i(28, 45, "Rak buku 本棚", ["この本を借りてもいいですか。", "Kono hon o karite mo ii desu ka.", "Boleh pinjam buku ini?"]),
+    i(78, 77, "Rak sepatu 靴箱", ["靴は玄関で脱いでください。", "Kutsu wa genkan de nuide kudasai.", "Sepatunya dilepas di genkan, ya."], ["お邪魔します。", "O-jama shimasu.", "Permisi (saat masuk rumah orang)."]),
+    orang(62, 60, 65, 56, "haru", "Tuan rumah"),
+  ], 3),
+  izakaya: ruang("izakaya", "Izakaya Shirose", "yushima", [
+    i(50, 53.5, "Konter izakaya カウンター", ["何名様ですか。", "Nan-mei-sama desu ka.", "Untuk berapa orang?"], ["とりあえず、お茶をください。", "Toriaezu, ocha o kudasai.", "Untuk awal, minta teh dulu."], ["焼き鳥を三本お願いします。", "Yakitori o sanbon onegai shimasu.", "Minta tiga tusuk yakitori."]),
+    i(28, 70, "Meja tatami 座敷", ["乾杯！", "Kanpai!", "Bersulang!"], ["割り勘にしましょう。", "Warikan ni shimashō.", "Ayo bayar patungan."]),
+    i(46.4, 71, "Panci nabe 鍋", ["鍋は冬にぴったりです。", "Nabe wa fuyu ni pittari desu.", "Nabe cocok untuk musim dingin."], ["熱いから、気をつけてね。", "Atsui kara, ki o tsukete ne.", "Panas, hati-hati ya."]),
+    i(24, 53, "Menu di dinding お品書き", ["今日のおすすめは何ですか。", "Kyō no osusume wa nan desu ka.", "Rekomendasi hari ini apa?"], ["豚肉とお酒が入っていない料理はありますか。", "Butaniku to osake ga haitte inai ryōri wa arimasu ka.", "Ada masakan tanpa babi dan alkohol?"]),
+    orang(78, 53.5, 76, 44, "gen", "Pemilik izakaya"),
+  ], 5),
+  bunga: ruang("bunga", "Toko Bunga Hanasaki", "kerajaan", [
+    i(45.5, 60, "Bunga mawar バラ", ["赤いバラを五本ください。", "Akai bara o go-hon kudasai.", "Minta lima tangkai mawar merah."], ["この花は何という名前ですか。", "Kono hana wa nan to iu namae desu ka.", "Bunga ini namanya apa?"]),
+    i(35.5, 43, "Bunga musiman 季節の花", ["春には桜、秋には菊が咲きます。", "Haru ni wa sakura, aki ni wa kiku ga sakimasu.", "Musim semi sakura mekar, musim gugur krisan mekar."]),
+    i(69.8, 69, "Meja buket 花束", ["誕生日の花束を作ってください。", "Tanjōbi no hanataba o tsukutte kudasai.", "Tolong buatkan buket ulang tahun."], ["予算は二千円です。", "Yosan wa nisen-en desu.", "Anggarannya dua ribu yen."]),
+    i(71.7, 42.5, "Lemari bunga dingin 冷蔵ケース", ["花は涼しい所に置いてください。", "Hana wa suzushii tokoro ni oite kudasai.", "Bunganya taruh di tempat sejuk, ya."]),
+    orang(62, 53.5, 68.7, 45.2, "dewi", "Penjual bunga"),
+  ], 3),
+  musik: ruang("musik", "Toko Musik Otoya", "ochanomizu", [
+    i(35, 53, "Drum ドラム", ["ドラムをたたいてみてもいいですか。", "Doramu o tataite mite mo ii desu ka.", "Boleh coba main drumnya?"]),
+    i(56.5, 52, "Piano ピアノ", ["ピアノを弾くことができます。", "Piano o hiku koto ga dekimasu.", "Saya bisa main piano."], ["子供の時から習っています。", "Kodomo no toki kara naratte imasu.", "Saya belajar sejak kecil."]),
+    i(40, 60, "Gitar akustik ギター", ["このギターはいくらですか。", "Kono gitā wa ikura desu ka.", "Gitar ini berapa?"], ["もう少し安いのはありますか。", "Mō sukoshi yasui no wa arimasu ka.", "Ada yang sedikit lebih murah?"]),
+    i(76, 68, "Pengeras suara アンプ", ["音が大きすぎます。", "Oto ga ōkisugimasu.", "Suaranya terlalu keras."], ["音を小さくしてください。", "Oto o chiisaku shite kudasai.", "Tolong kecilkan suaranya."]),
+    orang(66, 54, 71.7, 43.8, "kenta", "Penjaga toko musik"),
+  ], 4),
+  apotek: ruang("apotek", "Apotek Shirose", "kerajaan", [
+    i(30, 56.5, "Obat flu かぜ薬", ["頭が痛いです。薬はありますか。", "Atama ga itai desu. Kusuri wa arimasu ka.", "Kepala saya sakit. Ada obat?"], ["一日三回、食後に飲んでください。", "Ichinichi san-kai, shokugo ni nonde kudasai.", "Minum tiga kali sehari sesudah makan."]),
+    i(30, 67.5, "Plester & obat mata ばんそうこう", ["指を切ってしまいました。", "Yubi o kitte shimaimashita.", "Jari saya tersayat."], ["目がかゆいです。", "Me ga kayui desu.", "Mata saya gatal."]),
+    i(66, 67.5, "Kursi tunggu 待合", ["番号が呼ばれるまで、お待ちください。", "Bangō ga yobareru made, omachi kudasai.", "Silakan tunggu sampai nomor Anda dipanggil."]),
+    i(79, 66, "Timbangan badan 体重計", ["体重をはかります。", "Taijū o hakarimasu.", "Saya menimbang berat badan."]),
+    orang(60, 53, 62, 43.5, "sari", "Apoteker"),
+  ], 3),
+  roti: ruang("roti", "Toko Roti Komugi", "otemachi", [
+    i(41, 55, "Melonpan メロンパン", ["焼きたてのメロンパンをください。", "Yakitate no meronpan o kudasai.", "Minta melonpan yang baru matang."], ["外はサクサク、中はふわふわです。", "Soto wa sakusaku, naka wa fuwafuwa desu.", "Luarnya renyah, dalamnya lembut."]),
+    i(31, 68, "Anpan あんパン", ["中にあんこが入っています。", "Naka ni anko ga haitte imasu.", "Isinya selai kacang merah."]),
+    i(50, 61, "Karēpan カレーパン", ["カレーパンに肉が入っていますか。", "Karēpan ni niku ga haitte imasu ka.", "Kare pan ini ada dagingnya?"]),
+    i(33, 43.5, "Oven roti パン窯", ["パンは毎朝五時に焼きます。", "Pan wa maiasa go-ji ni yakimasu.", "Roti dipanggang tiap pagi jam lima."]),
+    i(69, 69, "Meja makan roti イートイン", ["店内で食べます。", "Tennai de tabemasu.", "Makan di sini."]),
+    orang(62, 53.5, 69.2, 45.2, "anggun", "Kasir toko roti"),
+  ], 3),
+  karaoke: ruang("karaoke", "Karaoke Shirose", "ikebukuro", [
+    i(50, 47, "Panggung karaoke ステージ", ["次は誰が歌いますか。", "Tsugi wa dare ga utaimasu ka.", "Berikutnya siapa yang nyanyi?"], ["一緒に歌いましょう。", "Issho ni utaimashō.", "Ayo nyanyi bareng."]),
+    i(66, 47, "Mesin lagu 選曲", ["この歌を入れてください。", "Kono uta o irete kudasai.", "Tolong masukkan lagu ini."], ["日本語の歌はまだ難しいです。", "Nihongo no uta wa mada muzukashii desu.", "Lagu bahasa Jepang masih sulit."]),
+    i(50, 67, "Meja minuman 飲み放題", ["飲み放題は一人五百円です。", "Nomihōdai wa hitori gohyaku-en desu.", "Minum sepuasnya 500 yen per orang."]),
+    i(31, 66, "Sofa karaoke ソファ", ["あと十分で終わりです。", "Ato juppun de owari desu.", "Sepuluh menit lagi selesai."], ["一時間延長します。", "Ichi-jikan enchō shimasu.", "Tambah satu jam."]),
+  ], 5),
+  kantor: ruang("kantor", "Kantor Shirose Shōji", "otemachi", [
+    i(69, 52, "Meja kepala bagian 部長", ["部長、少しよろしいでしょうか。", "Buchō, sukoshi yoroshii deshō ka.", "Pak Kabag, boleh minta waktu sebentar?"], ["お先に失礼します。", "O-saki ni shitsurei shimasu.", "Saya pulang duluan."]),
+    i(38, 54.5, "Meja kerja 机", ["おはようございます。今日もよろしくお願いします。", "Ohayō gozaimasu. Kyō mo yoroshiku onegai shimasu.", "Selamat pagi. Mohon kerja samanya hari ini."], ["会議は二時からです。", "Kaigi wa ni-ji kara desu.", "Rapatnya mulai jam dua."]),
+    i(71, 65, "Mesin fotokopi コピー機", ["この書類を十枚コピーしてください。", "Kono shorui o jū-mai kopī shite kudasai.", "Tolong fotokopi dokumen ini sepuluh lembar."]),
+    i(30, 42, "Papan Hōrensō ほうれんそう", ["報告、連絡、相談を忘れないでください。", "Hōkoku, renraku, sōdan o wasurenaide kudasai.", "Jangan lupa lapor, kabari, dan konsultasi."]),
+  ], 6),
+};
+
+/* pintunya di kota; ruangan lama (ramen, kafe, …) juga dipakai untuk toko sejenis */
+export const BUKA_TOKO = {
+  kerajaan: { "Toko sayur": "supermarket", "Apotek": "apotek", "Toko bunga": "bunga", "Apartemen": "rumahwarga" },
+  miyako: { "Toko Kimono": "baju", "Penata rambut": "salon", "Perpustakaan": "buku", "Pagoda": "aulakuil", "Kedai teh": "kafe" },
+  shibuya: { "Shirose 100 · Belanja": null },
+  yushima: { "Kedai manisan": "kafe", "Hotel": "rumahwarga", "Izakaya": "izakaya", "Toko kue Jepang": "roti", "Aula utama": "aulakuil" },
+  ochanomizu: { "Stasiun Ochanomizu": "stasiun", "Toko gitar": "musik", "Toko musik": "musik", "Toko gitar bekas": "musik", "Toko drum": "musik", "Aula Konghucu": "aulakuil" },
+  otemachi: { "Pintu utara": "stasiun", "Pintu selatan": "stasiun", "Gedung kantor": "kantor", "Toko roti": "roti", "Restoran": "izakaya" },
+  ameyoko: { "Sepatu & baju": "baju", "Izakaya bangku jalan": "izakaya", "Toko kolong rel": "oleholeh", "Kuil Tokudaiji": "aulakuil", "Stasiun Okachimachi": "stasiun" },
+  harajuku: { "Aula utama Meiji Jingu": "aulakuil", "Toko barang lucu": "oleholeh", "Toko baju bekas": "baju" },
+  tsukiji: { "Kuil Tsukiji Hongwanji": "aulakuil", "Kedai tuna": "sushi", "Kaisendon": "sushi" },
+  ikebukuro: { "Karaoke": "karaoke", "Toko game bekas": "elektronik", "Toko kamera": "elektronik" },
+  odaiba: { "Gedung stasiun TV": "kantor" },
+  yokohama: { "Gedung pencakar langit": "kantor", "Gudang Bata Merah": "depato", "Restoran Tionghoa": "izakaya" },
+  fushimi: { "Toko kitsune udon": "ramen", "Toko inari-zushi": "sushi", "Aula utama": "aulakuil" },
+  kinkakuji: { "Rumah teh": "kafe" },
+  nara: { "Aula Buddha Agung": "aulakuil" },
+  dotonbori: { "Restoran ikan buntal": "izakaya", "Restoran kepiting": "izakaya", "Kushikatsu": "izakaya", "Okonomiyaki": "izakaya", "Arkade Shinsaibashi": "depato" },
+  osakajo: { "Menara utama": "aulakuil" },
+  fuji: { "Kedai hōtō": "ramen", "Penginapan tradisional": "rumahwarga" },
+  miyajima: { "Kuil Itsukushima": "aulakuil", "Nasi belut laut": "izakaya" },
+  kamakura: { "Tsurugaoka Hachimangū": "aulakuil", "Shirasu-don": "izakaya" },
+  taman1: { "Pusat Tamu": "kafe", "Toko Oleh-oleh": "oleholeh", "Toko Kamera": "elektronik" },
+  taman2: { "Istana Mimpi": "istana", "Toko Gaun": "baju" },
+  taman4: { "Teater Pertunjukan": "bioskop" },
+  sekolah: { "Kantin": "ramen", "Gedung 8": "aula" },
+  sudou: { "Gubuk kuil": "aulakuil" },
+  gakuen: { "Toko alat tulis": "konbini" },
+  kuyaku: { "Bank Shirose": "bank", "Supermarket Shirose": "supermarket", "Toko ponsel": "elektronik", "Perpustakaan distrik": "buku" },
+  nezu: { "Aula utama Kuil Nezu": "aulakuil", "Toko HP": "elektronik" },
+};
+
+export const JP_TOKO = {
+  "Kotatsu": "こたつ", "TV ruang keluarga": "テレビ", "Dapur": "台所[だいどころ]", "Rak sepatu": "靴箱[くつばこ]", "Tuan rumah": "家[いえ]の人[ひと]", "Konter izakaya": "カウンター", "Meja tatami": "座敷[ざしき]", "Panci nabe": "鍋[なべ]", "Menu di dinding": "お品書[しなが]き", "Pemilik izakaya": "大将[たいしょう]",
+  "Bunga mawar": "バラ", "Bunga musiman": "季節[きせつ]の花[はな]", "Meja buket": "花束[はなたば]", "Lemari bunga dingin": "冷蔵[れいぞう]ケース", "Penjual bunga": "花屋[はなや]さん", "Drum": "ドラム", "Piano": "ピアノ", "Gitar akustik": "ギター", "Pengeras suara": "アンプ", "Penjaga toko musik": "店員[てんいん]",
+  "Obat flu": "かぜ薬[ぐすり]", "Plester & obat mata": "ばんそうこう", "Timbangan badan": "体重計[たいじゅうけい]", "Apoteker": "薬剤師[やくざいし]", "Melonpan": "メロンパン", "Anpan": "あんパン", "Karēpan": "カレーパン", "Oven roti": "パン窯[がま]", "Meja makan roti": "イートイン", "Kasir toko roti": "レジ",
+  "Panggung karaoke": "ステージ", "Mesin lagu": "選曲[せんきょく]", "Meja minuman": "飲[の]み放題[ほうだい]", "Sofa karaoke": "ソファ", "Meja kepala bagian": "部長[ぶちょう]", "Meja kerja": "机[つくえ]", "Mesin fotokopi": "コピー機[き]", "Papan Hōrensō": "ほうれんそう",
+};
+export const KOSA_TOKO = {
+  "Kotatsu": ["Kotatsu adalah meja rendah berpemanas dengan selimut. Musim dingin, seluruh keluarga berkumpul di sini.", "冬[ふゆ]|musim dingin; 暖[あたた]かい|hangat; 入[はい]る|masuk", "こたつでみかんを食[た]べます。|Saya makan jeruk di kotatsu."],
+  "TV ruang keluarga": ["Terebi dari kata television. Kata kerjanya つける (menyalakan) dan 消す (mematikan).", "見[み]る|menonton; 消[け]す|mematikan; 番組[ばんぐみ]|acara", "テレビを消[け]してください。|Tolong matikan TV-nya."],
+  "Dapur": ["Daidokoro adalah dapur. Di iklan apartemen, 1K berarti satu kamar dan satu dapur kecil.", "作[つく]る|membuat; 皿[さら]|piring; 洗[あら]う|mencuci", "台所[だいどころ]をきれいにします。|Saya membersihkan dapur."],
+  "Rak sepatu": ["Di rumah Jepang sepatu dilepas di 玄関 (genkan), ujungnya dihadapkan ke pintu.", "靴[くつ]|sepatu; 脱[ぬ]ぐ|melepas; 玄関[げんかん]|area pintu masuk", "靴[くつ]をここに入[い]れてください。|Masukkan sepatunya di sini."],
+  "Konter izakaya": ["Izakaya adalah tempat makan dan minum santai. Hidangan kecil pertama yang otomatis datang disebut お通し dan ikut ditagih.", "注文[ちゅうもん]|pesanan; 飲[の]む|minum; 店[みせ]|toko", "友達[ともだち]と居酒屋[いざかや]へ行[い]きます。|Saya pergi ke izakaya dengan teman."],
+  "Meja tatami": ["Zashiki adalah tempat duduk lesehan. Lepas sepatu sebelum naik.", "座[すわ]る|duduk; 畳[たたみ]|tatami; 靴[くつ]|sepatu", "座敷[ざしき]は空[あ]いていますか。|Apakah tempat lesehannya kosong?"],
+  "Panci nabe": ["Nabe berarti panci, sekaligus masakan rebusan yang dimakan bersama dari satu panci.", "野菜[やさい]|sayur; 熱[あつ]い|panas; 一緒[いっしょ]に|bersama", "みんなで鍋[なべ]を食[た]べます。|Kami makan nabe bersama."],
+  "Menu di dinding": ["Oshinagaki adalah daftar menu, sering ditulis tangan di kertas dan ditempel di dinding.", "料理[りょうり]|masakan; 書[か]く|menulis; 今日[きょう]|hari ini", "お品書[しなが]きを見[み]せてください。|Tolong perlihatkan menunya."],
+  "Bunga mawar": ["Bara ditulis dengan katakana karena kanjinya 薔薇 sangat sulit. Bunga dihitung dengan 本 (hon).", "花[はな]|bunga; 赤[あか]い|merah; 一本[いっぽん]|satu tangkai", "バラはいい匂[にお]いがします。|Mawar wanginya enak."],
+  "Bunga musiman": ["Kisetsu adalah musim. Orang Jepang suka memajang bunga yang sesuai musimnya.", "春[はる]|musim semi; 秋[あき]|musim gugur; 咲[さ]く|mekar", "季節[きせつ]の花[はな]を飾[かざ]ります。|Saya memajang bunga musiman."],
+  "Meja buket": ["Hanataba artinya seikat bunga: 花 (bunga) dan 束 (ikat).", "作[つく]る|membuat; あげる|memberi; 誕生日[たんじょうび]|ulang tahun", "母[はは]に花束[はなたば]をあげます。|Saya memberi ibu buket bunga."],
+  "Lemari bunga dingin": ["Reizō berarti disimpan dingin, sama seperti di 冷蔵庫 (kulkas).", "冷[つめ]たい|dingin; 冷蔵庫[れいぞうこ]|kulkas; 開[あ]ける|membuka", "冷蔵[れいぞう]ケースを閉[し]めてください。|Tolong tutup lemari pendinginnya."],
+  "Drum": ["Main drum memakai kata kerja たたく (memukul), bukan 弾く.", "音[おと]|bunyi; 音楽[おんがく]|musik; 上手[じょうず]|pandai", "弟[おとうと]はドラムをたたきます。|Adik laki-laki saya main drum."],
+  "Piano": ["Alat musik tuts dan petik memakai kata kerja 弾く (hiku).", "弾[ひ]く|memainkan; 練習[れんしゅう]|latihan; 音楽[おんがく]|musik", "毎日[まいにち]ピアノを練習[れんしゅう]します。|Saya latihan piano setiap hari."],
+  "Gitar akustik": ["Kawasan Ochanomizu terkenal dengan deretan toko alat musiknya.", "弾[ひ]く|memainkan; 歌[うた]|lagu; 安[やす]い|murah", "ギターを弾[ひ]きながら歌[うた]います。|Saya bernyanyi sambil main gitar."],
+  "Pengeras suara": ["Anpu dari kata amplifier. Volume suara disebut 音量 (onryō).", "音[おと]|suara; 大[おお]きい|besar, keras; 小[ちい]さい|kecil, pelan", "音量[おんりょう]を下[さ]げてください。|Tolong turunkan volumenya."],
+  "Obat flu": ["Obat flu disebut かぜ薬. Minum obat di Jepang tetap memakai 飲む (minum).", "薬[くすり]|obat; 熱[ねつ]|demam; 飲[の]む|minum", "薬[くすり]を飲[の]んで、早[はや]く寝[ね]ます。|Saya minum obat lalu tidur cepat."],
+  "Plester & obat mata": ["Bansōkō adalah plester luka. Obat tetes mata disebut 目薬 (megusuri).", "目[め]|mata; 指[ゆび]|jari; 痛[いた]い|sakit", "ばんそうこうを貼[は]ります。|Saya menempelkan plester."],
+  "Timbangan badan": ["Taijū adalah berat badan. Tinggi badan disebut 身長 (shinchō).", "重[おも]い|berat; 軽[かる]い|ringan; 身長[しんちょう]|tinggi badan", "体重[たいじゅう]が二[に]キロ増[ふ]えました。|Berat badan saya naik dua kilo."],
+  "Melonpan": ["Melonpan dinamai begitu karena bentuknya mirip melon, rasanya belum tentu melon.", "パン|roti; 甘[あま]い|manis; 焼[や]く|memanggang", "メロンパンは甘[あま]いです。|Melonpan rasanya manis."],
+  "Anpan": ["Anpan adalah roti berisi pasta kacang merah, lahir di Tokyo pada zaman Meiji.", "豆[まめ]|kacang; 甘[あま]い|manis; 中[なか]|dalam", "あんパンを二[ふた]つください。|Minta anpan dua."],
+  "Karēpan": ["Roti goreng berisi kari. Tanyakan isi dagingnya kalau perlu.", "辛[から]い|pedas; 肉[にく]|daging; 揚[あ]げる|menggoreng", "カレーパンは少[すこ]し辛[から]いです。|Karēpan sedikit pedas."],
+  "Oven roti": ["Pan-gama adalah tungku roti. Yang baru matang disebut 焼きたて.", "朝[あさ]|pagi; 焼[や]く|memanggang; 熱[あつ]い|panas", "焼[や]きたてのパンはおいしいです。|Roti yang baru matang itu enak."],
+  "Meja makan roti": ["Īto-in artinya makan di tempat. Pajaknya 10%, sedangkan dibawa pulang 8%.", "食[た]べる|makan; 店内[てんない]|di dalam toko; 持[も]ち帰[かえ]り|dibawa pulang", "持[も]ち帰[かえ]りでお願[ねが]いします。|Dibawa pulang, ya."],
+  "Panggung karaoke": ["Karaoke lahir di Jepang. Kebanyakan orang menyewa ruang kecil, jadi tidak perlu malu.", "歌[うた]う|bernyanyi; 声[こえ]|suara; 上手[じょうず]|pandai", "カラオケで日本語[にほんご]の歌[うた]を歌[うた]います。|Saya menyanyikan lagu Jepang di karaoke."],
+  "Mesin lagu": ["Senkyoku artinya memilih lagu: 選 (memilih) dan 曲 (lagu).", "選[えら]ぶ|memilih; 曲[きょく]|lagu; 次[つぎ]|berikutnya", "好[す]きな曲[きょく]を選[えら]んでください。|Silakan pilih lagu yang disuka."],
+  "Meja minuman": ["Nomihōdai artinya minum sepuasnya. 食べ放題 (tabehōdai) artinya makan sepuasnya.", "飲[の]み物[もの]|minuman; 水[みず]|air; 一人[ひとり]|satu orang", "飲[の]み放題[ほうだい]にしますか。|Mau paket minum sepuasnya?"],
+  "Sofa karaoke": ["Menambah waktu disebut 延長 (enchō). Petugas menelepon sepuluh menit sebelum habis.", "時間[じかん]|waktu; 終[お]わる|selesai; 電話[でんわ]|telepon", "延長[えんちょう]しますか。|Mau tambah waktu?"],
+  "Meja kepala bagian": ["Buchō adalah kepala bagian. Jabatan dipakai langsung sebagai sapaan, tanpa さん.", "会社[かいしゃ]|perusahaan; 仕事[しごと]|pekerjaan; 相談[そうだん]|konsultasi", "部長[ぶちょう]は会議中[かいぎちゅう]です。|Pak Kabag sedang rapat."],
+  "Meja kerja": ["Tsukue adalah meja belajar atau meja kerja. Meja makan disebut テーブル.", "仕事[しごと]|pekerjaan; 会議[かいぎ]|rapat; 始[はじ]まる|mulai", "机[つくえ]の上[うえ]を片付[かたづ]けます。|Saya merapikan atas meja."],
+  "Mesin fotokopi": ["Kopī-ki: 機 (ki) berarti mesin. Lembaran kertas dihitung dengan 枚 (mai).", "紙[かみ]|kertas; 一枚[いちまい]|satu lembar; 書類[しょるい]|dokumen", "コピー機[き]の使[つか]い方[かた]を教[おし]えてください。|Tolong ajari cara memakai mesin fotokopi."],
+  "Papan Hōrensō": ["Hō-Ren-Sō: 報告 (lapor), 連絡 (kabari), 相談 (konsultasi). Bunyinya sama dengan bayam (ほうれん草), jadi mudah diingat.", "報告[ほうこく]|laporan; 連絡[れんらく]|kabar; 相談[そうだん]|konsultasi", "問題[もんだい]があったら、すぐ報告[ほうこく]します。|Kalau ada masalah, saya segera lapor."],
+};
+
+/* Ruangan lama (dulu gambar datar yang melayang) pindah ke ruangan 3D: bg = gambarnya, titik = letak baru tiap benda [x, y, x tokoh, y tokoh]. Titik yang tidak disebut dihapus. */
+export const PINDAH = {
+  baju: { bg: "baju", titik: { "Shop & lemari": [50, 49.5, 50, 40], "Kamar pas & cermin": [76, 74], "Rak kaos": [32, 38], "Gantungan kemeja": [28.5, 51.5], "Rak obral": [47.5, 63], "Manekin mantel": [26, 76], "Kasir": [57.5, 49.5], "Rak sweter": [68.5, 38], "Kimono": [66, 57.5] } },
+  serbaada: { bg: "baju", titik: { "Shop": [50, 49.5, 50, 40], "Yukata": [28.5, 51.5], "Gantungan baju": [28, 64], "Rak handuk": [68.5, 38], "Furoshiki": [47.5, 63], "Kimono": [66, 57.5], "Tumpukan kaos": [32, 38] } },
+  buku: { bg: "perpus", titik: { "Rangkuman": [50, 49.5, 50, 40], "Cerita & Berita": [24, 62], "Seputar Jepang": [75.5, 38], "Wisata Jepang": [36.5, 38], "Rak buku": [25.5, 38], "Buku baru": [64, 38], "Meja kaligrafi": [75.5, 53.5], "Buku yang dikembalikan": [77, 66], "Meja baca": [44, 68], "Lampu baca": [58, 68] } },
+  lapakbuku: { bg: "perpus", titik: { "Cerita & Berita": [50, 49.5, 50, 40], "Meja baca": [44, 68], "Rak buku": [30, 38], "Kuas tulis": [75.5, 53.5], "Buku murah": [77, 66], "Rak novel": [69, 38], "Buku pelajaran": [24, 62], "Lampu kertas": [58, 68] } },
+  salon: { bg: "salon", titik: { "Ubah penampilan": [34, 59, 31.5, 48.5], "Rak sampo": [62.5, 57], "Kursi potong": [42.5, 43], "Gunting & sisir": [26.5, 43], "Meja reservasi": [26, 59], "Tempat keramas": [71, 39.5], "Lemari handuk": [77.5, 57], "Bangku tunggu": [66.5, 73] } },
+  kedai: { bg: "kedai", titik: { "Ruang Game": [50, 49.5, 50, 40], "Rak permainan": [30, 38], "Papan go": [27.5, 54.5], "Papan shogi": [26, 70], "Meja pesan": [57, 49.5], "Mesin game": [71.5, 43.5], "Teko besi": [72, 66], "Meja tatami": [64.5, 68] } },
+  senjata: { bg: "senjata", titik: { "Shiken": [50, 50, 50, 40], "Choukai": [20.5, 69], "Pajangan katana": [31.5, 36], "Baju zirah": [22, 42], "Tungku api": [76, 52.5], "Landasan besi": [73, 62], "Rak pedang latihan": [22.5, 54.5], "Peti pedang": [79, 75] } },
+  istana: { bg: "istana", titik: { "Istana Shirose": [50, 45, 50, 39], "Baju zirah": [21, 48.5], "Layar lipat": [61, 44], "Lampion berdiri": [60, 51], "Karpet merah": [50, 63], "Tiang kayu": [35, 60], "Bendera lambang": [76, 37], "Tatami": [28, 56] } },
+  rumah: { bg: "rumahwarga", titik: { "Rumah Pak Haryo": [62, 60, 65, 56], "Meja teh": [48.7, 60], "Rak buku": [28, 45], "Bonsai": [66, 80], "Pintu masuk": [43, 78] } },
+  onsen: { bg: "sento", titik: { "Onsen": [50, 70.2, 50, 58], "Bak air panas": [15.9, 40.5], "Ruang ganti": [16.5, 66.7], "Handuk": [83, 66.5], "Tempat istirahat": [70, 60], "Rak sepatu": [40.6, 79.3], "Pancuran air panas": [30.9, 48] } },
+  kuil: { bg: "aulakuil", titik: { "Hafalan": [50, 50.5, 57.5, 45], "Misi harian": [22.1, 66.4], "Kalender": [77.9, 66.4], "Altar": [40, 41], "Lentera": [33, 53], "Bendera kuil": [28, 36], "Tatami": [50, 70] } },
+  akademi: { bg: "kelas-n5", titik: { "Materi": [50, 41, 50, 33.5], "Silabus": [33, 34], "Kaiwa": [67, 34], "Papan tulis": [43, 34], "Buku pelajaran": [20.5, 80], "Meja murid": [44, 53], "Rak buku": [79, 80] } },
+};

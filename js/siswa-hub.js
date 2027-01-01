@@ -9,7 +9,7 @@
  * Route: #profile, #profile/akses, #profile/nilai
  * Hanya MEMBACA data yang sudah ada (tidak mengubah aturan akses).
  * ===================================================================== */
-import { initSswCore, kaiwaUmumBoleh, sswAdaAkses, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20261226b";
+import { initSswCore, kaiwaUmumBoleh, sswAdaAkses, loadBidang, sswAllowed, loadKelasAkses, loadPack, loadQuiz, fullQuizzes, esc, plain } from "./ssw-core.js?v=20270101c";
 
 const LOADERS = {};
 let C = null;   // { FB, state, renderCharacter, DEFAULT_EQUIPPED, canAccessLevel }
@@ -65,11 +65,28 @@ const tabBar = (t) => `<div class="hub-tabs">${[["profil", "👤 Profil"], ["aks
 export async function renderHub(rest) {
   // Halaman Profil polos: hanya tombol Keluar. (Tab Akses/Nilai tetap bisa dibuka langsung lewat #profile/akses atau #profile/nilai.)
   if (!["akses", "nilai"].includes(rest && rest[0])) {
-    return `<div class="panel" style="text-align:center"><h2>👤 Profil</h2><button class="btn ghost danger" style="margin-top:12px" onclick="logout()">⎋ Keluar</button></div>`;
+    return `<div class="panel" style="text-align:center"><h2>👤 Profil</h2>${await langgananHtml()}<button class="btn ghost danger" style="margin-top:12px" onclick="logout()">⎋ Keluar</button></div>`;
   }
   const tab = ["akses", "nilai"].includes(rest && rest[0]) ? rest[0] : "profil";
   const body = tab === "akses" ? await tabAkses() : tab === "nilai" ? await tabNilai() : await tabProfil();
   return `<div class="panel">${CSS}<h2>👤 Akun Saya</h2>${tabBar(tab)}${body}</div>`;
+}
+
+/* ---------- Langganan saya (ringkasan dari js/membership.js) ---------- */
+async function langgananHtml(bidang) {
+  const s = C.state.siswa, f = window.ringkasLangganan;
+  if (!C.state.user || !s || !f) return "";
+  let nama = {};
+  try { (bidang || await sswTersedia()).forEach(b => { nama[b.slug] = b.nama || b.slug; }); } catch (e) {}
+  const r = f(s, nama); if (!r) return "";
+  const warna = r.habis ? "rgba(248,113,113,.6)" : "rgba(16,185,129,.55)";
+  return `<div style="text-align:left; border:1px solid ${warna}; border-radius:12px; padding:12px 14px; margin:12px 0; font-size:14px; line-height:1.5">
+    <b style="display:block; margin-bottom:2px">💳 Langganan saya</b>
+    ${!r.perm && r.paket && r.paket.length
+      ? r.paket.map(p => `<div>${esc(p.nama)}: sampai ${esc(p.sampai)} <small style="color:var(--gray)">(${p.sisa} hari lagi)</small></div>`).join("")
+      : `<div>${esc(window.teksLangganan(r))}</div><div>Akses: ${esc(r.akses.join(", ") || "diatur guru")}</div>`}
+    ${r.perm ? "" : `<button class="btn sm" style="margin-top:8px" data-open-pricing>${r.habis ? "Aktifkan lagi" : "Tambah masa aktif"}</button>`}
+  </div>`;
 }
 
 /* ---------- peran / status ---------- */
@@ -164,6 +181,7 @@ async function tabAkses() {
   const kelola = guru ? `<div class="hub-card" id="hc-kelola" style="margin-top:18px"><button onclick="hubNilai('kelola')"><span><b>⚙️ Kelola akses kelas &amp; siswa</b><small>Atur akses JLPT, JFT, tiap bidang SSW, kelas, status &amp; peran — langsung dari sini</small></span><span class="car">▶</span></button><div class="hub-body"></div></div>` : "";
   return `
     <h3 class="hub-grp" style="margin-top:4px">Akun</h3>${akunInfo}
+    ${await langgananHtml(bidang)}
     ${kelola}
     ${jlpt ? `<h3 class="hub-grp">🎌 JLPT</h3><div class="hub-grid">${jlpt}</div>` : ""}
     ${jft ? `<h3 class="hub-grp">📘 JFT-Basic</h3><div class="hub-grid">${jft}</div>` : ""}

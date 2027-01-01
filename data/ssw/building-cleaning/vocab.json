@@ -1342,7 +1342,7 @@
    "kata": "発熱",
    "kana": "はつねつ",
    "romaji": "hatsunetsu",
-   "arti": "panas berlebih",
+   "arti": "demam; timbul panas",
    "cat": "Keselamatan",
    "bab": "bab2",
    "src": [
@@ -1653,7 +1653,7 @@
    "rb": [
     "感電|かんでん"
    ],
-   "contoh": "ぬれた{手|て}でプラグを{触|ふ}ると{感電|かんでん}する。",
+   "contoh": "ぬれた{手|て}でプラグを{触|さわ}ると{感電|かんでん}する。",
    "arti_contoh": "Menyentuh colokan dengan tangan basah bisa tersengat listrik."
   },
   {
@@ -2564,7 +2564,7 @@
    "kata": "アルカリ性",
    "kana": "アルカリせい",
    "romaji": "arukarisei",
-   "arti": "alkali",
+   "arti": "bersifat basa (alkali)",
    "cat": "Karbol",
    "bab": "bab3",
    "src": [
@@ -4358,7 +4358,7 @@
    "src": [
     "b3s3"
    ],
-   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|ておし}し{台車|だいしゃ}。",
+   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|てお}し{台車|だいしゃ}。",
    "arti_contoh": "Gelas Pengukur; Alat Sedot WC; Keranjang Peralatan; Keranjang Limbah; Troli Dorong."
   },
   {
@@ -5012,7 +5012,7 @@
    "rb": [
     "基本|きほん"
    ],
-   "contoh": "{第|だい}１{章|しょう}＝{基本|きほん}、{第|だい}２{章|しょう}＝{日常|にちじょう}、{第|だい}３{章|しょう}＝{定期|てい}{清掃|せいそう}。",
+   "contoh": "{第|だい}１{章|しょう}＝{基本|きほん}、{第|だい}２{章|しょう}＝{日常|にちじょう}、{第|だい}３{章|しょう}＝{定期|ていき}{清掃|せいそう}。",
    "arti_contoh": ""
   },
   {
@@ -5319,7 +5319,7 @@
    "kata": "持つ",
    "kana": "もつ",
    "romaji": "motsu",
-   "arti": "memegang",
+   "arti": "memegang; membawa",
    "cat": "Istilah materi",
    "bab": "bab1",
    "src": [
@@ -5555,9 +5555,9 @@
   },
   {
    "id": "bc-173",
-   "kata": "気持",
-   "kana": "きも",
-   "romaji": "kimo",
+   "kata": "気持ち",
+   "kana": "きもち",
+   "romaji": "kimochi",
    "arti": "perasaan",
    "cat": "Istilah materi",
    "bab": "bab1",
@@ -5567,7 +5567,7 @@
     "b2s1"
    ],
    "rb": [
-    "気持|きも"
+    "気持|きもち"
    ],
    "contoh": "さわやかな{気持|きも}ちで{仕事|しごと}にかかろう",
    "arti_contoh": ""
@@ -6658,7 +6658,7 @@
    "kata": "普段除去",
    "kana": "ふだんじょきょ",
    "romaji": "fudanjokyo",
-   "arti": "tidak terangkat biasanya",
+   "arti": "pembersihan sehari-hari",
    "cat": "Istilah materi",
    "bab": "bab1",
    "src": [
@@ -6686,23 +6686,6 @@
    ],
    "contoh": "{毎日|まいにち}の{清掃|せいそう}を{大切|たいせつ}にする。",
    "arti_contoh": "Menghargai pembersihan harian."
-  },
-  {
-   "id": "bc-233",
-   "kata": "毎日行",
-   "kana": "まいにちおこな",
-   "romaji": "mainichiokona",
-   "arti": "dilakukan tiap hari",
-   "cat": "Istilah materi",
-   "bab": "bab1",
-   "src": [
-    "b1s3"
-   ],
-   "rb": [
-    "毎日行|まいにちおこな"
-   ],
-   "contoh": "**{日常清掃|にちじょうせいそう}**：{毎日行|まいにちおこな}う{清掃|せいそう}で、キレイを{維持|いじ}するための{清掃|せいそう}。（{日々|ひび}の{清掃|せいそう}）",
-   "arti_contoh": ""
   },
   {
    "id": "bc-234",
@@ -7502,9 +7485,9 @@
   },
   {
    "id": "bc-276",
-   "kata": "互",
-   "kana": "たが",
-   "romaji": "taga",
+   "kata": "互い",
+   "kana": "たがい",
+   "romaji": "tagai",
    "arti": "saling",
    "cat": "Istilah materi",
    "bab": "bab1",
@@ -7512,7 +7495,7 @@
     "b1s6"
    ],
    "rb": [
-    "互|たが"
+    "互|たがい"
    ],
    "contoh": "{職場|しょくば}とプライベートははっきり{分|わ}けて、{職場|しょくば}ではお{互|たが}いに{認|みと}め{合|あ}って{仕事|しごと}をしましょう。",
    "arti_contoh": ""
@@ -9053,24 +9036,6 @@
    "arti_contoh": ""
   },
   {
-   "id": "bc-360",
-   "kata": "気配",
-   "kana": "きくば",
-   "romaji": "kikuba",
-   "arti": "perhatian",
-   "cat": "Istilah materi",
-   "bab": "bab2",
-   "src": [
-    "b2s1",
-    "b2s4"
-   ],
-   "rb": [
-    "気配|きくば"
-   ],
-   "contoh": "エレベーターの{使用中|しようちゅう}にお{客様|きゃくさま}が{待|ま}っていたら、いったん{外|そと}に{出|で}て{譲|ゆず}るなどの{気配|きくば}りも{必要|ひつよう}",
-   "arti_contoh": ""
-  },
-  {
    "id": "bc-361",
    "kata": "清掃方法",
    "kana": "せいそうほうほう",
@@ -9435,10 +9400,10 @@
   },
   {
    "id": "bc-379",
-   "kata": "水",
-   "kana": "みず",
-   "romaji": "mizu",
-   "arti": "genangan air",
+   "kata": "水たまり",
+   "kana": "みずたまり",
+   "romaji": "mizutamari",
+   "arti": "air",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -9566,7 +9531,7 @@
    "kata": "自在",
    "kana": "じざい",
    "romaji": "jizai",
-   "arti": "sapu serbaguna",
+   "arti": "bebas diatur (自在ぼうき: sapu lantai berkepala lentur)",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -9597,7 +9562,7 @@
    "rb": [
     "表示|ひょうじ"
    ],
-   "contoh": "{作業中|さぎょうちゅう}の{表示|ひょうじ}を{出|で}す。",
+   "contoh": "{作業中|さぎょうちゅう}の{表示|ひょうじ}を{出|だ}す。",
    "arti_contoh": "Memasang tanda sedang bekerja."
   },
   {
@@ -10411,24 +10376,6 @@
    "arti_contoh": ""
   },
   {
-   "id": "bc-432",
-   "kata": "周",
-   "kana": "まわ",
-   "romaji": "mawa",
-   "arti": "sekeliling",
-   "cat": "Istilah materi",
-   "bab": "bab2",
-   "src": [
-    "b2s4",
-    "b2s19"
-   ],
-   "rb": [
-    "周|まわ"
-   ],
-   "contoh": "{階段|かいだん}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}！{事故|じこ}を{起|お}こさないように{周|まわ}りや{資器材|しざい}を{置|お}く{場所|ばしょ}など{気配|きくば}りを{忘|わす}れないでね！",
-   "arti_contoh": ""
-  },
-  {
    "id": "bc-433",
    "kata": "回収",
    "kana": "かいしゅう",
@@ -10536,7 +10483,7 @@
    "rb": [
     "手|て"
    ],
-   "contoh": "まず{先端|せんたん}を{上|うえ}の{手|て}の{親指|おやゆび}で{押|お}えるように{握|にぎ}る（30〜40cm）。",
+   "contoh": "まず{先端|せんたん}を{上|うえ}の{手|て}の{親指|おやゆび}で{押|おさ}えるように{握|にぎ}る（30〜40cm）。",
    "arti_contoh": ""
   },
   {
@@ -10708,7 +10655,7 @@
    "rb": [
     "次|つぎ"
    ],
-   "contoh": "ほうきのゴミを{落|おと}としてから{次|つぎ}の{場所|ばしょ}に{移動|いどう}する。",
+   "contoh": "ほうきのゴミを{落|お}としてから{次|つぎ}の{場所|ばしょ}に{移動|いどう}する。",
    "arti_contoh": ""
   },
   {
@@ -10794,9 +10741,9 @@
   },
   {
    "id": "bc-451",
-   "kata": "特",
-   "kana": "とく",
-   "romaji": "toku",
+   "kata": "特に",
+   "kana": "とくに",
+   "romaji": "tokuni",
    "arti": "khususnya",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -10806,7 +10753,7 @@
    "rb": [
     "特|とく"
    ],
-   "contoh": "{階段|かいだん}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}！{事故|じこ}を{起|お}こさないように{周|まわ}りや{資器材|しざい}を{置|お}く{場所|ばしょ}など{気配|きくば}りを{忘|わす}れないでね！",
+   "contoh": "{階段|かいだん}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}！{事故|じこ}を{起|お}こさないように{周|まわ}りや{資器材|しきざい}を{置|お}く{場所|ばしょ}など{気配|きくば}りを{忘|わす}れないでね！",
    "arti_contoh": ""
   },
   {
@@ -10859,7 +10806,7 @@
    "rb": [
     "落|おと"
    ],
-   "contoh": "ほうきのゴミを{落|おと}としてから{次|つぎ}の{場所|ばしょ}に{移動|いどう}する。",
+   "contoh": "ほうきのゴミを{落|お}としてから{次|つぎ}の{場所|ばしょ}に{移動|いどう}する。",
    "arti_contoh": ""
   },
   {
@@ -10908,8 +10855,8 @@
   {
    "id": "bc-457",
    "kata": "資器材",
-   "kana": "しざい",
-   "romaji": "shizai",
+   "kana": "しきざい",
+   "romaji": "shikizai",
    "arti": "alat dan bahan",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -10917,9 +10864,9 @@
     "b2s4"
    ],
    "rb": [
-    "資器材|しざい"
+    "資器材|しきざい"
    ],
-   "contoh": "{階段|かいだん}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}！{事故|じこ}を{起|お}こさないように{周|まわ}りや{資器材|しざい}を{置|お}く{場所|ばしょ}など{気配|きくば}りを{忘|わす}れないでね！",
+   "contoh": "{階段|かいだん}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}！{事故|じこ}を{起|お}こさないように{周|まわ}りや{資器材|しきざい}を{置|お}く{場所|ばしょ}など{気配|きくば}りを{忘|わす}れないでね！",
    "arti_contoh": ""
   },
   {
@@ -10938,7 +10885,7 @@
    "rb": [
     "起|お"
    ],
-   "contoh": "{階段|かいだん}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}！{事故|じこ}を{起|お}こさないように{周|まわ}りや{資器材|しざい}を{置|お}く{場所|ばしょ}など{気配|きくば}りを{忘|わす}れないでね！",
+   "contoh": "{階段|かいだん}は{特|とく}に{注意|ちゅうい}が{必要|ひつよう}！{事故|じこ}を{起|お}こさないように{周|まわ}りや{資器材|しきざい}を{置|お}く{場所|ばしょ}など{気配|きくば}りを{忘|わす}れないでね！",
    "arti_contoh": ""
   },
   {
@@ -11917,8 +11864,8 @@
   {
    "id": "bc-510",
    "kata": "水洗",
-   "kana": "みずあら",
-   "romaji": "mizuara",
+   "kana": "すいせん",
+   "romaji": "suisen",
    "arti": "cuci dengan air",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -11926,7 +11873,7 @@
     "b2s6"
    ],
    "rb": [
-    "水洗|みずあら"
+    "水洗|すいせん"
    ],
    "contoh": "{汚|よご}れたラーグはハンドルから{外|はず}して{水洗|みずあら}い。",
    "arti_contoh": ""
@@ -12700,17 +12647,18 @@
   },
   {
    "id": "bc-553",
-   "kata": "真っ",
-   "kana": "まっ",
-   "romaji": "ma",
-   "arti": "tepat, sangat",
+   "kata": "真っ直ぐ",
+   "kana": "まっすぐ",
+   "romaji": "massugu",
+   "arti": "lurus",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
     "b2s7"
    ],
    "rb": [
-    "真|ま"
+    "真|ま",
+    "直|す"
    ],
    "contoh": "ヘッド{幅|はば}を{重|かさ}ねるようにヘッドを{前後|ぜんご}させる：①{真|ま}っ{直|す}ぐ{往復|おうふく}してから②{横位置|よこいち}にずらす。",
    "arti_contoh": ""
@@ -13009,9 +12957,9 @@
     "b2s9"
    ],
    "rb": [
-    "つ折|おり"
+    "つ折|お"
    ],
-   "contoh": "タオルは8{つ折|おり}りにする（2つ{折|お}り→4つ{折|お}り→8つ{折|お}り）。",
+   "contoh": "タオルは8{つ折|お}りにする（2つ{折|お}り→4つ{折|お}り→8つ{折|お}り）。",
    "arti_contoh": ""
   },
   {
@@ -13318,9 +13266,9 @@
   },
   {
    "id": "bc-588",
-   "kata": "乾拭",
-   "kana": "からぶ",
-   "romaji": "karabu",
+   "kata": "乾拭き",
+   "kana": "からぶき",
+   "romaji": "karabuki",
    "arti": "lap kering",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -13332,7 +13280,7 @@
     "b2s16"
    ],
    "rb": [
-    "乾拭|からぶ"
+    "乾拭|からぶき"
    ],
    "contoh": "ガラスは{上|うえ}から{下|した}へ{一筆書|ひとふでが}き、グルグル{禁止|きんし}。{四隅|よすみ}は{中指|なかゆび}。スプレーなしは{水拭|みずぶ}き→{乾拭|からぶ}き。",
    "arti_contoh": ""
@@ -13692,9 +13640,9 @@
   },
   {
    "id": "bc-609",
-   "kata": "汚物入",
-   "kana": "おぶつい",
-   "romaji": "obutsui",
+   "kata": "汚物入れ",
+   "kana": "おぶついれ",
+   "romaji": "obutsuire",
    "arti": "wadah benda kotor",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -13702,7 +13650,7 @@
     "b2s12"
    ],
    "rb": [
-    "汚物入|おぶつい"
+    "汚物入|おぶついれ"
    ],
    "contoh": "{次|つぎ}に{汚物入|おぶつい}れとゴミ{箱|ばこ}の{中身|なかみ}を{回収|かいしゅう}。ゴミ{処理用手袋|しょりようてぶくろ}、{新|あたら}しい{袋|ふくろ}を{装着|そうちゃく}。",
    "arti_contoh": ""
@@ -14277,7 +14225,7 @@
    "rb": [
     "手摺|てすり"
    ],
-   "contoh": "{手摺|てすり}は{多|おお}くの{人|ひと}が{触|ふ}る。",
+   "contoh": "{手摺|てすり}は{多|おお}くの{人|ひと}が{触|さわ}る。",
    "arti_contoh": "Pegangan tangga disentuh banyak orang."
   },
   {
@@ -14528,7 +14476,7 @@
    "rb": [
     "汚物|おぶつ"
    ],
-   "contoh": "{便器外側|べんきそとがわ}の{乾拭|からぶ}き（①②→{汚物|おぶつ}が{直接触|ちょくせつさわ}れるところ、③→{人|ひと}が{触|さわ}る{場所|ばしょ}）",
+   "contoh": "{便器外側|べんきそとがわ}の{乾拭|からぶ}き（①②→{汚物|おぶつ}が{直接触|ちょくせつふ}れるところ、③→{人|ひと}が{触|さわ}る{場所|ばしょ}）",
    "arti_contoh": ""
   },
   {
@@ -14597,23 +14545,6 @@
     "状|じょう"
    ],
    "contoh": "{隙間|すきま}はロープ{状|じょう}にしたタオル",
-   "arti_contoh": ""
-  },
-  {
-   "id": "bc-660",
-   "kata": "直接触",
-   "kana": "ちょくせつさわ",
-   "romaji": "chokusetsusawa",
-   "arti": "bersentuhan langsung",
-   "cat": "Istilah materi",
-   "bab": "bab2",
-   "src": [
-    "b2s15"
-   ],
-   "rb": [
-    "直接触|ちょくせつさわ"
-   ],
-   "contoh": "{便器外側|べんきそとがわ}の{乾拭|からぶ}き（①②→{汚物|おぶつ}が{直接触|ちょくせつさわ}れるところ、③→{人|ひと}が{触|さわ}る{場所|ばしょ}）",
    "arti_contoh": ""
   },
   {
@@ -14686,28 +14617,11 @@
    "arti_contoh": "4 jenis penyedot debu"
   },
   {
-   "id": "bc-665",
-   "kata": "型掃除機",
-   "kana": "がたそうじき",
-   "romaji": "gatasoujiki",
-   "arti": "penyedot debu tipe",
-   "cat": "Istilah materi",
-   "bab": "bab2",
-   "src": [
-    "b2s16"
-   ],
-   "rb": [
-    "型掃除機|がたそうじき"
-   ],
-   "contoh": "{床|ゆか}にゴミが{溜|た}まるので{自在|じざい}ぼうきやハンディ{型掃除機|がたそうじき}で{回収|かいしゅう}してから（{自在|じざい}ぼうき P.22）。",
-   "arti_contoh": ""
-  },
-  {
    "id": "bc-666",
    "kata": "汚垂石",
    "kana": "おだれいし",
    "romaji": "odareishi",
-   "arti": "ambang pelindung bawah",
+   "arti": "batu alas di bawah urinoir (penahan tetesan)",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -14721,7 +14635,7 @@
   },
   {
    "id": "bc-667",
-   "kata": "汚物入",
+   "kata": "汚物入れ",
    "kana": "おぶついれ",
    "romaji": "obutsuire",
    "arti": "wadah benda kotor",
@@ -14968,8 +14882,8 @@
   {
    "id": "bc-681",
    "kata": "袋",
-   "kana": "ぶくろ",
-   "romaji": "bukuro",
+   "kana": "ふくろ",
+   "romaji": "fukuro",
    "arti": "kantong",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -14977,7 +14891,7 @@
     "b2s17"
    ],
    "rb": [
-    "袋|ぶくろ"
+    "袋|ふくろ"
    ],
    "contoh": "{共用|きょうよう}スペースのゴミ{箱|ばこ}はゴミ{袋|ぶくろ}を{交換|こうかん}しておこう。{内部|ないぶ}が{汚|よご}れていたら{拭|ふ}いておく。",
    "arti_contoh": ""
@@ -15004,7 +14918,7 @@
    "kata": "十分注意",
    "kana": "じゅうぶんちゅうい",
    "romaji": "juubunchuui",
-   "arti": "cukup hati-hati",
+   "arti": "sangat berhati-hati",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -15329,8 +15243,8 @@
   {
    "id": "bc-702",
    "kata": "会社",
-   "kana": "がいしゃ",
-   "romaji": "gaisha",
+   "kana": "かいしゃ",
+   "romaji": "kaisha",
    "arti": "perusahaan",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -15338,7 +15252,7 @@
     "b2s19"
    ],
    "rb": [
-    "会社|がいしゃ"
+    "会社|かいしゃ"
    ],
    "contoh": "{会社|かいしゃ}の{電話|でんわ}、{携帯電話|けいたいでんわ}、コピー{機|き}などを{私用|しよう}に{使|つか}わない",
    "arti_contoh": "Jangan menggunakan telepon perusahaan, HP, dan mesin foto copy untuk keperluan pribadi."
@@ -15379,9 +15293,9 @@
   },
   {
    "id": "bc-705",
-   "kata": "使用済",
-   "kana": "しようず",
-   "romaji": "shiyouzu",
+   "kata": "使用済み",
+   "kana": "しようずみ",
+   "romaji": "shiyouzumi",
    "arti": "sudah dipakai",
    "cat": "Istilah materi",
    "bab": "bab2",
@@ -15391,7 +15305,7 @@
    "rb": [
     "使用済|しようず"
    ],
-   "contoh": "{使用済|しようず}のタオルは{分|わ}けて{洗|あら}う。",
+   "contoh": "{使用済|しようず}みのタオルは{分|わ}けて{洗|あら}う。",
    "arti_contoh": "Lap yang sudah dipakai dicuci terpisah."
   },
   {
@@ -15546,7 +15460,7 @@
    "rb": [
     "在宅医療用|ざいたくいりょうよう"
    ],
-   "contoh": "{在宅医療用|ざいたくいりょうよう}の{注射針|ちゅうしゃばり}は、{一般|いっぱん}の{ごみ箱|ごみばこ}に{入|はい}れない。",
+   "contoh": "{在宅医療用|ざいたくいりょうよう}の{注射針|ちゅうしゃばり}は、{一般|いっぱん}の{ごみ箱|ごみばこ}に{入|い}れない。",
    "arti_contoh": "Jarum suntik untuk perawatan di rumah tidak dibuang ke tempat sampah biasa."
   },
   {
@@ -15834,7 +15748,7 @@
    "kata": "深酒",
    "kana": "ふかざけ",
    "romaji": "fukazake",
-   "arti": "mabuk berat",
+   "arti": "minum alkohol berlebihan",
    "cat": "Istilah materi",
    "bab": "bab2",
    "src": [
@@ -15962,7 +15876,7 @@
    "rb": [
     "知事登録|ちじとうろく"
    ],
-   "contoh": "{知事登録|ちじとうろく}をした{会社|かいしゃ}に{頼|たよ}む。",
+   "contoh": "{知事登録|ちじとうろく}をした{会社|かいしゃ}に{頼|たの}む。",
    "arti_contoh": "Meminta perusahaan yang terdaftar di gubernur."
   },
   {
@@ -16183,7 +16097,7 @@
    "rb": [
     "電気機械|でんききかい"
    ],
-   "contoh": "{電気機械|でんききかい}は{水|みず}に{弱|じゃく}い。",
+   "contoh": "{電気機械|でんききかい}は{水|みず}に{弱|よわ}い。",
    "arti_contoh": "Mesin listrik rentan terhadap air."
   },
   {
@@ -17217,23 +17131,6 @@
    "arti_contoh": "Setelah pelapisan wax lantai, keringkan dengan baik."
   },
   {
-   "id": "bc-812",
-   "kata": "性洗剤",
-   "kana": "せいせんざい",
-   "romaji": "seisenzai",
-   "arti": "deterjen berjenis",
-   "cat": "Istilah materi",
-   "bab": "bab3",
-   "src": [
-    "b3s5"
-   ],
-   "rb": [
-    "性洗剤|せいせんざい"
-   ],
-   "contoh": "{養生|ようじょう}マット、アルカリ{性洗剤|せいせんざい}、{樹脂|じゅし}ワックス、フロアサイン。",
-   "arti_contoh": ""
-  },
-  {
    "id": "bc-813",
    "kata": "散布",
    "kana": "さんぷ",
@@ -17252,9 +17149,9 @@
   },
   {
    "id": "bc-814",
-   "kata": "汚水取",
-   "kana": "おすいと",
-   "romaji": "osuito",
+   "kata": "汚水取り",
+   "kana": "おすいとり",
+   "romaji": "osuitori",
    "arti": "pengambilan air kotor",
    "cat": "Istilah materi",
    "bab": "bab3",
@@ -17979,9 +17876,9 @@
   },
   {
    "id": "bc-856",
-   "kata": "横引",
-   "kana": "よこび",
-   "romaji": "yokobi",
+   "kata": "横引き",
+   "kana": "よこびき",
+   "romaji": "yokobiki",
    "arti": "tarikan menyamping",
    "cat": "Istilah materi",
    "bab": "bab3",
@@ -17989,7 +17886,7 @@
     "b3s10"
    ],
    "rb": [
-    "横引|よこび"
+    "横引|よこびき"
    ],
    "contoh": "{下|した}20cmは{横引|よこび}き",
    "arti_contoh": ""
@@ -18200,7 +18097,7 @@
    "rb": [
     "台車|だいしゃ"
    ],
-   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|ておし}し{台車|だいしゃ}。",
+   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|てお}し{台車|だいしゃ}。",
    "arti_contoh": ""
   },
   {
@@ -18222,7 +18119,7 @@
   },
   {
    "id": "bc-870",
-   "kata": "手押",
+   "kata": "手押し",
    "kana": "ておし",
    "romaji": "teoshi",
    "arti": "didorong tangan",
@@ -18232,9 +18129,9 @@
     "b3s12"
    ],
    "rb": [
-    "手押|ておし"
+    "手押|てお"
    ],
-   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|ておし}し{台車|だいしゃ}。",
+   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|てお}し{台車|だいしゃ}。",
    "arti_contoh": ""
   },
   {
@@ -18302,14 +18199,14 @@
    "rb": [
     "計量|けいりょう"
    ],
-   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|ておし}し{台車|だいしゃ}。",
+   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|てお}し{台車|だいしゃ}。",
    "arti_contoh": ""
   },
   {
    "id": "bc-875",
    "kata": "超極細繊維",
-   "kana": "ちょうごくさいせんい",
-   "romaji": "chougokusaiseni",
+   "kana": "ちょうごくぼそせんい",
+   "romaji": "chougokubososeni",
    "arti": "serat sangat halus",
    "cat": "Istilah materi",
    "bab": "bab3",
@@ -18317,9 +18214,9 @@
     "b3s12"
    ],
    "rb": [
-    "超極細繊維|ちょうごくさいせんい"
+    "超極細繊維|ちょうごくぼそせんい"
    ],
-   "contoh": "タオル、{超極細繊維|ちょうごくさいせんい}クロス、{毛|け}かき、バケツ、モップ{絞|しぼ}り{器|き}。",
+   "contoh": "タオル、{超極細繊維|ちょうごくぼそせんい}クロス、{毛|け}かき、バケツ、モップ{絞|しぼ}り{器|き}。",
    "arti_contoh": ""
   },
   {
@@ -18978,7 +18875,7 @@
    "src": [
     "b3s12"
    ],
-   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|ておし}し{台車|だいしゃ}。",
+   "contoh": "{計量|けいりょう}カップ、プランジャー、{作業|さぎょう}カート、{廃棄物|はいきぶつ}コレクター、{手押|てお}し{台車|だいしゃ}。",
    "arti_contoh": "Gelas Pengukur; Alat Sedot WC; Keranjang Peralatan; Keranjang Limbah; Troli Dorong."
   },
   {
@@ -19376,10 +19273,10 @@
   },
   {
    "id": "bc-948",
-   "kata": "テープ",
-   "kana": "テープ",
-   "romaji": "teepu",
-   "arti": "pita; selotip",
+   "kata": "ステープル",
+   "kana": "ステープル",
+   "romaji": "suteepuru",
+   "arti": "staples",
    "cat": "Katakana",
    "bab": "bab2",
    "src": [
@@ -19681,7 +19578,7 @@
    "kata": "アクセサリー",
    "kana": "アクセサリー",
    "romaji": "akusesarii",
-   "arti": "aksesoris",
+   "arti": "aksesori",
    "cat": "Katakana",
    "bab": "bab1",
    "src": [
@@ -20073,10 +19970,10 @@
   },
   {
    "id": "bc-997",
-   "kata": "はい",
-   "kana": "はい",
-   "romaji": "hai",
-   "arti": "ya",
+   "kata": "いくつか",
+   "kana": "いくつか",
+   "romaji": "ikutsuka",
+   "arti": "beberapa",
    "cat": "Hiragana (tanpa kanji)",
    "bab": "bab1",
    "src": [

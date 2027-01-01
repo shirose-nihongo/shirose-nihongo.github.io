@@ -474,7 +474,8 @@ class Tanah:
             d.polygon([tuple(np.array([x, y]) + q) for q in (u, v, -u, -v)], fill=255)
         return np.asarray(im.filter(ImageFilter.GaussianBlur(.6)), float) / 255
 
-    def bangun(s, tumbuh=9000):
+    def lukis(s):
+        """warna tanah (linear, RH x RW x 3), topeng air, corak besar"""
         Y, X = np.mgrid[0:RH, 0:RW]
         wx, wy = X / RW * 160, Y / RH * 90 / SIN
         if KAMERA:   # pola ubin mengikuti perspektif
@@ -534,6 +535,10 @@ class Tanah:
         if air.any():
             pinggir = np.clip(np.asarray(s.m["air"].filter(ImageFilter.GaussianBlur(14 * RW / 2016)), float) / 255 * 28 - 4, 0, 1)
             warna = mix(warna, jenis["tepi"](), pinggir * (.85 if s.dasar == "rumput" else .12 if s.dasar == "pasir" else .4))
+        return warna, air, n1
+
+    def bangun(s, tumbuh=9000):
+        warna, air, n1 = s.lukis()
         im = bpy.data.images.new("tanah", RW, RH, float_buffer=True, is_data=True)
         im.pixels.foreach_set(np.concatenate([np.clip(warna, 0, 1), np.ones((RH, RW, 1))], 2)[::-1].astype("f4").ravel())
         im.update()

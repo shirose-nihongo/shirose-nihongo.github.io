@@ -11,7 +11,7 @@
  *   ke     : (opsional) label titik di SCENES: papan namanya membuka kartu ini, dan kartu diberi tombol jalan ke sana
  * Benda yang bertumpuk: yang kotaknya paling kecil yang terpilih. Sesudah menambah, jalankan tools/test-dunia-kata.mjs.
  * ===================================================================== */
-import { TAMAN } from "./dunia-kata-taman.js?v=20261232q";   // Ueno, Sudou Kouen, Tokyo Tower
+import { TAMAN } from "./dunia-kata-taman.js?v=20270113b";   // Ueno, Sudou Kouen, Tokyo Tower
 
 export const KATA = {
   ...TAMAN,
@@ -151,7 +151,7 @@ export const KATA = {
   ],
   kerajaan: [
     { k: [[8.9, 79.3, 1.3, 4.1]], jp: "自動販売機[じどうはんばいき]", baca: "jidō hanbaiki", arti: "mesin minuman", apa: "Mesin minuman di depan toko. Uang kertas yang diterima biasanya hanya 1000 yen.", contoh: ["千円札は使えますか。", "Sen-en satsu wa tsukaemasu ka.", "Bisa pakai uang kertas seribu yen?"] },
-    { k: [[21.9, 81.9, 1.5, 2.7]], jp: "リサイクルボックス", baca: "risaikuru bokkusu", arti: "kotak daur ulang", apa: "Kotak di depan konbini untuk botol PET dan kaleng bekas minuman. Sampah rumah jangan dibuang di sini; buang di ゴミ置き場 sesuai jadwal.", contoh: ["ペットボトルはここに捨てます。", "Petto botoru wa koko ni sutemasu.", "Botol PET dibuang di sini."] },
+    { k: [[23.5, 82, 2.3, 2.4]], jp: "リサイクルボックス", baca: "risaikuru bokkusu", arti: "kotak daur ulang", apa: "Kotak di depan konbini untuk botol PET dan kaleng bekas minuman. Sampah rumah jangan dibuang di sini; buang di ゴミ置き場 sesuai jadwal.", contoh: ["ペットボトルはここに捨てます。", "Petto botoru wa koko ni sutemasu.", "Botol PET dibuang di sini."] },
     { k: [[37.3, 71.3, 2, 10], [27.4, 91.3, 2.2, 7.5], [41.2, 14, 2, 12]], jp: "電柱[でんちゅう]", baca: "denchū", arti: "tiang listrik", apa: "Tiang listrik dan kabelnya masih banyak di jalan-jalan Tokyo. Papan alamat di tiang bisa membantu menjelaskan lokasimu.", contoh: ["電柱の近くで待っています。", "Denchū no chikaku de matte imasu.", "Saya menunggu di dekat tiang listrik."] },
     { k: [[39.4, 76.6, 3.4, 5.8], [80, 49.6, 3.8, 4]], jp: "車[くるま]", baca: "kuruma", arti: "mobil", apa: "Jalan di Sendagi sempit dan banyak tanjakan. Berjalanlah di sisi jalan dan hati-hati di tikungan.", contoh: ["車に気をつけてください。", "Kuruma ni ki o tsukete kudasai.", "Hati-hati dengan mobil."] },
     { k: [[36.7, 82.8, 1.9, 2.3], [56.7, 36.8, 1.8, 1.8]], jp: "自転車[じてんしゃ]", baca: "jitensha", arti: "sepeda", apa: "Banyak orang ke stasiun atau supermarket naik sepeda. Sepeda berjalan di sisi kiri jalan, dan pengendara dianjurkan memakai helm.", contoh: ["自転車で駅まで行きます。", "Jitensha de eki made ikimasu.", "Saya ke stasiun naik sepeda."] },

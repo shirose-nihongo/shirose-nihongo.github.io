@@ -198,6 +198,8 @@ export function sswAllowed(slug) {
   if (!slug) return true;
   // Bidang "turunan" (mis. Kaigo Bahasa Jepang) mengikuti bidang induknya (Kaigo) kecuali diatur sendiri.
   const cek = (sl) => {
+    const t = d && d.aksesSampai ? d.aksesSampai["ssw_" + sl] : undefined;   // paket berbayar yang masa aktifnya sudah lewat
+    if (typeof t === "number" && t <= Date.now()) return false;
     const a = d && d.aksesSswBidang ? d.aksesSswBidang[sl] : undefined;
     if (typeof a === "boolean") return a;
     const k = _kelasAkses && _kelasAkses.uid === uidNow() ? _kelasAkses.map[sl] : undefined;

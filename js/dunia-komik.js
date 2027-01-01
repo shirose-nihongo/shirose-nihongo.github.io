@@ -81,8 +81,8 @@ export const CERITA_KOMIK = {
       jawab: "すごく便利ですね！",
       pins: [
         { x: 67, y: 50, ico: "🏠", lbl: "Shirose House", c: "#16a34a" },
-        { x: 18, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
-        { x: 31, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
+        { x: 21, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
+        { x: 33, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
         { x: 7,  y: 73, ico: "🚌", lbl: "Halte Bus", c: "#d97706" },
         { x: 27, y: 54, ico: "🏫", lbl: "Akademi", c: "#4f46e5" },
         { x: 56, y: 22, ico: "📚", lbl: "Perpustakaan", c: "#0d9488" },
@@ -155,8 +155,8 @@ export const CERITA_KOMIK = {
       jawab: "ありがとう、よく分かりました！",
       pins: [
         { x: 67, y: 50, ico: "🏠", lbl: "Shirose House", c: "#16a34a" },
-        { x: 18, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
-        { x: 31, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
+        { x: 21, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
+        { x: 33, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
         { x: 56, y: 22, ico: "📚", lbl: "Perpustakaan", c: "#0d9488" },
         { x: 93, y: 50, ico: "🎮", lbl: "Bar Shirose", c: "#7c3aed" }
       ],
@@ -192,7 +192,7 @@ export const CERITA_KOMIK = {
       jp: "春は桜が満開になります。不忍池のまわりを散歩するのがおすすめです。",
       id: "Musim semi sakuranya mekar penuh. Jalan-jalan santai di sekitar kolam Shinobazu sangat direkomendasikan.",
       jawab: "写真を撮りたいです！",
-      pins: [{ x: 50, y: 45, ico: "🌸", lbl: "Taman Ueno", c: "#ec4899" }, { x: 66, y: 72, ico: "🦆", lbl: "Kolam Shinobazu", c: "#0284c7" }],
+      pins: [{ x: 57, y: 40, ico: "🌸", lbl: "Taman Ueno", c: "#ec4899" }, { x: 34, y: 78, ico: "🦆", lbl: "Kolam Shinobazu", c: "#0284c7" }],
       kata: [
         ["桜", "さくら", "bunga sakura"],
         ["満開", "まんかい", "mekar penuh"],

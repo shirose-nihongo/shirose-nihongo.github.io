@@ -27,7 +27,7 @@ const jari = () => {
       const e = el(); if (!e) { await new Promise(r => setTimeout(r, 200)); continue; }
       if (!e.querySelector(".mn-hasil")) {
         const w = e.__S?.sedia; if (w?.titik?.length) { const { x, z } = w.titik[urut++ % w.titik.length]; w.pindah(x, z); } else if (w?.set && w.v() > .5 && w.q() < w.pjg * .8) w.set(w.pjg * .8);
-        w?.ke?.(); const b = w?.pas && !w.pas() ? null : acak([...e.querySelectorAll(".mn-tombol button:not([disabled]),.mn-jempol button:first-child")]);
+        w?.ke?.(); w?.bantu?.(); const b = w?.pas && !w.pas() ? null : acak([...e.querySelectorAll(".mn-tombol button:not([disabled]),.mn-jempol button:first-child")]);
         if (b) { b.dispatchEvent(P("pointerdown", 0, 0)); await new Promise(r => setTimeout(r, acak([60, 200, 900]))); if (b.isConnected) b.dispatchEvent(P("pointerup", 0, 0)); }
         const c = e.querySelector("canvas"), k = c?.getBoundingClientRect(), gs = w?.gores?.(); if (gs) { gs.forEach(([x, y], i) => c.dispatchEvent(P(i ? "pointermove" : "pointerdown", x, y))); c.dispatchEvent(P("pointerup", ...gs.at(-1))); } else if (k) { let x = k.left + k.width * (.12 + Math.random() * .76), y = k.top + k.height * (.2 + Math.random() * .6); c.dispatchEvent(P("pointerdown", x, y)); for (let i = 0; i < 9; i++) { x += (Math.random() - .5) * 70; y += (Math.random() - .5) * 70; c.dispatchEvent(P("pointermove", x, y)); } c.dispatchEvent(P("pointerup", x, y)); }
       }
@@ -45,6 +45,7 @@ const main = async () => {
     try {
       pg = await buka(t.id, er);
       await pg.evaluate(async ([j, t, k]) => { if (t.tidur) DN.tidur(); else if (j === "masak") { const K = await import(k); Object.keys(K.BAHAN).forEach(b => K.tambah(b, 5)); DN.masakMulai(0); } else DN.aksiKu(t.i, true); }, [j, t, B + "js/" + rumah.match(/dunia-kulkas\.js\?v=\w+/)[0]]);
+      const beda = { gowes: ".dn-tiga .dn-ak-b >> text=Turun, parkir di sini", foto: "text=Ganti gaya", pilah: "text=ゴミの" }[j]; if (beda) { await pg.waitForSelector(beda); ok(!er.length, j + ": terbuka (bukan mini game), tanpa galat " + er.join(" | ").slice(0, 400)); await pg.close(); continue; }
       await pg.waitForSelector("#dn-main canvas", { state: "attached" }); await pg.waitForSelector("#dn-main .mn-muat", { state: "detached" }); await pg.waitForTimeout(700); if (G) await pg.screenshot({ path: `${G}/${j}-1.png` });
       await pg.evaluate(jari); const foto = G && (async () => { await pg.waitForTimeout(7000); await pg.screenshot({ path: `${G}/${j}-2.png` }).catch(() => {}); })();
       const h = await pg.waitForFunction(() => document.querySelector(".mn-hasil") ? "hasil" : !document.getElementById("dn-main") ? "tutup" : 0, null, { timeout: LAMA * 1000 }).then(h => h.jsonValue()).catch(() => ""); await foto; if (G && h !== "tutup") await pg.screenshot({ path: `${G}/${j}-3.png` });

@@ -57,4 +57,22 @@ assert.match(toasts.at(-1), /Paket diatur: 3 Bulan/);
 // Sekarang Budi muncul di daftar membership.
 html = await renderMemberTab(FB, ctx, bidang);
 assert.match(html, /pkPilih\('a'\)/);
+// Masa aktif per paket (js/akses-paket.js): yang dicentang diperpanjang seperti beli, yang tidak dicentang ditutup.
+const { aturPaketGuru, hitungAkses } = await import("../js/akses-paket.js");
+const lv = (o) => ({ n5: false, n4: false, n3: false, n2: false, n1: false, ...o });
+const sSiswa = { memberSampai: now + 10 * DAY, aksesSampai: { n5: now + 10 * DAY, ssw_kaigo: now + 5 * DAY }, aksesLevel: { n5: true }, aksesSswBidang: { kaigo: true }, aksesSsw: true };
+const g = aturPaketGuru(sSiswa, { aksesLevel: lv({ n5: true, n4: true }), aksesJft: false, aksesSswBidang: { kaigo: false, "food-service": false } }, 30, now);
+assert.equal(g.aksesSampai.n5, now + 40 * DAY, "N5 ditambah ke sisa hari");
+assert.equal(g.aksesSampai.n4, now + 30 * DAY, "N4 baru mulai sekarang");
+assert.ok(!("ssw_kaigo" in g.aksesSampai), "Kaigo tidak dicentang = ditutup");
+assert.deepEqual(g.aksesLevel, lv({ n5: true, n4: true }));
+assert.equal(g.aksesSswBidang.kaigo, false); assert.equal(g.aksesSsw, false);
+assert.equal(g.aksesHabis, now + 30 * DAY); assert.equal(g.memberSampai, now + 40 * DAY);
+// Paket yang dicentang mendapat tanggal yang sama dengan pembelian DOKU.
+const beli = hitungAkses(sSiswa, { aksesLevel: { n5: true } }, 30, now);
+assert.equal(g.aksesSampai.n5, beli.aksesSampai.n5);
+// Akun tanpa tanggal (akses lama dari guru): yang dicentang mulai dari sekarang.
+const g2 = aturPaketGuru({ aksesLevel: { n5: true }, aksesJft: true }, { aksesLevel: lv({ n3: true }), aksesJft: true, aksesSswBidang: {} }, 365, now);
+assert.deepEqual(g2.aksesSampai, { n3: now + 365 * DAY, jft: now + 365 * DAY });
+assert.deepEqual(g2.aksesLevel, lv({ n3: true })); assert.equal(g2.aksesJft, true);
 console.log("OK test-atur-paket");

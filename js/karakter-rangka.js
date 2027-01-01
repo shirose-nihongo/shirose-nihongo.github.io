@@ -1,11 +1,12 @@
 /* KARAKTER · RANGKA — sendi untuk model karakter-3d.js: dua lengan ber-siku yang tangannya bisa diarahkan ke titik mana pun, telapak berjari, kaki duduk, dan kepala yang bisa menoleh.
- * Dipakai mini game close-up (js/main-dekat.js, js/main-wahana.js), penumpang kereta (tools/dunia-kyoto/npc-duduk.mjs), dan foto penumpang berdiri. Satuan = satuan model (tinggi ±445, kaki di y = 0, menghadap +z). */
+ * Dipakai mini game close-up (js/main-dekat.js, js/main-wahana.js). Satuan = satuan model (tinggi ±445, kaki di y = 0, menghadap +z). */
 import * as THREE from "./vendor/three.module.min.js";
+import { jangkau, sikapJalan, tungkai } from "./karakter-kaki.js?v=20270109f";
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const N = 22, R = 12, ATAS = 50, BAWAH = 50;
 
-/** telapak dengan empat jari + jempol. bentuk: "genggam" (melingkari benda di sumbu y), "datar", "tunjuk" */
+/** telapak dengan empat jari + jempol. bentuk: "genggam" (melingkari benda di sumbu y), "datar", "tunjuk", "peace" */
 export function telapak(kulit, bentuk = "genggam", sisi = 1) {
   const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: kulit, roughness: .72 });
   const m = (geo, x, y, z, rx = 0, ry = 0, rz = 0, s) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); if (s) o.scale.set(...s); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
@@ -13,6 +14,7 @@ export function telapak(kulit, bentuk = "genggam", sisi = 1) {
   for (let i = 0; i < 4; i++) {
     const t = i - 1.5;
     if (bentuk === "datar") { const p = [15, 18, 17, 13][i]; m(new THREE.CapsuleGeometry(3.3, p, 5, 12), t * 5.6, 13 + p / 2 - Math.abs(t) * 1.5, 0, 0, 0, -t * .09); }
+    else if (bentuk === "peace" && (sisi > 0 ? i < 2 : i > 1)) { const r = (i === 0 || i === 3 ? .24 : -.16) * sisi; m(new THREE.CapsuleGeometry(3.6, 19, 5, 12), t * 5 - Math.sin(r) * 12, 21, 2, 0, 0, r); }
     else if (bentuk === "tunjuk" && i === (sisi > 0 ? 0 : 3)) m(new THREE.CapsuleGeometry(3.5, 18, 5, 12), t * 5.2, 19, 2);
     else { m(new THREE.CapsuleGeometry(3.5, 9, 5, 12), 5 * sisi, t * -5.4, 9.5, 0, 0, Math.PI / 2 - .1 * sisi); m(new THREE.CapsuleGeometry(3.3, 7, 5, 12), -5.5 * sisi, t * -5.4, 14, 0, .9 * sisi, Math.PI / 2); }   // ruas pangkal & ujung jari melingkar
   }
@@ -85,8 +87,9 @@ export function rangka(grup, kulit = "#f2c29b") {
     };
     L.bentuk("genggam").ke(s * (58 + geserX), 122, 8); out.lengan.push(L);
   }
+  const TK = tungkai(grup);
   /* kepala (dan semua yang menempel di atas leher) diputar di sekitar leher; hanya titik di atas y = 232 */
-  const atas = grup.children.filter(m => m.isMesh && !["lengan", "kaki", "badan", "tangan", "sayap", "pet", "aura", "senjata"].includes(m.name)).map(m => [m, m.geometry.attributes.position.array.slice()]);
+  const atas = grup.children.filter(m => m.isMesh && !["lengan", "tungkai", "badan", "tangan", "sayap", "pet", "aura", "senjata"].includes(m.name)).map(m => [m, m.geometry.attributes.position.array.slice()]);
   let lama = "";
   out.kepala = (yaw = 0, pitch = 0) => {
     const k = yaw.toFixed(2) + "/" + pitch.toFixed(2); if (k === lama) return; lama = k;
@@ -103,9 +106,9 @@ export function rangka(grup, kulit = "#f2c29b") {
   };
   /** kaki ditekuk duduk: paha ke depan, betis turun. Pinggul di y = 92, telapak kaki di y = 92 - 50. n = 0..1, atau [kanan, kiri] untuk mengayuh */
   out.duduk = (n = 1, halus = true) => {
-    const nk = [].concat(n);
+    const nk = [].concat(n); TK?.sikap([0, 1].map(i => { const v = nk[i] ?? nk[0]; return [v * 1.5, v * 1.5]; }));
     for (const m of [...grup.children]) {
-      if (!m.isMesh || !["kaki", "badan", "coret", "wajah"].includes(m.name)) continue;
+      if (!m.isMesh || !["badan", "coret", "wajah"].includes(m.name)) continue;
       const p = m.geometry.attributes.position, a = m.userData.asalDuduk ||= p.array.slice();
       for (let i = 0; i < a.length; i += 3) {
         const x = a[i], y = a[i + 1], z = a[i + 2], t = 96 - y; if (t <= 0 || (m.name === "wajah")) continue;
@@ -118,17 +121,11 @@ export function rangka(grup, kulit = "#f2c29b") {
       p.needsUpdate = true; if (halus) m.geometry.computeVertexNormals();
     }
   };
-  /** kaki berayun saat berjalan/berlari: a = sudut ayun (radian), kaki kanan & kiri berlawanan */
-  out.langkah = (a) => {
-    for (const m of grup.children) {
-      if (!m.isMesh || !["kaki", "badan", "coret"].includes(m.name)) continue;
-      const p = m.geometry.attributes.position, q = m.userData.asalDuduk ||= p.array.slice();
-      for (let i = 0; i < q.length; i += 3) {
-        const t = 96 - q[i + 1]; if (t <= 0) continue; const s = Math.max(-1, Math.min(1, q[i] / 5)) * a * Math.min(1, t / 20), c = Math.cos(s), n = Math.sin(s), tekuk = Math.max(0, -s) * Math.max(0, t - 44) * .9;
-        p.array[i + 1] = 96 - t * c + q[i + 2] * n * .3 + tekuk * .3; p.array[i + 2] = q[i + 2] * c + t * n - tekuk;
-      }
-      p.needsUpdate = true;
-    }
-  };
+  /** kaki berayun saat berjalan/berlari: a = sudut ayun (radian), kaki kanan & kiri berlawanan; kaki belakang menekuk */
+  out.langkah = (a) => { TK?.sikap([-a, a].map(v => [v, Math.max(0, -v) * .9 + Math.abs(a) * .12])); };
+  /** satu bingkai siklus jalan: f = fase, k = kekuatan 0..1. Kembalian = berapa satuan badan harus turun supaya telapak menapak */
+  out.jalan = (f, k) => { const p = sikapJalan(f, k); TK?.sikap(p.s); return p.turun; };
+  /** letakkan pergelangan kaki di (y, z): [kanan, kiri], mis. di pedal sepeda */
+  out.pijak = (l) => TK?.sikap(l.map(([y, z]) => jangkau(y, z)));
   return out;
 }

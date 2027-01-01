@@ -1,11 +1,11 @@
 /* DUNIA — baru tiba di Jepang: kode QR → imigrasi → bagasi → bea cukai → dijemput lembaga pendukung (登録支援機関) → naik mobil ke kamar di Sendagi.
  * Tiap langkah = percakapan bersuara + satu permainan kecil. Kemajuan disimpan di perangkat; bisa diulang dari Kedatangan di Haneda. */
 import { SKRIP } from "./dunia-cakap.js?v=20261230h";
-import { furi } from "./dunia-label.js?v=20261229gb1";
-import { immerse } from "./dunia-hidup.js?v=20261230h";
-import { tempat } from "./dunia-kendaraan.js?v=20261230h";
-import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { bukaKomik } from "./dunia-komik.js?v=20261228km4";
+import { furi } from "./dunia-label.js?v=20270102c";
+import { immerse } from "./dunia-hidup.js?v=20270102c";
+import { tempat } from "./dunia-kendaraan.js?v=20261231c";
+import * as Suara from "./dunia-suara.js?v=20270102a";
+import { bukaKomik } from "./dunia-komik.js?v=20270113b";
 
 const K = "shirose-dunia-tiba", acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* urutan langkah = titik di ruangan bandara (aksi "bandara", langkah ke-) */
@@ -60,8 +60,8 @@ const CS_SLIDES = [
     badge: "Peta Utama Sendagi",
     pins: [
       { x: 67, y: 50, ico: "🏠", lbl: "Shirose House", c: "#16a34a" },
-      { x: 18, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
-      { x: 31, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
+      { x: 21, y: 82, ico: "🏪", lbl: "Shirose Mart", c: "#0284c7" },
+      { x: 33, y: 82, ico: "🏥", lbl: "Klinik", c: "#dc2626" },
       { x: 7,  y: 73, ico: "🚌", lbl: "Halte Bus", c: "#d97706" },
       { x: 27, y: 54, ico: "🏫", lbl: "Akademi", c: "#4f46e5" },
       { x: 45, y: 52, ico: "👕", lbl: "Toko Baju", c: "#db2777" },

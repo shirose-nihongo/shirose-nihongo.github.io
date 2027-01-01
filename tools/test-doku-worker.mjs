@@ -70,10 +70,20 @@ assert.equal(order.fields.uid.stringValue, "u1");
 assert.equal(order.fields.harga.integerValue, "20000");
 assert.equal(bayarBody.order.amount, 20000);
 assert.equal(bayarBody.order.invoice_number, oid);
+assert.match(bayarBody.order.line_items[0].name, /^[\x20-\x7e]+$/);
+assert.equal(bayarBody.order.callback_url, "https://shirosenihongo.com/?bayar=" + oid);
 assert.equal(bayarBody.customer.email, "a@x.com");
 assert.equal(bayarBody.additional_info.override_notification_url, "https://w.test/notif?k=rahasia");
 assert.equal((await kirim("/bayar", { produk: "n5-1" }, { Authorization: "Bearer jahat" })).status, 401);
 assert.equal((await kirim("/bayar", { produk: "__proto__" }, { Authorization: "Bearer baik" })).status, 400);
+// akun permanen / staf ditolak sebelum DOKU dipanggil, jadi tidak ada uang yang masuk
+for (const siswa of [{ memberPaket: { stringValue: "permanen" } }, { role: { stringValue: "guru" } }]) {
+  dunia = { siswa }; commits = []; bayarBody = null;
+  r = await kirim("/bayar", { produk: "n5-1" }, { Authorization: "Bearer baik" });
+  assert.equal(r.status, 400);
+  assert.equal(commits.length, 0);
+  assert.equal(bayarBody, null);
+}
 
 // /notif lunas -> membership aktif 30 hari
 r = await notif();
@@ -86,10 +96,46 @@ assert.equal(catatan.update.fields.status.stringValue, "aktif");
 assert.equal(catatan.currentDocument.updateTime, "t0");
 
 const nanti = Date.now() + 10 * 86400000;
-await notif({ siswa: { memberSampai: { integerValue: String(nanti) } } });
+const lvb = (o) => ({ mapValue: { fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { booleanValue: v }])) } });
+// paket yang sama dibeli lagi: masa aktif N5 ditambah ke sisa harinya
+await notif({ siswa: { memberSampai: { integerValue: String(nanti) }, aksesLevel: lvb({ n5: true }) } });
 assert.equal(Number(commits[0][0].update.fields.memberSampai.integerValue), nanti + 30 * 86400000);
+assert.equal(Number(commits[0][0].update.fields.aksesSampai.mapValue.fields.n5.integerValue), nanti + 30 * 86400000);
+// paket lain: N1 yang sudah ada tidak ikut bertambah, N5 baru 30 hari
+const setahun = Date.now() + 365 * 86400000;
+await notif({ siswa: { memberSampai: { integerValue: String(setahun) }, aksesLevel: lvb({ n1: true }) } });
+let sf = commits[0][0].update.fields;
+assert.equal(Number(sf.aksesSampai.mapValue.fields.n1.integerValue), setahun);
+assert.ok(Math.abs(Number(sf.aksesSampai.mapValue.fields.n5.integerValue) - (Date.now() + 30 * 86400000)) < 5000);
+assert.equal(Number(sf.memberSampai.integerValue), setahun);
+assert.equal(Number(sf.aksesHabis.integerValue), Number(sf.aksesSampai.mapValue.fields.n5.integerValue));
+
+// masih aktif: akses lama digabung dengan paket baru (N4 + JFT tetap ada, N5 ditambah)
+const lv = (o) => ({ mapValue: { fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { booleanValue: v }])) } });
+await notif({ siswa: { memberSampai: { integerValue: String(nanti) }, aksesLevel: lv({ n4: true }), aksesJft: { booleanValue: true } } });
+let f = commits[0][0].update.fields;
+assert.equal(f.aksesLevel.mapValue.fields.n4.booleanValue, true);
+assert.equal(f.aksesLevel.mapValue.fields.n5.booleanValue, true);
+assert.equal(f.aksesJft.booleanValue, true);
+// sudah habis: akses lama tidak ikut, hanya paket baru
+await notif({ siswa: { memberSampai: { integerValue: String(Date.now() - 86400000) }, aksesLevel: lv({ n4: true }), aksesJft: { booleanValue: true } } });
+f = commits[0][0].update.fields;
+assert.equal(f.aksesLevel.mapValue.fields.n4, undefined);
+assert.equal(f.aksesJft.booleanValue, false);
 
 assert.equal((await notif({}, "salah")).status, 401);
+// situs memanggil /cek saat siswa kembali dari DOKU: tanpa kunci, tapi tetap dicek ulang ke DOKU
+await notif(); commits = [];
+r = await kirim("/cek", { order: ID });
+assert.equal(r.body.ok, true);
+assert.equal(commits.length, 1);
+dunia.trx = { order: { invoice_number: ID, amount: 20000 }, transaction: { status: "PENDING" } }; commits = [];
+assert.equal((await kirim("/cek", { order: ID })).body.abaikan, "belum lunas");
+assert.equal(commits.length, 0);
+// notifikasi QRIS berbentuk form juga diproses lewat cek status
+await notif(); commits = [];
+r = await worker.fetch(new Request("https://w.test/notif?k=rahasia", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "INVOICE=" + ID + "&TXNSTATUS=S" }), env).then((x) => x.json());
+assert.equal(r.ok, true);
 await notif({ catatan: { uid: "u1", produk: "n5-1", harga: 20000, status: "aktif" } });
 assert.equal(commits.length, 0, "order yang sama tidak boleh diproses dua kali");
 await notif({ catatan: null });
@@ -106,5 +152,24 @@ for (const [alasan, ubah] of [
 ]) {
   assert.equal((await notif(ubah)).body.alasan, alasan);
   assert.equal(commits[0].length, 1, "hanya catatan, profil tidak diubah");
+}
+// cron tiap jam: paket yang lewat ditutup, yang lain tetap
+{
+  const lalu = Date.now() - 86400000, depan = Date.now() + 86400000 * 50;
+  const doc = { name: "projects/p/databases/(default)/documents/siswa/u9", updateTime: "t9", fields: {
+    memberSampai: { integerValue: String(depan) }, aksesHabis: { integerValue: String(lalu) }, aksesLevel: lvb({ n4: true, n1: true }),
+    aksesSampai: { mapValue: { fields: { n4: { integerValue: String(lalu) }, n1: { integerValue: String(depan) } } } } } };
+  const asal = globalThis.fetch; let tanya = null; commits = [];
+  globalThis.fetch = async (url, init) => { if (String(url).endsWith(":runQuery")) { tanya = JSON.parse(init.body); return res([{ document: doc }, { readTime: "x" }]); } return asal(url, init); };
+  const tunggu = []; await worker.scheduled({}, env, { waitUntil: (p) => tunggu.push(p) }); await Promise.all(tunggu);
+  globalThis.fetch = asal;
+  assert.equal(tanya.structuredQuery.where.fieldFilter.field.fieldPath, "aksesHabis");
+  const w = commits[0][0];
+  assert.equal(w.update.name.endsWith("/siswa/u9"), true);
+  assert.equal(w.currentDocument.updateTime, "t9");
+  assert.equal(w.update.fields.aksesLevel.mapValue.fields.n4.booleanValue, false);
+  assert.equal(w.update.fields.aksesLevel.mapValue.fields.n1.booleanValue, true);
+  assert.equal(Number(w.update.fields.aksesHabis.integerValue), depan);
+  assert.equal(w.updateMask.fieldPaths.includes("memberSampai"), false);
 }
 console.log("OK doku-worker");

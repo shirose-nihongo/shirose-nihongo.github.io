@@ -1,19 +1,24 @@
 /* MAIN · MESIN — panggung three.js layar penuh untuk mini game Dunia: karakter pemain yang asli (karakter-3d.js + karakter-rangka.js), kamera yang mendekat halus,
  * tombol besar di jangkauan jempol, partikel asap/percikan, bunyi sintetis, dan pemuat model peta (assets/dunia/3d, dibuat tools/dunia-kyoto/ekspor3d.py).
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
+import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import * as C from "./character.js?v=20261208a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20261230h";
-import { rangka } from "./karakter-rangka.js?v=20261230h";
-import { furi } from "./dunia-label.js?v=20261229gb1";
-import * as Suara from "./dunia-suara.js?v=20261228rt1";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270113b";
+import { PARKIR } from "./data-parkir.js?v=20270109f";
+import * as C from "./character.js?v=20270102a";
+import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
+import { rangka } from "./karakter-rangka.js?v=20270102c";
+import { furi } from "./dunia-label.js?v=20270102c";
+import * as Suara from "./dunia-suara.js?v=20270102a";
+import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
+import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem4";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const jepit = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), campur = (a, b, t) => a + (b - a) * t, acak = (a = 1, b) => b == null ? Math.random() * a : a + Math.random() * (b - a);
 export const licin = (t) => { t = jepit(t); return t * t * (3 - 2 * t); };
 export const pilihAcak = (l) => l[Math.floor(Math.random() * l.length)];
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const FURI = /([\u4e00-\u9fff々]+)\[([\u3040-\u309f]+)\]/gu;
 export const polos = (s) => s.replace(FURI, "$1"), kana = (s) => s.replace(FURI, "$2");
 export const ucapkan = (jp) => Suara.putar(Suara.kunci(polos(jp)), kana(jp));
@@ -59,13 +64,15 @@ const CSS = `body:has(#dn-main) #dn-root{visibility:hidden}#dn-main{position:fix
 .mn-jempol button.k{width:60px;height:60px;background:linear-gradient(#f4fbff,#bfe0ff);color:#10264a;font-size:12px}
 .mn-jempol button.tekan{transform:translateY(4px);box-shadow:0 1px 0 #123a70}
 body:has(#dn-main) :is(.dn-hp,.dn-tawar){display:none}
+#dn-3d{position:absolute;inset:0;z-index:10;overflow:hidden;touch-action:none;background:#0d1c36;animation:mn-masuk3 .5s ease both}#dn-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#dn-3d :is(.mn-atas,.mn-bawah,.mn-muat,.mn-jempol){display:none}
+@keyframes mn-masuk3{from{opacity:0}}
 @media (max-height:480px){.mn-judul p{display:none}.mn-tombol button{min-height:44px;padding:5px 14px}.mn-bawah{gap:5px;padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){#dn-main,.mn-pop{animation-duration:.01s}}`;
 
 /* ---------- bunyi sintetis (ketukan, nada, desis) ---------- */
 let ac = null;
-const konteks = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; };
-const senyap = () => localStorage.getItem("shirose-dunia-suara") === "0" || window.Musik?.aktif?.() === false;
+export const konteks = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; };
+export const senyap = () => localStorage.getItem("shirose-dunia-suara") === "0" || window.Musik?.aktif?.() === false;
 export const bunyi = {
   nada(f, lama = .25, jenis = "triangle", keras = .16, geser = 0) { const a = !senyap() && konteks(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = jenis; o.frequency.setValueAtTime(f, t); if (geser) o.frequency.exponentialRampToValueAtTime(Math.max(20, f * geser), t + lama); g.gain.setValueAtTime(keras, t); g.gain.exponentialRampToValueAtTime(.0008, t + lama); o.connect(g).connect(a.destination); o.start(t); o.stop(t + lama + .02); },
   desis(lama = .2, f = 2000, keras = .12, q = .8) { const a = !senyap() && konteks(); if (!a) return; const n = Math.max(1, a.sampleRate * lama | 0), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = a.createBufferSource(), p = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; p.type = "bandpass"; p.frequency.value = f; p.Q.value = q; g.gain.value = keras; s.connect(p).connect(g).connect(a.destination); s.start(); },
@@ -105,49 +112,75 @@ const asapTex = () => _asap ||= kanvas(128, 128, (x) => { const g = x.createRadi
 /* ---------- pemuat model peta & kendaraan ---------- */
 const _b = new Map();
 const buka = (u) => { if (!_b.has(u)) { const p = fetch(u).then(r => { if (!r.ok) throw Error(r.status + " " + u); return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }); p.catch(() => _b.delete(u)); _b.set(u, p); if (_b.size > 6) _b.delete(_b.keys().next().value); } return _b.get(u); };
-const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270103a";
+const D3 = new URL("../assets/dunia/3d/", import.meta.url).href, VER = "?v=20270114a";
 const kepala = (b) => { const n = new DataView(b).getUint32(0, true); return [JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), 4 + n]; };
-function bahanPeta(malam, salju) {
+/* musim: "" = benda tanpa salju (ruangan, kendaraan). Tanda 6 x nomor jenis = tumbuhan, warnanya dari palet musim */
+function bahanPeta(malam, musim) {
+  const salju = musim === "dingin", tumbuh = musim ? { value: palet(musim) } : null;
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .82, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
+    if (tumbuh) s.uniforms.uTb = tumbuh;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vDn; varying float vNy; varying float vTd;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nif (color.a > .9) transformed += normalize(objectNormal) * (.04 / length(modelMatrix[0].xyz));")   // bidang menyala (panel terang, jendela) sering rata dengan dinding: dimajukan 4 cm supaya tidak berebut kedalaman (garis-garis berkedip)
       .replace("#include <color_vertex>", "#include <color_vertex>\nvTd = color.a; vColor.rgb = pow(color.rgb, vec3(2.2)); vDn = (modelMatrix * vec4(position, 1.)).xyz; vNy = normalize(mat3(modelMatrix) * normal).y;");
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vDn; varying float vNy; varying float vTd;
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${tumbuh ? "uniform vec3 uTb[11];" : ""}varying vec3 vDn; varying float vNy; varying float vTd;
       float acakS(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float derauS(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(acakS(i),acakS(i+vec2(1,0)),f.x),mix(acakS(i+vec2(0,1)),acakS(i+vec2(1,1)),f.x),f.y);}`)
-      .replace("#include <color_fragment>", `#include <color_fragment>\ndiffuseColor.a = 1.; ${salju ? "if(vTd<.3){ float n=derauS(vDn.xz*.7)*.65+derauS(vDn.xz*2.3)*.35; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.92,1.),smoothstep(1.22,1.3,vNy+n*.6)); }" : ""}`)
-      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\nif(vTd>.9) totalEmissiveRadiance += diffuseColor.rgb * ${malam ? "1.7" : ".35"};`);
+      .replace("#include <color_fragment>", `#include <color_fragment>\ndiffuseColor.a = 1.; ${tumbuh ? "if(vTd<.3){ int jt=int(floor(vTd*42.5+.5)); if(jt>0){ if(vDn.y>2.2&&distance(vDn,cameraPosition)<6.5) discard; diffuseColor.rgb*=uTb[jt]; } }" : ""} ${salju ? "if(vTd<.3){ float n=derauS(vDn.xz*.7)*.65+derauS(vDn.xz*2.3)*.35; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.92,1.),smoothstep(1.22,1.3,vNy+n*.6)); }" : ""}`)
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\nif(vTd>.51&&vTd<.53){ ${malam ? "diffuseColor.rgb = vec3(.02,.035,.1); totalEmissiveRadiance += vec3(.012,.022,.07);" : "totalEmissiveRadiance += diffuseColor.rgb * .55;"} }\nif(vTd>.9) totalEmissiveRadiance += diffuseColor.rgb * ${malam ? "1.7" : ".35"};`);
   };
-  return m;
+  m.customProgramCacheKey = () => "peta" + malam + musim; return m;
 }
 function geometri(b) {
-  const [k, o] = kepala(b), n = k.titik, g = new THREE.BufferGeometry(); let p = o;
-  g.setAttribute("position", new THREE.BufferAttribute(new Int16Array(b, p, n * 4), 4)); p += n * 8;
-  g.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(b, p, n * 4), 4, true)); p += n * 4;
-  g.setAttribute("color", new THREE.BufferAttribute(new Uint8Array(b, p, n * 4), 4, true)); p += n * 4;
-  g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, p, k.segi * 3), 1)); g.computeBoundingSphere(); return [g, 1 / k.skala];
+  const [k, o] = kepala(b), r = urai(b, o, k.titik, k.segi), g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(r.pos, 4)); g.setAttribute("normal", new THREE.BufferAttribute(r.nor, 4, true)); g.setAttribute("color", new THREE.BufferAttribute(r.warna, 4, true));
+  g.setIndex(new THREE.BufferAttribute(r.idx, 1)); g.computeBoundingSphere(); return [g, 1 / k.skala, k];
 }
 /** satu benda (mobil, angsa, …); alasnya di y = 0, menghadap +x */
-export async function model(nama, malam = false) { const [g, s] = geometri(await buka(D3 + "m-" + nama + ".bin" + VER)), m = new THREE.Mesh(g, bahanPeta(malam, false)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return kumpul(m); }
+export async function model(nama, malam = false) { const [g, s] = geometri(await buka(D3 + "m-" + nama + ".bin" + VER)), m = new THREE.Mesh(g, bahanPeta(malam, "")); m.scale.setScalar(s); m.castShadow = m.receiveShadow = true; return kumpul(m); }
 /** peta utuh → { grup, tinggi(x, z), air: y permukaan air } */
-export async function peta(nama, { malam = false, air = -.75, bayangan = true } = {}) {
-  const tl = new THREE.TextureLoader(), [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + VER), buka(D3 + nama + "-tanah.bin" + VER), tl.loadAsync(D3 + nama + "-tanah.webp" + VER)]);
-  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, true)); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m);
+/* sepeda parkir disamakan ukurannya dengan sepeda pemain (roda 1,2 satuan), berputar di tempatnya masing-masing */
+function kecilkanParkir(g, s, L) {
+  if (!L) return; const p = g.attributes.position, D = L.map(([x, z, a, h]) => ({ x: x / s, z: z / s, c: Math.cos(a), n: Math.sin(a), u: h * 1.52 / s, v: h * .6 / s, t: h * 2.1 / s, k: 1.2 / h }));
+  /* titik di sekitar sepeda dikumpulkan per bagian yang menyatu (roda, rangka, keranjang), lalu tiap bagian ikut sepeda yang paling dekat: sepeda yang berdempetan tidak saling menarik */
+  const dekat = new Uint8Array(p.count), induk = new Map(), cari = (i) => { let r = i; while (induk.get(r) !== r) r = induk.get(r); while (induk.get(i) !== r) { const n = induk.get(i); induk.set(i, r); i = n; } return r; };
+  const milik = (d, x, z) => { const dx = x - d.x, dz = z - d.z; return Math.abs(dx) <= d.u && Math.abs(dz) <= d.u && Math.abs(dx * d.c + dz * d.n) <= d.u && Math.abs(dz * d.c - dx * d.n) <= d.v; };
+  const sama = new Map(); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (!D.some(d => y <= d.t && milik(d, x, z))) continue; dekat[i] = 1; const k = x + "," + y + "," + z, a = sama.get(k); if (a == null) { sama.set(k, i); induk.set(i, i); } else induk.set(i, cari(a)); }
+  const I = g.index.array; for (let i = 0; i < I.length; i += 3) { const a = I[i], b = I[i + 1], c = I[i + 2]; for (const [m, n] of [[a, b], [b, c]]) if (dekat[m] && dekat[n]) induk.set(cari(m), cari(n)); }
+  const bagian = new Map(); for (const i of induk.keys()) { const r = cari(i), b = bagian.get(r) || bagian.set(r, { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }).get(r), x = p.getX(i), z = p.getZ(i); b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); b.z0 = Math.min(b.z0, z); b.z1 = Math.max(b.z1, z); }
+  for (const b of bagian.values()) { const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; b.d = D.reduce((a, d) => Math.hypot(d.x - x, d.z - z) < Math.hypot(a.x - x, a.z - z) ? d : a); }
+  for (const i of induk.keys()) { const d = bagian.get(cari(i)).d; p.setXYZ(i, d.x + (p.getX(i) - d.x) * d.k, p.getY(i) * d.k, d.z + (p.getZ(i) - d.z) * d.k); }
+}
+/** ruangan → sama bentuknya dengan peta(); kotak = batas lantai dalam satuan dunia, tutup = dinding depan + langit-langit */
+export async function ruang(nama, { malam = false, skala = 1 } = {}) {
+  const [b, t] = await Promise.all([buka(D3 + "r-" + nama + ".bin" + VER), buka(D3 + "r-" + nama + "-tutup.bin" + VER)]), grup = new THREE.Group(), [g, s, k] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, "")); m.scale.setScalar(s * skala); m.castShadow = m.receiveShadow = true;
+  const [gt, st] = geometri(t), tutup = new THREE.Mesh(gt, bahanPeta(malam, "")); tutup.scale.setScalar(st * skala); tutup.receiveShadow = true; grup.add(m, tutup); return { grup, tinggi: () => 0, air: null, laut: null, skala, tutup, kotak: k.ruang.map(v => v * skala), musim: "" };
+}
+export async function peta(nama, { malam = false, air = -.75, bayangan = true, luas = 0, musim = musimKini(), skala = 1, hemat = false } = {}) {
+  const v = VER, tl = new THREE.TextureLoader(), arena = nama === "arena"; if (arena) { musim = "semi"; air = null; } const [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah-" + musim + ".webp" + v)]);
+  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, musim)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); grup.add(m); if (skala !== 1) grup.scale.setScalar(skala);
+  { const kt = kepala(t)[0], [d, h] = await Promise.all([kt.daun && buka(D3 + nama + "-daun.bin" + v), kt.hias && musim === "dingin" && buka(D3 + nama + "-hias.bin" + v)]); if (d) { const [kd, od] = kepala(d), dn = dedaunan(d, od, kd, musim, { hemat, malam }); dn.castShadow = dn.receiveShadow = bayangan; grup.add(dn); } if (h) { const [gh, sh] = geometri(h), x = new THREE.Mesh(gh, bahanPeta(malam, "")); x.scale.setScalar(sh); grup.add(x); } }
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];
   for (let i = 0; i < n; i++) { pos.set([q[i * 4] / 64, q[i * 4 + 1] / 64, q[i * 4 + 2] / 64], i * 3); const gx = (i % k.nx) / (k.nx - 1) * 108 - 4, gy = Math.floor(i / k.nx) / (k.ny - 1) * 108 - 4; uv[i * 2] = gx / 100; uv[i * 2 + 1] = 1 - gy / 100; const a = .45 + .55 * q[i * 4 + 3] / 1000; w.fill(a * a, i * 3, i * 3 + 3); }
+  let alas = -4; { let d = 0; for (let i = 0; i < n; i++) d = Math.min(d, pos[i * 3 + 1]); if (d < -2.5) { alas = d - 1.5; if (air != null) air = d + .55; } }   // peta berjurang: airnya di dasar jurang, bukan setinggi jalan
   for (let y = 0; y < k.ny - 1; y++) for (let x = 0; x < k.nx - 1; x++) { const a = y * k.nx + x; idx.push(a, a + k.nx, a + 1, a + 1, a + k.nx, a + k.nx + 1); }
   const gt = new THREE.BufferGeometry(); gt.setAttribute("position", new THREE.BufferAttribute(pos, 3)); gt.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); gt.setAttribute("color", new THREE.BufferAttribute(w, 3)); gt.setIndex(idx); gt.computeVertexNormals();
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const tanah = new THREE.Mesh(gt, new THREE.MeshStandardMaterial({ map: tex, vertexColors: true, roughness: .95 })); tanah.receiveShadow = true; grup.add(tanah);
-  const luar = new THREE.Mesh(new THREE.RingGeometry(60, 700, 48, 1), new THREE.MeshStandardMaterial({ color: malam ? "#8d9cc4" : "#dfe8f6", roughness: 1 })); luar.rotation.x = -Math.PI / 2; luar.position.y = -2.2; grup.add(luar);
+  const luar = new THREE.Mesh(new THREE.RingGeometry(60, 700, 48, 1), new THREE.MeshStandardMaterial({ color: arena ? "#2a1420" : LANGIT[musim][malam ? 1 : 0][4], roughness: 1 })); luar.rotation.x = -Math.PI / 2; luar.position.y = -2.2; if (!luas) grup.add(luar);
+  if (luas) {   // laut luas di sekeliling peta: tepi tanahnya diberi tebing
+    const tp = [], ti = [], sisi = []; for (let x = 0; x < k.nx; x++) sisi.push(x); for (let y = 1; y < k.ny; y++) sisi.push(y * k.nx + k.nx - 1); for (let x = k.nx - 2; x >= 0; x--) sisi.push((k.ny - 1) * k.nx + x); for (let y = k.ny - 2; y >= 0; y--) sisi.push(y * k.nx);
+    sisi.forEach((q, i) => { tp.push(pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2], pos[q * 3], alas, pos[q * 3 + 2]); if (i) ti.push(i * 2, i * 2 - 1, i * 2 - 2, i * 2, i * 2 + 1, i * 2 - 1); }); const tg = new THREE.BufferGeometry(); tg.setAttribute("position", new THREE.Float32BufferAttribute(tp, 3)); tg.setIndex(ti); tg.computeVertexNormals(); grup.add(new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: malam ? "#5a5a70" : "#a08a72", roughness: 1, side: THREE.DoubleSide })));
+    const ds = new THREE.Mesh(new THREE.CircleGeometry(700, 48), new THREE.MeshStandardMaterial({ color: malam ? "#0d2b52" : "#1f6f9f", roughness: 1 })); ds.rotation.x = -Math.PI / 2; ds.position.y = alas; grup.add(ds);
+  }
   /* tinggi tanah: kisi tidak rata di z (perspektif peta), jadi baris dicari dulu, lalu kolom */
   const tinggi = (px, pz) => {
-    let a = 0, c = k.ny - 1; while (c - a > 1) { const t2 = (a + c) >> 1; if (pos[(t2 * k.nx + (k.nx >> 1)) * 3 + 2] < pz) a = t2; else c = t2; }
-    const x0 = pos[a * k.nx * 3], x1 = pos[(a * k.nx + k.nx - 1) * 3], i = jepit(Math.round((px - x0) / (x1 - x0) * (k.nx - 1)), 0, k.nx - 1); return pos[(a * k.nx + i) * 3 + 1];
+    px /= skala; pz /= skala; let a = 0, c = k.ny - 1; while (c - a > 1) { const t2 = (a + c) >> 1; if (pos[(t2 * k.nx + (k.nx >> 1)) * 3 + 2] < pz) a = t2; else c = t2; }
+    const x0 = pos[a * k.nx * 3], x1 = pos[(a * k.nx + k.nx - 1) * 3], i = jepit(Math.round((px - x0) / (x1 - x0) * (k.nx - 1)), 0, k.nx - 1); return pos[(a * k.nx + i) * 3 + 1] * skala;
   };
   let laut = null;
   if (air != null) {
-    laut = new THREE.Mesh(new THREE.PlaneGeometry(260, 260, 1, 1), new THREE.MeshPhysicalMaterial({ color: malam ? "#123a66" : "#2f86b8", roughness: .12, metalness: .1, transparent: true, opacity: .86, normalMap: gelombang(), normalScale: new THREE.Vector2(.35, .35) })); laut.rotation.x = -Math.PI / 2; laut.position.y = air; laut.receiveShadow = true; laut.renderOrder = -1; grup.add(laut);
+    laut = new THREE.Mesh(new THREE.PlaneGeometry(luas ? 1300 : 260, luas ? 1300 : 260, 1, 1), new THREE.MeshPhysicalMaterial({ color: malam ? "#123a66" : "#2f86b8", roughness: .12, metalness: .1, transparent: true, opacity: .86, normalMap: gelombang(), normalScale: new THREE.Vector2(.35, .35) })); laut.rotation.x = -Math.PI / 2; laut.position.y = air; laut.receiveShadow = true; laut.renderOrder = -1; if (luas) { const u = laut.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 5, u.getY(i) * 5); } grup.add(laut);
   }
-  return { grup, tinggi, laut, air };
+  return { grup, tinggi, laut, air: air == null ? null : air * skala, skala, musim };
 }
 let _gel = null;
 const gelombang = () => { if (_gel) return _gel; const N = 256, h = new Float32Array(N * N), T = Math.PI * 2 / N; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) h[y * N + x] = Math.sin((x * 3 + y * 2) * T) + Math.sin((x * -2 + y * 5) * T + 1) * .7 + Math.sin((x * 7 + y * 4) * T + 2) * .4 + Math.sin((x * 9 - y * 8) * T) * .25; const c = document.createElement("canvas"); c.width = c.height = N; const k = c.getContext("2d"), im = k.createImageData(N, N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N], dy = h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x], i = (y * N + x) * 4; im.data.set([128 - dx * 260, 128 - dy * 260, 255, 255], i); } k.putImageData(im, 0, 0); _gel = new THREE.CanvasTexture(c); _gel.wrapS = _gel.wrapT = THREE.RepeatWrapping; _gel.repeat.set(26, 26); return _gel; };
@@ -174,38 +207,45 @@ export const bisa3D = (() => { let y; return () => y ??= (() => { try { if (type
 let kini = null;
 export const tutupMain = () => kini?.tutup();
 
+/* bahan, tekstur, dan geometri bersama masih menyimpan pendengar "dispose" milik renderer lama; tanpa dispose() renderer & kanvasnya tidak pernah
+ * dilepas dari memori. dispose() hanya membuang salinan di GPU, jadi benda bersama tetap bisa dipakai panggung berikutnya. */
+const buangBahan = (m) => { if (!m) return; for (const k in m) if (m[k]?.isTexture) m[k].dispose(); for (const u of Object.values(m.uniforms || {})) if (u?.value?.isTexture) u.value.dispose(); m.dispose?.(); };
+const buangIsi = (sc) => { sc.traverse(o => { o.geometry?.dispose?.(); for (const m of [].concat(o.material || [], o.customDepthMaterial || [])) buangBahan(m); if (o.isInstancedMesh || o.isLight) o.dispose?.(); o.skeleton?.dispose?.(); }); sc.environment?.dispose?.(); sc.background?.dispose?.(); };
 /**
  * info = { ikon, judul (furigana), nama, kal: [jp, romaji, arti], catatan, latar: { src, x, y, zum } | null, kar, hemat, malam }
  * main(S) membangun permainan; S.tamat(bintang 1-3, pesan) menampilkan hasil. pulang() dipanggil sekali saat layar ditutup.
  */
 export async function buka3D(info, main, pulang) {
-  kini?.tutup();
+  const lapis = info.lapis;   // mode 3D Dunia: panggung di dalam halaman peta, di bawah tombol & dialognya; papan tik tetap milik peta
+  if (!lapis) kini?.tutup();
   if (!document.getElementById("mn-css")) document.head.insertAdjacentHTML("beforeend", `<style id="mn-css">${CSS}</style>`);
-  const el = document.createElement("div"); el.id = "dn-main"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", info.nama);
+  const el = document.createElement("div"); el.id = lapis ? "dn-3d" : "dn-main"; el.setAttribute("role", lapis ? "application" : "dialog"); el.setAttribute("aria-label", info.nama);
   const L = info.latar;
   el.innerHTML = `${L ? `<div class="mn-latar" style="background-image:url('${L.src}');background-size:auto ${(L.zum || 3) * 100}%;background-position:${L.x}% ${L.y}%"></div>` : ""}
     <div class="mn-atas"><div class="mn-judul"><b>${info.ikon} <span lang="ja">${furi(info.judul)}</span></b> <small>${esc(info.nama)}</small>${info.kal ? `<p><span lang="ja">「${furi(info.kal[0])}」</span><button type="button" data-u aria-label="Dengarkan">🔊</button><br><small>${esc(info.kal[2])}</small></p>` : ""}</div><div class="mn-kanan"><button type="button" class="mn-bulat" data-p hidden aria-label="Ganti sudut pandang">👁</button><button type="button" class="mn-bulat" data-x aria-label="Selesai">✕</button></div></div>
     <div class="mn-bawah"><div class="mn-kata" role="status"></div><div class="mn-ukur" hidden><u></u><i></i><s hidden></s></div><div class="mn-tombol"></div></div><div class="mn-muat">Menyiapkan…</div>`;
-  document.body.append(el);
+  (lapis || document.body).append(el);
   let hidup = true, raf = 0, r = null; const lepas = [], tiap = new Set(), jam = new Set();
   const q = (s) => el.querySelector(s);
   const S = { el, info, V, hidup: () => hidup, sfx: (n, k) => window.Musik?.sfx(n, k), bunyi };
-  S.tutup = () => { if (!hidup) return; hidup = false; if (kini === S) kini = null; cancelAnimationFrame(raf); jam.forEach(clearTimeout); lepas.forEach(f => { try { f(); } catch (e) {} }); el.remove(); if (r) { S.scene.traverse(o => { if (o.isMesh || o.isPoints || o.isSprite) { o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { if (![..._m.values()].includes(m)) { m.map?.dispose?.(); m.dispose?.(); } } } }); r.dispose(); r.forceContextLoss(); } pulang?.(); };
-  kini = S; q("[data-x]").onclick = S.tutup; if (q("[data-u]")) q("[data-u]").onclick = () => ucapkan(info.kal[0]);
+  S.tutup = () => { if (!hidup) return; hidup = false; if (kini === S) kini = null; cancelAnimationFrame(raf); jam.forEach(clearTimeout); lepas.forEach(f => { try { f(); } catch (e) {} }); el.remove(); if (r) { buangIsi(S.scene); for (const m of _m.values()) buangBahan(m); _asap?.dispose(); buangDaun(); r.dispose(); r.forceContextLoss(); r.domElement.width = r.domElement.height = 1; } pulang?.(); };
+  if (!lapis) kini = S; q("[data-x]").onclick = S.tutup; if (q("[data-u]")) q("[data-u]").onclick = () => ucapkan(info.kal[0]);
   /* papan tik milik permainan ini saja: karakter di peta tidak ikut berjalan. Enter/spasi/tab pada tombol tetap bekerja biasa */
   const petaTombol = []; const tik = (e) => { const t = e.type === "keydown"; if (e.key === "Escape") { e.stopImmediatePropagation(); if (t) S.tutup(); return; } if (e.target?.tagName === "BUTTON" && el.contains(e.target) && ["Enter", " ", "Tab"].includes(e.key)) return; e.stopImmediatePropagation(); for (const m of petaTombol) { const f = m[e.key] || m[e.key.toLowerCase()]; if (f) { e.preventDefault(); if (!e.repeat) f(t); } } };
-  for (const j of ["keydown", "keyup"]) { addEventListener(j, tik, true); lepas.push(() => removeEventListener(j, tik, true)); }
+  if (!lapis) for (const j of ["keydown", "keyup"]) { addEventListener(j, tik, true); lepas.push(() => removeEventListener(j, tik, true)); }
   for (const j of ["keydown", "keyup", "click", "pointerdown", "pointerup", "touchstart", "mousedown", "wheel"]) el.addEventListener(j, e => e.stopPropagation(), { passive: true });
-  el.tabIndex = -1; el.focus({ preventScroll: true });
+  if (!lapis) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
   try {
-    r = new THREE.WebGLRenderer({ antialias: !info.hemat, alpha: !!L, powerPreference: "high-performance" });
+    r = new THREE.WebGLRenderer({ antialias: false, alpha: !!L, powerPreference: "low-power" });
   } catch (e) { S.tutup(); throw e; }
-  S.r = r; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.shadowMap.enabled = !info.hemat; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  /* GPU kehabisan memori: tutup panggungnya, jangan biarkan layar hitam, dan pakai mutu Hemat sesudahnya */
+  r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (!hidup) return; turunkanKeHemat(); S.tutup(); window.toast?.("HP-mu kehabisan memori grafis. Mutu diturunkan ke Hemat."); });
+  S.r = r; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.shadowMap.enabled = false;   // bayangan real-time diganti blob di bawah karakter
   el.insertBefore(r.domElement, q(".mn-atas"));
   const scene = S.scene = new THREE.Scene(), kam = S.kam = new THREE.PerspectiveCamera(32, 1, .05, 900);
   /* pantulan lembut: ruang kecil berlampu */
   { const pm = new THREE.PMREMGenerator(r), e = new THREE.Scene(); e.background = new THREE.Color(info.malam ? "#5b6b9c" : "#c9dcf2"); const lp = (c, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(4), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); }; lp("#ffffff", -5, 6, 4, 5, 4); lp("#ffe6c0", 6, 3, 2, 2, 5); lp("#a9cdff", 0, 4, -7, 7, 2); scene.environment = pm.fromScene(e, .03).texture; scene.environmentIntensity = .45; pm.dispose(); }
-  const langit = S.langit = new THREE.HemisphereLight("#ffffff", "#c9b3a6", 1.5), surya = S.surya = new THREE.DirectionalLight("#fff0dc", 2.1); surya.position.set(-3, 7, 6); surya.castShadow = true; surya.shadow.mapSize.set(1024, 1024); surya.shadow.bias = -.0006; surya.shadow.normalBias = .03; Object.assign(surya.shadow.camera, { left: -5, right: 5, top: 6, bottom: -4, near: .5, far: 24 }); scene.add(langit, surya, surya.target);
+  const langit = S.langit = new THREE.HemisphereLight("#ffffff", "#c9b3a6", 1.5), surya = S.surya = new THREE.DirectionalLight("#fff0dc", 2.1); surya.position.set(-3, 7, 6); scene.add(langit, surya, surya.target);
   const tepi = S.tepi = new THREE.DirectionalLight("#9cc7ff", 1.1); tepi.position.set(4, 4, -6); scene.add(tepi);
 
   /* kamera: bingkai = kotak yang harus muat di layar; pindah halus */
@@ -213,8 +253,8 @@ export async function buka3D(info, main, pulang) {
   S.bingkai = (c, d, w, h, langsung) => { K.c.set(...c); K.d.set(...d).normalize(); K.w = w; K.h = h; K.lepas = false; if (langsung) { K.u.copy(K.c); K.ud.copy(K.d); K.uw = w * (langsung === true ? 1 : langsung); K.uh = h * (langsung === true ? 1 : langsung); } };
   S.kamBebas = (f) => { K.lepas = f; };
   let bawah = 0;   // tinggi bagian layar yang dipakai tombol: isi digeser ke atasnya
-  const ukur = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r.setPixelRatio(info.hemat || S.lambat ? 1 : Math.min(info.rasio || 2, devicePixelRatio)); r.setSize(w, h, false); kam.aspect = w / h; S.W = w; S.H = h; kam.updateProjectionMatrix(); };
-  addEventListener("resize", ukur); lepas.push(() => removeEventListener("resize", ukur)); ukur();
+  const ukur = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r.setPixelRatio(Math.min(devicePixelRatio, S.lambat ? 1 : kualitas().rasio)); r.setSize(w, h, false); kam.aspect = w / h; S.W = w; S.H = h; kam.updateProjectionMatrix(); };
+  addEventListener("resize", ukur); lepas.push(() => removeEventListener("resize", ukur)); lepas.push(dengarKualitas(ukur)); ukur(); if (lapis) { const ro = new ResizeObserver(ukur); ro.observe(el); lepas.push(() => ro.disconnect()); }
   const kamera = (dt) => {
     if (K.lepas) { if (kam.view?.enabled) kam.clearViewOffset(); K.lepas(dt); return; }
     const f = 1 - Math.exp(-dt * 3.4); K.u.lerp(K.c, f); K.ud.lerp(K.d, f).normalize(); K.uw += (K.w - K.uw) * f; K.uh += (K.h - K.uh) * f;
@@ -265,10 +305,10 @@ export async function buka3D(info, main, pulang) {
   S.orang = async (kar = info.kar, ringan = info.hemat) => {
     mutu(!!ringan); let g; try { g = await karakter3D(C, { ...kar.equipped, item_tangan: "none", aura: "none" }, kar.skinTone || "light", { hairColor: kar.hairColor, body: kar.body, bentuk: kar.bentuk }); } finally { mutu(false); }
     const kulit = (C.SKIN_TONES[kar.skinTone] || C.SKIN_TONES.light).skin; g.children.filter(m => m.name === "aura").forEach(m => g.remove(m));
-    const R = rangka(g, kulit), w = new THREE.Group(); g.scale.setScalar(.01); w.add(g);
+    const R = rangka(g, kulit), w = new THREE.Group(), alas = blob(); g.scale.setScalar(.01); w.add(g, alas);
     let zm = 60; for (const m of g.children) if (m.name === "kepala") { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i += 3) if (Math.abs(p.getY(i) - 250) < 6 && Math.abs(p.getX(i)) < 10) zm = Math.max(zm, p.getZ(i)); }
     const badan = g.children.filter(m => m.isMesh);
-    const o = { grup: w, dalam: g, R, kulit, kanan: R.lengan[0], kiri: R.lengan[1], mulut: [0, 250, zm], pov: (b) => { badan.forEach(m => { if (m.userData.lihat == null) m.userData.lihat = m.visible; m.visible = b ? false : m.userData.lihat; }); }, kepala: R.kepala, duduk: () => R.duduk() };
+    const o = { grup: w, dalam: g, R, kulit, kanan: R.lengan[0], kiri: R.lengan[1], mulut: [0, 250, zm], pov: (b) => { badan.forEach(m => { if (m.userData.lihat == null) m.userData.lihat = m.visible; m.visible = b ? false : m.userData.lihat; }); }, kepala: R.kepala, alas, duduk: () => { alas.visible = false; R.duduk(); } };
     /** membungkuk: semua di atas pinggang diputar di shader; lengan ikut diputar sebagai grup */
     const u = { value: 0 }; badan.forEach(m => { const lama = m.material; m.material = lama.clone(); m.material.onBeforeCompile = (s) => { s.uniforms.uB = u; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uB;").replace("#include <begin_vertex>", "#include <begin_vertex>\n{ float w=smoothstep(86.,112.,transformed.y); float a=uB*w,c=cos(a),s=sin(a); float y=transformed.y-94.; transformed.y=94.+y*c-transformed.z*s; transformed.z=y*s+transformed.z*c; }").replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\n{ float a=uB*smoothstep(86.,112.,position.y),c=cos(a),s=sin(a); objectNormal=vec3(objectNormal.x,objectNormal.y*c-objectNormal.z*s,objectNormal.y*s+objectNormal.z*c); }"); }; });
     const poros = R.lengan.map(l => l.wadah);
@@ -298,14 +338,17 @@ export async function buka3D(info, main, pulang) {
     });
   };
   el.__S = S;   // untuk tes
-  let lalu = performance.now(), t = 0, nb = 0, lb = 0, lama = lalu;
+  let lalu = performance.now(), t = 0, nb = 0, lb = 0, lama = lalu, jadwal = 0;
   const bingkai = (now) => {
-    if (!hidup) return; if (!el.isConnected) return S.tutup(); raf = requestAnimationFrame(bingkai); const dt = Math.min(.05, Math.max(0, (now - lalu) / 1000)); lalu = now; t += dt; S.t = t;
-    if (nb >= 0 && t > 4) { lb += now - lama; if (++nb === 50) { if (lb / nb > 36) { if (!S.lambat) { S.lambat = true; ukur(); nb = lb = 0; } else { r.shadowMap.enabled = false; S.surya.castShadow = false; nb = -1; } } else nb = -1; } }   // perangkat pelan: turunkan resolusi, lalu matikan bayangan
+    if (!hidup) return; if (!el.isConnected) return S.tutup(); raf = requestAnimationFrame(bingkai);
+    /* batas fps (30 atau kurang): frame layar di antaranya dilewati; kelonggaran 2 ms untuk getaran jadwal layar */
+    const sela = 1000 / kualitas().fps; if (now < jadwal - 2) return; jadwal = Math.max(jadwal + sela, now);
+    if (lapis && (document.getElementById("dn-main") || !el.closest("#dn-awal") && document.getElementById("dn-awal"))) { lalu = lama = now; return; } const dt = Math.min(.05, Math.max(0, (now - lalu) / 1000)); lalu = now; t += dt; S.t = t;
+    if (nb >= 0 && t > 4) { lb += now - lama; if (++nb === 50) { if (lb / nb > sela * 1.25) { S.lambat = true; ukur(); } nb = -1; } }   // perangkat pelan: turunkan resolusi
     lama = now;
     for (const f of [...tiap]) f(dt, t); kamera(dt); r.render(scene, kam);
   };
   kamera(0); raf = requestAnimationFrame(bingkai);   // gambar berjalan terus; permainan (main) menunggu gerak & tombol di atasnya
-  Promise.resolve().then(() => main(S)).catch((e) => { if (!hidup) return; console.error("mini game gagal", info.nama, e); S.tutup(); window.toast?.("Mini game tidak bisa dibuka. Coba lagi, ya."); });
+  Promise.resolve().then(() => main(S)).catch((e) => { if (!hidup) return; console.error("mini game gagal", info.nama, e); S.tutup(); window.toast?.(lapis ? "Mode 3D tidak bisa dibuka. Cek koneksi internetmu, ya." : "Mini game tidak bisa dibuka. Coba lagi, ya."); });
   return S;
 }

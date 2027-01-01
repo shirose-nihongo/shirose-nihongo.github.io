@@ -305,8 +305,8 @@
         "準備 (Persiapan): pakai masker & sarung tangan, pasang papan 「清掃中」.",
         "ごみ回収 & 補充 (Ambil sampah & isi ulang).",
         "洗面台・鏡 (Wastafel & cermin): kran juga dilap.",
-        "浴槽の掃除 (Bak mandi): gosok lalu bilas dengan air.",
         "便器の掃除 (Kloset): sikat, lap juga bagian luar.",
+        "浴槽の掃除 (Bak mandi): gosok lalu bilas dengan air.",
         "排水口の髪の毛 (Lubang pembuangan): ambil rambut.",
         "床を拭く (Pel lantai): dari dalam ke arah pintu.",
         "道具の片付け (Merapikan alat): alat toilet tidak dipakai di tempat lain."
@@ -334,8 +334,8 @@
         "{準備|じゅんび}：マスクと{手袋|てぶくろ}、「{清掃中|せいそうちゅう}」の{表示|ひょうじ}。",
         "ごみ{回収|かいしゅう}と{補充|ほじゅう}。",
         "{洗面台|せんめんだい}・{鏡|かがみ}（{蛇口|じゃぐち}も{拭|ふ}く）。",
-        "{浴槽|よくそう}の{掃除|そうじ}（{水|みず}で{流|なが}す）。",
         "{便器|べんき}の{掃除|そうじ}（{外側|そとがわ}も{拭|ふ}く）。",
+        "{浴槽|よくそう}の{掃除|そうじ}（{水|みず}で{流|なが}す）。",
         "{排水口|はいすいこう}の{髪|かみ}の{毛|け}を{取|と}る。",
         "{床|ゆか}を{拭|ふ}く（{奥|おく}から{出口|でぐち}に{向|む}かって）。",
         "{道具|どうぐ}の{片付|かたづ}け（トイレの{道具|どうぐ}はほかで{使|つか}わない）。"

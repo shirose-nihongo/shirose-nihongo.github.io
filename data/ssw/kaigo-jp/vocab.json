@@ -809,7 +809,7 @@
    "kata": "苦しい",
    "kana": "くるしい",
    "romaji": "kurushii",
-   "arti": "menderita",
+   "arti": "sesak; menderita",
    "cat": "Penyakit & gejala",
    "bab": "bab1",
    "src": [
@@ -1346,7 +1346,7 @@
    "kata": "むせる",
    "kana": "むせる",
    "romaji": "museru",
-   "arti": "cegukan",
+   "arti": "tersedak",
    "cat": "Makan",
    "bab": "bab2",
    "src": [
@@ -1655,7 +1655,7 @@
    "kata": "足元",
    "kana": "あしもと",
    "romaji": "ashimoto",
-   "arti": "kaki",
+   "arti": "area kaki; pijakan",
    "cat": "Ekskresi",
    "bab": "bab2",
    "src": [
@@ -2135,7 +2135,7 @@
    "kata": "歯磨き",
    "kana": "はみがき",
    "romaji": "hamigaki",
-   "arti": "pasta gigi",
+   "arti": "gosok gigi",
    "cat": "Merapikan diri",
    "bab": "bab2",
    "src": [

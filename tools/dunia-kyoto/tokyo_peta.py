@@ -9,6 +9,7 @@ import sys
 D = os.path.dirname(os.path.abspath(__file__))
 
 # id peta -> (x, y) persen di gambar; disusun mengikuti letak di peta rute (utara di atas)
+SALJU = True   # False (ekspor 3D): tanpa salju permanen di atap & pohon; saljunya ditambah shader di musim dingin
 TITIK = {
     "ikebukuro": (27, 18), "sudou": (40, 13), "sekolah": (34, 27), "kerajaan": (47, 22), "nezu": (51, 31), "ueno": (61, 24), "asakusa": (75, 25),
     "yushima": (48.5, 38.5), "ameyoko": (61, 35), "skytree": (80, 41), "ochanomizu": (41, 45), "akihabara": (57, 45), "otemachi": (52.5, 53),
@@ -65,7 +66,7 @@ def kecil(x, y, k, buat):
 def kota_kecil(daftar_bebas, air):
     """rumah dan gedung kecil pengisi, di luar landmark, jalan, dan air"""
     warna = ("salem", "krem", "dindingputih", "sakura", "kuningtoko", "hijautoko", "dindingabu", "fuji")
-    atap = ("genterabu", "genteng", "nputih")
+    atap = ("genterabu", "genteng", "nputih" if SALJU else "salem")
     grup = {}
     for j in range(2, 35):
         for i in range(2, 66):
@@ -84,12 +85,18 @@ def kota_kecil(daftar_bebas, air):
             w, d = rng.uniform(1.2, 1.9), rng.uniform(1.0, 1.6)
             m = warna[int(rng.integers(len(warna)))]
             g.kotak(m, px, py, 0, w, d, tinggi)
-            g.kotak(atap[int(rng.integers(3))] if tinggi < 2.6 else "nputih", px, py, tinggi, w + .2, d + .2, .25)
-            g.kotak("nputih", px, py, tinggi + .25, w * .7, d * .7, .12)
+            g.kotak(atap[int(rng.integers(3))] if tinggi < 2.6 else "nputih" if SALJU else "dindingabu", px, py, tinggi, w + .2, d + .2, .25)
+            g.kotak("nputih" if SALJU else "genterabu", px, py, tinggi + .25, w * .7, d * .7, .12)
             for lt in range(max(1, int(tinggi / .8))):
                 g.kotak("terang", px, py - d / 2 - .02, .3 + lt * .8, w * .7, .05, .34)
     for g in grup.values():
         g.selesai()
+
+
+def tajuk(g, m, x, y, z, r, n=6):
+    """bola halus untuk pohon mini (ekspor 3D)"""
+    T = [(x + r * math.sin(math.pi * i / n) * math.cos(math.pi * j / n), y + r * math.sin(math.pi * i / n) * math.sin(math.pi * j / n), z + r * .85 * math.cos(math.pi * i / n)) for i in range(n + 1) for j in range(2 * n)]
+    g.mesh(m, T, [(i * 2 * n + j, (i + 1) * 2 * n + j, (i + 1) * 2 * n + (j + 1) % (2 * n), i * 2 * n + (j + 1) % (2 * n)) for i in range(n) for j in range(2 * n)])
 
 
 def pohon_kecil(daftar):
@@ -98,7 +105,12 @@ def pohon_kecil(daftar):
         X, Y = dunia(x, y)
         px, py, _ = g.M.inverted() @ Vector((X, Y, 0))
         g.tabung("batang", [(px, py, 0), (px, py, .8)], .18, 5)
-        g.gumpal("daun" if rng.random() < .65 else "nputih", px, py, 1.45, rng.uniform(.65, 1.0), 1, .1, 6)
+        if SALJU:
+            g.gumpal("daun" if rng.random() < .65 else "nputih", px, py, 1.45, rng.uniform(.65, 1.0), 1, .1, 6)
+        else:   # tajuk bulat halus; jenisnya beragam supaya warnanya ikut musim
+            u, j = rng.random(), rng.uniform(.65, 1.0)
+            m = "sakura" if u > .6 else "momiji" if u > .5 else "ginkgo" if u > .42 else "daun"
+            tajuk(g, m, px, py, 1.4, j), tajuk(g, m, px + j * .55, py + j * .2, 1.2, j * .62), tajuk(g, m, px - j * .5, py - j * .3, 1.25, j * .6)
     g.selesai()
 
 
@@ -108,7 +120,7 @@ def tokyo():
     taman.bahan_taman()
     shibuya.bahan_neon()
     m = rakit.MALAM
-    for n, c in (("bajaoranye", "#ec4a1c"), ("bajaputih", "#fbf4ea"), ("menarasky", "#e9eef5"), ("jpputih", "#f4f3ee")):
+    for n, c in (("bajaoranye", "#ec4a1c"), ("bajaputih", "#fbf4ea"), ("menarasky", "#e9eef5"), ("intisky", "#93a7c4"), ("jpputih", "#f4f3ee")):
         bahan(n, c, .5, .04, nyala=.35 if m else 0)
     for n, c in (("bajatulis", "#d8431c"), ("kacakota", "#4f86ab"), ("kacagelap", "#2c4358"), ("kacatv", "#3b5874"), ("sayap", "#cdd4da"), ("beton2", "#d6dade"), ("beton3", "#bcc3ca"),
                  ("langit", "#8fc8ee"), ("merahtua", "#8a2417"), ("perunggu", "#6f6a4c"), ("hinoki", "#a88462"), ("hijaulumut", "#5e9a85"), ("atapdo", "#5e9a85"),

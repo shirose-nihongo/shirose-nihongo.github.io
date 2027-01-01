@@ -11,7 +11,7 @@ import nezu_salju as nz
 import rakit
 import sendagi as kota
 import shibuya as sb
-from nezu import DINGIN, HANGAT, cahaya, salju_atap
+from nezu_salju import DINGIN, HANGAT, cahaya, salju_atap
 from rakit import Tanah, bahan, rng
 from sendagi import G, ac, atap_datar, cakram, pohon_musim
 

@@ -1,6 +1,6 @@
 /* Latar halaman login untuk yang datang dari /dunia: peta Shirose Tokyo bergeser ke peta berikutnya tiap beberapa detik.
  * Login-nya tetap yang sama (index.html renderLogin); modul ini hanya menambah lapisan di belakangnya. */
-import { pasangSlide } from "./peta-slide.js?v=20261227x";
+import { pasangSlide } from "./peta-slide.js?v=20270113b";
 
 const CSS = `html.lp-on{background:#18283a;--pink:#4aa3df;--pink-light:#9bd7ff;--pink-dark:#2f7fb8}   /* tema salju: mawar & tombol biru */
 html.lp-on body{background:transparent!important}

@@ -43,7 +43,7 @@ export function initSaveData(FB, state) {
   }
   function stats() {
     const g = state.gami || {}, inv = state.siswa?.karakter?.inventory || [], u = ui();
-    $("sv-st").innerHTML = `<div>Level<b>Lv ${esc(g.level_karakter || 1)}</b></div><div>XP (level aktif)<b>${esc(g.xp || 0)}</b></div><div>Item dimiliki<b>${inv.length}</b></div><div>Tema / Font<b style="font-size:13px">${esc(u.tema || "ungu")} · ${esc(u.font || "bawaan")}</b></div>`;
+    $("sv-st").innerHTML = `<div>Level<b>Lv ${esc(g.level_karakter || 1)}</b></div><div>XP (level aktif)<b>${esc(g.xp || 0)}</b></div><div>Item dimiliki<b>${inv.length}</b></div><div>Tema / Font<b style="font-size:13px">${esc(u.tema || "semi")} · ${esc(u.font || "bawaan")}</b></div>`;
   }
   async function reload() { try { state.gami = await FB.getGami(state.level); const c = document.getElementById("chip-lv"); if (c) c.textContent = state.gami.level_karakter || 1; } catch (e) {} }
   function applyUi(u) { if (!u) return; try { if (u.tema) localStorage.setItem("shirose-theme", u.tema); if (u.font) localStorage.setItem("shirose-jpfont", u.font); } catch (e) {} }

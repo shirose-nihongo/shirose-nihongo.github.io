@@ -14,7 +14,7 @@ await pg.evaluate(async ([css, links, B]) => {
   links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
   window.__rt = []; window.route = (r) => window.__rt.push(r);
   const m = await import(B + "js/dunia.js"); window.__m = m;
-  document.body.innerHTML = await m.renderDunia(); DN.mulai();
+  document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
 }, [css, links, B]);
 const ok = (c, msg) => { if (!c) { console.error("GAGAL:", msg); process.exitCode = 1; } else console.log("ok:", msg); };
 const judul = () => pg.locator(".dn-bar b").innerText();
@@ -42,13 +42,17 @@ for (const t of S.kerajaan.titik.filter((_, i) => i % dari === bag)) {
     continue;
   }
   const muncul = await tekan(t);
-  if (t.menu) {   // halte: tiap tujuan benar-benar bisa didatangi
-    for (const [i, m] of t.menu.entries()) { await pg.evaluate(() => DN.pergi("kerajaan")); await pg.evaluate(([l, i]) => { DN.kelas(window.__m.SCENES.kerajaan.titik.find(z => z.label === l)); DN.buka(i); }, [t.label, i]); ok(muncul && await tunggu(S[m.ke].nama), t.label + " ke " + S[m.ke].nama); }
+  if (t.menu) {   // halte: peta tujuan terbuka, tiap tujuan benar-benar bisa didatangi
+    for (const m of t.menu) {
+      await pg.evaluate(() => { document.querySelector("#dn-awal")?.remove(); DN.tutupDlg(); DN.pergi("kerajaan"); });
+      const pin = await pg.evaluate(([l, ke]) => { DN.kelas(window.__m.SCENES.kerajaan.titik.find(z => z.label === l)); const p = document.querySelector(`#dn-awal .dna-pin[data-t="${ke}"]`); p?.click(); const b = document.querySelector(`.dna-masuk[data-ke="${ke}"]`); b?.click(); return !!b; }, [t.label, m.ke]);
+      ok(muncul && pin && await tunggu(S[m.ke].nama), t.label + " ke " + S[m.ke].nama);
+    }
     continue;
   }
   if (t.aksi === "route") {
     ok(muncul && (await pg.evaluate(() => window.__rt)).includes(t.route), t.label + " membuka " + t.route);
-    await pg.evaluate(async () => { document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); });   // rute menghentikan peta
+    await pg.evaluate(async () => { document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); DN.tutupAwal(); });   // rute menghentikan peta
     continue;
   }
   if (!t.ke) { ok(muncul && await pg.locator("#dn-dlg").count() > 0, t.label + " membuka kartu"); continue; }   // bukan pintu: info / menu di tempat

@@ -7,7 +7,7 @@
  * Route           : #duel
  * ===================================================================== */
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20261229gb1";
+import { Musik } from "./musik.js?v=20270102a";
 import { pasangKaki } from "./kaki.js?v=20261223c";
 import { senjataFx, htmlSerang } from "./senjata-fx.js?v=20261223c";
 
@@ -19,14 +19,23 @@ const KEY = () => "shirose-duel:" + uid();
 const prog = () => { try { return JSON.parse(localStorage.getItem(KEY())) || {}; } catch (e) { return {}; } };
 const simpan = (p) => { try { localStorage.setItem(KEY(), JSON.stringify(p)); } catch (e) {} };
 
-/* wait: jeda rata-rata lawan menjawab (ms); akurasi: peluang jawabannya benar */
+/* wait: jeda rata-rata lawan menjawab (ms); akurasi: peluang jawabannya benar; xp: hadiah kemenangan pertama; buka: bos yang harus dikalahkan dulu
+ * (jalur slime → golem → oni → tengu → ryu → samurai, yokai lain terbuka sebagai cabang di tiap level) */
 export const LAWAN = [
-  { id: "slime", nama: "Raja Slime", jp: "スライム王", img: "bos3d-slime", bos: 1, lv: "n5", wait: 4600, akurasi: .6 },
-  { id: "golem", nama: "Golem Lumut", jp: "ゴーレム", img: "bos3d-golem", bos: 1, lv: "n4", wait: 4000, akurasi: .68 },
-  { id: "oni", nama: "Oni Merah", jp: "赤鬼", img: "bos3d-oni", bos: 1, lv: "n3", wait: 3500, akurasi: .75 },
-  { id: "tengu", nama: "Tengu", jp: "天狗", img: "bos3d-tengu", bos: 1, lv: "n2", wait: 3000, akurasi: .82 },
-  { id: "ryu", nama: "Naga Biru", jp: "龍", img: "bos3d-ryu", bos: 1, lv: "n1", wait: 2600, akurasi: .88 },
-  { id: "samurai", nama: "Samurai Bayangan", jp: "影武者", img: "bos3d-samurai", bos: 1, lv: "n1", wait: 2000, akurasi: .94 },
+  { id: "slime", nama: "Raja Slime", jp: "スライム王", img: "bos3d-slime", bos: 1, lv: "n5", wait: 4600, akurasi: .6, xp: 30 },
+  { id: "karakasa", nama: "Payung Karakasa", jp: "から傘お化け", img: "bos3d-karakasa", bos: 1, lv: "n5", wait: 4500, akurasi: .6, xp: 30, buka: "slime" },
+  { id: "hitodama", nama: "Api Hitodama", jp: "人魂", img: "bos3d-hitodama", bos: 1, lv: "n5", wait: 4300, akurasi: .63, xp: 35, buka: "karakasa" },
+  { id: "golem", nama: "Golem Lumut", jp: "ゴーレム", img: "bos3d-golem", bos: 1, lv: "n4", wait: 4000, akurasi: .68, xp: 40, buka: "slime" },
+  { id: "kappa", nama: "Kappa Sungai", jp: "河童", img: "bos3d-kappa", bos: 1, lv: "n4", wait: 3900, akurasi: .69, xp: 40, buka: "golem" },
+  { id: "nekomata", nama: "Nekomata", jp: "猫又", img: "bos3d-nekomata", bos: 1, lv: "n4", wait: 3700, akurasi: .71, xp: 45, buka: "kappa" },
+  { id: "oni", nama: "Oni Merah", jp: "赤鬼", img: "bos3d-oni", bos: 1, lv: "n3", wait: 3500, akurasi: .75, xp: 50, buka: "golem" },
+  { id: "daruma", nama: "Daruma Raksasa", jp: "だるま", img: "bos3d-daruma", bos: 1, lv: "n3", wait: 3400, akurasi: .76, xp: 50, buka: "oni" },
+  { id: "kitsune", nama: "Rubah Ekor Sembilan", jp: "九尾の狐", img: "bos3d-kitsune", bos: 1, lv: "n3", wait: 3200, akurasi: .78, xp: 55, buka: "daruma" },
+  { id: "tengu", nama: "Tengu", jp: "天狗", img: "bos3d-tengu", bos: 1, lv: "n2", wait: 3000, akurasi: .82, xp: 60, buka: "oni" },
+  { id: "kumo", nama: "Laba-laba Tsuchigumo", jp: "土蜘蛛", img: "bos3d-kumo", bos: 1, lv: "n2", wait: 2800, akurasi: .84, xp: 65, buka: "tengu" },
+  { id: "ryu", nama: "Naga Biru", jp: "龍", img: "bos3d-ryu", bos: 1, lv: "n1", wait: 2600, akurasi: .88, xp: 70, buka: "tengu" },
+  { id: "gasha", nama: "Tengkorak Gashadokuro", jp: "がしゃどくろ", img: "bos3d-gasha", bos: 1, lv: "n1", wait: 2300, akurasi: .9, xp: 75, buka: "ryu" },
+  { id: "samurai", nama: "Samurai Bayangan", jp: "影武者", img: "bos3d-samurai", bos: 1, lv: "n1", wait: 2000, akurasi: .94, xp: 80, buka: "ryu" },
   { id: "raja", nama: "Raja Tua", jp: "王様", img: "npc3d-raja", lv: "n5", wait: 5200, akurasi: .6 },
   { id: "penjahit", nama: "Penjahit", jp: "仕立て屋", img: "npc3d-penjahit", lv: "n5", wait: 5000, akurasi: .6 },
   { id: "pandai-besi", nama: "Pandai Besi", jp: "鍛冶屋", img: "npc3d-pandai-besi", lv: "n4", wait: 4600, akurasi: .65 },
@@ -39,7 +48,7 @@ export const LAWAN = [
 const HP = 100, DMG = 20, BATAS = 9000;   // BATAS: waktu per kartu (ms)
 
 const cache = {};
-async function vocab(l) {
+export async function vocab(l) {
   if (cache[l]) return cache[l];
   const r = await fetch(`./data/kosakata-${l}.json`);
   if (!r.ok) throw new Error("Data kosakata " + l.toUpperCase() + " belum tersedia");
@@ -69,20 +78,20 @@ export async function renderDuel() {
   // dari Kerajaan: "Tantang duel" pada NPC langsung memulai duel dengannya
   const langsung = window.__duelLawan; window.__duelLawan = null;
   if (langsung) setTimeout(() => window.DU && window.DU.mulai(langsung), 400);
-  const bosTerbuka = (i) => i === 0 || p[LAWAN[i - 1].id];
-  const kartu = (l, i) => {
+  const syarat = (l) => l.buka && !p[l.buka] && !p[l.id] ? LAWAN.find(x => x.id === l.buka) : null;
+  const kartu = (l) => {
     const bayar = window.akunTerkunci?.() && l.lv !== "n5";   // demo habis: hanya lawan N5
-    const kunci = bayar || (l.bos && !bosTerbuka(i));
+    const kunci = bayar || !!syarat(l);
     return `<button class="du-card ${kunci ? "kunci" : ""}" ${kunci ? "disabled" : `onclick="DU.mulai('${l.id}')"`}>
       <img src="./assets/dunia/${l.img}.webp" alt="" loading="lazy">
       <b>${esc(l.nama)}</b><span class="du-jp">${esc(l.jp)}</span>
-      <span class="du-st">${bayar ? "🔒 " + l.lv.toUpperCase() + " · Tambah Kelas" : kunci ? "🔒 Kalahkan bos sebelumnya" : (p[l.id] ? "✅ Menang · " : "") + l.lv.toUpperCase()}</span></button>`;
+      <span class="du-st">${bayar ? "🔒 " + l.lv.toUpperCase() + " · Tambah Kelas" : kunci ? "🔒 Kalahkan " + esc(syarat(l).nama) : (p[l.id] ? "✅ Menang · " : "") + l.lv.toUpperCase()}</span></button>`;
   };
   return `<div class="du-wrap" id="du-root">
     <div class="du-head"><div class="jp">決闘</div><h1>Arena Duel</h1>
     <p>Kata muncul, pilih artinya <b>lebih cepat</b> dari lawan. Yang benar duluan menyerang. Habiskan HP lawan! Hadiah XP &amp; koin untuk kemenangan pertama atas tiap lawan.</p></div>
-    <h2 class="du-sub">Bos arena</h2><div class="du-list">${LAWAN.map((l, i) => l.bos ? kartu(l, i) : "").join("")}</div>
-    <h2 class="du-sub">Tantang warga kerajaan</h2><div class="du-list">${LAWAN.map((l, i) => l.bos ? "" : kartu(l, i)).join("")}</div></div>`;
+    <h2 class="du-sub">Bos arena</h2><div class="du-list">${LAWAN.map(l => l.bos ? kartu(l) : "").join("")}</div>
+    <h2 class="du-sub">Tantang warga kerajaan</h2><div class="du-list">${LAWAN.map(l => l.bos ? "" : kartu(l)).join("")}</div></div>`;
 }
 
 const DU = window.DU = {
@@ -106,7 +115,7 @@ const DU = window.DU = {
     <div class="du-card-q" id="du-q"></div>
     <div class="du-foot"><button class="btn" onclick="DU.menu()">Menyerah</button></div>`;
     // petarung 3D: keduanya serong ke kanan, CSS mencerminkan lawan; gambar 2D tampil sampai siap
-    import("./sprite-3d.js?v=20261230h").then(m => [["du-p", S().siswa?.karakter || {}], ["du-l", l.kar]].forEach(([w, k]) => k && m.petarung(k).then(c => document.querySelector(`#${w} .du-av`)?.replaceChildren(c)).catch(() => {}))).catch(() => {});
+    import("./sprite-3d.js?v=20270102a").then(m => [["du-p", S().siswa?.karakter || {}], ["du-l", l.kar]].forEach(([w, k]) => k && m.petarung(k).then(c => document.querySelector(`#${w} .du-av`)?.replaceChildren(c)).catch(() => {}))).catch(() => {});
     setTimeout(() => DU.kartu(), 700);
   },
   kartu() {
@@ -161,7 +170,7 @@ const DU = window.DU = {
       const p = prog(); p.menang = p.menang || {};
       if (!p.menang[l.id]) {
         p.menang[l.id] = 1; simpan(p);
-        const xp = l.bos ? 30 + 10 * LAWAN.indexOf(l) : 15, koin = Math.floor(xp / 2);
+        const xp = l.xp || 15, koin = Math.floor(xp / 2);
         try { if (window.awardXP) await window.awardXP(xp, koin); hadiah = `<p class="du-hadiah">🎁 +${xp} XP · +${koin} koin (kemenangan pertama)</p>`; } catch (e) {}
       } else hadiah = `<p class="du-hadiah">Sudah pernah menang — hadiah hanya untuk kemenangan pertama.</p>`;
     }

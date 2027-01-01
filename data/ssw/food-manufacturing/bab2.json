@@ -33,39 +33,196 @@
     "full": {
      "id": [
       {
-       "h": "Higiene umum dan HACCP"
+       "h": "Bab 2 Keamanan Pangan",
+       "s": 0
+      },
+      {
+       "h": "1. Keamanan pangan",
+       "s": 1
+      },
+      {
+       "p": "“Keamanan pangan” (食品衛生) berarti orang yang memakan makanan tidak menjadi sakit dan tidak terluka.",
+       "s": 2
+      },
+      {
+       "p": "Dasar keamanan pangan adalah tindakan berikut.",
+       "s": 3
       },
       {
        "ul": [
-        "**Higiene umum (一般衛生管理)**: dasar yang sama di semua pabrik: cuci tangan, pakaian dan sarung tangan, alat bersih, suhu simpan. Empat butir: 5S, fasilitas/alat, pekerja, bahan baku/pangan.",
-        "**Titik kendali kritis (重要管理点, CCP)** + higiene umum = **HACCP**. HACCP = Hazard Analysis and Critical Control Point (危害要因分析重要管理点).",
-        "**Hazard (危害要因)** = penyebab orang sakit atau terluka."
-       ]
+        "Mencuci tangan",
+        "Memakai pakaian kerja dan sarung tangan dengan benar",
+        "Memakai peralatan, mesin, dan alat yang bersih",
+        "Menyimpan makanan dan bahan baku pada suhu yang ditentukan, dan lain-lain"
+       ],
+       "s": 4
       },
       {
-       "h": "Bahaya fisik"
+       "p": "Manajemen keamanan dasar seperti ini, yang dilakukan sama di tempat kerja mana pun untuk makanan apa pun, disebut **“manajemen keamanan umum” (一般衛生管理)**.",
+       "s": 5
       },
       {
-       "ul": [
-        "Contoh: logam, kaca, plastik, batu — **benda asing keras (硬質異物)**. Bisa membuat gigi patah atau melukai mulut.",
-        "Serangga, rambut, kertas = benda asing tidak keras; bukan bahaya fisik, tetapi menimbulkan keluhan dan retur.",
-        "Bila menemukan benda asing: **hentikan kerja dan lapor penanggung jawab**."
-       ]
-      },
-      {
-       "h": "Bahaya kimia"
+       "p": "Dalam manajemen keamanan umum, hal berikut ini penting.",
+       "s": 6
       },
       {
        "ul": [
-        "**Zat alergen**: gejala gatal, biduran, bengkak bibir/kelopak mata, sesak napas, mual; bisa fatal. Label wajib **8 bahan (特定原材料)**: udang, kepiting, kenari, gandum, soba, telur, susu, kacang tanah. 20 bahan lain dianjurkan diberi label.",
-        "Alat yang dipakai untuk bahan beralergen **wajib dicuci** sebelum dipakai bahan lain; talenan dan pisau dipisah per bahan (contoh telur rebus).",
-        "**Histamin**: pada ikan merah (tuna, ajji, sarden, makarel) yang disimpan buruk → keracunan histamin. Bahan ikan segera didinginkan/dibekukan.",
-        "**Solanin**: tunas dan kulit hijau kentang → mual, muntah, diare. Buang tunas dan kulit hijau.",
-        "Deterjen/disinfektan juga bahaya kimia: bilas hingga tidak tersisa."
-       ]
+        "(1) 5S",
+        "(2) Manajemen keamanan fasilitas, peralatan, dan alat",
+        "(3) Manajemen keamanan pekerja",
+        "(4) Manajemen keamanan bahan baku dan makanan"
+       ],
+       "s": 7
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Setelah manajemen keamanan umum dilakukan, kadang ditentukan proses yang sangat penting (disebut **“titik kendali kritis (CCP)”**) sesuai jenis makanan dan ciri tempat kerja, peralatan, serta mesinnya, lalu proses itu dikelola.",
+       "s": 8
+      },
+      {
+       "p": "Gabungan manajemen keamanan umum dan pengelolaan titik kendali kritis (disebut “HACCP Plan”) dinamakan **“manajemen keamanan berdasarkan HACCP”**.",
+       "s": 9
+      },
+      {
+       "p": "“HACCP” singkatan dari Hazard Analysis and Critical Control Point. Dalam bahasa Jepang artinya “analisis faktor bahaya dan titik kendali kritis”, tetapi tetap disebut “HACCP”.",
+       "s": 10
+      },
+      {
+       "p": "Manajemen keamanan berdasarkan HACCP = manajemen keamanan umum + pengelolaan titik kendali kritis",
+       "s": 11
+      },
+      {
+       "p": "**“Faktor bahaya (hazard)”** adalah penyebab orang menjadi sakit atau terluka. Membuat makanan agar yang memakannya tidak sakit atau terluka bisa juga disebut membuat makanan yang tidak mengandung faktor bahaya. Manajemen keamanan umum maupun HACCP sama-sama bertujuan agar makanan tidak mengandung faktor bahaya.",
+       "s": 12
+      },
+      {
+       "p": "Selanjutnya kita pelajari “faktor bahaya”, “manajemen keamanan umum”, dan “manajemen keamanan berdasarkan HACCP”.",
+       "s": 13
+      },
+      {
+       "h": "2. Faktor bahaya",
+       "s": 14
+      },
+      {
+       "p": "Faktor bahaya terdiri dari **faktor bahaya fisik**, **faktor bahaya kimia**, dan **faktor bahaya biologis**. Berikut faktor bahaya yang harus diwaspadai dalam pembuatan makanan.",
+       "s": 15
+      },
+      {
+       "h": "(1) Faktor bahaya fisik",
+       "s": 16
+      },
+      {
+       "p": "Faktor bahaya yang bisa melukai orang secara fisik, misalnya benda keras yang membuat gigi patah atau benda tajam yang melukai mulut, disebut **“faktor bahaya fisik”**.",
+       "s": 17
+      },
+      {
+       "p": "Berikut contoh utama faktor bahaya fisik.",
+       "s": 18
+      },
+      {
+       "ul": [
+        "Serpihan logam, kaca, dan plastik: masuk dari bahan baku atau mesin",
+        "Batu: tercampur dalam bahan baku"
+       ],
+       "s": 19
+      },
+      {
+       "p": "Benda yang ada di bahan baku dan tidak bisa dibuang sehingga masuk ke makanan, atau benda yang awalnya tidak ada tetapi masuk saat pembuatan padahal tidak boleh, disebut **“benda asing” (異物)**.",
+       "s": 20
+      },
+      {
+       "p": "Kulit telur yang seharusnya sudah dibuang tetapi masuk ke masakan seperti telur dadar juga benda asing. Benda asing yang keras seperti serpihan logam, kaca, dan batu disebut **“benda asing keras” (硬質異物)**.",
+       "s": 21
+      },
+      {
+       "p": "Agar faktor bahaya fisik tidak masuk ke makanan, benda asing keras harus dicegah. Sayuran yang mungkin ditempeli tanah atau kerikil dicuci, disortir, atau dibersihkan pada penanganan awal. Bagian akar sayur dipotong, cangkang kerang serta insang dan tulang ikan dibuang. Bahan yang sudah ditangani dan makanan yang sudah dimasak disimpan dengan tutup.",
+       "s": 22
+      },
+      {
+       "p": "Benda asing yang tidak keras seperti serangga, rambut, dan sobekan kertas tidak melukai mulut atau tenggorokan, jadi **bukan faktor bahaya fisik**. Tetapi makanannya dianggap kotor dan tidak higienis sehingga menimbulkan keluhan (claim) dan pengembalian barang. Karena itu benda seperti ini juga tidak boleh masuk.",
+       "s": 23
+      },
+      {
+       "p": "Jika menemukan benda asing, keras maupun tidak, **segera hentikan pekerjaan dan laporkan ke penanggung jawab**. Benda asing bukan hanya jadi faktor bahaya, tetapi juga menjatuhkan kepercayaan perusahaan.",
+       "s": 24
+      },
+      {
+       "h": "(2) Faktor bahaya kimia",
+       "s": 25
+      },
+      {
+       "p": "Zat kimia seperti zat alergen, histamin, solanin pada tunas kentang, dan bahan kimia seperti disinfektan disebut **“faktor bahaya kimia”**.",
+       "s": 26
+      },
+      {
+       "h": "① Zat alergen",
+       "s": 27
+      },
+      {
+       "p": "**Zat alergen** (alergen) adalah zat penyebab reaksi alergi. Reaksi alergi adalah tubuh bereaksi berlebihan terhadap zat yang masuk sehingga muncul gejala buruk: gatal, biduran, bibir dan kelopak mata bengkak, pilek dan bersin terus, sesak napas, mual. Jika parah bisa meninggal.",
+       "s": 28
+      },
+      {
+       "p": "Di Jepang, hukum mewajibkan makanan olahan yang memakai alergen yang sering menimbulkan kasus atau bergejala berat untuk mencantumkannya pada label. Yang **wajib** dicantumkan disebut “特定原材料”, yang **dianjurkan** (※) disebut “特定原材料に準ずるもの”.",
+       "s": 29
+      },
+      {
+       "p": "※ Artinya “sebaiknya dicantumkan”.",
+       "s": 30
+      },
+      {
+       "p": "● 特定原材料 (wajib dicantumkan), 8 jenis: udang, kepiting, kenari, gandum, soba, telur, susu, kacang tanah",
+       "s": 31
+      },
+      {
+       "p": "Catatan: kenari (くるみ) sejak 9 Maret 2023 dipindah dari yang dianjurkan menjadi wajib.",
+       "s": 32
+      },
+      {
+       "p": "● 特定原材料に準ずるもの (dianjurkan), 20 jenis: almond, abalon, cumi, telur salmon, jeruk, kacang mete, kiwi, daging sapi, wijen, salmon, makarel, kedelai, daging ayam, pisang, daging babi, jamur matsutake, persik, ubi yamaimo, apel, gelatin",
+       "s": 33
+      },
+      {
+       "note": "Info tambahan: sejak April 2026 kacang mete juga **wajib** dicantumkan (total 9). Buku ed. 4 masih menulis 8.",
+       "s": 34
+      },
+      {
+       "p": "Mesin dan alat yang dipakai untuk bahan yang mengandung alergen tidak boleh langsung dipakai untuk bahan berikutnya. Tujuannya agar alergen tidak masuk ke makanan yang bahannya tidak mengandung alergen. Alat tersebut **wajib dicuci**.",
+       "s": 35
+      },
+      {
+       "p": "Penting juga memisahkan talenan dan pisau menurut bahan. Misalnya talenan dan pisau untuk memotong telur rebus dibedakan dari yang untuk bahan lain, supaya alergen telur tidak menempel.",
+       "s": 36
+      },
+      {
+       "p": "Deterjen dan disinfektan juga faktor bahaya kimia. Jika dipakai pada bahan baku atau alat masak, bilas bersih dengan air agar tidak tertinggal di makanan.",
+       "s": 37
+      },
+      {
+       "h": "② Histamin",
+       "s": 38
+      },
+      {
+       "p": "Ikan yang disimpan dalam kondisi buruk, misalnya tidak segera didinginkan atau dibekukan setelah ditangkap, terutama ikan daging merah seperti tuna, aji, sarden, dan makarel, bisa mengandung **histamin**. Memakan ikan atau masakannya menimbulkan gejala mirip alergi.",
+       "s": 39
+      },
+      {
+       "p": "Ini disebut **“keracunan histamin”**. Histamin bertambah jika penyimpanan buruk, jadi ikan yang diterima sebagai bahan baku harus segera didinginkan atau dibekukan.",
+       "s": 40
+      },
+      {
+       "h": "③ Solanin",
+       "s": 41
+      },
+      {
+       "p": "Tunas dan kulit hijau kentang mengandung zat bernama **solanin**.",
+       "s": 42
+      },
+      {
+       "p": "Memakan makanan yang mengandung solanin menimbulkan gejala keracunan seperti mual, muntah, diare, sakit perut, dan sakit kepala. Keracunan ini dicegah dengan membuang tunas dan bagian kulit hijau.",
+       "s": 43
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -83,10 +240,10 @@
       },
       {
        "ul": [
-        "・{手洗|てあら}いをする",
-        "・{作業服|さぎょうふく}や{手袋|てぶくろ}を{正|ただ}しく{着用|ちゃくよう}する",
-        "・{清潔|せいけつ}な{設備|せつび}・{機械|きかい}・{器具|きぐ}などを{使|つか}う",
-        "・{食品|しょくひん}や{原材料|げんざいりょう}を、{決|き}まった{温度|おんど}で{保管|ほかん}する など"
+        "{手洗|てあら}いをする",
+        "{作業服|さぎょうふく}や{手袋|てぶくろ}を{正|ただ}しく{着用|ちゃくよう}する",
+        "{清潔|せいけつ}な{設備|せつび}・{機械|きかい}・{器具|きぐ}などを{使|つか}う",
+        "{食品|しょくひん}や{原材料|げんざいりょう}を、{決|き}まった{温度|おんど}で{保管|ほかん}する など"
        ]
       },
       {
@@ -96,22 +253,15 @@
        "p": "「{一般衛生管理|いっぱんえいせいかんり}」では、{次|つぎ}のことが{重要|じゅうよう}です。"
       },
       {
-       "h": "（１）５Ｓ"
+       "ul": [
+        "（１）５Ｓ",
+        "（２）{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理|えいせいかんり}",
+        "（３）{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}",
+        "（４）{原材料|げんざいりょう}・{食品|しょくひん}の{衛生管理|えいせいかんり}"
+       ]
       },
       {
-       "h": "（２）{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理|えいせいかんり}"
-      },
-      {
-       "h": "（３）{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}"
-      },
-      {
-       "h": "（４）{原材料|げんざいりょう}・{食品|しょくひん}の{衛生管理|えいせいかんり}"
-      },
-      {
-       "p": "{一般衛生管理|いっぱんえいせいかんり}をおこなった{上|うえ}で、{作|つく}る{食品|しょくひん}の{種類|しゅるい}や、{作業場|さぎょうじょう}や{設備|せつび}・{機|き}{械|かい}の{特徴|とくちょう}に{応|おう}じて、{特|とく}に{重要|じゅうよう}な{工程|こうてい}（「{重要管理点|じゅうようかんりてん}（CCP）」と{言|い}います。）"
-      },
-      {
-       "p": "を{決|き}めて{衛生管理|えいせいかんり}をおこなうことがあります。"
+       "p": "{一般衛生管理|いっぱんえいせいかんり}をおこなった{上|うえ}で、{作|つく}る{食品|しょくひん}の{種類|しゅるい}や、{作業場|さぎょうじょう}や{設備|せつび}・{機|き}{械|かい}の{特徴|とくちょう}に{応|おう}じて、{特|とく}に{重要|じゅうよう}な{工程|こうてい}（「{重要管理点|じゅうようかんりてん}（CCP）」と{言|い}います。）を{決|き}めて{衛生管理|えいせいかんり}をおこなうことがあります。"
       },
       {
        "p": "{一般衛生管理|いっぱんえいせいかんり}とこの{重要管理点|じゅうようかんりてん}の{管理|かんり}（｢ＨＡＣＣＰプラン｣と{言|い}います。）を{組|く}み{合|あ}わせておこなう{衛生管理|えいせいかんり}を、「ＨＡＣＣＰによる{衛生管理|えいせいかんり}」と{言|い}います。"
@@ -120,13 +270,7 @@
        "p": "「ＨＡＣＣＰ」は、Hazard Analysis and Critical Control Pointのことです。{日本語|にほんご}に{翻訳|ほんやく}すると「{危害要因分析重要管理点|きがいよういんぶんせきじゅうようかんりてん}」ですが、「ＨＡＣＣＰ」のまま{使|つか}われています。"
       },
       {
-       "p": "{重重要要管管理理点点|じじゅゅううよよううかかんんりりててんん}のの{管管理理|かかんんりり}（（HHAACCCCPPププラランン））"
-      },
-      {
-       "p": "{一般衛生管理|いっぱんえいせいかんり}"
-      },
-      {
-       "p": "ＨＡＣＣＰによる{衛生管理|えいせいかんり}（イメージ{図|ず}）"
+       "p": "ＨＡＣＣＰによる{衛生管理|えいせいかんり}＝{一般衛生管理|いっぱんえいせいかんり}＋{重要管理点|じゅうようかんりてん}の{管理|かんり}"
       },
       {
        "p": "「{危害要因|きがいよういん}（ハザード）」とは、{人|ひと}が{病気|びょうき}になったりケガをしたりする{原因|げんいん}のことです。{食|た}べた{人|ひと}が{病気|びょうき}になったりケガをしないように{食品|しょくひん}を{作|つく}ること（｢{食品製造|しょくひんせいぞう}の{衛生管理|えいせいかんり}｣と{言|い}います。）は、{危害要因|きがいよういん}が{含|ふく}まれないように{食品|しょくひん}を{作|つく}ること、と{言|い}うこともできます。{一般衛生管理|いっぱんえいせいかんり}もＨＡＣＣＰによる{衛生管理|えいせいかんり}も、{食品|しょくひん}に{危害要因|きがいよういん}が{含|ふく}まれないようにするための{活動|かつどう}です。"
@@ -138,10 +282,7 @@
        "h": "２．{危害要因|きがいよういん}"
       },
       {
-       "p": "{危害要因|きがいよういん}には、「{物理的危害要因|ぶつりてききがいよういん}」、「{化学的危害要因|かがくてききがいよういん}」、「{生物的危害要因|せいぶつてききがいよういん}」"
-      },
-      {
-       "p": "があります。このあと、{食品製造|しょくひんせいぞう}で{気|き}をつけなければならない{危害要因|きがいよういん}について{説明|せつめい}します。"
+       "p": "{危害要因|きがいよういん}には、「{物理的危害要因|ぶつりてききがいよういん}」、「{化学的危害要因|かがくてききがいよういん}」、「{生物的危害要因|せいぶつてききがいよういん}」があります。このあと、{食品製造|しょくひんせいぞう}で{気|き}をつけなければならない{危害要因|きがいよういん}について{説明|せつめい}します。"
       },
       {
        "h": "（１）{物理的危害要因|ぶつりてききがいよういん}"
@@ -153,10 +294,10 @@
        "p": "{次|つぎ}の{表|ひょう}は{物理的危害要因|ぶつりてききがいよういん}の{中|なか}で{代表的|だいひょうてき}なものです。"
       },
       {
-       "p": "{金属片|きんぞくへん}・ガラス{片|へん}・…{原材料|げんざいりょう}の{中|なか}に{入|はい}っていたり、{食品製造中|しょくひんせいぞうちゅう}に{機械|きかい}プラスチック{片|へん}など などから{入|はい}ることがあります。"
-      },
-      {
-       "p": "{石|いし}{原材料|げんざいりょう}の{中|なか}に{入|はい}っていることがあります。"
+       "ul": [
+        "{金属片|きんぞくへん}・ガラス{片|へん}・プラスチック{片|へん}：{原材料|げんざいりょう}や{機械|きかい}から{入|はい}る",
+        "{石|いし}：{原材料|げんざいりょう}に{混|ま}じっている"
+       ]
       },
       {
        "p": "{原材料|げんざいりょう}の{中|なか}に{入|はい}っていて、{取|と}り{除|のぞ}くことができないで{食品|しょくひん}に{入|はい}ってしまったもの、もとの{原材料|げんざいりょう}や{食品|しょくひん}には{入|はい}っていなかったのに{食品|しょくひん}を{製造|せいぞう}している{間|あいだ}に{入|はい}ってはいけないものが{入|はい}ってしまったものを、「{異物|いぶつ}」と{言|い}います。"
@@ -165,13 +306,7 @@
        "p": "{取|と}り{除|のぞ}いたはずなのに{卵焼|たまごや}きなどの{料理|りょうり}に{入|はい}ってしまった{卵|たまご}の{殻|から}も{異物|いぶつ}です。{異物|いぶつ}の{中|なか}で、{金属片|きんぞくへん}やガラス{片|へん}、{石|いし}のように{硬|かた}いものを「{硬質異物|こうしついぶつ}」と{言|い}います。"
       },
       {
-       "p": "{金属|きんぞく} ガラスプラスチック{石|いし}"
-      },
-      {
-       "p": "{物理的危害要因|ぶつりてききがいよういん}が{食品|しょくひん}に{入|はい}らないようにするためには、{硬質異物|こうしついぶつ}の{混入|こんにゅう}を{防止|ぼうし}しなければいけません。このため、{土|つち}や{小石|こいし}がついているかもしれない{野菜|やさい}を{洗浄|せんじょう}したり、{選別|せんべつ}したり、{下処理|したしょり}によって{取|と}り{除|のぞ}きます。{野菜|やさい}の{根|ね}の{部分|ぶぶん}を{切|き}り{取|と}ったり、{貝|かい}の{殻|から}や{魚|さかな}のエラ・{骨|ほね}を{取|と}り{除|のぞ}きます。このように{下|した}"
-      },
-      {
-       "p": "{処理|しょり}が{終|おわ}った{材料|ざいりょう}や{調理|ちょうり}が{終|おわ}った{食品|しょくひん}を{保管|ほかん}するときは{蓋|ふた}をします。"
+       "p": "{物理的危害要因|ぶつりてききがいよういん}が{食品|しょくひん}に{入|はい}らないようにするためには、{硬質異物|こうしついぶつ}の{混入|こんにゅう}を{防止|ぼうし}しなければいけません。このため、{土|つち}や{小石|こいし}がついているかもしれない{野菜|やさい}を{洗浄|せんじょう}したり、{選別|せんべつ}したり、{下処理|したしょり}によって{取|と}り{除|のぞ}きます。{野菜|やさい}の{根|ね}の{部分|ぶぶん}を{切|き}り{取|と}ったり、{貝|かい}の{殻|から}や{魚|さかな}のエラ・{骨|ほね}を{取|と}り{除|のぞ}きます。このように{下|した}{処理|しょり}が{終|おわ}った{材料|ざいりょう}や{調理|ちょうり}が{終|おわ}った{食品|しょくひん}を{保管|ほかん}するときは{蓋|ふた}をします。"
       },
       {
        "p": "{虫|むし}や{髪|かみ}の{毛|け}、{紙片|しへん}のように{硬|かた}くない{異物|いぶつ}は、{口|くち}の{中|なか}やのどに{傷|きず}ができることはないので、{物理的危害要因|ぶつりてききがいよういん}ではありません。しかし、このような{異物|いぶつ}が{入|はい}っていると、{不潔|ふけつ}で{不衛生|ふえいせい}な{食品|しょくひん}と{思|おも}われ、{苦情|くじょう}（クレーム）や{返品|へんぴん}につながります。{虫|むし}や{髪|かみ}の{毛|け}、{紙片|しへん}のような{硬|かた}くない{異物|いぶつ}も、{食品|しょくひん}に{入|はい}らないようにしなければいけません。"
@@ -198,17 +333,16 @@
        "p": "※「{表示|ひょうじ}をしたほうがいい」という{意味|いみ}です。"
       },
       {
-       "ul": [
-        "●{特定原材料|とくていげんざいりょう}（{表示義務|ひょうじぎむ}）8{品目|ひんもく}"
-       ]
+       "p": "●{特定原材料|とくていげんざいりょう}（{表示義務|ひょうじぎむ}）8{品目|ひんもく}：えび、かに、くるみ、{小麦|こむぎ}、そば、{卵|たまご}、{乳|にゅう}、{落花生|らっかせい}"
       },
       {
        "p": "{注|ちえゅう}：「くるみ」は2023{年|ねん}３{月|がるつ}9{日|…にち}より、{特定原材料|と小くて麦い…げんざいりょう}に{準|じゅそん}ずるものから、{特定原材料|と…くていげんざいりょう}へ{移|うつ}されました。"
       },
       {
-       "ul": [
-        "●{特定原材料|とくていげんざいりょう}に{準|じゅん}ずるもの（{表示|ひょうじ}を{推奨|すいしょう}）20{品目|ひんもく}"
-       ]
+       "p": "●{特定原材料|とくていげんざいりょう}に{準|じゅん}ずるもの（{表示|ひょうじ}を{推奨|すいしょう}）20{品目|ひんもく}：アーモンド、あわび、いか、いくら、オレンジ、カシューナッツ、キウイフルーツ、{牛肉|ぎゅうにく}、ごま、さけ、さば、{大豆|だいず}、{鶏肉|とりにく}、バナナ、{豚肉|ぶたにく}、まつたけ、もも、やまいも、りんご、ゼラチン"
+      },
+      {
+       "note": "{注意|ちゅうい}：2026{年|ねん}4{月|がつ}からカシューナッツも{表示義務|ひょうじぎむ}になりました（{合計|ごうけい}9{品目|ひんもく}）。テキスト{第|だい}4{版|はん}では8{品目|ひんもく}です。"
       },
       {
        "p": "アレルギー{物質|ぶっしつ}を{含|ふく}む{原材料|げんざいりょう}の{調理|ちょうり}に{使|つか}った{機械|きかい}や{器具|きぐ}は、そのまま{次|つぎ}の{原材料|げんざいりょう}の{調理|ちょうり}に{使|つか}ってはいけません。アレルギー{物質|ぶっしつ}を{含|ふく}まない{原材|げんざい}{料|りょ}で{作|つく}った{食品|しょくひん}にアレルギー{物質|ぶっしつ}が{入|はい}らないようにするためです。アレルギー{物質|ぶっしつ}を{含|ふく}む{原材料|げんざいりょう}の{調理|ちょうり}に{使|つか}った{機械|きかい}や{器具|きぐ}は、{必|かなら}ず{洗浄|せんじょう}しなければいけません。"
@@ -223,10 +357,7 @@
        "h": "②ヒスタミン"
       },
       {
-       "p": "{魚|さかな}を{獲|と}ったあと、すぐに{冷蔵|れいぞう}または{冷凍|れいとう}しなかったなど{悪|わる}い{条件|じょうけん}で{保存|ほぞん}された{魚|さかな}、{特|とく}にマグロやアジ、イワシ、サバなどの{赤身魚|あかみざかな}には、「ヒスタ"
-      },
-      {
-       "p": "ミン」という{物質|ぶっしつ}が{含|ふく}まれている{場合|ばあい}があります。ヒスタミンを{含|ふく}んだ{魚|かな}やその{料理|りょうり}を{食|た}べると、アレルギー{反応|はんのう}とよく{似|に}た{症状|しょうじょう}が{起|お}こります。"
+       "p": "{魚|さかな}を{獲|と}ったあと、すぐに{冷蔵|れいぞう}または{冷凍|れいとう}しなかったなど{悪|わる}い{条件|じょうけん}で{保存|ほぞん}された{魚|さかな}、{特|とく}にマグロやアジ、イワシ、サバなどの{赤身魚|あかみざかな}には、「ヒスタミン」という{物質|ぶっしつ}が{含|ふく}まれている{場合|ばあい}があります。ヒスタミンを{含|ふく}んだ{魚|かな}やその{料理|りょうり}を{食|た}べると、アレルギー{反応|はんのう}とよく{似|に}た{症状|しょうじょう}が{起|お}こります。"
       },
       {
        "p": "これを「ヒスタミン{食中毒|しょくちゅうどく}」と{言|い}います。ヒスタミンは、{保存状態|ほぞんじょうたい}が{悪|わる}いと{増|ふ}えるので、{原材料|げんざいりょう}として{受入|うけい}れた{魚|さかな}は、すぐに{冷蔵|れいぞう}または{冷凍|れいとう}することが{必要|ひつよう}です。"
@@ -239,21 +370,6 @@
       },
       {
        "p": "ソラニンを{含|ふく}んだ{食品|しょくひん}を{食|た}べると、{吐|は}き{気|け}、おう{吐|と}、{下痢|げり}、{腹痛|ふくつう}、{頭痛|ずつう}など{食中毒|しょくちゅうどく}の{症状|しょうじょう}が{起|お}こります。じゃがいもの{芽|め}や{緑色|みどりいろ}の{皮|かわ}の{部分|ぶぶん}を{取|と}り{除|のぞ}くことでソラニンが{原因|げんいん}の{食中毒|しょくちゅうどく}を{防|ふせ}ぐことができます。"
-      },
-      {
-       "h": "（３）{生物的危害要因|せいぶつてききがいよういん}"
-      },
-      {
-       "p": "{危害要因|きがいよういん}の{中|なか}で、{食中毒|しょくちゅうどく}の{原因|げんいん}になる{細菌|さいきん}やウイルス、{寄生虫|きせいちゅう}、カビなどを、「{生物的危害要因|せいぶつてききがいよういん}」と{言|い}います。"
-      },
-      {
-       "p": "{生物的危害要因|せいぶつてききがいよういん}のうち、{病気|びょうき}の{原因|げんいん}となる{細菌|さいきん}やウイルスなどを、「{病原|びょうげん}{性微生物|せいびせいぶつ}」ということもあります。{微生物|びせいぶつ}とは、{細菌|さいきん}やウイルスなど、{顕微|けんび}{鏡|きょう}を{使|つか}わないと{見|み}えないような{小|ちい}さな{生|い}き{物|もの}、という{意味|いみ}です。"
-      },
-      {
-       "h": "①{細菌|さいきん}（{食中毒菌|しょくちゅうどくきん}）"
-      },
-      {
-       "p": "{病原性微生物|びょうげんせいびせいぶつ}の{中|なか}で、{食中毒|しょくちゅうどく}の{原因|げんいん}になる{細菌|さいきん}を「{食中毒菌|しょくちゅうどくきん}」と{言|い}います。"
       }
      ]
     },
@@ -261,9 +377,17 @@
      "id": {
       "core": "Bahaya terbagi fisik, kimia, biologis; benda asing dan alergen harus dicegah masuk makanan.",
       "points": [
-       "Alergen wajib label: udang, kepiting, kenari, gandum, soba, telur, susu, kacang tanah.",
-       "Benda asing → hentikan dan lapor.",
-       "Ikan merah → histamin; kentang bertunas → solanin."
+       "**Higiene umum (一般衛生管理)**: dasar yang sama di semua pabrik: cuci tangan, pakaian dan sarung tangan, alat bersih, suhu simpan. Empat butir: 5S, fasilitas/alat, pekerja, bahan baku/pangan.",
+       "**Titik kendali kritis (重要管理点, CCP)** + higiene umum = **HACCP**. HACCP = Hazard Analysis and Critical Control Point (危害要因分析重要管理点).",
+       "**Hazard (危害要因)** = penyebab orang sakit atau terluka.",
+       "**Bahaya fisik**: Contoh: logam, kaca, plastik, batu — **benda asing keras (硬質異物)**. Bisa membuat gigi patah atau melukai mulut.",
+       "**Bahaya fisik**: Serangga, rambut, kertas = benda asing tidak keras; bukan bahaya fisik, tetapi menimbulkan keluhan dan retur.",
+       "**Bahaya fisik**: Bila menemukan benda asing: **hentikan kerja dan lapor penanggung jawab**.",
+       "**Zat alergen**: gejala gatal, biduran, bengkak bibir/kelopak mata, sesak napas, mual; bisa fatal. Label wajib **8 bahan (特定原材料)**: udang, kepiting, kenari, gandum, soba, telur, susu, kacang tanah. 20 bahan lain dianjurkan diberi label.",
+       "**Bahaya kimia**: Alat yang dipakai untuk bahan beralergen **wajib dicuci** sebelum dipakai bahan lain; talenan dan pisau dipisah per bahan (contoh telur rebus).",
+       "**Histamin**: pada ikan merah (tuna, ajji, sarden, makarel) yang disimpan buruk → keracunan histamin. Bahan ikan segera didinginkan/dibekukan.",
+       "**Solanin**: tunas dan kulit hijau kentang → mual, muntah, diare. Buang tunas dan kulit hijau.",
+       "**Bahaya kimia**: Deterjen/disinfektan juga bahaya kimia: bilas hingga tidak tersisa."
       ],
       "avoid": [
        "Memakai alat bekas bahan alergen tanpa mencuci."
@@ -274,15 +398,11 @@
       ]
      },
      "jp": {
-      "core": "「{食品衛生|しょくひんえいせい}」とは、{食品|しょくひん}を{食|た}べて、{人|ひと}が{病気|びょうき}にならないこと、ケガをしないことです。",
+      "core": "{危害要因|きがいよういん}は{物理的|ぶつりてき}・{化学的|かがくてき}・{生物的|せいぶつてき}の3つです。",
       "points": [
-       "１．{食品衛生|しょくひんえいせい}",
-       "{手洗|てあら}いをする",
-       "{作業服|さぎょうふく}や{手袋|てぶくろ}を{正|ただ}しく{着用|ちゃくよう}する",
-       "{清潔|せいけつ}な{設備|せつび}・{機械|きかい}・{器具|きぐ}などを{使|つか}う",
-       "（１）５Ｓ",
-       "（２）{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理|えいせいかんり}",
-       "（３）{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}"
+       "{硬質異物|こうしついぶつ}（{金属|きんぞく}・ガラス・{石|いし}）は{物理的危害要因|ぶつりてききがいよういん}",
+       "アレルギー{物質|ぶっしつ}・ヒスタミン・ソラニン・{洗剤|せんざい}は{化学的危害要因|かがくてききがいよういん}",
+       "{異物|いぶつ}を{見|み}つけたら{作業|さぎょう}を{止|と}めて{報告|ほうこく}"
       ]
      }
     }
@@ -301,55 +421,163 @@
     "full": {
      "id": [
       {
-       "h": "Bakteri penyebab keracunan makanan"
+       "h": "(3) Faktor bahaya biologis",
+       "s": 0
+      },
+      {
+       "p": "Bakteri, virus, parasit, dan jamur yang menyebabkan keracunan makanan disebut **“faktor bahaya biologis”**.",
+       "s": 1
+      },
+      {
+       "p": "Bakteri dan virus penyebab penyakit di antaranya juga disebut **“mikroorganisme patogen”**. Mikroorganisme berarti makhluk sangat kecil yang tidak terlihat tanpa mikroskop, seperti bakteri dan virus.",
+       "s": 2
+      },
+      {
+       "h": "① Bakteri (bakteri keracunan makanan)",
+       "s": 3
+      },
+      {
+       "p": "Di antara mikroorganisme patogen, bakteri penyebab keracunan makanan disebut **“食中毒菌”**.",
+       "s": 4
       },
       {
        "ul": [
-        "**Campylobacter** (daging ayam), **Salmonella** (telur ayam, daging ayam), **Vibrio parahaemolyticus** (hasil laut), **E. coli O157** (daging sapi, sayur, air sumur), **Staphylococcus aureus** (kulit dan luka manusia; onigiri, sandwich; toksin tahan panas), **Bacillus cereus** (nasi goreng, olahan biji-bijian), **Clostridium perfringens** (kari, semur), **botulinum** (makanan dalam botol/retort).",
-        "**Spora (芽胞)**: bentuk bertahan bakteri tertentu (cereus, perfringens, botulinum) yang tahan panas dan kering."
-       ]
+        "Campylobacter: daging ayam",
+        "Salmonella: telur, daging",
+        "Vibrio parahaemolyticus: hasil laut",
+        "E. coli enterohemoragik: daging sapi, sayur, air sumur",
+        "Staphylococcus aureus: tangan dan luka manusia",
+        "Bacillus cereus: masakan biji-bijian",
+        "Clostridium perfringens: masakan rebusan",
+        "Clostridium botulinum: makanan botol dan retort"
+       ],
+       "s": 5
       },
       {
-       "h": "Tiga prinsip pencegahan keracunan makanan"
+       "p": "(※) **Spora (芽胞)**: semacam benih bakteri yang berselubung. Bakteri biasa mati oleh panas, tetapi di lingkungan yang sulit untuk tumbuh (panas, kering), sebagian bakteri membentuk spora dan bertahan hidup. Saat lingkungan kembali cocok, spora berubah lagi menjadi bakteri biasa dan berkembang biak.",
+       "s": 6
       },
       {
-       "ul": [
-        "**Jangan menempelkan (つけない)**: cuci tangan, cuci dan sterilkan mesin/alat.",
-        "**Jangan memperbanyak (増やさない)**: bakteri butuh suhu, air, nutrisi. Tumbuh 20–50°C, paling cepat **30–40°C**; lambat ≤10°C; hampir berhenti ≤4°C; berhenti ≤ −15°C. Simpan dingin.",
-        "**Bunuh (やっつける)**: panaskan ≥75°C selama ≥1 menit untuk bakteri umum; spora butuh syarat lebih ketat. Setelah masak, **segera dinginkan**."
-       ]
-      },
-      {
-       "h": "Norovirus"
-      },
-      {
-       "ul": [
-        "Menular lewat kerang dua cangkang dan tinja/muntahan; **tidak berkembang di makanan**, berkembang di usus manusia.",
-        "Dibunuh dengan pemanasan **suhu tengah 85–90°C ≥90 detik**; **tidak mati oleh alkohol** — pakai **natrium hipoklorit 200 ppm**.",
-        "Empat prinsip: **jangan membawa masuk**, **jangan menempelkan**, **bunuh**, **jangan menyebarkan**."
-       ]
-      },
-      {
-       "h": "Jamur dan parasit"
+       "p": "Untuk mencegah keracunan makanan akibat bakteri, **“tiga prinsip pencegahan keracunan makanan”** berikut penting.",
+       "s": 7
       },
       {
        "ul": [
-        "Spora jamur ada di mana-mana; makanan berjamur **tidak dipakai**.",
-        "**Anisakis** pada ikan (makarel, sarden, salmon, ajji, cumi): nyeri perut hebat bila dimakan mentah. Mati pada ≥70°C (60°C 1 menit) atau beku **−20°C ≥24 jam**."
-       ]
+        "a. Jangan menempelkan (つけない) bakteri pada makanan",
+        "i. Jangan memperbanyak (増やさない) bakteri pada makanan",
+        "u. Matikan (やっつける) bakteri pada makanan",
+        "a. “Jangan menempelkan”: jangan sampai bakteri menempel pada makanan dan bahan yang bersih. Cuci tangan sesuai aturan sebelum mulai kerja dan saat diperlukan; cuci dan disinfeksi mesin serta alat masak.",
+        "i. “Jangan memperbanyak”: bakteri butuh suhu, air, dan nutrisi untuk bertambah. Kebanyakan menyukai suhu tinggi (20–50℃) dan lembap; pada 30–40℃ pertumbuhannya paling cepat. Pada 10℃ ke bawah melambat, 4℃ ke bawah hampir tidak bertambah, dan −15℃ ke bawah tidak bertambah. Jadi makanan harus disimpan dingin."
+       ],
+       "s": 8
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Sebagian bakteri membuat **toksin** yang juga menyebabkan keracunan. Toksin dari Staphylococcus aureus, Bacillus cereus, dan lainnya ada yang tidak hilang walau dipanaskan. Karena itu untuk bakteri ini sangat penting agar tidak bertambah (tidak membuat toksin).",
+       "s": 9
+      },
+      {
+       "p": "u. “Matikan”: membunuh bakteri yang menempel pada bahan dan makanan. Pada masakan yang disterilkan dengan panas, penting memanaskan pada suhu dan waktu yang ditentukan.",
+       "s": 10
+      },
+      {
+       "p": "Kebanyakan bakteri mati dengan pemanasan **75℃ selama 1 menit atau lebih**, tetapi untuk mematikan spora kadang perlu syarat yang lebih keras. Pada sterilisasi dengan bahan kimia, penting mensterilkan seluruh makanan dengan konsentrasi dan waktu yang ditentukan.",
+       "s": 11
+      },
+      {
+       "p": "Spora kadang tidak mati semuanya oleh pemanasan saat memasak. Bacillus cereus dan Clostridium perfringens bisa bertambah saat suhu turun perlahan setelah dimasak. Karena itu makanan yang selesai dimasak harus **segera didinginkan**.",
+       "s": 12
+      },
+      {
+       "h": "② Virus",
+       "s": 13
+      },
+      {
+       "p": "Virus penyebab keracunan makanan yang paling dikenal adalah **norovirus**.",
+       "s": 14
+      },
+      {
+       "p": "Kerang bercangkang dua seperti tiram bisa tercemar norovirus. Norovirus **tidak bertambah di dalam makanan**, tetapi bertambah di dalam tubuh (usus) orang yang terinfeksi dan menimbulkan sakit perut, diare, muntah. Norovirus menempel pada tinja dan muntahan.",
+       "s": 15
+      },
+      {
+       "p": "Dasar agar makanan tidak tercemar norovirus adalah mencuci tangan dengan baik, terutama setelah dari toilet.",
+       "s": 16
+      },
+      {
+       "p": "Untuk mematikan norovirus dengan panas, suhu pusat bahan atau makanan harus **85–90℃ selama 90 detik atau lebih**.",
+       "s": 17
+      },
+      {
+       "p": "Norovirus **tidak mati dengan alkohol**. Mesin dan alat yang dipakai memasak dicuci lalu direndam dalam larutan **natrium hipoklorit 200 ppm**, atau dilap dengan kain yang diberi larutan itu.",
+       "s": 18
+      },
+      {
+       "p": "(※) Empat prinsip pencegahan keracunan norovirus: karena norovirus tidak bertambah di makanan, “jangan memperbanyak” dari tiga prinsip tidak efektif.",
+       "s": 19
+      },
+      {
+       "p": "Yang penting adalah **jangan membawa masuk (持ち込まない)** norovirus ke pabrik. Sebelum masuk, pekerja harus memastikan tidak terinfeksi dan mencuci tangan dengan baik.",
+       "s": 20
+      },
+      {
+       "p": "Jika pekerja terinfeksi, bagian dalam pabrik harus didisinfeksi dengan baik. Muntahan dibersihkan dengan benar memakai alat khusus. Ini disebut **“jangan menyebarkan” (拡げない)**.",
+       "s": 21
+      },
+      {
+       "p": "Untuk mencegah keracunan norovirus, empat hal ini penting: 1) jangan membawa masuk, 2) jangan menempelkan, 3) matikan, 4) jangan menyebarkan.",
+       "s": 22
+      },
+      {
+       "h": "③ Jamur",
+       "s": 23
+      },
+      {
+       "p": "Jamur juga mikroorganisme, tetapi kadang tumbuh sampai terlihat mata. Spora jamur ada di mana-mana dan tidak bisa dihilangkan total. Kacang, biji-bijian, sayur, dan buah mudah berjamur selama disimpan.",
+       "s": 24
+      },
+      {
+       "p": "Makanan yang berjamur **tidak dipakai**.",
+       "s": 25
+      },
+      {
+       "h": "④ Parasit",
+       "s": 26
+      },
+      {
+       "p": "Parasit hidup di permukaan atau di dalam tubuh manusia dan hewan dengan mengambil nutrisi darinya. Contohnya **anisakis**, yang ada pada makarel, sarden, salmon, aji, cumi, dan hasil laut lain. Memakan hasil laut berisi anisakis secara mentah menyebabkan sakit perut hebat, disebut “keracunan anisakis”. Anisakis mati jika dipanaskan **70℃ atau lebih**, atau **60℃ selama 1 menit**, atau dibekukan **−20℃ selama 24 jam atau lebih**.",
+       "s": 27
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
       {
-       "ul": [
-        "○{代表的|だいひょうてき}な{食中毒菌|しょくちゅうどくきん}とその{症状|しょうじょう}"
-       ]
+       "h": "（３）{生物的危害要因|せいぶつてききがいよういん}"
       },
       {
-       "p": "{食中毒菌|しょくちゅうどくきん}の{名称|めいしょう}{特徴|とくちょう}{原因|げんいん}となりやすい{食品|しょくひん}{主|おも}な{症状|しょうじょう}カンピロバクター{属|ぞく}{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}{食肉|しょくにく}（{特|とく}に{鶏肉|とりにく}）{下痢|げり}、{腹痛|ふくつう}、{菌|きん} する。{発熱|はつねつ}サルモネラ{属菌|ぞくきん}{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}{鶏卵|けいらん}、{食肉|しょくにく}（{特|とく}に{鶏肉|とりにく}）{下痢|げり}、{腹痛|ふくつう}、する。{発熱|はつねつ}{腸炎|ちょうえん}ビブリオ{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{毒素|どくそ}{魚介類|ぎょかいるい}{腹痛|ふくつう}、を{作|つく}る。{激|はげ}しい{下痢|げり}{腸管出血性大腸菌|ちょうかんしゅっけつせいだいちょうきん}{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}{食肉|しょくにく}（{特|とく}に{牛肉|ぎゅうにく})、{野|や}{腹痛|ふくつう}、（Ｏ157、Ｏ111する。{毒素|どくそ}を{作|つく}るものも{菜|さい}、{井戸水|いどみず}{激|はげ}しい{下痢|げり}、など） いる。{血便|けつべん}{黄色|おうしょく}ブドウ{球菌|きゅうきん}{人|ひと}の{皮膚|ひふ}や{傷口|きずぐち}にいる。 おにぎり、サンドイッチ{吐|は}き{気|け}、{食品|しょくひん}の{中|なか}で{菌|きん}が{増|ふ}えて、 など おう{吐|と}、{熱|ねつ}に{強|つよ}い{毒素|どくそ}を{作|つく}る。{腹痛|ふくつう}セレウス{菌|きん}{熱|ねつ}に{強|つよ}い{芽胞|がほう}（※）を{作|つく}る。{穀物加工品|こくもつかこうひん}、{炒飯|ちゃーはん}など{吐|は}き{気|け}、{体|からだ}の{中|なか}や{食品|しょくひん}の{中|なか}で{菌|きん}が おう{吐|と}、{増|ふ}えて{毒素|どくそ}を{作|つく}る。{腹痛|ふくつう}、{下痢|げり}ウェルシュ{菌|きん}{熱|ねつ}に{強|つよ}い{芽胞|がほう}を{作|つく}る。{土|つち}のついた{原材料|げんざいりょう}、{水|みず}{腹痛|ふくつう}、{下痢|げり}{食品|しょくひん}の{中|なか}で{菌|きん}が{増|ふ}えて{体|からだ}カレー、シチューなど{加|か}の{中|なか}で{毒素|どくそ}を{作|つく}る。{熱調理|ねつちょうり}された{食品|しょくひん}ボツリヌス{菌|きん}{熱|ねつ}に{強|つよ}い{芽胞|がほう}を{作|つく}る。{瓶詰|びんづ}め{食品|しょくひん}、レトルト{吐|は}き{気|け}、{食品|しょくひん}の{中|なか}で{菌|きん}が{増|ふ}えて{毒|どく}{食品|しょくひん}など おう{吐|と}、{素|そ}を{作|つく}る。{呼吸困難|こきゅうこんなん}"
+       "p": "{危害要因|きがいよういん}の{中|なか}で、{食中毒|しょくちゅうどく}の{原因|げんいん}になる{細菌|さいきん}やウイルス、{寄生虫|きせいちゅう}、カビなどを、「{生物的危害要因|せいぶつてききがいよういん}」と{言|い}います。"
+      },
+      {
+       "p": "{生物的危害要因|せいぶつてききがいよういん}のうち、{病気|びょうき}の{原因|げんいん}となる{細菌|さいきん}やウイルスなどを、「{病原|びょうげん}{性微生物|せいびせいぶつ}」ということもあります。{微生物|びせいぶつ}とは、{細菌|さいきん}やウイルスなど、{顕微|けんび}{鏡|きょう}を{使|つか}わないと{見|み}えないような{小|ちい}さな{生|い}き{物|もの}、という{意味|いみ}です。"
+      },
+      {
+       "h": "①{細菌|さいきん}（{食中毒菌|しょくちゅうどくきん}）"
+      },
+      {
+       "p": "{病原性微生物|びょうげんせいびせいぶつ}の{中|なか}で、{食中毒|しょくちゅうどく}の{原因|げんいん}になる{細菌|さいきん}を「{食中毒菌|しょくちゅうどくきん}」と{言|い}います。"
+      },
+      {
+       "ul": [
+        "カンピロバクター：{鶏肉|とりにく}",
+        "サルモネラ：{卵|たまご}・{肉|にく}",
+        "{腸炎|ちょうえん}ビブリオ：{魚介類|ぎょかいるい}",
+        "{腸管出血性大腸菌|ちょうかんしゅっけつせいだいちょうきん}：{牛肉|ぎゅうにく}・{野菜|やさい}・{井戸水|いどみず}",
+        "{黄色|おうしょく}ブドウ{球菌|きゅうきん}：{人|ひと}の{手|て}・{傷口|きずぐち}",
+        "セレウス{菌|きん}：{穀類|こくるい}の{料理|りょうり}",
+        "ウェルシュ{菌|きん}：{煮込|にこ}み{料理|りょうり}",
+        "ボツリヌス{菌|きん}：びん{詰|づめ}・レトルト"
+       ]
       },
       {
        "p": "（※）{芽胞|がほう}{殻|から}を{被|かぶ}った{細菌|さいきん}の{種|たね}のようなものです。{通常|つうじょう}の{細菌|さいきん}は{熱|ねつ}で{死|し}にますが、{熱|ねつ}や{乾燥|かんそう}などで{細菌|さいきん}が{育|そだ}ちにくい{環境|かんきょう}になると、{一部|いちぶ}の{細菌|さいきん}は{芽胞|がほう}を{作|つく}って{生|い}き{残|のこ}ります。{細菌|さいきん}が{育|そだ}ちやすい{環境|かんきょう}に{戻|もど}ると、{芽胞|がほう}から{通常|つうじょう}の{細菌|さいきん}に{戻|もど}って{増|ふ}え{始|はじ}めます。"
@@ -370,12 +598,7 @@
        "p": "{食中毒菌|しょくちゅうどくきん}には{毒素|どくそ}を{作|つく}るものがあります。この{毒素|どくそ}も{食中毒|しょくちゅうどく}の{原因|げんいん}になります。{黄色|おうしょく}ブドウ{球菌|きゅうきん}、セレウス{菌|きん}などが{作|つく}る{毒素|どくそ}には、{加熱|かねつ}してもなくならないものがあります。このため、これら{毒素|どくそ}を{作|つく}る{食中毒|しょくちゅうどく}{菌|きん}は、{食中毒菌|しょくちゅうどくきん}を{増|ふ}やさないこと（{毒素|どくそ}を{作|つく}らせないこと）が{特|とく}に{重|ゅう}{要|よう}です。"
       },
       {
-       "ul": [
-        "ウ.「やっつける（{殺|ころ}す）」{原材料|げんざいりょう}や{食品|しょくひん}についた{食中毒菌|しょくちゅうどくきん}を{殺|ころ}すことです。{加熱|かねつ}で{殺菌|さっきん}する{調|ょう}"
-       ]
-      },
-      {
-       "p": "{理|り}では、{決|き}められた{温度|おんど}で{決|き}められた{時間|じかん}、{加熱|かねつ}することが{重要|じゅうよう}です。"
+       "p": "ウ.「やっつける（{殺|ころ}す）」{原材料|げんざいりょう}や{食品|しょくひん}についた{食中毒菌|しょくちゅうどくきん}を{殺|ころ}すことです。{加熱|かねつ}で{殺菌|さっきん}する{調|ょう}{理|り}では、{決|き}められた{温度|おんど}で{決|き}められた{時間|じかん}、{加熱|かねつ}することが{重要|じゅうよう}です。"
       },
       {
        "p": "{多|おお}くの{食中毒菌|しょくちゅうどくきん}は、75℃で１{分間以上加熱|ぷんかんいじょうかねつ}することで{殺菌|さっきん}できますが、{芽胞|がほう}をやっつける（{殺|ころ}す）ためには、もっと{厳|きび}しい{条件|じょうけん}が{必要|ひつよう}な{場|ば}{合|あい}があります。{薬剤|やくざい}で{殺菌|さっきん}する{調理|ちょうり}では、{決|き}められた{濃度|のうど}の{薬剤|やくざい}で{決|き}められた{時間|じかん}、{食品全体|しょくひんぜんたい}を{殺菌|さっきん}することが{重要|じゅうよう}です。"
@@ -390,10 +613,7 @@
        "p": "{食中毒|しょくちゅうどく}の{原因|げんいん}になるウイルスで{代表的|だいひょうてき}なものは、ノロウイルスです。"
       },
       {
-       "p": "{牡蠣|かき}などの{二枚貝|にまいがい}は、ノロウイルスに{汚染|おせん}されていることがあります。ノロウイルスは、{食品|しょくひん}の{中|なか}では{増|ふ}えませんが、{感染|かんせん}した{人|ひと}の{体|からだ}の{中|なか}（{腸|ちょう}）"
-      },
-      {
-       "p": "で{増|ふ}えて、{腹痛|ふくつう}や{下痢|げり}、おう{吐|と}などの{症状|しょうじょう}を{起|お}こします。ノロウイルスは、{人|ひと}の{大便|だいべん}や{吐|は}いたものについています。"
+       "p": "{牡蠣|かき}などの{二枚貝|にまいがい}は、ノロウイルスに{汚染|おせん}されていることがあります。ノロウイルスは、{食品|しょくひん}の{中|なか}では{増|ふ}えませんが、{感染|かんせん}した{人|ひと}の{体|からだ}の{中|なか}（{腸|ちょう}）で{増|ふ}えて、{腹痛|ふくつう}や{下痢|げり}、おう{吐|と}などの{症状|しょうじょう}を{起|お}こします。ノロウイルスは、{人|ひと}の{大便|だいべん}や{吐|は}いたものについています。"
       },
       {
        "p": "{食品|しょくひん}をノロウイルスで{汚染|おせん}させないための{基本|きほん}は、しっかり{手洗|てあら}いをすることです。{特|とく}に、トイレに{行|い}ったあとの{手洗|てあら}いは{重要|じゅうよう}です。"
@@ -402,7 +622,7 @@
        "p": "ノロウイルスを{加熱|かねつ}でやっつけるためには、{原材料|げんざいりょう}や{食品|しょくひん}の{中心温度|ちゅうしんおんど}が85℃から90℃で90{秒間以上|びょうかんいじょう}、{加熱|かねつ}する{必要|ひつよう}があります。"
       },
       {
-       "p": "ノロウイルスは、アルコール{消毒|しょうどく}では{死|し}にません。{調理|ちょうり}に{使|つか}った{機械|きかい}や{器具|きぐ}は、{洗浄|せんじょう}したあとに{濃度|のうど}が200ppm（parts…per…million）の{次亜塩|じあえん}{素酸|そさん}ナトリウム{溶液|ようえき}につけるか、{次亜塩素酸|じあえんそさん}ナトリウム{溶液|ようえき}をつけた{布巾|ふきん}などで{拭|ふ}きます。"
+       "p": "ノロウイルスは、アルコール{消毒|しょうどく}では{死|し}にません。{調理|ちょうり}に{使|つか}った{機械|きかい}や{器具|きぐ}は、{洗浄|せんじょう}したあとに{濃度|のうど}が200ppm（parts per million）の{次亜塩|じあえん}{素酸|そさん}ナトリウム{溶液|ようえき}につけるか、{次亜塩素酸|じあえんそさん}ナトリウム{溶液|ようえき}をつけた{布巾|ふきん}などで{拭|ふ}きます。"
       },
       {
        "p": "（※）ノロウイルスが{原因|げんいん}の{食中毒|しょくちゅうどく}を{予防|よぼう}するための４{原則|げんそく}ノロウイルスは、{食品|しょくひん}の{中|なか}では{増|ふ}えません。このため、{食中毒予防|しょくちゅうどくよぼう}の３{原則|げんそく}のうち「{増|ふ}やさない」の{対策|たいさく}は{有効|ゆうこう}ではありません。"
@@ -414,10 +634,7 @@
        "p": "{作業者|さぎょうしゃ}が、ノロウイルスに{感染|かんせん}したときは、{食品製造工場|しょくひんせいぞうこうじょう}の{中|なか}をしっかり{消毒|しょうどく}することが{重要|じゅうよう}です。おう{吐物|とぶつ}は{専門用具|せんもんようぐ}を{使|つか}って{正|ただ}しく{処理|しょり}します。このことを「{拡|ひろ}げない」と{言|い}います。"
       },
       {
-       "p": "ノロウイルスによる{食中毒|しょくちゅうどく}を{防|ふせ}ぐためには、１）{持|も}ち{込|こ}まない、２）"
-      },
-      {
-       "p": "つけない、３）やっつける、４）{拡|ひろ}げない、の４つが{重要|じゅうよう}です。"
+       "p": "ノロウイルスによる{食中毒|しょくちゅうどく}を{防|ふせ}ぐためには、１）{持|も}ち{込|こ}まない、２）つけない、３）やっつける、４）{拡|ひろ}げない、の４つが{重要|じゅうよう}です。"
       },
       {
        "h": "③カビ"
@@ -440,9 +657,16 @@
      "id": {
       "core": "Cegah keracunan dengan menjaga bakteri dan virus tidak menempel, tidak berkembang, dan mati.",
       "points": [
-       "Bakteri paling cepat tumbuh 30–40°C.",
-       "Norovirus: 85–90°C ≥90 detik; alkohol tidak efektif.",
-       "Anisakis: beku −20°C ≥24 jam."
+       "**Campylobacter** (daging ayam), **Salmonella** (telur ayam, daging ayam), **Vibrio parahaemolyticus** (hasil laut), **E. coli O157** (daging sapi, sayur, air sumur), **Staphylococcus aureus** (kulit dan luka manusia; onigiri, sandwich; toksin tahan panas), **Bacillus cereus** (nasi goreng, olahan biji-bijian), **Clostridium perfringens** (kari, semur), **botulinum** (makanan dalam botol/retort).",
+       "**Spora (芽胞)**: bentuk bertahan bakteri tertentu (cereus, perfringens, botulinum) yang tahan panas dan kering.",
+       "**Jangan menempelkan (つけない)**: cuci tangan, cuci dan sterilkan mesin/alat.",
+       "**Jangan memperbanyak (増やさない)**: bakteri butuh suhu, air, nutrisi. Tumbuh 20–50°C, paling cepat **30–40°C**; lambat ≤10°C; hampir berhenti ≤4°C; berhenti ≤ −15°C. Simpan dingin.",
+       "**Bunuh (やっつける)**: panaskan ≥75°C selama ≥1 menit untuk bakteri umum; spora butuh syarat lebih ketat. Setelah masak, **segera dinginkan**.",
+       "**Norovirus**: Menular lewat kerang dua cangkang dan tinja/muntahan; **tidak berkembang di makanan**, berkembang di usus manusia.",
+       "**Norovirus**: Dibunuh dengan pemanasan **suhu tengah 85–90°C ≥90 detik**; **tidak mati oleh alkohol** — pakai **natrium hipoklorit 200 ppm**.",
+       "**Norovirus**: Empat prinsip: **jangan membawa masuk**, **jangan menempelkan**, **bunuh**, **jangan menyebarkan**.",
+       "**Jamur dan parasit**: Spora jamur ada di mana-mana; makanan berjamur **tidak dipakai**.",
+       "**Anisakis** pada ikan (makarel, sarden, salmon, ajji, cumi): nyeri perut hebat bila dimakan mentah. Mati pada ≥70°C (60°C 1 menit) atau beku **−20°C ≥24 jam**."
       ],
       "avoid": [
        "Mengandalkan alkohol untuk norovirus."
@@ -453,15 +677,11 @@
       ]
      },
      "jp": {
-      "core": "{食中毒菌|しょくちゅうどくきん}の{名称|めいしょう}{特徴|とくちょう}{原因|げんいん}となりやすい{食品|しょくひん}{主|おも}な{症状|しょうじょう}カンピロバクター{属|ぞく}{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}{食肉|しょくにく}（{特|とく}に{鶏肉|とりにく}）{下痢|げり}、{腹痛|ふくつう}、{菌|きん} する。{発熱|はつねつ}サルモネラ{属菌|ぞくきん}{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}{鶏卵|けいらん}、{食肉|しょくにく}（{特|とく}に{鶏肉|とりにく}）{下痢|げり}、{腹痛|ふくつう}、する。{発熱|はつねつ}{腸炎|ちょうえん}ビブリオ{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{毒素|どくそ}{魚介類|ぎょかいるい}{腹痛|ふくつう}、を{作|つく}る。{激|はげ}しい{下痢|げり}{腸管出血性大腸菌|ちょうかんしゅっけつせいだいちょうきん}{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}{食肉|しょくにく}（{特|とく}に{牛肉|ぎゅうにく})、{野|や}{腹痛|ふくつう}、（Ｏ157、Ｏ111する。{毒素|どくそ}を{作|つく}るものも{菜|さい}、{井戸水|いどみず}{激|はげ}しい{下痢|げり}、など） いる。{血便|けつべん}{黄色|おうしょく}ブドウ{球菌|きゅうきん}{人|ひと}の{皮膚|ひふ}や{傷口|きずぐち}にいる。 おにぎり、サンドイッチ{吐|は}き{気|け}、{食品|しょくひん}の{中|なか}で{菌|きん}が{増|ふ}えて、 など おう{吐|と}、{熱|ねつ}に{強|つよ}い{毒素|どくそ}を{作|つく}る。{腹痛|ふくつう}セレウス{菌|きん}{熱|ねつ}に{強|つよ}い{芽胞|がほう}（※）を{作|つく}る。{穀物加工品|こくもつかこうひん}、{炒飯|ちゃーはん}など{吐|は}き{気|け}、{体|からだ}の{中|なか}や{食品|しょくひん}の{中|なか}で{菌|きん}が おう{吐|と}、{増|ふ}えて{毒素|どくそ}を{作|つく}る。{腹痛|ふくつう}、{下痢|げり}ウェルシュ{菌|きん}{熱|ねつ}に{強|つよ}い{芽胞|がほう}を{作|つく}る。{土|つち}のついた{原材料|げんざいりょう}、{水|みず}{腹痛|ふくつう}、{下痢|げり}{食品|しょくひん}の{中|なか}で{菌|きん}が{増|ふ}えて{体|からだ}カレー、シチューなど{加|か}の{中|なか}で{毒素|どくそ}を{作|つく}る。{熱調理|ねつちょうり}された{食品|しょくひん}ボツリヌス{菌|きん}{熱|ねつ}に{強|つよ}い{芽胞|がほう}を{作|つく}る。{瓶詰|びんづ}め{食品|しょくひん}、レトルト{吐|は}き{気|け}、{食品|しょくひん}の{中|なか}で{菌|きん}が{増|ふ}えて{毒|どく}{食品|しょくひん}など おう{吐|と}、{素|そ}を{作|つく}る。{呼吸困難|こきゅうこんなん}",
+      "core": "{食中毒予防|しょくちゅうどくよぼう}の3{原則|げんそく}は「つけない・{増|ふ}やさない・やっつける」です。",
       "points": [
-       "ア．{食中毒菌|しょくちゅうどくきん}を{食品|しょくひん}に「つけない」",
-       "イ．{食品|しょくひん}についた{食中毒菌|しょくちゅうどくきん}を「{増|ふ}やさない」",
-       "ウ．{食品|しょくひん}についた{食中毒菌|しょくちゅうどくきん}を「やっつける（{殺|ころ}す）」",
-       "ウ.「やっつける（{殺|ころ}す）」{原材料|げんざいりょう}や{食品|しょくひん}についた{食中毒菌|しょくちゅうどくきん}を{殺|ころ}すことです。{加熱|かねつ}で{殺菌|さっきん}する{調|ょう}",
-       "②ウイルス",
-       "③カビ",
-       "④{寄生虫|きせいちゅう}"
+       "{一般的|いっぱんてき}な{菌|きん}は75℃で1{分|ぷん}{以上|いじょう}",
+       "ノロウイルスは85〜90℃で90{秒|びょう}{以上|いじょう}",
+       "アニサキスは−20℃で24{時間|じかん}{以上|いじょう}"
       ]
      }
     }
@@ -480,37 +700,147 @@
     "full": {
      "id": [
       {
-       "h": "5S"
+       "h": "3. Manajemen keamanan umum",
+       "s": 0
+      },
+      {
+       "p": "**“Manajemen keamanan umum”** adalah manajemen keamanan yang dilakukan sama untuk makanan apa pun di tempat kerja mana pun.",
+       "s": 1
+      },
+      {
+       "p": "Manajemen keamanan umum dibagi tiga: manajemen fasilitas, peralatan, dan alat; manajemen pekerja; serta manajemen bahan baku dan makanan. Ketiganya sama-sama berlandaskan pemikiran **5S**.",
+       "s": 2
+      },
+      {
+       "p": "Selanjutnya dijelaskan (1) 5S, (2) manajemen fasilitas, peralatan, dan alat, (3) manajemen pekerja, (4) manajemen bahan baku dan makanan.",
+       "s": 3
+      },
+      {
+       "h": "(1) 5S",
+       "s": 4
+      },
+      {
+       "p": "“5S” adalah istilah untuk lima kegiatan (※) yang diawali huruf S.",
+       "s": 5
+      },
+      {
+       "p": "(※) Seiri (整理), Seiton (整頓), Seisou (清掃), Seiketsu (清潔), Shukanzuke (習慣付け) atau Shitsuke (しつけ)",
+       "s": 6
+      },
+      {
+       "p": "① **Seiri (ringkas)**: menyingkirkan barang yang tidak dipakai sehingga tersisa yang dipakai saja. Buang alat yang tidak perlu.",
+       "s": 7
+      },
+      {
+       "p": "② **Seiton (rapi)**: membuat alat bisa segera diambil saat diperlukan, dengan menentukan tempatnya, menata dalam urutan yang mudah, serta memberi label nama dan jumlah.",
+       "s": 8
+      },
+      {
+       "p": "③ **Seisou (resik)**: mencuci, menggosok, dan mengelap fasilitas dan alat agar bersih; menghilangkan kotoran.",
+       "s": 9
+      },
+      {
+       "p": "④ **Seiketsu (rawat)**: kondisi setelah ringkas, rapi, dan resik yang tampak bersih dan juga aman untuk pangan; fasilitas dan alat tidak tercemar mikroorganisme patogen.",
+       "s": 10
+      },
+      {
+       "p": "⑤ **Shukanzuke / Shitsuke (rajin, pembiasaan)**: mampu melakukan hal yang ditentukan persis seperti ketentuannya; bisa menjalankan aturan ringkas, rapi, resik, dan rawat.",
+       "s": 11
+      },
+      {
+       "p": "Menjaga fasilitas dan alat tetap bersih, tidak membawa patogen lewat tangan dan pakaian kerja, tidak menempelkan patogen pada bahan dan makanan, membuang benda asing keras: semua manajemen keamanan umum berdasar pada 5S.",
+       "s": 12
+      },
+      {
+       "p": "5S berguna bukan hanya untuk keamanan pangan, tetapi juga **keselamatan kerja** (tidak sakit atau terluka di tempat kerja). 5S dilakukan di berbagai pabrik di Jepang dan dunia.",
+       "s": 13
+      },
+      {
+       "h": "(2) Manajemen keamanan fasilitas, peralatan, dan alat",
+       "s": 14
+      },
+      {
+       "p": "Fasilitas, peralatan, dan alat dikelola dengan benar agar faktor bahaya tidak masuk ke makanan: serpihan logam dan bahan kimia tidak tercampur, patogen tidak menempel dan tidak bertambah.",
+       "s": 15
+      },
+      {
+       "p": "Jika orang atau benda yang bersih (bahan baku, makanan, mesin, alat) menyentuh yang tidak bersih, ia akan tercemar faktor bahaya. Ini disebut **“kontaminasi silang” (交差汚染)**. Untuk mencegahnya, pemakaian fasilitas dan alat harus dipisahkan dengan benar dan dijaga tetap bersih.",
+       "s": 16
+      },
+      {
+       "h": "① Pemisahan fasilitas dan peralatan (manajemen keamanan menurut area)",
+       "s": 17
+      },
+      {
+       "p": "Untuk mencegah kontaminasi silang, bagian dalam pabrik biasanya dibagi menjadi **area bersih**, **area semi-bersih**, dan **area kotor**. Pengelolaan dengan pembagian area ini disebut **“区分衛生管理 (zoning)”**.",
+       "s": 18
+      },
+      {
+       "p": "**Area bersih**: menangani makanan yang sudah disterilkan dengan panas atau bahan kimia. Contohnya di pabrik lauk: topping, penataan (moritsuke), dan pengemasan.",
+       "s": 19
+      },
+      {
+       "p": "**Area semi-bersih**: menangani bahan sebelum disterilkan, seperti penanganan awal dan pemasakan. Di area ini makanan yang sedang diproses tidak boleh bersentuhan dengan bahan yang belum diproses.",
+       "s": 20
+      },
+      {
+       "p": "**Area kotor**: menangani bahan yang dibawa dari luar, misalnya penerimaan bahan baku. Area untuk menangani produk yang sudah dikemas dalam kardus untuk dikirim juga termasuk area kotor.",
+       "s": 21
       },
       {
        "ul": [
-        "**整理 (Seiri)** buang yang tidak dipakai; **整頓 (Seiton)** tata agar mudah diambil; **清掃 (Seisou)** bersihkan; **清潔 (Seiketsu)** tetap bersih dan aman pangan; **習慣付け/しつけ (Shitsuke)** biasakan aturan.",
-        "5S bermanfaat untuk kebersihan pangan **dan** keselamatan kerja."
-       ]
+        "Pekerja area kotor tidak boleh masuk ke area semi-bersih atau bersih. Bahan dari area kotor dan semi-bersih tidak boleh melewati area bersih.",
+        "Bahan baku tidak boleh dibawa ke area semi-bersih atau bersih bersama kardus atau wadahnya, karena bisa tercemar tanah, debu, serangga, atau mikroorganisme.",
+        "Bahan yang tidak terpakai dan sampah dikeluarkan lewat rute yang ditentukan. Ada pabrik yang menentukan jam pemakaian lorong untuk membuang sampah. Setelah lorong dipakai membuang sampah, dibersihkan, dicuci, dan didisinfeksi agar tidak terjadi kontaminasi silang."
+       ],
+       "s": 22
       },
       {
-       "h": "Kontaminasi silang dan zona"
+       "h": "② Pembersihan, pencucian, disinfeksi",
+       "s": 23
       },
       {
-       "ul": [
-        "**Kontaminasi silang (交差汚染)**: orang/benda bersih tersentuh yang tidak bersih.",
-        "**Zona (区分衛生管理)**: **area bersih** (setelah sterilisasi: topping, penataan, pengemasan), **area semi-bersih** (bahan baku sebelum sterilisasi: penanganan awal, memasak), **area terkontaminasi** (penerimaan bahan, produk dalam karton).",
-        "Pekerja area kotor tidak masuk area bersih; bahan baku tidak dibawa dalam karton/kontainer ke area bersih; sampah dikeluarkan lewat rute yang ditentukan."
-       ]
+       "p": "Fasilitas dan peralatan harus dibersihkan secara berkala dan selalu bersih.",
+       "s": 24
       },
       {
-       "h": "Pembersihan dan bahan kimia"
+       "p": "Jika tidak dibersihkan, serangga dan tikus masuk dan berkembang biak, kondisi kebersihan memburuk.",
+       "s": 25
       },
       {
-       "ul": [
-        "Bersihkan rutin; selokan dan bawah mesin mudah jadi sarang serangga; **lantai jangan dibiarkan basah**.",
-        "Mixer, slicer, food cutter dicuci tiap ganti bahan baku dan setelah selesai; bagian yang menyentuh pangan **disinfeksi**.",
-        "Alat dikeringkan sebelum disimpan; kain pel, spons, dll. jangan dibiarkan kotor/basah.",
-        "**Bahan kimia**: simpan di tempat khusus (bukan satu gudang dengan bahan baku), beri label nama; ada yang tak berlabel → lapor."
-       ]
+       "p": "Saluran pembuangan dan bawah mesin besar mudah menjadi sarang serangga, jadi perlu perhatian khusus. Saluran dicuci dengan membuka tutupnya. Lantai tidak boleh dibiarkan basah karena mikroorganisme mudah bertambah.",
+       "s": 26
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Mesin pencampur (mixer) dan pemotong (slicer, food cutter) **wajib dicuci setiap ganti bahan baku** dan setelah selesai kerja. Bagian yang bisa dibongkar, dibongkar lalu dicuci. Mesin dicuci setiap hari walau kotorannya tidak terlihat.",
+       "s": 27
+      },
+      {
+       "p": "Setelah dicuci bersih, bagian yang langsung menyentuh makanan seperti mata pisau harus **didisinfeksi**.",
+       "s": 28
+      },
+      {
+       "p": "Jika ada kotoran tersisa pada pisau, talenan, dan alat lain, mikroorganisme berkembang di situ. Air yang tertinggal juga menyebabkan mikroorganisme bertambah. Setelah dipakai, cuci dengan cara yang ditentukan, keringkan, baru disimpan.",
+       "s": 29
+      },
+      {
+       "p": "Alat kebersihan seperti sikat, spons, pel, lap, wiper, dan sikat lantai yang dibiarkan kotor dan basah bisa ditumbuhi mikroorganisme.",
+       "s": 30
+      },
+      {
+       "h": "③ Pengelolaan bahan kimia",
+       "s": 31
+      },
+      {
+       "p": "Jika bahan kimia masuk ke makanan, yang memakannya bisa sakit. Jika mengenai mata atau kulit pekerja, bisa menyebabkan buta atau luka bakar.",
+       "s": 32
+      },
+      {
+       "p": "Bahan kimia harus disimpan dengan benar di tempat yang ditentukan. Disinfektan dan deterjen **tidak boleh disimpan di lemari yang sama dengan bahan baku**. Bahan kimia harus diberi label nama. Jika menemukan yang tanpa label, segera lapor ke penanggung jawab.",
+       "s": 33
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -518,10 +848,7 @@
        "h": "３．{一般衛生管理|いっぱんえいせいかんり}"
       },
       {
-       "p": "「{一般衛生管理|いっぱんえいせいかんり}」とは、どんな{食品|しょくひん}を{作|つく}るときも、どこの{作業場|さぎょうじょう}でも{共|ょう}"
-      },
-      {
-       "p": "{通|つう}しておこなわれる{衛生管理|えいせいかんり}のことです。"
+       "p": "「{一般衛生管理|いっぱんえいせいかんり}」とは、どんな{食品|しょくひん}を{作|つく}るときも、どこの{作業場|さぎょうじょう}でも{共|ょう}{通|つう}しておこなわれる{衛生管理|えいせいかんり}のことです。"
       },
       {
        "p": "{一般衛生管理|いっぱんえいせいかんり}は、「{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理|えいせいかんり}」、「{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}」、「{原材料|げんざいりょう}・{食品|しょくひん}の{衛生管理|えいせいかんり}」、の３つに{分|わ}けることができますが、３つに{共|ょう}{通|つう}しているのは、「５Ｓ」の{考|かんが}え{方|かた}です。"
@@ -536,37 +863,22 @@
        "p": "「５Ｓ」とは、「Ｓ」で{始|はじ}まる５つの{活動|かつどう}（※）を{意味|いみ}する{言葉|ことば}です。"
       },
       {
-       "p": "（※）「…{整理|せいり}（Seiri）」「{整頓|せいとん}（Seiton）」「{清掃|せいそう}（Seisou）」「{清潔|せいけつ}（Seiketsu）」…「{習慣付|しゅうかんづ}け（Shukanzuke）またはしつけ（Shitsuke）」"
+       "p": "（※）「{整理|せいり}（Seiri）」「{整頓|せいとん}（Seiton）」「{清掃|せいそう}（Seisou）」「{清潔|せいけつ}（Seiketsu）」…「{習慣付|しゅうかんづ}け（Shukanzuke）またはしつけ（Shitsuke）」"
       },
       {
-       "h": "①……{整理|せいり}（Seiri）。{使|つか}わないものをなくして、{使|つか}うものだけにすること。{要|い}"
+       "p": "①{整理|せいり}（Seiri）。{使|つか}わないものをなくして、{使|つか}うものだけにすること。{要|い}らない{器具|きぐ}や{道具|どうぐ}をなくして、{必要|ひつよう}な{器具|きぐ}や{道具|どうぐ}だけにすること。"
       },
       {
-       "p": "らない{器具|きぐ}や{道具|どうぐ}をなくして、{必要|ひつよう}な{器具|きぐ}や{道具|どうぐ}だけにすること。"
+       "p": "②{整頓|せいとん}（Seiton）。{器具|きぐ}や{道具|どうぐ}を、{必要|ひつよう}なときにすぐに{取|と}り{出|だ}せるようにすること。そのために、{場所|ばしょ}を{決|き}めて{置|お}いたり、{使|つか}いやすい{順序|じゅんじょ}に{並|なら}べたり、{名前|なまえ}や{数量|すうりょう}を{表示|ひょうじ}したりすること。"
       },
       {
-       "h": "②……{整頓|せいとん}（Seiton）。{器具|きぐ}や{道具|どうぐ}を、{必要|ひつよう}なときにすぐに{取|と}り{出|だ}せるように"
+       "p": "③{清掃|せいそう}（Seisou）。{設備|せつび}や{器具|きぐ}、{道具|どうぐ}を、{洗|あら}ったり、{磨|みが}いたり、{拭|ふ}いたりしてきれいな{状態|じょうたい}にすること。{汚|よご}れを{取|と}り{除|のぞ}くこと。"
       },
       {
-       "p": "すること。そのために、{場所|ばしょ}を{決|き}めて{置|お}いたり、{使|つか}いやすい{順序|じゅんじょ}に{並|なら}べたり、{名前|なまえ}や{数量|すうりょう}を{表示|ひょうじ}したりすること。"
+       "p": "④{清潔|せいけつ}（Seiketsu）。{整理|せいり}、{整頓|せいとん}、{清掃|せいそう}をして{見|み}た{目|め}がきれいで、{食品衛|しょくひんえい}{生|せい}にも{問題|もんだい}がないこと。{設備|せつび}や{器具|きぐ}が、{病原性微生物|びょうげんせいびせいぶつ}に{汚染|おせん}されていないこと。"
       },
       {
-       "h": "③……{清掃|せいそう}（Seisou）。{設備|せつび}や{器具|きぐ}、{道具|どうぐ}を、{洗|あら}ったり、{磨|みが}いたり、{拭|ふ}いたり"
-      },
-      {
-       "p": "してきれいな{状態|じょうたい}にすること。{汚|よご}れを{取|と}り{除|のぞ}くこと。"
-      },
-      {
-       "h": "④……{清潔|せいけつ}（Seiketsu）。{整理|せいり}、{整頓|せいとん}、{清掃|せいそう}をして{見|み}た{目|め}がきれいで、{食品衛|しょくひんえい}"
-      },
-      {
-       "p": "{生|せい}にも{問題|もんだい}がないこと。{設備|せつび}や{器具|きぐ}が、{病原性微生物|びょうげんせいびせいぶつ}に{汚染|おせん}されていないこと。"
-      },
-      {
-       "h": "⑤……{習慣付|しゅうかんづ}け（Shukanzuke）またはしつけ（Shitsuke）。{決|き}められたこと"
-      },
-      {
-       "p": "を{決|き}められたとおりにできること。{整理|せいり}、{整頓|せいとん}、{清掃|せいそう}、{清潔|せいけつ}のルールをそのとおりに{実行|じっこう}できるようになること。"
+       "p": "⑤{習慣付|しゅうかんづ}け（Shukanzuke）またはしつけ（Shitsuke）。{決|き}められたことを{決|き}められたとおりにできること。{整理|せいり}、{整頓|せいとん}、{清掃|せいそう}、{清潔|せいけつ}のルールをそのとおりに{実行|じっこう}できるようになること。"
       },
       {
        "p": "{施設|しせつ}、{設備|せつび}、{器具|きぐ}などを{清潔|せいけつ}に{保|たも}つ、{作業者|さぎょうしゃ}の{手指|てゆび}や{作業服|さぎょうふく}から{病原性|びょうげんせい}{微生物|びせいぶつ}を{持|も}ち{込|こ}まない、{原材料|げんざいりょう}や{食品|しょくひん}に{病原性微生物|びょうげんせいびせいぶつ}をつけない、{硬質異|こうしつい}{物|ぶつ}を{取|と}り{除|のぞ}くなど、{一般衛生管理|いっぱんえいせいかんり}はどれも５Ｓの{考|かんが}え{方|かた}が{基本|きほん}です。"
@@ -596,16 +908,13 @@
        "p": "「{準清潔作業区域|じゅんせいけつさぎょうくいき}」では、{殺菌|さっきん}する{前|まえ}の{原材料|げんざいりょう}を{取|と}り{扱|あつか}います。{下処|したしょ}{理|り}、{加熱調理|かねつちょうり}などです。{準清潔作業区域|じゅんせいけつさぎょうくいき}では、{下処理|したしょり}や{加熱調理|かねつちょうり}などの{作業中|さぎょうちゅう}の{食品|しょくひん}が、{作業前|さぎょうまえ}の{原材料|げんざいりょう}と{触|ふ}れないようにしなければいけません。"
       },
       {
-       "p": "「{汚染作業区域|おせんさぎょうくいき}」は、{原材料|げんざいりょう}の{受入|うけい}れなど、{作業場|さぎょうじょう}の{外|そと}から{持|も}ち{込|こ}まれた{原材料|げんざいりょう}などを{扱|あつか}う{区域|くいき}です。{出荷|しゅっか}するために{段|だん}ボール{箱|ばこ}に{詰|つ}めた{製品|せいひん}"
-      },
-      {
-       "p": "を{取|と}り{扱|あつか}う{区域|くいき}も、{汚染作業区域|おせんさぎょうくいき}です。"
+       "p": "「{汚染作業区域|おせんさぎょうくいき}」は、{原材料|げんざいりょう}の{受入|うけい}れなど、{作業場|さぎょうじょう}の{外|そと}から{持|も}ち{込|こ}まれた{原材料|げんざいりょう}などを{扱|あつか}う{区域|くいき}です。{出荷|しゅっか}するために{段|だん}ボール{箱|ばこ}に{詰|つ}めた{製品|せいひん}を{取|と}り{扱|あつか}う{区域|くいき}も、{汚染作業区域|おせんさぎょうくいき}です。"
       },
       {
        "ul": [
-        "・…{汚染作業区域|おせんさぎょうくいき}で{作業|さぎょう}する{人|ひと}が、{準清潔作業区域|じゅんせいけつさぎょうくいき}や{清潔作業区域|せいけつさぎょうくいき}に{入|はい}らないようにしなければいけません。{汚染作業区域|おせんさぎょうくいき}や{準清潔作業区域|じゅんせいけつさぎょうくいき}の{原材料|げんざいりょう}が、{清潔作業区域|せいけつさぎょうくいき}の{中|なか}を{通|とお}らないようにしなければいけません。",
-        "・…{原材料|げんざいりょう}を、{段|だん}ボール{箱|ばこ}やコンテナのまま{準清潔作業区域|じゅんせいけつさぎょうくいき}や{清潔作業区|せいけつさぎょうく}{域|いき}に{持|も}ち{込|こ}んではいけません。{原材料|げんざいりょう}の{入|はい}った{段|だん}ボール{箱|ばこ}やコンテナなどは、{土|つち}やほこり、{虫|むし}や{微生物|びせいぶつ}などで{汚染|おせん}している{場合|ばあい}があるからです。",
-        "・…{不要|ふよう}になった{原材料|げんざいりょう}や{掃除|そうじ}で{出|で}たゴミを{作業場|さぎょうじょう}から{出|だ}すときは、{決|き}められたルートで{出|だ}します。{通路|つうろ}を{使|つか}う{時間|じかん}を{決|き}めてゴミを{出|だ}している{食|ょく}{品製造工場|ひんせいぞうこうじょう}もあります。ゴミを{出|だ}すために{通路|つうろ}を{使|つか}ったあとは、{掃除|そうじ}・{洗浄|せんじょう}・{消毒|しょうどく}をおこなうなど{交差汚染|こうさおせん}が{起|お}こらないようにします。"
+        "{汚染作業区域|おせんさぎょうくいき}で{作業|さぎょう}する{人|ひと}が、{準清潔作業区域|じゅんせいけつさぎょうくいき}や{清潔作業区域|せいけつさぎょうくいき}に{入|はい}らないようにしなければいけません。{汚染作業区域|おせんさぎょうくいき}や{準清潔作業区域|じゅんせいけつさぎょうくいき}の{原材料|げんざいりょう}が、{清潔作業区域|せいけつさぎょうくいき}の{中|なか}を{通|とお}らないようにしなければいけません。",
+        "{原材料|げんざいりょう}を、{段|だん}ボール{箱|ばこ}やコンテナのまま{準清潔作業区域|じゅんせいけつさぎょうくいき}や{清潔作業区|せいけつさぎょうく}{域|いき}に{持|も}ち{込|こ}んではいけません。{原材料|げんざいりょう}の{入|はい}った{段|だん}ボール{箱|ばこ}やコンテナなどは、{土|つち}やほこり、{虫|むし}や{微生物|びせいぶつ}などで{汚染|おせん}している{場合|ばあい}があるからです。",
+        "{不要|ふよう}になった{原材料|げんざいりょう}や{掃除|そうじ}で{出|で}たゴミを{作業場|さぎょうじょう}から{出|だ}すときは、{決|き}められたルートで{出|だ}します。{通路|つうろ}を{使|つか}う{時間|じかん}を{決|き}めてゴミを{出|だ}している{食|ょく}{品製造工場|ひんせいぞうこうじょう}もあります。ゴミを{出|だ}すために{通路|つうろ}を{使|つか}ったあとは、{掃除|そうじ}・{洗浄|せんじょう}・{消毒|しょうどく}をおこなうなど{交差汚染|こうさおせん}が{起|お}こらないようにします。"
        ]
       },
       {
@@ -627,10 +936,7 @@
        "p": "{機械|きかい}は、このようにしっかり{洗浄|せんじょう}して、{刃|は}など{食品|しょくひん}に{直接触|ちょくせつふ}れる{部分|ぶぶん}は、{洗浄|せんじょう}の{後|あと}、{消毒|しょうどく}しなければいけません。"
       },
       {
-       "p": "{包丁|ほうちょう}、まな{板|いた}など{作業|さぎょう}に{使|つか}った{器具|きぐ}に{汚|よご}れが{残|のこ}っていると、そこで{微生|びせい}"
-      },
-      {
-       "p": "{物|ぶつ}が{増殖|ぞうしょく}します。{器具|きぐ}についている{水分|すいぶん}も、{微生物|びせいぶつ}が{増殖|ぞうしょく}する{原因|げんいん}になります。{器具|きぐ}を{使|つか}ったあとは、{決|き}められた{方法|ほうほう}で{洗|あら}って、{水分|すいぶん}が{残|のこ}らないように{乾燥|かんそう}させてから{保管|ほかん}します。"
+       "p": "{包丁|ほうちょう}、まな{板|いた}など{作業|さぎょう}に{使|つか}った{器具|きぐ}に{汚|よご}れが{残|のこ}っていると、そこで{微生|びせい}{物|ぶつ}が{増殖|ぞうしょく}します。{器具|きぐ}についている{水分|すいぶん}も、{微生物|びせいぶつ}が{増殖|ぞうしょく}する{原因|げんいん}になります。{器具|きぐ}を{使|つか}ったあとは、{決|き}められた{方法|ほうほう}で{洗|あら}って、{水分|すいぶん}が{残|のこ}らないように{乾燥|かんそう}させてから{保管|ほかん}します。"
       },
       {
        "p": "たわし、スポンジ、モップ、ぞうきん、{水切|みずき}りワイパー、デッキブラシなどの{清掃用具|せいそうようぐ}を{汚|よご}れたまま、{濡|ぬ}れたままにしておくと、{微生物|びせいぶつ}が{発生|はっせい}することがあります。"
@@ -643,18 +949,6 @@
       },
       {
        "p": "{薬剤|やくざい}は、{決|き}められた{場所|ばしょ}に{正|ただ}しく{保管|ほかん}しなければいけません。{殺菌剤|さっきんざい}・{洗浄剤|せんじょうざい}などの{薬剤|やくざい}を、{原材料|げんざいりょう}と{同|おな}じ{保管庫|ほかんこ}に{保管|ほかん}してはいけません。また、{薬剤|やくざい}は、{名称|めいしょう}が{分|わ}かるように{表示|ひょうじ}しなければいけません。{表示|ひょうじ}のないものを{見|み}つけたら、すぐに{責任者|せきにんしゃ}へ{報告|ほうこく}しなければいけません。"
-      },
-      {
-       "h": "（３）{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}"
-      },
-      {
-       "p": "{作業者|さぎょうしゃ}は、{異物|いぶつ}の{原因|げんいん}になるもの、{食中毒|しょくちゅうどく}の{原因|げんいん}になる{病原性微生物|びょうげんせいびせいぶつ}を、{作業場|さぎょうじょう}に{持|も}ち{込|こ}んではいけません。また、{作業服|さぎょうふく}や{作業者|さぎょうしゃ}の{手指|てゆび}からの{交|こう}{差汚染|さおせん}（（２）{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理参照|えいせいかんりさんしょう}）を{防|ふせ}がなければいけません。そのために{必要|ひつよう}な{衛生管理|えいせいかんり}について、{説明|せつめい}します。"
-      },
-      {
-       "h": "①{健康|けんこう}チェック"
-      },
-      {
-       "p": "{作業|さぎょう}を{始|はじ}める{前|まえ}に、{下痢|げり}、{発熱|はつねつ}、{吐|は}き{気|け}などの{症状|しょうじょう}や{手指|てゆび}の{傷|きず}がないことを{確認|かくにん}します。これを「{健康|けんこう}チェック」と{言|い}います。これらの{症状|しょうじょう}などがある{人|ひと}は、{必|かなら}ず{責任者|せきにんしゃ}へ{報告|ほうこく}しなければいけません。{作業|さぎょう}を{始|はじ}めるときは{何|なに}も{症状|しょうじょう}がなかったのに、{作業中|さぎょうちゅう}にお{腹|なか}が{痛|いた}くなることや、{手指|てゆび}を"
       }
      ]
     },
@@ -662,9 +956,15 @@
      "id": {
       "core": "5S dan pembagian zona mencegah kontaminasi silang.",
       "points": [
-       "Tiga zona: bersih, semi-bersih, terkontaminasi.",
-       "Lantai tidak dibiarkan basah.",
-       "Bahan kimia terpisah dan berlabel."
+       "**整理 (Seiri)** buang yang tidak dipakai; **整頓 (Seiton)** tata agar mudah diambil; **清掃 (Seisou)** bersihkan; **清潔 (Seiketsu)** tetap bersih dan aman pangan; **習慣付け/しつけ (Shitsuke)** biasakan aturan.",
+       "**5S**: 5S bermanfaat untuk kebersihan pangan **dan** keselamatan kerja.",
+       "**Kontaminasi silang (交差汚染)**: orang/benda bersih tersentuh yang tidak bersih.",
+       "**Zona (区分衛生管理)**: **area bersih** (setelah sterilisasi: topping, penataan, pengemasan), **area semi-bersih** (bahan baku sebelum sterilisasi: penanganan awal, memasak), **area terkontaminasi** (penerimaan bahan, produk dalam karton).",
+       "**Kontaminasi silang dan zona**: Pekerja area kotor tidak masuk area bersih; bahan baku tidak dibawa dalam karton/kontainer ke area bersih; sampah dikeluarkan lewat rute yang ditentukan.",
+       "**Pembersihan dan bahan kimia**: Bersihkan rutin; selokan dan bawah mesin mudah jadi sarang serangga; **lantai jangan dibiarkan basah**.",
+       "**Pembersihan dan bahan kimia**: Mixer, slicer, food cutter dicuci tiap ganti bahan baku dan setelah selesai; bagian yang menyentuh pangan **disinfeksi**.",
+       "**Pembersihan dan bahan kimia**: Alat dikeringkan sebelum disimpan; kain pel, spons, dll. jangan dibiarkan kotor/basah.",
+       "**Bahan kimia**: simpan di tempat khusus (bukan satu gudang dengan bahan baku), beri label nama; ada yang tak berlabel → lapor."
       ],
       "avoid": [
        "Membawa bahan baku dalam karton ke area bersih."
@@ -675,15 +975,11 @@
       ]
      },
      "jp": {
-      "core": "「{一般衛生管理|いっぱんえいせいかんり}」とは、どんな{食品|しょくひん}を{作|つく}るときも、どこの{作業場|さぎょうじょう}でも{共|ょう}",
+      "core": "{一般衛生管理|いっぱんえいせいかんり}は、どの{工場|こうじょう}でも{行|おこな}う{基本|きほん}の{管理|かんり}です。",
       "points": [
-       "（１）５Ｓ",
-       "①……{整理|せいり}（Seiri）。{使|つか}わないものをなくして、{使|つか}うものだけにすること。{要|い}",
-       "②……{整頓|せいとん}（Seiton）。{器具|きぐ}や{道具|どうぐ}を、{必要|ひつよう}なときにすぐに{取|と}り{出|だ}せるように",
-       "③……{清掃|せいそう}（Seisou）。{設備|せつび}や{器具|きぐ}、{道具|どうぐ}を、{洗|あら}ったり、{磨|みが}いたり、{拭|ふ}いたり",
-       "④……{清潔|せいけつ}（Seiketsu）。{整理|せいり}、{整頓|せいとん}、{清掃|せいそう}をして{見|み}た{目|め}がきれいで、{食品衛|しょくひんえい}",
-       "⑤……{習慣付|しゅうかんづ}け（Shukanzuke）またはしつけ（Shitsuke）。{決|き}められたこと",
-       "（２）{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理|えいせいかんり}"
+       "5S：{整理|せいり}・{整頓|せいとん}・{清掃|せいそう}・{清潔|せいけつ}・{習慣付|しゅうかんづ}け",
+       "{清潔|せいけつ}・{準清潔|じゅんせいけつ}・{汚染|おせん}の{区域|くいき}を{分|わ}ける",
+       "{薬剤|やくざい}は{決|き}めた{場所|ばしょ}に{保管|ほかん}"
       ]
      }
     }
@@ -702,43 +998,232 @@
     "full": {
      "id": [
       {
-       "h": "Cek kesehatan dan pakaian kerja"
+       "h": "(3) Manajemen keamanan pekerja",
+       "s": 0
+      },
+      {
+       "p": "Pekerja tidak boleh membawa ke tempat kerja benda penyebab benda asing dan mikroorganisme patogen penyebab keracunan. Kontaminasi silang dari pakaian kerja dan tangan juga harus dicegah (lihat (2)). Berikut manajemen keamanan yang diperlukan.",
+       "s": 1
+      },
+      {
+       "h": "① Pemeriksaan kesehatan",
+       "s": 2
+      },
+      {
+       "p": "Sebelum mulai kerja, pastikan tidak ada gejala diare, demam, atau mual, dan tidak ada luka di tangan. Ini disebut **“pemeriksaan kesehatan” (健康チェック)**. Yang punya gejala wajib melapor ke penanggung jawab. Jika saat bekerja perut sakit atau tangan terluka, jangan diteruskan: segera hentikan pekerjaan dan lapor.",
+       "s": 3
+      },
+      {
+       "p": "Pekerja wajib mengikuti pemeriksaan kesehatan berkala dan pemeriksaan tinja yang ditetapkan tempat kerja.",
+       "s": 4
+      },
+      {
+       "h": "② Pakaian kerja",
+       "s": 5
       },
       {
        "ul": [
-        "**Cek kesehatan (健康チェック)** sebelum kerja: diare, demam, mual, luka di tangan. Bila ada → **lapor penanggung jawab**; bila muncul saat kerja → hentikan kerja dan lapor. Ikuti pemeriksaan kesehatan berkala dan tes tinja.",
-        "Pakaian kerja dipakai di **ruang ganti**; ukuran pas, bersih; kuku pendek, **tanpa kuku palsu/cat kuku**, tanpa cincin, jam tangan, aksesori, jepit rambut, bulu mata palsu.",
-        "Urutan: sikat rambut → hairnet → topi → pakaian kerja (kancing/ritsleting rapat) → periksa di cermin.",
-        "Jangan membuka topi/masker atau menggulung lengan meski panas. Bersihkan debu dengan roller lengket atau air shower sebelum masuk.",
-        "Dilarang keluar area kerja memakai pakaian/topi/sepatu kerja; di toilet ganti alas kaki."
-       ]
+        "a. Pemakaian pakaian kerja: agar kotoran dan benda asing tidak terbawa serta mikroorganisme tidak menempel pada bahan, mesin, dan alat, pakai pakaian kerja dengan benar dengan memperhatikan hal berikut.",
+        "Pakaian kerja dipakai di ruang ganti.",
+        "Pakaian kerja, masker, hairnet, topi, sepatu, sarung tangan harus bersih dan sesuai ukuran sendiri.",
+        "Kuku selalu pendek. Dilarang masuk tempat kerja dengan kuku palsu atau cat kuku.",
+        "Dilarang masuk dengan cincin, gelang, jam tangan, aksesori (anting, kalung, tindik), jepit rambut, atau bulu mata palsu.",
+        "Dilarang membawa barang yang tidak diperlukan untuk bekerja."
+       ],
+       "s": 6
       },
       {
-       "h": "Cuci tangan"
+       "p": "Pastikan lewat cermin bahwa pakaian sudah benar: pakaian dalam tidak keluar, hidung tidak keluar dari masker, telinga dan rambut tidak keluar dari topi atau hairnet.",
+       "s": 7
+      },
+      {
+       "p": "Pakaian kerja umumnya dipakai dengan urutan berikut.",
+       "s": 8
+      },
+      {
+       "p": "a. Menyikat rambut",
+       "s": 9
+      },
+      {
+       "p": "Sikat rambut dengan baik.",
+       "s": 10
+      },
+      {
+       "p": "i. Hairnet: pakai hairnet.",
+       "s": 11
+      },
+      {
+       "p": "Rambut tidak boleh keluar dari hairnet.",
+       "s": 12
+      },
+      {
+       "p": "u. Topi",
+       "s": 13
+      },
+      {
+       "p": "Pakai topi dengan benar.",
+       "s": 14
+      },
+      {
+       "p": "e. Pakaian kerja: pakai pakaian kerja.",
+       "s": 15
+      },
+      {
+       "p": "Kancing dan ritsleting ditutup rapat.",
+       "s": 16
+      },
+      {
+       "p": "o. Pemeriksaan",
+       "s": 17
+      },
+      {
+       "p": "Terakhir, periksa apakah pakaian sudah benar.",
+       "s": 18
+      },
+      {
+       "p": "Pakaian kerja harus tetap dipakai dengan benar selama bekerja. Walau panas, tidak boleh melepas topi, menggulung lengan, atau melepas masker.",
+       "s": 19
+      },
+      {
+       "p": "Sebelum masuk tempat kerja, bersihkan rambut dan debu pada pakaian dengan **roller lengket** atau **air shower**.",
+       "s": 20
       },
       {
        "ul": [
-        "Kapan: sebelum masuk area kerja, tepat sebelum mulai kerja, setelah ke toilet, setelah menyentuh daging/ikan/telur mentah, sebelum menyentuh pangan langsung, saat pindah dari area terkontaminasi.",
-        "Cara: ① air mengalir, ② sabun (tangan, jari, pergelangan, sela jari, kuku) **±30 detik**, ③ bilas **±20 detik**, ④ keringkan dengan **kertas sekali pakai/air towel**, ⑤ semprot alkohol dan gosok."
-       ]
+        "i. Area dan pakaian kerja: jangan keluar dari tempat kerja dengan pakaian, topi, dan sepatu kerja. Jika kembali dengan pakaian itu, tanah, debu, serangga, dan mikroorganisme dari luar akan terbawa masuk."
+       ],
+       "s": 21
       },
       {
-       "h": "Sarung tangan, celemek, dan aturan"
+       "p": "Di toilet harus ganti dengan alas kaki khusus toilet.",
+       "s": 22
       },
       {
        "ul": [
-        "Cuci tangan sebelum memakai sarung tangan. **Ganti** bila ganti bahan baku (daging/ikan → sayur), setelah menyentuh karton/kontainer, setelah toilet/istirahat, saat menyentuh bahan yang sudah steril, bila robek, atau ganti jenis penataan.",
-        "Dilarang makan/minum/merokok, meludah, bersin/batuk dekat pangan di area kerja; jangan menyentuh rambut/wajah lalu bekerja; jangan lap tangan ke pakaian kerja.",
-        "Jangan membawa barang pribadi (jam, ponsel, rokok), dokumen berstaples/klip, pensil; **parfum** dilarang karena menutupi bau pangan rusak."
-       ]
+        "Rambut tidak keluar (hairnet dan topi)",
+        "Masker menutup hidung sampai dagu",
+        "Lengan dan ujung celana bisa dirapatkan, pakaian tanpa kancing dan saku",
+        "Sarung tangan pas ukuran; ganti jika robek atau kotor"
+       ],
+       "s": 23
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "h": "③ Cuci tangan",
+       "s": 24
+      },
+      {
+       "p": "Cuci tangan agar bahan dan makanan tidak tercemar mikroorganisme di tangan. Cuci tangan dilakukan pada saat berikut.",
+       "s": 25
+      },
+      {
+       "ul": [
+        "Sebelum masuk tempat kerja.",
+        "Tepat sebelum mulai bekerja.",
+        "Setelah dari toilet.",
+        "Setelah menyentuh daging, ikan, telur mentah, sebelum menyentuh makanan atau alat lain.",
+        "Sebelum pekerjaan yang menyentuh makanan langsung, seperti penataan.",
+        "Saat pindah dari area kotor ke area non-kotor."
+       ],
+       "s": 26
+      },
+      {
+       "p": "Cara cuci tangan yang benar",
+       "s": 27
+      },
+      {
+       "ul": [
+        "a. Bersihkan kotoran dengan air mengalir.",
+        "i. Pakai sabun, cuci tangan, jari, sampai pergelangan."
+       ],
+       "s": 28
+      },
+      {
+       "p": "Terutama sela jari, ujung jari, dan bawah kuku (sekitar 30 detik).",
+       "s": 29
+      },
+      {
+       "ul": [
+        "u. Bilas sabun sampai bersih dengan air mengalir (sekitar 20 detik).",
+        "e. Keringkan dengan tisu sekali pakai atau air towel.",
+        "o. Semprotkan alkohol disinfektan ke kedua tangan dan gosokkan merata."
+       ],
+       "s": 30
+      },
+      {
+       "h": "④ Pemakaian dan penggantian sarung tangan dan celemek",
+       "s": 31
+      },
+      {
+       "p": "Agar faktor bahaya tidak menempel dari pekerja ke bahan dan makanan, dipakai sarung tangan dan celemek. Demi kebersihan, sering dipakai jenis sekali pakai.",
+       "s": 32
+      },
+      {
+       "p": "Cuci tangan **sebelum** memakai sarung tangan.",
+       "s": 33
+      },
+      {
+       "p": "Ganti sarung tangan pada kondisi berikut, sambil memperhatikan pencemaran.",
+       "s": 34
+      },
+      {
+       "ul": [
+        "Saat ganti bahan yang ditangani, misalnya dari daging atau ikan ke sayur, agar faktor bahaya (patogen, alergen) tidak pindah.",
+        "Saat mulai produksi setelah menyentuh kardus atau wadah penerimaan bahan.",
+        "Saat masuk tempat kerja setelah dari toilet atau istirahat.",
+        "Saat akan menyentuh bahan yang sudah disterilkan.",
+        "Saat sarung tangan robek.",
+        "Saat pindah dari penataan satu makanan ke makanan lain."
+       ],
+       "s": 35
+      },
+      {
+       "h": "⑤ Hal yang harus dipatuhi pekerja",
+       "s": 36
+      },
+      {
+       "ul": [
+        "Sebelum bekerja, baca prosedur kerja dan pastikan pekerjaan apa dilakukan di mana. Periksa mesin dan alat apakah kotor atau rusak.",
+        "Di tempat kerja dilarang makan, minum, merokok, meludah. Jangan membuang ingus atau batuk di dekat makanan.",
+        "Jangan bekerja dengan tangan yang menyentuh rambut, mata, hidung, atau mulut. Jika tersentuh, cuci tangan lagi atau ganti sarung tangan.",
+        "Jangan mengelap tangan dengan pakaian kerja.",
+        "Jangan membawa barang pribadi yang tidak terkait pekerjaan (jam, ponsel, dompet,"
+       ],
+       "s": 37
+      },
+      {
+       "p": "foto, rokok, dan lain-lain) ke tempat kerja.",
+       "s": 38
+      },
+      {
+       "ul": [
+        "Jangan membawa dokumen berstaples atau berklip, pensil, atau pensil mekanik, karena staples, klip, dan isi pensil yang patah bisa menjadi benda asing."
+       ],
+       "s": 39
+      },
+      {
+       "p": "Bau bukan faktor bahaya, tetapi bau yang menempel merusak mutu makanan. Jadi benda berbau kuat seperti parfum tidak boleh dibawa. Jika memakai parfum, penurunan mutu bahan atau makanan bisa tidak tercium, sehingga ada pabrik yang melarang parfum.",
+       "s": 40
+      },
+      {
+       "p": "Ada pabrik yang memakai pakaian kerja tanpa saku agar pekerja tidak sengaja membawa barang yang tidak dipakai. Ada juga yang mencatat keluar-masuk tempat kerja atau memasang kamera di pintu dan gudang untuk memastikan pekerjaan dilakukan dengan benar.",
+       "s": 41
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
       {
-       "p": "{切|き}るなどのケガをすることがあります。そのようなときは{作業|さぎょう}を{続|つづ}けてはいけません。すぐに{作業|さぎょう}を{止|と}めて、{責任者|せきにんしゃ}へ{報告|ほうこく}しなければいけません。"
+       "h": "（３）{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}"
+      },
+      {
+       "p": "{作業者|さぎょうしゃ}は、{異物|いぶつ}の{原因|げんいん}になるもの、{食中毒|しょくちゅうどく}の{原因|げんいん}になる{病原性微生物|びょうげんせいびせいぶつ}を、{作業場|さぎょうじょう}に{持|も}ち{込|こ}んではいけません。また、{作業服|さぎょうふく}や{作業者|さぎょうしゃ}の{手指|てゆび}からの{交|こう}{差汚染|さおせん}（（２）{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理参照|えいせいかんりさんしょう}）を{防|ふせ}がなければいけません。そのために{必要|ひつよう}な{衛生管理|えいせいかんり}について、{説明|せつめい}します。"
+      },
+      {
+       "h": "①{健康|けんこう}チェック"
+      },
+      {
+       "p": "{作業|さぎょう}を{始|はじ}める{前|まえ}に、{下痢|げり}、{発熱|はつねつ}、{吐|は}き{気|け}などの{症状|しょうじょう}や{手指|てゆび}の{傷|きず}がないことを{確認|かくにん}します。これを「{健康|けんこう}チェック」と{言|い}います。これらの{症状|しょうじょう}などがある{人|ひと}は、{必|かなら}ず{責任者|せきにんしゃ}へ{報告|ほうこく}しなければいけません。{作業|さぎょう}を{始|はじ}めるときは{何|なに}も{症状|しょうじょう}がなかったのに、{作業中|さぎょうちゅう}にお{腹|なか}が{痛|いた}くなることや、{手指|てゆび}を{切|き}るなどのケガをすることがあります。そのようなときは{作業|さぎょう}を{続|つづ}けてはいけません。すぐに{作業|さぎょう}を{止|と}めて、{責任者|せきにんしゃ}へ{報告|ほうこく}しなければいけません。"
       },
       {
        "p": "{作業者|さぎょうしゃ}は、{職場|しょくば}で{決|き}まっている{定期的|ていきてき}な{健康診断|けんこうしんだん}や{検便|けんべん}を{受|う}けなければいけません。"
@@ -749,11 +1234,11 @@
       {
        "ul": [
         "ア．{作業服|さぎょうふく}などの{着用|ちゃくよう}{作業場|さぎょうじょう}に{汚|よご}れや{異物|いぶつ}を{持|も}ち{込|こ}まないようにするため、また、{微生物|びせいぶつ}を{原材料|げんざいりょう}や{機械|きかい}、{器具|きぐ}につけないため、{次|つぎ}の{点|てん}に{注意|ちゅうい}して、{作業服|さぎょうふく}などを{正|ただ}しく{着用|ちゃくよう}しなければいけません。",
-        "・…{作業服|さぎょうふく}は、{更衣室|こういしつ}で{着用|ちゃくよう}します。",
-        "・…{作業服|さぎょうふく}、マスク、ヘアーネット、{帽子|ぼうし}、{靴|くつ}、{手袋|てぶくろ}などは、すべて{自分|じぶん}のサイズに{合|あ}った{清潔|せいけつ}なものを{着用|ちゃくよう}しなければいけません。",
-        "・…{爪|つめ}は、いつも{短|みじか}く{切|き}っておきます。つけ{爪|つめ}やマニキュアなどをして{作業場|さぎょうじょう}に{入|はい}ってはいけません。",
-        "・…{指輪|ゆびわ}、{腕輪|うでわ}、{腕時計|うでどけい}、アクセサリー({例|たと}えばイヤリング、ネックレス、ピアス)、ヘアピン、つけまつげなどをして{作業場|さぎょうじょう}に{入|はい}ってはいけません。",
-        "・…{作業|さぎょう}に{必要|ひつよう}でないものを{作業場|さぎょうじょう}に{持|も}ち{込|こ}んではいけません。"
+        "{作業服|さぎょうふく}は、{更衣室|こういしつ}で{着用|ちゃくよう}します。",
+        "{作業服|さぎょうふく}、マスク、ヘアーネット、{帽子|ぼうし}、{靴|くつ}、{手袋|てぶくろ}などは、すべて{自分|じぶん}のサイズに{合|あ}った{清潔|せいけつ}なものを{着用|ちゃくよう}しなければいけません。",
+        "{爪|つめ}は、いつも{短|みじか}く{切|き}っておきます。つけ{爪|つめ}やマニキュアなどをして{作業場|さぎょうじょう}に{入|はい}ってはいけません。",
+        "{指輪|ゆびわ}、{腕輪|うでわ}、{腕時計|うでどけい}、アクセサリー({例|たと}えばイヤリング、ネックレス、ピアス)、ヘアピン、つけまつげなどをして{作業場|さぎょうじょう}に{入|はい}ってはいけません。",
+        "{作業|さぎょう}に{必要|ひつよう}でないものを{作業場|さぎょうじょう}に{持|も}ち{込|こ}んではいけません。"
        ]
       },
       {
@@ -799,9 +1284,6 @@
        "p": "{作業場|さぎょうじょう}に{入|はい}る{前|まえ}に、{粘着|ねんちゃく}ローラーやエアーシャワーで、{作業服|さぎょうふく}についている{髪|かみ}の{毛|け}やほこりを{取|と}ります。"
       },
       {
-       "p": "＜{粘着|ねんちゃく}ローラー＞ ＜エアーシャワー＞"
-      },
-      {
        "ul": [
         "イ．{区分衛生管理|くぶんえいせいかんり}と{作業服|さぎょうふく}{作業場|さぎょうじょう}で{使|つか}っている{作業服|さぎょうふく}、{帽子|ぼうし}や{靴|くつ}のまま{作業場|さぎょうじょう}の{外|そと}に{出|で}てはいけません。そのまま{作業場|さぎょうじょう}に{戻|もど}ると、{作業服|さぎょうふく}や{帽子|ぼうし}、{靴|くつ}についた{外|そと}の{土|つち}やほこり、{虫|むし}や{微生物|びせいぶつ}を{作業場|さぎょうじょう}の{中|なか}に{持|も}ち{込|こ}んでしまうからです。"
        ]
@@ -810,37 +1292,12 @@
        "p": "トイレでは、トイレ{用|よう}の{履物|はきもの}に{履|は}き{替|か}えなければいけません。"
       },
       {
-       "p": "{作|さ}{業|ぎょう}{服|ふく}"
-      },
-      {
-       "p": "ヘアーネットを{帽子|ぼうし}の{内側|うちがわ}に{着用|ちゃくよう}"
-      },
-      {
-       "p": "{襟|えり}は{髪|かみ}の{毛|け}や、ほこりが{付着|ふちゃく}しにくい{縦襟|たてえり}にする{上着|うわぎ}の{下|した}にはT…シャツなどボタンの{作業服|さぎょうふく}はポケット、ないものを{着用|ちゃくよう} ボタンのないものを{着用|ちゃくよう}"
-      },
-      {
-       "p": "{作業服|さぎょうふく}は{清潔|せいけつ}なものを{着用|ちゃくよう}"
-      },
-      {
-       "p": "{作業服|さぎょうふく}の{袖|そで}や{裾|すそ}は{上着|うわぎ}や{上着|うわぎ}の{下|した}に{着|き}ているゴムなどで{絞|しぼ}りが シャツなどの{端|はし}はあるものを{使用|しよう} ズボンの{中|なか}に{入|い}れる"
-      },
-      {
-       "p": "{清潔|せいけつ}な{履|は}き{物|もの}を{履|は}く"
-      },
-      {
-       "p": "（エプロン） （{腕|うで}カバー）作業服の上にエプロンと{腕|うで}カバーを{着|つ}けたところ"
-      },
-      {
-       "p": "{作業服|さぎょうふく}・{帽子|ぼうし}・マスクを{正|ただ}しく{着|つ}けるための{注意事項|ちゅういじこう}"
-      },
-      {
-       "p": "{手袋|てぶくろ}を{正|ただ}しく{着|つ}けるための{注意事項|ちゅういじこう}"
-      },
-      {
-       "p": "… ◎…{正|ただ}しい{着|つ}け{方|かた}… × まちがっている{着|つ}け{方|かた}"
-      },
-      {
-       "p": "…【{手|て}の{大|おお}きさに{合|あ}っている】… 【{手|て}の{大|おお}きさに{合|あ}っていない】… 【{破|やぶ}れや{汚|よご}れがある】"
+       "ul": [
+        "{髪|かみ}を{出|だ}さない（ヘアーネットと{帽子|ぼうし}）",
+        "マスクは{鼻|はな}からあごまで",
+        "そでとすそは{閉|し}まるもの、ボタンやポケットがない{服|ふく}",
+        "{手袋|てぶくろ}は{手|て}の{大|おお}きさに{合|あ}うもの。{破|やぶ}れ・{汚|よご}れがあれば{交換|こうかん}"
+       ]
       },
       {
        "h": "③{手洗|てあら}い"
@@ -850,12 +1307,12 @@
       },
       {
        "ul": [
-        "・{作業場|さぎょうじょう}に{入|はい}る{前|まえ}。",
-        "・{作業場|さぎょうじょう}で{作業|さぎょう}を{始|はじ}める{直前|ちょくぜん}。",
-        "・トイレのあと。",
-        "・{生|なま}の{肉|にく}、{魚|さかな}、{卵|たまご}などに{触|ふ}れたあとで、{他|ほか}の{食品|しょくひん}や{器具|きぐ}に{触|ふ}れる{前|まえ}。",
-        "・{盛|も}り{付|つ}けなど、{食品|しょくひん}に{直接触|ちょくせつふ}れる{作業|さぎょう}をする{前|まえ}。",
-        "・{汚染作業区域|おせんさぎょうくいき}から{非汚染作業区域|ひおせんさぎょうくいき}に{移動|いどう}するとき。"
+        "{作業場|さぎょうじょう}に{入|はい}る{前|まえ}。",
+        "{作業場|さぎょうじょう}で{作業|さぎょう}を{始|はじ}める{直前|ちょくぜん}。",
+        "トイレのあと。",
+        "{生|なま}の{肉|にく}、{魚|さかな}、{卵|たまご}などに{触|ふ}れたあとで、{他|ほか}の{食品|しょくひん}や{器具|きぐ}に{触|ふ}れる{前|まえ}。",
+        "{盛|も}り{付|つ}けなど、{食品|しょくひん}に{直接触|ちょくせつふ}れる{作業|さぎょう}をする{前|まえ}。",
+        "{汚染作業区域|おせんさぎょうくいき}から{非汚染作業区域|ひおせんさぎょうくいき}に{移動|いどう}するとき。"
        ]
       },
       {
@@ -868,11 +1325,11 @@
        ]
       },
       {
-       "p": "…{特|とく}に、{指|ゆび}の{間|あいだ}、{指|ゆび}の{先|さき}、{爪|つめ}の{中|なか}をよく{洗|あら}う。…（30{秒間程度|びょうかんていど}）"
+       "p": "{特|とく}に、{指|ゆび}の{間|あいだ}、{指|ゆび}の{先|さき}、{爪|つめ}の{中|なか}をよく{洗|あら}う。（30{秒間程度|びょうかんていど}）"
       },
       {
        "ul": [
-        "ウ．…{流水|りゅうすい}で、せっけんをよく{洗|あら}い{流|なが}す。…（20{秒間程度|びょうかんていど}）",
+        "ウ．…{流水|りゅうすい}で、せっけんをよく{洗|あら}い{流|なが}す。（20{秒間程度|びょうかんていど}）",
         "エ．…{使|つか}い{捨|す}てのペーパータオル…、またはエアータオルで、{手|て}を{乾|かわ}かす。",
         "オ．…{消毒用|しょうどくよう}アルコールを{両手|りょうて}に{噴|ふ}きつけ、{両手|りょうて}によくすりこむ。"
        ]
@@ -891,12 +1348,12 @@
       },
       {
        "ul": [
-        "・…{肉|にく}や{魚|さかな}を{調理|ちょうり}したあとで{野菜|やさい}を{調理|ちょうり}するときなど、{取|と}り{扱|あつか}う{原材料|げんざいりょう}をかえるとき。{先|さき}に{取|と}り{扱|あつか}った{原材料|げんざいりょう}の{危害要因|きがいよういん}（{病原性微生物|びょうげんせいびせいぶつ}やアレルギー{物質|ぶっしつ}）を{次|つぎ}の{原材料|げんざいりょう}につけないためです。",
-        "・…{原材料|げんざいりょう}の{受入|うけい}れのときに{段|だん}ボール{箱|ばこ}やコンテナなどに{触|ふ}れたあとで、{食品製造|しょくひんせいぞう}の{作業|さぎょう}を{始|はじ}めるとき。",
-        "・…トイレや、{休憩|きゅうけい}の{後|あと}、{作業場|さぎょうじょう}に{入|はい}るとき。",
-        "・…{殺菌済|さっきんず}み（{加熱調理|かねつちょうり}・{非加熱調理|ひかねつちょうり}）の{原材料|げんざいりょう}に{触|ふ}れるとき。",
-        "・…{着用|ちゃくよう}していた{手袋|てぶくろ}が{破|やぶ}れたとき。",
-        "・…ある{食品|しょくひん}の{盛|も}り{付|つ}け{作業|さぎょう}をしたあとに、{別|べつ}の{食品|しょくひん}の{盛|も}り{付|つ}け{作業|さぎょう}を{始|はじ}めるとき。"
+        "{肉|にく}や{魚|さかな}を{調理|ちょうり}したあとで{野菜|やさい}を{調理|ちょうり}するときなど、{取|と}り{扱|あつか}う{原材料|げんざいりょう}をかえるとき。{先|さき}に{取|と}り{扱|あつか}った{原材料|げんざいりょう}の{危害要因|きがいよういん}（{病原性微生物|びょうげんせいびせいぶつ}やアレルギー{物質|ぶっしつ}）を{次|つぎ}の{原材料|げんざいりょう}につけないためです。",
+        "{原材料|げんざいりょう}の{受入|うけい}れのときに{段|だん}ボール{箱|ばこ}やコンテナなどに{触|ふ}れたあとで、{食品製造|しょくひんせいぞう}の{作業|さぎょう}を{始|はじ}めるとき。",
+        "トイレや、{休憩|きゅうけい}の{後|あと}、{作業場|さぎょうじょう}に{入|はい}るとき。",
+        "{殺菌済|さっきんず}み（{加熱調理|かねつちょうり}・{非加熱調理|ひかねつちょうり}）の{原材料|げんざいりょう}に{触|ふ}れるとき。",
+        "{着用|ちゃくよう}していた{手袋|てぶくろ}が{破|やぶ}れたとき。",
+        "ある{食品|しょくひん}の{盛|も}り{付|つ}け{作業|さぎょう}をしたあとに、{別|べつ}の{食品|しょくひん}の{盛|も}り{付|つ}け{作業|さぎょう}を{始|はじ}めるとき。"
        ]
       },
       {
@@ -904,11 +1361,11 @@
       },
       {
        "ul": [
-        "・…{作業|さぎょう}の{前|まえ}に、{作業手順書|さぎょうてじゅんしょ}を{見|み}て、どこでどんな{作業|さぎょう}をするのか{確認|かくにん}します。{使|つか}う{機械|きかい}・{装置|そうち}・{器具|きぐ}などに{汚|よご}れや{不備|ふび}がないかを{確認|かくにん}します。",
-        "・…{作業場|さぎょうじょう}の{中|なか}で{何|なに}かを{食|た}べたり{飲|の}んだりしてはいけません。たばこを{吸|す}ってはいけません。たんや、つばを{吐|は}いてはいけません。{食品|しょくひん}の{近|ちか}くで{鼻|はな}をかんだり、{咳|せき}をしてはいけません。",
-        "・…{髪|かみ}の{毛|け}や{目|め}、{鼻|はな}、{口|くち}の{周|まわ}りを{触|さわ}った{手|て}で{作業|さぎょう}をしてはいけません。もし{触|さわ}ったときは、もう{一度手洗|いちどてあら}いをするか、{手袋|てぶくろ}を{交換|こうかん}します。",
-        "・…{作業服|さぎょうふく}で{手|て}を{拭|ふ}いてはいけません。",
-        "・…{作業場|さぎょうじょう}には{作業|さぎょう}に{関係|かんけい}のない{持|も}ち{物|もの}（{時計|とけい}、スマートフォン、{財布|さいふ}、"
+        "{作業|さぎょう}の{前|まえ}に、{作業手順書|さぎょうてじゅんしょ}を{見|み}て、どこでどんな{作業|さぎょう}をするのか{確認|かくにん}します。{使|つか}う{機械|きかい}・{装置|そうち}・{器具|きぐ}などに{汚|よご}れや{不備|ふび}がないかを{確認|かくにん}します。",
+        "{作業場|さぎょうじょう}の{中|なか}で{何|なに}かを{食|た}べたり{飲|の}んだりしてはいけません。たばこを{吸|す}ってはいけません。たんや、つばを{吐|は}いてはいけません。{食品|しょくひん}の{近|ちか}くで{鼻|はな}をかんだり、{咳|せき}をしてはいけません。",
+        "{髪|かみ}の{毛|け}や{目|め}、{鼻|はな}、{口|くち}の{周|まわ}りを{触|さわ}った{手|て}で{作業|さぎょう}をしてはいけません。もし{触|さわ}ったときは、もう{一度手洗|いちどてあら}いをするか、{手袋|てぶくろ}を{交換|こうかん}します。",
+        "{作業服|さぎょうふく}で{手|て}を{拭|ふ}いてはいけません。",
+        "{作業場|さぎょうじょう}には{作業|さぎょう}に{関係|かんけい}のない{持|も}ち{物|もの}（{時計|とけい}、スマートフォン、{財布|さいふ}、"
        ]
       },
       {
@@ -916,7 +1373,7 @@
       },
       {
        "ul": [
-        "・…{作業場|さぎょうじょう}には、ホチキスの{針|はり}やクリップがついた{書類|しょるい}、{鉛筆|えんぴつ}やシャープペンを{持|も}ち{込|こ}んではいけません。ホチキスの{針|はり}やクリップ、{鉛筆|えんぴつ}やシャープペンの{折|お}れた{芯|しん}が{異物混入|いぶつこんにゅう}の{原因|げんいん}になるからです。"
+        "{作業場|さぎょうじょう}には、ホチキスの{針|はり}やクリップがついた{書類|しょるい}、{鉛筆|えんぴつ}やシャープペンを{持|も}ち{込|こ}んではいけません。ホチキスの{針|はり}やクリップ、{鉛筆|えんぴつ}やシャープペンの{折|お}れた{芯|しん}が{異物混入|いぶつこんにゅう}の{原因|げんいん}になるからです。"
        ]
       },
       {
@@ -924,23 +1381,6 @@
       },
       {
        "p": "{食品製造工場|しょくひんせいぞうこうじょう}によっては、ポケットのない{作業服|さぎょうふく}を{着|き}ることにしています。これは、{作業|さぎょう}で{使|つか}わないものを{作業者|さぎょうしゃ}が{意図的|いとてき}に{作業場|さぎょうじょう}に{持|も}ち{込|こ}まないようにするためです。{作業|さぎょう}が{正|ただ}しくおこなわれていることを{確認|かくにん}するため、{作業場|さぎょうじょう}の{出入|でい}りを{記録|きろく}したり、{作業場|さぎょうじょう}の{出入|でい}り{口|ぐち}や{倉|そう}{庫|こ}にカメラを{置|お}いている{工場|こうじょう}もあります。"
-      },
-      {
-       "h": "（４）{原材料|げんざいりょう}・{食品|しょくひん}の{衛生管理|えいせいかんり}"
-      },
-      {
-       "p": "{安全|あんぜん}で{品質|ひんしつ}の{良|よ}い{食品|しょくひん}を{作|つく}るためには、{安全|あんぜん}で{品質|ひんしつ}の{良|よ}い{原材料|げんざいりょう}を{使|つか}うことと、{正|ただ}しく{製造方法|せいぞうほうほう}を{管理|かんり}することが{大切|たいせつ}です。"
-      },
-      {
-       "h": "①{原材料|げんざいりょう}の{受入|うけい}れ・{保管|ほかん}"
-      },
-      {
-       "ul": [
-        "ア．{原材料|げんざいりょう}の{受入|うけい}れ{原材料|げんざいりょう}を{外部|がいぶ}から{受入|うけい}れるときは、{注文|ちゅうもん}した{書類|しょるい}と{届|とど}いた{原材料|げんざいりょう}を{照|て}らし{合|あ}わせて、{正|ただ}しい{原材料|げんざいりょう}が{届|とど}いているかどうかを{確認|かくにん}（｢{受入検|うけいれけん}{査|さ}｣と{言|い}います。）します。"
-       ]
-      },
-      {
-       "p": "{原材料|げんざいりょう}の{見|み}た{目|め}や{臭|にお}い、{規格|きかく}（サイズや{入|い}り{数|すう}）、{包装状態|ほうそうじょうたい}、{期限|きげん}・{保存方法|ほぞんほうほう}の{表示|ひょうじ}、{品温|ひんおん}などを{確認|かくにん}します。{腐敗|ふはい}しているものや{包装|ほうそう}が{破|やぶ}"
       }
      ]
     },
@@ -948,9 +1388,16 @@
      "id": {
       "core": "Pekerja tidak boleh membawa kotoran, mikroba, atau benda asing ke area kerja.",
       "points": [
-       "Cuci tangan sabun ±30 detik, bilas ±20 detik.",
-       "Lapor bila diare, demam, mual, atau luka.",
-       "Ganti sarung tangan saat ganti bahan baku."
+       "**Cek kesehatan (健康チェック)** sebelum kerja: diare, demam, mual, luka di tangan. Bila ada → **lapor penanggung jawab**; bila muncul saat kerja → hentikan kerja dan lapor. Ikuti pemeriksaan kesehatan berkala dan tes tinja.",
+       "**Cek kesehatan dan pakaian kerja**: Pakaian kerja dipakai di **ruang ganti**; ukuran pas, bersih; kuku pendek, **tanpa kuku palsu/cat kuku**, tanpa cincin, jam tangan, aksesori, jepit rambut, bulu mata palsu.",
+       "**Cek kesehatan dan pakaian kerja**: Urutan: sikat rambut → hairnet → topi → pakaian kerja (kancing/ritsleting rapat) → periksa di cermin.",
+       "**Cek kesehatan dan pakaian kerja**: Jangan membuka topi/masker atau menggulung lengan meski panas. Bersihkan debu dengan roller lengket atau air shower sebelum masuk.",
+       "**Cek kesehatan dan pakaian kerja**: Dilarang keluar area kerja memakai pakaian/topi/sepatu kerja; di toilet ganti alas kaki.",
+       "**Cuci tangan**: Kapan: sebelum masuk area kerja, tepat sebelum mulai kerja, setelah ke toilet, setelah menyentuh daging/ikan/telur mentah, sebelum menyentuh pangan langsung, saat pindah dari area terkontaminasi.",
+       "**Cuci tangan**: Cara: ① air mengalir, ② sabun (tangan, jari, pergelangan, sela jari, kuku) **±30 detik**, ③ bilas **±20 detik**, ④ keringkan dengan **kertas sekali pakai/air towel**, ⑤ semprot alkohol dan gosok.",
+       "**Sarung tangan, celemek, dan aturan**: Cuci tangan sebelum memakai sarung tangan. **Ganti** bila ganti bahan baku (daging/ikan → sayur), setelah menyentuh karton/kontainer, setelah toilet/istirahat, saat menyentuh bahan yang sudah steril, bila robek, atau ganti jenis penataan.",
+       "**Sarung tangan, celemek, dan aturan**: Dilarang makan/minum/merokok, meludah, bersin/batuk dekat pangan di area kerja; jangan menyentuh rambut/wajah lalu bekerja; jangan lap tangan ke pakaian kerja.",
+       "**Sarung tangan, celemek, dan aturan**: Jangan membawa barang pribadi (jam, ponsel, rokok), dokumen berstaples/klip, pensil; **parfum** dilarang karena menutupi bau pangan rusak."
       ],
       "avoid": [
        "Memakai aksesori atau kuku palsu di area kerja."
@@ -961,15 +1408,11 @@
       ]
      },
      "jp": {
-      "core": "{切|き}るなどのケガをすることがあります。そのようなときは{作業|さぎょう}を{続|つづ}けてはいけません。すぐに{作業|さぎょう}を{止|と}めて、{責任者|せきにんしゃ}へ{報告|ほうこく}しなければいけません。",
+      "core": "{作業者|さぎょうしゃ}は{菌|きん}や{異物|いぶつ}を{持|も}ち{込|こ}まないようにします。",
       "points": [
-       "②{作業服|さぎょうふく}",
-       "ア．{作業服|さぎょうふく}などの{着用|ちゃくよう}{作業場|さぎょうじょう}に{汚|よご}れや{異物|いぶつ}を{持|も}ち{込|こ}まないようにするため、また、{微生物|びせいぶつ}を{原材料|げんざいりょう}や{機械|きかい}、{器具|きぐ}につけないため、{次|つぎ}の{点|てん}に{注意|ちゅうい}して、{作業服|さぎょうふく}などを{正|ただ}しく{着用|ちゃくよう}しなければいけません。",
-       "…{作業服|さぎょうふく}は、{更衣室|こういしつ}で{着用|ちゃくよう}します。",
-       "…{作業服|さぎょうふく}、マスク、ヘアーネット、{帽子|ぼうし}、{靴|くつ}、{手袋|てぶくろ}などは、すべて{自分|じぶん}のサイズに{合|あ}った{清潔|せいけつ}なものを{着用|ちゃくよう}しなければいけません。",
-       "イ．{区分衛生管理|くぶんえいせいかんり}と{作業服|さぎょうふく}{作業場|さぎょうじょう}で{使|つか}っている{作業服|さぎょうふく}、{帽子|ぼうし}や{靴|くつ}のまま{作業場|さぎょうじょう}の{外|そと}に{出|で}てはいけません。そのまま{作業場|さぎょうじょう}に{戻|もど}ると、{作業服|さぎょうふく}や{帽子|ぼうし}、{靴|くつ}についた{外|そと}の{土|つち}やほこり、{虫|むし}や{微生物|びせいぶつ}を{作業場|さぎょうじょう}の{中|なか}に{持|も}ち{込|こ}んでしまうからです。",
-       "③{手洗|てあら}い",
-       "{作業場|さぎょうじょう}に{入|はい}る{前|まえ}。"
+       "{体調|たいちょう}が{悪|わる}いときは{報告|ほうこく}",
+       "{服装|ふくそう}を{整|ととの}え、{髪|かみ}やほこりを{取|と}る",
+       "{手洗|てあら}いと{手袋|てぶくろ}の{交換|こうかん}を{忘|わす}れない"
       ]
      }
     }
@@ -988,63 +1431,333 @@
     "full": {
      "id": [
       {
-       "h": "Penerimaan dan penyimpanan"
+       "h": "(4) Manajemen keamanan bahan baku dan makanan",
+       "s": 0
+      },
+      {
+       "p": "Untuk membuat makanan yang aman dan bermutu, penting memakai bahan baku yang aman dan bermutu serta mengelola cara pembuatannya dengan benar.",
+       "s": 1
+      },
+      {
+       "h": "① Penerimaan dan penyimpanan bahan baku",
+       "s": 2
       },
       {
        "ul": [
-        "**Pemeriksaan penerimaan**: cocokkan dokumen pesanan, tampilan, bau, ukuran, kemasan, tanggal, cara simpan, suhu barang. **Tolak** bila busuk, kemasan rusak, lewat tanggal, atau penyimpanan salah.",
-        "Suhu simpan: beras ≤15°C; daging/produk daging ≤10°C; daging beku ≤ −15°C; ikan segar ≤5°C; hasil laut beku/makanan beku ≤ −18°C; telur utuh ≤10°C; telur cair ≤8°C; telur beku ≤ −18°C; sayur/buah segar sekitar 10°C; susu ≤10°C; mentega/keju ≤15°C.",
-        "Undang-undang: **freezer ≤ −15°C, kulkas ≤10°C**. Catat suhu tiap hari. Jangan menjejalkan kulkas penuh; jangan biarkan pintu terbuka."
-       ]
+        "a. Penerimaan: saat menerima bahan dari luar, cocokkan dokumen pesanan dengan barang yang datang untuk memastikan bahannya benar (disebut **“pemeriksaan penerimaan” 受入検査**)."
+       ],
+       "s": 3
       },
       {
-       "h": "Batas waktu"
+       "p": "Periksa tampilan, bau, spesifikasi (ukuran, jumlah), kondisi kemasan, label batas waktu dan cara penyimpanan, serta suhu barang. Barang yang busuk, kemasannya rusak, lewat 消費期限, atau cara simpannya tidak tepat **tidak boleh diterima**. Laporkan ke penanggung jawab untuk dikembalikan atau ditukar.",
+       "s": 4
       },
       {
-       "ul": [
-        "**使用期限**: batas pemakaian ditentukan pabrik pemakai. **賞味期限**: tanggal terbaik rasa (boleh dimakan tetapi pabrik umumnya tak memakai). **消費期限**: batas aman; setelah lewat **tidak boleh dipakai**.",
-        "**先入れ先出し (FIFO)**: yang masuk lebih dulu dipakai lebih dulu."
-       ]
+       "p": "Bahan yang wajib diperiksa diterima setelah dipastikan lulus pemeriksaan.",
+       "s": 5
       },
       {
-       "h": "Pembukaan kemasan dan penanganan awal"
-      },
-      {
-       "ul": [
-        "Buka kemasan agar potongan tidak jatuh ke produk: jangan memotong tempat sama dua kali, cocokkan potongan, hitung jumlah kemasan = jumlah potongan.",
-        "Pencairan: suhu ruang, kulkas, atau **air mengalir**; taruh di nampan agar **drip** tidak mengenai bahan lain; cek kantong tidak bocor.",
-        "Cuci bahan; sayur tanpa pemanasan disterilkan dengan bahan kimia. Buang bagian tak terpakai (akar, tunas, kulit, sisik); detektor sinar-X dapat memeriksa tulang daging."
-       ]
-      },
-      {
-       "h": "Pemanasan, pendinginan, bahan kimia"
+       "p": "Saat menerima bahan yang harus disimpan dingin atau beku, jangan dibiarkan lama di suhu ruang.",
+       "s": 6
       },
       {
        "ul": [
-        "**Pemanasan sterilisasi (加熱殺菌)** dikelola dengan **suhu tengah**: spora 120°C ≥4 menit; norovirus 85–90°C ≥90 detik; bakteri umum 75°C ≥1 menit.",
-        "**Pendinginan** segera: **30 menit sampai 20°C** atau **60 menit sampai 10°C** (udara 風冷 atau air 水冷).",
-        "**Sterilisasi bahan kimia**: natrium hipoklorit **200 ppm 5 menit** atau **100 ppm 10 menit**.",
-        "**Pembekuan** cepat agar tekstur baik."
-       ]
-      },
-      {
-       "h": "Pengisian, inspeksi, pengiriman"
+        "i. Penyimpanan: cara simpan berbeda menurut jenis bahan. Tiap bahan harus disimpan pada suhu yang ditentukan. Suhu simpan bahan utama sebagai berikut."
+       ],
+       "s": 7
       },
       {
        "ul": [
-        "Wadah dan kemasan bersih; jangan menyentuh mulut botol/tutup/sisi dalam kantong. Cetak tanggal dengan benar dan **cek oleh orang kedua**.",
-        "**Detektor logam**: cek dengan **test piece** sebelum dan sesudah produksi; bila tak berfungsi lapor. **Detektor sinar-X** menemukan batu, kaca (plastik sulit).",
-        "**Uji mikroorganisme**: jumlah bakteri umum, E. coli, koliform (kadang Staphylococcus, Salmonella, Campylobacter).",
-        "Simpan **sampel produk**; pengiriman FIFO pada suhu yang ditetapkan."
-       ]
+        "Beras: 15℃ atau kurang",
+        "Daging dan produk daging: 10℃ atau kurang",
+        "Daging beku: −15℃ atau kurang",
+        "Hasil laut segar: 5℃ atau kurang",
+        "Produk laut beku dan makanan beku: −18℃ atau kurang",
+        "Telur bercangkang: 10℃ atau kurang / telur cair: 8℃ atau kurang / telur beku: −18℃ atau kurang",
+        "Sayur dan buah: sekitar 10℃"
+       ],
+       "s": 8
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "(Catatan 1) Disimpan pada suhu ruang di tempat kering.",
+       "s": 9
+      },
+      {
+       "p": "(Catatan 2) Sebagian sayur potong dalam wadah mencantumkan suhu simpan sendiri.",
+       "s": 10
+      },
+      {
+       "p": "Jangan menjejalkan bahan ke kulkas tanpa celah, karena udara dingin tidak bisa berputar. Sebaliknya freezer yang diisi makanan beku 80–90% saling mendinginkan dan hemat listrik. Jangan membiarkan pintu kulkas atau freezer terbuka karena suhu rendah tidak terjaga.",
+       "s": 11
+      },
+      {
+       "p": "Suhu freezer dan kulkas diukur berkala setiap hari untuk memastikan tepat, lalu hasilnya dicatat.",
+       "s": 12
+      },
+      {
+       "p": "Undang-Undang Sanitasi Pangan menetapkan freezer **−15℃ atau kurang**, kulkas **10℃ atau kurang**.",
+       "s": 13
+      },
+      {
+       "p": "Rak dan lantai di dalam kulkas dan freezer dibersihkan berkala.",
+       "s": 14
+      },
+      {
+       "ul": [
+        "u. Batas pemakaian, batas enak dimakan, batas konsumsi: **使用期限** adalah hari terakhir bahan boleh dipakai."
+       ],
+       "s": 15
+      },
+      {
+       "p": "Bahan yang lewat 使用期限 tidak boleh dipakai. 使用期限 ditentukan untuk tiap bahan oleh **pabrik yang memakai** bahan itu.",
+       "s": 16
+      },
+      {
+       "p": "Pada bahan olahan dalam wadah atau kantong tercantum “賞味期限” atau “消費期限”. Keduanya dicantumkan oleh **perusahaan yang membuat** bahan itu.",
+       "s": 17
+      },
+      {
+       "p": "**賞味期限**: hari terakhir makanan olahan yang belum dibuka, disimpan sesuai syarat, masih enak dimakan. Setelah lewat masih bisa dimakan, tetapi pabrik makanan umumnya tidak memakainya.",
+       "s": 18
+      },
+      {
+       "p": "**消費期限**: hari terakhir makanan olahan yang belum dibuka, disimpan sesuai syarat, boleh dimakan atau dipakai. Yang sudah lewat berisiko tinggi menyebabkan keracunan, jadi **sama sekali tidak dipakai**.",
+       "s": 19
+      },
+      {
+       "p": "Bahan yang lebih dulu dikirim (diterima) dipakai lebih dulu.",
+       "s": 20
+      },
+      {
+       "p": "Ini disebut **“先入れ、先出し” (masuk dulu, keluar dulu / FIFO)**, karena yang datang lebih dulu umumnya lebih dulu jatuh tempo.",
+       "s": 21
+      },
+      {
+       "h": "② Pembukaan kemasan dan penanganan awal",
+       "s": 22
+      },
+      {
+       "ul": [
+        "a. Pembukaan: buka dengan hati-hati agar bahan kemasan (kardus, kertas kraft, keranjang plastik sayur, plastik pembungkus daging beku) tidak masuk ke produk."
+       ],
+       "s": 23
+      },
+      {
+       "p": "(※) Cara agar potongan kantong atau wadah tidak masuk ke makanan:",
+       "s": 24
+      },
+      {
+       "ul": [
+        "Jangan memotong tempat yang sama dua kali atau lebih.",
+        "Pastikan bekas potongan dan potongannya cocok.",
+        "Pastikan jumlah kantong yang dibuka sama dengan jumlah potongan.",
+        "i. Penanganan awal",
+        "○ Pencairan dan penghangatan: bahan beku bisa dicairkan pada suhu ruang (自然解凍), di kulkas (冷蔵庫解凍), atau dengan air mengalir (流水解凍)."
+       ],
+       "s": 25
+      },
+      {
+       "p": "Agar cairan dari daging atau ikan (**drip**) tidak mengenai makanan lain, cairkan dalam nampan. Bisa juga di nampan berlubang pada rak pencair sehingga drip langsung ke saluran.",
+       "s": 26
+      },
+      {
+       "p": "Pada pencairan dengan air mengalir, pastikan kantong tertutup tidak berlubang atau robek agar bahan tidak hanyut. Jika berlubang, pindahkan ke kantong lain, tutup rapat, baru cairkan.",
+       "s": 27
+      },
+      {
+       "p": "Lemak padat atau bahan pasta keras dihangatkan agar lunak dan mudah dikeluarkan. Penghangatan berlebihan menurunkan mutu, jadi harus diawasi.",
+       "s": 28
+      },
+      {
+       "ul": [
+        "○ Pencucian: banyak bahan dicuci air untuk menghilangkan benda asing dan kotoran; hasil laut dan rumput laut kadang dengan air garam berkonsentrasi tepat. Bahan tanpa pemanasan seperti salad sayur disterilkan dengan bahan kimia.",
+        "○ Sortir, pisah, potong: bahan yang tidak dipakai (kotor, warna, kekerasan, atau bau tidak biasa) dan bagian yang dibuang (akar, tunas, kulit sayur; sisik dan sirip ikan) dibuang dengan pasti agar tidak terpakai."
+       ],
+       "s": 29
+      },
+      {
+       "p": "Saat memakai daging mentah, kadang tulang yang tertinggal diperiksa dengan detektor sinar-X. Jika ditemukan, bagian itu dibuang.",
+       "s": 30
+      },
+      {
+       "h": "③ Manajemen keamanan proses produksi",
+       "s": 31
+      },
+      {
+       "p": "a. Pencucian peralatan produksi: peralatan untuk memotong, mencampur, memanaskan, mencetak harus sudah dicuci dan bersih. Jika ada air tersisa di alat atau pipa, air itu mungkin tercemar mikroorganisme, jadi cuci lagi atau alirkan air (panas) untuk membuangnya.",
+       "s": 32
+      },
+      {
+       "p": "Setelah memproduksi makanan beralergen, cuci peralatan dengan teliti agar alergen tidak tertinggal. Kadang makanan beralergen diproduksi di akhir hari lalu dicuci dengan teliti.",
+       "s": 33
+      },
+      {
+       "ul": [
+        "i. Sterilisasi pemanasan: memanaskan membuat bahan mudah dimakan, mudah dicerna, dan lebih enak. Pemanasan yang tepat juga menghilangkan faktor bahaya biologis. Ini disebut **“加熱殺菌”**."
+       ],
+       "s": 34
+      },
+      {
+       "p": "Ada mikroorganisme tahan panas seperti bakteri pembentuk spora (※) yang tidak mati di atas 100℃. Jadi suhu dan waktu pemanasan harus ditetapkan dengan tepat.",
+       "s": 35
+      },
+      {
+       "p": "(※) Bakteri pembentuk spora: Bacillus cereus, Clostridium perfringens, Clostridium botulinum.",
+       "s": 36
+      },
+      {
+       "ul": [
+        "Bakteri berspora: suhu pusat 120℃ selama 4 menit atau lebih",
+        "Norovirus: 85–90℃ selama 90 detik atau lebih",
+        "Bakteri keracunan umum: 75℃ selama 1 menit atau lebih"
+       ],
+       "s": 37
+      },
+      {
+       "p": "Sterilisasi pemanasan dikelola berdasarkan **suhu pusat (中心温度)** bahan.",
+       "s": 38
+      },
+      {
+       "p": "u. Pendinginan setelah sterilisasi: banyak patogen mati oleh pemanasan, tetapi ada yang jumlahnya hanya berkurang dan sebagian bertahan. Di antaranya ada yang bertambah saat makanan mendingin perlahan lalu menyebabkan keracunan. Jadi makanan matang harus **segera didinginkan**.",
+       "s": 39
+      },
+      {
+       "p": "Konkretnya: turunkan suhu pusat sampai **20℃ dalam 30 menit**, atau sampai **10℃ dalam 60 menit** setelah pemanasan selesai.",
+       "s": 40
+      },
+      {
+       "p": "Cara pendinginan: dengan angin (**風冷**) atau dengan air dingin (**水冷**).",
+       "s": 41
+      },
+      {
+       "p": "Mendinginkan segera juga penting agar rasa makanan tidak rusak.",
+       "s": 42
+      },
+      {
+       "ul": [
+        "e. Sterilisasi dengan bahan kimia: makanan yang tidak dipanaskan kadang disterilkan dengan bahan kimia (薬剤を使う殺菌)."
+       ],
+       "s": 43
+      },
+      {
+       "p": "Yang penting konsentrasi dan lama perlakuan.",
+       "s": 44
+      },
+      {
+       "p": "Konkretnya: natrium hipoklorit **200 ppm selama 5 menit**, atau **100 ppm selama 10 menit**.",
+       "s": 45
+      },
+      {
+       "ul": [
+        "o. Pembekuan: mendinginkan makanan segar atau olahan sampai beku agar lebih awet. Alat untuk membekukan dan menyimpan makanan beku adalah freezer."
+       ],
+       "s": 46
+      },
+      {
+       "p": "Jika dibekukan perlahan, tekstur dan rasa menjadi buruk. Agar tetap enak, perlu pembekuan cepat dalam waktu singkat.",
+       "s": 47
+      },
+      {
+       "h": "④ Pengisian, pengemasan, pemeriksaan",
+       "s": 48
+      },
+      {
+       "p": "Makanan yang faktor bahayanya sudah cukup berkurang diisi ke wadah bersih atau dikemas, agar faktor bahaya dari luar tidak masuk. Botol, tutup, kantong, dan bahan kemasan harus bersih. Jangan menyentuh mulut botol, tutup, dan bagian dalam kantong.",
+       "s": 49
+      },
+      {
+       "p": "Pada wadah dan kemasan produk dicetak 賞味期限 atau 消費期限 dengan benar.",
+       "s": 50
+      },
+      {
+       "p": "Salah cetak angka tanggal sering terjadi. Perlu cara seperti orang lain memeriksa setelan mesin cetak dan hasil cetakannya.",
+       "s": 51
+      },
+      {
+       "p": "Kadang diperiksa apakah kemasan berlubang kecil sehingga udara bocor atau masuk, atau isinya bocor.",
+       "s": 52
+      },
+      {
+       "ul": [
+        "a. Detektor logam: jika logam mungkin tercampur, makanan diperiksa dengan detektor logam."
+       ],
+       "s": 53
+      },
+      {
+       "p": "Karena di antara benda asing keras, logam bisa ditemukan dengan alat ini.",
+       "s": 54
+      },
+      {
+       "p": "(Foto: Ishida) Yang penting: **pastikan dengan test piece** bahwa logam terdeteksi dengan benar sebelum mulai memeriksa. Saat produksi selesai, pastikan lagi dengan test piece bahwa alat masih berfungsi sampai akhir. Ukuran test piece ditentukan tiap pabrik.",
+       "s": 55
+      },
+      {
+       "p": "Jika detektor tidak berfungsi normal, segera lapor ke penanggung jawab, karena makanan yang dibuat sejak terakhir dipastikan normal mungkin mengandung logam.",
+       "s": 56
+      },
+      {
+       "ul": [
+        "i. Detektor benda asing sinar-X: bisa mendeteksi benda asing keras yang tidak terdeteksi detektor logam, seperti batu dan kaca. Kadang dipakai untuk pemeriksaan bahan masuk, serta memeriksa jumlah kurang atau bentuk cacat."
+       ],
+       "s": 57
+      },
+      {
+       "p": "**Plastik sulit dideteksi sinar-X**, jadi jangan bergantung pada alat; cegah plastik dari mesin dan fasilitas masuk ke makanan.",
+       "s": 58
+      },
+      {
+       "p": "(Foto: Ishida)",
+       "s": 59
+      },
+      {
+       "ul": [
+        "u. Pemeriksaan mikroorganisme: makanan yang wajib diperiksa menurut hukum diperiksa dengan metode dan item yang ditentukan. Pemeriksaan sukarela umumnya memeriksa angka lempeng total, E. coli, dan koliform; kadang juga Staphylococcus aureus, Salmonella, dan Campylobacter."
+       ],
+       "s": 60
+      },
+      {
+       "h": "⑤ Penyimpanan, pengiriman, distribusi",
+       "s": 61
+      },
+      {
+       "p": "Makanan yang lulus disimpan di gudang produk sampai dikirim. Syarat penyimpanan seperti suhu berbeda tiap makanan.",
+       "s": 62
+      },
+      {
+       "p": "a. Penyimpanan sampel: jika ada keluhan atas produk, perlu diperiksa apakah produk yang dibuat pada waktu sama bermasalah. Karena itu sebagian produk diambil sebagai sampel dan disimpan.",
+       "s": 63
+      },
+      {
+       "ul": [
+        "i. Pengiriman: yang lebih dulu masuk gudang dikirim lebih dulu (FIFO juga)."
+       ],
+       "s": 64
+      },
+      {
+       "p": "Diangkut pada suhu yang ditentukan tiap makanan agar mutu tidak turun selama perjalanan.",
+       "s": 65
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
       {
-       "p": "れているもの、{消費期限|しょうひきげん}が{過|す}ぎているもの、{保存方法|ほぞんほうほう}が{適切|てきせつ}でないものは、{受入|うけい}れてはいけません。{責任者|せきにんしゃ}に{報告|ほうこく}し、{返品|へんぴん}や{交換|こうかん}などをします。"
+       "h": "（４）{原材料|げんざいりょう}・{食品|しょくひん}の{衛生管理|えいせいかんり}"
+      },
+      {
+       "p": "{安全|あんぜん}で{品質|ひんしつ}の{良|よ}い{食品|しょくひん}を{作|つく}るためには、{安全|あんぜん}で{品質|ひんしつ}の{良|よ}い{原材料|げんざいりょう}を{使|つか}うことと、{正|ただ}しく{製造方法|せいぞうほうほう}を{管理|かんり}することが{大切|たいせつ}です。"
+      },
+      {
+       "h": "①{原材料|げんざいりょう}の{受入|うけい}れ・{保管|ほかん}"
+      },
+      {
+       "ul": [
+        "ア．{原材料|げんざいりょう}の{受入|うけい}れ{原材料|げんざいりょう}を{外部|がいぶ}から{受入|うけい}れるときは、{注文|ちゅうもん}した{書類|しょるい}と{届|とど}いた{原材料|げんざいりょう}を{照|て}らし{合|あ}わせて、{正|ただ}しい{原材料|げんざいりょう}が{届|とど}いているかどうかを{確認|かくにん}（｢{受入検|うけいれけん}{査|さ}｣と{言|い}います。）します。"
+       ]
+      },
+      {
+       "p": "{原材料|げんざいりょう}の{見|み}た{目|め}や{臭|にお}い、{規格|きかく}（サイズや{入|い}り{数|すう}）、{包装状態|ほうそうじょうたい}、{期限|きげん}・{保存方法|ほぞんほうほう}の{表示|ひょうじ}、{品温|ひんおん}などを{確認|かくにん}します。{腐敗|ふはい}しているものや{包装|ほうそう}が{破|やぶ}れているもの、{消費期限|しょうひきげん}が{過|す}ぎているもの、{保存方法|ほぞんほうほう}が{適切|てきせつ}でないものは、{受入|うけい}れてはいけません。{責任者|せきにんしゃ}に{報告|ほうこく}し、{返品|へんぴん}や{交換|こうかん}などをします。"
       },
       {
        "p": "{受入検査|うけいれけんさ}をすることになっている{原材料|げんざいりょう}は、{検査|けんさ}に{合格|ごうかく}をしたことを{確認|かくにん}して{受入|うけい}れます。"
@@ -1058,10 +1771,15 @@
        ]
       },
       {
-       "p": "{原材料|げんざいりょう}の{種類|しゅるい}{温度|おんど}{米穀類|べいこくるい}（コメ） 15℃{以下|いか}{穀類加工品|こくるいかこうひん}（{小麦粉|こむぎこ}、デンプン）{室温|しつおん}（{注|ちゅう}１）"
-      },
-      {
-       "p": "{調味料|ちょうみりょう}（{砂糖|さとう}、{食塩|しょくえん}、みそ、しょう{油|ゆ}、ソース、{食酢|しょくす}）{室温|しつおん}{食肉|しょくにく} 10℃{以下|いか}{食肉製品|しょくにくせいひん}（ハム・ソーセージ・ベーコン） 10℃{以下|いか}{冷凍食肉|れいとうしょくにく} -15℃{以下|いか}{冷凍食肉製品|れいとうしょくにくせいひん} -15℃{以下|いか}ゆでだこ 10℃{以下|いか}{生鮮魚介類|せいせんぎょかいるい} 5℃{以下|いか}{冷凍水産物|れいとうすいさんぶつ} -18℃{以下|いか}{冷凍食品|れいとうしょくひん} -18℃{以下|いか}{液状油脂|えきじょうゆし}{室温|しつおん}{固形油脂|こけいゆし}（ラード、マーガリン、ショートニング） 10℃{以下|いか}{殻付|からつ}き{卵|たまご} 10℃{以下|いか}{液卵|えきらん} 8℃{以下|いか}{凍結卵|とうけつらん} -18℃{以下|いか}{生鮮果実|せいせんかじつ}・{野菜|やさい}（{注|ちゅう}２） 10℃{前後|ぜんご}{乳|にゅう}・{濃縮乳|のうしゅくにゅう}・{脱脂乳|だっしにゅう}・クリーム 10℃{以下|いか}バター・チーズ・{練乳|れんにゅう} 15℃{以下|いか}"
+       "ul": [
+        "{米|こめ}：15℃{以下|いか}",
+        "{食肉|しょくにく}・{食肉製品|しょくにくせいひん}：10℃{以下|いか}",
+        "{冷凍食肉|れいとうしょくにく}：−15℃{以下|いか}",
+        "{生鮮魚介類|せいせんぎょかいるい}：5℃{以下|いか}",
+        "{冷凍水産物|れいとうすいさんぶつ}・{冷凍食品|れいとうしょくひん}：−18℃{以下|いか}",
+        "{殻付|からつ}き{卵|たまご}：10℃{以下|いか}／{液卵|えきらん}：8℃{以下|いか}／{凍結卵|とうけつらん}：−18℃{以下|いか}",
+        "{野菜|やさい}・{果物|くだもの}：10℃{前後|ぜんご}"
+       ]
       },
       {
        "p": "（{注|ちゅう}１）{室温|しつおん}で{乾燥|かんそう}した{場所|ばしょ}で{保管|ほかん}します。"
@@ -1117,9 +1835,9 @@
       },
       {
        "ul": [
-        "・{同|おな}じ{場所|ばしょ}を２{回以上切|かいいじょうき}らないようにします。",
-        "・{切|き}れ{口|くち}と{切|き}れ{端|はし}が{合|あ}っていることを{確認|かくにん}する。",
-        "・{開封|かいふう}した{袋|ふくろ}や{容器|ようき}の{数|かず}と{切|き}れ{端|はし}の{数|かず}が{同|おな}じであることを{確認|かくにん}する。",
+        "{同|おな}じ{場所|ばしょ}を２{回以上切|かいいじょうき}らないようにします。",
+        "{切|き}れ{口|くち}と{切|き}れ{端|はし}が{合|あ}っていることを{確認|かくにん}する。",
+        "{開封|かいふう}した{袋|ふくろ}や{容器|ようき}の{数|かず}と{切|き}れ{端|はし}の{数|かず}が{同|おな}じであることを{確認|かくにん}する。",
         "イ．{下処理|したしょり}",
         "○…{解凍|かいとう}・{加温|かおん}{冷凍|れいとう}の{原材料|げんざいりょう}の{解凍|かいとう}の{方法|ほうほう}には、{室温|しつおん}で{解凍|かいとう}する{場合|ばあい}（「{自然解凍|しぜんかいとう}」と{言|い}います。）、{冷蔵庫|れいぞうこ}で{解凍|かいとう}する{場合|ばあい}（「{冷蔵庫解凍|れいぞうこかいとう}」と{言|い}います。）と、{水道|すいどう}などから{流|なが}れる{水|みず}（「{流水|りゅうすい}」と{言|い}います。）をあてて{解凍|かいとう}する{場合|ばあい}（「{流水解凍|りゅうすいかいとう}」と{言|い}います。）があります。"
        ]
@@ -1143,15 +1861,10 @@
        "p": "{生|なま}の{肉|にく}を{使|つか}うとき、Ｘ{線異物検出機|せんいぶつけんしゅつき}で{肉|にく}の{中|なか}に{骨|ほね}が{残|のこ}っていないかを{調|しら}べることがあります。{骨|ほね}が{見|み}つかったときは、その{部分|ぶぶん}を{取|と}り{除|のぞ}きます。"
       },
       {
-       "h": "③…{製造工程|せいぞうこうてい}の{衛生管理|えいせいかんり}"
+       "h": "③{製造工程|せいぞうこうてい}の{衛生管理|えいせいかんり}"
       },
       {
-       "ul": [
-        "ア．{製造設備|せいぞうせつび}の{洗浄|せんじょう}{細断|さいだん}、{混合|こんごう}、{加熱|かねつ}、{成型|せいけい}など、{食品|しょくひん}の{製造|せいぞう}に{使|つか}う{設備|せつび}は、{洗浄|せんじょう}されていて{清潔|せいけつ}でなければいけません。{製造設備|せいぞうせつび}や{製造設備|せいぞうせつび}につながる{配管|はいかん}に{水|みず}が{残|のこ}っている{場合|ばあい}は、その{水|みず}が{微生物|びせいぶつ}で{汚染|おせん}されているかもしれない"
-       ]
-      },
-      {
-       "p": "ので、もう{一度|いちど}、{製造設備|せいぞうせつび}を{洗浄|せんじょう}するか、お{湯|ゆ}や{水|みず}で{配管|はいかん}に{残|のこ}っていた{水|みず}を{流|なが}し{出|だ}します。"
+       "p": "ア．{製造設備|せいぞうせつび}の{洗浄|せんじょう}{細断|さいだん}、{混合|こんごう}、{加熱|かねつ}、{成型|せいけい}など、{食品|しょくひん}の{製造|せいぞう}に{使|つか}う{設備|せつび}は、{洗浄|せんじょう}されていて{清潔|せいけつ}でなければいけません。{製造設備|せいぞうせつび}や{製造設備|せいぞうせつび}につながる{配管|はいかん}に{水|みず}が{残|のこ}っている{場合|ばあい}は、その{水|みず}が{微生物|びせいぶつ}で{汚染|おせん}されているかもしれないので、もう{一度|いちど}、{製造設備|せいぞうせつび}を{洗浄|せんじょう}するか、お{湯|ゆ}や{水|みず}で{配管|はいかん}に{残|のこ}っていた{水|みず}を{流|なが}し{出|だ}します。"
       },
       {
        "p": "アレルギー{物質|ぶっしつ}を{含|ふく}む{食品|しょくひん}を{製造|せいぞう}した{場合|ばあい}、{設備|せつび}にアレルギー{物質|ぶっしつ}が{残|のこ}らないよう、{製造|せいぞう}に{使|つか}った{設備|せつび}の{洗浄|せんじょう}をていねいにおこないます。アレルギー{物質|ぶっしつ}を{含|ふく}む{食品|しょくひん}は、{一日|いちにち}の{終|お}わりに{製造|せいぞう}して、その{後|あと}で、ていねいに{洗浄|せんじょう}することもあります。"
@@ -1168,15 +1881,17 @@
        "p": "（※）セレウス{菌|きん}、ウェルシュ{菌|きん}、ボツリヌス{菌|きん}のように{芽胞|がほう}をつくる{細菌|さいきん}。"
       },
       {
-       "p": "＜{微生物|びせいぶつ}を{殺|ころ}す{加熱温度|かねつおんど}と{時間|じかん}の{例|れい}＞セレウス{菌|きん}などの{芽胞菌|がほうきん}{中心温度|ちゅうしんおんど}…120℃ ４{分間以上|ぷんかんいじょう}ノロウイルス{中心温度|ちゅうしんおんど}…85℃～90℃ 90{秒間以上|びょうかんいじょう}{一般的|いっぱんてき}な{食中毒菌|しょくちゅうどくきん}{中心温度|ちゅうしんおんど}…75℃ １{分間以上|ぷんかんいじょう}{加熱殺菌|かねつさっきん}は、{原材料|げんざいりょう}の{中心温度|ちゅうしんおんど}で{管理|かんり}することが{必要|ひつよう}です。{肉|にく}のかたまりなど{大|おお}きな{原材料|げんざいりょう}の{加熱|かねつ}では、{必|かなら}ず{中心温度|ちゅうしんおんど}を{確|たし}かめます。"
-      },
-      {
        "ul": [
-        "ウ．{加熱殺菌|かねつさっきん}した{後|あと}の{冷却|れいきゃく}{多|おお}くの{病原性微生物|びょうげんせいびせいぶつ}は、{加熱殺菌|かねつさっきん}でやっつける（{殺|ころ}す）ことができます。しかし、{病原性微生物|びょうげんせいびせいぶつ}の{中|なか}には、{加熱|かねつ}して{数|かず}を{少|すく}なくすることがで"
+        "{芽胞菌|がほうきん}：{中心温度|ちゅうしんおんど}120℃で4{分|ぷん}{以上|いじょう}",
+        "ノロウイルス：85〜90℃で90{秒|びょう}{以上|いじょう}",
+        "{一般的|いっぱんてき}な{食中毒菌|しょくちゅうどくきん}：75℃で1{分|ぷん}{以上|いじょう}"
        ]
       },
       {
-       "p": "きても、{全部|ぜんぶ}やっつける（{殺|ころ}す）ことができないで、{少|すこ}し{生|い}き{残|のこ}ってしまうものがいます。その{中|なか}には、{加熱|かねつ}した{食品|しょくひん}がゆっくり{冷|ひ}える{間|あいだ}にその{食品|しょくひん}の{中|なか}で{増|ふ}えて{食中毒|しょくちゅうどく}の{原因|げんいん}となるものがいます。このため、{加|か}{熱調理|ねつちょうり}を{終|お}わった{食品|しょくひん}は、すぐに{冷|ひ}やすことが{重要|じゅうよう}です。"
+       "p": "{加熱殺菌|かねつさっきん}は、{原材料|げんざいりょう}の{中心温度|ちゅうしんおんど}で{管理|かんり}します。"
+      },
+      {
+       "p": "ウ．{加熱殺菌|かねつさっきん}した{後|あと}の{冷却|れいきゃく}{多|おお}くの{病原性微生物|びょうげんせいびせいぶつ}は、{加熱殺菌|かねつさっきん}でやっつける（{殺|ころ}す）ことができます。しかし、{病原性微生物|びょうげんせいびせいぶつ}の{中|なか}には、{加熱|かねつ}して{数|かず}を{少|すく}なくすることができても、{全部|ぜんぶ}やっつける（{殺|ころ}す）ことができないで、{少|すこ}し{生|い}き{残|のこ}ってしまうものがいます。その{中|なか}には、{加熱|かねつ}した{食品|しょくひん}がゆっくり{冷|ひ}える{間|あいだ}にその{食品|しょくひん}の{中|なか}で{増|ふ}えて{食中毒|しょくちゅうどく}の{原因|げんいん}となるものがいます。このため、{加|か}{熱調理|ねつちょうり}を{終|お}わった{食品|しょくひん}は、すぐに{冷|ひ}やすことが{重要|じゅうよう}です。"
       },
       {
        "p": "{具体的|ぐたいてき}には、{加熱|かねつ}が{終|おわ}わってから30{分間以内|ぷんかんいない}に{中心温度|ちゅうしんおんど}を20℃まで{下|さ}げるか、60{分間以内|ぷんかんいない}に{中心温度|ちゅうしんおんど}を10℃まで{下|さ}げることが{必要|ひつよう}です。"
@@ -1258,12 +1973,7 @@
        "p": "{検査|けんさ}に{合格|ごうかく}した{食品|しょくひん}は、{出荷|しゅっか}まで{製品倉庫|せいひんそうこ}に{保管|ほかん}します。{保管温度|ほかんおんど}などの{保管条件|ほかんじょうけん}は{食品|しょくひん}ごとに{決|き}まっています。"
       },
       {
-       "ul": [
-        "ア．{製品|せいひん}サンプルの{保管|ほかん}{出荷|しゅっか}した{製品|せいひん}にクレームが{来|き}た{場合|ばあい}、{同|おな}じ{時期|じき}に{製造|せいぞう}した{製品|せいひん}に{同|おな}じ"
-       ]
-      },
-      {
-       "p": "ような{問題|もんだい}がないかを{調|しら}べる{必要|ひつよう}があります。そのために、{製品|せいひん}の{中|なか}から{一定|いってい}の{割合|わりあい}でサンプルを{抜|ぬ}き{出|だ}して、{保管|ほかん}します。"
+       "p": "ア．{製品|せいひん}サンプルの{保管|ほかん}{出荷|しゅっか}した{製品|せいひん}にクレームが{来|き}た{場合|ばあい}、{同|おな}じ{時期|じき}に{製造|せいぞう}した{製品|せいひん}に{同|おな}じような{問題|もんだい}がないかを{調|しら}べる{必要|ひつよう}があります。そのために、{製品|せいひん}の{中|なか}から{一定|いってい}の{割合|わりあい}でサンプルを{抜|ぬ}き{出|だ}して、{保管|ほかん}します。"
       },
       {
        "ul": [
@@ -1279,9 +1989,22 @@
      "id": {
       "core": "Kendalikan bahan baku dari penerimaan hingga pengiriman: suhu, tanggal, pemanasan, pendinginan.",
       "points": [
-       "Suhu tengah: 75°C/1 menit, 85–90°C/90 detik, 120°C/4 menit.",
-       "Dinginkan: 20°C dalam 30 menit atau 10°C dalam 60 menit.",
-       "NaClO 200 ppm 5 menit atau 100 ppm 10 menit."
+       "**Pemeriksaan penerimaan**: cocokkan dokumen pesanan, tampilan, bau, ukuran, kemasan, tanggal, cara simpan, suhu barang. **Tolak** bila busuk, kemasan rusak, lewat tanggal, atau penyimpanan salah.",
+       "**Penerimaan dan penyimpanan**: Suhu simpan: beras ≤15°C; daging/produk daging ≤10°C; daging beku ≤ −15°C; ikan segar ≤5°C; hasil laut beku/makanan beku ≤ −18°C; telur utuh ≤10°C; telur cair ≤8°C; telur beku ≤ −18°C; sayur/buah segar sekitar 10°C; susu ≤10°C; mentega/keju ≤15°C.",
+       "**Penerimaan dan penyimpanan**: Undang-undang: **freezer ≤ −15°C, kulkas ≤10°C**. Catat suhu tiap hari. Jangan menjejalkan kulkas penuh; jangan biarkan pintu terbuka.",
+       "**使用期限**: batas pemakaian ditentukan pabrik pemakai. **賞味期限**: tanggal terbaik rasa (boleh dimakan tetapi pabrik umumnya tak memakai). **消費期限**: batas aman; setelah lewat **tidak boleh dipakai**.",
+       "**先入れ先出し (FIFO)**: yang masuk lebih dulu dipakai lebih dulu.",
+       "**Pembukaan kemasan dan penanganan awal**: Buka kemasan agar potongan tidak jatuh ke produk: jangan memotong tempat sama dua kali, cocokkan potongan, hitung jumlah kemasan = jumlah potongan.",
+       "**Pembukaan kemasan dan penanganan awal**: Pencairan: suhu ruang, kulkas, atau **air mengalir**; taruh di nampan agar **drip** tidak mengenai bahan lain; cek kantong tidak bocor.",
+       "**Pembukaan kemasan dan penanganan awal**: Cuci bahan; sayur tanpa pemanasan disterilkan dengan bahan kimia. Buang bagian tak terpakai (akar, tunas, kulit, sisik); detektor sinar-X dapat memeriksa tulang daging.",
+       "**Pemanasan sterilisasi (加熱殺菌)** dikelola dengan **suhu tengah**: spora 120°C ≥4 menit; norovirus 85–90°C ≥90 detik; bakteri umum 75°C ≥1 menit.",
+       "**Pendinginan** segera: **30 menit sampai 20°C** atau **60 menit sampai 10°C** (udara 風冷 atau air 水冷).",
+       "**Sterilisasi bahan kimia**: natrium hipoklorit **200 ppm 5 menit** atau **100 ppm 10 menit**.",
+       "**Pembekuan** cepat agar tekstur baik.",
+       "**Pengisian, inspeksi, pengiriman**: Wadah dan kemasan bersih; jangan menyentuh mulut botol/tutup/sisi dalam kantong. Cetak tanggal dengan benar dan **cek oleh orang kedua**.",
+       "**Detektor logam**: cek dengan **test piece** sebelum dan sesudah produksi; bila tak berfungsi lapor. **Detektor sinar-X** menemukan batu, kaca (plastik sulit).",
+       "**Uji mikroorganisme**: jumlah bakteri umum, E. coli, koliform (kadang Staphylococcus, Salmonella, Campylobacter).",
+       "**Pengisian, inspeksi, pengiriman**: Simpan **sampel produk**; pengiriman FIFO pada suhu yang ditetapkan."
       ],
       "avoid": [
        "Memakai bahan lewat 消費期限."
@@ -1292,15 +2015,11 @@
       ]
      },
      "jp": {
-      "core": "れているもの、{消費期限|しょうひきげん}が{過|す}ぎているもの、{保存方法|ほぞんほうほう}が{適切|てきせつ}でないものは、{受入|うけい}れてはいけません。{責任者|せきにんしゃ}に{報告|ほうこく}し、{返品|へんぴん}や{交換|こうかん}などをします。",
+      "core": "{受入|うけい}れから{出荷|しゅっか}まで、{温度|おんど}と{期限|きげん}を{管理|かんり}します。",
       "points": [
-       "イ．{原材料|げんざいりょう}の{保管|ほかん}{原材料|げんざいりょう}の{保管方法|ほかんほうほう}は、{原材料|げんざいりょう}の{種類|しゅるい}によって{異|こと}なります。それぞれの{原材料|げんざいりょう}は{決|き}められた{温度|おんど}で{保管|ほかん}する{必要|ひつよう}があります。{主|おも}な{原材料|げんざいりょう}の{保管|ほかん}{温度|おんど}は{以下|いか}のとおりです。",
-       "ウ．{使用期限|しようきげん}、{賞味期限|しょうみきげん}、{消費期限|しょうひきげん}「{使用期限|しようきげん}」とは、{原材料|げんざいりょう}を{使|つか}っても{良|よ}い{期間|きかん}の{最後|さいご}の{日|ひ}のことです。",
-       "②{原材料|げんざいりょう}の{開封|かいふう}、{下処理|したしょり}",
-       "ア．{開封|かいふう}{段|だん}ボール{箱|ばこ}、クラフト{紙|し}などの{紙|かみ}、{野菜|やさい}の{入|はい}っているプラスチック{製|せい}のバスケット、{冷凍|れいとう}の{肉|にく}などを{包|つつ}んでいるプラスチック{製|せい}の{袋|ふくろ}など、{原|げん}{材料|ざいりょう}に{使|つか}われている{包装材料|ほうそうざいりょう}が、{製品|せいひん}に{誤|あやま}って{入|はい}らないように{注意|ちゅうい}して{開封|かいふう}します。",
-       "{同|おな}じ{場所|ばしょ}を２{回以上切|かいいじょうき}らないようにします。",
-       "{切|き}れ{口|くち}と{切|き}れ{端|はし}が{合|あ}っていることを{確認|かくにん}する。",
-       "{開封|かいふう}した{袋|ふくろ}や{容器|ようき}の{数|かず}と{切|き}れ{端|はし}の{数|かず}が{同|おな}じであることを{確認|かくにん}する。"
+       "{先入|さきい}れ{先出|さきだ}し",
+       "{加熱後|かねつご}は30{分|ぷん}で20℃、または60{分|ぷん}で10℃まで{冷|ひ}やす",
+       "{金属探知機|きんぞくたんちき}はテストピースで{確認|かくにん}"
       ]
      }
     }
@@ -1319,38 +2038,175 @@
     "full": {
      "id": [
       {
-       "h": "Gagasan HACCP"
+       "h": "4. Manajemen keamanan berdasarkan HACCP",
+       "s": 0
       },
       {
-       "p": "Untuk pangan yang tidak cukup dengan higiene umum, dibuat sistem khusus: ① analisis hazard, ② tentukan **CCP** dan standar pengendaliannya, ③ **pantau (monitoring)**; bila gagal, produk tidak dikirim."
+       "p": "Ada makanan yang tidak bisa dibuat bebas faktor bahaya hanya dengan manajemen keamanan umum. Untuk makanan seperti itu perlu sistem khusus agar faktor bahaya tersebut tidak terkandung.",
+       "s": 1
       },
       {
-       "h": "7 prinsip HACCP"
+       "p": "① Teliti bahan dan proses produksi, lalu analisis faktor bahaya apa yang ada dan bagaimana mengelolanya agar makanan tidak mengandungnya (**analisis bahaya** 危害要因分析).",
+       "s": 2
       },
       {
-       "ol": [
-        "Analisis hazard",
-        "Penentuan CCP",
-        "Penetapan standar pengendalian (管理基準)",
-        "Penetapan cara pemantauan",
-        "Penetapan tindakan perbaikan (改善措置)",
-        "Penetapan cara verifikasi",
-        "Pencatatan (記録)"
-       ]
+       "p": "② Tentukan proses yang paling penting (**titik kendali kritis, CCP**) dan standar untuk mengelolanya (**batas kritis** 管理基準).",
+       "s": 3
       },
       {
-       "h": "CCP, penyimpangan, perbaikan, catatan"
+       "p": "③ Awasi (**monitoring**) apakah manajemen umum dan CCP dijalankan dengan benar; jika tidak, makanan itu tidak boleh dikirim.",
+       "s": 4
       },
       {
-       "ul": [
-        "CCP khas: ① sterilisasi pemanasan, ② pendinginan setelah pemanasan, ③ sterilisasi bahan kimia, ④ detektor logam, ⑤ detektor sinar-X.",
-        "**Penyimpangan (逸脱)**: mis. ditetapkan 75°C 1 menit tetapi hanya 70°C; atau 100 ppm 10 menit tetapi hanya 5 menit. Segera **lapor** dan ikuti perintah penanggung jawab.",
-        "**Tindakan perbaikan**: mencegah terulang + menentukan nasib produk (buang/buat ulang). Contoh: kecepatan konveyor diperlambat dan produk kurang panas dibuang.",
-        "**Catatan**: tentukan kapan, siapa, bagaimana. Catat **saat mengukur/memeriksa**; jangan dicatat belakangan, jangan dicatat sebelum mengukur, jangan mencatat yang tidak benar, jangan mengubah sendiri."
-       ]
+       "p": "Sistem yang memastikan makanan dibuat tanpa faktor bahaya seperti ini adalah **“manajemen keamanan berdasarkan HACCP”**.",
+       "s": 5
       },
       {
-       "note": "Ringkasan ditulis Shirose berdasarkan modul bahasa Jepang (bukan terjemahan resmi). Baca teks asli pada halaman buku di bawah."
+       "p": "Ada makanan yang titik kendali kritisnya dua atau lebih.",
+       "s": 6
+      },
+      {
+       "h": "(1) Tujuh prinsip HACCP",
+       "s": 7
+      },
+      {
+       "p": "HACCP dijalankan menurut “7 prinsip HACCP” berikut.",
+       "s": 8
+      },
+      {
+       "p": "Prinsip 1: Analisis faktor bahaya",
+       "s": 9
+      },
+      {
+       "p": "Analisis bahaya dan tentukan pengelolaan apa yang perlu agar makanan tidak mengandungnya.",
+       "s": 10
+      },
+      {
+       "p": "Prinsip 2: Penentuan CCP. Jika hasil prinsip 1 menunjukkan manajemen umum saja tidak cukup, tentukan CCP untuk menghilangkan bahaya itu.",
+       "s": 11
+      },
+      {
+       "p": "Prinsip 3: Penetapan batas kritis untuk CCP.",
+       "s": 12
+      },
+      {
+       "p": "Prinsip 4: Penetapan cara monitoring kondisi CCP.",
+       "s": 13
+      },
+      {
+       "p": "Prinsip 5: Penetapan tindakan perbaikan: jika CCP menyimpang dari batas, bagaimana mengembalikannya, dan diapakan makanan yang sudah terlanjur dibuat.",
+       "s": 14
+      },
+      {
+       "p": "Prinsip 6: Penetapan cara verifikasi: pastikan cara yang ditetapkan sampai prinsip 5 efektif menghilangkan atau mengurangi bahaya.",
+       "s": 15
+      },
+      {
+       "p": "Juga tentukan cara memastikan bahwa cara tersebut dijalankan sesuai rencana.",
+       "s": 16
+      },
+      {
+       "p": "Prinsip 7: Pencatatan. Dokumentasikan isi prinsip 1–6, beserta hasil pemeriksaan nyata dengan cara pada prinsip 6.",
+       "s": 17
+      },
+      {
+       "h": "(2) Titik kendali kritis dan batas kritis",
+       "s": 18
+      },
+      {
+       "p": "Banyak makanan perlu dikelola dengan CCP. Letak CCP berbeda menurut makanan. Misalnya pada lauk, prosesnya berbeda antara lauk yang dimasak dengan panas dan yang tidak.",
+       "s": 19
+      },
+      {
+       "p": "Pada CCP, batas kritis **wajib dipatuhi**.",
+       "s": 20
+      },
+      {
+       "p": "Lima proses khas yang menjadi CCP dalam produksi makanan adalah berikut.",
+       "s": 21
+      },
+      {
+       "p": "Untuk detailnya lihat “3. Manajemen keamanan umum” pada bab ini.",
+       "s": 22
+      },
+      {
+       "h": "① Sterilisasi pemanasan",
+       "s": 23
+      },
+      {
+       "h": "② Pendinginan setelah sterilisasi",
+       "s": 24
+      },
+      {
+       "h": "③ Sterilisasi dengan bahan kimia",
+       "s": 25
+      },
+      {
+       "h": "④ Detektor logam",
+       "s": 26
+      },
+      {
+       "h": "⑤ Detektor benda asing sinar-X",
+       "s": 27
+      },
+      {
+       "h": "(3) Penyimpangan dari batas kritis",
+       "s": 28
+      },
+      {
+       "p": "Misalnya sudah ditetapkan suhu pusat “75℃ selama 1 menit atau lebih” tetapi nyatanya hanya “70℃ selama 1 menit”, atau ditetapkan direndam “10 menit dalam larutan 100 ppm” tetapi nyatanya hanya 5 menit. Kondisi batas yang ditetapkan tidak dipatuhi ini disebut **“penyimpangan dari batas kritis” (逸脱)**.",
+       "s": 29
+      },
+      {
+       "p": "Jika tahu CCP menyimpang dari batas, segera lapor ke penanggung jawab.",
+       "s": 30
+      },
+      {
+       "p": "Jika menyimpang, lakukan tindakan perbaikan agar faktor bahaya tidak tersisa. Tindakan perbaikan dilakukan sesuai instruksi penanggung jawab.",
+       "s": 31
+      },
+      {
+       "h": "(4) Tindakan perbaikan",
+       "s": 32
+      },
+      {
+       "p": "Jika CCP menyimpang, harus dicegah agar tidak terulang, dan ditentukan juga diapakan makanan yang sudah dibuat (dibuang atau dibuat ulang). Dua tindakan yang perlu ini disebut **“tindakan perbaikan” (改善措置)**.",
+       "s": 33
+      },
+      {
+       "p": "Contoh: konveyor terlalu cepat melewati zona pemanas sehingga suhu pusat kurang. Perbaikannya: memperlambat konveyor dan membuang yang kurang panas.",
+       "s": 34
+      },
+      {
+       "p": "Jika detektor logam tidak berfungsi normal: setel mesin agar normal, lalu periksa ulang dengan detektor yang sudah disetel. Itu juga tindakan perbaikan.",
+       "s": 35
+      },
+      {
+       "h": "(5) Pencatatan",
+       "s": 36
+      },
+      {
+       "p": "Catatan pengelolaan CCP dan tindakan perbaikan saat menyimpang, yaitu bagaimana HACCP dijalankan, harus disimpan. Dengan catatan bisa diverifikasi bahwa makanan dibuat dengan pengelolaan yang tepat.",
+       "s": 37
+      },
+      {
+       "p": "Baik pada manajemen umum maupun CCP, harus ditentukan lebih dulu prosedur **kapan, siapa, dan bagaimana mencatat**.",
+       "s": 38
+      },
+      {
+       "p": "Misalnya kapan, siapa, dan bagaimana mencatat suhu kulkas, suhu pusat hamburger yang dipanaskan, atau konsentrasi larutan disinfektan.",
+       "s": 39
+      },
+      {
+       "p": "Suhu, konsentrasi, dan waktu harus **langsung dicatat saat diukur atau diperiksa**. Tidak boleh dirapel. Tidak boleh dicatat sebelum diukur dengan alasan “biasanya juga begitu”. Tidak boleh mencatat hal yang belum diperiksa.",
+       "s": 40
+      },
+      {
+       "p": "Mencatat hal yang tidak sesuai fakta **sama sekali dilarang**. Mengoreksi dengan keputusan sendiri juga dilarang.",
+       "s": 41
+      },
+      {
+       "note": "Terjemahan Shirose dari teks bahasa Jepang (bukan terjemahan resmi OTAFF). Ketuk paragraf untuk melihat teks Jepangnya."
       }
      ],
      "jp": [
@@ -1361,22 +2217,13 @@
        "p": "{食品|しょくひん}の{中|なか}には、{一般衛生管理|いっぱんえいせいかんり}だけでは{危害要因|きがいよういん}を{含|ふく}まないように{製造|せいぞう}することができないものがあります。そのような{食品|しょくひん}では、{一般衛生管理|いっぱんえいせいかんり}だけでなく、その{危害要因|きがいよういん}が{含|ふく}まれないようにするための{特別|とくべつ}な{仕組|しく}みが{必要|ひつよう}です。"
       },
       {
-       "h": "①……{食品|しょくひん}の{原材料|げんざいりょう}や{製造工程|せいぞうこうてい}を{調|しら}べて、どのような{危害要因|きがいよういん}があって、ど"
+       "p": "①{食品|しょくひん}の{原材料|げんざいりょう}や{製造工程|せいぞうこうてい}を{調|しら}べて、どのような{危害要因|きがいよういん}があって、どう{管理|かんり}したらそれらを{含|ふく}まないように{食品|しょくひん}を{製造|せいぞう}できるかを{分析|ぶんせき}する（｢{危害要因分析|きがいよういんぶんせき}（ハザード{分析|ぶんせき}）｣と{言|い}います。）。"
       },
       {
-       "p": "う{管理|かんり}したらそれらを{含|ふく}まないように{食品|しょくひん}を{製造|せいぞう}できるかを{分析|ぶんせき}する（｢{危害要因分析|きがいよういんぶんせき}（ハザード{分析|ぶんせき}）｣と{言|い}います。）。"
+       "p": "②そのうち{最|もっと}も{重要|じゅうよう}な{工程|こうてい}（{重要管理点|じゅうようかんりてん}（ＣＣＰ））とその{工程|こうてい}を{管理|かんり}する{基準|きじゅん}（「{管理基準|かんりきじゅん}」と{言|い}います。）を{決|き}める。"
       },
       {
-       "h": "②……そのうち{最|もっと}も{重要|じゅうよう}な{工程|こうてい}（{重要管理点|じゅうようかんりてん}（ＣＣＰ））とその{工程|こうてい}を{管理|かんり}"
-      },
-      {
-       "p": "する{基準|きじゅん}（「{管理基準|かんりきじゅん}」と{言|い}います。）を{決|き}める。"
-      },
-      {
-       "h": "③……{一般衛生管理|いっぱんえいせいかんり}と{重要管理点|じゅうようかんりてん}の{管理|かんり}が{正|ただ}しく{実行|じっこう}されていることを{監視|かんし}"
-      },
-      {
-       "p": "（モニタリング）して、{正|ただ}しく{実行|じっこう}されなかった{場合|ばあい}は、その{食品|しょくひん}を{出|ゅっ}{荷|か}させない。"
+       "p": "③{一般衛生管理|いっぱんえいせいかんり}と{重要管理点|じゅうようかんりてん}の{管理|かんり}が{正|ただ}しく{実行|じっこう}されていることを{監視|かんし}（モニタリング）して、{正|ただ}しく{実行|じっこう}されなかった{場合|ばあい}は、その{食品|しょくひん}を{出|ゅっ}{荷|か}させない。"
       },
       {
        "p": "このようにして{危害要因|きがいよういん}が{含|ふく}まれない{食品|しょくひん}を{確実|かくじつ}に{製造|せいぞう}する{仕組|しく}みが、「ＨＡＣＣＰによる{衛生管理|えいせいかんり}」です。"
@@ -1433,19 +2280,19 @@
        "p": "{具体的|ぐたいてき}には、この{章|しょう}の「３．{一般衛生管理|いっぱんえいせいかんり}」を{参照|さんしょう}してください。"
       },
       {
-       "h": "①…{加熱殺菌|かねつさっきん}"
+       "h": "①{加熱殺菌|かねつさっきん}"
       },
       {
-       "h": "②…{加熱殺菌|かねつさっきん}したあとの{冷却|れいきゃく}"
+       "h": "②{加熱殺菌|かねつさっきん}したあとの{冷却|れいきゃく}"
       },
       {
-       "h": "③…{薬剤|やくざい}による{殺菌|さっきん}"
+       "h": "③{薬剤|やくざい}による{殺菌|さっきん}"
       },
       {
-       "h": "④…{金属探知機|きんぞくたんちき}"
+       "h": "④{金属探知機|きんぞくたんちき}"
       },
       {
-       "h": "⑤…Ｘ{線異物検出機|せんいぶつけんしゅつき}"
+       "h": "⑤Ｘ{線異物検出機|せんいぶつけんしゅつき}"
       },
       {
        "h": "（３）{管理基準|かんりきじゅん}からの{逸脱|いつだつ}"
@@ -1478,19 +2325,13 @@
        "p": "{実施|じっし}した{重要管理点|じゅうようかんりてん}の{管理記録|かんりきろく}や{管理基準|かんりきじゅん}の{逸脱|いつだつ}{時|じ}の{改善措置|かいぜんそち}などHACCPをどのように{実施|じっし}したのかを{記録|きろく}に{残|のこ}さなければいけません。{記録|きろく}を{残|のこ}すことで、{危害要因|きがいよういん}を{除去|じょきょ}するために{適切|てきせつ}な{管理手段|かんりしゅだん}でその{食品|しょくひん}が{製造|せいぞう}されたことを{検証|けんしょう}することができます。"
       },
       {
-       "p": "{一般衛生管理|いっぱんえいせいかんり}でも、{重要管理点|じゅうようかんりてん}でも、「いつ」「{誰|だれ}が」"
-      },
-      {
-       "p": "「どのように{記録|きろく}するのか」の{手順|てじゅん}をあらかじめ{決|き}めなければいけません。"
+       "p": "{一般衛生管理|いっぱんえいせいかんり}でも、{重要管理点|じゅうようかんりてん}でも、「いつ」「{誰|だれ}が」「どのように{記録|きろく}するのか」の{手順|てじゅん}をあらかじめ{決|き}めなければいけません。"
       },
       {
        "p": "{例|たと}えば、{冷蔵庫|れいぞうこ}の{中|なか}の{温度|おんど}を、いつ、{誰|だれ}が、どのように{記録|きろく}するのか。{加|か}{熱|ねつ}されたハンバーグの{中心温度|ちゅうしんおんど}や{使|つか}った{殺菌液|さっきんえき}の{濃度|のうど}を、いつ、{誰|だれ}が、どのように{記録|きろく}するのか、などです。"
       },
       {
-       "p": "{温度|おんど}や{濃度|のうど}や{時間|じかん}は、はかったとき、{確認|かくにん}したときにすぐ{記録|きろく}しなければ"
-      },
-      {
-       "p": "いけません。{後|あと}でまとめて{記録|きろく}してはいけません。「いつもこうだから」と、はかる{前|まえ}に{記録|きろく}してはいけません。{確認|かくにん}していないのに{記録|きろく}してはいけません。"
+       "p": "{温度|おんど}や{濃度|のうど}や{時間|じかん}は、はかったとき、{確認|かくにん}したときにすぐ{記録|きろく}しなければいけません。{後|あと}でまとめて{記録|きろく}してはいけません。「いつもこうだから」と、はかる{前|まえ}に{記録|きろく}してはいけません。{確認|かくにん}していないのに{記録|きろく}してはいけません。"
       },
       {
        "p": "{事実|じじつ}でないことを{記録|きろく}することは、{絶対|ぜったい}にしてはいけません。{自分|じぶん}だけの{判断|はんだん}で{修正|しゅうせい}してもいけません。"
@@ -1501,9 +2342,18 @@
      "id": {
       "core": "HACCP menambah pengendalian CCP di atas higiene umum, dengan standar, pemantauan, perbaikan, dan catatan.",
       "points": [
-       "HACCP punya 7 prinsip.",
-       "Lima CCP khas.",
-       "Catatan harus jujur dan seketika."
+       "**Gagasan HACCP**: Untuk pangan yang tidak cukup dengan higiene umum, dibuat sistem khusus: ① analisis hazard, ② tentukan **CCP** dan standar pengendaliannya, ③ **pantau (monitoring)**; bila gagal, produk tidak dikirim.",
+       "**7 prinsip HACCP**: Analisis hazard",
+       "**7 prinsip HACCP**: Penentuan CCP",
+       "**7 prinsip HACCP**: Penetapan standar pengendalian (管理基準)",
+       "**7 prinsip HACCP**: Penetapan cara pemantauan",
+       "**7 prinsip HACCP**: Penetapan tindakan perbaikan (改善措置)",
+       "**7 prinsip HACCP**: Penetapan cara verifikasi",
+       "**7 prinsip HACCP**: Pencatatan (記録)",
+       "**CCP, penyimpangan, perbaikan, catatan**: CCP khas: ① sterilisasi pemanasan, ② pendinginan setelah pemanasan, ③ sterilisasi bahan kimia, ④ detektor logam, ⑤ detektor sinar-X.",
+       "**Penyimpangan (逸脱)**: mis. ditetapkan 75°C 1 menit tetapi hanya 70°C; atau 100 ppm 10 menit tetapi hanya 5 menit. Segera **lapor** dan ikuti perintah penanggung jawab.",
+       "**Tindakan perbaikan**: mencegah terulang + menentukan nasib produk (buang/buat ulang). Contoh: kecepatan konveyor diperlambat dan produk kurang panas dibuang.",
+       "**Catatan**: tentukan kapan, siapa, bagaimana. Catat **saat mengukur/memeriksa**; jangan dicatat belakangan, jangan dicatat sebelum mengukur, jangan mencatat yang tidak benar, jangan mengubah sendiri."
       ],
       "avoid": [
        "Mencatat sebelum mengukur."
@@ -1514,15 +2364,11 @@
       ]
      },
      "jp": {
-      "core": "{食品|しょくひん}の{中|なか}には、{一般衛生管理|いっぱんえいせいかんり}だけでは{危害要因|きがいよういん}を{含|ふく}まないように{製造|せいぞう}することができないものがあります。そのような{食品|しょくひん}では、{一般衛生管理|いっぱんえいせいかんり}だけでなく、その{危害要因|きがいよういん}が{含|ふく}まれないようにするための{特別|とくべつ}な{仕組|しく}みが{必要|ひつよう}です。",
+      "core": "HACCPは{危害要因|きがいよういん}を{分析|ぶんせき}し、{重要管理点|じゅうようかんりてん}を{管理|かんり}する{方法|ほうほう}です。",
       "points": [
-       "①……{食品|しょくひん}の{原材料|げんざいりょう}や{製造工程|せいぞうこうてい}を{調|しら}べて、どのような{危害要因|きがいよういん}があって、ど",
-       "②……そのうち{最|もっと}も{重要|じゅうよう}な{工程|こうてい}（{重要管理点|じゅうようかんりてん}（ＣＣＰ））とその{工程|こうてい}を{管理|かんり}",
-       "③……{一般衛生管理|いっぱんえいせいかんり}と{重要管理点|じゅうようかんりてん}の{管理|かんり}が{正|ただ}しく{実行|じっこう}されていることを{監視|かんし}",
-       "（１）ＨＡＣＣＰの７{原則|げんそく}",
-       "（２）{重要管理点|じゅうようかんりてん}と{管理基準|かんりきじゅん}",
-       "①…{加熱殺菌|かねつさっきん}",
-       "②…{加熱殺菌|かねつさっきん}したあとの{冷却|れいきゃく}"
+       "7{原則|げんそく}：{分析|ぶんせき}→CCP→{管理基準|かんりきじゅん}→{監視|かんし}→{改善措置|かいぜんそち}→{検証|けんしょう}→{記録|きろく}",
+       "{基準|きじゅん}を{外|はず}れることを{逸脱|いつだつ}という",
+       "{記録|きろく}はその{場|ば}で{正|ただ}しく{書|か}く"
       ]
      }
     }
