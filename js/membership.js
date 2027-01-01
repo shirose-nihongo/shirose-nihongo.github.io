@@ -78,9 +78,16 @@
     // subbidang yang ikut terbuka bersama induknya (misal kaigo-jp) tidak ditulis dua kali
     ks.forEach(function (k) { if (!ks.some(function (p) { return p !== k && k.indexOf(p + "-") === 0; })) a.push("SSW " + ((nama && nama[k]) || rapi(k))); });
     var sisa = t ? Math.ceil((t - Date.now()) / 86400000) : null;
-    return { perm: perm, habis: !perm && sisa <= 0, sisa: sisa, akses: a,
-      sampai: t ? new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "" };
+    // masa aktif per paket (siswa.aksesSampai, lihat js/akses-paket.js); subbidang yang ikut induknya tidak ditulis dua kali
+    var as = s.aksesSampai || {}, pk = Object.keys(as).filter(function (k) { return as[k] > Date.now(); });
+    var paket = pk.filter(function (k) { return !(k.indexOf("ssw_") === 0 && pk.some(function (p) { return p !== k && p.indexOf("ssw_") === 0 && k.indexOf(p + "-") === 0; })); })
+      .map(function (k) {
+        var n = k === "jft" ? "JFT-Basic" : k.indexOf("ssw_") === 0 ? "SSW " + ((nama && nama[k.slice(4)]) || rapi(k.slice(4))) : /^n[1-5]$/.test(k) ? "JLPT " + k.toUpperCase() : rapi(k);
+        return { nama: n, t: as[k], sisa: Math.ceil((as[k] - Date.now()) / 86400000), sampai: tgl(as[k]) };
+      }).sort(function (x, y) { return x.t - y.t; });
+    return { perm: perm, habis: !perm && sisa <= 0, sisa: sisa, akses: a, paket: paket, sampai: t ? tgl(t) : "" };
   }
+  function tgl(t) { return new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); }
   function teksLangganan(r) {
     if (r.perm) return "Akses permanen";
     if (r.habis) return "Sudah habis sejak " + r.sampai;
@@ -93,11 +100,11 @@
     if (!me) return null;
     var box = el("div", "mb-saya");
     box.appendChild(el("b", null, "Langganan saya"));
-    box.appendChild(el("div", null, teksLangganan(me)));
-    box.appendChild(el("div", null, "Akses: " + (me.akses.join(", ") || "diatur guru")));
+    if (!me.perm && me.paket.length) me.paket.forEach(function (p) { box.appendChild(el("div", null, p.nama + ": sampai " + p.sampai + " (" + p.sisa + " hari lagi)")); });
+    else { box.appendChild(el("div", null, teksLangganan(me))); box.appendChild(el("div", null, "Akses: " + (me.akses.join(", ") || "diatur guru"))); }
     box.appendChild(el("small", null, me.perm ? "Akunmu sudah permanen, jadi tidak perlu berlangganan lagi."
       : me.habis ? "Pilih paket di bawah untuk membuka aksesmu lagi. Progres belajarmu tetap aman."
-      : "Beli lagi untuk menambah masa aktif. Sisa harimu tidak hangus, dan paket baru digabung dengan aksesmu sekarang."));
+      : "Beli paket yang sama untuk menambah masa aktifnya. Sisa harinya tidak hangus, dan tiap paket punya tanggal berakhir sendiri."));
     return box;
   }
   function rupiah(n) { return "Rp" + Number(n).toLocaleString("id-ID"); }

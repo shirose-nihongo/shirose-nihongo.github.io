@@ -1156,7 +1156,7 @@ function masukScene(id, dariId) {
   }).catch(() => {});
   const tiga = mode3D() && PETA_3D[id] ? DN.buka3D().catch(() => {}) : null;   // terakhir dimainkan dalam mode 3D: langsung 3D lagi
   /* pelabuhan: bidang yang belum dibuka guru untuk akunmu diberi gembok (aturan akses sama dengan halaman SSW) */
-  if (id === "pelabuhan") import("./ssw-core.js?v=20261226b").then(async m => {
+  if (id === "pelabuhan") import("./ssw-core.js?v=20270101c").then(async m => {
     try { await m.loadKelasAkses(); } catch (e) {}
     if (!W || W.scene !== "pelabuhan") return;
     KAPAL.forEach(k => { if (!m.sswAllowed(k.ssw)) document.querySelector(`.dn-koin[data-s="${k.slug}"]`)?.classList.add("kunci"); });
