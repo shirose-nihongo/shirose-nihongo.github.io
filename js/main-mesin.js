@@ -10,7 +10,7 @@ import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { rangka } from "./karakter-rangka.js?v=20270109f";
 import { furi } from "./dunia-label.js?v=20261231c";
 import * as Suara from "./dunia-suara.js?v=20261228rt1";
-import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112a";
+import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

@@ -1,10 +1,10 @@
-/* Mutu grafik Dunia: pilihan pemain (menu ☰) atau otomatis menurut RAM perangkat, lalu turun sendiri bila fps rendah. */
+/* Mutu grafik Dunia: mulai dari Hemat, pemain bisa menaikkannya di menu ☰. Pilihan Otomatis mengikuti RAM perangkat, lalu turun sendiri bila fps rendah. */
 const K = "shirose-dunia-grafik", OTO = K + "-oto", URUT = ["hemat", "sedang", "tinggi", "ultra"];
 const K_ZOOM = "shirose-dunia-camzoom";
 const baca = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 export const WARGA_MAKS = { hemat: 6, sedang: 12, tinggi: 19, ultra: 26 };
-export const pilihan = () => URUT.includes(baca(K)) ? baca(K) : "oto";
+export const pilihan = () => { const v = baca(K); return v === "oto" || URUT.includes(v) ? v : "hemat"; };
 export const pilih = (v) => { simpan(K, v); if (v === "oto") simpan(OTO, ""); };
 export const camZoom = () => { const v = parseFloat(baca(K_ZOOM)); return Number.isFinite(v) ? Math.max(1.0, Math.min(1.8, v)) : 1.0; };
 export const setCamZoom = (v) => { const c = Math.max(1.0, Math.min(1.8, +v || 1.0)); simpan(K_ZOOM, c.toFixed(2)); return c; };
@@ -27,11 +27,11 @@ export function pantau(kini) {
 export const ulangPantau = () => { mulai = 0; };
 
 /* Pengaman force close: selama Dunia tampil, ada tanda di penyimpanan. Tanda dihapus saat keluar, ditutup, atau app disembunyikan.
- * Kalau tanda masih ada saat modul dimuat lagi, sesi lalu mati mendadak (biasanya RAM habis): mutu otomatis langsung ke Hemat. */
+ * Kalau tanda masih ada saat modul dimuat lagi, sesi lalu mati mendadak (biasanya RAM habis): mutu kembali ke Hemat, apa pun pilihannya. */
 const JALAN = K + "-jalan";
 let aktif = false;
 const tandai = () => { if (aktif && !document.hidden) simpan(JALAN, "1"); else simpan(JALAN, ""); };
-export const turunkanKeHemat = () => { if (pilihan() === "oto") simpan(OTO, "hemat"); };
+export const turunkanKeHemat = () => simpan(K, "hemat");
 export const jaga = (ya) => { aktif = ya; tandai(); };
 if (baca(JALAN)) { turunkanKeHemat(); simpan(JALAN, ""); }
 if (typeof document !== "undefined" && document.addEventListener) {
