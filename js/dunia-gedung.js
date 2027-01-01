@@ -177,7 +177,7 @@ export const BUKA = {
   ikebukuro: { "Kedai ramen": "ramen", "Game center": "gamecenter", "Toko manga": "manga", "Toko anime": "manga", "Tsukemen": "ramen", "Toko figur": "manga", "Bioskop": "bioskop", "Pos polisi burung hantu": "koban", "Kafe Taman Minami-Ikebukuro": "kafe", "Sunshine 60": "dek" },
   yushima: { "Kedai ramen": "ramen", "Shirose Mart": "konbini", "Kafe": "kafe" },
   otemachi: { "Pos polisi": "koban", "Kafe": "kafe", "Toko buku": "manga", "Kantor pos": "kantorpos" },
-  ochanomizu: { "Shirose Mart": "konbini" },
+  ochanomizu: { "Shirose Mart": "konbini", "Rumah sakit": "rumahsakit" },
   harajuku: { "Purikura": "gamecenter", "Stasiun Harajuku": "stasiun" },
   skytree: { "Pusat belanja": "depato", "Sayap timur 天空タウン": "depato" },
   odaiba: { "Kios oleh-oleh": "oleholeh", "Mal": "depato" },
