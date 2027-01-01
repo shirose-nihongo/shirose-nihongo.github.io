@@ -7,8 +7,8 @@ import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20270102a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
-import { rangka } from "./karakter-rangka.js?v=20270116a";
-import { furi } from "./dunia-label.js?v=20270116a";
+import { rangka } from "./karakter-rangka.js?v=20270102c";
+import { furi } from "./dunia-label.js?v=20270102c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
 import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem4";
