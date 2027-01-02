@@ -11,7 +11,7 @@ import { JP, labelId } from "./dunia-label.js?v=20270102c";
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
 const LAYANG = new Set(["hitodama", "karakasa"]);   // monster yang melayang
 const beda = (a, b) => { const d = (a - b) % U; return d > Math.PI ? d - U : d < -Math.PI ? d + U : d; };
-const SUDUT = ["belakang"], K_SUDUT = "shirose-dunia-sudut";
+const SUDUT = ["belakang", "mata"], K_SUDUT = "shirose-dunia-sudut";
 
 /* papan nama di atas pintu: tulisan Jepang besar, artinya kecil di bawah */
 function papanPintu(label, tulis) {
