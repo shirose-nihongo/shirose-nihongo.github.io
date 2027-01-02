@@ -79,7 +79,15 @@
     ks.forEach(function (k) { if (!ks.some(function (p) { return p !== k && k.indexOf(p + "-") === 0; })) a.push("SSW " + ((nama && nama[k]) || rapi(k))); });
     var sisa = t ? Math.ceil((t - Date.now()) / 86400000) : null;
     // masa aktif per paket (siswa.aksesSampai, lihat js/akses-paket.js); subbidang yang ikut induknya tidak ditulis dua kali
-    var as = s.aksesSampai || {}, pk = Object.keys(as).filter(function (k) { return as[k] > Date.now(); });
+    var as = s.aksesSampai || {};
+    // akun lama / akun dari kode unik yang baru punya satu tanggal: tiap paket yang terbuka tetap ditampilkan sendiri-sendiri
+    if (!Object.keys(as).length && t > Date.now()) {
+      as = {};
+      ["n5", "n4", "n3", "n2", "n1"].forEach(function (l) { if (lv[l]) as[l] = t; });
+      if (s.aksesJft) as.jft = t;
+      ks.forEach(function (k) { as["ssw_" + k] = t; });
+    }
+    var pk = Object.keys(as).filter(function (k) { return as[k] > Date.now(); });
     var paket = pk.filter(function (k) { return !(k.indexOf("ssw_") === 0 && pk.some(function (p) { return p !== k && p.indexOf("ssw_") === 0 && k.indexOf(p + "-") === 0; })); })
       .map(function (k) {
         var n = k === "jft" ? "JFT-Basic" : k.indexOf("ssw_") === 0 ? "SSW " + ((nama && nama[k.slice(4)]) || rapi(k.slice(4))) : /^n[1-5]$/.test(k) ? "JLPT " + k.toUpperCase() : rapi(k);
