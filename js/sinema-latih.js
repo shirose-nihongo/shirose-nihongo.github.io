@@ -1,8 +1,8 @@
 /* SINEMA LATIH — adegan "cerita" pelatihan SSW (js/latih-ssw.js) sebagai cutscene 3D di lapangan pulau bidangnya.
  * Memakai panggung & peta 3D yang sudah ada (main-mesin.js, main-wahana.js). Adegan pembuka: kamera turun ke pulau, pemain mendatangi pelatih.
  * Adegan penutup: pelatih menilai, pemain membungkuk. Tanpa WebGL, atau kalau ditutup/dilewati, kartu teks pelatihan di belakangnya yang dipakai. */
-import { V, bisa3D, buka3D, campur, dariPersen, licin, jepit, furi, esc, ucapkan } from "./main-mesin.js?v=20270116a";
-import { dunia } from "./main-wahana.js?v=20270116a";
+import { V, bisa3D, buka3D, campur, dariPersen, licin, jepit, furi, esc, ucapkan } from "./main-mesin.js?v=20270116b";
+import { dunia } from "./main-wahana.js?v=20270116b";
 
 /* pelatih tiap bidang: [kulit, warna rambut, model rambut, pakaian, topi]; bidang lain memakai "lain" */
 const PELATIH = {

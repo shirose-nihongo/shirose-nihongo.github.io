@@ -2,12 +2,12 @@
  * Pemain mendekati bendanya → tombol aksi muncul di bawah → karakter (#dn-me) beranimasi di tempat itu (kelas .ak-* di dunia.css) + satu kalimat Jepang.
  * SCENES tidak ditambah titik: tempat aksi milik modul ini (TEMPAT + benda di KATA), penanda kecilnya ditaruh sendiri di #dn-stage.
  * Daftar lengkap aksi untuk komik: docs/dunia-aksi.md. */
-import { furi } from "./dunia-label.js?v=XTAG";
-import * as Suara from "./dunia-suara.js?v=XTAG";
-import { indeksArah } from "./arah.js?v=XTAG";
+import { furi } from "./dunia-label.js?v=20270102c";
+import * as Suara from "./dunia-suara.js?v=20270102a";
+import { indeksArah } from "./arah.js?v=20261225b";
 
-import { SERU_PETA } from "./dunia-seru-peta.js?v=XTAG";
-import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=XTAG";
+import { SERU_PETA } from "./dunia-seru-peta.js?v=20270116b";
+import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229gb1";
 const K = (jp, r, a) => [jp, r, a];
 /* jenis aksi: ikon, tombol, judul (kata kerja Jepang), pose karakter, efek, kalimat, catatan, bunyi (sfx musik.js) */
 export const JENIS = {
@@ -399,7 +399,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
   const main3D = (s, me, pulang) => {
     if (!bisa3D() || !kar) return false; if (memuat3D) return true; memuat3D = true;
     const w = W(), J = JENIS[s.j], k = s.kal || J.kal, balik = zoom(me), id = w.scene, mulai = Date.now(), tj = s.tj || [s.x, s.y - 4], sudah = () => { memuat3D = false; balik(); };
-    Promise.all([import("./main-mesin.js?v=XTAG"), J.olah ? import("./main-olah.js?v=XTAG") : J.wahana === 4 ? import("./main-kerja.js?v=XTAG") : J.wahana === 3 ? import("./main-ramai.js?v=XTAG") : J.wahana === 2 ? import("./main-seru.js?v=XTAG") : J.wahana ? import("./main-wahana.js?v=XTAG") : import("./main-dekat.js?v=XTAG")]).then(async ([M, G]) => {
+    Promise.all([import("./main-mesin.js?v=20270116b"), J.olah ? import("./main-olah.js?v=20270116b") : J.wahana === 4 ? import("./main-kerja.js?v=20270116b") : J.wahana === 3 ? import("./main-ramai.js?v=20270116b") : J.wahana === 2 ? import("./main-seru.js?v=20270116b") : J.wahana ? import("./main-wahana.js?v=20270116b") : import("./main-dekat.js?v=20270116b")]).then(async ([M, G]) => {
       await new Promise(ok => setTimeout(ok, Math.max(0, 600 - (Date.now() - mulai)))); if (W() !== w || w.scene !== id) return sudah();
       const f = (G.OLAH || G.WAHANA || G.SERU || G.RAMAI || G.KERJA || G.DEKAT)[s.j], src = gambar(id);
       await M.buka3D({ ikon: J.ikon, judul: s.judul || J.judul, nama: s.j === "lampu" ? "Lampu" : s.t || J.tombol, kal: s.j === "lampu" ? null : k, catatan: s.tera && J.tera ? J.tera : J.catatan, kar: kar(), teman: teman?.(id) || [], hemat: root()?.dataset.grafik === "hemat", malam: J.wahana && !!malam?.(), rasio: J.wahana ? 1.6 : 2,

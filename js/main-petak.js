@@ -1,7 +1,7 @@
 /* PETAK — supaya HP tidak panas di mode 3D: peta luar dipotong per petak 20 × 20, jadi petak di luar pandangan kamera
  * tidak ikut digambar (frustum culling three.js). Tidak ada kabut dan batas jarak: yang jauh tetap kelihatan, daunnya saja yang dijarangkan. Titik-titik modelnya dipakai bersama; yang dipotong hanya urutan segitiganya. */
-import { dengarKualitas, kualitas } from "./main-hemat.js?v=20270116a";   // lebat daun ikut mutu grafik
-import { THREE } from "./main-mesin.js?v=20270116a";
+import { dengarKualitas, kualitas } from "./main-hemat.js?v=20270116b";   // lebat daun ikut mutu grafik
+import { THREE } from "./main-mesin.js?v=20270116b";
 
 const UKURAN = 20;
 const kunci = (x, z) => Math.floor(x / UKURAN) + "," + Math.floor(z / UKURAN);

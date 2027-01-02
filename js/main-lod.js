@@ -7,8 +7,8 @@
  * Semua level ada di satu buffer indeks yang dikirim ke GPU sekali saja; tiap bingkai hanya dipilih potongan mana yang digambar (geometry.groups),
  * jadi memutar kamera tidak mengirim data apa pun dan tidak tersendat.
  * Mesh asli disembunyikan, bukan dibuang: tabrakan (padat di main-jalan.js) tetap memakai bentuk penuhnya. */
-import { dengarKualitas, kualitas } from "./main-hemat.js?v=20270116a";
-import { THREE } from "./main-mesin.js?v=20270116a";
+import { dengarKualitas, kualitas } from "./main-hemat.js?v=20270116b";
+import { THREE } from "./main-mesin.js?v=20270116b";
 
 const LUAR = -1;               // di luar pandangan kamera
 const HISTERESIS = .08;        // baru kembali ke detail sesudah 8% lebih dekat, supaya tidak berkedip di batas

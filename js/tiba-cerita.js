@@ -1,10 +1,10 @@
 /* KEDATANGAN adegan 1-8: satu cerita layar penuh dari dalam pesawat sampai mobil berhenti di Sendagi. Adegan 9-13 di peta (tiba-tur.js).
  * Tiap adegan = fungsi async: gambar (tiba-gambar.js) + dialog Jepang bersuara + ketukan pemain. "Lewati" pindah ke adegan berikutnya.
  * Kemajuan: localStorage "shirose-dunia-cerita" = {a: adegan terakhir, s: 1 bila tamat, l: [adegan yang sudah ditemui]}. */
-import { ADEGAN, LAYAR, polos, roma, romaHtml } from "./tiba-data.js?v=XTAG";
-import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=XTAG";
-import { furi } from "./dunia-label.js?v=XTAG";
-import * as Suara from "./dunia-suara.js?v=XTAG";
+import { ADEGAN, LAYAR, polos, roma, romaHtml } from "./tiba-data.js?v=20270116b";
+import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=20270116b";
+import { furi } from "./dunia-label.js?v=20270102c";
+import * as Suara from "./dunia-suara.js?v=20270102a";
 
 export const K = "shirose-dunia-cerita";
 export const muat = () => { try { return JSON.parse(localStorage.getItem(K)) || null; } catch (e) { return null; } };

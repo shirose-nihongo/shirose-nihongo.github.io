@@ -1,13 +1,13 @@
 /* DUNIA — kedatangan di Jepang: cerita layar penuh (tiba-cerita.js, adegan 1-8) lalu tur di peta (tiba-tur.js, adegan 9-13).
  * Di sini penyambungnya, keliling kamar di Sendagi, dan pilihan tujuan. Kemajuan disimpan di perangkat; bisa diulang. */
-import { SKRIP } from "./dunia-cakap.js?v=XTAG";
-import { furi } from "./dunia-label.js?v=XTAG";
-import { immerse } from "./dunia-hidup.js?v=XTAG";
-import * as Suara from "./dunia-suara.js?v=XTAG";
-import { bukaKomik } from "./dunia-komik.js?v=XTAG";
-import { LAYAR, romaHtml } from "./tiba-data.js?v=XTAG";
-import { pasangCerita, bukaBuku, muat, simpan, pasangCss, gantiRoma } from "./tiba-cerita.js?v=XTAG";
-import { pasangTur } from "./tiba-tur.js?v=XTAG";
+import { SKRIP } from "./dunia-cakap.js?v=20261230h";
+import { furi } from "./dunia-label.js?v=20270102c";
+import { immerse } from "./dunia-hidup.js?v=20270116b";
+import * as Suara from "./dunia-suara.js?v=20270102a";
+import { bukaKomik } from "./dunia-komik.js?v=20270116b";
+import { LAYAR, romaHtml } from "./tiba-data.js?v=20270116b";
+import { pasangCerita, bukaBuku, muat, simpan, pasangCss, gantiRoma } from "./tiba-cerita.js?v=20270116b";
+import { pasangTur } from "./tiba-tur.js?v=20270116b";
 
 const acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* keliling kamar: [benda, ikon, label titik di kamar (pemain berjalan ke sana), kalimat Kak Nisa, jawaban pemain, catatan] */

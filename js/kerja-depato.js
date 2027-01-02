@@ -1,6 +1,6 @@
 /* KERJA · DEPATO — pramuniaga pakaian di department store (ruang r-depato), bos Nyonya Ratna. Barang & harga: RAK.depato. */
-import { RAK } from "./dunia-belanja.js?v=20270116a";
-import { aksi, bicara, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270116a";
+import { RAK } from "./dunia-belanja.js?v=20270116b";
+import { aksi, bicara, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270116b";
 
 const opsi = opsiRak(RAK.depato);
 const salam = (t) => jawab(t, "", "", "Tamu datang. Sapa!", [

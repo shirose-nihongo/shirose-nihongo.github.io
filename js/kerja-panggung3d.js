@@ -3,11 +3,11 @@
  * Letak tempat di ruangan: cfg.ruang = { nama, lorong (z jalur jalan), mulai, bos, titik: { id: { at, aku, tamu, duduk, hadap } } } dalam satuan ruangan berskala .24.
  * Di luar ruangan (antar koran): cfg.ruang = { peta: "sendagi", langkah: "kerajaan", mulai, bos, titik } dengan semua letak dalam persen peta Dunia;
  * titik boleh punya kotak (nama di kotak pos), meja, atau rambu; bila cfg.kendaraan ada, jarak jauh ditempuh naik sepeda. */
-import { THREE, V, acak, buka3D, cat, dariPersen, jepit, kanvas, kePersen, kotak, peta, ruang, tabung } from "./main-mesin.js?v=20270116a";
+import { THREE, V, acak, buka3D, cat, dariPersen, jepit, kanvas, kePersen, kotak, peta, ruang, tabung } from "./main-mesin.js?v=20270116b";
 import { LANGKAH } from "./dunia-langkah.js";
-import { tingkat } from "./dunia-grafik.js?v=20270116a";
-import { barang } from "./kerja-barang.js?v=20270116a";
-import { DIAM } from "./kerja-panggung.js?v=20270116a";
+import { tingkat } from "./dunia-grafik.js?v=20270116b";
+import { barang } from "./kerja-barang.js?v=20270116b";
+import { DIAM } from "./kerja-panggung.js?v=20270116b";
 
 const SK = .72, DUDUK_Y = .23;   // tinggi karakter & naiknya badan di kursi, sama dengan Mode 3D Dunia
 const SIKAP = {   // [tangan kanan, tangan kiri, bungkuk]
@@ -84,7 +84,7 @@ async function susun(S, wadah, cfg) {
   /* ---------- sepeda (hanya di peta) ---------- */
   let sepeda = null, mob = null;
   if (luar && cfg.kendaraan) {
-    const { sepedaKecil } = await import("./main-wahana.js?v=20270116a"); sepeda = await sepedaKecil(false);
+    const { sepedaKecil } = await import("./main-wahana.js?v=20270116b"); sepeda = await sepedaKecil(false);
     mob = new THREE.Group(); mob.add(sepeda.grup); const [px, pz] = R.mulai; mob.position.set(px + 1.6, dasar(px + 1.6, pz), pz); sc.add(mob);
   }
   const naik = (o) => { mob.position.copy(o.grup.position); mob.add(o.grup); sepeda.naik(o); o.naik = true; o.alas.visible = false; };

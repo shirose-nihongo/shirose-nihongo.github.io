@@ -1,6 +1,6 @@
 /* KERJA · MANGA — penjaga toko manga (ruang r-manga), bos Mbah Karso. Judul & harga: RAK.manga. */
-import { RAK } from "./dunia-belanja.js?v=20270116a";
-import { aksi, bicara, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270116a";
+import { RAK } from "./dunia-belanja.js?v=20270116b";
+import { aksi, bicara, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270116b";
 
 const opsi = opsiRak(RAK.manga);
 const salam = (t) => jawab(t, "", "", "Pembeli masuk. Sapa!", [

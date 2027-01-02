@@ -1,10 +1,10 @@
 /* KEDATANGAN adegan 9-13, dimainkan di peta Dunia: turun dari mobil → jalan sendiri ke Shirose House → keliling kamar → kenali tombol → keliling tempat → coba pindah tempat → pilih tujuan.
  * Kartu pemandu (.tb-coach) menempel di #dn-root; masukScene() mengganti isi #dn-root, jadi kartunya dipasang ulang. "Lewati" = langsung adegan berikutnya. */
-import { ADEGAN, polos, romaHtml } from "./tiba-data.js?v=XTAG";
-import { simpan, bukaBuku, bicarakan, pasangCss, sfx, tombolRoma, tombolSemua } from "./tiba-cerita.js?v=XTAG";
-import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=XTAG";
-import { furi } from "./dunia-label.js?v=XTAG";
-import { immerse } from "./dunia-hidup.js?v=XTAG";
+import { ADEGAN, polos, romaHtml } from "./tiba-data.js?v=20270116b";
+import { simpan, bukaBuku, bicarakan, pasangCss, sfx, tombolRoma, tombolSemua } from "./tiba-cerita.js?v=20270116b";
+import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=20270116b";
+import { furi } from "./dunia-label.js?v=20270102c";
+import { immerse } from "./dunia-hidup.js?v=20270116b";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CSS = `

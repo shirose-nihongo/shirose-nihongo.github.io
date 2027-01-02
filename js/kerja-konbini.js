@@ -1,7 +1,7 @@
 /* KERJA · KONBINI — pegawai Shirose Mart (ruang r-konbini), bos Bang Ucup. Percakapan hari ke-3 memakai SHIFT (kerja-shift.js), dipakai juga oleh shift harian di HP. */
-import { RAK } from "./dunia-belanja.js?v=20270116a";
-import { aksi, bicara, CUCI, dariRak, datang, jawab, kasir, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270116a";
-import { SHIFT } from "./kerja-shift.js?v=20270116a";
+import { RAK } from "./dunia-belanja.js?v=20270116b";
+import { aksi, bicara, CUCI, dariRak, datang, jawab, kasir, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270116b";
+import { SHIFT } from "./kerja-shift.js?v=20270116b";
 
 const ON = RAK.onigiri, MI = RAK.minuman, BIR = ["🍺", "ビール", 230];
 const cuci = () => aksi("cuci", "🧼", "Cuci tangan", { di: "cuci", jp: CUCI[0], id: CUCI[1] });

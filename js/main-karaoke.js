@@ -1,7 +1,7 @@
 /* MAIN · KARAOKE — pilih lagu, lalu karakter bernyanyi sungguhan: tiap ketukan memutar potongan vokal (lagu-karaoke.js, assets/dunia/karaoke) untuk suku kata itu.
  * Pas → nadanya tepat. Telat → nadanya turun, kecepatan → naik, salah tombol → meleset jauh dan goyang, terlewat → diam.
  * Vokal & iringan dibuat tools/karaoke/buat.py. Panggung: main-mesin.js. */
-import { THREE, acak, bidang, bola, bunyi, cat, furi, jepit, kana, kanvas, konteks, kotak, kumpul, polos, senyap, tabung, ucapkan } from "./main-mesin.js?v=20270116a";
+import { THREE, acak, bidang, bola, bunyi, cat, furi, jepit, kana, kanvas, konteks, kotak, kumpul, polos, senyap, tabung, ucapkan } from "./main-mesin.js?v=20270116b";
 import { LAGU } from "./lagu-karaoke.js?v=20270102a";
 
 const DIR = new URL("../assets/dunia/karaoke/", import.meta.url).href, VER = "?v=1", HURUF = "'Zen Kaku Gothic New','Noto Sans JP',sans-serif";

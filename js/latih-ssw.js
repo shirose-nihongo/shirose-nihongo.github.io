@@ -122,10 +122,10 @@ export async function bukaLatih(slug, opsi = {}) {
   const lulus = (h) => { const baru = h.n > selesaiHari(slug); simpan(slug, h.n); sfx("lulus"); if (baru) window.awardXP?.(20, 10); };
   /* dimainkan di dunia 3D (cutscene + tugas); tanpa WebGL 2 atau gagal dimuat: versi kartu */
   const main = async (h) => {
-    let M = null; try { M = await import("./main-mesin.js?v=20270116a"); } catch (e) {}
+    let M = null; try { M = await import("./main-mesin.js?v=20270116b"); } catch (e) {}
     if (DUNIA3D.includes(slug) && M?.bisa3D()) {
       try {
-        const L = await import("./main-latih.js?v=20270116a"); el.style.display = "none";
+        const L = await import("./main-latih.js?v=20270116b"); el.style.display = "none";
         if (await L.mainkanHari(h, D, slug, opsi)) lulus(h);
         el.style.display = ""; if (el.isConnected) daftar(); return;
       } catch (e) { console.warn("latih 3D:", e.message); el.style.display = ""; }
