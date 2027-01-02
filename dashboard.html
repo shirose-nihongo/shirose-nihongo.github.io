@@ -66,6 +66,22 @@
   .viral { display:inline-block; font-size:10px; font-weight:800; letter-spacing:.08em; color:#06101f; background:var(--oranye); border-radius:6px; padding:2px 6px; margin-right:6px; }
   .guru { grid-column:1/-1; width:100%; height:80vh; border:1px solid var(--garis2); border-radius:16px; background:#000; }
   .alasan { margin:8px 0 0; padding-left:18px; font-size:13px; line-height:1.6; }
+  .kartu { position:relative; box-shadow:inset 0 1px 0 rgba(94,234,255,.18), 0 10px 30px rgba(0,0,0,.25); }
+  .kartu::before { content:""; position:absolute; left:18px; top:0; width:44px; height:2px; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+  .kolom { display:flex; align-items:flex-end; gap:8px; height:210px; }
+  .kolom div { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; }
+  .kolom b { font-size:12px; } .kolom small { font-size:11px; color:var(--redup); white-space:nowrap; }
+  .kolom i { display:block; width:100%; max-width:54px; min-height:2px; border-radius:4px 4px 0 0; background:linear-gradient(var(--cyan), rgba(94,234,255,.15)); box-shadow:0 0 16px rgba(94,234,255,.25); }
+  .baris { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 52px; align-items:center; gap:10px; padding:6px 0; font-size:13px; }
+  .baris span { overflow-wrap:anywhere; } .baris small { display:block; color:var(--redup); font-size:11px; }
+  .baris u { display:block; height:8px; background:rgba(94,234,255,.1); border-radius:4px; text-decoration:none; }
+  .baris i { display:block; height:100%; min-width:2px; background:var(--cyan); border-radius:0 4px 4px 0; box-shadow:0 0 10px rgba(94,234,255,.4); }
+  .baris b { text-align:right; }
+  .halaman > .kartu:has(.baris) { grid-column:span 2; }
+  .halaman > .kartu.lebar:has(.baris) { grid-column:1/-1; }
+  .cincin { --warna:var(--cyan); width:112px; height:112px; border-radius:50%; margin-bottom:12px; display:grid; place-items:center; background:radial-gradient(closest-side, #101a2e 74%, transparent 75% 100%), conic-gradient(var(--warna) calc(var(--p) * 1%), rgba(94,234,255,.12) 0); filter:drop-shadow(0 0 10px rgba(94,234,255,.25)); }
+  .cincin.awas { --warna:var(--merah); }
+  .cincin span { text-align:center; font-weight:800; font-size:20px; } .cincin small { display:block; font-size:10px; font-weight:400; color:var(--redup); }
   .samar .rahasia { filter:blur(6px); user-select:none; }
 
   @media (max-width:820px) {
@@ -77,6 +93,8 @@
     nav button[aria-current="page"] { box-shadow:inset 0 -3px 0 var(--cyan); }
     .isi { padding:14px 12px calc(28px + env(safe-area-inset-bottom)); }
     .halaman { grid-template-columns:minmax(0,1fr); }
+    .halaman > .kartu:has(.baris) { grid-column:1/-1; }
+    .kolom { gap:4px; } .kolom b, .kolom small { font-size:10px; }
     .grafik small { font-size:9px; }
     .grafik div:nth-child(even) small { visibility:hidden; }
     /* di HP tabel jadi daftar bertumpuk supaya terbaca tanpa geser */
@@ -161,8 +179,30 @@ function grafik(data, nilai, label, kelas = "") {
 
 function kuota(judul, dipakai, batas, fmt = angka, ket = "") {
   if (dipakai == null) return stat(judul, "—", "Belum ada data (muncul sesudah deploy berikutnya)");
-  const persen = Math.min(100, (dipakai / batas) * 100);
-  return kartu(judul, `<div class="angka">${fmt(Math.max(0, batas - dipakai))}</div><div class="ket">sisa dari ${fmt(batas)} · terpakai ${fmt(dipakai)} (${persen.toFixed(1)}%)${ket ? " · " + ket : ""}</div><div class="bar${persen >= 80 ? " awas" : ""}"><i style="width:${persen}%"></i></div>`);
+  const persenPakai = Math.min(100, (dipakai / batas) * 100);
+  return kartu(judul, `<div class="cincin${persenPakai >= 80 ? " awas" : ""}" style="--p:${persenPakai}" role="img" aria-label="terpakai ${persenPakai.toFixed(1)}%"><span>${persenPakai.toFixed(persenPakai < 10 ? 1 : 0)}%<small>terpakai</small></span></div><div class="angka">${fmt(Math.max(0, batas - dipakai))}</div><div class="ket">sisa dari ${fmt(batas)} · terpakai ${fmt(dipakai)}${persenPakai >= 80 ? ' · <span class="buruk">⚠ hampir penuh</span>' : ""}${ket ? " · " + ket : ""}</div>`);
+}
+/* diagram kolom (urut waktu) dan batang mendatar (urut peringkat), satu warna, angka ditulis langsung */
+const ringkas = (n) => new Intl.NumberFormat("id-ID", { notation: "compact", maximumFractionDigits: 1 }).format(n || 0);
+const namaBulan = (b) => new Date(b + "-15T00:00:00Z").toLocaleDateString("id-ID", { month: "short", year: "2-digit", timeZone: "UTC" });
+function kolom(judul, data) {
+  if (!data.length) return kartu(judul, `<div class="ket">Belum ada data</div>`, true);
+  const maks = Math.max(1, ...data.map((x) => x.nilai));
+  return kartu(judul, `<div class="kolom">${data.map((x) => `<div title="${esc(x.label)}: ${angka(x.nilai)}"><b>${ringkas(x.nilai)}</b><i style="height:${Math.round((x.nilai / maks) * 72)}%"></i><small>${esc(x.label)}</small></div>`).join("")}</div>`, true);
+}
+function batang(judul, data, lebar) {
+  const maks = Math.max(1, ...data.map((x) => x.nilai));
+  return kartu(judul, data.map((x) => `<div class="baris" title="${esc(x.label)}: ${angka(x.nilai)}"><span>${esc(x.label)}${x.ket ? `<small>${esc(x.ket)}</small>` : ""}</span><u><i style="width:${(x.nilai / maks) * 100}%"></i></u><b>${ringkas(x.nilai)}</b></div>`).join("") || `<div class="ket">Belum ada data</div>`, lebar);
+}
+/* jumlahkan angka per bulan terbit konten (WIB) */
+function perBulanTerbit(daftar) {
+  const m = new Map();
+  for (const x of daftar) {
+    if (isNaN(Date.parse(x.waktu))) continue;
+    const b = new Date(Date.parse(x.waktu) + 25200000).toISOString().slice(0, 7);
+    m.set(b, (m.get(b) || 0) + (x.tayangan || 0));
+  }
+  return [...m].sort().map(([b, nilai]) => ({ label: namaBulan(b), nilai }));
 }
 function tautanWa(wa) {
   const n = String(wa || "").replace(/\D/g, "").replace(/^0/, "62");
@@ -207,10 +247,10 @@ function analisis(nama, daftar) {
   const pola = (judul, kunci) => {
     const grup = new Map();
     for (const x of daftar) grup.set(kunci(x), [...(grup.get(kunci(x)) || []), skor(x)]);
-    return kartu(`${nama} · ${judul}`, tabel([judul, "Jumlah", "Biasanya dapat"], [...grup].sort((a, b) => tengah(b[1]) - tengah(a[1])).map(([k, v]) => [esc(k), angka(v.length) + (v.length < 3 ? " (terlalu sedikit)" : ""), angka(tengah(v))])), true);
+    return batang(`${nama} · biasanya dapat, per ${judul}`, [...grup].map(([k, v]) => ({ label: k, nilai: tengah(v), ket: v.length + " konten" + (v.length < 3 ? " (terlalu sedikit)" : "") })).sort((a, b) => b.nilai - a.nilai));
   };
   return atas.map((x, i) => kartu(`${nama} · juara ${i + 1}`, `<div class="angka">${angka(skor(x))}</div><div class="ket">${x.tayangan != null ? "tayangan" : "suka + komentar"} · ${biasa ? (skor(x) / biasa).toFixed(1).replace(".", ",") + "x biasanya · " : ""}${esc(x.jenis || "")}</div><div class="ket">${tautan(x.url, x.judul)}</div><ul class="alasan">${alasan(x, daftar)}</ul>`)).join("")
-    + pola("Jenis", (x) => x.jenis || "-") + pola("Seri", seri) + pola("Hari", (x) => wibBagian(x.waktu, { weekday: "long" })) + pola("Jam", (x) => jamPosting(x.waktu));
+    + pola("jenis", (x) => x.jenis || "-") + pola("seri", seri) + pola("hari", (x) => wibBagian(x.waktu, { weekday: "long" })) + pola("jam", (x) => jamPosting(x.waktu));
 }
 
 /* ---------- halaman ---------- */
@@ -274,6 +314,8 @@ const HALAMAN = [
       stat("Subscriber", angka(y.subscriber), esc(y.nama)),
       stat("Total tayangan", angka(y.tayangan)),
       stat("Jumlah video", angka(y.jumlahVideo)),
+      kolom("Tayangan per bulan terbit (dari 50 video terakhir)", perBulanTerbit(y.video)),
+      batang("10 video paling banyak ditonton", [...y.video].sort((a, b) => b.tayangan - a.tayangan).slice(0, 10).map((v) => ({ label: v.judul.slice(0, 40), nilai: v.tayangan })), true),
       kartu("50 video terakhir, paling banyak ditonton di atas", tabel(["Judul", "Tayangan", "Suka", "Komentar", "Share", "Simpan", "Subscriber", "Tanggal"], peringkat(y.video, (v) => v.tayangan).map((v) => [judulKonten(v), angka(v.tayangan), angka(v.suka), angka(v.komentar), ada(v.share), ada(v.simpan), ada(v.subscriber), esc(tgl(v.waktu))])) + `<div class="ket">VIRAL = tayangan 2x lipat atau lebih dari biasanya.</div>` + (y.catatan ? `<div class="galat">${esc(y.catatan)}</div>` : ""), true),
     ].join("")),
   ] },
@@ -281,6 +323,9 @@ const HALAMAN = [
     jika(d.instagram, "Instagram", (g) => [
       stat("Pengikut", angka(g.pengikut), "@" + esc(g.nama)),
       stat("Jumlah post", angka(g.jumlahPost)),
+      g.bulanan?.length ? kolom("Total tayangan akun per bulan", g.bulanan.map((b) => ({ label: namaBulan(b.bulan), nilai: b.tayangan })))
+        : kolom("Tayangan per bulan terbit (dari 50 post terakhir)", perBulanTerbit(g.post)),
+      batang("10 post paling banyak ditonton", [...g.post].filter((p) => p.tayangan != null).sort((a, b) => b.tayangan - a.tayangan).slice(0, 10).map((p) => ({ label: p.judul.slice(0, 40), nilai: p.tayangan })), true),
       kartu("50 post terakhir, paling ramai di atas", tabel(["Caption", "Views", "Suka", "Komentar", "Save", "Share", "Follow", "Tanggal"], peringkat(g.post, (p) => p.tayangan ?? p.suka + p.komentar).map((p) => [judulKonten(p), ada(p.tayangan), angka(p.suka), angka(p.komentar), ada(p.simpan), ada(p.share), ada(p.follow), esc(tgl(p.waktu))])) + `<div class="ket">VIRAL = views (kalau belum ada: suka + komentar) 2x lipat atau lebih dari biasanya. Follow per konten tidak disediakan Meta untuk Reels.</div>` + (g.catatan ? `<div class="galat">${esc(g.catatan)}</div>` : ""), true),
     ].join("")),
   ] },

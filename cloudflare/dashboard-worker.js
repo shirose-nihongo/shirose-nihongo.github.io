@@ -279,7 +279,11 @@ async function bagianInstagram(env) {
   try { if (!lewatIG && media.length) insight = await insightInstagram(token, media.map((m) => m.id)); }
   catch (e) { catatan = "Views, save, share belum terbaca: " + e.message; }
   if (lewatIG) catatan = "Views, save, share hanya diambil untuk token Meta Business.";
+  let bulanan = [];
+  try { if (!lewatIG) bulanan = await tayanganBulananInstagram(token, akun); }
+  catch (e) { catatan = catatan || "Tayangan per bulan belum terbaca: " + e.message; }
   return {
+    bulanan,
     catatan,
     nama: me.username, pengikut: me.followers_count || 0, jumlahPost: me.media_count || 0,
     post: media.map((m) => ({ judul: (m.caption || "(tanpa caption)").slice(0, 70), url: m.permalink, suka: m.like_count || 0, komentar: m.comments_count || 0, waktu: m.timestamp,
@@ -307,6 +311,29 @@ async function insightInstagram(token, ids) {
     if (metrik.startsWith("views") && galat && !jawaban.some((x) => x?.code === 200)) throw new Error(galat);
   }
   return hasil;
+}
+
+/* Total tayangan akun 6 bulan terakhir. Satu permintaan dibatasi 30 hari, jadi tiap bulan dipecah dua. */
+async function tayanganBulananInstagram(token, akun) {
+  const kini = new Date(), potongan = [];
+  for (let i = 5; i >= 0; i--) {
+    const awal = Date.UTC(kini.getUTCFullYear(), kini.getUTCMonth() - i, 1), akhir = Date.UTC(kini.getUTCFullYear(), kini.getUTCMonth() - i + 1, 1);
+    const tengah = awal + 15 * 86400000, bulan = new Date(awal).toISOString().slice(0, 7);
+    for (const [a, b] of [[awal, tengah], [tengah, Math.min(akhir, Date.now())]]) if (a < b) potongan.push({ bulan, a: a / 1000, b: Math.floor(b / 1000) });
+  }
+  const r = await fetch("https://graph.facebook.com/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ access_token: token, include_headers: "false", batch: JSON.stringify(potongan.map((p) => ({ method: "GET", relative_url: `${akun}/insights?metric=views&metric_type=total_value&period=day&since=${p.a}&until=${p.b}` }))) }).toString() });
+  if (!r.ok) throw new Error("insight akun " + r.status);
+  const total = new Map();
+  let galat = "";
+  (await r.json()).forEach((x, i) => {
+    const isi = JSON.parse(x?.body || "{}");
+    if (x?.code !== 200) { galat = isi.error?.message || galat; return; }
+    const n = isi.data?.[0]?.total_value?.value;
+    if (n != null) total.set(potongan[i].bulan, (total.get(potongan[i].bulan) || 0) + n);
+  });
+  if (!total.size && galat) throw new Error(galat);
+  return [...total].map(([bulan, tayangan]) => ({ bulan, tayangan }));
 }
 
 /* ---------- kuota paket gratis ---------- */
