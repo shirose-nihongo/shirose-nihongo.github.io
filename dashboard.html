@@ -6,13 +6,15 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Dashboard · Shirose</title>
 <style>
-  :root { --bg:#0f0b14; --kartu:#1a1421; --garis:#2e2639; --teks:#f3eefa; --redup:#9a8fa8; --aksen:#e86fa0; --hijau:#6fd39a; --merah:#ff7a7a; }
+  :root { --bg:#241510; --kartu:#37211a; --garis:#5a382b; --teks:#fff6ee; --redup:#c3a79a; --aksen:#f59a3c; --hijau:#6fd39a; --merah:#ff8d7a; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--teks); }
   header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--garis); flex-wrap:wrap; }
   header h1 { font-size:18px; margin:0; }
   header .info { color:var(--redup); font-size:13px; }
-  button { font:inherit; background:var(--aksen); color:#1a0f18; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:600; }
+  a { color:var(--aksen); }
+  .gulir { overflow-x:auto; }
+  button { font:inherit; background:var(--aksen); color:#241510; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:600; }
   button.kedua { background:transparent; color:var(--teks); border:1px solid var(--garis); }
   main { padding:24px; display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width:1200px; margin:0 auto; }
   .kartu { background:var(--kartu); border:1px solid var(--garis); border-radius:14px; padding:18px; }
@@ -59,9 +61,10 @@
   </div>
 
   <div class="kartu">
-    <h2>Saldo DOKU</h2>
-    <div class="angka" id="dokuSaldo">—</div>
-    <div id="dokuPesan" class="kosong"></div>
+    <h2>Uang masuk bulan ini</h2>
+    <div class="angka" id="uangBulan">—</div>
+    <div class="kosong" id="uangRinci"></div>
+    <div class="galat" id="galatUang"></div>
   </div>
 
   <div class="kartu">
@@ -97,12 +100,36 @@
   </div>
 
   <div class="kartu lebar">
-    <h2>R2 bucket</h2>
-    <table>
-      <thead><tr><th>Nama</th><th>Dibuat</th></tr></thead>
+    <h2>Pembayaran terbaru (DOKU &amp; Mayar)</h2>
+    <div class="gulir"><table>
+      <thead><tr><th>Waktu</th><th>Lewat</th><th>Email</th><th>Produk</th><th>Nominal</th><th>Status</th></tr></thead>
+      <tbody id="tabelUang"></tbody>
+    </table></div>
+  </div>
+
+  <div class="kartu lebar">
+    <h2>Penyimpanan R2</h2>
+    <div class="gulir"><table>
+      <thead><tr><th>Bucket</th><th>Ukuran</th><th>Jumlah file</th></tr></thead>
       <tbody id="tabelR2"></tbody>
-    </table>
+    </table></div>
     <div id="galatR2" class="galat"></div>
+  </div>
+
+  <div class="kartu">
+    <h2>YouTube</h2>
+    <div class="angka" id="ytSub">—</div>
+    <div class="kosong" id="ytRinci"></div>
+    <div class="galat" id="galatYt"></div>
+    <div class="gulir"><table><tbody id="tabelYt"></tbody></table></div>
+  </div>
+
+  <div class="kartu">
+    <h2>Instagram</h2>
+    <div class="angka" id="igPengikut">—</div>
+    <div class="kosong" id="igRinci"></div>
+    <div class="galat" id="galatIg"></div>
+    <div class="gulir"><table><tbody id="tabelIg"></tbody></table></div>
   </div>
 </main>
 
@@ -122,10 +149,12 @@ const app = initializeApp({
 const auth = getAuth(app);
 
 const $ = (id) => document.getElementById(id);
-const tampil = (id, ya) => { $(id).style.display = ya ? "" : "none"; };
+const tampil = (id, ya) => { $(id).classList.toggle("sel", !ya); };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const tgl = (s) => (s ? new Date(s).toLocaleString("id-ID") : "-");
 const angka = (n) => Number(n || 0).toLocaleString("id-ID");
+const rupiah = (n) => "Rp" + angka(n);
+const ukuran = (b) => (b == null ? "-" : b >= 1e9 ? (b / 1e9).toFixed(2) + " GB" : b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.round(b / 1e3) + " KB");
 
 function tampilLogin(ya) {
   tampil("bagianLogin", ya);
@@ -152,6 +181,7 @@ async function muat() {
 }
 
 function render(d) {
+  $("diperbarui").textContent = "Diperbarui " + tgl(Date.now());
   // Firestore
   const f = d.firestore;
   if (f?.ok) {
@@ -159,19 +189,19 @@ function render(d) {
     $("galatFirestore").textContent = "";
     $("tabelSiswa").innerHTML = f.data.siswaTerbaru.map((s) => `<tr><td>${esc(s.nama)}<br><code>${esc(s.email)}</code></td><td>${esc(tgl(s.dibuat))}</td></tr>`).join("") || `<tr><td colspan="2" class="kosong">Belum ada</td></tr>`;
     $("galatSiswa").textContent = "";
-    $("diperbarui").textContent = "Diperbarui " + tgl(f.data.diperbarui);
   } else {
     $("galatFirestore").textContent = f?.error || "Tidak tersedia";
   }
 
-  // DOKU
-  const doku = d.doku;
-  if (doku?.ok && doku.data.status !== "belum_dikonfigurasi") {
-    $("dokuSaldo").textContent = doku.data.saldo ?? "-";
-    $("dokuPesan").textContent = "";
+  // Uang masuk
+  const u = d.uang;
+  if (u?.ok) {
+    $("galatUang").textContent = u.data.perluCek ? u.data.perluCek + " pembayaran perlu dicek manual" : "";
+    $("uangBulan").textContent = rupiah(u.data.bulanIni);
+    $("uangRinci").textContent = `Hari ini ${rupiah(u.data.hariIni)} · total ${rupiah(u.data.total)} dari ${angka(u.data.transaksi)} pembayaran (belum dipotong biaya)`;
+    $("tabelUang").innerHTML = u.data.terbaru.map((x) => `<tr><td>${esc(tgl(x.waktu))}</td><td>${esc(x.sumber)}</td><td>${esc(x.email)}</td><td>${esc(x.produk)}</td><td>${rupiah(x.nominal)}</td><td class="${x.status === "aktif" ? "oke" : "galat"}">${esc(x.status)}</td></tr>`).join("") || `<tr><td colspan="6" class="kosong">Belum ada pembayaran tercatat</td></tr>`;
   } else {
-    $("dokuSaldo").textContent = "—";
-    $("dokuPesan").textContent = doku?.data?.pesan || doku?.error || "";
+    $("galatUang").textContent = u?.error || "Tidak tersedia";
   }
 
   // GitHub
@@ -197,10 +227,32 @@ function render(d) {
   // R2
   const r2 = d.r2;
   if (r2?.ok) {
-    $("galatR2").textContent = "";
-    $("tabelR2").innerHTML = r2.data.map((b) => `<tr><td>${esc(b.nama)}</td><td>${esc(tgl(b.dibuat))}</td></tr>`).join("") || `<tr><td colspan="2" class="kosong">Belum ada bucket</td></tr>`;
+    $("galatR2").textContent = r2.data.catatan;
+    $("tabelR2").innerHTML = r2.data.bucket.map((b) => `<tr><td>${esc(b.nama)}</td><td>${ukuran(b.byte)}</td><td>${b.file == null ? "-" : angka(b.file)}</td></tr>`).join("") || `<tr><td colspan="3" class="kosong">Belum ada bucket</td></tr>`;
   } else {
     $("galatR2").textContent = r2?.error || "Tidak tersedia";
+  }
+
+  // YouTube
+  const y = d.youtube;
+  if (y?.ok) {
+    $("galatYt").textContent = "";
+    $("ytSub").textContent = angka(y.data.subscriber);
+    $("ytRinci").textContent = `subscriber · ${angka(y.data.tayangan)} tayangan · ${angka(y.data.jumlahVideo)} video`;
+    $("tabelYt").innerHTML = y.data.video.map((v) => `<tr><td><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.judul)}</a></td><td>${angka(v.tayangan)} ▶ · ${angka(v.suka)} ♥</td></tr>`).join("");
+  } else {
+    $("galatYt").textContent = y?.error || "Tidak tersedia";
+  }
+
+  // Instagram
+  const ig = d.instagram;
+  if (ig?.ok) {
+    $("galatIg").textContent = "";
+    $("igPengikut").textContent = angka(ig.data.pengikut);
+    $("igRinci").textContent = `pengikut @${ig.data.nama} · ${angka(ig.data.jumlahPost)} post`;
+    $("tabelIg").innerHTML = ig.data.post.map((p) => `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.judul)}</a></td><td>${angka(p.suka)} ♥ · ${angka(p.komentar)} 💬</td></tr>`).join("");
+  } else {
+    $("galatIg").textContent = ig?.error || "Tidak tersedia";
   }
 }
 

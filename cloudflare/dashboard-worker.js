@@ -1,6 +1,6 @@
 /* =====================================================================
  * SHIROSE DASHBOARD — Cloudflare Worker (khusus owner).
- * Mengumpulkan ringkasan: Firestore, Cloudflare (traffic + R2), GitHub, DOKU.
+ * Mengumpulkan ringkasan: Firestore, uang masuk, Cloudflare (traffic + R2), GitHub, YouTube, Instagram.
  * Semua secret hanya ada di Worker; frontend tidak pernah melihatnya.
  *
  * Deploy: Cloudflare → Workers → buat Worker "shirose-dashboard" → tempel kode ini.
@@ -11,8 +11,11 @@
  *   CF_ZONE_ID               = ID zone shirosenihongo.com (untuk traffic).
  *   GH_TOKEN                 = fine-grained PAT GitHub read-only untuk repo.
  *   OWNER_EMAIL              = email Google owner dashboard.
+ *   YT_API_KEY               = API key Google dengan YouTube Data API v3 aktif.
+ *   IG_TOKEN                 = token panjang Instagram (akun Business/Creator).
  * Variable (biasa):
- *   GH_REPO = shirose-nihongo/shirose-nihongo.github.io
+ *   GH_REPO    = shirose-nihongo/shirose-nihongo.github.io
+ *   YT_CHANNEL = handle (@nama) atau ID channel (UC...).
  *
  * Akses: hanya email yang sama dengan secret OWNER_EMAIL dan sudah diverifikasi.
  * Tidak ada email owner di kode. Cek dilakukan di server.
@@ -51,7 +54,14 @@ async function verifikasiOwner(idToken, env) {
 
 /* ---------- bagian data ---------- */
 
+function butuh(env, ...nama) {
+  const kurang = nama.filter((n) => !env[n]);
+  if (kurang.length) throw new Error("Belum diisi di Worker: " + kurang.join(", "));
+}
+const tanggalLalu = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+
 async function bagianFirestore(env) {
+  butuh(env, "FIREBASE_SERVICE_ACCOUNT");
   const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
   const tok = await accessToken(sa);
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`;
@@ -77,11 +87,11 @@ async function bagianFirestore(env) {
 }
 
 async function bagianTraffic(env) {
-  const tgl = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  butuh(env, "CF_API_TOKEN", "CF_ZONE_ID");
   const q = `query($zone: String!, $a: Date!, $b: Date!) { viewer { zones(filter: { zoneTag: $zone }) { httpRequests1dGroups(limit: 14, filter: { date_geq: $a, date_leq: $b }) { dimensions { date } sum { requests pageViews } uniq { uniques } } } } }`;
   const r = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST", headers: { Authorization: "Bearer " + env.CF_API_TOKEN, "Content-Type": "application/json" },
-    body: JSON.stringify({ query: q, variables: { zone: env.CF_ZONE_ID, a: tgl(13), b: tgl(0) } }),
+    body: JSON.stringify({ query: q, variables: { zone: env.CF_ZONE_ID, a: tanggalLalu(13), b: tanggalLalu(0) } }),
   });
   if (!r.ok) throw new Error("Cloudflare GraphQL " + r.status);
   const j = await r.json();
@@ -92,15 +102,45 @@ async function bagianTraffic(env) {
     .sort((a, b) => (a.tanggal < b.tanggal ? -1 : 1));
 }
 
+/* R2: daftar bucket (izin Account > Workers R2 Storage > Read) + ukuran & jumlah file dari
+ * GraphQL Analytics (izin Account > Account Analytics > Read). Salah satu saja sudah cukup. */
 async function bagianR2(env) {
-  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/r2/buckets`, { headers: { Authorization: "Bearer " + env.CF_API_TOKEN } });
-  if (!r.ok) throw new Error("R2 " + r.status);
-  const buckets = (await r.json()).result?.buckets || [];
-  // API bucket R2 tidak memberi ukuran penyimpanan; hanya daftar nama dan tanggal dibuat.
-  return buckets.map((b) => ({ nama: b.name, dibuat: b.creation_date }));
+  butuh(env, "CF_API_TOKEN", "CF_ACCOUNT_ID");
+  const auth = { Authorization: "Bearer " + env.CF_API_TOKEN };
+  const daftar = async () => {
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/r2/buckets`, { headers: auth });
+    if (!r.ok) throw new Error("daftar bucket " + r.status);
+    return (await r.json()).result?.buckets || [];
+  };
+  const ukuran = async () => {
+    const q = `query($akun: String!, $a: Date!) { viewer { accounts(filter: { accountTag: $akun }) { r2StorageAdaptiveGroups(limit: 1000, filter: { date_geq: $a }, orderBy: [date_DESC]) { max { objectCount payloadSize } dimensions { bucketName date } } } } }`;
+    const r = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+      method: "POST", headers: { ...auth, "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q, variables: { akun: env.CF_ACCOUNT_ID, a: tanggalLalu(3) } }),
+    });
+    if (!r.ok) throw new Error("ukuran " + r.status);
+    const j = await r.json();
+    if (j.errors?.length) throw new Error(j.errors[0].message);
+    const hasil = {};
+    // urut tanggal terbaru dulu, jadi baris pertama tiap bucket yang dipakai
+    for (const x of j.data.viewer.accounts[0]?.r2StorageAdaptiveGroups || []) {
+      const n = x.dimensions.bucketName;
+      if (!hasil[n]) hasil[n] = { byte: x.max.payloadSize, file: x.max.objectCount };
+    }
+    return hasil;
+  };
+  const [d, u] = await Promise.allSettled([daftar(), ukuran()]);
+  if (d.status === "rejected" && u.status === "rejected") throw new Error(d.reason.message + "; " + u.reason.message);
+  const isi = u.status === "fulfilled" ? u.value : {};
+  const nama = new Set([...(d.status === "fulfilled" ? d.value.map((b) => b.name) : []), ...Object.keys(isi)]);
+  return {
+    bucket: [...nama].sort().map((n) => ({ nama: n, byte: isi[n]?.byte ?? null, file: isi[n]?.file ?? null })),
+    catatan: u.status === "rejected" ? "Ukuran tidak terbaca: " + u.reason.message : "",
+  };
 }
 
 async function bagianGitHub(env) {
+  butuh(env, "GH_TOKEN", "GH_REPO");
   const h = { Authorization: "Bearer " + env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "shirose-dashboard" };
   const [commits, pages] = await Promise.all([
     fetch(`https://api.github.com/repos/${env.GH_REPO}/commits?per_page=5`, { headers: h }),
@@ -112,9 +152,74 @@ async function bagianGitHub(env) {
   return { commitTerbaru: daftar, deployPages: build ? { status: build.status, waktu: build.updated_at } : null };
 }
 
-/* DOKU: belum terhubung. Isi setelah endpoint saldo/settlement DOKU dipastikan dari dokumentasi merchant. */
-async function bagianDoku() {
-  return { status: "belum_dikonfigurasi", pesan: "Endpoint saldo DOKU belum dipasang." };
+/* Uang masuk: dibaca dari catatan pembayaran yang ditulis doku-worker (bayar_trx) dan mayar-worker
+ * (mayar_trx). Ini BUKAN saldo rekening DOKU: tidak memperhitungkan biaya admin atau pencairan. */
+async function bagianUang(env) {
+  butuh(env, "FIREBASE_SERVICE_ACCOUNT");
+  const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
+  const tok = await accessToken(sa);
+  const url = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents:runQuery`;
+  const ambil = async (koleksi, sumber) => {
+    const r = await fetch(url, {
+      method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: koleksi }], limit: 2000,
+        where: { fieldFilter: { field: { fieldPath: "status" }, op: "IN", value: { arrayValue: { values: [{ stringValue: "aktif" }, { stringValue: "perlu_cek" }] } } } } } }),
+    });
+    if (!r.ok) throw new Error(koleksi + " " + r.status);
+    return (await r.json()).filter((x) => x.document).map((x) => {
+      const f = x.document.fields || {};
+      const angka = (v) => Number(v?.integerValue ?? v?.doubleValue ?? 0);
+      return { sumber, email: f.email?.stringValue || "-", produk: f.produk?.stringValue || "-", status: f.status?.stringValue,
+        nominal: angka(f.nominal), waktu: angka(f.dibayar) || angka(f.waktu) };
+    });
+  };
+  const semua = [...await ambil("bayar_trx", "DOKU"), ...await ambil("mayar_trx", "Mayar")].sort((a, b) => b.waktu - a.waktu);
+  const wib = (ms) => new Date(ms + 25200000).toISOString();
+  const hariIni = wib(Date.now()).slice(0, 10), bulanIni = hariIni.slice(0, 7);
+  const jumlah = (d) => d.reduce((n, x) => n + x.nominal, 0);
+  return {
+    hariIni: jumlah(semua.filter((x) => wib(x.waktu).startsWith(hariIni))),
+    bulanIni: jumlah(semua.filter((x) => wib(x.waktu).startsWith(bulanIni))),
+    total: jumlah(semua), transaksi: semua.length,
+    perluCek: semua.filter((x) => x.status === "perlu_cek").length,
+    terbaru: semua.slice(0, 10),
+  };
+}
+
+/* YouTube: angka publik lewat YouTube Data API v3 (cukup API key). */
+async function bagianYouTube(env) {
+  butuh(env, "YT_API_KEY", "YT_CHANNEL");
+  const api = async (path) => {
+    const r = await fetch("https://www.googleapis.com/youtube/v3/" + path + "&key=" + env.YT_API_KEY);
+    if (!r.ok) throw new Error("YouTube " + r.status);
+    return r.json();
+  };
+  const id = env.YT_CHANNEL.startsWith("UC") ? "id=" + encodeURIComponent(env.YT_CHANNEL) : "forHandle=" + encodeURIComponent(env.YT_CHANNEL);
+  const ch = (await api("channels?part=snippet,statistics,contentDetails&" + id)).items?.[0];
+  if (!ch) throw new Error("Channel tidak ditemukan");
+  const daftar = (await api("playlistItems?part=contentDetails&maxResults=5&playlistId=" + ch.contentDetails.relatedPlaylists.uploads)).items || [];
+  const video = daftar.length ? (await api("videos?part=snippet,statistics&id=" + daftar.map((v) => v.contentDetails.videoId).join(","))).items : [];
+  return {
+    nama: ch.snippet.title, subscriber: Number(ch.statistics.subscriberCount || 0),
+    tayangan: Number(ch.statistics.viewCount || 0), jumlahVideo: Number(ch.statistics.videoCount || 0),
+    video: video.map((v) => ({ judul: v.snippet.title, url: "https://youtu.be/" + v.id, tayangan: Number(v.statistics.viewCount || 0), suka: Number(v.statistics.likeCount || 0), waktu: v.snippet.publishedAt })),
+  };
+}
+
+/* Instagram: "Instagram API with Instagram Login" (akun Business/Creator). Token panjang berlaku 60 hari. */
+async function bagianInstagram(env) {
+  butuh(env, "IG_TOKEN");
+  const api = async (path) => {
+    const r = await fetch("https://graph.instagram.com/" + path + "&access_token=" + encodeURIComponent(env.IG_TOKEN));
+    if (!r.ok) throw new Error("Instagram " + r.status + " (token mungkin kedaluwarsa)");
+    return r.json();
+  };
+  const me = await api("me?fields=username,followers_count,media_count");
+  const media = (await api("me/media?fields=caption,like_count,comments_count,permalink,timestamp&limit=5")).data || [];
+  return {
+    nama: me.username, pengikut: me.followers_count || 0, jumlahPost: me.media_count || 0,
+    post: media.map((m) => ({ judul: (m.caption || "(tanpa caption)").slice(0, 70), url: m.permalink, suka: m.like_count || 0, komentar: m.comments_count || 0, waktu: m.timestamp })),
+  };
 }
 
 async function jalankan(nama, fn) {
@@ -132,14 +237,16 @@ export default {
     try {
       const idToken = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
       if (!idToken || !(await verifikasiOwner(idToken, env))) return out(403, { error: "Bukan owner." });
-      const [firestore, traffic, r2, github, doku] = await Promise.all([
+      const [firestore, traffic, r2, github, uang, youtube, instagram] = await Promise.all([
         jalankan("firestore", () => bagianFirestore(env)),
         jalankan("traffic", () => bagianTraffic(env)),
         jalankan("r2", () => bagianR2(env)),
         jalankan("github", () => bagianGitHub(env)),
-        jalankan("doku", () => bagianDoku(env)),
+        jalankan("uang", () => bagianUang(env)),
+        jalankan("youtube", () => bagianYouTube(env)),
+        jalankan("instagram", () => bagianInstagram(env)),
       ]);
-      return out(200, { firestore, traffic, r2, github, doku });
+      return out(200, { firestore, traffic, r2, github, uang, youtube, instagram });
     } catch (e) {
       return out(500, { error: "Gagal memuat dashboard." });
     }
