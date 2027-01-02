@@ -1644,11 +1644,21 @@ function _ymdLocal(d = new Date()){
 }
 export async function recordActivity(type, count = 1){
   if (!currentUser) return;
-  const allowed = new Set(["kanji","kosakata","latihan","ujian","sesi"]);
+  const allowed = new Set(["kanji","kosakata","latihan","ujian","sesi","menit"]);
   if (!allowed.has(type)) return;
   // Masuk antrean; dikirim sekali (increment, tanpa baca) oleh simpanSekarang().
   const ymd = _ymdLocal(), q = _q(), a = q.act[ymd] || (q.act[ymd] = {});
   a[type] = (Number(a[type]) || 0) + (Number(count) || 1); _qSet(q); _jadwalSimpan();
+}
+/* Lama pemakaian (menit) untuk dashboard owner: dihitung 1 per menit hanya saat layar terlihat dan
+ * ada sentuhan/ketikan dalam 2 menit terakhir. Ikut antrean aktivitas, jadi tidak menambah tulisan per menit. */
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  let sentuh = Date.now();
+  for (const ev of ["pointerdown", "keydown", "scroll", "touchstart"]) window.addEventListener(ev, () => { sentuh = Date.now(); }, { passive: true, capture: true });
+  setInterval(() => {
+    if (!currentSiswaDoc || akunStatus(currentSiswaDoc) !== "aktif") return;
+    if (document.visibilityState === "visible" && Date.now() - sentuh < 120000) recordActivity("menit", 1).catch(() => {});
+  }, 60000);
 }
 export async function listActivity(ym /* YYYYMM */){
   if (!currentUser) return {};
