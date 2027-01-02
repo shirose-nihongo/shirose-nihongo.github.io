@@ -138,6 +138,8 @@ async function main(S, hari, D, slug, opsi, beres) {
 
   const SK = .95, diam = (o) => { o.kanan.ke(-52, 118, 14); o.kiri.ke(52, 118, 14); };
   const [aku, bos] = [await S.orang(SERAGAM(S.info.kar, T.baju)), await S.orang(SERAGAM(PELATIH[slug] || PELATIH.construction, T.baju), true)]; if (!S.hidup()) return;
+  /* rambut di atas tepi helm tidak digambar, supaya tidak menembus helm */
+  const pangkas = (o) => { const batas = { value: (3.08 + (T.caping ? .2 : .12)) * 100 }; for (const m of o.dalam.children) if (m.isMesh && (m.name === "rambut" || m.name === "poni")) { m.updateMatrix(); const lama = m.material.onBeforeCompile, uM = { value: m.matrix }; m.material.onBeforeCompile = (s, r) => { lama.call(m.material, s, r); s.uniforms.uM = uM; s.uniforms.uBatas = batas; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform mat4 uM;\nvarying float vTinggi;").replace("#include <project_vertex>", "vTinggi = (uM * vec4(transformed, 1.)).y;\n#include <project_vertex>"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uBatas;\nvarying float vTinggi;").replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (vTinggi > uBatas) discard;"); }; m.material.customProgramCacheKey = () => "latih-pangkas"; m.material.needsUpdate = true; } };
   /* alat pelindung di kepala sesuai bidang */
   const pelindung = (o) => {
     const g = new THREE.Group(), w = cat(T.helm, .4, { clearcoat: .7 });
@@ -147,7 +149,7 @@ async function main(S, hari, D, slug, opsi, beres) {
     g.position.set(0, 3.08, 0); o.grup.add(g);
     if (T.rompi) o.grup.add(tabung(.42, .5, .8, cat(T.rompi, .6, { transparent: true, opacity: .75 }), 0, 1.45, 0));
   };
-  for (const o of [aku, bos]) { o.grup.scale.setScalar(SK); diam(o); G.add(o.grup); pelindung(o); }
+  for (const o of [aku, bos]) { o.grup.scale.setScalar(SK); diam(o); G.add(o.grup); pelindung(o); pangkas(o); }
   const BOS = [-1.75, 0], AKU = [1.45, .7];
   bos.grup.position.set(BOS[0], 0, BOS[1]); bos.grup.rotation.y = .45; aku.grup.position.set(AKU[0], 0, AKU[1]); aku.grup.rotation.y = -.35;
   /* lantai kerja */
@@ -328,7 +330,7 @@ async function main(S, hari, D, slug, opsi, beres) {
     async "3d-pilah"(a) {
       const n = a.wadah.length, jarak = Math.min(2.6, 7.4 / n);
       const W2 = a.wadah.map(([jp, , warna], i) => { const g = new THREE.Group(), t = jarak * .72; balok(g, warna, t, .1, t, 0, .05, 0); for (const s of [-1, 1]) { balok(g, warna, t, .85, .1, 0, .43, s * t / 2); balok(g, warna, .1, .85, t, s * t / 2, .43, 0); } const s = kartu(["①", "②", "③", "④"][i], jp); s.position.set(0, 1.85, 0); s.scale.setScalar(Math.min(1.5, jarak * .8)); g.add(s); g.position.set((i - (n - 1) / 2) * jarak, 0, -3.1); return taruh(g); });
-      bos.grup.position.set(-3.9, 0, .6); bos.grup.rotation.y = 1; aku.grup.position.set(2.8, 0, 1.4); shot("jauh");
+      bos.grup.position.set(-3.1, 0, .6); bos.grup.rotation.y = 1; aku.grup.position.set(2.5, 0, 1.4); shot("jauh");
       S.kata(`<b>${ja(a.judul)}</b><br>「${ja(a.jp || "分[わ]けてください。")}」`); ucapBos(a.jp || "分[わ]けてください。"); await lanjut();
       const urutan = acak(a.benda);
       for (let i = 0; i < urutan.length && S.hidup(); i++) {
