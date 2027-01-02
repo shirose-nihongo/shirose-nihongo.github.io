@@ -1,0 +1,3350 @@
+{
+ "slug": "accommodation",
+ "nama": "Akomodasi (Hotel)",
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Salam dan sikap dasar",
+   "sumber": "bab3.json §1 \"Salam\"; bab3.json §2 \"Sikap Dasar dan Ojigi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "はじめまして。フロント主任[しゅにん]の伊藤[いとう]です。サービスは挨拶[あいさつ]から始[はじ]まります。",
+     "id": "Salam kenal, saya Ito, kepala front desk. Pelayanan dimulai dari salam."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚪",
+       "いらっしゃいませ",
+       "Selamat datang",
+       "Saat tamu tiba di hotel."
+      ],
+      [
+       "📝",
+       "かしこまりました",
+       "Baik, saya mengerti (sopan)",
+       "Saat bisa memenuhi permintaan."
+      ],
+      [
+       "🙇",
+       "申[もう]し訳[わけ]ございません",
+       "Mohon maaf (sangat sopan)",
+       "Minta maaf; lalu lapor penanggung jawab."
+      ],
+      [
+       "🙏",
+       "恐[おそ]れ入[い]りますが",
+       "Mohon maaf mengganggu (saat meminta)",
+       "Saat meminta sesuatu ke tamu."
+      ],
+      [
+       "⏳",
+       "お待[ま]たせいたしました",
+       "Maaf telah menunggu",
+       "Setelah tamu menunggu."
+      ],
+      [
+       "🙂",
+       "会釈[えしゃく]",
+       "Membungkuk ringan (15°)",
+       "±15°: berpapasan, mendatangi meja."
+      ],
+      [
+       "🛐",
+       "最敬礼[さいけいれい]",
+       "Membungkuk dalam (45°)",
+       "±45°: mengantar pulang atau minta maaf."
+      ],
+      [
+       "🗂️",
+       "場合[ばあい]",
+       "kasus; situasi",
+       "Salam dipilih menurut situasinya."
+      ],
+      [
+       "🍽️",
+       "食事[しょくじ]",
+       "makan; hidangan",
+       "Saat tamu makan, cukup eshaku."
+      ],
+      [
+       "👤",
+       "相手[あいて]",
+       "lawan bicara; pihak lain",
+       "Suara harus sampai kepadanya."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "明[あか]るく、目[め]を見[み]て挨拶[あいさつ]します。",
+       "Beri salam ceria sambil menatap mata."
+      ],
+      [
+       "お客様[きゃくさま]の顔[かお]を見[み]てから、お辞儀[じぎ]をします。",
+       "Tatap wajah dulu, baru membungkuk."
+      ],
+      [
+       "帰[かえ]る時[とき]は「お先[さき]に失礼[しつれい]します」と言[い]います。",
+       "Saat pulang: \"osaki ni shitsurei shimasu\"."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Latih tiga ojigi",
+     "ikon": "🙇",
+     "jp": "背中[せなか]をまっすぐにしてお辞儀[じぎ]します。",
+     "kali": 3
+    },
+    {
+     "t": "urut",
+     "judul": "Menyambut tamu",
+     "langkah": [
+      [
+       "お客様[きゃくさま]の顔[かお]を見[み]ます。",
+       "Tatap wajah"
+      ],
+      [
+       "「いらっしゃいませ」と言[い]います。",
+       "Ucapkan selamat datang"
+      ],
+      [
+       "三十度[さんじゅうど]のお辞儀[じぎ]をします。",
+       "Bungkuk 30°"
+      ],
+      [
+       "顔[かお]を上[あ]げて、笑顔[えがお]で待[ま]ちます。",
+       "Angkat wajah, senyum"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta kamu mengucapkan apa?",
+     "pilihan": [
+      "お待[ま]たせいたしました。",
+      "いらっしゃいませ。",
+      "お先[さき]に失礼[しつれい]します。"
+     ],
+     "benar": 0,
+     "jelas": "Setelah tamu menunggu.",
+     "jp": "お客様[きゃくさま]を待[ま]たせた時[とき]の言葉[ことば]を言[い]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu dikomplain soal kamar. Setelah minta maaf?",
+     "pilihan": [
+      "Selesaikan diam-diam",
+      "Biarkan saja",
+      "Laporkan ke penanggung jawab"
+     ],
+     "benar": 2,
+     "jelas": "Lapor tim."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu meminta handuk tambahan dan bisa dipenuhi. Jawabanmu?",
+     "pilihan": [
+      "分[わ]かった。",
+      "はい、かしこまりました。",
+      "お疲[つか]れ様[さま]でした。"
+     ],
+     "benar": 1,
+     "jelas": "かしこまりました = sopan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "声[こえ]が少[すこ]し小[ちい]さかったですね。でも、笑顔[えがお]はよかったです。明日[あした]は敬語[けいご]です。",
+     "id": "Suaramu agak kecil, tapi senyummu bagus. Besok keigo."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Tutur kata dan keigo",
+   "sumber": "bab3.json §3 \"Tutur Kata dan Keigo\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "昨日[きのう]より声[こえ]が出[で]ていますね。今日[きょう]は三[みっ]つの敬語[けいご]を覚[おぼ]えます。",
+     "id": "Suaramu lebih keluar daripada kemarin. Hari ini tiga jenis keigo."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⬆️",
+       "尊敬語[そんけいご]",
+       "Bahasa hormat",
+       "Mengangkat lawan bicara."
+      ],
+      [
+       "⬇️",
+       "謙譲語[けんじょうご]",
+       "Bahasa merendah",
+       "Merendahkan diri sendiri."
+      ],
+      [
+       "🤝",
+       "丁寧語[ていねいご]",
+       "Bahasa sopan",
+       "Akhiran desu/masu, awalan o/go."
+      ],
+      [
+       "🍲",
+       "料理[りょうり]",
+       "masakan; memasak",
+       "お料理: awalan o."
+      ],
+      [
+       "🛌",
+       "宿泊[しゅくはく]",
+       "akomodasi; penginapan",
+       "ご宿泊: awalan go."
+      ],
+      [
+       "🎯",
+       "適切[てきせつ]",
+       "tepat; sesuai",
+       "Pilih bahasa yang pas."
+      ],
+      [
+       "❗",
+       "重要[じゅうよう]",
+       "penting; sangat penting",
+       "Tutur kata sangat penting di front desk."
+      ],
+      [
+       "🎀",
+       "丁寧[ていねい]",
+       "sopan; teliti",
+       "Sopan dan teliti."
+      ],
+      [
+       "🧭",
+       "案内[あんない]",
+       "memandu; mengantar; informasi",
+       "Memandu tamu."
+      ],
+      [
+       "🛎️",
+       "接客[せっきゃく]",
+       "melayani tamu/pelanggan",
+       "Bicara sambil menatap mata dan senyum."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "敬語[けいご]には三[みっ]つの種類[しゅるい]があります。",
+       "Keigo ada tiga jenis."
+      ],
+      [
+       "急[きゅう]な頼[たの]みでも、すぐ断[ことわ]らないでください。",
+       "Permintaan mendadak jangan langsung ditolak."
+      ],
+      [
+       "決[き]められない時[とき]は、上司[じょうし]に相談[そうだん]します。",
+       "Tak bisa memutuskan: konsultasi atasan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menanggapi permintaan mendadak",
+     "langkah": [
+      [
+       "話[はなし]をよく聞[き]きます。",
+       "Dengarkan"
+      ],
+      [
+       "どうすればできるか考[かんが]えます。",
+       "Pikirkan caranya"
+      ],
+      [
+       "決[き]められなければ上司[じょうし]に相談[そうだん]します。",
+       "Konsultasi atasan"
+      ],
+      [
+       "お客様[きゃくさま]に丁寧[ていねい]に伝[つた]えます。",
+       "Sampaikan dengan sopan"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Ulangi salam sopan",
+     "ikon": "🗣️",
+     "jp": "ご宿泊[しゅくはく]ありがとうございます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Mengantar tamu ke kamar",
+      "Membersihkan kamar",
+      "Menagih biaya"
+     ],
+     "benar": 0,
+     "jelas": "案内 = memandu/mengantar.",
+     "jp": "お客様[きゃくさま]を部屋[へや]まで案内[あんない]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "\"ございます\" termasuk?",
+     "pilihan": [
+      "尊敬語[そんけいご]",
+      "謙譲語[けんじょうご]",
+      "丁寧語[ていねいご]"
+     ],
+     "benar": 2,
+     "jelas": "Teineigo."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Keigo yang merendahkan diri sendiri?",
+     "pilihan": [
+      "尊敬語[そんけいご]",
+      "謙譲語[けんじょうご]",
+      "丁寧語[ていねいご]"
+     ],
+     "benar": 1,
+     "jelas": "Kenjogo."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "敬語[けいご]は難[むずか]しいですが、丁寧[ていねい]に言[い]えました。明日[あした]は電話[でんわ]です。",
+     "id": "Keigo memang sulit, tapi kamu sopan. Besok telepon."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Telepon",
+   "sumber": "bab3.json §5 \"Telepon dan Komplain\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は電話[でんわ]です。受話器[じゅわき]を取[と]る前[まえ]に、メモを用意[ようい]してください。",
+     "id": "Hari ini telepon. Siapkan catatan sebelum mengangkat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📅",
+       "予約[よやく]",
+       "Reservasi",
+       "Banyak masuk lewat telepon."
+      ],
+      [
+       "😠",
+       "クレーム",
+       "Komplain",
+       "Minta maaf, cek sebab, lapor."
+      ],
+      [
+       "✅",
+       "確認[かくにん]",
+       "konfirmasi; pengecekan",
+       "Pastikan nama penelepon."
+      ],
+      [
+       "🛠️",
+       "対応[たいおう]",
+       "penanganan; tanggapan",
+       "Jangan diselesaikan sendirian."
+      ],
+      [
+       "☎️",
+       "電話[でんわ]",
+       "telepon",
+       "Sebutkan nama dulu setelah mengangkat."
+      ],
+      [
+       "🙋",
+       "自分[じぶん]",
+       "diri sendiri",
+       "Walau salah sendiri, tetap lapor."
+      ],
+      [
+       "⚡",
+       "発生[はっせい]",
+       "terjadinya; timbul",
+       "Timbulnya masalah."
+      ],
+      [
+       "🏨",
+       "宿泊施設[しゅくはくしせつ]",
+       "fasilitas penginapan",
+       "Tempat kita bekerja."
+      ],
+      [
+       "🏢",
+       "施設[しせつ]",
+       "fasilitas; lembaga",
+       "Fasilitas."
+      ],
+      [
+       "👤",
+       "責任者[せきにんしゃ]",
+       "penanggung jawab",
+       "Tempat melapor."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "電話[でんわ]に出[で]たら、先[さき]に名前[なまえ]を言[い]います。",
+       "Setelah angkat, sebutkan nama dulu."
+      ],
+      [
+       "お客様[きゃくさま]が切[き]ったことを確認[かくにん]してから切[き]ります。",
+       "Tutup setelah tamu menutup."
+      ],
+      [
+       "電話[でんわ]を回[まわ]す時[とき]は、相手[あいて]の名前[なまえ]を確認[かくにん]します。",
+       "Saat menyambungkan, pastikan nama penelepon."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menerima telepon",
+     "langkah": [
+      [
+       "メモとペンを準備[じゅんび]します。",
+       "Siapkan catatan"
+      ],
+      [
+       "電話[でんわ]を取[と]って、名前[なまえ]を言[い]います。",
+       "Angkat dan sebutkan nama"
+      ],
+      [
+       "相手[あいて]の名前[なまえ]と用件[ようけん]を聞[き]きます。",
+       "Tanyakan nama dan keperluan"
+      ],
+      [
+       "相手[あいて]が切[き]るのを待[ま]ちます。",
+       "Tunggu lawan menutup"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Catat sambil mendengar",
+     "ikon": "📝",
+     "jp": "聞[き]きながらメモを取[と]ります。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Menutup telepon",
+      "Memastikan nama penelepon",
+      "Menyebut harga kamar"
+     ],
+     "benar": 1,
+     "jelas": "確認 = memastikan.",
+     "jp": "お名前[なまえ]を確認[かくにん]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Setelah mengangkat telepon, pertama?",
+     "pilihan": [
+      "Sebutkan nama",
+      "Tanya \"siapa kamu?\"",
+      "Diam menunggu"
+     ],
+     "benar": 0,
+     "jelas": "Nama dulu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Komplain karena kesalahanmu sendiri. Lalu?",
+     "pilihan": [
+      "Tutupi",
+      "Selesaikan sendirian",
+      "Tetap laporkan ke penanggung jawab"
+     ],
+     "benar": 2,
+     "jelas": "Bisa jadi komplain lebih besar."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "電話[でんわ]のメモがきれいでした。明日[あした]は予約[よやく]を任[まか]せます。",
+     "id": "Catatan teleponmu rapi. Besok reservasi saya serahkan."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Manajemen reservasi",
+   "sumber": "bab1.json §1 \"Manajemen Reservasi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は予約[よやく]です。まず、空室[くうしつ]があるか確認[かくにん]してください。",
+     "id": "Hari ini reservasi. Cek dulu ada kamar kosong atau tidak."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🈵",
+       "満室[まんしつ]",
+       "Kamar penuh",
+       "Kamar penuh."
+      ],
+      [
+       "🈳",
+       "空室[くうしつ]",
+       "Kamar kosong",
+       "Kamar kosong."
+      ],
+      [
+       "💴",
+       "宿泊税[しゅくはくぜい]",
+       "Pajak menginap",
+       "Tambahan di luar tarif menginap."
+      ],
+      [
+       "♨️",
+       "入湯税[にゅうとうぜい]",
+       "Pajak pemandian air panas",
+       "Tambahan untuk pemandian air panas."
+      ],
+      [
+       "📜",
+       "キャンセルポリシー",
+       "Kebijakan pembatalan",
+       "Dasar pengenaan biaya batal."
+      ],
+      [
+       "👻",
+       "ノーショー",
+       "Tamu tidak datang tanpa batal (no-show)",
+       "Dicegah dengan data tamu yang lengkap."
+      ],
+      [
+       "🔑",
+       "チェックイン",
+       "Masuk/lapor kedatangan di penginapan",
+       "Jamnya harus kamu pahami."
+      ],
+      [
+       "🚪",
+       "チェックアウト",
+       "Keluar/menyelesaikan penginapan",
+       "Jamnya juga dijelaskan."
+      ],
+      [
+       "🌸",
+       "おもてなし",
+       "Keramahtamahan (hospitality)",
+       "Data tamu dipakai untuk layanan terbaik."
+      ],
+      [
+       "💼",
+       "業務[ぎょうむ]",
+       "pekerjaan; tugas operasional",
+       "Salah satu dari empat kerja front desk."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "宿泊日[しゅくはくび]と名前[なまえ]と連絡先[れんらくさき]を聞[き]きます。",
+       "Tanya tanggal, nama, kontak."
+      ],
+      [
+       "食物[しょくもつ]アレルギーも確認[かくにん]します。",
+       "Cek juga alergi makanan."
+      ],
+      [
+       "個人情報[こじんじょうほう]は大切[たいせつ]に管理[かんり]します。",
+       "Kelola data pribadi dengan baik."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Reservasi lewat telepon",
+     "langkah": [
+      [
+       "希望[きぼう]の日[ひ]を聞[き]きます。",
+       "Tanya tanggal"
+      ],
+      [
+       "空室[くうしつ]を確認[かくにん]します。",
+       "Cek kamar kosong"
+      ],
+      [
+       "料金[りょうきん]とサービスを説明[せつめい]します。",
+       "Jelaskan tarif dan layanan"
+      ],
+      [
+       "名前[なまえ]と連絡先[れんらくさき]を聞[き]きます。",
+       "Tanya data tamu"
+      ],
+      [
+       "内容[ないよう]をくり返[かえ]して確認[かくにん]します。",
+       "Ulangi dan pastikan"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Ketik data reservasi",
+     "ikon": "⌨️",
+     "jp": "予約[よやく]の情報[じょうほう]を入力[にゅうりょく]します。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Membersihkan kamar Sabtu",
+      "Mengecek kamar kosong Sabtu depan",
+      "Membatalkan semua pesanan"
+     ],
+     "benar": 1,
+     "jelas": "空室 = kamar kosong.",
+     "jp": "来週[らいしゅう]の土曜日[どようび]、空室[くうしつ]があるか見[み]てください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kamar twin punya berapa tempat tidur?",
+     "pilihan": [
+      "Dua",
+      "Satu",
+      "Empat"
+     ],
+     "benar": 0,
+     "jelas": "Single satu, twin dua."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu mau mengubah reservasi lewat telepon. Yang dipastikan?",
+     "pilihan": [
+      "Warna baju tamu",
+      "Merek mobilnya",
+      "Tanggal menginap dan nama pemesan"
+     ],
+     "benar": 2,
+     "jelas": "Agar tamu teridentifikasi benar."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "聞[き]き忘[わす]れがありませんでした。明日[あした]はチェックインです。",
+     "id": "Tidak ada yang lupa ditanyakan. Besok check-in."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Check-in",
+   "sumber": "bab1.json §2 \"Check-in\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]はチェックインです。ここがお客様[きゃくさま]の最初[さいしょ]の体験[たいけん]です。",
+     "id": "Hari ini check-in. Ini pengalaman pertama tamu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔑",
+       "ルームキー",
+       "Kunci kamar",
+       "Diserahkan setelah prosedur."
+      ],
+      [
+       "🚪",
+       "非常口[ひじょうぐち]",
+       "Pintu darurat",
+       "Dijelaskan saat check-in."
+      ],
+      [
+       "🏃",
+       "避難経路[ひなんけいろ]",
+       "Jalur evakuasi",
+       "Jalur saat kebakaran/bencana."
+      ],
+      [
+       "🏨",
+       "館内[かんない]",
+       "di dalam gedung",
+       "Jelaskan tempat dan jam fasilitasnya."
+      ],
+      [
+       "📦",
+       "プラン",
+       "paket (layanan); rencana",
+       "Cek paket yang dipesan."
+      ],
+      [
+       "🛎️",
+       "フロント",
+       "resepsionis (front desk)",
+       "Menyambut dan memeriksa reservasi."
+      ],
+      [
+       "🔥",
+       "火災[かさい]",
+       "kebakaran",
+       "Alasan jalur evakuasi dijelaskan."
+      ],
+      [
+       "📋",
+       "手続[てつづき]",
+       "prosedur; proses",
+       "Prosedur menginap."
+      ],
+      [
+       "🛏️",
+       "部屋[へや]",
+       "kamar; ruangan",
+       "Jelaskan jalan menuju ke sana."
+      ],
+      [
+       "💬",
+       "説明[せつめい]",
+       "penjelasan; eksposisi",
+       "Fasilitas dan keselamatan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "予約[よやく]の名前[なまえ]、人数[にんずう]、プランを確認[かくにん]します。",
+       "Cek nama, jumlah, paket."
+      ],
+      [
+       "外国人[がいこくじん]のお客様[きゃくさま]にはパスポートを見[み]せてもらいます。",
+       "Tamu asing: minta paspor (wajib disalin)."
+      ],
+      [
+       "非常口[ひじょうぐち]と避難経路[ひなんけいろ]を説明[せつめい]します。",
+       "Jelaskan pintu darurat dan evakuasi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Check-in tamu asing",
+     "langkah": [
+      [
+       "いらっしゃいませ、とお迎[むか]えします。",
+       "Menyambut"
+      ],
+      [
+       "予約[よやく]を確認[かくにん]します。",
+       "Cek reservasi"
+      ],
+      [
+       "パスポートをコピーします。",
+       "Salin paspor"
+      ],
+      [
+       "ルームキーを渡[わた]します。",
+       "Serahkan kunci"
+      ],
+      [
+       "館内[かんない]と非常口[ひじょうぐち]を説明[せつめい]します。",
+       "Jelaskan fasilitas dan darurat"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Serahkan kunci dengan dua tangan",
+     "ikon": "🔑",
+     "jp": "両手[りょうて]でルームキーを渡[わた]します。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Mengembalikan kunci",
+      "Meminta tamu menunjukkan paspor",
+      "Menagih tip"
+     ],
+     "benar": 1,
+     "jelas": "見せていただく = minta ditunjukkan.",
+     "jp": "パスポートを見[み]せていただいてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Jam check-in yang biasa?",
+     "pilihan": [
+      "14.00 atau 15.00",
+      "06.00",
+      "23.00"
+     ],
+     "benar": 0,
+     "jelas": "Berbeda tiap penginapan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa paspor tamu asing disalin?",
+     "pilihan": [
+      "Untuk koleksi",
+      "Untuk diskon",
+      "Diwajibkan hukum Jepang"
+     ],
+     "benar": 2,
+     "jelas": "Penginapan wajib menyimpan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "非常口[ひじょうぐち]の説明[せつめい]を忘[わす]れませんでしたね。明日[あした]は館内[かんない]の対応[たいおう]です。",
+     "id": "Kamu tidak lupa pintu darurat. Besok melayani di dalam hotel."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "Melayani tamu di hotel",
+   "sumber": "bab1.json §3 \"Melayani Tamu di Dalam Hotel\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は滞在中[たいざいちゅう]の対応[たいおう]です。他[ほか]の部署[ぶしょ]の仕事[しごと]も知[し]ってください。",
+     "id": "Hari ini melayani selama tamu menginap. Kenali juga kerja bagian lain."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧳",
+       "ドアマン",
+       "Petugas pintu (doorman)",
+       "Menyambut di pintu, mengarahkan ke front desk."
+      ],
+      [
+       "🧹",
+       "ハウスキーパー",
+       "Petugas kebersihan kamar",
+       "Membersihkan kamar dan menata amenities."
+      ],
+      [
+       "👘",
+       "仲居[なかい]",
+       "Pelayan ryokan (nakai)",
+       "Hanya di ryokan: antar ke kamar, sajikan makan."
+      ],
+      [
+       "🎩",
+       "コンシェルジュ",
+       "Concierge (petugas informasi & pengaturan)",
+       "Informasi dan pengaturan."
+      ],
+      [
+       "🤝",
+       "サービス",
+       "layanan; servis",
+       "Termasuk room service."
+      ],
+      [
+       "🍽️",
+       "提供[ていきょう]",
+       "menyediakan; penyediaan",
+       "Restoran menyajikan masakan."
+      ],
+      [
+       "🧽",
+       "清掃[せいそう]",
+       "pembersihan",
+       "Kerja housekeeper."
+      ],
+      [
+       "ℹ️",
+       "情報[じょうほう]",
+       "informasi; berita",
+       "Termasuk toko di sekitar."
+      ],
+      [
+       "🛏️",
+       "客室[きゃくしつ]",
+       "kamar tamu",
+       "Ketuk dulu, masuk setelah diizinkan."
+      ],
+      [
+       "🧠",
+       "理解[りかい]",
+       "memahami; pemahaman",
+       "Pahami kerja departemen lain."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "電話[でんわ]は、はっきり、ゆっくり話[はな]します。",
+       "Bicara jelas dan pelan di telepon."
+      ],
+      [
+       "ルームサービスの注文[ちゅうもん]はくり返[かえ]します。",
+       "Ulangi pesanan room service."
+      ],
+      [
+       "客室[きゃくしつ]に勝手[かって]に入[はい]ってはいけません。",
+       "Dilarang masuk kamar sembarangan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Mengantar barang ke kamar",
+     "langkah": [
+      [
+       "ドアをノックします。",
+       "Ketuk pintu"
+      ],
+      [
+       "返事[へんじ]を待[ま]ちます。",
+       "Tunggu jawaban"
+      ],
+      [
+       "「失礼[しつれい]します」と言[い]います。",
+       "Ucapkan permisi"
+      ],
+      [
+       "許可[きょか]をもらって入[はい]ります。",
+       "Masuk setelah diizinkan"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Catat pesanan room service",
+     "ikon": "📞",
+     "jp": "注文[ちゅうもん]をくり返[かえ]して確認[かくにん]します。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Minta concierge memasak",
+      "Minta doorman membersihkan",
+      "Minta petugas kebersihan membawakan handuk"
+     ],
+     "benar": 2,
+     "jelas": "ハウスキーパー = petugas kamar.",
+     "jp": "ハウスキーパーに、タオルをお願[ねが]いしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Siapa yang hanya ada di ryokan?",
+     "pilihan": [
+      "ドアマン",
+      "仲居[なかい]",
+      "コンシェルジュ"
+     ],
+     "benar": 1,
+     "jelas": "Nakai."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Di hotel kecil, tugas concierge sering dirangkap siapa?",
+     "pilihan": [
+      "フロント",
+      "ドアマン",
+      "調理場[ちょうりば]"
+     ],
+     "benar": 0,
+     "jelas": "Front desk."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "ノックしてから待[ま]てましたね。明日[あした]は精算[せいさん]です。",
+     "id": "Kamu mengetuk lalu menunggu. Besok pembayaran."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Check-out dan pembayaran",
+   "sumber": "bab1.json §4 \"Check-out dan Pembayaran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]はチェックアウトです。金額[きんがく]を絶対[ぜったい]に間違[まちが]えないでください。",
+     "id": "Hari ini check-out. Nominal jangan sampai salah."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧃",
+       "館内利用[かんないりよう]",
+       "Pemakaian layanan di dalam hotel di luar paket",
+       "Minuman, room service, pijat: cek saat pulang."
+      ],
+      [
+       "🧾",
+       "請求明細書[せいきゅうめいさいしょ]",
+       "Rincian tagihan",
+       "Ditunjukkan sebelum menagih."
+      ],
+      [
+       "✅",
+       "領収書[りょうしゅうしょ]",
+       "Tanda terima pembayaran",
+       "Diberikan setelah dibayar."
+      ],
+      [
+       "🛎️",
+       "利用[りよう]",
+       "penggunaan; pemanfaatan",
+       "Periksa ada/tidaknya."
+      ],
+      [
+       "💴",
+       "料金[りょうきん]",
+       "biaya; tarif",
+       "Tarif, service charge, pajak."
+      ],
+      [
+       "🇯🇵",
+       "日本[にほん]",
+       "Jepang",
+       "Tidak ada budaya tip."
+      ],
+      [
+       "💳",
+       "支払[しはらい]",
+       "pembayaran",
+       "Ada beberapa cara bayar."
+      ],
+      [
+       "❗",
+       "必要[ひつよう]",
+       "perlu; diperlukan",
+       "Lancar supaya jadwal tamu tidak terganggu."
+      ],
+      [
+       "🎎",
+       "文化[ぶんか]",
+       "budaya; peradaban",
+       "Tip bukan bagian dari budaya di sini."
+      ],
+      [
+       "🔖",
+       "特定[とくてい]",
+       "spesifik; tertentu",
+       "Sebagian service charge ditagih terpisah."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "館内利用[かんないりよう]があるか確認[かくにん]します。",
+       "Cek pemakaian di luar paket."
+      ],
+      [
+       "明細[めいさい]を見[み]せてから、請求[せいきゅう]します。",
+       "Tunjukkan rincian, baru tagih."
+      ],
+      [
+       "支払[しはら]いの後[あと]で、領収書[りょうしゅうしょ]を渡[わた]します。",
+       "Setelah bayar, beri tanda terima."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Check-out",
+     "langkah": [
+      [
+       "ルームキーを受[う]け取[と]ります。",
+       "Terima kunci"
+      ],
+      [
+       "館内利用[かんないりよう]を確認[かくにん]します。",
+       "Cek pemakaian"
+      ],
+      [
+       "請求明細書[せいきゅうめいさいしょ]を見[み]せます。",
+       "Tunjukkan rincian"
+      ],
+      [
+       "支払[しはら]いを受[う]けて、領収書[りょうしゅうしょ]を渡[わた]します。",
+       "Terima bayar, beri tanda terima"
+      ],
+      [
+       "最敬礼[さいけいれい]で見送[みおく]ります。",
+       "Antar dengan bungkuk dalam"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Hitung tagihan dua kali",
+     "ikon": "🧮",
+     "jp": "金額[きんがく]を二回[にかい]確認[かくにん]します。",
+     "kali": 2
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Meminta tip",
+      "Menyimpan paspor",
+      "Menyerahkan tanda terima"
+     ],
+     "benar": 2,
+     "jelas": "領収書 = tanda terima.",
+     "jp": "領収書[りょうしゅうしょ]をお渡[わた]ししてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu ingin memberi tip. Faktanya?",
+     "pilihan": [
+      "Tip wajib 20%",
+      "Di Jepang tidak ada budaya tip",
+      "Tip dibayar ke doorman"
+     ],
+     "benar": 1,
+     "jelas": "Tidak ada budaya tip."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Room service di luar paket disebut?",
+     "pilihan": [
+      "館内利用[かんないりよう]",
+      "満室[まんしつ]",
+      "連泊[れんぱく]"
+     ],
+     "benar": 0,
+     "jelas": "Kannai riyo."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "一円[いちえん]も違[ちが]いませんでした。明日[あした]は具体的[ぐたいてき]な接客[せっきゃく]です。",
+     "id": "Tidak selisih satu yen pun. Besok pelayanan konkret."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Contoh pelayanan konkret",
+   "sumber": "bab3.json §4 \"Contoh Pelayanan Konkret\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]はロビーを一緒[いっしょ]に歩[ある]きます。困[こま]っているお客様[きゃくさま]を見[み]つけてください。",
+     "id": "Hari ini kita berkeliling lobi. Temukan tamu yang kesulitan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍽️",
+       "レストラン",
+       "restoran",
+       "Tamu bertongkat: antar ke kursi dekat pintu bila diminta."
+      ],
+      [
+       "🗺️",
+       "地図[ちず]",
+       "peta",
+       "Tunjuk dengan telapak ke atas, empat jari rapat."
+      ],
+      [
+       "⬆️",
+       "正面[しょうめん]",
+       "depan; bagian depan",
+       "Serahkan kunci menghadap tamu."
+      ],
+      [
+       "🛗",
+       "エレベーター",
+       "lift",
+       "Dahulukan tamu."
+      ],
+      [
+       "🦽",
+       "使用[しよう]",
+       "penggunaan",
+       "Tamu kursi roda: sejajarkan mata."
+      ],
+      [
+       "🚶",
+       "自由[じゆう]",
+       "bebas; kebebasan",
+       "Tawarkan bantuan pada yang terbatas geraknya."
+      ],
+      [
+       "👥",
+       "従業員[じゅうぎょういん]",
+       "karyawan; pekerja",
+       "Semua staf memberi pelayanan."
+      ],
+      [
+       "🗨️",
+       "コミュニケーション",
+       "komunikasi",
+       "Sapa tamu yang tampak mencari."
+      ],
+      [
+       "😊",
+       "満足[まんぞく]",
+       "kepuasan",
+       "Tujuan: tamu senang menginap."
+      ],
+      [
+       "👀",
+       "様子[ようす]",
+       "keadaan; situasi",
+       "Amati keadaan tamu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お客様[きゃくさま]の二[に]、三歩[さんぽ]前[まえ]を、左側[ひだりがわ]で歩[ある]きます。",
+       "Antar: 2–3 langkah di depan kiri."
+      ],
+      [
+       "鍵[かぎ]は両手[りょうて]で渡[わた]します。",
+       "Serahkan kunci dua tangan."
+      ],
+      [
+       "エレベーターではお客様[きゃくさま]を先[さき]にします。",
+       "Di lift dahulukan tamu."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tamu tampak mencari sesuatu",
+     "langkah": [
+      [
+       "「何[なに]かお探[さが]しでしょうか」と声[こえ]をかけます。",
+       "Sapa: sedang mencari sesuatu?"
+      ],
+      [
+       "話[はなし]を聞[き]きます。",
+       "Dengarkan"
+      ],
+      [
+       "地図[ちず]を手[て]のひら上[うえ]で指[さ]します。",
+       "Tunjuk peta dengan telapak"
+      ],
+      [
+       "必要[ひつよう]なら案内[あんない]します。",
+       "Antar bila perlu"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Bawa bagasi sampai kamar",
+     "ikon": "🧳",
+     "jp": "お荷物[にもつ]を部屋[へや]まで運[はこ]びます。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Memeriksa isi tas",
+      "Meninggalkannya di lobi",
+      "Membawakan bagasi tamu"
+     ],
+     "benar": 2,
+     "jelas": "荷物 = bagasi.",
+     "jp": "お客様[きゃくさま]の荷物[にもつ]をお持[も]ちしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Berpapasan dengan tamu di koridor?",
+     "pilihan": [
+      "Lari mendahului",
+      "Berhenti dan eshaku sampai tamu lewat",
+      "Pura-pura tidak lihat"
+     ],
+     "benar": 1,
+     "jelas": "Berhenti + eshaku."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Dipanggil tamu, jawabanmu?",
+     "pilihan": [
+      "お呼[よ]びでございますか。",
+      "何[なに]？",
+      "後[あと]で。"
+     ],
+     "benar": 0,
+     "jelas": "Ungkapan sopan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "よく気[き]がつきますね。明日[あした]は苦情[くじょう]の対応[たいおう]です。",
+     "id": "Kamu peka. Besok menangani komplain."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Komplain",
+   "sumber": "bab3.json §5 \"Telepon dan Komplain\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は練習[れんしゅう]です。私[わたし]が怒[おこ]っているお客様[きゃくさま]になります。",
+     "id": "Hari ini latihan. Saya berperan jadi tamu yang marah."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📣",
+       "報告[ほうこく]",
+       "laporan; melapor",
+       "Selalu ke penanggung jawab."
+      ],
+      [
+       "🏷️",
+       "名前[なまえ]",
+       "nama",
+       "Sebutkan nama dulu; pastikan nama penelepon."
+      ],
+      [
+       "📌",
+       "ポイント",
+       "poin; hal penting",
+       "Maaf → cek sebab → lapor."
+      ],
+      [
+       "🔀",
+       "様々[さまざま]",
+       "bermacam-macam; bervariasi",
+       "Sebab komplain beragam."
+      ],
+      [
+       "🖊️",
+       "筆記用具[ひっきようぐ]",
+       "alat tulis",
+       "Siapkan sebelum angkat telepon."
+      ],
+      [
+       "🧰",
+       "用意[ようい]",
+       "persiapan",
+       "Catatan disiapkan."
+      ],
+      [
+       "🗣️",
+       "名乗[なのり]",
+       "menyebutkan nama (perkenalan diri)",
+       "Menyebut nama sendiri."
+      ],
+      [
+       "🏢",
+       "会社名[かいしゃめい]",
+       "nama perusahaan",
+       "Dipastikan saat menyambungkan."
+      ],
+      [
+       "📞",
+       "受話器[じゅわき]",
+       "gagang telepon",
+       "Taruh setelah tamu menaruh lebih dulu."
+      ],
+      [
+       "😠",
+       "苦情[くじょう]",
+       "keluhan",
+       "Jangan menyelesaikan sendirian."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "まず、不快[ふかい]にさせたことをお詫[わ]びします。",
+       "Minta maaf dulu atas ketidaknyamanan."
+      ],
+      [
+       "苦情[くじょう]の原因[げんいん]をよく確認[かくにん]します。",
+       "Pastikan penyebab komplain."
+      ],
+      [
+       "一人[ひとり]で解決[かいけつ]しないで、責任者[せきにんしゃ]に報告[ほうこく]します。",
+       "Jangan selesaikan sendiri, lapor."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tangani komplain",
+     "langkah": [
+      [
+       "「申[もう]し訳[わけ]ございません」とお詫[わ]びします。",
+       "Minta maaf"
+      ],
+      [
+       "原因[げんいん]を丁寧[ていねい]に聞[き]きます。",
+       "Tanyakan sebab"
+      ],
+      [
+       "内容[ないよう]をメモします。",
+       "Catat"
+      ],
+      [
+       "責任者[せきにんしゃ]に報告[ほうこく]します。",
+       "Lapor"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Dengarkan sampai selesai",
+     "ikon": "👂",
+     "jp": "最後[さいご]まで話[はなし]を聞[き]きます。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san (berperan tamu) berkata apa?",
+     "pilihan": [
+      "Kamar berisik sehingga tidak bisa tidur",
+      "Kamar terlalu murah",
+      "Sarapan enak sekali"
+     ],
+     "benar": 0,
+     "jelas": "うるさい = berisik.",
+     "jp": "部屋[へや]がうるさくて寝[ね]られません。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Jawaban pertama yang tepat?",
+     "pilihan": [
+      "それは私[わたし]のせいではありません。",
+      "少々[しょうしょう]お帰[かえ]りください。",
+      "申[もう]し訳[わけ]ございません。"
+     ],
+     "benar": 2,
+     "jelas": "Maaf dulu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan gagang telepon diletakkan?",
+     "pilihan": [
+      "Langsung setelah bicara",
+      "Setelah memastikan tamu meletakkan dulu",
+      "Saat tamu masih bicara"
+     ],
+     "benar": 1,
+     "jelas": "Tunggu tamu."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "落[お]ち着[つ]いて聞[き]けました。明日[あした]は企画[きかく]の話[はなし]をしましょう。",
+     "id": "Kamu mendengar dengan tenang. Besok soal perencanaan."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Perencanaan dan istilah",
+   "sumber": "bab2.json §1 \"Perencanaan dan Istilah Penting\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "伊藤[いとう]です。あなたも企画[きかく]を考[かんが]えてみませんか。まず言葉[ことば]を覚[おぼ]えましょう。",
+     "id": "Mau coba ikut memikirkan paket? Hafalkan istilahnya dulu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍱",
+       "一泊二食[いっぱくにしょく]",
+       "Paket menginap dengan makan malam dan sarapan",
+       "Tarif termasuk makan malam dan sarapan."
+      ],
+      [
+       "🛌",
+       "連泊[れんぱく]",
+       "Menginap 2 malam berturut-turut atau lebih",
+       "Kadang ada diskon."
+      ],
+      [
+       "🚶",
+       "ウォークイン",
+       "Datang tanpa reservasi",
+       "Datang langsung tanpa pesan."
+      ],
+      [
+       "💰",
+       "預[あずか]り金[きん]",
+       "Uang jaminan (deposit)",
+       "Jaminan pemakaian layanan."
+      ],
+      [
+       "📊",
+       "稼働率[かどうりつ]",
+       "Tingkat okupansi (OCC)",
+       "Kamar terjual ÷ total kamar × 100."
+      ],
+      [
+       "📈",
+       "ダイナミックプライシング",
+       "Penetapan harga dinamis",
+       "Harga mengikuti permintaan."
+      ],
+      [
+       "🔁",
+       "リピーター",
+       "Tamu langganan",
+       "Tamu yang datang berulang."
+      ],
+      [
+       "🥗",
+       "ベジタリアン",
+       "Vegetarian",
+       "Paket makanan sehat berbahan lokal cocok."
+      ],
+      [
+       "🗾",
+       "地域[ちいき]",
+       "daerah; wilayah",
+       "Budaya dan acara daerah jadi daya tarik."
+      ],
+      [
+       "🥬",
+       "食材[しょくざい]",
+       "bahan; bahan makanan",
+       "Bahan lokal."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お客様[きゃくさま]に合[あ]う企画[きかく]を考[かんが]えます。",
+       "Rancang paket sesuai tamu."
+      ],
+      [
+       "稼働率[かどうりつ]を確認[かくにん]します。",
+       "Pantau okupansi."
+      ],
+      [
+       "外国[がいこく]のお客様[きゃくさま]には日本文化[にほんぶんか]の体験[たいけん]も提案[ていあん]します。",
+       "Untuk inbound, tawarkan pengalaman budaya."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Membuat paket",
+     "langkah": [
+      [
+       "ターゲットを決[き]めます。",
+       "Tentukan target"
+      ],
+      [
+       "ニーズを調[しら]べます。",
+       "Pahami kebutuhan"
+      ],
+      [
+       "企画[きかく]を作[つく]ります。",
+       "Susun rencana"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Hitung okupansi 70 dari 100",
+     "ikon": "🧮",
+     "jp": "百室[ひゃくしつ]のうち七十室[ななじゅっしつ]で、稼働率[かどうりつ]は七十[ななじゅっ]パーセントです。",
+     "kali": 2
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Daftar tamu yang menginap beberapa malam",
+      "Daftar tamu yang batal",
+      "Daftar karyawan"
+     ],
+     "benar": 0,
+     "jelas": "連泊 = menginap berturut.",
+     "jp": "連泊[れんぱく]のお客様[きゃくさま]のリストを作[つく]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "80 kamar terjual dari 100. OCC?",
+     "pilihan": [
+      "20%",
+      "180%",
+      "80%"
+     ],
+     "benar": 2,
+     "jelas": "Terjual ÷ total × 100."
+    },
+    {
+     "t": "kuis",
+     "tanya": "B&B artinya paket termasuk?",
+     "pilihan": [
+      "Makan malam saja",
+      "Sarapan saja",
+      "Semua makan"
+     ],
+     "benar": 1,
+     "jelas": "Umum di hotel."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "いい提案[ていあん]でした。明日[あした]はホームページとSNSです。",
+     "id": "Usulanmu bagus. Besok situs web dan SNS."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Situs web dan SNS",
+   "sumber": "bab2.json §2 \"Humas: Situs Web dan SNS\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は広報[こうほう]です。写真[しゃしん]を撮[と]るのが上手[じょうず]だと聞[き]きましたよ。",
+     "id": "Hari ini humas. Kabarnya kamu pandai memotret."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "💬",
+       "口[くち]コミ",
+       "Ulasan dari mulut ke mulut",
+       "Ulasan sangat berpengaruh."
+      ],
+      [
+       "🔎",
+       "詳細[しょうさい]",
+       "detail; keterangan",
+       "Tarif, fasilitas, peta, akses."
+      ],
+      [
+       "💼",
+       "仕事[しごと]",
+       "pekerjaan",
+       "Humas juga pekerjaan hotel."
+      ],
+      [
+       "🛁",
+       "設備[せつび]",
+       "peralatan; fasilitas",
+       "Tampilkan fasilitas kamar."
+      ],
+      [
+       "📄",
+       "内容[ないよう]",
+       "isi; konten",
+       "Mutu konten memengaruhi SEO."
+      ],
+      [
+       "💸",
+       "手数料[てすうりょう]",
+       "biaya administrasi; komisi",
+       "Reservasi sendiri mengurangi komisi agen."
+      ],
+      [
+       "🌐",
+       "オンライン",
+       "daring (online)",
+       "Sistem reservasi daring."
+      ],
+      [
+       "🏠",
+       "自社[じしゃ]",
+       "perusahaan sendiri",
+       "Situs web milik sendiri."
+      ],
+      [
+       "⚙️",
+       "運用方法[うんようほうほう]",
+       "cara pengoperasian",
+       "Perbarui dan rawat berkala."
+      ],
+      [
+       "📱",
+       "活用[かつよう]",
+       "pemanfaatan; penerapan",
+       "Manfaatkan konten buatan tamu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "情報[じょうほう]は正[ただ]しく、詳[くわ]しく載[の]せます。",
+       "Informasi harus lengkap dan benar."
+      ],
+      [
+       "コメントには早[はや]く返事[へんじ]をします。",
+       "Balas komentar dengan cepat."
+      ],
+      [
+       "定期的[ていきてき]に更新[こうしん]します。",
+       "Perbarui secara berkala."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Posting SNS",
+     "langkah": [
+      [
+       "内容[ないよう]を決[き]めます。",
+       "Susun konten"
+      ],
+      [
+       "写真[しゃしん]を撮[と]ります。",
+       "Ambil foto"
+      ],
+      [
+       "投稿[とうこう]します。",
+       "Posting"
+      ],
+      [
+       "コメントに返事[へんじ]をします。",
+       "Balas komentar"
+      ],
+      [
+       "結果[けっか]を分析[ぶんせき]します。",
+       "Analisis"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Potret lobi",
+     "ikon": "📷",
+     "jp": "ロビーの写真[しゃしん]を撮[と]ります。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Membalas ulasan tamu",
+      "Menghapus semua ulasan",
+      "Menulis ulasan palsu"
+     ],
+     "benar": 0,
+     "jelas": "返事 = balasan.",
+     "jp": "お客様[きゃくさま]の口[くち]コミに返事[へんじ]をしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Keuntungan reservasi di situs sendiri?",
+     "pilihan": [
+      "Kamar jadi gratis",
+      "Tidak perlu staf",
+      "Komisi agen berkurang"
+     ],
+     "benar": 2,
+     "jelas": "Direct booking."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pengunggahan SNS sebaiknya?",
+     "pilihan": [
+      "Setahun sekali",
+      "Rutin sesuai target",
+      "Hanya saat kosong"
+     ],
+     "benar": 1,
+     "jelas": "Posting rutin."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "写真[しゃしん]に「いいね」がたくさんつきました。明日[あした]はレストランに行[い]きます。",
+     "id": "Fotomu banyak disukai. Besok ke restoran."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Restoran: gerak dan penampilan",
+   "sumber": "bab4.json §1 \"Gerakan Dasar dan Penampilan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]はレストランを手伝[てつだ]います。まず、身[み]だしなみを見[み]せてください。",
+     "id": "Hari ini bantu di restoran. Tunjukkan dulu penampilanmu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "😊",
+       "笑顔[えがお]",
+       "wajah tersenyum; senyum",
+       "Ujung bibir naik, sudut mata turun."
+      ],
+      [
+       "🌿",
+       "自然[しぜん]",
+       "alam; alami",
+       "Senyum alami yang hangat."
+      ],
+      [
+       "🍱",
+       "食品[しょくひん]",
+       "makanan",
+       "Rambut panjang jangan menyentuh makanan."
+      ],
+      [
+       "✨",
+       "清潔[せいけつ]",
+       "bersih; higienis",
+       "Seragam tanpa noda, sepatu bersih."
+      ],
+      [
+       "🗣️",
+       "言葉[ことば]",
+       "bahasa; dialek",
+       "Suara ceria dan jelas."
+      ],
+      [
+       "📘",
+       "基本[きほん]",
+       "dasar",
+       "Omotenashi dasar layanan."
+      ],
+      [
+       "💪",
+       "元気[げんき]",
+       "sehat; bersemangat",
+       "Salam dengan bersemangat."
+      ],
+      [
+       "💗",
+       "気持[きもち]",
+       "perasaan",
+       "Dengan sepenuh hati."
+      ],
+      [
+       "📅",
+       "毎日[まいにち]",
+       "setiap hari",
+       "Kumis/jenggot dicukur tiap hari."
+      ],
+      [
+       "🚫",
+       "香水[こうすい]",
+       "parfum",
+       "Jangan berbau kuat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お客様[きゃくさま]を見[み]たら、先[さき]に挨拶[あいさつ]します。",
+       "Beri salam lebih dulu."
+      ],
+      [
+       "爪[つめ]は短[みじか]くします。",
+       "Kuku pendek."
+      ],
+      [
+       "香[かお]りの強[つよ]い香水[こうすい]はつけないでください。",
+       "Jangan pakai parfum berbau kuat."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cek penampilan",
+     "langkah": [
+      [
+       "髪[かみ]をまとめます。",
+       "Rapikan rambut"
+      ],
+      [
+       "爪[つめ]と手[て]を確認[かくにん]します。",
+       "Cek kuku dan tangan"
+      ],
+      [
+       "制服[せいふく]のボタンを全部[ぜんぶ]とめます。",
+       "Kancingkan seragam"
+      ],
+      [
+       "鏡[かがみ]の前[まえ]で笑顔[えがお]を作[つく]ります。",
+       "Senyum di cermin"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Latih senyum",
+     "ikon": "😊",
+     "jp": "口角[こうかく]を上[あ]げて笑[わら]います。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Gerai rambutmu",
+      "Rapikan rambut agar tidak menutupi wajah",
+      "Pakai parfum"
+     ],
+     "benar": 1,
+     "jelas": "かからない = tidak menutupi.",
+     "jp": "髪[かみ]が顔[かお]にかからないようにしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Jam tangan untuk bekerja?",
+     "pilihan": [
+      "Jangan mahal atau mencolok",
+      "Wajib emas",
+      "Harus besar dan berbunyi"
+     ],
+     "benar": 0,
+     "jelas": "Pada dasarnya tanpa aksesori."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Senyum yang baik?",
+     "pilihan": [
+      "Hanya mulut, mata melotot",
+      "Tertawa keras",
+      "Bibir naik, mata melembut"
+     ],
+     "benar": 2,
+     "jelas": "Alami dan hangat."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "身[み]だしなみは合格[ごうかく]です。明日[あした]は料理[りょうり]を出[だ]してみましょう。",
+     "id": "Penampilan lulus. Besok coba menyajikan."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Penyajian dan tata cara makan",
+   "sumber": "bab4.json §2 \"Penyajian dan Tata Cara Makan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は配膳[はいぜん]です。お皿[さら]に指[ゆび]の跡[あと]を残[のこ]さないでください。",
+     "id": "Hari ini menyajikan. Jangan tinggalkan sidik jari di piring."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍱",
+       "一汁三菜[いちじゅうさんさい]",
+       "Nasi, sup, dan tiga lauk",
+       "Nasi kiri, sup kanan."
+      ],
+      [
+       "🍶",
+       "懐石料理[かいせきりょうり]",
+       "Masakan kaiseki",
+       "Urutan dari 前菜 sampai 水菓子."
+      ],
+      [
+       "🌸",
+       "旬[しゅん]",
+       "Musim terbaik bahan makanan",
+       "Washoku memakai bahan musiman segar."
+      ],
+      [
+       "🪑",
+       "テーブル",
+       "meja",
+       "Arah piring menghadap tamu."
+      ],
+      [
+       "⚠️",
+       "注意[ちゅうい]",
+       "hati-hati; perhatian",
+       "Ibu jari jangan kena makanan."
+      ],
+      [
+       "🍴",
+       "フォーク",
+       "garpu",
+       "Di kiri piring."
+      ],
+      [
+       "🔪",
+       "ナイフ",
+       "pisau",
+       "Di kanan, dipegang tangan kanan."
+      ],
+      [
+       "⬅️",
+       "左側[ひだりがわ]",
+       "sisi kiri",
+       "Masakan Barat disajikan dari sini."
+      ],
+      [
+       "➡️",
+       "右側[みぎがわ]",
+       "sisi kanan",
+       "Minuman disajikan dari sini."
+      ],
+      [
+       "🏯",
+       "旅館[りょかん]",
+       "penginapan tradisional Jepang (ryokan)",
+       "Menyajikan kaiseki."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "料理[りょうり]がお客様[きゃくさま]の正面[しょうめん]を向[む]くように置[お]きます。",
+       "Masakan menghadap tamu."
+      ],
+      [
+       "洋食[ようしょく]は左[ひだり]から、飲[の]み物[もの]は右[みぎ]からお出[だ]しします。",
+       "Barat dari kiri, minuman dari kanan."
+      ],
+      [
+       "グラスは下[した]の方[ほう]を持[も]ちます。",
+       "Pegang gelas di bagian bawah."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan course Barat",
+     "langkah": [
+      [
+       "オードブル",
+       "Hors d'oeuvre"
+      ],
+      [
+       "スープ",
+       "Sup"
+      ],
+      [
+       "魚料理[さかなりょうり]",
+       "Ikan"
+      ],
+      [
+       "肉料理[にくりょうり]",
+       "Daging"
+      ],
+      [
+       "デザート",
+       "Dessert"
+      ],
+      [
+       "コーヒー",
+       "Kopi"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Letakkan gelas tanpa bunyi",
+     "ikon": "🥛",
+     "jp": "音[おと]を立[た]てないで置[お]きます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Menaruh garpu di kanan",
+      "Menaruh garpu di sisi kiri",
+      "Membawa pisau"
+     ],
+     "benar": 1,
+     "jelas": "左側 = sisi kiri.",
+     "jp": "フォークを左側[ひだりがわ]に置[お]いてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Urutan pertama kaiseki?",
+     "pilihan": [
+      "前菜[ぜんさい]",
+      "ごはん",
+      "水菓子[みずがし]"
+     ],
+     "benar": 0,
+     "jelas": "Zensai dulu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu menaruh pisau-garpu membentuk ハ. Artinya?",
+     "pilihan": [
+      "Sudah selesai",
+      "Minta bill",
+      "Masih makan"
+     ],
+     "benar": 2,
+     "jelas": "Selesai = dirapatkan kanan bawah."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "お皿[さら]の向[む]きが全部[ぜんぶ]正[ただ]しかったです。明日[あした]はアレルギーと衛生[えいせい]です。",
+     "id": "Arah semua piring benar. Besok alergi dan kebersihan."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Alergi, kebersihan, buka tutup",
+   "sumber": "bab4.json §3 \"Alergi, Kebersihan, Buka & Tutup Restoran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は大事[だいじ]な話[はなし]です。アレルギーは命[いのち]にかかわります。",
+     "id": "Hari ini hal penting. Alergi menyangkut nyawa."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚑",
+       "アナフィラキシー",
+       "Reaksi alergi berat (anafilaksis)",
+       "Sesak napas, bisa fatal."
+      ],
+      [
+       "🥜",
+       "アレルゲン",
+       "Zat pemicu alergi",
+       "Telur, susu, kacang, seafood, gandum, kedelai."
+      ],
+      [
+       "🤢",
+       "食中毒[しょくちゅうどく]",
+       "Keracunan makanan",
+       "Dicegah dengan cuci tangan dan suhu tepat."
+      ],
+      [
+       "🤧",
+       "アレルギー",
+       "alergi",
+       "Tanyakan saat reservasi/kedatangan."
+      ],
+      [
+       "📊",
+       "状態[じょうたい]",
+       "keadaan; kondisi",
+       "Kondisi tempat dan peralatan."
+      ],
+      [
+       "🧂",
+       "セット",
+       "set; menata",
+       "Table setting dan custer set."
+      ],
+      [
+       "🩺",
+       "症状[しょうじょう]",
+       "gejala",
+       "Gejala berat perlu segera ditangani."
+      ],
+      [
+       "🎯",
+       "正確[せいかく]",
+       "tepat; benar",
+       "Bagikan informasi akurat ke dapur."
+      ],
+      [
+       "🌿",
+       "環境[かんきょう]",
+       "lingkungan; keadaan",
+       "Simpan di lingkungan yang tepat."
+      ],
+      [
+       "🏠",
+       "店内[てんない]",
+       "di dalam toko/restoran",
+       "Dibersihkan saat buka dan tutup."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "アレルギーの情報[じょうほう]は、調理場[ちょうりば]に正確[せいかく]に伝[つた]えます。",
+       "Sampaikan info alergi akurat ke dapur."
+      ],
+      [
+       "生[なま]の肉[にく]と魚[さかな]は分[わ]けて保存[ほぞん]します。",
+       "Pisahkan daging/ikan mentah."
+      ],
+      [
+       "テーブルはアルコールで拭[ふ]きます。",
+       "Lap meja dengan desinfektan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Persiapan buka restoran",
+     "langkah": [
+      [
+       "店[みせ]と入[い]り口[ぐち]を掃除[そうじ]します。",
+       "Bersihkan"
+      ],
+      [
+       "食器[しょっき]を準備[じゅんび]します。",
+       "Siapkan alat makan"
+      ],
+      [
+       "テーブルセッティングを確認[かくにん]します。",
+       "Cek table setting"
+      ],
+      [
+       "調理場[ちょうりば]とメニューと情報[じょうほう]を確認[かくにん]します。",
+       "Konfirmasi dengan dapur"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Lap meja dengan desinfektan",
+     "ikon": "🧻",
+     "jp": "テーブルをきれいに拭[ふ]きます。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Menyembunyikannya",
+      "Menyampaikan alergi tamu ke dapur",
+      "Bertanya ke tamu lain"
+     ],
+     "benar": 1,
+     "jelas": "伝える = menyampaikan.",
+     "jp": "お客様[きゃくさま]のアレルギーを調理場[ちょうりば]に伝[つた]えてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu sesak napas setelah makan. Ini bisa?",
+     "pilihan": [
+      "アナフィラキシー",
+      "ノーショー",
+      "ウォークイン"
+     ],
+     "benar": 0,
+     "jelas": "Bisa fatal bila tak ditangani."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pekerjaan tutup meliputi?",
+     "pilihan": [
+      "Menerima reservasi saja",
+      "Membuka paket baru",
+      "Isi ulang custer set dan buang sampah"
+     ],
+     "benar": 2,
+     "jelas": "Rapikan dan bersihkan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "正確[せいかく]に伝[つた]えられました。明日[あした]はレストランの言葉[ことば]です。",
+     "id": "Kamu menyampaikan dengan akurat. Besok istilah restoran."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Istilah restoran",
+   "sumber": "bab4.json §4 \"Istilah Restoran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]はブッフェの朝食[ちょうしょく]です。言葉[ことば]を知[し]らないと、注文[ちゅうもん]が分[わ]かりませんよ。",
+     "id": "Hari ini sarapan buffet. Tanpa tahu istilah, pesanan tak dipahami."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍽️",
+       "配膳[はいぜん]",
+       "Membawa dan menyajikan makanan ke meja",
+       "Membawa dan menyajikan ke meja."
+      ],
+      [
+       "🥗",
+       "ブッフェ",
+       "Buffet (prasmanan)",
+       "Tamu memilih sendiri; umum untuk sarapan."
+      ],
+      [
+       "📜",
+       "アラカルト",
+       "Pesan per menu (à la carte)",
+       "Pesan satu per satu."
+      ],
+      [
+       "🍷",
+       "ソムリエ",
+       "Ahli anggur (sommelier)",
+       "Menyarankan anggur."
+      ],
+      [
+       "☪️",
+       "ハラール",
+       "Halal",
+       "Tanpa babi dan alkohol."
+      ],
+      [
+       "🍳",
+       "朝食[ちょうしょく]",
+       "sarapan",
+       "Sering berupa buffet."
+      ],
+      [
+       "🎨",
+       "スタイル",
+       "gaya; bentuk tubuh",
+       "Gaya penyajian."
+      ],
+      [
+       "💡",
+       "提案[ていあん]",
+       "usul; saran",
+       "Sommelier menyarankan pilihan."
+      ],
+      [
+       "📝",
+       "注文[ちゅうもん]",
+       "pesanan; memesan",
+       "Ulangi untuk memastikan."
+      ],
+      [
+       "✅",
+       "許可[きょか]",
+       "izin; persetujuan",
+       "Masuk kamar menunggu izin."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ハラールの料理[りょうり]には豚肉[ぶたにく]とアルコールを使[つか]いません。",
+       "Halal: tanpa babi dan alkohol."
+      ],
+      [
+       "ベジタリアンには肉[にく]を出[だ]しません。",
+       "Vegetarian: tanpa daging."
+      ],
+      [
+       "注文[ちゅうもん]はくり返[かえ]して確認[かくにん]します。",
+       "Ulangi pesanan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Layani sarapan",
+     "langkah": [
+      [
+       "いらっしゃいませ。",
+       "Selamat datang"
+      ],
+      [
+       "ウェルカムドリンクをお出[だ]しします。",
+       "Beri minuman sambutan"
+      ],
+      [
+       "ブッフェの説明[せつめい]をします。",
+       "Jelaskan buffet"
+      ],
+      [
+       "お皿[さら]を下[さ]げます。",
+       "Angkat piring"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Isi ulang meja buffet",
+     "ikon": "🍳",
+     "jp": "料理[りょうり]を足[た]します。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Membuang set bumbu",
+      "Membawa anggur",
+      "Mengisi set bumbu meja"
+     ],
+     "benar": 2,
+     "jelas": "カスターセット = set bumbu.",
+     "jp": "カスターセットを補充[ほじゅう]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu mau memilih menu satu per satu. Namanya?",
+     "pilihan": [
+      "ブッフェ",
+      "アラカルト",
+      "テイクアウト"
+     ],
+     "benar": 1,
+     "jelas": "À la carte."
+    },
+    {
+     "t": "kuis",
+     "tanya": "\"シルバー\" di restoran berarti?",
+     "pilihan": [
+      "Pisau, garpu, dan sejenisnya",
+      "Tamu lansia",
+      "Piring perak hadiah"
+     ],
+     "benar": 0,
+     "jelas": "Istilah peralatan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "朝食[ちょうしょく]は大成功[だいせいこう]です。明日[あした]は安全[あんぜん]の研修[けんしゅう]です。",
+     "id": "Sarapan sukses. Besok pelatihan keselamatan."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Memahami risiko",
+   "sumber": "bab5.json §1 \"Memahami dan Menghindari Risiko\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は危険[きけん]を学[まな]びます。いつ何[なに]が起[お]こるか分[わ]かりません。",
+     "id": "Hari ini belajar risiko. Kejadian bisa datang kapan saja."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚑",
+       "事故[じこ]",
+       "kecelakaan; insiden",
+       "Latih respons sebelum terjadi."
+      ],
+      [
+       "🦺",
+       "安全[あんぜん]",
+       "keselamatan; aman",
+       "Selalu periksa jalur darurat."
+      ],
+      [
+       "⏰",
+       "時間[じかん]",
+       "waktu; jam",
+       "Tamu berada lama di penginapan."
+      ],
+      [
+       "🛡️",
+       "防止[ぼうし]",
+       "pencegahan",
+       "Awasi benda dan orang mencurigakan."
+      ],
+      [
+       "📍",
+       "場所[ばしょ]",
+       "tempat; lokasi",
+       "Tahu letak alarm dan APAR."
+      ],
+      [
+       "🏨",
+       "ホテル",
+       "hotel",
+       "Banyak tamu tak dikenal."
+      ],
+      [
+       "🔒",
+       "確保[かくほ]",
+       "mengamankan; memperoleh",
+       "Amankan jalur evakuasi."
+      ],
+      [
+       "⚠️",
+       "リスク",
+       "risiko",
+       "Kebakaran, bencana, kecelakaan."
+      ],
+      [
+       "🌏",
+       "地震[じしん]",
+       "gempa bumi",
+       "Ikuti latihan evakuasi."
+      ],
+      [
+       "❓",
+       "万一[まんいち]",
+       "keadaan darurat; kalau-kalau terjadi sesuatu",
+       "Jalankan manual darurat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "非常口[ひじょうぐち]をいつも確認[かくにん]します。",
+       "Selalu periksa pintu darurat."
+      ],
+      [
+       "消火器[しょうかき]の場所[ばしょ]と使[つか]い方[かた]を覚[おぼ]えます。",
+       "Hafalkan letak dan cara APAR."
+      ],
+      [
+       "持[も]ち主[ぬし]が分[わ]からない荷物[にもつ]に注意[ちゅうい]します。",
+       "Waspadai benda tak bertuan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Keliling keselamatan",
+     "langkah": [
+      [
+       "非常口[ひじょうぐち]を確認[かくにん]します。",
+       "Cek pintu darurat"
+      ],
+      [
+       "非常通路[ひじょうつうろ]に物[もの]がないか見[み]ます。",
+       "Cek jalur darurat"
+      ],
+      [
+       "消火器[しょうかき]の場所[ばしょ]を確認[かくにん]します。",
+       "Cek APAR"
+      ],
+      [
+       "不審[ふしん]な物[もの]があれば報告[ほうこく]します。",
+       "Lapor benda mencurigakan"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Latihan evakuasi",
+     "ikon": "🏃",
+     "jp": "お客様[きゃくさま]を非常口[ひじょうぐち]へ案内[あんない]します。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Libur saat latihan",
+      "Mematikan alarm",
+      "Ikut latihan evakuasi"
+     ],
+     "benar": 2,
+     "jelas": "訓練 = latihan.",
+     "jp": "避難訓練[ひなんくんれん]に参加[さんか]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ada tas tanpa pemilik di lobi. Lalu?",
+     "pilihan": [
+      "Buka dan ambil isinya",
+      "Awasi dan segera laporkan",
+      "Bawa pulang"
+     ],
+     "benar": 1,
+     "jelas": "Benda mencurigakan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Manual darurat mencakup?",
+     "pilihan": [
+      "Sakit mendadak, kecelakaan, kebakaran",
+      "Resep masakan",
+      "Harga paket"
+     ],
+     "benar": 0,
+     "jelas": "Pahami dan jalankan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "危険[きけん]に早[はや]く気[き]がつきましたね。明日[あした]はお客様[きゃくさま]の安全[あんぜん]です。",
+     "id": "Kamu cepat menyadari bahaya. Besok keselamatan tamu."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Keselamatan tamu",
+   "sumber": "bab5.json §2 \"Menjamin Keselamatan Tamu\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "昨日[きのう]の訓練[くんれん]、よくできました。今日[きょう]はお客様[きゃくさま]を守[まも]る仕事[しごと]です。",
+     "id": "Latihan kemarin bagus. Hari ini melindungi tamu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚒",
+       "消防署[しょうぼうしょ]",
+       "Kantor pemadam kebakaran",
+       "Hubungi 119."
+      ],
+      [
+       "🪪",
+       "氏名[しめい]",
+       "nama lengkap",
+       "Data tamu dirahasiakan."
+      ],
+      [
+       "🤒",
+       "急病人[きゅうびょうにん]",
+       "orang yang mendadak sakit",
+       "Hubungi 119 dan jelaskan rinci."
+      ],
+      [
+       "🔍",
+       "発見[はっけん]",
+       "penemuan; deteksi",
+       "Temukan api sejak awal."
+      ],
+      [
+       "🏃",
+       "避難[ひなん]",
+       "mengungsi; evakuasi",
+       "Lewat tangga darurat, bukan lift."
+      ],
+      [
+       "📞",
+       "連絡[れんらく]",
+       "menghubungi; kontak",
+       "Jelaskan keadaan serinci mungkin."
+      ],
+      [
+       "🦯",
+       "不自由[ふじゆう]",
+       "keterbatasan (fisik); tidak leluasa",
+       "Sapa dan tawarkan bantuan."
+      ],
+      [
+       "🌋",
+       "自然災害[しぜんさいがい]",
+       "bencana alam",
+       "Gempa dan lainnya."
+      ],
+      [
+       "🦺",
+       "安全確保[あんぜんかくほ]",
+       "pemeliharaan keselamatan; jaminan keamanan",
+       "Hal terpenting."
+      ],
+      [
+       "🔐",
+       "プライバシー",
+       "privasi",
+       "Jaga nama dan alamat tamu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "地震[じしん]の時[とき]は、エレベーターを使[つか]わないでください。",
+       "Saat gempa jangan pakai lift."
+      ],
+      [
+       "火事[かじ]や急病人[きゅうびょうにん]の時[とき]は、119番[ばん]に連絡[れんらく]します。",
+       "Kebakaran/sakit: hubungi 119."
+      ],
+      [
+       "盲導犬[もうどうけん]を連[つ]れたお客様[きゃくさま]を断[ことわ]ってはいけません。",
+       "Dilarang menolak tamu dengan anjing penuntun."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Kebakaran kecil di koridor",
+     "langkah": [
+      [
+       "大[おお]きい声[こえ]で知[し]らせます。",
+       "Beri tahu dengan lantang"
+      ],
+      [
+       "119番[ばん]に連絡[れんらく]します。",
+       "Hubungi 119"
+      ],
+      [
+       "初[はじ]めの火[ひ]を消[け]します。",
+       "Padamkan api awal"
+      ],
+      [
+       "お客様[きゃくさま]を安全[あんぜん]に避難[ひなん]させます。",
+       "Evakuasi tamu"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Pandu lewat tangga darurat",
+     "ikon": "🪜",
+     "jp": "非常階段[ひじょうかいだん]で避難[ひなん]してください。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Telepon restoran",
+      "Tunggu tamu membaik",
+      "Telepon 119, ada orang sakit mendadak"
+     ],
+     "benar": 2,
+     "jelas": "急病人 = orang mendadak sakit.",
+     "jp": "119番[ばん]に電話[でんわ]して、急病人[きゅうびょうにん]がいると伝[つた]えてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yang jangan diletakkan dekat api?",
+     "pilihan": [
+      "Alat pemadam",
+      "Linen dan sisa makanan",
+      "Air"
+     ],
+     "benar": 1,
+     "jelas": "Mudah terbakar."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Orang luar bertanya nomor kamar tamu. Lalu?",
+     "pilihan": [
+      "Tidak diberikan, data tamu rahasia",
+      "Beri tahu saja",
+      "Tulis di papan lobi"
+     ],
+     "benar": 0,
+     "jelas": "Privasi."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "お客様[きゃくさま]を一番[いちばん]に考[かんが]えましたね。明日[あした]は衛生[えいせい]と環境[かんきょう]です。",
+     "id": "Kamu mendahulukan tamu. Besok kebersihan dan lingkungan."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Kebersihan dan lingkungan",
+   "sumber": "bab5.json §3 \"Kebersihan, Fasilitas, dan Lingkungan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は見[み]えない所[ところ]の仕事[しごと]です。小[ちい]さな不備[ふび]が大[おお]きな事故[じこ]になります。",
+     "id": "Hari ini kerja di tempat tak terlihat. Cacat kecil bisa jadi kecelakaan besar."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🦠",
+       "感染症[かんせんしょう]",
+       "Penyakit menular",
+       "Cegah bersama keracunan makanan."
+      ],
+      [
+       "🧺",
+       "整理整頓[せいりせいとん]",
+       "merapikan dan menata (seiri-seiton)",
+       "Rapikan juga ruang yang tak dilihat tamu."
+      ],
+      [
+       "🙋",
+       "リクエスト",
+       "permintaan",
+       "Catat dan usulkan (mis. ramp)."
+      ],
+      [
+       "👔",
+       "上司[じょうし]",
+       "atasan",
+       "Usulkan penghematan ke sana."
+      ],
+      [
+       "🧼",
+       "衛生管理[えいせいかんり]",
+       "manajemen kebersihan",
+       "Seragam, rambut, kuku bersih."
+      ],
+      [
+       "🔧",
+       "不備[ふび]",
+       "cacat; kekurangan",
+       "Segera hubungi petugas fasilitas."
+      ],
+      [
+       "👤",
+       "担当[たんとう]",
+       "penanggung jawab; petugas",
+       "Petugas fasilitas."
+      ],
+      [
+       "🧴",
+       "備品[びひん]",
+       "perlengkapan",
+       "Cek kotoran dan cacatnya."
+      ],
+      [
+       "😷",
+       "感染[かんせん]",
+       "infeksi; penularan",
+       "Berkumur dan cuci tangan."
+      ],
+      [
+       "👕",
+       "ユニフォーム",
+       "seragam",
+       "Selalu bersih."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "うがいと手洗[てあら]いを習慣[しゅうかん]にします。",
+       "Biasakan berkumur dan cuci tangan."
+      ],
+      [
+       "不備[ふび]を見[み]つけたら、すぐ担当者[たんとうしゃ]に連絡[れんらく]します。",
+       "Temukan cacat: segera hubungi petugas."
+      ],
+      [
+       "電気[でんき]と水[みず]を節約[せつやく]します。",
+       "Hemat listrik dan air."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Ada lampu lobi mati",
+     "langkah": [
+      [
+       "不備[ふび]を確認[かくにん]します。",
+       "Pastikan cacatnya"
+      ],
+      [
+       "担当者[たんとうしゃ]に連絡[れんらく]します。",
+       "Hubungi petugas"
+      ],
+      [
+       "記録[きろく]します。",
+       "Catat"
+      ],
+      [
+       "直[なお]ったか確認[かくにん]します。",
+       "Pastikan sudah beres"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Pilah sampah",
+     "ikon": "♻️",
+     "jp": "ごみを分別[ぶんべつ]します。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Segera bersihkan kalau ada kotoran jendela",
+      "Tunggu seminggu",
+      "Tutup dengan tirai"
+     ],
+     "benar": 0,
+     "jelas": "すぐ = segera.",
+     "jp": "窓[まど]の汚[よご]れを見[み]つけたら、すぐ掃除[そうじ]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Contoh kepedulian lingkungan?",
+     "pilihan": [
+      "Biarkan AC menyala di kamar kosong",
+      "Buang semua jadi satu",
+      "Kurangi kertas dan pilah sampah"
+     ],
+     "benar": 2,
+     "jelas": "Sejalan SDGs."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu minta pegangan tangan di tangga. Lalu?",
+     "pilihan": [
+      "Abaikan",
+      "Catat dan usulkan ke petugas fasilitas",
+      "Pasang sendiri asal-asalan"
+     ],
+     "benar": 1,
+     "jelas": "Permintaan dicatat."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "隅[すみ]までよく見[み]ていますね。明日[あした]はフロントをもう一度[いちど]復習[ふくしゅう]します。",
+     "id": "Kamu teliti sampai sudut. Besok ulangan front desk."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Ulangan front desk",
+   "sumber": "bab1.json (seluruh bab: Pekerjaan Utama di Front Desk); bab3.json (seluruh bab: Pelayanan Tamu (Sekkyaku))",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]はフロントの復習[ふくしゅう]です。今日[きょう]はあなたが前[まえ]に立[た]ってください。",
+     "id": "Ulangan front desk. Hari ini kamu yang berdiri di depan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🛏️",
+       "ベッド",
+       "tempat tidur",
+       "Single satu, twin dua."
+      ],
+      [
+       "❌",
+       "キャンセル",
+       "pembatalan",
+       "Dikenai biaya sesuai kebijakan."
+      ],
+      [
+       "🙇",
+       "前傾[ぜんけい]",
+       "condong ke depan",
+       "Badan condong saat membungkuk."
+      ],
+      [
+       "ℹ️",
+       "情報提供[じょうほうていきょう]",
+       "penyediaan informasi",
+       "Informasi di dalam dan sekitar hotel."
+      ],
+      [
+       "🕰️",
+       "事前[じぜん]",
+       "sebelumnya; di muka",
+       "Data tamu diperiksa sebelumnya."
+      ],
+      [
+       "🧰",
+       "準備[じゅんび]",
+       "persiapan; pengaturan",
+       "Siapkan layanan terbaik."
+      ],
+      [
+       "🧍",
+       "姿勢[しせい]",
+       "postur; pose",
+       "Punggung tegak, bahu rileks."
+      ],
+      [
+       "❓",
+       "有無[うむ]",
+       "ada atau tidaknya",
+       "Cek ada/tidaknya reservasi dan pemakaian."
+      ],
+      [
+       "🗄️",
+       "保管[ほかん]",
+       "penyimpanan",
+       "Salinan paspor disimpan."
+      ],
+      [
+       "🥤",
+       "飲料[いんりょう]",
+       "minuman",
+       "Pemakaian minuman dicek saat check-out."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "背中[せなか]をまっすぐにして、少[すこ]しあごを引[ひ]きます。",
+       "Punggung tegak, dagu sedikit ditarik."
+      ],
+      [
+       "予約[よやく]の有無[うむ]を確認[かくにん]します。",
+       "Cek ada tidaknya reservasi."
+      ],
+      [
+       "部屋[へや]に入[はい]る前[まえ]にノックします。",
+       "Ketuk sebelum masuk."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Alur front desk",
+     "langkah": [
+      [
+       "予約[よやく]を受[う]けます。",
+       "Terima reservasi"
+      ],
+      [
+       "チェックインをします。",
+       "Check-in"
+      ],
+      [
+       "滞在中[たいざいちゅう]の質問[しつもん]に答[こた]えます。",
+       "Jawab pertanyaan selama menginap"
+      ],
+      [
+       "チェックアウトと精算[せいさん]をします。",
+       "Check-out dan bayar"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Jaga postur menyambut",
+     "ikon": "🧍",
+     "jp": "姿勢[しせい]を正[ただ]して迎[むか]えます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Menjelaskan biaya pembatalan",
+      "Membatalkan semua reservasi",
+      "Memberi diskon"
+     ],
+     "benar": 0,
+     "jelas": "キャンセル料 = biaya batal.",
+     "jp": "キャンセル料[りょう]について説明[せつめい]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Posisi tangan dasar saat berdiri?",
+     "pilihan": [
+      "Di saku",
+      "Dilipat di dada",
+      "Ditumpuk ringan di bawah perut"
+     ],
+     "benar": 2,
+     "jelas": "Tangan kanan di bawah."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu datang dan kamar penuh. Istilahnya?",
+     "pilihan": [
+      "空室[くうしつ]",
+      "満室[まんしつ]",
+      "連泊[れんぱく]"
+     ],
+     "benar": 1,
+     "jelas": "満室 = penuh."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "一人[ひとり]で全部[ぜんぶ]できましたね。明日[あした]は一日[いちにち]を任[まか]せます。",
+     "id": "Semua bisa kamu kerjakan sendiri. Besok satu hari penuh saya serahkan."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: satu hari penuh",
+   "sumber": "bab1.json (seluruh bab: Pekerjaan Utama di Front Desk); bab4.json (seluruh bab: Layanan Restoran); bab5.json (seluruh bab: Keselamatan, Kebersihan, dan Pengetahuan Dasar Lain)",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🛎️",
+     "jp": "今日[きょう]は予約[よやく]からチェックアウトまで全部[ぜんぶ]あなたです。信[しん]じています。",
+     "id": "Hari ini dari reservasi sampai check-out semuanya kamu. Saya percaya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍽️",
+       "食器[しょっき]",
+       "peralatan makan",
+       "Rapikan dan isi ulang."
+      ],
+      [
+       "🖨️",
+       "発行[はっこう]",
+       "penerbitan",
+       "Rincian tagihan lalu tanda terima."
+      ],
+      [
+       "🔁",
+       "定期的[ていきてき]",
+       "berkala; rutin",
+       "Pembersihan rutin cegah keracunan."
+      ],
+      [
+       "✋",
+       "右手[みぎて]",
+       "tangan kanan",
+       "Pegang pisau."
+      ],
+      [
+       "🍖",
+       "洋食[ようしょく]",
+       "masakan Barat",
+       "Disajikan dari kiri."
+      ],
+      [
+       "🍽️",
+       "プレート",
+       "piring; pelat",
+       "Ibu jari tidak menyentuh makanan."
+      ],
+      [
+       "⭕",
+       "中心[ちゅうしん]",
+       "pusat; tengah",
+       "Tamu jadi pusat perhatian."
+      ],
+      [
+       "🍳",
+       "調理場[ちょうりば]",
+       "dapur",
+       "Bagikan info alergi ke sana."
+      ],
+      [
+       "🧴",
+       "アルコール",
+       "alkohol; cairan antiseptik beralkohol",
+       "Disinfeksi tangan dan meja."
+      ],
+      [
+       "🧂",
+       "セッティング",
+       "penataan; penyiapan",
+       "Serbet, cutlery, custer."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お客様[きゃくさま]の安全[あんぜん]が一番[いちばん]です。",
+       "Keselamatan tamu nomor satu."
+      ],
+      [
+       "手[て]を洗[あら]って、アルコールで消毒[しょうどく]します。",
+       "Cuci tangan dan desinfeksi."
+      ],
+      [
+       "大[おお]きい問題[もんだい]は一人[ひとり]で決[き]めないでください。",
+       "Masalah besar jangan diputuskan sendiri."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Satu hari seorang tamu",
+     "langkah": [
+      [
+       "予約[よやく]と空室[くうしつ]を確認[かくにん]します。",
+       "Reservasi"
+      ],
+      [
+       "チェックインして非常口[ひじょうぐち]を説明[せつめい]します。",
+       "Check-in"
+      ],
+      [
+       "夕食[ゆうしょく]を配膳[はいぜん]します。",
+       "Sajikan makan malam"
+      ],
+      [
+       "朝食[ちょうしょく]のアレルギーを確認[かくにん]します。",
+       "Cek alergi sarapan"
+      ],
+      [
+       "請求[せいきゅう]して、領収書[りょうしゅうしょ]を発行[はっこう]します。",
+       "Tagih dan beri tanda terima"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Antar tamu dengan bungkuk dalam",
+     "ikon": "🙇",
+     "jp": "ありがとうございました。またお越[こ]しくださいませ。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ito-san minta apa?",
+     "pilihan": [
+      "Menerbitkan tanda terima",
+      "Menerbitkan tiket pesawat",
+      "Membuang struk"
+     ],
+     "benar": 0,
+     "jelas": "発行 = menerbitkan.",
+     "jp": "領収書[りょうしゅうしょ]を発行[はっこう]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu kursi roda bertanya. Sikapmu?",
+     "pilihan": [
+      "Bicara ke pendampingnya saja",
+      "Bicara dari atas",
+      "Sejajarkan tinggi mata lalu jawab"
+     ],
+     "benar": 2,
+     "jelas": "Sejajarkan mata."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Gempa terjadi saat tamu hendak check-out. Evakuasi lewat?",
+     "pilihan": [
+      "Lift",
+      "Tangga darurat",
+      "Jendela lantai atas"
+     ],
+     "benar": 1,
+     "jelas": "Jangan pakai lift."
+    },
+    {
+     "t": "cerita",
+     "siapa": "伊藤[いとう]主任[しゅにん]",
+     "ikon": "🙂",
+     "jp": "素晴[すば]らしい一日[いちにち]でした。最初[さいしょ]は声[こえ]が小[ちい]さかったあなたが、今[いま]はホテルの顔[かお]です。",
+     "id": "Hari yang luar biasa. Dulu suaramu kecil, kini kamu wajah hotel."
+    }
+   ]
+  }
+ ]
+}
