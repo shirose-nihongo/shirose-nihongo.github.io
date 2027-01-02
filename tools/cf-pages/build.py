@@ -138,6 +138,10 @@ def main():
             fh.write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://shirosenihongo.com/">')
         count += 1
     count += 1
+    # dibaca dashboard owner: sisa kuota file per proyek Pages
+    count += 1
+    with open(os.path.join(OUT, "pages-info.json"), "w", encoding="utf-8") as fh:
+        json.dump({"proyek": target, "file": count, "batas": MAX_FILES, "mb": round(size / 1048576, 1)}, fh)
 
     print(f"[cf-pages] {target}: {count} file, {size / 1048576:.1f} MB")
     if too_big:
