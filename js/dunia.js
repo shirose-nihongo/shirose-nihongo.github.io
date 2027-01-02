@@ -12,7 +12,7 @@ import { Musik } from "./musik.js?v=20270102a";
 import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
 import { terhalang, carijalan, bebas, pakai3D, koreksi3D, GRID } from "./dunia-rintangan.js?v=20270113e";
 import { DEPAN } from "./dunia-kyoto.js?v=20270116b";   // benda depan dari model Blender
-import { LANGKAH } from "./dunia-langkah.js?v=20270116b";   // petak yang menghalangi jalan
+import { LANGKAH } from "./dunia-langkah.js?v=20270117a";   // petak yang menghalangi jalan
 import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
 Object.assign(GRID, LANGKAH);
 GRID.shinjuku = (x, y, t) => LANGKAH.shinjuku(x, y, t) && !(x > 80.9 && x < 82.1 && y > 33 && y < 47);   // gang sempit ke toko kamera di belakang
@@ -50,7 +50,7 @@ import * as Suara from "./dunia-suara.js?v=20270102a";
 import { pasangBelanja } from "./dunia-belanja.js?v=20270116b";   // rak, kasir, uang yen
 import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=20270102c";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261231c";   // mobil, bus, pesawat yang bergerak
-import { pasangHati } from "./dunia-hati.js?v=20270116b";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
+import { pasangHati } from "./dunia-hati.js?v=20270117a";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
 import { pasangBandara } from "./dunia-bandara.js?v=20270116b";   // baru tiba: dari pesawat sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20270116b";
 import { pasangKota } from "./dunia-kota.js?v=20270116b";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
@@ -59,7 +59,7 @@ import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270116b";   // mode I
 import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270116b";
 import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270116b";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270117a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -1756,7 +1756,7 @@ const DN = window.DN = {
     const ps = window.__duniaPos; if (balik && ps && ps.s === W.scene) { W.pos = { x: ps.x, y: ps.y }; W.mati = performance.now() + 900; tampil(); }   // kembali dari fitur/game: berdiri di tempat yang sama
   },
   aksi() { aksi(dekat()); },
-  async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw, pulau = W.scene, hemat = Grafik.tingkat() === "hemat", [L, C] = await Promise.all([import("./latih-ssw.js?v=20270116b"), import("./sinema-latih.js?v=20270116b")]);
+  async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw, pulau = W.scene, hemat = Grafik.tingkat() === "hemat", [L, C] = await Promise.all([import("./latih-ssw.js?v=20270117a"), import("./sinema-latih.js?v=20270116b")]);
     L.bukaLatih(pilihan, { kar: S().siswa?.karakter || {}, hemat, sinema: C.sinema({ pulau, kar: karSaya(), hemat }) }); },
   musik() { Musik.setAktif(!Musik.aktif()); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
   grafik(k) { Grafik.pilih(k); terapGrafik(); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
@@ -1803,7 +1803,7 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270116b"), import("./main-mesin.js?v=20270116b")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270117a"), import("./main-mesin.js?v=20270116b")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();

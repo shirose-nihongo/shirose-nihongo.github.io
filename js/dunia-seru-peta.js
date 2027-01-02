@@ -20,7 +20,7 @@ export const SERU_PETA = {
   "pulau-mobil": [["kerja",26,63,{"t":"Kerja di bengkel"}], ["mobil",74,63,{"t":"Tes jalan mobil"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-industri": [["kerja",35,75,{"t":"Kerja dengan lengan robot"}], ["kerja",76,63,{"t":"Kerja di mesin pabrik"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-kayu": [["kerja",37,77,{"t":"Kerja di balok kayu"}], ["kerja",64,68,{"t":"Kerja di gudang kayu"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
-  "pulau-angkutan": [["kerja",69,60,{"t":"Muat barang ke truk"}], ["mobil",26,75,{"t":"Nyetir taksi"}], ["kereta",17,50,{"t":"Duduk menunggu bus"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
+  "pulau-angkutan": [["kerja",69,60,{"t":"Muat barang ke truk"}], ["trek",26,75,{"t":"Nyetir taksi","trek":"taksi"}], ["trek",31,49,{"t":"Antar barang naik truk","trek":"truk"}], ["trek",74,76,{"t":"Nyetir bus","trek":"bus"}], ["kereta",17,50,{"t":"Duduk menunggu bus"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-hutan": [["kerja",37,76,{"t":"Kerja di hutan"}], ["kerja",68,62,{"t":"Kerja dengan traktor"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-perkapalan": [["kerja",67,64,{"t":"Kerja di galangan"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-logistik": [["kerja",36,68,{"t":"Kerja di gudang"}], ["kerja",66,76,{"t":"Muat barang ke truk"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
