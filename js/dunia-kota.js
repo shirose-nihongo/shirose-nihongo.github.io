@@ -126,7 +126,7 @@ export function pasangKota(DN, { root, W, esc }) {
   }
   function beres(id) {
     const u = URUSAN[id], s = sudah(); if (!s.includes(id)) localStorage.setItem(K, JSON.stringify([...s, id]));
-    window.Musik?.sfx("lulus");
+    window.Musik?.sfx("lulus"); DN.catat?.("urusan:" + id);   // misi bercerita (dunia-hati.js)
     kotak(`<div class="dn-dapat" aria-hidden="true">${u.ikon}</div><b>Selesai: ${esc(u.nama)} <span lang="ja">${furi(u.jp)}</span></b><p>💡 ${esc(u.tips)}</p><button class="btn" onclick="DN.kota()">Urusan lain</button> <button class="btn ghost" onclick="DN.tutupDlg()">Tutup</button>`);
   }
   Object.assign(DN, {

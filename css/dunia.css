@@ -779,3 +779,6 @@ p.dn-jp,.dn-dlg p.dn-jp,.dn-bdr p.dn-jp{position:static;height:auto;min-height:0
 .dn-tiga.dn-sikap .dn-act{display:none}
 @media (min-width:700px),(orientation:landscape){.dn-tiga.dn-sikap .dn-dlg{left:auto;right:max(3%,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);width:min(46%,460px);max-height:94%}}
 @media (max-height:520px){.dn-mode small{display:none}}
+/* misi bercerita di HP */
+#dn-root .dn-widget .dn-cerita{width:100%;margin-top:8px}
+#dn-root .dn-widget .dn-pergi{padding:2px 10px;font-size:.8rem;min-height:0;width:auto;display:inline-block}
