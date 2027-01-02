@@ -5,7 +5,7 @@
  *   jauh   (60) : satu kotak berwarna dinding & atapnya
  * THREE.LOD hanya MEMILIH levelnya. Yang digambar tetap satu mesh dengan satu bahan (1 draw call): indeksnya disusun ulang saat ada level berubah.
  * Mesh asli disembunyikan, bukan dibuang: tabrakan (padat di main-jalan.js) tetap memakai bentuk penuhnya. */
-import { THREE } from "./main-mesin.js?v=20270102c";
+import { THREE } from "./main-mesin.js?v=20270115a";
 
 export const JARAK = { sedang: 25, jauh: 45 };   // jarak pandang main-petak.js 60: kotaknya harus mulai di dalam kabut
 const HISTERESIS = .08;        // baru kembali ke detail sesudah 8% lebih dekat, supaya tidak berkedip di batas

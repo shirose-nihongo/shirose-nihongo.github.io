@@ -1,7 +1,7 @@
 /* MAIN · LATIH — satu hari pelatihan SSW dimainkan sebagai cutscene + tugas 3D di dunia: kerja luar di lapangan pulau SSW, pabrik di dalam ruangan.
  * Panggung: main-mesin.js (karakter pemain asli), tempat: main-wahana.js. Isi hari: data/latih-ssw/<slug>.json. Semua perintah diucapkan dalam bahasa Jepang. */
-import { THREE, V, buka3D, bunyi, campur, cat, dariPersen, donat, esc, furi, jepit, kanvas, kotak, kumpul, polos, tabung, ucapkan } from "./main-mesin.js?v=20270102c";
-import { dunia } from "./main-wahana.js?v=20270102c";
+import { THREE, V, buka3D, bunyi, campur, cat, dariPersen, donat, esc, furi, jepit, kanvas, kotak, kumpul, polos, tabung, ucapkan } from "./main-mesin.js?v=20270115a";
+import { dunia } from "./main-wahana.js?v=20270115a";
 
 /* tempat tiap bidang: lapangan di pulau (persen gambar peta) atau ruangan */
 const TEMPAT = {
