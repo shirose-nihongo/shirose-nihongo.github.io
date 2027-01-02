@@ -12,7 +12,8 @@
      "siapa": "中村[なかむら]さん",
      "ikon": "👩‍⚕️",
      "jp": "はじめまして。介護福祉士[かいごふくしし]の中村[なかむら]です。利用者[りようしゃ]さんを一人[ひとり]の人[ひと]として大切[たいせつ]にしましょう。",
-     "id": "Salam kenal, saya Nakamura, perawat lansia bersertifikat. Mari hargai setiap pengguna sebagai pribadi."
+     "id": "Salam kenal, saya Nakamura, perawat lansia bersertifikat. Mari hargai setiap pengguna sebagai pribadi.",
+     "di": "lobi"
     },
     {
      "t": "alat",
@@ -65,7 +66,8 @@
        "kehidupan sehari-hari",
        "Berbeda menurut budaya, kebiasaan, dan nilai tiap orang."
       ]
-     ]
+     ],
+     "di": "lobi"
     },
     {
      "t": "aturan",
@@ -82,29 +84,35 @@
        "できることは、ご自分[じぶん]でしてもらいます。",
        "Yang bisa dikerjakan sendiri, biarkan ia kerjakan."
       ]
-     ]
+     ],
+     "di": "ruang_makan"
     },
     {
-     "t": "urut",
-     "judul": "Menawarkan baju dengan hormat",
+     "t": "3d-kenalan",
+     "judul": "施設[しせつ]に慣[な]れる",
      "langkah": [
       [
-       "あいさつをします。",
-       "Memberi salam"
+       "職員[しょくいん]にあいさつします。",
+       "Memberi salam ke staf"
       ],
       [
-       "「どの服[ふく]がいいですか」と聞[き]きます。",
-       "Tanya baju mana yang diinginkan"
+       "ぬれた床[ゆか]を拭[ふ]きます。",
+       "Mengelap lantai yang basah"
       ],
       [
-       "ご本人[ほんにん]が選[えら]ぶのを待[ま]ちます。",
-       "Tunggu ia memilih"
+       "コードを片付[かたづ]けます。",
+       "Membereskan kabel"
       ],
       [
-       "選[えら]んだ服[ふく]の着替[きが]えを手伝[てつだ]います。",
-       "Bantu ganti baju pilihannya"
+       "目[め]の高[たか]さを合[あ]わせて、あいさつします。",
+       "Menyapa dengan mata sejajar"
+      ],
+      [
+       "服[ふく]を選[えら]ぶのを待[ま]ちます。",
+       "Menunggu ia memilih baju"
       ]
-     ]
+     ],
+     "di": "ruang_makan"
     },
     {
      "t": "kuis",
@@ -145,7 +153,8 @@
      "siapa": "中村[なかむら]さん",
      "ikon": "🙂",
      "jp": "少[すこ]し緊張[きんちょう]していましたね。でも、やさしい声[こえ]でした。明日[あした]は職員[しょくいん]のルールです。",
-     "id": "Kamu agak tegang, tapi suaramu lembut. Besok aturan staf."
+     "id": "Kamu agak tegang, tapi suaramu lembut. Besok aturan staf.",
+     "di": "lobi"
     }
    ]
   },
@@ -254,6 +263,32 @@
       [
        "評価[ひょうか]します。",
        "Evaluasi"
+      ]
+     ]
+    },
+    {
+     "t": "3d-rahasia",
+     "judul": "秘密[ひみつ]と尊厳[そんげん]を守[まも]る",
+     "langkah": [
+      [
+       "記録[きろく]を閉[と]じます。",
+       "Menutup catatan"
+      ],
+      [
+       "記録[きろく]を棚[たな]にしまいます。",
+       "Menyimpan catatan di lemari"
+      ],
+      [
+       "カーテンを閉[し]めます。",
+       "Menutup tirai"
+      ],
+      [
+       "体[からだ]をしばるベルトを外[はず]します。",
+       "Melepas sabuk yang mengekang"
+      ],
+      [
+       "薬[くすり]と傷[きず]は看護師[かんごし]に伝[つた]えます。",
+       "Urusan obat dan luka diteruskan ke perawat"
       ]
      ]
     },
@@ -399,8 +434,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Cuci tangan perawat",
+     "t": "3d-tangan",
+     "judul": "手洗[てあら]いと手袋[てぶくろ]",
      "langkah": [
       [
        "指輪[ゆびわ]と腕時計[うでどけい]を外[はず]します。",
@@ -417,6 +452,10 @@
       [
        "流[なが]して、よく拭[ふ]きます。",
        "Bilas dan keringkan"
+      ],
+      [
+       "手袋[てぶくろ]とエプロンをつけます。",
+       "Memakai sarung tangan dan celemek"
       ]
      ]
     },
@@ -558,11 +597,26 @@
      ]
     },
     {
-     "t": "tahan",
-     "judul": "Hitung napas penghuni",
-     "ikon": "🫁",
-     "jp": "呼吸[こきゅう]を数[かぞ]えます。",
-     "kali": 3
+     "t": "3d-vital",
+     "judul": "バイタルサインを測[はか]る",
+     "langkah": [
+      [
+       "体温[たいおん]を測[はか]ります。",
+       "Mengukur suhu tubuh"
+      ],
+      [
+       "呼吸[こきゅう]を数[かぞ]えます。",
+       "Menghitung napas"
+      ],
+      [
+       "脈拍[みゃくはく]を測[はか]ります。",
+       "Mengukur denyut nadi"
+      ],
+      [
+       "血圧[けつあつ]を測[はか]ります。",
+       "Mengukur tekanan darah"
+      ]
+     ]
     },
     {
      "t": "kuis",
@@ -702,8 +756,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Merawat saat dehidrasi dicurigai",
+     "t": "3d-dehidrasi",
+     "judul": "脱水[だっすい]が心配[しんぱい]な時[とき]",
      "langkah": [
       [
        "口[くち]や皮膚[ひふ]の乾[かわ]きを見[み]ます。",
@@ -843,8 +897,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Mendengarkan cerita penghuni",
+     "t": "3d-menyimak",
+     "judul": "傾聴[けいちょう]",
      "langkah": [
       [
        "体[からだ]を相手[あいて]に向[む]けます。",
@@ -996,9 +1050,13 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Menyapa Yamada-san",
+     "t": "3d-sapa",
+     "judul": "目[め]が見[み]えにくい人[ひと]への声[こえ]かけ",
      "langkah": [
+      [
+       "正面[しょうめん]から近[ちか]づきます。",
+       "Mendekat dari depan"
+      ],
       [
        "「山田[やまだ]さん」と名前[なまえ]を呼[よ]びます。",
        "Panggil nama"
@@ -1137,8 +1195,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Menyusun laporan 5W1H",
+     "t": "3d-lapor",
+     "judul": "観察[かんさつ]・記録[きろく]・報告[ほうこく]",
      "langkah": [
       [
        "八時[はちじ]ごろ、",
@@ -1296,8 +1354,38 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Mendorong kursi roda dengan aman",
+     "t": "3d-tongkat",
+     "judul": "歩行[ほこう]の介助[かいじょ]",
+     "langkah": [
+      [
+       "患側[かんそく]の後[うし]ろに立[た]ちます。",
+       "Berdiri di belakang sisi sakit"
+      ],
+      [
+       "杖[つえ]を前[まえ]に出[だ]します。",
+       "Majukan tongkat"
+      ],
+      [
+       "患側[かんそく]の足[あし]を出[だ]します。",
+       "Majukan kaki sisi sakit"
+      ],
+      [
+       "健側[けんそく]の足[あし]を出[だ]します。",
+       "Majukan kaki sisi sehat"
+      ],
+      [
+       "上[のぼ]る時[とき]は健側[けんそく]の足[あし]からです。",
+       "Naik tangga: kaki sehat dulu"
+      ],
+      [
+       "下[お]りる時[とき]は患側[かんそく]の足[あし]からです。",
+       "Turun tangga: kaki sakit dulu"
+      ]
+     ]
+    },
+    {
+     "t": "3d-dorong",
+     "judul": "車[くるま]いすの介助[かいじょ]",
      "langkah": [
       [
        "足[あし]を足台[あしだい]に乗[の]せます。",
@@ -1316,13 +1404,6 @@
        "Beri aba-aba"
       ]
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "Naikkan undakan",
-     "ikon": "🦽",
-     "jp": "てこの棒[ぼう]を踏[ふ]んで、前[まえ]の車輪[しゃりん]を上[あ]げます。",
-     "kali": 3
     },
     {
      "t": "kuis",
@@ -1450,8 +1531,34 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Pindah kasur ke kursi roda",
+     "t": "3d-miring",
+     "judul": "体位変換[たいいへんかん]",
+     "langkah": [
+      [
+       "説明[せつめい]して、同意[どうい]をもらいます。",
+       "Jelaskan dan minta persetujuan"
+      ],
+      [
+       "ひざを立[た]てます。",
+       "Tegakkan lutut"
+      ],
+      [
+       "患側[かんそく]を上[うえ]にして、横向[よこむ]きにします。",
+       "Miringkan dengan sisi sakit di atas"
+      ],
+      [
+       "腰[こし]を後[うし]ろに引[ひ]きます。",
+       "Tarik pinggang ke belakang"
+      ],
+      [
+       "クッションで体[からだ]を支[ささ]えます。",
+       "Topang tubuh dengan bantal"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pindah",
+     "judul": "移乗[いじょう]の介助[かいじょ]",
      "langkah": [
       [
        "目的[もくてき]を説明[せつめい]して、同意[どうい]をもらいます。",
@@ -1613,8 +1720,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Siapkan posisi makan",
+     "t": "3d-posisimakan",
+     "judul": "食事[しょくじ]の姿勢[しせい]",
      "langkah": [
       [
        "体調[たいちょう]を確認[かくにん]して、説明[せつめい]します。",
@@ -1631,6 +1738,10 @@
       [
        "料理[りょうり]を見[み]える所[ところ]に置[お]いて説明[せつめい]します。",
        "Letakkan terlihat dan jelaskan menu"
+      ],
+      [
+       "見[み]えにくい人[ひと]には時計[とけい]の位置[いち]で説明[せつめい]します。",
+       "Jelaskan dengan posisi jam bagi yang sulit melihat"
       ]
      ]
     },
@@ -1799,11 +1910,30 @@
      ]
     },
     {
-     "t": "tahan",
-     "judul": "Suapan kecil, tunggu menelan",
-     "ikon": "🥄",
-     "jp": "一口[ひとくち]ずつ、飲[の]み込[こ]むのを待[ま]ちます。",
-     "kali": 4
+     "t": "3d-makan",
+     "judul": "食事介助[しょくじかいじょ]",
+     "langkah": [
+      [
+       "お茶[ちゃ]で口[くち]を潤[うるお]します。",
+       "Basahi mulut dengan teh"
+      ],
+      [
+       "少[すこ]しだけすくいます。",
+       "Ambil sedikit saja"
+      ],
+      [
+       "健側[けんそく]の口角[こうかく]から入[い]れます。",
+       "Suapkan dari sudut mulut sisi sehat"
+      ],
+      [
+       "飲[の]み込[こ]むまで待[ま]ちます。",
+       "Tunggu sampai menelan"
+      ],
+      [
+       "口[くち]の中[なか]を確認[かくにん]して、座[すわ]ってもらいます。",
+       "Periksa mulut, lalu minta tetap duduk"
+      ]
+     ]
     },
     {
      "t": "kuis",
@@ -1943,8 +2073,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Bantu ke toilet",
+     "t": "3d-toilet",
+     "judul": "排泄介助[はいせつかいじょ]",
      "langkah": [
       [
        "手[て]すりにつかまって、便器[べんき]の前[まえ]に立[た]ちます。",
@@ -2110,8 +2240,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Ganti baju atasan (duduk)",
+     "t": "3d-baju",
+     "judul": "着脱[ちゃくだつ]の介助[かいじょ]",
      "langkah": [
       [
        "座[すわ]る姿勢[しせい]が安定[あんてい]しているか確認[かくにん]します。",
@@ -2132,6 +2262,32 @@
       [
        "元気[げんき]な側[がわ]の腕[うで]を通[とお]します。",
        "Masukkan lengan sehat"
+      ]
+     ]
+    },
+    {
+     "t": "3d-mulut",
+     "judul": "口腔[こうくう]ケア",
+     "langkah": [
+      [
+       "うがいをします。",
+       "Berkumur"
+      ],
+      [
+       "あごを引[ひ]きます。",
+       "Turunkan dagu"
+      ],
+      [
+       "歯[は]を一本[いっぽん]ずつ磨[みが]きます。",
+       "Gosok gigi satu per satu"
+      ],
+      [
+       "義歯[ぎし]を流水[りゅうすい]で磨[みが]きます。",
+       "Sikat gigi palsu di air mengalir"
+      ],
+      [
+       "義歯[ぎし]を水[みず]の中[なか]で保管[ほかん]します。",
+       "Simpan gigi palsu dalam air"
       ]
      ]
     },
@@ -2295,6 +2451,32 @@
      ]
     },
     {
+     "t": "3d-mandi",
+     "judul": "入浴介助[にゅうよくかいじょ]",
+     "langkah": [
+      [
+       "脱衣室[だついしつ]を暖[あたた]めます。",
+       "Hangatkan ruang ganti"
+      ],
+      [
+       "自分[じぶん]の手[て]で湯[ゆ]の温度[おんど]を確[たし]かめます。",
+       "Cek suhu air dengan tangan sendiri"
+      ],
+      [
+       "健側[けんそく]の指先[ゆびさき]からお湯[ゆ]をかけます。",
+       "Siram dari ujung jari sisi sehat"
+      ],
+      [
+       "健側[けんそく]の足[あし]から浴槽[よくそう]に入[はい]ります。",
+       "Masuk bak dari sisi sehat"
+      ],
+      [
+       "ゆっくり浴槽[よくそう]から出[で]ます。",
+       "Keluar dari bak dengan pelan"
+      ]
+     ]
+    },
+    {
      "t": "kuis",
      "tanya": "Nakamura-san minta apa?",
      "pilihan": [
@@ -2426,8 +2608,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan mandi seka",
+     "t": "3d-seka",
+     "judul": "清拭[せいしき]",
      "langkah": [
       [
        "顔[かお]を拭[ふ]きます。",
@@ -2454,13 +2636,6 @@
        "Area genital"
       ]
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "Seka lengan ke arah jantung",
-     "ikon": "🧻",
-     "jp": "指先[ゆびさき]から肩[かた]へ拭[ふ]きます。",
-     "kali": 4
     },
     {
      "t": "kuis",
@@ -2600,8 +2775,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan memasak untuk penghuni",
+     "t": "3d-rumah",
+     "judul": "家事[かじ]の介護[かいご]",
      "langkah": [
       [
        "献立[こんだて]を決[き]めます。",
@@ -2620,8 +2795,12 @@
        "Tata dan sajikan"
       ],
       [
-       "片付[かたづ]けます。",
-       "Bereskan"
+       "捨[す]てる前[まえ]に、本人[ほんにん]に聞[き]きます。",
+       "Tanya pemiliknya sebelum membuang"
+      ],
+      [
+       "汚[よご]れた洗濯物[せんたくもの]は分[わ]けて洗[あら]います。",
+       "Cucian terkontaminasi dicuci terpisah"
       ]
      ]
     },
@@ -2757,8 +2936,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Lapor nyaris jatuh",
+     "t": "3d-darurat",
+     "judul": "事故[じこ]を防[ふせ]ぐ・報告[ほうこく]する",
      "langkah": [
       [
        "利用者[りようしゃ]さんの安全[あんぜん]を確[たし]かめます。",
@@ -2916,8 +3095,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Satu pagi Sasaki-san",
+     "t": "3d-pagi",
+     "judul": "朝[あさ]の介護[かいご]",
      "langkah": [
       [
        "あいさつをして、体調[たいちょう]を確認[かくにん]します。",
@@ -3071,8 +3250,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Satu shift penuh",
+     "t": "3d-shift",
+     "judul": "一日[いちにち]の勤務[きんむ]",
      "langkah": [
       [
        "申[もう]し送[おく]りを聞[き]きます。",
@@ -3095,13 +3274,6 @@
        "Catat dan serah terima"
       ]
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "Pindahkan Sasaki-san dengan aba-aba",
-     "ikon": "🦽",
-     "jp": "いち、に、さんで立[た]ちましょう。",
-     "kali": 3
     },
     {
      "t": "kuis",

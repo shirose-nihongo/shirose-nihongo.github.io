@@ -100,6 +100,37 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
     await pg.waitForTimeout(600);
   }
   ok(await pg.evaluate(() => h.tuntas(h.baca())), nama + ": urusan di dunia menuntaskan tugas misi");
+  // lamar di HP → menunggu → ditelepon → interview (gagal, lalu lulus) → baru bisa kerja
+  const kerja = () => pg.evaluate(() => JSON.parse(localStorage["shirose-kerja"] || "{}").kafe);
+  await pg.evaluate(() => { localStorage.removeItem("shirose-kerja"); DN.tutupDlg(); DN.lowongan(); });
+  ok((await teks()).includes("menyeduh kopi") && !(await teks()).includes("Shift harian"), nama + ": daftar lowongan menjelaskan kerjaannya, shift harian belum ada");
+  if (G) await pg.screenshot({ path: `${G}/lowongan-${nama}.png` });
+  await pg.evaluate(() => DN.lamar("kafe")); if (G) await pg.screenshot({ path: `${G}/lamar-${nama}.png` });
+  await pg.click("#dn-dlg >> text=Daftar / lamar");
+  const r = await kerja(); ok(r.panggil - r.lamar >= 120000 && r.panggil - r.lamar <= 180000 && !r.diterima && (await teks()).includes("Lamaran terkirim"), nama + ": lamaran tersimpan, telepon 2-3 menit lagi");
+  await pg.evaluate(() => { DN.interview("kafe"); }); ok(!await pg.$(".dn-ngobrol"), nama + ": belum ditelepon, interview tidak bisa dipanggil");
+  await pg.evaluate(() => { DN.tutupDlg(); const s = JSON.parse(localStorage["shirose-kerja"]); s.kafe.panggil = Date.now() - 1; localStorage["shirose-kerja"] = JSON.stringify(s); });
+  await pg.waitForSelector("#dn-dlg >> text=panggilan interview", { timeout: 15000 });
+  ok((await pg.textContent(".dn-hp:not(.dn-lowong)")).includes("🔔"), nama + ": telepon masuk, HP bertanda"); await pg.waitForTimeout(700); if (G) await pg.screenshot({ path: `${G}/panggilan-${nama}.png` });
+  await pg.click("#dn-dlg >> text=berangkat"); await muat(); await pg.waitForSelector(".dn-ngobrol .dn-jwb");
+  const polos = (x) => x.replace(/\[[^\]]*\]/g, "");
+  const jalani = async (benar, foto) => {
+    const B5 = ["失礼[しつれい]します。", "と申[もう]します", "日本語[にほんご]を使[つか]って", "三日[みっか]", "大好[だいす]き"].map(polos);
+    for (let n = 1; n <= 5; n++) {
+      await pg.waitForSelector(`text=Pertanyaan ${n}/5`);
+      if (foto && n === 3) { await pg.waitForTimeout(1200); await pg.screenshot({ path: foto }); }
+      await pg.evaluate(([kunci, benar]) => { const b = [...document.querySelectorAll(".dn-ngobrol .dn-jwb .btn:not(.dn-mik)")].find(x => { const c = x.cloneNode(true); c.querySelectorAll("rt").forEach(r => r.remove()); return c.textContent.includes(kunci) === benar; }); b.click(); }, [B5[n - 1], benar]);
+    }
+    await pg.waitForSelector(benar ? "text=Lulus, kamu diterima" : "text=Belum lulus");
+  };
+  await jalani(false); ok(!(await kerja()).diterima, nama + ": interview gagal tidak diterima");
+  await pg.click("#dn-dlg >> text=Coba interview lagi"); await jalani(true, G && `${G}/interview-${nama}.png`);
+  ok((await kerja()).diterima === 1, nama + ": lulus interview = diterima"); if (G) await pg.screenshot({ path: `${G}/lulus-${nama}.png` });
+  await pg.click("#dn-dlg >> text=Mulai shift pertama"); await pg.waitForSelector('#kj [data-h="1"]', { timeout: 60000 });
+  await pg.click("#kj .kj-x");
+  await pg.evaluate(() => { localStorage["shirose-kerja"] = JSON.stringify({ ramen: { hari: 1, bintang: { 1: 3 } } }); DN.lamar("ramen"); });
+  await pg.waitForSelector('#kj [data-h="2"]:not([disabled])', { timeout: 60000 }); ok(true, nama + ": pemain lama langsung bisa kerja tanpa interview");
+  await pg.click("#kj .kj-x");
   await pg.close();
 }
 await br.close(); console.log(gagal ? `GAGAL ${gagal}` : "SEMUA LOLOS"); process.exit(gagal ? 1 : 0);

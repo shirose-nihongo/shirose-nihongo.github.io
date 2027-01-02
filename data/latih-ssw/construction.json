@@ -76,8 +76,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan apel pagi (朝礼[ちょうれい])",
+     "t": "3d-chourei",
+     "judul": "朝礼[ちょうれい]",
      "langkah": [
       [
        "ラジオ体操[たいそう]",
@@ -99,6 +99,10 @@
        "「ご安全[あんぜん]に！」と言[い]って作業開始[さぎょうかいし]",
        "Ucapkan \"goanzen ni!\" lalu mulai kerja"
       ]
+     ],
+     "di": [
+      -3,
+      2
      ]
     },
     {
@@ -217,8 +221,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Jenjang kartu Career Up dari level 1 sampai 4",
+     "t": "3d-karier",
+     "judul": "建設[けんせつ]キャリアアップ",
      "langkah": [
       [
        "レベル1：白[しろ]",
@@ -236,6 +240,10 @@
        "レベル4：金[きん]",
        "Level 4: emas"
       ]
+     ],
+     "di": [
+      3,
+      2
      ]
     },
     {
@@ -354,15 +362,8 @@
      ]
     },
     {
-     "t": "tahan",
-     "judul": "クレーンの下[した]に人[ひと]がいる！叫[さけ]べ！",
-     "ikon": "📢",
-     "jp": "危[あぶ]ない！",
-     "kali": 3
-    },
-    {
-     "t": "urut",
-     "judul": "Perintah mandor: tandai dulu, baru bangun",
+     "t": "3d-abunai",
+     "judul": "危[あぶ]ない！と墨出[すみだ]し",
      "langkah": [
       [
        "墨出[すみだ]しをする",
@@ -376,6 +377,10 @@
        "型枠[かたわく]を建[た]てる",
        "Dirikan bekisting"
       ]
+     ],
+     "di": [
+      3,
+      3
      ]
     },
     {
@@ -490,57 +495,33 @@
      ]
     },
     {
-     "t": "3d-pilah",
-     "judul": "Pilah perkakas menurut fungsinya",
-     "jp": "道具[どうぐ]を分[わ]けてください。",
-     "wadah": [
+     "t": "3d-perkakas",
+     "judul": "手工具[てこうぐ]を使[つか]う",
+     "langkah": [
       [
-       "切[き]る",
-       "memotong",
-       "#c4572f"
+       "金[かな]づちで釘[くぎ]を打[う]つ",
+       "Pukul paku dengan palu",
+       "金[かな]づち"
       ],
       [
-       "締[し]める",
-       "mengencangkan",
-       "#2c5aa0"
+       "のこぎりで木材[もくざい]を切[き]る",
+       "Potong kayu dengan gergaji",
+       "のこぎり"
       ],
       [
-       "測[はか]る",
-       "mengukur",
-       "#3a7d5b"
+       "スパナでボルトを締[し]める",
+       "Kencangkan baut dengan kunci pas",
+       "スパナ"
+      ],
+      [
+       "コンベックスで長[なが]さを測[はか]る",
+       "Ukur panjang dengan meteran",
+       "コンベックス"
       ]
      ],
-     "benda": [
-      [
-       "のこぎり",
-       "gergaji",
-       0
-      ],
-      [
-       "スパナ",
-       "kunci pas",
-       1
-      ],
-      [
-       "コンベックス",
-       "meteran",
-       2
-      ],
-      [
-       "ペンチ",
-       "tang",
-       0
-      ],
-      [
-       "レンチ",
-       "kunci inggris",
-       1
-      ],
-      [
-       "水平器[すいへいき]",
-       "waterpas",
-       2
-      ]
+     "di": [
+      -3,
+      2
      ]
     },
     {
@@ -660,25 +641,33 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Pakai APD sebelum masuk lokasi",
+     "t": "3d-apd",
+     "judul": "保護具[ほごぐ]を着[つ]ける",
      "langkah": [
       [
        "作業服[さぎょうふく]を着[き]る",
-       "Pakai pakaian kerja"
+       "Pakai pakaian kerja",
+       "作業服[さぎょうふく]"
       ],
       [
        "安全靴[あんぜんぐつ]を履[は]く",
-       "Pakai sepatu keselamatan"
+       "Pakai sepatu keselamatan",
+       "安全靴[あんぜんぐつ]"
       ],
       [
        "フルハーネスを着[つ]ける",
-       "Kenakan full harness"
+       "Kenakan full harness",
+       "フルハーネス"
       ],
       [
        "ヘルメットをかぶり、あごひもを締[し]める",
-       "Pakai helm dan kencangkan tali dagu"
+       "Pakai helm dan kencangkan tali dagu",
+       "ヘルメット"
       ]
+     ],
+     "di": [
+      0,
+      3
      ]
     },
     {
@@ -797,37 +786,34 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Siklus keselamatan harian (awal)",
+     "t": "3d-ky",
+     "judul": "危険予知[きけんよち]と指差呼称[ゆびさしこしょう]",
      "langkah": [
       [
-       "朝礼[ちょうれい]",
-       "Apel pagi"
+       "掘削[くっさく]した穴[あな]に落[お]ちるかもしれない",
+       "Bisa jatuh ke lubang galian",
+       "足元[あしもと]よし！"
       ],
       [
-       "安全[あんぜん]ミーティング（KY）",
-       "Rapat keselamatan (KY)"
+       "通路[つうろ]の物[もの]につまずくかもしれない",
+       "Bisa tersandung barang di lorong",
+       "通路[つうろ]よし！"
       ],
       [
-       "作業前点検[さぎょうまえてんけん]",
-       "Inspeksi sebelum kerja"
+       "電気[でんき]で感電[かんでん]するかもしれない",
+       "Bisa tersengat listrik",
+       "電気[でんき]よし！"
       ],
       [
-       "作業中[さぎょうちゅう]の指導[しどう]・監督[かんとく]",
-       "Bimbingan dan pengawasan"
-      ],
-      [
-       "安全巡回[あんぜんじゅんかい]",
-       "Patroli keselamatan"
+       "吊[つ]り荷[に]が落[お]ちるかもしれない",
+       "Beban gantung bisa jatuh",
+       "頭上[ずじょう]よし！"
       ]
+     ],
+     "di": [
+      3,
+      3
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "KY: temukan 3 bahaya, tunjuk dan sebut tiap bahaya",
-     "ikon": "👉",
-     "jp": "足元[あしもと]よし！",
-     "kali": 3
     },
     {
      "t": "kuis",
@@ -945,33 +931,27 @@
      ]
     },
     {
-     "t": "3d-angkat",
-     "judul": "Angkat kayu ke tempat penyimpanan",
-     "jp": "木材[もくざい]をあそこへ運[はこ]んでください。",
-     "bentuk": "kayu",
-     "benda": [
+     "t": "3d-bersih",
+     "judul": "片付[かたづ]けと分別[ぶんべつ]",
+     "jp": "ごみを分別[ぶんべつ]してください。",
+     "langkah": [
       [
-       "木材[もくざい]",
-       "kayu"
+       "ごみを分別[ぶんべつ]する",
+       "Pilah limbah"
       ],
       [
-       "木材[もくざい]",
-       "kayu"
+       "腰[こし]を落[お]とす",
+       "Turunkan pinggang"
       ],
       [
-       "木材[もくざい]",
-       "kayu"
+       "持[も]ち上[あ]げる",
+       "Angkat"
       ]
      ],
-     "tujuan": [
-      "置[お]き場[ば]",
-      "tempat penyimpanan"
-     ]
-    },
-    {
-     "t": "3d-pilah",
-     "judul": "Pilah sisa bahan",
-     "jp": "ごみを分別[ぶんべつ]してください。",
+     "di": [
+      -3,
+      3
+     ],
      "wadah": [
       [
        "木[き]くず",
@@ -1130,8 +1110,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Dua tahap membangun jembatan lalu membukanya",
+     "t": "3d-jembatan",
+     "judul": "橋[はし]を架[か]ける",
      "langkah": [
       [
        "下部工事[かぶこうじ]（基礎[きそ]）",
@@ -1145,6 +1125,10 @@
        "通行開始[つうこうかいし]",
        "Mulai dilalui"
       ]
+     ],
+     "di": [
+      3,
+      2
      ]
     },
     {
@@ -1259,8 +1243,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan mengukur dan menandai",
+     "t": "3d-ukur",
+     "judul": "測[はか]る・墨打[すみう]ち・水平[すいへい]",
      "langkah": [
       [
        "器具[きぐ]を点検[てんけん]する",
@@ -1278,14 +1262,11 @@
        "読[よ]み上[あ]げて確認[かくにん]する",
        "Bacakan untuk konfirmasi"
       ]
+     ],
+     "di": [
+      -3,
+      2
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "ゼロを合[あ]わせてメモリを読[よ]む",
-     "ikon": "📏",
-     "jp": "三百[さんびゃく]ミリ、よし！",
-     "kali": 2
     },
     {
      "t": "kuis",
@@ -1400,9 +1381,23 @@
      ]
     },
     {
-     "t": "3d-pilah",
-     "judul": "Cocokkan alat dengan pekerjaannya",
+     "t": "3d-antar",
+     "judul": "道具[どうぐ]を現場[げんば]へ運[はこ]ぶ",
      "jp": "仕事[しごと]に合[あ]う場所[ばしょ]へ置[お]いて。",
+     "langkah": [
+      [
+       "道具[どうぐ]を選[えら]ぶ",
+       "Kenali alatnya"
+      ],
+      [
+       "合[あ]う場所[ばしょ]へ運[はこ]ぶ",
+       "Antar ke tempat kerja yang cocok"
+      ]
+     ],
+     "di": [
+      0,
+      3
+     ],
      "wadah": [
       [
        "鉄筋[てっきん]",
@@ -1565,15 +1560,8 @@
      ]
     },
     {
-     "t": "tahan",
-     "judul": "スコップで土[つち]を掘[ほ]る",
-     "ikon": "⛏️",
-     "jp": "腰[こし]を入[い]れて掘[ほ]ります。",
-     "kali": 3
-    },
-    {
-     "t": "urut",
-     "judul": "Urutan gali sampai urug",
+     "t": "3d-tanah",
+     "judul": "掘削[くっさく]から締固[しめかた]めまで",
      "langkah": [
       [
        "墨出[すみだ]し",
@@ -1595,6 +1583,10 @@
        "締固[しめかた]め",
        "Pemadatan"
       ]
+     ],
+     "di": [
+      -3,
+      2
      ]
     },
     {
@@ -1709,8 +1701,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan pekerjaan tiang pancang",
+     "t": "3d-aizu",
+     "judul": "杭[くい]打[う]ちの合図[あいず]",
      "langkah": [
       [
        "墨出[すみだ]しで位置[いち]を決[き]める",
@@ -1732,14 +1724,11 @@
        "コンクリートを打設[だせつ]する",
        "Cor beton"
       ]
+     ],
+     "di": [
+      3,
+      3
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "重機[じゅうき]から離[はな]れて「ストップ」の合図[あいず]を出[だ]す",
-     "ikon": "✋",
-     "jp": "ストップ！",
-     "kali": 2
     },
     {
      "t": "kuis",
@@ -1860,11 +1849,10 @@
      ]
     },
     {
-     "t": "3d-pasang",
-     "judul": "Rakit perancah berurutan",
+     "t": "3d-perancah",
+     "judul": "足場[あしば]を組[く]み立[た]てる",
      "jp": "足場[あしば]を組[く]み立[た]ててください。",
-     "bentuk": "perancah",
-     "bagian": [
+     "langkah": [
       [
        "敷板[しきいた]とベース金具[かなぐ]",
        "papan alas dan dudukan"
@@ -1893,14 +1881,11 @@
        "幅木[はばき]",
        "papan tepi"
       ]
+     ],
+     "di": [
+      3,
+      3
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "フックをかけて安全帯[あんぜんたい]を確認[かくにん]する",
-     "ikon": "🪝",
-     "jp": "フックよし！",
-     "kali": 2
     },
     {
      "t": "kuis",
@@ -2018,11 +2003,10 @@
      ]
     },
     {
-     "t": "3d-pasang",
-     "judul": "Ikat tulangan lalu cor",
+     "t": "3d-cor",
+     "judul": "鉄筋[てっきん]とコンクリート",
      "jp": "鉄筋[てっきん]を組[く]んでください。",
-     "bentuk": "tulangan",
-     "bagian": [
+     "langkah": [
       [
        "捨[す]てコンクリート",
        "beton lantai kerja"
@@ -2051,6 +2035,10 @@
        "コンクリート打設[だせつ]",
        "pengecoran"
       ]
+     ],
+     "di": [
+      -3,
+      2
      ]
     },
     {
@@ -2165,8 +2153,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan mendirikan rangka baja",
+     "t": "3d-baja",
+     "judul": "鉄骨[てっこつ]を建[た]てる",
      "langkah": [
       [
        "基礎[きそ]の高[たか]さを確認[かくにん]する",
@@ -2184,14 +2172,11 @@
        "溶接[ようせつ]する",
        "Las"
       ]
+     ],
+     "di": [
+      3,
+      2
      ]
-    },
-    {
-     "t": "tahan",
-     "judul": "合図[あいず]に合[あ]わせてロープを支[ささ]える",
-     "ikon": "🪢",
-     "jp": "ゆっくり上[あ]げて！",
-     "kali": 2
     },
     {
      "t": "kuis",
@@ -2306,57 +2291,25 @@
      ]
     },
     {
-     "t": "3d-pilah",
-     "judul": "Pilih alat sesuai pekerjaan",
-     "jp": "仕事[しごと]に合[あ]う道具[どうぐ]を選[えら]んで。",
-     "wadah": [
+     "t": "3d-cat",
+     "judul": "塗装[とそう]する",
+     "langkah": [
       [
-       "塗装[とそう]",
-       "pengecatan",
-       "#c4572f"
+       "換気[かんき]する",
+       "Buka ventilasi"
       ],
       [
-       "配管[はいかん]",
-       "pemipaan",
-       "#2c5aa0"
+       "電気[でんき]が切[き]れているか確認[かくにん]する",
+       "Pastikan listrik padam"
       ],
       [
-       "電気[でんき]",
-       "listrik",
-       "#e0a030"
+       "ローラーで塗[ぬ]る",
+       "Cat dengan rol"
       ]
      ],
-     "benda": [
-      [
-       "ローラー",
-       "rol cat",
-       0
-      ],
-      [
-       "塗料[とりょう]",
-       "cat",
-       0
-      ],
-      [
-       "パイプ",
-       "pipa",
-       1
-      ],
-      [
-       "バルブ",
-       "katup",
-       1
-      ],
-      [
-       "ケーブル",
-       "kabel",
-       2
-      ],
-      [
-       "コンセント",
-       "stop kontak",
-       2
-      ]
+     "di": [
+      3,
+      3
      ]
     },
     {
@@ -2475,8 +2428,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan melapor saat mencium bau gas",
+     "t": "3d-gas",
+     "judul": "ガス漏[も]れの対応[たいおう]",
      "langkah": [
       [
        "火[ひ]を使[つか]わない",
@@ -2494,6 +2447,10 @@
        "職長[しょくちょう]に報告[ほうこく]する",
        "Lapor ke mandor"
       ]
+     ],
+     "di": [
+      -3,
+      3
      ]
     },
     {
@@ -2614,8 +2571,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Urutan membongkar dengan aman",
+     "t": "3d-bongkar",
+     "judul": "解体工事[かいたいこうじ]",
      "langkah": [
       [
        "ライフラインの停止[ていし]を確認[かくにん]する",
@@ -2637,6 +2594,10 @@
        "廃棄物[はいきぶつ]を分別[ぶんべつ]して運[はこ]ぶ",
        "Pilah dan angkut limbah"
       ]
+     ],
+     "di": [
+      0,
+      3
      ]
     },
     {
@@ -2755,8 +2716,8 @@
      ]
     },
     {
-     "t": "urut",
-     "judul": "Satu hari kerja penuh",
+     "t": "3d-sehari",
+     "judul": "現場[げんば]の一日[いちにち]",
      "langkah": [
       [
        "朝礼[ちょうれい]",
@@ -2782,26 +2743,10 @@
        "終了[しゅうりょう]の報告[ほうこく]をする",
        "Lapor selesai"
       ]
-     ]
-    },
-    {
-     "t": "3d-angkat",
-     "judul": "Angkut semen ke tempat kerja",
-     "jp": "セメントを運[はこ]んでください。",
-     "bentuk": "karung",
-     "benda": [
-      [
-       "セメント",
-       "semen"
-      ],
-      [
-       "セメント",
-       "semen"
-      ]
      ],
-     "tujuan": [
-      "作業場所[さぎょうばしょ]",
-      "tempat kerja"
+     "di": [
+      0,
+      3
      ]
     },
     {
@@ -2916,13 +2861,10 @@
      ]
     },
     {
-     "t": "3d-kendali",
+     "t": "3d-ekskavator",
      "judul": "Gali dan muat dengan ekskavator",
      "jp": "点検[てんけん]してから、土[つち]を積[つ]んでください。",
-     "jenis": "ekskavator",
-     "kali": 3,
-     "catatan": "Ini latihan. Di Jepang, mengoperasikan ekskavator harus lewat kursus dan punya kualifikasi (技能講習[ぎのうこうしゅう] / 特別教育[とくべつきょういく]).",
-     "periksa": [
+     "langkah": [
       [
        "周[まわ]りに人[ひと]がいないか",
        "Tidak ada orang di sekitar"
@@ -2939,7 +2881,13 @@
        "誘導員[ゆうどういん]と合図[あいず]を決[き]める",
        "Sepakati isyarat dengan pemandu"
       ]
-     ]
+     ],
+     "di": [
+      3,
+      3
+     ],
+     "kali": 3,
+     "catatan": "Ini latihan. Di Jepang, mengoperasikan ekskavator harus lewat kursus dan punya kualifikasi (技能講習[ぎのうこうしゅう] / 特別教育[とくべつきょういく])."
     },
     {
      "t": "kuis",
