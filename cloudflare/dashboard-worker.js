@@ -1,6 +1,7 @@
 /* =====================================================================
  * SHIROSE DASHBOARD — Cloudflare Worker (khusus owner).
- * Mengumpulkan ringkasan: Firestore, uang masuk, Cloudflare (traffic + R2), GitHub, YouTube, Instagram.
+ * Mengumpulkan ringkasan: Firestore, uang masuk, Cloudflare (traffic + R2), GitHub, YouTube, Instagram,
+ * daftar siswa + nomor WA, dan sisa kuota paket gratis.
  * Semua secret hanya ada di Worker; frontend tidak pernah melihatnya.
  *
  * Deploy: Cloudflare → Workers → buat Worker "shirose-dashboard" → tempel kode ini.
@@ -27,10 +28,10 @@ const ORIGINS = ["https://shirosenihongo.com", "https://www.shirosenihongo.com",
 const b64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const b64uStr = (s) => b64u(new TextEncoder().encode(s));
 
-async function accessToken(sa) {
+async function accessToken(sa, scope = "https://www.googleapis.com/auth/datastore") {
   const now = Math.floor(Date.now() / 1000);
   const head = b64uStr(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claim = b64uStr(JSON.stringify({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/datastore", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3300 }));
+  const claim = b64uStr(JSON.stringify({ iss: sa.client_email, scope, aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3300 }));
   const pem = sa.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
   const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head + "." + claim));
@@ -60,6 +61,17 @@ function butuh(env, ...nama) {
 }
 const tanggalLalu = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
 
+async function graphql(env, query, variables) {
+  const r = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+    method: "POST", headers: { Authorization: "Bearer " + env.CF_API_TOKEN, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!r.ok) throw new Error("Cloudflare GraphQL " + r.status);
+  const j = await r.json();
+  if (j.errors?.length) throw new Error(j.errors[0].message);
+  return j.data.viewer;
+}
+
 async function bagianFirestore(env) {
   butuh(env, "FIREBASE_SERVICE_ACCOUNT");
   const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
@@ -67,23 +79,26 @@ async function bagianFirestore(env) {
   const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`;
   const auth = { Authorization: "Bearer " + tok, "Content-Type": "application/json" };
 
-  const agg = await fetch(base + ":runAggregationQuery", {
-    method: "POST", headers: auth,
-    body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: "siswa" }] }, aggregations: [{ alias: "n", count: {} }] } }),
-  });
-  if (!agg.ok) throw new Error("Firestore " + agg.status);
-  const jumlah = Number((await agg.json())?.[0]?.result?.aggregateFields?.n?.integerValue || 0);
+  const ambil = async (koleksi, bidang) => {
+    const r = await fetch(base + ":runQuery", {
+      method: "POST", headers: auth,
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: koleksi }], select: { fields: bidang.map((fieldPath) => ({ fieldPath })) }, limit: 2000 } }),
+    });
+    if (!r.ok) throw new Error(koleksi + " " + r.status);
+    return (await r.json()).filter((x) => x.document).map((x) => ({ id: x.document.name.split("/").pop(), f: x.document.fields || {}, diubah: x.document.updateTime }));
+  };
+  const [siswa, kontak] = await Promise.all([
+    ambil("siswa", ["nama", "email", "kelas", "created", "role"]),
+    ambil("kontak_wa", ["wa"]),
+  ]);
+  const wa = new Map(kontak.map((k) => [k.id, k.f.wa?.stringValue || ""]));
+  const waktu = (v, cadangan) => v?.timestampValue || (v?.integerValue ? new Date(Number(v.integerValue)).toISOString() : cadangan);
+  const daftar = siswa
+    .filter((s) => (s.f.role?.stringValue || "student") === "student")
+    .map((s) => ({ nama: s.f.nama?.stringValue || "-", email: s.f.email?.stringValue || "-", kelas: s.f.kelas?.stringValue || "-", wa: wa.get(s.id) || "", dibuat: waktu(s.f.created, s.diubah) }))
+    .sort((a, b) => Date.parse(b.dibuat) - Date.parse(a.dibuat));
 
-  const terbaru = await fetch(base + ":runQuery", {
-    method: "POST", headers: auth,
-    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "siswa" }], orderBy: [{ field: { fieldPath: "created" }, direction: "DESCENDING" }], limit: 5 } }),
-  });
-  const daftar = terbaru.ok ? (await terbaru.json()).filter((x) => x.document).map((x) => {
-    const f = x.document.fields || {};
-    return { nama: f.nama?.stringValue || "-", email: f.email?.stringValue || "-", dibuat: f.created?.timestampValue || x.document.updateTime };
-  }) : [];
-
-  return { siswaTotal: jumlah, siswaTerbaru: daftar, diperbarui: new Date().toISOString() };
+  return { siswaTotal: daftar.length, punyaWa: daftar.filter((s) => s.wa).length, siswa: daftar };
 }
 
 async function bagianTraffic(env) {
@@ -190,7 +205,7 @@ async function bagianUang(env) {
   };
 }
 
-/* YouTube: angka publik lewat YouTube Data API v3 (cukup API key). */
+/* YouTube: angka publik lewat YouTube Data API v3 (cukup API key). 50 video terakhir. */
 async function bagianYouTube(env) {
   butuh(env, "YT_API_KEY", "YT_CHANNEL");
   const api = async (path) => {
@@ -201,12 +216,12 @@ async function bagianYouTube(env) {
   const id = env.YT_CHANNEL.startsWith("UC") ? "id=" + encodeURIComponent(env.YT_CHANNEL) : "forHandle=" + encodeURIComponent(env.YT_CHANNEL);
   const ch = (await api("channels?part=snippet,statistics,contentDetails&" + id)).items?.[0];
   if (!ch) throw new Error("Channel tidak ditemukan");
-  const daftar = (await api("playlistItems?part=contentDetails&maxResults=5&playlistId=" + ch.contentDetails.relatedPlaylists.uploads)).items || [];
+  const daftar = (await api("playlistItems?part=contentDetails&maxResults=50&playlistId=" + ch.contentDetails.relatedPlaylists.uploads)).items || [];
   const video = daftar.length ? (await api("videos?part=snippet,statistics&id=" + daftar.map((v) => v.contentDetails.videoId).join(","))).items : [];
   return {
     nama: ch.snippet.title, subscriber: Number(ch.statistics.subscriberCount || 0),
     tayangan: Number(ch.statistics.viewCount || 0), jumlahVideo: Number(ch.statistics.videoCount || 0),
-    video: video.map((v) => ({ judul: v.snippet.title, url: "https://youtu.be/" + v.id, tayangan: Number(v.statistics.viewCount || 0), suka: Number(v.statistics.likeCount || 0), waktu: v.snippet.publishedAt })),
+    video: video.map((v) => ({ judul: v.snippet.title, url: "https://youtu.be/" + v.id, tayangan: Number(v.statistics.viewCount || 0), suka: Number(v.statistics.likeCount || 0), komentar: Number(v.statistics.commentCount || 0), waktu: v.snippet.publishedAt })),
   };
 }
 
@@ -219,11 +234,74 @@ async function bagianInstagram(env) {
     return r.json();
   };
   const me = await api("me?fields=username,followers_count,media_count");
-  const media = (await api("me/media?fields=caption,like_count,comments_count,permalink,timestamp&limit=5")).data || [];
+  const media = (await api("me/media?fields=caption,like_count,comments_count,permalink,timestamp&limit=50")).data || [];
   return {
     nama: me.username, pengikut: me.followers_count || 0, jumlahPost: me.media_count || 0,
     post: media.map((m) => ({ judul: (m.caption || "(tanpa caption)").slice(0, 70), url: m.permalink, suka: m.like_count || 0, komentar: m.comments_count || 0, waktu: m.timestamp })),
   };
+}
+
+/* ---------- kuota paket gratis ---------- */
+
+/* Jumlah file tiap proyek Pages, dari pages-info.json yang dibuat tools/cf-pages/build.py. */
+async function kuotaPages() {
+  const proyek = [
+    ["Web utama", "https://shirosenihongo.com"],
+    ["Soal JLPT", "https://shirose-jlpt-soal-1.pages.dev"],
+    ["Soal JFT", "https://shirose-jft-soal-1.pages.dev"],
+    ["Soal SSW", "https://shirose-ssw-soal-1.pages.dev"],
+  ];
+  return Promise.all(proyek.map(async ([nama, base]) => {
+    try {
+      const j = await (await fetch(base + "/pages-info.json")).json();
+      return { nama, file: Number(j.file), batas: Number(j.batas), mb: Number(j.mb) };
+    } catch (e) {
+      return { nama, file: null, batas: 20000, mb: null };
+    }
+  }));
+}
+
+async function kuotaWorkers(env) {
+  butuh(env, "CF_API_TOKEN", "CF_ACCOUNT_ID");
+  const v = await graphql(env, `query($akun: String!, $a: Time!) { viewer { accounts(filter: { accountTag: $akun }) { workersInvocationsAdaptive(limit: 1000, filter: { datetime_geq: $a }) { sum { requests } } } } }`,
+    { akun: env.CF_ACCOUNT_ID, a: tanggalLalu(0) + "T00:00:00Z" });
+  return { dipakai: (v.accounts[0]?.workersInvocationsAdaptive || []).reduce((n, x) => n + x.sum.requests, 0), batas: 100000 };
+}
+
+/* Operasi R2 bulan ini. Class A = tulis/daftar, Class B = baca; hapus gratis. */
+async function kuotaR2(env) {
+  butuh(env, "CF_API_TOKEN", "CF_ACCOUNT_ID");
+  const v = await graphql(env, `query($akun: String!, $a: Time!) { viewer { accounts(filter: { accountTag: $akun }) { r2OperationsAdaptiveGroups(limit: 1000, filter: { datetime_geq: $a }) { sum { requests } dimensions { actionType } } } } }`,
+    { akun: env.CF_ACCOUNT_ID, a: tanggalLalu(0).slice(0, 7) + "-01T00:00:00Z" });
+  let a = 0, b = 0;
+  for (const x of v.accounts[0]?.r2OperationsAdaptiveGroups || []) {
+    const t = x.dimensions.actionType;
+    if (/^(List|Put|Copy|CompleteMultipart|CreateMultipart|Upload|LifecycleStorageTier)/.test(t)) a += x.sum.requests;
+    else if (/^(Get|Head|UsageSummary)/.test(t)) b += x.sum.requests;
+  }
+  return { classA: a, batasA: 1000000, classB: b, batasB: 10000000, batasByte: 10e9 };
+}
+
+/* Firestore hari ini (reset tengah malam waktu Pasifik). Butuh peran "Monitoring Viewer" pada service account. */
+async function kuotaFirestore(env) {
+  butuh(env, "FIREBASE_SERVICE_ACCOUNT");
+  const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
+  const tok = await accessToken(sa, "https://www.googleapis.com/auth/monitoring.read");
+  const [j, m, d] = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Los_Angeles", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date()).split(":").map(Number);
+  const detik = Math.max(60, (j % 24) * 3600 + m * 60 + d);
+  const hitung = async (jenis) => {
+    const q = new URLSearchParams({
+      filter: `metric.type="firestore.googleapis.com/document/${jenis}_count"`,
+      "interval.startTime": new Date(Date.now() - detik * 1000).toISOString(), "interval.endTime": new Date().toISOString(),
+      "aggregation.alignmentPeriod": detik + "s", "aggregation.perSeriesAligner": "ALIGN_SUM", "aggregation.crossSeriesReducer": "REDUCE_SUM",
+    });
+    const r = await fetch(`https://monitoring.googleapis.com/v3/projects/${sa.project_id}/timeSeries?${q}`, { headers: { Authorization: "Bearer " + tok } });
+    if (r.status === 403) throw new Error("Service account belum punya peran Monitoring Viewer");
+    if (!r.ok) throw new Error("Monitoring " + r.status);
+    return ((await r.json()).timeSeries?.[0]?.points || []).reduce((n, p) => n + Number(p.value.int64Value || 0), 0);
+  };
+  const [baca, tulis, hapus] = await Promise.all([hitung("read"), hitung("write"), hitung("delete")]);
+  return { baca, batasBaca: 50000, tulis, batasTulis: 20000, hapus, batasHapus: 20000 };
 }
 
 async function jalankan(nama, fn) {
@@ -241,7 +319,7 @@ export default {
     try {
       const idToken = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
       if (!idToken || !(await verifikasiOwner(idToken, env))) return out(403, { error: "Bukan owner." });
-      const [firestore, traffic, r2, github, uang, youtube, instagram] = await Promise.all([
+      const [firestore, traffic, r2, github, uang, youtube, instagram, pages, workers, r2ops, fsKuota] = await Promise.all([
         jalankan("firestore", () => bagianFirestore(env)),
         jalankan("traffic", () => bagianTraffic(env)),
         jalankan("r2", () => bagianR2(env)),
@@ -249,8 +327,12 @@ export default {
         jalankan("uang", () => bagianUang(env)),
         jalankan("youtube", () => bagianYouTube(env)),
         jalankan("instagram", () => bagianInstagram(env)),
+        jalankan("pages", () => kuotaPages()),
+        jalankan("workers", () => kuotaWorkers(env)),
+        jalankan("r2ops", () => kuotaR2(env)),
+        jalankan("fsKuota", () => kuotaFirestore(env)),
       ]);
-      return out(200, { firestore, traffic, r2, github, uang, youtube, instagram });
+      return out(200, { firestore, traffic, r2, github, uang, youtube, instagram, pages, workers, r2ops, fsKuota });
     } catch (e) {
       return out(500, { error: "Gagal memuat dashboard." });
     }

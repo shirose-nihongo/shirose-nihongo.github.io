@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070b14">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://shirose-dashboard.shirose-nihongo.workers.dev; frame-src https://shirose-nihongo.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://shirose-dashboard.shirose-nihongo.workers.dev; frame-src 'self' https://shirose-nihongo.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Dashboard · Shirose</title>
 <style>
   :root { --bg:#070b14; --panel:rgba(18,27,46,.8); --garis:rgba(94,234,255,.16); --garis2:rgba(94,234,255,.42); --teks:#eaf4ff; --redup:#8ea3c0; --cyan:#5eeaff; --oranye:#ffab4a; --hijau:#5ef2a8; --merah:#ff7d90; }
@@ -56,6 +56,12 @@
   th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--garis); vertical-align:top; overflow-wrap:anywhere; }
   th { color:var(--redup); font-weight:600; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
   code { color:var(--redup); font-size:12px; }
+  .bar { height:8px; border-radius:99px; background:rgba(94,234,255,.12); overflow:hidden; margin-top:12px; }
+  .bar i { display:block; height:100%; background:var(--cyan); }
+  .bar.awas i { background:var(--merah); }
+  .cari { width:100%; font:inherit; font-size:16px; color:var(--teks); background:rgba(94,234,255,.07); border:1px solid var(--garis); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+  .viral { display:inline-block; font-size:10px; font-weight:800; letter-spacing:.08em; color:#06101f; background:var(--oranye); border-radius:6px; padding:2px 6px; margin-right:6px; }
+  .guru { grid-column:1/-1; width:100%; height:80vh; border:1px solid var(--garis2); border-radius:16px; background:#000; }
   .samar .rahasia { filter:blur(6px); user-select:none; }
 
   @media (max-width:820px) {
@@ -147,6 +153,23 @@ function grafik(data, nilai, label, kelas = "") {
   return `<div class="grafik ${kelas}">${data.map((x) => `<div title="${esc(x.tanggal)}: ${esc(label(x))}"><i style="height:${Math.round((nilai(x) / maks) * 85)}%"></i><small>${esc(x.tanggal.slice(8))}</small></div>`).join("")}</div>`;
 }
 
+function kuota(judul, dipakai, batas, fmt = angka, ket = "") {
+  if (dipakai == null) return stat(judul, "—", "Belum ada data (muncul sesudah deploy berikutnya)");
+  const persen = Math.min(100, (dipakai / batas) * 100);
+  return kartu(judul, `<div class="angka">${fmt(Math.max(0, batas - dipakai))}</div><div class="ket">sisa dari ${fmt(batas)} · terpakai ${fmt(dipakai)} (${persen.toFixed(1)}%)${ket ? " · " + ket : ""}</div><div class="bar${persen >= 80 ? " awas" : ""}"><i style="width:${persen}%"></i></div>`);
+}
+function tautanWa(wa) {
+  const n = String(wa || "").replace(/\D/g, "").replace(/^0/, "62");
+  return n ? `<span class="rahasia">${tautan("https://wa.me/" + n, wa)}</span>` : "-";
+}
+/* diurutkan dari yang terbesar; VIRAL = minimal 2x nilai tengah konten yang dimuat */
+function peringkat(daftar, nilai) {
+  const urut = [...daftar].sort((a, b) => nilai(b) - nilai(a));
+  const tengah = urut.length ? nilai(urut[Math.floor(urut.length / 2)]) : 0;
+  return urut.map((x) => ({ ...x, viral: urut.length >= 5 && nilai(x) > 0 && nilai(x) >= 2 * tengah }));
+}
+const judulKonten = (x) => (x.viral ? '<span class="viral">VIRAL</span>' : "") + tautan(x.url, x.judul);
+
 /* ---------- halaman ---------- */
 const HALAMAN = [
   { id: "ringkasan", ikon: "◈", nama: "Ringkasan", isi: (d) => [
@@ -171,8 +194,20 @@ const HALAMAN = [
   { id: "siswa", ikon: "人", nama: "Siswa", isi: (d) => [
     jika(d.firestore, "Siswa", (f) => [
       stat("Siswa terdaftar", angka(f.siswaTotal)),
-      kartu("Siswa terbaru", tabel(["Nama", "Email", "Dibuat"], f.siswaTerbaru.map((s) => [rahasia(s.nama), rahasia(s.email), esc(tgl(s.dibuat))])), true),
+      stat("Sudah isi nomor WA", angka(f.punyaWa)),
+      kartu("Semua siswa", `<input class="cari" type="search" placeholder="Cari nama, email, kelas, atau WA" aria-label="Cari siswa">` + tabel(["Nama", "Email", "WA", "Kelas", "Daftar"], f.siswa.map((s) => [rahasia(s.nama), rahasia(s.email), tautanWa(s.wa), esc(s.kelas), esc(tgl(s.dibuat))])), true),
     ].join("")),
+  ] },
+  { id: "kelola", ikon: "✎", nama: "Kelola siswa", isi: () => [
+    `<div class="lebar ket">Ini dashboard guru yang asli: daftarkan siswa, buka akses, atur kelas. <a href="teacher.html" target="_blank" rel="noopener">Buka layar penuh</a>. Login guru terpisah dan tetap masuk walau dashboard ini keluar.</div>`,
+    `<iframe class="guru" src="teacher.html" title="Dashboard guru"></iframe>`,
+  ] },
+  { id: "kuota", ikon: "◔", nama: "Kuota", isi: (d) => [
+    jika(d.pages, "File Cloudflare Pages", (p) => p.map((x) => kuota("File · " + esc(x.nama), x.file, x.batas, angka, x.mb == null ? "" : angka(x.mb) + " MB")).join("")),
+    jika(d.r2, "Isi R2", (r) => kuota("Penyimpanan R2", r.bucket.reduce((n, b) => n + (b.byte || 0), 0), 10e9, ukuran)),
+    jika(d.r2ops, "Operasi R2", (o) => kuota("R2 tulis (bulan ini)", o.classA, o.batasA) + kuota("R2 baca (bulan ini)", o.classB, o.batasB)),
+    jika(d.workers, "Cloudflare Workers", (w) => kuota("Permintaan Worker (hari ini)", w.dipakai, w.batas)),
+    jika(d.fsKuota, "Firestore", (f) => kuota("Firestore baca (hari ini)", f.baca, f.batasBaca) + kuota("Firestore tulis (hari ini)", f.tulis, f.batasTulis) + kuota("Firestore hapus (hari ini)", f.hapus, f.batasHapus)),
   ] },
   { id: "traffic", ikon: "∿", nama: "Traffic web", isi: (d) => [
     jika(d.traffic, "Traffic web (14 hari)", (t) => [
@@ -191,14 +226,14 @@ const HALAMAN = [
       stat("Subscriber", angka(y.subscriber), esc(y.nama)),
       stat("Total tayangan", angka(y.tayangan)),
       stat("Jumlah video", angka(y.jumlahVideo)),
-      kartu("Video terbaru", tabel(["Judul", "Tayangan", "Suka", "Tanggal"], y.video.map((v) => [tautan(v.url, v.judul), angka(v.tayangan), angka(v.suka), esc(tgl(v.waktu))])), true),
+      kartu("50 video terakhir, paling banyak ditonton di atas", tabel(["Judul", "Tayangan", "Suka", "Komentar", "Tanggal"], peringkat(y.video, (v) => v.tayangan).map((v) => [judulKonten(v), angka(v.tayangan), angka(v.suka), angka(v.komentar), esc(tgl(v.waktu))])) + `<div class="ket">VIRAL = tayangan 2x lipat atau lebih dari biasanya.</div>`, true),
     ].join("")),
   ] },
   { id: "instagram", ikon: "◎", nama: "Instagram", isi: (d) => [
     jika(d.instagram, "Instagram", (g) => [
       stat("Pengikut", angka(g.pengikut), "@" + esc(g.nama)),
       stat("Jumlah post", angka(g.jumlahPost)),
-      kartu("Post terbaru", tabel(["Caption", "Suka", "Komentar", "Tanggal"], g.post.map((p) => [tautan(p.url, p.judul), angka(p.suka), angka(p.komentar), esc(tgl(p.waktu))])), true),
+      kartu("50 post terakhir, paling ramai di atas", tabel(["Caption", "Suka", "Komentar", "Tanggal"], peringkat(g.post, (p) => p.suka + p.komentar).map((p) => [judulKonten(p), angka(p.suka), angka(p.komentar), esc(tgl(p.waktu))])) + `<div class="ket">VIRAL = suka + komentar 2x lipat atau lebih dari biasanya.</div>`, true),
     ].join("")),
   ] },
   { id: "deploy", ikon: "⇪", nama: "GitHub", isi: (d) => [
@@ -215,6 +250,7 @@ function gambar() {
   const h = HALAMAN.find((x) => x.id === aktif);
   $("judul").textContent = h.nama;
   $("menu").innerHTML = HALAMAN.map((x) => `<button data-id="${x.id}"${x.id === aktif ? ' aria-current="page"' : ""}><b aria-hidden="true">${x.ikon}</b>${x.nama}</button>`).join("");
+  if (aktif === "kelola" && $("halaman").querySelector("iframe")) return; // jangan muat ulang dashboard guru
   $("halaman").innerHTML = data ? h.isi(data).join("") : kartu("Memuat", `<div class="ket">Mengambil data…</div>`, true);
 }
 
@@ -250,6 +286,16 @@ $("menu").addEventListener("click", (e) => {
   $("menu").querySelector('[aria-current="page"]').scrollIntoView({ block: "nearest", inline: "center" });
   window.scrollTo(0, 0);
 });
+$("halaman").addEventListener("input", (e) => {
+  if (!e.target.classList.contains("cari")) return;
+  const q = e.target.value.trim().toLowerCase();
+  e.target.parentElement.querySelectorAll("tbody tr").forEach((tr) => tr.classList.toggle("sel", !tr.textContent.toLowerCase().includes(q)));
+});
+/* klik di dalam dashboard guru (satu domain) juga dihitung sebagai "masih dipakai" */
+$("halaman").addEventListener("load", (e) => {
+  if (e.target.tagName !== "IFRAME") return;
+  try { ["pointerdown", "keydown", "scroll"].forEach((ev) => e.target.contentWindow.addEventListener(ev, () => cekDiam(true), { passive: true, capture: true })); } catch { /* beda domain */ }
+}, true);
 $("btnSamar").onclick = () => {
   const ya = document.body.classList.toggle("samar");
   $("btnSamar").setAttribute("aria-pressed", ya);
