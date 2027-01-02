@@ -3,15 +3,15 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270113b";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270102g";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20270102a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { rangka } from "./karakter-rangka.js?v=20270102c";
 import { furi } from "./dunia-label.js?v=20270102c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
-import { turunkanKeHemat } from "./dunia-grafik.js?v=20270112b";
-import { blob, dengarKualitas, kualitas } from "./main-hemat.js?v=adem4";
+import { turunkanKeHemat } from "./dunia-grafik.js?v=20270102g";
+import { KUALITAS, blob, dengarKualitas, kualitas } from "./main-hemat.js?v=20270102g";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -157,8 +157,8 @@ export async function ruang(nama, { malam = false, skala = 1 } = {}) {
 }
 export async function peta(nama, { malam = false, air = -.75, bayangan = true, luas = 0, musim = musimKini(), skala = 1, hemat = false } = {}) {
   const v = VER, tl = new THREE.TextureLoader(), arena = nama === "arena"; if (arena) { musim = "semi"; air = null; } const [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah-" + musim + ".webp" + v)]);
-  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, musim)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); grup.add(m); if (skala !== 1) grup.scale.setScalar(skala);
-  { const kt = kepala(t)[0], [d, h] = await Promise.all([kt.daun && buka(D3 + nama + "-daun.bin" + v), kt.hias && musim === "dingin" && buka(D3 + nama + "-hias.bin" + v)]); if (d) { const [kd, od] = kepala(d), dn = dedaunan(d, od, kd, musim, { hemat, malam }); dn.castShadow = dn.receiveShadow = bayangan; grup.add(dn); } if (h) { const [gh, sh] = geometri(h), x = new THREE.Mesh(gh, bahanPeta(malam, "")); x.scale.setScalar(sh); grup.add(x); } }
+  const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, musim)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m); if (skala !== 1) grup.scale.setScalar(skala);
+  { const kt = kepala(t)[0], [d, h] = await Promise.all([kt.daun && buka(D3 + nama + "-daun.bin" + v), kt.hias && musim === "dingin" && buka(D3 + nama + "-hias.bin" + v)]); if (d) { const [kd, od] = kepala(d), dn = dedaunan(d, od, kd, musim, { hemat, malam }); dn.castShadow = dn.receiveShadow = bayangan; grup.add(dn); } if (h) { const [gh, sh] = geometri(h), x = new THREE.Mesh(gh, bahanPeta(malam, "")); x.scale.setScalar(sh); x.castShadow = x.receiveShadow = bayangan; grup.add(x); } }
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];
   for (let i = 0; i < n; i++) { pos.set([q[i * 4] / 64, q[i * 4 + 1] / 64, q[i * 4 + 2] / 64], i * 3); const gx = (i % k.nx) / (k.nx - 1) * 108 - 4, gy = Math.floor(i / k.nx) / (k.ny - 1) * 108 - 4; uv[i * 2] = gx / 100; uv[i * 2 + 1] = 1 - gy / 100; const a = .45 + .55 * q[i * 4 + 3] / 1000; w.fill(a * a, i * 3, i * 3 + 3); }
   let alas = -4; { let d = 0; for (let i = 0; i < n; i++) d = Math.min(d, pos[i * 3 + 1]); if (d < -2.5) { alas = d - 1.5; if (air != null) air = d + .55; } }   // peta berjurang: airnya di dasar jurang, bukan setinggi jalan
@@ -236,25 +236,28 @@ export async function buka3D(info, main, pulang) {
   for (const j of ["keydown", "keyup", "click", "pointerdown", "pointerup", "touchstart", "mousedown", "wheel"]) el.addEventListener(j, e => e.stopPropagation(), { passive: true });
   if (!lapis) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
   try {
-    r = new THREE.WebGLRenderer({ antialias: false, alpha: !!L, powerPreference: "low-power" });
+    r = new THREE.WebGLRenderer({ antialias: kualitas() === KUALITAS.ultra, alpha: !!L, powerPreference: kualitas() === KUALITAS.ultra ? "high-performance" : "low-power" });
   } catch (e) { S.tutup(); throw e; }
   /* GPU kehabisan memori: tutup panggungnya, jangan biarkan layar hitam, dan pakai mutu Hemat sesudahnya */
   r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (!hidup) return; turunkanKeHemat(); S.tutup(); window.toast?.("HP-mu kehabisan memori grafis. Mutu diturunkan ke Hemat."); });
-  S.r = r; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.shadowMap.enabled = false;   // bayangan real-time diganti blob di bawah karakter
+  S.r = r; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.04; r.shadowMap.type = THREE.PCFSoftShadowMap;
   el.insertBefore(r.domElement, q(".mn-atas"));
   const scene = S.scene = new THREE.Scene(), kam = S.kam = new THREE.PerspectiveCamera(32, 1, .05, 900);
   /* pantulan lembut: ruang kecil berlampu */
   { const pm = new THREE.PMREMGenerator(r), e = new THREE.Scene(); e.background = new THREE.Color(info.malam ? "#5b6b9c" : "#c9dcf2"); const lp = (c, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(4), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); }; lp("#ffffff", -5, 6, 4, 5, 4); lp("#ffe6c0", 6, 3, 2, 2, 5); lp("#a9cdff", 0, 4, -7, 7, 2); scene.environment = pm.fromScene(e, .03).texture; scene.environmentIntensity = .45; pm.dispose(); }
-  const langit = S.langit = new THREE.HemisphereLight("#ffffff", "#c9b3a6", 1.5), surya = S.surya = new THREE.DirectionalLight("#fff0dc", 2.1); surya.position.set(-3, 7, 6); scene.add(langit, surya, surya.target);
+  const langit = S.langit = new THREE.HemisphereLight("#ffffff", "#c9b3a6", 1.5), surya = S.surya = new THREE.DirectionalLight("#fff0dc", 2.1); surya.position.set(-3, 7, 6); surya.shadow.bias = -.0006; surya.shadow.normalBias = .03; Object.assign(surya.shadow.camera, { left: -5, right: 5, top: 6, bottom: -4, near: .5, far: 24 }); scene.add(langit, surya, surya.target);
+  /* bayangan sungguhan hanya di Tinggi & Ultra; di bawahnya cukup blob di kaki karakter */
+  const bayang = () => { const u = kualitas().bayang; r.shadowMap.enabled = surya.castShadow = !!u; if (u && surya.shadow.mapSize.x !== u) { surya.shadow.mapSize.set(u, u); surya.shadow.map?.dispose(); surya.shadow.map = null; } r.shadowMap.needsUpdate = true; }; bayang(); lepas.push(dengarKualitas(bayang));
   const tepi = S.tepi = new THREE.DirectionalLight("#9cc7ff", 1.1); tepi.position.set(4, 4, -6); scene.add(tepi);
 
   /* kamera: bingkai = kotak yang harus muat di layar; pindah halus */
   const K = { c: V(0, 2.4, 0), d: V(0, .1, 1), w: 3, h: 3, u: V(0, 2.4, 0), ud: V(0, .1, 1), uw: 6, uh: 6, lepas: false };
   S.bingkai = (c, d, w, h, langsung) => { K.c.set(...c); K.d.set(...d).normalize(); K.w = w; K.h = h; K.lepas = false; if (langsung) { K.u.copy(K.c); K.ud.copy(K.d); K.uw = w * (langsung === true ? 1 : langsung); K.uh = h * (langsung === true ? 1 : langsung); } };
   S.kamBebas = (f) => { K.lepas = f; };
+  let nb = 0, lb = 0, bagi = 1;   // penghitung perangkat pelan dan pembagi fps, lihat bingkai()
   let bawah = 0;   // tinggi bagian layar yang dipakai tombol: isi digeser ke atasnya
-  const ukur = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r.setPixelRatio(Math.min(devicePixelRatio, S.lambat ? 1 : kualitas().rasio)); r.setSize(w, h, false); kam.aspect = w / h; S.W = w; S.H = h; kam.updateProjectionMatrix(); };
-  addEventListener("resize", ukur); lepas.push(() => removeEventListener("resize", ukur)); lepas.push(dengarKualitas(ukur)); ukur(); if (lapis) { const ro = new ResizeObserver(ukur); ro.observe(el); lepas.push(() => ro.disconnect()); }
+  const ukur = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r.setPixelRatio(Math.min(devicePixelRatio, kualitas().rasio * (S.lambat ? .75 : 1))); r.setSize(w, h, false); kam.aspect = w / h; S.W = w; S.H = h; kam.updateProjectionMatrix(); };
+  addEventListener("resize", ukur); lepas.push(() => removeEventListener("resize", ukur)); lepas.push(dengarKualitas(() => { S.lambat = false; bagi = 1; nb = lb = 0; ukur(); })); ukur(); if (lapis) { const ro = new ResizeObserver(ukur); ro.observe(el); lepas.push(() => ro.disconnect()); }
   const kamera = (dt) => {
     if (K.lepas) { if (kam.view?.enabled) kam.clearViewOffset(); K.lepas(dt); return; }
     const f = 1 - Math.exp(-dt * 3.4); K.u.lerp(K.c, f); K.ud.lerp(K.d, f).normalize(); K.uw += (K.w - K.uw) * f; K.uh += (K.h - K.uh) * f;
@@ -338,13 +341,15 @@ export async function buka3D(info, main, pulang) {
     });
   };
   el.__S = S;   // untuk tes
-  let lalu = performance.now(), t = 0, nb = 0, lb = 0, lama = lalu, jadwal = 0;
+  let lalu = performance.now(), t = 0, lama = lalu, layar = 0, vs = 1000 / 60, hitung = 0;
   const bingkai = (now) => {
     if (!hidup) return; if (!el.isConnected) return S.tutup(); raf = requestAnimationFrame(bingkai);
-    /* batas fps (30 atau kurang): frame layar di antaranya dilewati; kelonggaran 2 ms untuk getaran jadwal layar */
-    const sela = 1000 / kualitas().fps; if (now < jadwal - 2) return; jadwal = Math.max(jadwal + sela, now);
+    /* digambar tiap n kali layar menyala, n bulat: jeda antargambar selalu sama. (24 fps di layar 60 Hz = jeda 2, 3, 2, 3 → terlihat patah-patah) */
+    const jl = now - layar; layar = now; if (jl > 3 && jl < 40) vs = Math.min(jl, vs * 1.002);
+    const n = Math.max(1, Math.round(1000 / vs / kualitas().fps)) * bagi, sela = vs * n; if (++hitung < n) return; hitung = 0;
     if (lapis && (document.getElementById("dn-main") || !el.closest("#dn-awal") && document.getElementById("dn-awal"))) { lalu = lama = now; return; } const dt = Math.min(.05, Math.max(0, (now - lalu) / 1000)); lalu = now; t += dt; S.t = t;
-    if (nb >= 0 && t > 4) { lb += now - lama; if (++nb === 50) { if (lb / nb > sela * 1.25) { S.lambat = true; ukur(); } nb = -1; } }   // perangkat pelan: turunkan resolusi
+    /* perangkat tidak sanggup: resolusi turun dulu (kecuali Ultra), lalu fps dibagi dua. 30 fps yang rata lebih enak dilihat daripada 40 yang naik turun */
+    if (t > 4 && now - lama < 250) { lb += now - lama; if (++nb === 60) { if (lb / nb > sela * 1.2 && bagi < 2) { if (S.lambat || kualitas() === KUALITAS.ultra) bagi = 2; else { S.lambat = true; ukur(); } } nb = lb = 0; } }
     lama = now;
     for (const f of [...tiap]) f(dt, t); kamera(dt); r.render(scene, kam);
   };

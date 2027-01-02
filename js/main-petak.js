@@ -1,7 +1,7 @@
-/* PETAK — supaya HP tidak panas di mode 3D: peta luar dipotong per petak 20 × 20, jarak pandang dibatasi,
- * dan petak di luar jarak itu disembunyikan. Titik-titik modelnya dipakai bersama; yang dipotong hanya urutan segitiganya. */
-import { dengarKualitas, kualitas } from "./main-hemat.js?v=adem4";   // jarak pandang ikut Low / Medium
-import { THREE } from "./main-mesin.js?v=20270102c";
+/* PETAK — supaya HP tidak panas di mode 3D: peta luar dipotong per petak 20 × 20, jadi petak di luar pandangan kamera
+ * tidak ikut digambar (frustum culling three.js). Tidak ada kabut dan batas jarak: yang jauh tetap kelihatan, daunnya saja yang dijarangkan. Titik-titik modelnya dipakai bersama; yang dipotong hanya urutan segitiganya. */
+import { dengarKualitas, kualitas } from "./main-hemat.js?v=20270102g";   // lebat daun ikut mutu grafik
+import { THREE } from "./main-mesin.js?v=20270102g";
 
 const UKURAN = 20;
 const kunci = (x, z) => Math.floor(x / UKURAN) + "," + Math.floor(z / UKURAN);
@@ -22,44 +22,29 @@ function potongJala(m) {
 
 /* dedaunan (main-musim.js): shader-nya menaruh helai di aP dalam satuan dunia tanpa matriks benda, jadi bola batasnya dikembalikan ke ruang benda */
 function potongDaun(m) {
-  const g = m.geometry, aP = g.attributes.aP.array, n = g.attributes.aP.count, bagian = g.instanceCount / n, balik = m.matrixWorld.clone().invert(), v = new THREE.Vector3();
+  const g = m.geometry, aP = g.attributes.aP.array, n = g.attributes.aP.count, balik = m.matrixWorld.clone().invert(), v = new THREE.Vector3();
   return kelompok(n, (i) => kunci(aP[i * 4], aP[i * 4 + 2])).map((helai) => {
     const h = new THREE.InstancedBufferGeometry(), kotak = new THREE.Box3(); let besar = 0; h.index = g.index; for (const s of ["position", "normal", "uv"]) h.setAttribute(s, g.attributes[s]);
     for (const s of ["aP", "aN", "aW"]) { const a = g.attributes[s], x = new a.array.constructor(helai.length * 4); helai.forEach((i, j) => x.set(a.array.subarray(i * 4, i * 4 + 4), j * 4)); h.setAttribute(s, new THREE.InstancedBufferAttribute(x, 4, a.normalized)); }
     for (const i of helai) { kotak.expandByPoint(v.set(aP[i * 4], aP[i * 4 + 1], aP[i * 4 + 2])); besar = Math.max(besar, aP[i * 4 + 3]); }
-    h.instanceCount = Math.round(helai.length * bagian);   // urutan helai tetap acak: mode hemat masih menggambar bagian yang sama banyaknya
+    h.userData.helai = helai.length;   // urutan helai tetap acak: cukup menggambar sebagian dari depan
     const bola = kotak.getBoundingSphere(new THREE.Sphere()); bola.radius += besar * 1.5; h.boundingSphere = bola.applyMatrix4(balik);
     return tiru(m, h);
   });
 }
 
-/**
- * peta = P.grup dari peta(); kubah = bola langit; warna = warna cakrawala, untuk kabut.
- * Kembalian: { atur(jarak) } — jarak = jauh kamera ke pemain saat pandangan atas, 0 untuk pandangan lain.
- */
-export function pasangPetak(S, peta, kubah, warna) {
-  const petak = []; let tinggi = 0;
-  peta.updateMatrixWorld(true);
+/** peta = P.grup dari peta() */
+export function pasangPetak(S, peta) {
+  const daunan = [], kam = S.kam.position; peta.updateMatrixWorld(true);
   for (const m of [...peta.children]) {
     const g = m.geometry, daun = g?.isInstancedBufferGeometry;
     if (!m.isMesh || !m.visible || !daun && !(g.index && g.index.count > 6000)) continue;   // laut, cincin, tebing: segelintir segitiga, biarkan. Tersembunyi = mesh asli yang diganti main-lod.js
     const baru = daun ? potongDaun(m) : potongJala(m), grup = new THREE.Group(); grup.add(...baru);
     peta.remove(m); g.dispose(); peta.add(grup); grup.updateMatrixWorld(true);
-    for (const o of baru) { const bola = o.geometry.boundingSphere.clone().applyMatrix4(o.matrixWorld); petak.push({ o, bola }); tinggi = Math.max(tinggi, bola.center.y + (o.geometry.boundingBox ? o.geometry.boundingBox.max.y * o.matrixWorld.getMaxScaleOnAxis() - bola.center.y : 0)); }
+    if (daun) for (const o of baru) daunan.push({ g: o.geometry, bola: o.geometry.boundingSphere.clone().applyMatrix4(o.matrixWorld) });
   }
-  const dasar = () => Math.max(kualitas().jauh, tinggi + 25);   // peta bermenara (Skytree, Tokyo Tower): puncaknya harus tetap kelihatan saat mendongak
-  const kabut = S.scene.fog; kabut.color.set(warna);
-  const kamera = S.kam.position;
-  function updateVisibility() {
-    const batas = S.kam.far;
-    for (const { o, bola } of petak) o.visible = Math.hypot(bola.center.x - kamera.x, bola.center.z - kamera.z) - bola.radius < batas;
-  }
-  let jarakAtas = 0;
-  const atur = (jarak) => {
-    jarakAtas = jarak; const jauh = jarak ? Math.max(dasar(), jarak + 45) : dasar(); if (S.kam.far === jauh) return;
-    S.kam.far = jauh; kabut.near = jauh * .6; kabut.far = jauh * .97; kubah.scale.setScalar(jauh * .92 / kubah.geometry.parameters.radius); updateVisibility();   // projection matrix diperbarui pemanggil
-  };
-  atur(0); const jam = setInterval(updateVisibility, 200); S.lepas(() => clearInterval(jam));
-  S.lepas(dengarKualitas(() => { atur(jarakAtas); S.kam.updateProjectionMatrix(); }));
-  return { atur };
+  if (!daunan.length) return;
+  /* pohon jauh kecil di layar: helainya dikurangi pelan-pelan sampai separuh, kecuali di Ultra */
+  const jarangkan = () => { const { daun, lod } = kualitas(); for (const { g, bola } of daunan) { const d = Math.max(0, Math.hypot(bola.center.x - kam.x, bola.center.z - kam.z) - bola.radius); g.instanceCount = Math.ceil(g.userData.helai * daun * Math.max(.5, Math.min(1, 1.25 - d / lod[1] * .5))); } };
+  jarangkan(); const jam = setInterval(jarangkan, 250); S.lepas(() => clearInterval(jam)); S.lepas(dengarKualitas(jarangkan));
 }

@@ -72,9 +72,9 @@ export function pasangSelfie(DN, { root, W, latar, peta, tiga, kar, svg, nama, l
   let berkas = null, alamat = "", gaya = 0, urut = 0, latarKe = 0, daftar = [], studio = null, tempatFoto = "";
   /* studio 3D dibuat sekali per dialog; ikut tertutup saat dialognya ditutup */
   const bukaStudio = async (el) => {
-    const M = await import("./main-mesin.js?v=20270102c"), o = tiga?.(); if (!o || !M.bisa3D()) return null;
+    const M = await import("./main-mesin.js?v=20270102g"), o = tiga?.(); if (!o || !M.bisa3D()) return null;
     const wadah = document.createElement("div"); wadah.className = "dn-studio"; el.append(wadah);
-    const F = await import("./main-foto.js?v=20270102c"), T = await F.studio(wadah, { ...o, kar: kar() }); return { ...T, GAYA: F.GAYA, ruang: F.ruangan };
+    const F = await import("./main-foto.js?v=20270102g"), T = await F.studio(wadah, { ...o, kar: kar() }); return { ...T, GAYA: F.GAYA, ruang: F.ruangan };
   };
   const namaFile = () => `shirose-${W().scene}.jpg`;
   const jepret = async () => {

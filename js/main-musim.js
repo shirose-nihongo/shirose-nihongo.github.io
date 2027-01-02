@@ -91,7 +91,7 @@ export function udara(scene, musim, { malam, hemat } = {}) {
   const p = new THREE.Points(g, new THREE.PointsMaterial({ size: { dingin: .22, semi: .26, gugur: .38, panas: .3 }[musim], map: t, vertexColors: true, transparent: true, opacity: .9, depthWrite: false, toneMapped: musim !== "panas" })); p.frustumCulled = false; scene.add(p); let s = 0;
   return (dt, k) => { s += dt; p.position.set(Math.round(k.x / 4) * 4, 0, Math.round(k.z / 4) * 4); for (let i = 0; i < N; i++) { const j = i * 3; if (jatuh) { a[j + 1] -= dt * jatuh; if (a[j + 1] < 0) a[j + 1] = 26; if (musim !== "dingin") a[j] += Math.sin(s * 1.3 + i) * dt * .7; } else { a[j] += Math.sin(s * .5 + i) * dt * .6; a[j + 1] += Math.cos(s * .8 + i * 2) * dt * .3; } } if (musim === "panas") p.material.opacity = .55 + Math.sin(s * 2) * .35; g.attributes.position.needsUpdate = true; };
 }
-/** langit: [siang, malam] = tiga warna dari atas ke cakrawala + kabut + tanah luar */
+/** langit: [siang, malam] = tiga warna dari atas ke cakrawala, warna bawah, tanah luar */
 export const LANGIT = {
   semi: [["#5b9fe0", "#a9d3f5", "#fbeaf1", "#e6e9f4", "#cfe0b8"], ["#0c1434", "#2c3a78", "#6f6fae", "#565f9c", "#6b7a70"]],
   panas: [["#2f80dc", "#7fc0f2", "#e2f3fc", "#d3e9f6", "#a9cf86"], ["#081433", "#1f3a74", "#4c76aa", "#46639a", "#55705c"]],

@@ -1,7 +1,7 @@
 /* MAIN · FOTO — studio foto Dunia: karakter pemain benar-benar berdiri di peta 3D, lalu dipotret dengan kamera perspektif yang dibidikkan ke tempat ikoniknya.
  * Sudut kamera tiap tempat ada di js/dunia-sudut.js (dicari & diperiksa dengan tools/foto-sudut.mjs). Dipakai js/dunia-selfie.js. */
-import { THREE, V, buka3D, jepit } from "./main-mesin.js?v=20270102c";
-import { dunia } from "./main-wahana.js?v=20270102c";
+import { THREE, V, buka3D, jepit } from "./main-mesin.js?v=20270102g";
+import { dunia } from "./main-wahana.js?v=20270102g";
 
 const RAD = Math.PI / 180, RASIO = .8, SK = .72, MATA = 1.72, JAUH = 1.4;   // SK = ukuran pemain di peta 3D (sama dengan main-jalan.js); MATA = tinggi lensa dari tanah: sedikit di bawah mata karakter
 /* gaya: selfie (HP di tangan sendiri) atau difotokan teman dari jauh (badan utuh, kaki menapak). sisi = tempat karakter di foto */
@@ -48,7 +48,7 @@ export function studio(wadah, o) {
         if (O) { O.grup.scale.setScalar(SK); S.scene.add(O.grup); }
         /* mode 3D memakai bayangan bulat supaya HP adem; foto cuma digambar sekali, jadi bayangannya sungguhan */
         if (!o.hemat) {
-          const c = S.surya, j = o.ruang ? Math.max(P.kotak[1] - P.kotak[0], P.kotak[3] - P.kotak[2]) * .62 : 34; S.r.shadowMap.enabled = true; S.r.shadowMap.type = THREE.PCFSoftShadowMap; S.r.shadowMap.autoUpdate = false; c.castShadow = true; c.shadow.mapSize.set(2048, 2048); c.shadow.bias = -.0006; c.shadow.normalBias = o.ruang ? .05 : .12;
+          const c = S.surya, j = o.ruang ? Math.max(P.kotak[1] - P.kotak[0], P.kotak[3] - P.kotak[2]) * .62 : 34; S.r.shadowMap.enabled = true; S.r.shadowMap.autoUpdate = false; c.castShadow = true; c.shadow.mapSize.set(2048, 2048); c.shadow.bias = -.0006; c.shadow.normalBias = o.ruang ? .05 : .12;
           Object.assign(c.shadow.camera, { left: -j, right: j, top: j, bottom: -j, near: 1, far: o.ruang ? 120 : 190 }); c.shadow.camera.updateProjectionMatrix(); S.scene.traverse(x => { if (x.name === "blob") x.visible = false; });
           if (o.ruang) { const [x0, x1, z0, z1] = P.kotak, x = (x0 + x1) / 2, z = (z0 + z1) / 2; c.target.position.set(x, 0, z); c.position.set(x - 12, 46, z + 14); }
         }

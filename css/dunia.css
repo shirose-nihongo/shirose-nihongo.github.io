@@ -3,7 +3,12 @@
 body.dn-aktif{overflow:hidden}
 .dn-wrap{position:fixed;inset:0;height:100dvh;z-index:7000;background:radial-gradient(circle at 50% 40%,#25406a,#0b1426 70%);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .dn-view{position:absolute;inset:0;overflow:hidden}
-.dn-stage{position:absolute;left:0;top:0;max-width:none;background-size:100% 100%;cursor:pointer;will-change:transform}
+.dn-stage{position:absolute;left:0;top:0;max-width:none;background-size:100% 100%;cursor:pointer;will-change:transform;contain:layout}
+/* yang bergerak punya lapisan GPU sendiri: peta di bawahnya tidak dilukis ulang tiap langkah (dulu sebab patah-patah) */
+.dn-me,.dn-warga,#nm-dn-me,.dn-nm[id^="nm-dn-w"],.dn-mini-me{will-change:transform}
+.dn-lukis{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;will-change:transform}
+.dn-stage[data-lukis]{background-size:0 0}
+.dn-fokus .dn-stage[data-lukis]{background-size:100% 100%}.dn-fokus .dn-lukis{display:none}   /* kamera mendekat: gambar aslinya lebih tajam daripada kanvas */
 .dn-me{position:absolute;width:4.2%;transform:translate(-50%,-92%);z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .dn-me svg{width:100%;height:auto;display:block;overflow:visible}
 .dn-me.flip svg{transform:scaleX(-1)}
@@ -242,17 +247,23 @@ body.dn-aktif{overflow:hidden}
 /* tombol aksi & pop-up bergaya papan Kerajaan: merah anggur, bingkai emas ganda, huruf serif */
 
 /* Sendagi: cuaca musim (salju, kelopak, daun) dan kredit data peta */
-.dn-cuaca{position:absolute;inset:0;pointer-events:none;z-index:4;background-repeat:repeat;animation:dn-jatuh 14s linear infinite}
-.dn-dingin{background-image:radial-gradient(circle,#ffffffb3 0 1.5px,transparent 2.1px),radial-gradient(circle,#ffffff80 0 1px,transparent 1.6px);background-size:310px 310px,230px 230px;background-position:20px 30px,150px 120px;animation-duration:22s}
-.dn-semi,.dn-gugur{--d:#f9bcd0;background-image:radial-gradient(ellipse 5px 3px,var(--d) 0 90%,transparent),radial-gradient(ellipse 3px 4px,var(--d) 0 90%,transparent);background-size:310px 310px,220px 220px;background-position:40px 30px,150px 120px;opacity:.8}
+/* butiran jatuh: dua lembar yang digeser GPU satu ulangan pola; dimiringkan supaya jatuhnya serong */
+.dn-cuaca{position:absolute;inset:-30%;transform:rotate(-14deg);pointer-events:none;z-index:4;--lama:3.5s}
+.dn-cuaca::before,.dn-cuaca::after{content:"";position:absolute;inset:calc(var(--u)*-1) 0 0;background-size:var(--u) var(--u);will-change:transform;animation:dn-jatuh var(--lama) linear infinite}
+.dn-cuaca::before{--u:310px}.dn-cuaca::after{--u:220px;animation-duration:calc(var(--lama)*1.25)}
+.dn-dingin{--lama:5.5s}
+.dn-dingin::before{background-image:radial-gradient(circle,#ffffffb3 0 1.5px,transparent 2.1px)}.dn-dingin::after{background-image:radial-gradient(circle,#ffffff80 0 1px,transparent 1.6px)}
+.dn-semi,.dn-gugur{--d:#f9bcd0;opacity:.8}
 .dn-gugur{--d:#d9702c}
-@keyframes dn-jatuh{to{background-position:350px 1270px,265px 810px}}
+.dn-semi::before,.dn-gugur::before{background-image:radial-gradient(ellipse 5px 3px,var(--d) 0 90%,transparent)}.dn-semi::after,.dn-gugur::after{background-image:radial-gradient(ellipse 3px 4px,var(--d) 0 90%,transparent)}
+@keyframes dn-jatuh{to{transform:translateY(var(--u))}}
 .dn-osm{position:absolute;left:8px;top:calc(env(safe-area-inset-top) + 72px);z-index:5;font-size:10px;line-height:1.4;color:#fff;background:#0007;padding:2px 7px;border-radius:6px;text-decoration:none}
-@media (prefers-reduced-motion:reduce){.dn-cuaca{animation:none}}
+@media (prefers-reduced-motion:reduce){.dn-cuaca::before,.dn-cuaca::after{animation:none}}
 
 /* karakter 3D: kanvas menumpang di atas SVG yang disembunyikan (ukuran dan jangkar tetap dari SVG) */
 .dn-av{position:relative}
 .s3d .dn-av svg{visibility:hidden}
+.s3d .dn-av svg,.s3d .dn-av svg *{animation:none!important}   /* tersembunyi, tapi ayunan kakinya dulu tetap dihitung tiap gambar */
 .dn-3d{position:absolute;left:-37.5%;bottom:-6%;width:175%;height:auto;pointer-events:none}
 .dn-dlg-av .dn-3d{position:static;display:block;width:190%;margin:0 -45%}
 .s3d.jalan .dn-av{animation:none!important}
