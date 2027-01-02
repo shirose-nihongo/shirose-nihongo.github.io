@@ -5,8 +5,8 @@
 import { furi } from "./dunia-label.js?v=20270102c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { NPC, lawanNpc } from "./dunia-npc.js?v=20270102a";
-import { CSS2D, panggung2D } from "./kerja-panggung.js?v=20270102kj";
-import { CSS } from "./kerja-gaya.js?v=20270102kj";
+import { CSS2D, panggung2D } from "./kerja-panggung.js?v=20270116a";
+import { CSS } from "./kerja-gaya.js?v=20270116a";
 
 /* baris cutscene = [siapa, jp, arti]; siapa = id NPC atau "aku" */
 export const MISI = [
@@ -291,7 +291,7 @@ export function putarCerita({ misi, bagian, kar, nama }) {
       const cfg = { tema: { dinding: "#dbe6f6", lantai: "#c9975e" }, stasiun: [["aku", "", "", 26, 70, { j: "lantai", aku: [0, 0] }], ...orang.map((_, n) => ["o" + n, "", "", [70, 88, 52][n], [70, 55, 45][n], { j: "lantai", tamu: [0, 0] }])],
         pemain: kar || { equipped: {} }, ruang: { nama: misi.tempat, lorong: 8.6, mulai: [-1.3, 8], bos: [0, 0], titik } };
       let mau = false; try { mau = localStorage.getItem("shirose-kerja-3d") !== "0" && !!document.createElement("canvas").getContext("webgl2") && typeof DecompressionStream !== "undefined"; } catch (e) {}
-      if (mau) { el.classList.add("kj-3d"); try { P = await (await import("./kerja-panggung3d.js?v=20270102kj")).panggung3D(wadah, cfg); } catch (e) { console.warn("cutscene 3D:", e.message); wadah.innerHTML = ""; el.classList.remove("kj-3d"); } }
+      if (mau) { el.classList.add("kj-3d"); try { P = await (await import("./kerja-panggung3d.js?v=20270116a")).panggung3D(wadah, cfg); } catch (e) { console.warn("cutscene 3D:", e.message); wadah.innerHTML = ""; el.classList.remove("kj-3d"); } }
       if (!hidup) { P?.tutup(); return; }
       if (!P) { P = panggung2D(wadah, cfg); await P.siap; }
       await P.orang("aku", cfg.pemain, "aku");

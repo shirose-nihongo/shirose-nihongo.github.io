@@ -5,10 +5,10 @@ import { furi } from "./dunia-label.js?v=20270102c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { suaraNpc } from "./dunia-suara.js?v=20270102a";
 import { NPC, lawanNpc } from "./dunia-npc.js?v=20270102a";
-import { pecah, yomi } from "./dunia-belanja.js?v=20270102kj";
+import { pecah, yomi } from "./dunia-belanja.js?v=20270116a";
 import { charSvg } from "./chibi.js";
-import { AKSI, CSS2D, DIAM, panggung2D } from "./kerja-panggung.js?v=20270102kj";
-import { CSS } from "./kerja-gaya.js?v=20270102kj";
+import { AKSI, CSS2D, DIAM, panggung2D } from "./kerja-panggung.js?v=20270116a";
+import { CSS } from "./kerja-gaya.js?v=20270116a";
 
 export const KUNCI = "shirose-kerja", JUMLAH_HARI = 3;
 export const baca = () => { try { return JSON.parse(localStorage.getItem(KUNCI)) || {}; } catch (e) { return {}; } };
@@ -60,7 +60,7 @@ export function bukaKerja(job, o = {}) {
   const pasangPanggung = async () => {
     P?.tutup(); P = null; wadah.innerHTML = ""; wadah.hidden = false;
     const cfg = { tema: job.tema, stasiun: dunia.stasiun, pemain: dunia.kar, kendaraan: dunia.kendaraan, ruang: job.ruang, bos: lawanNpc(job.bos)?.kar };
-    if (job.ruang && mau3D()) { el.classList.add("kj-3d"); try { const M = await import("./kerja-panggung3d.js?v=20270102kj"); P = await M.panggung3D(wadah, cfg); } catch (e) { console.warn("panggung 3D:", e.message); wadah.innerHTML = ""; window.toast?.("3D tidak bisa dibuka di HP ini. Lanjut di 2D."); } }
+    if (job.ruang && mau3D()) { el.classList.add("kj-3d"); try { const M = await import("./kerja-panggung3d.js?v=20270116a"); P = await M.panggung3D(wadah, cfg); } catch (e) { console.warn("panggung 3D:", e.message); wadah.innerHTML = ""; window.toast?.("3D tidak bisa dibuka di HP ini. Lanjut di 2D."); } }
     if (!hidup) { P?.tutup(); return; }
     el.classList.toggle("kj-3d", P?.mode === "3d");
     if (!P) { P = panggung2D(wadah, cfg); await P.siap; }

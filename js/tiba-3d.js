@@ -1,7 +1,7 @@
 /* KEDATANGAN · panggung 3D. Memakai mesin 3D Dunia (main-mesin.js): karakter pemain yang asli, ruangan bandara dan peta Sendagi yang sama dengan permainan,
  * model mobil, dan kamera sinematik. Kabin pesawat, lorong, dan jalan menuju Sendagi disusun di sini dari bentuk dasar.
  * Benda yang bisa diketuk = tombol HTML yang mengikuti bendanya di layar (.tb-sentuh[data-k]). Tanpa WebGL: panggung datar berisi tombol yang sama. */
-import * as M from "./main-mesin.js?v=20270102c";
+import * as M from "./main-mesin.js?v=20270116a";
 import { furi } from "./dunia-label.js?v=20270102c";
 import { lawanNpc } from "./dunia-npc.js?v=20270102a";
 

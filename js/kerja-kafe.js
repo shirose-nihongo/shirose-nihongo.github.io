@@ -1,6 +1,6 @@
 /* KERJA · KAFE — barista di Cerita & Berita (ruang r-kafe), bos Mas Galih. Menu & harga: RAK.kafe; ukuran M lebih mahal ¥60. */
-import { RAK } from "./dunia-belanja.js?v=20270102kj";
-import { aksi, bicara, CUCI, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270102kj";
+import { RAK } from "./dunia-belanja.js?v=20270116a";
+import { aksi, bicara, CUCI, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270116a";
 
 const MENU = RAK.kafe, opsi = opsiRak(MENU), M = 60;
 const cuci = () => aksi("cuci", "🧼", "Cuci tangan", { di: "cuci", jp: CUCI[0], id: CUCI[1] });

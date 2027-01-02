@@ -1,6 +1,6 @@
 /* KERJA · BARANG — benda 3D yang dipegang, diantar, dan ditaruh waktu kerja. Makanan & minuman memakai model maid café (main-maid.js). */
-import { THREE, bola, cat, donat, kanvas, kotak, kumpul, tabung } from "./main-mesin.js?v=20270102c";
-import { gelas, HIDANG } from "./main-maid.js?v=20270102kj";
+import { THREE, bola, cat, donat, kanvas, kotak, kumpul, tabung } from "./main-mesin.js?v=20270116a";
+import { gelas, HIDANG } from "./main-maid.js?v=20270116a";
 
 const buku = (w) => () => kumpul(kotak(.34, .46, .11, cat(w, .5), 0, .23, 0, 0, 0, 0, .01), kotak(.32, .44, .112, cat("#fdfaf0", .9), .025, .23, -.001, 0, 0, 0, .005), kotak(.22, .1, .008, PUTIH(), -.01, .33, .06, 0, 0, 0, .001));
 const baju = (w) => () => kumpul(kotak(.6, .09, .5, cat(w, .9), 0, .05, 0), kotak(.14, .03, .12, cat("#ffffff", .8), -.07, .11, -.17, 0, .6), kotak(.14, .03, .12, cat("#ffffff", .8), .07, .11, -.17, 0, -.6), ...[-.04, .08, .2].map(z => bola(.022, cat("#ffffff", .4), 0, .11, z)));

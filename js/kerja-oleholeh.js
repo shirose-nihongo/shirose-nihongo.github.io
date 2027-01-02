@@ -1,7 +1,7 @@
 /* KERJA · OLEH-OLEH — penjaga toko suvenir (ruang r-oleholeh), bos Ibu Tuti. Barang & harga: RAK.oleholeh.
  * Bebas pajak mengikuti sistem refund (berlaku sejak 1 November 2026): di toko bayar harga termasuk pajak dan tunjukkan paspor; pajaknya dikembalikan sesudah petugas bea cukai memeriksa saat keluar Jepang. */
-import { RAK } from "./dunia-belanja.js?v=20270102kj";
-import { aksi, bicara, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270102kj";
+import { RAK } from "./dunia-belanja.js?v=20270116a";
+import { aksi, bicara, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270116a";
 
 const opsi = opsiRak(RAK.oleholeh);
 const salam = (t) => jawab(t, "", "", "Tamu datang. Sapa!", [

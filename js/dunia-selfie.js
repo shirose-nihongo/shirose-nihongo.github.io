@@ -2,7 +2,7 @@
  * dengan kamera yang dibidikkan ke tempat ikonik terdekat (dunia-sudut.js). Perangkat tanpa WebGL 2: gambar peta + karakter (cara lama).
  * Web tidak bisa memposting langsung ke Instagram; lembar "Bagikan" HP (navigator.share) yang menawarkannya. */
 
-import { SUDUT } from "./dunia-sudut.js?v=XTAG";
+import { SUDUT } from "./dunia-sudut.js?v=20270102c";
 
 /* tempat → [nama Jepang, nama]; latarnya assets/dunia/selfie/<tempat>.webp, dipotret dari depan bangunan (tools/dunia-kyoto/selfie.py) */
 export const SPOT = {
@@ -20,7 +20,7 @@ const gambarDari = (src) => new Promise((ok, no) => { const g = new Image(); g.o
 
 /* karakter satu arah, tajam; tanpa WebGL → gambar 2D biasa */
 async function tokoh(kar, arah, sisi, svg) {
-  try { const m = await import("./sprite-3d.js?v=XTAG"); return await m.potretSatu(kar, SKALA, arah, sisi); }
+  try { const m = await import("./sprite-3d.js?v=20270102a"); return await m.potretSatu(kar, SKALA, arah, sisi); }
   catch (e) {
     console.warn("selfie 3D", e);
     const s = svg().replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900"');
@@ -72,9 +72,9 @@ export function pasangSelfie(DN, { root, W, latar, peta, tiga, kar, svg, nama, l
   let berkas = null, alamat = "", gaya = 0, urut = 0, latarKe = 0, daftar = [], studio = null, tempatFoto = "";
   /* studio 3D dibuat sekali per dialog; ikut tertutup saat dialognya ditutup */
   const bukaStudio = async (el) => {
-    const M = await import("./main-mesin.js?v=XTAG"), o = tiga?.(); if (!o || !M.bisa3D()) return null;
+    const M = await import("./main-mesin.js?v=20270116a"), o = tiga?.(); if (!o || !M.bisa3D()) return null;
     const wadah = document.createElement("div"); wadah.className = "dn-studio"; el.append(wadah);
-    const F = await import("./main-foto.js?v=XTAG"), T = await F.studio(wadah, { ...o, kar: kar() }); return { ...T, GAYA: F.GAYA, ruang: F.ruangan };
+    const F = await import("./main-foto.js?v=20270116a"), T = await F.studio(wadah, { ...o, kar: kar() }); return { ...T, GAYA: F.GAYA, ruang: F.ruangan };
   };
   const namaFile = () => `shirose-${W().scene}.jpg`;
   const jepret = async () => {

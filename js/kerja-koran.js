@@ -1,5 +1,5 @@
 /* KERJA · KORAN — loper pagi naik sepeda di jalanan Sendagi (peta 3D "sendagi"), bos Pak Haryo. */
-import { aksi, bicara, jawab, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270102kj";
+import { aksi, bicara, jawab, pilih, SALAM, salamDasar, urut } from "./kerja-alat.js?v=20270116a";
 
 /* id: [nama keluarga, bacaan, x%, y% di peta Dunia, chome, banchi] */
 const RUMAH = {

@@ -1,7 +1,7 @@
 /* MAIN · HEMAT — supaya HP tidak panas di mode 3D: kualitas menurut tombol Grafik, dan bayangan bulat pengganti shadow map.
  * Peta yang dipotong per petak ada di main-petak.js, detail bangunan di main-lod.js. */
 import * as THREE from "./vendor/three.module.min.js";
-import { GANTI, tingkat } from "./dunia-grafik.js?v=20270102h";
+import { GANTI, tingkat } from "./dunia-grafik.js?v=20270116a";
 
 /* ---------- kualitas ----------
  * rasio  = ketajaman (piksel gambar per piksel layar, paling banyak sebanyak milik HP-nya)

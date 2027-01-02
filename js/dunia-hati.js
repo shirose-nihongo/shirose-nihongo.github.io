@@ -1,13 +1,13 @@
 /* DUNIA — "hati": tetangga yang ingat pemain, bab cerita, telepon keluarga, kerja & gaji, buku harian + ulang kata,
  * jawab pakai suara, dan kejadian tak terduga. Progres disimpan ke akun (siswa/{uid}/dunia/main). Tes: tools/test-dunia-hati.mjs */
 import { review } from "./fsrs.js";
-import { furi } from "./dunia-label.js?v=XTAG";
-import { kana } from "./dunia-kata.js?v=XTAG";
-import * as Suara from "./dunia-suara.js?v=XTAG";
-import { NPC } from "./dunia-npc.js?v=XTAG";
-import { SHIFT } from "./kerja-shift.js?v=XTAG";
-import { LOWONGAN, lowongan } from "./kerja-daftar.js?v=XTAG";
-import { ingatMisi, MISI } from "./kerja-misi.js?v=XTAG";
+import { furi } from "./dunia-label.js?v=20270102c";
+import { kana } from "./dunia-kata.js?v=20270113b";
+import * as Suara from "./dunia-suara.js?v=20270102a";
+import { NPC } from "./dunia-npc.js?v=20270102a";
+import { SHIFT } from "./kerja-shift.js?v=20270116a";
+import { LOWONGAN, lowongan } from "./kerja-daftar.js?v=20270116a";
+import { ingatMisi, MISI } from "./kerja-misi.js?v=20270116a";
 export { MISI, SHIFT };
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";
@@ -183,7 +183,7 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
     const s = baca(), m = MISI[s.misi], bagian = !s.mulai ? "buka" : tuntas(s) ? "tutup" : ""; if (!m || !bagian || diputar) return;
     diputar = true; DN.tutupDlg();
     try {
-      const M = await import("./kerja-misi.js?v=XTAG");
+      const M = await import("./kerja-misi.js?v=20270116a");
       if (!await M.putarCerita({ misi: m, bagian, kar: kar(), nama: nama() })) return;
       const baru = baca();
       if (bagian === "buka") tulis(mulaiMisi(baru));
@@ -207,7 +207,7 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
   DN.lamar = async (id) => {
     const l = lowongan(id); if (!l) return; DN.tutupDlg();
     if (W()?.scene !== l.scene) DN.pergi(l.scene);
-    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=XTAG"), l.muat()]); } catch (e) { console.error("kerja", e); (window.toast || (() => {}))("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
+    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270116a"), l.muat()]); } catch (e) { console.error("kerja", e); (window.toast || (() => {}))("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
     return M.bukaKerja(isi.default, { kar: kar(), nama: nama(), dompet, selesai: (job, hari, h) => { if (!h.baru) return; catat("kerja"); if (h.tamat) catat("gaji"); } });
   };
 

@@ -1,6 +1,6 @@
 /* KERJA · MAID CAFÉ — pemain jadi pelayan (alur tamunya ada di main-maid.js). Hanya karakter cewek. Menu & harga: RAK.maid. */
-import { RAK } from "./dunia-belanja.js?v=20270102kj";
-import { aksi, bicara, CUCI, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270102kj";
+import { RAK } from "./dunia-belanja.js?v=20270116a";
+import { aksi, bicara, CUCI, dariRak, datang, jawab, kasir, opsiRak, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270116a";
 
 const TUAN = "お帰[かえ]りなさいませ、ご主人様[しゅじんさま]。", NONA = "お帰[かえ]りなさいませ、お嬢様[じょうさま]。";
 const MENU = RAK.maid, opsi = opsiRak(MENU);
