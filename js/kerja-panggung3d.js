@@ -64,6 +64,15 @@ async function susun(S, wadah, cfg) {
     return { p: s.tamu || [s.at[0], s.at[1] + 1.6], s };
   };
 
+  /* jalan lewat lorong di antara meja; ruang di belakang konter hanya dimasuki lewat ujungnya (konter.celah) */
+  const K = R.konter, belakang = (x, z) => !!K && z < K.z && x > K.x[0] && x < K.x[1];
+  const rute = (x0, z0, x1, z1) => {
+    const L = R.lorong, a = belakang(x0, z0), b = belakang(x1, z1);
+    if (a && b || !a && !b && Math.abs(x1 - x0) <= 2.5) return [[x0, z0], [x1, z1]];
+    const pa = a ? K.celah : x0, pb = b ? K.celah : x1;
+    return [[x0, z0], ...(a ? [[pa, z0]] : []), [pa, L], [pb, L], ...(b ? [[pb, z1]] : []), [x1, z1]];
+  };
+
   /* ---------- gerak per bingkai ---------- */
   S.tiap((dt, t) => {
     const f = 1 - Math.exp(-dt * 10);
@@ -100,7 +109,7 @@ async function susun(S, wadah, cfg) {
       const x0 = o.grup.position.x, z0 = o.grup.position.z, [x1, z1] = t.p, akhir = () => { if (id !== "aku" && t.s?.duduk) duduk(o, t.s); if (id === "aku") keTempat(o.st); };
       if (Math.hypot(x1 - x0, z1 - z0) < .3) { if (!o.terduduk) akhir(); else if (id === "aku") keTempat(o.st); return; }
       berdiri(o);
-      const L = R.lorong, jalur = Math.abs(x1 - x0) > 2.5 ? [[x0, z0], [x0, L], [x1, L], [x1, z1]] : [[x0, z0], [x1, z1]], panjang = jalur.slice(1).map((p, i) => Math.hypot(p[0] - jalur[i][0], p[1] - jalur[i][1])), total = panjang.reduce((a, b) => a + b, 0);
+      const jalur = rute(x0, z0, x1, z1), panjang = jalur.slice(1).map((p, i) => Math.hypot(p[0] - jalur[i][0], p[1] - jalur[i][1])), total = panjang.reduce((a, b) => a + b, 0);
       const lama = DIAM() || ms < 100 ? 40 : jepit(total / 8 * 1000, 350, 1900); o.berjalan = true; o.fase = 0;
       await S.gerak(lama, (k) => {
         let s = k * total, i = 0; while (i < panjang.length - 1 && s > panjang[i]) s -= panjang[i++];

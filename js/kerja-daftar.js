@@ -1,5 +1,6 @@
 /* KERJA · DAFTAR — lowongan kerja sambilan. Isi tiap pekerjaan dimuat saat dibuka. scene = peta tempat kerjanya di Dunia. */
 export const LOWONGAN = [
   { id: "maid", ikon: "🎀", nama: "Maid Café", scene: "maid", bos: "hana", cewek: 1, muat: () => import("./kerja-maid.js?v=20270102k") },
+  { id: "kafe", ikon: "☕", nama: "Barista Kafe", scene: "kafe", bos: "barista", muat: () => import("./kerja-kafe.js?v=20270102k") },
 ];
 export const lowongan = (id) => LOWONGAN.find(l => l.id === id);

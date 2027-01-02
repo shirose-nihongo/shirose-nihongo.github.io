@@ -37,7 +37,7 @@ export default {
   seragam: { pakaian: "gn_maid", aksesori: "fa_bando_maid", celana: "none" },
   /* letak tiap tempat di ruang maid café Dunia (r-maid) */
   ruang: {
-    nama: "maid", lorong: 2.8, mulai: [-1.2, 2.4], bos: [1.2, 2.2],
+    nama: "maid", lorong: 2.8, konter: { celah: 1.1, z: -2.4, x: [1.6, 13.3] }, mulai: [-1.2, 2.4], bos: [1.2, 2.2],
     titik: {
       pintu: { at: [0, 10.4], aku: [1.9, 9.4], tamu: [0, 10.2], hadap: Math.PI },
       meja1: { at: [-6.4, 5.5], aku: [-6.1, 3.8], tamu: [-8.36, 5.5], duduk: true, hadap: 1.05 },
