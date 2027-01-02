@@ -8,8 +8,10 @@ import { kualitas } from "./main-hemat.js?v=20270116b";
 import { pasangLOD } from "./main-lod.js?v=20270116b";
 import { warga3D } from "./karakter-warga.js?v=20270102a";
 import { JP, labelId } from "./dunia-label.js?v=20270102c";
+import { pagarTangga, puncakTangga, TANGGA, tinggiTangga } from "./main-tangga.js?v=20270117a";
 
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
+const JURANG = -1.5;   // lebih rendah dari ini = dasar jurang, tidak bisa dijalani (hanya Ochanomizu yang berjurang)
 const LAYANG = new Set(["hitodama", "karakasa"]);   // monster yang melayang
 const beda = (a, b) => { const d = (a - b) % U; return d > Math.PI ? d - U : d < -Math.PI ? d + U : d; };
 const SUDUT = ["belakang", "mata"], K_SUDUT = "shirose-dunia-sudut";
@@ -27,7 +29,7 @@ function papanPintu(label, tulis) {
 
 /* benda padat untuk kamera: kotak-kotak .5 satuan dari segitiga modelnya. Kabel dan tiang tipis dilewati supaya kamera tidak tersentak.
  * Kembalian { bebas, pijak, susur, ada, tambal }: bebas(a, arah, jauh) = jarak yang bisa ditempuh kamera dari a sebelum mengenai tembok */
-function padat(P) {
+function padat(P, peta) {
   const m = P.grup.children[0], g = m.geometry, p = g.attributes.position, ix = g.index.array, s = m.scale.x * P.grup.scale.x, rg = P.kotak, H = rg ? 5 : 2, N = rg ? 300 : 340, T = 44, tipis = rg ? .13 : .34, langkah = rg ? .16 : .4, isi = new Uint8Array(N * N * T), lapis = new Map(), A = V(), B = V(), C = V(), e1 = V(), e2 = V(), q = V();
   const no = (x, y, z) => { const i = Math.floor(x * H + N / 2), j = Math.floor(y * H + 4), k = Math.floor(z * H + N / 2); return i < 0 || k < 0 || j < 0 || i >= N || k >= N || j >= T ? -1 : (k * N + i) * T + j; };
   for (let i = 0; i < ix.length; i += 3) {
@@ -42,7 +44,7 @@ const bebas = (a, d, jauh, buka) => {   // buka: dinding depan & langit-langit r
   const tengah = (i) => (i + .5 - N / 2) / H, atasan = (i, k, t) => { let h = -99; for (const y of lapis.get(k * N + i) || []) if (y > h && y < t) h = y; return h; };
   let dek = null;   // petak yang pijakannya bukan tanah, hasil susur()
   const L8 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
-  const pijak = (x, z) => { const t = P.tinggi(x, z), i = Math.floor(x * H + N / 2), k = Math.floor(z * H + N / 2), d = dek?.get(k * N + i); if (d != null) return Math.max(t, d); if (dek) return t; const u = t + (rg ? .4 : 1.1), l = atasan(i, k, u); return l > t && L8.filter(([a, b]) => atasan(i + 2 * a, k + 2 * b, u) > l - .4).length >= 4 ? l : t; };
+  const pijak = (x, z) => { const t = P.tinggi(x, z), g = tinggiTangga(peta, x, z); if (g != null) return Math.max(t, g); const i = Math.floor(x * H + N / 2), k = Math.floor(z * H + N / 2), d = dek?.get(k * N + i); if (d != null) return Math.max(t, d); if (dek) return t; const u = t + (rg ? .4 : 1.1), l = atasan(i, k, u); return l > t && L8.filter(([a, b]) => atasan(i + 2 * a, k + 2 * b, u) > l - .4).length >= 4 ? l : t; };
   /* Peta luar: pijakan disusuri dari daratan kering, naik sedikit demi sedikit, jadi dek jembatan tetap diinjak biarpun tinggi di atas sungai atau jurang.
    * tutup(x, z) = petak yang memang tertutup. Kembalian: Map petak → tinggi pijakan */
   const susur = (tutup) => {
@@ -62,7 +64,7 @@ const bebas = (a, d, jauh, buka) => {   // buka: dinding depan & langit-langit r
   const ada = (x, z, y0, y1) => { for (let y = y0; y <= y1; y += 1 / H) { const k = no(x, y, z); if (k >= 0 && isi[k]) return true; } return false; };
   /* petak yang dibuka lagi di atas air (celah ujung jembatan): pijakannya diambil dari dek di sekitarnya */
   const tambal = (x, z) => { const i = Math.floor(x * H + N / 2), k = Math.floor(z * H + N / 2); if (pijak(x, z) >= (P.air ?? -99) + .05) return; let m = -99; for (let r = 1; r <= 8 && m < -9; r++) for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) m = Math.max(m, dek?.get((k + b) * N + i + a) ?? -99); dek?.set(k * N + i, m > -9 ? m : 0); };
-  return { bebas, pijak, susur, ada, tambal };
+  return { bebas, pijak, susur, ada, tambal, tangga: (x, z) => pagarTangga(peta, x, z) ? 1 : tinggiTangga(peta, x, z) != null ? 0 : null };
 }
 
 /* Koreksi kisi jalan dari model 3D, per petak 200 x 112: 1 = tertutup (sungai tanpa jembatan, pagar/tembok panjang).
@@ -72,7 +74,8 @@ export function koreksi(P, T, tutup, asal, tujuan = []) {
   T.susur((x, z) => { const [a, b] = keP(x, z); return tutup(a, b) && T.ada(x, z, P.tinggi(x, z) + .8, P.tinggi(x, z) + 2); });
   for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
     const a = (i + .5) / W * 100, b = (j + .5) / Hh * 100, [x, z] = dariP(a, b), y = T.pijak(x, z), n = j * W + i;
-    if (P.air != null && y < P.air + .05) m[n] = 1;
+    const tg = T.tangga(x, z); if (tg != null) { m[n] = tg; continue; }   // anak tangga bukan tembok; pagarnya tembok
+    if (P.air != null && y < P.air + .05 || y < JURANG) m[n] = 1;
     else if (T.ada(x, z, y + .7, y + 1.5)) dinding[n] = 1;
   }
   /* hanya deretan panjang yang dianggap pagar: tiang, bangku, dan kendaraan tetap boleh dilewati */
@@ -133,9 +136,11 @@ export async function bukaJalan(o) {
 }
 
 async function susun(S, o) {
-  const { W } = o, dlm = !!o.ruang, sk = o.skala || 1, dariPersen = (x, y) => dariP(x, y).map(v => v * sk), kePersen = (x, z) => keP(x / sk, z / sk), D = await dunia(S, o.peta, dlm ? { ruang: 1, skala: sk } : { skala: sk, ...(o.laut ? { luas: 1 } : {}) }), P = D.P, O = await S.orang(), T = padat(P), { bebas, pijak } = T, pemain = new THREE.Group(), badan = new THREE.Group();
+  const { W } = o, dlm = !!o.ruang, sk = o.skala || 1, dariPersen = (x, y) => dariP(x, y).map(v => v * sk), kePersen = (x, z) => keP(x / sk, z / sk), D = await dunia(S, o.peta, dlm ? { ruang: 1, skala: sk } : { skala: sk, ...(o.laut ? { luas: 1 } : {}) }), P = D.P, O = await S.orang(), T = padat(P, dlm ? "" : o.peta), { bebas, pijak } = T, pemain = new THREE.Group(), badan = new THREE.Group();
   if (!dlm && o.peta !== "arena") o.koreksi?.(koreksi(P, T, o.kisi, o.asal, o.tujuan));   // sungai, jembatan, dan pagar di mode 3D
   for (const b of o.bilik || []) { const g = await model("rokok", S.info.malam), [bx, bz] = dariPersen(b.x, b.y); g.position.set(bx, pijak(bx, bz), bz); S.scene.add(g); }   // 喫煙所 di pinggir jalan
+  /* pelataran batu di puncak tangga: pijakannya dari main-tangga.js, ini wujudnya */
+  if (!dlm) { const batu = new THREE.MeshStandardMaterial({ color: "#b4ada0", roughness: .95 }); for (const t of TANGGA[o.peta] || []) { const pj = t.z - .5 - puncakTangga(t), tz = puncakTangga(t) + pj / 2; for (const [w, h, x, y] of [[t.lebar, t.tinggi, 0, t.tinggi / 2 - .04], [.5, .9, -t.lebar / 2 - .25, t.tinggi], [.5, .9, t.lebar / 2 + .25, t.tinggi]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, pj), batu); b.position.set(t.x + x, y, tz); b.receiveShadow = true; S.scene.add(b); } } }
   O.grup.scale.setScalar(SK); badan.add(O.grup); pemain.add(badan); S.scene.add(pemain);
   /* blob milik pemain diam di tanah, tidak ikut melompat atau berbaring */
   O.alas.scale.setScalar(SK); pemain.add(O.alas);
@@ -202,14 +207,16 @@ async function susun(S, o) {
     const p = V(); for (let d = 1; d < 140; d += .4) { s.at(d, p); if (p.y <= tanah(p.x, p.z)) { o.ketuk(...kePersen(p.x, p.z)); return; } }
   }
 
-  const boleh = (x, z) => { const [a, b] = kePersen(x, z); return a > 2 && a < 98 && b > 4 && b < 98 && !o.terhalang(a, b); };
+  const boleh = (x, z) => { const [a, b] = kePersen(x, z); return a > 2 && a < 98 && b > 4 && b < 98 && !o.terhalang(a, b) && !(basah(x, z) && !basah(kini.x, kini.z)); };
+  /* ujung jembatan dan tepi dermaga: pusat petaknya kering, pinggirnya sudah air. Jangan melangkah tercebur (yang sudah terlanjur di air boleh keluar) */
+  const basah = (x, z) => { const y = pijak(x, z); return P.air != null && y < P.air - .1 || y < JURANG; };
   const letak = () => { const [x, z] = dariPersen(W.pos.x, W.pos.y); kini.set(x, tanah(x, z), z); };
   /** satu langkah pemain, dipanggil loop dunia.js */
   const langkah = (dt, keys) => {
-    letak(); const mx = naik ? GOWES : LARI; let sx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), sy = (keys.up ? 1 : 0) - (keys.down ? 1 : 0), n = Math.hypot(sx, sy); if (n > 1) { sx /= n; sy /= n; } if (!n) { sx = stik.x; sy = stik.y; }
+    letak(); const mx = naik ? GOWES : LARI; let sx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), sy = (keys.up ? 1 : 0) - (keys.down ? 1 : 0), n = Math.hypot(sx, sy); if (keys.arah != null) n = sy = 1; if (n > 1) { sx /= n; sy /= n; } if (!n) { sx = stik.x; sy = stik.y; }
     n = Math.min(1, Math.hypot(sx, sy)); const henti = W.dialog === "aksi" || !!lawan(); if (henti || n < .12) n = 0; bebasGeser -= dt; let jalan = false;
     if (n) {
-      W.jalur = null; const arah = (sudut === "atas" ? Math.PI / 2 : yaw) + Math.atan2(-sx, sy); h += beda(arah, h) * Math.min(1, dt * (naik ? 5 : 11)); laju = campur(laju, mx * n, Math.min(1, dt * (naik ? 2.2 : 9)));
+      W.jalur = null; const arah = keys.arah ?? (sudut === "atas" ? Math.PI / 2 : yaw) + Math.atan2(-sx, sy); /* keys.arah: untuk tes */ h += beda(arah, h) * Math.min(1, dt * (naik ? 5 : 11)); laju = campur(laju, mx * n, Math.min(1, dt * (naik ? 2.2 : 9)));
       if (bebasGeser < 0 && sudut !== "atas") yaw += beda(arah, yaw) * Math.min(1, dt * (sy < -.35 ? 0 : sudut === "mata" ? 1.5 : 1.1));   // kamera pelan-pelan ikut ke belakang karakter; mundur = kamera diam
       const dx = Math.cos(h) * laju * dt, dz = -Math.sin(h) * laju * dt, x = kini.x, z = kini.z, a = boleh(x + dx, z + dz), b = !a && boleh(x + dx, z), d = !a && !b && boleh(x, z + dz);
       if (a || b || d) { const [p, q] = kePersen(x + (a || b ? dx : 0), z + (a || d ? dz : 0)); W.pos.x = p; W.pos.y = q; jalan = true; if (!a) laju *= .9; } else laju = 0;
@@ -282,7 +289,7 @@ async function susun(S, o) {
   const arahAwal = () => { const p = kini.clone().setY(kini.y + 2), d = V(), tengah = Math.atan2(kini.z, -kini.x); let k = Math.PI / 2, m = -1e9; for (let i = 0; i < 24; i++) { const a = i / 24 * U, c = Math.cos(a), s = Math.sin(a); d.set(-c * Math.cos(dongak), Math.sin(dongak), s * Math.cos(dongak)); const blk = bebas(p, d, jauh), dpn = Math.min(...[-.35, 0, .35].map(b => bebas(p, d.set(Math.cos(a + b), .03, -Math.sin(a + b)), 26))), n = blk / jauh * 2 + dpn / 26 * 2 + Math.cos(a - tengah) * .9; if (n > m) { m = n; k = a; } } return k; };
   letak(); yaw = h = arahAwal(); let memuat = false;
   return {
-    langkah, S, sudut: () => sudut, naik: () => naik, info: () => ({ x: kini.x, z: kini.z, h, yaw, kedalaman: P.air == null ? 0 : P.air - kini.y, warga: warga.size, orang: [...orang.values()].filter(v => v.o).length }),
+    langkah, S, sudut: () => sudut, naik: () => naik, info: () => ({ x: kini.x, y: pemain.position.y, z: kini.z, tanah: kini.y, h, yaw, kedalaman: P.air == null ? 0 : P.air - kini.y, warga: warga.size, orang: [...orang.values()].filter(v => v.o).length }),
     gantiSudut() { sudut = SUDUT[(SUDUT.indexOf(sudut) + 1) % SUDUT.length]; localStorage.setItem(K_SUDUT, sudut); dongak = .3; yaw = sudut === "belakang" ? arahLega(kini.clone().setY(kini.y + 2), h, dongak, jauh, LEGA) : h; awal = true; return sudut; },
     async sepeda() {
       if (memuat) return naik; if (!sepeda) { memuat = true; try { sepeda = await sepedaKecil(S.info.malam); badan.add(sepeda.grup); } finally { memuat = false; } }

@@ -6,7 +6,7 @@ import { kana } from "./dunia-kata.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { NPC } from "./dunia-npc.js?v=20270102a";
 import { SHIFT } from "./kerja-shift.js?v=20270116b";
-import { LOWONGAN, lowongan } from "./kerja-daftar.js?v=20270116b";
+import { LOWONGAN, lowongan, statusKerja, TUNGGU } from "./kerja-daftar.js?v=20270117a";
 import { ingatMisi, MISI } from "./kerja-misi.js?v=20270116b";
 export { MISI, SHIFT };
 
@@ -201,15 +201,96 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
     else DN[jenis]?.();
   };
 
-  /* ---------- kerja sambilan: 8 tempat, tiap tempat 3 hari (kerja-mesin.js) ---------- */
-  const hariKerja = (id) => { try { return JSON.parse(localStorage.getItem("shirose-kerja"))?.[id]?.hari || 0; } catch (e) { return 0; } };
-  DN.lowongan = () => ponsel(`<b lang="ja">${furi("アルバイト")}</b><p>Kerja sambilan di sekitar Sendagi. Tiap tempat 3 hari.</p><div class="dn-jwb">${LOWONGAN.map(l => { const n = hariKerja(l.id); return `<button class="btn" onclick="DN.lamar('${l.id}')">${l.ikon} ${esc(l.nama)}<small>${n >= 3 ? "🎓 tamat" : `hari ${n}/3`}${l.cewek ? " · karakter cewek" : ""}</small></button>`; }).join("")}<button class="btn ghost" onclick="DN.kerja()">🏪 Shift harian Shirose Mart</button></div>${balik}`);
-  DN.lamar = async (id) => {
-    const l = lowongan(id); if (!l) return; DN.tutupDlg();
-    if (W()?.scene !== l.scene) DN.pergi(l.scene);
-    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270116b"), l.muat()]); } catch (e) { console.error("kerja", e); (window.toast || (() => {}))("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
-    return M.bukaKerja(isi.default, { kar: kar(), nama: nama(), dompet, selesai: (job, hari, h) => { if (!h.baru) return; catat("kerja"); if (h.tamat) catat("gaji"); } });
+  /* ---------- kerja sambilan: lamar di HP → ditelepon → interview di tempatnya → kerja 3 shift (kerja-mesin.js) ---------- */
+  const catatanKerja = () => { try { return JSON.parse(localStorage.getItem("shirose-kerja")) || {}; } catch (e) { return {}; } };
+  const ubahKerja = (id, x) => { const s = catatanKerja(); s[id] = { ...s[id], ...x }; try { localStorage.setItem("shirose-kerja", JSON.stringify(s)); } catch (e) {} };
+  const status = (id) => statusKerja(catatanKerja()[id]);
+  const pesan = (t) => (window.toast || (() => {}))(t);
+  const bolehLamar = (l) => !l.cewek || kar()?.body === "female";
+  DN.lowongan = () => {
+    const s = catatanKerja();
+    ponsel(`<b lang="ja">${furi("アルバイト")}</b><p>Kerja sambilan di sekitar Sendagi. Lamar dulu, tunggu telepon, lalu interview. Tiap tempat 3 shift.</p><div class="dn-jwb">${LOWONGAN.map(l => {
+      const st = statusKerja(s[l.id]), ket = { belum: "belum melamar", menunggu: "⏳ menunggu telepon", panggilan: "📞 dipanggil interview", diterima: `✅ diterima · shift ${s[l.id]?.hari || 0}/3`, tamat: "🎓 tamat" }[st];
+      return `<button class="btn" onclick="DN.lamar('${l.id}')">${l.ikon} ${esc(l.nama)}<small>${esc(l.bisa)}<br>${ket}${l.cewek ? " · karakter cewek" : ""}</small></button>`;
+    }).join("")}${["diterima", "tamat"].includes(statusKerja(s.konbini)) || baca().giliran ? `<button class="btn ghost" onclick="DN.kerja()">🏪 Shift harian Shirose Mart</button>` : ""}</div>${balik}`);
   };
+  const balikLowongan = `<button class="btn ghost" onclick="DN.lowongan()">‹ Daftar lowongan</button>`;
+  /** satu pintu untuk tiap lowongan; apa yang terjadi tergantung sudah sampai mana lamarannya */
+  DN.lamar = async (id) => {
+    const l = lowongan(id); if (!l) return; const st = status(id);
+    if ((st === "belum" || st === "panggilan") && !bolehLamar(l)) return mulaiKerja(l);   // bos menolak dengan sopan (syarat di kerja-<id>.js)
+    if (st === "belum") return ponsel(`<div class="dn-widget"><b>${l.ikon} ${esc(l.nama)}</b><p>Yang kamu kerjakan: ${esc(l.bisa)}.<br>3 shift, digaji tiap shift.</p></div><div class="dn-jwb"><button class="btn" onclick="DN.daftarKerja('${id}')">📝 Daftar / lamar</button></div>${balikLowongan}`);
+    if (st === "menunggu") return ponsel(`<div class="dn-widget"><b>Lamaran terkirim</b><p>${l.ikon} ${esc(l.nama)} akan meneleponmu sekitar ${Math.max(1, Math.ceil((catatanKerja()[id].panggil - Date.now()) / 60000))} menit lagi. Boleh jalan-jalan dulu atau tutup aplikasinya.</p></div>${balikLowongan}`);
+    if (st === "panggilan") return W()?.scene === l.scene ? DN.interview(id) : DN.panggilan(id);
+    return mulaiKerja(l);
+  };
+  DN.daftarKerja = (id) => {
+    const l = lowongan(id); if (!l || status(id) !== "belum" || !bolehLamar(l)) return;
+    const kini = Date.now(); ubahKerja(id, { lamar: kini, panggil: kini + Math.round(TUNGGU[0] + Math.random() * (TUNGGU[1] - TUNGGU[0])) });
+    window.Musik?.sfx("benar"); tanda(); DN.lamar(id);
+  };
+  async function mulaiKerja(l) {
+    DN.tutupDlg();
+    if (W()?.scene !== l.scene) DN.pergi(l.scene);
+    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270117a"), l.muat()]); } catch (e) { console.error("kerja", e); pesan("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
+    return M.bukaKerja(isi.default, { kar: kar(), nama: nama(), dompet, selesai: (job, hari, h) => { if (!h.baru) return; catat("kerja"); if (h.tamat) catat("gaji"); },
+      pulang: () => { DN.pergi("kamar"); pesan("🏠 Shift selesai, kamu pulang. お疲れ様でした。"); } });
+  }
+
+  /* ---------- panggilan & interview (面接) ---------- */
+  DN.panggilan = (id) => {
+    const l = lowongan(id); if (!l || status(id) !== "panggilan") return; const jp = "面接[めんせつ]をしたいので、お店[みせ]に来[き]てください。"; ucap(jp);
+    ponsel(`<div class="dn-telp">${NPC[l.bos]?.img ? muka(NPC[l.bos].img) : ""}<b>${esc(NPC[l.bos]?.nama || l.nama)}</b><small>📞 panggilan interview · ${esc(l.nama)}</small></div><p class="dn-bl" lang="ja">${furi(jp)}</p><p class="dn-arti">Kami ingin wawancara, datanglah ke toko.</p><div class="dn-jwb"><button class="btn" onclick="DN.interview('${id}')">🚶 <span lang="ja">${furi("はい、伺[うかが]います")}</span><small>Baik, saya ke sana — berangkat</small></button></div><button class="btn ghost" onclick="DN.tutupDlg()">Nanti saja</button>`);
+  };
+  /* [pertanyaan, arti, jawaban benar, salah, salah] */
+  const soalInterview = (l) => [
+    ["どうぞ、お入[はい]りください。", "Silakan masuk.", "失礼[しつれい]します。", "ただいま。", "いらっしゃいませ。"],
+    ["お名前[なまえ]をお願[ねが]いします。", "Siapa namamu?", `${esc(nama())}と申[もう]します。よろしくお願[ねが]いします。`, "名前[なまえ]はいりません。", "あなたは誰[だれ]ですか。"],
+    ["どうしてここで働[はたら]きたいですか。", "Kenapa ingin bekerja di sini?", "日本語[にほんご]を使[つか]って働[はたら]きたいからです。", "家[いえ]が遠[とお]いからです。", "仕事[しごと]は嫌[きら]いだからです。"],
+    ["週[しゅう]に何日[なんにち]働[はたら]けますか。", "Seminggu bisa kerja berapa hari?", "週[しゅう]に三日[みっか]働[はたら]けます。", "三時[さんじ]です。", "三百円[さんびゃくえん]です。"],
+    l.tanya,
+  ];
+  const LULUS = 4;   // benar minimal 4 dari 5
+  let wawancara = null;
+  DN.interview = (id) => {
+    const l = lowongan(id); if (!l || status(id) !== "panggilan" || !bolehLamar(l)) return; DN.tutupDlg();
+    if (W()?.scene !== l.scene) DN.pergi(l.scene);
+    const d = kotak(`<div class="dn-dlg-k"><div id="dn-dlg-isi"></div></div>`, "dn-ngobrol"); if (!d) return; d.style.zIndex = 1300;   // di atas tombol HP (bos yang tidak ada di peta, kamera tidak mendekat)
+    hadapan(l.bos); wawancara = { l, q: soalInterview(l), n: 0, benar: 0 }; DN.interviewSoal();
+  };
+  const bingkai = (isi) => { const b = document.getElementById("dn-dlg-isi"); if (b && wawancara) { b.innerHTML = `<b>${esc(NPC[wawancara.l.bos]?.nama || "店長")}</b>${isi}`; b.closest(".dn-dlg").scrollTop = 0; } };
+  DN.interviewSoal = () => {
+    const w = wawancara; if (!w) return; const q = w.q[w.n];
+    if (!q) {
+      const lulus = w.benar >= LULUS, jp = lulus ? "合格[ごうかく]です。これからよろしくお願[ねが]いします。" : "今回[こんかい]は残念[ざんねん]ですが、また挑戦[ちょうせん]してください。";
+      if (lulus) { ubahKerja(w.l.id, { diterima: 1 }); tanda(); }
+      window.Musik?.sfx(lulus ? "lulus" : "salah"); ucap(jp);
+      bingkai(`<p class="dn-jp" lang="ja">「${furi(jp)}」</p><p class="dn-arti">${lulus ? "Lulus, kamu diterima. Mohon kerja samanya." : "Belum lulus kali ini. Silakan coba lagi."} (${w.benar}/${w.q.length} benar, perlu ${LULUS})</p><div class="dn-jwb"><button class="btn" onclick="DN.${lulus ? "lamar" : "interview"}('${w.l.id}')">${lulus ? "💼 Mulai shift pertama" : "🔁 Coba interview lagi"}</button></div><button class="btn ghost" onclick="DN.tutupDlg()">Nanti saja</button>`);
+      wawancara = null; return;
+    }
+    w.opsi = acak(q.slice(2)); w.kunci = 0; ucap(q[0]);
+    bingkai(`<p class="dn-jp" lang="ja">「${furi(q[0])}」</p><p class="dn-arti">Pertanyaan ${w.n + 1}/${w.q.length} · ${esc(q[1])}</p><div class="dn-jwb">${w.opsi.map((o, i) => tombol(o, `DN.interviewJawab(${i})`)).join("")}</div><p id="dn-hasil" role="status" hidden></p><button class="btn ghost" onclick="DN.tutupDlg()">Nanti saja</button>`);
+  };
+  DN.interviewJawab = (i) => {
+    const w = wawancara, q = w?.q[w.n], p = document.getElementById("dn-hasil"); if (!q || !p || w.kunci) return;
+    const pas = w.opsi[i] === q[2]; if (pas) w.benar++; w.kunci = 1; window.Musik?.sfx(pas ? "benar" : "salah");
+    p.hidden = false; p.innerHTML = pas ? "⭕ いいですね。" : `❌ Yang tepat: <span lang="ja">${furi(q[2])}</span>`; p.scrollIntoView({ block: "nearest" });
+    setTimeout(() => { if (wawancara !== w || !p.isConnected) return; w.n++; DN.interviewSoal(); }, pas ? 900 : 2400);
+  };
+
+  /* notifikasi telepon: tanda 🔔 di tombol HP, layar panggilan muncul sekali kalau pemain sedang tidak sibuk (juga sesudah app dibuka lagi) */
+  const dikabari = new Set();
+  const label = { belum: "📝 Lamar kerja", menunggu: "⏳ Menunggu telepon", panggilan: "👔 Interview", diterima: "💼 Kerja di sini", tamat: "💼 Kerja di sini" };
+  function tanda() {
+    const el = root(), w = W(); if (!el || !w) return;
+    const s = catatanKerja(), ada = LOWONGAN.filter(l => statusKerja(s[l.id]) === "panggilan"), hp = el.querySelector(".dn-hp:not(.dn-lowong)"), t = el.querySelector(".dn-lowong");
+    if (hp) { const x = ada.length ? "📱 HP 🔔" : "📱 HP"; if (hp.textContent !== x) hp.textContent = x; }
+    const di = LOWONGAN.find(l => l.scene === w.scene); if (t && di) { const x = label[statusKerja(s[di.id])]; if (t.textContent !== x) t.textContent = x; }
+    const baru = ada.find(l => !dikabari.has(l.id + s[l.id].panggil));
+    if (!baru || w.dialog || document.querySelector("#kj, .dn-muat")) return;
+    dikabari.add(baru.id + s[baru.id].panggil); window.Musik?.sfx("pintu"); pesan(`📞 ${baru.nama} meneleponmu untuk interview.`); DN.panggilan(baru.id);
+  }
+  setInterval(tanda, 3000);
 
   DN.kerja = () => {
     if (baca().shiftHari === hari()) { ponsel(`<div class="dn-widget"><b>Shift hari ini sudah selesai</b><p>Istirahat dulu. Besok datang lagi.</p></div>${balik}`); return; }
@@ -316,10 +397,11 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
       const el = root(); if (!el) return;
       el.dataset.musim = musim();
       if (!el.dataset.hati) { el.dataset.hati = 1; new MutationObserver(() => mik(el)).observe(el, { childList: true, subtree: true }); }
-      dengar?.abort(); if (id !== "konbini") shift = null;
+      dengar?.abort(); wawancara = null; if (id !== "konbini") shift = null;
       el.querySelector(".dn-hp")?.remove(); el.insertAdjacentHTML("beforeend", `<button type="button" class="dn-hp" onclick="DN.hp()">📱 HP</button>`);
       el.querySelector(".dn-lowong")?.remove();
       const l = LOWONGAN.find(x => x.scene === id); if (l) el.insertAdjacentHTML("beforeend", `<button type="button" class="dn-hp dn-lowong" onclick="DN.lamar('${l.id}')">💼 Kerja di sini</button>`);
+      tanda();
       if (["kerajaan", "ueno", "shibuya", "asakusa", "sekolah"].includes(id)) setTimeout(() => sambut(id), 3500);
     },
     pakai(x) { fb = x; },
