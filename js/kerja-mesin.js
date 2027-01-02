@@ -71,19 +71,20 @@ export function bukaKerja(job, o = {}) {
     tblMode.hidden = !bisa3D() || !job.ruang; tblMode.textContent = P.mode === "3d" ? "2D" : "3D"; tblMode.setAttribute("aria-label", "Ganti ke tampilan " + tblMode.textContent);
   };
   const lepasPanggung = () => { P?.tutup(); P = null; wadah.hidden = true; tblMode.hidden = true; el.classList.remove("kj-3d"); };
-  tblMode.onclick = async () => { if (sibuk || !dunia) return; sibuk = true; try { localStorage.setItem(K3, P?.mode === "3d" ? "0" : "1"); } catch (e) {} await pasangPanggung(); sibuk = false; };
+  let ganti = null;   // selama panggung diganti, perintah berikutnya menunggu
+  tblMode.onclick = async () => { if (sibuk || !dunia) return; sibuk = true; try { localStorage.setItem(K3, P?.mode === "3d" ? "0" : "1"); } catch (e) {} ganti = pasangPanggung(); await ganti; ganti = null; sibuk = false; };
   /* perintah panggung yang ikut mencatat keadaan */
   const S = {
-    orang: async (id, k, st) => { orang[id] = { kar: k, st }; await P.orang(id, k, st); },
-    hapusOrang: (id) => { delete orang[id]; P.hapusOrang(id); },
-    jalan: async (id, st, ms) => { if (id === "aku") dunia.aku = st; else if (orang[id]) orang[id].st = st; await P.jalan(id, st, ms); },
-    taruh: (st, ikon) => { dunia.isi[st] = ikon; P.taruh(st, ikon); },
-    bawa: (ikon) => { dunia.bawa = ikon; P.bawa(ikon); },
-    pakai: async (k) => { dunia.kar = k; await P.pakai(k); },
-    cuaca: (c) => { dunia.cuaca = c; P.cuaca(c); },
-    sikap: (n) => P.sikap(n), terbang: (...a) => P.terbang(...a), efek: (...a) => P.efek(...a), getar: (...a) => P.getar(...a), gosok: (...a) => P.gosok(...a), lipat: (...a) => P.lipat(...a),
+    orang: async (id, k, st) => { await ganti; orang[id] = { kar: k, st }; await P?.orang(id, k, st); },
+    hapusOrang: (id) => { delete orang[id]; P?.hapusOrang(id); },
+    jalan: async (id, st, ms) => { await ganti; if (id === "aku") dunia.aku = st; else if (orang[id]) orang[id].st = st; await P?.jalan(id, st, ms); },
+    taruh: (st, ikon) => { dunia.isi[st] = ikon; P?.taruh(st, ikon); },
+    bawa: (ikon) => { dunia.bawa = ikon; P?.bawa(ikon); },
+    pakai: async (k) => { await ganti; dunia.kar = k; await P?.pakai(k); },
+    cuaca: (c) => { dunia.cuaca = c; P?.cuaca(c); },
+    sikap: (n) => P?.sikap(n), terbang: (...a) => P?.terbang(...a), efek: (...a) => P?.efek(...a), getar: (...a) => P?.getar(...a), gosok: (...a) => P?.gosok(...a), lipat: (...a) => P?.lipat(...a),
   };
-  const lakukan = async (v, opsi) => { if (!v) return; sibuk = true; try { await (AKSI[v] || AKSI.salam)(S, opsi); } finally { sibuk = false; } };
+  const lakukan = async (v, opsi) => { if (!v) return; await ganti; sibuk = true; try { await (AKSI[v] || AKSI.salam)(S, opsi); } finally { sibuk = false; } };
 
   /* ---------- potongan tampilan ---------- */
   const isiPanel = (html) => { panel.innerHTML = html; panel.scrollTop = 0; const bicara = panel.querySelector(".kj-balon[data-siapa]"); if (bicara) P?.sorot?.(bicara.dataset.siapa); panel.querySelectorAll("[data-ucap]").forEach(b => { b.onclick = () => ucap(b.dataset.ucap, b.dataset.s || "w"); }); };

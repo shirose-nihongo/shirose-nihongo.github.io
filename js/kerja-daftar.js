@@ -4,5 +4,6 @@ export const LOWONGAN = [
   { id: "kafe", ikon: "☕", nama: "Barista Kafe", scene: "kafe", bos: "barista", muat: () => import("./kerja-kafe.js?v=20270102k") },
   { id: "konbini", ikon: "🏪", nama: "Shirose Mart", scene: "konbini", bos: "kasir", muat: () => import("./kerja-konbini.js?v=20270102k") },
   { id: "ramen", ikon: "🍜", nama: "Kedai Ramen", scene: "ramen", bos: "gen", muat: () => import("./kerja-ramen.js?v=20270102k") },
+  { id: "koran", ikon: "🗞️", nama: "Loper Koran", scene: "kerajaan", bos: "haru", muat: () => import("./kerja-koran.js?v=20270102k") },
 ];
 export const lowongan = (id) => LOWONGAN.find(l => l.id === id);
