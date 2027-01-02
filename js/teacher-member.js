@@ -11,6 +11,11 @@ function sisaTeks(s) {
   const h = Math.ceil(x / 86400000);
   return (h <= 7 ? "⚠️ " : "✅ ") + h + " hari lagi (s/d " + fmtTgl(s.memberSampai) + ")";
 }
+/* Tanggal berakhir tiap paket (siswa.aksesSampai, js/akses-paket.js). */
+function paketTeks(s) {
+  const nama = (k) => k === "jft" ? "JFT" : k.startsWith("ssw_") ? "SSW " + (((window.__mbBidang || []).find((b) => b.slug === k.slice(4)) || {}).nama || k.slice(4)) : k.toUpperCase();
+  return Object.entries(s.aksesSampai || {}).filter(([, t]) => Number(t) > Date.now()).sort((a, b) => a[1] - b[1]).map(([k, t]) => esc(nama(k)) + " s/d " + fmtTgl(t)).join(" · ");
+}
 function kelompok(s) {
   if ((s.role || "student") !== "student") return null;
   const x = FBm.memberSisaMs(s);
@@ -64,6 +69,7 @@ export async function renderMemberTab(FB, ctx, bidang) {
       <div style="padding:10px 12px;border:1px solid var(--border,#334);border-radius:10px;${k === "habis" ? "opacity:.75" : ""}">
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(s.nama || s.email)}</b><span style="font-size:13px">${sisaTeks(s)}</span></div>
         <div style="font-size:12px;color:var(--gray)">${esc(s.email || "")} · ${esc(s.kelas || "-")} · paket ${esc(s.memberPaket ? FBm.memberLabel(s.memberPaket) : "-")}</div>
+        ${paketTeks(s) ? `<div style="font-size:12px">${paketTeks(s)}</div>` : ""}
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
           <button class="btn sm" onclick="mbAtur('${s.uid}','1')">+1 bulan</button>
           <button class="btn sm" onclick="mbAtur('${s.uid}','3')">+3 bulan</button>
@@ -103,7 +109,7 @@ window.mbAtur = async (uid, paket) => {
   try {
     const r = await FBm.setMembership(uid, paket);
     const sl = window.state.siswaList.find((x) => x.uid === uid);
-    if (sl) { sl.memberPaket = r.memberPaket; if (r.memberSampai) sl.memberSampai = r.memberSampai; else delete sl.memberSampai; sl.status = "aktif"; sl.kelas = FBm.kelasMembership(); }
+    if (sl) { Object.assign(sl, r); if (!r.memberSampai) delete sl.memberSampai; sl.status = "aktif"; sl.kelas = FBm.kelasMembership(); }
     CTX.toast("Membership diatur: " + FBm.memberLabel(paket)); _rer();
   } catch (e) { CTX.toast("Gagal: " + (e.message || e)); }
 };
@@ -125,6 +131,7 @@ function formPaket(s, bidang) {
   return `<div style="margin-top:10px;padding:10px;border:1px solid var(--border,#334);border-radius:10px">
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(s.nama || s.email)}</b><span style="font-size:13px">${belum ? "Belum ada membership" : sisaTeks(s)}</span></div>
     <div style="font-size:12px;color:var(--gray)">${esc(s.email || "")} · ${esc(s.kelas || "-")}${s.status === "nonaktif" ? " · nonaktif" : ""}</div>
+    ${paketTeks(s) ? `<div style="font-size:12px">Sekarang: ${paketTeks(s)}</div>` : ""}
     <div class="ba-sec"><b>Akses JLPT</b></div>
     <div class="ba-row">${LV.map((l) => `<label><input type="checkbox" class="pk-lv" data-l="${l}" ${lv[l] === true ? "checked" : ""}/> ${l.toUpperCase()}</label>`).join("")}</div>
     <div class="ba-sec"><b>Akses JFT</b></div>

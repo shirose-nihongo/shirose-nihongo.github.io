@@ -15,7 +15,7 @@
    ============================================================ */
 
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { aturPaketGuru } from "./akses-paket.js?v=20270102p";
+import { aturPaketGuru, hitungAkses, kunciPaket } from "./akses-paket.js?v=20270102q";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import {
   getAuth, onAuthStateChanged,
@@ -2384,14 +2384,13 @@ export async function setMembership(uid, paket) {
   const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
   const mf = _memberFields(paket, sn.data().memberSampai);
   const upd = { memberPaket: mf.memberPaket, memberSampai: mf.memberSampai === undefined ? deleteField() : mf.memberSampai, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField() };
-  // Siswa yang membeli lewat DOKU punya masa aktif per paket (js/akses-paket.js): perpanjangan guru menambah semua paketnya
-  // yang masih aktif dengan jumlah hari yang sama, supaya server bayar tidak menutupnya lebih awal.
-  const as = sn.data().aksesSampai, h = MEMBER_HARI[paket];
-  if (as && h && mf.memberSampai !== undefined) {
-    const now = Date.now(), baru = {};
-    for (const [k, t] of Object.entries(as)) if (Number(t) > now) baru[k] = Number(t) + h * 86400000;
-    const w = Object.values(baru);
-    if (w.length) { upd.aksesSampai = baru; upd.aksesHabis = Math.min(...w); upd.memberSampai = Math.max(mf.memberSampai, ...w); mf.memberSampai = upd.memberSampai; }
+  // Masa aktif per paket (js/akses-paket.js), sama dengan server bayar DOKU: semua paket yang sedang terbuka ditambah
+  // jumlah hari yang sama. Akun lama yang baru punya satu tanggal (memberSampai) ikut diubah ke tanggal per paket.
+  const s = sn.data(), h = MEMBER_HARI[paket];
+  const terbuka = { aksesLevel: s.aksesLevel, aksesJft: s.aksesJft, aksesSswBidang: s.aksesSswBidang };
+  if (h && kunciPaket(terbuka).length) {
+    const ak = hitungAkses(s, terbuka, h, Date.now());
+    Object.assign(upd, ak); Object.assign(mf, ak);
   }
   await updateDoc(ref, upd);
   return { ...mf };
