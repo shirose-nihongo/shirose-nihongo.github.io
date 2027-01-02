@@ -1,21 +1,22 @@
-/* MAIN · HEMAT — supaya HP tidak panas di mode 3D: pilihan kualitas Low/Medium, dan bayangan bulat pengganti shadow map.
- * Peta yang dipotong per petak ada di main-petak.js. */
+/* MAIN · HEMAT — supaya HP tidak panas di mode 3D: kualitas menurut tombol Grafik, dan bayangan bulat pengganti shadow map.
+ * Peta yang dipotong per petak ada di main-petak.js, detail bangunan di main-lod.js. */
 import * as THREE from "./vendor/three.module.min.js";
-import { tingkat } from "./dunia-grafik.js?v=20270112b";
+import { GANTI, tingkat } from "./dunia-grafik.js?v=20270102h";
 
-/* ---------- kualitas ---------- */
-const K = "shirose-3d-kualitas";
+/* ---------- kualitas ----------
+ * rasio  = ketajaman (piksel gambar per piksel layar, paling banyak sebanyak milik HP-nya)
+ * lod    = jarak [bagian kecil hilang, bangunan jadi kotak]
+ * daun   = bagian helai daun yang digambar
+ * orang  = warga 3D paling banyak (layar kecil, layar lebar)
+ * bayang = ukuran peta bayangan; 0 = hanya bulatan di kaki */
 export const KUALITAS = {
-  low: { rasio: 1, fps: 24, jauh: 45 },
-  medium: { rasio: 1.5, fps: 30, jauh: 60 },
+  hemat: { rasio: .75, fps: 60, lod: [12, 28], daun: .35, orang: [3, 3], bayang: 0 },
+  sedang: { rasio: 1, fps: 60, lod: [22, 50], daun: .6, orang: [6, 8], bayang: 0 },
+  tinggi: { rasio: 1.5, fps: 60, lod: [40, 90], daun: 1, orang: [9, 14], bayang: 1024 },
+  ultra: { rasio: 2, fps: 60, lod: [1e4, 2e4], daun: 1, orang: [9, 14], bayang: 2048 },
 };
-let _q = null;
-const baca = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
-/** belum pernah dipilih: ikut mutu grafik Dunia (Hemat = Low) */
-export const namaKualitas = () => _q || (KUALITAS[baca()] ? baca() : tingkat() === "hemat" ? "low" : "medium");
-export const kualitas = () => KUALITAS[namaKualitas()];
-export const pilihKualitas = (v) => { if (!KUALITAS[v]) return; _q = v; try { localStorage.setItem(K, v); } catch (e) {} globalThis.dispatchEvent?.(new Event(K)); };
-export const dengarKualitas = (f) => { addEventListener(K, f); return () => removeEventListener(K, f); };
+export const kualitas = () => KUALITAS[tingkat()];
+export const dengarKualitas = (f) => { addEventListener(GANTI, f); return () => removeEventListener(GANTI, f); };
 
 /* ---------- blob shadow ---------- */
 let _bt = null;

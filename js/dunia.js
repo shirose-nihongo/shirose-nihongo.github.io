@@ -4,16 +4,16 @@
  * Kontrol  : ketuk tempat di peta untuk berjalan, atau tombol panah/WASD. Dekat pintu/NPC muncul tombol aksi.
  * Route    : #dunia
  * ===================================================================== */
-import { labelId, papanNama, furi } from "./dunia-label.js?v=20270102c";
-import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=20270113b";   // benda yang bisa diketuk
-import { lengkapi } from "./dunia-kosakata.js?v=20270102c";   // kartu untuk semua papan nama
+import { labelId, papanNama, furi } from "./dunia-label.js?v=XTAG";
+import { KATA, kataDi, kana, kamera } from "./dunia-kata.js?v=XTAG";   // benda yang bisa diketuk
+import { lengkapi } from "./dunia-kosakata.js?v=XTAG";   // kartu untuk semua papan nama
 import { charSvg } from "./chibi.js";
-import { Musik } from "./musik.js?v=20270102a";
-import { senjataFx, gayaJalan } from "./senjata-fx.js?v=20261223c";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
-import { terhalang, carijalan, bebas, pakai3D, koreksi3D, GRID } from "./dunia-rintangan.js?v=20270113e";
-import { DEPAN } from "./dunia-kyoto.js?v=20270102c";   // benda depan dari model Blender
-import { LANGKAH } from "./dunia-langkah.js?v=20270102c";   // petak yang menghalangi jalan
-import { hadap } from "./arah.js?v=20261225b";   // karakter menoleh 8 arah
+import { Musik } from "./musik.js?v=XTAG";
+import { senjataFx, gayaJalan } from "./senjata-fx.js?v=XTAG";   // proporsi normal (kepala kecil) + baju & aksesori yang dipakai
+import { terhalang, carijalan, bebas, pakai3D, koreksi3D, GRID } from "./dunia-rintangan.js?v=XTAG";
+import { DEPAN } from "./dunia-kyoto.js?v=XTAG";   // benda depan dari model Blender
+import { LANGKAH } from "./dunia-langkah.js?v=XTAG";   // petak yang menghalangi jalan
+import { hadap } from "./arah.js?v=XTAG";   // karakter menoleh 8 arah
 Object.assign(GRID, LANGKAH);
 GRID.shinjuku = (x, y, t) => LANGKAH.shinjuku(x, y, t) && !(x > 80.9 && x < 82.1 && y > 33 && y < 47);   // gang sempit ke toko kamera di belakang
 GRID.ramen = (x, y, t) => LANGKAH.ramen(x, y, t) || (x > 24 && x < 76 && y < 38);   // dapur di belakang konter: hanya untuk kokinya
@@ -39,28 +39,27 @@ function daftarWarga(id, sc) {
 }
 const bgScene = (sc) => { const [m, malam] = suasana().split("-"); return sc.bg + (sc.varian === "musim" ? "-" + m + (malam ? "-malam" : "") : sc.varian === "jam" ? (malam ? "-malam" : "-siang") : ""); };
 const gambarPeta = (sc) => new URL(IMG(bgScene(sc) + (Grafik.tingkat() === "hemat" && innerWidth < 1200 && sc.bg.startsWith("sendagi/") ? "-kecil" : "")), location.href).href;
-import * as Grafik from "./dunia-grafik.js?v=20270112b";
-import { namaKualitas, pilihKualitas } from "./main-hemat.js?v=adem4";   // kualitas mode 3D
-import { pasangRumah } from "./dunia-rumah.js?v=20270102c";   // tidur, masak, kartu profil
-import { pasangSelfie } from "./dunia-selfie.js?v=20270102c";   // selfie di tempat terkenal
-import { NPC, WARGA, svgNpc, lawanNpc, karBusana, busanaAda, CEWEK_LAIN } from "./dunia-npc.js?v=20270102a";
-import { pasangKaki } from "./kaki.js?v=20261223c";
-import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
-import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20270113b";
-import * as Suara from "./dunia-suara.js?v=20270102a";
-import { pasangBelanja } from "./dunia-belanja.js?v=20270115a";   // rak, kasir, uang yen
-import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=20270102c";   // bagian dalam gedung kota
-import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261231c";   // mobil, bus, pesawat yang bergerak
-import { pasangHati } from "./dunia-hati.js?v=20270102c";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=20270115a";   // baru tiba: imigrasi sampai kamar di Sendagi
-import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20270113b";
-import { pasangKota } from "./dunia-kota.js?v=20270115a";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
-import { pasangMode } from "./dunia-mode.js?v=20270115a";
-import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270115a";   // mode Immerse + obrolan tiap NPC
-import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270114tp";
-import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
-import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270115a";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import * as Grafik from "./dunia-grafik.js?v=XTAG";
+import { pasangRumah } from "./dunia-rumah.js?v=XTAG";   // tidur, masak, kartu profil
+import { pasangSelfie } from "./dunia-selfie.js?v=XTAG";   // selfie di tempat terkenal
+import { NPC, WARGA, svgNpc, lawanNpc, karBusana, busanaAda, CEWEK_LAIN } from "./dunia-npc.js?v=XTAG";
+import { pasangKaki } from "./kaki.js?v=XTAG";
+import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=XTAG";
+import { KATA_TAMBAH } from "./dunia-kalimat.js?v=XTAG";
+import * as Suara from "./dunia-suara.js?v=XTAG";
+import { pasangBelanja } from "./dunia-belanja.js?v=XTAG";   // rak, kasir, uang yen
+import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=XTAG";   // bagian dalam gedung kota
+import { pasangKendaraan } from "./dunia-kendaraan.js?v=XTAG";   // mobil, bus, pesawat yang bergerak
+import { pasangHati } from "./dunia-hati.js?v=XTAG";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
+import { pasangBandara } from "./dunia-bandara.js?v=XTAG";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=XTAG";
+import { pasangKota } from "./dunia-kota.js?v=XTAG";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
+import { pasangMode } from "./dunia-mode.js?v=XTAG";
+import { pasangHidup, immerse } from "./dunia-hidup.js?v=XTAG";   // mode Immerse + obrolan tiap NPC
+import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=XTAG";
+import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=XTAG";   // zoom peta kecil
+import { SARANA } from "./dunia-sarana.js?v=XTAG";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
+import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=XTAG";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -1189,7 +1188,7 @@ function masukScene(id, dariId) {
   }
   W.dialog = null; W.zoom = null; root().classList.remove("dn-fokus", "dn-hadap", "dn-fokus-gerak"); W.dari = dariId; W.scene = id; W.pos = { x: p.x, y: p.y }; W.tujuan = null; W.jalur = null; W.mati = performance.now() + 700;   // jeda singkat agar tidak langsung memicu pintu
   root().classList.toggle("dn-lihat", immerse()); W.lihat = null;
-  W.warga = daftarWarga(id, sc).slice(0, Math.min(sc.jumlah || 19, Grafik.WARGA_MAKS[Grafik.tingkat()])).map(n => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 }));
+  W.warga = daftarWarga(id, sc).slice(0, jumlahWarga(sc)).map(n => wargaBaru(id, n));
   const bg = gambarPeta(sc), cuaca = sc.salju ? "dingin" : sc.varian === "musim" ? suasana().split("-")[0] : "";
   el.innerHTML = `<div class="dn-view" id="dn-view" style="--peta:url('${bg}')"><div class="dn-stage" id="dn-stage"${sc.luas ? " data-peta=1" : " data-dalam=1"}${id === "pelabuhan" ? " data-pelabuhan=1" : ""}${sc.dekat ? " data-dekat=1" : ""}${id.startsWith("pulau") ? " data-pulau=1" : ""} style="--peta:url('${bg}');background-image:var(--peta)">
       ${occ(id)}
@@ -1216,15 +1215,15 @@ function masukScene(id, dariId) {
   const st = document.getElementById("dn-stage"); pasangKaki(document.getElementById("dn-me"));
   // semua karakter 3D disiapkan di balik layar "Memuat" supaya tidak tersendat saat bermain
   let maju = () => {};
-  const tokoh = import("./sprite-3d.js?v=20270102a").then(m => {
+  const tokoh = import("./sprite-3d.js?v=XTAG").then(m => {
     const kerja = [m.pasang3D(document.getElementById("dn-me"), karSaya(), MUTU_SAYA()).then(() => DN.kepingProfil())];
-    st.querySelectorAll(".dn-ni").forEach(e => { const n = e.dataset.n, w = e.classList.contains("dn-warga") && busanaAda(n) ? waktuBusana() : "", k = w ? karBusana(n, w) : lawanNpc(n)?.kar; if (k) kerja.push(m.pasang3D(e, k, sc.luas ? .3 : .5, w ? n + "-" + w : n).then(() => { if (!e.classList.contains("s3d")) e.querySelector(".dn-av").innerHTML = svgNpc(n, w); })); });
+    st.querySelectorAll(".dn-ni").forEach(e => { const p = gambarWarga(m, e, sc); if (p) kerja.push(p); });
     let n = 0; kerja.forEach(p => p.then(() => maju(++n / kerja.length)));
     return Promise.all(kerja);
   }).catch(() => {});
   const tiga = mode3D() && PETA_3D[id] ? DN.buka3D().catch(() => {}) : null;   // terakhir dimainkan dalam mode 3D: langsung 3D lagi
   /* pelabuhan: bidang yang belum dibuka guru untuk akunmu diberi gembok (aturan akses sama dengan halaman SSW) */
-  if (id === "pelabuhan") import("./ssw-core.js?v=20270101c").then(async m => {
+  if (id === "pelabuhan") import("./ssw-core.js?v=XTAG").then(async m => {
     try { await m.loadKelasAkses(); } catch (e) {}
     if (!W || W.scene !== "pelabuhan") return;
     KAPAL.forEach(k => { if (!m.sswAllowed(k.ssw)) document.querySelector(`.dn-koin[data-s="${k.slug}"]`)?.classList.add("kunci"); });
@@ -1302,7 +1301,7 @@ function masukScene(id, dariId) {
   const beres = () => { if (selesai || !gambar || !waktu || !siap) return; selesai = true; Grafik.ulangPantau(); W && (W.masuk = performance.now()); tut.classList.add("selesai"); st.classList.add("dn-zoom"); setTimeout(() => tut.remove(), 800);
     setTimeout(() => { const r = root(); if (!r || !W) return; r.classList.add("dn-judul-off"); setTimeout(() => { try { ukur(); } catch (e) {} }, 420); }, 3000); };   // judul tempat tampil 3 detik lalu hilang (peta jadi layar penuh, ☰ tetap ada)
   /* sesudah peta tujuan selesai diunduh, latarnya bergeser ke peta-peta Shirose lain */
-  const slide = () => { if (!selesai) import("./peta-slide.js?v=20270113b").then(m => { if (tut.isConnected && !selesai) m.pasangSlide(tut, 1600); }).catch(() => {}); };
+  const slide = () => { if (!selesai) import("./peta-slide.js?v=XTAG").then(m => { if (tut.isConnected && !selesai) m.pasangSlide(tut, 1600); }).catch(() => {}); };
   const im = new Image(); let ulang = 0;   // unduhan gagal (jaringan putus, situs baru diperbarui): coba lagi dua kali, lalu pasang ulang latarnya
   im.onload = () => { if (ulang && st.isConnected) for (const e of [st, st.parentElement]) { e.style.setProperty("--peta", "none"); void e.offsetWidth; e.style.setProperty("--peta", `url('${bg}')`); } const m = document.getElementById("dn-mini-peta"); if (ulang && m) { m.style.backgroundImage = "none"; void m.offsetWidth; m.style.backgroundImage = `url('${bg}')`; } gambar = true; beres(); setTimeout(slide, 900); };
   im.onerror = () => { if (ulang++ < 2) setTimeout(() => { im.src = ""; im.src = bg; }, 1500); else { gambar = true; beres(); } }; im.src = bg; if (im.complete) gambar = true;
@@ -1335,7 +1334,7 @@ function ukur() {
   const w = penuh * (hp ? 1 : utuh ? (/^sendagi/.test(sc.bg) && !sc.luas ? 1.16 : 1) : 1.22);   // selalu penuh atas-bawah di HP maupun laptop; tidak ada bar kosong/kepotong
   if (hp) st.dataset.hp = 1; else delete st.dataset.hp;
   st.style.width = w + "px"; st.style.height = (w / r) + "px";
-  W.d = { sw: st.offsetWidth, sh: st.offsetHeight, vw: v.clientWidth, vh: v.clientHeight };
+  W.d = { sw: st.offsetWidth, sh: st.offsetHeight, vw: v.clientWidth, vh: v.clientHeight }; lukisPeta(st);
   tampil(true);
   document.querySelectorAll(".dn-nm").forEach(t => { const id = t.id.slice(3), e = document.getElementById(id); if (e) letakNm(id, parseFloat(e.style.left), parseFloat(e.style.top), true); });
 }
@@ -1431,11 +1430,41 @@ function jalankan(t) {
   }
 }
 
+const jumlahWarga = (sc) => Math.min(sc.jumlah || 19, Grafik.WARGA_MAKS[Grafik.tingkat()]);
+const wargaBaru = (id, n) => ({ n, ...bebas(id, 12 + Math.random() * 76, 15 + Math.random() * 75), jalur: null, diam: Math.random() < .1, tunggu: 1 + Math.random() * 5, kec: 55 + Math.random() * 35 });
+/** gambar 3D satu warga / penjaga; gagal dimuat = memakai gambar SVG-nya */
+function gambarWarga(m, e, sc) {
+  const n = e.dataset.n, w = e.classList.contains("dn-warga") && busanaAda(n) ? waktuBusana() : "", k = w ? karBusana(n, w) : lawanNpc(n)?.kar;
+  return k && m.pasang3D(e, k, sc.luas ? .3 : .5, w ? n + "-" + w : n).then(() => { if (!e.classList.contains("s3d")) e.querySelector(".dn-av").innerHTML = svgNpc(n, w); });
+}
+/* mutu dinaikkan saat peta sedang tampil: warga tambahan menyusul tanpa memuat ulang peta */
+function tambahWarga(st) {
+  const sc = SCENES[W.scene], ada = new Set(W.warga.map(w => w.n)), baru = daftarWarga(W.scene, sc).filter(n => !ada.has(n)).slice(0, Math.max(0, jumlahWarga(sc) - W.warga.length)); if (!baru.length) return;
+  const els = baru.map(n => { const w = wargaBaru(W.scene, n), id = "dn-w" + W.warga.length; W.warga.push(w); st.insertAdjacentHTML("beforeend", npcEl(n, "dn-warga", `left:${w.x}%;top:${w.y}%;z-index:${Math.round(w.y * 10)}`, ` id="${id}"`) + nm(n, w.x, w.y, id)); return document.getElementById(id); }).filter(e => e.classList.contains("dn-ni"));
+  import("./sprite-3d.js?v=XTAG").then(m => els.forEach(e => e.isConnected && gambarWarga(m, e, sc))).catch(() => {});
+}
+
+/* Peta dilukis sekali ke kanvas seukuran layar, lalu kamera tinggal menggeser kanvas itu di GPU. Gambar latar CSS biasa diperkecil ulang
+ * potong demi potong tiap kali kamera bergeser (patah-patah di HP). Gagal dilukis = gambar latarnya tetap dipakai. */
+const PIKSEL_PETA = 12e6;   // batas kanvas Safari iPhone 16,7 juta piksel
+async function lukisPeta(st) {
+  const src = gambarPeta(SCENES[W.scene]), lebar = Math.round(W.d?.sw * Math.min(devicePixelRatio || 1, 3)) || 0; if (!lebar || st.__lukis && st.__lukis.src === src && st.__lukis.lebar === lebar) return;
+  const ini = st.__lukis = { src, lebar };
+  try {
+    const im = new Image(); im.src = src; await im.decode(); if (st.__lukis !== ini || !st.isConnected) return;
+    const r = im.naturalHeight / im.naturalWidth, w = Math.round(Math.min(lebar, im.naturalWidth, 4096, Math.sqrt(PIKSEL_PETA / r))), c = document.createElement("canvas"); c.className = "dn-lukis"; c.width = w; c.height = Math.round(w * r); c.setAttribute("aria-hidden", "true");
+    const b = await createImageBitmap(im, { resizeWidth: c.width, resizeHeight: c.height, resizeQuality: "high" }); if (st.__lukis !== ini || !st.isConnected) { b.close(); return; }   // dikecilkan di luar thread utama
+    c.getContext("bitmaprenderer", { alpha: false }).transferFromImageBitmap(b);
+    st.querySelector(".dn-lukis")?.remove(); st.prepend(c); st.dataset.lukis = 1;
+  } catch (e) { if (st.__lukis === ini) { st.__lukis = null; st.querySelector(".dn-lukis")?.remove(); delete st.dataset.lukis; } }
+}
+
 /* pasang mutu grafik pada peta yang sedang tampil: gambar, efek (kelas g-*), dan jumlah warga */
 function terapGrafik() {
   const st = document.getElementById("dn-stage"), g = Grafik.tingkat(); if (!st || !W) return;
   root().dataset.grafik = g; st.style.setProperty("--peta", `url('${gambarPeta(SCENES[W.scene])}')`);
   W.warga.splice(Grafik.WARGA_MAKS[g]).forEach((_, i) => { const id = "dn-w" + (Grafik.WARGA_MAKS[g] + i); document.getElementById(id)?.remove(); document.getElementById("nm-" + id)?.remove(); });
+  tambahWarga(st); lukisPeta(st);
 }
 
 /* pemain terjebak di dalam rintangan (mis. sesudah ngobrol berhadapan): pindahkan ke titik bebas terdekat supaya bisa jalan lagi */
@@ -1446,7 +1475,7 @@ function lepaskan() { if (W && terhalang(W.scene, W.pos.x, W.pos.y)) { W.pos = b
 function loop(t0) {
   if (!W) return;
   if (!root()) { stop(); return; }   // halaman sudah pindah
-  const now = performance.now(), dt = Math.min(.05, (now - (W.t || now)) / 1000); W.t = now;
+  const now = t0 || performance.now(), dt = Math.max(0, Math.min(.05, (now - (W.t || now)) / 1000)); W.t = now;   // waktu dari layar, bukan dari jam: jeda antargambar rata
   if (document.getElementById("dn-main")) { W.masuk = now; W.raf = requestAnimationFrame(loop); return; }   // mini game 3D menutupi peta: petanya istirahat
   if (now - W.masuk > 6000 && Grafik.pantau(now)) terapGrafik();   // 6 detik pertama selalu berat (memuat gambar), tidak dihitung
   if (W.dialog !== W.dBunyi) { Musik.sfx(!W.dialog ? "tutup" : NPC[W.dialog] && !Suara.aktif() ? "ngomong" : "buka"); W.dBunyi = W.dialog; }   // kotak dialog dibuka / ditutup
@@ -1480,7 +1509,7 @@ function loop(t0) {
   const meA = document.getElementById("dn-me"); if (meA) meA.classList.toggle("jalan", !!(dx || dy) && !(W.tbk > now));
   if (dx || dy) Musik.langkah();   // animasi langkah hanya saat bergerak
   if (!W.jalur && !(dx || dy)) { const m = document.getElementById("dn-tuju"); if (m && !m.hidden) m.hidden = true; }
-  W.wdt = (W.wdt || 0) + dt; if ((W.wk = (W.wk || 0) + 1) % 2 === 0) { gerakWarga(W.wdt); W.wdt = 0; }   // warga digeser tiap 2 frame (30 fps cukup untuk langkah pelan, hemat render)
+  gerakWarga(dt);   // tiap gambar: digeser berselang-seling membuat warga bergetar saat kamera ikut bergerak
   Hidup.detik(now);
   const t = dekat(), wd = wargaDekat(), act = document.getElementById("dn-act");
   if (act) {
@@ -1522,7 +1551,7 @@ const DN = window.DN = {
       <div id="dn-dlg-isi"></div></div></div>`);
     W.obn = Math.floor(Math.random() * 2); W.shiri = null;
     if (immerse() || sama) DN.ngobrol(id, sama); else { DN.menu0(id); Suara.ucap(Suara.salam(), Suara.suaraNpc(id)); }
-    if (!n.img) import("./sprite-3d.js?v=20270102a").then(m => m.potretDepan(wb ? karBusana(id, wb) : lawanNpc(id).kar, .5, 0, wb ? id + "-" + wb : id)).then(c => document.querySelector("#dn-dlg .dn-dlg-av")?.replaceChildren(c)).catch(() => {});   // gagal: gambar 2D tetap tampil
+    if (!n.img) import("./sprite-3d.js?v=XTAG").then(m => m.potretDepan(wb ? karBusana(id, wb) : lawanNpc(id).kar, .5, 0, wb ? id + "-" + wb : id)).then(c => document.querySelector("#dn-dlg .dn-dlg-av")?.replaceChildren(c)).catch(() => {});   // gagal: gambar 2D tetap tampil
   },
   /* menu utama NPC: cerita + pilihan duel / shiritori / ngobrol */
   menu0(id) {
@@ -1671,8 +1700,7 @@ const DN = window.DN = {
     DN.tutupDlg(); W.dialog = "menu";
     el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-set" id="dn-set"><b>Pengaturan</b>
       <div class="dn-mus dn-grf"><b>📱 Grafik</b> ${[["oto", "Otomatis"], ["hemat", "Hemat"], ["sedang", "Sedang"], ["tinggi", "Tinggi"], ["ultra", "Ultra"]].map(([k, n]) => `<button class="btn ${Grafik.pilihan() === k ? "" : "ghost"}" onclick="DN.grafik('${k}')">${n}</button>`).join("")}
-        <small>Awalnya Hemat. Naikkan kalau HP-mu kuat. Sekarang: ${Grafik.tingkat()}.</small></div>
-      <div class="dn-mus"><b>🔋 Kualitas 3D</b> ${[["low", "Low"], ["medium", "Medium"]].map(([k, n]) => `<button class="btn ${namaKualitas() === k ? "" : "ghost"}" onclick="DN.kualitas3d('${k}')">${n}</button>`).join("")}<small>Low: paling adem, 24 fps. Medium: lebih tajam dan jauh, 30 fps.</small></div>
+        <small>Berlaku untuk peta dan mode 3D. Hemat: paling ringan, gambar lebih kasar. Ultra: paling bagus, HP bisa panas. Sekarang: ${Grafik.tingkat()}.</small></div>
       <div class="dn-mus"><b>🎥 Ketinggian / Zoom Kamera</b> <span id="dn-cz-lbl" style="color:#7dd3fc;font-weight:800;">${Math.round(Grafik.camZoom() * 100)}%</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${[[1.0, "Jauh"], [1.15, "Normal"], [1.35, "Dekat"], [1.6, "Sangat Dekat"]].map(([v, l]) => `<button type="button" class="btn sm ${Math.abs(Grafik.camZoom() - v) < 0.06 ? "" : "ghost"}" onclick="DN.camZoom(${v});DN.menu();">${l}</button>`).join("")}</div>
         <small>Layar selalu penuh di semua pilihan zoom.</small>
@@ -1723,10 +1751,9 @@ const DN = window.DN = {
   },
   aksi() { aksi(dekat()); },
   async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw; 
-    const pulau = W.scene, [L, C] = await Promise.all([import("./latih-ssw.js?v=20270115a"), import("./sinema-latih.js?v=20270115a")]);
+    const pulau = W.scene, [L, C] = await Promise.all([import("./latih-ssw.js?v=XTAG"), import("./sinema-latih.js?v=XTAG")]);
     L.bukaLatih(pilihan, C.sinema({ pulau, kar: karSaya(), hemat: root()?.dataset.grafik === "hemat" })); },
   musik() { Musik.setAktif(!Musik.aktif()); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
-  kualitas3d(k) { pilihKualitas(k); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   grafik(k) { Grafik.pilih(k); terapGrafik(); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   camZoom(v) {
     const z = Grafik.setCamZoom(v);
@@ -1771,7 +1798,7 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270115a"), import("./main-mesin.js?v=20270102c")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=XTAG"), import("./main-mesin.js?v=XTAG")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();
@@ -1808,7 +1835,7 @@ const DN = window.DN = {
   komik(k) { const key = k || (W && CERITA_KOMIK[W.scene] ? W.scene : "arrival"); bukaKomik(key, { gambar: (id) => gambarPeta(SCENES[id] || SCENES.kerajaan) }); },
 };
 const bisaWebgl = (() => { let y; return () => y ??= (() => { try { const g = typeof DecompressionStream !== "undefined" && document.createElement("canvas").getContext("webgl2"); g && g.getExtension("WEBGL_lose_context")?.loseContext(); return !!g; } catch (e) { return false; } })(); })();
-const Awal = pasangAwal(DN, { root, W: () => W, SCENES, gambar: (id) => gambarPeta(SCENES[id]), siapkan: () => import("./sprite-3d.js?v=20270102a").then(m => m.ambil(karSaya(), MUTU_SAYA())).catch(() => {}),
+const Awal = pasangAwal(DN, { root, W: () => W, SCENES, gambar: (id) => gambarPeta(SCENES[id]), siapkan: () => import("./sprite-3d.js?v=XTAG").then(m => m.ambil(karSaya(), MUTU_SAYA())).catch(() => {}),
 });   // jalan-jalan 3D di peta Tokyo awal dihapus (Jan 2027): tanpa opsi main, peta awal hanya gambar dan pin
 const Hidup = pasangHidup(DN, { root, W: () => W, esc, suara: suaraSaya, suasana, SCENES, siapDekat });
 const Bandara = pasangBandara(DN, { root, W: () => W, esc, nama: namaSaya, suara: suaraSaya, SCENES, gambar: (id) => gambarPeta(SCENES[id]) });

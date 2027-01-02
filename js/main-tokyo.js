@@ -1,8 +1,8 @@
 /* MAIN · TOKYO — peta awal yang dimainkan: berjalan (atau bersepeda) di atas Tokyo mini, naik perahu begitu masuk air,
  * mengerjakan misi おつかい berbahasa Jepang, mengumpulkan kata, dan menghadapi yokai yang berkeliaran.
  * Dibuka oleh layar awal (dunia-awal.js). Arah a: 0 = ke kanan peta (+x), PI/2 = ke atas peta (-z). */
-import { THREE, V, bidang, bunyi, buka3D, campur, dariPersen, donat, jepit, kanvas, kePersen, kumpul, model, gugus, pisah, tabung, cat, ucapkan } from "./main-mesin.js?v=20270102c";
-import { dunia, panah, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270102c";
+import { THREE, V, bidang, bunyi, buka3D, campur, dariPersen, donat, jepit, kanvas, kePersen, kumpul, model, gugus, pisah, tabung, cat, ucapkan } from "./main-mesin.js?v=20270102h";
+import { dunia, panah, SK_SEPEDA, sepedaKecil } from "./main-wahana.js?v=20270102h";
 import { LAWAN, buatKartu, vocab } from "./duel.js?v=20270102a";
 import { MISI, KATA_KOTA, NAMA_JP } from "./main-tokyo-data.js?v=20270111a";
 
@@ -95,7 +95,7 @@ export async function bukaTokyo(o) {
 
 async function susun(S, o) {
   const D = await dunia(S, "tokyo", { luas: 1 }), P = D.P, G = kisi(P), O = await S.orang(), sm = baca(), pemain = new THREE.Group(), badan = new THREE.Group(), kini = V(), sfx = S.sfx;
-  S.scene.fog.near = 95; S.scene.fog.far = 330; Object.assign(S.surya.shadow.camera, { left: -46, right: 46, top: 46, bottom: -46 }); S.surya.shadow.camera.updateProjectionMatrix(); if (S.info.malam) { S.langit.intensity = 2.3; S.surya.intensity = 1.4; }
+  Object.assign(S.surya.shadow.camera, { left: -46, right: 46, top: 46, bottom: -46 }); S.surya.shadow.camera.updateProjectionMatrix(); if (S.info.malam) { S.langit.intensity = 2.3; S.surya.intensity = 1.4; }
   O.grup.scale.setScalar(SK); O.grup.rotation.y = Math.PI / 2; badan.add(O.grup); pemain.add(badan); S.scene.add(pemain);
   const santai = (t = 0, k = 0) => { O.kanan.ke(-60 + k * 6, 121 + k * 12 + Math.max(0, -t) * 16, 8 - t * 40 + k * 8); O.kiri.ke(60 - k * 6, 121 + k * 12 + Math.max(0, t) * 16, 8 + t * 40 + k * 8); }; santai();
   /* sambung: petak yang bisa dicapai dari jalan raya di tengah kota, lewat darat atau laut (bagian dalam gedung tidak ikut) */
