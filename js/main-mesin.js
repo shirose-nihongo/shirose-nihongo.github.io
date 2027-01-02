@@ -1,17 +1,17 @@
 /* MAIN · MESIN — panggung three.js layar penuh untuk mini game Dunia: karakter pemain yang asli (karakter-3d.js + karakter-rangka.js), kamera yang mendekat halus,
  * tombol besar di jangkauan jempol, partikel asap/percikan, bunyi sintetis, dan pemuat model peta (assets/dunia/3d, dibuat tools/dunia-kyoto/ekspor3d.py).
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
-import { urai } from "./main-padat.js?v=20261231c";
+import { urai } from "./main-padat.js?v=XTAG";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270102h";
-import { PARKIR } from "./data-parkir.js?v=20270109f";
-import * as C from "./character.js?v=20270102a";
-import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
-import { rangka } from "./karakter-rangka.js?v=20270102c";
-import { furi } from "./dunia-label.js?v=20270102c";
-import * as Suara from "./dunia-suara.js?v=20270102a";
-import { turunkanKeHemat } from "./dunia-grafik.js?v=20270102h";
-import { KUALITAS, blob, dengarKualitas, kualitas } from "./main-hemat.js?v=20270102h";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=XTAG";
+import { PARKIR } from "./data-parkir.js?v=XTAG";
+import * as C from "./character.js?v=XTAG";
+import { karakter3D, mutu } from "./karakter-3d.js?v=XTAG";
+import { rangka } from "./karakter-rangka.js?v=XTAG";
+import { furi } from "./dunia-label.js?v=XTAG";
+import * as Suara from "./dunia-suara.js?v=XTAG";
+import { turunkanKeHemat } from "./dunia-grafik.js?v=XTAG";
+import { KUALITAS, blob, dengarKualitas, kualitas } from "./main-hemat.js?v=XTAG";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -156,7 +156,7 @@ export async function ruang(nama, { malam = false, skala = 1 } = {}) {
   const [gt, st] = geometri(t), tutup = new THREE.Mesh(gt, bahanPeta(malam, "")); tutup.scale.setScalar(st * skala); tutup.receiveShadow = true; grup.add(m, tutup); return { grup, tinggi: () => 0, air: null, laut: null, skala, tutup, kotak: k.ruang.map(v => v * skala), musim: "" };
 }
 export async function peta(nama, { malam = false, air = -.75, bayangan = true, luas = 0, musim = musimKini(), skala = 1, hemat = false } = {}) {
-  const v = VER, tl = new THREE.TextureLoader(), arena = nama === "arena"; if (arena) { musim = "semi"; air = null; } const [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah-" + musim + ".webp" + v)]);
+  const v = nama.startsWith("pulau-") ? "?v=20270115a" : VER, tl = new THREE.TextureLoader(), arena = nama === "arena"; if (arena) { musim = "semi"; air = null; } const [b, t, tex] = await Promise.all([buka(D3 + nama + ".bin" + v), buka(D3 + nama + "-tanah.bin" + v), tl.loadAsync(D3 + nama + "-tanah-" + musim + ".webp" + v)]);
   const grup = new THREE.Group(), [g, s] = geometri(b), m = new THREE.Mesh(g, bahanPeta(malam, musim)); kecilkanParkir(g, s, PARKIR[nama]); m.scale.setScalar(s); m.castShadow = m.receiveShadow = bayangan; grup.add(m); if (skala !== 1) grup.scale.setScalar(skala);
   { const kt = kepala(t)[0], [d, h] = await Promise.all([kt.daun && buka(D3 + nama + "-daun.bin" + v), kt.hias && musim === "dingin" && buka(D3 + nama + "-hias.bin" + v)]); if (d) { const [kd, od] = kepala(d), dn = dedaunan(d, od, kd, musim, { hemat, malam }); dn.castShadow = dn.receiveShadow = bayangan; grup.add(dn); } if (h) { const [gh, sh] = geometri(h), x = new THREE.Mesh(gh, bahanPeta(malam, "")); x.scale.setScalar(sh); x.castShadow = x.receiveShadow = bayangan; grup.add(x); } }
   const [k, o] = kepala(t), q = new Int16Array(t, o, k.nx * k.ny * 4), n = k.nx * k.ny, pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), w = new Float32Array(n * 3), idx = [];

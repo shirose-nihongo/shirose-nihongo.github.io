@@ -1,27 +1,439 @@
 {
  "slug": "construction",
  "nama": "Konstruksi",
- "draf": true,
  "hari": [
   {
    "n": 1,
-   "judul": "Perkenalan alat",
+   "judul": "Perkenalan tim dan apel pagi",
+   "sumber": "bab1.json §1 \"Kerja Sama Tim dan Sistem Pelaksanaan Konstruksi\"; bab1.json §3 \"Salam dan Apel Pagi\"",
    "adegan": [
     {
      "t": "cerita",
      "siapa": "佐藤[さとう]さん",
-     "jp": "今日[きょう]から研修[けんしゅう]を始[はじ]めます。よろしくお願[ねが]いします。",
-     "id": "Mulai hari ini pelatihan dimulai. Mohon kerja samanya."
+     "jp": "初[はじ]めまして。職長[しょくちょう]の佐藤[さとう]です。今日[きょう]は挨拶[あいさつ]と朝礼[ちょうれい]を覚[おぼ]えましょう。",
+     "id": "Salam kenal. Saya Sato, mandor. Hari ini kita pelajari salam dan apel pagi."
     },
     {
      "t": "alat",
      "daftar": [
       [
-       "⛑️",
-       "ヘルメット",
-       "helm",
-       "Melindungi kepala. Wajib dipakai di lokasi."
+       "👷",
+       "作業員[さぎょういん]",
+       "pekerja",
+       "Orang yang bekerja di lapangan."
       ],
+      [
+       "📣",
+       "朝礼[ちょうれい]",
+       "apel pagi",
+       "Pertemuan semua pekerja sebelum mulai kerja."
+      ],
+      [
+       "🏗️",
+       "建設現場[けんせつげんば]",
+       "lokasi konstruksi",
+       "Tempat pekerjaan dilakukan."
+      ],
+      [
+       "🧰",
+       "職種[しょくしゅ]",
+       "jenis pekerjaan",
+       "Banyak jenis pekerjaan bekerja bersama di satu lokasi."
+      ],
+      [
+       "📋",
+       "施工[せこう]",
+       "pelaksanaan konstruksi",
+       "Mengerjakan bangunan sesuai rencana."
+      ],
+      [
+       "🏢",
+       "工事[こうじ]",
+       "pekerjaan konstruksi",
+       "Proyek yang sedang dikerjakan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "朝[あさ]は「おはようございます」と挨拶[あいさつ]します。",
+       "Pagi hari beri salam \"ohayou gozaimasu\"."
+      ],
+      [
+       "分[わ]からないことは先輩[せんぱい]に聞[き]いてください。",
+       "Kalau tidak paham, tanyakan ke senior."
+      ],
+      [
+       "職長[しょくちょう]の指示[しじ]に従[したが]ってください。",
+       "Ikuti arahan mandor."
+      ],
+      [
+       "現場[げんば]ではチームワークが大切[たいせつ]です。",
+       "Di lokasi, kerja sama tim itu penting."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan apel pagi (朝礼[ちょうれい])",
+     "langkah": [
+      [
+       "ラジオ体操[たいそう]",
+       "Senam radio"
+      ],
+      [
+       "安全[あんぜん]の指示[しじ]を聞[き]く",
+       "Dengarkan arahan keselamatan"
+      ],
+      [
+       "危険予知[きけんよち]と作業分担[さぎょうぶんたん]",
+       "Prediksi bahaya dan pembagian kerja"
+      ],
+      [
+       "体調[たいちょう]と保護具[ほごぐ]の確認[かくにん]",
+       "Cek kondisi tubuh dan APD"
+      ],
+      [
+       "「ご安全[あんぜん]に！」と言[い]って作業開始[さぎょうかいし]",
+       "Ucapkan \"goanzen ni!\" lalu mulai kerja"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "朝礼[ちょうれい]に集[あつ]まってください。",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Pulang sekarang",
+      "Berkumpul untuk apel pagi",
+      "Istirahat dulu"
+     ],
+     "benar": 1,
+     "jelas": "朝礼[ちょうれい] = apel pagi, 集[あつ]まる = berkumpul."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Salam di akhir apel pagi yang berarti \"semoga selamat\"?",
+     "pilihan": [
+      "ご安全[あんぜん]に",
+      "お先[さき]に失礼[しつれい]します",
+      "いただきます"
+     ],
+     "benar": 0,
+     "jelas": "ご安全[あんぜん]に dipakai untuk saling mendoakan keselamatan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kamu belum paham perintah mandor. Apa yang dilakukan?",
+     "pilihan": [
+      "Tanya sampai paham",
+      "Kira-kira saja lalu kerjakan",
+      "Diam dan pulang"
+     ],
+     "benar": 0,
+     "jelas": "Materi: ikuti arahan dan tanyakan bila belum paham."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "よく声[こえ]が出[で]ていました。明日[あした]は仕事[しごと]のルールを勉強[べんきょう]します。",
+     "id": "Suaramu sudah keluar. Besok kita belajar aturan kerja."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Aturan kerja dan jenjang karier",
+   "sumber": "bab1.json §2 \"Sistem Kenaikan Karier Konstruksi (Career Up)\"; bab2.json §1 \"Undang-Undang Ketenagakerjaan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "おはよう。昨日[きのう]の挨拶[あいさつ]は良[よ]かったです。今日[きょう]は働[はたら]く時間[じかん]とカードの話[はなし]です。",
+     "id": "Pagi. Salammu kemarin bagus. Hari ini soal jam kerja dan kartu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🪪",
+       "建設[けんせつ]キャリアアップ",
+       "sistem Career Up konstruksi",
+       "Mencatat pengalaman kerja dan kualifikasi."
+      ],
+      [
+       "⏰",
+       "労働時間[ろうどうじかん]",
+       "jam kerja",
+       "Maksimal 8 jam sehari, 40 jam seminggu."
+      ],
+      [
+       "🛌",
+       "休憩[きゅうけい]",
+       "istirahat",
+       "Wajib diberi bila kerja lebih dari 6 jam."
+      ],
+      [
+       "📅",
+       "休日[きゅうじつ]",
+       "hari libur",
+       "Minimal 1 hari libur tiap minggu."
+      ],
+      [
+       "🌙",
+       "時間外労働[じかんがいろうどう]",
+       "lembur",
+       "Kerja di luar jam resmi; upahnya ditambah."
+      ],
+      [
+       "🏖️",
+       "有給休暇[ゆうきゅうきゅうか]",
+       "cuti berbayar",
+       "10 hari setelah 6 bulan dengan kehadiran 80% ke atas."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "労働時間[ろうどうじかん]は一日[いちにち]8時間[じかん]、一週間[いっしゅうかん]40時間[じかん]までです。",
+       "Jam kerja maksimal 8 jam sehari, 40 jam seminggu."
+      ],
+      [
+       "6時間[じかん]を超[こ]える時[とき]は45分[ふん]以上[いじょう]休[やす]みます。",
+       "Lebih dari 6 jam: istirahat minimal 45 menit."
+      ],
+      [
+       "残業[ざんぎょう]は一[いっ]か月[げつ]45時間[じかん]、一年[いちねん]360時間[じかん]までです。",
+       "Lembur maksimal 45 jam sebulan, 360 jam setahun."
+      ],
+      [
+       "解雇[かいこ]は30日前[にちまえ]に知[し]らせます。",
+       "Pemutusan kerja diberitahukan 30 hari sebelumnya."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Jenjang kartu Career Up dari level 1 sampai 4",
+     "langkah": [
+      [
+       "レベル1：白[しろ]",
+       "Level 1: putih"
+      ],
+      [
+       "レベル2：青[あお]",
+       "Level 2: biru"
+      ],
+      [
+       "レベル3：銀[ぎん]",
+       "Level 3: perak"
+      ],
+      [
+       "レベル4：金[きん]",
+       "Level 4: emas"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "45分[ふん]休[やす]んでください。",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Istirahat 45 menit",
+      "Kerja 45 menit lagi",
+      "Lembur 45 jam"
+     ],
+     "benar": 0,
+     "jelas": "休[やす]む = istirahat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Berapa batas jam kerja legal sehari?",
+     "pilihan": [
+      "10時間[じかん]",
+      "8時間[じかん]",
+      "12時間[じかん]"
+     ],
+     "benar": 1,
+     "jelas": "Maksimal 8 jam sehari dan 40 jam seminggu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan cuti berbayar 10 hari pertama diberikan?",
+     "pilihan": [
+      "Setelah 6 bulan dengan kehadiran 80% ke atas",
+      "Hari pertama kerja",
+      "Setelah 3 tahun"
+     ],
+     "benar": 0,
+     "jelas": "Syaratnya 6 bulan kerja, kehadiran ≥ 80%."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "ルールを知[し]ると自分[じぶん]を守[まも]れます。明日[あした]は危[あぶ]ない時[とき]の声[こえ]を練習[れんしゅう]します。",
+     "id": "Tahu aturan berarti bisa melindungi diri. Besok latihan teriakan saat bahaya."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Salam darurat dan istilah lapangan",
+   "sumber": "bab4.json §1 \"Salam dan Panggilan Darurat\"; bab4.json §2 \"Istilah di Lokasi Konstruksi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "昨日[きのう]は時間[じかん]の話[はなし]でしたね。今日[きょう]は大[おお]きい声[こえ]と現場[げんば]の言葉[ことば]です。",
+     "id": "Kemarin soal waktu. Hari ini suara keras dan istilah lapangan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "✒️",
+       "墨出[すみだ]し",
+       "penandaan tinta",
+       "Membuat garis acuan di lokasi."
+      ],
+      [
+       "📏",
+       "基準墨[きじゅんずみ]",
+       "garis tinta referensi",
+       "Garis lurus acuan untuk membangun."
+      ],
+      [
+       "🎯",
+       "芯墨[しんずみ]",
+       "garis pusat",
+       "Garis yang melewati pusat dinding atau tiang."
+      ],
+      [
+       "🚧",
+       "遣[や]り方[かた]",
+       "yarikata",
+       "Pagar sementara agar garis dan tinggi acuan terlihat."
+      ],
+      [
+       "🧱",
+       "型枠[かたわく]",
+       "bekisting",
+       "Cetakan untuk menuang beton."
+      ],
+      [
+       "🪜",
+       "足場[あしば]",
+       "perancah",
+       "Tempat berpijak untuk kerja di ketinggian."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "危[あぶ]ない時[とき]は「危[あぶ]ない！」と叫[さけ]びます。",
+       "Saat bahaya, teriak \"abunai!\"."
+      ],
+      [
+       "仕事場[しごとば]では「お疲[つか]れ様[さま]です」と言[い]います。",
+       "Di tempat kerja ucapkan \"otsukaresama desu\"."
+      ],
+      [
+       "目上[めうえ]の人[ひと]に「ご苦労様[くろうさま]」は使[つか]いません。",
+       "Jangan pakai \"gokurousama\" kepada atasan."
+      ],
+      [
+       "先[さき]に帰[かえ]る時[とき]は「お先[さき]に失礼[しつれい]します」と言[い]います。",
+       "Saat pulang lebih dulu ucapkan \"osaki ni shitsurei shimasu\"."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "クレーンの下[した]に人[ひと]がいる！叫[さけ]べ！",
+     "ikon": "📢",
+     "jp": "危[あぶ]ない！",
+     "kali": 3
+    },
+    {
+     "t": "urut",
+     "judul": "Perintah mandor: tandai dulu, baru bangun",
+     "langkah": [
+      [
+       "墨出[すみだ]しをする",
+       "Lakukan penandaan tinta"
+      ],
+      [
+       "寸法[すんぽう]を確認[かくにん]する",
+       "Periksa ukuran"
+      ],
+      [
+       "型枠[かたわく]を建[た]てる",
+       "Dirikan bekisting"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "墨出[すみだ]しを手伝[てつだ]ってください。",
+     "tanya": "佐藤[さとう]さんは何[なに]をしてほしいですか？",
+     "pilihan": [
+      "Bantu membongkar",
+      "Bantu mengecat",
+      "Bantu penandaan tinta"
+     ],
+     "benar": 2,
+     "jelas": "墨出[すみだ]し = penandaan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "上[うえ]から物[もの]が落[お]ちそうです。何[なん]と言[い]いますか？",
+     "pilihan": [
+      "お疲[つか]れ様[さま]です",
+      "失礼[しつれい]します",
+      "危[あぶ]ない！"
+     ],
+     "benar": 2,
+     "jelas": "危[あぶ]ない = seruan darurat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Atasanmu selesai kerja. Salam yang tepat?",
+     "pilihan": [
+      "お疲[つか]れ様[さま]です",
+      "ご苦労様[くろうさま]です",
+      "おやすみなさい"
+     ],
+     "benar": 0,
+     "jelas": "ご苦労様[くろうさま] sebaiknya tidak dipakai untuk atasan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "声[こえ]は命[いのち]を守[まも]ります。明日[あした]は道具[どうぐ]の名前[なまえ]です。",
+     "id": "Suara melindungi nyawa. Besok nama-nama alat."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Alat umum (1): perkakas tangan",
+   "sumber": "bab5.json §2 \"Alat, Mesin, dan Material Umum\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は道具[どうぐ]です。私[わたし]が言[い]った道具[どうぐ]を取[と]ってください。",
+     "id": "Hari ini soal alat. Ambil alat yang saya sebut."
+    },
+    {
+     "t": "alat",
+     "daftar": [
       [
        "🔨",
        "金[かな]づち",
@@ -36,81 +448,2538 @@
       ],
       [
        "📏",
-       "巻[ま]き尺[じゃく]",
-       "meteran",
+       "コンベックス",
+       "meteran gulung",
        "Mengukur panjang."
       ],
       [
-       "🧤",
-       "軍手[ぐんて]",
-       "sarung tangan kerja",
-       "Melindungi tangan saat mengangkat."
+       "🔩",
+       "スパナ",
+       "kunci pas",
+       "Mengencangkan baut dan mur."
+      ],
+      [
+       "🗜️",
+       "ペンチ",
+       "tang",
+       "Menjepit dan memotong kawat."
+      ],
+      [
+       "🥄",
+       "剣[けん]スコップ",
+       "sekop ujung lancip",
+       "Menggali tanah."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "道具[どうぐ]は使[つか]う前[まえ]に点検[てんけん]します。",
+       "Periksa alat sebelum dipakai."
+      ],
+      [
+       "使[つか]った道具[どうぐ]は元[もと]の場所[ばしょ]に戻[もど]します。",
+       "Kembalikan alat ke tempat semula."
+      ],
+      [
+       "壊[こわ]れた道具[どうぐ]は使[つか]わないで報告[ほうこく]します。",
+       "Alat rusak jangan dipakai, laporkan."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Pilah perkakas menurut fungsinya",
+     "jp": "道具[どうぐ]を分[わ]けてください。",
+     "wadah": [
+      [
+       "切[き]る",
+       "memotong",
+       "#c4572f"
+      ],
+      [
+       "締[し]める",
+       "mengencangkan",
+       "#2c5aa0"
+      ],
+      [
+       "測[はか]る",
+       "mengukur",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "のこぎり",
+       "gergaji",
+       0
+      ],
+      [
+       "スパナ",
+       "kunci pas",
+       1
+      ],
+      [
+       "コンベックス",
+       "meteran",
+       2
+      ],
+      [
+       "ペンチ",
+       "tang",
+       0
+      ],
+      [
+       "レンチ",
+       "kunci inggris",
+       1
+      ],
+      [
+       "水平器[すいへいき]",
+       "waterpas",
+       2
       ]
      ]
     },
     {
      "t": "kuis",
      "jp": "金[かな]づちを取[と]ってください。",
-     "tanya": "Sato-san minta apa?",
+     "tanya": "佐藤[さとう]さんはどれが欲[ほ]しいですか？",
      "pilihan": [
       "Palu",
       "Gergaji",
       "Meteran"
      ],
      "benar": 0,
-     "jelas": "金づち = palu."
+     "jelas": "金[かな]づち = palu."
+    },
+    {
+     "t": "kuis",
+     "jp": "コンベックスを持[も]ってきて。",
+     "tanya": "佐藤[さとう]さんはどれが欲[ほ]しいですか？",
+     "pilihan": [
+      "Sekop",
+      "Tang",
+      "Meteran"
+     ],
+     "benar": 2,
+     "jelas": "コンベックス = meteran gulung."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Alat untuk mengencangkan baut?",
+     "pilihan": [
+      "のこぎり",
+      "スコップ",
+      "スパナ"
+     ],
+     "benar": 2,
+     "jelas": "スパナ = kunci pas."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "道具[どうぐ]の名前[なまえ]を覚[おぼ]えましたね。明日[あした]は保護具[ほごぐ]です。命[いのち]の話[はなし]ですよ。",
+     "id": "Nama alat sudah hafal. Besok APD. Ini soal nyawa."
     }
    ]
   },
   {
-   "n": 2,
-   "judul": "Aturan lokasi & kerja ringan",
+   "n": 5,
+   "judul": "APD dan bahaya fatal",
+   "sumber": "bab7.json §1 \"Kecelakaan Fatal dalam Pekerjaan Konstruksi\"",
    "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は真剣[しんけん]に聞[き]いてください。建設業[けんせつぎょう]で一番[いちばん]多[おお]い死亡事故[しぼうじこ]は墜落[ついらく]です。",
+     "id": "Hari ini dengar sungguh-sungguh. Kecelakaan fatal terbanyak di konstruksi adalah jatuh."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⛑️",
+       "ヘルメット",
+       "helm",
+       "Melindungi kepala."
+      ],
+      [
+       "🦺",
+       "フルハーネス",
+       "full harness",
+       "Sabuk pengaman seluruh tubuh untuk kerja di ketinggian."
+      ],
+      [
+       "👢",
+       "安全靴[あんぜんぐつ]",
+       "sepatu keselamatan",
+       "Melindungi kaki."
+      ],
+      [
+       "⚠️",
+       "墜落[ついらく]",
+       "jatuh dari ketinggian",
+       "Penyebab kematian terbanyak."
+      ],
+      [
+       "🚜",
+       "バックホウ",
+       "backhoe (ekskavator)",
+       "Jangan masuk area putar lengannya."
+      ],
+      [
+       "⚡",
+       "感電[かんでん]",
+       "sengatan listrik",
+       "Pastikan listrik padam sebelum bekerja."
+      ]
+     ]
+    },
     {
      "t": "aturan",
      "daftar": [
       [
-       "ヘルメットを必[かなら]ずかぶる",
-       "Helm wajib dipakai"
+       "吊[つ]り荷[に]の下[した]に入[はい]らないでください。",
+       "Jangan berada di bawah beban gantung."
       ],
       [
-       "指差[ゆびさ]し確認[かくにん]をする",
-       "Lakukan cek tunjuk-sebut"
+       "高[たか]い所[ところ]ではフルハーネスを使[つか]います。",
+       "Di tempat tinggi pakai full harness."
       ],
       [
-       "分[わ]からない時[とき]は聞[き]く",
-       "Kalau tidak paham, tanya"
+       "通路[つうろ]に物[もの]を置[お]かないでください。",
+       "Jangan letakkan barang di lorong."
+      ],
+      [
+       "決[き]められた通路[つうろ]を歩[ある]いてください。",
+       "Lewat jalur yang ditentukan."
       ]
      ]
     },
     {
      "t": "urut",
-     "judul": "Persiapan sebelum kerja",
+     "judul": "Pakai APD sebelum masuk lokasi",
+     "langkah": [
+      [
+       "作業服[さぎょうふく]を着[き]る",
+       "Pakai pakaian kerja"
+      ],
+      [
+       "安全靴[あんぜんぐつ]を履[は]く",
+       "Pakai sepatu keselamatan"
+      ],
+      [
+       "フルハーネスを着[つ]ける",
+       "Kenakan full harness"
+      ],
+      [
+       "ヘルメットをかぶり、あごひもを締[し]める",
+       "Pakai helm dan kencangkan tali dagu"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "吊[つ]り荷[に]の下[した]に入[はい]るな！",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Cepat angkat beban itu",
+      "Jangan masuk ke bawah beban gantung",
+      "Berdiri di bawah beban"
+     ],
+     "benar": 1,
+     "jelas": "入[はい]るな = jangan masuk."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Gambar: pekerja di atas bak dump truck tanpa menjaga keseimbangan. Bahaya utamanya?",
+     "pilihan": [
+      "感電[かんでん]",
+      "墜落[ついらく]・転落[てんらく]",
+      "酸欠[さんけつ]"
+     ],
+     "benar": 1,
+     "jelas": "Jatuh bisa terjadi dari tempat rendah seperti bak dump truck."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan tali pengait harness boleh dipindahkan?",
+     "pilihan": [
+      "Setelah kedua tali dilepas",
+      "Saat tali berikutnya sudah terpasang",
+      "Kapan saja"
+     ],
+     "benar": 1,
+     "jelas": "Ganti tali hanya saat tali berikutnya sudah terpasang."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]の話[はなし]は忘[わす]れないでください。明日[あした]は一緒[いっしょ]に危険予知[きけんよち]をします。",
+     "id": "Jangan lupakan hari ini. Besok kita latihan prediksi bahaya bersama."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "Kegiatan keselamatan: KY dan tunjuk-sebut",
+   "sumber": "bab7.json §2 \"Kegiatan Keselamatan di Lokasi Konstruksi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "昨日[きのう]は墜落[ついらく]の話[はなし]でした。今日[きょう]は危険[きけん]を先[さき]に見[み]つける練習[れんしゅう]です。",
+     "id": "Kemarin soal jatuh. Hari ini latihan menemukan bahaya lebih dulu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔍",
+       "危険予知[きけんよち]",
+       "KY (prediksi bahaya)",
+       "Mencari bahaya sebelum mulai kerja."
+      ],
+      [
+       "👉",
+       "指差呼称[ゆびさしこしょう]",
+       "tunjuk-sebut",
+       "Menunjuk sambil menyebut untuk memastikan."
+      ],
+      [
+       "🔧",
+       "点検[てんけん]",
+       "inspeksi",
+       "Dilakukan sebelum mulai bekerja."
+      ],
+      [
+       "🚶",
+       "パトロール",
+       "patroli",
+       "Berkeliling memeriksa keselamatan."
+      ],
+      [
+       "🥵",
+       "熱中症[ねっちゅうしょう]",
+       "sengatan panas",
+       "Cegah dengan istirahat, air, dan garam."
+      ],
+      [
+       "😷",
+       "防[ぼう]じんマスク",
+       "masker debu",
+       "Mencegah penyakit paru akibat debu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "作業[さぎょう]の前[まえ]に点検[てんけん]をします。",
+       "Lakukan inspeksi sebelum bekerja."
+      ],
+      [
+       "高[たか]さ6.75mを超[こ]える時[とき]はフルハーネスが必要[ひつよう]です。",
+       "Tinggi lebih dari 6,75 m wajib full harness."
+      ],
+      [
+       "回転[かいてん]する刃[は]の近[ちか]くで手袋[てぶくろ]をしないでください。",
+       "Jangan pakai sarung tangan dekat mata pisau berputar."
+      ],
+      [
+       "暑[あつ]い日[ひ]は水[みず]と塩[しお]をとってください。",
+       "Di hari panas minum air dan garam."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Siklus keselamatan harian (awal)",
      "langkah": [
       [
        "朝礼[ちょうれい]",
        "Apel pagi"
       ],
       [
-       "危険予知[きけんよち]",
-       "Mengenali bahaya"
+       "安全[あんぜん]ミーティング（KY）",
+       "Rapat keselamatan (KY)"
       ],
       [
-       "道具[どうぐ]の点検[てんけん]",
-       "Periksa alat"
+       "作業前点検[さぎょうまえてんけん]",
+       "Inspeksi sebelum kerja"
       ],
       [
-       "作業開始[さぎょうかいし]",
-       "Mulai kerja"
+       "作業中[さぎょうちゅう]の指導[しどう]・監督[かんとく]",
+       "Bimbingan dan pengawasan"
+      ],
+      [
+       "安全巡回[あんぜんじゅんかい]",
+       "Patroli keselamatan"
       ]
      ]
     },
     {
      "t": "tahan",
-     "judul": "Angkat kayu",
-     "ikon": "🪵",
-     "jp": "腰[こし]を落[お]として持[も]ち上[あ]げます。",
+     "judul": "KY: temukan 3 bahaya, tunjuk dan sebut tiap bahaya",
+     "ikon": "👉",
+     "jp": "足元[あしもと]よし！",
      "kali": 3
+    },
+    {
+     "t": "kuis",
+     "jp": "指差呼称[ゆびさしこしょう]で確認[かくにん]してください。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Istirahat dulu",
+      "Pastikan dengan tunjuk-sebut",
+      "Ambil air minum"
+     ],
+     "benar": 1,
+     "jelas": "指差呼称[ゆびさしこしょう] = tunjuk dan sebut."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Memakai gergaji bundar. Yang benar?",
+     "pilihan": [
+      "Tidak memakai sarung tangan kerja",
+      "Memakai sarung tangan kain",
+      "Memakai dua sarung tangan"
+     ],
+     "benar": 0,
+     "jelas": "Sarung tangan bisa tersangkut mata pisau berputar."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Di konstruksi, full harness dianjurkan dipakai sejak tinggi berapa?",
+     "pilihan": [
+      "2m",
+      "5m",
+      "10m"
+     ],
+     "benar": 1,
+     "jelas": "Wajib > 6,75 m; di konstruksi dipakai sejak > 5 m."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "三[みっ]つとも見[み]つけましたね。少[すこ]し安心[あんしん]しました。明日[あした]は体[からだ]を動[うご]かします。",
+     "id": "Ketiganya ketemu. Saya agak tenang. Besok kita gerak badan."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Kerja ringan: rapikan lokasi dan pilah limbah",
+   "sumber": "bab2.json §3 \"Hukum Lingkungan: Limbah, Daur Ulang, Udara, Bising, Air\"; bab6.json §1 \"Hal Umum di Lokasi Konstruksi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]から少[すこ]し仕事[しごと]を任[まか]せます。材木[ざいもく]を運[はこ]んで、ごみを分[わ]けてください。",
+     "id": "Mulai hari ini saya percayakan sedikit kerja. Angkut kayu dan pilah sampah."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🪵",
+       "木材[もくざい]",
+       "kayu",
+       "Dipilah terpisah agar bisa didaur ulang."
+      ],
+      [
+       "🗑️",
+       "廃棄物[はいきぶつ]",
+       "limbah",
+       "Ditangani sesuai lembar manifest."
+      ],
+      [
+       "🧾",
+       "マニフェスト",
+       "manifest limbah",
+       "Lembar kontrol limbah dari kontraktor utama."
+      ],
+      [
+       "♻️",
+       "再利用[さいりよう]",
+       "pakai ulang",
+       "Tujuan memilah limbah."
+      ],
+      [
+       "🔊",
+       "騒音[そうおん]",
+       "kebisingan",
+       "Dibatasi undang-undang."
+      ],
+      [
+       "📳",
+       "振動[しんどう]",
+       "getaran",
+       "Juga dibatasi di lokasi konstruksi."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "廃棄物[はいきぶつ]は種類[しゅるい]ごとに分別[ぶんべつ]します。",
+       "Pilah limbah menurut bahan."
+      ],
+      [
+       "決[き]められた場所[ばしょ]に置[お]いてください。",
+       "Simpan di tempat yang ditentukan."
+      ],
+      [
+       "重[おも]い物[もの]は腰[こし]を落[お]として持[も]ちます。",
+       "Angkat barang berat dengan menurunkan pinggang."
+      ],
+      [
+       "汚[よご]れた水[みず]をそのまま川[かわ]に流[なが]してはいけません。",
+       "Air kotor tidak boleh langsung dibuang ke sungai."
+      ]
+     ]
+    },
+    {
+     "t": "3d-angkat",
+     "judul": "Angkat kayu ke tempat penyimpanan",
+     "jp": "木材[もくざい]をあそこへ運[はこ]んでください。",
+     "bentuk": "kayu",
+     "benda": [
+      [
+       "木材[もくざい]",
+       "kayu"
+      ],
+      [
+       "木材[もくざい]",
+       "kayu"
+      ],
+      [
+       "木材[もくざい]",
+       "kayu"
+      ]
+     ],
+     "tujuan": [
+      "置[お]き場[ば]",
+      "tempat penyimpanan"
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Pilah sisa bahan",
+     "jp": "ごみを分別[ぶんべつ]してください。",
+     "wadah": [
+      [
+       "木[き]くず",
+       "sisa kayu",
+       "#a86f3e"
+      ],
+      [
+       "金属[きんぞく]くず",
+       "sisa logam",
+       "#6b7280"
+      ],
+      [
+       "コンクリートがら",
+       "bongkahan beton",
+       "#8a8f96"
+      ]
+     ],
+     "benda": [
+      [
+       "木材[もくざい]の端[はし]",
+       "potongan kayu",
+       0
+      ],
+      [
+       "鉄筋[てっきん]の切[き]れ端[はし]",
+       "potongan besi tulangan",
+       1
+      ],
+      [
+       "コンクリートのかたまり",
+       "bongkahan beton",
+       2
+      ],
+      [
+       "古[ふる]い釘[くぎ]",
+       "paku bekas",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "木材[もくざい]を片付[かたづ]けてください。",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Rapikan kayu",
+      "Potong kayu",
+      "Bakar kayu"
+     ],
+     "benar": 0,
+     "jelas": "片付[かたづ]ける = membereskan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Siapa yang wajib membuat manifest limbah?",
+     "pilihan": [
+      "見学者[けんがくしゃ]",
+      "近所[きんじょ]の人[ひと]",
+      "元請[もとう]け（kontraktor utama）"
+     ],
+     "benar": 2,
+     "jelas": "UU Pembuangan Limbah: kontraktor utama."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sisa bahan di lokasi harus diapakan?",
+     "pilihan": [
+      "Dicampur dalam satu wadah",
+      "Dipilah menurut bahan di tempat yang ditentukan",
+      "Dikubur di lokasi"
+     ],
+     "benar": 1,
+     "jelas": "Agar bisa didaur ulang dan dipakai ulang."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "きれいになりました。現場[げんば]がきれいだと事故[じこ]も減[へ]ります。明日[あした]は仕事[しごと]の種類[しゅるい]を話[はな]します。",
+     "id": "Sudah bersih. Lokasi bersih mengurangi kecelakaan. Besok kita bahas jenis pekerjaan."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Jenis pekerjaan dan izin kerja",
+   "sumber": "bab3.json §1 \"Jenis Pekerjaan Konstruksi\"; bab3.json §5 \"Kualifikasi yang Diperlukan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "ここまでよく頑張[がんば]りました。今日[きょう]は工事[こうじ]の種類[しゅるい]と資格[しかく]です。",
+     "id": "Sejauh ini bagus. Hari ini jenis pekerjaan dan kualifikasi."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌊",
+       "ダム",
+       "bendungan",
+       "Mengendalikan banjir dan memanfaatkan air."
+      ],
+      [
+       "🛣️",
+       "道路[どうろ]",
+       "jalan raya",
+       "Perkerasan aspal atau semen, rambu, marka."
+      ],
+      [
+       "🚇",
+       "トンネル",
+       "terowongan",
+       "Ada jenis gunung, terbuka, perisai, dan propulsi."
+      ],
+      [
+       "🌉",
+       "橋梁[きょうりょう]",
+       "jembatan",
+       "Dibangun: fondasi dulu, lalu badan jembatan."
+      ],
+      [
+       "📜",
+       "免許[めんきょ]",
+       "izin (lisensi nasional)",
+       "Sebagian pekerjaan wajib punya lisensi."
+      ],
+      [
+       "🎓",
+       "技能講習[ぎのうこうしゅう]",
+       "pelatihan keterampilan",
+       "Diadakan lembaga terdaftar."
+      ],
+      [
+       "📘",
+       "特別教育[とくべつきょういく]",
+       "pendidikan khusus",
+       "Jenis kualifikasi ketiga."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "資格[しかく]がなければできない作業[さぎょう]があります。",
+       "Ada pekerjaan yang tidak boleh tanpa kualifikasi."
+      ],
+      [
+       "危[あぶ]ない作業[さぎょう]には作業主任者[さぎょうしゅにんしゃ]が必要[ひつよう]です。",
+       "Pekerjaan yang diatur UU perlu kepala operasi pengawas."
+      ],
+      [
+       "分[わ]からない作業[さぎょう]は勝手[かって]に始[はじ]めません。",
+       "Pekerjaan yang belum dipahami jangan dimulai sendiri."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Dua tahap membangun jembatan lalu membukanya",
+     "langkah": [
+      [
+       "下部工事[かぶこうじ]（基礎[きそ]）",
+       "Konstruksi bawah (fondasi)"
+      ],
+      [
+       "上部工事[じょうぶこうじ]（橋[はし]の本体[ほんたい]）",
+       "Konstruksi atas (badan jembatan)"
+      ],
+      [
+       "通行開始[つうこうかいし]",
+       "Mulai dilalui"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "資格[しかく]を持[も]っていますか。",
+     "tanya": "佐藤[さとう]さんは何[なに]を聞[き]いていますか？",
+     "pilihan": [
+      "Apakah kamu sudah makan",
+      "Apakah kamu punya kualifikasi",
+      "Apakah kamu capek"
+     ],
+     "benar": 1,
+     "jelas": "資格[しかく] = kualifikasi."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tiga jenis kualifikasi menurut UU K3 adalah?",
+     "pilihan": [
+      "白[しろ]・青[あお]・金[きん]",
+      "朝礼[ちょうれい]・点検[てんけん]・巡回[じゅんかい]",
+      "免許[めんきょ]・技能講習[ぎのうこうしゅう]・特別教育[とくべつきょういく]"
+     ],
+     "benar": 2,
+     "jelas": "Izin nasional, pelatihan keterampilan, pendidikan khusus."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Dua tujuan bendungan?",
+     "pilihan": [
+      "Parkir dan taman",
+      "Lampu jalan dan rambu",
+      "Pengendalian banjir dan pemanfaatan air"
+     ],
+     "benar": 2,
+     "jelas": "Sumber: bendungan punya dua tujuan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "資格[しかく]は君[きみ]の力[ちから]になります。明日[あした]は測[はか]る仕事[しごと]です。",
+     "id": "Kualifikasi menjadi kekuatanmu. Besok kerja mengukur."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Alat ukur",
+   "sumber": "bab5.json §1 \"Alat dan Material Khusus per Pekerjaan\"; bab5.json §2 \"Alat, Mesin, dan Material Umum\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は長[なが]さと水平[すいへい]を測[はか]ります。数字[すうじ]は日本語[にほんご]で言[い]ってください。",
+     "id": "Hari ini mengukur panjang dan kedataran. Sebut angka dalam bahasa Jepang."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📏",
+       "コンベックス",
+       "meteran gulung",
+       "Mengukur panjang."
+      ],
+      [
+       "🫧",
+       "水平器[すいへいき]",
+       "waterpas",
+       "Memeriksa apakah permukaan datar."
+      ],
+      [
+       "🔭",
+       "レベル",
+       "level (alat ukur tinggi)",
+       "Mengukur beda tinggi."
+      ],
+      [
+       "📐",
+       "オートレベル",
+       "auto level",
+       "Alat ukur untuk memeriksa ketinggian."
+      ],
+      [
+       "🎯",
+       "下[さ]げ振[ふ]り",
+       "bandul lot",
+       "Memeriksa tegak lurus."
+      ],
+      [
+       "🖋️",
+       "墨[すみ]つぼ",
+       "pot tinta",
+       "Menarik garis tinta lurus."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "測[はか]った数字[すうじ]はすぐに記録[きろく]します。",
+       "Catat hasil ukur segera."
+      ],
+      [
+       "測[はか]る前[まえ]に器具[きぐ]を点検[てんけん]します。",
+       "Periksa alat ukur sebelum dipakai."
+      ],
+      [
+       "分[わ]からない寸法[すんぽう]は確認[かくにん]します。",
+       "Ukuran yang tidak jelas harus dikonfirmasi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan mengukur dan menandai",
+     "langkah": [
+      [
+       "器具[きぐ]を点検[てんけん]する",
+       "Periksa alat"
+      ],
+      [
+       "長[なが]さを測[はか]る",
+       "Ukur panjang"
+      ],
+      [
+       "印[しるし]をつける",
+       "Beri tanda"
+      ],
+      [
+       "読[よ]み上[あ]げて確認[かくにん]する",
+       "Bacakan untuk konfirmasi"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "ゼロを合[あ]わせてメモリを読[よ]む",
+     "ikon": "📏",
+     "jp": "三百[さんびゃく]ミリ、よし！",
+     "kali": 2
+    },
+    {
+     "t": "kuis",
+     "jp": "八百[はっぴゃく]ミリで切[き]ってください。",
+     "tanya": "佐藤[さとう]さんが言[い]った長[なが]さは？",
+     "pilihan": [
+      "800 mm",
+      "600 mm",
+      "300 mm"
+     ],
+     "benar": 0,
+     "jelas": "八百[はっぴゃく] = はっぴゃく = 800."
+    },
+    {
+     "t": "kuis",
+     "tanya": "床[ゆか]が平[たい]らか調[しら]べる道具[どうぐ]は？",
+     "pilihan": [
+      "水平器[すいへいき]",
+      "のこぎり",
+      "ペンチ"
+     ],
+     "benar": 0,
+     "jelas": "水平器[すいへいき] = waterpas."
+    },
+    {
+     "t": "kuis",
+     "jp": "下[さ]げ振[ふ]りで確認[かくにん]して。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Cek tegak lurus dengan bandul lot",
+      "Potong dengan gergaji",
+      "Pukul dengan palu"
+     ],
+     "benar": 0,
+     "jelas": "下[さ]げ振[ふ]り = bandul lot."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "数字[すうじ]がはっきり言[い]えましたね。明日[あした]は仕事[しごと]ごとの機械[きかい]です。",
+     "id": "Angkanya sudah jelas. Besok mesin khusus tiap pekerjaan."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Alat dan material khusus per pekerjaan",
+   "sumber": "bab5.json §1 \"Alat dan Material Khusus per Pekerjaan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は大[おお]きい機械[きかい]の名前[なまえ]です。どの仕事[しごと]で使[つか]うか覚[おぼ]えてください。",
+     "id": "Hari ini nama mesin besar. Ingat dipakai di pekerjaan apa."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🏗️",
+       "クレーン",
+       "crane",
+       "Mengangkat dan memindahkan beban."
+      ],
+      [
+       "🚜",
+       "バックホウ",
+       "backhoe",
+       "Menggali dan memuat dengan boom, arm, bucket."
+      ],
+      [
+       "⛏️",
+       "掘進機[くっしんき]",
+       "mesin bor terowongan",
+       "Menggali maju untuk terowongan."
+      ],
+      [
+       "🔩",
+       "ジャッキ",
+       "dongkrak",
+       "Mendorong atau mengangkat beban berat."
+      ],
+      [
+       "⚙️",
+       "装置[そうち]",
+       "perangkat",
+       "Alat bantu kerja mesin."
+      ],
+      [
+       "🔗",
+       "継手[つぎて]",
+       "sambungan",
+       "Menyambung dua bagian, misalnya tulangan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "建設機械[けんせつきかい]は目的以外[もくてきいがい]に使[つか]いません。",
+       "Mesin konstruksi hanya untuk tujuannya."
+      ],
+      [
+       "機械[きかい]の旋回範囲[せんかいはんい]に入[はい]らないでください。",
+       "Jangan masuk area putar mesin."
+      ],
+      [
+       "使[つか]う前[まえ]に機械[きかい]を点検[てんけん]します。",
+       "Periksa mesin sebelum dipakai."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Cocokkan alat dengan pekerjaannya",
+     "jp": "仕事[しごと]に合[あ]う場所[ばしょ]へ置[お]いて。",
+     "wadah": [
+      [
+       "鉄筋[てっきん]",
+       "pekerjaan tulangan",
+       "#7a4a32"
+      ],
+      [
+       "土[つち]の仕事[しごと]",
+       "pekerjaan tanah",
+       "#a86f3e"
+      ],
+      [
+       "コンクリート",
+       "pekerjaan beton",
+       "#8a8f96"
+      ]
+     ],
+     "benda": [
+      [
+       "結束線[けっそくせん]",
+       "kawat ikat",
+       0
+      ],
+      [
+       "スコップ",
+       "sekop",
+       1
+      ],
+      [
+       "バイブレーター",
+       "vibrator beton",
+       2
+      ],
+      [
+       "ランマ",
+       "rammer pemadat",
+       1
+      ],
+      [
+       "圧送車[あっそうしゃ]",
+       "truk pompa beton",
+       2
+      ],
+      [
+       "継手[つぎて]",
+       "sambungan tulangan",
+       0
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "ジャッキを持[も]ってきてください。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Bawakan cat",
+      "Bawakan pipa",
+      "Bawakan dongkrak"
+     ],
+     "benar": 2,
+     "jelas": "ジャッキ = dongkrak."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mesin untuk mengangkat beban di gedung tinggi?",
+     "pilihan": [
+      "ランマ",
+      "ミキサー",
+      "タワークレーン"
+     ],
+     "benar": 2,
+     "jelas": "Tower crane untuk gedung tinggi."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Perancah jenis pengikat baji dirakit dengan apa?",
+     "pilihan": [
+      "Mesin las",
+      "Satu palu",
+      "Lem"
+     ],
+     "benar": 1,
+     "jelas": "Dirakit dan dibongkar dengan satu palu."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "機械[きかい]は便利[べんり]ですが危[あぶ]ないです。明日[あした]は土[つち]の仕事[しごと]を始[はじ]めます。",
+     "id": "Mesin membantu tapi berbahaya. Besok mulai pekerjaan tanah."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Pekerjaan tanah",
+   "sumber": "bab3.json §2 \"Pekerjaan Khusus Utama: Tanah sampai Perancah\"; bab6.json §2 \"Pelaksanaan: Tanah sampai Tiang Pancang\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は土[つち]を掘[ほ]ります。深[ふか]い所[ところ]は崩[くず]れるので気[き]をつけて。",
+     "id": "Hari ini menggali tanah. Galian dalam bisa longsor, hati-hati."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⛏️",
+       "掘削[くっさく]",
+       "penggalian",
+       "Menggali tanah."
+      ],
+      [
+       "🟫",
+       "盛土[もりど]",
+       "penimbunan",
+       "Menambah tanah membentuk permukaan."
+      ],
+      [
+       "↩️",
+       "埋[う]め戻[もど]し",
+       "urug kembali",
+       "Memasukkan tanah kembali ke galian."
+      ],
+      [
+       "🔨",
+       "締固[しめかた]め",
+       "pemadatan",
+       "Memadatkan tanah agar kuat."
+      ],
+      [
+       "🧱",
+       "土留[どど]め",
+       "penahan tanah",
+       "Menahan dinding galian agar tidak longsor."
+      ],
+      [
+       "⛰️",
+       "法面[のりめん]",
+       "lereng",
+       "Permukaan miring hasil gali atau timbun."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "1.5m以上[いじょう]掘[ほ]る時[とき]は土留[どど]めをします。",
+       "Galian 1,5 m ke atas diberi penahan tanah."
+      ],
+      [
+       "重機[じゅうき]の近[ちか]くで作業[さぎょう]する時[とき]は誘導員[ゆうどういん]を置[お]きます。",
+       "Bekerja dekat alat berat harus ada pemandu."
+      ],
+      [
+       "マンホールでは酸欠[さんけつ]に注意[ちゅうい]します。",
+       "Di manhole waspada kekurangan oksigen."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "スコップで土[つち]を掘[ほ]る",
+     "ikon": "⛏️",
+     "jp": "腰[こし]を入[い]れて掘[ほ]ります。",
+     "kali": 3
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan gali sampai urug",
+     "langkah": [
+      [
+       "墨出[すみだ]し",
+       "Penandaan"
+      ],
+      [
+       "掘削[くっさく]",
+       "Penggalian"
+      ],
+      [
+       "基礎[きそ]をつくる",
+       "Buat fondasi"
+      ],
+      [
+       "埋[う]め戻[もど]し",
+       "Urug kembali"
+      ],
+      [
+       "締固[しめかた]め",
+       "Pemadatan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "ここを埋[う]め戻[もど]してください。",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Gali lebih dalam di sini",
+      "Urug kembali di sini",
+      "Siram di sini"
+     ],
+     "benar": 1,
+     "jelas": "埋[う]め戻[もど]す = menimbun kembali."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Galian sedalam 2 m. Apa yang diperlukan?",
+     "pilihan": [
+      "Payung",
+      "Tidak perlu apa-apa",
+      "土留[どど]め（penahan tanah）"
+     ],
+     "benar": 2,
+     "jelas": "Galian ≥ 1,5 m pada prinsipnya diberi penahan tanah."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bahaya di dalam manhole selain gas hidrogen sulfida?",
+     "pilihan": [
+      "熱中症[ねっちゅうしょう]だけ",
+      "酸欠[さんけつ]（kekurangan oksigen）",
+      "騒音[そうおん]"
+     ],
+     "benar": 1,
+     "jelas": "Penolong tanpa respirator juga bisa jadi korban."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "いい腰[こし]の入[い]れ方[かた]でした。明日[あした]は基礎[きそ]の下[した]、杭[くい]の仕事[しごと]です。",
+     "id": "Posisi badanmu bagus. Besok kerja tiang di bawah fondasi."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Tiang pancang dan pondasi",
+   "sumber": "bab6.json §2 \"Pelaksanaan: Tanah sampai Tiang Pancang\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "建物[たてもの]は基礎[きそ]が大事[だいじ]です。今日[きょう]は重機[じゅうき]と合図[あいず]をよく見[み]てください。",
+     "id": "Bangunan bergantung pada fondasi. Hari ini perhatikan alat berat dan isyarat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🏛️",
+       "基礎[きそ]",
+       "fondasi",
+       "Bagian bawah yang menopang bangunan."
+      ],
+      [
+       "📌",
+       "杭[くい]",
+       "tiang pancang",
+       "Ditanam agar fondasi kuat."
+      ],
+      [
+       "🚜",
+       "重機[じゅうき]",
+       "alat berat",
+       "Jaga jarak aman darinya."
+      ],
+      [
+       "🙋",
+       "合図[あいず]",
+       "isyarat",
+       "Dipakai operator dan pemandu untuk berkomunikasi."
+      ],
+      [
+       "🧍",
+       "誘導員[ゆうどういん]",
+       "petugas pemandu",
+       "Memberi aba-aba kepada operator."
+      ],
+      [
+       "🧱",
+       "打設[だせつ]",
+       "pengecoran",
+       "Menuang beton ke tempatnya."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "合図[あいず]をする人[ひと]は一人[ひとり]に決[き]めます。",
+       "Pemberi isyarat ditetapkan satu orang."
+      ],
+      [
+       "重機[じゅうき]に近[ちか]づく時[とき]は合図[あいず]してから行[い]きます。",
+       "Beri isyarat dulu sebelum mendekati alat berat."
+      ],
+      [
+       "吊[つ]り荷[に]の下[した]に入[はい]らないでください。",
+       "Jangan berada di bawah beban gantung."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan pekerjaan tiang pancang",
+     "langkah": [
+      [
+       "墨出[すみだ]しで位置[いち]を決[き]める",
+       "Tentukan posisi dengan penandaan"
+      ],
+      [
+       "機械[きかい]を点検[てんけん]する",
+       "Periksa mesin"
+      ],
+      [
+       "合図[あいず]を確認[かくにん]する",
+       "Pastikan isyarat"
+      ],
+      [
+       "杭[くい]を打[う]つ",
+       "Pancang tiang"
+      ],
+      [
+       "コンクリートを打設[だせつ]する",
+       "Cor beton"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "重機[じゅうき]から離[はな]れて「ストップ」の合図[あいず]を出[だ]す",
+     "ikon": "✋",
+     "jp": "ストップ！",
+     "kali": 2
+    },
+    {
+     "t": "kuis",
+     "jp": "重機[じゅうき]から離[はな]れてください。",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Naik ke alat berat",
+      "Menjauh dari alat berat",
+      "Dorong alat berat"
+     ],
+     "benar": 1,
+     "jelas": "離[はな]れる = menjauh."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pemandu berteriak「ストップ」. Yang benar?",
+     "pilihan": [
+      "Segera berhenti",
+      "Selesaikan dulu satu gerakan",
+      "Percepat"
+     ],
+     "benar": 0,
+     "jelas": "Isyarat berhenti diikuti segera."
+    },
+    {
+     "t": "kuis",
+     "jp": "今日[きょう]は基礎[きそ]の打設[だせつ]をします。",
+     "tanya": "佐藤[さとう]さんは何[なに]の話[はなし]をしていますか？",
+     "pilihan": [
+      "Pembongkaran atap",
+      "Pengecatan dinding",
+      "Pengecoran fondasi"
+     ],
+     "benar": 2,
+     "jelas": "基礎[きそ] = fondasi, 打設[だせつ] = pengecoran."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "合図[あいず]が分[わ]かると安心[あんしん]して任[まか]せられます。明日[あした]は足場[あしば]を組[く]みます。",
+     "id": "Kalau paham isyarat, saya bisa percaya. Besok merakit perancah."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Perancah (足場[あしば])",
+   "sumber": "bab3.json §2 \"Pekerjaan Khusus Utama: Tanah sampai Perancah\"; bab6.json §3 \"Pelaksanaan: Perancah sampai Pembongkaran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は足場[あしば]です。順番[じゅんばん]を間違[まちが]えると倒[たお]れます。一[ひと]つずつ行[い]きましょう。",
+     "id": "Hari ini perancah. Salah urutan bisa roboh. Satu per satu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⬜",
+       "敷板[しきいた]",
+       "papan alas",
+       "Alas di tanah di bawah kaki perancah."
+      ],
+      [
+       "📍",
+       "建地[たてじ]",
+       "tiang tegak perancah",
+       "Dipasang tegak lurus."
+      ],
+      [
+       "➖",
+       "布[ぬの]",
+       "batang horizontal",
+       "Dipasang siku terhadap tiang."
+      ],
+      [
+       "✖️",
+       "筋交[すじか]い",
+       "bresing diagonal",
+       "Menjaga perancah tetap tegak dan datar."
+      ],
+      [
+       "🖐️",
+       "手[て]すり",
+       "pegangan pengaman",
+       "Mencegah orang jatuh."
+      ],
+      [
+       "📗",
+       "幅木[はばき]",
+       "papan tepi",
+       "Mencegah alat jatuh."
+      ],
+      [
+       "🔗",
+       "壁[かべ]つなぎ",
+       "pengikat ke dinding",
+       "Agar perancah tidak roboh."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "足場[あしば]の地盤[じばん]はしっかり締[し]め固[かた]めます。",
+       "Tanah dasar perancah dipadatkan kuat."
+      ],
+      [
+       "建地[たてじ]は垂直[すいちょく]に立[た]てます。",
+       "Tiang didirikan tegak lurus."
+      ],
+      [
+       "高[たか]い所[ところ]では手[て]すりによじ登[のぼ]ってはいけません。",
+       "Di anjungan tinggi jangan memanjat pegangan."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Rakit perancah berurutan",
+     "jp": "足場[あしば]を組[く]み立[た]ててください。",
+     "bentuk": "perancah",
+     "bagian": [
+      [
+       "敷板[しきいた]とベース金具[かなぐ]",
+       "papan alas dan dudukan"
+      ],
+      [
+       "建地[たてじ]",
+       "tiang tegak"
+      ],
+      [
+       "布[ぬの]",
+       "batang horizontal"
+      ],
+      [
+       "筋交[すじか]い",
+       "bresing diagonal"
+      ],
+      [
+       "作業床[さぎょうゆか]",
+       "lantai kerja"
+      ],
+      [
+       "手[て]すり",
+       "pegangan"
+      ],
+      [
+       "幅木[はばき]",
+       "papan tepi"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "フックをかけて安全帯[あんぜんたい]を確認[かくにん]する",
+     "ikon": "🪝",
+     "jp": "フックよし！",
+     "kali": 2
+    },
+    {
+     "t": "kuis",
+     "jp": "筋交[すじか]いを取[と]り付[つ]けてください。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Lepas pegangan",
+      "Pasang bresing diagonal",
+      "Pasang ubin"
+     ],
+     "benar": 1,
+     "jelas": "筋交[すじか]い = bresing."
+    },
+    {
+     "t": "kuis",
+     "tanya": "道具[どうぐ]が下[した]に落[お]ちないための部材[ぶざい]は？",
+     "pilihan": [
+      "幅木[はばき]",
+      "敷板[しきいた]",
+      "建地[たてじ]"
+     ],
+     "benar": 0,
+     "jelas": "幅木[はばき] mencegah alat jatuh."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Agar perancah tidak roboh, diikat ke bangunan dengan?",
+     "pilihan": [
+      "ロープだけ",
+      "壁[かべ]つなぎ",
+      "テープ"
+     ],
+     "benar": 1,
+     "jelas": "壁[かべ]つなぎ = pengikat ke dinding."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "まっすぐ立[た]ちましたね。初日[しょにち]の君[きみ]とは違[ちが]います。明日[あした]は鉄筋[てっきん]です。",
+     "id": "Berdirinya lurus. Beda dengan kamu di hari pertama. Besok tulangan."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Tulangan, bekisting, beton",
+   "sumber": "bab3.json §2 \"Pekerjaan Khusus Utama: Tanah sampai Perancah\"; bab3.json §3 \"Pekerjaan Khusus Utama: Rangka Baja sampai Atap\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は鉄筋[てっきん]を並[なら]べて結[むす]びます。その後[あと]で型枠[かたわく]とコンクリートです。",
+     "id": "Hari ini susun dan ikat tulangan. Lalu bekisting dan beton."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "〰️",
+       "鉄筋[てっきん]",
+       "besi tulangan",
+       "Membuat beton kuat terhadap tarikan."
+      ],
+      [
+       "🪢",
+       "結束[けっそく]",
+       "pengikatan",
+       "Mengikat silangan tulangan."
+      ],
+      [
+       "📐",
+       "配筋[はいきん]",
+       "pemasangan tulangan",
+       "Menata tulangan dengan jarak yang benar."
+      ],
+      [
+       "🧱",
+       "型枠[かたわく]",
+       "bekisting",
+       "Cetakan beton."
+      ],
+      [
+       "🏗️",
+       "支保工[しほこう]",
+       "penyangga",
+       "Menopang bekisting."
+      ],
+      [
+       "🪣",
+       "打設[だせつ]",
+       "pengecoran",
+       "Menuang beton ke bekisting."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "コンクリートは引[ひ]っ張[ぱ]る力[ちから]に弱[よわ]いので、鉄筋[てっきん]を入[い]れます。",
+       "Beton lemah terhadap tarikan, maka diberi tulangan."
+      ],
+      [
+       "鉄筋[てっきん]の間隔[かんかく]を正[ただ]しくします。",
+       "Jarak antar tulangan harus benar."
+      ],
+      [
+       "決[き]められた太[ふと]さの鉄筋[てっきん]を使[つか]います。",
+       "Pakai tulangan dengan diameter yang ditentukan."
+      ],
+      [
+       "「かぶり」の厚[あつ]さを守[まも]ります。",
+       "Jaga tebal selimut beton (kaburi)."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Ikat tulangan lalu cor",
+     "jp": "鉄筋[てっきん]を組[く]んでください。",
+     "bentuk": "tulangan",
+     "bagian": [
+      [
+       "捨[す]てコンクリート",
+       "beton lantai kerja"
+      ],
+      [
+       "スペーサー",
+       "ganjal jarak"
+      ],
+      [
+       "下[した]の鉄筋[てっきん]",
+       "tulangan arah pertama"
+      ],
+      [
+       "交差[こうさ]する鉄筋[てっきん]",
+       "tulangan arah silang"
+      ],
+      [
+       "結束[けっそく]",
+       "ikat silangan"
+      ],
+      [
+       "型枠[かたわく]",
+       "bekisting"
+      ],
+      [
+       "コンクリート打設[だせつ]",
+       "pengecoran"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "鉄筋[てっきん]を結束[けっそく]してください。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Potong tulangan",
+      "Cat tulangan",
+      "Ikat tulangan"
+     ],
+     "benar": 2,
+     "jelas": "結束[けっそく] = mengikat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "コンクリートの中[なか]に鉄筋[てっきん]を入[い]れるのはなぜ？",
+     "pilihan": [
+      "軽[かる]くするため",
+      "引[ひ]っ張[ぱ]りに強[つよ]くするため",
+      "色[いろ]をつけるため"
+     ],
+     "benar": 1,
+     "jelas": "Tulangan menutupi kelemahan beton terhadap tarikan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Urutan fondasi yang benar?",
+     "pilihan": [
+      "打設[だせつ] → 配筋[はいきん] → 型枠[かたわく]",
+      "配筋[はいきん] → 型枠[かたわく] → コンクリート打設[だせつ]",
+      "型枠[かたわく] → 打設[だせつ] → 配筋[はいきん]"
+     ],
+     "benar": 1,
+     "jelas": "Materi: tulangan, bekisting, lalu cor."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "結[むす]び目[め]がしっかりしています。明日[あした]は鉄骨[てっこつ]を吊[つ]り上[あ]げます。",
+     "id": "Ikatanmu kuat. Besok mengangkat rangka baja."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Rangka baja sampai atap",
+   "sumber": "bab3.json §3 \"Pekerjaan Khusus Utama: Rangka Baja sampai Atap\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は鉄骨[てっこつ]です。荷物[にもつ]が上[あ]がる時[とき]は近[ちか]づかないでください。",
+     "id": "Hari ini rangka baja. Saat beban naik, jangan mendekat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🏗️",
+       "鉄骨[てっこつ]",
+       "rangka baja",
+       "Tiang dan balok baja pembentuk rangka."
+      ],
+      [
+       "🔩",
+       "ボルト",
+       "baut",
+       "Menyambung tiang dan balok."
+      ],
+      [
+       "🔥",
+       "溶接[ようせつ]",
+       "pengelasan",
+       "Menyatukan sambungan setelah dibaut."
+      ],
+      [
+       "🏠",
+       "屋根工事[やねこうじ]",
+       "pekerjaan atap",
+       "Memasang bahan atap."
+      ],
+      [
+       "🧲",
+       "玉掛[たまか]け",
+       "slinging",
+       "Mengaitkan beban ke crane."
+      ],
+      [
+       "🪵",
+       "大工工事[だいくこうじ]",
+       "pertukangan kayu",
+       "Pekerjaan kayu bangunan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "吊[つ]り荷[に]の下[した]に絶対[ぜったい]に入[はい]らないでください。",
+       "Jangan sekali pun masuk ke bawah beban gantung."
+      ],
+      [
+       "玉掛[たまか]けは正[ただ]しい方法[ほうほう]で行[おこな]います。",
+       "Slinging harus dilakukan dengan benar."
+      ],
+      [
+       "柱[はしら]と梁[はり]はボルトで固定[こてい]してから溶接[ようせつ]します。",
+       "Tiang dan balok dibaut dulu, baru dilas."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan mendirikan rangka baja",
+     "langkah": [
+      [
+       "基礎[きそ]の高[たか]さを確認[かくにん]する",
+       "Cek tinggi fondasi"
+      ],
+      [
+       "柱[はしら]を立[た]てる",
+       "Dirikan tiang"
+      ],
+      [
+       "ボルトで固定[こてい]する",
+       "Kunci dengan baut"
+      ],
+      [
+       "溶接[ようせつ]する",
+       "Las"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "合図[あいず]に合[あ]わせてロープを支[ささ]える",
+     "ikon": "🪢",
+     "jp": "ゆっくり上[あ]げて！",
+     "kali": 2
+    },
+    {
+     "t": "kuis",
+     "jp": "ゆっくり下[お]ろしてください。",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Naikkan cepat-cepat",
+      "Geser ke kiri",
+      "Turunkan pelan-pelan"
+     ],
+     "benar": 2,
+     "jelas": "下[お]ろす = menurunkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Beban sedang digantung crane. Posisi yang benar?",
+     "pilihan": [
+      "Di luar bawah beban, jaga jarak",
+      "Tepat di bawah beban",
+      "Duduk di atas beban"
+     ],
+     "benar": 0,
+     "jelas": "Jangan berada di bawah beban gantung."
+    },
+    {
+     "t": "kuis",
+     "jp": "ボルトを締[し]めてください。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Lepas baut",
+      "Cat baut",
+      "Kencangkan baut"
+     ],
+     "benar": 2,
+     "jelas": "締[し]める = mengencangkan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "落[お]ち着[つ]いて合図[あいず]できました。明日[あした]は仕上[しあ]げの仕事[しごと]です。",
+     "id": "Isyaratmu tenang. Besok pekerjaan finishing."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Finishing dan instalasi",
+   "sumber": "bab3.json §4 \"Pekerjaan Khusus Utama: Finishing dan Instalasi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "建物[たてもの]の形[かたち]ができました。今日[きょう]は中[なか]をきれいに仕上[しあ]げます。",
+     "id": "Bentuk bangunan sudah jadi. Hari ini finishing bagian dalam."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🎨",
+       "塗装[とそう]",
+       "pengecatan",
+       "Melapisi permukaan dengan cat."
+      ],
+      [
+       "💧",
+       "防水工事[ぼうすいこうじ]",
+       "pekerjaan anti air",
+       "Mencegah air meresap."
+      ],
+      [
+       "🔌",
+       "配線[はいせん]",
+       "instalasi kabel",
+       "Memasang kabel listrik."
+      ],
+      [
+       "🚰",
+       "配管[はいかん]",
+       "pemipaan",
+       "Memasang pipa."
+      ],
+      [
+       "🔲",
+       "タイル",
+       "ubin",
+       "Pekerjaan pemasangan ubin."
+      ],
+      [
+       "🧯",
+       "消火器[しょうかき]",
+       "alat pemadam api",
+       "Bagian dari peralatan pemadam gedung."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "配線[はいせん]の前[まえ]に電気[でんき]が切[き]れているか確認[かくにん]します。",
+       "Sebelum memasang kabel pastikan listrik padam."
+      ],
+      [
+       "塗料[とりょう]を使[つか]う時[とき]は換気[かんき]をします。",
+       "Saat memakai cat, buka ventilasi."
+      ],
+      [
+       "仕上[しあ]げた所[ところ]を汚[よご]さないように注意[ちゅうい]します。",
+       "Jaga agar bagian yang sudah selesai tidak kotor."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Pilih alat sesuai pekerjaan",
+     "jp": "仕事[しごと]に合[あ]う道具[どうぐ]を選[えら]んで。",
+     "wadah": [
+      [
+       "塗装[とそう]",
+       "pengecatan",
+       "#c4572f"
+      ],
+      [
+       "配管[はいかん]",
+       "pemipaan",
+       "#2c5aa0"
+      ],
+      [
+       "電気[でんき]",
+       "listrik",
+       "#e0a030"
+      ]
+     ],
+     "benda": [
+      [
+       "ローラー",
+       "rol cat",
+       0
+      ],
+      [
+       "塗料[とりょう]",
+       "cat",
+       0
+      ],
+      [
+       "パイプ",
+       "pipa",
+       1
+      ],
+      [
+       "バルブ",
+       "katup",
+       1
+      ],
+      [
+       "ケーブル",
+       "kabel",
+       2
+      ],
+      [
+       "コンセント",
+       "stop kontak",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "ここを塗装[とそう]してください。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Bongkar bagian ini",
+      "Cat bagian ini",
+      "Gali bagian ini"
+     ],
+     "benar": 1,
+     "jelas": "塗装[とそう] = pengecatan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "水[みず]が入[はい]らないようにする工事[こうじ]は？",
+     "pilihan": [
+      "防水工事[ぼうすいこうじ]",
+      "左官[さかん]工事[こうじ]",
+      "内装工事[ないそうこうじ]"
+     ],
+     "benar": 0,
+     "jelas": "防水[ぼうすい] = anti air."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sebelum menyentuh kabel, apa yang dilakukan dulu?",
+     "pilihan": [
+      "Pastikan listrik padam",
+      "Basahi tangan",
+      "Tarik kabel keras-keras"
+     ],
+     "benar": 0,
+     "jelas": "Materi: pastikan listrik padam, periksa dengan alat uji."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "細[こま]かい所[ところ]まで丁寧[ていねい]でした。明日[あした]は法律[ほうりつ]の話[はなし]です。",
+     "id": "Teliti sampai detail. Besok soal hukum."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Hukum bangunan dan utilitas",
+   "sumber": "bab2.json §2 \"UU Industri Konstruksi dan UU Standar Bangunan\"; bab2.json §4 \"UU Pemadam, Air, Drainase, Gas, Listrik, Telekomunikasi, Penerbangan, Parkir\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "現場[げんば]には法律[ほうりつ]があります。何[なに]をしてよいか、何[なに]を報告[ほうこく]するか考[かんが]えてください。",
+     "id": "Di lokasi ada hukum. Pikirkan apa yang boleh dan apa yang harus dilaporkan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⚖️",
+       "建設業法[けんせつぎょうほう]",
+       "UU Industri Konstruksi",
+       "Mengatur izin usaha dan kontrak konstruksi."
+      ],
+      [
+       "🏠",
+       "建築基準法[けんちくきじゅんほう]",
+       "UU Standar Bangunan",
+       "Aturan minimum membangun dan memakai gedung."
+      ],
+      [
+       "🧯",
+       "消防法[しょうぼうほう]",
+       "UU Pemadam Kebakaran",
+       "Mengatur alat pemadam dan evakuasi."
+      ],
+      [
+       "🚰",
+       "水道法[すいどうほう]",
+       "UU Air Bersih",
+       "Pekerjaan diawasi teknisi yang ditetapkan."
+      ],
+      [
+       "✈️",
+       "航空法[こうくうほう]",
+       "UU Penerbangan",
+       "Benda tinggi 60 m ke atas diberi lampu penghalang."
+      ],
+      [
+       "🅿️",
+       "駐車場法[ちゅうしゃじょうほう]",
+       "UU Parkir",
+       "Mengatur parkir dan jalan sekitar lokasi."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "60m以上[いじょう]の高[たか]い物[もの]にはランプを付[つ]けます。",
+       "Benda 60 m ke atas dipasangi lampu."
+      ],
+      [
+       "100g以上[いじょう]のドローンは登録[とうろく]が必要[ひつよう]です。",
+       "Drone 100 g ke atas wajib didaftarkan."
+      ],
+      [
+       "基準[きじゅん]を超[こ]える汚[よご]れた水[みず]は流[なが]せません。",
+       "Air limbah melebihi standar dilarang dibuang."
+      ],
+      [
+       "異常[いじょう]を見[み]つけたら、すぐに報告[ほうこく]します。",
+       "Temukan kelainan, segera lapor."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan melapor saat mencium bau gas",
+     "langkah": [
+      [
+       "火[ひ]を使[つか]わない",
+       "Jangan nyalakan api"
+      ],
+      [
+       "周[まわ]りの人[ひと]に知[し]らせる",
+       "Beri tahu orang sekitar"
+      ],
+      [
+       "その場[ば]から離[はな]れる",
+       "Menjauh dari lokasi"
+      ],
+      [
+       "職長[しょくちょう]に報告[ほうこく]する",
+       "Lapor ke mandor"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "問題[もんだい]があったら報告[ほうこく]してください。",
+     "tanya": "佐藤[さとう]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Kalau ada masalah, sembunyikan",
+      "Kalau ada masalah, laporkan",
+      "Kalau ada masalah, pulang"
+     ],
+     "benar": 1,
+     "jelas": "報告[ほうこく] = melapor."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Drone seberat 200 g dipakai memotret lokasi. Yang benar?",
+     "pilihan": [
+      "Wajib didaftarkan",
+      "Bebas tanpa aturan",
+      "Hanya perlu izin teman"
+     ],
+     "benar": 0,
+     "jelas": "Drone ≥ 100 g wajib didaftarkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Hukum yang mengatur ketahanan gempa dan pencegahan kebakaran bangunan?",
+     "pilihan": [
+      "駐車場法[ちゅうしゃじょうほう]",
+      "建築基準法[けんちくきじゅんほう]",
+      "航空法[こうくうほう]"
+     ],
+     "benar": 1,
+     "jelas": "UU Standar Bangunan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "よく考[かんが]えて答[こた]えましたね。明日[あした]は古[ふる]い建物[たてもの]を壊[こわ]す話[はなし]です。",
+     "id": "Jawabanmu dipikirkan matang. Besok soal membongkar bangunan lama."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Pembongkaran dan hidup bersama",
+   "sumber": "bab6.json §3 \"Pelaksanaan: Perancah sampai Pembongkaran\"; bab4.json §3 \"Hal yang Perlu Diperhatikan dalam Kehidupan Bersama\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は解体[かいたい]と生活[せいかつ]のマナーです。近所[きんじょ]の人[ひと]のことも考[かんが]えてください。",
+     "id": "Hari ini pembongkaran dan etika. Pikirkan juga warga sekitar."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🏚️",
+       "解体工事[かいたいこうじ]",
+       "pekerjaan pembongkaran",
+       "Membongkar bangunan."
+      ],
+      [
+       "💡",
+       "ライフライン",
+       "utilitas (listrik, gas, air)",
+       "Harus sudah dimatikan sebelum membongkar."
+      ],
+      [
+       "🧺",
+       "整理[せいり]",
+       "seiri (ringkas)",
+       "Pisahkan yang perlu dan tidak perlu."
+      ],
+      [
+       "🗄️",
+       "整頓[せいとん]",
+       "seiton (rapi)",
+       "Letakkan di tempat yang ditentukan."
+      ],
+      [
+       "🧹",
+       "清掃[せいそう]",
+       "seisou (resik)",
+       "Bersihkan setelah bekerja."
+      ],
+      [
+       "✨",
+       "清潔[せいけつ]",
+       "seiketsu (rawat)",
+       "Jaga keadaan tetap bersih."
+      ],
+      [
+       "🙇",
+       "しつけ",
+       "shitsuke (rajin)",
+       "Patuhi aturan yang ditetapkan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "解体[かいたい]はライフラインが止[と]まっていることを確認[かくにん]してから始[はじ]めます。",
+       "Mulai bongkar setelah utilitas dipastikan mati."
+      ],
+      [
+       "たばこは決[き]められた場所[ばしょ]で吸[す]います。",
+       "Merokok hanya di tempat yang ditentukan."
+      ],
+      [
+       "自分[じぶん]の物[もの]はロッカーに入[い]れます。",
+       "Barang pribadi simpan di loker."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan membongkar dengan aman",
+     "langkah": [
+      [
+       "ライフラインの停止[ていし]を確認[かくにん]する",
+       "Pastikan utilitas mati"
+      ],
+      [
+       "足場[あしば]と養生[ようじょう]シートを設置[せっち]する",
+       "Pasang perancah dan lembar pelindung"
+      ],
+      [
+       "内装[ないそう]を取[と]り外[はず]す",
+       "Lepas interior"
+      ],
+      [
+       "建物[たてもの]を壊[こわ]す",
+       "Bongkar bangunan"
+      ],
+      [
+       "廃棄物[はいきぶつ]を分別[ぶんべつ]して運[はこ]ぶ",
+       "Pilah dan angkut limbah"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "ヘルメットを決[き]まった場所[ばしょ]に置[お]いてください。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Taruh helm di tempat yang ditentukan",
+      "Bawa pulang helm",
+      "Buang helm"
+     ],
+     "benar": 0,
+     "jelas": "置[お]く = menaruh."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yang mana arti 整頓[せいとん]?",
+     "pilihan": [
+      "Menaruh barang di tempat yang ditentukan",
+      "Membuang semua barang",
+      "Tidur siang"
+     ],
+     "benar": 0,
+     "jelas": "整頓[せいとん] = seiton."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sebelum membongkar gedung, apa yang dipastikan pertama?",
+     "pilihan": [
+      "Listrik, gas, dan air sudah dihentikan",
+      "Cat dinding sudah baru",
+      "Taman sudah disiram"
+     ],
+     "benar": 0,
+     "jelas": "Materi: pastikan lifeline dihentikan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "現場[げんば]でも寮[りょう]でも信頼[しんらい]される人[ひと]になりましょう。明日[あした]は一日[いちにち]の復習[ふくしゅう]です。",
+     "id": "Jadilah orang tepercaya di lokasi dan asrama. Besok ulangan satu hari penuh."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Ulangan lapangan",
+   "sumber": "bab7.json (seluruh bab: Keselamatan Pekerjaan Konstruksi); bab5.json (seluruh bab: Alat, Mesin, Material, dan Alat Ukur)",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]は私[わたし]はあまり言[い]いません。朝[あさ]から終[お]わりまで、君[きみ]がやってみてください。",
+     "id": "Hari ini saya tidak banyak bicara. Dari pagi sampai selesai, coba kamu sendiri."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔨",
+       "ハンマー",
+       "palu",
+       "Memukul."
+      ],
+      [
+       "🔧",
+       "レンチ",
+       "kunci pas",
+       "Mengencangkan baut."
+      ],
+      [
+       "🪢",
+       "ワイヤー",
+       "tali kawat",
+       "Untuk menggantung dan mengangkat beban."
+      ],
+      [
+       "🧱",
+       "セメント",
+       "semen",
+       "Bahan adukan."
+      ],
+      [
+       "🪝",
+       "墜落制止用器具[ついらくせいしようきぐ]",
+       "alat penahan jatuh",
+       "Nama resmi perlengkapan harness."
+      ],
+      [
+       "🚗",
+       "交通事故[こうつうじこ]",
+       "kecelakaan lalu lintas",
+       "Pasang pembatas dan pemandu di jalan umum."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "新[あたら]しく来[き]た人[ひと]は安全教育[あんぜんきょういく]を受[う]けます。",
+       "Pendatang baru wajib ikut pendidikan keselamatan."
+      ],
+      [
+       "電気[でんき]の作業[さぎょう]では、電気[でんき]が切[き]れていることを確認[かくにん]します。",
+       "Kerja listrik: pastikan listrik padam."
+      ],
+      [
+       "道路[どうろ]の工事[こうじ]では誘導員[ゆうどういん]を置[お]きます。",
+       "Kerja di jalan: tempatkan pemandu."
+      ],
+      [
+       "吊[つ]り荷[に]の下[した]に入[はい]らないでください。",
+       "Jangan berada di bawah beban gantung."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Satu hari kerja penuh",
+     "langkah": [
+      [
+       "朝礼[ちょうれい]",
+       "Apel pagi"
+      ],
+      [
+       "KY活動[かつどう]",
+       "Latihan prediksi bahaya"
+      ],
+      [
+       "道具[どうぐ]を用意[ようい]して点検[てんけん]する",
+       "Ambil dan periksa alat"
+      ],
+      [
+       "作業[さぎょう]する",
+       "Bekerja"
+      ],
+      [
+       "片付[かたづ]けて清掃[せいそう]する",
+       "Beres-beres dan bersihkan"
+      ],
+      [
+       "終了[しゅうりょう]の報告[ほうこく]をする",
+       "Lapor selesai"
+      ]
+     ]
+    },
+    {
+     "t": "3d-angkat",
+     "judul": "Angkut semen ke tempat kerja",
+     "jp": "セメントを運[はこ]んでください。",
+     "bentuk": "karung",
+     "benda": [
+      [
+       "セメント",
+       "semen"
+      ],
+      [
+       "セメント",
+       "semen"
+      ]
+     ],
+     "tujuan": [
+      "作業場所[さぎょうばしょ]",
+      "tempat kerja"
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "レンチとハンマーを用意[ようい]して。",
+     "tanya": "佐藤[さとう]さんは何[なに]を頼[たの]みましたか？",
+     "pilihan": [
+      "Siapkan cat dan kuas",
+      "Siapkan kunci pas dan palu",
+      "Siapkan sekop dan air"
+     ],
+     "benar": 1,
+     "jelas": "用意[ようい] = menyiapkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Hampir separuh korban jiwa terjadi pada masa apa?",
+     "pilihan": [
+      "Setelah 10 tahun bekerja",
+      "Minggu pertama di lokasi",
+      "Hari libur"
+     ],
+     "benar": 1,
+     "jelas": "Karena itu ada pendidikan pendatang baru ± 30 menit."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Selesai bekerja, apa yang disampaikan ke mandor?",
+     "pilihan": [
+      "いってきます。",
+      "作業[さぎょう]が終[お]わりました。",
+      "いただきます。"
+     ],
+     "benar": 1,
+     "jelas": "Lapor bahwa pekerjaan selesai."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "言[い]われなくても動[うご]けましたね。明日[あした]は最後[さいご]の日[ひ]。ショベルに乗[の]ってもらいます。",
+     "id": "Kamu bergerak tanpa disuruh. Besok hari terakhir: kamu naik ekskavator."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: ekskavator / bulldozer",
+   "sumber": "bab5.json §2 \"Alat, Mesin, dan Material Umum\"; bab7.json §2 \"Kegiatan Keselamatan di Lokasi Konstruksi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "二十日[はつか]間[かん]、よく頑張[がんば]りました。今日[きょう]は君[きみ]を信[しん]じて、ショベルを任[まか]せます。",
+     "id": "Dua puluh hari kerja keras. Hari ini saya percaya kamu, pegang ekskavator."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚜",
+       "ショベル",
+       "ekskavator",
+       "Menggali dan memuat tanah."
+      ],
+      [
+       "🛠️",
+       "点検[てんけん]",
+       "inspeksi",
+       "Wajib sebelum menjalankan mesin."
+      ],
+      [
+       "🙋",
+       "合図[あいず]",
+       "isyarat pemandu",
+       "Gerak hanya sesuai isyarat."
+      ],
+      [
+       "🪣",
+       "バケット",
+       "bucket",
+       "Ember keruk di ujung lengan."
+      ],
+      [
+       "🎓",
+       "技能講習[ぎのうこうしゅう]",
+       "pelatihan keterampilan",
+       "Diperlukan untuk mengoperasikan mesin konstruksi."
+      ],
+      [
+       "🔄",
+       "旋回[せんかい]",
+       "berputar (swing)",
+       "Area putar tidak boleh dimasuki orang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "機械[きかい]を動[うご]かす前[まえ]に周[まわ]りを確認[かくにん]します。",
+       "Periksa sekitar sebelum menggerakkan mesin."
+      ],
+      [
+       "誘導員[ゆうどういん]の合図[あいず]に従[したが]います。",
+       "Ikuti isyarat pemandu."
+      ],
+      [
+       "日本[にほん]では、資格[しかく]がなければ建設機械[けんせつきかい]を運転[うんてん]できません。",
+       "Di Jepang, mengoperasikan mesin konstruksi butuh kualifikasi."
+      ]
+     ]
+    },
+    {
+     "t": "3d-kendali",
+     "judul": "Gali dan muat dengan ekskavator",
+     "jp": "点検[てんけん]してから、土[つち]を積[つ]んでください。",
+     "jenis": "ekskavator",
+     "kali": 3,
+     "catatan": "Ini latihan. Di Jepang, mengoperasikan ekskavator harus lewat kursus dan punya kualifikasi (技能講習[ぎのうこうしゅう] / 特別教育[とくべつきょういく]).",
+     "periksa": [
+      [
+       "周[まわ]りに人[ひと]がいないか",
+       "Tidak ada orang di sekitar"
+      ],
+      [
+       "油[あぶら]もれがないか",
+       "Tidak ada kebocoran oli"
+      ],
+      [
+       "キャタピラに異常[いじょう]がないか",
+       "Rantai tidak bermasalah"
+      ],
+      [
+       "誘導員[ゆうどういん]と合図[あいず]を決[き]める",
+       "Sepakati isyarat dengan pemandu"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "バケットを下[さ]げてください。",
+     "tanya": "誘導員[ゆうどういん]は何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Turunkan bucket",
+      "Naikkan bucket",
+      "Matikan mesin"
+     ],
+     "benar": 0,
+     "jelas": "下[さ]げる = menurunkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ada orang masuk area putar. Yang kamu lakukan?",
+     "pilihan": [
+      "Segera hentikan mesin",
+      "Bunyikan klakson sambil terus berputar",
+      "Putar lebih cepat"
+     ],
+     "benar": 0,
+     "jelas": "Hindari dan hentikan: area putar backhoe berbahaya."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Di Jepang, apa syarat mengoperasikan ekskavator sungguhan?",
+     "pilihan": [
+      "Ikut kursus dan punya kualifikasi",
+      "Cukup nonton video",
+      "Cukup izin teman"
+     ],
+     "benar": 0,
+     "jelas": "Kualifikasi diatur UU K3."
+    },
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "合格[ごうかく]です。君[きみ]はもう立派[りっぱ]な仲間[なかま]です。これからもご安全[あんぜん]に！",
+     "id": "Lulus. Kamu sudah jadi rekan yang baik. Tetap selamat!"
     }
    ]
   }

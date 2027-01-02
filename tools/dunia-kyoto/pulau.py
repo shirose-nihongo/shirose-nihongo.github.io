@@ -475,6 +475,76 @@ def rambu_kereta(x, y):
     isi(x, y, f, 0, 1, "occ", (.8, .6))
 
 
+# ------------------------------------------------------------ lapangan latihan
+def ekskavator(x, y, k=.8):
+    def f(g):
+        for a in (-1.7, 1.7):
+            g.kotak("karet", 0, a, 0, 6.4, 1.1, 1.3)
+        g.kotak("kuningcat", -.6, 0, 1.3, 4.6, 3.6, 1.6), g.kotak("kuningcat", -1.3, .4, 2.9, 2.4, 2.4, 2.4), g.kotak("kaca", -1.3, -.85, 3.4, 2, .15, 1.6)
+        g.tabung("kuningcat", [(1.2, -.4, 2.6), (3.4, -.4, 6), (5.8, -.4, 4)], [.5, .45, .32], 6)
+        g.tabung("besi", [(5.8, -.4, 4), (6.1, -.4, 1.4)], .22, 5), g.kotak("besi", 6.3, -.4, .2, 1.8, 1.8, 1.1)
+    isi(x, y, f, 0, k)
+
+
+def pasir(x, y, m="tanahgelap", r=2.2):
+    def f(g):
+        g.gumpal(m, 0, 0, .2, r, .55, .25, 10)
+    isi(x, y, f, 0, 1, "hias")
+
+
+def kursi_roda(x, y):
+    def f(g):
+        g.kotak("biru", 0, 0, 1.4, 1.8, 1.6, .25), g.kotak("biru", 0, .8, 1.6, 1.8, .25, 1.8)
+        for a in (-1.05, 1.05):
+            s.cakram(g, "karet", a, 0, 1.1, 1.1), s.cakram(g, "logam", a, -.15, 1.1, .75)
+    isi(x, y, f, 0, .9, "occ", (1.4, 1))
+
+
+# benda khas di pojok lapangan: dua benda per bidang, ditaruh di pojok supaya tengahnya lega
+LATIHAN = {
+    "konstruksi": lambda a, b_: (ekskavator(*a), pasir(*b_)),
+    "makanan": lambda a, b_: (ban_berjalan(a[0], a[1], ("kayumuda", "jeruk", "putih"), 9), b.peti(*b_, 1, 0)),
+    "pertanian": lambda a, b_: (ladang(a[0], a[1], "sayur", 3, 4, 8), ladang(b_[0], b_[1], "tomat", 3, 4, 8)),
+    "kebersihan": lambda a, b_: (ember_pel(*a), bak(*b_, "hijautoko", "燃")),
+    "kaigo": lambda a, b_: (kursi_roda(*a), b.bangku(*b_)),
+    "restoran": lambda a, b_: (meja_payung(*a), b.peti(*b_, 1, 0)),
+    "akomodasi": lambda a, b_: (b.lentera(*a, 1), b.payung(*b_)),
+    "peternakan": lambda a, b_: (jerami(*a), hewan(b_[0], b_[1], k=.9)),
+    "perikanan": lambda a, b_: (rak_ikan(*a), b.peti(*b_, 1, 1)),
+    "mobil": lambda a, b_: (ban_mobil(*a), dongkrak(b_[0], b_[1], "biru")),
+    "industri": lambda a, b_: (robot(*a), roda_gigi(*b_)),
+    "kayu": lambda a, b_: (meja_gergaji(*a), balok(b_[0], b_[1], n=3, w=6)),
+    "angkutan": lambda a, b_: (kerucut(a, (a[0] + 3, a[1] + 2)), b.peti(*b_, 1.1, 0)),
+    "hutan": lambda a, b_: (tunggul(*a), balok(b_[0], b_[1], n=3, w=6)),
+    "linen": lambda a, b_: (mesin_cuci(*a), jemuran(b_[0], b_[1], 8)),
+    "kereta": lambda a, b_: (rambu_kereta(*a), b.peti(*b_, 1, 0)),
+    "perkapalan": lambda a, b_: (drum(*a), tumpuk(b_[0], b_[1], ("logam", "besi"), 1, 3, 2)),
+    "logistik": lambda a, b_: (forklift(*a), b.peti(*b_, 1.2, 0)),
+    "daurulang": lambda a, b_: (bak(a[0], a[1], "biru", "紙"), bak(b_[0], b_[1], "tomat", "缶")),
+}
+
+
+def lapangan(nama):
+    g = rakit.G(50, 70, kelas="lantai")   # garis putih keliling
+    mx, my = rakit.dunia(50, 70)
+    (x0, y0), (x1, y1) = rakit.dunia(36.5, 61.5), rakit.dunia(63.5, 79.5)
+    w, h = x1 - x0, y0 - y1
+    for q in (y0 - my, y1 - my):
+        g.kotak("putih", (x0 + x1) / 2 - mx, q, .06, w, .45, .05)
+    for q in (x0 - mx, x1 - mx):
+        g.kotak("putih", q, (y0 + y1) / 2 - my, .06, .45, h, .05)
+    g.selesai()
+    for x, y in ((36.5, 61.5), (63.5, 61.5), (36.5, 79.5), (63.5, 79.5)):
+        kerucut((x, y))
+
+    def papan(g):
+        for a in (-2.6, 2.6):
+            g.tiang("kayutua", a, 0, 0, .25, 6)
+        g.kotak("hijautoko", 0, 0, 3.6, 6, .3, 2.6), g.tulis("研修", 0, -.25, 4.9, 1.9, "putih")
+    isi(39.5, 62, papan, 0, .85, "occ", (2.6, .6))
+    LATIHAN[nama]((60, 64.5), (40, 72.5))
+
+
 # ------------------------------------------------------------ kerangka pulau
 BIDANG = {}
 
@@ -497,12 +567,14 @@ def pulau(nama):
         for a in np.linspace(0, 2 * math.pi, 90)[:-1]:
             q = 1 + sum(c * math.sin(n * a + f) for c, n, f in zip((.035, .03, .022, .015), (2, 3, 5, 8), fase))
             c, d = math.cos(a), math.sin(a)
-            out.append((50 + 41 * k * q * abs(c) ** .72 * np.sign(c), 48 + 41 * k * q * abs(d) ** .8 * np.sign(d)))
+            out.append((50 + 45.5 * k * q * abs(c) ** .72 * np.sign(c), 48 + 43 * k * q * abs(d) ** .8 * np.sign(d)))
         return out
     t = Tanah("pasir")
     t.poli("air", [(-5, -5), (105, -5), (105, 105), (-5, 105)]), t.poli("air", garis(1), 0), t.poli("air", [(40, 74), (60, 74), (60, 91), (40, 91)], 0)
     t.poli("rumput", garis(.9))
     t.jalan(jalan, [(50, 94), (50, 80), (50, 62), (50, 46)], 9), t.elips(jalan, 50, 60, 26, 15), t.jalan(jalan, [(50, 47), (40, 48), (30, 51), (24, 58)], 5), t.jalan(jalan, [(50, 47), (60, 48), (70, 51), (76, 58)], 5)
+    # lapangan latihan 研修: alas sendiri di tengah, jalur dermaga-lobi (x 45-55) tetap kosong
+    t.poli("ubin" if jalan == "kerikil" else "kerikil", [(36, 61), (64, 61), (64, 80), (36, 80)])
     t.bangun(1500)
     # dermaga: lurus ke bawah, tiang kayu dan tali
     g = rakit.G(50, 104, kelas="lantai")
@@ -520,18 +592,18 @@ def pulau(nama):
     b.kapal(34, 101, ("#c8402f", "#2c5aa0", "#e0a030", "#3a7d5b")[benih % 4], garis=benih % 3 == 0, s=.95, yaw=64)
     # batu karang dan buih di tepi laut
     for a in r.uniform(0, 6.3, 9):
-        x, y = 50 + 47 * math.cos(a), 48 + 46 * math.sin(a)
+        x, y = 50 + 49 * math.cos(a), 48 + 47.5 * math.sin(a)
         if abs(x - 50) > 18 or y < 50:
             b.batu(x, y, r.uniform(.8, 1.7))
     # pepohonan melingkar di belakang dan samping
     for x, y in ((20, 24), (29, 16.5), (40, 13), (60, 13), (71, 16.5), (80, 24), (13.5, 40), (86.5, 40), (13.5, 62), (86.5, 62), (24, 82), (76, 82)):
         k = pohon[int(r.integers(len(pohon)))]
-        x, y, u = x + r.uniform(-1.2, 1.2), y + r.uniform(-1, 1), r.uniform(.95, 1.25)
+        x, y, u = 50 + (x - 50) * 1.1 + r.uniform(-1.2, 1.2), 48 + (y - 48) * 1.05 + r.uniform(-1, 1), r.uniform(.95, 1.25)
         b.matsu(x, y, u) if k == "matsu" else b.pohon(x, y, k, u)
     for x, y in ((38, 71), (62, 71), (18, 71), (82, 71), (33, 85), (67, 85), (16, 50), (84, 50)):
         b.semak(x, y, 1, ("azalea", "bungak", "bunga")[int(r.integers(3))])
-    # papan nama bidang di samping dermaga
     fn()
+    lapangan(nama)
 
 
 @bidang("kebersihan", 1, "ubin")
