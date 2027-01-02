@@ -1,10 +1,10 @@
 /* KEDATANGAN adegan 1-8: satu cerita layar penuh dari dalam pesawat sampai mobil berhenti di Sendagi. Adegan 9-13 di peta (tiba-tur.js).
  * Tiap adegan = fungsi async: gambar (tiba-gambar.js) + dialog Jepang bersuara + ketukan pemain. "Lewati" pindah ke adegan berikutnya.
  * Kemajuan: localStorage "shirose-dunia-cerita" = {a: adegan terakhir, s: 1 bila tamat, l: [adegan yang sudah ditemui]}. */
-import { ADEGAN, LAYAR, polos } from "./tiba-data.js?v=20270116a";
-import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=20270116a";
-import { furi } from "./dunia-label.js?v=20270102c";
-import * as Suara from "./dunia-suara.js?v=20270102a";
+import { ADEGAN, LAYAR, polos, roma, romaHtml } from "./tiba-data.js?v=XTAG";
+import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=XTAG";
+import { furi } from "./dunia-label.js?v=XTAG";
+import * as Suara from "./dunia-suara.js?v=XTAG";
 
 export const K = "shirose-dunia-cerita";
 export const muat = () => { try { return JSON.parse(localStorage.getItem(K)) || null; } catch (e) { return null; } };
@@ -16,7 +16,7 @@ export const sfx = (n) => window.Musik?.sfx(n);
 /** bacakan kalimat: rekaman bila ada, kalau tidak suara bawaan perangkat (dunia-suara.js) */
 export const bicarakan = (jp, s = "w") => { const t = polos(jp); Suara.putar(Suara.kunci(t) + "-" + s, t); };
 
-const SIAPA = { umum: ["📢 機内アナウンス", "w"], bandara: ["📢 Pengumuman bandara", "w"], pramugari: ["Pramugari", "w"], petugas: ["Petugas", "c"], nisa: ["👩 Kak Nisa", "w"] };
+const SIAPA = { umum: ["📢 Pengumuman di pesawat", "w"], bandara: ["📢 Pengumuman bandara", "w"], pramugari: ["Pramugari", "w"], petugas: ["Petugas", "c"], nisa: ["👩 Kak Nisa", "w"] };
 
 const CSS = `
 .tb{position:fixed;inset:0;z-index:2100;background:#0d1230;display:flex;justify-content:center;color:#10183a;font-size:14px;line-height:1.45}
@@ -68,7 +68,58 @@ const CSS = `
 .tb-buku ul{margin:4px 0;padding-left:18px;font-size:12.5px;color:#3f4a75}
 .tb-buku .tb-daftar{display:flex;flex-wrap:wrap;gap:6px}.tb-buku .tb-btn{background:#1e4fb0;color:#fff}.tb-buku rt{font-size:.55em}
 `;
-export const pasangCss = () => { if (!document.getElementById("tb-css")) document.head.insertAdjacentHTML("beforeend", `<style id="tb-css">${CSS}</style>`); };
+/* tema winter: biru gelap berombak dengan salju, sama dengan balon obrolan Dunia (variabel --sh-* dari css/dunia.css) */
+const SALJU = "radial-gradient(ellipse 15px 10px at 15px 0,#fff 95%,transparent) 0 0/26px 11px repeat-x,radial-gradient(ellipse 11px 8px at 11px 0,#eaf6ff 95%,transparent) 13px 0/34px 11px repeat-x";
+const MALAM = `${SALJU},var(--sh-ombak,linear-gradient(transparent,transparent)),linear-gradient(165deg,var(--sh-nila,#3c6285),var(--sh-malam,#18283a))`;
+const BIRU = `
+.tb-roma{display:block;font-size:13px;font-style:italic;font-weight:600;color:var(--sh-emas,#9bd7ff);line-height:1.4}
+.tb-roma.tb-sebaris{display:inline}
+.tb-tanpa-roma .tb-roma{display:none}
+.tb-atas button[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
+.tb-isi{background:var(--sh-malam,#18283a)}
+.tb-atas{background:var(--sh-malam,#18283a)}
+.tb-atas small{color:var(--sh-emas,#9bd7ff)}
+.tb-atas button{background:linear-gradient(var(--sh-btn1,#3c6285),var(--sh-btn2,#243a52));border:2px solid var(--sh-emas,#9bd7ff)}
+.tb .tb-semua,#dn-root .tb-coach .tb-semua{display:block;width:100%;flex:none;border:0;background:var(--sh-btn1,#3c6285);color:#fff;font-weight:800;font-size:12.5px;padding:6px}
+#dn-root .tb-coach .tb-semua{border-radius:10px;margin-top:6px}
+.tb-kata{background:var(--sh-btn2,#243a52)}
+.tb-kata button{background:linear-gradient(165deg,var(--sh-nila,#3c6285),var(--sh-malam,#18283a));border:2px solid var(--sh-emas,#9bd7ff);color:#fff}
+.tb .tb-kata small,#dn-root .tb-coach .tb-kata small{color:#cdeaff}
+.tb .tb-kata .tb-roma,#dn-root .tb-coach .tb-kata .tb-roma{font-size:10.5px}
+.tb .tb-panel,#dn-root .tb-coach,.tb-buku>div,#dn-root .dn-dlg.dn-bdr.dn-bdr{background:${MALAM};color:var(--sh-krem,#f2faff);border:3px solid var(--sh-emas,#9bd7ff);border-radius:18px;padding-top:17px}
+.tb .tb-panel,#dn-root .tb-coach{font-size:15px}
+.tb .tb-panel{margin:6px;box-shadow:0 0 0 3px var(--sh-malam,#18283a)}
+#dn-root .tb-coach{box-shadow:0 0 0 4px var(--sh-malam,#18283a),0 20px 34px rgba(6,12,30,.5)}
+#dn-root .tb-coach header span{color:var(--sh-emas,#9bd7ff)}
+#dn-root .tb-coach header button,.tb-buku button{background:linear-gradient(var(--sh-btn1,#3c6285),var(--sh-btn2,#243a52));border:2px solid var(--sh-emas,#9bd7ff);color:#fff}
+.tb-buku ul{color:var(--sh-krem,#f2faff)}
+.tb-siapa{font-size:1.05rem;color:var(--sh-emas,#9bd7ff)}
+.tb-jp{font-size:19px;color:#fff}
+.tb-arti,#dn-root .tb-coach .tb-arti{color:#fff;font-size:14.5px;font-weight:600}
+.tb-tugas{background:rgba(155,215,255,.18);border:1.5px solid rgba(155,215,255,.5);border-radius:10px;padding:7px 10px;color:#fff}
+.tb .tb-spk{background:var(--sh-krem2,#cdeaff);border-color:var(--sh-emas,#9bd7ff)}
+.tb .tb-catat,#dn-root .tb-coach .tb-catat{background:rgba(9,18,32,.6);border:0;border-left:4px solid #ffd66b;color:var(--sh-krem,#f2faff)}
+.tb-catat b{color:#ffd66b}
+.tb .tb-salah,#dn-root .tb-coach .tb-salah{color:#ffb3b3}
+.tb .tb-btn,#dn-root .tb-coach .tb-btn,.tb-buku .tb-btn{background:linear-gradient(var(--sh-btn1,#3c6285),var(--sh-btn2,#243a52));color:#fff!important;border:2px solid var(--sh-emas,#9bd7ff);box-shadow:0 4px 0 var(--sh-emas-tua,#4aa3df);margin-bottom:4px}
+.tb .tb-btn small{font-size:13px;font-weight:700;opacity:1}
+.tb-qr button,.tb-isian button,.tb-jari{color:#18283a}
+.tb-qr .tb-roma,.tb-isian .tb-roma{color:#24618f}
+#dn-root .dn-dlg.dn-bdr.dn-bdr :is(p,small,summary,.dn-jp,.dn-arti,li),#dn-root .dn-dlg.dn-bdr.dn-bdr>b:first-child{color:var(--sh-krem,#f2faff)}
+.dn-dlg .btn .tb-roma{color:inherit}
+.tb .tb-benar{border:3px solid #1f9d55!important;box-shadow:0 0 0 3px #86efac!important}
+.tb .tb-panel{max-height:58%}
+.tb .tb-panel>.tb-btn[data-lanjut]{position:sticky;bottom:0}
+`;
+/* pemula: romaji tampil kecuali dimatikan */
+const ROMA_MATI = "shirose-dunia-cerita-roma";
+const pakaiRoma = () => localStorage.getItem(ROMA_MATI) !== "0";
+const terapkanRoma = () => document.documentElement.classList.toggle("tb-tanpa-roma", !pakaiRoma());
+export const tombolRoma = () => `<button type="button" data-roma aria-pressed="${pakaiRoma()}" onclick="DN.romajiTiba()">Aa</button>`;
+export function gantiRoma() { try { localStorage.setItem(ROMA_MATI, pakaiRoma() ? "0" : "1"); } catch (e) {} terapkanRoma(); document.querySelectorAll("[data-roma]").forEach(b => b.setAttribute("aria-pressed", pakaiRoma())); }
+/** pemain lama boleh melewati semuanya sekaligus */
+export const tombolSemua = () => { const m = muat(); return m?.lama && !m.s ? `<button type="button" class="tb-semua" onclick="DN.lewatiCerita()">Sudah lama main? Lewati semua cerita ⏭</button>` : ""; };
+export const pasangCss = () => { terapkanRoma(); if (!document.getElementById("tb-css")) document.head.insertAdjacentHTML("beforeend", `<style id="tb-css">${CSS}${BIRU}</style>`); };
 
 /** buku kosakata & aturan dari adegan yang sudah ditemui. ulang(n) = putar lagi adegan itu; lewati() = tombol lewati seluruh cerita (hanya saat cerita berjalan) */
 export function bukaBuku({ ulang, lewati } = {}) {
@@ -98,10 +149,11 @@ export function pasangCerita({ root, nama, kar }) {
   /* ganti set 3D; janji diam kalau adegannya ditinggalkan selagi memuat */
   const panggung = async (nama, o) => { const g = gen; q(".tb-menutupi")?.remove(); try { await T.set(nama, o); } catch (e) { if (hidup(g) && e.message !== "ganti") { console.warn("set 3D:", nama, e.message); T.tutup(); T = datarkan(q(".tb-panggung")); await T.set(nama); } } if (!hidup(g)) await new Promise(() => {}); };
   const panel = (html) => { const p = q(".tb-panel"); p.innerHTML = html; p.scrollTop = 0; return p; };
-  const dialog = (siapa, jp, arti, putar = 1) => { const [n, s] = SIAPA[siapa]; if (putar) bicarakan(jp, s); return `<div><span class="tb-siapa">${n}</span><p class="tb-jp" lang="ja">「${furi(jp)}」 <button class="tb-spk" data-jp="${esc(jp)}" data-s="${s}" aria-label="Dengarkan lagi">🔊</button></p><p class="tb-arti">${esc(arti)}</p></div>`; };
+  const dialog = (siapa, jp, arti, putar = 1) => { const [n, s] = SIAPA[siapa]; if (putar) bicarakan(jp, s); return `<div><span class="tb-siapa">${n}</span><p class="tb-jp" lang="ja">「${furi(jp)}」 <button class="tb-spk" data-jp="${esc(jp)}" data-s="${s}" aria-label="Dengarkan lagi">🔊</button></p>${romaHtml(jp)}<p class="tb-arti">${esc(arti)}</p></div>`; };
   const klik = (b) => { const g = gen; return new Promise(r => { b.onclick = () => { if (hidup(g)) { b.onclick = null; r(); } }; }); };
-  const lanjut = (html, label = "Lanjut →") => { const p = panel(`${html}<button class="tb-btn" data-lanjut>${esc(label)}</button>`); return klik(p.querySelector("[data-lanjut]")); };
-  const kata = (siapa, jp, arti, label, tambah = "") => lanjut(dialog(siapa, jp, arti) + tambah, label);
+  /* label berbahasa Jepang diberi romaji + artinya */
+  const lanjut = (html, label = "Lanjut →", arti = "") => { const p = panel(`${html}<button class="tb-btn" data-lanjut>${/[ぁ-んァ-ヶ一-龠]/.test(label) ? `<span lang="ja">${furi(label)}</span>${romaHtml(label)}${arti ? `<small>${esc(arti)}</small>` : ""}` : esc(label)}</button>`); return klik(p.querySelector("[data-lanjut]")); };
+  const kata = (siapa, jp, arti, label, tambah = "", artiLabel = "") => lanjut(dialog(siapa, jp, arti) + tambah, label, artiLabel);
   const catat = (judul, list) => `<div class="tb-catat"><b>${judul}</b><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
   const aturan = (n, label = "Saya mengerti ✓") => lanjut(catat("📋 Aturan", ADEGAN[n - 1].aturan), label);
   /* tunggu benda di panggung diketuk */
@@ -111,10 +163,10 @@ export function pasangCerita({ root, nama, kar }) {
   }
   /* petugas bertanya, pemain memilih jawaban. pilihan = [jp, arti, benar?] */
   function tanya(siapa, jp, arti, pilihan) {
-    const p = panel(`${dialog(siapa, jp, arti)}<p class="tb-salah" role="status"></p>${acak(pilihan).map(([j, a, b]) => `<button class="tb-btn ghost" data-b="${b ? 1 : 0}" data-j="${esc(j)}"><span lang="ja">${furi(j)}</span><small>${esc(a)}</small></button>`).join("")}`);
+    const p = panel(`${dialog(siapa, jp, arti)}<p class="tb-salah" role="status"></p>${acak(pilihan).map(([j, a, b]) => `<button class="tb-btn ghost" data-b="${b ? 1 : 0}" data-j="${esc(j)}"><span lang="ja">${furi(j)}</span>${romaHtml(j)}<small>${esc(a)}</small></button>`).join("")}`);
     return new Promise(r => { const g = gen; p.querySelectorAll("[data-b]").forEach(t => { t.onclick = () => {
       if (!hidup(g)) return;
-      if (t.dataset.b === "0") { t.disabled = true; sfx("salah"); bicarakan("すみません、もう一度[いちど]お願[ねが]いします。", SIAPA[siapa][1]); p.querySelector(".tb-salah").textContent = "すみません、もう一度お願いします。 (Maaf, sekali lagi.)"; return; }
+      if (t.dataset.b === "0") { t.disabled = true; sfx("salah"); bicarakan("すみません、もう一度[いちど]お願[ねが]いします。", SIAPA[siapa][1]); p.querySelector(".tb-salah").textContent = "Maaf, sekali lagi. Coba jawaban yang berbingkai hijau."; p.querySelectorAll('[data-b="1"]').forEach(x => x.classList.add("tb-benar")); return; }
       sfx("benar"); p.querySelectorAll("[data-b]").forEach(x => { x.disabled = true; }); bicarakan(t.dataset.j, suaraAku()); jeda(900).then(r);
     }; }); });
   }
@@ -129,10 +181,10 @@ export function pasangCerita({ root, nama, kar }) {
   };
   async function kodeQR() {
     const kartu = acak([["入国審査[にゅうこくしんさ]", 3], ["税関[ぜいかん]", 8], ["搭乗券[とうじょうけん]", 21]]);
-    const p = panel(`${dialog("petugas", "入国審査[にゅうこくしんさ]のＱＲコードを見[み]せてください。", "Tolong tunjukkan kode QR untuk imigrasi.")}<p class="tb-salah" role="status"></p><div class="tb-qr">${kartu.map(([n, b]) => `<button type="button" data-n="${esc(polos(n))}" aria-label="Kode ${esc(polos(n))}">${qr(b)}<b lang="ja">${furi(n)}</b></button>`).join("")}</div>`);
+    const p = panel(`${dialog("petugas", "入国審査[にゅうこくしんさ]のＱＲコードを見[み]せてください。", "Tolong tunjukkan kode QR untuk imigrasi.")}<p class="tb-salah" role="status"></p><div class="tb-qr">${kartu.map(([n, b]) => `<button type="button" data-n="${esc(polos(n))}" aria-label="Kode ${esc(polos(n))}">${qr(b)}<b lang="ja">${furi(n)}</b>${romaHtml(n)}</button>`).join("")}</div>`);
     const benih = await new Promise(r => { const g = gen; p.querySelectorAll(".tb-qr button").forEach((b, i) => { b.onclick = () => {
       if (!hidup(g)) return;
-      if (b.dataset.n !== "入国審査") { b.disabled = true; sfx("salah"); p.querySelector(".tb-salah").textContent = "それは違うコードです。(Itu kode yang salah.)"; return; }
+      if (b.dataset.n !== "入国審査") { b.disabled = true; sfx("salah"); p.querySelector(".tb-salah").textContent = "Itu kode yang salah. Pilih 入国審査 (pemeriksaan imigrasi)."; p.querySelector('[data-n="入国審査"]').classList.add("tb-benar"); return; }
       sfx("pilih"); r(kartu[i][1]);
     }; }); });
     let x = 0, arah = 1, laju = 2.1;
@@ -183,7 +235,7 @@ export function pasangCerita({ root, nama, kar }) {
       for (const [i, [kiri, kanan, benar, tugas]] of simpang.entries()) {
         const gbrPapan = ([j, ikon]) => [polos(j), ikon];
         await panggung("lorong", { tahap: i + 1, kiri: gbrPapan(kiri), kanan: gbrPapan(kanan) });
-        const p = panel(`<p class="tb-tugas">${esc(tugas)}</p><p class="tb-arti">Ketuk papan petunjuk di gambar. <span lang="ja">${furi(kiri[0])} · ${furi(kanan[0])}</span></p><p class="tb-salah" role="status"></p>`);
+        const p = panel(`<p class="tb-tugas">${esc(tugas)}</p><p class="tb-arti">Ketuk papan petunjuk di gambar. <span lang="ja">⬅ ${furi(kiri[0])}</span> (${romaHtml(kiri[0]).replace("tb-roma", "tb-roma tb-sebaris")}) · <span lang="ja">➡ ${furi(kanan[0])}</span> (${romaHtml(kanan[0]).replace("tb-roma", "tb-roma tb-sebaris")})</p><p class="tb-salah" role="status"></p>`);
         const pasang = T.pilih([["kiri", polos(kiri[0])], ["kanan", polos(kanan[0])]]);
         await new Promise(r => { const g = gen, lepas = pasang((k) => {
           if (!hidup(g)) return;
@@ -235,7 +287,7 @@ export function pasangCerita({ root, nama, kar }) {
       const ciri = `${mau.w}[${mau.w === "青" ? "あお" : "あか"}]くて${mau.b ? "大[おお]きい" : "小[ちい]さい"}スーツケースです。${mau.t === "リボン" ? "黄色[きいろ]いリボンがついています。" : "星[ほし]のシールがついています。"}`;
       const arti = `Koper ${mau.w === "青" ? "biru" : "merah"} yang ${mau.b ? "besar" : "kecil"}. ${mau.t === "リボン" ? "Ada pita kuningnya." : "Ada stiker bintangnya."}`;
       bicarakan("あなたの荷物[にもつ]は、" + ciri);
-      const p = panel(`<span class="tb-siapa">👩 Kak Nisa (pesan di HP)</span><p class="tb-jp" lang="ja">「${furi(ciri)}」 <button class="tb-spk" data-jp="${esc(ciri)}" data-s="w" aria-label="Dengarkan lagi">🔊</button></p><details><summary>Bantuan arti</summary><p class="tb-arti">${esc(arti)}</p></details><p class="tb-tugas">👆 Ketuk kopermu di ban berjalan.</p><p class="tb-salah" role="status"></p>`);
+      const p = panel(`<span class="tb-siapa">👩 Kak Nisa (pesan di HP)</span><p class="tb-jp" lang="ja">「${furi(ciri)}」 <button class="tb-spk" data-jp="${esc(ciri)}" data-s="w" aria-label="Dengarkan lagi">🔊</button></p>${romaHtml("", `${mau.w === "青" ? "Aokute" : "Akakute"} ${mau.b ? "ōkii" : "chiisai"} sūtsukēsu desu. ${mau.t === "リボン" ? "Kiiroi ribon ga tsuite imasu." : "Hoshi no shīru ga tsuite imasu."}`)}<details open><summary>Bantuan arti</summary><p class="tb-arti">${esc(arti)}</p></details><p class="tb-tugas">👆 Ketuk kopermu di ban berjalan.</p><p class="tb-salah" role="status"></p>`);
       const ban = T.koper(semua);
       const pilih = await new Promise(r => { const g = gen; ban.saatDipilih((n) => {
         if (!hidup(g)) return;
@@ -251,9 +303,9 @@ export function pasangCerita({ root, nama, kar }) {
       await sentuh("tas", "Petugas ingin memeriksa. Ketuk kopermu untuk membukanya.", dialog("petugas", "かばんの中[なか]を見[み]せてください。", "Tolong perlihatkan isi tasnya."), "スーツケース");
       await T.aksi("buka");
       const barang = acak([["👕", "服[ふく]", 0], ["🍫", "チョコレート", 0], ["🥩", "お肉[にく]", 1], ["📚", "本[ほん]", 0], ["🧴", "シャンプー", 0], ["👟", "靴[くつ]", 0]]);
-      const p = panel(`<p class="tb-tugas">Satu barang tidak boleh dibawa masuk ke Jepang. Yang mana?</p><p class="tb-salah" role="status"></p><div class="tb-isian">${barang.map(([g, n, x]) => `<button type="button" data-x="${x}"><i aria-hidden="true">${g}</i><span lang="ja">${furi(n)}</span></button>`).join("")}</div>`);
-      await new Promise(r => { const g = gen; p.querySelectorAll("[data-x]").forEach(b => { b.onclick = () => { if (!hidup(g)) return; if (b.dataset.x === "0") { b.disabled = true; sfx("salah"); p.querySelector(".tb-salah").textContent = "Itu boleh dibawa."; return; } sfx("lulus"); r(); }; }); });
-      await kata("petugas", "お肉[にく]は日本[にほん]に持[も]ち込[こ]めません。", "Daging tidak bisa dibawa masuk ke Jepang.", "わかりました。", catat("📋 Aturan", ADEGAN[5].aturan));
+      const p = panel(`<p class="tb-tugas">Satu barang tidak boleh dibawa masuk ke Jepang. Yang mana?</p><p class="tb-salah" role="status"></p><div class="tb-isian">${barang.map(([g, n, x]) => `<button type="button" data-x="${x}"><i aria-hidden="true">${g}</i><span lang="ja">${furi(n)}</span>${romaHtml(n)}</button>`).join("")}</div>`);
+      await new Promise(r => { const g = gen; p.querySelectorAll("[data-x]").forEach(b => { b.onclick = () => { if (!hidup(g)) return; if (b.dataset.x === "0") { b.disabled = true; sfx("salah"); p.querySelector(".tb-salah").textContent = "Itu boleh dibawa. Yang dilarang berbingkai hijau."; p.querySelector('[data-x="1"]').classList.add("tb-benar"); return; } sfx("lulus"); r(); }; }); });
+      await kata("petugas", "お肉[にく]は日本[にほん]に持[も]ち込[こ]めません。", "Daging tidak bisa dibawa masuk ke Jepang.", "わかりました。", catat("📋 Aturan", ADEGAN[5].aturan), "Baik, mengerti.");
       await kata("petugas", "はい、どうぞお通[とお]りください。日本[にほん]へようこそ。", "Silakan lewat. Selamat datang di Jepang.", "Ke pintu kedatangan →");
     },
     async 7() {
@@ -267,17 +319,17 @@ export function pasangCerita({ root, nama, kar }) {
     },
     async 8() {
       const panelMobil = [
-        ["sabuk", "🚗 Sabuk", "まず、シートベルトを締[し]めてください。後[うし]ろの席[せき]でも必要[ひつよう]ですよ。", "Pertama, pakai sabuk pengaman. Di kursi belakang juga wajib, lho.", "Di Jepang semua penumpang wajib memakai sabuk, termasuk di kursi belakang.", "はい、締めました。"],
-        ["kiri", "⬅️ Jalur kiri", "日本[にほん]では、車[くるま]は左側[ひだりがわ]を走[はし]ります。", "Di Jepang, mobil melaju di sisi kiri.", "Kendaraan di jalur kiri. Saat menyeberang, lihat ke kanan dulu. Sepeda juga di kiri.", "インドネシアと同じですね。"],
-        ["menara", "🗼 Tokyo Tower", "あれが東京[とうきょう]タワーです。緊急[きんきゅう]のとき、救急[きゅうきゅう]は１１９番[ばん]、警察[けいさつ]は１１０番[ばん]です。", "Itu Tokyo Tower. Kalau darurat: ambulans 119, polisi 110.", "119 juga untuk pemadam kebakaran. Telepon ini gratis.", "覚えておきます。"],
-        ["toko", "🏪 Konbini & stasiun", "駅[えき]の近[ちか]くにコンビニがあります。支払[しはら]いもＡＴＭも使[つか]えて、便利[べんり]ですよ。", "Dekat stasiun ada minimarket. Bisa bayar tagihan dan pakai ATM, praktis lho.", "Di kereta, setel HP ke mode senyap (マナーモード) dan jangan menelepon.", "便利ですね。"],
-        ["rumah", "🏠 Sendagi", "もうすぐ千駄木[せんだぎ]です。ゴミは曜日[ようび]ごとに分[わ]けて出[だ]してくださいね。", "Sebentar lagi Sendagi. Sampah dipilah dan dibuang sesuai harinya, ya.", "Buang pagi hari di tempat sampah (ゴミ置き場) sesuai jadwal daerahmu.", "はい、わかりました。"],
+        ["sabuk", "🚗 Sabuk", "まず、シートベルトを締[し]めてください。後[うし]ろの席[せき]でも必要[ひつよう]ですよ。", "Pertama, pakai sabuk pengaman. Di kursi belakang juga wajib, lho.", "Di Jepang semua penumpang wajib memakai sabuk, termasuk di kursi belakang.", "はい、締[し]めました。", "Sudah saya pasang."],
+        ["kiri", "⬅️ Jalur kiri", "日本[にほん]では、車[くるま]は左側[ひだりがわ]を走[はし]ります。", "Di Jepang, mobil melaju di sisi kiri.", "Kendaraan di jalur kiri. Saat menyeberang, lihat ke kanan dulu. Sepeda juga di kiri.", "インドネシアと同[おな]じですね。", "Sama seperti Indonesia, ya."],
+        ["menara", "🗼 Tokyo Tower", "あれが東京[とうきょう]タワーです。緊急[きんきゅう]のとき、救急[きゅうきゅう]は１１９番[ばん]、警察[けいさつ]は１１０番[ばん]です。", "Itu Tokyo Tower. Kalau darurat: ambulans 119, polisi 110.", "119 juga untuk pemadam kebakaran. Telepon ini gratis.", "覚[おぼ]えておきます。", "Akan saya ingat."],
+        ["toko", "🏪 Konbini & stasiun", "駅[えき]の近[ちか]くにコンビニがあります。支払[しはら]いもＡＴＭも使[つか]えて、便利[べんり]ですよ。", "Dekat stasiun ada minimarket. Bisa bayar tagihan dan pakai ATM, praktis lho.", "Di kereta, setel HP ke mode senyap (マナーモード) dan jangan menelepon.", "便利[べんり]ですね。", "Praktis, ya."],
+        ["rumah", "🏠 Sendagi", "もうすぐ千駄木[せんだぎ]です。ゴミは曜日[ようび]ごとに分[わ]けて出[だ]してくださいね。", "Sebentar lagi Sendagi. Sampah dipilah dan dibuang sesuai harinya, ya.", "Buang pagi hari di tempat sampah (ゴミ置き場) sesuai jadwal daerahmu.", "はい、わかりました。", "Baik, mengerti."],
       ];
-      for (const [i, [k, judul, jp, arti, catatan, jawab]] of panelMobil.entries()) {
+      for (const [i, [k, judul, jp, arti, catatan, jawab, artiJawab]] of panelMobil.entries()) {
         await panggung("mobil", { latar: k });
         const atas = `<p class="tb-tugas">${judul} · ${i + 1}/${panelMobil.length}</p>${dialog("nisa", jp, arti)}`;
         if (k === "sabuk") { sfx("mobil"); await sentuh("sabuk", "Ketuk sabuk pengamanmu.", atas, "シートベルト"); T.aksi("pasang"); }
-        await lanjut(`${k === "sabuk" ? `<p class="tb-tugas">✓ ${judul}</p>` : atas}<div class="tb-catat">${esc(catatan)}</div>`, jawab);
+        await lanjut(`${k === "sabuk" ? `<p class="tb-tugas">✓ ${judul}</p>` : atas}<div class="tb-catat">${esc(catatan)}</div>`, jawab, artiJawab);
       }
     },
   };
@@ -286,7 +338,7 @@ export function pasangCerita({ root, nama, kar }) {
     berhenti(); const g = gen, a = ADEGAN[n - 1]; el.dataset.n = n;
     simpan(opsi.sekali ? { l: [n] } : { a: n });
     q("[data-judul]").innerHTML = `<small>Adegan ${n}/${ADEGAN.length} · <span lang="ja">${furi(a.jp)}</span></small><b>${esc(a.judul)}</b>`;
-    q(".tb-kata").innerHTML = a.kata.map(([j, arti]) => `<button type="button" data-jp="${esc(j)}" data-s="w"><b lang="ja">${furi(j)}</b><small>${esc(arti)}</small></button>`).join("");
+    q(".tb-kata").innerHTML = a.kata.map(([j, arti]) => `<button type="button" data-jp="${esc(j)}" data-s="w"><b lang="ja">${furi(j)}</b>${romaHtml(j)}<small>${esc(arti)}</small></button>`).join("");
     q(".tb-kata").scrollLeft = 0;
     q(".tb-menutupi")?.remove(); panel(`<p class="tb-tugas">Menyiapkan…</p>`);
     const t = await siap; if (!hidup(g)) return; T = t;
@@ -298,7 +350,7 @@ export function pasangCerita({ root, nama, kar }) {
   }
   function main(n = 1, o = {}) {
     pasangCss(); tutup(); opsi = o; const r = root(); if (!r) return;
-    r.insertAdjacentHTML("beforeend", `<div class="tb" role="dialog" aria-label="Cerita kedatangan"><div class="tb-isi"><div class="tb-atas"><div data-judul></div><button type="button" data-buku aria-label="Kosakata">📚</button><button type="button" data-lewat>Lewati ⏭</button></div><div class="tb-kata"></div><div class="tb-panggung"></div><div class="tb-panel" aria-live="polite"></div></div></div>`);
+    r.insertAdjacentHTML("beforeend", `<div class="tb" role="dialog" aria-label="Cerita kedatangan"><div class="tb-isi"><div class="tb-atas"><div data-judul></div>${tombolRoma()}<button type="button" data-buku aria-label="Kosakata">📚</button><button type="button" data-lewat>Lewati ⏭</button></div>${tombolSemua()}<div class="tb-kata"></div><div class="tb-panggung"></div><div class="tb-panel" aria-live="polite"></div></div></div>`);
     el = r.lastElementChild;
     el.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b || !el) return;

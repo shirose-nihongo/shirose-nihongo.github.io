@@ -104,4 +104,12 @@ await pg.click(".tb [data-lewat]"); await coach(9);
 for (let n = 10; n <= 13; n++) { await pg.click(":is(.tb-coach, .tb-peta) [data-lewat]"); await pg.waitForSelector(`:is(.tb-coach header, .tb-peta .tb-atas):has-text("${n}/13")`); await pg.waitForTimeout(600); }
 await pg.click(".tb-coach [data-lewat]"); await pg.waitForTimeout(500);
 ok((await simpanan()).s === 1 && await pg.locator(".tb, .tb-coach, #dn-dlg").count() === 0, "Lewati semua adegan: tamat, layar bersih");
+/* pemain lama (sudah pernah memilih tujuan): tetap melihat cerita, bisa melewati semuanya, romaji bisa dimatikan */
+await pg.evaluate(() => { localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "kerja"); localStorage.setItem("shirose-dunia-tiba-tawar", "1"); });
+await buka(false); await adegan(1); await pg.waitForSelector(".tb .tb-semua");
+ok(await pg.isVisible(".tb-panel .tb-roma") && (await pg.textContent(".tb-panel .tb-roma")).startsWith("Mamonaku"), "pemain lama melihat cerita, ada romaji");
+await pg.click(".tb [data-roma]"); ok(!await pg.isVisible(".tb-panel .tb-roma"), "romaji bisa dimatikan"); await pg.click(".tb [data-roma]"); await foto("15-lama");
+await pg.click(".tb .tb-semua"); await pg.waitForSelector(".tb", { state: "detached" }); await pg.waitForSelector("#dn-stage");
+ok((await simpanan()).s === 1 && await pg.locator(".tb, .tb-coach").count() === 0, "lewati semua: tamat");
+await buka(true); await adegan(1); ok(await pg.locator(".tb .tb-semua").count() === 0, "pemain baru tidak punya tombol lewati semua");
 await br.close(); process.exit(gagal ? 1 : 0);

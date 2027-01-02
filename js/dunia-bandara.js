@@ -1,13 +1,13 @@
 /* DUNIA — kedatangan di Jepang: cerita layar penuh (tiba-cerita.js, adegan 1-8) lalu tur di peta (tiba-tur.js, adegan 9-13).
  * Di sini penyambungnya, keliling kamar di Sendagi, dan pilihan tujuan. Kemajuan disimpan di perangkat; bisa diulang. */
-import { SKRIP } from "./dunia-cakap.js?v=20261230h";
-import { furi } from "./dunia-label.js?v=20270102c";
-import { immerse } from "./dunia-hidup.js?v=20270116a";
-import * as Suara from "./dunia-suara.js?v=20270102a";
-import { bukaKomik } from "./dunia-komik.js?v=20270116a";
-import { LAYAR } from "./tiba-data.js?v=20270116a";
-import { pasangCerita, bukaBuku, muat, simpan } from "./tiba-cerita.js?v=20270116a";
-import { pasangTur } from "./tiba-tur.js?v=20270116a";
+import { SKRIP } from "./dunia-cakap.js?v=XTAG";
+import { furi } from "./dunia-label.js?v=XTAG";
+import { immerse } from "./dunia-hidup.js?v=XTAG";
+import * as Suara from "./dunia-suara.js?v=XTAG";
+import { bukaKomik } from "./dunia-komik.js?v=XTAG";
+import { LAYAR, romaHtml } from "./tiba-data.js?v=XTAG";
+import { pasangCerita, bukaBuku, muat, simpan, pasangCss, gantiRoma } from "./tiba-cerita.js?v=XTAG";
+import { pasangTur } from "./tiba-tur.js?v=XTAG";
 
 const acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 /* keliling kamar: [benda, ikon, label titik di kamar (pemain berjalan ke sana), kalimat Kak Nisa, jawaban pemain, catatan] */
@@ -39,7 +39,7 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, kar, SCENES, gamb
   let terakhir = null;   // langkah keliling kamar yang sedang berjalan, supaya bisa dibuka lagi kalau kotaknya tertutup
   const kotak = (html) => { const el = root(); if (!el) return; DN.tutupDlg(); W().dialog = "bandara"; W().jalur = null; el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-bdr" id="dn-dlg">${html}</div>`); return document.getElementById("dn-dlg"); };
   const artinya = (a) => immerse() ? `<details class="dn-arti"><summary>Artinya</summary>${esc(a)}</details>` : `<p class="dn-arti">${esc(a)}</p>`;
-  const kata = (jp, s, putar = 1) => { const [f, a] = SKRIP[jp], k = Suara.kunci(jp) + "-" + s; if (putar) Suara.putar(k, jp); return `<p class="dn-jp" lang="ja">「${furi(f)}」 <button class="dn-spk" onclick="DN.putar('${k}')" aria-label="Dengarkan lagi">🔊</button></p>${artinya(a)}`; };
+  const kata = (jp, s, putar = 1) => { const [f, a] = SKRIP[jp], k = Suara.kunci(jp) + "-" + s; if (putar) Suara.putar(k, jp); pasangCss(); return `<p class="dn-jp" lang="ja">「${furi(f)}」 <button class="dn-spk" onclick="DN.putar('${k}')" aria-label="Dengarkan lagi">🔊</button></p>${romaHtml(f)}${artinya(a)}`; };
   const tutup = `<button class="btn ghost" onclick="DN.tutupDlg()">Nanti dulu</button>`;
   const salah = (jp, s) => { window.Musik?.sfx("salah"); const p = document.getElementById("dn-bdr-p"); if (p) p.innerHTML = kata(jp, s); };
   const pesan = `<div id="dn-bdr-p" role="status"></div>`;
@@ -47,7 +47,7 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, kar, SCENES, gamb
   /* percakapan: lawan bicara berbicara, pemain memilih jawaban; jawaban keliru membuatnya bertanya lagi */
   function cakap(judul, s, baris, lalu, catatan) {
     terakhir = () => cakap(judul, s, baris, lalu, catatan);
-    const [jp, ...pilihan] = baris[0], d = kotak(`<b>${judul === "shien" ? "Kak Nisa" : judul}</b>${kata(jp, s)}${catatan ? `<p><small>${esc(catatan)}</small></p>` : ""}${pesan}<div class="dn-jwb">${acak(pilihan).map(j => { const [t, benar = 1] = [].concat(j); return `<button class="btn" data-b="${benar}" data-t="${t}" lang="ja">${furi(SKRIP[t][0])}</button>`; }).join("")}</div>`);
+    const [jp, ...pilihan] = baris[0], d = kotak(`<b>${judul === "shien" ? "Kak Nisa" : judul}</b>${kata(jp, s)}${catatan ? `<p><small>${esc(catatan)}</small></p>` : ""}${pesan}<div class="dn-jwb">${acak(pilihan).map(j => { const [t, benar = 1] = [].concat(j); return `<button class="btn" data-b="${benar}" data-t="${t}" lang="ja">${furi(SKRIP[t][0])}${romaHtml(SKRIP[t][0])}</button>`; }).join("")}</div>`);
     d.querySelectorAll(".dn-jwb .btn").forEach(b => { b.onclick = () => {
       if (b.dataset.b === "0") { b.disabled = true; salah("すみません、もう一度お願いします。", s); return; }
       window.Musik?.sfx("benar"); d.querySelectorAll(".btn").forEach(x => { x.disabled = true; });
@@ -77,18 +77,18 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, kar, SCENES, gamb
 
   /* pemain memilih tujuan; tiap pilihan membawanya ke tempat yang nyata. wajib = adegan terakhir cerita, tanpa "Nanti dulu" */
   function pilihTujuan(wajib) {
-    kotak(`<b>Kak Nisa</b>${kata("これから、何をしたいですか？", "w")}<div class="dn-jwb">${Object.entries(TUJUAN).map(([k, t]) => `<button class="btn" onclick="DN.tujuanPilih('${k}')"><span lang="ja">${furi(SKRIP[t.jp][0])}</span><small>${t.ikon} ${esc(t.nama)}</small></button>`).join("")}</div>${wajib ? "" : tutup}`);
+    kotak(`<b>Kak Nisa</b>${kata("これから、何をしたいですか？", "w")}<div class="dn-jwb">${Object.entries(TUJUAN).map(([k, t]) => `<button class="btn" onclick="DN.tujuanPilih('${k}')"><span lang="ja">${furi(SKRIP[t.jp][0])}</span>${romaHtml(t.jp)}<small>${t.ikon} ${esc(t.nama)}</small></button>`).join("")}</div>${wajib ? "" : tutup}`);
   }
   const jelas = (t) => `<p>${esc(t.info)}</p>${t.tips ? `<ul class="dn-tips">${t.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
   const pergiKe = (k) => TUJUAN[k].ke ? `<button class="btn" onclick="DN.tujuanKe('${k}')">${TUJUAN[k].tombol}</button>` : `<button class="btn" onclick="DN.tutupDlg()">${TUJUAN[k].tombol}</button>`;
 
   const cerita = pasangCerita({ root, nama, kar });
   const tur = pasangTur(DN, { root, W, SCENES, gambar, taruh, kamar: masukKamar, tujuan: () => pilihTujuan(true), kar });
-  /** cerita belum tamat, atau pemain baru (belum pernah ditawari dan belum memilih tujuan) */
-  const perlu = () => { const m = muat(); return m ? !m.s : ![KT, "shirose-dunia-tiba-tawar", "shirose-dunia-tujuan"].some(k => localStorage.getItem(k)); };   // pemain lama (sudah pernah memilih tujuan) tidak disodori cerita
+  /** semua pemain yang belum menamatkan cerita, baru maupun lama */
+  const perlu = () => !muat()?.s;
   /** lanjut dari adegan yang tersimpan */
   function lanjutkan() {
-    if (!muat()) simpan({ a: 1 });
+    if (!muat()) simpan({ a: 1, lama: [KT, "shirose-dunia-tiba-tawar"].some(k => localStorage.getItem(k)) ? 1 : 0 });   // lama = sudah pernah main: boleh lewati semua
     localStorage.setItem("shirose-dunia-tiba-tawar", "1");
     const a = muat()?.a || 1; tur.bersih();
     if (a > LAYAR) return tur.mulai(a);
@@ -107,6 +107,9 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, kar, SCENES, gamb
   Object.assign(DN, {
     bandara(n) { putarUlang(DI_LOBI[n]); },
     bukuTiba() { DN.tutupDlg(); bukaBuku({ ulang: putarUlang }); },
+    romajiTiba() { gantiRoma(); },
+    /* pemain lama: tandai cerita tamat dan langsung ke Sendagi */
+    lewatiCerita() { window.Musik?.sfx("pilih"); cerita.tutup(); tur.bersih(); simpan({ s: 1 }); DN.tutupDlg(); if (W()) W().dialog = null; window.__duniaScene = null; DN.pergi("kerajaan"); },
     baruTiba() { document.querySelector(".dn-tawar")?.remove(); document.querySelector(".tb-buku")?.remove(); simpan({ a: 1, s: 0 }); window.__duniaScene = null; lanjutkan(); },
     tujuanPilih(k) {
       const t = TUJUAN[k]; if (!t) return; localStorage.setItem(KT, k); window.Musik?.sfx("benar");
@@ -140,10 +143,5 @@ export function pasangBandara(DN, { root, W, esc, nama, suara, kar, SCENES, gamb
     menu.apply(this, x);
     if (muat()?.l?.length) document.querySelector("#dn-set .btn.ghost:last-of-type")?.insertAdjacentHTML("beforebegin", `<button class="btn ghost" style="display:block;width:100%;margin-bottom:6px" onclick="DN.bukuTiba()">📚 Kosakata kedatangan</button>`);
   };
-  /** sekali saja untuk pemain lama yang belum pernah melihatnya */
-  const tawarkan = () => {
-    if (localStorage.getItem("shirose-dunia-tiba-tawar") || perlu() || !root()) return; localStorage.setItem("shirose-dunia-tiba-tawar", "1");
-    root().insertAdjacentHTML("beforeend", `<div class="dn-tawar" role="status"><b>✈️ Rasakan hari pertama di Jepang</b><p>Dari dalam pesawat, lewati imigrasi, lalu dijemput ke kamarmu di Sendagi.</p><button class="btn" onclick="DN.baruTiba()">Mulai dari pesawat</button> <button class="btn ghost" onclick="this.closest('.dn-tawar').remove()">Nanti saja</button></div>`);
-  };
-  return { tawarkan, perlu, lanjutkan };
+  return { perlu, lanjutkan };
 }

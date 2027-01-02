@@ -1,9 +1,9 @@
 /* MAIN · MAID — pelayanan maid café dari pintu sampai pamit: disambut, diantar ke meja, memesan, saus tomat, mantra, makan, foto bareng, membayar, berpamitan.
  * Pelayannya Hani (NPC hana) berseragam maid. Menu & harga: RAK.maid di dunia-belanja.js. Panggung: main-mesin.js. Suara: tools/karaoke/maid.py. */
-import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, kanvas, kotak, kumpul, pipa, polos, kana, tabung, ucapkan } from "./main-mesin.js?v=20270116a";
-import { RAK } from "./dunia-belanja.js?v=20270116a";
-import { NPC, lawanNpc } from "./dunia-npc.js?v=20270102a";
-import * as Suara from "./dunia-suara.js?v=20270102a";
+import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, kanvas, kotak, kumpul, pipa, polos, kana, tabung, ucapkan } from "./main-mesin.js?v=XTAG";
+import { RAK } from "./dunia-belanja.js?v=XTAG";
+import { NPC, lawanNpc } from "./dunia-npc.js?v=XTAG";
+import * as Suara from "./dunia-suara.js?v=XTAG";
 
 const PUTIH = () => cat("#fbfaf6", .32, { clearcoat: .6 }), KAYU = () => cat("#b98656", .5, { clearcoat: .35 }), LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), GELAS = () => cat("#eef8ff", .06, { transparent: true, opacity: .3, depthWrite: false, clearcoat: 1 });
 const MERAH = () => cat("#d33a2c", .3, { clearcoat: 1 });
