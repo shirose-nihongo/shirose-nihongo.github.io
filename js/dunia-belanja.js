@@ -4,13 +4,13 @@
  *   ciri (huruf, boleh digabung): "h" bisa dihangatkan, "s" diberi sumpit, "p" diberi sendok, "b" bukan makanan
  *   id bahan (opsional): kunci BAHAN di dunia-kulkas.js; sesudah dibayar barangnya masuk kulkas
  * Harga = harga termasuk pajak: makanan 8% (dibawa pulang), lainnya 10%. Makan di dalam konbini: makanan siap santap kena 10%. */
-import { TOKO_GEDUNG } from "./dunia-gedung.js?v=20270102c";
-import { BAHAN, tambah } from "./dunia-kulkas.js?v=20261234a";
-import { SKRIP } from "./dunia-cakap.js?v=20261230h";
-import { furi } from "./dunia-label.js?v=20270102c";
-import { kana } from "./dunia-kata.js?v=20270113b";
-import { immerse } from "./dunia-hidup.js?v=20270115a";
-import * as Suara from "./dunia-suara.js?v=20270102a";
+import { TOKO_GEDUNG } from "./dunia-gedung.js?v=XTAG";
+import { BAHAN, tambah } from "./dunia-kulkas.js?v=XTAG";
+import { SKRIP } from "./dunia-cakap.js?v=XTAG";
+import { furi } from "./dunia-label.js?v=XTAG";
+import { kana } from "./dunia-kata.js?v=XTAG";
+import { immerse } from "./dunia-hidup.js?v=XTAG";
+import * as Suara from "./dunia-suara.js?v=XTAG";
 
 /* bahan masak: [id BAHAN, harga, kemasan] -> barang rak biasa dengan id bahan di kolom ke-6 */
 const bahan = (a) => a.map(([id, h, k]) => [BAHAN[id][0], BAHAN[id][1] + " · " + k, h, BAHAN[id][2], "", id]);
