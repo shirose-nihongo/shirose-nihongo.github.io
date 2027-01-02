@@ -8,7 +8,7 @@ import { NPC } from "./dunia-npc.js?v=20270102a";
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";
 /* yang ikut pindah HP; pengaturan perangkat (suara, grafik, immerse) sengaja tidak */
-export const SIMPAN = [K, "shirose-dunia-dompet", "shirose-dunia-kota", "shirose-dunia-tiba", "shirose-dunia-tiba-tawar", "shirose-dunia-tujuan", "shirose-kulkas"];
+export const SIMPAN = [K, "shirose-dunia-dompet", "shirose-dunia-kota", "shirose-dunia-tiba", "shirose-dunia-tiba-tawar", "shirose-dunia-cerita", "shirose-dunia-tujuan", "shirose-kulkas"];
 const hari = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const polos = (s) => s.replace(/\[[^\]]*\]/g, "");
 const acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);

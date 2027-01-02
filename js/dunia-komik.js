@@ -496,7 +496,7 @@ function ensureCss() {
   if (document.getElementById("dn-km-css")) return;
   const st = document.createElement("style"); st.id = "dn-km-css";
   st.textContent = `
-    .dn-km{position:fixed;inset:0;z-index:265;background:#070b14;display:flex;flex-direction:column;width:100vw;height:100dvh;color:#fff;overflow:hidden;}
+    .dn-km{position:fixed;inset:0;z-index:7100;background:#070b14;display:flex;flex-direction:column;width:100vw;height:100dvh;color:#fff;overflow:hidden;}
     .dn-km-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(148,163,184,.2);flex:none;}
     .dn-km-top b{font-size:clamp(14px,3.2vw,18px);color:#fff;}
     .dn-km-top small{display:block;font-size:11.5px;color:#94a3b8;}
@@ -518,7 +518,7 @@ function ensureCss() {
     .dn-km-w.sv{background:rgba(245,158,11,.22);border-color:#f59e0b;color:#fde68a;}
     .dn-km-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
     .dn-km-dots{display:flex;gap:5px;} .dn-km-dots i{width:8px;height:8px;border-radius:999px;background:#475569;display:block;} .dn-km-dots i.on{width:22px;background:#f472b6;}
-    .dn-km-pop{position:fixed;inset:0;z-index:280;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;}
+    .dn-km-pop{position:fixed;inset:0;z-index:7110;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;}
     .dn-km-card{background:#1e293b;border:2px solid #f472b6;border-radius:18px;padding:20px;max-width:420px;width:100%;text-align:center;color:#fff;}
     @media (min-width:900px){
       .dn-km{align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at top,#1e293b,#070b14);}
@@ -651,7 +651,7 @@ export function bukaKomik(key, { gambar, onDone } = {}) {
         <div><b>${esc(sl.judul)}</b><small>POV Komik · ${idx + 1}/${slides.length}</small></div>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn sm ghost" id="km-hafal">🃏 Hafalan (${savedSet.size})</button>
-          <button type="button" class="btn sm ghost" id="km-x">✕</button>
+          <button type="button" class="btn sm ghost" id="km-x">Lewati ⏭</button>
         </div>
       </div>
       <div class="dn-km-panel">
@@ -676,7 +676,7 @@ export function bukaKomik(key, { gambar, onDone } = {}) {
         </div>
       </div>
     </div>`;
-    wrap.querySelector("#km-x").onclick = () => close(false);
+    wrap.querySelector("#km-x").onclick = () => close(!!onDone);   // lewati cutscene = tetap dibawa ke tujuannya
     wrap.querySelector("#km-hafal").onclick = () => renderHafalModal();
     wrap.querySelector("#km-tts").onclick = () => speakJp(sl.jp);
     wrap.querySelector("#km-prev")?.addEventListener("click", () => { idx--; draw(); });

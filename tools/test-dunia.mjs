@@ -14,7 +14,7 @@ await pg.evaluate(async ([css, links, B]) => {
   links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
   window.__rt = []; window.route = (r) => window.__rt.push(r);
   const m = await import(B + "js/dunia.js"); window.__m = m;
-  document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
+  document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-tiba-tawar", "1"); DN.mulai(); DN.tutupAwal();
 }, [css, links, B]);
 const ok = (c, msg) => { if (!c) { console.error("GAGAL:", msg); process.exitCode = 1; } else console.log("ok:", msg); };
 const judul = () => pg.locator(".dn-bar b").innerText();

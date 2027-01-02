@@ -15,7 +15,7 @@ await pg.evaluate(async ([css, links, B]) => {
   links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
   window.route = () => {};
   window.__m = await import(B + "js/dunia.js"); window.__r = await import(B + "js/" + (await (await fetch(B + "js/dunia.js")).text()).match(/dunia-rintangan\.js\?v=\w+/)[0]); window.__a = await import(B + "js/arah.js?v=20261225a");
-  document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); DN.tutupAwal();
+  document.body.innerHTML = await window.__m.renderDunia(); localStorage.setItem("shirose-dunia-tiba-tawar", "1"); DN.mulai(); DN.tutupAwal();
 }, [css, fs.readdirSync("css").filter(f => f.endsWith(".css")), B]);
 for (const id of ["kerajaan", "ueno", "tokyotower", "akihabara", "asakusa", "haneda", "shibuya", "shinjuku", "sudou", "halaman", "kamar", "konbini", "klinik", "kafe", "miyako", "istana", "baju", "buku", "salon", "kedai", "senjata", "rumah", "onsen", "kuil", "akademi", "desa", "pelabuhan", "sekolah", "aula", ...["n5", "n4", "n3", "n2", "n1", "jft", "kaiwa", "mensetsu", "kana"].map(n => "kelas-" + n)]) {
   const putus = await pg.evaluate((id) => {
