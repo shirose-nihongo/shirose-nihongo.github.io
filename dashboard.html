@@ -52,8 +52,11 @@
   .grafik i { display:block; width:100%; min-height:2px; border-radius:4px 4px 0 0; background:linear-gradient(var(--cyan), rgba(94,234,255,.18)); }
   .grafik.uang i { background:linear-gradient(var(--oranye), rgba(255,171,74,.18)); }
   .grafik small { font-size:10px; color:var(--redup); }
+  .gulir { overflow-x:auto; }
+  .gulir td:first-child { min-width:180px; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
   th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--garis); vertical-align:top; overflow-wrap:anywhere; }
+  th, td:not(:first-child) { overflow-wrap:normal; }
   th { color:var(--redup); font-weight:600; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
   code { color:var(--redup); font-size:12px; }
   .bar { height:8px; border-radius:99px; background:rgba(94,234,255,.12); overflow:hidden; margin-top:12px; }
@@ -79,6 +82,7 @@
     thead { display:none; }
     table, tbody, tr, td { display:block; width:100%; }
     tr { padding:8px 0; border-bottom:1px solid var(--garis); }
+    .gulir td:first-child { min-width:0; }
     td { display:flex; justify-content:space-between; gap:12px; border:0; padding:3px 0; text-align:right; }
     td::before { content:attr(data-l); color:var(--redup); text-align:left; flex:none; }
   }
@@ -137,6 +141,7 @@ const tgl = (s) => (s ? new Date(s).toLocaleString("id-ID", { dateStyle: "medium
 const angka = (n) => Number(n || 0).toLocaleString("id-ID");
 const rupiah = (n) => "Rp" + angka(n);
 const ukuran = (b) => (b == null ? "-" : b >= 1e9 ? (b / 1e9).toFixed(2) + " GB" : b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.round(b / 1e3) + " KB");
+const ada = (n) => (n == null ? "-" : angka(n));
 const rahasia = (s) => `<span class="rahasia">${esc(s)}</span>`;
 const tautan = (url, teks) => (/^https:\/\//.test(url || "") ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(teks)}</a>` : esc(teks));
 
@@ -146,7 +151,7 @@ const stat = (judul, nilai, ket) => kartu(judul, `<div class="angka">${nilai}</d
 const jika = (bagian, judul, isi) => (bagian?.ok ? isi(bagian.data) : kartu(judul, `<div class="angka">—</div><div class="galat">${esc(bagian?.error || "Tidak tersedia")}</div>`));
 function tabel(kepala, baris) {
   if (!baris.length) return `<div class="ket">Belum ada data</div>`;
-  return `<table><thead><tr>${kepala.map((k) => `<th>${k}</th>`).join("")}</tr></thead><tbody>${baris.map((b) => `<tr>${b.map((sel, i) => `<td data-l="${kepala[i]}">${sel}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<div class="gulir"><table><thead><tr>${kepala.map((k) => `<th>${k}</th>`).join("")}</tr></thead><tbody>${baris.map((b) => `<tr>${b.map((sel, i) => `<td data-l="${kepala[i]}">${sel}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function grafik(data, nilai, label, kelas = "") {
   const maks = Math.max(1, ...data.map(nilai));
@@ -226,14 +231,14 @@ const HALAMAN = [
       stat("Subscriber", angka(y.subscriber), esc(y.nama)),
       stat("Total tayangan", angka(y.tayangan)),
       stat("Jumlah video", angka(y.jumlahVideo)),
-      kartu("50 video terakhir, paling banyak ditonton di atas", tabel(["Judul", "Tayangan", "Suka", "Komentar", "Tanggal"], peringkat(y.video, (v) => v.tayangan).map((v) => [judulKonten(v), angka(v.tayangan), angka(v.suka), angka(v.komentar), esc(tgl(v.waktu))])) + `<div class="ket">VIRAL = tayangan 2x lipat atau lebih dari biasanya.</div>`, true),
+      kartu("50 video terakhir, paling banyak ditonton di atas", tabel(["Judul", "Tayangan", "Suka", "Komentar", "Share", "Simpan", "Subscriber", "Tanggal"], peringkat(y.video, (v) => v.tayangan).map((v) => [judulKonten(v), angka(v.tayangan), angka(v.suka), angka(v.komentar), ada(v.share), ada(v.simpan), ada(v.subscriber), esc(tgl(v.waktu))])) + `<div class="ket">VIRAL = tayangan 2x lipat atau lebih dari biasanya.</div>` + (y.catatan ? `<div class="galat">${esc(y.catatan)}</div>` : ""), true),
     ].join("")),
   ] },
   { id: "instagram", ikon: "◎", nama: "Instagram", isi: (d) => [
     jika(d.instagram, "Instagram", (g) => [
       stat("Pengikut", angka(g.pengikut), "@" + esc(g.nama)),
       stat("Jumlah post", angka(g.jumlahPost)),
-      kartu("50 post terakhir, paling ramai di atas", tabel(["Caption", "Suka", "Komentar", "Tanggal"], peringkat(g.post, (p) => p.suka + p.komentar).map((p) => [judulKonten(p), angka(p.suka), angka(p.komentar), esc(tgl(p.waktu))])) + `<div class="ket">VIRAL = suka + komentar 2x lipat atau lebih dari biasanya.</div>`, true),
+      kartu("50 post terakhir, paling ramai di atas", tabel(["Caption", "Views", "Suka", "Komentar", "Save", "Share", "Follow", "Tanggal"], peringkat(g.post, (p) => p.tayangan ?? p.suka + p.komentar).map((p) => [judulKonten(p), ada(p.tayangan), angka(p.suka), angka(p.komentar), ada(p.simpan), ada(p.share), ada(p.follow), esc(tgl(p.waktu))])) + `<div class="ket">VIRAL = views (kalau belum ada: suka + komentar) 2x lipat atau lebih dari biasanya. Follow per konten tidak disediakan Meta untuk Reels.</div>` + (g.catatan ? `<div class="galat">${esc(g.catatan)}</div>` : ""), true),
     ].join("")),
   ] },
   { id: "deploy", ikon: "⇪", nama: "GitHub", isi: (d) => [
