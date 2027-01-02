@@ -1,0 +1,118 @@
+{
+ "slug": "construction",
+ "nama": "Konstruksi",
+ "draf": true,
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Perkenalan alat",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "佐藤[さとう]さん",
+     "jp": "今日[きょう]から研修[けんしゅう]を始[はじ]めます。よろしくお願[ねが]いします。",
+     "id": "Mulai hari ini pelatihan dimulai. Mohon kerja samanya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⛑️",
+       "ヘルメット",
+       "helm",
+       "Melindungi kepala. Wajib dipakai di lokasi."
+      ],
+      [
+       "🔨",
+       "金[かな]づち",
+       "palu",
+       "Memukul paku."
+      ],
+      [
+       "🪚",
+       "のこぎり",
+       "gergaji",
+       "Memotong kayu."
+      ],
+      [
+       "📏",
+       "巻[ま]き尺[じゃく]",
+       "meteran",
+       "Mengukur panjang."
+      ],
+      [
+       "🧤",
+       "軍手[ぐんて]",
+       "sarung tangan kerja",
+       "Melindungi tangan saat mengangkat."
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "金[かな]づちを取[と]ってください。",
+     "tanya": "Sato-san minta apa?",
+     "pilihan": [
+      "Palu",
+      "Gergaji",
+      "Meteran"
+     ],
+     "benar": 0,
+     "jelas": "金づち = palu."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Aturan lokasi & kerja ringan",
+   "adegan": [
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ヘルメットを必[かなら]ずかぶる",
+       "Helm wajib dipakai"
+      ],
+      [
+       "指差[ゆびさ]し確認[かくにん]をする",
+       "Lakukan cek tunjuk-sebut"
+      ],
+      [
+       "分[わ]からない時[とき]は聞[き]く",
+       "Kalau tidak paham, tanya"
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Persiapan sebelum kerja",
+     "langkah": [
+      [
+       "朝礼[ちょうれい]",
+       "Apel pagi"
+      ],
+      [
+       "危険予知[きけんよち]",
+       "Mengenali bahaya"
+      ],
+      [
+       "道具[どうぐ]の点検[てんけん]",
+       "Periksa alat"
+      ],
+      [
+       "作業開始[さぎょうかいし]",
+       "Mulai kerja"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Angkat kayu",
+     "ikon": "🪵",
+     "jp": "腰[こし]を落[お]として持[も]ち上[あ]げます。",
+     "kali": 3
+    }
+   ]
+  }
+ ]
+}
