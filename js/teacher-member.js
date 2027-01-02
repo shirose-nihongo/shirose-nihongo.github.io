@@ -14,7 +14,13 @@ function sisaTeks(s) {
 /* Tanggal berakhir tiap paket (siswa.aksesSampai, js/akses-paket.js). */
 function paketTeks(s) {
   const nama = (k) => k === "jft" ? "JFT" : k.startsWith("ssw_") ? "SSW " + (((window.__mbBidang || []).find((b) => b.slug === k.slice(4)) || {}).nama || k.slice(4)) : k.toUpperCase();
-  return Object.entries(s.aksesSampai || {}).filter(([, t]) => Number(t) > Date.now()).sort((a, b) => a[1] - b[1]).map(([k, t]) => esc(nama(k)) + " s/d " + fmtTgl(t)).join(" · ");
+  let as = s.aksesSampai || {}; const t0 = Number(s.memberSampai) || 0;
+  if (!Object.keys(as).length && t0 > Date.now()) {   // akun bertanggal satu: tiap paket terbuka ditampilkan sendiri
+    as = {}; LV.forEach((l) => { if ((s.aksesLevel || {})[l] === true) as[l] = t0; });
+    if (s.aksesJft === true) as.jft = t0;
+    Object.entries(s.aksesSswBidang || {}).forEach(([k, v]) => { if (v === true) as["ssw_" + k] = t0; });
+  }
+  return Object.entries(as).filter(([, t]) => Number(t) > Date.now()).sort((a, b) => a[1] - b[1]).map(([k, t]) => esc(nama(k)) + " s/d " + fmtTgl(t)).join(" · ");
 }
 function kelompok(s) {
   if ((s.role || "student") !== "student") return null;
