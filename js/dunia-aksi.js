@@ -417,6 +417,13 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
     if (!main3D({ j: "pesawat", x: 50, y: 50, i: -1, kota }, me, () => { if (W() === w) w.dialog = null; })) { w.dialog = null; window.toast?.("Terbang butuh perangkat yang mendukung WebGL 2."); }
   };
 
+  /** praktik pelatihan SSW (latih-ssw.js): game シゴト yang sama, di pulaunya, dengan alat hari itu; false = perangkat tidak bisa 3D */
+  DN.kerjaLatih = (barang, pulang) => {
+    const w = W(), me = document.getElementById("dn-me"); if (!w || !me) return false; DN.tutupDlg(); w.dialog = "aksi"; w.jalur = null; w.keys = {};
+    const ok = main3D({ j: "kerja", i: -1, x: w.pos.x, y: w.pos.y, barang }, me, (x) => { if (W() === w) w.dialog = null; pulang(x); });
+    if (!ok) w.dialog = null; return ok;
+  };
+
   /* mulai aksi di tempat ke-n peta ini */
   DN.aksiKu = (n, sudahCs) => {
     const w = W(), s = w && daftar(w.scene)[n], me = document.getElementById("dn-me"); if (!s || !me) return;
