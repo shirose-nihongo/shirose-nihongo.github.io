@@ -5,10 +5,13 @@ import { furi } from "./dunia-label.js?v=20270102c";
 import { kana } from "./dunia-kata.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { NPC } from "./dunia-npc.js?v=20270102a";
+import { SHIFT } from "./kerja-shift.js?v=20270102k";
+import { LOWONGAN, lowongan } from "./kerja-daftar.js?v=20270102k";
+export { SHIFT };
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";
 /* yang ikut pindah HP; pengaturan perangkat (suara, grafik, immerse) sengaja tidak */
-export const SIMPAN = [K, "shirose-dunia-dompet", "shirose-dunia-kota", "shirose-dunia-tiba", "shirose-dunia-tiba-tawar", "shirose-dunia-tujuan", "shirose-kulkas"];
+export const SIMPAN = [K, "shirose-dunia-dompet", "shirose-dunia-kota", "shirose-dunia-tiba", "shirose-dunia-tiba-tawar", "shirose-dunia-tujuan", "shirose-kulkas", "shirose-kerja"];
 const hari = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const polos = (s) => s.replace(/\[[^\]]*\]/g, "");
 const acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
@@ -77,17 +80,7 @@ const SAPA = [
 /* menyinggung apa yang dikerjakan pemain hari ini */
 const INGAT = { kerja: ["アルバイト、おつかれさま。", "Capek ya habis kerja."], masak: ["料理[りょうり]をしたんですか。いいですね。", "Tadi masak? Enak, ya."], belanja: ["買[か]い物[もの]しましたか。", "Habis belanja?"], telepon: ["ご家族[かぞく]は元気[げんき]ですか。", "Keluargamu sehat?"], gaji: ["給料日[きゅうりょうび]ですね。おめでとう！", "Hari gajian, ya. Selamat!"] };
 
-/* ---------- kerja shift di konbini ---------- */
-export const SHIFT = [
-  ["いらっしゃいませ、と言[い]ってください。お客[きゃく]さんが来[き]ました。", "Pembeli masuk.", "いらっしゃいませ。", ["さようなら。", "おやすみなさい。"]],
-  ["これ、温[あたた]めてください。", "Pembeli minta bentonya dihangatkan.", "はい、少々[しょうしょう]お待[ま]ちください。", ["いいえ、結構[けっこう]です。", "いただきます。"]],
-  ["袋[ふくろ]をください。", "Pembeli minta kantong.", "はい、三円[さんえん]です。", ["はい、三時[さんじ]です。", "袋[ふくろ]は食[た]べません。"]],
-  ["トイレはどこですか。", "Pembeli mencari toilet.", "あちらです。", ["これです。", "明日[あした]です。"]],
-  ["お会計[かいけい]は八百円[はっぴゃくえん]です。千円[せんえん]もらいました。", "Kembaliannya berapa?", "二百円[にひゃくえん]のお返[かえ]しです。", ["八百円[はっぴゃくえん]のお返[かえ]しです。", "千円[せんえん]のお返[かえ]しです。"]],
-  ["お箸[はし]はありますか。", "Pembeli minta sumpit.", "はい、おつけします。", ["はい、おいしいです。", "いいえ、寒[さむ]いです。"]],
-  ["帰[かえ]ります。ありがとう。", "Pembeli pamit.", "ありがとうございました。", ["はじめまして。", "お願[ねが]いします。"]],
-  ["この紙[かみ]をコピーしたいです。", "Pembeli mau fotokopi.", "コピー機[き]はあちらです。", ["紙[かみ]は食[た]べ物[もの]です。", "コピーはおいしいです。"]],
-];
+/* ---------- kerja shift di konbini (kalimatnya: kerja-shift.js) ---------- */
 export const GAJI = { kotor: 18000, sewa: 6000, listrik: 1500 }, PER_GAJI = 3, UPAH = 200;   // uang saku per jawaban benar; gaji besar cair tiap 3 shift
 
 /* ---------- HP: keluarga & teman ---------- */
@@ -112,7 +105,7 @@ const KEJADIAN = [
   ["おすそ分[わ]け", "作[つく]りすぎたので、どうぞ。", "Tetangga membagi masakan.", [["ありがとうございます。いただきます。", 0, "Hangat di perut, hangat di hati."], ["いいんですか。うれしいです。", 0, "「もちろん」 katanya. Kamu mulai merasa punya tempat di sini."]]],
 ];
 
-export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => false, tampil = () => {}, musim = () => "dingin" }) {
+export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => false, tampil = () => {}, musim = () => "dingin", kar = () => null }) {
   let kini = null, dengar = null, shift = null, soal = null;
   const dompet = (u) => DN.dompet ? DN.dompet(u) : 0;
   const kotak = (html, kelas = "") => { const el = root(); if (!el) return null; DN.tutupDlg(); W().dialog = "hati"; W().jalur = null; el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-hati ${kelas}" id="dn-dlg" role="dialog">${html}</div>`); return document.getElementById("dn-dlg"); };
@@ -176,12 +169,21 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
     if (document.querySelector(".dn-ponsel")) { DN.tutupDlg(); return; }
     const s = baca(), bab = BAB[s.bab];
     ponsel(`<div class="dn-widget">${bab ? `<b>Bab ${s.bab + 1}: ${esc(bab[0])}</b><p>${esc(bab[1])}</p><ul>${progres(s).map(p => `<li>${p.ada >= p.n ? "✅" : "⬜"} ${esc(p.teks)} <small>${p.ada}/${p.n}</small></li>`).join("")}</ul>` : `<b>Semua bab tamat 🎉</b><p>Sendagi sudah jadi rumahmu.</p>`}</div>
-      <div class="dn-apps">${app("toko", "Kerja", "kerja")}${app("telepon", "Telepon", "telepon")}${app("chat", "Chat", "chat")}${app("uang", "Kirim uang", "kirimUang")}${app("buku", "Harian", "harian")}${app("kue", "Ultah", "ultah")}</div>
+      <div class="dn-apps">${app("toko", "Kerja", "lowongan")}${app("telepon", "Telepon", "telepon")}${app("chat", "Chat", "chat")}${app("uang", "Kirim uang", "kirimUang")}${app("buku", "Harian", "harian")}${app("kue", "Ultah", "ultah")}</div>
       <p class="dn-saldo">Dompet ${yen(dompet())}</p>
       <button type="button" class="btn ghost" style="width:100%;margin-top:8px;" onclick="DN.tutupDlg()">🏠 Home (Tutup HP)</button>`);
   };
 
-  /* ---------- kerja ---------- */
+  /* ---------- kerja sambilan: 8 tempat, tiap tempat 3 hari (kerja-mesin.js) ---------- */
+  const hariKerja = (id) => { try { return JSON.parse(localStorage.getItem("shirose-kerja"))?.[id]?.hari || 0; } catch (e) { return 0; } };
+  DN.lowongan = () => ponsel(`<b lang="ja">${furi("アルバイト")}</b><p>Kerja sambilan di sekitar Sendagi. Tiap tempat 3 hari.</p><div class="dn-jwb">${LOWONGAN.map(l => { const n = hariKerja(l.id); return `<button class="btn" onclick="DN.lamar('${l.id}')">${l.ikon} ${esc(l.nama)}<small>${n >= 3 ? "🎓 tamat" : `hari ${n}/3`}${l.cewek ? " · karakter cewek" : ""}</small></button>`; }).join("")}<button class="btn ghost" onclick="DN.kerja()">🏪 Shift harian Shirose Mart</button></div>${balik}`);
+  DN.lamar = async (id) => {
+    const l = lowongan(id); if (!l) return; DN.tutupDlg();
+    if (W()?.scene !== l.scene) DN.pergi(l.scene);
+    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270102k"), l.muat()]); } catch (e) { console.error("kerja", e); (window.toast || (() => {}))("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
+    return M.bukaKerja(isi.default, { kar: kar(), nama: nama(), dompet, selesai: (job, hari, h) => { if (!h.baru) return; catat("kerja"); if (h.tamat) catat("gaji"); } });
+  };
+
   DN.kerja = () => {
     if (baca().shiftHari === hari()) { ponsel(`<div class="dn-widget"><b>Shift hari ini sudah selesai</b><p>Istirahat dulu. Besok datang lagi.</p></div>${balik}`); return; }
     DN.pergi("konbini"); shift = { q: acak(SHIFT).slice(0, 5), n: 0, benar: 0 }; setTimeout(() => DN.shiftSoal(), 400);
@@ -289,6 +291,8 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
       if (!el.dataset.hati) { el.dataset.hati = 1; new MutationObserver(() => mik(el)).observe(el, { childList: true, subtree: true }); }
       dengar?.abort(); if (id !== "konbini") shift = null;
       el.querySelector(".dn-hp")?.remove(); el.insertAdjacentHTML("beforeend", `<button type="button" class="dn-hp" onclick="DN.hp()">📱 HP</button>`);
+      el.querySelector(".dn-lowong")?.remove();
+      const l = LOWONGAN.find(x => x.scene === id); if (l) el.insertAdjacentHTML("beforeend", `<button type="button" class="dn-hp dn-lowong" onclick="DN.lamar('${l.id}')">💼 Kerja di sini</button>`);
       if (["kerajaan", "ueno", "shibuya", "asakusa", "sekolah"].includes(id)) setTimeout(() => sambut(id), 3500);
     },
     pakai(x) { fb = x; },
