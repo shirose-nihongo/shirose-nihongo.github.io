@@ -257,22 +257,40 @@ function analisis(nama, daftar) {
 }
 
 /* ---------- aktivitas siswa ---------- */
-let hariDipilih = "";
+let hariDipilih = "", bulanDipilih = "";
 const namaHari = (ymd, panjang) => new Date(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6)}T00:00:00Z`).toLocaleDateString("id-ID", { timeZone: "UTC", day: "numeric", month: "short", ...(panjang ? { weekday: "long" } : {}) });
 const JENIS_AKT = [["kanji", "Kanji"], ["kosakata", "Kosakata"], ["latihan", "Latihan"], ["ujian", "Soal ujian"], ["sesi", "Sesi"]];
-function halamanAktivitas(f) {
-  const hari = f.hari.includes(hariDipilih) ? hariDipilih : f.hari.at(-1);
-  const aktifPada = (h) => f.siswa.filter((s) => s.aktivitas[h]);
+const judulBulan = (ym) => new Date(`${ym.slice(0, 4)}-${ym.slice(4)}-01T00:00:00Z`).toLocaleDateString("id-ID", { timeZone: "UTC", month: "long", year: "numeric" });
+function halamanAktivitas(f, riwayat) {
+  // "" = 14 hari terakhir; selain itu YYYYMM dari riwayat (dimuat saat dipilih).
+  const hariIni = f.hari.at(-1), akhirBulan = (ym) => new Date(Date.UTC(ym.slice(0, 4), ym.slice(4), 0)).getUTCDate();
+  const bulanIni = [0, 1, 2].map((i) => new Date(Date.UTC(hariIni.slice(0, 4), hariIni.slice(4, 6) - 1 - i, 1)).toISOString().slice(0, 7).replace("-", ""));
+  const pilihBulan = kartu("Rentang waktu", `<div class="chip">${["", ...bulanIni].map((b) => `<button data-bulan="${b}"${b === bulanDipilih ? ' aria-pressed="true"' : ""}>${b ? judulBulan(b) : "14 hari terakhir"}</button>`).join("")}</div>`, true);
+  let daftarHari = f.hari, siswa = f.siswa;
+  if (bulanDipilih) {
+    if (!riwayat?.ok) return pilihBulan + kartu(judulBulan(bulanDipilih), riwayat ? `<div class="galat">${esc(riwayat.error)}</div>` : `<div class="ket">Memuat…</div>`, true);
+    daftarHari = Array.from({ length: akhirBulan(bulanDipilih) }, (_, i) => bulanDipilih + String(i + 1).padStart(2, "0")).filter((h) => h <= hariIni);
+    siswa = f.siswa.map((s) => ({ ...s, aktivitas: riwayat.data.siswa[s.uid] || {} }));
+  }
+  const aktifPada = (h) => siswa.filter((s) => s.aktivitas[h]);
+  const hari = daftarHari.includes(hariDipilih) ? hariDipilih : [...daftarHari].reverse().find((h) => aktifPada(h).length) || daftarHari.at(-1);
+  const sebulan = bulanDipilih ? siswa.map((s) => {
+    const catatan = daftarHari.map((h) => s.aktivitas[h]).filter(Boolean);
+    return { ...s, hariAktif: catatan.length, total: (k) => catatan.reduce((n, a) => n + (a[k] || 0), 0) };
+  }).filter((s) => s.hariAktif).sort((a, b) => b.hariAktif - a.hariAktif) : [];
   const orang = aktifPada(hari).sort((a, b) => (b.aktivitas[hari].menit || 0) - (a.aktivitas[hari].menit || 0));
   return [
-    stat("Siswa aktif " + (hari === f.hari.at(-1) ? "hari ini" : namaHari(hari)), angka(orang.length), "dari " + angka(f.siswaTotal) + " siswa"),
+    pilihBulan,
+    stat("Siswa aktif " + (hari === hariIni ? "hari ini" : namaHari(hari)), angka(orang.length), "dari " + angka(f.siswaTotal) + " siswa"),
     stat("Total menit belajar", angka(orang.reduce((n, s) => n + (s.aktivitas[hari].menit || 0), 0)), namaHari(hari, true)),
-    kolom("Siswa aktif per hari (14 hari)", f.hari.map((h) => ({ label: namaHari(h), nilai: aktifPada(h).length }))),
-    kartu("Pilih hari", `<div class="chip">${[...f.hari].reverse().map((h) => `<button data-hari="${h}"${h === hari ? ' aria-pressed="true"' : ""}>${namaHari(h)} · ${aktifPada(h).length}</button>`).join("")}</div>`, true),
+    kolom("Siswa aktif per hari (" + (bulanDipilih ? judulBulan(bulanDipilih) : "14 hari") + ")", daftarHari.map((h) => ({ label: namaHari(h), nilai: aktifPada(h).length }))),
+    kartu("Pilih hari", `<div class="chip">${[...daftarHari].reverse().map((h) => `<button data-hari="${h}"${h === hari ? ' aria-pressed="true"' : ""}>${namaHari(h)} · ${aktifPada(h).length}</button>`).join("")}</div>`, true),
     kartu("Siapa saja · " + namaHari(hari, true), tabel(["Nama", "Email", "Menit", "Yang dilakukan", "Terakhir tersimpan"], orang.map((s) => {
       const a = s.aktivitas[hari];
-      return [rahasia(s.nama), rahasia(s.email), a.menit ? angka(a.menit) : "-", esc(JENIS_AKT.filter(([k]) => a[k]).map(([k, n]) => `${n} ${a[k]}`).join(", ") || "Buka aplikasi"), hari === f.hari.at(-1) ? esc(tgl(s.terakhir)) : "-"];
+      return [rahasia(s.nama), rahasia(s.email), a.menit ? angka(a.menit) : "-", esc(JENIS_AKT.filter(([k]) => a[k]).map(([k, n]) => `${n} ${a[k]}`).join(", ") || "Buka aplikasi"), hari === hariIni && !bulanDipilih ? esc(tgl(s.terakhir)) : "-"];
     })) + `<div class="ket">Hanya siswa yang login. Data terkirim tiap selesai sesi, saat aplikasi ditutup, atau tiap 10 menit. Menit baru tercatat sejak fitur ini dipasang.</div>` + (f.catatanAktivitas ? `<div class="galat">${esc(f.catatanAktivitas)}</div>` : ""), true),
+    bulanDipilih ? kartu("Rekap " + judulBulan(bulanDipilih), tabel(["Nama", "Hari aktif", "Yang dilakukan"], sebulan.map((s) =>
+      [rahasia(s.nama), angka(s.hariAktif), esc(JENIS_AKT.filter(([k]) => s.total(k)).map(([k, n]) => `${n} ${angka(s.total(k))}`).join(", ") || "Buka aplikasi")])), true) : "",
   ].join("");
 }
 
@@ -304,7 +322,7 @@ const HALAMAN = [
       kartu("Semua siswa", `<input class="cari" type="search" placeholder="Cari nama, email, kelas, atau WA" aria-label="Cari siswa">` + tabel(["Nama", "Email", "WA", "Kelas", "Daftar"], f.siswa.map((s) => [rahasia(s.nama), rahasia(s.email), tautanWa(s.wa), esc(s.kelas), esc(tgl(s.dibuat))])), true),
     ].join("")),
   ] },
-  { id: "aktivitas", ikon: "◉", nama: "Aktivitas siswa", isi: (d) => [jika(d.firestore, "Aktivitas siswa", halamanAktivitas)] },
+  { id: "aktivitas", ikon: "◉", nama: "Aktivitas siswa", isi: (d) => [jika(d.firestore, "Aktivitas siswa", (f) => halamanAktivitas(f, d.riwayat))] },
   { id: "kelola", ikon: "✎", nama: "Kelola siswa", isi: () => [
     `<div class="lebar ket">Ini dashboard guru yang asli: daftarkan siswa, buka akses, atur kelas. <a href="teacher.html" target="_blank" rel="noopener">Buka layar penuh</a>. Login guru terpisah dan tetap masuk walau dashboard ini keluar.</div>`,
     `<iframe class="guru" src="teacher.html" title="Dashboard guru"></iframe>`,
@@ -422,7 +440,22 @@ $("halaman").addEventListener("load", (e) => {
   if (e.target.tagName !== "IFRAME") return;
   try { ["pointerdown", "keydown", "scroll"].forEach((ev) => e.target.contentWindow.addEventListener(ev, () => cekDiam(true), { passive: true, capture: true })); } catch { /* beda domain */ }
 }, true);
-$("halaman").addEventListener("click", (e) => {
+$("halaman").addEventListener("click", async (e) => {
+  const m = e.target.closest("button[data-bulan]");
+  if (m) {
+    bulanDipilih = m.dataset.bulan; hariDipilih = "";
+    if (bulanDipilih && !data.riwayat?.ok) {
+      delete data.riwayat; gambar();
+      try {
+        const r = await fetch(WORKER_URL + "?bagian=riwayat", { headers: { Authorization: "Bearer " + await auth.currentUser.getIdToken() }, cache: "no-store", signal: AbortSignal.timeout(60000) });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const hasil = (await r.json()).riwayat || { ok: false, error: "Worker masih versi lama. Tempel ulang kodenya." };
+        if (data) data.riwayat = hasil;
+      } catch (err) { if (data) data.riwayat = { ok: false, error: "Gagal memuat: " + err.message }; }
+      if (!data) return;
+    }
+    return gambar();
+  }
   const b = e.target.closest("button[data-hari]");
   if (!b) return;
   hariDipilih = b.dataset.hari;

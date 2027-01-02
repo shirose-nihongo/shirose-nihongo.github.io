@@ -130,8 +130,39 @@ async function bagianFirestore(env) {
 
   return {
     siswaTotal: daftar.length, punyaWa: daftar.filter((s) => s.wa).length, hari, catatanAktivitas,
-    siswa: daftar.map(({ uid, ...s }) => ({ ...s, aktivitas: aktivitas.get(uid)?.hari || {}, terakhir: aktivitas.get(uid)?.terakhir || "" })),
+    siswa: daftar.map((s) => ({ ...s, aktivitas: aktivitas.get(s.uid)?.hari || {}, terakhir: aktivitas.get(s.uid)?.terakhir || "" })),
   };
+}
+
+/* Riwayat aktivitas bulan ini + 2 bulan sebelumnya. Hanya diambil kalau diminta: 1 baca per dokumen aktivitas.
+ * Dua bentuk dokumen: bulanan m-YYYYMM { hari } dan harian lama YYYYMMDD (sama seperti listActivity di aplikasi). */
+async function bagianRiwayat(env) {
+  butuh(env, "FIREBASE_SERVICE_ACCOUNT");
+  const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
+  const tok = await accessToken(sa);
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents:runQuery`, {
+    method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "activity", allDescendants: true }], limit: 20000 } }),
+  });
+  if (!r.ok) throw new Error("aktivitas " + r.status);
+  const kini = new Date(Date.now() + 25200000);
+  const bulan = [0, 1, 2].map((i) => new Date(Date.UTC(kini.getUTCFullYear(), kini.getUTCMonth() - i, 1)).toISOString().slice(0, 7).replace("-", ""));
+  const dok = (await r.json()).filter((x) => x.document).map((x) => {
+    const bagian = x.document.name.split("/");
+    return { uid: bagian.at(-3), id: bagian.at(-1), f: x.document.fields || {} };
+  });
+  const lengkap = new Set(dok.filter((d) => d.id.startsWith("m-") && d.f.lengkap?.booleanValue).map((d) => d.uid + d.id.slice(2)));
+  const siswa = {};
+  const tambah = (uid, ymd, isi) => {
+    const t = ((siswa[uid] ||= {})[ymd] ||= {});
+    for (const [k, v] of Object.entries(isi)) { const n = Number(v?.integerValue ?? v?.doubleValue ?? 0); if (n) t[k] = (t[k] || 0) + n; }
+  };
+  for (const d of dok) {
+    if (d.id.startsWith("m-")) {
+      for (const [ymd, v] of Object.entries(d.f.hari?.mapValue?.fields || {})) if (bulan.includes(ymd.slice(0, 6))) tambah(d.uid, ymd, v.mapValue?.fields || {});
+    } else if (/^\d{8}$/.test(d.id) && bulan.includes(d.id.slice(0, 6)) && !lengkap.has(d.uid + d.id.slice(0, 6))) tambah(d.uid, d.id, d.f);
+  }
+  return { bulan, siswa };
 }
 
 async function bagianTraffic(env) {
@@ -453,11 +484,11 @@ export default {
       const semua = {
         firestore: () => bagianFirestore(env), traffic: () => bagianTraffic(env), r2: () => bagianR2(env), github: () => bagianGitHub(env),
         uang: () => bagianUang(env), youtube: () => bagianYouTube(env), instagram: () => bagianInstagram(env), pages: () => kuotaPages(),
-        workers: () => kuotaWorkers(env), r2ops: () => kuotaR2(env), fsKuota: () => kuotaFirestore(env),
+        workers: () => kuotaWorkers(env), r2ops: () => kuotaR2(env), fsKuota: () => kuotaFirestore(env), riwayat: () => bagianRiwayat(env),
       };
       // ?bagian=a,b hanya mengerjakan bagian itu, supaya dashboard bisa tampil bertahap.
       const minta = (new URL(req.url).searchParams.get("bagian") || "").split(",").filter((n) => Object.hasOwn(semua, n));
-      const hasil = await Promise.all((minta.length ? minta : Object.keys(semua)).map((n) => jalankan(n, semua[n])));
+      const hasil = await Promise.all((minta.length ? minta : Object.keys(semua).filter((n) => n !== "riwayat")).map((n) => jalankan(n, semua[n])));
       return out(200, Object.fromEntries(hasil.map((h) => [h.nama, h])));
     } catch (e) {
       return out(500, { error: "Gagal memuat dashboard." });
