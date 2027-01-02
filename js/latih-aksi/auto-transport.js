@@ -1,7 +1,7 @@
 /* LATIH · TRANSPORTASI (truk & bus) — aksi praktik 20 hari di pulau angkutan (docs/latih-aksi.md). Hari mengemudi memakai lintasan js/main-trek.js.
  * Urutan dan kalimat tiap aksi dari data/latih-ssw/auto-transport.json (a.langkah, urutan benar); isinya dari data/ssw/auto-transport. */
 import { THREE, V, bola, bunyi, cat, donat, furi, jepit, kanvas, kotak, kumpul, tabung, ucapkan } from "../main-mesin.js?v=20270116b";
-import { kendaraan, lintasan, petaLintasan } from "../main-trek.js?v=20270116b";
+import { kendaraan, lintasan, petaLintasan } from "../main-trek.js?v=20270117a";
 
 const ja = (s) => `<span lang="ja">${furi(s)}</span>`;
 const PI = Math.PI;

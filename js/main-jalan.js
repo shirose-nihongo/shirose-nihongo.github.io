@@ -8,7 +8,7 @@ import { kualitas } from "./main-hemat.js?v=20270116b";
 import { pasangLOD } from "./main-lod.js?v=20270116b";
 import { warga3D } from "./karakter-warga.js?v=20270102a";
 import { JP, labelId } from "./dunia-label.js?v=20270102c";
-import { pagarTangga, puncakTangga, TANGGA, tinggiTangga } from "./main-tangga.js?v=20270116b";
+import { pagarTangga, puncakTangga, TANGGA, tinggiTangga } from "./main-tangga.js?v=20270117a";
 
 const SK = SK_SEPEDA, U = Math.PI * 2, LARI = 6.4, GOWES = 12, DEKAT = 36;   // DEKAT: warga dalam jarak ini memakai model 3D, sisanya papan bergambar
 const JURANG = -1.5;   // lebih rendah dari ini = dasar jurang, tidak bisa dijalani (hanya Ochanomizu yang berjurang)

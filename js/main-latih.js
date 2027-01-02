@@ -2,7 +2,7 @@
  * Panggung: main-mesin.js (karakter pemain asli), tempat: main-wahana.js. Isi hari: data/latih-ssw/<slug>.json. Semua perintah diucapkan dalam bahasa Jepang. */
 import { THREE, V, buka3D, bunyi, campur, cat, dariPersen, donat, esc, furi, jepit, kanvas, kePersen, kotak, kumpul, polos, tabung, ucapkan } from "./main-mesin.js?v=20270116b";
 import { dunia } from "./main-wahana.js?v=20270116b";
-import { LANGKAH } from "./dunia-langkah.js?v=20270116b";   // petak peta yang menghalangi jalan (gedung, pagar, air)
+import { LANGKAH } from "./dunia-langkah.js?v=20270117a";   // petak peta yang menghalangi jalan (gedung, pagar, air)
 
 const orang = (skinTone, hairColor, cewek, rambut = cewek ? "fh_bob_pendek" : "short") => ({ skinTone, hairColor, ...(cewek ? { body: "female" } : {}), equipped: { rambut } });
 const PELATIH = {

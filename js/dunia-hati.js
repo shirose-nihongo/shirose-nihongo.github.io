@@ -6,7 +6,7 @@ import { kana } from "./dunia-kata.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { NPC } from "./dunia-npc.js?v=20270102a";
 import { SHIFT } from "./kerja-shift.js?v=20270116b";
-import { LOWONGAN, lowongan, statusKerja, TUNGGU } from "./kerja-daftar.js?v=20270116b";
+import { LOWONGAN, lowongan, statusKerja, TUNGGU } from "./kerja-daftar.js?v=20270117a";
 import { ingatMisi, MISI } from "./kerja-misi.js?v=20270116b";
 export { MISI, SHIFT };
 
@@ -232,7 +232,7 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
   async function mulaiKerja(l) {
     DN.tutupDlg();
     if (W()?.scene !== l.scene) DN.pergi(l.scene);
-    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270116b"), l.muat()]); } catch (e) { console.error("kerja", e); pesan("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
+    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270117a"), l.muat()]); } catch (e) { console.error("kerja", e); pesan("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
     return M.bukaKerja(isi.default, { kar: kar(), nama: nama(), dompet, selesai: (job, hari, h) => { if (!h.baru) return; catat("kerja"); if (h.tamat) catat("gaji"); },
       pulang: () => { DN.pergi("kamar"); pesan("🏠 Shift selesai, kamu pulang. お疲れ様でした。"); } });
   }
