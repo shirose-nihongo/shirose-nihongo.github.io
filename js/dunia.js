@@ -1722,7 +1722,7 @@ const DN = window.DN = {
     const ps = window.__duniaPos; if (balik && ps && ps.s === W.scene) { W.pos = { x: ps.x, y: ps.y }; W.mati = performance.now() + 900; tampil(); }   // kembali dari fitur/game: berdiri di tempat yang sama
   },
   aksi() { aksi(dekat()); },
-  async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw; (await import("./latih-ssw.js?v=20270102d")).bukaLatih(pilihan); },
+  async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw; (await import("./latih-ssw.js?v=20270102d")).bukaLatih(pilihan, { kar: S().siswa?.karakter || {}, hemat: Grafik.tingkat() === "hemat" }); },
   musik() { Musik.setAktif(!Musik.aktif()); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
   kualitas3d(k) { pilihKualitas(k); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   grafik(k) { Grafik.pilih(k); terapGrafik(); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
