@@ -7,7 +7,7 @@ import { dunia } from "./main-wahana.js?v=20270102c";
 const TEMPAT = {
   construction: { peta: "pulau-konstruksi", x: 50, y: 70, helm: "#ffd23f", baju: "hoodie_biru", rompi: "#ff8a2a" },
   agriculture: { peta: "pulau-pertanian", x: 50, y: 70, helm: "#d9b36a", baju: "hoodie_hijau", caping: true },
-  "aviation-gh": { peta: "haneda", x: 50, y: 70, helm: "#ff8a2a", baju: "kaos_kuning", rompi: "#ff8a2a" },
+  "aviation-gh": { peta: "haneda", x: 12, y: 30, helm: "#ff8a2a", baju: "kaos_kuning", rompi: "#ff8a2a" },
   "food-manufacturing": { ruang: "roti", x: 0, y: 0, helm: "#ffffff", baju: "kemeja_putih", kerudung: true },
 };
 const PELATIH = {

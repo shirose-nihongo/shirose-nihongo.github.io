@@ -509,6 +509,7 @@ export const SCENES = {
       { x: 26.9, y: 67.5, aksi: "masuk", ke: "bandara", polos: 1, label: "Kedatangan 到着", kata: [["ここで待ってください。", "Koko de matte kudasai.", "Silakan tunggu di sini."],  ["この紙に名前と住所を書いてください。", "Kono kami ni namae to jūsho o kaite kudasai.", "Tolong tulis nama dan alamat di kertas ini."]] },
       { x: 73.1, y: 67.5, aksi: "info", polos: 1, label: "Keberangkatan 出発", kata: [["パスポートを見せてください。", "Pasupōto o misete kudasai.", "Tolong perlihatkan paspornya."],  ["窓側の席をお願いします。", "Madogawa no seki o onegai shimasu.", "Minta kursi dekat jendela."]] },
       { x: 6.5, y: 67.5, aksi: "info", polos: 1, label: "Stasiun monorel モノレール駅", kata: [["モノレールで浜松町まで行きます。", "Monorēru de Hamamatsuchō made ikimasu.", "Naik monorel sampai Hamamatsucho."], ["次の電車は何時ですか。", "Tsugi no densha wa nan-ji desu ka.", "Kereta berikutnya jam berapa?"]] },
+      { x: 50, y: 80, aksi: "dn", fn: "latih", ssw: K("penerbangan").ssw, label: "Pelatihan 研修" },   // 20 hari Ground Handling (js/latih-ssw.js)
       { x: 66, y: 79.5, aksi: "info", label: "Taksi タクシー", kata: [["千駄木までお願いします。", "Sendagi made onegai shimasu.", "Tolong antar ke Sendagi."], ["ここで止めてください。", "Koko de tomete kudasai.", "Tolong berhenti di sini."]] },
     ],
   },
