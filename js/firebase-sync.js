@@ -15,7 +15,7 @@
    ============================================================ */
 
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { aturPaketGuru, hitungAkses, kunciPaket } from "./akses-paket.js?v=20270102q";
+import { aturPaketGuru, hitungAkses, kunciPaket } from "./akses-paket.js?v=20270102r";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import {
   getAuth, onAuthStateChanged,
@@ -2396,18 +2396,18 @@ export async function setMembership(uid, paket) {
   return { ...mf };
 }
 
-/** Guru: atur paket akun siswa yang sudah ada — akses (JLPT / JFT / SSW per bidang) + durasi sekaligus.
- *  Sama seperti aktivasi bayar DOKU: akses diganti dengan pilihan ini, durasi ditambahkan ke sisa hari. */
-export async function aturPaketSiswa(uid, { paket, akses }) {
+/** Guru: atur paket akun siswa yang sudah ada — tiap paket (JLPT / JFT / SSW per bidang) dengan durasinya sendiri.
+ *  paketPer = { n4: "12", jft: "1", "ssw_kaigo": "3" } (hanya yang dicentang; lainnya ditutup). ulang = hitung dari hari ini. */
+export async function aturPaketSiswa(uid, { paketPer, sswSemua, ulang }) {
   if (!userIsGuru()) throw new Error("Hanya guru/moderator");
-  if (!MEMBER_HARI[paket]) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau 1 tahun");
+  const hariPer = {};
+  for (const [k, p] of Object.entries(paketPer || {})) { if (!MEMBER_HARI[p]) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau 1 tahun"); hariPer[k] = MEMBER_HARI[p]; }
+  if (!Object.keys(hariPer).length) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
   const ref = doc(db, "siswa", uid), sn = await getDoc(ref); if (!sn.exists()) throw new Error("Siswa tidak ditemukan");
   if ((sn.data().role || "student") !== "student") throw new Error("Hanya untuk akun siswa");
-  const sb = {}; Object.keys(akses?.aksesSswBidang || {}).forEach(k => sb[k] = !!akses.aksesSswBidang[k]);
-  const pilih = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSswBidang: sb };
-  if (!Object.values(pilih.aksesLevel).some(Boolean) && !pilih.aksesJft && !Object.values(sb).some(Boolean)) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
-  // Masa aktif per paket, sama dengan server bayar DOKU (js/akses-paket.js).
-  const ak = aturPaketGuru(sn.data(), pilih, MEMBER_HARI[paket], Date.now());
+  // Masa aktif per paket, sama bentuknya dengan server bayar DOKU (js/akses-paket.js).
+  const ak = aturPaketGuru(sn.data(), hariPer, sswSemua || [], Date.now(), !!ulang);
+  const paket = ["12", "3", "1"].find(p => Object.values(paketPer).includes(p));
   const upd = { ...ak, memberPaket: paket, status: "aktif", kelas: kelasMembership(), demoSejak: deleteField(), kosong: false };
   await updateDoc(ref, upd);
   return { ...ak, memberPaket: paket, status: "aktif", kelas: upd.kelas, kosong: false };
