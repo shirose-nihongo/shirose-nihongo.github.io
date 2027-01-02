@@ -355,8 +355,10 @@ async function kuotaFirestore(env) {
       "aggregation.alignmentPeriod": detik + "s", "aggregation.perSeriesAligner": "ALIGN_SUM", "aggregation.crossSeriesReducer": "REDUCE_SUM",
     });
     const r = await fetch(`https://monitoring.googleapis.com/v3/projects/${sa.project_id}/timeSeries?${q}`, { headers: { Authorization: "Bearer " + tok } });
-    if (r.status === 403) throw new Error("Service account belum punya peran Monitoring Viewer");
-    if (!r.ok) throw new Error("Monitoring " + r.status);
+    if (!r.ok) {
+      const pesan = (await r.json().catch(() => null))?.error?.message || "";
+      throw new Error(`Monitoring ${r.status} untuk ${sa.client_email}: ${pesan.slice(0, 200)}. Cek peran Monitoring Viewer dan aktifkan Cloud Monitoring API.`);
+    }
     return ((await r.json()).timeSeries?.[0]?.points || []).reduce((n, p) => n + Number(p.value.int64Value || 0), 0);
   };
   const [baca, tulis, hapus] = await Promise.all([hitung("read"), hitung("write"), hitung("delete")]);
