@@ -183,6 +183,10 @@ async function bagianUang(env) {
     total: jumlah(semua), transaksi: semua.length,
     perluCek: semua.filter((x) => x.status === "perlu_cek").length,
     terbaru: semua.slice(0, 10),
+    harian: Array.from({ length: 14 }, (_, i) => {
+      const tanggal = wib(Date.now() - (13 - i) * 86400000).slice(0, 10);
+      return { tanggal, nominal: jumlah(semua.filter((x) => wib(x.waktu).startsWith(tanggal))) };
+    }),
   };
 }
 
@@ -231,7 +235,7 @@ export default {
   async fetch(req, env) {
     const o = req.headers.get("Origin") || "";
     const cors = { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET, OPTIONS", "Vary": "Origin" };
-    const out = (code, obj) => new Response(JSON.stringify(obj), { status: code, headers: { ...cors, "Content-Type": "application/json" } });
+    const out = (code, obj) => new Response(JSON.stringify(obj), { status: code, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (req.method !== "GET") return out(405, { error: "GET saja" });
     try {
