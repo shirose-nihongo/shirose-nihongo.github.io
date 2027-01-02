@@ -36,21 +36,21 @@ Object.assign(ADEGAN, {
     }; });
   },
   aturan(w, a, lanjut) {   // { judul?, daftar: [[jp, id]] }
-    w.innerHTML = `<b>${esc(a.judul || "Aturan kerja")}</b><ol class="lt-atur">${a.daftar.map(([jp, id]) => `<li>${ja(jp)} ${spk(jp)}<br><small>${esc(id)}</small></li>`).join("")}</ol>`;
+    w.innerHTML = `<b>${furi(esc(a.judul || "Aturan kerja"))}</b><ol class="lt-atur">${a.daftar.map(([jp, id]) => `<li>${ja(jp)} ${spk(jp)}<br><small>${esc(id)}</small></li>`).join("")}</ol>`;
     suaraTombol(w); tombolLanjut(w, lanjut, "はい、わかりました");
   },
   kuis(w, a, lanjut) {   // { tanya, jp?, pilihan: [teks], benar: indeks, jelas? } — salah boleh coba lagi
-    w.innerHTML = `${a.jp ? `<p class="lt-jp">「${ja(a.jp)}」 ${spk(a.jp)}</p>` : ""}<b>${esc(a.tanya)}</b><div class="lt-pil">${acak(a.pilihan.map((p, i) => [p, i])).map(([p, i]) => `<button type="button" class="btn ghost" data-i="${i}">${ja(p)}</button>`).join("")}</div><p class="lt-info" role="status"></p>`;
+    w.innerHTML = `${a.jp ? `<p class="lt-jp">「${ja(a.jp)}」 ${spk(a.jp)}</p>` : ""}<b>${furi(esc(a.tanya))}</b><div class="lt-pil">${acak(a.pilihan.map((p, i) => [p, i])).map(([p, i]) => `<button type="button" class="btn ghost" data-i="${i}">${ja(p)}</button>`).join("")}</div><p class="lt-info" role="status"></p>`;
     suaraTombol(w); if (a.jp) ucap(a.jp);
     w.querySelectorAll("[data-i]").forEach(b => { b.onclick = () => {
       if (+b.dataset.i !== a.benar) { b.disabled = true; sfx("salah"); w.querySelector(".lt-info").textContent = "ちがいます。Coba lagi."; return; }
       sfx("benar"); b.classList.add("ok"); w.querySelectorAll("[data-i]").forEach(x => { x.disabled = true; });
-      w.querySelector(".lt-info").textContent = a.jelas || "Benar!"; tombolLanjut(w, lanjut);
+      w.querySelector(".lt-info").innerHTML = furi(esc(a.jelas || "Benar!")); tombolLanjut(w, lanjut);
     }; });
   },
   urut(w, a, lanjut) {   // { judul, langkah: [[jp, id]] } — ketuk sesuai urutan yang benar
     let n = 0;
-    w.innerHTML = `<b>${esc(a.judul)}</b><p><small>Ketuk sesuai urutan kerja yang benar.</small></p><div class="lt-pil">${acak(a.langkah.map((l, i) => [l, i])).map(([[jp, id], i]) => `<button type="button" class="btn ghost" data-i="${i}">${ja(jp)}<br><small>${esc(id)}</small></button>`).join("")}</div>`;
+    w.innerHTML = `<b>${furi(esc(a.judul))}</b><p><small>Ketuk sesuai urutan kerja yang benar.</small></p><div class="lt-pil">${acak(a.langkah.map((l, i) => [l, i])).map(([[jp, id], i]) => `<button type="button" class="btn ghost" data-i="${i}">${ja(jp)}<br><small>${esc(id)}</small></button>`).join("")}</div>`;
     w.querySelectorAll("[data-i]").forEach(b => { b.onclick = () => {
       if (+b.dataset.i !== n) { sfx("salah"); b.classList.add("salah"); setTimeout(() => b.classList.remove("salah"), 400); return; }
       sfx("benar"); b.disabled = true; b.classList.add("ok"); ucap(a.langkah[n][0]); if (++n === a.langkah.length) tombolLanjut(w, lanjut);
@@ -58,7 +58,7 @@ Object.assign(ADEGAN, {
   },
   tahan(w, a, lanjut) {   // { judul, ikon, jp, kali? } — kerja fisik: tahan tombol sampai penuh, diulang beberapa kali
     const kali = a.kali || 3; let n = 0, isi = 0, tekan = false;
-    w.innerHTML = `<b>${esc(a.judul)}</b><p class="lt-jp">${ja(a.jp)} ${spk(a.jp)}</p><div class="lt-ikon">${esc(a.ikon)}</div><progress max="100" value="0"></progress><p class="lt-info" role="status">0 / ${kali}</p><button type="button" class="btn lt-tahan">Tahan</button>`;
+    w.innerHTML = `<b>${furi(esc(a.judul))}</b><p class="lt-jp">${ja(a.jp)} ${spk(a.jp)}</p><div class="lt-ikon">${esc(a.ikon)}</div><progress max="100" value="0"></progress><p class="lt-info" role="status">0 / ${kali}</p><button type="button" class="btn lt-tahan">Tahan</button>`;
     suaraTombol(w);
     const b = w.querySelector(".lt-tahan"), bar = w.querySelector("progress");
     const maju = () => { if (n >= kali) return; isi = 0; n++; sfx("benar"); w.querySelector(".lt-info").textContent = n + " / " + kali; if (n === kali) { clearInterval(jam); b.remove(); bar.value = 100; tombolLanjut(w, lanjut); } };
@@ -67,6 +67,9 @@ Object.assign(ADEGAN, {
     b.onclick = (e) => { if (e.detail === 0) maju(); };   // papan ketik & pembaca layar
   },
 });
+
+/* adegan "3d-*" ada di main-latih.js: baru dimuat saat bidangnya dibuka */
+const pasang3d = async () => { try { (await import("./main-latih.js?v=20270102c")).pasang(daftarAdegan, ADEGAN.urut); } catch (e) {} };
 
 const css = () => {
   if (document.getElementById("lt-css")) return;
@@ -98,9 +101,11 @@ export async function bukaLatih(slug) {
   const D = await fetch(`./data/latih-ssw/${slug}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!el.isConnected) return;
   if (!D) { isi.textContent = "Pelatihan bidang ini sedang disiapkan."; return; }
+  if (D.hari.some(h => h.adegan.some(a => a.t.startsWith("3d-")))) await pasang3d();
+  if (!el.isConnected) return;
   const daftar = () => {
     const s = selesaiHari(slug); judul.textContent = `研修 ${D.nama} · ${s}/${JUMLAH_HARI} hari`;
-    isi.innerHTML = `<div class="lt-hari">${Array.from({ length: JUMLAH_HARI }, (_, i) => { const h = D.hari.find(x => x.n === i + 1), buka = h && i <= s; return `<button type="button" data-n="${i + 1}" ${buka ? "" : "disabled"}><b>Hari ${i + 1}${i < s ? " ✓" : ""}</b><br><small>${esc(h?.judul || "Segera hadir")}</small></button>`; }).join("")}</div>`;
+    isi.innerHTML = `<div class="lt-hari">${Array.from({ length: JUMLAH_HARI }, (_, i) => { const h = D.hari.find(x => x.n === i + 1), buka = h && i <= s; return `<button type="button" data-n="${i + 1}" ${buka ? "" : "disabled"}><b>Hari ${i + 1}${i < s ? " ✓" : ""}</b><br><small>${furi(esc(h?.judul || "Segera hadir"))}</small></button>`; }).join("")}</div>`;
     isi.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => main(D.hari.find(x => x.n === +b.dataset.n)); });
   };
   const main = (h) => {
