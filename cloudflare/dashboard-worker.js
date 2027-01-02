@@ -98,10 +98,40 @@ async function bagianFirestore(env) {
   const waktu = (v, cadangan) => v?.timestampValue || (v?.integerValue ? new Date(Number(v.integerValue)).toISOString() : cadangan);
   const daftar = siswa
     .filter((s) => (s.f.role?.stringValue || "student") === "student")
-    .map((s) => ({ nama: s.f.nama?.stringValue || "-", email: s.f.email?.stringValue || "-", kelas: s.f.kelas?.stringValue || "-", wa: wa.get(s.id) || "", dibuat: waktu(s.f.created, s.diubah) }))
+    .map((s) => ({ uid: s.id, nama: s.f.nama?.stringValue || "-", email: s.f.email?.stringValue || "-", kelas: s.f.kelas?.stringValue || "-", wa: wa.get(s.id) || "", dibuat: waktu(s.f.created, s.diubah) }))
     .sort((a, b) => Date.parse(b.dibuat) - Date.parse(a.dibuat));
 
-  return { siswaTotal: daftar.length, punyaWa: daftar.filter((s) => s.wa).length, siswa: daftar };
+  // Aktivitas 14 hari: dokumen siswa/{uid}/activity/m-YYYYMM (1 baca per siswa per bulan).
+  const hari = Array.from({ length: 14 }, (_, i) => new Date(Date.now() + 25200000 - (13 - i) * 86400000).toISOString().slice(0, 10).replace(/-/g, ""));
+  const bulan = [...new Set(hari.map((h) => h.slice(0, 6)))];
+  const akar = base.split("/v1/")[1];
+  const nama = daftar.flatMap((s) => bulan.map((b) => `${akar}/siswa/${s.uid}/activity/m-${b}`));
+  const aktivitas = new Map();
+  let catatanAktivitas = "";
+  try {
+    if (nama.length) {
+      const r = await fetch(base + ":batchGet", { method: "POST", headers: auth, body: JSON.stringify({ documents: nama }) });
+      if (!r.ok) throw new Error(String(r.status));
+      const angka = (v) => Number(v?.integerValue ?? v?.doubleValue ?? 0);
+      for (const x of await r.json()) {
+        if (!x.found) continue;
+        const uid = x.found.name.split("/").at(-3);
+        const a = aktivitas.get(uid) || { hari: {}, terakhir: "" };
+        const ts = x.found.fields?.lastTs?.timestampValue || "";
+        if (ts > a.terakhir) a.terakhir = ts;
+        for (const [ymd, v] of Object.entries(x.found.fields?.hari?.mapValue?.fields || {})) {
+          if (!hari.includes(ymd)) continue;
+          a.hari[ymd] = Object.fromEntries(Object.entries(v.mapValue?.fields || {}).map(([k, n]) => [k, angka(n)]));
+        }
+        aktivitas.set(uid, a);
+      }
+    }
+  } catch (e) { catatanAktivitas = "Aktivitas belum terbaca: " + e.message; }
+
+  return {
+    siswaTotal: daftar.length, punyaWa: daftar.filter((s) => s.wa).length, hari, catatanAktivitas,
+    siswa: daftar.map(({ uid, ...s }) => ({ ...s, aktivitas: aktivitas.get(uid)?.hari || {}, terakhir: aktivitas.get(uid)?.terakhir || "" })),
+  };
 }
 
 async function bagianTraffic(env) {

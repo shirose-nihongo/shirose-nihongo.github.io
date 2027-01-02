@@ -82,6 +82,9 @@
   .cincin { --warna:var(--cyan); width:112px; height:112px; border-radius:50%; margin-bottom:12px; display:grid; place-items:center; background:radial-gradient(closest-side, #101a2e 74%, transparent 75% 100%), conic-gradient(var(--warna) calc(var(--p) * 1%), rgba(94,234,255,.12) 0); filter:drop-shadow(0 0 10px rgba(94,234,255,.25)); }
   .cincin.awas { --warna:var(--merah); }
   .cincin span { text-align:center; font-weight:800; font-size:20px; } .cincin small { display:block; font-size:10px; font-weight:400; color:var(--redup); }
+  .chip { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; }
+  .chip button { flex:none; background:rgba(94,234,255,.07); border:1px solid var(--garis); border-radius:99px; padding:7px 12px; font-size:12px; min-height:36px; }
+  .chip button[aria-pressed="true"] { background:var(--cyan); color:#06101f; font-weight:700; }
   .samar .rahasia { filter:blur(6px); user-select:none; }
 
   @media (max-width:820px) {
@@ -253,6 +256,26 @@ function analisis(nama, daftar) {
     + pola("jenis", (x) => x.jenis || "-") + pola("seri", seri) + pola("hari", (x) => wibBagian(x.waktu, { weekday: "long" })) + pola("jam", (x) => jamPosting(x.waktu));
 }
 
+/* ---------- aktivitas siswa ---------- */
+let hariDipilih = "";
+const namaHari = (ymd, panjang) => new Date(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6)}T00:00:00Z`).toLocaleDateString("id-ID", { timeZone: "UTC", day: "numeric", month: "short", ...(panjang ? { weekday: "long" } : {}) });
+const JENIS_AKT = [["kanji", "Kanji"], ["kosakata", "Kosakata"], ["latihan", "Latihan"], ["ujian", "Soal ujian"], ["sesi", "Sesi"]];
+function halamanAktivitas(f) {
+  const hari = f.hari.includes(hariDipilih) ? hariDipilih : f.hari.at(-1);
+  const aktifPada = (h) => f.siswa.filter((s) => s.aktivitas[h]);
+  const orang = aktifPada(hari).sort((a, b) => (b.aktivitas[hari].menit || 0) - (a.aktivitas[hari].menit || 0));
+  return [
+    stat("Siswa aktif " + (hari === f.hari.at(-1) ? "hari ini" : namaHari(hari)), angka(orang.length), "dari " + angka(f.siswaTotal) + " siswa"),
+    stat("Total menit belajar", angka(orang.reduce((n, s) => n + (s.aktivitas[hari].menit || 0), 0)), namaHari(hari, true)),
+    kolom("Siswa aktif per hari (14 hari)", f.hari.map((h) => ({ label: namaHari(h), nilai: aktifPada(h).length }))),
+    kartu("Pilih hari", `<div class="chip">${[...f.hari].reverse().map((h) => `<button data-hari="${h}"${h === hari ? ' aria-pressed="true"' : ""}>${namaHari(h)} · ${aktifPada(h).length}</button>`).join("")}</div>`, true),
+    kartu("Siapa saja · " + namaHari(hari, true), tabel(["Nama", "Email", "Menit", "Yang dilakukan", "Terakhir tersimpan"], orang.map((s) => {
+      const a = s.aktivitas[hari];
+      return [rahasia(s.nama), rahasia(s.email), a.menit ? angka(a.menit) : "-", esc(JENIS_AKT.filter(([k]) => a[k]).map(([k, n]) => `${n} ${a[k]}`).join(", ") || "Buka aplikasi"), hari === f.hari.at(-1) ? esc(tgl(s.terakhir)) : "-"];
+    })) + `<div class="ket">Hanya siswa yang login. Data terkirim tiap selesai sesi, saat aplikasi ditutup, atau tiap 10 menit. Menit baru tercatat sejak fitur ini dipasang.</div>` + (f.catatanAktivitas ? `<div class="galat">${esc(f.catatanAktivitas)}</div>` : ""), true),
+  ].join("");
+}
+
 /* ---------- halaman ---------- */
 const HALAMAN = [
   { id: "ringkasan", ikon: "◈", nama: "Ringkasan", isi: (d) => [
@@ -281,6 +304,7 @@ const HALAMAN = [
       kartu("Semua siswa", `<input class="cari" type="search" placeholder="Cari nama, email, kelas, atau WA" aria-label="Cari siswa">` + tabel(["Nama", "Email", "WA", "Kelas", "Daftar"], f.siswa.map((s) => [rahasia(s.nama), rahasia(s.email), tautanWa(s.wa), esc(s.kelas), esc(tgl(s.dibuat))])), true),
     ].join("")),
   ] },
+  { id: "aktivitas", ikon: "◉", nama: "Aktivitas siswa", isi: (d) => [jika(d.firestore, "Aktivitas siswa", halamanAktivitas)] },
   { id: "kelola", ikon: "✎", nama: "Kelola siswa", isi: () => [
     `<div class="lebar ket">Ini dashboard guru yang asli: daftarkan siswa, buka akses, atur kelas. <a href="teacher.html" target="_blank" rel="noopener">Buka layar penuh</a>. Login guru terpisah dan tetap masuk walau dashboard ini keluar.</div>`,
     `<iframe class="guru" src="teacher.html" title="Dashboard guru"></iframe>`,
@@ -389,6 +413,12 @@ $("halaman").addEventListener("load", (e) => {
   if (e.target.tagName !== "IFRAME") return;
   try { ["pointerdown", "keydown", "scroll"].forEach((ev) => e.target.contentWindow.addEventListener(ev, () => cekDiam(true), { passive: true, capture: true })); } catch { /* beda domain */ }
 }, true);
+$("halaman").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-hari]");
+  if (!b) return;
+  hariDipilih = b.dataset.hari;
+  gambar();
+});
 $("btnSamar").onclick = () => {
   const ya = document.body.classList.toggle("samar");
   $("btnSamar").setAttribute("aria-pressed", ya);
