@@ -35,6 +35,20 @@ export default {
   syarat: (kar) => kar?.body === "female" ? null : { jp: "申[もう]し訳[わけ]ございません。当店[とうてん]のメイドは女性[じょせい]スタッフだけです。", id: "Mohon maaf, di toko ini pelayan maid hanya staf perempuan. Kamu tetap bisa bekerja di kafe, ramen, konbini, atau tempat lain, dan mampir ke sini sebagai tamu." },
   tema: { dinding: "#ffd9e6", lantai: "#c99a72" },
   seragam: { pakaian: "gn_maid", aksesori: "fa_bando_maid", celana: "none" },
+  /* letak tiap tempat di ruang maid café Dunia (r-maid) */
+  ruang: {
+    nama: "maid", lorong: 2.8, mulai: [-1.2, 2.4], bos: [1.2, 2.2],
+    titik: {
+      pintu: { at: [0, 10.4], aku: [1.9, 9.4], tamu: [0, 10.2], hadap: Math.PI },
+      meja1: { at: [-6.4, 5.5], aku: [-6.1, 3.8], tamu: [-8.36, 5.5], duduk: true, hadap: 1.05 },
+      meja2: { at: [1.47, 5.5], aku: [1.77, 3.8], tamu: [-.48, 5.5], duduk: true, hadap: 1.05 },
+      meja3: { at: [8.8, 6.4], aku: [9.1, 4.7], tamu: [6.84, 6.4], duduk: true, hadap: 1.05 },
+      bar: { at: [5.2, -2.85], aku: [5.2, -5.2], dongak: .95 },
+      dapur: { at: [2.3, -3.4], aku: [2.4, -5.2], dongak: .95 },
+      kasir: { at: [10.7, -3.6], aku: [10.7, -5.2], tamu: [10.7, -1.6], hadap: Math.PI, dongak: .95 },
+      loker: { at: [-11, 2.6], aku: [-10.4, 2.8] },
+    },
+  },
   stasiun: [
     ["pintu", "🚪", "Pintu", 10, 24, { j: "pintu", tamu: [6, 14], aku: [21, 20] }],
     ["bar", "☕", "Minuman", 37, 14, { j: "mesin" }],

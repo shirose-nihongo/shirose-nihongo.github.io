@@ -62,4 +62,13 @@ export const CSS = `
 .kj-gaji{font-size:22px;font-weight:800;color:#1e7a3a}.kj-gaji small{display:block;font-size:12px;color:#6a5f85;font-weight:500}
 .kj-ijazah{text-align:center;background:#fffdf5;border:6px double #b8892e;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px}
 .kj-ijazah h3{margin:0;font-size:28px;letter-spacing:.2em;color:#7a5512}.kj-ijazah b{font-size:19px}.kj-ijazah small{color:#6a5f85;line-height:1.5}
+/* 3D: adegan penuh selayar, judul & panel menimpa seperti adegan di game lain */
+.kj-3d .kj-kotak{position:relative;width:100%;background:#0d1c36}
+.kj-3d header{position:absolute;left:0;right:0;top:0;z-index:20;background:rgba(9,28,64,.72)}
+.kj-3d .kj-panggung{position:absolute;inset:0;height:auto;border:0}
+.kj-3d .kj-panel{position:absolute;left:50%;transform:translateX(-50%);bottom:0;z-index:20;width:min(620px,100%);max-height:56%;flex:none;background:rgba(255,248,239,.96);border-radius:20px 20px 0 0;border-top:3px solid #7db7ff;box-shadow:0 -8px 30px rgba(4,12,34,.45)}
+.kj-3d .kj-saus{display:none}
+#kj #dn-3d .mn-atas,#kj #dn-3d .mn-bawah{display:block;visibility:hidden;padding:0;top:0;pointer-events:none}
+#kj #dn-3d .mn-bawah{top:auto}
+#kj #dn-3d .mn-atas>*,#kj #dn-3d .mn-bawah>*{display:none}
 @media (prefers-reduced-motion:reduce){.kj-omu path{animation:none;stroke-dasharray:none}}`;

@@ -25,7 +25,7 @@ const ucap = (jp, s = "w") => { if (jp) Suara.putar(Suara.kunci(polos(jp)) + "-"
 const jeda = (ms) => new Promise(ok => setTimeout(ok, DIAM() ? Math.min(ms, 150) : ms));
 export const bisa3D = () => { try { if (typeof DecompressionStream === "undefined") return false; const g = document.createElement("canvas").getContext("webgl2"); g?.getExtension("WEBGL_lose_context")?.loseContext(); return !!g; } catch (e) { return false; } };
 const K3 = "shirose-kerja-3d";
-const mau3D = () => { try { const v = localStorage.getItem(K3) ?? localStorage.getItem("shirose-dunia-mode3d"); return v === "1" && bisa3D(); } catch (e) { return false; } };
+const mau3D = () => { try { return localStorage.getItem(K3) !== "0" && bisa3D(); } catch (e) { return false; } };
 
 export const potret = (id) => { const n = NPC[id]; if (!n) return "🧑‍💼"; return n.img ? `<img src="./assets/dunia/npc3d-${n.img}.webp" alt="">` : charSvg(lawanNpc(id).kar); };
 
@@ -44,9 +44,13 @@ export function bukaKerja(job, o = {}) {
   const el = document.createElement("div"); el.id = "kj"; el.className = "kj"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Kerja sambilan: " + job.nama);
   el.innerHTML = `<div class="kj-kotak"><header><b>${job.ikon} <span class="kj-judul">${esc(job.nama)}</span></b><span class="kj-waktu" hidden></span><button type="button" class="kj-mode" hidden></button><button type="button" class="kj-x" aria-label="Keluar dari kerja">✕</button></header><div class="kj-panggung" hidden></div><div class="kj-panel" aria-live="polite"></div></div>`;
   document.body.append(el);
+  const kepalaEl = el.querySelector("header");
   const panel = el.querySelector(".kj-panel"), wadah = el.querySelector(".kj-panggung"), judul = el.querySelector(".kj-judul"), tblMode = el.querySelector(".kj-mode"), jamEl = el.querySelector(".kj-waktu");
   let hidup = true, P = null, dunia = null, orang = {}, salah = 0, jam = 0, sisaWaktu = null, sibuk = false, giliran = 0;
-  const tutup = () => { if (!hidup) return; hidup = false; clearInterval(jam); removeEventListener("keydown", tombolTik, true); P?.tutup(); el.remove(); o.tutup?.(); };
+  const tutup = () => { if (!hidup) return; hidup = false; clearInterval(jam); removeEventListener("keydown", tombolTik, true); pengamat.disconnect(); P?.tutup(); el.remove(); o.tutup?.(); };
+  /* di 3D panel menimpa adegan: beri tahu kamera berapa bagian layar yang tertutup */
+  const tepi = () => { if (hidup) P?.tepi?.(kepalaEl.offsetHeight, panel.offsetHeight); };
+  const pengamat = new ResizeObserver(tepi);
   const tombolTik = (e) => { e.stopImmediatePropagation(); if (e.key === "Escape") tutup(); };
   addEventListener("keydown", tombolTik, true);
   el.querySelector(".kj-x").onclick = tutup;
@@ -55,16 +59,18 @@ export function bukaKerja(job, o = {}) {
   /* ---------- panggung: keadaannya dicatat supaya bisa ganti 2D ↔ 3D di tengah kerja ---------- */
   const pasangPanggung = async () => {
     P?.tutup(); P = null; wadah.innerHTML = ""; wadah.hidden = false;
-    const cfg = { tema: job.tema, stasiun: dunia.stasiun, pemain: dunia.kar, kendaraan: dunia.kendaraan };
-    if (mau3D()) { try { const M = await import("./kerja-panggung3d.js?v=20270102k"); P = await M.panggung3D(wadah, cfg); } catch (e) { console.warn("panggung 3D:", e.message); wadah.innerHTML = ""; window.toast?.("3D tidak bisa dibuka di HP ini. Lanjut di 2D."); } }
+    const cfg = { tema: job.tema, stasiun: dunia.stasiun, pemain: dunia.kar, kendaraan: dunia.kendaraan, ruang: job.ruang, bos: lawanNpc(job.bos)?.kar };
+    if (job.ruang && mau3D()) { el.classList.add("kj-3d"); try { const M = await import("./kerja-panggung3d.js?v=20270102k"); P = await M.panggung3D(wadah, cfg); } catch (e) { console.warn("panggung 3D:", e.message); wadah.innerHTML = ""; window.toast?.("3D tidak bisa dibuka di HP ini. Lanjut di 2D."); } }
     if (!hidup) { P?.tutup(); return; }
+    el.classList.toggle("kj-3d", P?.mode === "3d");
     if (!P) { P = panggung2D(wadah, cfg); await P.siap; }
     for (const [id, x] of Object.entries(orang)) { await P.orang(id, x.kar, x.st); }
     for (const [st, ikon] of Object.entries(dunia.isi)) P.taruh(st, ikon);
     if (dunia.aku) await P.jalan("aku", dunia.aku, 20);
-    P.bawa(dunia.bawa); P.cuaca(dunia.cuaca);
-    tblMode.hidden = !bisa3D(); tblMode.textContent = P.mode === "3d" ? "2D" : "3D"; tblMode.setAttribute("aria-label", "Ganti ke tampilan " + tblMode.textContent);
+    P.bawa(dunia.bawa); P.cuaca(dunia.cuaca); tepi();
+    tblMode.hidden = !bisa3D() || !job.ruang; tblMode.textContent = P.mode === "3d" ? "2D" : "3D"; tblMode.setAttribute("aria-label", "Ganti ke tampilan " + tblMode.textContent);
   };
+  const lepasPanggung = () => { P?.tutup(); P = null; wadah.hidden = true; tblMode.hidden = true; el.classList.remove("kj-3d"); };
   tblMode.onclick = async () => { if (sibuk || !dunia) return; sibuk = true; try { localStorage.setItem(K3, P?.mode === "3d" ? "0" : "1"); } catch (e) {} await pasangPanggung(); sibuk = false; };
   /* perintah panggung yang ikut mencatat keadaan */
   const S = {
@@ -80,10 +86,10 @@ export function bukaKerja(job, o = {}) {
   const lakukan = async (v, opsi) => { if (!v) return; sibuk = true; try { await (AKSI[v] || AKSI.salam)(S, opsi); } finally { sibuk = false; } };
 
   /* ---------- potongan tampilan ---------- */
-  const isiPanel = (html) => { panel.innerHTML = html; panel.scrollTop = 0; panel.querySelectorAll("[data-ucap]").forEach(b => { b.onclick = () => ucap(b.dataset.ucap, b.dataset.s || "w"); }); };
+  const isiPanel = (html) => { panel.innerHTML = html; panel.scrollTop = 0; const bicara = panel.querySelector(".kj-balon[data-siapa]"); if (bicara) P?.sorot?.(bicara.dataset.siapa); panel.querySelectorAll("[data-ucap]").forEach(b => { b.onclick = () => ucap(b.dataset.ucap, b.dataset.s || "w"); }); };
   const spk = (jp, s = "w") => `<button type="button" class="kj-spk" data-ucap="${esc(jp)}" data-s="${s}" aria-label="Dengarkan">🔊</button>`;
   const siapa = (id) => id === "aku" ? { nama: "Kamu", muka: charSvg(dunia?.kar || kar), s: suaraSaya } : (() => { const npc = id === "bos" || !id ? job.bos : orang[id]?.npc || id; return { nama: NPC[npc]?.nama || "Atasan", muka: potret(npc), s: NPC[npc] ? suaraNpc(npc) : "w" }; })();
-  const balon = (who, jp, arti) => { const w = siapa(who); return `<div class="kj-balon"><span class="kj-muka">${w.muka}</span><div><b>${esc(w.nama)}</b>${jp ? `<p class="kj-jp">「${ja(jp)}」 ${spk(jp, w.s)}</p>` : ""}${arti ? `<p class="kj-arti">${esc(arti)}</p>` : ""}</div></div>`; };
+  const balon = (who, jp, arti) => { const w = siapa(who); return `<div class="kj-balon" data-siapa="${esc(who === "aku" ? "aku" : orang[who] ? who : "bos")}"><span class="kj-muka">${w.muka}</span><div><b>${esc(w.nama)}</b>${jp ? `<p class="kj-jp">「${ja(jp)}」 ${spk(jp, w.s)}</p>` : ""}${arti ? `<p class="kj-arti">${esc(arti)}</p>` : ""}</div></div>`; };
   const tombol = (teks, kelas = "") => new Promise(ok => { const b = document.createElement("button"); b.type = "button"; b.className = "kj-btn utama kj-lanjut " + kelas; b.innerHTML = teks; b.onclick = () => { b.disabled = true; ok(); }; panel.append(b); });
   const info = (teks) => { const p = panel.querySelector(".kj-info"); if (p) p.innerHTML = teks; };
   const keliru = (teks) => { salah++; sfx("salah"); info(teks); };
@@ -106,7 +112,7 @@ export function bukaKerja(job, o = {}) {
     async aksi(a) {
       isiPanel(`${a.siapa || a.id ? balon(a.siapa || "bos", a.jp, a.id) : a.jp ? `<p class="kj-jp">${ja(a.jp)} ${spk(a.jp)}</p>` : ""}<p class="kj-info" role="status"></p>`);
       if (a.siapa) ucap(a.jp, siapa(a.siapa).s);
-      await tombol(`${a.ikon || "▶"} ${esc(a.label)}`);
+      await tombol(`${a.ikon || "▶"} ${ja(a.label)}`);
       await lakukan(a.v, a);
     },
     async pilih(a) {
@@ -139,7 +145,7 @@ export function bukaKerja(job, o = {}) {
       isiPanel(`${a.id ? balon(a.siapa || "bos", a.jp, a.id) : a.jp ? `<p class="kj-jp">${ja(a.jp)} ${spk(a.jp)}</p>` : ""}<div class="kj-ukur"><u style="left:${z1 * 100}%;width:${(z2 - z1) * 100}%"></u><s></s></div><p class="kj-info" role="status">Ketuk saat jarum di zona hijau.</p>`);
       const jarum = panel.querySelector(".kj-ukur s"), mulai = performance.now(), laju = (a.laju || 1) * 2.2; let q = 0, raf = 0;
       const goyang = (now) => { if (!jarum.isConnected) return; q = (Math.sin((now - mulai) / 1000 * laju) + 1) / 2; jarum.style.left = q * 100 + "%"; raf = requestAnimationFrame(goyang); }; raf = requestAnimationFrame(goyang);
-      await new Promise(ok => { const b = document.createElement("button"); b.type = "button"; b.className = "kj-btn utama kj-lanjut"; b.innerHTML = `${a.ikon || "⏱"} ${esc(a.label)}`; panel.append(b);
+      await new Promise(ok => { const b = document.createElement("button"); b.type = "button"; b.className = "kj-btn utama kj-lanjut"; b.innerHTML = `${a.ikon || "⏱"} ${ja(a.label)}`; panel.append(b);
         b.onclick = (e) => { if (e.detail !== 0 && (q < z1 - .03 || q > z2 + .03)) { sfx("salah"); info(q < z1 ? "Terlalu cepat. Coba lagi." : "Kelewatan. Coba lagi."); return; } b.disabled = true; ok(); }; });   // papan ketik & pembaca layar: langsung pas
       cancelAnimationFrame(raf); sfx("benar"); info("⭕ ちょうどいい！ Pas.");
       await lakukan(a.v, a);
@@ -151,7 +157,7 @@ export function bukaKerja(job, o = {}) {
         const k = b.dataset.g; if (k !== a.bentuk) { b.disabled = true; keliru(`Itu ${NAMA_SAUS[k][1]}. Dengarkan lagi pesanannya.`); return; }
         sfx("benar"); panel.querySelectorAll("[data-g]").forEach(x => { x.disabled = true; }); b.classList.add("ok"); panel.querySelector(".kj-saus").innerHTML = omurice(SAUS[k]); info("⭕ できました！ Sudah jadi."); ok();
       }; }));
-      await lakukan("tuang", { ikon: "🥫", ke: a.di, hasil: "🍳" });
+      if (P?.gambar) { sibuk = true; await S.taruh(a.di, "🍳"); await P.gambar(a.di, SAUS[a.bentuk]); sibuk = false; } else await lakukan("tuang", { ikon: "🥫", ke: a.di, hasil: "🍳" });
       await tombol("Lanjut →");
     },
     /* kasir: pindai tiap barang, sebut totalnya, terima uang, susun kembalian */
@@ -209,8 +215,10 @@ export function bukaKerja(job, o = {}) {
     const h = job.hari[n - 1], g = ++giliran, masih = () => hidup && g === giliran;
     salah = 0; sisaWaktu = null; clearInterval(jam); jamEl.hidden = true; judul.textContent = `${job.nama} · Hari ${n}`;
     dunia = { stasiun: h.stasiun || job.stasiun, kar: job.seragam && !(typeof h.langkah !== "function" && h.langkah.some(l => l.t === "seragam")) ? { ...kar, equipped: { ...kar.equipped, ...job.seragam } } : kar, kendaraan: h.kendaraan || job.kendaraan, isi: {}, bawa: "", aku: null, cuaca: h.cuaca || "" }; orang = {};
-    P?.tutup(); P = null; wadah.hidden = true; tblMode.hidden = true;
+    lepasPanggung();
     el.dataset.langkah = "briefing";
+    const tiga = !!job.ruang && mau3D();
+    if (tiga) { isiPanel(`<p class="kj-info">Menyiapkan tempat kerja…</p>`); await pasangPanggung(); }
     /* 1. briefing */
     for (const [jp, id] of h.briefing) { if (!masih()) return; isiPanel(`<small class="kj-tahap">1 · Briefing</small>${balon("bos", jp, id)}`); ucap(jp, siapa("bos").s); await tombol("Lanjut →"); }
     /* 2. kosakata */
@@ -221,7 +229,7 @@ export function bukaKerja(job, o = {}) {
     isiPanel(`<small class="kj-tahap">3 · Aturan</small><ol class="kj-atur">${h.aturan.map(([jp, id]) => `<li>${ja(jp)} ${spk(jp)}<br><small>${esc(id)}</small></li>`).join("")}</ol>`); await tombol(ja("はい、わかりました。"));
     /* 4. kerja */
     if (!masih()) return;
-    isiPanel(`<p class="kj-info">Menyiapkan tempat kerja…</p>`); await pasangPanggung();
+    if (!P) { isiPanel(`<p class="kj-info">Menyiapkan tempat kerja…</p>`); await pasangPanggung(); }
     const langkah = typeof h.langkah === "function" ? h.langkah() : h.langkah;
     for (let i = 0; i < langkah.length; i++) {
       if (!masih()) return;
@@ -231,7 +239,7 @@ export function bukaKerja(job, o = {}) {
     if (!masih()) return;
     const tepat = sisaWaktu == null || sisaWaktu > 0, dipakaiWaktu = sisaWaktu != null; clearInterval(jam); jamEl.hidden = true; judul.textContent = `${job.nama} · Hari ${n}`; el.dataset.langkah = "kuis";
     /* 5. kuis */
-    wadah.hidden = true; P?.tutup(); P = null; tblMode.hidden = true; let benar = 0;
+    if (P?.mode !== "3d") lepasPanggung(); else { P.bawa(""); P.sikap("biasa"); } let benar = 0;
     for (let i = 0; i < h.kuis.length; i++) {
       if (!masih()) return;
       const [tanya, pilihan, jp] = h.kuis[i];
@@ -258,14 +266,18 @@ export function bukaKerja(job, o = {}) {
     isiPanel(`<div class="kj-ijazah"><h3 lang="ja">${furi("修了証[しゅうりょうしょう]")}</h3><p>Diberikan kepada</p><b>${esc(o.nama || "Pelajar Shirose")}</b><p>yang telah menyelesaikan 3 hari kerja sambilan sebagai</p><b>${job.ikon} ${esc(job.nama)}</b><p>${ja(job.jp)}</p><p>${"⭐".repeat(Math.round(jumlah / 3))}</p><small>Sendagi, ${new Date(s.lulus).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })} · ${esc(NPC[job.bos]?.nama || "")}<br>Sertifikat permainan Shirose Nihongo, bukan dokumen resmi.</small></div>`);
     tombol("Kembali").then(awal);
   };
-  const awal = () => {
-    giliran++; P?.tutup(); P = null; wadah.hidden = true; tblMode.hidden = true; clearInterval(jam); jamEl.hidden = true; judul.textContent = job.nama;
-    const tolak = job.syarat?.(kar), n = hariSelesai(job.id); el.dataset.langkah = "awal";
+  const awal = async () => {
+    const g = ++giliran; clearInterval(jam); jamEl.hidden = true; judul.textContent = job.nama;
+    const tolak = job.syarat?.(kar), n = hariSelesai(job.id);
+    lepasPanggung();
+    if (job.ruang && mau3D()) { el.dataset.langkah = "muat"; dunia = { stasiun: job.stasiun, kar, isi: {}, bawa: "", aku: null, cuaca: "" }; orang = {}; isiPanel(`<p class="kj-info">Masuk ke ${esc(job.nama)}…</p>`); await pasangPanggung(); if (!hidup || g !== giliran) return; }
+    el.dataset.langkah = "awal";
     if (tolak) { isiPanel(balon("bos", tolak.jp, tolak.id)); ucap(tolak.jp, siapa("bos").s); tombol("Baik, aku mengerti").then(tutup); return; }
     isiPanel(`${balon("bos", job.sapa[0], job.sapa[1])}<div class="kj-hari">${job.hari.map((h, i) => `<button type="button" class="kj-btn${i < n ? " ok" : ""}" data-h="${i + 1}" ${i <= n ? "" : "disabled"}><b>${i < n ? "✅" : i === n ? "▶" : "🔒"} Hari ${i + 1}</b><small>${esc(h.judul)}${i < n ? " · ulang (tanpa gaji)" : ` · gaji ${yen(h.gaji)}`}</small></button>`).join("")}</div>${n >= JUMLAH_HARI ? `<button type="button" class="kj-btn utama" data-cert>🎓 Lihat sertifikat</button>` : ""}`);
     panel.querySelectorAll("[data-h]").forEach(b => { b.onclick = () => mainHari(+b.dataset.h); });
     const c = panel.querySelector("[data-cert]"); if (c) c.onclick = sertifikat;
   };
+  pengamat.observe(panel);
   awal();
   return { tutup, el };
 }

@@ -41,12 +41,16 @@ for (const id of pilihan.length ? pilihan : LOW) {
     const label = id + (tiga ? " 3D" : " 2D"), pg = await buka(tiga, "female");
     await pg.evaluate((id) => main(id), id);
     if (tiga && !await pg.evaluate(() => mesin.bisa3D())) { console.log("lewati - " + label + " (tanpa WebGL)"); await pg.close(); continue; }
-    let mode = "", lama = "", diam = Date.now(), foto = 0, sampai = tiga ? 1 : 3, modePanggung = "";
-    for (let n = 0; n < 4000; n++) {
+    let mode = "", lama = "", diam = Date.now(), foto = 0, modePanggung = "", ganti = !tiga;
+    for (let n = 0; n < 8000; n++) {
       mode = await ketuk(pg);
       if (mode === "selesai" || mode === "tutup") break;
       if (mode === "sertifikat") break;
-      if (tiga && mode === "rapor") break;   // 3D: cukup satu hari penuh, 2D sampai tamat
+      if (!ganti && mode === "aksi") {   // sekali di tengah kerja: 3D → 2D → 3D, keadaan panggung harus ikut
+        ganti = true; const rupa = () => pg.evaluate(() => document.querySelector(".kj-p2") ? "2d" : document.querySelector(".kj-panggung canvas") ? "3d" : "");
+        await pg.click("#kj .kj-mode"); await pg.waitForFunction(() => document.querySelector(".kj-p2")); const a = await rupa();
+        await pg.click("#kj .kj-mode"); await pg.waitForFunction(() => document.querySelector("#kj.kj-3d .kj-panggung canvas"), null, { timeout: 30000 }); ok(a === "2d" && await rupa() === "3d", label + ": ganti 3D ↔ 2D di tengah kerja");
+      }
       const s = await pg.evaluate(() => { const e = document.getElementById("kj"); return e.dataset.langkah + "|" + e.querySelector(".kj-judul").textContent + "|" + e.querySelector(".kj-panel").innerHTML.length; });
       if (!modePanggung) modePanggung = await pg.evaluate(() => document.querySelector(".kj-p2") ? "2d" : document.querySelector(".kj-panggung canvas") ? "3d" : "");
       if (s !== lama) { lama = s; diam = Date.now(); if (G && /^(aksi|pilih|urut|ukur|gambar|kasir|antar)\|/.test(s) && foto < 8 && n % 9 === 0) await pg.screenshot({ path: `${G}/${id}-${tiga ? 3 : 2}d-${foto++}.png` }); }
@@ -55,7 +59,7 @@ for (const id of pilihan.length ? pilihan : LOW) {
     }
     const r = await pg.evaluate((id) => ({ s: mesin.baca()[id], upah, teks: document.querySelector("#kj .kj-panel")?.innerText.slice(0, 300), lebar: document.querySelector("#kj .kj-panel")?.scrollWidth <= 390 }), id);
     ok(modePanggung === (tiga ? "3d" : "2d"), label + ": panggung " + modePanggung);
-    ok(tiga ? mode === "rapor" : mode === "sertifikat" && r.s?.hari === 3 && r.upah > 0, `${label}: ${tiga ? "satu hari" : "3 hari sampai sertifikat"} (berhenti di ${mode}${mode === "rapor" || mode === "sertifikat" ? "" : ": " + r.teks}) upah ${r.upah}`);
+    ok(mode === "sertifikat" && r.s?.hari === 3 && r.upah > 0, `${label}: 3 hari sampai sertifikat (berhenti di ${mode}${mode === "rapor" || mode === "sertifikat" ? "" : ": " + r.teks}) upah ${r.upah}`);
     ok(r.lebar, label + ": tidak melebar di 390px");
     if (G) await pg.screenshot({ path: `${G}/${id}-${tiga ? 3 : 2}d-akhir.png` });
     await pg.close();
