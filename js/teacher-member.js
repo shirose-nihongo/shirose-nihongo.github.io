@@ -13,7 +13,7 @@ function sisaTeks(s) {
 }
 /* Tanggal berakhir tiap paket (siswa.aksesSampai, js/akses-paket.js). */
 function paketTeks(s) {
-  const nama = (k) => k === "jft" ? "JFT" : k.startsWith("ssw_") ? "SSW " + (((window.__mbBidang || []).find((b) => b.slug === k.slice(4)) || {}).nama || k.slice(4)) : k.toUpperCase();
+  const nama = namaKunci;
   let as = s.aksesSampai || {}; const t0 = Number(s.memberSampai) || 0;
   if (!Object.keys(as).length && t0 > Date.now()) {   // akun bertanggal satu: tiap paket terbuka ditampilkan sendiri
     as = {}; LV.forEach((l) => { if ((s.aksesLevel || {})[l] === true) as[l] = t0; });
@@ -22,6 +22,20 @@ function paketTeks(s) {
   }
   return Object.entries(as).filter(([, t]) => Number(t) > Date.now()).sort((a, b) => a[1] - b[1]).map(([k, t]) => esc(nama(k)) + " s/d " + fmtTgl(t)).join(" · ");
 }
+/* Satu baris paket: centang, durasinya sendiri, dan (kalau ada) tanggal berakhir sekarang. cls "pk" = Ubah paket, "mb" = buat kode. */
+function barisPaket(cls, k, label, on, t) {
+  return `<label style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 0"><input type="checkbox" class="${cls}-cek" data-k="${esc(k)}" ${on ? "checked" : ""}/>
+    <span style="min-width:110px">${esc(label)}</span>
+    <select class="${cls}-dur" data-k="${esc(k)}"><option value="1">1 bulan</option><option value="3">3 bulan</option><option value="12">1 tahun</option></select>
+    ${t > Date.now() ? `<small style="color:var(--gray)">sekarang s/d ${fmtTgl(t)}</small>` : ""}</label>`;
+}
+/** { kunci: "1"|"3"|"12" } dari baris yang dicentang. */
+function paketDipilih(cls) {
+  const dur = {}; document.querySelectorAll("." + cls + "-dur").forEach((d) => { dur[d.dataset.k] = d.value; });
+  const out = {}; document.querySelectorAll("." + cls + "-cek:checked").forEach((c) => { out[c.dataset.k] = dur[c.dataset.k] || "1"; });
+  return out;
+}
+const namaKunci = (k) => k === "jft" ? "JFT" : k.startsWith("ssw_") ? "SSW " + (((window.__mbBidang || []).find((b) => b.slug === k.slice(4)) || {}).nama || k.slice(4)) : k.toUpperCase();
 function kelompok(s) {
   if ((s.role || "student") !== "student") return null;
   const x = FBm.memberSisaMs(s);
@@ -47,19 +61,17 @@ export async function renderMemberTab(FB, ctx, bidang) {
     <details open style="margin:12px 0;padding:12px;border:1px solid var(--pink);border-radius:10px">
       <summary style="cursor:pointer;font-weight:700;color:var(--pink)">➕ Buat kode unik</summary>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px">
-        <select id="mb-paket"><option value="1">Durasi: 1 bulan</option><option value="3">Durasi: 3 bulan</option><option value="12">Durasi: 1 tahun</option></select>
         <input type="number" id="mb-jml" min="1" max="20" value="1" placeholder="Jumlah kode (maks 20)"/>
         <input type="text" id="mb-cat" maxlength="60" placeholder="Catatan (mis. nama pembeli)"/>
       </div>
+      <p style="color:var(--gray);font-size:12px;margin:8px 0 0">Centang paket yang dibeli dan pilih durasinya masing-masing. Tiap paket dapat tanggal berakhir sendiri saat kode ditukar.</p>
       <div class="ba-sec"><b>Akses JLPT</b></div>
-      <div class="ba-row">${LV.map((l) => `<label><input type="checkbox" class="mb-lv" data-l="${l}"/> ${l.toUpperCase()}</label>`).join("")}</div>
-      <div class="ba-sec"><b>Akses JFT &amp; SSW</b></div>
-      <div class="ba-row"><label><input type="checkbox" id="mb-jft"/> JFT-Basic</label>
-        <label><input type="radio" name="mb-ssw" value="tidak" checked onchange="mbSsw(this.value)"/> Tanpa SSW</label>
-        <label><input type="radio" name="mb-ssw" value="semua" onchange="mbSsw(this.value)"/> Semua bidang SSW</label>
-        <label><input type="radio" name="mb-ssw" value="pilih" onchange="mbSsw(this.value)"/> Pilih bidang…</label></div>
-      <div id="mb-ssw-box" style="display:none;margin-top:6px;display:none;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;max-height:220px;overflow:auto;padding:8px;border:1px solid var(--border,#334);border-radius:8px;font-size:13px">
-        ${(bidang || []).map((b) => `<label><input type="checkbox" class="mb-sb" data-slug="${esc(b.slug)}"/> ${esc((b.nama || b.slug) + (b.jp ? " · " + b.jp : ""))}</label>`).join("")}</div>
+      <div>${LV.map((l) => barisPaket("mb", l, "JLPT " + l.toUpperCase(), false, 0)).join("")}</div>
+      <div class="ba-sec"><b>Akses JFT</b></div>
+      <div>${barisPaket("mb", "jft", "JFT-Basic", false, 0)}</div>
+      <div class="ba-sec"><b>Akses SSW</b> <small style="color:var(--gray)"><a href="#" onclick="mbSemua(true);return false">pilih semua</a> · <a href="#" onclick="mbSemua(false);return false">kosongkan</a></small></div>
+      <div style="max-height:260px;overflow:auto;padding:8px;border:1px solid var(--border,#334);border-radius:8px;font-size:13px">
+        ${(bidang || []).map((b) => barisPaket("mb", "ssw_" + b.slug, (b.nama || b.slug) + (b.jp ? " · " + b.jp : ""), false, 0)).join("")}</div>
       <button class="btn" style="margin-top:12px" id="mb-gen" onclick="mbBuatKode()">🎟️ Generate kode</button>
       <div id="mb-hasil" style="margin-top:10px">${hasilKode(KODE_BARU)}</div>
     </details>
@@ -88,24 +100,22 @@ export async function renderMemberTab(FB, ctx, bidang) {
 }
 function hasilKode(arr, bebas) {
   if (!arr || !arr.length) return "";
-  const lbl = (o) => typeof o === "string" ? "" : ` <small style="color:var(--gray)">${esc(FBm.memberLabel(o.paket))}${o.catatan ? " · " + esc(o.catatan) : ""}</small>`;
+  const isi = (o) => o.paketPer ? Object.entries(o.paketPer).map(([k, p]) => namaKunci(k) + " " + FBm.memberLabel(p)).join(" · ") : FBm.memberLabel(o.paket);
+  const lbl = (o) => typeof o === "string" ? "" : ` <small style="color:var(--gray)">${esc(isi(o))}${o.catatan ? " · " + esc(o.catatan) : ""}</small>`;
   const txt = arr.map((o) => typeof o === "string" ? o : o.kode).join("\n");
   return `<div style="display:grid;gap:6px">${arr.map((o) => { const k = typeof o === "string" ? o : o.kode; return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code style="font-size:15px;letter-spacing:1px">${esc(k)}</code>${lbl(o)}<button class="btn sm ghost" onclick="mbSalin('${k}')">Salin</button>${bebas ? `<button class="btn sm ghost" onclick="mbHapusKode('${k}')">Hapus</button>` : ""}</div>`; }).join("")}</div>
   <button class="btn sm ghost" style="margin-top:8px" onclick="mbSalin(${JSON.stringify(txt).replace(/"/g, "&quot;")})">Salin semua</button>`;
 }
 const _rer = () => CTX && CTX.rerender && CTX.rerender();
 window.mbFilter = (k) => { FILTER = k; _rer(); };
-window.mbSsw = (m) => { const b = document.getElementById("mb-ssw-box"); if (b) b.style.display = m === "pilih" ? "grid" : "none"; };
+window.mbSemua = (on) => document.querySelectorAll(".mb-cek").forEach((c) => { if (c.dataset.k.startsWith("ssw_")) c.checked = on; });
 window.mbSalin = async (t) => { try { await navigator.clipboard.writeText(t); CTX.toast("Disalin"); } catch (e) { CTX.toast("Gagal menyalin"); } };
 window.mbBuatKode = async () => {
   const btn = document.getElementById("mb-gen"); btn.disabled = true;
   try {
-    const aksesLevel = {}; document.querySelectorAll(".mb-lv").forEach((c) => aksesLevel[c.dataset.l] = c.checked);
-    const mode = document.querySelector('input[name="mb-ssw"]:checked')?.value || "tidak";
-    const sb = {}; if (mode === "semua") (window.__mbBidang || []).forEach((b) => sb[b.slug] = true); else if (mode === "pilih") document.querySelectorAll(".mb-sb:checked").forEach((c) => sb[c.dataset.slug] = true);
-    const jft = !!document.getElementById("mb-jft").checked;
-    if (!Object.values(aksesLevel).some(Boolean) && !jft && !Object.keys(sb).length) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
-    KODE_BARU = await FBm.buatKode({ paket: document.getElementById("mb-paket").value, jumlah: document.getElementById("mb-jml").value, catatan: document.getElementById("mb-cat").value, akses: { aksesLevel, aksesJft: jft, aksesSsw: Object.keys(sb).length > 0, aksesSswBidang: sb } });
+    const paketPer = paketDipilih("mb");
+    if (!Object.keys(paketPer).length) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
+    KODE_BARU = await FBm.buatKode({ paketPer, jumlah: document.getElementById("mb-jml").value, catatan: document.getElementById("mb-cat").value });
     document.getElementById("mb-hasil").innerHTML = hasilKode(KODE_BARU); CTX.toast("Kode dibuat");
   } catch (e) { CTX.toast("Gagal: " + (e.message || e)); } finally { btn.disabled = false; }
 };
@@ -135,13 +145,7 @@ function formPaket(s, bidang) {
   const lv = s.aksesLevel || {}, sb = s.aksesSswBidang || {}, sswOn = s.aksesSsw !== false, as = s.aksesSampai || {}, t0 = Number(s.memberSampai) || 0;
   const belum = FBm.memberSisaMs(s) === null && s.memberPaket !== "permanen";
   // Satu baris per paket: centang, durasinya sendiri, dan tanggal berakhir sekarang.
-  const baris = (k, label, on) => {
-    const t = k in as ? Number(as[k]) : (on && t0 > Date.now() ? t0 : 0);
-    return `<label style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 0"><input type="checkbox" class="pk-cek" data-k="${esc(k)}" ${on ? "checked" : ""}/>
-      <span style="min-width:110px">${esc(label)}</span>
-      <select class="pk-dur" data-k="${esc(k)}"><option value="1">1 bulan</option><option value="3">3 bulan</option><option value="12">1 tahun</option></select>
-      ${t > Date.now() ? `<small style="color:var(--gray)">sekarang s/d ${fmtTgl(t)}</small>` : ""}</label>`;
-  };
+  const baris = (k, label, on) => barisPaket("pk", k, label, on, k in as ? Number(as[k]) : (on && t0 > Date.now() ? t0 : 0));
   return `<div style="margin-top:10px;padding:10px;border:1px solid var(--border,#334);border-radius:10px">
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(s.nama || s.email)}</b><span style="font-size:13px">${belum ? "Belum ada membership" : sisaTeks(s)}</span></div>
     <div style="font-size:12px;color:var(--gray)">${esc(s.email || "")} · ${esc(s.kelas || "-")}${s.status === "nonaktif" ? " · nonaktif" : ""}</div>
@@ -179,8 +183,7 @@ window.pkSimpan = async () => {
   const btn = document.getElementById("pk-simpan"); if (btn) btn.disabled = true;
   try {
     const s = (window.state.siswaList || []).find((x) => x.uid === PK_UID); if (!s) throw new Error("Siswa tidak ditemukan");
-    const dur = {}; document.querySelectorAll(".pk-dur").forEach((d) => { dur[d.dataset.k] = d.value; });
-    const paketPer = {}; document.querySelectorAll(".pk-cek:checked").forEach((c) => { paketPer[c.dataset.k] = dur[c.dataset.k] || "1"; });
+    const paketPer = paketDipilih("pk");
     const ulang = !!document.getElementById("pk-ulang")?.checked;
     const n = Object.keys(paketPer).length;
     if (!confirm(`Atur ${n} paket untuk ${s.nama || s.email}${ulang ? ", dihitung dari hari ini" : ""}? Paket yang tidak dicentang ditutup.`)) { if (btn) btn.disabled = false; return; }

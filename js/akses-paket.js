@@ -58,4 +58,20 @@ function aturPaketGuru(s, hariPer, sswSemua, now, ulang) {
   return { aksesSampai: aktif, aksesHabis: t.length ? Math.min(...t) : HABIS_KOSONG, memberSampai: t.length ? Math.max(...t) : now,
     aksesLevel, aksesJft: "jft" in aktif, aksesSswBidang, aksesSsw: Object.values(aksesSswBidang).some(Boolean) };
 }
-export { kunciPaket, hitungAkses, aturPaketGuru, HABIS_KOSONG };
+/*PAKETKODE*/
+/* Kode unik dengan durasi per paket: hariPer = { n1: 365, jft: 365, "ssw_auto-transport": 30 }. Tiap paket ditambahkan ke sisanya
+   sendiri (aturan hitungAkses, sama dengan beli lewat DOKU); paket lain yang masih aktif tetap. Dipakai juga di cloudflare/admin-worker.js. */
+function tambahPaket(s, hariPer, now) {
+  const grup = {};
+  for (const [k, h] of Object.entries(hariPer)) (grup[h] = grup[h] || []).push(k);
+  let cur = { ...(s || {}) };
+  for (const [h, ks] of Object.entries(grup)) {
+    const p = { aksesLevel: {}, aksesSswBidang: {} };
+    for (const k of ks) { if (k === "jft") p.aksesJft = true; else if (k.startsWith("ssw_")) p.aksesSswBidang[k.slice(4)] = true; else p.aksesLevel[k] = true; }
+    cur = { ...cur, ...hitungAkses(cur, p, Number(h), now) };
+  }
+  const { aksesSampai, aksesHabis, memberSampai, aksesLevel, aksesJft, aksesSsw, aksesSswBidang } = cur;
+  return { aksesSampai, aksesHabis, memberSampai, aksesLevel, aksesJft, aksesSsw, aksesSswBidang };
+}
+/*/PAKETKODE*/
+export { kunciPaket, hitungAkses, aturPaketGuru, tambahPaket, HABIS_KOSONG };

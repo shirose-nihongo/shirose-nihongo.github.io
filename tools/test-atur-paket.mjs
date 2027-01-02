@@ -67,6 +67,17 @@ assert.match(toasts.at(-1), /3 paket diatur/);
 html = await renderMemberTab(FB, ctx, bidang);
 assert.match(html, /SSW Truk &amp; Bus s\/d .*· N1 s\/d /, "dashboard menampilkan tanggal tiap paket");
 
+// Buat kode unik: tiap paket dengan durasinya sendiri.
+assert.match(html, /class="mb-dur" data-k="ssw_kaigo"/);
+{
+  let dibuat = null;
+  FB.buatKode = async (o) => { dibuat = o; return ["AAAA-BBBB-CCCC"]; };
+  const kp = { n1: "12", jft: "12", "ssw_auto-transport": "1" };
+  ["n1", "jft", "ssw_kaigo", "ssw_auto-transport"].forEach((k) => { box({ cls: "mb-cek", dataset: { k }, checked: k in kp }); box({ cls: "mb-dur", dataset: { k }, value: kp[k] || "3" }); });
+  Object.assign(el, { "mb-gen": { disabled: false }, "mb-jml": { value: "2" }, "mb-cat": { value: "Andi" }, "mb-hasil": { innerHTML: "" } });
+  await window.mbBuatKode();
+  assert.deepEqual(dibuat, { paketPer: kp, jumlah: "2", catatan: "Andi" });
+}
 // Akun lama bertanggal satu yang ketumpuk (760 hari): "hitung dari hari ini" membetulkan tiap paket.
 const tumpuk = { memberSampai: now + 760 * DAY, aksesLevel: { n1: true }, aksesJft: true, aksesSswBidang: { "auto-transport": true } };
 const betul = aturPaketGuru(tumpuk, { n1: 365, jft: 365, "ssw_auto-transport": 30 }, ["auto-transport"], now, true);
@@ -81,6 +92,28 @@ assert.ok(!("ssw_kaigo" in tambah.aksesSampai)); assert.equal(tambah.aksesSsw, f
 // Tombol cepat (+1 bulan / 1 Tahun) di akun bertanggal satu: tiap paket yang terbuka dapat tanggal sendiri.
 const cepat = hitungAkses(tumpuk, { aksesLevel: tumpuk.aksesLevel, aksesJft: tumpuk.aksesJft, aksesSswBidang: tumpuk.aksesSswBidang }, 30, now);
 assert.deepEqual(cepat.aksesSampai, { n1: now + 790 * DAY, jft: now + 790 * DAY, "ssw_auto-transport": now + 790 * DAY });
+// Kode unik dengan durasi per paket (tambahPaket): tiap paket tanggal sendiri, paket lama yang masih aktif tetap.
+{
+  const { tambahPaket } = await import("../js/akses-paket.js");
+  const baru = tambahPaket({}, { n1: 365, jft: 365, "ssw_auto-transport": 30 }, now);
+  assert.deepEqual(baru.aksesSampai, { n1: now + 365 * DAY, jft: now + 365 * DAY, "ssw_auto-transport": now + 30 * DAY });
+  assert.equal(baru.memberSampai, now + 365 * DAY); assert.equal(baru.aksesHabis, now + 30 * DAY);
+  assert.equal(baru.aksesLevel.n1, true); assert.equal(baru.aksesJft, true); assert.equal(baru.aksesSswBidang["auto-transport"], true);
+  // Kode kedua di akun lama bertanggal satu (N5 s/d +10 hari): N5 tetap, JFT ditambah sendiri.
+  const lama = tambahPaket({ memberSampai: now + 10 * DAY, aksesLevel: { n5: true }, aksesJft: false }, { jft: 365 }, now);
+  assert.deepEqual(lama.aksesSampai, { n5: now + 10 * DAY, jft: now + 365 * DAY });
+  assert.equal(lama.aksesLevel.n5, true); assert.equal(lama.aksesJft, true);
+  // Kode yang sama dipakai lagi: paket itu ditambah ke sisanya.
+  const lagi = tambahPaket(baru, { "ssw_auto-transport": 30 }, now);
+  assert.equal(lagi.aksesSampai["ssw_auto-transport"], now + 60 * DAY); assert.equal(lagi.aksesSampai.n1, now + 365 * DAY);
+}
+// Salinan fungsi paket di cloudflare/admin-worker.js harus sama persis dengan js/akses-paket.js.
+{
+  const fs = await import("node:fs");
+  const blok = (src, m) => { const r = new RegExp("/\\*" + m + "\\*/([\\s\\S]*?)/\\*/" + m + "\\*/").exec(src); return r && r[1]; };
+  const ap = fs.readFileSync(new URL("../js/akses-paket.js", import.meta.url), "utf8"), aw = fs.readFileSync(new URL("../cloudflare/admin-worker.js", import.meta.url), "utf8");
+  for (const m of ["AKSES", "PAKETKODE"]) assert.ok(blok(ap, m) && blok(ap, m) === blok(aw, m), "salinan /*" + m + "*/ di admin-worker beda");
+}
 // Kartu "Langganan saya" (js/membership.js): akun bertanggal satu tetap tampil per paket.
 {
   const vm = await import("node:vm"), fs = await import("node:fs");

@@ -15,7 +15,7 @@
    ============================================================ */
 
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { aturPaketGuru, hitungAkses, kunciPaket } from "./akses-paket.js?v=20270102r";
+import { aturPaketGuru, hitungAkses, kunciPaket } from "./akses-paket.js?v=20270102t";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 import {
   getAuth, onAuthStateChanged,
@@ -2281,12 +2281,18 @@ const _KODE_HURUF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function _kodeBaru() { const r = crypto.getRandomValues(new Uint32Array(12)); let k = ""; r.forEach((n, i) => { k += _KODE_HURUF[n % _KODE_HURUF.length]; if (i === 3 || i === 7) k += "-"; }); return k; }
 const _normKode = (k) => String(k || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
 /** Guru: buat n kode unik dengan paket & akses tertentu. akses = { aksesLevel, aksesJft, aksesSsw, aksesSswBidang }. */
-export async function buatKode({ paket, akses, jumlah = 1, catatan = "" }) {
+// paketPer = { n1: "12", jft: "12", "ssw_<slug>": "1" }: tiap paket punya durasinya sendiri (ditukar lewat server, lihat tukarKodeServer).
+// paket (durasi terpanjang) dan flag akses tetap ditulis supaya Rules pendaftaran dengan kode tetap berlaku.
+export async function buatKode({ paketPer, jumlah = 1, catatan = "" }) {
   if (!userIsGuru()) throw new Error("Hanya guru/moderator");
-  if (!["1", "3", "12", "permanen"].includes(paket)) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau 1 tahun");
+  const pp = {};
+  for (const [k, p] of Object.entries(paketPer || {})) { if (!MEMBER_HARI[p]) throw new Error("Pilih durasi: 1 bulan, 3 bulan, atau 1 tahun"); pp[k] = p; }
+  if (!Object.keys(pp).length) throw new Error("Pilih minimal satu akses (JLPT / JFT / SSW).");
+  const paket = ["12", "3", "1"].find(p => Object.values(pp).includes(p));
   jumlah = Math.max(1, Math.min(20, Number(jumlah) || 1));
-  const ak = { aksesLevel: _normAkses(akses?.aksesLevel || {}), aksesJft: !!akses?.aksesJft, aksesSsw: !!akses?.aksesSsw };
-  const sb = {}; Object.keys(akses?.aksesSswBidang || {}).forEach(k => { if (akses.aksesSswBidang[k]) sb[k] = true; });
+  const lv = {}, sb = {};
+  Object.keys(pp).forEach(k => { if (k.startsWith("ssw_")) sb[k.slice(4)] = true; else if (k !== "jft") lv[k] = true; });
+  const ak = { aksesLevel: _normAkses(lv), aksesJft: "jft" in pp, aksesSsw: Object.keys(sb).length > 0, paketPer: pp };
   if (Object.keys(sb).length) ak.aksesSswBidang = sb;
   const b = writeBatch(db), out = [];
   for (let i = 0; i < jumlah; i++) {
@@ -2311,6 +2317,14 @@ async function _bacaKode(kodeRaw) {
   if (!sn.exists()) throw new Error("Kode tidak ditemukan. Cek lagi penulisannya.");
   const d = sn.data(); if (d.terpakai) { const t = Number(d.terpakaiPada); throw new Error("Kode ini sudah dipakai" + (t ? " (" + new Date(t).toLocaleString("id-ID") + ")" : "") + (d.olehUid ? " oleh akun …" + String(d.olehUid).slice(-6) : "") + "."); }
   return { kode, d };
+}
+/** Tukar kode berdurasi per paket lewat server (cloudflare/admin-worker.js POST /kode), karena tanggal per paket tidak boleh ditulis siswa sendiri. */
+async function tukarKodeServer(user, kode) {
+  const r = await fetch("https://shirose-admin.shirose-nihongo.workers.dev/kode", { method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + await user.getIdToken() }, body: JSON.stringify({ kode }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Kode belum bisa diproses. Coba lagi sebentar lagi.");
+  return j;
 }
 const _aksesDariKode = (d) => ({ aksesLevel: d.aksesLevel || {}, aksesJft: !!d.aksesJft, aksesSsw: !!d.aksesSsw, ...(d.aksesSswBidang ? { aksesSswBidang: d.aksesSswBidang } : {}) });
 /** Siswa: buat akun sendiri (email + password pilihan) dengan kode unik. */
@@ -2347,6 +2361,8 @@ export async function daftarDenganKode({ email, password, nama, kode: kodeRaw, g
       try { google ? await signOut(auth) : await user.delete(); } catch (_) {}
       throw new Error("Gagal membuat akun (" + (e.code || e.message) + "). Pastikan kode benar dan belum dipakai; hubungi admin jika berulang. [paket " + kd.d.paket + " · akses " + JSON.stringify(kd.d.aksesLevel || {}) + " · jft " + !!kd.d.aksesJft + " · ssw " + !!kd.d.aksesSsw + "]");
     }
+    // Kode berdurasi per paket: server memecah tanggal per paket. Kalau gagal, akun tetap aktif sampai durasi terpanjang.
+    if (kd.d.paketPer) await tukarKodeServer(user, kd.kode).catch(e => console.warn("kode per paket:", e.message));
   } catch (e) {
     if (e.code === "auth/email-already-in-use") throw new Error("Email ini sudah terdaftar. Kalau membership-mu habis, pilih Masuk lalu isi kode baru untuk mengaktifkan lagi.");
     if (e.code === "auth/weak-password") throw new Error("Password terlalu lemah (min. 6 karakter).");
@@ -2365,6 +2381,8 @@ export async function perpanjangDenganKode({ email, password, kode: kodeRaw, goo
     const ps = await getDoc(doc(db, "siswa", uid)); if (!ps.exists()) throw new Error("Akun ini belum terdaftar. Hubungi admin.");
     const prof = ps.data(); if ((prof.role || "student") !== "student") throw new Error("Hanya untuk akun siswa.");
     const kd = await _bacaKode(kodeRaw);
+    if (kd.d.paketPer) await tukarKodeServer(cred.user, kd.kode);   // durasi per paket: ditulis server, paket lain tetap
+    else {
     const mf = _memberFields(kd.d.paket, prof.memberSampai);
     const b = writeBatch(db);
     b.update(doc(db, "siswa", uid), {
@@ -2373,6 +2391,7 @@ export async function perpanjangDenganKode({ email, password, kode: kodeRaw, goo
     });
     b.update(doc(db, "kode", kd.kode), { terpakai: true, olehUid: uid, terpakaiPada: Date.now() });
     await b.commit();
+    }
   } catch (e) { _demoCreating = false; try { await signOut(auth); } catch (_) {} throw e; }
   _demoCreating = false;
   await _prosesAuthUser(cred.user);
