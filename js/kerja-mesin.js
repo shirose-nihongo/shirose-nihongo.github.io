@@ -1,5 +1,5 @@
 /* KERJA · MESIN — kerja sambilan di Sendagi: briefing atasan → kartu kosakata → aturan → kerja (tiap aksi bergerak di panggung 2D/3D) → kuis 3 soal → rapor & gaji.
- * Tiap pekerjaan 3 hari lalu dapat sertifikat. Isi pekerjaan: js/kerja-<id>.js (langkah dibuat dengan kerja-alat.js). Kemajuan di perangkat (ikut tersimpan ke akun lewat dunia-hati.js).
+ * Tiap pekerjaan 3 shift (satu shift per kedatangan) lalu dapat sertifikat. Isi pekerjaan: js/kerja-<id>.js (langkah dibuat dengan kerja-alat.js). Kemajuan di perangkat (ikut tersimpan ke akun lewat dunia-hati.js).
  * Tes: tools/test-kerja.mjs */
 import { furi } from "./dunia-label.js?v=20270102c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
@@ -35,7 +35,8 @@ export const NAMA_SAUS = { hati: ["ハート", "hati"], neko: ["猫[ねこ]", "k
 const omurice = (d = "") => `<svg class="kj-omu" viewBox="0 0 200 200" role="img" aria-label="Omurice"><ellipse cx="100" cy="120" rx="96" ry="70" fill="#fff" stroke="#c9d2e4" stroke-width="3"/><ellipse cx="100" cy="102" rx="72" ry="52" fill="#ffcf45"/><ellipse cx="86" cy="86" rx="34" ry="16" fill="#ffe287"/>${d ? `<path d="${d}" pathLength="1" fill="none" stroke="#c8281c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : ""}</svg>`;
 
 /**
- * buka layar kerja. job = isi pekerjaan; o = { kar (karakter pemain), nama, dompet(ubah), selesai(id, hari, {baru, gaji, bintang}), tutup() }
+ * buka layar kerja. job = isi pekerjaan; o = { kar (karakter pemain), nama, dompet(ubah), selesai(id, hari, {baru, gaji, bintang}), tutup(), pulang() }
+ * Satu kali buka = satu shift: sesudah rapor layar hanya bisa ditutup (pulang), shift berikutnya berangkat lagi.
  */
 export function bukaKerja(job, o = {}) {
   document.getElementById("kj")?.remove();
@@ -46,8 +47,8 @@ export function bukaKerja(job, o = {}) {
   document.body.append(el);
   const kepalaEl = el.querySelector("header");
   const panel = el.querySelector(".kj-panel"), wadah = el.querySelector(".kj-panggung"), judul = el.querySelector(".kj-judul"), tblMode = el.querySelector(".kj-mode"), jamEl = el.querySelector(".kj-waktu");
-  let hidup = true, P = null, dunia = null, orang = {}, salah = 0, jam = 0, sisaWaktu = null, sibuk = false, giliran = 0;
-  const tutup = () => { if (!hidup) return; hidup = false; clearInterval(jam); removeEventListener("keydown", tombolTik, true); pengamat.disconnect(); P?.tutup(); el.remove(); o.tutup?.(); };
+  let hidup = true, P = null, dunia = null, orang = {}, salah = 0, jam = 0, sisaWaktu = null, sibuk = false, giliran = 0, usai = false;
+  const tutup = () => { if (!hidup) return; hidup = false; clearInterval(jam); removeEventListener("keydown", tombolTik, true); pengamat.disconnect(); P?.tutup(); el.remove(); o.tutup?.(); if (usai) o.pulang?.(); };
   /* di 3D panel menimpa adegan: beri tahu kamera berapa bagian layar yang tertutup */
   const tepi = () => { if (hidup) P?.tepi?.(kepalaEl.offsetHeight, panel.offsetHeight); };
   const pengamat = new ResizeObserver(tepi);
@@ -211,10 +212,10 @@ export function bukaKerja(job, o = {}) {
     async taruh(a) { S.taruh(a.di, a.ikon); },
   };
 
-  /* ---------- alur satu hari ---------- */
+  /* ---------- alur satu shift ---------- */
   const mainHari = async (n) => {
     const h = job.hari[n - 1], g = ++giliran, masih = () => hidup && g === giliran;
-    salah = 0; sisaWaktu = null; clearInterval(jam); jamEl.hidden = true; judul.textContent = `${job.nama} · Hari ${n}`;
+    salah = 0; sisaWaktu = null; clearInterval(jam); jamEl.hidden = true; judul.textContent = `${job.nama} · Shift ${n}`;
     dunia = { stasiun: h.stasiun || job.stasiun, kar: job.seragam && !(typeof h.langkah !== "function" && h.langkah.some(l => l.t === "seragam")) ? { ...kar, equipped: { ...kar.equipped, ...job.seragam } } : kar, kendaraan: h.kendaraan || job.kendaraan, isi: {}, bawa: "", aku: null, cuaca: h.cuaca || "" }; orang = {};
     lepasPanggung();
     el.dataset.langkah = "briefing";
@@ -234,11 +235,11 @@ export function bukaKerja(job, o = {}) {
     const langkah = typeof h.langkah === "function" ? h.langkah() : h.langkah;
     for (let i = 0; i < langkah.length; i++) {
       if (!masih()) return;
-      judul.textContent = `${job.nama} · Hari ${n} · ${i + 1}/${langkah.length}`; el.dataset.langkah = langkah[i].t;
+      judul.textContent = `${job.nama} · Shift ${n} · ${i + 1}/${langkah.length}`; el.dataset.langkah = langkah[i].t;
       await LANGKAH[langkah[i].t](langkah[i]);
     }
     if (!masih()) return;
-    const tepat = sisaWaktu == null || sisaWaktu > 0, dipakaiWaktu = sisaWaktu != null; clearInterval(jam); jamEl.hidden = true; judul.textContent = `${job.nama} · Hari ${n}`; el.dataset.langkah = "kuis";
+    const tepat = sisaWaktu == null || sisaWaktu > 0, dipakaiWaktu = sisaWaktu != null; clearInterval(jam); jamEl.hidden = true; judul.textContent = `${job.nama} · Shift ${n}`; el.dataset.langkah = "kuis";
     /* 5. kuis */
     if (P?.mode !== "3d") lepasPanggung(); else { P.bawa(""); P.sikap("biasa"); } let benar = 0;
     for (let i = 0; i < h.kuis.length; i++) {
@@ -252,20 +253,20 @@ export function bukaKerja(job, o = {}) {
     }
     if (!masih()) return;
     /* 6. rapor & gaji */
-    const s = baca(), lama = s[job.id] || { hari: 0, bintang: {} }, baru = n > lama.hari, bintang = salah <= 1 ? 3 : salah <= 4 ? 2 : 1, bonus = (bintang === 3 ? 500 : 0) + (dipakaiWaktu && tepat ? 500 : 0), gaji = baru ? h.gaji + bonus : 0, tamat = baru && n === JUMLAH_HARI;
+    const s = baca(), lama = { hari: 0, bintang: {}, ...s[job.id] }, baru = n > lama.hari, bintang = salah <= 1 ? 3 : salah <= 4 ? 2 : 1, bonus = (bintang === 3 ? 500 : 0) + (dipakaiWaktu && tepat ? 500 : 0), gaji = baru ? h.gaji + bonus : 0, tamat = baru && n === JUMLAH_HARI;
     if (baru) { lama.hari = n; if (tamat) lama.lulus = new Date().toISOString().slice(0, 10); o.dompet?.(gaji); }
     lama.bintang = { ...lama.bintang, [n]: Math.max(bintang, lama.bintang?.[n] || 0) }; s[job.id] = lama; tulis(s);
-    o.selesai?.(job.id, n, { baru, gaji, bintang, tamat });
+    usai = true; o.selesai?.(job.id, n, { baru, gaji, bintang, tamat });
     el.dataset.langkah = "rapor"; sfx(tamat ? "menang" : "lulus");
-    isiPanel(`<small class="kj-tahap">5 · Rapor</small><div class="kj-rapor"><div class="kj-bintang">${"⭐".repeat(bintang)}${"☆".repeat(3 - bintang)}</div><b>${ja("お疲[つか]れ様[さま]でした。")}</b><p>Hari ${n}: ${esc(h.judul)}<br>Kuis ${benar}/${h.kuis.length} langsung benar · salah ${salah}×${dipakaiWaktu ? ` · ${tepat ? "selesai tepat waktu" : "lewat waktu"}` : ""}</p>${baru ? `<p class="kj-gaji">${ja("給料[きゅうりょう]")} ${yen(gaji)}<small>upah ${yen(h.gaji)}${bonus ? ` + bonus ${yen(bonus)}` : ""}</small></p>` : `<p><small>Latihan ulang: tanpa gaji.</small></p>`}</div>`);
-    await tombol(tamat ? "🎓 Terima sertifikat" : "Kembali"); if (!masih()) return;
-    tamat ? sertifikat() : awal();
+    isiPanel(`<small class="kj-tahap">5 · Rapor</small><div class="kj-rapor"><div class="kj-bintang">${"⭐".repeat(bintang)}${"☆".repeat(3 - bintang)}</div><b>${ja("お疲[つか]れ様[さま]でした。")}</b><p>Shift ${n}: ${esc(h.judul)}<br>Kuis ${benar}/${h.kuis.length} langsung benar · salah ${salah}×${dipakaiWaktu ? ` · ${tepat ? "selesai tepat waktu" : "lewat waktu"}` : ""}</p>${baru ? `<p class="kj-gaji">${ja("給料[きゅうりょう]")} ${yen(gaji)}<small>upah ${yen(h.gaji)}${bonus ? ` + bonus ${yen(bonus)}` : ""}</small></p>` : `<p><small>Latihan ulang: tanpa gaji.</small></p>`}</div>`);
+    await tombol(tamat ? "🎓 Terima sertifikat" : "🏠 Pulang"); if (!masih()) return;
+    tamat ? sertifikat() : tutup();
   };
   const sertifikat = () => {
     const s = baca()[job.id], jumlah = Object.values(s.bintang || {}).reduce((a, b) => a + b, 0);
     el.dataset.langkah = "sertifikat"; judul.textContent = job.nama;
-    isiPanel(`<div class="kj-ijazah"><h3 lang="ja">${furi("修了証[しゅうりょうしょう]")}</h3><p>Diberikan kepada</p><b>${esc(o.nama || "Pelajar Shirose")}</b><p>yang telah menyelesaikan 3 hari kerja sambilan sebagai</p><b>${job.ikon} ${esc(job.nama)}</b><p>${ja(job.jp)}</p><p>${"⭐".repeat(Math.round(jumlah / 3))}</p><small>Sendagi, ${new Date(s.lulus).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })} · ${esc(NPC[job.bos]?.nama || "")}<br>Sertifikat permainan Shirose Nihongo, bukan dokumen resmi.</small></div>`);
-    tombol("Kembali").then(awal);
+    isiPanel(`<div class="kj-ijazah"><h3 lang="ja">${furi("修了証[しゅうりょうしょう]")}</h3><p>Diberikan kepada</p><b>${esc(o.nama || "Pelajar Shirose")}</b><p>yang telah menyelesaikan 3 shift kerja sambilan sebagai</p><b>${job.ikon} ${esc(job.nama)}</b><p>${ja(job.jp)}</p><p>${"⭐".repeat(Math.round(jumlah / 3))}</p><small>Sendagi, ${new Date(s.lulus).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })} · ${esc(NPC[job.bos]?.nama || "")}<br>Sertifikat permainan Shirose Nihongo, bukan dokumen resmi.</small></div>`);
+    usai ? tombol("🏠 Pulang").then(tutup) : tombol("Kembali").then(awal);
   };
   const awal = async () => {
     const g = ++giliran; clearInterval(jam); jamEl.hidden = true; judul.textContent = job.nama;
@@ -274,7 +275,7 @@ export function bukaKerja(job, o = {}) {
     if (job.ruang && mau3D()) { el.dataset.langkah = "muat"; dunia = { stasiun: job.stasiun, kar, isi: {}, bawa: "", aku: null, cuaca: "" }; orang = {}; isiPanel(`<p class="kj-info">Masuk ke ${esc(job.nama)}…</p>`); await pasangPanggung(); if (!hidup || g !== giliran) return; }
     el.dataset.langkah = "awal";
     if (tolak) { isiPanel(balon("bos", tolak.jp, tolak.id)); ucap(tolak.jp, siapa("bos").s); tombol("Baik, aku mengerti").then(tutup); return; }
-    isiPanel(`${balon("bos", job.sapa[0], job.sapa[1])}<div class="kj-hari">${job.hari.map((h, i) => `<button type="button" class="kj-btn${i < n ? " ok" : ""}" data-h="${i + 1}" ${i <= n ? "" : "disabled"}><b>${i < n ? "✅" : i === n ? "▶" : "🔒"} Hari ${i + 1}</b><small>${esc(h.judul)}${i < n ? " · ulang (tanpa gaji)" : ` · gaji ${yen(h.gaji)}`}</small></button>`).join("")}</div>${n >= JUMLAH_HARI ? `<button type="button" class="kj-btn utama" data-cert>🎓 Lihat sertifikat</button>` : ""}`);
+    isiPanel(`${balon("bos", job.sapa[0], job.sapa[1])}<div class="kj-hari">${job.hari.map((h, i) => `<button type="button" class="kj-btn${i < n ? " ok" : ""}" data-h="${i + 1}" ${i <= n ? "" : "disabled"}><b>${i < n ? "✅" : i === n ? "▶" : "🔒"} Shift ${i + 1}</b><small>${esc(h.judul)}${i < n ? " · ulang (tanpa gaji)" : ` · gaji ${yen(h.gaji)}`}</small></button>`).join("")}</div>${n >= JUMLAH_HARI ? `<button type="button" class="kj-btn utama" data-cert>🎓 Lihat sertifikat</button>` : ""}`);
     panel.querySelectorAll("[data-h]").forEach(b => { b.onclick = () => mainHari(+b.dataset.h); });
     const c = panel.querySelector("[data-cert]"); if (c) c.onclick = sertifikat;
   };

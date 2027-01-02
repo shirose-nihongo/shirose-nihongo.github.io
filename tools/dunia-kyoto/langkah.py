@@ -97,6 +97,42 @@ def besar(m, satu, luas, panjang):
     return hasil | (inti & m)
 
 
+TANGGA = json.loads(open(os.path.join(AKAR, "js/main-tangga.js"), encoding="utf-8").read().split("/*json*/")[1])
+
+
+JEMBATAN = json.loads(open(os.path.join(AKAR, "js/main-tangga.js"), encoding="utf-8").read().split("/*jembatan*/")[1])
+
+
+def buka_tangga(id):
+    """petak jalan di tiap tangga dan tanjakan (tabel di js/main-tangga.js): [mode atas, mode 3D]"""
+    atas, tiga = np.zeros((GH, GW), bool), np.zeros((GH, GW), bool)
+    x, z = dari_persen(*np.meshgrid((np.arange(GW) + .5) / GW * 100, (np.arange(GH) + .5) / GH * 100))
+    for t in TANGGA.get(id, []):
+        utara, selatan = t["z"] - t.get("bordes", 1.3), t["z"] + (.3 + t["tapak"] * (t["anak"] - 1) if t["anak"] else t["tapak"])
+        tiga |= (np.abs(x - t["x"]) < t["lebar"] / 2 - .3) & (z > utara - 3) & (z < selatan + 2)
+        # mode atas: karakter berjalan di atas gambar, jadi yang dibuka permukaan anak tangga seperti terlihat di gambar
+        for w in np.linspace(-1, 1, 25) * (t["lebar"] / 2 - .8):
+            for q in np.linspace(utara - 3, selatan + 2, 400):
+                if q <= t["z"]:
+                    h = t["tinggi"]
+                elif t["anak"]:
+                    h = t["tinggi"] * max(0, 1 - max(0, math.ceil((q - t["z"] - .3) / t["tapak"] - 1e-6)) / t["anak"])
+                else:
+                    h = t["tinggi"] * max(0, min(1, (selatan - q) / t["tapak"]))
+                a, b = ke_persen(t["x"] + w, q, h)
+                atas[int(b / 100 * GH), int(a / 100 * GW)] = True
+        # muka tebing di gambar: garis tegak dari kaki sampai tepi atas
+        for w in np.linspace(-1, 1, 25) * (t["lebar"] / 2 - .8):
+            for h in np.linspace(0, t["tinggi"], 60):
+                a, b = ke_persen(t["x"] + w, t["z"], h)
+                atas[int(b / 100 * GH), int(a / 100 * GW)] = True
+    for x0, x1, z0, z1, _ in JEMBATAN.get(id, []):   # geladak di antara pagarnya, dengan kedua ujungnya: bibir jurang di bawahnya bukan halangan
+        dek = (x > x0 - 2) & (x < x1 + 2) & (z > z0 + 1.2) & (z < z1 - 1.2)
+        atas |= dek
+        tiga |= dek
+    return [atas, tiga]
+
+
 def olah(id, lama, gambar=None):
     peta = NAMA.get(id, id)
     ruang = not os.path.exists(f"{D3}/{peta}.bin")
@@ -172,8 +208,8 @@ def olah(id, lama, gambar=None):
     if id == "haneda":
         tetap[:int(GH * .6)] = True   # apron pesawat
     hasil = []
-    for m in (d2 | muka, d3 | nd.binary_dilation(tebing, iterations=2)):
-        m = lama & (m | air | tetap)
+    for m, tangga in zip((d2 | muka, d3 | nd.binary_dilation(tebing, iterations=2)), buka_tangga(id)):
+        m = lama & (m | air | tetap) & ~tangga
         bagian, _ = nd.label(~m)   # kantong yang tidak tersambung ke jalan lama tetap tertutup
         m |= lama & ~np.isin(bagian, np.unique(bagian[~lama]))
         hasil.append(m)

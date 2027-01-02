@@ -3,7 +3,28 @@
 import { furi } from "./dunia-label.js?v=20270102c";
 
 export const JUMLAH_HARI = 20;
-const DUNIA3D = ["construction", "food-manufacturing", "aviation-gh", "agriculture"];   // sehari penuh di dunia 3D (js/main-latih.js)
+/* tempat tiap bidang di dunia 3D (js/main-latih.js): lapangan di pulaunya (x, y = persen gambar peta) + seragam */
+const pulau = (id, baju, lain) => ({ peta: "pulau-" + id, x: 50, y: 70, baju, ...lain });
+const proyek = { helm: "#ffd23f", rompi: "#ff8a2a", alat: "palu" }, dapur = { helm: "#ffffff", kerudung: true, alat: "lap" };
+export const TEMPAT = {
+  construction: pulau("konstruksi", "hoodie_biru", proyek),
+  agriculture: pulau("pertanian", "hoodie_hijau", { helm: "#d9b36a", caping: true, alat: "sekop" }),
+  "aviation-gh": { peta: "haneda", x: 15, y: 70, baju: "kaos_kuning", helm: "#ff8a2a", rompi: "#ff8a2a", alat: "palu" },
+  "food-manufacturing": pulau("makanan", "kemeja_putih", dapur),
+  "food-service": pulau("restoran", "kemeja_putih", dapur),
+  "linen-supply": pulau("linen", "kemeja_putih", dapur),
+  kaigo: pulau("kaigo", "kemeja_putih", { alat: "lap" }),
+  accommodation: pulau("akomodasi", "kemeja_putih", { alat: "sapu" }),
+  "building-cleaning": pulau("kebersihan", "hoodie_hijau", { alat: "sapu" }),
+  livestock: pulau("peternakan", "hoodie_hijau", { helm: "#d9b36a", caping: true, alat: "sekop" }),
+  "auto-maintenance": pulau("mobil", "hoodie_biru", { helm: "#2c5aa0", alat: "palu" }),
+  "auto-transport": pulau("angkutan", "hoodie_biru", { ...proyek, helm: "#ffffff", alat: "lap" }),
+  "jaim-machine-metal": pulau("industri", "hoodie_biru", { ...proyek, rompi: null }),
+  logistics: pulau("logistik", "hoodie_biru", { ...proyek, helm: "#ffffff" }),
+  "railway-track": pulau("kereta", "hoodie_biru", proyek),
+  recycling: pulau("daurulang", "hoodie_hijau", { ...proyek, alat: "sekop" }),
+  shipbuilding: pulau("perkapalan", "hoodie_biru", proyek),
+};
 const K = (slug) => "shirose-latih-" + slug;
 export const selesaiHari = (slug) => { try { return +localStorage.getItem(K(slug)) || 0; } catch (e) { return 0; } };
 const simpan = (slug, n) => { try { if (n > selesaiHari(slug)) localStorage.setItem(K(slug), n); } catch (e) {} };
@@ -79,7 +100,7 @@ Object.assign(ADEGAN, {
 });
 
 /* tanpa WebGL 2: adegan "3d-*" jadi langkah "urut" (versi kartu) */
-const keUrut = (a) => ({ judul: a.judul, langkah: a.t === "3d-angkat" ? a.benda.map(([jp, id]) => [jp, `${id} → ${a.tujuan[1]}`]) : a.t === "3d-pilah" ? a.benda.map(([jp, id, k]) => [jp, `${id} → ${a.wadah[k][1]}`]) : a.t === "3d-kendali" ? a.periksa || [["前[まえ]へ", "maju"], ["下[さ]げて", "turunkan"], ["上[あ]げて", "naikkan"]] : (a.bagian || a.langkah).map(([jp, id]) => [jp, id]) });
+const keUrut = (a) => ({ judul: a.judul, langkah: a.langkah ? a.langkah.map(([jp, id]) => [jp, id]) : a.t === "3d-angkat" ? a.benda.map(([jp, id]) => [jp, `${id} → ${a.tujuan[1]}`]) : a.t === "3d-pilah" ? a.benda.map(([jp, id, k]) => [jp, `${id} → ${a.wadah[k][1]}`]) : a.t === "3d-kendali" ? a.periksa || [["前[まえ]へ", "maju"], ["下[さ]げて", "turunkan"], ["上[あ]げて", "naikkan"]] : (a.bagian || []).map(([jp, id]) => [jp, id]) });
 for (const t of ["3d-angkat", "3d-pilah", "3d-pasang", "3d-kendali", "3d-pesawat"]) ADEGAN[t] = (w, a, lanjut) => ADEGAN.urut(w, keUrut(a), lanjut);
 
 const css = () => {
@@ -123,10 +144,10 @@ export async function bukaLatih(slug, opsi = {}) {
   /* dimainkan di dunia 3D (cutscene + tugas); tanpa WebGL 2 atau gagal dimuat: versi kartu */
   const main = async (h) => {
     let M = null; try { M = await import("./main-mesin.js?v=20270116b"); } catch (e) {}
-    if (DUNIA3D.includes(slug) && M?.bisa3D()) {
+    if (TEMPAT[slug] && M?.bisa3D()) {
       try {
         const L = await import("./main-latih.js?v=20270116b"); el.style.display = "none";
-        if (await L.mainkanHari(h, D, slug, opsi)) lulus(h);
+        if (await L.mainkanHari(h, D, slug, { ...opsi, tempat: TEMPAT[slug] })) lulus(h);
         el.style.display = ""; if (el.isConnected) daftar(); return;
       } catch (e) { console.warn("latih 3D:", e.message); el.style.display = ""; }
     }
@@ -145,7 +166,8 @@ export async function bukaLatih(slug, opsi = {}) {
         const pulang = () => { if (!root.isConnected) return; buka(); maju(); };
         if (!window.DN.kerjaLatih(a.daftar, pulang)) maju();
       };
-      (ADEGAN[a.t] || ((x) => tombolLanjut(x, maju, "Lewati")))(isi, a, lanjut);
+      const kartu = ADEGAN[a.t] || (a.t.startsWith("3d-") && a.langkah ? (w, x, l) => ADEGAN.urut(w, keUrut(x), l) : (w) => tombolLanjut(w, maju, "Lewati"));
+      kartu(isi, a, lanjut);
       if (a.t === "cerita") opsi.sinema?.(a, { slug, kotak: el, pembuka: i === 0, lanjut: () => { if (el.isConnected) maju(); } });
     };
     tampil();
