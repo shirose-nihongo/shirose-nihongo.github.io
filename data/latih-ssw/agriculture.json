@@ -1,0 +1,3650 @@
+{
+ "slug": "agriculture",
+ "nama": "Pertanian",
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Kenalan dengan pertanian Jepang",
+   "sumber": "bab1.json §1 \"Pertanian di Jepang dan Pertumbuhan Organ Tanaman\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "初[はじ]めまして。農家[のうか]の鈴木[すずき]です。今日[きょう]は畑[はたけ]を案内[あんない]します。",
+     "id": "Salam kenal. Saya Suzuki, petani. Hari ini saya antar keliling ladang."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌾",
+       "稲[いね]",
+       "padi",
+       "Di Jepang kebanyakan jenis Japonica."
+      ],
+      [
+       "🥬",
+       "野菜[やさい]",
+       "sayuran",
+       "Ada sayuran daun, akar, dan buah."
+      ],
+      [
+       "🍎",
+       "果樹[かじゅ]",
+       "pohon buah",
+       "Hijau abadi atau peluruh."
+      ],
+      [
+       "☀️",
+       "光合成[こうごうせい]",
+       "fotosintesis",
+       "Butuh cahaya, CO2, dan air."
+      ],
+      [
+       "🌬️",
+       "呼吸[こきゅう]",
+       "pernapasan",
+       "Makin banyak saat suhu tinggi."
+      ],
+      [
+       "💧",
+       "蒸散[じょうさん]",
+       "transpirasi",
+       "Air keluar lewat stoma daun."
+      ],
+      [
+       "🌱",
+       "栄養成長[えいようせいちょう]",
+       "pertumbuhan vegetatif",
+       "Daun, batang, akar."
+      ],
+      [
+       "🌸",
+       "生殖成長[せいしょくせいちょう]",
+       "pertumbuhan generatif",
+       "Bunga, buah, benih."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "来日[らいにち]の1週間[しゅうかん]前[まえ]から、家畜[かちく]に触[さわ]りません。",
+       "Seminggu sebelum ke Jepang, jangan menyentuh ternak."
+      ],
+      [
+       "来日[らいにち]して1週間[しゅうかん]は、畜舎[ちくしゃ]に入[はい]りません。",
+       "Seminggu setelah masuk Jepang, jangan masuk kandang."
+      ],
+      [
+       "汚[よご]れた作業服[さぎょうふく]や靴[くつ]を持[も]ち込[こ]みません。",
+       "Jangan bawa pakaian dan sepatu kerja kotor."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Organ tanaman: vegetatif atau generatif?",
+     "jp": "植物[しょくぶつ]の器官[きかん]を分[わ]けてください。",
+     "wadah": [
+      [
+       "栄養器官[えいようきかん]",
+       "organ vegetatif",
+       "#3a7d5b"
+      ],
+      [
+       "生殖器官[せいしょくきかん]",
+       "organ generatif",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "葉[は]",
+       "daun",
+       0
+      ],
+      [
+       "茎[くき]",
+       "batang",
+       0
+      ],
+      [
+       "根[ね]",
+       "akar",
+       0
+      ],
+      [
+       "花[はな]",
+       "bunga",
+       1
+      ],
+      [
+       "果実[かじつ]",
+       "buah",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "畑[はたけ]を見[み]に行[い]きましょう。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Ayo pulang",
+      "Ayo makan",
+      "Ayo pergi melihat ladang"
+     ],
+     "benar": 2,
+     "jelas": "行[い]きましょう = ayo pergi."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa yang diperlukan untuk fotosintesis?",
+     "pilihan": [
+      "Pasir, garam, minyak",
+      "Hanya angin",
+      "Cahaya, CO2, dan air"
+     ],
+     "benar": 2,
+     "jelas": "Hasilnya karbohidrat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Buah padi tanpa kulit sekam disebut apa?",
+     "pilihan": [
+      "Gandum",
+      "Beras",
+      "Kedelai"
+     ],
+     "benar": 1,
+     "jelas": "Sumber bab1 §1."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "よく聞[き]いてくれました。明日[あした]は道具[どうぐ]と脚立[きゃたつ]です。",
+     "id": "Kamu menyimak. Besok perkakas dan tangga."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Perkakas dan tangga",
+   "sumber": "bab2.json §4 \"Perkakas dan Tangga\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "おはよう。今日[きょう]は道具[どうぐ]の使[つか]い方[かた]です。けがをしないように。",
+     "id": "Pagi. Hari ini cara pakai perkakas. Jangan sampai cedera."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🪜",
+       "脚立[きゃたつ]",
+       "tangga kaki tiga",
+       "Dipasang di tempat stabil, dikunci."
+      ],
+      [
+       "🪚",
+       "のこぎり",
+       "gergaji",
+       "Disimpan dengan hati-hati."
+      ],
+      [
+       "✂️",
+       "はさみ",
+       "gunting",
+       "Diperiksa sebelum dipakai."
+      ],
+      [
+       "🧽",
+       "手入[てい]れ",
+       "perawatan",
+       "Dilakukan setelah dipakai."
+      ],
+      [
+       "🦺",
+       "安全[あんぜん]",
+       "keselamatan",
+       "Nomor satu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "使[つか]う前[まえ]に点検[てんけん]し、使[つか]った後[あと]は手入[てい]れをします。",
+       "Periksa sebelum pakai, rawat setelah pakai."
+      ],
+      [
+       "脚立[きゃたつ]の天板[てんいた]に乗[の]ってはいけません。",
+       "Dilarang naik ke papan paling atas."
+      ],
+      [
+       "支柱[しちゅう]の側[がわ]から身[み]を乗[の]り出[だ]してはいけません。",
+       "Dilarang membungkuk dari sisi tiang penyangga."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Memakai tangga dengan aman",
+     "langkah": [
+      [
+       "割[わ]れや曲[ま]がりがないか点検[てんけん]する",
+       "Periksa retak atau bengkok"
+      ],
+      [
+       "安定[あんてい]した場所[ばしょ]に置[お]く",
+       "Taruh di tempat stabil"
+      ],
+      [
+       "ストッパーを掛[か]ける",
+       "Pasang pengunci"
+      ],
+      [
+       "踏[ふ]み段[だん]に立[た]って作業[さぎょう]する",
+       "Bekerja di anak tangga"
+      ]
+     ]
+    },
+    {
+     "t": "3d-angkat",
+     "judul": "Ambil alat ke tempat kerja",
+     "jp": "道具[どうぐ]を運[はこ]んでください。",
+     "bentuk": "kotak",
+     "benda": [
+      [
+       "はさみ",
+       "gunting"
+      ],
+      [
+       "のこぎり",
+       "gergaji"
+      ]
+     ],
+     "tujuan": [
+      "果樹園[かじゅえん]",
+      "kebun buah"
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "はさみを持[も]ってきてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Tolong buang gunting",
+      "Tolong asah gergaji",
+      "Tolong bawakan gunting"
+     ],
+     "benar": 2,
+     "jelas": "持[も]ってきて = bawakan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa yang tidak boleh dilakukan di tangga kaki tiga?",
+     "pilihan": [
+      "Menaiki papan paling atas",
+      "Memasang pengunci",
+      "Berdiri di anak tangga"
+     ],
+     "benar": 0,
+     "jelas": "Papan atas bukan pijakan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan perkakas diperiksa?",
+     "pilihan": [
+      "Sebelum dipakai",
+      "Setahun sekali",
+      "Tidak perlu"
+     ],
+     "benar": 0,
+     "jelas": "Lalu dirawat setelah dipakai."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "道具[どうぐ]の扱[あつか]いが丁寧[ていねい]です。明日[あした]は機械[きかい]です。",
+     "id": "Kamu hati-hati dengan alat. Besok mesin."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Mesin pertanian aman",
+   "sumber": "bab2.json §1 \"Pemakaian Mesin Pertanian yang Aman\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "今日[きょう]はトラクターです。エンジンをかける前[まえ]に必[かなら]ず点検[てんけん]します。",
+     "id": "Hari ini traktor. Wajib periksa sebelum menyalakan mesin."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚜",
+       "トラクター",
+       "traktor",
+       "Naik dan turun dari sisi kiri."
+      ],
+      [
+       "⚙️",
+       "農業機械[のうぎょうきかい]",
+       "mesin pertanian",
+       "Baca panduan dulu."
+      ],
+      [
+       "🔍",
+       "点検[てんけん]",
+       "pemeriksaan",
+       "Sebelum, selama, dan sesudah."
+      ],
+      [
+       "🛑",
+       "ブレーキ",
+       "rem",
+       "Pedal kiri kanan disambung saat melaju."
+      ],
+      [
+       "🪪",
+       "運転免許[うんてんめんきょ]",
+       "SIM",
+       "Perlu untuk jalan umum."
+      ],
+      [
+       "🌿",
+       "草刈機[くさかりき]",
+       "pemotong rumput",
+       "Cuk ditutup saat menyalakan."
+      ],
+      [
+       "🔥",
+       "エンジン",
+       "mesin",
+       "Dimatikan saat berhenti sementara."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "点検[てんけん]する時[とき]は、エンジンを止[と]めます。",
+       "Saat memeriksa, matikan mesin."
+      ],
+      [
+       "お酒[さけ]を飲[の]んだら、機械[きかい]を運転[うんてん]してはいけません。",
+       "Setelah minum alkohol, dilarang mengoperasikan mesin."
+      ],
+      [
+       "機械[きかい]に巻[ま]き込[こ]まれない服装[ふくそう]をします。",
+       "Pakaian yang tidak mudah terlilit."
+      ],
+      [
+       "乗[の]り降[お]りは左側[ひだりがわ]からします。",
+       "Naik turun dari sisi kiri."
+      ]
+     ]
+    },
+    {
+     "t": "3d-kendali",
+     "judul": "Periksa lalu jalankan traktor",
+     "jp": "点検[てんけん]してから運転[うんてん]してください。",
+     "jenis": "traktor",
+     "kali": 1,
+     "periksa": [
+      [
+       "ブレーキ",
+       "rem"
+      ],
+      [
+       "燃料[ねんりょう]",
+       "bahan bakar"
+      ],
+      [
+       "タイヤ",
+       "ban"
+      ],
+      [
+       "周[まわ]り",
+       "sekeliling"
+      ]
+     ],
+     "catatan": "Di jalan umum perlu SIM."
+    },
+    {
+     "t": "kuis",
+     "jp": "エンジンを止[と]めてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Nyalakan mesinnya",
+      "Matikan mesinnya",
+      "Tambah kecepatan"
+     ],
+     "benar": 1,
+     "jelas": "止[と]めて = hentikan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Dari sisi mana naik traktor?",
+     "pilihan": [
+      "Kanan",
+      "Kiri",
+      "Belakang"
+     ],
+     "benar": 1,
+     "jelas": "Sumber: sisi kiri."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Rumput tersangkut di mesin. Apa yang dilakukan dulu?",
+     "pilihan": [
+      "Matikan mesin",
+      "Tarik dengan tangan saat berputar",
+      "Tendang mesinnya"
+     ],
+     "benar": 0,
+     "jelas": "Lepas tutup pun mesin dimatikan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "点検[てんけん]を忘[わす]れませんでしたね。明日[あした]は種[たね]まきです。",
+     "id": "Kamu tidak lupa memeriksa. Besok tanam benih."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Tanam benih dan pembibitan",
+   "sumber": "bab1.json §2 \"Tata Tanam, Penanaman Benih, Pembibitan, dan Penanaman\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "今日[きょう]は種[たね]をまきます。小[ちい]さい命[いのち]です。優[やさ]しくお願[ねが]いします。",
+     "id": "Hari ini menabur benih. Nyawa kecil, pelan-pelan ya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌰",
+       "播種[はしゅ]",
+       "penanaman benih",
+       "Butuh air, suhu, oksigen."
+      ],
+      [
+       "🤏",
+       "間引[まび]き",
+       "penjarangan",
+       "Cabut bibit cacat atau berlebih."
+      ],
+      [
+       "🪴",
+       "育苗[いくびょう]",
+       "pembibitan",
+       "Di tempat lain dulu."
+      ],
+      [
+       "🌱",
+       "定植[ていしょく]",
+       "tanam pindah ke lahan",
+       "Bibit dipindah ke lahan."
+      ],
+      [
+       "🌾",
+       "直[じか]まき",
+       "tanam benih langsung",
+       "Contoh: lobak, wortel."
+      ],
+      [
+       "💦",
+       "発芽[はつが]",
+       "perkecambahan",
+       "Tiga syarat: air, suhu, oksigen."
+      ],
+      [
+       "🚜",
+       "移植機[いしょくき]",
+       "transplanter",
+       "Cepat untuk lahan luas."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "種[たね]には水[みず]、温度[おんど]、酸素[さんそ]が必要[ひつよう]です。",
+       "Benih butuh air, suhu, oksigen."
+      ],
+      [
+       "光[ひかり]が好[す]きな種[たね]は、土[つち]を薄[うす]くかけます。",
+       "Benih suka cahaya ditutup tanah tipis."
+      ],
+      [
+       "苗[なえ]は深[ふか]すぎたり、斜[なな]めに植[う]えたりしません。",
+       "Bibit jangan terlalu dalam atau miring."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Tanam benih di bedengan",
+     "jp": "順番[じゅんばん]に種[たね]をまいてください。",
+     "bentuk": "bedeng",
+     "bagian": [
+      [
+       "畝[うね]を作[つく]る",
+       "buat bedengan"
+      ],
+      [
+       "溝[みぞ]をつける",
+       "buat alur"
+      ],
+      [
+       "種[たね]をまく",
+       "tabur benih"
+      ],
+      [
+       "土[つち]をかける",
+       "tutup tanah"
+      ],
+      [
+       "水[みず]をやる",
+       "siram"
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Dari persemaian ke lahan",
+     "langkah": [
+      [
+       "苗床[なえどこ]に種[たね]をまく",
+       "Tabur di persemaian"
+      ],
+      [
+       "苗[なえ]を育[そだ]てる",
+       "Besarkan bibit"
+      ],
+      [
+       "畑[はたけ]を準備[じゅんび]する",
+       "Siapkan lahan"
+      ],
+      [
+       "苗[なえ]を定植[ていしょく]する",
+       "Pindah tanam"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "土[つち]を薄[うす]くかけてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Tutup dengan batu",
+      "Tutup dengan tanah tipis",
+      "Jangan ditutup sama sekali"
+     ],
+     "benar": 1,
+     "jelas": "薄[うす]く = tipis."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa tiga syarat perkecambahan?",
+     "pilihan": [
+      "Garam, minyak, gula",
+      "Air, suhu, oksigen",
+      "Angin, pasir, batu"
+     ],
+     "benar": 1,
+     "jelas": "発芽[はつが] butuh ketiganya."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa keunggulan pembibitan?",
+     "pilihan": [
+      "Tidak perlu air",
+      "Tidak perlu lahan sama sekali",
+      "Bibit terlindung dan masa di lahan lebih pendek"
+     ],
+     "benar": 2,
+     "jelas": "Sumber: 育苗[いくびょう]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "きれいにまけました。明日[あした]は水[みず]やりです。",
+     "id": "Taburanmu rapi. Besok menyiram."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Menyiram",
+   "sumber": "bab1.json §3 \"Penyiraman Air\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "朝[あさ]は気持[きも]ちがいいですね。水[みず]は多[おお]すぎてもだめですよ。",
+     "id": "Pagi yang enak. Air kebanyakan juga tidak boleh."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚿",
+       "水[みず]やり",
+       "menyiram",
+       "Lihat kondisi tanaman dan tanah."
+      ],
+      [
+       "🪣",
+       "じょうろ",
+       "gembor",
+       "Menyiram dari atas."
+      ],
+      [
+       "💦",
+       "スプリンクラー",
+       "sprinkler",
+       "Menyiram dari atas secara luas."
+      ],
+      [
+       "💧",
+       "点滴[てんてき]",
+       "irigasi tetes",
+       "Di pangkal, hemat air."
+      ],
+      [
+       "🥀",
+       "根腐[ねぐさ]れ",
+       "akar busuk",
+       "Karena air berlebih."
+      ],
+      [
+       "🟫",
+       "畝[うね]",
+       "bedengan",
+       "Air bisa dialirkan di alurnya."
+      ],
+      [
+       "🌅",
+       "朝[あさ]",
+       "pagi",
+       "Waktu baik menyiram."
+      ],
+      [
+       "🌇",
+       "夕方[ゆうがた]",
+       "sore",
+       "Waktu baik menyiram."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "水[みず]は朝[あさ]か夕方[ゆうがた]にやります。",
+       "Siram pagi atau sore."
+      ],
+      [
+       "夏[なつ]の昼[ひる]は水[みず]をやりません。",
+       "Jangan menyiram siang hari musim panas."
+      ],
+      [
+       "作物[さくもつ]と土[つち]の様子[ようす]を見[み]て水[みず]をやります。",
+       "Siram dengan melihat tanaman dan tanah."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Kapan boleh menyiram di musim panas?",
+     "jp": "水[みず]やりの時間[じかん]を分[わ]けてください。",
+     "wadah": [
+      [
+       "よい",
+       "boleh",
+       "#3a7d5b"
+      ],
+      [
+       "よくない",
+       "hindari",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "朝[あさ]6時[じ]",
+       "jam 6 pagi",
+       0
+      ],
+      [
+       "昼[ひる]12時[じ]",
+       "jam 12 siang",
+       1
+      ],
+      [
+       "夕方[ゆうがた]5時[じ]",
+       "jam 5 sore",
+       0
+      ],
+      [
+       "昼[ひる]1時[じ]",
+       "jam 1 siang",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Pasang selang tetes",
+     "jp": "点滴[てんてき]チューブをつないでください。",
+     "bentuk": "selang",
+     "bagian": [
+      [
+       "水[みず]の栓[せん]につなぐ",
+       "sambung ke keran"
+      ],
+      [
+       "畝[うね]にチューブを置[お]く",
+       "letakkan di bedengan"
+      ],
+      [
+       "株元[かぶもと]に合[あ]わせる",
+       "arahkan ke pangkal tanaman"
+      ],
+      [
+       "水[みず]を出[だ]して確認[かくにん]する",
+       "alirkan dan cek"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "水[みず]をやりすぎないでください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Siram sebanyak-banyaknya",
+      "Jangan menyiram berlebihan",
+      "Jangan disiram sama sekali"
+     ],
+     "benar": 1,
+     "jelas": "すぎないで = jangan kebanyakan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa akibat air berlebih?",
+     "pilihan": [
+      "Daun jadi emas",
+      "Tanah jadi batu",
+      "Akar membusuk"
+     ],
+     "benar": 2,
+     "jelas": "根腐[ねぐさ]れ."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Cara mana yang paling hemat air?",
+     "pilihan": [
+      "Mengalirkan air di alur",
+      "Tube tetes di pangkal",
+      "Selang dari atas"
+     ],
+     "benar": 1,
+     "jelas": "Irigasi tetes menghemat air."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "水[みず]の量[りょう]がちょうどよかったです。明日[あした]は土[つち]です。",
+     "id": "Takaran airmu pas. Besok soal tanah."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "Tanah dan pH",
+   "sumber": "bab1.json §4 \"Tanah\"; §5 \"Kesuburan Tanah, pH, dan Penanaman Berurutan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "土[つち]を手[て]で握[にぎ]ってみてください。何[なに]が分[わ]かりますか。",
+     "id": "Coba kepal tanahnya. Apa yang kamu tahu?"
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🟤",
+       "粘土[ねんど]",
+       "tanah liat",
+       "Banyak: nutrisi tersimpan, air sulit keluar."
+      ],
+      [
+       "🏖️",
+       "砂[すな]",
+       "pasir",
+       "Air cepat keluar, nutrisi tidak tersimpan."
+      ],
+      [
+       "🟫",
+       "壌土[じょうど]",
+       "geluh",
+       "Nutrisi dan air baik."
+      ],
+      [
+       "🫘",
+       "団粒構造[だんりゅうこうぞう]",
+       "struktur remah",
+       "Empuk, ventilasi baik."
+      ],
+      [
+       "⬛",
+       "黒[くろ]ボク土[ど]",
+       "andosol",
+       "Hitam, dari abu gunung berapi."
+      ],
+      [
+       "🍂",
+       "腐植[ふしょく]",
+       "humus",
+       "Banyak di andosol."
+      ],
+      [
+       "🧊",
+       "三相分布[さんそうぶんぷ]",
+       "tiga fase tanah",
+       "Padat, cair, gas."
+      ],
+      [
+       "⛏️",
+       "耕[こう]うん",
+       "pembajakan",
+       "Memperbaiki sifat fisik."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "酸性[さんせい]の土[つち]には石灰[せっかい]をまきます。",
+       "Tanah asam ditaburi kapur."
+      ],
+      [
+       "土[つち]をよく耕[たがや]して、空気[くうき]と水[みず]を通[とお]します。",
+       "Bajak agar udara dan air lewat."
+      ],
+      [
+       "同[おな]じ作物[さくもつ]を続[つづ]けて作[つく]らないようにします。",
+       "Jangan tanam jenis sama terus-menerus."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Baca pH tanah",
+     "jp": "pHを分[わ]けてください。",
+     "wadah": [
+      [
+       "酸性[さんせい]",
+       "asam",
+       "#c4572f"
+      ],
+      [
+       "中性[ちゅうせい]",
+       "netral",
+       "#3a7d5b"
+      ],
+      [
+       "アルカリ性[せい]",
+       "alkali",
+       "#2f6fb5"
+      ]
+     ],
+     "benda": [
+      [
+       "pH 4.5",
+       "angka 4,5",
+       0
+      ],
+      [
+       "pH 7",
+       "angka 7",
+       1
+      ],
+      [
+       "pH 8",
+       "angka 8",
+       2
+      ],
+      [
+       "pH 5.5",
+       "angka 5,5",
+       0
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "握[にぎ]って土性[どせい]を調[しら]べる: kepal tanah",
+     "ikon": "✊",
+     "jp": "土[つち]を握[にぎ]る",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "jp": "石灰[せっかい]をまいてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Taburkan kapur",
+      "Taburkan garam",
+      "Siram dengan minyak"
+     ],
+     "benar": 0,
+     "jelas": "まく = menabur."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tanah mana paling cocok untuk kebanyakan tanaman?",
+     "pilihan": [
+      "Geluh dan geluh lempung",
+      "Pasir murni",
+      "Lempung pekat"
+     ],
+     "benar": 0,
+     "jelas": "壌土[じょうど]・埴壌土[しょくじょうど]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa penanggulangan utama dampak penanaman berurutan?",
+     "pilihan": [
+      "Penanaman bergilir",
+      "Menanam jenis sama lagi",
+      "Berhenti menyiram"
+     ],
+     "benar": 0,
+     "jelas": "輪作[りんさく]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "土[つち]の話[はなし]は難[むずか]しいですが、よくできました。明日[あした]は肥料[ひりょう]です。",
+     "id": "Soal tanah susah, tapi kamu bisa. Besok pupuk."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Pupuk",
+   "sumber": "bab1.json §6 \"Pupuk dan Pemupukan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "肥料[ひりょう]は作物[さくもつ]のご飯[はん]です。多[おお]すぎると病気[びょうき]になります。",
+     "id": "Pupuk itu makanan tanaman. Kebanyakan bikin sakit."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧂",
+       "肥料[ひりょう]",
+       "pupuk",
+       "Ada kimia, organik, kompos, cair."
+      ],
+      [
+       "🍃",
+       "窒素[ちっそ]",
+       "nitrogen (N)",
+       "Untuk batang dan daun."
+      ],
+      [
+       "🌸",
+       "リン酸[さん]",
+       "fosfor (P)",
+       "Untuk bunga dan buah."
+      ],
+      [
+       "🥕",
+       "カリ",
+       "kalium (K)",
+       "Untuk akar."
+      ],
+      [
+       "🍂",
+       "堆肥[たいひ]",
+       "kompos",
+       "Memperbaiki tanah."
+      ],
+      [
+       "🌿",
+       "有機肥料[ゆうきひりょう]",
+       "pupuk organik",
+       "Bekerja perlahan."
+      ],
+      [
+       "🏁",
+       "元肥[もとごえ]",
+       "pemupukan dasar",
+       "Sebelum tanam."
+      ],
+      [
+       "➕",
+       "追肥[ついひ]",
+       "pemupukan tambahan",
+       "Sesuai pertumbuhan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "元肥[もとごえ]は植[う]える前[まえ]にやります。",
+       "Pupuk dasar sebelum tanam."
+      ],
+      [
+       "肥料[ひりょう]は種[たね]や根[ね]に直接[ちょくせつ]触[ふ]れないようにします。",
+       "Pupuk jangan menyentuh benih dan akar."
+      ],
+      [
+       "肥料[ひりょう]をやりすぎないようにします。",
+       "Jangan berlebihan memupuk."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Zat pupuk untuk bagian mana?",
+     "jp": "三要素[さんようそ]を分[わ]けてください。",
+     "wadah": [
+      [
+       "N 窒素[ちっそ]",
+       "daun dan batang",
+       "#3a7d5b"
+      ],
+      [
+       "P リン酸[さん]",
+       "bunga dan buah",
+       "#c4572f"
+      ],
+      [
+       "K カリ",
+       "akar",
+       "#6b7280"
+      ]
+     ],
+     "benda": [
+      [
+       "葉[は]と茎[くき]を伸[の]ばす",
+       "memanjangkan daun dan batang",
+       0
+      ],
+      [
+       "花[はな]と実[み]をつける",
+       "membuat bunga dan buah",
+       1
+      ],
+      [
+       "根[ね]を育[そだ]てる",
+       "menumbuhkan akar",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "3d-angkat",
+     "judul": "Angkut karung pupuk",
+     "jp": "肥料[ひりょう]を運[はこ]んでください。",
+     "bentuk": "karung",
+     "benda": [
+      [
+       "堆肥[たいひ]",
+       "kompos"
+      ],
+      [
+       "化学肥料[かがくひりょう]",
+       "pupuk kimia"
+      ]
+     ],
+     "tujuan": [
+      "畑[はたけ]",
+      "ladang"
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "元肥[もとごえ]をまいてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Panen sekarang",
+      "Cabut bibitnya",
+      "Taburkan pupuk dasar"
+     ],
+     "benar": 2,
+     "jelas": "元肥[もとごえ] = pupuk dasar."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tertulis 10-8-8 di kantong 20 kg. Berapa N?",
+     "pilihan": [
+      "10 kg",
+      "2 kg",
+      "8 kg"
+     ],
+     "benar": 1,
+     "jelas": "20 × 10% = 2 kg."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa akibat nitrogen berlebih?",
+     "pilihan": [
+      "Akar jadi batu",
+      "Tanaman jadi lembek",
+      "Tidak ada akibat"
+     ],
+     "benar": 1,
+     "jelas": "Sumber: N berlebih."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "肥料[ひりょう]の計算[けいさん]もできましたね。明日[あした]は畝[うね]と剪定[せんてい]です。",
+     "id": "Hitungan pupuk juga bisa. Besok bedengan dan pangkas."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Bedengan, pangkas, ikat",
+   "sumber": "bab1.json §7 \"Bedengan, Pemangkasan, Penyerbukan, Pengikatan, dan Panen\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "今日[きょう]は畝[うね]を作[つく]って、芽[め]の手入[てい]れをします。",
+     "id": "Hari ini buat bedengan dan rawat tunas."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🟫",
+       "畝立[うねた]て",
+       "membuat bedengan",
+       "Agar air keluar dan udara masuk."
+      ],
+      [
+       "✂️",
+       "摘心[てきしん]",
+       "pangkas tunas ujung",
+       "Nutrisi menyebar ke daun dan buah."
+      ],
+      [
+       "🌿",
+       "わき芽[め]かき",
+       "buang tunas samping",
+       "Agar tidak terlalu lebat."
+      ],
+      [
+       "🍈",
+       "摘果[てきか]",
+       "pangkas buah",
+       "Buah sisa jadi berkualitas."
+      ],
+      [
+       "🐝",
+       "人工授粉[じんこうじゅふん]",
+       "penyerbukan buatan",
+       "Untuk semangka, melon, labu."
+      ],
+      [
+       "🎀",
+       "誘引[ゆういん]",
+       "pengikatan",
+       "Ikatan angka delapan."
+      ],
+      [
+       "🧺",
+       "収穫[しゅうかく]",
+       "panen",
+       "Pada waktu yang tepat."
+      ],
+      [
+       "❄️",
+       "予冷[よれい]",
+       "pra-pendinginan",
+       "Menjaga kesegaran."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "水[みず]はけが悪[わる]い所[ところ]は、高[たか]い畝[うね]にします。",
+       "Lahan yang airnya sulit keluar: bedengan tinggi."
+      ],
+      [
+       "病気[びょうき]の葉[は]は取[と]ります。",
+       "Buang daun sakit."
+      ],
+      [
+       "収穫[しゅうかく]は時期[じき]を見[み]て行[おこな]います。",
+       "Panen melihat waktunya."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Buat bedengan",
+     "jp": "畝[うね]を作[つく]ってください。",
+     "bentuk": "bedeng",
+     "bagian": [
+      [
+       "土[つち]を耕[たがや]す",
+       "gemburkan tanah"
+      ],
+      [
+       "土[つち]を盛[も]る",
+       "timbun tanah"
+      ],
+      [
+       "表面[ひょうめん]をならす",
+       "ratakan permukaan"
+      ],
+      [
+       "苗[なえ]を植[う]える",
+       "tanam bibit"
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Mengikat batang tomat ke tiang",
+     "langkah": [
+      [
+       "支柱[しちゅう]を立[た]てる",
+       "Pasang tiang"
+      ],
+      [
+       "わき芽[め]を取[と]る",
+       "Buang tunas samping"
+      ],
+      [
+       "ひもを8[はち]の字[じ]に掛[か]ける",
+       "Lilit tali angka delapan"
+      ],
+      [
+       "ゆるく結[むす]ぶ",
+       "Ikat longgar"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "わき芽[め]を取[と]ってください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Cabut akarnya",
+      "Petik semua daun",
+      "Buang tunas sampingnya"
+     ],
+     "benar": 2,
+     "jelas": "取[と]って = buang/ambil."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Untuk apa buah dijarangkan?",
+     "pilihan": [
+      "Agar pohon mati",
+      "Agar nutrisi terkumpul ke buah yang disisakan",
+      "Agar daun hilang"
+     ],
+     "benar": 1,
+     "jelas": "摘果[てきか]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa panen sering pagi hari?",
+     "pilihan": [
+      "Karena siang dilarang hukum",
+      "Ada efek pra-pendinginan, segar lebih lama",
+      "Agar berat"
+     ],
+     "benar": 1,
+     "jelas": "予冷[よれい]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "手[て]が慣[な]れてきましたね。明日[あした]は虫[むし]と雑草[ざっそう]です。",
+     "id": "Tanganmu mulai terbiasa. Besok hama dan gulma."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Hama, gulma, mulsa",
+   "sumber": "bab1.json §8 \"Bahan Penutup serta Pengendalian Hama dan Gulma\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "虫[むし]を見[み]つけたら早[はや]めに対応[たいおう]します。よく見[み]てください。",
+     "id": "Temukan hama, tangani cepat. Perhatikan baik-baik."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🏕️",
+       "トンネル",
+       "sungkup terowongan",
+       "Menjaga suhu, menahan hujan dan hama."
+      ],
+      [
+       "🟪",
+       "マルチ",
+       "mulsa",
+       "Mengatur suhu tanah, mencegah gulma."
+      ],
+      [
+       "🍄",
+       "殺菌剤[さっきんざい]",
+       "fungisida",
+       "Untuk penyakit."
+      ],
+      [
+       "🐛",
+       "殺虫剤[さっちゅうざい]",
+       "insektisida",
+       "Untuk hama."
+      ],
+      [
+       "🌿",
+       "除草剤[じょそうざい]",
+       "herbisida",
+       "Untuk gulma."
+      ],
+      [
+       "🌾",
+       "雑草[ざっそう]",
+       "gulma",
+       "Cabut sebelum berbiji."
+      ],
+      [
+       "🐞",
+       "天敵[てんてき]",
+       "musuh alami",
+       "Pengendalian tanpa obat."
+      ],
+      [
+       "🕸️",
+       "防虫[ぼうちゅう]ネット",
+       "jaring anti serangga",
+       "Penghalang fisik."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "使[つか]ったフィルムを畑[はたけ]で燃[も]やしてはいけません。",
+       "Dilarang membakar plastik bekas di lahan."
+      ],
+      [
+       "雑草[ざっそう]は種[たね]ができる前[まえ]に取[と]ります。",
+       "Cabut gulma sebelum berbiji."
+      ],
+      [
+       "除草剤[じょそうざい]の道具[どうぐ]を、虫[むし]の薬[くすり]に使[つか]いません。",
+       "Alat herbisida jangan dipakai untuk obat hama."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Obat yang mana untuk masalah ini?",
+     "jp": "薬剤[やくざい]を分[わ]けてください。",
+     "wadah": [
+      [
+       "殺菌剤[さっきんざい]",
+       "penyakit",
+       "#2f6fb5"
+      ],
+      [
+       "殺虫剤[さっちゅうざい]",
+       "hama",
+       "#c4572f"
+      ],
+      [
+       "除草剤[じょそうざい]",
+       "gulma",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "病気[びょうき]",
+       "penyakit",
+       0
+      ],
+      [
+       "アブラムシ",
+       "kutu daun",
+       1
+      ],
+      [
+       "雑草[ざっそう]",
+       "gulma",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "雑草[ざっそう]を抜[ぬ]く: cabut gulma",
+     "ikon": "🌿",
+     "jp": "雑草[ざっそう]を抜[ぬ]く",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "jp": "虫[むし]がいたら教[おし]えてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Kalau ada hama, biarkan",
+      "Tangkap untuk dimakan",
+      "Kalau ada hama, beri tahu"
+     ],
+     "benar": 2,
+     "jelas": "教[おし]えて = beri tahu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Warna mulsa yang mencegah gulma?",
+     "pilihan": [
+      "Bening",
+      "Hitam",
+      "Tidak berwarna"
+     ],
+     "benar": 1,
+     "jelas": "Bening menaikkan suhu, hitam mencegah gulma."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Plastik mulsa bekas diapakan?",
+     "pilihan": [
+      "Dibakar di lahan",
+      "Diserahkan ke ahli pengolah",
+      "Dikubur di bedengan"
+     ],
+     "benar": 1,
+     "jelas": "Dibakar menghasilkan gas berbahaya."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "虫[むし]を早[はや]く見[み]つけました。明日[あした]は農薬[のうやく]と燃料[ねんりょう]です。",
+     "id": "Hama cepat ketemu. Besok pestisida dan bahan bakar."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Pestisida, listrik, bahan bakar",
+   "sumber": "bab2.json §2 \"Penyemprotan Pestisida\"; §3 \"Listrik dan Bahan Bakar\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "今日[きょう]は特[とく]に注意[ちゅうい]してください。間違[まちが]えると体[からだ]に害[がい]があります。",
+     "id": "Hari ini ekstra hati-hati. Salah bisa membahayakan tubuh."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧪",
+       "農薬[のうやく]",
+       "pestisida",
+       "Disimpan terkunci dengan catatan pemakaian."
+      ],
+      [
+       "🥼",
+       "防護服[ぼうごふく]",
+       "pakaian pelindung",
+       "Lengan panjang, sepatu bot, masker, kacamata."
+      ],
+      [
+       "🧤",
+       "ゴム手袋[てぶくろ]",
+       "sarung tangan karet",
+       "Sarung tangan kain dilarang."
+      ],
+      [
+       "💨",
+       "散布[さんぷ]",
+       "penyemprotan",
+       "Membelakangi arah angin."
+      ],
+      [
+       "⚗️",
+       "希釈[きしゃく]",
+       "pengenceran",
+       "Sesuai label."
+      ],
+      [
+       "📋",
+       "使用基準[しようきじゅん]",
+       "standar pemakaian",
+       "Konsentrasi, frekuensi, masa, jumlah."
+      ],
+      [
+       "🌬️",
+       "飛散[ひさん]",
+       "drift",
+       "Cegah terbang ke sekitar."
+      ],
+      [
+       "⚡",
+       "感電[かんでん]",
+       "sengatan listrik",
+       "Jangan pegang steker dengan tangan basah."
+      ],
+      [
+       "⛽",
+       "燃料[ねんりょう]",
+       "bahan bakar",
+       "Pakai yang sesuai mesin."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "軍手[ぐんて]ではなく、ゴム手袋[てぶくろ]をします。",
+       "Pakai sarung tangan karet, bukan kain."
+      ],
+      [
+       "風[かぜ]が強[つよ]い日[ひ]は散布[さんぷ]しません。",
+       "Jangan menyemprot saat angin kencang."
+      ],
+      [
+       "気分[きぶん]が悪[わる]くなったら、すぐ病院[びょういん]へ行[い]きます。",
+       "Pening atau mual: segera ke dokter."
+      ],
+      [
+       "燃料[ねんりょう]を入[い]れる時[とき]は、エンジンを止[と]めます。",
+       "Matikan mesin saat mengisi bahan bakar."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan menyemprot pestisida",
+     "langkah": [
+      [
+       "ラベルで使用基準[しようきじゅん]を読[よ]む",
+       "Baca standar di label"
+      ],
+      [
+       "防護服[ぼうごふく]を着[き]る",
+       "Pakai pakaian pelindung"
+      ],
+      [
+       "薬[くすり]を薄[うす]める",
+       "Encerkan obat"
+      ],
+      [
+       "風[かぜ]を背[せ]にして散布[さんぷ]する",
+       "Semprot membelakangi angin"
+      ],
+      [
+       "器具[きぐ]と手[て]を洗[あら]う",
+       "Cuci alat dan tangan"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Bahan bakar untuk mesin yang mana?",
+     "jp": "燃料[ねんりょう]を分[わ]けてください。",
+     "wadah": [
+      [
+       "ガソリン",
+       "bensin",
+       "#c4572f"
+      ],
+      [
+       "軽油[けいゆ]",
+       "solar",
+       "#2f6fb5"
+      ],
+      [
+       "混合油[こんごうゆ]",
+       "campuran bensin oli",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "耕[こう]うん機[き]",
+       "traktor tangan",
+       0
+      ],
+      [
+       "トラクター",
+       "traktor",
+       1
+      ],
+      [
+       "コンバイン",
+       "combine",
+       1
+      ],
+      [
+       "草刈機[くさかりき]",
+       "pemotong rumput",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "ゴム手袋[てぶくろ]をしてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Pakai sarung tangan karet",
+      "Pakai sarung tangan kain",
+      "Lepas semua pelindung"
+     ],
+     "benar": 0,
+     "jelas": "ゴム = karet."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pengenceran 1.000 kali untuk 10 liter butuh berapa pestisida?",
+     "pilihan": [
+      "100 ml",
+      "1 liter",
+      "10 ml"
+     ],
+     "benar": 2,
+     "jelas": "10.000 ml ÷ 1.000."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bensin disimpan di wadah apa?",
+     "pilihan": [
+      "Wadah logam",
+      "Tangki polietilen minyak tanah",
+      "Botol minum"
+     ],
+     "benar": 0,
+     "jelas": "Sumber: 金属製[きんぞくせい]の容器[ようき]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "安全[あんぜん]の注意[ちゅうい]を守[まも]れました。明日[あした]から米[こめ]の話[はなし]です。",
+     "id": "Kamu taat aturan aman. Mulai besok soal padi."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Padi: benih",
+   "sumber": "bab3.json §1 \"Benih dan Pembibitan Padi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "今日[きょう]は米[こめ]作[づく]りの始[はじ]まりです。いい苗[なえ]がいい米[こめ]になります。",
+     "id": "Hari ini awal bertanam padi. Bibit bagus jadi beras bagus."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌾",
+       "種籾[たねもみ]",
+       "benih padi",
+       "Beras coklat dan kulitnya."
+      ],
+      [
+       "🍘",
+       "玄米[げんまい]",
+       "beras coklat",
+       "Embrio dan endosperma."
+      ],
+      [
+       "🌱",
+       "胚[はい]",
+       "embrio",
+       "Menjadi daun dan akar."
+      ],
+      [
+       "🍚",
+       "胚乳[はいにゅう]",
+       "endosperma",
+       "Berisi nutrisi."
+      ],
+      [
+       "🚜",
+       "田植機[たうえき]",
+       "mesin tanam padi",
+       "Menanam pindah."
+      ],
+      [
+       "🦠",
+       "いもち病[びょう]",
+       "penyakit blas",
+       "Dicegah dengan sterilisasi benih."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "種籾[たねもみ]は消毒[しょうどく]してから使[つか]います。",
+       "Benih disterilkan dulu."
+      ],
+      [
+       "水[みず]に7日[なのか]から10日[とおか]浸[ひた]します。",
+       "Rendam 7 sampai 10 hari."
+      ],
+      [
+       "芽[め]が1mmぐらい出[で]るまで温[あたた]めます。",
+       "Hangatkan sampai tunas sekitar 1 mm."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Dari benih sampai bibit",
+     "langkah": [
+      [
+       "種籾[たねもみ]を選[えら]ぶ",
+       "Seleksi benih"
+      ],
+      [
+       "消毒[しょうどく]する",
+       "Sterilisasi"
+      ],
+      [
+       "水[みず]に浸[ひた]す",
+       "Rendam"
+      ],
+      [
+       "30度[ど]ぐらいで芽[め]を出[だ]させる",
+       "Keluarkan tunas di suhu 30 derajat"
+      ],
+      [
+       "育苗箱[いくびょうばこ]にまく",
+       "Semai di kotak bibit"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Semai di kotak bibit",
+     "jp": "育苗箱[いくびょうばこ]に種[たね]をまいてください。",
+     "bentuk": "bedeng",
+     "bagian": [
+      [
+       "土[つち]を入[い]れる",
+       "isi tanah"
+      ],
+      [
+       "水[みず]をかける",
+       "siram"
+      ],
+      [
+       "種[たね]をまく",
+       "tabur benih"
+      ],
+      [
+       "土[つち]をかぶせる",
+       "tutup tanah"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "種籾[たねもみ]を水[みず]に浸[つ]けてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Goreng benih padi",
+      "Jemur seharian",
+      "Rendam benih padi"
+     ],
+     "benar": 2,
+     "jelas": "浸[ひた]ける = merendam."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Berapa suhu untuk mempercepat pertunasan?",
+     "pilihan": [
+      "0 derajat",
+      "80 derajat",
+      "30 sampai 32 derajat"
+     ],
+     "benar": 2,
+     "jelas": "Sumber: 催芽[さいが]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Embrio akan menjadi apa?",
+     "pilihan": [
+      "Kulit padi",
+      "Tanah",
+      "Daun dan akar"
+     ],
+     "benar": 2,
+     "jelas": "胚[はい] → 葉[は]と根[ね]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "いい苗[なえ]になりそうです。明日[あした]は田[た]んぼです。",
+     "id": "Bakal jadi bibit bagus. Besok sawah."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Padi: sawah dan panen",
+   "sumber": "bab3.json §2 \"Sawah, Penanaman, dan Pemeliharaan\"; §3 \"Panen, Pengiriman, dan Budidaya Hemat Biaya\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "田[た]んぼは一年[いちねん]の仕事[しごと]です。今日[きょう]は最初[さいしょ]から最後[さいご]まで見[み]ましょう。",
+     "id": "Sawah kerja setahun. Hari ini lihat dari awal sampai akhir."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "💦",
+       "代[しろ]かき",
+       "pelumpuran",
+       "Tanah berair diaduk sampai empuk."
+      ],
+      [
+       "🌿",
+       "分[ぶん]げつ",
+       "penganakan",
+       "Air didangkalkan."
+      ],
+      [
+       "☀️",
+       "中干[なかぼ]し",
+       "pengeringan sawah",
+       "Air dikeluarkan."
+      ],
+      [
+       "🧪",
+       "穂肥[ほごえ]",
+       "pupuk malai",
+       "15-25 hari sebelum malai."
+      ],
+      [
+       "🚰",
+       "入水[にゅうすい]",
+       "pemasukan air",
+       "Setelah tanam, melindungi bibit."
+      ],
+      [
+       "🌾",
+       "穂[ほ]",
+       "malai",
+       "Panen 30-60 hari setelah keluar."
+      ],
+      [
+       "🚜",
+       "コンバイン",
+       "combine",
+       "Panen sekaligus merontok."
+      ],
+      [
+       "🔥",
+       "乾燥[かんそう]",
+       "pengeringan",
+       "Kadar air 14-15 persen."
+      ],
+      [
+       "⚙️",
+       "籾摺[もみす]り",
+       "kupas sekam",
+       "Menjadi beras coklat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "代[しろ]かきの前[まえ]に肥料[ひりょう]をまきます。",
+       "Pupuk disebar sebelum pelumpuran."
+      ],
+      [
+       "田植[たう]えの後[あと]は水[みず]を入[い]れて苗[なえ]を守[まも]ります。",
+       "Setelah tanam, isi air untuk melindungi bibit."
+      ],
+      [
+       "籾[もみ]は水分[すいぶん]14から15%まで乾燥[かんそう]します。",
+       "Gabah dikeringkan sampai kadar air 14-15%."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Setahun di sawah",
+     "langkah": [
+      [
+       "耕起[こうき]して代[しろ]かきをする",
+       "Bajak dan lumpurkan"
+      ],
+      [
+       "田植[たう]えをする",
+       "Tanam padi"
+      ],
+      [
+       "中干[なかぼ]しをする",
+       "Keringkan sawah"
+      ],
+      [
+       "コンバインで収穫[しゅうかく]する",
+       "Panen dengan combine"
+      ],
+      [
+       "乾燥[かんそう]して籾[もみ]すりをする",
+       "Keringkan dan kupas sekam"
+      ]
+     ]
+    },
+    {
+     "t": "3d-kendali",
+     "judul": "Olah sawah dengan traktor",
+     "jp": "田[た]んぼを耕[たがや]してください。",
+     "jenis": "traktor",
+     "kali": 1,
+     "periksa": [
+      [
+       "ブレーキ",
+       "rem"
+      ],
+      [
+       "燃料[ねんりょう]",
+       "bahan bakar"
+      ],
+      [
+       "周[まわ]り",
+       "sekeliling"
+      ]
+     ],
+     "catatan": "Matikan mesin saat memeriksa."
+    },
+    {
+     "t": "kuis",
+     "jp": "田[た]んぼに水[みず]を入[い]れてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Keluarkan semua air",
+      "Masukkan air ke sawah",
+      "Bakar sawahnya"
+     ],
+     "benar": 1,
+     "jelas": "入[はい]れる = memasukkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan pupuk malai diberikan?",
+     "pilihan": [
+      "15 sampai 25 hari sebelum malai keluar",
+      "Setelah panen",
+      "Saat benih direndam"
+     ],
+     "benar": 0,
+     "jelas": "穂肥[ほごえ]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa itu penyemaian langsung?",
+     "pilihan": [
+      "Membeli bibit jadi",
+      "Benih disebar langsung ke sawah tanpa pembibitan",
+      "Menanam di kotak lalu dipindah"
+     ],
+     "benar": 1,
+     "jelas": "直播栽培[ちょくはんさいばい]: hemat waktu dan alat."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "流[なが]れが分[わ]かりましたね。明日[あした]は野菜[やさい]です。",
+     "id": "Alurnya sudah paham. Besok sayuran."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Sayuran ladang: tanaman dan lingkungan",
+   "sumber": "bab4.json §1 \"Karakteristik Tanaman\"; §2 \"Suhu, Cahaya, Air\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "野菜[やさい]には好[す]きな温度[おんど]と光[ひかり]があります。",
+     "id": "Sayuran punya suhu dan cahaya kesukaan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🥬",
+       "葉菜類[ようさいるい]",
+       "sayuran daun",
+       "Yang dimakan daunnya."
+      ],
+      [
+       "🥕",
+       "根菜類[こんさいるい]",
+       "sayuran akar",
+       "Akar atau umbinya."
+      ],
+      [
+       "🍅",
+       "果菜類[かさいるい]",
+       "sayuran buah",
+       "Buah atau bijinya."
+      ],
+      [
+       "🍵",
+       "工芸作物[こうげいさくもつ]",
+       "tanaman industri",
+       "Teh, tembakau, tebu."
+      ],
+      [
+       "🌽",
+       "サイレージ",
+       "silase",
+       "Pakan fermentasi."
+      ],
+      [
+       "🪵",
+       "支柱[しちゅう]",
+       "tiang penopang",
+       "Untuk terong."
+      ],
+      [
+       "🌡️",
+       "最適温度[さいてきおんど]",
+       "suhu optimal",
+       "Beda tiap sayuran dan tahap."
+      ],
+      [
+       "☀️",
+       "光飽和点[ひかりほうわてん]",
+       "titik jenuh cahaya",
+       "Di atasnya fotosintesis tidak naik."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "作物[さくもつ]に合[あ]った温度[おんど]で育[そだ]てます。",
+       "Tumbuhkan di suhu yang cocok."
+      ],
+      [
+       "水[みず]が多[おお]すぎると、根[ね]が腐[くさ]ります。",
+       "Air berlebih membusukkan akar."
+      ],
+      [
+       "さつまいもは肥料[ひりょう]をやりすぎないようにします。",
+       "Ubi jalar jangan kebanyakan pupuk."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Sayuran daun, akar, atau buah?",
+     "jp": "野菜[やさい]を分[わ]けてください。",
+     "wadah": [
+      [
+       "葉菜類[ようさいるい]",
+       "daun",
+       "#3a7d5b"
+      ],
+      [
+       "根菜類[こんさいるい]",
+       "akar",
+       "#c4572f"
+      ],
+      [
+       "果菜類[かさいるい]",
+       "buah",
+       "#2f6fb5"
+      ]
+     ],
+     "benda": [
+      [
+       "キャベツ",
+       "kol",
+       0
+      ],
+      [
+       "ホウレンソウ",
+       "bayam",
+       0
+      ],
+      [
+       "ダイコン",
+       "lobak",
+       1
+      ],
+      [
+       "タマネギ",
+       "bawang bombai",
+       1
+      ],
+      [
+       "トマト",
+       "tomat",
+       2
+      ],
+      [
+       "キュウリ",
+       "timun",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Butuh cahaya kuat atau lemah?",
+     "jp": "光[ひかり]の強[つよ]さで分[わ]けてください。",
+     "wadah": [
+      [
+       "強[つよ]い光[ひかり]",
+       "cahaya kuat",
+       "#c4572f"
+      ],
+      [
+       "弱[よわ]い光[ひかり]",
+       "cahaya lemah",
+       "#6b7280"
+      ]
+     ],
+     "benda": [
+      [
+       "トマト",
+       "tomat",
+       0
+      ],
+      [
+       "メロン",
+       "melon",
+       0
+      ],
+      [
+       "ミツバ",
+       "mitsuba",
+       1
+      ],
+      [
+       "ミョウガ",
+       "myoga",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "どの野菜[やさい]が根菜[こんさい]ですか。",
+     "tanya": "鈴木[すずき]さんは何[なに]を聞[き]いていますか？",
+     "pilihan": [
+      "Berapa harga sayur",
+      "Kapan libur",
+      "Sayuran mana yang sayuran akar"
+     ],
+     "benar": 2,
+     "jelas": "どの = yang mana."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bawang bombai termasuk golongan apa?",
+     "pilihan": [
+      "Sayuran akar",
+      "Sayuran buah",
+      "Biji-bijian"
+     ],
+     "benar": 0,
+     "jelas": "Sumber: タマネギは根菜類[こんさいるい]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Alat untuk mengukur air tanah?",
+     "pilihan": [
+      "Termometer badan",
+      "Timbangan",
+      "Tensiometer"
+     ],
+     "benar": 2,
+     "jelas": "テンションメーター."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "野菜[やさい]の名前[なまえ]がたくさん言[い]えました。明日[あした]は種[たね]です。",
+     "id": "Banyak nama sayur terucap. Besok benih."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Sayuran ladang: tanam benih",
+   "sumber": "bab4.json §3 \"Benih dan Penanaman Benih\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "種[たね]にも性格[せいかく]があります。光[ひかり]が好[す]きな種[たね]と、きらいな種[たね]です。",
+     "id": "Benih juga punya sifat: ada yang suka cahaya, ada yang tidak."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔆",
+       "好光性種子[こうこうせいしゅし]",
+       "benih suka cahaya",
+       "Wortel, letus: tanah tipis."
+      ],
+      [
+       "🌑",
+       "嫌光性種子[けんこうせいしゅし]",
+       "benih tak suka cahaya",
+       "Lobak, tomat, semangka."
+      ],
+      [
+       "🧬",
+       "F1品種[えふわんひんしゅ]",
+       "varietas F1",
+       "Unggul dari induknya."
+      ],
+      [
+       "🟫",
+       "覆土[ふくど]",
+       "menutup tanah",
+       "Setelah menabur."
+      ],
+      [
+       "🌰",
+       "固定種[こていしゅ]",
+       "varietas bersari bebas",
+       "Benih bisa diambil sendiri."
+      ],
+      [
+       "💦",
+       "発芽[はつが]",
+       "perkecambahan",
+       "Butuh air, suhu, oksigen."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "水[みず]が多[おお]すぎると、酸素[さんそ]が足[た]りなくなります。",
+       "Air berlebih membuat oksigen kurang."
+      ],
+      [
+       "種[たね]は涼[すず]しくて乾[かわ]いた所[ところ]に置[お]きます。",
+       "Simpan benih di tempat dingin dan kering."
+      ],
+      [
+       "ニンジンの土[つち]は薄[うす]くかけます。",
+       "Wortel ditutup tanah tipis."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Suka cahaya atau tidak?",
+     "jp": "種[たね]を分[わ]けてください。",
+     "wadah": [
+      [
+       "好光性[こうこうせい]",
+       "suka cahaya",
+       "#c4572f"
+      ],
+      [
+       "嫌光性[けんこうせい]",
+       "tak suka cahaya",
+       "#6b7280"
+      ]
+     ],
+     "benda": [
+      [
+       "ニンジン",
+       "wortel",
+       0
+      ],
+      [
+       "レタス",
+       "letus",
+       0
+      ],
+      [
+       "ダイコン",
+       "lobak",
+       1
+      ],
+      [
+       "トマト",
+       "tomat",
+       1
+      ],
+      [
+       "スイカ",
+       "semangka",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Tanam sebaris di bedengan",
+     "jp": "すじまきをしてください。",
+     "bentuk": "bedeng",
+     "bagian": [
+      [
+       "畝[うね]をならす",
+       "ratakan bedengan"
+      ],
+      [
+       "まき溝[みぞ]を作[つく]る",
+       "buat alur tabur"
+      ],
+      [
+       "種[たね]をすじにまく",
+       "tabur berjalur"
+      ],
+      [
+       "覆土[ふくど]する",
+       "tutup tanah"
+      ],
+      [
+       "水[みず]をやる",
+       "siram"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "種[たね]を一列[いちれつ]にまいてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Tabur benih sebaris",
+      "Tabur asal-asalan",
+      "Simpan benih di air"
+     ],
+     "benar": 0,
+     "jelas": "一列[いちれつ] = sebaris."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Benih tomat termasuk?",
+     "pilihan": [
+      "嫌光性種子[けんこうせいしゅし]",
+      "好光性種子[こうこうせいしゅし]",
+      "Tidak punya sifat"
+     ],
+     "benar": 0,
+     "jelas": "Tomat sulit bertunas bila kena cahaya."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Di mana benih disimpan?",
+     "pilihan": [
+      "Suhu rendah dan kering",
+      "Panas dan basah",
+      "Di bawah matahari"
+     ],
+     "benar": 0,
+     "jelas": "Benih punya batas usia."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "種[たね]の性格[せいかく]を覚[おぼ]えましたね。明日[あした]は温室[おんしつ]です。",
+     "id": "Sifat benih sudah hafal. Besok rumah kaca."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Rumah kaca",
+   "sumber": "bab5.json §1 \"Tanaman di Rumah Kaca\"; §2 \"Fasilitas dan Bahan Penutup\"; §3 \"Perlengkapan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "ハウスの中[なか]は暖[あたた]かいです。作物[さくもつ]ごとに世話[せわ]が違[ちが]います。",
+     "id": "Di dalam rumah tanam hangat. Tiap tanaman beda perawatan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍅",
+       "トマト",
+       "tomat",
+       "Suka suhu agak tinggi dan cahaya kuat."
+      ],
+      [
+       "🍓",
+       "イチゴ",
+       "stroberi",
+       "Diperbanyak lewat geragih."
+      ],
+      [
+       "➰",
+       "ランナー",
+       "geragih",
+       "Batang menjalar pembawa anakan."
+      ],
+      [
+       "🥒",
+       "単為結果[たんいけっか]",
+       "partenokarpi",
+       "Berbuah tanpa penyerbukan."
+      ],
+      [
+       "🌼",
+       "キク",
+       "krisan",
+       "Diperbanyak dengan setek."
+      ],
+      [
+       "🌿",
+       "挿[さ]し木[き]",
+       "setek",
+       "Ranting ditancapkan sampai berakar."
+      ],
+      [
+       "🏠",
+       "ガラス温室[おんしつ]",
+       "rumah kaca",
+       "Awet, biaya mahal."
+      ],
+      [
+       "⛺",
+       "パイプハウス",
+       "rumah plastik pipa",
+       "Biaya lebih murah."
+      ],
+      [
+       "☂️",
+       "雨[あま]よけ栽培[さいばい]",
+       "rumah hujan",
+       "Hanya atap ditutup."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "温度[おんど]が高[たか]い時[とき]は、換気[かんき]します。",
+       "Suhu tinggi: ventilasi."
+      ],
+      [
+       "ビニールは燃[も]やしてはいけません。",
+       "Vinil beracun bila dibakar."
+      ],
+      [
+       "病気[びょうき]や虫[むし]を早[はや]く見[み]つけます。",
+       "Temukan penyakit dan hama lebih awal."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Rangkai rumah pipa",
+     "jp": "パイプハウスを組[く]み立[た]ててください。",
+     "bentuk": "perancah",
+     "bagian": [
+      [
+       "パイプを立[た]てる",
+       "tegakkan pipa"
+      ],
+      [
+       "アーチをつなぐ",
+       "sambung lengkungan"
+      ],
+      [
+       "フィルムを張[は]る",
+       "bentangkan plastik"
+      ],
+      [
+       "バンドで止[と]める",
+       "ikat dengan tali"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Kenali fasilitas",
+     "jp": "施設[しせつ]の特徴[とくちょう]を分[わ]けてください。",
+     "wadah": [
+      [
+       "ガラス温室[おんしつ]",
+       "rumah kaca",
+       "#2f6fb5"
+      ],
+      [
+       "プラスチックハウス",
+       "rumah plastik",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "長[なが]く使[つか]える",
+       "awet bertahun-tahun",
+       0
+      ],
+      [
+       "建[た]てる費用[ひよう]が高[たか]い",
+       "biaya bangun mahal",
+       0
+      ],
+      [
+       "安[やす]く建[た]てられる",
+       "murah dibangun",
+       1
+      ],
+      [
+       "フィルムを使[つか]う",
+       "memakai membran",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "窓[まど]を開[あ]けてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Tutup jendelanya",
+      "Pecahkan jendelanya",
+      "Buka jendelanya"
+     ],
+     "benar": 2,
+     "jelas": "開[あ]けて = buka."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Stroberi diperbanyak lewat apa?",
+     "pilihan": [
+      "Geragih (ランナー)",
+      "Umbi",
+      "Spora"
+     ],
+     "benar": 0,
+     "jelas": "栄養繁殖[えいようはんしょく]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Krisan diterangi lampu malam untuk apa?",
+     "pilihan": [
+      "Agar layu",
+      "Menunda mekar",
+      "Agar berbuah"
+     ],
+     "benar": 1,
+     "jelas": "Tanaman hari pendek."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "ハウスの仕事[しごと]も楽[たの]しいでしょう。明日[あした]は温度[おんど]と水耕栽培[すいこうさいばい]です。",
+     "id": "Kerja rumah tanam seru kan. Besok suhu dan hidroponik."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Lingkungan rumah kaca dan hidroponik",
+   "sumber": "bab5.json §4 \"Pengelolaan Lingkungan dan Diagnosis\"; §5 \"Hidroponik dan Pembibitan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "温度計[おんどけい]を見[み]て、苗[なえ]の様子[ようす]も見[み]てください。",
+     "id": "Lihat termometer, lihat juga kondisi bibit."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌡️",
+       "最高最低温度計[さいこうさいていおんどけい]",
+       "termometer maksimum-minimum",
+       "Suhu kini, tertinggi, terendah."
+      ],
+      [
+       "💧",
+       "湿度[しつど]",
+       "kelembapan",
+       "Tinggi di malam musim dingin."
+      ],
+      [
+       "💦",
+       "結露[けつろ]",
+       "kondensasi",
+       "Dicegah agar tidak sakit."
+      ],
+      [
+       "🖥️",
+       "複合環境制御[ふくごうかんきょうせいぎょ]",
+       "kontrol majemuk",
+       "Suhu, lembap, cahaya, CO2 otomatis."
+      ],
+      [
+       "📏",
+       "節間[せつかん]",
+       "ruas",
+       "Panjang ruas tanda kesehatan."
+      ],
+      [
+       "🧪",
+       "養液栽培[ようえきさいばい]",
+       "hidroponik",
+       "Tanpa tanah."
+      ],
+      [
+       "🌳",
+       "台木[だいぎ]",
+       "batang bawah",
+       "Tahan penyakit."
+      ],
+      [
+       "🔲",
+       "セル成型育苗[せいけいいくびょう]",
+       "pembibitan wadah sel",
+       "Bibit seragam."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "水[みず]や肥料[ひりょう]をやる前[まえ]に、葉[は]の数[かず]と色[いろ]を見[み]ます。",
+       "Sebelum siram atau pupuk, cek jumlah dan warna daun."
+      ],
+      [
+       "昼[ひる]は換気[かんき]して、朝[あさ]と夜[よる]は暖房[だんぼう]します。",
+       "Siang ventilasi, pagi dan malam pemanas."
+      ],
+      [
+       "湿度[しつど]が高[たか]くなりすぎないようにします。",
+       "Jaga kelembapan jangan terlalu tinggi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan menurunkan suhu siang hari",
+     "langkah": [
+      [
+       "内側[うちがわ]のカーテンを開[あ]ける",
+       "Buka tirai dalam"
+      ],
+      [
+       "天窓[てんまど]を開[あ]ける",
+       "Buka jendela atap"
+      ],
+      [
+       "側面[そくめん]を開[あ]ける",
+       "Buka sisi samping"
+      ],
+      [
+       "換気扇[かんきせん]を回[まわ]す",
+       "Nyalakan kipas"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Diagnosis bibit",
+     "jp": "苗[なえ]の様子[ようす]を分[わ]けてください。",
+     "wadah": [
+      [
+       "健康[けんこう]",
+       "sehat",
+       "#3a7d5b"
+      ],
+      [
+       "不健康[ふけんこう]",
+       "tidak sehat",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "節間[せつかん]が短[みじか]い",
+       "ruas pendek",
+       0
+      ],
+      [
+       "茎[くき]が太[ふと]い",
+       "batang tebal",
+       0
+      ],
+      [
+       "葉[は]がしおれる",
+       "daun layu",
+       1
+      ],
+      [
+       "ひょろひょろ伸[の]びる",
+       "tumbuh kurus panjang",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "温度[おんど]を確認[かくにん]してください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Cek harganya",
+      "Cek suhunya",
+      "Matikan lampunya"
+     ],
+     "benar": 1,
+     "jelas": "温度[おんど] = suhu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kekurangan cahaya membuat bibit bagaimana?",
+     "pilihan": [
+      "Ruas panjang, daun tipis",
+      "Ruas pendek, batang tebal",
+      "Berbuah lebih banyak"
+     ],
+     "benar": 0,
+     "jelas": "光不足[ひかりぶそく]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa keunggulan hidroponik?",
+     "pilihan": [
+      "Biaya bangun gratis",
+      "Penyakit tanah jarang, tanpa olah tanah",
+      "Tidak perlu air"
+     ],
+     "benar": 1,
+     "jelas": "Kekurangannya biaya pembangunan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "苗[なえ]の変化[へんか]に気[き]づけましたね。明日[あした]は果樹[かじゅ]です。",
+     "id": "Kamu peka pada bibit. Besok pohon buah."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Buah: bibit, sambung, pangkas",
+   "sumber": "bab6.json §1 \"Pohon Buah\"; §2 \"Bibit dan Penyambungan\"; §3 \"Perapian dan Pemangkasan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "果樹[かじゅ]は何年[なんねん]もかけて育[そだ]てます。切[き]る前[まえ]によく見[み]てください。",
+     "id": "Pohon buah dibesarkan bertahun-tahun. Lihat baik-baik sebelum memotong."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍂",
+       "落葉果樹[らくようかじゅ]",
+       "pohon buah peluruh",
+       "Apel, anggur, pir."
+      ],
+      [
+       "🌲",
+       "常緑果樹[じょうりょくかじゅ]",
+       "pohon hijau abadi",
+       "Jeruk unshiu, loquat."
+      ],
+      [
+       "🌸",
+       "花芽[はなめ]",
+       "pucuk bunga",
+       "Terbentuk tahun sebelumnya."
+      ],
+      [
+       "🍃",
+       "葉芽[はめ]",
+       "kuncup daun",
+       "Mengeluarkan daun."
+      ],
+      [
+       "🧪",
+       "ジベレリン",
+       "giberelin",
+       "Anggur tanpa biji."
+      ],
+      [
+       "🌿",
+       "穂木[ほぎ]",
+       "batang atas",
+       "Varietas unggul."
+      ],
+      [
+       "🌰",
+       "実生[みしょう]",
+       "dari biji",
+       "Untuk batang bawah."
+      ],
+      [
+       "🔬",
+       "形成層[けいせいそう]",
+       "kambium",
+       "Harus dipertemukan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "接[つ]ぎ木[き]は形成層[けいせいそう]を合[あ]わせます。",
+       "Saat menyambung, pertemukan kambium."
+      ],
+      [
+       "太[ふと]い枝[えだ]はのこぎりで、細[ほそ]い枝[えだ]ははさみで切[き]ります。",
+       "Dahan besar digergaji, ranting kecil digunting."
+      ],
+      [
+       "主枝[しゅし]は切[き]りません。",
+       "Dahan utama tidak dipotong."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan penyambungan ranting",
+     "langkah": [
+      [
+       "台木[だいぎ]を切[き]る",
+       "Potong batang bawah"
+      ],
+      [
+       "穂木[ほぎ]を斜[なな]めに切[き]る",
+       "Iris batang atas miring"
+      ],
+      [
+       "形成層[けいせいそう]を合[あ]わせる",
+       "Pertemukan kambium"
+      ],
+      [
+       "テープでしっかり巻[ま]く",
+       "Ikat rapat"
+      ],
+      [
+       "袋[ふくろ]をかぶせる",
+       "Bungkus dengan kantong"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Ranting mana yang dipangkas?",
+     "jp": "切[き]る枝[えだ]を選[えら]んでください。",
+     "wadah": [
+      [
+       "切[き]る",
+       "pangkas",
+       "#c4572f"
+      ],
+      [
+       "残[のこ]す",
+       "sisakan",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "まっすぐ立[た]つ枝[えだ]",
+       "ranting berdiri tegak",
+       0
+      ],
+      [
+       "交差[こうさ]する枝[えだ]",
+       "ranting bersilang",
+       0
+      ],
+      [
+       "逆向[ぎゃくむ]きの枝[えだ]",
+       "ranting berbalik",
+       0
+      ],
+      [
+       "主枝[しゅし]",
+       "dahan utama",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "この枝[えだ]は切[き]らないでください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Jangan potong ranting ini",
+      "Potong ranting ini",
+      "Patahkan pohonnya"
+     ],
+     "benar": 0,
+     "jelas": "切[き]らないで = jangan potong."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan pemangkasan utama dilakukan?",
+     "pilihan": [
+      "Saat panen",
+      "Musim dingin",
+      "Tengah musim hujan"
+     ],
+     "benar": 1,
+     "jelas": "冬季剪定[とうきせんてい]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Melon dan semangka digolongkan apa?",
+     "pilihan": [
+      "Sayuran",
+      "Pohon buah peluruh",
+      "Pohon hijau abadi"
+     ],
+     "benar": 0,
+     "jelas": "Layu dalam setahun."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "切[き]り方[かた]が上手[じょうず]になりました。明日[あした]は実[み]の世話[せわ]です。",
+     "id": "Potonganmu membaik. Besok merawat buah."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Buah: penyerbukan sampai kantong",
+   "sumber": "bab6.json §4 \"Penyerbukan, Penjarangan, Kantong, dan Panen\"; §6 \"Fasilitas dan Pohon Buah Utama\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "一[ひと]つの実[み]を大切[たいせつ]にします。多[おお]すぎる実[み]は取[と]ります。",
+     "id": "Tiap buah dijaga. Yang kebanyakan dibuang."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌷",
+       "摘蕾[てきらい]",
+       "petik kuncup",
+       "Untuk buah berkualitas."
+      ],
+      [
+       "🌼",
+       "摘花[てきか]",
+       "pangkas bunga",
+       "Agar tahun depan tetap berbunga."
+      ],
+      [
+       "🛍️",
+       "袋[ふくろ]かけ",
+       "pasang kantong",
+       "Mencegah hama."
+      ],
+      [
+       "⏳",
+       "後熟[こうじゅく]",
+       "pematangan tambahan",
+       "Pir barat dan kiwi."
+      ],
+      [
+       "🌳",
+       "改植[かいしょく]",
+       "peremajaan",
+       "Tanam bibit baru."
+      ],
+      [
+       "🍊",
+       "温州[うんしゅう]みかん",
+       "jeruk unshiu",
+       "Dipotong dua kali."
+      ],
+      [
+       "🍇",
+       "巨峰[きょほう]",
+       "anggur Kyoho",
+       "Metode rak."
+      ],
+      [
+       "🟠",
+       "甘柿[あまがき]",
+       "kesemek manis",
+       "Contoh Fuyu."
+      ],
+      [
+       "🟤",
+       "渋柿[しぶがき]",
+       "kesemek kelat",
+       "Perlu penghilang kelat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "袋[ふくろ]をかける時[とき]は、軸[じく]や枝[えだ]をはさまないようにします。",
+       "Saat pasang kantong, tangkai jangan terjepit."
+      ],
+      [
+       "ミカンは引[ひ]っ張[ぱ]らないで、二度[にど]切[ぎ]りします。",
+       "Jeruk jangan ditarik, potong dua kali."
+      ],
+      [
+       "病気[びょうき]や虫[むし]の実[み]は取[と]ります。",
+       "Buang buah sakit atau kena hama."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Jarangkan buah",
+     "jp": "摘果[てきか]してください。",
+     "wadah": [
+      [
+       "残[のこ]す",
+       "sisakan",
+       "#3a7d5b"
+      ],
+      [
+       "取[と]る",
+       "buang",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "形[かたち]のいい実[み]",
+       "buah bentuknya bagus",
+       0
+      ],
+      [
+       "虫[むし]に食[く]われた実[み]",
+       "buah dimakan hama",
+       1
+      ],
+      [
+       "小[ちい]さくて形[かたち]の悪[わる]い実[み]",
+       "buah kecil dan jelek",
+       1
+      ],
+      [
+       "袋[ふくろ]をかけやすい実[み]",
+       "buah mudah dikantongi",
+       0
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "袋[ふくろ]かけ: pasang kantong",
+     "ikon": "🛍️",
+     "jp": "袋[ふくろ]をかける",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "jp": "袋[ふくろ]をかけてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Pasangkan kantong",
+      "Lepas semua buah",
+      "Siram kantongnya"
+     ],
+     "benar": 0,
+     "jelas": "かける = memasang."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Buah mana yang perlu pematangan tambahan?",
+     "pilihan": [
+      "Apel dan jeruk",
+      "Anggur dan persik",
+      "Pir barat dan kiwi"
+     ],
+     "benar": 2,
+     "jelas": "追熟[ついじゅく]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bagaimana memanen jeruk unshiu?",
+     "pilihan": [
+      "Potong dua kali, jangan ditarik",
+      "Ditarik kuat",
+      "Dipukul dengan tongkat"
+     ],
+     "benar": 0,
+     "jelas": "二度切[にどぎ]り."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "実[み]がきれいに残[のこ]りました。明日[あした]は作業[さぎょう]の言葉[ことば]です。",
+     "id": "Buahnya rapi tersisa. Besok istilah kerja."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Istilah kerja dan alat kebun buah",
+   "sumber": "bab7.json §1, §2 \"Istilah Kegiatan Pertanian\"; bab6.json §7 \"Perlengkapan dan Mesin Kebun Buah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "今日[きょう]は日本語[にほんご]だけで指示[しじ]します。聞[き]いて、すぐ動[うご]いてください。",
+     "id": "Hari ini perintah hanya bahasa Jepang. Dengar, langsung gerak."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔁",
+       "連作障害[れんさくしょうがい]",
+       "dampak tanam berurutan",
+       "Panen menurun."
+      ],
+      [
+       "🔄",
+       "輪作[りんさく]",
+       "tanam bergilir",
+       "Penanggulangannya."
+      ],
+      [
+       "🥅",
+       "防風[ぼうふう]ネット",
+       "jaring penahan angin",
+       "Melindungi buah."
+      ],
+      [
+       "🪞",
+       "反射[はんしゃ]シート",
+       "lembar reflektif",
+       "Warna buah jadi bagus."
+      ],
+      [
+       "🧴",
+       "植物成長調整剤[しょくぶつせいちょうちょうせいざい]",
+       "zat pengatur tumbuh",
+       "Mencegah buah jatuh."
+      ],
+      [
+       "💨",
+       "スピードスプレーヤー",
+       "speed sprayer",
+       "Pengendalian hama."
+      ],
+      [
+       "🚝",
+       "モノレール",
+       "monorel",
+       "Mengangkut di kebun miring."
+      ],
+      [
+       "🕳️",
+       "暗渠排水[あんきょはいすい]",
+       "drainase bawah tanah",
+       "Pipa ditimbun."
+      ],
+      [
+       "🌱",
+       "催芽[さいが]",
+       "mempercepat tunas",
+       "Tunas 1 mm."
+      ],
+      [
+       "⚖️",
+       "選種[せんしゅ]",
+       "seleksi benih",
+       "Dengan larutan garam."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "分[わ]からない指示[しじ]は、もう一度[いちど]聞[き]きます。",
+       "Perintah tak jelas: tanya lagi."
+      ],
+      [
+       "収穫[しゅうかく]の後[あと]、お礼肥[れいごえ]をやります。",
+       "Setelah panen, beri pupuk pascapanen."
+      ],
+      [
+       "同[おな]じ畑[はたけ]では、作物[さくもつ]を順番[じゅんばん]に変[か]えます。",
+       "Gilir tanaman di lahan yang sama."
+      ]
+     ]
+    },
+    {
+     "t": "3d-angkat",
+     "judul": "Perintah cepat: angkut!",
+     "jp": "指示[しじ]を聞[き]いて運[はこ]んでください。",
+     "bentuk": "kotak",
+     "benda": [
+      [
+       "反射[はんしゃ]シート",
+       "lembar reflektif"
+      ],
+      [
+       "防風[ぼうふう]ネット",
+       "jaring angin"
+      ],
+      [
+       "収穫[しゅうかく]コンテナ",
+       "wadah panen"
+      ]
+     ],
+     "tujuan": [
+      "果樹園[かじゅえん]",
+      "kebun buah"
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Kegiatan ini kapan?",
+     "jp": "作業[さぎょう]を分[わ]けてください。",
+     "wadah": [
+      [
+       "植[う]える前[まえ]",
+       "sebelum tanam",
+       "#2f6fb5"
+      ],
+      [
+       "育[そだ]てる間[あいだ]",
+       "saat tumbuh",
+       "#3a7d5b"
+      ],
+      [
+       "収穫[しゅうかく]の後[あと]",
+       "setelah panen",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "畝立[うねた]て",
+       "membuat bedengan",
+       0
+      ],
+      [
+       "元肥[もとごえ]",
+       "pupuk dasar",
+       0
+      ],
+      [
+       "追肥[ついひ]",
+       "pupuk tambahan",
+       1
+      ],
+      [
+       "中耕[ちゅうこう]",
+       "bajak dangkal",
+       1
+      ],
+      [
+       "お礼肥[れいごえ]",
+       "pupuk pascapanen",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "間引[まび]きをしてください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Panen semuanya",
+      "Siram dua kali",
+      "Jarangkan bibitnya"
+     ],
+     "benar": 2,
+     "jelas": "間引[まび]き = penjarangan."
+    },
+    {
+     "t": "kuis",
+     "jp": "中耕[ちゅうこう]して、追肥[ついひ]をやってください。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Panen lalu keringkan",
+      "Semprot lalu pulang",
+      "Bajak dangkal lalu beri pupuk tambahan"
+     ],
+     "benar": 2,
+     "jelas": "中耕[ちゅうこう] dan 追肥[ついひ]."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa itu 暗渠排水[あんきょはいすい]?",
+     "pilihan": [
+      "Pipa ditimbun dalam tanah untuk membuang air",
+      "Parit terbuka di atas tanah",
+      "Selang tetes"
+     ],
+     "benar": 0,
+     "jelas": "暗渠[あんきょ] = tertutup."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "日本語[にほんご]だけで動[うご]けました。明日[あした]は収穫[しゅうかく]と出荷[しゅっか]を任[まか]せます。",
+     "id": "Bisa bergerak hanya dengan bahasa Jepang. Besok panen dan kirim saya serahkan."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: panen, sortir, kirim",
+   "sumber": "bab6.json §5 \"Tanah, Pupuk, dan Pengiriman\"; bab3.json §3 \"Panen\"; bab7.json §3 \"Foto Sayuran, Bahan Penutup, dan Buah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "今日[きょう]は収穫[しゅうかく]です。あなたなら大丈夫[だいじょうぶ]。お願[ねが]いします。",
+     "id": "Hari ini panen. Kamu pasti bisa. Tolong ya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⚪",
+       "石灰[せっかい]",
+       "kapur",
+       "Menyesuaikan pH."
+      ],
+      [
+       "🐄",
+       "飼料用米[しりょうようまい]",
+       "beras pakan",
+       "Untuk ternak."
+      ],
+      [
+       "🌾",
+       "稲[いね]WCS",
+       "silase padi",
+       "Seluruh tanaman dipanen."
+      ],
+      [
+       "🎁",
+       "お礼肥[れいごえ]",
+       "pupuk pascapanen",
+       "Memulihkan pohon."
+      ],
+      [
+       "⛏️",
+       "深耕[しんこう]",
+       "bajak dalam",
+       "Memperbaiki retensi air."
+      ],
+      [
+       "🧊",
+       "CA貯蔵[ちょぞう]",
+       "penyimpanan CA",
+       "Untuk apel."
+      ],
+      [
+       "🥬",
+       "キャベツ",
+       "kol",
+       "Suku kubis-kubisan."
+      ],
+      [
+       "🥗",
+       "ハクサイ",
+       "sawi putih",
+       "Sayuran musim gugur."
+      ],
+      [
+       "🥒",
+       "レタス",
+       "letus",
+       "Suka iklim sejuk."
+      ],
+      [
+       "🍃",
+       "ホウレンソウ",
+       "bayam",
+       "Dipanen saat ±25 cm."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "収穫[しゅうかく]した物[もの]は、大[おお]きさと見[み]た目[め]で分[わ]けます。",
+       "Hasil panen disortir menurut ukuran dan rupa."
+      ],
+      [
+       "野菜[やさい]はすぐ冷[ひ]やします。",
+       "Sayuran segera didinginkan."
+      ],
+      [
+       "機械[きかい]に乗[の]る前[まえ]に、周[まわ]りを確認[かくにん]します。",
+       "Sebelum naik mesin, cek sekeliling."
+      ]
+     ]
+    },
+    {
+     "t": "3d-kendali",
+     "judul": "Panen dengan mesin",
+     "jp": "収穫[しゅうかく]を始[はじ]めてください。",
+     "jenis": "traktor",
+     "kali": 2,
+     "periksa": [
+      [
+       "ブレーキ",
+       "rem"
+      ],
+      [
+       "燃料[ねんりょう]",
+       "bahan bakar"
+      ],
+      [
+       "刃[は]",
+       "pisau pemotong"
+      ],
+      [
+       "周[まわ]り",
+       "sekeliling"
+      ]
+     ],
+     "catatan": "Matikan mesin sebelum membersihkan."
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Sortir hasil panen",
+     "jp": "大[おお]きさと傷[きず]で分[わ]けてください。",
+     "wadah": [
+      [
+       "出荷[しゅっか]",
+       "dikirim",
+       "#3a7d5b"
+      ],
+      [
+       "規格外[きかくがい]",
+       "di luar standar",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "きれいなキャベツ",
+       "kol bagus",
+       0
+      ],
+      [
+       "傷[きず]のあるトマト",
+       "tomat cacat",
+       1
+      ],
+      [
+       "大[おお]きさがそろったレタス",
+       "letus seragam",
+       0
+      ],
+      [
+       "虫[むし]に食[く]われたハクサイ",
+       "sawi dimakan hama",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Kemas untuk dikirim",
+     "jp": "順番[じゅんばん]に箱[はこ]に詰[つ]めてください。",
+     "bentuk": "kemas",
+     "bagian": [
+      [
+       "箱[はこ]を組[く]み立[た]てる",
+       "rakit kardus"
+      ],
+      [
+       "野菜[やさい]を並[なら]べる",
+       "tata sayur"
+      ],
+      [
+       "数[かず]を確認[かくにん]する",
+       "cek jumlah"
+      ],
+      [
+       "ふたを閉[し]める",
+       "tutup kardus"
+      ]
+     ]
+    },
+    {
+     "t": "3d-angkat",
+     "judul": "Muat ke truk",
+     "jp": "トラックに積[つ]んでください。",
+     "bentuk": "kotak",
+     "benda": [
+      [
+       "キャベツの箱[はこ]",
+       "dus kol"
+      ],
+      [
+       "レタスの箱[はこ]",
+       "dus letus"
+      ],
+      [
+       "ホウレンソウの箱[はこ]",
+       "dus bayam"
+      ]
+     ],
+     "tujuan": [
+      "トラック",
+      "truk"
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "今日中[きょうじゅう]に出荷[しゅっか]しましょう。",
+     "tanya": "鈴木[すずき]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Ayo kirim bulan depan",
+      "Buang saja semua",
+      "Ayo kirim hari ini juga"
+     ],
+     "benar": 2,
+     "jelas": "今日中[きょうじゅう] = dalam hari ini."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bagaimana apel disimpan lama?",
+     "pilihan": [
+      "Dijemur",
+      "Direndam air asin",
+      "CA貯蔵[ちょぞう]: oksigen dikurangi, CO2 dinaikkan, dingin"
+     ],
+     "benar": 2,
+     "jelas": "bab6 §5."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa gunanya お礼肥[れいごえ]?",
+     "pilihan": [
+      "Menambah nutrisi tersimpan setelah panen",
+      "Membunuh gulma",
+      "Mendinginkan buah"
+     ],
+     "benar": 0,
+     "jelas": "Pupuk pascapanen."
+    },
+    {
+     "t": "cerita",
+     "siapa": "鈴木[すずき]さん",
+     "jp": "出荷[しゅっか]できました。一年[いちねん]分[ぶん]の仕事[しごと]です。もう安心[あんしん]して任[まか]せられます。",
+     "id": "Terkirim. Ini hasil kerja setahun. Sekarang saya tenang menyerahkan ke kamu."
+    }
+   ]
+  }
+ ]
+}
