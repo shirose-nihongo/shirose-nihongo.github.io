@@ -18,7 +18,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith(".json"))) {
   const n = D.hari.map(h => h.n);
   if (n.some((x, i) => x !== i + 1)) salah(f + ": nomor hari harus 1,2,3… berurutan");
   if (!D.draf && n.length !== 20) salah(f + ": harus 20 hari (atau tandai \"draf\": true)");
-  for (const h of D.hari) { if (!teks(h.judul) || !h.adegan?.length) salah(f + " hari " + h.n); h.adegan?.forEach((a, i) => { if (CEK[a.t] && !CEK[a.t](a)) salah(`${f} hari ${h.n} adegan ${i + 1} (${a.t})`); if (!CEK[a.t] && !a.t.startsWith("3d-")) salah(`${f} hari ${h.n}: jenis ${a.t} tidak dikenal`); }); }
+  for (const h of D.hari) { if (!teks(h.judul) || !h.adegan?.length) salah(f + " hari " + h.n); if (!D.draf) { const j = (t) => h.adegan.filter(x => x.t === t).length; if (!teks(h.sumber) || h.adegan.length < 7 || !j("alat") || !j("aturan") || j("kuis") < 3) salah(f + " hari " + h.n + ": butuh sumber, ≥7 adegan, alat, aturan, 3 kuis"); } h.adegan?.forEach((a, i) => { if (CEK[a.t] && !CEK[a.t](a)) salah(`${f} hari ${h.n} adegan ${i + 1} (${a.t})`); if (!CEK[a.t] && !a.t.startsWith("3d-")) salah(`${f} hari ${h.n}: jenis ${a.t} tidak dikenal`); }); }
   console.log(`${f}: ${n.length}/20 hari${D.draf ? " (draf)" : ""}`);
 }
 process.exit(gagal ? 1 : 0);

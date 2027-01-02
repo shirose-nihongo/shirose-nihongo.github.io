@@ -23,6 +23,8 @@ Pembagian 20 bidang (nama berkas):
 - Agen 4: building-cleaning, kaigo, food-service, accommodation, livestock, fishery, forestry, wood-industry
 - Agen 5: auto-maintenance, auto-transport, jaim-machine-metal, linen-supply, railway-track, shipbuilding, logistics, recycling
 
+Rincian tugas tiap agen (per adegan, per hari, kosakata, aturan): `docs/prompt/agen-1.md` … `agen-5.md`. Agen 3–5 dibuat `tools/latih-ssw/rencana.py`.
+
 ## Kontrak pelatihan (`js/latih-ssw.js`)
 Satu berkas per bidang, **20 hari**. Tombol "Pelatihan 研修" di tiap pulau sudah memanggilnya.
 ```json
