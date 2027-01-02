@@ -337,7 +337,7 @@ function _diag(t) { try { _DIAG.push(new Date().toLocaleTimeString("id-ID") + " 
 export function diagTeks() { try { const r = JSON.parse(sessionStorage.getItem("shirose-diag") || "[]"); return r.concat(_DIAG.filter(x => r.indexOf(x) < 0)).slice(-8).join("\n"); } catch (_) { return _DIAG.join("\n"); } }
 export function catatDiag(t) { _diag(t); }
 // Semua field yang menentukan apa yang terbuka: kalau berubah di server, tampilan dari cache harus digambar ulang.
-const _ringkasAkses = (d) => JSON.stringify([akunStatus(d), d.aksesLevel, d.aksesJft, d.aksesJftLevel, d.aksesSsw, d.aksesSswBidang, d.aksesKaiwa, d.aksesHafalan, d.role, d.status]);
+const _ringkasAkses = (d) => JSON.stringify([akunStatus(d), d.aksesLevel, d.aksesJft, d.aksesJftLevel, d.aksesSsw, d.aksesSswBidang, d.aksesKaiwa, d.aksesHafalan, d.role, d.status, d.memberPaket, d.memberSampai, d.aksesSampai]);
 async function _prosesAuthUser(u) {
   _diag("auth: " + (u ? (u.email || u.uid) : "keluar"));
   currentUser = u;
