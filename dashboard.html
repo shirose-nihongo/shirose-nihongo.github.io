@@ -170,7 +170,7 @@ const tautan = (url, teks) => (/^https:\/\//.test(url || "") ? `<a href="${esc(u
 /* ---------- potongan tampilan ---------- */
 const kartu = (judul, isi, lebar) => `<section class="kartu${lebar ? " lebar" : ""}"><h2>${judul}</h2>${isi}</section>`;
 const stat = (judul, nilai, ket) => kartu(judul, `<div class="angka">${nilai}</div>${ket ? `<div class="ket">${ket}</div>` : ""}`);
-const jika = (bagian, judul, isi) => (bagian?.ok ? isi(bagian.data) : kartu(judul, `<div class="angka">—</div><div class="galat">${esc(bagian?.error || "Tidak tersedia")}</div>`));
+const jika = (bagian, judul, isi) => (!bagian ? kartu(judul, `<div class="ket">Memuat…</div>`) : bagian.ok ? isi(bagian.data) : kartu(judul, `<div class="angka">—</div><div class="galat">${esc(bagian.error || "Tidak tersedia")}</div>`));
 function tabel(kepala, baris) {
   if (!baris.length) return `<div class="ket">Belum ada data</div>`;
   return `<div class="gulir"><table><thead><tr>${kepala.map((k) => `<th>${k}</th>`).join("")}</tr></thead><tbody>${baris.map((b) => `<tr>${b.map((sel, i) => `<td data-l="${kepala[i]}">${sel}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -361,7 +361,7 @@ const HALAMAN = [
   ] },
 ];
 
-let data = null, aktif = "ringkasan", terakhirPakai = Date.now();
+let muatan = 0, data = null, aktif = "ringkasan", terakhirPakai = Date.now();
 
 function gambar() {
   const h = HALAMAN.find((x) => x.id === aktif);
@@ -381,14 +381,23 @@ async function muat() {
   const user = auth.currentUser;
   if (!user) return tampilLogin(true);
   $("diperbarui").textContent = "Memuat…";
+  const ke = ++muatan;
   try {
-    const r = await fetch(WORKER_URL, { headers: { Authorization: "Bearer " + await user.getIdToken() }, cache: "no-store" });
-    if (r.status === 403) { await signOut(auth); $("galatLogin").textContent = "Akun ini bukan owner."; return; }
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const hasil = await r.json();
-    if (!auth.currentUser) return; // sudah keluar selagi memuat
-    data = hasil;
-    $("diperbarui").textContent = "Diperbarui " + tgl(Date.now());
+    const headers = { Authorization: "Bearer " + await user.getIdToken() };
+    // Dua gelombang: data cepat tampil dulu, Instagram & YouTube menyusul.
+    const ambil = async (bagian) => {
+      const r = await fetch(WORKER_URL + "?bagian=" + bagian, { headers, cache: "no-store", signal: AbortSignal.timeout(60000) });
+      if (r.status === 403) { await signOut(auth); $("galatLogin").textContent = "Akun ini bukan owner."; return; }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const hasil = await r.json();
+      if (!auth.currentUser || ke !== muatan) return; // sudah keluar atau sudah dimuat ulang
+      data = { ...data, ...hasil };
+      gambar();
+    };
+    const hasil = await Promise.allSettled(["firestore,traffic,r2,github,uang,pages,workers,r2ops,fsKuota", "youtube,instagram"].map(ambil));
+    const gagal = hasil.find((x) => x.status === "rejected");
+    if (gagal) throw gagal.reason;
+    if (ke === muatan) $("diperbarui").textContent = "Diperbarui " + tgl(Date.now());
   } catch (e) {
     $("diperbarui").textContent = "Gagal memuat: " + e.message;
   }

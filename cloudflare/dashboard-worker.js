@@ -305,13 +305,13 @@ async function bagianInstagram(env) {
   }
   const me = await api(akun + "?fields=username,followers_count,media_count");
   const media = (await api(akun + "/media?fields=caption,like_count,comments_count,permalink,timestamp,media_type,media_product_type&limit=50")).data || [];
-  let insight = new Map(), catatan = "";
-  try { if (!lewatIG && media.length) insight = await insightInstagram(token, media.map((m) => m.id)); }
-  catch (e) { catatan = "Views, save, share belum terbaca: " + e.message; }
+  let insight = new Map(), bulanan = [], catatan = "";
   if (lewatIG) catatan = "Views, save, share hanya diambil untuk token Meta Business.";
-  let bulanan = [];
-  try { if (!lewatIG) bulanan = await tayanganBulananInstagram(token, akun); }
-  catch (e) { catatan = catatan || "Tayangan per bulan belum terbaca: " + e.message; }
+  else {
+    const [i, b] = await Promise.allSettled([media.length ? insightInstagram(token, media.map((m) => m.id)) : new Map(), tayanganBulananInstagram(token, akun)]);
+    if (i.status === "fulfilled") insight = i.value; else catatan = "Views, save, share belum terbaca: " + i.reason.message;
+    if (b.status === "fulfilled") bulanan = b.value; else catatan = catatan || "Tayangan per bulan belum terbaca: " + b.reason.message;
+  }
   return {
     bulanan,
     catatan,
@@ -327,7 +327,7 @@ async function bagianInstagram(env) {
  * "follows" (tidak ada untuk Reels) dan waktu tonton (hanya Reels) dipisah supaya gagalnya tidak menjatuhkan yang lain. */
 async function insightInstagram(token, ids) {
   const hasil = new Map(ids.map((id) => [id, {}]));
-  for (const metrik of ["views,reach,saved,shares", "follows", "ig_reels_avg_watch_time"]) {
+  await Promise.all(["views,reach,saved,shares", "follows", "ig_reels_avg_watch_time"].map(async (metrik) => {
     const r = await fetch("https://graph.facebook.com/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ access_token: token, include_headers: "false", batch: JSON.stringify(ids.map((id) => ({ method: "GET", relative_url: `${id}/insights?metric=${metrik}` }))) }).toString() });
     if (!r.ok) throw new Error("insight " + r.status);
@@ -339,7 +339,7 @@ async function insightInstagram(token, ids) {
       for (const m of isi.data || []) hasil.get(ids[i])[m.name] = m.values?.[0]?.value ?? m.total_value?.value ?? null;
     });
     if (metrik.startsWith("views") && galat && !jawaban.some((x) => x?.code === 200)) throw new Error(galat);
-  }
+  }));
   return hasil;
 }
 
@@ -431,9 +431,13 @@ async function kuotaFirestore(env) {
   return { baca, batasBaca: 50000, tulis, batasTulis: 20000, hapus, batasHapus: 20000 };
 }
 
+/* Tiap bagian diberi batas waktu supaya satu layanan yang macet tidak menahan seluruh dashboard. */
 async function jalankan(nama, fn) {
-  try { return { nama, ok: true, data: await fn() }; }
+  let jam;
+  const batas = new Promise((_, tolak) => { jam = setTimeout(() => tolak(new Error("Layanan tidak menjawab dalam 25 detik. Coba Muat ulang.")), 25000); });
+  try { return { nama, ok: true, data: await Promise.race([fn(), batas]) }; }
   catch (e) { return { nama, ok: false, error: String(e.message || e) }; }
+  finally { clearTimeout(jam); }
 }
 
 export default {
@@ -446,20 +450,15 @@ export default {
     try {
       const idToken = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
       if (!idToken || !(await verifikasiOwner(idToken, env))) return out(403, { error: "Bukan owner." });
-      const [firestore, traffic, r2, github, uang, youtube, instagram, pages, workers, r2ops, fsKuota] = await Promise.all([
-        jalankan("firestore", () => bagianFirestore(env)),
-        jalankan("traffic", () => bagianTraffic(env)),
-        jalankan("r2", () => bagianR2(env)),
-        jalankan("github", () => bagianGitHub(env)),
-        jalankan("uang", () => bagianUang(env)),
-        jalankan("youtube", () => bagianYouTube(env)),
-        jalankan("instagram", () => bagianInstagram(env)),
-        jalankan("pages", () => kuotaPages()),
-        jalankan("workers", () => kuotaWorkers(env)),
-        jalankan("r2ops", () => kuotaR2(env)),
-        jalankan("fsKuota", () => kuotaFirestore(env)),
-      ]);
-      return out(200, { firestore, traffic, r2, github, uang, youtube, instagram, pages, workers, r2ops, fsKuota });
+      const semua = {
+        firestore: () => bagianFirestore(env), traffic: () => bagianTraffic(env), r2: () => bagianR2(env), github: () => bagianGitHub(env),
+        uang: () => bagianUang(env), youtube: () => bagianYouTube(env), instagram: () => bagianInstagram(env), pages: () => kuotaPages(),
+        workers: () => kuotaWorkers(env), r2ops: () => kuotaR2(env), fsKuota: () => kuotaFirestore(env),
+      };
+      // ?bagian=a,b hanya mengerjakan bagian itu, supaya dashboard bisa tampil bertahap.
+      const minta = (new URL(req.url).searchParams.get("bagian") || "").split(",").filter((n) => Object.hasOwn(semua, n));
+      const hasil = await Promise.all((minta.length ? minta : Object.keys(semua)).map((n) => jalankan(n, semua[n])));
+      return out(200, Object.fromEntries(hasil.map((h) => [h.nama, h])));
     } catch (e) {
       return out(500, { error: "Gagal memuat dashboard." });
     }
