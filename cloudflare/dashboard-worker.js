@@ -10,10 +10,11 @@
  *   CF_ACCOUNT_ID            = ID akun Cloudflare (variable biasa juga boleh).
  *   CF_ZONE_ID               = ID zone shirosenihongo.com (untuk traffic).
  *   GH_TOKEN                 = fine-grained PAT GitHub read-only untuk repo.
+ *   OWNER_EMAIL              = email Google owner dashboard.
  * Variable (biasa):
  *   GH_REPO = shirose-nihongo/shirose-nihongo.github.io
  *
- * Akses: hanya akun dengan custom claim owner=true (di-set lewat tools/set-owner-claim.mjs).
+ * Akses: hanya email yang sama dengan secret OWNER_EMAIL dan sudah diverifikasi.
  * Tidak ada email owner di kode. Cek dilakukan di server.
  * Setiap bagian dikerjakan terpisah: kalau satu gagal, bagian lain tetap tampil.
  * ===================================================================== */
@@ -36,17 +37,16 @@ async function accessToken(sa) {
   return (await r.json()).access_token;
 }
 
-/* Verifikasi ID token Firebase lewat Identity Toolkit. Hanya akun dengan claim owner=true yang lolos. */
-async function verifikasiOwner(idToken) {
+/* Verifikasi ID token Firebase lewat Identity Toolkit. Hanya email OWNER_EMAIL yang sudah diverifikasi yang lolos. */
+async function verifikasiOwner(idToken, env) {
+  const owner = String(env.OWNER_EMAIL || "").trim().toLowerCase();
+  if (!owner) return false;
   const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + API_KEY, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken }),
   });
   if (!r.ok) return false;
   const u = (await r.json())?.users?.[0];
-  if (!u || u.disabled) return false;
-  let claims = {};
-  try { claims = JSON.parse(u.customAttributes || "{}"); } catch (e) { claims = {}; }
-  return claims.owner === true;
+  return !!u && !u.disabled && u.emailVerified === true && String(u.email || "").toLowerCase() === owner;
 }
 
 /* ---------- bagian data ---------- */
@@ -131,7 +131,7 @@ export default {
     if (req.method !== "GET") return out(405, { error: "GET saja" });
     try {
       const idToken = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
-      if (!idToken || !(await verifikasiOwner(idToken))) return out(403, { error: "Bukan owner." });
+      if (!idToken || !(await verifikasiOwner(idToken, env))) return out(403, { error: "Bukan owner." });
       const [firestore, traffic, r2, github, doku] = await Promise.all([
         jalankan("firestore", () => bagianFirestore(env)),
         jalankan("traffic", () => bagianTraffic(env)),
