@@ -215,10 +215,16 @@ async function analitikYouTube(env, ids) {
     body: new URLSearchParams({ grant_type: "refresh_token", client_id: env.YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET, refresh_token: env.YT_REFRESH_TOKEN }).toString() });
   if (!t.ok) throw new Error("login YouTube Analytics " + t.status + " (refresh token mungkin kedaluwarsa)");
   const q = new URLSearchParams({ ids: "channel==MINE", startDate: "2005-02-14", endDate: tanggalLalu(0), dimensions: "video",
-    metrics: "views,shares,videosAddedToPlaylists,subscribersGained", filters: "video==" + ids.join(","), sort: "-views", maxResults: "50" });
+    metrics: "views,shares,videosAddedToPlaylists,subscribersGained,averageViewPercentage", filters: "video==" + ids.join(","), sort: "-views", maxResults: "50" });
   const r = await fetch("https://youtubeanalytics.googleapis.com/v2/reports?" + q, { headers: { Authorization: "Bearer " + (await t.json()).access_token } });
   if (!r.ok) throw new Error("YouTube Analytics " + r.status);
-  return new Map(((await r.json()).rows || []).map(([id, , share, simpan, subscriber]) => [id, { share, simpan, subscriber }]));
+  return new Map(((await r.json()).rows || []).map(([id, , share, simpan, subscriber, tonton]) => [id, { share, simpan, subscriber, tonton }]));
+}
+
+/* durasi ISO 8601 (PT1H2M3S) ke detik */
+function detik(iso) {
+  const [, h, m, s] = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || "") || [];
+  return Number(h || 0) * 3600 + Number(m || 0) * 60 + Number(s || 0);
 }
 
 /* YouTube: angka publik lewat YouTube Data API v3 (cukup API key). 50 video terakhir. */
@@ -233,7 +239,7 @@ async function bagianYouTube(env) {
   const ch = (await api("channels?part=snippet,statistics,contentDetails&" + id)).items?.[0];
   if (!ch) throw new Error("Channel tidak ditemukan");
   const daftar = (await api("playlistItems?part=contentDetails&maxResults=50&playlistId=" + ch.contentDetails.relatedPlaylists.uploads)).items || [];
-  const video = daftar.length ? (await api("videos?part=snippet,statistics&id=" + daftar.map((v) => v.contentDetails.videoId).join(","))).items : [];
+  const video = daftar.length ? (await api("videos?part=snippet,statistics,contentDetails&id=" + daftar.map((v) => v.contentDetails.videoId).join(","))).items : [];
   let tambahan = new Map(), catatan = "";
   try { if (video.length) tambahan = await analitikYouTube(env, video.map((v) => v.id)); }
   catch (e) { catatan = "Share, Simpan, dan Subscriber belum terbaca: " + e.message; }
@@ -241,7 +247,8 @@ async function bagianYouTube(env) {
     catatan,
     nama: ch.snippet.title, subscriber: Number(ch.statistics.subscriberCount || 0),
     tayangan: Number(ch.statistics.viewCount || 0), jumlahVideo: Number(ch.statistics.videoCount || 0),
-    video: video.map((v) => ({ judul: v.snippet.title, url: "https://youtu.be/" + v.id, tayangan: Number(v.statistics.viewCount || 0), suka: Number(v.statistics.likeCount || 0), komentar: Number(v.statistics.commentCount || 0), waktu: v.snippet.publishedAt, share: tambahan.get(v.id)?.share ?? null, simpan: tambahan.get(v.id)?.simpan ?? null, subscriber: tambahan.get(v.id)?.subscriber ?? null })),
+    video: video.map((v) => ({ judul: v.snippet.title, url: "https://youtu.be/" + v.id, tayangan: Number(v.statistics.viewCount || 0), suka: Number(v.statistics.likeCount || 0), komentar: Number(v.statistics.commentCount || 0), waktu: v.snippet.publishedAt, share: tambahan.get(v.id)?.share ?? null, simpan: tambahan.get(v.id)?.simpan ?? null, subscriber: tambahan.get(v.id)?.subscriber ?? null,
+      tonton: tambahan.get(v.id)?.tonton ?? null, detik: detik(v.contentDetails?.duration), jenis: detik(v.contentDetails?.duration) <= 180 ? "Pendek (≤3 mnt)" : "Panjang" })),
   };
 }
 
@@ -267,7 +274,7 @@ async function bagianInstagram(env) {
     if (!akun) throw new Error("Akun Instagram belum terhubung ke Halaman Facebook yang diberikan ke token");
   }
   const me = await api(akun + "?fields=username,followers_count,media_count");
-  const media = (await api(akun + "/media?fields=caption,like_count,comments_count,permalink,timestamp&limit=50")).data || [];
+  const media = (await api(akun + "/media?fields=caption,like_count,comments_count,permalink,timestamp,media_type,media_product_type&limit=50")).data || [];
   let insight = new Map(), catatan = "";
   try { if (!lewatIG && media.length) insight = await insightInstagram(token, media.map((m) => m.id)); }
   catch (e) { catatan = "Views, save, share belum terbaca: " + e.message; }
@@ -276,15 +283,17 @@ async function bagianInstagram(env) {
     catatan,
     nama: me.username, pengikut: me.followers_count || 0, jumlahPost: me.media_count || 0,
     post: media.map((m) => ({ judul: (m.caption || "(tanpa caption)").slice(0, 70), url: m.permalink, suka: m.like_count || 0, komentar: m.comments_count || 0, waktu: m.timestamp,
-      tayangan: insight.get(m.id)?.views ?? null, simpan: insight.get(m.id)?.saved ?? null, share: insight.get(m.id)?.shares ?? null, follow: insight.get(m.id)?.follows ?? null })),
+      tayangan: insight.get(m.id)?.views ?? null, simpan: insight.get(m.id)?.saved ?? null, share: insight.get(m.id)?.shares ?? null, follow: insight.get(m.id)?.follows ?? null,
+      jangkauan: insight.get(m.id)?.reach ?? null, tontonDetik: insight.get(m.id)?.ig_reels_avg_watch_time != null ? insight.get(m.id).ig_reels_avg_watch_time / 1000 : null,
+      jenis: m.media_product_type === "REELS" ? "Reels" : m.media_type === "CAROUSEL_ALBUM" ? "Carousel" : m.media_type === "VIDEO" ? "Video" : "Foto" })),
   };
 }
 
 /* Angka per post. Permintaan digabung (batch, maksimal 50) supaya tidak melewati batas subrequest Worker.
- * "follows" dipisah karena Meta tidak menyediakannya untuk Reels (permintaan itu saja yang gagal). */
+ * "follows" (tidak ada untuk Reels) dan waktu tonton (hanya Reels) dipisah supaya gagalnya tidak menjatuhkan yang lain. */
 async function insightInstagram(token, ids) {
   const hasil = new Map(ids.map((id) => [id, {}]));
-  for (const metrik of ["views,saved,shares", "follows"]) {
+  for (const metrik of ["views,reach,saved,shares", "follows", "ig_reels_avg_watch_time"]) {
     const r = await fetch("https://graph.facebook.com/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ access_token: token, include_headers: "false", batch: JSON.stringify(ids.map((id) => ({ method: "GET", relative_url: `${id}/insights?metric=${metrik}` }))) }).toString() });
     if (!r.ok) throw new Error("insight " + r.status);
@@ -295,7 +304,7 @@ async function insightInstagram(token, ids) {
       if (x?.code !== 200) { galat = isi.error?.message || galat; return; }
       for (const m of isi.data || []) hasil.get(ids[i])[m.name] = m.values?.[0]?.value ?? m.total_value?.value ?? null;
     });
-    if (metrik !== "follows" && galat && !jawaban.some((x) => x?.code === 200)) throw new Error(galat);
+    if (metrik.startsWith("views") && galat && !jawaban.some((x) => x?.code === 200)) throw new Error(galat);
   }
   return hasil;
 }
