@@ -51,7 +51,7 @@ import { pasangBelanja } from "./dunia-belanja.js?v=XTAG";   // rak, kasir, uang
 import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=XTAG";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=XTAG";   // mobil, bus, pesawat yang bergerak
 import { pasangHati } from "./dunia-hati.js?v=XTAG";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=XTAG";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangBandara } from "./dunia-bandara.js?v=XTAG";   // baru tiba: dari pesawat sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=XTAG";
 import { pasangKota } from "./dunia-kota.js?v=XTAG";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
 import { pasangMode } from "./dunia-mode.js?v=XTAG";
@@ -95,7 +95,7 @@ const KAPAL = [
   ["Kebersihan Gedung", "🧹", "kebersihan", "building-cleaning", "pulau-kebersihan"], ["Perawatan (Kaigo)", "🤝", "kaigo", "kaigo", "pulau-kaigo"], ["Manufaktur Makanan", "🍞", "makanan", "food-manufacturing", "pulau-makanan"], ["Restoran", "🍜", "restoran", "food-service", "pulau-restoran"],
   ["Pertanian", "🌾", "pertanian", "agriculture", "pulau-pertanian"], ["Konstruksi", "🏗️", "konstruksi", "construction", "pulau-konstruksi"], ["Akomodasi", "🏨", "akomodasi", "accommodation", "pulau-akomodasi"], ["Peternakan", "🐄", "peternakan", "livestock", "pulau-peternakan"],
   ["Perikanan", "🐟", "perikanan", "fishery", "pulau-perikanan"], ["Perawatan Mobil", "🔧", "mobil", "auto-maintenance", "pulau-mobil"], ["Manufaktur Industri", "⚙️", "industri", "industrial-mfg", "pulau-industri"], ["Industri Kayu", "🪵", "kayu", "wood-industry", "pulau-kayu"],
-  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway", "pulau-kereta"], ["Perkapalan", "🚢", "perkapalan", "shipbuilding", "pulau-perkapalan"], ["Logistik", "📦", "logistik", "logistics", "pulau-logistik"], ["Daur Ulang", "♻️", "daurulang", "recycling", "pulau-daurulang"], ["Penerbangan", "✈️", "penerbangan", "aviation", "haneda"],
+  ["Transportasi Mobil", "🚚", "angkutan", "auto-transport", "pulau-angkutan"], ["Kehutanan", "🌲", "hutan", "forestry", "pulau-hutan"], ["Linen", "🧺", "linen", "linen-supply", "pulau-linen"], ["Kereta", "🚆", "kereta", "railway", "pulau-kereta"], ["Perkapalan", "🚢", "perkapalan", "shipbuilding", "pulau-perkapalan"], ["Logistik", "📦", "logistik", "logistics", "pulau-logistik"], ["Daur Ulang", "♻️", "daurulang", "recycling", "pulau-daurulang"], ["Penerbangan", "✈️", "penerbangan", "aviation", "pulau-penerbangan"],
 ].map(([nama, ikon, slug, ssw, pulau], i) => ({ x: KAPAL_X[i], y: i < 10 ? 39.8 : 47.4, ky: i < 10 ? 17 : 71, nama, ikon, slug, ssw, pulau }));
 /* pulau: lobby bidang di tengah pulau → modul SSW asli; dermaga di bawah → kembali ke pelabuhan */
 /* bidang yang punya beberapa buku/kategori: bukan satu peta belajar, jadi di lobi pemain memilih dulu */
@@ -108,7 +108,7 @@ const ANAK = {
   "food-service": [["🇮🇩 Bahasa Indonesia", "food-service"], ["🇯🇵 Bahasa Jepang", "food-service-jp"]],
 };
 /* adegan pertama Kaiwa SSW (data/kaiwa/kaiwa-ssw.json) tiap bidang; tombol ‹ › di halamannya lanjut ke adegan berikutnya */
-const KAIWA_SSW = { "building-cleaning": "bc01", kaigo: "g01", "food-manufacturing": "fm01", "food-service": "fs01", agriculture: "ag01", construction: "b01", accommodation: "ac01", livestock: "lv01", fishery: "fi01", "auto-maintenance": "au01", "industrial-mfg": "i01", "wood-industry": "wd01", "auto-transport": "tr01", forestry: "fo01", "linen-supply": "ln01", railway: "rw01", shipbuilding: "sb01", logistics: "lg01", recycling: "rc01" };
+const KAIWA_SSW = { "building-cleaning": "bc01", kaigo: "g01", "food-manufacturing": "fm01", "food-service": "fs01", agriculture: "ag01", construction: "b01", accommodation: "ac01", livestock: "lv01", fishery: "fi01", "auto-maintenance": "au01", "industrial-mfg": "i01", "wood-industry": "wd01", "auto-transport": "tr01", forestry: "fo01", "linen-supply": "ln01", railway: "rw01", shipbuilding: "sb01", logistics: "lg01", recycling: "rc01", aviation: "av02" };
 const pulau = (id, nama, ssw) => ({
   bg: "sendagi/pulau-" + id, ratio: "1344/756", luas: 1500, nama, spawn: [50, 90], induk: "pelabuhan",
   titik: [
@@ -283,6 +283,7 @@ export const SCENES = {
   "pulau-logistik": pulau("logistik", "Pulau Logistik", K("logistik").ssw),
   "pulau-daurulang": pulau("daurulang", "Pulau Daur Ulang", K("daurulang").ssw),
   "pulau-linen": pulau("linen", "Pulau Linen", K("linen").ssw),
+  "pulau-penerbangan": pulau("penerbangan", "Pulau Penerbangan", K("penerbangan").ssw),
   /* rumah pemain: halaman asrama (ada pojok merokok) -> kamar */
   halaman: {
     bg: "sendagi/halaman", varian: "musim", ratio: "1344/756", luas: 1800, dekat: 1, jumlah: 5, nama: "Halaman Shirose House", spawn: [50, 88], spawnDari: { kerajaan: [50, 88] }, induk: "kerajaan", warga: WARGA.kerajaan,
@@ -504,14 +505,13 @@ export const SCENES = {
     bg: "sendagi/haneda", varian: "jam", ratio: "1344/756", luas: 2100, jumlah: 9, nama: "Bandara Haneda", spawn: [50, 76], induk: "kerajaan", warga: WARGA.kerajaan,
     titik: [
       { x: 18, y: 80, aksi: "kelas", label: "Halte bus", tanya: "Mau pergi ke mana?", menu: bus("haneda") },
-      { x: 50, y: 67.5, aksi: "pilih", ssw: K("penerbangan").ssw, polos: 1, label: "Masuk lobi Penerbangan" },
       { x: 26.9, y: 67.5, aksi: "masuk", ke: "bandara", polos: 1, label: "Kedatangan 到着", kata: [["ここで待ってください。", "Koko de matte kudasai.", "Silakan tunggu di sini."],  ["この紙に名前と住所を書いてください。", "Kono kami ni namae to jūsho o kaite kudasai.", "Tolong tulis nama dan alamat di kertas ini."]] },
       { x: 73.1, y: 67.5, aksi: "info", polos: 1, label: "Keberangkatan 出発", kata: [["パスポートを見せてください。", "Pasupōto o misete kudasai.", "Tolong perlihatkan paspornya."],  ["窓側の席をお願いします。", "Madogawa no seki o onegai shimasu.", "Minta kursi dekat jendela."]] },
       { x: 6.5, y: 67.5, aksi: "info", polos: 1, label: "Stasiun monorel モノレール駅", kata: [["モノレールで浜松町まで行きます。", "Monorēru de Hamamatsuchō made ikimasu.", "Naik monorel sampai Hamamatsucho."], ["次の電車は何時ですか。", "Tsugi no densha wa nan-ji desu ka.", "Kereta berikutnya jam berapa?"]] },
       { x: 66, y: 79.5, aksi: "info", label: "Taksi タクシー", kata: [["千駄木までお願いします。", "Sendagi made onegai shimasu.", "Tolong antar ke Sendagi."], ["ここで止めてください。", "Koko de tomete kudasai.", "Tolong berhenti di sini."]] },
     ],
   },
-  bandara: {   // baru tiba di Jepang: langkah 0-4 dimainkan js/dunia-bandara.js
+  bandara: {   // lobi kedatangan: titik 0-4 memutar ulang adegan cerita (js/dunia-bandara.js)
     bg: "sendagi/bandara", varian: "jam", ratio: "1344/756", jumlah: 4, nama: "Lobi Kedatangan Haneda", spawn: [50, 77.3], induk: "haneda", warga: WARGA.kerajaan,
     titik: [
       { x: 50, y: 82.3, aksi: "keluar", label: "Keluar" },
@@ -1168,6 +1168,12 @@ const MUTU_SAYA = () => Grafik.tingkat() === "hemat" ? .4 : .62;   // ketajaman 
 /* mode 3D (js/main-jalan.js): peta yang bisa dijalani dari belakang karakter → nama modelnya di assets/dunia/3d */
 const bersepeda = (id) => !!SCENES[id].luas && id !== "arena", SKALA_RUANG = .24, SKALA_ARENA = .62;   // ruangan & arena digambar lebih besar daripada kota; disamakan dengan ukuran orang
 const PETA_3D = Object.fromEntries(Object.keys(SCENES).map(k => [k, { kerajaan: "sendagi", miyako: "kota", desa: "pasar" }[k] || (SCENES[k].luas ? k : String(SCENES[k].bg).split("/").pop())])), K_3D = "shirose-dunia-mode3d", mode3D = () => { try { return localStorage.getItem(K_3D) === "1"; } catch (e) { return false; } };
+/* Pulau Penerbangan: gambar bandara kecil (belum ada model 3D), jadi petak jalan dan titiknya ditulis tangan: dermaga, jalan batu, halaman depan gedung, apron */
+delete PETA_3D["pulau-penerbangan"];
+{ const JALAN = [[44, 80, 56, 99], [45.5, 62, 54.5, 81], [39, 59, 59, 68], [49, 53, 58, 62], [56, 50, 66, 60]];   // [kiri, atas, kanan, bawah] dalam persen
+  GRID["pulau-penerbangan"] = (x, y) => !JALAN.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
+  const di = [[52, 55.5], [42, 62], [62, 54], [50, 71]];   // lobi, ujian, kaiwa, pelatihan
+  SCENES["pulau-penerbangan"].titik.slice(1).forEach((t, i) => { [t.x, t.y] = di[i]; }); }
 const GRATIS = new Set(["kerajaan", "halaman", "haneda", "pelabuhan"]);
 function masukScene(id, dariId) {
   const sc = SCENES[id]; if (!sc) return;
@@ -1289,7 +1295,7 @@ function masukScene(id, dariId) {
   };
   mini.onclick = (e) => { if (e.target === mini) tutupMini(); };
   W.lalin = pasangKendaraan(st, id, bg.includes("malam"), Grafik.tingkat() === "hemat", () => Musik.sfx("pesawat"));
-  if (id === "bandara") Bandara.tanda(); else if (id === "kerajaan" && !dariId) Bandara.tawarkan();
+  if (id === "kerajaan" && !dariId) Bandara.tawarkan();
   ukur();
   Musik.peta(id, sc.salju ? suasana().replace(/^\w+/, "dingin") : suasana()); bunyiPindah(id, dariId); W.dBunyi = null;
   // layar "Memuat…" sampai gambar peta selesai dimuat, supaya tidak ada kilatan kosong saat pindah dunia
@@ -1745,7 +1751,7 @@ const DN = window.DN = {
     document.body.classList.add("dn-aktif");
     const balik = window.__duniaScene;   // pulang dari SSW → muncul lagi di pelabuhan; dihapus saat pemain pindah scene sendiri (route bisa merender dua kali)
     const asal = balik && SCENES[balik] && !DN.berbayar(balik) ? balik : "kerajaan";   // selalu mulai di peta luar, tidak pernah di dalam ruangan
-    if (!balik) { W.scene = asal; Awal.sambut(() => { if (W && !document.getElementById("dn-stage")) masukScene(asal); }); return; }   // masuk Dunia = peta dulu, tanpa memuat ruangan; peta ditutup = ke tempat pulang
+    if (!balik) { W.scene = asal; if (Bandara.perlu()) { Bandara.lanjutkan(); return; } Awal.sambut(() => { if (W && !document.getElementById("dn-stage")) masukScene(asal); }); return; }   // masuk Dunia = peta dulu, tanpa memuat ruangan; peta ditutup = ke tempat pulang
     masukScene(asal);
     const ps = window.__duniaPos; if (balik && ps && ps.s === W.scene) { W.pos = { x: ps.x, y: ps.y }; W.mati = performance.now() + 900; tampil(); }   // kembali dari fitur/game: berdiri di tempat yang sama
   },
@@ -1838,7 +1844,7 @@ const bisaWebgl = (() => { let y; return () => y ??= (() => { try { const g = ty
 const Awal = pasangAwal(DN, { root, W: () => W, SCENES, gambar: (id) => gambarPeta(SCENES[id]), siapkan: () => import("./sprite-3d.js?v=XTAG").then(m => m.ambil(karSaya(), MUTU_SAYA())).catch(() => {}),
 });   // jalan-jalan 3D di peta Tokyo awal dihapus (Jan 2027): tanpa opsi main, peta awal hanya gambar dan pin
 const Hidup = pasangHidup(DN, { root, W: () => W, esc, suara: suaraSaya, suasana, SCENES, siapDekat });
-const Bandara = pasangBandara(DN, { root, W: () => W, esc, nama: namaSaya, suara: suaraSaya, SCENES, gambar: (id) => gambarPeta(SCENES[id]) });
+const Bandara = pasangBandara(DN, { root, W: () => W, esc, nama: namaSaya, suara: suaraSaya, kar: karSaya, SCENES, gambar: (id) => gambarPeta(SCENES[id]), taruh: (x, y) => { W.pos = bebas(W.scene, x, y); W.jalur = null; tampil(); } });
 pasangMode(DN, { root, W: () => W, immerse, ada3D: (id) => !!PETA_3D[id] });
 const Belanja = pasangBelanja(DN, { root, W: () => W, esc, SCENES, suara: suaraSaya, kar: karSaya });
 /* busana beberapa warga peta ini, dipilih acak: penumpang wahana & orang lewat di foto */

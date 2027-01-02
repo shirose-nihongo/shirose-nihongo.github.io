@@ -25,6 +25,7 @@ export const SERU_PETA = {
   "pulau-perkapalan": [["kerja",67,64,{"t":"Kerja di galangan"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-logistik": [["kerja",36,68,{"t":"Kerja di gudang"}], ["kerja",66,76,{"t":"Muat barang ke truk"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-daurulang": [["kerja",28,60,{"t":"Kerja di ban berjalan"}], ["pilah",66.5,61], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
+  "pulau-penerbangan": [["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "pulau-linen": [["kerja",75,60,{"t":"Kerja di mesin cuci"}], ["kerja",32,60,{"t":"Kerja di jemuran"}], ["kapal",45.5,91,{"t":"Berlayar dari dermaga"}]],
   "halaman": [["gowes",17,74], ["salju",48,72,{"musim":"dingin"}]],
   "kamar": [["joget",47,47,{"t":"Joget depan TV","a":0}], ["arkade",56,42,{"t":"Main konsol game"}]],
