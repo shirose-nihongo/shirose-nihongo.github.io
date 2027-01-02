@@ -6,8 +6,8 @@
 import { THREE, V, acak, buka3D, cat, dariPersen, jepit, kanvas, kePersen, kotak, peta, ruang, tabung } from "./main-mesin.js?v=20270102c";
 import { LANGKAH } from "./dunia-langkah.js";
 import { tingkat } from "./dunia-grafik.js?v=20270112b";
-import { barang } from "./kerja-barang.js?v=20270102k";
-import { DIAM } from "./kerja-panggung.js?v=20270102k";
+import { barang } from "./kerja-barang.js?v=20270102kj";
+import { DIAM } from "./kerja-panggung.js?v=20270102kj";
 
 const SK = .72, DUDUK_Y = .23;   // tinggi karakter & naiknya badan di kursi, sama dengan Mode 3D Dunia
 const SIKAP = {   // [tangan kanan, tangan kiri, bungkuk]

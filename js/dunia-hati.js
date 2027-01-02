@@ -5,9 +5,9 @@ import { furi } from "./dunia-label.js?v=20270102c";
 import { kana } from "./dunia-kata.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { NPC } from "./dunia-npc.js?v=20270102a";
-import { SHIFT } from "./kerja-shift.js?v=20270102k";
-import { LOWONGAN, lowongan } from "./kerja-daftar.js?v=20270102k";
-import { ingatMisi, MISI } from "./kerja-misi.js?v=20270102k";
+import { SHIFT } from "./kerja-shift.js?v=20270102kj";
+import { LOWONGAN, lowongan } from "./kerja-daftar.js?v=20270102kj";
+import { ingatMisi, MISI } from "./kerja-misi.js?v=20270102kj";
 export { MISI, SHIFT };
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";
@@ -183,7 +183,7 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
     const s = baca(), m = MISI[s.misi], bagian = !s.mulai ? "buka" : tuntas(s) ? "tutup" : ""; if (!m || !bagian || diputar) return;
     diputar = true; DN.tutupDlg();
     try {
-      const M = await import("./kerja-misi.js?v=20270102k");
+      const M = await import("./kerja-misi.js?v=20270102kj");
       if (!await M.putarCerita({ misi: m, bagian, kar: kar(), nama: nama() })) return;
       const baru = baca();
       if (bagian === "buka") tulis(mulaiMisi(baru));
@@ -207,7 +207,7 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
   DN.lamar = async (id) => {
     const l = lowongan(id); if (!l) return; DN.tutupDlg();
     if (W()?.scene !== l.scene) DN.pergi(l.scene);
-    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270102k"), l.muat()]); } catch (e) { console.error("kerja", e); (window.toast || (() => {}))("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
+    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270102kj"), l.muat()]); } catch (e) { console.error("kerja", e); (window.toast || (() => {}))("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
     return M.bukaKerja(isi.default, { kar: kar(), nama: nama(), dompet, selesai: (job, hari, h) => { if (!h.baru) return; catat("kerja"); if (h.tamat) catat("gaji"); } });
   };
 

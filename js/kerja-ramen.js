@@ -1,6 +1,6 @@
 /* KERJA · RAMEN — pembantu dapur Kedai Ramen (ruang r-ramen), bos Juragan Gani. Menu & harga: RAK.ramen. */
-import { RAK } from "./dunia-belanja.js?v=20270102d";
-import { aksi, bicara, CUCI, datang, jawab, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270102k";
+import { RAK } from "./dunia-belanja.js?v=20270102kj";
+import { aksi, bicara, CUCI, datang, jawab, pergi, pilih, SALAM, salamDasar, ukur, urut } from "./kerja-alat.js?v=20270102kj";
 
 const cuci = () => aksi("cuci", "🧼", "Cuci tangan", { di: "cuci", jp: CUCI[0], id: CUCI[1] });
 const irasshai = (t) => jawab(t, "", "", "Tamu masuk. Sapa dengan semangat!", [

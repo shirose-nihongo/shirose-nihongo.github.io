@@ -2,7 +2,7 @@
  * Tidak ada peta baru: tiap tempat = percakapan langkah demi langkah di kotak dialog, dibuka dari papan jalan di tepi bawah peta Sendagi.
  * Suara: suara perangkat (klip mp3-nya belum ada). Urusan yang sudah selesai disimpan di perangkat (tanda ✓). */
 import { furi } from "./dunia-label.js?v=20270102c";
-import { immerse } from "./dunia-hidup.js?v=20270102d";
+import { immerse } from "./dunia-hidup.js?v=20270102kj";
 import { SARANA } from "./dunia-sarana.js?v=20261239a";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 
