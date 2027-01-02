@@ -1758,7 +1758,7 @@ const DN = window.DN = {
   aksi() { aksi(dekat()); },
   async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw; 
     const pulau = W.scene, [L, C] = await Promise.all([import("./latih-ssw.js?v=XTAG"), import("./sinema-latih.js?v=XTAG")]);
-    L.bukaLatih(pilihan, C.sinema({ pulau, kar: karSaya(), hemat: root()?.dataset.grafik === "hemat" })); },
+    L.bukaLatih(pilihan, { sinema: C.sinema({ pulau, kar: karSaya(), hemat: root()?.dataset.grafik === "hemat" }) }); },
   musik() { Musik.setAktif(!Musik.aktif()); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
   grafik(k) { Grafik.pilih(k); terapGrafik(); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   camZoom(v) {
