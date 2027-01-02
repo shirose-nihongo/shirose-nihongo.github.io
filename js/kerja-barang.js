@@ -2,6 +2,8 @@
 import { THREE, bola, cat, donat, kanvas, kotak, kumpul, tabung } from "./main-mesin.js?v=20270102c";
 import { gelas, HIDANG } from "./main-maid.js?v=20270102d";
 
+const buku = (w) => () => kumpul(kotak(.34, .46, .11, cat(w, .5), 0, .23, 0, 0, 0, 0, .01), kotak(.32, .44, .112, cat("#fdfaf0", .9), .025, .23, -.001, 0, 0, 0, .005), kotak(.22, .1, .008, PUTIH(), -.01, .33, .06, 0, 0, 0, .001));
+const baju = (w) => () => kumpul(kotak(.6, .09, .5, cat(w, .9), 0, .05, 0), kotak(.14, .03, .12, cat("#ffffff", .8), -.07, .11, -.17, 0, .6), kotak(.14, .03, .12, cat("#ffffff", .8), .07, .11, -.17, 0, -.6), ...[-.04, .08, .2].map(z => bola(.022, cat("#ffffff", .4), 0, .11, z)));
 const PUTIH = () => cat("#fbfaf6", .32, { clearcoat: .6 }), LOGAM = () => cat("#cfd6df", .25, { metalness: .9 }), HITAM = () => cat("#2b2f3a", .5), KERTAS = () => cat("#fff4dc", .8);
 const hidang = (i) => () => { const h = HIDANG[i](); h.g.userData.saus = h.saus; return h.g; };
 const cangkir = (isi) => () => kumpul(tabung(.34, .3, .04, PUTIH(), 0, .02, 0), tabung(.2, .15, .3, PUTIH(), 0, .19, 0), tabung(.18, .18, .02, cat(isi, .3), 0, .34, 0), donat(.09, .025, PUTIH(), .24, .2, 0, 0));
@@ -29,6 +31,9 @@ const BARANG = {
   "🥟": () => kumpul(tabung(.4, .4, .03, PUTIH(), 0, .02, 0), ...[-1, 0, 1].map(i => bola(.14, cat("#f0d39a", .6), i * .19, .1, 0, [.65, .6, 1.25]))),
   "🎫": kertas(.3, .42, "#fff3c4", "#3a3f55"),
   "📰": () => kumpul(kotak(.56, .09, .4, PUTIH(), 0, .05, 0, 0, 0, 0, .01), kotak(.5, .005, .08, cat("#2b2e3a", .7), 0, .098, -.1, 0, 0, 0, .001), ...[.02, .09].map(z => kotak(.46, .005, .025, cat("#8a8f9c", .7), 0, .098, z, 0, 0, 0, .001))),
+  "📕": buku("#d33a2c"), "📗": buku("#3f9a55"), "📘": buku("#3670c4"), "📙": buku("#e8892c"),
+  "🎁": () => kumpul(kotak(.5, .34, .38, cat("#e0557a", .6), 0, .17, 0), kotak(.08, .345, .385, cat("#ffd23f", .5), 0, .172, 0, 0, 0, 0, .005), kotak(.505, .345, .08, cat("#ffd23f", .5), 0, .172, 0, 0, 0, 0, .005), donat(.08, .025, cat("#ffd23f", .5), -.08, .39, 0, 0), donat(.08, .025, cat("#ffd23f", .5), .08, .39, 0, 0)),
+  "👔": baju("#3670c4"), "👕": baju("#f4f6fa"), "👚": baju("#d33a2c"), "🧣": () => kumpul(kotak(.62, .08, .24, cat("#c8405a", .95), 0, .05, 0), kotak(.62, .08, .24, cat("#e0667e", .95), .03, .13, 0)),
   "🛍️": () => kumpul(kotak(.46, .52, .28, cat("#c9a06a", .85), 0, .26, 0), donat(.1, .018, cat("#6d4a2e", .7), 0, .55, 0, 0)),
   "🫖": () => kumpul(bola(.25, PUTIH(), 0, .25, 0, [1, .9, 1]), tabung(.03, .05, .26, PUTIH(), .28, .32, 0, 0, 0, -.9), donat(.12, .03, PUTIH(), -.27, .27, 0, 0), bola(.05, cat("#d33a2c", .4), 0, .5, 0)),
   "🥄": () => kumpul(tabung(.02, .025, .42, LOGAM(), 0, .03, 0, Math.PI / 2), bola(.07, LOGAM(), 0, .03, .24, [1, .35, 1.3]), kotak(.14, .1, .14, PUTIH(), .2, .06, 0)),

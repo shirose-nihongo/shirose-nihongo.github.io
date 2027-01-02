@@ -34,7 +34,7 @@ async function susun(S, wadah, cfg) {
   /* ---------- tempat ---------- */
   const ST = new Map();
   for (const [id, t] of Object.entries(R.titik)) {
-    const y = atas(...t.at); if (luar) hiasan(sc, t, y);
+    const y = t.tirai ? 0 : atas(...t.at); if (luar || t.tirai) hiasan(sc, t, y);
     const g = new THREE.Group(); g.position.set(t.at[0], y + (t.meja ? .92 : t.kotak ? 1.45 : .02), t.at[1]); sc.add(g); ST.set(id, { ...t, id, g, isi: [] });
   }
   const GESER = [[-.62, .05], [.28, -.35], [.34, .45]];
@@ -221,6 +221,10 @@ function hiasan(sc, t, y) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.tex })); sp.scale.set(lebar, lebar * 112 / 256, 1); sp.position.y = tinggi; g.add(sp);
   };
   if (t.kotak) { g.add(tabung(.07, .07, 1, cat("#6b4a32", .8), 0, .5, 0), kotak(.62, .44, .42, cat("#d33a2c", .45), 0, 1.2, 0), kotak(.34, .05, .03, cat("#2b2e3a", .6), 0, 1.28, .22)); papan(t.kotak, "#fffaf0", "#3a2a1a", 2.15, 1.25); }
+  if (t.tirai) {   // kamar pas: dinding belakang, dua sisi, dan tirai yang tersibak
+    const d = cat("#f4e4c8", .8), m = cat("#a8324e", .75);
+    g.add(kotak(2.4, 3, .12, d, 0, 1.5, -.9), kotak(.12, 3, 1.8, d, -1.2, 1.5, 0), kotak(.12, 3, 1.8, d, 1.2, 1.5, 0), tabung(.04, .04, 2.4, cat("#cfd6df", .3, { metalness: .8 }), 0, 2.95, .9, 0, 0, Math.PI / 2), ...[-1.05, -.82, 1.05].map(x => tabung(.14, .18, 2.6, m, x, 1.55, .88)), kotak(1.8, .03, 1.4, cat("#c9a06a", .95), 0, .03, 0));
+  }
   if (t.meja) g.add(kotak(1.9, .1, 1.1, cat("#b98656", .7), 0, .84, 0), ...[-.8, .8].flatMap(x => [-.4, .4].map(z => kotak(.1, .8, .1, cat("#8a5f38", .8), x, .4, z))));
   if (t.rambu) { g.add(tabung(.06, .06, 2, cat("#cfd6df", .3, { metalness: .8 }), 0, 1, 0)); papan(t.rambu, "#d33a2c", "#ffffff", 2.25, 1.35); }
 }
